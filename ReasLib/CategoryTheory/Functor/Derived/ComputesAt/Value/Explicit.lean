@@ -37,32 +37,6 @@ noncomputable def valueIsoOf (X : D) (hX : RightDerived.ComputesAt F S X) :
     F.obj X ≅ RightDerived.Value.obj F S X :=
   @valueIso D D' _ _ F S _ X hX
 
-/-- The forward explicit right-derived comparison is the identity-denominator leg. -/
-@[simp, stacks 05SX "explicit right-derived value comparison, hom"]
-theorem valueIsoOf_hom (X : D) (hX : RightDerived.ComputesAt F S X) :
-    (valueIsoOf F S X hX).hom = RightDerived.Value.ι F S (𝟙 X) (S.id_mem X) := sorry
-
-/-- The inverse explicit right-derived comparison is the inverse identity-denominator leg. -/
-@[simp, stacks 05SX "explicit right-derived value comparison, inv"]
-theorem valueIsoOf_inv (X : D) (hX : RightDerived.ComputesAt F S X) :
-    (valueIsoOf F S X hX).inv =
-      @CategoryTheory.inv _ _ _ _
-        (RightDerived.Value.ι F S (𝟙 X) (S.id_mem X)) inferInstance := sorry
-
-/-- Explicit right-derived value comparisons are natural between computing objects. -/
-@[reassoc, stacks 05SX "naturality of explicit right-derived value comparisons"]
-theorem valueIsoOf_hom_naturality {X Y : D} (f : X ⟶ Y)
-    (hX : RightDerived.ComputesAt F S X) (hY : RightDerived.ComputesAt F S Y) :
-    (valueIsoOf F S X hX).hom ≫ RightDerived.Value.map F S f =
-      F.map f ≫ (valueIsoOf F S Y hY).hom := sorry
-
-/-- The inverses of explicit right-derived value comparisons satisfy reverse naturality. -/
-@[reassoc, stacks 05SX "inverse naturality of explicit right-derived value comparisons"]
-theorem valueIsoOf_inv_naturality {X Y : D} (f : X ⟶ Y)
-    (hX : RightDerived.ComputesAt F S X) (hY : RightDerived.ComputesAt F S Y) :
-    RightDerived.Value.map F S f ≫ (valueIsoOf F S Y hY).inv =
-      (valueIsoOf F S X hX).inv ≫ F.map f := sorry
-
 end RightDerived.ComputesAt
 
 namespace LeftDerived.ComputesAt
@@ -73,33 +47,6 @@ explicitly. -/
 noncomputable def valueIsoOf (X : D) (hX : LeftDerived.ComputesAt F S X) :
     LeftDerived.Value.obj F S X ≅ F.obj X :=
   @valueIso D D' _ _ F S _ X hX
-
-/-- The forward explicit left-derived comparison is the identity-denominator projection. -/
-@[simp, stacks 05SX "explicit left-derived value comparison, hom"]
-theorem valueIsoOf_hom (X : D) (hX : LeftDerived.ComputesAt F S X) :
-    (valueIsoOf F S X hX).hom = LeftDerived.Value.π F S (𝟙 X) (S.id_mem X) := sorry
-
-/-- The inverse explicit left-derived comparison is the inverse identity-denominator
-projection. -/
-@[simp, stacks 05SX "explicit left-derived value comparison, inv"]
-theorem valueIsoOf_inv (X : D) (hX : LeftDerived.ComputesAt F S X) :
-    (valueIsoOf F S X hX).inv =
-      @CategoryTheory.inv _ _ _ _
-        (LeftDerived.Value.π F S (𝟙 X) (S.id_mem X)) inferInstance := sorry
-
-/-- Explicit left-derived value comparisons are natural between computing objects. -/
-@[reassoc, stacks 05SX "naturality of explicit left-derived value comparisons"]
-theorem valueIsoOf_hom_naturality {X Y : D} (f : X ⟶ Y)
-    (hX : LeftDerived.ComputesAt F S X) (hY : LeftDerived.ComputesAt F S Y) :
-    LeftDerived.Value.map F S f ≫ (valueIsoOf F S Y hY).hom =
-      (valueIsoOf F S X hX).hom ≫ F.map f := sorry
-
-/-- The inverses of explicit left-derived value comparisons satisfy reverse naturality. -/
-@[reassoc, stacks 05SX "inverse naturality of explicit left-derived value comparisons"]
-theorem valueIsoOf_inv_naturality {X Y : D} (f : X ⟶ Y)
-    (hX : LeftDerived.ComputesAt F S X) (hY : LeftDerived.ComputesAt F S Y) :
-    F.map f ≫ (valueIsoOf F S Y hY).inv =
-      (valueIsoOf F S X hX).inv ≫ LeftDerived.Value.map F S f := sorry
 
 end LeftDerived.ComputesAt
 

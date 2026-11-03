@@ -97,40 +97,4 @@ theorem smulD₁_d₀ (K : TwoPeriodicEndomorphism (ModuleCat.{v} R)) (x : R) :
 theorem smulD₁_d₁ (K : TwoPeriodicEndomorphism (ModuleCat.{v} R)) (x : R) :
     (smulD₁ K x).d₁ = x • K.d₁ := rfl
 
-/-- Scaling `d₀` agrees with linear rescaling of the associated cochain complex in degree
-zero. -/
-theorem smulD₀_toCochainComplex (K : TwoPeriodicEndomorphism (ModuleCat.{v} R)) (x : R) :
-    (smulD₀ K x).toCochainComplex =
-      HomologicalComplex.Rescale.ofLinear K.toCochainComplex
-        (fun i : ZMod 2 ↦ if i = 0 then x else 1) := by
-  apply HomologicalComplex.ext
-  case h_X => rfl
-  case h_d =>
-    intro i j hij
-    obtain rfl : i + 1 = j := hij
-    dsimp only [toCochainComplex, smulD₀, HomologicalComplex.Rescale.ofLinear,
-      HomologicalComplex.rescale, HomologicalComplex.Rescale.ofLinear.scalar,
-      CatCenter.smul_eq, Linear.scalarCenter, CatCenter.app]
-    simp only [CochainComplex.of_d]
-    by_cases hi : i = 0 <;> simp [hi]
-
-/-- Scaling `d₁` agrees with linear rescaling of the associated cochain complex in degree
-one. -/
-theorem smulD₁_toCochainComplex (K : TwoPeriodicEndomorphism (ModuleCat.{v} R)) (x : R) :
-    (smulD₁ K x).toCochainComplex =
-      HomologicalComplex.Rescale.ofLinear K.toCochainComplex
-        (fun i : ZMod 2 ↦ if i = 1 then x else 1) := by
-  apply HomologicalComplex.ext
-  case h_X => rfl
-  case h_d =>
-    intro i j hij
-    obtain rfl : i + 1 = j := hij
-    dsimp only [toCochainComplex, smulD₁, HomologicalComplex.Rescale.ofLinear,
-      HomologicalComplex.rescale, HomologicalComplex.Rescale.ofLinear.scalar,
-      CatCenter.smul_eq, Linear.scalarCenter, CatCenter.app]
-    simp only [CochainComplex.of_d]
-    have hi : i = 0 ∨ i = 1 := by
-      exact (by decide : ∀ i : ZMod 2, i = 0 ∨ i = 1) i
-    rcases hi with hi | hi <;> simp [hi]
-
 end CategoryTheory.TwoPeriodicEndomorphism

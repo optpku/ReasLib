@@ -32,25 +32,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
-/-- Restricted proper-support completion on the closed subspace cut out by a
-positive power of `K`, along the inverse-image ideal of `I`. -/
-noncomputable def idealPowerCompletionFunctor (f : X ⟶ Y)
-    (I K : IdealSubobject X)
-    [IsNoetherian X] [LocallyOfFiniteType f]
-    [IsQuasiCoherent I] [IsQuasiCoherent K] (e : ℕ+) :
-    CoherentProperSupportOver (subschemeι (K ^ (e : ℕ)) ≫ f) ⥤
-      CoherentFormalProperSupportOver (subschemeι (K ^ (e : ℕ)) ≫ f)
-        (I.pullback (subschemeι (K ^ (e : ℕ)))) :=
-  coherentProperSupportCompletionFunctor (subschemeι (K ^ (e : ℕ)) ≫ f)
-    (I.pullback (subschemeι (K ^ (e : ℕ))))
-
-/-- Restricted completion on the closed subspace cut out by `K ^ e` is
-proper-support completion along the inverse image of `I` under its inclusion. -/
-theorem idealPowerCompletionFunctor_eq (f : X ⟶ Y) (I K : IdealSubobject X)
-    [IsNoetherian X] [LocallyOfFiniteType f]
-    [IsQuasiCoherent I] [IsQuasiCoherent K] (e : ℕ+) :
-    idealPowerCompletionFunctor f I K e =
-      coherentProperSupportCompletionFunctor (subschemeι (K ^ (e : ℕ)) ≫ f)
-        (I.pullback (subschemeι (K ^ (e : ℕ)))) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

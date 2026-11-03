@@ -51,17 +51,6 @@ include hRS hRRh hRSh hLiesOver hRh hSh hAtPrimeAlgebra
 
 namespace QuasiFiniteAt
 
-/-- Tag 05WP: if `R → S` is finite type and quasi-finite at `q`, then every
-explicit local comparison from a henselization of `Localization.AtPrime p` to
-a henselization of `Localization.AtPrime q` is finite.  The comparison remains
-an input rather than a globally chosen map. -/
-@[stacks 05WP "quasi-finite henselization base change"]
-theorem comparison_finite
-    (comparison : AlgHom.Local
-      (R := Localization.AtPrime p) (A := Rh) (B := Sh))
-    (hqf : Algebra.FiniteType.QuasiFiniteAt R S q) :
-    RingHom.Finite comparison.hom.toRingHom := sorry
-
 end QuasiFiniteAt
 
 end IsHenselizationOf.BaseChange.AtPrime

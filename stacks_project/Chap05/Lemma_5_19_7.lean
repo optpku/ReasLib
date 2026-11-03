@@ -23,5 +23,4 @@ assumption is unnecessary for Mathlib's owner. -/
 
 /- Lemma 5.19.7 (2): an open continuous map from a Noetherian quasi-sober
 space to a `T₀` space lifts generalizations. -/
-@[stacks 0066 "open maps under Noetherian generic-point hypotheses lift generalizations"]
-#check @IsOpenMap.generalizingMap_of_noetherianSpace_quasiSober_t0
+

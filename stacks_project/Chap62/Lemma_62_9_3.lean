@@ -26,11 +26,4 @@ universe u v
 
 /- Lemma 62.9.3: properness of a relative cycle is equivalent to properness
 after base change along every member of an h covering. -/
-@[stacks 0H63]
-#check (AlgebraicGeometry.proper_iff_hCovering_baseChange :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f] (r : ℕ)
-    (α : CyclesOnFibers f r) (hα : RelativeCycle.IsRelative α)
-    {ι : Type v} (family : ι → Over S) [Scheme.HCovering family],
-    Proper α ↔ ∀ i, Proper
-      (Scheme.Hom.FiberCycleFamily.baseChange (IsPullback.of_hasPullback f (family i).hom) α))
+

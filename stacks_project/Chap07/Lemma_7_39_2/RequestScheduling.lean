@@ -24,10 +24,4 @@ open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
 @[stacks 00YP "finite-cover request transport"] #check @EssentiallySmallFiber.CoverLift.Request
-#check @OrderedRefinement.mapRequest
-#check @OrderedRefinement.mapRequest.isRealized
-#check @OrderedRefinement.comp.mapRequest
-#check @OrderedRefinement.solves
-#check @OrderedRefinement.solves_iff
-#check @OrderedRefinement.id.solves_iff
-#check @OrderedRefinement.comp.solves_iff
+

@@ -19,7 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.28.11: replacing the final member of a finite family by `f * g` gives a Koszul
 complex homotopy equivalent to the corresponding cofiber from the shifted `f`-family complex. -/
-@[stacks 062C "Lemma 15.28.11"]
-#check @KoszulComplex.Family.snocMul_exists_homotopyEquiv
 
-#check @KoszulComplex.coprodScalarMul_exists_homotopyEquiv

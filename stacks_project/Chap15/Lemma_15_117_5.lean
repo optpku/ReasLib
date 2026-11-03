@@ -23,10 +23,5 @@ monogenic rings, denominator choices, or temporary integral-closure instances.
 -/
 
 /- Lemma 15.117.5: replace a prime purely inseparable solution step by a separable one. -/
-@[stacks 0GLV "Lemma 15.117.5: separable replacement of a prime purely inseparable solution"]
-#check @IsSolutionFor.exists_separable_of_purelyInseparable_prime
-
-#check @IsSolutionFor
-#check @IsSeparableSolutionFor
 
 end

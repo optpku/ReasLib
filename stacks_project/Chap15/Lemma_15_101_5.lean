@@ -29,13 +29,10 @@ are linearly isomorphic over `AdicCompletion I R`.
 Stage `n : ℕ` below represents quotienting by `I ^ (n + 1)`.  The hypothesis
 asserts only stagewise existence; the Mittag-Leffler API supplies a compatible
 family. -/
-@[stacks 09BC "isomorphic completions from isomorphic ideal-power quotients"]
-#check @Iso.nonempty_completionEquiv_of_stagewise
 
 /- The two reusable steps are exposed at the chapter boundary: first construct
 a compatible limit point, then turn it into an equivalence of completions. -/
-#check @Iso.nonempty_limit_of_stagewise
-#check @Iso.system_isMittagLeffler
+
 #check @Iso.limitComparison
 #check @Iso.limitComparison_bijective
 #check @Iso.stage

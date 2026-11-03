@@ -31,17 +31,4 @@ namespace ModuleCat.exteriorAlgebra
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
-/-- The exterior-algebra decomposition commutes with maps into a scalar restriction. -/
-@[stacks 01CF "scalar restriction of the exterior-algebra decomposition"]
-theorem mapRestrictScalars_decompositionIso_hom
-    (f : R →+* S) {M : ModuleCat.{v} R} {N : ModuleCat.{v} S}
-    (g : M ⟶ (ModuleCat.restrictScalars f).obj N) :
-    mapRestrictScalars f g ≫
-        (ModuleCat.restrictScalars f).map (decompositionIso N).hom =
-      (decompositionIso M).hom ≫
-        Limits.Sigma.map (fun n : ℕ ↦
-          exteriorPower.mapRestrictScalars f g n) ≫
-        (PreservesCoproduct.iso (ModuleCat.restrictScalars f)
-          (fun n : ℕ ↦ N.exteriorPower n)).inv := sorry
-
 end ModuleCat.exteriorAlgebra

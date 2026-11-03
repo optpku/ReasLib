@@ -24,15 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A modification over the spectrum of a two-dimensional Noetherian local domain
-with normal punctured spectrum is proper and an isomorphism over the punctured spectrum. -/
-@[stacks 0AE3]
-theorem isProperIsoOverOpen_puncturedι_of_isModification
-    (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsDomain A]
-    (hdim : ringKrullDim A = 2) (hU : (PuncturedSpectrum.scheme A).isNormal)
-    {X : AlgebraicSpace (Spec (.of A))} [IsIntegral X]
-    (f : X ⟶ specSpace A) [IsModification f] :
-    IsProperIsoOverOpen f (puncturedι A) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

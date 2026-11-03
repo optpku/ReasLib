@@ -59,34 +59,4 @@ noncomputable abbrev leftAlgebra (f g : R) :
   (IsLocalization.Away.awayToAwayLeft
     (P := Localization.Away (f * g)) g f).toAlgebra
 
-/-- The canonical right-handed iterated principal-localization action forms a scalar tower over
-the original ring. -/
-@[stacks 051T "iterated principal-localization right scalar tower"]
-theorem rightAlgebra_isScalarTower (f g : R) :
-    -- Local instance justification (noncanonical choice): select the named right action.
-    letI : Algebra (Localization.Away f) (Localization.Away (f * g)) := rightAlgebra f g
-    IsScalarTower R (Localization.Away f) (Localization.Away (f * g)) := sorry
-
-/-- The canonical left-handed iterated principal-localization action forms a scalar tower over
-the original ring. -/
-@[stacks 051T "iterated principal-localization left scalar tower"]
-theorem leftAlgebra_isScalarTower (f g : R) :
-    -- Local instance justification (noncanonical choice): select the named left action.
-    letI : Algebra (Localization.Away g) (Localization.Away (f * g)) := leftAlgebra f g
-    IsScalarTower R (Localization.Away g) (Localization.Away (f * g)) := sorry
-
-/-- The canonical `Localization.Away f`-algebra structure on the coefficient
-chart forms a scalar tower over `R`. -/
-@[stacks 051T "iterated principal-localization coefficient scalar tower"]
-theorem coefficientChartIsScalarTower (f g : R) :
-    IsScalarTower R (Localization.Away f) (coefficientChart f g) := sorry
-
-/-- Under the right-handed iterated action, `Localization.Away (f * g)` is the
-localization of `Localization.Away f` away from the image of `g`. -/
-@[stacks 051T "iterated principal-localization coefficient owner"]
-theorem coefficientIsLocalization (f g : R) :
-    -- Local instance justification (noncanonical choice): use the right action for this localization.
-    letI : Algebra (Localization.Away f) (Localization.Away (f * g)) := rightAlgebra f g
-    IsLocalization.Away (coefficient f g) (Localization.Away (f * g)) := sorry
-
 end Localization.Away.Iterated

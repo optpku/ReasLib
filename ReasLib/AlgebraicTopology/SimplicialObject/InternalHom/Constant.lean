@@ -44,19 +44,6 @@ variable (T : SimplicialObject C)
 
 namespace constRestriction
 
-/-- A degreewise finite source with constant copowers has representable constant-object mapping
-restriction when `C` has countable limits. -/
-@[stacks 017J]
-theorem isRepresentable.ofCountableLimits [HasCountableLimits C] :
-    (constRestriction U T).IsRepresentable := sorry
-
-/-- A degreewise finite, eventually degenerate source with constant copowers has representable
-constant-object mapping restriction when `C` has finite limits. -/
-@[stacks 017K]
-theorem isRepresentable.ofEventuallyDegenerate [HasFiniteLimits C]
-    [hU : U.EventuallyDegenerate] :
-    (constRestriction U T).IsRepresentable := sorry
-
 end constRestriction
 
 end Finiteness

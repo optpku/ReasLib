@@ -25,53 +25,7 @@ universe u v w
 
 namespace IsIntegral
 
-/-- Integrality in a finite product is componentwise integrality.
-
-The rings and algebras may vary with the index. The hypothesis `Finite ι`
-suffices, so no chosen `Fintype` structure is required.
--/
-@[stacks 0CY8 "finite dependent-product integrality criterion"]
-theorem pi_iff {ι : Type u} [Finite ι] {R : ι → Type v} {S : ι → Type w}
-    [∀ i, CommRing (R i)] [∀ i, Ring (S i)] [∀ i, Algebra (R i) (S i)] {s : Π i, S i} :
-    IsIntegral (Π i, R i) s ↔ ∀ i, IsIntegral (R i) (s i) := sorry
-
-/-- Integrality in a finite product of algebras over one fixed commutative ring is equivalent to
-integrality in every coordinate. -/
-@[stacks 0CY8 "constant-base finite dependent-product integrality criterion"]
-theorem pi_iff_of_constant {R : Type u} [CommRing R] {ι : Type v} [Finite ι]
-    {S : ι → Type w} [∀ i, Ring (S i)] [∀ i, Algebra R (S i)] {s : Π i, S i} :
-    IsIntegral R s ↔ ∀ i, IsIntegral R (s i) := sorry
-
 end IsIntegral
-
-/-- Membership in the integral closure of a finite product over one fixed base ring is
-componentwise membership. -/
-@[stacks 0CY9 "constant-base finite-product integral-closure membership"]
-theorem mem_integralClosure_pi_iff_of_constant {R : Type u} [CommRing R]
-    {ι : Type v} [Finite ι] {S : ι → Type w}
-    [∀ i, CommRing (S i)] [∀ i, Algebra R (S i)] {s : Π i, S i} :
-    s ∈ integralClosure R (Π i, S i) ↔
-      ∀ i, s i ∈ integralClosure R (S i) := sorry
-
-/-- Membership in the integral closure of a finite dependent product is
-componentwise membership in the corresponding integral closures. -/
-@[stacks 0CY9 "finite dependent-product integral-closure membership"]
-theorem mem_integralClosure_pi_iff {ι : Type u} [Finite ι]
-    {R : ι → Type v} {S : ι → Type w}
-    [∀ i, CommRing (R i)] [∀ i, CommRing (S i)] [∀ i, Algebra (R i) (S i)]
-    {s : Π i, S i} :
-    s ∈ integralClosure (Π i, R i) (Π i, S i) ↔
-      ∀ i, s i ∈ integralClosure (R i) (S i) := sorry
-
-/-- A dependent product algebra is integrally closed exactly when
-each component algebra is integrally closed.  Finiteness supplies one common degree for the
-coordinatewise integral equations. -/
-@[stacks 0CY9 "dependent-product integral closedness"]
-theorem isIntegrallyClosedIn_pi_iff {ι : Type u} [Finite ι]
-    {R : ι → Type v} {S : ι → Type w}
-    [∀ i, CommRing (R i)] [∀ i, CommRing (S i)] [∀ i, Algebra (R i) (S i)] :
-    IsIntegrallyClosedIn (Π i, R i) (Π i, S i) ↔
-      ∀ i, IsIntegrallyClosedIn (R i) (S i) := sorry
 
 namespace integralClosure
 
@@ -111,23 +65,5 @@ noncomputable def totalQuotientToFractionRingPi (R : Type u) [CommRing R] :
         change IsIntegral qQuot
           (qMap ((integralClosure R (Localization.totalQuotientRing R)).val x))
         exact IsIntegral.tower_top (IsIntegral.map qMap x.2))
-
-/-- In each coordinate, the integral-closure comparison is the underlying
-total-quotient comparison. -/
-theorem totalQuotientToFractionRingPi_apply (R : Type u) [CommRing R]
-    (x : integralClosure R (Localization.totalQuotientRing R))
-    (q : minimalPrimes R) :
-    ((totalQuotientToFractionRingPi R x q :
-        integralClosure (R ⧸ q.1) (FractionRing (R ⧸ q.1))) :
-      FractionRing (R ⧸ q.1)) =
-      Localization.totalQuotientToFractionRingPi R x.1 q := sorry
-
-/-- For a reduced ring with finitely many minimal primes, its integral closure
-in the total quotient ring is the product of the integral closures of the
-minimal-prime quotients in their fraction rings. -/
-@[stacks 035P]
-theorem totalQuotientToFractionRingPi_bijective (R : Type u) [CommRing R]
-    [IsReduced R] (hfinite : (minimalPrimes R).Finite) :
-    Function.Bijective (totalQuotientToFractionRingPi R) := sorry
 
 end integralClosure

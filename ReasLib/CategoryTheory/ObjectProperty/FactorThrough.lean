@@ -38,16 +38,6 @@ structure Factorisation {X Y : C} (f : X ⟶ Y) where
 
 namespace Factorisation
 
-/-- Precompose a factorisation through `P` while retaining its midpoint. -/
-def precomp (F : P.Factorisation f) (e : W ⟶ X) : P.Factorisation (e ≫ f) where
-  base := F.base.precomp e
-  mem := F.mem
-
-/-- Postcompose a factorisation through `P` while retaining its midpoint. -/
-def postcomp (F : P.Factorisation f) (e : Y ⟶ Z) : P.Factorisation (f ≫ e) where
-  base := F.base.postcomp e
-  mem := F.mem
-
 /-- Enlarge the property satisfied by the midpoint of a factorisation. -/
 def map {P Q : ObjectProperty C} (h : P ≤ Q) (F : P.Factorisation f) : Q.Factorisation f where
   base := F.base
@@ -59,29 +49,5 @@ end Factorisation
 @[stacks 0G90 "factorisation through an object property"]
 def factorThru : MorphismProperty C :=
   fun _ _ f ↦ Nonempty (P.Factorisation f)
-
-/-- Factoring through a smaller object property implies factoring through a larger one. -/
-theorem factorThru_mono {P Q : ObjectProperty C} (h : P ≤ Q) :
-    P.factorThru ≤ Q.factorThru := sorry
-
-/-- Factorisation through an object property is stable under arbitrary precomposition. -/
-instance factorThru_respectsLeft :
-    P.factorThru.RespectsLeft (⊤ : MorphismProperty C) := sorry
-
-/-- Factorisation through an object property is stable under arbitrary postcomposition. -/
-instance factorThru_respectsRight :
-    P.factorThru.RespectsRight (⊤ : MorphismProperty C) := sorry
-
-/-- Explicit precomposition API for factorisation through an object property. -/
-theorem factorThru_precomp (hf : P.factorThru f) (e : W ⟶ X) :
-    P.factorThru (e ≫ f) := sorry
-
-/-- Explicit postcomposition API for factorisation through an object property. -/
-theorem factorThru_postcomp (hf : P.factorThru f) (e : Y ⟶ Z) :
-    P.factorThru (f ≫ e) := sorry
-
-/-- Simultaneous pre- and postcomposition preserves factorisation through `P`. -/
-theorem factorThru_comp (hf : P.factorThru f) (e : W ⟶ X) (g : Y ⟶ Z) :
-    P.factorThru (e ≫ f ≫ g) := sorry
 
 end CategoryTheory.ObjectProperty

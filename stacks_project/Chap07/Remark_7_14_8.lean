@@ -19,4 +19,4 @@ public import ReasLib.CategoryTheory.Limits.Exactness
 /- Remark 7.14.8 (00X7) (2): when the source has finite limits, left exactness is precisely
 preservation of the terminal object and pullbacks. This is the geometric formulation used in
 Proposition 7.14.7. -/
-@[stacks 00X7 "terminal objects and pullbacks characterize left exactness"] #check @CategoryTheory.leftExactFunctor.iff_preservesTerminal_and_pullbacks
+

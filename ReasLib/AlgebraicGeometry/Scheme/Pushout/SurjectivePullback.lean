@@ -19,12 +19,4 @@ namespace SurjectiveRingPullbackSituation
 
 variable {B A A' : Type u} [CommRing B] [CommRing A] [CommRing A']
 
-/-- The affine spectra of a surjective ring pullback form a pushout square of schemes. -/
-theorem schemeSpec_isPushout (S : SurjectiveRingPullbackSituation B A A') :
-    IsPushout
-      (Spec.map (CommRingCat.ofHom S.toA))
-      (Spec.map (CommRingCat.ofHom S.fromAprime))
-      (Spec.map (CommRingCat.ofHom S.bprimeToB))
-      (Spec.map (CommRingCat.ofHom S.bprimeToAprime)) := sorry
-
 end SurjectiveRingPullbackSituation

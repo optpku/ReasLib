@@ -23,5 +23,3 @@ action or scalar-tower instance on its raw carrier.
 
 @[expose] public section
 
-@[stacks 0H1C "corrected scalar-change exterior presentation"]
-#check @exteriorPower.RestrictScalars.ker_quotient

@@ -30,12 +30,4 @@ def IsHomogeneousEventuallySpan {k : Type u} [Field k]
   F ≠ 0 ∧ (∃ d, F.IsHomogeneous d) ∧ I ≤ Ideal.span {F} ∧
     ∃ N, ∀ n ≥ N, ∀ p, p.IsHomogeneous n → (p ∈ I ↔ p ∈ Ideal.span {F})
 
-/-- The eventual homogeneous principality condition consists of nonvanishing,
-homogeneity, containment, and eventual equality of homogeneous membership. -/
-theorem isHomogeneousEventuallySpan_iff {k : Type u} [Field k]
-    (I : Ideal (MvPolynomial (Fin 2) k)) (F : MvPolynomial (Fin 2) k) :
-    IsHomogeneousEventuallySpan I F ↔
-      F ≠ 0 ∧ (∃ d, F.IsHomogeneous d) ∧ I ≤ Ideal.span {F} ∧
-        ∃ N, ∀ n ≥ N, ∀ p, p.IsHomogeneous n → (p ∈ I ↔ p ∈ Ideal.span {F}) := sorry
-
 end MvPolynomial

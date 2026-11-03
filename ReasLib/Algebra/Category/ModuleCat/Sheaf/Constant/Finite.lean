@@ -40,22 +40,4 @@ variable [HasWeakSheafify J (ModuleCat.{w} R)]
 variable [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{w}]
 variable [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-/-- Lemma 18.42.5 (093N) (1): a constant `R`-module sheaf is of finite type
-exactly when its value module is finite, provided the sheaf topos is
-nonempty. -/
-@[stacks 093N "(1)"]
-theorem constant_isFiniteType_iff
-    (M : ModuleCat.{w} R) (hJ : J.HasNonemptySheafTopos) :
-    (((constantSheaf J (ModuleCat.{w} R)).obj M).toConstantModuleSheaf).IsFiniteType ↔
-      Module.Finite R M := sorry
-
-/-- Lemma 18.42.5 (093N) (2): a constant `R`-module sheaf is finitely
-presented exactly when its value module is finitely presented, provided the
-sheaf topos is nonempty. -/
-@[stacks 093N "(2)"]
-theorem constant_isFinitePresentation_iff
-    (M : ModuleCat.{w} R) (hJ : J.HasNonemptySheafTopos) :
-    (((constantSheaf J (ModuleCat.{w} R)).obj M).toConstantModuleSheaf).IsFinitePresentation ↔
-      Module.FinitePresentation R M := sorry
-
 end CategoryTheory.Sheaf

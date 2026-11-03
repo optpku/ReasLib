@@ -45,20 +45,6 @@ variable [JC.WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable [HasColimitsOfShape (Discrete WalkingPair) CommRingCat.{u}]
 variable {OC : Sheaf JC CommRingCat.{u}} {OD : Sheaf JD CommRingCat.{u}}
 
-/-- The cotangent complex of a geometric morphism with structure map `f♯ : f⁻¹ O_D ⟶ O_C`
-is the relative cotangent complex `L_{O_C / f⁻¹ O_D}`. -/
-def cotangentComplex (f : MorphismOfTopoiIn.{u, u, u, u, u} JD JC)
-    (structureMap : (commRingInverseImage f).obj OD ⟶ OC) :
-    CochainComplex (SheafOfModules (ringSheaf JC OC)) ℤ :=
-  CotangentComplex.obj ((commRingInverseImage f).obj OD) (Under.mk structureMap)
-
-/-- The cotangent complex is computed by the relative cotangent construction on the
-inverse-image structure-sheaf map. -/
-theorem cotangentComplex_eq (f : MorphismOfTopoiIn.{u, u, u, u, u} JD JC)
-    (structureMap : (commRingInverseImage f).obj OD ⟶ OC) :
-    cotangentComplex f structureMap =
-      CotangentComplex.obj ((commRingInverseImage f).obj OD) (Under.mk structureMap) := by rfl
-
 end CategoryTheory.MorphismOfTopoiIn
 
 namespace RingedSite.ToposHom
@@ -77,40 +63,5 @@ variable [HasWeakSheafify JC AddCommGrpCat.{u}]
 variable [JC.WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable [HasColimitsOfShape (Discrete WalkingPair) CommRingCat.{u}]
 variable {OC : Sheaf JC CommRingCat.{u}} {OD : Sheaf JD CommRingCat.{u}}
-
-/-- The commutative structure-sheaf map is the fully faithful lift of the ring-valued
-structure map composed with the canonical inverse-image ring comparison. -/
-def commRingStructureMap
-    (f : ToposHom (RingedSite.ofCommRingSheaf JC OC)
-      (RingedSite.ofCommRingSheaf JD OD)) :
-    f.toTopos.commRingInverseImage.obj OD ⟶ OC :=
-  InternalCommRing.CommRingSheaves.fullyFaithfulForgetRing.preimage
-    ((f.toTopos.commRingInverseImageForgetRingIso).hom.app OD ≫ f.structureMap)
-
-/-- Forgetting commutativity recovers the ring-valued structure map composed with the
-canonical comparison between commutative-ring and ring inverse image. -/
-theorem commRingStructureMap_forget
-    (f : ToposHom (RingedSite.ofCommRingSheaf JC OC)
-      (RingedSite.ofCommRingSheaf JD OD)) :
-    ringSheafOfCommMap (commRingStructureMap f) =
-      (f.toTopos.commRingInverseImageForgetRingIso).hom.app OD ≫ f.structureMap := by
-  exact InternalCommRing.CommRingSheaves.fullyFaithfulForgetRing.map_preimage _
-
-/-- The cotangent complex of a ringed-topos morphism is the relative cotangent complex of
-its commutative inverse-image structure-sheaf map. -/
-abbrev commRingCotangentComplex
-    (f : ToposHom (RingedSite.ofCommRingSheaf JC OC)
-      (RingedSite.ofCommRingSheaf JD OD)) :
-    CochainComplex (SheafOfModules (ringSheaf JC OC)) ℤ :=
-  CategoryTheory.MorphismOfTopoiIn.cotangentComplex f.toTopos (commRingStructureMap f)
-
-/-- The cotangent complex of a ringed-topos morphism is computed from its lifted structure
-map by the relative cotangent construction. -/
-theorem commRingCotangentComplex_eq
-    (f : ToposHom (RingedSite.ofCommRingSheaf JC OC)
-      (RingedSite.ofCommRingSheaf JD OD)) :
-    commRingCotangentComplex f =
-      CotangentComplex.obj (f.toTopos.commRingInverseImage.obj OD)
-        (Under.mk (commRingStructureMap f)) := by rfl
 
 end RingedSite.ToposHom

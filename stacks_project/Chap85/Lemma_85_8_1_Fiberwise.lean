@@ -45,7 +45,5 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ �
 variable [HasSheafify (topology F J) AddCommGrpCat.{w}]
 
 /- Lemma 85.8.1: the alternating-face complex of lower-shriek constant integer sheaves. -/
-#check (CategoryTheory.Grothendieck.fiberComplex F J :
-  ChainComplex (Sheaf (topology F J) AddCommGrpCat.{w}) ℕ)
 
 end CategoryTheory.Grothendieck

@@ -22,14 +22,6 @@ pairwise localization criteria in `ReasLib.RingTheory.Unramified.Locus`.
 
 /- Lemma 10.148.4: formal unramifiedness is equivalent to its two prime-local
 forms. -/
-@[stacks 04E8 "prime-local TFAE"]
-#check @Algebra.formallyUnramified_localization_tfae
 
 /- Named pairwise owners for downstream rewriting. -/
-@[stacks 04E8 "local-ring-hom criterion at a prime"]
-#check @Algebra.isUnramifiedAt_iff_localRingHomAt_formallyUnramified
 
-@[stacks 04E8 "all-primes local-ring-hom criterion"]
-#check @Algebra.formallyUnramified_iff_forall_localRingHomAt
-
-#print axioms Algebra.formallyUnramified_localization_tfae

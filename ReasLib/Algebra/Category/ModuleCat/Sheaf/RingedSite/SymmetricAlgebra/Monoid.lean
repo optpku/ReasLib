@@ -34,22 +34,4 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable (O : Sheaf J CommRingCat.{max u v})
 
-/-- The symmetric algebra functor valued in commutative monoid objects of module sheaves,
-obtained by totalizing the canonical graded symmetric algebra. -/
-@[stacks 01CF "total symmetric-algebra commutative-monoid functor"]
-noncomputable def commMonFunctor :
-    ringedSiteModuleCategory J O ⥤ CommMon (ringedSiteModuleCategory J O) :=
-  SymmetricPower.commMonFunctor O ⋙
-    (GradedObject.Total.functor
-      (I := ℕ) (C := ringedSiteModuleCategory J O)).mapCommMon
-
-/-- Forgetting the total symmetric-algebra structure gives the coproduct of the symmetric-power
-functor. -/
-@[stacks 01CF "underlying module functor of the total symmetric algebra"]
-theorem commMonFunctor_comp_forget :
-    commMonFunctor O ⋙ CommMon.forget (ringedSiteModuleCategory J O) =
-      SymmetricPower.gradedObjectFunctor O ⋙
-        GradedObject.Total.functor
-          (I := ℕ) (C := ringedSiteModuleCategory J O) := sorry
-
 end SheafOfModules.RingedSite.SymmetricAlgebra

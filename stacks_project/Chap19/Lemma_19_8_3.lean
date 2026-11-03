@@ -32,10 +32,4 @@ variable (ℱ : ringedSiteModuleCategory.{u, u, u, u} J 𝒪)
 
 /- Lemma 19.8.3: the canonical object
 `J(ℱ) = (FreeFlatCover(ℱ^∨))^∨` is injective for every module sheaf `ℱ`. -/
-@[stacks 01DT] #check
-  (AbelianDual.Resolution.obj_injective 𝒪 𝒥 ℱ :
-    Injective (AbelianDual.Resolution.obj 𝒪 𝒥 ℱ))
 
-#check @FreeFlatCover.functor
-#check @FreeFlatCover.π
-#check @AbelianDual.Resolution.ι

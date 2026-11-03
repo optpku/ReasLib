@@ -31,21 +31,4 @@ namespace FormalObject
 
 open CompleteLocalAlgCat
 
-#check (FormalObject.RestrictedHom : (F ⥤ ArtinianLocalAlgCat Λ k) →
-  CompleteLocalAlgCat Λ k → Type (max (u + 1) v))
-
-#check (FormalObject.restrictedIdentity : ∀ (R : CompleteLocalAlgCat Λ k),
-  ℕ → (restrictedCoyoneda R).Elements)
-
-#check (FormalObject.restrictedIdentityMap : ∀ (R : CompleteLocalAlgCat Λ k) (n : ℕ),
-  restrictedIdentity R (n + 1) ⟶ restrictedIdentity R n)
-
-#check (FormalObject.fromRestrictedHom : ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k)
-  [Functor.IsFibered.InGroupoids p.op] (R : CompleteLocalAlgCat Λ k),
-  RestrictedHom p R ⥤ Functor.Fiber (Functor.completion p) R)
-
-#check (FormalObject.fromRestrictedHom_isEquivalence :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [Functor.IsFibered.InGroupoids p.op]
-    (R : CompleteLocalAlgCat Λ k), (fromRestrictedHom p R).IsEquivalence)
-
 end FormalObject

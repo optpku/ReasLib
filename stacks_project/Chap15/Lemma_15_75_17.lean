@@ -28,12 +28,6 @@ open CategoryTheory.DerivedCategory.Perfect
 
 namespace CategoryTheory.DerivedCategory.Perfect.Duality
 
-@[stacks 0BKB "Lemma 15.75.17: tensor-dual inverse system"]
-#check @dualTensorInverseSystem
-
-@[stacks 0BKB "Lemma 15.75.17: RHom of a homotopy colimit"]
-#check @rhom_isHomotopyLimit_of_homotopyColimit
-
 end CategoryTheory.DerivedCategory.Perfect.Duality
 
 end

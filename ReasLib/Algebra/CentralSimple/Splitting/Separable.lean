@@ -112,35 +112,6 @@ private noncomputable def centralizerAlgebra
   (centralizerSubfieldInclusion (k := k) (D := D) K hKfield).toRingHom.toAlgebra'
     fun c z ↦ Subtype.ext ((Subalgebra.mem_centralizer_iff (R := k)).mp z.2 c.1 c.2)
 
-private lemma centralizer_isCentral_over_subfield
-    (K : Subalgebra k D) (hKfield : IsField K) :
-    letI : Field K := hKfield.toField
-    letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-      centralizerAlgebra (k := k) (D := D) K hKfield
-    Algebra.IsCentral K (Subalgebra.centralizer k (K : Set D)) := by
-  letI : Field K := hKfield.toField
-  letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-    centralizerAlgebra (k := k) (D := D) K hKfield
-  have hCC :
-      Subalgebra.centralizer k ((Subalgebra.centralizer k (K : Set D) : Subalgebra k D) : Set D)
-        = K := by
-    simpa using
-      (Subalgebra.centralizer_centralizer_eq (k := k) (A := CSA.mk (AlgCat.of k D)) (B := K))
-  refine ⟨fun x hx ↦ ?_⟩
-  have hxC :
-      x.1 ∈
-        Subalgebra.centralizer k
-          ((Subalgebra.centralizer k (K : Set D) : Subalgebra k D) : Set D) := by
-    rw [Subalgebra.mem_centralizer_iff]
-    rw [Subalgebra.mem_center_iff] at hx
-    intro y hy
-    exact congrArg Subtype.val (hx ⟨y, hy⟩)
-  have hxK : x.1 ∈ K := by
-    rw [hCC] at hxC
-    exact hxC
-  rw [Algebra.mem_bot]
-  exact ⟨⟨x.1, hxK⟩, rfl⟩
-
 omit [FiniteDimensional k D] [Algebra.IsCentral k D] in
 private lemma centralizer_bot_ne_top_of_nontrivial
     (K : Subalgebra k D) (hKfield : IsField K)
@@ -377,147 +348,12 @@ private lemma adjoinRoot_range_isSeparable_of_centralizer_element
     Algebra.IsSeparable.trans k K (AdjoinRoot (minpoly K x))
   exact AlgEquiv.Algebra.isSeparable e
 
-private lemma exists_larger_separable_subfield_of_nontrivial_centralizer
-    (K : Subalgebra k D) (hKfield : IsField K) (hKsep : Algebra.IsSeparable k K)
-    (hCK : Subalgebra.centralizer k (K : Set D) ≠ K) :
-    ∃ L : Subalgebra k D, IsField L ∧ Algebra.IsSeparable k L ∧ K < L := by
-  classical
-  let C := Subalgebra.centralizer k (K : Set D)
-  have hKC : K ≤ C := self_le_centralizer_of_isField (k := k) (D := D) K hKfield
-  letI : Field K := hKfield.toField
-  letI : Algebra K C := centralizerAlgebra (k := k) (D := D) K hKfield
-  let C₀ : Subfield D :=
-    C.toSubring.toSubfield fun x hx ↦
-      inv_mem_centralizer_of_mem_centralizer (k := k) (D := D) K hx
-  let iKC₀ : K →+* C₀ :=
-    { toFun := fun a ↦ ⟨a.1, hKC a.2⟩
-      map_one' := rfl
-      map_mul' := fun _ _ ↦ rfl
-      map_zero' := rfl
-      map_add' := fun _ _ ↦ rfl }
-  letI : Algebra K C₀ := iKC₀.toAlgebra' fun c z ↦
-    Subtype.ext ((Subalgebra.mem_centralizer_iff k).1 (show z.1 ∈ C from z.2) c.1 c.2)
-  letI : FiniteDimensional k K :=
-    FiniteDimensional.of_injective K.val.toLinearMap Subtype.val_injective
-  letI : FiniteDimensional K D := FiniteDimensional.right k K D
-  let iC₀D : C₀ →ₗ[K] D :=
-    { toFun := Subtype.val
-      map_add' := fun _ _ ↦ rfl
-      map_smul' := fun _ _ ↦ rfl }
-  letI : FiniteDimensional K C₀ :=
-    FiniteDimensional.of_injective iC₀D fun x y hxy ↦ Subtype.ext hxy
-  letI : Algebra.IsAlgebraic K C₀ := Algebra.IsAlgebraic.of_finite K C₀
-
-  have hCproper₀ : (⊥ : Subalgebra K C₀) ≠ ⊤ := by
-    intro hbot
-    have hEq : C = K := by
-      apply le_antisymm
-      · intro x hx
-        have hxbot : (⟨x, hx⟩ : C₀) ∈ (⊥ : Subalgebra K C₀) := by
-          rw [hbot]
-          exact Algebra.mem_top
-        rw [Algebra.mem_bot] at hxbot
-        rcases hxbot with ⟨a, ha⟩
-        have hxa : (a : D) = x := congrArg Subtype.val ha
-        rw [← hxa]
-        exact a.2
-      · exact hKC
-    exact hCK hEq
-  letI : Algebra.IsCentral K C₀ := by
-    have hCC : Subalgebra.centralizer k (C : Set D) = K := by
-      simpa [C] using
-        (Subalgebra.centralizer_centralizer_eq (k := k) (A := CSA.mk (AlgCat.of k D)) (B := K))
-    refine ⟨fun x hx ↦ ?_⟩
-    have hxC : x.1 ∈ Subalgebra.centralizer k (C : Set D) := by
-      rw [Subalgebra.mem_centralizer_iff]
-      rw [Subalgebra.mem_center_iff] at hx
-      intro y hy
-      exact congrArg Subtype.val (hx ⟨y, hy⟩)
-    have hxK : x.1 ∈ K := by
-      rw [hCC] at hxC
-      exact hxC
-    rw [Algebra.mem_bot]
-    exact ⟨⟨x.1, hxK⟩, rfl⟩
-  obtain ⟨x₀, hx₀bot, hx₀sep⟩ :=
-    JacobsonNoether.exists_separable_and_not_isCentral' (L := K) (D := C₀) hCproper₀
-  let x : C := ⟨x₀.1, x₀.2⟩
-  let fCC₀ : C →ₐ[K] C₀ :=
-    { toFun := fun z ↦ ⟨z.1, z.2⟩
-      map_one' := rfl
-      map_mul' := fun _ _ ↦ rfl
-      map_zero' := rfl
-      map_add' := fun _ _ ↦ rfl
-      commutes' := fun _ ↦ rfl }
-  have hxbot : x ∉ (⊥ : Subalgebra K C) := by
-    intro hx
-    apply hx₀bot
-    rw [Algebra.mem_bot] at hx ⊢
-    rcases hx with ⟨a, ha⟩
-    refine ⟨a, ?_⟩
-    ext
-    exact congrArg Subtype.val ha
-  have hxsep : IsSeparable K x := by
-    have hinj : Function.Injective fCC₀ := fun a b hab ↦
-      Subtype.ext (congrArg Subtype.val hab)
-    have hfx : IsSeparable K (fCC₀ x) := by
-      have hfx' : fCC₀ x = x₀ := rfl
-      rw [hfx']
-      exact hx₀sep
-    exact (isSeparable_map_iff fCC₀ hinj).mp hfx
-  exact ⟨(adjoinRootToAmbient_of_centralizer_element (k := k) (D := D) K hKfield x).range,
-    adjoinRoot_range_isField_of_centralizer_element (k := k) (D := D) K hKfield x,
-    adjoinRoot_range_isSeparable_of_centralizer_element
-      (k := k) (D := D) K hKfield hKsep x hxsep,
-    adjoinRoot_range_strict_of_nontrivial_centralizer_element
-      (k := k) (D := D) K hKfield x hxbot⟩
-
-/-- A finite central skew field over `k` contains a maximal subfield that
-is separable over `k`. -/
-@[stacks 0752]
-theorem CSA.exists_separable_maximalSubfield :
-    ∃ K : Subalgebra k D, Algebra.IsSeparable k K ∧ IsMaximalSubfield K := by
-  classical
-  rcases exists_finrank_maximal_separable_subfield (k := k) (D := D) with
-    ⟨K, hKfield, hKsep, hmax⟩
-  have hCeq : Subalgebra.centralizer k (K : Set D) = K := by
-    by_contra hCK
-    rcases exists_larger_separable_subfield_of_nontrivial_centralizer
-      (k := k) (D := D) K hKfield hKsep hCK with
-      ⟨L, hLfield, hLsep, hKL⟩
-    haveI : FiniteDimensional k L :=
-      FiniteDimensional.of_injective L.val.toLinearMap Subtype.val_injective
-    have hfinKL : Module.finrank k K ≤ Module.finrank k L := by
-      simpa using Submodule.finrank_mono (Subalgebra.toSubmodule.monotone hKL.le)
-    have hfinLK : Module.finrank k L ≤ Module.finrank k K := hmax L hLfield hLsep
-    have hEq : K = L := Subalgebra.eq_of_le_of_finrank_eq hKL.le (Nat.le_antisymm hfinKL hfinLK)
-    exact hKL.ne hEq
-  have hKmax : K.IsMaximalCommutative :=
-    (K.centralizer_eq_iff_isMaximalCommutative).1 hCeq
-  exact ⟨K, hKsep, { toIsMaximalCommutative := hKmax }⟩
-
 end
 
 namespace CSA
 
 variable {k : Type u} [Field k]
 variable (A : CSA.{u, v} k)
-
-/-- Every finite central simple `k`-algebra is split
-by some finite separable extension of `k`. -/
-@[stacks 0752]
-theorem exists_finite_separable_splitting_field :
-    ∃ (L : Type v) (_ : Field L) (_ : Algebra k L) (_ : FiniteDimensional k L)
-      (_ : Algebra.IsSeparable k L),
-      A.IsSplitBy L := by
-  rcases exists_divisionAlgebra_brauerEquivalent k A with
-    ⟨D, _, _, _, _, hAD⟩
-  rcases CSA.exists_separable_maximalSubfield (k := k) (D := D) with ⟨L, hLsep, hLmax⟩
-  letI : IsMaximalSubfield L := hLmax
-  haveI : FiniteDimensional k L :=
-    FiniteDimensional.of_injective L.val.toLinearMap Subtype.val_injective
-  have hsplitD : (CSA.mk (AlgCat.of k D)).IsSplitBy L := IsMaximalSubfield.isSplitBy L
-  exact ⟨L, inferInstance, inferInstance, inferInstance, hLsep,
-    (A.isSplitBy_iff_of_isBrauerEquivalent L hAD).2 hsplitD⟩
 
 end CSA
 
@@ -531,27 +367,6 @@ variable (L : Type w) [Field L] [Algebra k L]
 `L`. -/
 def IsSplitBy : Prop :=
   ∃ B : CSA.{u, max u v} k, (Quotient.mk _ B : Br(k)) = A ∧ B.IsSplitBy L
-
-@[simp] theorem isSplitBy_mk [FiniteDimensional k L] (A : CSA.{u, max u v} k) :
-    BrauerGroup.IsSplitBy (Quotient.mk _ A : Br(k)) L ↔ A.IsSplitBy L := by
-  constructor
-  · rintro ⟨B, hBA, hB⟩
-    have hiff : A.IsSplitBy L ↔ B.IsSplitBy L := by
-      exact A.isSplitBy_iff_of_isBrauerEquivalent L <| Quotient.exact hBA.symm
-    exact hiff.2 hB
-  · intro hA
-    exact ⟨A, rfl, hA⟩
-
-/-- Every Brauer class over `k` admits a finite separable splitting
-field. -/
-@[stacks 0752]
-theorem exists_finite_separable_splitting_field :
-    ∃ (L : Type (max u v)) (_ : Field L) (_ : Algebra k L) (_ : FiniteDimensional k L)
-      (_ : Algebra.IsSeparable k L), A.IsSplitBy L := by
-  refine Quotient.inductionOn A fun B ↦ ?_
-  rcases B.exists_finite_separable_splitting_field with ⟨L, _, _, _, _, hL⟩
-  exact ⟨L, inferInstance, inferInstance, inferInstance, inferInstance,
-    ⟨B, rfl, hL⟩⟩
 
 end BrauerGroup
 

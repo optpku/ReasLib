@@ -135,51 +135,6 @@ noncomputable def toValuativeCommSq (sq : DvrOrFieldValuativeCommSqAt f) : Valua
   ValuativeCommSq.of sq.V (sq.U.left.residueField sq.sourcePoint) sq.structureHom
     sq.genericToSource sq.toTarget sq.commSq
 
-/-- The image in `|Y|` of the closed point of `Spec(A)`. -/
-noncomputable def closedPointImage (sq : DvrOrFieldValuativeCommSqAt f) : Points Y :=
-  Points.mapOfOver sq.toTarget (IsLocalRing.closedPoint sq.V)
-
-/-- The point `x ∈ |X|` corresponding to `Spec(K) ⟶ X`. -/
-noncomputable def sourceSpacePoint (sq : DvrOrFieldValuativeCommSqAt f) : Points X :=
-  Points.mapOfOver sq.toSource sq.sourcePoint
-
-/-- A DVR-or-field valuative square records étaleness of the chart, generic-point membership, the
-DVR-or-field alternative, compatibility of structure morphisms, and commutativity of the solid
-square. -/
-theorem spec (sq : DvrOrFieldValuativeCommSqAt f) :
-    Etale sq.toSource ∧
-      sq.sourcePoint ∈ genericPoints sq.U.left ∧
-      (IsDiscreteValuationRing sq.V ∨ IsField sq.V) ∧
-      (sq.U.left.fromSpecResidueField sq.sourcePoint ≫ sq.U.hom =
-        Spec.map
-            (CommRingCat.ofHom
-              (algebraMap sq.V (sq.U.left.residueField sq.sourcePoint))) ≫
-          sq.structureHom) ∧
-      sq.genericToSource ≫ f = sq.verticalMap ≫ sq.toTarget :=
-  sorry
-
-/-- The source point of `Spec(K) ⟶ X` has local-ring dimension `0`. -/
-theorem localRingDimAt_sourceSpacePoint (sq : DvrOrFieldValuativeCommSqAt f) :
-    localRingDimAt sq.sourceSpacePoint = 0 :=
-  sorry
-
 end DvrOrFieldValuativeCommSqAt
-
-/-- If `f : X ⟶ Y` is a finite-type morphism of algebraic spaces over a scheme
-`S` and `Y` is locally Noetherian, then every point `y` of `|Y|` in the closure of the image of
-`|f|` is the image of the closed point of `Spec(A)` in a commutative valuative square
-`Spec(K) ⟶ X` over `Spec(A) ⟶ Y`, where `A` is a discrete valuation ring or a field and
-`K` is its field of fractions. The source point of `Spec(K) ⟶ X` may be taken of étale-local
-codimension `0`, with `K` the residue field of a point of a scheme étale over `X`. -/
-@[stacks 0CMC]
-theorem exists_dvrOrFieldValuativeCommSqAt_of_mem_closure_range
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [FiniteType f] [IsLocallyNoetherian Y]
-    {y : Points Y} {τ : TopologicalSpace (Points Y)}
-    (hτ : IsPointsTopology Y τ)
-    (hy : y ∈ @closure (Points Y) τ (Set.range (Points.map f))) :
-    ∃ sq : DvrOrFieldValuativeCommSqAt f, sq.closedPointImage = y :=
-  sorry
-
 
 end AlgebraicGeometry.AlgebraicSpace

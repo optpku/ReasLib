@@ -13,7 +13,4 @@ import StacksCheckRecall
 
 /- Lemma 20.11.11 (02N5): pushforward along a flat morphism of ringed spaces preserves
 injective module sheaves. -/
-@[stacks 02N5]
-#check @AlgebraicGeometry.RingedSpace.Hom.IsFlat.injective_pushforward
 
-#check @AlgebraicGeometry.RingedSpace.Hom.IsFlat.pushforwardPreservesInjectives

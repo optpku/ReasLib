@@ -19,10 +19,5 @@ namespace CategoryTheory.SimplicialObject
 variable {Y : SimplicialObject TopCat.{u}} {X : TopCat.{u}} (a : Y ⟶ constSpace X)
 
 /- The open preimage of an augmentation and restriction of abelian sheaves to it. -/
-#check (CategoryTheory.SimplicialObject.augmentationPreimage a :
-  Opens X → SimplicialObject TopCat.{u})
-#check (CategoryTheory.SimplicialObject.restrictAugmentationPreimage a :
-  (V : Opens X) → Sheaf (zariskiTopology Y) AddCommGrpCat.{u} ⥤
-    Sheaf (zariskiTopology (augmentationPreimage a V)) AddCommGrpCat.{u})
 
 end CategoryTheory.SimplicialObject

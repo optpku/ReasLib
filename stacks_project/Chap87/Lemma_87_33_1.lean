@@ -26,10 +26,4 @@ universe u
 /- Lemma 87.33.1: Let `S` be a scheme. Let `A` be a weakly admissible
 topological `S`-algebra. Let `X` be an affine scheme over `S`. Then the
 natural map `Mor_S(Spec(A), X) ⟶ Mor_S(Spf(A), X)` is bijective. -/
-@[stacks 0AQF] #check (AlgebraicGeometry.AffineFormalAlgebraicSpace.specHomToSpfHom_bijective :
-  ∀ {A : Type u} [CommRing A] [TopologicalSpace A]
-    [TopologicalRing.IsWeaklyAdmissibleRing A] {S : Scheme.{u}}
-    (structureHom : Spec (.of A) ⟶ S)
-    [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)]
-    {X : Over S} [IsAffine X.left],
-    Function.Bijective (specHomToSpfHom structureHom X))
+

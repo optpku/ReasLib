@@ -35,11 +35,6 @@ variable [Algebra S A] [Algebra S B]
 variable [Group G] [MulSemiringAction G B] [SMulCommClass G S B]
 variable [Finite G] [Algebra.IsInvariant S B G] [FaithfulSMul S B]
 
-/-- Flat base change makes the canonical map into right-action fixed tensors bijective. -/
-@[stacks 0BRH "flat invariant tensor fixed-point map is bijective"]
-theorem toFixed_bijective_of_flat [Module.Flat S A] :
-    Function.Bijective
-      (toFixed (S := S) (A := A) (B := B) (G := G)).toRingHom := sorry
 -- Proof strategy: install `Fintype.ofFinite G` and express the fixed subring of `B` as the
 -- equalizer of the inclusion and the action-difference map `b ↦ (g • b - b)`.  Tensor this
 -- exact equalizer sequence on the left by `A`; `Module.Flat.lTensor_exact` preserves exactness,

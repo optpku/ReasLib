@@ -25,11 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A surjective finite locally free morphism of algebraic spaces transfers the
-resolution property from its source to its target. -/
-theorem hasResolutionProperty_of_surjective_finiteLocallyFree {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Surjective f] [FiniteLocallyFree f]
-    (hX : SheafOfModules.HasResolutionProperty (structureSheaf X)) :
-    SheafOfModules.HasResolutionProperty (structureSheaf Y) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace

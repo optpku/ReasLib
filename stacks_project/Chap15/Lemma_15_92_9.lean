@@ -23,10 +23,7 @@ tensor model remain explicit because the ambient derived category does not selec
 
 /- Lemma 15.92.9 (0A6C):
 `RHom_A(A_f, RHom_A(A_g, K)) ≅ RHom_A(A_{fg}, K)`. -/
-@[stacks 0A6C "iterated localization-away derived internal Hom"]
-#check @CategoryTheory.DerivedCategory.localizationAwayT_mulIso
 
 /- The source comparison is the canonical product formula
 `A_f[0] ⊗ᴸ_A A_g[0] ≅ A_{fg}[0]`. -/
-@[stacks 0A6C "derived tensor of principal localizations"]
-#check @CategoryTheory.DerivedCategory.LocalizationAway.tensorIso
+

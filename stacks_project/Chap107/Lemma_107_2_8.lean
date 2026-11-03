@@ -34,17 +34,5 @@ ring to `X` at `x0`. If `O_{S,s}` is a G-ring, then there exist a smooth
 morphism `U ⟶ X` whose source is a scheme and a point `u0 ∈ U` with residue
 field `k` such that (1) `Spec(k) ⟶ U ⟶ X` coincides with `x0` and
 (2) `O_{U,u0}^∧ ≅ A`. -/
-@[stacks 0DR0] #check (AlgebraicGeometry.AlgebraicStack.exists_smooth_of_isVersalRing :
-    ∀ {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {X : GroupoidsOver S} [AlgebraicStack X]
-    [AlgebraicStack.LocallyOfFiniteType (baseProjection.{u + 1, u, u + 1} X)]
-    (x0 : FieldValuedPoint X)
-    [AlgebraicGeometry.LocallyOfFiniteType x0.structureHom]
-    (A : CompleteLocalSAlgebra S) [IsVersalRing x0 A] (s : S)
-    (hs : x0.structureHom (closedPoint x0.K) = s)
-    [IsGRing (S.presheaf.stalk s)],
-    ∃ (W : SmoothFiniteTypeObject x0.structureHom x0.fiberObj)
-      (φ : CompleteLocalSAlgebra.Hom A (completionSAlgebra W.toS W.u0)),
-      Function.Bijective φ.hom)
 
 end AlgebraicGeometry.AlgebraicStack

@@ -35,56 +35,6 @@ variable
 namespace Inertia
 namespace mapCompIso
 
-/-- The underlying forward arrow of the based-inertia composition comparison is the identity. -/
-@[simp, stacks 04Z4 "based inertia composition-comparison forward underlying arrow"]
-theorem app.hom.underlying
-    {S₃ : BasedCategory.{v₃, u₃} C}
-    (G : S₁ ⥤ᵇ S₂) (H : S₂ ⥤ᵇ S₃) (A : (inertia S₁).obj) :
-    CategoryTheory.RelativeInertia.hom (app G H A).hom =
-      𝟙 (((Inertia.map G ⋙ Inertia.map H).obj A).obj) := sorry
-
-/-- The underlying inverse arrow of the based-inertia composition comparison is the identity. -/
-@[simp, stacks 04Z4 "based inertia composition-comparison inverse underlying arrow"]
-theorem app.inv.underlying
-    {S₃ : BasedCategory.{v₃, u₃} C}
-    (G : S₁ ⥤ᵇ S₂) (H : S₂ ⥤ᵇ S₃) (A : (inertia S₁).obj) :
-    CategoryTheory.RelativeInertia.hom (app G H A).inv =
-      𝟙 (((Inertia.map G ⋙ Inertia.map H).obj A).obj) := sorry
-
-/-- The packaged forward composition comparison is vertical over the identity on the base. -/
-theorem hom.app.isHomLift
-    {S₃ : BasedCategory.{v₃, u₃} C}
-    (G : S₁ ⥤ᵇ S₂) (H : S₂ ⥤ᵇ S₃) (A : (inertia S₁).obj) :
-    (inertia S₃).p.IsHomLift
-      (𝟙 ((inertia S₁).p.obj A))
-      ((Inertia.mapCompIso G H).hom.toNatTrans.app A) := sorry
-
-/-- The packaged inverse composition comparison is vertical over the identity on the base. -/
-theorem inv.app.isHomLift
-    {S₃ : BasedCategory.{v₃, u₃} C}
-    (G : S₁ ⥤ᵇ S₂) (H : S₂ ⥤ᵇ S₃) (A : (inertia S₁).obj) :
-    (inertia S₃).p.IsHomLift
-      (𝟙 ((inertia S₁).p.obj A))
-      ((Inertia.mapCompIso G H).inv.toNatTrans.app A) := sorry
-
-/-- The forward component of the based-inertia composition comparison is its explicit objectwise
-comparison. -/
-@[simp, stacks 04Z4 "based inertia composition-comparison forward component"]
-theorem hom.app
-    {S₃ : BasedCategory.{v₃, u₃} C}
-    (G : S₁ ⥤ᵇ S₂) (H : S₂ ⥤ᵇ S₃) (A : (inertia S₁).obj) :
-    (Inertia.mapCompIso G H).hom.toNatTrans.app A =
-      (app G H A).hom := sorry
-
-/-- The inverse component of the based-inertia composition comparison is the inverse explicit
-objectwise comparison. -/
-@[simp, stacks 04Z4 "based inertia composition-comparison inverse component"]
-theorem inv.app
-    {S₃ : BasedCategory.{v₃, u₃} C}
-    (G : S₁ ⥤ᵇ S₂) (H : S₂ ⥤ᵇ S₃) (A : (inertia S₁).obj) :
-    (Inertia.mapCompIso G H).inv.toNatTrans.app A =
-      (app G H A).inv := sorry
-
 end mapCompIso
 
 end Inertia

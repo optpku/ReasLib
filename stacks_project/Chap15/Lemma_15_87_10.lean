@@ -21,4 +21,4 @@ import StacksCheckRecall
 derived limit is the shared consequence `CategoryTheory.IsDerivedLimit.cohomologyShortExact` of
 its derived-limit witness. Its left term is the canonical `DerivedLimit.R1` of the preceding
 cohomology tower. -/
-@[stacks 07KY] #check @CategoryTheory.IsDerivedLimit.cohomologyShortExact
+

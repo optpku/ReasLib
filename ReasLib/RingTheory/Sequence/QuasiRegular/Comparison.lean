@@ -26,11 +26,4 @@ namespace RingTheory.Sequence.IsQuasiRegularSequence
 
 variable {R : Type u} [CommRing R]
 
-/-- A finite sequence is quasi-regular exactly when its quotient-Rees
-associated-graded map `(R / I)[X_1, …, X_n] → gr_I(R)` is bijective. -/
-@[stacks 061P "quotient-Rees characterization of quasi-regular sequences"]
-theorem quotientRees_iff (rs : List R) :
-    IsQuasiRegularSequence rs ↔
-      Function.Bijective (QuasiRegular.sequenceAssociatedGradedMap rs) := sorry
-
 end RingTheory.Sequence.IsQuasiRegularSequence

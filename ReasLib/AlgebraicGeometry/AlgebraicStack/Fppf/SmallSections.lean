@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidsOver
 
-/-- Morphisms between algebraic stacks have small fppf sheaf sections, by
-restricting the same presheaf to the étale topology and using its atlas certificate. -/
-instance hasSmallAssociatedFppfTypeSections_of_algebraicStack {S : Scheme.{u}}
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) :
-    HasSmallAssociatedTypeSections f StandardTopology.fppf where
-  small F Z := AlgebraicStack.EtaleSmallSections.sectionsSmall f
-    ⟨F.obj, Presheaf.IsSheaf.of_le (etaleTopology_le_fppfTopology X) F.property⟩ Z.unop
-
 end AlgebraicGeometry.GroupoidsOver

@@ -33,12 +33,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}}
 
-#check (pullbackCongr : ∀ {X Y : AlgebraicSpace S} {f g : X ⟶ Y} (h : f = g),
-    pullback f ≅ pullback g)
-
-#check (pullbackCongr_hom_app :
-    ∀ {X Y : AlgebraicSpace S} {f g : X ⟶ Y} (h : f = g) (ℱ : Y.Modules),
-      (pullbackCongr h).hom.app ℱ =
-        eqToHom (congrArg (fun φ ↦ (pullback φ).obj ℱ) h))
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

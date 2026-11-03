@@ -28,18 +28,7 @@ namespace CochainComplex.Minus
 
 variable (A : Type u) [Category.{v} A] [Preadditive A] [CategoryWithHomology A]
 
-/-- The localizer from bounded-above complexes to all complexes has an additive underlying
-functor. -/
-@[stacks 0643 "additivity of the bounded-above localizer"]
-instance localizerFunctorAdditive : (localizer A).functor.Additive := sorry
-
 namespace TermsIn
-
-/-- The localizer from termwise-`P` bounded-above complexes to bounded-above complexes has an
-additive underlying functor. -/
-@[stacks 0643 "additivity of the termwise bounded-above localizer"]
-instance localizerOnMinusFunctorAdditive (P : ObjectProperty A) :
-    (localizerOnMinus A P).functor.Additive := sorry
 
 end TermsIn
 

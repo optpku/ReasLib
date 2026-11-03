@@ -25,21 +25,6 @@ namespace Iso
 
 universe v u
 
-/-- Transporting morphisms along isomorphisms on source and target preserves addition. -/
-theorem homCongr_add
-    {C : Type u} [Category.{v} C] [Preadditive C] {X Y X₁ Y₁ : C}
-    (eX : X ≅ X₁) (eY : Y ≅ Y₁) (f g : X ⟶ Y) :
-    eX.homCongr eY (f + g) = eX.homCongr eY f + eX.homCongr eY g := sorry
-
-/-- Isomorphisms on source and target induce an additive equivalence on the corresponding Hom
-groups. -/
-noncomputable def homCongrAddEquiv
-    {C : Type u} [Category.{v} C] [Preadditive C] {X Y X₁ Y₁ : C}
-    (eX : X ≅ X₁) (eY : Y ≅ Y₁) :
-    (X ⟶ Y) ≃+ (X₁ ⟶ Y₁) :=
-  { toEquiv := eX.homCongr eY
-    map_add' := homCongr_add eX eY }
-
 end Iso
 
 end CategoryTheory

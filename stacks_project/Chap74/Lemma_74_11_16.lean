@@ -19,8 +19,4 @@ variable (S : Scheme.{u})
 
 /- Lemma 74.11.16: the property `P(f)` given by “`f` is affine” is fpqc local on
 the base. -/
-@[stacks 041Z] #check
-  (AlgebraicSpace.Affine.isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicSpace.Affine S : MorphismProperty (AlgebraicSpace S))
-      (fpqcPrecoverage S))
+

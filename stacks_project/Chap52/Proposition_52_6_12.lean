@@ -30,10 +30,5 @@ variable {O : Sheaf J CommRingCat.{u}}
 /- Proposition 52.6.12: Let (C, O) be a ringed site. Let I ⊆ O be a finite-type
 sheaf of ideals. There exists a left adjoint to the inclusion functor
 D_comp(O) → D(O). -/
-@[stacks 099F] #check
-  (RingedSite.Hom.ModuleDerived.Completion.inclusionIsRightAdjoint.{u, u, u} :
-    ∀ (I : Subobject (unitModule J O))
-      [hI : (I : ringedSiteModuleCategory J O).IsFiniteType],
-      (derivedCompleteObjectProperty.{u, u, u, u} I).ι.IsRightAdjoint)
 
 end RingedSite.Hom.ModuleDerived

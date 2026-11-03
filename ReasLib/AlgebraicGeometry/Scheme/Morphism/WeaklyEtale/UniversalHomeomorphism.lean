@@ -19,8 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.WeaklyEtale
 
-/-- A weakly étale universal homeomorphism of schemes is an isomorphism. -/
-instance (priority := 900) instIsIsoOfUniversalHomeomorphism {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [WeaklyEtale f] [UniversalHomeomorphism f] : IsIso f := sorry
-
 end AlgebraicGeometry.WeaklyEtale

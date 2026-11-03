@@ -20,5 +20,4 @@ import StacksCheckRecall
 open CategoryTheory
 
 /- Lemma 15.80.4 (0FXK): a cohomology gap in a perfect complex splits its truncation triangle. -/
-@[stacks 0FXK "Lemma 15.80.4"]
-#check @exists_truncation_gap_biprod_of_isPerfect_of_homology_vanishing
+

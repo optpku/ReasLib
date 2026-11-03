@@ -42,27 +42,7 @@ noncomputable def componentIso (S : ShortComplex (J ⥤ C)) (j : J) :
 
 namespace componentIso
 
-/-- The pointwise homology comparisons are natural in the diagram index. -/
-theorem naturality (S : ShortComplex (J ⥤ C)) {i j : J} (f : i ⟶ j) :
-    S.homology.map f ≫ (componentIso S j).hom =
-      (componentIso S i).hom ≫
-        (homologyFunctor C).map (((functorEquivalence J C).functor.obj S).map f) := sorry
-
 end componentIso
-
-/-- Homology in the functor category is canonically the pointwise homology diagram. -/
-noncomputable def diagramIso (S : ShortComplex (J ⥤ C)) :
-    S.homology ≅
-      (functorEquivalence J C).functor.obj S ⋙ homologyFunctor C :=
-  NatIso.ofComponents (componentIso S) (componentIso.naturality S)
-
-/-- For a diagram of short complexes, the homology of its owner under `functorEquivalence` is
-canonically the original diagram followed by `homologyFunctor C`. -/
-noncomputable def comparisonIso (S : J ⥤ ShortComplex C) :
-    ((functorEquivalence J C).inverse.obj S).homology ≅ S ⋙ homologyFunctor C :=
-  diagramIso ((functorEquivalence J C).inverse.obj S) ≪≫
-    Functor.isoWhiskerRight
-      ((functorEquivalence J C).counitIso.app S) (homologyFunctor C)
 
 end DiagramHomology
 

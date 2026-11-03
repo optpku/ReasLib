@@ -148,50 +148,6 @@ noncomputable def MeromorphicFunctionField.mk (f : X → ℂ)
   (↑(⟨f, hf⟩ : MeromorphicFunctionField.Representative.subalgebra X) :
     RingCon.Quotient (MeromorphicFunctionField.Representative.con X))
 
-/-- Equality of meromorphic classes is exactly codiscrete equality of representatives. -/
-theorem MeromorphicFunctionField.mk_eq_mk_iff {f g : X → ℂ}
-    {hf : MeromorphicFunctionField.IsMeromorphic X f}
-    {hg : MeromorphicFunctionField.IsMeromorphic X g} :
-    MeromorphicFunctionField.mk X f hf = MeromorphicFunctionField.mk X g hg ↔
-      f =ᶠ[Filter.codiscrete X] g := sorry
-
-/-- Prove a property of a meromorphic class by proving it for every meromorphic representative. -/
-protected theorem MeromorphicFunctionField.inductionOn
-    {P : MeromorphicFunctionField X → Prop} (a : MeromorphicFunctionField X)
-    (h : ∀ f : X → ℂ, ∀ hf : MeromorphicFunctionField.IsMeromorphic X f,
-      P (MeromorphicFunctionField.mk X f hf)) :
-    P a := sorry
-
-/-- The zero representative defines zero in the meromorphic function field. -/
-@[simp]
-theorem MeromorphicFunctionField.mk_zero :
-    MeromorphicFunctionField.mk X 0
-      (MeromorphicFunctionField.IsMeromorphic.const X 0) = 0 := sorry
-
-/-- The one representative defines one in the meromorphic function field. -/
-@[simp]
-theorem MeromorphicFunctionField.mk_one :
-    MeromorphicFunctionField.mk X 1
-      (MeromorphicFunctionField.IsMeromorphic.const X 1) = 1 := sorry
-
-/-- Taking quotient classes commutes with addition of meromorphic representatives. -/
-@[simp]
-theorem MeromorphicFunctionField.mk_add {f g : X → ℂ}
-    (hf : MeromorphicFunctionField.IsMeromorphic X f)
-    (hg : MeromorphicFunctionField.IsMeromorphic X g) :
-    MeromorphicFunctionField.mk X (f + g)
-      (MeromorphicFunctionField.IsMeromorphic.add X hf hg) =
-      MeromorphicFunctionField.mk X f hf + MeromorphicFunctionField.mk X g hg := sorry
-
-/-- Taking quotient classes commutes with multiplication of meromorphic representatives. -/
-@[simp]
-theorem MeromorphicFunctionField.mk_mul {f g : X → ℂ}
-    (hf : MeromorphicFunctionField.IsMeromorphic X f)
-    (hg : MeromorphicFunctionField.IsMeromorphic X g) :
-    MeromorphicFunctionField.mk X (f * g)
-      (MeromorphicFunctionField.IsMeromorphic.mul X hf hg) =
-      MeromorphicFunctionField.mk X f hf * MeromorphicFunctionField.mk X g hg := sorry
-
 omit [IsManifold 𝓘(ℂ) 1 X] in
 /-- Meromorphic representatives that agree on the codiscrete filter define the same element of
 the meromorphic function field. -/
@@ -473,13 +429,5 @@ theorem MeromorphicFunctionField.isUnit_or_eq_zero (f : ℂ(X)) :
 canonical field structure. -/
 noncomputable instance : Field (MeromorphicFunctionField X) :=
   Field.ofIsUnitOrEqZero fun f ↦ MeromorphicFunctionField.isUnit_or_eq_zero X f
-
-/-- Taking quotient classes commutes with pointwise inversion of representatives. -/
-@[simp]
-theorem MeromorphicFunctionField.mk_inv {f : X → ℂ}
-    (hf : MeromorphicFunctionField.IsMeromorphic X f) :
-    MeromorphicFunctionField.mk X f⁻¹
-      (MeromorphicFunctionField.IsMeromorphic.inv X hf) =
-      (MeromorphicFunctionField.mk X f hf)⁻¹ := sorry
 
 end

@@ -46,43 +46,6 @@ abbrev sheafifiedRepresentableHomEquiv
     (J.sheafifiedRepresentable U ⟶ F) ≃ F.obj.obj (op U) :=
   J.uliftSheafifiedRepresentableHomEquiv F U
 
-/-- The Hom/sections equivalence commutes with postcomposition by a sheaf morphism. -/
-theorem uliftSheafifiedRepresentableHomEquiv_comp
-    [HasWeakSheafify J (Type (max w u v))]
-    {F G : Sheaf J (Type (max w u v))} {U : C}
-    (alpha : J.uliftSheafifiedRepresentable U ⟶ F) (beta : F ⟶ G) :
-    J.uliftSheafifiedRepresentableHomEquiv G U (alpha ≫ beta) =
-      beta.hom.app (op U) (J.uliftSheafifiedRepresentableHomEquiv F U alpha) := sorry
-
-/-- The ambient-universe Hom/sections equivalence commutes with postcomposition by a sheaf
-morphism. -/
-theorem sheafifiedRepresentableHomEquiv_comp
-    [HasWeakSheafify J (Type (max u v))]
-    {F G : Sheaf J (Type (max u v))} {U : C}
-    (alpha : J.sheafifiedRepresentable U ⟶ F) (beta : F ⟶ G) :
-    J.sheafifiedRepresentableHomEquiv G U (alpha ≫ beta) =
-      beta.hom.app (op U) (J.sheafifiedRepresentableHomEquiv F U alpha) := sorry
-
-/-- The Hom/sections equivalence commutes with restriction along a morphism of representing
-objects. -/
-theorem uliftSheafifiedRepresentableHomEquiv_naturality
-    [HasWeakSheafify J (Type (max w u v))]
-    {U V : C} (f : V ⟶ U) (F : Sheaf J (Type (max w u v)))
-    (alpha : J.uliftSheafifiedRepresentable U ⟶ F) :
-    J.uliftSheafifiedRepresentableHomEquiv F V
-        (J.uliftSheafifiedRepresentableMap f ≫ alpha) =
-      F.obj.map f.op (J.uliftSheafifiedRepresentableHomEquiv F U alpha) := sorry
-
-/-- The ambient-universe Hom/sections equivalence commutes with restriction along a morphism of
-representing objects. -/
-theorem sheafifiedRepresentableHomEquiv_naturality
-    [HasWeakSheafify J (Type (max u v))]
-    {U V : C} (f : V ⟶ U) (F : Sheaf J (Type (max u v)))
-    (alpha : J.sheafifiedRepresentable U ⟶ F) :
-    J.sheafifiedRepresentableHomEquiv F V
-        (J.sheafifiedRepresentableMap f ≫ alpha) =
-      F.obj.map f.op (J.sheafifiedRepresentableHomEquiv F U alpha) := sorry
-
 end
 
 end CategoryTheory.GrothendieckTopology

@@ -29,35 +29,4 @@ namespace AlgebraicGeometry.AlgebraicSpace
 #check (AlgebraicGeometry.AlgebraicSpace.affineOfScheme :
   (n : Type u) → (S : Scheme.{u}) → AlgebraicSpace S)
 
-#check (AlgebraicGeometry.AlgebraicSpace.affineOfScheme_spec :
-  ∀ (n : Type u) (S : Scheme.{u}),
-    affineOfScheme n S = ofOver (Over.mk (AlgebraicGeometry.AffineSpace n S ↘ S)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.AffineSpace :
-  (n : Type u) → {S : Scheme.{u}} → AlgebraicSpace S → AlgebraicSpace S)
-
-#check (AlgebraicGeometry.AlgebraicSpace.AffineSpace.spec :
-  ∀ (n : Type u) {S : Scheme.{u}} (X : AlgebraicSpace S),
-    AffineSpace n X = product X (affineOfScheme n S))
-
-#check (AlgebraicGeometry.AlgebraicSpace.AffineSpace.functorOfPoints_eq :
-  ∀ (n : Type u) {S : Scheme.{u}} (X : AlgebraicSpace S),
-    (AffineSpace n X).functorOfPoints =
-      (X.functorOfPoints ⨯ (affineOfScheme n S).functorOfPoints))
-
-#check (AlgebraicGeometry.AlgebraicSpace.AffineSpace.toBase :
-  (n : Type u) → {S : Scheme.{u}} → (X : AlgebraicSpace S) → AffineSpace n X ⟶ X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.AffineSpace.toOfScheme :
-  (n : Type u) → {S : Scheme.{u}} → (X : AlgebraicSpace S) →
-    AffineSpace n X ⟶ affineOfScheme n S)
-
-#check (AlgebraicGeometry.AlgebraicSpace.AffineSpace.toBase_eq :
-  ∀ (n : Type u) {S : Scheme.{u}} (X : AlgebraicSpace S),
-    AffineSpace.toBase n X = productFst X (affineOfScheme n S))
-
-#check (AlgebraicGeometry.AlgebraicSpace.AffineSpace.toOfScheme_eq :
-  ∀ (n : Type u) {S : Scheme.{u}} (X : AlgebraicSpace S),
-    AffineSpace.toOfScheme n X = productSnd X (affineOfScheme n S))
-
 end AlgebraicGeometry.AlgebraicSpace

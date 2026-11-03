@@ -17,4 +17,4 @@ stratification predicate. -/
 #check IsStratification
 
 /- Empty indexed strata are discarded by the canonical locally closed partition view. -/
-#check IsStratification.toLocallyClosedPartition
+

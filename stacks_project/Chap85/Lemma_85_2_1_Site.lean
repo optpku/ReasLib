@@ -21,7 +21,6 @@ variable {C : Type u} [Category.{v} C] (F : C ⥤ TopCat.{w})
 #check (precoverage F : Precoverage (DiagramOpens F))
 #check (coverings F : ∀ U : DiagramOpens F, Set (PreZeroHypercover U))
 #check (topology F : GrothendieckTopology (DiagramOpens F))
-#check (@ofArrows_mem_precoverage_iff C _ F)
 
 end TopCat.DiagramOpens
 
@@ -35,7 +34,5 @@ namespace CategoryTheory.SimplicialObject
     ∀ U : zariskiSite X, Set (PreZeroHypercover U))
 #check (zariskiTopology : ∀ {u}, (X : SimplicialObject TopCat.{u}) →
   GrothendieckTopology (zariskiSite X))
-#check (instZariskiCoveringsIsSite : ∀ {u} (X : SimplicialObject TopCat.{u}),
-  PreZeroHypercover.IsSite (zariskiCoverings X))
 
 end CategoryTheory.SimplicialObject

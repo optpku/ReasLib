@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.42.4 (0H7T): Cohen-Macaulayness ascends along a regular ring map with Noetherian
 target. -/
-@[stacks 0H7T]
-#check @RingHom.Regular.cohenMacaulayRing
+

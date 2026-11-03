@@ -35,37 +35,4 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
-/-- The canonical tensor product on scheme modules, specialized from the commutative-ringed-site
-construction because typeclass search does not unfold `Scheme.Modules` automatically. -/
-@[instance_reducible, instance, stacks 03L6 "canonical tensor product on scheme modules"]
-noncomputable def instMonoidalCategory (X : Scheme.{u}) :
-    MonoidalCategory X.Modules :=
-  RingedSpace.modulesMonoidalCategory X.toRingedSpace
-
-/-- The canonical tensor symmetry on scheme modules, specialized from the same ringed-site
-owner. -/
-@[instance_reducible, instance, stacks 03L6 "canonical symmetry on scheme modules"]
-noncomputable def instSymmetricCategory (X : Scheme.{u}) :
-    SymmetricCategory X.Modules :=
-  RingedSpace.modulesSymmetricCategory X.toRingedSpace
-
-/-- The tensor product of scheme modules is additive in both variables. -/
-@[instance, stacks 03EP "additive tensor product on scheme modules"]
-theorem instMonoidalPreadditive (X : Scheme.{u}) :
-    MonoidalPreadditive X.Modules :=
-  SheafOfModules.RingedSite.monoidalPreadditive
-    (J := Opens.grothendieckTopology X.toTopCat) (O := X.𝒪)
-
-/-- The canonical closed structure on scheme modules.  Its right adjoints are the explicit local
-internal-Hom functors constructed for the underlying commutative ringed site. -/
-@[instance_reducible, instance, stacks 03EM "canonical internal Hom on scheme modules"]
-noncomputable def instMonoidalClosed (X : Scheme.{u}) :
-    MonoidalClosed X.Modules :=
-  SheafOfModules.RingedSite.InternalHom.monoidalClosed
-    (J := Opens.grothendieckTopology X.toTopCat) X.𝒪
-
-/-- The internal Hom of two scheme modules, specialized from the canonical closed structure. -/
-noncomputable abbrev internalHom (ℱ 𝒢 : X.Modules) : X.Modules :=
-  (ihom ℱ).obj 𝒢
-
 end AlgebraicGeometry.Scheme.Modules

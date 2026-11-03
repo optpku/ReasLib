@@ -18,8 +18,5 @@ quotient predicate.
 @stack 0526
 -/
 
-@[stacks 0526 "Lemma 15.20.1"]
-#check @Ideal.IsClosedFiberFlatQuotient.exists_isLeast
-
 @[stacks 0526 "closed-fiber flat quotient ideal"]
 #check @Ideal.IsClosedFiberFlatQuotient

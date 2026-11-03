@@ -34,21 +34,4 @@ class IsCountablyIndexed (R : Type u) [CommRing R] [TopologicalSpace R] : Prop w
       (∀ n, IsOpen (I n : Set R)) ∧
         (nhds (0 : R)).HasBasis (fun _ : ℕ => True) (fun n => (I n : Set R))
 
-/-- A countable family of open ideals forming a neighborhood basis at `0` makes the ring
-countably indexed. -/
-theorem IsCountablyIndexed.of_hasBasis {I : ℕ → Ideal R} (hI : ∀ n, IsOpen (I n : Set R))
-    (hbasis : (nhds (0 : R)).HasBasis (fun _ : ℕ => True) (fun n => (I n : Set R))) :
-    IsCountablyIndexed R := sorry
-
-/-- Under a linear topology, countable indexing is equivalent to countably generated
-neighborhoods of `0`. -/
-theorem isCountablyIndexed_iff_nhds_isCountablyGenerated
-    [IsTopologicalRing R] [IsLinearTopology R R] :
-    IsCountablyIndexed R ↔ (nhds (0 : R)).IsCountablyGenerated := sorry
-
-/-- A linearly topologized ring with countably generated neighborhoods of `0` is countably
-indexed. -/
-instance instIsCountablyIndexed [IsTopologicalRing R] [IsLinearTopology R R]
-    [(nhds (0 : R)).IsCountablyGenerated] : IsCountablyIndexed R := sorry
-
 end TopologicalRing

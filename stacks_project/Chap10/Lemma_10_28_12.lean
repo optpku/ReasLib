@@ -21,11 +21,3 @@ second clause and its symmetric companion are owned by `IsDomain`.
 @stack 05KI
 -/
 
-@[stacks 05KI "(1), maximal ideal avoiding nonzerodivisors"]
-#check @Ideal.isPrime_of_maximal_disjoint_nonZeroDivisors
-
-@[stacks 05KI "(2), domain criterion"]
-#check @IsDomain.of_prime_contains_nonZeroDivisor
-
-@[stacks 05KI "domain criterion iff"]
-#check @IsDomain.iff_prime_contains_nonZeroDivisor

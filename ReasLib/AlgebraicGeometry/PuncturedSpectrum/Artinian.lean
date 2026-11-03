@@ -21,12 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.PuncturedSpectrum
 
-/-- Positive-degree cohomology of a coherent module on the punctured spectrum of a
-Noetherian local ring is Artinian over the ring, with scalars induced by the inclusion. -/
-instance instIsArtinianCohomologySucc
-    (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    (F : (PuncturedSpectrum.scheme A).Modules) [F.IsCoherent] (i : ℕ) :
-    IsArtinian A
-      (Scheme.Hom.cohomology (PuncturedSpectrum.puncturedOpen A).ι F (i + 1)) := sorry
-
 end AlgebraicGeometry.PuncturedSpectrum

@@ -25,15 +25,8 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.28.5: A morphism of algebraic spaces which is locally of finite
 presentation is locally of finite type. -/
-@[stacks 0464] #check
-  (AlgebraicGeometry.AlgebraicSpace.locallyOfFiniteType_of_locallyOfFinitePresentation :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      [LocallyOfFinitePresentation f] → LocallyOfFiniteType f)
 
 /- A morphism of algebraic spaces of finite presentation is
 of finite type. -/
-#check (AlgebraicGeometry.AlgebraicSpace.finiteType_of_finitePresentation :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    [FinitePresentation f] → FiniteType f)
 
 end AlgebraicGeometry.AlgebraicSpace

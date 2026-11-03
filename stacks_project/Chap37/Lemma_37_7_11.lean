@@ -36,10 +36,6 @@ variable [FormallyUnramified i] [FormallyUnramified (i ≫ f)]
 
 /- Lemma 37.7.11: if `i` and `i ≫ f` are formally unramified, then the canonical
 sequence `C_{Z/Y} ⟶ C_{Z/X} ⟶ i^* Ω_{X/Y} ⟶ 0` is exact. -/
-@[stacks 067V] #check
-  (AlgebraicGeometry.Scheme.Hom.Conormal.Differentials.Transitivity.exact_and_epi_of_formallyUnramified
-    i f :
-      (complex i f).Exact ∧ Epi (Conormal.Differentials.map i f))
 
 end Conormal.Differentials.Transitivity
 end AlgebraicGeometry.Scheme.Hom

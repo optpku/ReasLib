@@ -106,11 +106,6 @@ def code (F : SetIndexedFamily.{w} target) : ZFSet.{max u v w} :=
               (Σ A : C, Σ B : C, A ⟶ B) → Prop)
             ⟨F.X i, target, F.f i⟩))))))
 
-/-- The set encoding distinguishes complete families, including their targets and indices. -/
-theorem code_injective :
-    Function.Injective (fun F : Σ target : C, SetIndexedFamily.{w} target => F.2.code) :=
-  sorry
-
 /-- A collection of set-indexed families is a site when singleton isomorphisms cover,
 composites of coverings cover, and covering families admit covering pullbacks. -/
 def IsSite (Cov : ∀ target : C, Set (SetIndexedFamily.{w} target)) : Prop :=

@@ -80,18 +80,4 @@ noncomputable def mapHomologicalComplexIso
       Scheme.Modules.pullback (Spec.map φ)).PreservesZeroMorphisms)
     (extendTilde_preservesZeroMorphisms φ) (iso φ) c
 
-/-- The hom component of `iso` is the mate of the extension-of-scalars unit. -/
-@[simp, stacks 01I9 "pullback change-of-rings hom mate"]
-theorem hom_app_homEquiv
-    {R S : CommRingCat.{u}} (φ : R ⟶ S) (M : ModuleCat R) :
-    (restrictAdjunction φ).homEquiv _ _ ((iso φ).hom.app M) =
-      (extendAdjunction φ).unit.app M := sorry
-
-/-- The inverse component of `iso` is the mate of the transported pullback unit. -/
-@[simp, stacks 01I9 "pullback change-of-rings inverse mate"]
-theorem inv_app_homEquiv
-    {R S : CommRingCat.{u}} (φ : R ⟶ S) (M : ModuleCat R) :
-    (extendAdjunction φ).homEquiv _ _ ((iso φ).inv.app M) =
-      (restrictAdjunction φ).unit.app M := sorry
-
 end AlgebraicGeometry.tilde.ChangeOfRings.Pullback

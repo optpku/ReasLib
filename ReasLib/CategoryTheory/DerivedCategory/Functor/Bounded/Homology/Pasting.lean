@@ -76,29 +76,6 @@ def pasteIso
 
 namespace pasteIso
 
-/-- A pasted homology comparison consists objectwise of the inverse homology
-factor, the inverse localization comparison, and the forward quotient
-comparison. -/
-@[simp, stacks 015H "components of pasted localization-homology comparisons"]
-theorem app
-    {M : X ⥤ Y} {S : X ⥤ K₀} {R : Y ⥤ K} {T : K₀ ⥤ K}
-    {J : Y ⥤ C} {JK : K ⥤ K'} {R₀ : C ⥤ K'}
-    {Qh : K ⥤ D} {I : D ⥤ E} {Qh₀ : K' ⥤ E} {Q : C ⥤ E}
-    {Hc : C ⥤ Z} {Hd : E ⥤ Z}
-    (mapQuotientSq : CatCommSq M S R T)
-    (quotientInclusionSq : CatCommSq R J JK R₀)
-    (derivedInclusionSq : CatCommSq Qh JK I Qh₀)
-    (ambientLocalizationIso : R₀ ⋙ Qh₀ ≅ Q)
-    (factors : Q ⋙ Hd ≅ Hc) (x : X) :
-    (pasteIso mapQuotientSq quotientInclusionSq derivedInclusionSq
-      ambientLocalizationIso factors).app x =
-        factors.symm.app (J.obj (M.obj x)) ≪≫
-          Hd.mapIso
-            (((CatCommSq.hComp' quotientInclusionSq derivedInclusionSq).iso ≪≫
-              Functor.isoWhiskerLeft J ambientLocalizationIso).symm.app
-                (M.obj x)) ≪≫
-          ((Qh ⋙ I) ⋙ Hd).mapIso (mapQuotientSq.iso.app x) := sorry
-
 end pasteIso
 
 end CategoryTheory.Functor.HomologyComparison

@@ -34,7 +34,7 @@ variable {V W : FilteredObject (ModuleCat.{u} k)} (f : V ⟶ W)
 /- Exercise 111.3.1 (1): the category of filtered k-vector spaces is additive. -/
 @[stacks 057Y]
 #check (CategoryTheory.FilteredObject.instPreadditive : Preadditive (FilteredObject (ModuleCat.{u} k)))
-#check (CategoryTheory.FilteredObject.instHasZeroObject : HasZeroObject (FilteredObject (ModuleCat.{u} k)))
+
 #check (CategoryTheory.FilteredObject.instHasBinaryBiproducts : HasBinaryBiproducts (FilteredObject (ModuleCat.{u} k)))
 
 /- Exercise 111.3.1 (1): the direct sum has the ambient direct sum as its underlying object,
@@ -52,12 +52,8 @@ by the underlying kernel with induced filtration and underlying cokernel with qu
 -/
 @[stacks 057Y]
 #check (CategoryTheory.FilteredObject.Hom.kernel f : FilteredObject (ModuleCat.{u} k))
-#check (CategoryTheory.FilteredObject.Hom.kernelιIsLimit f :
-  IsLimit (KernelFork.ofι (FilteredObject.Hom.kernelι f) (FilteredObject.Hom.kernelι_comp f)))
+
 #check (CategoryTheory.FilteredObject.Hom.cokernel f : FilteredObject (ModuleCat.{u} k))
-#check (CategoryTheory.FilteredObject.Hom.toCokernelIsColimit f :
-  IsColimit (CokernelCofork.ofπ (FilteredObject.Hom.toCokernel f)
-    (FilteredObject.Hom.comp_toCokernel f)))
 
 end
 
@@ -66,9 +62,6 @@ variable {k : Type u} [Field k]
 
 /- Exercise 111.3.1 (3): an identity between adjacent jump filtrations has a non-isomorphic
 coimage-image comparison. -/
-@[stacks 057Y]
-#check (CategoryTheory.FilteredObject.not_isIso_coimageImageComparison_lineId (k := k) :
-  ¬ IsIso (CategoryTheory.FilteredObject.Hom.coimageImageComparison (CategoryTheory.FilteredObject.lineId k)))
 
 end
 

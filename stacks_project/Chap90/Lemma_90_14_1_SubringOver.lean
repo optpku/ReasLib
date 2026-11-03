@@ -22,9 +22,3 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
   [Module.Finite Λ k]
 variable {F : Type v} [Category.{w} F]
 
-#check (CategoryTheory.Functor.SubringOver.mk :
-  ∀ {x left : F} {p : F ⥤ ArtinianLocalAlgCat Λ k} (φ : left ⟶ x),
-    Function.Injective (p.map φ).hom → SubringOver p x)
-
-#check (CategoryTheory.Functor.SubringOver.IsMinimal :
-  {p : F ⥤ ArtinianLocalAlgCat Λ k} → {x : F} → SubringOver p x → Prop)

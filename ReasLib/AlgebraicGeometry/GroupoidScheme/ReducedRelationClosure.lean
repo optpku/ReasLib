@@ -33,12 +33,4 @@ noncomputable def reducedRelationClosureComposition {S : Scheme.{u}} (G : Groupo
     (Limits.pullback.fst (i ≫ prod.snd) (i ≫ prod.fst) ≫ i ≫ prod.fst)
     (Limits.pullback.snd (i ≫ prod.snd) (i ≫ prod.fst) ≫ i ≫ prod.snd)
 
-/-- If the object scheme is isomorphic to the spectrum of a field, the outer-pair morphism
-on composable pairs in the reduced relation closure lands set-theoretically in that closure. -/
-theorem reducedRelationClosureComposition_range_subset
-    {S : Scheme.{u}} {k : Type u} [Field k] (G : GroupoidScheme S)
-    (eU : Spec (CommRingCat.of k) ≅ G.U.left) :
-    Set.range (reducedRelationClosureComposition G).left ⊆
-      Set.range (Scheme.Hom.reducedImageClosureιOver G.toPreRelation.hom).left := sorry
-
 end AlgebraicGeometry.GroupoidScheme

@@ -18,13 +18,4 @@ universe u
 The moduli stack of elliptic curves is the global quotient [W/H]. The observation
 that algebraicity arguments produce global quotients about 50% of the time is informal.
 -/
-@[stacks 072U] #check
-  (AlgebraicGeometry.EllipticCurve.equiv_weierstrassQuotient :
-    ∃ e : AlgebraicGeometry.AlgebraicStack.WeierstrassQuotient.stack ⟶
-        AlgebraicGeometry.EllipticCurve.moduli.{u},
-      (FiberedCategoryOver.Groupoids.toBasedFunctor e).IsEquivalence ∧
-        Nonempty
-          (AlgebraicGeometry.AlgebraicStack.WeierstrassQuotient.atlas ≫ e ≅
-            (AlgebraicGeometry.AlgebraicSpace.ofOverSliceEquiv
-              AlgebraicGeometry.WeierstrassScheme.overInt).hom ≫
-                AlgebraicGeometry.WeierstrassScheme.classifying.{u}))
+

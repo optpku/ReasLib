@@ -34,10 +34,6 @@ def UniversallyInjective (f : M →ₗ[R] N) : Prop :=
   ∀ (Q : Type z) (_ : AddCommGroup Q) (_ : Module R Q),
     Function.Injective (f.rTensor Q)
 
-/-- A linear map with a linear retraction is universally injective. -/
-theorem universallyInjective_of_retraction (f : M →ₗ[R] N) (r : N →ₗ[R] M)
-    (h : r.comp f = LinearMap.id) : UniversallyInjective.{u, v, w, z} f := sorry
-
 /-- The identity map of an `R`-module is universally injective. -/
 @[stacks 058I "identity map"]
 theorem universallyInjective_id :
@@ -119,10 +115,5 @@ end LinearMap
 namespace RingHom
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
-
-/-- An algebra map with a ring-homomorphic retraction is universally injective as a linear map. -/
-theorem universallyInjective_algebraMap_of_retraction (rho : S →+* R)
-    (h_rho : rho.comp (algebraMap R S) = RingHom.id R) :
-    LinearMap.UniversallyInjective.{u, u, v, z} (Algebra.linearMap R S) := sorry
 
 end RingHom

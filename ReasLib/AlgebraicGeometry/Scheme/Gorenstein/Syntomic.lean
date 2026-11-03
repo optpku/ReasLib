@@ -18,9 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Gorenstein
 
-/-- Gorensteinness is local for the syntomic precoverage of schemes. -/
-instance isLocalSyntomic :
-    ObjectProperty.IsLocal (Scheme.Gorenstein : ObjectProperty Scheme.{u})
-      Scheme.bigSyntomicPrecoverage := sorry
-
 end AlgebraicGeometry.Scheme.Gorenstein

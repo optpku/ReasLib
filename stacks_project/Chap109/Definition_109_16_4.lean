@@ -17,13 +17,8 @@ universe u
 /- Definition 109.16.4 (1): we denote ℳ and name it the moduli stack of
 smooth proper curves the algebraic stack 𝒞urves^{smooth, h0} parametrizing
 families of curves introduced in Lemma 109.16.3. -/
-@[stacks 0E82] #check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.smoothH0 :
-  (S : AlgebraicGeometry.Scheme.{u}) →
-    CategoryTheory.ObjectProperty (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.Obj S))
 
 /- Definition 109.16.4 (2): for g ≥ 0 we denote ℳ_g and name it the moduli
 stack of smooth proper curves of genus g the algebraic stack introduced in
 Lemma 109.16.5. -/
-@[stacks 0E82] #check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.smoothH0OfGenus :
-  ℕ → (S : AlgebraicGeometry.Scheme.{u}) →
-    CategoryTheory.ObjectProperty (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.Obj S))
+

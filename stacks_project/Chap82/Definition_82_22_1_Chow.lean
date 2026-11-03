@@ -20,27 +20,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.chowPushforward :
-    ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-      [UniversallyCatenary B] [IsQuasiSeparated B]
-      (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-      (δ : Points B → ℤ) [IsDimensionFunction δ]
-      (W : ClosedSubspace X) (k : ℤ)
-      [QuasiSeparated (W.ι ≫ f)] [LocallyOfFiniteType (W.ι ≫ f)],
-      Hom.chowGroup (W.ι ≫ f) δ k →+ Hom.chowGroup f δ k)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.chowPushforward_chowMk :
-    ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-      [UniversallyCatenary B] [IsQuasiSeparated B]
-      (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-      (δ : Points B → ℤ) [IsDimensionFunction δ]
-      (W : ClosedSubspace X) (k : ℤ)
-      [QuasiSeparated (W.ι ≫ f)] [LocallyOfFiniteType (W.ι ≫ f)]
-      (α : Hom.cycleGroup (W.ι ≫ f) δ k),
-      Hom.chowPushforward f δ W k (Hom.chowMk (W.ι ≫ f) δ k α) =
-        Hom.chowMk f δ k
-          (@Hom.properPushforwardHom S B W.X X inferInstance inferInstance
-            (W.ι ≫ f) inferInstance inferInstance f inferInstance inferInstance δ inferInstance
-            W.ι (@Proper.of_isClosedImmersion S W.X X W.ι W.isClosedImmersion) rfl k α))

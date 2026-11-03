@@ -47,10 +47,4 @@ noncomputable def fiveTerm (T : Triangle D) (n : ℤ) :
     (((H.rightOp.shift n).map T.mor₂).unop)
     (((H.rightOp.shift n).map T.mor₁).unop)
 
-/-- 13.3.5.1 (Stacks `0148`): the centered five-term row of a
-contravariant cohomological functor is exact on distinguished triangles. -/
-@[stacks 0148]
-theorem fiveTerm_exact (T : Triangle D) (hT : T ∈ distTriang D) (n : ℤ) :
-    (fiveTerm H T n).Exact := sorry
-
 end CategoryTheory.Functor.Cohomological

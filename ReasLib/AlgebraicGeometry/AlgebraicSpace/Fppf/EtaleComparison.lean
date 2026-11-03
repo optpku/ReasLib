@@ -30,27 +30,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Fppf
 
-/-- Direct images for the big fppf and big étale morphisms form a commutative
-square with the identity-induced comparison morphisms. -/
-theorem bigEtaleCommSq {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    Nonempty (CatCommSq
-      (CategoryTheory.Over.Site.morphismOfTopoi.{u + 1, u + 1, u + 1}
-        (fppfTopology S) f).pushforward
-      (epsilon X).pushforward
-      (epsilon Y).pushforward
-      (Etale.Big.morphismOfTopoi f).pushforward) := sorry
-
-/-- Direct images for the big fppf and small étale morphisms form a commutative
-square with the comparisons obtained by composing the big fppf-to-étale and
-big-to-small étale morphisms. -/
-theorem smallEtaleCommSq {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    Nonempty (CatCommSq
-      (CategoryTheory.Over.Site.morphismOfTopoi.{u + 1, u + 1, u + 1}
-        (fppfTopology S) f).pushforward
-      (Etale.SmallToBig.fppfComparison X).pushforward
-      (Etale.SmallToBig.fppfComparison Y).pushforward
-      (smallEtaleMorphismOfTopoi f).pushforward) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Fppf
 
 end

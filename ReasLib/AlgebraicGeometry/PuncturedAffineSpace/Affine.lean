@@ -25,7 +25,4 @@ namespace AlgebraicGeometry.PuncturedAffineSpace
 
 variable (A : Type u) [CommRing A] (n : ℕ)
 
-/-- The canonical projectivization `toProjectiveSpace A n` is an affine morphism. -/
-instance toProjectiveSpace_isAffineHom : IsAffineHom (toProjectiveSpace A n) := sorry
-
 end AlgebraicGeometry.PuncturedAffineSpace

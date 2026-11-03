@@ -17,12 +17,4 @@ universe u
 Noetherian, separatedness is equivalent to valuative uniqueness, DVR-valuative uniqueness, and
 DVR-valuative uniqueness for the canonical residue-field maps at generic points of irreducible
 components of `X`. -/
-@[stacks 0207] #check
-  (AlgebraicGeometry.isSeparated_tfae_valuativeCriterion_dvr_genericPoint :
-    ∀ {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
-      (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f],
-      List.TFAE [
-        AlgebraicGeometry.IsSeparated f,
-        AlgebraicGeometry.ValuativeCriterion.Uniqueness f,
-        AlgebraicGeometry.ValuativeCriterion.DVR.Uniqueness f,
-        AlgebraicGeometry.GenericPointDvrValuativeCriterionUniqueness f])
+

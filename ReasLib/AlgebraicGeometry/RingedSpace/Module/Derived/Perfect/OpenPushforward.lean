@@ -32,12 +32,4 @@ namespace AlgebraicGeometry.RingedSpace.ModuleDerived
 
 variable {X : RingedSpace.{u}} {U : Opens X.carrier}
 
-/-- Lemma 20.49.10: a perfect derived module on an open subspace remains perfect after derived
-pushforward when all its cohomology is supported on a subset closed in the ambient space. -/
-@[stacks 08DP]
-theorem IsPerfect.pushforwardFromOpen_of_isSupportedOn
-    {E : moduleDerivedOnOpen X U} (hE : IsPerfect E)
-    {T : Set U} (hT : IsClosed (Subtype.val '' T)) (h_support : IsSupportedOn E T) :
-    IsPerfect ((modulePushforwardFromOpenDerived U).obj E) := sorry
-
 end AlgebraicGeometry.RingedSpace.ModuleDerived

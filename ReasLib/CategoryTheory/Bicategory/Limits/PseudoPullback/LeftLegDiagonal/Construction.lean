@@ -49,67 +49,12 @@ variable {B : Type u} [Bicategory.{w, v} B]
 variable {x y z : B} {f : x ⟶ z} {g : y ⟶ z}
 
 noncomputable section
-/-- The cospan transformation induced by the first leg of a pseudopullback cone.
-
-Both endpoint maps are `P.fst`, the base map is `g`, and both generating comparison
-isomorphisms are the square comparison `P.iso`.
--/
-def transform (P : PseudoPullbackCone f g) :
-    CospanTransform P.snd P.snd f f :=
-  CospanTransform.mk P.fst P.fst g P.iso P.iso
-
-/-- The first leg of `P` induces a universal map from a chosen self-pseudopullback of `P.snd`
-to a chosen bilimit self-pseudopullback of `f`.
--/
-def map (P : PseudoPullbackCone f g)
-    (Q : PseudoPullbackCone P.snd P.snd) (R : PseudoPullbackCone f f)
-    [R.IsBilimit] : Q.pt ⟶ R.pt :=
-  PseudoPullbackCone.mapCospan Q R (transform P)
-
-/-- The relative diagonal of the second leg of `P`, valued in the chosen bilimit cone `Q`.
--/
-def sourceDiagonal (P : PseudoPullbackCone f g)
-    (Q : PseudoPullbackCone P.snd P.snd) [Q.IsBilimit] :
-    P.pt ⟶ Q.pt :=
-  PseudoPullbackCone.lift (PseudoPullbackCone.diagonal P.snd) Q
-
-/-- The relative diagonal of `f`, valued in the chosen bilimit cone `R`.
--/
-def targetDiagonal (R : PseudoPullbackCone f f) [R.IsBilimit] :
-    x ⟶ R.pt :=
-  PseudoPullbackCone.lift (PseudoPullbackCone.diagonal f) R
 
 namespace sourceDiagonal
-
-/-- The source relative diagonal followed by the first projection is canonically the
-identity of `P.pt`. -/
-def fstIso (P : PseudoPullbackCone f g)
-    (Q : PseudoPullbackCone P.snd P.snd) [Q.IsBilimit] :
-    LeftLegDiagonal.sourceDiagonal P Q ≫ Q.fst ≅ 𝟙 P.pt :=
-  PseudoPullbackCone.lift.fstIso (PseudoPullbackCone.diagonal P.snd) Q
-
-/-- The source relative diagonal followed by the second projection is canonically the
-identity of `P.pt`. -/
-def sndIso (P : PseudoPullbackCone f g)
-    (Q : PseudoPullbackCone P.snd P.snd) [Q.IsBilimit] :
-    LeftLegDiagonal.sourceDiagonal P Q ≫ Q.snd ≅ 𝟙 P.pt :=
-  PseudoPullbackCone.lift.sndIso (PseudoPullbackCone.diagonal P.snd) Q
 
 end sourceDiagonal
 
 namespace targetDiagonal
-
-/-- The target relative diagonal followed by the first projection is canonically the
-identity of `x`. -/
-def fstIso (R : PseudoPullbackCone f f) [R.IsBilimit] :
-    LeftLegDiagonal.targetDiagonal R ≫ R.fst ≅ 𝟙 x :=
-  PseudoPullbackCone.lift.fstIso (PseudoPullbackCone.diagonal f) R
-
-/-- The target relative diagonal followed by the second projection is canonically the
-identity of `x`. -/
-def sndIso (R : PseudoPullbackCone f f) [R.IsBilimit] :
-    LeftLegDiagonal.targetDiagonal R ≫ R.snd ≅ 𝟙 x :=
-  PseudoPullbackCone.lift.sndIso (PseudoPullbackCone.diagonal f) R
 
 end targetDiagonal
 
@@ -123,7 +68,6 @@ def cone (P : PseudoPullbackCone f g) : PseudoPullbackCone f f where
   fst := P.fst
   snd := P.fst
   iso := Iso.refl _
-
 
 end
 

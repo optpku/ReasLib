@@ -27,34 +27,13 @@ variable {X : RingedSpace.{u}}
 
 namespace IsRegularIdealSheaf
 
-/-- A regular ideal sheaf is Koszul-regular. -/
-@[instance]
-theorem isKoszulRegular
-    (I : CategoryTheory.Subobject (SheafOfModules.unit X.ringCatSheaf))
-    [IsRegularIdealSheaf I] :
-    IsKoszulRegularIdealSheaf I := sorry
-
 end IsRegularIdealSheaf
 
 namespace IsKoszulRegularIdealSheaf
 
-/-- A Koszul-regular ideal sheaf is `H₁`-regular. -/
-@[instance]
-theorem isH1Regular
-    (I : CategoryTheory.Subobject (SheafOfModules.unit X.ringCatSheaf))
-    [IsKoszulRegularIdealSheaf I] :
-    IsH1RegularIdealSheaf I := sorry
-
 end IsKoszulRegularIdealSheaf
 
 namespace IsH1RegularIdealSheaf
-
-/-- An `H₁`-regular ideal sheaf is quasi-regular. -/
-@[instance]
-theorem isQuasiRegular
-    (I : CategoryTheory.Subobject (SheafOfModules.unit X.ringCatSheaf))
-    [IsH1RegularIdealSheaf I] :
-    IsQuasiRegularIdealSheaf I := sorry
 
 end IsH1RegularIdealSheaf
 

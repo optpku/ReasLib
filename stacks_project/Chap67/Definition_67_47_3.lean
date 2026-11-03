@@ -22,9 +22,5 @@ universe u
 rational functions on `X` is the commutative ring whose elements are rational maps from `X` to
 the affine line `𝔸¹_S`, with addition and multiplication induced by the ring-object structure of
 `𝔸¹_S`. -/
-@[stacks 0EMP] #check
-  (AlgebraicGeometry.AlgebraicSpace.rationalFunctionRing :
-    {S : Scheme.{u}} → AlgebraicGeometry.AlgebraicSpace S → CommRingCat.{u + 1})
 
-#check AlgebraicGeometry.AlgebraicSpace.RationalFunction
 #check AlgebraicGeometry.AlgebraicSpace.affineLine

@@ -29,6 +29,4 @@ open AlgebraicGeometry.AlgebraicSpace
 algebraic spaces over `S`. Let `T` be an algebraic space over `S`, and let
 `(a, Z)` be a pair as in 79.12.0.1. If `f` is separated, then `Z` is closed
 in `T ×_Y X`. -/
-@[stacks 04PH] #check (AlgebraicGeometry.AlgebraicSpace.FinitePart.closedImmersion :
-  ∀ {S : Scheme.{u}} {X Y T : AlgebraicSpace S} {f : X ⟶ Y} [Separated f]
-    (p : FinitePart f T), IsClosedImmersion p.Z.ι)
+

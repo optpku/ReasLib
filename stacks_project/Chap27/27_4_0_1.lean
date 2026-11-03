@@ -25,9 +25,6 @@ open AlgebraicGeometry.RingedSpace
 universe u
 
 /- 27.4.0.1: the functor of points associated to a quasi-coherent `𝒪_S`-algebra. -/
-@[stacks 01LR] #check (AlgebraicGeometry.Scheme.relativeSpectrumFunctor :
-  {S : AlgebraicGeometry.Scheme.{u}} → S.QcAlgebraUnder →
-    AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type u)
 
 #check (AlgebraicGeometry.Scheme.relativeSpectrumPair :
   {S : AlgebraicGeometry.Scheme.{u}} →
@@ -49,25 +46,6 @@ universe u
     {T T' : AlgebraicGeometry.Scheme.{u}} → (a : T' ⟶ T) →
       AlgebraicGeometry.Scheme.relativeSpectrumPair A T →
         AlgebraicGeometry.Scheme.relativeSpectrumPair A T')
-
-#check (AlgebraicGeometry.Scheme.relativeSpectrumFunctor_map_id :
-  {S : AlgebraicGeometry.Scheme.{u}} → (A : S.QcAlgebraUnder) →
-    (X : AlgebraicGeometry.Scheme.{u}ᵒᵖ) →
-      AlgebraicGeometry.Scheme.relativeSpectrumFunctorMap A (𝟙 X) = id)
-
-#check (AlgebraicGeometry.Scheme.relativeSpectrumFunctor_map_comp :
-  {S : AlgebraicGeometry.Scheme.{u}} → (A : S.QcAlgebraUnder) →
-    {X Y Z : AlgebraicGeometry.Scheme.{u}ᵒᵖ} → (a : X ⟶ Y) → (b : Y ⟶ Z) →
-      AlgebraicGeometry.Scheme.relativeSpectrumFunctorMap A (a ≫ b) =
-        AlgebraicGeometry.Scheme.relativeSpectrumFunctorMap A b ∘
-          AlgebraicGeometry.Scheme.relativeSpectrumFunctorMap A a)
-
-#check (AlgebraicGeometry.Scheme.relativeSpectrumFunctor_obj :
-  {S : AlgebraicGeometry.Scheme.{u}} → (A : S.QcAlgebraUnder) →
-    (T : AlgebraicGeometry.Scheme.{u}) →
-      (AlgebraicGeometry.Scheme.relativeSpectrumFunctor A).obj (op T) =
-        (Σ f : T ⟶ S,
-          A.obj ⟶ Under.mk (Hom.commRingSheafPushforwardMap f.toShHom)))
 
 #check (AlgebraicGeometry.Scheme.relativeSpectrumUniversalMap :
   {S : AlgebraicGeometry.Scheme.{u}} → (A : S.QcAlgebraUnder) →

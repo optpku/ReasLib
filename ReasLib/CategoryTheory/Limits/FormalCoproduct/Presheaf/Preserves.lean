@@ -30,20 +30,6 @@ namespace FormalCoproduct
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The presheaf associated to a formal coproduct preserves coproducts indexed in its
-formal-coproduct universe. -/
-@[stacks 01G2 "(1), coproduct preservation"]
-instance instToPresheafPreservesCoproductsOfShape (J : Type w) :
-    PreservesColimitsOfShape (Discrete J)
-      (toPresheaf : FormalCoproduct.{w} C ⥤ (Cᵒᵖ ⥤ Type (max w v))) := sorry
-
-/-- The presheaf associated to a formal coproduct preserves every limit that exists in the
-formal-coproduct category. -/
-@[stacks 01G2 "(2), limit preservation"]
-instance instToPresheafPreservesLimits :
-    PreservesLimits
-      (toPresheaf : FormalCoproduct.{w} C ⥤ (Cᵒᵖ ⥤ Type (max w v))) := sorry
-
 end FormalCoproduct
 end Limits
 

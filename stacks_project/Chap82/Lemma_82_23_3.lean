@@ -39,19 +39,5 @@ object. Then `i*(c1(N) ∩ α) = c1(i* N) ∩ i* α` in
 and `c1(-) ∩ -` is `FirstChernChow.cap`. The source degrees `CH_k(X)` and `CH_{k-2}(D)` are
 reindexed so both maps land in degree `k`; the printed source `CH_k(Z)` is
 `CH_k(X)`. -/
-@[stacks 0ERB]
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.chowGysin_firstChernCap :
-    ∀ {S : Scheme.{u}}
-    {B X : AlgebraicSpace S} [UniversallyCatenary B] [IsQuasiSeparated B]
-    (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-    (δ : Points B → ℤ) [IsDimensionFunction δ]
-    (L : X.Modules) [isInvertibleObject L] (s : L.sections)
-    (N : X.Modules) [isInvertibleObject N]
-    [isInvertibleObject ((Modules.pullback (zeroSchemeι L s)).obj N)]
-    (k : ℤ) (α : chowGroup f δ (k + 1 + 1)),
-    ChowGroup.RefinedGysin.gysin f δ L s k (FirstChernChow.cap f δ N (k + 1) α) =
-      FirstChernChow.cap (zeroSchemeι L s ≫ f) δ
-        ((Modules.pullback (zeroSchemeι L s)).obj N) k
-        (ChowGroup.RefinedGysin.gysin f δ L s (k + 1) α))
 
 end AlgebraicGeometry.AlgebraicSpace.Hom

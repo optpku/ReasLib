@@ -27,11 +27,4 @@ universe u
 relative `e`-cycle on `Y / S`, with `S` locally Noetherian and `X ⟶ Y ⟶ S`
 locally of finite type, then the composite family is a relative
 `(r + e)`-cycle on `X / S`. -/
-@[stacks 0H6R] #check (AlgebraicGeometry.RelativeCycle.isRelative_comp :
-  ∀ {S X Y : Scheme.{u}} (p : Y ⟶ S) (f : X ⟶ Y)
-    [IsLocallyNoetherian S] [IsLocallyNoetherian Y]
-    [LocallyOfFiniteType p] [LocallyOfFiniteType f] {r e : ℕ}
-    (α : f.FiberCycleFamily r) (β : p.FiberCycleFamily e),
-    AlgebraicGeometry.RelativeCycle.IsRelative α →
-    AlgebraicGeometry.RelativeCycle.IsRelative β →
-    AlgebraicGeometry.RelativeCycle.IsRelative (AlgebraicGeometry.RelativeCycle.comp α β))
+

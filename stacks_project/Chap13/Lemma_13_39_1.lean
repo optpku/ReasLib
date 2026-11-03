@@ -21,6 +21,3 @@ infrastructure, not part of the chapter-facing API.
 
 @[stacks 0GYG] #check @CategoryTheory.BrownRepresentability.IsSet
 
-@[stacks 0GYG] #check @CategoryTheory.BrownRepresentability.existsRepresentation
-
-#check @CategoryTheory.BrownRepresentability.isRepresentable

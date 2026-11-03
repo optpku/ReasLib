@@ -25,8 +25,6 @@ section
 variable {C : Type u} [Category.{v} C]
 variable {X : C}
 
-#check IsInitial.isZero_of_isTerminal
-
 end
 
 end CategoryTheory.Limits

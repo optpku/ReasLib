@@ -23,7 +23,3 @@ universe u
 
 open AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.smallEtaleTopology_hasWeakSheafify :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    HasWeakSheafify (smallEtaleTopology X) (Type u))
-

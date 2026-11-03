@@ -32,11 +32,6 @@ namespace LimitPreservingOnObjects
 /- Lemma 97.5.2: If `p : X ⟶ Y` and `q : Y ⟶ Z` are 1-morphisms of categories
 fibred in groupoids over `(Sch/S)_fppf` and both are limit preserving on objects,
 then so is the composition `q ∘ p`, written `p ≫ q`. -/
-@[stacks 06CW]
-#check (AlgebraicGeometry.Groupoids.Hom.LimitPreservingOnObjects.comp :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-      (p : X ⟶ Y) (q : Y ⟶ Z) [LimitPreservingOnObjects p] [LimitPreservingOnObjects q],
-      LimitPreservingOnObjects (p ≫ q))
 
 end LimitPreservingOnObjects
 

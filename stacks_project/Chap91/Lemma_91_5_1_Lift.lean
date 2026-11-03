@@ -19,9 +19,4 @@ universe u
 #check (AlgebraicGeometry.RingedSpace.Hom.ModuleMap.Lift :
   ∀ {X X' : RingedSpace.{u}} {i : X ⟶ X'} (F' G' : X'.Modules),
     ((i^*).obj F' ⟶ (i^*).obj G') → Type u)
-#check (AlgebraicGeometry.RingedSpace.Hom.ModuleMap.Lift.perturb :
-  ∀ {X X' : RingedSpace.{u}} {i : X ⟶ X'} {F' G' : X'.Modules}
-    {φ : (i^*).obj F' ⟶ (i^*).obj G'} [IsFirstOrderThickening i],
-    ((i^*).obj F' ⟶ AlgebraicGeometry.RingedSpace.Hom.idealMulRestrict i G') →
-      AlgebraicGeometry.RingedSpace.Hom.ModuleMap.Lift F' G' φ →
-        AlgebraicGeometry.RingedSpace.Hom.ModuleMap.Lift F' G' φ)
+

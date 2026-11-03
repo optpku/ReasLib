@@ -19,11 +19,4 @@ universe u
 namespace AlgebraicGeometry.AlgebraicStack
 variable {S : Scheme.{u}} {X U : GroupoidsOver S}
 
-/-- The self two-fibre product of a morphism from a space-representable groupoid fibration
-into an algebraic stack is representable by an algebraic space. -/
-theorem kernelPair_isRepresentableByAlgebraicSpace (f : U ⟶ X) [AlgebraicStack X]
-    (hU : IsRepresentableByAlgebraicSpace U) :
-    IsRepresentableByAlgebraicSpace (KernelPair.kernelPair.{u + 1, u, u + 1} f) :=
-  ⟨representedKernelPairSpace f hU, ⟨representedKernelPairEquiv f hU⟩⟩
-
 end AlgebraicGeometry.AlgebraicStack

@@ -34,11 +34,4 @@ surjectivity-and-kernel conclusion.
 @stack 0BBI
 -/
 
-#check @AffineBlowupChart.Scaling.chart
-#check @AffineBlowupChart.Scaling.powerElement
-@[stacks 0BBI] #check @AffineBlowupChart.Scaling.map
-#check @AffineBlowupChart.Scaling.map_powerFraction
-#check @AffineBlowupChart.Scaling.surjective
-#check @AffineBlowupChart.Scaling.mem_ker_iff
-#check @AffineBlowupChart.Scaling.ker_eq_primaryComponent
 #check @Ideal.principalPowerTorsion

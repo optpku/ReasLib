@@ -35,14 +35,4 @@ variable {S : Scheme.{u}}
 variable (𝒜 : GradedAlgebraSheaf.{u, u} S.sheaf)
 variable (d : ℕ)
 
-/-- An affine fixed-degree relative projective functor associated to quadruples is represented
-by the degree-`d` open of the projective spectrum of its graded global sections. -/
-theorem isRepresentedByTopSectionsDegreeOpen
-    [𝒜.IsCommutative] [IsAffine S]
-    (F_d : Scheme.RelativeProjDegreeFunctor S 𝒜 d)
-    (associatedToQuadruples : F_d.IsAssociatedToQuadruples) :
-    ∃ x : F_d.toFunctor.obj
-        (op (Proj.degreeOpen (RingedSpace.GradedAlgebraSections.grading 𝒜) d).toScheme),
-      F_d.toFunctor.IsRepresentedBy x := sorry
-
 end AlgebraicGeometry.Scheme.RelativeProjDegreeFunctor

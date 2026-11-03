@@ -31,27 +31,11 @@ def IsFinitePresentationIsoOverOpen {S : Scheme.{u}} {X Y U : AlgebraicSpace S}
     (g : X ⟶ Y) (ι : U ⟶ Y) [IsOpenImmersion ι] : Prop :=
   FinitePresentation g ∧ IsIsoOverOpen g ι
 
-/-- `IsFinitePresentationIsoOverOpen g ι` is finite presentation of `g` together with
-`IsIsoOverOpen g ι`. -/
-theorem isFinitePresentationIsoOverOpen_iff {S : Scheme.{u}}
-    {X Y U : AlgebraicSpace S} (g : X ⟶ Y) (ι : U ⟶ Y) [IsOpenImmersion ι] :
-    IsFinitePresentationIsoOverOpen g ι ↔
-      FinitePresentation g ∧ IsIsoOverOpen g ι :=
-  sorry
-
 /-- The object property on `Over W` selecting finite-presentation morphisms that are
 isomorphisms over the open immersion `ι`. -/
 abbrev finitePresentationIsoOverOpenProperty {S : Scheme.{u}} {W U : AlgebraicSpace S}
     (ι : U ⟶ W) [IsOpenImmersion ι] : ObjectProperty (Over W) :=
   fun X ↦ IsFinitePresentationIsoOverOpen X.hom ι
-
-/-- Membership in `finitePresentationIsoOverOpenProperty ι` is
-`IsFinitePresentationIsoOverOpen` of the structure morphism. -/
-theorem finitePresentationIsoOverOpenProperty_iff {S : Scheme.{u}}
-    {W U : AlgebraicSpace S} (ι : U ⟶ W) [IsOpenImmersion ι] (X : Over W) :
-    finitePresentationIsoOverOpenProperty ι X ↔
-      IsFinitePresentationIsoOverOpen X.hom ι :=
-  sorry
 
 /-- The full subcategory of morphisms of algebraic spaces over `W` that are of
 finite presentation and isomorphisms over the open immersion `ι`. -/

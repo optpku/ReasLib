@@ -59,62 +59,9 @@ def of (E : RetractExtension.{u, v, w} R A) [Smooth A E.carrier]
   flat := inferInstance
   relativeCI := inferInstance
 
-/-- The retract extension supplied to `RelativeCI.of` is recovered by
-projection. -/
-@[simp]
-theorem base_of (E : RetractExtension.{u, v, w} R A) [Smooth A E.carrier]
-    [Module.Flat R E.carrier]
-    [IsRelativeGlobalCompleteIntersection R E.carrier] :
-    (RelativeCI.of E).base = E := sorry
-
-/-- The smoothness, base flatness, and relative complete-intersection
-properties carried by a relative complete-intersection retract extension. -/
-theorem spec (E : RelativeCI.{u, v, w} R A) :
-    Smooth A E.base.carrier ∧
-      Module.Flat R E.base.carrier ∧
-        IsRelativeGlobalCompleteIntersection R E.base.carrier := sorry
-
-/-- Lemma 16.3.3 (tag 07CG): a syntomic algebra admits a smooth retract
-extension which is flat and a relative global complete intersection over the
-base. -/
-@[stacks 07CG]
-theorem nonempty (hA : (algebraMap R A).Syntomic) :
-    Nonempty (RelativeCI.{u, v, max u v} R A) := sorry
-
 end RelativeCI
 
 namespace Smoothing
-
-/-- A smoothing retract of a syntomic algebra is smooth over that algebra. -/
-@[stacks 07CG "smoothing retract is smooth over its source"]
-theorem smoothBase (S : Smoothing.{u, v, w} R A)
-    (hA : (algebraMap R A).Syntomic) :
-    Smooth A S.base.carrier := sorry
-
-/-- A smoothing retract of a syntomic algebra is flat over the original base
-ring. -/
-@[stacks 07CG "smoothing retract is flat over the base"]
-theorem flatBase (S : Smoothing.{u, v, w} R A)
-    (hA : (algebraMap R A).Syntomic) :
-    Module.Flat R S.base.carrier := sorry
-
-/-- A smoothing retract of a syntomic algebra is a relative global complete
-intersection over the original base. -/
-@[stacks 07CG "smoothing retract is a relative complete intersection"]
-theorem relativeCIBase (S : Smoothing.{u, v, w} R A)
-    (hA : (algebraMap R A).Syntomic) :
-    IsRelativeGlobalCompleteIntersection R S.base.carrier := sorry
-
-/-- Regard a smoothing retract of a syntomic algebra as a relative
-complete-intersection retract. -/
-@[stacks 07CG "smoothing retract to relative complete-intersection retract"]
-def toRelativeCI (S : Smoothing.{u, v, w} R A)
-    (hA : (algebraMap R A).Syntomic) :
-    RelativeCI R A where
-  base := S.base
-  smooth := S.smoothBase hA
-  flat := S.flatBase hA
-  relativeCI := S.relativeCIBase hA
 
 end Smoothing
 

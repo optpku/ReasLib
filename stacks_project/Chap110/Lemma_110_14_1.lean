@@ -24,9 +24,4 @@ open CategoryTheory
 
 /- Lemma 110.14.1: there exists a ring `R` and a nonsplit sequence of `R`-modules
 which becomes split Zariski locally. -/
-@[stacks 0H7G] #check (Int.PrimeDirectSum.exists_nonsplit_zariskiLocallySplit :
-    ∃ (R : Type u) (_ : CommRing R) (S : ShortComplex (ModuleCat.{u} R)),
-      S.ShortExact ∧ ¬ Nonempty S.Splitting ∧
-        ∃ s : Set R, Ideal.span s = ⊤ ∧
-          ∀ f : s, Nonempty
-            ((S.map (ModuleCat.localizedModuleFunctor (Submonoid.powers f.1))).Splitting))
+

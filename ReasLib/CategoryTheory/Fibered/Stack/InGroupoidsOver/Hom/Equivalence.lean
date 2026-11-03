@@ -29,27 +29,6 @@ variable {C : Type u} [Category.{v} C]
 namespace StackOver.Groupoids.Hom
 
 variable {J : GrothendieckTopology C}
-variable {X Y : StackOver.Groupoids J}
-
-/-- The canonical equivalence from the ambient groupoid-fibred Hom category to the Hom category
-of stacks in groupoids. -/
-@[stacks 02ZK "groupoid-stack ambient Hom category equivalence"]
-abbrev ambientEquivalence :
-    (X.toGroupoids ⟶ Y.toGroupoids) ≌ (X ⟶ Y) :=
-  Bicategory.InducedBicategory.homEquivalence X Y
-
-/-- The forgetful functor from stack morphisms to ambient groupoid-fibred morphisms. -/
-@[stacks 02ZK "groupoid-stack ambient Hom forgetful functor"]
-abbrev ambientFunctor :
-    (X ⟶ Y) ⥤ (X.toGroupoids ⟶ Y.toGroupoids) :=
-  ambientEquivalence.inverse
-
-/-- Lift an isomorphism of ambient groupoid-fibred morphisms to the induced Hom category of
-stacks in groupoids. -/
-@[stacks 02ZK "groupoid-stack ambient Hom isomorphism lift"]
-noncomputable def isoMk {F G : X ⟶ Y}
-    (e : toGroupoidsMor F ≅ toGroupoidsMor G) : F ≅ G :=
-  Bicategory.InducedBicategory.isoMk e
 
 end StackOver.Groupoids.Hom
 

@@ -17,15 +17,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace Limits Op
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.WithSection.Point :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (σ : Y ⟶ X),
-    σ ≫ f = 𝟙 Y → Over S → Type (u + 1))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.withSectionFunctor :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (σ : Y ⟶ X),
-    σ ≫ f = 𝟙 Y → (Over S)ᵒᵖ ⥤ Type u)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.withSectionToY :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Separated f] [LocallyOfFiniteType f] (σ : Y ⟶ X) (hσ : σ ≫ f = 𝟙 Y),
-    FinitePart.withSectionSpace f σ hσ ⟶ Y)

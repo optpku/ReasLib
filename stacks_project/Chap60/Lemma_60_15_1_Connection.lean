@@ -28,12 +28,5 @@ variable {X : Scheme.{u}} {x₀ : X ⟶ I.subscheme}
 
 /- Lemma 60.15.1: The connection on a crystal is the sheaf connection
 induced by the divided-power first-order crystal transition. -/
-#check (CrystallineModuleSheaf.CrisModuleSheaf.canonicalConnection :
-    ∀ (F : CrisModuleSheaf S I γ h_compatible X x₀) [CrisModuleSheaf.IsCrystal F]
-      (T : smallCrystallineSite S I γ h_compatible X x₀),
-    SheafOfModules.RingedSite.Connection.{u, u}
-      (RingedSpace.DeRham.structureMap T.obj.1.thickeningToBase.toShHom)
-      (CrystallineObject.DividedPowerFirstOrderThickening.differentials T).module
-      (CrystallineModuleSheaf.CrisModuleSheaf.universalDerivation T) (F.obj T))
 
 end

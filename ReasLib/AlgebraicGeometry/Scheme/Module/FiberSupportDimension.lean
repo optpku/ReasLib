@@ -33,11 +33,4 @@ noncomputable def fiberSupportDimension {X S : Scheme.{u}} (f : X ⟶ S)
     (F : X.Modules) (s : S) : WithBot ℕ∞ :=
   topologicalKrullDim (moduleSupport ((Scheme.Modules.pullback (f.fiberι s)).obj F))
 
-/-- `fiberSupportDimension f F s` is the topological Krull dimension of the
-support of `F` on the fibre over `s`. -/
-theorem fiberSupportDimension_def {X S : Scheme.{u}} (f : X ⟶ S)
-    (F : X.Modules) (s : S) :
-    fiberSupportDimension f F s =
-      topologicalKrullDim (moduleSupport ((Scheme.Modules.pullback (f.fiberι s)).obj F)) := sorry
-
 end AlgebraicGeometry.Scheme.Modules

@@ -17,12 +17,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- The quotient spectrum morphism is locally of finite presentation exactly when
-its defining ideal is finitely generated. -/
-theorem locallyOfFinitePresentation_spec_quotient_iff {A : Type u} [CommRing A]
-    (I : Ideal A) :
-    LocallyOfFinitePresentation
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) ↔ I.FG :=
-  sorry
-
 end AlgebraicGeometry

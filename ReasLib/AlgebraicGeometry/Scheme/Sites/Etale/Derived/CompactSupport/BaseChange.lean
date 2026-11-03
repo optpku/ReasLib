@@ -45,21 +45,6 @@ variable [HasDerivedCategory (ModuleCat.{u} Λ)]
 variable [∀ F : S.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (smallEtalePullback s).op.HasLeftKanExtension F]
 
-/-- Pullback of derived global sections is induced by the inverse-image adjunction unit. -/
-@[irreducible]
-def etaleDerivedGammaPullback :
-    etaleDerivedGamma S Λ ⟶ etaleModuleDerivedInverseImage s Λ ⋙ etaleDerivedGamma T Λ :=
-  (RightDerived.Cochain.functor (etaleModuleGamma Λ S)).rightDerivedDesc
-    (RightDerived.Cochain.unit (etaleModuleGamma Λ S))
-    (HomologicalComplex.quasiIso (Sheaf S.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))
-    (etaleModuleDerivedInverseImage s Λ ⋙ etaleDerivedGamma T Λ)
-    (whiskerRight
-      (NatTrans.mapHomologicalComplex (etaleModuleGammaPullback Λ s) (ComplexShape.up ℤ))
-      (DerivedCategory.Q : CochainComplex (ModuleCat.{u} Λ) ℤ ⥤ DerivedCategory (ModuleCat.{u} Λ)) ≫
-    RightDerived.Cochain.ExactFirst.unit
-      (ExactFunctor.of (Sheaf.smallEtaleInverseImage s (ModuleCat.{u} Λ)))
-      (etaleModuleGamma Λ T))
-
 end Sections
 
 section CompactSupport
@@ -137,17 +122,13 @@ variable [hP_extensionKanModule : ∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} �
 variable [hP_extensionKanAdd : ∀ F : X.left.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
   (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
 variable [hP_extensionPreservesKan : (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions (etaleRestriction (Of.ι P)).op]
-variable [(etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [hQ_extensionKanModule : ∀ F : X'.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Of.ι Q)).op.HasLeftKanExtension F]
 variable [hQ_extensionKanAdd : ∀ F : X'.left.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
   (etaleRestriction (Of.ι Q)).op.HasLeftKanExtension F]
 variable [hQ_extensionPreservesKan : (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions (etaleRestriction (Of.ι Q)).op]
-variable [(etaleExtensionByZero (Of.ι Q) (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero (Of.ι Q) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits (etaleExtensionByZero (Of.ι Q) (ModuleCat.{u} Λ))]
+
 variable [(etaleModulePushforward P.obj.right.hom Λ).Additive]
 variable [HasRightDerivedFunctor (RightDerived.Cochain.toDerived (etaleModulePushforward P.obj.right.hom Λ))
   (HomologicalComplex.quasiIso (Sheaf P.obj.right.left.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
@@ -171,25 +152,6 @@ variable [hsourceKanAdd : ∀ F : X.left.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
   (smallEtalePullback a).op.HasLeftKanExtension F]
 variable [hsourcePreservesKan : (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (smallEtalePullback a).op]
-
-/-- Cartesian compactifications induce the canonical base-change map on compactly supported sections. -/
-@[irreducible]
-def etaleDerivedGammaCompactSupportBaseChange
-    (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    (etaleDerivedGammaCompactSupport (Λ := Λ) P).obj K ⟶
-    (etaleDerivedGammaCompactSupport (Λ := Λ) Q).obj
-      ((etaleModuleDerivedInverseImage a Λ).obj K) :=
-  (etaleDerivedGammaPullback s Λ).app ((etaleDerivedLowerShriek X P).obj K) ≫
-  (etaleDerivedGamma (Spec (CommRingCat.of l)) Λ).map
-    (etaleDerivedPushforwardBaseChange_app P.obj.right.hom s Q.obj.right.hom b hp Λ
-      ((etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ)).mapDerivedCategory.obj K)) ≫
-  (etaleDerivedGamma (Spec (CommRingCat.of l)) Λ).map
-    ((etaleDerivedPushforward Q.obj.right.hom).map
-      ((etaleModuleDerivedInverseImage b Λ).map
-          ((extensionByZeroDerivedIsoLowerShriekModule (Of.ι P) Λ).hom.app K) ≫
-        lowerShriekModuleDerivedBaseChange_app (Of.ι P) b (Of.ι Q) a hj Λ K ≫
-        (extensionByZeroDerivedIsoLowerShriekModule (Of.ι Q) Λ).inv.app
-          ((etaleModuleDerivedInverseImage a Λ).obj K)))
 
 end CompactSupport
 

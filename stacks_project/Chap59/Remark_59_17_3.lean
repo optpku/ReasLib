@@ -23,10 +23,4 @@ variable [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 /- Remark 59.17.3: when `C` has a final object `S`, quasi-coherence is
 equivalent to the existence of a covering family of `S` whose restrictions
 admit global presentations. -/
-@[stacks 03OI] #check
-  (SheafOfModules.IsQuasicoherent.iff_existsPresentation_of_isTerminal :
-    ∀ (M : SheafOfModules.{w} R) (S : C) (hS : IsTerminal S),
-      M.IsQuasicoherent ↔
-        ∃ (I : Type u) (X : I → C),
-          Sieve.ofObjects X S ∈ J S ∧
-            ∀ i : I, Nonempty (M.over (X i)).Presentation)
+

@@ -56,17 +56,6 @@ variable {L : C₁ ⥤ C₂} {R : C₂ ⥤ C₁}
 variable [L.Additive] [PreservesFiniteLimits L] [PreservesFiniteColimits L]
 variable [R.Additive] [PreservesFiniteLimits R] [PreservesFiniteColimits R]
 
-/-- The adjunction on derived categories induced by an adjunction between exact functors. -/
-@[stacks 08FJ "exact adjunction on derived categories"]
-noncomputable def mapDerivedCategory (adj : L ⊣ R) :
-    L.mapDerivedCategory ⊣ R.mapDerivedCategory :=
-  (Adjunction.mapHomologicalComplexAdjunction adj (up ℤ)).localization
-    DerivedCategory.Q
-    (HomologicalComplex.quasiIso C₁ (up ℤ))
-    DerivedCategory.Q
-    (HomologicalComplex.quasiIso C₂ (up ℤ))
-    L.mapDerivedCategory R.mapDerivedCategory
-
 end CategoryTheory.Adjunction
 
 -- Any `sorryAx` below is inherited from the triangle-law fields of

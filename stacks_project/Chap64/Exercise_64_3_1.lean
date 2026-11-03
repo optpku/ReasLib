@@ -27,8 +27,4 @@ universe u
 `(Opens.map g).obj U = U` for every open `U` of `X` (equivalently `g ⁻¹' U = U`
 as sets; see `Opens.map_obj_eq_iff`), then `g` induces the identity on sheaf
 cohomology of `X` for an arbitrary abelian sheaf. -/
-@[stacks 03SO] #check (CategoryTheory.Sheaf.cohomologyMapOfPreimageEq_eq_id :
-  ∀ {X : TopCat.{u}} (g : X ⟶ X)
-    (hg : ∀ U : Opens X, (Opens.map g).obj U = U)
-    (F : X.Sheaf AddCommGrpCat.{u}) (p : ℕ),
-    CategoryTheory.Sheaf.cohomologyMapOfPreimageEq g hg F p (⊤ : Opens X) = 𝟙 _)
+

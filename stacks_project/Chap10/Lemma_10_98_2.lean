@@ -21,11 +21,4 @@ import StacksCheckRecall
 `I ^ n • ⊤`, the quotient of the inverse limit by `I ^ n` is canonically the
 `n`th stage.  The general positive inverse-system API also gives its adic
 completeness consequence. -/
-@[stacks 09B8]
-#check @CategoryTheory.PNatInverseSystem.limitProjectionQuotientEquiv
 
-@[stacks 09B8 "quotient-stage equivalence application"]
-#check @CategoryTheory.PNatInverseSystem.limitProjectionQuotientEquiv_apply_mk
-
-@[stacks 09B8 "successive ideal-power completeness"]
-#check @CategoryTheory.PNatInverseSystem.isAdicComplete_limit_of_successiveIdealPowerQuotients

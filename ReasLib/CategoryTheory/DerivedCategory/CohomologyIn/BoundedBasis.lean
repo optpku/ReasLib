@@ -39,17 +39,6 @@ variable [Abelian (SheafOfModules.{max z v} 𝒪)]
 variable [CategoryTheory.ObjectProperty.IsWeakSerreClass A]
 variable [HasDerivedCategory (SheafOfModules.{max z v} 𝒪)]
 
-/-- Lemma 21.25.2 (0D6S): a bounded cohomology basis forces every compatible lower-truncation
-derived-limit comparison from an `A`-cohomological object to be an isomorphism. -/
-@[stacks 0D6S]
-theorem isIso_of_boundedBasis
-    (basis : BoundedCohomologyBasis 𝒪 A)
-    (E : CategoryTheory.DerivedCategory.CohomologyIn A)
-    (K : DerivedCategory (SheafOfModules.{max z v} 𝒪))
-    (c : E.obj ⟶ K)
-    (hc : CategoryTheory.DerivedCategory.Truncation.Lower.Comparison.Exists E.obj c) :
-    IsIso c := sorry
-
 end CategoryTheory.DerivedCategory.CohomologyIn
 
 end

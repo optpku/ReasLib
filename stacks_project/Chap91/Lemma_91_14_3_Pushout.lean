@@ -15,7 +15,3 @@ open AlgebraicGeometry.AlgebraicSpace.Hom
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.SquareZeroAlgebraExtension.pushoutFunctor :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    {ℱ 𝒢 : X.Modules} (φ : ℱ ⟶ 𝒢),
-    SquareZeroAlgebraExtension f ℱ ⥤ SquareZeroAlgebraExtension f 𝒢)

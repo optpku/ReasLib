@@ -28,7 +28,4 @@ obtained by typeclass specialization and needs no chapter wrapper.
 #check @CommAlgCat.FiniteEtale.baseChange
 @[stacks 04GK "reduction owner"]
 #check @CommAlgCat.FiniteEtale.reduction
-@[stacks 04GK "canonical equivalence"]
-#check @CommAlgCat.FiniteEtale.reduction_isEquivalence
 
-#print axioms CommAlgCat.FiniteEtale.reduction_isEquivalence

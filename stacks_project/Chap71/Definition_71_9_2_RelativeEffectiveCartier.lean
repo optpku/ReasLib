@@ -26,12 +26,3 @@ noncomputable section
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsRelativeEffectiveCartierDivisor :
-    {S : Scheme.{u}} → {D X Y : AlgebraicSpace S} → (X ⟶ Y) → (D ⟶ X) → Prop)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.isRelativeEffectiveCartierDivisor_iff :
-    ∀ {S : Scheme.{u}} {D X Y : AlgebraicSpace S} (f : X ⟶ Y) (i : D ⟶ X),
-      IsRelativeEffectiveCartierDivisor f i ↔
-        IsEffectiveCartierDivisor i ∧ Flat (i ≫ f))

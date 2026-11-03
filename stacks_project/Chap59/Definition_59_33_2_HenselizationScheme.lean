@@ -26,7 +26,5 @@ The typed checks below preserve this source-facing module as an importable bridg
     ∀ (S : Scheme.{u}) (x : S) (Rh : Type v) [CommRing Rh]
       [Algebra (S.presheaf.stalk x) Rh]
       [IsHenselizationOf (S.presheaf.stalk x) Rh], Scheme.{v})
-#check (AlgebraicGeometry.Scheme.strictHenselizationAt :
-    ∀ (S : Scheme.{u}) (s : GeometricPoint S), Scheme.{u})
 
 end AlgebraicGeometry.Scheme

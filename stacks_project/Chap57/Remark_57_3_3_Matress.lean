@@ -14,10 +14,6 @@ open CategoryTheory ComplexShape
 
 universe v
 
-#check (HomologicalComplex₂.Matress :
-  ∀ K : HomologicalComplex₂ AddCommGrpCat.{v} (up ℤ) (up ℤ),
-    (K ≅ K.bidegreeShift 3 (-3)) → Prop)
-
 #check (HomologicalComplex₂.Matress.periodComponent :
   ∀ {K : HomologicalComplex₂ AddCommGrpCat.{v} (up ℤ) (up ℤ)}
     (period : K ≅ K.bidegreeShift 3 (-3)) (p q p' q' : ℤ),

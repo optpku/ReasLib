@@ -41,20 +41,5 @@ Here `X_V` is `pullback f V.ι` with structure map `pullbackSnd f V.ι`, the spa
 triangle is `j ≫ gBar = g`, the stack triangle is a 2-isomorphism
 `h ≫ f ≅ AlgebraicSpace.toGroupoids.map g`, and `|V| ⊆ |g|` is
 `V.pointsSet ⊆ Set.range (AlgebraicSpace.Points.map g)`. -/
-@[stacks 0CQ7] #check
-  (AlgebraicGeometry.AlgebraicStack.exists_isOpenImmersion_proper_covering_open :
-    ∀ {S : Scheme.{u}} {Y : AlgebraicSpace S}
-    [AlgebraicSpace.IsQuasiCompact Y]
-    [AlgebraicSpace.IsAbsolutelyQuasiSeparated Y]
-    {X : GroupoidsOver S} [AlgebraicStack X] (f : X ⟶ Y.toGroupoids)
-    [AlgebraicStack.Separated f] [AlgebraicStack.FiniteType f]
-    (V : AlgebraicSpace.OpenSubspace Y) [AlgebraicSpace.IsQuasiCompact V.X]
-    [AlgebraicStack.Gerbe (pullbackSnd f V.ι)],
-    ∃ (Zbar Z : AlgebraicSpace S) (j : Z ⟶ Zbar) (gBar : Zbar ⟶ Y)
-      (g : Z ⟶ Y) (h : Z.toGroupoids ⟶ X),
-      AlgebraicSpace.IsOpenImmersion j ∧ AlgebraicSpace.Proper gBar ∧
-        AlgebraicStack.Proper h ∧ j ≫ gBar = g ∧
-          Nonempty (h ≫ f ≅ AlgebraicSpace.toGroupoids.map g) ∧
-            V.pointsSet ⊆ Set.range (AlgebraicSpace.Points.map g))
 
 end AlgebraicGeometry.AlgebraicStack

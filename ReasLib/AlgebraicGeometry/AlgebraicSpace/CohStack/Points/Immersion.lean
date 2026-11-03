@@ -30,14 +30,6 @@ namespace Points
 
 variable {S : Scheme.{u}}
   {X : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)}
-  [AlgebraicStack X]
-
-/-- An open immersion of algebraic stacks induces an open embedding of their
-canonical point spaces. -/
-theorem isOpenEmbedding_map
-    {Y : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)}
-    [AlgebraicStack Y] (f : X ⟶ Y) [OpenImmersion f] :
-    Topology.IsOpenEmbedding (map f) := sorry
 
 end Points
 

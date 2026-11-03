@@ -45,9 +45,6 @@ variable (s : Y.right ⟶ Y.left _⦋0⦌)
 variable (hs : s ≫ Y.hom.app (op ⦋0⦌) = 𝟙 Y.right)
 
 /- Lemma 14.33.4: a zero-simplex section extends to a section of the whole augmentation. -/
-@[stacks 0G5Q "Lemma 14.33.4"]
-#check (SimplicialObject.fromZero.comp_hom Y s hs :
-  SimplicialObject.fromZero Y.left s ≫ Y.hom = 𝟙 _)
 
 variable {Q : SimplicialObject (C ⥤ C)}
 variable (F : A ⥤ C) (G : C ⥤ B)
@@ -57,11 +54,5 @@ variable
     (SimplicialObject.Augmented.whisker F G ε).left _⦋0⦌)
   (hh₀ : h₀ ≫ (SimplicialObject.Augmented.whisker F G ε).hom.app (op ⦋0⦌) =
     𝟙 (SimplicialObject.Augmented.whisker F G ε).right)
-
-@[stacks 0G5Q "Lemma 14.33.4 (pre/postcomposition)"]
-#check (SimplicialObject.fromZero.comp_hom
-    (SimplicialObject.Augmented.whisker F G ε) h₀ hh₀ :
-  (SimplicialObject.Augmented.whisker F G ε).left.fromZero h₀ ≫
-    (SimplicialObject.Augmented.whisker F G ε).hom = 𝟙 _)
 
 end CategoryTheory

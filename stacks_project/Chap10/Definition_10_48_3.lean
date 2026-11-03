@@ -35,10 +35,7 @@ geometric-connectedness class. -/
 #check (GeometricallyConnected (Spec.map (ofHom (algebraMap k S))))
 
 /- Definition 10.48.3 (Tag 037T), affine base-change bridge. -/
-@[stacks 037T "self-geometric connectedness"]
-#check @AlgebraicGeometry.SchemeOverField.instGeometricallyConnected_self
-@[stacks 037T "base-change connectedness"]
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyConnected.iff_connectedSpace_primeSpectrum_baseChange
+
 @[stacks 037T "geometric predicate equivalence"]
 #check @AlgebraicGeometry.GeometricallyConnected.eq_geometrically
 

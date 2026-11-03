@@ -23,11 +23,9 @@ open CategoryTheory
 
 universe u
 
-
 variable {B A A' : Type u} [CommRing B] [CommRing A] [CommRing A']
 variable (S : SurjectiveRingPullbackSituation B A A')
 
 /- Lemma 15.6.7: a pullback-module triple finite on both components has a finite fibre-product
 module over the pullback ring. -/
-@[stacks 0D2H "finite fibre-product module"]
-#check (ModuleCat.Pullback.rightAdjoint_finite S)
+

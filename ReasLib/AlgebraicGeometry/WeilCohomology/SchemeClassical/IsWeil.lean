@@ -33,33 +33,7 @@ variable {cyclePullback : ∀ {X Y : V},
   (X ⟶ Y) → CHgrade Y →ₐᵍ[ℤ] CHgrade X}
 variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 
-variable (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-  H CH Hgrade CHgrade cyclePullback cyclePushforward)
-
-/-- A scheme-valued classical theory is Weil when every represented smooth
-projective scheme has separating separable closed points. -/
-def IsWeil : Prop :=
-  ∀ X : V, T.HasSeparatingClosedPoints X
-
-/-- The universal separating-closed-points characterization of `IsWeil`. -/
-theorem isWeil_iff :
-    T.IsWeil ↔ ∀ X : V, T.HasSeparatingClosedPoints X := sorry
-
 namespace IsWeil
-
-/-- A Weil theory has separating separable closed points on every represented
-smooth projective scheme. -/
-theorem hasSeparatingClosedPoints (hT : T.IsWeil) (X : V) :
-    T.HasSeparatingClosedPoints X := sorry
-
-/-- For a Weil theory, pullback from a representative of the spectrum of global
-sections is bijective on degree-zero cohomology. -/
-theorem globalSectionsPullback_bijective (hT : T.IsWeil)
-    {K X : V} (s : X ⟶ K)
-    (eK : T.scheme.obj K ≅
-      Over.mk (Scheme.Hom.globalSectionsSpecMap (T.scheme.obj X).hom))
-    (hs : (T.scheme.map s ≫ eK.hom).left = (T.scheme.obj X).left.toSpecΓ) :
-    Function.Bijective (T.degreeZeroPullback s) := sorry
 
 end IsWeil
 

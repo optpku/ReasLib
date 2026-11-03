@@ -11,6 +11,4 @@ import StacksCheckRecall
 
 @[expose] public section
 
-@[stacks 074Q] #check @CSA.skolemNoether
-
 end

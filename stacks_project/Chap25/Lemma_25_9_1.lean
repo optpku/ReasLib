@@ -27,5 +27,4 @@ endpoints and the boundary cylinder is canonically modeled by the `Subcomplex.un
 pushout. After the standard degree and coskeleton identifications, its mapping object is the
 pullback of the two restriction maps. This is the boundary-cylinder specialization of the
 general internal-hom pushout theorem, with `k = n + 1`. -/
-@[stacks 01GP] #check
-  @CategoryTheory.SimplicialObject.internalHom.boundaryCylinder.isPullback C _ (n + 1) L
+

@@ -24,9 +24,5 @@ variable {R : Type u} [CommRing R] [Small.{v} R]
 /- Proposition 110.77.2: for a commutative ring `R`, the Serre quotient of `ModuleCat R` by the
 Serre class of torsion modules is canonically equivalent to `ModuleCat (FractionRing R)`, via the
 induced functor of localization at the non-zero-divisors. -/
-@[stacks 0B0K] #check (ModuleCat.inducedLocalizedFunctor_isEquivalence (nonZeroDivisors R) :
-  (ModuleCat.inducedLocalizedFunctor (nonZeroDivisors R) :
-    ModuleCat.isTorsion.isoModSerre.Localization ⥤
-      ModuleCat.{v} (FractionRing R)).IsEquivalence)
 
 end ModuleCat

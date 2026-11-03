@@ -28,9 +28,4 @@ namespace TopologicalRing.weakIdealCompletion
 variable {B A : Type u} [CommRing B] [TopologicalSpace B] [CommRing A] [Algebra B A]
   [IsWeaklyAdmissibleRing B]
 
-/-- The canonical algebra map from a weakly admissible ring to the weak-ideal
-completion of an algebra over it is taut. -/
-theorem isTaut_algebraMap : (algebraMap B (weakIdealCompletion B A)).IsTaut :=
-  sorry
-
 end TopologicalRing.weakIdealCompletion

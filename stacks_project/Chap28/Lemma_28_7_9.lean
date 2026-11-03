@@ -17,7 +17,4 @@ universe u
 
 /- Lemma 28.7.9: if `X` is an integral normal scheme, then its ring of global sections
 `Γ(X, ⊤)` is a normal domain. -/
-@[stacks 0358] #check
-  (AlgebraicGeometry.Scheme.isNormalRing_globalSections :
-    ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X],
-      X.isNormal → _root_.IsNormalRing (Γ(X, ⊤)))
+

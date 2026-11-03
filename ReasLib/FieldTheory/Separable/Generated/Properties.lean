@@ -85,19 +85,6 @@ theorem isSeparable_of
   letI := hK
   exact isSeparable
 
-/-- Every separably generated field extension is separable over its base. -/
-@[stacks 030X]
-theorem isSeparableOver [IsSeparablyGenerated k' K'] :
-    IsSeparableOver k' K' := sorry
-
-/-- Explicit-hypothesis form of `isSeparableOver`; this keeps a proposition-valued witness from
-being installed as a global instance merely to apply the canonical bridge. -/
-@[stacks 030X "explicit hypothesis bridge"]
-theorem isSeparableOver_of (hK : IsSeparablyGenerated k' K') :
-    IsSeparableOver k' K' := by
-  letI := hK
-  exact isSeparableOver
-
 end IsSeparablyGenerated
 
 namespace IsSeparableOver
@@ -254,14 +241,6 @@ instance instOfIsSeparable [Algebra.IsSeparable k K] :
   haveI : Algebra.IsSeparable k L :=
     Algebra.isSeparable_tower_bot_of_isSeparable k L K
   exact IsSeparablyGenerated.instOfIsSeparable k L
-
-/-- A separably generated field extension is separable over its base.  The
-low priority leaves a more specific algebraic-separability route preferred
-when both are available. -/
-@[stacks 030X "separably generated instance", instance low]
-instance instOfSeparablyGenerated
-    [IsSeparablyGenerated k K] : IsSeparableOver k K :=
-  IsSeparablyGenerated.isSeparableOver
 
 /-- Every extension of a perfect field is separable over its base. -/
 @[stacks 030Y "perfect-field instance", instance low]

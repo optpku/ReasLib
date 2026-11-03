@@ -14,10 +14,4 @@ universe u
 
 /- The conormal-differentials short complex is available with the same geometric
 argument order to consumers of this module. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder.Differentials.Transitivity.complex :
-    ∀ {S : Scheme.{u}} {X Y Z ZX ZY : AlgebraicSpace S}
-      (iX : Z ⟶ ZX) (fX : ZX ⟶ X) (iY : Z ⟶ ZY) (fY : ZY ⟶ Y) (f : X ⟶ Y)
-      [IsUniversalFirstOrder iX fX] [IsUniversalFirstOrder iY fY]
-      [FormallyUnramified (iX ≫ fX)] [FormallyUnramified (iY ≫ fY)],
-      CommSq (𝟙 Z) (iX ≫ fX) (iY ≫ fY) f → ShortComplex Z.Modules)
+

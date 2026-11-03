@@ -18,6 +18,4 @@ published as a dependent-index API; use the canonical ordinal theorem.
 
 @[expose] public section
 
-@[stacks 0GS0] #check @CategoryTheory.Precoverage.FilteredColimitSections.isIso_of_ordinal
-
 #check @CategoryTheory.Precoverage.hasCardinalLTGeneratingFamilies_iff

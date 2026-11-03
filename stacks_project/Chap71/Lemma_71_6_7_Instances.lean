@@ -25,25 +25,3 @@ noncomputable section
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.isEffectiveCartierDivisor_mul :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (I J : IdealSubobject X)
-      [IsQuasiCoherent I] [IsQuasiCoherent J]
-      [IsEffectiveCartierDivisor (ClosedSubspace.ofQuasiCoherentIdeal I).ι]
-      [IsEffectiveCartierDivisor (ClosedSubspace.ofQuasiCoherentIdeal J).ι],
-      IsEffectiveCartierDivisor
-        (ClosedSubspace.ofQuasiCoherentIdeal (IdealSubobject.mul I J)).ι)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.instIsEffectiveCartierDivisor_idealProduct :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (I J : IdealSubobject X)
-      [IsQuasiCoherent I] [IsQuasiCoherent J]
-      [CategoryTheory.MonoidalCategory.isInvertibleObject I.toModule]
-      [CategoryTheory.MonoidalCategory.isInvertibleObject J.toModule],
-      IsEffectiveCartierDivisor (subschemeι (IdealSubobject.mul I J)))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.isEffectiveCartierDivisor_sum :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (D₁ D₂ : ClosedSubspace X)
-      [IsEffectiveCartierDivisor D₁.ι] [IsEffectiveCartierDivisor D₂.ι],
-      IsEffectiveCartierDivisor (effectiveCartierDivisorSum D₁ D₂).ι)

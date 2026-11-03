@@ -43,18 +43,4 @@ noncomputable def Delta.functor :
   δ_naturality := fun {_ _} hS hT f ↦
     ⟨(_root_.DerivedCategory.triangleOfSESδ_naturality hS hT f).symm⟩
 
-/-- The underlying functor of `Delta.functor` is the canonical
-derived-category localization functor. -/
-@[simp, stacks 0152]
-theorem Delta.functor_toFunctor :
-    (Delta.functor C).toFunctor = _root_.DerivedCategory.Q := sorry
-
-/-- The connecting morphism of `Delta.functor` is the canonical
-boundary morphism of a short exact sequence of cochain complexes. -/
-@[simp, stacks 0152]
-theorem Delta.functor_δ
-    {S : ShortComplex (CochainComplex C ℤ)} (hS : S.ShortExact) :
-    (Delta.functor C).δ hS =
-      _root_.DerivedCategory.triangleOfSESδ hS := sorry
-
 end CategoryTheory.DerivedCategory

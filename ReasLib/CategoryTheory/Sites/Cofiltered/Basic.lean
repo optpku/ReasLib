@@ -90,14 +90,6 @@ abbrev stageFunctor {i j : S.I} (a : j ⟶ i) :
     S.stage i ⥤ S.stage j :=
   (S.diagram.map a.op).toFunctor
 
-/-- The identity transition functor agrees with the identity functor. -/
-theorem stageFunctor_id_eq (i : S.I) :
-    S.stageFunctor (𝟙 i) = 𝟭 _ := sorry
-
-/-- Successive transition functors agree with the transition of the composite. -/
-theorem stageFunctor_comp_eq {i j k : S.I} (a : j ⟶ i) (b : k ⟶ j) :
-    S.stageFunctor (b ≫ a) = S.stageFunctor a ⋙ S.stageFunctor b := sorry
-
 /-- Stage covers contain all singleton isomorphisms. -/
 instance instStageCovHasIsos (i : S.I) : (S.stageCov i).HasIsos :=
   S.stageCov_hasIsos i
@@ -119,22 +111,10 @@ instance instStageCovIsStableUnderPullbackArrows (i : S.I) :
 abbrev stageTopology (i : S.I) : GrothendieckTopology (S.stage i) :=
   (S.stageCov i).toGrothendieck
 
-/-- Stage topologies have finite refinements because their selected covers are finite. -/
-instance stageTopology_finiteRefinement (i : S.I) (X : S.stage i) :
-    (S.stageTopology i).HasFiniteRefinement X :=
-  GrothendieckTopology.finiteRefinement_of_finite
-    (fun _ _ hR => S.stageCov_finite hR) X
-
 /-- The chosen transition continuity data, exposed for the abbreviated stage functor. -/
 instance stageFunctorContinuous {i j : S.I} (a : j ⟶ i) :
     Functor.Precoverage.IsContinuous (S.stageFunctor a) (S.stageCov i) (S.stageCov j) :=
   S.transitionContinuous a
-
-/-- Every transition is continuous for the generated stage topologies. -/
-instance stageFunctor_isContinuous {i j : S.I} (a : j ⟶ i) :
-    Functor.IsContinuous (S.stageFunctor a) (S.stageTopology i) (S.stageTopology j) :=
-  Functor.Precoverage.IsContinuous.toContinuous
-    (S.stageFunctorContinuous a)
 
 /-- Exactness of each transition at the common site universe. -/
 instance stageFunctor_isExact {i j : S.I} (a : j ⟶ i)
@@ -143,59 +123,6 @@ instance stageFunctor_isExact {i j : S.I} (a : j ⟶ i)
       (S.stageFunctor a).op.HasLeftKanExtension P] :
     IsExactMorphismOfSites (S.stageTopology i) (S.stageTopology j)
       (S.stageFunctor a) := S.transition_isExact a
-
-/-- Continuity in the identity-arrow normal form used by a `Cat`-valued
-diagram. This named instance avoids repeated local instance pins in sheaf
-pullback constructions. -/
-instance mapId_continuous (i : S.I) :
-    Functor.IsContinuous (S.diagram.map (𝟙 (op i))).toFunctor
-      (S.stageTopology i) (S.stageTopology i) := sorry
-
-/-- Continuity in the composite-arrow normal form used by a `Cat`-valued
-diagram. This is the normal form of the composite transition in sheaf
-pullback constructions. -/
-instance mapComp_continuous {i j k : S.I} (a : j ⟶ i) (b : k ⟶ j) :
-    Functor.IsContinuous (S.diagram.map (a.op ≫ b.op)).toFunctor
-      (S.stageTopology i) (S.stageTopology k) := sorry
-
-/-- The sheaf pullback along an identity transition is canonically the identity.
-The equality used to construct this non-Prop datum is taken directly from the
-stored `Cat`-valued diagram, so the construction does not depend on the
-statement placeholder `stageFunctor_id_eq`. -/
-noncomputable def stageSheafPullbackIdIso
-    (A : Type*) [Category A] (i : S.I)
-    [HasWeakSheafify (S.stageTopology i) A]
-    [∀ F : (S.stage i)ᵒᵖ ⥤ A, (S.stageFunctor (𝟙 i)).op.HasLeftKanExtension F] :
-    (S.stageFunctor (𝟙 i)).sheafPullback A (S.stageTopology i) (S.stageTopology i) ≅ 𝟭 _ :=
-  let e := eqToIso (congrArg Cat.Hom.toFunctor (S.diagram.map_id (op i)))
-  Adjunction.leftAdjointIdIso
-    ((S.stageFunctor (𝟙 i)).sheafAdjunctionContinuous A
-      (S.stageTopology i) (S.stageTopology i))
-    (Functor.sheafPushforwardContinuousId' e A (S.stageTopology i))
-
-/-- Sheaf pullbacks along successive transitions compose canonically. The
-diagram-composition equality is used directly to keep this non-Prop datum
-independent of the public statement placeholder `stageFunctor_comp_eq`. -/
-noncomputable def stageSheafPullbackCompIso
-    (A : Type*) [Category A] {i j k : S.I} (a : j ⟶ i) (b : k ⟶ j)
-    [HasWeakSheafify (S.stageTopology j) A]
-    [HasWeakSheafify (S.stageTopology k) A]
-    [∀ F : (S.stage i)ᵒᵖ ⥤ A, (S.stageFunctor a).op.HasLeftKanExtension F]
-    [∀ F : (S.stage j)ᵒᵖ ⥤ A, (S.stageFunctor b).op.HasLeftKanExtension F]
-    [∀ F : (S.stage i)ᵒᵖ ⥤ A, (S.stageFunctor (b ≫ a)).op.HasLeftKanExtension F] :
-    (S.stageFunctor a).sheafPullback A (S.stageTopology i) (S.stageTopology j) ⋙
-        (S.stageFunctor b).sheafPullback A (S.stageTopology j) (S.stageTopology k) ≅
-      (S.stageFunctor (b ≫ a)).sheafPullback A (S.stageTopology i) (S.stageTopology k) :=
-  let e := eqToIso (congrArg Cat.Hom.toFunctor (S.diagram.map_comp a.op b.op))
-  Adjunction.leftAdjointCompIso
-    ((S.stageFunctor a).sheafAdjunctionContinuous A
-      (S.stageTopology i) (S.stageTopology j))
-    ((S.stageFunctor b).sheafAdjunctionContinuous A
-      (S.stageTopology j) (S.stageTopology k))
-    ((S.stageFunctor (b ≫ a)).sheafAdjunctionContinuous A
-      (S.stageTopology i) (S.stageTopology k))
-    (Functor.sheafPushforwardContinuousComp' e.symm
-      A (S.stageTopology i) (S.stageTopology j) (S.stageTopology k))
 
 /-- The image of a stage object along the transition represented by an object of
 the index over-category. -/

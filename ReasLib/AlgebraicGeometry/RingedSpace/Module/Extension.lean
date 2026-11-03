@@ -100,17 +100,6 @@ def ofShortComplex {kernel cokernel : X.Modules} {S : ShortComplex X'.Modules}
     ModuleExtension i :=
   mk kernel cokernel S.X₂ (e₁.hom ≫ S.f) (S.g ≫ e₃.inv) zero hSE
 
-/-- A short complex of `𝒪_{X'}`-modules is isomorphic to one arising from a
-mixed-scalar module extension exactly when it is short exact and both endpoints
-belong to the essential image of the pushforward functor. -/
-theorem mem_essImage_iff
-    (h_closed : Topology.IsClosedEmbedding i.hom.base)
-    [Sheaf.IsLocallySurjective (commRingSheafPushforwardMap i)]
-    (S : ShortComplex X'.Modules) :
-    (∃ E : ModuleExtension i, Nonempty (E.toShortComplex ≅ S)) ↔
-      S.ShortExact ∧ (pushforward i).essImage S.X₁ ∧ (pushforward i).essImage S.X₃ :=
-  sorry
-
 end ModuleExtension
 
 end AlgebraicGeometry.RingedSpace.Hom

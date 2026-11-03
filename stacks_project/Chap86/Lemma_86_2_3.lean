@@ -31,12 +31,4 @@ If K ∈ D_Coh(A) and L has finite injective dimension, then
 in D(𝒪_étale), where ε : (X_étale, 𝒪_étale) ⟶ (X, 𝒪_X) is the morphism of
 ringed sites from Derived Categories of Spaces, Section 75.4, encoded as
 schemeToZariskiDerived followed by exact pullback along smallEtaleToZariski. -/
-@[stacks 0E50]
-#check
-  (AlgebraicGeometry.Scheme.ModuleDerived.InternalHom.etaleAffineComparison_isIso :
-    ∀ {A : Type u} [CommRing A] [IsNoetherianRing A]
-      [RHom.Has (A := A)] (K L : DerivedCategory (ModuleCat.{u} A)),
-      (∀ i : ℤ,
-        Module.Finite A ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj K)) →
-      DerivedCategory.HasFiniteInjectiveDimension L →
-      IsIso (AlgebraicGeometry.Scheme.ModuleDerived.InternalHom.etaleAffineComparison K L))
+

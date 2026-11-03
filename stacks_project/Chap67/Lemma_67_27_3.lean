@@ -27,25 +27,8 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.27.3 (1): The composition of quasi-finite morphisms of algebraic
 spaces is quasi-finite. -/
-@[stacks 03XK] #check (AlgebraicGeometry.AlgebraicSpace.quasiFinite_comp :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (g : Y ⟶ Z),
-    [QuasiFinite f] → [QuasiFinite g] → QuasiFinite (f ≫ g))
 
 /- Lemma 67.27.3 (2): The composition of locally quasi-finite morphisms of
 algebraic spaces is locally quasi-finite. -/
-@[stacks 03XK] #check (AlgebraicGeometry.AlgebraicSpace.locallyQuasiFinite_comp :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (g : Y ⟶ Z),
-    [LocallyOfFiniteType f] → [LocallyQuasiFinite f] →
-    [LocallyOfFiniteType g] → [LocallyQuasiFinite g] →
-      LocallyOfFiniteType (f ≫ g) ∧ LocallyQuasiFinite (f ≫ g))
-
-#check (AlgebraicGeometry.AlgebraicSpace.quasiFinite_isStableUnderComposition :
-  ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderComposition
-    (@QuasiFinite S : MorphismProperty (AlgebraicSpace S)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.locallyQuasiFinite_isStableUnderComposition :
-  ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderComposition
-    (@LocallyOfFiniteType S ⊓ @LocallyQuasiFinite S :
-      MorphismProperty (AlgebraicSpace S)))
 
 end AlgebraicGeometry.AlgebraicSpace

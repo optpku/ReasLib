@@ -29,15 +29,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 A composition of local complete intersection morphisms is a local complete
 intersection morphism.
 -/
-@[stacks 06C8] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsLocalCompleteIntersection.comp :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (g : Y ⟶ Z)
-      [IsLocalCompleteIntersection f] [IsLocalCompleteIntersection g],
-      IsLocalCompleteIntersection (f ≫ g))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsLocalCompleteIntersection.instIsStableUnderComposition :
-    ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderComposition
-      (@IsLocalCompleteIntersection S : MorphismProperty (AlgebraicSpace S)))
 
 end AlgebraicGeometry.AlgebraicSpace

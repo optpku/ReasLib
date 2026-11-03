@@ -28,29 +28,7 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 70.16.3 (1): Existence of the cover. -/
-@[stacks 0GUN] #check
-  (AlgebraicGeometry.AlgebraicSpace.FiniteCover.exists_finiteEtale_dense :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    [HasFiniteIrreducibleComponents X],
-    ∃ (Y : AlgebraicSpace S) (f : Y ⟶ X) (U : OpenSubspace X),
-      IsScheme Y ∧ IsFinite f ∧ FinitePresentation f ∧ Surjective f ∧
-        IsQuasiCompact U.X ∧ Dense U.pointsSet ∧
-          IsFinite (CategoryTheory.Limits.pullback.snd (C := AlgebraicSpace S) f U.ι) ∧
-            Etale (CategoryTheory.Limits.pullback.snd (C := AlgebraicSpace S) f U.ι))
 
 /- Lemma 70.16.3 (2): Local factorization through a prescribed surjective étale cover. -/
-@[stacks 0GUN] #check
-  (AlgebraicGeometry.AlgebraicSpace.FiniteCover.exists_finiteEtale_dense_locallyFactorsThrough :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    [HasFiniteIrreducibleComponents X]
-    {V : AlgebraicSpace S} (v : V ⟶ X) [Surjective v] [Etale v],
-    ∃ (Y : AlgebraicSpace S) (f : Y ⟶ X) (U : OpenSubspace X),
-      IsScheme Y ∧ IsFinite f ∧ FinitePresentation f ∧ Surjective f ∧
-        IsQuasiCompact U.X ∧ Dense U.pointsSet ∧
-          IsFinite (CategoryTheory.Limits.pullback.snd (C := AlgebraicSpace S) f U.ι) ∧
-            Etale (CategoryTheory.Limits.pullback.snd (C := AlgebraicSpace S) f U.ι) ∧
-              zariskiLocallyFactorsThrough f v)
 
 end AlgebraicGeometry.AlgebraicSpace

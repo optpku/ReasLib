@@ -27,19 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.ModuleDerived
 
-/-- A derived module with quasi-coherent cohomology on a separated, finitely presented,
-flat algebraic space over `A` is perfect relative to `Spec A` if `RΓ(X, E ⊗ᴸ K)`
-is perfect over `A` for every perfect derived module `E`. -/
-theorem isPerfectRelativeTo_of_globalSectionsTensor
-    {A : Type u} [CommRing A]
-    {X : AlgebraicSpace (Spec (CommRingCat.of A))}
-    [Separated (SchemeRealization.toBase X)]
-    [FinitePresentation (SchemeRealization.toBase X)]
-    [Flat (SchemeRealization.toBase X)]
-    {K : ModuleDerived X} (hK : derivedQuasiCoherentModuleProperty X K)
-    (h : ∀ E : ModuleDerived X, IsPerfect E →
-      DerivedCategory.IsPerfect
-        ((Modules.globalSectionsOver (SchemeRealization.toBase X)).obj (E ⊗ᴸ K))) :
-    IsPerfectRelativeTo (SchemeRealization.toBase X) K := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived

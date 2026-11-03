@@ -35,22 +35,6 @@ attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHas
 `L 0, …, L (d - 1)` be invertible `𝒪_X`-modules. Then the intersection number
 `(L 0 ⋯ L (d - 1) · Z)` of Definition 72.18.3 equals the Chow degree of
 `c1(L 0) ∩ ⋯ ∩ c1(L (d - 1)) ∩ [Z]_d`. -/
-@[stacks 0ESI]
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.Intersection.number_eq_chowDegree_iteratedFirstChernClassCap :
-  ∀ {k : Type u} [Field k]
-    {X Z : AlgebraicSpace (Spec (CommRingCat.of k))}
-    (i : Z ⟶ X) [IsClosedImmersion i] [Proper (SchemeRealization.toBase X)]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Z]
-    {d : ℕ} (hZdim : dimension Z = d)
-    [Abelian X.Modules] [Abelian Z.Modules]
-    [Abelian (ofOver (Over.mk (𝟙 (Spec (CommRingCat.of k))))).Modules]
-    [HasInjectiveResolutions X.Modules] [HasInjectiveResolutions Z.Modules]
-    (L : Fin d → X.Modules) [∀ j : Fin d, isInvertibleObject (L j)],
-    number i hZdim L =
-      (chowDegree
-        (iteratedFirstChernClassCap (SchemeRealization.toBase X) (fun _ ↦ (0 : ℤ)) d L
-          (closedSubspaceClass (SchemeRealization.toBase X) (fun _ ↦ (0 : ℤ))
-            (ClosedSubspace.ofι i) d)) : ℚ))
 
 end Modules.Intersection
 end AlgebraicGeometry.AlgebraicSpace

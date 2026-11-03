@@ -27,9 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- Pullback along a morphism of schemes preserves finite type for module sheaves. -/
-instance pullback_isFiniteType {X Y : Scheme.{u}} (f : X ⟶ Y) (ℱ : Y.Modules)
-    [ℱ.IsFiniteType] :
-    ((Scheme.Modules.pullback f).obj ℱ).IsFiniteType := sorry
-
 end AlgebraicGeometry.Scheme.Modules

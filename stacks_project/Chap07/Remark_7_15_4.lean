@@ -21,12 +21,6 @@ topos API owned by `MorphismOfTopoiIn.Presentation`.
 /- Remark 7.15.4 (00XB): a sheaf-valued functor presents a morphism of topoi
 when its target Hom-presheaves are sheaves and its reconstructed direct image
 has a left-exact left adjoint. -/
-@[stacks 00XB "presentation"] #check @CategoryTheory.MorphismOfTopoiIn.Presentation.Presents
-
-@[stacks 00XB "direct image"] #check @CategoryTheory.MorphismOfTopoiIn.Presentation.directImage
-
-@[stacks 00XB "reconstruction"] #check @CategoryTheory.MorphismOfTopoiIn.Presentation.Presents.toMorphism
 
 @[stacks 00XB "canonical presentation"] #check @CategoryTheory.MorphismOfTopoiIn.presentation
 
-@[stacks 00XB "comparison"] #check @CategoryTheory.MorphismOfTopoiIn.Presentation.directImageIso

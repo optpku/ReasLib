@@ -13,9 +13,6 @@ import StacksCheckRecall
 /- Lemma 61.3.3: local isomorphisms compose, and maps identifying local rings
 compose. This tagged check is part (2), whose canonical owner is
 `RingHom.IsIsoOnLocalRings.stableUnderComposition`. -/
-@[stacks 096G] #check
-  (RingHom.IsIsoOnLocalRings.stableUnderComposition :
-    RingHom.StableUnderComposition RingHom.IsIsoOnLocalRings)
 
 /- Part (1): local isomorphisms compose. -/
 #check

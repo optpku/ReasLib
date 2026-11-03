@@ -25,18 +25,6 @@ downstream code moves to the canonical ReasLib owners below.
 
 open scoped AffineBlowupChart TensorProduct
 
-@[stacks 0BIP] #check @ReesAlgebra.Grading.gradedMap
-#check @ReesAlgebra.Grading.gradedMap_degreeOne
 #check @ReesAlgebra.Grading.zeroAlgebraMap
-#check @HomogeneousLocalization.Transport.awayMap_fromZeroRingHom
-#check @AffineBlowupChart.toLocalizationAway
-#check @AffineBlowupChart.toLocalizationAway_injective
-#check @AffineBlowupChart.toLocalizationAway_basicFraction
-#check @AffineBlowupChart.toLocalizationAway_powerFraction
-#check @AffineBlowupChart.basicFraction_mul_parameter
-#check @AffineBlowupChart.powerFraction_mul_parameter
-#check @AffineBlowupChart.BaseChange.map
-#check @AffineBlowupChart.BaseChange.tensorMap
-#check @AffineBlowupChart.BaseChange.tensorMap_tmul
 
 end

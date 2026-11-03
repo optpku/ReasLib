@@ -50,53 +50,10 @@ variable (sectionRestrict_spec :
     model U d
         ((((𝒜 (Int.ofNat d)).val.map (homOfLE h).op).hom) ((model U' d).symm x)) =
       (sectionRestrict h).gradedAddHom d x)
-variable (R : Scheme.RelativeProjRealization 𝒜 hqc A σ sectionGrading model hModel P
-  sectionRestrict sectionRestrict_spec)
-variable (presentation : Scheme.RelativeProjTwist.Presentation 𝒜 A σ sectionGrading P
-  (fun U d ↦ (model U d).toEquiv) (Scheme.relativeProjπ R))
-variable {T : Scheme.{u}} (f : T ⟶ S) (L : T.Modules) [Invertible L]
-variable (ψ : Scheme.RelativeProjTwist.Hom 𝒜 f
-  (@RingedSpace.InvertiblePower.gradedAlgebra _ L
-    (Invertible.ringedSpaceIsInvertible (inferInstance : Invertible L))))
+
+variable {T : Scheme.{u}} (f : T ⟶ S) (L : T.Modules) 
 
 namespace RelativeProjSectionMap
-
-/-- The canonical morphism from the full source scheme to the natural domain of a relative
-projective section map when that domain is top. -/
-abbrev domainTopInclusion
-    (c : RelativeProjSectionMap 𝒜 hqc A σ sectionGrading model hModel P sectionRestrict
-      sectionRestrict_spec R presentation f L ψ)
-    (hTop : c.domain = ⊤) :
-    T ⟶ c.domain.toScheme :=
-  (Scheme.topIso T).inv ≫ (T.isoOfEq hTop.symm).hom
-
-/-- The canonical morphism from the full source scheme to a top natural domain is inverse to
-the domain inclusion. -/
-theorem domainTopInclusion_comp_ι
-    (c : RelativeProjSectionMap 𝒜 hqc A σ sectionGrading model hModel P sectionRestrict
-      sectionRestrict_spec R presentation f L ψ)
-    (hTop : c.domain = ⊤) :
-    domainTopInclusion 𝒜 hqc A σ sectionGrading model hModel P sectionRestrict
-      sectionRestrict_spec R presentation f L ψ c hTop ≫ c.domain.ι = 𝟙 T := sorry
-
-/-- A relative projective section map extends from its natural domain to the full source scheme
-when that domain is top. -/
-abbrev mapOnSource
-    (c : RelativeProjSectionMap 𝒜 hqc A σ sectionGrading model hModel P sectionRestrict
-      sectionRestrict_spec R presentation f L ψ)
-    (hTop : c.domain = ⊤) :
-    T ⟶ Scheme.relativeProj R :=
-  domainTopInclusion 𝒜 hqc A σ sectionGrading model hModel P sectionRestrict
-    sectionRestrict_spec R presentation f L ψ c hTop ≫ c.map
-
-/-- The full-source relative projective section map commutes with the structure morphisms to
-the base. -/
-theorem mapOnSource_over_base
-    (c : RelativeProjSectionMap 𝒜 hqc A σ sectionGrading model hModel P sectionRestrict
-      sectionRestrict_spec R presentation f L ψ)
-    (hTop : c.domain = ⊤) :
-    mapOnSource 𝒜 hqc A σ sectionGrading model hModel P sectionRestrict
-      sectionRestrict_spec R presentation f L ψ c hTop ≫ Scheme.relativeProjπ R = f := sorry
 
 end RelativeProjSectionMap
 

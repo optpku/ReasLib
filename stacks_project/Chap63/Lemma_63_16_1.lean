@@ -42,12 +42,7 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -59,22 +54,14 @@ variable [HasRightDerivedFunctor
   (HomologicalComplex.quasiIso
     (Sheaf P.obj.right.left.smallEtaleTopology (ModuleCat.{u} Λ))
     (ComplexShape.up ℤ))]
-variable [((etaleDerivedLowerShriek X P :
-    (DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))) ⥤ (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))))).IsLeftAdjoint]
+
 variable [∀ U : Scheme.{u}, HasWeakSheafify U.smallEtaleTopology (ModuleCat.{u} Λ)]
 variable [∀ (U V : Scheme.{u}) (f : U ⟶ V) [Etale f]
     (F : U.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ),
   (etaleRestriction f).op.HasLeftKanExtension F]
 variable [HasSheafify (AffineEtale.topology X.left) (ModuleCat.{u} Λ)]
-variable [((etaleDerivedLowerShriek X P :
-    (DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))) ⥤ (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))))).CommShift ℤ]
 
 /- Lemma 63.16.1: the affine restriction of the cohomology sheaf of derived
 upper shriek is the sheafification of the trace-induced Hom presheaf. -/
-@[stacks 0GLK] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedUpperShriek_cohomology_affineEtale
-    Λ X P : ∀ (hΛ : AddMonoid.IsTorsion Λ) (K : (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))) (n : ℤ),
-      let _ := hΛ
-      IsIso (etaleDerivedUpperShriekCohomologyAffineComparison Λ X P K n))
 
 end

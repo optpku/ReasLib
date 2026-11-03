@@ -38,10 +38,4 @@ def pullbackObj {S : Scheme.{u}} {U V : Over S} (g : U ⟶ V) {Y : AlgebraicSpac
     (pY : Y ⟶ ofOver V) : AlgebraicSpace S :=
   (pullbackSlice g pY).left
 
-/-- The morphism `X ⟶ Y ×_{V, g} U` induced by a Spaces morphism with base map `g`. -/
-def toSigmaLeft {S : Scheme.{u}} {U V : Over S} {X Y : AlgebraicSpace S}
-    (pX : X ⟶ ofOver U) (pY : Y ⟶ ofOver V) (φ : mk pX ⟶ mk pY) :
-    X ⟶ pullbackObj φ.right pY :=
-  (Comma.homEquivSigmaPullback (ofOverFunctor S) (mk pX) (mk pY) φ).2.left
-
 end AlgebraicGeometry.AlgebraicSpace.Spaces

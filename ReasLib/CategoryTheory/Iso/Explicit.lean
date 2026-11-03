@@ -31,15 +31,4 @@ isomorphism. -/
 noncomputable def toIso (hf : IsIso f) : X ≅ Y :=
   @asIso C _ X Y f hf
 
-/-- The forward morphism of the isomorphism attached to an explicit certificate is the
-original morphism. -/
-@[simp]
-theorem toIso_hom (hf : IsIso f) : hf.toIso.hom = f := sorry
-
-/-- The inverse morphism of the isomorphism attached to an explicit certificate is mathlib's
-inverse computed using that certificate. -/
-@[simp]
-theorem toIso_inv (hf : IsIso f) :
-    hf.toIso.inv = @CategoryTheory.inv C _ X Y f hf := sorry
-
 end CategoryTheory.IsIso

@@ -27,8 +27,6 @@ modules.  The first and third clauses are Mathlib recalls; the finite-presentati
 #check @Module.Finite.of_finite_tensorProduct_of_faithfullyFlat
 
 /- Lemma 10.83.2 (2): finite presentation descends along faithfully flat base change. -/
-@[stacks 03C4 "(2)"]
-#check @Module.FinitePresentation.of_tensorProduct_of_faithfullyFlat
 
 /- Lemma 10.83.2 (3): flatness descends along faithfully flat base change. -/
 @[stacks 03C4 "(3)"]

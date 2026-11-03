@@ -33,64 +33,29 @@ namespace HomologyPageTower
 
 namespace Hom
 
-/-- A page component of an isomorphism of homology-page towers is an isomorphism. -/
-@[stacks 011O "isomorphism on a homology-page tower component"]
-noncomputable instance app_isIso {P Q : HomologyPageTower C} (f : P ⟶ Q) (r : ℕ+)
-    [IsIso f] : IsIso (f.app r) := sorry
-
 end Hom
 
 namespace PageCycle
-
-/-- Restriction to page cycles preserves isomorphisms of homology-page towers. -/
-@[stacks 011O "isomorphism on page-cycle objects"]
-noncomputable instance map_isIso {P Q : HomologyPageTower C} (f : P ⟶ Q) (r : ℕ+)
-    [IsIso f] : IsIso (map f r) := sorry
 
 end PageCycle
 
 namespace PageBoundary
 
-/-- Restriction to page boundaries preserves isomorphisms of homology-page towers. -/
-@[stacks 011O "isomorphism on page-boundary objects"]
-noncomputable instance map_isIso {P Q : HomologyPageTower C} (f : P ⟶ Q) (r : ℕ+)
-    [IsIso f] : IsIso (map f r) := sorry
-
 end PageBoundary
 
 namespace PageHomology
-
-/-- The local homology quotient map of a tower is an isomorphism when the tower map is. -/
-@[stacks 011O "isomorphism on local page homology"]
-noncomputable instance map_isIso {P Q : HomologyPageTower C} (f : P ⟶ Q) (r : ℕ+)
-    [IsIso f] : IsIso (map f r) := sorry
 
 end PageHomology
 
 namespace Cycle
 
-/-- Restriction to recursive cycle stages preserves tower isomorphisms. -/
-@[stacks 011O "isomorphism on recursive cycle stages"]
-noncomputable instance map_isIso {P Q : HomologyPageTower C} (f : P ⟶ Q) (r : ℕ+)
-    [IsIso f] : IsIso (map f r) := sorry
-
 end Cycle
 
 namespace Boundary
 
-/-- Restriction to recursive boundary stages preserves tower isomorphisms. -/
-@[stacks 011O "isomorphism on recursive boundary stages"]
-noncomputable instance map_isIso {P Q : HomologyPageTower C} (f : P ⟶ Q) (r : ℕ+)
-    [IsIso f] : IsIso (map f r) := sorry
-
 end Boundary
 
 namespace PageQuotient
-
-/-- The recursive page quotient map of a tower is an isomorphism when the tower map is. -/
-@[stacks 011O "isomorphism on recursive page quotients"]
-noncomputable instance map_isIso {P Q : HomologyPageTower C} (f : P ⟶ Q) (r : ℕ+)
-    [IsIso f] : IsIso (map f r) := sorry
 
 end PageQuotient
 

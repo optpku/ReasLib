@@ -49,17 +49,4 @@ variable (f : OB ⟶ O) [(restrictScalars (ringSheafMap f)).IsRightAdjoint]
 variable (f' : OB' ⟶ O') (hcomm : f' ≫ π = τ ≫ f)
 variable (F : ringedSiteModuleCategory.{u, v, max u v, max u v} J O)
 
-/-- A module flat over the base of a strict square of first-order thickenings admits
-a relatively flat lift if and only if the canonical ideal tensor comparison is invertible
-and the existence obstruction with coefficient the ideal tensor module and identity
-infinitesimal map vanishes. -/
-theorem exists_flatOver_iff [hflat : IsFlat OB ((restrictionAlong f).obj F)]
-    (hstrict : IsStrict f f' hcomm) :
-    (∃ F' : ringedSiteModuleCategory.{u, v, max u v, max u v} J O',
-        IsFlat OB' ((restrictionAlong f').obj F') ∧
-          Nonempty ((extendScalars (ringSheafMap π)).obj F' ≅ F)) ↔
-      IsIso (moduleTensorMap (kernelPullbackMap f f' hcomm) (𝟙 F)) ∧
-        ModuleExtension.existenceObstruction π F (moduleTensor (ideal π) F)
-          (𝟙 (moduleTensor (ideal π) F)) = 0 := sorry
-
 end SheafOfModules.RingedSite.FirstOrderThickening

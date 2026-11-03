@@ -17,6 +17,4 @@ universe u
 is an elementary distinguished square when `j : U ⟶ W` is an open-subspace
 inclusion, `f : V ⟶ W` is étale, and `f⁻¹(T) ⟶ T` is an isomorphism for
 `T = W \ U` with the reduced induced subspace structure. -/
-@[stacks 08GM] #check (AlgebraicGeometry.AlgebraicSpace.IsElementaryDistinguishedSquare :
-  ∀ {S : Scheme.{u}} {U V W : AlgebraicGeometry.AlgebraicSpace S},
-    (U ⟶ W) → (V ⟶ W) → Prop)
+

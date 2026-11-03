@@ -49,24 +49,4 @@ noncomputable def homEquiv
     apply ModuleCat.hom_ext
     exact SymmetricAlgebra.lift_comp_ι (show M →ₗ[R] A from f.hom)
 
-/-- The symmetric-algebra/underlying-module adjunction. -/
-@[stacks 00DQ "symmetric algebra adjunction"]
-noncomputable def adj :
-    CommAlgCat.symmetricAlgebra.{u, max u v} R ⊣
-      CommAlgCat.forgetToModule.{u, max u v} R :=
-  Adjunction.mkOfHomEquiv
-    { homEquiv := homEquiv R
-      homEquiv_naturality_left_symm := by
-        intro
-        sorry
-      homEquiv_naturality_right := by
-        intro
-        sorry }
-
-/-- The symmetric-algebra functor is a left adjoint. -/
-@[stacks 00DQ "symmetric algebra is a left adjoint"]
-noncomputable instance isLeftAdjoint :
-    (CommAlgCat.symmetricAlgebra.{u, max u v} R).IsLeftAdjoint :=
-  (adj.{u, v} R).isLeftAdjoint
-
 end CommAlgCat.symmetricAlgebra

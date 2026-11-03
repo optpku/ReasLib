@@ -44,13 +44,6 @@ variable [HasTerminal Y.Etale] [HasTerminal X.Etale]
 variable [(siteAbelianSectionsFunctor Y.smallEtaleTopology (terminal Y.Etale)).Additive]
 variable [(siteAbelianSectionsFunctor X.smallEtaleTopology (terminal X.Etale)).Additive]
 
-/-- Canonical Grothendieck realization of étale Leray for abelian sheaves along `f`. -/
-abbrev etaleLeray :=
-  Grothendieck.canonical (etaleAbelianPushforward f)
-    (siteAbelianSectionsFunctor Y.smallEtaleTopology (terminal Y.Etale))
-    ((DerivedCategory.Plus.singleFunctor
-      (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) 0).obj F)
-
 /-- Canonical `(p, q)` second-page target of étale Leray. -/
 abbrev etaleLeray_pageTwo (p : ℕ) (q : ℤ) : AddCommGrpCat.{u} :=
   Grothendieck.pageTwo
@@ -83,18 +76,6 @@ abbrev etaleCohomology (S : Scheme.{u})
     (G : Sheaf S.smallEtaleTopology AddCommGrpCat.{u}) (n : ℕ) :
     AddCommGrpCat.{u} :=
   ((siteAbelianSectionsFunctor S.smallEtaleTopology (terminal S.Etale)).rightDerived n).obj G
-
-/-- The étale Leray spectral sequence of an abelian étale sheaf exists. -/
-theorem etaleLeray_nonempty : Nonempty (etaleLeray f F) := sorry
-
-/-- The second page of étale Leray is étale cohomology of the higher direct image. -/
-theorem etaleLeray_pageTwo_isIsomorphic (p q : ℕ) :
-    IsIsomorphic (etaleLeray_pageTwo f F p q)
-      (etaleCohomology Y (etaleHigherDirectImage f F q) p) := sorry
-
-/-- The abutment of étale Leray is étale cohomology of the original sheaf. -/
-theorem etaleLeray_abutment_isIsomorphic (n : ℕ) :
-    IsIsomorphic (etaleLeray_abutment f F n) (etaleCohomology X F n) := sorry
 
 end Leray
 

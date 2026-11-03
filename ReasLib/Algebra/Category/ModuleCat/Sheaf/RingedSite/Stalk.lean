@@ -57,20 +57,6 @@ abbrev sheafModuleStalkFunctor :
     SheafOfModules 𝒪 ⥤ ModuleCat (p.stalkRing 𝒪) :=
   SheafOfModules.forget 𝒪 ⋙ p.presheafModuleStalkFunctor 𝒪
 
-/-- Lemma 18.36.3 (1): the stalk functor on sheaves of modules over a ringed site is exact. -/
-@[stacks 04EQ "(1)"]
-theorem sheafModuleStalk_exact :
-    exactFunctor (SheafOfModules 𝒪) (ModuleCat (p.stalkRing 𝒪))
-      (p.sheafModuleStalkFunctor 𝒪) := by
-  refine ⟨?_, ?_⟩
-  · let U := forget₂ (ModuleCat (p.stalkRing 𝒪)) AddCommGrpCat
-    letI : PreservesFiniteLimits (p.sheafModuleStalkFunctor 𝒪 ⋙ U) :=
-      inferInstanceAs (PreservesFiniteLimits
-        (SheafOfModules.forget 𝒪 ⋙
-          PresheafOfModules.toPresheaf 𝒪.obj ⋙ p.presheafFiber))
-    exact preservesFiniteLimits_of_reflects_of_preserves _ U
-  · sorry
-
 /-- Lemma 18.36.3 (2): the stalk functor on presheaves of modules over a ringed site is exact. -/
 @[stacks 04EQ "(2)"]
 theorem presheafModuleStalk_exact :
@@ -216,18 +202,6 @@ noncomputable abbrev moduleStalkFunctor
   p.sheafModuleStalkFunctor (ringSheaf J O) ⋙
     ModuleCat.restrictScalars (p.stalkRingEquiv O).symm.toRingHom
 
-/-- The commutative-ring-valued module stalk functor is exact. -/
-@[stacks 04EQ "exactness of commutative ringed-site module stalks"]
-theorem moduleStalkFunctor_exact
-    (p : Point.{w} J) (O : Sheaf J CommRingCat.{w}) :
-    exactFunctor (ringedSiteModuleCategory.{uC, vC, w, w} J O)
-      (ModuleCat.{w} (p.stalkCommRing O)) (p.moduleStalkFunctor O) := by
-  letI : PreservesFiniteLimits (p.sheafModuleStalkFunctor (ringSheaf J O)) :=
-    (p.sheafModuleStalk_exact (ringSheaf J O)).1
-  letI : PreservesFiniteColimits (p.sheafModuleStalkFunctor (ringSheaf J O)) :=
-    (p.sheafModuleStalk_exact (ringSheaf J O)).2
-  exact ⟨comp_preservesFiniteLimits _ _, comp_preservesFiniteColimits _ _⟩
-
 /-- The commutative-ring-valued module stalk functor is additive. -/
 @[stacks 04EQ "additivity of commutative ringed-site module stalks"]
 instance moduleStalkFunctor_additive
@@ -247,13 +221,6 @@ instance moduleStalkFunctor_preservesFiniteLimits
       (SheafOfModules.forget (ringSheaf J O) ⋙
         PresheafOfModules.toPresheaf (ringSheaf J O).obj ⋙ p.presheafFiber))
   exact preservesFiniteLimits_of_reflects_of_preserves _ U
-
-/-- The commutative-ring-valued module stalk functor preserves finite colimits. -/
-@[stacks 04EQ "finite-colimit preservation by module stalks"]
-instance moduleStalkFunctor_preservesFiniteColimits
-    (p : Point.{w} J) (O : Sheaf J CommRingCat.{w}) :
-    PreservesFiniteColimits (p.moduleStalkFunctor O) :=
-  (p.moduleStalkFunctor_exact O).2
 
 /-- The stalk of a module sheaf, retaining its canonical module structure over the
 commutative-ring-valued stalk. -/

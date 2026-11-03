@@ -24,13 +24,4 @@ entry is only their source-facing recall.
 -/
 
 /- The canonical derived cohomology product and its explicit tensor-model comparison. -/
-@[stacks 068H "derived cohomology product"]
-#check @CategoryTheory.derivedCohomologyProduct
 
-#check @CategoryTheory.cycleTensorToComponent_d_eq_zero
-#check @CategoryTheory.cochainCohomologyProduct
-#check @CategoryTheory.preimageTensorIso
-
-#print axioms CategoryTheory.cochainCohomologyProduct
-#print axioms CategoryTheory.preimageTensorIso
-#print axioms CategoryTheory.derivedCohomologyProduct

@@ -72,45 +72,12 @@ section Right
 
 variable [Functor.RightDerived.EverywhereDefined F S]
 
-/-- Stacks 05SX: when the right-derived functor is source-defined everywhere, computation at `X`
-is equivalent to invertibility of the total right-derived unit at `X`. -/
-@[stacks 05SX]
-theorem RightDerived.ComputesAt.iff :
-    RightDerived.ComputesAt F S X ↔
-      IsIso ((F.totalRightDerivedUnit S.Q S).app X) := sorry
-
-/-- Stacks 05SX: the computation criterion is independent of the chosen localization model.
-For any localization `Q` at `S`, computation at `X` is equivalent to invertibility of the
-corresponding total right-derived unit. -/
-@[stacks 05SX]
-theorem RightDerived.ComputesAt.iff_of_isLocalization
-    {E : Type u₃} [Category.{v₃} E] (Q : D ⥤ E) [Q.IsLocalization S] :
-    RightDerived.ComputesAt F S X ↔
-      IsIso ((F.totalRightDerivedUnit Q S).app X) := sorry
-
 end Right
 
 section Left
 
 variable [Functor.LeftDerived.EverywhereDefined F S]
 
-/-- Stacks 05SX: when the left-derived functor is source-defined everywhere, computation at `X`
-is equivalent to invertibility of the total left-derived counit at `X`. -/
-@[stacks 05SX]
-theorem LeftDerived.ComputesAt.iff :
-    LeftDerived.ComputesAt F S X ↔
-      IsIso ((F.totalLeftDerivedCounit S.Q S).app X) := sorry
-
-/-- Stacks 05SX: the left-derived computation criterion is independent of the chosen
-localization model. For any localization `Q` at `S`, computation at `X` is equivalent to
-invertibility of the corresponding total left-derived counit. -/
-@[stacks 05SX]
-theorem LeftDerived.ComputesAt.iff_of_isLocalization
-    {E : Type u₃} [Category.{v₃} E] (Q : D ⥤ E) [Q.IsLocalization S] :
-    LeftDerived.ComputesAt F S X ↔
-      IsIso ((F.totalLeftDerivedCounit Q S).app X) := sorry
-
 end Left
-
 
 end CategoryTheory.Functor

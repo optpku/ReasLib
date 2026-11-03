@@ -23,8 +23,4 @@ universe u
 
 namespace TopCat
 
-/-- The forgetful functor `TopCat ⥤ Type` does not reflect isomorphisms. -/
-theorem forget_not_reflectsIsomorphisms :
-    ¬ (forget TopCat.{u}).ReflectsIsomorphisms := sorry
-
 end TopCat

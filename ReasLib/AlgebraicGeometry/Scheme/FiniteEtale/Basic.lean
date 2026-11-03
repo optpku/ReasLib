@@ -55,12 +55,4 @@ instance finiteEtale_hasFiniteLimits (X : Scheme.{u}) :
     MorphismProperty.Over.hasPullbacks finiteEtaleMorphism X
   exact hasFiniteLimits_of_hasTerminal_and_pullbacks
 
-/-- Base change on finite étale schemes preserves finite limits and finite colimits. -/
-theorem finiteEtaleBaseChange_exact {X X' : Scheme.{u}} (f : X' ⟶ X) :
-    exactFunctor (FiniteEtale X) (FiniteEtale X') (finiteEtaleBaseChange f) := sorry
-
-/-- A dominant morphism induces a faithful base-change functor on finite étale schemes. -/
-instance finiteEtaleBaseChange_faithful_of_isDominant {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsDominant f] : (finiteEtaleBaseChange f).Faithful := sorry
-
 end AlgebraicGeometry.Scheme

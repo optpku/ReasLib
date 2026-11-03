@@ -26,16 +26,6 @@ namespace DividedPowerRing
 
 namespace forgetCommRing
 
-/-- The forgetful functor from divided power rings to commutative rings does not preserve all
-pushouts. -/
-theorem notPreservesPushouts :
-    ¬ PreservesColimitsOfShape WalkingSpan DividedPowerRing.forgetCommRing := sorry
-
-/-- Remark 23.3.6 (Tag 07GY): the forgetful functor from divided power rings to commutative rings
-does not preserve all colimits. -/
-@[stacks 07GY]
-theorem notPreservesColimits : ¬ PreservesColimits DividedPowerRing.forgetCommRing := sorry
-
 end forgetCommRing
 
 end DividedPowerRing

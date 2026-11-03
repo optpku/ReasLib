@@ -56,9 +56,6 @@ abbrev CoordRing : Type :=
 def evalAtOne : PolyRing →+* BaseRing :=
   Polynomial.evalRingHom 1
 
-/-- Evaluation at `x = 1` sends the inverted element `x * t` to `t`. -/
-theorem evalAtOne_xt : evalAtOne xt = t := sorry
-
 /-- The localization map induced by evaluation at `x = 1`. -/
 def localSectionRingHom : CoordRing →+* Localization.Away (evalAtOne xt) :=
   Localization.awayMap evalAtOne xt
@@ -90,19 +87,5 @@ abbrev unitOpen : base.Opens :=
 /-- The explicit morphism from the open `unitOpen` to the total space. -/
 def localSection : unitOpen.toScheme ⟶ scheme :=
   awayUnit.isoOpensRange.inv ≫ Spec.map (CommRingCat.ofHom localSectionRingHom)
-
-/-- The basic open `unitOpen` is nonempty. -/
-theorem unitOpen_nonempty : Nonempty unitOpen := sorry
-
-/-- The explicit morphism `localSection` is a section of `toBase` over `unitOpen`. -/
-theorem localSection_comp_toBase : localSection ≫ toBase = unitOpen.ι := sorry
-
-/-- The affine morphism `toBase` has no section over the whole base scheme. -/
-theorem not_exists_section :
-    ¬ ∃ σ : base ⟶ scheme, σ ≫ toBase = 𝟙 base := sorry
-
-/-- There is a nonempty open of the base scheme over which `toBase` has a section. -/
-theorem exists_rational_section :
-    ∃ U : base.Opens, Nonempty U ∧ ∃ σ : U.toScheme ⟶ scheme, σ ≫ toBase = U.ι := sorry
 
 end AlgebraicGeometry.LocalizationAwayXT

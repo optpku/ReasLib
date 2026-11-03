@@ -27,13 +27,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S} [IsLocallyNoetherian X]
-variable {F G : X.Modules}
-
-/-- The internal Hom of coherent modules on a locally Noetherian algebraic space is
-coherent. -/
-@[instance]
-theorem isCoherent_internalHom [F.IsCoherent] [G.IsCoherent] :
-    (internalHom F G).IsCoherent :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

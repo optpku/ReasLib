@@ -32,22 +32,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsFirstOrderThickening
 
-/-- Let `U ⊂ U'` be a first-order thickening of affine algebraic spaces, and let
-`X` be the pullback to `U` of an algebraic space `X'` flat over `U'`. An
-unramified local complete intersection morphism `f : Z ⟶ X` over `U`, with
-`Z ⟶ U` finite locally free of degree `d`, lifts to a morphism `Z' ⟶ X'`
-over `U'`, where `Z' ⟶ U'` is finite locally free of degree `d` and its
-pullback to `U` is the first-order closed fiber `Z`. -/
-theorem exists_finiteLocallyFreeOfRank_lift
-    {S : Scheme.{u}} {U U' X X' Z : AlgebraicSpace S}
-    (iU : U ⟶ U') (pX' : X' ⟶ U') (pX : X ⟶ U) (iX : X ⟶ X')
-    (pZ : Z ⟶ U) (f : Z ⟶ X)
-    [IsAffine U] [IsAffine U'] [IsFirstOrderThickening iU] [Flat pX']
-    (hX : IsPullback pX iX iU pX') (d : ℕ) [FiniteLocallyFreeOfRank pZ d]
-    [Unramified f] [IsLocalCompleteIntersection f] (hZU : f ≫ pX = pZ) :
-    ∃ (Z' : AlgebraicSpace S) (iZ : Z ⟶ Z') (pZ' : Z' ⟶ U') (f' : Z' ⟶ X'),
-      IsFirstOrderThickening iZ ∧ CommSq f iZ iX f' ∧ f' ≫ pX' = pZ' ∧
-        FiniteLocallyFreeOfRank pZ' d ∧ IsPullback pZ iZ iU pZ' :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.IsFirstOrderThickening

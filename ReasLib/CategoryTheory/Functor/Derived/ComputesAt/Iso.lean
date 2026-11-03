@@ -31,30 +31,4 @@ variable {D : Type u₁} {D' : Type u₂}
   (F : D ⥤ D') (S : MorphismProperty D)
   [S.ContainsIdentities]
 
-/-- Stacks 05SX: the objects computing the pointwise right-derived value of `F` are closed
-under isomorphisms. -/
-@[stacks 05SX]
-instance Functor.RightDerived.ComputesAt.closedUnderIso :
-    IsClosedUnderIsomorphisms (Functor.RightDerived.ComputesAt.objects F S) := sorry
-
-/-- Stacks 05SX: the objects computing the pointwise left-derived value of `F` are closed
-under isomorphisms. -/
-@[stacks 05SX]
-instance Functor.LeftDerived.ComputesAt.closedUnderIso :
-    IsClosedUnderIsomorphisms (Functor.LeftDerived.ComputesAt.objects F S) := sorry
-
-/-- A right-derived computation condition transports along a source isomorphism. -/
-@[stacks 05SX]
-theorem Functor.RightDerived.ComputesAt.of_iso {X Y : D} (e : X ≅ Y)
-    (hX : Functor.RightDerived.ComputesAt F S X) :
-    Functor.RightDerived.ComputesAt F S Y :=
-  (Functor.RightDerived.ComputesAt.objects F S).prop_of_iso e hX
-
-/-- A left-derived computation condition transports along a source isomorphism. -/
-@[stacks 05SX]
-theorem Functor.LeftDerived.ComputesAt.of_iso {X Y : D} (e : X ≅ Y)
-    (hX : Functor.LeftDerived.ComputesAt F S X) :
-    Functor.LeftDerived.ComputesAt F S Y :=
-  (Functor.LeftDerived.ComputesAt.objects F S).prop_of_iso e hX
-
 end CategoryTheory

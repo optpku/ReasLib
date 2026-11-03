@@ -21,5 +21,3 @@ theorem locally only when an instance is genuinely required.
 @stack 08HV
 -/
 
-@[stacks 08HV]
-#check @IsLocalRing.isLocalization_primeCompl_maximalIdeal

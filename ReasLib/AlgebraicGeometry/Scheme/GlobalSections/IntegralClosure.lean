@@ -42,23 +42,4 @@ noncomputable def baseFieldIntegralClosure {X : Scheme.{u}} {k : Type u} [Field 
     (f : X ⟶ Spec (CommRingCat.of k)) : Subring (Scheme.globalSectionsRing X) :=
   (baseFieldIntegralClosureAlg f).toSubring
 
-/-- The base-field integral closure is the subring underlying the integral closure in the
-canonical global-sections algebra. -/
-theorem baseFieldIntegralClosure_def {X : Scheme.{u}} {k : Type u} [Field k]
-    (f : X ⟶ Spec (CommRingCat.of k)) :
-    f.baseFieldIntegralClosure = (baseFieldIntegralClosureAlg f).toSubring := sorry
-
-/-- For a connected reduced scheme over a field, the integral closure of the base field in
-its global sections is a field. -/
-@[stacks 04MI]
-theorem integralClosure_isField_of_connectedReduced {X : Scheme.{u}} {k : Type u} [Field k]
-    (f : X ⟶ Spec (CommRingCat.of k)) [ConnectedSpace X] [IsReduced X] :
-    IsField (integralClosure k (globalSectionsAlg f)) := sorry
-
-/-- For a connected reduced scheme, the base-field integral closure in global sections is a
-field. -/
-theorem baseFieldIntegralClosure_isField {X : Scheme.{u}} {k : Type u} [Field k]
-    (f : X ⟶ Spec (CommRingCat.of k)) [ConnectedSpace X] [IsReduced X] :
-    IsField f.baseFieldIntegralClosure := sorry
-
 end AlgebraicGeometry.Scheme.Hom

@@ -32,18 +32,6 @@ attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHas
 
 /- Lemma 72.18.4: in the situation of Definition 72.18.3, the intersection number
 `(L 0 ⋯ L (d - 1) · Z)` is an integer. -/
-@[stacks 0EDG] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.Intersection.number_isInteger :
-    ∀ {k : Type u} [Field k]
-    {X Z : AlgebraicSpace (Spec (CommRingCat.of k))} (i : Z ⟶ X)
-    [IsClosedImmersion i] [Proper (SchemeRealization.toBase X)]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Z] {d : ℕ}
-    (hZdim : dimension Z = d)
-    [Abelian X.Modules] [Abelian Z.Modules]
-    [Abelian (ofOver (Over.mk (𝟙 (Spec (CommRingCat.of k))))).Modules]
-    [HasInjectiveResolutions X.Modules] [HasInjectiveResolutions Z.Modules]
-    (L : Fin d → X.Modules) [∀ j : Fin d, isInvertibleObject (L j)],
-    IsLocalization.IsInteger ℤ (number i hZdim L))
 
 end Intersection
 end AlgebraicGeometry.AlgebraicSpace.Modules

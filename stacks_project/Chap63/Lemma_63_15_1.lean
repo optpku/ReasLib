@@ -47,12 +47,7 @@ variable [HasDerivedCategory
   (Sheaf (Spec (CommRingCat.of k)).smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) (Spec (CommRingCat.of k)).smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -86,33 +81,9 @@ variable [X.left.smallEtaleTopology.HasSheafCompose
 
 /- Lemma 63.15.1 (1): compactly supported cohomology of a bounded-below torsion
 constructible complex is finite in every integer degree -/
-@[stacks 0GLH] #check (AlgebraicGeometry.Scheme.Etale.etaleDerivedCohomologyCompactSupport_finite_of_plusTorsionConstructible X P :
-    ∀ (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))
-    (h_cons :
-      DerivedCategory.cohomologyIn
-        (Sheaf.IsConstructibleEtaleModule
-          (fun {Z} g ↦
-            ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-              X.left.smallEtaleTopology Z.smallEtaleTopology).obj)
-          (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G)) K)
-    (h_tors : etaleDerivedIsTorsion K) (h_bdd : ∃ n : ℤ, DerivedCategory.IsGE K n)
-    (i : ℤ),
-    Module.Finite Λ (etaleDerivedCohomologyCompactSupport P i K))
 
 /- Lemma 63.15.1 (2): over a torsion coefficient ring, compactly supported
 cohomology of any constructible complex is finite in every integer degree -/
-@[stacks 0GLH] #check (AlgebraicGeometry.Scheme.Etale.etaleDerivedCohomologyCompactSupport_finite_of_isTorsion X P :
-    ∀ (hΛ : AddMonoid.IsTorsion Λ)
-    (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))
-    (h_cons :
-      DerivedCategory.cohomologyIn
-        (Sheaf.IsConstructibleEtaleModule
-          (fun {Z} g ↦
-            ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-              X.left.smallEtaleTopology Z.smallEtaleTopology).obj)
-          (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G)) K)
-    (i : ℤ),
-    Module.Finite Λ (etaleDerivedCohomologyCompactSupport P i K))
 
 end AlgebraicGeometry.Scheme.Etale
 

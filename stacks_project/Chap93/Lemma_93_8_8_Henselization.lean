@@ -33,11 +33,4 @@ variable (P : Type u) [CommRing P] [Algebra k P] (J : Ideal P)
 /- Lemma 93.8.8 (Henselization)
 Henselization of a ring pair induces the corresponding functor on deformation categories.
 -/
-@[stacks 0DYT] #check (FlatAlgebraCat.henselizationFunctor Λ k P J :
-  FlatAlgebraCat.deformationCategory Λ k P ⥤
-    FlatAlgebraCat.deformationCategory Λ k (henselizationRing (pairOfIdeal J) : Type u))
 
-#check (FlatAlgebraCat.henselizationFunctor_obj_algebra Λ k P J :
-  ∀ (x : FlatAlgebraCat.deformationCategory Λ k P),
-    ((FlatAlgebraCat.henselizationFunctor Λ k P J).obj x).left.algebra =
-      FlatAlgebraCat.objHenselizationRing Λ k P J x)

@@ -30,8 +30,4 @@ open AlgebraicGeometry.AlgebraicStack
 flat and locally of finite presentation. Then `|f| : |X| ⟶ |Y|` is open, i.e.
 `Points.map f : Points X → Points Y` is an open map for every pair of canonical
 topologies. -/
-@[stacks 06R7] #check
-  (AlgebraicGeometry.AlgebraicStack.Flat.pointsIsOpenMap :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [Flat f] [LocallyOfFinitePresentation f], pointsIsOpenMap f)
+

@@ -26,25 +26,4 @@ noncomputable def coefficientMap :
     DPPolynomial R κ →+* DPPolynomial (AdicCompletion.Nat.ring p R) κ :=
   (DividedPowerAlgebra.map (AdicCompletion.Nat.ring p R) (coefficientLinear p R κ)).toRingHom
 
-/-- Coefficient extension sends a constant to its canonical completed coefficient. -/
-theorem coefficientMap_algebraMap (r : R) :
-    coefficientMap p R κ (algebraMap R (DPPolynomial R κ) r) =
-      algebraMap (AdicCompletion.Nat.ring p R)
-        (DPPolynomial (AdicCompletion.Nat.ring p R) κ) (AdicCompletion.of _ R r) := sorry
-
-/-- Coefficient extension preserves each indexed divided-power variable. -/
-theorem coefficientMap_X (i : κ) :
-    coefficientMap p R κ (DPPolynomial.X R i) =
-      DPPolynomial.X (AdicCompletion.Nat.ring p R) i := sorry
-
-/-- Complete the concrete coefficient-extension map. -/
-noncomputable def comparison :
-    AdicCompletion.Nat.ring p (DPPolynomial R κ) →+*
-      AdicCompletion.Nat.ring p (DPPolynomial (AdicCompletion.Nat.ring p R) κ) :=
-  AdicCompletion.Nat.map p (coefficientMap p R κ)
-
-/-- Completing the coefficients before completing the divided-power polynomial algebra
-does not change the completed ring, for an arbitrary variable family. -/
-theorem comparison_bijective : Function.Bijective (comparison p R κ) := sorry
-
 end DPPolynomial.Completion

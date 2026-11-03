@@ -28,18 +28,9 @@ namespace AlgebraicGeometry.AlgebraicSpace
 /- Lemma 67.40.7 (1): if `f : X ⟶ Y` is a surjective morphism of algebraic
 spaces over `B` and `X` is universally closed over `B`, then `Y` is
 universally closed over `B`. -/
-@[stacks 08AJ] #check
-  (AlgebraicGeometry.AlgebraicSpace.UniversallyClosed.of_comp_surjective :
-    ∀ {S : Scheme.{u}} {X Y B : AlgebraicSpace S}
-      (f : X ⟶ Y) (g : Y ⟶ B) [UniversallyClosed (f ≫ g)] [Surjective f],
-      UniversallyClosed g)
 
 /- Lemma 67.40.7 (2): if `f : X ⟶ Y` is a surjective morphism of algebraic
 spaces over `B`, `X` is universally closed over `B`, and `Y` is separated and
 of finite type over `B`, then `Y` is proper over `B`. -/
-@[stacks 08AJ] #check (AlgebraicGeometry.AlgebraicSpace.Proper.of_comp_surjective :
-  ∀ {S : Scheme.{u}} {X Y B : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Y ⟶ B) [UniversallyClosed (f ≫ g)] [Surjective f]
-    [Separated g] [FiniteType g], Proper g)
 
 end AlgebraicGeometry.AlgebraicSpace

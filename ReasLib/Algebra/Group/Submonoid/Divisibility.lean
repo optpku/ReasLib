@@ -57,18 +57,6 @@ instance divisibilityCoe (S : Submonoid R) : CoeTC S.Divisibility R :=
 instance divisibilityCoeOfSubmonoid (S : Submonoid R) : CoeTC S S.Divisibility :=
   ⟨Divisibility.mk⟩
 
-/-- Coercing a submonoid element into the divisibility index and back is the
-identity. -/
-@[simp, stacks 00CR "submonoid divisibility coercion round trip"]
-theorem divisibility_val_mk {S : Submonoid R} (s : S) :
-    ((Divisibility.mk s : S.Divisibility) : S) = s := sorry
-
-/-- The ambient value of a divisibility index made from a submonoid element is
-the original ambient value. -/
-@[simp, stacks 00CR "ambient divisibility coercion round trip"]
-theorem divisibility_coe_mk {S : Submonoid R} (s : S) :
-    ((Divisibility.mk s : S.Divisibility) : R) = s := sorry
-
 /-- The order relation on divisibility indices. -/
 @[stacks 00CR "submonoid divisibility order"]
 instance divisibilityLE (S : Submonoid R) : LE S.Divisibility where
@@ -91,12 +79,6 @@ end Preorder
 section Directed
 
 variable {R : Type u} [CommMonoid R]
-
-/-- The divisibility preorder on a commutative submonoid is
-directed, with products as common upper bounds. -/
-@[stacks 00CR "directed submonoid divisibility index"]
-instance divisibilityIsDirectedOrder (S : Submonoid R) : IsDirectedOrder S.Divisibility where
-  directed _ _ := sorry
 
 end Directed
 

@@ -53,23 +53,9 @@ abbrev Acyclic : ObjectProperty (HomotopyCategory.Plus (FilteredObject.Finite.ca
 
 namespace QuasiIso
 
-/-- Membership in bounded-below finite filtered quasi-isomorphisms is detected after the ambient
-homotopy-category inclusion. -/
-@[stacks 05S6 "finite filtered bounded quasi-isomorphism"]
-theorem iff {X Y : HomotopyCategory.Plus (FilteredObject.Finite.category C)} (f : X ⟶ Y) :
-    Plus.QuasiIso C f ↔
-      FilteredObject.Finite.Homotopy.quasiIso C ((HomotopyCategory.plus (FilteredObject.Finite.category C)).ι.map f) := sorry
-
 end QuasiIso
 
 namespace Acyclic
-
-/-- Membership in bounded-below finite filtered acyclic complexes is detected after the ambient
-homotopy-category inclusion. -/
-@[stacks 05S6 "finite filtered bounded acyclic complex"]
-theorem iff (X : HomotopyCategory.Plus (FilteredObject.Finite.category C)) :
-    Plus.Acyclic C X ↔
-      FilteredObject.Finite.Homotopy.acyclic C ((HomotopyCategory.plus (FilteredObject.Finite.category C)).ι.obj X) := sorry
 
 end Acyclic
 
@@ -89,23 +75,9 @@ abbrev Acyclic : ObjectProperty (HomotopyCategory.Minus (FilteredObject.Finite.c
 
 namespace QuasiIso
 
-/-- Membership in bounded-above finite filtered quasi-isomorphisms is detected after the ambient
-homotopy-category inclusion. -/
-@[stacks 05S6 "finite filtered bounded quasi-isomorphism"]
-theorem iff {X Y : HomotopyCategory.Minus (FilteredObject.Finite.category C)} (f : X ⟶ Y) :
-    Minus.QuasiIso C f ↔
-      FilteredObject.Finite.Homotopy.quasiIso C ((HomotopyCategory.minus (FilteredObject.Finite.category C)).ι.map f) := sorry
-
 end QuasiIso
 
 namespace Acyclic
-
-/-- Membership in bounded-above finite filtered acyclic complexes is detected after the ambient
-homotopy-category inclusion. -/
-@[stacks 05S6 "finite filtered bounded acyclic complex"]
-theorem iff (X : HomotopyCategory.Minus (FilteredObject.Finite.category C)) :
-    Minus.Acyclic C X ↔
-      FilteredObject.Finite.Homotopy.acyclic C ((HomotopyCategory.minus (FilteredObject.Finite.category C)).ι.obj X) := sorry
 
 end Acyclic
 
@@ -125,23 +97,9 @@ abbrev Acyclic : ObjectProperty (HomotopyCategory.Bounded (FilteredObject.Finite
 
 namespace QuasiIso
 
-/-- Membership in bounded finite filtered quasi-isomorphisms is detected after the ambient
-homotopy-category inclusion. -/
-@[stacks 05S6 "finite filtered bounded quasi-isomorphism"]
-theorem iff {X Y : HomotopyCategory.Bounded (FilteredObject.Finite.category C)} (f : X ⟶ Y) :
-    Bounded.QuasiIso C f ↔
-      FilteredObject.Finite.Homotopy.quasiIso C ((HomotopyCategory.bounded (FilteredObject.Finite.category C)).ι.map f) := sorry
-
 end QuasiIso
 
 namespace Acyclic
-
-/-- Membership in bounded finite filtered acyclic complexes is detected after the ambient
-homotopy-category inclusion. -/
-@[stacks 05S6 "finite filtered bounded acyclic complex"]
-theorem iff (X : HomotopyCategory.Bounded (FilteredObject.Finite.category C)) :
-    Bounded.Acyclic C X ↔
-      FilteredObject.Finite.Homotopy.acyclic C ((HomotopyCategory.bounded (FilteredObject.Finite.category C)).ι.obj X) := sorry
 
 end Acyclic
 
@@ -155,28 +113,13 @@ variable (C : Type u) [Category.{v} C] [Abelian C]
 
 namespace Plus.Acyclic
 
-/-- The Verdier morphisms of bounded-below finite filtered acyclic complexes are precisely the
-bounded-below finite filtered quasi-isomorphisms. -/
-@[stacks 05S6 "finite filtered bounded quasi-isomorphism"]
-theorem trW : (Plus.Acyclic C).trW = Plus.QuasiIso C := sorry
-
 end Plus.Acyclic
 
 namespace Minus.Acyclic
 
-/-- The Verdier morphisms of bounded-above finite filtered acyclic complexes are precisely the
-bounded-above finite filtered quasi-isomorphisms. -/
-@[stacks 05S6 "finite filtered bounded quasi-isomorphism"]
-theorem trW : (Minus.Acyclic C).trW = Minus.QuasiIso C := sorry
-
 end Minus.Acyclic
 
 namespace Bounded.Acyclic
-
-/-- The Verdier morphisms of bounded finite filtered acyclic complexes are precisely the bounded
-finite filtered quasi-isomorphisms. -/
-@[stacks 05S6 "finite filtered bounded quasi-isomorphism"]
-theorem trW : (Bounded.Acyclic C).trW = Bounded.QuasiIso C := sorry
 
 end Bounded.Acyclic
 

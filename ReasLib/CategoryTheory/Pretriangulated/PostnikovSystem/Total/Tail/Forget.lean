@@ -29,11 +29,4 @@ namespace CategoryTheory.PostnikovSystem.Total
 variable {D : Type u} [Category.{v} D] [Limits.HasZeroObject D] [HasShift D ℤ] [Preadditive D]
   [∀ k : ℤ, Functor.Additive (shiftFunctor D k)] [Pretriangulated D]
 
-variable (D) in
-/-- Forgetting after total truncation agrees with truncating the underlying finite row. -/
-@[stacks 0D7Z "tail compatibility with the underlying finite row"]
-theorem tail_comp_forget (n : ℕ) :
-    tail D n ⋙ forget D n =
-      forget D (n + 1) ⋙ ComposableArrows.δ₀Functor (C := D) (n := n) := sorry
-
 end CategoryTheory.PostnikovSystem.Total

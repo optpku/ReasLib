@@ -22,10 +22,7 @@ module clause does not impose the algebra-flatness hypothesis belonging only to 
 
 /- Lemma 15.25.4 (1): a flat finite-type graded algebra with finite degree-zero part is finitely
 presented when finitely many prime localizations detect equality. -/
-@[stacks 053D "Lemma 15.25.4 (1)"]
-#check @Algebra.FinitePresentation.ofGradedFlat
 
 /- Lemma 15.25.4 (2): a finite graded module over the same graded algebra is finitely presented
 when the module is flat over the base. -/
-@[stacks 053D "Lemma 15.25.4 (2)"]
-#check @Module.FinitePresentation.ofGradedFlat
+

@@ -60,66 +60,6 @@ theorem baseChangeOnAffineSchemes_iff {S : Scheme.{u}} {X Y : AlgebraicSpace S}
         IsAffine Z.left → AtWorstNodal (pullbackAlongScheme.snd f g) :=
   Iff.rfl
 
-/-- There is a surjective étale morphism from a scheme to the target along
-which the base change is at worst nodal of relative dimension 1. -/
-def existsSurjectiveEtaleTarget {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) : Prop :=
-  ∃ (V : Over S) (b : ofOver V ⟶ Y),
-    (over (@AlgebraicGeometry.Etale)).presheaf b ∧
-      Surjective b ∧ AtWorstNodal (pullbackAlongScheme.snd f b)
-
-/-- The target-atlas condition is equivalent to the existence of a surjective
-étale scheme cover with at-worst-nodal base-change projection. -/
-theorem existsSurjectiveEtaleTarget_iff {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) :
-    existsSurjectiveEtaleTarget f ↔
-      ∃ (V : Over S) (b : ofOver V ⟶ Y),
-        (over (@AlgebraicGeometry.Etale)).presheaf b ∧
-          Surjective b ∧ AtWorstNodal (pullbackAlongScheme.snd f b) :=
-  Iff.rfl
-
-/-- There is a surjective étale morphism from a scheme to the source whose
-composite with the given morphism is at worst nodal of relative dimension 1. -/
-def existsSurjectiveEtaleSource {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) : Prop :=
-  ∃ (U : Over S) (φ : ofOver U ⟶ X),
-    (over (@AlgebraicGeometry.Etale)).presheaf φ ∧
-      Surjective φ ∧ AtWorstNodal (φ ≫ f)
-
-/-- The source-atlas condition is equivalent to the existence of a surjective
-étale scheme cover whose composite is at worst nodal. -/
-theorem existsSurjectiveEtaleSource_iff {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) :
-    existsSurjectiveEtaleSource f ↔
-      ∃ (U : Over S) (φ : ofOver U ⟶ X),
-        (over (@AlgebraicGeometry.Etale)).presheaf φ ∧
-          Surjective φ ∧ AtWorstNodal (φ ≫ f) :=
-  Iff.rfl
-
-/-- There is a commutative scheme square with étale vertical arrows,
-surjective source vertical arrow, and at-worst-nodal top arrow of relative
-dimension 1. -/
-def existsEtaleSquare {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    Prop :=
-  ∃ (U V : Over S) (a : ofOver U ⟶ X) (b : ofOver V ⟶ Y) (h : U ⟶ V),
-    (over (@AlgebraicGeometry.Etale)).presheaf a ∧
-      (over (@AlgebraicGeometry.Etale)).presheaf b ∧
-        a ≫ f = ofOverMap h ≫ b ∧
-          Surjective a ∧ AlgebraicGeometry.AtWorstNodal h.left
-
-/-- The existential étale-square condition is equivalent to a commutative
-scheme square with étale vertical arrows, surjective source vertical arrow,
-and at-worst-nodal top arrow. -/
-theorem existsEtaleSquare_iff {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) :
-    existsEtaleSquare f ↔
-      ∃ (U V : Over S) (a : ofOver U ⟶ X) (b : ofOver V ⟶ Y) (h : U ⟶ V),
-        (over (@AlgebraicGeometry.Etale)).presheaf a ∧
-          (over (@AlgebraicGeometry.Etale)).presheaf b ∧
-            a ≫ f = ofOverMap h ≫ b ∧
-              Surjective a ∧ AlgebraicGeometry.AtWorstNodal h.left :=
-  Iff.rfl
-
 /-- There are Zariski coverings of the target and of each full inverse image
 on which the canonical restricted morphisms are at worst nodal of relative
 dimension 1. -/
@@ -140,22 +80,5 @@ theorem existsZariskiCover_iff {S : Scheme.{u}} {X Y : AlgebraicSpace S}
   Iff.rfl
 
 end AtWorstNodal
-
-/-- At-worst-nodality of relative dimension 1 for a morphism of algebraic spaces
-is equivalent to scheme and affine-scheme base-change tests, surjective étale
-target and source atlas tests, universal and existential étale scheme-square
-tests, and Zariski tests on the target and its full inverse images. -/
-theorem atWorstNodal_tfae {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    List.TFAE
-      [ AtWorstNodal f
-      , AtWorstNodal.baseChangeOnSchemes f
-      , AtWorstNodal.baseChangeOnAffineSchemes f
-      , AtWorstNodal.existsSurjectiveEtaleTarget f
-      , AtWorstNodal.existsSurjectiveEtaleSource f
-      , etaleLocal
-          (@AlgebraicGeometry.AtWorstNodal : MorphismProperty Scheme.{u}) f
-      , AtWorstNodal.existsEtaleSquare f
-      , AtWorstNodal.existsZariskiCover.{u, v} f ] :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -35,13 +35,4 @@ noncomputable def fiberIntegral {X Y : Scheme.{u}} (f : X ⟶ Y)
   @Filter.TendstoCofinite.mapDomain X Y ℤ (fun x : X ↦ f x) _ hf
     (fun x ↦ w x * (Field.finSepDegree (Y.residueField (f x)) (X.residueField x) : ℤ))
 
-/-- The fibre integral is the finite sum of the weighted separable degrees over a
-point fibre. -/
-theorem fiberIntegral_apply {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : Filter.TendstoCofinite (fun x : X ↦ f x)) (w : X → ℤ) (y : Y) :
-    f.fiberIntegral hf w y =
-      ((Filter.tendstoCofinite_iff_finite_preimage_singleton (fun x : X ↦ f x)).mp hf y).toFinset.sum
-        (fun x ↦ w x *
-          (Field.finSepDegree (Y.residueField (f x)) (X.residueField x) : ℤ)) := sorry
-
 end AlgebraicGeometry.Scheme.Hom

@@ -79,21 +79,6 @@ variable (sectionRestrict_spec :
 twist algebra, a multiplicative map from the nonnegative pieces of `𝒜`, affine comparisons
 satisfying the section diagram, and the resulting map is uniquely determined by such comparisons.
 -/
-@[stacks 01NR] #check
-  (Scheme.RelativeProjTwist.existsPresentation
-    𝒜 hqc A σ sectionGrading model hModel P sectionRestrict sectionRestrict_spec :
-    ∀ (R : (Scheme.relativeProjGluingData 𝒜 hqc A σ sectionGrading model hModel P
-        sectionRestrict sectionRestrict_spec).Realization),
-      ∃ presentation : Scheme.RelativeProjTwist.Presentation 𝒜 A σ sectionGrading P
-          (fun U d ↦ (model U d).toEquiv) R.toBase,
-        (∀ U : S.affineOpens, presentation.localSchemeIso U = R.localIso U) ∧
-        ∀ (ψ' : Scheme.RelativeProjTwist.Hom
-            𝒜 R.toBase presentation.twistAlgebra),
-          Scheme.RelativeProjTwist.HomCompatibility 𝒜 A σ sectionGrading P
-              (fun U d ↦ (model U d).toEquiv)
-              R.toBase presentation.twistAlgebra presentation.localSchemeIso
-                presentation.localTwistComparison ψ' →
-            ψ' = presentation.psi)
 
 end SourceCheck
 

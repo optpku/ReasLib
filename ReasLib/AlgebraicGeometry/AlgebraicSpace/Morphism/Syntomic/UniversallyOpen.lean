@@ -21,9 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A syntomic morphism of algebraic spaces is universally open. -/
-instance UniversallyOpen.of_syntomic {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [Syntomic f] : UniversallyOpen f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

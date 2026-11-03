@@ -26,9 +26,4 @@ and `y` is an object of `𝒴` over `U`, represented as 1-morphisms by
 the two `baseProjection` morphisms; `ξ × y` is `pairOverBase` of those
 representatives; and the second leg is `pairOverBase` of the forgetful
 1-morphisms `forgetToAbsolute F d` and `forgetToY F d`. -/
-@[stacks 05YI] #check (AlgebraicGeometry.FiniteHilbertStack.relativeResIsom :
-  {S : Scheme.{u}} →
-  {𝒳 𝒴 : StackOver.Groupoids.{u + 1, u, u + 1, u} (Scheme.fppfTopology.over S)} →
-  (F : 𝒳 ⟶ 𝒴) → (d : ℕ) → {U : Over S} →
-  (ξ : (asGroupoidsOver (ofStack (asGroupoidsOver 𝒳) d)).p.Fiber U) →
-  (y : (asGroupoidsOver 𝒴).p.Fiber U) → GroupoidsOver S)
+

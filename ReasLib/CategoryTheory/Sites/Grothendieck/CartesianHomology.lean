@@ -30,13 +30,4 @@ variable [HasWeakSheafify (topology F J) (Type w)]
 variable [HasSheafify (topology F J) AddCommGrpCat.{w}]
 variable [∀ n, HasSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 
-/-- A derived abelian sheaf on a fiberwise simplicial site is cartesian if and only if
-its homology sheaves in every integer degree are cartesian. -/
-theorem AbelianDerived.isCartesian_iff_homology
-    (K : DerivedCategory (Sheaf (topology F J) AddCommGrpCat.{w})) :
-    AbelianDerived.IsCartesian F J K ↔
-      ∀ q : ℤ, Sheaf.IsCartesian F J AddCommGrpCat.{w}
-        ((DerivedCategory.homologyFunctor
-          (Sheaf (topology F J) AddCommGrpCat.{w}) q).obj K) := sorry
-
 end CategoryTheory.Grothendieck

@@ -36,8 +36,3 @@ universe u
 #check (AlgebraicGeometry.RationalBridge.SectionDegreeTwo :
   ∀ {k : Type u} [Field k] (C D : SchemeOverField k), (D.left ⟶ C.left) → Prop)
 
-#check (AlgebraicGeometry.RationalBridge.sectionDegree_spec :
-  ∀ {k : Type u} [Field k] {X : SchemeOverField k} (B : RationalBridge X),
-    RationalBridge.sectionRank (RationalBridge.componentScheme X B.component)
-      (RationalBridge.intersectionScheme X B.component)
-      (RationalBridge.intersectionToComponent X B.component) = 2)

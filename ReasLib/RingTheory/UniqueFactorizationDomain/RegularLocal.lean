@@ -24,10 +24,6 @@ namespace IsRegularLocalRing
 
 variable {R : Type u} [CommRing R]
 
-/-- A regular local ring is a unique-factorization monoid. -/
-@[stacks 0AG0 "Lemma 15.122.2: regular local rings are UFDs"]
-instance uniqueFactorizationMonoid [IsRegularLocalRing R] :
-    UniqueFactorizationMonoid R := sorry
 -- Proof strategy: induct on `ringKrullDim R`.  In positive dimension choose a
 -- regular parameter `x ∈ maximalIdeal R \ maximalIdeal R ^ 2` with prime
 -- principal ideal, prove the away localization `Rₓ` is factorial from the

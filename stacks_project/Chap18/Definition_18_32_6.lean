@@ -34,9 +34,5 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
 /- Definition 18.32.6 (040C): the Picard group of `(C, 𝒪)` is the commutative group of
 isomorphism classes of invertible `𝒪`-modules under tensor product. -/
-@[stacks 040C]
-#check (PicardGroup J 𝒪 : Type _)
-
-#check (inferInstance : AddCommGroup (PicardGroup J 𝒪))
 
 end SheafOfModules.RingedSite

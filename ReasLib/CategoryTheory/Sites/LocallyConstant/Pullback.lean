@@ -32,32 +32,4 @@ variable [∀ U V : D, ∀ g : U ⟶ V, ∀ Q : (Over U)ᵒᵖ ⥤ A,
 variable (hcover : CoverPreserving J K F)
 variable {t : C} (ht : IsTerminal t) (ht' : IsTerminal (F.obj t))
 
-include ht ht' hcover in
-/-- The given local constant charts pull back to concrete charts with the same models. -/
-theorem sheafPullback_isLocallyConstantWith (P : A → Prop) (G : Sheaf J A)
-    (hG : Sheaf.IsLocallyConstantWith (J := J) P G) :
-    Sheaf.IsLocallyConstantWith (J := K) P ((F.sheafPullback A J K).obj G) := by
-  classical
-  letI := hG
-  obtain ⟨I, Z, hZ, models⟩ :=
-    Sheaf.IsLocallyConstantWith.existsConstantCover (P := P) (F := G) t
-  refine ⟨fun U ↦ ?_⟩
-  let charts (i : I) : Over U :=
-    (Over.pullback (ht'.from U)).obj ((Over.post F).obj (Z i))
-  refine ⟨I, charts, ?_, ?_⟩
-  · have covers : IsTerminal t → CoverPreserving J K F →
-        (J.over t).CoversTop Z → (K.over U).CoversTop charts := sorry
-    exact covers ht hcover hZ
-  · intro i
-    obtain ⟨E, hE, ⟨e⟩⟩ := models i
-    let g : (charts i).left ⟶ F.obj (Z i).left :=
-      pullback.fst (F.map (Z i).hom) (ht'.from U)
-    let e' := pulledConstantChartIso F J K A (Z i).left G E e
-    refine ⟨E, hE, ⟨?_⟩⟩
-    exact (((F.sheafPullback A J K).obj G).pushforwardOverMapIso g).symm ≪≫
-      ((Over.map g).sheafPushforwardContinuous A
-        (K.over (charts i).left) (K.over (F.obj (Z i).left))).mapIso e' ≪≫
-      (constantSheafRestrictionIso (Over.map g)
-        (K.over (charts i).left) (K.over (F.obj (Z i).left)) A).app E
-
 end CategoryTheory.Functor

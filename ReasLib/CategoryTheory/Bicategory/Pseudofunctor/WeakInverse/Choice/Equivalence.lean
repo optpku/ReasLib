@@ -28,14 +28,4 @@ open scoped Bicategory
 variable {B : Type uB} [Bicategory.{wB, vB} B]
 variable {C : Type uC} [Bicategory.{wC, vC} C]
 
-/-- The chosen pseudoinverse and its two comparison equivalences. -/
-noncomputable def chosenWeakInverse (F : B ⥤ᵖ C) [F.IsBiequivalence] :
-    WeakInverse F F.chosenInverse where
-  left := ChosenInverse.leftEquivalence F
-  right := ChosenInverse.rightEquivalence F
-
-/-- The chosen pseudoinverse of a biequivalence is itself a biequivalence. -/
-instance chosenInverse.isBiequivalence (F : B ⥤ᵖ C) [F.IsBiequivalence] :
-    F.chosenInverse.IsBiequivalence := sorry
-
 end CategoryTheory.Pseudofunctor

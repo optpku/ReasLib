@@ -20,8 +20,4 @@ import StacksCheckRecall
 /- Lemma 10.165.5 (Stacks tag `06DF`): the shared tensor-product owner gives
 normality when the left factor is geometrically normal and the right factor is
 normal. -/
-@[stacks 06DF]
-#check @Algebra.TensorProduct.isNormalRing_of_isGeometricallyNormal_left
 
-@[stacks 06DF "normal right factor"]
-#check @Algebra.TensorProduct.isNormalRing_of_isGeometricallyNormal_right

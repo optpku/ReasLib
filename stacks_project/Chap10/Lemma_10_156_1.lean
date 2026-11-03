@@ -27,7 +27,4 @@ localized tensor target at the comparison-induced tensor prime is a
 henselization; the source comparison is finite, and the library API states
 the corresponding conclusion for every explicit local comparison between the
 henselizations of `Localization.AtPrime p` and `Localization.AtPrime q`. -/
-@[stacks 05WP "localized henselization identification"]
-#check @IsHenselizationOf.BaseChange.AtPrime.Tensor.isHenselizationOf
-@[stacks 05WP]
-#check @IsHenselizationOf.BaseChange.AtPrime.QuasiFiniteAt.comparison_finite
+

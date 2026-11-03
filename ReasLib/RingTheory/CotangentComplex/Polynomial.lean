@@ -32,21 +32,6 @@ section
 
 variable (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] [Algebra.IsPolynomial A B]
 
-/-- The cotangent complex of a polynomial algebra is isomorphic in its derived category to
-the module of relative Kähler differentials concentrated in degree zero. -/
-theorem isIsomorphic_single_kaehler :
-    IsIsomorphic
-      (DerivedCategory.Q.obj (Algebra.cotangentComplex A B))
-      ((DerivedCategory.singleFunctor (ModuleCat.{u} B) (0 : ℤ)).obj
-        (ModuleCat.of B Ω[B⁄A])) :=
-  sorry
-
-/-- The homology of the cotangent complex of a polynomial algebra vanishes in every nonzero
-cohomological degree. -/
-theorem homology_isZero_of_ne_zero {n : ℤ} (hn : n ≠ 0) :
-    IsZero ((Algebra.cotangentComplex A B).homology n) :=
-  sorry
-
 end
 
 end Algebra.CotangentComplex

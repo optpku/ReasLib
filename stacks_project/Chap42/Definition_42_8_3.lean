@@ -22,8 +22,4 @@ closures `{x}` representing components with nonzero coefficient. -/
 @[stacks 0H46] #check
   (AlgebraicGeometry.AlgebraicCycle.geometricSupport : AlgebraicCycle X ℤ → Set X)
 
-#check @AlgebraicCycle.geometricSupport_def
-#check @AlgebraicCycle.mem_geometricSupport
-#check @AlgebraicCycle.isClosed_geometricSupport
-
 end

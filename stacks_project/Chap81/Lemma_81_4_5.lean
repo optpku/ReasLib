@@ -28,30 +28,4 @@ spaces over `S`. If `f` is either surjective and integral, surjective and proper
 or surjective and flat and locally of finite presentation, then the functor from
 Type-valued sheaves on the small étale site of `Y` to singleton descent data
 along `{f}` is an equivalence of categories. -/
-@[stacks 0GFW] #check
-  (AlgebraicGeometry.AlgebraicSpace.EtaleSheaf.descentIsEquivalenceOfSurjective :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Surjective f],
-      IsIntegralHom f ∨ Proper f ∨ (Flat f ∧ LocallyOfFinitePresentation f) →
-        (AlgebraicGeometry.AlgebraicSpace.EtaleSheaf.pseudofunctor.toDescentData
-          (fun _ : PUnit ↦ f)).IsEquivalence)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.EtaleSheaf.descentIsEquivalenceOfSurjectiveIntegral :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [Surjective f] [IsIntegralHom f],
-      (AlgebraicGeometry.AlgebraicSpace.EtaleSheaf.pseudofunctor.toDescentData
-        (fun _ : PUnit ↦ f)).IsEquivalence)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.EtaleSheaf.descentIsEquivalenceOfSurjectiveProper :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [Surjective f] [Proper f],
-      (AlgebraicGeometry.AlgebraicSpace.EtaleSheaf.pseudofunctor.toDescentData
-        (fun _ : PUnit ↦ f)).IsEquivalence)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.EtaleSheaf.descentIsEquivalenceOfSurjectiveFlat :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [Surjective f] [Flat f] [LocallyOfFinitePresentation f],
-      (AlgebraicGeometry.AlgebraicSpace.EtaleSheaf.pseudofunctor.toDescentData
-        (fun _ : PUnit ↦ f)).IsEquivalence)

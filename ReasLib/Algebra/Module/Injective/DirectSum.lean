@@ -14,8 +14,3 @@ public import Mathlib.RingTheory.Noetherian.Defs
 
 universe u v w
 
-/-- Direct sums of injective modules over a Noetherian commutative ring are injective. -/
-instance Module.Injective.directSum
-    (R : Type u) [CommRing R] [IsNoetherianRing R] {ι : Type v} (E : ι → Type w)
-    [Small.{w} R] [∀ i, AddCommGroup (E i)] [∀ i, Module R (E i)]
-    [∀ i, Module.Injective R (E i)] : Module.Injective R (DirectSum ι E) := sorry

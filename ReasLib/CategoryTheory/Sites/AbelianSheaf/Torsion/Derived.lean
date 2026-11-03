@@ -31,13 +31,5 @@ namespace CategoryTheory.Sheaf.Torsion.DerivedComparison
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 variable [HasSheafify J AddCommGrpCat.{max u v}]
 variable [HasDerivedCategory.{w} (SiteAbelianSheafCat J)]
-variable [HasDerivedCategory.{w} (Sheaf.torsion J).FullSubcategory]
-
-/-- Lemma 21.19.8 (0DD7): the derived category of torsion abelian sheaves is equivalent to the
-full subcategory of the ambient derived category whose cohomology sheaves are torsion. -/
-@[stacks 0DD7 "derived comparison for torsion abelian sheaves", instance]
-theorem isEquivalence :
-    Functor.IsEquivalence
-      (DerivedCategory.CohomologyIn.Comparison.functor (Sheaf.torsion J)) := sorry
 
 end CategoryTheory.Sheaf.Torsion.DerivedComparison

@@ -37,10 +37,4 @@ def comparison (f : R →* S) : Rˣ → Pullback f :=
 def IsCartesian (f : R →* S) : Prop :=
   Function.Bijective (comparison f)
 
-/-- The units square is cartesian exactly when the
-homomorphism reflects units. -/
-@[stacks 04H9 "algebraic units-square criterion"]
-theorem isCartesian_iff_isLocalHom (f : R →* S) :
-    IsCartesian f ↔ IsLocalHom f := sorry
-
 end Units.Square

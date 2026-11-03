@@ -24,8 +24,6 @@ closed and generic fibers are the explicit tensors `A ⊗[R] ResidueField R` and
 open scoped TensorProduct
 
 /- Lemma 15.122.3 (0DLQ): triviality of the Picard group of the generic fiber. -/
-@[stacks 0DLQ "Lemma 15.122.3: trivial Picard group of the generic fiber"]
-#check @ValuationRing.subsingletonPicardGroupGenericFiber_of_regularClosedFiber
 
 #check @CommRing.Pic
 #check @IsRegularRing

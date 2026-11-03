@@ -51,19 +51,6 @@ noncomputable def injectiveHomologyIso
           (Qh ⋙ F.rightDerivedFunctorPlus).obj
             ((HomotopyCategory.Plus.quotient A).obj K))
 
-/-- The injective-complex homology comparison is natural in cochain maps. -/
-@[reassoc]
-theorem injectiveHomologyIso_hom_naturality
-    {K L : CochainComplex.Plus A}
-    [∀ n : ℤ, Injective (K.obj.X n)] [∀ n : ℤ, Injective (L.obj.X n)]
-    (f : K ⟶ L) (i : ℤ) :
-    (F.mapCochainComplexPlus ⋙ CochainComplex.Plus.ι B ⋙
-          HomologicalComplex.homologyFunctor B (ComplexShape.up ℤ) i).map f ≫
-        (injectiveHomologyIso F L i).hom =
-      (injectiveHomologyIso F K i).hom ≫
-        (HomotopyCategory.Plus.quotient A ⋙ Qh ⋙
-          F.rightDerivedFunctorPlus ⋙ homologyFunctor B i).map f := sorry
-
 end Bounded
 end RightDerived
 end Functor

@@ -63,30 +63,4 @@ theorem relativelyRepresentableOnAffineFiniteType_iff {S : Scheme.{u}}
               (q : uliftYoneda.{u + 1}.obj W ⟶ F),
               IsPullback q (uliftYoneda.{u + 1}.map p) a ξ := Iff.rfl
 
-/-- Over a locally Noetherian base, a transformation between limit-preserving
-sheaves for a standard topology is representable if and only if its restriction
-to locally Noetherian schemes is representable. -/
-@[stacks 0GE5]
-theorem relativelyRepresentable_restrict_iff (τ : StandardTopology)
-    {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {F' G' : (Over S)ᵒᵖ ⥤ Type (u + 1)}
-    (hF' : isLimitPreservingSheaf τ S F') (hG' : isLimitPreservingSheaf τ S G')
-    (a' : F' ⟶ G') :
-    uliftYoneda.{u + 1}.relativelyRepresentable a' ↔
-      uliftYoneda.{u + 1}.relativelyRepresentable ((restrictPresheaf S).map a') :=
-  sorry
-
-/-- Over a locally Noetherian base, the restriction of a transformation between
-limit-preserving sheaves is representable if and only if it is representable on
-affine finite type test objects mapping into an affine open of the base. -/
-@[stacks 0GE5]
-theorem relativelyRepresentable_restrict_iff_affineFiniteType
-    (τ : StandardTopology) {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {F' G' : (Over S)ᵒᵖ ⥤ Type (u + 1)}
-    (hF' : isLimitPreservingSheaf τ S F') (hG' : isLimitPreservingSheaf τ S G')
-    (a' : F' ⟶ G') :
-    uliftYoneda.{u + 1}.relativelyRepresentable ((restrictPresheaf S).map a') ↔
-      relativelyRepresentableOnAffineFiniteType ((restrictPresheaf S).map a') :=
-  sorry
-
 end AlgebraicGeometry.StandardTopology

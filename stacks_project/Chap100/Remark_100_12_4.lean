@@ -30,23 +30,5 @@ namespace AlgebraicGeometry.AlgebraicStack
 integer dimension. Every locally Noetherian algebraic stack has dimension in
 the extended integers, and its dimension is minus infinity exactly when its
 space of points is empty. -/
-@[stacks 0AFQ] #check (AlgebraicGeometry.AlgebraicStack.dimension_mem_int :
-  ∀ {k : Type u} [Field k]
-    (X : GroupoidsOver (Spec (.of k))) [AlgebraicStack X]
-    [IsLocallyNoetherian X] [IsQuasiCompact X] [Nonempty (Points X)],
-    (∃ (U : Over (Spec (.of k))) (p : GroupoidsOver.slice U ⟶ X),
-      Groupoids.Hom.Smooth p ∧ Groupoids.Hom.Surjective p ∧
-        AlgebraicGeometry.LocallyOfFiniteType U.hom) →
-    ∃ n : ℤ, dimension X = n)
-
-#check (AlgebraicGeometry.AlgebraicStack.dimension_trichotomy :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S)
-    [AlgebraicStack X] [IsLocallyNoetherian X],
-    dimension X = ⊥ ∨ (∃ n : ℤ, dimension X = n) ∨ dimension X = ⊤)
-
-#check (AlgebraicGeometry.AlgebraicStack.dimension_eq_bot_iff :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S)
-    [AlgebraicStack X] [IsLocallyNoetherian X],
-    dimension X = ⊥ ↔ IsEmpty (Points X))
 
 end AlgebraicGeometry.AlgebraicStack

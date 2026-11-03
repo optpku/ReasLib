@@ -38,22 +38,6 @@ def pageShift (S T : C ≌ C) (r : ℕ+) : C ≌ C :=
 
 namespace PageShift
 
-/-- The first page carries the initial shift. -/
-@[simp, stacks 0AMJ "page shift at one"]
-theorem one (S T : C ≌ C) : pageShift S T 1 = S := sorry
-
-/-- The shift on a successor page is obtained by postcomposing the preceding page shift with
-`T`. -/
-@[simp, stacks 0AMJ "successor page shift"]
-theorem succ (S T : C ≌ C) (r : ℕ+) :
-    pageShift S T (r + 1) = (pageShift S T r).trans T := sorry
-
-/-- The recursively bracketed page shift is the initial shift followed by the corresponding
-nonnegative power of the derivation shift. -/
-@[stacks 0AMJ "page shift as a power"]
-theorem eq_trans_pow (S T : C ≌ C) (r : ℕ+) :
-    pageShift S T r = S.trans (T ^ (r.natPred : ℤ)) := sorry
-
 end PageShift
 
 /-- The zero-based shift family: page zero carries `S`, and each positive page carries one
@@ -65,24 +49,6 @@ def zeroPageShift (S T : C ≌ C) (r : ℕ) : C ≌ C :=
   | r + 1 => pageShift (S.trans T) T ⟨r + 1, Nat.succ_pos _⟩
 
 namespace ZeroPageShift
-
-/-- The zeroth shift in the zero-based extension is the initial shift. -/
-@[simp, stacks 0AMK "zero-based page shift at zero"]
-theorem zero (S T : C ≌ C) : zeroPageShift S T 0 = S := sorry
-
-/-- The first positive shift is `T ∘ S`. -/
-@[simp, stacks 0AMK "zero-based page shift at one"]
-theorem one (S T : C ≌ C) : zeroPageShift S T 1 = S.trans T := sorry
-
-/-- A positive zero-based shift is the positive-page shift starting at `T ∘ S`. -/
-@[simp, stacks 0AMK "zero-based page shift at successor"]
-theorem succ (S T : C ≌ C) (r : ℕ) :
-    zeroPageShift S T (r + 1) = pageShift (S.trans T) T ⟨r + 1, Nat.succ_pos _⟩ := sorry
-
-/-- The shift on zero-based page `r` is `T^r ∘ S`. -/
-@[stacks 0AMK "zero-based page shift as a power"]
-theorem eq_trans_pow (S T : C ≌ C) (r : ℕ) :
-    zeroPageShift S T r = S.trans (T ^ (r : ℤ)) := sorry
 
 end ZeroPageShift
 

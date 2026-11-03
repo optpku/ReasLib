@@ -34,22 +34,4 @@ variable {A : Type uA} {B : Type uB}
   [Abelian A] [Abelian B]
   [HasDerivedCategory.{w} A] [HasDerivedCategory.{w} B]
 
-/-- Postcomposing a cochain map with an additive natural transformation agrees with
-postcomposing its canonical bounded-below right-derived map with the induced transformation. -/
-@[reassoc, stacks 01F8 "functoriality of the bounded right-derived map from a cochain map"]
-theorem fromCochainMap_map
-    {F G : A ⥤ B} [F.Additive] [G.Additive]
-    [F.toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso A)]
-    [G.toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso A)]
-    (τ : F ⟶ G) {L : CochainComplex.Plus B} {K : CochainComplex.Plus A}
-    (φ : L ⟶ F.mapCochainComplexPlus.obj K) :
-    fromCochainMap F φ ≫
-        (map τ).app
-          (DerivedCategory.Plus.Qh.obj
-            ((HomotopyCategory.Plus.quotient A).obj K)) =
-      fromCochainMap G
-        (φ ≫ (Functor.Cochain.Plus.natTrans τ).app K) := sorry
-
 end CategoryTheory.Functor.RightDerived.Bounded

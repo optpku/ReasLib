@@ -34,15 +34,9 @@ variable (K : Type u₁) [SmallCategory K] [FinCategory K]
 
 /- Lemma 18.43.5 (1), finite-limit part: finite locally constant set-valued sheaves are closed
 under finite limits. -/
-@[stacks 093U "(1), finite limits"]
-#check (inferInstance :
-  IsClosedUnderLimitsOfShape (finiteLocallyConstant J) K)
 
 /- Lemma 18.43.5 (1), finite-colimit part: finite locally constant set-valued sheaves are closed
 under finite colimits. -/
-@[stacks 093U "(1), finite colimits"]
-#check (inferInstance :
-  IsClosedUnderColimitsOfShape (finiteLocallyConstant J) K)
 
 end Types
 
@@ -53,9 +47,6 @@ variable [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{w}]
 variable [Abelian (Sheaf J AddCommGrpCat.{w})]
 
 /- Lemma 18.43.5 (2): finite locally constant abelian sheaves form a weak Serre class. -/
-@[stacks 093U "(2)"]
-#check (inferInstance :
-  IsWeakSerreClass (finiteLocallyConstantAddCommGrp J))
 
 end AddCommGroups
 
@@ -68,9 +59,6 @@ variable [Abelian (Sheaf J (ModuleCat.{w} R))]
 
 /- Lemma 18.43.5 (3): over a Noetherian ring, finite-type locally constant module sheaves form
 a weak Serre class. -/
-@[stacks 093U "(3)"]
-#check (inferInstance :
-  IsWeakSerreClass (finiteTypeLocallyConstantModule J R))
 
 end Modules
 

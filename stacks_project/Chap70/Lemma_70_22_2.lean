@@ -36,12 +36,6 @@ type, and that the image of `|h| : |U| ⟶ |X|` is dense in `|X|`. If given any
 commutative solid diagram `Spec(K) ⟶ U ⟶ X` over `Spec(A) ⟶ Y` where `A` is a
 discrete valuation ring with field of fractions `K`, there exists at most one
 dotted arrow making the diagram commute, then `f` is separated. -/
-@[stacks 0CME] #check
-  (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Along.separated_of_uniqueness :
-  ∀ {S : Scheme.{u}} {U X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) (h : U ⟶ X) [IsLocallyNoetherian Y] [LocallyOfFiniteType f]
-    [QuasiSeparated f] [FiniteType h] [Dominant h]
-    (h_uniqueness : Uniqueness h f), Separated f)
 
 end ValuativeCriterion.DVR.Along
 

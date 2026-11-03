@@ -71,7 +71,4 @@ noncomputable def topValueIso (M : ModuleCat.{u} R) :
   SheafOfModules.Indiscrete.topValueIso
     (R := RingedPoint.ringCatSheaf R) ((topEquivalence R).functor.obj M)
 
-/-- Forming the module sheaf on a ringed point is an equivalence of categories. -/
-noncomputable instance functor_isEquivalence : (functor R).IsEquivalence := sorry
-
 end AlgebraicGeometry.RingedPoint.Module

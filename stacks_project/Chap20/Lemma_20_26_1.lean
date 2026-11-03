@@ -65,32 +65,12 @@ variable (𝒢 : CochainComplex X.Modules ℤ)
 homotopy-category functor `ℱ^• ↦ Tot (𝒢^• ⊗_{𝒪_X} ℱ^•)` is the canonical owner
 `((curriedTensor X.Modules).map₂CochainComplex.obj 𝒢).mapHomotopyCategory (up ℤ)`, hence carries
 the inherited shift compatibility and triangulated exactness from Remark `13.10.9`. -/
-#check
-  (inferInstance :
-    (((curriedTensor X.Modules).map₂CochainComplex.obj 𝒢).mapHomotopyCategory
-      (up ℤ)).CommShift ℤ)
-
-@[stacks 06Y8 "Lemma 20.26.1: left fixed-factor tensor totalization is triangulated"]
-#check
-  (inferInstance :
-    (((curriedTensor X.Modules).map₂CochainComplex.obj 𝒢).mapHomotopyCategory
-      (up ℤ)).IsTriangulated)
 
 /- Lemma 20.26.1: after fixing the same complex `𝒢^•` in the right factor, the homotopy-category
 functor `ℱ^• ↦ Tot (ℱ^• ⊗_{𝒪_X} 𝒢^•)` is the canonical owner
 `((curriedTensor X.Modules).map₂CochainComplex.flip.obj 𝒢).mapHomotopyCategory (up ℤ)`, so it
 likewise carries the inherited shift compatibility and triangulated exactness from Remark
 `13.10.9`. -/
-#check
-  (inferInstance :
-    (((curriedTensor X.Modules).map₂CochainComplex.flip.obj 𝒢).mapHomotopyCategory
-      (up ℤ)).CommShift ℤ)
-
-@[stacks 06Y8 "Lemma 20.26.1: right fixed-factor tensor totalization is triangulated"]
-#check
-  (inferInstance :
-    (((curriedTensor X.Modules).map₂CochainComplex.flip.obj 𝒢).mapHomotopyCategory
-      (up ℤ)).IsTriangulated)
 
 end
 

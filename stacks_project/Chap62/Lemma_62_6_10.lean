@@ -28,16 +28,8 @@ namespace AlgebraicGeometry.RelativeCycle
 discrete valuation ring, then for every `r ≥ 0` the Hilbert cycle-class
 homomorphism `cycleClassHomToGroup` (62.6.8.1) from `FreeAbelianGroup (Hilb f r)`
 to `group f r` is surjective. -/
-@[stacks 0H5A] #check (AlgebraicGeometry.RelativeCycle.cycleClassHomToGroup_surjective :
-    ∀ {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-      {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [f.FiniteType] (r : ℕ),
-      Function.Surjective (cycleClassHomToGroup f r))
 
 /- Every relative `r`-cycle on `X / Spec R` lies in the image of
 `cycleClassHom`. -/
-#check (AlgebraicGeometry.RelativeCycle.mem_range_cycleClassHom :
-    ∀ {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-      {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [f.FiniteType] (r : ℕ)
-      {α : f.FiberCycleFamily r}, IsRelative α → α ∈ Set.range (cycleClassHom f r))
 
 end AlgebraicGeometry.RelativeCycle

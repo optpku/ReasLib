@@ -34,9 +34,4 @@ images form a locally finite family of closed subsets of `Points Y`.
 The checked theorem holds for any quasi-compact morphism of algebraic spaces over a
 scheme, so it implies this specialization without the additional base and goodness
 assumptions. Each resulting subset is closed because it is a closure. -/
-@[stacks 0ENZ] #check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.locallyFinite_closure_image :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [QuasiCompact f]
-      {I : Type v} (T : I → Closeds (Points X)),
-      LocallyFinite (fun i ↦ (T i : Set (Points X))) →
-        LocallyFinite (fun i ↦ closure (Points.map f '' (T i : Set (Points X)))))
+

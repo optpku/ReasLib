@@ -64,23 +64,6 @@ abbrev tensorCarrierModule (α : A ⟶ B) (ρ : A ⟶ A') :
 abbrev tensorModuleCat (α : A ⟶ B) (ρ : A ⟶ A') : ModuleCat.{u} A' :=
   @ModuleCat.of (A' : Type u) _ (tensorCarrier α ρ) _ (tensorCarrierModule α ρ)
 
-/-- The underived `A'`-module comparison `B ⊗[A] A' ⟶ B'` induced by a commutative square of
-rings. -/
-noncomputable def tensorCompareModuleHom (sq : CommSq ρ α β φ) :
-    tensorModuleCat α ρ ⟶ moduleCatOfHom β :=
-  @ModuleCat.ofHom (A' : Type u) _ (tensorCarrier α ρ) (B' : Type u) _
-    (tensorCarrierModule α ρ) _ (algebraOfHom β).toModule
-    (@LinearMap.mk (A' : Type u) (A' : Type u) _ _ (RingHom.id _)
-      (tensorCarrier α ρ) (B' : Type u) _ _ (tensorCarrierModule α ρ)
-      (algebraOfHom β).toModule
-      (@AddHom.mk (tensorCarrier α ρ) (B' : Type u) _ _ (tensorCompare sq)
-        (fun x y ↦ (tensorCompare sq).map_add x y)) sorry)
-
-/-- Evaluating `tensorCompareModuleHom` recovers `tensorCompare`. -/
-theorem tensorCompareModuleHom_apply (sq : CommSq ρ α β φ) (x : tensorCarrier α ρ) :
-    (tensorCompareModuleHom sq).hom x = tensorCompare sq x :=
-  rfl
-
 /-- The comparison from categorical scalar extension of `B` along `ρ` to `B ⊗[A] A'`. -/
 noncomputable def extendScalarsToTensor (α : A ⟶ B) (ρ : A ⟶ A') :
     (ModuleCat.extendScalars ρ.hom).obj (moduleCatOfHom α) ⟶ tensorModuleCat α ρ :=
@@ -92,92 +75,11 @@ noncomputable def extendScalarsToTensor (α : A ⟶ B) (ρ : A ⟶ A') :
       (@commRight (A : Type u) (A' : Type u) (B : Type u) _ _ (algebraOfHom ρ) _
         (algebraOfHom α)).toLinearMap
 
-/-- The canonical morphism `B ⊗[A]^L A' ⟶ B'[0]` in `D(A')` induced by a commutative square of
-rings. -/
-noncomputable def derivedTensorCompare (sq : CommSq ρ α β φ) :
-    (ModuleCat.derivedExtensionOfScalars ρ.hom).obj
-        ((DerivedCategory.singleFunctor (ModuleCat.{u} A) (0 : ℤ)).obj (moduleCatOfHom α)) ⟶
-      (DerivedCategory.singleFunctor (ModuleCat.{u} A') (0 : ℤ)).obj (moduleCatOfHom β) :=
-  (ModuleCat.derivedExtensionOfScalars ρ.hom).map
-      ((DerivedCategory.singleFunctorIsoCompQ (ModuleCat.{u} A) (0 : ℤ)).hom.app
-        (moduleCatOfHom α)) ≫
-    (ModuleCat.derivedExtensionComplexCounit ρ.hom).app
-      ((CochainComplex.singleFunctor (ModuleCat.{u} A) (0 : ℤ)).obj (moduleCatOfHom α)) ≫
-    DerivedCategory.Q.map
-      ((HomologicalComplex.singleMapHomologicalComplex
-          (ModuleCat.extendScalars ρ.hom) (up ℤ) (0 : ℤ)).hom.app (moduleCatOfHom α)) ≫
-    (DerivedCategory.singleFunctorIsoCompQ (ModuleCat.{u} A') (0 : ℤ)).inv.app
-      ((ModuleCat.extendScalars ρ.hom).obj (moduleCatOfHom α)) ≫
-    (DerivedCategory.singleFunctor (ModuleCat.{u} A') (0 : ℤ)).map
-      (extendScalarsToTensor α ρ ≫ tensorCompareModuleHom sq)
-
-/-- A commutative square of rings induces a quasi-isomorphism `B ⊗[A]^L A' = B'` when the
-canonical derived comparison is an isomorphism in `D(A')`. -/
-def InducesDerivedTensorQuasiIso (sq : CommSq ρ α β φ) : Prop :=
-  IsIso (derivedTensorCompare sq)
-
-/-- The induced derived-tensor quasi-isomorphism unpacks as Tor-independence of `B` and `A'`
-together with invertibility of the underived comparison. -/
-theorem inducesDerivedTensorQuasiIso_iff (sq : CommSq ρ α β φ) :
-    InducesDerivedTensorQuasiIso sq ↔
-      ModuleCat.Tor.IsIndependent (moduleCatOfHom α) (moduleCatOfHom ρ) ∧
-        IsIso (tensorCompareModuleHom sq) :=
-  sorry
-
 variable [HasColimitsOfShape (polynomialSite α)ᵒᵖ AddCommGrpCat.{u}]
 variable [HasColimitsOfShape (polynomialSite β)ᵒᵖ AddCommGrpCat.{u}]
 variable [HasDerivedCategory.{t} AddCommGrpCat.{u}]
 variable [HasDerivedCategory.{q} ((polynomialSite α)ᵒᵖ ⥤ AddCommGrpCat.{u})]
 variable [HasDerivedCategory.{q'} ((polynomialSite β)ᵒᵖ ⥤ AddCommGrpCat.{u})]
-variable [Functor.HasLeftDerivedFunctor
-  (categoryOverPointColimitToDerived (polynomialSite α) AddCommGrpCat.{u})
-  (HomotopyCategory.quasiIso ((polynomialSite α)ᵒᵖ ⥤ AddCommGrpCat.{u}) (up ℤ))]
-variable [Functor.HasLeftDerivedFunctor
-  (categoryOverPointColimitToDerived (polynomialSite β) AddCommGrpCat.{u})
-  (HomotopyCategory.quasiIso ((polynomialSite β)ᵒᵖ ⥤ AddCommGrpCat.{u}) (up ℤ))]
-
-/-- If a commutative square of rings induces a quasi-isomorphism `B ⊗[A]^L A' = B'`, then the
-canonical comparison `Lπ_! ∘ g⁻¹ ⇒ Lπ'_!` is an isomorphism on `D(Ab)`. Here `g⁻¹` is
-`presheafInverseImage (mapOp sq)`. -/
-theorem inverseImageComparison_isIso (sq : CommSq ρ α β φ)
-    (h : InducesDerivedTensorQuasiIso sq) :
-    IsIso (DerivedColimit.inverseImageComparison AddCommGrpCat.{u} (mapOp sq)) :=
-  sorry
-
-/-- Under the derived-tensor base-change hypothesis, the canonical derived-colimit
-comparison is invertible. -/
-instance inverseImageComparison_isIso_of_fact (sq : CommSq ρ α β φ)
-    [Fact (InducesDerivedTensorQuasiIso sq)] :
-    IsIso (DerivedColimit.inverseImageComparison AddCommGrpCat.{u} (mapOp sq)) :=
-  inverseImageComparison_isIso sq Fact.out
-
-/-- If a commutative square of rings induces a quasi-isomorphism `B ⊗[A]^L A' = B'`, then
-`Lπ_! ∘ g⁻¹` and `Lπ'_!` agree on the heart of `D(Ab(C'))`. -/
-theorem inverseImage_lowerShriek (sq : CommSq ρ α β φ)
-    (h : InducesDerivedTensorQuasiIso sq) :
-    IsIsomorphic
-      ((DerivedCategory.singleFunctor
-          ((polynomialSite β)ᵒᵖ ⥤ AddCommGrpCat.{u}) (0 : ℤ)) ⋙
-        (Functor.presheafInverseImage (mapOp sq) AddCommGrpCat.{u}).mapDerivedCategory ⋙
-        Lπ![(polynomialSite α), AddCommGrpCat.{u}])
-      ((DerivedCategory.singleFunctor
-          ((polynomialSite β)ᵒᵖ ⥤ AddCommGrpCat.{u}) (0 : ℤ)) ⋙
-        Lπ![(polynomialSite β), AddCommGrpCat.{u}]) :=
-  sorry
-
-/-- Objectwise form of `Lπ_!(g⁻¹ F') = Lπ'_!(F')` in `D(Ab)`. -/
-theorem inverseImage_lowerShriek_obj (sq : CommSq ρ α β φ)
-    (h : InducesDerivedTensorQuasiIso sq)
-    (F' : (polynomialSite β)ᵒᵖ ⥤ AddCommGrpCat.{u}) :
-    IsIsomorphic
-      (((DerivedCategory.singleFunctor
-          ((polynomialSite β)ᵒᵖ ⥤ AddCommGrpCat.{u}) (0 : ℤ)) ⋙
-        (Functor.presheafInverseImage (mapOp sq) AddCommGrpCat.{u}).mapDerivedCategory ⋙
-        Lπ![(polynomialSite α), AddCommGrpCat.{u}]).obj F')
-      (((DerivedCategory.singleFunctor
-          ((polynomialSite β)ᵒᵖ ⥤ AddCommGrpCat.{u}) (0 : ℤ)) ⋙
-        Lπ![(polynomialSite β), AddCommGrpCat.{u}]).obj F') :=
-  sorry
 
 end RingedSite.Cotangent.Functoriality
 

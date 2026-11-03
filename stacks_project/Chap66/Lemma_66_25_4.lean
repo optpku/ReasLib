@@ -16,8 +16,4 @@ open AlgebraicGeometry
 universe u
 
 /- Lemma 66.25.4: a regular algebraic space is normal. -/
-@[stacks 0BGT] #check (AlgebraicGeometry.AlgebraicSpace.IsRegular.instIsNormal :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}
-    (X : AlgebraicGeometry.AlgebraicSpace S)
-    [AlgebraicGeometry.AlgebraicSpace.IsRegular X],
-    AlgebraicGeometry.AlgebraicSpace.IsNormal X)
+

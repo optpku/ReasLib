@@ -28,25 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-/-- Finite pushforward carries the relative weak assassin of a quasi-coherent
-module exactly to its image under the map of points of algebraic spaces. -/
-@[stacks 0CV4]
-theorem relativeWeakAss_pushforward_eq_image_of_isFinite
-    {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (i : Z ⟶ X)
-    [IsFinite i] (G : Z.Modules) [G.IsQuasicoherent] :
-    relativeWeakAss f ((pushforward i).obj G) =
-      Points.map i '' relativeWeakAss (i ≫ f) G :=
-  sorry
-
-/-- A point of `|X|` is relatively weakly associated to the finite pushforward of
-a quasi-coherent module if and only if it is the image of a point relatively
-weakly associated to that module over `Y`. -/
-theorem mem_relativeWeakAss_pushforward_iff_of_isFinite
-    {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (i : Z ⟶ X)
-    [IsFinite i] (G : Z.Modules) [G.IsQuasicoherent] (x : Points X) :
-    x ∈ relativeWeakAss f ((pushforward i).obj G) ↔
-      ∃ z : Points Z, z ∈ relativeWeakAss (i ≫ f) G ∧ Points.map i z = x := by
-  rw [relativeWeakAss_pushforward_eq_image_of_isFinite f i G]
-  rfl
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

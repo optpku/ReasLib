@@ -20,10 +20,4 @@ namespace FGTorsionFreeModuleCat
 def mulTwo : of ℤ ℤ ⟶ of ℤ ℤ :=
   ofHom (LinearMap.mulLeft ℤ (2 : ℤ))
 
-/-- The canonical coimage-to-image comparison for multiplication by two on the integer module
- is not an isomorphism in the category of finitely generated torsion-free modules. -/
-theorem mulTwo_coimageImageComparison_not_isIso :
-    ¬ IsIso (Abelian.coimageImageComparison mulTwo) :=
-  sorry
-
 end FGTorsionFreeModuleCat

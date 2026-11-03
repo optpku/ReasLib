@@ -42,47 +42,5 @@ variable [HasWeakSheafify JY AddCommGrpCat.{w}]
 variable [JY.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [UnivLE.{max uX vX, w}] [UnivLE.{max uY vY, w}]
 variable {OX : Sheaf JX CommRingCat.{w}} {OY : Sheaf JY CommRingCat.{w}}
-variable [∀ U : RingedSite.ofCommRingSheaf JY OY,
-  HasWeakSheafify
-    ((RingedSite.ofCommRingSheaf JY OY).localization U).siteTopology AddCommGrpCat.{w}]
-variable [∀ U : RingedSite.ofCommRingSheaf JY OY,
-  ((RingedSite.ofCommRingSheaf JY OY).localization U).siteTopology.WEqualsLocallyBijective
-    AddCommGrpCat.{w}]
-variable [KFlat.HomotopyTensorDescends (J := JX) OX]
-variable [KFlat.TensorDescends (J := JX) OX]
-variable [KFlat.IsLocalization (J := JX) OX]
-variable [KFlat.HomotopyTensorDescends (J := JY) OY]
-variable [KFlat.TensorDescends (J := JY) OY]
-variable [KFlat.IsLocalization (J := JY) OY]
-
-variable (f : RingedSite.Hom (RingedSite.ofCommRingSheaf JX OX)
-  (RingedSite.ofCommRingSheaf JY OY))
-variable [(f.modulePushforward.{w}).IsRightAdjoint]
-variable [Functor.HasRightDerivedFunctor
-  (modulePushforwardToDerived.{w} f)
-  (ModuleQis.{w} (RingedSite.ofCommRingSheaf JX OX))]
-variable [Functor.HasLeftDerivedFunctor
-  (modulePullbackToDerived.{w} f)
-  (ModuleQis.{w} (RingedSite.ofCommRingSheaf JY OY))]
-variable [DerivedAdjunction.HasPair.{w} f]
-variable [Functor.Monoidal (modulePullbackDerived.{w} f)]
-
-/-- Stacks 0944: the right-oriented projection-formula mate for derived pullback is an isomorphism
-when its source-side tensor factor is perfect. -/
-@[stacks 0944 "right tensor orientation"]
-theorem IsPerfect.isIso_projectionFormulaMate
-    {K : ModuleDerived.{w} (RingedSite.ofCommRingSheaf JY OY)}
-    (hK : IsPerfect K)
-    (E : ModuleDerived.{w} (RingedSite.ofCommRingSheaf JX OX)) :
-    IsIso ((moduleDerivedAdjunction f).projectionFormulaMate K E) := sorry
-
-/-- Stacks 0944: the left-oriented projection-formula mate for derived pullback is an isomorphism
-when its target-side tensor factor is perfect. -/
-@[stacks 0944 "left tensor orientation"]
-theorem IsPerfect.isIso_leftProjectionFormulaMate
-    {K : ModuleDerived.{w} (RingedSite.ofCommRingSheaf JY OY)}
-    (hK : IsPerfect K)
-    (E : ModuleDerived.{w} (RingedSite.ofCommRingSheaf JX OX)) :
-    IsIso ((moduleDerivedAdjunction f).leftProjectionFormulaMate E K) := sorry
 
 end RingedSite.Hom.ModuleDerived

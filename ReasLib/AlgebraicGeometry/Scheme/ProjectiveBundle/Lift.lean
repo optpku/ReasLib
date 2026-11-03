@@ -50,30 +50,6 @@ noncomputable def baseChangeSection {T : Scheme.{u}} {π : P ⟶ X} {f : T ⟶ X
     (σ : Lift π f) : T ⟶ pullback π f :=
   pullback.lift σ.hom (𝟙 T) (by simpa using σ.fac)
 
-/-- The sections of successive base changes form the canonical commutative square. -/
-theorem baseChangeSection_precomp {S T : Scheme.{u}} {π : P ⟶ X} {f : T ⟶ X}
-    (σ : Lift π f) (g : S ⟶ T) :
-    (precomp σ g).baseChangeSection ≫
-        pullback.lift (pullback.fst π (g ≫ f))
-          (pullback.snd π (g ≫ f) ≫ g)
-          (by simpa [Category.assoc] using pullback.condition (f := π) (g := g ≫ f)) =
-      g ≫ σ.baseChangeSection := sorry
-
-/-- The identity morphism satisfies the triangle required for the identity lift. -/
-@[stacks 01OB "identity lift triangle"]
-theorem identity_fac (π : P ⟶ X) :
-    𝟙 P ≫ π = π := sorry
-
-/-- The canonical identity lift of a projective-bundle morphism along its own base map. -/
-@[stacks 01OB "identity lift of a projective-bundle morphism"]
-def identity (π : P ⟶ X) : Lift π π :=
-  ⟨𝟙 P, identity_fac π⟩
-
-/-- The morphism of the identity lift is the identity morphism. -/
-@[simp, stacks 01OB "identity lift morphism"]
-theorem identity_hom (π : P ⟶ X) :
-    (identity π).hom = 𝟙 P := sorry
-
 /-- Pullback first along the base morphism and then along a lift agrees with pullback along the
 specified source morphism of the lift. -/
 noncomputable def pullbackSourceIso {T : Scheme.{u}} {π : P ⟶ X} {f : T ⟶ X}
@@ -84,12 +60,5 @@ noncomputable def pullbackSourceIso {T : Scheme.{u}} {π : P ⟶ X} {f : T ⟶ X
     (Scheme.Modules.pullbackCongr σ.fac).app ℰ
 
 end Lift
-
-/-- Lifts through a fixed projective-bundle morphism are determined by their morphism into the
-total space. -/
-@[ext]
-theorem Lift.ext {T : Scheme.{u}} {π : P ⟶ X} {f : T ⟶ X}
-    (a b : Lift π f) (h : a.hom = b.hom) :
-    a = b := sorry
 
 end AlgebraicGeometry.Scheme.ProjectiveBundle

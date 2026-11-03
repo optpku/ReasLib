@@ -20,5 +20,3 @@ module from a directed colimit to one finite stage.
 
 @[expose] public section
 
-@[stacks 05LM "Lemma 15.18.3"]
-#check @Ring.DirectLimit.FlatLocus.exists_stage

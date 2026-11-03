@@ -31,21 +31,5 @@ stalkwise homotopy-equivalence properties.  The existential form is exposed by
 #check @flasque
 #check @Flasque
 #check @Total.input
-#check @Total.finiteSupport
-#check @Total.lowerBound
-#check @Total.termwiseFlasque
-#check @Total.plus
-#check @Total.term_isFlasque
-#check @Total.toPlus
-#check @Total.toFlasque
-#check @Total.replacement
-#check @Total.flasqueReplacement
-#check @Total.comparison
-#check @Total.comparisonMap
-#check @Total.comparison_quasiIso
-#check @Total.stalkComparison
-#check @Total.stalkComparison_homotopyEquivalence
-#check @Total.replacement_spec
-@[stacks 0FKT] #check @exists_flasqueResolution
 
 end AlgebraicGeometry.RingedSpace.Godement

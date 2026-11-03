@@ -24,10 +24,5 @@ open CategoryTheory
 
 /- Lemma 15.92.25 (Stacks `0925`): a flat ring map inducing an isomorphism modulo a finitely
 generated ideal gives an equivalence on the corresponding derived-complete subcategories. -/
-@[stacks 0925 "derived-complete restriction equivalence"]
-#check @DerivedCategory.DerivedComplete.Restriction.isEquivalence_of_flat_of_quotientMap_bijective
-
-@[stacks 0925 "restriction functor on derived-complete objects"]
-#check @DerivedCategory.DerivedComplete.Restriction.functor
 
 end

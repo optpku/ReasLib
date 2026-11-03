@@ -27,16 +27,4 @@ universe u v
 
 namespace CategoryTheory.GrothendieckTopology.Point.Localization.Pushforward
 
-/-- There is no uniform sigma decomposition of the point fiber of localization direct image by
-the fibers at localized points. -/
-@[stacks 04H5, stacks 0711 "underlying-sheaf obstruction"]
-theorem not_forall_sheafFiber_isomorphic_sigma :
-    ¬ ∀ {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} [LocallySmall.{max u v} C]
-        (U : C) (p : Point.{max u v} J) (G : Sheaf (J.over U) (Type (max u v))),
-        IsIsomorphic
-          (p.sheafFiber.obj
-            (((Over.forget U).sheafPushforwardCocontinuous
-              (Type (max u v)) (J.over U) J).obj G))
-          (Σ x : p.fiber.obj U, (p.over x).sheafFiber.obj G) := sorry
-
 end CategoryTheory.GrothendieckTopology.Point.Localization.Pushforward

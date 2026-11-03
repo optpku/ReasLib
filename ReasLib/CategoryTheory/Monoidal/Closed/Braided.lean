@@ -191,20 +191,6 @@ noncomputable def internalHomTensorIso {A : Type u} [Category.{v} A] [MonoidalCa
     (ihom K).obj ((ihom L).obj M) ≅ (ihom (K ⊗ L)).obj M :=
   (InternalHomTensor.natIso K L).app M
 
-/-- The tensor/internal-Hom isomorphism is contravariantly natural in its first input. -/
-theorem internalHomTensorIso_natural_left
-    {A : Type u} [Category.{v} A] [MonoidalCategory A] [BraidedCategory A] [MonoidalClosed A]
-    {K K' L M : A} (f : K ⟶ K') :
-    (pre f).app ((ihom L).obj M) ≫ (internalHomTensorIso K L M).hom =
-      (internalHomTensorIso K' L M).hom ≫ (pre (f ▷ L)).app M := sorry
-
-/-- The tensor/internal-Hom isomorphism is contravariantly natural in its second input. -/
-theorem internalHomTensorIso_natural_middle
-    {A : Type u} [Category.{v} A] [MonoidalCategory A] [BraidedCategory A] [MonoidalClosed A]
-    (K : A) {L L' M : A} (f : L ⟶ L') :
-    (ihom K).map ((pre f).app M) ≫ (internalHomTensorIso K L M).hom =
-      (internalHomTensorIso K L' M).hom ≫ (pre (K ◁ f)).app M := sorry
-
 /-- The tensor/internal-Hom isomorphism is covariantly natural in its target. -/
 theorem internalHomTensorIso_natural_right
     {A : Type u} [Category.{v} A] [MonoidalCategory A] [BraidedCategory A] [MonoidalClosed A]
@@ -330,61 +316,5 @@ noncomputable def ihomUnitCoevaluation
     𝟙_ A ⟶ (ihom X).obj (𝟙_ A) ⊗ X :=
   curry' (𝟙 X) ≫ tensorIhomUnitToEndInv X ≫
     (β_ X ((ihom X).obj (𝟙_ A))).hom
-
-/-- The coevaluation transported from the internal identity and closed-structure evaluation
-satisfy the triangle identity on the original object. -/
-theorem ihomUnitCoevaluation_evaluation
-    {A : Type u} [Category.{v} A] [MonoidalCategory A] [BraidedCategory A] [MonoidalClosed A]
-    (X : A) [IsIso (tensorIhomUnitToEnd X)] :
-    X ◁ ihomUnitCoevaluation X ≫ (α_ X ((ihom X).obj (𝟙_ A)) X).inv ≫
-        (ihom.ev X).app (𝟙_ A) ▷ X = (ρ_ X).hom ≫ (λ_ X).inv := sorry
-
-/-- Closed-structure evaluation and the coevaluation transported from the internal identity
-satisfy the triangle identity on the internal Hom into the tensor unit. -/
-theorem ihomUnitEvaluation_coevaluation
-    {A : Type u} [Category.{v} A] [MonoidalCategory A] [BraidedCategory A] [MonoidalClosed A]
-    (X : A) [IsIso (tensorIhomUnitToEnd X)] :
-    ihomUnitCoevaluation X ▷ (ihom X).obj (𝟙_ A) ≫
-        (α_ ((ihom X).obj (𝟙_ A)) X ((ihom X).obj (𝟙_ A))).hom ≫
-        (ihom X).obj (𝟙_ A) ◁ (ihom.ev X).app (𝟙_ A) =
-      (λ_ ((ihom X).obj (𝟙_ A))).hom ≫ (ρ_ ((ihom X).obj (𝟙_ A))).inv := sorry
-
-/-- When the tensor-to-endomorphism comparison is invertible, the internal Hom into the tensor
-unit is canonically a left dual. -/
-@[stacks 0FNY "canonical left dual"]
-noncomputable instance ihomUnitExactPairing
-    {A : Type u} [Category.{v} A] [MonoidalCategory A] [BraidedCategory A] [MonoidalClosed A]
-    (X : A) [IsIso (tensorIhomUnitToEnd X)] :
-    ExactPairing ((ihom X).obj (𝟙_ A)) X where
-  coevaluation' := ihomUnitCoevaluation X
-  evaluation' := (ihom.ev X).app (𝟙_ A)
-  coevaluation_evaluation' := ihomUnitCoevaluation_evaluation X
-  evaluation_coevaluation' := ihomUnitEvaluation_coevaluation X
-
-/-- The coevaluation of the canonical internal-Hom exact pairing is the transported internal
-identity. -/
-@[simp]
-theorem ihomUnitExactPairing_coevaluation
-    {A : Type u} [Category.{v} A] [MonoidalCategory A] [BraidedCategory A] [MonoidalClosed A]
-    (X : A) [IsIso (tensorIhomUnitToEnd X)] :
-    ExactPairing.coevaluation ((ihom X).obj (𝟙_ A)) X = ihomUnitCoevaluation X := rfl
-
-/-- The evaluation of the canonical internal-Hom exact pairing is closed-structure
-evaluation. -/
-@[simp]
-theorem ihomUnitExactPairing_evaluation
-    {A : Type u} [Category.{v} A] [MonoidalCategory A] [BraidedCategory A] [MonoidalClosed A]
-    (X : A) [IsIso (tensorIhomUnitToEnd X)] :
-    ExactPairing.evaluation ((ihom X).obj (𝟙_ A)) X = (ihom.ev X).app (𝟙_ A) := rfl
-
-/-- Right tensoring by a fixed object in a braided closed monoidal category is
-right exact whenever finite colimits exist. -/
-@[stacks 01CC]
-theorem tensorRight_rightExact
-    {A : Type u} [Category.{v} A] [MonoidalCategory A] [BraidedCategory A]
-    [Limits.HasFiniteColimits A] (K : A) [Closed K] :
-    rightExactFunctor A A (tensorRight K) :=
-  Adjunction.leftAdjoint_rightExact
-    ((ihom.adjunction K).ofNatIsoLeft (BraidedCategory.tensorLeftIsoTensorRight K))
 
 end CategoryTheory.MonoidalClosed

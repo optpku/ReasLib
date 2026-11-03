@@ -21,7 +21,4 @@ source.
 
 /- Lemma 24.9.1 (0FR8): pullback and pushforward of graded module sheaves are related degreewise
 by the module pullback-pushforward adjunction. -/
-@[stacks 0FR8 "graded module pullback-pushforward adjunction"]
-#check @RingedSite.Hom.Graded.adjunction
 
-#check @RingedSite.Hom.Graded.homEquiv

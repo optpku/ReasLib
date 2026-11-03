@@ -26,16 +26,4 @@ namespace AlgebraicGeometry.AlgebraicSpace
 #check (AlgebraicGeometry.AlgebraicSpace.IsMinimalNonscheme :
   ∀ {S : Scheme.{u}}, AlgebraicSpace S → Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.isMinimalNonscheme_iff :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    IsMinimalNonscheme X ↔
-      ¬ IsScheme X ∧ ∀ Z : ClosedSubspace X, ¬ IsIso Z.ι → IsScheme Z.X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.not_isScheme_of_isMinimalNonscheme :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}, IsMinimalNonscheme X → ¬ IsScheme X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.isScheme_of_isMinimalNonscheme_of_not_isIso :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}, IsMinimalNonscheme X →
-    ∀ Z : ClosedSubspace X, ¬ IsIso Z.ι → IsScheme Z.X)
-
 end AlgebraicGeometry.AlgebraicSpace

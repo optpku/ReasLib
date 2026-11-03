@@ -21,9 +21,4 @@ universe u
 
 namespace PrimeSpectrum
 
-/-- Two ideal zero loci in the prime spectrum are disjoint exactly when the ideals generate the
-unit ideal. -/
-theorem disjoint_zeroLocus_iff {R : Type u} [CommSemiring R] (I J : Ideal R) :
-    Disjoint (zeroLocus (I : Set R)) (zeroLocus (J : Set R)) ↔ I ⊔ J = ⊤ := sorry
-
 end PrimeSpectrum

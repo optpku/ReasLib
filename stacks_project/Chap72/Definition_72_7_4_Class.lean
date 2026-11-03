@@ -23,9 +23,3 @@ open AlgebraicGeometry.AlgebraicSpace CategoryTheory.MonoidalCategory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.invertibleModuleWeilDivisorClass_eq :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsLocallyNoetherian X] [IsIntegral X] (L : X.Modules) [isInvertibleObject L]
-    (s : meromorphicSections X L) (hs : IsRegularMeromorphicSection X L s),
-    invertibleModuleWeilDivisorClass L =
-      nonzeroMeromorphicSectionWeilDivisorClass s hs)

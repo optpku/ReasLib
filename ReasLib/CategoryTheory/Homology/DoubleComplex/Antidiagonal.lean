@@ -39,14 +39,4 @@ noncomputable def antidiagonalMap
     (K.total c₁₂).X n ⟶ (L.total c₁₂).X n :=
   K.totalDesc fun i₁ i₂ h ↦ f i₁ i₂ ≫ L.ιTotal c₁₂ i₁ i₂ n h
 
-/-- Restricting `antidiagonalMap` to a summand recovers the corresponding component followed by
-the target summand inclusion. -/
-@[stacks 0130 "antidiagonal map on a total-complex summand", reassoc (attr := simp)]
-theorem ιTotal_antidiagonalMap
-    (f : ∀ i₁ i₂, (K.X i₁).X i₂ ⟶ (L.X i₁).X i₂)
-    (i₁ : I₁) (i₂ : I₂) (n : I₁₂)
-    (h : ComplexShape.π c₁ c₂ c₁₂ (i₁, i₂) = n) :
-    K.ιTotal c₁₂ i₁ i₂ n h ≫ antidiagonalMap f n =
-      f i₁ i₂ ≫ L.ιTotal c₁₂ i₁ i₂ n h := sorry
-
 end HomologicalComplex₂

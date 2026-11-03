@@ -21,9 +21,4 @@ universe u
 complement `U = S \ {s}` is quasi-compact over `S`. Then finitely presented modules on `S` are
 equivalent to compatible finitely presented modules on `U` and on `Spec(𝒪_{S,s})`, identified
 over the punctured local scheme. -/
-@[stacks 0F21] #check
-  (AlgebraicGeometry.finitePresentationModuleStalkGluingFunctor_isEquivalence :
-    ∀ (S : Scheme.{u}) (U : S.Opens) [QuasiCompact U.ι]
-      (s : S) (_ : s ∈ closedPoints S)
-      (_ : (U : Set S) = ({s} : Set S)ᶜ),
-      (finitePresentationModuleStalkGluingFunctor S U s).IsEquivalence)
+

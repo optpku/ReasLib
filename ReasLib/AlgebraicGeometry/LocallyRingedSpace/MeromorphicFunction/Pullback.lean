@@ -64,17 +64,6 @@ abbrev pullbacksRegularMeromorphicFunctionsDefined (f : X ⟶ Y) : Prop :=
     (fun U ↦ (X.meromorphicFunctionDenominators).obj (op U))
     (fun V ↦ (Y.meromorphicFunctionDenominators).obj (op V))
 
-/-- Pullback preserves regular meromorphic functions exactly when it carries every canonical
-denominator section on `V` to one on each `U ⊆ f⁻¹(V)`. -/
-theorem pullbacksRegularMeromorphicFunctionsDefined_iff (f : X ⟶ Y) :
-    pullbacksRegularMeromorphicFunctionsDefined f ↔
-      ∀ ⦃U : Opens X⦄ ⦃V : Opens Y⦄
-        (e : U ≤ (Opens.map f.base).obj V)
-        ⦃s : Y.presheaf.obj (op V)⦄,
-          s ∈ (Y.meromorphicFunctionDenominators).obj (op V) →
-            pullbackSection f e s ∈
-              (X.meromorphicFunctionDenominators).obj (op U) := sorry
-
 /-- Apply the pullback condition to a specified regular section on `V`. -/
 theorem pullbackSection_mem_regularSections
     {f : X ⟶ Y}
@@ -138,60 +127,6 @@ noncomputable def meromorphicFunctionPresheafMapApp
                 (ConcreteCategory.hom (f.c.app (op V.unop)) s) =
               ConcreteCategory.hom (f.c.app (op V.unop)) s := rfl
         exact hid_app ▸ h'
-
-/-- The maps on total quotient rings induced by pullback commute with restriction to smaller
-open subsets. -/
-theorem meromorphicFunctionPresheafMap_naturality
-    (f : X ⟶ Y) (hf : pullbacksRegularMeromorphicFunctionsDefined f)
-    {V W : (Opens Y)ᵒᵖ} (i : V ⟶ W) :
-    (TopCat.Presheaf.totalQuotientPresheaf Y.𝒪.presheaf).map i ≫
-        meromorphicFunctionPresheafMapApp f hf W =
-      meromorphicFunctionPresheafMapApp f hf V ≫
-        (TopCat.Presheaf.totalQuotientPresheaf X.𝒪.presheaf).map
-          ((Opens.map f.base).op.map i) := sorry
-
-/-- The morphism from the total-quotient presheaf on the target to the pushforward of the
-total-quotient presheaf on the source. -/
-noncomputable def meromorphicFunctionPresheafMap
-    (f : X ⟶ Y) (hf : pullbacksRegularMeromorphicFunctionsDefined f) :
-    TopCat.Presheaf.totalQuotientPresheaf Y.𝒪.presheaf ⟶
-      (Opens.map f.base).op ⋙
-        TopCat.Presheaf.totalQuotientPresheaf X.𝒪.presheaf where
-  app V := meromorphicFunctionPresheafMapApp f hf V
-  naturality _ _ i := meromorphicFunctionPresheafMap_naturality f hf i
-
-/-- The morphism from meromorphic functions on the target to the pushforward of meromorphic
-functions on the source. -/
-noncomputable def meromorphicFunctionSheafMap
-    (f : X ⟶ Y) (hf : pullbacksRegularMeromorphicFunctionsDefined f) :
-    Y.meromorphicFunctionSheaf ⟶
-      (TopCat.Sheaf.pushforward CommRingCat.{u} f.base).obj
-        X.meromorphicFunctionSheaf :=
-  ⟨CategoryTheory.sheafifyLift (Opens.grothendieckTopology Y.toTopCat)
-    (meromorphicFunctionPresheafMap f hf ≫
-      Functor.whiskerLeft (Opens.map f.base).op
-        (CategoryTheory.toSheafify (Opens.grothendieckTopology X.toTopCat)
-          (TopCat.Presheaf.totalQuotientPresheaf X.𝒪.presheaf)))
-    ((TopCat.Sheaf.pushforward CommRingCat.{u} f.base).obj
-      X.meromorphicFunctionSheaf).2⟩
-
-/-- The induced map on meromorphic-function sheaves extends the original structure-sheaf map. -/
-theorem toMeromorphicFunctionSheafHom_naturality
-    (f : X ⟶ Y) (hf : pullbacksRegularMeromorphicFunctionsDefined f) :
-    Y.toMeromorphicFunctionSheafHom ≫ meromorphicFunctionSheafMap f hf =
-      RingedSpace.Hom.commRingSheafPushforwardMap f.toShHom ≫
-        (TopCat.Sheaf.pushforward CommRingCat.{u} f.base).map
-          X.toMeromorphicFunctionSheafHom := sorry
-
-/-- A morphism preserving meromorphic denominators induces a morphism between the ringed spaces
-whose structure sheaves are the corresponding meromorphic-function sheaves. -/
-noncomputable def meromorphicFunctionRingedSpaceHom
-    (f : X ⟶ Y) (hf : pullbacksRegularMeromorphicFunctionsDefined f) :
-    X.meromorphicFunctionSheaf.toRingedSpace ⟶
-      Y.meromorphicFunctionSheaf.toRingedSpace :=
-  SheafedSpace.fullyFaithfulForgetToPresheafedSpace.preimage
-    { base := f.base
-      c := (meromorphicFunctionSheafMap f hf).hom }
 
 end Hom
 end AlgebraicGeometry.LocallyRingedSpace

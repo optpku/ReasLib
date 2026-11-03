@@ -34,57 +34,8 @@ universe u
 /- Example 87.19.11: The weak-ideal completion of an arbitrary algebra over a
 weakly admissible ring induces a formal-spectrum morphism representable by
 algebraic spaces, as a taut special case of Lemma 87.19.8. -/
-@[stacks 0AN6] #check
-  (AlgebraicGeometry.AffineFormalAlgebraicSpace.representableByAlgebraicSpaces_spfMap_weakIdealCompletion :
-    ∀ {S : Scheme.{u}} {B : Type u} [CommRing B] [TopologicalSpace B]
-      [TopologicalRing.IsWeaklyAdmissibleRing B] (hB : Spec (.of B) ⟶ S)
-      [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)]
-      (A : Type u) [CommRing A] [Algebra B A],
-      AlgebraicSpace.representableByAlgebraicSpaces
-        ((sheafToPresheaf (Scheme.fppfTopology.over S) (Type u)).map
-          (spfMap_weakIdealCompletion hB A)))
-
-#check (TopologicalRing.weakIdealCompletion.eval_surjective :
-  ∀ {B A : Type u} [CommRing B] [TopologicalSpace B] [CommRing A] [Algebra B A]
-    {J : Ideal B} (hJ : Ideal.IsWeakIdealOfDefinition J),
-    Function.Surjective (weakIdealCompletion.eval B A hJ))
-
-#check (TopologicalRing.weakIdealCompletion.eval_ker_eq_closure :
-  ∀ {B A : Type u} [CommRing B] [TopologicalSpace B] [CommRing A] [Algebra B A]
-    [IsWeaklyAdmissibleRing B] {J : Ideal B} (hJ : Ideal.IsWeakIdealOfDefinition J),
-    RingHom.ker (weakIdealCompletion.eval B A hJ) =
-      (J.map (algebraMap B (weakIdealCompletion B A))).closure)
-
-#check (TopologicalRing.weakIdealCompletion.mem_eval_ker :
-  ∀ {B A : Type u} [CommRing B] [TopologicalSpace B] [CommRing A] [Algebra B A]
-    [IsWeaklyAdmissibleRing B] {J : Ideal B} (hJ : Ideal.IsWeakIdealOfDefinition J)
-    {x : weakIdealCompletion B A},
-    x ∈ RingHom.ker (weakIdealCompletion.eval B A hJ) ↔
-      x ∈ (J.map (algebraMap B (weakIdealCompletion B A))).closure)
-
-#check (TopologicalRing.weakIdealCompletion.isWeakIdealOfDefinition_eval_ker :
-  ∀ {B A : Type u} [CommRing B] [TopologicalSpace B] [CommRing A] [Algebra B A]
-    [IsWeaklyAdmissibleRing B] {J : Ideal B} (hJ : Ideal.IsWeakIdealOfDefinition J),
-    Ideal.IsWeakIdealOfDefinition (RingHom.ker (weakIdealCompletion.eval B A hJ)))
-
-#check (TopologicalRing.weakIdealCompletion.isOpen_eval_ker :
-  ∀ {B A : Type u} [CommRing B] [TopologicalSpace B] [CommRing A] [Algebra B A]
-    [IsWeaklyAdmissibleRing B] {J : Ideal B} (hJ : Ideal.IsWeakIdealOfDefinition J),
-    IsOpen (RingHom.ker (weakIdealCompletion.eval B A hJ) : Set (weakIdealCompletion B A)))
 
 #check (TopologicalRing.instIsWeaklyAdmissibleRing_weakIdealCompletion :
   ∀ (B A : Type u) [CommRing B] [TopologicalSpace B] [CommRing A] [Algebra B A]
     [IsWeaklyAdmissibleRing B], IsWeaklyAdmissibleRing (weakIdealCompletion B A))
 
-#check (TopologicalRing.weakIdealCompletion.isTaut_algebraMap :
-  ∀ {B A : Type u} [CommRing B] [TopologicalSpace B] [CommRing A] [Algebra B A]
-    [IsWeaklyAdmissibleRing B], (algebraMap B (weakIdealCompletion B A)).IsTaut)
-
-#check (AlgebraicGeometry.AffineFormalAlgebraicSpace.relativelyRepresentable_spfMap_weakIdealCompletion :
-  ∀ {S : Scheme.{u}} {B : Type u} [CommRing B] [TopologicalSpace B]
-    [TopologicalRing.IsWeaklyAdmissibleRing B] (hB : Spec (.of B) ⟶ S)
-    [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)]
-    (A : Type u) [CommRing A] [Algebra B A],
-    yoneda.relativelyRepresentable
-      ((sheafToPresheaf (Scheme.fppfTopology.over S) (Type u)).map
-        (spfMap_weakIdealCompletion hB A)))

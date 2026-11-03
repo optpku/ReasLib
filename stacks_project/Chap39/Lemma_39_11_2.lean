@@ -23,16 +23,9 @@ variable (S : AlgebraicGeometry.Scheme.{u})
 /- Lemma 39.11.2 (1): The scheme `X` is a pseudo `G`-torsor if and only if, for
 every scheme `T` over `S`, the action of `G(T)` on `X(T)` is simply transitive
 whenever `X(T)` is nonempty. -/
-@[stacks 0499] #check
-  (CategoryTheory.Mod.isPseudoTorsor_iff_forall_existsUnique_smul X :
-    CategoryTheory.Mod.IsPseudoTorsor X ↔
-      ∀ (T : Over S) (x y : T ⟶ X.X), ∃! g : T ⟶ G.X, g • x = y)
 
 variable [CategoryTheory.Mod.IsPseudoTorsor X]
 
 /- Lemma 39.11.2 (2): A pseudo `G`-torsor `X` is trivial if and only if the
 morphism `X.X.hom : X.X.left ⟶ S` admits a section. -/
-@[stacks 0499] #check
-  (AlgebraicGeometry.GroupScheme.isTrivial_iff_exists_section S G X :
-    CategoryTheory.Mod.IsTrivial X ↔
-      ∃ s : S ⟶ X.X.left, s ≫ X.X.hom = 𝟙 S)
+

@@ -21,8 +21,6 @@ import StacksCheckRecall
 if `R` is a subring of the domain `S` and `S` is of finite type over `R`, then after
 inverting suitable nonzero `f : R` and `g : S`, the canonical map `R_f -> S_(fg)` is
 finitely presented. -/
-@[stacks 00FG]
-#check @Algebra.FiniteType.exists_awayMapMul_finitePresentation
 
 @[stacks 00FG "relative away-product map"]
 #check @Localization.Away.Relative.mapMul

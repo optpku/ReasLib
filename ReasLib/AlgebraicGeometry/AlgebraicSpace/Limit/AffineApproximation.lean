@@ -87,46 +87,6 @@ def of {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Affine f]
   stageAffine := stageAffine
   stageFinitePresentation := stageFinitePresentation
 
-/-- An affine approximation recovers `f` over `Y`, with affine transitions and
-affine morphisms of finite presentation as stages. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
-    [Affine f] (A : AffineApproximation f) :
-    -- Local instance justification (defeq pin): `A.D` and `homOfLE` are typed using the stored `A.preorderI`.
-    letI := A.preorderI
-    (∀ i, A.iso.hom ≫ A.c.π.app i ≫ A.σ.app i = f) ∧
-      (∀ {i i' : A.I} (h : i ≤ i'), Affine (A.D.map (homOfLE h))) ∧
-      (∀ i, Affine (A.σ.app i)) ∧
-      ∀ i, FinitePresentation (A.σ.app i) :=
-  sorry
-
 end AffineApproximation
-
-/-- An affine morphism of algebraic spaces over a scheme, with quasi-compact
-quasi-separated target, admits a directed inverse system of affine morphisms of
-finite presentation over the target, with affine transitions, whose limit is
-identified with the source. -/
-theorem exists_affineApproximation
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Affine f] [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y] :
-    Nonempty (AffineApproximation f) :=
-  sorry
-
-/-- Affine approximation of such a morphism is equivalent to the existence of a
-directed inverse system with affine transitions, affine morphisms of finite
-presentation as stages over the target, and a limit identification of the source
-recovering the morphism. -/
-theorem exists_affineApproximation_nonempty_iff
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Affine f] [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y] :
-    Nonempty (AffineApproximation f) ↔
-      ∃ (I : Type u) (_ : Preorder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
-        (D : OrderDual I ⥤ AlgebraicSpace S)
-        (σ : D ⟶ (Functor.const (OrderDual I)).obj Y) (c : Cone D)
-        (_ : IsLimit c) (iso : X ≅ c.pt)
-        (_ : ∀ i, iso.hom ≫ c.π.app i ≫ σ.app i = f)
-        (_ : ∀ {i i' : I} (h : i ≤ i'), Affine (D.map (homOfLE h)))
-        (_ : ∀ i, Affine (σ.app i)),
-        ∀ i, FinitePresentation (σ.app i) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

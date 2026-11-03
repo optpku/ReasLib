@@ -20,4 +20,3 @@ are owned by the neutral Postnikov-system morphism API.
 
 #check @CategoryTheory.PostnikovSystem.Morphism.Uniqueness.vanishing
 
-@[stacks 0FXE] #check @CategoryTheory.PostnikovSystem.Morphism.Uniqueness.subsingleton

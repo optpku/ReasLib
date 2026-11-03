@@ -70,73 +70,17 @@ class FiniteLocallyFreeOfRank (r : ℕ) : Prop where
 
 namespace FiniteLocallyFree
 
-/-- A finite locally free module is locally free. -/
-theorem locallyFree (h : FiniteLocallyFree R M) : LocallyFree R M :=
-  sorry
-
-/-- Finite local freeness supplies local freeness to typeclass search. -/
-instance instLocallyFree [FiniteLocallyFree R M] : LocallyFree R M :=
-  sorry
-
 end FiniteLocallyFree
 
 namespace LocallyFree
-
-/-- Local freeness transports from the target of an `R`-linear equivalence to its source. -/
-theorem of_linearEquiv {N : Type w} [AddCommMonoid N] [Module R N]
-    (e : M ≃ₗ[R] N) (h : LocallyFree R N) :
-    LocallyFree R M := sorry
-
-/-- Local freeness is invariant under an `R`-linear equivalence. -/
-theorem iff_of_linearEquiv {N : Type w} [AddCommMonoid N] [Module R N]
-    (e : M ≃ₗ[R] N) :
-    LocallyFree R M ↔ LocallyFree R N := sorry
 
 end LocallyFree
 
 namespace FiniteLocallyFreeOfRank
 
-/-- A finite free module is finite locally free of rank equal to its `Module.finrank`. -/
-@[stacks 00NW "finite free modules are finite locally free"]
-theorem of_finite_free [Module.Free R M] [Module.Finite R M] :
-    FiniteLocallyFreeOfRank R M (Module.finrank R M) := sorry
-
-/-- A finite locally free module of specified rank is finite locally free. -/
-theorem finiteLocallyFree {r : ℕ} (h : FiniteLocallyFreeOfRank R M r) :
-    FiniteLocallyFree R M := sorry
-
-/-- Finite local freeness of a fixed rank transports from the target of an `R`-linear
-equivalence to its source. -/
-theorem of_linearEquiv {N : Type w} [AddCommMonoid N] [Module R N] {r : ℕ}
-    (e : M ≃ₗ[R] N) (h : FiniteLocallyFreeOfRank R N r) :
-    FiniteLocallyFreeOfRank R M r := sorry
-
-/-- Finite local freeness of a fixed rank is invariant under an `R`-linear equivalence. -/
-theorem iff_of_linearEquiv {N : Type w} [AddCommMonoid N] [Module R N] {r : ℕ}
-    (e : M ≃ₗ[R] N) :
-    FiniteLocallyFreeOfRank R M r ↔ FiniteLocallyFreeOfRank R N r := sorry
-
-/-- The free rank-one module over a commutative semiring is finite locally free of rank one. -/
-instance instSelf : FiniteLocallyFreeOfRank R R 1 :=
-  sorry
-
 end FiniteLocallyFreeOfRank
 
 namespace FiniteLocallyFree
-
-/-- Finite local freeness transports from the target of an `R`-linear equivalence to its source. -/
-theorem of_linearEquiv {N : Type w} [AddCommMonoid N] [Module R N]
-    (e : M ≃ₗ[R] N) (h : FiniteLocallyFree R N) :
-    FiniteLocallyFree R M := sorry
-
-/-- Finite local freeness is invariant under an `R`-linear equivalence. -/
-theorem iff_of_linearEquiv {N : Type w} [AddCommMonoid N] [Module R N]
-    (e : M ≃ₗ[R] N) :
-    FiniteLocallyFree R M ↔ FiniteLocallyFree R N := sorry
-
-/-- The regular module over a commutative semiring is finite locally free. -/
-instance instSelf : FiniteLocallyFree R R :=
-  sorry
 
 end FiniteLocallyFree
 

@@ -28,15 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.ProjectiveSpaceOver
 
-/-- The fibre product of chosen relative projective spaces of dimensions `n` and `m` admits a
-closed immersion over the base into a chosen relative projective space of dimension
-`n * m + n + m`. -/
-@[stacks 01WD]
-theorem exists_segreEmbedding {S : Scheme.{u}} {n m : ℕ}
-    (P : ProjectiveSpaceOver S n) (Q : ProjectiveSpaceOver S m) :
-    ∃ (R : ProjectiveSpaceOver S (n * m + n + m))
-      (i : pullback P.hom Q.hom ⟶ R.scheme),
-      IsClosedImmersion i ∧
-        i ≫ R.hom = pullback.fst P.hom Q.hom ≫ P.hom := sorry
-
 end AlgebraicGeometry.ProjectiveSpaceOver

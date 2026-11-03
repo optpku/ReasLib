@@ -41,21 +41,4 @@ theorem hasRetractionOver_iff (i : Z ⟶ X) (f : X ⟶ B) :
       ∃ r : X ⟶ Z, i ≫ r = 𝟙 Z ∧ r ≫ i ≫ f = f :=
   Iff.rfl
 
-/-- A morphism has étale-locally defined retractions over a base if every source
-point maps into an étale scheme chart on which the restricted morphism admits a
-compatible retraction. -/
-def EtaleLocallyHasRetractionOver (i : Z ⟶ X) (f : X ⟶ B) : Prop :=
-  ∀ z : Points Z, ∃ (U : Over S) (φ : ofOver U ⟶ X),
-    Etale φ ∧ Points.map i z ∈ Set.range (Points.map φ) ∧
-      HasRetractionOver (pullback.snd i φ) (φ ≫ f)
-
-/-- Étale-local retractions over a base are equivalently retractions on étale
-scheme charts covering the images of all source points. -/
-theorem etaleLocallyHasRetractionOver_iff (i : Z ⟶ X) (f : X ⟶ B) :
-    EtaleLocallyHasRetractionOver i f ↔
-      ∀ z : Points Z, ∃ (U : Over S) (φ : ofOver U ⟶ X),
-        Etale φ ∧ Points.map i z ∈ Set.range (Points.map φ) ∧
-          HasRetractionOver (pullback.snd i φ) (φ ≫ f) :=
-  Iff.rfl
-
 end AlgebraicGeometry.AlgebraicSpace.Hom

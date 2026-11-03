@@ -26,14 +26,3 @@ open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace CategoryTheory
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.rightAdjoint_mapsBoundedBelow :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S},
-      [IsQuasiCompact X] → [IsAbsolutelyQuasiSeparated X] →
-      [IsQuasiCompact Y] → [IsAbsolutelyQuasiSeparated Y] →
-      (f : X ⟶ Y) →
-      (a : AlgebraicGeometry.AlgebraicSpace.DerivedQCoh Y ⥤
-        AlgebraicGeometry.AlgebraicSpace.DerivedQCoh X) →
-      (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.pushforwardCohomologyIn f ⊣ a) →
-      ∀ K : AlgebraicGeometry.AlgebraicSpace.DerivedQCoh Y,
-        K.obj.IsBoundedBelow → (a.obj K).obj.IsBoundedBelow)

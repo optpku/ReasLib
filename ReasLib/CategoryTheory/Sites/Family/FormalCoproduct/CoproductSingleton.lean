@@ -42,42 +42,6 @@ class PreservesCovering (J : GrothendieckTopology C) : Prop where
     SemiRepresentableFamily.covering J φ →
       J.coveringArrows (FormalCoproduct.coproductMap φ)
 
-/-- A singleton-replacement morphism is covering exactly when its sole coproduct component is a
-covering arrow. -/
-theorem coproductSingletonMap_isCovering_iff
-    (J : GrothendieckTopology C) {K L : FormalCoproduct.{w} C}
-    [HasCoproduct K.obj] [HasCoproduct L.obj] (φ : K ⟶ L) :
-    SemiRepresentableFamily.covering J
-        (FormalCoproduct.coproductSingletonMap φ) ↔
-      J.coveringArrows (FormalCoproduct.coproductMap φ) := sorry
-
-/-- Cover preservation turns a covering family morphism into a covering morphism between its
-singleton-coproduct replacements. -/
-theorem map_isCovering (J : GrothendieckTopology C) [PreservesCovering.{w} J]
-    {K L : FormalCoproduct.{w} C} [HasCoproduct K.obj] [HasCoproduct L.obj]
-    (φ : K ⟶ L) (hφ : SemiRepresentableFamily.covering J φ) :
-    SemiRepresentableFamily.covering J
-      (FormalCoproduct.coproductSingletonMap φ) := sorry
-
-/-- The cover-preservation property applies to a fixed-target formal-coproduct morphism after
-forgetting the common target. -/
-theorem map_over (J : GrothendieckTopology C) [PreservesCovering.{w} J]
-    {X : C} {K L : FormalCoproduct.{w} (CategoryTheory.Over X)}
-    [HasCoproduct (fun i ↦ (K.obj i).left)]
-    [HasCoproduct (fun i ↦ (L.obj i).left)]
-    (φ : K ⟶ L) (hφ : SemiRepresentableFamily.OverFamily.covering J φ) :
-    J.coveringArrows (FormalCoproduct.Over.coproductSingletonMapLeft φ) := sorry
-
-/-- Cover preservation turns a covering fixed-target family morphism into a covering morphism
-between its fixed-target singleton-coproduct replacements. -/
-theorem map_over_isCovering (J : GrothendieckTopology C) [PreservesCovering.{w} J]
-    {X : C} {K L : FormalCoproduct.{w} (CategoryTheory.Over X)}
-    [HasCoproduct (fun i ↦ (K.obj i).left)]
-    [HasCoproduct (fun i ↦ (L.obj i).left)]
-    (φ : K ⟶ L) (hφ : SemiRepresentableFamily.OverFamily.covering J φ) :
-    SemiRepresentableFamily.OverFamily.covering J
-      (FormalCoproduct.Over.coproductSingletonMap φ) := sorry
-
 end Limits.FormalCoproduct.CoproductSingleton
 
 end CategoryTheory

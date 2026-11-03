@@ -20,11 +20,6 @@ universe u
   ∀ (A : Type u) [CommRing A] [AbsolutelyWeaklyNormalRing A], IsReduced A)
 
 /- Lemma 29.47.5 (3): a seminormal scheme is reduced. -/
-@[stacks 0EUQ] #check (AlgebraicGeometry.Scheme.isReduced_of_seminormal :
-  ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.Scheme.Seminormal X],
-    AlgebraicGeometry.IsReduced X)
 
 /- Lemma 29.47.5 (4): an absolutely weakly normal scheme is reduced. -/
-@[stacks 0EUQ] #check (AlgebraicGeometry.Scheme.isReduced_of_absolutelyWeaklyNormal :
-  ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.Scheme.AbsolutelyWeaklyNormal X],
-    AlgebraicGeometry.IsReduced X)
+

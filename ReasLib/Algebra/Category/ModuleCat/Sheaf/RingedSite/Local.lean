@@ -39,33 +39,4 @@ def locally
   fun M ↦ ∃ (I : Type u) (U : I → C), J.CoversTop U ∧
     ∀ i : I, P (U i) (M.over (U i))
 
-/-- The defining cover criterion for `locally P`. -/
-@[stacks 03DN "cover-local object property"]
-theorem locally_iff
-    (P : (U : C) → ObjectProperty (SheafOfModules.{w} (R.over U)))
-    (M : SheafOfModules.{w} R) :
-    locally P M ↔
-      ∃ (I : Type u) (U : I → C), J.CoversTop U ∧
-        ∀ i : I, P (U i) (M.over (U i)) := sorry
-
-/-- A property holding on every member of a cover gives the corresponding cover-local
-property. -/
-theorem locally_of_cover
-    (P : (U : C) → ObjectProperty (SheafOfModules.{w} (R.over U)))
-    (M : SheafOfModules.{w} R) {I : Type u} (U : I → C)
-    (hU : J.CoversTop U) (hM : ∀ i : I, P (U i) (M.over (U i))) :
-    locally P M := sorry
-
-/-- Cover-localization is monotone in the local object property. -/
-theorem locally_mono
-    {P Q : (U : C) → ObjectProperty (SheafOfModules.{w} (R.over U))}
-    (h : ∀ U : C, P U ≤ Q U) :
-    locally P ≤ locally Q := sorry
-
-/-- Cover-localization preserves invariance under isomorphism. -/
-instance locally_isClosedUnderIsomorphisms
-    (P : (U : C) → ObjectProperty (SheafOfModules.{w} (R.over U)))
-    [∀ U : C, (P U).IsClosedUnderIsomorphisms] :
-    (locally P).IsClosedUnderIsomorphisms := sorry
-
 end SheafOfModules.RingedSite

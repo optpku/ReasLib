@@ -30,8 +30,4 @@ universe u
 locally quasi-finite as in Properties of Stacks, Section 100.3, and `f` is
 locally of finite type and for every morphism `Spec(k) ⟶ Y` where `k` is a
 field the space `|Spec(k) ×_Y X|` is discrete. -/
-@[stacks 06UA] #check (AlgebraicGeometry.Groupoids.Hom.has_locallyQuasiFinite_iff :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    {f : X ⟶ Y}, relativelyRepresentableByAlgebraicSpaces f →
-      (AlgebraicGeometry.Groupoids.Hom.has (@AlgebraicSpace.LocallyQuasiFinite S) f ↔
-        AlgebraicStack.LocallyOfFiniteType f ∧ AlgebraicStack.discreteFieldFibers f))
+

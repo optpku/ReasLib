@@ -25,6 +25,3 @@ family `{Xᵢ ×_X U ⟶ U}`. -/
     {X : AlgebraicGeometry.AlgebraicSpace S}
     (Xi : ι → AlgebraicGeometry.AlgebraicSpace S) (f : ∀ i, Xi i ⟶ X), Prop)
 
-#check AlgebraicGeometry.AlgebraicSpace.PhCovering.source_spec
-#check AlgebraicGeometry.AlgebraicSpace.PhCovering.exists_indices
-#check AlgebraicGeometry.AlgebraicSpace.phCovering_ofOver_iff

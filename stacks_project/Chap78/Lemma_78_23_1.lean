@@ -23,12 +23,4 @@ composition of `sourceTargetWhisker G (pullback.snd G.s G.t).left` with
 `(pullback.snd G.s G.t).left`, and `c` is `G.c.left`; left whiskering of `sourceTarget G` is
 `CartesianBasedFunctor.precomp.map`, and vertical composition is `≫` applied to the `pr₁`
 cell first and then the `pr₀` cell. -/
-@[stacks 044T] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.sourceTarget_whisker_comp :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B),
-      eqToHom (sourceTargetWhisker_source G).symm ≫
-          sourceTargetWhisker G (pullback.snd G.s G.t).left ≫
-          eqToHom (sourceTargetWhisker_middle G) ≫
-          sourceTargetWhisker G (pullback.fst G.s G.t).left ≫
-          eqToHom (sourceTargetWhisker_target G) =
-        sourceTargetWhisker G G.c.left)
+

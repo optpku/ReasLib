@@ -32,36 +32,4 @@ namespace PrimeSpectrum
 
 variable {R : Type u} [CommRing R]
 
-/-- A unique minimal prime makes the prime spectrum irreducible. -/
-@[stacks 00I7 "unique minimal-prime criterion, forward direction"]
-theorem irreducible_of_unique_minimalPrime
-    (h : ∃! p : Ideal R, p ∈ minimalPrimes R) :
-    IrreducibleSpace (PrimeSpectrum R) := sorry
-
-/-- An irreducible prime spectrum has a unique minimal prime. -/
-@[stacks 00I7 "unique minimal-prime criterion, reverse direction"]
-theorem unique_minimalPrime_of_irreducible
-    (h : IrreducibleSpace (PrimeSpectrum R)) :
-    ∃! p : Ideal R, p ∈ minimalPrimes R := sorry
-
-/-- The prime spectrum is irreducible exactly when its ring has one minimal prime. -/
-@[stacks 00I7]
-theorem irreducible_iff_unique_minimalPrime :
-    IrreducibleSpace (PrimeSpectrum R) ↔
-      ∃! p : Ideal R, p ∈ minimalPrimes R := sorry
-
-/-- A point is the generic point of its irreducible component exactly when it
-corresponds to a minimal prime ideal. -/
-@[stacks 04MG "minimal-prime generic-point bridge"]
-theorem isGenericPoint_irreducibleComponent_iff_mem_minimalPrimes
-    (p : PrimeSpectrum R) :
-    IsGenericPoint p (irreducibleComponent p) ↔ p.asIdeal ∈ minimalPrimes R := sorry
-
-/-- A closed subset of a prime spectrum is irreducible exactly when it is the
-zero locus of a prime ideal. -/
-@[stacks 02D5]
-theorem isIrreducible_iff_exists_isPrime_zeroLocus {R : Type u} [CommSemiring R]
-    {T : Set (PrimeSpectrum R)} (hT : IsClosed T) :
-    IsIrreducible T ↔ ∃ p : Ideal R, p.IsPrime ∧ T = zeroLocus p := sorry
-
 end PrimeSpectrum

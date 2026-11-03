@@ -29,28 +29,4 @@ namespace CategoryTheory.CohomologicalSpectralSequence.PageOneRow
 variable {C : Type u} [Category.{v} C] [Abelian C]
 variable {E E' : CohomologicalSpectralSequence C 0}
 
-/-- Every component of a fixed first-page row map is an isomorphism when its source map is. -/
-@[stacks 0130 "isomorphism on fixed first-page row components"]
-noncomputable instance map_f_isIso (f : E ⟶ E') (q p : ℤ) [IsIso f] :
-    IsIso ((map f q).f p) := sorry
-
-/-- A fixed first-page row map is an isomorphism when its spectral-sequence map is. -/
-@[stacks 0130 "isomorphism of fixed first-page row maps"]
-noncomputable instance map_isIso (f : E ⟶ E') (q : ℤ) [IsIso f] :
-    IsIso (map f q) := sorry
-
-/-- Every component of a fixed first-page row map is an isomorphism when the spectral-sequence map
-is an isomorphism from the first page onward. -/
-@[stacks 0130 "row components from a pagewise spectral-sequence comparison"]
-theorem map_f_isIso_of_isIsoFrom (f : E ⟶ E') (q p : ℤ)
-    (h : SpectralSequence.Hom.IsIsoFrom f 1 zero_le_one) :
-    IsIso ((map f q).f p) := sorry
-
-/-- A fixed first-page row map is an isomorphism when the spectral-sequence map is an isomorphism
-from the first page onward. -/
-@[stacks 0130 "row map from a pagewise spectral-sequence comparison"]
-theorem map_isIso_of_isIsoFrom (f : E ⟶ E') (q : ℤ)
-    (h : SpectralSequence.Hom.IsIsoFrom f 1 zero_le_one) :
-    IsIso (map f q) := sorry
-
 end CategoryTheory.CohomologicalSpectralSequence.PageOneRow

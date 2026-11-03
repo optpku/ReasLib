@@ -64,14 +64,6 @@ def of {S : Scheme.{u}} {k A : Type u} [Field k] [CommRing A] [IsLocalRing A]
   toS := toS
   factor := factor
 
-/-- The identity factorization `Spec(k) ⟶ Spec(k) ⟶ S`. -/
-def ofField {S : Scheme.{u}} {k : Type u} [Field k]
-    (σ : Spec (CommRingCat.of k) ⟶ S) : ArtinianResidueFactorization σ k where
-  residueFieldIso :=
-    (Ideal.quotEquivOfEq maximalIdeal_eq_bot).trans (RingEquiv.quotientBot k)
-  toS := σ
-  factor := sorry
-
 /-- The first arrow `Spec(k) ⟶ Spec(A)` of a residue factorization. -/
 def residueSpec {S : Scheme.{u}} {k A : Type u} [Field k] [CommRing A]
     [IsLocalRing A] [IsArtinianRing A] {σ : Spec (CommRingCat.of k) ⟶ S}
@@ -84,14 +76,6 @@ def residueToHom {S : Scheme.{u}} {k A : Type u} [Field k] [CommRing A]
     [IsLocalRing A] [IsArtinianRing A] {σ : Spec (CommRingCat.of k) ⟶ S}
     (F : ArtinianResidueFactorization σ A) : A →+* k :=
   F.residueFieldIso.toRingHom.comp (residue A)
-
-/-- An Artinian residue factorization commutes, and its residue identification is
-bijective. -/
-theorem spec {S : Scheme.{u}} {k A : Type u} [Field k] [CommRing A]
-    [IsLocalRing A] [IsArtinianRing A] {σ : Spec (CommRingCat.of k) ⟶ S}
-    (F : ArtinianResidueFactorization σ A) :
-    residueSpecMap F.residueFieldIso ≫ F.toS = σ ∧
-      Function.Bijective F.residueFieldIso := sorry
 
 end ArtinianResidueFactorization
 

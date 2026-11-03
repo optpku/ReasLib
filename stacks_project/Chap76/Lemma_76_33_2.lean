@@ -38,19 +38,5 @@ The formal fibre product is `pullback f φ ≅ X ×_Y U`. The identification
 `W ⨿ V ≅ pullback f φ` is a colimit of the binary cofan of the clopen
 immersions, `V ⟶ U` is `iV ≫ pullback.snd f φ`, and `v` maps to `x` and `u`
 via `pullback.fst` and `pullback.snd`. -/
-@[stacks 0ADU] #check (AlgebraicGeometry.AlgebraicSpace.exists_clopen_decomposition_etaleNeighborhood_at :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [Separated f] (x : Points X) (y : Points Y)
-    (hxy : Points.map f x = y) (hqf : FiniteType.QuasiFiniteAt f x),
-    ∃ (U : AlgebraicSpace S) (φ : U ⟶ Y) (u : Points U),
-      Etale φ ∧ Points.map φ u = y ∧
-        ∃ (W V : AlgebraicSpace S) (iW : W ⟶ pullback f φ)
-          (iV : V ⟶ pullback f φ) (v : Points V),
-          IsOpenImmersion iW ∧ IsClosedImmersion iW ∧
-            IsOpenImmersion iV ∧ IsClosedImmersion iV ∧
-            Nonempty (IsColimit (BinaryCofan.mk iW iV)) ∧
-            IsFinite (iV ≫ pullback.snd f φ) ∧
-            Points.map (iV ≫ pullback.fst f φ) v = x ∧
-            Points.map (iV ≫ pullback.snd f φ) v = u)
 
 end AlgebraicGeometry.AlgebraicSpace

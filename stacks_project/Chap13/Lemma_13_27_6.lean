@@ -40,5 +40,4 @@ any parallel local alias or choosing an inverse from deferred proof debt.
 /- Lemma 13.27.6: in an abelian category, the extension group constructed from short exact
 sequences is classified by the canonical additive map `ExtensionClass.toExtAddHom` to `Ext¹(B, A)`,
 whose underlying map is bijective by `ExtensionClass.toExt_bijective`. -/
-#check @CategoryTheory.ExtensionClass.toExtAddHom
-@[stacks 06XV] #check @CategoryTheory.ExtensionClass.toExt_bijective
+

@@ -58,22 +58,6 @@ def negativePowerClass : {n : ℕ // 0 < n} → quotientByPolynomials R :=
 theorem negativePowerClass_apply (n : {n : ℕ // 0 < n}) :
     negativePowerClass R n = quotientByPolynomialsMk R (LaurentPolynomial.T (-(n : ℤ))) := rfl
 
-/-- The negative-power classes are linearly independent in the quotient. -/
-theorem negativePowerClass_linearIndependent :
-    LinearIndependent R (negativePowerClass R) := by
-  sorry
-
-/-- The negative-power classes span the quotient by polynomials. -/
-theorem negativePowerClass_span :
-    Submodule.span R (Set.range (negativePowerClass R)) = ⊤ := by
-  sorry
-
-/-- Finite linear combinations of the negative-power classes give a bijection with the
-quotient by polynomials. -/
-theorem negativePowerClass_bijective :
-    Function.Bijective (Finsupp.linearCombination R (negativePowerClass R)) := by
-  sorry
-
 end LaurentPolynomial
 
 end

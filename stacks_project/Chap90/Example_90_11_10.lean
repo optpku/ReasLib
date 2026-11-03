@@ -27,10 +27,5 @@ finite-dimensional `k`-vector spaces `V`, Definition 90.11.9 applies with
 `S = Λ`, `R = k`, `C = ArtinianLocalAlgCat Λ k`, and
 `F : ArtinianLocalAlgCat Λ k ⥤ Type v` a predeformation functor. The tangent
 space is `TF = F(k[ε])`. -/
-@[stacks 06SR] #check (CategoryTheory.Functor.IsPredeformationFunctor.tangentSpace_def :
-  ∀ (F : ArtinianLocalAlgCat Λ k ⥤ Type v)
-    [CategoryTheory.Functor.IsPredeformationFunctor F],
-    CategoryTheory.Functor.IsPredeformationFunctor.tangentSpace F =
-      F.obj (ArtinianLocalAlgCat.dualNumber Λ k))
 
 end CategoryTheory.Functor.IsPredeformationFunctor

@@ -99,59 +99,9 @@ class IsDirectedAffineThickeningColimit {S : Scheme.{u}} {Λ : Type v} [Preorder
 
 namespace IsDirectedAffineThickeningColimit
 
-/-- A compatible isomorphism of diagrams preserves the affine thickening presentation. -/
-theorem of_iso {S : Scheme.{u}} {Λ : Type v} [Preorder Λ]
-    [IsDirected Λ (· ≤ ·)] {D E : Λ ⥤ Over S}
-    {X : (Over S)ᵒᵖ ⥤ Type u} (e : D ≅ E)
-    (h : IsDirectedAffineThickeningColimit D X) :
-    IsDirectedAffineThickeningColimit E X := by
-  refine ⟨?_, ?_, h.isSheaf, ?_⟩
-  · intro i
-    sorry
-  · intro i j f
-    sorry
-  · obtain ⟨c, η, ⟨hc⟩, hsurj, hinj⟩ := h.exists_colimit
-    let eYoneda := Functor.isoWhiskerRight e.symm yoneda
-    exact ⟨(Cocone.precompose eYoneda.hom).obj c, η,
-      ⟨(IsColimit.precomposeHomEquiv eYoneda c).symm hc⟩, hsurj, hinj⟩
-
-/-- The constant `PUnit`-indexed diagram on an affine scheme is a directed affine
-thickening colimit of its representable functor. -/
-instance instConst {S : Scheme.{u}} (U : Over S) [IsAffine U.left] :
-    IsDirectedAffineThickeningColimit ((Functor.const PUnit.{u + 1}).obj U) (yoneda.obj U) :=
-  sorry
-
 end IsDirectedAffineThickeningColimit
 
-/-- A sheaf of types on schemes over `S` is a formal algebraic space when it has
-an étale atlas by directed affine thickening colimits and a representable presentation. -/
-@[mk_iff]
-class IsFormalAlgebraicSpace {S : Scheme.{u}} (X : (Over S)ᵒᵖ ⥤ Type u) : Prop where
-  /-- `X` is a sheaf for the big fppf topology. -/
-  isSheaf : Presheaf.IsSheaf (Scheme.fppfTopology.over S) X
-  /-- An étale atlas by directed affine thickening colimits. -/
-  exists_atlas :
-    ∃ (ι : Type u) (cover : ι → ((Over S)ᵒᵖ ⥤ Type u)) (π : (i : ι) → cover i ⟶ X),
-      (∀ i, ∃ (Λ : Type u) (_ : Preorder Λ) (_ : IsDirected Λ (· ≤ ·))
-        (D : Λ ⥤ Over S), IsDirectedAffineThickeningColimit D (cover i)) ∧
-        (∀ i, AlgebraicSpace.representableByAlgebraicSpaces (π i)) ∧
-          (∀ i (ha : AlgebraicSpace.representableByAlgebraicSpaces (π i))
-            {U : Over S} (ξ : yoneda.obj U ⟶ X),
-            AlgebraicSpace.Etale
-              (AlgebraicSpace.representableByAlgebraicSpaces.pullbackHom ha ξ)) ∧
-            Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S) (sigmaDesc π)
-  /-- A representable fppf-locally surjective presentation. -/
-  exists_presentation :
-    ∃ (U R : Over S) (πU : yoneda.obj U ⟶ X) (σ : yoneda.obj R ⟶ pullback πU πU),
-      Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S) πU ∧
-        Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S) σ
-
 namespace IsFormalAlgebraicSpace
-
-/-- The representable functor of an affine scheme is a formal algebraic space. -/
-instance instYoneda {S : Scheme.{u}} (U : Over S) [IsAffine U.left] :
-    IsFormalAlgebraicSpace (yoneda.obj U) :=
-  sorry
 
 end IsFormalAlgebraicSpace
 

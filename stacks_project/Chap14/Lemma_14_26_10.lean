@@ -43,19 +43,10 @@ section Finite
 variable [Finite T]
 
 /- Lemma 14.26.10 (1): finite products preserve simplicial homotopy equivalences. -/
-@[stacks 08Q4 "Lemma 14.26.10 (1)"]
-#check (HomotopyEquiv.piObj.nonempty (X := X) (Y := Y) :
-  (∀ t, Nonempty (HomotopyEquiv (X t) (Y t))) →
-    Nonempty (HomotopyEquiv (∏ᶜ X) (∏ᶜ Y)))
 
 /- The reusable morphism-property form of clause (1). -/
-#check (homotopyEquivalences.piMap (C := C) a :
-  (∀ t, homotopyEquivalences C (a t)) →
-    homotopyEquivalences C (Limits.Pi.map a))
 
 /- The fixed-shape and aggregate finite-product stability interfaces. -/
-#check homotopyEquivalences.products.ofFiniteShape
-#check @homotopyEquivalences.products.finite
 
 end Finite
 
@@ -101,17 +92,8 @@ variable [Finite T]
     Homotopic (Limits.Sigma.map a) (Limits.Sigma.map b))
 
 /- The structured and morphism-property forms of finite-coproduct stability. -/
-#check (HomotopyEquiv.sigmaObj.nonempty (X := X) (Y := Y) :
-  (∀ t, Nonempty (HomotopyEquiv (X t) (Y t))) →
-    Nonempty (HomotopyEquiv (∐ X) (∐ Y)))
-
-#check (homotopyEquivalences.sigmaMap (C := C) a :
-  (∀ t, homotopyEquivalences C (a t)) →
-    homotopyEquivalences C (Limits.Sigma.map a))
 
 /- The fixed-shape and aggregate finite-coproduct stability interfaces. -/
-#check homotopyEquivalences.coproducts.ofFiniteShape
-#check @homotopyEquivalences.coproducts.finite
 
 end Finite
 

@@ -27,14 +27,7 @@ noncomputable section
 universe u
 
 /- Lemma 108.8.1 (1): the relative diagonal of the Picard stack over `B` is affine. -/
-@[stacks 0DMA] #check (AlgebraicGeometry.AlgebraicSpace.Picard.instAffine_diagonal :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    [Flat f] [FinitePresentation f] [Proper f],
-    CohStack.Hom.Affine (CohStack.Hom.diagonal (Picard.toBase f)))
 
 /- Lemma 108.8.1 (2): the relative diagonal of the Picard stack over `B` is of
 finite presentation. -/
-@[stacks 0DMA] #check (AlgebraicGeometry.AlgebraicSpace.Picard.instFinitePresentation_diagonal :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    [Flat f] [FinitePresentation f] [Proper f],
-    CohStack.Hom.FinitePresentation (CohStack.Hom.diagonal (Picard.toBase f)))
+

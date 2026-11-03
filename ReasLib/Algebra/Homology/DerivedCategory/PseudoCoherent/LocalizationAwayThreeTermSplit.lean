@@ -44,30 +44,4 @@ local notation "κ" => 𝔭.asIdeal.ResidueField
 local notation "H" => DerivedCategory.homologyFunctor (ModuleCat R)
 local notation "Away" => LocalizedModule.Away
 
-/-- Lemma 15.77.3 (0A1V): surjectivity of the two adjacent residue-field homology comparisons
-yields one principal localization on which the upper truncation is perfect with its lower
-Tor-amplitude bound, the middle homology is finite free, and the localized complex has the
-canonical three-term decomposition. -/
-@[stacks 0A1V "three-term splitting from adjacent homology surjectivity"]
-theorem exists_localizationAway_threeTermSplit_of_residueField_homology_surjective
-    (K : DerivedCategory (ModuleCat R)) (i : ℤ) (hK : K.IsPseudoCoherent)
-    (hsurj_i : Epi
-      (ModuleCat.derivedExtensionHomologyComparison (algebraMap R κ) K i))
-    (hsurj_im1 : Epi
-      (ModuleCat.derivedExtensionHomologyComparison (algebraMap R κ) K (i - 1))) :
-    ∃ f : R,
-      ∃ e :
-        K ⊗[R]^L[Localization.Away f] ≅
-          ((t.truncLE (i - 1)).obj (K ⊗[R]^L[Localization.Away f]) ⊞
-              ((DerivedCategory.singleFunctor (ModuleCat (Localization.Away f)) i).obj
-                (ModuleCat.of (Localization.Away f) (Away f ((H i).obj K))))) ⊞
-            (t.truncGE (i + 1)).obj (K ⊗[R]^L[Localization.Away f]),
-        f ∉ 𝔭.asIdeal ∧
-          ((t.truncGE (i + 1)).obj (K ⊗[R]^L[Localization.Away f])).IsPerfect ∧
-            DerivedCategory.HasTorAmplitudeGE (R := Localization.Away f)
-              ((t.truncGE (i + 1)).obj (K ⊗[R]^L[Localization.Away f]))
-              (i + 1) ∧
-              Module.Free (Localization.Away f) (Away f ((H i).obj K)) ∧
-                Module.Finite (Localization.Away f) (Away f ((H i).obj K)) := sorry
-
 end CategoryTheory

@@ -97,17 +97,6 @@ variable {X Y X' Y' : Scheme.{u}}
     (smallEtalePullback (ambientToSource f g f' g' h_cart P)).op.HasLeftKanExtension F]
   [∀ F : X.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
     (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
-  [∀ F : X'.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-    (etaleRestriction (interiorLift f g f' g' h_cart P)).op.HasLeftKanExtension F]
-  [(etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ)).Additive]
-  [PreservesFiniteLimits (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-  [PreservesFiniteColimits (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-  [(etaleExtensionByZero (interiorLift f g f' g' h_cart P)
-    (ModuleCat.{u} Λ)).Additive]
-  [PreservesFiniteLimits
-    (etaleExtensionByZero (interiorLift f g f' g' h_cart P) (ModuleCat.{u} Λ))]
-  [PreservesFiniteColimits
-    (etaleExtensionByZero (interiorLift f g f' g' h_cart P) (ModuleCat.{u} Λ))]
 
   [HasSheafify X.smallEtaleTopology AddCommGrpCat.{u}]
   [HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u}]
@@ -184,69 +173,12 @@ variable {X Y X' Y' : Scheme.{u}}
     (smallEtalePullback (ambientToSource f g f' g' h_cart P)).op]
   [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
     (etaleRestriction (Of.ι P)).op]
-  [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
-    (etaleRestriction (interiorLift f g f' g' h_cart P)).op]
+  
   [∀ F : X.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
     (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
-  [∀ F : X'.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
-    (etaleRestriction (interiorLift f g f' g' h_cart P)).op.HasLeftKanExtension F]
+  
   [∀ F : (Over.mk f).left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
     (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
-
-/-- Whiskered `toPushforward` followed by the star-side mate, from
-`g⁻¹ ∘ Rf_!` to `Rf'_* ∘ (g')⁻¹`. -/
-irreducible_def toPushforward_baseChangeStar :
-    baseChangeDomain f g P Λ ⟶
-      (etaleModuleDerivedInverseImage g' Λ ⋙ etaleDerivedPushforward f') := by
-  -- Local instance justification (defeq pin): Use supplied `HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))` at definitionally identical `HasDerivedCategory (Sheaf (Over.mk f).left.smallEtaleTopology (ModuleCat.{u} Λ))`; retain the supplied data under projection reduction.
-  letI : HasDerivedCategory (Sheaf (Over.mk f).left.smallEtaleTopology (ModuleCat.{u} Λ)) :=
-    inferInstanceAs (HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)))
-  -- Local instance justification (defeq pin): Use supplied `HasSheafify X.smallEtaleTopology (ModuleCat.{u} Λ)` at definitionally identical `HasSheafify (Over.mk f).left.smallEtaleTopology (ModuleCat.{u} Λ)`; retain the supplied data under projection reduction.
-  letI : HasSheafify (Over.mk f).left.smallEtaleTopology (ModuleCat.{u} Λ) :=
-    inferInstanceAs (HasSheafify X.smallEtaleTopology (ModuleCat.{u} Λ))
-  -- Local instance justification (defeq pin): Use supplied `∀ U : X.Etale, HasWeakSheafify (X.smallEtaleTopology.over U) (ModuleCat.{u} Λ)` at definitionally identical `∀ U : (Over.mk f).left.Etale, HasWeakSheafify ((Over.mk f).left.smallEtaleTopology.over U) (ModuleCat.{u} Λ)`; retain the supplied data under projection reduction.
-  letI : ∀ U : (Over.mk f).left.Etale,
-      HasWeakSheafify ((Over.mk f).left.smallEtaleTopology.over U) (ModuleCat.{u} Λ) :=
-    fun U => inferInstanceAs
-      (HasWeakSheafify (X.smallEtaleTopology.over U) (ModuleCat.{u} Λ))
-  exact eqToHom (baseChangeDomain_def f g P Λ) ≫
-    whiskerRight (toPushforward (Λ := Λ) (Over.mk f) P)
-      (etaleModuleDerivedInverseImage g Λ) ≫
-    etaleDerivedPushforwardBaseChange f g f' g' h_cart Λ
-
-/-- Whiskered `toPushforward` from `Rf'_! ∘ (g')⁻¹` to `Rf'_* ∘ (g')⁻¹`. -/
-irreducible_def toPushforward_baseChangeCodomain :
-    baseChangeCodomain f g f' g' h_cart P Λ ⟶
-      (etaleModuleDerivedInverseImage g' Λ ⋙ etaleDerivedPushforward f') := by
-  -- Local instance justification (defeq pin): Use supplied `HasDerivedCategory (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ))` at definitionally identical `HasDerivedCategory (Sheaf (Over.mk f').left.smallEtaleTopology (ModuleCat.{u} Λ))`; retain the supplied data under projection reduction.
-  letI : HasDerivedCategory (Sheaf (Over.mk f').left.smallEtaleTopology (ModuleCat.{u} Λ)) :=
-    inferInstanceAs (HasDerivedCategory (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)))
-  -- Local instance justification (defeq pin): Use supplied `HasSheafify X'.smallEtaleTopology (ModuleCat.{u} Λ)` at definitionally identical `HasSheafify (Over.mk f').left.smallEtaleTopology (ModuleCat.{u} Λ)`; retain the supplied data under projection reduction.
-  letI : HasSheafify (Over.mk f').left.smallEtaleTopology (ModuleCat.{u} Λ) :=
-    inferInstanceAs (HasSheafify X'.smallEtaleTopology (ModuleCat.{u} Λ))
-  -- Local instance justification (defeq pin): Use supplied `∀ U : X'.Etale, HasWeakSheafify (X'.smallEtaleTopology.over U) (ModuleCat.{u} Λ)` at definitionally identical `∀ U : (Over.mk f').left.Etale, HasWeakSheafify ((Over.mk f').left.smallEtaleTopology.over U) (ModuleCat.{u} Λ)`; retain the supplied data under projection reduction.
-  letI : ∀ U : (Over.mk f').left.Etale,
-      HasWeakSheafify ((Over.mk f').left.smallEtaleTopology.over U) (ModuleCat.{u} Λ) :=
-    fun U => inferInstanceAs
-      (HasWeakSheafify (X'.smallEtaleTopology.over U) (ModuleCat.{u} Λ))
-  exact eqToHom (baseChangeCodomain_def f g f' g' h_cart P Λ) ≫
-    whiskerLeft (etaleModuleDerivedInverseImage g' Λ)
-      (toPushforward (Λ := Λ) (Over.mk f')
-        (compactificationPullback f g f' g' h_cart P))
-
-/-- Composite of shriek-side base change with whiskered `toPushforward`. -/
-irreducible_def toPushforward_baseChange_comp :
-    baseChangeDomain f g P Λ ⟶
-      (etaleModuleDerivedInverseImage g' Λ ⋙ etaleDerivedPushforward f') :=
-  baseChange f g f' g' h_cart P Λ ≫
-    toPushforward_baseChangeCodomain f g f' g' h_cart P Λ
-
-/-- Compatibility of `toPushforward` with `g⁻¹ ∘ Rf_! ⟶ Rf'_! ∘ (g')⁻¹` and
-the canonical derived pushforward mate. -/
-theorem toPushforward_baseChange_compat :
-    toPushforward_baseChangeStar f g f' g' h_cart P Λ =
-      toPushforward_baseChange_comp f g f' g' h_cart P Λ :=
-  sorry
 
 end AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek
 

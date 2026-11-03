@@ -15,5 +15,4 @@ open CategoryTheory AlgebraicGeometry
 universe u
 
 /- Stable morphisms of algebraic spaces. -/
-#check (AlgebraicGeometry.AlgebraicSpace.IsStableFamily :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → Prop)
+

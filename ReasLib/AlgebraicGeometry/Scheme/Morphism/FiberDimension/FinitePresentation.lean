@@ -23,20 +23,7 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- For a locally finitely presented morphism, the locus where the local fibre dimension is at
-most `n` is retrocompact. -/
-theorem isRetrocompact_fiberDimensionLELocus
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f] (n : ℕ) :
-    IsRetrocompact (f.fiberDimensionLELocus n) := sorry
-
 namespace FinitePresentation
-
-/-- For a finite-presentation morphism, every level set of the target-indexed fibre-dimension
-function is locally constructible. -/
-@[stacks 05F9]
-theorem fiberDimension_levelSet_isLocallyConstructible {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [Scheme.Hom.FinitePresentation f] (n : WithBot ℕ∞) :
-    Topology.IsLocallyConstructible {y : Y | f.fiberDimension y = n} := sorry
 
 end FinitePresentation
 

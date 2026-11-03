@@ -46,15 +46,4 @@ variable [(F₂ ⋙ L₁).HasRightDerivedFunctor W₂]
 variable [HasPair (G := G₁) (F := F₁) W₁ W₂ (L1 := L₁) (L2 := L₂)]
 variable [HasPair (G := G₂) (F := F₂) W₁ W₂ (L1 := L₁) (L2 := L₂)]
 
-/-- Taking canonical total derived functors preserves conjugate natural transformations between
-adjoint pairs. -/
-@[stacks 0BYX "mate compatibility of total-derived transformations"]
-theorem conjugateEquiv_derivedNatTrans (t : G₂ ⟶ G₁) :
-    conjugateEquiv
-        (HasPair.derived adj₁ W₁ W₂)
-        (HasPair.derived adj₂ W₁ W₂)
-        (Functor.LeftDerived.mapNatTrans L₁ W₁ (Functor.whiskerRight t L₂)) =
-      Functor.RightDerived.mapNatTrans L₂ W₂
-        (Functor.whiskerRight (conjugateEquiv adj₁ adj₂ t) L₁) := sorry
-
 end CategoryTheory.Adjunction.TotalDerived

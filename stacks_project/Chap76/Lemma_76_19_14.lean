@@ -27,12 +27,4 @@ The second arrow is
 `IsUniversalFirstOrder.Differentials.conormalMap iX fX (iX ≫ fX) f rfl`.
 Local splitting is along a covering family indexed by `I : Type u` in the
 small étale site of `Z`, after pullback along each chart's structural morphism. -/
-@[stacks 06BK] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder.Differentials.Transitivity.shortExact_and_etaleLocallySplit :
-    ∀ {S : Scheme.{u}} {X Y Z ZX ZY : AlgebraicSpace S}
-      (iX : Z ⟶ ZX) (fX : ZX ⟶ X) (iY : Z ⟶ ZY) (fY : ZY ⟶ Y) (f : X ⟶ Y)
-      [IsUniversalFirstOrder iX fX] [IsUniversalFirstOrder iY fY]
-      [FormallyUnramified (iX ≫ fX)] [FormallyUnramified (iY ≫ fY)]
-      (sq : CommSq (𝟙 Z) (iX ≫ fX) (iY ≫ fY) f) [FormallySmooth f],
-      (IsUniversalFirstOrder.Differentials.Transitivity.complex iX fX iY fY f sq).ShortExact ∧
-        IsUniversalFirstOrder.Differentials.Transitivity.IsEtaleLocallySplit iX fX iY fY f sq)
+

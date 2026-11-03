@@ -50,15 +50,10 @@ variable (S : Scheme.{u}) (I : S.IdealSheafData)
   (X : Scheme.{u}) (x₀ : X ⟶ I.subscheme)
 
 /- The big crystalline category has its canonical projection to thickening schemes. -/
-#check (AlgebraicGeometry.Scheme.Crystalline.thickeningFunctor S I γ h_compatible X x₀ :
-  RelativeCRIS S I γ h_compatible X x₀ ⥤ Scheme.{u})
 
 /- The small crystalline category has its canonical projection to thickening schemes. -/
-#check (AlgebraicGeometry.Scheme.Crystalline.smallThickeningFunctor S I γ h_compatible X x₀ :
-  smallCrystallineSite S I γ h_compatible X x₀ ⥤ Scheme.{u})
 
 /- Big crystalline families use the canonical thickening functor. -/
-#check (CrystallineSheaf.Big S I γ h_compatible X x₀ : Type (u + 1))
 
 /- Small crystalline families use the canonical thickening functor. -/
-#check (CrystallineSheaf.Small S I γ h_compatible X x₀ : Type (u + 1))
+

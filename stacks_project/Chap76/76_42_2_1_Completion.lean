@@ -16,8 +16,5 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CoherentFormalModule.Comp
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 noncomputable section
 universe u
-variable {S : Scheme.{u}} (X : AlgebraicSpace S) [IsNoetherian X]
-variable (I : IdealSubobject X) [IsQuasiCoherent I]
+variable {S : Scheme.{u}} (X : AlgebraicSpace S) 
 
-#check (AlgebraicGeometry.AlgebraicSpace.CoherentCompletion.functor I :
-  Coh X ⥤ CoherentFormalModules X I)

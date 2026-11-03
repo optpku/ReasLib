@@ -23,5 +23,4 @@ The former Chapter 7 proof decomposition no longer forms a downstream API.
 
 #check @CategoryTheory.GrothendieckTopology.Cover.family
 #check @CategoryTheory.GrothendieckTopology.Cover.Relation.mapOver
-#check @CategoryTheory.DescentDatum.Pullback.functor
-#check @CategoryTheory.GrothendieckTopology.PseudofunctorOver.isStack
+

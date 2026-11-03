@@ -31,21 +31,4 @@ variable {B : Type uB} [Category.{vB} B] [Abelian B] [HasDerivedCategory.{wB} B]
 variable (F : A ⥤ B) [F.Additive] [F.PreservesMonomorphisms]
   [Functor.RightDerived.KInjective.HasDerived F] [HasInjectiveResolutions A]
 
-/-- A stupid-filtration realization map is zero on every negative first-page row. -/
-@[simp, stacks 0FLK "map on a negative stupid-spectral-sequence row"]
-theorem pageOneMap_eq_zero_of_neg
-    {K L : CochainComplex A ℤ} {f : K ⟶ L}
-    {S : Realization F K} {T : Realization F L} (m : Map F f S T)
-    (p q : ℤ) (hq : q < 0) :
-    (m.sequenceMap.hom 1 zero_le_one).f (p, q) = 0 := sorry
-
-/-- A stupid-filtration realization map is an isomorphism on every negative first-page row,
-since both endpoints vanish there. -/
-@[stacks 0FLK "isomorphism on a negative stupid-spectral-sequence row"]
-theorem pageOneMap_isIso_of_neg
-    {K L : CochainComplex A ℤ} {f : K ⟶ L}
-    {S : Realization F K} {T : Realization F L} (m : Map F f S T)
-    (p q : ℤ) (hq : q < 0) :
-    IsIso ((m.sequenceMap.hom 1 zero_le_one).f (p, q)) := sorry
-
 end CategoryTheory.FilteredComplex.RightDerived.SpectralSequence.Stupid.Realization.Map

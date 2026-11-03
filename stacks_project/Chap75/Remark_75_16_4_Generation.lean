@@ -22,25 +22,3 @@ open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace CategoryTheory CategoryT
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.SupportedOn.quasiCoherentSupportedOn_isTriangulated :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) (T : Set (Points X)),
-      (DerivedQCoh.quasiCoherentSupportedOn X T).IsTriangulated)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.SupportedOn.hasCoproducts :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) (T : Set (Points X)),
-      HasCoproducts.{u} (DerivedQCoh.SupportedOn X T))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.SupportedOn.isClassicalGeneratorOfPerfect :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-      (T : Closeds (Points X)),
-      IsCompact (T.compl : Set (Points X)) →
-        ∀ (G : DerivedQCoh.SupportedOn X (T : Set (Points X))),
-          ModuleDerived.IsPerfect G.obj →
-            CategoryTheory.IsWeakGenerator G →
-              (fun E : DerivedQCoh.SupportedOn X (T : Set (Points X)) ↦
-                ModuleDerived.IsPerfect E.obj) ≤
-                (CategoryTheory.ObjectProperty.singleton G).triangEnvelope)

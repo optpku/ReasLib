@@ -25,8 +25,5 @@ namespace AlgebraicGeometry.AlgebraicStack
 
 /- Lemma 101.30.2: Let `X` be a quasi-compact and quasi-separated algebraic stack.
 Then `|X|` is a spectral topological space. -/
-@[stacks 0DQP] #check (AlgebraicGeometry.AlgebraicStack.instSpectralSpacePoints :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S)
-    [AlgebraicStack X] [IsQuasiCompact X] [IsQuasiSeparated X], SpectralSpace (Points X))
 
 end AlgebraicGeometry.AlgebraicStack

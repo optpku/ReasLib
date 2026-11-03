@@ -25,8 +25,6 @@ open scoped CategoryTheory.GrothendieckTopology
 
 /- Lemma 21.30.6 (0EZD): an equalizer class in
 `H'_{τ'}(X, ℱ')` for a singleton `τ`-cover becomes zero after a `τ'`-cover of `Y`. -/
-@[stacks 0EZD]
-#check @Cohomology.equalizerVanishes
 
 @[stacks 0EZD]
 #check @Situation.BaseChange.canonical

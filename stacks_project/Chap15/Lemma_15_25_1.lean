@@ -26,5 +26,4 @@ reusable finite-presentation API.
 /- Lemma 15.25.1: a finite flat module over a finite-variable polynomial ring is finitely
 presented when all prime-local base changes are finitely presented and finitely many base-prime
 localizations detect equality. -/
-@[stacks 053A "Lemma 15.25.1"]
-#check @Module.FinitePresentation.ofFlatPrimeLocalizations
+

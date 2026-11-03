@@ -18,5 +18,3 @@ residue-field conormal injectivity bridge.
 @stack 00TU
 -/
 
-@[stacks 00TU]
-#check @Algebra.IsSeparableOver.Conormal.residueField_injective

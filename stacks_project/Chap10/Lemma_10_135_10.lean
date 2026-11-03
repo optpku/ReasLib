@@ -25,5 +25,4 @@ invariance at corresponding primes after extending the ground field.
 finite type `k`-algebra, and let `qK` be a prime of `K ⊗[k] S`.  The local ring
 at the contracted prime is a complete intersection over `k` if and only if the
 local ring at `qK` is a complete intersection over `K`. -/
-@[stacks 00SI]
-#check @Algebra.IsCompleteIntersectionOver.atPrime_iff_tensorProduct_fieldExtension
+

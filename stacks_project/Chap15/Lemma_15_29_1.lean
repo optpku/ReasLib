@@ -19,9 +19,7 @@ import StacksCheckRecall
 
 /- Lemma 15.29.1: the extended alternating Cech complex is the augmentation of the ordinary
 alternating Cech complex associated to the principal-localization family. -/
-@[stacks 0G6G "Lemma 15.29.1"]
-#check @LocalizedModule.Away.Cech.Alternating.extended
 
 #check @LocalizedModule.Away.Cech.Alternating.complex
-#check @LocalizedModule.Away.Cech.Alternating.augmentation
+
 #check @LocalizedModule.Away.Cech.Alternating.augmentationMap

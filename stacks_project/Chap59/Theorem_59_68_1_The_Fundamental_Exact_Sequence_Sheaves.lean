@@ -32,9 +32,6 @@ variable [HasSheafify
     (Spec (X.left.residueField (genericPoint X.left))).smallEtaleTopology
     AddCommGrpCat.{u}]
 
-#check (genericUnitsPushforward X :
-  Sheaf X.left.smallEtaleTopology AddCommGrpCat.{u})
-
 variable [∀ x : ClosedPoint X,
     HasSheafify (Spec (X.left.residueField x.1)).smallEtaleTopology AddCommGrpCat.{u}]
 variable [HasCoproduct fun x : ClosedPoint X =>

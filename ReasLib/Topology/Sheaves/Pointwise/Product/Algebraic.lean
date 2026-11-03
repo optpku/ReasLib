@@ -30,13 +30,6 @@ namespace TopCat.Presheaf.PointwiseProduct
 
 variable {X : TopCat.{w}} {C : Type v} [Category.{w} C]
 
-/-- The pointwise product presheaf is a sheaf when `C` uses its canonical underlying-type
-functor. This is the convenient form for standard bundled algebraic categories. -/
-theorem isSheaf_of_forget {FC : C → C → Type w} {CC : C → Type w}
-    [∀ P Q, FunLike (FC P Q) (CC P) (CC Q)] [ConcreteCategory.{w} C FC]
-    (A : X → C) [IsAlgebraicStructure C (CategoryTheory.forget C)] :
-    (presheaf A).IsSheaf := sorry
-
 end TopCat.Presheaf.PointwiseProduct
 
 end

@@ -27,8 +27,4 @@ universe u
 Definition 80.4.1. For a fibre square of presheaves on `(Sch/S)_fppf`, if
 `a : F ⟶ G` is representable by algebraic spaces and has `P`, then so does
 its base change `a' : G' ×_G F ⟶ G'`. -/
-@[stacks 046F] #check
-  (AlgebraicGeometry.AlgebraicSpace.relativeAlgebraicSpaces.isStableUnderBaseChange :
-    ∀ {S : Scheme.{u}} {P : MorphismProperty (AlgebraicSpace S)}
-      [P.IsStableUnderBaseChange],
-      (AlgebraicGeometry.AlgebraicSpace.relativeAlgebraicSpaces P).IsStableUnderBaseChange)
+

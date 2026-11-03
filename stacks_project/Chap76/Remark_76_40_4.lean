@@ -34,11 +34,4 @@ a composition of projective morphisms, namely a `U`-admissible blowup
 `ProjectiveSpace.toBase n Y`. Presumably, by the analogue for algebraic spaces
 of Morphisms Lemma 29.37.8, there exists a `g`-ample invertible sheaf on `Z'`.
 If this is ever needed, it will be stated and proved here. -/
-@[stacks 088T] #check
-  (AlgebraicGeometry.AlgebraicSpace.RelativelyAmple.exists_of_admissibleBlowup_closedImmersion :
-    ∀ {S : Scheme.{u}} {Y Z' Z : AlgebraicSpace S} [IsQuasiCompact Y]
-    (n : ℕ) (U : OpenSubspace Z) (bZ : Z' ⟶ Z)
-    (c : Z ⟶ ProjectiveSpace n Y) (hbZ : IsAdmissibleBlowup U bZ)
-    [IsClosedImmersion c],
-    ∃ L : Z'.Modules, isInvertibleObject L ∧
-      RelativelyAmple (bZ ≫ c ≫ ProjectiveSpace.toBase n Y) L)
+

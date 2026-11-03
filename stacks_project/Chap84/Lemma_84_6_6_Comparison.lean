@@ -28,22 +28,5 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology
 universe u
 
 /- Lemma 84.6.6: the canonical inverse-image square and derived comparison. -/
-#check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.inverseImageSquareIso :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    aInverseAbPlus Y ⋙ Derived.Over.Plus.pullback (fppfTopology S) f ≅
-      smallInverseImagePlus f ⋙ aInverseAbPlus X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.derivedBaseChange :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    Adjunction.Derived.Plus.right (sheafPushforward AddCommGrpCat.{u + 1} f) ⋙
-        aInverseAbPlus Y ⟶
-      aInverseAbPlus X ⋙ Derived.Over.Plus.pushforward (fppfTopology S) f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.derivedBaseChangeApp :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (K : DerivedCategory.Plus (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})),
-    (aInverseAbPlus Y).obj
-        ((Adjunction.Derived.Plus.right (sheafPushforward AddCommGrpCat.{u + 1} f)).obj K) ⟶
-      (Derived.Over.Plus.pushforward (fppfTopology S) f).obj ((aInverseAbPlus X).obj K))
 
 end

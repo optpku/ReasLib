@@ -27,26 +27,8 @@ universe u
 namespace AlgebraicGeometry.AlgebraicStack.Lift
 
 variable {S : Scheme.{u}} {X X' : GroupoidsOver S}
-variable [AlgebraicStack X] [AlgebraicStack X']
-variable (iX : X ⟶ X') [IsThickening iX]
-variable {W : AlgebraicSpace S} (x : W.toGroupoids ⟶ X)
-variable [Groupoids.Hom.Smooth x]
 
-/-- The automorphism sheaves in the gerbe of cartesian smooth lifts across a
-first-order thickening of algebraic stacks are abelian. -/
-instance instAutomorphismIsAbelian [IsFirstOrderThickening iX] :
-    Automorphism.IsAbelian (p iX x) := sorry
-
-/-- Every additive band of the gerbe of cartesian smooth lifts across a first-order
-thickening admits a quasi-coherent module structure whose underlying additive sheaf,
-extended from the small étale site to the spaces-étale site, is isomorphic to that band. -/
-theorem exists_quasicoherentBandModule [IsFirstOrderThickening iX]
-    (G : Sheaf (AlgebraicSpace.spacesEtaleTopology W) AddCommGrpCat.{u + 1})
-    (hG : IsBand (p iX x) (AlgebraicSpace.spacesEtaleTopology W) G) :
-    ∃ M : RingedSite.ModuleCat.{u + 1} (AlgebraicSpace.commRingedSiteLift W),
-      M.IsQuasicoherent ∧
-        Nonempty ((AlgebraicSpace.GerbeModuleDescent.additiveExtension W).obj
-          ((SheafOfModules.toSheaf (AlgebraicSpace.commRingedSiteLift W).structureSheaf).obj M)
-            ≅ G) := sorry
+variable (iX : X ⟶ X') 
+variable {W : AlgebraicSpace S} 
 
 end AlgebraicGeometry.AlgebraicStack.Lift

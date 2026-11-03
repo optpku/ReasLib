@@ -19,12 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An étale scheme chart of a locally Noetherian algebraic space has locally Noetherian
-underlying scheme. -/
-theorem isLocallyNoetherian_left_of_etaleChart {S : Scheme.{u}}
-    {X : AlgebraicSpace S} [IsLocallyNoetherian X] {U : Over S}
-    (φ : ofOver U ⟶ X) [Etale φ] :
-    AlgebraicGeometry.IsLocallyNoetherian U.left :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -34,36 +34,4 @@ and conjugating by a fibre isomorphism `t : H ⋙ F' ≅ F`. -/
 def inducedMonoidHom (H : C ⥤ C') (t : H ⋙ F' ≅ F) : Aut F' →* Aut F :=
   MonoidHom.comp t.conjAut.toMonoidHom (((whiskeringLeft C C' FintypeCat).obj H).mapAut F')
 
-/-- The continuous homomorphism determined by a fibre isomorphism
-`t : H ⋙ F' ≅ F`. -/
-def inducedContinuousHomCore (H : C ⥤ C') (t : H ⋙ F' ≅ F) :
-    ContinuousMonoidHom (Aut F') (Aut F) where
-  toMonoidHom := inducedMonoidHom F F' H t
-  continuous_toFun := sorry
-
-/-- Evaluation of the continuous homomorphism induced by a fibre isomorphism. -/
-theorem inducedContinuousHom_apply (H : C ⥤ C') (t : H ⋙ F' ≅ F) (g : Aut F') :
-    inducedContinuousHomCore F F' H t g =
-      t.conjAut (((whiskeringLeft C C' FintypeCat).obj H).mapAut F' g) :=
-  sorry
-
-/-- The homomorphism induced by a fibre isomorphism gives a comparison square
-between the finite continuous action realizations. -/
-@[implicit_reducible]
-def inducedContinuousHomCore_catCommSq (H : C ⥤ C') (t : H ⋙ F' ≅ F) :
-    CatCommSq H (functorToContAction F) (functorToContAction F')
-      (ContAction.res FintypeCat (inducedContinuousHomCore F F' H t)) where
-  iso := NatIso.ofComponents
-    (fun X ↦ ObjectProperty.isoMk _ (Action.mkIso (t.app X) fun _ ↦ sorry))
-    (fun morphism ↦ ObjectProperty.hom_ext _
-      (Action.hom_ext _ _ (t.hom.naturality morphism)))
-
-/-- Changing the fibre isomorphism changes the induced homomorphism by an inner
-automorphism of `Aut F`. -/
-theorem inducedContinuousHomCore_conj (H : C ⥤ C') (t t' : H ⋙ F' ≅ F) :
-    ∃ g : Aut F, ∀ σ : Aut F',
-      inducedContinuousHomCore F F' H t' σ =
-        g * inducedContinuousHomCore F F' H t σ * g⁻¹ :=
-  sorry
-
 end CategoryTheory.PreGaloisCategory

@@ -27,5 +27,4 @@ universe u
 variable {X Y : Scheme.{u}} {f : X ⟶ Y} [Etale f]
 
 /- Lemma 29.36.10: An étale morphism is syntomic. -/
-@[stacks 02GQ] #check
-  (AlgebraicGeometry.Smooth.syntomic (f := f) (inferInstance : Smooth f) : Syntomic f)
+

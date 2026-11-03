@@ -73,13 +73,6 @@ abbrev sequentialRingSystemRingSheaf
     Sheaf (⊥ : GrothendieckTopology ℕ) RingCat.{u} :=
   bottomRingSheaf (sequentialRingSystem A ρ)
 
-/-- The successor map of `sequentialRingSystem A ρ` is the bundled map `ρ n`. -/
-@[stacks 091D "successor map of a sequential ring system"]
-theorem sequentialRingSystem_stepMap_eq
-    (A : ℕ → Type u) [∀ n, CommRing (A n)]
-    (ρ : ∀ n, A (n + 1) →+* A n) (n : ℕ) :
-    (sequentialRingSystem A ρ).stepMap n = CommRingCat.ofHom (ρ n) := sorry
-
 /-! ### Varying-ring module categories -/
 
 /-- The category of modules over the varying rings in `F`. -/

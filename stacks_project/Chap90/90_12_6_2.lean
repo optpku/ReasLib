@@ -30,9 +30,4 @@ variable {F : Type v} [Category.{v} F]
 tangent space of a predeformation category, given by `a(D, [x]) = [f_{1,D,*}(x)]`, where
 `f_{1,D}` is the automorphism `ArtinianLocalAlgCat.dualNumberAut D` of
 `ArtinianLocalAlgCat.dualNumber Λ k` sending `inl r + inr v` to `inl r + inr (v + D r)`. -/
-@[stacks 06SW]
-#check (CategoryTheory.Functor.derivationAction :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k),
-    [CategoryTheory.Functor.IsPredeformationCategory p] →
-    Derivation Λ k k → CategoryTheory.Functor.tangentSpace p →
-      CategoryTheory.Functor.tangentSpace p)
+

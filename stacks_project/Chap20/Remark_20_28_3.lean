@@ -19,22 +19,6 @@ canonical mate `L(g)^* R(f)_* K ⟶ R(f')_* L(g')^* K`. -/
 
 namespace AlgebraicGeometry.RingedSpace
 
-#check @RingedSpace.Hom.DerivedBaseChange.source
-#check @RingedSpace.Hom.DerivedBaseChange.target
-#check @RingedSpace.Hom.DerivedBaseChange.pullbackIsoOfCompIso
-#check @RingedSpace.Hom.DerivedBaseChange.map
-#check @RingedSpace.Hom.DerivedBaseChange.app
-#check @RingedSpace.Hom.DerivedBaseChange.IsMapAt
-#check @RingedSpace.Hom.DerivedBaseChange.map_isMapAt
-#check @RingedSpace.Hom.DerivedBaseChange.IsMapAt.eq_app
-
 -- Compatibility names retained while the later composition remarks migrate to the short owner.
-#check @derivedBaseChangeSource
-#check @derivedBaseChangeTarget
-#check @unboundedDerivedBaseChangeMapAdjoint
-#check @unboundedDerivedBaseChangeMap
-#check @IsUnboundedDerivedBaseChangeMap
-#check @unboundedDerivedBaseChangeMap_spec
-#check @eq_unboundedDerivedBaseChangeMap
 
 end AlgebraicGeometry.RingedSpace

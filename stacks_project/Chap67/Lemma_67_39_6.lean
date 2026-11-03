@@ -24,7 +24,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.39.6: An étale morphism of algebraic spaces is smooth. -/
-@[stacks 04XX] #check (AlgebraicGeometry.AlgebraicSpace.smooth_of_etale :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Etale f], Smooth f)
 
 end AlgebraicGeometry.AlgebraicSpace

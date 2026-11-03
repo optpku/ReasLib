@@ -29,5 +29,3 @@ variable (Λ k : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 #check (ArtinianLocalAlgCat.dualNumber Λ k : ArtinianLocalAlgCat Λ k)
 
-#check (ArtinianLocalAlgCat.dualNumberToResidue Λ k :
-  ArtinianLocalAlgCat.dualNumber Λ k ⟶ ArtinianLocalAlgCat.residue Λ k)

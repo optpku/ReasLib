@@ -24,12 +24,4 @@ noncomputable section
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- A finite disjoint union of quasi-compact algebraic stacks is a quasi-compact
-algebraic stack. -/
-instance instIsQuasiCompact_coproduct {S : Scheme.{u}} {I : Type v} [Finite I]
-    (X : I → GroupoidsOver S) [∀ i, AlgebraicStack (X i)]
-    [∀ i, IsQuasiCompact (X i)] :
-    IsQuasiCompact (GroupoidsOver.coproduct X) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

@@ -15,11 +15,4 @@ universe u
 
 namespace AlgebraicGeometry.IndQuasiAffineHom
 
-/-- Every scheme descent datum over an fpqc covering whose component structure morphisms
-are ind-quasi-affine is effective. -/
-theorem satisfiesDescentFpqc :
-    CategoryTheory.MorphismProperty.SatisfiesDescent
-      (@AlgebraicGeometry.IndQuasiAffineHom :
-        CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u}) .fpqc := sorry
-
 end AlgebraicGeometry.IndQuasiAffineHom

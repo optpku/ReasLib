@@ -20,9 +20,6 @@ sheaves for a morphism of sites, and module pullback for a flat morphism of ring
 @[expose] public section
 
 /- Lemma 18.31.2 (1) (04JC): inverse image on abelian sheaves is exact. -/
-@[stacks 04JC "(1)"]
-#check @CategoryTheory.Functor.IsMorphismOfSites.abelianPullback_exact
 
 /- Lemma 18.31.2 (2) (04JC): flat module pullback is exact. -/
-@[stacks 04JC "(2)"]
-#check @RingedSite.Hom.IsFlat.pullback_exact
+

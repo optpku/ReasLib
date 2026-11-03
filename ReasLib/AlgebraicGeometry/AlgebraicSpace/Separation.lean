@@ -60,21 +60,6 @@ def IsZariskiCover {S : Scheme.{u}} {I : Type w} [Small.{u} I] (F : AlgebraicSpa
     Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S)
       (Sigma.desc fun i ↦ (ι i : (Fi i).functorOfPoints ⟶ F.functorOfPoints))
 
-/-- A Zariski covering consists of representable open immersions whose coproduct is locally
-surjective as fppf sheaves. -/
-theorem isZariskiCover_spec {S : Scheme.{u}} {I : Type w} [Small.{u} I] {F : AlgebraicSpace S}
-    {Fi : I → AlgebraicSpace S} {ι : ∀ i, Fi i ⟶ F} :
-    IsZariskiCover F Fi ι ↔
-      (∀ i, (MorphismProperty.over (@IsOpenImmersion)).presheaf (ι i)) ∧
-        Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S)
-          (Sigma.desc fun i ↦ (ι i : (Fi i).functorOfPoints ⟶ F.functorOfPoints)) :=
-  sorry
-
-/-- The identity family on an algebraic space is a Zariski covering. -/
-theorem isZariskiCover_id {S : Scheme.{u}} (F : AlgebraicSpace S) :
-    IsZariskiCover F (fun _ : PUnit.{u + 1} ↦ F) (fun _ : PUnit.{u + 1} ↦ 𝟙 F) :=
-  sorry
-
 /-- An algebraic space is separated over its base if the diagonal is a closed immersion. -/
 @[mk_iff]
 class IsSeparated {S : Scheme.{u}} (F : AlgebraicSpace S) : Prop where
@@ -102,25 +87,6 @@ class IsZariskiLocallyQuasiSeparated {S : Scheme.{u}} (F : AlgebraicSpace S) : P
   exists_zariskiCover : ∃ (I : Type u) (_ : Small.{u} I) (Fi : I → AlgebraicSpace S)
     (ι : ∀ i, Fi i ⟶ F), IsZariskiCover F Fi ι ∧ ∀ i, IsQuasiSeparated (Fi i)
 
-/-- The algebraic space represented by a separated scheme over its base is separated. -/
-instance instIsSeparated_ofOver {S : Scheme.{u}} (T : CategoryTheory.Over S)
-    [AlgebraicGeometry.IsSeparated T.hom] : IsSeparated (ofOver T) := sorry
-
-/-- A separated algebraic space is locally separated. -/
-instance (priority := 900) instIsLocallySeparated {S : Scheme.{u}} (F : AlgebraicSpace S)
-    [IsSeparated F] : IsLocallySeparated F :=
-  sorry
-
-/-- A separated algebraic space is quasi-separated. -/
-instance (priority := 900) instIsQuasiSeparated {S : Scheme.{u}} (F : AlgebraicSpace S)
-    [IsSeparated F] : IsQuasiSeparated F :=
-  sorry
-
-/-- A quasi-separated algebraic space is Zariski locally quasi-separated, via the singleton
-covering. -/
-instance (priority := 900) instIsZariskiLocallyQuasiSeparated {S : Scheme.{u}}
-    (F : AlgebraicSpace S) [IsQuasiSeparated F] : IsZariskiLocallyQuasiSeparated F := sorry
-
 /-- Separatedness of an algebraic-space morphism is the corresponding
 separatedness predicate on its functor-of-points transformation. -/
 abbrev Separated {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) : Prop :=
@@ -141,72 +107,13 @@ abbrev QuasiSeparated {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) : 
 
 namespace Separated
 
-/-- The identity morphism of an algebraic space is separated. -/
-instance id {S : Scheme.{u}} {X : AlgebraicSpace S} : Separated (𝟙 X) := sorry
-
-/-- An isomorphism of algebraic spaces is separated. -/
-instance of_isIso {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsIso f] :
-    Separated f := sorry
-
-/-- A monomorphism of algebraic spaces is separated. -/
-instance of_mono {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Mono f] : Separated f := sorry
-
-/-- A morphism of algebraic spaces is separated if and only if the relative diagonal is a
-representable closed immersion. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    Separated f ↔
-      (over (@AlgebraicGeometry.IsClosedImmersion : MorphismProperty Scheme.{u})).presheaf
-        (pullback.diagonal (C := (Over S)ᵒᵖ ⥤ Type u) f) :=
-  sorry
-
 end Separated
 
 namespace LocallySeparated
 
-/-- The identity morphism of an algebraic space is locally separated. -/
-instance id {S : Scheme.{u}} {X : AlgebraicSpace S} : LocallySeparated (𝟙 X) := sorry
-
-/-- An isomorphism of algebraic spaces is locally separated. -/
-instance of_isIso {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsIso f] :
-    LocallySeparated f := sorry
-
-/-- A separated morphism of algebraic spaces is locally separated. -/
-@[instance 900]
-theorem of_separated {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [Separated f] : LocallySeparated f := sorry
-
-/-- A morphism of algebraic spaces is locally separated if and only if the relative diagonal is a
-representable immersion. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    LocallySeparated f ↔
-      (over (@AlgebraicGeometry.IsImmersion : MorphismProperty Scheme.{u})).presheaf
-        (pullback.diagonal (C := (Over S)ᵒᵖ ⥤ Type u) f) :=
-  sorry
-
 end LocallySeparated
 
 namespace QuasiSeparated
-
-/-- The identity morphism of an algebraic space is quasi-separated. -/
-instance id {S : Scheme.{u}} {X : AlgebraicSpace S} : QuasiSeparated (𝟙 X) := sorry
-
-/-- An isomorphism of algebraic spaces is quasi-separated. -/
-instance of_isIso {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsIso f] :
-    QuasiSeparated f := sorry
-
-/-- A separated morphism of algebraic spaces is quasi-separated. -/
-@[instance 900]
-theorem of_separated {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [Separated f] : QuasiSeparated f := sorry
-
-/-- A morphism of algebraic spaces is quasi-separated if and only if the relative diagonal is a
-representable quasi-compact morphism. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    QuasiSeparated f ↔
-      (over (@AlgebraicGeometry.QuasiCompact : MorphismProperty Scheme.{u})).presheaf
-        (pullback.diagonal (C := (Over S)ᵒᵖ ⥤ Type u) f) :=
-  sorry
 
 end QuasiSeparated
 

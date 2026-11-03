@@ -23,13 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.FormalAlgebraicSpace.RigFlat
 
-/-- The composition of rig-flat morphisms of locally Noetherian formal algebraic
-spaces over a scheme is rig-flat. -/
-instance comp {S : Scheme.{u}} {X Y Z : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    [IsFormalAlgebraicSpace Z]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsLocallyNoetherian Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [RigFlat f] [RigFlat g] : RigFlat (f ≫ g) :=
-  sorry
-
 end AlgebraicGeometry.FormalAlgebraicSpace.RigFlat

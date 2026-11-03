@@ -22,7 +22,6 @@ yet been constructed.
 @[stacks 0FTT] #check @CategoryTheory.Adjunction.rightAdjointIsoOfLeftIso
 #check @CategoryTheory.Adjunction.rightAdjointIsoOfLeftIso_hom_counit
 #check @CategoryTheory.Adjunction.rightAdjointIsoOfLeftIso_hom_app_counit
-#check @CategoryTheory.Functor.RightDerived.Composition.comparison
-#check @CategoryTheory.Functor.RightDerived.Composition.comparison_fac
+
 #check @CategoryTheory.Functor.RightDerived.Cochain.functor
 #check @CategoryTheory.Functor.RightDerived.Cochain.unit

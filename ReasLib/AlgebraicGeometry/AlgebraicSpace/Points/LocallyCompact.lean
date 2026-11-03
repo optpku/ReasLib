@@ -21,10 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Points
 
-/-- Compact open subsets form a basis of the canonical topology on the points of an
-algebraic space. -/
-instance prespectralSpace {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    PrespectralSpace (Points X) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Points

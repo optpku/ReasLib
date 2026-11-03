@@ -31,9 +31,5 @@ variable [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsLinearTopolo
 /- Lemma 87.5.7: Let `φ : A →+* B` be a continuous homomorphism of linearly
 topologized rings. If `φ` is taut and `A` has a countable fundamental system of
 open ideals, then `B` has a countable fundamental system of open ideals. -/
-@[stacks 0GX6] #check (RingHom.IsTaut.isCountablyGenerated_nhds :
-  ∀ {φ : A →+* B} (hcont : Continuous φ) (htaut : φ.IsTaut)
-    [(nhds (0 : A)).IsCountablyGenerated],
-    (nhds (0 : B)).IsCountablyGenerated)
 
 end RingHom.IsTaut

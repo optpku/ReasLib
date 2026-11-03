@@ -27,10 +27,4 @@ namespace Ideal.Pure
 
 variable {R : Type u} [CommRing R]
 
-/-- The quotient by an ideal is projective exactly when the ideal is pure and finitely
-generated. -/
-@[stacks 05KK "projective quotient by a pure finitely generated ideal"]
-theorem iff_projective_quotient (I : Ideal R) :
-    I.Pure ∧ I.FG ↔ Module.Projective R (R ⧸ I) := sorry
-
 end Ideal.Pure

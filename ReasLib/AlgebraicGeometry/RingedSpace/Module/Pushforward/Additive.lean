@@ -27,9 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace.Hom
 
-/-- Pushforward along a morphism of ringed spaces is a right adjoint. -/
-@[stacks 0715 "Pushforward is a right adjoint"]
-theorem pushforwardIsRightAdjoint {X Y : RingedSpace.{u}} (f : X ⟶ Y) :
-    (pushforward f).IsRightAdjoint := sorry
-
 end AlgebraicGeometry.RingedSpace.Hom

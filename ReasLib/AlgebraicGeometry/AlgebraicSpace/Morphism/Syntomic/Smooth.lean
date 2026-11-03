@@ -22,9 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Smooth
 
-/-- A smooth morphism of algebraic spaces is syntomic. -/
-instance syntomic {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Smooth f] : Syntomic f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Smooth

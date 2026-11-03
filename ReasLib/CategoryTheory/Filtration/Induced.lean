@@ -137,9 +137,6 @@ namespace Subobject
 variable [HasPullbacks C] [HasZeroMorphisms C] [HasImages C] [HasCokernels C]
 variable (X : Subobject A.obj)
 
-/-- The filtered subobject inclusion followed by the quotient map is zero. -/
-theorem subobjectι_comp_quotientπ : A.subobjectι X ≫ quotientπ A X = 0 := sorry
-
 end Subobject
 
 end SubobjectQuotient

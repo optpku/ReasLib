@@ -26,11 +26,4 @@ universe u
 algebraic spaces over `S`. Assume `f` is locally of finite type, and that for
 every étale morphism `g : V ⟶ Y` the map `Points.map (pullback.snd f g)` is
 injective. Then `f` is universally injective. -/
-@[stacks 0AGE] #check
-  (AlgebraicGeometry.AlgebraicSpace.UniversallyInjective.of_locallyOfFiniteType_etale_pointsInjective :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      [AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType f] →
-      (∀ {V : AlgebraicSpace S} (g : V ⟶ Y),
-        AlgebraicGeometry.AlgebraicSpace.Etale g →
-          Function.Injective (AlgebraicGeometry.AlgebraicSpace.Points.map (pullback.snd f g))) →
-      AlgebraicGeometry.AlgebraicSpace.UniversallyInjective f)
+

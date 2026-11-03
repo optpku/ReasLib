@@ -52,44 +52,6 @@ include hRS hRRsh hRSsh hLiesOver hRsh hSsh hAtPrimeAlgebra
 
 namespace QuasiFiniteAt
 
-/-- Lemma 10.156.3, tag `05WR`: if `R → S` is finite type and quasi-finite
-at `q`, every explicit local comparison from a strict henselization of
-`Localization.AtPrime p` to a strict henselization of
-`Localization.AtPrime q` is finite.  The comparison remains input data rather
-than a globally selected map. -/
-@[stacks 05WR "quasi-finite strict henselization base change"]
-theorem comparison_finite
-    (comparison : AlgHom.Local
-      (R := Localization.AtPrime p) (A := Rsh) (B := Ssh))
-    (hqf : Algebra.FiniteType.QuasiFiniteAt R S q) :
-    RingHom.Finite comparison.hom.toRingHom := sorry
-
-/-- Lemma 10.156.3, tag `05WR`: if `R → S` is finite type and quasi-finite
-at `q`, the canonical residue-field map induced by every explicit local
-comparison from a strict henselization of `Localization.AtPrime p` to a strict
-henselization of `Localization.AtPrime q` is purely inseparable.  The map is
-`comparison.residueFieldMap`, so no residue-field algebra structure is
-installed as an ambient instance. -/
-@[stacks 05WR "purely inseparable residue map of quasi-finite strict henselization base change"]
-theorem residueFieldMap_isPurelyInseparable
-    (comparison : AlgHom.Local
-      (R := Localization.AtPrime p) (A := Rsh) (B := Ssh))
-    (hqf : Algebra.FiniteType.QuasiFiniteAt R S q) :
-    comparison.residueFieldMap.IsPurelyInseparable := sorry
-
-/-- Lemma 10.156.3, tag `05WR`: under finite-type quasi-finiteness at `q`,
-the residue-field map induced by every explicit strict-henselization
-comparison is finite and purely inseparable.  This packages the two source
-properties on the canonical residue-field map without introducing an ambient
-residue-field algebra instance. -/
-@[stacks 05WR "finite purely inseparable residue map of quasi-finite strict henselization base change"]
-theorem residueFieldMap_finitePurelyInseparable
-    (comparison : AlgHom.Local
-      (R := Localization.AtPrime p) (A := Rsh) (B := Ssh))
-    (hqf : Algebra.FiniteType.QuasiFiniteAt R S q) :
-    RingHom.ResidueField.FinitePurelyInseparable
-      comparison.hom.toRingHom comparison.isLocal := sorry
-
 end QuasiFiniteAt
 
 end IsStrictHenselizationOf.BaseChange.AtPrime

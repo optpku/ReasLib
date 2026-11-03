@@ -36,38 +36,7 @@ structure IsQuasiProperMap (f : X → Y) : Prop where
   /-- Preimages of compact subsets are compact. -/
   isCompact_preimage : ∀ {K : Set Y}, IsCompact K → IsCompact (f ⁻¹' K)
 
-/-- The defining conditions of a quasi-proper map. -/
-@[stacks 005O]
-theorem isQuasiProperMap_iff :
-    IsQuasiProperMap f ↔
-      Continuous f ∧ ∀ {K : Set Y}, IsCompact K → IsCompact (f ⁻¹' K) := sorry
-
 namespace IsProperMap
-
-/-- Definition 5.17.2 (3): every proper map is quasi-proper. -/
-@[stacks 005O]
-theorem isQuasiProperMap (hf : IsProperMap f) : IsQuasiProperMap f := sorry
-
-/-- Definition 5.17.2 (4): a proper map has a closed second projection after
-pullback along a continuous map. -/
-@[stacks 005O "proper maps have closed pullback projections"]
-theorem isClosedMap_pullback_snd (hf : IsProperMap f)
-    {Z : Type*} [TopologicalSpace Z] (g : Z → Y) (hg : Continuous g) :
-    IsClosedMap (@Function.Pullback.snd X Y Z f g) := sorry
 
 end IsProperMap
 
-/-- Definition 5.17.2 (3): properness is equivalent to quasi-properness plus
-closedness. -/
-@[stacks 005O]
-theorem isProperMap_iff_isQuasiProperMap_and_isClosedMap :
-    IsProperMap f ↔ IsQuasiProperMap f ∧ IsClosedMap f := sorry
-
-/-- Definition 5.17.2 (4): the source pullback formulation of universal
-closedness is equivalent to Mathlib's `IsProperMap`. -/
-@[stacks 005O "universally closed maps have closed pullback projections"]
-theorem isProperMap_iff_isClosedMap_pullback_snd :
-    IsProperMap f ↔
-      Continuous f ∧
-        ∀ (Z : Type (max u v)) [TopologicalSpace Z] (g : Z → Y), Continuous g →
-          IsClosedMap (@Function.Pullback.snd X Y Z f g) := sorry

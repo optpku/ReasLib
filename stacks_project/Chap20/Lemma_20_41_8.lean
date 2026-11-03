@@ -53,12 +53,5 @@ differential term-by-term. -/
 `(X, 𝒪_X)` and `𝓛^•` is K-flat, then the canonical internal-Hom complex from `𝓛^•` to `𝓘^•`
 is K-injective. In the project API this is exactly the ringed-site owner theorem specialized to
 the canonical site of opens of `X`. -/
-@[stacks 0A8T "K-injectivity of internal-Hom complexes"]
-#check fun {L I : CochainComplex X.Modules ℤ}
-    (hL : L.IsKFlat) [I.IsKInjective] ↦
-  SheafOfModules.RingedSite.IHom.isKInjective_of_isKFlat
-    (L := L) (I := I) hL
-
-#check @SheafOfModules.RingedSite.IHom.isKInjective_of_isKFlat
 
 end AlgebraicGeometry.RingedSpace

@@ -26,8 +26,4 @@ variable {X Y : Scheme.{u}}
 def gorensteinLocus (f : X ⟶ Y) : Set X :=
   {x | f.gorensteinAt x}
 
-/-- A point lies in the Gorenstein locus exactly when the morphism is Gorenstein at that point. -/
-theorem mem_gorensteinLocus (f : X ⟶ Y) (x : X) :
-    x ∈ f.gorensteinLocus ↔ f.gorensteinAt x := sorry
-
 end AlgebraicGeometry.Scheme.Hom

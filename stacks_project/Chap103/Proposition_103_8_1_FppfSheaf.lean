@@ -17,9 +17,4 @@ universe u
 
 /- Proposition 103.8.1 (1): an étale module that is locally quasi-coherent
 and has flat base change is a sheaf for the fppf topology. -/
-@[stacks 0771] #check
-  (AlgebraicGeometry.GroupoidsOver.isSheaf_fppf_of_lqcohFbc :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-      (F : etaleModules X) [IsLocallyQuasiCoherent F] [HasFlatBaseChange F],
-      Presheaf.IsSheaf (fppfRingedSite X).siteTopology
-        (etaleModulePresheaf F).presheaf)
+

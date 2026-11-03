@@ -24,12 +24,4 @@ open CategoryTheory
 universe u
 
 /- Lemma 27.3.3: compatibility of affine-spectrum maps with successive restrictions. -/
-@[stacks 01LO] #check
-  (AlgebraicGeometry.Scheme.specMap_qcAlgebraSectionRestrict_comp :
-    {S : Scheme.{u}} → (A : S.QcAlgebraUnder) → {U U' U'' : S.Opens} →
-      (hU : IsAffineOpen U) → (hU' : IsAffineOpen U') →
-        (hU'' : IsAffineOpen U'') → (h : U ≤ U') → (h' : U' ≤ U'') →
-          Spec.map (AlgebraicGeometry.Scheme.qcAlgebraSectionRestrict A h) ≫
-              Spec.map (AlgebraicGeometry.Scheme.qcAlgebraSectionRestrict A h') =
-            Spec.map
-              (AlgebraicGeometry.Scheme.qcAlgebraSectionRestrict A (h.trans h')))
+

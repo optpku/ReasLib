@@ -38,16 +38,4 @@ def functionFieldFundamentalMap : ContinuousMonoidHom
   Hom.fundamentalGroupMap (X.fromSpecStalk (genericPoint X))
     (separableClosurePoint X.functionField)
 
-/-- The function-field Galois action followed by the generic stalk morphism. -/
-def functionFieldGaloisMap : ContinuousMonoidHom
-    Gal(SeparableClosure X.functionField/X.functionField)
-    (fundamentalGroup (functionFieldGeometricPoint X)) :=
-  (functionFieldFundamentalMap X).comp (fieldGaloisMap X.functionField)
-
-/-- The function-field Galois map factors through its specified field comparison. -/
-theorem functionFieldGaloisMap_eq_comp :
-    (functionFieldGaloisMap X).toMonoidHom =
-      (functionFieldFundamentalMap X).toMonoidHom.comp
-        (fieldGaloisEquiv X.functionField).toMonoidHom := rfl
-
 end AlgebraicGeometry.Scheme

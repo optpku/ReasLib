@@ -31,17 +31,10 @@ namespace ValuativeCommSq.Extension
 of algebraic spaces over `S`. Suppose given a diagram as in Definition 67.41.1
 with `K ⊂ K'` arbitrary. Then the dotted arrow exists making the diagram
 commute. -/
-@[stacks 0ARH] #check (AlgebraicGeometry.AlgebraicSpace.ValuativeCommSq.Extension.hasLift :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y} [Separated f]
-    {sq : ValuativeCommSq f} (e : sq.Extension), sq.commSq.HasLift)
 
 /- A separated morphism of algebraic spaces admits a dotted lift
 `Spec(R) ⟶ X` of a valuative square whenever an arbitrary extension of that
 square already has a lift. -/
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCommSq.Extension.exists_liftHom :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y} [Separated f]
-    {sq : ValuativeCommSq f} (e : sq.Extension),
-    ∃ l : ofOver sq.specR ⟶ X, sq.verticalMap ≫ l = sq.i₁ ∧ l ≫ f = sq.i₂)
 
 end ValuativeCommSq.Extension
 end AlgebraicGeometry.AlgebraicSpace

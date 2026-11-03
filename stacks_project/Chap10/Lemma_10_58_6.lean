@@ -28,5 +28,4 @@ module instance.  No source alias or local restriction-of-scalars instance is in
 
 /- Lemma 10.58.6 (Tag 00K0): every homogeneous piece of a finite graded module is finite over the
 degree-zero component when the graded algebra is finite type over that component. -/
-@[stacks 00K0]
-#check @GradedModule.finitePiece
+

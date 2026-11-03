@@ -41,22 +41,6 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [HasDerivedCategory.
 
 namespace DerivedCategory.Plus
 
-/-- The bounded-below cochain localization preserves addition of morphisms. -/
-@[stacks 0159 "bounded-below derived localization is additive"]
-noncomputable instance Q.additive :
-    (_root_.DerivedCategory.Plus.Q :
-      CochainComplex.Plus 𝒜 ⥤ _root_.DerivedCategory.Plus 𝒜).Additive := sorry
-
-/-- The ambient localization sends bounded-below homotopy objects to bounded-below derived
-objects. -/
-theorem Qh.object_mem (X : HomotopyCategory.Plus 𝒜) :
-    (t.plus : ObjectProperty (DerivedCategory 𝒜)) (DerivedCategory.Qh.obj X.obj) := sorry
-
-/-- A chosen cochain representative of a bounded-below derived object has vanishing homology in
-sufficiently negative degrees. -/
-theorem Representative.homology_eventually_zero (X : DerivedCategory.Plus 𝒜) :
-    ∃ a : ℤ, ∀ i < a, IsZero ((DerivedCategory.Q.objPreimage X.obj).homology i) := sorry
-
 /-- After inclusion into the ambient derived category, the bounded-below
 localization agrees with the ordinary derived localization of the underlying complex. -/
 @[stacks 0159]
@@ -83,18 +67,6 @@ noncomputable def Qh.compInclusionIso (𝒜 : Type u) [Category.{v} 𝒜] [Abeli
     Functor.isoWhiskerLeft
       (CochainComplex.Plus.ι 𝒜)
       (DerivedCategory.quotientCompQhIso 𝒜)
-
-/-- The kernel of `K⁺(A) ⥤ D⁺(A)` is the bounded-below acyclic object
-property. -/
-@[stacks 05RW "kernel of bounded-below derived localization"]
-theorem Qh.kernel_eq_acyclic :
-    Functor.kernel
-        (DerivedCategory.Plus.Qh : HomotopyCategory.Plus 𝒜 ⥤ DerivedCategory.Plus 𝒜) =
-      HomotopyCategory.Plus.acyclic 𝒜 := sorry
-
-/-- Every bounded-below derived object is represented by a bounded-below homotopy object. -/
-theorem Qh.essSurj :
-    (DerivedCategory.Plus.Qh : HomotopyCategory.Plus 𝒜 ⥤ DerivedCategory.Plus 𝒜).EssSurj := sorry
 
 end DerivedCategory.Plus
 
@@ -130,14 +102,6 @@ noncomputable def Qh (𝒜 : Type u) [Category.{v} 𝒜] [Abelian 𝒜]
   (t.minus : ObjectProperty (DerivedCategory 𝒜)).lift
     ((HomotopyCategory.minus 𝒜).ι ⋙ DerivedCategory.Qh) Qh.object_mem
 
-/-- The bounded-above localization functor commutes with cohomological shifts. -/
-noncomputable instance Qh.commShift : (Qh 𝒜).CommShift ℤ := by
-  dsimp only [Qh]
-  infer_instance
-
-/-- The bounded-above localization functor is exact. -/
-instance Qh.isTriangulated : (Qh 𝒜).IsTriangulated := sorry
-
 /-- Composing `Qh` with the bounded-above inclusion recovers the ambient localization. -/
 noncomputable def Qh.compInclusionIso (𝒜 : Type u) [Category.{v} 𝒜] [Abelian 𝒜]
     [HasDerivedCategory.{w} 𝒜] :
@@ -154,101 +118,9 @@ theorem Qh.essSurj : (Qh 𝒜).EssSurj where
     exact DerivedCategory.Minus.ι.preimageIso
       ((DerivedCategory.quotientCompQhIso 𝒜).app complex ≪≫ comparison.symm)
 
-/-- `D⁻(A)` is the localization of `K⁻(A)` at bounded-above
-quasi-isomorphisms. -/
-@[stacks 05RW "bounded-above derived localization"]
-instance Qh.isLocalization :
-    (Qh 𝒜).IsLocalization (HomotopyCategory.Minus.quasiIso 𝒜) := by
-  have leftLocalizing : (HomotopyCategory.minus 𝒜).IsVerdierLeftLocalizing
-      (HomotopyCategory.subcategoryAcyclic 𝒜) :=
-    { fac := by
-        intro source target morphism sourceBound targetAcyclic
-        obtain ⟨source : CochainComplex 𝒜 ℤ, rfl⟩ :=
-          HomotopyCategory.quotient_obj_surjective source
-        obtain ⟨target : CochainComplex 𝒜 ℤ, rfl⟩ :=
-          HomotopyCategory.quotient_obj_surjective target
-        change CochainComplex.minus 𝒜 source at sourceBound
-        obtain ⟨bound, boundInstance⟩ := sourceBound
-        obtain ⟨morphism, rfl⟩ :=
-          (HomotopyCategory.quotient 𝒜 (up ℤ)).map_surjective morphism
-        rw [HomotopyCategory.quotient_obj_mem_subcategoryAcyclic_iff_acyclic]
-          at targetAcyclic
-        refine ⟨(HomotopyCategory.quotient 𝒜 (up ℤ)).obj (target.truncLE bound),
-          (HomotopyCategory.quotient 𝒜 (up ℤ)).map
-            (inv (source.ιTruncLE bound) ≫ CochainComplex.truncLEMap morphism bound),
-          (HomotopyCategory.quotient 𝒜 (up ℤ)).map (target.ιTruncLE bound),
-          ⟨bound, by
-            change (target.truncLE bound).IsStrictlyLE bound
-            infer_instance⟩, ?_, ?_⟩
-        · rw [HomotopyCategory.quotient_obj_mem_subcategoryAcyclic_iff_acyclic]
-          exact targetAcyclic.truncLE _
-        · simp [← Functor.map_comp, Category.assoc,
-            CochainComplex.ιTruncLE_naturality] }
-  have essentiallySurjective := Qh.essSurj (𝒜 := 𝒜)
-  rw [← HomotopyCategory.Minus.acyclic_trW_eq_quasiIso 𝒜]
-  exact ((HomotopyCategory.minus 𝒜).triangulatedLocalizerMorphism
-    (HomotopyCategory.subcategoryAcyclic 𝒜)).isLocalization_of_isLocalizedFullyFaithful
-      (Qh.compInclusionIso 𝒜).symm
-
-/-- The kernel of `K⁻(A) ⥤ D⁻(A)` is the bounded-above acyclic object
-property. -/
-@[stacks 05RW "kernel of bounded-above derived localization"]
-theorem Qh.kernel_eq_acyclic :
-    Functor.kernel (Qh 𝒜) = HomotopyCategory.Minus.acyclic 𝒜 := sorry
-
 end DerivedCategory.Minus
 
 namespace DerivedCategory.Bounded
-
-/-- The ambient localization sends bounded homotopy objects to bounded derived objects. -/
-theorem Qh.object_mem (X : HomotopyCategory.Bounded 𝒜) :
-    (t.bounded : ObjectProperty (DerivedCategory 𝒜)) (DerivedCategory.Qh.obj X.obj) := sorry
-
-/-- A chosen cochain representative of a bounded derived object has homology supported in a
-finite interval. -/
-@[stacks 05RW "bounded representative has finite-range homology"]
-theorem Representative.homology_eventually_zero (X : DerivedCategory.Bounded 𝒜) :
-    ∃ a b : ℤ, ∀ i : ℤ, i < a ∨ b < i →
-      IsZero ((DerivedCategory.Q.objPreimage X.obj).homology i) := sorry
-
-/-- The canonical localization functor `Kᵇ(A) ⥤ Dᵇ(A)`. -/
-@[stacks 05RW "bounded derived localization functor"]
-noncomputable def Qh (𝒜 : Type u) [Category.{v} 𝒜] [Abelian 𝒜]
-    [HasDerivedCategory.{w} 𝒜] :
-    HomotopyCategory.Bounded 𝒜 ⥤ DerivedCategory.Bounded 𝒜 :=
-  (t.bounded : ObjectProperty (DerivedCategory 𝒜)).lift
-    ((HomotopyCategory.bounded 𝒜).ι ⋙ DerivedCategory.Qh) Qh.object_mem
-
-/-- The bounded localization functor commutes with cohomological shifts. -/
-noncomputable instance Qh.commShift : (Qh 𝒜).CommShift ℤ := by
-  dsimp only [Qh]
-  infer_instance
-
-/-- The bounded localization functor is exact. -/
-instance Qh.isTriangulated : (Qh 𝒜).IsTriangulated := sorry
-
-/-- Composing `Qh` with the bounded inclusion recovers the ambient localization. -/
-noncomputable def Qh.compInclusionIso (𝒜 : Type u) [Category.{v} 𝒜] [Abelian 𝒜]
-    [HasDerivedCategory.{w} 𝒜] :
-    Qh 𝒜 ⋙ DerivedCategory.Bounded.ι ≅
-      (HomotopyCategory.bounded 𝒜).ι ⋙ DerivedCategory.Qh :=
-  Iso.refl _
-
-/-- Every bounded derived object is represented by a bounded homotopy object. -/
-theorem Qh.essSurj : (Qh 𝒜).EssSurj := sorry
-
-/-- `Dᵇ(A)` is the localization of `Kᵇ(A)` at bounded
-quasi-isomorphisms. -/
-@[stacks 05RW "bounded derived localization"]
-instance Qh.isLocalization :
-    (Qh 𝒜).IsLocalization
-      ((HomotopyCategory.quasiIso 𝒜 (up ℤ)).inverseImage
-        (HomotopyCategory.bounded 𝒜).ι) := sorry
-
-/-- The kernel of `Kᵇ(A) ⥤ Dᵇ(A)` is the bounded acyclic object property. -/
-@[stacks 05RW "kernel of bounded derived localization"]
-theorem Qh.kernel_eq_acyclic :
-    Functor.kernel (Qh 𝒜) = HomotopyCategory.Bounded.acyclic 𝒜 := sorry
 
 end DerivedCategory.Bounded
 

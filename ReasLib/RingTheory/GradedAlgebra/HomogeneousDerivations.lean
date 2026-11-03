@@ -51,12 +51,4 @@ end HomogeneousDerivations
 
 namespace GradedAlgebra
 
-/-- Degree-preserving derivations of a finite-type internally graded algebra with
-finite-dimensional homogeneous pieces form a finite-dimensional vector space. -/
-instance homogeneousDerivations_finiteDimensional
-    {k A : Type u} [Field k] [CommRing A] [Algebra k A]
-    (𝒜 : ℕ → Submodule k A) [GradedAlgebra 𝒜]
-    [∀ degree, FiniteDimensional k (𝒜 degree)] [Algebra.FiniteType k A] :
-    FiniteDimensional k (homogeneousDerivations 𝒜) := sorry
-
 end GradedAlgebra

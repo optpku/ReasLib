@@ -33,13 +33,4 @@ stacks in groupoids over `(Sch/S)_fppf`. If `U` is representable by an
 algebraic space, and `u` is representable by algebraic spaces, surjective,
 flat, and locally of finite presentation, then `Δ : X ⟶ X × X` is
 representable by algebraic spaces. -/
-@[stacks 05XW] #check
-  (AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces.diagonal_of_fppfAtlas :
-    ∀ {S : Scheme.{u}} {U X : GroupoidsOver S}
-    [IsStack.InGroupoids (Scheme.fppfTopology.over S) U.p]
-    [IsStack.InGroupoids (Scheme.fppfTopology.over S) X.p]
-    (u : U ⟶ X) (hU : IsRepresentableByAlgebraicSpace U)
-    [Groupoids.Hom.Surjective u] [Groupoids.Hom.Flat u]
-    [Groupoids.Hom.LocallyOfFinitePresentation u],
-    relativelyRepresentableByAlgebraicSpaces
-      (FiberedCategoryOver.Groupoids.diagonal.{u + 1, u, u + 1} X))
+

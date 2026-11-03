@@ -20,7 +20,4 @@ module.
 
 #check @GradedModule.TensorProduct.grading
 #check @GradedModule.TensorProduct.gradingFor
-#check AlgebraicGeometry.Proj.AssociatedModule.Tensor.hom
-#check AlgebraicGeometry.Proj.AssociatedModule.Tensor.globalSections
-#check AlgebraicGeometry.Proj.AssociatedModule.Tensor.away
-#check AlgebraicGeometry.Proj.AssociatedModule.Tensor.stalk
+

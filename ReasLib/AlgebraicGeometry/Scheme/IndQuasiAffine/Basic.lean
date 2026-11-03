@@ -32,15 +32,6 @@ class IsIndQuasiAffine (X : Scheme.{u}) : Prop where
 
 namespace IsQuasiAffine
 
-/-- Every quasi-affine scheme is ind-quasi-affine. -/
-instance isIndQuasiAffine (X : Scheme.{u}) [X.IsQuasiAffine] : X.IsIndQuasiAffine := sorry
-
 end IsQuasiAffine
-
-/-- Ind-quasi-affineness is equivalent to quasi-affineness of every
-quasi-compact open subscheme. -/
-theorem isIndQuasiAffine_iff (X : Scheme.{u}) :
-    X.IsIndQuasiAffine ↔
-      ∀ (U : X.Opens), IsCompact (U : Set X) → U.toScheme.IsQuasiAffine := sorry
 
 end AlgebraicGeometry.Scheme

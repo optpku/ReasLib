@@ -33,7 +33,3 @@ universe u
 
 open AlgebraicGeometry.AlgebraicStack
 
-#check (AlgebraicGeometry.AlgebraicStack.Lift.Object :
-  ∀ {S : Scheme.{u}} {X X' : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack X']
-    (iX : X ⟶ X') [IsThickening iX] {W : AlgebraicSpace S}
-    (x : W.toGroupoids ⟶ X) [Groupoids.Hom.Smooth x], Type (u + 1))

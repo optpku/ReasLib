@@ -16,10 +16,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.ChernClass.chernClass :
-  ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-    [UniversallyCatenary B] [IsQuasiSeparated B]
-    (δ : Points B → ℤ) [IsDimensionFunction δ]
-    (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-    (E : X.Modules) [SheafOfModules.IsFiniteLocallyFree E] (i : ℕ),
-    OperationalChow δ f (i : ℤ))

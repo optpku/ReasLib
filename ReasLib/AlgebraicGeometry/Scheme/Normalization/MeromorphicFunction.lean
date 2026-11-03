@@ -39,13 +39,4 @@ noncomputable def integralClosureSpecToAffineOpen (X : Scheme.{u}) (U : X.affine
       (X.toLocallyRingedSpace.meromorphicFunctionSheaf.presheaf.obj (op (U : X.Opens)))))) ≫
     U.2.isoSpec.inv
 
-/-- For a reduced scheme with finitely many irreducible components on quasi-compact opens, the
-normalization restricted to an affine open is isomorphic over that open to the spectrum of the
-integral closure of regular functions in meromorphic functions. -/
-theorem normalizationTo_restrict_isIsomorphic_integralClosureSpec
-    (X : Scheme.{u}) [IsReduced X] [HasFiniteIrreducibleComponentsOnCompactOpens X]
-    (U : X.affineOpens) :
-    IsIsomorphic (Over.mk (X.normalizationTo ∣_ (U : X.Opens)))
-      (Over.mk (integralClosureSpecToAffineOpen X U)) := sorry
-
 end AlgebraicGeometry.Scheme.Normalization.MeromorphicFunction

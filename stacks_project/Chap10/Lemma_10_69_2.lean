@@ -20,5 +20,4 @@ import StacksCheckRecall
 
 /- Lemma 10.69.2, tag `00LN`: the owner-level regular-to-quasi implication
 belongs to the shared sequence regularity hierarchy. -/
-@[stacks 00LN "regular sequences are quasi-regular"]
-#check @RingTheory.Sequence.IsRegular.isQuasiRegular
+

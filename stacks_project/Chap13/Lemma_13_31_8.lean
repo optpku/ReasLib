@@ -22,4 +22,4 @@ construction.
 
 /- Lemma 13.31.8 (Stacks 070L): the inverse limit of a termwise split-epic
 sequential system of K-injective cochain complexes is K-injective. -/
-@[stacks 070L] #check @CategoryTheory.SequentialInverseSystem.isKInjective_limit_of_termwiseSplitEpi
+

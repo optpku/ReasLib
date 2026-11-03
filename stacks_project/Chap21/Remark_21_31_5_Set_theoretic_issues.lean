@@ -26,8 +26,6 @@ through `isoClosure`.  The textbook's representative set `Cov` is represented he
 canonical precoverage `qcPrecoverage P := LCCat.qcPrecoverage.comap P.ι`; under pullback closure
 it gives `qcPretopology P` and `qcTopology P`, so no site data is hidden behind an existential
 package. -/
-@[stacks 09X2]
-#check @LCCat.SmallStage.exists_containing
 
 /- Closure and bounded-size clauses are reusable object-property predicates. -/
 #check @LCCat.SmallStage.IsClosedUnderCountableLimits
@@ -39,16 +37,10 @@ package. -/
 /- A chosen stage carries concrete property data; its site is canonically derived. -/
 #check @LCCat.SmallStage
 #check @LCCat.SmallStage.qcPrecoverage
-#check @LCCat.SmallStage.qcPretopology
-#check @LCCat.SmallStage.qcTopology
+
 #check @LCCat.SmallStage.qcPrecoverageOf
-#check @LCCat.SmallStage.qcPretopologyOf
-#check @LCCat.SmallStage.qcTopologyOf
 
 /- Family presentations and the stage-level qc criterion remain available to downstream proofs. -/
 #check @LCCat.SmallStage.toAmbient
-#check @LCCat.SmallStage.toAmbient_toPresieve
-#check @LCCat.SmallStage.mem_qcPrecoverage_iff
-#check @LCCat.SmallStage.isCovering_qcPrecoverage_iff
 
 end

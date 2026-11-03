@@ -25,10 +25,6 @@ variable (F : TopCat.Sheaf (Type u) X)
 
 /- Lemma 17.19.2 (0CAI): every set-valued sheaf is a filtered colimit of finite
 presentations relative to a basis of quasi-compact opens. -/
-@[stacks 0CAI]
-#check
-  (TopCat.Sheaf.BasisPresentation.ind hB hcompact F :
-    (TopCat.Sheaf.BasisPresentation.IsFinite B).ind F)
 
 end
 

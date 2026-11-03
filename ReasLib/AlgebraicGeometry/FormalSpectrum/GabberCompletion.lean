@@ -94,12 +94,6 @@ theorem y_eq (k : Type u) [Field k] {α β : Omega1} (h : α < β) :
         (MvPolynomial.X (Sum.inr (⟨(α, β), h⟩ : PairIndex) : Index)) :=
   rfl
 
-/-- The defining relations of Gabber's algebra: `x_α = y_{αβ} x_β` for
-`α < β`. -/
-theorem relation (k : Type u) [Field k] {α β : Omega1} (h : α < β) :
-    x k α = y k h * x k β :=
-  sorry
-
 /-- The closed subset `T = V(x_α)` of `Spec (ring k)`. -/
 def zeroLocus (k : Type u) [Field k] : Closeds (Spec (.of (ring k))) :=
   zeroLocusCloseds (Ideal.span (Set.range (x k)))
@@ -131,33 +125,5 @@ theorem structureHom_eq (k : Type u) [Field k] :
   rfl
 
 end counterexample
-
-/-- Gabber's zero locus `V(x_α)` is countably indexed by the nested ideals
-`J n = (x_α^(n+1))`. -/
-theorem gabber_isCountablyIndexedAlong (k : Type u) [Field k] :
-    IsCountablyIndexedAlong (counterexample.zeroLocus k) :=
-  sorry
-
-/-- The completion of Gabber's algebra along `V(x_α)` is countably indexed. -/
-instance gabber_isCountablyIndexedAffine (k : Type u) [Field k] :
-    IsCountablyIndexedAffine
-      (affineCompletionAlong (counterexample.structureHom k)
-        (counterexample.zeroLocus k)) :=
-  (isCountablyIndexedAffine_completionAlong_iff (counterexample.structureHom k)
-    (counterexample.zeroLocus k)).2 (gabber_isCountablyIndexedAlong k)
-
-/-- Gabber's zero locus `V(x_α)` cannot be cut out by countably many
-functions in the Gabber algebra. -/
-theorem not_cutOutByCountable_gabber (k : Type u) [Field k] :
-    ¬ cutOutByCountable (counterexample.zeroLocus k) :=
-  sorry
-
-/-- The completion of Gabber's `ω₁`-indexed algebra along `V(x_α)` is not
-adic*. -/
-theorem gabber_not_isAdicStarAffine (k : Type u) [Field k] :
-    ¬ IsAdicStarAffine
-        (affineCompletionAlong (counterexample.structureHom k)
-          (counterexample.zeroLocus k)) :=
-  sorry
 
 end AlgebraicGeometry.AffineFormalAlgebraicSpace

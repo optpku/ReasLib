@@ -48,55 +48,6 @@ def mapFunctor : CatCospanTransform H I F G ⥤ (H ⊡ I ⥤ F ⊡ G) :=
 def map (ψ : CatCospanTransform H I F G) : H ⊡ I ⥤ F ⊡ G :=
   mapFunctor.obj ψ
 
-/-- The left object component of the pullback map induced by a cospan transformation. -/
-@[simp]
-theorem map.obj.fst (ψ : CatCospanTransform H I F G) (P : H ⊡ I) :
-    (map ψ |>.obj P).fst = ψ.left.obj P.fst := sorry
-
-/-- The right object component of the pullback map induced by a cospan transformation. -/
-@[simp]
-theorem map.obj.snd (ψ : CatCospanTransform H I F G) (P : H ⊡ I) :
-    (map ψ |>.obj P).snd = ψ.right.obj P.snd := sorry
-
-/-- The structural isomorphism of the image of a pullback object under a cospan
-transformation. -/
-@[simp]
-theorem map.obj.iso (ψ : CatCospanTransform H I F G) (P : H ⊡ I) :
-    (map ψ |>.obj P).iso =
-      ψ.squareLeft.iso.symm.app P.fst ≪≫
-        ψ.base.mapIso P.iso ≪≫
-        ψ.squareRight.iso.app P.snd := sorry
-
-/-- Forward-map computation for the structural isomorphism of a pullback object transported by
-a cospan transformation. -/
-@[simp]
-theorem map.obj.iso.hom (ψ : CatCospanTransform H I F G) (P : H ⊡ I) :
-    (map ψ |>.obj P).iso.hom =
-      ψ.squareLeft.iso.inv.app P.fst ≫
-        ψ.base.map P.iso.hom ≫
-        ψ.squareRight.iso.hom.app P.snd := sorry
-
-/-- Inverse-map computation for the structural isomorphism of a pullback object transported by
-a cospan transformation. -/
-@[simp]
-theorem map.obj.iso.inv (ψ : CatCospanTransform H I F G) (P : H ⊡ I) :
-    (map ψ |>.obj P).iso.inv =
-      ψ.squareRight.iso.inv.app P.snd ≫
-        ψ.base.map P.iso.inv ≫
-        ψ.squareLeft.iso.hom.app P.fst := sorry
-
-/-- The left morphism component of the pullback map induced by a cospan transformation. -/
-@[simp]
-theorem map.hom.fst (ψ : CatCospanTransform H I F G)
-    {P Q : H ⊡ I} (φ : P ⟶ Q) :
-    (map ψ |>.map φ).fst = ψ.left.map φ.fst := sorry
-
-/-- The right morphism component of the pullback map induced by a cospan transformation. -/
-@[simp]
-theorem map.hom.snd (ψ : CatCospanTransform H I F G)
-    {P Q : H ⊡ I} (φ : P ⟶ Q) :
-    (map ψ |>.map φ).snd = ψ.right.map φ.snd := sorry
-
 end Limits.CategoricalPullback
 
 end CategoryTheory

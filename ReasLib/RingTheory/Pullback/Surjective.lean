@@ -69,15 +69,4 @@ abbrev bprimeToB : S.Bprime →+* B :=
 abbrev bprimeToAprime : S.Bprime →+* A' :=
   (pullback.snd (ofHom S.toA) (ofHom S.fromAprime)).hom
 
-/-- The two pullback projections satisfy the defining commutativity relation. -/
-@[stacks 08KH "pullback commutativity"]
-theorem comm :
-    S.toA.comp S.bprimeToB = S.fromAprime.comp S.bprimeToAprime := sorry
-
-/-- The square defined by the fiber-product projections is a categorical pullback square. -/
-@[stacks 08KH "pullback square"]
-theorem isPullback :
-    IsPullback (ofHom S.bprimeToB) (ofHom S.bprimeToAprime)
-      (ofHom S.toA) (ofHom S.fromAprime) := sorry
-
 end SurjectiveRingPullbackSituation

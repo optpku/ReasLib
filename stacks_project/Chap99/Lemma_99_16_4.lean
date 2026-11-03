@@ -24,8 +24,4 @@ universe u
 /- Lemma 99.16.4: in Situation 99.16.3, the projection from relatively perfect
 complexes with vanishing negative fibre self-Ext to schemes over `S` is fibred
 in groupoids. -/
-@[stacks 0DLF] #check (AlgebraicGeometry.AlgebraicSpace.Complexes.instIsFiberedInGroupoids :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    [Proper f] [Flat f] [FinitePresentation f],
-    Functor.IsFibered.InGroupoids (AlgebraicGeometry.AlgebraicSpace.Complexes.p f))
 

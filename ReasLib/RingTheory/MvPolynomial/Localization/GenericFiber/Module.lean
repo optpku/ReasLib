@@ -47,25 +47,10 @@ noncomputable def genericFiberModule :
       (Localization
         (Algebra.algebraMapSubmonoid (MvPolynomial σ A) (nonZeroDivisors A))))
 
-/-- Tag `051T`: the generic fiber of every multivariate polynomial module is
-free over the fraction field of the coefficient domain. -/
-@[stacks 051T "polynomial module generic-fiber freeness"]
-theorem genericFiber_free :
-    letI : Module (Localization (nonZeroDivisors A))
-        (LocalizedModule
-          (Algebra.algebraMapSubmonoid (MvPolynomial σ A) (nonZeroDivisors A)) N) :=
-      genericFiberModule (σ := σ) (N := N)
-    Module.Free (Localization (nonZeroDivisors A))
-      (LocalizedModule
-        (Algebra.algebraMapSubmonoid (MvPolynomial σ A) (nonZeroDivisors A)) N) := sorry
-
 end MvPolynomial.Localization
 
 /-! The generic-fiber scalar presentation is enabled only together with the
 other normalized multivariate-polynomial localization actions. -/
-scoped[MvPolynomial.Localization] attribute [instance 100]
-  MvPolynomial.Localization.genericFiberModule
-  MvPolynomial.Localization.genericFiber_free
 
 section
 
@@ -75,9 +60,5 @@ variable {σ : Type u} {A : Type v} [CommRing A] [IsDomain A]
 variable {N : Type w} [AddCommGroup N] [Module (MvPolynomial σ A) N]
 
 attribute [local instance] MvPolynomial.algebraMvPolynomial
-
-#synth Module.Free (Localization (nonZeroDivisors A))
-  (LocalizedModule
-    (Algebra.algebraMapSubmonoid (MvPolynomial σ A) (nonZeroDivisors A)) N)
 
 end

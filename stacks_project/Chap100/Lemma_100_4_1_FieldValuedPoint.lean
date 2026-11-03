@@ -18,8 +18,3 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicStack.FieldValuedPoint.of :
-  {S : Scheme.{u}} → {X : GroupoidsOver S} →
-    (K : Type u) → [Field K] → (structureHom : Spec (.of K) ⟶ S) →
-      (GroupoidsOver.slice (Over.mk structureHom) ⟶ X) →
-        AlgebraicGeometry.AlgebraicStack.FieldValuedPoint X)

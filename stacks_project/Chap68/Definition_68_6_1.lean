@@ -31,11 +31,4 @@ other words property (δ) of Lemma 68.5.1 holds. -/
 /- Definition 68.6.1 (3): Let `S` be a scheme. Let `X` be an algebraic space over `S`.
 We say `X` is very reasonable if the equivalent conditions of Lemma 68.4.7 hold,
 i.e., property (ε) of Lemma 68.5.1 holds. -/
-@[stacks 03I8] #check (AlgebraicGeometry.AlgebraicSpace.IsVeryReasonable :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}, AlgebraicGeometry.AlgebraicSpace S → Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.isDecent_iff_forallAffineEtaleFiniteAbove :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S),
-    AlgebraicGeometry.AlgebraicSpace.IsDecent X ↔
-      ∀ x : AlgebraicGeometry.AlgebraicSpace.Points X,
-        AlgebraicGeometry.AlgebraicSpace.forallAffineEtaleFiniteAbove X x)

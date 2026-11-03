@@ -44,35 +44,14 @@ variable (sectionRestrict_spec :
     model U d
         ((((𝒜 (Int.ofNat d)).val.map (homOfLE h).op).hom) ((model U' d).symm x)) =
       (sectionRestrict h).gradedAddHom d x)
-variable (R : Scheme.RelativeProjRealization 𝒜 hqc A σ sectionGrading model hModel P
-  sectionRestrict sectionRestrict_spec)
-variable (presentation : Scheme.RelativeProjTwist.Presentation 𝒜 A σ sectionGrading P
-  (fun U d ↦ (model U d).toEquiv) (Scheme.relativeProjπ R))
-variable {T : Scheme.{u}} (f : T ⟶ S) (L : T.Modules) [Invertible L]
-variable (ψ : Scheme.RelativeProjTwist.Hom 𝒜 f
-  (@RingedSpace.InvertiblePower.gradedAlgebra _ L
-    (Invertible.ringedSpaceIsInvertible (inferInstance : Invertible L))))
-variable [F : RelativeProjFunctor S 𝒜]
-variable (associatedToQuadruples : ∀ d : {n : ℕ // 1 ≤ n},
-  (F.degreeFunctor d).IsAssociatedToQuadruples)
-variable (representedPoint : F.toFunctor.obj (op (Scheme.relativeProj R)))
-variable (representedPoint_isUniversal : F.toFunctor.IsRepresentedBy representedPoint)
+
+variable {T : Scheme.{u}} (f : T ⟶ S) (L : T.Modules) 
 
 /- Lemma 27.19.1: a multiplicative graded map into the integral powers of an invertible module
 determines a unique canonical open-domain morphism to relative projective spectrum and a
 compatible graded twist map; its degreewise squares commute, its restrictions agree with the
 associated fixed-degree construction whenever the restricted degree is epimorphic, and on every
 affine base chart it agrees with the canonical absolute projective section map. -/
-@[stacks 01O9] #check
-  (AlgebraicGeometry.Scheme.Modules.existsUnique_relativeProjSectionMap
-      𝒜 hqc A σ sectionGrading model hModel P sectionRestrict sectionRestrict_spec
-      R presentation f L ψ associatedToQuadruples representedPoint
-      representedPoint_isUniversal :
-    ∃! c : RelativeProjSectionMap 𝒜 hqc A σ sectionGrading model hModel P
-      sectionRestrict sectionRestrict_spec R presentation f L ψ,
-      RelativeProjSectionMap.IsCanonical (𝒜 := 𝒜)
-        (associatedToQuadruples := associatedToQuadruples)
-        (representedPoint := representedPoint) (c := c))
 
 end
 

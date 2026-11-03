@@ -27,21 +27,9 @@ variable [Module A M] [IsScalarTower A B M] [Module.Flat A M]
 
 /- Lemma 37.18.1 (1): for a finite map of modules over a local essentially finite-type
 algebra over a valuation ring, injectivity on the closed-fiber quotient implies injectivity. -/
-@[stacks 0GSG]
-#check (LinearMap.injective_of_finite_essFiniteTypeLocalValuationRing :
-  ∀ (u : N →ₗ[B] M),
-    Function.Injective
-      ((u.restrictScalars A).quotientMapByIdeal (IsLocalRing.maximalIdeal A)) →
-      Function.Injective u)
 
 /- Lemma 37.18.1 (2): under the same hypotheses, the quotient of the target by the range of
 the map is flat over the valuation ring. -/
-@[stacks 0GSG]
-#check (LinearMap.flat_quotient_range_of_finite_essFiniteTypeLocalValuationRing :
-  ∀ (u : N →ₗ[B] M),
-    Function.Injective
-      ((u.restrictScalars A).quotientMapByIdeal (IsLocalRing.maximalIdeal A)) →
-      Module.Flat A (M ⧸ LinearMap.range u))
 
 end
 

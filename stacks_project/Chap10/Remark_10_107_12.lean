@@ -23,11 +23,6 @@ import StacksCheckRecall
 @[stacks 04VZ "(1), membership"]
 #check @Algebra.mem_epicenter
 
-@[stacks 04VZ "(1), finite matrix criterion"]
-#check @Algebra.Epicenter.mem_iff_hasMatrixExpr
-
 @[stacks 04VZ "(2)"]
 #check @Algebra.Epicenter.MatrixExpr.IsAssociated
 
-@[stacks 04VZ "(3)"]
-#check @Algebra.Epicenter.exists_associated

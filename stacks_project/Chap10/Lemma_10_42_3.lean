@@ -22,8 +22,3 @@ for the conjunction of generation and elementwise separability.
 @stack 030Q
 -/
 
-@[stacks 030Q]
-#check @Algebra.IsSeparablyGenerated.existsFinBasis
-
-@[stacks 030Q "primitive-element presentation"]
-#check @Algebra.IsSeparablyGenerated.Primitive.existsFinPresentation

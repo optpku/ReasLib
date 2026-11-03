@@ -37,24 +37,5 @@ commutative diagram in which the arrows with source `U.X` are open immersions,
 `Z' ⟶ Y` is a proper representable morphism of algebraic spaces. More
 precisely, `Z' ⟶ Z` is a `U`-admissible blowup and
 `Z ⟶ ProjectiveSpace n Y` is a closed immersion. -/
-@[stacks 088S] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_dense_open_isAdmissibleBlowup_closedImmersion :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [FiniteType f] [Separated f] [IsNoetherian Y],
-    ∃ (U : OpenSubspace X) (n : ℕ) (X' Z' Z : AlgebraicSpace S)
-      (bX : X' ⟶ X) (j : X' ⟶ Z') (bZ : Z' ⟶ Z)
-      (c : Z ⟶ ProjectiveSpace n Y)
-      (ιX' : U.X ⟶ X') (ιZ' : U.X ⟶ Z') (ιZ : U.X ⟶ Z)
-      (hιX' : IsOpenImmersion ιX') (hιZ' : IsOpenImmersion ιZ')
-      (hιZ : IsOpenImmersion ιZ),
-      Dense (U.pointsSet : Set (Points X)) ∧
-        IsAdmissibleBlowup U bX ∧ IsOpenImmersion j ∧
-        Proper (bZ ≫ c ≫ ProjectiveSpace.toBase n Y) ∧
-        yoneda.relativelyRepresentable (bZ ≫ c ≫ ProjectiveSpace.toBase n Y) ∧
-        IsAdmissibleBlowup ⟨U.X, ιZ, hιZ⟩ bZ ∧
-        IsClosedImmersion c ∧
-        ιX' ≫ bX = U.ι ∧ ιX' ≫ j = ιZ' ∧ ιZ' ≫ bZ = ιZ ∧
-        ιZ ≫ c ≫ ProjectiveSpace.toBase n Y = U.ι ≫ f ∧
-        bX ≫ f = j ≫ bZ ≫ c ≫ ProjectiveSpace.toBase n Y)
 
 end AlgebraicGeometry.AlgebraicSpace

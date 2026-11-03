@@ -18,12 +18,4 @@ universe u w
 
 namespace AlgebraicGeometry.Scheme.DerivedCoh
 
-/-- Bounded derived restriction of coherent modules along an open immersion into a
-Noetherian scheme is essentially surjective. -/
-instance restrictEssSurj {X U : Scheme.{u}} (j : U ⟶ X)
-    [IsNoetherian X] [IsOpenImmersion j]
-    [HasDerivedCategory.{w} (RingedSpace.Coh X.toRingedSpace)]
-    [HasDerivedCategory.{w} (RingedSpace.Coh U.toRingedSpace)] :
-    (functor (ExactFunctor.of (Modules.coherentRestrictFunctor j))).EssSurj := sorry
-
 end AlgebraicGeometry.Scheme.DerivedCoh

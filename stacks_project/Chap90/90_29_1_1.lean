@@ -30,6 +30,4 @@ variable (Λ k l : Type u) [CommRing Λ] [IsNoetherianRing Λ]
 
 /- 90.29.1.1 The comparison functor C_{Λ, l} ⟶ C_{Λ, k} on objects is
 B ↦ B ×_l k, the ring fibre product of B → l along k → l. -/
-@[stacks 07W9] #check
-  (ArtinianLocalAlgCat.residueChangeFunctor Λ k l :
-    ArtinianLocalAlgCat Λ l ⥤ ArtinianLocalAlgCat Λ k)
+

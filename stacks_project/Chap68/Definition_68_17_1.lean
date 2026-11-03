@@ -46,6 +46,4 @@ over a scheme `S`. We say `f` is reasonable if for any scheme `T` and morphism
 /- Definition 68.17.1 (5): Let `f : X ⟶ Y` be a morphism of algebraic spaces
 over a scheme `S`. We say `f` is very reasonable if for any scheme `T` and
 morphism `T ⟶ Y` the fibre product `T ×_Y X` is a very reasonable algebraic space. -/
-@[stacks 03KZ] #check (AlgebraicGeometry.AlgebraicSpace.VeryReasonable :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S},
-    (X ⟶ Y) → Prop)
+

@@ -28,14 +28,6 @@ variable {k : Type u} [Field k]
 
 namespace GeometricallyIntegral
 
-/-- An algebraic space over a field is geometrically integral if and only if
-its base change along every field extension is integral. -/
-theorem iff_isIntegral_baseChange (X : AlgebraicSpace (Spec (of k))) :
-    GeometricallyIntegral X ↔
-      ∀ (K : Type u) [Field K] [Algebra k K],
-        IsIntegral (baseChange (Spec.map (ofHom (algebraMap k K))) X) :=
-  sorry
-
 end GeometricallyIntegral
 
 end AlgebraicGeometry.AlgebraicSpace

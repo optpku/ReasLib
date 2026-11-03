@@ -44,16 +44,10 @@ variable [∀ Z : Scheme.{u},
 variable (F : ZEllSheaf X.left ℓ)
 
 /- Geometric compactly supported rational ℓ-adic cohomology. -/
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.geometricCohomologyCompactSupportQEll P F :
-  ℕ → ModuleCat.{u} ℚ_[ℓ])
 
 /- Geometric Frobenius on geometric compactly supported rational cohomology. -/
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.geometricFrobenius_cohomologyCompactSupportQEll
-  P F : ∀ i : ℕ, Module.End ℚ_[ℓ] (geometricCohomologyCompactSupportQEll P F i))
 
 /- The bounded product of signed cohomological Euler factors. -/
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.cohomologicalLFunction P F :
-  ℕ → PowerSeries ℚ_[ℓ])
 
 end ZEllSheaf
 end AlgebraicGeometry.Scheme.Etale

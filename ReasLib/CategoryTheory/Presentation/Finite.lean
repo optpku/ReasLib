@@ -56,17 +56,6 @@ def finiteCokernelPresentation [Preadditive D] [HasFiniteCoproducts D] [HasCoker
         ∃ f : (∐ fun j ↦ G.obj (V j)) ⟶ (∐ fun i ↦ G.obj (U i)),
           Nonempty (cokernel f ≅ X)
 
-/-- Finite coequalizer presentations are invariant under isomorphism of the presented object. -/
-instance finiteCoequalizerPresentation_isClosedUnderIsomorphisms
-    [HasFiniteCoproducts D] [HasCoequalizers D] (G : C ⥤ D) (B : Set C) :
-    ObjectProperty.IsClosedUnderIsomorphisms (G.finiteCoequalizerPresentation B) := sorry
-
-/-- Finite cokernel presentations are invariant under isomorphism of the presented object. -/
-instance finiteCokernelPresentation_isClosedUnderIsomorphisms
-    [Preadditive D] [HasFiniteCoproducts D] [HasCokernels D]
-    (G : C ⥤ D) (B : Set C) :
-    ObjectProperty.IsClosedUnderIsomorphisms (G.finiteCokernelPresentation B) := sorry
-
 namespace FiniteCokernelPresentation
 
 /-- The generator-kernel condition for a finite cokernel presentation: kernels of all maps

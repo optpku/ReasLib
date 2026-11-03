@@ -23,7 +23,4 @@ syntomic scheme morphisms.
 -/
 
 /- Lemma 29.30.3: the composition of syntomic morphisms is syntomic. -/
-@[stacks 01UH] #check (AlgebraicGeometry.syntomic_comp :
-  ∀ {X Y Z : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z},
-    AlgebraicGeometry.Syntomic f → AlgebraicGeometry.Syntomic g →
-      AlgebraicGeometry.Syntomic (f ≫ g))
+

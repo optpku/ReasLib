@@ -9,7 +9,6 @@ module
 public import ReasLib.Topology.Sheaves.Algebraic.Morphisms
 import StacksCheckRecall
 
-
 @[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
@@ -34,7 +33,5 @@ the textbook presentation and specializes to `F = CategoryTheory.forget C`. -/
 /- Lemma 6.23.1: an `f`-map of the underlying sheaves of sets of `C`-valued sheaves comes from a
 unique `f`-morphism of sheaves of algebraic structures if each section map is induced by a
 morphism in `C`. -/
-@[stacks 008Q]
-#check TopCat.Sheaf.Algebraic.existsUnique_pushforwardHom_of_sectionwise F f
 
 end

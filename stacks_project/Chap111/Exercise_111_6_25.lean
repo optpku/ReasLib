@@ -15,7 +15,4 @@ universe u
 
 /- Exercise 111.6.25: for ideals `I` and `J` of a commutative ring `A`, the closed sets
 `V(I)` and `V(J)` in `PrimeSpectrum A` are disjoint if and only if `I ⊔ J = ⊤`. -/
-@[stacks 02DF] #check (PrimeSpectrum.disjoint_zeroLocus_iff :
-  ∀ {A : Type u} [CommRing A] (I J : Ideal A),
-    Disjoint (PrimeSpectrum.zeroLocus (I : Set A))
-      (PrimeSpectrum.zeroLocus (J : Set A)) ↔ I ⊔ J = ⊤)
+

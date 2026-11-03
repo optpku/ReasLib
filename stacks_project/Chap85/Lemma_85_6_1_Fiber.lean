@@ -34,41 +34,6 @@ variable [∀ n, ∀ P : (F.obj (op n))ᵒᵖ ⥤ Type w,
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ ⥤ Type w),
     ((F.map φ.op).toFunctor).op.HasPointwiseRightKanExtension P]
 
-#check (CategoryTheory.Grothendieck.fiberStageMorphism F J O :
-  ∀ n, ToposHom (fiberComponentRingedSite F J O n) (fiberTotalRingedSite F J O))
-
-#check (CategoryTheory.Grothendieck.fiberStageMorphism_toTopos F J O :
-  ∀ n, (fiberStageMorphism F J O n).toTopos = fiberMorphism F J n)
-
-#check (CategoryTheory.Grothendieck.fiberRingedToposMap F J O :
-  ∀ {m n : SimplexCategory} (_ : m ⟶ n),
-    ToposHom (fiberComponentRingedSite F J O n) (fiberComponentRingedSite F J O m))
-
-#check (CategoryTheory.Grothendieck.fiberRingedToposMap_toTopos F J O :
-  ∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (fiberRingedToposMap F J O φ).toTopos = toposMap F J φ)
-
-#check (CategoryTheory.Grothendieck.fiberModuleLowerShriek.adjunction F J O :
-  ∀ n, fiberModuleLowerShriek F J O n ⊣ Cocontinuous.moduleInverseImage (ι F (op n)) O)
-
-#check (CategoryTheory.Grothendieck.fiberModuleInverseImageIsoModulePullback F J O :
-  ∀ n, Cocontinuous.moduleInverseImage (ι F (op n)) O ≅
-    (fiberStageMorphism F J O n).modulePullback)
-
-#check (CategoryTheory.Grothendieck.fiberStageMorphism_modulePullback_isRightAdjoint F J O :
-  ∀ n, ((fiberStageMorphism F J O n).modulePullback).IsRightAdjoint)
-
 variable (n : SimplexCategory)
-
-#check ((CategoryTheory.Grothendieck.fiberModuleLowerShriek.adjunction F J O n).ofNatIsoRight
-    (CategoryTheory.Grothendieck.fiberModuleInverseImageIsoModulePullback F J O n) :
-  fiberModuleLowerShriek F J O n ⊣ (fiberStageMorphism F J O n).modulePullback)
-
-#check (CategoryTheory.Grothendieck.fiberModuleLowerShriek_componentCoproductHom_isIso F J O :
-  ∀ (n m : SimplexCategory)
-    [HasColimitsOfShape (Discrete (n ⟶ m))
-      (SheafOfModules.{w} (fiberComponentRingSheaf F J O m))]
-    (G : SheafOfModules.{w} (fiberComponentRingSheaf F J O n)),
-    IsIso (fiberModuleLowerShriek_componentCoproductHom F J O n m G))
 
 end CategoryTheory.Grothendieck

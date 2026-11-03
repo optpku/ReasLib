@@ -25,14 +25,4 @@ namespace Algebra.Fiber
 
 universe u v
 
-/-- Lemma 10.163.8, tag `0C22`: a flat algebra over a normal Noetherian ring
-is normal if all of its residue-field fibers are normal. -/
-@[stacks 0C22]
-theorem isNormalRing_of_flat
-    {R : Type u} {S : Type v}
-    [CommRing R] [CommRing S] [Algebra R S]
-    [IsNoetherianRing R] [IsNoetherianRing S] [Module.Flat R S] [IsNormalRing R]
-    (hfiber : ∀ p : PrimeSpectrum R, IsNormalRing (p.asIdeal.Fiber S)) :
-    IsNormalRing S := sorry
-
 end Algebra.Fiber

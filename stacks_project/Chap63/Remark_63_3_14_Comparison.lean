@@ -20,8 +20,3 @@ variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
 variable [IsSeparated f] [LocallyOfFiniteType f]
 variable [IsSeparated g] [LocallyOfFiniteType g]
 
-#check (AlgebraicGeometry.Scheme.Etale.etaleLowerShriekComp f g :
-  etaleLowerShriek f ⋙ etaleLowerShriek g ⟶ etaleLowerShriek (f ≫ g))
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleLowerShriekCompIso f g :
-  etaleLowerShriek f ⋙ etaleLowerShriek g ≅ etaleLowerShriek (f ≫ g))

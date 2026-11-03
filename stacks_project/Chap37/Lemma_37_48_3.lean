@@ -19,9 +19,4 @@ universe u
 /- Lemma 37.48.3: a surjective integral morphism over an open subscheme extends to a
 surjective integral morphism over the ambient scheme whose pullback is isomorphic to the
 original morphism over the open subscheme. -/
-@[stacks 0CNX]
-#check (AlgebraicGeometry.IsIntegralHom.exists_surjective_extension :
-  ∀ {S V : Scheme.{u}} (U : S.Opens) (p : V ⟶ U) [Surjective p] [IsIntegralHom p],
-    ∃ (Vbar : Scheme.{u}) (q : Vbar ⟶ S),
-      IsIntegralHom q ∧ Surjective q ∧
-        Nonempty (Over.mk (pullback.snd q U.ι) ≅ Over.mk p))
+

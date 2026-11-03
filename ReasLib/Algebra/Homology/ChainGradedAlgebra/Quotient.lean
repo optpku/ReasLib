@@ -188,100 +188,11 @@ namespace Derivation
 
 variable {A : ChainGradedAlgebra.{u, v} R} {k : ℤ}
 
-/-- The componentwise quotient of a graded derivation satisfies the graded Leibniz rule. -/
-theorem quotientByIdeal_mem (D : Derivation A k) (I : Ideal R) :
-    HomogeneousMap.quotientByIdeal (toHomogeneousMap D) I ∈
-      derivationSubmodule (A.quotientByIdeal I) k := by
-  change SatisfiesLeibniz (A.quotientByIdeal I) k _
-  intro i j x y
-  obtain ⟨x, rfl⟩ := IdealQuotient.mk_surjective A I i x
-  obtain ⟨y, rfl⟩ := IdealQuotient.mk_surjective A I j y
-  change HomogeneousMap.quotientByIdeal (toHomogeneousMap D) I (i + j)
-      (IdealQuotient.mul A I i j (IdealQuotient.mk A I i x) (IdealQuotient.mk A I j y)) =
-    (A.quotientByIdeal I).reindex (add_right_comm i k j)
-        (IdealQuotient.mul A I (i + k) j
-          (HomogeneousMap.quotientByIdeal (toHomogeneousMap D) I i
-            (IdealQuotient.mk A I i x)) (IdealQuotient.mk A I j y)) +
-      (k * i).negOnePow •
-        (A.quotientByIdeal I).reindex (add_assoc i j k).symm
-          (IdealQuotient.mul A I i (j + k) (IdealQuotient.mk A I i x)
-            (HomogeneousMap.quotientByIdeal (toHomogeneousMap D) I j
-              (IdealQuotient.mk A I j y)))
-  rw [IdealQuotient.mul_mk, HomogeneousMap.quotientByIdeal_mk,
-    HomogeneousMap.quotientByIdeal_mk, HomogeneousMap.quotientByIdeal_mk,
-    IdealQuotient.mul_mk, IdealQuotient.mul_mk,
-    IdealQuotient.reindex_mk A I (add_right_comm i k j),
-    IdealQuotient.reindex_mk A I (add_assoc i j k).symm]
-  have h := congrArg (IdealQuotient.mk A I (i + j + k)) (D.property i j x y)
-  rw [map_add] at h
-  refine h.trans ?_
-  congr 1
-  change IdealQuotient.mk A I (i + j + k)
-      (((k * i).negOnePow : ℤ) • _) =
-    ((k * i).negOnePow : ℤ) • IdealQuotient.mk A I (i + j + k) _
-  exact map_zsmul (IdealQuotient.mk A I (i + j + k)) _ _
-
-/-- A graded derivation descends canonically through the quotient by a base ideal. -/
-@[stacks 00DV "graded derivations modulo a base ideal"]
-def quotientByIdeal (D : Derivation A k) (I : Ideal R) :
-    Derivation (A.quotientByIdeal I) k :=
-  ⟨HomogeneousMap.quotientByIdeal (toHomogeneousMap D) I,
-    quotientByIdeal_mem D I⟩
-
-/-- The descended derivation sends the class of a representative to the class of its image. -/
-@[simp]
-theorem quotientByIdeal_mk (D : Derivation A k) (I : Ideal R)
-    (i : ℤ) (x : A.X i) :
-    Derivation.quotientByIdeal D I i (IdealQuotient.mk A I i x) =
-      IdealQuotient.mk A I (i + k) (D i x) :=
-  HomogeneousMap.quotientByIdeal_mk (toHomogeneousMap D) I i x
-
 end Derivation
 
 namespace Predifferential
 
 variable {A : ChainGradedAlgebra.{u, v} R}
-
-/-- A predifferential descends canonically through the quotient by a base ideal. -/
-abbrev quotientByIdeal (d : Predifferential A) (I : Ideal R) :
-    Predifferential (A.quotientByIdeal I) :=
-  Derivation.quotientByIdeal d I
-
-/-- Quotienting the square derivation agrees with squaring the quotient predifferential. -/
-theorem square_quotientByIdeal (d : Predifferential A) (I : Ideal R) :
-    Derivation.quotientByIdeal (square d) I =
-      square (Predifferential.quotientByIdeal d I) := by
-  apply Subtype.ext
-  funext i
-  apply LinearMap.ext
-  intro x
-  obtain ⟨x, rfl⟩ := IdealQuotient.mk_surjective A I i x
-  change HomogeneousMap.quotientByIdeal (squareMap d) I i (IdealQuotient.mk A I i x) =
-    (A.quotientByIdeal I).reindex (add_assoc i (-1) (-1))
-      (Derivation.quotientByIdeal d I (i + -1)
-        (Derivation.quotientByIdeal d I i (IdealQuotient.mk A I i x)))
-  rw [HomogeneousMap.quotientByIdeal_mk, Derivation.quotientByIdeal_mk,
-    Derivation.quotientByIdeal_mk, IdealQuotient.reindex_mk]
-  rfl
-
-/-- A square-zero predifferential remains square-zero after quotienting by a base ideal. -/
-theorem isSquareZero_quotientByIdeal {d : Predifferential A}
-    (hd : IsSquareZero d) (I : Ideal R) :
-    IsSquareZero (Predifferential.quotientByIdeal d I) := by
-  change squareMap (Predifferential.quotientByIdeal d I) = 0
-  funext i
-  apply LinearMap.ext
-  intro x
-  obtain ⟨x, rfl⟩ := IdealQuotient.mk_surjective A I i x
-  change (A.quotientByIdeal I).reindex (add_assoc i (-1) (-1))
-      (Derivation.quotientByIdeal d I (i + -1)
-        (Derivation.quotientByIdeal d I i (IdealQuotient.mk A I i x))) = 0
-  rw [Derivation.quotientByIdeal_mk, Derivation.quotientByIdeal_mk,
-    IdealQuotient.reindex_mk]
-  change IdealQuotient.mk A I (i + -2) (squareMap d i x) = 0
-  have hx : squareMap d i x = 0 :=
-    congrArg (fun f : HomogeneousMap A (-2) ↦ f i x) hd
-  rw [hx, map_zero]
 
 end Predifferential
 

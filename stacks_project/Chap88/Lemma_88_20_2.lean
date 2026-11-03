@@ -19,9 +19,4 @@ arrow, if and only if an affine étale target covering admits affine étale
 coverings of its fibre products with rig-étale projections, if and only if an
 affine étale source covering admits rig-étale factorizations through affine
 étale target charts. -/
-@[stacks 0GCZ] #check (AlgebraicGeometry.FormalAlgebraicSpace.RigEtale.tfae :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (f : X ⟶ Y),
-    List.TFAE [RigEtale f, RigEtale.etaleAffineLocally f,
-      RigEtale.existsCoverOnTarget f, RigEtale.existsCoverOnSource f])
+

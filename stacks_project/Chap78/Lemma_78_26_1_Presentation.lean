@@ -21,6 +21,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicSpace GroupoidAlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.inertiaPresentation :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S},
-    GroupoidAlgebraicSpace B → GroupoidAlgebraicSpace B)

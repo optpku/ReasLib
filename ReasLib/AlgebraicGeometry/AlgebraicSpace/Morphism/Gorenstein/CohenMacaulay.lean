@@ -19,9 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Gorenstein
 
-/-- A Gorenstein morphism of algebraic spaces is Cohen–Macaulay. -/
-instance instCohenMacaulay {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Gorenstein f] : CohenMacaulay f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Gorenstein

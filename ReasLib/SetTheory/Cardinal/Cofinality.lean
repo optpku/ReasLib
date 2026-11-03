@@ -18,7 +18,4 @@ universe u
 
 namespace Cardinal
 
-/-- Every cardinal is strictly below the cofinality of some ordinal in the same universe. -/
-theorem exists_ord_cof_gt (κ : Cardinal.{u}) : ∃ o : Ordinal.{u}, κ < o.cof := sorry
-
 end Cardinal

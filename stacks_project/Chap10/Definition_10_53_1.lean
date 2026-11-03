@@ -19,8 +19,3 @@ view are owned by `IsArtinianRing` and its reusable characterization theorem. -/
 @[stacks 00J5]
 #check @IsArtinianRing
 
-@[stacks 00J5]
-#check @IsArtinianRing.iff_ideal_antitone_chain_condition
-
-@[stacks 00J5 "descending-chain consequence"]
-#check @IsArtinianRing.antitone_chain_condition

@@ -44,22 +44,6 @@ noncomputable abbrev cochain (p : ℤ) :
 
 namespace cochain
 
-/-- Objectwise computation for the bounded-below graded-piece cochain functor. -/
-@[simp, stacks 05RZ "bounded-below finite filtered graded-piece cochain computation"]
-theorem obj (p : ℤ)
-    (K : CochainComplex.Plus (FilteredObject.Finite.category C)) :
-    (cochain C p).obj K =
-      ((FilteredObject.Finite.AssociatedGraded.functor C ⋙
-        GradedObject.eval p).mapCochainComplexPlus).obj K := sorry
-
-/-- Morphismwise computation for the bounded-below graded-piece cochain functor. -/
-@[simp, stacks 05RZ "bounded-below finite filtered graded-piece cochain computation"]
-theorem map (p : ℤ)
-    {K L : CochainComplex.Plus (FilteredObject.Finite.category C)} (f : K ⟶ L) :
-    (cochain C p).map f =
-      ((FilteredObject.Finite.AssociatedGraded.functor C ⋙
-        GradedObject.eval p).mapCochainComplexPlus).map f := sorry
-
 end cochain
 
 /-- Take the `p`-th associated-graded piece of a bounded-below finite filtered complex and pass
@@ -70,20 +54,6 @@ noncomputable abbrev homotopy (p : ℤ) :
   cochain C p ⋙ HomotopyCategory.Plus.quotient C
 
 namespace homotopy
-
-/-- Objectwise computation for the bounded-below graded-piece homotopy functor. -/
-@[simp, stacks 05RZ "bounded-below finite filtered graded-piece homotopy computation"]
-theorem obj (p : ℤ)
-    (K : CochainComplex.Plus (FilteredObject.Finite.category C)) :
-    (homotopy C p).obj K =
-      (HomotopyCategory.Plus.quotient C).obj ((cochain C p).obj K) := sorry
-
-/-- Morphismwise computation for the bounded-below graded-piece homotopy functor. -/
-@[simp, stacks 05RZ "bounded-below finite filtered graded-piece homotopy computation"]
-theorem map (p : ℤ)
-    {K L : CochainComplex.Plus (FilteredObject.Finite.category C)} (f : K ⟶ L) :
-    (homotopy C p).map f =
-      (HomotopyCategory.Plus.quotient C).map ((cochain C p).map f) := sorry
 
 end homotopy
 
@@ -102,18 +72,6 @@ noncomputable abbrev cochain :
 
 namespace cochain
 
-/-- Objectwise computation for the bounded-below finite filtered forgetful cochain functor. -/
-@[simp, stacks 05RZ "bounded-below finite filtered forgetful cochain computation"]
-theorem obj (K : CochainComplex.Plus (FilteredObject.Finite.category C)) :
-    (cochain C).obj K =
-      ((FilteredObject.Finite.Forget.functor C).mapCochainComplexPlus).obj K := sorry
-
-/-- Morphismwise computation for the bounded-below finite filtered forgetful cochain functor. -/
-@[simp, stacks 05RZ "bounded-below finite filtered forgetful cochain computation"]
-theorem map {K L : CochainComplex.Plus (FilteredObject.Finite.category C)} (f : K ⟶ L) :
-    (cochain C).map f =
-      ((FilteredObject.Finite.Forget.functor C).mapCochainComplexPlus).map f := sorry
-
 end cochain
 
 /-- Forget finite filtrations on bounded-below cochain complexes and pass to the bounded-below
@@ -124,18 +82,6 @@ noncomputable abbrev homotopy :
   cochain C ⋙ HomotopyCategory.Plus.quotient C
 
 namespace homotopy
-
-/-- Objectwise computation for the bounded-below finite filtered forgetful homotopy functor. -/
-@[simp, stacks 05RZ "bounded-below finite filtered forgetful homotopy computation"]
-theorem obj (K : CochainComplex.Plus (FilteredObject.Finite.category C)) :
-    (homotopy C).obj K =
-      (HomotopyCategory.Plus.quotient C).obj ((cochain C).obj K) := sorry
-
-/-- Morphismwise computation for the bounded-below finite filtered forgetful homotopy functor. -/
-@[simp, stacks 05RZ "bounded-below finite filtered forgetful homotopy computation"]
-theorem map {K L : CochainComplex.Plus (FilteredObject.Finite.category C)} (f : K ⟶ L) :
-    (homotopy C).map f =
-      (HomotopyCategory.Plus.quotient C).map ((cochain C).map f) := sorry
 
 end homotopy
 

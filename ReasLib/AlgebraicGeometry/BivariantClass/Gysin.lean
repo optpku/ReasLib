@@ -28,13 +28,6 @@ def HasGysinMap {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y) : Prop :=
 
 namespace HasGysinMap
 
-/-- A morphism has a Gysin map exactly when it admits explicit factorization data consisting
-of an immersion followed by a smooth morphism. -/
-theorem iff_exists {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y) :
-    HasGysinMap f ↔
-      ∃ (middle : Over S) (i : X ⟶ middle) (g : middle ⟶ Y),
-        IsImmersion i.left ∧ Smooth g.left ∧ i ≫ g = f := sorry
-
 end HasGysinMap
 
 end AlgebraicGeometry.BivariantClass

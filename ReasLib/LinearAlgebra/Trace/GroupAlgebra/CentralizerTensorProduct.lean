@@ -34,31 +34,4 @@ variable [IsScalarTower Λ (Λ[G]) M] [IsScalarTower Λ (Λ[Γ]) M]
 variable [Module.Finite Λ M] [Module.Projective Λ M]
 variable [IsRestrictionAlongInl Λ S M]
 
-/-- For compatible modules over a natural-number monoid extension, with `P`
-finite projective over `A[G]` and `M` finite projective over `Λ`, the centralizer
-trace of the diagonal action on `P ⊗[A] M` is the centralizer trace on `P`
-acting on the ordinary trace on `M`. The scalar action uses the identification
-`A♮ ≃+ A`, and `Λ` need not be commutative. -/
-theorem traceG_tmulEnd_smulEndZ (γ : Γ) :
-    traceG (Diagonal.tmulEnd A Λ (S.centralizer γ) P M
-        (smulEndZ S γ : Module.End (A[S.centralizer γ]) P)
-        (smulEndZ S γ : Module.End (Λ[S.centralizer γ]) M)) =
-      CommutatorQuotient.mkAddEquiv.symm
-          (traceG (smulEndZ S γ : Module.End (A[S.centralizer γ]) P)) •
-        (traceNatural (smulEnd γ : Module.End Λ M) : Λ♮) :=
-  sorry
-
-/-- If the centralizer trace of the monoid action on `P` is represented by
-`a : A`, then the centralizer trace of the diagonal action on `P ⊗[A] M`
-equals `a` acting on the ordinary trace of the monoid action on `M`. -/
-theorem traceG_tmulEnd_smulEndZ_mk (γ : Γ)
-    (a : A)
-    (ha : CommutatorQuotient.mk a =
-      traceG (smulEndZ S γ : Module.End (A[S.centralizer γ]) P)) :
-    traceG (Diagonal.tmulEnd A Λ (S.centralizer γ) P M
-        (smulEndZ S γ : Module.End (A[S.centralizer γ]) P)
-        (smulEndZ S γ : Module.End (Λ[S.centralizer γ]) M)) =
-      a • traceNatural (smulEnd γ : Module.End Λ M) :=
-  sorry
-
 end LinearMap.FiniteProjective

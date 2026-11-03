@@ -74,12 +74,6 @@ noncomputable abbrev baseAlgebra (m : MaximalSpectrum (K1 ⊗[K] L)) :
   RingHom.toAlgebra ((Ideal.Quotient.mk m.asIdeal).comp
     ((algebraMap L (K1 ⊗[K] L)).comp (algebraMap B L)))
 
-/-- The explicit target-DVR and fraction-field actions on a raw branch form a
-scalar tower. -/
-@[stacks 0EXY "raw tensor branch scalar tower"]
-theorem isScalarTower (m : MaximalSpectrum (K1 ⊗[K] L)) :
-    @IsScalarTower B L (ring m) hBL.toSMul
-      (fractionAlgebra m).toSMul (baseAlgebra m).toSMul := sorry
 -- Proof strategy: apply `IsScalarTower.of_algebraMap_eq'` and extensionalize on `b : B`.
 -- Unfold `fractionAlgebra` and `baseAlgebra`; both algebra maps are the same composite through
 -- `algebraMap B L`, `Algebra.TensorProduct.includeRight`, and `Ideal.Quotient.mk`, so the goal is
@@ -93,14 +87,6 @@ section RawRamification
 -- while presenting the source's raw tensor-product branches.
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
-/-- Lemma 15.115.9 (1) (0EXY): every branch of the raw tensor product is unramified over the
-target DVR when the finite separable source extension is unramified. -/
-@[stacks 0EXY "unramified raw tensor branches after DVR base change"]
-theorem IsUnramified.rawBranch
-    (hK1 : DVR.Field.IsUnramified A K K1) (m : MaximalSpectrum (K1 ⊗[K] L)) :
-    @DVR.Field.IsUnramified B L (RawBranch.ring m) _ _ _ _ _ _
-      (RawBranch.fieldInstance m) (RawBranch.baseAlgebra m)
-      (RawBranch.fractionAlgebra m) (RawBranch.isScalarTower m) := sorry
 -- Proof strategy: use separability to regard `K1 ⊗[K] L` as its reduced finite product of fields.
 -- The maximal quotient `m` selects one field factor.  Compare the integral closure of `B` in that
 -- factor with the corresponding normalization branch from
@@ -108,14 +94,6 @@ theorem IsUnramified.rawBranch
 -- to the `K1 / K` normalization, apply `hK1`, and transport residue separability and
 -- ramification-index one through the tensor comparison and localized DVR equivalences.
 
-/-- Lemma 15.115.9 (2) (0EXY): every branch of the raw tensor product is tamely ramified over
-the target DVR when the finite separable source extension is tamely ramified. -/
-@[stacks 0EXY "tamely ramified raw tensor branches after DVR base change"]
-theorem IsTamelyRamified.rawBranch
-    (hK1 : DVR.Field.IsTamelyRamified A K K1) (m : MaximalSpectrum (K1 ⊗[K] L)) :
-    @DVR.Field.IsTamelyRamified B L (RawBranch.ring m) _ _ _ _ _ _
-      (RawBranch.fieldInstance m) (RawBranch.baseAlgebra m)
-      (RawBranch.fractionAlgebra m) (RawBranch.isScalarTower m) := sorry
 -- Proof strategy: use the same maximal-factor and normalization-branch comparison as
 -- `IsUnramified.rawBranch`.  Specialize `hK1` on the contracted branch; residue-field separability
 -- is preserved by the branch equivalences, while the base-change ramification formula shows that
@@ -124,38 +102,12 @@ theorem IsTamelyRamified.rawBranch
 
 end RawRamification
 
-/-- Lemma 15.115.9 (1) (0EXY): every branch of the reduced tensor product is
-unramified over the target DVR when the finite separable source extension is
-unramified. -/
-@[stacks 0EXY "unramified branches after DVR base change"]
-theorem IsUnramified.branch
-    (hK1 : DVR.Field.IsUnramified A K K1)
-    (m : MaximalSpectrum (FieldExtension.TensorProduct.reduced K L K1)) :
-    let F := FieldExtension.TensorProduct.reduced K L K1 ⧸ m.asIdeal
-    let _ : Field F := Ideal.Quotient.field m.asIdeal
-    let _ : Algebra B F := inferInstance
-    let _ : Algebra L F := inferInstance
-    let _ : IsScalarTower B L F := inferInstance
-    DVR.Field.IsUnramified B L F := sorry
 -- Proof strategy: pull `m` back through
 -- `FieldExtension.TensorProduct.tensorEquivReduced` to a maximal ideal of `K1 ⊗[K] L`.  The induced
 -- quotient algebra equivalence identifies the packaged reduced branch with `RawBranch.ring` and
 -- respects the `B`- and `L`-algebra maps.  Transport `IsUnramified.rawBranch hK1` across this
 -- equivalence using invariance of integral closure branches, residue fields, and ramification index.
 
-/-- Lemma 15.115.9 (2) (0EXY): every branch of the reduced tensor product is
-tamely ramified over the target DVR when the finite separable source extension
-is tamely ramified. -/
-@[stacks 0EXY "tamely ramified branches after DVR base change"]
-theorem IsTamelyRamified.branch
-    (hK1 : DVR.Field.IsTamelyRamified A K K1)
-    (m : MaximalSpectrum (FieldExtension.TensorProduct.reduced K L K1)) :
-    let F := FieldExtension.TensorProduct.reduced K L K1 ⧸ m.asIdeal
-    let _ : Field F := Ideal.Quotient.field m.asIdeal
-    let _ : Algebra B F := inferInstance
-    let _ : Algebra L F := inferInstance
-    let _ : IsScalarTower B L F := inferInstance
-    DVR.Field.IsTamelyRamified B L F := sorry
 -- Proof strategy: pull `m` back through the same canonical tensor-reduction equivalence as in
 -- `IsUnramified.branch`, use the induced quotient algebra equivalence to identify all scalar
 -- actions, and transport `IsTamelyRamified.rawBranch hK1`.  Residue separability and the

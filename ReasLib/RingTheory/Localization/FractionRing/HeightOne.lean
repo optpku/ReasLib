@@ -39,11 +39,4 @@ abbrev localizationSubalgebra
   Localization.subalgebra.ofField K p.asIdeal.primeCompl
     p.asIdeal.primeCompl_le_nonZeroDivisors
 
-/-- An `(S₂)` domain is the intersection of its height-one localizations in any chosen fraction
-field. -/
-@[stacks 031T "intersection of height-one localizations"]
-theorem iInf_localization_eq_bot
-    [R ⊧ (S₂)] (K : Type v) [Field K] [Algebra R K] [IsFractionRing R K] :
-    (⨅ p : PrimeSpectrum.HeightOne R, p.localizationSubalgebra K) = ⊥ := sorry
-
 end PrimeSpectrum.HeightOne

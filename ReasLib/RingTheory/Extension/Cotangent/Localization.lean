@@ -28,12 +28,4 @@ variable {A : Type u} {Aₛ : Type v} {B : Type w}
 variable [CommRing A] [CommRing Aₛ] [CommRing B]
 variable [Algebra A B]
 
-/-- Lemma 10.134.11, tag `07BS`: localizing the source algebra induces a
-bijective canonical map on first cotangent homology. -/
-@[stacks 07BS]
-theorem map_bijective_of_isLocalization_source
-    (S : Submonoid A) [Algebra A Aₛ] [IsLocalization S Aₛ] [Algebra Aₛ B]
-    [IsScalarTower A Aₛ B] :
-    Function.Bijective (map A Aₛ B B) := sorry
-
 end Algebra.H1Cotangent

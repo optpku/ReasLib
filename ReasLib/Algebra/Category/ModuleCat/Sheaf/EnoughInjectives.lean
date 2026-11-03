@@ -25,11 +25,4 @@ universe u v w
 
 namespace SheafOfModules
 
-/-- Sheaves of modules have enough injectives if the site's objects and morphisms
-are small in the module universe and additive sheafification is available. -/
-instance enoughInjectives_of_siteUnivLE {C : Type u} [Category.{v} C]
-    {J : GrothendieckTopology C} [UnivLE.{max u v, w}]
-    [HasSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-    (O : Sheaf J RingCat.{w}) : EnoughInjectives (SheafOfModules.{w} O) := sorry
-
 end SheafOfModules

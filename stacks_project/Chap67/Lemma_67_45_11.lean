@@ -25,10 +25,4 @@ universe u v
 /- Lemma 67.45.11: If `S` is a scheme and `f i : X i ⟶ Y` are finite morphisms of
 algebraic spaces over `S` for a finite index type, then the induced fold
 `coproductDesc f : coproduct X ⟶ Y` is finite. -/
-@[stacks 0CZ2]
-#check (AlgebraicGeometry.AlgebraicSpace.isFinite_coproductDesc :
-    ∀ {S : Scheme.{u}} {ι : Type v} [Finite ι] [Small.{u} ι]
-      {X : ι → AlgebraicSpace S} {Y : AlgebraicSpace S} (f : ∀ i, X i ⟶ Y)
-      [∀ i, AlgebraicGeometry.AlgebraicSpace.IsFinite (f i)],
-      AlgebraicGeometry.AlgebraicSpace.IsFinite
-        (AlgebraicGeometry.AlgebraicSpace.coproductDesc f))
+

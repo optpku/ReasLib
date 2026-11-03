@@ -21,10 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An immersion of algebraic spaces is locally of finite type. -/
-@[stacks 06ED]
-instance locallyOfFiniteType_of_isImmersion {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [IsImmersion f] : LocallyOfFiniteType f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

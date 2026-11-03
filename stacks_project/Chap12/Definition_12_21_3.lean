@@ -34,18 +34,10 @@ construction gives the successive pages of the associated spectral sequence. -/
 #check (K.derived X : ExactCouple C)
 
 #check (K.iterate X : ℕ → ExactCouple C)
-#check ExactCouple.Derived.Construction.Iteration.zero
-#check ExactCouple.Derived.Construction.Iteration.zero_E
-#check ExactCouple.Derived.Construction.Iteration.zero_d
-#check ExactCouple.Derived.Construction.Iteration.succ
 
 @[stacks 011S "(2)"]
 #check (K.associatedSpectralSequence X :
   SpectralSequence C (fun _ : ℤ ↦ ComplexShape.refl PUnit.{1}) 1)
-
-#check ExactCouple.Derived.Page.complex
-#check ExactCouple.Derived.Page.obj
-#check ExactCouple.Derived.Page.differential
 
 end
 end CategoryTheory

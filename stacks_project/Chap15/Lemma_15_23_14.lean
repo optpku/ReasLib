@@ -23,5 +23,4 @@ textbook entry without rebuilding its associated-prime proof.
 /- Lemma 15.23.14: a map from a finite module to a torsion-free module over a Noetherian domain
 is an isomorphism when, at each prime, it is locally an isomorphism or the source has depth at
 least two. -/
-@[stacks 0AV9 "Lemma 15.23.14"]
-#check @LinearMap.bijective_of_localized_bijective_or_depth_ge_two
+

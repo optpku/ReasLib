@@ -27,13 +27,4 @@ noncomputable section
 
 namespace RingedSite.Hom
 
-/-- The functor on cochain complexes induced by restricting module sheaves to a localized
-ringed site. -/
-@[stacks 04IX "restriction of complexes of module sheaves"]
-abbrev localizedRestrictionComplex.{z, u, v, w}
-    (X : RingedSite.{u, v, w}) (U : X.carrier) :
-    CochainComplex (ModuleCat.{z} X) ℤ ⥤
-      CochainComplex (ModuleCat.{z} (X.localization U)) ℤ :=
-  (localizedRestriction.{z} X U).mapHomologicalComplex (up ℤ)
-
 end RingedSite.Hom

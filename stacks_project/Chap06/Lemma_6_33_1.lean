@@ -16,5 +16,4 @@ members of an open cover glue uniquely to a global morphism. The textbook's `Typ
 formulation is the specialization of the canonical coefficient-generic local-Hom theorem; its
 overlap comparison uses the standard open-embedding restriction model rather than a parallel
 `TopCat.Sheaf.pullback` presentation. -/
-@[stacks 04TN]
-recall TopCat.Sheaf.OpenCover.LocalHom.existsUniqueGlobalHom
+

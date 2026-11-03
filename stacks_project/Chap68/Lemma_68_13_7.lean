@@ -27,16 +27,4 @@ open AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 68.13.7: A residual space at a point is isomorphic to the spectrum of
 a field if and only if the point has a monomorphic field-valued representative. -/
-@[stacks 0H1R] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsResidualSpace.exists_iso_spec_iff_existsMonoFieldValuedPoint :
-    ∀ {S : Scheme.{u}} {X Z : AlgebraicSpace S} {x : Points X}
-      (ι : Z ⟶ X) [IsResidualSpace ι x],
-      (∃ (k : Type u) (_ : Field k) (σ : Spec (.of k) ⟶ S),
-          Nonempty (Z ≅ ofOver (Over.mk σ))) ↔
-        existsMonoFieldValuedPoint X x)
 
-#check (AlgebraicGeometry.AlgebraicSpace.IsResidualSpace.exists_iso_spec_of_isDecent :
-  ∀ {S : Scheme.{u}} {X Z : AlgebraicSpace S} [IsDecent X] {x : Points X}
-    (ι : Z ⟶ X) [IsResidualSpace ι x],
-    ∃ (k : Type u) (_ : Field k) (σ : Spec (.of k) ⟶ S),
-      Nonempty (Z ≅ ofOver (Over.mk σ)))

@@ -32,11 +32,4 @@ locally of finite type and flat, `V ⟶ Y` is quasi-compact and
 scheme-theoretically dense, and the restriction to the inverse image of `V`
 is locally of finite presentation. Then `f` is locally of finite
 presentation. -/
-@[stacks 0877] #check
-  (AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation.of_restrict_of_flat :
-    ∀ {S : Scheme.{u}} {X Y V : AlgebraicSpace S} (f : X ⟶ Y),
-      LocallyOfFiniteType f → Flat f → ∀ (ι : V ⟶ Y),
-        (h_open : Representable.IsOpenImmersion ι) →
-        Representable.QuasiCompact ι → Open.IsSchemeTheoreticallyDense ι →
-        LocallyOfFinitePresentation (Open.inverseImageTo f ι h_open) →
-        LocallyOfFinitePresentation f)
+

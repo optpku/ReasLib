@@ -29,11 +29,4 @@ namespace CategoryTheory.DerivedCategory.Product
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{wD} C]
 
-/-- Localization to the derived category preserves a product of K-injective cochain
-complexes. -/
-@[stacks 0BK6, stacks 07D9 "termwise K-injective product model"]
-instance q_preservesProduct_of_kInjective {J : Type uJ}
-    (I : J → CochainComplex C ℤ) [HasProduct I] [∀ j, (I j).IsKInjective] :
-    PreservesLimit (Discrete.functor I) DerivedCategory.Q := sorry
-
 end CategoryTheory.DerivedCategory.Product

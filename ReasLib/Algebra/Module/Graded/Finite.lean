@@ -27,17 +27,4 @@ variable {ι : Type x} [DecidableEq ι] [AddMonoid ι]
 variable {R : Type u} [CommRing R]
 variable {A : Type v} [Ring A] [Algebra R A]
 
-/-- The object property of left graded modules whose underlying `A`-module is finitely generated. -/
-@[stacks 052N "finitely generated left graded module object property"]
-def isFG (𝒜 : ι → Submodule R A) [GradedAlgebra 𝒜]
-    (κ : Type x := ι) [DecidableEq κ] [AddAction ι κ] :
-    CategoryTheory.ObjectProperty (Left.{x, w, v, u} 𝒜 κ) :=
-  fun M ↦ Module.Finite A M
-
-/-- The full subcategory of finitely generated left graded modules. -/
-@[stacks 052N "category of finitely generated left graded modules"]
-abbrev FG (𝒜 : ι → Submodule R A) [GradedAlgebra 𝒜]
-    (κ : Type x := ι) [DecidableEq κ] [AddAction ι κ] :=
-  (isFG.{x, w, v, u} (κ := κ) 𝒜).FullSubcategory
-
 end GradedModule.Left

@@ -27,10 +27,4 @@ universe u
 A locally finitely presented morphism is flat on an open neighborhood of the support of a
 relative effective Cartier divisor.
 -/
-@[stacks 062V] #check
-  (AlgebraicGeometry.IsRelativeEffectiveCartierDivisor.exists_flat_openContaining_support_of_locallyOfFinitePresentation :
-    ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (D : X.IdealSheafData)
-      [AlgebraicGeometry.IsRelativeEffectiveCartierDivisor f D]
-      [AlgebraicGeometry.LocallyOfFinitePresentation f],
-      ∃ U : X.Opens, (D.support : Set X) ⊆ (U : Set X) ∧
-        AlgebraicGeometry.Flat (U.ι ≫ f))
+

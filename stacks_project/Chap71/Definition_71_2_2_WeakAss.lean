@@ -22,8 +22,3 @@ open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.weakAss :
-  {S : Scheme.{u}} → (X : AlgebraicSpace S) → Set (Points X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.weakAss :
-  {S : Scheme.{u}} → {X : AlgebraicSpace S} → X.Modules → Set (Points X))

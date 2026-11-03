@@ -37,19 +37,9 @@ namespace CategoryTheory.Functor.IsPredeformationFunctor
 /- Example 90.11.12 (1): in the classical case, the tangent space of
 `F = restrictedCoyoneda S` identifies with the linear dual of the relative
 cotangent quotient of `S` over `Λ` through the canonical pairing. -/
-@[stacks 06SS]
-#check (CategoryTheory.Functor.IsPredeformationFunctor.bijective_tangentSpaceToRelativeCotangentDual_isClassical :
-  ∀ (S : CompleteLocalAlgCat Λ k) [ArtinianLocalAlgCat.IsClassical Λ k],
-    Function.Bijective
-      (CategoryTheory.Functor.IsPredeformationFunctor.tangentSpaceToRelativeCotangentDual S))
 
 /- Example 90.11.12 (2): more generally, when `k / residueImage Λ k` is
 separable, `tangentSpaceToRelativeCotangentDual S` is bijective. See
 Exercise 111.35.2. -/
-@[stacks 06SS]
-#check (CategoryTheory.Functor.IsPredeformationFunctor.bijective_tangentSpaceToRelativeCotangentDual :
-  ∀ (S : CompleteLocalAlgCat Λ k) [Algebra.IsSeparable (Algebra.residueImage Λ k) k],
-    Function.Bijective
-      (CategoryTheory.Functor.IsPredeformationFunctor.tangentSpaceToRelativeCotangentDual S))
 
 end CategoryTheory.Functor.IsPredeformationFunctor

@@ -106,43 +106,6 @@ theorem cover_faithfullyFlat : (invariantField X x).subtype.FaithfullyFlat := by
 /-- The actual Čech pair of the displayed field cover. -/
 abbrev cech := pullback (cover X x) (cover X x)
 
-/-- Both projections agree on the equalizer subfield by its definition.
-Spec–Γ adjunction turns this ring equality into the displayed scheme equality. -/
-theorem projection_cover_eq :
-    (leftProjection X x).left ≫ cover X x =
-      (rightProjection X x).left ≫ cover X x := by
-  sorry
-
-/-- The fixed map from the actual self-relation to the actual field Čech pair. -/
-def relationComparison : (relation X x).left ⟶ cech X x :=
-  pullback.lift (leftProjection X x).left (rightProjection X x).left
-    (projection_cover_eq X x)
-
-theorem relationComparison_fst :
-    relationComparison X x ≫ pullback.fst (cover X x) (cover X x) =
-      (leftProjection X x).left := pullback.lift_fst _ _ _
-
-theorem relationComparison_snd :
-    relationComparison X x ≫ pullback.snd (cover X x) (cover X x) =
-      (rightProjection X x).left := pullback.lift_snd _ _ _
-
-/-- Effectiveness for this fixed field relation in the quasi-separated
-range. A monomorphic residue representative k exists mathematically by
-Stacks 68.4.5/68.5.1; any representative K factors through it, so R is
-Spec(K tensor_k K). Faithfully flat descent identifies k with the displayed
-equalizer subfield. This justifies this map's IsIso without selecting k. -/
-theorem relationComparison_isIso : IsIso (relationComparison X x) := by
-  sorry
-
-/-- The base map descends along the invariant-field cover. In the
-quasi-separated range the original relation is the effective equivalence
-relation of this field cover; equality therefore holds on the displayed
-Čech pair. This is a law of the specified maps. -/
-theorem base_coherence :
-    pullback.fst (cover X x) (cover X x) ≫ (representative X x).structureHom =
-      pullback.snd (cover X x) (cover X x) ≫ (representative X x).structureHom := by
-  sorry
-
 /-- Restriction of actual scheme morphisms to the actual faithfully flat cover. -/
 def baseRestriction : (Spec (.of (K X x)) ⟶ S) →
     {h : Spec (.of (representative X x).K) ⟶ S //
@@ -151,79 +114,5 @@ def baseRestriction : (Spec (.of (K X x)) ⟶ S) →
   ⟨cover X x ≫ h, by
     simpa only [Category.assoc] using
       congrArg (fun a ↦ a ≫ h) (pullback.condition (f := cover X x) (g := cover X x))⟩
-
-/-- Schemes are fpqc sheaves, so this FIXED restriction map is bijective. -/
-theorem baseRestriction_bijective : Function.Bijective (baseRestriction X x) := by
-  sorry
-
-def baseEquiv := Equiv.ofBijective (baseRestriction X x) (baseRestriction_bijective X x)
-
-/-- The descended base morphism is the inverse of actual restriction. -/
-def structureHom : Spec (.of (K X x)) ⟶ S :=
-  (baseEquiv X x).symm ⟨(representative X x).structureHom, base_coherence X x⟩
-
-theorem cover_structureHom : cover X x ≫ structureHom X x = (representative X x).structureHom :=
-  congrArg Subtype.val ((baseEquiv X x).apply_symm_apply _)
-
-abbrev fieldOver : Over S := Over.mk (structureHom X x)
-
-def coverOver : (representative X x).overObj ⟶ fieldOver X x :=
-  Over.homMk (cover X x) (cover_structureHom X x)
-
-/-- Actual compatibility on the Čech pair over S. -/
-def Compatible (h : yoneda.obj (representative X x).overObj ⟶ X.functorOfPoints) : Prop :=
-  yoneda.map (pullback.fst (coverOver X x) (coverOver X x)) ≫ h =
-    yoneda.map (pullback.snd (coverOver X x) (coverOver X x)) ≫ h
-
-theorem representative_compatible : Compatible X x (representative X x).hom := by
-  sorry
-
-/-- Restriction of maps from the actual invariant-field spectrum to X. -/
-def restriction : (yoneda.obj (fieldOver X x) ⟶ X.functorOfPoints) →
-    {h : yoneda.obj (representative X x).overObj ⟶ X.functorOfPoints // Compatible X x h} :=
-  fun h ↦ ⟨yoneda.map (coverOver X x) ≫ h, by
-    dsimp [Compatible]
-    rw [← Category.assoc, ← Category.assoc, ← Functor.map_comp, ← Functor.map_comp,
-      pullback.condition]⟩
-
-/-- Algebraic spaces satisfy fpqc descent; the fixed cover is faithfully
-flat and affine. This is a property of the displayed restriction map. -/
-theorem restriction_bijective : Function.Bijective (restriction X x) := by
-  sorry
-
-def restrictionEquiv := Equiv.ofBijective (restriction X x) (restriction_bijective X x)
-
-/-- The actual map Spec K₀ → X obtained by descending the specified representative. -/
-def hom : yoneda.obj (fieldOver X x) ⟶ X.functorOfPoints :=
-  (restrictionEquiv X x).symm ⟨(representative X x).hom, representative_compatible X x⟩
-
-theorem cover_hom : yoneda.map (coverOver X x) ≫ hom X x = (representative X x).hom :=
-  congrArg Subtype.val ((restrictionEquiv X x).apply_symm_apply _)
-
-def point : FieldValuedPoint X :=
-  FieldValuedPoint.of (K X x) (structureHom X x) (hom X x)
-
-/-- The effective field-relation theorem says this specified descended map
-is the residual monomorphism. Quasi-separatedness makes it quasi-compact. -/
-theorem point_mono : Mono (point X x).hom := by sorry
-theorem point_quasiCompact : AlgebraicSpace.QuasiCompact (point X x).hom := by sorry
-/-- The actual cover is a factorization of the old representative through
-the constructed point, using the two proved cover equations. -/
-def coverFactorization : FieldValuedPoint.Factorization (representative X x) (point X x) where
-  schemeHom := cover X x
-  fac_structure := cover_structureHom X x
-  fac_hom := cover_hom X x
-
-theorem point_class : Points.mk (point X x) = x := by
-  have h : Points.mk (point X x) = Points.mk (representative X x) :=
-    Quotient.sound ⟨{
-      point := representative X x
-      left := coverFactorization X x
-      right := FieldValuedPoint.Factorization.refl (representative X x) }⟩
-  exact h.trans (Quotient.out_eq x)
-
-/-- Decency receives explicit point data, not an admitted existential witness. -/
-theorem decent : AlgebraicSpace.IsDecent X where
-  exists_quasiCompact_mono x := ⟨point X x, point_quasiCompact X x, point_mono X x, point_class X x⟩
 
 end AlgebraicGeometry.AlgebraicSpace.ResidualPoint

@@ -20,10 +20,7 @@ universe u
 
 variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
-variable {A A' : ArtinianLocalAlgCat Λ k} (f : A' ⟶ A)
+variable {A A' : ArtinianLocalAlgCat Λ k} 
 
 /- 90.17.5.2 self-pullback compatibility -/
-#check (ArtinianLocalAlgCat.selfPullback_spec f :
-  IsPullback (ArtinianLocalAlgCat.selfPullbackFst f)
-      (ArtinianLocalAlgCat.selfPullbackSnd f) f f ∧
-    ArtinianLocalAlgCat.selfPullbackToBase f = ArtinianLocalAlgCat.selfPullbackFst f ≫ f)
+

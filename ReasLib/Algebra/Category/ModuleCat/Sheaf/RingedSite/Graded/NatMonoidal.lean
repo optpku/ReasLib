@@ -36,36 +36,4 @@ variable [HasWeakSheafify J AddCommGrpCat.{w}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable (O : Sheaf J CommRingCat.{w})
 
-/-- The canonical monoidal structure on naturally graded module sheaves. -/
-@[stacks 0FQW "canonical tensor product on naturally graded module sheaves"]
-noncomputable abbrev monoidalCategory :
-    MonoidalCategory
-      (GradedObject ℕ (ringedSiteModuleCategory.{u, v, w, w} J O)) :=
-  CategoryTheory.GradedObject.monoidalCategory
-    (I := ℕ) (C := ringedSiteModuleCategory.{u, v, w, w} J O)
-
-/-- Typeclass-search bridge to the canonical monoidal structure on naturally graded module
-sheaves. -/
-@[stacks 0FQW "monoidal instance for naturally graded module sheaves"]
-noncomputable instance instMonoidalCategory :
-    MonoidalCategory
-      (GradedObject ℕ (ringedSiteModuleCategory.{u, v, w, w} J O)) :=
-  monoidalCategory O
-
-/-- The canonical symmetric structure on naturally graded module sheaves. -/
-@[stacks 0FQW "canonical symmetry on naturally graded module sheaves"]
-noncomputable abbrev symmetricCategory :
-    SymmetricCategory
-      (GradedObject ℕ (ringedSiteModuleCategory.{u, v, w, w} J O)) :=
-  CategoryTheory.GradedObject.symmetricCategory
-    (I := ℕ) (C := ringedSiteModuleCategory.{u, v, w, w} J O)
-
-/-- Typeclass-search bridge to the canonical symmetric structure on naturally graded module
-sheaves. -/
-@[stacks 0FQW "symmetric instance for naturally graded module sheaves"]
-noncomputable instance instSymmetricCategory :
-    SymmetricCategory
-      (GradedObject ℕ (ringedSiteModuleCategory.{u, v, w, w} J O)) :=
-  symmetricCategory O
-
 end SheafOfModules.RingedSite.NatGraded

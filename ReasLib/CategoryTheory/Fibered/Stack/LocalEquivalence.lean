@@ -30,16 +30,6 @@ variable {p₁ : S₁ ⥤ C} {p₂ : S₂ ⥤ C}
 
 namespace CartesianBasedFunctor
 
-/-- Lemma 8.4.8 (tag 046N), in its heterogeneous cartesian form: a fully faithful cartesian
-functor between stacks is an equivalence over the base exactly when it is locally essentially
-surjective on fiber objects. -/
-@[stacks 046N "heterogeneous cartesian form"]
-theorem isEquivalence_iff_locallyEssentiallySurjective
-    {J : GrothendieckTopology C} (F : CartesianBasedFunctor p₁ p₂)
-    [IsStack.OnSite J p₁] [IsStack.OnSite J p₂]
-    (hF : Nonempty F.toFunctor.FullyFaithful) :
-    F.toBasedFunctor.IsEquivalence ↔ F.LocallyEssentiallySurjective J := sorry
-
 end CartesianBasedFunctor
 
 end CategoryTheory

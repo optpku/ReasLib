@@ -23,9 +23,6 @@ namespace FiberedCategoryOver.Groupoids
 representable when every base change along a morphism from a slice fibration is representable.
 The reusable owner is the morphism property `relativelyRepresentable` in the ordinary fixed
 bicategory. -/
-@[stacks 02Y7]
-#check (relativelyRepresentable (C := C) :
-  MorphismProperty (Groupoids C))
 
 end FiberedCategoryOver.Groupoids
 

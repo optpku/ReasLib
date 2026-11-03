@@ -15,5 +15,4 @@ import StacksCheckRecall
 compatible inverse system of sheaves, the canonical map
 `colim_{a : j ⟶ i} 𝓕ⱼ(fₐ⁻¹(Uᵢ)) ⟶ (colimⱼ pⱼ⁻¹ 𝓕ⱼ)(pᵢ⁻¹(Uᵢ))`
 is an isomorphism for every quasi-compact open `Uᵢ ⊆ F.obj i`. -/
-@[stacks 0A33]
-recall TopCat.Sheaf.InverseLimit.SheafSystem.projectionOpenSectionsComparison_isIso
+

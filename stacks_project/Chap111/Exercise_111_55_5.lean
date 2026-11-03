@@ -29,10 +29,6 @@ the points represented by `3 × 3` rank-one matrices. -/
       closedPointOfMatrix k '' rankOneMatrices k)
 
 /- Exercise 111.55.5 (2): the rank-one locus is irreducible. -/
-@[stacks 07DJ] #check (AlgebraicGeometry.AffineSpace.isIrreducible_rankOneLocus :
-  ∀ (k : Type u) [Field k] [IsAlgClosed k], IsIrreducible (rankOneLocus k))
 
 /- Exercise 111.55.5 (3): the rank-one locus has dimension `5`. -/
-@[stacks 07DJ] #check (AlgebraicGeometry.AffineSpace.topologicalKrullDim_rankOneLocus :
-  ∀ (k : Type u) [Field k] [IsAlgClosed k],
-    topologicalKrullDim (rankOneLocus k : Set (AffineSpaceOverField k 9)) = (5 : WithBot ℕ∞))
+

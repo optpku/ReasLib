@@ -37,11 +37,6 @@ noncomputable abbrev mulByInt (A : SchemeOverField k) [GrpObj A] (d : ℤ) :
     A.left ⟶ A.left :=
   ((𝟙 A) ^ d).left
 
-/-- Signed multiplication by a nonnegative integer agrees with the natural-number
-multiplication map. -/
-theorem mulByInt_natCast (A : SchemeOverField k) [GrpObj A] (n : ℕ) :
-    mulByInt A (n : ℤ) = mulBy A n := sorry
-
 end AlgebraicGeometry.SchemeOverField
 
 namespace AlgebraicGeometry.AbelianVariety

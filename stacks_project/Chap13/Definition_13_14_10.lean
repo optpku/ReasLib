@@ -26,6 +26,3 @@ pointwise definedness together with invertibility of the identity denominator co
 
 @[stacks 05SX] #check @CategoryTheory.Functor.LeftDerived.ComputesAt.objects
 
-@[stacks 05SX] #check @CategoryTheory.Functor.RightDerived.ComputesAt.iff
-
-@[stacks 05SX] #check @CategoryTheory.Functor.LeftDerived.ComputesAt.iff

@@ -41,37 +41,4 @@ variable [∀ X : D₁, (F.obj X).IsTriangulated]
 variable [∀ Y : D₂, (F.flip.obj Y).CommShift ℤ]
 variable [∀ Y : D₂, (F.flip.obj Y).IsTriangulated]
 
-/-- Relations in the first variable vanish under the raw family of K₀ maps
-induced by a bifunctor that is triangulated in both variables. -/
-theorem relations_le_ker :
-    relations D₁ ≤
-      (FreeAbelianGroup.lift fun X ↦ TriangulatedK0.map (F.obj X)).ker := sorry
-
-/-- Stacks 0FCT: a bifunctor triangulated in each variable induces a
-biadditive map on triangulated zeroth Grothendieck groups. -/
-@[stacks 0FCT]
-def map : TriangulatedK0 D₁ →+ TriangulatedK0 D₂ →+ TriangulatedK0 D₃ :=
-  TriangulatedK0.lift
-    (fun X ↦ TriangulatedK0.map (F.obj X)) (relations_le_ker F)
-
-/-- Fixing an object class in the first variable recovers the K₀ map induced
-by the corresponding one-variable functor. -/
-@[simp]
-theorem map_of_left (X : D₁) :
-    map F (TriangulatedK0.of X) = TriangulatedK0.map (F.obj X) := sorry
-
-/-- The bifunctorial map sends a pair of object classes to the class of the
-bifunctor value. -/
-@[stacks 0FCT, simp]
-theorem map_of (X : D₁) (Y : D₂) :
-    map F (TriangulatedK0.of X) (TriangulatedK0.of Y) =
-      TriangulatedK0.of ((F.obj X).obj Y) := sorry
-
-/-- Fixing an object class in the second variable recovers the K₀ map induced
-by the flipped one-variable functor. -/
-@[simp]
-theorem flip_map_of (Y : D₂) :
-    AddMonoidHom.flip (map F) (TriangulatedK0.of Y) =
-      TriangulatedK0.map (F.flip.obj Y) := sorry
-
 end CategoryTheory.TriangulatedK0.Bifunctor

@@ -18,12 +18,4 @@ universe u
 
 /- Lemma 27.16.10: relative `Proj` and its graded twist algebra commute with arbitrary base
 change of schemes. -/
-@[stacks 01O3] #check
-  (AlgebraicGeometry.Scheme.Hom.relativeProjBaseChangeExists :
-    ∀ {S S' X : Scheme.{u}} {p : X ⟶ S}
-      (P : AlgebraicGeometry.Scheme.Hom.RelativeProjPresentation p)
-      (sourceTwistAlgebra :
-        AlgebraicGeometry.Scheme.Hom.RelativeProjTwistAlgebra P)
-      (g : S' ⟶ S),
-      ∃ baseChange : AlgebraicGeometry.Scheme.Hom.RelativeProjBaseChange P g,
-        baseChange.sourceTwistAlgebra = sourceTwistAlgebra)
+

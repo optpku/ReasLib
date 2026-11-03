@@ -56,12 +56,5 @@ variable (A : CochainDGAlgebra.{u, w} R) (B : CochainDGAlgebra.{u, x} R)
 
 /- Definition 22.28.1 (3) (0FQH): DG `(A, B)`-bimodules are right DG modules over the
 enveloping DGA `A.opposite ⊗[R] B`. -/
-@[stacks 0FQH "differential graded bimodules"] #check
-  (DifferentialGradedBimodule.{u, v, w, x} A B : Type _)
-
-#check @DifferentialGradedBimodule.toLeftModule
-#check @DifferentialGradedBimodule.toRightModule
-#check @DifferentialGradedBimodule.forgetToLeftModule
-#check @DifferentialGradedBimodule.forgetToRightModule
 
 end DifferentialGraded

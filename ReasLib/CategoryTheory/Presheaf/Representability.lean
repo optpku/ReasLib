@@ -25,10 +25,4 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Definition 26.15.1: a presheaf is representable exactly when it is
-isomorphic to the Yoneda presheaf of an object. -/
-@[stacks 01JG]
-theorem isRepresentable_iff_exists_yoneda_obj_iso (F : Cᵒᵖ ⥤ Type v) :
-    F.IsRepresentable ↔ ∃ X : C, IsIsomorphic (yoneda.obj X) F := sorry
-
 end CategoryTheory

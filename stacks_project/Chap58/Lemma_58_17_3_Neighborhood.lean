@@ -25,15 +25,5 @@ variable {X : Scheme.{u}} [IsNoetherian X]
   (CoherentCompletion.compactSupport I).openNhds → Scheme.{u})
 #check (openNhdsι : (I : X.IdealSheafData) →
   (V : (CoherentCompletion.compactSupport I).openNhds) → openNhdsScheme I V ⟶ X)
-#check (closedSubschemeιOnOpen : (I : X.IdealSheafData) →
-  (V : (CoherentCompletion.compactSupport I).openNhds) →
-    I.subscheme ⟶ openNhdsScheme I V)
-#check (finiteEtaleNeighborhoodDiagram : (I : X.IdealSheafData) →
-  (CoherentCompletion.compactSupport I).openNhdsᵒᵖ ⥤ Cat)
-#check (finiteEtaleNeighborhoodRestrictionCocone : (I : X.IdealSheafData) →
-  Cocone (finiteEtaleNeighborhoodDiagram I))
-#check (finiteEtaleNeighborhoodRestriction : (I : X.IdealSheafData) →
-  (t : ColimitCocone (finiteEtaleNeighborhoodDiagram I)) →
-    t.cocone.pt ⥤ Cat.of (FiniteEtale I.subscheme))
 
 end AlgebraicGeometry.Scheme

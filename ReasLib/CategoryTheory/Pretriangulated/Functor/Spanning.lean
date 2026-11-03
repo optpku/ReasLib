@@ -27,17 +27,4 @@ variable [∀ i : ℤ, (shiftFunctor C i).Additive]
 variable [∀ i : ℤ, (shiftFunctor D i).Additive]
 variable [Pretriangulated C] [Pretriangulated D]
 
-/-- An exact functor with both adjoints is fully faithful when a set of objects detects zero
-objects from both shifted Hom directions and shifted Homs between those objects are preserved
-bijectively. -/
-theorem fullyFaithful_of_spanning (F : C ⥤ D) [F.CommShift ℤ] [F.IsTriangulated]
-    [F.IsLeftAdjoint] [F.IsRightAdjoint] (S : Set C)
-    (h_right_orthogonal : ∀ K : C,
-      (∀ (E : C), E ∈ S → ∀ (i : ℤ) (f : E ⟶ K⟦i⟧), f = 0) → IsZero K)
-    (h_left_orthogonal : ∀ K : C,
-      (∀ (E : C), E ∈ S → ∀ (i : ℤ) (f : K ⟶ E⟦i⟧), f = 0) → IsZero K)
-    (h_shiftedHom : ∀ (E E' : C), E ∈ S → E' ∈ S → ∀ i : ℤ,
-      Function.Bijective (fun f : E ⟶ E'⟦i⟧ ↦ ShiftedHom.map f F)) :
-    Nonempty F.FullyFaithful := sorry
-
 end CategoryTheory.Functor

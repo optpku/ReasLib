@@ -26,6 +26,3 @@ open CategoryTheory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Radicial :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S},
-    (X ⟶ Y) → Prop)

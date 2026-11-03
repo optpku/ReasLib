@@ -27,11 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- For a locally finite type morphism, the support of the zeroth Fitting ideal sheaf of its
-relative differentials is exactly the locus where the morphism is not unramified. -/
-theorem fittingIdealSheaf_differentials_support_eq_nonUnramifiedAtLocus
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] :
-    ((Scheme.fittingIdealSheaf (Ω[f.toShHom]) 0).support : Set X) =
-      {x : X | ¬ f.UnramifiedAt x} := sorry
-
 end AlgebraicGeometry.Scheme.Hom

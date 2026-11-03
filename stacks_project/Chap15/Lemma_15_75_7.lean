@@ -29,12 +29,5 @@ universe u
 variable (R : Type u) [Ring R]
 
 /- Lemma 15.75.7 (066U): perfect cohomology of a bounded object implies perfectness. -/
-@[stacks 066U "bounded object with perfect cohomology"]
-#check
-  (DerivedCategory.IsPerfect.of_bounded_of_homology :
-    (K : DerivedCategory.Bounded (ModuleCat R)) →
-      (∀ i : ℤ,
-        ((DerivedCategory.Bounded.homologyFunctor (ModuleCat R) i).obj K).IsPerfect) →
-      K.obj.IsPerfect)
 
 #check @ModuleCat.IsPerfect

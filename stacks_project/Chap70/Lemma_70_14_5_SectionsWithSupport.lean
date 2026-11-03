@@ -28,17 +28,7 @@ open AlgebraicGeometry.AlgebraicSpace AlgebraicGeometry.AlgebraicSpace.Modules
 universe u
 
 variable {S : Scheme.{u}} {X U : AlgebraicSpace S}
-variable (ι : U ⟶ X) [IsOpenImmersion ι] (F : X.Modules)
+variable (ι : U ⟶ X) [IsOpenImmersion ι] 
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.sectionsWithSupportFunctor ι :
-  X.Modules ⥤ X.Modules)
+variable [QuasiCompact ι] 
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.sectionsWithSupportIn ι F : X.Modules)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.sectionsWithSupportInι ι F :
-  sectionsWithSupportIn ι F ⟶ F)
-
-variable [QuasiCompact ι] [F.IsQuasicoherent]
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.sectionsWithSupportIn_isQuasicoherent ι F :
-  (sectionsWithSupportIn ι F).IsQuasicoherent)

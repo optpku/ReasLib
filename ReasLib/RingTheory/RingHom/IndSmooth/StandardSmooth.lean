@@ -35,12 +35,6 @@ abbrev IndStandardSmooth (f : R →+* A) : Prop :=
 
 namespace IndSmooth
 
-/-- Every ind-smooth ring homomorphism is ind-standard-smooth. -/
-@[stacks 07CI]
-theorem indStandardSmooth {f : R →+* A}
-    (h : f.IndSmooth) :
-    f.IndStandardSmooth := sorry
-
 end IndSmooth
 
 end RingHom

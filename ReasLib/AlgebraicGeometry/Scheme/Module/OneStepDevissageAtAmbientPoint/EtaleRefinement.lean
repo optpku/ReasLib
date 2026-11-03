@@ -280,40 +280,6 @@ def ofComponents (D : OneStepDevissageAtAmbientPoint X F x)
   auxiliaryPoint := auxiliaryPoint
   modulePullbackIso := modulePullbackIso
 
-/-- The refined source map preserves its point and forms the prescribed commutative
-square over `S`. -/
-theorem source_spec {D : OneStepDevissageAtAmbientPoint X F x}
-    {square : Scheme.EtaleNeighborhood.Elementary.RefinementSquare
-      D.toOneStepDevissage.Y.hom D.y}
-    (R : EtaleRefinement D square) :
-    R.p'' R.X''.obj.point = R.S''.obj.point ∧
-      CommSq R.X''.obj.toEtale.hom R.p'' X.hom
-        (R.S''.obj.toEtale.hom ≫ square.base.obj.toEtale.hom) := sorry
-
-/-- The open-model comparison sends its distinguished point to the prescribed points
-of the source and base neighbourhoods. -/
-theorem modelPoint_spec {D : OneStepDevissageAtAmbientPoint X F x}
-    {square : Scheme.EtaleNeighborhood.Elementary.RefinementSquare
-      D.toOneStepDevissage.Y.hom D.y}
-    (R : EtaleRefinement D square) :
-    (R.modelOpen ≫ pullback.fst square.map R.S''.obj.toEtale.hom)
-        (@OneStepDevissageAtAmbientPoint.y R.S''.obj.toEtale.left (Over.mk R.p'')
-          ((Scheme.Modules.pullback R.X''.obj.toEtale.hom).obj F)
-          R.refinedLocallyOfFiniteType R.refinedQuasicoherent R.refinedFiniteType
-          R.X''.obj.point R.refined) = square.source.obj.point ∧
-      (R.modelOpen ≫ pullback.snd square.map R.S''.obj.toEtale.hom)
-        (@OneStepDevissageAtAmbientPoint.y R.S''.obj.toEtale.left (Over.mk R.p'')
-          ((Scheme.Modules.pullback R.X''.obj.toEtale.hom).obj F)
-          R.refinedLocallyOfFiniteType R.refinedQuasicoherent R.refinedFiniteType
-          R.X''.obj.point R.refined) = R.S''.obj.point := sorry
-
 end EtaleRefinement
-
-/-- Every pointed elementary étale refinement square admits a further refinement of
-an ambient-point one-step dévissage. -/
-theorem nonemptyEtaleRefinement (D : OneStepDevissageAtAmbientPoint X F x)
-    (square : Scheme.EtaleNeighborhood.Elementary.RefinementSquare
-      D.toOneStepDevissage.Y.hom D.y) :
-    Nonempty (EtaleRefinement D square) := sorry
 
 end AlgebraicGeometry.Scheme.Modules.OneStepDevissageAtAmbientPoint

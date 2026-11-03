@@ -84,29 +84,4 @@ variable (φ : ∀ i j,
     (F.map (sq i j).p₂.op.toLoc).toFunctor.obj (obj j))
   (hφ : IsCocycle F sq sq₃ obj (fun i j ↦ (φ i j).hom))
 
-include hφ in
-/-- Invertible pairwise comparisons satisfying the cocycle condition are normalized
-at every index. -/
-theorem ofIso_self (i : ι) :
-    IsNormalizedAt F sq obj (fun a b ↦ (φ a b).hom) i := sorry
-
-/-- Component objects and invertible pairwise comparisons satisfying the cocycle condition
-determine descent data on the chosen overlaps. -/
-def ofIso : F.DescentData' sq sq₃ where
-  obj := obj
-  hom i j := (φ i j).hom
-  pullHom'_hom_self i :=
-    (isNormalizedAt_iff F sq obj (fun a b ↦ (φ a b).hom) i).mp
-      (ofIso_self F sq sq₃ obj φ hφ i)
-  pullHom'_hom_comp := (isCocycle_iff F sq sq₃ obj (fun a b ↦ (φ a b).hom)).mp hφ
-
-/-- The component objects of descent data constructed from isomorphisms are the
-supplied objects. -/
-theorem ofIso_obj (i : ι) : (ofIso F sq sq₃ obj φ hφ).obj i = obj i := rfl
-
-/-- The comparison morphisms of descent data constructed from isomorphisms are the
-forward maps of the supplied isomorphisms. -/
-theorem ofIso_hom (i j : ι) :
-    (ofIso F sq sq₃ obj φ hφ).hom i j = (φ i j).hom := rfl
-
 end CategoryTheory.Pseudofunctor.DescentData'

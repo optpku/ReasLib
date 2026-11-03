@@ -18,14 +18,8 @@ universe u
 objects `U` of the small pro-étale site such that `Γ(S, ⊤) ⟶ Γ(U, ⊤)` is
 ind-étale, with standard pro-étale coverings, has the property that
 restriction of sheaves along the inclusion is an equivalence of topoi. -/
-@[stacks 098X] #check
-  (AlgebraicGeometry.Scheme.ProEt.AffineIndEtaleComparison.restrictionIsEquivalence :
-    ∀ (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S],
-      Functor.IsEquivalence
-        (AlgebraicGeometry.Scheme.ProEt.affineIndEtaleRestriction S))
 
 #check AlgebraicGeometry.Scheme.ProEt.AffineIndEtale
 
 #check AlgebraicGeometry.Scheme.ProEt.affineIndEtaleInclusion
 
-#check AlgebraicGeometry.Scheme.ProEt.AffineIndEtaleComparison.isSpecialCocontinuous

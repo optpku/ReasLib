@@ -62,16 +62,4 @@ def restrictionModule
     (ℒ : (product X U).Modules) : X.left.Modules :=
   (Scheme.Modules.pullback (restrictionMap X U p hp)).obj ℒ
 
-/-- For a normal variety, the restrictions of an invertible module on its product with an open
-subscheme of affine space along any two rational points are isomorphic. -/
-@[stacks 0BEH]
-theorem restrictionModule_iso_of_normalVariety
-    (X : Over (Spec (CommRingCat.of k))) [Variety X] (hXnormal : X.left.isNormal)
-    (U : (𝔸(ULift.{u} (Fin n); Spec (CommRingCat.of k))).Opens)
-    (p q : Spec (CommRingCat.of k) ⟶ U.toScheme)
-    (hp : p ≫ toBase U = 𝟙 (Spec (CommRingCat.of k)))
-    (hq : q ≫ toBase U = 𝟙 (Spec (CommRingCat.of k)))
-    (ℒ : (product X U).Modules) [Scheme.Modules.Invertible ℒ] :
-    Nonempty (restrictionModule X U p hp ℒ ≅ restrictionModule X U q hq ℒ) := sorry
-
 end AlgebraicGeometry.Scheme.OpenAffineSpace

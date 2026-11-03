@@ -88,14 +88,6 @@ noncomputable def tensorProductLinearEquiv (S : Submonoid R) :
     (IsLocalizedModule.linearEquiv S tensorMap
       (mkLinearMap S (M ⊗[R] N))).extendScalarsOfIsLocalization S (Localization S)
 
-/-- On localized pure tensors, `tensorProductLinearEquiv` multiplies the two denominators. -/
-@[simp, stacks 00DL "localization of a tensor product on pure tensors"]
-theorem tensorProductLinearEquiv_apply_mk_tmul_mk (S : Submonoid R)
-    (m : M) (n : N) (s t : S) :
-    tensorProductLinearEquiv S
-        (mk m s ⊗ₜ[Localization S] mk n t) =
-      mk (m ⊗ₜ[R] n) (s * t) := sorry
-
 end TensorProduct
 
 variable {R : Type u} [CommSemiring R]
@@ -119,54 +111,5 @@ namespace LocalizedModule.AtPrime
 
 variable {R : Type u} [CommSemiring R]
 variable {A : Type v} [CommSemiring A] [Algebra R A]
-
-/-- Localizing an `A`-module at `q` and an `R`-module at the contracted prime `q.under R`
-commutes with their tensor product over `R`.  The relative localization actions needed for the
-construction remain encapsulated in this data owner. -/
-@[stacks 00HT "tensor product localized over an under-prime"]
-noncomputable def tensorProductUnderLinearEquiv
-    {X : Type*} [AddCommMonoid X] [Module R X] [Module A X] [IsScalarTower R A X]
-    (Q : Type*) [AddCommMonoid Q] [Module R Q] (q : PrimeSpectrum A) :
-    LocalizedModule.AtPrime q.asIdeal X ⊗[R]
-      LocalizedModule.AtPrime (q.asIdeal.under R) Q ≃ₗ[R]
-      LocalizedModule.AtPrime q.asIdeal (X ⊗[R] Q) := by
-  let p : Ideal R := q.asIdeal.under R
-  -- Local instance justification (noncanonical choice): use the relative localization action
-  -- associated to the fixed prime `q` only inside this comparison.
-  letI : Module (Localization.AtPrime p) (LocalizedModule.AtPrime q.asIdeal X) :=
-    Localization.AtPrime.Relative.algebraMapModule (R := R) (M := X) q.asIdeal
-  -- Local instance justification (proof-local temporary data): record compatibility of the
-  -- relative localization action for the following tensor reassociations.
-  letI : IsScalarTower R (Localization.AtPrime p) (LocalizedModule.AtPrime q.asIdeal X) :=
-    Localization.AtPrime.Relative.algebraMapModule_isScalarTower
-      (R := R) (S := A) (M := X) q.asIdeal
-  let eLocalizedRight :
-      LocalizedModule.AtPrime q.asIdeal X ⊗[R] LocalizedModule.AtPrime p Q ≃ₗ[R]
-        LocalizedModule.AtPrime q.asIdeal X ⊗[R] (Localization.AtPrime p ⊗[R] Q) :=
-    TensorProduct.congr (LinearEquiv.refl R _)
-      (LinearEquiv.restrictScalars R (LocalizedModule.equivTensorProduct p.primeCompl Q))
-  let eAssoc :
-      LocalizedModule.AtPrime q.asIdeal X ⊗[R] (Localization.AtPrime p ⊗[R] Q) ≃ₗ[R]
-        (LocalizedModule.AtPrime q.asIdeal X ⊗[R] Localization.AtPrime p) ⊗[R] Q :=
-    (TensorProduct.assoc R (LocalizedModule.AtPrime q.asIdeal X)
-      (Localization.AtPrime p) Q).symm
-  let eCancel :
-      LocalizedModule.AtPrime q.asIdeal X ⊗[R] Localization.AtPrime p ≃ₗ[R]
-        LocalizedModule.AtPrime q.asIdeal X :=
-    (TensorProduct.comm R (LocalizedModule.AtPrime q.asIdeal X) (Localization.AtPrime p)).trans
-      (LinearEquiv.restrictScalars R <|
-        IsLocalization.moduleLid (S := p.primeCompl) (A := Localization.AtPrime p)
-          (M₁ := LocalizedModule.AtPrime q.asIdeal X))
-  let eCancelRight :
-      (LocalizedModule.AtPrime q.asIdeal X ⊗[R] Localization.AtPrime p) ⊗[R] Q ≃ₗ[R]
-        LocalizedModule.AtPrime q.asIdeal X ⊗[R] Q :=
-    TensorProduct.congr eCancel (LinearEquiv.refl R Q)
-  let eLocalizeTensor :
-      LocalizedModule.AtPrime q.asIdeal X ⊗[R] Q ≃ₗ[R]
-        LocalizedModule.AtPrime q.asIdeal (X ⊗[R] Q) :=
-    LinearEquiv.restrictScalars R <|
-      LocalizedModule.tensorRightLinearEquiv (R := R) (A := A) (X := X)
-        q.asIdeal.primeCompl Q
-  exact eLocalizedRight.trans <| eAssoc.trans <| eCancelRight.trans eLocalizeTensor
 
 end LocalizedModule.AtPrime

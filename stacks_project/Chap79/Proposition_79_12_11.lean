@@ -32,34 +32,8 @@ universe u
 /- Proposition 79.12.11 (1): Let `S` be a scheme. Let `f : X ⟶ Y` be a morphism
 of algebraic spaces over `S` which is separated and locally of finite type.
 Then `(X/Y)_fin` is an algebraic space. -/
-@[stacks 04QH] #check (AlgebraicGeometry.AlgebraicSpace.FinitePart.instIsAlgebraicSpace :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Separated f] [LocallyOfFiniteType f], IsAlgebraicSpace (finitePart f))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.space :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Separated f] [LocallyOfFiniteType f], AlgebraicSpace S)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.space_functorOfPoints :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Separated f] [LocallyOfFiniteType f],
-    (AlgebraicGeometry.AlgebraicSpace.FinitePart.space f).functorOfPoints = finitePart f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.spaceHom :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Separated f] [LocallyOfFiniteType f],
-    AlgebraicGeometry.AlgebraicSpace.FinitePart.space f ⟶ Y)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.spaceHom_eq :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Separated f] [LocallyOfFiniteType f],
-    AlgebraicGeometry.AlgebraicSpace.FinitePart.spaceHom f =
-      AlgebraicGeometry.AlgebraicSpace.FinitePart.toY f)
 
 /- Proposition 79.12.11 (2): Let `S` be a scheme. Let `f : X ⟶ Y` be a morphism
 of algebraic spaces over `S` which is separated and locally of finite type.
 Then the morphism `(X/Y)_fin ⟶ Y` is étale. -/
-@[stacks 04QH] #check (AlgebraicGeometry.AlgebraicSpace.FinitePart.instEtale_spaceHom :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Separated f] [LocallyOfFiniteType f],
-    Etale (AlgebraicGeometry.AlgebraicSpace.FinitePart.spaceHom f))
+

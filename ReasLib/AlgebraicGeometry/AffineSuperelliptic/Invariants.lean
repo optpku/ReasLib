@@ -29,20 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AffineSuperelliptic
 
-/-- Over an algebraically closed field `k`, every nonsingular projective model of
-`y ^ ℓ = x * (x - 1) ^ 3` has genus `(ℓ - 1) / 2` when `ℓ > 100` is prime
-and nonzero in `k`. -/
-theorem genus_eq {k : Type u} [Field k] [IsAlgClosed k] {ℓ : ℕ} [Fact ℓ.Prime]
-    [NeZero (ℓ : k)] (hℓ : 100 < ℓ)
-    (Y : NonsingularProjectiveModel.WithIso (over k ℓ)) :
-    Y.genus = (ℓ - 1) / 2 := sorry
-
-/-- Over an algebraically closed field `k`, every nonsingular projective model of
-`y ^ ℓ = x * (x - 1) ^ 3` has gonality at most `4` when `ℓ > 100` is prime
-and nonzero in `k`. -/
-theorem gonality_le_four {k : Type u} [Field k] [IsAlgClosed k] {ℓ : ℕ}
-    [Fact ℓ.Prime] [NeZero (ℓ : k)] (hℓ : 100 < ℓ)
-    (Y : NonsingularProjectiveModel.WithIso (over k ℓ)) :
-    Y.gonality ≤ 4 := sorry
-
 end AlgebraicGeometry.AffineSuperelliptic

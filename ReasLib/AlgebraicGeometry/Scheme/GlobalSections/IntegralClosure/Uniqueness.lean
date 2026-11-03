@@ -24,13 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- Two locally finite type structure morphisms from the same connected reduced scheme
-determine the same integral-closure subring of global sections. -/
-@[stacks 04MK]
-theorem baseFieldIntegralClosure_eq_of_connectedReduced_of_locallyOfFiniteType
-    {X : Scheme.{u}} {k₁ k₂ : Type u} [Field k₁] [Field k₂]
-    (a : X ⟶ Spec (CommRingCat.of k₁)) (b : X ⟶ Spec (CommRingCat.of k₂))
-    [LocallyOfFiniteType a] [LocallyOfFiniteType b] [ConnectedSpace X] [IsReduced X] :
-    a.baseFieldIntegralClosure = b.baseFieldIntegralClosure := sorry
-
 end AlgebraicGeometry.Scheme.Hom

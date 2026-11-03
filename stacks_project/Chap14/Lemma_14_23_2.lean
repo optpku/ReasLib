@@ -33,9 +33,5 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 variable (A : 𝒜) (k : ℕ)
 
 /- Lemma 14.23.2: the alternating face map complex of the extension object is acyclic. -/
-@[stacks 0196]
-#check (extension.object.acyclic A k : K[extension.object A k].Acyclic)
-
-#check (ChainComplex.disk.acyclic A k)
 
 end CategoryTheory.SimplicialObject.eilenbergMacLane

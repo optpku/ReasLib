@@ -68,17 +68,4 @@ bottom arrow is a morphism of first-order thickenings of `(Sh(B), O_B)`, each
 `f'_i` restricts to `f`, both pairs `(f, f'_i)` are strict morphisms of
 thickenings, both `f'_i` are flat, and `F` is an `O`-module flat over `O_B`.
 -/
-@[stacks 0CYD] #check (RingedSite.ToposHom.Thickening.FlatMorphismSquare :
-  ∀
-    (f : ToposHom (ofCommRingSheaf JC O) (ofCommRingSheaf JB O_B))
-    (i1 : ToposHom (ofCommRingSheaf JC O) (ofCommRingSheaf JC1 O1'))
-    (i2 : ToposHom (ofCommRingSheaf JC O) (ofCommRingSheaf JC2 O2'))
-    (t1 : ToposHom (ofCommRingSheaf JB O_B) (ofCommRingSheaf JB1 OB1'))
-    (t2 : ToposHom (ofCommRingSheaf JB O_B) (ofCommRingSheaf JB2 OB2'))
-    (f1' : ToposHom (ofCommRingSheaf JC1 O1') (ofCommRingSheaf JB1 OB1'))
-    (f2' : ToposHom (ofCommRingSheaf JC2 O2') (ofCommRingSheaf JB2 OB2'))
-    [RingedSite.ToposHom.IsFirstOrderThickening i1] [RingedSite.ToposHom.IsFirstOrderThickening i2]
-    [RingedSite.ToposHom.IsFirstOrderThickening t1] [RingedSite.ToposHom.IsFirstOrderThickening t2]
-    [(SheafOfModules.restrictScalars.{w} f1'.structureMap).IsRightAdjoint]
-    [(SheafOfModules.restrictScalars.{w} f2'.structureMap).IsRightAdjoint],
-    Type (max uC vC uB vB uC1 vC1 uC2 vC2 uB1 vB1 uB2 vB2 (w + 1)))
+

@@ -70,35 +70,7 @@ noncomputable def homEquiv (X : SimplicialObject C) (n : ℕ) [X.IsSkeletal n]
   X.homEquivOfIsLeftKanExtension
     (𝟙 ((SimplexCategory.Truncated.inclusion n).op ⋙ X)) V
 
-/-- The forward map of `IsSkeletal.truncation.homEquiv` is restriction to degrees at most
-`n`. -/
-@[simp]
-theorem homEquiv.apply (X : SimplicialObject C) (n : ℕ) [X.IsSkeletal n]
-    (V : SimplicialObject C) (f : X ⟶ V) :
-    homEquiv X n V f = (SimplicialObject.truncation n).map f := sorry
-
-/-- Restriction to degree at most `n` is a bijection on maps from an `n`-skeletal source. -/
-theorem map_bijective (X : SimplicialObject C) (n : ℕ) [X.IsSkeletal n]
-    (V : SimplicialObject C) :
-    Function.Bijective
-      (fun f : X ⟶ V ↦ (SimplicialObject.truncation n).map f) := sorry
-
-/-- Maps from an `n`-skeletal source are equal when their `n`-truncations are equal. -/
-theorem hom_ext (X : SimplicialObject C) (n : ℕ) [X.IsSkeletal n]
-    {V : SimplicialObject C} {f g : X ⟶ V}
-    (h : (SimplicialObject.truncation n).map f =
-      (SimplicialObject.truncation n).map g) :
-    f = g := sorry
-
 end truncation
-
-/-- Skeletality is invariant under isomorphism. -/
-theorem ofIso {X Y : SimplicialObject C} {n : ℕ}
-    [X.IsSkeletal n] (e : X ≅ Y) : Y.IsSkeletal n := sorry
-
-/-- Explicit-proof form of invariance of skeletality under isomorphism. -/
-theorem ofIso.explicit {X Y : SimplicialObject C} {n : ℕ}
-    (hX : X.IsSkeletal n) (e : X ≅ Y) : Y.IsSkeletal n := sorry
 
 end IsSkeletal
 

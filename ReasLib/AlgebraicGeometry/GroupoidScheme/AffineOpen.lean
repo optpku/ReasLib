@@ -21,14 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
 
-/-- For a groupoid scheme with finite locally free source and target maps, an orbit contained
-in an affine open has an invariant affine open neighbourhood. -/
-theorem exists_invariantAffineOpen {S : Scheme.{u}} (G : GroupoidScheme S)
-    [IsFiniteLocallyFree G.s.left] [IsFiniteLocallyFree G.t.left]
-    (u : G.U.left) (W : G.U.left.affineOpens)
-    (h_orbit : G.t.left '' (G.s.left ⁻¹' {u}) ⊆ (W : Set G.U.left)) :
-    ∃ V : G.U.left.affineOpens,
-      u ∈ (V : G.U.left.Opens) ∧
-        G.toPreRelation.IsOpenInvariant (V : G.U.left.Opens) := sorry
-
 end AlgebraicGeometry.GroupoidScheme

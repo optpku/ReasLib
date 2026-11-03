@@ -30,9 +30,4 @@ namespace CategoryTheory.HomologicalComplex.Filtered.Subquotient
 variable {C : Type u} [Category.{v} C] [Abelian C]
 variable {ι : Type w} {c : ComplexShape ι}
 
-/-- A fixed filtration subquotient is an additive functor. -/
-@[stacks 0BKI "additivity of the filtered subquotient functor"]
-noncomputable instance functor_additive {p q : ℤ} (hpq : p ≤ q) :
-    (functor (C := C) (c := c) hpq).Additive := sorry
-
 end CategoryTheory.HomologicalComplex.Filtered.Subquotient

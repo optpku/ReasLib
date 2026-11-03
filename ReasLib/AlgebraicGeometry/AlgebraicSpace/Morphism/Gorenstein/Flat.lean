@@ -29,25 +29,9 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace Gorenstein
 
-/-- A flat morphism of locally Noetherian algebraic spaces over a scheme with
-Gorenstein source is Gorenstein. -/
-instance of_flat_of_source {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [Flat f] [IsGorenstein X] :
-    Gorenstein f :=
-  sorry
-
 end Gorenstein
 
 namespace IsGorenstein
-
-/-- For a flat morphism of locally Noetherian algebraic spaces over a scheme
-with Gorenstein source, the target étale local ring at the image of every source
-geometric point is Gorenstein. -/
-instance instTargetEtaleLocalRingOfFlat {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [Flat f]
-    [IsGorenstein X] (xbar : GeometricPoint X) :
-    IsGorensteinLocalRing (etaleLocalRing Y (xbar.map f)) :=
-  sorry
 
 end IsGorenstein
 

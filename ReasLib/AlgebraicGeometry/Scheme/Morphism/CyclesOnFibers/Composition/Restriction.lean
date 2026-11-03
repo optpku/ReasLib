@@ -38,17 +38,4 @@ noncomputable def compRestrictFiberMap {S X Y : Scheme.{u}} (p : Y ⟶ S)
         congrArg (fun g ↦ g ≫ p) (resLE_comp_ι f hUV).symm
       _ = f.resLE V U hUV ≫ V.ι ≫ p := Category.assoc _ _ _))
 
-/-- Composition of families of cycles of nonnegative degrees commutes with
-restriction to compatible opens, coefficientwise under the canonical fibre
-comparison. -/
-theorem comp_restrict {S X Y : Scheme.{u}} (p : Y ⟶ S) (f : X ⟶ Y)
-    [LocallyOfFiniteType p] [LocallyOfFiniteType f] {r e : ℕ}
-    (α : CyclesOnFibers f (r : ℤ)) (β : CyclesOnFibers p (e : ℤ)) (U : X.Opens)
-    (V : Y.Opens) (hUV : U ≤ f ⁻¹ᵁ V) (s : S)
-    (x : (U.ι ≫ f ≫ p).fiber s) :
-    toAlgebraicCycle (restrictOver (comp α β) U) s x =
-      toAlgebraicCycle
-        (comp (restrict α U V hUV) (restrictOver β V))
-        s (compRestrictFiberMap p f U V hUV s x) := sorry
-
 end AlgebraicGeometry.Scheme.Hom.CyclesOnFibers

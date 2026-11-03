@@ -33,11 +33,5 @@ variable [HasInternalHom U T] [HasInternalHom V T] [HasInternalHom W T]
 variable [HasInternalHom (pushout a b) T]
 variable [HasInternalHom U T'] [HasInternalHom V T'] [HasInternalHom W T']
 variable [HasInternalHom (pushout a b) T']
-/-- The internal-hom pushout comparison commutes with postcomposition in the
-target, with the right side expressed by the canonical map between pullbacks. -/
-@[reassoc, stacks 017N "target naturality of the internal-hom pushout comparison"]
-theorem naturality :
-    postcomp (pushout a b) p ≫ pushout.comparison a b T' =
-      pushout.comparison a b T ≫ pushout.pullback.map a b p := sorry
 
 end CategoryTheory.SimplicialObject.internalHom.pushout.comparison

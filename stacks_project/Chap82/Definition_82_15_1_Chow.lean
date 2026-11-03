@@ -30,17 +30,9 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.Hom
 
 variable {S : Scheme.{u}} {B X : AlgebraicSpace S}
-  [UniversallyCatenary B] [IsQuasiSeparated B]
+   [IsQuasiSeparated B]
 variable (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-variable (δ : Points B → ℤ) [IsDimensionFunction δ]
+variable (δ : Points B → ℤ) 
 variable (k : ℤ)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.rationallyEquivalent_iff_chowMk_eq :
-  ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-    [UniversallyCatenary B] [IsQuasiSeparated B] (f : X ⟶ B)
-    [QuasiSeparated f] [LocallyOfFiniteType f] (δ : Points B → ℤ)
-    [IsDimensionFunction δ] (k : ℤ) (α β : cycleGroup f δ k),
-    RationalEquivalence.RationallyEquivalent f δ k α β ↔
-      chowMk f δ k α = chowMk f δ k β)
 
 end AlgebraicGeometry.AlgebraicSpace.Hom

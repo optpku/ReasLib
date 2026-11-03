@@ -48,22 +48,6 @@ theorem fromOp_toOp {p : F ⥤ C} {U : C} (x : p.Fiber U) : fromOp (toOp x) = x 
 /-- Converting an opposite fibre object to the original fibre and back recovers the object. -/
 theorem toOp_fromOp {p : F ⥤ C} {U : C} (x : p.op.Fiber (op U)) : toOp (fromOp x) = x := rfl
 
-/-- The identity comparison `toOp (fromOp y) ≅ y` on the common total-category object. -/
-def toOpFromOpIso {p : F ⥤ C} {U : C} (y : p.op.Fiber (op U)) : toOp (fromOp y) ≅ y :=
-  isoMk (Iso.refl y.1) (IsHomLift.id y.2)
-
-/-- The identity comparison `fromOp (toOp x) ≅ x` on the common total-category object. -/
-def fromOpToOpIso {p : F ⥤ C} {U : C} (x : p.Fiber U) : fromOp (toOp x) ≅ x :=
-  isoMk (Iso.refl x.1) (IsHomLift.id x.2)
-
-/-- The forward map of `toOpFromOpIso` is the identity on the underlying total-category object. -/
-theorem toOpFromOpIso_hom {p : F ⥤ C} {U : C} (y : p.op.Fiber (op U)) :
-    (toOpFromOpIso y).hom.1 = 𝟙 y.1 := rfl
-
-/-- The forward map of `fromOpToOpIso` is the identity on the underlying total-category object. -/
-theorem fromOpToOpIso_hom {p : F ⥤ C} {U : C} (x : p.Fiber U) :
-    (fromOpToOpIso x).hom.1 = 𝟙 x.1 := rfl
-
 /-- The opposite of the underlying isomorphism of a fibre automorphism is vertical. -/
 theorem toOpAut_isHomLift {p : F ⥤ C} {U : C} {x : p.Fiber U} (α : Aut x) :
     p.op.IsHomLift (𝟙 (op U)) (Iso.op (fiberInclusion.mapIso α)).hom := by
@@ -81,21 +65,5 @@ theorem fromOpAut_isHomLift {p : F ⥤ C} {U : C} {y : p.op.Fiber (op U)} (α : 
     cases h
     exact IsHomLift.map _
   exact unopLift α.hom.2
-
-/-- Opposite of a fibre automorphism, as an automorphism of the opposite fibre object. -/
-def toOpAut {p : F ⥤ C} {U : C} {x : p.Fiber U} (α : Aut x) : Aut (toOp x) :=
-  isoMk (Iso.op (fiberInclusion.mapIso α)) (toOpAut_isHomLift α)
-
-/-- Unopposite of an opposite-fibre automorphism, as an automorphism of the original fibre. -/
-def fromOpAut {p : F ⥤ C} {U : C} {y : p.op.Fiber (op U)} (α : Aut y) : Aut (fromOp y) :=
-  isoMk (Iso.unop (fiberInclusion.mapIso α)) (fromOpAut_isHomLift α)
-
-/-- The underlying total arrow of `toOpAut α` is the opposite of the underlying arrow of `α`. -/
-theorem toOpAut_hom {p : F ⥤ C} {U : C} {x : p.Fiber U} (α : Aut x) :
-    (toOpAut α).hom.1 = α.hom.1.op := rfl
-
-/-- The underlying total arrow of `fromOpAut α` is the unopposite of the underlying arrow of `α`. -/
-theorem fromOpAut_hom {p : F ⥤ C} {U : C} {y : p.op.Fiber (op U)} (α : Aut y) :
-    (fromOpAut α).hom.1 = α.hom.1.unop := rfl
 
 end CategoryTheory.Functor.Fiber

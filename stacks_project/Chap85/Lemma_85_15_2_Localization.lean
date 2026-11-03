@@ -30,12 +30,5 @@ namespace CategoryTheory.SemiRepresentableFamily
 
 /- The morphism of topoi `Sh(C / K) ⟶ Sh(C)` induced by the continuous and
 cocontinuous localization functor `forget K : OverSite K ⥤ C`. -/
-#check (CategoryTheory.SemiRepresentableFamily.localizationMorphism :
-  ∀ {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
-    (K : FormalCoproduct.{w} C)
-    [HasSheafify (overTopology J K) (Type (max w u v))]
-    [∀ P : (OverSite K)ᵒᵖ ⥤ Type (max w u v),
-      (forget K).op.HasPointwiseRightKanExtension P],
-    MorphismOfTopoiIn J (overTopology J K))
 
 end CategoryTheory.SemiRepresentableFamily

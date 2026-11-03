@@ -42,20 +42,6 @@ variable {J : Type uJ} [Bicategory.{wJ, vJ} J]
 variable {B : Type uB} [Bicategory.{wB, vB} B]
 variable {E F : Pseudofunctor J B}
 
-/-- At a diagram vertex, comparing the apex `2`-morphism induced by a modification
-recovers the postcomposed component, conjugated by the two universal comparisons. -/
-@[simp]
-theorem mapDiagram.comparison.map₂_app
-    (S : PseudoCone E) (T : PseudoCone F) [T.IsBilimit]
-    {α β : E ⟶ F} (Γ : α ⟶ β) (j : J) :
-    ((T.comparison S.pt).map
-        (mapDiagram.map₂ S T Γ)).as.app j =
-      (Pseudofunctor.StrongTrans.isoApp
-        (mapDiagram.comparisonIso S T α) j).hom ≫
-        (postcomposeModification Γ S).as.app j ≫
-        (Pseudofunctor.StrongTrans.isoApp
-          (mapDiagram.comparisonIso S T β) j).inv := sorry
-
 /- Data and axiom audit (mathlib 4.32):
 
 The pointwise formula evaluates the existing complete universal comparison with

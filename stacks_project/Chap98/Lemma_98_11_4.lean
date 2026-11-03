@@ -32,11 +32,5 @@ namespace AlgebraicGeometry.Groupoids
 groupoids over `(Sch/S)_fppf`. If the diagonal `Δ : X ⟶ X × X` is
 representable by algebraic spaces and `X` is limit preserving, then `Δ` is
 locally of finite type. -/
-@[stacks 0CXI] #check (AlgebraicGeometry.Groupoids.locallyOfFiniteType_diagonal :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [LimitPreserving X],
-      relativelyRepresentableByAlgebraicSpaces
-        (FiberedCategoryOver.Groupoids.diagonal.{u + 1, u, u + 1} X) →
-      Hom.LocallyOfFiniteType
-        (FiberedCategoryOver.Groupoids.diagonal.{u + 1, u, u + 1} X))
 
 end AlgebraicGeometry.Groupoids

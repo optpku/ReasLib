@@ -132,9 +132,3 @@ protected def RingHom.IsPurelyTranscendental
     {F : Type u} {E : Type v} [Field F] [Field E] (φ : F →+* E) : Prop :=
   @FieldExtension.IsPurelyTranscendental F E _ _ φ.toAlgebra
 
-/-- For an existing algebra structure, the morphism-facing purely transcendental predicate on
-the algebra map agrees with `FieldExtension.IsPurelyTranscendental`. -/
-theorem RingHom.isPurelyTranscendental_algebraMap_iff
-    {F : Type u} {E : Type v} [Field F] [Field E] [Algebra F E] :
-    (algebraMap F E).IsPurelyTranscendental ↔
-      FieldExtension.IsPurelyTranscendental F E := sorry

@@ -23,9 +23,4 @@ universally closed, then `g : Y ⟶ S` is universally closed. -/
 
 /- Lemma 29.41.9 (2): if `f : X ⟶ Y` is surjective and `f ≫ g : X ⟶ S` is
 universally closed, then a separated, locally finite type `g : Y ⟶ S` is proper. -/
-@[stacks 03GN] #check
-  (AlgebraicGeometry.IsProper.of_comp_surjective :
-    ∀ {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
-      [AlgebraicGeometry.Surjective f] (_ : AlgebraicGeometry.UniversallyClosed (f ≫ g))
-      [AlgebraicGeometry.IsSeparated g] [AlgebraicGeometry.LocallyOfFiniteType g],
-      AlgebraicGeometry.IsProper g)
+

@@ -20,6 +20,4 @@ universe u
 
 /- Lemma 17.9.2 (01B6): pullback along a morphism of ringed spaces preserves finite-type module
 sheaves. -/
-@[stacks 01B6]
-#check fun {X Y : RingedSpace.{u}} (f : X ⟶ Y) (G : Y.Modules) [G.IsFiniteType] ↦
-  (inferInstance : ((f^*).obj G).IsFiniteType)
+

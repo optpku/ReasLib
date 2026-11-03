@@ -34,29 +34,7 @@ def trivialKanFibrations (U : A ⥤ Type w) :
     MorphismProperty (SimplicialObject A) :=
   I.rlp.inverseImage ((SimplicialObject.whiskering A (Type w)).obj U)
 
-/-- Membership in `Underlying.trivialKanFibrations U` means that the degreewise image under `U`
-has the boundary-inclusion right lifting property. -/
-@[simp, stacks 08NL "membership in the underlying trivial Kan-fibration property"]
-theorem trivialKanFibrations_iff
-    (U : A ⥤ Type w) {X Y : SimplicialObject A} (f : X ⟶ Y) :
-    trivialKanFibrations U f ↔ I.rlp (Functor.whiskerRight f U) := sorry
-
-/-- Detecting trivial Kan fibrations through a composite functor is the inverse image of the
-property detected after the second functor. -/
-@[stacks 08NL "composition of underlying trivial Kan-fibration detectors"]
-theorem trivialKanFibrations_comp
-    {B : Type u'} [Category.{v'} B] (F : A ⥤ B) (U : B ⥤ Type w) :
-    trivialKanFibrations (F ⋙ U) =
-      (trivialKanFibrations U).inverseImage
-        ((SimplicialObject.whiskering A B).obj F) := sorry
-
 namespace trivialKanFibrations
-
-/-- Every simplicial map detected as a trivial Kan fibration is detected as a Kan fibration by
-the same underlying functor. -/
-@[stacks 08NL "underlying trivial Kan fibrations are underlying Kan fibrations"]
-theorem le_fibrations (U : A ⥤ Type w) :
-    trivialKanFibrations U ≤ fibrations U := sorry
 
 end trivialKanFibrations
 

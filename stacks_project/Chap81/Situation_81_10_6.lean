@@ -20,18 +20,4 @@ and a finite-presentation closed immersion `i : Z ⟶ X` are given, with
 `pointsImage (inverseImageι f i)`. The derived opens are
 `closedImmersionComplement i` and `closedImmersionComplement (inverseImageι f i)`,
 and `restrictToComplement f i` fills the commutative square. -/
-@[stacks 0AEV] #check (AlgebraicGeometry.AlgebraicSpace.IsFormalGlueing :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : Y ⟶ X) (i : Z ⟶ X),
-    [QuasiCompact f] → [QuasiSeparated f] → [IsClosedImmersion i] →
-    [FinitePresentation i] → Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.restrictToComplement :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : Y ⟶ X) (i : Z ⟶ X),
-    [IsClosedImmersion i] →
-    closedImmersionComplement (inverseImageι f i) ⟶ closedImmersionComplement i)
-
-#check (AlgebraicGeometry.AlgebraicSpace.restrictToComplementCommSq :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : Y ⟶ X) (i : Z ⟶ X),
-    [IsClosedImmersion i] →
-    CommSq (restrictToComplement f i) (closedImmersionComplementι (inverseImageι f i))
-      (closedImmersionComplementι i) f)

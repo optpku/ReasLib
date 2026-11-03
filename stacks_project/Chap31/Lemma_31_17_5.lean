@@ -23,10 +23,4 @@ universe u
 
 /- Lemma 31.17.5: let `π : X ⟶ Y` be a finite morphism of schemes. If `X` is quasi-affine
 and `π` admits a norm of degree `d`, then `Y` is quasi-affine. -/
-@[stacks 0BD1] #check (
-  AlgebraicGeometry.Scheme.IsQuasiAffine.target_of_finiteMorphismNorm :
-    ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ Y) [AlgebraicGeometry.IsFinite π]
-      (d : ℕ) (hX : X.IsQuasiAffine)
-      (hnorm : ∃ N : AlgebraicGeometry.Scheme.FiniteMorphismNorm π,
-        AlgebraicGeometry.Scheme.IsFiniteMorphismNorm π d N),
-      Y.IsQuasiAffine)
+

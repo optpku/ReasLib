@@ -31,37 +31,18 @@ variable {C₁ : Type u₁} {C₂ : Type u₂} {C₃ : Type u₃}
 
 namespace id
 
-/-- The functor underlying the identity localizer morphism is additive. -/
-instance functorAdditive : (LocalizerMorphism.id W₁).functor.Additive := sorry
-
 end id
 
 namespace ofEq
-
-/-- An equality-induced localizer morphism inherits additivity from its underlying functor. -/
-instance functorAdditive {F : C₁ ⥤ C₂} [F.Additive]
-    (hW : W₁ = W₂.inverseImage F) : (LocalizerMorphism.ofEq hW).functor.Additive := sorry
 
 end ofEq
 
 namespace ofLE
 
-/-- The functor underlying a monotonicity localizer morphism is additive. -/
-instance functorAdditive {W₁' : MorphismProperty C₁} (h : W₁ ≤ W₁') :
-    (LocalizerMorphism.ofLE h).functor.Additive := sorry
-
 end ofLE
 
 namespace comp
 
-/-- A composite localizer morphism has an additive underlying functor when both factors do. -/
-instance functorAdditive (Φ : LocalizerMorphism W₁ W₂)
-    (Ψ : LocalizerMorphism W₂ W₃) [Φ.functor.Additive] [Ψ.functor.Additive] :
-    (Φ.comp Ψ).functor.Additive := sorry
-
 end comp
-
-
-
 
 end CategoryTheory.LocalizerMorphism

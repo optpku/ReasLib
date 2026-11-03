@@ -29,41 +29,13 @@ universe u v w
 
 namespace RingedSite.Hom.ModuleDerived
 
-variable {X : RingedSite.{u, v, w}} [UnivLE.{max u v, w}]
-variable [∀ U : X,
-  HasWeakSheafify (X.localization U).siteTopology AddCommGrpCat.{w}]
-variable [∀ U : X,
-  (X.localization U).siteTopology.WEqualsLocallyBijective AddCommGrpCat.{w}]
+variable  [UnivLE.{max u v, w}]
 
 section
-
-/-- Lemma 21.47.8: perfect derived module sheaves on a ringed site are stable under retracts,
-and hence under direct summands. -/
-@[stacks 08GA]
-instance isPerfect_isStableUnderRetracts :
-    ObjectProperty.IsStableUnderRetracts
-      (IsPerfect : ObjectProperty (ModuleDerived.{w} X)) := sorry
 
 end
 
 section Biproducts
-
-/-- Lemma 21.47.8: if a binary biproduct of derived module sheaves is perfect, then both
-summands are perfect. -/
-@[stacks 08GA]
-theorem isPerfect_summands_of_biprod
-    (K L : ModuleDerived.{w} X) (hKL : (K ⊞ L).IsPerfect) :
-    K.IsPerfect ∧ L.IsPerfect := sorry
-
-/-- The left summand of a perfect binary biproduct of derived module sheaves is perfect. -/
-theorem isPerfect_left_of_biprod
-    (K L : ModuleDerived.{w} X) (hKL : (K ⊞ L).IsPerfect) :
-    K.IsPerfect := sorry
-
-/-- The right summand of a perfect binary biproduct of derived module sheaves is perfect. -/
-theorem isPerfect_right_of_biprod
-    (K L : ModuleDerived.{w} X) (hKL : (K ⊞ L).IsPerfect) :
-    L.IsPerfect := sorry
 
 end Biproducts
 

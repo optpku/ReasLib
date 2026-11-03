@@ -21,7 +21,4 @@ quasi-compact if for every quasi-compact algebraic stack `Z` and morphism
 
 Stacks writes `Z ×_Y X`; the Lean test uses a `PseudoPullbackCone f g` with
 `fst : P ⟶ X` and `snd : P ⟶ Z`. -/
-@[stacks 050U] #check (AlgebraicGeometry.AlgebraicStack.QuasiCompact :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.GroupoidsOver S}
-    [AlgebraicGeometry.AlgebraicStack X] [AlgebraicGeometry.AlgebraicStack Y],
-    (X ⟶ Y) → Prop)
+

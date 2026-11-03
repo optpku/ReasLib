@@ -31,11 +31,3 @@ open scoped PthPowerSubfield
 
 local notation "A" => finitePthPowerCoefficientSubring k p
 
-/-- Helper for Example 10.119.5: the fraction-field extension
-`Frac(A) ⊆ Frac(k[[X]])` is purely inseparable. -/
-@[stacks 00PB "purely inseparable fraction-field extension"]
-theorem finitePthPowerCoefficientSubring_fractionRing_isPurelyInseparable :
-    IsPurelyInseparable (FractionRing ↥A) (FractionRing (PowerSeries k)) := sorry
-
-@[stacks 00PB "purely inseparable fraction-field extension"]
-#check @finitePthPowerCoefficientSubring_fractionRing_isPurelyInseparable

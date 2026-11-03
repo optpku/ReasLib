@@ -28,12 +28,4 @@ namespace Algebra.PreSubmersivePresentation.Jacobian
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
 variable {ι : Type w} {σ : Type t}
 
-/-- Mathlib's square pre-submersive Jacobian is the transpose of the generic
-presentation Jacobian restricted to the distinguished variable map. -/
-@[stacks 07C8 "pre-submersive presentation Jacobian bridge"]
-theorem jacobiMatrix_eq
-    (P : PreSubmersivePresentation R A ι σ) [Fintype σ] [DecidableEq σ] :
-    P.jacobiMatrix =
-      (P.toPresentation.jacobianMatrix.submatrix (fun j ↦ j) P.map)ᵀ := sorry
-
 end Algebra.PreSubmersivePresentation.Jacobian

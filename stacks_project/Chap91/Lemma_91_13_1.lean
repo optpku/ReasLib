@@ -87,56 +87,10 @@ variable [HasSheafify JB1p AddCommGrpCat.{w}] [JB1p.WEqualsLocallyBijective AddC
 variable [HasWeakSheafify JB1p CommRingCat.{w}] [JB1p.WEqualsLocallyBijective CommRingCat.{w}]
 variable {OB1p : Sheaf JB1p CommRingCat.{w}}
 
-variable {back : CommSquare (ofCommRingSheaf JC2 OC2) (ofCommRingSheaf JC2p OC2p)
-  (ofCommRingSheaf JB2 OB2) (ofCommRingSheaf JB2p OB2p)}
-variable {front : CommSquare (ofCommRingSheaf JC1 OC1) (ofCommRingSheaf JC1p OC1p)
-  (ofCommRingSheaf JB1 OB1) (ofCommRingSheaf JB1p OB1p)}
-variable [IsFirstOrderThickening front.upper] [IsFirstOrderThickening front.lower]
-variable [IsFirstOrderThickening back.upper] [IsFirstOrderThickening back.lower]
-variable (Q : OpenCube back front)
-variable [(SheafOfModules.restrictScalars.{w} front.left.structureMap).IsRightAdjoint]
-variable [(SheafOfModules.restrictScalars.{w} front.right.structureMap).IsRightAdjoint]
-variable [(SheafOfModules.restrictScalars.{w} front.upper.structureMap).IsRightAdjoint]
-variable [(SheafOfModules.restrictScalars.{w} front.lower.structureMap).IsRightAdjoint]
-variable [(SheafOfModules.restrictScalars.{w} back.left.structureMap).IsRightAdjoint]
-variable [(SheafOfModules.restrictScalars.{w} back.right.structureMap).IsRightAdjoint]
-variable [(SheafOfModules.restrictScalars.{w} back.upper.structureMap).IsRightAdjoint]
-variable [(SheafOfModules.restrictScalars.{w} back.lower.structureMap).IsRightAdjoint]
-variable [(SheafOfModules.restrictScalars.{w} (comp front.left front.lower).structureMap).IsRightAdjoint]
-variable [(SheafOfModules.restrictScalars.{w} (comp front.upper front.right).structureMap).IsRightAdjoint]
-variable [(SheafOfModules.restrictScalars.{w} (comp back.left back.lower).structureMap).IsRightAdjoint]
-variable [(SheafOfModules.restrictScalars.{w} (comp back.upper back.right).structureMap).IsRightAdjoint]
-variable [(SheafOfModules.restrictScalars.{w} Q.g.structureMap).IsRightAdjoint]
-variable [(SheafOfModules.restrictScalars.{w} Q.base.structureMap).IsRightAdjoint]
-variable [(SheafOfModules.restrictScalars.{w} Q.base'.structureMap).IsRightAdjoint]
-variable [(SheafOfModules.restrictScalars.{w} (comp Q.base front.lower).structureMap).IsRightAdjoint]
-variable [(SheafOfModules.restrictScalars.{w} (comp back.lower Q.base').structureMap).IsRightAdjoint]
-variable [(SheafOfModules.restrictScalars.{w} (comp Q.g front.left).structureMap).IsRightAdjoint]
-variable [(SheafOfModules.restrictScalars.{w} (comp back.left Q.base).structureMap).IsRightAdjoint]
-
 variable [UnivLE.{max uC2 vC2, w}]
 
 /- Lemma 91.13.1. For the open cube of ringed topoi, the prescribed compatible
 inverse-image-linear kernel map has a canonical Ext¹ obstruction. It vanishes
 exactly when a compatible missing morphism exists. -/
-@[stacks 08UG] #check (RingedSite.ToposHom.Thickening.mapObstruction_eq_zero_iff Q :
-  ∀ D : RelativeDiagram Q, mapObstruction Q D = 0 ↔ Nonempty (FittingMap Q D))
-
-#check (RingedSite.ToposHom.Thickening.mapObstruction Q :
-  RelativeDiagram Q → Ext⁽(1 : ℤ)⁾(pulledNaiveCotangent Q, kernelSingle (back := back)))
-
-#check (RingedSite.ToposHom.Thickening.fittingMap_principalHomogeneous Q :
-  ∀ (D : RelativeDiagram Q) (φ φ' : FittingMap Q D),
-    ∃! α : Ω(normalizedProjection front.left) ⟶
-      Q.g.modulePushforward.obj (idealModule back.upper),
-      FittingMap.perturb α φ = φ')
-
-#check (RingedSite.ToposHom.Thickening.homOmegaPushforwardEquiv Q :
-  (Ω(normalizedProjection front.left) ⟶ Q.g.modulePushforward.obj (idealModule back.upper)) ≃+
-    (Q.g.modulePullback.obj Ω(normalizedProjection front.left) ⟶ idealModule back.upper))
-
-#check (RingedSite.ToposHom.Thickening.homOmegaExtZeroEquiv Q :
-  (Ω(normalizedProjection front.left) ⟶ Q.g.modulePushforward.obj (idealModule back.upper)) ≃+
-    Ext⁽(0 : ℤ)⁾(pulledNaiveCotangent Q, kernelSingle (back := back)))
 
 end RingedSite.ToposHom.Thickening

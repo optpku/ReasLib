@@ -21,12 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Spaces
 
-/-- The projection from algebraic spaces over schemes over `S` to the fppf site of
-schemes over `S` is fibered and has sheaf Hom presheaves. -/
-@[stacks 04UA]
-instance instIsPrestackOnSite (S : Scheme.{u}) :
-    IsPrestack.OnSite (Scheme.fppfTopology.over S)
-      (Comma.snd (𝟭 (AlgebraicSpace S)) (ofOverFunctor S)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Spaces

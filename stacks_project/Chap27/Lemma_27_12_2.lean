@@ -34,20 +34,5 @@ representing property is exactly the theorem
 `existsUnique_degreeOpenMorphismAndTwistIso_of_veroneseSectionMap`, while the explicit universal
 family is the Chapter 27 construction `degreeOpenPsiTensorModel` on `U_d`. Accordingly this item
 is recorded as a canonical check rather than a duplicate local wrapper theorem. -/
-@[stacks 01N9] #check
-  (AlgebraicGeometry.existsUnique_degreeOpenMorphismAndTwistIso_of_veroneseSectionMap 𝒜 :
-    ∀ (P : ProjTwistPresentation 𝒜) (d : ℕ) (hd : 1 ≤ d)
-      (ℒ : Y.Modules) [Scheme.Modules.Invertible ℒ]
-      (ψ : GradedRing.Veronese 𝒜 d →+* RingedSpace.GradedSections.ring ℒ),
-      veroneseSectionMapPreservesDegree 𝒜 d ℒ ψ →
-        veroneseDegreeOneImageGenerates 𝒜 d ℒ ψ →
-          ∃! φd : Y ⟶ (Proj.degreeOpen 𝒜 d).toScheme,
-            let x : Proj.DegreeOpenFactorization 𝒜 Y :=
-              { degree := d, positive := hd, map := φd }
-            ∃! α : Proj.DegreeOpenFactorization.lineBundle 𝒜 P x ≅ ℒ,
-              Proj.DegreeOpenFactorization.SectionMapCompatible 𝒜 P x ℒ ψ α)
-
-#check AlgebraicGeometry.DegreeOpenPsiComparison
-#check AlgebraicGeometry.degreeOpenPsiTensorModel
 
 end

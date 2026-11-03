@@ -31,25 +31,4 @@ namespace AlgebraicGeometry.Scheme.Modules.IsSectionRingProjMap
 
 variable {X : Scheme.{u}}
 
-/-- Along the section-ring projective morphism of an ample invertible module, the associated
-sheaves of full twisted-section modules pull back naturally to quasi-coherent modules, and the
-induced degree-zero composite is the canonical zeroth-twist identification. -/
-theorem exists_pullback_associatedTwistedFunctor_iso
-    (L : X.Modules) [Invertible L] [IsAmple L]
-    (f : X ⟶ Proj (RingedSpace.GradedSections.grading L))
-    (hf : IsSectionRingProjMap L f) :
-    ∃ e :
-      (ObjectProperty.ι (fun F : X.Modules ↦ F.IsQuasicoherent) ⋙
-          GradedSections.associatedTwistedFunctor L ⋙ pullback f) ≅
-        ObjectProperty.ι (fun F : X.Modules ↦ F.IsQuasicoherent),
-      ∀ (F : ObjectProperty.FullSubcategory
-          (fun F : X.Modules ↦ F.IsQuasicoherent))
-        (m : GradedSections.twistedInternalGrading L F.obj 0),
-        ((globalSectionsPullback f
-              (GradedSections.associatedTwistedSheaf L F.obj) ≫
-            globalSectionsMap (e.hom.app F)).hom)
-            (GradedSections.degreeZeroToAssociatedTwistedGlobalSections
-              L F.obj m) =
-          GradedSections.twistedDegreeZeroIso L F.obj m := sorry
-
 end AlgebraicGeometry.Scheme.Modules.IsSectionRingProjMap

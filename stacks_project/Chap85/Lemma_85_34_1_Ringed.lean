@@ -23,10 +23,3 @@ open AlgebraicGeometry.AlgebraicSpace
 open AlgebraicGeometry.AlgebraicSpace.Simplicial
 open CategoryTheory.SimplicialObject
 
-#check (AlgebraicGeometry.AlgebraicSpace.Simplicial.etaleTotalStructureSheaf :
-  ∀ {S : Scheme.{u}} (U : SimplicialObject (AlgebraicSpace S)),
-    Sheaf (spacesEtaleTotalTopology U) RingCat.{u})
-
-#check (AlgebraicGeometry.AlgebraicSpace.Simplicial.fppfTotalStructureSheaf :
-  ∀ {S : Scheme.{u}} (U : SimplicialObject (AlgebraicSpace S)),
-    Sheaf (sliceTotalTopology (fppfTopology S) U) RingCat.{u})

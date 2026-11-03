@@ -28,9 +28,4 @@ abbrev geometricallyReduced : FieldAlgebraProperty.{u, v} :=
   fun k A ↦ fun [Field k] [CommRing A] [Algebra k A] ↦
     Algebra.IsGeometricallyReduced k A
 
-/-- Geometric reducedness satisfies all five formal-fiber permanence laws. -/
-@[stacks 0BIW "geometrically reduced formal-fiber laws"]
-instance geometricallyReduced.formalFiberLaws :
-    (geometricallyReduced : FieldAlgebraProperty.{u, u}).FormalFiberLaws := sorry
-
 end FieldAlgebraProperty

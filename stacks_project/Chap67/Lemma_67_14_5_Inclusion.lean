@@ -29,30 +29,4 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.vanishes_of_le :
-    ∀ {Y : AlgebraicSpace S} {I J : IdealSubobject X}, I ≤ J →
-      ∀ {f : Y ⟶ X}, vanishes f J → vanishes f I)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.inclusion :
-    ∀ {I J : IdealSubobject X} [IsQuasiCoherent I] [IsQuasiCoherent J],
-      I ≤ J → (subscheme J ⟶ subscheme I))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.inclusion_app :
-    ∀ {I J : IdealSubobject X} [IsQuasiCoherent I] [IsQuasiCoherent J]
-      (h : I ≤ J) (T : (Over S)ᵒᵖ) (p : (subschemeFunctor J).obj T),
-      (inclusion h).app T p = ⟨p.val, vanishes_of_le h p.property⟩)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.inclusion_subschemeι :
-    ∀ {I J : IdealSubobject X} [IsQuasiCoherent I] [IsQuasiCoherent J]
-      (h : I ≤ J), inclusion h ≫ subschemeι I = subschemeι J)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.instIsClosedImmersion_inclusion :
-    ∀ {I J : IdealSubobject X} [IsQuasiCoherent I] [IsQuasiCoherent J]
-      (h : I ≤ J), IsClosedImmersion (inclusion h))
-
 end AlgebraicGeometry.AlgebraicSpace

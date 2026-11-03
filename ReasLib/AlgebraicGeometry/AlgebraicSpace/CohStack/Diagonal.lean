@@ -19,9 +19,7 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.FinitePresen
 
 open CategoryTheory AlgebraicGeometry
 open AlgebraicGeometry.AlgebraicSpace (Separated)
-open AlgebraicGeometry.AlgebraicSpace.CohStack (forget)
-open AlgebraicGeometry.AlgebraicSpace.CohStack.Hom renaming Affine → RepresentablyAffine,
-  FinitePresentation → RepresentablyOfFinitePresentation, diagonal → relativeDiagonal
+
 open scoped Bicategory
 
 noncomputable section
@@ -30,16 +28,3 @@ universe u
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- For a separated morphism `f : X ⟶ B` of finite presentation, the relative
-diagonal `relativeDiagonal (forget f)` of the stack of coherent sheaves over `B`
-is affine. -/
-instance AlgebraicGeometry.AlgebraicSpace.CohStack.instAffine_diagonal (f : X ⟶ B)
-    [AlgebraicGeometry.AlgebraicSpace.FinitePresentation f] [Separated f] :
-    RepresentablyAffine (relativeDiagonal (forget f)) := sorry
-
-/-- For a separated morphism `f : X ⟶ B` of finite presentation, the relative
-diagonal `relativeDiagonal (forget f)` of the stack of coherent sheaves over `B`
-is of finite presentation. -/
-instance AlgebraicGeometry.AlgebraicSpace.CohStack.instFinitePresentation_diagonal (f : X ⟶ B)
-    [AlgebraicGeometry.AlgebraicSpace.FinitePresentation f] [Separated f] :
-    RepresentablyOfFinitePresentation (relativeDiagonal (forget f)) := sorry

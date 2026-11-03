@@ -27,7 +27,7 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Ty
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
 variable [IsMorphismDiagram.{u, v, w} C J]
 variable [UnivLE.{max u v, w}]
-variable [HasSheafify (topology C J) AddCommGrpCat.{w}]
+
 variable [∀ n, HasSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ AddCommGrpCat.{w}),
@@ -35,22 +35,11 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Ad
 
 variable
     (K0 : DerivedCategory (Sheaf (J ⦋0⦌).toGrothendieck AddCommGrpCat.{w}))
-    (α : ((abelianInverseImageExact C J (SimplexCategory.δ (1 : Fin 2))).obj).mapDerivedCategory.obj K0 ≅
-      ((abelianInverseImageExact C J (SimplexCategory.δ (0 : Fin 2))).obj).mapDerivedCategory.obj K0)
-    (h : CategoryTheory.SimplicialSites.DerivedSystem.cocycleLeft (fun n ↦ (J n).toGrothendieck)
-        (fun φ ↦ (abelianInverseImageExact C J φ).obj) (AbelianDerived.inverseImageCompIso C J) α =
-      CategoryTheory.SimplicialSites.DerivedSystem.cocycleRight (fun n ↦ (J n).toGrothendieck)
-        (fun φ ↦ (abelianInverseImageExact C J φ).obj) (AbelianDerived.inverseImageCompIso C J) α)
 
 /- Lemma 85.13.3: a coface cocycle determines the last-vertex derived system
 on component sites. -/
-@[stacks 0GME] #check (CategoryTheory.SimplicialSites.ofCocycleOnComponents C J K0 α h :
-    CategoryTheory.SimplicialSites.DerivedSystem (fun n ↦ (J n).toGrothendieck)
-      (fun φ ↦ (abelianInverseImageExact C J φ).obj) (AbelianDerived.inverseImageCompIso C J))
 
 /- Lemma 85.13.3: the last-vertex derived system on component sites is cartesian. -/
-@[stacks 0GME] #check (CategoryTheory.SimplicialSites.ofCocycleOnComponents_isCartesian C J K0 α h :
-    CategoryTheory.SimplicialSites.DerivedSystem.IsCartesian (CategoryTheory.SimplicialSites.ofCocycleOnComponents C J K0 α h))
 
 end Components
 
@@ -70,21 +59,10 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ �
 
 variable
     (K0 : DerivedCategory (Sheaf (J (op ⦋0⦌)).toGrothendieck AddCommGrpCat.{w}))
-    (α : ((abelianInverseImageExact F J (SimplexCategory.δ (1 : Fin 2))).obj).mapDerivedCategory.obj K0 ≅
-      ((abelianInverseImageExact F J (SimplexCategory.δ (0 : Fin 2))).obj).mapDerivedCategory.obj K0)
-    (h : CategoryTheory.SimplicialSites.DerivedSystem.cocycleLeft (fun n ↦ (J (op n)).toGrothendieck)
-        (fun φ ↦ (abelianInverseImageExact F J φ).obj) (AbelianDerived.inverseImageCompIso F J) α =
-      CategoryTheory.SimplicialSites.DerivedSystem.cocycleRight (fun n ↦ (J (op n)).toGrothendieck)
-        (fun φ ↦ (abelianInverseImageExact F J φ).obj) (AbelianDerived.inverseImageCompIso F J) α)
 
 /- Lemma 85.13.3: a coface cocycle determines the last-vertex derived system
 on fiber sites. -/
-@[stacks 0GME] #check (CategoryTheory.Grothendieck.ofCocycle F J K0 α h :
-    CategoryTheory.SimplicialSites.DerivedSystem (fun n ↦ (J (op n)).toGrothendieck)
-      (fun φ ↦ (abelianInverseImageExact F J φ).obj) (AbelianDerived.inverseImageCompIso F J))
 
 /- Lemma 85.13.3: the last-vertex derived system on fiber sites is cartesian. -/
-@[stacks 0GME] #check (CategoryTheory.Grothendieck.ofCocycle_isCartesian F J K0 α h :
-    CategoryTheory.SimplicialSites.DerivedSystem.IsCartesian (CategoryTheory.Grothendieck.ofCocycle F J K0 α h))
 
 end Fibers

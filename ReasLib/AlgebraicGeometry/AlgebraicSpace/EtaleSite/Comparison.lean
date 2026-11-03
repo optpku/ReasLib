@@ -26,18 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The direct image from the small étale site to the spaces-étale site is an equivalence on
-sheaves of types. -/
-instance smallEtaleInclusion_directImage_isEquivalence {S : Scheme.{u}}
-    (X : AlgebraicSpace S) :
-    ((smallEtaleInclusion X).sheafPushforwardCocontinuous (Type (u + 1))
-      (SmallEtale.topology X) (spacesEtaleTopology X)).IsEquivalence := sorry
-
-/-- The direct image from the affine étale site to the small étale site is an equivalence on
-sheaves of types. -/
-instance affineEtaleInclusion_directImage_isEquivalence {S : Scheme.{u}}
-    (X : AlgebraicSpace S) :
-    ((affineEtaleInclusion X).sheafPushforwardCocontinuous (Type (u + 1))
-      (affineEtaleTopology X) (smallEtaleTopology X)).IsEquivalence := sorry
-
 end AlgebraicGeometry.AlgebraicSpace

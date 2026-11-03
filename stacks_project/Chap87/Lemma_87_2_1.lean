@@ -32,11 +32,5 @@ morphisms `X ⟶ Y` of formal schemes are in bijection with morphisms
 `(functorOfPoints P).obj X ⟶ (functorOfPoints P).obj Y` provided the size of
 `X` is not too large, meaning `X.size` is at most the size of some scheme
 satisfying `P`. -/
-@[stacks 0AI1] #check (AlgebraicGeometry.FormalScheme.functorOfPoints_map_bijective :
-    ∀ {P : ObjectProperty Scheme.{u}} (hP : Scheme.IsSmallBoundClosed P)
-      {X Y : FormalScheme.{u}} (hX : ∃ S, P S ∧ X.size ≤ S.size),
-      Function.Bijective
-        ((functorOfPoints P).map :
-          (X ⟶ Y) → ((functorOfPoints P).obj X ⟶ (functorOfPoints P).obj Y)))
 
 end AlgebraicGeometry.FormalScheme

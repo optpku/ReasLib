@@ -28,12 +28,5 @@ noncomputable abbrev etaleDirectImage {X Z : Scheme.{u}} (i : Z ⟶ X) :
     X.smallEtaleTopology Z.smallEtaleTopology
 
 /- Exactness of the small étale direct-image functor for a closed immersion. -/
-#check (AlgebraicGeometry.Scheme.Etale.directImage_exact_of_isClosedImmersion :
-  ∀ {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i],
-    exactFunctor
-      (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u})
-      (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})
-      ((Scheme.smallEtalePullback i).sheafPushforwardContinuous AddCommGrpCat.{u}
-        X.smallEtaleTopology Z.smallEtaleTopology))
 
 end AlgebraicGeometry

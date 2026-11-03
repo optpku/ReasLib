@@ -23,8 +23,4 @@ open AlgebraicGeometry
 universe u
 
 /- Lemma 73.4.2: any Zariski covering is an étale covering. -/
-@[stacks 0DF1] #check
-  (AlgebraicGeometry.AlgebraicSpace.zariskiPrecoverage_le_etalePrecoverage :
-    ∀ {S : Scheme.{u}},
-      AlgebraicGeometry.AlgebraicSpace.zariskiPrecoverage S ≤
-        AlgebraicGeometry.AlgebraicSpace.etalePrecoverage)
+

@@ -34,18 +34,6 @@ variable [HasPullbacks C]
 
 namespace Hypercovering.Refinement
 
-/-- A covering map into one degree of a hypercovering can be realized as a factor of a degreewise
-map from a refining hypercovering. -/
-@[stacks 01GJ "refinement factoring a prescribed degree map"]
-theorem existsDegreeFactorization
-    {X : C} (K : Hypercovering J X) (n : ℕ) (Z : SR(C, X))
-    (u : Z ⟶ K.toSimplicialObject.obj (op <| SimplexCategory.mk n))
-    (hu : SemiRepresentableFamily.OverFamily.covering J u) :
-    ∃ (L : Hypercovering J X)
-      (f : L ⟶ K)
-      (g : L.toSimplicialObject.obj (op <| SimplexCategory.mk n) ⟶ Z),
-      (Hom.toSimplicial f).app (op <| SimplexCategory.mk n) = g ≫ u := sorry
-
 end Hypercovering.Refinement
 
 end CategoryTheory

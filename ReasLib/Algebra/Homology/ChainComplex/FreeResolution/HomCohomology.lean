@@ -39,47 +39,4 @@ variable [AddCommGroup M₂] [Module R M₂]
 variable [AddCommGroup N] [Module R N]
 variable {F G : ChainComplex (ModuleCat R) ℕ}
 
-/-- The map on the cohomology of `Hom_R(-, N)` induced by a compatible lift between free
-resolutions. -/
-noncomputable def homologyMap
-    {piF : F ⟶ moduleSingle R M₁} {piG : G ⟶ moduleSingle R M₂}
-    [IsFreeResolution piF] [IsFreeResolution piG]
-    {f : ModuleCat.of R M₁ ⟶ ModuleCat.of R M₂}
-    (alpha : ProjectiveResolution.Hom (toProjectiveResolution piF)
-      (toProjectiveResolution piG) f) (N : Type v) [AddCommGroup N] [Module R N] (i : ℤ) :=
-  HomologicalComplex.homologyMap
-    (CochainComplex.homComplexPrecomp (f := alpha.hom')
-      (I := (CochainComplex.singleFunctor (ModuleCat R) 0).obj (ModuleCat.of R N))) i
-
-/-- Lemma 10.71.5 (1) (00LT): compatible lifts of the same module map induce the same map on
-the cohomology of `Hom_R(-, N)`. -/
-@[stacks 00LT "(1), independence of the compatible lift"]
-theorem homologyMap_eq_of_compatibleLifts
-    (f : ModuleCat.of R M₁ ⟶ ModuleCat.of R M₂)
-    (piF : F ⟶ moduleSingle R M₁) (piG : G ⟶ moduleSingle R M₂)
-    [IsFreeResolution piF] [IsFreeResolution piG]
-    (alpha beta : ProjectiveResolution.Hom (toProjectiveResolution piF)
-      (toProjectiveResolution piG) f) (i : ℤ) :
-    homologyMap alpha N i = homologyMap beta N i := sorry
-
-/-- Lemma 10.71.5 (2) (00LT): a lift of a module isomorphism induces an isomorphism on every
-`Hom_R(-, N)` cohomology group. -/
-@[stacks 00LT "(2), isomorphism induced by a lifted isomorphism"]
-theorem homologyMap_isIso_of_isIso
-    (f : ModuleCat.of R M₁ ⟶ ModuleCat.of R M₂) [IsIso f]
-    (piF : F ⟶ moduleSingle R M₁) (piG : G ⟶ moduleSingle R M₂)
-    [IsFreeResolution piF] [IsFreeResolution piG]
-    (alpha : ProjectiveResolution.Hom (toProjectiveResolution piF)
-      (toProjectiveResolution piG) f) (i : ℤ) :
-    IsIso (homologyMap alpha N i) := sorry
-
-/-- Lemma 10.71.5 (3) (00LT): a compatible lift of the identity induces the identity on every
-`Hom_R(-, N)` cohomology group. -/
-@[stacks 00LT "(3), identity induced by an identity lift"]
-theorem homologyMap_eq_id
-    (piF : F ⟶ moduleSingle R M₁) [IsFreeResolution piF]
-    (alpha : ProjectiveResolution.Hom (toProjectiveResolution piF)
-      (toProjectiveResolution piF) (𝟙 (ModuleCat.of R M₁))) (i : ℤ) :
-    homologyMap alpha N i = 𝟙 _ := sorry
-
 end ChainComplex.IsFreeResolution

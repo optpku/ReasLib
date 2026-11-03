@@ -26,18 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A locally Noetherian algebraic space is regular if and only if its étale local ring
-at every geometric point is a regular local ring. -/
-theorem isRegular_iff_forall_etaleLocalRing {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsLocallyNoetherian X] :
-    IsRegular X ↔ ∀ xbar : GeometricPoint X, IsRegularLocalRing (etaleLocalRing X xbar) :=
-  sorry
-
-/-- The étale local ring of a regular locally Noetherian algebraic space at a geometric
-point is a regular local ring. -/
-instance etaleLocalRing.instIsRegularLocalRing {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsLocallyNoetherian X] [IsRegular X] (xbar : GeometricPoint X) :
-    IsRegularLocalRing (etaleLocalRing X xbar) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

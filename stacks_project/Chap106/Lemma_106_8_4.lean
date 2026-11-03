@@ -29,11 +29,5 @@ namespace AlgebraicGeometry.AlgebraicStack
 
 /- Lemma 106.8.4. The composition of formally smooth morphisms of algebraic
 stacks is formally smooth. -/
-@[stacks 0H1J]
-#check (AlgebraicGeometry.AlgebraicStack.FormallySmooth.comp :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-      (f : X ⟶ Y) (g : Y ⟶ Z) [FormallySmooth f] [FormallySmooth g],
-      FormallySmooth (f ≫ g))
 
 end AlgebraicGeometry.AlgebraicStack

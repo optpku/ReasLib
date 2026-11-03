@@ -77,31 +77,4 @@ noncomputable def localRingEquivOfAwayMapBijective
     (Localization.localRingHom (Ideal.comap A.val.toRingHom q) q A.val.toRingHom rfl)
     (localRingHom_bijective_of_awayMap_bijective A r hrq h)
 
-/-- Tag `00QR`: `localRingEquivOfAwayMapBijective` is the canonical local-ring comparison
-on its forward map. -/
-@[stacks 00QR "subalgebra basic-open localization equivalence", simp]
-theorem localRingEquivOfAwayMapBijective_apply
-    {q : Ideal S} [q.IsPrime] (A : Subalgebra R S) (r : A) (hrq : (r : S) ∉ q)
-    (h : Function.Bijective (Localization.awayMap A.val.toRingHom r))
-    (x : Localization.AtPrime (Ideal.comap A.val.toRingHom q)) :
-    localRingEquivOfAwayMapBijective A r hrq h x =
-      Localization.localRingHom (Ideal.comap A.val.toRingHom q) q A.val.toRingHom rfl x := sorry
-
-/-- The away-bijective local-ring equivalence of a subalgebra commutes with the canonical map
-from the base prime localization. -/
-@[stacks 00QR "subalgebra basic-open localization equivalence"]
-theorem localRingEquivOfAwayMapBijective_commutes
-    {q : Ideal S} [q.IsPrime] (A : Subalgebra R S) (r : A) (hrq : (r : S) ∉ q)
-    (h : Function.Bijective (Localization.awayMap A.val.toRingHom r))
-    (x : Localization.AtPrime (q.under R)) :
-    letI : Algebra (Localization.AtPrime (q.under R))
-        (Localization.AtPrime (Ideal.comap A.val.toRingHom q)) := atPrimeAlgebra A
-    letI : Algebra (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
-      Localization.AtPrime.algebraOfLiesOver (q.under R) q
-    localRingEquivOfAwayMapBijective A r hrq h
-        (algebraMap
-          (Localization.AtPrime (q.under R))
-          (Localization.AtPrime (Ideal.comap A.val.toRingHom q)) x) =
-      algebraMap (Localization.AtPrime (q.under R)) (Localization.AtPrime q) x := sorry
-
 end Subalgebra

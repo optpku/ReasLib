@@ -39,6 +39,3 @@ abbrev SchemesOver (B : AlgebraicSpace S) := SchemeOver B
 
 end AlgebraicGeometry.AlgebraicSpace.Quot
 
-#check (AlgebraicGeometry.AlgebraicSpace.Quot.functor :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B) (F : X.Modules)
-    [F.IsQuasicoherent], (SchemeOver B)ᵒᵖ ⥤ Type (u + 1))

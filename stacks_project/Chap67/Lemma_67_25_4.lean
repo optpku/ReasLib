@@ -27,15 +27,7 @@ open AlgebraicGeometry.AlgebraicSpace
 /- Lemma 67.25.4: Let `S` be a scheme. Let `f : X ⟶ Y` be a morphism of
 algebraic spaces over `S`. If `f` is locally of finite type, then
 `Points.map f '' finiteTypePoints X ⊆ finiteTypePoints Y`. -/
-@[stacks 06EI] #check
-  (AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType.image_finiteTypePoints_subset :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType f],
-      Points.map f '' finiteTypePoints X ⊆ finiteTypePoints Y)
 
 /- A locally-of-finite-type morphism of algebraic spaces sends finite-type
 points to finite-type points. -/
-#check (AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType.map_mem_finiteTypePoints :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType f] {x : Points X},
-    x ∈ finiteTypePoints X → Points.map f x ∈ finiteTypePoints Y)
+

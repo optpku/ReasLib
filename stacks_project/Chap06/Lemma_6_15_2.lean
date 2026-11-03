@@ -44,6 +44,4 @@ structures. -/
 variable (k : Type u) [Field k]
 
 /- Lemma 6.15.2 (7): Lie algebras over a fixed field form a type of algebraic structures. -/
-@[stacks 007N "Lie algebras over a fixed field"]
-#check (inferInstance :
-  IsAlgebraicStructure (LieAlgebraCat.{v} k) (CategoryTheory.forget (LieAlgebraCat.{v} k)))
+

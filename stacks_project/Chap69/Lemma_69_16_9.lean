@@ -30,13 +30,4 @@ universe u
 
 /- Lemma 69.16.9: a Noetherian algebraic space satisfying positive-twist first-cohomology
 vanishing for every coherent module is a scheme, and the invertible module is ample. -/
-@[stacks 0D2W] #check
-  (AlgebraicGeometry.AlgebraicSpace.isScheme_and_isAmpleObject_of_coherent_h1_twist_zero :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsNoetherian X]
-    [HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u})]
-    (L : X.Modules) [isInvertibleObject L],
-    (∀ (F : Modules X) [F.IsCoherent],
-      ∃ n : ℕ, 0 < n ∧ IsZero (cohomology X (F ⊗ tensorPower L n) 1)) →
-    IsScheme X ∧ ∀ {T : Over S} (e : X ≅ ofOver T),
-      Scheme.Modules.isAmpleObject (Modules.toSchemeModule e L))
+

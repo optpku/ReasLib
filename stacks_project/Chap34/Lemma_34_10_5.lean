@@ -24,12 +24,4 @@ families and standard `V` covers.
 
 /- Lemma 34.10.5: a composite of finite affine standard `V` coverings is a
 standard `V` covering. -/
-@[stacks 0ETF] #check
-  (AlgebraicGeometry.AffineFamilyOver.IsStandardVCover.comp :
-    ∀ {T : AlgebraicGeometry.Scheme.{u}}
-      {family : AlgebraicGeometry.AffineFamilyOver T} [AlgebraicGeometry.IsAffine T],
-        AlgebraicGeometry.AffineFamilyOver.IsStandardVCover family →
-          (refining : (i : Fin family.n) →
-            AlgebraicGeometry.AffineFamilyOver (family.U i)) →
-          (∀ i, AlgebraicGeometry.AffineFamilyOver.IsStandardVCover (refining i)) →
-          AlgebraicGeometry.AffineFamilyOver.IsStandardVCover (family.comp refining))
+

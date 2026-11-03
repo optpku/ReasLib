@@ -27,7 +27,4 @@ variable (hU : IsCompact (U : Set X))
 
 /- Lemma 17.3.5: over a quasi-compact open, the canonical map from the direct sum of sections
 to the sections of the direct sum is an isomorphism. -/
-@[stacks 01AI]
-#check (SheafOfModules.Evaluation.sigmaComparison_isIso_of_quasiCompact
-  X.ringCatSheaf (TopologicalSpace.Opens.quasiCompactObject_of_isCompact U hU) F :
-    IsIso (sigmaComparison (SheafOfModules.evaluation X.ringCatSheaf (op U)) F))
+

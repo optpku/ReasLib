@@ -40,7 +40,5 @@ variable {𝒜 : Type u₁} {ℬ : Type u₂}
 
 /- Lemma 13.30.3 (Stacks 09T5): if the cochain left- and right-derived presentations of an
 adjoint pair are essentially constant everywhere, their total derived functors are adjoint. -/
-@[stacks 09T5]
-#check @CategoryTheory.Adjunction.Total.adjunction
 
 end CategoryTheory.Adjunction

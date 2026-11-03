@@ -36,21 +36,9 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Hom
 
-
-
 variable {S : Scheme.{u}} {B X : AlgebraicSpace S}
-  [UniversallyCatenary B] [IsQuasiSeparated B]
+   [IsQuasiSeparated B]
 variable (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-variable (δ : Points B → ℤ) [IsDimensionFunction δ]
-variable (L : X.Modules.{u}) [isInvertibleObject L]
-
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.firstChernClassCap_apply :
-  ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-    [UniversallyCatenary B] [IsQuasiSeparated B] (f : X ⟶ B)
-    [QuasiSeparated f] [LocallyOfFiniteType f] (δ : Points B → ℤ)
-    [IsDimensionFunction δ] (L : X.Modules) [isInvertibleObject L]
-    (k : ℤ) (α : cycleGroup f δ (k + 1)),
-    firstChernClassCap f δ L k α =
-      chowMk f δ k ⟨firstChernCycle f δ L k α, firstChernCycle_mem f δ L k α⟩)
+variable (δ : Points B → ℤ) 
 
 end AlgebraicGeometry.AlgebraicSpace.Hom

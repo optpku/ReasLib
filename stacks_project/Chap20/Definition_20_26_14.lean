@@ -27,21 +27,7 @@ namespace AlgebraicGeometry.RingedSpace
 variable {X : RingedSpace.{u}}
 variable (L : ModuleDerived X)
 
-@[stacks 06YH "fixed-right derived tensor functor"]
-#check (derivedTensorProduct L : ModuleDerived X ⥤ ModuleDerived X)
-
-#check @derivedTensorSourceFunctor
-#check @derivedTensorProductCounit
-#check @derivedTensorProduct_commShift
-#check @derivedTensorProduct_isLeftDerivedFunctor
-#check @derivedTensorProduct_isTriangulated
-
-#synth (derivedTensorProduct L).CommShift ℤ
-#synth (derivedTensorProduct L).IsTriangulated
-
 variable (K : ModuleDerived X) (p : ℕ)
-
-#check K ⊗^L L
 
 end AlgebraicGeometry.RingedSpace
 

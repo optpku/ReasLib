@@ -39,12 +39,6 @@ def ofCone (c : Cone D) (hc : IsLimit c) (i0 : I) : QcqsAffineLimit D where
   limitCone := ⟨c, hc⟩
   base := i0
 
-/-- The cone and distinguished index of `ofCone` are the specified ones, and its cone is limiting. -/
-theorem ofCone_spec (c : Cone D) (hc : IsLimit c) (i0 : I) :
-    (ofCone D c hc i0).limitCone.cone = c ∧
-      (ofCone D c hc i0).limitCone.isLimit = hc ∧
-      (ofCone D c hc i0).base = i0 := sorry
-
 section
 
 variable {D' : OrderDual I ⥤ Scheme.{u}}
@@ -55,14 +49,6 @@ variable [∀ {i i' : I} (h : i ≤ i'), IsAffineHom (D'.map (homOfLE h))]
 def withBase (s : QcqsAffineLimit D') (i : I) : QcqsAffineLimit D' where
   limitCone := s.limitCone
   base := i
-
-/-- Replacing the base stage preserves the specified limiting cone. -/
-theorem withBase_limitCone (s : QcqsAffineLimit D') (i : I) :
-    (withBase s i).limitCone = s.limitCone := sorry
-
-/-- Replacing the base stage records the requested new base. -/
-theorem withBase_base (s : QcqsAffineLimit D') (i : I) :
-    (withBase s i).base = i := sorry
 
 end
 

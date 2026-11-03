@@ -37,4 +37,4 @@ change the inverse limit, expressed as the type of compatible sections. -/
 #check @CategoryTheory.Functor.toEventualRangesSectionsEquiv
 
 #check @CategoryTheory.Functor.stableImage
-#check @CategoryTheory.Functor.mem_stableImage_iff
+

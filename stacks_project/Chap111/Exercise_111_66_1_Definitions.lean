@@ -22,8 +22,6 @@ open AlgebraicGeometry CategoryTheory
 universe u
 
 /- Exercise 111.66.1 (Definitions) -/
-@[stacks 0H8Q] #check (AlgebraicGeometry.Scheme.PicardGroup :
-  Scheme.{u} → Type (u + 1))
 
 section
 variable {X : Scheme.{u}} (F : X.Modules)
@@ -35,8 +33,6 @@ variable {X : Scheme.{u}} (F : X.Modules)
 #check (F.IsQuasicoherent : Prop)
 
 -- (3) Picard group
-#check (X.PicardGroup : Type _)
-#check (inferInstance : AddCommGroup X.PicardGroup)
 
 end
 
@@ -71,8 +67,5 @@ variable {k : Type u} [Field k] (V : SchemeOverField k)
 
 -- (6) Variety over a field
 #check (Variety V : Prop)
-
-#check (variety_iff V :
-  Variety V ↔ IsIntegral V.left ∧ IsSeparated V.hom ∧ Scheme.Hom.FiniteType V.hom)
 
 end

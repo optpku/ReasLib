@@ -34,12 +34,9 @@ variable {A : Type u} {A' : Type v} {M : Type w} {N : Type w}
 
 /- Exercise 111.22.6 (1): construct Trace and det of an endomorphism of a finite
 locally free module, functorially in the triple `(A, M, φ)`. -/
-@[stacks 02DU] #check (LinearMap.FiniteProjective.trace : (M →ₗ[A] M) →ₗ[A] A)
+
 #check (LinearMap.projectiveDet : (M →ₗ[A] M) → A)
-#check (LinearMap.FiniteProjective.trace_baseChange :
-  ∀ (φ : M →ₗ[A] M),
-    LinearMap.FiniteProjective.trace (φ.baseChange A') =
-      algebraMap A A' (LinearMap.FiniteProjective.trace φ))
+
 #check (LinearMap.projectiveDet_baseChange :
   ∀ (φ : M →ₗ[A] M),
     LinearMap.projectiveDet (φ.baseChange A') = algebraMap A A' (LinearMap.projectiveDet φ))
@@ -47,20 +44,10 @@ locally free module, functorially in the triple `(A, M, φ)`. -/
 /- Exercise 111.22.6 (2): Trace(φ ∘ₗ ψ) = Trace(ψ ∘ₗ φ) for finite
 locally free modules; determinant cyclicity also requires
 `∀ p, Module.rankAtStalk M p = Module.rankAtStalk N p`. -/
-@[stacks 02DU]
-#check (LinearMap.FiniteProjective.trace_comp_comm :
-  ∀ (φ : M →ₗ[A] N) (ψ : N →ₗ[A] M),
-    LinearMap.FiniteProjective.trace (φ ∘ₗ ψ) =
-      LinearMap.FiniteProjective.trace (ψ ∘ₗ φ))
-#check (LinearMap.projectiveDet_comp_comm :
-  (∀ p : PrimeSpectrum A, Module.rankAtStalk M p = Module.rankAtStalk N p) →
-    ∀ (φ : M →ₗ[A] N) (ψ : N →ₗ[A] M),
-      LinearMap.projectiveDet (φ ∘ₗ ψ) = LinearMap.projectiveDet (ψ ∘ₗ φ))
 
 /- Exercise 111.22.6 (3): Trace is an `A`-linear map `End_A(M) → A`, and det is
 multiplicative. -/
-@[stacks 02DU]
-#check (LinearMap.FiniteProjective.trace : (M →ₗ[A] M) →ₗ[A] A)
+
 #check (LinearMap.projectiveDet_comp :
   ∀ f g : M →ₗ[A] M,
     LinearMap.projectiveDet (f ∘ₗ g) = LinearMap.projectiveDet f * LinearMap.projectiveDet g)

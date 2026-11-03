@@ -52,42 +52,4 @@ def structurePresheafMap {U : SimplicialObject Scheme.{u}}
     (U.obj Z.unop.base).ringCatSheaf.obj.map
       (homOfLE (fun _ hx ↦ η.unop.mapsTo hx)).op
 
-/-- Restriction along the identity of a diagram open is the identity on sections. -/
-theorem structurePresheafMap_id (U : SimplicialObject Scheme.{u})
-    (W : (zariskiSite (forgetToTop.obj U))ᵒᵖ) :
-    structurePresheafMap (𝟙 W) = 𝟙 _ := sorry
-
-/-- Restriction along a composite of diagram-open arrows is the composite restriction. -/
-theorem structurePresheafMap_comp (U : SimplicialObject Scheme.{u})
-    {W Z T : (zariskiSite (forgetToTop.obj U))ᵒᵖ} (η : W ⟶ Z) (θ : Z ⟶ T) :
-    structurePresheafMap (η ≫ θ) = structurePresheafMap η ≫ structurePresheafMap θ := sorry
-
-/-- The structure presheaf of rings on the Zariski site of a simplicial scheme, with value
-on a diagram open `W` equal to the structure sheaf of `U.obj W.base` on `W.opens`. -/
-def structurePresheaf (U : SimplicialObject Scheme.{u}) :
-    (zariskiSite (forgetToTop.obj U))ᵒᵖ ⥤ RingCat.{u} where
-  obj W := (U.obj W.unop.base).ringCatSheaf.obj.obj (op W.unop.opens)
-  map η := structurePresheafMap η
-  map_id := structurePresheafMap_id U
-  map_comp := structurePresheafMap_comp U
-
-/-- The structure presheaf of a simplicial scheme is a sheaf for the identity-degree Zariski
-topology. -/
-theorem structurePresheaf_isSheaf (U : SimplicialObject Scheme.{u}) :
-    Presheaf.IsSheaf (zariskiTopology (forgetToTop.obj U)) (structurePresheaf U) :=
-  sorry
-
-/-- The structure sheaf of rings on the Zariski site of a simplicial scheme. -/
-def structureSheaf (U : SimplicialObject Scheme.{u}) :
-    Sheaf (zariskiTopology (forgetToTop.obj U)) RingCat.{u} :=
-  ⟨structurePresheaf U, structurePresheaf_isSheaf U⟩
-
-/-- On `DiagramOpens.ofOpens n W`, the structure sheaf of a simplicial scheme is the ordinary
-structure sheaf of the stage `U.obj n` on `W`. -/
-theorem structureSheaf_obj (U : SimplicialObject Scheme.{u}) (n : SimplexCategoryᵒᵖ)
-    (W : Opens ((forgetToTop.obj U).obj n)) :
-    (structureSheaf U).obj.obj (op (DiagramOpens.ofOpens (forgetToTop.obj U) n W)) =
-      (U.obj n).ringCatSheaf.obj.obj (op W) :=
-  rfl
-
 end AlgebraicGeometry.SimplicialObject

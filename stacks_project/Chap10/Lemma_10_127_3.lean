@@ -23,5 +23,4 @@ owner of this textbook entry.
 -- Lemma 10.127.3, tag `00QO`: finite presentation of `R → S`, preservation
 -- of filtered colimits by `Hom_R(S, -)`, and stagewise factorization through
 -- filtered colimits are equivalent.
-@[stacks 00QO]
-#check @RingHom.FinitePresentation.tfae
+

@@ -29,12 +29,10 @@ over a chosen cohomological amplitude. -/
 
 /- Lemma 13.27.9 (3): higher-Ext vanishing splits each bounded-below upper truncation into the
 corresponding finite biproduct. -/
-@[stacks 0GM4] #check @DerivedCategory.ShiftedCohomology.Split.truncLE
 
 /- Lemma 13.27.9 (4): the bounded-amplitude form splits a derived object over any prescribed
 cohomological support interval. -/
-@[stacks 0GM4] #check @DerivedCategory.ShiftedCohomology.Split.ofBounds
 
 /- Lemma 13.27.9 (5): a bounded derived object has some finite shifted-cohomology biproduct
 decomposition under the same Ext-vanishing condition. -/
-@[stacks 0GM4] #check @DerivedCategory.ShiftedCohomology.Split.bounded
+

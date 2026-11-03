@@ -29,10 +29,7 @@ recall TopCat.Sheaf.stalkPullbackIso
 
 /- Lemma 6.31.1 (4): on presheaves over an open subset, the counit `j_p j_* ⟶ 𝟭` of pullback
 followed by pushforward is an isomorphism. -/
-@[stacks 00A0 "presheaf pullback-pushforward counit"]
-recall TopCat.Opens.Subspace.presheafPullbackPushforwardCounit_isIso
 
 /- Lemma 6.31.1 (5): on sheaves over an open subset, the counit `j⁻¹ j_* ⟶ 𝟭` of pullback
 followed by pushforward is an isomorphism. -/
-@[stacks 00A0 "sheaf pullback-pushforward counit"]
-recall TopCat.Opens.Subspace.sheafPullbackPushforwardCounit_isIso
+

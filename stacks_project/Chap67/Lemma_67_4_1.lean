@@ -35,11 +35,6 @@ be a morphism of algebraic spaces over `S`. The relative diagonal morphism
 /- Lemma 67.4.1 (2): let `S` be a scheme contained in `Sch_fppf` and let `f : X ⟶ Y`
 be a morphism of algebraic spaces over `S`. The relative diagonal morphism
 `diagonal f` is locally of finite type in the sense of Definition 65.5.1. -/
-@[stacks 03HK] #check (AlgebraicGeometry.AlgebraicSpace.locallyOfFiniteType_diagonal :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      (MorphismProperty.over (@AlgebraicGeometry.LocallyOfFiniteType :
-          MorphismProperty Scheme.{u})).presheaf
-        (pullback.diagonal (C := (Over S)ᵒᵖ ⥤ Type u) f))
 
 /- Lemma 67.4.1 (3): let `S` be a scheme contained in `Sch_fppf` and let `f : X ⟶ Y`
 be a morphism of algebraic spaces over `S`. The relative diagonal morphism
@@ -61,10 +56,5 @@ be a morphism of algebraic spaces over `S`. The relative diagonal morphism
 /- Lemma 67.4.1 (5): let `S` be a scheme contained in `Sch_fppf` and let `f : X ⟶ Y`
 be a morphism of algebraic spaces over `S`. The relative diagonal morphism
 `diagonal f` is locally quasi-finite in the sense of Definition 65.5.1. -/
-@[stacks 03HK] #check (AlgebraicGeometry.AlgebraicSpace.locallyQuasiFinite_diagonal :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      (MorphismProperty.over (@AlgebraicGeometry.LocallyOfFiniteType ⊓
-        @AlgebraicGeometry.LocallyQuasiFinite : MorphismProperty Scheme.{u})).presheaf
-        (pullback.diagonal (C := (Over S)ᵒᵖ ⥤ Type u) f))
 
 end AlgebraicGeometry.AlgebraicSpace

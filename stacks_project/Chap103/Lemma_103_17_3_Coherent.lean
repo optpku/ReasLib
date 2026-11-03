@@ -28,30 +28,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicStack
 
 variable {S : Scheme.{u}} {X : GroupoidsOver S}
-variable [AlgebraicStack X] [IsLocallyNoetherian X]
-
-#check (AlgebraicGeometry.AlgebraicStack.structureSheaf_isCoherent :
-  ∀ (X : GroupoidsOver S) [AlgebraicStack X] [IsLocallyNoetherian X],
-    AlgebraicStack.IsCoherent (SheafOfModules.unit (structureSheaf X)))
-
-#check (AlgebraicGeometry.AlgebraicStack.instIsCoherentUnit :
-  ∀ (X : GroupoidsOver S) [AlgebraicStack X] [IsLocallyNoetherian X],
-    AlgebraicStack.IsCoherent (SheafOfModules.unit (structureSheaf X)))
-
-#check (AlgebraicGeometry.AlgebraicStack.isCoherent_of_isInvertible :
-  ∀ (L : SheafOfModules.{u} (structureSheaf X))
-    [SheafOfModules.IsFiniteLocallyFreeOfRank 1 L], AlgebraicStack.IsCoherent L)
-
-#check (AlgebraicGeometry.AlgebraicStack.instIsCoherentOfIsInvertible :
-  ∀ (L : SheafOfModules.{u} (structureSheaf X))
-    [SheafOfModules.IsFiniteLocallyFreeOfRank 1 L], AlgebraicStack.IsCoherent L)
-
-#check (AlgebraicGeometry.AlgebraicStack.isCoherent_of_isFiniteLocallyFree :
-  ∀ (F : SheafOfModules.{u} (structureSheaf X))
-    [SheafOfModules.IsFiniteLocallyFree F], AlgebraicStack.IsCoherent F)
-
-#check (AlgebraicGeometry.AlgebraicStack.instIsCoherentOfIsFiniteLocallyFree :
-  ∀ (F : SheafOfModules.{u} (structureSheaf X))
-    [SheafOfModules.IsFiniteLocallyFree F], AlgebraicStack.IsCoherent F)
 
 end AlgebraicGeometry.AlgebraicStack

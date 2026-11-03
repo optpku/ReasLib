@@ -21,20 +21,6 @@ section
 variable {B A : Type u} [CommRing B] [TopologicalSpace B]
   [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
-#check (RingHom.IsFiniteTypeOnSomeIdealOfDefinition : (B →+* A) → Prop)
-
-#check (RingHom.isFiniteTypeOnSomeIdealOfDefinition_iff :
-  ∀ (φ : B →+* A), φ.IsFiniteTypeOnSomeIdealOfDefinition ↔
-    ∃ J : Ideal B, IsIdealOfDefinition J ∧ (φ.closureQuotientMap J).FiniteType)
-
-#check (RingHom.IsFiniteTypeOnSomeIdealOfDefinition.of :
-  ∀ {φ : B →+* A} {J : Ideal B}, IsIdealOfDefinition J →
-    (φ.closureQuotientMap J).FiniteType → φ.IsFiniteTypeOnSomeIdealOfDefinition)
-
-#check (RingHom.IsFiniteTypeOnSomeIdealOfDefinition.spec :
-  ∀ {φ : B →+* A}, φ.IsFiniteTypeOnSomeIdealOfDefinition →
-    ∃ J : Ideal B, IsIdealOfDefinition J ∧ (φ.closureQuotientMap J).FiniteType)
-
 end
 
 section
@@ -47,23 +33,5 @@ variable [CommRing B] [TopologicalSpace B] [IsAdmissibleRing B] [IsCountablyInde
 continuous arrow of countably indexed weakly admissible rings are also equivalent
 to tautness and finite type on some ideal-of-definition quotient, whose target
 ideal is the closure of the extended source ideal. -/
-@[stacks 0CB6] #check (RingHom.taut_topologicallyOfFiniteType_tfae_of_isAdmissibleRing :
-  ∀ {φ : B →+* A}, Continuous φ →
-    List.TFAE
-      [φ.IsTaut ∧ φ.IsFiniteTypeOnWeakIdealQuotients,
-        φ.IsTaut ∧ φ.IsFiniteTypeOnCofinalWeakIdealQuotients,
-        φ.IsTaut ∧ φ.TopologicallyOfFiniteType,
-        φ.IsClosedQuotientOfRestrictedPowerSeries,
-        φ.IsTaut ∧ φ.IsFiniteTypeOnSomeIdealOfDefinition])
-
-#check (RingHom.isTaut_and_isFiniteTypeOnSomeIdealOfDefinition_iff :
-  ∀ {φ : B →+* A}, Continuous φ →
-    ((φ.IsTaut ∧ φ.IsFiniteTypeOnSomeIdealOfDefinition) ↔
-      φ.IsTaut ∧ φ.TopologicallyOfFiniteType))
-
-#check (RingHom.taut_finiteTypeQuotients_iff_someIdealOfDefinition :
-  ∀ {φ : B →+* A}, Continuous φ →
-    ((φ.IsTaut ∧ φ.IsFiniteTypeOnWeakIdealQuotients) ↔
-      φ.IsTaut ∧ φ.IsFiniteTypeOnSomeIdealOfDefinition))
 
 end

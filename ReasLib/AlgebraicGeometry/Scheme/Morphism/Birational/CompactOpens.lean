@@ -32,12 +32,4 @@ def IsBirationalOnCompactOpens {X' X : Scheme.{u}} (α : X' ⟶ X) : Prop :=
   ∀ (U : X.Opens), IsCompact (U : Set X) →
     (irreducibleComponents (α ⁻¹ᵁ U)).Finite ∧ IsBirational (α ∣_ U)
 
-/-- Birationality on quasi-compact opens unfolds into inverse-image component finiteness and
-birationality of every restricted morphism. -/
-@[stacks 035Q "birational-on-compact-opens criterion"]
-theorem isBirationalOnCompactOpens_iff {X' X : Scheme.{u}} (α : X' ⟶ X) :
-    α.IsBirationalOnCompactOpens ↔
-      ∀ (U : X.Opens), IsCompact (U : Set X) →
-        (irreducibleComponents (α ⁻¹ᵁ U)).Finite ∧ IsBirational (α ∣_ U) := sorry
-
 end AlgebraicGeometry.Scheme.Hom

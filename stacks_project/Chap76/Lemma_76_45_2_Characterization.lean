@@ -13,9 +13,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.IsMPseudoCoherentOver.onEtaleSquare :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
- {f : X ⟶ Y}
-    (sq : EtaleSquare f)
-    [AlgebraicGeometry.LocallyOfFiniteType sq.map.left]
-    (E : ModuleDerived X) (m : ℤ), Prop)

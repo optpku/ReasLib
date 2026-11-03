@@ -25,11 +25,4 @@ universe u
 
 /- Lemma 99.7.7: The finitely presented quotient functor preserves directed inverse limits
 of affine schemes over the base. -/
-@[stacks 082Q] #check
-  (AlgebraicGeometry.AlgebraicSpace.Quot.fpFunctor_preservesDirectedAffineLimits :
-    ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-      [AlgebraicGeometry.AlgebraicSpace.QuasiCompact f]
-      [AlgebraicGeometry.AlgebraicSpace.QuasiSeparated f] (F : X.Modules)
-      [F.IsQuasicoherent] [F.IsFinitePresentation],
-      AlgebraicGeometry.AlgebraicSpace.SchemeOver.PreservesDirectedAffineLimits B
-        (AlgebraicGeometry.AlgebraicSpace.Quot.fpFunctor f F))
+

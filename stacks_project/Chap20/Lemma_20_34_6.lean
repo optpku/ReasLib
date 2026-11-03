@@ -17,12 +17,3 @@ the bundled object `Closeds.mk Z hZ`; the owner then exposes the closed-support 
 open-complement term, both canonical maps, the functorial boundary predicate, and the
 objectwise distinguished-triangle statement. -/
 
-@[stacks 0G72]
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.Derived.Localization.closedTerm
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.Derived.Localization.openTerm
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.Derived.Localization.closedMap
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.Derived.Localization.openMap
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.Derived.Localization.shifted
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.Derived.Localization.IsBoundary
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.Derived.Localization.exists_boundary
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.Derived.Localization.triangle

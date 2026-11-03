@@ -39,31 +39,6 @@ def geometricFiberToHenselized
     ((Category.comp_id f).trans (Category.id_comp f).symm)
     ((Category.comp_id sbar.hom).trans hiS.symm)
 
-/-- The geometric-fibre comparison is a morphism of `X`-schemes. -/
-theorem geometricFiberToHenselized_comp_toX
-    (iS : Spec (.of sbar.K) ⟶ strictHenselizationScheme S sbar RshS)
-    (hiS : iS ≫ strictHenselizationMap S sbar RshS = sbar.hom) :
-    geometricFiberToHenselized f sbar RshS iS hiS ≫
-        pullback.fst f (strictHenselizationMap S sbar RshS) =
-      pullback.fst f sbar.hom := sorry
-
-/-- The geometric-fibre comparison lies over `Spec(κ(s̄)) ⟶ Spec(O^{sh}_{S,s̄})`. -/
-theorem geometricFiberToHenselized_comp_toBase
-    (iS : Spec (.of sbar.K) ⟶ strictHenselizationScheme S sbar RshS)
-    (hiS : iS ≫ strictHenselizationMap S sbar RshS = sbar.hom) :
-    geometricFiberToHenselized f sbar RshS iS hiS ≫
-        pullback.snd f (strictHenselizationMap S sbar RshS) =
-      pullback.snd f sbar.hom ≫ iS := sorry
-
-/-- The geometric-fibre comparison is the pullback of
-`Spec(κ(s̄)) ⟶ Spec(O^{sh}_{S,s̄})` along the henselized-fibre projection. -/
-theorem isPullback_geometricFiberToHenselized
-    (iS : Spec (.of sbar.K) ⟶ strictHenselizationScheme S sbar RshS)
-    (hiS : iS ≫ strictHenselizationMap S sbar RshS = sbar.hom) :
-    IsPullback (geometricFiberToHenselized f sbar RshS iS hiS)
-      (pullback.snd f sbar.hom)
-      (pullback.snd f (strictHenselizationMap S sbar RshS)) iS := sorry
-
 end AlgebraicGeometry.Scheme.Etale
 
 end

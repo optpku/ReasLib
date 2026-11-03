@@ -29,10 +29,7 @@ open scoped TensorProduct
 by a morphism that becomes an isomorphism in the homotopy category.  The
 explicit two-term tensor model is a canonically isomorphic normalization used
 to construct that map. -/
-@[stacks 08JZ]
-#check @Algebra.NaiveCotangent.LocalizationAway.comparison_isIso
 
 #check @Algebra.Extension.NaiveCotangent.BaseChange.scalarExtension
 #check @Algebra.Extension.NaiveCotangent.BaseChange.tensorModel
-#check @Algebra.Extension.NaiveCotangent.BaseChange.scalarExtensionIsoTensorModel
-#check @Algebra.NaiveCotangent.LocalizationAway.comparison
+

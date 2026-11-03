@@ -67,66 +67,6 @@ namespace QuasiFinite
 def hasDenseLocus (f : X ⟶ Y) : Prop :=
   Dense {x : X | FiniteType.QuasiFiniteAt f x}
 
-/-- Finite residue-field extensions at generic points imply finite-type quasi-finiteness at every
-point over a Noetherian target point of dimension at most one. -/
-@[stacks 0AB6]
-theorem at_of_finiteGenericResidues
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (y : Y)
-    (hy_noetherian : IsNoetherianRing (Y.presheaf.stalk y))
-    (hy_dim : ringKrullDim (Y.presheaf.stalk y) ≤ 1)
-    (hgeneric : GenericPoints.finiteResidues f) :
-    ∀ x : X, f x = y → FiniteType.QuasiFiniteAt f x := sorry
-
-/-- Algebraic residue-field extensions at generic points imply finite-type quasi-finiteness at
-every point over a Noetherian target point of dimension at most one. -/
-@[stacks 0AB6]
-theorem at_of_algebraicGenericResidues
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (y : Y)
-    (hy_noetherian : IsNoetherianRing (Y.presheaf.stalk y))
-    (hy_dim : ringKrullDim (Y.presheaf.stalk y) ≤ 1)
-    (hgeneric : GenericPoints.algebraicResidues f) :
-    ∀ x : X, f x = y → FiniteType.QuasiFiniteAt f x := sorry
-
-/-- Finite residue-field extensions at generic points specializing to `y` imply finite-type
-quasi-finiteness at every point over `y`. -/
-@[stacks 0AB6]
-theorem at_of_finiteGenericResiduesOver
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (y : Y)
-    (hy_noetherian : IsNoetherianRing (Y.presheaf.stalk y))
-    (hy_dim : ringKrullDim (Y.presheaf.stalk y) ≤ 1)
-    (hgeneric : GenericPoints.finiteResiduesOver f y) :
-    ∀ x : X, f x = y → FiniteType.QuasiFiniteAt f x := sorry
-
-/-- Algebraic residue-field extensions at generic points specializing to `y` imply finite-type
-quasi-finiteness at every point over `y`. -/
-@[stacks 0AB6]
-theorem at_of_algebraicGenericResiduesOver
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (y : Y)
-    (hy_noetherian : IsNoetherianRing (Y.presheaf.stalk y))
-    (hy_dim : ringKrullDim (Y.presheaf.stalk y) ≤ 1)
-    (hgeneric : GenericPoints.algebraicResiduesOver f y) :
-    ∀ x : X, f x = y → FiniteType.QuasiFiniteAt f x := sorry
-
-/-- Finite-type quasi-finiteness at generic points of irreducible components implies the same at
-every point over a Noetherian target point of dimension at most one. -/
-@[stacks 0AB6]
-theorem at_of_genericPoints
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (y : Y)
-    (hy_noetherian : IsNoetherianRing (Y.presheaf.stalk y))
-    (hy_dim : ringKrullDim (Y.presheaf.stalk y) ≤ 1)
-    (hgeneric : GenericPoints.quasiFinite f) :
-    ∀ x : X, f x = y → FiniteType.QuasiFiniteAt f x := sorry
-
-/-- A dense finite-type quasi-finite locus implies finite-type quasi-finiteness at every point
-over a Noetherian target point of dimension at most one. -/
-@[stacks 0AB6]
-theorem at_of_denseLocus
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [IsLocallyNoetherian Y] (y : Y)
-    (hy_noetherian : IsNoetherianRing (Y.presheaf.stalk y))
-    (hy_dim : ringKrullDim (Y.presheaf.stalk y) ≤ 1)
-    (hdense : hasDenseLocus f) :
-    ∀ x : X, f x = y → FiniteType.QuasiFiniteAt f x := sorry
-
 end QuasiFinite
 
 end AlgebraicGeometry.Scheme.Hom

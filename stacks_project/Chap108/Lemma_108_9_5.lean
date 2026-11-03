@@ -25,8 +25,4 @@ universe u
 the maps `O_T ⟶ f_{T,*} O_{X_T}` are isomorphisms for every scheme `T` over `B`,
 and `f` has relative dimension at most `1`, then the relative Picard functor
 is smooth over `B`. -/
-@[stacks 0DPK] #check (AlgebraicGeometry.AlgebraicSpace.RelativePicard.isSmoothOver :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B),
-    [Flat f] → [FinitePresentation f] → [Proper f] →
-    [Hom.IsIsoBaseChangeStructurePushforward f] → [RelativeDimensionLE f 1] →
-    IsSmoothOver (picardFunctor f).obj)
+

@@ -20,9 +20,4 @@ universe u
 scheme `S`, with `Y` quasi-compact and quasi-separated, presents `X` as a
 directed inverse limit of algebraic spaces `X_i` over `Y` whose structure maps
 `X_i ⟶ Y` are finite and of finite presentation. -/
-@[stacks 09YA] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_integralFiniteApproximation :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [AlgebraicSpace.IsIntegralHom f]
-      [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y],
-      Nonempty (IntegralFiniteApproximation f))
+

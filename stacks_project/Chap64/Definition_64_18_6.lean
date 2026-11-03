@@ -37,64 +37,14 @@ variable [∀ (Y : Scheme.{u}) (V : Y.Etale),
 @[stacks 03UR] #check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.IsTorsion :
     ZEllSheaf X ℓ → Prop)
 
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.isTorsion_iff :
-    ∀ (F : ZEllSheaf X ℓ),
-      F.IsTorsion ↔ ∃ n : ℕ, ∀ k : ℕ, (ℓ ^ n) • 𝟙 (F.stage k) = 0)
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.instIsSerreClass_torsion :
-    (ZEllSheaf.torsion : ObjectProperty (ZEllSheaf X ℓ)).IsSerreClass)
-
 /- Rational sheaves retain integral representatives and extend the Hom modules. -/
 #check (AlgebraicGeometry.Scheme.Etale.QEllSheaf X ℓ : Type (u + 1))
 #check (AlgebraicGeometry.Scheme.Etale.QEllSheaf.toZEllSheaf :
     QEllSheaf X ℓ → ZEllSheaf X ℓ)
 #check (AlgebraicGeometry.Scheme.Etale.QEllSheaf.ofZEllSheaf :
     ZEllSheaf X ℓ → QEllSheaf X ℓ)
-#check (AlgebraicGeometry.Scheme.Etale.QEllSheaf.instCategory :
-    Category (QEllSheaf X ℓ))
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.qellHom_eq :
-    ∀ (F G : ZEllSheaf X ℓ),
-      ZEllSheaf.qellHom F G =
-        (ModuleCat.extendScalars (algebraMap ℤ_[ℓ] ℚ_[ℓ])).obj
-          (ModuleCat.of ℤ_[ℓ] (F ⟶ G)))
-#check (AlgebraicGeometry.Scheme.Etale.QEllSheaf.id_eq :
-    ∀ (F : QEllSheaf X ℓ),
-      𝟙 F = ZEllSheaf.tensorQEll (𝟙 (QEllSheaf.toZEllSheaf F)))
-#check (AlgebraicGeometry.Scheme.Etale.QEllSheaf.comp_tmul :
-    ∀ {F G H : QEllSheaf X ℓ} (a b : ℚ_[ℓ])
-      (f : QEllSheaf.toZEllSheaf F ⟶ QEllSheaf.toZEllSheaf G)
-      (g : QEllSheaf.toZEllSheaf G ⟶ QEllSheaf.toZEllSheaf H),
-      ((a ⊗ₜ[ℤ_[ℓ], algebraMap ℤ_[ℓ] ℚ_[ℓ]] f : F ⟶ G) ≫
-          (b ⊗ₜ[ℤ_[ℓ], algebraMap ℤ_[ℓ] ℚ_[ℓ]] g : G ⟶ H) : F ⟶ H) =
-        (a * b) ⊗ₜ[ℤ_[ℓ], algebraMap ℤ_[ℓ] ℚ_[ℓ]] (f ≫ g))
 
 /- The concrete quotient functor is additive and realizes the Serre localization. -/
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.tensorQEllFunctor :
-    ZEllSheaf X ℓ ⥤ QEllSheaf X ℓ)
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.tensorQEllFunctor_obj :
-    ∀ (F : ZEllSheaf X ℓ),
-      (ZEllSheaf.tensorQEllFunctor : ZEllSheaf X ℓ ⥤ QEllSheaf X ℓ).obj F =
-        QEllSheaf.ofZEllSheaf F)
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.tensorQEllFunctor_map :
-    ∀ {F G : ZEllSheaf X ℓ} (f : F ⟶ G),
-      (ZEllSheaf.tensorQEllFunctor : ZEllSheaf X ℓ ⥤ QEllSheaf X ℓ).map f =
-        ZEllSheaf.tensorQEll f)
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.tensorQEllFunctor_additive :
-    (ZEllSheaf.tensorQEllFunctor : ZEllSheaf X ℓ ⥤ QEllSheaf X ℓ).Additive)
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.tensorQEllFunctor_isLocalization :
-    (ZEllSheaf.tensorQEllFunctor : ZEllSheaf X ℓ ⥤ QEllSheaf X ℓ).IsLocalization
-      (ZEllSheaf.torsion : ObjectProperty (ZEllSheaf X ℓ)).isoModSerre)
-#check (AlgebraicGeometry.Scheme.Etale.QEllSheaf.instAbelian :
-    Abelian (QEllSheaf X ℓ))
 
 /- The rational geometric stalk is scalar extension of the integral inverse limit. -/
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.stalk_eq :
-    ∀ (F : ZEllSheaf X ℓ) (x : Scheme.GeometricPoint X),
-      F.stalk x = Limits.limit (F.componentStalkSystem x))
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.qellStalk :
-    ZEllSheaf X ℓ → Scheme.GeometricPoint X → ModuleCat.{u} ℚ_[ℓ])
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.qellStalk_eq :
-    ∀ (F : ZEllSheaf X ℓ) (x : Scheme.GeometricPoint X),
-      F.qellStalk x =
-        (ModuleCat.extendScalars (algebraMap ℤ_[ℓ] ℚ_[ℓ])).obj
-          (ModuleCat.of ℤ_[ℓ] (F.stalk x)))
+

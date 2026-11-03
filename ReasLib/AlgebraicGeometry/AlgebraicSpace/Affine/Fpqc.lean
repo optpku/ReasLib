@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Affine
 
-/-- Affine morphisms of algebraic spaces are local on the target for the fpqc
-precoverage. -/
-instance isLocalAtTargetFpqc {S : Scheme.{u}} :
-    MorphismProperty.IsLocalAtTarget
-      (@Affine S : MorphismProperty (AlgebraicSpace S))
-      (fpqcPrecoverage S) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Affine

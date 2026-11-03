@@ -35,14 +35,4 @@ compatible system of morphisms `g n : X_n ⟶ Y_n` over `S_n` is given, then whe
 exists a morphism `G : X ⟶ Y` over `S` whose base change to `S_n` is `g n`.
 The separated-target case follows from `QuasiSeparated.of_separated`. Uniqueness is
 not claimed. -/
-@[stacks 0GHK] #check (AlgebraicGeometry.AlgebraicSpace.exists_algebraizingHom_of_quasiSeparated :
-    ∀ {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {X Y : AlgebraicSpace (Spec (CommRingCat.of A))}
-    [Proper (SchemeRealization.toBase X)] [QuasiSeparated (SchemeRealization.toBase Y)]
-    [LocallyOfFiniteType (SchemeRealization.toBase Y)]
-    (g : ∀ n : ℕ+, AdicThickening.stage X I n ⟶ AdicThickening.stage Y I n)
-    (h_over : ∀ n, g n ≫ AdicThickening.toSpec Y I n = AdicThickening.toSpec X I n)
-    (h_compat : ∀ n,
-      g n ≫ AdicThickening.transition Y I n =
-        AdicThickening.transition X I n ≫ g (n + 1)),
-    ∃ G : X ⟶ Y, ∀ n, g n = AdicThickening.stageMap I G n)
+

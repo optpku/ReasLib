@@ -63,74 +63,11 @@ namespace underlying
 
 namespace trivialKanFibrations
 
-/-- Epimorphic normalized-Moore quasi-isomorphisms of simplicial abelian groups form a
-subproperty of the underlying trivial Kan fibrations. -/
-@[stacks 08P1 "normalized-Moore criterion for underlying trivial Kan fibrations"]
-theorem normalizedMoore :
-    (MorphismProperty.epimorphisms (SimplicialObject AddCommGrpCat.{u}) ⊓
-      (HomologicalComplex.quasiIso AddCommGrpCat.{u} (ComplexShape.down ℕ)).inverseImage
-        (normalizedMooreComplex AddCommGrpCat.{u})) ≤
-      Underlying.trivialKanFibrations (forget AddCommGrpCat) := sorry
-
-/-- Epimorphic alternating-face quasi-isomorphisms of simplicial abelian groups form a
-subproperty of the underlying trivial Kan fibrations. -/
-@[stacks 08P1 "alternating-face criterion for underlying trivial Kan fibrations"]
-theorem alternatingFace :
-    (MorphismProperty.epimorphisms (SimplicialObject AddCommGrpCat.{u}) ⊓
-      (HomologicalComplex.quasiIso AddCommGrpCat.{u} (ComplexShape.down ℕ)).inverseImage
-        (alternatingFaceMapComplex AddCommGrpCat.{u})) ≤
-      Underlying.trivialKanFibrations (forget AddCommGrpCat) := by
-  intro X Y f hf
-  exact normalizedMoore f
-    ⟨hf.1, (normalizedMoore_quasiIso_iff_alternatingFace f).2 hf.2⟩
-
 namespace normalizedMoore
-
-/-- An epimorphic normalized-Moore quasi-isomorphism of simplicial abelian groups is a trivial Kan
-fibration on underlying simplicial sets. -/
-@[stacks 08P1 "trivial Kan fibration criterion for simplicial abelian groups"]
-theorem of_epi {f : X ⟶ Y} [Epi f]
-    [QuasiIso ((normalizedMooreComplex AddCommGrpCat.{u}).map f)] :
-    I.rlp (Functor.whiskerRight f (forget AddCommGrpCat)) := by
-  exact normalizedMoore f
-    ⟨inferInstance, inferInstanceAs (QuasiIso ((normalizedMooreComplex AddCommGrpCat).map f))⟩
-
-/-- The degreewise-surjective normalized-Moore criterion with explicit assumptions. -/
-@[stacks 08P1 "surjective normalized-Moore criterion with explicit assumptions"]
-theorem of_surjective {f : X ⟶ Y}
-    (hsurjective : ∀ n : SimplexCategoryᵒᵖ, Function.Surjective (f.app n))
-    (hquasi : QuasiIso ((normalizedMooreComplex AddCommGrpCat.{u}).map f)) :
-    I.rlp (Functor.whiskerRight f (forget AddCommGrpCat)) := by
-  haveI : ∀ n : SimplexCategoryᵒᵖ, Epi (f.app n) :=
-    fun n => (AddCommGrpCat.epi_iff_surjective (f.app n)).2 (hsurjective n)
-  haveI : Epi f := NatTrans.epi_of_epi_app f
-  haveI := hquasi
-  exact of_epi
 
 end normalizedMoore
 
 namespace alternatingFace
-
-/-- An epimorphic alternating-face quasi-isomorphism of simplicial abelian groups is a trivial
-Kan fibration on underlying simplicial sets. -/
-@[stacks 08P1 "categorical alternating-face trivial Kan fibration criterion"]
-theorem of_epi {f : X ⟶ Y} [Epi f]
-    [QuasiIso ((alternatingFaceMapComplex AddCommGrpCat.{u}).map f)] :
-    I.rlp (Functor.whiskerRight f (forget AddCommGrpCat)) := by
-  exact alternatingFace f
-    ⟨inferInstance, inferInstanceAs (QuasiIso ((alternatingFaceMapComplex AddCommGrpCat).map f))⟩
-
-/-- The degreewise-surjective alternating-face criterion with explicit assumptions. -/
-@[stacks 08P1 "surjective alternating-face criterion with explicit assumptions"]
-theorem of_surjective {f : X ⟶ Y}
-    (hsurjective : ∀ n : SimplexCategoryᵒᵖ, Function.Surjective (f.app n))
-    (hquasi : QuasiIso ((alternatingFaceMapComplex AddCommGrpCat.{u}).map f)) :
-    I.rlp (Functor.whiskerRight f (forget AddCommGrpCat)) := by
-  haveI : ∀ n : SimplexCategoryᵒᵖ, Epi (f.app n) :=
-    fun n => (AddCommGrpCat.epi_iff_surjective (f.app n)).2 (hsurjective n)
-  haveI : Epi f := NatTrans.epi_of_epi_app f
-  haveI := hquasi
-  exact of_epi
 
 end alternatingFace
 

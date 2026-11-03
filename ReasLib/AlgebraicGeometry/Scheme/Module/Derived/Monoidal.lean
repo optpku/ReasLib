@@ -26,13 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- The derived category of module sheaves on a scheme carries the K-flat monoidal structure of
-modules on its underlying ringed space. -/
-noncomputable instance instDerivedMonoidalCategory (X : Scheme.{u})
-    [RingedSpace.ModuleDerived.KFlat.HomotopyTensorDescends X.toRingedSpace]
-    [RingedSpace.ModuleDerived.KFlat.TensorDescends X.toRingedSpace]
-    [RingedSpace.ModuleDerived.KFlat.IsLocalization X.toRingedSpace] :
-    MonoidalCategory (DerivedCategory X.Modules) :=
-  RingedSpace.ModuleDerived.monoidalCategory X.toRingedSpace
-
 end AlgebraicGeometry.Scheme.Modules

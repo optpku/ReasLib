@@ -53,25 +53,6 @@ theorem hasFiniteSupport_iff (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u})
           pullback.fst V.hom f) :=
   Iff.rfl
 
-/-- The additive subgroup of sections of `F` on `X_V` whose support is finite
-over `V`. -/
-def finiteSupportSections (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u})
-    (V : Y.Etale) :
-    AddSubgroup (F.obj.obj (op ((smallEtalePullback f).obj V))) where
-  carrier := {σ | HasFiniteSupport f F V σ}
-  zero_mem' := sorry
-  add_mem' := sorry
-  neg_mem' := sorry
-
-/-- Membership in the finite-support subgroup is the finite-support
-predicate. -/
-theorem mem_finiteSupportSections_iff
-    (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) (V : Y.Etale)
-    (σ : F.obj.obj (op ((smallEtalePullback f).obj V))) :
-    σ ∈ finiteSupportSections f F V ↔ HasFiniteSupport f F V σ :=
-  Iff.rfl
-
-
 end AlgebraicGeometry.Scheme.Etale
 
 end

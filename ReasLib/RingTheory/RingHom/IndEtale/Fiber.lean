@@ -49,49 +49,4 @@ namespace RingHom.IndEtale
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 
-/-- If one fiber of an ind-etale map is Noetherian, only finitely many primes
-of the target lie over its base prime. -/
-@[stacks 0AH1 "finite branches of a Noetherian ind-etale fiber"]
-theorem primesOver_finite_of_isNoetherianFiber
-    (h : (algebraMap A B).IndEtale) (p : PrimeSpectrum A)
-    [IsNoetherianRing (p.asIdeal.Fiber B)] :
-    _root_.Finite (p.asIdeal.primesOver B) := sorry
-
-/-- For a Noetherian fiber of an ind-etale map, its canonical map to the
-product of the branch residue fields is bijective. -/
-@[stacks 0AH1 "Noetherian ind-etale fiber decomposition"]
-theorem fiberToPiResidueField_bijective_of_isNoetherianFiber
-    (h : (algebraMap A B).IndEtale) (p : PrimeSpectrum A)
-    [IsNoetherianRing (p.asIdeal.Fiber B)] :
-    Function.Bijective (p.asIdeal.fiberToPiResidueField B) := sorry
-
-/-- Lemma 15.45.12 (1) (0AH1): if `B` is a Noetherian ind-etale
-`A`-algebra, then only finitely many primes of `B` lie over `p`. -/
-@[stacks 0AH1 "Lemma 15.45.12 (1): finite primes over the base prime"]
-theorem primesOver_finite
-    (h : (algebraMap A B).IndEtale) (p : PrimeSpectrum A)
-    [IsNoetherianRing B] : _root_.Finite (p.asIdeal.primesOver B) := sorry
-
-/-- Lemma 15.45.12 (2) (0AH1): for a Noetherian ind-etale algebra,
-the canonical map from the fiber to the product of its branch residue fields
-is bijective. -/
-@[stacks 0AH1 "Lemma 15.45.12 (2): fiber product decomposition"]
-theorem fiberToPiResidueField_bijective
-    (h : (algebraMap A B).IndEtale) (p : PrimeSpectrum A)
-    [IsNoetherianRing B] :
-    Function.Bijective (p.asIdeal.fiberToPiResidueField B) := sorry
-
-/-- Lemma 15.45.12 (3) (0AH1): residue fields along an ind-etale
-map are separable algebraic extensions. -/
-@[stacks 0AH1 "Lemma 15.45.12 (3): separable algebraic residue fields"]
-theorem residueField_isAlgebraic_and_separable
-    (h : (algebraMap A B).IndEtale) (p : PrimeSpectrum A)
-    (q : p.asIdeal.primesOver B) :
-    -- Local instance justification: lies-over canonically determines this residue-field algebra
-    -- structure; it is confined to the conclusion to avoid a competing global instance.
-    letI : Algebra p.asIdeal.ResidueField q.1.ResidueField :=
-      Ideal.ResidueField.algebraOfLiesOver p.asIdeal q.1
-    Algebra.IsAlgebraic p.asIdeal.ResidueField q.1.ResidueField ∧
-      Algebra.IsSeparable p.asIdeal.ResidueField q.1.ResidueField := sorry
-
 end RingHom.IndEtale

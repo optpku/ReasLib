@@ -73,24 +73,6 @@ def Family.fixedι
   | 0 => 𝟙 _
   | n + 1 => P.ι (Nat.succPNat n)
 
-/-- The degree-zero fixed tower is the ambient sequential tower. -/
-@[simp]
-theorem Family.fixedTower_zero
-    {I : Ideal A} {F : PNatInverseSystem C} (P : Family I F) :
-    P.fixedTower 0 = F.toSequential := sorry
-
-/-- Positive fixed towers recover the supplied positive ideal-power family. -/
-@[simp]
-theorem Family.fixedTower_succ
-    {I : Ideal A} {F : PNatInverseSystem C} (P : Family I F) (n : ℕ) :
-    P.fixedTower (n + 1) = P.tower (Nat.succPNat n) := sorry
-
-/-- Every component of a fixed ideal-power inclusion is monic. -/
-theorem Family.mono_fixedι_app
-    {I : Ideal A} {F : PNatInverseSystem C} (P : Family I F)
-    (n m : ℕ) :
-    Mono ((P.fixedι n).app (op m)) := sorry
-
 /-- The short exact row `I ^ n • F (m + 1) ⟶ F (m + 1) ⟶ F n`. -/
 @[stacks 0GYL "fixed-right ideal-power row", stacks 0GYN "fixed-right ideal-power row"]
 abbrev Family.row
@@ -101,44 +83,11 @@ abbrev Family.row
     (F.toSequential.transitionMap ((Nat.pred_le (n : ℕ)).trans hnm))
     (P.comp_zero n m hnm)
 
-/-- Every fixed-right ideal-power row in the source-relevant range is short exact. -/
-theorem Family.row_shortExact
-    {I : Ideal A} {F : PNatInverseSystem C} (P : Family I F)
-    (n : ℕ+) (m : ℕ) (hnm : (n : ℕ) ≤ m) :
-    (P.row n m hnm).ShortExact := sorry
-
 /-- The diagonal family `n ↦ I ^ n • F (n + 1)`, including the canonical degree-zero term. -/
 @[stacks 0GYM "diagonal ideal-power family",
   stacks 0GYL "diagonal ideal-power family", stacks 0GYN "diagonal ideal-power family"]
 abbrev Family.diagonal
     {I : Ideal A} {F : PNatInverseSystem C} (P : Family I F) : ℕ → C :=
   fun n ↦ (P.fixedTower n).obj (op n)
-
-/-- The inclusion of the positive diagonal term `I ^ n • F (n + 1)` into its ambient stage. -/
-def Family.diagonalι
-    {I : Ideal A} {F : PNatInverseSystem C} (P : Family I F) :
-    ∀ n : ℕ+, (P.tower n).obj (op (n : ℕ)) ⟶ F.stage (n + 1) :=
-  fun n ↦ (P.ι n).app (op (n : ℕ)) ≫ eqToHom (F.toSequential_obj (n : ℕ))
-
-/-- The positive diagonal terms and inclusions form a presented ideal-power quotient tower. -/
-theorem Family.diagonal_isQuotient
-    {I : Ideal A} {F : PNatInverseSystem C} (P : Family I F) :
-    F.IsIdealPowerQuotient I
-      (fun n ↦ (P.tower n).obj (op (n : ℕ))) P.diagonalι := sorry
-
-/-- The diagonal of a two-parameter ideal-power family as the one-parameter presentation used by
-diagonal cohomology arguments. -/
-@[stacks 0GYM "diagonal presentation of an ideal-power family"]
-def Family.diagonalPresentation
-    {I : Ideal A} {F : PNatInverseSystem C} (P : Family I F) :
-    Presentation I F where
-  positiveTerms n := (P.tower n).obj (op (n : ℕ))
-  ι := P.diagonalι
-  isQuotient := P.diagonal_isQuotient
-
-/-- The terms of the diagonal presentation are the diagonal of the two-parameter family. -/
-theorem Family.terms_diagonalPresentation
-    {I : Ideal A} {F : PNatInverseSystem C} (P : Family I F) :
-    terms P.diagonalPresentation = P.diagonal := sorry
 
 end CategoryTheory.PNatInverseSystem.IdealPower

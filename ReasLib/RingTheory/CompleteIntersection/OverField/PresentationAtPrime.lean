@@ -93,50 +93,11 @@ abbrev kernelGeneratedByRegularSequence
     Sequence.IsRegular (localRing pi q) (List.ofFn xs) ∧
       Ideal.span (Set.range xs) = localizedKernelIdeal pi q
 
-/-- Lemma 10.135.4 (00SC): the five presentation-theoretic characterizations of a global
-complete-intersection neighbourhood of `q`. -/
-@[stacks 00SC "presentation criteria at a prime"]
-theorem tfae (pi : MvPolynomial (Fin n) k →ₐ[k] S) (hpi : Function.Surjective pi)
-    (q : PrimeSpectrum S) (hc : (prime pi q).asIdeal.height - q.asIdeal.height = c) :
-    List.TFAE
-      [ IsGlobalCompleteIntersection.nearPrime k q
-      , kernelGeneratedBy pi q c
-      , conormalGeneratedBy pi q c
-      , conormalFree pi q c
-      , (localizedKernelIdeal pi q).IsGeneratedByRegularSequence
-      ] := sorry
-
-/-- Lemma 10.135.4, terminal assertion: chosen kernel elements whose cotangent classes generate
-the conormal module form a regular sequence at the expected height defect. -/
-@[stacks 00SC "cotangent generators form a regular sequence"]
-theorem cotangentGeneratorsFormRegularSequence
-    (pi : MvPolynomial (Fin n) k →ₐ[k] S) (hpi : Function.Surjective pi)
-    (q : PrimeSpectrum S) (hc : (prime pi q).asIdeal.height - q.asIdeal.height = c)
-    (xs : Fin c → localizedKernelIdeal pi q)
-    (hxs : Submodule.span (localQuotientRing pi q)
-      (Set.range fun i ↦ (localizedKernelIdeal pi q).toCotangent (xs i)) = ⊤) :
-    Sequence.IsRegular (localRing pi q) (List.ofFn fun i ↦ (xs i : localRing pi q)) := sorry
-
 end Algebra.PolynomialPresentationAtPrime
 
 namespace Algebra.IsCompleteIntersectionOver
 
 variable {k : Type u} [Field k]
 variable {S : Type v} [CommRing S] [Algebra k S] [Algebra.FiniteType k S]
-
-/-- Lemma 10.135.8 (00SG): complete intersection at `q`, local and global complete-intersection
-neighbourhoods of `q`, and the regular-sequence criterion for every surjective polynomial
-presentation are equivalent. -/
-@[stacks 00SG "complete-intersection criteria at a prime"]
-theorem atPrime_tfae (q : PrimeSpectrum S) :
-    List.TFAE
-      [ IsCompleteIntersectionOver k (Localization.AtPrime q.asIdeal)
-      , IsLocalCompleteIntersection.nearPrime k q
-      , IsGlobalCompleteIntersection.nearPrime k q
-      , (∀ {n : ℕ} (pi : MvPolynomial (Fin n) k →ₐ[k] S) (_ : Function.Surjective pi),
-          PolynomialPresentationAtPrime.kernelGeneratedByRegularSequence pi q
-            (ENat.toNat
-              ((PolynomialPresentationAtPrime.prime pi q).asIdeal.height - q.asIdeal.height)))
-      ] := sorry
 
 end Algebra.IsCompleteIntersectionOver

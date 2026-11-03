@@ -29,9 +29,4 @@ open CategoryTheory.CochainComplex.InternalHom.Module
 
 /- Remark 15.72.7: on the coordinate diagonal, the abstract iterated-Hom comparison is the
 signed nested evaluation from the direct construction. -/
-@[stacks 0A61 "abstract and direct iterated Hom coordinates agree"]
-#check @Iterated.component_tmul_single_apply
 
-#check @Iterated.component_factor
-#check @Iterated.component_tmul_single_apply_of_ne
-#check @Iterated.coordinate_sign

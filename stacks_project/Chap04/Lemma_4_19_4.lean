@@ -12,7 +12,6 @@ import StacksCheckRecall
 
 @[expose] public section
 
-
 open CategoryTheory
 
 universe w v u
@@ -36,11 +35,5 @@ is surjective for `Type`-valued diagrams `M` and `N`. -/
 /- Lemma 4.19.4 (2): even if every pair of objects in the index category admits a common
 successor, colimits of `Type`-valued diagrams do not in general commute with finite nonempty
 products; in fact, there is already a counterexample for binary products. -/
-@[stacks 09WQ "binary-product counterexample"]
-#check (prodComparison.colim.exists_not_bijective :
-  ∃ (J : Type u) (_ : Category.{v} J) (_ : Small.{w} J)
-    (_ : ∀ i j : J, ∃ k : J, Nonempty (i ⟶ k) ∧ Nonempty (j ⟶ k))
-    (F G : J ⥤ Type w),
-      ¬ Function.Bijective (prodComparison colim F G))
 
 end CategoryTheory.Limits

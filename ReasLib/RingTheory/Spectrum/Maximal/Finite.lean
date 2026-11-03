@@ -26,14 +26,4 @@ universe u v
 
 namespace MaximalSpectrum
 
-/-- Tag `00PC`: a module-finite algebra over a ring with finitely many maximal
-ideals has finitely many maximal ideals.  The finite base spectrum is an
-explicit hypothesis rather than a global instance, because the base algebra
-is not recoverable from the target type alone. -/
-@[stacks 00PC "finite maximal spectrum of a finite semilocal algebra"]
-theorem finite_of_moduleFinite_of_semilocal
-    (R : Type u) {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
-    [Finite (MaximalSpectrum R)] [Module.Finite R S] :
-    Finite (MaximalSpectrum S) := sorry
-
 end MaximalSpectrum

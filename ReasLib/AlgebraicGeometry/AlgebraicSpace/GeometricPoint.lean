@@ -107,52 +107,20 @@ def of (K : Type u) [Field K] [IsAlgClosed K] (structureHom : Spec (.of K) ⟶ S
   hom := hom
   isAlgClosed := inferInstance
 
-/-- The source field of `GeometricPoint.of` is the supplied field. -/
-@[simp]
-theorem of_K (K : Type u) [Field K] [IsAlgClosed K] (structureHom : Spec (.of K) ⟶ S)
-    (hom : ofOver (Over.mk structureHom) ⟶ X) : (of K structureHom hom).K = K := sorry
-
-/-- The structure morphism of `GeometricPoint.of` is the given morphism to `S`. -/
-@[simp]
-theorem of_structureHom (K : Type u) [Field K] [IsAlgClosed K]
-    (structureHom : Spec (.of K) ⟶ S) (hom : ofOver (Over.mk structureHom) ⟶ X) :
-    (of K structureHom hom).structureHom = structureHom := sorry
-
-/-- The morphism into `X` of `GeometricPoint.of` is the given morphism. -/
-@[simp]
-theorem of_hom (K : Type u) [Field K] [IsAlgClosed K] (structureHom : Spec (.of K) ⟶ S)
-    (hom : ofOver (Over.mk structureHom) ⟶ X) :
-    (of K structureHom hom).hom = hom := sorry
-
 /-- The image point in `|X|` of a geometric point, as the class of the underlying field-valued
 point. -/
 def image (xbar : GeometricPoint X) : Points X :=
   Points.mk xbar.toFieldValuedPoint
 
-/-- The image of a geometric point is the class of its underlying field-valued point. -/
-@[simp]
-theorem image_eq (xbar : GeometricPoint X) :
-    xbar.image = Points.mk xbar.toFieldValuedPoint := sorry
-
 /-- A geometric point `xbar` lies over a point `x` of `X` if `x` is the image of `xbar`. -/
 def liesOver (xbar : GeometricPoint X) (x : Points X) : Prop :=
   xbar.image = x
-
-/-- Lying over a point is equality of that point with the image of the geometric point. -/
-theorem liesOver_iff (xbar : GeometricPoint X) (x : Points X) :
-    xbar.liesOver x ↔ xbar.image = x := sorry
 
 /-- Postcompose a geometric point with a morphism of algebraic spaces over `S`. -/
 def map {Y : AlgebraicSpace S} (xbar : GeometricPoint X) (f : X ⟶ Y) : GeometricPoint Y :=
   ofFieldValuedPoint (xbar.toFieldValuedPoint.map f) (by
     change IsAlgClosed xbar.K
     exact xbar.isAlgClosed)
-
-/-- The image of a postcomposed geometric point is the image of the original point under the
-induced map on `|X|`. -/
-@[simp]
-theorem map_image {Y : AlgebraicSpace S} (xbar : GeometricPoint X) (f : X ⟶ Y) :
-    (xbar.map f).image = Points.map f xbar.image := sorry
 
 /-- View a geometric point of the underlying scheme of `U : Over S` as a geometric point of the
 algebraic space `ofOver U`. -/
@@ -165,16 +133,6 @@ def toScheme {U : Over S} (p : GeometricPoint (ofOver U)) : Scheme.GeometricPoin
   isAlgClosed := by
     change IsAlgClosed p.K
     exact p.isAlgClosed
-
-/-- The image of `ofScheme p` is the algebraic-space point corresponding to the scheme-theoretic
-image of `p`. -/
-theorem ofScheme_image {U : Over S} (p : Scheme.GeometricPoint U.left) :
-    (ofScheme p).image = ofOver.pointsEquiv U p.image := sorry
-
-/-- The image of `toScheme p` is the scheme point corresponding to the algebraic-space image of
-`p`. -/
-theorem toScheme_image {U : Over S} (p : GeometricPoint (ofOver U)) :
-    (toScheme p).image = (ofOver.pointsEquiv U).symm p.image := sorry
 
 end GeometricPoint
 

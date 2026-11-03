@@ -32,15 +32,5 @@ attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHas
 and let `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` be a short exact sequence of coherent `𝒪_X`-modules.
 Then `χ(X, F₂) = χ(X, F₁) + χ(X, F₃)`. The source SES is packaged as
 `C : ShortComplex X.Modules` with `hC : C.ShortExact` and `Fᵢ = C.Xᵢ`. -/
-@[stacks 0DN2] #check (AlgebraicGeometry.AlgebraicSpace.eulerCharacteristic_eq_add_of_shortExact :
-    ∀ {k : Type u} [Field k] {X : AlgebraicSpace (Spec (CommRingCat.of k))}
-    [Proper (SchemeRealization.toBase X)] [Abelian X.Modules]
-    [Abelian (ofOver (Over.mk (𝟙 (Spec (CommRingCat.of k))))).Modules]
-    [HasInjectiveResolutions X.Modules] {C : ShortComplex X.Modules}
-    [C.X₁.IsCoherent] [C.X₂.IsCoherent] [C.X₃.IsCoherent]
-    (hC : C.ShortExact),
-    eulerCharacteristic (𝟙 (Spec (CommRingCat.of k))) (SchemeRealization.toBase X) C.X₂ =
-      eulerCharacteristic (𝟙 (Spec (CommRingCat.of k))) (SchemeRealization.toBase X) C.X₁ +
-        eulerCharacteristic (𝟙 (Spec (CommRingCat.of k))) (SchemeRealization.toBase X) C.X₃)
 
 end AlgebraicGeometry.AlgebraicSpace

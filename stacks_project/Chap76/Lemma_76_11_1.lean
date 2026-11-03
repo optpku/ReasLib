@@ -23,7 +23,7 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.IsFirstOrderThickening
 
 variable {S : Scheme.{u}} {X X' : AlgebraicSpace S} (i : X ⟶ X')
-variable [IsFirstOrderThickening i]
+
 variable [HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u + 1}]
 variable [HasSheafify (smallEtaleTopology X') AddCommGrpCat.{u + 1}]
 variable [HasExt.{u + 2}
@@ -36,9 +36,5 @@ over a scheme `S`, with ideal sheaf `I`, has the canonical exact sequence of
 abelian groups
 `0 ⟶ H⁰(X, I) ⟶ H⁰(X', 𝒪_{X'}ˣ) ⟶ H⁰(X, 𝒪_Xˣ) ⟶ H¹(X, I) ⟶
   Pic(X') ⟶ Pic(X) ⟶ H²(X, I) ⟶ ⋯`. -/
-@[stacks 0DNM] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsFirstOrderThickening.picardCohomologySequence_longExact i :
-    (AlgebraicGeometry.AlgebraicSpace.IsFirstOrderThickening.picardCohomologySequence i).Exact ∧
-      ∀ n : ℕ, (AlgebraicGeometry.AlgebraicSpace.IsFirstOrderThickening.unitsWindow i n).Exact)
 
 end AlgebraicGeometry.AlgebraicSpace.IsFirstOrderThickening

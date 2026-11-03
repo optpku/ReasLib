@@ -37,16 +37,6 @@ namespace IsHenselizationOf
 
 variable [IsHenselizationOf R S]
 
-/-- A henselization is flat over its local base ring. -/
-@[stacks 04GN "flatness of a Henselization"]
-theorem moduleFlat : Module.Flat R S := sorry
-
 end IsHenselizationOf
-
-/-- An ind-etale local algebra map is flat over its base ring. -/
-@[stacks 04GN "flatness of an ind-etale local algebra"]
-theorem moduleFlat_of_indEtale
-    (hcolim : RingHom.IndEtale.Raw (algebraMap R S)) :
-    Module.Flat R S := sorry
 
 end

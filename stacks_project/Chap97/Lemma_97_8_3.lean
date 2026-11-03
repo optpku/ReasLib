@@ -32,13 +32,5 @@ namespace AlgebraicGeometry.Groupoids.Hom
 /- Lemma 97.8.3: Let `S` be a scheme. Let `F : X ⟶ Y` be a 1-morphism of
 stacks in groupoids over `(Sch/S)_fppf`. If `X` is an algebraic stack and
 `Δ : Y ⟶ Y × Y` is representable by algebraic spaces, then `F` is algebraic. -/
-@[stacks 06CG] #check (AlgebraicGeometry.Groupoids.Hom.Algebraic.of_algebraicStack :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X]
-    [IsStack.InGroupoids (Scheme.fppfTopology.over S) Y.p]
-    (F : X ⟶ Y)
-    (hY : relativelyRepresentableByAlgebraicSpaces
-      (FiberedCategoryOver.Groupoids.diagonal.{u + 1, u, u + 1} Y)),
-    Algebraic F)
 
 end AlgebraicGeometry.Groupoids.Hom

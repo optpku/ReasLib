@@ -27,14 +27,5 @@ variable (MΓ : ModuleCat (X.presheaf.obj (op ⊤)))
 
 /- Definition 17.10.6 (01BI): `Associated.obj α M` is the `O_X`-module associated to the
 `R`-module `M` through `α : R →+* Γ(X, O_X)`. -/
-@[stacks 01BI]
-#check @RingedSpace.Module.Associated.obj
-
-#check Associated.obj α M
-#check Associated.obj (X := X) (RingHom.id X.globalSectionsRing) MΓ
-
-#check IsIsomorphic ℱ (Associated.obj α M)
-#check IsIsomorphic ℱ
-  (Associated.obj (X := X) (RingHom.id X.globalSectionsRing) MΓ)
 
 end AlgebraicGeometry

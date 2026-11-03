@@ -145,33 +145,4 @@ theorem poweredLinearFormStep_left
     {r : ℕ} (f : Fin r → (unitModule J O).sections) (n : ℕ) :
     (poweredLinearFormStep f n).left = poweredFamilyStep f := rfl
 
-/-- The ordinary Koszul cochain complex on the `(n + 1)`st powers, placed in nonpositive
-degrees by downward extension of the exterior-degree chain complex. -/
-noncomputable def poweredKoszulChainStage
-    {r : ℕ} (f : Fin r → (unitModule J O).sections) (n : ℕ) :
-    CochainComplex (ringedSiteModuleCategory J O) ℤ :=
-  (Koszul.complex O (poweredLinearForm f n).hom).extend ComplexShape.embeddingDownNat
-
-/-- The ordinary powered Koszul cochain model is the downward extension of its chain complex. -/
-theorem poweredKoszulChainStage_def
-    {r : ℕ} (f : Fin r → (unitModule J O).sections) (n : ℕ) :
-    poweredKoszulChainStage f n =
-      (Koszul.complex O (poweredLinearForm f n).hom).extend
-        ComplexShape.embeddingDownNat := rfl
-
-/-- The adjacent transition in the ordinary powered Koszul cochain tower. -/
-noncomputable def poweredKoszulChainStep
-    {r : ℕ} (f : Fin r → (unitModule J O).sections) (n : ℕ) :
-    poweredKoszulChainStage f (n + 1) ⟶ poweredKoszulChainStage f n :=
-  (ComplexShape.embeddingDownNat.extendFunctor
-    (ringedSiteModuleCategory J O)).map (Koszul.map O (poweredLinearFormStep f n))
-
-/-- The ordinary successor transition is the extension of the Koszul map induced by the
-diagonal powered-family morphism. -/
-theorem poweredKoszulChainStep_def
-    {r : ℕ} (f : Fin r → (unitModule J O).sections) (n : ℕ) :
-    poweredKoszulChainStep f n =
-      (ComplexShape.embeddingDownNat.extendFunctor
-        (ringedSiteModuleCategory J O)).map (Koszul.map O (poweredLinearFormStep f n)) := rfl
-
 end SheafOfModules.RingedSite.Koszul

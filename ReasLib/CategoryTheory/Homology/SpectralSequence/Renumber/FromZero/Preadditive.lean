@@ -27,9 +27,4 @@ namespace CategoryTheory.CohomologicalSpectralSequence.Renumber.FromZero
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-/-- Forgetting the zeroth page and applying the standard renumbering is additive. -/
-@[stacks 0G1Y "additivity of spectral-sequence renumbering from page zero", stacks 0G20]
-noncomputable instance functor_additive :
-    (functor (C := C)).Additive := sorry
-
 end CategoryTheory.CohomologicalSpectralSequence.Renumber.FromZero

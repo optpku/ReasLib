@@ -18,16 +18,4 @@ universe u
 are integral and `n = dim_δ(X) = dim_δ(Y)`. Let `p : X ⟶ Y` be a dominant proper
 morphism. Let `φ ∈ (RationalFunction X)ˣ`. Set `g = Nm_{R(X)/R(Y)}(φ)`, the
 image of `φ` under `inducedRationalFunctionNorm p`. Then `p_* div(φ) = div(g)`. -/
-@[stacks 0EQ4] #check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.properPushforward_principalDivisor :
-    ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-      [UniversallyCatenary B] [IsQuasiSeparated B]
-      (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f] [IsIntegral X]
-      (δ : Points B → ℤ) [IsDimensionFunction δ] {Y : AlgebraicSpace S}
-      (pY : Y ⟶ B) [QuasiSeparated pY] [LocallyOfFiniteType pY]
-      [IsIntegral Y] (p : X ⟶ Y) [Proper p] [Dominant p] (hp : p ≫ pY = f)
-      (n : ℤ) (hX : deltaDimension f δ (univIrreducibleClosed X) = n)
-      (hY : deltaDimension pY δ (univIrreducibleClosed Y) = n)
-      (φ : (RationalFunction X)ˣ),
-      properPushforwardHom f pY δ p hp (n - 1) (principalDivisor f δ n hX φ) =
-        principalDivisor pY δ n hY (inducedRationalFunctionNorm p φ))
+

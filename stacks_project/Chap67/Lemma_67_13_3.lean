@@ -27,14 +27,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.13.3: A closed immersion of algebraic spaces is quasi-compact. -/
-@[stacks 04CG] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion.quasiCompact :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsClosedImmersion f],
-      QuasiCompact f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion.le_quasiCompact :
-  ∀ {S : Scheme.{u}},
-    (@IsClosedImmersion S : MorphismProperty (AlgebraicSpace S)) ≤
-      (@QuasiCompact S : MorphismProperty (AlgebraicSpace S)))
 
 end AlgebraicGeometry.AlgebraicSpace

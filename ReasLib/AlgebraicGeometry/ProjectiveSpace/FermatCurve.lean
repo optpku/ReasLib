@@ -49,16 +49,6 @@ theorem equation_mem_grading (k : Type u) [Field k] (d : ℕ) :
   exact ((isHomogeneous_X_pow (0 : Fin 3) d).add
     (isHomogeneous_X_pow (1 : Fin 3) d)).sub (isHomogeneous_X_pow (2 : Fin 3) d)
 
-/-- Over a field of characteristic zero, a positive-degree Fermat equation is irreducible. -/
-theorem irreducible_equation (k : Type u) [Field k] [CharZero k] (d : ℕ) [NeZero d] :
-    Irreducible (equation k d) :=
-  sorry
-
-/-- Irreducibility of a positive-degree Fermat equation, as a `Fact`. -/
-instance instFactIrreducible_equation (k : Type u) [Field k] [CharZero k] (d : ℕ) [NeZero d] :
-    Fact (Irreducible (equation k d)) :=
-  ⟨irreducible_equation k d⟩
-
 /-- The Fermat curve `X : T_0 ^ d + T_1 ^ d - T_2 ^ d = 0 ⊂ P^2_k`. -/
 abbrev scheme (k : Type u) [Field k] (d : ℕ) : Scheme.{u} :=
   Hypersurface.scheme 2 d (equation k d) (equation_mem_grading k d)
@@ -255,7 +245,6 @@ private theorem affineChartMap_ker (k : Type u) [Field k] (d : ℕ) :
     rw [hfq]
     exact Localization.mk_zero _
 
-
 private def quotientChartEquiv (k : Type u) [Field k] (d : ℕ) :
     (MvPolynomial (Fin 2) k ⧸ Ideal.span {affineEquation k d}) ≃+* quotientChartRing k d :=
   (Ideal.quotEquivOfEq (affineChartMap_ker k d).symm).trans
@@ -306,7 +295,6 @@ private theorem quotient_maximal_height {k : Type u} [Field k]
   rw [ringKrullDim_quotient_span_singleton_eq_one_of_ne_zero_not_isUnit h0 hu] at hupp
   have hupp' : M.height ≤ 1 := by exact_mod_cast hupp
   exact le_antisymm hupp' ((ENat.add_le_add_iff_right (by simp)).mp hl)
-
 
 private abbrev quotientChartOpen (k : Type u) [Field k] (d : ℕ) : (scheme k d).Opens :=
   Proj.basicOpen
@@ -360,7 +348,6 @@ private theorem coheight_of_closed_in_quotientChart (k : Type u) [Field k] (d : 
     coheight_eq_of_isOpenImmersion]
   rw [← coheight_eq_of_isOpenImmersion e.hom]
   exact hh
-
 
 /-- The closed point `p = [1 : 0 : 1]` on the Fermat curve. -/
 def pointP (k : Type u) [Field k] (d : ℕ) [NeZero d] : scheme k d :=
@@ -433,11 +420,6 @@ theorem isClosed_singleton_pointQ (k : Type u) [Field k] (d : ℕ) [NeZero d] :
   rw [← hr]
   exact (homOfCoords k d (coordsQ_ne_zero k)
     (eval_equation_coordsQ k d)).isClosedEmbedding.isClosed_range
-
-/-- The points `[1 : 0 : 1]` and `[0 : 1 : 1]` on the Fermat curve are distinct. -/
-theorem pointP_ne_pointQ (k : Type u) [Field k] (d : ℕ) [NeZero d] :
-    pointP k d ≠ pointQ k d :=
-  sorry
 
 /-- The reduced ideal sheaf of the closed point `[1 : 0 : 1]`. -/
 def pointPIdealSheaf (k : Type u) [Field k] (d : ℕ) [NeZero d] :
@@ -591,16 +573,6 @@ theorem divisor_coeff (k : Type u) [Field k] (d : ℕ) [NeZero d]
   by
   rfl
 
-/-- The coefficient of `[p]` in `D = [p] - [q]` is `1`. -/
-theorem divisor_coeff_pointP (k : Type u) [Field k] (d : ℕ) [NeZero d] :
-    (divisor k d).coeff (pointPPrimeDivisor k d) = 1 :=
-  sorry
-
-/-- The coefficient of `[q]` in `D = [p] - [q]` is `-1`. -/
-theorem divisor_coeff_pointQ (k : Type u) [Field k] (d : ℕ) [NeZero d] :
-    (divisor k d).coeff (pointQPrimeDivisor k d) = -1 :=
-  sorry
-
 /-- The line `T_0 - T_2 = 0` through `p = [1 : 0 : 1]`. -/
 def lineThroughP (k : Type u) [Field k] : MvPolynomial (Fin 3) k :=
   X (0 : Fin 3) - X (2 : Fin 3)
@@ -620,31 +592,5 @@ theorem lineThroughQ_mem_grading (k : Type u) [Field k] :
     lineThroughQ k ∈ ProjectiveSpace.grading k 2 1 :=
   by
   exact (isHomogeneous_X k (1 : Fin 3)).sub (isHomogeneous_X k (2 : Fin 3))
-
-
-/-- The divisor of the difference of the two distinguished points has nonzero Weil divisor class
-over an algebraically closed field of characteristic zero, for degree at least three. -/
-@[stacks 0G17]
-theorem divisorClass_ne_zero {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
-    (d : ℕ) (hd : 3 ≤ d) [NeZero d]
-    [Curve (over k d)] [IsIntegral (scheme k d)] [IsLocallyNoetherian (scheme k d)] :
-    weilDivisorClassGroupMk (scheme k d) (divisor k d) ≠ 0 :=
-  sorry
-
-/-- The degree times the divisor of the difference of the two distinguished points has zero
-Weil divisor class over an algebraically closed field of characteristic zero. -/
-@[stacks 0G17]
-theorem nsmul_divisorClass_eq_zero {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
-    (d : ℕ) (hd : 3 ≤ d) [NeZero d]
-    [Curve (over k d)] [IsIntegral (scheme k d)] [IsLocallyNoetherian (scheme k d)] :
-    weilDivisorClassGroupMk (scheme k d) (d • divisor k d) = 0 :=
-  sorry
-
-/-- The multiple `d D` is a principal Weil divisor on the Fermat curve. -/
-theorem nsmul_divisor_isPrincipal {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
-    (d : ℕ) (hd : 3 ≤ d) [NeZero d]
-    [Curve (over k d)] [IsIntegral (scheme k d)] [IsLocallyNoetherian (scheme k d)] :
-    IsPrincipalWeilDivisor (scheme k d) (d • divisor k d) :=
-  sorry
 
 end AlgebraicGeometry.ProjectiveSpace.FermatCurve

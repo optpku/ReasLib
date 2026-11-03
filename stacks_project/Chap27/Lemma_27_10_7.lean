@@ -14,4 +14,4 @@ import StacksCheckRecall
 /- Lemma 27.10.7: the associated sheaf of
 `⨁ n : Int, Γ(Proj calA, F(n))` has a functorial counit to `F`, whose degree-zero map is the
 identity under the canonical identification `F(0) ≅ F`. -/
-@[stacks 0B5I] #check AlgebraicGeometry.ProjTwistedGlobalSections.counit_degreeZero
+

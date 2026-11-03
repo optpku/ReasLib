@@ -29,13 +29,4 @@ universe u
 
 namespace SheafOfModules.IsFinitePresentation
 
-/-- Lemma 17.22.8 (01BS), reusable owner: on a ringed space whose top open has cofinal finite
-cover refinements with quasi-compact pairwise overlaps, a finitely presented module sheaf is a
-finitely presentable object of the module-sheaf category. -/
-@[stacks 01BS, instance]
-theorem isFinitelyPresentable
-    {X : RingedSpace.{u}} (F : X.Modules) [F.IsFinitePresentation]
-    [(Opens.grothendieckTopology X).HasCofinalRefinement (⊤ : Opens X)] :
-    IsFinitelyPresentable.{u} F := sorry
-
 end SheafOfModules.IsFinitePresentation

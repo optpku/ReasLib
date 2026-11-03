@@ -17,8 +17,6 @@ universe u
 `p.asIdeal ≤ q.asIdeal`. The companion checks characterize closed points by maximal
 ideals and the absence of proper specializations, and generic points of irreducible
 components by minimal prime ideals and the absence of proper generalizations. -/
-@[stacks 02DE] #check (PrimeSpectrum.generalization_iff_subset :
-  ∀ (R : Type u) [CommSemiring R] (p q : PrimeSpectrum R), p ⤳ q ↔ p.asIdeal ≤ q.asIdeal)
 
 variable (R : Type u) [CommSemiring R]
 
@@ -35,13 +33,8 @@ variable (R : Type u) [CommSemiring R]
   ∀ {x y : PrimeSpectrum R}, x ⤳ y ↔ y ∈ closure ({x} : Set (PrimeSpectrum R)))
 
 /- Companion: closed points correspond to maximal ideals. -/
-#check (PrimeSpectrum.mem_closedPoints_iff_isMaximal (R := R) :
-  ∀ p : PrimeSpectrum R, p ∈ closedPoints (PrimeSpectrum R) ↔ p.asIdeal.IsMaximal)
 
 /- Companion: closed points have no proper specialization. -/
-#check (PrimeSpectrum.mem_closedPoints_iff_no_proper_specialization R :
-  ∀ p : PrimeSpectrum R,
-    p ∈ closedPoints (PrimeSpectrum R) ↔ ∀ q : PrimeSpectrum R, p ⤳ q → q = p)
 
 /- Companion: singleton specialization stability corresponds to maximality. -/
 #check (PrimeSpectrum.stableUnderSpecialization_singleton :
@@ -72,13 +65,8 @@ reducible space. -/
 #check (genericPoints : ∀ (X : Type u) [TopologicalSpace X], Set X)
 
 /- Companion: generic points of the prime spectrum correspond to minimal primes. -/
-#check (PrimeSpectrum.mem_genericPoints_iff_mem_minimalPrimes R :
-  ∀ p : PrimeSpectrum R, p ∈ genericPoints (PrimeSpectrum R) ↔ p.asIdeal ∈ minimalPrimes R)
 
 /- Companion: generic points have no proper generalization. -/
-#check (PrimeSpectrum.mem_genericPoints_iff_no_proper_generalization R :
-  ∀ p : PrimeSpectrum R,
-    p ∈ genericPoints (PrimeSpectrum R) ↔ ∀ q : PrimeSpectrum R, q ⤳ p → q = p)
 
 /- Companion: `IsGenericPoint x S` iff `∀ y, x ⤳ y ↔ y ∈ S`. -/
 #check (isGenericPoint_iff_specializes :

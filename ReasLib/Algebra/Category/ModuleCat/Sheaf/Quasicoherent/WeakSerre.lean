@@ -40,14 +40,4 @@ variable [∀ U : C, HasWeakSheafify
 variable [∀ U : C, ((⊥ : GrothendieckTopology C).over U).WEqualsLocallyBijective
   AddCommGrpCat.{w}]
 
-/-- Lemma 18.24.4 (0GZP): if the coefficient presheaf has flat restriction maps, then
-quasicoherent module sheaves on the chaotic site form a weak Serre class. -/
-@[stacks 0GZP]
-theorem isWeakSerreClass_of_flat [Restriction.Flat O.obj] :
-    IsWeakSerreClass
-      (SheafOfModules.isQuasicoherent
-        (ringSheaf (⊥ : GrothendieckTopology C) O)) := sorry
-
-attribute [instance] isWeakSerreClass_of_flat
-
 end SheafOfModules.isQuasicoherent

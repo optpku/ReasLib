@@ -29,8 +29,5 @@ universe u
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f]
 
 /- The finite-support presheaf of abelian groups. -/
-#check (AlgebraicGeometry.Scheme.Etale.lowerShriekPresheaf f :
-  Sheaf X.smallEtaleTopology AddCommGrpCat.{u} ⥤
-    Y.Etaleᵒᵖ ⥤ AddCommGrpCat.{u})
 
 end

@@ -30,11 +30,6 @@ noncomputable def compEvalIso (p : ℕ) :
       HomologicalComplex.eval (ModuleCat A) (up ℕ) (p + 1) :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _)
 
-/-- The components of the natural isomorphism from truncated evaluation to shifted evaluation
-are identity isomorphisms. -/
-theorem compEvalIso_app (p : ℕ) (K : CochainComplex (ModuleCat A) ℕ) :
-    (compEvalIso p).app K = Iso.refl _ := sorry
-
 /-- Cochain truncation preserves sequential colimits. -/
 noncomputable instance preservesSequentialColimits :
     PreservesColimitsOfShape ℕ

@@ -32,14 +32,6 @@ noncomputable section
 
 variable (R : Type u) (G : Type v) [Ring R] [Monoid G]
 
-/-- Algebraic `R`-linear `G`-actions have functorial injective embeddings. -/
-@[stacks 04JF "algebraic action category"]
-noncomputable instance hasFunctorialInjectives :
-    HasFunctorialInjectives (Action (ModuleCat.{max u v} R) G) :=
-  HasFunctorialInjectives.of_rightAdjointWith
-    (_root_.ModuleCat.Baer.hasFunctorialInjectives.{v, u} R) (Cofree.adjunction R G)
-    (fun X hX ↦ Action.isZero_of_forget_obj_isZero X hX)
-
 end
 
 end CategoryTheory.Action.ModuleCat

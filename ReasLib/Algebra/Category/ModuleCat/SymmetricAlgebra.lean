@@ -95,21 +95,6 @@ noncomputable def map {M N : ModuleCat.{v} R} (f : M ⟶ N) :
     M.symmetricAlgebra ⟶ N.symmetricAlgebra :=
   ModuleCat.ofHom (algMap f).hom.toLinearMap
 
-/-- A symmetric-algebra morphism agrees with the underlying module morphism on generators. -/
-@[simp]
-theorem map_ι {M N : ModuleCat.{v} R} (f : M ⟶ N) (x : M) :
-    map f (ι M x) = ι N (f x) := sorry
-
-/-- Symmetric algebras carry identity morphisms to identity morphisms. -/
-@[simp]
-theorem map_id (M : ModuleCat.{v} R) :
-    map (𝟙 M) = 𝟙 M.symmetricAlgebra := sorry
-
-/-- Symmetric algebras preserve composition of module morphisms. -/
-@[simp]
-theorem map_comp {M N P : ModuleCat.{v} R} (f : M ⟶ N) (g : N ⟶ P) :
-    map (f ≫ g) = map f ≫ map g := sorry
-
 /-- The module-valued symmetric-algebra functor, obtained by forgetting the
 multiplicative structure of `CommAlgCat.symmetricAlgebra`. -/
 @[stacks 00DQ "module-valued symmetric algebra functor"]

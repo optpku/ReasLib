@@ -25,11 +25,4 @@ universe u
 
 namespace TopCat.Sheaf.Cohomology
 
-/-- Higher cohomology vanishes on the spectrum of a commutative local ring. -/
-@[stacks 0D8T]
-theorem isZero_higherCohomology_of_isLocalRing
-    {R : Type u} [CommRing R] [IsLocalRing R]
-    (F : (PrimeSpectrum.Top R).Sheaf AddCommGrpCat.{u}) {i : ℕ} (hi : 0 < i) :
-    IsZero (F.H' i (⊤ : Opens (PrimeSpectrum.Top R))) := sorry
-
 end TopCat.Sheaf.Cohomology

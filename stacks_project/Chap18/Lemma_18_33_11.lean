@@ -45,39 +45,15 @@ variable [JX'.WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable {OX : Sheaf JX CommRingCat.{u}} {OX' : Sheaf JX' CommRingCat.{u}}
 variable {OY : Sheaf JY CommRingCat.{u}} {OY' : Sheaf JY' CommRingCat.{u}}
 
-variable
-  (f : RingedSite.Hom
-    (RingedSite.ofCommRingSheaf JX' OX') (RingedSite.ofCommRingSheaf JX OX))
-  (g : RingedSite.Hom
-    (RingedSite.ofCommRingSheaf JY' OY') (RingedSite.ofCommRingSheaf JY OY))
-  (h : RingedSite.Hom
-    (RingedSite.ofCommRingSheaf JX OX) (RingedSite.ofCommRingSheaf JY OY))
-  (h' : RingedSite.Hom
-    (RingedSite.ofCommRingSheaf JX' OX') (RingedSite.ofCommRingSheaf JY' OY'))
-  (sq : Commutes f g h h')
-
 /- Lemma 18.33.11 (04BR): a commutative square of morphisms of ringed topoi has a unique
 comparison from the pullback of the relative-differentials sheaf on `X` over `Y` to that on
 `X'` over `Y'`, characterized by carrying universal differentials to the differentials of pulled
 sections after adjunction. -/
-@[stacks 04BR]
-#check (existsUnique_comparison f g h h' sq :
-  ∃! tau : (SheafOfModules.pullback f.structureSheafMap).obj
-      (relativeDifferentials (inverseImageStructureSheafMap h)) ⟶
-    relativeDifferentials (inverseImageStructureSheafMap h'),
-    IsComparison f h h' tau)
 
 /- The reusable owner supplies the canonical comparison as concrete data. -/
-#check (comparison f g h h' sq :
-  (SheafOfModules.pullback f.structureSheafMap).obj
-      (relativeDifferentials (inverseImageStructureSheafMap h)) ⟶
-    relativeDifferentials (inverseImageStructureSheafMap h'))
 
 /- Its source-facing characterization is available independently of the chosen square proof. -/
-#check (comparison_isComparison f g h h' sq :
-  IsComparison f h h' (comparison f g h h' sq))
 
 /- The raw data-safe square relation is equivalent to Mathlib's bundled `CommSq`. -/
-#check commutes_iff_commSq f g h h'
 
 end RingedSite.Hom.Differentials

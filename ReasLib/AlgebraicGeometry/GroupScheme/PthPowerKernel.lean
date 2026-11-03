@@ -62,14 +62,6 @@ def inclusionToSpec {k : Type u} [CommRing k] (p : ℕ) (α : k) :
       Set (MvPolynomial (ULift.{u} (Fin 2)) k))))
   )
 
-/-- The closed embedding of the homogeneous p-th-power kernel into the affine plane. -/
-def inclusion {k : Type u} [CommRing k] (p : ℕ) (α : k) :
-    over p α ⟶ ambient :=
-  Over.homMk
-    (inclusionToSpec p α ≫
-      (AffineSpace.SpecIso (ULift.{u} (Fin 2)) (CommRingCat.of.{u} k)).inv)
-    (by sorry)
-
 /-- The quotient presentation is a closed immersion into `Spec k[X₀, X₁]`. -/
 instance inclusionToSpec_isClosedImmersion {k : Type u} [CommRing k] (p : ℕ) (α : k) :
     IsClosedImmersion (inclusionToSpec p α) := by
@@ -82,14 +74,6 @@ instance inclusionToSpec_isClosedImmersion {k : Type u} [CommRing k] (p : ℕ) (
   simpa [I] using
     (IsClosedImmersion.spec_of_surjective
       (CommRingCat.ofHom (Ideal.Quotient.mk I)) Ideal.Quotient.mk_surjective)
-
-/-- The homogeneous p-th-power kernel is a closed subscheme of the affine plane. -/
-instance inclusion_isClosedImmersion {k : Type u} [CommRing k] (p : ℕ) (α : k) :
-    IsClosedImmersion (inclusion p α).left := by
-  change IsClosedImmersion
-      (inclusionToSpec p α ≫
-        (AffineSpace.SpecIso (ULift.{u} (Fin 2)) (CommRingCat.of.{u} k)).inv)
-  infer_instance
 
 section GroupStructure
 
@@ -113,18 +97,6 @@ def oneLeft [Fact p.Prime] :
         simp [zero_pow hp]
       rw [map_mul, hφ, zero_mul]
   Spec.map (CommRingCat.ofHom φbar)
-
-/-- Coordinatewise addition on the affine plane factored through the p-th-power kernel. -/
-def mulLeft [Fact p.Prime] [CharP k p] :
-    (over p α ⊗ over p α).left ⟶ scheme p α :=
-  let G : Over (Spec (CommRingCat.of.{u} k)) := ambient
-  let f : (over p α ⊗ over p α).left ⟶
-      Spec (CommRingCat.of (MvPolynomial (ULift.{u} (Fin 2)) k)) :=
-    ((inclusion p α ⊗ₘ inclusion p α) ≫ μ[G]).left ≫
-      (AffineSpace.SpecIso (ULift.{u} (Fin 2)) (CommRingCat.of.{u} k)).hom
-  Scheme.Hom.liftQuotient f
-    (Ideal.span ({relation p α} : Set (MvPolynomial (ULift.{u} (Fin 2)) k)))
-    (by sorry)
 
 /-- Coordinatewise inversion on the affine plane factored through the p-th-power kernel. -/
 def invLeft :
@@ -182,96 +154,8 @@ def invLeft :
       rw [map_mul, hψ, zero_mul]
   Spec.map (CommRingCat.ofHom ψbar)
 
-/-- The unit morphism of the p-th-power kernel over `Spec k`. -/
-def oneHom [Fact p.Prime] :
-    𝟙_ (Over (Spec (CommRingCat.of.{u} k))) ⟶ over p α :=
-  Over.homMk (oneLeft p α) (by sorry)
-
-/-- The multiplication morphism of the p-th-power kernel over `Spec k`. -/
-def mulHom [Fact p.Prime] [CharP k p] :
-    over p α ⊗ over p α ⟶ over p α :=
-  Over.homMk (mulLeft p α) (by sorry)
-
-/-- The inverse morphism of the p-th-power kernel over `Spec k`. -/
-def invHom :
-    over p α ⟶ over p α :=
-  Over.homMk (invLeft p α) (by sorry)
-
-/-- The closed immersion of the p-th-power kernel is a monomorphism over the base. -/
-instance inclusion_mono : Mono (inclusion p α) :=
-  Over.mono_of_mono_left (inclusion p α)
-
 variable [Fact p.Prime] [CharP k p]
 
-/-- The explicit factorization of the ambient additive operations through the p-th-power
-kernel. -/
-def factorization :
-    GrpObj.Factorization (inclusion p α) where
-  one := oneHom p α
-  mul := mulHom p α
-  inv := invHom p α
-  one_hom := by sorry
-  mul_hom := by sorry
-  inv_hom := by sorry
-
-/-- The group-object structure induced by the factored affine-plane operations. -/
-instance instGrpObjOver : GrpObj (over p α) :=
-  (factorization p α).toGrpObj
-
-/-- The inclusion into the affine plane preserves the induced group operations. -/
-instance inclusion_isMonHom : IsMonHom (inclusion p α) :=
-  { one_hom := (factorization p α).one_hom
-    mul_hom := (factorization p α).mul_hom }
-
 end GroupStructure
-
-/-- The closed additive subgroup scheme `V(X₀ ^ p + α * X₁ ^ p)` of the affine plane. -/
-noncomputable abbrev closedSubgroup (p : ℕ) [Fact p.Prime]
-    {k : Type u} [CommRing k] [CharP k p] (α : k) :
-    Scheme.ClosedSubgroup (ambient : Over (Spec (CommRingCat.of.{u} k))) :=
-  (factorization p α).toClosedSubgroup
-
-/-- The inclusion carried by `closedSubgroup p α` is the quotient-presentation inclusion. -/
-theorem closedSubgroup_inclusion (p : ℕ) [Fact p.Prime]
-    {k : Type u} [CommRing k] [CharP k p] (α : k) :
-    HEq (closedSubgroup p α).inclusion (inclusion p α) := by
-  simpa [closedSubgroup] using
-    (GrpObj.Factorization.toClosedSubgroup_inclusion (factorization p α))
-
-/-- A homogeneous p-th-power kernel with a non-p-th-power coefficient is integral. -/
-theorem isIntegral (p : ℕ) [Fact p.Prime] {k : Type u} [Field k] [CharP k p]
-    (α : k) (hα : α ∉ Set.range (fun β : k ↦ β ^ p)) :
-    IsIntegral (scheme p α) := sorry
-
-/-- A non-p-th-power coefficient canonically supplies integrality of the corresponding kernel. -/
-instance instIsIntegralOfNotPthPower (p : ℕ) [Fact p.Prime]
-    {k : Type u} [Field k] [CharP k p] (α : k)
-    [hα : Fact (α ∉ Set.range (fun β : k ↦ β ^ p))] :
-    IsIntegral (scheme p α) :=
-  isIntegral p α hα.out
-
-/-- The structure morphism of a homogeneous p-th-power kernel with a non-p-th-power
-coefficient is not smooth. -/
-theorem notSmooth (p : ℕ) [Fact p.Prime] {k : Type u} [Field k] [CharP k p]
-    (α : k) (hα : α ∉ Set.range (fun β : k ↦ β ^ p)) :
-    ¬ Smooth (toBase p α) := sorry
-
-/-- A homogeneous p-th-power kernel with a non-p-th-power coefficient is not normal. -/
-theorem notNormal (p : ℕ) [Fact p.Prime] {k : Type u} [Field k] [CharP k p]
-    (α : k) (hα : α ∉ Set.range (fun β : k ↦ β ^ p)) :
-    ¬ (scheme p α).isNormal := sorry
-
-/-- A homogeneous p-th-power kernel with a non-p-th-power coefficient is reduced. -/
-theorem isReduced (p : ℕ) [Fact p.Prime] {k : Type u} [Field k] [CharP k p]
-    (α : k) (hα : α ∉ Set.range (fun β : k ↦ β ^ p)) :
-    IsReduced (scheme p α) :=
-  (isIntegral_iff_irreducibleSpace_and_isReduced (scheme p α)).mp (isIntegral p α hα) |>.2
-
-/-- A homogeneous p-th-power kernel with a non-p-th-power coefficient is irreducible. -/
-theorem irreducibleSpace (p : ℕ) [Fact p.Prime]
-    {k : Type u} [Field k] [CharP k p]
-    (α : k) (hα : α ∉ Set.range (fun β : k ↦ β ^ p)) :
-    IrreducibleSpace (scheme p α) :=
-  (isIntegral_iff_irreducibleSpace_and_isReduced (scheme p α)).mp (isIntegral p α hα) |>.1
 
 end AlgebraicGeometry.PthPowerKernel

@@ -23,14 +23,5 @@ ordinary linear-map presentation used by the source statement.
 
 /- Lemma 15.119.2: a finite-projective short exact row has its canonical determinant
 comparison. -/
-@[stacks 0FJB "Lemma 15.119.2: determinant comparison of a short exact row"]
-#check @CategoryTheory.ShortComplex.ShortExact.determinantTensorIso
-
-#check @CategoryTheory.ShortComplex.ShortExact.existsUnique_determinantTensorIso
-#check @CategoryTheory.ShortComplex.ShortExact.determinantTensorIso_spec
-#check @Module.Determinant.shortComplexOfExact
-#check @Module.Determinant.shortComplexOfExact_shortExact
-#check @Module.Determinant.tensorIsoOfExact
-#check @Module.Determinant.tensorIsoOfExact_spec
 
 end

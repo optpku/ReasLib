@@ -24,8 +24,6 @@ whole module as the direct summand.
 
 /- Lemma 10.85.3: every element of a projective module over a local ring is contained in a free
 direct summand. -/
-@[stacks 0592 "stronger whole-module freeness owner"]
-#check @Module.Projective.free_of_isLocalRing
 
 @[stacks 0592 "complemented submodule owner"]
 #check @Complementeds

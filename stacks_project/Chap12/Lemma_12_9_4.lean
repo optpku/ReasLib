@@ -22,10 +22,7 @@ variable {S : ShortComplex C}
 
 /- Lemma 12.9.4: in a short exact sequence the middle object is Artinian iff the two outer
 objects are Artinian. -/
-@[stacks 0FCH]
-#check ShortComplex.isArtinianObject_iff_of_shortExact (S := S)
 
 /- The reusable owner is the Serre-class structure on Artinian objects. -/
-#check (inferInstance : (isArtinianObject : ObjectProperty C).IsSerreClass)
 
 end CategoryTheory

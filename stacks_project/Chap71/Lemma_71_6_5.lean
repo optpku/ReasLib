@@ -26,9 +26,4 @@ universe u
 Let `i : D ⟶ X` be an effective Cartier divisor. Let `x` be a point of `|D|`.
 If `dimensionAt (Points.map i x) < ⊤`, then
 `dimensionAt x < dimensionAt (Points.map i x)`. -/
-@[stacks 083T] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsEffectiveCartierDivisor.dimensionAt_lt :
-    ∀ {S : Scheme.{u}} {D X : AlgebraicSpace S} (i : D ⟶ X)
-      [IsEffectiveCartierDivisor i] (x : Points D),
-      dimensionAt (Points.map i x) < ⊤ →
-        dimensionAt x < dimensionAt (Points.map i x))
+

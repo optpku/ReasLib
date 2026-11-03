@@ -22,6 +22,4 @@ open AlgebraicGeometry.AlgebraicSpace.RelativeProj SheafOfModules.RingedSite
 universe u
 
 /- Lemma 71.11.11: functor presentation. -/
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeProj.DegreeOneFunctor :
-    {S : Scheme.{u}} → (X : AlgebraicSpace S) →
-    GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X) → Type (u + 1))
+

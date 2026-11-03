@@ -47,14 +47,8 @@ simplicial object `V` is the degreewise copower `SimplicialObject.copower U V`. 
 
 /- Its object in degree `Δ` is the coproduct of the `U.obj Δ`-indexed family constant at
 `V.obj Δ`. -/
-#check (SimplicialObject.copower.obj U V Δ :
-  (SimplicialObject.copower U V).obj Δ = ∐ (fun _ : U.obj Δ ↦ V.obj Δ))
 
 /- Its structure maps reindex summands through `U` and apply the structure maps of `V`. -/
 variable {Δ Δ' : SimplexCategoryᵒᵖ} (f : Δ ⟶ Δ')
-
-#check (SimplicialObject.copower.map U V f :
-  (SimplicialObject.copower U V).map f =
-    Sigma.map' (U.map f) (fun _ ↦ V.map f))
 
 end CategoryTheory

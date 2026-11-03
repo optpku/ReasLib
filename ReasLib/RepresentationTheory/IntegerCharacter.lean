@@ -54,27 +54,6 @@ theorem mem_invariants {G : Type u} [Group G] [Finite G]
     a ∈ invariantsAddSubgroup σ χ ↔
       ∀ g : G, (σ g).hom a = ((χ g : ℤˣ) : ℤ) • a := Iff.rfl
 
-/-- A G-equivariant morphism of ambient abelian groups induces a morphism of
-`χ`-semi-invariants. -/
-noncomputable def map {G : Type u} [Group G] [Finite G]
-    {A B : AddCommGrpCat.{u + 1}} {σA : G →* Aut A} {σB : G →* Aut B}
-    (χ : G →* ℤˣ) (ψ : A ⟶ B)
-    (h_equivariant : ∀ g : G, (σA g).hom ≫ ψ = ψ ≫ (σB g).hom) :
-    invariants σA χ ⟶ invariants σB χ :=
-  AddCommGrpCat.ofHom
-    { toFun := fun a ↦ ⟨ψ (a : A), sorry⟩
-      map_zero' := sorry
-      map_add' := sorry }
-
-/-- The `χ`-semi-invariant map intertwines the subtype inclusions. -/
-theorem map_inclusion {G : Type u} [Group G] [Finite G]
-    {A B : AddCommGrpCat.{u + 1}} {σA : G →* Aut A} {σB : G →* Aut B}
-    (χ : G →* ℤˣ) (ψ : A ⟶ B)
-    (h_equivariant : ∀ g : G, (σA g).hom ≫ ψ = ψ ≫ (σB g).hom) :
-    inclusion σA χ ≫ ψ =
-      map χ ψ h_equivariant ≫ inclusion σB χ :=
-  sorry
-
 section Regular
 variable {G : Type u} [Group G] (χ : G →* ℤˣ)
 variable {M : Type v} [AddCommGroup M]

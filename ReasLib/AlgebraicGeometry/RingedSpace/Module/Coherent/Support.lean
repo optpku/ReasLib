@@ -29,10 +29,6 @@ def supportedOn {X : RingedSpace.{u}} (T : Set X) : ObjectProperty (RingedSpace.
   (RingedSpace.moduleSupportedOn T).inverseImage
     (SheafOfModules.isCoherent X.ringCatSheaf).ι
 
-/-- Membership in `supportedOn T` is containment of the module support in `T`. -/
-theorem supportedOn_iff {X : RingedSpace.{u}} (T : Set X) (F : RingedSpace.Coh X) :
-    supportedOn T F ↔ RingedSpace.moduleSupport F.obj ⊆ T := sorry
-
 end AlgebraicGeometry.RingedSpace.Coh
 
 namespace AlgebraicGeometry.RingedSpace
@@ -42,10 +38,6 @@ abbrev CohSupportedOn (X : RingedSpace.{u}) (T : Set X) :=
   (Coh.supportedOn T).FullSubcategory
 
 namespace CohSupportedOn
-
-/-- The underlying module of an object of `CohSupportedOn X T` has support contained in `T`. -/
-theorem support_subset {X : RingedSpace.{u}} {T : Set X}
-    (F : CohSupportedOn X T) : RingedSpace.moduleSupport F.obj.obj ⊆ T := sorry
 
 end CohSupportedOn
 

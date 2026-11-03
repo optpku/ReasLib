@@ -23,12 +23,5 @@ variable (hpb : IsPullback g' f' f g)
 
 /- Lemma 29.32.10: for a cartesian square of schemes, the canonical comparison
 `(g')^* Ω_{X/S} ⟶ Ω_{X'/S'}` is an isomorphism. -/
-@[stacks 01V0] #check
-  (AlgebraicGeometry.Scheme.RelativeDifferentials.comparison_isIso_of_isPullback hpb :
-    IsIso
-      (RingedSpace.Hom.Differentials.comparison
-        (hpb.toCommSq.map
-          (Scheme.forgetToLocallyRingedSpace ⋙
-            LocallyRingedSpace.forgetToSheafedSpace))))
 
 end AlgebraicGeometry

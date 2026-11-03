@@ -22,11 +22,7 @@ variable (H : I ⥤ J) [H.Final] (M : J ⥤ C)
 
 /- Lemma 4.22.11: essential constancy of a filtered diagram is invariant under restriction along
 a final functor. -/
-@[stacks 0A1S]
-#check (IsFiltered.IsEssentiallyConstant.iff_comp_final H M :
-  IsFiltered.IsEssentiallyConstant M ↔ IsFiltered.IsEssentiallyConstant (H ⋙ M))
 
 /- The neutral support module also exposes the dual initial-functor statement. -/
-#check CategoryTheory.IsCofiltered.IsEssentiallyConstant.iff_comp_initial
 
 end CategoryTheory

@@ -28,29 +28,8 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.IsWellNighAffine
 
-/-- An algebraic space equivalent to a well-nigh affine algebraic stack is
-affine. -/
-@[stacks 0DUN]
-theorem isAffine {S : Scheme.{u}} {X : GroupoidsOver S} {F : AlgebraicSpace S}
-    [AlgebraicStack X] [IsWellNighAffine X]
-    (hF : Nonempty (X ≌ F.toGroupoids)) : AlgebraicSpace.IsAffine F :=
-  sorry
-
-/-- An algebraic stack admitting an affine morphism to a well-nigh affine
-algebraic stack is well-nigh affine. -/
-@[stacks 0DUN]
-theorem of_affine {S : Scheme.{u}} {X X' : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack X'] [IsWellNighAffine X] (f : X' ⟶ X)
-    [Groupoids.Hom.Affine f] : IsWellNighAffine X' :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.IsWellNighAffine
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsAffine
-
-/-- A well-nigh affine algebraic space is affine. -/
-instance of_isWellNighAffine {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [AlgebraicStack.IsWellNighAffine X.toGroupoids] : IsAffine X :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace.IsAffine

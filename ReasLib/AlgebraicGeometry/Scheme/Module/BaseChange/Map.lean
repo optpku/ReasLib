@@ -35,9 +35,4 @@ def baseChangeMap {T : Scheme.{u}} (g : T ⟶ S) (u : ℱ ⟶ 𝒢) :
     baseChangeModule f g ℱ ⟶ baseChangeModule f g 𝒢 :=
   (pullback (Limits.pullback.fst f g)).map u
 
-/-- An isomorphism after one base change remains an isomorphism after a further base change. -/
-theorem baseChangeMap_isIso_of_over {T T' : Over S} (u : ℱ ⟶ 𝒢) (a : T' ⟶ T)
-    (h : IsIso (baseChangeMap f T.hom u)) :
-    IsIso (baseChangeMap f T'.hom u) := sorry
-
 end AlgebraicGeometry.Scheme.Modules

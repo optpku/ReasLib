@@ -37,11 +37,6 @@ section Support
 abbrev moduleSupport (ℱ : X.Modules) : Set X :=
   SheafOfModules.support ℱ
 
-/-- A module sheaf is supported at a point exactly when its stalk has a nonzero element. -/
-@[simp]
-theorem mem_moduleSupport_iff (ℱ : X.Modules) (x : X) :
-    x ∈ moduleSupport ℱ ↔ ∃ m : stalkModuleCat ℱ x, m ≠ 0 := sorry
-
 /-- The object property of being supported on a subset `T`. -/
 abbrev moduleSupportedOn (T : Set X) : ObjectProperty X.Modules :=
   SheafOfModules.supportedOn T

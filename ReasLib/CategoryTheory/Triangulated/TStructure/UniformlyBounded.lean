@@ -41,24 +41,6 @@ variable {t : TStructure C}
 variable {I : Type uI} [Category.{vI} I]
 variable {F G : I ⥤ C} {a b : ℤ}
 
-/-- Every object of a uniformly bounded diagram satisfies the common lower bound. -/
-theorem isGE (h : IsUniformlyBounded t F a b) (i : I) : t.IsGE (F.obj i) a := sorry
-
-/-- Every object of a uniformly bounded diagram satisfies the common upper bound. -/
-theorem isLE (h : IsUniformlyBounded t F a b) (i : I) : t.IsLE (F.obj i) b := sorry
-
-/-- Uniform bounds are preserved by precomposing the diagram with any functor. -/
-theorem whisker {J : Type uJ} [Category.{vJ} J] (h : IsUniformlyBounded t F a b)
-    (G : J ⥤ I) : IsUniformlyBounded t (G ⋙ F) a b := sorry
-
-/-- Uniform bounds transport across a natural isomorphism of diagrams. -/
-theorem of_iso (h : IsUniformlyBounded t F a b) (e : F ≅ G) :
-    IsUniformlyBounded t G a b := sorry
-
-/-- A diagram bounded in `[a, b]` is bounded in every enclosing interval `[a', b']`. -/
-theorem mono {a' b' : ℤ} (h : IsUniformlyBounded t F a b)
-    (ha : a' ≤ a) (hb : b ≤ b') : IsUniformlyBounded t F a' b' := sorry
-
 end IsUniformlyBounded
 
 end CategoryTheory.Triangulated.TStructure

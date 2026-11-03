@@ -30,19 +30,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- If a stack in groupoids over `(Sch/S)_fppf` admits a representable,
-surjective, flat, locally finitely presented morphism from a stack representable
-by an algebraic space, then its diagonal is representable by algebraic spaces. -/
-@[stacks 05XW]
-theorem relativelyRepresentableByAlgebraicSpaces.diagonal_of_fppfAtlas
-    {S : Scheme.{u}} {U X : GroupoidsOver S}
-    [IsStack.InGroupoids (Scheme.fppfTopology.over S) U.p]
-    [IsStack.InGroupoids (Scheme.fppfTopology.over S) X.p]
-    (u : U ⟶ X) (hU : IsRepresentableByAlgebraicSpace U)
-    [Groupoids.Hom.Surjective u] [Groupoids.Hom.Flat u]
-    [Groupoids.Hom.LocallyOfFinitePresentation u] :
-    relativelyRepresentableByAlgebraicSpaces
-      (FiberedCategoryOver.Groupoids.diagonal.{u + 1, u, u + 1} X) :=
-  sorry
-
 end AlgebraicGeometry

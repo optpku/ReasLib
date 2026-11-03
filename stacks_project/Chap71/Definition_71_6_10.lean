@@ -19,14 +19,4 @@ Let `D ⊂ X` be an effective Cartier divisor. The pullback of `D` by `f` is def
 when the inverse-image closed subspace `D.inverseImageSubspace f ⊂ X'` is an effective
 Cartier divisor. In that case the pullback is that inverse image, written `f^*D`
 or `f⁻¹(D)`. -/
-@[stacks 083Y] #check
-  (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.IsPullbackDefined :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (D : ClosedSubspace X),
-      [IsEffectiveCartierDivisor D.ι] → (Y ⟶ X) → Prop)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.isPullbackDefined_iff :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (D : ClosedSubspace X),
-      [IsEffectiveCartierDivisor D.ι] → ∀ (f : Y ⟶ X),
-        D.IsPullbackDefined f ↔
-          IsEffectiveCartierDivisor (D.inverseImageSubspace f).ι)

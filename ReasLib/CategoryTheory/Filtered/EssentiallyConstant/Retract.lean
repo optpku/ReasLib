@@ -35,11 +35,6 @@ variable {C : Type uC} [Category.{vC} C]
 
 namespace IsFiltered.IsEssentiallyConstant
 
-/-- Essential constancy of filtered diagrams is stable under retracts when the target is
-idempotent complete. -/
-instance isStableUnderRetracts [IsIdempotentComplete C] :
-    IsStableUnderRetracts (fun F : I ⥤ C ↦ IsFiltered.IsEssentiallyConstant F) := sorry
-
 end IsFiltered.IsEssentiallyConstant
 
 end Filtered
@@ -50,11 +45,6 @@ variable {I : Type uI} [Category.{vI} I] [IsCofiltered I]
 variable {C : Type uC} [Category.{vC} C]
 
 namespace IsCofiltered.IsEssentiallyConstant
-
-/-- Essential constancy of cofiltered diagrams is stable under retracts when the target is
-idempotent complete. -/
-instance isStableUnderRetracts [IsIdempotentComplete C] :
-    IsStableUnderRetracts (fun F : I ⥤ C ↦ IsCofiltered.IsEssentiallyConstant F) := sorry
 
 end IsCofiltered.IsEssentiallyConstant
 

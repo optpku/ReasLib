@@ -29,11 +29,4 @@ universe u
 
 /- Definition 82.13.1: A rational unit on a good integral algebraic space of
 `δ`-dimension `n` determines its principal divisor as an `(n - 1)`-cycle. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.principalDivisor :
-    ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-      [UniversallyCatenary B] [IsQuasiSeparated B] (f : X ⟶ B)
-      [QuasiSeparated f] [LocallyOfFiniteType f] [IsIntegral X]
-      (δ : Points B → ℤ) [IsDimensionFunction δ] (n : ℤ),
-      Hom.deltaDimension f δ (univIrreducibleClosed X) = n →
-        (RationalFunction X)ˣ → Hom.cycleGroup f δ (n - 1))
+

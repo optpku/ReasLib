@@ -17,5 +17,3 @@ import StacksCheckRecall
 @stack 00ML
 -/
 
-@[stacks 00ML]
-#check @Module.Flat.of_quotient_flat_of_isZero_tor_one

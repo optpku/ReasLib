@@ -28,34 +28,3 @@ open CategoryTheory AlgebraicGeometry CategoryTheory.Limits
 
 universe u
 
-#check (AlgebraicGeometry.FormalAlgebraicSpace.FiniteType.of_isPullback :
-  ∀ {S : Scheme.{u}} {X Y Y' B : (Over S)ᵒᵖ ⥤ Type u}
-    {f : X ⟶ B} {g : Y ⟶ B} {f' : Y' ⟶ Y} {g' : Y' ⟶ X},
-    IsPullback f' g' g f → FormalAlgebraicSpace.FiniteType g →
-      FormalAlgebraicSpace.FiniteType g')
-
-#check (AlgebraicGeometry.FormalAlgebraicSpace.FiniteType.pullback_snd :
-  ∀ {S : Scheme.{u}} {X Y Z : (Over S)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
-    (_hf : FormalAlgebraicSpace.FiniteType f) (g : Z ⟶ Y) [HasPullback f g],
-    FormalAlgebraicSpace.FiniteType (pullback.snd f g))
-
-#check (AlgebraicGeometry.FormalAlgebraicSpace.finiteType_pullback_snd :
-  ∀ {S : Scheme.{u}} {X Y Z : (Over S)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (g : Z ⟶ Y)
-    [FormalAlgebraicSpace.FiniteType f] [HasPullback f g],
-    FormalAlgebraicSpace.FiniteType (pullback.snd f g))
-
-#check (AlgebraicGeometry.FormalAlgebraicSpace.LocallyOfFiniteType.of_isPullback :
-  ∀ {S : Scheme.{u}} {X Y Y' B : (Over S)ᵒᵖ ⥤ Type u}
-    {f : X ⟶ B} {g : Y ⟶ B} {f' : Y' ⟶ Y} {g' : Y' ⟶ X},
-    IsPullback f' g' g f → FormalAlgebraicSpace.LocallyOfFiniteType g →
-      FormalAlgebraicSpace.LocallyOfFiniteType g')
-
-#check (AlgebraicGeometry.FormalAlgebraicSpace.LocallyOfFiniteType.pullback_snd :
-  ∀ {S : Scheme.{u}} {X Y Z : (Over S)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
-    (_hf : FormalAlgebraicSpace.LocallyOfFiniteType f) (g : Z ⟶ Y) [HasPullback f g],
-    FormalAlgebraicSpace.LocallyOfFiniteType (pullback.snd f g))
-
-#check (AlgebraicGeometry.FormalAlgebraicSpace.LocallyOfFiniteType.instPullbackSnd :
-  ∀ {S : Scheme.{u}} {X Y Z : (Over S)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (g : Z ⟶ Y)
-    [FormalAlgebraicSpace.LocallyOfFiniteType f],
-    FormalAlgebraicSpace.LocallyOfFiniteType (pullback.snd f g))

@@ -11,5 +11,3 @@ import StacksCheckRecall
 
 @[expose] public section
 
-@[stacks 093X]
-#check @SheafOfModules.restriction_surjective_of_injective

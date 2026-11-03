@@ -25,19 +25,4 @@ noncomputable section
 universe u
 
 /- Lemma 48.17.7 -/
-@[stacks 0AA3] #check
-  (AlgebraicGeometry.Scheme.Compactification.Of.upperShriek_isDualizingComplex :
-    ∀ {S : Scheme.{u}} [IsNoetherian S]
-      {X Y : FiniteTypeSeparatedOver S} (f : X ⟶ Y)
-      (P : Of (Over.left Y.obj) (Over.mk (Over.Hom.left f.hom)))
-      (a : DerivedQCoh (Over.left Y.obj) ⥤ DerivedQCoh (Over.left (right P.obj)))
-      (aAdjunction : DerivedQCoh.pushforwardCohomologyIn (Over.hom (right P.obj)) ⊣ a)
-      (aPlus : DerivedQCoh.Plus (Over.left Y.obj) ⥤
-        DerivedQCoh.Plus (Over.left (right P.obj)))
-      (aPlusCompatibility :
-        aPlus ⋙ ambient (quasiCoherentModuleProperty (Over.left (right P.obj))) ≅
-          toUnbounded (quasiCoherentModuleProperty (Over.left Y.obj)) ⋙
-            a ⋙ DerivedQCoh.inclusion (Over.left (right P.obj)))
-      (K : DerivedQCoh.Plus (Over.left Y.obj))
-      (hK : IsDualizingComplex K.obj.obj),
-      IsDualizingComplex ((upperShriek f P aPlus).obj K).obj.obj)
+

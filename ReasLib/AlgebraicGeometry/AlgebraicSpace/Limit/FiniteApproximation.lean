@@ -59,18 +59,4 @@ theorem isFiniteApproximation_iff {S : Scheme.{u}} {I : Type u} [Preorder I]
         ∀ i, FinitePresentation (σ.app i) :=
   Iff.rfl
 
-/-- A finite morphism of algebraic spaces over a scheme, with quasi-compact and
-absolutely quasi-separated target, admits a nonempty directed inverse-limit
-presentation over that target with closed-immersion transition maps and finite
-stage maps of finite presentation. -/
-theorem exists_finiteApproximation
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [IsFinite f] [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y] :
-    ∃ (I : Type u) (preorderI : Preorder I) (nonemptyI : Nonempty I)
-      (directedI : IsDirected I (· ≤ ·)) (D : OrderDual I ⥤ AlgebraicSpace S)
-      (π : (Functor.const (OrderDual I)).obj X ⟶ D)
-      (σ : D ⟶ (Functor.const (OrderDual I)).obj Y),
-      IsFiniteApproximation f D π σ :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

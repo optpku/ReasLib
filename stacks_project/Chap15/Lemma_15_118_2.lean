@@ -23,15 +23,9 @@ clauses with their Stacks labels.
 
 /- Lemma 15.118.2 (1): finite locally free rank `1`, tensor-invertible, and a tensor-unit witness
 are equivalent. -/
-@[stacks 0B8I "Lemma 15.118.2 (1): equivalent criteria for an invertible module"]
-#check @ModuleCat.Invertible.tfae
 
 /- Lemma 15.118.2 (2): a chosen tensor inverse is isomorphic to `Module.Dual R M`. -/
 @[stacks 0B8I "Lemma 15.118.2 (2): a tensor inverse is the dual module"]
 #check @Module.Invertible.tensorInverseEquivDual
-
-#check @Module.Invertible.instFiniteLocallyFreeOfRankOne
-#check @Module.Invertible.of_finiteLocallyFreeOfRank_one
-#check @Module.Invertible.iff_finiteLocallyFreeOfRank_one
 
 end

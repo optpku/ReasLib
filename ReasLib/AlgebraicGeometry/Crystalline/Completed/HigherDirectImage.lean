@@ -27,46 +27,5 @@ variable [Algebra (Localization.AtPrime (Ideal.span ({(p : ℤ)} : Set ℤ))) A]
 variable {C : Type v} [CommRing C] (f : A →+* C)
 variable (hIC : Ideal.map f I = (⊥ : Ideal C))
 variable (h_pC : IsNilpotent (p : C))
-variable [∀ G : (crisOppSite γ f hIC h_pC)ᵒᵖ ⥤ AddCommGrpCat.{w},
-  (ofCrisOp γ f hIC h_pC).op.HasPointwiseRightKanExtension G]
-variable [HasInjectiveResolutions
-  (Sheaf (⊥ : GrothendieckTopology (crisOppSite γ f hIC h_pC)) AddCommGrpCat.{w})]
-
-/-- The cohomological right derived functors of the chaotic crystalline direct image. -/
-def derivedChaoticCrisPushforward (n : ℕ) :
-    Sheaf (⊥ : GrothendieckTopology (crisOppSite γ f hIC h_pC)) AddCommGrpCat.{w} ⥤
-      Sheaf (⊥ : GrothendieckTopology (crisWedgeOppSite γ f hIC h_pC)) AddCommGrpCat.{w} :=
-  Functor.rightDerived (chaoticCrisPushforward γ f hIC h_pC) n
-
-/-- Evaluation of the right derived crystalline direct image at a completed object. -/
-def derivedDirectImageEval
-    (F : Sheaf (⊥ : GrothendieckTopology (crisOppSite γ f hIC h_pC)) AddCommGrpCat.{w})
-    (B : CompletedCrisObject p A I γ C f hIC h_pC) (n : ℕ) : AddCommGrpCat.{w} :=
-  ((sheafToPresheaf (⊥ : GrothendieckTopology (crisWedgeOppSite γ f hIC h_pC))
-    AddCommGrpCat.{w}).obj
-      ((derivedChaoticCrisPushforward γ f hIC h_pC n).obj F)).obj (op (op B))
-
-/-- The degree-zero crystalline direct image evaluates to the inverse limit of the shifted
-`p`-adic quotient-stage system. -/
-theorem derivedDirectImageEval_zero
-    (F : Sheaf (⊥ : GrothendieckTopology (crisOppSite γ f hIC h_pC)) AddCommGrpCat.{w})
-    (B : CompletedCrisObject p A I γ C f hIC h_pC) :
-    IsIsomorphic (derivedDirectImageEval γ f hIC h_pC F B 0)
-      (limit (stageAbelianSystem γ f hIC h_pC F B)) := sorry
-
-/-- The degree-one crystalline direct image evaluates to the canonical Milnor cokernel of
-the shifted `p`-adic quotient-stage system. -/
-theorem derivedDirectImageEval_one
-    (F : Sheaf (⊥ : GrothendieckTopology (crisOppSite γ f hIC h_pC)) AddCommGrpCat.{w})
-    (B : CompletedCrisObject p A I γ C f hIC h_pC) :
-    IsIsomorphic (derivedDirectImageEval γ f hIC h_pC F B 1)
-      (SequentialInverseSystem.Milnor.ProductCone.canonicalR1
-        (stageAbelianSystem γ f hIC h_pC F B)) := sorry
-
-/-- The evaluated crystalline right derived direct image vanishes in every degree at least two. -/
-theorem isZero_derivedDirectImageEval
-    (F : Sheaf (⊥ : GrothendieckTopology (crisOppSite γ f hIC h_pC)) AddCommGrpCat.{w})
-    (B : CompletedCrisObject p A I γ C f hIC h_pC) (n : ℕ) (hn : 2 ≤ n) :
-    IsZero (derivedDirectImageEval γ f hIC h_pC F B n) := sorry
 
 end CompletedCris

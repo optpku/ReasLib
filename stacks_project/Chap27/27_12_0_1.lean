@@ -35,9 +35,4 @@ over all `f ∈ 𝒜 d`. -/
     (𝒜 : ℕ → σ) [GradedRing 𝒜] (d : ℕ), AlgebraicGeometry.Proj.degreeOpen 𝒜 d =
       ⨆ (f : A) (hf : f ∈ 𝒜 d), AlgebraicGeometry.Proj.basicOpen 𝒜 f)
 
-#check (AlgebraicGeometry.Proj.basicOpen_le_degreeOpen :
-  ∀ {σ : Type v} {A : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
-    (𝒜 : ℕ → σ) [GradedRing 𝒜] {d : ℕ} {f : A}, f ∈ 𝒜 d →
-      AlgebraicGeometry.Proj.basicOpen 𝒜 f ≤ AlgebraicGeometry.Proj.degreeOpen 𝒜 d)
-
 end AlgebraicGeometry.Proj

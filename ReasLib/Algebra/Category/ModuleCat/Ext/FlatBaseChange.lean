@@ -154,47 +154,4 @@ theorem adjoint_postcomp_smul_id (f : R →+* S) (M : ModuleCat.{u} R)
       a • adjoint f M N hf i e := by
   rw [adjoint_naturality_right, ← Ext.smul_eq_comp_mk₀]
 
-/-- The adjoint map is a left inverse to the comparison map. -/
-@[simp, stacks 087N "flat Ext adjunction left inverse"]
-theorem adjoint_comparison (f : R →+* S) (M : ModuleCat.{u} R)
-    (N : ModuleCat.{u} S) (hf : f.Flat) (i : ℕ)
-    (x : Ext ((ModuleCat.extendScalars f).obj M) N i) :
-    adjoint f M N hf i (comparison f M N i x) = x := sorry
-
-/-- The comparison map is a left inverse to the adjoint map. -/
-@[simp, stacks 087N "flat Ext adjunction right inverse"]
-theorem comparison_adjoint (f : R →+* S) (M : ModuleCat.{u} R)
-    (N : ModuleCat.{u} S) (hf : f.Flat) (i : ℕ)
-    (x : Ext M ((ModuleCat.restrictScalars f).obj N) i) :
-    comparison f M N i (adjoint f M N hf i x) = x := sorry
-
-/-- Flat base change gives the canonical additive equivalence
-`Ext ((ModuleCat.extendScalars f).obj M) N i ≃+ Ext M ((ModuleCat.restrictScalars f).obj N) i`. -/
-@[stacks 087N "flat base-change equivalence on Ext"]
-noncomputable def equiv (f : R →+* S) (M : ModuleCat.{u} R)
-    (N : ModuleCat.{u} S) (hf : f.Flat) (i : ℕ) :
-    Ext ((ModuleCat.extendScalars f).obj M) N i ≃+
-      Ext M ((ModuleCat.restrictScalars f).obj N) i where
-  toFun := comparison f M N i
-  invFun := adjoint f M N hf i
-  left_inv := adjoint_comparison f M N hf i
-  right_inv := comparison_adjoint f M N hf i
-  map_add' := (comparison f M N i).map_add
-
-/-- The forward map of the flat-base-change equivalence is `comparison`. -/
-@[simp, stacks 087N "flat Ext equivalence forward map"]
-theorem equiv_apply (f : R →+* S) (M : ModuleCat.{u} R)
-    (N : ModuleCat.{u} S) (hf : f.Flat) (i : ℕ)
-    (x : Ext ((ModuleCat.extendScalars f).obj M) N i) :
-    equiv f M N hf i x = comparison f M N i x := by
-  rfl
-
-/-- The inverse map of the flat-base-change equivalence is `adjoint`. -/
-@[simp, stacks 087N "flat Ext equivalence inverse map"]
-theorem equiv_symm_apply (f : R →+* S) (M : ModuleCat.{u} R)
-    (N : ModuleCat.{u} S) (hf : f.Flat) (i : ℕ)
-    (x : Ext M ((ModuleCat.restrictScalars f).obj N) i) :
-    (equiv f M N hf i).symm x = adjoint f M N hf i x := by
-  rfl
-
 end CategoryTheory.ModuleCat.Ext.FlatBaseChange

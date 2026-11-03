@@ -28,13 +28,6 @@ section
 
 variable {R : Type u} [CommRing R] (S : Submonoid R)
 
-@[stacks 07JY]
-#check (ModuleCat.Localization.equivalence S (Localization S) :
-  ModuleCat.{v} (Localization S) ≌
-    ObjectProperty.FullSubcategory
-      (fun M : ModuleCat.{v} R ↦
-        ∀ s : S, IsUnit (algebraMap R (Module.End R M) s)))
-
 @[stacks 07JY "localized identity criterion"]
 #check @ModuleCat.Localization.isLocalizedModule_id_iff
 

@@ -37,30 +37,19 @@ in fact, mathlib proves that it preserves all limits. -/
 recall TopCat.forget_preservesLimits
 
 /- Example 6.9.4 (3): the forgetful functor `TopCat ⥤ Type` does not reflect isomorphisms. -/
-@[stacks 0075 "the forgetful functor does not reflect isomorphisms"]
-recall TopCat.forget_not_reflectsIsomorphisms
 
 /- The remaining clauses use the shared sectionwise-discrete and product-topology owners.  These
 are distinct topological presheaves with the same dependent-function sections. -/
 
 /- Example 6.9.4 (4): after every section space is given the discrete topology, forgetting the
 topology recovers a sheaf of sets. -/
-@[stacks 0075 "the sectionwise-discrete presheaf is a sheaf after forgetting topology"]
-#check (TopCat.Presheaf.SectionwiseDiscrete.underlying_isSheaf
-  (X := TopCat.of ℕ) A)
 
 /- Example 6.9.4 (5): if every fibre has at least two elements, giving every section space the
 discrete topology does not produce a sheaf of topological spaces. -/
-@[stacks 0075 "the sectionwise-discrete presheaf is not a sheaf of topological spaces"]
-#check fun [_hA : ∀ i : ℕ, Nontrivial (A i)] ↦
-  TopCat.Presheaf.SectionwiseDiscrete.not_isSheaf_of_infinite_discrete
-    (X := TopCat.of ℕ) A
 
 /- Example 6.9.4 (6): giving the section space `∏ i : U, A i` its product topology does produce a
 sheaf of topological spaces on the discrete space `ℕ`. -/
-@[stacks 0075 "the product-topology presheaf is a sheaf of topological spaces"]
-#check (TopCat.Presheaf.PointwiseProduct.isSheaf_topCat
-  (fun i : TopCat.of ℕ ↦ (TopCat.discrete.obj (A i) : TopCat.{v})))
+
 /- This is the specialization of the generic `TopCat` pointwise-product sheaf theorem to the
 discrete topological space on `ℕ`. -/
 

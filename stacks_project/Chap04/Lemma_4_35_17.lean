@@ -35,30 +35,11 @@ variable (hb_comm : Nonempty (b.hom ≫ g ≅ F))
 whose source maps are bicategorical equivalences over the base, have bicategorically equivalent
 intermediate categories over the target. The canonical statement also records the comparison
 after forgetting to the base. -/
-@[stacks 06N8 "(1)"]
-#check (existsComparison.{u, v, uX} a b ha_comm hb_comm :
-  ∃ e : BasedCategory.ofFunctor (toFunctor g) ≌
-      BasedCategory.ofFunctor (toFunctor f),
-    Nonempty
-      (BasedFunctor.comp (toBasedFunctor b.hom)
-          (BasedFunctor.forgetTarget e.hom) ≅
-        toBasedFunctor a.hom))
 
 variable (ha_strict : a.hom ≫ f = F) (hb_strict : b.hom ≫ g = F)
 
 /- Lemma 4.35.17 (2): when both factorization triangles commute strictly, the comparison can be
 chosen over the target itself. -/
-@[stacks 06N8 "(2)"]
-#check (existsStrictComparison.{u, v, uX} a b ha_strict hb_strict :
-  ∃ e : BasedCategory.ofFunctor (toFunctor g) ≌
-      BasedCategory.ofFunctor (toFunctor f),
-    Nonempty
-      (BasedFunctor.comp
-          (BasedFunctor.Factorization.overTarget
-            (toBasedFunctor b.hom) (congrArg toBasedFunctor hb_strict))
-          e.hom ≅
-        BasedFunctor.Factorization.overTarget
-          (toBasedFunctor a.hom) (congrArg toBasedFunctor ha_strict)))
 
 end FiberedCategoryOver.Groupoids.Factorization
 

@@ -21,13 +21,9 @@ is the source-facing five-clause facade.
 
 /- Lemma 17.27.1 (01D0) (1): the canonical presheaf morphism to the objectwise
 localization sends every distinguished section to a unit. -/
-@[stacks 01D0 "(1), distinguished sections become units"]
-#check @CategoryTheory.Presheaf.SubmonoidPresheaf.toLocalizationPresheaf_mapsToUnits
 
 /- Lemma 17.27.1 (01D0) (2): a presheaf morphism which sends the distinguished
 sections to units factors uniquely through the objectwise localization. -/
-@[stacks 01D0 "(2), presheaf universal property"]
-#check @CategoryTheory.Presheaf.SubmonoidPresheaf.Universal.existsUnique_lift
 
 /- Lemma 17.27.1 (01D0) (3): at every point, the stalk of the objectwise
 localization is the localization of the original stalk at the submonoid of distinguished germs. -/
@@ -36,8 +32,6 @@ localization is the localization of the original stalk at the submonoid of disti
 
 /- Lemma 17.27.1 (01D0) (4): after sheafification, a morphism which inverts the
 distinguished sections factors uniquely through the sheafified localization. -/
-@[stacks 01D0 "(4), sheafified universal property"]
-#check @CategoryTheory.Presheaf.SubmonoidPresheaf.Sheafification.existsUnique_lift
 
 /- Lemma 17.27.1 (01D0) (5): the stalk of the sheafified localization is still the
 localization of the original stalk at the submonoid of distinguished germs. -/

@@ -24,18 +24,6 @@ universe u
 
 variable {S : Scheme.{u}} {B X Z Z' : AlgebraicSpace S}
 variable (i : Z ⟶ Z') (h' : Z' ⟶ X) (h : Z ⟶ X) (f : X ⟶ B)
-variable [IsUniversalFirstOrder i h'] [FormallyUnramified h]
+variable  [FormallyUnramified h]
 variable (w : i ≫ h' = h)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder.pullbackDifferentialsComparison
-    i h' h f w :
-    (Modules.pullback h).obj (relativeDifferentials f) ⟶
-      (Modules.pullback i).obj (relativeDifferentials (h' ≫ f)))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder.pullbackDifferentialsComparison_isIso
-    i h' h f w :
-    IsIso (AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder.pullbackDifferentialsComparison
-      i h' h f w))
 

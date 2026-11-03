@@ -26,11 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A flat morphism of algebraic spaces that is locally of finite presentation
-is universally open. -/
-instance (priority := low) UniversallyOpen.of_flat {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Flat f] [LocallyOfFinitePresentation f] :
-    UniversallyOpen f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

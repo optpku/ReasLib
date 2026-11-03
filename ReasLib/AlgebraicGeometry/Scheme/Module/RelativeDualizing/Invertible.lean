@@ -20,14 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.RelativeDualizingSheaf
 
-/-- For a quasi-finite flat morphism of Noetherian schemes, a relative dualizing sheaf is
-invertible exactly when its pullback to every scheme-theoretic fiber is invertible. -/
-theorem invertible_iff_fiberwise
-    {X Y : Scheme.{u}} {f : Y ⟶ X} [IsNoetherian X] [IsNoetherian Y]
-    [Flat f] [Scheme.Hom.QuasiFinite f] (W : f.RelativeDualizingSheaf) :
-    Scheme.Modules.Invertible W.module.obj ↔
-      ∀ x : X,
-        Scheme.Modules.Invertible
-          ((Scheme.Modules.pullback (f.fiberι x)).obj W.module.obj) := sorry
-
 end AlgebraicGeometry.Scheme.Hom.RelativeDualizingSheaf

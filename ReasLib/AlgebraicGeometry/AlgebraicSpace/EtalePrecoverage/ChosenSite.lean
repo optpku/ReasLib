@@ -31,20 +31,4 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}}
 
-/-- The étale covering class of algebraic spaces over `S` satisfies the site
-axioms. -/
-instance etalePrecoverage.instIsSite :
-    (etalePrecoverage : Precoverage (AlgebraicSpace S)).IsSite :=
-  sorry
-
-/-- A big étale site of algebraic spaces over `S` is a chosen big site for the
-étale covering class. -/
-abbrev ChosenBigEtaleSite (S : Scheme.{u}) :=
-  ChosenBigSite (etalePrecoverage : Precoverage (AlgebraicSpace S))
-
-/-- A chosen big étale site of algebraic spaces exists over every scheme. -/
-theorem ChosenBigEtaleSite.exists (S : Scheme.{u}) :
-    Nonempty (ChosenBigEtaleSite S) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

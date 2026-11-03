@@ -34,26 +34,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.IsWellNighAffine
 
-/-- Let `h : X' ⟶ X` be a separated étale morphism of algebraic stacks that
-induces isomorphisms on automorphism groups at every point, with `X` well-nigh
-affine. For any uniform categorical moduli morphism `f : X ⟶ M.toGroupoids`
-in the category of affine schemes, there exist a scheme `M'` over the base,
-a morphism from `X'` to `M'`, and a separated étale morphism from `M'` to `M`
-forming a 2-cartesian square with `h` and `f`. -/
-@[stacks 0DUS]
-theorem exists_cartesian_separated_etale_scheme
-    {S : Scheme.{u}} {X X' : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack X'] [IsWellNighAffine X]
-    (h : X' ⟶ X) [Etale h] [Separated h]
-    (h_isoAt : ∀ x : |X'|, automorphismGroup.IsIsoAt h x)
-    {M : AlgebraicSpace S} (f : X ⟶ M.toGroupoids)
-    [IsUniformCategoricalModuliSpaceIn (@AlgebraicSpace.IsAffine S) f] :
-    ∃ (M' : Over S) (f' : X' ⟶ (AlgebraicSpace.ofOver M').toGroupoids)
-      (g : AlgebraicSpace.ofOver M' ⟶ M)
-      (α : h ≫ f ≅ f' ≫ AlgebraicSpace.toGroupoids.map g),
-      AlgebraicSpace.Etale g ∧ AlgebraicSpace.Separated g ∧
-        (PseudoPullbackCone.mk f (AlgebraicSpace.toGroupoids.map g)
-          X' h f' α).IsBilimit :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.IsWellNighAffine

@@ -32,18 +32,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace DerivedQCoh
 
-/-- Every quasi-compact quasi-separated algebraic space has an integral cochain
-differential graded algebra with only finitely many nonzero homology objects
-whose derived module category is ℤ-linearly triangulated equivalent to the
-derived category of modules with quasicoherent cohomology. -/
-theorem exists_dgAlgebra_equivalence {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X] :
-    ∃ E : CochainDGAlgebra.{0, u} ℤ,
-      Set.Finite {i | ¬ IsZero (E.homology i)} ∧
-        Nonempty (RLinear.TriangulatedEquivalence ℤ
-          (DifferentialGradedModule.Derived.Category.{0, u} E)
-          (DerivedQCoh X)) := sorry
-
 end DerivedQCoh
 
 end AlgebraicGeometry.AlgebraicSpace

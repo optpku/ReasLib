@@ -25,13 +25,4 @@ variable {Y : SimplicialObject TopCat.{u}} {X : TopCat.{u}} (a : Y ⟶ constSpac
 variable [HasSheafify (zariskiTopology Y) AddCommGrpCat.{u}]
 variable [HasSheafify (zariskiTopology (constSpace X)) AddCommGrpCat.{u}]
 variable [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
-variable [(augmentationPushforward a).toBoundedBelowDerived.HasRightDerivedFunctor
-    (HomotopyCategory.Plus.quasiIso
-      (Sheaf (zariskiTopology Y) AddCommGrpCat.{u}))]
 
-#check (CategoryTheory.SimplicialObject.plusDerivedAdjunction a :
-  plusInverseImageDerived a ⊣ plusDirectImageDerived a)
-
-#check (CategoryTheory.SimplicialObject.plusDerivedUnit a :
-  𝟭 (DerivedCategory.Plus (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})) ⟶
-    plusInverseImageDerived a ⋙ plusDirectImageDerived a)

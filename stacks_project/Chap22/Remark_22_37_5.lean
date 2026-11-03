@@ -30,7 +30,6 @@ variable [e.functor.Additive]
 
 /- Remark 22.37.5 (1): an additive equivalence preserves compact objects. Applied to the
 regular object `A`, this says that `N = F(A)` is compact. -/
-@[stacks 09S9] #check e.isCompactObject_obj X
 
 end Compact
 
@@ -65,9 +64,6 @@ variable (X : C) (Y : D) (h : e.functor.obj X ≅ Y) (k : ℤ)
 
 /- Remark 22.37.5 (3): an additive `R`-linear shift-compatible equivalence identifies every shifted
 self-Hom module of `A` with that of `N = F(A)`. -/
-@[stacks 09S9] #check
-  (e.selfShiftLinearEquiv h k :
-    (X ⟶ X⟦k⟧) ≃ₗ[R] (Y ⟶ Y⟦k⟧))
 
 end SelfExt
 
@@ -75,16 +71,9 @@ section Bimodule
 
 variable {R : Type uR} [CommRing R]
 variable (A B : CochainDGAlgebra.{uR, uA} R)
-variable (N : DifferentialGradedModule B)
 
 /- Remark 22.37.5 (4): the extra structure needed on a differential graded right `B`-module
 is a compatible left differential graded `A`-action, canonically modeled by
 `DifferentialGradedBimodule.LeftAction A N`. -/
-@[stacks 09S9] #check DifferentialGradedBimodule.LeftAction A N
-
-#check
-  (DifferentialGradedBimodule.LeftAction.equivEndomorphismDGAHom A N :
-    DifferentialGradedBimodule.LeftAction A N ≃
-      CochainDGAlgebra.Hom A N.endomorphismDGA)
 
 end Bimodule

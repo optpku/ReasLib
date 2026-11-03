@@ -23,8 +23,3 @@ construction.
 open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
-@[stacks 00YP "bundled diagram limit stage"] #check @OrderedRefinement.Saturation.Stage.Diagram.TelescopeAnchor
-#check @OrderedRefinement.Saturation.Stage.Diagram.telescopeStage
-#check @OrderedRefinement.Saturation.Stage.Diagram.telescopeInclusion
-#check @OrderedRefinement.Saturation.Stage.Diagram.telescopeCocone
-#check @OrderedRefinement.Saturation.Stage.Diagram.underTelescopeCocone

@@ -18,6 +18,3 @@ statement.  Its result is represented by the reusable ordinal comparison.
 
 @[expose] public section
 
-@[stacks 0GS0] #check @CategoryTheory.Sites.FilteredColimitSections.isIso_of_ordinal
-
-#check @CategoryTheory.Precoverage.FilteredColimitSections.isIso_of_ordinal

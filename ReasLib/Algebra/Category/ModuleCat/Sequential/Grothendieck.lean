@@ -39,12 +39,6 @@ noncomputable instance moduleSystemAbelian
     Abelian (ModuleSystem.{u, v} F) :=
   SheafOfModules.Bottom.abelian (bottomRingSheaf F)
 
-/-- Stacks `091D`: a sequential varying-ring module category is Grothendieck abelian. -/
-@[stacks 091D "Grothendieck-abelian sequential varying-ring module category"]
-noncomputable instance moduleSystemIsGrothendieckAbelian
-    (F : SequentialInverseSystem CommRingCat.{u}) :
-    IsGrothendieckAbelian (ModuleSystem.{u, v} F) := sorry
-
 end CategoryTheory.SequentialInverseSystem
 
 end

@@ -51,38 +51,10 @@ def generator (P : Presentation A B (Fin n) (Fin n))
     (exteriorPower.alternatingMapLinearEquiv b.det)
     (differentialWedge P)
 
-/-- The coordinate determinant generator sends the relation wedge to the differential wedge. -/
-theorem generator_apply (P : Presentation A B (Fin n) (Fin n))
-    (b : Module.Basis (Fin n) B P.toExtension.Cotangent) :
-    generator P b (relationWedge P b) = differentialWedge P := sorry
-
-/-- Every element of the coordinate determinant line is a unique scalar multiple of its displayed generator. -/
-theorem generator_uniqueScalar (P : Presentation A B (Fin n) (Fin n))
-    (b : Module.Basis (Fin n) B P.toExtension.Cotangent)
-    (φ : (⋀[B]^n P.toExtension.Cotangent) →ₗ[B]
-      ⋀[B]^n P.toExtension.CotangentSpace) :
-    ∃! a : B, φ = a • generator P b := sorry
-
 /-- The top exterior-power map induced by the presentation cotangent differential. -/
 def canonicalSection (P : Presentation A B (Fin n) (Fin n)) :
     (⋀[B]^n P.toExtension.Cotangent) →ₗ[B]
       ⋀[B]^n P.toExtension.CotangentSpace :=
   exteriorPower.map n P.toExtension.cotangentComplex
-
-/-- In relation and coordinate bases, the canonical section sends the relation wedge to the Jacobian determinant times the coordinate-differential wedge. -/
-theorem canonicalSection_apply_relationWedge (P : Presentation A B (Fin n) (Fin n))
-    (b : Module.Basis (Fin n) B P.toExtension.Cotangent)
-    (hb : ∀ i, b i = Extension.Cotangent.mk
-      ⟨P.relation i, P.relation_mem_ker i⟩) :
-    canonicalSection P (relationWedge P b) =
-      Matrix.det (Jacobian.target P) • differentialWedge P := sorry
-
-/-- In relation and coordinate bases, the top exterior-power cotangent differential is multiplication by the presentation Jacobian determinant. -/
-theorem section_eq_smul_generator (P : Presentation A B (Fin n) (Fin n))
-    (b : Module.Basis (Fin n) B P.toExtension.Cotangent)
-    (hb : ∀ i, b i = Extension.Cotangent.mk
-      ⟨P.relation i, P.relation_mem_ker i⟩) :
-    canonicalSection P =
-      Matrix.det (Jacobian.target P) • generator P b := sorry
 
 end Algebra.Presentation.CotangentDeterminant

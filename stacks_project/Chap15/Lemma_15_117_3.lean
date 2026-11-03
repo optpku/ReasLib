@@ -21,8 +21,6 @@ lifts of sufficiently deep principal-power quotient isomorphisms.
 -/
 
 /- Lemma 15.117.3: eventual finite lifting of principal-power quotient isomorphisms. -/
-@[stacks 0GLT "Lemma 15.117.3"]
-#check @Localization.Away.exists_finiteExtension_quotientIso
 
 #check @principalIdeal
 #check @principalPowerIdeal

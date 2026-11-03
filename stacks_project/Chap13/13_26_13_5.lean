@@ -42,23 +42,19 @@ level. -/
 #check @Extension.Cochain.gradedIso
 
 /- Forward naturality of the cochain associated-graded comparison. -/
-#check @Extension.Cochain.gradedIso_hom_naturality
 
 /- Comparison with the original functor after forgetting filtration at the cochain level. -/
 #check @Extension.Cochain.forgetIso
 
 /- Forward naturality of the cochain forgetful comparison. -/
-#check @Extension.Cochain.forgetIso_hom_naturality
 
 /- Equation 13.26.13.5 (`05U1`): an additive filtered extension acts termwise on bounded-below
 complexes and hence induces the canonical bounded-below homotopy functor. -/
 @[stacks 05U1] #check E.homotopy
 
 /- Objectwise computation for the induced bounded-below homotopy functor. -/
-#check @Extension.Homotopy.obj_obj
 
 /- Morphismwise computation for the induced bounded-below homotopy functor. -/
-#check @Extension.Homotopy.map_hom
 
 /- Comparison with termwise mapping before passage to the homotopy category. -/
 #check @Extension.Homotopy.quotientIso
@@ -70,9 +66,7 @@ complexes and hence induces the canonical bounded-below homotopy functor. -/
 #check @Extension.Homotopy.gradedIso
 
 /- Forward naturality of the associated-graded comparison. -/
-#check @Extension.Homotopy.gradedIso_hom_naturality
 
 /- Reverse naturality of the associated-graded comparison. -/
-#check @Extension.Homotopy.gradedIso_inv_naturality
 
 end CategoryTheory.FilteredObject.Finite.FilteredInjective

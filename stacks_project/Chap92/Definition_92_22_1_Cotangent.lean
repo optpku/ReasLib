@@ -30,12 +30,3 @@ open CategoryTheory.Limits
 
 universe u
 
-#check (SheafOfModules.RingedSite.CotangentComplex.obj :
-  ∀ {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
-    [J.HasSheafCompose (forget₂ CommRingCat RingCat.{u})]
-    [J.HasSheafCompose (CategoryTheory.forget CommRingCat.{u})]
-    [HasWeakSheafify J CommRingCat.{u}] [HasWeakSheafify J AddCommGrpCat.{u}]
-    [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-    [HasColimitsOfShape (Discrete WalkingPair) CommRingCat.{u}],
-    (A : Sheaf J CommRingCat.{u}) → (B : Under A) →
-      CochainComplex (SheafOfModules (SheafOfModules.RingedSite.ringSheaf J B.right)) ℤ)

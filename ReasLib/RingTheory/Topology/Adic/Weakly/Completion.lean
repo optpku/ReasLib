@@ -25,11 +25,6 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A]
 
 namespace IsWeaklyAdicRing
 
-/-- The inverse-limit completion of a weakly pre-adic ring is weakly adic. -/
-instance instCompletion [IsWeaklyPreadicRing A] :
-    IsWeaklyAdicRing (Completion A A) :=
-  sorry
-
 end IsWeaklyAdicRing
 
 end TopologicalRing

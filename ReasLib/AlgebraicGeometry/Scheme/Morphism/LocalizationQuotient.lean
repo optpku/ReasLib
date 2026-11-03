@@ -38,10 +38,6 @@ def hom : source A p ⟶ Spec (CommRingCat.of A) :=
 
 variable [IsDomain A] [ValuationRing A]
 
-/-- The localization-quotient coproduct morphism of a valuation ring at a prime
-is universally submersive. -/
-instance universallySubmersive : UniversallySubmersive (hom A p) := sorry
-
 end
 
 end AlgebraicGeometry.LocalizationQuotientCoprod

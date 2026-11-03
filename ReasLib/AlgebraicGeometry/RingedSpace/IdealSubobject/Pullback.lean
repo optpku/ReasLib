@@ -53,41 +53,6 @@ noncomputable abbrev pullbackFactor
     (Hom.pullback f).obj I.toModule ⟶ (I.pullback f).toModule :=
   factorThruImageSubobject (I.pullbackMap f)
 
-/-- The canonical factorization through the inverse-image ideal recovers the pulled-back ideal
-map to the structure sheaf. -/
-@[reassoc (attr := simp), stacks 01HQ "inverse-image ideal factorization law"]
-theorem pullbackFactor_fac
-    {X Y : RingedSpace.{u}} (I : IdealSubobject X) (f : Y ⟶ X) :
-    I.pullbackFactor f ≫ (I.pullback f).arrow = I.pullbackMap f := sorry
-
-/-- The inverse-image ideal is the least ideal subobject through which the pulled-back ideal map
-factors. -/
-@[stacks 01HQ "inverse-image ideal universal property"]
-theorem pullback_le_iff
-    {X Y : RingedSpace.{u}} (I : IdealSubobject X) (f : Y ⟶ X)
-    (J : IdealSubobject Y) :
-    I.pullback f ≤ J ↔
-      ∃ g : (Hom.pullback f).obj I.toModule ⟶ J.toModule,
-        g ≫ J.arrow = I.pullbackMap f := sorry
-
-/-- Inverse image is monotone on ideal subobjects. -/
-@[stacks 01HQ "inverse-image ideal monotonicity"]
-theorem pullback_mono
-    {X Y : RingedSpace.{u}} {I J : IdealSubobject X} (h : I ≤ J) (f : Y ⟶ X) :
-    I.pullback f ≤ J.pullback f := sorry
-
-/-- Pulling an ideal subobject back along the identity leaves it unchanged. -/
-@[simp, stacks 01HQ "inverse-image ideal identity"]
-theorem pullback_id
-    {X : RingedSpace.{u}} (I : IdealSubobject X) :
-    I.pullback (𝟙 X) = I := sorry
-
-/-- Inverse-image ideal subobjects are compatible with composition. -/
-@[simp, stacks 01HQ "inverse-image ideal composition"]
-theorem pullback_comp
-    {X Y Z : RingedSpace.{u}} (I : IdealSubobject X) (f : Y ⟶ X) (g : Z ⟶ Y) :
-    I.pullback (g ≫ f) = (I.pullback f).pullback g := sorry
-
 end IdealSubobject
 
 end AlgebraicGeometry.RingedSpace

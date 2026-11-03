@@ -22,5 +22,4 @@ presented ring homomorphism admits a compatible directed finite-module
 approximation.  This is owned by
 `Ring.DirectLimit.Algebra.Approximation.Module.exists_of_finitePresentation`;
 the chapter records the source theorem by recalling the reusable API directly. -/
-@[stacks 00R1 "finite module approximation existence"]
-#check @Ring.DirectLimit.Algebra.Approximation.Module.exists_of_finitePresentation
+

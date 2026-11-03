@@ -44,32 +44,12 @@ abbrev toBoundedBelowDerived (F : 𝒜 ⥤ ℬ) [F.Additive] :
 
 namespace toBoundedBelowDerived
 
-/-- Objectwise computation for the bounded-below derived functor induced by `F`. -/
-@[simp, stacks 05T4 "bounded-below derived functor computation"]
-theorem obj (F : 𝒜 ⥤ ℬ) [F.Additive] (X : HomotopyCategory.Plus 𝒜) :
-    F.toBoundedBelowDerived.obj X =
-      DerivedCategory.Plus.Qh.obj (F.mapHomotopyCategoryPlus.obj X) := sorry
-
-/-- Morphismwise computation for the bounded-below derived functor induced by `F`. -/
-@[simp, stacks 05T4 "bounded-below derived functor computation"]
-theorem map (F : 𝒜 ⥤ ℬ) [F.Additive]
-    {X Y : HomotopyCategory.Plus 𝒜} (f : X ⟶ Y) :
-    F.toBoundedBelowDerived.map f =
-      DerivedCategory.Plus.Qh.map (F.mapHomotopyCategoryPlus.map f) := sorry
-
 /-- The bounded-below derived functor induced by `F` commutes with cohomological shifts. -/
 @[stacks 05T4]
 noncomputable instance commShift (F : 𝒜 ⥤ ℬ) [F.Additive] :
     F.toBoundedBelowDerived.CommShift ℤ := by
   dsimp only [toBoundedBelowDerived]
   infer_instance
-
-/-- The bounded-below derived functor induced by `F` is triangulated. -/
-@[stacks 05T4]
-instance isTriangulated (F : 𝒜 ⥤ ℬ) [F.Additive]
-    [HasZeroObject 𝒜] [HasBinaryBiproducts 𝒜] :
-    F.toBoundedBelowDerived.IsTriangulated := sorry
-
 
 end toBoundedBelowDerived
 

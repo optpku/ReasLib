@@ -28,21 +28,9 @@ variable {C : Type u} [Category.{v} C] [Limits.HasZeroMorphisms C]
 
 namespace RightOrthogonal
 
-/-- Stacks 0FXC: the right orthogonal of an object property is stable under
-retracts. -/
-@[stacks 0FXC]
-instance stableUnderRetracts (P : ObjectProperty C) :
-    P.rightOrthogonal.IsStableUnderRetracts := sorry
-
 end RightOrthogonal
 
 namespace LeftOrthogonal
-
-/-- Stacks 0FXC: the left orthogonal of an object property is stable under
-retracts. -/
-@[stacks 0FXC]
-instance stableUnderRetracts (P : ObjectProperty C) :
-    P.leftOrthogonal.IsStableUnderRetracts := sorry
 
 end LeftOrthogonal
 

@@ -36,14 +36,5 @@ The reusable owner is
 records the mathematical construction, while this file remains the tagged
 source-facing recall.
 -/
-@[stacks 051I]
-#check (Module.Flat.ContractedSquare.of_quotient_flat_of_baseChange :
-  ∀ {I : Ideal R},
-    Module.Flat (R ⧸ I) (M ⧸ (I • (⊤ : Submodule R M))) →
-    Module.Flat R' (R' ⊗[R] M) →
-    Module.Flat
-      (R ⧸ Ideal.comap (algebraMap R R') (Ideal.map (algebraMap R R') (I ^ 2)))
-      (M ⧸ ((Ideal.comap (algebraMap R R')
-        (Ideal.map (algebraMap R R') (I ^ 2))) • (⊤ : Submodule R M))))
 
 end

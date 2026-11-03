@@ -20,8 +20,4 @@ universe u
 where `A` is a valuation ring with fraction field `K`, as a morphism of algebraic
 stacks. The 2-cell is `γ : j ≫ y ≅ x ≫ f`. The dashed fill-in is not part of
 this square. -/
-@[stacks 0CLB] #check (AlgebraicGeometry.AlgebraicStack.ValuativeCommSq :
-    {S : AlgebraicGeometry.Scheme.{u}} →
-    {X Y : AlgebraicGeometry.GroupoidsOver S} →
-    [AlgebraicGeometry.AlgebraicStack X] →
-    [AlgebraicGeometry.AlgebraicStack Y] → (X ⟶ Y) → Type (u + 1))
+

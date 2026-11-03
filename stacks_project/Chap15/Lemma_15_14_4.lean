@@ -22,12 +22,6 @@ embedding, while this typed bridge retains the source localization hypothesis. -
 /-!
 @stack 0DCP
 -/
-@[stacks 0DCP "Lemma 15.14.4"]
-#check fun (A : Type u) [CommRing A] (M : Submonoid A) (_ : M ≤ A⁰)
-    [IsIntegrallyClosedIn A (Localization M)]
-    [IsAbsolutelyIntegrallyClosed (Localization M)] ↦
-  (IsIntegrallyClosedIn.isAbsolutelyIntegrallyClosed (A := A)
-    (B := Localization M))
 
 /- The generalized descent theorem is reusable for arbitrary ambient algebras. -/
-#check @IsIntegrallyClosedIn.isAbsolutelyIntegrallyClosed
+

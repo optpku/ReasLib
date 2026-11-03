@@ -26,9 +26,4 @@ namespace CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
-/-- A morphism of `Type`-valued sheaves is monic exactly when it is injective on
-sections over every object of the site. -/
-theorem mono_iff_app_injective_type {F G : Sheaf J (Type w)} (φ : F ⟶ G) :
-    Mono φ ↔ ∀ U : C, Function.Injective (φ.hom.app (op U)) := sorry
-
 end CategoryTheory.Sheaf

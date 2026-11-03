@@ -23,11 +23,3 @@ wrapper duplicated this data and is deliberately not retained.
 open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
-@[stacks 00YP "scheduled separating refinement stage"] #check @OrderedRefinement.Saturation.Stage
-#check @OrderedRefinement.Saturation.Stage.system
-#check @OrderedRefinement.Saturation.Stage.toRefinement
-#check @OrderedRefinement.Saturation.Stage.mapRequest
-#check @OrderedRefinement.Saturation.Stage.solves
-#check @OrderedRefinement.Saturation.Stage.Hom
-#check @OrderedRefinement.Saturation.Stage.Hom.mapRequest
-#check @OrderedRefinement.Saturation.Stage.Hom.realizesAll

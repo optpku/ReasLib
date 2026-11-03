@@ -25,12 +25,4 @@ universe u
 /- Lemma 99.14.3
 Polarized proper schemes form a stack in groupoids over proper flat finitely
 presented algebraic-space families and over the fppf site of schemes. -/
-@[stacks 0D40] #check
-  (AlgebraicGeometry.Polarized.instIsStackInGroupoids_toFpFlatProper :
-    IsStack.InGroupoids
-      ((pFpFlatProperGroupoids (⊤_ Scheme.{u})).inheritedTopology
-        (Scheme.fppfTopology.over (⊤_ Scheme.{u})))
-      AlgebraicGeometry.Polarized.toFpFlatProper)
 
-#check (AlgebraicGeometry.Polarized.instIsStackInGroupoids :
-  IsStack.InGroupoids Scheme.fppfTopology AlgebraicGeometry.Polarized.p.{u})

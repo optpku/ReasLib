@@ -30,13 +30,4 @@ namespace CategoryTheory.GrothendieckTopology.Point.Fiber.Stalk
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The sheaf fiber of a `Type`-valued functor preserves finite limits when its terminal fiber is
-a singleton and its pullback comparisons are bijective. -/
-theorem preservesFiniteLimits
-    (J : GrothendieckTopology C) [HasTerminal C] [HasPullbacks C]
-    (F : C ⥤ Type (max u v)) [InitiallySmall.{max u v} F.Elements]
-    (h_terminal : Unique (F.obj (⊤_ C)))
-    (h_pullback : FunctorToTypes.PullbackComparison.bijective F) :
-    PreservesFiniteLimits (sheafToPresheaf J (Type (max u v)) ⋙ F.presheafFiber) := sorry
-
 end CategoryTheory.GrothendieckTopology.Point.Fiber.Stalk

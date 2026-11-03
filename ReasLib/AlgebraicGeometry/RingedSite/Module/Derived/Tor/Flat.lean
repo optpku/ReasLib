@@ -34,32 +34,6 @@ variable [HasWeakSheafify J AddCommGrpCat.{w}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [UnivLE.{max u v, w}]
 variable (O : Sheaf J CommRingCat.{w})
-variable [KFlat.HomotopyTensorDescends O] [Tensor.Has O]
-
-/-- Lemma 21.17.15 (08FG): a module sheaf is flat exactly when its first Tor with every module
-sheaf vanishes. -/
-@[stacks 08FG]
-theorem isFlat_iff_isZero_tor_one
-    (F : ModuleCat.{w} (RingedSite.ofCommRingSheaf J O)) :
-    SheafOfModules.RingedSite.IsFlat O F ↔
-      ∀ G : ModuleCat.{w} (RingedSite.ofCommRingSheaf J O),
-        IsZero (ModuleDerived.tor O 1 F G) := sorry
-
-/-- A flat module sheaf has vanishing first Tor with every module sheaf. -/
-@[stacks 08FG "flat modules have vanishing first Tor"]
-theorem isZero_tor_one_of_isFlat
-    (F : ModuleCat.{w} (RingedSite.ofCommRingSheaf J O))
-    (hF : SheafOfModules.RingedSite.IsFlat O F)
-    (G : ModuleCat.{w} (RingedSite.ofCommRingSheaf J O)) :
-    IsZero (ModuleDerived.tor O 1 F G) := sorry
-
-/-- Vanishing of first Tor against every module sheaf detects flatness. -/
-@[stacks 08FG "first Tor detects flatness"]
-theorem isFlat_of_isZero_tor_one
-    (F : ModuleCat.{w} (RingedSite.ofCommRingSheaf J O))
-    (hTor : ∀ G : ModuleCat.{w} (RingedSite.ofCommRingSheaf J O),
-      IsZero (ModuleDerived.tor O 1 F G)) :
-    SheafOfModules.RingedSite.IsFlat O F := sorry
 
 end RingedSite.Hom.ModuleDerived.Tor
 

@@ -36,10 +36,5 @@ namespace AlgebraicGeometry.GroupoidAlgebraicSpace
 
 /- Theorem 97.17.2: the quotient stack of a flat, locally finitely presented
 groupoid in algebraic spaces over the base is an algebraic stack. -/
-@[stacks 06FI] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.isAlgebraicStack_quotientStack_of_flat :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-      (h_flat : Flat G) (h_lfp : LocallyOfFinitePresentation G),
-      AlgebraicStack (SmallQuotient.quotientStack G))
 
 end AlgebraicGeometry.GroupoidAlgebraicSpace

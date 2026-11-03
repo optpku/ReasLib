@@ -65,13 +65,6 @@ def ofBasedFunctor
     (hF : F.PreservesStronglyCartesian) : CartesianBasedFunctor p₁ p₂ :=
   ⟨F, hF⟩
 
-/-- The based functor underlying `ofBasedFunctor F hF` is the supplied functor `F`. -/
-@[simp]
-theorem ofBasedFunctor.toBasedFunctor
-    (F : BasedCategory.ofFunctor p₁ ⥤ᵇ BasedCategory.ofFunctor p₂)
-    (hF : F.PreservesStronglyCartesian) :
-    (ofBasedFunctor F hF).toBasedFunctor = F := sorry
-
 /-- Forget cartesian preservation while retaining the underlying based functor and all vertical
 based natural transformations. -/
 abbrev forget (p₁ : S₁ ⥤ C) (p₂ : S₂ ⥤ C) :
@@ -90,67 +83,14 @@ def toBasedIso {F G : CartesianBasedFunctor p₁ p₂} (e : F ≅ G) :
     F.toBasedFunctor ≅ G.toBasedFunctor :=
   (forget p₁ p₂).mapIso e
 
-/-- The forward component of the underlying based-functor isomorphism is the underlying based
-natural transformation. -/
-@[simp]
-theorem toBasedIso.hom {F G : CartesianBasedFunctor p₁ p₂} (e : F ≅ G) :
-    (toBasedIso e).hom = toBasedNatTrans e.hom := sorry
-
-/-- The inverse component of the underlying based-functor isomorphism is the underlying based
-natural transformation. -/
-@[simp]
-theorem toBasedIso.inv {F G : CartesianBasedFunctor p₁ p₂} (e : F ≅ G) :
-    (toBasedIso e).inv = toBasedNatTrans e.inv := sorry
-
 /-- Regard a vertical based natural transformation as a morphism of cartesian based functors. -/
 def homMk {F G : CartesianBasedFunctor p₁ p₂}
     (η : F.toBasedFunctor ⟶ G.toBasedFunctor) : F ⟶ G :=
   ObjectProperty.homMk η
 
-/-- The based natural transformation underlying `homMk η` is `η`. -/
-@[simp]
-theorem homMk.toBasedNatTrans {F G : CartesianBasedFunctor p₁ p₂}
-    (η : F.toBasedFunctor ⟶ G.toBasedFunctor) :
-    toBasedNatTrans (homMk η) = η := sorry
-
-/-- Rebundling the underlying based natural transformation recovers the original morphism. -/
-@[simp]
-theorem toBasedNatTrans.homMk {F G : CartesianBasedFunctor p₁ p₂} (η : F ⟶ G) :
-    homMk (toBasedNatTrans η) = η := sorry
-
-/-- Forgetting the identity morphism gives the identity based natural transformation. -/
-@[simp]
-theorem toBasedNatTrans.id (F : CartesianBasedFunctor p₁ p₂) :
-    toBasedNatTrans (𝟙 F) = 𝟙 F.toBasedFunctor := sorry
-
-/-- Forgetting a composite gives the composite of the underlying based natural
-transformations. -/
-@[simp]
-theorem toBasedNatTrans.comp
-    {F G H : CartesianBasedFunctor p₁ p₂} (η : F ⟶ G) (θ : G ⟶ H) :
-    toBasedNatTrans (η ≫ θ) = toBasedNatTrans η ≫ toBasedNatTrans θ := sorry
-
-/-- Bundling the identity based natural transformation gives the identity morphism. -/
-@[simp]
-theorem homMk.id (F : CartesianBasedFunctor p₁ p₂) :
-    homMk (𝟙 F.toBasedFunctor) = 𝟙 F := sorry
-
-/-- Bundling a composite of based natural transformations gives the composite of the bundled
-morphisms. -/
-@[simp]
-theorem homMk.comp
-    {F G H : CartesianBasedFunctor p₁ p₂}
-    (η : F.toBasedFunctor ⟶ G.toBasedFunctor)
-    (θ : G.toBasedFunctor ⟶ H.toBasedFunctor) :
-    homMk (η ≫ θ) = homMk η ≫ homMk θ := sorry
-
 /-- The underlying functor between the total categories. -/
 abbrev toFunctor (F : CartesianBasedFunctor p₁ p₂) : S₁ ⥤ S₂ :=
   F.toBasedFunctor.toFunctor
-
-/-- The functor induced by a cartesian based functor on the fiber over `U`. -/
-abbrev fiberFunctor (F : CartesianBasedFunctor p₁ p₂) (U : C) : p₁.Fiber U ⥤ p₂.Fiber U :=
-  F.toBasedFunctor.fiberFunctor U
 
 /-- A cartesian based functor sends a strongly cartesian lift over a displayed base arrow to a
 strongly cartesian lift over the same arrow. -/

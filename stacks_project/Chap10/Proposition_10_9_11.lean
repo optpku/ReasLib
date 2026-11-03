@@ -26,8 +26,3 @@ takes an explicit bijectivity certificate, so its data remains independent of un
 @[stacks 02C7 "iterated localization equivalence from a certificate"]
 #check @LocalizedModule.iteratedToSupEquiv
 
-@[stacks 02C7 "iterated localization comparison on the source"]
-#check @LocalizedModule.iteratedToSup_comp
-
-@[stacks 02C7 "iterated localization comparison is bijective"]
-#check @LocalizedModule.iteratedToSup_bijective

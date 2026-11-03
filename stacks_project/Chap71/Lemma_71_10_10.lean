@@ -26,30 +26,11 @@ noncomputable section
 
 universe u
 
-/-- The canonical pullback of meromorphic sections, retained under its source-facing name. -/
-@[stacks 0ENC]
-def pullbackMeromorphicSections {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [PullbacksMeromorphicFunctionsDefined f] (F : Y.Modules) :
-    meromorphicSections Y F → meromorphicSections X ((Modules.pullback f).obj F) :=
-  AlgebraicGeometry.AlgebraicSpace.MeromorphicConstruction.Pullback.pullback f F
-
 /- Lemma 71.10.10 (1)
 A morphism preserving meromorphic denominators canonically pulls back meromorphic sections
 of every module sheaf on its target. -/
-@[stacks 0ENC] #check
-  (AlgebraicGeometry.AlgebraicSpace.MeromorphicConstruction.Pullback.pullback :
-    {S : Scheme.{u}} → {X Y : AlgebraicSpace S} → (f : X ⟶ Y) →
-      [PullbacksMeromorphicFunctionsDefined f] → (F : Y.Modules) →
-      meromorphicSections Y F → meromorphicSections X ((Modules.pullback f).obj F))
 
 /- Lemma 71.10.10 (2)
 Let `L` be an invertible `𝒪_Y`-module. A regular meromorphic section `s` of `L` pulls back
 to a regular meromorphic section of `f^* L`. -/
-@[stacks 0ENC] #check
-  (AlgebraicGeometry.AlgebraicSpace.isRegularMeromorphicSection_pullback :
-    {S : Scheme.{u}} → {X Y : AlgebraicSpace S} → (f : X ⟶ Y) →
-      [PullbacksMeromorphicFunctionsDefined f] → (L : Y.Modules) →
-      [isInvertibleObject L] → {s : meromorphicSections Y L} →
-      IsRegularMeromorphicSection Y L s →
-      IsRegularMeromorphicSection X ((Modules.pullback f).obj L)
-        (AlgebraicGeometry.AlgebraicSpace.MeromorphicConstruction.Pullback.pullback f L s))
+

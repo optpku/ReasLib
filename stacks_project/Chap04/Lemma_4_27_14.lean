@@ -24,12 +24,6 @@ variable {X X' Y : C} (f g : X' ⟶ Y) (s : X' ⟶ X) (hs : S s)
 
 /- Lemma 4.27.14: equality of two right fractions with a common denominator is equivalent to the
 two standard common-refinement criteria. -/
-@[stacks 04VJ]
-#check (map_mk_tfae L S f g s hs :
-  [ (RightFraction.mk s hs f).map L (Localization.inverts L S) =
-      (RightFraction.mk s hs g).map L (Localization.inverts L S),
-    ∃ (X'' : C) (t : X'' ⟶ X'), S t ∧ t ≫ f = t ≫ g,
-    ∃ (X'' : C) (a : X'' ⟶ X'), a ≫ f = a ≫ g ∧ S (a ≫ s) ].TFAE)
 
 end RightFraction
 end MorphismProperty

@@ -20,11 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The spectrum of a two-dimensional Noetherian complete normal local ring admits a
-resolution of singularities. -/
-theorem existsResolution_of_completeNormalLocalDomain
-    (A : Type u) [CommRing A] [IsNoetherianRing A] [IsCompleteLocalRing A] [IsNormalRing A]
-    (h_dimension : ringKrullDim A = 2) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f := sorry
-
 end AlgebraicGeometry.Scheme

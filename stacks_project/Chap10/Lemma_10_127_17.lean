@@ -21,5 +21,4 @@ import StacksCheckRecall
 `Ring.DirectLimit.Algebra.Approximation.FiniteType.exists_of_finitePresentation`;
 it adds bijective stagewise base-change maps to a directed finite-type
 approximation of an arbitrary finitely presented commutative ring map. -/
-@[stacks 00R0]
-#check @Ring.DirectLimit.Algebra.Approximation.FiniteType.exists_of_finitePresentation
+

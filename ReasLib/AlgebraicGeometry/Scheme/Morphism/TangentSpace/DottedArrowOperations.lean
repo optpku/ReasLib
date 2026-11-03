@@ -192,16 +192,6 @@ theorem inr_pair (θ₁ θ₂ : DottedTangentArrow f x) :
         X.fromSpecStalk x = θ₂.1
     rw [h, dottedArrowRingHom_spec]
 
-/-- The pairing morphism is the unique descent through the dual-number
-pushout. -/
-theorem pair_eq_desc (θ₁ θ₂ : DottedTangentArrow f x) :
-    pair θ₁ θ₂ =
-      (spec_isPushout (X.residueField x)).desc θ₁.1 θ₂.1 (pair_compat θ₁ θ₂) :=
-  by
-    apply (spec_isPushout (X.residueField x)).hom_ext
-    · rw [inl_pair, IsPushout.inl_desc]
-    · rw [inr_pair, IsPushout.inr_desc]
-
 /-- The composite defining tangent addition preserves the specified point. -/
 theorem tangentAdd_closedPoint (θ₁ θ₂ : DottedTangentArrow f x) :
     dualNumberPointInclusion x ≫ DualNumberPair.sum (X.residueField x) ≫ pair θ₁ θ₂ =
@@ -312,46 +302,6 @@ dual-number scaling map. -/
 def tangentSmul (c : X.residueField x) (θ : DottedTangentArrow f x) :
     DottedTangentArrow f x :=
   ⟨DualNumber.scale c ≫ θ.1, tangentSmul_closedPoint c θ, tangentSmul_over c θ⟩
-
-/-- Geometric addition agrees with the canonical additive structure on dotted
-tangent arrows. -/
-theorem tangentAdd_eq_add (θ₁ θ₂ : DottedTangentArrow f x) :
-    tangentAdd θ₁ θ₂ = θ₁ + θ₂ :=
-  by
-    apply Subtype.ext
-    change DualNumberPair.sum (X.residueField x) ≫ pair θ₁ θ₂ = _
-    rw [DualNumberPair.sum, pair, ← Spec.map_comp_assoc]
-    congr 2
-    apply CommRingCat.hom_ext
-    apply RingHom.ext
-    intro a
-    change sumAlgHom (X.residueField x) (pairRingHom θ₁ θ₂ a) =
-      (X.residue x a, (dottedArrowRingHom θ₁ a).snd + (dottedArrowRingHom θ₂ a).snd)
-    apply TrivSqZeroExt.ext
-    · change _ = X.residue x a
-      simpa [sumAlgHom, pairRingHom, pairToFun] using dottedArrowRingHom_fst θ₁ a
-    · change _ = (dottedArrowRingHom θ₁ a).snd + (dottedArrowRingHom θ₂ a).snd
-      simp [sumAlgHom, pairRingHom, pairToFun]
-
-/-- Geometric scalar multiplication agrees with the canonical module structure
-on dotted tangent arrows. -/
-theorem tangentSmul_eq_smul (c : X.residueField x) (θ : DottedTangentArrow f x) :
-    tangentSmul c θ = c • θ :=
-  by
-    apply Subtype.ext
-    change DualNumber.scale c ≫ θ.1 = _
-    rw [← dottedArrowRingHom_spec θ, DualNumber.scale, ← Spec.map_comp_assoc]
-    congr 2
-    apply CommRingCat.hom_ext
-    apply RingHom.ext
-    intro a
-    change DualNumber.scaleAlgHom c (dottedArrowRingHom θ a) =
-      (X.residue x a, c • (dottedArrowRingHom θ a).snd)
-    apply TrivSqZeroExt.ext
-    · change _ = X.residue x a
-      simpa [DualNumber.scaleAlgHom] using dottedArrowRingHom_fst θ a
-    · change _ = c • (dottedArrowRingHom θ a).snd
-      simp [DualNumber.scaleAlgHom, LinearMap.toSpanSingleton_apply, mul_comm]
 
 end
 

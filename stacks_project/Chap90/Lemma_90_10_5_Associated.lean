@@ -27,23 +27,4 @@ variable {F : Type v} [Category.{w} F]
 
 namespace CategoryTheory.Functor
 
-#check (CategoryTheory.Functor.isoClassFunctor :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [IsFibered.InGroupoids p.op],
-    ArtinianLocalAlgCat Λ k ⥤ Type v)
-
-#check (CategoryTheory.Functor.isoClassFunctor_obj :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [IsFibered.InGroupoids p.op]
-      (A : ArtinianLocalAlgCat Λ k),
-    (isoClassFunctor p).obj A = isomorphismClasses.obj (Cat.of ((p.op).Fiber (op A))))
-
-#check (CategoryTheory.Functor.isoClassFunctor_map_mk :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [IsFibered.InGroupoids p.op]
-      (χ : (p.op).Cleavage) {A B : ArtinianLocalAlgCat Λ k}
-      (f : A ⟶ B) (x : (p.op).Fiber (op A)),
-    (isoClassFunctor p).map f (Quotient.mk'' x) = Quotient.mk'' ((f.op)⁎[χ] x))
-
-example (p : F ⥤ ArtinianLocalAlgCat Λ k) [IsFibered.InGroupoids p.op] :
-    IsFibered.InGroupoids (CategoryOfElements.π (isoClassFunctor p)).op := by
-  infer_instance
-
 end CategoryTheory.Functor

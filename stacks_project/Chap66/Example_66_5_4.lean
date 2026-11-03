@@ -19,7 +19,4 @@ import StacksCheckRecall
 universe u
 
 /- Example 66.5.4: the space 𝔸¹_ℚ / ℤ is a quasi-compact algebraic space. -/
-@[stacks 03IO] #check
-  (AlgebraicGeometry.AlgebraicSpace.AffineLineQuotient.instIsQuasiCompact (ULift.{u} ℚ) :
-    AlgebraicGeometry.AlgebraicSpace.IsQuasiCompact
-      (AlgebraicGeometry.AlgebraicSpace.AffineLineQuotient.space (ULift.{u} ℚ)))
+

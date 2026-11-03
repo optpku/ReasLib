@@ -33,29 +33,4 @@ namespace AlgebraicGeometry.Scheme.Modules.TensorPower
 
 variable {X : Scheme.{u}}
 
-/-- The ordered tensor twist of a scheme module by integral powers of a finite family of
-invertible modules. -/
-noncomputable def multiTwist
-    (F : X.Modules) {r : ℕ} (L : Fin r → X.Modules)
-    [∀ j : Fin r, Invertible (L j)] (n : Fin r → ℤ) : X.Modules :=
-  (List.finRange r).foldl
-    (fun acc j ↦ tensorObj acc (tensorPowerInt (L j) (n j))) F
-
-/-- The ordered fold expression defining `multiTwist`. -/
-theorem multiTwist_def
-    (F : X.Modules) {r : ℕ} (L : Fin r → X.Modules)
-    [∀ j : Fin r, Invertible (L j)] (n : Fin r → ℤ) :
-    multiTwist F L n =
-      (List.finRange r).foldl
-        (fun acc j ↦ tensorObj acc (tensorPowerInt (L j) (n j))) F := sorry
-
-/-- Tensoring a coherent scheme module by a finite family of invertible powers preserves
-coherence. -/
-theorem isCoherent_multiTwist
-    (F : X.Modules) [F.IsCoherent] {r : ℕ} (L : Fin r → X.Modules)
-    [∀ j : Fin r, Invertible (L j)] (n : Fin r → ℤ) :
-    (multiTwist F L n).IsCoherent := sorry
-
-attribute [instance] isCoherent_multiTwist
-
 end AlgebraicGeometry.Scheme.Modules.TensorPower

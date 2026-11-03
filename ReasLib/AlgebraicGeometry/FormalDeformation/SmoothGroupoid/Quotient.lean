@@ -30,38 +30,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace CategoryTheory.GroupoidInFunctors
 
-/-- Smooth groupoids in functors on `ArtinianLocalAlgCat Λ k` need not have
-smooth quotients as categories cofibered in groupoids. -/
-theorem not_forall_isSmooth_quotient :
-    ¬ ∀ (G : GroupoidInFunctors.{u + 1, u, max u v} (ArtinianLocalAlgCat Λ k)),
-      IsSmooth G.s G.t → Functor.IsSmooth G.quotient.p :=
-  sorry
-
-/-- For a groupoid in functors on `ArtinianLocalAlgCat Λ k`, smoothness of the
-groupoid, its source map, its target map, and its canonical quotient morphism
-are equivalent. -/
-theorem isSmooth_tfae (G : GroupoidInFunctors.{u + 1, u, v} (ArtinianLocalAlgCat Λ k)) :
-    List.TFAE [IsSmooth G.s G.t, NatTrans.IsSmooth G.s, NatTrans.IsSmooth G.t,
-      BasedFunctor.IsSmooth (quotientMorphism G)] :=
-  sorry
-
-/-- Smoothness of a groupoid in functors is equivalent to smoothness of the source
-map. -/
-theorem isSmooth_iff_source (G : GroupoidInFunctors.{u + 1, u, v} (ArtinianLocalAlgCat Λ k)) :
-    IsSmooth G.s G.t ↔ NatTrans.IsSmooth G.s :=
-  sorry
-
-/-- Smoothness of a groupoid in functors is equivalent to smoothness of the target
-map. -/
-theorem isSmooth_iff_target (G : GroupoidInFunctors.{u + 1, u, v} (ArtinianLocalAlgCat Λ k)) :
-    IsSmooth G.s G.t ↔ NatTrans.IsSmooth G.t :=
-  sorry
-
-/-- Smoothness of a groupoid in functors is equivalent to smoothness of its canonical
-quotient morphism. -/
-theorem isSmooth_iff_quotientMorphism
-    (G : GroupoidInFunctors.{u + 1, u, v} (ArtinianLocalAlgCat Λ k)) :
-    IsSmooth G.s G.t ↔ BasedFunctor.IsSmooth (quotientMorphism G) :=
-  sorry
-
 end CategoryTheory.GroupoidInFunctors

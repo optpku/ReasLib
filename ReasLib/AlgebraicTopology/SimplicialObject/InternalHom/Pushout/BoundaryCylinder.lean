@@ -47,26 +47,4 @@ variable
     ((∂Δ[k] : (Δ[k] : SSet.{uS}).Subcomplex).unionProd
       (∂Δ[1] : (Δ[1] : SSet.{uS}).Subcomplex) : SSet.{uS}) T]
 
-/-- Lemma 25.9.1 (01GP): precomposition turns the canonical pushout presenting the
-boundary of the standard-simplex cylinder into a pullback of internal mapping objects.
-The textbook statement is the specialization `k = n + 1`; its two factors are the endpoint
-copies `Δ[k] ⊗ ∂Δ[1]` and the boundary cylinder `∂Δ[k] ⊗ Δ[1]`. Cartesian symmetry
-exchanges this canonical `unionProd` order with the source's order `Δ[1] ⊗ Δ[k]`. -/
-@[stacks 01GP "internal hom of the standard-simplex boundary cylinder"]
-theorem isPullback :
-    IsPullback
-      (precomp
-        (SSet.Subcomplex.unionProd.ι₁
-          (∂Δ[k] : (Δ[k] : SSet.{uS}).Subcomplex)
-          (∂Δ[1] : (Δ[1] : SSet.{uS}).Subcomplex)) T)
-      (precomp
-        (SSet.Subcomplex.unionProd.ι₂
-          (∂Δ[k] : (Δ[k] : SSet.{uS}).Subcomplex)
-          (∂Δ[1] : (Δ[1] : SSet.{uS}).Subcomplex)) T)
-      (precomp
-        ((∂Δ[k] : (Δ[k] : SSet.{uS}).Subcomplex).ι ▷ (∂Δ[1] : SSet.{uS})) T)
-      (precomp
-        ((∂Δ[k] : SSet.{uS}) ◁
-          (∂Δ[1] : (Δ[1] : SSet.{uS}).Subcomplex).ι) T) := sorry
-
 end CategoryTheory.SimplicialObject.internalHom.boundaryCylinder

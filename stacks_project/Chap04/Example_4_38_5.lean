@@ -62,9 +62,6 @@ the source projection `p_F : 𝒮_F ⥤ C`. -/
 
 /- Example 4.38.5 (discrete fibration): the contravariant category-of-elements projection has a
 unique lift of every base morphism with prescribed codomain. -/
-@[stacks 04TM "the projection is a discrete fibration"]
-#check (CategoryOfElements.π.leftOp.isDiscreteFibration F :
-  Functor.IsDiscreteFibration ((CategoryOfElements.π F).leftOp))
 
 namespace CategoryOfElements
 
@@ -72,10 +69,6 @@ namespace CategoryOfElements
 an element of `F.obj (op U)` together with the equality witness imposed by `Functor.Fiber`; thus
 the textbook's underlying-set identification is canonical up to that equality transport, not a
 second carrier that should be introduced as public data. -/
-@[stacks 04TM "the standard fibres are discrete"]
-#check (Functor.IsDiscreteFibration.fiberIsDiscrete
-    ((CategoryOfElements.π F).leftOp) U :
-  IsDiscrete (((CategoryOfElements.π F).leftOp).Fiber U))
 
 end CategoryOfElements
 

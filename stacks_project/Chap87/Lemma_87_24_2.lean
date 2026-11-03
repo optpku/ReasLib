@@ -27,32 +27,4 @@ universe u
 formal algebraic spaces over `S`. Then `f` is of finite type if and only if
 `f` is representable by algebraic spaces and of finite type in the sense of
 Bootstrap, Definition 80.4.1. -/
-@[stacks 0AJJ] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.IsFiniteType.iff_relativeAlgebraicSpaces :
-    ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-      [FormalAlgebraicSpace.IsFormalAlgebraicSpace X]
-      [FormalAlgebraicSpace.IsFormalAlgebraicSpace Y]
-      [FormalAlgebraicSpace.Reduction X] [FormalAlgebraicSpace.Reduction Y] (f : X ⟶ Y),
-      FormalAlgebraicSpace.IsFiniteType f ↔
-        AlgebraicSpace.relativeAlgebraicSpaces (@AlgebraicSpace.FiniteType S) f)
 
-#check (AlgebraicGeometry.FormalAlgebraicSpace.IsFiniteType.iff_finiteType :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    [FormalAlgebraicSpace.IsFormalAlgebraicSpace X]
-    [FormalAlgebraicSpace.IsFormalAlgebraicSpace Y]
-    [FormalAlgebraicSpace.Reduction X] [FormalAlgebraicSpace.Reduction Y] (f : X ⟶ Y),
-    FormalAlgebraicSpace.IsFiniteType f ↔ FormalAlgebraicSpace.FiniteType f)
-
-#check (AlgebraicGeometry.FormalAlgebraicSpace.IsFiniteType.instFiniteType :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    [FormalAlgebraicSpace.IsFormalAlgebraicSpace X]
-    [FormalAlgebraicSpace.IsFormalAlgebraicSpace Y]
-    [FormalAlgebraicSpace.Reduction X] [FormalAlgebraicSpace.Reduction Y]
-    (f : X ⟶ Y) [FormalAlgebraicSpace.IsFiniteType f], FormalAlgebraicSpace.FiniteType f)
-
-#check (AlgebraicGeometry.FormalAlgebraicSpace.FiniteType.instIsFiniteType :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    [FormalAlgebraicSpace.IsFormalAlgebraicSpace X]
-    [FormalAlgebraicSpace.IsFormalAlgebraicSpace Y]
-    [FormalAlgebraicSpace.Reduction X] [FormalAlgebraicSpace.Reduction Y]
-    (f : X ⟶ Y) [FormalAlgebraicSpace.FiniteType f], FormalAlgebraicSpace.IsFiniteType f)

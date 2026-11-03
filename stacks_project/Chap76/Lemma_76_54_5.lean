@@ -24,15 +24,5 @@ Let `X` be an algebraic space over `R` whose structure morphism
 product of `f` with `specQuotientι I` (the same fibre product as `S₀ ×_S X`).
 Let `E` in `D(𝒪_X)` be pseudo-coherent. If the derived restriction `E₀` of `E`
 to `X₀` is `S₀`-perfect, then `E` is `S`-perfect. -/
-@[stacks 0DL5] #check
-  (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.isPerfectRelativeTo_of_quotient_of_le_jacobson :
-    ∀ {R : Type u} [CommRing R] (I : Ideal R) (hI : I ≤ Ring.jacobson R)
-    {X : AlgebraicSpace (Spec (CommRingCat.of R))}
-    (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of R)))))
-    [Proper f] [Flat f] [FinitePresentation f]
-    (E : ModuleDerived X) (hE : IsPseudoCoherent X E)
-    (hE₀ : IsPerfectRelativeTo (Limits.pullback.snd f (specQuotientι I))
-      ((pullback (Limits.pullback.fst f (specQuotientι I))).obj E)),
-    IsPerfectRelativeTo f E)
 
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived

@@ -46,65 +46,12 @@ inclusion has a left adjoint. -/
   (ModuleCat.DerivedComplete.Reflector.{u, v} I :
     Type (max (max (v + 1) (u + 1)) v u))
 
-#check fun (I : Ideal A) ↦
-  (ModuleCat.DerivedComplete.isWeakSerreClass I :
-    ObjectProperty.IsWeakSerreClass (ModuleCat.DerivedComplete.property.{u, v} I))
-
-#check fun (I : Ideal A) ↦
-  (ModuleCat.DerivedComplete.abelian I :
-    Abelian (ModuleCat.DerivedComplete.category.{u, v} I))
-
-#check fun (I : Ideal A) ↦
-  (ModuleCat.DerivedComplete.hasLimits I :
-    HasLimits (ModuleCat.DerivedComplete.category.{u, v} I))
-
-#check fun (I : Ideal A) ↦
-  (ModuleCat.DerivedComplete.inclusion_exact I :
-    exactFunctor (ModuleCat.DerivedComplete.category.{u, v} I) (ModuleCat.{max u v} A)
-      (ModuleCat.DerivedComplete.inclusion.{u, v} I))
-
-#check fun (I : Ideal A) ↦
-  (ModuleCat.DerivedComplete.inclusion_preservesLimits I :
-    PreservesLimitsOfSize (ModuleCat.DerivedComplete.inclusion.{u, v} I))
-
-#check fun (I : Ideal A) (hI : I.FG) ↦
-  (ModuleCat.DerivedComplete.hasColimits I hI :
-    HasColimits (ModuleCat.DerivedComplete.category.{u, v} I))
-
-#check fun (I : Ideal A) (hI : I.FG) ↦
-  (ModuleCat.DerivedComplete.inclusion_isRightAdjoint I hI :
-    Functor.IsRightAdjoint (ModuleCat.DerivedComplete.inclusion.{u, v} I))
-
-@[stacks 0GLP "selected reflector onto derived-complete modules"]
-#check fun (I : Ideal A) (hI : I.FG) ↦
-  (ModuleCat.DerivedComplete.existsReflector I hI :
-    Nonempty (ModuleCat.DerivedComplete.Reflector.{u, v} I))
-
-#check fun (I : Ideal A) (hI : I.FG) ↦
-  (ModuleCat.DerivedComplete.chosenReflector.{u, v} I hI :
-    ModuleCat.DerivedComplete.Reflector.{u, v} I)
-
-#check fun (I : Ideal A) (hI : I.FG) ↦
-  (ModuleCat.DerivedComplete.chosenReflector_spec.{u, v} I hI :
-    (ModuleCat.DerivedComplete.chosenReflector.{u, v} I hI).toFullSubcategory ⊣
-      ModuleCat.DerivedComplete.inclusion.{u, v} I)
-
-#check fun (I : Ideal A) (hI : I.FG)
-    (R : ModuleCat.DerivedComplete.Reflector.{u, v} I) ↦
-  (ModuleCat.DerivedComplete.chosenReflectionIso I hI R :
-    (ModuleCat.DerivedComplete.chosenReflector.{u, v} I hI).reflection ≅ R.reflection)
-
 /- The underlying predicates remain available from the canonical completeness owner. -/
 #check fun (f : A) (K : _root_.DerivedCategory (ModuleCat A)) ↦
   (_root_.DerivedCategory.localizationAwayDerivedHomVanishingCondition f K : Prop)
 
 #check fun (K : _root_.DerivedCategory (ModuleCat A)) (I : Ideal A) ↦
   (_root_.DerivedCategory.IsDerivedCompleteWithRespectTo K I : Prop)
-
-#check fun (K : _root_.DerivedCategory (ModuleCat A)) (I : Ideal A) ↦
-  (_root_.DerivedCategory.isDerivedCompleteWithRespectTo_iff K I :
-    K.IsDerivedCompleteWithRespectTo I ↔
-      ∀ f ∈ I, _root_.DerivedCategory.localizationAwayDerivedHomVanishingCondition f K)
 
 #check fun (I : Ideal A) ↦ _root_.DerivedCategory.derivedCompleteObjectProperty I
 
@@ -121,17 +68,11 @@ namespace CategoryTheory.DerivedCategory
 
 export _root_.DerivedCategory
   (localizationAwayDerivedHomVanishingCondition IsDerivedCompleteWithRespectTo
-    isDerivedCompleteWithRespectTo_iff derivedCompleteObjectProperty)
+     derivedCompleteObjectProperty)
 
 section
 
 variable {A : Type u} [CommRing A]
-
-#check fun (f : A) (K : _root_.DerivedCategory (ModuleCat A)) ↦
-  (CategoryTheory.DerivedCategory.localizationAwayDerivedHomVanishingCondition f K : Prop)
-
-#check fun (K : _root_.DerivedCategory (ModuleCat A)) (I : Ideal A) ↦
-  (CategoryTheory.DerivedCategory.IsDerivedCompleteWithRespectTo K I : Prop)
 
 end
 

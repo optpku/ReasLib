@@ -16,10 +16,4 @@ universe u
 
 namespace AlgebraicGeometry.Smooth
 
-/-- If a composite of scheme morphisms is smooth and the second factor is étale, then the
-first factor is smooth. -/
-theorem of_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [AlgebraicGeometry.Smooth (f ≫ g)] [AlgebraicGeometry.Etale g] :
-    AlgebraicGeometry.Smooth f := sorry
-
 end AlgebraicGeometry.Smooth

@@ -18,38 +18,6 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Crystalline
 
-/-- The comparisons `c_φ` are epimorphisms
-whenever the thickening map is a closed immersion. -/
-def comparison_epi_of_closedImmersion
-    (S : Scheme.{u}) (I : S.IdealSheafData)
-    (γS : ∀ V : S.affineOpens, DividedPowers (I.ideal V))
-    (h_compatible :
-      ∀ (V : S.affineOpens) (f : Γ(S, V)),
-        (γS V).IsDPMorphism (γS (S.affineBasicOpen f))
-          (S.presheaf.map (homOfLE (S.basicOpen_le f)).op).hom)
-    (X : Scheme.{u}) (x₀ : X ⟶ I.subscheme)
-    (F : CrisModuleSheaf S I γS h_compatible X x₀) : Prop :=
-  ∀ {T T' : smallCrystallineSite S I γS h_compatible X x₀} (φ : T ⟶ T'),
-    IsClosedImmersion φ.hom.thickening → Epi (F.comparison φ)
-
-/-- A closed immersion of thickenings induces an epimorphic comparison whenever
-all closed-immersion comparisons of the coefficient are epimorphisms. -/
-theorem comparison_epi_of_closedImmersion_apply
-    {S : Scheme.{u}} {I : S.IdealSheafData}
-    {γS : ∀ V : S.affineOpens, DividedPowers (I.ideal V)}
-    {h_compatible :
-      ∀ (V : S.affineOpens) (f : Γ(S, V)),
-        (γS V).IsDPMorphism (γS (S.affineBasicOpen f))
-          (S.presheaf.map (homOfLE (S.basicOpen_le f)).op).hom}
-    {X : Scheme.{u}} {x₀ : X ⟶ I.subscheme}
-    {F : CrisModuleSheaf S I γS h_compatible X x₀}
-    (h : comparison_epi_of_closedImmersion S I γS h_compatible X x₀ F)
-    {T T' : smallCrystallineSite S I γS h_compatible X x₀} (φ : T ⟶ T')
-    (hφ : IsClosedImmersion φ.hom.thickening) :
-    Epi (F.comparison φ) :=
-  h φ hφ
-
-
 namespace Affine
 
 variable {A : Type u} [CommRing A] {C : Type u} [CommRing C] [Algebra A C]
@@ -80,12 +48,6 @@ theorem structureMapCompatible.apply
     (h : structureMapCompatible I x₀) :
     x₀ ≫ I.subschemeι = Spec.map (CommRingCat.ofHom (algebraMap A C)) :=
   h
-
-/-- An ideal vanishes in a quotient presentation when its image lies in the presentation kernel. -/
-theorem ideal_map_eq_bot_of_map_le_ker
-    {P : Type u} [CommRing P] [Algebra A P] (IA : Ideal A)
-    (π : P →ₐ[A] C) (h : Ideal.map (algebraMap A P) IA ≤ RingHom.ker π.toRingHom) :
-    Ideal.map (algebraMap A C) IA = ⊥ := sorry
 
 end Affine
 

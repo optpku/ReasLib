@@ -37,21 +37,11 @@ namespace RightModule
 
 variable {A : Mon C}
 
-/-- The action of the trivial monoid on the left of a right module is the left unitor. -/
-@[stacks 0FSA "trivial left action on a right module", simp]
-theorem actLeft_eq (M : RightModule A) :
-    M.actLeft = (MonoidalCategory.leftUnitor M.X).hom := sorry
-
 end RightModule
 
 namespace LeftModule
 
 variable {A : Mon C}
-
-/-- The action of the trivial monoid on the right of a left module is the right unitor. -/
-@[stacks 0FSA "trivial right action on a left module", simp]
-theorem actRight_eq (M : LeftModule A) :
-    M.actRight = (MonoidalCategory.rightUnitor M.X).hom := sorry
 
 end LeftModule
 

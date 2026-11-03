@@ -28,13 +28,4 @@ universe u v
 
 namespace AlgebraicGeometry.FppfCover
 
-/-- Every fppf cover of a scheme is refined by the pushforward of an open cover
-along a surjective integral morphism. -/
-theorem exists_surjective_integral_refinement
-    {S : Scheme.{u}} (𝒰 : FppfCover.{u, v} S) :
-    ∃ (S' : Scheme.{u}) (p : S' ⟶ S) (h_surjective : Surjective p)
-      (h_integral : IsIntegralHom p) (𝒱 : S'.OpenCover.{u}),
-      Nonempty
-        (PreZeroHypercover.Hom (𝒱.toPreZeroHypercover.pushforward p) 𝒰.toPreZeroHypercover) := sorry
-
 end AlgebraicGeometry.FppfCover

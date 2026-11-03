@@ -17,6 +17,4 @@ universe u
 the topological space `|X|` is quasi-compact. By the immediately following source
 lemma, this is equivalent to the existence of a surjective smooth atlas from a
 quasi-compact scheme. -/
-@[stacks 04YB] #check (AlgebraicGeometry.AlgebraicStack.IsQuasiCompact :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.GroupoidsOver S)
-    [AlgebraicGeometry.AlgebraicStack X], Prop)
+

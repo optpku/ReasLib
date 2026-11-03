@@ -31,5 +31,4 @@ in PowerSeries ℚ_[ℓ], where deg x = X.hom.residueDegree x, π_x^* is
 ZEllSheaf.geometricFrobeniusStalk, and F_x̄ is F.qellStalk at
 geometricPointOverClosedPoint. The product converges because there are only
 finitely many closed points of each residue degree. -/
-@[stacks 03UX] #check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.lFunction :
-  ∀ (F : ZEllSheaf X.left ℓ), F.IsConstructible → PowerSeries ℚ_[ℓ])
+

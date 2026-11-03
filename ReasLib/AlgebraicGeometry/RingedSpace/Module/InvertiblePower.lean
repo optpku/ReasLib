@@ -33,38 +33,6 @@ variable {X : RingedSpace.{u}}
 
 namespace InvertiblePower
 
-/-- The degree-`n` tensor power of an invertible module sheaf is the image of the structure
-module under the `n`th power of its tensor-right autoequivalence. -/
-@[stacks 01CU]
-noncomputable abbrev sheaf
-    (L : Modules X) [isInvertibleObject L] (n : ℤ) : Modules X :=
-  MonoidalCategory.InvertiblePower.eval L
-    (SheafOfModules.unit X.ringCatSheaf : Modules X) n
-
-/-- The autoequivalence expression defining an integral tensor power. -/
-theorem sheaf_def
-    (L : Modules X) [isInvertibleObject L] (n : ℤ) :
-    sheaf L n =
-      (((tensorRight L).asEquivalence ^ n).functor.obj
-        (SheafOfModules.unit X.ringCatSheaf : Modules X)) := sorry
-
-/-- The textbook tensor power based at the structure module agrees with the categorical tensor
-power based at the monoidal unit. This bridge is induced by the canonical comparison between those
-two unit models. -/
-@[stacks 01CU "structure-module/categorical tensor-power comparison"]
-noncomputable def categoricalIso
-    (L : Modules X) [isInvertibleObject L] (n : ℤ) :
-    sheaf L n ≅ MonoidalCategory.InvertiblePower.obj L n :=
-  MonoidalCategory.InvertiblePower.evalMapIso L
-    (AlgebraicGeometry.RingedSpace.unitIsoTensorUnit X) n
-
-/-- Transport integral tensor powers along an equality of their degrees. -/
-noncomputable def indexIso
-    (L : Modules X) [isInvertibleObject L] {m n : ℤ} (h : m = n) :
-    sheaf L m ≅ sheaf L n :=
-  MonoidalCategory.InvertiblePower.evalIndexIso L
-    (SheafOfModules.unit X.ringCatSheaf : Modules X) h
-
 end InvertiblePower
 
 /- Textbook notation for integral tensor powers of invertible module sheaves. -/

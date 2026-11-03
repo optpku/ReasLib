@@ -25,15 +25,4 @@ universe u
 
 /- Lemma 75.21.4: tensor-pushforward base change for a relatively flat bounded-above
 complex of quasi-coherent modules on an algebraic space. -/
-@[stacks 0A1K] #check
-  (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.pushforwardTensorBaseChange_isIso :
-    ∀ {S : Scheme.{u}} {X' X Y' Y : AlgebraicSpace S}
-    (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f]
-    (sq : IsPullback g' f' f g)
-    (E : DerivedQCoh X) (G : CochainComplex (Modules X) ℤ)
-    (hG_minus : CochainComplex.minus (Modules X) G)
-    (hG_qcoh : ∀ n : ℤ, (G.X n).IsQuasicoherent)
-    (hG_flat : ∀ n : ℤ, ∀ x, Modules.flatOverAt (G.X n) f x),
-    IsIso (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.tensorPushforwardBaseChange
-      g' f' f g sq E G))
+

@@ -19,11 +19,3 @@ owned by `ReasLib.CategoryTheory.Sites.Topos.Point.Action`.
 
 @[expose] public section
 
-@[stacks 00YF "(1)"] #check Action.forgetfulPoint
-#check Action.forgetElementsBaseInitial
-#check Action.forgetfulPoint_sheafFiberIso_leftRegular
-#check Action.leftRegularOrbitHom
-#check Action.leftRegularOrbitHom_comp
-#check Action.leftRegularRightMul
-#check Action.leftRegularRightMul_comp_orbit
-#check Action.rightTranslationAction

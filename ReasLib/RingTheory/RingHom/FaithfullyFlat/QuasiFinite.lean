@@ -79,14 +79,6 @@ end QuasiFiniteRefinement
 
 namespace FaithfullyFlat
 
-/-- Lemma 10.168.10, tag `034Z`: a faithfully flat finitely presented map
-admits a quasi-finite refinement with faithfully flat, finitely presented
-composite. -/
-@[stacks 034Z "quasi-finite refinement of a faithfully flat map"]
-theorem exists_quasiFiniteRefinement
-    (f : R →+* S) (hff : f.FaithfullyFlat) (hfp : f.FinitePresentation) :
-    Nonempty (QuasiFiniteRefinement.{u, v, max u v} f) := sorry
-
 end FaithfullyFlat
 
 end RingHom

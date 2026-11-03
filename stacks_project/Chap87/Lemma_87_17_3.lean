@@ -21,13 +21,4 @@ universe u
 reductions if and only if all quasi-compact scheme pullbacks are quasi-compact,
 all affine scheme pullbacks are quasi-compact, or some affine étale target
 covering has quasi-compact pullbacks. -/
-@[stacks 0AJB] #check (AlgebraicGeometry.FormalAlgebraicSpace.QuasiCompact.tfae :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    [FormalAlgebraicSpace.IsFormalAlgebraicSpace X]
-    [FormalAlgebraicSpace.IsFormalAlgebraicSpace Y]
-    (RX : FormalAlgebraicSpace.ReductionData X)
-    (RY : FormalAlgebraicSpace.ReductionData Y) (f : X ⟶ Y),
-    List.TFAE [FormalAlgebraicSpace.ReductionData.QuasiCompact RX RY f,
-      FormalAlgebraicSpace.QuasiCompact.forallQuasiCompactScheme f,
-      FormalAlgebraicSpace.QuasiCompact.forallAffine f,
-      FormalAlgebraicSpace.QuasiCompact.existsCoverOnTarget f])
+

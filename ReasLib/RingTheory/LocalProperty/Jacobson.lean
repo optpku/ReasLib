@@ -21,9 +21,4 @@ universe u
 
 namespace IsJacobsonRing
 
-/-- The Jacobson-ring property is local for finite principal-open covers. -/
-@[instance]
-theorem ringPropertyIsLocal :
-    RingPropertyIsLocal (fun A : CommRingCat.{u} ↦ _root_.IsJacobsonRing A) := sorry
-
 end IsJacobsonRing

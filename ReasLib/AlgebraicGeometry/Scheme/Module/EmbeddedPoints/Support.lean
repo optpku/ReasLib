@@ -31,14 +31,6 @@ variable {X : Scheme.{u}}
 
 namespace embeddedAssociatedAt
 
-/-- For a finite-type quasi-coherent module on a locally Noetherian scheme, a point is embedded
-associated exactly when it is associated but not minimal under specialization in the support. -/
-theorem iff_mem_associatedPoints_and_not_minimal
-    [IsLocallyNoetherian X] (ℱ : X.Modules) [ℱ.IsQuasicoherent] [ℱ.IsFiniteType] (x : X) :
-    ℱ.embeddedAssociatedAt x ↔
-      x ∈ associatedPoints ℱ ∧
-        x ∉ X.minimalSpecializationPoints (RingedSpace.moduleSupport ℱ) := sorry
-
 end embeddedAssociatedAt
 
 end AlgebraicGeometry.Scheme.Modules

@@ -36,14 +36,4 @@ variable [DirectedSystem R (fun i j h ↦ (f i j h : R i →+* R j))]
 
 local notation "R∞" => Ring.DirectLimit R (fun i j h ↦ (f i j h : R i →+* R j))
 
-/-- Stacks tag `0C0B`: smoothness of the base change of a finitely presented
-algebra map to a directed colimit is witnessed at one stage. -/
-@[stacks 0C0B "smooth algebra-map descent"]
-theorem exists_stage
-    {B C : Type x} [CommRing B] [CommRing C] [Algebra A B] [Algebra A C]
-    (φ : B →ₐ[A] C)
-    (hfinitePresentation : φ.FinitePresentation)
-    (hsmooth : (Algebra.TensorProduct.map φ (AlgHom.id A R∞)).Smooth) :
-    ∃ i : I, (Algebra.TensorProduct.map φ (AlgHom.id A (R i))).Smooth := sorry
-
 end Ring.DirectLimit.Algebra.BaseChange.FinitePresentation.Smooth

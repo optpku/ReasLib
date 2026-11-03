@@ -21,7 +21,4 @@ limits.  The reusable owner returns `Nonempty (IsDerivedLimit ...)`, since an
 existence of such a presentation, not a new canonical choice.
 -/
 
-@[stacks 0BKP "Lemma 20.37.2: derived pushforward preserves sequential derived limits"]
-#check @preservesDerivedLimit
-
 end

@@ -27,10 +27,4 @@ namespace CategoryTheory.Sheaf
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 variable [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 
-/-- Forgetting commutativity preserves local surjectivity of a morphism of commutative
-ring sheaves. -/
-instance ringSheafOfCommMap_isLocallySurjective
-    {R S : Sheaf J CommRingCat.{w}} (f : R ⟶ S) [IsLocallySurjective f] :
-    IsLocallySurjective (ringSheafOfCommMap f) := sorry
-
 end CategoryTheory.Sheaf

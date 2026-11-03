@@ -28,11 +28,4 @@ universe u
 `X ⟶ Z` is locally of finite type and that `X ⟶ Y` is representable by
 algebraic spaces, surjective, flat, and locally of finite presentation. Then
 `Y ⟶ Z` is locally of finite type. -/
-@[stacks 06U8] #check
-  (AlgebraicGeometry.AlgebraicStack.LocallyOfFiniteType.of_comp_of_fppf :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [AlgebraicStack.LocallyOfFiniteType (f ≫ g)]
-    [Groupoids.Hom.Surjective f] [Groupoids.Hom.Flat f]
-    [Groupoids.Hom.LocallyOfFinitePresentation f],
-    AlgebraicStack.LocallyOfFiniteType g)
+

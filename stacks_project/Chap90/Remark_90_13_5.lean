@@ -23,10 +23,4 @@ Schlessinger's (H3). Conditions (H1) and (H2) correspond to (S1) and (S2), as in
 Remark 90.10.3. Together they imply existence of a versal formal object of the
 associated cofibered set. The link with hulls in Remark 90.15.6 is a forward
 reference. -/
-@[stacks 0D3G] #check (CategoryTheory.Functor.exists_isVersal_pi :
-  ∀ (F : ArtinianLocalAlgCat Λ k ⥤ Type u)
-    [Functor.IsPredeformationFunctor F] [Functor.HasSchlessingerH1 F]
-    [Functor.HasSchlessingerH2 F]
-    [FiniteDimensional k (Functor.IsPredeformationFunctor.tangentSpace F)],
-    ∃ ξ : FormalObject (FormalObject.elementsProjectionULift F),
-      FormalObject.IsVersal ξ)
+

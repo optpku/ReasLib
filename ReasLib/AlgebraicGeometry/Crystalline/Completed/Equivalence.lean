@@ -28,7 +28,6 @@ variable {J : Ideal (MvPolynomial ι A)} (hJ : J = RingHom.ker π.toRingHom)
 variable (hIC : Ideal.map (algebraMap A C) I = ⊥) (hpnil : IsNilpotent (p : C))
 variable {hIJ : Ideal.map (algebraMap A (MvPolynomial ι A)) I ≤ J}
 variable (E : DividedPowerEnvelope I γ (algebraMap A (MvPolynomial ι A)) J hIJ)
-variable (hE : DividedPowerEnvelope.IsUniversal γ (algebraMap A (MvPolynomial ι A)) hIJ E)
 
 variable {X : Scheme.{u}} (IS : (Spec (.of A)).IdealSheafData)
 variable (γS : ∀ V : (Spec (.of A)).affineOpens, DividedPowers (IS.ideal V))
@@ -40,26 +39,5 @@ variable (heX : eX.hom ≫ x₀ ≫ IS.subschemeι = Spec.map (CommRingCat.ofHom
 variable (hI : IS = DividedPowers.affineIdeal (I := I))
 variable (hγ : DividedPowers.IsDPMorphism γ
   (γS ⟨⊤, isAffineOpen_top (Spec (.of A))⟩) (Scheme.ΓSpecIso (.of A)).inv.hom)
-
-/-- The canonical completed-connection functor on quasi-coherent crystals is faithful. -/
-instance toConnectionPairs_faithful :
-    (toConnectionPairs p γ π hπ hJ hIC hpnil E hE IS γS hc x₀ eX heX hI hγ).Faithful := sorry
-
-/-- The canonical completed-connection functor on quasi-coherent crystals is full. -/
-instance toConnectionPairs_full :
-    (toConnectionPairs p γ π hπ hJ hIC hpnil E hE IS γS hc x₀ eX heX hI hγ).Full := sorry
-
-/-- Every complete integrable topologically quasi-nilpotent connection is isomorphic to
-the canonical completed connection of a quasi-coherent crystal. -/
-instance toConnectionPairs_essSurj :
-    (toConnectionPairs p γ π hπ hJ hIC hpnil E hE IS γS hc x₀ eX heX hI hγ).EssSurj := sorry
-
-/-- The canonical completed-connection functor on quasi-coherent crystals is an equivalence
-of categories with complete integrable topologically quasi-nilpotent connections. -/
-instance toConnectionPairs_isEquivalence :
-    (toConnectionPairs p γ π hπ hJ hIC hpnil E hE IS γS hc x₀ eX heX hI hγ).IsEquivalence :=
-  { faithful := toConnectionPairs_faithful p γ π hπ hJ hIC hpnil E hE IS γS hc x₀ eX heX hI hγ
-    full := toConnectionPairs_full p γ π hπ hJ hIC hpnil E hE IS γS hc x₀ eX heX hI hγ
-    essSurj := toConnectionPairs_essSurj p γ π hπ hJ hIC hpnil E hE IS γS hc x₀ eX heX hI hγ }
 
 end CrystallineModuleSheaf.CrisModuleSheaf.Completed

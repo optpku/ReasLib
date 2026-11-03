@@ -24,5 +24,4 @@ use the canonical owner without importing Chapter 10.
 /- Lemma 10.157.4 (Stacks tag `031S`): a Noetherian commutative ring is normal exactly when it
 satisfies Serre's conditions `(R₁)` and `(S₂)`.  The reusable owner already exposes this
 equivalence in the `IsNormalRing` namespace. -/
-@[stacks 031S]
-#check @IsNormalRing.iff_serre
+

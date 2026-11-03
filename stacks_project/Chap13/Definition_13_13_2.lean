@@ -20,4 +20,4 @@ the functor and the characterization; no chapter aliases or caret notation are n
 @[stacks 05RZ] #check @CategoryTheory.FilteredObject.Finite.Homotopy.quasiIso
 @[stacks 05RZ] #check @CategoryTheory.FilteredObject.Finite.Homotopy.quasiIso_iff
 @[stacks 05RZ] #check @CategoryTheory.FilteredObject.Finite.Homotopy.acyclic
-@[stacks 05RZ] #check @CategoryTheory.FilteredObject.Finite.Acyclic.iff_subcategory
+

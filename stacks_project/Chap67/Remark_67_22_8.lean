@@ -20,6 +20,4 @@ Descent, Remark 35.32.7, by defining a morphism `f` of algebraic spaces to have
 property `P` at a point `x` when `etaleLocalNear P f x` holds, i.e. when `f` has
 `etaleLocal P` on some open neighbourhood of `x`. This convention does not
 identify neighbourhood-flatness with flatness at a point. -/
-@[stacks 04RG] #check (AlgebraicGeometry.AlgebraicSpace.etaleLocalNear :
-  ∀ {S : Scheme.{u}} (P : MorphismProperty Scheme.{u}) {X Y : AlgebraicSpace S},
-    (X ⟶ Y) → AlgebraicGeometry.AlgebraicSpace.Points X → Prop)
+

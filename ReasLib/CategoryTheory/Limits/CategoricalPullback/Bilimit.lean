@@ -55,20 +55,11 @@ variable {C : Type (max u v)} [Category.{v} C]
 variable {X : Type (max u v)} [Category.{v} X]
 variable {F : A ⥤ C} {G : B ⥤ C}
 
-/-- A categorical commutative square is a bilimit precisely when its canonical comparison
-`Q.comparison : X ⥤ F ⊡ G` is an equivalence. The invertible square cell is already stored by
-`CatCommSqOver`; this requires no `IsGroupoid` assumptions on the category objects. -/
-theorem isBilimit_iff_comparisonIsEquivalence (Q : CatCommSqOver F G X) :
-    Q.IsBilimit ↔ Q.comparison.IsEquivalence := sorry
 /- Proof strategy: identify maps from a source square `R` to `Q` with lifts of
 `R.comparison` through `Q.comparison`. If the comparison is an equivalence, transport the
 canonical terminal lift. Conversely, use the terminal and walking-arrow source categories to
 obtain essential surjectivity and full faithfulness. -/
 
-/-- The canonical comparison of a `2`-fibre-product square is an equivalence. -/
-theorem comparisonIsEquivalence
-    (Q : CatCommSqOver F G X) [Q.IsBilimit] :
-    Q.comparison.IsEquivalence := sorry
 /- Proof strategy: apply the forward implication of
 `isBilimit_iff_comparisonIsEquivalence` to the supplied bilimit instance. -/
 
@@ -117,15 +108,6 @@ def comparison : X ⥤ G₁ ⊡ G₂ :=
 
 namespace comparison
 
-/-- The canonical comparison from any pseudo-pullback bilimit square over
-`G₁.prod G₂` and `Functor.diag S` to the ordinary pullback `G₁ ⊡ G₂` is an equivalence.
-When explicit equivalence data is required, mathlib provides
-`(comparison G₁ G₂ P).asEquivalence`; its chosen inverse is deliberately not
-declared as a second public owner. -/
-@[stacks 02XE "symmetric 2-fibre-product comparison"]
-theorem isEquivalence
-    [P.IsBilimit] :
-    (comparison G₁ G₂ P).IsEquivalence := sorry
 /- Proof strategy: the first factor is an equivalence by
 `CatCommSqOver.comparisonIsEquivalence`; the second is the symmetric-to-ordinary comparison
 equivalence `CategoricalPullback.Symmetric.comparison.isEquivalence`. Apply mathlib's

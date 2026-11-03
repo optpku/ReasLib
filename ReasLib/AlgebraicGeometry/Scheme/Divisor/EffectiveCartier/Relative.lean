@@ -25,11 +25,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- A divisor datum `D` on `X` is relatively effective Cartier over `f : X ⟶ S` when it is an
-effective Cartier divisor and the induced morphism from its subscheme to `S` is flat. -/
-@[stacks 062T, mk_iff]
-class IsRelativeEffectiveCartierDivisor
-    {X S : Scheme.{u}} (f : X ⟶ S) (D : X.IdealSheafData) : Prop
-    extends IsEffectiveCartierDivisor D.subschemeι, Flat (D.subschemeι ≫ f)
-
 end AlgebraicGeometry

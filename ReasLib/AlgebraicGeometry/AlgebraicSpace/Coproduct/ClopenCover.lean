@@ -19,15 +19,4 @@ universe u v
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A small pairwise disjoint clopen cover of the points of an algebraic space by
-open subspaces exhibits the space as their coproduct via the canonical map. -/
-theorem isIso_coproductDesc_of_clopen_cover
-    {S : Scheme.{u}} {X : AlgebraicSpace S} {I : Type v} [Small.{u} I]
-    (U : I → OpenSubspace X)
-    (h_cover : (⋃ i, (U i).pointsSet) = Set.univ)
-    (h_disjoint : Pairwise (fun i j ↦ Disjoint (U i).pointsSet (U j).pointsSet))
-    (h_clopen : ∀ i, IsClopen (U i).pointsSet) :
-    IsIso (coproductDesc fun i ↦ (U i).ι) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

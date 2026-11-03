@@ -22,8 +22,6 @@ elements has nontrivial kernel.
 canonically as `(⊤ : Submodule R M).spanRank < n`, then every `R`-linear map
 `R^{\oplus n} → M` has nonzero kernel. This is the source-facing bridge from the
 generation hypothesis to the owner `rank`/`spanRank` comparison API. -/
-@[stacks 05WI]
-#check @LinearMap.ker_ne_bot_of_spanRank_lt
 
 @[stacks 05WI "rank comparison owner"]
 #check @Module.le_rank_iff_exists_linearMap

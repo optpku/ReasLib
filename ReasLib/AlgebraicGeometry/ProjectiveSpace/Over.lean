@@ -35,14 +35,4 @@ abbrev schemeOver (R : Type u) [CommRing R] (n : ℕ) :
     Over (Spec (CommRingCat.of R)) :=
   Over.mk (toSpec R n)
 
-/-- The underlying scheme of `ProjectiveSpace.schemeOver R n` is standard projective space. -/
-@[simp, stacks 01JE "underlying standard projective space"]
-theorem schemeOver_left (R : Type u) [CommRing R] (n : ℕ) :
-    (schemeOver R n).left = scheme R n := sorry
-
-/-- The structure morphism of `ProjectiveSpace.schemeOver R n` is `toSpec R n`. -/
-@[simp, stacks 01JE "standard projective-space structure map in the slice"]
-theorem schemeOver_hom (R : Type u) [CommRing R] (n : ℕ) :
-    (schemeOver R n).hom = toSpec R n := sorry
-
 end AlgebraicGeometry.ProjectiveSpace

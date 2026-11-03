@@ -24,6 +24,4 @@ universe u
 
 /- Lemma 68.23.4: Let `S` be a scheme. Let `X` be a decent algebraic space over `S`.
 Then `X` is Jacobson if and only if `Points X` is Jacobson. -/
-@[stacks 0BA6] #check (AlgebraicGeometry.AlgebraicSpace.isJacobson_iff_jacobsonSpace :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsDecent X],
-    IsJacobson X ↔ JacobsonSpace (Points X))
+

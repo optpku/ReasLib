@@ -21,8 +21,3 @@ open FiberedCategoryOver.Groupoids
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicStack.Isom.isomOverHom :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    {T : Over S} (x y : X.p.Fiber T),
-    AlgebraicGeometry.AlgebraicStack.Isom.isomSpace x y ⟶
-      AlgebraicGeometry.AlgebraicStack.Isom.selfSpace T)

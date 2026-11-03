@@ -24,7 +24,4 @@ Let `s ∈ Γ(X, ℒ)`. The zero scheme of `s` is the closed subspace `Z(s) ⊂ 
 quasi-coherent sheaf of ideals `I ⊂ 𝒪_X` which is the image of the map
 `s : ℒ^{⊗ -1} ⟶ 𝒪_X`.
 -/
-@[stacks 0845] #check
-  (AlgebraicGeometry.AlgebraicSpace.zeroScheme :
-    {S : Scheme.{u}} → {X : AlgebraicSpace S} → (ℒ : X.Modules) →
-      [isInvertibleObject ℒ] → ℒ.sections → ClosedSubspace X)
+

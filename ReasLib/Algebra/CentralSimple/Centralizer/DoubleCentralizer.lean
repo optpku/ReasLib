@@ -58,26 +58,6 @@ private theorem finrank_eq_of_centralizer_dimension_formulas
 -- Proof sketch: apply the dimension formula again to the inclusion `C ⊆ A`, where `C` is the
 -- centralizer of `B`, to show that the centralizer of `C` has the same `k`-dimension as `B`;
 -- combine this with the obvious inclusion `B ≤ C_A(C)` to deduce equality.
-/-- If `C` is the centralizer of a simple subalgebra `B ⊆ A`, then the
-centralizer of `C` in `A` is exactly `B`. -/
-@[stacks 074T]
-theorem centralizer_centralizer_eq :
-    centralizer k (C : Set A) = B := by
-  letI : IsSimpleRing C := isSimpleRing_centralizer (k := k) (A := A) (B := B)
-  have hB :
-      Module.finrank k A = Module.finrank k B * Module.finrank k C :=
-    finrank_centralizer (k := k) (A := A) (B := B)
-  have hC :
-      Module.finrank k A =
-        Module.finrank k C * Module.finrank k (centralizer k (C : Set A)) :=
-    finrank_centralizer (k := k) (A := A) (B := C)
-  have hfin :
-      Module.finrank k B = Module.finrank k (centralizer k (C : Set A)) :=
-    finrank_eq_of_centralizer_dimension_formulas (k := k) (A := A) (B := B) hB hC
-  have hle : B ≤ centralizer k (C : Set A) :=
-    Subalgebra.le_centralizer_centralizer (R := k) (s := B)
-  -- The bicentralizer contains `B`, and the dimension computation shows this inclusion is an equality.
-  exact (Subalgebra.eq_of_le_of_finrank_eq hle hfin).symm
 
 end
 

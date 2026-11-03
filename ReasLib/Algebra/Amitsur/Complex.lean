@@ -78,19 +78,6 @@ by `M`; Lean degree `n + 1` is the alternating Čech term of textbook degree `n`
 def extended : CochainComplex (ModuleCat R) ℕ :=
   AlternatingCofaceMapComplex.extended (augmented R A M)
 
-/-- The coefficient module is the degree-zero object of the augmented Amitsur complex. -/
-theorem extended_X_zero : (extended R A M).X 0 = ModuleCat.of R M := sorry
-
-/-- Positive degrees of the augmented Amitsur complex are the degrees of its ordinary
-alternating-coface complex. -/
-theorem extended_X_succ (n : ℕ) :
-    (extended R A M).X (n + 1) = (complex R A M).X n := sorry
-
-/-- The first differential of the augmented Amitsur complex is its canonical augmentation
-map, corresponding to `m ↦ 1 ⊗ₜ[R] m`. -/
-theorem extended_d_zero_one :
-    (extended R A M).d 0 1 = augmentationMap R A M := sorry
-
 end Algebra.Amitsur
 
 end

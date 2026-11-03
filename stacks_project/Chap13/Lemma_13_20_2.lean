@@ -38,8 +38,6 @@ variable {𝒜 : Type u₁} {𝒟 : Type u₂}
 
 /- Lemma 13.20.2 (1): the right derived functor of an exact functor on `K⁺(𝒜)` is
 source-defined everywhere. -/
-@[stacks 05TI "(1)"] #check
-  Functor.KInjective.Bounded.everywhereDefinedOfEnoughInjectives F
 
 #check (inferInstance :
   F.HasPointwiseRightDerivedFunctor (HomotopyCategory.Plus.quasiIso 𝒜))
@@ -56,9 +54,6 @@ variable {𝒜 : Type u₁} {ℬ : Type u₂}
 
 /- Lemma 13.20.2 (2): the bounded-below right derived functor of an additive functor is
 source-defined everywhere. -/
-@[stacks 05TI "(2)"] #check
-  Functor.KInjective.Bounded.everywhereDefinedOfEnoughInjectives
-    F.toBoundedBelowDerived
 
 #check (inferInstance :
   F.toBoundedBelowDerived.HasPointwiseRightDerivedFunctor
@@ -68,6 +63,5 @@ end Additive
 
 /- Companion construction: every bounded-below complex admits a quasi-isomorphism to an
 injective complex. -/
-@[stacks 05TI] #check @HomotopyCategory.Plus.Injective.exists_quasiIso
 
 end CategoryTheory

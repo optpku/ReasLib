@@ -40,27 +40,6 @@ functorial distinguished Mayer--Vietoris triangles for the canonical derived sec
 #check @toDerived
 
 @[stacks 0EVZ]
-#check @derived
-
-@[stacks 0EVZ]
 #check @cochainRestriction
-
-@[stacks 0EVZ]
-#check @restriction
-
-@[stacks 0EVZ]
-#check @restriction_comp
-
-@[stacks 0EVZ]
-#check @toBiprod
-
-@[stacks 0EVZ]
-#check @difference
-
-@[stacks 0EVZ]
-#check @toBiprod_comp_difference
-
-@[stacks 0EVZ]
-#check @exists_triangle
 
 end

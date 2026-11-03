@@ -41,20 +41,4 @@ variable (openImmersion : Spec (CommRingCat.of Λ) ⟶ S) [IsOpenImmersion openI
 variable (h_toS : Spec.map (CommRingCat.ofHom (algebraMap Λ ξ.base.carrier)) ≫
   openImmersion = ξ.base.toS)
 
-/-- The residue-point predeformation projection with its morphism universe lifted. -/
-def predeformationProjection :=
-  -- Local instance justification (proof-local temporary data): The shared predeformation API requires this class proof; the explicit source base stores the identical residue finite-type hypothesis, so transport it only inside this compatibility construction without registering a companion instance.
-  letI : LocallyOfFiniteType (Predeformation.adicResidueToS ξ.base.toS) :=
-    ξ.base.residue_locallyOfFiniteType
-  Predeformation.adicProjection ξ.base.toS ξ.objects ξ.over_obj openImmersion h_toS
-
-/-- A scheme-level formal object yields the formal object of its residue-point predeformation category. -/
-def toPredeformation :
-    _root_.FormalObject (predeformationProjection ξ openImmersion h_toS) :=
-  -- Local instance justification (proof-local temporary data): The shared predeformation API requires this class proof; the explicit source base stores the identical residue finite-type hypothesis, so transport it only inside this compatibility construction without registering a companion instance.
-  letI : LocallyOfFiniteType (Predeformation.adicResidueToS ξ.base.toS) :=
-    ξ.base.residue_locallyOfFiniteType
-  Predeformation.formalObjectOfAdicSystem ξ.base.toS ξ.objects ξ.step ξ.over_obj
-    ξ.over_step openImmersion h_toS
-
 end AlgebraicGeometry.GroupoidsOver.FormalObject

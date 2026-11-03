@@ -30,13 +30,6 @@ universe u
 
 Stacks writes the base change as `Z ×_Y X ⟶ X`; the Lean projection is
 `TwoFibreProduct.fst f g` for `g : Z ⟶ Y`. -/
-@[stacks 0CHV] #check
-  (AlgebraicGeometry.AlgebraicStack.IsIntegralHom.twoFibreProduct_fst :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-      (f : X ⟶ Y) (g : Z ⟶ Y) [AlgebraicGeometry.AlgebraicStack.IsIntegralHom g],
-      AlgebraicGeometry.AlgebraicStack.IsIntegralHom
-        (TwoFibreProduct.fst.{u + 1, u, u + 1, u} f g))
 
 /- Lemma 101.10.2 (2): Let `X ⟶ Y` be a morphism of algebraic stacks. Let
 `Z ⟶ Y` be a finite morphism of algebraic stacks. Then
@@ -44,10 +37,4 @@ Stacks writes the base change as `Z ×_Y X ⟶ X`; the Lean projection is
 
 Stacks writes the base change as `Z ×_Y X ⟶ X`; the Lean projection is
 `TwoFibreProduct.fst f g` for `g : Z ⟶ Y`. -/
-@[stacks 0CHV] #check
-  (AlgebraicGeometry.AlgebraicStack.IsFinite.twoFibreProduct_fst :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-      (f : X ⟶ Y) (g : Z ⟶ Y) [AlgebraicGeometry.AlgebraicStack.IsFinite g],
-      AlgebraicGeometry.AlgebraicStack.IsFinite
-        (TwoFibreProduct.fst.{u + 1, u, u + 1, u} f g))
+

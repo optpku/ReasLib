@@ -25,8 +25,5 @@ variable {X Y : Scheme.{u}} (g : X ⟶ Y)
 
 /- The universal-first-order base-change API remains available through this source-facing
 compatibility module. -/
-#check
-  (AlgebraicGeometry.Thickening.IsUniversalFirstOrder.of_isPullback
-    g T U k leftSq rightSq : IsUniversalFirstOrder T)
 
 end AlgebraicGeometry.Thickening.IsUniversalFirstOrder

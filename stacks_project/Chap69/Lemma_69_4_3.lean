@@ -33,14 +33,5 @@ spaces over `S`. Let `A` be a sheaf of rings on `X_étale`. Let `B` be a sheaf o
 morphism of ringed topoi `f = toRingedToposHom π φ`. For a sheaf of `A`-modules `F` and a
 sheaf of `B`-modules `G`, the canonical map
 `G ⊗_B f_* F ⟶ f_*(f^* G ⊗_A F)` is an isomorphism. -/
-@[stacks 0DK4] #check (AlgebraicGeometry.AlgebraicSpace.IsFinite.isIso_projectionFormula :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (π : X ⟶ Y) [IsFinite π]
-    (A : Sheaf (smallEtaleTopology X) CommRingCat.{u})
-    (B : Sheaf (smallEtaleTopology Y) CommRingCat.{u})
-    (φ : (etaleRingedSite Y B).structureSheaf ⟶
-      (ringPushforward π).obj (etaleRingedSite X A).structureSheaf)
-    (F : SheafOfModules.{u} (etaleRingedSite X A).structureSheaf)
-    (G : SheafOfModules.{u} (etaleRingedSite Y B).structureSheaf),
-    IsIso (projectionFormula π φ G F))
 
 end AlgebraicGeometry.AlgebraicSpace

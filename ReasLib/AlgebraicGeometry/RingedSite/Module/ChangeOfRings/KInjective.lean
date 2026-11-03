@@ -35,12 +35,4 @@ variable [HasSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {O O' : Sheaf J CommRingCat.{max u v}}
 
-/-- Lemma 21.20.11 (093Z): coextension of scalars along a morphism of ring sheaves preserves
-K-injective cochain complexes. -/
-@[stacks 093Z "coextension of scalars preserves K-injectives", instance]
-theorem mapComplex_isKInjective (alpha : O ⟶ O')
-    (I : CochainComplex (ringedSiteModuleCategory J O) ℤ) [I.IsKInjective] :
-    CochainComplex.IsKInjective
-      (((coextendAlong alpha).mapHomologicalComplex (up ℤ)).obj I) := sorry
-
 end SheafOfModules.RingedSite.coextendAlong

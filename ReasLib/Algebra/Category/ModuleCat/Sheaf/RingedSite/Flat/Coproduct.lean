@@ -33,10 +33,4 @@ variable [J.HasSheafCompose (forget₂ RingCat.{w} AddCommGrpCat.{w})]
 variable [HasWeakSheafify J AddCommGrpCat.{w}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-/-- Flat module sheaves are closed under small coproducts. -/
-@[stacks 03EU "flat module-sheaf coproducts", instance]
-theorem coproducts (O : Sheaf J CommRingCat.{w}) :
-    CategoryTheory.MonoidalCategory.IsFlat.Coproducts
-      (ringedSiteModuleCategory.{u, v, w, w} J O) := sorry
-
 end SheafOfModules.RingedSite.IsFlat

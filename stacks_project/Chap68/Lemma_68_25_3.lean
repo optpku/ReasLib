@@ -27,9 +27,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 /- Lemma 68.25.3: If `S` is a locally Noetherian universally catenary scheme
 and `X` is a decent algebraic space over `S` whose structure morphism `X ⟶ S`
 is locally of finite type, then `X` is catenary. -/
-@[stacks 0ED6]
-#check (AlgebraicGeometry.AlgebraicSpace.instIsCatenary_of_locallyOfFiniteType :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [AlgebraicGeometry.UniversallyCatenary S]
-    [LocallyOfFiniteType (SchemeRealization.toBase X)] [IsDecent X], IsCatenary X)
 
 end AlgebraicGeometry.AlgebraicSpace

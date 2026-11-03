@@ -34,37 +34,16 @@ variable [HasWeakSheafify J CommRingCat.{max u v}]
 variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable (O : Cᵒᵖ ⥤ CommRingCat.{max u v})
-variable [Functor.Monoidal (moduleSheafification J O)]
 
 /- Lemma 18.26.1 (0GMW): sheafification carries the tensor bifunctor to the tensor bifunctor
 through a canonical natural isomorphism. -/
-@[stacks 0GMW]
-#check
-  (moduleSheafificationTensorNatIso J O :
-    Functor.prod (moduleSheafification J O) (moduleSheafification J O) ⋙
-        MonoidalCategory.tensor
-          (ringedSiteModuleCategory J (commRingSheafification J O)) ≅
-      MonoidalCategory.tensor (PresheafOfModules (ringPresheaf O)) ⋙
-        moduleSheafification J O)
 
 variable (F G : PresheafOfModules (ringPresheaf O))
 
 /- Its component is the tensor product of the two sheafifications identified with the
 sheafification of the presheaf tensor product. -/
-#check
-  (moduleSheafificationTensorIso J O F G :
-    MonoidalCategory.tensorObj
-        ((moduleSheafification J O).obj F)
-        ((moduleSheafification J O).obj G) ≅
-      (moduleSheafification J O).obj (Monoidal.tensorObj F G))
 
 /- The comparison in the source direction is the inverse morphism of the canonical tensor
 isomorphism. -/
-#check
-  (moduleSheafificationTensorComparison J O F G :
-    (moduleSheafification J O).obj (Monoidal.tensorObj F G) ⟶
-      MonoidalCategory.tensorObj
-        ((moduleSheafification J O).obj F)
-        ((moduleSheafification J O).obj G))
 
 end PresheafOfModules

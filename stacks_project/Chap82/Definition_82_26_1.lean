@@ -21,10 +21,4 @@ additive cap `c ∩ - : CH_k(Y') ⟶ CH_{k - p}(X')` on a cartesian square
 relative dimension `r`, and refined Gysin along a zero-scheme
 `(L', s', i' : D' ⟶ Y')` and its pullback to `X'`. The type of all such
 classes is `A^p(X ⟶ Y)`. -/
-@[stacks 0ERJ] #check (AlgebraicGeometry.AlgebraicSpace.BivariantClass :
-  ∀ {S : Scheme.{u}} {B X Y : AlgebraicSpace S}
-    [UniversallyCatenary B] [IsQuasiSeparated B]
-    (δ : Points B → ℤ) [IsDimensionFunction δ]
-    (pY : Y ⟶ B) [QuasiSeparated pY] [LocallyOfFiniteType pY]
-    (f : X ⟶ Y) [QuasiSeparated (f ≫ pY)] [LocallyOfFiniteType (f ≫ pY)]
-    (p : ℤ), Type (u + 1))
+

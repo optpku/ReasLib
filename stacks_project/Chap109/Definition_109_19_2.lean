@@ -19,10 +19,4 @@ open CategoryTheory
 fibres equidimensional of dimension 1, the relative dualizing sheaf is the
 `𝒪_X`-module `sheaf C = cohomologySheaf C.complex (-1)` studied in
 Lemma 109.19.1. -/
-@[stacks 0E6Q] #check (AlgebraicGeometry.AlgebraicSpace.RelativeDualizingComplex.sheaf :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S}
-    {f : X ⟶ Y},
-    [AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.IsFamily f] →
-    [AlgebraicGeometry.AlgebraicSpace.CohenMacaulay f] →
-    [AlgebraicGeometry.AlgebraicSpace.RelativeDimension f 1] →
-    (C : AlgebraicGeometry.AlgebraicSpace.RelativeDualizingComplex f) → X.Modules)
+

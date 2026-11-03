@@ -41,19 +41,4 @@ variable [JC.WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable [HasColimitsOfShape (Discrete WalkingPair) CommRingCat.{u}]
 variable {OC : Sheaf JC CommRingCat.{u}} {OD : Sheaf JD CommRingCat.{u}}
 
-/-- Zeroth homology of the cotangent complex of a morphism of ringed topoi is canonically
-isomorphic to the sheaf of relative Kähler differentials of its structure-sheaf map. -/
-def cotangentComplexHomologyZeroIso (f : MorphismOfTopoiIn.{u, u, u, u, u} JD JC)
-    (structureMap : (commRingInverseImage f).obj OD ⟶ OC) :
-    (cotangentComplex f structureMap).homology 0 ≅ Ω(structureMap) :=
-  SheafOfModules.RingedSite.CotangentComplex.homologyZeroIso structureMap
-
-/-- The forward morphism of the zeroth-homology isomorphism is the augmentation comparison
-for the inverse-image structure-sheaf map. -/
-theorem cotangentComplexHomologyZeroIso_hom (f : MorphismOfTopoiIn.{u, u, u, u, u} JD JC)
-    (structureMap : (commRingInverseImage f).obj OD ⟶ OC) :
-    (cotangentComplexHomologyZeroIso f structureMap).hom =
-      SheafOfModules.RingedSite.CotangentComplex.homologyZeroMap structureMap :=
-  rfl
-
 end CategoryTheory.MorphismOfTopoiIn

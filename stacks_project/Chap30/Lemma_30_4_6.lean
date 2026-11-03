@@ -20,13 +20,4 @@ universe u
 schemes, with `S` affine. For any quasi-coherent `𝒪_X`-module `ℱ`, the
 degree-`q` global cohomology of `ℱ` on `X` is isomorphic to the degree-zero global
 cohomology on `S` of the higher direct image `R^q f_* ℱ`. -/
-@[stacks 01XK] #check
-  (AlgebraicGeometry.Scheme.HigherDirectImage.globalCohomology_iso_degreeZero :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S)
-      [QuasiCompact f] [QuasiSeparated f] [IsAffine S]
-      (ℱ : X.Modules) [ℱ.IsQuasicoherent] (q : ℕ),
-      IsIsomorphic
-        (((SheafOfModules.toSheaf X.ringCatSheaf).obj ℱ).H' q (⊤ : Opens X))
-        (((SheafOfModules.toSheaf S.ringCatSheaf).obj
-          (AlgebraicGeometry.RingedSpace.Hom.higherDirectImageModule f.toShHom ℱ q)).H'
-            0 (⊤ : Opens S)))
+

@@ -20,6 +20,4 @@ subset. Let U' ⊂ X' be the open subspace with |U'| = |X'| \ T'. Let W be a
 locally Noetherian formal algebraic space over S with W_red locally of finite
 type over S. Finally, let g : completionAlong X' T' ⟶ W be a formal
 modification. Lean records this standing data as ContractionSituation. -/
-@[stacks 0GH8] #check (AlgebraicGeometry.AlgebraicSpace.ContractionSituation :
-  ∀ (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian S],
-    Type (u + 1))
+

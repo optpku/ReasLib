@@ -28,15 +28,4 @@ universe u
 (f_* ℱ)|_{G_étale} = f_small,* (ℱ|_{F_étale}) of sheaves on G_étale, obtained by
 comparing restriction along smallEtaleToGroupoids with sheafPushforwardType f.
 When ℱ is an 𝒪-module the same identification is an isomorphism of 𝒪_G-modules. -/
-@[stacks 075M]
-#check (AlgebraicGeometry.AlgebraicSpace.compareBigSmall :
-  ∀ {S : Scheme.{u}} {F G : AlgebraicSpace S} (f : F ⟶ G)
-    (ℱ : Sheaf F.toGroupoids.etaleTopology (Type (u + 1))),
-    (restrictEtale G).obj ((etalePushforward f).obj ℱ) ≅
-      (sheafPushforwardType f).obj ((restrictEtale F).obj ℱ))
 
-#check (AlgebraicGeometry.AlgebraicSpace.compareBigSmall_modules :
-  ∀ {S : Scheme.{u}} {F G : AlgebraicSpace S} (f : F ⟶ G)
-    (ℳ : SheafOfModules.{u} (GroupoidsOver.etaleRingedSite F.toGroupoids).structureSheaf),
-    (restrictEtaleModules G).obj ((etaleModulePushforward f).obj ℳ) ≅
-      (Modules.pushforward f).obj ((restrictEtaleModules F).obj ℳ))

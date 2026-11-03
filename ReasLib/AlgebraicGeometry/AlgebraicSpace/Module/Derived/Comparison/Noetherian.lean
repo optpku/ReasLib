@@ -28,18 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
-/-- On a Noetherian algebraic space, the canonical comparison
-`DerivedCategory (QCoh X) ⥤ DerivedQCoh X` and the restricted derived coherator
-`inclusion X ⋙ QCoh.Derived.coherator X` are quasi-inverse. -/
-theorem comparison_isQuasiInverse_of_isNoetherian {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsNoetherian X] :
-    (comparison X).IsQuasiInverse (inclusion X ⋙ QCoh.Derived.coherator X) :=
-  sorry
-
-/-- On a Noetherian algebraic space, the canonical comparison from derived quasi-coherent
-modules to ambient derived modules with quasi-coherent cohomology is an equivalence. -/
-instance comparisonIsEquivalence {S : Scheme.{u}} (X : AlgebraicSpace S) [IsNoetherian X] :
-    (comparison X).IsEquivalence :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

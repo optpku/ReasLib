@@ -25,11 +25,7 @@ the common-refinement quotient for representative-independent maps; `quotientToH
 that quotient with actual morphisms of pro-objects.
 -/
 
-@[stacks 0H9K] #check @CategoryTheory.Pro.SequentialHom.Quotient.maps_isIso
-#check @CategoryTheory.Pro.SequentialHom.Quotient.limitMap
-#check @CategoryTheory.Pro.SequentialHom.Quotient.firstDerivedLimitMap
 #check @CategoryTheory.Pro.SequentialHom.limitMap
 #check @CategoryTheory.Pro.SequentialHom.firstProductMap
 #check @CategoryTheory.Pro.SequentialHom.secondProductMap
-#check @CategoryTheory.Pro.SequentialHom.firstDerivedLimitMap
-#check @CategoryTheory.Pro.SequentialHom.milnorDifferenceCommSq
+

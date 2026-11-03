@@ -24,27 +24,11 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {U X : AlgebraicSpace S}
 
-/-- The derived adjunction `j_! ⊣ j^*` induced by étale extension by zero of
-modules on algebraic spaces. -/
-def lowerShriekDerivedAdjunction (f : U ⟶ X) [Etale f] :
-    lowerShriekDerived f ⊣ restrictFunctorDerived f :=
-  Adjunction.mapDerivedCategory (lowerShriekAdjunction f)
-
 namespace lowerShriekDerived
-
-/-- Derived étale lower shriek is a left adjoint. -/
-instance instIsLeftAdjoint (f : U ⟶ X) [Etale f] :
-    (lowerShriekDerived f).IsLeftAdjoint :=
-  (lowerShriekDerivedAdjunction f).isLeftAdjoint
 
 end lowerShriekDerived
 
 namespace restrictFunctorDerived
-
-/-- Derived étale restriction is a right adjoint. -/
-instance instIsRightAdjoint (f : U ⟶ X) [Etale f] :
-    (restrictFunctorDerived f).IsRightAdjoint :=
-  (lowerShriekDerivedAdjunction f).isRightAdjoint
 
 end restrictFunctorDerived
 

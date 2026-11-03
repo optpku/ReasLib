@@ -34,46 +34,6 @@ variable {B : Type u} [Bicategory.{w, v} B]
 variable {x y z x' y' z' : B}
 variable {f : x ⟶ z} {g : y ⟶ z} {f' : x' ⟶ z'} {g' : y' ⟶ z'}
 
-/-- A cospan transformation equipped with equivalences at its three components determines an
-equivalence of walking-cospan pseudofunctors. -/
-@[stacks 0040 "equivalence of cospan diagrams from a pointwise-equivalent transformation"]
-def equivalenceOfComponents
-    (ψ : CospanTransform f g f' g')
-    (leftEquiv : x ≌ x') (rightEquiv : y ≌ y') (baseEquiv : z ≌ z')
-    (leftHomIso : leftEquiv.hom ≅ ψ.left)
-    (rightHomIso : rightEquiv.hom ≅ ψ.right)
-    (baseHomIso : baseEquiv.hom ≅ ψ.base) :
-    cospan f g ≌ cospan f' g' :=
-  (pointwiseEquivalence ψ leftEquiv rightEquiv baseEquiv
-    leftHomIso rightHomIso baseHomIso).toEquivalence
-
-/-- Pointwise equivalence data for the cospan transformation constructed from three vertex
-equivalences and two generating comparisons.
-
-This delegates to `pointwiseEquivalence`, hence ultimately to the generic
-`PointwiseEquivalence.ofComponents` constructor. -/
-@[stacks 0040 "pointwise equivalence from bicategorical cospan components"]
-def pointwiseEquivalenceMk
-    (leftEquiv : x ≌ x') (rightEquiv : y ≌ y') (baseEquiv : z ≌ z')
-    (leftIso : leftEquiv.hom ≫ f' ≅ f ≫ baseEquiv.hom)
-    (rightIso : rightEquiv.hom ≫ g' ≅ g ≫ baseEquiv.hom) :
-    Pseudofunctor.StrongTrans.PointwiseEquivalence
-      (mk leftEquiv.hom rightEquiv.hom baseEquiv.hom leftIso rightIso) :=
-  pointwiseEquivalence
-    (mk leftEquiv.hom rightEquiv.hom baseEquiv.hom leftIso rightIso)
-    leftEquiv rightEquiv baseEquiv
-    (Iso.refl _) (Iso.refl _) (Iso.refl _)
-
-/-- Construct an equivalence of walking-cospan diagrams from equivalences at the three vertices
-and invertible comparisons on the two generating arrows. -/
-@[stacks 0040 "equivalence of bicategorical cospans from component equivalences"]
-def equivalenceMk
-    (leftEquiv : x ≌ x') (rightEquiv : y ≌ y') (baseEquiv : z ≌ z')
-    (leftIso : leftEquiv.hom ≫ f' ≅ f ≫ baseEquiv.hom)
-    (rightIso : rightEquiv.hom ≫ g' ≅ g ≫ baseEquiv.hom) :
-    cospan f g ≌ cospan f' g' :=
-  (pointwiseEquivalenceMk leftEquiv rightEquiv baseEquiv leftIso rightIso).toEquivalence
-
 /- Data audit (mathlib 4.32): all constructors retain the supplied equivalences and comparison
 isomorphisms. The only deferred fields are the generic mate/coherence propositions; no inverse
 component is selected through an opaque witness. -/

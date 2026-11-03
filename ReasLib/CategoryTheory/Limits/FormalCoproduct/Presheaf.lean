@@ -57,25 +57,6 @@ noncomputable def toPresheafObjEquiv (K : FormalCoproduct.{w} C) (X : Cᵒᵖ) :
     (toPresheaf.obj K).obj X ≃ Σ i : K.I, X.unop ⟶ K.obj i :=
   (toPresheafObjIsoULift K X).toEquiv.trans (Equiv.sigmaCongrRight fun _ ↦ Equiv.ulift)
 
-/-- The sigma presentation sends the canonical coproduct summand to its supplied index and
-section. -/
-@[simp] theorem toPresheafObjEquiv_ι (K : FormalCoproduct.{w} C) (X : Cᵒᵖ)
-    (i : K.I) (g : X.unop ⟶ K.obj i) :
-    K.toPresheafObjEquiv X (K.toPresheafObjMk X i g) = ⟨i, g⟩ := sorry
-
-/-- The inverse sigma presentation sends a supplied index and section to the canonical coproduct
-summand. -/
-@[simp] theorem toPresheafObjEquiv_symm_sigma (K : FormalCoproduct.{w} C) (X : Cᵒᵖ)
-    (i : K.I) (g : X.unop ⟶ K.obj i) :
-    (K.toPresheafObjEquiv X).symm ⟨i, g⟩ = K.toPresheafObjMk X i g := sorry
-
-/-- The presheaf map induced by a formal-coproduct morphism sends a canonical summand by the
-component map and its reindexing function. -/
-@[simp] theorem toPresheaf_map_objMk {K L : FormalCoproduct.{w} C} (φ : K ⟶ L) (X : Cᵒᵖ)
-    (i : K.I) (g : X.unop ⟶ K.obj i) :
-    ((toPresheaf.map φ).app X) (K.toPresheafObjMk X i g) =
-      L.toPresheafObjMk X (φ.f i) (g ≫ φ.φ i) := sorry
-
 end FormalCoproduct
 end Limits
 end CategoryTheory

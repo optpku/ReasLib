@@ -41,19 +41,4 @@ abbrev satisfiesStandardVSingletonSheafProperty
         (AffineFamilyOver.singleton f inferInstance).U
         (AffineFamilyOver.singleton f inferInstance).map
 
-/-- The `V`-sheaf condition is equivalent to the Zariski sheaf condition
-together with the standard `V` affine tests. -/
-@[stacks 0ETM]
-theorem satisfiesVSheafProperty_iff_zariski_and_standardV
-    (F : Scheme.{u}ᵒᵖ ⥤ Type v) :
-    satisfiesVSheafProperty F ↔
-      satisfiesZariskiSheafProperty F ∧ satisfiesStandardVSheafProperty F := sorry
-
-/-- Under the Zariski sheaf condition, the standard `V` affine tests reduce
-to singleton standard `V` tests. -/
-@[stacks 0ETM]
-theorem satisfiesStandardVSheafProperty_iff_singleton
-    (F : Scheme.{u}ᵒᵖ ⥤ Type v) (hzar : satisfiesZariskiSheafProperty F) :
-    satisfiesStandardVSheafProperty F ↔ satisfiesStandardVSingletonSheafProperty F := sorry
-
 end AlgebraicGeometry

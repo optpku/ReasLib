@@ -73,31 +73,6 @@ end HasCommonSuccessors
 
 namespace CommonSuccessor
 
-/-- A common-successor cospan exists exactly when its apex and two maps can be specified. -/
-theorem nonempty_iff (X Y : I) :
-    Nonempty (CommonSuccessor X Y) ↔
-      ∃ (Z : I), Nonempty (X ⟶ Z) ∧ Nonempty (Y ⟶ Z) := sorry
-
 end CommonSuccessor
-
-/-- The class of common successors is equivalent to its explicit objectwise condition. -/
-@[stacks 09WQ "common successor criterion"]
-theorem hasCommonSuccessors_iff :
-    HasCommonSuccessors I ↔
-      ∀ X Y : I, ∃ (Z : I), Nonempty (X ⟶ Z) ∧ Nonempty (Y ⟶ Z) := sorry
-
-/-- Construct common-successor data from the corresponding explicit condition. -/
-theorem HasCommonSuccessors.of
-    (h : ∀ X Y : I, ∃ (Z : I), Nonempty (X ⟶ Z) ∧ Nonempty (Y ⟶ Z)) :
-    HasCommonSuccessors I := sorry
-
-/-- Every pair of objects in a category with common successors maps to a common object. -/
-theorem HasCommonSuccessors.exists
-    [HasCommonSuccessors I] (X Y : I) :
-    ∃ (Z : I), Nonempty (X ⟶ Z) ∧ Nonempty (Y ⟶ Z) := sorry
-
-/-- A filtered-or-empty category has common successors. -/
-instance hasCommonSuccessors_of_isFilteredOrEmpty
-    [IsFilteredOrEmpty I] : HasCommonSuccessors I := sorry
 
 end CategoryTheory

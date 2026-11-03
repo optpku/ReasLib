@@ -22,10 +22,5 @@ ReasLib statement directly.
 -/
 
 /- Lemma 15.117.6: a finite solution over a Nagata DVR extension admits a separable solution. -/
-@[stacks 0BRN "Lemma 15.117.6: separable refinement of a solution"]
-#check @IsSolutionFor.exists_separable_of_exists
-
-#check @IsSolutionFor
-#check @IsSeparableSolutionFor
 
 end

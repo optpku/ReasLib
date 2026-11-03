@@ -32,14 +32,4 @@ variable {R : Type u} [CommRing R]
 variable {A : Type v} [Ring A] [Algebra R A]
 variable {𝒜 : ι → Submodule R A} [GradedAlgebra 𝒜]
 
-/-- 052N: Left graded modules over a graded ring form an abelian category. -/
-@[stacks 052N]
-noncomputable instance instAbelian : Abelian (Left.{x, w, v, u} 𝒜 κ) where
-  toPreadditive := inferInstance
-  normalMonoOfMono := sorry
-  normalEpiOfEpi := sorry
-  has_finite_products := sorry
-  has_kernels := sorry
-  has_cokernels := sorry
-
 end GradedModule.Left

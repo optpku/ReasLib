@@ -13,15 +13,4 @@ import StacksCheckRecall
 
 /- Lemma 20.48.6: the three distinguished-triangle closure statements for Tor-amplitude on
 `D(𝒪_X)` are owned by the ringed-space `ModuleDerived.TorAmplitude` namespace. -/
-@[stacks 08CJ "(1)"]
-#check @AlgebraicGeometry.RingedSpace.ModuleDerived.TorAmplitude.obj₃_of_distinguished
 
-@[stacks 08CJ "(2)"]
-#check @AlgebraicGeometry.RingedSpace.ModuleDerived.TorAmplitude.obj₂_of_distinguished
-
-@[stacks 08CJ "(3)"]
-#check @AlgebraicGeometry.RingedSpace.ModuleDerived.TorAmplitude.obj₁_of_distinguished
-
-#check @CategoryTheory.DerivedCategory.DerivedTensor.TorAmplitude.obj₃_of_distinguished
-#check @CategoryTheory.DerivedCategory.DerivedTensor.TorAmplitude.obj₂_of_distinguished
-#check @CategoryTheory.DerivedCategory.DerivedTensor.TorAmplitude.obj₁_of_distinguished

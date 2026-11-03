@@ -40,39 +40,4 @@ class IsSpecLocalArtinian (X : Scheme.{u}) : Prop extends IsAffine X where
 attribute [instance] IsSpecLocalArtinian.isArtinianRing_Γ
 attribute [instance] IsSpecLocalArtinian.isLocalRing_Γ
 
-/-- The spectrum of a local Artinian ring is a spectrum of a local Artinian ring. -/
-instance instIsSpecLocalArtinianSpec {A : Type u} [CommRing A] [IsLocalRing A]
-    [IsArtinianRing A] : IsSpecLocalArtinian (Spec (CommRingCat.of A)) := sorry
-
-/-- `IsSpecLocalArtinian X` is equivalent to affinity together with `Γ(X, ⊤)` being
-a local Artinian ring. -/
-theorem isSpecLocalArtinian_iff {X : Scheme.{u}} :
-    IsSpecLocalArtinian X ↔
-      IsAffine X ∧ IsArtinianRing Γ(X, ⊤) ∧ IsLocalRing Γ(X, ⊤) := sorry
-
-/-- A scheme is a spectrum of a local Artinian ring if and only if it is isomorphic
-to `Spec A` for some local Artinian ring `A`. -/
-theorem isSpecLocalArtinian_iff_exists_iso {X : Scheme.{u}} :
-    IsSpecLocalArtinian X ↔
-      ∃ (A : Type u) (_ : CommRing A) (_ : IsLocalRing A) (_ : IsArtinianRing A),
-        Nonempty (X ≅ Spec (CommRingCat.of A)) := sorry
-
-/-- In a pushout of spectra of local Artinian rings over a scheme, a closed immersion
-from the common source induces a closed immersion into the pushout. -/
-theorem Scheme.Pushout.fromY_isClosedImmersion_of_isSpecLocalArtinian {S : Scheme.{u}}
-    {X X' Y Y' : Over S}
-    [IsSpecLocalArtinian X.left] [IsSpecLocalArtinian X'.left]
-    [IsSpecLocalArtinian Y.left] [IsSpecLocalArtinian Y'.left]
-    {toX' : X ⟶ X'} {toY : X ⟶ Y}
-    {fromX' : X' ⟶ Y'} {fromY : Y ⟶ Y'}
-    (h : IsPushout toX' toY fromX' fromY)
-    [IsClosedImmersion toX'.left] :
-    IsClosedImmersion fromY.left := sorry
-
-
-/-- A spectrum of a local Artinian ring is a locally Noetherian scheme. -/
-instance instIsLocallyNoetherian_of_isSpecLocalArtinian (X : Scheme.{u})
-    [IsSpecLocalArtinian X] : IsLocallyNoetherian X := sorry
-
-
 end AlgebraicGeometry

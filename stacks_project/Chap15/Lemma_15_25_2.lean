@@ -22,5 +22,4 @@ reusable finite-presentation API.
 
 /- Lemma 15.25.2: a flat finite-type algebra is finitely presented when all prime-local base
 changes are finitely presented and finitely many base-prime localizations detect equality. -/
-@[stacks 053B "Lemma 15.25.2"]
-#check @Algebra.FinitePresentation.ofFlatPrimeLocalizations
+

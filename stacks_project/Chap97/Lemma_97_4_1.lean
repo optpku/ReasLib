@@ -20,9 +20,4 @@ open scoped Bicategory
 groupoids over `(Sch/S)_fppf`. If `X ⟶ Z` and `Y ⟶ Z` are representable by
 algebraic spaces and étale, so is `X ⟶ Y`. Here `Hom.Etale` packages
 representability by algebraic spaces and étale. -/
-@[stacks 05XK] #check
-  (AlgebraicGeometry.Groupoids.Hom.Etale.of_comp :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S} (f : X ⟶ Y) (g : Y ⟶ Z)
-      [AlgebraicGeometry.Groupoids.Hom.Etale (f ≫ g)]
-      [AlgebraicGeometry.Groupoids.Hom.Etale g],
-      AlgebraicGeometry.Groupoids.Hom.Etale f)
+

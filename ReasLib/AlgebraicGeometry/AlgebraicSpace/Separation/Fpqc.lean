@@ -25,24 +25,8 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.QuasiSeparated
 
-/-- Quasi-separatedness of morphisms of algebraic spaces is local on the target
-for the fpqc precoverage. -/
-instance isLocalAtTargetFpqc {S : Scheme.{u}} :
-    MorphismProperty.IsLocalAtTarget
-      (@QuasiSeparated S : MorphismProperty (AlgebraicSpace S))
-      (fpqcPrecoverage S) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.QuasiSeparated
 
 namespace AlgebraicGeometry.AlgebraicSpace.Separated
-
-/-- Separatedness of morphisms of algebraic spaces is local on the target for
-the fpqc precoverage. -/
-instance isLocalAtTargetFpqc {S : Scheme.{u}} :
-    MorphismProperty.IsLocalAtTarget
-      (@Separated S : MorphismProperty (AlgebraicSpace S))
-      (fpqcPrecoverage S) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace.Separated

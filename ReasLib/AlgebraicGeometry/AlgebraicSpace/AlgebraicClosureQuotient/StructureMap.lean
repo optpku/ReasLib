@@ -41,26 +41,6 @@ theorem coverToBase_equalizes :
   change (ofAut action).t.left ≫ cover.hom = (ofAut action).s.left ≫ cover.hom
   exact (Over.w (ofAut action).t).trans (Over.w (ofAut action).s).symm
 
-/-- The structure morphism from the absolute Galois quotient to the rational spectrum. -/
-def toSpec :
-    sheafOfPoints ⟶
-      (Scheme.fppfTopology.over base).uliftYoneda.{1}.obj (Over.mk (𝟙 base)) :=
-  (ofAut action).quotientSheafDesc (Scheme.fppfTopology.over base) coverToBase
-    coverToBase_equalizes
-
-/-- The quotient structure morphism is the descent of the covering structure morphism. -/
-theorem toSpec_eq :
-    toSpec =
-      (ofAut action).quotientSheafDesc (Scheme.fppfTopology.over base) coverToBase
-        coverToBase_equalizes := rfl
-
-/-- Restricting the quotient structure morphism to its atlas gives the covering structure map. -/
-theorem toSpec_comp_atlas :
-    atlas ≫ toSpec =
-      (Scheme.fppfTopology.over base).uliftYoneda.{1}.map coverToBase :=
-  (ofAut action).quotientSheafDesc_quotientMap (Scheme.fppfTopology.over base)
-    coverToBase coverToBase_equalizes
-
 /-- The structure morphism of a rational field extension to the terminal rational scheme. -/
 def specToBase (L : Type) [Field L] [Algebra ℚ L] :
     Over.mk (FieldExtension.specMap ℚ L) ⟶ Over.mk (𝟙 base) :=

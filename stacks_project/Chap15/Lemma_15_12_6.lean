@@ -20,5 +20,4 @@ This file recalls Lemma 15.12.6 from the reusable pair-Henselization API.
 @[expose] public section
 
 -- Lemma 15.12.6: `V(I) = V(J)` gives a unique compatible equivalence `A_I^h ≃ₐ[A] A_J^h`.
-@[stacks 0F0L "Lemma 15.12.6"]
-#check @RingPairCat.henselizationRing_existsUnique_algEquiv_of_zeroLocus_eq
+

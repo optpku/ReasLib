@@ -25,11 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A morphism of algebraic spaces over a scheme is a thickening if and only if the
-associated morphism of small étale ringed topoi is a thickening. -/
-theorem isThickening_iff_ringedToposHom {S : Scheme.{u}} {X X' : AlgebraicSpace S}
-    (i : X ⟶ X') :
-    IsThickening i ↔ RingedSite.ToposHom.IsThickening (ringedToposHom i) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

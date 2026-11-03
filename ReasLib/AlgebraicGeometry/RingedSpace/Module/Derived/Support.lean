@@ -54,11 +54,4 @@ abbrev inclusion (T : Set X) : SupportedOn T ⥤ ModuleDerived X :=
 
 end SupportedOn
 
-/-- The derived support condition is the corresponding degreewise cohomology condition. -/
-@[simp, stacks 06UQ "derived module support membership"]
-theorem isSupportedOn_iff (K : ModuleDerived X) (T : Set X) :
-    IsSupportedOn K T ↔
-      ∀ i : ℤ, RingedSpace.moduleSupportedOn T
-        ((DerivedCategory.homologyFunctor X.Modules i).obj K) := sorry
-
 end AlgebraicGeometry.RingedSpace.ModuleDerived

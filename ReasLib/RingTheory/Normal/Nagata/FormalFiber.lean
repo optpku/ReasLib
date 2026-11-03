@@ -26,25 +26,4 @@ universe u
 
 namespace NagataRing
 
-/-- Lemma 15.52.4 (Tag 0BJ0): a Noetherian local ring is Nagata exactly when its formal fibers
-are geometrically reduced. -/
-@[stacks 0BJ0 "Nagata formal-fiber criterion"]
-theorem iff_geometricallyReducedFormalFibers
-    (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] :
-    NagataRing A ↔
-      FieldAlgebraProperty.geometricallyReduced.HoldsOnFormalFibers A := sorry
-
-/-- A Nagata local ring has geometrically reduced formal fibers. -/
-@[stacks 0BJ0 "Nagata rings have geometrically reduced formal fibers"]
-theorem geometricallyReducedFormalFibers
-    (A : Type u) [CommRing A] [IsLocalRing A] [NagataRing A] :
-    FieldAlgebraProperty.geometricallyReduced.HoldsOnFormalFibers A := sorry
-
-/-- A Noetherian local ring with geometrically reduced formal fibers is Nagata. -/
-@[stacks 0BJ0 "construct a Nagata ring from its formal fibers"]
-theorem of_geometricallyReducedFormalFibers
-    (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    (hA : FieldAlgebraProperty.geometricallyReduced.HoldsOnFormalFibers A) :
-    NagataRing A := sorry
-
 end NagataRing

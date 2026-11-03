@@ -36,15 +36,4 @@ variable [HasSheafify (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}]
 variable [HasExt (Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u})]
 variable [HasInjectiveResolutions X.Modules]
 
-/-- Forgetting the `Γ(U, 𝒪_X)`-module structure on module cohomology over an
-open subset recovers the cohomology object of the underlying additive sheaf. -/
-@[stacks 01F1 "underlying module cohomology on an open"]
-theorem moduleCohomologyAtOpenForget_obj_eq_underlyingSheafCohomology
-    (U : Opens X.carrier) (F : X.Modules) (p : ℕ) :
-    (forget₂ (ModuleCat (sectionsRingOnOpen X U)) AddCommGrpCat.{u}).obj
-        (moduleCohomologyAtOpen U F p) =
-      ((moduleUnderlyingSheaf X).obj F).H' p U := sorry
-
-
-
 end AlgebraicGeometry.RingedSpace

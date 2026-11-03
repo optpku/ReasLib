@@ -19,13 +19,4 @@ slice from the cover-wise predicate.
 
 open CategoryTheory
 
-@[stacks 09BD]
-#check @CategoryTheory.Sheaf.DerivedRestriction.locallyRepresentedAt_terminal_of_isBoundedFiniteProjective
-
-#check @CategoryTheory.Sheaf.DerivedRestriction.IsRepresentedOn
-#check @CategoryTheory.Sheaf.DerivedRestriction.IsLocallyRepresentedAt
-#check @CategoryTheory.Sheaf.DerivedRestriction.locallyRepresentedAt_of_isBoundedFiniteProjective
-#check @CategoryTheory.Sheaf.DerivedRestriction.isRepresentedOn_iff
-#check @CategoryTheory.Sheaf.DerivedRestriction.isLocallyRepresentedAt_iff
-
 end

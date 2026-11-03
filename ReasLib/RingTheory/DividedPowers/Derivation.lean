@@ -39,30 +39,7 @@ namespace IsCompatibleWith
 
 variable {gamma : DividedPowers I} {d : Derivation R A A}
 
-/-- The zero derivation is compatible with every divided-power structure. -/
-instance zero (gamma : DividedPowers I) :
-    gamma.IsCompatibleWith (0 : Derivation R A A) where
-  d_dpow := sorry
-
-/-- Compatibility evaluated at an explicitly positive index. -/
-theorem d_dpow_of_pos [h : gamma.IsCompatibleWith d]
-    {n : ℕ} (hn : 0 < n) {x : A} (hx : x ∈ I) :
-    d (gamma.dpow n x) = d x * gamma.dpow (n - 1) x := sorry
-
 end IsCompatibleWith
-
-/-- The compatibility typeclass is equivalent to its successor-index formula. -/
-theorem isCompatibleWith_iff (gamma : DividedPowers I) (d : Derivation R A A) :
-    gamma.IsCompatibleWith d ↔
-      ∀ (n : ℕ) (x : A), x ∈ I →
-        d (gamma.dpow (n + 1) x) = d x * gamma.dpow n x := sorry
-
-/-- The compatibility typeclass is equivalent to the divided-power compatibility formula
-at every positive natural index. -/
-theorem isCompatibleWith_iff_pos (gamma : DividedPowers I) (d : Derivation R A A) :
-    gamma.IsCompatibleWith d ↔
-      ∀ (n : ℕ) (x : A), 0 < n → x ∈ I →
-        d (gamma.dpow n x) = d x * gamma.dpow (n - 1) x := sorry
 
 end DividedPowers
 
@@ -107,17 +84,6 @@ variable {f δ M}
 /-- Evaluate a divided-power derivation on an element of its source ring. -/
 def apply (D : DividedPowerDerivation f δ M) : B → M :=
   fun b ↦ D.toDerivation b
-
-/-- A divided-power derivation vanishes on the base ring and satisfies divided-power
-compatibility at every positive natural index on the divided-power ideal. -/
-theorem spec (D : DividedPowerDerivation f δ M) :
-    (∀ a : A, D.apply (f a) = 0) ∧
-      (∀ (n : ℕ) (x : B), 0 < n → x ∈ J →
-        D.apply (δ.dpow n x) = δ.dpow (n - 1) x • D.apply x) := sorry
-
-/-- Two divided-power derivations are equal when their underlying maps agree pointwise. -/
-theorem ext {D₁ D₂ : DividedPowerDerivation f δ M}
-    (h : ∀ b : B, D₁.apply b = D₂.apply b) : D₁ = D₂ := sorry
 
 end DividedPowerDerivation
 

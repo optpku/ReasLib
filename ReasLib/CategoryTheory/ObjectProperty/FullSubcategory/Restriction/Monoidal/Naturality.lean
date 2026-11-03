@@ -31,11 +31,4 @@ variable {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
 variable {P : ObjectProperty C} {Q : ObjectProperty D}
 variable [P.IsMonoidal] [Q.IsMonoidal]
 
-/-- Restriction to full monoidal subcategories preserves monoidal natural transformations. -/
-@[stacks 001D "restriction of a monoidal natural transformation"]
-instance natTransIsMonoidal {F G : C ⥤ D} [F.Monoidal] [G.Monoidal]
-    (hF : P ≤ Q.inverseImage F) (hG : P ≤ Q.inverseImage G)
-    (α : F ⟶ G) [NatTrans.IsMonoidal α] :
-    NatTrans.IsMonoidal (natTrans hF hG α) := sorry
-
 end CategoryTheory.ObjectProperty.FullSubcategory.restrict

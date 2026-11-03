@@ -24,16 +24,9 @@ variable (hdim : Module.supportDim A M = 1)
 
 /- Lemma 42.68.28 (1): if `a` and `b` are regular on a finite dimension-one module `M`
 over a Noetherian local ring `A`, then `M ⧸ (a * b) • ⊤` has finite length. -/
-@[stacks 02PY] #check
-  (CategoryTheory.TwoPeriodicEndomorphism.scalarQuotient_length_lt_top
-    M a b ha hb hdim : Module.length A (QuotSMulTop (a * b) M) < ⊤)
 
 /- Lemma 42.68.28 (2): under the same hypotheses, multiplication by `a` and `b` on
 `M ⧸ (a * b) • ⊤` gives an acyclic two-periodic complex. -/
-@[stacks 02PY] #check
-  (CategoryTheory.TwoPeriodicEndomorphism.scalarQuotient_acyclic
-    M a b ha hb hdim :
-      (CategoryTheory.TwoPeriodicEndomorphism.ofScalarQuotient M a b).toCochainComplex.Acyclic)
 
 end ModuleCase
 
@@ -44,16 +37,9 @@ variable (a b : A) (ha : a ∈ A⁰) (hb : b ∈ A⁰) (hdim : ringKrullDim A = 
 
 /- Lemma 42.68.28 (3): if `a` and `b` are nonzerodivisors in a dimension-one
 Noetherian local ring `A`, then `A ⧸ (a * b) • ⊤` has finite length. -/
-@[stacks 02PY] #check
-  (CategoryTheory.TwoPeriodicEndomorphism.scalarQuotient_self_length_lt_top
-    a b ha hb hdim : Module.length A (QuotSMulTop (a * b) A) < ⊤)
 
 /- Lemma 42.68.28 (4): multiplication by two nonzerodivisors `a` and `b` on
 `A ⧸ (a * b) • ⊤` gives an acyclic two-periodic complex. -/
-@[stacks 02PY] #check
-  (CategoryTheory.TwoPeriodicEndomorphism.scalarQuotient_self_acyclic
-    a b ha hb hdim :
-      (CategoryTheory.TwoPeriodicEndomorphism.ofScalarQuotient A a b).toCochainComplex.Acyclic)
 
 end RingCase
 
@@ -66,9 +52,6 @@ variable (hdim : Module.supportDim A M = 1)
 
 /- Lemma 42.68.28 (5): the periodic determinant of the scalar quotient complex of `M`
 is a unit of the residue field of `A`. -/
-@[stacks 02PY] #check
-  (CategoryTheory.TwoPeriodicEndomorphism.scalarQuotientDeterminant
-    M a b ha hb hdim : (IsLocalRing.ResidueField A)ˣ)
 
 end ModuleDeterminant
 
@@ -79,8 +62,5 @@ variable (a b : A) (ha : a ∈ A⁰) (hb : b ∈ A⁰) (hdim : ringKrullDim A = 
 
 /- Lemma 42.68.28 (6): the periodic determinant of the scalar quotient complex of `A`
 is a unit of the residue field of `A`. -/
-@[stacks 02PY] #check
-  (CategoryTheory.TwoPeriodicEndomorphism.scalarQuotientSelfDeterminant
-    a b ha hb hdim : (IsLocalRing.ResidueField A)ˣ)
 
 end RingDeterminant

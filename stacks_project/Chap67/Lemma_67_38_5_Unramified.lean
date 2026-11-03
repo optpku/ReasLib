@@ -27,15 +27,4 @@ universe u v
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.UnramifiedAt :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (x : Points X), Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.unramifiedAt_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (x : Points X),
-    UnramifiedAt f x ↔
-      ∃ (X' : AlgebraicSpace S) (i : X' ⟶ X),
-        IsOpenImmersion i ∧ x ∈ Set.range (Points.map i) ∧ Unramified (i ≫ f))
-
 end AlgebraicGeometry.AlgebraicSpace

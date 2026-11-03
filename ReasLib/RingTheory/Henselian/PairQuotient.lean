@@ -25,11 +25,3 @@ universe u
 
 variable {A : Type u} [CommRing A]
 
-/-- Lemma 15.11.9 (Stacks `0DYD`): for `I ≤ J`, the pair `(A, J)` is henselian exactly when
-`(A, I)` and the quotient pair `(A ⧸ I, J / I)` are henselian. -/
-@[stacks 0DYD]
-theorem henselianRing_iff_henselianRing_and_quotient_henselianRing
-    (I J : Ideal A) (hIJ : I ≤ J) :
-    HenselianRing A J ↔
-      HenselianRing A I ∧
-        HenselianRing (A ⧸ I) (J.map (Ideal.Quotient.mk I)) := sorry

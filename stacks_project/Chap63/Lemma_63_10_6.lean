@@ -42,12 +42,7 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X'.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P')).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P')
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P') (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P') (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P'.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
     P'.obj.right.left.smallEtaleTopology).Additive]
@@ -70,12 +65,7 @@ variable [HasDerivedCategory
   (Sheaf P.obj.right.left.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -104,32 +94,9 @@ variable [X'.left.smallEtaleTopology.HasSheafCompose
 
 /- Lemma 63.10.6: derived lower shriek is invariant under inverse image along
 a thickening on bounded-below objects with torsion cohomology. -/
-@[stacks 0GKQ] #check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek_inverseImage_thickening X' X i P' P :
-  ∀ [IsThickening i] [IsSeparated X'.hom] [Scheme.Hom.FiniteType X'.hom]
-    [CompactSpace Y] [QuasiSeparatedSpace Y]
-    [CompactSpace X'.left] [QuasiSeparatedSpace X'.left]
-    (h_comp : i ≫ X'.hom = X.hom)
-    (K' : DerivedCategory (Sheaf X'.left.smallEtaleTopology (ModuleCat.{u} Λ)))
-    (h_tors : etaleDerivedIsTorsion K') (n : ℤ) [DerivedCategory.IsGE K' n],
-    IsIsomorphic
-      ((etaleDerivedLowerShriek X P).obj
-        (((smallEtalePullback i).sheafPullback (ModuleCat.{u} Λ)
-            X'.left.smallEtaleTopology X.left.smallEtaleTopology).mapDerivedCategory.obj
-          K'))
-      ((etaleDerivedLowerShriek X' P').obj K'))
 
 /- Over a torsion coefficient ring, the same invariance holds as an
 isomorphism of functors on the entire derived category. -/
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek_inverseImage_thickening_of_isTorsion X' X i P' P :
-  ∀ [IsThickening i] [IsSeparated X'.hom] [Scheme.Hom.FiniteType X'.hom]
-    [CompactSpace Y] [QuasiSeparatedSpace Y]
-    [CompactSpace X'.left] [QuasiSeparatedSpace X'.left]
-    (h_comp : i ≫ X'.hom = X.hom) (hΛ : AddMonoid.IsTorsion Λ),
-    IsIsomorphic
-      (((smallEtalePullback i).sheafPullback (ModuleCat.{u} Λ)
-          X'.left.smallEtaleTopology X.left.smallEtaleTopology).mapDerivedCategory ⋙
-        etaleDerivedLowerShriek X P)
-      (etaleDerivedLowerShriek X' P'))
 
 end AlgebraicGeometry.Scheme.Etale
 

@@ -30,28 +30,9 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 /- Derived global sections over an affine base. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.globalSectionsOver :
-  ∀ {A : Type u} [CommRing A]
-    {X : AlgebraicSpace (Spec (CommRingCat.of A))},
-    (X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A))))) →
-      ModuleDerived X ⥤ DerivedCategory (ModuleCat.{u} A))
 
 /- The defining functor equation for derived global sections over an affine base. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.globalSectionsOver_def :
-  ∀ {A : Type u} [CommRing A]
-    {X : AlgebraicSpace (Spec (CommRingCat.of A))}
-    (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A))))),
-    globalSectionsOver f =
-      moduleDerivedGlobalSections X ⋙
-        CategoryTheory.ModuleCat.derivedRestrictionOfScalars (Hom.globalSectionsMap f))
 
 /- The object equation for derived global sections over an affine base. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.globalSectionsOver_obj :
-  ∀ {A : Type u} [CommRing A]
-    {X : AlgebraicSpace (Spec (CommRingCat.of A))}
-    (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A))))) (E : ModuleDerived X),
-    (globalSectionsOver f).obj E =
-      (CategoryTheory.ModuleCat.derivedRestrictionOfScalars (Hom.globalSectionsMap f)).obj
-        ((moduleDerivedGlobalSections X).obj E))
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

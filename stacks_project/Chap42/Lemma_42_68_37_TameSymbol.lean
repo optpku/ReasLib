@@ -19,5 +19,4 @@ variable (A : Type u) (K : Type v) [CommRing A] [IsDomain A]
 
 /- The usual tame symbol of a discrete valuation ring is the residue of its signed
 valuation-zero ratio, bundled as a bimultiplicative map. -/
-#check (DVR.TameSymbol.value A K :
-  Kˣ →* (Kˣ →* (IsLocalRing.ResidueField A)ˣ))
+

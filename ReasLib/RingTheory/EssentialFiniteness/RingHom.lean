@@ -24,15 +24,4 @@ namespace RingHom.EssFinitePresentation
 
 variable {R : Type u} {S : Type v} {T : Type w} [CommRing R] [CommRing S] [CommRing T]
 
-/-- Composition of essentially finitely presented ring homomorphisms is essentially finitely
-presented. -/
-theorem comp {f : R →+* S} {g : S →+* T} (hf : f.EssFinitePresentation)
-    (hg : g.EssFinitePresentation) : (g.comp f).EssFinitePresentation := sorry
-
-/-- Essential finite presentation is stable under composition of ring homomorphisms. -/
-theorem stableUnderComposition : RingHom.StableUnderComposition RingHom.EssFinitePresentation := sorry
-
-/-- Essential finite presentation is stable under base change of ring homomorphisms. -/
-theorem isStableUnderBaseChange : RingHom.IsStableUnderBaseChange RingHom.EssFinitePresentation := sorry
-
 end RingHom.EssFinitePresentation

@@ -28,22 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.RelativeHom
 
-/-- For a flat proper morphism of finite presentation and a separated morphism
-of finite presentation, relatively ample invertible modules on the two spaces
-and a numerical polynomial determine a numerical relative-Hom locus, polarized
-by their external tensor product, represented by one separated morphism of
-finite presentation over the base. -/
-theorem morNumericalHilbert_exists_separated_finitePresentation
-    {S : Scheme.{u}} {Y B X : AlgebraicSpace S} (y : Y ⟶ B) (x : X ⟶ B)
-    [Flat y] [Proper y] [FinitePresentation y] [Separated x] [FinitePresentation x]
-    (N : Y.Modules) (L : X.Modules) [isInvertibleObject N] [isInvertibleObject L]
-    [AlgebraicGeometry.AlgebraicSpace.RelativelyAmple y N]
-    [AlgebraicGeometry.AlgebraicSpace.RelativelyAmple x L]
-    (P : ℤ → ℤ) (hP : IsNumericalPolynomial P) :
-    ∃ (Q : AlgebraicSpace S) (π : Q ⟶ B),
-      Separated π ∧ FinitePresentation π ∧
-        Nonempty
-          ((morNumericalHilbert y x (Modules.externalTensorProduct y x N L) P).toFunctor ≅
-            yonedaOver π) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.RelativeHom

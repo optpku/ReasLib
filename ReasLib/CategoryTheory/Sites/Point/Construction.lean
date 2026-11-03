@@ -50,27 +50,6 @@ def IsPointFiber [HasTerminal C] [HasPullbacks C]
     (J : GrothendieckTopology C) (u : C ⥤ Type w) : Prop :=
   CofilteredElementsCondition u ∧ coversLift J u
 
-/-- The fiber functor of a site point satisfies the cover-lifting condition. -/
-theorem coversLift_of_point (p : GrothendieckTopology.Point.{w} J) :
-    coversLift J p.fiber := sorry
-
-/-- The concrete terminal-object and pullback condition makes the category of elements
-cofiltered. -/
-theorem isCofiltered_elements_of_condition [HasTerminal C] [HasPullbacks C]
-    {u : C ⥤ Type w} (hu : CofilteredElementsCondition u) :
-    IsCofiltered u.Elements := sorry
-
-/-- The fiber functor of a site point satisfies the terminal-object and pullback part of the
-concrete point-fiber condition. -/
-theorem cofilteredElementsCondition_of_point [HasTerminal C] [HasPullbacks C]
-    (p : GrothendieckTopology.Point.{w} J) :
-    CofilteredElementsCondition p.fiber := sorry
-
-/-- A site point fiber satisfies the reusable concrete point-fiber condition. -/
-theorem isPointFiber_of_point [HasTerminal C] [HasPullbacks C]
-    (p : GrothendieckTopology.Point.{w} J) :
-    IsPointFiber J p.fiber := sorry
-
 section
 
 variable [HasFiniteLimits C]
@@ -84,19 +63,6 @@ noncomputable def ofCoversLift
   isCofiltered := Functor.isCofiltered_elements u
   initiallySmall := initiallySmall_of_essentiallySmall u.Elements
   jointly_surjective := h
-
-/-- The fiber of `ofCoversLift` is the functor used in its construction. -/
-@[simp]
-theorem ofCoversLift_fiber
-    (u : C ⥤ Type (max u v)) [PreservesFiniteLimits u] (h : coversLift J u) :
-    (ofCoversLift u h).fiber = u := sorry
-
-/-- A `Type`-valued functor on a site with finite limits underlies a site point
-exactly when it preserves finite limits and lifts elements along covering sieves. -/
-@[stacks 00YC]
-theorem exists_iff (u : C ⥤ Type (max u v)) :
-    (∃ p : GrothendieckTopology.Point.{max u v} J, p.fiber = u) ↔
-      PreservesFiniteLimits u ∧ coversLift J u := sorry
 
 end
 

@@ -23,11 +23,6 @@ universe uBase vBase uTotal vTotal
 
 namespace CategoryTheory.BasedCategory
 
-/-- Fibredness is closed under the canonical bicategorical equivalences of `BasedCategory C`. -/
-instance isFibered.isClosedUnderEquivalences
-    (C : Type uBase) [Category.{vBase} C] :
-    (isFibered C :
-      ObjectProperty (BasedCategory.{vTotal, uTotal} C)).IsClosedUnderEquivalences := sorry
 /- Proof strategy: transport the property with `BasedCategory.Equivalence.isFibered_iff`. -/
 
 end CategoryTheory.BasedCategory

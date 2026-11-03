@@ -29,18 +29,4 @@ namespace DualNumber.Periodic
 
 variable (k : Type u) [Field k]
 
-/-- Every term of the periodic dual-number resolution is projective. -/
-@[stacks 0A5Q "projective terms in the periodic resolution"]
-instance termProjective (n : ℕ) : Projective ((complex k).X n) := sorry
-
-/-- The residue module over the dual numbers of a field is not projective. -/
-@[stacks 0A5Q "the dual-number residue module is not projective"]
-theorem residueModule_not_projective : ¬ Projective (residueModule k) := sorry
-
-/-- Example 15.69.3: the residue module over the dual numbers of a field has infinite projective
-dimension. -/
-@[stacks 0A5Q "Example 15.69.3"]
-theorem residueModule_projectiveDimension_eq_top :
-    projectiveDimension (residueModule k) = ⊤ := sorry
-
 end DualNumber.Periodic

@@ -38,18 +38,8 @@ smooth if and only if for every surjection `f : B ⟶ A` the comparison
 `NatTrans.liftPair η f : F.obj B → F.obj A × G.obj B` is surjective onto pairs
 `(x, y)` satisfying `η.app A x = G.map f y`. This is analogous to the
 characterization in Remark 90.8.3 and to Schlessinger's Definition 2.2. -/
-@[stacks 06HJ] #check (CategoryTheory.BasedFunctor.isSmooth_ofTypeValuedMap_iff :
-  ∀ {F G : ArtinianLocalAlgCat Λ k ⥤ Type v} (η : F ⟶ G),
-    IsSmooth (CofiberedCategoryOver.Groupoids.toBasedFunctor (Functor.ofTypeValuedMap η)) ↔
-      NatTrans.IsSmooth η)
 
 /- Stacks smoothness of `ofTypeValuedMap η` is equivalent to the fibre-product
 surjectivity of `NatTrans.liftPair η f` along every surjection `f : B ⟶ A`. -/
-#check (CategoryTheory.BasedFunctor.isSmooth_ofTypeValuedMap_iff_liftPair :
-  ∀ {F G : ArtinianLocalAlgCat Λ k ⥤ Type v} (η : F ⟶ G),
-    IsSmooth (CofiberedCategoryOver.Groupoids.toBasedFunctor (Functor.ofTypeValuedMap η)) ↔
-      ∀ {B A : ArtinianLocalAlgCat Λ k} (f : B ⟶ A), Function.Surjective f.hom →
-        ∀ (x : F.obj A) (y : G.obj B), η.app A x = G.map f y →
-          ∃ x' : F.obj B, NatTrans.liftPair η f x' = (x, y))
 
 end CategoryTheory.BasedFunctor

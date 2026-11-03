@@ -14,19 +14,8 @@ import StacksCheckRecall
 /-! Lemma 17.28.12 (08RU): a commutative square of ringed spaces determines a canonical
 comparison f^* Ω[X/S] ⟶ Ω[X'/S']; its adjoint sends d[X/S](t) to d[X'/S'](f^♯ t), and this
 property uniquely characterizes the comparison. -/
-@[stacks 08RU]
-#check @AlgebraicGeometry.RingedSpace.Hom.Differentials.comparison
 
 #check @AlgebraicGeometry.RingedSpace.Hom.Differentials.comparisonSection
 
-#check @AlgebraicGeometry.RingedSpace.Hom.Differentials.comparisonDerivation
-
-#check @AlgebraicGeometry.RingedSpace.Hom.Differentials.comparisonAdjoint
-
 #check @AlgebraicGeometry.RingedSpace.Hom.Differentials.IsComparison
 
-#check @AlgebraicGeometry.RingedSpace.Hom.Differentials.comparison_d
-
-#check @AlgebraicGeometry.RingedSpace.Hom.Differentials.eq_comparison
-
-#check @AlgebraicGeometry.RingedSpace.Hom.Differentials.existsUnique_comparison

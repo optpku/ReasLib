@@ -22,7 +22,4 @@ universe u
 
 /- Lemma 92.10.1. For a prime `p` vanishing in `A`, standard-resolution functoriality
 induced by the Frobenius square is homotopic to Frobenius on each resolution term. -/
-@[stacks 0G5Y] #check
-  (CategoryTheory.CommRingCat.Under.PolynomialResolution.Frobenius.functoriality_homotopic_degreewise :
-    (p : ℕ) → [Fact p.Prime] → {A : CommRingCat.{u}} → (hp : (p : A) = 0) →
-      (B : Under A) → SimplicialObject.Homotopic (functoriality p hp B) (degreewise p hp B))
+

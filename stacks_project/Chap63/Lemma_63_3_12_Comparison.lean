@@ -48,21 +48,10 @@ variable [IsSeparated f] [LocallyOfFiniteType f]
 variable [IsSeparated f'] [LocallyOfFiniteType f']
 
 /- The compact-support comparison retains its functorial type. -/
-#check (AlgebraicGeometry.Scheme.Etale.etaleLowerShriekBaseChange f g f' g' h_cart :
-  etaleLowerShriek f ⋙ etaleAbelianSheafPullback g ⟶
-    etaleAbelianSheafPullback g' ⋙ etaleLowerShriek f')
 
 /- Its component is a morphism of abelian sheaves on the new base. -/
-#check (AlgebraicGeometry.Scheme.Etale.etaleLowerShriekBaseChange_app f g f' g' h_cart :
-  ∀ (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}),
-    (etaleAbelianSheafPullback g).obj ((etaleLowerShriek f).obj F) ⟶
-      (etaleLowerShriek f').obj ((etaleAbelianSheafPullback g').obj F))
 
 /- The compact-support comparison restricts the ordinary base-change mate. -/
-#check (AlgebraicGeometry.Scheme.Etale.etaleLowerShriekBaseChange_ι f g f' g' h_cart :
-  etaleLowerShriekBaseChange f g f' g' h_cart ≫
-      whiskerLeft (etaleAbelianSheafPullback g') (etaleLowerShriekι f') =
-    etaleLowerShriekBaseChangeToPushforward f g f' g' h_cart)
 
 end AlgebraicGeometry.Scheme.Etale
 

@@ -30,12 +30,4 @@ universe u
 a finitely presented module F, and an invertible module L relatively ample on X/B,
 the fixed Hilbert Quot locus is represented by one morphism π : Q ⟶ B that is
 both separated and of finite presentation. -/
-@[stacks 0DPD] #check
-  (AlgebraicGeometry.AlgebraicSpace.Quot.quotHilbert_exists_separated_finitePresentation :
-    ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-      [FinitePresentation f] [Separated f] (F L : X.Modules)
-      [F.IsQuasicoherent] [F.IsFinitePresentation] [isInvertibleObject L]
-      [AlgebraicGeometry.AlgebraicSpace.RelativelyAmple f L] (P : ℤ → ℤ),
-      ∃ (Q : AlgebraicSpace S) (π : Q ⟶ B),
-        Separated π ∧ FinitePresentation π ∧
-          Nonempty ((Quot.quotHilbert f F L P).toFunctor ≅ yonedaOver π))
+

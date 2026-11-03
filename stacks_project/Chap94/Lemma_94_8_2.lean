@@ -32,45 +32,16 @@ namespace AlgebraicGeometry
 representable by an algebraic space over `S` if and only if `X` is fibred in
 setoids and the presheaf `U ↦ Ob(X_U)/≅`, identified with
 `Functor.fiberIsoClassPresheaf X.p`, is an algebraic space. -/
-@[stacks 02ZX]
-#check (AlgebraicGeometry.IsRepresentableByAlgebraicSpace.iff_inSetoids_and_fiberClasses :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S),
-    IsRepresentableByAlgebraicSpace X ↔
-      Functor.IsFibered.InSetoids X.p ∧
-        ∃ F : AlgebraicSpace S,
-          Nonempty
-            (Functor.fiberIsoClassPresheaf X.p ≅
-              F.functorOfPoints ⋙ uliftFunctor.{u + 1, u}))
 
 /- A category fibred in groupoids representable by an algebraic space is fibred in
 setoids. -/
-#check (AlgebraicGeometry.IsRepresentableByAlgebraicSpace.inSetoids :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    (hX : IsRepresentableByAlgebraicSpace X),
-    Functor.IsFibered.InSetoids X.p)
 
 /- The fiberwise-isomorphism-class presheaf of a category fibred in groupoids
 representable by an algebraic space is naturally isomorphic, after universe lift, to
 the functor of points of some algebraic space. -/
-#check (AlgebraicGeometry.IsRepresentableByAlgebraicSpace.fiberClasses :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    (hX : IsRepresentableByAlgebraicSpace X),
-    ∃ F : AlgebraicSpace S,
-      Nonempty
-        (Functor.fiberIsoClassPresheaf X.p ≅
-          F.functorOfPoints ⋙ uliftFunctor.{u + 1, u}))
 
 /- A category fibred in groupoids is representable by an algebraic space once it is
 fibred in setoids and its fiberwise-isomorphism-class presheaf matches an algebraic
 space after universe lift. -/
-#check (AlgebraicGeometry.IsRepresentableByAlgebraicSpace.of_inSetoids_of_fiberClasses :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    (hSetoids : Functor.IsFibered.InSetoids X.p)
-    (hClasses :
-      ∃ F : AlgebraicSpace S,
-        Nonempty
-          (Functor.fiberIsoClassPresheaf X.p ≅
-            F.functorOfPoints ⋙ uliftFunctor.{u + 1, u})),
-    IsRepresentableByAlgebraicSpace X)
 
 end AlgebraicGeometry

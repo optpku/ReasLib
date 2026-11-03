@@ -24,16 +24,4 @@ universe u
 
 /- Lemma 98.3.1: the functor `p : ℱ_{X, k, x0} ⟶ ArtinianLocalAlgCat Λ k`
 defined above is a predeformation category. -/
-@[stacks 07T5] #check
-  (AlgebraicGeometry.GroupoidsOver.Predeformation.instIsPredeformationCategory_predeformationFunctor :
-    ∀ {S : Scheme.{u}} [IsLocallyNoetherian S] {Λ k : Type u}
-      [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
-      (X : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u} (Over S))
-      (openImmersion : Spec (CommRingCat.of Λ) ⟶ S) [IsOpenImmersion openImmersion]
-      (kToS : Spec (CommRingCat.of k) ⟶ S) [LocallyOfFiniteType kToS]
-      (h_factor :
-        Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ openImmersion = kToS)
-      (x0 : X.p.Fiber (Over.mk kToS)),
-      CategoryTheory.Functor.IsPredeformationCategory
-        (AlgebraicGeometry.GroupoidsOver.Predeformation.predeformationFunctor
-          X openImmersion kToS h_factor x0))
+

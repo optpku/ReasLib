@@ -35,22 +35,6 @@ given any commutative solid diagram `Spec(K) ⟶ X` over `Spec(A) ⟶ Y` where `
 is a valuation ring with field of fractions `K`, there exists a dotted arrow
 `Spec(A) ⟶ X`, i.e., `f` satisfies the existence part of the valuative
 criterion as in Schemes, Definition 26.20.3. -/
-@[stacks 0A3Y]
-#check (AlgebraicGeometry.AlgebraicSpace.UniversallyClosed.existence_tfae :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [QuasiCompact f] [Separated f],
-    List.TFAE [UniversallyClosed f, ValuativeCriterion.Existence f,
-      ∀ sq : ValuativeCommSq f, sq.commSq.HasLift])
-
-#check (AlgebraicGeometry.AlgebraicSpace.UniversallyClosed.iff_hasLift :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [QuasiCompact f] [Separated f],
-    UniversallyClosed f ↔ ∀ sq : ValuativeCommSq f, sq.commSq.HasLift)
-
-#check (AlgebraicGeometry.AlgebraicSpace.UniversallyClosed.hasLift :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
-      [QuasiCompact f] [Separated f] [UniversallyClosed f] (sq : ValuativeCommSq f),
-    sq.commSq.HasLift)
 
 end UniversallyClosed
 

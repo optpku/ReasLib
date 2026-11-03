@@ -31,19 +31,4 @@ namespace Module
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M]
 
-/-- The Auslander--Buchsbaum formula with an explicit natural projective-dimension value. -/
-@[stacks 090V "Auslander--Buchsbaum formula with explicit projective dimension"]
-theorem auslanderBuchsbaum {d : ℕ}
-    (hpd : projectiveDimension (ModuleCat.of R M) = d) :
-    moduleDepth R R = d + moduleDepth R M := sorry
-
-/-- Finite projective dimension of a finite nonzero module has a natural value satisfying the
-Auslander--Buchsbaum formula. -/
-@[stacks 090V "finite-projective-dimension Auslander--Buchsbaum formula"]
-theorem exists_auslanderBuchsbaum [Nontrivial M]
-    (h_finite : projectiveDimension (ModuleCat.of R M) ≠ ⊤) :
-    ∃ d : ℕ,
-      projectiveDimension (ModuleCat.of R M) = d ∧
-        moduleDepth R R = d + moduleDepth R M := sorry
-
 end Module

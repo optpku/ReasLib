@@ -41,13 +41,4 @@ def IsZeroAbove (M N : ModuleCat R) (n : ℕ) : Prop :=
 def EventuallyIsZero (M N : ModuleCat R) : Prop :=
   ∃ n : ℕ, IsZeroAbove M N n
 
-/-- Increasing a Tor-vanishing bound preserves the vanishing condition. -/
-theorem IsZeroAbove.mono {M N : ModuleCat R} {n m : ℕ}
-    (h : IsZeroAbove M N n) (hnm : n ≤ m) :
-    IsZeroAbove M N m := sorry
-
-/-- A specified Tor-vanishing bound gives eventual Tor vanishing. -/
-theorem IsZeroAbove.eventually {M N : ModuleCat R} {n : ℕ}
-    (h : IsZeroAbove M N n) : EventuallyIsZero M N := sorry
-
 end CategoryTheory.ModuleCat.Tor

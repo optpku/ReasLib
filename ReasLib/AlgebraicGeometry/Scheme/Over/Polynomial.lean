@@ -56,32 +56,10 @@ def ofVector (U : X.Opens) (ι : Type u) (v : ι → Γ(U.toScheme, ⊤)) : Obje
   isAffineSpace := ⟨ι, ⟨CategoryTheory.Iso.refl _⟩⟩
   w := AffineSpace.homOfVector_over (U.toScheme ↘ Spec R) v
 
-/-- The open subscheme of the object constructed from a family of global sections. -/
-theorem ofVector_U (U : X.Opens) (ι : Type u) (v : ι → Γ(U.toScheme, ⊤)) :
-    (ofVector U ι v : Object R X).U = U := sorry
-
-/-- The affine-space vertex of the object constructed from a family of global sections. -/
-theorem ofVector_A (U : X.Opens) (ι : Type u) (v : ι → Γ(U.toScheme, ⊤)) :
-    (ofVector U ι v : Object R X).A = 𝔸(ι; Spec R) := sorry
-
-/-- The morphism from the open subscheme in the object constructed from a family of
-global sections to its affine-space vertex. -/
-theorem ofVector_toAffine (U : X.Opens) (ι : Type u) (v : ι → Γ(U.toScheme, ⊤)) :
-    (ofVector U ι v).toAffine = AffineSpace.homOfVector (U.toScheme ↘ Spec R) v := sorry
-
 /-- The commuting square associated to an object. -/
 def commSq (obj : Object R X) :
     CommSq obj.toAffine obj.U.ι obj.toBase (X ↘ Spec R) :=
   ⟨obj.w⟩
-
-/-- The defining properties of an object: its square commutes and its vertex has a
-polynomial-spectrum presentation over `Spec R`. -/
-theorem spec (obj : Object R X) :
-    CommSq obj.toAffine obj.U.ι obj.toBase (X ↘ Spec R) ∧
-      ∃ ι : Type u,
-        Nonempty (CategoryTheory.Over.mk obj.toBase ≅
-          CategoryTheory.Over.mk
-            (Spec.map (CommRingCat.ofHom (MvPolynomial.C : R →+* MvPolynomial ι R)))) := sorry
 
 end Object
 

@@ -35,35 +35,4 @@ namespace IsAbsolutelyFlatRing
 
 variable (R : Type u) [CommRing R]
 
-/-- Absolute flatness is equivalent to flatness of every module in a universe containing the ring. -/
-@[stacks 092B "all modules are flat"]
-theorem iff_forall_module_flat :
-    IsAbsolutelyFlatRing R ↔
-      ∀ (M : Type (max u v)) [AddCommGroup M] [Module R M], Module.Flat R M := sorry
-
-/-- Every module over an absolutely flat ring is flat. -/
-@[stacks 092B "modules over an absolutely flat ring are flat"]
-instance instModuleFlat {M : Type w} [AddCommGroup M] [Module R M]
-    [IsAbsolutelyFlatRing R] : Module.Flat R M := sorry
-
-/-- Every field is an absolutely flat ring. -/
-@[stacks 092B "fields are absolutely flat"]
-instance instField (K : Type v) [Field K] : IsAbsolutelyFlatRing K := sorry
-
-/-- A dependent product of absolutely flat rings is absolutely flat. -/
-@[stacks 092B "products of absolutely flat rings"]
-instance instPi {ι : Type v} (A : ι → Type w) [∀ i, CommRing (A i)]
-    [∀ i, IsAbsolutelyFlatRing (A i)] : IsAbsolutelyFlatRing (∀ i, A i) := sorry
-
-/-- A localization of an absolutely flat ring is absolutely flat.  This is an explicit theorem,
-rather than an instance, because the localized ring does not determine its chosen base ring and
-multiplicative subset. -/
-theorem of_isLocalization (M : Submonoid R) (S : Type v) [CommRing S] [Algebra R S]
-    [IsLocalization M S] [IsAbsolutelyFlatRing R] : IsAbsolutelyFlatRing S := sorry
-
-/-- Every prime localization of an absolutely flat ring is a field. -/
-@[stacks 092F "prime localizations are fields"]
-theorem isField_localizationAtPrime [IsAbsolutelyFlatRing R] (p : PrimeSpectrum R) :
-    IsField (Localization.AtPrime p.asIdeal) := sorry
-
 end IsAbsolutelyFlatRing

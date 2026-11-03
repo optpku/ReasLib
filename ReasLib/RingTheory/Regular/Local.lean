@@ -23,15 +23,4 @@ universe u
 
 namespace IsRegularRing
 
-/-- Regularity of commutative rings is invariant under ring isomorphisms. -/
-@[instance]
-theorem isClosedUnderIsomorphisms :
-    CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms
-      (fun A : CommRingCat.{u} ↦ IsRegularRing A) := sorry
-
-/-- The regular-ring property is local for finite principal-open covers. -/
-@[instance]
-theorem ringPropertyIsLocal :
-    RingPropertyIsLocal (fun A : CommRingCat.{u} ↦ IsRegularRing A) := sorry
-
 end IsRegularRing

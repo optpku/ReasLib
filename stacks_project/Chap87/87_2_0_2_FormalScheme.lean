@@ -72,13 +72,4 @@ instance instCoeHomLegacy (X Y : LocallyTopologicallyRingedSpaceCat.{u}) :
     Coe (Hom X Y) (LocallyTopologicallyRingedSpace.Hom X.toLegacy Y.toLegacy) where
   coe := Hom.toLegacy
 
-/-- The identity morphism retains its identity under the record view. -/
-theorem id_toLegacy (X : LocallyTopologicallyRingedSpaceCat.{u}) :
-    (id X).toLegacy = LocallyTopologicallyRingedSpace.id X.toLegacy := rfl
-
-/-- Composition of supplied morphisms commutes with taking record views. -/
-theorem comp_toLegacy {X Y Z : LocallyTopologicallyRingedSpaceCat.{u}}
-    (f : Hom X Y) (g : Hom Y Z) :
-    (comp f g).toLegacy = LocallyTopologicallyRingedSpace.comp f.toLegacy g.toLegacy := rfl
-
 end AlgebraicGeometry.LocallyTopologicallyRingedSpaceCat

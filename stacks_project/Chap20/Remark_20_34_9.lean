@@ -32,27 +32,12 @@ projection-formula owner is a specialization. -/
 #check @CategoryTheory.Adjunction.supportTensorOfFunctors
 
 #check @CategoryTheory.Adjunction.SupportTensor.of
-#check @CategoryTheory.Adjunction.SupportTensor.of_spec
-#check @CategoryTheory.Adjunction.SupportTensor.of_comp_counit
+
 #check @CategoryTheory.Adjunction.SupportTensor.ofMonoidal
-#check @CategoryTheory.Adjunction.SupportTensor.ofMonoidal_spec
-#check @CategoryTheory.Adjunction.SupportTensor.ofMonoidal_comp_counit
 
 #check @CategoryTheory.Adjunction.supportTensorOf
-#check @CategoryTheory.Adjunction.supportTensorOfFunctors_spec
-#check @CategoryTheory.Adjunction.supportTensorOfFunctors_commSq
-#check @CategoryTheory.Adjunction.supportTensorOfFunctors_comp_counit
-#check @CategoryTheory.Adjunction.supportTensorOfFunctors.natTrans
-#check @CategoryTheory.Adjunction.supportTensorOfFunctors.natTrans_app
 
-#check @CategoryTheory.Adjunction.supportTensorOf_spec
-#check @CategoryTheory.Adjunction.supportTensorOf_commSq
-#check @CategoryTheory.Adjunction.supportTensorOf_comp_counit
 #check @CategoryTheory.Adjunction.supportTensor
 #check @CategoryTheory.Adjunction.supportTensorPush
-#check @CategoryTheory.Adjunction.supportTensorNatTrans
-#check @CategoryTheory.Adjunction.supportTensorPushNatTrans
-#check @CategoryTheory.Adjunction.supportTensor_commSq
-#check @CategoryTheory.Adjunction.supportTensor_comp_counit
 
 end

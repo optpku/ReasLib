@@ -22,9 +22,4 @@ universe u
 
 namespace TopologicalRing.Ideal.IsWeakIdealOfDefinition
 
-/-- A weak ideal of definition in a weakly admissible topological ring defines a henselian pair. -/
-theorem henselianRing {A : Type u} [CommRing A] [TopologicalSpace A]
-    [IsWeaklyAdmissibleRing A] {I : Ideal A}
-    (hI : IsWeakIdealOfDefinition I) : HenselianRing A I := sorry
-
 end TopologicalRing.Ideal.IsWeakIdealOfDefinition

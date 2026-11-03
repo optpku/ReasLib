@@ -30,15 +30,6 @@ variable [HasSheafify U.smallEtaleTopology AddCommGrpCat.{u}]
 variable [HasSheafify T.smallEtaleTopology AddCommGrpCat.{u}]
 variable [HasInjectiveResolutions (Sheaf U.smallEtaleTopology AddCommGrpCat.{u})]
 
-#check (schemeHigherDirectImage f :
-  Sheaf U.smallEtaleTopology AddCommGrpCat.{u} → ℕ →
-    Sheaf T.smallEtaleTopology AddCommGrpCat.{u})
-
-#check (schemeHigherDirectImageMap f :
-  ∀ {G G' : Sheaf U.smallEtaleTopology AddCommGrpCat.{u}}
-    (morphism : G ⟶ G') (n : ℕ),
-      schemeHigherDirectImage f G n ⟶ schemeHigherDirectImage f G' n)
-
 end AlgebraicGeometry.Scheme.Etale
 
 end

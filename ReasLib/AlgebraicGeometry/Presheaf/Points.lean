@@ -57,48 +57,9 @@ def Equivalent {F : (Over S)ᵒᵖ ⥤ Type v} (p q : FieldValuedPoint F) : Prop
     F.map ((Scheme.FieldValuedPoint.toOver S).map i).op p.value =
       F.map ((Scheme.FieldValuedPoint.toOver S).map j).op q.value
 
-/-- Every field-valued section is equivalent to itself. -/
-theorem Equivalent.refl {F : (Over S)ᵒᵖ ⥤ Type v} (p : FieldValuedPoint F) :
-    Equivalent p p := sorry
-
-/-- Natural transformations preserve common-extension equivalence. -/
-theorem Equivalent.map {F G : (Over S)ᵒᵖ ⥤ Type v} {p q : FieldValuedPoint F}
-    (h : Equivalent p q) (f : F ⟶ G) : Equivalent (p.map f) (q.map f) := sorry
-
-/-- Field-valued sections form a setoid under common-extension equivalence. -/
-def equivalentSetoid (F : (Over S)ᵒᵖ ⥤ Type v) : Setoid (FieldValuedPoint F) where
-  r := Equivalent
-  iseqv := sorry
-
-/-- The setoid relation is equality after restriction to a common extension field. -/
-theorem equivalentSetoid_rel_iff {F : (Over S)ᵒᵖ ⥤ Type v}
-    (p q : FieldValuedPoint F) : equivalentSetoid F p q ↔ Equivalent p q := sorry
-
 end FieldValuedPoint
 
-/-- The points of a presheaf are common-extension equivalence classes of
-field-valued sections. -/
-def Points (F : (Over S)ᵒᵖ ⥤ Type v) :=
-  Quotient (FieldValuedPoint.equivalentSetoid F)
-
 namespace Points
-
-/-- The point represented by a field-valued section. -/
-def mk {F : (Over S)ᵒᵖ ⥤ Type v} (p : FieldValuedPoint F) : Points F :=
-  Quotient.mk (FieldValuedPoint.equivalentSetoid F) p
-
-/-- Two representatives give the same point exactly when they agree over a
-common extension field. -/
-theorem mk_eq_mk_iff {F : (Over S)ᵒᵖ ⥤ Type v} (p q : FieldValuedPoint F) :
-    mk p = mk q ↔ FieldValuedPoint.Equivalent p q := sorry
-
-/-- A natural transformation induces a map on points. -/
-def map {F G : (Over S)ᵒᵖ ⥤ Type v} (f : F ⟶ G) : Points F → Points G :=
-  Quotient.map (fun p ↦ p.map f) fun _ _ h ↦ FieldValuedPoint.Equivalent.map h f
-
-/-- The induced map on points applies the natural transformation to a representative. -/
-theorem map_mk {F G : (Over S)ᵒᵖ ⥤ Type v} (f : F ⟶ G) (p : FieldValuedPoint F) :
-    map f (mk p) = mk (p.map f) := sorry
 
 end Points
 

@@ -16,8 +16,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.K0WithSupport
 
-#check (AlgebraicGeometry.Scheme.K0WithSupport.toCoherent :
-  ∀ (X : Scheme.{u}) [IsLocallyNoetherian X] (T : Set X),
-    K0WithSupport X T →+ K0'WithSupport X T)
-
 end AlgebraicGeometry.Scheme.K0WithSupport

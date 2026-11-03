@@ -31,19 +31,5 @@ and assume `P` is stable under composition. For maps `a : F ⟶ G` and
 `b : G ⟶ H` of presheaves on `(Sch/S)_fppf`, if `a` and `b` are
 representable by algebraic spaces and have `P`, then so does `a ≫ b`
 (Stacks `b ∘ a`). -/
-@[stacks 046G] #check
-  (AlgebraicGeometry.AlgebraicSpace.relativeAlgebraicSpaces.isStableUnderComposition :
-    ∀ {S : Scheme.{u}} {P : MorphismProperty (AlgebraicSpace S)}
-      [P.IsStableUnderBaseChange] [P.IsLocalAtTarget (fppfPrecoverage S)]
-      [P.IsStableUnderComposition],
-      (relativeAlgebraicSpaces P).IsStableUnderComposition)
-
-#check (AlgebraicGeometry.AlgebraicSpace.relativeAlgebraicSpaces.comp :
-  ∀ {S : Scheme.{u}} {P : MorphismProperty (AlgebraicSpace S)}
-    [P.IsStableUnderBaseChange] [P.IsLocalAtTarget (fppfPrecoverage S)]
-    [P.IsStableUnderComposition] {F G H : (Over S)ᵒᵖ ⥤ Type u}
-    (a : F ⟶ G) (b : G ⟶ H),
-    relativeAlgebraicSpaces P a → relativeAlgebraicSpaces P b →
-      relativeAlgebraicSpaces P (a ≫ b))
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -29,11 +29,4 @@ variable {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 variable {S : Scheme.{u}} {D : OrderDual I ⥤ AlgebraicSpace S}
 variable [∀ {i i' : I} (h : i ≤ i'), Affine (D.map (homOfLE h))]
 
-/-- The inverse limit of a nonempty directed system of reduced algebraic spaces
-over a scheme with affine transition morphisms is reduced. -/
-@[stacks 0CUI]
-instance isReduced_limit [∀ i : OrderDual I, IsReduced (D.obj i)] :
-    IsReduced (Limits.limit D) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.DirectedAffine

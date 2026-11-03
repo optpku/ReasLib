@@ -13,9 +13,3 @@ open AlgebraicGeometry.AlgebraicSpace.Modules.RestrictToScheme
 universe u
 variable {S : Scheme.{u}} {X : AlgebraicSpace S} {T Z : Over S}
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.RestrictToScheme.extensionCompositePullbackIso :
-    ∀ (g : ofOver Z ⟶ X) (t : T ⟶ Z)
-    (M : X.Modules) [M.IsQuasicoherent],
-    (extension T).obj ((Scheme.Modules.pullback t.left).obj
-      ((Modules.restrictToScheme Z).obj ((Modules.pullback g).obj M))) ≅
-        (Modules.pullback (ofOverMap t ≫ g)).obj M)

@@ -22,16 +22,4 @@ namespace Cardinal
 noncomputable def countableSuccBound (kappa : Cardinal.{u}) : Cardinal.{u} :=
   max (kappa ^ ℵ₀) (Order.succ kappa)
 
-/-- The countable-successor bound is the maximum of the countable power and the successor. -/
-theorem countableSuccBound_eq (kappa : Cardinal.{u}) :
-    countableSuccBound kappa = max (kappa ^ ℵ₀) (Order.succ kappa) := sorry
-
-/-- The countable power of a cardinal is at most its countable-successor bound. -/
-theorem power_le_countableSuccBound (kappa : Cardinal.{u}) :
-    kappa ^ ℵ₀ ≤ countableSuccBound kappa := sorry
-
-/-- The successor of a cardinal is at most its countable-successor bound. -/
-theorem succ_le_countableSuccBound (kappa : Cardinal.{u}) :
-    Order.succ kappa ≤ countableSuccBound kappa := sorry
-
 end Cardinal

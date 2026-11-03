@@ -22,5 +22,4 @@ finitely generated ideals have nonzero annihilator.
 
 -- Lemma 15.15.3: under property `(P)`, a linear map between projective modules is universally
 -- injective if and only if it is injective.
-@[stacks 05GP "Lemma 15.15.3"]
-#check @LinearMap.UniversallyInjective.iff_injective_of_projective_of_annihilator
+

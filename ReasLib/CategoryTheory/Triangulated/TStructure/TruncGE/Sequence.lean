@@ -53,27 +53,6 @@ def ofAntitone (t : TStructure C) (X : C) (p : ℕ → ℤ)
     (hp : Antitone p) : SequentialInverseSystem C :=
   Functor.ofOpSequence (step t X p hp)
 
-/-- The object at `n` in an antitone lower-truncation sequence is the lower
-truncation at `p n`. -/
-@[simp]
-theorem ofAntitone_obj (t : TStructure C) (X : C) (p : ℕ → ℤ)
-    (hp : Antitone p) (n : ℕ) :
-    (ofAntitone t X p hp).obj (op n) = stage t X p n := sorry
-
-/-- The successor map of an antitone lower-truncation sequence is its
-declared truncation comparison. -/
-@[simp]
-theorem ofAntitone_stepMap (t : TStructure C) (X : C) (p : ℕ → ℤ)
-    (hp : Antitone p) (n : ℕ) :
-    (ofAntitone t X p hp).stepMap n = step t X p hp n := sorry
-
-/-- Every transition of an antitone lower-truncation sequence is the direct
-canonical comparison between the corresponding truncation functors. -/
-theorem ofAntitone_transitionMap (t : TStructure C) (X : C)
-    (p : ℕ → ℤ) (hp : Antitone p) {m n : ℕ} (h : m ≤ n) :
-    (ofAntitone t X p hp).transitionMap h =
-      (t.natTransTruncGEOfLE (p n) (p m) (hp h)).app X := sorry
-
 end
 
 end CategoryTheory.Triangulated.TStructure.TruncGE.Sequence

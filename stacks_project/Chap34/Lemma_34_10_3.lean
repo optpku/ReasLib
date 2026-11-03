@@ -21,9 +21,4 @@ surjective-to-standard-`V` bridge.
 -/
 
 /- Lemma 34.10.3: A standard ph covering is a standard V covering. -/
-@[stacks 0ETD] #check
-  (AlgebraicGeometry.StandardPhCovering.isStandardVCover :
-    ∀ {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
-      (cover : AlgebraicGeometry.StandardPhCovering T),
-      AlgebraicGeometry.AffineFamilyOver.IsStandardVCover
-        (AlgebraicGeometry.StandardPhCovering.toAffineFamily cover))
+

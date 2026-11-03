@@ -30,22 +30,7 @@ universe u
 
 /- Lemma 72.10.2 (1): A quasi-separated algebraic space that becomes a scheme
 after a field extension becomes a scheme over the algebraic closure. -/
-@[stacks 0B84] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsScheme.of_baseChange_algebraicClosure :
-    ∀ {k K : Type u} [Field k] [Field K] [Algebra k K]
-      (X : AlgebraicSpace (Spec (CommRingCat.of k))) [IsAbsolutelyQuasiSeparated X],
-      IsScheme (AlgebraicSpace.baseChange (FieldExtension.specMap k K) X) →
-      IsScheme (AlgebraicSpace.baseChange
-        (FieldExtension.specMap k (AlgebraicClosure k)) X))
 
 /- Lemma 72.10.2 (2): A quasi-compact quasi-separated algebraic space that becomes
 a scheme after a field extension becomes a scheme over a finite separable extension. -/
-@[stacks 0B84] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsScheme.exists_finiteSeparable_of_baseChange :
-    ∀ {k K : Type u} [Field k] [Field K] [Algebra k K]
-      (X : AlgebraicSpace (Spec (CommRingCat.of k)))
-      [IsAbsolutelyQuasiSeparated X] [IsQuasiCompact X],
-      IsScheme (AlgebraicSpace.baseChange (FieldExtension.specMap k K) X) →
-      ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k')
-        (_ : FiniteDimensional k k') (_ : Algebra.IsSeparable k k'),
-        IsScheme (AlgebraicSpace.baseChange (FieldExtension.specMap k k') X))
+

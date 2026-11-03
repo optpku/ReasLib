@@ -21,8 +21,7 @@ The former is intentionally not specialized to a chosen product model.
 
 /- Lemma 13.31.5 (Stacks 0BK6) (1): a supplied product cone of K-injective
 cochain complexes has K-injective vertex. -/
-@[stacks 0BK6] #check @CochainComplex.IsKInjective.of_isLimit
 
 /- Lemma 13.31.5 (Stacks 0BK6) (2): derived localization preserves products
 modelled by K-injective cochain complexes. -/
-@[stacks 0BK6] #check @CategoryTheory.DerivedCategory.Product.q_preservesProduct_of_kInjective
+

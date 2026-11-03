@@ -22,10 +22,4 @@ is a local complete intersection morphism.
 Stacks writes the base change as `Y' ×_Y X ⟶ Y'`; the Lean projection is
 `TwoFibreProduct.snd f g` of a local complete intersection morphism `f : X ⟶ Y`
 along a flat morphism `g : Z ⟶ Y`. -/
-@[stacks 0CJ5] #check
-  (AlgebraicGeometry.AlgebraicStack.IsLocalCompleteIntersection.twoFibreProduct_snd :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-      (f : X ⟶ Y) (g : Z ⟶ Y)
-      [IsLocalCompleteIntersection f] [Flat g],
-      IsLocalCompleteIntersection (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g))
+

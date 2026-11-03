@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- Every finite subset of the source of a separated, locally finite-type and locally
-quasi-finite morphism to an affine scheme is contained in a single affine open. -/
-theorem exists_affineOpen_containing_finiteSet
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f] [LocallyOfFiniteType f]
-    [LocallyQuasiFinite f] [IsAffine Y] (E : Set X) (hE : E.Finite) :
-    ∃ U : X.affineOpens, E ⊆ ((U : X.Opens) : Set X) := sorry
-
 end AlgebraicGeometry.Scheme.Hom

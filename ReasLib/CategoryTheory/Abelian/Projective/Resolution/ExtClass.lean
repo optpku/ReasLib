@@ -36,10 +36,4 @@ noncomputable def resolutionImageExtClass (P : ProjectiveResolution X) (e : ℕ)
   P.extMk (Limits.factorThruImage (P.complex.d (e + 1) e))
     (e + 2) rfl (P.d_comp_factorThruImage e)
 
-/-- The resolution image class is represented by the differential factored through its image. -/
-theorem resolutionImageExtClass_eq_extMk (P : ProjectiveResolution X) (e : ℕ) :
-    P.resolutionImageExtClass e =
-      P.extMk (Limits.factorThruImage (P.complex.d (e + 1) e))
-        (e + 2) rfl (P.d_comp_factorThruImage e) := sorry
-
 end CategoryTheory.ProjectiveResolution

@@ -33,16 +33,6 @@ objects `U` and `R` of `C` and morphisms `s, t : U ⟶ R` and `c : R ⟶ pushout
 such that the coyoneda quintuple
 `(coyoneda.obj (op U), coyoneda.obj (op R), coyoneda.map (op s), coyoneda.map (op t),
 coyonedaComp s t c)` satisfies the condition of Definition 90.21.1. -/
-@[stacks 06K7]
-#check (CategoryTheory.GroupoidInFunctors.isRepresentable_iff :
-  ∀ (G : GroupoidInFunctors.{u, v, v} C),
-    IsRepresentable G ↔
-      ∃ (U R : C) (s t : U ⟶ R) (h : HasPushout s t)
-        (c : R ⟶ @pushout C _ U R R s t h)
-        (e : coyoneda.obj (op U) ⟶ coyoneda.obj (op R))
-        (i : coyoneda.obj (op R) ⟶ coyoneda.obj (op R))
-        (laws : @CoyonedaGroupoidLaws C _ U R s t h c e i),
-        Nonempty (Iso (@ofCoyoneda C _ U R s t h c e i laws) G))
 
 /- Remark 90.21.5 (2): the reason for requiring the existence of the pushout
 `pushout s t` is so that the composition morphism `c` is defined at the level of
@@ -68,5 +58,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 /- Remark 90.21.5 (3): this pushout requirement is always satisfied for representable
 groupoids in functors on `CompleteLocalAlgCat Λ k`, since by Lemma 90.4.3 that
 category admits pushouts. -/
-@[stacks 06K7]
-#check (CompleteLocalAlgCat.hasPushouts : HasPushouts (CompleteLocalAlgCat Λ k))
+

@@ -23,5 +23,4 @@ stated for any nonzerodivisor in a ring of Krull dimension at most one. -/
 
 /- Lemma 10.119.9 (2): the length of `M / xM` is bounded by the ambient
 fraction-field dimension times the length of `R / (x)`. -/
-@[stacks 00PE "(2)"]
-#check @QuotSMulTop.length_le_finrank_mul_length_quotient_span_singleton
+

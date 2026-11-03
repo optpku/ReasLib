@@ -37,34 +37,6 @@ abbrev IsTrivialSum : ObjectProperty (ChainComplex (ModuleCat R) ℕ) :=
 
 namespace IsTrivialSum
 
-/-- Any finite-free module placed in degree zero is a trivial finite free sum. -/
-@[stacks 00MY "degree-zero trivial finite free sum"]
-theorem single {M : ModuleCat R} (hM : ModuleCat.finiteFree R M) :
-    IsTrivialSum ((ChainComplex.single₀ (ModuleCat R)).obj M) :=
-  ChainComplex.trivialSums.single hM
-
-/-- Any identity disk on a finite-free module is a trivial finite free sum. -/
-@[stacks 00MY "identity-disk trivial finite free sum"]
-theorem disk (i : ℕ) {M : ModuleCat R} (hM : ModuleCat.finiteFree R M) :
-    IsTrivialSum (ChainComplex.disk M i) :=
-  ChainComplex.trivialSums.disk i hM
-
-/-- The standard rank-`n` free module placed in degree zero is a trivial
-finite free sum. -/
-@[stacks 00MY "standard degree-zero trivial finite free sum"]
-theorem single_fin (n : ℕ) :
-    IsTrivialSum
-      ((ChainComplex.single₀ (ModuleCat R)).obj
-        (ModuleCat.of R (Fin n → R))) :=
-  single ⟨inferInstance, inferInstance⟩
-
-/-- The identity disk on the standard rank-`n` free module is a trivial
-finite free sum. -/
-@[stacks 00MY "standard identity-disk trivial finite free sum"]
-theorem disk_fin (i n : ℕ) :
-    IsTrivialSum (ChainComplex.disk (ModuleCat.of R (Fin n → R)) i) :=
-  disk i ⟨inferInstance, inferInstance⟩
-
 end IsTrivialSum
 
 end FiniteFreeComplex

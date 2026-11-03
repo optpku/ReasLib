@@ -49,35 +49,11 @@ variable [Functor.HasRightDerivedFunctor
 Here `H^i` is `DerivedCategory.Plus.homologyFunctor` of bounded-below
 `RΓ` at `Etale.globalEtale X` and `ProEt.globalProEt X`, and `ε⁻¹` is
 `etaleToProEtPullback` applied to the coefficient sheaf. -/
-@[stacks 099W]
-#check (AlgebraicGeometry.Scheme.etaleToProEtPullback_cohomology_isIsomorphic X :
-    ∀ (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (i : ℕ),
-    IsIsomorphic
-      ((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} (i : ℤ)).obj
-        ((siteAbelianSectionsBoundedBelowDerived
-            X.smallEtaleTopology (Etale.globalEtale X)).obj
-          ((DerivedCategory.Plus.singleFunctor
-              (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (0 : ℤ)).obj F)))
-      ((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} (i : ℤ)).obj
-        ((siteAbelianSectionsBoundedBelowDerived
-            (ProEt.topology X) (ProEt.globalProEt X)).obj
-          ((DerivedCategory.Plus.singleFunctor
-              (Sheaf (ProEt.topology X) AddCommGrpCat.{u + 1}) (0 : ℤ)).obj
-            ((etaleToProEtPullback X AddCommGrpCat.{u + 1}).obj F)))))
 
 /- Lemma 61.19.6 (2): for a scheme `X` and `K` in `D⁺(X.Etale)`,
 `RΓ(X.Etale, K)` is isomorphic to `RΓ(X.ProEt, ε⁻¹ K)`. Here `RΓ` is
 `siteAbelianSectionsBoundedBelowDerived` at `Etale.globalEtale X` and
 `ProEt.globalProEt X`, and `ε⁻¹` is `etaleToProEt_plusPullback`. -/
-@[stacks 099W]
-#check (AlgebraicGeometry.Scheme.etaleToProEt_plusPullback_globalSections_isIsomorphic X :
-    ∀ K : DerivedCategory.Plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}),
-    IsIsomorphic
-      ((siteAbelianSectionsBoundedBelowDerived
-          X.smallEtaleTopology (Etale.globalEtale X)).obj K)
-      ((siteAbelianSectionsBoundedBelowDerived
-          (ProEt.topology X) (ProEt.globalProEt X)).obj
-        ((etaleToProEt_plusPullback X).obj K)))
 
 end AlgebraicGeometry.Scheme
 

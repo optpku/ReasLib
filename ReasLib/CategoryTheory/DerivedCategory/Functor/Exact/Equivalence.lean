@@ -84,29 +84,11 @@ noncomputable def counitIso (e : A ≌ B) :
     (ExactFunctor.MapDerivedCategory.mapIso (exactCounitIso e))).trans
       (ExactFunctor.MapDerivedCategory.idFunctorIso B)
 
-/-- The derived unit and counit induced by an equivalence satisfy the triangle identity. -/
-@[stacks 015F "triangle identity for a derived equivalence"]
-theorem triangle (e : A ≌ B) (K : DerivedCategory A) :
-    (functor e).map ((unitIso e).hom.app K) ≫
-        (counitIso e).hom.app ((functor e).obj K) =
-      𝟙 ((functor e).obj K) := sorry
-
 end CategoryTheory.Equivalence.MapDerivedCategory
 
 namespace CategoryTheory.Equivalence
 
 variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [HasDerivedCategory.{w₁} A]
 variable {B : Type u₂} [Category.{v₂} B] [Abelian B] [HasDerivedCategory.{w₂} B]
-
-/-- The canonical equivalence of unbounded derived categories induced by an equivalence of
-abelian categories. -/
-@[stacks 015F "equivalences induce equivalences of derived categories"]
-noncomputable def mapDerivedCategory (e : A ≌ B) :
-    DerivedCategory A ≌ DerivedCategory B where
-  functor := MapDerivedCategory.functor e
-  inverse := MapDerivedCategory.inverse e
-  unitIso := MapDerivedCategory.unitIso e
-  counitIso := MapDerivedCategory.counitIso e
-  functor_unitIso_comp := MapDerivedCategory.triangle e
 
 end CategoryTheory.Equivalence

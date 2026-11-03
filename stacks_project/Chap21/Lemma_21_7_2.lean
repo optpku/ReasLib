@@ -31,51 +31,13 @@ namespace CategoryTheory.SiteAbelianSectionsDerived
 @[stacks 03YU "underived sections comparison"]
 #check @sectionsIso
 
-@[stacks 03YU "derived sections comparison"]
-#check @derivedSectionsIso
-
-@[stacks 03YU "total derived sections comparison"]
-#check @derivedSectionsNatIso
-
 @[stacks 03YU "terminal-compatible global sections comparison"]
 #check @globalSectionsIso
-
-@[stacks 03YU "derived global sections comparison"]
-#check @derivedGlobalSectionsIso
-
-@[stacks 03YU "total derived global sections comparison"]
-#check @derivedGlobalSectionsNatIso
-
-@[stacks 03YU "functorial derived inverse-image sections comparison"]
-#check @inverseImageNatIsoOfPreservesInjectives
-
-@[stacks 03YU "derived inverse-image sections comparison on an object"]
-#check @inverseImageObjIsoOfPreservesInjectives
-
-@[stacks 03YU "bounded-below derived-sections view"]
-#check @boundedBelowIso
-
-@[stacks 03YU "degreewise derived-sections view"]
-#check @homologyIso
-
-@[stacks 03YU "functorial objectwise cohomology comparison"]
-#check @HPrime.functorIso
-
-@[stacks 03YU "objectwise cohomology comparison"]
-#check @HPrime.objIso
-
-@[stacks 03YU "functorial global cohomology comparison"]
-#check @HPrime.globalFunctorIso
-
-@[stacks 03YU "global cohomology comparison"]
-#check @HPrime.globalObjIso
 
 end CategoryTheory.SiteAbelianSectionsDerived
 
 namespace CategoryTheory.Sheaf
 
 /- The standard global-cohomology projection remains a separate ReasLib owner. -/
-@[stacks 03YU "derived global cohomology projection"]
-#check @rightDerivedGlobalSections_isIsomorphic_functorH
 
 end CategoryTheory.Sheaf

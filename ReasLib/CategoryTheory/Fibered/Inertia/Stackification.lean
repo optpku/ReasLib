@@ -33,15 +33,6 @@ variable {S₁ : Type uS₁} {S₂ : Type uS₂}
 variable [Category.{vS₁} S₁] [Category.{vS₂} S₂]
 variable {p₁ : S₁ ⥤ C} {p₂ : S₂ ⥤ C} [p₁.IsFibered] [p₂.IsFibered]
 
-/-- Absolute inertia sends a heterogeneous stackification to a heterogeneous
-stackification. -/
-@[stacks 06NS "heterogeneous inertia preserves stackifications"]
-theorem isStackification
-    {J : GrothendieckTopology C} {F : CartesianBasedFunctor p₁ p₂}
-    (hF : CartesianBasedFunctor.IsStackification J F) :
-    CartesianBasedFunctor.IsStackification J
-      (CartesianBasedFunctor.Inertia.map F) := sorry
-
 end CartesianBasedFunctor.Inertia.map
 
 namespace FiberedCategoryOver.Inertia
@@ -49,13 +40,6 @@ namespace FiberedCategoryOver.Inertia
 variable {X Y : FiberedCategoryOver.{u, v, w, vS} C}
 
 namespace map
-
-/-- Absolute inertia sends a stackification comparison to a stackification comparison. -/
-@[stacks 06NS "fixed-universe inertia preserves stackifications"]
-theorem isStackification
-    {J : GrothendieckTopology C} {F : X ⟶ Y}
-    (hF : FiberedCategoryOver.Hom.IsStackification J F) :
-    FiberedCategoryOver.Hom.IsStackification J (map F) := sorry
 
 end map
 

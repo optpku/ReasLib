@@ -40,33 +40,6 @@ noncomputable def restrictScalarsIso
       CochainComplex.differentialCokernel (E.restrictScalarsAlong σ) n :=
   PreservesCokernel.iso (ModuleCat.restrictScalars σ) (E.d (n - 1) n)
 
-/-- Stacks `03B8`: restriction of scalars carries the original cokernel projection to the restricted-complex
-cokernel projection through `restrictScalarsIso`. -/
-@[reassoc (attr := simp), stacks 03B8 "projection compatibility for restricted cokernels"]
-theorem map_π_restrictScalarsIso_hom
-    (σ : R →+* A) (E : CochainComplex (ModuleCat A) ℤ) (n : ℤ) :
-    (ModuleCat.restrictScalars σ).map (cokernel.π (E.d (n - 1) n)) ≫
-        (restrictScalarsIso σ E n).hom =
-      cokernel.π ((E.restrictScalarsAlong σ).d (n - 1) n) := sorry
-
-/-- Stacks `03B8`: the inverse restricted-cokernel comparison recovers the mapped original projection. -/
-@[reassoc (attr := simp), stacks 03B8 "inverse projection compatibility for restricted cokernels"]
-theorem π_restrictScalarsIso_inv
-    (σ : R →+* A) (E : CochainComplex (ModuleCat A) ℤ) (n : ℤ) :
-    cokernel.π ((E.restrictScalarsAlong σ).d (n - 1) n) ≫
-        (restrictScalarsIso σ E n).inv =
-      (ModuleCat.restrictScalars σ).map (cokernel.π (E.d (n - 1) n)) := sorry
-
-/-- Stacks `03B8`: the differential-cokernel comparison for restriction of scalars is natural in
-cochain maps. -/
-@[reassoc, stacks 03B8 "naturality of restricted differential cokernels"]
-theorem restrictScalarsIso_hom_naturality
-    (σ : R →+* A) {E F : CochainComplex (ModuleCat A) ℤ} (f : E ⟶ F) (n : ℤ) :
-    (ModuleCat.restrictScalars σ).map (differentialCokernelMap f n) ≫
-        (restrictScalarsIso σ F n).hom =
-      (restrictScalarsIso σ E n).hom ≫
-        differentialCokernelMap (HomologicalComplex.restrictScalarsMap σ f) n := sorry
-
 /-- Stacks `03B8`: restriction of scalars commutes with the canonical opcycles object. -/
 @[stacks 03B8 "restriction preserves opcycles"]
 noncomputable def restrictScalarsOpcyclesIso
@@ -76,30 +49,5 @@ noncomputable def restrictScalarsOpcyclesIso
   (ModuleCat.restrictScalars σ).mapIso (E.opcyclesIsoCokernel n) ≪≫
     restrictScalarsIso σ E n ≪≫
       (CochainComplex.opcyclesIsoCokernel (E.restrictScalarsAlong σ) n).symm
-
-/-- Stacks `03B8`: the opcycles projection is preserved by restriction of scalars. -/
-@[reassoc (attr := simp), stacks 03B8 "opcycles projection under restriction"]
-theorem map_pOpcycles_restrictScalarsOpcyclesIso_hom
-    (σ : R →+* A) (E : CochainComplex (ModuleCat A) ℤ) (n : ℤ) :
-    (ModuleCat.restrictScalars σ).map (E.pOpcycles n) ≫
-        (restrictScalarsOpcyclesIso σ E n).hom =
-      (E.restrictScalarsAlong σ).pOpcycles n := sorry
-
-/-- Stacks `03B8`: the inverse restricted-opcycles comparison recovers the mapped original projection. -/
-@[reassoc (attr := simp), stacks 03B8 "inverse opcycles projection under restriction"]
-theorem pOpcycles_restrictScalarsOpcyclesIso_inv
-    (σ : R →+* A) (E : CochainComplex (ModuleCat A) ℤ) (n : ℤ) :
-    (E.restrictScalarsAlong σ).pOpcycles n ≫
-        (restrictScalarsOpcyclesIso σ E n).inv =
-      (ModuleCat.restrictScalars σ).map (E.pOpcycles n) := sorry
-
-/-- Stacks `03B8`: the opcycles comparison for restriction of scalars is natural in cochain maps. -/
-@[reassoc, stacks 03B8 "naturality of restricted opcycles"]
-theorem restrictScalarsOpcyclesIso_hom_naturality
-    (σ : R →+* A) {E F : CochainComplex (ModuleCat A) ℤ} (f : E ⟶ F) (n : ℤ) :
-    (ModuleCat.restrictScalars σ).map (HomologicalComplex.opcyclesMap f n) ≫
-        (restrictScalarsOpcyclesIso σ F n).hom =
-      (restrictScalarsOpcyclesIso σ E n).hom ≫
-        HomologicalComplex.opcyclesMap (HomologicalComplex.restrictScalarsMap σ f) n := sorry
 
 end CochainComplex.DifferentialCokernel

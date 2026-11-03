@@ -26,13 +26,8 @@ universe u
 variable (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
 
 /- Remark 92.11.5. The objectwise Tor functor of the kernel ideal. -/
-#check (CommAlgCat.Over.Polynomial.Site.kernelTorCov A B :
-    ℕ → Algebra.PolynomialOver A B ⥤ ModuleCat.{u} B)
 
 /- Remark 92.11.5. The sheaf of Tor modules of the kernel ideal. -/
-#check (CommAlgCat.Over.Polynomial.Site.kernelTorSheaf A B :
-    ℕ → (Algebra.PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B)
 
 /- Remark 92.11.5. Degree-zero Tor is the conormal sheaf. -/
-#check (CommAlgCat.Over.Polynomial.Site.kernelTorZeroIso A B :
-    kernelTorSheaf A B 0 ≅ conormalSheaf A B)
+

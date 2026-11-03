@@ -26,11 +26,4 @@ def cohenMacaulayOfDepth
     ObjectProperty (ModuleCat.{u} A) :=
   fun M ↦ Module.CohenMacaulay A M ∧ moduleDepth A M = (d : ℕ∞)
 
-/-- Membership in `cohenMacaulayOfDepth A d` records Cohen-Macaulayness and depth `d`. -/
-theorem cohenMacaulayOfDepth_iff
-    (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    (d : ℕ) (M : ModuleCat.{u} A) :
-    cohenMacaulayOfDepth A d M ↔
-      Module.CohenMacaulay A M ∧ moduleDepth A M = (d : ℕ∞) := sorry
-
 end ModuleCat

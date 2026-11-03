@@ -31,14 +31,6 @@ variable [CompactSpace Y0] [QuasiSeparatedSpace Y0]
 /- Lemma 32.8.12: in the notation and assumptions of Situation 32.8.1, if the limit base
 change `f` of `f0` is an open immersion and `f0` is locally of finite presentation, then some
 stagewise base change `f_i` is an open immersion for a stage `i ≥ i0`. -/
-@[stacks 0EUU] #check
-  (AlgebraicGeometry.Scheme.Limit.QcqsMorphismBaseChange.exists_isOpenImmersion_stage_of_limitHom
-    (AlgebraicGeometry.Scheme.Limit.QcqsMorphismBaseChange.ofCone
-      D i0 X0 Y0 c hc x0 y0 f0 hf0) :
-    IsOpenImmersion (pullback.snd f0 (pullback.fst y0 (c.π.app i0))) →
-      LocallyOfFinitePresentation f0 →
-        ∃ (i : I) (hi0i : i0 ≤ i),
-          IsOpenImmersion (pullback.snd f0 (pullback.fst y0 (D.map (homOfLE hi0i)))))
 
 end
 

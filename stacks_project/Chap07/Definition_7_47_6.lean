@@ -23,14 +23,6 @@ sieves on U such that (1) if f : V ⟶ U and S ∈ J U then S.pullback f ∈ J V
 f : V ⟶ U in S, then S' ∈ J U, and (3) the maximal sieve ⊤ belongs to J U.
 Covering sieves are the members of J U. This is the canonical owner
 GrothendieckTopology. -/
-@[stacks 00Z4] #check (CategoryTheory.GrothendieckTopology.exists_sieves_eq_iff :
-  ∀ sieves : ∀ X : C, Set (Sieve X),
-    (∃ J : GrothendieckTopology C, J.sieves = sieves) ↔
-      (∀ ⦃X Y : C⦄ ⦃S : Sieve X⦄ (f : Y ⟶ X),
-        S ∈ sieves X → S.pullback f ∈ sieves Y) ∧
-      (∀ ⦃X : C⦄ ⦃S : Sieve X⦄, S ∈ sieves X → ∀ R : Sieve X,
-        (∀ ⦃Y : C⦄ ⦃f : Y ⟶ X⦄, S f → R.pullback f ∈ sieves Y) → R ∈ sieves X) ∧
-      (∀ X : C, (⊤ : Sieve X) ∈ sieves X))
 
 #check (CategoryTheory.GrothendieckTopology C : Type (max u v))
 

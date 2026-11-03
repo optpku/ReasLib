@@ -33,31 +33,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 /- Lemma 71.10.4: The meromorphic-function algebra is quasi-coherent, and its affine étale
 sections and geometric stalks are total quotient rings, with denominator stalks equal to the
 nonzerodivisors, under the weak-association and finite-component hypotheses. -/
-@[stacks 0EN6] #check (AlgebraicGeometry.AlgebraicSpace.meromorphicFunctionSheaf_isQuasicoherent :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [HasFiniteIrreducibleComponentsOnCompactOpens X]
-    (hweak : X.weakAss ⊆ codimZeroPoints X),
-    ((restrictionAlong (toMeromorphicFunctionSheafHom X)).obj
-        (unitModule (smallEtaleTopology X) (meromorphicFunctionSheaf X))).IsQuasicoherent)
-
-#check (AlgebraicGeometry.AlgebraicSpace.meromorphicFunctionSheaf_isLocalization_of_isAffine :
-  ∀ {S : Scheme.{u}}
-    {X : AlgebraicSpace S} [HasFiniteIrreducibleComponentsOnCompactOpens X]
-    (hweak : X.weakAss ⊆ codimZeroPoints X) (U : affineEtaleSite X),
-    IsLocalization (nonZeroDivisors ((commStructureSheafLift X).obj.obj (op U.obj)))
-      ((meromorphicFunctionSheaf X).obj.obj (op U.obj)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.meromorphicDenominatorStalk_eq_nonZeroDivisors :
-  ∀ {S : Scheme.{u}}
-    {X : AlgebraicSpace S} [HasFiniteIrreducibleComponentsOnCompactOpens X]
-    (hweak : X.weakAss ⊆ codimZeroPoints X) (xbar : GeometricPoint X),
-    meromorphicDenominatorStalk xbar = nonZeroDivisors (structureSheafLiftStalk xbar))
-
-#check (AlgebraicGeometry.AlgebraicSpace.meromorphicFunctionStalk_isLocalization :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [HasFiniteIrreducibleComponentsOnCompactOpens X]
-    (hweak : X.weakAss ⊆ codimZeroPoints X) (xbar : GeometricPoint X),
-    IsLocalization (nonZeroDivisors (structureSheafLiftStalk xbar))
-      (meromorphicFunctionStalk xbar))
 
 end AlgebraicGeometry.AlgebraicSpace

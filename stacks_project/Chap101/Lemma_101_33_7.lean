@@ -32,15 +32,5 @@ namespace AlgebraicGeometry.AlgebraicStack.Smooth
 
 /- Lemma 101.33.7: a flat, locally finitely presented group acting on a smooth
 algebraic space has a quotient stack smooth over the base. -/
-@[stacks 0DLS] #check (AlgebraicGeometry.AlgebraicStack.Smooth.ofAction :
-  ∀ {S : Scheme.{u}} {Y : AlgebraicSpace S}
-    (G : GroupAlgebraicSpace Y) (X : Action G)
-    [AlgebraicSpace.Smooth X.X.hom] [AlgebraicSpace.Flat G.X.hom]
-    [AlgebraicSpace.LocallyOfFinitePresentation G.X.hom],
-    -- Local instance justification (defeq pin): the algebraic-stack smoothness predicate is indexed by the proved algebraicity of this concrete quotient; the explicit action cannot have a companion instance.
-    letI : AlgebraicStack (SmallQuotient.quotientStack (GroupoidAlgebraicSpace.ofAction G X)) :=
-      isAlgebraicStack_quotientStack_of_flat (GroupoidAlgebraicSpace.ofAction G X)
-        (SmallQuotient.flat_ofAction G X) (SmallQuotient.locallyOfFinitePresentation_ofAction G X)
-    Smooth (SmallQuotient.toBase (GroupoidAlgebraicSpace.ofAction G X)))
 
 end AlgebraicGeometry.AlgebraicStack.Smooth

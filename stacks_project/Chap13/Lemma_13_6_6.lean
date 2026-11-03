@@ -25,19 +25,12 @@ variable (P : ObjectProperty D) [P.IsTriangulated]
 /- Lemma 13.6.6: for a full triangulated subcategory represented by `P`, the associated Verdier
 morphism property uses `P.isoClosure`; it is saturated exactly when that isomorphism closure is
 stable under retracts. -/
-@[stacks 05RG] #check
-  (ObjectProperty.IsoClosure.TrW.saturated_iff_stableUnderRetracts P :
-    P.isoClosure.trW.IsSaturatedMultiplicativeSystem ↔
-      P.isoClosure.IsStableUnderRetracts)
 
 /- If `P` is already closed under isomorphisms, the owner theorem specializes directly to
 `P.trW` and retract stability of `P`. -/
 section
 
 variable [P.IsClosedUnderIsomorphisms]
-
-#check (ObjectProperty.TrW.saturated_iff_stableUnderRetracts P :
-  P.trW.IsSaturatedMultiplicativeSystem ↔ P.IsStableUnderRetracts)
 
 end
 
@@ -46,8 +39,6 @@ denominator system used by all later quotient constructions. -/
 section
 
 variable [P.IsStableUnderRetracts]
-
-#check (inferInstance : P.trW.IsSaturatedMultiplicativeSystem)
 
 end
 

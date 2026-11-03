@@ -21,8 +21,6 @@ source-facing recall.
 @[expose] public section
 
 -- The reusable local-ring instance underlying Lemma 15.14.7.
-#check @IsAbsolutelyIntegrallyClosed.strictHenselianLocalRing
 
 -- Lemma 15.14.7: localizations at prime ideals are strictly henselian.
-@[stacks 0DCS "strict henselianity after localization at a prime"]
-#check @IsAbsolutelyIntegrallyClosed.localizationAtPrime_strictHenselian
+

@@ -40,8 +40,6 @@ variable {𝒪 : Sheaf J CommRingCat.{max u v}}
 
 variable (𝒜 : GradedAlgebraSheaf 𝒪)
 
-#synth HasSeparator (Mod(𝒜))
-
 end
 
 end SheafOfModules.RingedSite.GradedModuleSheaf

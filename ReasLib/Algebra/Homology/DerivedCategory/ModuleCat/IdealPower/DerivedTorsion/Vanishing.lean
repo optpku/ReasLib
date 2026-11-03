@@ -22,12 +22,6 @@ namespace CategoryTheory.ModuleCat.IdealPowerTorsion
 
 variable {A : Type u} [CommRing A]
 
-/-- If an element of a finitely generated ideal acts invertibly on a derived module,
-then its derived ideal-power-torsion object is zero. -/
-theorem isZero_of_isIso_smul (I : Ideal A) (hI : I.FG) {f : A} (hf : f ∈ I)
-    (K : DerivedCategory (ModuleCat A)) [IsIso (f • 𝟙 K)] :
-    IsZero ((derivedTorsion I).obj K) := sorry
-
 end CategoryTheory.ModuleCat.IdealPowerTorsion
 
 end

@@ -29,27 +29,10 @@ universe u
 #check (AlgebraicGeometry.AlgebraicSpace.specSpace :
   ∀ (A : Type u) [CommRing A], AlgebraicSpace (Spec (CommRingCat.of A)))
 
-#check (AlgebraicGeometry.AlgebraicSpace.specSpace_eq :
-  ∀ (A : Type u) [CommRing A],
-    specSpace A = ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A)))))
-
 #check (AlgebraicGeometry.AlgebraicSpace.puncturedSpace :
   ∀ (A : Type u) [CommRing A] [IsLocalRing A],
     AlgebraicSpace (Spec (CommRingCat.of A)))
 
-#check (AlgebraicGeometry.AlgebraicSpace.puncturedSpace_eq :
-  ∀ (A : Type u) [CommRing A] [IsLocalRing A],
-    puncturedSpace A = ofOver (Over.mk (PuncturedSpectrum.puncturedOpen A).ι))
-
 #check (AlgebraicGeometry.AlgebraicSpace.puncturedι :
   ∀ (A : Type u) [CommRing A] [IsLocalRing A], puncturedSpace A ⟶ specSpace A)
 
-#check (AlgebraicGeometry.AlgebraicSpace.puncturedι_eq :
-  ∀ (A : Type u) [CommRing A] [IsLocalRing A],
-    puncturedι A =
-      ofOverMap
-        (Over.homMk (PuncturedSpectrum.puncturedOpen A).ι
-          (Category.comp_id (PuncturedSpectrum.puncturedOpen A).ι)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.instIsOpenImmersion_puncturedι :
-  ∀ (A : Type u) [CommRing A] [IsLocalRing A], IsOpenImmersion (puncturedι A))

@@ -18,11 +18,4 @@ equivalent: for every morphism `U ⟶ U'` of `X_affine,étale` the map
 module on the ringed site `(X_affine,étale, 𝒪_X)` in the sense of
 `SheafOfModules.IsQuasicoherent`; and `F` corresponds to a quasi-coherent module
 on `X` via the equivalence (74.5.0.1), represented by `qcRestriction X`. -/
-@[stacks 0H04] #check (AlgebraicGeometry.AlgebraicSpace.AffineEtale.quasicoherent_tfae :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X : AlgebraicGeometry.AlgebraicSpace S}
-    (F : PresheafOfModules.{u}
-      (CategoryTheory.Presheaf.ringPresheafOfComm
-        (AlgebraicGeometry.AlgebraicSpace.AffineEtale.commStructurePresheaf X))),
-    List.TFAE [AlgebraicGeometry.AlgebraicSpace.AffineEtale.baseChangeCompatible F,
-      AlgebraicGeometry.AlgebraicSpace.AffineEtale.isQuasicoherent F,
-      AlgebraicGeometry.AlgebraicSpace.AffineEtale.correspondsToQuasiCoherent F])
+

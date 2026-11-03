@@ -25,12 +25,4 @@ namespace CategoryTheory.BasedCategory.PseudoPullback
 variable {C : Type u} [Category.{v} C]
 variable {X : BasedCategory.{vX, uX} C} {Y : BasedCategory.{vY, uY} C}
 
-/-- The projection of the relative product of two categories cofibered in
-groupoids is cofibered in groupoids. -/
-instance instIsCofiberedInGroupoidsRelativeProduct
-    [Functor.IsFibered.InGroupoids X.p.op] [Functor.IsFibered.InGroupoids Y.p.op] :
-    Functor.IsFibered.InGroupoids
-      (BasedCategory.PseudoPullback (BasedCategory.toBase X) (BasedCategory.toBase Y)).p.op :=
-  sorry
-
 end CategoryTheory.BasedCategory.PseudoPullback

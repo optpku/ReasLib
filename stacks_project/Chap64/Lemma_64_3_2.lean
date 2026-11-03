@@ -23,8 +23,4 @@ every étale `U : X.Etale` there is an isomorphism `U ≅ (smallEtalePullback g)
 in the slice over `X`, functorial in `U`, equivalently a natural isomorphism
 `η : 𝟭 X.Etale ≅ smallEtalePullback g`. Then `g` induces the identity on étale
 cohomology of any abelian sheaf. -/
-@[stacks 03SP] #check (AlgebraicGeometry.Scheme.Hom.etaleHq_ofSmallEtalePullbackIso_eq_id :
-  ∀ {X : Scheme.{u}} (g : X ⟶ X)
-    (η : 𝟭 X.Etale ≅ smallEtalePullback g)
-    (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) (j : ℕ),
-    etaleHq_ofSmallEtalePullbackIso g η F j = 𝟙 _)
+

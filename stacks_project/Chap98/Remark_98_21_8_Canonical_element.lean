@@ -25,35 +25,21 @@ open AlgebraicGeometry.GroupoidsOver
 
 universe u
 
-variable {S : Scheme.{u}} {X : GroupoidsOver S} [HasStrongRimSchlessinger X]
+variable {S : Scheme.{u}} {X : GroupoidsOver S} 
 variable {Λ A : CommRingCat.{u}} (v : Λ ⟶ A)
 variable {σΛ : Spec Λ ⟶ S} {σA : Spec A ⟶ S} (hv : Spec.map v ≫ σΛ = σA)
-variable (x : X.p.Fiber (Over.mk σA)) (h_open : IsOpenImmersion σΛ)
+variable  (h_open : IsOpenImmersion σΛ)
 
 /- Remark 98.21.8 (Canonical element)
 The class of pullback along `a ↦ (a, d a)` is the canonical tangent element.
 -/
-@[stacks 07YC] #check (AlgebraicGeometry.GroupoidsOver.canonicalElement v hv x h_open :
-  (tangentFunctor x).obj (CommRingCat.KaehlerDifferential v))
 
 variable (u0 : Spec A) (π : A ⟶ (Spec A).residueField u0)
 variable (hπ : Spec.map π = (Spec A).fromSpecResidueField u0)
 
-#check (AlgebraicGeometry.GroupoidsOver.affineTangentVector_bijective v hv u0 π h_open hπ :
-  Function.Bijective (affineTangentVector v hv (σA := σA) u0 π))
-
-#check (AlgebraicGeometry.GroupoidsOver.residueTangentMap_bijective u0 π x :
-  Function.Bijective (residueTangentMap u0 π x))
-
 variable (h_noetherian : IsNoetherianRing Λ) (h_finiteType : v.hom.FiniteType)
 variable (h_finiteTypePoint : IsFiniteTypePoint u0)
 variable (θ : CommRingCat.KaehlerDifferential v ⟶ residueModule π)
-
-#check (AlgebraicGeometry.GroupoidsOver.inducedTangentMap_apply v hv u0 π x h_open
-  h_noetherian h_finiteType h_finiteTypePoint hπ θ :
-  inducedTangentMap u0 π x (affineTangentVector v hv u0 π θ) =
-    residueTangentMap u0 π x
-      ((tangentFunctor x).map θ (canonicalElement v hv x h_open)))
 
 /- The identification of linear maps from differentials with relative derivations
 is the existing Kähler universal property. -/

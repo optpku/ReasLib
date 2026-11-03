@@ -32,15 +32,4 @@ namespace CategoryTheory.CosimplicialObject.normalizedCochainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
-/-- The quotient-defined normalized cochain functor is an equivalence of categories. -/
-@[stacks 019I "normalized cochain functor is an equivalence"]
-instance functor.isEquivalence :
-    (normalizedCochainComplex.functor (A := A)).IsEquivalence := sorry
-
-/-- The quotient-defined normalized cochain complex, bundled as an exact functor. -/
-@[stacks 019I "bundled exact normalized cochain complex"]
-noncomputable def exactFunctor :
-    CosimplicialObject A ⥤ₑ CochainComplex A ℕ :=
-  ExactFunctor.of normalizedCochainComplex.functor
-
 end CategoryTheory.CosimplicialObject.normalizedCochainComplex

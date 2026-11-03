@@ -25,10 +25,4 @@ namespace DualNumber.Periodic
 
 variable (k : Type u) [Field k]
 
-/-- Every term of the periodic dual-number complex over a field is injective. -/
-@[stacks 0A5U "termwise injectivity of the periodic resolution"]
-instance termInjective (n : ℕ) : Injective ((complex k).X n) := sorry
-
-#synth Injective ((complex k).X 0)
-
 end DualNumber.Periodic

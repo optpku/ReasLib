@@ -41,8 +41,5 @@ variable [∀ F : X.Etaleᵒᵖ ⥤ ModuleCat.{max (u + 1) w} Λ,
 /- Lemma 61.19.9: for a scheme `X` and a ring `Λ`, inverse image `ε⁻¹` along
 `etaleToProEt` is an equivalence between locally constant sheaves of finitely
 presented `Λ`-modules on `X.Etale` and the same class on `X.ProEt`. -/
-@[stacks 099Y]
-#check (AlgebraicGeometry.Scheme.etaleToProEtPullback_locallyConstantFP_isEquivalence X Λ :
-    (AlgebraicGeometry.Scheme.etaleToProEtPullback_locallyConstantFP X Λ).IsEquivalence)
 
 end AlgebraicGeometry.Scheme

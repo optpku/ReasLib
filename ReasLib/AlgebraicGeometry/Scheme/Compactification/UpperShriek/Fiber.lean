@@ -31,18 +31,6 @@ namespace Compactification
 namespace Of
 namespace UpperShriek
 
-/-- For a flat finite-type separated morphism over a Noetherian scheme, the
-derived pullback of its compactification upper-shriek dualizing object to any
-scheme-theoretic fibre is dualizing on that fibre. -/
-theorem fiberPullback_isDualizingComplex
-    {S : Scheme.{u}} [IsNoetherian S]
-    {X Y : FiniteTypeSeparatedOver S} (f : X ⟶ Y) [Flat f.hom.left]
-    (P : Of Y.obj.left (Over.mk f.hom.left))
-    (A : DerivedQCoh.PlusRightAdjoint (ambientMorphism P)) (y : Y.obj.left) :
-    IsDualizingComplex
-      ((DerivedQCoh.pullback (Scheme.Hom.fiberι f.hom.left y)).obj
-        (dualizingObject f P A)).obj := sorry
-
 end UpperShriek
 end Of
 end Compactification

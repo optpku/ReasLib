@@ -21,4 +21,4 @@ is strict when the comparison `(f')^* 𝒥 ⟶ ℐ` is a surjective map of
   {T U : Thickening.{u}} → (T ⟶ U) → Prop)
 
 /- Surjectivity of `(f')^* 𝒥 ⟶ ℐ` is epimorphicity of `Hom.idealMap`. -/
-#check Thickening.Hom.isStrict_iff
+

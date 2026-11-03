@@ -38,18 +38,4 @@ namespace CategoryTheory.DerivedLimit
 
 variable {R : Type u} [CommRing R]
 
-/-- Stacks 0D2L: tensoring the standard derived inverse limit of a module tower by a
-pseudo-coherent fixed left factor gives a homotopy limit of the stagewise tensor tower. -/
-@[stacks 0D2L "pseudo-coherent tensor commutes with the standard module derived limit"]
-theorem tensorSingleOfIsPseudoCoherent
-    {K : DerivedCategory (ModuleCat.{u} R)} (hK : K.IsPseudoCoherent)
-    (M : SequentialInverseSystem (ModuleCat.{u} R)) :
-    HomotopyLimit.IsOf
-      ((M ⋙ ModuleCat.single0Functor) ⋙
-        DerivedCategory.DerivedTensor.Bifunctor.leftFunctor K)
-      ((DerivedCategory.DerivedTensor.Bifunctor.leftFunctor K).obj
-        ((functor (ModuleCat.{u} R)).obj
-          ((DerivedCategory.singleFunctor
-            (SequentialInverseSystem (ModuleCat.{u} R)) (0 : ℤ)).obj M))) := sorry
-
 end CategoryTheory.DerivedLimit

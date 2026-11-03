@@ -22,10 +22,4 @@ noncomputable def fgSystemColimitIso (R : Type u) (M : Type (max u v)) [Ring R] 
       (Module.fgSystem R M)) ≅ ModuleCat.of R M :=
   (Module.fgSystem.equiv R M).toModuleIso
 
-/-- The colimit comparison restricts on each finitely generated stage to its submodule inclusion. -/
-theorem fgSystemColimitIso_hom_of (R : Type u) (M : Type (max u v)) [Ring R] [AddCommGroup M]
-    [Module R M] [DecidableEq (Submodule R M)] (N : {N : Submodule R M // N.FG}) :
-    (fgSystemColimitIso R M).hom.hom ∘ₗ
-        Module.DirectLimit.of R _ _ _ N = N.1.subtype := sorry
-
 end ModuleCat

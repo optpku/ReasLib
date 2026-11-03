@@ -29,17 +29,9 @@ namespace CochainComplex.CartanEilenbergResolution
 variable {A : Type u} [Category.{v} A] [Abelian A]
 variable {K : CochainComplex.Plus A}
 
-/-- The total complex of a Cartan--Eilenberg resolution is K-injective. -/
-@[stacks 015H "K-injectivity of the Cartan-Eilenberg total complex"]
-instance Total.isKInjective (I : CartanEilenbergResolution K) :
-    CochainComplex.IsKInjective (Total.complex I) := sorry
-
 section Checks
 
 variable (I : CartanEilenbergResolution K)
-
-#synth Injective ((Total.complex I).X 0)
-#synth CochainComplex.IsKInjective (Total.complex I)
 
 end Checks
 

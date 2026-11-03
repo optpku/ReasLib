@@ -21,19 +21,4 @@ universe u w
 
 namespace CategoryTheory.Sheaf
 
-/-- On a connected scheme, a locally constant sheaf of modules on the small étale site is
-locally modeled by one fixed module on an étale covering. -/
-theorem existsConstantModuleCover
-    (X : Scheme.{u}) [ConnectedSpace X]
-    {Λ : Type w} [Ring Λ]
-    [HasWeakSheafify X.smallEtaleTopology (ModuleCat.{w} Λ)]
-    [∀ U : X.Etale,
-      HasWeakSheafify (X.smallEtaleTopology.over U) (ModuleCat.{w} Λ)]
-    (F : Sheaf X.smallEtaleTopology (ModuleCat.{w} Λ))
-    [Sheaf.IsLocallyConstant F] :
-    ∃ (M : ModuleCat.{w} Λ) (I : Type (u + 1)) (U : I → X.Etale),
-      X.smallEtaleTopology.CoversTop U ∧
-        ∀ i : I, Nonempty (F.over (U i) ≅
-          (constantSheaf (X.smallEtaleTopology.over (U i)) (ModuleCat.{w} Λ)).obj M) := sorry
-
 end CategoryTheory.Sheaf

@@ -26,32 +26,4 @@ universe u
 open AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 76.49.1: The unramified base-locus point set. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Unramified.baseLocusPointsSet :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-      (f : X ⟶ Y) (q : Y ⟶ Z), Set (Points Z))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Unramified.isOpen_baseLocusPointsSet :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-      (f : X ⟶ Y) (q : Y ⟶ Z) [Closed (f ≫ q)],
-      IsOpen (Unramified.baseLocusPointsSet f q))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Unramified.baseLocusPoints :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-      (f : X ⟶ Y) (q : Y ⟶ Z) [Closed (f ≫ q)], Opens (Points Z))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Unramified.baseLocus :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-      (f : X ⟶ Y) (q : Y ⟶ Z) [Closed (f ≫ q)], OpenSubspace Z)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Unramified.baseLocus_pointsSet_eq :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-      (f : X ⟶ Y) (q : Y ⟶ Z) [Closed (f ≫ q)],
-      (Unramified.baseLocus f q).pointsSet = Unramified.baseLocusPointsSet f q)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Unramified.mem_baseLocus :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-      (f : X ⟶ Y) (q : Y ⟶ Z) [Closed (f ≫ q)] [LocallyOfFiniteType (f ≫ q)]
-      (z : Points Z),
-      z ∈ (Unramified.baseLocus f q).pointsSet ↔
-        ∀ x : Points X, Points.map (f ≫ q) x = z → UnramifiedAt f x)
 

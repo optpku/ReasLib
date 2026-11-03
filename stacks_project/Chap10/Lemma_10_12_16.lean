@@ -24,5 +24,4 @@ import StacksCheckRecall
 leaf directly rather than depend on this chapter-facing file. -/
 @[stacks 00DL "(1)"]
 #check @LocalizedModule.tensorProductLinearEquiv
-@[stacks 00DL "(2)"]
-#check @LocalizedModule.tensorProductLinearEquiv_apply_mk_tmul_mk
+

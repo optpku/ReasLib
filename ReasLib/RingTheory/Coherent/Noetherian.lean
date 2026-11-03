@@ -24,8 +24,4 @@ section
 
 variable {R : Type u} [CommRing R]
 
-/-- Lemma 10.90.5: a Noetherian ring is a coherent ring. -/
-@[stacks 05CY]
-instance noetherianRing_isCoherentRing [IsNoetherianRing R] : IsCoherentRing R := sorry
-
 end

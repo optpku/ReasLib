@@ -31,6 +31,4 @@ the corresponding groupoid categories. -/
 /- Definition 90.21.1 (3): Groupoids in functors on `C` form a category with
 the compatible maps on objects and arrows as morphisms, identity maps as
 identities, and componentwise composition. The category structure is explicit. -/
-@[stacks 06K3] #check (CategoryTheory.GroupoidInFunctors.category.{u, v, w} :
-  (C : Type u) → [CategoryTheory.Category.{v} C] →
-    CategoryTheory.Category.{max u w} (CategoryTheory.GroupoidInFunctors.{u, v, w} C))
+

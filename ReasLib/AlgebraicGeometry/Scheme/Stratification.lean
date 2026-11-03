@@ -67,13 +67,6 @@ noncomputable def hom {S : Scheme.{u}} (Z : Stratification S) :
     (∐ fun i ↦ Z.stratum i) ⟶ S :=
   Sigma.desc Z.ι
 
-/-- A scheme stratification consists of immersed strata whose images form an indexed
-topological stratification. -/
-theorem spec {S : Scheme.{u}} (Z : Stratification S) :
-    (∀ i, IsImmersion (Z.ι i)) ∧
-      @IsStratification S _ Z.index Z.indexOrder
-        (fun i ↦ Set.range (Z.ι i).base) := sorry
-
 end Stratification
 
 namespace Hom
@@ -87,13 +80,6 @@ class IsStratification {S' S : Scheme.{u}} (p : S' ⟶ S) : Prop extends Mono p 
       e.hom ≫ Z.hom = p
 
 namespace IsStratification
-
-/-- A stratification morphism is a monomorphism admitting a coproduct presentation by the
-immersed schemes of a stratification. -/
-theorem spec {S' S : Scheme.{u}} (p : S' ⟶ S) [IsStratification p] :
-    Mono p ∧
-      ∃ (Z : Scheme.Stratification S) (e : S' ≅ ∐ fun i ↦ Z.stratum i),
-        e.hom ≫ Z.hom = p := sorry
 
 end IsStratification
 

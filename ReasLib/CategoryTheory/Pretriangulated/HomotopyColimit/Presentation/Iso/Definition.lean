@@ -47,36 +47,6 @@ def toHom {S T : ℕ ⥤ D} {e : S ≅ T} {X Y : D}
     (Φ : Presentation.Iso e P Q) : Presentation.Hom e.hom P Q :=
   Presentation.HomWithIso.toHom Φ
 
-/-- The underlying map after forgetting invertibility is the forward object isomorphism. -/
-@[simp]
-theorem toHom_hom {S T : ℕ ⥤ D} {e : S ≅ T} {X Y : D}
-    {P : Presentation S X} {Q : Presentation T Y}
-    (Φ : Presentation.Iso e P Q) : Φ.toHom.hom = Φ.iso.hom := sorry
-
-/-- Compatibility of a presentation isomorphism with the coproduct-to-cocone maps. -/
-@[reassoc]
-theorem toCocone_naturality {S T : ℕ ⥤ D} {e : S ≅ T} {X Y : D}
-    {P : Presentation S X} {Q : Presentation T Y}
-    (Φ : Presentation.Iso e P Q) :
-    P.toCocone ≫ Φ.iso.hom =
-      ColimitCocone.Discrete.map P.coproduct Q.coproduct e.hom.app ≫ Q.toCocone := sorry
-
-/-- Compatibility of a presentation isomorphism with the connecting maps. -/
-@[reassoc]
-theorem connecting_naturality {S T : ℕ ⥤ D} {e : S ≅ T} {X Y : D}
-    {P : Presentation S X} {Q : Presentation T Y}
-    (Φ : Presentation.Iso e P Q) :
-    P.connecting ≫
-        (ColimitCocone.Discrete.map P.coproduct Q.coproduct e.hom.app)⟦(1 : ℤ)⟧' =
-      Φ.iso.hom ≫ Q.connecting := sorry
-
-/-- A presentation isomorphism commutes with every canonical stage map. -/
-@[reassoc, stacks 0CRH]
-theorem ι_naturality {S T : ℕ ⥤ D} {e : S ≅ T} {X Y : D}
-    {P : Presentation S X} {Q : Presentation T Y}
-    (Φ : Presentation.Iso e P Q) (n : ℕ) :
-    P.ι n ≫ Φ.iso.hom = e.hom.app n ≫ Q.ι n := sorry
-
 end Presentation.Iso
 
 end CategoryTheory.HomotopyColimit

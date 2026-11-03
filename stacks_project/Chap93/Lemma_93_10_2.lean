@@ -30,13 +30,8 @@ variable (X Y : Scheme.{u}) (f : X ⟶ Y)
 
 /- Lemma 93.10.2 (1)
 Example 93.10.1 satisfies the Rim-Schlessinger condition (RS). -/
-@[stacks 0E3U]
-#check (FlatSchemeMorphismCat.instHasRimSchlessinger_forget Λ k :
-  HasRimSchlessinger (FlatSchemeMorphismCat.forget Λ k))
 
 /- Lemma 93.10.2 (2)
 In particular, `Def_{X ⟶ Y}` is a deformation category for any morphism of
 schemes `X ⟶ Y` over `k`. -/
-@[stacks 0E3U]
-#check (FlatSchemeMorphismCat.instIsDeformationCategory_deformationForget Λ k X Y f hX hY hf :
-  IsDeformationCategory (FlatSchemeMorphismCat.deformationForget Λ k X Y f hX hY hf))
+

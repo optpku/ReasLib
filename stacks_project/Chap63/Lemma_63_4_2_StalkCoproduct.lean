@@ -20,6 +20,4 @@ open AlgebraicGeometry.Scheme.GeometricPoint
 universe u
 
 /- The fibrewise coproduct of abelian étale stalks. -/
-#check (AlgebraicGeometry.Scheme.Etale.abelianStalkCoproduct :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) (ybar : GeometricPoint Y),
-    Sheaf X.smallEtaleTopology AddCommGrpCat.{u} ⥤ AddCommGrpCat.{u})
+

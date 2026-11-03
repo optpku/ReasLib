@@ -25,11 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Module direct image along the represented-scheme étale-site comparison
-admits a left adjoint. -/
-instance instIsRightAdjoint_schemeEtaleRingedHom_modulePushforward
-    {S : Scheme.{u}} (U : Over S) :
-    ((schemeEtaleRingedHom U).modulePushforward.{u}).IsRightAdjoint :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

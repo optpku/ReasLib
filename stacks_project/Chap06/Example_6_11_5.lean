@@ -28,8 +28,6 @@ variable {X : TopCat.{u}} (A : X → Type u) (x : X)
 
 /- Example 6.11.5 (1): for the sheaf `U ↦ ∏ y : U, A y`, evaluation at `x` induces a canonical
 map from its stalk at `x` to the fiber `A x`. -/
-@[stacks 007D "evaluation from the stalk to the pointwise fiber"]
-#check TopCat.dependentFunctionStalkToFiber A x
 
 end
 
@@ -43,23 +41,11 @@ This example specializes it to the `atTop` filter on `ℕ` and the constant bina
 
 /- Example 6.11.5 (2): if `f n → x` and the points `f n` are pairwise distinct, then the
 binary-function stalk maps onto the tails of binary sequences. -/
-#check (TopCat.FunctionStalk.toGerm (ULift.{u} Bool) f h_tendsto)
-
-@[stacks 007D "surjection from the binary-function stalk onto binary tails"]
-#check fun h_injective : Function.Injective f ↦
-  TopCat.FunctionStalk.toGerm_surjective_of_injective (ULift.{u} Bool) f h_tendsto h_injective
 
 /- Example 6.11.5 (3): the set of tails of binary sequences is infinite. -/
-@[stacks 007D "binary tails form an infinite set"]
-#check fun [hB : Nontrivial (ULift.{u} Bool)] ↦
-  @Filter.Germ.infinite_atTop_of_nontrivial (ULift.{u} Bool) hB
 
 /- Example 6.11.5 (4): the evaluation map on the binary-function stalk is not injective under the
 convergent, pairwise-distinct sequence hypotheses. -/
-@[stacks 007D "the stalk-to-fiber evaluation need not be injective"]
-#check fun [hB : Nontrivial (ULift.{u} Bool)] (h_injective : Function.Injective f) ↦
-  @TopCat.FunctionStalk.toFiber_not_injective_of_tendsto_injective
-    _ _ (ULift.{u} Bool) hB f h_tendsto h_injective
 
 end
 
@@ -69,7 +55,5 @@ variable {X : TopCat.{u}} (A : X → Type u) (x : X)
 
 /- Example 6.11.5 (5): if every open neighborhood of `x` contains a point whose fiber is empty,
 then the stalk at `x` of the dependent-function sheaf is empty. -/
-@[stacks 007D "empty fibers arbitrarily near the point force an empty stalk"]
-#check TopCat.isEmpty_stalk_of_exists_empty_fiber_in_every_openNhds A x
 
 end

@@ -28,23 +28,4 @@ namespace ModuleCat
 
 variable {A : Type u} [CommRing A]
 
-/-- The reusable Hausdorff form of Proposition 15.92.5: for a finitely generated ideal `I`, an
-`A`-module `M` is `I`-adically complete exactly when it is derived complete with respect to `I`
-and `I`-adically Hausdorff. -/
-@[stacks 091T "adic completeness via derived completeness and Hausdorffness"]
-theorem isAdicComplete_iff_isDerivedCompleteWithRespectTo_and_isHausdorff
-    (I : Ideal A) (hI : I.FG) (M : ModuleCat.{max u v, u} A) :
-    IsAdicComplete I M ↔
-      M.IsDerivedCompleteWithRespectTo I ∧ IsHausdorff I M := sorry
-
-/-- Proposition 15.92.5 (091T), in the commutative-ring `ModuleCat` formalization: for a finitely
-generated ideal `I`, an `A`-module `M` is `I`-adically complete exactly when it is derived complete
-with respect to `I` and `⋂ n, I ^ n M = 0`. -/
-@[stacks 091T "adic completeness via derived completeness and separatedness"]
-theorem isAdicComplete_iff_isDerivedCompleteWithRespectTo_and_iInf_pow_smul_eq_bot
-    (I : Ideal A) (hI : I.FG) (M : ModuleCat.{max u v, u} A) :
-    IsAdicComplete I M ↔
-      M.IsDerivedCompleteWithRespectTo I ∧
-        (⨅ n : ℕ, (I ^ n) • (⊤ : Submodule A M) : Submodule A M) = ⊥ := sorry
-
 end ModuleCat

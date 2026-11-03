@@ -28,5 +28,4 @@ property is exposed by the neutral ReasLib owner.
 
 /- Lemma 18.44.1 (0EMC): maps which invert the chosen sections factor uniquely through the
 localization sheaf. -/
-@[stacks 0EMC "universal property"]
-#check @CategoryTheory.Presheaf.SubmonoidPresheaf.LocalizationSheaf.existsUnique_lift
+

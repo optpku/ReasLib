@@ -19,6 +19,3 @@ family pullback comparison and the effective descent theorem for localized
 
 @[expose] public section
 
-#check @CategoryTheory.DescentDatum.Pullback.canonicalIso
-#check @CategoryTheory.DescentDatum.Pullback.iso
-#check @CategoryTheory.GrothendieckTopology.PseudofunctorOver.toDescentData_isEquivalence

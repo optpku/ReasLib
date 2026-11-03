@@ -26,22 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.Polarized
 
-/-- The projection from polarized proper schemes with a map to a base scheme
-to the slice category over that scheme is fibred in groupoids. -/
-instance instIsFiberedInGroupoids_toOver (S : Scheme.{u}) :
-    Functor.IsFibered.InGroupoids (CostructuredArrow.toOver p S) :=
-  sorry
-
-/-- Polarized proper schemes with a map to `S`, bundled as a category fibred
-in groupoids over `(Sch / S)_fppf`. -/
-def toGroupoidsOver (S : Scheme.{u}) : GroupoidsOver S :=
-  FiberedCategoryOver.Groupoids.ofFunctor.{u + 1, u, u + 1, u}
-    (CostructuredArrow.toOver p S)
-
-/-- The projection of the bundled category of polarized proper schemes over
-`S` is the canonical costructured-arrow projection to `Over S`. -/
-theorem toGroupoidsOver_p (S : Scheme.{u}) :
-    (toGroupoidsOver S).p = CostructuredArrow.toOver p S :=
-  rfl
-
 end AlgebraicGeometry.Polarized

@@ -37,7 +37,5 @@ their composition, and the resulting category, without exposing the opposite-cat
 #check (RightFraction.Localization.Hom.comp f g : RightFraction.Localization.Hom W X Z)
 
 /- Lemma 4.27.11 (3): right-fraction classes form a category. -/
-@[stacks 04VH "category structure on the right-fraction localization"]
-#check (RightFraction.Localization.instCategory W : Category (RightFraction.Localization W))
 
 end CategoryTheory

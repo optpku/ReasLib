@@ -49,24 +49,13 @@ variable [Module (MvPolynomial (Fin d) k) M] [IsScalarTower k (MvPolynomial (Fin
 local notation "S" => MvPolynomial (Fin d) k
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin d) k
 
-/-- Auxiliary support for Lemma 10.58.10: kernels of iterated multiplication by a degree-one scalar
-are homogeneous for scalar graded pieces. -/
-lemma scalar_degree_one_mul_kernel_pow_isHomogeneous
-    (ℳ : ℤ → Submodule k M)
-    [DirectSum.Decomposition ℳ] [SetLike.GradedSMul 𝒜 ℳ]
-    {a : S} (ha_deg : a ∈ 𝒜 1) (r : ℕ) :
-    ((LinearMap.ker ((a • LinearMap.id : M →ₗ[S] M) ^ r)).restrictScalars k).IsHomogeneous ℳ := sorry
 /- API design: stabilization is supplied by `LinearMap.eventually_iSup_ker_pow_eq`, while quotient
 injectivity is grading-free and owned by `LinearMap.mapQ_ker_pow_injective_of_iSup_eq`.  They stay
 separate from the homogeneous-kernel statement above; an existential conjunction package would
 hide the chosen stage and duplicate canonical quotient-map data. -/
 
-
 /- Canonical graded support for the source-facing Lemma 10.58.10 recall. -/
-@[stacks 00K3 "degree-one graded scalar projection"]
-#check @DirectSum.coe_decompose_smul_vadd_of_left_mem
-@[stacks 00K3 "homogeneous kernel of a degree-one scalar"]
-#check @scalar_degree_one_mul_kernel_pow_isHomogeneous
+
 @[stacks 00K3 "Noetherian stabilization of power kernels"]
 #check @LinearMap.eventually_iSup_ker_pow_eq
 @[stacks 00K3 "injectivity on the stabilized power-kernel quotient"]

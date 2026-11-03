@@ -24,12 +24,4 @@ smooth, or étale precoverages on `AlgebraicSpace S`, we say `P` is τ-local on 
 source, or local on the source for the τ-topology, if for every morphism
 `f : X ⟶ Y` of algebraic spaces over `S` and every `K`-cover `𝒰` of `X`,
 `P f ↔ ∀ i, P (𝒰.f i ≫ f)`. -/
-@[stacks 06EP] #check
-  (CategoryTheory.MorphismProperty.IsLocalAtSource.iff_forall_zeroHypercover :
-    ∀ (P : CategoryTheory.MorphismProperty (AlgebraicGeometry.AlgebraicSpace S))
-      (K : CategoryTheory.Precoverage (AlgebraicGeometry.AlgebraicSpace S))
-      [P.RespectsIso],
-      P.IsLocalAtSource K ↔
-        ∀ ⦃X Y : AlgebraicGeometry.AlgebraicSpace S⦄ (f : X ⟶ Y)
-          (𝒰 : CategoryTheory.Precoverage.ZeroHypercover K X),
-          P f ↔ ∀ i, P (𝒰.f i ≫ f))
+

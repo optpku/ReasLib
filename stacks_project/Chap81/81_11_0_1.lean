@@ -17,6 +17,4 @@ universe u
 X' ⟶ X to U ×_X X' ← V ×_X X' → Y ×_X X', where Spaces(Y → X, Z) is the
 category of commutative diagrams U' ← V' → Y' over U ← V → Y with both
 squares cartesian. -/
-@[stacks 0AF3] #check (AlgebraicGeometry.AlgebraicSpace.FormalGlueing.functor :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : Y ⟶ X) (i : Z ⟶ X),
-    [IsClosedImmersion i] → Over X ⥤ AlgebraicGeometry.AlgebraicSpace.FormalGlueing.category f i)
+

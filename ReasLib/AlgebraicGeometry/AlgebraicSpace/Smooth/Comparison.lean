@@ -25,24 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A morphism of algebraic spaces is smooth if and only if it is locally of
-finite presentation and formally smooth. -/
-theorem Smooth.iff_locallyOfFinitePresentation_and_formallySmooth
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    Smooth f ↔ LocallyOfFinitePresentation f ∧ FormallySmooth f :=
-  sorry
-
-/-- A smooth morphism of algebraic spaces is formally smooth. -/
-instance FormallySmooth.of_smooth {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [Smooth f] : FormallySmooth f :=
-  (Smooth.iff_locallyOfFinitePresentation_and_formallySmooth f).mp ‹Smooth f› |>.2
-
-/-- A locally finitely presented, formally smooth morphism of algebraic spaces is
-smooth. -/
-instance Smooth.of_locallyOfFinitePresentation_of_formallySmooth
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFinitePresentation f] [FormallySmooth f] : Smooth f :=
-  (Smooth.iff_locallyOfFinitePresentation_and_formallySmooth f).mpr
-    ⟨‹LocallyOfFinitePresentation f›, ‹FormallySmooth f›⟩
-
 end AlgebraicGeometry.AlgebraicSpace

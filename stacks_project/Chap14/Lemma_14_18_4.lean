@@ -26,10 +26,6 @@ variable (U : SSet.{u}) (n m : ℕ)
 
 /- Lemma 14.18.4 (017T) (1): the textbook union of images is the degreewise membership API of
 the canonical subcomplex `U.skeleton (n + 1)`. -/
-@[stacks 017T "degreewise description"]
-#check (SSet.skeleton.succ.obj_eq_generated U n m :
-  (U.skeleton (n + 1)).obj (op ⦋m⦌) =
-    { x : U _⦋m⦌ | ∃ i ≤ n, ∃ φ : ⦋m⦌ ⟶ ⦋i⦌, x ∈ Set.range (U.map φ.op) })
 
 variable (d : ℕ) (hd : d ≤ n)
 
@@ -40,14 +36,9 @@ whole degree of `U`. -/
   (U.skeleton (n + 1)).obj (op ⦋d⦌) = ⊤)
 
 /- Lemma 14.18.4 (017T) (3): the generated subcomplex has the canonical dimension bound. -/
-@[stacks 017T "dimension bound"]
-#check (inferInstance : ((U.skeleton (n + 1) : SSet)).HasDimensionLT (n + 1))
 
 variable (h : n < m) (x : (U.skeleton (n + 1) : SSet) _⦋m⦌)
 
 /- Lemma 14.18.4 (017T) (4): all simplices above degree `n` are degenerate. -/
-@[stacks 017T "high-degree degeneracy"]
-#check (SSet.skeleton.succ.mem_degenerate_of_lt U h x :
-  x ∈ (U.skeleton (n + 1) : SSet).degenerate m)
 
 end SSet

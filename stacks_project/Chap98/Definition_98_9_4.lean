@@ -17,7 +17,4 @@ universe u
 fibred in groupoids over `(Sch/S)_fppf`, a formal object `ξ = (R, ξ_n, f_n)` of
 `X` is effective if it lies in the essential image of the approximation functor
 `98.9.3.1`. -/
-@[stacks 07X7] #check (AlgebraicGeometry.GroupoidsOver.FormalObject.IsEffective :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
-    {X : AlgebraicGeometry.GroupoidsOver S},
-    AlgebraicGeometry.GroupoidsOver.FormalObject X → Prop)
+

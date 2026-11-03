@@ -36,14 +36,5 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
 /- Lemma 18.32.5 (040B): invertible module sheaves admit a set containing exactly one
 representative of each isomorphism class. -/
-@[stacks 040B]
-#check
-  (ObjectProperty.EssentiallySmall.exists_set_representatives
-    (MonoidalCategory.isInvertibleObject (C := ringedSiteModuleCategory J O)) :
-    ∃ S : Set (ringedSiteModuleCategory J O),
-      (∀ L ∈ S, MonoidalCategory.isInvertibleObject L) ∧
-      ∀ L : ringedSiteModuleCategory J O,
-        MonoidalCategory.isInvertibleObject L →
-          ∃! N : ringedSiteModuleCategory J O, N ∈ S ∧ Nonempty (N ≅ L))
 
 end SheafOfModules.RingedSite

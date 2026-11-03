@@ -25,33 +25,12 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.IsKoszulRegularImmersion
 
-/-- Koszul-regular immersions are local on the target for the fpqc precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      ((fun _ _ f ↦ AlgebraicGeometry.IsKoszulRegularImmersion f) :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.IsKoszulRegularImmersion
 
 namespace AlgebraicGeometry.IsH1RegularImmersion
 
-/-- `H₁`-regular immersions are local on the target for the fpqc precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      ((fun _ _ f ↦ AlgebraicGeometry.IsH1RegularImmersion f) :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.IsH1RegularImmersion
 
 namespace AlgebraicGeometry.IsQuasiRegularImmersion
-
-/-- Quasi-regular immersions are local on the target for the fpqc precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      ((fun _ _ f ↦ AlgebraicGeometry.IsQuasiRegularImmersion f) :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
 
 end AlgebraicGeometry.IsQuasiRegularImmersion

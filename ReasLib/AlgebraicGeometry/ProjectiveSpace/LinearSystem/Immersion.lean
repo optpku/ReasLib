@@ -30,26 +30,4 @@ namespace AlgebraicGeometry.ProjectiveSpace.VectorSpace.LinearSystem
 variable {k : Type u} [Field k]
 variable {V : Type u} [AddCommGroup V] [Module k V]
 
-/-- A linear system induces an immersion when it generates the invertible module and the
-available canonical projective morphism is an immersion. -/
-def InducesImmersion
-    (X : Over (Spec (CommRingCat.of k))) (L : X.left.Modules)
-    [Scheme.Modules.Invertible L]
-    (ψ : ModuleCat.of k V ⟶ Scheme.Hom.globalSectionsMod X.hom L) : Prop :=
-  Generates X L ψ ∧
-    ∀ (hψ : Generates X L ψ),
-      IsImmersion (morphism X L ψ hψ)
-
-/-- Inducing an immersion is equivalent to generation together with immersion of every
-canonical projective morphism obtained from the linear system. -/
-theorem inducesImmersion_iff
-    (X : Over (Spec (CommRingCat.of k))) (L : X.left.Modules)
-    [Scheme.Modules.Invertible L]
-    (ψ : ModuleCat.of k V ⟶ Scheme.Hom.globalSectionsMod X.hom L) :
-    InducesImmersion X L ψ ↔
-      Generates X L ψ ∧
-        ∀ (hψ : Generates X L ψ),
-          IsImmersion (morphism X L ψ hψ) :=
-  Iff.rfl
-
 end AlgebraicGeometry.ProjectiveSpace.VectorSpace.LinearSystem

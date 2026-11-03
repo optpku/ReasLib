@@ -42,10 +42,4 @@ variable [K.HasSheafCompose (forget₂ RingCat.{w} AddCommGrpCat.{w})]
 variable (f : S ⟶ (F.sheafPushforwardContinuous RingCat.{w} J K).obj R)
 variable [(SheafOfModules.pushforward f).IsRightAdjoint]
 
-/-- Pullback along a final continuous site functor preserves strictly perfect complexes. -/
-theorem IsStrictlyPerfect.pullback {E : CochainComplex (SheafOfModules S) ℤ}
-    (hE : IsStrictlyPerfect (R := S) E) :
-    IsStrictlyPerfect (R := R)
-      (((SheafOfModules.pullback f).mapHomologicalComplex (up ℤ)).obj E) := sorry
-
 end SheafOfModules.CochainComplex

@@ -22,12 +22,5 @@ glue theorem, so callers do not have to manufacture an extra admissibility argum
 -/
 
 /- Lemma 15.123.2: a surjective two-term perturbation leaves the determinant map unchanged. -/
-@[stacks 0FJK "Lemma 15.123.2: determinant map is invariant under a surjective perturbation"]
-#check @CochainComplex.Determinant.equiv_eq_of_perturbation
-
-#check @CochainComplex.Determinant.IsAdmissible.ofPerturbation
-#check @CochainComplex.Determinant.equiv
-#check @CochainComplex.Determinant.map_eq_of_perturbation
-#check @CochainComplex.Determinant.map
 
 end

@@ -26,14 +26,6 @@ namespace AlgebraicGeometry.AlgebraicStack
 
 namespace Surjective
 
-/-- The composition of surjective morphisms of algebraic stacks is surjective. -/
-@[stacks 04ZT]
-instance comp {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [Surjective f] [Surjective g] :
-    Surjective (f ≫ g) :=
-  sorry
-
 end Surjective
 
 end AlgebraicGeometry.AlgebraicStack

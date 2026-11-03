@@ -34,18 +34,9 @@ variable {R : Type u} {G : Type v} [Semiring R] [Group G] [MulSemiringAction G R
 abbrev IsStable (I : Ideal R) (G : Type v) [Group G] [MulSemiringAction G R] : Prop :=
   ∀ g : G, g • I = I
 
-/-- Stability is equivalent to containment in the ideal stabilizer subgroup. -/
-@[stacks 09EG "stable ideal stabilizer criterion"]
-theorem isStable_iff_le_stabilizer (I : Ideal R) :
-    I.IsStable G ↔ (⊤ : Subgroup G) ≤ MulAction.stabilizer G I := sorry
 -- Proof strategy: unfold `IsStable` and `SetLike.le_def`; membership in `⊤` is automatic, and
 -- `MulAction.mem_stabilizer_iff` identifies the remaining condition with `g • I = I`.
 
-/-- Stability under a subgroup is equivalent to containment in the ambient ideal stabilizer. -/
-@[stacks 09EG "subgroup stability stabilizer criterion"]
-theorem isStable_subgroup_iff_le_stabilizer
-    (I : Ideal R) (H : Subgroup G) :
-    I.IsStable H ↔ H ≤ MulAction.stabilizer G I := sorry
 -- Proof strategy: unfold `IsStable` and `SetLike.le_def`; for `g : H`, reduce the restricted
 -- action to the ambient action of `g.1`, then use `MulAction.mem_stabilizer_iff` in both directions.
 

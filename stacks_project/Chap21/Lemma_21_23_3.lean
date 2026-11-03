@@ -19,5 +19,4 @@ source, target, coefficient, and structure-sheaf universes.
 -/
 
 /- Lemma 21.23.3 (0A07): derived direct image commutes with sequential derived limits. -/
-@[stacks 0A07] #check
-  @RingedSite.Hom.modulePushforwardDerived.preservesDerivedLimit
+

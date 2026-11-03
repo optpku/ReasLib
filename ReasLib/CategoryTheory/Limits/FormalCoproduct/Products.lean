@@ -29,10 +29,6 @@ namespace FormalCoproduct
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Formal coproducts inherit binary products from their component category. -/
-instance instHasBinaryProducts [HasBinaryProducts C] :
-    HasBinaryProducts (FormalCoproduct.{w} C) := sorry
-
 end FormalCoproduct
 end Limits
 

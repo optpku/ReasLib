@@ -76,11 +76,4 @@ theorem map_bijective_of_formallyEtale
   exact map_bijective_of_subsingleton
     (inferInstance : Subsingleton Ω[S⁄R])
 
-/-- Lemma 10.131.8 (1), tag `00RT`: localizing the source algebra induces a
-bijective canonical map on Kähler differentials. -/
-@[stacks 00RT]
-theorem map_bijective_of_isLocalization_source
-    (M : Submonoid R) [IsLocalization M S] :
-    Function.Bijective (map R S T T) := sorry
-
 end KaehlerDifferential

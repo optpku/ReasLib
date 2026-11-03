@@ -34,27 +34,9 @@ namespace AlgebraicGeometry.Scheme.OpenComplement
 
 variable {X : Scheme.{u}}
 
-/-- A retrocompact open with discrete, Noetherian, at-most-one-dimensional
-complement is the nonvanishing open of a section of an invertible scheme
-module. -/
-@[stacks 09NA]
-theorem exists_invertibleModule_sectionNonvanishingOpen
-    (U : X.Opens) [QuasiCompact U.ι]
-    (h_discrete : IsDiscrete ((U : Set X)ᶜ)) [StalksNoetherianDimLEOne U] :
-    ∃ (L : X.Modules) (hL : Modules.Invertible L) (s : Γ(L, ⊤)),
-      U = hL.sectionNonvanishingOpen s := sorry
-
 section
 
 variable (U : X.Opens)
-
-/-- Restriction to a retrocompact open with discrete, Noetherian,
-at-most-one-dimensional complement is surjective on Picard groups. -/
-@[stacks 09NA]
-theorem picardPullback_surjective
-    [QuasiCompact U.ι] (h_discrete : IsDiscrete ((U : Set X)ᶜ))
-    [StalksNoetherianDimLEOne U] :
-    Function.Surjective (Scheme.Hom.picardPullback U.ι) := sorry
 
 end
 

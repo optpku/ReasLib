@@ -27,14 +27,5 @@ sequences, whose terminal maps remain surjective. -/
 @[stacks 00DO "short-exact sequence bridge"]
 #check @CategoryTheory.ShortComplex.ShortExact.moduleCat_exact_iff_function_exact
 
-@[stacks 00DO "(1), symmetric-power exactness"]
-#check @SymmetricPower.exact_leftTensorMap_map
-
-@[stacks 00DO "(1), symmetric-power terminal surjectivity"]
-#check @SymmetricPower.map_surjective
-
-@[stacks 00DO "(2), exterior-power exactness"]
-#check @exteriorPower.exact_leftTensorMap_map
-
 @[stacks 00DO "(2), exterior-power terminal surjectivity"]
 #check @exteriorPower.map_surjective

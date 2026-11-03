@@ -24,17 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.PseudoCoherent
 
-/-- A scheme morphism to a locally Noetherian scheme is pseudo-coherent if and only if it is
-locally of finite type. -/
-theorem iff_locallyOfFiniteType {X S : Scheme.{u}} (f : X ⟶ S) [IsLocallyNoetherian S] :
-    PseudoCoherent f ↔ LocallyOfFiniteType f := sorry
-
-/-- A closed immersion into a locally Noetherian scheme is pseudo-coherent. -/
-instance closedImmersion_of_isLocallyNoetherian {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsLocallyNoetherian X] [IsClosedImmersion i] : PseudoCoherent i := sorry
-
-/-- A finite morphism into a locally Noetherian scheme is pseudo-coherent. -/
-instance finite_of_isLocallyNoetherian {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsLocallyNoetherian S] [IsFinite f] : PseudoCoherent f := sorry
-
 end AlgebraicGeometry.PseudoCoherent

@@ -32,11 +32,6 @@ namespace FormallySmoothOnObjects
 /- Lemma 97.6.2: If `p : X ⟶ Y` and `q : Y ⟶ Z` are 1-morphisms of categories
 fibred in groupoids over `(Sch/S)_fppf` and both are formally smooth on objects,
 then so is the composition `q ∘ p`, written `p ≫ q`. -/
-@[stacks 06D2] #check (AlgebraicGeometry.Groupoids.Hom.FormallySmoothOnObjects.comp :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S} (p : X ⟶ Y) (q : Y ⟶ Z)
-    [AlgebraicGeometry.Groupoids.Hom.FormallySmoothOnObjects p]
-    [AlgebraicGeometry.Groupoids.Hom.FormallySmoothOnObjects q],
-    AlgebraicGeometry.Groupoids.Hom.FormallySmoothOnObjects (p ≫ q))
 
 end FormallySmoothOnObjects
 

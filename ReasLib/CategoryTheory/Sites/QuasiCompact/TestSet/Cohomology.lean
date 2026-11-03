@@ -64,25 +64,11 @@ class TestSet (S : Set (Sheaf J (Type (max u v)))) : Prop where
       {K : Sheaf J (Type (max u v))} (hK : K ∈ S) :
       K.IsQuasiCompactObject
 
-/-- A cohomology test set is a quasi-compact test set for global sections. -/
-@[stacks 0GN3 "cohomology test set implies quasi-compact test set"]
-instance TestSet.toQuasiCompactTestSet
-    (S : Set (Sheaf J (Type (max u v)))) [TestSet J S] :
-    IsQuasiCompactTestSet J S := sorry
-
 section Comparison
 
 variable {I : Type i} [Category.{vi} I] [IsFiltered I]
 variable [HasSheafify J AddCommGrpCat.{v}]
 variable [HasExt.{z} (Sheaf J AddCommGrpCat.{v})]
-
-/-- Filtered colimits commute with every degree of sheaf cohomology under a cohomology test set. -/
-@[stacks 0GN3 "cohomology commutes with filtered colimits from a test set"]
-theorem colimitComparison_isIso
-    (S : Set (Sheaf J (Type (max u v)))) [TestSet J S]
-    (ℱ : I ⥤ Sheaf J AddCommGrpCat.{v}) [HasColimit ℱ] (p : ℕ)
-    [HasColimit (ℱ ⋙ Sheaf.functorH.{z, v, v, u} J p)] :
-    IsIso (colimit.post ℱ (Sheaf.functorH.{z, v, v, u} J p)) := sorry
 
 end Comparison
 
@@ -99,11 +85,6 @@ class Basis (B : Set C) : Prop
           ∃ π : K ⟶ equalizer (J.sheafifiedRepresentableMap a)
               (J.sheafifiedRepresentableMap b),
             IsLocallySurjective π
-
-/-- A cohomological basis produces the associated finite representable cohomology test set. -/
-@[stacks 0GN4 "finite representable cohomology test set"]
-instance Basis.toTestSet (B : Set C) [Basis J B] :
-    TestSet J (finiteRepresentableCoproducts J B) := sorry
 
 end CategoryTheory.GrothendieckTopology.Cohomology
 

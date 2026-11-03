@@ -25,4 +25,4 @@ the explicit `toAffineFamily` and `toSyntomicCover` computation APIs. -/
 @[stacks 0229] #check (AlgebraicGeometry.StandardSyntomicCovering.{u} :
   ∀ (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T], Type (u + 1))
 #check AlgebraicGeometry.StandardSyntomicCovering.toAffineFamily
-#check AlgebraicGeometry.StandardSyntomicCovering.toSyntomicCover
+

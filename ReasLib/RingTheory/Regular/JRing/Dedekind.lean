@@ -25,9 +25,4 @@ universe u v
 
 namespace IsJ2Ring
 
-/-- A Dedekind domain whose fraction field has characteristic zero is `J-2`. -/
-@[stacks 07PJ "(6), characteristic-zero Dedekind domains"]
-instance dedekindOfFractionRingCharZero (R : Type u) [CommRing R]
-    [IsDedekindDomain R] [CharZero (FractionRing R)] : IsJ2Ring.{u, v} R := sorry
-
 end IsJ2Ring

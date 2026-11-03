@@ -36,31 +36,10 @@ namespace Algebra.CotangentComplex
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
 
-/-- The difference of the two degree-one kernel-Tor faces of a polynomial resolution. -/
-def kernelTorFaceSub {P : SimplicialObject (CommAlgCat.{u} A)}
-    (ε : P ⟶ (const (CommAlgCat.{u} A)).obj (CommAlgCat.of A B)) [IsResolution ε] :
-    kernelTorObj 1 ((asPolynomialSimplicial ε (IsResolution.isPolynomial (ε := ε))) _⦋1⦌) ⟶
-      kernelTorObj 1 ((asPolynomialSimplicial ε (IsResolution.isPolynomial (ε := ε))) _⦋0⦌) :=
-  kernelTorMap 1 ((asPolynomialSimplicial ε (IsResolution.isPolynomial (ε := ε))).δ
-      (0 : Fin 2)) -
-    kernelTorMap 1 ((asPolynomialSimplicial ε (IsResolution.isPolynomial (ε := ε))).δ
-      (1 : Fin 2))
-
-/-- Degree-minus-two cotangent homology is the kernel-Tor face cokernel of any resolution. -/
-theorem cotangentHomology_negTwo_isIsomorphic_coker_faceSub
-    {P : SimplicialObject (CommAlgCat.{u} A)}
-    (ε : P ⟶ (const (CommAlgCat.{u} A)).obj (CommAlgCat.of A B)) [IsResolution ε] :
-    IsIsomorphic ((Algebra.cotangentComplex A B).homology (-2))
-      (cokernel (kernelTorFaceSub ε)) := sorry
-
 end Algebra.CotangentComplex
 
 namespace Algebra.Presentation.LengthTwo
 
 variable {A B ι σ : Type u} [CommRing A] [CommRing B] [Algebra A B]
-
-/-- The tensor-kernel face cokernel of a presentation is degree-minus-two cotangent homology. -/
-theorem cokerFaceSub_isIsomorphic_cotangentHomology_negTwo (P : Presentation A B ι σ) :
-    IsIsomorphic (cokerFaceSub P) ((Algebra.cotangentComplex A B).homology (-2)) := sorry
 
 end Algebra.Presentation.LengthTwo

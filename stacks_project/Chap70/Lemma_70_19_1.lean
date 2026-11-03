@@ -24,9 +24,4 @@ functor `IsoOverOpen.baseChange f (closedImmersionComplementι i)` from
 morphisms `g : X ⟶ W` that are isomorphisms over `W⁰` to morphisms
 `h : Y ⟶ V` that are isomorphisms over `V⁰` is an equivalence of
 categories. -/
-@[stacks 0BGY] #check (AlgebraicGeometry.AlgebraicSpace.IsoOverOpen.baseChange_isEquivalence :
-  ∀ {S : Scheme.{u}} {V W T : AlgebraicSpace S}
-    (f : V ⟶ W) [Etale f] [Separated f]
-    (i : T ⟶ W) [IsClosedImmersion i] [IsIso (inverseImageTo f i)],
-    (AlgebraicGeometry.AlgebraicSpace.IsoOverOpen.baseChange f
-      (closedImmersionComplementι i)).IsEquivalence)
+

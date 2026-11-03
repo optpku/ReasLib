@@ -21,5 +21,4 @@ public import ReasLib.RingTheory.Sequence.QuasiRegular.Deformation
 
 /- Lemma 15.31.5, tag `0CEQ`: flatness of a quotient by a finite quasi-regular family deforms
 across a locally nilpotent ideal of the base. -/
-@[stacks 0CEQ "flat quasi-regular quotients across locally nilpotent thickenings"]
-#check @RingTheory.Sequence.IsQuasiRegularSequence.flatQuotient_of_locallyNilpotent
+

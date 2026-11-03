@@ -32,63 +32,6 @@ namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
 namespace SupportedOn
 
-#check
-  (inclusion_mapsTo :
-    ∀ (X : Scheme.{u}) (T : TopologicalSpace.Closeds X),
-      quasiCoherentOnSupport X T ≤
-        (derivedQuasiCoherentModuleProperty X).inverseImage
-          (SheafOfModules.ClosedSubset.SupportedDerived.inclusion
-            X.toRingedSpace.ringCatSheaf T))
-
-#check
-  (inclusion :
-    ∀ (X : Scheme.{u}) (T : TopologicalSpace.Closeds X),
-      SupportedOn X T ⥤ Scheme.DerivedQCoh X)
-
-#check
-  (coreflector_mapsTo :
-    ∀ (X : Scheme.{u}) (T : TopologicalSpace.Closeds X)
-      (hT : IsRetrocompact ((T : Set X)ᶜ)),
-      derivedQuasiCoherentModuleProperty X ≤
-        (quasiCoherentOnSupport X T).inverseImage
-          (SheafOfModules.ClosedSubset.SupportedDerived.coreflector
-            X.toRingedSpace.ringCatSheaf T))
-
-#check
-  (coreflector :
-    ∀ (X : Scheme.{u}) (T : TopologicalSpace.Closeds X)
-      (hT : IsRetrocompact ((T : Set X)ᶜ)),
-      Scheme.DerivedQCoh X ⥤ SupportedOn X T)
-
-#check
-  (inclusionCompιIso :
-    ∀ (X : Scheme.{u}) (T : TopologicalSpace.Closeds X),
-      inclusion X T ⋙ Scheme.DerivedQCoh.inclusion X ≅
-        (quasiCoherentOnSupport X T).ι ⋙
-          SheafOfModules.ClosedSubset.SupportedDerived.inclusion
-            X.toRingedSpace.ringCatSheaf T)
-
-#check
-  (coreflectorCompιIso :
-    ∀ (X : Scheme.{u}) (T : TopologicalSpace.Closeds X)
-      (hT : IsRetrocompact ((T : Set X)ᶜ)),
-      coreflector X T hT ⋙ (quasiCoherentOnSupport X T).ι ≅
-        Scheme.DerivedQCoh.inclusion X ⋙
-          SheafOfModules.ClosedSubset.SupportedDerived.coreflector
-            X.toRingedSpace.ringCatSheaf T)
-
-#check
-  (obj_properties :
-    ∀ {X : Scheme.{u}} {T : TopologicalSpace.Closeds X} (K : SupportedOn X T),
-      derivedQuasiCoherentModuleProperty X K.obj.obj ∧
-        RingedSpace.ModuleDerived.IsSupportedOn K.obj.obj (T : Set X))
-
-#check
-  (adjunction :
-    ∀ (X : Scheme.{u}) (T : TopologicalSpace.Closeds X)
-      (hT : IsRetrocompact ((T : Set X)ᶜ)),
-      inclusion X T ⊣ coreflector X T hT)
-
 end SupportedOn
 
 end AlgebraicGeometry.Scheme.DerivedQCoh

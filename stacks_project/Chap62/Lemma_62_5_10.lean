@@ -28,8 +28,4 @@ universe u
 map `g.residueFieldMap s'` is an isomorphism, and if `f : X ⟶ S` is locally of
 finite type, then base change along `g` is a bijection between the groups of
 families of `r`-cycles on fibres of `f` and of `pullback.snd f g`. -/
-@[stacks 0H4Y] #check
-  (AlgebraicGeometry.FamilyOfCyclesOnFibres.baseChange_bijective :
-    ∀ {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) [LocallyOfFiniteType f]
-      (hg : Function.Bijective g) (hκ : ∀ s', IsIso (g.residueFieldMap s')) (r : ℕ),
-      Function.Bijective (AlgebraicGeometry.FamilyOfCyclesOnFibres.baseChange f g r))
+

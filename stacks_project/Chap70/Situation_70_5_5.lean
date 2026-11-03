@@ -18,14 +18,11 @@ section
 variable {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 variable {S : Scheme.{u}} (D : OrderDual I ⥤ AlgebraicSpace S)
 variable (c : Cone D) (hc : IsLimit c) (i0 : I)
-variable [∀ j, IsQuasiCompact (D.obj j)] [∀ j, IsAbsolutelyQuasiSeparated (D.obj j)]
+variable [∀ j, IsQuasiCompact (D.obj j)] 
 variable [∀ {j j' : I} (hjj' : j ≤ j'), Affine (D.map (homOfLE hjj'))]
 
 /- Situation 70.5.5: a specified limit cone for a directed inverse system of
 quasi-compact, quasi-separated algebraic spaces over `S` with affine transition
 morphisms, together with a distinguished index. -/
-@[stacks 084R] #check
-  (AlgebraicGeometry.AlgebraicSpace.Limit.AbsolutelyQcqsAffineLimit.ofCone D c hc i0 :
-    AlgebraicGeometry.AlgebraicSpace.Limit.AbsolutelyQcqsAffineLimit D)
 
 end

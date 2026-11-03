@@ -20,8 +20,4 @@ The reusable owner is `AlgebraicGeometry.Scheme.Hom` in
 
 @stack 00QA
 -/
-@[stacks 00QA "affine pointwise quasi-finite bridge"]
-#check @AlgebraicGeometry.Scheme.Hom.specMap_quasiFiniteAt_iff
 
-@[stacks 00QA "affine quasi-finite locus open"]
-#check @AlgebraicGeometry.Scheme.Hom.isOpen_setOf_quasiFiniteAt

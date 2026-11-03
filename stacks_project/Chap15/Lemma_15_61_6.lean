@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.61.6, Stacks `08HX`: Tor independence is equivalent to its compatible prime-local
 forms and to prime-local vanishing of the positive Tor modules over the tensor-product algebra. -/
-@[stacks 08HX "Lemma 15.61.6, local criteria for Tor independence"]
-#check @CategoryTheory.ModuleCat.Tor.IsIndependent.tfae_localization
+

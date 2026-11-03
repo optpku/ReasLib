@@ -19,9 +19,6 @@ import StacksCheckRecall
 
 /- Remark 10.155.4: composition with a henselization preserves the intrinsic strict-henselization
 property. -/
-@[stacks 0BSL "strict henselization composed with a henselization"]
-#check @IsStrictHenselizationOf.of_henselization
 
 /- Remark 10.155.4: existence with a specified separable closure of the original residue field. -/
-@[stacks 0BSL "specified residue-field coordinate"]
-#check @IsStrictHenselizationOf.exists_over_henselization_with_residueFieldEquiv
+

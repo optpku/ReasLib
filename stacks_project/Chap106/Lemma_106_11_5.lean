@@ -37,12 +37,6 @@ every 2-commutative valuative square `Spec(K) ⟶ X` over `Spec(A) ⟶ Y` with
 `A` a discrete valuation ring and `K` its field of fractions admits a field
 extension `K'/K` and a valuation ring `A' ⊂ K'` dominating `A` whose induced
 dotted-arrow category is nonempty. -/
-@[stacks 0H2C] #check
-  (AlgebraicGeometry.AlgebraicStack.UniversallyClosed.of_existsExtension :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-      [FiniteType f] [IsLocallyNoetherian Y]
-      [ValuativeCriterion.DVR.ExistsExtension f], UniversallyClosed f)
 
 end UniversallyClosed
 

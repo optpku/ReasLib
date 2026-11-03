@@ -24,8 +24,5 @@ variable [G.IsStronglyCartesian (G.map (F.map φ)) (F.map φ)]
 
 /- Lemma 4.33.3: strong cartesianness is preserved when a morphism and its image are strongly
 cartesian for two successive functors. -/
-@[stacks 09WU]
-#check (isStronglyCartesian_map_comp F G φ :
-  (F ⋙ G).IsStronglyCartesian ((F ⋙ G).map φ) φ)
 
 end CategoryTheory.Functor

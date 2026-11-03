@@ -17,14 +17,6 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.FppfEtale
 
-/-- Every étale covering of schemes is an fppf covering. -/
-theorem etale_le_fppf : etaleTopology.{u} ≤ fppfTopology.{u} :=
-  Precoverage.toGrothendieck_mono etalePrecoverage_le_fppfPrecoverage
-
 end AlgebraicGeometry.Scheme.FppfEtale
-
-#check (AlgebraicGeometry.Scheme.FppfEtale.aInverseAb :
-  (X : Scheme.{u}) → Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1} ⥤
-    Sheaf (fppfTopology.over X) AddCommGrpCat.{u + 1})
 
 end

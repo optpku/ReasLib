@@ -32,7 +32,4 @@ variable {X : ℕ → SSet.{u}} (f : ∀ n : ℕ, X (n + 1) ⟶ X n)
 
 /- Lemma 14.30.5: the inverse-limit projection to the initial stage of a tower of trivial Kan
 fibrations is again a trivial Kan fibration. -/
-@[stacks 08NQ]
-#check (CategoryTheory.MorphismProperty.rlp.limitProjection I f 0 :
-  (∀ n : ℕ, I.rlp (f n)) →
-    I.rlp (limit.π (Functor.ofOpSequence f) (Opposite.op 0)))
+

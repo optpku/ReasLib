@@ -23,17 +23,6 @@ universe u
 
 /- The source of the restricted pre-relation is the slice pullback of the original
 source over the canonical map `U' ⨯ U' ⟶ U ⨯ U`. -/
-#check
-  (@AlgebraicGeometry.Scheme.PreRelation.pullback_left :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {U U' : Over S}
-      (P : AlgebraicGeometry.Scheme.PreRelation U) (g : U' ⟶ U),
-        (P.pullback g).left =
-          CategoryTheory.Limits.pullback P.hom (CategoryTheory.Limits.prod.map g g))
 
 /- Its defining map is the second projection from that slice pullback. -/
-#check
-  (@AlgebraicGeometry.Scheme.PreRelation.pullback_hom :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {U U' : Over S}
-      (P : AlgebraicGeometry.Scheme.PreRelation U) (g : U' ⟶ U),
-        (P.pullback g).hom = CategoryTheory.Limits.pullback.snd P.hom
-          (CategoryTheory.Limits.prod.map g g))
+

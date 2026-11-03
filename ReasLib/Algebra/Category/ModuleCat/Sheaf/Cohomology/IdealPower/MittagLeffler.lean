@@ -46,21 +46,6 @@ variable [J.HasSheafCompose
 
 /- The positive presentation is the source-facing one-parameter ideal-power quotient tower. -/
 
-/-- Lemma 21.22.1 (0GYQ): Noetherianity of the graded exact-degree cohomology of a presented
-ideal-power quotient tower forces its site-cohomology tower to satisfy the Mittag-Leffler
-condition.  The `Action` instance supplies the canonical `gr_I(A)`-module structure and the
-homogeneous multiplication rule. -/
-@[stacks 0GYQ]
-theorem isMittagLeffler_of_isNoetherian
-    {I : Ideal A}
-    {F : PNatInverseSystem (Sheaf J (ModuleCat.{max u v w} A))}
-    (P : PNatInverseSystem.IdealPower.Presentation I F) (p : ℕ)
-    [Action P (p + 1)]
-    [IsNoetherian (Ideal.AssociatedGraded.ring I)
-      (SiteModuleCohomology.directSum (terms P) (p + 1))] :
-    SequentialInverseSystem.IsMittagLeffler
-      (siteModuleCohomologyTower F.toSequential p) := sorry
-
 end CategoryTheory.SiteModuleCohomology.IdealPower
 
 namespace CategoryTheory.SiteModuleCohomology.IdealPower.Eventual
@@ -72,20 +57,6 @@ variable [HasSheafify J AddCommGrpCat.{max u v w}]
 variable [HasExt (Sheaf J AddCommGrpCat.{max u v w})]
 variable [J.HasSheafCompose
   (forget₂ (ModuleCat.{max u v w} A) AddCommGrpCat.{max u v w})]
-
-/-- Lemma 21.22.2 (0GYR): if the graded direct sum of the stable ideal-power cohomology pieces is
-Noetherian for its canonical associated-graded action, then the ambient site-cohomology tower is
-Mittag-Leffler.  The two-parameter `Family` records the compatible fixed-right short exact rows;
-`Eventual.Action` records the induced action on the stable images. -/
-@[stacks 0GYR]
-theorem isMittagLeffler_of_isNoetherian
-    {I : Ideal A}
-    {F : PNatInverseSystem (Sheaf J (ModuleCat.{max u v w} A))}
-    (P : PNatInverseSystem.IdealPower.Family I F) (p : ℕ)
-    [Action P (p + 1)]
-    [IsNoetherian (Ideal.AssociatedGraded.ring I) (directSum P (p + 1))] :
-    SequentialInverseSystem.IsMittagLeffler
-      (siteModuleCohomologyTower F.toSequential p) := sorry
 
 end CategoryTheory.SiteModuleCohomology.IdealPower.Eventual
 

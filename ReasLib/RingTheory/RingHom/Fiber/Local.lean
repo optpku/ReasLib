@@ -255,15 +255,6 @@ theorem toLocalRingAt_algebraMap (q : PrimeSpectrum S) (r : R) :
         (algebraMap R (q.asIdeal.under R).ResidueField r) := by
   exact DFunLike.congr_fun (toLocalRingAt_comp_algebraMap R S q) r
 
-/-- Under a pair of lying-over prime ideals, the maximal ideal of the base localization maps to
-the extension of the base prime in the target localization. -/
-theorem map_maximalIdeal_eq
-    (p : Ideal R) [p.IsPrime] (q : Ideal S) [q.IsPrime] (hq : q.LiesOver p) :
-    Ideal.map
-      (Localization.localRingHom p q (algebraMap R S) (Ideal.under_def R q ▸ hq.over))
-      (IsLocalRing.maximalIdeal (Localization.AtPrime p)) =
-    Ideal.map (algebraMap R (Localization.AtPrime q)) p := sorry
-
 end Algebra.Fiber
 
 end

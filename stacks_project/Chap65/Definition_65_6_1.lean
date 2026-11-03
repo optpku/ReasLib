@@ -24,10 +24,4 @@ representable, and that admits a scheme `U` over `S` with a map
 
 /- The three defining conditions, with the atlas stated literally as a representable
 surjective étale morphism from a scheme. -/
-#check (AlgebraicGeometry.AlgebraicSpace.isAlgebraicSpace_iff_etale_surjective :
-  ∀ {S : Scheme.{u}} (F : (Over S)ᵒᵖ ⥤ Type u),
-    AlgebraicSpace.IsAlgebraicSpace F ↔
-      Presheaf.IsSheaf (Scheme.fppfTopology.over S) F ∧
-        yoneda.relativelyRepresentable (Limits.diag F) ∧
-          ∃ (U : Over S) (p : yoneda.obj U ⟶ F),
-            MorphismProperty.presheaf (MorphismProperty.over (@Etale ⊓ @Surjective)) p)
+

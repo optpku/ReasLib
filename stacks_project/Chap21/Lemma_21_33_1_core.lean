@@ -17,7 +17,7 @@ namespace CategoryTheory
 
 #check @Adjunction.rightAdjointTensorMapAdjointOf
 #check @Adjunction.rightAdjointTensorMapOf
-#check @Adjunction.rightAdjointTensorMapOf_spec
+
 #check @Adjunction.rightAdjointLaxMonoidal
 #check @Functor.LaxMonoidal.μ
 

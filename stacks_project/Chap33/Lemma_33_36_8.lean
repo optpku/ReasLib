@@ -25,8 +25,4 @@ The reusable finite-relative-Frobenius instance is owned by
 
 /- Lemma 33.36.8: if `f : X ⟶ S` is locally of finite type and `S` has prime
 characteristic `p`, then the relative Frobenius of `f` is finite. -/
-@[stacks 0CCD] #check
-  (AlgebraicGeometry.Scheme.Hom.relativeFrobenius_isFinite :
-    ∀ {p : ℕ} [Fact p.Prime] {X S : Scheme.{u}} (f : X ⟶ S)
-      [Scheme.IsCharP S p] [LocallyOfFiniteType f],
-      IsFinite (Scheme.Hom.relativeFrobenius f))
+

@@ -17,11 +17,4 @@ public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 
 namespace CategoryTheory.Sheaf
 
-/-- There exists an abelian sheaf on the real line with its usual topology whose first global
-sheaf cohomology group is nonzero. -/
-theorem existsRealNonzeroFirstCohomology :
-    ∃ F : (TopCat.of ℝ).Sheaf AddCommGrpCat.{0},
-      ¬ CategoryTheory.Limits.IsZero
-        (F.H' 1 (⊤ : TopologicalSpace.Opens (TopCat.of ℝ))) := sorry
-
 end CategoryTheory.Sheaf

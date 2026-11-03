@@ -39,18 +39,6 @@ def IsRelativeGlobalCompleteIntersection (f : R →+* S) : Prop :=
 
 namespace IsRelativeGlobalCompleteIntersection
 
-/-- The ring-hom relative-global-complete-intersection predicate is its
-canonical algebra predicate after installing `f.toAlgebra`. -/
-theorem toAlgebra {f : R →+* S} (hf : f.IsRelativeGlobalCompleteIntersection) :
-    @Algebra.IsRelativeGlobalCompleteIntersection R S _ _ f.toAlgebra := sorry
-
-/-- The intrinsic ring-hom predicate on an algebra map is equivalent to the
-ambient algebra-level relative-global-complete-intersection predicate. -/
-@[stacks 00SP "relative global complete intersection algebra maps"]
-theorem algebraMap_iff [Algebra R S] :
-    (algebraMap R S).IsRelativeGlobalCompleteIntersection ↔
-      Algebra.IsRelativeGlobalCompleteIntersection R S := sorry
-
 end IsRelativeGlobalCompleteIntersection
 
 namespace IsRelativeGlobalCompleteIntersection
@@ -64,19 +52,7 @@ def AtPrime (f : R →+* S) (q : PrimeSpectrum S) : Prop :=
 
 namespace AtPrime
 
-/-- Relative global complete intersection at a target prime is the existence
-of such a restriction to a principal-open neighborhood. -/
-theorem iff_exists_away (f : R →+* S) (q : PrimeSpectrum S) :
-    RingHom.IsRelativeGlobalCompleteIntersection.AtPrime f q ↔
-      ∃ g : S, g ∉ q.asIdeal ∧
-        ((algebraMap S (Localization.Away g)).comp f).IsRelativeGlobalCompleteIntersection := sorry
-
 end AtPrime
-
-/-- A relative-global-complete-intersection ring homomorphism has such a
-principal-open neighbourhood at every target prime. -/
-theorem atPrime {f : R →+* S} (hf : f.IsRelativeGlobalCompleteIntersection)
-    (q : PrimeSpectrum S) : AtPrime f q := sorry
 
 end IsRelativeGlobalCompleteIntersection
 

@@ -42,33 +42,6 @@ variable {B : Type u} [Bicategory.{w, v} B]
 variable {J : Type uJ} [Bicategory.{wJ, vJ} J]
 variable {F : J ⥤ᵖ B}
 
-/-- At a diagram vertex, the represented forward uniqueness cell is the canonical
-componentwise uniqueness comparison: the supplied presentation followed by the inverse
-chosen-lift comparison. -/
-@[simp]
-theorem lift.uniqueIso.map_hom_app
-    (S T : PseudoCone F) [T.IsBilimit]
-    (l : S.pt ⟶ T.pt)
-    (e : (T.comparison S.pt).obj l ≅ S.π)
-    (j : J) :
-    ((T.comparison S.pt).map
-        (lift.uniqueIso S T l e).hom).as.app j =
-      (Pseudofunctor.StrongTrans.isoApp e j).hom ≫
-        (Pseudofunctor.StrongTrans.isoApp (lift.comparisonIso S T) j).inv := sorry
-
-/-- At a diagram vertex, the represented inverse uniqueness cell is the chosen-lift
-comparison followed by the inverse supplied presentation. -/
-@[simp]
-theorem lift.uniqueIso.map_inv_app
-    (S T : PseudoCone F) [T.IsBilimit]
-    (l : S.pt ⟶ T.pt)
-    (e : (T.comparison S.pt).obj l ≅ S.π)
-    (j : J) :
-    ((T.comparison S.pt).map
-        (lift.uniqueIso S T l e).inv).as.app j =
-      (Pseudofunctor.StrongTrans.isoApp (lift.comparisonIso S T) j).hom ≫
-        (Pseudofunctor.StrongTrans.isoApp e j).inv := sorry
-
 /- Data and axiom audit (mathlib 4.32):
 
 This module introduces no data. Its two theorems expose the vertexwise forward and inverse

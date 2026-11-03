@@ -62,39 +62,6 @@ private def smallZariskiPullback_obj_top {X Y : Scheme.{u}} (f : X ⟶ Y) :
         rw [pullbackRestrictIsoRestrict_hom_ι, pullbackSymmetry_hom_comp_fst]) ≪≫
     (smallZariskiOpenFunctor X).mapIso (eqToIso (Opens.map_top f.base))
 
-/-- Canonical restriction of Zariski global sections along a scheme morphism. -/
-@[no_expose]
-def zariskiSectionsPullback {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [HasWeakSheafify X.smallZariskiTopology (Type (u + 1))]
-    [HasWeakSheafify Y.smallZariskiTopology (Type (u + 1))]
-    [∀ P : Y.smallZariskiSiteᵒᵖ ⥤ Type (u + 1),
-      (smallZariskiPullback f).op.HasLeftKanExtension P]
-    (G : Sheaf Y.smallZariskiTopology (Type (u + 1))) :
-    zariskiGlobalSections G →
-      zariskiGlobalSections
-        (((smallZariskiPullback f).sheafPullback (Type (u + 1))
-            Y.smallZariskiTopology X.smallZariskiTopology).obj G) :=
-  fun s ↦
-    ((((smallZariskiPullback f).sheafPullback (Type (u + 1))
-            Y.smallZariskiTopology X.smallZariskiTopology).obj G).obj.map
-        (op (smallZariskiPullback_obj_top f).inv))
-      (((smallZariskiPullback f).sheafPushforwardContinuousObjObjIso (Type (u + 1))
-          (((smallZariskiPullback f).sheafPullback (Type (u + 1))
-              Y.smallZariskiTopology X.smallZariskiTopology).obj G)
-          ((smallZariskiOpenFunctor Y).obj ⊤)).hom
-        ((((smallZariskiPullback f).sheafAdjunctionContinuous (Type (u + 1))
-              Y.smallZariskiTopology X.smallZariskiTopology).unit.app G).hom.app
-          (op ((smallZariskiOpenFunctor Y).obj ⊤)) s))
-
-/-- Zariski global sections restrict bijectively along a morphism for every sheaf of sets. -/
-def zariskiGlobalSections_bijective {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [HasWeakSheafify X.smallZariskiTopology (Type (u + 1))]
-    [HasWeakSheafify Z.smallZariskiTopology (Type (u + 1))]
-    [∀ P : X.smallZariskiSiteᵒᵖ ⥤ Type (u + 1),
-      (smallZariskiPullback i).op.HasLeftKanExtension P] : Prop :=
-  ∀ G : Sheaf X.smallZariskiTopology (Type (u + 1)),
-    Function.Bijective (zariskiSectionsPullback i G)
-
 /-- Canonical restriction of étale global sections along a scheme morphism. -/
 @[no_expose]
 def etaleGlobalSectionsPullback {X Z : Scheme.{u}} (i : Z ⟶ X)
@@ -107,41 +74,6 @@ def etaleGlobalSectionsPullback {X Z : Scheme.{u}} (i : Z ⟶ X)
   fun s ↦
     ((Sheaf.smallEtaleInverseImage i (Type u)).obj F).obj.map
       (op (smallEtalePullback_obj_id i).inv) (etaleSectionsPullback i F s)
-
-/-- For a closed immersion into a quasi-compact and quasi-separated scheme, bijectivity
-of Zariski global-sections restriction, stable under every finite base change, implies
-bijectivity of étale global-sections restriction for every sheaf of sets. -/
-theorem etaleGlobalSections_bijective_of_zariskiFiniteBaseChange
-    {X Z : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] (i : Z ⟶ X)
-    [IsClosedImmersion i]
-    [HasWeakSheafify X.smallZariskiTopology (Type (u + 1))]
-    [HasWeakSheafify Z.smallZariskiTopology (Type (u + 1))]
-    [∀ P : X.smallZariskiSiteᵒᵖ ⥤ Type (u + 1),
-      (smallZariskiPullback i).op.HasLeftKanExtension P]
-    [HasWeakSheafify X.smallEtaleTopology (Type u)]
-    [HasWeakSheafify Z.smallEtaleTopology (Type u)]
-    [∀ P : X.Etaleᵒᵖ ⥤ Type u, (smallEtalePullback i).op.HasLeftKanExtension P]
-    (h_zar : zariskiGlobalSections_bijective i)
-    (h_fin : ∀ {X' : Scheme.{u}} (f : X' ⟶ X) [IsFinite f]
-      [HasWeakSheafify X'.smallZariskiTopology (Type (u + 1))]
-      [HasWeakSheafify (pullback i f).smallZariskiTopology (Type (u + 1))]
-      [∀ P : X'.smallZariskiSiteᵒᵖ ⥤ Type (u + 1),
-        (smallZariskiPullback (pullback.snd i f)).op.HasLeftKanExtension P],
-      zariskiGlobalSections_bijective (pullback.snd i f))
-    (F : Sheaf X.smallEtaleTopology (Type u)) :
-    Function.Bijective (etaleGlobalSectionsPullback i F) := sorry
-
-/-- For a henselian pair, étale global sections restrict bijectively to the closed fiber. -/
-theorem etaleGlobalSections_bijective_of_henselianPair
-    {A : Type u} [CommRing A] (I : Ideal A) [HenselianRing A I]
-    [HasWeakSheafify (Spec (CommRingCat.of A)).smallEtaleTopology (Type u)]
-    [HasWeakSheafify (Spec (CommRingCat.of (A ⧸ I))).smallEtaleTopology (Type u)]
-    [∀ P : (Spec (CommRingCat.of A)).Etaleᵒᵖ ⥤ Type u,
-      (smallEtalePullback (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).op.HasLeftKanExtension P]
-    (F : Sheaf (Spec (CommRingCat.of A)).smallEtaleTopology (Type u)) :
-    Function.Bijective
-      (etaleGlobalSectionsPullback
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) F) := sorry
 
 end AlgebraicGeometry.Scheme
 

@@ -33,14 +33,6 @@ section Abelian
 variable {R : Type w} [CommRing R]
 variable {C : Type u} [Category.{v} C] [Abelian C] [Linear R C]
 
-/-- Lemma 20.36.1 (0H39), `(4) → (3)`: exact sequential colimits turn a torsion-free quotient
-presentation into a divisible power-kernel presentation. -/
-@[stacks 0H39 "quotient presentation gives divisible kernel presentation"]
-theorem isKernelPresented_of_isQuotientPresented
-    [HasColimitsOfShape ℕ C] [HasExactColimitsOfShape ℕ C]
-    (r : R) (F : SequentialInverseSystem C) :
-    IsQuotientPresented r F → IsKernelPresented r F := sorry
-
 end Abelian
 
 end CategoryTheory.SequentialInverseSystem.PrincipalTorsion

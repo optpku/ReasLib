@@ -29,10 +29,5 @@ namespace AlgebraicGeometry.AlgebraicStack.Unramified
 is unramified.
 
 Stacks writes the composition as `g ∘ f`; the Lean composite is `f ≫ g`. -/
-@[stacks 0CIU] #check (AlgebraicGeometry.AlgebraicStack.Unramified.comp :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [Unramified f] [Unramified g],
-    Unramified (f ≫ g))
 
 end AlgebraicGeometry.AlgebraicStack.Unramified

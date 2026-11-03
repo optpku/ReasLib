@@ -35,12 +35,6 @@ variable (U : C) [HasFiniteProducts (Over U)]
 variable {ι : Type w} (family : ι → Over U)
 variable [HasProducts.{w} AddCommGrpCat.{z}]
 
-/-- Lemma 21.9.6 (Tag 03AU): Cech cohomology of abelian-group-valued presheaves is a universal
-cohomological delta functor. -/
-@[stacks 03AU "universality of the Cech delta functor"]
-noncomputable instance deltaFunctor_isUniversal :
-    (deltaFunctor (A := AddCommGrpCat.{z}) U family).IsUniversal := sorry
-
 end CategoryTheory.Cech
 
 namespace CategoryTheory.Cech.FixedTarget
@@ -50,10 +44,5 @@ open CategoryTheory CategoryTheory.Limits
 variable {C : Type u} [Category.{v} C] {U : C} {ι : Type w}
 variable (family : ι → Over U) [HasIteratedFiberProducts family]
 variable [HasProducts.{w} AddCommGrpCat.{max u v}]
-
-/-- Lemma 21.9.6 (Tag 03AU): the fixed-target Cech delta functor is universal. -/
-@[stacks 03AU "universality of the fixed-target Cech delta functor"]
-noncomputable instance deltaFunctor_isUniversal :
-    (deltaFunctor family).IsUniversal := sorry
 
 end CategoryTheory.Cech.FixedTarget

@@ -22,4 +22,3 @@ Lemma 7.50.3 is the standard sheaf-theoretic characterization of the order on Gr
 topologies.
 -/
 
-@[stacks 00ZQ] #check CategoryTheory.GrothendieckTopology.le_iff_isSheafFor_type

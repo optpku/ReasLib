@@ -34,34 +34,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Remark 68.17.10 -/
-@[stacks 03L4] #check (AlgebraicGeometry.AlgebraicSpace.IsRelatively.spec :
-    {S : Scheme.{u}} → {P : ObjectProperty (AlgebraicSpace S)} →
-    {X Y W : AlgebraicSpace S} → {f : X ⟶ Y} → {T : Over S} →
-    {g : ofOver T ⟶ Y} → {pT : W ⟶ ofOver T} → {pX : W ⟶ X} →
-    [IsRelatively P f] → IsPullback pT pX g f → P W)
-
-#check (AlgebraicGeometry.AlgebraicSpace.PropertyBeta.spec :
-    {S : Scheme.{u}} → {X Y : AlgebraicSpace S} → {f : X ⟶ Y} →
-    [PropertyBeta f] → {T : Over S} → {P : AlgebraicSpace S} →
-    {g : ofOver T ⟶ Y} → {pT : P ⟶ ofOver T} → {pX : P ⟶ X} →
-    IsPullback pT pX g f → HasPropertyBeta P)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Decent.spec :
-    {S : Scheme.{u}} → {X Y : AlgebraicSpace S} → {f : X ⟶ Y} →
-    [Decent f] → {T : Over S} → {P : AlgebraicSpace S} →
-    {g : ofOver T ⟶ Y} → {pT : P ⟶ ofOver T} → {pX : P ⟶ X} →
-    IsPullback pT pX g f → IsDecent P)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Reasonable.spec :
-    {S : Scheme.{u}} → {X Y : AlgebraicSpace S} → {f : X ⟶ Y} →
-    [Reasonable f] → {T : Over S} → {P : AlgebraicSpace S} →
-    {g : ofOver T ⟶ Y} → {pT : P ⟶ ofOver T} → {pX : P ⟶ X} →
-    IsPullback pT pX g f → IsReasonable P)
-
-#check (AlgebraicGeometry.AlgebraicSpace.VeryReasonable.spec :
-    {S : Scheme.{u}} → {X Y : AlgebraicSpace S} → {f : X ⟶ Y} →
-    [VeryReasonable f] → {T : Over S} → {W : AlgebraicSpace S} →
-    {g : ofOver T ⟶ Y} → {pT : W ⟶ ofOver T} → {pX : W ⟶ X} →
-    IsPullback pT pX g f → IsVeryReasonable W)
 
 end AlgebraicGeometry.AlgebraicSpace

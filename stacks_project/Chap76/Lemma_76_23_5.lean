@@ -33,22 +33,9 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 /- Lemma 76.23.5 (1): Under local finite presentation of `X` over `Z`, finite
 presentation and flatness of `F` over `Z`, and local finite type of `Y` over `Z`,
 the relative-flatness locus of `F` over `Y` is open. -/
-@[stacks 05X2] #check (AlgebraicGeometry.AlgebraicSpace.Modules.isOpen_flatOverAt_of_flatOver :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (h : Y ⟶ Z) [LocallyOfFinitePresentation (f ≫ h)]
-    [LocallyOfFiniteType h] (F : X.Modules) [F.IsFinitePresentation]
-    (h_flat : flatOver F (f ≫ h)), IsOpen (flatOverLocus F f))
 
 /- Lemma 76.23.5 (2): Under the same hypotheses, the relative-flatness locus of
 the pulled-back module is the inverse image of the original locus after every
 base change `g : Z' ⟶ Z`. -/
-@[stacks 05X2] #check (AlgebraicGeometry.AlgebraicSpace.Modules.flatOverLocus_baseChange_eq_preimage :
-  ∀ {S : Scheme.{u}} {X Y Z Z' : AlgebraicSpace S}
-    (f : X ⟶ Y) (h : Y ⟶ Z) (g : Z' ⟶ Z)
-    [LocallyOfFinitePresentation (f ≫ h)] [LocallyOfFiniteType h]
-    (F : X.Modules) [F.IsFinitePresentation] (h_flat : flatOver F (f ≫ h)),
-    flatOverLocus ((pullback (pullback.fst (f ≫ h) g)).obj F)
-        (overBaseChange f h g) =
-      Points.map (pullback.fst (f ≫ h) g) ⁻¹' flatOverLocus F f)
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

@@ -21,5 +21,4 @@ open CategoryTheory
 
 /- Lemma 15.80.5 (0FXL): `R[0]` strongly generates the perfect derived category over a regular
 ring of finite Krull dimension. -/
-@[stacks 0FXL "Lemma 15.80.5"]
-#check @ringSingleInPerfectDerived_isStrongGenerator
+

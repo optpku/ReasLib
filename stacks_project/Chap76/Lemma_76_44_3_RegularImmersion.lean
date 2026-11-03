@@ -27,22 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.IsKoszulRegularImmersion :
-  ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S}, (Z ⟶ X) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsH1RegularImmersion :
-  ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S}, (Z ⟶ X) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsQuasiRegularImmersion :
-  ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S}, (Z ⟶ X) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsKoszulRegularImmersion.id :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}, IsKoszulRegularImmersion (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsH1RegularImmersion.id :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}, IsH1RegularImmersion (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsQuasiRegularImmersion.id :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}, IsQuasiRegularImmersion (𝟙 X))
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -44,16 +44,6 @@ class IsCoefficientRing (R : Type u) [CommRing R] [IsCompleteLocalRing R]
 
 namespace IsCoefficientRing
 
-/-- The defining completeness, locality, residue-field, and maximal-ideal conditions of a
-coefficient ring. -/
-@[stacks 0326 "coefficient ring specification"]
-theorem spec {R : Type u} [CommRing R] [IsCompleteLocalRing R]
-    (Λ : Subring R) [IsCoefficientRing R Λ] :
-    IsCompleteLocalRing Λ ∧ IsLocalHom (Λ.subtype : Λ →+* R) ∧
-      Function.Bijective (ResidueField.map (Λ.subtype : Λ →+* R)) ∧
-        maximalIdeal Λ =
-          Ideal.span ({(ringChar (ResidueField R) : Λ)} : Set Λ) := sorry
-
 end IsCoefficientRing
 
 /-- The maximal ideal of a coefficient ring is principal. -/
@@ -64,12 +54,5 @@ instance {R : Type u} [CommRing R] [IsCompleteLocalRing R]
   infer_instance
 
 namespace IsCompleteLocalRing
-
-/-- Theorem 10.160.8 (Cohen structure theorem): a complete local ring admits a coefficient
-subring. -/
-@[stacks 032A "(1), existence of a coefficient ring"]
-theorem exists_coefficientSubring
-    {R : Type u} [CommRing R] [IsCompleteLocalRing R] :
-    ∃ Λ : Subring R, IsCoefficientRing R Λ := sorry
 
 end IsCompleteLocalRing

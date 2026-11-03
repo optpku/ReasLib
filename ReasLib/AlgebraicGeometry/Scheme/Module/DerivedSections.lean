@@ -40,9 +40,6 @@ noncomputable def liftSheaf :
       Sheaf (Opens.grothendieckTopology Y.toTopCat) (ModuleCat.{u + 1} A) :=
   asSiteSheaf A Y ⋙ sheafCompose _ (ModuleCat.uliftFunctor.{u + 1, u} A)
 
-/-- Universe lifting preserves addition of the actual sheaf maps. -/
-instance liftSheaf_additive : (liftSheaf A Y).Additive := sorry
-
 variable [HasSheafify (Opens.grothendieckTopology Y.toTopCat) (ModuleCat.{u + 1} A)]
 
 /-- Use the canonical derived category of A-module sheaves, not the
@@ -53,23 +50,7 @@ noncomputable instance sheafDerivedCategory :
 
 variable [HasGlobalSectionsFunctor (Opens.grothendieckTopology Y.toTopCat) (ModuleCat.{u + 1} A)]
 
-/-- Global sections of A-module sheaves are additive. The actual functor
-is the constant-sheaf right adjoint; it retains the A-module structure. -/
-noncomputable instance sections_additive :
-    (Sheaf.Γ (Opens.grothendieckTopology Y.toTopCat) (ModuleCat.{u + 1} A)).Additive := sorry
-
 variable [IsGrothendieckAbelian
   (Sheaf (Opens.grothendieckTopology Y.toTopCat) (ModuleCat.{u + 1} A))]
-
-/-- Genuine derived global sections of a specified nonnegative complex of
-A-module sheaves, with canonical universe lifting and degree extension. -/
-noncomputable def ofComplex
-    (K : CochainComplex (TopCat.Sheaf (ModuleCat.{u} A) Y.toTopCat) ℕ) :
-    DerivedCategory (ModuleCat.{u + 1} A) :=
-  (Functor.RightDerived.Cochain.functor
-    (Sheaf.Γ (Opens.grothendieckTopology Y.toTopCat) (ModuleCat.{u + 1} A))).obj
-      (DerivedCategory.Q.obj
-        ((ComplexShape.embeddingUpNat.extendFunctor _).obj
-          (((liftSheaf A Y).mapHomologicalComplex (ComplexShape.up ℕ)).obj K)))
 
 end AlgebraicGeometry.Scheme.Modules.DerivedSections

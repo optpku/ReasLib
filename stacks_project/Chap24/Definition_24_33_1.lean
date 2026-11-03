@@ -19,7 +19,6 @@ namespace CategoryTheory.ModulesOnCategory.QuasiCoherent
 
 section
 
-
 variable {C : Type uC} [Category.{vC} C]
 variable {D : Type uD} [Category.{vD} D]
 variable {E : C → Type uE} [∀ U, Category.{vE} (E U)]
@@ -39,12 +38,9 @@ categories of DG modules, ordinary module-derived categories, or any later equiv
 #check (property RΓ restrict comparison : ObjectProperty D)
 
 /- Membership has a pointwise comparison-isomorphism specification. -/
-#check @mem_iff
 
 /- Every object of the full subcategory supplies all comparison-isomorphism instances. -/
-#check @isIso_comparison
 
 end
-
 
 end CategoryTheory.ModulesOnCategory.QuasiCoherent

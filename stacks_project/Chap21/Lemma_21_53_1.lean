@@ -19,11 +19,6 @@ locally constant terms. The reusable owner also provides the stronger arbitrary-
 
 open CategoryTheory
 
-@[stacks 094G]
-#check @CategoryTheory.Sheaf.DerivedRestriction.exists_cover_model_terminal
-
 #check @CategoryTheory.Sheaf.DerivedRestriction.HasBoundedFiniteTypeLocallyConstantModelOn
-#check @CategoryTheory.Sheaf.DerivedRestriction.hasBoundedFiniteTypeLocallyConstantModelOn_iff
-#check @CategoryTheory.Sheaf.DerivedRestriction.exists_cover_model
 
 end

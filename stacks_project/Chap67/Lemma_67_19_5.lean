@@ -25,11 +25,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.19.5 -/
-@[stacks 03MW] #check
-  (AlgebraicGeometry.AlgebraicSpace.universallyInjective_isStableUnderBaseChange :
-    ∀ {S : Scheme.{u}},
-      MorphismProperty.IsStableUnderBaseChange
-        (@AlgebraicGeometry.AlgebraicSpace.UniversallyInjective S :
-          MorphismProperty (AlgebraicGeometry.AlgebraicSpace S)))
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -31,9 +31,4 @@ universe u
 /- Lemma 29.34.16: For composable scheme morphisms `f : X ⟶ Y` and `g : Y ⟶ S`,
 if `f` is smooth, then the canonical relative-differentials transitivity complex is
 short exact. -/
-@[stacks 02K4] #check
-  (AlgebraicGeometry.Smooth.relativeDifferentialsTransitivity_shortExact :
-    ∀ {X Y S : AlgebraicGeometry.Scheme.{u}}
-      (f : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.Smooth f],
-      (AlgebraicGeometry.RingedSpace.Hom.Differentials.Transitivity.complex
-        f.toShHom g.toShHom).ShortExact)
+

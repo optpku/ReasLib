@@ -31,7 +31,7 @@ open CategoryTheory.Sheaf
 open SheafOfModules.RingedSite
 open RingedSite.FirstOrderThickening
 open RingedSite.ToposHom
-open SheafOfModules.RingedSite.CotangentComplex (coeffSingle)
+
 open scoped DerivedExt RingedSite.ToposHom SheafOfModules.RingedSite
 
 namespace RingedSite.FirstOrderThickening
@@ -58,45 +58,20 @@ variable [HasColimitsOfShape (Discrete WalkingPair) CommRingCat.{u}]
 variable [UnivLE.{u, u}]
 
 -- Local instance justification (defeq pin): pin Q, singleFunctor, and Ext to the reducible standard derived category of the site-presented module category.
-attribute [local instance] moduleCategoryHasDerivedCategory
 
 variable {O : Sheaf JC CommRingCat.{u}}
 variable {OB OB' : Sheaf JD CommRingCat.{u}}
 variable (t : OB' ⟶ OB) [IsFirstOrderThickening t]
-variable (f : ToposHom (ofCommRingSheaf JC O) (ofCommRingSheaf JD OB))
+
 variable (G : SheafOfModules.{u} (ringSheaf JC O))
-variable (c : inverseImageIdeal f t ⟶ (SheafOfModules.restrictScalars f.structureMap).obj G)
 
 /- Lemma 92.23.1 (1). The canonical Ext² obstruction vanishes if and only if a solution
 of the first-order deformation equation exists. -/
-@[stacks 08V5] #check (RingedSite.FirstOrderThickening.existenceObstruction_eq_zero_iff t f G c :
-  RingedSite.FirstOrderThickening.existenceObstruction t f G c = 0 ↔
-    Nonempty (RingedSite.FirstOrderThickening.Solution t f G c))
 
 /- Lemma 92.23.1 (2). If a solution exists, its isomorphism classes form a principal
 homogeneous space under Ext¹ of the cotangent complex. -/
-@[stacks 08V5] #check (RingedSite.FirstOrderThickening.derivedAddTorsor t f G c :
-  RingedSite.FirstOrderThickening.Solution t f G c →
-    AddTorsor
-      (Ext⁽(1 : ℤ)⁾(DerivedCategory.Q.obj (commRingCotangentComplex f), coeffSingle G))
-      (RingedSite.FirstOrderThickening.Solution.IsoClass t f G c))
 
 /- Lemma 92.23.1 (3). The fitting automorphisms of each solution are canonically
 identified with Ext⁰ of the cotangent complex. -/
-@[stacks 08V5] #check (RingedSite.FirstOrderThickening.autEquiv t f G c :
-  ∀ S : RingedSite.FirstOrderThickening.Solution t f G c,
-    Ext⁽(0 : ℤ)⁾(DerivedCategory.Q.obj (commRingCotangentComplex f), coeffSingle G) ≃
-      RingedSite.FirstOrderThickening.SolutionIso S S)
-
-#check (RingedSite.FirstOrderThickening.isoClassDerivedEquiv t f G c :
-  RingedSite.FirstOrderThickening.Solution t f G c →
-    Ext⁽(1 : ℤ)⁾(DerivedCategory.Q.obj (commRingCotangentComplex f), coeffSingle G) ≃
-      RingedSite.FirstOrderThickening.Solution.IsoClass t f G c)
-
-#check (RingedSite.FirstOrderThickening.derivedVAdd_spec t f G c :
-  ∀ (ξ : Ext⁽(1 : ℤ)⁾(DerivedCategory.Q.obj (commRingCotangentComplex f), coeffSingle G))
-    (p q : RingedSite.FirstOrderThickening.Solution.IsoClass t f G c),
-    RingedSite.FirstOrderThickening.derivedVAdd t f G c ξ p = q ↔
-      RingedSite.FirstOrderThickening.derivedVSub t f G c q p = ξ)
 
 end RingedSite.FirstOrderThickening

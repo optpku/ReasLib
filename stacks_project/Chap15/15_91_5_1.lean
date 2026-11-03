@@ -42,7 +42,5 @@ variable {R' : Type*} [CommRing R'] [Algebra R R']
 /- 15.91.5.1: the Beauville-Laszlo Cech sequence attached to `R → R'` and `f`, viewed in the
 canonical owner `ShortComplex (ModuleCat R)`, is
 `beauvilleLaszloCechSequence (algebraMap R R') f`. -/
-@[stacks 0F1Q "Beauville-Laszlo Cech sequence"]
-#check beauvilleLaszloCechSequence
 
 end

@@ -22,24 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The structure morphism of a pullback followed by a good morphism is
-quasi-separated. -/
-instance quasiSeparated_pullbackFst_comp_structure
-    {S : Scheme.{u}} {B X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Y ⟶ Z) (pZ : Z ⟶ B)
-    {Y' : AlgebraicSpace S} (i : Y' ⟶ Y)
-    [QuasiSeparated (i ≫ g ≫ pZ)]
-    [QuasiSeparated ((f ≫ g) ≫ pZ)] :
-    QuasiSeparated (pullback.fst f i ≫ (f ≫ g) ≫ pZ) := sorry
-
-/-- The structure morphism of a pullback followed by a good morphism is
-locally of finite type. -/
-instance locallyOfFiniteType_pullbackFst_comp_structure
-    {S : Scheme.{u}} {B X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Y ⟶ Z) (pZ : Z ⟶ B)
-    {Y' : AlgebraicSpace S} (i : Y' ⟶ Y)
-    [LocallyOfFiniteType (i ≫ g ≫ pZ)]
-    [LocallyOfFiniteType ((f ≫ g) ≫ pZ)] :
-    LocallyOfFiniteType (pullback.fst f i ≫ (f ≫ g) ≫ pZ) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace

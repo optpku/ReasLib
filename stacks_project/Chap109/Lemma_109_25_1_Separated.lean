@@ -28,29 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.CohStack.Hom
 
-#check (AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.Separated :
-  ∀ {S : Scheme.{u}}
-    {X Y : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)}
-    (f : X ⟶ Y), Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.Separated.id :
-  ∀ {S : Scheme.{u}}
-    {X : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)},
-    Separated (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.Separated.iff :
-  ∀ {S : Scheme.{u}}
-    {X Y : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)}
-    (f : X ⟶ Y),
-    Separated f ↔
-      Classifying.relativelyRepresentableByAlgebraicSpaces (diagonal f) ∧
-        has (@AlgebraicSpace.Proper S) (diagonal f))
-
-#check (AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.Separated.spec :
-  ∀ {S : Scheme.{u}}
-    {X Y : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)}
-    (f : X ⟶ Y) [Separated f],
-    Classifying.relativelyRepresentableByAlgebraicSpaces (diagonal f) ∧
-      has (@AlgebraicSpace.Proper S) (diagonal f))
-
 end AlgebraicGeometry.AlgebraicSpace.CohStack.Hom

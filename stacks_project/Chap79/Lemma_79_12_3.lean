@@ -25,7 +25,4 @@ spaces over `S` which is locally of finite type. Let `X'` be the maximal open
 subspace of `X` over which `f` is locally quasi-finite. Then
 `IsIso (finitePartQuasiFiniteLocusMap f)` identifies
 `finitePartSheaf ((quasiFiniteLocus f).ι ≫ f)` with `finitePartSheaf f`. -/
-@[stacks 04PG] #check
-  (AlgebraicGeometry.AlgebraicSpace.instIsIso_finitePartQuasiFiniteLocusMap :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyOfFiniteType f],
-      IsIso (finitePartQuasiFiniteLocusMap f))
+

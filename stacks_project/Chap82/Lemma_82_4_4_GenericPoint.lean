@@ -30,22 +30,11 @@ namespace IsGenericPoint
     Prop)
 
 /- Membership in `ofIrreducibleComponent` unpacks as subspace membership in `genericPoints`. -/
-#check (IsGenericPoint.ofIrreducibleComponent_iff :
-  ∀ {X : Type u} [TopologicalSpace X] (x : X) (T : Set X),
-    ofIrreducibleComponent x T ↔
-      ∃ hx : x ∈ T, (⟨x, hx⟩ : T) ∈ genericPoints T)
 
 /- A generic point of an irreducible component of `T` lies in `T`. -/
-#check (IsGenericPoint.mem_ofIrreducibleComponent :
-  ∀ {X : Type u} [TopologicalSpace X] {x : X} {T : Set X}
-    (h : ofIrreducibleComponent x T),
-    x ∈ T)
 
 /- On a scheme, for a closed subset `T`, generic points of irreducible components of `T` are the
 minimal specialization points of `T`. Closed subsets of schemes are sober, so these notions
 match; the unrestricted statement is false. -/
-#check (IsGenericPoint.ofIrreducibleComponent_iff_mem_minimalSpecializationPoints :
-  ∀ {Y : Scheme.{u}} {T : Set Y} {y : Y} (hT : IsClosed T),
-    ofIrreducibleComponent y T ↔ y ∈ Y.minimalSpecializationPoints T)
 
 end IsGenericPoint

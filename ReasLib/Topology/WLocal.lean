@@ -36,11 +36,6 @@ class WLocalSpace (X : Type u) [TopologicalSpace X] : Prop extends SpectralSpace
   existsUnique_specializes_mem_closedPoints :
     ∀ x : X, ∃! y ∈ closedPoints X, x ⤳ y
 
-/-- A `T1` spectral space is w-local: every point is closed, so specialization is
-equality. -/
-instance instWLocalSpaceOfT1 {X : Type u} [TopologicalSpace X] [SpectralSpace X] [T1Space X] :
-    WLocalSpace X := sorry
-
 /-- A continuous map of w-local spaces is w-local when it is spectral and sends
 closed points to closed points. -/
 @[mk_iff, stacks 096A]
@@ -53,12 +48,6 @@ class IsWLocalMap {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpa
 
 namespace WLocalSpace
 
-/-- A spectral space is w-local if and only if its closed points form a closed set
-and every point specializes to a unique closed point. -/
-theorem iff_of_spectral {X : Type u} [TopologicalSpace X] [SpectralSpace X] :
-    WLocalSpace X ↔
-      IsClosed (closedPoints X) ∧ ∀ x : X, ∃! y ∈ closedPoints X, x ⤳ y := sorry
-
 end WLocalSpace
 
 namespace IsWLocalMap
@@ -68,19 +57,8 @@ instance id {X : Type u} [TopologicalSpace X] [WLocalSpace X] : IsWLocalMap (id 
   isSpectralMap := isSpectralMap_id
   mapsTo_closedPoints := mapsTo_id _
 
-/-- The composite of w-local maps is w-local. -/
-theorem comp {X : Type u} {Y : Type v} {Z : Type w}
-    [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
-    [WLocalSpace X] [WLocalSpace Y] [WLocalSpace Z]
-    {f : X → Y} {g : Y → Z} [IsWLocalMap f] [IsWLocalMap g] :
-    IsWLocalMap (g ∘ f) := sorry
-
 end IsWLocalMap
 
 namespace IsClosed
-
-/-- A closed subtype of a w-local space is w-local. -/
-instance wLocal {X : Type u} [TopologicalSpace X] [WLocalSpace X] {Y : Set X}
-    [IsClosed Y] : WLocalSpace Y := sorry
 
 end IsClosed

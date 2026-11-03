@@ -27,28 +27,4 @@ universe u v
 
 namespace AlgebraicGeometry.ChosenBigHSite.AffineComparison
 
-/-- The inclusion from the affine objects of a chosen big h slice to the whole
-slice is special cocontinuous. -/
-theorem isSpecialCocontinuous (X : ChosenBigHSite.{u, v}) (S : X.carrier) :
-    (ChosenBigSite.affineInclusion X S).IsSpecialCocontinuous
-      (bigAffineTopology X S) (bigTopology X S) := sorry
-
-/-- The inclusion from the affine objects of a chosen big h slice to the whole
-slice is cocontinuous. -/
-theorem isCocontinuous (X : ChosenBigHSite.{u, v}) (S : X.carrier) :
-    (ChosenBigSite.affineInclusion X S).IsCocontinuous
-      (bigAffineTopology X S) (bigTopology X S) :=
-  (isSpecialCocontinuous X S).toIsCocontinuous
-
-/-- The cocontinuous direct image from the chosen big affine h site to the
-chosen big h slice is an equivalence on sheaves of types. -/
-theorem directImageIsEquivalence
-    (X : ChosenBigHSite.{u, v}) (S : X.carrier) :
-    (@CategoryTheory.Functor.sheafPushforwardCocontinuous _ _ _ _
-      (ChosenBigSite.affineInclusion X S) (Type (max u v)) _
-      (bigAffineTopology X S) (bigTopology X S) (isCocontinuous X S)
-      inferInstance).IsEquivalence :=
-  @CategoryTheory.Functor.IsSpecialCocontinuous.directImage_isEquivalence
-    _ _ _ _ _ _ (ChosenBigSite.affineInclusion X S) (isSpecialCocontinuous X S) inferInstance
-
 end AlgebraicGeometry.ChosenBigHSite.AffineComparison

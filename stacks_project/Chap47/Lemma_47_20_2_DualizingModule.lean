@@ -28,15 +28,6 @@ namespace CategoryTheory.DerivedCategory.IsNormalizedDualizingComplex
 
 /- The dimension-specialized computation for the dualizing module is provided by the
 normalized dualizing-complex library owner. -/
-#check (CategoryTheory.DerivedCategory.IsNormalizedDualizingComplex.dualizingModule_eq_of_krullDim :
-  ∀ {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    [MonoidalCategory (DerivedCategory (ModuleCat.{u} A))]
-    (H : MonoidalClosed (DerivedCategory (ModuleCat.{u} A)))
-    (ω : DerivedCategory (ModuleCat.{u} A))
-    (hω : ω.IsNormalizedDualizingComplex H)
-    (d : ℕ) (hd : ringKrullDim A = d),
-    dualizingModule H ω hω =
-      (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-(d : ℤ))).obj ω)
 
 end CategoryTheory.DerivedCategory.IsNormalizedDualizingComplex
 

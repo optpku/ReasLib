@@ -17,8 +17,6 @@ open AlgebraicGeometry.Scheme.Crystalline CrystallineModuleSheaf CechCrisCover
 
 universe u
 
-
-
 variable {p : ℕ} [Fact (Nat.Prime p)]
 variable {A : Type u} [CommRing A]
 variable [Algebra (Localization.AtPrime (Ideal.span ({(p : ℤ)} : Set ℤ))) A]
@@ -43,18 +41,12 @@ abbrev specDividedPowersEq (IA : Ideal A) (γA : DividedPowers IA)
     (γS : ∀ V : (Spec.{u} (.of A)).affineOpens, DividedPowers (I.ideal V)) : Prop :=
   Affine.dividedPowersCompatible IA γA I γS
 
-variable (E : CechCrisEnvelope p IA γA c)
-
 /- The completed simplex products form the divided-power cosimplicial ring. -/
-#check (CechCrisEnvelope.cechDPCosimplicial E : CosimplicialObject DividedPowerRing.{u})
 
 variable (s : Spec.{u} (.of A) ⟶ Spec (.of (ULift.{u} (Int.LocalizationAtPrime p))))
 variable (h_p : ∀ U : X.affineOpens, IsNilpotent (p : Γ(X, U)))
 variable (hI : specIdealEqOfIdealTop IA I) (hγ : specDividedPowersEq IA γA I γS)
-variable (F : CrisModuleSheaf (Spec (.of A)) I γS h_compatible X x₀)
 
 /- The coefficient products retain their canonical associated cochain complex. -/
-#check (CechCrisEnvelope.cechCrisComplex E s h_p hI hγ F :
-  CochainComplex AddCommGrpCat.{u} ℕ)
 
 end

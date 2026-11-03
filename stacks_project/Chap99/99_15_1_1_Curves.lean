@@ -13,8 +13,4 @@ public import stacks_project.Chap99.Lemma_99_13_1_Spaces
 universe u
 
 /-! Families of curves and their inclusion use the canonical algebraic-space category. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.inclusion :
-  ∀ S : AlgebraicGeometry.Scheme.{u},
-    CategoryTheory.Functor
-      (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.Obj S)
-      (AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProperGroupoids S))
+

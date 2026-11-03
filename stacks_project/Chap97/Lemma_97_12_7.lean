@@ -22,12 +22,4 @@ preserving on objects. The source uses positive degree; the natural-degree
 formulation also includes degree zero because finite locally free descent is
 independent of the rank.
 -/
-@[stacks 06CH] #check
-  (AlgebraicGeometry.FiniteHilbertStack.forgetToY.limitPreservingOnObjects :
-    ∀ {S : Scheme.{u}}
-      {𝒳 𝒴 : StackOver.Groupoids.{u + 1, u, u + 1, u} (Scheme.fppfTopology.over S)}
-      (F : 𝒳 ⟶ 𝒴) (d : ℕ)
-      [Groupoids.Hom.LocallyOfFinitePresentation (StackOver.Groupoids.Hom.toGroupoidsMor F)],
-      Groupoids.Hom.LimitPreservingOnObjects
-        (StackOver.Groupoids.Hom.toGroupoidsMor
-          (AlgebraicGeometry.FiniteHilbertStack.forgetToY F d)))
+

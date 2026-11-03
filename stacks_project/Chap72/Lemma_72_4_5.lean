@@ -27,13 +27,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 /- Lemma 72.4.5: Let `S` be a scheme. Let `X` be a normal integral algebraic
 space over `S`. For every `x ∈ Points X` there exists a normal integral affine
 scheme `U` and an étale morphism `U ⟶ X` such that `x` is in the image. -/
-@[stacks 0AYH] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_isAffine_isNormal_isIntegral_etale :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsNormal X] [IsIntegral X]
-      (x : Points X),
-      ∃ (U : Over S) (f : ofOver U ⟶ X) (u : U.left),
-        AlgebraicGeometry.IsAffine U.left ∧ Scheme.isNormal U.left ∧
-          AlgebraicGeometry.IsIntegral U.left ∧ Etale f ∧
-            Points.mapOfOver f u = x)
 
 end AlgebraicGeometry.AlgebraicSpace

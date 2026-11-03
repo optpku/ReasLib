@@ -22,15 +22,6 @@ noncomputable section
 
 namespace CategoryTheory.Sheaf
 
-@[stacks 03AY "derived sheaf inclusion as a cohomology presheaf"]
-#check @cohomologyPresheafIso
-
-@[stacks 03AY "objectwise cohomology-presheaf comparison"]
-#check @CohomologyPresheaf.appIso
-
-@[stacks 03AY "cohomology-presheaf object comparison"]
-#check @CohomologyPresheaf.objIso
-
 @[stacks 03AY "evaluated derived inclusion and sections complex"]
 #check @rightDerivedInclusion_app_obj_iso_homology_sections_complex
 

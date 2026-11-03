@@ -105,24 +105,6 @@ namespace IsAbsolutelySeparated
 
 variable {S : Scheme.{u}} (X : AlgebraicSpace S)
 
-/-- An algebraic space is absolutely separated iff fibre products of morphisms from affine schemes
-induce a closed immersion into the absolute product of the underlying schemes. -/
-theorem iff_forallAffinePullbackClosedImmersion :
-    IsAbsolutelySeparated X ↔ forallAffinePullbackClosedImmersion X :=
-  sorry
-
-/-- An algebraic space is absolutely separated iff fibre products of morphisms from affine schemes
-are affine with surjective tensor map on global sections. -/
-theorem iff_forallAffinePullbackAffineSurjective :
-    IsAbsolutelySeparated X ↔ forallAffinePullbackAffineSurjective X :=
-  sorry
-
-/-- Absolute separatedness and the affine fibre-product condition with surjective tensor map on
-global sections are equivalent. -/
-theorem tfae : List.TFAE [IsAbsolutelySeparated X, forallAffinePullbackAffineSurjective X] :=
-  List.tfae_cons_cons.mpr
-    ⟨iff_forallAffinePullbackAffineSurjective X, List.tfae_singleton _⟩
-
 end IsAbsolutelySeparated
 
 end AlgebraicGeometry.AlgebraicSpace

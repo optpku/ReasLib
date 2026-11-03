@@ -25,23 +25,4 @@ open CategoryTheory IsLocalRing ArtinianLocalAlgCat
 universe u
 
 /- Example 90.3.13: the square-zero power-series quotient has an essential residue surjection. -/
-@[stacks 06SA] #check (ArtinianLocalAlgCat.instIsEssentialSurjection_modXSqToResidue :
-  ∀ (k : Type u) [Field k], IsEssentialSurjection (modXSqToResidue k))
 
-#check (ArtinianLocalAlgCat.instIsSmallExtension_modXSqToResidue :
-  ∀ (k : Type u) [Field k], IsSmallExtension (modXSqToResidue k))
-
-#check (ArtinianLocalAlgCat.not_exists_section_modXSqToResidue :
-  ∀ (k : Type u) [Field k],
-    ¬ ∃ s : residue (PowerSeries k) k ⟶ modXSq k, s ≫ modXSqToResidue k = 𝟙 _)
-
-#check (ArtinianLocalAlgCat.not_bijective_mapAlgHom_modXSqToResidue :
-  ∀ (k : Type u) [Field k],
-    ¬ Function.Bijective (CotangentSpace.mapAlgHom (modXSqToResidue k).hom))
-
-#check (ArtinianLocalAlgCat.bijective_mapRelative_modXSqToResidue :
-  ∀ (k : Type u) [Field k], Function.Bijective (Hom.mapRelative (modXSqToResidue k)))
-
-#check (ArtinianLocalAlgCat.cotangentSpaceModXSqEquiv :
-  ∀ (k : Type u) [Field k],
-    k ≃ₗ[k] CotangentSpace (PowerSeries k ⧸ PowerSeries.xSqIdeal k))

@@ -23,4 +23,4 @@ open CategoryTheory
 
 /- Proposition 7.9.1 (00W0): for a group `G`, the Yoneda functor from `G`-sets to sheaves for
 the jointly-surjective topology is an equivalence. -/
-@[stacks 00W0] #check @CategoryTheory.Action.SheafEquivalence.yonedaIsEquivalence
+

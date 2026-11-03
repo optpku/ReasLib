@@ -24,19 +24,12 @@ obstructions as separate consequences.
 
 /- Lemma 10.43.4 (1) (Tag 00I3): nonreducedness of `R ⊗[k] S` occurs at a tensor product of
 finitely generated `k`-subalgebras. -/
-@[stacks 00I3]
-#check @Algebra.TensorProduct.FGSubalgebraPair.exists_not_isReduced
 
 /- Lemma 10.43.4 (2) (Tag 00I3): a nonzero zero divisor of `R ⊗[k] S` occurs at a tensor product
 of finitely generated `k`-subalgebras. -/
-@[stacks 00I3]
-#check @Algebra.TensorProduct.FGSubalgebraPair.exists_nonzero_mul_eq_zero
 
 /- Lemma 10.43.4 (3) (Tag 00I3): a nontrivial idempotent of `R ⊗[k] S` occurs at a tensor product
 of finitely generated `k`-subalgebras. -/
-@[stacks 00I3]
-#check @Algebra.TensorProduct.FGSubalgebraPair.exists_nontrivial_idempotent
 
 #check @Algebra.TensorProduct.FGSubalgebraPair.map
-#check @Algebra.TensorProduct.FGSubalgebraPair.exists_lift
-#check @Algebra.TensorProduct.FGSubalgebraPair.exists_lift_pair
+

@@ -36,18 +36,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 and `U` and `W` are quasi-compact. Then there exists a `U`-admissible blowup
 `b : Y' ⟶ Y` and a morphism `s' : pullback b W.ι ⟶ X` extending `s` with
 `s' ≫ f = pullback.snd b W.ι`. -/
-@[stacks 0CPI]
-#check (AlgebraicGeometry.AlgebraicSpace.exists_isAdmissibleBlowup_extending_section :
-    ∀
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y]
-    (U W : OpenSubspace Y) [IsQuasiCompact U.X] [IsQuasiCompact W.X]
-    (iUW : U.X ⟶ W.X) [IsOpenImmersion iUW] (hiUW : iUW ≫ W.ι = U.ι)
-    (f : X ⟶ W.X) [Proper f] (s : U.X ⟶ X) (hs : s ≫ f = iUW),
-    ∃ (Y' : AlgebraicSpace S) (b : Y' ⟶ Y) (s' : pullback b W.ι ⟶ X),
-      IsAdmissibleBlowup U b ∧
-        pullback.fst (pullback.snd b W.ι) iUW ≫ s' =
-          pullback.snd (pullback.snd b W.ι) iUW ≫ s ∧
-        s' ≫ f = pullback.snd b W.ι)
 
 end AlgebraicGeometry.AlgebraicSpace

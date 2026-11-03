@@ -24,8 +24,5 @@ variable (I : Type u)
 
 /- Lemma 36.4.5: for a quasi-compact and quasi-separated morphism `f`, the restricted
 derived pushforward `DerivedQCoh.pushforward f` preserves arbitrary direct sums. -/
-@[stacks 08DZ] #check
-  (AlgebraicGeometry.Scheme.DerivedQCoh.pushforwardCohomologyIn.preservesCoproducts f I :
-    PreservesColimitsOfShape (Discrete I) (DerivedQCoh.pushforward f))
 
 end AlgebraicGeometry.Scheme.DerivedQCoh

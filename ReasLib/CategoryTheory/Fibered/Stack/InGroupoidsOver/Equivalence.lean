@@ -38,43 +38,8 @@ namespace StackOver.Groupoids.Hom
 
 variable {C : Type u} [Category.{v} C]
 variable {J : GrothendieckTopology C}
-variable {X Y : StackOver.Groupoids J}
-
-/-- Lift an explicit proof that a stack morphism is an equivalence over the base to a
-bicategorical equivalence of stacks.  The proof is an ordinary argument, so consumers do not
-need to install a local `BasedFunctor.IsEquivalence` instance. -/
-@[stacks 02ZK "lifted equivalence data for groupoid-stack morphisms"]
-noncomputable def asEquivalenceOf {F : X ⟶ Y} (hF : IsEquivalence F) :
-    X ≌ Y :=
-  ObjectProperty.FullSubbicategory.equivalenceOfAmbient
-    (ObjectProperty.FullSubbicategory.asEquivalenceOf F.hom hF)
-
-/-- The forward morphism of `asEquivalenceOf hF` is the original stack morphism. -/
-@[simp, stacks 02ZK "forward morphism of lifted groupoid-stack equivalence"]
-theorem asEquivalenceOf.hom {F : X ⟶ Y} (hF : IsEquivalence F) :
-    (asEquivalenceOf hF).hom = F := sorry
 
 namespace IsEquivalence
-
-/-- Chosen bicategorical equivalence data on a stack morphism known to be an equivalence over
-the base.  The fixed-morphism owner avoids storing or transporting a second copy of `F`. -/
-@[stacks 02ZK "fixed-morphism equivalence data for groupoid-stack morphisms"]
-noncomputable def toOnHom {F : X ⟶ Y} (hF : IsEquivalence F) :
-    Bicategory.Equivalence.OnHom F :=
-  Bicategory.Equivalence.OnHom.ofEquivalence (asEquivalenceOf hF)
-
-/-- Reassembling the fixed-morphism data selected by `toOnHom` recovers the canonical lifted
-bicategorical equivalence. -/
-@[simp, stacks 02ZK "equivalence reconstruction for groupoid-stack morphisms"]
-theorem toOnHom.toEquivalence {F : X ⟶ Y} (hF : IsEquivalence F) :
-    hF.toOnHom.toEquivalence = asEquivalenceOf hF := sorry
-
-/-- Bicategorical equivalence data on a stack morphism imply that its underlying based functor
-is an equivalence over the base. -/
-@[stacks 02ZK "equivalence predicate readout for groupoid-stack morphisms"]
-theorem ofOnHom {F : X ⟶ Y}
-    (hF : Bicategory.Equivalence.OnHom F) :
-    IsEquivalence F := sorry
 
 end IsEquivalence
 

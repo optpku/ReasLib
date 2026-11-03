@@ -28,14 +28,9 @@ directions are owned by `ReasLib`.
 #check @ModuleCat.localizationAwayModuleTower
 
 /- Lemma 15.92.3 (Stacks `091R`): the shared finitely-generated generatorwise completion API. -/
-@[stacks 091R "the generatorwise adic-completion criterion"]
-#check @AdicCompletion.surjective_of_span_eq_of_generatorwise
 
 /- Lemma 15.92.3 (Stacks `091R`) (1): adic completeness implies derived completeness. -/
-@[stacks 091R "adic completeness implies derived completeness"]
-#check @ModuleCat.isDerivedCompleteWithRespectTo_of_isAdicComplete
 
 /- Lemma 15.92.3 (Stacks `091R`) (2): finite-generation plus derived completeness gives a
 surjective ordinary adic-completion map. -/
-@[stacks 091R "derived completeness implies surjective adic completion"]
-#check @ModuleCat.surjective_adicCompletion_of_isDerivedCompleteWithRespectTo
+

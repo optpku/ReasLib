@@ -15,8 +15,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.HasApproximationByPerfectComplexes
 
-/-- Every quasi-compact, quasi-separated scheme admits approximation by perfect complexes. -/
-theorem of_qcqs (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] :
-    HasApproximationByPerfectComplexes X := sorry
-
 end AlgebraicGeometry.Scheme.HasApproximationByPerfectComplexes

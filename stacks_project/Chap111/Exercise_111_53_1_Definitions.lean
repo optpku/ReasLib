@@ -67,5 +67,3 @@ variable {k : Type u} [Field k] (V : Over (Spec (CommRingCat.of k)))
 /- Companion concept (6): a variety over a field. -/
 #check (Variety V : Prop)
 
-#check (variety_iff V :
-  Variety V ↔ IsIntegral V.left ∧ IsSeparated V.hom ∧ Scheme.Hom.FiniteType V.hom)

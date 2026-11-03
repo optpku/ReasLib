@@ -33,17 +33,6 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.H
 
-/-- For a scheme of characteristic `p`, the perfect structure sheaf in degree zero
-belongs to the essential image of the h-to-fppf right-derived direct image. -/
-theorem perfStructureSheaf_mem_essImage
-    (p : ℕ) [Fact p.Prime] (S : Scheme.{u}) [S.IsCharP p] :
-    Functor.essImage
-        (Absolute.rightDerived (AlgebraicGeometry.Scheme.H.fppf_le S))
-        ((DerivedCategory.singleFunctor
-            (SiteAbelianSheafCat (Scheme.fppfTopology.over S)) 0).obj
-          (AlgebraicGeometry.Scheme.perfStructureSheaf p S)) :=
-  sorry
-
 end AlgebraicGeometry.Scheme.H
 
 end

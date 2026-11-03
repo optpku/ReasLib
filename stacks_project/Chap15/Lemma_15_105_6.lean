@@ -24,10 +24,5 @@ section
 variable {ι : Type u} (K : ι → Type v) [∀ i, Field (K i)]
 
 /- Lemma 15.105.6 (092G), as the field specialization of the canonical product instance. -/
-@[stacks 092G]
-#check
-  (isAbsolutelyFlatRing_pi (K := K) : IsAbsolutelyFlatRing ((i : ι) → K i))
-
-#check @IsAbsolutelyFlatRing.instPi
 
 end

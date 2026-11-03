@@ -35,8 +35,5 @@ variable (adj : R ⊣ L)
 variable (h_zero : ∀ X : B, IsZero (R.obj X) → IsZero X)
 
 /- Lemma 12.29.5 is the shared functorial injective-embedding transfer. -/
-@[stacks 0161]
-#check (HasFunctorialInjectives.of_rightAdjoint adj h_zero :
-  HasFunctorialInjectives B)
 
 end CategoryTheory

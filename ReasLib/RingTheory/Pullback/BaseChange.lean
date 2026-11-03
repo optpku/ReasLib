@@ -72,18 +72,6 @@ structure on `A`. -/
 instance instAlgebraBprimeA (S : Situation) : Algebra S.Bprime A :=
   (S.fromAprime.comp S.bprimeToAprime).toAlgebra
 
-/-- The maps `B' → B → A` form a scalar tower. -/
-@[stacks 08KK "first scalar tower in the pullback square"]
-theorem bprime_B_A_isScalarTower (S : Situation) :
-    let _ : Algebra B A := S.toA.toAlgebra
-    IsScalarTower S.Bprime B A := sorry
-
-/-- The maps `B' → A' → A` form a scalar tower. -/
-@[stacks 08KK "second scalar tower in the pullback square"]
-theorem bprime_Aprime_A_isScalarTower (S : Situation) :
-    let _ : Algebra A' A := S.fromAprime.toAlgebra
-    IsScalarTower S.Bprime A' A := sorry
-
 /-- The first base change `D = D' ⊗[B'] B`. -/
 @[stacks 08KK "first tensor-product base change"]
 abbrev D (S : Situation) : Type u :=
@@ -130,67 +118,5 @@ abbrev bToD (S : Situation) : B →+* S.D :=
 @[stacks 08KK "right inclusion into the second tensor base change"]
 abbrev aprimeToCPrime (S : Situation) : A' →+* S.CPrime :=
   (Algebra.TensorProduct.includeRight : A' →ₐ[S.Bprime] S.CPrime).toRingHom
-
-/-- The map `D → C` induced by `B → A`. -/
-@[stacks 08KK "first map to the common tensor base change"]
-abbrev dToC (S : Situation) : S.D →+* S.C :=
-  let _ : Algebra B A := S.toA.toAlgebra
-  let _ : IsScalarTower S.Bprime B A := bprime_B_A_isScalarTower S
-  (Algebra.TensorProduct.map (AlgHom.id S.Bprime Dp)
-    (IsScalarTower.toAlgHom S.Bprime B A)).toRingHom
-
-/-- The map `C' → C` induced by `A' → A`. -/
-@[stacks 08KK "second map to the common tensor base change"]
-abbrev cprimeToC (S : Situation) : S.CPrime →+* S.C :=
-  let _ : Algebra A' A := S.fromAprime.toAlgebra
-  let _ : IsScalarTower S.Bprime A' A := bprime_Aprime_A_isScalarTower S
-  (Algebra.TensorProduct.map (AlgHom.id S.Bprime Dp)
-    (IsScalarTower.toAlgHom S.Bprime A' A)).toRingHom
-
-/-- The tensor-product square `D' → D`, `D' → C'`, `D → C`,
-`C' → C` is commutative. -/
-@[stacks 08KK "commutative tensor-product base-change square"]
-theorem tensorSquare (S : Situation) :
-    CommSq (CommRingCat.ofHom S.dprimeToD) (CommRingCat.ofHom S.dprimeToCPrime)
-      (CommRingCat.ofHom S.dToC) (CommRingCat.ofHom S.cprimeToC) := sorry
-
-/-- The categorical morphism equality underlying the tensor-product
-commutative square. -/
-theorem tensorSquare_w (S : Situation) :
-    CommRingCat.ofHom S.dprimeToD ≫ CommRingCat.ofHom S.dToC =
-      CommRingCat.ofHom S.dprimeToCPrime ≫ CommRingCat.ofHom S.cprimeToC := sorry
-
-/-- The ring-hom equality underlying the tensor-product commutative square. -/
-@[stacks 08KK "ring-hom form of tensor-square commutativity"]
-theorem tensor_square_commutes (S : Situation) :
-    S.dToC.comp S.dprimeToD = S.cprimeToC.comp S.dprimeToCPrime := sorry
-
-/-- The canonical map from `D'` to the pullback `D ×_C C'`. -/
-@[stacks 08KK "comparison to the tensor-product pullback"]
-def tensorPullbackComparison (S : Situation) :
-    CommRingCat.of Dp ⟶ pullback (CommRingCat.ofHom S.dToC) (CommRingCat.ofHom S.cprimeToC) :=
-  pullback.lift (CommRingCat.ofHom S.dprimeToD)
-    (CommRingCat.ofHom S.dprimeToCPrime) (tensorSquare_w S)
-
-/-- The module-category base-change square attached to the tensor square. -/
-@[stacks 08KK "module-category base-change square"]
-abbrev toModuleCatBaseChangeSquare (S : Situation) :
-    CatCommSqOver (ModuleCat.extendScalars S.dToC)
-      (ModuleCat.extendScalars S.cprimeToC) (ModuleCat Dp) :=
-  ModuleCat.extendScalarsCommSq S.dToC S.cprimeToC S.dprimeToD
-    S.dprimeToCPrime S.tensor_square_commutes
-
-/-- The relative module category `Mod_D ×_[Mod_C] Mod_{C'}`. -/
-@[stacks 08KK "relative module category of the tensor square"]
-abbrev relativeModuleCategory (S : Situation) :=
-  CategoricalPullback (ModuleCat.extendScalars.{u, u, u} S.dToC)
-    (ModuleCat.extendScalars.{u, u, u} S.cprimeToC)
-
-/-- The canonical functor `Mod_{D'} ⟶ Mod_D ×_[Mod_C] Mod_{C'}`. -/
-@[stacks 08KK "relative module functor of the tensor square"]
-noncomputable abbrev relativeModuleFunctor (S : Situation) :
-    ModuleCat.{u} Dp ⥤ S.relativeModuleCategory :=
-  ModuleCat.extendScalarsToPullback.{u} S.dToC S.cprimeToC S.dprimeToD
-    S.dprimeToCPrime S.tensor_square_commutes
 
 end FiberProductBaseChangeSituation

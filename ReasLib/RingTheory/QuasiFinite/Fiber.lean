@@ -119,13 +119,4 @@ namespace Algebra.QuasiFinite
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- A quasi-finite algebra whose primes over `p` are all non-quasi-finite at
-their corresponding target primes has a subsingleton residue-field fiber over
-`p`. -/
-@[stacks 00PL "empty quasi-finite fiber"]
-theorem subsingletonFiber_of_forall_not_quasiFiniteAt
-    [Algebra.QuasiFinite R S] (p : Ideal R) [p.IsPrime]
-    (h : ∀ q : p.primesOver S, ¬ Algebra.QuasiFiniteAt R q.1) :
-    Subsingleton (p.Fiber S) := sorry
-
 end Algebra.QuasiFinite

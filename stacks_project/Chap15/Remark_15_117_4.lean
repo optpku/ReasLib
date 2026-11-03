@@ -21,9 +21,6 @@ finite injective extensions and principal-power quotient isomorphisms.
 -/
 
 /- Remark 15.117.4: functorial finite lifting of compatible principal-power quotient squares. -/
-@[stacks 0GLU "Remark 15.117.4"]
-#check @Localization.Away.exists_functorial_finiteExtension_quotientIso
 
-#check @CategoryTheory.CommSq.map_algebraMap_eq
 #check @principalPowerIdealQuotientMap
 #check @principalIdealQuotientMap

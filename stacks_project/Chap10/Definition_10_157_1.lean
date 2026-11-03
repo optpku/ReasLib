@@ -26,11 +26,4 @@ Owner: `Module.SerreConditionS`, `SerreConditionR`, `SerreConditionS` in
 #check @SerreConditionS
 @[stacks 031P "(3)"]
 #check @Module.SerreConditionS
-#check @serreConditionR_iff
-#check @serreConditionS_iff
-#check @Module.serreConditionS_iff
-#check @LinearEquiv.moduleDepth_eq
-#check @LinearEquiv.serreConditionS_iff
-#check @SerreConditionR.of_le
-#check @SerreConditionS.of_le
-#check @Module.SerreConditionS.of_le
+

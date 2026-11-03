@@ -46,14 +46,6 @@ noncomputable def twoTermXZeroIso {N M : C} (d : N ⟶ M) :
   HomologicalComplex.doubleXIso₁ d (ComplexShape.up_mk (-1) 0 (neg_add_cancel 1))
     (neg_ne_zero.mpr one_ne_zero)
 
-/-- A two-term cochain complex vanishes below degree `-1`. -/
-instance twoTermIsStrictlyGE {N M : C} (d : N ⟶ M) : (twoTerm d).IsStrictlyGE (-1) :=
-  by sorry
-
-/-- A two-term cochain complex vanishes above degree `0`. -/
-instance twoTermIsStrictlyLE {N M : C} (d : N ⟶ M) : (twoTerm d).IsStrictlyLE 0 :=
-  by sorry
-
 variable {R : Type u} [Ring R] {N M : ModuleCat.{v} R}
 
 /-- Freeness of the source of a two-term complex transfers to its degree `-1` term. -/
@@ -75,12 +67,6 @@ instance twoTermXZeroFree (d : N ⟶ M) [Module.Free R M] :
 instance twoTermXZeroFinite (d : N ⟶ M) [Module.Finite R M] :
     Module.Finite R ((twoTerm d).X 0) :=
   Module.Finite.equiv (twoTermXZeroIso d).symm.toLinearEquiv
-
-/-- The differential of a two-term cochain complex is its defining morphism under the endpoint
-identifications. -/
-@[simp]
-theorem twoTerm_d {N M : C} (d : N ⟶ M) :
-    (twoTerm d).d (-1) 0 = (twoTermXNegOneIso d).hom ≫ d ≫ (twoTermXZeroIso d).inv := sorry
 
 end CochainComplex
 

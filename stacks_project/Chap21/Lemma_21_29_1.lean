@@ -26,15 +26,6 @@ open CategoryTheory.ObjectProperty
 
 namespace RingedSite.Hom.moduleDerivedCohomologyIn
 
-@[stacks 07A8 "(1), target weak-Serre transfer"]
-#check @target_isWeakSerre
-
-@[stacks 07A8 "(2), derived equivalence"]
-#check @pullback_isEquivalence_of_exactPushforward
-
 end RingedSite.Hom.moduleDerivedCohomologyIn
-
-@[stacks 07A8 "topology-comparison morphism"]
-#check @RingedSite.TopologyComparison.hom
 
 end

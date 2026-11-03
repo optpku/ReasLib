@@ -29,14 +29,4 @@ variable {D : Type u₂} [Category.{v₂} D]
 
 variable (u : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
 
-/-- Continuous pushforward along an almost cocontinuous functor preserves finite connected
-colimits of type-valued sheaves. Preservation of each finite connected shape is supplied by
-`PreservesFiniteConnectedColimits.preservesColimitsOfShape`. -/
-instance pushforwardContinuous_preservesFiniteConnectedColimits
-    [HasWeakSheafify J (Type w)] [HasWeakSheafify K (Type w)]
-    [K.WEqualsLocallyBijective (Type w)]
-    [u.IsContinuous J K] [u.IsAlmostCocontinuous J K] :
-    PreservesFiniteConnectedColimits
-      (u.sheafPushforwardContinuous (Type w) J K) := sorry
-
 end CategoryTheory.Functor.IsAlmostCocontinuous

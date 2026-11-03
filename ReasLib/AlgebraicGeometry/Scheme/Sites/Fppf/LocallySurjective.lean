@@ -22,13 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- A representable flat, locally finitely presented, surjective morphism of fppf sheaves is locally surjective. -/
-theorem isLocallySurjective_of_representable_fppf
-    {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
-    (hF : Presheaf.IsSheaf (Scheme.fppfTopology.over S) F)
-    (hG : Presheaf.IsSheaf (Scheme.fppfTopology.over S) G)
-    (ha : (over (@Flat ⊓ @LocallyOfFinitePresentation ⊓ @Surjective :
-      MorphismProperty Scheme.{u})).presheaf a) :
-    Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S) a := sorry
-
 end AlgebraicGeometry.Scheme

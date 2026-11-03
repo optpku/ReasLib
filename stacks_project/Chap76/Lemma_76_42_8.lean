@@ -19,14 +19,4 @@ completion of a coherent module G whose kernel and cokernel are annihilated by
 a power of I algebraizes uniquely up to unique isomorphism to a coherent module
 F, a map a : F ⟶ G of the same torsion type, and an isomorphism
 β : (F_n) ≅ F^∧ with α = a^∧ ∘ β. -/
-@[stacks 08BB] #check
-  (AlgebraicGeometry.AlgebraicSpace.CoherentCompletion.existsUnique_algebraization_to :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsNoetherian X]
-      {I : IdealSubobject X} [IsQuasiCoherent I]
-      (E : CoherentFormalModules X I) (G : Coh X)
-      (alpha : E ⟶ (CoherentCompletion.functor I).obj G),
-      CoherentFormalMap.StagesHaveUniformKernelCokernelAnnihilation I alpha →
-        ∃ z : FormalMapToCompletionAlgebraization E G alpha,
-          ∀ z' : FormalMapToCompletionAlgebraization E G alpha,
-            ∃! e : z.F ≅ z'.F,
-              FormalMapToCompletionAlgebraization.IsomorphismCompatible z z' e)
+

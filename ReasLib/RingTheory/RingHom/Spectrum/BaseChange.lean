@@ -28,12 +28,4 @@ namespace PrimeSpectrum
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- If `Spec(S) → Spec(R)` is surjective, then its arbitrary tensor-product base change is
-surjective. -/
-@[stacks 00FI]
-theorem comap_surjective_baseChange
-    {R' : Type w} [CommRing R'] [Algebra R R']
-    (h : Function.Surjective (comap (algebraMap R S))) :
-    Function.Surjective (comap (algebraMap R' (R' ⊗[R] S))) := sorry
-
 end PrimeSpectrum

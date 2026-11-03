@@ -31,12 +31,6 @@ variable (I' : Ideal R') (J' : Ideal S')
 local notation "K'" => I'.map (algebraMap R' S') + J'
 
 /- 15.19.1.1 (05LQ): primewise flatness on `V(I'S' + J')`. -/
-@[stacks 05LQ]
-#check
-  (zeroLocus_subset_flatOverBaseLocus_iff K' :
-    zeroLocus (K' : Set S') ⊆ Module.flatOverBaseLocus R' S' M' ↔
-      ∀ q' : PrimeSpectrum S', q' ∈ zeroLocus (K' : Set S') →
-        Module.Flat R' (LocalizedModule.AtPrime q'.asIdeal M'))
 
 /- Canonical locus form of the same source condition. -/
 #check zeroLocus (K' : Set S') ⊆ Module.flatOverBaseLocus R' S' M'

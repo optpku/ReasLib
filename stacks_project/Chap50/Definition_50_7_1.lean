@@ -15,9 +15,4 @@ universe u
 `Hⁿ_dR(X/S)` has stage
 `FᵖHⁿ_dR(X/S) = image (Hⁿ(X, σ≥p Ωᵈᴿ[f]) ⟶ Hⁿ_dR(X/S))`, where `σ≥p` is the
 brutal (stupid) truncation. -/
-@[stacks 0FM8] #check
-  (@AlgebraicGeometry.Scheme.DeRham.hodgeFiltration :
-    {X S : AlgebraicGeometry.Scheme.{u}} →
-      (f : X ⟶ S) → (n : ℤ) →
-        CategoryTheory.DecreasingFiltration
-          (AlgebraicGeometry.Scheme.DeRham.cohomology f n))
+

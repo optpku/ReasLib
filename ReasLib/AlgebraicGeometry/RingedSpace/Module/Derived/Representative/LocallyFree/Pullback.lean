@@ -29,12 +29,4 @@ namespace AlgebraicGeometry.RingedSpace
 
 variable {X Y : RingedSpace.{u}}
 
-/-- A derived pullback of a module admitting a locally bounded finite locally free representative
-again admits such a representative. -/
-theorem modulePullbackDerived_hasLocallyBoundedFiniteLocallyFreeRepresentative
-    (f : X ⟶ Y) (M : ModuleDerived Y)
-    (hrep : ModuleDerived.HasLocallyBoundedFiniteLocallyFreeRepresentative M) :
-    ModuleDerived.HasLocallyBoundedFiniteLocallyFreeRepresentative
-      ((modulePullbackDerived f).obj M) := sorry
-
 end AlgebraicGeometry.RingedSpace

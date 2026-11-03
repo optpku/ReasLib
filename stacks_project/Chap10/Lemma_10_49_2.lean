@@ -25,12 +25,4 @@ reducedness.
 
 /- Lemma 10.49.2 (Tag 05DY): a `k`-algebra is geometrically integral exactly when it is
 geometrically irreducible over `k` and geometrically reduced over `k`. -/
-@[stacks 05DY]
-#check
-  (AlgebraicGeometry.SchemeOverField.GeometricallyIntegral.spec_iff :
-    ∀ {k S : Type u} [Field k] [CommRing S] [Algebra k S],
-      AlgebraicGeometry.GeometricallyIntegral
-          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k S))) ↔
-        AlgebraicGeometry.GeometricallyIrreducible
-            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k S))) ∧
-          Algebra.IsGeometricallyReduced k S)
+

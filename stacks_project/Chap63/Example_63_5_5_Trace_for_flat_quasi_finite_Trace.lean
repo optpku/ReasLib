@@ -22,9 +22,3 @@ open AlgebraicGeometry.Scheme.Hom AlgebraicGeometry.Scheme.Etale
 
 universe u
 
-#check (AlgebraicGeometry.Scheme.Etale.fiberWeightTraceHom :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyQuasiFinite f] [LocallyOfFinitePresentation f] [Flat f]
-    [HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u}]
-    (F : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u}),
-    (lowerShriek f).obj ((etaleAbelianSheafPullback f).obj F) ⟶ F)

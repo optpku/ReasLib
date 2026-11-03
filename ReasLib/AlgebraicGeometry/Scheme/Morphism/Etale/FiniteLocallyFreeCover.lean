@@ -20,14 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.Etale
 
-/-- A surjective étale morphism between affine schemes is locally dominated by a surjective
-finite locally free morphism whose source has a finite open cover factoring through the étale
-morphism. -/
-theorem exists_finiteLocallyFreeCover {U S : Scheme.{u}} (f : U ⟶ S)
-    [IsAffine U] [IsAffine S] [Surjective f] [Etale f] :
-    ∃ (T : Scheme.{u}) (π : T ⟶ S) (_ : Surjective π) (_ : IsFiniteLocallyFree π)
-      (n : ℕ) (V : Fin n → T.Opens),
-      TopologicalSpace.IsOpenCover V ∧
-        ∀ i, ∃ g : (V i).toScheme ⟶ U, g ≫ f = (V i).ι ≫ π := sorry
-
 end AlgebraicGeometry.Etale

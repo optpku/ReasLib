@@ -23,16 +23,8 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.AssociatedModule.bigFunctor
 
-/-- The associated-module functor to any of the five big standard sites is an equivalence. -/
-instance isEquivalence (τ : StandardTopology) (S : Scheme.{u}) :
-    (bigFunctor τ S).IsEquivalence := sorry
-
 end AlgebraicGeometry.Scheme.AssociatedModule.bigFunctor
 
 namespace AlgebraicGeometry.Scheme.AssociatedModule.smallFunctor
-
-/-- The associated-module functor to a small Zariski or small étale site is an equivalence. -/
-instance isEquivalence (σ : SmallStandardTopology) (S : Scheme.{u}) :
-    (smallFunctor σ S).IsEquivalence := sorry
 
 end AlgebraicGeometry.Scheme.AssociatedModule.smallFunctor

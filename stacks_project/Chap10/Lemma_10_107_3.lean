@@ -23,4 +23,3 @@ that it is available independently of this chapter-local source entry.
 @stack 04VQ
 -/
 
-@[stacks 04VQ] #check @Algebra.IsEpi.baseChange

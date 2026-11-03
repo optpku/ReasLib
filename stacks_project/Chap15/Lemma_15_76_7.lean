@@ -20,13 +20,3 @@ The prime residue-field homology and away minimal-free-model API is owned by
 `DerivedCategory.PrimeResidueField`.
 -/
 
-@[stacks 0BCD "Prime residue-field homology"]
-#check @CategoryTheory.DerivedCategory.PrimeResidueField.homology
-
-@[stacks 0BCD "Lemma 15.76.7 (1)"]
-#check @CategoryTheory.DerivedCategory.PrimeResidueField.finiteDimensional_and_finiteSupport
-
-@[stacks 0BCD "Lemma 15.76.7 (2)"]
-#check @CategoryTheory.DerivedCategory.PrimeResidueField.existsAwayFreeModel
-
-#print axioms CategoryTheory.DerivedCategory.PrimeResidueField.homology

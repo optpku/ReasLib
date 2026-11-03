@@ -90,32 +90,4 @@ Noetherian schemes over `S`. -/
 abbrev LimitPreservingSheafOnNoetherian (τ : StandardTopology) (S : Scheme.{u}) :=
   (isLimitPreservingSheafOnNoetherian τ S).FullSubcategory
 
-/-- Restriction along `(locallyNoetherian S).ι` sends limit-preserving sheaves
-over `S` to limit-preserving sheaves on locally Noetherian schemes over `S`. -/
-theorem restrictLimitPreservingSheaf_obj_mem (τ : StandardTopology)
-    (S : Scheme.{u}) (F : LimitPreservingSheaf τ S) :
-    isLimitPreservingSheafOnNoetherian τ S ((restrictPresheaf S).obj F.obj) := sorry
-
-/-- Restriction of limit-preserving sheaves along the inclusion of locally
-Noetherian schemes over `S` into all schemes over `S`. -/
-def restrictLimitPreservingSheaf (τ : StandardTopology) (S : Scheme.{u}) :
-    LimitPreservingSheaf τ S ⥤ LimitPreservingSheafOnNoetherian τ S :=
-  (isLimitPreservingSheafOnNoetherian τ S).lift
-    ((isLimitPreservingSheaf τ S).ι ⋙ restrictPresheaf S)
-    fun F ↦ restrictLimitPreservingSheaf_obj_mem τ S F
-
-/-- The underlying presheaf of a restricted limit-preserving sheaf is the
-restriction of the original presheaf. -/
-theorem restrictLimitPreservingSheaf_obj (τ : StandardTopology) (S : Scheme.{u})
-    (F : LimitPreservingSheaf τ S) :
-    ((restrictLimitPreservingSheaf τ S).obj F).obj =
-      (restrictPresheaf S).obj F.obj := rfl
-
-/-- For a locally Noetherian base and any of the five standard topologies,
-restriction to locally Noetherian schemes is an equivalence between the
-categories of limit-preserving sheaves. -/
-instance restrictLimitPreservingSheaf_isEquivalence
-    (τ : StandardTopology) (S : Scheme.{u}) [IsLocallyNoetherian S] :
-    (restrictLimitPreservingSheaf τ S).IsEquivalence := sorry
-
 end AlgebraicGeometry.StandardTopology

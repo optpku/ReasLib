@@ -28,10 +28,4 @@ universe u
 of algebraic spaces over `S`. Let `fiberDimension f` be the function on
 `Points Y` giving the dimension of fibres of `f` introduced in
 Lemma 76.31.2. Then `fiberDimension f` is upper semi-continuous. -/
-@[stacks 0D4Q] #check
-  (AlgebraicGeometry.AlgebraicSpace.upperSemicontinuous_fiberDimension :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Proper f]
-      {τ : TopologicalSpace (Points Y)} (hτ : IsPointsTopology Y τ),
-      @UpperSemicontinuous (Points Y) (WithBot ℕ∞) τ inferInstance
-        (fiberDimension f))
 

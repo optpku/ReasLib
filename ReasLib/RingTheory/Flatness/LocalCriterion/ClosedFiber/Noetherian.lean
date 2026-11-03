@@ -45,28 +45,9 @@ variable [AddCommGroup M] [Module S' M] [Module.Finite S' M]
 
 namespace Module.Flat.ClosedFiber
 
-/-- A finite module over the top Noetherian local ring is flat over the middle
-ring when it is flat over the base and its canonical closed-fiber base change
-is flat. -/
-@[stacks 00MP "module clause"]
-theorem of_noetherian
-    (h_fiber : Module.Flat ((maximalIdeal R).Fiber S)
-      (((maximalIdeal R).Fiber S) ⊗[S] RestrictScalars S S' M))
-    (h_base : Module.Flat R (RestrictScalars R S' M)) :
-    Module.Flat S (RestrictScalars S S' M) := sorry
-
 end Module.Flat.ClosedFiber
 
 namespace RingHom.Flat.ClosedFiber
-
-/-- Under the Noetherian closed-fiber criterion, a nonzero finite top module
-detects flatness of the local map from the base to the middle ring. -/
-@[stacks 00MP "ring-map clause"]
-theorem of_noetherian [Nontrivial M]
-    (h_fiber : Module.Flat ((maximalIdeal R).Fiber S)
-      (((maximalIdeal R).Fiber S) ⊗[S] RestrictScalars S S' M))
-    (h_base : Module.Flat R (RestrictScalars R S' M)) :
-    (algebraMap R S).Flat := sorry
 
 end RingHom.Flat.ClosedFiber
 

@@ -27,45 +27,8 @@ universe z u v w
 
 namespace RingedSite.Hom.ModuleSections
 
-variable (X : RingedSite.{u, v, w})
-
 namespace Underlying
 
-/-- The degree-`q` cohomology tower obtained by applying underlying additive derived sections over
-`U` to a sequential inverse system of derived modules. -/
-@[stacks 0D6K "underlying additive objectwise cohomology tower"]
-abbrev cohomologyTower (U : X)
-    [UnivLE.{max u v, z}]
-    [Functor.HasRightDerivedFunctor
-      (sectionsToDerived X U) (ModuleQis.{z} X)]
-    (Ksys : SequentialInverseSystem (ModuleDerived.{z} X)) (q : ℤ) :
-    SequentialInverseSystem AddCommGrpCat.{z} :=
-  Ksys ⋙ Functor.totalRightDerived (sectionsToDerived.{z} X U)
-    (moduleLocalization.{z} X) (ModuleQis.{z} X) ⋙
-    DerivedCategory.homologyFunctor AddCommGrpCat.{z} q
-
-/-- Underlying additive derived sections over an object preserve sequential derived limits. -/
-@[stacks 0D6K "underlying additive sections preserve sequential derived limits"]
-theorem sectionsDerived_preservesDerivedLimit
-    [UnivLE.{max u v, z}]
-    [IsGrothendieckAbelian (RingedSite.ModuleCat.{z} X)] (U : X)
-    {Ksys : SequentialInverseSystem (ModuleDerived.{z} X)}
-    {K : ModuleDerived.{z} X} (hK : IsDerivedLimit Ksys K) :
-    Nonempty
-      (IsDerivedLimit (Ksys ⋙ sectionsDerived X U)
-        ((sectionsDerived X U).obj K)) := sorry
-
 end Underlying
-
-/-- Module-valued derived sections over an object preserve sequential derived limits. -/
-@[stacks 0D6K "module-valued sections preserve sequential derived limits"]
-theorem sectionsDerived_preservesDerivedLimit
-    [UnivLE.{max u v, z}]
-    [IsGrothendieckAbelian (RingedSite.ModuleCat.{z} X)] (U : X)
-    {Ksys : SequentialInverseSystem (ModuleDerived.{z} X)}
-    {K : ModuleDerived.{z} X} (hK : IsDerivedLimit Ksys K) :
-    Nonempty
-      (IsDerivedLimit (Ksys ⋙ moduleSectionsDerived.{z} X U)
-        ((moduleSectionsDerived.{z} X U).obj K)) := sorry
 
 end RingedSite.Hom.ModuleSections

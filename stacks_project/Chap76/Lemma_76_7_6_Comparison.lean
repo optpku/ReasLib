@@ -26,8 +26,3 @@ variable {X X' Y Y' : AlgebraicSpace S}
 variable (f : X' ⟶ X) (g : Y' ⟶ Y) (h : X ⟶ Y) (h' : X' ⟶ Y')
 variable (sq : f ≫ h = h' ≫ g)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.Differentials.existsUnique_comparison
-  f g h h' sq :
-  ∃! tau : (Modules.pullback f).obj (Hom.relativeDifferentials h) ⟶
-      Hom.relativeDifferentials h',
-    AlgebraicGeometry.AlgebraicSpace.Hom.Differentials.IsComparison f h h' tau)

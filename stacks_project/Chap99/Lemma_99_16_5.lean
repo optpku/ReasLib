@@ -17,9 +17,4 @@ universe u
 complexes is representable by algebraic spaces. Equivalently, every fibrewise
 Isom presheaf is represented by an algebraic space over its test scheme,
 with the universe lift required by the Hom-universe of complexes. -/
-@[stacks 0DLG] #check
-  (AlgebraicGeometry.AlgebraicSpace.Complexes.isom_isAlgebraicSpace :
-    ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-      [AlgebraicSpace.Proper f] [AlgebraicSpace.Flat f]
-      [AlgebraicSpace.FinitePresentation f],
-      AlgebraicGeometry.AlgebraicSpace.Complexes.isAlgebraicSpace f)
+

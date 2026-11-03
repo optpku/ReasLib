@@ -23,19 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AffineFormalAlgebraicSpace
 
-/-- A continuous homomorphism of weakly admissible topological rings over a
-scheme has dense image if its induced morphism of formal spectra is a closed immersion. -/
-theorem denseRange_of_closedImmersion_spfMap
-    {S : Scheme.{u}} {A B : Type u}
-    [CommRing A] [TopologicalSpace A] [TopologicalRing.IsWeaklyAdmissibleRing A]
-    [CommRing B] [TopologicalSpace B] [TopologicalRing.IsWeaklyAdmissibleRing B]
-    (hA : Spec (.of A) ⟶ S) (hB : Spec (.of B) ⟶ S) (φ : A →+* B)
-    (hφ : Continuous φ) (h_over : Spec.map (CommRingCat.ofHom φ) ≫ hA = hB)
-    [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)]
-    [FormalAlgebraicSpace.ClosedImmersion
-      ((sheafToPresheaf (Scheme.fppfTopology.over S) (Type u)).map
-        (spfMap φ hφ h_over))] :
-    DenseRange φ :=
-  sorry
-
 end AlgebraicGeometry.AffineFormalAlgebraicSpace

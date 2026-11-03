@@ -27,15 +27,4 @@ namespace IsLocalRing.Kollar.Determinantal
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsDomain R] [IsNoetherianRing R]
 
-/-- A one-dimensional nonregular Noetherian local domain has a regular element `x` in its
-maximal ideal and a ratio numerator `y` with the determinantal maximal-ideal relation. -/
-@[stacks 0BHZ "Kollar determinantal local data"]
-theorem exists_ratio
-    (hdim : ringKrullDim R = 1) (hregular : ¬ IsRegularLocalRing R) :
-    ∃ x y : R,
-      x ∈ maximalIdeal R ∧
-        IsSMulRegular R x ∧
-          y ∉ Ideal.span ({x} : Set R) ∧
-            ∀ t ∈ maximalIdeal R, ∃ s ∈ maximalIdeal R, y * t = x * s := sorry
-
 end IsLocalRing.Kollar.Determinantal

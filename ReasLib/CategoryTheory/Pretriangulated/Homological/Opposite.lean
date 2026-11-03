@@ -32,10 +32,4 @@ variable {D : Type u₁} [Category.{v₁} D] [HasZeroObject D] [HasShift D ℤ]
   [Preadditive D] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
 variable {A : Type u₂} [Category.{v₂} A] [Abelian A]
 
-/-- The opposite-valued covariant form of a homological functor on `Dᵒᵖ` is
-homological. -/
-@[stacks 0147]
-instance rightOp_isHomological (H : Dᵒᵖ ⥤ A) [H.IsHomological] :
-    H.rightOp.IsHomological := sorry
-
 end CategoryTheory.Functor

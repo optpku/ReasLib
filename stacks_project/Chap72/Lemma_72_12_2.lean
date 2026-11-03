@@ -30,17 +30,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.GeometricallyConnected
 a field extension. Then `X` is geometrically connected over `k` if and only if
 the base change of `X` along `FieldExtension.specMap k k'` is geometrically
 connected over `k'`. -/
-@[stacks 0A10] #check
-  (AlgebraicGeometry.AlgebraicSpace.GeometricallyConnected.iff_fieldExtension :
-    ∀ {k : Type u} [Field k] {k' : Type u} [Field k']
-      [Algebra k k'] (X : AlgebraicSpace (Spec (of k))),
-    GeometricallyConnected X ↔
-      GeometricallyConnected (baseChange (FieldExtension.specMap k k') X))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.GeometricallyConnected.instGeometricallyConnected_baseChange :
-    ∀ {k : Type u} [Field k] {k' : Type u} [Field k'] [Algebra k k']
-      (X : AlgebraicSpace (Spec (of k))) [GeometricallyConnected X],
-    GeometricallyConnected (baseChange (FieldExtension.specMap k k') X))
 
 end AlgebraicGeometry.AlgebraicSpace.GeometricallyConnected

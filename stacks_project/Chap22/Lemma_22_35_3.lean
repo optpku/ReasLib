@@ -26,11 +26,4 @@ variable (K : Complex (J := J) (O := O))
 
 /- Lemma 22.35.3 (09LX): the concrete tensor DG functor associated to a complex `K` on a
 ringed site has a total left-derived functor on `D(endDGA K)`. -/
-@[stacks 09LX] #check
-  (Derived.tensorFunctor K :
-    DifferentialGradedModule.Derived.Category (endDGA K) ⥤
-      RingedSiteDerived.max J O)
 
-#check @Derived.tensorSourceFunctor
-#check @Derived.HasTensorFunctor
-#check @Derived.tensorCounit

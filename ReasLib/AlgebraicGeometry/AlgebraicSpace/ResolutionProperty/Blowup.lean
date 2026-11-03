@@ -28,18 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A quasi-compact quasi-separated algebraic space with finitely many irreducible
-components admits a dense quasi-compact open and an admissible blowup over that
-open whose source has the resolution property. -/
-@[stacks 0GV5]
-theorem exists_isAdmissibleBlowup_hasResolutionProperty
-    {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    [HasFiniteIrreducibleComponents X] :
-    ∃ (U : OpenSubspace X) (X' : AlgebraicSpace S) (π : X' ⟶ X),
-      IsQuasiCompact U.X ∧ Dense U.pointsSet ∧
-        IsAdmissibleBlowup U π ∧
-          SheafOfModules.HasResolutionProperty (structureSheaf X') :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

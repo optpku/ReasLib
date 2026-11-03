@@ -30,20 +30,9 @@ open AlgebraicGeometry.AlgebraicSpace
 `g : Y ⟶ B` be a commutative triangle of morphisms of algebraic spaces over
 `S`. If `f` is proper and `g` is separated and locally of finite type, then
 the scheme-theoretic image of `h` is proper over `B`. -/
-@[stacks 0AGD]
-#check (AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticImage.proper_comp :
-    ∀ {S : Scheme.{u}} {X Y B Z : AlgebraicSpace S}
-    (h : X ⟶ Y) (f : X ⟶ B) (g : Y ⟶ B) (toImage : X ⟶ Z) (ι : Z ⟶ Y)
-    (hcomm : h ≫ g = f) [Proper f] [Separated g] [LocallyOfFiniteType g]
-    [IsSchemeTheoreticImage h toImage ι], Proper (ι ≫ g))
 
 /- Lemma 67.40.8 (2): Let `S` be a scheme, and let `h : X ⟶ Y`, `f : X ⟶ B`,
 `g : Y ⟶ B` be a commutative triangle of morphisms of algebraic spaces over
 `S`. If `f` is proper and `g` is separated and locally of finite type, then
 the comparison from `X` to the scheme-theoretic image of `h` is surjective. -/
-@[stacks 0AGD]
-#check (AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticImage.surjective_toImage :
-    ∀ {S : Scheme.{u}} {X Y B Z : AlgebraicSpace S}
-    (h : X ⟶ Y) (f : X ⟶ B) (g : Y ⟶ B) (toImage : X ⟶ Z) (ι : Z ⟶ Y)
-    (hcomm : h ≫ g = f) [Proper f] [Separated g] [LocallyOfFiniteType g]
-    [IsSchemeTheoreticImage h toImage ι], Surjective toImage)
+

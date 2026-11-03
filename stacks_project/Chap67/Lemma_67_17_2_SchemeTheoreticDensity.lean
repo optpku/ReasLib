@@ -52,28 +52,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.SchemeTheoreticDensity
     (hφ : Etale φ),
     IsSchemeTheoreticallyDominant (openInverseImageι φ ι))
 
-#check (AlgebraicGeometry.AlgebraicSpace.SchemeTheoreticDensity.existsSurjectiveEtale :
-  ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} (ι : U ⟶ X) [IsOpenImmersion ι],
-    Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.SchemeTheoreticDensity.existsSurjectiveEtale_iff :
-  ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} (ι : U ⟶ X) [IsOpenImmersion ι],
-    existsSurjectiveEtale ι ↔
-    ∃ (V : Over S) (φ : ofOver V ⟶ X),
-      Etale φ ∧ Surjective φ ∧
-        IsSchemeTheoreticallyDominant (openInverseImageι φ ι))
-
-#check (AlgebraicGeometry.AlgebraicSpace.SchemeTheoreticDensity.existsSurjectiveEtale.of :
-  ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} (ι : U ⟶ X) [IsOpenImmersion ι]
-    {V : Over S} (φ : ofOver V ⟶ X) [Etale φ] [Surjective φ]
-    (h : IsSchemeTheoreticallyDominant (openInverseImageι φ ι)),
-    existsSurjectiveEtale ι)
-
-#check (AlgebraicGeometry.AlgebraicSpace.SchemeTheoreticDensity.existsSurjectiveEtale.spec :
-  ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} (ι : U ⟶ X) [IsOpenImmersion ι]
-    (h : existsSurjectiveEtale ι),
-    ∃ (V : Over S) (φ : ofOver V ⟶ X),
-      Etale φ ∧ Surjective φ ∧
-        IsSchemeTheoreticallyDominant (openInverseImageι φ ι))
-
 end AlgebraicGeometry.AlgebraicSpace.SchemeTheoreticDensity

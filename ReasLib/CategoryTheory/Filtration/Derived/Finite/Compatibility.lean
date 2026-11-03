@@ -25,28 +25,13 @@ namespace CategoryTheory.FilteredComplex.RightDerived.Finite
 
 namespace LeftExact
 
-export CategoryTheory.FilteredObject.FiniteDerived.Plus.LeftExact
-  (homotopy homotopy_obj_obj homotopy_map_hom Has hasOfEnoughInjectives functor unit
-    isRightDerivedFunctor unit_eq_totalRightDerivedUnit unit_fac unit_fac_app)
-
 end LeftExact
 
 namespace Injective
 
-export CategoryTheory.FilteredObject.FiniteDerived.Plus.FilteredInjective
-  (functor localizer IsEquivalence isEquivalence equivalenceOf
-    equivalenceOfEnoughInjectives equivalenceOfEnoughInjectives_functor
-    equivalenceOfEnoughInjectives_inverse)
-
 namespace RightDerived
 
-export CategoryTheory.FilteredObject.FiniteDerived.Plus.FilteredInjective.RightDerived
-  (iso isoOfEnoughInjectives fac fac_assoc fac_app inv_fac inv_fac_assoc inv_fac_app)
-
 namespace isoOfEnoughInjectives
-
-export CategoryTheory.FilteredObject.FiniteDerived.Plus.FilteredInjective.RightDerived.isoOfEnoughInjectives
-  (fac fac_assoc fac_app inv_fac inv_fac_assoc inv_fac_app)
 
 end isoOfEnoughInjectives
 
@@ -55,13 +40,7 @@ end Injective
 
 namespace Graded
 
-export CategoryTheory.FilteredObject.FiniteDerived.Plus.GradedPiece.RightDerived
-  (iso canonicalIso fac fac_assoc fac_app inv_fac inv_fac_assoc inv_fac_app)
-
 namespace canonicalIso
-
-export CategoryTheory.FilteredObject.FiniteDerived.Plus.GradedPiece.RightDerived.canonicalIso
-  (fac fac_assoc fac_app inv_fac inv_fac_assoc inv_fac_app)
 
 end canonicalIso
 
@@ -69,13 +48,7 @@ end Graded
 
 namespace Forget
 
-export CategoryTheory.FilteredObject.FiniteDerived.Plus.Forget.RightDerived
-  (iso canonicalIso fac fac_assoc fac_app inv_fac inv_fac_assoc inv_fac_app)
-
 namespace canonicalIso
-
-export CategoryTheory.FilteredObject.FiniteDerived.Plus.Forget.RightDerived.canonicalIso
-  (fac fac_assoc fac_app inv_fac inv_fac_assoc inv_fac_app)
 
 end canonicalIso
 

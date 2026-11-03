@@ -46,48 +46,11 @@ abbrev ringMap (phi : O₁ ⟶ O₂) :
       PresheafOfModules.commRingSheafification J O₂ :=
   PresheafOfModules.commRingSheafificationMap J phi
 
-/-- The module sheaf obtained by sheafifying the sectionwise relative
-differentials of a presheaf morphism. -/
-abbrev ofPresheaf (phi : O₁ ⟶ O₂) :
-    ringedSiteModuleCategory J
-      (PresheafOfModules.commRingSheafification J O₂) :=
-  (PresheafOfModules.moduleSheafification J O₂).obj
-    (relativeDifferentials' phi)
-
 /-- The relative-differentials sheaf formed after sheafifying the two ring
 presheaves. -/
 abbrev afterSheafification (phi : O₁ ⟶ O₂) :
     ringedSiteModuleCategory J
       (PresheafOfModules.commRingSheafification J O₂) :=
   relativeDifferentials (ringMap J phi)
-
-/-- The presheaf morphism defining the comparison under the
-module-sheafification adjunction. -/
-noncomputable def unitMap (phi : O₁ ⟶ O₂) :
-    relativeDifferentials' phi ⟶
-      (PresheafOfModules.restrictScalars
-        (PresheafOfModules.sheafificationRingMap J O₂)).obj
-          (relativeDifferentials' (ringMap J phi).hom) :=
-  PresheafOfModules.RelativeDifferentials.map
-    (PresheafOfModules.commRingSheafificationSquare J phi)
-
-/-- The canonical comparison from sheafified sectionwise differentials to
-the differentials of the sheafified ring map. -/
-noncomputable def comparison (phi : O₁ ⟶ O₂) :
-    ofPresheaf J phi ⟶ afterSheafification J phi :=
-  (PresheafOfModules.sheafificationHomEquiv
-      (PresheafOfModules.sheafificationRingMap J O₂)).symm
-    (unitMap J phi ≫
-      (PresheafOfModules.restrictScalars
-        (PresheafOfModules.sheafificationRingMap J O₂)).map
-          (moduleSheafificationUnitToVal
-            (PresheafOfModules.commRingSheafification J O₂)
-            (relativeDifferentials' (ringMap J phi).hom)))
-
-/-- Lemma 18.33.4 (08TP): the comparison between the two
-relative-differentials sheafifications is an isomorphism. -/
-@[stacks 08TP]
-instance comparison_isIso (phi : O₁ ⟶ O₂) :
-    IsIso (comparison J phi) := sorry
 
 end SheafOfModules.RingedSite.RelativeDifferentials.Sheafification

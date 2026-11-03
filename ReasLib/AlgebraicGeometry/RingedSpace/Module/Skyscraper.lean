@@ -51,11 +51,6 @@ public noncomputable def RingedSpace.Module.pointPullbackFunctor (x : X) :
   RingedSpace.Hom.pullback (pointInclusion x) ⋙
     RingedPoint.Module.topSectionsFunctor (X.presheaf.stalk x)
 
-/-- The pullback model of the module-stalk functor is additive. -/
-@[stacks 0FKS "additivity of the point-pullback module functor"]
-noncomputable instance RingedSpace.Module.pointPullbackFunctor_additive (x : X) :
-    (RingedSpace.Module.pointPullbackFunctor x).Additive := sorry
-
 /-- Sending a stalk module to its point module sheaf and then pushing forward along
 `pointInclusion x` is the skyscraper-module functor at `x`. -/
 public noncomputable def RingedSpace.Module.Skyscraper.functor
@@ -98,51 +93,6 @@ public noncomputable def RingedSpace.Module.Skyscraper.valueToStalk
           (op (⊤ : Opens RingedPoint.carrier))))
       AddCommGrpCat.{u}).map (RingedPoint.Module.topValueIso (X.presheaf.stalk x) M).inv ≫
     TopCat.Presheaf.germ (RingedSpace.Module.Skyscraper.atPoint x M).val.presheaf ⊤ x' trivial
-
-/-- Along a specialization `x ⤳ x'`, the value-to-stalk map is linear after restricting scalars
-from `X.presheaf.stalk x` to `X.presheaf.stalk x'`. -/
-theorem RingedSpace.Module.Skyscraper.valueToStalk_map_smul
-    (x : X) (M : ModuleCat.{u} (RingCat.of (X.presheaf.stalk x))) {x' : X} (h : x ⤳ x')
-    (r : X.presheaf.stalk x') (m : M) :
-    RingedSpace.Module.Skyscraper.valueToStalk x M x'
-        (X.presheaf.stalkSpecializes h r • m) =
-      r • RingedSpace.Module.Skyscraper.valueToStalk x M x' m := sorry
-
-/-- The value-to-stalk map bundled as a linear map over the stalk ring at a specialization of the
-support point. -/
-public noncomputable def RingedSpace.Module.Skyscraper.valueToStalkLinearMap
-    (x : X) (M : ModuleCat.{u} (RingCat.of (X.presheaf.stalk x))) {x' : X} (h : x ⤳ x') :
-    ((ModuleCat.restrictScalars
-      (X.presheaf.stalkSpecializes h).hom).obj M) →ₗ[
-        X.presheaf.stalk x']
-      RingedSpace.stalkModuleCat (RingedSpace.Module.Skyscraper.atPoint x M) x' where
-  toFun := RingedSpace.Module.Skyscraper.valueToStalk x M x'
-  map_add' := (RingedSpace.Module.Skyscraper.valueToStalk x M x').hom.map_add
-  map_smul' := RingedSpace.Module.Skyscraper.valueToStalk_map_smul x M h
-
-/-- The canonical map from the scalar restriction of the value module to the stalk of its
-skyscraper module sheaf at a specialization of the support point. -/
-public noncomputable def RingedSpace.Module.Skyscraper.stalkMapOfSpecializes
-    (x : X) (M : ModuleCat.{u} (RingCat.of (X.presheaf.stalk x))) {x' : X} (h : x ⤳ x') :
-    (ModuleCat.restrictScalars
-        (X.presheaf.stalkSpecializes h).hom).obj M ⟶
-      RingedSpace.stalkModuleCat (RingedSpace.Module.Skyscraper.atPoint x M) x' :=
-  ConcreteCategory.ofHom
-    (C := ModuleCat.{u} (X.presheaf.stalk x'))
-    (RingedSpace.Module.Skyscraper.valueToStalkLinearMap x M h)
-
-/-- At a specialization of its support point, a skyscraper module sheaf has stalk canonically
-isomorphic to its value module with scalars restricted along the specialization map of stalk
-rings. -/
-instance RingedSpace.Module.Skyscraper.stalkMapOfSpecializes_isIso
-    (x : X) (M : ModuleCat.{u} (RingCat.of (X.presheaf.stalk x))) {x' : X} (h : x ⤳ x') :
-    IsIso (RingedSpace.Module.Skyscraper.stalkMapOfSpecializes x M h) := sorry
-
-/-- Away from the specializations of its support point, the stalk of a skyscraper module sheaf is
-the zero module over the ambient stalk ring. -/
-theorem RingedSpace.Module.Skyscraper.stalk_isZero_of_notSpecializes
-    (x : X) (M : ModuleCat.{u} (RingCat.of (X.presheaf.stalk x))) {x' : X} (h : ¬x ⤳ x') :
-    IsZero (RingedSpace.stalkModuleCat (RingedSpace.Module.Skyscraper.atPoint x M) x') := sorry
 
 /-- An `X.Modules` object is a skyscraper module sheaf if it is isomorphic to
 `RingedSpace.Module.Skyscraper.atPoint x M` for some point `x : X` and some module `M` over the stalk ring. -/

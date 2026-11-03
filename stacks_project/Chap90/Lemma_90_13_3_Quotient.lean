@@ -27,7 +27,3 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
   ∀ (B : ArtinianLocalAlgCat Λ k) (J : Ideal B.carrier)
     (hJ : J ≤ maximalIdeal B.carrier), ArtinianLocalAlgCat Λ k)
 
-#check (ArtinianLocalAlgCat.quotientFactor :
-  ∀ {B A : ArtinianLocalAlgCat Λ k} (f : B ⟶ A)
-    (J : Ideal B.carrier) (hJ : J ≤ RingHom.ker f.hom.toRingHom),
-    B.quotient J (hJ.trans (ArtinianLocalAlgCat.ker_le_maximal f)) ⟶ A)

@@ -23,10 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.IsProper
 
-/-- A proper morphism in a slice remains proper after applying the canonical pullback
-functor. -/
-instance instOverPullbackMap {S S' : Scheme.{u}} (g : S' ⟶ S)
-    {X Y : Over S} (f : X ⟶ Y) [IsProper f.left] :
-    IsProper ((Over.pullback g).map f).left := sorry
-
 end AlgebraicGeometry.IsProper

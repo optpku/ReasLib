@@ -26,15 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupScheme
 
-/-- An affine group scheme over a field is of finite type if its classifying
-stack of fppf torsors admits a smooth surjective morphism from a scheme. -/
-theorem finiteType_of_classifyingStack_smoothCover
-    {k : Type u} [Field k] (G : GroupScheme (Spec (CommRingCat.of k)))
-    [IsAffine G.X.left]
-    (hcover :
-      ∃ (U : Over (Spec (CommRingCat.of k)))
-        (p : Classifying.slice U ⟶ classifyingStack G),
-        Classifying.Smooth p ∧ Classifying.Surjective p) :
-    Scheme.Hom.FiniteType G.X.hom := sorry
-
 end AlgebraicGeometry.GroupScheme

@@ -27,24 +27,4 @@ universe u v
 
 namespace MvPolynomial
 
-/-- Coherence of all finite-variable polynomial subrings implies coherence of the full
-multivariate polynomial ring. -/
-@[stacks 01BX "finite-variable coherence criterion"]
-theorem isCoherentRing_of_finiteVariables
-    {σ : Type u} {R : Type v} [CommRing R]
-    (h : ∀ s : Finset σ, IsCoherentRing (MvPolynomial s R)) :
-    IsCoherentRing (MvPolynomial σ R) := sorry
-
-/-- A multivariate polynomial ring over a Noetherian commutative ring is coherent. -/
-theorem isCoherentRing_of_noetherian
-    {σ : Type u} {R : Type v} [CommRing R] [IsNoetherianRing R] :
-    IsCoherentRing (MvPolynomial σ R) := sorry
-
-/-- A multivariate polynomial ring in an arbitrary type of variables over a Noetherian ring is
-coherent. -/
-@[stacks 01BX "Noetherian coefficient ring"]
-instance (priority := 900) isCoherentRing
-    {σ : Type u} {R : Type v} [CommRing R] [IsNoetherianRing R] :
-    IsCoherentRing (MvPolynomial σ R) := isCoherentRing_of_noetherian
-
 end MvPolynomial

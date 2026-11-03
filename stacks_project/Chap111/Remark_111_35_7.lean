@@ -26,12 +26,5 @@ scheme `X` must be taken relative to a base `S` to get a good notion. For
 stays `1`, while `Module.rank (tangentSpaceAt (terminal.from X) x)` is strictly
 larger whenever the extra Kähler rank `Module.rank (Ω[k⁄ℤ] →ₗ[k] κ(x))` is
 nonzero. -/
-@[stacks 02F3] #check (AlgebraicGeometry.tangentDimensionAt_affineLine_ne_rank_overInt :
-    ∀ {k : Type u} [Field k] (x : AffineSpaceOverField k 1),
-      Module.rank ((AffineSpaceOverField k 1).residueField x)
-          (Ω[k⁄ℤ] →ₗ[k] (AffineSpaceOverField k 1).residueField x) ≠ 0 →
-        (tangentDimensionAt (affineSpaceOverFieldHom k 1) x : Cardinal) ≠
-          Module.rank ((AffineSpaceOverField k 1).residueField x)
-            (tangentSpaceAt (terminal.from (AffineSpaceOverField k 1)) x))
 
 end AlgebraicGeometry

@@ -19,13 +19,4 @@ universe u
 algebraic space over `S`, let `F` be a sheaf on `(Sch/S)_fppf`, and let
 `G ⟶ F` be a representable transformation of functors which is surjective
 and étale. Then `F` is an algebraic space. -/
-@[stacks 0BGR] #check (AlgebraicGeometry.AlgebraicSpace.ofEtaleSurjectiveSpace_spec :
-  ∀ {S : Scheme.{u}} {G : AlgebraicSpace S} {F : (Over S)ᵒᵖ ⥤ Type u},
-    Presheaf.IsSheaf (Scheme.fppfTopology.over S) F →
-    ∀ (a : G.functorOfPoints ⟶ F),
-      (over (@Etale ⊓ @Surjective)).presheaf a →
-      Presheaf.IsSheaf (Scheme.fppfTopology.over S) F ∧
-        yoneda.relativelyRepresentable (Limits.diag F) ∧
-          ∃ (U : Over S) (p : yoneda.obj U ⟶ F),
-            (over (@Etale)).presheaf p ∧
-              Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) p)
+

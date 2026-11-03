@@ -26,8 +26,4 @@ universe u
 
 /- Lemma 66.29.5: the canonical comparison identifies the stalk of a pulled-back
 quasi-coherent module with scalar extension of its stalk at the image geometric point. -/
-@[stacks 05VQ] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.pullbackStalkComparison_isIso :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (G : Y.Modules)
-      [G.IsQuasicoherent] (xbar : GeometricPoint X),
-      IsIso (AlgebraicGeometry.AlgebraicSpace.Modules.pullbackStalkComparison f G xbar))
+

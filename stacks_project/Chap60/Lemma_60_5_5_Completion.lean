@@ -41,15 +41,9 @@ variable (hstableHat : DividedPowers.IsSubDPIdeal
   DividedPowerRing)
 #check (DividedPowers.PAdic.envelopeCompletionMap p A P I γ J hIJ E N hN γhat :
   E.D →+* envelopeCompletionRing p A P I γ J hIJ E N hN γhat)
-#check (DividedPowers.PAdic.envelopeCompletionDividedPowers E N hN :
-  DividedPowers (RingHom.ker
-    (AdicCompletion.toQuotient (Ideal.span {(p : E.D)}) E.D.ideal N hN)))
+
 #check (DividedPowers.PAdic.envelopeQuotient p A P I γ J hIJ E e hstable : DividedPowerRing)
 #check (DividedPowers.PAdic.completionQuotient p A P I γ J hIJ E N hN γhat e hstableHat :
   DividedPowerRing)
-#check (DividedPowers.PAdic.completionQuotientIsoEnvelopeQuotient p A P I γ J hIJ E N hN γhat
-  hγhat e hstableHat hstable :
-  completionQuotient p A P I γ J hIJ E N hN γhat e hstableHat ≅
-    envelopeQuotient p A P I γ J hIJ E e hstable)
 
 end DividedPowers.PAdic

@@ -15,7 +15,3 @@ open AlgebraicGeometry.GroupoidsOver
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicStack.DerivedLQCohFbc.colocalize_leftOrthogonal :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
-      (E : DerivedLQCohFbc X),
-      (derivedParasitic X).leftOrthogonal ((DerivedLQCohFbc.colocalize X).obj E))

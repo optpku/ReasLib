@@ -16,8 +16,3 @@ open scoped AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.RingedSpace.Modules.InfinitesimalExtension.existenceObstruction :
-  ∀ {X X' : RingedSpace.{u}} (i : X ⟶ X') [IsFirstOrderThickening i]
-    (F K : X.Modules) [HasExt.{u} X.Modules]
-    (c : kernelIdealSheaf i ⊗ (i _*).obj F ⟶ (i _*).obj K),
-    CategoryTheory.Abelian.Ext F K 2)

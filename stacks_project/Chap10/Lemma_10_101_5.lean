@@ -36,13 +36,5 @@ mathematical statement is the universe-polymorphic ReasLib owner below; the
 contracted-square step itself is separately available from
 `Module.Flat.ContractedSquare`.
 -/
-@[stacks 051J]
-#check (Module.Flat.Nilpotent.of_injective_algebraMap :
-  ∀ {I : Ideal R},
-    IsNilpotent I →
-    Function.Injective (algebraMap R S) →
-    Module.Flat (R ⧸ I) (M ⧸ (I • (⊤ : Submodule R M))) →
-    Module.Flat S (S ⊗[R] M) →
-    Module.Flat R M)
 
 end

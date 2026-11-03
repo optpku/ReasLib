@@ -36,16 +36,4 @@ variable [DirectedSystem R (fun i j h ↦ (f i j h : R i →+* R j))]
 
 local notation "R∞" => Ring.DirectLimit R (fun i j h ↦ (f i j h : R i →+* R j))
 
-/-- Stacks tag `0C33` (1): a relative global complete-intersection base
-change of a finitely presented algebra map is detected at one stage. -/
-@[stacks 0C33 "relative global complete-intersection descent"]
-theorem exists_stage
-    {B C : Type x} [CommRing B] [CommRing C] [Algebra A B] [Algebra A C]
-    (φ : B →ₐ[A] C)
-    (hfinitePresentation : φ.FinitePresentation)
-    (hcompleteIntersection : RingHom.IsRelativeGlobalCompleteIntersection
-      (Algebra.TensorProduct.map φ (AlgHom.id A R∞)).toRingHom) :
-    ∃ i : I, RingHom.IsRelativeGlobalCompleteIntersection
-      (Algebra.TensorProduct.map φ (AlgHom.id A (R i))).toRingHom := sorry
-
 end Ring.DirectLimit.Algebra.BaseChange.FinitePresentation.CompleteIntersection

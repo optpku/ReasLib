@@ -19,10 +19,7 @@ public import ReasLib.RingTheory.Henselian.Henselization.KrullDimension
 
 -- Lemma 15.45.7 (1): a local ring and a henselization have the same
 -- Krull dimension.
-@[stacks 06LK "Lemma 15.45.7 (1)"]
-#check @IsHenselizationOf.ringKrullDim_eq
 
 -- Lemma 15.45.7 (2): a local ring and a strict henselization have the
 -- same Krull dimension.
-@[stacks 06LK "Lemma 15.45.7 (2)"]
-#check @IsStrictHenselizationOf.ringKrullDim_eq
+

@@ -24,14 +24,4 @@ universe u v
 
 namespace AlgebraicGeometry.ChosenBigHSite
 
-/-- The big h topology over a represented base is the slice topology of the
-chosen big h site. -/
-def bigTopology (X : ChosenBigHSite.{u, v}) (S : X.carrier) :
-    GrothendieckTopology (Over S) :=
-  X.toGrothendieck.over S
-
-/-- The big h topology over `S` is the slice of the chosen ambient topology. -/
-theorem bigTopology_def (X : ChosenBigHSite.{u, v}) (S : X.carrier) :
-    bigTopology X S = X.toGrothendieck.over S := sorry
-
 end AlgebraicGeometry.ChosenBigHSite

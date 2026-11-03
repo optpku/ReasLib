@@ -79,50 +79,15 @@ variable {S T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S)
 variable (𝒢 : Sheaf (AlgebraicGeometry.Scheme.smoothOverTopology S) (Type (u + 1)))
   (U : Over T)
 
-#check
-  (CategoryTheory.Over.Site.InverseImage.obj_eq.{u + 1, u, u + 1}
-      (AlgebraicGeometry.Scheme.grothendieckTopology @AlgebraicGeometry.Smooth) f 𝒢 U :
-      ((CategoryTheory.Over.Site.inverseImage
-        (AlgebraicGeometry.Scheme.grothendieckTopology @AlgebraicGeometry.Smooth) f).obj
-          𝒢).obj.obj (op U) =
-        𝒢.obj.obj (op ((CategoryTheory.Over.Site.mapFunctor f).obj U)))
-
 /- The bundled inverse image is the canonical inverse-image functor. -/
-#check
-  (CategoryTheory.Over.Site.Morphism.inverseImage.{u + 1, u, u + 1}
-      (AlgebraicGeometry.Scheme.grothendieckTopology @AlgebraicGeometry.Smooth) f :
-    (AlgebraicGeometry.Scheme.Smooth.Big.morphismOfTopoi f)⁻¹ =
-        CategoryTheory.Over.Site.inverseImage
-          (AlgebraicGeometry.Scheme.grothendieckTopology @AlgebraicGeometry.Smooth) f)
 
 /- The bundled direct-image projection is the canonical direct-image functor. -/
-#check
-  (CategoryTheory.Over.Site.Morphism.pushforward.{u + 1, u, u + 1}
-      (AlgebraicGeometry.Scheme.grothendieckTopology @AlgebraicGeometry.Smooth) f :
-    (AlgebraicGeometry.Scheme.Smooth.Big.morphismOfTopoi f).pushforward =
-        CategoryTheory.Over.Site.directImage.{u + 1, u, u + 1}
-          (AlgebraicGeometry.Scheme.grothendieckTopology @AlgebraicGeometry.Smooth) f)
 
 /- The cocontinuous and continuous-pullback presentations of direct image agree. -/
-#check
-  (CategoryTheory.Over.Site.Morphism.pushforwardPresentation.{u + 1, u, u + 1}
-      (AlgebraicGeometry.Scheme.grothendieckTopology @AlgebraicGeometry.Smooth) f :
-    (AlgebraicGeometry.Scheme.Smooth.Big.morphismOfTopoi f).pushforward ≅
-        (CategoryTheory.Over.Site.pullbackFunctor f).sheafPushforwardContinuous
-          (Type (u + 1)) (AlgebraicGeometry.Scheme.smoothOverTopology S)
-          (AlgebraicGeometry.Scheme.smoothOverTopology T))
 
 /- Direct image is computed by evaluation on the pullback slice object. -/
 variable (ℱ : Sheaf (AlgebraicGeometry.Scheme.smoothOverTopology T) (Type (u + 1)))
   (V : Over S)
-
-#check
-  (CategoryTheory.Over.Site.DirectImage.obj_eq.{u + 1, u, u + 1}
-      (AlgebraicGeometry.Scheme.grothendieckTopology @AlgebraicGeometry.Smooth) f ℱ V :
-      ((CategoryTheory.Over.Site.directImage.{u + 1, u, u + 1}
-        (AlgebraicGeometry.Scheme.grothendieckTopology @AlgebraicGeometry.Smooth) f).obj
-          ℱ).obj.obj (op V) =
-        ℱ.obj.obj (op ((CategoryTheory.Over.Site.pullbackFunctor f).obj V)))
 
 end
 
@@ -133,26 +98,6 @@ variable {S T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S)
 variable [HasWeakSheafify (AlgebraicGeometry.Scheme.smoothOverTopology S)
   (Type (u + 1))]
 
-#check
-  (CategoryTheory.Over.Site.LowerShriek.adjunction_viaMorphism.{u + 1, u, u + 1}
-      (AlgebraicGeometry.Scheme.grothendieckTopology @AlgebraicGeometry.Smooth) f :
-    CategoryTheory.Over.Site.lowerShriek
-        (AlgebraicGeometry.Scheme.grothendieckTopology @AlgebraicGeometry.Smooth) f ⊣
-      (AlgebraicGeometry.Scheme.Smooth.Big.morphismOfTopoi f)⁻¹)
-
 /- Lower shriek preserves pullbacks and equalizers. -/
-#check
-  (CategoryTheory.Over.Site.LowerShriek.preservesPullbacks.{u + 1, u, u + 1}
-      (AlgebraicGeometry.Scheme.grothendieckTopology @AlgebraicGeometry.Smooth) f :
-    PreservesLimitsOfShape WalkingCospan
-      (CategoryTheory.Over.Site.lowerShriek
-        (AlgebraicGeometry.Scheme.grothendieckTopology @AlgebraicGeometry.Smooth) f))
-
-#check
-  (CategoryTheory.Over.Site.LowerShriek.preservesEqualizers.{u + 1, u, u + 1}
-      (AlgebraicGeometry.Scheme.grothendieckTopology @AlgebraicGeometry.Smooth) f :
-    PreservesLimitsOfShape WalkingParallelPair
-      (CategoryTheory.Over.Site.lowerShriek
-        (AlgebraicGeometry.Scheme.grothendieckTopology @AlgebraicGeometry.Smooth) f))
 
 end

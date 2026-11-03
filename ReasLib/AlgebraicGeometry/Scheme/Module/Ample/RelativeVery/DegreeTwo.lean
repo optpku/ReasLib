@@ -31,18 +31,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- An invertible module on a proper scheme over an algebraically closed field is relatively very
-ample if sections restrict surjectively to every zero-dimensional closed subscheme of degree two.
--/
-theorem relativelyVeryAmple_of_degreeTwo_restriction_surjective
-    {k : Type u} [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f]
-    (L : X.Modules) [Scheme.Modules.Invertible L]
-    (hsurj :
-      ∀ Z : X.IdealSheafData,
-        topologicalKrullDim Z.subscheme = 0 →
-          Module.finrank k (Scheme.Hom.globalSectionsAlg (Z.subschemeι ≫ f)) = 2 →
-            Function.Surjective (Scheme.Modules.sectionsPullback Z.subschemeι L)) :
-    RelativelyVeryAmple f L := sorry
-
 end AlgebraicGeometry

@@ -25,8 +25,4 @@ universe u
 /- Lemma 68.8.7: Let `S` be a scheme. Let `X` be a quasi-separated algebraic space over `S`.
 Let `E ⊂ |X|` be a subset. Then `E` is étale locally constructible if and only if `E` is a
 locally constructible subset of the topological space `|X|`. -/
-@[stacks 0ECZ]
-#check (AlgebraicGeometry.AlgebraicSpace.isEtaleLocallyConstructible_iff_isLocallyConstructible :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsAbsolutelyQuasiSeparated X]
-    (E : Set (Points X)),
-    IsEtaleLocallyConstructible E ↔ Topology.IsLocallyConstructible E)
+

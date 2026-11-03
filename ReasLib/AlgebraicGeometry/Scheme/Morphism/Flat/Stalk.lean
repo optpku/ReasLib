@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- A locally finite-type scheme morphism that is flat at a point induces an essentially finitely
-presented map on local rings at that point. -/
-@[stacks 05I8]
-theorem essFinitePresentation_stalkMap_of_flatAt
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
-    (x : X) (h_flat : f.flatAt x) :
-    (f.stalkMap x).hom.EssFinitePresentation := sorry
-
 end AlgebraicGeometry.Scheme.Hom

@@ -61,10 +61,4 @@ end IsScheme
 instance instIsScheme_ofOver {S : Scheme.{u}} (T : Over S) : IsScheme (ofOver T) where
   exists_scheme := ⟨T, ⟨Iso.refl (ofOver T)⟩⟩
 
-/-- An algebraic space is a scheme if and only if its functor of points is
-representable. -/
-theorem isScheme_iff_functorOfPoints {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    IsScheme X ↔ X.functorOfPoints.IsRepresentable :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

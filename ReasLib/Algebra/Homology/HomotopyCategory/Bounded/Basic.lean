@@ -57,24 +57,6 @@ complex. -/
 lemma minus_iff (K : K(𝒜)) :
     HomotopyCategory.minus 𝒜 K ↔ CochainComplex.minus 𝒜 K.as := Iff.rfl
 
-/-- Bounded-above homotopy objects are stable under cohomological shifts. -/
-@[stacks 013H "bounded-above homotopy objects are stable under shifts"]
-instance : (HomotopyCategory.minus 𝒜).IsStableUnderShift ℤ := sorry
-
-/-- The bounded-above homotopy objects form a triangulated subcategory. -/
-@[stacks 013H "bounded-above homotopy objects form a triangulated subcategory"]
-instance [HasZeroObject 𝒜] [HasBinaryBiproducts 𝒜] :
-    (HomotopyCategory.minus 𝒜).IsTriangulated := sorry
-
-/-- The bounded-above homotopy owner contains a zero object. -/
-@[stacks 013H "bounded-above homotopy objects contain zero"]
-instance [HasZeroObject 𝒜] : (HomotopyCategory.minus 𝒜).ContainsZero where
-  exists_zero := by
-    refine ⟨(HomotopyCategory.quotient 𝒜 (up ℤ)).obj (HomologicalComplex.zero : Comp(𝒜)), ?_, ?_⟩
-    · exact (HomotopyCategory.quotient 𝒜 (up ℤ)).map_isZero HomologicalComplex.isZero_zero
-    · simpa [HomotopyCategory.minus, HomotopyCategory.quotient_obj_as] using
-        CochainComplex.zero_mem_minus 𝒜
-
 /-- The bounded owner on `K(𝒜)`. -/
 @[stacks 013H "bounded homotopy objects"]
 protected def bounded : ObjectProperty (K(𝒜)) :=
@@ -83,24 +65,6 @@ protected def bounded : ObjectProperty (K(𝒜)) :=
 /-- Membership in the bounded homotopy-category owner is boundedness of the underlying complex. -/
 lemma bounded_iff (K : K(𝒜)) :
     HomotopyCategory.bounded 𝒜 K ↔ CochainComplex.bounded 𝒜 K.as := Iff.rfl
-
-/-- Bounded homotopy objects are stable under cohomological shifts. -/
-@[stacks 013H "bounded homotopy objects are stable under shifts"]
-instance : (HomotopyCategory.bounded 𝒜).IsStableUnderShift ℤ := sorry
-
-/-- The bounded homotopy objects form a triangulated subcategory. -/
-@[stacks 013H "bounded homotopy objects form a triangulated subcategory"]
-instance [HasZeroObject 𝒜] [HasBinaryBiproducts 𝒜] :
-    (HomotopyCategory.bounded 𝒜).IsTriangulated := sorry
-
-/-- The bounded homotopy owner contains a zero object. -/
-@[stacks 013H "bounded homotopy objects contain zero"]
-instance [HasZeroObject 𝒜] : (HomotopyCategory.bounded 𝒜).ContainsZero where
-  exists_zero := by
-    refine ⟨(HomotopyCategory.quotient 𝒜 (up ℤ)).obj (HomologicalComplex.zero : Comp(𝒜)), ?_, ?_⟩
-    · exact (HomotopyCategory.quotient 𝒜 (up ℤ)).map_isZero HomologicalComplex.isZero_zero
-    · simpa [HomotopyCategory.bounded, HomotopyCategory.quotient_obj_as] using
-        CochainComplex.zero_mem_bounded 𝒜
 
 /-- The bounded-above homotopy category `K⁻(𝒜)`. -/
 @[stacks 013H "bounded-above homotopy category"]
@@ -149,5 +113,4 @@ scoped notation "Kᵇ(" A:arg ")" => HomotopyCategory.Bounded A
 end
 
 end CategoryTheory
-
 

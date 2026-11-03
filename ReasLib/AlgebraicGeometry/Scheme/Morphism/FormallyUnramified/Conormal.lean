@@ -49,11 +49,4 @@ variable [(Opens.grothendieckTopology Y).WEqualsLocallyBijective AddCommGrpCat.{
 variable [HasBinaryCoproducts
   (CategoryTheory.Sheaf (Opens.grothendieckTopology Y) CommRingCat.{u})]
 
-/-- For composable formally unramified scheme morphisms, the conormal transitivity complex is
-short exact when the first morphism is locally of complete-intersection type. -/
-theorem conormalTransitivity_shortExact_of_localCompleteIntersection
-    (i : Z ⟶ Y) (j : Y ⟶ X) [FormallyUnramified i] [FormallyUnramified j]
-    [LocallyOfType RingHom.IsLocalCompleteIntersection i] :
-    (complex i j).ShortExact := sorry
-
 end AlgebraicGeometry.FormallyUnramified

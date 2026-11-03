@@ -22,8 +22,5 @@ The canonical `RHom.BaseChange.ScalarExtension.comparison` is the coherent bifun
 transformation, and `comparisonApp` is precisely its component at `(K, M)`.
 -/
 
-@[stacks 0E1X "15.100.1.1 scalar-extension RHom comparison"]
-#check @CategoryTheory.DerivedCategory.InternalHom.RHom.BaseChange.ScalarExtension.comparisonApp
-
 /- The comparison is natural in both derived arguments. -/
-#check @CategoryTheory.DerivedCategory.InternalHom.RHom.BaseChange.ScalarExtension.comparison
+

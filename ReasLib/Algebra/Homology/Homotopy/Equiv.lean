@@ -31,31 +31,6 @@ variable {ι : Type*} {c : ComplexShape ι}
 
 namespace homotopyEquivalences
 
-/-- Identity morphisms of homological complexes are homotopy equivalences. -/
-@[stacks 019T "identity homotopy equivalence of complexes"]
-theorem id (K : HomologicalComplex C c) :
-    homotopyEquivalences C c (𝟙 K) := sorry
-
-/-- A composite of homotopy equivalences of homological complexes is a homotopy equivalence. -/
-@[stacks 019T "composition of homotopy equivalences of complexes"]
-theorem comp {K L M : HomologicalComplex C c} {f : K ⟶ L} {g : L ⟶ M}
-    (hf : homotopyEquivalences C c f) (hg : homotopyEquivalences C c g) :
-    homotopyEquivalences C c (f ≫ g) := sorry
-
-/-- Homotopy equivalences form a multiplicative morphism property on complexes of every shape. -/
-@[stacks 019T "multiplicativity of homotopy equivalences of complexes"]
-instance isMultiplicative : (homotopyEquivalences C c).IsMultiplicative := sorry
-
-/-- Every isomorphism of homological complexes is a homotopy equivalence. -/
-@[stacks 019T "isomorphisms are homotopy equivalences of complexes"]
-theorem isomorphisms_le :
-    CategoryTheory.MorphismProperty.isomorphisms (HomologicalComplex C c) ≤
-      homotopyEquivalences C c := sorry
-
-/-- Homotopy equivalences of homological complexes are stable under isomorphisms. -/
-@[stacks 019T "isomorphism stability of homotopy equivalences of complexes"]
-instance respectsIso : (homotopyEquivalences C c).RespectsIso := sorry
-
 end homotopyEquivalences
 
 end HomologicalComplex

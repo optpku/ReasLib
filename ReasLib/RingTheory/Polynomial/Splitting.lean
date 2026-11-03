@@ -30,13 +30,4 @@ namespace Polynomial.Monic
 
 variable {R : Type u} [CommRing R]
 
-/-- Lemma 10.136.14, tag `03HS`: a monic polynomial splits after a syntomic,
-finite-free, faithfully flat extension of its coefficient ring. -/
-@[stacks 03HS "syntomic faithfully flat splitting extension of a monic polynomial"]
-theorem exists_syntomic_faithfullyFlat_splits_map {p : R[X]} (hp : p.Monic) :
-    ∃ (S : Type u) (_ : CommRing S) (_ : Algebra R S)
-      (_ : (algebraMap R S).FiniteFree) (_ : (algebraMap R S).Syntomic)
-      (_ : (algebraMap R S).FaithfullyFlat),
-        (p.map (algebraMap R S)).Splits := sorry
-
 end Polynomial.Monic

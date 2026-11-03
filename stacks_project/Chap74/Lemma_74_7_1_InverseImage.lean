@@ -39,11 +39,6 @@ namespace OpenSubspace
     (U : OpenSubspace X) (φ : Y ⟶ X),
     (U.inverseImage φ).ι = Open.inverseImageι φ U.ι U.isOpenImmersion.presheaf)
 
-#check (AlgebraicGeometry.AlgebraicSpace.OpenSubspace.inverseImage_pointsSet :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (U : OpenSubspace X) (φ : Y ⟶ X),
-    (U.inverseImage φ).pointsSet = Points.map φ ⁻¹' U.pointsSet)
-
 end OpenSubspace
 
 end AlgebraicGeometry.AlgebraicSpace

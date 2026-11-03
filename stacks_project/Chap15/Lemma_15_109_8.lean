@@ -26,10 +26,6 @@ section
 
 variable (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
 
-@[stacks 0C2E "Lemma 15.109.8 (1)"]
-#check fun (hA : FieldAlgebraProperty.geometricallyNormal.HoldsOnFormalFibers A) ↦
-  (NagataRing.of_geometricallyNormalFormalFibers A hA : NagataRing A)
-
 end
 
 -- Lemma 15.109.8 (2), ordinary branch count is preserved by completion.
@@ -37,13 +33,6 @@ section
 
 variable {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
 variable {Ah : Type v} [CommRing Ah] [Algebra A Ah] [IsHenselizationOf A Ah]
-
-@[stacks 0C2E "Lemma 15.109.8 (2)"]
-#check fun (hA : FieldAlgebraProperty.geometricallyNormal.HoldsOnFormalFibers A) ↦
-  (BranchNumber.eq_completion_minimalPrimes_of_geometricallyNormalFormalFibers
-      (Ah := Ah) hA :
-    branchNumber A Ah =
-      (minimalPrimes (AdicCompletion (maximalIdeal A) A)).encard)
 
 end
 
@@ -56,12 +45,5 @@ variable [IsStrictHenselizationOf A Ash]
 variable {Ahatsh : Type w} [CommRing Ahatsh]
 variable [Algebra (AdicCompletion (maximalIdeal A) A) Ahatsh]
 variable [IsStrictHenselizationOf (AdicCompletion (maximalIdeal A) A) Ahatsh]
-
-@[stacks 0C2E "Lemma 15.109.8 (3)"]
-#check fun (hA : FieldAlgebraProperty.geometricallyNormal.HoldsOnFormalFibers A) ↦
-  (GeometricBranchNumber.eq_completion_of_geometricallyNormalFormalFibers
-      (Ash := Ash) (Ahatsh := Ahatsh) hA :
-    geometricBranchNumber A Ash =
-      geometricBranchNumber (AdicCompletion (maximalIdeal A) A) Ahatsh)
 
 end

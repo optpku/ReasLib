@@ -20,11 +20,4 @@ universe u
 
 namespace CategoryTheory.SimplicialObject
 
-/-- Restriction of abelian sheaves from the diagram-open site of a simplicial
-space to any component preserves injective objects. -/
-instance sheafComponent_preservesInjectiveObjects
-    (X : SimplicialObject TopCat.{u}) (n : ℕ) :
-    (sheafComponent X n AddCommGrpCat.{u}).PreservesInjectiveObjects :=
-  sorry
-
 end CategoryTheory.SimplicialObject

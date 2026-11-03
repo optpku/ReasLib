@@ -61,25 +61,6 @@ abbrev underlyingProjection :
     underlyingUnit A ⟶ underlyingTarget π :=
   (SheafOfModules.toSheaf (ringSheaf J A)).map (map π)
 
-/-- The underlying kernel inclusion is killed by the underlying projection. -/
-@[reassoc, stacks 0B8S "underlying square-zero extension complex"]
-theorem underlyingInclusion_comp_underlyingProjection :
-    underlyingInclusion π ≫ underlyingProjection π = 0 := sorry
-
-/-- The canonical underlying additive short complex `Ker π ⟶ A ⟶ Q`. -/
-@[stacks 01UP "underlying additive kernel sequence",
-  stacks 0B8S "underlying additive square-zero extension sequence"]
-abbrev underlyingShortComplex : ShortComplex (Sheaf J AddCommGrpCat.{w}) :=
-  ShortComplex.mk (underlyingInclusion π) (underlyingProjection π)
-    (underlyingInclusion_comp_underlyingProjection π)
-
-/-- A locally surjective morphism of ring sheaves gives a short exact underlying additive
-sequence. -/
-@[stacks 01UP "exact underlying kernel sequence",
-  stacks 0B8S "exact underlying square-zero extension sequence"]
-theorem underlyingShortComplex_shortExact [Sheaf.IsLocallySurjective π] :
-    (underlyingShortComplex π).ShortExact := sorry
-
 end KernelIdeal
 
 end SheafOfModules.RingedSite

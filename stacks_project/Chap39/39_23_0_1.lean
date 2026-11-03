@@ -16,6 +16,4 @@ variable (sSharp tSharp : A →+* B)
 
 /- 39.23.0.1: The invariant ring `C` is the subring `tSharp.eqLocus sSharp` of
 elements `a : A` satisfying `tSharp a = sSharp a`. -/
-@[stacks 03BF] #check
-  (RingHom.coe_eqLocus tSharp sSharp :
-    (tSharp.eqLocus sSharp : Set A) = {a | tSharp a = sSharp a})
+

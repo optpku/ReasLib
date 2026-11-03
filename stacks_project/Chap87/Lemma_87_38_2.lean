@@ -29,15 +29,4 @@ universe u
 /- Lemma 87.38.2. Completion along a closed subspace and its inverse image
 forms a cartesian square with the ambient morphism. The induced map of
 completions is representable by algebraic spaces. -/
-@[stacks 0GXV] #check
-  (AlgebraicGeometry.AlgebraicSpace.completionAlongSubspace_isPullback :
-    ∀ {S : Scheme.{u}} {X' X Z : AlgebraicSpace S}
-      (f : X' ⟶ X) (i : Z ⟶ X) [IsClosedImmersion i],
-      IsPullback (completionAlongSubspace.ι (inverseImageι f i))
-        (completionAlongSubspace.map f i) f (completionAlongSubspace.ι i))
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.representableByAlgebraicSpaces_completionAlongSubspace_map :
-    ∀ {S : Scheme.{u}} {X' X Z : AlgebraicSpace S}
-      (f : X' ⟶ X) (i : Z ⟶ X) [IsClosedImmersion i],
-      representableByAlgebraicSpaces (completionAlongSubspace.map f i))

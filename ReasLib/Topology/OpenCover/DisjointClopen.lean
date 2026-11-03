@@ -29,9 +29,3 @@ def HasFiniteDisjointClopenCoverRefinement (X : Type u) [TopologicalSpace X] : P
       Pairwise (Disjoint on V) ∧ IsOpenCover (fun index ↦ (V index).toOpens) ∧
         ∀ index, ∃ coverIndex, (V index : Set X) ⊆ (U coverIndex : Set X)
 
-/-- Compact Hausdorff totally disconnected spaces have finite pairwise disjoint
-clopen refinements of every open cover. -/
-theorem hasFiniteDisjointClopenCoverRefinement_of_totallyDisconnected
-    {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2Space X]
-    [TotallyDisconnectedSpace X] :
-    HasFiniteDisjointClopenCoverRefinement X := sorry

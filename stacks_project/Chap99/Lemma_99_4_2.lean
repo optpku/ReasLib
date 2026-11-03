@@ -26,7 +26,4 @@ Morphisms of fppf sheaves `T ⟶ Isom(F, G)` on `(Sch/S)_fppf` are in bijection
 with pairs `(h, u)` where `h : T ⟶ B` and `u : F_T ⟶ G_T` is an
 `𝒪_{X_T}`-module isomorphism, with `X_T = X ×_{B,h} T` the pullback of `f`
 along `h` and `F_T`, `G_T` the pullbacks of `F`, `G` along `X_T ⟶ X`. -/
-@[stacks 0D3T] #check (AlgebraicGeometry.AlgebraicSpace.Modules.sheafIsom_bijective :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B) (F G : X.Modules)
-    [F.IsQuasicoherent] [G.IsQuasicoherent] (T : AlgebraicSpace S),
-    Function.Bijective (AlgebraicGeometry.AlgebraicSpace.Modules.toSheafIsom f F G T))
+

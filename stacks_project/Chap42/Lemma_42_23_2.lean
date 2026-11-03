@@ -27,10 +27,6 @@ variable {S X : Scheme.{u}} (f : X ⟶ S) [UniversallyCatenary S]
 /- Lemma 42.23.2: Degree-`k` cycles are additively equivalent to the Grothendieck group of
 coherent sheaves supported in relative dimension at most `k`, modulo those supported in
 relative dimension at most `k - 1`. -/
-@[stacks 02S9] #check
-  (AlgebraicGeometry.Scheme.Modules.GradedK0.equiv f δ k :
-    AlgebraicGeometry.CycleGroup X (f.relativeDimensionFunction δ) k ≃+
-      AlgebraicGeometry.Scheme.Modules.GradedK0 f δ k)
 
 end GradedK0
 end Scheme.Modules

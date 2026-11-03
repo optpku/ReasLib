@@ -34,28 +34,4 @@ finite presentation, then `f` is locally of finite presentation.
 
 Stacks writes the base change as `Z ×_Y X ⟶ Z`; the Lean projection is
 `TwoFibreProduct.snd f g`. -/
-@[stacks 06Q8]
-#check (AlgebraicGeometry.AlgebraicStack.LocallyOfFinitePresentation.of_twoFibreProduct_snd :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Z ⟶ Y)
-    [Surjective g] [Flat g] [LocallyOfFinitePresentation g]
-    [LocallyOfFinitePresentation (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g)],
-    LocallyOfFinitePresentation f)
 
-#check (AlgebraicGeometry.AlgebraicStack.LocallyOfFinitePresentation.of_isBilimit_snd :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    {f : X ⟶ Y} {g : Z ⟶ Y}
-    [Surjective g] [Flat g] [LocallyOfFinitePresentation g]
-    (c : PseudoPullbackCone f g) [AlgebraicStack c.pt] (hc : c.IsBilimit)
-    [LocallyOfFinitePresentation c.snd],
-    LocallyOfFinitePresentation f)
-
-#check (AlgebraicGeometry.AlgebraicStack.LocallyOfFinitePresentation.twoFibreProduct_snd_iff :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Z ⟶ Y)
-    [Surjective g] [Flat g] [LocallyOfFinitePresentation g],
-    LocallyOfFinitePresentation (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g) ↔
-      LocallyOfFinitePresentation f)

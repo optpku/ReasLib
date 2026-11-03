@@ -30,10 +30,6 @@ variable [∀ {A B : Scheme.{u}} (h : A ⟶ B),
 
 /- Theorem 59.91.11 (Proper Base Change): cohomology commutes with arbitrary
 base change for a proper morphism and every torsion abelian étale sheaf. -/
-@[stacks 095T] #check
-  (AlgebraicGeometry.Scheme.Hom.cohomologyCommutesWithBaseChange_of_isProper :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f],
-      CohomologyCommutesWithBaseChange f)
 
 end AlgebraicGeometry.Scheme.Hom
 

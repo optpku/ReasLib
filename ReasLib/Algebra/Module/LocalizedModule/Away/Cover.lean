@@ -29,26 +29,10 @@ namespace Module
 variable {R : Type u} [CommSemiring R]
 variable {M : Type v} [AddCommMonoid M] [Module R M]
 
-/-- A module is a subsingleton when it is a subsingleton on a family of principal opens whose
-denominators generate the unit ideal.  The cover may be infinite. -/
-@[stacks 00EO "zero modules on a principal-open cover"]
-theorem subsingleton_of_localizationSpan (s : Set R) (hs : Ideal.span s = ⊤)
-    (h : ∀ f : s, Subsingleton (LocalizedModule.Away f.1 M)) :
-    Subsingleton M := sorry
-
 end Module
 
 namespace CategoryTheory.ShortComplex.ShortExact
 
 variable {R : Type u} [CommRing R]
-
-/-- A short complex of modules is short exact when its restriction to every member of a
-principal-open cover is short exact.  The cover may be infinite. -/
-@[stacks 00EO "short exactness on a principal-open cover"]
-theorem of_localizationSpan (s : Set R) (hs : Ideal.span s = ⊤)
-    (S : CategoryTheory.ShortComplex (ModuleCat.{max u v} R))
-    (h : ∀ f : s,
-      (S.map (ModuleCat.localizedModuleFunctor (Submonoid.powers f.1))).ShortExact) :
-    S.ShortExact := sorry
 
 end CategoryTheory.ShortComplex.ShortExact

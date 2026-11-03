@@ -54,17 +54,12 @@ variable [hα : IsMorphism J J' α]
 variable [h_aug : IsAugmentation C J K u0] [h_aug' : IsAugmentation C' J' K' u0']
 include instC instC' hα h_aug h_aug'
 
-
 /- Remark 85.5.4 (1)
 In Situation 85.3.3 case A, a morphism of topoi `h₋₁ : Sh(D) ⟶ Sh(D')` is
 compatible with `h`, `a0`, `a'0` if it comes from a morphism of sites
 `h₋₁ : D ⟶ D'` presented by `v : D' ⥤ D` such that
 `u0' ⋙ (α.app ⦋0⦌).toFunctor = v ⋙ u0` as morphisms of sites. The same square
 commutes as morphisms of topoi, see Sites Definition 7.14.5. -/
-@[stacks 0D98] #check (CategoryTheory.SimplicialSites.IsCompatible.iff J J' K K' u0 u0' α v :
-  CategoryTheory.SimplicialSites.IsCompatible J J' K K' u0 u0' α v ↔
-    IsExactMorphismOfSites K'.toGrothendieck K.toGrothendieck v ∧
-      u0' ⋙ (α.app ⦋0⦌).toFunctor = v ⋙ u0)
 
 variable [h : CategoryTheory.SimplicialSites.IsCompatible J J' K K' u0 u0' α v]
 
@@ -94,16 +89,11 @@ variable [hα : IsFiberwiseMorphism J J' α]
 variable [h_aug : IsAugmentation F J K u0] [h_aug' : IsAugmentation F' J' K' u0']
 include instF instF' hα h_aug h_aug'
 
-
 /- Remark 85.5.4 (2)
 In Situation 85.3.3 case B, a morphism of topoi `h₋₁ : Sh(D) ⟶ Sh(D')` is
 compatible with `h`, `a0`, `a'0` if it comes from a cocontinuous functor
 `v : D ⥤ D'` such that `(α.app (op ⦋0⦌)).toFunctor ⋙ u0' = u0 ⋙ v` as functors.
 The same square commutes as morphisms of topoi, see Sites Lemma 7.21.2. -/
-@[stacks 0D98] #check (CategoryTheory.Grothendieck.IsCompatible.iff J J' K K' u0 u0' α v :
-  CategoryTheory.Grothendieck.IsCompatible J J' K K' u0 u0' α v ↔
-    Functor.Precoverage.IsCocontinuous v K K' ∧
-      (α.app (op ⦋0⦌)).toFunctor ⋙ u0' = u0 ⋙ v)
 
 variable [h : CategoryTheory.Grothendieck.IsCompatible J J' K K' u0 u0' α v]
 
@@ -118,14 +108,5 @@ variable [∀ P : (F.obj (op ⦋0⦌))ᵒᵖ ⥤ Type w, u0.op.HasPointwiseRight
 variable [∀ P : (F'.obj (op ⦋0⦌))ᵒᵖ ⥤ Type w, u0'.op.HasPointwiseRightKanExtension P]
 variable [∀ P : Dᵒᵖ ⥤ Type w, v.op.HasPointwiseRightKanExtension P]
 variable [∀ P : (F.obj (op ⦋0⦌))ᵒᵖ ⥤ Type w, (u0 ⋙ v).op.HasPointwiseRightKanExtension P]
-
-#check (CategoryTheory.Grothendieck.IsCompatible.topos J J' K K' u0 u0' α v :
-  MorphismOfTopoiIn K'.toGrothendieck K.toGrothendieck)
-
-#check (CategoryTheory.Grothendieck.IsCompatible.inverseImage_comp J J' K K' u0 u0' α v :
-  u0'.sheafPullbackCocontinuous (Type w) (J' (op ⦋0⦌)).toGrothendieck K'.toGrothendieck ⋙
-      (CategoryTheory.Grothendieck.IsFiberwiseMorphism.topos J J' α ⦋0⦌).inverseImage ≅
-    (CategoryTheory.Grothendieck.IsCompatible.topos J J' K K' u0 u0' α v).inverseImage ⋙
-      u0.sheafPullbackCocontinuous (Type w) (J (op ⦋0⦌)).toGrothendieck K.toGrothendieck)
 
 end

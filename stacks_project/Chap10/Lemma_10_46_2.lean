@@ -23,11 +23,8 @@ mathematical objects.  The reusable statement is the field-extension criterion o
 -/
 
 /- Lemma 10.46.2 (Tag 0BR7): positive powers in the source image. -/
-@[stacks 0BR7]
-#check @FieldExtension.iff_forall_pow_mem_range
 
 #check @FieldExtension.IsPrimeAlgebraic
-#check @FieldExtension.isPrimeAlgebraic_of
-#check @FieldExtension.iff_isPowerSurjective
+
 #check @RingHom.IsPowerSurjective
-#check @RingHom.isIntegral_of_isPowerSurjective
+

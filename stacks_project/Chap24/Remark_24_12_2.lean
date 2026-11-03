@@ -36,23 +36,13 @@ variable [HasWeakSheafify JY AddCommGrpCat.{w}]
 variable [JY.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [UnivLE.{max uX vX, w}] [UnivLE.{max uY vY, w}]
 variable {OX : Sheaf JX CommRingCat.{w}} {OY : Sheaf JY CommRingCat.{w}}
-variable (f : RingedSite.ToposHom
-  (RingedSite.ofCommRingSheaf JX OX) (RingedSite.ofCommRingSheaf JY OY))
-variable [(SheafOfModules.restrictScalars.{w} f.structureMap).IsRightAdjoint]
 
 /- Remark 24.12.2 (1): direct image sends a differential graded algebra to a differential graded
 algebra on the target ringed topos. -/
-@[stacks 0FRG]
-#check (RingedSite.ToposHom.pushforwardDGA.{uX, vX, uY, vY, w} f : DGA(OX) ⥤ DGA(OY))
 
 /- Remark 24.12.2 (2): inverse image sends a differential graded algebra to a differential graded
 algebra on the source ringed topos. -/
-@[stacks 0FRG]
-#check (RingedSite.ToposHom.pullbackDGA.{uX, vX, uY, vY, w} f : DGA(OY) ⥤ DGA(OX))
 
 /- Remark 24.12.2 (3): inverse image is left adjoint to direct image on differential graded
 algebras, expressed by the induced Hom equivalence. -/
-@[stacks 0FRG]
-#check (RingedSite.ToposHom.pullbackDGAHomEquiv f :
-  (B : DGA(OY)) → (A : DGA(OX)) →
-    (f.pullbackDGA.obj B ⟶ A) ≃ (B ⟶ f.pushforwardDGA.obj A))
+

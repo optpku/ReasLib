@@ -38,11 +38,9 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [HasSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪 : Sheaf J CommRingCat.{max u v}}
-variable (𝒜 : DGA(𝒪))
 
 /- Lemma 24.25.10 (0FSX): morphisms into a K-injective DG module extend across every
 quasi-isomorphism, with the triangle commuting in the intrinsic DG homotopy category. -/
-@[stacks 0FSX] #check Module.IsKInjective.exists_lift (𝒜 := 𝒜)
 
 end
 

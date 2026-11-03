@@ -29,11 +29,6 @@ variable {R : Type u} [CommRing R] [IsDomain R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 variable [Module.IsTorsionFree R M] [Nontrivial M]
 
-/-- The exact-annihilator associated primes of a nontrivial torsion-free module over a domain are
-the singleton `{⊥}`. -/
-@[stacks 05BX "torsion-free domain exact-associated-prime specialization"]
-theorem eq_singleton_bot : associatedPrimesOfModule R M = {⊥} := sorry
-
 end associatedPrimesOfModule
 
 namespace associatedPrimes
@@ -41,10 +36,5 @@ namespace associatedPrimes
 variable {R : Type u} [CommSemiring R] [IsDomain R]
 variable {M : Type v} [AddCommMonoid M] [Module R M]
 variable [Module.IsTorsionFree R M] [Nontrivial M]
-
-/-- Mathlib's radical-associated primes of a nontrivial torsion-free module over a domain are the
-singleton `{⊥}`. -/
-@[stacks 05BX "torsion-free domain radical-associated-prime specialization"]
-theorem eq_singleton_bot : associatedPrimes R M = {⊥} := sorry
 
 end associatedPrimes

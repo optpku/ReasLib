@@ -33,20 +33,6 @@ namespace Functor.Cleavage
 
 variable {p : S ⥤ C} (χ : p.Cleavage)
 
-/-- The fiber categories, pullback functors, composition comparisons `α_{g,f}`, and unit
-comparisons `α_U` assemble into the canonical pseudofunctor `Cᵒᵖ ⥤ᵖ Cat`. -/
-@[stacks 02XO "(3)"]
-noncomputable def toPseudofunctor :
-    LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat :=
-  LocallyDiscrete.mkPseudofunctor
-    (fun U ↦ Cat.of (Fiber p (unop U)))
-    (fun f ↦ ((f.unop)⁎[χ]).toCatHom)
-    (fun U ↦ Cat.Hom.isoMk ((Reindex.idIso χ (unop U)).symm))
-    (fun f g ↦ Cat.Hom.isoMk (Reindex.compIso χ f.unop g.unop))
-    (fun f g h ↦ toPseudofunctor.map₂.associator χ f g h)
-    (fun f ↦ toPseudofunctor.map₂.leftUnitor χ f)
-    (fun f ↦ toPseudofunctor.map₂.rightUnitor χ f)
-
 end Functor.Cleavage
 
 end CategoryTheory

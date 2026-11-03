@@ -26,17 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.RelativeProj
 
-/-- A morphism étale-locally presented by the canonical projective-spectrum morphisms
-of a quasicoherent commutative graded algebra sheaf is universally closed if the structure
-map to degree zero is integral and the algebra is of finite type over degree zero. -/
-theorem universallyClosed_of_integralDegreeZero
-    {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (𝒜 : GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X))
-    [𝒜.IsCommutative] (hqc : 𝒜.IsQuasicoherent)
-    {P : AlgebraicSpace S} (π : P ⟶ X)
-    (hπ : IsEtaleLocallyProj 𝒜 π)
-    (hIntegral : IntegralDegreeZeroAlgebra 𝒜)
-    (hFiniteType : FiniteTypeAsDegreeZeroAlgebra 𝒜) :
-    AlgebraicSpace.UniversallyClosed π := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.RelativeProj

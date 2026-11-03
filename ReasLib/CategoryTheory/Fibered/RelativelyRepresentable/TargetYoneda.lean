@@ -57,22 +57,6 @@ theorem targetYoneda.representable_iff (F : X ⟶ Y) :
       ∀ y : Y.total, (targetYoneda F y).IsRepresentable :=
   Iff.rfl
 
-/-- A 1-morphism of categories fibred in groupoids is relatively representable if
-and only if every target-Hom functor `targetYoneda F y` is representable. -/
-theorem relativelyRepresentable.iff_targetYoneda (F : X ⟶ Y) :
-    relativelyRepresentable F ↔ targetYoneda.representable F :=
-  sorry
-
-/-- Relative representability implies representability of every target-Hom functor. -/
-theorem relativelyRepresentable.targetYoneda {F : X ⟶ Y}
-    (hF : relativelyRepresentable F) : targetYoneda.representable F :=
-  (relativelyRepresentable.iff_targetYoneda F).mp hF
-
-/-- Representability of every target-Hom functor implies relative representability. -/
-theorem relativelyRepresentable.of_targetYoneda {F : X ⟶ Y}
-    (hF : targetYoneda.representable F) : relativelyRepresentable F :=
-  (relativelyRepresentable.iff_targetYoneda F).mpr hF
-
 end FiberedCategoryOver.Groupoids
 
 end CategoryTheory

@@ -213,11 +213,6 @@ private theorem exists_open_punctured_cylinder_subset {t : T} {s : Set (T × Fin
       obtain ⟨U, hU, htU, hUs⟩ := ih s hs ht
       exact ⟨U, hU, htU, fun x hx hxt ↦ ⟨s, hs, hUs x hx hxt⟩⟩
 
-/-- The distinguished-point two-slice space is spectral when `T` is compact,
-Hausdorff, and totally disconnected. -/
-instance instSpectralSpace [CompactSpace T] [T2Space T] [TotallyDisconnectedSpace T]
-    {t : T} : SpectralSpace (NotWLocal T t) := sorry
-
 variable [CompactSpace T] [T2Space T] [TotallyDisconnectedSpace T]
 
 /-- If the complement of `{t}` is not compact, the closed points of

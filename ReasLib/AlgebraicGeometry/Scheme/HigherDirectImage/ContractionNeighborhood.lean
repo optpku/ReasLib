@@ -111,25 +111,4 @@ def of (p : X ⟶ S) (q : Y ⟶ S) (f : X ⟶ Y) (s : S) (V : Y.Opens)
 
 end ContractionNeighborhood
 
-/-- The special-fibre hypotheses for a proper morphism in a commutative triangle
-give an open neighbourhood of `Yₛ` on which flatness, dimension at most one,
-degree-one vanishing, and structure-sheaf surjectivity hold, with the latter
-three properties preserved by arbitrary base change. -/
-@[stacks 0E7J]
-theorem exists_contractionNeighborhood
-    (p : X ⟶ S) (q : Y ⟶ S) (f : X ⟶ Y) (sq : CommSq f p q (𝟙 S)) (s : S)
-    [LocallyOfFinitePresentation p]
-    (hflat : ∀ xₛ : p.fiber s, p.flatAt (p.fiberι s xₛ)) [IsProper f]
-    (hdim : ∀ yₛ : q.fiber s,
-      topologicalKrullDim
-        ((Scheme.Hom.fiberMap p f (𝟙 S) q sq s).fiber yₛ) ≤ (1 : WithBot ℕ∞))
-    (hH1 : IsZero
-      (RingedSpace.Hom.higherDirectImageModule
-        (Scheme.Hom.fiberMap p f (𝟙 S) q sq s).toShHom
-        (SheafOfModules.unit (p.fiber s).ringCatSheaf) 1))
-    [Sheaf.IsLocallySurjective
-      (RingedSpace.Hom.commRingSheafPushforwardMap
-        (Scheme.Hom.fiberMap p f (𝟙 S) q sq s).toShHom)] :
-    Nonempty (ContractionNeighborhood p q f s) := sorry
-
 end AlgebraicGeometry.Scheme.HigherDirectImage

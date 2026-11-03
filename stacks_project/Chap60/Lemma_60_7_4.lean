@@ -16,15 +16,4 @@ open AlgebraicGeometry CategoryTheory
 universe u
 
 /- Lemma 60.7.4 -/
-@[stacks 07ME] #check (DividedPowerScheme.existsPullback :
-  ∀ {S T T' : DividedPowerScheme.{u}}
-    (f : DividedPowerScheme.Hom T S)
-    (f' : DividedPowerScheme.Hom T' S),
-    ∃ (T'' : DividedPowerScheme.{u})
-      (g : DividedPowerScheme.Hom T'' T)
-      (g' : DividedPowerScheme.Hom T'' T')
-      (h : DividedPowerScheme.IsPullback g g' f f'),
-      IsClosedImmersion
-          (DividedPowerScheme.Pullback.baseComparison f f' g g' h) ∧
-        IsIso
-          (DividedPowerScheme.Pullback.zeroFiberComparison f f' g g' h))
+

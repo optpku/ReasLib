@@ -30,33 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-#check (AlgebraicGeometry.AlgebraicStack.FinitePresentation :
-  {S : Scheme.{u}} → {X Y : GroupoidsOver S} →
-    [AlgebraicStack X] → [AlgebraicStack Y] → (X ⟶ Y) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.FinitePresentation.spec :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [FinitePresentation f],
-    LocallyOfFinitePresentation f ∧ QuasiCompact f ∧ QuasiSeparated f)
-
-#check (AlgebraicGeometry.AlgebraicStack.FinitePresentation.id :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X],
-    FinitePresentation (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicStack.FinitePresentation.of_isIso :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [IsIso f],
-    FinitePresentation f)
-
-#check (AlgebraicGeometry.AlgebraicStack.FinitePresentation.instOfLocallyOfFinitePresentationQuasiCompactQuasiSeparated :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f],
-    FinitePresentation f)
-
-#check (AlgebraicGeometry.AlgebraicStack.FinitePresentation.of_toGroupoids :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [AlgebraicSpace.FinitePresentation f],
-    FinitePresentation (AlgebraicSpace.toGroupoids.map f))
-
 end AlgebraicGeometry.AlgebraicStack

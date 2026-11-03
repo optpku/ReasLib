@@ -49,7 +49,6 @@ variable (M : Type v) [AddCommGroup M] [Module R M]
 
 /- 15.65.0.1: the length-`0` case is finite generation of `M`, equivalently a surjection from a
 standard finite free module `R^n` onto `M`. -/
-#check Module.Finite.iff_exists_surjective_free
 
 /- 15.65.0.1: the recursive notion that `M` admits a length-`n` finite free resolution is the
 canonical ReasLib owner `Module.HasLengthFiniteFreeResolution R M`. -/
@@ -58,6 +57,5 @@ canonical ReasLib owner `Module.HasLengthFiniteFreeResolution R M`. -/
 
 /- The successor step is the canonical unpacking theorem: resolving `M` for `n + 1` steps is the
 same as choosing one finite free cover of `M` and resolving its kernel for `n` further steps. -/
-#check Module.hasLengthFiniteFreeResolution_succ_iff
 
 end

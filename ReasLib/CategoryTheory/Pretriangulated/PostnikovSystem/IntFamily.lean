@@ -40,21 +40,6 @@ finite Postnikov system. -/
 noncomputable def intFamily (P : PostnikovSystem X) : ℤ → D :=
   IntFamily.reverseOfFin P.Y
 
-/-- The integer-indexed view recovers every auxiliary object on its supported indices. -/
-@[simp, stacks 0DW1]
-theorem intFamily_reverse (P : PostnikovSystem X) (a : Fin (n + 1)) :
-    P.intFamily (((n - a.1 : ℕ) : ℤ)) = P a := sorry
-
-/-- A successor-diagonal vanishing hypothesis on a row and auxiliary family specializes to the
-corresponding finite-row shifted-Hom group. -/
-@[stacks 0DW1]
-theorem subsingleton_of_vanishesAboveSuccessor
-    {X' : ComposableArrows D n} (P : PostnikovSystem X')
-    {X : ComposableArrows D n}
-    (h : ShiftedHom.vanishesAboveSuccessor X.intFamily P.intFamily)
-    {a b : Fin (n + 1)} (hab : a.1 + 1 < b.1) :
-    Subsingleton (ShiftedHom (X.obj a) (P b) ((a.1 : ℤ) + 1 - b.1)) := sorry
-
 end
 
 end PostnikovSystem

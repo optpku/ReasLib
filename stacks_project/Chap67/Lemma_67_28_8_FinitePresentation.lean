@@ -31,13 +31,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 #check (AlgebraicGeometry.AlgebraicSpace.FinitePresentation :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePresentation.id :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}, FinitePresentation (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePresentation.of_isIso :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    [IsIso f] → FinitePresentation f)
-
 #check
   (AlgebraicGeometry.AlgebraicSpace.FinitePresentation.instOfLocallyOfFinitePresentationQuasiCompactQuasiSeparated :
     ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),

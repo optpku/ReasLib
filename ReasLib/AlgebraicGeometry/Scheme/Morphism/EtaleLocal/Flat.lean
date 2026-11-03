@@ -18,9 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.Flat
 
-/-- Flatness of scheme morphisms is étale local on the source and target. -/
-instance isEtaleLocalAtSourceAndTarget :
-    AlgebraicGeometry.IsEtaleLocalAtSourceAndTarget
-      (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) := sorry
-
 end AlgebraicGeometry.Flat

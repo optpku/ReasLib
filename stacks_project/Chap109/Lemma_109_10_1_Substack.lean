@@ -30,17 +30,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 namespace Spaces
 namespace Curves
 
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.geometricallyReduced :
-    ∀ (S : Scheme.{u}), ObjectProperty (Obj S))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.geometricallyReduced_iff :
-    ∀ {S : Scheme.{u}} (P : Obj S),
-      geometricallyReduced S P ↔
-        ∀ y : Points (ofOver (base P)), y ∈ geometricallyReducedFiberLocus (hom P))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instIsClosedUnderIsomorphisms_geometricallyReduced :
-    ∀ (S : Scheme.{u}), (geometricallyReduced S).IsClosedUnderIsomorphisms)
-
 end Curves
 end Spaces
 end AlgebraicGeometry.AlgebraicSpace

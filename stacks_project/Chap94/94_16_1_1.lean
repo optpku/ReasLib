@@ -31,11 +31,5 @@ namespace AlgebraicGeometry
 /- 94.16.1.1: a fibrewise arrow `φ : a ⟶ b` is represented by the switched
 triple `(b, a, α)`, with `α : f(b) ≅ f(a)`. The fibrewise arrow rule used in
 the construction of `f_can` sends this triple to `α.inv : f(a) ⟶ f(b)`. -/
-@[stacks 04TG] #check (AlgebraicGeometry.canonicalHom_eq_inv :
-  ∀ {S : Scheme.{u}} {X U : GroupoidsOver S} (f : U ⟶ X)
-    {T : Over S} (a b : U.p.Fiber T)
-    (α : (fiberFunctor f T).obj b ≅ (fiberFunctor f T).obj a),
-    AlgebraicGeometry.canonicalHom f
-      (AlgebraicGeometry.ofSwitchedComparison f a b α) = α.inv)
 
 end AlgebraicGeometry

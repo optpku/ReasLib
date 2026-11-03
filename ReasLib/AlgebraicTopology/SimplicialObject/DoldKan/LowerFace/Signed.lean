@@ -49,12 +49,6 @@ variable [Preadditive A]
 noncomputable def sign (n : ℕ) : (CatCenter A)ˣ :=
   (-1 : (CatCenter A)ˣ) ^ n
 
-/-- Acting by the central sign is the usual integer `(-1)^n` action on a morphism. -/
-@[simp, stacks 0194 "source-degree lower-face sign action"]
-theorem sign_smul (n : ℕ) {X Y : A} (f : X ⟶ Y) :
-    HomologicalComplex.Rescale.Units.scalar (sign (A := A)) n • f =
-      (n : ℤ).negOnePow • f := sorry
-
 end Sign
 
 section Differential
@@ -79,12 +73,6 @@ variable [Preadditive A]
 @[stacks 0194 "lower-face sign potential"]
 noncomputable def potential (n : ℕ) : (CatCenter A)ˣ :=
   (-1 : (CatCenter A)ˣ) ^ Nat.choose (n + 1) 2
-
-/-- The triangular sign family is a potential for source-degree rescaling by `(-1)^n`. -/
-@[stacks 0194 "lower-face sign potential recurrence"]
-theorem potential_isPotential :
-    HomologicalComplex.Rescale.IsPotential (c := ComplexShape.down ℕ)
-      (sign (A := A)) (potential (A := A)) := sorry
 
 /-- The source-degree rescaling functor used by the signed lower-face convention. -/
 @[stacks 0194 "source-degree lower-face rescaling functor"]
@@ -114,160 +102,7 @@ scoped[DoldKan] notation "Nₗ[" X "]" =>
 
 namespace lowerFace
 
-/-- The signed lower-face Dold--Kan equivalence, with inverse data inherited from the raw
-lower-face equivalence and pointwise inverse sign rescaling. -/
-@[stacks 0194 "signed lower-face Dold--Kan equivalence"]
-noncomputable def equivalence :
-    SimplicialObject A ≌ ChainComplex A ℕ :=
-  (CategoryTheory.Abelian.DoldKan.N.lowerFace.equivalence (A := A)).trans
-    (HomologicalComplex.Rescale.Units.equivalence
-      (C := A) (c := ComplexShape.down ℕ) (sign (A := A)))
-
-/-- The forward functor of the signed lower-face equivalence is the signed normalization
-functor. -/
-@[simp, stacks 0194 "signed lower-face equivalence forward functor"]
-theorem equivalence.functor :
-    (equivalence (A := A)).functor = lowerFace (A := A) := sorry
-
-/-- The signed lower-face functor has the same graded objects as the raw lower-face owner. -/
-@[simp, stacks 0194 "signed lower-face normalized Moore object formula"]
-theorem obj_X (U : SimplicialObject A) (n : ℕ) :
-    (lowerFace.obj U).X n =
-      (SimplicialObject.normalizedMoore.lowerFace.subobject U n : A) := sorry
-
-/-- The signed lower-face functor has the same graded maps as the raw lower-face owner. -/
-@[simp, stacks 0194 "signed lower-face normalized Moore map formula"]
-theorem map_f {U V : SimplicialObject A} (f : U ⟶ V) (n : ℕ) :
-    (lowerFace.map f).f n =
-      SimplicialObject.normalizedMoore.lowerFace.subobject.map f n := sorry
-
-/-- The named source-signed differential is the differential of the rescaled lower-face functor. -/
-@[stacks 0194 "signed lower-face normalized Moore named differential"]
-theorem obj_d_eq (U : SimplicialObject A) (m : ℕ) :
-    (lowerFace.obj U).d (m + 1) m = d U m := sorry
-
-/-- The signed lower-face differential is `(-1)^n` times the restricted last face. -/
-@[simp, stacks 0194 "signed lower-face normalized Moore differential formula"]
-theorem obj_d (U : SimplicialObject A) (m : ℕ) :
-    (lowerFace.obj U).d (m + 1) m =
-      (m + 1 : ℤ).negOnePow •
-        SimplicialObject.normalizedMoore.lowerFace.lastFace U m := sorry
-
-/-- The generic gauge comparison identifies the signed functor with the raw lower-face owner. -/
-@[stacks 0194 "natural signed lower-face gauge comparison"]
-noncomputable def rawNatIso :
-    lowerFace ≅ CategoryTheory.Abelian.DoldKan.N.lowerFace (A := A) :=
-  Functor.isoWhiskerLeft (CategoryTheory.Abelian.DoldKan.N.lowerFace (A := A))
-      (HomologicalComplex.Rescale.natIso (C := A) (c := ComplexShape.down ℕ)
-        (sign (A := A)) (potential (A := A)) (potential_isPotential (A := A))) ≪≫
-    Functor.rightUnitor _
-
-/-- The signed lower-face functor is naturally isomorphic to the raw lower-face Dold--Kan owner. -/
-@[stacks 0194 "signed and raw lower-face normalized Moore comparison"]
-noncomputable def rawIso (U : SimplicialObject A) :
-    lowerFace.obj U ≅ CategoryTheory.Abelian.DoldKan.N.lowerFace.obj U :=
-  (rawNatIso (A := A)).app U
-
-/-- The forward components of `rawIso` are the canonical triangular sign gauges. -/
-@[simp, stacks 0194 "signed-to-raw lower-face comparison component"]
-theorem rawIso.hom_f (U : SimplicialObject A) (n : ℕ) :
-    (rawIso U).hom.f n =
-      (HomologicalComplex.Rescale.component
-        (CategoryTheory.Abelian.DoldKan.N.lowerFace.obj U)
-        (sign (A := A)) (potential (A := A)) n).hom := sorry
-
-/-- The inverse components of `rawIso` are the inverse triangular sign gauges. -/
-@[simp, stacks 0194 "raw-to-signed lower-face comparison component"]
-theorem rawIso.inv_f (U : SimplicialObject A) (n : ℕ) :
-    (rawIso U).inv.f n =
-      (HomologicalComplex.Rescale.component
-        (CategoryTheory.Abelian.DoldKan.N.lowerFace.obj U)
-        (sign (A := A)) (potential (A := A)) n).inv := sorry
-
-/-- The sign comparison is natural in the simplicial object. -/
-@[reassoc, stacks 0194 "naturality of the signed lower-face comparison"]
-theorem rawIso.hom_naturality {U V : SimplicialObject A} (f : U ⟶ V) :
-    lowerFace.map f ≫ (rawIso V).hom =
-      (rawIso U).hom ≫
-        (CategoryTheory.Abelian.DoldKan.N.lowerFace (A := A)).map f := sorry
-
-/-- The inverse signed-to-raw comparison is natural in the simplicial object. -/
-@[reassoc, stacks 0194 "inverse naturality of the signed lower-face comparison"]
-theorem rawIso.inv_naturality {U V : SimplicialObject A} (f : U ⟶ V) :
-    (CategoryTheory.Abelian.DoldKan.N.lowerFace (A := A)).map f ≫ (rawIso V).inv =
-      (rawIso U).inv ≫ lowerFace.map f := sorry
-
-/-- The component of the signed-to-raw natural isomorphism is `rawIso`. -/
-@[simp, stacks 0194 "signed-to-raw natural comparison component"]
-theorem rawNatIso.app (U : SimplicialObject A) :
-    (rawNatIso (A := A)).app U = rawIso U := sorry
-
-/-- The forward signed-to-raw comparison is the triangular potential action in each degree. -/
-@[simp, stacks 0194 "signed-to-raw lower-face scalar component"]
-theorem rawIso.hom_f_action (U : SimplicialObject A) (n : ℕ) :
-    (rawIso U).hom.f n =
-      HomologicalComplex.Rescale.Units.scalar (potential (A := A)) n • 𝟙 _ := sorry
-
-/-- The inverse raw-to-signed comparison is the inverse triangular potential action in each degree. -/
-@[simp, stacks 0194 "raw-to-signed lower-face scalar component"]
-theorem rawIso.inv_f_action (U : SimplicialObject A) (n : ℕ) :
-    (rawIso U).inv.f n =
-      HomologicalComplex.Rescale.Units.invScalar (potential (A := A)) n • 𝟙 _ := sorry
-
-/-- The signed lower-face normalized Moore functor inherits equivalence from the raw owner and the
-unit-family rescaling owner. -/
-@[stacks 0194 "equivalence of signed lower-face normalized Moore functor"]
-noncomputable instance isEquivalence : (lowerFace (A := A)).IsEquivalence :=
-  sorry
-
-/-- The signed lower-face normalized Moore functor bundled as an exact functor. -/
-@[stacks 0194 "exact signed lower-face normalized Moore functor",
-  stacks 019B "exact source normalized Moore functor"]
-noncomputable def exactFunctor :
-    SimplicialObject A ⥤ₑ ChainComplex A ℕ :=
-  ExactFunctor.of lowerFace
-
 namespace inclusion
-
-/-- The degreewise lower-face subobject arrows commute with all differentials of the alternating-face
-complex. -/
-@[reassoc, stacks 0198 "signed lower-face inclusion differential compatibility"]
-theorem app_comm (U : SimplicialObject A) (i j : ℕ) :
-    (SimplicialObject.normalizedMoore.lowerFace.subobject U i).arrow ≫
-        ((alternatingFaceMapComplex A).obj U).d i j =
-      (lowerFace.obj U).d i j ≫
-        (SimplicialObject.normalizedMoore.lowerFace.subobject U j).arrow := sorry
-
-/-- The chain map from signed lower-face normalization to the alternating-face complex at `U`. -/
-@[stacks 0198 "signed lower-face inclusion map"]
-noncomputable def app (U : SimplicialObject A) :
-    lowerFace.obj U ⟶ (alternatingFaceMapComplex A).obj U where
-  f n := (SimplicialObject.normalizedMoore.lowerFace.subobject U n).arrow
-  comm' i j _ := app_comm U i j
-
-/-- The source-signed normalized inclusion is natural in the simplicial object. -/
-@[reassoc, stacks 0198 "naturality of the signed lower-face inclusion"]
-theorem naturality {U V : SimplicialObject A} (f : U ⟶ V) :
-    lowerFace.map f ≫ app V =
-      app U ≫ (alternatingFaceMapComplex A).map f := sorry
-
-/-- The signed lower-face normalized Moore inclusion into the alternating-face functor. -/
-@[stacks 0198 "signed lower-face normalized Moore inclusion"]
-noncomputable def natTrans :
-    lowerFace ⟶ alternatingFaceMapComplex A where
-  app := app
-  naturality _ _ f := naturality f
-
-/-- The component of the source-signed normalized inclusion natural transformation. -/
-@[simp, stacks 0198 "signed lower-face inclusion natural component"]
-theorem natTrans_app (U : SimplicialObject A) :
-    (natTrans (A := A)).app U = app U := sorry
-
-/-- The component of the signed lower-face inclusion is the normalized subobject arrow. -/
-@[simp, stacks 0198 "signed lower-face inclusion component"]
-theorem app_f (U : SimplicialObject A) (n : ℕ) :
-    (app U).f n =
-      (SimplicialObject.normalizedMoore.lowerFace.subobject U n).arrow := sorry
 
 end inclusion
 

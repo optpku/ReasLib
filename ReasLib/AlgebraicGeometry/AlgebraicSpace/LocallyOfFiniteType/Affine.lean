@@ -22,9 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The category of algebraic spaces locally of finite type over `Spec A` whose restriction
-to `Spec A ∖ V(I)` is isomorphic to that open. -/
-abbrev SpecComplement (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) :=
-  LocallyOfFiniteTypeOverOpen (Scheme.idealComplementOpens I)
-
 end AlgebraicGeometry.AlgebraicSpace

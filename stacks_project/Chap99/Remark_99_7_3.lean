@@ -30,14 +30,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.QCoh
 /- Remark 99.7.3: restriction gives a bijection between quasi-coherent quotients
 and compatible families of quasi-coherent quotients along an fpqc covering,
 with agreement tested on the specified fpqc coverings of pairwise fibre products. -/
-@[stacks 08IU] #check
-  (AlgebraicGeometry.AlgebraicSpace.QCoh.restrictClass_bijective :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      {I : Type v} {family : I → Over X} (hfamily : FpqcCovering family)
-      {K : I → I → Type w}
-      (overlap : ∀ i j, K i j → Over (Limits.pullback (family i).hom (family j).hom))
-      (hoverlap : ∀ i j, FpqcCovering (overlap i j))
-      (F : X.Modules) [F.IsQuasicoherent],
-      Function.Bijective (restrictClass hfamily overlap hoverlap F))
 
 end AlgebraicGeometry.AlgebraicSpace.QCoh

@@ -33,25 +33,10 @@ variable {C : Type u} [Category.{v} C]
 abbrev evalZero : SimplicialObject C ⥤ C :=
   (evaluation SimplexCategoryᵒᵖ C).obj (op ⦋0⦌)
 
-/-- Degree-zero evaluation sends a simplicial object to its object of zero-simplices. -/
-@[simp, stacks 0182 "simplicial degree-zero evaluation on objects"]
-theorem evalZero.obj (X : SimplicialObject C) :
-    (evalZero (C := C)).obj X = X _⦋0⦌ := sorry
-
-/-- Degree-zero evaluation sends a simplicial morphism to its degree-zero component. -/
-@[simp, stacks 0182 "simplicial degree-zero evaluation on morphisms"]
-theorem evalZero.map {X Y : SimplicialObject C} (f : X ⟶ Y) :
-    (evalZero (C := C)).map f = f.app (op ⦋0⦌) := sorry
-
 /-- Maps from a constant simplicial object are classified by their degree-zero component. -/
 @[stacks 0G5Q "constant simplicial object degree-zero Hom equivalence"]
 def evalZero.constHomEquiv (Z : C) (X : SimplicialObject C) :
     ((const C).obj Z ⟶ X) ≃ (Z ⟶ X _⦋0⦌) :=
   SimplexCategory.isTerminalZero.op.constHomEquiv Z X
-
-/-- The constant simplicial object functor is left adjoint to degree-zero evaluation. -/
-@[stacks 0G5Q "constant simplicial object degree-zero adjunction"]
-def evalZero.constAdj : const C ⊣ evalZero :=
-  SimplexCategory.isTerminalZero.op.constAdj
 
 end CategoryTheory.SimplicialObject

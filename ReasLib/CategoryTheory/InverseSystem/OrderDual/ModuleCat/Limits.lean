@@ -37,12 +37,4 @@ abbrev limitProjectionLinearMap (F : OrderDualInverseSystem I (ModuleCat.{vI} R)
     (limit F : ModuleCat.{vI} R) →ₗ[R] F.obj (OrderDual.toDual i) :=
   (limit.π F (OrderDual.toDual i)).hom
 
-/-- The linear limit projection to a later stage followed by a transition is the earlier linear
-limit projection. -/
-theorem limitProjectionLinearMap_comp_transitionLinearMap
-    (F : OrderDualInverseSystem I (ModuleCat.{vI} R)) [HasLimit F]
-    {i j : I} (hij : i ≤ j) :
-    (F.transitionLinearMap hij).comp (F.limitProjectionLinearMap j) =
-      F.limitProjectionLinearMap i := sorry
-
 end CategoryTheory.OrderDualInverseSystem

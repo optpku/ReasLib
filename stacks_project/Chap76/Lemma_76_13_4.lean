@@ -27,24 +27,12 @@ universe u v
 /- Lemma 76.13.4 (1): If `a` is formally smooth, then the base change
 `a' = pullback.fst b a` is formally smooth.
 -/
-@[stacks 049U]
-#check (AlgebraicGeometry.Scheme.Over.FormallySmooth.pullback_fst :
-    ∀ {S : Scheme.{u}} {F G H : (Over S)ᵒᵖ ⥤ Type v} (a : F ⟶ G) (b : H ⟶ G)
-      [HasPullback b a] [FormallySmooth a], FormallySmooth (pullback.fst b a))
 
 /- Lemma 76.13.4 (2): If `a` is formally étale, then the base change
 `a' = pullback.fst b a` is formally étale.
 -/
-@[stacks 049U]
-#check (AlgebraicGeometry.Scheme.Over.FormallyEtale.pullback_fst :
-    ∀ {S : Scheme.{u}} {F G H : (Over S)ᵒᵖ ⥤ Type v} (a : F ⟶ G) (b : H ⟶ G)
-      [HasPullback b a] [FormallyEtale a], FormallyEtale (pullback.fst b a))
 
 /- Lemma 76.13.4 (3): If `a` is formally unramified, then the base change
 `a' = pullback.fst b a` is formally unramified.
 -/
-@[stacks 049U]
-#check (AlgebraicGeometry.Scheme.Over.FormallyUnramified.pullback_fst :
-    ∀ {S : Scheme.{u}} {F G H : (Over S)ᵒᵖ ⥤ Type v} (a : F ⟶ G) (b : H ⟶ G)
-      [HasPullback b a] [FormallyUnramified a],
-      FormallyUnramified (pullback.fst b a))
+

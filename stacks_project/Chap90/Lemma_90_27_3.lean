@@ -29,7 +29,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 `φ : U ⟶ U` is a morphism such that `dφ : TU → TU` is an isomorphism, then `φ` is an
 isomorphism. Here `TU` is `U.obj (ArtinianLocalAlgCat.dualNumber Λ k)` and `dφ` is the
 component `φ.app (ArtinianLocalAlgCat.dualNumber Λ k)`. -/
-@[stacks 06KP] #check (CategoryTheory.Functor.isIso_of_bijective_tangentSpace :
-  ∀ {U : ArtinianLocalAlgCat Λ k ⥤ Type u} [CategoryTheory.Functor.IsProrepresentable U]
-    (φ : U ⟶ U),
-    Function.Bijective (φ.app (ArtinianLocalAlgCat.dualNumber Λ k)) → IsIso φ)
+

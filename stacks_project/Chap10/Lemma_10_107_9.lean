@@ -25,6 +25,3 @@ to the canonical owner checks below and to the corresponding ReasLib declaration
 @stack 04VW
 -/
 
-@[stacks 04VW "(1)"] #check @Algebra.IsEpi.specComap_injective
-@[stacks 04VW "(2)"] #check @Algebra.IsEpi.ResidueField.mapsBijective
-#check @RingHom.ResidueField.MapsBijective.map_bijective

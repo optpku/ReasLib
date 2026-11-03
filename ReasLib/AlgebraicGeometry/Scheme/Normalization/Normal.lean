@@ -23,10 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- For a scheme with finitely many irreducible components on quasi-compact opens, the canonical
-normalization morphism is an isomorphism if and only if the scheme is normal. -/
-theorem isIso_normalizationTo_iff_isNormal
-    (X : Scheme.{u}) [HasFiniteIrreducibleComponentsOnCompactOpens X] :
-    IsIso X.normalizationTo ↔ X.isNormal := sorry
-
 end AlgebraicGeometry.Scheme

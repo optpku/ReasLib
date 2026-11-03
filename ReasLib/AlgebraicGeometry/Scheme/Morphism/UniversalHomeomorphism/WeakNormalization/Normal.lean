@@ -33,9 +33,4 @@ class WeaklyNormal : Prop where
   /-- The morphism from any weak normalization to the original scheme is an isomorphism. -/
   isIso_toScheme : ∀ W : WeakNormalization X, IsIso W.toScheme
 
-/-- A scheme is weakly normal exactly when every weak-normalization morphism to it is an
-isomorphism. -/
-theorem weaklyNormal_iff :
-    WeaklyNormal X ↔ ∀ W : WeakNormalization X, IsIso W.toScheme := sorry
-
 end AlgebraicGeometry.Scheme

@@ -45,25 +45,6 @@ def ofBounded (F : ChainComplex (ModuleCat R) ℕ) [F.IsTermwiseFiniteFree]
 
 namespace ofBounded
 
-/-- The underlying chain complex of `FiniteFreeComplex.ofBounded` is the input complex. -/
-@[simp, stacks 00MS "ofBounded underlying complex"]
-theorem toChainComplex (F : ChainComplex (ModuleCat R) ℕ) [F.IsTermwiseFiniteFree]
-    (hbound : ChainComplex.IsBoundedLE F e) :
-    (FiniteFreeComplex.ofBounded F hbound).toChainComplex = F := sorry
-
-/-- The displayed rank of `FiniteFreeComplex.ofBounded` is the module finrank in each retained
-degree. -/
-@[simp, stacks 00MS "ofBounded rank"]
-theorem rank (F : ChainComplex (ModuleCat R) ℕ) [F.IsTermwiseFiniteFree]
-    (hbound : ChainComplex.IsBoundedLE F e) (i : Fin (e + 1)) :
-    (FiniteFreeComplex.ofBounded F hbound).rank i = Module.finrank R (F.X i) := sorry
-
-/-- The terms above the bound remain zero after packaging by `FiniteFreeComplex.ofBounded`. -/
-@[stacks 00MS "ofBounded zero terms above the bound"]
-theorem isZero_X (F : ChainComplex (ModuleCat R) ℕ) [F.IsTermwiseFiniteFree]
-    (hbound : ChainComplex.IsBoundedLE F e) {n : ℕ} (hn : e < n) :
-    IsZero ((FiniteFreeComplex.ofBounded F hbound).toChainComplex.X n) := sorry
-
 end ofBounded
 
 end FiniteFreeComplex

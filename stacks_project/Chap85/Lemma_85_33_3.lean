@@ -24,16 +24,4 @@ open scoped Simplicial
 /- Lemma 85.33.3: For an fppf hypercovering of an algebraic space, the canonical
 unit of the total étale augmentation is invertible on bounded-below complexes
 of abelian étale sheaves. -/
-@[stacks 0DH7] #check
-  (AlgebraicGeometry.AlgebraicSpace.Simplicial.EtaleDerived.plusDerivedUnit_app_isIso :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      {U : SimplicialObject (AlgebraicSpace S)}
-      (a : U ⟶ (Functor.const SimplexCategoryᵒᵖ).obj X) (ha : IsFppfHypercovering a)
-      (K : DerivedCategory.Plus (Sheaf (spacesEtaleTopology X) AddCommGrpCat.{u + 1})),
-      IsIso ((EtaleDerived.plusDerivedUnit a).app K))
 
-#check (AlgebraicGeometry.AlgebraicSpace.Simplicial.EtaleDerived.plusDerivedUnit_isIso :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {U : SimplicialObject (AlgebraicSpace S)}
-    (a : U ⟶ (Functor.const SimplexCategoryᵒᵖ).obj X) (ha : IsFppfHypercovering a),
-    IsIso (EtaleDerived.plusDerivedUnit a))

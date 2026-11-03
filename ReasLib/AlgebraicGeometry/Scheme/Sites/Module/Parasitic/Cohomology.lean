@@ -56,32 +56,9 @@ abbrev standardCohomology
 
 namespace IsParasitic
 
-/-- A module presheaf parasitic for a standard topology has zero cohomology
-in every degree over a scheme whose structure morphism belongs to the
-topology's precoverage morphism property. -/
-theorem isZero_cohomology
-    {S : Scheme.{u}}
-    {ℱ : PresheafOfModules.{u} (ringPresheaf S.overStructurePresheaf)}
-    {τ : StandardTopology} (hℱ : IsParasitic ℱ τ)
-    (U : Over S) (hU : τ.precoverage.morphismProperty U.hom) (p : ℕ)
-    [HasSheafify (τ.overTopology S) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (τ.overTopology S) AddCommGrpCat.{u})] :
-    IsZero (standardCohomology ℱ τ U p) := sorry
-
 end IsParasitic
 
 namespace IsParasiticOne
-
-/-- A parasitic-one module presheaf has zero cohomology in every degree and
-for every standard topology over a scheme flat over the base. -/
-theorem isZero_cohomology
-    {S : Scheme.{u}}
-    {ℱ : PresheafOfModules.{u} (ringPresheaf S.overStructurePresheaf)}
-    (hℱ : IsParasiticOne ℱ) (U : Over S) (hU : Flat U.hom)
-    (τ : StandardTopology) (p : ℕ)
-    [HasSheafify (τ.overTopology S) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (τ.overTopology S) AddCommGrpCat.{u})] :
-    IsZero (standardCohomology ℱ τ U p) := sorry
 
 end IsParasiticOne
 

@@ -114,32 +114,6 @@ def ofDiagram
   geometricallyIrreducible := geometricallyIrreducible
   fiberDimension := fiberDimension
 
-/-- The four schemes in a one-step dévissage are affine. -/
-theorem affine_spec (D : OneStepDevissage X F s) :
-    IsAffine S ∧ IsAffine X.left ∧ IsAffine D.Z.left ∧ IsAffine D.Y.left := sorry
-
-/-- The map into `X` in a one-step dévissage is a closed immersion of finite
-presentation. -/
-theorem immersion_spec (D : OneStepDevissage X F s) :
-    IsClosedImmersion D.i.left ∧ Scheme.Hom.FinitePresentation D.i.left := sorry
-
-/-- The auxiliary module is finite-type quasicoherent and pushes forward to
-the original module. -/
-theorem module_spec (D : OneStepDevissage X F s) :
-    D.G.IsQuasicoherent ∧ D.G.IsFiniteType ∧
-      Nonempty (F ≅ (Scheme.Modules.pushforward D.i.left).obj D.G) := sorry
-
-/-- The model map is finite, while the model over the base is smooth with
-geometrically irreducible fibres of the prescribed dimension. -/
-theorem model_spec (D : OneStepDevissage X F s) :
-    IsFinite D.π.left ∧ Smooth D.Y.hom ∧ GeometricallyIrreducible D.Y.hom ∧
-      D.Y.hom.fiberDimension = fun _ ↦ fiberSupportDimension X.hom F s := sorry
-
-/-- The fibre dimension of the smooth model at any base point is the support
-dimension of the original module over `s`. -/
-theorem fiberDimension_apply (D : OneStepDevissage X F s) (t : S) :
-    D.Y.hom.fiberDimension t = fiberSupportDimension X.hom F s := sorry
-
 end OneStepDevissage
 
 end AlgebraicGeometry.Scheme.Modules

@@ -25,27 +25,4 @@ universe u v
 
 namespace AlgebraicGeometry.ChosenBigProetaleSite.AffineComparison
 
-/-- The inclusion from the affine objects of a chosen big pro-étale slice to
-the whole slice is special cocontinuous. -/
-theorem isSpecialCocontinuous (X : ChosenBigProetaleSite.{u, v}) (S : X.carrier) :
-    (bigAffineInclusion X S).IsSpecialCocontinuous
-      (bigAffineTopology X S) (bigTopology X S) := sorry
-
-/-- The affine inclusion in a chosen big pro-étale slice carries its canonical
-special-cocontinuity instance. -/
-instance inclusionIsSpecialCocontinuous
-    (X : ChosenBigProetaleSite.{u, v}) (S : X.carrier) :
-    (bigAffineInclusion X S).IsSpecialCocontinuous
-      (bigAffineTopology X S) (bigTopology X S) :=
-  isSpecialCocontinuous X S
-
-/-- The cocontinuous direct image from the chosen big affine pro-étale site to
-the chosen big pro-étale slice is an equivalence on sheaves of types. -/
-noncomputable instance directImageIsEquivalence
-    (X : ChosenBigProetaleSite.{u, v}) (S : X.carrier) :
-    ((bigAffineInclusion X S).sheafPushforwardCocontinuous (Type (max u v))
-      (bigAffineTopology X S) (bigTopology X S)).IsEquivalence :=
-  CategoryTheory.Functor.IsSpecialCocontinuous.directImage_isEquivalence
-    (bigAffineInclusion X S)
-
 end AlgebraicGeometry.ChosenBigProetaleSite.AffineComparison

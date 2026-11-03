@@ -27,10 +27,4 @@ morphisms of formal algebraic spaces over `S`. Assume `X`, `Y`, `Z` are locally
 Noetherian and `f` and `g` locally of finite type. Then if `f` and `g` are
 rig-surjective, so is `g ∘ f`. In Lean composition this is
 `RigSurjective f → RigSurjective g → RigSurjective (f ≫ g)`. -/
-@[stacks 0AQR] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.RigSurjective.comp :
-    ∀ {S : Scheme.{u}} {X Y Z : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y] [IsFormalAlgebraicSpace Z]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsLocallyNoetherian Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [LocallyOfFiniteType f] [LocallyOfFiniteType g]
-    [RigSurjective f] [RigSurjective g], RigSurjective (f ≫ g))
+

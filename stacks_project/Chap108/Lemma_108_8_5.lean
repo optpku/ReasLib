@@ -26,7 +26,4 @@ universe u
 
 /- Lemma 108.8.5: the Picard structure morphism is smooth in relative dimension
 at most one for a flat, proper morphism of finite presentation. -/
-@[stacks 0DPJ] #check (AlgebraicGeometry.AlgebraicSpace.Picard.toBase.smooth :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B),
-    [Flat f] → [FinitePresentation f] → [Proper f] → [RelativeDimensionLE f 1] →
-      CohStack.Hom.Smooth (Picard.toBase f))
+

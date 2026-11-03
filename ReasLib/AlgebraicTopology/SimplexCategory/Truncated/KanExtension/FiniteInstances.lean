@@ -34,25 +34,9 @@ variable {C : Type u} [Category.{v} C]
 
 namespace inclusion.pointwise.left
 
-/-- Finite colimits give pointwise left Kan extensions along the opposite truncated-simplex
-inclusion, hence the coefficient-category input required by skeletons. -/
-@[stacks 018N "truncated-simplex pointwise left Kan extension"]
-instance kanExtension
-    [HasFiniteColimits C] {m : ℕ} (F : (SimplexCategory.Truncated m)ᵒᵖ ⥤ C) :
-    (inclusion m).op.HasPointwiseLeftKanExtension F :=
-  fun ⟨⟨_⟩⟩ ↦ inferInstance
-
 end inclusion.pointwise.left
 
 namespace inclusion.pointwise.right
-
-/-- Finite limits give pointwise right Kan extensions along the opposite truncated-simplex
-inclusion, hence the coefficient-category input required by coskeletons. -/
-@[stacks 0183 "truncated-simplex pointwise right Kan extension"]
-instance kanExtension
-    [HasFiniteLimits C] {m : ℕ} (F : (SimplexCategory.Truncated m)ᵒᵖ ⥤ C) :
-    (inclusion m).op.HasPointwiseRightKanExtension F :=
-  fun ⟨⟨_⟩⟩ ↦ inferInstance
 
 end inclusion.pointwise.right
 

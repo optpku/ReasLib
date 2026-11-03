@@ -21,8 +21,4 @@ descent pullback, localized Hom glueing, and cover transport imported here.
 
 @[expose] public section
 
-#check @CategoryTheory.GrothendieckTopology.PseudofunctorOver.isStack
-#check @CategoryTheory.GrothendieckTopology.PseudofunctorOver.toDescentData_essSurj
-#check @CategoryTheory.DescentDatum.Pullback.canonicalIso
-#check @CategoryTheory.GrothendieckTopology.LocalizedHom.existsUnique_of_compatible
 #check @CategoryTheory.GrothendieckTopology.Cover.Arrow.mapOver

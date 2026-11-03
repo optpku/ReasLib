@@ -17,15 +17,6 @@ semiorthogonal decompositions, and each side is canonically compared with the
 Verdier quotient by the other side. -/
 
 @[stacks 0H0P]
-#check @CategoryTheory.ObjectProperty.Admissible.Pair.tfae
-
-@[stacks 0H0P]
-#check @CategoryTheory.ObjectProperty.Admissible.Pair.eq_rightOrthogonal
-
-@[stacks 0H0P]
-#check @CategoryTheory.ObjectProperty.Admissible.Pair.eq_leftOrthogonal
-
-@[stacks 0H0P]
 #check @CategoryTheory.ObjectProperty.Admissible.Right.comparison
 
 @[stacks 0H0P]

@@ -16,8 +16,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- Reduction preserves the topological Krull dimension of a scheme. -/
-theorem topologicalKrullDim_reduction (X : Scheme.{u}) :
-    topologicalKrullDim X.reduction = topologicalKrullDim X := sorry
-
 end AlgebraicGeometry.Scheme

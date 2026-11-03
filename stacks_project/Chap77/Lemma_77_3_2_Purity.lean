@@ -23,20 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.IsPureAlong :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (F : X.Modules) (f : X ⟶ Y)
-    [FiniteType f] [Decent f] [F.IsQuasicoherent] [F.IsFiniteType], Points Y → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.IsUniversallyPureAlong :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (F : X.Modules) (f : X ⟶ Y)
-    [FiniteType f] [Decent f] [F.IsQuasicoherent] [F.IsFiniteType], Points Y → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.IsPureOver :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (F : X.Modules) (f : X ⟶ Y)
-    [FiniteType f] [Decent f] [F.IsQuasicoherent] [F.IsFiniteType], Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.IsUniversallyPureOver :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (F : X.Modules) (f : X ⟶ Y)
-    [FiniteType f] [Decent f] [F.IsQuasicoherent] [F.IsFiniteType], Prop)
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

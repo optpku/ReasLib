@@ -33,15 +33,4 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 variable {I : Type w} [AddMonoid I] [DecidableEq I]
   {c : ComplexShape I} [c.TensorSigns]
 
-/-- K-flatness transports from the source to the target of an isomorphism of homological
-complexes. -/
-theorem of_iso {K L : HomologicalComplex C c} (hK : K.IsKFlat) (e : K ≅ L) :
-    L.IsKFlat := sorry
-
-/-- Isomorphic homological complexes are simultaneously K-flat for the ambient monoidal tensor
-product. -/
-@[stacks 06XZ "isomorphism invariance of monoidal K-flatness"]
-theorem iff_of_iso {K L : HomologicalComplex C c} (e : K ≅ L) :
-    K.IsKFlat ↔ L.IsKFlat := sorry
-
 end HomologicalComplex.IsKFlat

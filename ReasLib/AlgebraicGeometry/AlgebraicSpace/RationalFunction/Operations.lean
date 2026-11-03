@@ -196,30 +196,6 @@ theorem comp_homNeg {W X : AlgebraicSpace S} (k : W ⟶ X) (f : X ⟶ affineLine
 
 namespace PartialMap
 
-/-- Addition of partial maps into the affine line, by restricting to the fibre product of the
-domains and adding the resulting morphisms. -/
-def add {X : AlgebraicSpace S} (f g : PartialMap X (affineLine S)) :
-    PartialMap X (affineLine S) where
-  domain := domainInfSite f.domain g.domain
-  dense_domain := by
-    exact @isDense_domainInfHom S f.domain.left g.domain.left X
-      f.domain.hom g.domain.hom (isOpenImmersion_smallZariskiSite f.domain)
-      (isOpenImmersion_smallZariskiSite g.domain) f.dense_domain g.dense_domain
-  hom := homAdd (domainInfFst f.domain.hom g.domain.hom ≫ f.hom)
-      (domainInfSnd f.domain.hom g.domain.hom ≫ g.hom)
-
-/-- Multiplication of partial maps into the affine line, by restricting to the fibre product of
-the domains and multiplying the resulting morphisms. -/
-def mul {X : AlgebraicSpace S} (f g : PartialMap X (affineLine S)) :
-    PartialMap X (affineLine S) where
-  domain := domainInfSite f.domain g.domain
-  dense_domain := by
-    exact @isDense_domainInfHom S f.domain.left g.domain.left X
-      f.domain.hom g.domain.hom (isOpenImmersion_smallZariskiSite f.domain)
-      (isOpenImmersion_smallZariskiSite g.domain) f.dense_domain g.dense_domain
-  hom := homMul (domainInfFst f.domain.hom g.domain.hom ≫ f.hom)
-      (domainInfSnd f.domain.hom g.domain.hom ≫ g.hom)
-
 /-- Negation of a partial map into the affine line. -/
 def neg {X : AlgebraicSpace S} (f : PartialMap X (affineLine S)) :
     PartialMap X (affineLine S) where
@@ -244,49 +220,6 @@ private theorem domainInfSite_exists_hom {X : AlgebraicSpace S}
   rw [← Category.assoc, hk₁]
   exact MorphismProperty.Over.w a
 
-private theorem binaryOp_equiv
-    (op : ∀ {U : AlgebraicSpace S},
-      (U ⟶ affineLine S) → (U ⟶ affineLine S) → (U ⟶ affineLine S))
-    (hcomp : ∀ {U V : AlgebraicSpace S} (k : U ⟶ V) (f g : V ⟶ affineLine S),
-      k ≫ op f g = op (k ≫ f) (k ≫ g))
-    {X : AlgebraicSpace S} {f₁ f₂ g₁ g₂ : PartialMap X (affineLine S)}
-    (hf : f₁.equiv f₂) (hg : g₁.equiv g₂) :
-    ∃ (W : smallZariskiSite X) (_ : IsDense W.hom)
-      (a : W ⟶ domainInfSite f₁.domain g₁.domain)
-      (b : W ⟶ domainInfSite f₂.domain g₂.domain),
-      a.left ≫ op (domainInfFst f₁.domain.hom g₁.domain.hom ≫ f₁.hom)
-          (domainInfSnd f₁.domain.hom g₁.domain.hom ≫ g₁.hom) =
-        b.left ≫ op (domainInfFst f₂.domain.hom g₂.domain.hom ≫ f₂.hom)
-          (domainInfSnd f₂.domain.hom g₂.domain.hom ≫ g₂.hom) := by
-  obtain ⟨U, hU, uf₁, uf₂, hf⟩ := hf
-  obtain ⟨V, hV, vg₁, vg₂, hg⟩ := hg
-  change uf₁.left ≫ f₁.hom = uf₂.left ≫ f₂.hom at hf
-  change vg₁.left ≫ g₁.hom = vg₂.left ≫ g₂.hom at hg
-  let W := domainInfSite U V
-  have hW : IsDense W.hom :=
-    @isDense_domainInfHom S U.left V.left X U.hom V.hom U.prop V.prop hU hV
-  let p : W ⟶ U := MorphismProperty.Over.homMk (domainInfFst U.hom V.hom) rfl
-  let q : W ⟶ V := MorphismProperty.Over.homMk (domainInfSnd U.hom V.hom)
-    (domainInf_condition U.hom V.hom).symm
-  obtain ⟨a, ha₁, ha₂⟩ := domainInfSite_exists_hom (p ≫ uf₁) (q ≫ vg₁)
-  obtain ⟨b, hb₁, hb₂⟩ := domainInfSite_exists_hom (p ≫ uf₂) (q ≫ vg₂)
-  refine ⟨W, hW, a, b, ?_⟩
-  simp only [hcomp, ← Category.assoc, ha₁, ha₂, hb₁, hb₂]
-  change op ((p.left ≫ uf₁.left) ≫ f₁.hom) ((q.left ≫ vg₁.left) ≫ g₁.hom) =
-    op ((p.left ≫ uf₂.left) ≫ f₂.hom) ((q.left ≫ vg₂.left) ≫ g₂.hom)
-  simpa only [Category.assoc] using congrArg₂ (fun f g ↦ op f g)
-    (congrArg (fun k ↦ p.left ≫ k) hf) (congrArg (fun k ↦ q.left ≫ k) hg)
-
-/-- Addition of partial maps into the affine line respects equivalence. -/
-theorem add_equiv {X : AlgebraicSpace S} {f₁ f₂ g₁ g₂ : PartialMap X (affineLine S)}
-    (hf : f₁.equiv f₂) (hg : g₁.equiv g₂) : (f₁.add g₁).equiv (f₂.add g₂) :=
-  binaryOp_equiv (@homAdd S) (@comp_homAdd S) hf hg
-
-/-- Multiplication of partial maps into the affine line respects equivalence. -/
-theorem mul_equiv {X : AlgebraicSpace S} {f₁ f₂ g₁ g₂ : PartialMap X (affineLine S)}
-    (hf : f₁.equiv f₂) (hg : g₁.equiv g₂) : (f₁.mul g₁).equiv (f₂.mul g₂) :=
-  binaryOp_equiv (@homMul S) (@comp_homMul S) hf hg
-
 /-- Negation of partial maps into the affine line respects equivalence. -/
 theorem neg_equiv {X : AlgebraicSpace S} {f g : PartialMap X (affineLine S)} (hf : f.equiv g) :
     f.neg.equiv g.neg := by
@@ -297,67 +230,5 @@ theorem neg_equiv {X : AlgebraicSpace S} {f g : PartialMap X (affineLine S)} (hf
   exact congrArg homNeg h
 
 end PartialMap
-
-/-- A rational function on an algebraic space `X` over `S` is a rational map from `X` to the
-affine line over `S`. -/
-abbrev RationalFunction (X : AlgebraicSpace S) :=
-  X.RationalMap (affineLine S)
-
-/-- The type of rational functions is the type of rational maps to the affine line. -/
-theorem RationalFunction.eq_rationalMap (X : AlgebraicSpace S) :
-    RationalFunction X = X.RationalMap (affineLine S) :=
-  rfl
-
-/-- Addition of rational functions, by adding dense-open representatives. -/
-def RationalFunction.add {X : AlgebraicSpace S} :
-    RationalFunction X → RationalFunction X → RationalFunction X :=
-  Quotient.lift₂ (fun f g ↦ (f.add g).toRationalMap)
-    (fun _ _ _ _ hf hg ↦ Quotient.sound (PartialMap.add_equiv hf hg))
-
-/-- Multiplication of rational functions, by multiplying dense-open representatives. -/
-def RationalFunction.mul {X : AlgebraicSpace S} :
-    RationalFunction X → RationalFunction X → RationalFunction X :=
-  Quotient.lift₂ (fun f g ↦ (f.mul g).toRationalMap)
-    (fun _ _ _ _ hf hg ↦ Quotient.sound (PartialMap.mul_equiv hf hg))
-
-/-- Negation of rational functions. -/
-def RationalFunction.neg {X : AlgebraicSpace S} : RationalFunction X → RationalFunction X :=
-  Quotient.lift (fun f ↦ f.neg.toRationalMap)
-    (fun _ _ hf ↦ Quotient.sound (PartialMap.neg_equiv hf))
-
-/-- The zero rational function. -/
-def RationalFunction.zero {X : AlgebraicSpace S} : RationalFunction X :=
-  (PartialMap.ofHom (homZero X)).toRationalMap
-
-/-- The unit rational function. -/
-def RationalFunction.one {X : AlgebraicSpace S} : RationalFunction X :=
-  (PartialMap.ofHom (homOne X)).toRationalMap
-
-/-- Addition of rational functions is represented by addition of partial maps on a common dense
-open. -/
-theorem add_toRationalMap {X : AlgebraicSpace S} (f g : PartialMap X (affineLine S)) :
-    RationalFunction.add f.toRationalMap g.toRationalMap = (f.add g).toRationalMap :=
-  rfl
-
-/-- Multiplication of rational functions is represented by multiplication of partial maps on a
-common dense open. -/
-theorem mul_toRationalMap {X : AlgebraicSpace S} (f g : PartialMap X (affineLine S)) :
-    RationalFunction.mul f.toRationalMap g.toRationalMap = (f.mul g).toRationalMap :=
-  rfl
-
-/-- Negation of a rational function is represented on the same dense open domain. -/
-theorem neg_toRationalMap {X : AlgebraicSpace S} (f : PartialMap X (affineLine S)) :
-    RationalFunction.neg f.toRationalMap = f.neg.toRationalMap :=
-  rfl
-
-/-- The zero rational function is represented by the everywhere-defined zero morphism. -/
-theorem zero_eq_toRationalMap (X : AlgebraicSpace S) :
-    (RationalFunction.zero : RationalFunction X) = (PartialMap.ofHom (homZero X)).toRationalMap :=
-  rfl
-
-/-- The unit rational function is represented by the everywhere-defined unit morphism. -/
-theorem one_eq_toRationalMap (X : AlgebraicSpace S) :
-    (RationalFunction.one : RationalFunction X) = (PartialMap.ofHom (homOne X)).toRationalMap :=
-  rfl
 
 end AlgebraicGeometry.AlgebraicSpace

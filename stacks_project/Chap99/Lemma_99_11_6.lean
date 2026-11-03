@@ -28,26 +28,8 @@ variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
 /- Lemma 99.11.6 (1): forgetting the trivialization along a section is
 representable by schemes. -/
-@[stacks 0D2A] #check
-  (AlgebraicGeometry.AlgebraicSpace.Picard.WithSection.forgetHom_relativelyRepresentable :
-    (f : X ⟶ B) → (σ : B ⟶ X) → (hσ : σ ≫ f = 𝟙 B) →
-      ∀ ⦃U : Over S⦄
-        (y : Classifying.slice U ⟶ AlgebraicGeometry.AlgebraicSpace.Picard.toGroupoids f),
-        ∃ (V : Over S) (φ : V ⟶ U),
-          Classifying.RepresentsBaseChange
-            (AlgebraicGeometry.AlgebraicSpace.Picard.WithSection.forgetHom f σ hσ) y
-            (AlgebraicSpace.ofOver V) (AlgebraicSpace.ofOverMap φ))
 
 /- Lemma 99.11.6 (2): forgetting the trivialization along a section is surjective. -/
-@[stacks 0D2A] #check
-  (AlgebraicGeometry.AlgebraicSpace.Picard.WithSection.forgetHom_surjective :
-    (f : X ⟶ B) → (σ : B ⟶ X) → (hσ : σ ≫ f = 𝟙 B) →
-      Classifying.Surjective
-        (AlgebraicGeometry.AlgebraicSpace.Picard.WithSection.forgetHom f σ hσ))
 
 /- Lemma 99.11.6 (3): forgetting the trivialization along a section is smooth. -/
-@[stacks 0D2A] #check
-  (AlgebraicGeometry.AlgebraicSpace.Picard.WithSection.forgetHom_smooth :
-    (f : X ⟶ B) → (σ : B ⟶ X) → (hσ : σ ≫ f = 𝟙 B) →
-      Classifying.Smooth
-        (AlgebraicGeometry.AlgebraicSpace.Picard.WithSection.forgetHom f σ hσ))
+

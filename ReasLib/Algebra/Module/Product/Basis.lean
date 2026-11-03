@@ -24,17 +24,4 @@ universe u v w
 
 namespace Module.Basis
 
-/-- A `k`-subspace spanning a finite product of field-valued free modules contains a basis over the
-product ring. -/
-@[stacks 03C1 "basis inside a spanning subspace of a product of fields"]
-theorem exists_mem_of_span_eq_top_pi
-    {k : Type u} [Field k] [Infinite k]
-    {ι : Type v} {K : ι → Type w}
-    [Finite ι] [∀ i, Field (K i)] [∀ i, Algebra k (K i)]
-    {n : ℕ}
-    (N : Submodule k (∀ i, Fin n → K i))
-    (hN : Submodule.span (∀ i, K i) (N : Set (∀ i, Fin n → K i)) = ⊤) :
-    ∃ b : Module.Basis (Fin n) (∀ i, K i) (∀ i, Fin n → K i),
-      ∀ j, b j ∈ N := sorry
-
 end Module.Basis

@@ -39,20 +39,4 @@ def liftsToCharZero {k : Type u} [Field k] (X : SchemeOverField k) : Prop :=
       (_ : Scheme.Hom.FiniteType f) (φ : R →+* k),
     Nonempty (X ≅ Over.mk (pullback.snd f (Spec.map (CommRingCat.ofHom φ))))
 
-/-- The characteristic-zero liftability predicate is equivalent to its explicit
-finite-type flat model specification. -/
-theorem liftsToCharZero_iff {k : Type u} [Field k] (X : SchemeOverField k) :
-    liftsToCharZero X ↔
-      ∃ (R : Type u) (_ : CommRing R) (_ : IsDomain R) (_ : CharZero R)
-          (Y : Scheme.{u}) (f : Y ⟶ Spec (CommRingCat.of R)) (_ : Flat f)
-          (_ : Scheme.Hom.FiniteType f) (φ : R →+* k),
-        Nonempty (X ≅ Over.mk (pullback.snd f (Spec.map (CommRingCat.ofHom φ)))) := sorry
-
-/-- Some finite-type scheme over a finite field does not lift to characteristic
-zero in the sense of `liftsToCharZero`. -/
-theorem exists_finiteType_not_liftsToCharZero :
-    ∃ (k : Type u) (_ : Field k) (_ : Finite k) (X : SchemeOverField k)
-      (_ : Scheme.Hom.FiniteType X.hom),
-      ¬ liftsToCharZero X := sorry
-
 end AlgebraicGeometry.SchemeOverField

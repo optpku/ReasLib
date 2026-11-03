@@ -35,22 +35,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 variable {k : Type u} [Field k]
 variable {X : Scheme.{u}}
 variable (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f]
-variable (L : X.Modules) [Invertible L] [IsAmple L]
+variable (L : X.Modules)  
 variable {d : ℕ}
-
-/-- The dimensions of global sections of natural powers of an ample invertible module on a
-proper scheme are eventually represented by a polynomial of the scheme's dimension, whose
-leading coefficient is the whole-scheme intersection degree divided by the dimension factorial
-and is positive. -/
-theorem exists_asymptoticRiemannRochPolynomial
-    (hXdim : topologicalKrullDim X = d) :
-    ∃ P : Polynomial ℚ,
-      P.EventuallyEqNat
-          (fun n ↦ (Scheme.Hom.cohomologyFinrank f (L ^⊗ (n : ℤ)) 0 : ℚ)) ∧
-        P.natDegree = d ∧
-        P.leadingCoeff =
-          Scheme.Modules.Intersection.wholeDegree k f L hXdim /
-            (Nat.factorial d : ℚ) ∧
-        0 < P.leadingCoeff := sorry
 
 end AlgebraicGeometry.Scheme.Modules

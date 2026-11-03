@@ -36,18 +36,4 @@ generic generator-subobject extension property for every free abelian Yoneda tes
 abbrev HasSubobjectExtension (I : Sheaf J AddCommGrpCat.{max w v}) : Prop :=
   ∀ U : C, Generator.HasSubobjectExtension (obj.{w} J U) I
 
-/-- Every injective abelian sheaf has the free-abelian-Yoneda subobject extension property. -/
-theorem hasSubobjectExtension_of_injective (I : Sheaf J AddCommGrpCat.{max w v})
-    [Injective I] : HasSubobjectExtension J I := sorry
-
-/-- Lemma 19.7.3: the free-abelian-Yoneda subobject extension property implies injectivity. -/
-@[stacks 01DO]
-theorem injective_of_hasSubobjectExtension (I : Sheaf J AddCommGrpCat.{max w v})
-    (hI : HasSubobjectExtension J I) : Injective I := sorry
-
-/-- An abelian sheaf is injective exactly when it has the free-abelian-Yoneda subobject
-extension property. -/
-theorem injective_iff_hasSubobjectExtension (I : Sheaf J AddCommGrpCat.{max w v}) :
-    Injective I ↔ HasSubobjectExtension J I := sorry
-
 end CategoryTheory.GrothendieckTopology.FreeAbelianYoneda.ULift

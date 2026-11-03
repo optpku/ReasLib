@@ -24,12 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- For a finite-type morphism of algebraic spaces over a scheme, the points
-lying over any fixed target point at which the morphism is quasi-finite form
-a finite set. -/
-@[stacks 0ABN]
-theorem FiniteType.finiteQuasiFiniteAtPointsOver {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [FiniteType f] (y : Points Y) :
-    (setOf fun x : Points X ↦ Points.map f x = y ∧ QuasiFiniteAt f x).Finite := sorry
-
 end AlgebraicGeometry.AlgebraicSpace

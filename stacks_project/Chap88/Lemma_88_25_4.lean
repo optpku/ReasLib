@@ -36,20 +36,6 @@ and such that `a_/T = b_/T` as morphisms `X_/T ⟶ W`. Then `a = b`.
 
 Here `a|_{X \ T}` is `openComplementι X T ≫ a : openComplementAlong X T ⟶ W`,
 and `a_/T` is `ι X T ≫ a : completionAlong X T ⟶ W.functorOfPoints`. -/
-@[stacks 0GI1]
-#check (AlgebraicGeometry.AlgebraicSpace.completionAlong.eq_of_restrict_eq :
-    ∀ {S : Scheme.{u}} {X W : AlgebraicSpace S}
-    [IsLocallyNoetherian X] (T : Closeds (Points X)) {a b : X ⟶ W}
-    (h_open : openComplementι X T ≫ a = openComplementι X T ≫ b)
-    (h_completion : ι X T ≫ a = ι X T ≫ b),
-    a = b)
-
-#check (AlgebraicGeometry.AlgebraicSpace.completionAlong.eq_iff_restrict_eq :
-    ∀ {S : Scheme.{u}} {X W : AlgebraicSpace S}
-    [IsLocallyNoetherian X] (T : Closeds (Points X)) {a b : X ⟶ W},
-    a = b ↔
-      openComplementι X T ≫ a = openComplementι X T ≫ b ∧
-        ι X T ≫ a = ι X T ≫ b)
 
 end completionAlong
 

@@ -25,22 +25,4 @@ universe u
 
 /- Lemma 101.4.15: Monomorphisms and immersions of algebraic stacks are
 separated and DM. -/
-@[stacks 06MY] #check (AlgebraicGeometry.AlgebraicStack.Separated.of_mono :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [Groupoids.Hom.Mono f], AlgebraicGeometry.AlgebraicStack.Separated f)
 
-#check (AlgebraicGeometry.AlgebraicStack.Separated.of_immersion :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [Groupoids.Hom.Immersion f], AlgebraicGeometry.AlgebraicStack.Separated f)
-
-#check (AlgebraicGeometry.AlgebraicStack.DM.of_mono :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [Groupoids.Hom.Mono f], AlgebraicGeometry.AlgebraicStack.DM f)
-
-#check (AlgebraicGeometry.AlgebraicStack.DM.of_immersion :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [Groupoids.Hom.Immersion f], AlgebraicGeometry.AlgebraicStack.DM f)

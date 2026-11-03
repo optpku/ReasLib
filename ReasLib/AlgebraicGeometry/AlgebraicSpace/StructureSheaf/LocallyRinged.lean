@@ -20,9 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The universe-lifted structure sheaf on the small étale site of an algebraic space is locally
-ringed. -/
-instance commStructureSheafLift_isLocallyRinged {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    (commStructureSheafLift X).IsLocallyRinged := sorry
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -36,12 +36,6 @@ variable {I : Type uI} [Category.{vI} I]
 variable [HasColimitsOfShape I C] [HasExactColimitsOfShape I C]
 variable {ι : Type w} {c : ComplexShape ι}
 
-/-- Exact colimits preserve acyclicity of homological complexes. -/
-@[stacks 06YR "acyclic exact colimits"]
-theorem colimit_of_exact (F : I ⥤ HomologicalComplex C c)
-    (hF : ∀ i, (F.obj i).Acyclic) :
-    (colimit F).Acyclic := sorry
-
 end
 
 end HomologicalComplex.Acyclic

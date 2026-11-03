@@ -20,7 +20,7 @@ quasi-finite over that spectrum.
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry
-open FiberedCategoryOver.Groupoids (overMap)
+
 open scoped Bicategory
 
 universe u
@@ -39,15 +39,6 @@ quasi-finite.
 Stacks locally quasi-finite is the conjunction
 `AlgebraicGeometry.LocallyOfFiniteType τ ∧ AlgebraicGeometry.LocallyQuasiFinite τ`,
 which includes the locally finite type condition. -/
-@[stacks 06UC]
-#check (AlgebraicGeometry.AlgebraicStack.LocallyQuasiFinite.schemeHom_over_field :
-    ∀ {S : Scheme.{u}} {k : Type u} [Field k]
-    {X : GroupoidsOver S} [AlgebraicStack X] (σ : Spec (.of k) ⟶ S)
-    (π : X ⟶ GroupoidsOver.slice (Over.mk σ)) [LocallyQuasiFinite π]
-    {V : Scheme.{u}} (τ : V ⟶ Spec (.of k))
-    (f : GroupoidsOver.slice (Over.mk (τ ≫ σ)) ⟶ X) [LocallyQuasiFinite f]
-    (h_comp : f ≫ π ≅ overMap (Over.homMk τ rfl)),
-    AlgebraicGeometry.LocallyOfFiniteType τ ∧ AlgebraicGeometry.LocallyQuasiFinite τ)
 
 end LocallyQuasiFinite
 

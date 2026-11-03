@@ -37,24 +37,6 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪 : Sheaf J CommRingCat.{max u v}}
 variable [UnivLE.{max u v, max u v}]
 
-/-- Lemma 21.17.3 (06YP): tensoring a quasi-isomorphism on the left with a fixed K-flat complex
-of module sheaves preserves quasi-isomorphisms. -/
-@[stacks 06YP "fixed-right K-flat tensor invariance"]
-theorem tensorHom_right_quasiIso
-    (K : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ)
-    (hK : K.IsKFlat) {L M : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ}
-    (f : L ⟶ M) [QuasiIso f] :
-    QuasiIso (HomologicalComplex.tensorHom f (𝟙 K)) := sorry
-
-/-- Lemma 21.17.12 (06YT): tensoring an arbitrary complex with a quasi-isomorphism between
-K-flat complexes preserves quasi-isomorphisms. -/
-@[stacks 06YT "K-flat tensor invariance in the varying factor"]
-theorem quasiIso_tensorHom_right
-    (F : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ)
-    {P Q : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ}
-    (hP : P.IsKFlat) (hQ : Q.IsKFlat) (f : P ⟶ Q) [QuasiIso f] :
-    QuasiIso (HomologicalComplex.tensorHom (𝟙 F) f) := sorry
-
 end SheafOfModules.RingedSite.CochainComplex.IsKFlat
 
 end

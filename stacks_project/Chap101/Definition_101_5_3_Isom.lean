@@ -18,7 +18,4 @@ universe u
 
 /- Definition 101.5.3 (2): the relative isomorphism sheaf associated
 to `α : x1 ≫ f ≅ x2 ≫ f` is `(Z ×_X Z) ×_{Z ×_Y Z, Δ^α} Z`. -/
-#check (AlgebraicGeometry.AlgebraicStack.RelativeIsom.relativeIsom :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y)
-    {Z : AlgebraicSpace S} {x1 x2 : Z.toGroupoids ⟶ X}
-    (α : x1 ≫ f ≅ x2 ≫ f), GroupoidsOver S)
+

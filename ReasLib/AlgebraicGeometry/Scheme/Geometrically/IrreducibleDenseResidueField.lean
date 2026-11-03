@@ -33,14 +33,6 @@ section
 variable {k : Type u} [Field k]
 variable {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
 
-/-- An irreducible scheme over a field is geometrically irreducible when the points whose
-residue-field maps are isomorphisms form a dense subset. -/
-@[stacks 0G69]
-theorem of_irreducibleSpace_of_denseIsIsoMap
-    (hX : IrreducibleSpace X)
-    (hdense : Dense ({x : X | IsIso (f.residueFieldMap x)} : Set X)) :
-    GeometricallyIrreducible f := sorry
-
 end
 
 end GeometricallyIrreducible.ResidueField

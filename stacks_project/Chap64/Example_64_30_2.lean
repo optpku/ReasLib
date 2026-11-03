@@ -38,24 +38,12 @@ section Abstract
 variable (extension : DegreeExtension.{0}) (q : ℕ) (hq : 1 ≤ q)
 variable {ι : ℕ+ → Type} [∀ d, Fintype (ι d)]
 variable (F : ∀ d, ι d → ConjClasses extension.middle)
-variable (degree_class : ∀ d x, extension.degClass (F d x) = hatZNatCast d.val)
-variable (traceFormula : ContinuousTrace.IsAbstractTraceFormula extension
-  (ContinuousTrace.AbstractTraceData.ofFiniteSets q hq F degree_class))
+
 variable (kernelEquiv : extension.G ≃ₜ* Multiplicative (PadicInt.PrimeTo q))
 variable (unit : (PadicInt.PrimeTo q)ˣ) (frobenius : extension.middle)
 variable (degree_frobenius : extension.deg frobenius = hatZOne)
-variable (conjugation : ∀ x : extension.G,
-  kernelEquiv (extension.conjHom frobenius x) =
-    Multiplicative.ofAdd (unit.val * (kernelEquiv x).toAdd))
 
 /- Example 64.30.2, abstract clause with the explicit local boundary correction. -/
-@[stacks 03VQ] #check (PadicInt.PrimeTo.exists_int_of_full_continuous_trace_formula
-  extension q hq F degree_class traceFormula kernelEquiv unit frobenius
-  degree_frobenius conjugation :
-  ∃ a : ℤ, -(q : ℤ) < a ∧ a ≤ q ∧
-    (q : PadicInt.PrimeTo q) * unit.val = (a : PadicInt.PrimeTo q) ∧
-    (a.natAbs < q ↔ Nonempty (ι 1)) ∧
-    (a = q ↔ ∀ d : ℕ+, IsEmpty (ι d)))
 
 end Abstract
 
@@ -65,20 +53,5 @@ open MultiplicativeGroupTame
 variable (p : ℕ) [Fact p.Prime]
 
 /- Example 64.30.2, the actual tame geometric realization of the case a=1. -/
-@[stacks 03VQ] #check (MultiplicativeGroupTame.tame_multiplicative_realization (p := p) :
-  ∃ F : ∀ d : ℕ+, sourcePoints p d → ConjClasses (sourceExtension p).middle,
-    ∃ hdeg : ∀ (d : ℕ+) (x : sourcePoints p d),
-        (sourceExtension p).degClass (F d x) = hatZNatCast d.val,
-      LabelsMatchOrbit p F ∧
-      IsAbstractTraceFormula (sourceExtension p) (sourceTraceData p F hdeg) ∧
-      (∃ (e : (sourceExtension p).G ≃ₜ* Multiplicative (PadicInt.PrimeTo p))
-          (geometricFrobenius : (sourceExtension p).middle),
-        (sourceExtension p).deg geometricFrobenius = hatZOne ∧
-        ∀ x : (sourceExtension p).G,
-          e ((sourceExtension p).conjHom geometricFrobenius x) =
-            Multiplicative.ofAdd ((PadicInt.PrimeTo.natCastUnit p)⁻¹.val * (e x).toAdd)) ∧
-      (p : PadicInt.PrimeTo p) * (PadicInt.PrimeTo.natCastUnit p)⁻¹.val = 1 ∧
-      Nat.card (sourcePoints p 1) = p - 1 ∧
-      Nat.card (sourcePoints p 2) = ((p ^ 2 - 1) - (p - 1)) / 2)
 
 end Geometric

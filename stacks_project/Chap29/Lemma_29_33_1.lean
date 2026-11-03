@@ -18,9 +18,4 @@ universe u
 order-`k` relative differential operators between module sheaves on `Spec A` to order-`k`
 differential operators between their global-sections modules, provided the source sheaf is
 quasicoherent. -/
-@[stacks 0G44] #check
-  (AlgebraicGeometry.Scheme.Modules.AffineDifferentialOperator.globalSections_bijective :
-    ∀ {R A : CommRingCat.{u}} (φ : R ⟶ A) (ℱ 𝒢 : (Spec A).Modules)
-      [ℱ.IsQuasicoherent] (k : ℕ),
-      Function.Bijective
-        (AlgebraicGeometry.Scheme.Modules.AffineDifferentialOperator.globalSections φ ℱ 𝒢 k))
+

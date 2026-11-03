@@ -29,28 +29,4 @@ variable {F : Type v} [Category.{v} F]
 
 namespace CategoryTheory.Functor
 
-/-- The completion functor sends each formal object to its complete local base. -/
-noncomputable def completion (p : F ⥤ ArtinianLocalAlgCat Λ k)
-    [IsFibered.InGroupoids p.op] :
-    FormalObject p ⥤ CompleteLocalAlgCat Λ k where
-  obj ξ := ξ.base
-  map a := a.base
-  map_id := sorry
-  map_comp := sorry
-
-/-- The completion sends a formal object to its complete local base. -/
-theorem completion_obj (p : F ⥤ ArtinianLocalAlgCat Λ k) [IsFibered.InGroupoids p.op]
-    (ξ : FormalObject p) :
-    (completion p).obj ξ = ξ.base := sorry
-
-/-- The completion sends a morphism of formal objects to its complete local base map. -/
-theorem completion_map (p : F ⥤ ArtinianLocalAlgCat Λ k) [IsFibered.InGroupoids p.op]
-    {ξ η : FormalObject p} (a : ξ ⟶ η) :
-    (completion p).map a = a.base := sorry
-
-/-- The completion of a category cofibered in groupoids is again cofibered in groupoids. -/
-instance completion_op_isFiberedInGroupoids (p : F ⥤ ArtinianLocalAlgCat Λ k)
-    [IsFibered.InGroupoids p.op] :
-    IsFibered.InGroupoids (completion p).op := sorry
-
 end CategoryTheory.Functor

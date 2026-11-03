@@ -43,13 +43,4 @@ noncomputable abbrev fiberRightAlgEquiv (p' : PrimeSpectrum R') :
 -- its right scalar ring in the contraction formulas.
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
-/-- Compatible primes of two `R`-algebras lift to a prime of their tensor product. -/
-@[stacks 05LL "compatible prime of a tensor product"]
-theorem existsPrimeOver (q : PrimeSpectrum S) (p' : PrimeSpectrum R')
-    (hcompat : PrimeSpectrum.comap (algebraMap R R') p' =
-      PrimeSpectrum.comap (algebraMap R S) q) :
-    ∃ q' : PrimeSpectrum (S ⊗[R] R'),
-      PrimeSpectrum.comap (algebraMap S (S ⊗[R] R')) q' = q ∧
-        PrimeSpectrum.comap (algebraMap R' (S ⊗[R] R')) q' = p' := sorry
-
 end Algebra.TensorProduct

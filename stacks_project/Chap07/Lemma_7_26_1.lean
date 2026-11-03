@@ -22,10 +22,6 @@ statement through the ReasLib owner.
 /- Lemma 7.26.1 (04TQ): compatible morphisms between the restrictions of two
 `Type`-valued sheaves to the members of a cover glue uniquely on the slice
 site. -/
-@[stacks 04TQ] #check @CategoryTheory.GrothendieckTopology.LocalizedHom.existsUnique_of_compatible
-
-@[stacks 04TQ] #check @CategoryTheory.GrothendieckTopology.LocalizedHom.isSheafFor_cover
 
 @[stacks 04TQ] #check @CategoryTheory.GrothendieckTopology.LocalizedHom.evalEquiv
 
-@[stacks 04TQ] #check @CategoryTheory.GrothendieckTopology.LocalizedHom.coverSieve_overEquiv

@@ -27,11 +27,4 @@ variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 theorem of_flatModule [Module.Flat R S] : Algebra.HasGoingDown R S :=
   Algebra.HasGoingDown.of_flat
 
-/-- If the canonical map `Spec S → Spec R` is open, then the `R`-algebra `S`
-satisfies going down. -/
-@[stacks 0407]
-theorem of_isOpenMap
-    (hopen : IsOpenMap (PrimeSpectrum.comap (algebraMap R S))) :
-    Algebra.HasGoingDown R S := sorry
-
 end Algebra.HasGoingDown

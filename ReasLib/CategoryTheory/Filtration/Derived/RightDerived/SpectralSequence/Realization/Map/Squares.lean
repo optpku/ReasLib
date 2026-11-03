@@ -35,24 +35,6 @@ variable (F : A ⥤ B) [F.Additive] [F.PreservesMonomorphisms]
 
 namespace SpectralSequence.Realization.Map
 
-/-- The first-page naturality equation as a bundled commutative square. -/
-@[stacks 0BKK "first-page naturality square"]
-theorem pageOneSq
-    {K L : FilteredComplex A} {f : K ⟶ L}
-    {S : Realization F K} {T : Realization F L} (m : Map F f S T) (p q : ℤ) :
-    CommSq ((m.sequenceMap.hom 1 zero_le_one).f (p, q))
-      (S.pageOneIso p q).hom (T.pageOneIso p q).hom
-      (cochainCohomologyMap F (FilteredComplex.gradedPieceMap f p) (p + q)) := sorry
-
-/-- The abutment naturality equation as a bundled commutative square. -/
-@[stacks 0BKK "abutment naturality square"]
-theorem targetSq
-    {K L : FilteredComplex A} {f : K ⟶ L}
-    {S : Realization F K} {T : Realization F L} (m : Map F f S T) (n : ℤ) :
-    CommSq (HomologicalComplex.homologyMap (FilteredComplex.underlyingMap m.filteredMap) n)
-      (S.targetIso n).hom (T.targetIso n).hom
-      (cochainCohomologyMap F (FilteredComplex.underlyingMap f) n) := sorry
-
 end SpectralSequence.Realization.Map
 
 end CategoryTheory.FilteredComplex.RightDerived

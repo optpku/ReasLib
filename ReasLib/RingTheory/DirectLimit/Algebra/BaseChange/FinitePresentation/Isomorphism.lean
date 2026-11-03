@@ -37,14 +37,4 @@ variable [DirectedSystem R (fun i j h ↦ (f i j h : R i →+* R j))]
 
 local notation "R∞" => Ring.DirectLimit R (fun i j h ↦ (f i j h : R i →+* R j))
 
-/-- Stacks tag `0C32`: a finitely presented algebra map whose direct-limit
-base change is bijective is already bijective after base change to one stage. -/
-@[stacks 0C32 "finitely presented algebra-map descent"]
-theorem exists_stage
-    {B C : Type x} [CommRing B] [CommRing C] [Algebra A B] [Algebra A C]
-    (φ : B →ₐ[A] C)
-    (hbijective : Function.Bijective (Algebra.TensorProduct.map φ (AlgHom.id A R∞)))
-    (hfinitePresentation : φ.FinitePresentation) :
-    ∃ i : I, Function.Bijective (Algebra.TensorProduct.map φ (AlgHom.id A (R i))) := sorry
-
 end Ring.DirectLimit.Algebra.BaseChange.FinitePresentation.Isomorphism

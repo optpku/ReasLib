@@ -21,15 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsFreeQuotient
 
-/-- A point of the quotient of an algebraic space by a free action of a finite
-group lies in the schematic locus if and only if an affine open subspace of
-the original space contains its entire fibre. -/
-theorem mem_schematicLocus_iff_exists_affineOpen {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} {G : Type u} [Group G] [Finite G]
-    (ρ : G →* Aut X) (q : X ⟶ Y) [IsFree ρ] [IsFreeQuotient ρ q]
-    (y : Points Y) :
-    y ∈ (schematicLocus Y).pointsSet ↔
-      ∃ U : OpenSubspace X, IsAffine U.X ∧ Points.map q ⁻¹' {y} ⊆ U.pointsSet :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.IsFreeQuotient

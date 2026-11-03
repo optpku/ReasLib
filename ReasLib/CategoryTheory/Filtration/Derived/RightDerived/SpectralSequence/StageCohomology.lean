@@ -49,22 +49,6 @@ def eventuallyStabilizesBelow (K : FilteredComplex A) : Prop :=
   ∀ n : ℤ, ∃ p₁ : ℤ, ∀ ⦃p : ℤ⦄, p ≤ p₁ →
     IsIso (cochainCohomologyMap F (K.stageInclusion p) n)
 
-/-- The specialized vanishing condition is equivalent to the generic stage-cohomology condition
-on a chosen filtered right-derived model. -/
-@[stacks 0BKK "comparison bridge for eventual vanishing of filtered right-derived cohomology"]
-theorem eventuallyVanishesAbove_iff
-    {K : FilteredComplex A} (R : KInjectiveResolution K) :
-    eventuallyVanishesAbove F K ↔
-      FilteredComplex.StageCohomology.eventuallyVanishesAbove (model F R) := sorry
-
-/-- The specialized stabilization condition is equivalent to the generic stage-cohomology
-condition on a chosen filtered right-derived model. -/
-@[stacks 0BKK "comparison bridge for eventual stabilization of filtered right-derived cohomology"]
-theorem eventuallyStabilizesBelow_iff
-    {K : FilteredComplex A} (R : KInjectiveResolution K) :
-    eventuallyStabilizesBelow F K ↔
-      FilteredComplex.StageCohomology.eventuallyStabilizesBelow (model F R) := sorry
-
 end StageCohomology
 
 end CategoryTheory.FilteredComplex.RightDerived

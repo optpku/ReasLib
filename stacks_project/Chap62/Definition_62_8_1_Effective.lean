@@ -27,21 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.RelativeCycle
 
-#check (AlgebraicGeometry.RelativeCycle.effective :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [IsLocallyNoetherian S]
-    [LocallyOfFiniteType f] (r : ℕ), AddSubmonoid (Family f r))
-
-#check (AlgebraicGeometry.RelativeCycle.mem_effective :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [IsLocallyNoetherian S]
-    [LocallyOfFiniteType f] (r : ℕ) (α : Family f r),
-    α ∈ effective f r ↔ IsRelative α ∧ IsEffective α)
-
-#check (AlgebraicGeometry.RelativeCycle.mem_effective_iff_nonneg :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [IsLocallyNoetherian S]
-    [LocallyOfFiniteType f] (r : ℕ) (α : Family f r),
-    α ∈ effective f r ↔
-      IsRelative α ∧
-        ∀ s : S, ∀ x : f.fiber s,
-          0 ≤ CycleGroup.toAlgebraicCycle (f.fiberDimensionFunction s) r (α s) x)
-
 end AlgebraicGeometry.RelativeCycle

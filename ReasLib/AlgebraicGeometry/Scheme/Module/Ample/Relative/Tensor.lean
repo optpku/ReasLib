@@ -30,13 +30,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- Tensoring a relatively ample module with sufficiently high pulled-back tensor powers of an
-ample invertible module on the base produces an ample invertible module. -/
-theorem RelativelyAmple.eventually_isAmpleObject_tensor_pullback_tensorPow
-    {X Y : Scheme.{u}} {f : X ⟶ Y} {L : X.Modules} {M : Y.Modules}
-    (hL : RelativelyAmple f L) (hM : Scheme.Modules.isAmpleObject M) :
-    ∀ᶠ a : ℕ in Filter.atTop,
-      Scheme.Modules.isAmpleObject
-        (L ⊗ (Scheme.Modules.pullback f).obj (RingedSpace.TensorPower.sheaf M a)) := sorry
-
 end AlgebraicGeometry

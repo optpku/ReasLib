@@ -28,9 +28,4 @@ namespace AlgebraicGeometry.Scheme
 
 variable (X : Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
 
-/-- Every generic point of an irreducible component of a locally Noetherian scheme is an
-associated point of its structure sheaf. -/
-theorem genericPoints_subset_associatedPoints :
-    genericPoints X ⊆ X.associatedPoints := sorry
-
 end AlgebraicGeometry.Scheme

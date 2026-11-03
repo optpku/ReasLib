@@ -30,8 +30,6 @@ open CategoryTheory.CochainComplex.InternalHom.Module.Differential
 
 /- Equation 15.72.6.2: the `M`, `L`, and `K` contributions have coefficients
 `1`, `-(-1)^(p+q)`, and `(-1)^(p+q)`. -/
-@[stacks 0FNF "three-term tensor-total differential on a homogeneous pure tensor"]
-#check @tensorDifferential_single_tmul
 
 #check @Cochain.δ_single
 #check @HomologicalComplex.mapBifunctor.d_eq

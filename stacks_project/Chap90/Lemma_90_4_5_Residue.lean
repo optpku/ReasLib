@@ -33,9 +33,3 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 #check (CompleteLocalAlgCat.algebra_residue :
   ∀ R : CompleteLocalAlgCat Λ k, Algebra R.carrier k)
 
-#check (CompleteLocalAlgCat.algebra_residue_algebraMap :
-  ∀ R : CompleteLocalAlgCat Λ k,
-    algebraMap R.carrier k = R.residueFieldIso.toAlgHom.toRingHom.comp (residue R.carrier))
-
-#check (CompleteLocalAlgCat.isScalarTower_residue :
-  ∀ R : CompleteLocalAlgCat Λ k, IsScalarTower Λ R.carrier k)

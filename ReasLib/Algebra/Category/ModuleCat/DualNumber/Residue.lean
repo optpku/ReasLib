@@ -52,31 +52,4 @@ def residueQuotient :
   ModuleCat.ofHom
     (Ideal.Quotient.mkₐ k[ε] (epsIdeal k)).toLinearMap
 
-/-- Multiplication by `ε` keeps precisely the scalar coefficient in the square-zero direction. -/
-theorem epsEnd_apply (x : k[ε]) :
-    (epsEnd k).hom x = TrivSqZeroExt.inr x.fst := sorry
-
-/-- Multiplication by `ε` is square-zero. -/
-theorem epsEnd_sq : epsEnd k ≫ epsEnd k = 0 := sorry
-
-/-- The range of multiplication by `ε` is the ideal `(ε)`. -/
-theorem range_epsEnd :
-    LinearMap.range (epsEnd k).hom = epsIdeal k := sorry
-
-/-- The kernel of multiplication by `ε` is the ideal `(ε)`. -/
-theorem ker_epsEnd :
-    LinearMap.ker (epsEnd k).hom = epsIdeal k := sorry
-
-/-- Multiplication by `ε` has equal range and kernel. -/
-theorem range_epsEnd_eq_ker :
-    LinearMap.range (epsEnd k).hom = LinearMap.ker (epsEnd k).hom := sorry
-
-/-- The kernel of the residue quotient is the ideal `(ε)`. -/
-theorem ker_residueQuotient :
-    LinearMap.ker (residueQuotient k).hom = epsIdeal k := sorry
-
-/-- Multiplication by `ε` followed by the residue quotient is zero. -/
-theorem epsEnd_comp_residueQuotient :
-    epsEnd k ≫ residueQuotient k = 0 := sorry
-
 end DualNumber

@@ -124,24 +124,6 @@ instance functor_faithful (hP : P ≤ Q) (hS : S ≤ T) (X : D) :
     apply ObjectProperty.hom_ext
     exact congrArg (fun k : R.mapOfLE hP hS ⟶ R'.mapOfLE hP hS => k.f.hom) h
 
-/-- The monotonicity functor followed by the weaker model functor is the original model functor
-followed by the full-subcategory inclusion induced by `hP`. -/
-theorem functor_comp_modelFunctor (hP : P ≤ Q) (hS : S ≤ T) (X : D) :
-    functor hP hS X ⋙ modelFunctor Q T X =
-      modelFunctor P S X ⋙ P.ιOfLE hP := rfl
-
-/-- The monotonicity functor does not change the ambient model functor. -/
-theorem functor_comp_objectFunctor (hP : P ≤ Q) (hS : S ≤ T) (X : D) :
-    functor hP hS X ⋙ objectFunctor Q T X = objectFunctor P S X := rfl
-
-/-- The natural comparison of weakened right resolutions has the same components as the original
-comparison. -/
-@[simp]
-theorem comparison_app (hP : P ≤ Q) (hS : S ≤ T)
-    (X : D) (R : RightResolution P S X) :
-    (comparisonNatTrans Q T X).app ((functor hP hS X).obj R) =
-      (comparisonNatTrans P S X).app R := rfl
-
 /-- Weakening by reflexive inequalities does not change a right resolution. -/
 @[simp]
 theorem refl (R : RightResolution P S X) : R.mapOfLE le_rfl le_rfl = R := rfl
@@ -181,5 +163,4 @@ theorem mono (h : HasRightResolutions P S) (hP : P ≤ Q) (hS : S ≤ T) :
   exact (h X).map (RightResolution.mapOfLE hP hS)
 
 end CategoryTheory.ObjectProperty.HasRightResolutions
-
 

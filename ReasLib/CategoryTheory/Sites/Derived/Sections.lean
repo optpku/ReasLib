@@ -141,34 +141,6 @@ noncomputable def rightDerivedInclusion_app_obj_iso_homology_sections_complex
 
 end Sheaf
 
-/-- The unbounded right derived functor of global sections of abelian sheaves on a site. -/
-abbrev siteAbelianGlobalSectionsDerived (J : GrothendieckTopology C)
-    [HasSheafify J AddCommGrpCat.{w}]
-    [HasGlobalSectionsFunctor J AddCommGrpCat.{w}]
-    [IsGrothendieckAbelian (Sheaf J AddCommGrpCat.{w})] :
-    DerivedCategory (Sheaf J AddCommGrpCat.{w}) ⥤
-      DerivedCategory AddCommGrpCat.{w} :=
-  Functor.RightDerived.Cochain.functor (Sheaf.Γ J AddCommGrpCat.{w})
-
-/-- Unbounded derived sections of abelian sheaves, with a chosen source derived-category
-model and the standard derived category of abelian groups as target. -/
-abbrev siteAbelianSectionsDerivedWith.{d} (J : GrothendieckTopology C) (U : C)
-    [HasSheafify J AddCommGrpCat.{w}]
-    [IsGrothendieckAbelian (Sheaf J AddCommGrpCat.{w})]
-    [HasDerivedCategory.{d} (Sheaf J AddCommGrpCat.{w})] :
-    DerivedCategory.{d} (Sheaf J AddCommGrpCat.{w}) ⥤
-      DerivedCategory AddCommGrpCat.{w} :=
-  Functor.RightDerived.Cochain.functor (siteAbelianSectionsFunctor J U)
-
-/-- The chosen unbounded derived sections functor `RΓ(U, -)` on abelian sheaves over a site. -/
-@[stacks 0DD8 "derived abelian sections"]
-abbrev siteAbelianSectionsDerived (J : GrothendieckTopology C) (U : C)
-    [HasSheafify J AddCommGrpCat.{w}]
-    [IsGrothendieckAbelian (Sheaf J AddCommGrpCat.{w})] :
-    DerivedCategory (Sheaf J AddCommGrpCat.{w}) ⥤
-      DerivedCategory AddCommGrpCat.{w} :=
-  Functor.RightDerived.Cochain.functor (siteAbelianSectionsFunctor J U)
-
 /-- The bounded-below derived sections functor `RΓ(U, -)` on abelian sheaves over a site,
 valued in `D⁺(AddCommGrpCat)`. -/
 @[stacks 0DD8 "bounded-below derived abelian sections"]
@@ -195,10 +167,6 @@ abbrev sheafToBoundedBelowDerivedSectionsFunctor (J : GrothendieckTopology C) (U
     siteAbelianSectionsBoundedBelowDerived J U
 
 namespace SiteAbelianSectionsDerived
-
-@[inherit_doc CategoryTheory.siteAbelianSectionsDerived]
-scoped[GrothendieckTopologyDerivedSections] notation3:max "RΓ[" J "](" U ")" =>
-  CategoryTheory.siteAbelianSectionsDerived J U
 
 end SiteAbelianSectionsDerived
 

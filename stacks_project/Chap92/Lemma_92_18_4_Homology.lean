@@ -35,21 +35,9 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable [HasColimitsOfShape (Discrete WalkingPair) CommRingCat.{u}]
 variable {A B : Sheaf J CommRingCat.{u}}
 
-/-- The sheaf-level cotangent complex of a homomorphism of sheaves of rings. -/
-abbrev cotangentComplex (φ : A ⟶ B) :
-    CochainComplex (SheafOfModules (ringSheaf J B)) ℤ :=
-  SheafOfModules.RingedSite.CotangentComplex.obj A (Under.mk φ)
-
 /-- Evaluation of sheaves of `B`-modules on an object of the site. -/
 abbrev eval (X : Cᵒᵖ) :
     SheafOfModules.{u} (ringSheaf J B) ⥤ ModuleCat.{u} ((ringSheaf J B).obj.obj X) :=
   SheafOfModules.evaluation.{u} (ringSheaf J B) X
-
-#check (SheafOfModules.RingedSite.CotangentComplex.Homology.sectionsComplexMap :
-  ∀ {A B : Sheaf J CommRingCat.{u}} (φ : A ⟶ B) (X : Cᵒᵖ),
-    RingHom.cotangentComplex (φ.hom.app X).hom ⟶
-      ((SheafOfModules.evaluation.{u} (ringSheaf J B) X).mapHomologicalComplex
-        (ComplexShape.up ℤ)).obj
-          (SheafOfModules.RingedSite.CotangentComplex.obj A (Under.mk φ)))
 
 end SheafOfModules.RingedSite.CotangentComplex.Homology

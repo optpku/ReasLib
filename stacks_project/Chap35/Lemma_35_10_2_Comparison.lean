@@ -24,13 +24,3 @@ noncomputable section
 
 universe u
 
-#check
-  (AlgebraicGeometry.Scheme.AssociatedModule.bigModuleTensorComparison :
-    (S : Scheme.{u}) → (τ : StandardTopology) → (F G : Scheme.QCoh S) →
-      (AlgebraicGeometry.Scheme.AssociatedModule.bigModuleLift S τ).obj
-          ((AlgebraicGeometry.Scheme.AssociatedModule.bigModuleFunctor S τ).obj F) ⊗
-          (AlgebraicGeometry.Scheme.AssociatedModule.bigModuleLift S τ).obj
-            ((AlgebraicGeometry.Scheme.AssociatedModule.bigModuleFunctor S τ).obj G) ⟶
-        (AlgebraicGeometry.Scheme.AssociatedModule.bigModuleLift S τ).obj
-          ((AlgebraicGeometry.Scheme.AssociatedModule.bigModuleFunctor S τ).obj
-            (AlgebraicGeometry.Scheme.AssociatedModule.quasicoherentTensor S F G)))

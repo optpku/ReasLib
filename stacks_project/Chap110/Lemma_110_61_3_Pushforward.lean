@@ -21,14 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- Underived direct image of fppf modules along a morphism of algebraic stacks. -/
-abbrev modulePushforward {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) :
-    fppfModules X ⥤ fppfModules Y :=
-  fppfModulePushforward f
-
-#check (modulePushforward :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y],
-    (X ⟶ Y) → (fppfModules X ⥤ fppfModules Y))
-
 end AlgebraicGeometry.AlgebraicStack

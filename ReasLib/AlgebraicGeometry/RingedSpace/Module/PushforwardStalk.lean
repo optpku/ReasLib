@@ -31,12 +31,4 @@ namespace AlgebraicGeometry.RingedSpace.Hom
 
 variable {X Z : RingedSpace.{u}}
 
-/-- Along an inducing ringed-space morphism, local surjectivity of `𝒪_X ⟶ i_* 𝒪_Z` implies
-surjectivity of every induced source stalk map. -/
-@[stacks 01C4 "stalk bridge"]
-theorem stalkMap_surjective_of_isInducing
-    (i : Z ⟶ X) (hi : Topology.IsInducing i.hom.base)
-    [Sheaf.IsLocallySurjective (commRingSheafPushforwardMap i)] (z : Z) :
-    Function.Surjective (PresheafedSpace.Hom.stalkMap i.hom z).hom := sorry
-
 end AlgebraicGeometry.RingedSpace.Hom

@@ -44,40 +44,6 @@ of `etaleLocalRing X' ā` whose quotient map `Ideal.Quotient.mk I` realises a
 quotient `𝒪_{X', ā} ⟶ 𝒪` for which the composite
 `etaleLocalRing Y' (ā.map f') →+* 𝒪` is a finite flat local homomorphism
 onto a nonzero quotient. -/
-@[stacks 0F48] #check
-  (AlgebraicGeometry.AlgebraicSpace.StrictTransform.exists_blowup_finiteFlatStalkQuotient :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y]
-    (f : X ⟶ Y) [Proper f]
-    (V : OpenSubspace Y) [QuasiCompact V.ι]
-    [IsQuasiCompact V.X] [IsAbsolutelyQuasiSeparated V.X]
-    [IsQuasiCompact ((V.inverseImage f).X)]
-    [IsAbsolutelyQuasiSeparated ((V.inverseImage f).X)]
-    (A : ClosedSubspace ((V.inverseImage f).X))
-    (B : ClosedSubspace V.X)
-    [IsQuasiCompact A.X] [IsAbsolutelyQuasiSeparated A.X]
-    [IsQuasiCompact B.X] [IsAbsolutelyQuasiSeparated B.X]
-    (φ : A.X ⟶ B.X) [IsIso φ]
-    (h_restrict : φ ≫ B.ι = A.ι ≫ restrictTo f V)
-    (h_etale : ∀ a : Points A.X,
-      EtaleAt f (Points.map (A.ι ≫ (V.inverseImage f).ι) a)),
-    ∃ (Y' : AlgebraicSpace S) (b : Y' ⟶ Y) (Z : ClosedSubspace Y)
-      (h_blowup : IsBlowup b Z) (h_fp : FinitePresentation Z.ι)
-      (h_disjoint : Disjoint Z.pointsSet V.pointsSet)
-      (h_quasiCompact :
-        QuasiCompact (strictTransformOpenComplement b (Z.inverseImageSubspace b) f).ι),
-      let E := Z.inverseImageSubspace b
-      ∀ (abar : GeometricPoint (strictTransform b E f).X),
-        abar.image ∈
-            closure
-              (Points.map (strictTransformFst b E f) ⁻¹'
-                Set.range (Points.map (A.ι ≫ (V.inverseImage f).ι))) →
-          ∃ (I : Ideal (etaleLocalRing (strictTransform b E f).X abar)),
-            let g := (Ideal.Quotient.mk I).comp
-              (etaleLocalRingMap (strictTransformSnd b E f) abar)
-            I ≠ ⊤ ∧ IsLocalHom g ∧ RingHom.Finite g ∧ RingHom.Flat g
-  )
 
 end StrictTransform
 

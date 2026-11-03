@@ -27,16 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The projection-formula morphism for a closed immersion is an isomorphism. -/
-instance IsClosedImmersion.isIso_projectionFormula
-    {S : Scheme.{u}} {X Z : AlgebraicSpace S} (i : Z ⟶ X) [IsClosedImmersion i]
-    (A : Sheaf (smallEtaleTopology X) CommRingCat.{u})
-    (B : Sheaf (smallEtaleTopology Z) CommRingCat.{u})
-    (φ : (etaleRingedSite X A).structureSheaf ⟶
-      (ringPushforward i).obj (etaleRingedSite Z B).structureSheaf)
-    (F : SheafOfModules.{u} (etaleRingedSite X A).structureSheaf)
-    (G : SheafOfModules.{u} (etaleRingedSite Z B).structureSheaf) :
-    IsIso (projectionFormula i φ F G) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

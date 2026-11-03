@@ -77,34 +77,6 @@ theorem restrictsToFiberIso_iff {S : Scheme.{u}} {Y1 Y2 : AlgebraicSpace S}
               (pullback.congrHom (Eq.refl g2) hσ).hom :=
   Iff.rfl
 
-/-- Let `S` be a scheme and `s` a point of `S`. Let
-`f : X ⟶ ofOver (Over.mk (𝟙 S))` and `g1`, `g2` be families of curves,
-and let `c1 : X ⟶ Y1`, `c2 : X ⟶ Y2` be morphisms over `S`. Assume there
-is an isomorphism of fibres `e_s` compatible with `fiberMap c1 hc1 s` and
-`fiberMap c2 hc2 s`. If `Modules.unitToPushforwardObjUnit (fiberMap c1 hc1 s)`
-is an isomorphism and `higherDirectImageOne (fiberMap c1 hc1 s)` is zero,
-then there exist an open neighbourhood `U` of `s` and an isomorphism `e`
-of the restricted families `pullback g1 (openι U)` and
-`pullback g2 (openι U)` over `U`, compatible with `c1`, `c2`, and `e_s`. -/
-@[stacks 0E89]
-theorem exists_open_iso_of_fiber {S : Scheme.{u}} {X Y1 Y2 : AlgebraicSpace S}
-    (f : X ⟶ ofOver (Over.mk (𝟙 S)))
-    (g1 : Y1 ⟶ ofOver (Over.mk (𝟙 S))) (g2 : Y2 ⟶ ofOver (Over.mk (𝟙 S)))
-    [IsFamily f] [IsFamily g1] [IsFamily g2]
-    (c1 : X ⟶ Y1) (hc1 : c1 ≫ g1 = f) (c2 : X ⟶ Y2) (hc2 : c2 ≫ g2 = f) (s : S)
-    (e_s :
-      pullback g1 (ofOverHomMk (S.fromSpecResidueField s) (Category.comp_id _)) ≅
-        pullback g2 (ofOverHomMk (S.fromSpecResidueField s) (Category.comp_id _)))
-    (h_compat : fiberMap c1 hc1 s ≫ e_s.hom = fiberMap c2 hc2 s)
-    (h_unit : IsIso (Modules.unitToPushforwardObjUnit (fiberMap c1 hc1 s)))
-    (h_R1 : IsZero (higherDirectImageOne (fiberMap c1 hc1 s))) :
-    ∃ (U : S.Opens) (hs : s ∈ U)
-      (e : pullback g1 (openι U) ≅ pullback g2 (openι U))
-      (h_over : e.hom ≫ pullback.snd g2 (openι U) = pullback.snd g1 (openι U)),
-      overMap c1 hc1 (openι U) ≫ e.hom = overMap c2 hc2 (openι U) ∧
-        restrictsToFiberIso e h_over e_s :=
-  sorry
-
 end Curves
 end Spaces
 end AlgebraicGeometry.AlgebraicSpace

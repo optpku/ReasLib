@@ -28,15 +28,4 @@ formal algebraic spaces over `S` which is representable by algebraic spaces.
 Then `f` is surjective in the sense of Bootstrap, Definition 80.4.1 if and
 only if the canonical induced morphism `RX.map RY f` between the reductions
 `RX` and `RY` is a surjective morphism of algebraic spaces. -/
-@[stacks 0GB8]
-#check (AlgebraicGeometry.FormalAlgebraicSpace.ReductionData.surjective_pullback_iff :
-  ∀ {S : Scheme.{u}}
-    {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    [AlgebraicGeometry.FormalAlgebraicSpace.IsFormalAlgebraicSpace X]
-    [AlgebraicGeometry.FormalAlgebraicSpace.IsFormalAlgebraicSpace Y]
-    (RX : AlgebraicGeometry.FormalAlgebraicSpace.ReductionData X)
-    (RY : AlgebraicGeometry.FormalAlgebraicSpace.ReductionData Y) {f : X ⟶ Y}
-    (hf : AlgebraicSpace.representableByAlgebraicSpaces f),
-    (∀ ⦃U : Over S⦄ (ξ : yoneda.obj U ⟶ Y),
-      AlgebraicSpace.Surjective (hf.pullbackHom ξ)) ↔
-      AlgebraicSpace.Surjective (RX.map RY f))
+

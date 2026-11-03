@@ -33,22 +33,4 @@ private def terminalOpenIsTerminal (S : Scheme.{u}) : IsTerminal (terminalOpen S
     ((isLimitMapConeEmptyConeEquiv
       (MorphismProperty.Over.forget @IsOpenImmersion ⊤ S) (terminalOpen S)).symm Over.mkIdTerminal)
 
-/-- Small-Zariski global functions identify with the universe lift of the scheme's global functions by terminal evaluation. -/
-def globalFunctionsIso (S : Scheme.{u}) :
-    RingedSite.Hom.globalSectionsRing (AssociatedModule.smallCommRingedSite .zariski S) ≃+*
-      ULift.{u + 1} Γ(S, ⊤) :=
-  (IsLimit.conePointUniqueUpToIso
-    (limit.isLimit (AssociatedModule.smallCommRingedSite .zariski S).structureSheaf.obj)
-      (limitOfDiagramInitial (terminalOpenIsTerminal S).op
-        (AssociatedModule.smallCommRingedSite .zariski S).structureSheaf.obj)).ringCatIsoToRingEquiv
-
-/-- Terminal evaluation and its inverse identify small-Zariski sections with global functions and their restrictions. -/
-theorem globalFunctionsIso_spec (S : Scheme.{u}) :
-    (∀ a, globalFunctionsIso S a =
-      (limit.π (AssociatedModule.smallCommRingedSite .zariski S).structureSheaf.obj
-        (op (terminalOpen S))) a) ∧
-    (∀ (a : ULift.{u + 1} Γ(S, ⊤)) (U : S.smallZariskiSite),
-      (limit.π (AssociatedModule.smallCommRingedSite .zariski S).structureSheaf.obj (op U))
-        ((globalFunctionsIso S).symm a) = ULift.up (Scheme.Hom.appTop U.hom a.down)) := sorry
-
 end AlgebraicGeometry.Scheme.Zariski.Small

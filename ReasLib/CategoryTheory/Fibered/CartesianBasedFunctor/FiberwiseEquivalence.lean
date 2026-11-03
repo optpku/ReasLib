@@ -31,26 +31,6 @@ variable {pS : S ⥤ C} {pT : T ⥤ C}
 
 namespace CartesianBasedFunctor
 
-/-- A cartesian based functor with fibred source is faithful on total categories exactly when it
-is faithful on every standard fiber. -/
-theorem faithful_iff_fiberwise [pS.IsFibered]
-    (F : CartesianBasedFunctor pS pT) :
-    (F.toFunctor).Faithful ↔ ∀ U : C, (F.fiberFunctor U).Faithful := sorry
-
-/-- A cartesian based functor with fibred source is fully faithful on total categories exactly
-when it is fully faithful on every standard fiber. -/
-theorem fullyFaithful_iff_fiberwise [pS.IsFibered]
-    (F : CartesianBasedFunctor pS pT) :
-    Nonempty (F.toFunctor).FullyFaithful ↔
-      ∀ U : C, Nonempty (F.fiberFunctor U).FullyFaithful := sorry
-
-/-- For a cartesian based functor between fibred projections, equivalence over the base is
-equivalent to equivalence on every standard fiber. -/
-theorem isEquivalence_iff_fiberwise [pS.IsFibered] [pT.IsFibered]
-    (F : CartesianBasedFunctor pS pT) :
-    (F.toBasedFunctor).IsEquivalence ↔
-      ∀ U : C, (F.fiberFunctor U).IsEquivalence := sorry
-
 end CartesianBasedFunctor
 
 end CategoryTheory

@@ -28,11 +28,3 @@ parts splitting.  This chapter file deliberately records the source statements
 without retaining a second, chapter-local implementation of their maps.
 -/
 
-@[stacks 09CM]
-#check @DifferentialOperator.FirstOrder.equivDerivationProd
-
-#check @DifferentialOperator.FirstOrder.equivCotangentProd
-#check @DifferentialOperator.FirstOrder.equivCotangentProd_natural
-#check @PrincipalParts.FirstOrder.representingEquivCotangentProd
-#check @PrincipalParts.FirstOrder.representingEquivCotangentProd_natural
-#check @PrincipalParts.FirstOrder.equivCotangentProd

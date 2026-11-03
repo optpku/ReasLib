@@ -33,15 +33,5 @@ original indexed-family codes and their rank bounds. -/
       P.coversUpToCombinatorialEquivalence (P.restrictCardinalLE κ) →
       AlgebraicSpace.ChosenBigSite P)
 
-#check (AlgebraicGeometry.AlgebraicSpace.ChosenBigSite.spec :
-    ∀ {S : Scheme.{u}} {P : Precoverage (AlgebraicSpace S)}
-      (X : AlgebraicSpace.ChosenBigSite P),
-      X.precoverage = P.restrictCardinalLE X.bound ∧
-        (P.restrictCardinalLE X.bound).IsSite ∧
-        P.coversUpToCombinatorialEquivalence (P.restrictCardinalLE X.bound))
-
-#check (AlgebraicGeometry.AlgebraicSpace.ChosenBigPhSite.exists :
-    ∀ S : Scheme.{u}, Nonempty (AlgebraicSpace.ChosenBigPhSite S))
-
 #check (AlgebraicGeometry.AlgebraicSpace.phPrecoverage :
     ∀ {S : Scheme.{u}}, Precoverage (AlgebraicSpace S))

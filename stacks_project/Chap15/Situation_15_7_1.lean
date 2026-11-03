@@ -34,12 +34,6 @@ module functor are owned by `FiberProductBaseChangeSituation`.
 #check @FiberProductBaseChangeSituation.C
 
 -- The tensor-product square and its comparison with the pullback.
-@[stacks 08KK "commutative tensor-product base-change square"]
-#check @FiberProductBaseChangeSituation.tensorSquare
-
-@[stacks 08KK "comparison to the tensor-product pullback"]
-#check @FiberProductBaseChangeSituation.tensorPullbackComparison
 
 -- The functor in Situation 15.7.1.
-@[stacks 08KK "relative module functor of the tensor square"]
-#check @FiberProductBaseChangeSituation.relativeModuleFunctor
+

@@ -21,11 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Hom
 
-/-- The relative normalization of an algebraic space in a reduced algebraic space along a
-quasi-compact and quasi-separated morphism is reduced. -/
-theorem isReduced_normalization {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f] [IsReduced X] :
-    IsReduced (normalization f) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Hom

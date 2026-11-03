@@ -41,18 +41,4 @@ universe u
 attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHasZeroMorphisms
 
 /- Lemma 71.15.2: restriction of modules and the canonical stalk-to-fibre comparison. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.moduleOnScheme :
-  ∀ {Y : Scheme.{u}} {X : AlgebraicSpace Y}
-    (f : X ⟶ ofOver (Over.mk (𝟙 Y))) (y : Y) {T : Over Y},
-    (fiber f y ≅ ofOver T) → X.Modules → T.left.Modules)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.pushforwardStalkToFiberCohomology :
-  ∀ {Y : Scheme.{u}} {X : AlgebraicSpace Y}
-    (f : X ⟶ ofOver (Over.mk (𝟙 Y)))
-    [Abelian X.Modules] [Abelian (ofOver (Over.mk (𝟙 Y))).Modules]
-    [HasInjectiveResolutions X.Modules] (G : X.Modules) (y : Y) {T : Over Y}
-    (e : fiber f y ≅ ofOver T),
-    TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
-        (AlgebraicGeometry.AlgebraicSpace.Modules.higherDirectImageOnScheme f G 0).val.presheaf y ⟶
-      RingedSpace.moduleGlobalSections
-        (AlgebraicGeometry.AlgebraicSpace.Modules.moduleOnScheme f y e G))

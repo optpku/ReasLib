@@ -24,17 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The canonical morphism from the reduction of a scheme is surjective. -/
-theorem surjective_reductionι (X : Scheme.{u}) :
-    Surjective (reductionι X) := sorry
-
-/-- The canonical morphism from the reduction of a scheme is a universal homeomorphism. -/
-theorem universalHomeomorphism_reductionι (X : Scheme.{u}) :
-    UniversalHomeomorphism (reductionι X) := sorry
-
-/-- The reduction inclusion is canonically a universal homeomorphism. -/
-instance instUniversalHomeomorphismReductionι (X : Scheme.{u}) :
-    UniversalHomeomorphism (reductionι X) :=
-  universalHomeomorphism_reductionι X
-
 end AlgebraicGeometry.Scheme

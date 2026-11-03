@@ -28,11 +28,4 @@ namespace TopologicalSpace.IsOpenCover
 variable {X : Type u} [TopologicalSpace X] [CompactSpace X] [NormalSpace X]
 variable {ι : Type v}
 
-/-- Lemma 5.13.4 (`09UV`), generalized to compact normal spaces: every open
-cover admits a same-index shrinking with each closure contained in its original
-member. -/
-@[stacks 09UV "same-index shrinking of a compact normal open cover"]
-theorem exists_shrinking {U : ι → Opens X} (hU : IsOpenCover U) :
-    ∃ V : ι → Opens X, IsOpenCover V ∧ ∀ i, closure (V i) ⊆ (U i : Set X) := sorry
-
 end TopologicalSpace.IsOpenCover

@@ -54,43 +54,9 @@ abbrev G : Type u := S.kerClosed.toSubgroup
 noncomputable def inl : S.G →ₜ* S.middle :=
   ⟨S.kerClosed.subtype, continuous_subtype_val⟩
 
-/-- The degree map is constant on conjugacy classes, since the profinite integers
-are abelian. -/
-theorem deg_eq_of_isConj {a b : S.middle} (h : IsConj a b) :
-    S.deg a = S.deg b := sorry
-
-/-- The degree of a conjugacy class, well-defined because `hatZ` is abelian. -/
-noncomputable def degClass (c : ConjClasses S.middle) : hatZ.{u} :=
-  Quotient.lift S.deg (fun _ _ h ↦ deg_eq_of_isConj S h) c
-
-/-- The degree of the canonical conjugacy class is its representative's degree. -/
-@[simp]
-theorem degClass_mk (g : S.middle) : S.degClass (ConjClasses.mk g) = S.deg g := rfl
-
 /-- A chosen degree-one lift of `1` in `hatZ`. -/
 noncomputable def degreeOneLift : S.middle :=
   Classical.choose (S.deg_surjective hatZOne)
-
-/-- The chosen degree-one lift maps to `1` in `hatZ`. -/
-theorem deg_degreeOneLift : S.deg S.degreeOneLift = hatZOne.{u} :=
-  sorry
-
-/-- Any two degree-one lifts differ by an element of `G = ker(deg)`. -/
-theorem degreeOneLift_spec (γ : S.middle) :
-    S.deg γ = hatZOne.{u} ↔ ∃ g : S.G, γ = S.inl g * S.degreeOneLift :=
-  sorry
-
-/-- Conjugation by `γ` on the kernel of `deg`. -/
-noncomputable def conjHom (γ : S.middle) : S.G →ₜ* S.G :=
-  ⟨{ toFun := fun g => ⟨γ * g.val * γ⁻¹, sorry⟩
-     map_one' := sorry
-     map_mul' := sorry },
-    sorry⟩
-
-/-- Conjugation has the specified ambient group operation as its actual value. -/
-@[simp]
-theorem conjHom_val (γ : S.middle) (g : S.G) :
-    (S.conjHom γ g).val = γ * g.val * γ⁻¹ := rfl
 
 end DegreeExtension
 

@@ -33,21 +33,4 @@ namespace CategoryTheory.ModuleCat
 
 variable {R : Type u} [Ring R]
 
-/-- An `R`-module is injective exactly when its degree-one Ext group from every ideal quotient is
-subsingleton. -/
-@[stacks 0AVF "ideal-quotient Ext criterion"]
-theorem injective_iff_idealQuotient_ext_one (J : ModuleCat R) :
-    Injective J ↔
-      ∀ I : Ideal R, Subsingleton (Ext (ModuleCat.of R (R ⧸ I)) J 1) := sorry
-
-/-- Lemma 15.55.4, Stacks `0AVF`: injectivity, vanishing of degree-one Ext from all ideal
-quotients, and Baer's extension criterion are equivalent. -/
-@[stacks 0AVF "Baer criterion"]
-theorem injective_idealQuotient_ext_tfae (J : ModuleCat R) :
-    List.TFAE [
-      Injective J,
-      ∀ I : Ideal R, ∀ e : Ext (ModuleCat.of R (R ⧸ I)) J 1, e = 0,
-      Module.Baer R J
-    ] := sorry
-
 end CategoryTheory.ModuleCat

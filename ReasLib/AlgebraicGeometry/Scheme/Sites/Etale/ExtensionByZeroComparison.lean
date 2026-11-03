@@ -414,57 +414,6 @@ noncomputable def abelianExtensionByZeroPresheafMap
     F.obj ((smallEtalePullback j).op ⋙ F.obj)).symm
       (abelianExtensionByZeroPresheafUnit j F)
 
-/-- The sheaf-level component of the separated-étale comparison. -/
-noncomputable def abelianExtensionByZeroToDirectImageApp
-    (F : Sheaf U.smallEtaleTopology AddCommGrpCat.{w}) :
-    (abelianExtensionByZero j).obj F ⟶
-      ((smallEtalePullback j).sheafPushforwardContinuous
-        AddCommGrpCat.{w} X.smallEtaleTopology U.smallEtaleTopology).obj F :=
-  (sheafPullbackConstruction.sheafPullbackIso (etaleRestriction j)
-      AddCommGrpCat.{w} U.smallEtaleTopology X.smallEtaleTopology).hom.app F ≫
-    Sheaf.homEquiv.symm
-      (sheafifyLift X.smallEtaleTopology
-        (abelianExtensionByZeroPresheafMap j F)
-        (((smallEtalePullback j).sheafPushforwardContinuous
-          AddCommGrpCat.{w} X.smallEtaleTopology U.smallEtaleTopology).obj F).property)
-
-/-- The concrete natural transformation comparing abelian extension by zero with
-small étale direct image for a separated étale morphism. -/
-noncomputable def abelianExtensionByZeroToDirectImage :
-    abelianExtensionByZero j ⟶
-      (smallEtalePullback j).sheafPushforwardContinuous
-        AddCommGrpCat.{w} X.smallEtaleTopology U.smallEtaleTopology where
-  app := abelianExtensionByZeroToDirectImageApp j
-  naturality := by
-    intro F G α
-    have presheaf_naturality :
-        (etaleRestriction j).op.lan.map α.hom ≫
-            abelianExtensionByZeroPresheafMap j G =
-          abelianExtensionByZeroPresheafMap j F ≫
-            whiskerLeft (smallEtalePullback j).op α.hom := by
-      unfold abelianExtensionByZeroPresheafMap
-      rw [← Adjunction.homEquiv_naturality_left_symm]
-      erw [← ((etaleRestriction j).op.lanAdjunction AddCommGrpCat.{w}).homEquiv_naturality_right_symm
-          (abelianExtensionByZeroPresheafUnit j F)
-          (whiskerLeft (smallEtalePullback j).op α.hom)]
-      congr 1
-      apply NatTrans.ext
-      funext V
-      exact diagonalExtensionMap_naturality j AddCommGrpCat.{w} α V.unop
-    dsimp only [abelianExtensionByZeroToDirectImageApp]
-    rw [← Category.assoc,
-      (sheafPullbackConstruction.sheafPullbackIso (etaleRestriction j)
-        AddCommGrpCat.{w} U.smallEtaleTopology X.smallEtaleTopology).hom.naturality α]
-    simp only [Category.assoc]
-    congr 1
-    apply Sheaf.hom_ext
-    change sheafifyMap X.smallEtaleTopology ((etaleRestriction j).op.lan.map α.hom) ≫
-        sheafifyLift X.smallEtaleTopology (abelianExtensionByZeroPresheafMap j G) _ =
-      sheafifyLift X.smallEtaleTopology (abelianExtensionByZeroPresheafMap j F) _ ≫
-        whiskerLeft (smallEtalePullback j).op α.hom
-    rw [sheafifyMap_sheafifyLift, presheaf_naturality]
-    exact sheafifyLift_comp _ _ _ _ _
-
 variable {Λ : Type w} [Ring Λ]
 
 variable
@@ -490,57 +439,6 @@ noncomputable def moduleExtensionByZeroPresheafMap
     F.obj ((smallEtalePullback j).op ⋙ F.obj)).symm
       (moduleExtensionByZeroPresheafUnit j F)
 
-/-- The sheaf-level module component of the separated-étale comparison. -/
-noncomputable def moduleExtensionByZeroToDirectImageApp
-    (F : Sheaf U.smallEtaleTopology (ModuleCat.{w} Λ)) :
-    (moduleExtensionByZero j).obj F ⟶
-      ((smallEtalePullback j).sheafPushforwardContinuous
-        (ModuleCat.{w} Λ) X.smallEtaleTopology U.smallEtaleTopology).obj F :=
-  (sheafPullbackConstruction.sheafPullbackIso (etaleRestriction j)
-      (ModuleCat.{w} Λ) U.smallEtaleTopology X.smallEtaleTopology).hom.app F ≫
-    Sheaf.homEquiv.symm
-      (sheafifyLift X.smallEtaleTopology
-        (moduleExtensionByZeroPresheafMap j F)
-        (((smallEtalePullback j).sheafPushforwardContinuous
-          (ModuleCat.{w} Λ) X.smallEtaleTopology U.smallEtaleTopology).obj F).property)
-
-/-- The concrete natural transformation comparing module extension by zero with
-small étale direct image for a separated étale morphism. -/
-noncomputable def moduleExtensionByZeroToDirectImage :
-    moduleExtensionByZero j ⟶
-      (smallEtalePullback j).sheafPushforwardContinuous
-        (ModuleCat.{w} Λ) X.smallEtaleTopology U.smallEtaleTopology where
-  app := moduleExtensionByZeroToDirectImageApp j
-  naturality := by
-    intro F G α
-    have presheaf_naturality :
-        (etaleRestriction j).op.lan.map α.hom ≫
-            moduleExtensionByZeroPresheafMap j G =
-          moduleExtensionByZeroPresheafMap j F ≫
-            whiskerLeft (smallEtalePullback j).op α.hom := by
-      unfold moduleExtensionByZeroPresheafMap
-      rw [← Adjunction.homEquiv_naturality_left_symm]
-      erw [← ((etaleRestriction j).op.lanAdjunction (ModuleCat.{w} Λ)).homEquiv_naturality_right_symm
-          (moduleExtensionByZeroPresheafUnit j F)
-          (whiskerLeft (smallEtalePullback j).op α.hom)]
-      congr 1
-      apply NatTrans.ext
-      funext V
-      exact diagonalExtensionMap_naturality j (ModuleCat.{w} Λ) α V.unop
-    dsimp only [moduleExtensionByZeroToDirectImageApp]
-    rw [← Category.assoc,
-      (sheafPullbackConstruction.sheafPullbackIso (etaleRestriction j)
-        (ModuleCat.{w} Λ) U.smallEtaleTopology X.smallEtaleTopology).hom.naturality α]
-    simp only [Category.assoc]
-    congr 1
-    apply Sheaf.hom_ext
-    change sheafifyMap X.smallEtaleTopology ((etaleRestriction j).op.lan.map α.hom) ≫
-        sheafifyLift X.smallEtaleTopology (moduleExtensionByZeroPresheafMap j G) _ =
-      sheafifyLift X.smallEtaleTopology (moduleExtensionByZeroPresheafMap j F) _ ≫
-        whiskerLeft (smallEtalePullback j).op α.hom
-    rw [sheafifyMap_sheafifyLift, presheaf_naturality]
-    exact sheafifyLift_comp _ _ _ _ _
-
 section AbelianMono
 
 variable {U X : Scheme.{u}}
@@ -550,11 +448,6 @@ variable
     [∀ F : U.Etaleᵒᵖ ⥤ AddCommGrpCat.{w},
       (etaleRestriction j).op.HasLeftKanExtension F]
     [HasWeakSheafify X.smallEtaleTopology AddCommGrpCat.{w}]
-
-/-- Each component of the abelian extension-by-zero comparison is a monomorphism. -/
-instance abelianExtensionByZeroToDirectImage_app_mono
-    (F : Sheaf U.smallEtaleTopology AddCommGrpCat.{w}) :
-    Mono ((abelianExtensionByZeroToDirectImage j).app F) := sorry
 
 end AbelianMono
 
@@ -569,31 +462,6 @@ variable
       (etaleRestriction j).op.HasLeftKanExtension F]
     [HasWeakSheafify X.smallEtaleTopology (ModuleCat.{w} Λ)]
 
-/-- Each component of the module extension-by-zero comparison is a monomorphism. -/
-instance moduleExtensionByZeroToDirectImage_app_mono
-    (F : Sheaf U.smallEtaleTopology (ModuleCat.{w} Λ)) :
-    Mono ((moduleExtensionByZeroToDirectImage j).app F) := sorry
-
 end ModuleMono
-
-/-- For a finite étale morphism, each component of the abelian extension-by-zero
-comparison with small étale direct image is an isomorphism. -/
-instance abelianExtensionByZeroToDirectImage_app_isIso
-    {U X : Scheme.{u}} (j : U ⟶ X) [IsFinite j] [Etale j]
-    [∀ G : U.Etaleᵒᵖ ⥤ AddCommGrpCat.{w},
-      (etaleRestriction j).op.HasLeftKanExtension G]
-    [HasWeakSheafify X.smallEtaleTopology AddCommGrpCat.{w}]
-    (F : Sheaf U.smallEtaleTopology AddCommGrpCat.{w}) :
-    IsIso ((abelianExtensionByZeroToDirectImage j).app F) := sorry
-
-/-- For a finite étale morphism, each component of the `Λ`-module extension-by-zero
-comparison with small étale direct image is an isomorphism. -/
-instance moduleExtensionByZeroToDirectImage_app_isIso
-    {U X : Scheme.{u}} {Λ : Type w} [Ring Λ] (j : U ⟶ X) [IsFinite j] [Etale j]
-    [∀ G : U.Etaleᵒᵖ ⥤ ModuleCat.{w} Λ,
-      (etaleRestriction j).op.HasLeftKanExtension G]
-    [HasWeakSheafify X.smallEtaleTopology (ModuleCat.{w} Λ)]
-    (F : Sheaf U.smallEtaleTopology (ModuleCat.{w} Λ)) :
-    IsIso ((moduleExtensionByZeroToDirectImage j).app F) := sorry
 
 end AlgebraicGeometry.Scheme

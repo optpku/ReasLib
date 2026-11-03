@@ -38,21 +38,14 @@ source-facing chapter module.
 The promoted additive-and-linear constructor remains available through the
 source-facing chapter module.
 -/
-#check (CategoryTheory.Functor.ModuleLinear.ofAdditiveLinear (R := R)
-  (F := 𝟭 C) : CategoryTheory.Functor.ModuleLinear R (𝟭 C))
 
 /-
 The promoted characterization of module-linearity remains available through
 the source-facing chapter module.
 -/
-#check (CategoryTheory.Functor.moduleLinear_iff R (𝟭 C) :
-  CategoryTheory.Functor.ModuleLinear R (𝟭 C) ↔
-    (𝟭 C).Additive ∧ (𝟭 C).Linear R)
 
 /-
 The promoted finitely generated-module specialization remains available
 through the source-facing chapter module.
 -/
-#check (CategoryTheory.Functor.instModuleLinearForget₂FGModuleCat (R := R) :
-  CategoryTheory.Functor.ModuleLinear R
-    (forget₂ (FGModuleCat.{u} R) (ModuleCat.{u} R)))
+

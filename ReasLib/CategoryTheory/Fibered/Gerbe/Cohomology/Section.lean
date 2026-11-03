@@ -61,24 +61,6 @@ def CofinalH
 
 namespace CofinalH
 
-/-- A cofinal vanishing hypothesis supplies a refining cover with vanishing terms and overlaps. -/
-@[stacks 0CK0 "cofinal vanishing refinement"]
-theorem exists_refinement
-    {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {U : C}
-    [Limits.HasFiniteProducts (Over U)]
-    [∀ X : C, HasSheafify (J.over X) AddCommGrpCat.{vS}]
-    [∀ X : C, HasExt (Sheaf (J.over X) AddCommGrpCat.{vS})]
-    {G : Sheaf J AddCommGrpCat.{vS}} (p : ℕ)
-    (hG : CofinalH G U p)
-    {ι : Type w} (V : ι → Over U) (hV : (J.over U).CoversTop V) :
-    ∃ (κ : Type w) (W : κ → Over U),
-      (J.over U).CoversTop W ∧
-        Refines
-          (ofArrows (fun i ↦ (W i).left) fun i ↦ (W i).hom)
-          (ofArrows (fun i ↦ (V i).left) fun i ↦ (V i).hom) ∧
-        (∀ i : κ, IsZero <| AddCommGrpCat.of ((G.over (W i).left).H p)) ∧
-        ∀ i j : κ, IsZero <| AddCommGrpCat.of ((G.over ((Limits.prod (W i) (W j)).left)).H p) := sorry
-
 end CofinalH
 
 end Sheaf.Cech
@@ -97,23 +79,6 @@ abbrev HasCofinalCoveringsWithVanishingH1OnTermsAndOverlaps
 end Sheaf
 
 namespace IsGerbe
-
-/-- Lemma 21.11.1 (Tag 0CK0): cofinal H¹-vanishing on terms and overlaps, together with
-vanishing H² on `U`, produces an object of the abelian gerbe over `U`. -/
-@[stacks 0CK0 "gerbe section from cofinal H1 and H2 vanishing"]
-theorem existsSection_of_cofinalH1
-    {C : Type u} [Category.{v} C] {S : Type uS} [Category.{vS} S]
-    {J : GrothendieckTopology C}
-    [∀ X : C, HasSheafify (J.over X) AddCommGrpCat.{vS}]
-    [∀ X : C, HasExt (Sheaf (J.over X) AddCommGrpCat.{vS})]
-    (p : S ⥤ C) [IsGerbe J p]
-    [Functor.IsFibered.InGroupoids.Automorphism.IsAbelian p]
-    (G : Sheaf J AddCommGrpCat.{vS})
-    (hBand : Functor.IsFibered.InGroupoids.IsBand p J G)
-    (U : C) [Limits.HasFiniteProducts (Over U)]
-    (hcofinal : G.HasCofinalCoveringsWithVanishingH1OnTermsAndOverlaps U)
-    (hH2 : IsZero <| AddCommGrpCat.of ((G.over U).H 2)) :
-    Nonempty (p.Fiber U) := sorry
 
 end IsGerbe
 

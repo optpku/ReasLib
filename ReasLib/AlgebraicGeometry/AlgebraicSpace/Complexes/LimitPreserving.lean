@@ -36,41 +36,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Complexes
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- Object descent for `p f` along directed inverse limits of affine schemes
-over `S`. -/
-theorem exists_stage (f : X ⟶ B) [Proper f] [Flat f] [FinitePresentation f]
-    [LocallyOfFinitePresentation (SchemeRealization.toBase B)]
-    {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    (D : OrderDual I ⥤ Over S) (c : Cone D) (hc : IsLimit c)
-    (hD : ∀ i : I, IsAffine (D.obj i).left) (hpt : IsAffine c.pt.left)
-    (x : (p f).Fiber c.pt) :
-    ∃ (i : I) (xi : (p f).Fiber (D.obj i)),
-      IsIsomorphic (restrictObj xi (c.π.app i)) x := sorry
-
-/-- Fibre Hom-types of `p f` over a directed inverse limit of affine schemes
-over `S` are the directed colimit of the corresponding stage Hom-types. -/
-theorem hom_isColimit (f : X ⟶ B) [Proper f] [Flat f] [FinitePresentation f]
-    [LocallyOfFinitePresentation (SchemeRealization.toBase B)]
-    {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    (D : OrderDual I ⥤ Over S) (c : Cone D) (hc : IsLimit c)
-    (hD : ∀ i : I, IsAffine (D.obj i).left) (hpt : IsAffine c.pt.left)
-    (i : I) (x y : (p f).Fiber (D.obj i)) :
-    Nonempty (IsColimit (CategoryTheory.Functor.Fiber.DirectedSystem.homCocone
-      (p f) c x y)) := sorry
-
-/-- For a proper, flat morphism `f : X ⟶ B` of finite presentation with `B`
-locally of finite presentation over `S`, the fibration of relatively perfect
-complexes with vanishing negative fibre self-Ext has object descent and
-Hom-colimits along every directed inverse limit of affine schemes over `S`. -/
-theorem isLimitPreserving (f : X ⟶ B) [Proper f] [Flat f] [FinitePresentation f]
-    [LocallyOfFinitePresentation (SchemeRealization.toBase B)]
-    {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    (D : OrderDual I ⥤ Over S) (c : Cone D) (hc : IsLimit c)
-    (hD : ∀ i : I, IsAffine (D.obj i).left) (hpt : IsAffine c.pt.left) :
-    (∀ x : (p f).Fiber c.pt, ∃ (i : I) (xi : (p f).Fiber (D.obj i)),
-      IsIsomorphic (restrictObj xi (c.π.app i)) x) ∧
-      ∀ (i : I) (x y : (p f).Fiber (D.obj i)),
-        Nonempty (IsColimit (CategoryTheory.Functor.Fiber.DirectedSystem.homCocone
-          (p f) c x y)) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Complexes

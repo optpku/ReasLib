@@ -53,21 +53,6 @@ abbrev IsBoundedFiniteLocallyFree
 abbrev BoundedFiniteLocallyFree :=
   (boundedFiniteLocallyFree (R := R)).FullSubcategory
 
-/-- Membership in `boundedFiniteLocallyFree` is boundedness together with finite local freeness
-in every degree. -/
-theorem mem_boundedFiniteLocallyFree_iff
-    (K : _root_.CochainComplex (SheafOfModules.{w} R) ℤ) :
-    boundedFiniteLocallyFree K ↔
-      _root_.CochainComplex.bounded (SheafOfModules.{w} R) K ∧
-        ∀ i : ℤ, IsFiniteLocallyFree (K.X i) := sorry
-
-/-- Bounded finite local freeness can be expressed using explicit lower and upper bounds. -/
-theorem isBoundedFiniteLocallyFree_iff
-    (K : _root_.CochainComplex (SheafOfModules.{w} R) ℤ) :
-    IsBoundedFiniteLocallyFree K ↔
-      (∃ a b : ℤ, K.IsStrictlyGE a ∧ K.IsStrictlyLE b) ∧
-        ∀ i : ℤ, IsFiniteLocallyFree (K.X i) := sorry
-
 /-- Lemma 20.49.3 (3), reusable owner: bounded complexes whose terms are finite free. -/
 @[stacks 0BCJ "bounded finite free"]
 def boundedFiniteFree :
@@ -84,29 +69,5 @@ abbrev IsBoundedFiniteFree
 /-- Bounded finite free complexes, as a full subcategory. -/
 abbrev BoundedFiniteFree :=
   (boundedFiniteFree (R := R)).FullSubcategory
-
-/-- Membership in `boundedFiniteFree` is boundedness together with finite freeness in every
-degree. -/
-theorem mem_boundedFiniteFree_iff
-    (K : _root_.CochainComplex (SheafOfModules.{w} R) ℤ) :
-    boundedFiniteFree K ↔
-      _root_.CochainComplex.bounded (SheafOfModules.{w} R) K ∧
-        ∀ i : ℤ, IsFiniteFree (K.X i) := sorry
-
-/-- Bounded finite freeness can be expressed using explicit lower and upper bounds. -/
-theorem isBoundedFiniteFree_iff
-    (K : _root_.CochainComplex (SheafOfModules.{w} R) ℤ) :
-    IsBoundedFiniteFree K ↔
-      (∃ a b : ℤ, K.IsStrictlyGE a ∧ K.IsStrictlyLE b) ∧
-        ∀ i : ℤ, IsFiniteFree (K.X i) := sorry
-
-/-- Bounded finite free complexes are bounded finite locally free. -/
-theorem boundedFiniteFree_le_boundedFiniteLocallyFree :
-    boundedFiniteFree (R := R) ≤ boundedFiniteLocallyFree (R := R) := sorry
-
-/-- A bounded finite free complex is bounded finite locally free. -/
-theorem IsBoundedFiniteFree.isBoundedFiniteLocallyFree
-    {K : _root_.CochainComplex (SheafOfModules.{w} R) ℤ}
-    (hK : IsBoundedFiniteFree K) : IsBoundedFiniteLocallyFree K := sorry
 
 end SheafOfModules.CochainComplex

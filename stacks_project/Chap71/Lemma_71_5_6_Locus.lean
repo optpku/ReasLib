@@ -18,15 +18,3 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Al
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.fittingClosedSubspace :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules)
-    [F.IsFiniteType] [F.IsQuasicoherent] (r : ℕ), ClosedSubspace X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.fittingOpenComplement :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules)
-    [F.IsFiniteType] [F.IsQuasicoherent] (r : ℕ), OpenSubspace X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.fittingRankLocus :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules)
-    [F.IsFiniteType] [F.IsQuasicoherent] (r : ℕ), LocallyClosedSubspace X)
-

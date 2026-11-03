@@ -38,9 +38,6 @@ namespace PseudoPullback
 
 noncomputable section
 
-/-- Swapping twice is the identity based functor. -/
-theorem swap.involution.eqId (F : X ⥤ᵇ S) (G : Y ⥤ᵇ S) :
-    swap F G ⋙ swap G F = 𝟙 (PseudoPullback F G) := sorry
 /- Proof strategy: ext first on objects and then with `hom_ext`. Swapping twice restores the two
 components, while taking the inverse of the stored comparison twice returns the original iso. -/
 

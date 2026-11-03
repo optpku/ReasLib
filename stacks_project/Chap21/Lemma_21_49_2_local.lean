@@ -13,8 +13,4 @@ import StacksCheckRecall
 
 /- The source-facing local shifted-invertible owner and Lemma 21.49.2 (3) now live in ReasLib.
 This historical path retains the same short checks for downstream discovery. -/
-@[stacks 0FPY "local shifted-invertibility object property"]
-#check @RingedSite.Hom.ModuleDerived.locallyShiftedInvertible
 
-@[stacks 0FPY "local shifted-invertibility cover witness"]
-#check @RingedSite.Hom.ModuleDerived.IsLocallyShiftedInvertible.exists_cover

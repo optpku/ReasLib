@@ -34,27 +34,6 @@ local instance (p : minimalPrimes R) : p.1.IsPrime :=
 
 variable [Finite (minimalPrimes R)]
 
-/-- Lemma 10.25.4: if the finitely many minimal primes of `R` cover exactly the zero divisors,
-then the total quotient ring is canonically equivalent to the product of the corresponding local
-rings. -/
-@[stacks 02LX]
-noncomputable def fractionRing_equiv_pi_minimalPrimeLocalizations
-    (hzdiv :
-      (⋃ p : minimalPrimes R, (p.1 : Set R)) =
-        {x : R | x ∉ nonZeroDivisors R}) :
-    FractionRing R ≃ₐ[R] ∀ p : minimalPrimes R, Localization.AtPrime p.1 := sorry
-
-/-- The total-quotient-ring equivalence commutes with the canonical map from `R`. -/
-@[simp]
-theorem fractionRing_equiv_pi_minimalPrimeLocalizations_apply_algebraMap
-    (hzdiv :
-      (⋃ p : minimalPrimes R, (p.1 : Set R)) =
-        {x : R | x ∉ nonZeroDivisors R})
-    (r : R) :
-    fractionRing_equiv_pi_minimalPrimeLocalizations R hzdiv
-        (algebraMap R (FractionRing R) r) =
-      algebraMap R (∀ p : minimalPrimes R, Localization.AtPrime p.1) r := sorry
-
 @[stacks 00E3 "spectrum of a localization"]
 #check @PrimeSpectrum.localizationHomeomorph
 

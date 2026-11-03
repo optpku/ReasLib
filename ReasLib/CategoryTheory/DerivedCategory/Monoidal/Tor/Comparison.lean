@@ -37,30 +37,7 @@ variable [∀ G₁ G₂ G₃ : GradedObject ℤ C,
 variable [∀ G₁ G₂ G₃ G₄ : GradedObject ℤ C,
   GradedObject.HasTensor₄ObjExt G₁ G₂ G₃ G₄]
 variable [HomotopyCategory.Koszul.TensorDescends (C := C)]
-variable [Bifunctor.Has (C := C)] [Right.Has (C := C)]
-
-/-- Fixed-right Tor is naturally isomorphic to the fixed-right view of bifunctorial Tor. -/
-@[stacks 08BP "fixed-right Tor functor comparison"]
-noncomputable abbrev torRightFunctorIsoTor (p : ℕ) (L : DerivedCategory C)
-    [Bifunctor.Right.Compatible L] :
-    torRightFunctor p L ≅ Bifunctor.torRightFunctor p L :=
-  Functor.isoWhiskerRight (Bifunctor.Right.iso L)
-    (DerivedCategory.homologyFunctor C (-(p : ℤ)))
-
-/-- Fixed-right Tor agrees with bifunctorial Tor on arbitrary derived objects. -/
-@[stacks 08BP "fixed-right Tor comparison"]
-noncomputable abbrev torRightObjIsoTor (p : ℕ) (K L : DerivedCategory C)
-    [Bifunctor.Right.Compatible L] :
-    torRightObj p K L ≅ Bifunctor.torObj p K L :=
-  (torRightFunctorIsoTor p L).app K
-
-/-- Fixed-right Tor agrees with bifunctorial Tor on objects placed in degree zero. -/
-@[stacks 08BP "degree-zero fixed-right Tor comparison"]
-noncomputable abbrev torRightIsoTor (p : ℕ) (F G : C)
-    [Bifunctor.Right.Compatible ((DerivedCategory.singleFunctor C (0 : ℤ)).obj G)] :
-    torRight p F G ≅ Bifunctor.tor p F G :=
-  torRightObjIsoTor p ((DerivedCategory.singleFunctor C (0 : ℤ)).obj F)
-    ((DerivedCategory.singleFunctor C (0 : ℤ)).obj G)
+variable [Bifunctor.Has (C := C)] 
 
 end CategoryTheory.DerivedCategory.DerivedTensor
 

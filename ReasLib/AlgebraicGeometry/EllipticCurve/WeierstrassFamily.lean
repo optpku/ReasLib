@@ -117,37 +117,10 @@ def familyTotal : Scheme.{u} :=
   Proj familyGrading
 
 -- Canonical instance search for the localized quotient exceeds the default budget.
-set_option synthInstance.maxHeartbeats 200000 in
-set_option maxHeartbeats 1000000 in
-/-- The constant map into the degree-zero quotient preserves one, multiplication, zero,
-and addition. -/
-private theorem ringToDegreeZero_laws :
-    let f : ring → familyGrading 0 := fun r ↦
-      GradedAlgebra.Quotient.componentMap (ProjectiveSpace.grading ring 2)
-        projectiveIdeal.toIdeal 0 (ProjectiveSpace.degreeZeroC ring 2 r)
-    f 1 = 1 ∧ (∀ a b, f (a * b) = f a * f b) ∧
-      f 0 = 0 ∧ (∀ a b, f (a + b) = f a + f b) := sorry
 
 -- Canonical instance search for the localized quotient exceeds the default budget.
-set_option synthInstance.maxHeartbeats 200000 in
-set_option maxHeartbeats 1000000 in
-/-- Constants as a ring homomorphism into the degree-zero piece of the Weierstrass quotient. -/
-private def ringToDegreeZero : ring →+* familyGrading 0 where
-  toFun r :=
-    GradedAlgebra.Quotient.componentMap (ProjectiveSpace.grading ring 2)
-      projectiveIdeal.toIdeal 0 (ProjectiveSpace.degreeZeroC ring 2 r)
-  map_one' := ringToDegreeZero_laws.1
-  map_mul' := ringToDegreeZero_laws.2.1
-  map_zero' := ringToDegreeZero_laws.2.2.1
-  map_add' := ringToDegreeZero_laws.2.2.2
 
 -- Canonical instance search for the localized quotient exceeds the default budget.
-set_option synthInstance.maxHeartbeats 200000 in
-set_option maxHeartbeats 1000000 in
-/-- The projection f_W : E_W to W, as the structure morphism of Proj of the Weierstrass
-quotient. -/
-def familyHom : familyTotal.{u} ⟶ scheme.{u} :=
-  Proj.toSpecZero familyGrading ≫ Spec.map (CommRingCat.ofHom ringToDegreeZero)
 
 /-- The homogeneous coordinate Y on the Weierstrass quotient, as a degree-one element. -/
 private def familyYHomogeneous : familyGrading 1 :=
@@ -164,87 +137,10 @@ private def familyY : MvPolynomial (Fin 3) ring ⧸ projectiveIdeal.toIdeal :=
 private def originEval : MvPolynomial (Fin 3) ring →+* ring :=
   MvPolynomial.eval fun i ↦ if i = (1 : Fin 3) then 1 else 0
 
-/-- Evaluation at (0 : 1 : 0) vanishes on the homogeneous Weierstrass ideal. -/
-private theorem originEval_eq_zero_of_mem_projectiveIdeal
-    (a : MvPolynomial (Fin 3) ring) (ha : a ∈ projectiveIdeal.toIdeal) :
-    originEval a = 0 := sorry
-
-/-- Evaluation at (0 : 1 : 0), descended to the homogeneous Weierstrass quotient. -/
-private def originEvalQuotient :
-    (MvPolynomial (Fin 3) ring ⧸ projectiveIdeal.toIdeal) →+* ring :=
-  Ideal.Quotient.lift projectiveIdeal.toIdeal originEval
-    originEval_eq_zero_of_mem_projectiveIdeal
-
-/-- Evaluation of a polynomial class at (0 : 1 : 0) is evaluation of that polynomial. -/
-private theorem originEvalQuotient_apply (a : MvPolynomial (Fin 3) ring) :
-    originEvalQuotient (Ideal.Quotient.mk projectiveIdeal.toIdeal a) = originEval a :=
-  Ideal.Quotient.lift_mk projectiveIdeal.toIdeal originEval originEval_eq_zero_of_mem_projectiveIdeal
-
-/-- Evaluation at (0 : 1 : 0) sends the homogeneous coordinate Y to a unit. -/
-private theorem originEval_familyY_isUnit : IsUnit (originEvalQuotient familyY) := sorry
+-- Canonical instance search for the localized quotient exceeds the default budget.
 
 -- Canonical instance search for the localized quotient exceeds the default budget.
-set_option synthInstance.maxHeartbeats 200000 in
-set_option maxHeartbeats 1000000 in
-/-- Evaluation of homogeneous fractions at (0 : 1 : 0) preserves one, multiplication,
-zero, and addition. -/
-private theorem originAwayHom_laws :
-    let f : Away familyGrading familyY → ring := fun x ↦
-      originEvalQuotient (HomogeneousLocalization.num x) *
-        Ring.inverse (originEvalQuotient (HomogeneousLocalization.den x))
-    f 1 = 1 ∧ (∀ a b, f (a * b) = f a * f b) ∧
-      f 0 = 0 ∧ (∀ a b, f (a + b) = f a + f b) := sorry
 
 -- Canonical instance search for the localized quotient exceeds the default budget.
-set_option synthInstance.maxHeartbeats 200000 in
-set_option maxHeartbeats 1000000 in
-/-- The ring homomorphism from the Y-chart to the coefficient ring given by evaluation
-at the infinity point (0 : 1 : 0). -/
-private def originAwayHom : Away familyGrading familyY →+* ring where
-  toFun x :=
-    originEvalQuotient (HomogeneousLocalization.num x) *
-      Ring.inverse (originEvalQuotient (HomogeneousLocalization.den x))
-  map_one' := originAwayHom_laws.1
-  map_mul' := originAwayHom_laws.2.1
-  map_zero' := originAwayHom_laws.2.2.1
-  map_add' := originAwayHom_laws.2.2.2
-
-/-- The Y-chart evaluation at (0 : 1 : 0) is evaluation of the homogeneous
-numerator and denominator. -/
-private theorem originAwayHom_apply (x : Away familyGrading familyY) :
-    originAwayHom x =
-      originEvalQuotient (HomogeneousLocalization.num x) *
-        Ring.inverse (originEvalQuotient (HomogeneousLocalization.den x)) :=
-  rfl
-
--- Canonical instance search for the localized quotient exceeds the default budget.
-set_option synthInstance.maxHeartbeats 200000 in
-set_option maxHeartbeats 1000000 in
-/-- The infinity section 0_W : W to E_W given by (0 : 1 : 0) on the Y-chart. -/
-def familyZero : scheme.{u} ⟶ familyTotal.{u} :=
-  Spec.map (CommRingCat.ofHom originAwayHom) ≫
-    Proj.awayι familyGrading familyY familyYHomogeneous.property Nat.zero_lt_one
-
-/-- The infinity section is a section of the projection f_W. -/
-theorem familyZero_isSection : familyZero.{u} ≫ familyHom.{u} = 𝟙 scheme.{u} := sorry
-
-/-- The universal Weierstrass family (E_W, f_W, 0_W) is an elliptic curve over W. -/
-instance instIsEllipticCurve :
-    EllipticCurve.IsEllipticCurve (Over.mk familyHom.{u}) familyZero.{u} := sorry
-
-/-- The classifying 1-morphism of the universal Weierstrass family into the moduli stack of
-elliptic curves. -/
-@[expose]
-def classifying : GroupoidsOver.slice overInt.{u} ⟶ EllipticCurve.moduli.{u} :=
-  @EllipticCurve.Moduli.classifying overInt.{u} (Over.mk familyHom.{u}) familyZero.{u}
-    instIsEllipticCurve
-
-/-- The infinity section splits the universal Weierstrass projection, which is proper
-and smooth of relative dimension one. -/
-theorem family_spec :
-    familyZero.{u} ≫ familyHom.{u} = 𝟙 scheme.{u} ∧
-      IsProper familyHom.{u} ∧ SmoothOfRelativeDimension 1 familyHom.{u} := by
-  have h := EllipticCurve.IsEllipticCurve.spec (Over.mk familyHom.{u}) familyZero.{u}
-  exact ⟨h.1, h.2.1, h.2.2.1⟩
 
 end AlgebraicGeometry.WeierstrassScheme

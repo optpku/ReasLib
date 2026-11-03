@@ -24,5 +24,4 @@ binary specialization.
 
 /- Lemma 10.137.14, tag 0GIF: a product `R`-algebra `S' × S''` is smooth over
 `R` if and only if both factors are smooth over `R`. -/
-@[stacks 0GIF "smoothness of binary products"]
-#check @Algebra.Smooth.prod_iff
+

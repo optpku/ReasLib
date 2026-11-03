@@ -31,19 +31,8 @@ universe u
 space over `k`. If `k` is separably algebraically closed, then the morphism
 `productSnd (ofOver (Over.mk (FieldExtension.specMap k k'))) X` induces a bijection
 on connected components of `Points` of the product and of `Points X`. -/
-@[stacks 0A12]
-#check (AlgebraicGeometry.AlgebraicSpace.GeometricallyConnected.connectedComponentsMap_bijective_of_isSepClosed :
-    ∀ {k k' : Type u} [Field k]
-    [IsSepClosed k] [Field k'] [Algebra k k'] (X : AlgebraicSpace (Spec (of k))),
-    Function.Bijective
-      ((Points.continuous_map (productSnd (ofOver (Over.mk (FieldExtension.specMap k k'))) X)).connectedComponentsMap :
-        ConnectedComponents (Points (product (ofOver (Over.mk (FieldExtension.specMap k k'))) X)) →
-          ConnectedComponents (Points X)))
 
 /- Lemma 72.12.4 (2): Let `X` be an algebraic space over a separably algebraically
 closed field `k`. Then `X` is geometrically connected over `k` if and only if
 `Points X` is connected. -/
-@[stacks 0A12]
-#check (AlgebraicGeometry.AlgebraicSpace.GeometricallyConnected.iff_connectedSpace_of_isSepClosed :
-    ∀ {k : Type u} [Field k] [IsSepClosed k] (X : AlgebraicSpace (Spec (of k))),
-    GeometricallyConnected X ↔ ConnectedSpace (Points X))
+

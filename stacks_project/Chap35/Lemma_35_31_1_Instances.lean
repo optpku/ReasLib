@@ -12,9 +12,3 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.LocalAtSource
 
 universe u
 
-#check
-  (AlgebraicGeometry.Etale.isLocalAtSourceEtale :
-    CategoryTheory.MorphismProperty.IsLocalAtSource
-      (@AlgebraicGeometry.Etale :
-        CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.etalePrecoverage)

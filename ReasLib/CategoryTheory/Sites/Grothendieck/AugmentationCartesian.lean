@@ -42,34 +42,13 @@ variable [h_aug : IsAugmentation F J K u0]
 include h_fiberwise
 include h_aug
 
-
-/-- Inverse image of a set-valued sheaf along a fiberwise augmentation is cartesian. -/
-instance inverseImage_isCartesian (G : Sheaf K.toGrothendieck (Type w)) :
-    Sheaf.IsCartesian F J (Type w) ((IsAugmentation.inverseImage F J K u0).obj G) := sorry
-
 variable [K.toGrothendieck.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
 variable [(topology F J).HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [HasWeakSheafify (topology F J) AddCommGrpCat.{w}]
 
-/-- Canonical abelian inverse image along a fiberwise augmentation is cartesian. -/
-instance abelianInverseImage_isCartesian (G : Sheaf K.toGrothendieck AddCommGrpCat.{w}) :
-    Sheaf.IsCartesian F J AddCommGrpCat.{w}
-      ((IsAugmentation.totalTopos F J K u0).abelianInverseImage.obj G) := sorry
-
 variable [HasSheafify K.toGrothendieck AddCommGrpCat.{w}]
 variable [HasSheafify (topology F J) AddCommGrpCat.{w}]
 variable [∀ n, HasSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
-
-/-- The unbounded derived abelian inverse image along the total fiberwise augmentation. -/
-def IsAugmentation.derivedInverseImage :
-    DerivedCategory (Sheaf K.toGrothendieck AddCommGrpCat.{w}) ⥤
-      DerivedCategory (Sheaf (topology F J) AddCommGrpCat.{w}) :=
-  (IsAugmentation.totalTopos F J K u0).abelianInverseImage.mapDerivedCategory
-
-/-- Unbounded derived abelian inverse image along a fiberwise augmentation is cartesian. -/
-instance derivedInverseImage_isCartesian
-    (dK : DerivedCategory (Sheaf K.toGrothendieck AddCommGrpCat.{w})) :
-    AbelianDerived.IsCartesian F J ((IsAugmentation.derivedInverseImage F J K u0).obj dK) := sorry
 
 end CategoryTheory.Grothendieck

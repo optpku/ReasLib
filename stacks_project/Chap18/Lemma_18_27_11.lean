@@ -20,5 +20,4 @@ finitely presented module sheaves.
 
 /- Lemma 18.27.11 (0GMZ): `ihom F` preserves a filtered colimit when `F` is finitely
 presented. -/
-@[stacks 0GMZ]
-#check @SheafOfModules.IsFinitePresentation.FilteredColimit.ihom_isIso
+

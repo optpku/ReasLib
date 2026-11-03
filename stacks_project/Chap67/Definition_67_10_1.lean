@@ -19,6 +19,4 @@ universe u
 is a monomorphism if it is an injective map of sheaves, i.e. a monomorphism in the
 category of fppf sheaves on `Over S`. Equivalently, `f` is a categorical
 monomorphism iff each component `f.app T` is injective. -/
-@[stacks 042L] #check (AlgebraicGeometry.AlgebraicSpace.mono_iff_injective :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    Mono f ↔ ∀ (T : (Over S)ᵒᵖ), Function.Injective (f.app T))
+

@@ -34,21 +34,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} (X : AlgebraicSpace S)
 
-/-- Module sheaves on an algebraic space inherit the canonical tensor product of the commutative
-small étale ringed site through the specified restriction-of-scalars equivalence. -/
-noncomputable abbrev modulesMonoidalCategory : MonoidalCategory X.Modules :=
-  Modules.instMonoidalCategory X
-
-/-- The tensor product of `𝒪_X`-modules is additive in each variable. -/
-abbrev modulesMonoidalPreadditive : MonoidalPreadditive X.Modules :=
-  AlgebraicSpace.modulesMonoidalPreadditive X
-
-/-- Totalized tensor products of unbounded complexes of `𝒪_X`-modules exist. -/
-abbrev modulesHasMapBifunctor (K L : CochainComplex X.Modules ℤ) :
-    HomologicalComplex.HasMapBifunctor K L (curriedTensor X.Modules) (up ℤ) :=
-  AlgebraicSpace.modulesHasMapBifunctor X K L
-
-#check (hasDerivedTensorRight :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S), DerivedTensor.Right.Has (C := X.Modules))
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

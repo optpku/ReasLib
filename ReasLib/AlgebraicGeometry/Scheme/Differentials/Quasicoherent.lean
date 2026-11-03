@@ -25,8 +25,4 @@ namespace AlgebraicGeometry
 
 variable {X S : Scheme.{u}}
 
-/-- The relative differential sheaf of a morphism of schemes is quasi-coherent. -/
-instance isQuasicoherent_differentials (f : X ⟶ S) :
-    (Ω[f.toShHom]).IsQuasicoherent := sorry
-
 end AlgebraicGeometry

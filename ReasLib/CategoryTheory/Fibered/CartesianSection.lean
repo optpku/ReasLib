@@ -38,11 +38,5 @@ def IsCartesianSection.of (p : C ⥤ D) (σ : D ⥤ C) (comm : σ ⋙ p = 𝟭 D
   { comm := comm
     map_isStronglyCartesian := map_isStronglyCartesian }
 
-/-- The defining conditions of a cartesian section are its strict section
-equation and the strong-cartesianness of every image morphism. -/
-theorem IsCartesianSection.spec (p : C ⥤ D) (σ : D ⥤ C) (h : IsCartesianSection p σ) :
-    σ ⋙ p = 𝟭 D ∧
-      ∀ {U V : D} (f : U ⟶ V), p.IsStronglyCartesian f (σ.map f) := sorry
-
 end Functor
 end CategoryTheory

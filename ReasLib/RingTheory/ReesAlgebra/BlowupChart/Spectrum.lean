@@ -29,12 +29,4 @@ namespace AffineBlowupChart
 
 variable {R : Type u} [CommRing R]
 
-/-- Lemma 10.70.11 (052T): if the distinguished chart parameter avoids every minimal prime of
-the base ring, then the induced map on prime spectra has dense range. -/
-@[stacks 052T "dense spectrum map of an affine blowup chart"]
-theorem denseRange_comap_of_not_mem_minimalPrimes
-    (I : Ideal R) (a : I)
-    (h_minimal : ∀ p ∈ minimalPrimes R, a.1 ∉ p) :
-    DenseRange (comap (algebraMap R (affineBlowupChart I a))) := sorry
-
 end AffineBlowupChart

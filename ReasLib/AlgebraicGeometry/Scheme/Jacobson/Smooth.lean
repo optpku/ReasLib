@@ -18,9 +18,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.Scheme.JacobsonSpace
 
-/-- The Jacobson-space property for schemes is local for the smooth precoverage. -/
-instance smoothLocal :
-    ObjectProperty.IsLocal
-      (fun X : Scheme.{u} ↦ JacobsonSpace X) Scheme.bigSmoothPrecoverage := sorry
-
 end AlgebraicGeometry.Scheme.JacobsonSpace

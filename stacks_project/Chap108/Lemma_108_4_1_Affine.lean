@@ -29,40 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.CohStack.Hom
 
-#check (AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.Affine :
-  ∀ {S : Scheme.{u}}
-    {X Y : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)}
-    (f : X ⟶ Y),
-    Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.Affine.id :
-  ∀ {S : Scheme.{u}}
-    {X : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)},
-    Affine (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.Affine.spec :
-  ∀ {S : Scheme.{u}}
-    {X Y : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)}
-    (f : X ⟶ Y) [Affine f] {U : Over S} (y : Classifying.slice U ⟶ Y)
-    {Fy : AlgebraicSpace S} {fy : Fy ⟶ AlgebraicSpace.ofOver U}
-    (h : Classifying.RepresentsBaseChange f y Fy fy),
-    AlgebraicSpace.Affine fy)
-
-#check (AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.Affine.relativelyRepresentable :
-  ∀ {S : Scheme.{u}}
-    {X Y : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)}
-    (f : X ⟶ Y) [Affine f],
-    Classifying.relativelyRepresentableByAlgebraicSpaces f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.Affine.iff :
-  ∀ {S : Scheme.{u}}
-    {X Y : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)}
-    (f : X ⟶ Y),
-    Affine f ↔
-      Classifying.relativelyRepresentableByAlgebraicSpaces f ∧
-        ∀ ⦃U : Over S⦄ (y : Classifying.slice U ⟶ Y) (Fy : AlgebraicSpace S)
-          (fy : Fy ⟶ AlgebraicSpace.ofOver U),
-          Classifying.RepresentsBaseChange f y Fy fy →
-            AlgebraicSpace.Affine fy)
-
 end AlgebraicGeometry.AlgebraicSpace.CohStack.Hom

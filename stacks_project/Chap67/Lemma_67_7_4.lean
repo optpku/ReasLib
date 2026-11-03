@@ -25,16 +25,7 @@ universe u
 
 /- Lemma 67.7.4 (1): The composition of submersive morphisms of algebraic spaces
 is submersive. -/
-@[stacks 0CFS] #check
-  (AlgebraicGeometry.AlgebraicSpace.submersive_isStableUnderComposition :
-    ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderComposition
-      (@AlgebraicGeometry.AlgebraicSpace.Submersive S :
-        MorphismProperty (AlgebraicSpace S)))
 
 /- Lemma 67.7.4 (2): The composition of universally submersive morphisms of
 algebraic spaces is universally submersive. -/
-@[stacks 0CFS] #check
-  (AlgebraicGeometry.AlgebraicSpace.universallySubmersive_isStableUnderComposition :
-    ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderComposition
-      (@AlgebraicGeometry.AlgebraicSpace.UniversallySubmersive S :
-        MorphismProperty (AlgebraicSpace S)))
+

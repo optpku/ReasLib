@@ -32,7 +32,4 @@ variable {Y : Over B} (ψ : Xg.X ⟶ Y)
 /- Definition 83.3.1 (2): if the pre-relation comes from the action of a group
 algebraic space `G` on `U` over `B` as in Lemma 78.15.1, the same condition is
 called `G`-invariance. -/
-@[stacks 048E] #check
-  (AlgebraicGeometry.AlgebraicSpace.PreRelation.IsInvariantHom
-    (AlgebraicGeometry.GroupoidAlgebraicSpace.toPreRelation
-      (AlgebraicGeometry.GroupoidAlgebraicSpace.ofAction G Xg)) ψ : Prop)
+

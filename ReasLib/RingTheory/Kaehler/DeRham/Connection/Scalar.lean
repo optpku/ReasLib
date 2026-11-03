@@ -32,18 +32,4 @@ def deRhamScalarComponent (conn : Connection d M) (a : B) :
           (LinearMap.id : exteriorPower.form B Ω (degree + 1) →ₗ[B]
             exteriorPower.form B Ω (degree + 1))).toAddMonoidHom
 
-/-- Multiplication by a horizontal scalar commutes with the de Rham differential. -/
-theorem deRhamScalarComponent_comm (conn : Connection d M) (C : ExteriorCalculus d δ)
-    (hconn : IsIntegrable conn C) (a : B) (h_da : d a = 0) (degree : ℕ) :
-    deRhamScalarComponent conn a degree ≫ (deRhamComplex conn C hconn).d degree (degree + 1) =
-      (deRhamComplex conn C hconn).d degree (degree + 1) ≫
-        deRhamScalarComponent conn a (degree + 1) := sorry
-
-/-- A horizontal scalar acts by a morphism of the de Rham complex of an integrable connection. -/
-noncomputable def deRhamScalar {C : ExteriorCalculus d δ} {conn : Connection d M}
-    (hconn : IsIntegrable conn C) (a : B) (h_da : d a = 0) :
-    deRhamComplex conn C hconn ⟶ deRhamComplex conn C hconn :=
-  CochainComplex.ofHom (deRhamScalarComponent conn a)
-    (deRhamScalarComponent_comm conn C hconn a h_da)
-
 end Connection

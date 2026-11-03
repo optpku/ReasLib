@@ -19,9 +19,4 @@ universe u v
 
 namespace UniversallyCatenaryRing
 
-/-- Every Dedekind domain is universally catenary. -/
-@[stacks 00NM "Dedekind specialization"]
-instance dedekind (R : Type u) [CommRing R] [IsDedekindDomain R] :
-    UniversallyCatenaryRing.{u, v} R := sorry
-
 end UniversallyCatenaryRing

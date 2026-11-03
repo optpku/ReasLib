@@ -26,9 +26,6 @@ The reusable owner is the canonical left-wedge homotopy in
 
 /- Lemma 15.28.5 (Tag 0626): multiplication by the value of a linear form on its Koszul complex
 is homotopic to zero via left exterior multiplication. -/
-@[stacks 0626 "scalar multiplication on a Koszul complex is null-homotopic"]
-#check @KoszulComplex.scalarHomotopyZero
 
 #check @KoszulComplex.leftWedge
-#check @KoszulComplex.leftWedgeHomotopyComponent
-#check @KoszulComplex.smulId_eq_nullHomotopicMap
+

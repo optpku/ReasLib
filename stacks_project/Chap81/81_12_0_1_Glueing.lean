@@ -31,7 +31,3 @@ open CategoryTheory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.BeauvilleLaszloGlueing.functor :
-  ∀ {R : Type u} (R' : Type u) [CommRing R] [CommRing R'] [Algebra R R'] (f : R),
-    CategoryTheory.Over (AlgebraicGeometry.AlgebraicSpace.BeauvilleLaszloGlueing.space R) ⥤
-      AlgebraicGeometry.AlgebraicSpace.BeauvilleLaszloGlueing.category R' f)

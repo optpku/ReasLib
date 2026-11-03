@@ -34,13 +34,6 @@ def hilbertFunction {A : Type u} {M : Type v}
     [Decomposition ℳ] [LocallyFinite ℳ] : ℤ → ℤ :=
   fun n ↦ eval φ (ℳ n)
 
-/-- The Hilbert function at degree `n` is the Euler-Poincaré value of the degree-`n` piece. -/
-theorem hilbertFunction_apply {A : Type u} {M : Type v}
-    [CommRing A] [IsNoetherianRing A] [AddCommGroup M] [Module A M]
-    (φ : Module.EulerPoincareFunction A) (ℳ : ℤ → Submodule A M)
-    [Decomposition ℳ] [LocallyFinite ℳ] (n : ℤ) :
-    hilbertFunction φ ℳ n = eval φ (ℳ n) := sorry
-
 /-- A locally finite ℤ-graded module has a Hilbert polynomial when its Hilbert function
 eventually agrees with a numerical polynomial. -/
 def HasHilbertPolynomial {A : Type u} {M : Type v}

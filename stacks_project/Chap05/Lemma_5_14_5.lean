@@ -12,5 +12,4 @@ import StacksCheckRecall
 @[expose] public section
 
 /- Lemma 5.14.5: the limit of compact Hausdorff topological spaces is compact. -/
-@[stacks 08ZV]
-#check TopCat.compactSpace_limit_of_compactSpace_t2Space
+

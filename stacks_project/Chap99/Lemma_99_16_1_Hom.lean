@@ -19,9 +19,4 @@ noncomputable section
 universe u
 
 /- Derived base-change compatibility API. -/
-#check (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.baseChangeHom :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (K E : ModuleDerived X) {V V' : AlgebraicSpace S}
-    {g : V ⟶ Y} {g' : V' ⟶ Y} (φ : V' ⟶ V) (hφ : φ ≫ g = g'),
-    (baseChangePullback f g K ⟶ baseChangePullback f g E) →
-      (baseChangePullback f g' K ⟶ baseChangePullback f g' E))
+

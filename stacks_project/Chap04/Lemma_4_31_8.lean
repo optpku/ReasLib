@@ -26,7 +26,4 @@ variable (F : A ⥤ B) (G : C ⥤ B) (H : C ⥤ D) (I : E ⥤ D)
 
 /- Lemma 4.31.8: the two iterated categorical pullbacks associated to a four-legged zigzag are
 canonically equivalent. The reusable owner is `CategoricalPullback.associativity`. -/
-@[stacks 02XC]
-#check (CategoryTheory.Limits.CategoricalPullback.associativity F G H I :
-  (((CategoricalPullback.π₂ F G) ⋙ H) ⊡ I) ≌
-    (F ⊡ ((CategoricalPullback.π₁ H I) ⋙ G)))
+

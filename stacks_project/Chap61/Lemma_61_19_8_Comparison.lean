@@ -27,20 +27,3 @@ variable [HasSheafify (ProEt.topology X) (ModuleCat.{u + 1} Λ)]
 variable [HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u + 1} Λ))]
 variable [HasDerivedCategory (Sheaf (ProEt.topology X) (ModuleCat.{u + 1} Λ))]
 
-#check (AlgebraicGeometry.Scheme.etaleToProEtModuleEssImage X Λ :
-  ObjectProperty (Sheaf (ProEt.topology X) (ModuleCat.{u + 1} Λ)))
-
-#check (AlgebraicGeometry.Scheme.etaleToProEt_modulePlusAdjunction X Λ :
-  AlgebraicGeometry.Scheme.etaleToProEt_modulePlusPullback X Λ ⊣
-    AlgebraicGeometry.Scheme.etaleToProEt_modulePlusPushforward X Λ)
-
-#check (AlgebraicGeometry.Scheme.etaleToProEt_modulePlusPushforwardRestrict X Λ :
-  DerivedCategory.Plus.CohomologyIn
-      (AlgebraicGeometry.Scheme.etaleToProEtModuleEssImage X Λ) ⥤
-    DerivedCategory.Plus (Sheaf X.smallEtaleTopology (ModuleCat.{u + 1} Λ)))
-
-#check (AlgebraicGeometry.Scheme.etaleToProEt_modulePlusPullbackLift_compι X Λ :
-  AlgebraicGeometry.Scheme.etaleToProEt_modulePlusPullbackLift X Λ ⋙
-    (DerivedCategory.Plus.cohomologyIn
-      (AlgebraicGeometry.Scheme.etaleToProEtModuleEssImage X Λ)).ι ≅
-        AlgebraicGeometry.Scheme.etaleToProEt_modulePlusPullback X Λ)

@@ -33,12 +33,6 @@ variable {D : Type u₁} [Category.{v₁} D] [HasZeroObject D] [HasShift D ℤ]
 variable {A : Type u₂} [Category.{v₂} A] [Abelian A]
 variable {A' : Type u₃} [Category.{v₃} A'] [Abelian A']
 
-/-- Lemma 13.4.20: postcomposition by an exact functor between abelian categories
-preserves homological functors. -/
-@[stacks 05QZ]
-instance isHomological_comp_exact (H : D ⥤ A) (G : A ⥤ₑ A') [H.IsHomological] :
-    (H ⋙ G.obj).IsHomological := sorry
-
 end
 
 end CategoryTheory.Functor

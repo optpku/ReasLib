@@ -26,6 +26,3 @@ its cocontinuous direct image on set-valued sheaves. -/
 
 @[stacks 03A0 "fullness"] #check @CategoryTheory.Functor.IsSourceLocallyFull
 
-@[stacks 03A0 "comparison"] #check @CategoryTheory.Functor.directImage_isEquivalence
-
-@[stacks 03A0 "special case"] #check @CategoryTheory.Functor.IsSpecialCocontinuous.directImage_isEquivalence

@@ -27,7 +27,4 @@ variable (P : Type u) [CommRing P] [Algebra k P]
 `S ⊆ P` induce a natural functor
 `deformationCategory Λ k P ⥤ deformationCategory Λ k (Localization S)`
 of deformation categories, preserving their Artinian local bases. -/
-@[stacks 0DYS] #check (FlatAlgebraCat.localizationFunctor :
-  ∀ (S : Submonoid P),
-    FlatAlgebraCat.deformationCategory Λ k P ⥤
-      FlatAlgebraCat.deformationCategory Λ k (Localization S))
+

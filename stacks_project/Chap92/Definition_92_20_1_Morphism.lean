@@ -24,6 +24,3 @@ noncomputable section
 
 universe u
 
-#check (AlgebraicGeometry.RingedSpace.cotangentComplex :
-  ∀ {X S : AlgebraicGeometry.RingedSpace.{u}},
-    (X ⟶ S) → CochainComplex X.Modules ℤ)

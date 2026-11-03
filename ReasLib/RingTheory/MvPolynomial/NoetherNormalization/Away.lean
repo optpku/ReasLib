@@ -40,23 +40,4 @@ structure IsAtPoint
   injective : Function.Injective f
   finite : AlgHom.Finite f
 
-/-- The directly consumable specification of a local Noether normalization
-witness. -/
-@[stacks 00OZ "local Noether normalization specification"]
-theorem isAtPoint_iff
-    (x : PrimeSpectrum S) (g : S) (d : ℕ)
-    (f : MvPolynomial (Fin d) k →ₐ[k] Localization.Away g) :
-    IsAtPoint x g d f ↔
-      g ∉ x.asIdeal ∧
-        ringKrullDim (Localization.Away g) = d ∧
-          topologicalKrullDimAt x = d ∧ Function.Injective f ∧ AlgHom.Finite f := sorry
-
-/-- Lemma 10.115.5 (00OZ): every point of a finite-type affine algebra over a
-field has a basic-open neighborhood with a finite injective polynomial
-normalization realizing its local dimension. -/
-@[stacks 00OZ]
-theorem exists_at_point [Algebra.FiniteType k S] (x : PrimeSpectrum S) :
-    ∃ (g : S) (d : ℕ) (f : MvPolynomial (Fin d) k →ₐ[k] Localization.Away g),
-      IsAtPoint x g d f := sorry
-
 end MvPolynomial.NoetherNormalization.Away

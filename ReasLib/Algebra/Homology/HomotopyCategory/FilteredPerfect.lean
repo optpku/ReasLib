@@ -37,13 +37,6 @@ protected def filteredPerfect :
     ObjectProperty (HomotopyCategory (Filᶠ(ModuleCat.{u} Λ)) (up ℤ)) :=
   fun K ↦ CochainComplex.IsBoundedFilteredFiniteProjective K.as
 
-/-- A homotopy-category object is filtered perfect exactly when its underlying complex
-is bounded filtered finite projective. -/
-lemma filteredPerfect_iff (K : HomotopyCategory (Filᶠ(ModuleCat.{u} Λ)) (up ℤ)) :
-    HomotopyCategory.filteredPerfect Λ K ↔
-      CochainComplex.IsBoundedFilteredFiniteProjective K.as :=
-  sorry
-
 /-- The homotopy category of bounded complexes of filtered finite projective objects of
 `Filᶠ(ModuleCat Λ)`. -/
 abbrev FilteredPerfect := (HomotopyCategory.filteredPerfect Λ).FullSubcategory
@@ -61,12 +54,6 @@ def ofComplex (L : CochainComplex (Filᶠ(ModuleCat.{u} Λ)) ℤ)
     [hL : CochainComplex.IsBoundedFilteredFiniteProjective L] : FilteredPerfect Λ :=
   ⟨(HomotopyCategory.quotient (Filᶠ(ModuleCat.{u} Λ)) (up ℤ)).obj L, hL⟩
 
-/-- The underlying cochain complex of `ofComplex L` is `L`. -/
-theorem ofComplex_as (L : CochainComplex (Filᶠ(ModuleCat.{u} Λ)) ℤ)
-    [CochainComplex.IsBoundedFilteredFiniteProjective L] :
-    (ofComplex Λ L).obj.as = L :=
-  sorry
-
 variable [CategoryWithHomology (GradedObject ℤ (ModuleCat.{u} Λ))]
 
 /-- The canonical functor from the filtered-perfect homotopy category to the finite
@@ -75,21 +62,6 @@ def toDerived :
     FilteredPerfect Λ ⥤
       FilteredObject.FiniteDerived.Quotient.Category (ModuleCat.{u} Λ) :=
   ι Λ ⋙ FilteredObject.FiniteDerived.Quotient.functor (ModuleCat.{u} Λ)
-
-/-- The functor from the filtered-perfect homotopy category to the finite filtered
-derived category is full. -/
-instance instFullToDerived : (toDerived Λ).Full := sorry
-
-/-- The functor from the filtered-perfect homotopy category to the finite filtered
-derived category is faithful. -/
-instance instFaithfulToDerived : (toDerived Λ).Faithful := sorry
-
-/-- Hom-sets in the filtered-perfect homotopy category map bijectively to Hom-sets in
-the finite filtered derived category. -/
-theorem toDerived_map_bijective {P Q : FilteredPerfect Λ} :
-    Function.Bijective
-      ((toDerived Λ).map : (P ⟶ Q) → ((toDerived Λ).obj P ⟶ (toDerived Λ).obj Q)) :=
-  sorry
 
 end FilteredPerfect
 

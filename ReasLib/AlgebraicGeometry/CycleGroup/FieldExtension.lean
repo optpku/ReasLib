@@ -32,53 +32,8 @@ universe u
 
 namespace AlgebraicGeometry.SchemeOverField
 
-/-- The group `Z_r(X)` of cycles of relative dimension `r` on a scheme over a
-field. -/
-abbrev cycleGroup {k : Type u} [Field k] (X : SchemeOverField k) (r : ℕ) : Type u :=
-  CycleGroup X.left
-    (fun x ↦ (0 : ℤ) + ((X.hom.residueFieldTranscendenceDegreeAt x).toNat : ℤ)) (r : ℤ)
-
 end AlgebraicGeometry.SchemeOverField
 
 namespace AlgebraicGeometry.CycleGroup.FieldExtension
-
-/-- Flat pullback of degree-`r` cycles along a field extension `K / k`. -/
-noncomputable def algebraicExtensionPullback
-    (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : SchemeOverField k) [Algebraic X] (r : ℕ) :
-    SchemeOverField.cycleGroup X r →+
-      SchemeOverField.cycleGroup (Over.baseChange k K X) r :=
-  (CycleGroup.reindex
-      ((Over.baseChange k K X).hom.relativeDimensionFunction (fun _ ↦ (0 : ℤ)))
-      (add_zero (r : ℤ))).comp
-    (CycleGroup.baseChangePullback (specMap k K)
-      (fun _ ↦ (0 : ℤ)) (fun _ ↦ (0 : ℤ)) 0
-      (AlgebraicGeometry.Scheme.Hom.isDimensionFunctionCompatible_zero
-        (specMap k K)) X.hom r)
-
-/-- The algebraic-extension pullback of an `r`-cycle is the reindexed flat
-base-change pullback along `Spec K ⟶ Spec k`. -/
-theorem algebraicExtensionPullback_apply
-    (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : SchemeOverField k) [Algebraic X] (r : ℕ)
-    (α : SchemeOverField.cycleGroup X r) :
-    CycleGroup.toAlgebraicCycle
-        ((Over.baseChange k K X).hom.relativeDimensionFunction (fun _ ↦ (0 : ℤ)))
-        (r : ℤ) (algebraicExtensionPullback k K X r α) =
-      CycleGroup.toAlgebraicCycle
-        ((Over.baseChange k K X).hom.relativeDimensionFunction (fun _ ↦ (0 : ℤ)))
-        ((r : ℤ) + 0)
-        (CycleGroup.baseChangePullback (specMap k K)
-          (fun _ ↦ (0 : ℤ)) (fun _ ↦ (0 : ℤ)) 0
-          (AlgebraicGeometry.Scheme.Hom.isDimensionFunctionCompatible_zero
-            (specMap k K)) X.hom r α) :=
-  sorry
-
-/-- Field-extension pullback of `r`-cycles is injective. -/
-theorem algebraicExtensionPullback_injective
-    (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : SchemeOverField k) [Algebraic X] (r : ℕ) :
-    Function.Injective (algebraicExtensionPullback k K X r) :=
-  sorry
 
 end AlgebraicGeometry.CycleGroup.FieldExtension

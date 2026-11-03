@@ -27,10 +27,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.ContractionSituation
 
 /- Lemma 98.27.10: In Situation 98.27.1 the functor `σ.functor` satisfies the
 sheaf property for all étale coverings of locally Noetherian schemes over `S`. -/
-@[stacks 0GHG] #check
-  (AlgebraicGeometry.AlgebraicSpace.ContractionSituation.isSheaf_etale :
-    ∀ {S : Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
-      (σ : ContractionSituation S),
-      Presheaf.IsSheaf (locallyNoetherianTopology StandardTopology.etale S) σ.functor)
 
 end AlgebraicGeometry.AlgebraicSpace.ContractionSituation

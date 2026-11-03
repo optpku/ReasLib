@@ -22,10 +22,7 @@ localization API.
 
 /- Lemma 10.165.3, tag `06DE`: an arbitrary localization of a geometrically
 normal field algebra is geometrically normal. -/
-@[stacks 06DE]
-#check @Algebra.IsGeometricallyNormal.of_isLocalization
 
 /- Lemma 10.165.3, tag `06DE`: the canonical localization carries the
 corresponding geometrically-normal instance. -/
-@[stacks 06DE]
-#check @Localization.instIsGeometricallyNormal
+

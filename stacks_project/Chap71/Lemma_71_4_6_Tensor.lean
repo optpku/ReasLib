@@ -26,14 +26,3 @@ open AlgebraicGeometry.AlgebraicSpace AlgebraicGeometry.AlgebraicSpace.Modules
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.tensorPullback :
-  {S : Scheme.{u}} → {X Y : AlgebraicSpace S} →
-    X.Modules → (X ⟶ Y) → Y.Modules → X.Modules)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.tensorPullback_eq :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (F : X.Modules) (f : X ⟶ Y) (G : Y.Modules),
-    tensorPullback F f G =
-      (ofCommModules X).obj
-        (tensorObj ((toCommModules X).obj F)
-          ((toCommModules X).obj ((pullback f).obj G))))

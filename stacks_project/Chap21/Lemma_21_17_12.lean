@@ -20,7 +20,4 @@ ReasLib.  Its canonical instances provide the tensor-totalization and resolution
 
 /- Lemma 21.17.12 (06YT): tensoring an arbitrary complex with a quasi-isomorphism between K-flat
 complexes preserves quasi-isomorphisms. -/
-@[stacks 06YT]
-#check @SheafOfModules.RingedSite.CochainComplex.IsKFlat.quasiIso_tensorHom_right
 
-#check @CochainComplex.IsKFlat.quasiIso_tensorHom_right

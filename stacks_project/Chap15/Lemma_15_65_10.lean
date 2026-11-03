@@ -21,11 +21,7 @@ corresponding bound on the object; degreewise pseudo-coherent homology implies p
 -/
 
 /- Lemma 15.65.10 (1): the bounded-above `m`-pseudo-coherence criterion. -/
-@[stacks 066B "Lemma 15.65.10 (1)"]
-#check @CategoryTheory.DerivedCategory.IsMPseudoCoherent.of_boundedAbove_homology
 
 /- Lemma 15.65.10 (2): the bounded-above pseudo-coherence criterion. -/
-@[stacks 066B "Lemma 15.65.10 (2)"]
-#check @CategoryTheory.DerivedCategory.IsPseudoCoherent.of_boundedAbove_homology
 
 end

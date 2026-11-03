@@ -58,10 +58,4 @@ theorem isMaximalSeminormalizationSubalgebra_iff (B' : Subalgebra A B) :
                 IsIso ((Spec.map (CommRingCat.ofHom (algebraMap A C))).residueFieldMap x)) →
                 ∀ c : C, algebraMap C B c ∈ B' := Iff.rfl
 
-/-- A dominant affine spectrum map admits a maximal intermediate seminormalization subalgebra. -/
-@[stacks 0H3L]
-theorem exists_maximalSeminormalizationSubalgebra_of_isDominantSpecMap
-    (hAB : IsDominant (Spec.map (CommRingCat.ofHom (algebraMap A B)))) :
-    ∃ B' : Subalgebra A B, IsMaximalSeminormalizationSubalgebra B' := sorry
-
 end AlgebraicGeometry.UniversalHomeomorphism

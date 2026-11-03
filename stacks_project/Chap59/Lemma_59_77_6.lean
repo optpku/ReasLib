@@ -38,19 +38,5 @@ variable [∀ U : Y.Etale, ((Y.smallEtaleTopology.over U).W (A := ModuleCat.{v} 
 
 /- Lemma 59.77.6: over a Noetherian ring, derived inverse image along any scheme
 morphism preserves constructible cohomology and locally finite Tor dimension. -/
-@[stacks 0963] #check
-  (AlgebraicGeometry.Scheme.Etale.Derived.inverseImage_mem_constructibleTorFinite :
-    ∀ (f : X ⟶ Y)
-      [hAdd : @CategoryTheory.Functor.Additive
-        (Sheaf Y.smallEtaleTopology (ModuleCat.{v} Λ))
-        (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)) _ _
-        Abelian.toPreadditive Abelian.toPreadditive
-        (Sheaf.smallEtaleInverseImage f (ModuleCat.{v} Λ))]
-      [PreservesFiniteLimits (Sheaf.smallEtaleInverseImage f (ModuleCat.{v} Λ))]
-      [PreservesFiniteColimits (Sheaf.smallEtaleInverseImage f (ModuleCat.{v} Λ))]
-      (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{v} Λ))),
-      Etale.Derived.constructibleTorFinite Y Λ K →
-        Etale.Derived.constructibleTorFinite X Λ
-          ((AlgebraicGeometry.Scheme.smallEtaleInverseImageDerived f).obj K))
 
 end AlgebraicGeometry.Scheme

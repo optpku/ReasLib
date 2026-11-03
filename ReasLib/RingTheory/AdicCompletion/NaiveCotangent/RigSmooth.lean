@@ -36,29 +36,4 @@ variable {ι κ : Type u} [Fintype ι] [Fintype κ]
 variable (P : Presentation A B I ι)
 variable (Q : Presentation B C (I.map (algebraMap A B)) κ)
 
-/-- For an adic, topologically finite-type tower of Noetherian adic rings with
-rig-smooth second arrow, an ideal of definition of the final ring annihilates
-the kernel of the Jacobi–Zariski map
-`H^{-1}(NL_{B/A}^∧ ⊗[B] C) ⟶ H^{-1}(NL_{C/A}^∧)`. -/
-@[stacks 0GH2]
-theorem homologyOneTensor_ker_annihilatedByIdealOfDefinition
-    (hI : TopologicalRing.Ideal.IsIdealOfDefinition I)
-    (hAB : (algebraMap A B).IsAdicHom)
-    [RingHom.RigSmooth (algebraMap B C)] :
-    ∃ J : Ideal C, TopologicalRing.Ideal.IsIdealOfDefinition J ∧
-      ∀ a ∈ J, ∀ x, homologyOneTensor I P Q x = 0 → a • x = 0 := sorry
-
-/-- For an adic, topologically finite-type tower of Noetherian adic rings with
-rig-smooth second arrow, the Jacobi–Zariski map on degree-one completed naive
-cotangent homology is injective after localization at a prime of the final
-ring containing no ideal of definition. -/
-theorem homologyOneTensor_injective_at_prime_containsNoIdealOfDefinition
-    (hI : TopologicalRing.Ideal.IsIdealOfDefinition I)
-    (hAB : (algebraMap A B).IsAdicHom)
-    [RingHom.RigSmooth (algebraMap B C)]
-    (q : Ideal C) [q.IsPrime] (hq : q.ContainsNoIdealOfDefinition) :
-    Function.Injective
-      (LocalizedModule.map q.primeCompl (homologyOneTensor I P Q).hom) :=
-  sorry
-
 end Algebra.NaiveCotangent.Adic

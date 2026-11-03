@@ -36,15 +36,6 @@ namespace TopCat.Presheaf
 resulting sheaf and unit map explicit, while using `TopCat.Presheaf.sheafify` and
 `TopCat.Presheaf.toSheafify` as the canonical set-valued owners. -/
 
-/-- A presheaf with values in a type of algebraic structure admits a sheafification
-whose underlying presheaf of sets is the ordinary sheafification, and maps to sheaves factor
-uniquely through it. -/
-theorem existsSheafificationOfIsAlgebraicStructure :
-    ∃ (ℱ' : X.Sheaf C) (η : ℱ ⟶ ℱ'.obj)
-      (e : (TopCat.Presheaf.sheafify (ℱ ⋙ F)).presheaf ≅ ℱ'.obj ⋙ F),
-      TopCat.Presheaf.toSheafify (ℱ ⋙ F) ≫ e.hom = Functor.whiskerRight η F ∧
-        ∀ (𝒢 : X.Sheaf C) (φ : ℱ ⟶ 𝒢.obj),
-          ∃! ψ : ℱ' ⟶ 𝒢, η ≫ ψ.hom = φ := sorry
 /- Proof strategy: construct the algebraic operations on `TopCat.Presheaf.sheafify (ℱ ⋙ F)`
 using the finite-limit and filtered-colimit hypotheses in `IsAlgebraicStructure C F`, following
 `morphism_factors_through_of_range_subset_of_injective` and

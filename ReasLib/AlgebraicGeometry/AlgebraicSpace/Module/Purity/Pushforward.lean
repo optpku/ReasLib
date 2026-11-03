@@ -35,24 +35,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
-/-- A finite type quasi-coherent module on a closed subspace is pure above a
-point of the base if and only if its pushforward is pure above that point. -/
-theorem isPureAlong_pushforward_iff_of_isClosedImmersion
-    {Z : AlgebraicSpace S} (f : X ⟶ Y) [FiniteType f] [Decent f]
-    (i : Z ⟶ X) [IsClosedImmersion i] (G : Z.Modules) [G.IsQuasicoherent]
-    [G.IsFiniteType] (y : Points Y) :
-    G.IsPureAlong (i ≫ f) y ↔ ((pushforward i).obj G).IsPureAlong f y :=
-  sorry
-
-/-- A finite type quasi-coherent module on a closed subspace is universally
-pure above a point of the base if and only if its pushforward is universally
-pure above that point. -/
-theorem isUniversallyPureAlong_pushforward_iff_of_isClosedImmersion
-    {Z : AlgebraicSpace S} (f : X ⟶ Y) [FiniteType f] [Decent f]
-    (i : Z ⟶ X) [IsClosedImmersion i] (G : Z.Modules) [G.IsQuasicoherent]
-    [G.IsFiniteType] (y : Points Y) :
-    G.IsUniversallyPureAlong (i ≫ f) y ↔
-      ((pushforward i).obj G).IsUniversallyPureAlong f y :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

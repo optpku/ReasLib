@@ -29,9 +29,5 @@ universe u
 namespace AlgebraicGeometry
 
 /- Lemma 17.10.2 (01BF): the direct sum of two quasicoherent `O_X`-modules is quasicoherent. -/
-@[stacks 01BF]
-#check fun {X : RingedSpace.{u}} (M N : X.Modules)
-    [M.IsQuasicoherent] [N.IsQuasicoherent] ↦
-  SheafOfModules.IsQuasicoherent.biprod (M := M) (N := N)
 
 end AlgebraicGeometry

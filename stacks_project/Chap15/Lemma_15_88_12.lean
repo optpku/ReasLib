@@ -29,7 +29,5 @@ variable {A : Type u} [CommRing A]
 `A`-modules remains an isomorphism after tensoring by a fixed derived `A`-module and taking the
 total right derived inverse limit. This is the `ModuleCat A` specialization of the generic
 fixed-left tensor-derived-limit isomorphism theorem. -/
-@[stacks 091L] #check
-  DerivedLimit.tensorLeft_map_isIso (A := ModuleCat A)
 
 end CategoryTheory.ModuleCat

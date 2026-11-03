@@ -27,9 +27,6 @@ variable {X S : Scheme.{u}} {f : X ⟶ S}
 
 namespace Smooth
 
-/-- A smooth morphism of schemes is universally open. -/
-theorem universallyOpen (hf : Smooth f) : UniversallyOpen f := sorry
-
 end Smooth
 
 end AlgebraicGeometry

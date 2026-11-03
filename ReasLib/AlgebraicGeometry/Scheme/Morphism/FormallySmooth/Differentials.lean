@@ -26,11 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.FormallySmooth
 
-/-- The sheaf of relative differentials of a formally smooth scheme morphism is locally
-projective. -/
-@[stacks 06B5]
-instance instIsLocallyProjectiveRelativeDifferentials
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [FormallySmooth f] :
-    Scheme.Modules.IsLocallyProjective Ω[f.toShHom] := sorry
-
 end AlgebraicGeometry.FormallySmooth

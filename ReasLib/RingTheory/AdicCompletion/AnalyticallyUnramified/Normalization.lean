@@ -23,19 +23,4 @@ universe u
 
 namespace IsAnalyticallyUnramified
 
-/-- Lemma 10.162.10 (4), tag `032Y`: the integral closure of an analytically
-unramified Noetherian local ring in its total quotient ring is finite. -/
-@[stacks 032Y "(4)"]
-theorem integralClosure_fractionRing_finite {R : Type u}
-    [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-    [IsAnalyticallyUnramified R] :
-    Module.Finite R (integralClosure R (FractionRing R)) := sorry
-
-/-- Lemma 10.162.10 (5), tag `032Y`: an analytically unramified Noetherian
-local domain is `N-1`. -/
-@[stacks 032Y "(5)"]
-theorem isN1Ring {R : Type u} [CommRing R] [IsLocalRing R]
-    [IsNoetherianRing R] [IsDomain R] [IsAnalyticallyUnramified R] :
-    IsN1Ring R := sorry
-
 end IsAnalyticallyUnramified

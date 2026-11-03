@@ -68,14 +68,6 @@ noncomputable def postcomposeExactFunctor : DeltaFunctor A D' where
 
 namespace postcomposeExactFunctor
 
-/-- Postcomposition sends a connecting morphism through the exact functor and
-then through its comparison with shift. -/
-@[simp, stacks 0151 "connecting map after exact postcomposition"]
-theorem δ {S : ShortComplex A} (hS : S.ShortExact) :
-    (G.postcomposeExactFunctor F).δ hS =
-      F.map (G.δ hS) ≫
-        (F.commShiftIso (1 : ℤ)).hom.app (G.obj S.X₁) := sorry
-
 end postcomposeExactFunctor
 
 /-- The underlying functor of `postcomposeExactFunctor` is ordinary functor composition. -/
@@ -121,13 +113,6 @@ noncomputable def precomposeExactFunctor : DeltaFunctor A' D where
       ((H.obj.mapShortComplex).map φ)
 
 namespace precomposeExactFunctor
-
-/-- Precomposition evaluates the original connecting morphism on the image
-short exact sequence. -/
-@[simp, stacks 0151 "connecting map after exact precomposition"]
-theorem δ {S : ShortComplex A'} (hS : S.ShortExact) :
-    (G.precomposeExactFunctor H).δ hS =
-      G.δ (hS.map_of_exact H.obj) := sorry
 
 end precomposeExactFunctor
 

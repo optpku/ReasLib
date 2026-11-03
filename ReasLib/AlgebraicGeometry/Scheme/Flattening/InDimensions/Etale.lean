@@ -29,23 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Flattening.flatInDimensionsSubfunctor
 
-/-- Pulling a finite-type quasicoherent module back along an étale morphism enlarges its
-flat-in-dimensions subfunctor. -/
-theorem le_of_etale {X X' S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent] [ℱ.IsFiniteType] (n : ℕ)
-    (h : X' ⟶ X) [Etale h] :
-    flatInDimensionsSubfunctor f ℱ n ≤
-      flatInDimensionsSubfunctor (h ≫ f) ((Scheme.Modules.pullback h).obj ℱ) n := sorry
-
-/-- If the image of an étale morphism contains the relative assassin of a finite-type
-quasicoherent module, pulling back along that morphism preserves its flat-in-dimensions
-subfunctor. -/
-theorem eq_of_relativeAssassin_subset_range {X X' S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f]
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent] [ℱ.IsFiniteType] (n : ℕ)
-    (h : X' ⟶ X) [Etale h]
-    (h_ass : Scheme.Modules.relativeAssassin f ℱ ⊆ Set.range h.base) :
-    flatInDimensionsSubfunctor f ℱ n =
-      flatInDimensionsSubfunctor (h ≫ f) ((Scheme.Modules.pullback h).obj ℱ) n := sorry
-
 end AlgebraicGeometry.Scheme.Flattening.flatInDimensionsSubfunctor

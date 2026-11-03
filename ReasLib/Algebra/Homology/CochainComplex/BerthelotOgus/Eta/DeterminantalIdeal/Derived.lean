@@ -34,20 +34,4 @@ namespace CochainComplex.BerthelotOgus.Nat.DeterminantalIdeal
 
 variable {A : Type u} [CommRing A]
 
-/-- Principality of a nonnegative eta determinantal ideal is preserved by a derived
-isomorphism between bounded-above termwise finite-free complexes. -/
-@[stacks 0GSW "derived invariance of principality for eta determinantal ideals"]
-theorem isPrincipal_of_isIsomorphic
-    (f : A) (hf : f ∈ nonZeroDivisors A)
-    (K L : CochainComplex (ModuleCat A) ℕ)
-    [CochainComplex.Nat.IsTermwiseFiniteFree K]
-    [CochainComplex.Nat.IsTermwiseFiniteFree L]
-    (hK : CochainComplex.Nat.IsBoundedAbove K)
-    (hL : CochainComplex.Nat.IsBoundedAbove L)
-    (hKL : IsIsomorphic
-      ((CochainComplex.Nat.toDerived (ModuleCat A)).obj K)
-      ((CochainComplex.Nat.toDerived (ModuleCat A)).obj L))
-    (i : ℕ) (hI : (etaDeterminantalIdeal f K i).IsPrincipal) :
-    (etaDeterminantalIdeal f L i).IsPrincipal := sorry
-
 end CochainComplex.BerthelotOgus.Nat.DeterminantalIdeal

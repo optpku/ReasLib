@@ -38,38 +38,12 @@ forgetful functor `p = FiniteProjectiveGradedAlgebraCat.forget` sends `(A, P)`
 to `A` and `(f, g)` to `f`, and is cofibered in groupoids. -/
 @[stacks 0D3L] #check (FiniteProjectiveGradedAlgebraCat Λ k : Type (u + 1))
 
-#check (FiniteProjectiveGradedAlgebraCat.forget :
-  FiniteProjectiveGradedAlgebraCat Λ k ⥤ ArtinianLocalAlgCat Λ k)
-
-#check (FiniteProjectiveGradedAlgebraCat.forget_obj :
-  ∀ X : FiniteProjectiveGradedAlgebraCat Λ k,
-    FiniteProjectiveGradedAlgebraCat.forget.obj X = X.base)
-
-#check (FiniteProjectiveGradedAlgebraCat.forget_map :
-  ∀ {Q P : FiniteProjectiveGradedAlgebraCat Λ k} (f : Q ⟶ P),
-    FiniteProjectiveGradedAlgebraCat.forget.map f = f.baseHom)
-
-#check (FiniteProjectiveGradedAlgebraCat.instIsFiberedInGroupoids_forget :
-  IsFibered.InGroupoids
-    (FiniteProjectiveGradedAlgebraCat.forget :
-      FiniteProjectiveGradedAlgebraCat Λ k ⥤ ArtinianLocalAlgCat Λ k).op)
-
 /- Example 93.7.1 (Graded algebras) (2)
 Given a commutative `ℕ`-graded `k`-algebra `P` with `Module.Finite k (P.grading d)`
 for all `d`, let `x0 = (k, P)` be the corresponding object of the fibre
 `F(k)`. The deformation category is the residue-fibre slice
 `Def_P = F_{x0} = Over (Fiber.fiberInclusion.obj (residueObj Λ P))`. -/
-@[stacks 0D3L] #check (FiniteProjectiveGradedAlgebraCat.deformationCategory Λ k :
-  FiniteProjectiveGradedAlgebra k → Type (u + 1))
 
 #check (FiniteProjectiveGradedAlgebraCat.ofResidue Λ :
   FiniteProjectiveGradedAlgebra k → FiniteProjectiveGradedAlgebraCat Λ k)
 
-#check (FiniteProjectiveGradedAlgebraCat.residueObj Λ :
-  FiniteProjectiveGradedAlgebra k →
-    FiniteProjectiveGradedAlgebraCat.forget.Fiber (ArtinianLocalAlgCat.residue Λ k))
-
-#check (FiniteProjectiveGradedAlgebraCat.deformationCategory_spec Λ k :
-  ∀ P : FiniteProjectiveGradedAlgebra k,
-    FiniteProjectiveGradedAlgebraCat.deformationCategory Λ k P =
-      Over (Fiber.fiberInclusion.obj (FiniteProjectiveGradedAlgebraCat.residueObj Λ P)))

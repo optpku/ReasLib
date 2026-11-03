@@ -23,11 +23,8 @@ namespace HomologicalComplex
 
 @[stacks 014G]
 #check @termwiseSplitMono
-@[stacks 014G]
-#check @termwiseSplitMono_iff
+
 @[stacks 014G]
 #check @termwiseSplitEpi
-@[stacks 014G]
-#check @termwiseSplitEpi_iff
 
 end HomologicalComplex

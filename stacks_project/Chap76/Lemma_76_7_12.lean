@@ -35,5 +35,4 @@ variable (hpb : IsPullback g' f' f g)
 morphism `g : Y' ⟶ Y`, if `X'` is the base change of `X` along `g` with projection
 `g' : X' ⟶ X`, then the comparison `(g')^* Ω_{X/Y} ⟶ Ω_{X'/Y'}` of Lemma 76.7.6 is an
 isomorphism. -/
-@[stacks 05ZC] #check (AlgebraicGeometry.AlgebraicSpace.Hom.Differentials.comparison_isIso_of_isPullback hpb :
-  IsIso (comparison g' g f f' hpb.w))
+

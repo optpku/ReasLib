@@ -38,34 +38,6 @@ section FixedPseudoPullbackOwner
 variable {X Y :
   FiberedCategoryOver.Groupoids.{u, v, max w (max u v), v} C}
 
-/-- The relative diagonal as a morphism in the fixed groupoid-fibration bicategory. -/
-@[stacks 034H "fixed groupoid-fibred relative diagonal"]
-def relativeDiagonal (F : X ⟶ Y) :
-    X ⟶ CategoryTheory.TwoFibreProduct.apex F F :=
-  FiberedCategoryOver.Groupoids.ofBasedFunctor
-    (BasedFunctor.relativeDiagonal (toBasedFunctor F))
-
-/-- Forgetting the groupoid-fibration owner from the relative diagonal recovers the neutral
-based relative diagonal. -/
-@[simp]
-theorem relativeDiagonal.toBasedFunctor (F : X ⟶ Y) :
-    FiberedCategoryOver.Groupoids.toBasedFunctor (relativeDiagonal F) =
-      BasedFunctor.relativeDiagonal (FiberedCategoryOver.Groupoids.toBasedFunctor F) := sorry
-
-/-- The total functor underlying the groupoid-fibred relative diagonal is the neutral based
-relative diagonal functor. -/
-@[simp]
-theorem relativeDiagonal.toFunctor (F : X ⟶ Y) :
-    FiberedCategoryOver.Groupoids.toFunctor (relativeDiagonal F) =
-      (BasedFunctor.relativeDiagonal
-        (FiberedCategoryOver.Groupoids.toBasedFunctor F)).toFunctor := sorry
-
-/-- The based relative diagonal preserves strongly cartesian morphisms, so it can be reused by
-the ambient fibred-category API without rebuilding the automatic groupoid-target argument. -/
-theorem relativeDiagonal.preservesStronglyCartesian (F : X ⟶ Y) :
-    (BasedFunctor.relativeDiagonal
-      (FiberedCategoryOver.Groupoids.toBasedFunctor F)).PreservesStronglyCartesian := sorry
-
 end FixedPseudoPullbackOwner
 
 end FiberedCategoryOver.Groupoids.RelativeInertia

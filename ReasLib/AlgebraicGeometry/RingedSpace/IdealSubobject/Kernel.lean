@@ -57,11 +57,4 @@ noncomputable def kernelIdealIso
     (kernelIdealSubobject i).toModule ≅ kernelIdealSheaf i :=
   Iso.refl _
 
-/-- Under the canonical comparison, the subobject arrow is the kernel-ideal inclusion. -/
-@[reassoc (attr := simp), stacks 01C2 "kernel ideal representative computation"]
-theorem kernelIdealIso_hom_arrow
-    {X Z : RingedSpace.{u}} (i : Z ⟶ X) :
-    (kernelIdealIso i).hom ≫ kernelIdealι i =
-      (kernelIdealSubobject i).arrow := sorry
-
 end AlgebraicGeometry.RingedSpace.Hom

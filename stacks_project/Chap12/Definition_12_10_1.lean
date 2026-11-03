@@ -32,10 +32,6 @@ four-out-of-five exactness predicate. -/
 @[stacks 02MO "(2)"]
 #check (P.IsWeakSerreClass : Prop)
 
-#check @IsWeakSerreClass.ofClosure
-
-#check @IsWeakSerreClass.ofIsSerreClass
-
 end Abelian
 
 end CategoryTheory.ObjectProperty

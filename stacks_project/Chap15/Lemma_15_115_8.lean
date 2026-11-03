@@ -22,13 +22,8 @@ tag `0EXX`.  The canonical tame normal-closure and common-overfield owners live 
 -/
 
 /- Lemma 15.115.8 (canonical normal-closure bridge). -/
-@[stacks 0EXX "Lemma 15.115.8: tame normal closure"]
-#check @DVR.Field.IsTamelyRamified.normalClosure
 
 /- Lemma 15.115.8 (1): finite Galois tame overfield. -/
-@[stacks 0EXX "Lemma 15.115.8 (1): finite Galois tame overfield"]
-#check @DVR.Field.IsTamelyRamified.existsGaloisExtension
 
 /- Lemma 15.115.8 (2): common finite separable tame overfield. -/
-@[stacks 0EXX "Lemma 15.115.8 (2): common finite separable tame overfield"]
-#check @DVR.Field.IsTamelyRamified.existsCommonExtension
+

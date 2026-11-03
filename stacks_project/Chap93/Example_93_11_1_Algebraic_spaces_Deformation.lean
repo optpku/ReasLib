@@ -26,4 +26,3 @@ variable (Λ k : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 variable (X : AlgebraicSpace (Spec (CommRingCat.of k)))
 
-#check (FlatAlgebraicSpaceCat.deformation Λ k X : Type (u + 1))

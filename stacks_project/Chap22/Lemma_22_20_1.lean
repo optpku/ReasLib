@@ -17,11 +17,7 @@ universe u v
 
 variable {R : Type u} [CommRing R]
 variable {A : CochainDGAlgebra.{u, v} R}
-variable {P : DifferentialGradedModule.{u, v} A}
-variable (F : DifferentialGradedModule.PropertyP.Filtration A P)
 
 /- Lemma 22.20.1 (09KL): the telescope sequence associated to a property P filtration is
 admissibly short exact. -/
-@[stacks 09KL] #check
-  (F.telescopeIsAdmissibleShortExact :
-    DifferentialGradedModule.IsAdmissibleShortExact F.telescopeShortComplex)
+

@@ -14,7 +14,3 @@ universe u
 
 open AlgebraicGeometry CategoryTheory
 
-#check
-  (AlgebraicGeometry.AbelianVariety.instProjective :
-    ∀ {k : Type u} [Field k] (A : SchemeOverField k) [GrpObj A] [AbelianVariety A],
-      Projective A.hom)

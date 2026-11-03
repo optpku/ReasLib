@@ -27,23 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Hom
 
-/-- For a proper morphism of good algebraic spaces over a universally catenary,
-quasi-separated base with a dimension function, pushing forward the first Chern
-intersection with a pulled-back invertible module equals intersecting the
-pushed-forward cycle with that module in the target Chow group. -/
-theorem properPushforward_firstChernClassCap {S : Scheme.{u}}
-    {B X Y : AlgebraicSpace S}
-    [UniversallyCatenary B] [IsQuasiSeparated B]
-    (pX : X ⟶ B) [QuasiSeparated pX] [LocallyOfFiniteType pX]
-    (pY : Y ⟶ B) [QuasiSeparated pY] [LocallyOfFiniteType pY]
-    (δ : Points B → ℤ) [IsDimensionFunction δ]
-    (f : X ⟶ Y) [Proper f] (hf : f ≫ pY = pX)
-    (L : Y.Modules) [isInvertibleObject L]
-    (k : ℤ) (α : cycleGroup pX δ (k + 1)) :
-    ChowGroup.properPushforward pX pY δ f hf k
-        (firstChernClassCap pX δ ((Modules.pullback f).obj L) k α) =
-      firstChernClassCap pY δ L k
-        (properPushforwardHom pX pY δ f hf (k + 1) α) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Hom

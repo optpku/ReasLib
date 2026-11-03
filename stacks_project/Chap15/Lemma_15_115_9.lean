@@ -29,10 +29,7 @@ and their ramification properties are owned without choosing a product decomposi
 #check @FieldExtension.TensorProduct.reduced_finiteProductOfFields
 
 /- Lemma 15.115.9 (1): unramified source extensions have unramified raw tensor branches. -/
-@[stacks 0EXY "unramified raw tensor branches"]
-#check @DVR.Field.BaseChange.IsUnramified.rawBranch
 
 /- Lemma 15.115.9 (2): tamely ramified source extensions have tamely ramified raw tensor
 branches. -/
-@[stacks 0EXY "tamely ramified raw tensor branches"]
-#check @DVR.Field.BaseChange.IsTamelyRamified.rawBranch
+

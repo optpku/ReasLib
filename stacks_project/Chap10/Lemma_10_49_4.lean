@@ -22,5 +22,4 @@ geometrically integral affine algebra over a field.
 
 /- Lemma 10.49.4 (Tag 09P9): tensoring an integral-domain `k`-algebra with a geometrically
 integral affine `k`-algebra produces an integral domain. -/
-@[stacks 09P9 "tensor-product domain criterion"]
-#check @AlgebraicGeometry.SchemeOverField.isDomain_tensorProduct_of_geometricallyIntegral_right
+

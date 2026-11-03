@@ -20,11 +20,6 @@ mathlib formally-etale owner.
 @stack 0320
 -/
 
-@[stacks 0320 "(1)"]
-#check @Algebra.formallySmooth_of_purelyTranscendental
-
 @[stacks 0320 "(2)"]
 #check @Algebra.FormallyEtale.of_isSeparable
 
-@[stacks 0320 "(3)"]
-#check @Algebra.formallySmooth_of_isSeparableOver

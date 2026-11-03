@@ -20,5 +20,4 @@ import StacksCheckRecall
 /- Lemma 10.114.4 (Stacks tag `00OS`): if `S` is a finite-type `k`-algebra that is an
 integral domain, then `ringKrullDim S` equals the Krull dimension of the localization at
 every maximal ideal of `S`. -/
-@[stacks 00OS]
-#check @Algebra.FiniteType.krullDim_eq_localizationAtMaximal
+

@@ -18,10 +18,4 @@ namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
 variable (X : Scheme.{u})
 
-#check
-  (CategoryTheory.DerivedCategory.CohomologyIn.triangulated
-    (RingedSpace.quasiCoherentModuleProperty X.toRingedSpace) :
-    (CategoryTheory.DerivedCategory.cohomologyIn
-      (RingedSpace.quasiCoherentModuleProperty X.toRingedSpace)).IsTriangulated)
-
 end AlgebraicGeometry.Scheme.DerivedQCoh

@@ -21,6 +21,4 @@ The domain result is a reusable instance for nonzero chart parameters.
 
 /- Lemma 10.70.10 (052R): an affine blowup chart of a domain at a nonzero
 parameter is a domain. -/
-@[stacks 052R] #check @AffineBlowupChart.instIsDomain
-@[stacks 052R "nonzero-parameter domain instance"]
-#check @AffineBlowupChart.instIsDomainOfNonzero
+

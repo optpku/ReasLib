@@ -20,10 +20,6 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The zeroth Grothendieck group of perfect derived `O_X`-modules. -/
-abbrev K0 (X : Scheme.{u}) : Type (u + 1) :=
-  TriangulatedK0 (RingedSpace.ModuleDerived.Perfect (X := X.toRingedSpace))
-
 /-- The zeroth Grothendieck group of coherent `O_X`-modules on a locally Noetherian
 scheme. -/
 abbrev K0' (X : Scheme.{u}) [IsLocallyNoetherian X] : Type (u + 1) :=

@@ -41,31 +41,19 @@ class HasSaturationAxiom (W : MorphismProperty C) : Prop where
   mem_of_comp_mem {X₀ X₁ X₂ X₃ : C} (f : X₀ ⟶ X₁) (g : X₁ ⟶ X₂) (h : X₂ ⟶ X₃)
       (hfg : W (f ≫ g)) (hgh : W (g ≫ h)) : W g
 
-/-- Isomorphisms satisfy the saturation axiom. -/
-instance HasSaturationAxiom.isomorphisms : (isomorphisms D).HasSaturationAxiom := sorry
 /- Proof strategy: the first invertible composite gives the middle arrow a left inverse, while
 the second gives it a right inverse; the two inverses agree, so the middle arrow is invertible. -/
 
-/-- The inverse image of a morphism property satisfying the saturation axiom also satisfies it. -/
-instance HasSaturationAxiom.inverseImage (W : MorphismProperty D) [W.HasSaturationAxiom]
-    (F : C ⥤ D) : (W.inverseImage F).HasSaturationAxiom := sorry
 /- Proof strategy: rewrite both mapped composites using `F.map_comp`, apply saturation for `W`
 to `F.map f`, `F.map g`, and `F.map h`, and unfold membership in `W.inverseImage F`. -/
 
-/-- The saturation axiom is preserved by passing to the opposite morphism property. -/
-instance HasSaturationAxiom.op (W : MorphismProperty C) [W.HasSaturationAxiom] :
-    W.op.HasSaturationAxiom := sorry
 /- Proof strategy: for composable `f`, `g`, and `h` in `Cᵒᵖ`, unop the two membership hypotheses
 and apply `HasSaturationAxiom.mem_of_comp_mem` to `h.unop`, `g.unop`, and `f.unop`, with the two
 hypotheses exchanged because opposite composition reverses their order. -/
 
-/-- The saturation axiom is preserved by returning from an opposite morphism property. -/
-instance HasSaturationAxiom.unop (W : MorphismProperty Cᵒᵖ) [W.HasSaturationAxiom] :
-    W.unop.HasSaturationAxiom := sorry
 /- Proof strategy: op the three arrows and the two composite-membership hypotheses, apply
 `HasSaturationAxiom.mem_of_comp_mem` in `Cᵒᵖ` in reverse order, and use the definitional op-unop
 identifications. -/
-
 
 end MorphismProperty
 end CategoryTheory

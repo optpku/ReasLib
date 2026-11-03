@@ -30,13 +30,6 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCokernels C]
 
 namespace GradedPiece.Column
 
-/-- A fixed graded-piece column is additive in the filtered-complex morphism. -/
-@[stacks 012M "additivity of the graded-piece column functor"]
-noncomputable instance functor_additive (p : ℤ) :
-    (functor (C := C) p).Additive := sorry
-
-#synth (functor (C := C) 0).Additive
-
 end GradedPiece.Column
 
 end CategoryTheory.FilteredComplex

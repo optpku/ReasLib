@@ -28,10 +28,5 @@ biequivalence-invariant owner is `Bicategory.IsBiterminal`. -/
 
 /- The source existence-and-uniqueness formulation is the canonical characterization of a
 biterminal object. -/
-@[stacks 003P "existence and unique 2-morphism characterization"]
-#check (Bicategory.isBiterminal_iff_existsUnique_hom₂ x :
-  Bicategory.IsBiterminal x ↔
-    ∀ y : B, Nonempty (y ⟶ x) ∧
-      ∀ f g : y ⟶ x, Nonempty (f ⟶ g) ∧ Subsingleton (f ⟶ g))
 
 end CategoryTheory

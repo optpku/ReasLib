@@ -23,5 +23,4 @@ not invertible.
 
 -- Lemma 10.35.10: the cardinality obstruction for polynomial evaluations of
 -- a vector-space endomorphism.
-@[stacks 00FT]
-#check @Module.End.exists_monic_aeval_not_isUnit_of_rank_lt_cardinal
+

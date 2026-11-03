@@ -26,11 +26,4 @@ variable {R : Type u} [Ring R]
 variable {M : Type v} {N : Type w}
 variable [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- A module linearly equivalent to a Mittag-Leffler module is Mittag-Leffler. -/
-@[stacks 059F "Mittag-Leffler invariance under linear equivalence"]
-theorem of_linearEquiv [MittagLeffler R M] (e : N ≃ₗ[R] M) : MittagLeffler R N := sorry
-
-/-- Linear equivalence preserves and reflects the Mittag-Leffler property. -/
-theorem equiv_iff (e : M ≃ₗ[R] N) : MittagLeffler R M ↔ MittagLeffler R N := sorry
-
 end Module.MittagLeffler

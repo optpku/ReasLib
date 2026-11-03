@@ -32,22 +32,4 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace.Ext
 
-/-- Sheaf Ext of module sheaves is the right-derived internal Hom. -/
-abbrev sheafExt {X : RingedSpace.{u}} (F G : X.Modules) (i : ℕ) : X.Modules :=
-  ((ihom F).rightDerived i).obj G
-
-/-- Sheaf Ext is the value of the right-derived internal Hom from its first argument on its
-second argument. -/
-theorem sheafExt_def {X : RingedSpace.{u}} (F G : X.Modules) (i : ℕ) :
-    sheafExt F G i = ((ihom F).rightDerived i).obj G := sorry
-
-/-- Degree-zero sheaf Ext is isomorphic to internal Hom. -/
-theorem sheafExt_zero {X : RingedSpace.{u}} (F G : X.Modules) :
-    IsIsomorphic (sheafExt F G 0) ((ihom F).obj G) := sorry
-
-/-- Global Ext from the structure module is isomorphic to sheaf cohomology. -/
-theorem ext_unit_cohomology {X : RingedSpace.{u}} (G : X.Modules) (i : ℕ) :
-    IsIsomorphic (AddCommGrpCat.of (Abelian.Ext (SheafOfModules.unit X.ringCatSheaf) G i))
-      (AlgebraicGeometry.RingedSpace.moduleCohomology G i) := sorry
-
 end AlgebraicGeometry.RingedSpace.Ext

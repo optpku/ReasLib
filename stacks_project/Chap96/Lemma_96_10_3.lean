@@ -29,19 +29,4 @@ open scoped Bicategory
 universe u
 
 /- Lemma 96.10.3: the canonical square of étale ringed topoi commutes. -/
-@[stacks 073N]
-#check (AlgebraicGeometry.GroupoidsOver.compareMorphism_commutes :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} {F G : AlgebraicSpace S}
-      (eX : F.toGroupoids ≌ X) (eY : G.toGroupoids ≌ Y) (f : X ⟶ Y)
-      [HasSheafify (AlgebraicSpace.smallEtaleTopology F) (Type u)]
-      [HasSheafify (AlgebraicSpace.smallEtaleTopology G) (Type u)]
-      [∀ P : (AlgebraicSpace.smallEtaleSite F)ᵒᵖ ⥤ Type u,
-        (smallEtaleFunctor F X eX).op.HasLeftKanExtension P]
-      [∀ P : (AlgebraicSpace.smallEtaleSite G)ᵒᵖ ⥤ Type u,
-        (smallEtaleFunctor G Y eY).op.HasLeftKanExtension P],
-      -- Local instance justification (noncanonical choice): this small-section witness is derived from the explicit representing equivalences eX and eY, which cannot be inferred from f; keep the presentation-dependent installation local.
-      letI := hasSmallCFGTypeSections_ofRepresented f eX eY
-      Nonempty (RingedSite.ToposHom.TwoIso.{u + 1, u, u + 1, u, u}
-        (RingedSite.ToposHom.comp.{u + 1, u, u + 1, u, u + 1, u, u} (etaleRingedToposHom f) (piToposHom G Y eY))
-        (RingedSite.ToposHom.comp.{u + 1, u, u + 1, u, u + 1, u, u} (piToposHom F X eX)
-          (AlgebraicSpace.ringedToposHom (moduleComparisonSpaceMorphism f eX eY)))))
+

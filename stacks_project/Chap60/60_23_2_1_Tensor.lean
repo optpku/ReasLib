@@ -19,13 +19,3 @@ universe u v w
 
 variable {Y : Scheme.{u}} (M N : Y.Modules)
 
-#check (SheafOfModules.RingedSite.moduleTensor (𝒪 := Y.𝒪) M N : Y.Modules)
-
-#check (AlgebraicGeometry.RingedSpace.Hom.pullbackTensorIso :
-    ∀ {X Y : AlgebraicGeometry.RingedSpace.{u}} (f : X ⟶ Y) (M N : Y.Modules),
-    (AlgebraicGeometry.RingedSpace.Hom.pullback f).obj
-        (SheafOfModules.RingedSite.moduleTensor (𝒪 := Y.sheaf) M N) ≅
-      SheafOfModules.RingedSite.moduleTensor (𝒪 := X.sheaf)
-        ((AlgebraicGeometry.RingedSpace.Hom.pullback f).obj M)
-        ((AlgebraicGeometry.RingedSpace.Hom.pullback f).obj N))
-

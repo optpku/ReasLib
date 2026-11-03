@@ -35,55 +35,7 @@ namespace StackOver.Localization
 
 variable {J : GrothendieckTopology C}
 
-set_option linter.checkUnivs false in
-/-- The bicategory of stacks over the slice site `(C/U, J.over U)`.  The
-topology is explicit because it is not determined by `U`. -/
-@[stacks 04WV "stacks on a slice site"]
-abbrev Localized (J : GrothendieckTopology C) (U : C) :=
-  StackOver.{max u v, v, max u v, v} (J.over U)
-
-/-- The property that the domain of a strict-slice object over the canonical
-slice fibration is a stack on `(C, J)`. -/
-@[stacks 04WV "stack-domain property for the neutral strict slice"]
-def overSliceProperty (J : GrothendieckTopology C) (U : C) :
-    ObjectProperty
-      (StrictSlice (FiberedCategoryOver.ofFunctor (Over.forget U))) :=
-  (IsStack.OnSite.objectProperty J).strictSlice
-    (FiberedCategoryOver.ofFunctor (Over.forget U))
-
-/-- The bicategory of stacks on `(C, J)` equipped with a strict structural map
-to the canonical slice fibration represented by `U`.
-
-The sheaf condition on `yoneda.obj U` is needed to regard the target itself as
-a stack, but it does not determine this carrier and is therefore not a forced
-parameter of `OverSlice`. -/
-@[stacks 04WV "neutral strict-slice presentation"]
-abbrev OverSlice (J : GrothendieckTopology C) (U : C) :=
-  (overSliceProperty J U).FullSubbicategory
-
-/-- The strict slice of the bicategory of stacks over the stack represented by `U`.
-
-Unlike `OverSlice`, this presentation stores the structural morphism directly in
-`StackOver J`. The sheaf witness is therefore part of the target object. -/
-@[stacks 04WV "strict slice over a representable stack"]
-noncomputable abbrev StackSlice
-    (J : GrothendieckTopology C) (U : C)
-    (hU : Presheaf.IsSheaf J (yoneda.obj U)) :=
-  Bicategory.StrictSlice (Over.representableStack.stack J U hU)
-
 namespace OverSlice
-
-/-- Forget the stack condition on the domain of an object of `OverSlice`. -/
-@[stacks 04WV "underlying fibred strict-slice object"]
-abbrev toFiberedSlice {U : C} (X : OverSlice J U) :
-    StrictSlice (FiberedCategoryOver.ofFunctor (Over.forget U)) :=
-  X.1
-
-/-- The domain of an `OverSlice` object, bundled as a stack on `(C, J)`. -/
-@[stacks 04WV "stack domain of a neutral strict-slice object"]
-def stack {U : C} (X : OverSlice J U) :
-    StackOver.{u, v, max u v, v} J :=
-  StackOver.mk X.toFiberedSlice.obj X.property
 
 end OverSlice
 

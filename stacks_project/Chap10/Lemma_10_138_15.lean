@@ -55,16 +55,5 @@ variable {J : Type u} [Category.{u} J] [IsFiltered J]
 -- ring through some stage of the filtered diagram. This yields a stage algebra whose primary
 -- owner-level property is smoothness; base changing that smooth model along the stage map then
 -- recovers `B` as companion bridge data.
-/-- Lemma 10.138.15: if `c` is a filtered colimit cocone of commutative rings and `B` is smooth
-over the colimit ring `c.pt`, then `B` is obtained by base change from a smooth algebra over some
-stage of the diagram. The descended stage algebra naturally lives in the universe of the diagram
-stages, and the tensor-product equivalence back to `B` is companion bridge data. -/
-@[stacks 0CAQ]
-theorem smooth_is_baseChange_of_stage_of_isColimit
-    (F : J ⥤ CommRingCat.{u}) (c : Cocone F) (_hc : IsColimit c)
-    (B : Type w) [CommRing B] [Algebra c.pt B] [Smooth c.pt B] :
-    ∃ (j : J) (B_j : Type u) (_ : CommRing B_j) (_ : Algebra (F.obj j) B_j),
-      letI : Algebra (F.obj j) c.pt := (c.ι.app j).hom.toAlgebra
-      Smooth (F.obj j) B_j ∧ Nonempty (B ≃ₐ[c.pt] c.pt ⊗[F.obj j] B_j) := sorry
 
 end

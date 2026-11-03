@@ -34,64 +34,11 @@ namespace StackOver.Setoids
 
 variable {J : GrothendieckTopology C}
 
-/-- The canonical comparison from a stack in setoids to the setoid-stack view of its associated
-stack in sets. -/
-@[stacks 0432 "comparison with associated stack in sets"]
-noncomputable def toAssociatedSets (X : StackOver.Setoids J) :
-    X ⟶ X.associatedSets.toSetoids :=
-  StackOver.Setoids.Hom.ofSetoidsMor
-    (FiberedCategoryOver.Setoids.toAssociatedSets X.toSetoids)
-
 namespace toAssociatedSets
-
-/-- Forgetting the stack wrapper from the associated-sets comparison recovers the canonical
-comparison of categories fibred in setoids. -/
-@[simp, stacks 0432 "underlying associated-sets comparison"]
-theorem toSetoidsMor (X : StackOver.Setoids J) :
-    StackOver.Setoids.Hom.toSetoidsMor X.toAssociatedSets =
-      FiberedCategoryOver.Setoids.toAssociatedSets X.toSetoids := sorry
-
-/-- The associated-sets comparison is natural at the bundled stack level.  The underlying
-setoid-fibred naturality is lifted through the canonical full-subbicategory Hom owner, so no
-representatives of fibrewise isomorphism classes or auxiliary stack morphism are chosen. -/
-@[stacks 0432 "bundled associated-sets naturality"]
-noncomputable def naturalityIso {X Y : StackOver.Setoids J} (F : X ⟶ Y) :
-    X.toAssociatedSets ≫
-        StackOver.Sets.Hom.toSetoidsMor (associatedSets.map F) ≅
-      F ≫ Y.toAssociatedSets :=
-  StackOver.Setoids.Hom.isoMk
-    (Bicategory.InducedBicategory.isoMk
-      (FiberedCategoryOver.Groupoids.BasedFunctorIso.lift
-        (FiberedCategoryOver.Setoids.toBasedFunctorIso
-          (FiberedCategoryOver.Setoids.toAssociatedSets.naturalityIso
-            (StackOver.Setoids.Hom.toSetoidsMor F)))))
 
 namespace naturalityIso
 
-/-- The forward object component of bundled associated-sets naturality is the canonical neutral
-category-of-elements component. -/
-@[simp, stacks 0432 "bundled associated-sets naturality forward component"]
-theorem hom.app {X Y : StackOver.Setoids J} (F : X ⟶ Y) (x : X.total) :
-    (StackOver.Setoids.Hom.toBasedFunctorIso
-      (toAssociatedSets.naturalityIso F)).hom.toNatTrans.app x =
-        (FiberedCategoryOver.Setoids.toAssociatedSets.naturalityIso.component
-          (StackOver.Setoids.Hom.toSetoidsMor F) x).hom := sorry
-
-/-- The inverse object component of bundled associated-sets naturality is the inverse canonical
-neutral category-of-elements component. -/
-@[simp, stacks 0432 "bundled associated-sets naturality inverse component"]
-theorem inv.app {X Y : StackOver.Setoids J} (F : X ⟶ Y) (x : X.total) :
-    (StackOver.Setoids.Hom.toBasedFunctorIso
-      (toAssociatedSets.naturalityIso F)).inv.toNatTrans.app x =
-        (FiberedCategoryOver.Setoids.toAssociatedSets.naturalityIso.component
-          (StackOver.Setoids.Hom.toSetoidsMor F) x).inv := sorry
-
 end naturalityIso
-
-/-- The comparison with associated sets is an equivalence over the base. -/
-@[stacks 0432 "associated-sets comparison equivalence"]
-instance isEquivalence (X : StackOver.Setoids J) :
-    StackOver.Setoids.Hom.IsEquivalence X.toAssociatedSets := sorry
 
 end toAssociatedSets
 

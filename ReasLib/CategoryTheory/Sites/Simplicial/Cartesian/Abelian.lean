@@ -32,20 +32,4 @@ variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ AddCommGrpCat.{w}),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
 
-/-- Cartesian abelian sheaves on the total site of a diagram of morphisms of sites
-form a weak Serre subcategory. -/
-instance cartesianProperty_isWeakSerreClass
-    [HasSheafify (topology C J) AddCommGrpCat.{w}] :
-    IsWeakSerreClass
-      (fun F : Sheaf (topology C J) AddCommGrpCat.{w} ↦ IsCartesian C J F) :=
-  sorry
-
-/-- A colimit of cartesian abelian sheaves on the total site of a diagram of
-morphisms of sites is cartesian whenever that colimit exists. -/
-instance cartesianProperty_isClosedUnderColimitsOfShape
-    (ι : Type u') [Category.{v'} ι] :
-    ObjectProperty.IsClosedUnderColimitsOfShape
-      (fun F : Sheaf (topology C J) AddCommGrpCat.{w} ↦ IsCartesian C J F) ι :=
-  sorry
-
 end CategoryTheory.SimplicialSites.Sheaf

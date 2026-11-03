@@ -31,10 +31,4 @@ every such pullback admits a surjective, flat, locally finitely presented,
 locally quasi-finite algebraic-space cover with locally quasi-finite
 composite; equivalently, such a cover exists after one surjective, flat,
 locally finitely presented algebraic-space cover of the target. -/
-@[stacks 06UF] #check (AlgebraicGeometry.AlgebraicStack.LocallyQuasiFinite.tfae :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y),
-    List.TFAE [AlgebraicStack.LocallyQuasiFinite f,
-      AlgebraicStack.QuasiDM f ∧ AlgebraicStack.LocallyQuasiFinite.forallSpaceMaps f,
-      AlgebraicStack.LocallyQuasiFinite.existsCoverOnPullbacks f,
-      AlgebraicStack.LocallyQuasiFinite.existsCoverOverFppf f])
+

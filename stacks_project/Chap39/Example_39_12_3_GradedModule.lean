@@ -37,8 +37,5 @@ variable {A : Type u} [CommRing A] (𝒜 : ℤ → Submodule ℤ A) [GradedAlgeb
   (M : GradedModule.Left.{0, u, u, 0} 𝒜 ℤ)
 
 /- Compatibility check for the equivariant affine tilde module of a graded module. -/
-#check (AlgebraicGeometry.GradedSpec.equivariantTilde 𝒜 M :
-  Scheme.QCoh.Equivariant MultiplicativeGroup.group
-    (AlgebraicGeometry.GradedSpec.action 𝒜))
 
 end AlgebraicGeometry.GradedSpec

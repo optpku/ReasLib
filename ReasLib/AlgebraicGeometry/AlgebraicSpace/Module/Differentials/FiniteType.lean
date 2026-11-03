@@ -21,12 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The relative differential sheaf of a locally finite type morphism of algebraic spaces
-over a scheme is a finite-type module sheaf on the source. -/
-instance isFiniteType_relativeDifferentials_of_locallyOfFiniteType
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [AlgebraicSpace.LocallyOfFiniteType f] :
-    (Ω[f]).IsFiniteType :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

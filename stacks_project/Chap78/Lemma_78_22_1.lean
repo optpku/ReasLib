@@ -24,13 +24,4 @@ Lemma 78.20.2. Let `S'` be a scheme over `S`. If `x = π(x')` and `y = π(y')` f
 `x', y' : S' ⟶ U`, then `Isom(x, y)` equals `S' ×_{(y', x'), U ×_S U} R` as sheaves over
 `S'`. Since `[U/R]` is a stack in groupoids, `Isom(x, y)` is the Hom sheaf of the quotient
 stack, and the right-hand side is the sheaf of `S'`-points of `isomPullback G x' y'`. -/
-@[stacks 044V] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.sheafHom_atlas_isIsomorphic_isomPullback :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-    {S' : Over S} (x' y' : ofOver S' ⟶ G.U.left),
-    IsIsomorphic
-      ((Functor.fiberPseudofunctor (fppfQuotientStack G).p).sheafHom
-        (Scheme.fppfTopology.over S)
-        (((fppfAtlas G).fiberFunctor S').obj (AlgebraicGeometry.AlgebraicSpace.objOfHom x'))
-        (((fppfAtlas G).fiberFunctor S').obj (AlgebraicGeometry.AlgebraicSpace.objOfHom y')))
-      (isomPullbackSheaf G x' y'))
+

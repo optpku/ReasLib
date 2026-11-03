@@ -25,20 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- A nowhere dense closed subscheme with finite-normalization curve components on a
-Noetherian regular surface becomes an effective Cartier divisor supported on a strict normal
-crossings divisor after finitely many blowups in closed points. -/
-theorem existsEffectiveCartierInverseImageWithStrictNormalCrossingsSupport
-    (X : Scheme.{u}) [IsNoetherian X] [Regular X] (h_dim : topologicalKrullDim X = 2)
-    (Z : X.IdealSheafData) (hZ : interior (closure Z.supportSet) = ∅)
-    (h_components : ∀ C : irreducibleComponents Z.subscheme,
-      topologicalKrullDim (Z.subscheme.irreducibleComponentSubscheme C) = 1 →
-        IsFinite (normalizationToOfIsNoetherian
-          (Z.subscheme.irreducibleComponentSubscheme C))) :
-    ∃ (Xn : Scheme.{u}) (s : PointBlowupSequence X Xn),
-      IsEffectiveCartierDivisor (Z.comap s.toSource).subschemeι ∧
-        ∃ (h_noetherian : IsLocallyNoetherian Xn) (D : Xn.IdealSheafData),
-          @IsStrictNormalCrossingsDivisor Xn h_noetherian D ∧
-            (Z.comap s.toSource).supportSet ⊆ D.supportSet := sorry
-
 end AlgebraicGeometry.Scheme

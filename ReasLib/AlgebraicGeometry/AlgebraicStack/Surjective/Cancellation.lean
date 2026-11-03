@@ -28,15 +28,6 @@ namespace AlgebraicGeometry.AlgebraicStack
 
 namespace Surjective
 
-/-- If a composite morphism of algebraic stacks is surjective, then its second
-factor is surjective. -/
-@[stacks 06PN]
-theorem of_comp {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [Surjective (f ≫ g)] :
-    Surjective g :=
-  sorry
-
 end Surjective
 
 end AlgebraicGeometry.AlgebraicStack

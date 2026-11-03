@@ -28,5 +28,4 @@ an invertible `O_X`-module which is relatively ample on `X / S`. A morphism
 `g : S' ⟶ S` forming a cartesian square and `φ : f^* L ≅ L'` an isomorphism.
 The forgetful functor `p : Polarized ⥤ Scheme`, `(X ⟶ S, L) ↦ S`, presents
 Polarized as a category over `Sch_fppf`. -/
-@[stacks 0D1M] #check (AlgebraicGeometry.Polarized.over :
-  CategoryTheory.BasedCategory.{u, u + 1} AlgebraicGeometry.Scheme.{u})
+

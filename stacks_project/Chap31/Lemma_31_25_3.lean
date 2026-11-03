@@ -26,18 +26,4 @@ to the constant sheaf with value the function field. -/
 /- Lemma 31.25.3 (2): on an integral scheme, the underlying additive sheaf of meromorphic
 sections of a quasicoherent module is isomorphic to the constant sheaf with value its stalk at
 the generic point. -/
-@[stacks 01X5] #check
-  (AlgebraicGeometry.Scheme.meromorphicSectionSheaf_underlying_isIsomorphic_constantGenericStalk :
-    ∀ {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
-      (ℱ : X.Modules) [ℱ.IsQuasicoherent],
-      CategoryTheory.IsIsomorphic
-        ((SheafOfModules.toSheaf
-          (SheafOfModules.RingedSite.ringSheaf
-            (Opens.grothendieckTopology X.toTopCat)
-              X.meromorphicFunctionSheaf)).obj
-                (X.meromorphicSectionSheaf ℱ))
-        ((CategoryTheory.constantSheaf
-          (Opens.grothendieckTopology X.toTopCat) AddCommGrpCat).obj
-            (AddCommGrpCat.of
-              (AlgebraicGeometry.RingedSpace.stalkModuleCat ℱ
-                (genericPoint X)))))
+

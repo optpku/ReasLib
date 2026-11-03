@@ -20,6 +20,4 @@ file records the tagged textbook entry and recalls its canonical interface.
 
 /- Definition 7.42.3 (04B7): an almost cocontinuous functor admits a covering
 almost pullback for every covering sieve. -/
-@[stacks 04B7] #check @CategoryTheory.Functor.IsAlmostCocontinuous
-#check @CategoryTheory.Functor.almost_cover_lift
-#check @CategoryTheory.Functor.cover_lift_factors
+

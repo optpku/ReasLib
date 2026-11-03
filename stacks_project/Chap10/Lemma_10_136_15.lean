@@ -25,9 +25,4 @@ complete-intersection-fiber components.
 neighbourhood of `q`, relative-global-complete-intersection on such a
 neighbourhood, and the local finite-presentation/flat/local-fiber-complete-
 intersection criterion are equivalent. -/
-@[stacks 00SY "syntomicity at a prime"]
-#check @RingHom.SyntomicAtPrime.iff_relativeGlobalCompleteIntersection
 
-#check @RingHom.SyntomicAtPrime.iff_localCriterion
-
-#check @RingHom.SyntomicAtPrime.tfae

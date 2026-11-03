@@ -15,8 +15,4 @@ universe u
 
 namespace AlgebraicGeometry.IsLocallyNoetherian
 
-/-- The underlying topological space of a locally Noetherian scheme is locally Noetherian. -/
-instance (priority := 100) locallyNoetherianSpace {X : Scheme.{u}} [IsLocallyNoetherian X] :
-    TopologicalSpace.LocallyNoetherianSpace X := sorry
-
 end AlgebraicGeometry.IsLocallyNoetherian

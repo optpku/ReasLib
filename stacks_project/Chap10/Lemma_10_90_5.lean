@@ -25,5 +25,4 @@ Lemma 10.90.5 is the standard Noetherian-to-coherent instance in `ReasLib`.
 
 /- Lemma 10.90.5 (Tag 05CY): every Noetherian commutative ring has the instance
 `noetherianRing_isCoherentRing`. -/
-@[stacks 05CY]
-#check @noetherianRing_isCoherentRing
+

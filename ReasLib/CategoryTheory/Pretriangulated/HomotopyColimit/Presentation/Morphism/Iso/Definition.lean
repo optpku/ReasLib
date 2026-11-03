@@ -50,13 +50,6 @@ structure Presentation.HomWithIso {S T : ℕ ⥤ D} (α : S ⟶ T)
 
 namespace Presentation.HomWithIso
 
-/-- Two invertible presentation maps are equal when their retained object isomorphisms are
-equal. -/
-@[ext]
-theorem ext {S T : ℕ ⥤ D} {α : S ⟶ T} {X Y : D}
-    {P : Presentation S X} {Q : Presentation T Y} {Φ Ψ : HomWithIso α P Q}
-    (h : Φ.iso = Ψ.iso) : Φ = Ψ := sorry
-
 /-- Forget invertibility of the object map in an invertible presentation morphism. -/
 @[stacks 0CRI "forget invertibility of a presentation map"]
 def toHom {S T : ℕ ⥤ D} {α : S ⟶ T} {X Y : D}
@@ -75,27 +68,6 @@ def ofHom {S T : ℕ ⥤ D} {α : S ⟶ T} {X Y : D}
   iso := asIso φ.hom
   toCoconeComm := φ.toCoconeComm
   connectingComm := φ.connectingComm
-
-/-- The underlying map is the forward map of the retained object isomorphism. -/
-@[simp]
-theorem toHom_hom {S T : ℕ ⥤ D} {α : S ⟶ T} {X Y : D}
-    {P : Presentation S X} {Q : Presentation T Y} (Φ : HomWithIso α P Q) :
-    Φ.toHom.hom = Φ.iso.hom := sorry
-
-/-- Promoting an invertible presentation morphism and then forgetting invertibility recovers
-the original morphism. -/
-@[simp]
-theorem ofHom_toHom {S T : ℕ ⥤ D} {α : S ⟶ T} {X Y : D}
-    {P : Presentation S X} {Q : Presentation T Y}
-    (φ : Presentation.Hom α P Q) [IsIso φ.hom] :
-    (ofHom φ).toHom = φ := sorry
-
-/-- The forward map of the promoted object isomorphism is the original object map. -/
-@[simp]
-theorem ofHom_iso_hom {S T : ℕ ⥤ D} {α : S ⟶ T} {X Y : D}
-    {P : Presentation S X} {Q : Presentation T Y}
-    (φ : Presentation.Hom α P Q) [IsIso φ.hom] :
-    (ofHom φ).iso.hom = φ.hom := sorry
 
 end Presentation.HomWithIso
 

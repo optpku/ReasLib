@@ -25,28 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.AffineLineQuotient
 
-/-- The quotient of the affine line over a characteristic-zero field by integer
-translation has dimension one at every point. -/
-theorem dimensionAt_eq_one (k : Type u) [Field k] [CharZero k] (x : Points (space k)) :
-    dimensionAt x = 1 :=
-  sorry
-
-/-- The point space of the affine-line translation quotient over a characteristic-zero
-field has the indiscrete topology. -/
-instance instIndiscreteTopology_points (k : Type u) [Field k] [CharZero k] :
-    IndiscreteTopology (Points (space k)) :=
-  sorry
-
-/-- The point space of the affine-line translation quotient over a characteristic-zero
-field has topological Krull dimension zero. -/
-theorem topologicalKrullDim_points_eq_zero (k : Type u) [Field k] [CharZero k] :
-    topologicalKrullDim (Points (space k)) = 0 :=
-  sorry
-
-/-- The point space of the affine-line translation quotient over a characteristic-zero
-field has local topological Krull dimension zero at every point. -/
-theorem topologicalKrullDimAt_points_eq_zero (k : Type u) [Field k] [CharZero k]
-    (x : Points (space k)) : topologicalKrullDimAt x = 0 :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.AffineLineQuotient

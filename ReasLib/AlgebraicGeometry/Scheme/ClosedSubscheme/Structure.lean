@@ -45,17 +45,6 @@ def ofIdeal (I : X.IdealSheafData) : ClosedSubschemeStructure I.support where
   ideal := I
   support_eq := rfl
 
-/-- The ideal underlying the fixed-support structure associated to `I` is `I`. -/
-@[simp]
-theorem ofIdeal_ideal (I : X.IdealSheafData) :
-    (ofIdeal I).ideal = I := sorry
-
-/-- Scheme structures on a fixed closed subset are equal when their defining ideal sheaves
-are equal. -/
-@[ext]
-theorem ext {T T' : ClosedSubschemeStructure Z} (h : T.ideal = T'.ideal) :
-    T = T' := sorry
-
 /-- The closed subscheme carried by a scheme structure on a closed subset. -/
 @[stacks 01J4 "fixed-support closed subscheme"]
 noncomputable abbrev subscheme (T : ClosedSubschemeStructure Z) : Scheme.{u} :=
@@ -65,16 +54,6 @@ noncomputable abbrev subscheme (T : ClosedSubschemeStructure Z) : Scheme.{u} :=
 @[stacks 01J4 "fixed-support closed immersion"]
 noncomputable abbrev ι (T : ClosedSubschemeStructure Z) : T.subscheme ⟶ X :=
   T.ideal.subschemeι
-
-/-- The canonical immersion has the prescribed closed subset as its range. -/
-@[simp, stacks 01J4 "fixed-support immersion range"]
-theorem range_ι (T : ClosedSubschemeStructure Z) :
-    Set.range T.ι = Z := sorry
-
-/-- The kernel ideal of the canonical immersion is the defining ideal sheaf. -/
-@[simp, stacks 01J4 "fixed-support immersion kernel"]
-theorem ker_ι (T : ClosedSubschemeStructure Z) :
-    T.ι.ker = T.ideal := sorry
 
 end ClosedSubschemeStructure
 

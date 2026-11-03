@@ -33,11 +33,6 @@ variable {X S : Scheme.{u}}
 abbrev flatAt (f : X ⟶ S) (x : X) : Prop :=
   RingedSpace.Hom.FlatAt f.toLRSHom.toShHom x
 
-/-- Mathlib's canonical `Flat f` condition is equivalent to flatness at every source point. -/
-@[stacks 01U3]
-theorem flat_iff_forall_flatAt (f : X ⟶ S) :
-    Flat f ↔ ∀ x : X, flatAt f x := sorry
-
 end Scheme.Hom
 
 /-- The morphism property of being both flat and surjective. -/

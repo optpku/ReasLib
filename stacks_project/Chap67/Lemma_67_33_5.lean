@@ -28,11 +28,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 locally Noetherian algebraic spaces over `S` which is flat, locally of finite
 type and of relative dimension `d`. For every point `x` in `|X|` with image
 `y` in `|Y|` we have `dimensionAt x = dimensionAt y + d`. -/
-@[stacks 0AFH] #check
-  (AlgebraicGeometry.AlgebraicSpace.dimensionAt_eq_image_add_relativeDimension_of_flat :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {d : ℕ} (f : X ⟶ Y)
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [Flat f]
-    [LocallyOfFiniteType f] [RelativeDimension f d] (x : Points X),
-    dimensionAt x = dimensionAt (Points.map f x) + (d : WithBot ℕ∞))
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -27,11 +27,4 @@ namespace ModuleCat.IsDerivedCompleteWithRespectTo
 
 variable {A : Type u} [CommRing A] {I : Ideal A}
 
-/-- Lemma 15.94.12 (Stacks `0G5V`): if `A` is reduced, `I` is finitely generated, and `A` is
-derived complete with respect to `I`, then `A` is `I`-adically complete. -/
-@[stacks 0G5V "derived completeness gives adic completeness for a reduced ring"]
-theorem isAdicComplete_of_isReduced [IsReduced A]
-    (hA : (ModuleCat.of A A).IsDerivedCompleteWithRespectTo I) (hI : I.FG) :
-    IsAdicComplete I A := sorry
-
 end ModuleCat.IsDerivedCompleteWithRespectTo

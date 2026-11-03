@@ -23,11 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A first-order thickening of schemes over `S` remains a first-order thickening after
-passing to algebraic spaces via `ofOverMap`. -/
-instance instIsFirstOrderThickening_ofOverMap {S : Scheme.{u}} {U V : Over S}
-    (g : U ⟶ V) [AlgebraicGeometry.IsFirstOrderThickening g.left] :
-    IsFirstOrderThickening ((ofOverFunctor S).map g) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

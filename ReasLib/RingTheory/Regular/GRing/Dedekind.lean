@@ -25,9 +25,4 @@ universe u
 
 namespace IsGRing
 
-/-- A Dedekind domain whose fraction field has characteristic zero is a G-ring. -/
-@[stacks 07PX "characteristic-zero Dedekind domains are G-rings"]
-instance dedekindOfFractionRingCharZero (R : Type u) [CommRing R]
-    [IsDedekindDomain R] [CharZero (FractionRing R)] : IsGRing R := sorry
-
 end IsGRing

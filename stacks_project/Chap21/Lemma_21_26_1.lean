@@ -30,13 +30,6 @@ between their derived sources. -/
 @[stacks 0F16]
 #check @triangleOfComparison
 
-@[stacks 0F16]
-#check @triangleOfComparisonIso
-
-@[stacks 0F16]
-#check @triangleOfComparison_distinguished
-
 #check @comparisonIso
-#check @comparisonIso_hom_comp
 
 end

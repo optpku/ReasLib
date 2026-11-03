@@ -41,23 +41,6 @@ variable [IsLocalHom (algebraMap A B)]
 local notation "ClosedFiber" => Ideal.Fiber (maximalIdeal A) B
 local notation "mClosedFiber" => Ideal.map (algebraMap B ClosedFiber) (maximalIdeal B)
 
-/-- Theorem 15.49.3 (André): assume that the completion map of the Noetherian local ring `A` is
-regular.  For a local map `A → B`, regularity is equivalent to geometric regularity of the
-closed fiber together with flatness, to formal smoothness of that fiber over `ResidueField A`,
-and to formal smoothness of `A → B` for the maximal-ideal-adic topology. -/
-@[stacks 0H7U]
-theorem regularRingMap_specialFiber_formallySmooth_tfae_of_regular_completion
-    (hA_completion :
-      (algebraMap A (AdicCompletion (maximalIdeal A) A)).Regular) :
-    List.TFAE [
-      (algebraMap A B).Regular,
-      (algebraMap A B).Flat ∧
-        Algebra.IsGeometricallyRegular (ResidueField A) ClosedFiber,
-      (algebraMap A B).Flat ∧
-        (algebraMap (ResidueField A) ClosedFiber).formally_smooth_for_adic mClosedFiber,
-      (algebraMap A B).formally_smooth_for_adic (maximalIdeal B)
-    ] := sorry
-
 end
 
 section CompleteLocal
@@ -69,18 +52,5 @@ variable [IsLocalRing B] [IsNoetherianRing B] [IsLocalHom (algebraMap A B)]
 -- Repeat the syntax shorthands in this independent specialization section; they do not escape it.
 local notation "ClosedFiber" => Ideal.Fiber (maximalIdeal A) B
 local notation "mClosedFiber" => Ideal.map (algebraMap B ClosedFiber) (maximalIdeal B)
-
-/-- Proposition 15.49.2: over a Noetherian complete local source, regularity of a local map is
-equivalent to the closed-fiber and adic formal-smoothness criteria. -/
-@[stacks 07PM "regular local map criteria over a complete local source"]
-theorem regularRingMap_specialFiber_formallySmooth_tfae_of_completeLocal :
-    List.TFAE [
-      (algebraMap A B).Regular,
-      (algebraMap A B).Flat ∧
-        Algebra.IsGeometricallyRegular (ResidueField A) ClosedFiber,
-      (algebraMap A B).Flat ∧
-        (algebraMap (ResidueField A) ClosedFiber).formally_smooth_for_adic mClosedFiber,
-      (algebraMap A B).formally_smooth_for_adic (maximalIdeal B)
-    ] := sorry
 
 end CompleteLocal

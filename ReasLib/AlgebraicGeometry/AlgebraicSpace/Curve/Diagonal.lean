@@ -27,22 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 
-/-- The object diagonal of the category fibred in groupoids of families of curves
-over a scheme is separated on scheme-slice representations by algebraic spaces. -/
-theorem has_separated_diagonal (S : Scheme.{u}) :
-    CohStack.Hom.has (@AlgebraicSpace.Separated S)
-      (CohStack.diagonal (toGroupoids S)) := sorry
-
-/-- The object diagonal of the category fibred in groupoids of families of curves
-over a scheme is of finite presentation. -/
-instance instFinitePresentation_diagonal (S : Scheme.{u}) :
-    CohStack.Hom.FinitePresentation (CohStack.diagonal (toGroupoids S)) := sorry
-
-/-- The diagonal of the category fibred in groupoids of families of curves
-over a scheme is representable by algebraic spaces. -/
-@[stacks 0D53]
-theorem relativelyRepresentableByAlgebraicSpaces_diagonal (S : Scheme.{u}) :
-    AlgebraicGeometry.GroupScheme.Classifying.relativelyRepresentableByAlgebraicSpaces
-      (CohStack.diagonal (toGroupoids S)) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Spaces.Curves

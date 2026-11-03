@@ -20,9 +20,6 @@ exactness for a Beauville--Laszlo glueing pair.
 
 /- 15.91.16.3: the sequence
 `0 → R' ⊗[R] (H⁰/H⁰[f^∞]) → (M')_f → (M')_f/M' → 0` is short exact. -/
-@[stacks 0BP5 "15.91.16.3"]
-#check @LocalizedModule.Away.FormalGluing.Single.BaseChange.sequence_shortExact_of_glueingPair
 
-#check @LocalizedModule.Away.FormalGluing.Single.BaseChange.leftMap
 #check @LocalizedModule.Away.FormalGluing.Single.BaseChange.rightMap
-#check @LocalizedModule.Away.FormalGluing.Single.BaseChange.sequence
+

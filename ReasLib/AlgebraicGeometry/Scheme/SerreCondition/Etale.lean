@@ -19,24 +19,8 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.Scheme.satisfiesSerreConditionS
 
-/-- For every `k`, being locally Noetherian and satisfying `(S_k)` is local for the
-étale precoverage. -/
-instance isLocalEtale (k : ℕ) :
-    ObjectProperty.IsLocal
-      (fun X : Scheme.{u} ↦ IsLocallyNoetherian X ∧ Scheme.satisfiesSerreConditionS X k)
-      Scheme.etalePrecoverage := sorry
-
 end AlgebraicGeometry.Scheme.satisfiesSerreConditionS
 
 namespace AlgebraicGeometry.Scheme.satisfiesSerreConditionR
-
-/-- For every `k`, being locally Noetherian and satisfying `(R_k)` is local for the
-étale precoverage. -/
-instance isLocalEtale (k : ℕ) :
-    ObjectProperty.IsLocal
-      (fun X : Scheme.{u} ↦
-        AlgebraicGeometry.IsLocallyNoetherian X ∧
-          AlgebraicGeometry.Scheme.satisfiesSerreConditionR X k)
-      Scheme.etalePrecoverage := sorry
 
 end AlgebraicGeometry.Scheme.satisfiesSerreConditionR

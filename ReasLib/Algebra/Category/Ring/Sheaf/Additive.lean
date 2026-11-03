@@ -43,10 +43,4 @@ noncomputable abbrev additiveEvaluationDifference {A B : X.Sheaf CommRingCat.{u}
     (evalA evalB : A ⟶ B) : additiveSheaf A ⟶ additiveSheaf B :=
   additiveSheafMap evalA + (-additiveSheafMap evalB)
 
-/-- On sections, an additive evaluation difference is the difference of the two values. -/
-theorem additiveEvaluationDifference_app {A B : X.Sheaf CommRingCat.{u}}
-    (evalA evalB : A ⟶ B) (U : (Opens X)ᵒᵖ) (h : A.1.obj U) :
-    (additiveEvaluationDifference evalA evalB).hom.app U h =
-      evalA.hom.app U h - evalB.hom.app U h := sorry
-
 end AlgebraicGeometry

@@ -17,7 +17,4 @@ universe u
 
 /- Lemma 29.22.4: a locally constructible subset containing every generalization of a point
 is a neighborhood of that point. -/
-@[stacks 05LW] #check
-  (AlgebraicGeometry.Scheme.IsLocallyConstructible.mem_nhds_of_generizations_subset :
-    ∀ {X : AlgebraicGeometry.Scheme.{u}} {E : Set X} {x : X},
-      IsLocallyConstructible E → {x' : X | x' ⤳ x} ⊆ E → E ∈ 𝓝 x)
+

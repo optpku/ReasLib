@@ -18,9 +18,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.Scheme.CohenMacaulay
 
-/-- Cohen–Macaulayness is local for the étale precoverage. -/
-instance isLocalEtale :
-    ObjectProperty.IsLocal (Scheme.CohenMacaulay : ObjectProperty Scheme.{u})
-      Scheme.etalePrecoverage := sorry
-
 end AlgebraicGeometry.Scheme.CohenMacaulay

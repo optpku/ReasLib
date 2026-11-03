@@ -34,12 +34,6 @@ variable (K L M : CochainComplex (ModuleCat R) ℤ)
 
 /- Lemma 15.72.4: the canonical map
 `K ⊗ Hom^•(M, L) ⟶ Hom^•(M, K ⊗ L)`. -/
-@[stacks 0BYM "tensor comparison for module-valued Hom complexes"]
-#check Module.tensor (R := R) K L M
-
-#check @Module.tensor_natural_tensor
-#check @Module.tensor_natural_target
-#check @Module.tensor_natural_source
 
 section Generic
 

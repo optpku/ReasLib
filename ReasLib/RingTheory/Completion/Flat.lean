@@ -22,10 +22,3 @@ to its adic completion is flat.
 
 universe u
 
-/-- The canonical map from a Noetherian commutative ring to its completion
-with respect to any ideal is flat. -/
-@[stacks 00MB "compatibility",
-  stacks 0BNP "Noetherian adic completion is flat"]
-theorem adicCompletion_algebraMap_flat
-    {R : Type u} [CommRing R] (I : Ideal R) [IsNoetherianRing R] :
-    (algebraMap R (AdicCompletion I R)).Flat := sorry

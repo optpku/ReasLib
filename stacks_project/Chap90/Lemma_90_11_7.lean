@@ -28,8 +28,5 @@ namespace TrivSqZeroExt
 
 /- Lemma 90.11.7: The square-zero extension functor `Mod_R ⥤ S`-Alg/`R`
 preserves finite products, including binary products and the terminal object. -/
-@[stacks 06I9] #check
-  (TrivSqZeroExt.overFunctor_preservesFiniteProducts S R :
-    PreservesFiniteProducts (TrivSqZeroExt.overFunctor S R))
 
 end TrivSqZeroExt

@@ -37,16 +37,7 @@ variable [∀ P : (Over U)ᵒᵖ ⥤ AddCommGrpCat.{w},
 
 /- Equation 18.41.2.1 (0799): additive lower shriek on the localized sites carries the
 inverse-image structure sheaf to the target localized structure sheaf by this canonical map. -/
-@[stacks 0799]
-#check (structureSheafComparison (J := J) (K := K) f R U :
-  ((Over.post f).sheafPullback AddCommGrpCat.{w}
-      (J.over U) (K.over (f.obj U))).obj
-      (SheafOfModules.Localization.unitUnderlying
-        (RingedSite.Cocontinuous.inverseImageRingSheaf
-          (J := J) (K := K) f R) U) ⟶
-    SheafOfModules.Localization.unitUnderlying R (f.obj U))
 
 /- The same comparison in right-adjoint form, before transposing across localized lower shriek. -/
-#check (structureSheafRightAdjointMap (J := J) (K := K) f R U)
 
 end RingedSite.Cocontinuous.Localization

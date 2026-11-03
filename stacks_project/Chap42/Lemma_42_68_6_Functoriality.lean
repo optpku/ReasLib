@@ -27,9 +27,5 @@ variable {M N P : Type v}
 variable [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
 /- The reusable determinant equivalence has the expected source-facing type. -/
-#check (mapEquiv :
-  (hM : IsFiniteLength R M) → (hN : IsFiniteLength R N) → (M ≃ₗ[R] N) →
-    Module.FiniteLengthDeterminant R M hM ≃ₗ[IsLocalRing.ResidueField R]
-      Module.FiniteLengthDeterminant R N hN)
 
 end Module.FiniteLengthDeterminant

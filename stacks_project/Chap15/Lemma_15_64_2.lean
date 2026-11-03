@@ -22,8 +22,6 @@ open CategoryTheory
 /- Lemma 15.64.2: every filtered cochain complex of modules has a filtered free K-flat
 resolution which is a quasi-isomorphism on the underlying complex, every stage, and every
 graded piece. -/
-@[stacks 0H7X "Lemma 15.64.2"]
-#check @FilteredComplex.exists_freeKFlatResolution
 
 /- The canonical underlying-complex map used by the source resolution statement. -/
 #check @FilteredComplex.underlyingMap

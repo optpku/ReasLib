@@ -45,16 +45,6 @@ some shift of it. -/
 def IsWeakGenerator (E : D) : Prop :=
   ∀ ⦃K : D⦄, ¬ IsZero K → ∃ (n : ℤ) (f : E ⟶ K⟦n⟧), f ≠ 0
 
-/-- Weak generation is equivalent to the vanishing of the right orthogonal of the shift closure
-of the singleton object property. -/
-theorem isWeakGenerator_iff_rightOrthogonal_shifts_eq_isZero (E : D) :
-    IsWeakGenerator E ↔ ((singleton E).shiftClosure ℤ).rightOrthogonal = IsZero := sorry
-
-/-- An object is a weak generator precisely when the corresponding singleton-indexed family is
-generating. -/
-theorem isWeakGenerator_iff_isGeneratingFamily_unit (E : D) :
-    IsWeakGenerator E ↔ IsGeneratingFamily (fun _ : Unit ↦ E) := sorry
-
 end
 
 end CategoryTheory

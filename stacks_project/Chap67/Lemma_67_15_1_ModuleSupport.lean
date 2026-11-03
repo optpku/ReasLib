@@ -25,19 +25,3 @@ universe u
 
 open AlgebraicGeometry.AlgebraicSpace.Modules
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.moduleSupport :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules), Set (Points X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mem_moduleSupport_iff_moduleStalk :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules) (x : Points X),
-    x ∈ moduleSupport F ↔
-      ∃ xbar : GeometricPoint X, xbar.image = x ∧ ¬ IsZero (stalkModuleCat xbar F))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.moduleSupport_isZero_iff_of_image_eq :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules)
-    (xbar tbar : GeometricPoint X) (himage : xbar.image = tbar.image),
-    IsZero (stalkModuleCat xbar F) ↔ IsZero (stalkModuleCat tbar F))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mem_moduleSupport_iff_stalk :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules) (xbar : GeometricPoint X),
-    xbar.image ∈ moduleSupport F ↔ ¬ IsZero (stalkModuleCat xbar F))

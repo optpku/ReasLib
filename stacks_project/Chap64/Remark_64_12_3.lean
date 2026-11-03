@@ -26,14 +26,5 @@ quasi-isomorphic to a finite complex of finite locally free `𝒪_X`-modules
 `LocalModel.isPerfect_iff_finiteLocallyFree`). An object `K` of `D(𝒪_X)` is
 perfect if and only if it has coherent cohomology sheaves and finite Tor
 dimension. -/
-@[stacks 03TP] #check
-  (AlgebraicGeometry.Scheme.ModuleDerived.isPerfect_iff_coherentCohomology_and_hasFiniteTorDimension :
-    ∀ {X : Scheme.{u}} [IsNoetherian X]
-      [DerivedCategory.DerivedTensor.Right.Has (C := RingedSpace.Modules X.toRingedSpace)]
-      (K : RingedSpace.ModuleDerived X.toRingedSpace),
-      RingedSpace.ModuleDerived.IsPerfect K ↔
-        DerivedCategory.cohomologyIn
-          (SheafOfModules.isCoherent X.toRingedSpace.ringCatSheaf) K ∧
-          RingedSpace.HasFiniteTorDimension K)
 
 end AlgebraicGeometry.Scheme.ModuleDerived

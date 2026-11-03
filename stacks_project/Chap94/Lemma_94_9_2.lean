@@ -39,27 +39,5 @@ classes of pairs `(x, φ)` with `φ : h^* y ⟶ f(x)` on `Sch/U`, given by
 `Sch/U.left`, is an algebraic space over `U`. The source mentions a choice of
 pullbacks for `Y`; that is the selected cleavage used by
 `YonedaSlice.representative` in `Hom.fiberPairClasses`. -/
-@[stacks 02ZY]
-#check (AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces.iff_fiberwise :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y),
-    relativelyRepresentableByAlgebraicSpaces f ↔
-      (∀ U : Over S, (fiberFunctor f U).Faithful) ∧
-        Hom.fiberPairClasses.isAlgebraicSpace f)
-
-#check (AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces.fiberwiseFaithful :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} {f : X ⟶ Y}
-    (hf : relativelyRepresentableByAlgebraicSpaces f) (U : Over S),
-    (fiberFunctor f U).Faithful)
-
-#check (AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces.fiberPairs :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} {f : X ⟶ Y}
-    (hf : relativelyRepresentableByAlgebraicSpaces f),
-    Hom.fiberPairClasses.isAlgebraicSpace f)
-
-#check (AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces.of_fiberwiseFaithful :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} {f : X ⟶ Y}
-    (hFaithful : ∀ U : Over S, (fiberFunctor f U).Faithful)
-    (hPairs : Hom.fiberPairClasses.isAlgebraicSpace f),
-    relativelyRepresentableByAlgebraicSpaces f)
 
 end AlgebraicGeometry

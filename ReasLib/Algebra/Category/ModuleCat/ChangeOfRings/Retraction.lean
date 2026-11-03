@@ -41,10 +41,4 @@ def addRetraction {A B : Type u} [CommRing A] [CommRing B]
     (forget₂ (ModuleCat A) AddCommGrpCat).map
       ((ModuleCat.extendScalarsId A).hom.app M)
 
-/-- On a pure tensor, the additive retraction applies the ring retraction to the scalar. -/
-theorem addRetraction_tmul {A B : Type u} [CommRing A] [CommRing B]
-    (f : A →+* B) (g : B →+* A) (h : g.comp f = RingHom.id A)
-    (M : ModuleCat.{u} A) (b : B) (m : M) :
-    addRetraction f g h M (b ⊗ₜ[A, f] m) = g b • m := sorry
-
 end ModuleCat.ExtendScalars

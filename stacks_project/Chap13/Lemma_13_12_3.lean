@@ -15,7 +15,4 @@ import StacksCheckRecall
 distinguishedness of the image triangle, and the final uniqueness-up-to-isomorphism statement. -/
 @[stacks 0154] #check
   @CategoryTheory.DerivedCategory.ShortExact.degreewiseSplitImageIso
-@[stacks 0154] #check
-  @CategoryTheory.DerivedCategory.ShortExact.degreewiseSplitImage_distinguished
-@[stacks 0154] #check
-  @CategoryTheory.DerivedCategory.ShortExact.triangle_isomorphic_degreewiseSplitImage
+

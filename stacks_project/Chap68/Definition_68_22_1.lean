@@ -21,16 +21,4 @@ components. A morphism `f : X ⟶ Y` is birational if `|f|` induces a bijection 
 the generic points of irreducible components of `|X|` and those of `|Y|`, and for every
 generic point `x` of an irreducible component of `|X|` the local ring map
 `𝒪_{Y, f(x)} ⟶ 𝒪_{X, x}` is an isomorphism. -/
-@[stacks 0ACV] #check (AlgebraicGeometry.AlgebraicSpace.IsBirational :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsDecent X] [IsDecent Y]
-    [HasFiniteIrreducibleComponents X] [HasFiniteIrreducibleComponents Y],
-    (X ⟶ Y) → Prop)
-#check (AlgebraicGeometry.AlgebraicSpace.isBirational_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsDecent X] [IsDecent Y]
-    [HasFiniteIrreducibleComponents X] [HasFiniteIrreducibleComponents Y]
-    (f : X ⟶ Y),
-    IsBirational f ↔
-      Set.BijOn (Points.map f) (genericPoints X) (genericPoints Y) ∧
-        ∀ {x : Points X}, x ∈ genericPoints X → IsIsoStalkMapAt f x)
+

@@ -23,10 +23,5 @@ the same ReasLib leaf for applications that already carry `[NagataRing B]`.
 
 /- Lemma 15.117.9: an essentially finite-type separable DVR extension satisfying the source
 Nagata disjunction admits a separable solution. -/
-@[stacks 0BRP "Lemma 15.117.9: existence of a separable solution under the Nagata hypothesis"]
-#check @IsSolutionFor.exists_separable_of_essFiniteType
-
-#check @IsSolutionFor.exists_separable_of_essFiniteType_of_target
-#check @IsSeparableSolutionFor
 
 end

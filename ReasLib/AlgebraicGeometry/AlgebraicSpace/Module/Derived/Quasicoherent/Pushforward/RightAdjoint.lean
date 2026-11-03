@@ -26,12 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
-/-- Derived pushforward on `DerivedQCoh` along a morphism of quasi-compact
-quasi-separated algebraic spaces has a right adjoint. -/
-instance pushforwardIsLeftAdjoint {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y] :
-    (pushforwardCohomologyIn f).IsLeftAdjoint :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

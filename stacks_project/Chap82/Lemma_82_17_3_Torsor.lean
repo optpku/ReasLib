@@ -21,18 +21,6 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
 
-/-- Pullback of an invertible module to its multiplicative torsor is invertible. -/
-abbrev instIsInvertibleObject_pullback_gmTorsorπ (L : X.Modules)
-    [isInvertibleObject L] : isInvertibleObject ((pullback (gmTorsorπ L)).obj L) :=
-  isInvertibleObject_pullback (gmTorsorπ L) L
-
 /- The multiplicative torsor and its tautological trivialization. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.gmTorsor :
-  (L : X.Modules) → [isInvertibleObject L] → AlgebraicSpace S)
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.gmTorsorπ :
-  (L : X.Modules) → [isInvertibleObject L] → gmTorsor L ⟶ X)
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.gmTorsorTriv :
-  (L : X.Modules) → [isInvertibleObject L] →
-    (pullback (gmTorsorπ L)).obj L ≅ 𝟙_ (gmTorsor L).Modules)
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

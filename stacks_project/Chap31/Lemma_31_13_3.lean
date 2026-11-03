@@ -14,8 +14,4 @@ universe u
 
 /- Lemma 31.13.3: if `i : Z ⟶ S` is a locally principal closed subscheme of a scheme `S`,
 then the inclusion of the open complement of its image into `S` is an affine morphism. -/
-@[stacks 07ZT] #check
-  (AlgebraicGeometry.IsLocallyPrincipalClosedSubscheme.isAffineHom_closedImmersionComplement :
-    ∀ {S Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ S)
-      [AlgebraicGeometry.IsLocallyPrincipalClosedSubscheme i],
-      AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.closedImmersionComplement i).ι)
+

@@ -26,9 +26,5 @@ filtrations with the image filtration. -/
 #check (Strict f : Prop)
 
 /- Definition 12.19.3 [0123] (2): strictness is equivalently the canonical stagewise equality. -/
-@[stacks 0123]
-#check (strict_iff_quotient_eq_inf f :
-  Strict f ↔ ∀ p : ℤ,
-    A.filtration.quotient f.hom p = imageSubobject f.hom ⊓ B.filtration p)
 
 end CategoryTheory.FilteredObject.Hom

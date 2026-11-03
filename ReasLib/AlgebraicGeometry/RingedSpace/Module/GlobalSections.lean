@@ -58,30 +58,10 @@ noncomputable abbrev moduleGlobalSectionsModuleAlong
     Module R (M.val.presheaf.obj (op ⊤)) :=
   Module.compHom (M.val.presheaf.obj (op ⊤)) α
 
-/-- The global-sections functor on `𝒪_X`-modules is additive. -/
-instance moduleGlobalSectionsFunctor_additive (X : RingedSpace.{u}) :
-    (moduleGlobalSectionsFunctor X).Additive := sorry
-
-/-- The global-sections functor on `𝒪_X`-modules preserves monomorphisms.
-
-This is the terminal-open specialization of
-`moduleSectionsEvaluation_preservesMonomorphisms`; it is kept as an instance because the
-abbreviated global-sections functor is a frequent downstream input. -/
-instance moduleGlobalSectionsFunctor_preservesMonomorphisms (X : RingedSpace.{u}) :
-    (moduleGlobalSectionsFunctor X).PreservesMonomorphisms := sorry
-
-/-- The global-sections functor on `𝒪_X`-modules preserves finite limits.  This is the
-terminal-open bridge to `moduleSectionsEvaluation_preservesFiniteLimits`. -/
-noncomputable instance moduleGlobalSectionsFunctor_preservesFiniteLimits
-    (X : RingedSpace.{u}) : PreservesFiniteLimits (moduleGlobalSectionsFunctor X) := sorry
-
-
 section
 
 variable (X : RingedSpace.{u}) (M : X.Modules)
 
-
 end
-
 
 end AlgebraicGeometry.RingedSpace

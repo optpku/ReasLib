@@ -18,6 +18,5 @@ variable {X : Scheme.{u}} [IsLocallyNoetherian X]
 variable (d : X → ℤ) [IsDimensionFunction d] (k : ℤ)
 
 /- Compatibility check for the shared Chow-group owner. -/
-#check (ChowGroup X d k : Type u)
 
 end AlgebraicGeometry

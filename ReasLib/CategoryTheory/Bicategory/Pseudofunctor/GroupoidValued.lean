@@ -40,13 +40,6 @@ abbrev isGroupoidValuedOn
     ObjectProperty (B ⥤ᵖ Cat.{v₂, w}) :=
   fun F ↦ ∀ U, IsGroupoid (F.obj U)
 
-/-- Pointwise groupoidality is preserved by equivalence of pseudofunctors on an arbitrary
-source bicategory. -/
-instance isGroupoidValuedOn.isClosedUnderEquivalences
-    (B : Type uB) [Bicategory.{wB, vB} B] :
-    (isGroupoidValuedOn B :
-      ObjectProperty (B ⥤ᵖ Cat.{v₂, w})).IsClosedUnderEquivalences := sorry
-
 set_option linter.checkUnivs false in
 /-- The full subbicategory of `Cat`-valued pseudofunctors on `B` whose values are groupoids. -/
 abbrev GroupoidValuedOn
@@ -71,20 +64,6 @@ abbrev toPseudofunctor
     {B : Type uB} [Bicategory.{wB, vB} B]
     (F : Pseudofunctor.GroupoidValuedOn B) :=
   F.1
-
-/-- The underlying pseudofunctor of `GroupoidValuedOn.mk F` is the original `F`. -/
-@[simp]
-theorem mk_toPseudofunctor
-    {B : Type uB} [Bicategory.{wB, vB} B]
-    (F : B ⥤ᵖ Cat.{v₂, w})
-    [∀ U, IsGroupoid (F.obj U)] :
-    GroupoidValuedOn.toPseudofunctor (mk F) = F := sorry
-
-/-- A general groupoid-valued owner object has groupoidal values pointwise. -/
-instance pointwiseIsGroupoid
-    {B : Type uB} [Bicategory.{wB, vB} B]
-    (F : Pseudofunctor.GroupoidValuedOn B) :
-    ∀ U, IsGroupoid ((GroupoidValuedOn.toPseudofunctor F).obj U) := sorry
 
 end GroupoidValuedOn
 
@@ -121,23 +100,6 @@ high-frequency projection avoids exposing the raw `.1` projection in downstream 
 abbrev toPseudofunctor
     {C : Type u} [Category.{v₁} C] (F : Pseudofunctor.GroupoidValued C) :=
   F.1
-
-/-- The underlying pseudofunctor of `GroupoidValued.mk F` is the original `F`. -/
-@[simp]
-theorem mk_toPseudofunctor
-    {C : Type u} [Category.{v₁} C]
-    (F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v₂, w})
-    [∀ U, IsGroupoid (F.obj U)] :
-    (mk F).toPseudofunctor = F := sorry
-
-/-- A groupoid-valued pseudofunctor carries the canonical pointwise `IsGroupoid` instances.
-This projection instance lets downstream constructions consume the invariant object property
-without repeatedly reinstalling `F.property` at each use site.
-
-Proof strategy: this is exactly the property projection `F.property`. -/
-instance pointwiseIsGroupoid
-    {C : Type u} [Category.{v₁} C] (F : Pseudofunctor.GroupoidValued C) :
-    ∀ U, IsGroupoid (F.toPseudofunctor.obj U) := sorry
 
 end GroupoidValued
 

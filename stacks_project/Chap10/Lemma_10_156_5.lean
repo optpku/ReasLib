@@ -30,6 +30,4 @@ is purely inseparable, then `B ⊗[A] C` is local and both tensor inclusions are
 local homomorphisms. -/
 @[stacks 092Y]
 #check @Algebra.TensorProduct.Locality.residueFieldPurelyInseparable
-#check @Algebra.TensorProduct.Locality.isLocalRing
-#check @Algebra.TensorProduct.Locality.includeLeft_isLocalHom
-#check @Algebra.TensorProduct.Locality.includeRight_isLocalHom
+

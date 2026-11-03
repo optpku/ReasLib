@@ -61,10 +61,6 @@ def equivKer (π : A' →+* A) [π.IsSquareZeroExtension] :
     KernelModule π ≃ₗ[A'] ker π :=
   LinearEquiv.refl A' (KernelModule π)
 
-/-- An element of the source ring lies in the kernel module iff it vanishes under π. -/
-theorem mem_iff (π : A' →+* A) [π.IsSquareZeroExtension] {x : A'} :
-    (∃ y : KernelModule π, val y = x) ↔ π x = 0 := sorry
-
 /-- The cotangent of the kernel, as a module over the target via A' ⧸ ker π ≃+* A. -/
 instance instModule_cotangent (π : A' →+* A) [hπ : π.IsSquareZeroExtension] :
     Module A (Ideal.Cotangent (ker π)) :=
@@ -175,101 +171,11 @@ def of [IsScalarTower A B N] {Bprime : Type u} [CommRing Bprime]
   kernelEquiv := kernelEquiv
   induces := induces
 
-/-- The right-hand square of a solution commutes. -/
-theorem spec [IsScalarTower A B N] (S : Solution (B := B) (N := N) π c) :
-    S.toB.comp S.fromA' = (algebraMap A B).comp π := sorry
-
-/-- The kernel map of a solution preserves addition. -/
-private theorem kerMap_map_add [IsScalarTower A B N] (S : Solution (B := B) (N := N) π c)
-    (x y : KernelModule π) :
-    -- Local instance justification (proof-local temporary data): unpack the stored ring of the explicit solution.
-    letI := S.commRing
-    -- Local instance justification (proof-local temporary data): unpack its stored square-zero projection.
-    letI := S.isSquareZero
-    -- Local instance justification (search instability): the intermediate ring B is not determined by the kernel type.
-    letI : Module A (KernelModule S.toB) := Module.compHom _ (algebraMap A B)
-    kerMapOf π S.fromA' S.toB S.comm_right (x + y) =
-      kerMapOf π S.fromA' S.toB S.comm_right x + kerMapOf π S.fromA' S.toB S.comm_right y := sorry
-
-/-- The kernel map of a solution respects the base-ring scalar action. -/
-private theorem kerMap_map_smul [IsScalarTower A B N] (S : Solution (B := B) (N := N) π c)
-    (r : A) (x : KernelModule π) :
-    -- Local instance justification (proof-local temporary data): unpack the stored ring of the explicit solution.
-    letI := S.commRing
-    -- Local instance justification (proof-local temporary data): unpack its stored square-zero projection.
-    letI := S.isSquareZero
-    -- Local instance justification (search instability): the intermediate ring B is not determined by the kernel type.
-    letI : Module A (KernelModule S.toB) := Module.compHom _ (algebraMap A B)
-    kerMapOf π S.fromA' S.toB S.comm_right (r • x) =
-      r • kerMapOf π S.fromA' S.toB S.comm_right x := sorry
-
-/-- The A-linear map on kernels induced by a solution. -/
-def kerMap [IsScalarTower A B N] (S : Solution (B := B) (N := N) π c) :
-    -- Local instance justification (proof-local temporary data): bundled `S.commRing` is not globally registered on the structure Solution.
-    letI := S.commRing
-    -- Local instance justification (proof-local temporary data): bundled `S.isSquareZero` is not globally registered on the structure Solution.
-    letI := S.isSquareZero
-    -- Local instance justification (search instability): restrict-scalars along Algebra A B cannot infer the intermediate ring B from KernelModule S.toB.
-    letI : Module A (KernelModule S.toB) :=
-      Module.compHom _ (algebraMap A B)
-    KernelModule π →ₗ[A] KernelModule S.toB :=
-  -- Local instance justification (proof-local temporary data): bundled `S.commRing` is not globally registered on the structure Solution.
-  letI := S.commRing
-  -- Local instance justification (proof-local temporary data): bundled `S.isSquareZero` is not globally registered on the structure Solution.
-  letI := S.isSquareZero
-  -- Local instance justification (search instability): restrict-scalars along Algebra A B cannot infer the intermediate ring B from KernelModule S.toB.
-  letI : Module A (KernelModule S.toB) :=
-    Module.compHom _ (algebraMap A B)
-  { toFun := fun x => kerMapOf π S.fromA' S.toB S.comm_right x
-    map_add' := by exact kerMap_map_add π c S
-    map_smul' := by exact kerMap_map_smul π c S }
-
 /-- `kerMapOf` acts by the structure map A' →+* B'. -/
 theorem kerMapOf_apply {Bprime : Type u} [CommRing Bprime] (fromA' : A' →+* Bprime)
     (toB : Bprime →+* B) (hcomm : toB.comp fromA' = (algebraMap A B).comp π)
     [toB.IsSquareZeroExtension] (x : KernelModule π) :
     val (kerMapOf π fromA' toB hcomm x) = fromA' (val x) := rfl
-
-/-- The inclusion determined by the coefficient identification sends zero to zero. -/
-private theorem inclusion_map_zero [IsScalarTower A B N] (S : Solution (B := B) (N := N) π c) :
-    -- Local instance justification (proof-local temporary data): unpack the stored ring of the explicit solution.
-    letI := S.commRing
-    -- Local instance justification (proof-local temporary data): unpack its stored square-zero projection.
-    letI := S.isSquareZero
-    val (S.kernelEquiv.symm 0) = 0 := sorry
-
-/-- The inclusion determined by the coefficient identification preserves addition. -/
-private theorem inclusion_map_add [IsScalarTower A B N] (S : Solution (B := B) (N := N) π c)
-    (x y : N) :
-    -- Local instance justification (proof-local temporary data): unpack the stored ring of the explicit solution.
-    letI := S.commRing
-    -- Local instance justification (proof-local temporary data): unpack its stored square-zero projection.
-    letI := S.isSquareZero
-    val (S.kernelEquiv.symm (x + y)) = val (S.kernelEquiv.symm x) + val (S.kernelEquiv.symm y) := sorry
-
-/-- The additive inclusion of N into the middle ring of a solution. -/
-def inclusion [IsScalarTower A B N] (S : Solution (B := B) (N := N) π c) :
-    -- Local instance justification (proof-local temporary data): bundled `S.commRing` is not globally registered on the structure Solution.
-    letI := S.commRing
-    -- Local instance justification (proof-local temporary data): bundled `S.isSquareZero` is not globally registered on the structure Solution.
-    letI := S.isSquareZero
-    N →+ S.carrier :=
-  -- Local instance justification (proof-local temporary data): bundled `S.commRing` is not globally registered on the structure Solution.
-  letI := S.commRing
-  -- Local instance justification (proof-local temporary data): bundled `S.isSquareZero` is not globally registered on the structure Solution.
-  letI := S.isSquareZero
-  { toFun := fun n => val (S.kernelEquiv.symm n)
-    map_zero' := by exact inclusion_map_zero π c S
-    map_add' := by exact inclusion_map_add π c S }
-
-/-- The identification of kernels induces the given map c. -/
-theorem induces_eq [IsScalarTower A B N] (S : Solution (B := B) (N := N) π c)
-    (x : KernelModule π) :
-    -- Local instance justification (proof-local temporary data): bundled `S.commRing` is not globally registered on the structure Solution.
-    letI := S.commRing
-    -- Local instance justification (proof-local temporary data): bundled `S.isSquareZero` is not globally registered on the structure Solution.
-    letI := S.isSquareZero
-    S.kernelEquiv (kerMapOf π S.fromA' S.toB S.comm_right x) = c x := sorry
 
 /-- The right-hand commutative square of a solution, as a lifting square. -/
 def toLiftingSquare [IsScalarTower A B N] (S : Solution (B := B) (N := N) π c) :
@@ -281,10 +187,6 @@ def toLiftingSquare [IsScalarTower A B N] (S : Solution (B := B) (N := N) π c) 
   { upper := S.fromA'
     lower := (algebraMap A B)
     comm := S.comm_right }
-
-/-- The bottom row 0 ⟶ ker π ⟶ A' ⟶ A is exact at A'. -/
-theorem exact_bottom :
-    Set.range (val : KernelModule π → A') = (ker π : Set A') := sorry
 
 end Solution
 

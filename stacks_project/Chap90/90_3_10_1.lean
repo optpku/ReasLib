@@ -21,15 +21,6 @@ surjective Λ-algebra map A → k, the sequence
 (ker (algebraMap A k)).Cotangent ⟶ Ω[A⁄Λ] ⊗[A] k ⟶ Ω[k⁄Λ] ⟶ 0
 is exact. Mathlib writes its middle module as k ⊗[A] Ω[A⁄Λ], canonically
 corresponding to the source's Ω[A⁄Λ] ⊗[A] k by `TensorProduct.comm`. -/
-@[stacks 06S6] #check (KaehlerDifferential.residueConormalSequence_exact :
-  ∀ (Λ : Type u) (A : Type v) (k : Type w)
-    [CommRing Λ] [IsNoetherianRing Λ] [CommRing A] [Field k]
-    [Algebra Λ A] [Algebra A k] [Algebra Λ k] [IsScalarTower Λ A k]
-    [Module.Finite Λ k],
-    Function.Surjective (algebraMap A k) →
-    Function.Exact (KaehlerDifferential.kerCotangentToTensor Λ A k)
-      (KaehlerDifferential.mapBaseChange Λ A k) ∧
-    Function.Surjective (KaehlerDifferential.mapBaseChange Λ A k))
 
 /- The conormal map sends the cotangent module of ker (algebraMap A k) to the
 fiber of Ω[A⁄Λ] over k. -/

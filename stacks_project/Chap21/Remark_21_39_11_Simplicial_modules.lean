@@ -32,16 +32,5 @@ has pointlike Hom spaces because its Hom simplicial sets are standard simplices.
 commutative ring `R` and termwise-flat simplicial `R`-modules `X` and `Y`, the alternating-face
 complex `K[X ⊗ Y]` is quasi-isomorphic to the total tensor complex `K[X] ⊗ K[Y]`.  The canonical
 Eilenberg-Zilber owner is stronger: its comparison does not require flatness. -/
-@[stacks 08QD "Remark 21.39.11 termwise-flat Eilenberg-Zilber comparison"]
-#check @ModuleCat.exists_quasiIso_of_termwiseFlat
-
-@[stacks 08QD "Remark 21.39.11 Eilenberg-Zilber comparison"]
-#check @ModuleCat.tensorComparison.quasiIso
-
-@[stacks 08QD "Remark 21.39.11 identity simplex-category Hom spaces"]
-#check SimplexCategory.identity_hasHomSpaces
-
-@[stacks 08QD "Remark 21.39.11 simplicial module flatness bridge"]
-#check @CategoryTheory.SimplicialObject.isTermwiseFlat_iff_moduleFlat
 
 end AlgebraicTopology.AlternatingFaceMapComplex

@@ -30,23 +30,8 @@ open AlgebraicGeometry.AlgebraicSpace.AtWorstNodal
 algebraic spaces over `S` which is flat and locally of finite presentation.
 Then there is a maximal open subspace `sourceLocus f ⊂ X` such that
 `(sourceLocus f).ι ≫ f` is at-worst-nodal of relative dimension 1. -/
-@[stacks 0DSH] #check
-  (AlgebraicGeometry.AlgebraicSpace.AtWorstNodal.sourceLocus_isLargest :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [Flat f] [LocallyOfFinitePresentation f],
-    AtWorstNodal ((sourceLocus f).ι ≫ f) ∧
-      ∀ {U : AlgebraicSpace S} (i : U ⟶ X) [IsOpenImmersion i],
-        AtWorstNodal (i ≫ f) →
-          Set.range (Points.map i) ⊆ (sourceLocus f).pointsSet)
 
 /- Lemma 76.55.4 (2): Formation of the maximal open subspace on which `f` is
 at-worst-nodal of relative dimension 1 commutes with arbitrary cartesian base
 change. -/
-@[stacks 0DSH] #check
-  (AlgebraicGeometry.AlgebraicSpace.AtWorstNodal.sourceLocus_eq_preimage_of_isPullback :
-    ∀ {S : Scheme.{u}}
-    {X Y X' Y' : AlgebraicSpace S} (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y)
-    (g : Y' ⟶ Y) (hcart : IsPullback g' f' f g) [Flat f]
-    [LocallyOfFinitePresentation f],
-    (sourceLocus f').pointsSet = Points.map g' ⁻¹' (sourceLocus f).pointsSet)
 

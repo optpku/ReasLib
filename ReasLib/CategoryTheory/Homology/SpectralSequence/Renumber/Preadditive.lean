@@ -30,9 +30,4 @@ namespace CategoryTheory.CohomologicalSpectralSequence.Renumber
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-/-- The canonical renumbering functor preserves addition of spectral-sequence maps. -/
-@[stacks 0G1Y "additivity of spectral-sequence renumbering"]
-noncomputable instance functor_additive :
-    (functor (C := C)).Additive := sorry
-
 end CategoryTheory.CohomologicalSpectralSequence.Renumber

@@ -72,15 +72,5 @@ class IsTotallyAcyclic (F : Sheaf J AddCommGrpCat.{w}) : Prop where
 
 variable {F : Sheaf J AddCommGrpCat.{w}}
 
-/-- An injective abelian sheaf has vanishing positive Ext cohomology over every sheaf of sets. -/
-instance isTotallyAcyclic_of_injective [Injective F] : IsTotallyAcyclic F := sorry
-
-/-- A totally acyclic sheaf has vanishing positive cohomology over any presheaf of sets after
-sheafification. -/
-theorem IsTotallyAcyclic.isZero_higherCohomologyOverPresheaf
-    [HasSheafify J (Type w)] [hF : IsTotallyAcyclic F]
-    (K : Cᵒᵖ ⥤ Type w) (n : ℕ) :
-    IsZero (cohomologyOverPresheaf K F (n + 1)) := sorry
-
 end Sheaf
 end CategoryTheory

@@ -18,10 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.UniversallyOpen
 
-/-- Universal openness of scheme morphisms is étale local on the source and target. -/
-instance isEtaleLocalAtSourceAndTarget :
-    AlgebraicGeometry.IsEtaleLocalAtSourceAndTarget
-      (@AlgebraicGeometry.UniversallyOpen :
-        MorphismProperty AlgebraicGeometry.Scheme.{u}) := sorry
-
 end AlgebraicGeometry.UniversallyOpen

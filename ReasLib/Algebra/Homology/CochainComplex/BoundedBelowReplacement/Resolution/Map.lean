@@ -48,11 +48,6 @@ abbrev modelHom (m : Map f R S) : R.model ⟶ S.model :=
 abbrev hom (m : Map f R S) : R.complex ⟶ S.complex :=
   LocalizerMorphism.RightResolution.Map.hom m
 
-/-- A map of fixed-lower-bound resolutions commutes with the comparison maps. -/
-@[reassoc]
-theorem comparison_naturality (m : Map f R S) :
-    R.comparison ≫ m.hom = f ≫ S.comparison := sorry
-
 /-- Construct a fixed-lower-bound resolution map from a bundled model morphism and its
 comparison square. -/
 def mk (modelHom : R.model ⟶ S.model)
@@ -60,24 +55,6 @@ def mk (modelHom : R.model ⟶ S.model)
       f ≫ S.comparison) : Map f R S where
   modelHom := modelHom
   comparison_naturality := naturality
-
-/-- The fixed-bound constructor retains the supplied model morphism. -/
-@[simp]
-theorem mk_modelHom (modelHom : R.model ⟶ S.model)
-    (naturality : R.comparison ≫ (StrictlyGE.TermsIn.ι P a).map modelHom =
-      f ≫ S.comparison) :
-    (mk modelHom naturality).modelHom = modelHom := sorry
-
-/-- The cochain map of the fixed-bound constructor is induced by the inclusion functor. -/
-@[simp]
-theorem mk_hom (modelHom : R.model ⟶ S.model)
-    (naturality : R.comparison ≫ (StrictlyGE.TermsIn.ι P a).map modelHom =
-      f ≫ S.comparison) :
-    (mk modelHom naturality).hom = (StrictlyGE.TermsIn.ι P a).map modelHom := sorry
-
-/-- Maps of fixed-lower-bound resolutions are determined by their model morphisms. -/
-@[ext]
-theorem ext {m n : Map f R S} (h : m.modelHom = n.modelHom) : m = n := sorry
 
 /-- The identity map of a fixed-lower-bound resolution. -/
 abbrev id (R : QuasiIsoTo P a K) : Map (𝟙 K) R R :=
@@ -106,5 +83,4 @@ abbrev homEquiv {R S : QuasiIsoTo P a K} : (R ⟶ S) ≃ Map (𝟙 K) R S :=
 end Map
 
 end CochainComplex.StrictlyGE.TermsIn.QuasiIsoTo
-
 

@@ -40,23 +40,4 @@ universe u v
 
 namespace RingHom.FaithfullyFlat
 
-/-- Lemma 10.39.20, tag `090N`: a filtered colimit cocone of faithfully flat
-commutative `R`-algebras is faithfully flat over `R`. -/
-@[stacks 090N "fixed-base filtered-colimit closure"]
-theorem of_isColimit_under
-    {R : Type u} [CommRing R]
-    {J : Type v} [SmallCategory J] [IsFiltered J]
-    (F : J ⥤ Under (CommRingCat.of R))
-    (c : Cocone F) (hc : IsColimit c)
-    (hF : ∀ j, (hom (F.obj j).hom).FaithfullyFlat) :
-    (hom c.pt.hom).FaithfullyFlat := sorry
-
-/-- The canonical-colimit specialization of `of_isColimit_under`. -/
-theorem of_colimit_under
-    {R : Type u} [CommRing R]
-    {J : Type v} [SmallCategory J] [IsFiltered J]
-    (F : J ⥤ Under (CommRingCat.of R)) [HasColimit F]
-    (hF : ∀ j, (hom (F.obj j).hom).FaithfullyFlat) :
-    (hom (colimit F).hom).FaithfullyFlat := sorry
-
 end RingHom.FaithfullyFlat

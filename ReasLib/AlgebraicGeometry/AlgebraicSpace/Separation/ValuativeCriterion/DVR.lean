@@ -32,19 +32,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace ValuativeCriterion.DVR.Along
 
-/-- Let `S` be a scheme. Let `f : X ⟶ Y` and `h : U ⟶ X` be morphisms of
-algebraic spaces over `S`. Assume that `Y` is locally Noetherian, that `f` is
-locally of finite type and quasi-separated, that `h` is of finite type, and
-that the image of `|h| : |U| ⟶ |X|` is dense in `|X|`. If every commutative
-solid diagram `Spec(K) ⟶ U ⟶ X` over `Spec(A) ⟶ Y`, where `A` is a discrete
-valuation ring with field of fractions `K`, has at most one dotted lift to
-`X`, then `f` is separated. -/
-theorem separated_of_uniqueness {S : Scheme.{u}} {U X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) (h : U ⟶ X) [IsLocallyNoetherian Y] [LocallyOfFiniteType f]
-    [QuasiSeparated f] [FiniteType h] [Dominant h]
-    (h_uniqueness : Uniqueness h f) : Separated f :=
-  sorry
-
 end ValuativeCriterion.DVR.Along
 
 end AlgebraicGeometry.AlgebraicSpace

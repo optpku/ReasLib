@@ -63,35 +63,9 @@ end ModuleCat.RestrictScalars
 
 namespace DerivedCategory.IsMPseudoCoherent
 
-/-- Lemma 15.65.11 (1): under pseudo-coherence of the restricted regular module, `m`-pseudo-
-coherence is equivalent before and after restriction of scalars. -/
-@[stacks 064Z "(1), restriction-of-scalars equivalence"]
-theorem iff_restrictScalars
-    (f : A →+* B) (K : DerivedCategory (ModuleCat B)) (m : ℤ)
-    (hB : ((ModuleCat.restrictScalars f).obj (ModuleCat.of B B)).IsPseudoCoherent) :
-    K.IsMPseudoCoherent m ↔
-      ((ModuleCat.restrictScalars f).mapDerivedCategory.obj K).IsMPseudoCoherent m := sorry
-
-/-- Lemma 15.82.2 (065G): evaluation at zero along `R[X] → R` preserves and reflects
-`m`-pseudo-coherence of derived complexes. -/
-@[stacks 065G "polynomial evaluation at zero and m-pseudo-coherence"]
-theorem iff_restrictScalars_polynomialEvalZero
-    {R : Type u} [CommRing R] (K : DerivedCategory (ModuleCat R)) (m : ℤ) :
-    K.IsMPseudoCoherent m ↔
-      ((ModuleCat.restrictScalars (Polynomial.evalRingHom (0 : R))).mapDerivedCategory.obj K).IsMPseudoCoherent m := sorry
-
 end DerivedCategory.IsMPseudoCoherent
 
 namespace DerivedCategory.IsPseudoCoherent
-
-/-- Lemma 15.65.11 (2): under pseudo-coherence of the restricted regular module, pseudo-coherence
-is equivalent before and after restriction of scalars. -/
-@[stacks 064Z "(2), restriction-of-scalars equivalence"]
-theorem iff_restrictScalars
-    (f : A →+* B) (K : DerivedCategory (ModuleCat B))
-    (hB : ((ModuleCat.restrictScalars f).obj (ModuleCat.of B B)).IsPseudoCoherent) :
-    K.IsPseudoCoherent ↔
-      ((ModuleCat.restrictScalars f).mapDerivedCategory.obj K).IsPseudoCoherent := sorry
 
 end DerivedCategory.IsPseudoCoherent
 

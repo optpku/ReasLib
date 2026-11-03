@@ -37,19 +37,10 @@ are equivalent: there exist a scheme `V` over `S`, a point `v` of `V`, and an
 `residueFiberOver f a v` is locally Noetherian; the same holds for every such
 étale morphism; and there exists a field-valued point of `Y` representing `y`
 such that `fieldFiber f p` is locally Noetherian. -/
-@[stacks 0CUW]
-#check (AlgebraicGeometry.AlgebraicSpace.locallyNoetherianFiber_tfae :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (y : Points Y),
-    List.TFAE [existsEtale f y, forallEtale f y, existsField f y])
 
 /- Lemma 71.4.1 (2): if in addition there is a monomorphism `p₀.hom` from the
 spectrum of a field representing `y`, then the conditions of
 `locallyNoetherianFiber_tfae` are also equivalent to `fieldFiber f p₀` being
 locally Noetherian. -/
-@[stacks 0CUW]
-#check (AlgebraicGeometry.AlgebraicSpace.locallyNoetherianFiber_iff_of_mono :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (y : Points Y)
-    (p₀ : FieldValuedPoint Y) [Mono p₀.hom] (hp₀ : Points.mk p₀ = y),
-    IsLocallyNoetherian (fieldFiber f p₀) ↔ existsField f y)
 
 end AlgebraicGeometry.AlgebraicSpace

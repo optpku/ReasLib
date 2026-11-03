@@ -30,19 +30,8 @@ universe v u
 
 namespace CategoryTheory.Nerve
 
-/-- A thin category has a one-coskeletal nerve. -/
-@[stacks 018E "thin nerves are one-coskeletal"]
-instance isCoskeletalOne (C : Type u) [Category.{v} C] [Quiver.IsThin C] :
-    SimplicialObject.IsCoskeletal (nerve C) 1 := sorry
-
 end CategoryTheory.Nerve
 
 namespace SSet.stdSimplex
-
-/-- The standard simplex `Δ[n]` is one-coskeletal, by transporting the thin-nerve instance
-along `SSet.stdSimplex.isoNerve n`. -/
-@[stacks 018E "standard simplex is one-coskeletal"]
-instance isCoskeletalOne (n : ℕ) :
-    SimplicialObject.IsCoskeletal (Δ[n] : SSet.{u}) 1 := sorry
 
 end SSet.stdSimplex

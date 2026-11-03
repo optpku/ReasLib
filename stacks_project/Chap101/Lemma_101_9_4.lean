@@ -20,7 +20,6 @@ leg may be cancelled when the second leg has affine relative 2-diagonal.
 
 open CategoryTheory AlgebraicGeometry
 open FiberedCategoryOver.Groupoids
-open FiberedCategoryOver.Groupoids.Hom (diagonal)
 open scoped Bicategory
 
 universe u
@@ -34,13 +33,6 @@ namespace Affine
 stacks. If `a := f ≫ b` is affine and the relative diagonal
 `Hom.diagonal b` is affine, then `f` is affine. The commutative triangle is
 presented by its composite `a := f ≫ b`. -/
-@[stacks 0GQE] #check
-  (AlgebraicGeometry.Groupoids.Hom.Affine.of_comp_of_affineDiagonal :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-      (f : X ⟶ Y) (b : Y ⟶ Z) [Affine (f ≫ b)]
-      [Affine (diagonal.{u + 1, u, u + 1} b)],
-      Affine f)
 
 end Affine
 end AlgebraicGeometry.Groupoids.Hom

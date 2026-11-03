@@ -29,8 +29,4 @@ namespace Scheme.Etale.Small
 
 variable {X Y : Scheme.{u}}
 
-/-- The induced commutative small-étale ringed-site morphism of any scheme morphism is local. -/
-instance commRingedHom_isLocal (f : X ⟶ Y) : (commRingedHom f).IsLocal :=
-  sorry
-
 end Scheme.Etale.Small

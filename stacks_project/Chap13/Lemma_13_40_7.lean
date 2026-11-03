@@ -16,12 +16,6 @@ subcategory is controlled by its semiorthogonal decomposition with the right
 orthogonal; the double-orthogonal and retract consequences are reusable API. -/
 
 @[stacks 0CQS]
-#check @CategoryTheory.ObjectProperty.Admissible.Right.domain_eq
-
-@[stacks 0CQS]
-#check @CategoryTheory.ObjectProperty.Admissible.Right.isLeftAdjoint_iff
-
-@[stacks 0CQS]
 #check @CategoryTheory.ObjectProperty.Admissible.Right.isoClosure_eq
 
 @[stacks 0CQS]

@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.FormallySmooth
 
-/-- Formal smoothness of morphisms of algebraic spaces is local on the target
-for the fpqc precoverage. -/
-instance isLocalAtTargetFpqc {S : Scheme.{u}} :
-    MorphismProperty.IsLocalAtTarget
-      (@FormallySmooth S : MorphismProperty (AlgebraicSpace S))
-      (fpqcPrecoverage S) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.FormallySmooth

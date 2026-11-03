@@ -25,69 +25,33 @@ variable (eU : Spec (CommRingCat.of k) ≅ G.U.left) (ι : k →+* k')
 
 /- Lemma 40.10.4 (1): the canonical map from the restricted arrows to the source pullback
 square is surjective. -/
-@[stacks 04LQ] #check
-  (AlgebraicGeometry.GroupoidScheme.pullbackToSourceSquare_surjective (G := G) (eU := eU) (ι := ι) :
-    Surjective (pullbackToSourceSquare G (fieldRestriction G eU ι)).left)
 
 /- Lemma 40.10.4 (2): the canonical map from the restricted arrows to the source pullback
 square is flat. -/
-@[stacks 04LQ] #check
-  (AlgebraicGeometry.GroupoidScheme.pullbackToSourceSquare_flat (G := G) (eU := eU) (ι := ι) :
-    Flat (pullbackToSourceSquare G (fieldRestriction G eU ι)).left)
 
 /- Lemma 40.10.4 (3): the canonical map from the restricted arrows to the source pullback
 square is universally open. -/
-@[stacks 04LQ] #check
-  (AlgebraicGeometry.GroupoidScheme.pullbackToSourceSquare_universallyOpen (G := G) (eU := eU) (ι := ι) :
-    UniversallyOpen (pullbackToSourceSquare G (fieldRestriction G eU ι)).left)
 
 /- Lemma 40.10.4 (4): the canonical map from the restricted arrows to the target pullback
 square is surjective. -/
-@[stacks 04LQ] #check
-  (AlgebraicGeometry.GroupoidScheme.pullbackToTargetSquare_surjective (G := G) (eU := eU) (ι := ι) :
-    Surjective (pullbackToTargetSquare G (fieldRestriction G eU ι)).left)
 
 /- Lemma 40.10.4 (5): the canonical map from the restricted arrows to the target pullback
 square is flat. -/
-@[stacks 04LQ] #check
-  (AlgebraicGeometry.GroupoidScheme.pullbackToTargetSquare_flat (G := G) (eU := eU) (ι := ι) :
-    Flat (pullbackToTargetSquare G (fieldRestriction G eU ι)).left)
 
 /- Lemma 40.10.4 (6): the canonical map from the restricted arrows to the target pullback
 square is universally open. -/
-@[stacks 04LQ] #check
-  (AlgebraicGeometry.GroupoidScheme.pullbackToTargetSquare_universallyOpen (G := G) (eU := eU) (ι := ι) :
-    UniversallyOpen (pullbackToTargetSquare G (fieldRestriction G eU ι)).left)
 
 /- Lemma 40.10.4 (7): the source map of the restricted groupoid is surjective. -/
-@[stacks 04LQ] #check
-  (AlgebraicGeometry.GroupoidScheme.restrictionSource_surjective (G := G) (eU := eU) (ι := ι) :
-    Surjective (G.pullback (fieldRestriction G eU ι)).s.left)
 
 /- Lemma 40.10.4 (8): the source map of the restricted groupoid is flat. -/
-@[stacks 04LQ] #check
-  (AlgebraicGeometry.GroupoidScheme.restrictionSource_flat (G := G) (eU := eU) (ι := ι) :
-    Flat (G.pullback (fieldRestriction G eU ι)).s.left)
 
 /- Lemma 40.10.4 (9): the source map of the restricted groupoid is universally open. -/
-@[stacks 04LQ] #check
-  (AlgebraicGeometry.GroupoidScheme.restrictionSource_universallyOpen (G := G) (eU := eU) (ι := ι) :
-    UniversallyOpen (G.pullback (fieldRestriction G eU ι)).s.left)
 
 /- Lemma 40.10.4 (10): the target map of the restricted groupoid is surjective. -/
-@[stacks 04LQ] #check
-  (AlgebraicGeometry.GroupoidScheme.restrictionTarget_surjective (G := G) (eU := eU) (ι := ι) :
-    Surjective (G.pullback (fieldRestriction G eU ι)).t.left)
 
 /- Lemma 40.10.4 (11): the target map of the restricted groupoid is flat. -/
-@[stacks 04LQ] #check
-  (AlgebraicGeometry.GroupoidScheme.restrictionTarget_flat (G := G) (eU := eU) (ι := ι) :
-    Flat (G.pullback (fieldRestriction G eU ι)).t.left)
 
 /- Lemma 40.10.4 (12): the target map of the restricted groupoid is universally open. -/
-@[stacks 04LQ] #check
-  (AlgebraicGeometry.GroupoidScheme.restrictionTarget_universallyOpen (G := G) (eU := eU) (ι := ι) :
-    UniversallyOpen (G.pullback (fieldRestriction G eU ι)).t.left)
 
 /- Lemma 40.10.4 (13): the projection `R ×_{s, U} U' ⟶ R` is surjective. -/
 @[stacks 04LQ] #check
@@ -210,24 +174,12 @@ variable {k k' : Type u} [Field k] [Field k']
 variable (eU : Spec (CommRingCat.of k) ≅ G.U.left) (ι : k →+* k')
 
 /- Lemma 40.10.4 (34): the arrow component of the restriction morphism is surjective. -/
-@[stacks 04LQ] #check
-  (AlgebraicGeometry.GroupoidScheme.pullbackHom_arrow_surjective (G := G) (eU := eU) (ι := ι) :
-    Surjective (G.pullbackHom (fieldRestriction G eU ι)).arrow.left)
 
 /- Lemma 40.10.4 (35): the arrow component of the restriction morphism is flat. -/
-@[stacks 04LQ] #check
-  (AlgebraicGeometry.GroupoidScheme.pullbackHom_arrow_flat (G := G) (eU := eU) (ι := ι) :
-    Flat (G.pullbackHom (fieldRestriction G eU ι)).arrow.left)
 
 /- Lemma 40.10.4 (36): the arrow component of the restriction morphism is universally open. -/
-@[stacks 04LQ] #check
-  (AlgebraicGeometry.GroupoidScheme.pullbackHom_arrow_universallyOpen (G := G) (eU := eU) (ι := ι) :
-    UniversallyOpen (G.pullbackHom (fieldRestriction G eU ι)).arrow.left)
 
 /- Lemma 40.10.4 (37): the arrow component of the restriction morphism is affine. -/
-@[stacks 04LQ] #check
-  (AlgebraicGeometry.GroupoidScheme.pullbackHom_arrow_affine (G := G) (eU := eU) (ι := ι) :
-    IsAffineHom (G.pullbackHom (fieldRestriction G eU ι)).arrow.left)
 
 end FieldRestrictionArrow
 

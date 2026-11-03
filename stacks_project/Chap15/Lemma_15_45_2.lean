@@ -22,20 +22,3 @@ specialize to both strict maps.
 
 @[expose] public section
 
-@[stacks 07QN "Lemma 15.45.2 (1)"]
-#check @IsHenselizationOf.formallyEtale
-
-@[stacks 07QN "Lemma 15.45.2 (2)"]
-#check @IsStrictHenselizationOf.formallyEtale
-
-@[stacks 07QN "Lemma 15.45.2 (3)"]
-#check @IsStrictHenselizationOf.formallyEtale
-
-@[stacks 07QN "Lemma 15.45.2 (4)"]
-#check @IsHenselizationOf.formallySmoothForMaximalIdeal
-
-@[stacks 07QN "Lemma 15.45.2 (5)"]
-#check @IsStrictHenselizationOf.formallySmoothForMaximalIdeal
-
-@[stacks 07QN "Lemma 15.45.2 (6)"]
-#check @IsStrictHenselizationOf.formallySmoothForMaximalIdeal

@@ -21,11 +21,4 @@ tensor model, is owned by `InternalHom.TensorLeft`.
 -/
 
 /- Lemma 15.74.5 (0BYN): the canonical tensor-left comparison and its functoriality. -/
-@[stacks 0BYN "tensor-left derived internal-Hom comparison"]
-#check @CategoryTheory.DerivedCategory.InternalHom.TensorLeft.comparisonOf
 
-#check @CategoryTheory.DerivedCategory.InternalHom.TensorLeft.comparisonOf_natural_tensor
-#check @CategoryTheory.DerivedCategory.InternalHom.TensorLeft.comparisonOf_natural_target
-#check @CategoryTheory.DerivedCategory.InternalHom.TensorLeft.comparisonOf_natural_source
-
-#print axioms CategoryTheory.DerivedCategory.InternalHom.TensorLeft.comparisonOf

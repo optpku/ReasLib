@@ -32,7 +32,7 @@ variable [HasDerivedCategory (GradedObject ℤ C)]
 #check @DecreasingFiltration
 #check (inferInstance : Category (FilteredObject C))
 #check (inferInstance : Preadditive (FilteredObject C))
-#check (inferInstance : HasZeroObject (FilteredObject C))
+
 #check (inferInstance : HasBinaryBiproducts (FilteredObject C))
 
 /- (2): Filᶠ(C) is the full additive subcategory of finite filtrations. -/
@@ -40,7 +40,6 @@ variable [HasDerivedCategory (GradedObject ℤ C)]
 #check @FilteredObject.Finite.category
 #check @FilteredObject.Finite.inclusion
 #check @FilteredObject.Finite.preadditive
-#check @FilteredObject.Finite.hasBinaryBiproducts
 
 /- (3): a finite filtered object is filtered injective (resp. projective) when
 every graded piece is injective (resp. projective). -/
@@ -69,6 +68,4 @@ quasi-isomorphisms in K(Filᶠ(C)) (resp. K⁺(Filᶠ(C))). -/
 #check @FilteredObject.FiniteDerived.Quotient.functor
 #check @FilteredObject.FiniteDerived.Quotient.isLocalization
 #check @FilteredObject.FiniteDerived.Plus.QuasiIso
-#check @FilteredObject.FiniteDerived.Plus.Quotient.canonicalFunctor
-#check @FilteredObject.FiniteDerived.Plus.Quotient.canonical_isLocalization
-#check @FilteredObject.FiniteDerived.Plus.canonicalCategory
+

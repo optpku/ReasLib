@@ -25,11 +25,4 @@ universe u
 
 namespace ValuationRing
 
-/-- Lemma 10.50.18 (Tag 00II): a valuation domain is Noetherian exactly when it is a discrete
-valuation ring or a field. -/
-@[stacks 00II]
-theorem isNoetherianRing_iff_isDiscreteValuationRing_or_isField
-    (A : Type u) [CommRing A] [IsDomain A] [ValuationRing A] :
-    IsNoetherianRing A ↔ IsDiscreteValuationRing A ∨ IsField A := sorry
-
 end ValuationRing

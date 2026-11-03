@@ -43,24 +43,4 @@ noncomputable def one (M : ModuleCat.{u} R) :
     𝟙_ (ModuleCat.{u} R) ⟶ M.exteriorAlgebra :=
   ModuleCat.ofHom (Algebra.linearMap R (ExteriorAlgebra R M))
 
-/-- The exterior-algebra unit sends the scalar-ring unit to the algebra unit. -/
-@[simp]
-theorem one_apply_one (M : ModuleCat.{u} R) :
-    one M (1 : R) = (1 : ExteriorAlgebra R M) := sorry
-
-/-- The exterior-algebra unit is natural in the underlying module. -/
-@[reassoc]
-theorem one_naturality {M N : ModuleCat.{u} R} (f : M ⟶ N) :
-    one M ≫ map f = one N := sorry
-
-/-- Exterior-algebra multiplication evaluates on a pure tensor by algebra multiplication. -/
-@[simp]
-theorem mul_tmul (M : ModuleCat.{u} R) (a b : ExteriorAlgebra R M) :
-    mul M (a ⊗ₜ b) = a * b := sorry
-
-/-- Exterior-algebra multiplication is natural in the underlying module. -/
-@[reassoc]
-theorem mul_naturality {M N : ModuleCat.{u} R} (f : M ⟶ N) :
-    tensorHom (map f) (map f) ≫ mul N = mul M ≫ map f := sorry
-
 end ModuleCat.exteriorAlgebra

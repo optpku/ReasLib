@@ -28,20 +28,6 @@ namespace AlgebraicGeometry.RingedSpace.Modules
 
 variable {X : RingedSpace.{u}} {V U : Opens X.carrier}
 
-/-- Sections of an injective module sheaf restrict surjectively along an
-inclusion of open subsets. -/
-@[stacks 01EA "restriction of sections of an injective module sheaf"]
-theorem restriction_surjective_of_injective
-    {I : X.Modules} (hI : Injective I) (hVU : V ≤ U) :
-    Function.Surjective
-      (((SheafOfModules.forget X.ringCatSheaf).obj I).map (homOfLE hVU).op) := sorry
-
-/-- The underlying additive restriction maps of an injective module sheaf are surjective. -/
-@[stacks 01EA "underlying additive restriction of an injective module sheaf"]
-theorem underlying_restriction_surjective_of_injective
-    {I : X.Modules} (hI : Injective I) (hVU : V ≤ U) :
-    Function.Surjective (((moduleUnderlyingSheaf X).obj I).presheaf.map (homOfLE hVU).op) := sorry
-
 end AlgebraicGeometry.RingedSpace.Modules
 
 end

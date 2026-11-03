@@ -22,5 +22,4 @@ the source-facing file.
 -/
 
 /- Lemma 10.31.2: if `R` is Noetherian and `σ` is finite, then `MvPowerSeries σ R` is Noetherian. -/
-@[stacks 0306 "canonical finite-variable owner"]
-#check @MvPowerSeries.instIsNoetherianRing
+

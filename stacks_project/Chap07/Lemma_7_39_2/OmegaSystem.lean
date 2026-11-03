@@ -21,7 +21,3 @@ diagram.  It supersedes the Chapter-local omega index and system construction.
 open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
-@[stacks 00YP "omega refinement tower"] #check @OrderedRefinement.Saturation.Tower
-#check @OrderedRefinement.Saturation.Tower.hom
-#check @OrderedRefinement.Saturation.Tower.toDiagram
-#check @OrderedRefinement.Saturation.Tower.ofAdvance

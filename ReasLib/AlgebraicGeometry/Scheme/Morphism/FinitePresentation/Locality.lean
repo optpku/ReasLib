@@ -21,12 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.LocallyOfFinitePresentation
 
-/-- Local finite presentation of scheme morphisms is local on the source for the fppf
-precoverage. -/
-instance isLocalAtSourceFppf :
-    CategoryTheory.MorphismProperty.IsLocalAtSource
-      (@AlgebraicGeometry.LocallyOfFinitePresentation :
-        CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fppfPrecoverage := sorry
-
 end AlgebraicGeometry.LocallyOfFinitePresentation

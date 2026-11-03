@@ -20,6 +20,4 @@ universe u
 over (Sch/S)_fppf is limit preserving if for every directed inverse limit
 U = lim U_i of affine schemes over S, the square of fibre categories
 colim 𝒳_{U_i} ⟶ 𝒳_U over colim 𝒴_{U_i} ⟶ 𝒴_U is 2-cartesian. -/
-@[stacks 0CMR] #check (AlgebraicGeometry.Groupoids.Hom.LimitPreserving :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.GroupoidsOver S},
-    (X ⟶ Y) → Prop)
+

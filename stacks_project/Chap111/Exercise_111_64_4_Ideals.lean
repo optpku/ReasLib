@@ -17,10 +17,4 @@ noncomputable section
 /- Exercise 111.64.4 (Ideals): the ideals of `DualNumberPair (ZMod 2)` are
 exactly `⊥`, `Ideal.span {ε₁}`, `Ideal.span {ε₂}`, `Ideal.span {ε₁ + ε₂}`,
 `Ideal.span {ε₁, ε₂}`, and `⊤`. -/
-@[stacks 0GRW] #check
-  (DualNumberPair.ideals_eq :
-    (Set.univ : Set (Ideal (DualNumberPair (ZMod 2)))) =
-      {⊥, Ideal.span {(DualNumberPair.eps1 : DualNumberPair (ZMod 2))},
-        Ideal.span {DualNumberPair.eps2},
-        Ideal.span {DualNumberPair.eps1 + DualNumberPair.eps2},
-        Ideal.span {DualNumberPair.eps1, DualNumberPair.eps2}, ⊤})
+

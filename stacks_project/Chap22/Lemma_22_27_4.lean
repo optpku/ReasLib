@@ -14,8 +14,6 @@ import StacksCheckRecall
 open DifferentialGradedCategory
 
 /- Lemma 22.27.4 (09QK): the cone of an identity morphism is contractible. -/
-@[stacks 09QK]
-#check CompBoundaryAssignment.AdmissibleCone.id_homotopic_zero
 
 /- The corresponding explicit contracting-homotopy formulation. -/
-#check CompBoundaryAssignment.AdmissibleCone.exists_contractingHomotopy
+

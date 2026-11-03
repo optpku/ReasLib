@@ -29,8 +29,3 @@ noncomputable section
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicStack.irreducibleComponentMultiplicity :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
-    [AlgebraicGeometry.AlgebraicStack.IsLocallyNoetherian X]
-    (τ : TopologicalSpace (AlgebraicGeometry.AlgebraicStack.Points X)),
-    @irreducibleComponents (AlgebraicGeometry.AlgebraicStack.Points X) τ → ℕ)

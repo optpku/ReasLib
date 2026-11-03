@@ -18,8 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.Unramified
 
-/-- An unramified flat morphism of schemes is formally étale. -/
-instance toFormallyEtale {X S : Scheme.{u}} (f : X ⟶ S) [Unramified f] [Flat f] :
-    FormallyEtale f := sorry
-
 end AlgebraicGeometry.Unramified

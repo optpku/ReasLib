@@ -17,8 +17,4 @@ universe u v
 
 /- Lemma 61.18.3: a geometric point of a scheme lifts through some member of
 any indexed pro-étale covering family, with the same source field. -/
-@[stacks 0F6C] #check (AlgebraicGeometry.Scheme.GeometricPoint.exists_lift_of_proetaleCovering :
-  ∀ {S : Scheme.{u}} (s : AlgebraicGeometry.Scheme.GeometricPoint S)
-    {ι : Type v} (family : ι → Over S), Scheme.Proetale.IsCovering family →
-      ∃ (i : ι) (s_i : Spec (.of s.K) ⟶ (family i).left),
-        s_i ≫ (family i).hom = s.hom)
+

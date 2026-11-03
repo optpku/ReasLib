@@ -24,10 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- A finite coproduct of schemes admitting ample invertible modules admits an ample invertible
-module. -/
-theorem hasAmpleInvertibleModule_sigma {ι : Type u} [Finite ι] (X : ι → Scheme.{u})
-    (hX : ∀ i, HasAmpleInvertibleModule (X i)) :
-    HasAmpleInvertibleModule (∐ X) := sorry
-
 end AlgebraicGeometry.Scheme.Modules

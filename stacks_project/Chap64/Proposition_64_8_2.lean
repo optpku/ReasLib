@@ -28,9 +28,4 @@ variable {A : Type u₁} {B : Type u₂}
 left exact functor T : 𝒜 ⥤ₗ ℬ with enough injectives on 𝒜, the p-th associated-graded
 functor commutes with RT: gr^p ∘ RT_filtered ≅ RT_ordinary ∘ gr^p as functors
 DF⁺(𝒜) ⥤ D⁺(ℬ). -/
-@[stacks 03TE] #check
-  (CategoryTheory.FilteredObject.FiniteDerived.Plus.LeftExact.GradedPiece.gradedPieceIso :
-    ∀ (T : A ⥤ₗ B) [EnoughInjectives A] (p : ℤ),
-      Plus.LeftExact.functor T (AssociatedGraded.inverts A) (AssociatedGraded.inverts B) ⋙
-          Plus.GradedPiece.canonicalLift B p ≅
-        Plus.GradedPiece.canonicalLift A p ⋙ T.obj.rightDerivedFunctorPlus)
+

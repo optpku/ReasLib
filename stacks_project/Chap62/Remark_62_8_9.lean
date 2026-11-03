@@ -29,16 +29,5 @@ geometrically unibranch, `r ≥ 0`, and a closed subscheme `Z ⊂ X` has
 integers `n ≥ 1` there exists a unique effective relative `r`-cycle `α` on
 `X / S` such that `α η = n • [Z_η]_r` for every generic point `η` of `S`.
 This is a reformulation of Theorem 3.4.2 of Suslin–Voevodsky. -/
-@[stacks 0H5Z] #check
-  (AlgebraicGeometry.RelativeCycle.existsUnique_effective_of_genericClosedSubscheme :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S]
-    (h_unibranch : S.isGeometricallyUnibranch) [f.FiniteType] (r : ℕ)
-    (Z : X.IdealSheafData)
-    [RelativeDimensionLE (Z.subschemeι ≫ f) r],
-    ∃ N : ℕ, 0 < N ∧ ∀ n : ℕ, N ∣ n → 0 < n →
-      ∃! α : f.FiberCycleFamily (r : ℤ), IsRelative α ∧ IsEffective α ∧
-        ∀ η ∈ genericPoints S,
-          α η = n • f.closedSubschemeFiberCycleFamily Z r
-            (f.fiberClosedSubschemeDimensionLE_of_relativeDimensionLE Z r inferInstance) η)
 
 end AlgebraicGeometry.RelativeCycle

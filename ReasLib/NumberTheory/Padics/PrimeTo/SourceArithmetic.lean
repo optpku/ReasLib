@@ -82,15 +82,4 @@ instance natFamily_finite (ι : ℕ+ → Type u) [∀ d, Finite (ι d)] (n : ℕ
 /-- The extension of a positive-degree family agrees with that family in degree one. -/
 @[simp] theorem natFamily_one (ι : ℕ+ → Type u) : natFamily ι 1 = ι 1 := rfl
 
-/-- Reduction modulo every positive modulus coprime to a positive integer separates integers. -/
-theorem int_eq_of_primeTo_reductions (q : ℕ) (hq : 1 ≤ q) (x y : ℤ)
-    (h : ∀ (m : ℕ) [NeZero m], m.Coprime q → (x : ZMod m) = (y : ZMod m)) : x = y := by
-  sorry
-
-/-- Zero weighted counts in every positive degree mean all positive-degree families are empty. -/
-theorem all_empty_of_zero_counts (ι : ℕ+ → Type u) [∀ d, Finite (ι d)]
-    (h : ∀ n : ℕ, 0 < n → ∑ d ∈ n.divisors, d * Nat.card (natFamily ι d) = 0) :
-    ∀ d : ℕ+, IsEmpty (ι d) := by
-  sorry
-
 end PadicInt.PrimeTo

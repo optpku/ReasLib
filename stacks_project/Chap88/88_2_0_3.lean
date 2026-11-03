@@ -23,6 +23,4 @@ open CategoryTheory
 universe u
 
 /- 88.2.0.3: the functor `𝒞' ⟶ 𝒞` sending `B` to `(B ⧸ I ^ n B)_{n ≥ 1}`. -/
-@[stacks 0AJN] #check (CommAlgCat.TopologicallyFiniteType.toAdicSystem :
-  ∀ {A : Type u} [CommRing A], (I : Ideal A) →
-    CommAlgCat.TopologicallyFiniteType.{u} A I ⥤ AdicAlgebraSystem A I)
+

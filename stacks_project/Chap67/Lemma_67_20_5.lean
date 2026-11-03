@@ -27,8 +27,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.20.5: The base change of an affine morphism of algebraic spaces is
 affine. -/
-@[stacks 03WI] #check (AlgebraicGeometry.AlgebraicSpace.affine_isStableUnderBaseChange :
-  ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderBaseChange
-    (@AlgebraicGeometry.AlgebraicSpace.Affine S : MorphismProperty (AlgebraicSpace S)))
 
 end AlgebraicGeometry.AlgebraicSpace

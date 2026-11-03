@@ -25,10 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.FinitePresentation
 
-/-- The target-indexed fibre-dimension function of a proper flat finite-presentation morphism
-of schemes is locally constant. -/
-theorem isLocallyConstant_fiberDimension {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsProper f] [Flat f] [Scheme.Hom.FinitePresentation f] :
-    IsLocallyConstant f.fiberDimension := sorry
-
 end AlgebraicGeometry.Scheme.Hom.FinitePresentation

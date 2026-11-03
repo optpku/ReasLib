@@ -28,9 +28,4 @@ formulation in the text. -/
 
 /- The reusable comparison interface transports the property across an explicit module-sheaf
 isomorphism without exposing a chosen local presentation. -/
-#check @SheafOfModules.IsFinitePresentation.of_iso
-#check @SheafOfModules.IsFinitePresentation.iff_of_iso
 
-#check fun {F G : X.Modules} (e : F ≅ G) [F.IsFinitePresentation] ↦
-  (SheafOfModules.IsFinitePresentation.of_iso (M := F) (N := G) e :
-    G.IsFinitePresentation)

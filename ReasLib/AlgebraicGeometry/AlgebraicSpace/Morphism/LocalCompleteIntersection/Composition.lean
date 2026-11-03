@@ -25,22 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Local complete intersection morphisms of algebraic spaces are stable under
-composition. -/
-instance IsLocalCompleteIntersection.instIsStableUnderComposition {S : Scheme.{u}} :
-    MorphismProperty.IsStableUnderComposition
-      (@IsLocalCompleteIntersection S : MorphismProperty (AlgebraicSpace S)) where
-  comp_mem f g hf hg := by
-    sorry
-
-/-- A composition of local complete intersection morphisms of algebraic spaces
-is a local complete intersection morphism. -/
-instance IsLocalCompleteIntersection.comp {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Y ⟶ Z)
-    [IsLocalCompleteIntersection f] [IsLocalCompleteIntersection g] :
-    IsLocalCompleteIntersection (f ≫ g) :=
-  MorphismProperty.comp_mem
-    (@IsLocalCompleteIntersection S : MorphismProperty (AlgebraicSpace S))
-    f g inferInstance inferInstance
-
 end AlgebraicGeometry.AlgebraicSpace

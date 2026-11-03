@@ -26,12 +26,4 @@ universe u
 
 /- Lemma 99.7.5. Morphisms to the quotient sheaf correspond to kernel-identified
 quasi-coherent quotient pairs flat over the algebraic-space base. -/
-@[stacks 0D3U] #check (AlgebraicGeometry.AlgebraicSpace.Quot.sheafHom_bijective :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B) (F : X.Modules)
-    [F.IsQuasicoherent] (T : AlgebraicSpace S),
-    Function.Bijective (AlgebraicGeometry.AlgebraicSpace.Quot.toSheafHom f F T))
 
-#check (AlgebraicGeometry.AlgebraicSpace.Quot.fpSheafHom_bijective :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B) (F : X.Modules)
-    [F.IsQuasicoherent] (T : AlgebraicSpace S),
-    Function.Bijective (AlgebraicGeometry.AlgebraicSpace.Quot.toFpSheafHom f F T))

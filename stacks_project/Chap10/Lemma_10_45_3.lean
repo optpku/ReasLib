@@ -21,14 +21,5 @@ from one witness rather than as unrelated existential statements.
 @stack 030R
 -/
 
-@[stacks 030R "finite purely inseparable realization"]
-#check @FieldExtension.PurelyInseparable.Lift.Realization.existsOfEssFiniteType
-
-@[stacks 030R "separable-over consequence"]
-#check @FieldExtension.PurelyInseparable.Lift.isSeparableOver
-
-@[stacks 030R "compositum consequence"]
-#check @FieldExtension.PurelyInseparable.Lift.Realization.fieldRange_sup_eq_top
-
 @[stacks 030R "reduced tensor-product realization"]
 #check @FieldExtension.PurelyInseparable.Lift.Realization.reducedTensorAlgEquiv

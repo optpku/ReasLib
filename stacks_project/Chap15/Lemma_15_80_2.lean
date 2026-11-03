@@ -21,5 +21,4 @@ open CategoryTheory
 
 /- Lemma 15.80.2 (0FXI): strong generation by `R[0]` forces regularity and finite Krull
 dimension. -/
-@[stacks 0FXI "Lemma 15.80.2"]
-#check @regularFiniteKrullDimension_of_ringSingleInPerfectDerived_isStrongGenerator
+

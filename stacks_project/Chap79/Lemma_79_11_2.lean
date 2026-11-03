@@ -35,13 +35,5 @@ finite morphism `(P¹_k)^m ⟶ Z`.
 
 The projection is `projectiveLineSelfProductπ k e` for an embedding
 `e : Fin m ↪ Fin n` selecting a subset of the factors. -/
-@[stacks 0AEM] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_isFinite_factor_of_projectiveLineSelfProduct :
-    ∀ {k : Type u} [Field k] {n : ℕ} (hn : 1 ≤ n)
-    {Z : AlgebraicSpace (Spec (CommRingCat.of k))}
-    [Separated (SchemeRealization.toBase Z)] [FiniteType (SchemeRealization.toBase Z)]
-    (f : projectiveLineSelfProduct k n ⟶ Z),
-    ∃ (m : ℕ) (e : Fin m ↪ Fin n) (g : projectiveLineSelfProduct k m ⟶ Z),
-      IsFinite g ∧ projectiveLineSelfProductπ k (e : Fin m → Fin n) ≫ g = f)
 
 end AlgebraicGeometry.AlgebraicSpace

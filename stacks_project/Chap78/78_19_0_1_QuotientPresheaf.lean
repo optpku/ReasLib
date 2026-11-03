@@ -18,8 +18,3 @@ canonical pullback instance for algebraic spaces.
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.quotientPresheaf :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {B : AlgebraicGeometry.AlgebraicSpace S}
-    {U : CategoryTheory.Over B},
-    AlgebraicGeometry.AlgebraicSpace.PreRelation U →
-      CategoryTheory.Functor (CategoryTheory.Over S)ᵒᵖ (Type u))

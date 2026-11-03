@@ -25,13 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.AssociatedModule
 
-/-- For a finite locally free source, the canonical comparison from the
-associated scheme-level internal Hom to internal Hom on a big standard site is
-invertible. -/
-instance bigModuleInternalHomComparisonIsIsoOfFiniteLocallyFree
-    (S : Scheme.{u}) (τ : StandardTopology) (F G : Scheme.QCoh S)
-    [F.obj.IsFiniteLocallyFree] :
-    IsIso (bigModuleInternalHomComparison S τ F G
-      (SheafOfModules.IsFiniteLocallyFree.isFinitePresentation F.obj)) := sorry
-
 end AlgebraicGeometry.Scheme.AssociatedModule

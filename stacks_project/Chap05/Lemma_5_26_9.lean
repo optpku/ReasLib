@@ -26,12 +26,4 @@ universe u
 
 /- Lemma 5.26.9 (2): the source's two minimality hypotheses assemble into two
 `MinimalStoneanCover` values, whose canonical comparison is a homeomorphism. -/
-@[stacks 090D "uniqueness of minimal Stonean covers up to isomorphism"]
-#check (fun {X : CompHaus.{u}} {Y Z : Stonean.{u}}
-  {f : Y.compHaus ⟶ X} {g : Z.compHaus ⟶ X}
-  (hf_surj : Function.Surjective f) (hg_surj : Function.Surjective g)
-  (hf_min : ∀ E : Set Y, E ≠ (Set.univ : Set Y) → IsClosed E → f '' E ≠ (Set.univ : Set X))
-  (hg_min : ∀ E : Set Z, E ≠ (Set.univ : Set Z) → IsClosed E → g '' E ≠ (Set.univ : Set X)) ↦
-  Nonempty.intro (CompHaus.MinimalStoneanCover.homeomorph
-    { space := Y, π := f, minimal := ⟨hf_surj, hf_min⟩ }
-    { space := Z, π := g, minimal := ⟨hg_surj, hg_min⟩ }))
+

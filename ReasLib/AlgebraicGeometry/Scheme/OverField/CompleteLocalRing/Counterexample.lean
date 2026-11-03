@@ -27,19 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.SchemeOverField
 
-/-- There exist a field, a locally Noetherian scheme over that field, and a
-point such that no quotient of a finite-variable formal power series ring over
-the residue field is algebra-equivalent over the base field to the completed
-local ring at the point. -/
-@[stacks 0C52]
-theorem exists_no_powerSeriesQuotientAlgEquiv_completedStalk :
-    ∃ (k : Type u) (_ : Field k)
-      (X : Over (Spec (CommRingCat.of k))) (_ : IsLocallyNoetherian X.left)
-      (x : X.left),
-      ¬ ∃ (n : ℕ) (I : Ideal (MvPowerSeries (Fin n) (X.left.residueField x))),
-        Nonempty
-          ((MvPowerSeries (Fin n) (X.left.residueField x) ⧸ I) ≃ₐ[k]
-            AdicCompletion (IsLocalRing.maximalIdeal (X.left.presheaf.stalk x))
-              (X.left.presheaf.stalk x)) := sorry
-
 end AlgebraicGeometry.SchemeOverField

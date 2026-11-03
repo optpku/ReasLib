@@ -20,10 +20,4 @@ postcomposition equalizers make every connected component filtered.  Exactness o
 abelian-group colimits is recorded at the canonical `HasExactColimitsOfShape` interface.
 -/
 
-@[stacks 04B0 "filtered connected-component criterion"]
-#check @CategoryTheory.ConnectedComponents.component.isFiltered_of_postcomposition
-
-@[stacks 04B0 "exact abelian-group colimits"]
-#check @CategoryTheory.hasExactColimitsOfShape_addCommGrp_of_postcomposition
-
 end

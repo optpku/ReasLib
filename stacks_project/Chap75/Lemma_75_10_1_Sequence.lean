@@ -37,10 +37,3 @@ universe u
   ∀ {S : Scheme.{u}} {U V X : AlgebraicSpace S} (j : U ⟶ X) (f : V ⟶ X),
     Limits.pullback j f ⟶ X)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mayerVietorisLowerShriekδ :
-  ∀ {S : Scheme.{u}} {U V X : AlgebraicSpace S} (j : U ⟶ X) [Etale j]
-    (f : V ⟶ X) [Etale f] (E : ModuleDerived X)
-    (h : (mayerVietorisLowerShriekCochainShortComplex j f
-      (DerivedCategory.Q.objPreimage E)).ShortExact),
-    E ⟶ ((lowerShriekDerived (fiberHom j f)).obj
-      ((restrictFunctorDerived (fiberHom j f)).obj E))⟦(1 : ℤ)⟧)

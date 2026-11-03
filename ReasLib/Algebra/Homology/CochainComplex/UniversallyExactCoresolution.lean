@@ -62,17 +62,6 @@ def of (cocomplex : CochainComplex (ModuleCat.{v} A) ℕ) (ι : M ⟶ cocomplex.
     UniversallyExactCoresolution M :=
   { cocomplex, ι, ι_d, augmentationInjective, augmentationExact, successorExact }
 
-/-- The tensor-stable injectivity and exactness specification of a universally exact
-coresolution. -/
-theorem spec (P : UniversallyExactCoresolution M) :
-    LinearMap.UniversallyInjective.{u, v, v, max u v} P.ι.hom ∧
-    (∀ (Q : Type (max u v)) [AddCommGroup Q] [Module A Q],
-      LinearMap.range (P.ι.hom.rTensor Q) =
-        LinearMap.ker ((P.cocomplex.d 0 1).hom.rTensor Q)) ∧
-    ∀ n (Q : Type (max u v)) [AddCommGroup Q] [Module A Q],
-      LinearMap.range ((P.cocomplex.d n (n + 1)).hom.rTensor Q) =
-        LinearMap.ker ((P.cocomplex.d (n + 1) (n + 2)).hom.rTensor Q) := sorry
-
 end UniversallyExactCoresolution
 
 end ModuleCat

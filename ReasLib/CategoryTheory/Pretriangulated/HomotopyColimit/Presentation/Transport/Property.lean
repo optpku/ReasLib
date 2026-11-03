@@ -37,20 +37,4 @@ objects of the functor category. -/
 def diagram (X : D) : ObjectProperty (ℕ ⥤ D) :=
   fun K => HomotopyColimit.IsOf K X
 
-/-- Membership in `IsOf.diagram X` is the homotopy-colimit relation with target `X`. -/
-@[simp]
-theorem diagram_apply (X : D) (K : ℕ ⥤ D) :
-    diagram X K ↔ HomotopyColimit.IsOf K X := sorry
-
-/-- Homotopy-colimit objects of a fixed sequential diagram are closed under isomorphisms. -/
-@[stacks 0CRH]
-instance isClosedUnderIsomorphisms (K : ℕ ⥤ D) :
-    ObjectProperty.IsClosedUnderIsomorphisms (HomotopyColimit.IsOf K) := sorry
-
-/-- Sequential diagrams presenting a fixed homotopy-colimit object are closed under
-isomorphisms. -/
-@[stacks 0CRH]
-instance diagramIsClosedUnderIsomorphisms (X : D) :
-    ObjectProperty.IsClosedUnderIsomorphisms (diagram X) := sorry
-
 end CategoryTheory.HomotopyColimit.IsOf

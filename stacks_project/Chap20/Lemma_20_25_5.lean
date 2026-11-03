@@ -18,13 +18,5 @@ open SheafOfModules.RingedSite
 commutative-ring sheaves is a derivation from global functions to first cohomology of the kernel.
 The source word "surjection" is represented by `Sheaf.IsLocallySurjective`, not by the weaker
 categorical class `Epi`; no splitting of the extension is chosen. -/
-@[stacks 0B8S "square-zero boundary derivation"]
-#check @AlgebraicGeometry.RingedSpace.Module.Cohomology.SquareZero.boundaryDerivation
-
-#check @AlgebraicGeometry.RingedSpace.Module.Cohomology.SquareZero.boundaryLinearMap
-#check @AlgebraicGeometry.RingedSpace.Module.Cohomology.SquareZero.H1_kernelEquiv
-#check @AlgebraicGeometry.RingedSpace.Module.Cohomology.SquareZero.H1_isomorphic_kernel
-#check @AlgebraicGeometry.RingedSpace.Module.Cohomology.SquareZero.boundaryLinearMap_leibniz
-#check @AlgebraicGeometry.RingedSpace.Module.Cohomology.SquareZero.boundaryDerivation_toLinearMap
 
 end

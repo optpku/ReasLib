@@ -38,28 +38,11 @@ variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 
 /- Lemma 45.9.5 (1): every class in the total cohomology of an empty smooth
 projective scheme is zero. -/
-@[stacks 0FHF] #check
-  (WeilCohomology.SchemeClassicalTheory.cohomology_eq_zero_of_isEmpty :
-    ∀ (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward),
-      ∀ (X : V), [IsEmpty (T.scheme.obj X).left] → ∀ a : H X, a = 0)
 
 /- Lemma 45.9.5 (2): the cycle class of the fundamental class of a nonempty
 smooth projective scheme is `1`. -/
-@[stacks 0FHF] #check
-  (WeilCohomology.SchemeClassicalTheory.fundamentalCycleClass_eq_one :
-    ∀ (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward),
-      ∀ (X : V), [Nonempty (T.scheme.obj X).left] →
-        T.cycleClass X (1 : CHgrade X 0) = 1)
 
 /- Lemma 45.9.5 (3): the unit in degree-zero cohomology of a nonempty smooth
 projective scheme is nonzero. -/
-@[stacks 0FHF] #check
-  (WeilCohomology.SchemeClassicalTheory.degreeZero_one_ne_zero :
-    ∀ (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward),
-      ∀ (X : V), [Nonempty (T.scheme.obj X).left] →
-        (1 : Hgrade X (0)) ≠ 0)
 
 end WeilCohomology

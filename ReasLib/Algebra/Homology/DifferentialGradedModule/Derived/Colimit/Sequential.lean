@@ -33,12 +33,5 @@ variable {R : Type u} [CommRing R]
 namespace DifferentialGradedModule.Derived.SequentialColimit
 
 variable {A : CochainDGAlgebra.{u, v} R}
-variable (S : ℕ ⥤ DifferentialGradedModule.{u, v} A)
-
-/-- Lemma 22.23.2 (0CRL): the derived image of the termwise colimit is a homotopy colimit of a
-sequential diagram of right DG modules. -/
-@[stacks 0CRL "sequential colimit as a homotopy colimit of DG modules"]
-theorem isOf :
-    HomotopyColimit.IsOf (S ⋙ fromModules A) ((fromModules A).obj (colimit S)) := sorry
 
 end DifferentialGradedModule.Derived.SequentialColimit

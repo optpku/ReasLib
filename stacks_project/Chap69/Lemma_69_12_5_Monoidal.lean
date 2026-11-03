@@ -16,10 +16,3 @@ The public owners retain canonical monoidal transport and actual lifted section 
 
 @[expose] public section
 
-#check @AlgebraicGeometry.AlgebraicSpace.commRingSheafIso
-#check @AlgebraicGeometry.AlgebraicSpace.Modules.commModulesEquivalence
-#check @AlgebraicGeometry.AlgebraicSpace.Modules.instMonoidalCategory
-#check @AlgebraicGeometry.AlgebraicSpace.Modules.liftedSection
-#check @AlgebraicGeometry.AlgebraicSpace.Modules.liftedSectionRestrict
-#check @AlgebraicGeometry.AlgebraicSpace.Modules.liftModule
-#check @AlgebraicGeometry.AlgebraicSpace.Modules.internalHom

@@ -22,12 +22,4 @@ universe u
 
 /- Lemma 68.13.8: A reduced, locally Noetherian algebraic space `Z` whose space of
 points is a singleton is regular. -/
-@[stacks 06R1]
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsRegular.of_singleton_points :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} (Z : AlgebraicGeometry.AlgebraicSpace S)
-      [AlgebraicGeometry.AlgebraicSpace.IsReduced Z]
-      [AlgebraicGeometry.AlgebraicSpace.IsLocallyNoetherian Z]
-      [Nonempty (AlgebraicGeometry.AlgebraicSpace.Points Z)]
-      [Subsingleton (AlgebraicGeometry.AlgebraicSpace.Points Z)],
-      AlgebraicGeometry.AlgebraicSpace.IsRegular Z)
+

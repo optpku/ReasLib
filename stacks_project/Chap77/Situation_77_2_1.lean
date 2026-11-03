@@ -21,7 +21,7 @@ universe u
 section
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-  [FiniteType f] [Decent f] (ℱ : X.Modules) [ℱ.IsQuasicoherent] [ℱ.IsFiniteType]
+  [FiniteType f] [Decent f]   
   (y : |Y|)
 
 /- Situation 77.2.1: `S` is a scheme, `f : X ⟶ Y` is a finite type decent morphism
@@ -29,12 +29,5 @@ of algebraic spaces over `S`, `ℱ : X.Modules` is a finite type quasi-coherent
 𝒪_X-module, and `y : |Y|` is a point of `Y`. -/
 @[stacks 0CV6] #check (AlgebraicGeometry.AlgebraicSpace.Hom : ∀ {S : AlgebraicGeometry.Scheme.{u}},
   AlgebraicGeometry.AlgebraicSpace S → AlgebraicGeometry.AlgebraicSpace S → Type (u + 1))
-#check (f : AlgebraicGeometry.AlgebraicSpace.Hom X Y)
-#check (inferInstance : AlgebraicGeometry.AlgebraicSpace.FiniteType f)
-#check (inferInstance : AlgebraicGeometry.AlgebraicSpace.Decent f)
-#check (ℱ : X.Modules)
-#check (inferInstance : ℱ.IsQuasicoherent)
-#check (inferInstance : ℱ.IsFiniteType)
-#check (y : |Y|)
 
 end

@@ -25,10 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- A scheme with Noetherian underlying space is normal if and only if it admits a finite
-pairwise disjoint open cover by normal integral open subschemes. -/
-theorem isNormal_iff_hasFinitePairwiseDisjointOpenCoverByNormalIntegral
-    (X : Scheme.{u}) [TopologicalSpace.NoetherianSpace X] :
-    X.isNormal ↔ X.HasFinitePairwiseDisjointOpenCoverByNormalIntegral := sorry
-
 end AlgebraicGeometry.Scheme

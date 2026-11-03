@@ -20,5 +20,3 @@ The reusable projective-module patching criterion is owned by `Module.Projective
 
 @[expose] public section
 
-@[stacks 0H7M]
-#check @Module.Projective.of_quotients_of_inf_eq_bot

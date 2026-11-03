@@ -30,10 +30,4 @@ namespace AlgebraicGeometry.RingedSpace.ModuleDerived.IsMPseudoCoherent
 
 variable {X Y : RingedSpace.{u}}
 
-/-- Lemma 20.47.3: derived pullback preserves `m`-pseudo-coherence. -/
-@[stacks 09U7]
-theorem pullback (f : X ⟶ Y)
-    {E : ModuleDerived Y} {m : ℤ} (hE : IsMPseudoCoherent E m) :
-    IsMPseudoCoherent ((RingedSpace.modulePullbackDerived f).obj E) m := sorry
-
 end AlgebraicGeometry.RingedSpace.ModuleDerived.IsMPseudoCoherent

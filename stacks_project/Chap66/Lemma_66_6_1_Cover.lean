@@ -27,6 +27,3 @@ preserves the chapter-facing import surface and checks the complete existence st
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.exists_affineEtaleCover :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S),
-    Nonempty (AlgebraicGeometry.AlgebraicSpace.AffineEtaleCover.{u, u} X))

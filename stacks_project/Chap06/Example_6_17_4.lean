@@ -20,10 +20,7 @@ instead of introducing another isomorphic wrapper. -/
 
 /- Example 6.17.4 (1): the map from the constant presheaf to constant maps induces the canonical
 comparison from its sheafification to the sheaf of locally constant `A`-valued functions. -/
-@[stacks 0081 "comparison induced by constant maps"]
-recall TopCat.Sheaf.Constant.toDiscrete
 
 /- Example 6.17.4 (2): this canonical comparison is an isomorphism, so the sheafification of the
 constant presheaf with value `A` is the constant sheaf with value `A`. -/
-@[stacks 0081 "sheafification identifies the constant sheaf"]
-recall TopCat.Sheaf.Constant.toDiscrete_isIso
+

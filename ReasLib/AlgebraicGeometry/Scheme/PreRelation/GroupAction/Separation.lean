@@ -25,16 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.PreRelation
 
-/-- The relation map of a finite residue-field free group action on a quasi-separated
-scheme over the base is quasi-compact. -/
-instance instQuasiCompact_hom_ofAut {S : Scheme.{u}} {U : Over S} {G : Type u}
-    [Group G] [Finite G] (ρ : G →* Aut U) [IsResidueFieldFree ρ]
-    [QuasiSeparated U.hom] : QuasiCompact (ofAut ρ).hom.left := sorry
-
-/-- The relation map of a finite residue-field free group action on a separated scheme
-over the base is a closed immersion. -/
-instance instIsClosedImmersion_hom_ofAut {S : Scheme.{u}} {U : Over S} {G : Type u}
-    [Group G] [Finite G] (ρ : G →* Aut U) [IsResidueFieldFree ρ]
-    [IsSeparated U.hom] : IsClosedImmersion (ofAut ρ).hom.left := sorry
-
 end AlgebraicGeometry.Scheme.PreRelation

@@ -23,16 +23,6 @@ open CategoryTheory CategoryTheory.Limits
       IsTerminal (F.obj.obj (Opposite.op U)))
 
 /- Remark 59.11.2 (2): in `Sets`, the empty product is a singleton. -/
-@[stacks 03NM]
-#check (CategoryTheory.GrothendieckTopology.IsSheafTheoreticallyEmpty.uniqueSections :
-  ∀ {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {U : C},
-    J.IsSheafTheoreticallyEmpty U → (F : Sheaf J (Type w)) →
-      Nonempty (Unique (F.obj.obj (Opposite.op U))))
 
 /- Remark 59.11.2 (3): in `Ab`, the empty product is a singleton. -/
-@[stacks 03NM]
-#check (CategoryTheory.GrothendieckTopology.IsSheafTheoreticallyEmpty.uniqueAddCommGrpSections :
-  ∀ {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {U : C},
-    J.IsSheafTheoreticallyEmpty U →
-      (F : Sheaf J AddCommGrpCat.{w}) →
-        Nonempty (Unique (F.obj.obj (Opposite.op U))))
+

@@ -21,8 +21,6 @@ Composition of quasi-finite ring maps is the canonical Mathlib
 -/
 
 /- Lemma 10.122.8: a composition of quasi-finite ring maps is quasi-finite. -/
-@[stacks 00PO]
-#check @Algebra.FiniteType.QuasiFinite.comp
 
 @[stacks 00PO "ring-hom quasi-finite composition"]
 #check @RingHom.QuasiFinite.comp

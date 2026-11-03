@@ -42,24 +42,4 @@ abbrev IsFinitePresentationOnSchemesOver {F G : (SchemesOver B)ᵒᵖ ⥤ Type (
     (φ : F ⟶ G) : Prop :=
   SchemeOver.IsFinitePresentation φ
 
-#check (AlgebraicGeometry.AlgebraicSpace.SchemeOver.isClosedImmersion_iff :
-  ∀ {F G : (SchemesOver B)ᵒᵖ ⥤ Type (u + 1)} (φ : F ⟶ G),
-    IsClosedImmersionOnSchemesOver φ ↔
-      uliftYoneda.{u + 1}.relativelyRepresentable φ ∧
-        ∀ ⦃σ τ : SchemesOver B⦄ (ξ : uliftYoneda.{u + 1}.obj σ ⟶ G)
-          (fst : uliftYoneda.{u + 1}.obj τ ⟶ F) (snd : τ ⟶ σ),
-          IsPullback fst (uliftYoneda.{u + 1}.map snd) φ ξ →
-            AlgebraicGeometry.IsClosedImmersion snd.left.left)
-
-#check (AlgebraicGeometry.AlgebraicSpace.SchemeOver.isFinitePresentation_iff :
-  ∀ {F G : (SchemesOver B)ᵒᵖ ⥤ Type (u + 1)} (φ : F ⟶ G),
-    IsFinitePresentationOnSchemesOver φ ↔
-      uliftYoneda.{u + 1}.relativelyRepresentable φ ∧
-        ∀ ⦃σ τ : SchemesOver B⦄ (ξ : uliftYoneda.{u + 1}.obj σ ⟶ G)
-          (fst : uliftYoneda.{u + 1}.obj τ ⟶ F) (snd : τ ⟶ σ),
-          IsPullback fst (uliftYoneda.{u + 1}.map snd) φ ξ →
-            AlgebraicGeometry.LocallyOfFinitePresentation snd.left.left ∧
-              AlgebraicGeometry.QuasiCompact snd.left.left ∧
-              AlgebraicGeometry.QuasiSeparated snd.left.left)
-
 end AlgebraicGeometry.AlgebraicSpace.Quot

@@ -24,9 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidAlgebraicSpace.QCoh
 
-/-- Equivariant quasi-coherent modules on a groupoid in algebraic spaces admit all
-same-universe small colimits. -/
-theorem hasColimitsOfSize {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) : HasColimitsOfSize.{u, u} G.QCoh := sorry
-
 end AlgebraicGeometry.GroupoidAlgebraicSpace.QCoh

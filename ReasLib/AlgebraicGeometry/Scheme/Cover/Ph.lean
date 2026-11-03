@@ -70,20 +70,6 @@ abbrev StandardPhCovering.map {T : Scheme.{u}} [IsAffine T] (Φ : StandardPhCove
     (j : Fin Φ.m) : Φ.obj j ⟶ T :=
   ((Φ.cover j : Φ.source.Opens)).ι ≫ Φ.toBase
 
-/-- Every chart of a standard `ph` covering is affine. -/
-theorem StandardPhCovering.isAffine_obj {T : Scheme.{u}} [IsAffine T]
-    (Φ : StandardPhCovering T) (j : Fin Φ.m) :
-    IsAffine (Φ.obj j) := sorry
-
-/-- The proper, surjective, affine-chart, and covering data of a standard
-`ph` covering. -/
-theorem StandardPhCovering.source_spec {T : Scheme.{u}} [IsAffine T]
-    (Φ : StandardPhCovering T) :
-    IsProper Φ.toBase ∧
-      Surjective Φ.toBase ∧
-        (∀ j, IsAffine (Φ.obj j)) ∧
-          (⨆ j, ((Φ.cover j : Φ.source.Opens)) = ⊤) := sorry
-
 /-- A `ph` covering is a locally finite-type family whose pullback to every
 affine open admits a standard proper-surjective refinement. -/
 class PhCovering {ι : Type v} {T : Scheme.{u}}
@@ -95,34 +81,5 @@ class PhCovering {ι : Type v} {T : Scheme.{u}}
     ∀ U : T.affineOpens, ∃ Φ : StandardPhCovering U,
       ∀ j : Fin Φ.m, ∃ i : ι, ∃ g : Φ.obj j ⟶ pullback (π i) U.1.ι,
         g ≫ pullback.snd (π i) U.1.ι = Φ.map j
-
-/-- A family is a `ph` covering exactly when its members are locally of finite
-type and it admits a standard refinement over every affine open of the target. -/
-theorem phCovering_iff {ι : Type v} {T : Scheme.{u}}
-    (X : ι → Scheme.{u}) (π : ∀ i, X i ⟶ T) :
-    PhCovering X π ↔
-      (∀ i, LocallyOfFiniteType (π i)) ∧
-        ∀ U : T.affineOpens, ∃ Φ : StandardPhCovering U,
-          ∀ j : Fin Φ.m, ∃ i, ∃ g : Φ.obj j ⟶ pullback (π i) U.1.ι,
-            g ≫ pullback.snd (π i) U.1.ι = Φ.map j := sorry
-
-/-- Every member of a `ph` covering family is locally of finite type. -/
-instance phCoveringLocallyOfFiniteType {ι : Type v} {T : Scheme.{u}}
-    {X : ι → Scheme.{u}} {π : ∀ i, X i ⟶ T}
-    [h : PhCovering X π] (i : ι) : LocallyOfFiniteType (π i) := sorry
-
-/-- A `ph` covering admits a standard proper-surjective refinement over every
-affine open of its target. -/
-theorem PhCovering.exists_standardPhRefinement
-    {ι : Type v} {T : Scheme.{u}} {X : ι → Scheme.{u}} {π : ∀ i, X i ⟶ T}
-    [h : PhCovering X π] (U : T.affineOpens) :
-    ∃ Φ : StandardPhCovering U,
-      ∀ j : Fin Φ.m, ∃ i : ι, ∃ g : Φ.obj j ⟶ pullback (π i) U.1.ι,
-        g ≫ pullback.snd (π i) U.1.ι = Φ.map j := sorry
-
-/-- A proper surjective morphism, regarded as a singleton family, is a `ph` covering. -/
-instance phCoveringSingletonOfProperSurjective {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsProper f] [Surjective f] :
-    PhCovering (fun _ : PUnit ↦ Y) (fun _ : PUnit ↦ f) := sorry
 
 end AlgebraicGeometry

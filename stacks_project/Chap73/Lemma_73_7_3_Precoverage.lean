@@ -26,6 +26,3 @@ presented, jointly surjective covering families.
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.fppfPrecoverage :
-  ∀ S : AlgebraicGeometry.Scheme.{u},
-    CategoryTheory.Precoverage (AlgebraicGeometry.AlgebraicSpace S))

@@ -119,26 +119,6 @@ theorem self_of_krullDimLE_zero
   apply self_of_ringKrullDim_eq_zero
   exact (ringKrullDimZero_iff_ringKrullDim_eq_zero (R := R)).mp inferInstance
 
-/-- Localizing a Cohen--Macaulay module at a prime in its support remains
-Cohen--Macaulay. -/
-@[stacks 0AAG]
-theorem localizedModule_atPrime [IsLocalRing R] [Module.CohenMacaulay R M]
-    (p : PrimeSpectrum R) (hp : p ∈ Module.support R M) :
-    Module.CohenMacaulay (Localization.AtPrime p.asIdeal)
-      (LocalizedModule.AtPrime p.asIdeal M) := sorry
-
-/-- Localizing a Cohen--Macaulay module at any prime either preserves
-Cohen--Macaulayness or produces the zero module. -/
-@[stacks 0AAG "including the zero localization"]
-theorem localizedModule_atPrime_or_subsingleton
-    [IsLocalRing R] [Module.CohenMacaulay R M] (p : PrimeSpectrum R) :
-    Module.CohenMacaulay (Localization.AtPrime p.asIdeal)
-        (LocalizedModule.AtPrime p.asIdeal M) ∨
-      Subsingleton (LocalizedModule.AtPrime p.asIdeal M) := by
-  by_cases hp : p ∈ Module.support R M
-  · exact Or.inl (localizedModule_atPrime p hp)
-  · exact Or.inr (Module.notMem_support_iff.mp hp)
-
 end Module.CohenMacaulay
 
 namespace Module.LocallyCohenMacaulay
@@ -268,15 +248,6 @@ instance cohenMacaulay_of_locallyCohenMacaulay [IsLocalRing R]
     [h : Module.LocallyCohenMacaulay R M] :
     Module.CohenMacaulay R M :=
   h.toCohenMacaulay
-
-/-- Over a Noetherian local ring, a Cohen-Macaulay module with full support is locally
-Cohen-Macaulay. -/
-theorem locallyCohenMacaulay_of_cohenMacaulay [IsLocalRing R] [Module.CohenMacaulay R M]
-    (hsupp : Module.support R M = Set.univ) :
-    Module.LocallyCohenMacaulay R M := by
-  refine { localizedModule_cohenMacaulay := ?_ }
-  intro p
-  exact Module.CohenMacaulay.localizedModule_atPrime p (by simp [hsupp])
 
 end Module
 

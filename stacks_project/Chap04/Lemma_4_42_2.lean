@@ -24,12 +24,5 @@ variable (G : BasedCategory.ofFunctor (Over.forget U) ⥤ᵇ Y)
 in groupoids over `C`, `PseudoPullback.fst G F` is a category fibred in groupoids over `C/U`.
 The reusable source-shaped owner is
 `BasedCategory.PseudoPullback.fstGroupoids F G`. -/
-@[stacks 02Y6]
-#check (fun [Functor.IsFibered.InGroupoids X.p]
-    [Functor.IsFibered.InGroupoids Y.p] ↦
-  BasedCategory.PseudoPullback.fstGroupoids F G :
-    ∀ [Functor.IsFibered.InGroupoids X.p]
-        [Functor.IsFibered.InGroupoids Y.p],
-      FiberedCategoryOver.Groupoids (Over U))
 
 end CategoryTheory

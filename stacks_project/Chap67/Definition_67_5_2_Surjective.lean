@@ -27,11 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-@[stacks 03ME] #check (Surjective :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → Prop)
-
-@[stacks 03ME] #check (surjective_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    Surjective f ↔ Function.Surjective (Points.map f))
-
 end AlgebraicGeometry.AlgebraicSpace

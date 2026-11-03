@@ -44,13 +44,9 @@ variable {x' : X} (h : x ⤳ x')
 
 /- Lemma 6.27.2 (3): for a specialization `x ⤳ x'`, the stalk at `x'` of the skyscraper module
 sheaf attached to `M` is canonically the restriction of `M` along the specialization map. -/
-@[stacks 009B "module stalk over a specialization"]
-#check asIso (RingedSpace.Module.Skyscraper.stalkMapOfSpecializes x M h)
 
 /- Lemma 6.27.2 (4): if `x` does not specialize to `x'`, the stalk at `x'` of the skyscraper
 module sheaf attached to `M` is the zero module over `X.presheaf.stalk x'`. -/
-@[stacks 009B "zero module stalk away from the closure"]
-#check RingedSpace.Module.Skyscraper.stalk_isZero_of_notSpecializes x M
 
 end
 

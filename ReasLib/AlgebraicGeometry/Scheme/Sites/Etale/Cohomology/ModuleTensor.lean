@@ -53,9 +53,7 @@ variable [∀ (K L : CochainComplex (Sheaf X.smallEtaleTopology (ModuleCat.{v} �
 variable [∀ (K L : CochainComplex (ModuleCat.{v} Λ) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (curriedTensor (ModuleCat.{v} Λ)) (ComplexShape.up ℤ)]
-variable [hSheafTensor : DerivedTensor.Right.Has
-  (C := Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ))]
-variable [hModTensor : DerivedTensor.Right.Has (C := ModuleCat.{v} Λ)]
+
 variable [(constantSheaf X.smallEtaleTopology (ModuleCat.{v} Λ)).Additive]
 variable [PreservesFiniteLimits (constantSheaf X.smallEtaleTopology (ModuleCat.{v} Λ))]
 variable [PreservesFiniteColimits (constantSheaf X.smallEtaleTopology (ModuleCat.{v} Λ))]
@@ -67,24 +65,6 @@ variable [Functor.HasRightDerivedFunctor
         (op (globalEtale X))))
     (HomologicalComplex.quasiIso
       (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)) (ComplexShape.up ℤ))]
-
-/-- The derived global sections of a tensor with a constant module complex satisfy the projection
-formula for a quasi-compact quasi-separated scheme of finite étale cohomological dimension. -/
-theorem rGamma_tensor_constant_module
-    (hcd : cohomologicalDimension X ≠ ⊤)
-    (hΛ : AddMonoid.IsTorsion Λ)
-    (E : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)))
-    (K : DerivedCategory (ModuleCat.{v} Λ)) :
-    Nonempty
-      ((RightDerived.Cochain.functor
-            ((sheafSections X.smallEtaleTopology (ModuleCat.{v} Λ)).obj
-              (op (globalEtale X)))).obj
-          (E ⊗ᴸ
-            ((constantSheaf X.smallEtaleTopology (ModuleCat.{v} Λ)).mapDerivedCategory.obj K)) ≅
-        ((RightDerived.Cochain.functor
-            ((sheafSections X.smallEtaleTopology (ModuleCat.{v} Λ)).obj
-              (op (globalEtale X)))).obj E) ⊗ᴸ
-          K) := sorry
 
 end AlgebraicGeometry.Scheme.Etale
 

@@ -20,9 +20,6 @@ cochain complex of `𝒪_X`-modules is K-injective.  The reusable owner factors 
 generic exact-adjunction transport theorem and registers the result as an instance.
 -/
 
-@[stacks 0D5Z "Lemma 20.32.9: flat direct image preserves K-injective complexes"]
-#check @isKInjective
-
 @[stacks 0D5Z "flat pushforward homological-complex map"]
 #check @complex
 

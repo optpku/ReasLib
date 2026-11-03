@@ -21,11 +21,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace CategoryTheory.Functor.IsPredeformationFunctor
 
-#check (tangentSpace :
-  ∀ (F : ArtinianLocalAlgCat Λ k ⥤ Type v) [IsPredeformationFunctor F], Type v)
-
-#check (tangentSpace_def :
-  ∀ (F : ArtinianLocalAlgCat Λ k ⥤ Type v) [IsPredeformationFunctor F],
-    tangentSpace F = F.obj (ArtinianLocalAlgCat.dualNumber Λ k))
-
 end CategoryTheory.Functor.IsPredeformationFunctor

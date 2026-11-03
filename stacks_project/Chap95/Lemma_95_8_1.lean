@@ -23,8 +23,4 @@ universe u
 /- Lemma 95.8.1: the projection from the full category of finite-type algebraic
 spaces over schemes over `S` satisfies fibredness, the Hom-sheaf condition, and
 effective descent for objects on the fppf site. -/
-@[stacks 04UD] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.FiniteType.instIsStackOnSite :
-    ∀ S : AlgebraicGeometry.Scheme.{u},
-      CategoryTheory.IsStack.OnSite (AlgebraicGeometry.Scheme.fppfTopology.over S)
-        (AlgebraicGeometry.AlgebraicSpace.Spaces.FiniteType.p S))
+

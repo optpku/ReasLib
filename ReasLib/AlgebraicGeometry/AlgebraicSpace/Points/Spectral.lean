@@ -25,11 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The space of points of a quasi-compact, absolutely quasi-separated algebraic space
-over any scheme is a spectral space. -/
-@[stacks 0A4G]
-instance instSpectralSpacePoints {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X] : SpectralSpace (Points X) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

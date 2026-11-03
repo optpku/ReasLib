@@ -33,14 +33,5 @@ variable (X : Scheme.{u})
 In Example 93.9.1 let `X` be a scheme over `k`. Let `U ⊂ X` be an open
 subscheme. There is a natural functor from the deformation category of `X`
 to the deformation category of `U`. -/
-@[stacks 0DYW] #check (FlatSchemeCat.restrictOpen Λ k
-  X hX U :
-  BasedCategory.ofFunctor
-      (Over.forget (Fiber.fiberInclusion.obj (FlatSchemeCat.residueObj Λ k X hX)) ⋙
-        FlatSchemeCat.forget Λ k) ⥤ᵇ
-    BasedCategory.ofFunctor
-      (Over.forget (Fiber.fiberInclusion.obj
-          (FlatSchemeCat.residueObj Λ k U.toScheme (U.ι ≫ hX))) ⋙
-        FlatSchemeCat.forget Λ k))
 
 end

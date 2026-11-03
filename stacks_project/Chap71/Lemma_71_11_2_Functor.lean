@@ -15,9 +15,4 @@ open SheafOfModules.RingedSite
 universe u
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {𝒜 : GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X)}
 
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeProj.baseMap_relativelyRepresentable :
-    ∀ (F : ProjFunctor X 𝒜)
-    (deg : DegreePieces 𝒜) (hF : F.IsAssociatedToQuadruples deg),
-    yoneda.relativelyRepresentable F.baseMap)

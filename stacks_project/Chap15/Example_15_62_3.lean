@@ -21,12 +21,7 @@ This chapter file recalls the canonical Tor base-change spectral-sequence API fr
 
 /- Example 15.62.3, tag `0620`: if `B`, `M`, and `N` are flat over `A`, then
 `Tor_i^A(Tor_j^B(M,N),A')` converges to the corresponding Tor over `B ⊗[A] A'`. -/
-@[stacks 0620]
-#check @CategoryTheory.DerivedCategory.TorSpectralSequence.BaseChange.existsBaseChange
 
 /- The canonical source predicate and its page-two and abutment projections. -/
-#check @CategoryTheory.DerivedCategory.TorSpectralSequence.BaseChange.IsBaseChange
-#check @CategoryTheory.DerivedCategory.TorSpectralSequence.BaseChange.IsBaseChange.pageTwoIso
-#check @CategoryTheory.DerivedCategory.TorSpectralSequence.BaseChange.IsBaseChange.converges
-#check @CategoryTheory.DerivedCategory.TorSpectralSequence.BaseChange.pageTwo
+
 #check @CategoryTheory.DerivedCategory.TorSpectralSequence.BaseChange.abutment

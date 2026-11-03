@@ -24,6 +24,5 @@ The countable-generation and projectivity condition on each summand is canonical
 universe u v w
 
 /- Theorem 10.84.5: the reusable Kaplansky decomposition is owned by the projective-module leaf. -/
-@[stacks 058Y]
-#check @Module.Projective.exists_countablyGenerated_decomposition
+
 #check @Module.CountablyGeneratedProjective

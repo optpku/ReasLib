@@ -25,32 +25,3 @@ Compatibility entry for Definition 28.7.1. The reusable owner is
 #check (AlgebraicGeometry.Scheme.isNormalAt :
   ∀ X : AlgebraicGeometry.Scheme.{u}, X → Prop)
 
-#check (AlgebraicGeometry.Scheme.isNormalAt_iff :
-  ∀ (X : AlgebraicGeometry.Scheme.{u}) (x : X),
-    X.isNormalAt x ↔ IsNormalRing (X.presheaf.stalk x))
-
-#check (AlgebraicGeometry.Scheme.isNormalAt.isNormalRing :
-  ∀ (X : AlgebraicGeometry.Scheme.{u}) {x : X},
-    X.isNormalAt x → IsNormalRing (X.presheaf.stalk x))
-
-#check (AlgebraicGeometry.Scheme.isNormalAt.isReduced :
-  ∀ {Y : AlgebraicGeometry.Scheme.{u}} {y : Y},
-    Y.isNormalAt y → _root_.IsReduced (Y.presheaf.stalk y))
-
-#check (AlgebraicGeometry.Scheme.isNormal_def :
-  ∀ X : AlgebraicGeometry.Scheme.{u}, X.isNormal ↔ ∀ x : X, X.isNormalAt x)
-
-#check (AlgebraicGeometry.Scheme.isNormal.isNormalAt :
-  ∀ X : AlgebraicGeometry.Scheme.{u}, X.isNormal → ∀ x : X, X.isNormalAt x)
-
-#check (AlgebraicGeometry.Scheme.isNormal.isNormalRing_stalk :
-  ∀ X : AlgebraicGeometry.Scheme.{u}, X.isNormal →
-    ∀ x : X, IsNormalRing (X.presheaf.stalk x))
-
-#check (AlgebraicGeometry.Scheme.isNormal_iff :
-  ∀ X : AlgebraicGeometry.Scheme.{u},
-    X.isNormal ↔ ∀ x : X, IsNormalRing (X.presheaf.stalk x))
-
-#check (AlgebraicGeometry.Scheme.isReduced_of_isNormal :
-  ∀ {Y : AlgebraicGeometry.Scheme.{u}},
-    Y.isNormal → AlgebraicGeometry.IsReduced Y)

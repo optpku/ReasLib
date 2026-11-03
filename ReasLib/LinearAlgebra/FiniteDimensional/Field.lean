@@ -13,7 +13,3 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 universe u v
 
-/-- A finite-dimensional domain algebra over a field is a field. -/
-theorem FiniteDimensional.isField_of_domain (k : Type u) [Field k] (R : Type v) [CommRing R]
-    [IsDomain R] [Algebra k R] [FiniteDimensional k R] : IsField R :=
-  sorry

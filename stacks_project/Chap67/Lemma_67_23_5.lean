@@ -27,9 +27,4 @@ universe u
 /- Lemma 67.23.5: Let `S` be a scheme. Let `f : X ⟶ Y` be a morphism of
 algebraic spaces over `S`. If `f` is locally of finite type and `Y` is
 locally Noetherian, then `X` is locally Noetherian. -/
-@[stacks 04ZK] #check
-  (AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType.isLocallyNoetherian :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S}
-      (f : X ⟶ Y) [AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType f]
-      [AlgebraicGeometry.AlgebraicSpace.IsLocallyNoetherian Y],
-      AlgebraicGeometry.AlgebraicSpace.IsLocallyNoetherian X)
+

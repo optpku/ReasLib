@@ -254,15 +254,6 @@ theorem quotientMapByIdeal_kernel_cokernel_annihilated
   exact (Ideal.pow_le_pow_right (by simpa [two_mul] using Nat.le_add_right n n)).trans
     hcokerQuotient
 
-/-- For complete source and target modules, kernel-and-cokernel annihilation of a linear map is
-equivalent to uniform annihilation for all of its positive ideal-power quotient maps. -/
-@[stacks 0888]
-theorem hasKernelCokernelAnnihilatedByPower_iff_quotientMaps
-    (I K : Ideal R) (f : M →ₗ[R] M')
-    [IsAdicComplete I M] [IsAdicComplete I M'] :
-    HasKernelCokernelAnnihilatedByPower K f ↔
-      QuotientMapsHaveKernelCokernelAnnihilatedByPower I K f := sorry
-
 end Annihilator
 
 end LinearMap

@@ -22,12 +22,3 @@ open scoped SemiRepresentableFamily Simplicial
 
 universe ι u v w
 
-variable {X : RingedSite.{u, v, w}}
-variable (K : SimplicialObject (FormalCoproduct.{ι} X.carrier))
-
-#check (RingedSite.Localization.AtSimplicialSR.site K :
-  RingedSite.{max ι u v, max ι u v, w})
-
-#check (RingedSite.Localization.AtSimplicialSR.structureSheaf_spec K :
-  (RingedSite.Localization.AtSimplicialSR.site K).structureSheaf =
-    RingedSite.Localization.AtSimplicialSR.ringSheaf K)

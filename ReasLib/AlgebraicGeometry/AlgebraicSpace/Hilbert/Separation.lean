@@ -19,10 +19,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Hilbert
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- The Hilbert functor of a separated morphism of finite presentation between
-algebraic spaces is separated over the base. -/
-instance instIsSeparatedOver (f : X ⟶ B) [FinitePresentation f] [Separated f] :
-    Quot.IsSeparatedOver (hilbert f) where
-  isClosedImmersion_diagonal := Hilbert.isClosedImmersion_diagonal f
-
 end AlgebraicGeometry.AlgebraicSpace.Hilbert

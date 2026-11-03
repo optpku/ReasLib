@@ -57,36 +57,9 @@ abbrev π (Ksys : SequentialInverseSystem D) [HasProduct Ksys.family] :
     ∏ᶜ Ksys.family ⟶ R1 Ksys :=
   SequentialInverseSystem.Milnor.ProductCone.canonicalR1.π Ksys
 
-/-- The map on first derived inverse limits induced by a morphism of sequential inverse systems. -/
-abbrev map {Ksys Lsys : SequentialInverseSystem D}
-    [HasProduct Ksys.family] [HasProduct Lsys.family] (φ : Ksys ⟶ Lsys) :
-    R1 Ksys ⟶ R1 Lsys :=
-  SequentialInverseSystem.Milnor.ProductCone.canonicalR1.map φ
-
-/-- The quotient maps defining `R¹ lim` are natural under a morphism of sequential inverse
-systems. -/
-@[reassoc]
-theorem π_map {Ksys Lsys : SequentialInverseSystem D}
-    [HasProduct Ksys.family] [HasProduct Lsys.family] (φ : Ksys ⟶ Lsys) :
-    π Ksys ≫ map φ = SequentialInverseSystem.productMap φ ≫ π Lsys := sorry
-
 section
 
 variable [HasCountableProducts D]
-
-/-- The functor sending a sequential inverse system to its Milnor cokernel. -/
-abbrev functor : SequentialInverseSystem D ⥤ D :=
-  SequentialInverseSystem.Milnor.ProductCone.canonicalR1.functor
-
-/-- The object of the first-derived-limit functor is the Milnor cokernel model. -/
-@[simp]
-theorem functor_obj (Ksys : SequentialInverseSystem D) :
-    functor.obj Ksys = R1 Ksys := sorry
-
-/-- The morphism of the first-derived-limit functor is the map induced on Milnor cokernels. -/
-@[simp]
-theorem functor_map {Ksys Lsys : SequentialInverseSystem D} (φ : Ksys ⟶ Lsys) :
-    functor.map φ = map φ := sorry
 
 end
 
@@ -113,12 +86,6 @@ variable {D : Type u} [Category.{v} D] [Preadditive D] [HasCokernels D]
 abbrev firstDerivedLimit (Ksys : SequentialInverseSystem D) [HasProduct Ksys.family] : D :=
   DerivedLimit.R1 Ksys
 
-/-- The map on Milnor cokernels induced by a morphism of inverse systems. -/
-abbrev firstDerivedLimitMap {Ksys Lsys : SequentialInverseSystem D}
-    [HasProduct Ksys.family] [HasProduct Lsys.family] (φ : Ksys ⟶ Lsys) :
-    Ksys.firstDerivedLimit ⟶ Lsys.firstDerivedLimit :=
-  DerivedLimit.R1.map φ
-
 end
 
 end SequentialInverseSystem
@@ -136,24 +103,6 @@ abbrev derivedLimitDifferenceMap (Ksys : SequentialInverseSystem D)
     [HasProduct Ksys.family] :
     ∏ᶜ inverseSystemFamily Ksys ⟶ ∏ᶜ inverseSystemFamily Ksys :=
   Ksys.milnorDifferenceMap
-
-/-- The projection of the Milnor difference is the current projection minus the next projection
-followed by the transition map. -/
-@[reassoc (attr := simp)]
-theorem derivedLimitDifferenceMap_comp_π (Ksys : SequentialInverseSystem D)
-    [HasProduct Ksys.family] (n : ℕ) :
-    derivedLimitDifferenceMap Ksys ≫ Pi.π (inverseSystemFamily Ksys) n =
-      Pi.π (inverseSystemFamily Ksys) n -
-        Pi.π (inverseSystemFamily Ksys) (n + 1) ≫ Ksys.transitionMap (Nat.le_succ n) := sorry
-
-/-- The Milnor difference endomorphism commutes with the product map induced by a morphism
-of inverse systems. -/
-@[reassoc]
-theorem derivedLimitDifferenceMap_naturality
-    {Ksys Lsys : SequentialInverseSystem D}
-    [HasProduct Ksys.family] [HasProduct Lsys.family] (φ : Ksys ⟶ Lsys) :
-    derivedLimitDifferenceMap Ksys ≫ SequentialInverseSystem.productMap φ =
-      SequentialInverseSystem.productMap φ ≫ derivedLimitDifferenceMap Lsys := sorry
 
 end SourceNames
 
@@ -194,27 +143,7 @@ noncomputable def toTriangle {Ksys : SequentialInverseSystem D} [HasProduct Ksys
   δ := Classical.choose h
   mem_distTriang := Classical.choose_spec h
 
-/-- The Milnor triangle selected from a prescribed-map presentation retains that first map. -/
-@[simp, stacks 08TC]
-theorem toTriangle_ι {Ksys : SequentialInverseSystem D} [HasProduct Ksys.family]
-    {K : D} {ι : K ⟶ ∏ᶜ Ksys.family} (h : WithMap Ksys ι) :
-    h.toTriangle.ι = ι := sorry
-
-/-- The connecting morphism selected from a prescribed-map presentation completes a
-distinguished Milnor triangle. -/
-@[stacks 08TC]
-theorem toTriangle_mem_distTriang
-    {Ksys : SequentialInverseSystem D} [HasProduct Ksys.family]
-    {K : D} {ι : K ⟶ ∏ᶜ Ksys.family} (h : WithMap Ksys ι) :
-    Triangle.mk ι Ksys.milnorDifferenceMap h.toTriangle.δ ∈
-      distTriang D := sorry
-
 end WithMap
-
-/-- A Milnor triangle supplies the corresponding presentation with its first map prescribed. -/
-@[stacks 08TC]
-theorem withMap {Ksys : SequentialInverseSystem D} [HasProduct Ksys.family]
-    {K : D} (h : HasMilnorTriangle Ksys K) : WithMap Ksys h.ι := sorry
 
 /-- The distinguished triangle underlying a Milnor triangle. -/
 def triangle {Ksys : SequentialInverseSystem D} [HasProduct Ksys.family]
@@ -239,37 +168,7 @@ noncomputable def connecting {Ksys : SequentialInverseSystem D} [HasProduct Ksys
     ∏ᶜ Ksys.family ⟶ K'⟦(1 : ℤ)⟧ :=
   h.δ ≫ (shiftFunctor D (1 : ℤ)).map e.hom
 
-/-- The Milnor triangle transported along an isomorphism of its first object is distinguished. -/
-@[stacks 08TC]
-theorem mem_distTriang {Ksys : SequentialInverseSystem D} [HasProduct Ksys.family]
-    {K K' : D} (h : HasMilnorTriangle Ksys K) (e : K ≅ K') :
-    Triangle.mk (inclusion h e) Ksys.milnorDifferenceMap
-      (connecting h e) ∈ distTriang D := sorry
-
 end ObjectIso
-
-/-- Stability under isomorphism: if `K ≅ K'` and `K` has a Milnor triangle, so does `K'`. -/
-@[stacks 08TC]
-noncomputable def of_iso {Ksys : SequentialInverseSystem D} [HasProduct Ksys.family]
-    {K K' : D} (h : HasMilnorTriangle Ksys K) (e : K ≅ K') :
-    HasMilnorTriangle Ksys K' where
-  ι := ObjectIso.inclusion h e
-  δ := ObjectIso.connecting h e
-  mem_distTriang := ObjectIso.mem_distTriang h e
-
-/-- The first map of a Milnor triangle transported along an isomorphism is
-obtained by precomposing with the inverse isomorphism. -/
-@[simp, stacks 08TC]
-theorem of_iso_ι {Ksys : SequentialInverseSystem D} [HasProduct Ksys.family]
-    {K K' : D} (h : HasMilnorTriangle Ksys K) (e : K ≅ K') :
-    (h.of_iso e).ι = e.inv ≫ h.ι := sorry
-
-/-- The connecting map of a Milnor triangle transported along an isomorphism
-is obtained by postcomposing with the shifted forward isomorphism. -/
-@[simp, stacks 08TC]
-theorem of_iso_δ {Ksys : SequentialInverseSystem D} [HasProduct Ksys.family]
-    {K K' : D} (h : HasMilnorTriangle Ksys K) (e : K ≅ K') :
-    (h.of_iso e).δ = h.δ ≫ (shiftFunctor D (1 : ℤ)).map e.hom := sorry
 
 end HasMilnorTriangle
 
@@ -288,14 +187,6 @@ namespace IsDerivedLimit
 noncomputable def ι {Ksys : SequentialInverseSystem D} {K : D}
     (h : IsDerivedLimit Ksys K) : letI := h.hasProduct; K ⟶ ∏ᶜ Ksys.family :=
   letI := h.hasProduct; h.milnor.ι
-
-/-- Stability under isomorphism. -/
-@[stacks 08TC]
-noncomputable def of_iso {Ksys : SequentialInverseSystem D} {K K' : D}
-    (h : IsDerivedLimit Ksys K) (e : K ≅ K') :
-    IsDerivedLimit Ksys K' where
-  hasProduct := h.hasProduct
-  milnor := letI := h.hasProduct; h.milnor.of_iso e
 
 /-- A stage comparison: the derived limit projects to each stage via the product projection. -/
 @[stacks 08TC]

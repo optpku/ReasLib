@@ -24,7 +24,4 @@ universe u
 The following are equivalent: some morphism `Spec(k) ⟶ X` in the equivalence
 class of `x` is quasi-compact, and any morphism `Spec(k) ⟶ X` in the
 equivalence class of `x` is quasi-compact. -/
-@[stacks 0DTK] #check
-  (AlgebraicGeometry.AlgebraicStack.existsQuasiCompactFieldValuedPoint_iff_forall :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X] (x : Points X),
-      existsQuasiCompactFieldValuedPoint X x ↔ forallFieldValuedPointQuasiCompact X x)
+

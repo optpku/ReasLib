@@ -26,11 +26,6 @@ variable (F : C ⥤ D)
 enriched over ModuleCat R. The Stacks definition specialized this to
 L : FGModuleCat R ⥤ ModuleCat R and L : ModuleCat R ⥤ ModuleCat R, which are
 the cases needed so far. -/
-@[stacks 06I4]
-#check (CategoryTheory.Functor.additive_linear_iff_map_smul_add R F :
-  (F.Additive ∧ Functor.Linear R F) ↔
-    ∀ (X Y : C) (r : R) (f g : X ⟶ Y),
-      F.map (r • f + g) = r • F.map f + F.map g)
 
 variable (L : ModuleCat.{v} R ⥤ ModuleCat.{v} R)
 

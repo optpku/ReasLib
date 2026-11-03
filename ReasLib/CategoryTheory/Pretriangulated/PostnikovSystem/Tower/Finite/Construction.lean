@@ -80,18 +80,6 @@ namespace Prefix
 abbrev zeroSystem (T : Tower D) : PostnikovSystem (T.row 0) :=
   @PostnikovSystem.mk₀ D _ _ _ _ _ _ (T.row 0) (T.Y 0) (T.toX 0) T.base
 
-/-- The head comparison of the length-zero system has the expected endpoint-normalized form. -/
-theorem zero_headToXEq (T : Tower D) :
-    (zeroSystem T).headToX =
-      eqToHom (rfl : (zeroSystem T).head = T.Y 0) ≫ T.toX 0 ≫
-        eqToHom (rowLeftEq T 0).symm := sorry
-
-/-- The length-zero finite prefix of a sequential Postnikov tower. -/
-def zero (T : Tower D) : Prefix T 0 where
-  system := zeroSystem T
-  headEq := rfl
-  headToXEq := zero_headToXEq T
-
 /-- The map from the new row object to the previous auxiliary object. -/
 def nextToNext {T : Tower D} {n : ℕ} (P : Prefix T n) :
     (T.row (n + 1)).left ⟶ P.system.head :=
@@ -102,45 +90,8 @@ def nextConnecting {T : Tower D} {n : ℕ} (P : Prefix T n) :
     P.system.head ⟶ (T.Y (n + 1))⟦(1 : ℤ)⟧ :=
   eqToHom P.headEq ≫ T.connecting n
 
-/-- Endpoint transport preserves distinguishedness of the next tower triangle. -/
-theorem next_distinguished {T : Tower D} {n : ℕ} (P : Prefix T n) :
-    Triangle.mk (T.toX (n + 1)) (nextToNext P) (nextConnecting P) ∈
-      distTriang D := sorry
-
-/-- The transported next-stage maps recover the first map of the extended finite row. -/
-theorem next_comp {T : Tower D} {n : ℕ} (P : Prefix T n) :
-    nextToNext P ≫ P.system.headToX = (T.row (n + 1)).map' 0 1 := sorry
-
-/-- Extend a finite Postnikov system by the next stage of the tower. -/
-abbrev nextSystem {T : Tower D} {n : ℕ} (P : Prefix T n) :
-    PostnikovSystem (T.row (n + 1)) :=
-  PostnikovSystem.mkSucc P.system (T.Y (n + 1)) (T.toX (n + 1))
-    (nextToNext P) (nextConnecting P) (next_distinguished P) (next_comp P)
-
-/-- The extended system has the expected endpoint-normalized head comparison. -/
-theorem next_headToXEq {T : Tower D} {n : ℕ} (P : Prefix T n) :
-    (nextSystem P).headToX =
-      eqToHom (rfl : (nextSystem P).head = T.Y (n + 1)) ≫ T.toX (n + 1) ≫
-        eqToHom (rowLeftEq T (n + 1)).symm := sorry
-
-/-- Extend the complete finite-prefix package by one stage. -/
-def succ {T : Tower D} {n : ℕ} (P : Prefix T n) : Prefix T (n + 1) where
-  system := nextSystem P
-  headEq := rfl
-  headToXEq := next_headToXEq P
-
 end Prefix
 
-/-- The internal finite-system recursion associated to a sequential Postnikov tower. -/
-def build (T : Tower D) : (n : ℕ) → Prefix T n
-  | 0 => Prefix.zero T
-  | n + 1 => Prefix.succ (build T n)
-
 end Core
-
-/-- Stacks 0D8Z: the finite Postnikov system canonically induced on `T.row n`. -/
-@[stacks 0D8Z "finite restriction of a sequential Postnikov tower"]
-def finite (T : Tower D) (n : ℕ) : PostnikovSystem (T.row n) :=
-  (Core.build T n).system
 
 end CategoryTheory.PostnikovSystem.Tower

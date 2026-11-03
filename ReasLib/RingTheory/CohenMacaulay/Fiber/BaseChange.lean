@@ -32,23 +32,4 @@ variable {R : Type u} {S : Type v} {R' : Type w}
 variable [CommRing R] [CommRing S] [CommRing R']
 variable [Algebra R S] [Algebra R R'] [Algebra.FiniteType R S]
 
-/-- Membership in the Cohen--Macaulay fiber locus is preserved and reflected by
-arbitrary tensor-product base change. -/
-@[stacks 00RK "Cohen-Macaulay fiber locus and base change"]
-theorem mem_cohenMacaulayFiberLocus_baseChange_iff
-    (q' : PrimeSpectrum (R' ⊗[R] S)) :
-    PrimeSpectrum.comap
-        (Algebra.TensorProduct.includeRight : S →ₐ[R] R' ⊗[R] S).toRingHom q' ∈
-        cohenMacaulayFiberLocus R S ↔
-      q' ∈ cohenMacaulayFiberLocus R' (R' ⊗[R] S) := sorry
-
-/-- The Cohen--Macaulay fiber locus pulls back exactly along arbitrary
-tensor-product base change. -/
-@[stacks 00RK "Cohen-Macaulay fiber locus and base change"]
-theorem cohenMacaulayFiberLocus_preimage_includeRight_eq_baseChange :
-    PrimeSpectrum.comap
-        (Algebra.TensorProduct.includeRight : S →ₐ[R] R' ⊗[R] S).toRingHom ⁻¹'
-        cohenMacaulayFiberLocus R S =
-      cohenMacaulayFiberLocus R' (R' ⊗[R] S) := sorry
-
 end PrimeSpectrum

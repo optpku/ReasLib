@@ -33,23 +33,4 @@ universe u
 
 namespace AlgebraicGeometry.Polarized
 
-/-- Polarized proper schemes over `Spec ℤ` satisfy the strong Rim–Schlessinger condition. -/
-instance instHasStrongRimSchlessinger :
-    HasStrongRimSchlessinger toGroupoidsOverSpecZ :=
-  sorry
-
-/-- The predeformation functor of a polarized proper scheme at a locally finite-type
-field point, with a finite residue extension of a Noetherian affine chart, satisfies
-the Rim–Schlessinger condition. -/
-instance instHasRimSchlessinger_predeformationFunctor
-    {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
-    [Module.Finite Λ k] (openImmersion : Spec (CommRingCat.of Λ) ⟶ specZ)
-    [IsOpenImmersion openImmersion] (kToS : Spec (CommRingCat.of k) ⟶ specZ)
-    [LocallyOfFiniteType kToS]
-    (h_factor : Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ openImmersion = kToS)
-    (x : toGroupoidsOverSpecZ.p.Fiber (Over.mk kToS)) :
-    Functor.HasRimSchlessinger
-      (predeformationFunctor toGroupoidsOverSpecZ openImmersion kToS h_factor x) :=
-  sorry
-
 end AlgebraicGeometry.Polarized

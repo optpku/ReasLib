@@ -67,23 +67,6 @@ abbrev hom (R : Sheaf J RingCat.{w}) {M N : ModuleObjects R} (f : Hom R M N) :
   @ModuleObjCat.Hom.hom (Sheaf J (Type w)) _ _ (InternalRing.sheafBraidedCategory J)
     (InternalRing.toInternalObj R) M N f
 
-/-- The category structure on internal modules with the canonical sheaf braiding fixed. -/
-noncomputable instance (priority := high) category (R : Sheaf J RingCat.{w}) :
-    Category (ModuleObjects R) :=
-  @ModuleObjCat.category (Sheaf J (Type w)) _ _ (InternalRing.sheafBraidedCategory J)
-    (InternalRing.toInternalObj R)
-
-/-- Composition of morphisms of internal modules. -/
-def comp (R : Sheaf J RingCat.{w}) {L M N : ModuleObjects R}
-    (f : Hom R L M) (g : Hom R M N) : Hom R L N :=
-  @ModuleObjCat.comp (Sheaf J (Type w)) _ _ (InternalRing.sheafBraidedCategory J)
-    (InternalRing.toInternalObj R) L M N f g
-
-/-- Forget an internal module to its underlying type-valued sheaf. -/
-def forget (R : Sheaf J RingCat.{w}) : ModuleObjects R ⥤ Sheaf J (Type w) :=
-  @ModuleObjCat.forget (Sheaf J (Type w)) _ _ (InternalRing.sheafBraidedCategory J)
-    (InternalRing.toInternalObj R)
-
 end ModuleObjects
 
 namespace ToInternal
@@ -417,34 +400,6 @@ noncomputable def toInternalMap (R : Sheaf J RingCat.{w})
     (InternalRing.toInternalObj R) (toInternalObj R M) (toInternalObj R N)
     (ToInternal.carrierMap R f) (toInternal_isModuleHom R f)
 
-/-- Conversion to internal modules preserves identity morphisms. -/
-theorem toInternalMap_id (R : Sheaf J RingCat.{w}) (M : SheafOfModules.{w} R) :
-    toInternalMap R (𝟙 M) = 𝟙 (toInternalObj R M) := by
-  apply Subtype.ext
-  exact ToInternal.carrierMap_id R M
-
-/-- Conversion to internal modules preserves composition. -/
-theorem toInternalMap_comp (R : Sheaf J RingCat.{w}) {L M N : SheafOfModules.{w} R}
-    (f : L ⟶ M) (g : M ⟶ N) :
-    toInternalMap R (f ≫ g) = ModuleObjects.comp R (toInternalMap R f) (toInternalMap R g) := by
-  apply Subtype.ext
-  exact ToInternal.carrierMap_comp R f g
-
-/-- The functor from sheaves of left modules to internal left-module objects. -/
-@[stacks 0FRE "sheaves of modules as internal module objects"]
-noncomputable def toInternal (R : Sheaf J RingCat.{w}) :
-    SheafOfModules.{w} R ⥤ ModuleObjects R where
-  obj := toInternalObj R
-  map := toInternalMap R
-  map_id := toInternalMap_id R
-  map_comp := toInternalMap_comp R
-
-/-- Forgetting the internal module structure after `toInternal` recovers the ordinary
-type-valued sheaf underlying a sheaf of modules. -/
-noncomputable def toInternalForgetIso (R : Sheaf J RingCat.{w}) :
-    toInternal R ⋙ ModuleObjects.forget R ≅ ToInternal.underlying R :=
-  Iso.refl _
-
 namespace FromInternal
 
 variable (R : Sheaf J RingCat.{w}) (M : ModuleObjects R) (U : Cᵒᵖ)
@@ -683,29 +638,6 @@ noncomputable def fromInternalMap (R : Sheaf J RingCat.{w}) {M N : ModuleObjects
     (f : ModuleObjects.Hom R M N) : fromInternalObj R M ⟶ fromInternalObj R N :=
   ⟨FromInternal.presheafMap f⟩
 
-/-- Reconstruction from internal modules preserves identity morphisms. -/
-theorem fromInternalMap_id (R : Sheaf J RingCat.{w}) (M : ModuleObjects R) :
-    fromInternalMap R (𝟙 M) = 𝟙 (fromInternalObj R M) := by
-  ext U x
-  rfl
-
-/-- Reconstruction from internal modules preserves composition. -/
-theorem fromInternalMap_comp (R : Sheaf J RingCat.{w}) {L M N : ModuleObjects R}
-    (f : ModuleObjects.Hom R L M) (g : ModuleObjects.Hom R M N) :
-    fromInternalMap R (ModuleObjects.comp R f g) =
-      fromInternalMap R f ≫ fromInternalMap R g := by
-  ext U x
-  rfl
-
-/-- The functor reconstructing sheaves of modules from internal module objects. -/
-@[stacks 0FRE "internal module objects as sheaves of modules"]
-noncomputable def fromInternal (R : Sheaf J RingCat.{w}) :
-    ModuleObjects R ⥤ SheafOfModules.{w} R where
-  obj := fromInternalObj R
-  map := fromInternalMap R
-  map_id := fromInternalMap_id R
-  map_comp := fromInternalMap_comp R
-
 namespace Comparison
 
 /-- The identity on the underlying sheaf is module-linear from reconstruction followed by
@@ -772,45 +704,7 @@ noncomputable def fromToInv (R : Sheaf J RingCat.{w}) (M : ModuleObjects R) :
     (InternalRing.toInternalObj R) M (toInternalObj R (fromInternalObj R M))
     (𝟙 (FromInternal.sheaf R M)) (fromToInvIsModuleHom R M)
 
-/-- The two internal-module comparison directions compose to the reconstructed identity. -/
-theorem fromToHomInvId (R : Sheaf J RingCat.{w}) (M : ModuleObjects R) :
-    ModuleObjects.comp R (fromToHom R M) (fromToInv R M) =
-      𝟙 (toInternalObj R (fromInternalObj R M)) := by
-  apply Subtype.ext
-  change 𝟙 _ ≫ 𝟙 _ = 𝟙 _
-  exact Category.id_comp _
-
-/-- The two internal-module comparison directions compose to the original identity. -/
-theorem fromToInvHomId (R : Sheaf J RingCat.{w}) (M : ModuleObjects R) :
-    ModuleObjects.comp R (fromToInv R M) (fromToHom R M) = 𝟙 M := by
-  apply Subtype.ext
-  change 𝟙 _ ≫ 𝟙 _ = 𝟙 _
-  exact Category.id_comp _
-
-/-- The component comparing an internal module with reconstruction through sheaves of modules. -/
-noncomputable def fromToAppIso (R : Sheaf J RingCat.{w}) (M : ModuleObjects R) :
-    toInternalObj R (fromInternalObj R M) ≅ M where
-  hom := fromToHom R M
-  inv := fromToInv R M
-  hom_inv_id := fromToHomInvId R M
-  inv_hom_id := fromToInvHomId R M
-
-/-- The internal-module reconstruction comparison is natural. -/
-theorem fromToNaturality (R : Sheaf J RingCat.{w}) {M N : ModuleObjects R}
-    (f : ModuleObjects.Hom R M N) :
-    (fromInternal R ⋙ toInternal R).map f ≫ (fromToAppIso R N).hom =
-      (fromToAppIso R M).hom ≫ (𝟭 (ModuleObjects R)).map f := by
-  apply Subtype.ext
-  ext U x
-  rfl
-
 end Comparison
-
-/-- Reconstructing a sheaf of modules and internalizing it recovers the internal module. -/
-@[stacks 0FRE "internal-module reconstruction comparison"]
-noncomputable def fromToIso (R : Sheaf J RingCat.{w}) :
-    fromInternal R ⋙ toInternal R ≅ 𝟭 (ModuleObjects R) :=
-  NatIso.ofComponents (Comparison.fromToAppIso R) (Comparison.fromToNaturality R)
 
 namespace Comparison
 
@@ -924,39 +818,6 @@ noncomputable def toFromAppIso : fromInternalObj R (toInternalObj R A) ≅ A whe
   hom_inv_id := toFromHomInvId R A
   inv_hom_id := toFromInvHomId R A
 
-/-- The module-sheaf reconstruction comparison is natural. -/
-theorem toFromNaturality {A B : SheafOfModules.{w} R} (f : A ⟶ B) :
-    (toInternal R ⋙ fromInternal R).map f ≫ (toFromAppIso R B).hom =
-      (toFromAppIso R A).hom ≫ (𝟭 (SheafOfModules.{w} R)).map f := by
-  ext U x
-  rfl
-
 end Comparison
-
-/-- Internalizing a sheaf of modules and reconstructing it recovers the original sheaf. -/
-@[stacks 0FRE "module-sheaf reconstruction comparison"]
-noncomputable def toFromIso (R : Sheaf J RingCat.{w}) :
-    toInternal R ⋙ fromInternal R ≅ 𝟭 (SheafOfModules.{w} R) :=
-  NatIso.ofComponents (Comparison.toFromAppIso R) (Comparison.toFromNaturality R)
-
-/-- The two reconstruction comparisons satisfy the triangle identity on internal modules. -/
-theorem equivalence_triangle (R : Sheaf J RingCat.{w}) (A : SheafOfModules.{w} R) :
-    (toInternal R).map ((toFromIso R).inv.app A) ≫
-        (fromToIso R).hom.app ((toInternal R).obj A) =
-      𝟙 ((toInternal R).obj A) := by
-  apply Subtype.ext
-  ext U x
-  rfl
-
-/-- Sheaves of left modules are equivalent to internal left modules over the associated internal
-ring in type-valued sheaves. -/
-@[stacks 0FRE "sheaves of modules as internal module objects"]
-noncomputable def equivalence (R : Sheaf J RingCat.{w}) :
-    SheafOfModules.{w} R ≌ ModuleObjects R where
-  functor := toInternal R
-  inverse := fromInternal R
-  unitIso := (toFromIso R).symm
-  counitIso := fromToIso R
-  functor_unitIso_comp := equivalence_triangle R
 
 end CategoryTheory.Sheaf.InternalModule

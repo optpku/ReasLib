@@ -22,5 +22,4 @@ variable [L.IsLocalization W] [W.HasRightCalculusOfFractions]
 
 /- Lemma 4.27.17: a localization functor for a right multiplicative system preserves finite
 limits. -/
-@[stacks 05Q6]
-#check (Functor.IsLocalization.preservesFiniteLimits L W : PreservesFiniteLimits L)
+

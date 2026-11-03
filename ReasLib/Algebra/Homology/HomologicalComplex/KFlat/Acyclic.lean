@@ -33,17 +33,4 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 variable [MonoidalCategory C] [MonoidalPreadditive C]
 variable [∀ X : C, PreservesFiniteColimits (tensorRight X)]
 
-/-- Stacks `0G7C`, category-level form: every cycle of an acyclic, termwise-flat K-flat
-cochain complex is flat. -/
-@[stacks 0G7C "categorical owner"]
-theorem isFlat_cycles {K : CochainComplex C ℤ}
-    (hK : K.IsKFlat) (hAcyclic : K.Acyclic) (hFlat : K.IsTermwiseFlat) (n : ℤ) :
-    IsFlat (K.cycles n) := sorry
-
-/-- The raw-kernel view of `IsKFlat.isFlat_cycles`, obtained through the canonical comparison
-between cycles and the kernel of the outgoing differential. -/
-theorem isFlat_kernel_dFrom {K : CochainComplex C ℤ}
-    (hK : K.IsKFlat) (hAcyclic : K.Acyclic) (hFlat : K.IsTermwiseFlat) (n : ℤ) :
-    IsFlat (kernel (K.dFrom n)) := sorry
-
 end HomologicalComplex.IsKFlat

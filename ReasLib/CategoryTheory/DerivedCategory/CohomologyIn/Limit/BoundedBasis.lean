@@ -49,35 +49,6 @@ abbrev homologyTower
     SequentialInverseSystem P.FullSubcategory :=
   K ⋙ Homology.functor P j
 
-/-- A bounded cohomology basis identifies one cohomology object of a sequential homotopy limit
-with the eventual value of the corresponding cohomology tower. -/
-@[stacks 0D6T]
-theorem homology_isomorphic_at_of_boundedBasis
-    (basis : BoundedCohomologyBasis 𝒪 P)
-    (Ksys : SequentialInverseSystem (DerivedCategory.Plus.CohomologyIn P))
-    (K : DerivedCategory (SheafOfModules.{max z v} 𝒪))
-    (hK : HomotopyLimit.IsOf (Ksys ⋙ ambient P) K)
-    (j : ℤ) (Hj : P.FullSubcategory)
-    (hEventually : (homologyTower 𝒪 P Ksys j).IsEventuallyConstantWithValue Hj) :
-    IsIsomorphic
-      ((DerivedCategory.homologyFunctor (SheafOfModules.{max z v} 𝒪) j).obj K) Hj.obj := sorry
-
-/-- Lemma 21.25.3 (0D6T): for a tower in `D⁺[P]` with a bounded cohomology basis, every
-eventual cohomology value is the corresponding cohomology object of its homotopy limit. -/
-@[stacks 0D6T]
-theorem homology_isomorphic_of_boundedBasis
-    (basis : BoundedCohomologyBasis 𝒪 P)
-    (Ksys : SequentialInverseSystem (DerivedCategory.Plus.CohomologyIn P))
-    (K : DerivedCategory (SheafOfModules.{max z v} 𝒪))
-    (hK : HomotopyLimit.IsOf (Ksys ⋙ ambient P) K)
-    (H : ℤ → P.FullSubcategory)
-    (hEventually : ∀ j : ℤ,
-      (homologyTower 𝒪 P Ksys j).IsEventuallyConstantWithValue (H j)) :
-    ∀ j : ℤ,
-      IsIsomorphic
-        ((DerivedCategory.homologyFunctor (SheafOfModules.{max z v} 𝒪) j).obj K)
-          (H j).obj := sorry
-
 end CategoryTheory.DerivedCategory.Plus.CohomologyIn
 
 end

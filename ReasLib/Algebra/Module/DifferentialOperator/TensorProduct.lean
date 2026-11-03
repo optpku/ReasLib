@@ -40,13 +40,6 @@ variable [Module A M] [Module A M'] [Module B N]
 variable [Module R M] [Module R M'] [Module R N]
 variable [IsScalarTower R A M] [IsScalarTower R A M'] [IsScalarTower R B N]
 
-/-- Lemma 10.133.13 (Tag 0G37): tensoring an order-`k` differential operator
-on the right preserves its order bound over the tensor-product algebra. -/
-@[stacks 0G37]
-theorem rTensor {D : M →ₗ[R] M'} {k : ℕ}
-    (hD : D.IsDifferentialOperatorOfOrder A k) :
-    (D.rTensor N).IsDifferentialOperatorOfOrder (A ⊗[R] B) k := sorry
-
 end RightTensor
 
 end LinearMap.IsDifferentialOperatorOfOrder

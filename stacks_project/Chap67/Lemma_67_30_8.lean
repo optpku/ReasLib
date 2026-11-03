@@ -34,17 +34,8 @@ algebraic spaces over `S`. Let `xbar` be a geometric point of `X` lying over
 the point `x ∈ |X|`. Let `ȳ = xbar.map f`. Then `f` is flat at `x` if and only
 if the map of étale local rings `etaleLocalRingMap f xbar : 𝒪_{Y, ȳ} → 𝒪_{X, xbar}`
 is flat. -/
-@[stacks 04NG]
-#check (AlgebraicGeometry.AlgebraicSpace.flatAt_iff_etaleLocalRingMap_flat :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (xbar : GeometricPoint X) (x : Points X) (hx : xbar.liesOver x),
-    FlatAt f x ↔ (etaleLocalRingMap f xbar).Flat)
 
 /- Flatness at the image of a geometric point is equivalent to flatness of the
 induced étale local ring map. -/
-#check (AlgebraicGeometry.AlgebraicSpace.flatAt_iff_etaleLocalRingMap_flat_image :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (xbar : GeometricPoint X),
-    FlatAt f xbar.image ↔ (etaleLocalRingMap f xbar).Flat)
 
 end AlgebraicGeometry.AlgebraicSpace

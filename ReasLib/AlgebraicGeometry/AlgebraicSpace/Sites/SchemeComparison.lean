@@ -39,48 +39,4 @@ instance ofOverFunctor_op_hasPointwiseRightKanExtension (S : Scheme.{u})
     (ofOverFunctor S).op.HasPointwiseRightKanExtension P :=
   fun _ ↦ inferInstance
 
-/-- The inclusion of schemes over `S` into algebraic spaces over `S` is special
-cocontinuous for the big étale topologies. -/
-@[stacks 0DFV]
-instance ofOverFunctor_isSpecialCocontinuous_etale (S : Scheme.{u}) :
-    (ofOverFunctor S).IsSpecialCocontinuous (Scheme.etaleTopology.over S)
-      etaleTopology := sorry
-
-/-- Cocontinuous direct image along the inclusion of schemes over `S` into
-algebraic spaces over `S` is an equivalence of big étale sheaf categories. -/
-@[stacks 0DFV]
-instance ofOverFunctor_directImage_isEquivalence_etale (S : Scheme.{u}) :
-    ((ofOverFunctor S).sheafPushforwardCocontinuous (Type (u + 1))
-      (Scheme.etaleTopology.over S) etaleTopology).IsEquivalence :=
-  CategoryTheory.Functor.IsSpecialCocontinuous.directImage_isEquivalence (ofOverFunctor S)
-
-/-- The inclusion of schemes over `S` into algebraic spaces over `S` is special
-cocontinuous for the big fppf topologies. -/
-@[stacks 0DFV]
-instance ofOverFunctor_isSpecialCocontinuous_fppf (S : Scheme.{u}) :
-    (ofOverFunctor S).IsSpecialCocontinuous (Scheme.fppfTopology.over S)
-      (fppfTopology S) := sorry
-
-/-- Cocontinuous direct image along the inclusion of schemes over `S` into
-algebraic spaces over `S` is an equivalence of big fppf sheaf categories. -/
-@[stacks 0DFV]
-instance ofOverFunctor_directImage_isEquivalence_fppf (S : Scheme.{u}) :
-    ((ofOverFunctor S).sheafPushforwardCocontinuous (Type (u + 1))
-      (Scheme.fppfTopology.over S) (fppfTopology S)).IsEquivalence :=
-  CategoryTheory.Functor.IsSpecialCocontinuous.directImage_isEquivalence (ofOverFunctor S)
-
-/-- The inclusion of schemes over `S` into algebraic spaces over `S` is special
-cocontinuous for the big ph topologies. -/
-@[stacks 0DFV]
-instance ofOverFunctor_isSpecialCocontinuous_ph (S : Scheme.{u}) :
-    (ofOverFunctor S).IsSpecialCocontinuous (Scheme.bigPhSite S) (phTopology S) := sorry
-
-/-- Cocontinuous direct image along the inclusion of schemes over `S` into
-algebraic spaces over `S` is an equivalence of big ph sheaf categories. -/
-@[stacks 0DFV]
-instance ofOverFunctor_directImage_isEquivalence_ph (S : Scheme.{u}) :
-    ((ofOverFunctor S).sheafPushforwardCocontinuous (Type (u + 1))
-      (Scheme.bigPhSite S) (phTopology S)).IsEquivalence :=
-  CategoryTheory.Functor.IsSpecialCocontinuous.directImage_isEquivalence (ofOverFunctor S)
-
 end AlgebraicGeometry.AlgebraicSpace

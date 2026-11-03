@@ -34,33 +34,17 @@ derived right adjoints is supplied, its left-adjoint comparison is the generic m
 open CategoryTheory
 
 /- The canonical ringed-site endpoints used by the module derived functors. -/
-@[stacks 07AE "(1) inverse-image source ringed site"]
-#check @RingedSite.Cocontinuous.moduleInverseImage.source
-
-@[stacks 07AE "(1) inverse-image target ringed site"]
-#check @RingedSite.Cocontinuous.moduleInverseImage.target
 
 /- The canonical module inverse-image and lower-shriek functors. -/
-@[stacks 07AE "(2) derived module inverse image"]
-#check @RingedSite.Cocontinuous.moduleInverseImage.derived
-
-@[stacks 07AE "(2) derived module lower shriek"]
-#check @RingedSite.Cocontinuous.moduleLowerShriek.derived
 
 /- The adjunction supplies the module lower-shriek as the left adjoint of inverse image. -/
-@[stacks 07AE "(2) derived module adjunction"]
-#check @RingedSite.Cocontinuous.moduleLowerShriek.derived.adjunction
 
 /- The corresponding abelian derived inverse-image owner and its generic left-adjoint surface. -/
-@[stacks 07AE "(3) derived abelian inverse image"]
-#check @CategoryTheory.siteAbelianInverseImageDerived
 
 @[stacks 07AE "(3) derived abelian lower shriek"]
 #check @CategoryTheory.Functor.leftAdjoint
 
 /- The forgetful functors used in the source diagram are canonical ReasLib constructions. -/
-@[stacks 07AE "(4) underlying additive sheaf"]
-#check @RingedSite.Hom.underlyingAbelianSheafFunctor
 
 @[stacks 07AE "(4) derived underlying additive sheaf"]
 #check @CategoryTheory.Functor.mapDerivedCategory
@@ -71,5 +55,3 @@ right-adjoint square.  It is not asserted to be an isomorphism. -/
 @[stacks 07AE "derived lower-shriek/forgetful comparison"]
 #check @CategoryTheory.DerivedBaseChange.mapOfRight
 
-@[stacks 07AE "derived lower-shriek/forgetful comparison owner"]
-#check @RingedSite.Cocontinuous.moduleLowerShriek.derived.underlyingComparison

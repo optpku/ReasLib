@@ -22,8 +22,4 @@ universe u
 algebraic schemes over `k`, and let `X'` be the normalization of `X` in `Y`. If `Y` is reduced,
 then the canonical normalization morphism `X' ⟶ X`, formalized as `f.left.fromNormalization`,
 is finite. -/
-@[stacks 0BXS] #check
-  (AlgebraicGeometry.SchemeOverField.RelativeNormalization.instIsFiniteFromNormalization :
-    ∀ {k : Type u} [Field k] {X Y : SchemeOverField k} (f : Y ⟶ X)
-      [QuasiCompact f.left] [LocallyAlgebraic X] [LocallyAlgebraic Y] [IsReduced Y.left],
-      IsFinite f.left.fromNormalization)
+

@@ -18,7 +18,4 @@ universe u
 variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /- Definition 58.2.1 -/
-@[stacks 04JJ] #check (DiscreteContAction.ofAction :
-  (action : Action TopCat.{u} G) → action.IsContinuous →
-    DiscreteTopology action.V → DiscreteContAction TopCat.{u} G)
-#check (DiscreteContAction TopCat.{u} G : Type (u + 1))
+

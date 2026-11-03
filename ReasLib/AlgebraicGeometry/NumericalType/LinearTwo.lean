@@ -35,13 +35,3 @@ public def NumericalType.IsLinearTwoConfiguration (T : NumericalType)
       2 * T.multiplicity (v 0) ≥ 3 * T.multiplicity (v 1) ∧
       2 * T.multiplicity (v 1) ≥ T.multiplicity (v 0))
 
-/-- In a numerical type with more than two indices, two distinct `(-2)`-indices
-with positive intersection have, up to reordering, one of the three weighted
-linear configurations. -/
-public theorem NumericalType.linearTwoClassification (T : NumericalType) (hn : 2 < T.n)
-    (v : Fin 2 ↪ Fin T.n)
-    (hminusTwo : ∀ r,
-      NumericalType.IsMinusTwoIndex T.componentGenus T.weight T.intersection (v r))
-    (hmeet : 0 < T.intersection (v 0) (v 1)) :
-    ∃ p : Equiv.Perm (Fin 2),
-      NumericalType.IsLinearTwoConfiguration T (p.toEmbedding.trans v) := sorry

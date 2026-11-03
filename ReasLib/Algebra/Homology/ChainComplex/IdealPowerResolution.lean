@@ -41,14 +41,6 @@ def IsTermwiseQuotientSum (I : Ideal R) (F : ChainComplex (ModuleCat.{u} R) ℕ)
   ∀ i : ℕ, ∃ (ι : Type u) (exponent : ι → ℕ+),
     Nonempty (F.X i ≃ₗ[R] (⨁ j : ι, R ⧸ I ^ (exponent j : ℕ)))
 
-/-- Lemma 15.89.2: an `I`-power torsion module admits an infinite resolution whose terms are
-direct sums of quotients `R ⧸ Iⁿ`, with the positive exponent varying between summands. -/
-@[stacks 05E8 "Lemma 15.89.2"]
-theorem exists_resolution (I : Ideal R) (M : ModuleCat.{u} R)
-    (hM : Module.IsIdealPowerTorsion I M) :
-    ∃ (F : ChainComplex (ModuleCat.{u} R) ℕ)
-      (π : F ⟶ (ChainComplex.single₀ (ModuleCat R)).obj M),
-      QuasiIso π ∧ IsTermwiseQuotientSum I F := sorry
 -- Proof strategy: iterate the canonical epimorphism `ModuleCat.IdealPower.Cover.π`,
 -- taking kernels degree by degree; `kernel_torsion` permits the iteration, while
 -- `source_torsion` and the cover description establish the termwise quotient-sum property.

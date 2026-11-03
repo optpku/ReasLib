@@ -62,24 +62,6 @@ noncomputable def map (c : Cocone F) (i₁ i₂ : I) (h₁₂ : i₁ ≤ i₂) :
   else
     (objIsoPt c i₁ h₁).hom ≫ (objIsoPt c i₂ h₂).inv
 
-/-- The closed-extension map at a reflexive comparison is an identity. -/
-theorem map_id (c : Cocone F) (i : I) :
-    map c i i le_rfl = 𝟙 _ := sorry
-
-/-- Closed-extension maps compose along chains in the indexing preorder. -/
-theorem map_comp (c : Cocone F) (i₁ i₂ i₃ : I)
-    (h₁₂ : i₁ ≤ i₂) (h₂₃ : i₂ ≤ i₃) :
-    map c i₁ i₃ (h₁₂.trans h₂₃) =
-      map c i₁ i₂ h₁₂ ≫ map c i₂ i₃ h₂₃ := sorry
-
 end toIic
-
-/-- Extend a strict-predecessor functor through the corresponding closed cut
-using a chosen cocone. -/
-noncomputable def toIic (c : Cocone F) : Set.Iic j ⥤ C where
-  obj i := toIic.obj c i.1
-  map f := toIic.map c _ _ (leOfHom f)
-  map_id i := toIic.map_id c i.1
-  map_comp f g := toIic.map_comp c _ _ _ (leOfHom f) (leOfHom g)
 
 end CategoryTheory.Limits.Cocone

@@ -16,8 +16,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The Fitting ideal sheaf of a finitely presented module is of finite type. -/
-theorem fittingIdealSheaf_isFiniteType {S : Scheme.{u}} (ℱ : S.Modules)
-    [ℱ.IsFinitePresentation] (r : ℕ) : (fittingIdealSheaf ℱ r).IsFiniteType := sorry
-
 end AlgebraicGeometry.Scheme

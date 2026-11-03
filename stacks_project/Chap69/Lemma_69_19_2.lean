@@ -27,11 +27,4 @@ universe u
 /- Lemma 69.19.2: A finite-type quasi-separated morphism of algebraic spaces
 with locally Noetherian target is proper if every DVR valuative square has a
 unique lift. -/
-@[stacks 0ARK] #check (AlgebraicGeometry.AlgebraicSpace.Proper.of_dvr :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}
-    {X Y : AlgebraicGeometry.AlgebraicSpace S} (f : X ⟶ Y)
-    [AlgebraicGeometry.AlgebraicSpace.IsLocallyNoetherian Y]
-    [AlgebraicGeometry.AlgebraicSpace.FiniteType f]
-    [AlgebraicGeometry.AlgebraicSpace.QuasiSeparated f]
-    [AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR f],
-    AlgebraicGeometry.AlgebraicSpace.Proper f)
+

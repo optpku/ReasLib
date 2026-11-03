@@ -23,7 +23,4 @@ constructible. -/
 
 /- Lemma 29.22.1 (2): the inverse image of a locally constructible subset under a morphism of
 schemes is locally constructible. -/
-@[stacks 054I]
-#check (AlgebraicGeometry.Scheme.Hom.isLocallyConstructible_preimage :
-  ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {E : Set Y},
-    IsLocallyConstructible E → IsLocallyConstructible (f ⁻¹' E))
+

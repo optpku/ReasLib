@@ -55,28 +55,6 @@ namespace TautPreadicHom
 variable {A : Type u}
 variable [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
 
-/-- Bundle a taut continuous homomorphism from a pre-adic linearly topologized
-ring. -/
-def of {A' : Type v} [CommRing A'] [TopologicalSpace A'] [IsPreadicRing A']
-    [IsLinearTopology A' A'] (φ : A' →+* A) (hcont : Continuous φ) (htaut : φ.IsTaut) :
-    TautPreadicHom A where
-  source := A'
-  toRingHom := φ
-  continuous := hcont
-  isTaut := htaut
-
-/-- The bundled homomorphism recovers the supplied ring homomorphism. -/
-theorem of_toRingHom {A' : Type v} [CommRing A'] [TopologicalSpace A'] [IsPreadicRing A']
-    [IsLinearTopology A' A'] (φ : A' →+* A) (hcont : Continuous φ) (htaut : φ.IsTaut) :
-    (of φ hcont htaut).toRingHom = φ :=
-  rfl
-
-/-- The bundled source recovers the supplied pre-adic ring. -/
-theorem of_source {A' : Type v} [CommRing A'] [TopologicalSpace A'] [IsPreadicRing A']
-    [IsLinearTopology A' A'] (φ : A' →+* A) (hcont : Continuous φ) (htaut : φ.IsTaut) :
-    (of φ hcont htaut).source = A' :=
-  rfl
-
 /-- The identity from the adic topology of a weakly adic ideal to the ambient
 ring topology is continuous. -/
 theorem continuous_adicId {I : Ideal A} (hI : Ideal.IsWeaklyAdic I) :
@@ -137,13 +115,6 @@ theorem ofAdicId_toRingHom {I : Ideal A} (hI : Ideal.IsWeaklyAdic I) :
 theorem ofAdicId_topologicalSpace {I : Ideal A} (hI : Ideal.IsWeaklyAdic I) :
     (ofAdicId hI).topologicalSpace = I.adicTopology :=
   rfl
-
-/-- A taut continuous map from a pre-adic ring implies that the target is weakly
-pre-adic. -/
-theorem isWeaklyPreadicRing (f : TautPreadicHom A) : IsWeaklyPreadicRing A := by
-  cases f with
-  | mk source toRingHom continuous isTaut =>
-    exact IsWeaklyPreadicRing.of_isTaut continuous isTaut
 
 end TautPreadicHom
 

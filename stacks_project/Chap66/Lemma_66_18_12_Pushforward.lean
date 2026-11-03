@@ -16,6 +16,3 @@ open AlgebraicGeometry.AlgebraicSpace
 universe u
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
 
-#check (AlgebraicGeometry.AlgebraicSpace.sheafPushforward (Type (u + 1)) f :
-  Sheaf (smallEtaleTopology X) (Type (u + 1)) ⥤
-    Sheaf (smallEtaleTopology Y) (Type (u + 1)))

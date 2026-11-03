@@ -26,13 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.CohStack
 
-/-- For a separated morphism of finite presentation over a locally Noetherian
-scheme, maximal-adic restriction of flat coherent sheaves with proper support is
-an equivalence. The source consists of objects over Noetherian complete local
-algebras with finite-type residue field and morphisms inducing local
-`S`-algebra homomorphisms. -/
-instance instApproximationIsEquivalence {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {X B : AlgebraicSpace S} (f : X ⟶ B) [FinitePresentation f] [Separated f] :
-    (AlgebraicGeometry.GroupoidsOver.approximation (toGroupoids f)).IsEquivalence := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.CohStack

@@ -89,43 +89,6 @@ namespace BoundedCohomologyBasis
 variable {𝒪 : Sheaf.{v, w, u, w + 1} J RingCat.{w}}
 variable {A : ObjectProperty (SheafOfModules.{max z v} 𝒪)}
 
-/-- Membership in a bounded cohomology basis agrees with membership in its stored subset. -/
-@[simp, stacks 0D6R "bounded-cohomology basis membership"]
-theorem mem_basis_iff (basis : BoundedCohomologyBasis 𝒪 A) {V : C} :
-    V ∈ basis ↔ V ∈ basis.basis := sorry
-
-/-- The underlying subset of a bounded cohomology basis covers every object of the site. -/
-@[stacks 0D6R "bounded-cohomology basis covers the site"]
-theorem hasEnoughObjects (basis : BoundedCohomologyBasis 𝒪 A) :
-    J.HasEnoughObjectsWithProperty (· ∈ basis) := sorry
-
-/-- A selected covering-system member is a covering in the slice topology. -/
-@[stacks 0D6R "selected bounded-cohomology covering"]
-theorem coveringSystem_isCover (basis : BoundedCohomologyBasis 𝒪 A)
-    {V : C} (hV : V ∈ basis) {cover : FormalCoproduct.{wι} (Over V)}
-    (hcover : cover ∈ basis.coveringSystem hV) :
-    (J.over V).CoversTop cover.obj := sorry
-
-/-- A selected covering system refines every covering of a basis object. -/
-@[stacks 0D6R "cofinal bounded-cohomology covering system"]
-theorem exists_coveringSystem_refinement (basis : BoundedCohomologyBasis 𝒪 A)
-    {V : C} (hV : V ∈ basis) {ι : Type wι} (family : ι → Over V)
-    (hfamily : (J.over V).CoversTop family) :
-    ∃ cover : FormalCoproduct.{wι} (Over V),
-      cover ∈ basis.coveringSystem hV ∧
-        Nonempty (cover ⟶ FormalCoproduct.mk ι family) := sorry
-
-/-- Every member of a selected covering satisfies the prescribed higher-cohomology bound. -/
-@[stacks 0D6R "bounded-cohomology basis vanishing"]
-theorem higherCohomology_isZero (basis : BoundedCohomologyBasis 𝒪 A)
-    {V : C} (hV : V ∈ basis) {cover : FormalCoproduct.{wι} (Over V)}
-    (hcover : cover ∈ basis.coveringSystem hV) (i : cover.I) (p : ℕ)
-    (hp : basis.cohomologyBound hV < p)
-    {ℱ : SheafOfModules.{max z v} 𝒪} (hℱ : A ℱ) :
-    IsZero
-      (Sheaf.cohomologyOverObject
-        ((SheafOfModules.toSheaf 𝒪).obj ℱ) (cover.obj i).left p) := sorry
-
 end BoundedCohomologyBasis
 
 end CategoryTheory.GrothendieckTopology

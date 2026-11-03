@@ -34,6 +34,5 @@ isomorphism in a braided closed monoidal category. -/
 #check @MonoidalClosed.internalHomTensorIso
 
 /- Functoriality in all three entries is exposed separately for downstream rewriting. -/
-#check @MonoidalClosed.internalHomTensorIso_natural_left
-#check @MonoidalClosed.internalHomTensorIso_natural_middle
+
 #check @MonoidalClosed.internalHomTensorIso_natural_right

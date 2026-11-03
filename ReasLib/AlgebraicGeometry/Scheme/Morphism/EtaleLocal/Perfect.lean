@@ -22,10 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.LocallyOfType
 
-/-- Perfectness of scheme morphisms is étale local on source-and-target. -/
-instance isPerfectRingMap_isEtaleLocalAtSourceAndTarget :
-    AlgebraicGeometry.IsEtaleLocalAtSourceAndTarget
-      (@AlgebraicGeometry.LocallyOfType.{u} RingHom.IsPerfectRingMap) :=
-  sorry
-
 end AlgebraicGeometry.LocallyOfType

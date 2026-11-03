@@ -30,9 +30,4 @@ variable {F : Type v} [Category.{w} F]
 satisfies (RS), then any commutative square in `F` lying over a fibre-product square
 `A₁ ×_A A₂` in `ArtinianLocalAlgCat Λ k` with `A₂ ⟶ A` surjective is itself a fibre
 square in `F`. -/
-@[stacks 06J3] #check (CategoryTheory.Functor.HasRimSchlessinger.isPullback :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [CategoryTheory.Functor.HasRimSchlessinger p]
-    {x x1 x2 y : F} {f1 : x1 ⟶ x} {f2 : x2 ⟶ x} {π1 : y ⟶ x1} {π2 : y ⟶ x2},
-    Function.Surjective (p.map f2).hom → CommSq π1 π2 f1 f2 →
-      IsPullback (p.map π1) (p.map π2) (p.map f1) (p.map f2) →
-        IsPullback π1 π2 f1 f2)
+

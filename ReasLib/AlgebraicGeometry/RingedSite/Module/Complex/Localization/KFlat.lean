@@ -41,12 +41,4 @@ variable (U : C)
 variable [MonoidalCategory (SheafOfModules ((ringSheaf J 𝒪).over U))]
 variable [MonoidalPreadditive (SheafOfModules ((ringSheaf J 𝒪).over U))]
 
-/-- Lemma 21.17.4 (0E8K): restriction to a localized ringed site preserves K-flat cochain
-complexes. -/
-@[stacks 0E8K "localized restriction preserves K-flatness"]
-theorem localizedRestriction
-    (K : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ) (hK : K.IsKFlat) :
-    (((SheafOfModules.RingedSite.Localization.restriction 𝒪 U).mapHomologicalComplex
-      (up ℤ)).obj K).IsKFlat := sorry
-
 end SheafOfModules.RingedSite.CochainComplex.IsKFlat

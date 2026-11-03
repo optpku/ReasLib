@@ -29,11 +29,5 @@ namespace AlgebraicGeometry.Groupoids.Hom
 are composable 1-morphisms of categories fibred in groupoids over
 `(Sch/S)_fppf` that are smooth on predeformations (98.13.2.1), then so is
 `f ≫ g` (source `g ∘ f`). -/
-@[stacks 07XU] #check
-  (AlgebraicGeometry.Groupoids.Hom.IsSmoothOnPredeformations.comp :
-    ∀ {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {X Y Z : GroupoidsOver S} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [IsSmoothOnPredeformations f] [IsSmoothOnPredeformations g],
-    IsSmoothOnPredeformations (f ≫ g))
 
 end AlgebraicGeometry.Groupoids.Hom

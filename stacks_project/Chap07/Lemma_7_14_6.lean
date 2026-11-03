@@ -19,4 +19,3 @@ Lemma 7.14.6 is the filtered structured-arrow criterion for a continuous functor
 morphism of sites.
 -/
 
-@[stacks 00X5] #check CategoryTheory.IsMorphismOfSites.of_filteredStructuredArrow

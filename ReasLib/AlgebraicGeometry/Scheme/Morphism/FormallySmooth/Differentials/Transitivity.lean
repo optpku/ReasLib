@@ -27,15 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.FormallySmooth
 
-/-- If `f : X ⟶ Y` is formally smooth, then the canonical transitivity complex
-
-`f^* Ω[Y/S] ⟶ Ω[X/S] ⟶ Ω[X/Y]`
-
-is short exact. -/
-@[stacks 06B6]
-theorem relativeDifferentialsTransitivity_shortExact
-    {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [FormallySmooth f] :
-    (RingedSpace.Hom.Differentials.Transitivity.complex
-      f.toShHom g.toShHom).ShortExact := sorry
-
 end AlgebraicGeometry.FormallySmooth

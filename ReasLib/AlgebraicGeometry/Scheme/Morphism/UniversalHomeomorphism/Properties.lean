@@ -32,50 +32,6 @@ namespace UniversalHomeomorphism
 
 variable {X Y : Scheme.{u}}
 
-/-- A universal homeomorphism of schemes is integral. -/
-@[stacks 04DF]
-theorem isIntegralHom (f : X ⟶ Y) [UniversalHomeomorphism f] :
-    IsIntegralHom f := sorry
-
-/-- Universal homeomorphisms are integral morphisms for typeclass search. -/
-instance instIsIntegralHom (f : X ⟶ Y) [UniversalHomeomorphism f] :
-    IsIntegralHom f :=
-  isIntegralHom f
-
-/-- A universal homeomorphism of schemes is universally injective. -/
-@[stacks 04DF]
-theorem universallyInjective (f : X ⟶ Y) [UniversalHomeomorphism f] :
-    UniversallyInjective f := sorry
-
-/-- Universal homeomorphisms are universally injective for typeclass search. -/
-instance instUniversallyInjective (f : X ⟶ Y) [UniversalHomeomorphism f] :
-    UniversallyInjective f :=
-  universallyInjective f
-
-/-- A universal homeomorphism of schemes is surjective. -/
-@[stacks 04DF]
-theorem surjective (f : X ⟶ Y) [UniversalHomeomorphism f] :
-    Surjective f := sorry
-
-/-- Universal homeomorphisms are surjective for typeclass search. -/
-instance instSurjective (f : X ⟶ Y) [UniversalHomeomorphism f] :
-    Surjective f :=
-  surjective f
-
-/-- An integral, universally injective, and surjective morphism of schemes is a universal
-homeomorphism. -/
-@[stacks 04DF]
-theorem of_isIntegralHom_of_universallyInjective_of_surjective
-    (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f] [Surjective f] :
-    UniversalHomeomorphism f := sorry
-
-/-- A morphism of schemes is a universal homeomorphism if and only if it is integral,
-universally injective, and surjective. -/
-@[stacks 04DF]
-theorem iff_isIntegralHom_and_universallyInjective_and_surjective (f : X ⟶ Y) :
-    UniversalHomeomorphism f ↔
-      IsIntegralHom f ∧ UniversallyInjective f ∧ Surjective f := sorry
-
 end UniversalHomeomorphism
 
 end AlgebraicGeometry

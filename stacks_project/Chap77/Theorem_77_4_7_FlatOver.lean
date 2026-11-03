@@ -28,17 +28,3 @@ open AlgebraicGeometry.AlgebraicSpace.Modules
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.flatOverAt :
-  {S : Scheme.{u}} → {X Y : AlgebraicSpace S} →
-    X.Modules → (X ⟶ Y) → Points X → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.flatOverAt_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (F : X.Modules) (f : X ⟶ Y)
-    (x : Points X),
-    flatOverAt F f x ↔
-      ∃ (U V : Over S) (a : ofOver U ⟶ X) (b : ofOver V ⟶ Y) (h : U ⟶ V) (u : U.left)
-        (ha : Etale a) (hb : Etale b),
-        a ≫ f = ofOverMap h ≫ b ∧
-          Points.map a (ofOver.pointsEquiv U u) = x ∧
-            Scheme.Modules.flatOverAt
-              ((@restrictFunctor S (ofOver U) X a ha ⋙ restrictToScheme U).obj F) h.left u)

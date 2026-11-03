@@ -28,19 +28,8 @@ universe u
 finite pairwise disjoint clopen decomposition refinement if and only if
 `ConnectedComponents.fromClosedPoints : closedPoints X → ConnectedComponents X`
 is bijective. -/
-@[stacks 0968] #check
-  (SpectralSpace.hasFiniteDisjointClopenCoverRefinement_iff_bijective_fromClosedPoints :
-    ∀ {X : Type u} [TopologicalSpace X] [SpectralSpace X],
-      HasFiniteDisjointClopenCoverRefinement X ↔
-        Function.Bijective
-          (ConnectedComponents.fromClosedPoints : closedPoints X → ConnectedComponents X))
 
 /- Lemma 61.2.1 (2): if `X` is spectral, `closedPoints X` is closed, and every
 point of `X` specializes to a unique closed point, then
 `ConnectedComponents.fromClosedPoints` is bijective. -/
-@[stacks 0968] #check
-  (SpectralSpace.bijective_fromClosedPoints_of_uniqueClosedPointSpecialization :
-    ∀ {X : Type u} [TopologicalSpace X] [SpectralSpace X],
-      IsClosed (closedPoints X) → HasUniqueClosedPointSpecialization X →
-        Function.Bijective
-          (ConnectedComponents.fromClosedPoints : closedPoints X → ConnectedComponents X))
+

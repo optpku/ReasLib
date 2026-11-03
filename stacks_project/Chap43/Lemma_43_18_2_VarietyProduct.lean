@@ -12,14 +12,5 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField.Product
 
 @[expose] public section
 
-#check AlgebraicGeometry.SchemeOverField.flatProdFst
-#check AlgebraicGeometry.SchemeOverField.flatProdSnd
 #check AlgebraicGeometry.SchemeOverField.dimension
-#check AlgebraicGeometry.SchemeOverField.dimension_spec
-#check AlgebraicGeometry.SchemeOverField.relativeDimensionHomOfVariety
-#check AlgebraicGeometry.SchemeOverField.relativeDimensionProdFst
-#check AlgebraicGeometry.SchemeOverField.relativeDimensionProdSnd
-#check AlgebraicGeometry.instVarietyProd
-#check AlgebraicGeometry.SchemeOverField.dimension_prod
-#check AlgebraicGeometry.SchemeOverField.regularProdOfRegular
-#check AlgebraicGeometry.Scheme.Hom.instRelativeDimensionPullbackFstOfRelativeDimension
+

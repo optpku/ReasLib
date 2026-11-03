@@ -29,38 +29,10 @@ universe u
 
 /- Lemma 94.15.2: for a morphism of algebraic stacks over a scheme, representability
 by algebraic spaces, faithfulness, and faithfulness on every fibre are equivalent. -/
-@[stacks 04Y5] #check
-  (AlgebraicGeometry.AlgebraicStack.relativelyRepresentableByAlgebraicSpaces_iff_faithful :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-      (f : X ⟶ Y),
-      relativelyRepresentableByAlgebraicSpaces f ↔ (toBasedFunctor f).Faithful)
-
-#check
-  (AlgebraicGeometry.AlgebraicStack.relativelyRepresentableByAlgebraicSpaces_iff_fiberwiseFaithful :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-      (f : X ⟶ Y),
-      relativelyRepresentableByAlgebraicSpaces f ↔
-        ∀ U : Over S, (fiberFunctor f U).Faithful)
 
 section
 
-variable {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-variable (f : X ⟶ Y)
-
-#check
-  (CategoryTheory.FiberedCategoryOver.Groupoids.faithful_iff_fiberwise f :
-    (toBasedFunctor f).Faithful ↔ ∀ U : Over S, (fiberFunctor f U).Faithful)
+variable {S : Scheme.{u}} {X Y : GroupoidsOver S}  
 
 end
 
-#check
-  (AlgebraicGeometry.AlgebraicStack.relativelyRepresentableByAlgebraicSpaces_of_faithful :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-      (f : X ⟶ Y) (hf : (toBasedFunctor f).Faithful),
-      relativelyRepresentableByAlgebraicSpaces f)
-
-#check
-  (AlgebraicGeometry.AlgebraicStack.relativelyRepresentableByAlgebraicSpaces_of_fiberwiseFaithful :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-      (f : X ⟶ Y) (hU : ∀ U : Over S, (fiberFunctor f U).Faithful),
-      relativelyRepresentableByAlgebraicSpaces f)

@@ -21,24 +21,4 @@ universe u
 
 namespace CategoryTheory.ModuleCat
 
-/-- The derived equivalence induced by restriction of scalars along a ring equivalence. -/
-noncomputable def derivedRestrictionEquivalenceOfRingEquiv {R S : Type u}
-    [CommRing R] [CommRing S] (e : R ≃+* S) :
-    DerivedCategory (ModuleCat S) ≌ DerivedCategory (ModuleCat R) :=
-  (ModuleCat.restrictScalarsEquivalenceOfRingEquiv e).mapDerivedCategory
-
-/-- Derived extension along a ring equivalence agrees with restriction along its inverse. -/
-noncomputable def derivedExtensionIsoRestrictionOfRingEquiv {R S : Type u}
-    [CommRing R] [CommRing S] (e : R ≃+* S) :
-    derivedExtensionOfScalars e.toRingHom ≅ derivedRestrictionOfScalars e.symm :=
-  (derivedExtensionRestrictionAdjunction e.toRingHom).leftAdjointUniq
-    (derivedRestrictionEquivalenceOfRingEquiv e).symm.toAdjunction
-
-/-- Derived coextension along a ring equivalence agrees with restriction along its inverse. -/
-noncomputable def derivedCoextensionIsoRestrictionOfRingEquiv {R S : Type u}
-    [CommRing R] [CommRing S] (e : R ≃+* S) :
-    derivedCoextensionOfScalars e.toRingHom ≅ derivedRestrictionOfScalars e.symm :=
-  (derivedRestrictionCoextensionAdjunction e.toRingHom).rightAdjointUniq
-    (derivedRestrictionEquivalenceOfRingEquiv e).toAdjunction
-
 end CategoryTheory.ModuleCat

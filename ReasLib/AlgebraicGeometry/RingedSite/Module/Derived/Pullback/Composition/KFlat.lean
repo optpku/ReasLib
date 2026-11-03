@@ -48,27 +48,6 @@ variable [JZ.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [UnivLE.{max uX vX, w}] [UnivLE.{max uY vY, w}]
   [UnivLE.{max uZ vZ, w}]
 
-variable (f : RingedSite.Hom (RingedSite.ofCommRingSheaf JX OX)
-  (RingedSite.ofCommRingSheaf JY OY))
-variable (g : RingedSite.Hom (RingedSite.ofCommRingSheaf JY OY)
-  (RingedSite.ofCommRingSheaf JZ OZ))
-variable [(f.modulePushforward.{w}).IsRightAdjoint]
-variable [(g.modulePushforward.{w}).IsRightAdjoint]
-variable [Functor.HasLeftDerivedFunctor
-  (modulePullbackToDerived.{w} f)
-  (ModuleQis.{w} (RingedSite.ofCommRingSheaf JY OY))]
-variable [Functor.HasLeftDerivedFunctor
-  (modulePullbackToDerived.{w} g)
-  (ModuleQis.{w} (RingedSite.ofCommRingSheaf JZ OZ))]
-variable [Functor.HasLeftDerivedFunctor
-  (compositePullbackToDerived.{w} f g)
-  (ModuleQis.{w} (RingedSite.ofCommRingSheaf JZ OZ))]
-
-/-- For commutative ringed-site presentations, the canonical comparison from
-iterated derived module pullback to derived pullback along the composite is invertible. -/
-@[stacks 0D6D "site-presented commutative form"]
-theorem compComparison_isIso : IsIso (compComparison f g) := sorry
-
 end RingedSite.Hom.modulePullbackDerived
 
 -- The `sorryAx` below is confined to the Prop-valued proof that the canonical comparison is

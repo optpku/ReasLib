@@ -50,35 +50,4 @@ def mapHomologicalComplex
   letI : u.Additive := adj.right_adjoint_additive
   u.mapHomologicalComplex c
 
-/-- With an ambient additive instance on the right adjoint, the exact-adjunction complex map is
-the standard Mathlib map on homological complexes. -/
-theorem mapHomologicalComplex_eq
-    (adj : v ⊣ u) (h_exact : exactFunctor B A v) (c : ComplexShape ι)
-    [u.Additive] :
-    mapHomologicalComplex adj h_exact c = u.mapHomologicalComplex c := sorry
-
-/-- The exact-left-adjoint complex map applies the underlying right adjoint in
-each degree. -/
-@[simp]
-theorem mapHomologicalComplex_obj_X
-    (adj : v ⊣ u) (h_exact : exactFunctor B A v) (c : ComplexShape ι)
-    (K : HomologicalComplex A c) (i : ι) :
-    ((mapHomologicalComplex adj h_exact c).obj K).X i = u.obj (K.X i) := sorry
-
-/-- The differential of the exact-left-adjoint complex map is the image of
-the original differential under the underlying right adjoint. -/
-@[simp]
-theorem mapHomologicalComplex_obj_d
-    (adj : v ⊣ u) (h_exact : exactFunctor B A v) (c : ComplexShape ι)
-    (K : HomologicalComplex A c) (i j : ι) :
-    ((mapHomologicalComplex adj h_exact c).obj K).d i j = u.map (K.d i j) := sorry
-
-/-- The exact-left-adjoint complex map applies the underlying right adjoint to
-each component of a morphism of complexes. -/
-@[simp]
-theorem mapHomologicalComplex_map_f
-    (adj : v ⊣ u) (h_exact : exactFunctor B A v) (c : ComplexShape ι)
-    {K L : HomologicalComplex A c} (f : K ⟶ L) (i : ι) :
-    ((mapHomologicalComplex adj h_exact c).map f).f i = u.map (f.f i) := sorry
-
 end CategoryTheory.Adjunction.Exact

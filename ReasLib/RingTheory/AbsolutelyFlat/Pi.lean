@@ -23,6 +23,3 @@ universe u v
 
 variable {ι : Type u} (K : ι → Type v) [∀ i, Field (K i)]
 
-/-- A dependent product of fields is an absolutely flat ring. -/
-@[stacks 092G "products of fields are absolutely flat"]
-theorem isAbsolutelyFlatRing_pi : IsAbsolutelyFlatRing ((i : ι) → K i) := sorry

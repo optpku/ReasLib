@@ -85,25 +85,4 @@ theorem composition_spec {S : Scheme.{u}} {U : Over S} (P : PreRelation U)
       P.composition ≫ P.s = pullback.snd P.s P.t ≫ P.s :=
   ⟨P.composition_target, P.composition_source⟩
 
-/-- Any morphism with the target/source equations of `P.composition` is equal to
-`P.composition`. -/
-theorem eq_composition_of_target_source {S : Scheme.{u}} {U : Over S} (P : PreRelation U)
-    [IsEquivalenceRelation P.t P.s] {c : pullback P.s P.t ⟶ P.left}
-    (hc_t : c ≫ P.t = pullback.fst P.s P.t ≫ P.t)
-    (hc_s : c ≫ P.s = pullback.snd P.s P.t ≫ P.s) :
-    c = P.composition := by
-  exact (inferInstance : JointlyMono₂ P.t P.s).right_cancellation c P.composition
-    (hc_t.trans P.composition_target.symm) (hc_s.trans P.composition_source.symm)
-
-/-- An internal equivalence relation over a scheme has a unique composition on composable arrows,
-characterized by its target and source. -/
-theorem existsUniqueComposition {S : Scheme.{u}} {U : Over S} (P : PreRelation U)
-    [IsEquivalenceRelation P.t P.s] :
-    ∃! c : pullback P.s P.t ⟶ P.left,
-      c ≫ P.t = pullback.fst P.s P.t ≫ P.t ∧
-        c ≫ P.s = pullback.snd P.s P.t ≫ P.s := by
-  refine ⟨P.composition, P.composition_spec, ?_⟩
-  intro c hc
-  exact P.eq_composition_of_target_source hc.1 hc.2
-
 end AlgebraicGeometry.Scheme.PreRelation

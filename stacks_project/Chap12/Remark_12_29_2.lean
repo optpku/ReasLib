@@ -50,15 +50,9 @@ adjunction. -/
 
 /- Remark 12.29.2 (4) [03B8]: restriction of scalars preserves all injective objects exactly
 when the ring map is flat. -/
-#check (ModuleCat.RestrictScalars.preservesInjectiveObjects_iff_flat f :
-  (restrictScalars.{u} f).PreservesInjectiveObjects ↔ f.Flat)
 
 end Criteria
 
 /- Remark 12.29.2 (5) [03B8]: the generic non-flatness criterion and its residue-field
 specialization are owned by the change-of-rings support API. -/
-@[stacks 03B8]
-#check @ModuleCat.RestrictScalars.not_preservesInjectiveObjects_of_not_flat
 
-@[stacks 03B8]
-#check @ModuleCat.RestrictScalars.intToZMod_not_preservesInjectiveObjects

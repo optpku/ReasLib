@@ -43,13 +43,6 @@ noncomputable def mapCommSq
     Over.mapCongr (i ≫ f) (p ≫ g) hcomm ≪≫
       Over.mapComp p g
 
-/-- A cartesian square induces a Guitart-exact square of slice reindexing functors. -/
-@[stacks 0EYV "Guitart exactness of a cartesian slice square"]
-theorem mapCommSq_guitartExact_of_isPullback
-    (i : U' ⟶ U) (p : U' ⟶ V') (f : U ⟶ V) (g : V' ⟶ V)
-    (hcart : IsPullback i p f g) :
-    TwoSquare.GuitartExact (Over.mapCommSq i p f g hcart.w).iso.hom := sorry
-
 end Over
 
 namespace GrothendieckTopology

@@ -30,25 +30,5 @@ namespace AlgebraicGeometry.AlgebraicStack.Proper
 Stacks writes the base change as `Y' ×_Y X ⟶ Y'`; the Lean projection is
 `TwoFibreProduct.snd f g` of a proper morphism `f : X ⟶ Y` along a test
 morphism `g : Z ⟶ Y`. -/
-@[stacks 0CL6] #check (AlgebraicGeometry.AlgebraicStack.Proper.twoFibreProduct_snd :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Z ⟶ Y) [Proper f]
-    [AlgebraicStack (TwoFibreProduct.apex.{u + 1, u, u + 1, u} f g)],
-    Proper (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g))
-
-#check (AlgebraicGeometry.AlgebraicStack.Proper.of_isBilimit :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    {f : X ⟶ Y} {g : Z ⟶ Y} [Proper f]
-    (c : PseudoPullbackCone f g) [AlgebraicStack c.pt] (hc : c.IsBilimit),
-    Proper c.snd)
-
-#check (AlgebraicGeometry.AlgebraicStack.Proper.twoFibreProduct_fst :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Z ⟶ Y) [Proper g]
-    [AlgebraicStack (TwoFibreProduct.apex.{u + 1, u, u + 1, u} f g)],
-    Proper (TwoFibreProduct.fst.{u + 1, u, u + 1, u} f g))
 
 end AlgebraicGeometry.AlgebraicStack.Proper

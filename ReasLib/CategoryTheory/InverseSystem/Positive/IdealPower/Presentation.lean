@@ -47,18 +47,6 @@ def terms {I : Ideal A} {F : PNatInverseSystem C}
   | 0 => F.stage 1
   | n + 1 => P.positiveTerms (Nat.succPNat n)
 
-/-- The degree-zero ideal-power term is the first object of the positive tower. -/
-@[simp]
-theorem terms_zero {I : Ideal A} {F : PNatInverseSystem C}
-    (P : Presentation I F) :
-    terms P 0 = F.stage 1 := sorry
-
-/-- Positive degrees of the full family are the presented positive ideal-power terms. -/
-@[simp]
-theorem terms_succ {I : Ideal A} {F : PNatInverseSystem C}
-    (P : Presentation I F) (n : ℕ) :
-    terms P (n + 1) = P.positiveTerms (Nat.succPNat n) := sorry
-
 /-- The canonical inclusion of the degree-`n` term into `F (n + 1)`, using the identity in
 degree zero. -/
 @[stacks 0GYM "inclusion of an ideal-power term into its ambient tower stage"]
@@ -67,29 +55,5 @@ def termInclusion {I : Ideal A} {F : PNatInverseSystem C}
       terms P n ⟶ F.stage (Nat.succPNat n)
   | 0 => 𝟙 _
   | n + 1 => P.ι (Nat.succPNat n)
-
-/-- Every ideal-power term inclusion, including the canonical degree-zero inclusion, is monic. -/
-theorem Presentation.mono_termInclusion
-    {I : Ideal A} {F : PNatInverseSystem C}
-    (P : Presentation I F) (n : ℕ) :
-    Mono (termInclusion P n) := sorry
-
-/-- Extract the universal-property identification of every positive term in a presentation. -/
-theorem Presentation.isSMulSubobject
-    {I : Ideal A} {F : PNatInverseSystem C}
-    (P : Presentation I F) (n : ℕ+) :
-    (I ^ (n : ℕ)).IsSMulSubobject (P.ι n) := sorry
-
-/-- Extract the short exact quotient row at a positive degree of a presentation. -/
-theorem Presentation.shortExact
-    {I : Ideal A} {F : PNatInverseSystem C}
-    (P : Presentation I F) (n : ℕ+) :
-    (F.stepRow P.positiveTerms P.ι P.isQuotient.comp_zero n).ShortExact := sorry
-
-/-- Every degree-shifting transition of a presented ideal-power quotient tower is epimorphic. -/
-theorem Presentation.epi_degreeTransition
-    {I : Ideal A} {F : PNatInverseSystem C}
-    (P : Presentation I F) (d n : ℕ) :
-    Epi (F.degreeTransition d n) := sorry
 
 end CategoryTheory.PNatInverseSystem.IdealPower

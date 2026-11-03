@@ -26,11 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- The composition of formally smooth morphisms of algebraic stacks is formally smooth. -/
-instance FormallySmooth.comp {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [FormallySmooth f] [FormallySmooth g] :
-    FormallySmooth (f ≫ g) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

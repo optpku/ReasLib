@@ -29,11 +29,4 @@ namespace SurjectiveRingPullbackSituation
 
 variable {B A A' : Type u} [CommRing B] [CommRing A] [CommRing A']
 
-/-- In a surjective ring-pullback situation, integrality of `B -> A` implies integrality of the
-canonical projection `B x_A A' -> A'`. -/
-@[stacks 0E1S "integrality of a surjective pullback projection"]
-theorem bprimeToAprime_isIntegral (S : SurjectiveRingPullbackSituation B A A')
-    (hBA : S.toA.IsIntegral) :
-    S.bprimeToAprime.IsIntegral := sorry
-
 end SurjectiveRingPullbackSituation

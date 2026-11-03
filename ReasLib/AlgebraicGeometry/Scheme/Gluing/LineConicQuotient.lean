@@ -71,14 +71,4 @@ def IsLineConicQuotient.of {k : Type u} [Field k] {L C : Scheme.{u}}
   preimage_eq := preimage_eq
   glue := glue
 
-/-- The identification-quotient specification is equivalent to the seven comparison axioms. -/
-theorem isLineConicQuotient_iff {k : Type u} [Field k] {L C : Scheme.{u}}
-    (iL : L ⟶ scheme k 3) (iC : C ⟶ scheme k 3) (φ : L ⟶ C)
-    (X : SchemeOverField k) (π : scheme k 3 ⟶ X.left) (U : X.left.Opens) :
-    IsLineConicQuotient iL iC φ X π U ↔
-      π ≫ X.hom = toSpec k 3 ∧ Surjective π ∧ IsProper π ∧ IsBirational π ∧
-        IsIso (π ∣_ U) ∧
-          (π ⁻¹ᵁ U : Set (scheme k 3)) = (Set.range iL ∪ Set.range iC)ᶜ ∧
-            iL ≫ π = φ ≫ iC ≫ π := sorry
-
 end AlgebraicGeometry

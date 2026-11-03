@@ -29,23 +29,3 @@ noncomputable section
 
 universe u
 
-#check
-  (AlgebraicGeometry.Groupoids.Hom.relativelyRepresentableByAlgebraicSpaces_diagonal :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y),
-      relativelyRepresentableByAlgebraicSpaces
-        (Hom.diagonal.{u + 1, u, u + 1} f))
-
-#check
-  (AlgebraicGeometry.Groupoids.Hom.LocallyOfFiniteType.diagonal :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y),
-      AlgebraicGeometry.Groupoids.Hom.LocallyOfFiniteType
-        (Hom.diagonal.{u + 1, u, u + 1} f))
-
-#check
-  (AlgebraicGeometry.Groupoids.Hom.has_locallyOfFiniteType_diagonal :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y),
-      AlgebraicGeometry.Groupoids.Hom.has (@AlgebraicSpace.LocallyOfFiniteType S)
-        (Hom.diagonal.{u + 1, u, u + 1} f))

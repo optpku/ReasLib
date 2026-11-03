@@ -26,18 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-/-- For a blowup in a closed subspace, pushforward along the base change of an
-affine morphism carries the strict transform of a quasi-coherent module to an
-object isomorphic to the strict transform of its pushforward. -/
-theorem pushforward_strictTransformModule_isomorphic_of_affine
-    {S : Scheme.{u}} {B B' X Y : AlgebraicSpace S}
-    (Z : ClosedSubspace B) (b : B' ⟶ B) [IsBlowup b Z]
-    (g : X ⟶ Y) (y : Y ⟶ B) [Affine g]
-    (F : X.Modules) [F.IsQuasicoherent] :
-    IsIsomorphic
-      ((pushforward (AlgebraicGeometry.AlgebraicSpace.overBaseChange g y b)).obj
-        (strictTransformModule b (Z.inverseImageSubspace b) (g ≫ y) F))
-      (strictTransformModule b (Z.inverseImageSubspace b) y
-        ((pushforward g).obj F)) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

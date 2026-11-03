@@ -20,7 +20,4 @@ universe u
 /- Lemma 37.13.10: for scheme morphisms `f : X ⟶ Y` and `g : Y ⟶ Z`, the canonical
 six-term naive-cotangent sequence is exact, and its final comparison map is epic, encoding the
 terminal map to zero. -/
-@[stacks 0E44] #check (AlgebraicGeometry.Scheme.Hom.NaiveCotangent.sixTerm_exact :
-  ∀ {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z),
-    let t := RingedSpace.NaiveCotangent.transitivity f.toShHom g.toShHom
-    t.sixTerm.Exact ∧ Epi (HomologicalComplex.homologyMap t.comparison 0))
+

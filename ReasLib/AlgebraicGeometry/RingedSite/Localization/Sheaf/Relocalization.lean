@@ -43,84 +43,15 @@ section CategoryOfElements
 variable (O : Sheaf J RingCat.{max u v})
 variable {G F : Sheaf J (Type v)} (s : G ⟶ F)
 
-/-- Lemma 18.21.4 (04J4): inverse image along category-of-elements
-relocalization carries the localized structure ring at `F` to that at `G`. -/
-@[stacks 04J4 "inverse-image structure comparison"]
-noncomputable def relocalizationInverseImageStructureIso :
-    ((relocalizationFunctor s).sheafPushforwardContinuous
-      RingCat.{max u v} (localizationTopology G) (localizationTopology F)).obj
-        (site O F).structureSheaf ≅
-      (site O G).structureSheaf :=
-  (Functor.sheafPushforwardContinuousComp'
-    (relocalizationProjectionIso s) RingCat.{max u v}
-      (localizationTopology G) (localizationTopology F) J).app O
-
 section DirectImage
 
 variable [∀ P : G.obj.Elementsᵒᵖᵒᵖ ⥤ RingCat.{max u v},
   (relocalizationFunctor s).op.HasPointwiseRightKanExtension P]
 
-/-- The direct-image structure map of category-of-elements relocalization,
-adjoint to `relocalizationInverseImageStructureIso`. -/
-@[stacks 04J4 "structure map"]
-noncomputable def relocalizationStructureMap :
-    (site O F).structureSheaf ⟶
-      ((relocalizationFunctor s).sheafPushforwardCocontinuous
-        RingCat.{max u v} (localizationTopology G) (localizationTopology F)).obj
-          (site O G).structureSheaf :=
-  ((relocalizationFunctor s).sheafAdjunctionCocontinuous
-    RingCat.{max u v} (localizationTopology G) (localizationTopology F)).homEquiv
-      (site O F).structureSheaf (site O G).structureSheaf
-        (relocalizationInverseImageStructureIso O s).hom
-
-/-- The adjoint transpose of the relocalization structure map is the
-canonical inverse-image comparison of localized structure rings. -/
-@[stacks 04J4 "structure-map adjunct"]
-theorem relocalizationStructureMap_adjunct :
-    (((relocalizationFunctor s).sheafAdjunctionCocontinuous
-      RingCat.{max u v} (localizationTopology G) (localizationTopology F)).homEquiv
-        (site O F).structureSheaf (site O G).structureSheaf).symm
-          (relocalizationStructureMap O s) =
-      (relocalizationInverseImageStructureIso O s).hom := sorry
-
 section ToposMorphism
 
 variable [∀ P : G.obj.Elementsᵒᵖᵒᵖ ⥤ Type (max u v),
   (relocalizationFunctor s).op.HasPointwiseRightKanExtension P]
-
-/-- Forgetting ring structure commutes with category-of-elements
-relocalization direct image. -/
-noncomputable def relocalizationForgetIso :
-    (relocalizationFunctor s).sheafPushforwardCocontinuous
-          RingCat.{max u v} (localizationTopology G) (localizationTopology F) ⋙
-        sheafCompose (localizationTopology F) (forget RingCat.{max u v}) ≅
-      sheafCompose (localizationTopology G) (forget RingCat.{max u v}) ⋙
-        (relocalizationMorphismOfTopoiIn s).pushforward :=
-  Functor.sheafPushforwardCocontinuous.compSheafComposeIso
-    (relocalizationFunctor s) (forget RingCat.{max u v})
-      (localizationTopology G) (localizationTopology F)
-
-/-- The direct-image presentation of category-of-elements relocalization preserves the canonical
-internal-ring operations. -/
-theorem relocalization_isRingCompatible :
-    ToposHom.Direct.IsRingCompatible
-      (X := site O G) (Y := site O F)
-      (relocalizationMorphismOfTopoiIn s)
-      ((relocalizationFunctor s).sheafPushforwardCocontinuous
-        RingCat.{max u v} (localizationTopology G) (localizationTopology F))
-      (relocalizationForgetIso s) (relocalizationStructureMap O s) := sorry
-
-/-- Lemma 18.21.4 (04J4): the morphism of ringed topoi induced by
-`s : G ⟶ F` between the category-of-elements localizations. -/
-@[stacks 04J4 "ringed-topos relocalization"]
-noncomputable def relocalization : ToposHom (site O G) (site O F) :=
-  ToposHom.ofDirectImage
-    (X := site O G) (Y := site O F)
-    (relocalizationMorphismOfTopoiIn s)
-    ((relocalizationFunctor s).sheafPushforwardCocontinuous
-      RingCat.{max u v} (localizationTopology G) (localizationTopology F))
-    (relocalizationForgetIso s) (relocalizationStructureMap O s)
-    (relocalization_isRingCompatible O s)
 
 section Triangle
 
@@ -133,45 +64,6 @@ variable [∀ P : F.obj.Elementsᵒᵖᵒᵖ ⥤ Type (max u v),
 variable [∀ P : G.obj.Elementsᵒᵖᵒᵖ ⥤ Type (max u v),
   (localizationProjection G).op.HasPointwiseRightKanExtension P]
 
-/-- The composite from localization at `G`, through localization at `F`,
-to the ambient ringed topos. -/
-@[stacks 04J4 "triangle composite"]
-noncomputable abbrev relocalizationToAmbient (s : G ⟶ F) :
-    ToposHom (site O G) (ofRingSheaf J O) :=
-  ToposHom.comp (X := site O G) (Y := site O F)
-    (Z := ofRingSheaf J O) (relocalization O s) (toAmbient O F)
-
-/-- The explicit direct-image isomorphism in the category-of-elements
-relocalization triangle. -/
-@[stacks 04J4 "direct-image triangle comparison"]
-noncomputable def relocalizationTrianglePushforwardIso :
-    (relocalizationToAmbient O s).toTopos.pushforward ≅
-      (toAmbient O G).toTopos.pushforward :=
-  Functor.sheafPushforwardCocontinuousComp'
-    (localizationTopology G) (localizationTopology F) J
-      (relocalizationFunctor s) (localizationProjection F)
-        (relocalizationProjectionIso s)
-
-/-- Compatibility of the relocalization triangle comparison with the
-ring-valued direct-image structure maps. -/
-@[stacks 04J4 "triangle compatibility"]
-theorem relocalizationTriangle_comm :
-    (relocalizationToAmbient O s).directStructureMap ≫
-        (MorphismOfTopoiIn.ringDirectImageNatTrans
-          (relocalizationTrianglePushforwardIso O s).hom).app
-            (site O G).structureSheaf =
-      (toAmbient O G).directStructureMap := sorry
-
-/-- Lemma 18.21.4 (04J4): relocalization followed by localization to the
-ambient ringed topos is canonically `2`-isomorphic to localization at `G`. -/
-@[stacks 04J4 "ringed-topos triangle"]
-noncomputable def relocalizationTriangle :
-    ToposHom.TwoIso (X := site O G) (Y := ofRingSheaf J O)
-      (relocalizationToAmbient O s)
-      (toAmbient O G) where
-  homIso := relocalizationTrianglePushforwardIso O s
-  comm := relocalizationTriangle_comm O s
-
 end Triangle
 
 end ToposMorphism
@@ -183,17 +75,6 @@ end CategoryOfElements
 section SliceTopos
 
 variable [J.HasSheafCompose (forget RingCat.{max u v})]
-
-/-- Lemma 18.21.4 (04J4): pullback along `s : G ⟶ F` carries the
-localized underlying structure object at `F` to the one at `G`. -/
-@[stacks 04J4]
-noncomputable abbrev underlyingStructurePullbackIso
-    (O : Sheaf J RingCat.{max u v})
-    {G F : Sheaf J (Type (max u v))} (s : G ⟶ F) :
-    (Over.pullback s).obj (underlyingStructure O F) ≅
-      underlyingStructure O G :=
-  (Over.starPullbackIsoStar s).app
-    ((sheafCompose J (forget RingCat.{max u v})).obj O)
 
 end SliceTopos
 

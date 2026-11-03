@@ -27,18 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.ChowLemmaQcqsModification
 
-/-- A separated finite-type morphism to a quasi-compact, quasi-separated scheme admits a qcqs
-Chow modification with reduced source. -/
-theorem exists_isReduced
-    {X S : Scheme.{u}} (f : X ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S]
-    [IsSeparated f] [Scheme.Hom.FiniteType f] :
-    ∃ M : ChowLemmaQcqsModification f, IsReduced M.X' := sorry
-
-/-- A separated finite-type morphism to a quasi-compact, quasi-separated scheme admits a qcqs
-Chow modification whose morphism to the original scheme is of finite presentation. -/
-theorem exists_finitePresentation
-    {X S : Scheme.{u}} (f : X ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S]
-    [IsSeparated f] [Scheme.Hom.FiniteType f] :
-    ∃ M : ChowLemmaQcqsModification f, Scheme.Hom.FinitePresentation M.π := sorry
-
 end AlgebraicGeometry.ChowLemmaQcqsModification

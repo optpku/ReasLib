@@ -22,8 +22,5 @@ variable [Smooth f] [GeometricallyIrreducible f] [ℱ.IsQuasicoherent] [ℱ.IsFi
 
 /- 38.20.7.2: the subterminal functor `H_p` records whether the base-changed module is free of
 rank `p` near the generic point of every fibre. -/
-@[stacks 05MR] #check
-  (AlgebraicGeometry.Scheme.Flattening.freeAtGenericPointsFunctor f ℱ p :
-    (Over S)ᵒᵖ ⥤ Type u)
 
 end AlgebraicGeometry

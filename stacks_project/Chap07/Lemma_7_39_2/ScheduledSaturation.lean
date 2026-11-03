@@ -21,10 +21,3 @@ terminal witness and its coherent scheduled diagram.
 open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
-@[stacks 00YP "finite scheduled terminal stage"] #check @OrderedRefinement.Saturation.Stage.Scheduled.Terminal
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Terminal.toExists
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Terminal.ofExists
-
-@[stacks 00YP "finite scheduled saturation diagram"] #check @OrderedRefinement.Saturation.Stage.Scheduled.Diagram
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Diagram.ofTerminal
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Diagram.toTerminal

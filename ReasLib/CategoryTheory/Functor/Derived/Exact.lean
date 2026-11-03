@@ -81,13 +81,6 @@ noncomputable instance isRightDerived
     apply (cancel_epi F.mapDerivedCategoryFactorsh.inv).1
     simpa only [Iso.inv_hom_id_assoc, whiskeringLeft, LeftExtension.mk, StructuredArrow.mk] using StructuredArrow.w φ
 
-/-- The unbounded right-derived functor of an exact functor is source-defined everywhere. -/
-@[stacks 015F]
-noncomputable instance everywhereDefined
-    [PreservesFiniteLimits F] [PreservesFiniteColimits F] :
-    CategoryTheory.Functor.RightDerived.EverywhereDefined (Functor.Homotopy.toDerived F)
-      (HomotopyCategory.quasiIso A (up ℤ)) := sorry
-
 /-- The unbounded right-derived functor of an exact functor exists as a total functor. -/
 @[stacks 015F]
 noncomputable instance hasFunctor
@@ -116,75 +109,8 @@ noncomputable instance hasFunctor
   have : RF.IsRightDerivedFunctor e.inv W := ⟨⟨⟨universal⟩⟩⟩
   exact HasRightDerivedFunctor.mk' (RF := RF) (α := e.inv)
 
-/-- Every homotopy object computes the unbounded right-derived functor of an exact functor. -/
-@[stacks 015F]
-theorem computesAt
-    [PreservesFiniteLimits F] [PreservesFiniteColimits F]
-    (K : HomotopyCategory A (up ℤ)) :
-    CategoryTheory.Functor.RightDerived.ComputesAt (Functor.Homotopy.toDerived F)
-      (HomotopyCategory.quasiIso A (up ℤ)) K := sorry
-
-/-- Every object is right acyclic for an exact functor. -/
-@[stacks 015F]
-theorem isAcyclic
-    [PreservesFiniteLimits F] [PreservesFiniteColimits F]
-    (X : A) : CategoryTheory.Functor.RightAcyclic F X := sorry
-
 namespace Bounded
 
-/-- The bounded-below functor induced by an exact functor inverts quasi-isomorphisms. -/
-@[stacks 015F "bounded exact functors invert quasi-isomorphisms"]
-theorem isInvertedBy
-    [PreservesFiniteLimits F] [PreservesFiniteColimits F] :
-    (HomotopyCategory.Plus.quasiIso A).IsInvertedBy F.toBoundedBelowDerived := sorry
-
-/-- The bounded-below right-derived functor of an exact functor is source-defined everywhere. -/
-@[stacks 015F]
-noncomputable instance everywhereDefined
-    [PreservesFiniteLimits F] [PreservesFiniteColimits F] :
-    CategoryTheory.Functor.RightDerived.EverywhereDefined F.toBoundedBelowDerived
-      (HomotopyCategory.Plus.quasiIso A) := sorry
-
-/-- The bounded-below right-derived functor of an exact functor exists as a total functor. -/
-@[stacks 015F]
-noncomputable instance hasFunctor
-    [PreservesFiniteLimits F] [PreservesFiniteColimits F] :
-    F.toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso A) := sorry
-
-/-- Every bounded-below homotopy object computes the right-derived functor of an exact functor. -/
-@[stacks 015F]
-theorem computesAt
-    [PreservesFiniteLimits F] [PreservesFiniteColimits F]
-    (K : HomotopyCategory.Plus A) :
-    CategoryTheory.Functor.RightDerived.ComputesAt F.toBoundedBelowDerived
-      (HomotopyCategory.Plus.quasiIso A) K := sorry
-
-/-- Every object is bounded-below right acyclic for an exact functor. -/
-@[stacks 015F]
-theorem isAcyclic
-    [PreservesFiniteLimits F] [PreservesFiniteColimits F]
-    (X : A) : CategoryTheory.Functor.RightAcyclic.Bounded F X := sorry
-
-/-- Every positive degree of a bounded-below right-derived functor of an exact functor vanishes. -/
-@[stacks 015F]
-theorem vanishesAboveZero
-    [HasDerivedCategory.{w} A]
-    [PreservesFiniteLimits F] [PreservesFiniteColimits F]
-    [(𝟭 A).toBoundedBelowDerived.IsLocalization
-      (HomotopyCategory.Plus.quasiIso A)]
-    (RF : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B)
-    (η : F.toBoundedBelowDerived ⟶ (𝟭 A).toBoundedBelowDerived ⋙ RF)
-    [RF.IsRightDerivedFunctor η (HomotopyCategory.Plus.quasiIso A)]
-    (X : A) : CategoryTheory.Functor.RightDerived.Bounded.Vanishes.aboveZero RF X := sorry
-
 end Bounded
-
-/-- Every positive ordinary right-derived degree of an exact functor vanishes. -/
-@[stacks 015F]
-theorem vanishesAboveZero
-    [PreservesFiniteLimits F] [PreservesFiniteColimits F]
-    [HasInjectiveResolutions A] (X : A) :
-    CategoryTheory.Functor.RightDerived.Vanishes.aboveZero F X := sorry
 
 end CategoryTheory.Functor.RightDerived.Exact

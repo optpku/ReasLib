@@ -17,8 +17,4 @@ open AlgebraicGeometry
 universe u
 
 /- Lemma 17.14.2 (01C7): a locally free module sheaf on a ringed space is quasicoherent. -/
-@[stacks 01C7]
-#check fun {X : RingedSpace.{u}} (F : X.Modules) [F.IsLocallyFree] ↦
-  (SheafOfModules.IsLocallyFree.isQuasicoherent F : F.IsQuasicoherent)
 
-#check @SheafOfModules.IsLocallyFree.isQuasicoherent

@@ -21,5 +21,4 @@ universe u
       AddCommGrpCat.of (CharacterModule M)))
 
 /- Additive character duality as a contravariant functor. -/
-#check (CharacterModule.addCommGrpFunctor :
-  AddCommGrpCat.{u}ᵒᵖ ⥤ AddCommGrpCat.{u})
+

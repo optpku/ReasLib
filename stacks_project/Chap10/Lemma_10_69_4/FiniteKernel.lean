@@ -177,67 +177,6 @@ lemma exists_subsingleton_away_of_finite_over_algebra (p : Ideal R) [p.IsPrime]
   intro x
   exact ⟨g, ⟨1, by simp⟩, hg_zero_all x⟩
 
-omit [IsNoetherianRing R] [Module.Finite R M] in
-/-- Helper for Lemma 10.69.4: the kernel of the associated-graded map carries the ambient
-`R`-module structure by restricting scalars from the polynomial ring. -/
-noncomputable instance quasiRegularSequenceAssociatedGraded_kernel_module (xs : List R) :
-    Module R (LinearMap.ker (QuasiRegular.comparisonMap (M := M) xs)) :=
-  Module.restrictScalars R
-    (MvPolynomial (Fin xs.length) (R ⧸ Ideal.ofList xs))
-    (LinearMap.ker (QuasiRegular.comparisonMap (M := M) xs))
-
-omit [IsNoetherianRing R] [Module.Finite R M] in
-/-- Helper for Lemma 10.69.4: the restricted `R`-action on the kernel is compatible with the
-ambient polynomial-ring action. -/
-instance quasiRegularSequenceAssociatedGraded_kernel_isScalarTower (xs : List R) :
-    IsScalarTower R (MvPolynomial (Fin xs.length) (R ⧸ Ideal.ofList xs))
-      (LinearMap.ker (QuasiRegular.comparisonMap (M := M) xs)) := by
-  refine IsScalarTower.of_algebraMap_smul fun r x ↦ ?_
-  change ((algebraMap R (MvPolynomial (Fin xs.length) (R ⧸ Ideal.ofList xs))) r) • x =
-    ((algebraMap R (MvPolynomial (Fin xs.length) (R ⧸ Ideal.ofList xs))) r) • x
-  rfl
-
-/-- Helper for Lemma 10.69.4: the kernel of the associated-graded comparison map is finite over
-the polynomial ring. -/
-lemma quasiRegularSequenceAssociatedGraded_kernel_finite (xs : List R) :
-    Module.Finite (MvPolynomial (Fin xs.length) (R ⧸ Ideal.ofList xs))
-      (LinearMap.ker (QuasiRegular.comparisonMap (M := M) xs)) := by
-  let J : Ideal R := Ideal.ofList xs
-  let A : Type u := MvPolynomial (Fin xs.length) (R ⧸ J)
-  let Q : Type v := M ⧸ (J • ⊤ : Submodule R M)
-  -- The quotient `M / JM` is finite over `R / J`, so its polynomial base change is finite over
-  -- `A = (R / J)[X₁, ..., X_c]`.
-  have hQ : Module.Finite (R ⧸ J) Q := by
-    let _ : Module.Finite R Q := inferInstance
-    simpa [Q] using (Module.Finite.of_restrictScalars_finite R (R ⧸ J) Q)
-  let _ : Module.Finite (R ⧸ J) Q := hQ
-  let _ : IsNoetherianRing (R ⧸ J) :=
-    isNoetherianRing_of_surjective R (R ⧸ J) (Ideal.Quotient.mk J)
-      Ideal.Quotient.mk_surjective
-  let _ : IsNoetherianRing A := inferInstance
-  let _ : Module A (A ⊗[R ⧸ J] Q) := TensorProduct.leftModule
-  let _ : Module A (Q ⊗[R ⧸ J] A) :=
-    (TensorProduct.comm (R ⧸ J) Q A).toAddEquiv.module A
-  let _ : Module.Finite A (A ⊗[R ⧸ J] Q) :=
-    Module.Finite.base_change (R := R ⧸ J) (A := A) (M := Q)
-  let eComm : (A ⊗[R ⧸ J] Q) ≃ₗ[A] (Q ⊗[R ⧸ J] A) :=
-    (((TensorProduct.comm (R ⧸ J) Q A).toAddEquiv).linearEquiv A).symm
-  have hTextbookFinite : Module.Finite A (Q ⊗[R ⧸ J] A) := by
-    exact Module.Finite.equiv eComm
-  let _ : Module.Finite A (Q ⊗[R ⧸ J] A) := hTextbookFinite
-  have hNoetherianTextbook : IsNoetherian A (Q ⊗[R ⧸ J] A) := by
-    infer_instance
-  let _ : IsNoetherian A (Q ⊗[R ⧸ J] A) := hNoetherianTextbook
-  have hfg :
-      (LinearMap.ker (QuasiRegular.comparisonMap (M := M) xs)).FG := by
-    -- Over a Noetherian polynomial ring, every submodule of the finite source is finitely
-    -- generated, so in particular the kernel is finite.
-    simpa [J, A, Q] using
-      (IsNoetherian.noetherian
-        (LinearMap.ker (QuasiRegular.comparisonMap (M := M) xs)))
-  exact Module.Finite.of_fg hfg
-
-
 end RingTheory.Sequence
 
 end

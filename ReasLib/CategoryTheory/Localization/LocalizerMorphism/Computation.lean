@@ -43,50 +43,10 @@ noncomputable def facIso (Φ : LocalizerMorphism W₁ W₂)
 
 namespace facIso
 
-/-- Naturality of the forward comparison for a functor induced by a localizer morphism. -/
-@[reassoc (attr := simp), stacks 04VB]
-theorem hom_naturality (Φ : LocalizerMorphism W₁ W₂)
-    (L₁ : C₁ ⥤ D₁) [L₁.IsLocalization W₁]
-    (L₂ : C₂ ⥤ D₂) [L₂.IsLocalization W₂]
-    {X Y : C₁} (f : X ⟶ Y) :
-    L₂.map (Φ.functor.map f) ≫ (Φ.facIso L₁ L₂).hom.app Y =
-      (Φ.facIso L₁ L₂).hom.app X ≫
-        (Φ.localizedFunctor L₁ L₂).map (L₁.map f) := sorry
-
-/-- Naturality of the inverse comparison for a functor induced by a localizer morphism. -/
-@[reassoc (attr := simp), stacks 04VB]
-theorem inv_naturality (Φ : LocalizerMorphism W₁ W₂)
-    (L₁ : C₁ ⥤ D₁) [L₁.IsLocalization W₁]
-    (L₂ : C₂ ⥤ D₂) [L₂.IsLocalization W₂]
-    {X Y : C₁} (f : X ⟶ Y) :
-    (Φ.localizedFunctor L₁ L₂).map (L₁.map f) ≫
-        (Φ.facIso L₁ L₂).inv.app Y =
-      (Φ.facIso L₁ L₂).inv.app X ≫ L₂.map (Φ.functor.map f) := sorry
-
 end facIso
 
 namespace localizedFunctor
 
-/-- The functor induced by a localizer morphism maps a morphism from the source localization by
-conjugating its target-localization image with the canonical comparison isomorphism. -/
-@[simp, reassoc (attr := simp), stacks 04VB]
-theorem map_localization (Φ : LocalizerMorphism W₁ W₂)
-    (L₁ : C₁ ⥤ D₁) [L₁.IsLocalization W₁]
-    (L₂ : C₂ ⥤ D₂) [L₂.IsLocalization W₂]
-    {X Y : C₁} (f : X ⟶ Y) :
-    (Φ.localizedFunctor L₁ L₂).map (L₁.map f) =
-      (Φ.facIso L₁ L₂).inv.app X ≫ L₂.map (Φ.functor.map f) ≫
-        (Φ.facIso L₁ L₂).hom.app Y := sorry
-
-/-- The canonical-quotient specialization of `map_localization`. -/
-@[stacks 04VB]
-theorem map_Q (Φ : LocalizerMorphism W₁ W₂) {X Y : C₁} (f : X ⟶ Y) :
-    (Φ.localizedFunctor W₁.Q W₂.Q).map (W₁.Q.map f) =
-      (Φ.facIso W₁.Q W₂.Q).inv.app X ≫ W₂.Q.map (Φ.functor.map f) ≫
-        (Φ.facIso W₁.Q W₂.Q).hom.app Y := sorry
-
 end localizedFunctor
-
-
 
 end CategoryTheory.LocalizerMorphism

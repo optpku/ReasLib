@@ -29,13 +29,4 @@ namespace CochainComplex
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
   [HasBinaryBiproducts C]
 
-/-- A degreewise splitting of a short complex determines a distinguished triangle in the
-homotopy category. -/
-@[stacks 09P6 "degreewise-split short complexes give distinguished triangles"]
-theorem trianglehOfDegreewiseSplit_distinguished
-    (S : ShortComplex (CochainComplex C ℤ))
-    (splitting : ∀ n : ℤ, (S.map (eval C (up ℤ) n)).Splitting) :
-    trianglehOfDegreewiseSplit S splitting ∈
-      distTriang (HomotopyCategory C (up ℤ)) := sorry
-
 end CochainComplex

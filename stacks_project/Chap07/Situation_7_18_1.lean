@@ -31,10 +31,5 @@ representably-flat transition functors. -/
 
 @[stacks 0A34 "topology"] #check @CategoryTheory.CofilteredSiteDiagram.stageTopology
 
-@[stacks 0A34 "finite refinement"] #check @CategoryTheory.GrothendieckTopology.finiteRefinement_of_finite
-
 @[stacks 0A34 "coverage"] #check @CategoryTheory.Precoverage.HasFactoringPullbacks.toCoverage
 
-@[stacks 0A34 "continuity"] #check @CategoryTheory.Functor.Precoverage.IsContinuous.toContinuous
-
-@[stacks 0A34 "sheaf pullback"] #check @CategoryTheory.CofilteredSiteDiagram.stageSheafPullbackCompIso

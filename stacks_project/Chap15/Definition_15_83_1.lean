@@ -38,6 +38,4 @@ owned by `ReasLib.RingTheory.RingHom.PseudoCoherent.Basic` and
   (f.IsPerfectRingMap : Prop)
 
 /- The source formulation of perfectness as pseudo-coherence plus finite Tor dimension. -/
-#check fun {A : Type u} {B : Type v} [CommRing A] [CommRing B] (f : A →+* B) =>
-  (RingHom.isPerfectRingMap_iff_isPseudoCoherentRingMap_and_hasFiniteTorDimension f :
-    f.IsPerfectRingMap ↔ f.IsPseudoCoherentRingMap ∧ f.HasFiniteTorDimension)
+

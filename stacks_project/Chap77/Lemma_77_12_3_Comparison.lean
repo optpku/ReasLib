@@ -25,31 +25,7 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The coefficient homomorphism on global sections induced by a morphism of spaces. -/
-abbrev globalSectionsRingMap {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : Y ⟶ X) :
-    globalSectionsRing X ⟶ globalSectionsRing Y :=
-  spaceGlobalSectionsRingMap f
-
-#check (globalSectionsRingMap : ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S},
-  (Y ⟶ X) → (globalSectionsRing X ⟶ globalSectionsRing Y))
-
 namespace Modules.ProperFlatFormalSystem
-
-/-- A morphism into derived pushforward induces the change-of-space map on global sections. -/
-abbrev globalSectionsMapOfPushforward {S : Scheme.{u}} {Y X : AlgebraicSpace S}
-    (f : Y ⟶ X) {K : ModuleDerived Y} {L : ModuleDerived X}
-    (α : L ⟶ (Modules.moduleDerivedPushforward f).obj K) :
-    (moduleDerivedGlobalSections X).obj L ⟶
-      (CategoryTheory.ModuleCat.derivedRestrictionOfScalars (spaceGlobalSectionsRingMap f).hom).obj
-        ((moduleDerivedGlobalSections Y).obj K) :=
-  spaceGlobalSectionsMapOfPushforward f α
-
-#check (globalSectionsMapOfPushforward : ∀ {S : Scheme.{u}} {Y X : AlgebraicSpace S}
-  (f : Y ⟶ X) {K : ModuleDerived Y} {L : ModuleDerived X},
-  (L ⟶ (Modules.moduleDerivedPushforward f).obj K) →
-    ((moduleDerivedGlobalSections X).obj L ⟶
-      (CategoryTheory.ModuleCat.derivedRestrictionOfScalars (spaceGlobalSectionsRingMap f).hom).obj
-        ((moduleDerivedGlobalSections Y).obj K)))
 
 end Modules.ProperFlatFormalSystem
 end AlgebraicGeometry.AlgebraicSpace

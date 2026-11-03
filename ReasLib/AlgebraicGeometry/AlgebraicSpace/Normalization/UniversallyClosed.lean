@@ -27,30 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Hom
 
-/-- The pushforward structure algebra of a quasi-compact, quasi-separated,
-universally closed morphism of algebraic spaces is integral. -/
-instance instIsIntegral_pushforwardStructureQcAlgebra
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f] [UniversallyClosed f] :
-    QcAlgebraUnder.IsIntegral (pushforwardStructureQcAlgebra f) :=
-  sorry
-
-/-- If `f` is quasi-compact, quasi-separated and universally closed, then the
-inclusion of the integral closure of `𝒪_Y` in `f_* 𝒪_X` is an isomorphism. -/
-instance instIsIso_integralClosureAlgebra_inclusion
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f] [UniversallyClosed f] :
-    IsIso (integralClosureAlgebra_inclusion f) :=
-  sorry
-
-/-- For a quasi-compact, quasi-separated, universally closed morphism `f : X ⟶ Y`,
-the canonical factorization through the relative spectrum of `f_* 𝒪_X` exhibits
-the relative normalization of `Y` in `X`. -/
-theorem isNormalization_toPushforwardRelativeSpec
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f] [UniversallyClosed f] :
-    IsNormalization f (toPushforwardRelativeSpec f)
-      (relativeSpecπ (pushforwardStructureQcAlgebra f)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Hom

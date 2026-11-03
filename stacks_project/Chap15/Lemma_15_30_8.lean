@@ -19,5 +19,4 @@ public import ReasLib.RingTheory.Sequence.Koszul.Regularity
 
 /- Lemma 15.30.8, tag `0665`: if the image of a finite family in `A ⨸ I` is
 `H₁`-regular, then `I ⊓ (g₁, …, gₘ) = I * (g₁, …, gₘ)`. -/
-@[stacks 0665 "Lemma 15.30.8"]
-#check @RingTheory.Sequence.IsH1RegularSequence.inf_span_eq_mul_of_quotient
+

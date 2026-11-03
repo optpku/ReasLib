@@ -26,9 +26,4 @@ namespace Algebra.WeaklyEtale
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- An ind-etale algebra map is weakly etale over an arbitrary commutative base ring. -/
-@[stacks 092N "ind-etale algebras are weakly etale"]
-theorem of_indEtale (h : (algebraMap R S).IndEtale) :
-    Algebra.WeaklyEtale R S := sorry
-
 end Algebra.WeaklyEtale

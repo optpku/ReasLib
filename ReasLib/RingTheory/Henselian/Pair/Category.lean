@@ -77,11 +77,6 @@ abbrev HenselianPairCat := henselianPairProperty.FullSubcategory
 abbrev henselianPairInclusion : HenselianPairCat.{u} ⥤ RingPairCat.{u} :=
   henselianPairProperty.ι
 
-/-- The inclusion of Henselian pairs into ring pairs is a right adjoint. -/
-@[stacks 0A02 "Lemma 15.12.1", instance]
-theorem henselianPairInclusion_isRightAdjoint :
-    henselianPairInclusion.IsRightAdjoint := sorry
-
 /-- The chosen Henselization of a ring pair supplied by the left adjoint. -/
 @[stacks 0A02 "chosen Henselization of a pair"]
 abbrev henselization (X : RingPairCat.{u}) [henselianPairInclusion.IsRightAdjoint] :
@@ -126,12 +121,6 @@ abbrev henselizationRingMap {X Y : RingPairCat.{u}} (f : X ⟶ Y)
     henselizationRing X →+* henselizationRing Y :=
   ringHom <| henselianPairInclusion.map (henselizationMap f)
 
-/-- Naturality of the unit map to pair Henselization on underlying rings. -/
-theorem toHenselization_naturality {X Y : RingPairCat.{u}} (f : X ⟶ Y)
-    [henselianPairInclusion.IsRightAdjoint] :
-    (toHenselization Y).comp (ringHom f) =
-      (henselizationRingMap f).comp (toHenselization X) := sorry
-
 /-- The chosen Henselization ring carries its canonical algebra structure over the source ring. -/
 @[stacks 0A02 "algebra structure on the chosen Henselization ring", instance]
 instance henselizationRing_algebra (X : RingPairCat.{u})
@@ -156,19 +145,6 @@ section PairMap
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
 variable (I : Ideal A) (J : Ideal B)
 
-/-- The quotient square attached to an algebra map carrying `I` into `J` commutes. -/
-theorem pairOfIdeal_hom_square (hIJ : I ≤ Ideal.comap (algebraMap A B) J) :
-    CommRingCat.ofHom (algebraMap A B) ≫ CommRingCat.ofHom (Ideal.Quotient.mk J) =
-      CommRingCat.ofHom (Ideal.Quotient.mk I) ≫
-        CommRingCat.ofHom (Ideal.quotientMap J (algebraMap A B) hIJ) := sorry
-
-/-- The quotient square attached to a ring homomorphism carrying `I` into `J` commutes. -/
-theorem pairOfIdeal_hom_square_of_ringHom {A B : Type u} [CommRing A] [CommRing B]
-    (I : Ideal A) (J : Ideal B) (f : A →+* B) (hIJ : I ≤ Ideal.comap f J) :
-    CommRingCat.ofHom f ≫ CommRingCat.ofHom (Ideal.Quotient.mk J) =
-      CommRingCat.ofHom (Ideal.Quotient.mk I) ≫
-        CommRingCat.ofHom (Ideal.quotientMap J f hIJ) := sorry
-
 /-- The morphism of ring pairs induced by an algebra map carrying `I` into `J`. -/
 @[stacks 0A02 "morphism between ideal pairs"]
 abbrev pairOfIdealMap (hIJ : I ≤ Ideal.comap (algebraMap A B) J) :
@@ -182,15 +158,6 @@ abbrev pairOfIdealMap (hIJ : I ≤ Ideal.comap (algebraMap A B) J) :
         rfl)
 
 end PairMap
-
-/-- A morphism of ring pairs is determined by its underlying ring homomorphism. -/
-theorem hom_ext {X Y : RingPairCat.{u}} {f g : X ⟶ Y}
-    (hfg : ringHom f = ringHom g) :
-    f = g := sorry
-
-/-- A morphism of ring pairs carries the distinguished source ideal into the target ideal. -/
-theorem ringHom_ideal_le_comap {X Y : RingPairCat.{u}} (f : X ⟶ Y) :
-    X.ideal ≤ Ideal.comap (ringHom f) Y.ideal := sorry
 
 /-- Explicit universal-arrow data exhibiting a Henselian pair over `X`. -/
 @[stacks 0A02 "universal Henselian pair"]

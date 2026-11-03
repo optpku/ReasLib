@@ -20,9 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Etale.SmallToBig
 
-#check etalePiInverseImage
-#check etalePiPushforward
-#check etalePiAdjunction
-#check etalePiDerivedAdjunction_unit_isIso
-
 end AlgebraicGeometry.Scheme.Etale.SmallToBig

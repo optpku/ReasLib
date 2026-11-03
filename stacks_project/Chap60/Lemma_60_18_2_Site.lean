@@ -8,7 +8,6 @@ module
 
 public import ReasLib.AlgebraicGeometry.Crystalline.Site
 
-
 open AlgebraicGeometry CategoryTheory
 
 @[expose] public section
@@ -24,8 +23,5 @@ variable (h_compatible :
     (γ V).IsDPMorphism (γ (S.affineBasicOpen f))
       (S.presheaf.map (homOfLE (S.basicOpen_le f)).op).hom)
 variable (X : Scheme.{u}) (x₀ : X ⟶ I.subscheme)
-
-#check (AlgebraicGeometry.Scheme.Crystalline.chaoticInclusion S I γ h_compatible X x₀ : chaoticSite S I γ h_compatible X x₀ ⥤
-      smallCrystallineSite S I γ h_compatible X x₀)
 
 end AlgebraicGeometry.Scheme.Crystalline

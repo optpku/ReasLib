@@ -34,41 +34,4 @@ namespace CategoryTheory.Pro.Sequential.Distinguished.EssentiallyConstant
 variable {D : Type u} [Category.{v} D] [HasZeroObject D] [Preadditive D] [HasShift D ℤ]
   [∀ n : ℤ, Functor.Additive (shiftFunctor D n)] [Pretriangulated D]
 
-/-- Lemma 13.42.2 (Stacks 0G3A) (1): essentially constant outer systems in a sequential system
-of distinguished triangles admit a distinguished triangle of values and a stage map representing
-all three Hom-colimits. -/
-@[stacks 0G3A]
-theorem existsStageRepresentative
-    {T : SequentialInverseSystem (Triangle D)}
-    (hT : ∀ n : ℕ, T.obj (op n) ∈ distTriang D)
-    (h₁ : IsCofiltered.IsEssentiallyConstant (T ⋙ Triangle.π₁))
-    (h₃ : IsCofiltered.IsEssentiallyConstant (T ⋙ Triangle.π₃)) :
-    ∃ (U : Triangle D) (n : ℕ) (φ : T.obj (op (n + 1)) ⟶ U),
-      U ∈ distTriang D ∧
-        Pretriangulated.TriangleMorphism.IsHomColimitRepresentative φ := sorry
-
-/-- Lemma 13.42.2 (Stacks 0G3A) (2): a sequential system of distinguished triangles with
-essentially constant outer systems has a distinguished triangle of pro-values for all three
-vertices. -/
-@[stacks 0G3A]
-theorem existsValueTriangle
-    {T : SequentialInverseSystem (Triangle D)}
-    (hT : ∀ n : ℕ, T.obj (op n) ∈ distTriang D)
-    (h₁ : IsCofiltered.IsEssentiallyConstant (T ⋙ Triangle.π₁))
-    (h₃ : IsCofiltered.IsEssentiallyConstant (T ⋙ Triangle.π₃)) :
-    ∃ U : Triangle D, U ∈ distTriang D ∧
-      HasValue (T ⋙ Triangle.π₁) U.obj₁ ∧
-      HasValue (T ⋙ Triangle.π₂) U.obj₂ ∧
-      HasValue (T ⋙ Triangle.π₃) U.obj₃ := sorry
-
-/-- Lemma 13.42.2 (Stacks 0G3A) (3): the middle vertex of a sequential system of distinguished
-triangles is essentially constant when the outer vertices are essentially constant. -/
-@[stacks 0G3A]
-theorem middle
-    {T : SequentialInverseSystem (Triangle D)}
-    (hT : ∀ n : ℕ, T.obj (op n) ∈ distTriang D)
-    (h₁ : IsCofiltered.IsEssentiallyConstant (T ⋙ Triangle.π₁))
-    (h₃ : IsCofiltered.IsEssentiallyConstant (T ⋙ Triangle.π₃)) :
-    IsCofiltered.IsEssentiallyConstant (T ⋙ Triangle.π₂) := sorry
-
 end CategoryTheory.Pro.Sequential.Distinguished.EssentiallyConstant

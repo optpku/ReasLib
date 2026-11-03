@@ -35,36 +35,4 @@ instance isAffineHom_pullback_snd [IsAffine X] :
     IsAffineHom (Limits.pullback.snd x y) :=
   MorphismProperty.pullback_snd x y (isAffineHom_of_isAffine x)
 
-/-- Fourier--Mukai functors associated to kernels on `Limits.pullback x y` are
-admissible when `X` is affine. -/
-instance fourierMukai_admissible [IsAffine X]
-    (K : Scheme.QCoh (Limits.pullback x y)) :
-    Admissible x y (Scheme.QCoh.fourierMukai x y K) := sorry
-
-/-- The functor sending a quasicoherent kernel on `Limits.pullback x y` to the
-corresponding Fourier--Mukai functor, viewed as an admissible functor. -/
-def admissibleFourierMukai [IsAffine X] :
-    Scheme.QCoh (Limits.pullback x y) ⥤ RightExactCoproductLinearFunctor x y where
-  obj K := ⟨Scheme.QCoh.fourierMukai x y K, inferInstance⟩
-  map {K K'} α := homMk (fourierMukaiHom x y α)
-  map_id := by
-    intro K
-    apply ObjectProperty.hom_ext
-    exact fourierMukaiHom_id x y K
-  map_comp := by
-    intro K K' K'' α β
-    apply ObjectProperty.hom_ext
-    exact fourierMukaiHom_comp x y α β
-
-/-- The underlying functor of `admissibleFourierMukai` is the Fourier--Mukai
-functor associated to its kernel. -/
-theorem admissibleFourierMukai_obj [IsAffine X]
-    (K : Scheme.QCoh (Limits.pullback x y)) :
-    ((admissibleFourierMukai x y).obj K).obj = fourierMukaiFunctor x y K := sorry
-
-/-- For an affine source, the kernel-to-Fourier--Mukai functor is an
-equivalence between quasicoherent kernels and admissible functors. -/
-instance fourierMukai_isEquivalence [IsAffine X] :
-    (admissibleFourierMukai x y).IsEquivalence := sorry
-
 end AlgebraicGeometry.Scheme.QCoh

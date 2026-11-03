@@ -29,14 +29,6 @@ namespace ModuleCat.DerivedComplete
 
 variable {A : Type u} [CommRing A]
 
-/-- Lemma 15.92.7 (Stacks `09B9`): a finitely generated derived-complete module whose quotient
-by `I • ⊤` is zero is itself zero. -/
-@[stacks 09B9 "derived-complete Nakayama vanishing"]
-theorem quotient_isZero (I : Ideal A) (hI : I.FG) (M : ModuleCat A)
-    (hM : M.IsDerivedCompleteWithRespectTo I)
-    (hquot : IsZero (ModuleCat.of A (M ⧸ (I • (⊤ : Submodule A M))))) :
-    IsZero M := sorry
-
 end ModuleCat.DerivedComplete
 
 end

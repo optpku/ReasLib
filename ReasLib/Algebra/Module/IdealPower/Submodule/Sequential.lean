@@ -60,28 +60,4 @@ abbrev system
   Functor.ofOpSequence (X := fun n ↦ stageObj I M n)
     (fun n ↦ inclusion I M (Nat.le_succ n))
 
-/-- The object formula for the positive adic submodule system. -/
-@[simp, stacks 0G3M "positive adic submodule system object"]
-theorem positiveSystem_obj
-    (I : Ideal A) (M : ModuleCat.{v} A) (n : ℕ) :
-    (positiveSystem I M).obj (op n) = positiveStageObj I M n := sorry
-
-/-- The successor-map formula for the positive adic submodule system. -/
-@[simp, stacks 0G3M "positive adic submodule system transition"]
-theorem positiveSystem_stepMap
-    (I : Ideal A) (M : ModuleCat.{v} A) (n : ℕ) :
-    (positiveSystem I M).stepMap n = positiveStep I M n := sorry
-
-/-- The object formula for the exact-exponent adic submodule system. -/
-@[simp]
-theorem system_obj
-    (I : Ideal A) (M : ModuleCat.{v} A) (n : ℕ) :
-    (system I M).obj (op n) = stageObj I M n := sorry
-
-/-- Every exact-exponent adic transition is the canonical deeper-to-shallower inclusion. -/
-@[simp]
-theorem system_transitionMap
-    (I : Ideal A) (M : ModuleCat.{v} A) {m n : ℕ} (h : m ≤ n) :
-    (system I M).transitionMap h = inclusion I M h := sorry
-
 end Ideal.PowerSubmodule

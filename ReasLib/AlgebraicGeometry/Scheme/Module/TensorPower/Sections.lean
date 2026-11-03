@@ -36,17 +36,4 @@ namespace AlgebraicGeometry.Scheme.Modules.TensorPower
 variable {X : Scheme.{u}}
 variable [HasExt (Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u})]
 
-/-- The nonnegative graded carrier formed from global sections of integral tensor powers. -/
-abbrev gradedSections
-    (L : X.Modules) [Invertible L] : Type u :=
-  DirectSum ℕ fun d ↦
-    (RingedSpace.moduleCohomology (tensorPowerInt L (d : ℤ)) 0 : Type u)
-
-/-- The graded carrier of sections of twists of `F` by tensor powers of `L` in degrees at least
-`k`. -/
-abbrev twistedSectionsFrom
-    (L F : X.Modules) [Invertible L] (k : ℤ) : Type u :=
-  DirectSum {d : ℤ // k ≤ d} fun d ↦
-    (RingedSpace.moduleCohomology (twistByTensorPower L F d.1) 0 : Type u)
-
 end AlgebraicGeometry.Scheme.Modules.TensorPower

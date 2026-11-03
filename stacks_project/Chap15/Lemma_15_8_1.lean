@@ -25,7 +25,7 @@ This chapter entry re-exports the neutral matrix-minor API.
 
 /- The determinantal ideal and its generator membership are the setup for Lemma 15.8.1. -/
 #check @Matrix.minorIdeal
-#check @Matrix.det_submatrix_mem_minorIdeal
+
 #check @Matrix.det_submatrix_mem_minorIdeal_of_rowMap
 
 /- Lemma 15.8.1 (1): fixed-size minor ideals are antitone in the size. -/

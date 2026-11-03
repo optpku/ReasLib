@@ -34,11 +34,5 @@ variable (S : ShortComplex (SheafOfModules.{u} (R.over U)))
 
 /- Lemma 18.19.4 (0E8G): a short complex on the slice localization is exact if and only if
 its extension `j_{U!}` to the ambient site is exact. -/
-@[stacks 0E8G]
-#check
-  (lowerShriek.exactMapIff R U S :
-    S.Exact ↔
-      (S.map (lowerShriek R U :
-        SheafOfModules.{u} (R.over U) ⥤ SheafOfModules.{u} R)).Exact)
 
 end SheafOfModules.Localization

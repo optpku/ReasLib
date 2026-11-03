@@ -35,23 +35,9 @@ variable {D : Type u₁} {D' : Type u₂}
 
 namespace Functor.RightDerived.Definedness
 
-/-- Stacks 05SD: in an idempotent-complete target, pointwise right-derived existence is stable
-under retracts of source objects. -/
-@[stacks 05SD "right pointwise derived retract stability"]
-instance property.isStableUnderRetracts
-    [IsIdempotentComplete D'] :
-    (property F S).IsStableUnderRetracts := sorry
-
 end Functor.RightDerived.Definedness
 
 namespace Functor.LeftDerived.Definedness
-
-/-- Stacks 05SD: in an idempotent-complete target, pointwise left-derived existence is stable
-under retracts of source objects. -/
-@[stacks 05SD "left pointwise derived retract stability"]
-instance property.isStableUnderRetracts
-    [IsIdempotentComplete D'] :
-    (property F S).IsStableUnderRetracts := sorry
 
 end Functor.LeftDerived.Definedness
 

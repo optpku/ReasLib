@@ -14,11 +14,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Scheme
 
 universe u
 
-#check (AlgebraicGeometry.Scheme.finiteLocallyConstantAddCommGrp_equivalence_finitePi1Modules :
-  {X : Scheme.{u}} → [ConnectedSpace X] → (xbar : GeometricPoint X) →
-  [HasWeakSheafify X.smallEtaleTopology (Type (u + 1))] →
-  [∀ U : X.Etale, HasWeakSheafify (X.smallEtaleTopology.over U) (Type (u + 1))] →
-  [HasWeakSheafify X.smallEtaleTopology AddCommGrpCat.{u + 1}] →
-  [∀ U : X.Etale, HasWeakSheafify (X.smallEtaleTopology.over U) AddCommGrpCat.{u + 1}] →
-  (Sheaf.finiteLocallyConstantAddCommGrp X.smallEtaleTopology).FullSubcategory ≌
-    (finiteDiscreteModule ℤ (Aut (GeometricPoint.finiteFiber xbar))).FullSubcategory)

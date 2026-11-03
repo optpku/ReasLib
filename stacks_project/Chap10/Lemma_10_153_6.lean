@@ -27,5 +27,3 @@ The local-map and henselian-local consequences of finite factors are owned by
 of this statement.
 -/
 
-@[stacks 06DD "strictly henselian finite-type decomposition"]
-#check @StrictHenselianLocalRing.FiniteType.existsFinitePartDecomposition

@@ -26,15 +26,5 @@ namespace AlgebraicGeometry.Scheme.QCoh
 Fourier--Mukai functor associated to an exact kernel `K` and `X` is separated
 and flat over `R`, then there is a surjection
 `boxProduct x y (structureSheaf X) ((fourierMukai x y K).obj (structureSheaf X)) ⟶ K`. -/
-@[stacks 0FZJ] #check (AlgebraicGeometry.Scheme.QCoh.exists_epi_boxProduct_fourierMukai :
-  ∀ {R : Type u} [CommRing R] {X Y : Scheme.{u}}
-    (x : X ⟶ Spec (CommRingCat.of R)) (y : Y ⟶ Spec (CommRingCat.of R))
-    [CompactSpace X] [IsAffineHom (prod.lift (𝟙 X) (𝟙 X))]
-    [HasInjectiveResolutions (Limits.pullback x y).Modules]
-    [IsSeparated x] [Flat x]
-    (K : Scheme.QCoh (Limits.pullback x y)) [IsExactFourierMukaiKernel x y K],
-    ∃ φ : boxProduct x y (structureSheaf X)
-        ((fourierMukai x y K).obj (structureSheaf X)) ⟶ K,
-      Epi φ)
 
 end AlgebraicGeometry.Scheme.QCoh

@@ -28,20 +28,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
 
-/-- The inclusion of a lifted ideal sheaf into the lifted structure module. -/
-noncomputable def liftedIdealArrow (I : IdealSubobject X) :
-    liftModule I.toModule ⟶
-      unitModule (smallEtaleTopology X) (commStructureSheafLift X) :=
-  liftModuleMap I.arrow ≫ (liftedUnitIso X).hom
-
-/-- The lifted ideal inclusion is a monomorphism. -/
-instance liftedIdealArrow_mono (I : IdealSubobject X) :
-    Mono (liftedIdealArrow I) := sorry
-
-/-- An ideal subobject of the structure module, transported to the
-universe-lifted commutative structure module. -/
-noncomputable def liftedIdealSubobject (I : IdealSubobject X) :
-    Subobject (unitModule (smallEtaleTopology X) (commStructureSheafLift X)) :=
-  Subobject.mk (liftedIdealArrow I)
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

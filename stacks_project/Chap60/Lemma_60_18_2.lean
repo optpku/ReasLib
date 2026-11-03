@@ -9,7 +9,6 @@ module
 import StacksCheckRecall
 public import ReasLib.AlgebraicGeometry.Crystalline.Module.Sections
 
-
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry.Scheme.Crystalline
 open AlgebraicGeometry.Scheme.Modules
@@ -35,25 +34,6 @@ variable (X : Scheme.{u}) (x₀ : X ⟶ I.subscheme)
 variable (h_p : ∀ U : X.affineOpens, IsNilpotent (p : Γ(X, U)))
 
 /- Lemma 60.18.2 -/
-@[stacks 07JK]
-#check (AlgebraicGeometry.Scheme.Crystalline.locallyQuasiCoherent_derivedGlobalSections_iso_chaotic
-    p S I γ h_compatible s X x₀ h_p : ∀ [IsAffine X] [IsAffine S]
-    (h_I_quasiCoherent : I.toModule.IsQuasicoherent)
-    (F : CrisModuleSheaf S I γ h_compatible X x₀)
-    [ModuleSheaf.IsLocallyQuasiCoherent F]
-    (hF : IsCrisSheaf p s h_p F),
-    IsIsomorphic
-      ((siteAbelianGlobalSectionsDerived (chaoticTopology S I γ h_compatible X x₀)).obj
-        ((DerivedCategory.singleFunctor
-            (Sheaf (chaoticTopology S I γ h_compatible X x₀) AddCommGrpCat.{u + 1}) 0).obj
-          (restrictToChaotic p S I γ h_compatible s X x₀ h_p
-            (hF.abelianSheafULift p s h_p))))
-      ((siteAbelianGlobalSectionsDerived
-          (smallCrystallineTopology p S I γ h_compatible s X x₀ h_p)).obj
-        ((DerivedCategory.singleFunctor
-            (Sheaf (smallCrystallineTopology p S I γ h_compatible s X x₀ h_p)
-              AddCommGrpCat.{u + 1}) 0).obj
-          (hF.abelianSheafULift p s h_p))))
 
 end AlgebraicGeometry.Scheme.Crystalline
 

@@ -39,22 +39,4 @@ variable (j : U ⟶ X) [AlgebraicGeometry.Etale j]
 variable [∀ F : U.Etaleᵒᵖ ⥤ ModuleCat.{v} Λ,
   (etaleRestriction j).op.HasLeftKanExtension F]
 
-/-- Derived restriction along an étale morphism preserves constructible cohomology
-and locally finite Tor dimension over a Noetherian coefficient ring. -/
-theorem etaleRestriction_mem_constructibleTorFinite
-    (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)))
-    (hK : constructibleTorFinite X Λ K) :
-    constructibleTorFinite U Λ
-      ((etaleRestrictionSheaf j (ModuleCat.{v} Λ)).mapDerivedCategory.obj K) := sorry
-
-/-- Derived extension by zero along a quasi-compact quasi-separated étale morphism
-preserves constructible cohomology and locally finite Tor dimension over a Noetherian
-coefficient ring. -/
-theorem moduleExtensionByZero_mem_constructibleTorFinite
-    [QuasiCompact j] [QuasiSeparated j]
-    (M : DerivedCategory (Sheaf U.smallEtaleTopology (ModuleCat.{v} Λ)))
-    (hM : constructibleTorFinite U Λ M) :
-    constructibleTorFinite X Λ
-      ((moduleExtensionByZero (Λ := Λ) j).mapDerivedCategory.obj M) := sorry
-
 end AlgebraicGeometry.Scheme.Etale.Derived

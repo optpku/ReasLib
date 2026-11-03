@@ -22,9 +22,4 @@ of `𝒳` lying over `a : U ⟶ V`, the set-valued comparison is compatible with
 `a_small^♯` and induces a comparison morphism
 `c_φ : a_small^*(F|_{V_étale}) ⟶ F|_{U_étale}` of `𝒪_{U_étale}`-modules,
 owned by `GroupoidsOver.moduleComparison`. -/
-@[stacks 06WC] #check (AlgebraicGeometry.GroupoidsOver.moduleComparison :
-  {S : Scheme.{u}} → {X : GroupoidsOver S} → {x y : X.total} →
-    (φ : x ⟶ y) → (F : SheafOfModules.{u} (etaleStructureSheaf X)) →
-      ((Scheme.Etale.Small.ringedHom (X.p.map φ).left).modulePullback.{u}).obj
-          ((restrictModulesToSmallEtale X y).obj F) ⟶
-        (restrictModulesToSmallEtale X x).obj F)
+

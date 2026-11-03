@@ -13,8 +13,6 @@ import StacksCheckRecall
 @[expose] public section
 
 /- Lemma 17.17.6: the structure module on an open slice, extended by lower shriek, is flat. -/
-@[stacks 05NH]
-#check @SheafOfModules.RingedSite.localizedStructureModuleExtensionByZero_isFlat
 
 /- Companion recall: the canonical lower-shriek structure module on a ringed site. -/
 #check @SheafOfModules.RingedSite.localizedStructureModuleExtensionByZero

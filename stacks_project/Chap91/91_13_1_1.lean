@@ -24,36 +24,4 @@ complete the base face. The morphism `(Sh(C'2), O'2) ⟶ (Sh(C'1), O'1)` is not
 part of the diagram. In the wrapping lemma the four horizontals `i2`, `t2`,
 `i1`, `t1` are first-order thickenings; that hypothesis is not recorded on
 `OpenCube`. -/
-@[stacks 08UH] #check
-  (@RingedSite.ToposHom.OpenCube :
-    ∀ {C2 : RingedSite.{uC2, vC2, w}} {C2' : RingedSite.{uC2p, vC2p, w}}
-      {B2 : RingedSite.{uB2, vB2, w}} {B2' : RingedSite.{uB2p, vB2p, w}}
-      {C1 : RingedSite.{uC1, vC1, w}} {C1' : RingedSite.{uC1p, vC1p, w}}
-      {B1 : RingedSite.{uB1, vB1, w}} {B1' : RingedSite.{uB1p, vB1p, w}}
-      [C2.siteTopology.HasSheafCompose (forget RingCat.{w})]
-      [C2'.siteTopology.HasSheafCompose (forget RingCat.{w})]
-      [B2.siteTopology.HasSheafCompose (forget RingCat.{w})]
-      [B2'.siteTopology.HasSheafCompose (forget RingCat.{w})]
-      [C1.siteTopology.HasSheafCompose (forget RingCat.{w})]
-      [C1'.siteTopology.HasSheafCompose (forget RingCat.{w})]
-      [B1.siteTopology.HasSheafCompose (forget RingCat.{w})]
-      [B1'.siteTopology.HasSheafCompose (forget RingCat.{w})]
-      (back : RingedSite.ToposHom.CommSquare C2 C2' B2 B2')
-      (front : RingedSite.ToposHom.CommSquare C1 C1' B1 B1'),
-      Type
-        (max
-          (max
-            (max
-              (max
-                (max
-                  (max
-                    (max
-                      (max
-                        (max (max (max (max (max uB1 uB1p) uB2) uB2p) uC1) uC2)
-                          vB1)
-                        vB1p)
-                      vB2)
-                    vB2p)
-                  vC1)
-                vC2)
-              (w + 1))))
+

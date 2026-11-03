@@ -18,12 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
-#check (AlgebraicGeometry.Scheme.DerivedQCoh.inclusionRightAdjointCommShift :
-  ∀ (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X],
-    ((Scheme.ModuleDerived.Quasicoherent.inclusion X).rightAdjoint).CommShift ℤ)
-
-#check (AlgebraicGeometry.Scheme.DerivedQCoh.inclusionRightAdjointIsTriangulated :
-  ∀ (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X],
-    ((Scheme.ModuleDerived.Quasicoherent.inclusion X).rightAdjoint).IsTriangulated)
-
 end AlgebraicGeometry.Scheme.DerivedQCoh

@@ -30,36 +30,9 @@ noncomputable section
 
 namespace RingedSite.Hom
 
-/-- Restriction of module sheaves from a ringed site to the ringed site localized at an object. -/
-@[stacks 04IX "restriction of module sheaves"]
-abbrev localizedRestriction.{z, u, v, w}
-    (X : RingedSite.{u, v, w}) (U : X.carrier) :
-    ModuleCat.{z} X ⥤ ModuleCat.{z} (X.localization U) :=
-  SheafOfModules.Localization.restriction X.structureSheaf U
-
 section
 
 universe z u v w
-
-/-- Restriction to a localized ringed site is additive. -/
-@[deprecated "use the instance `SheafOfModules.pushforward_additive`" (since := "2026-10-15")]
-theorem localizedRestriction_additive
-    (X : RingedSite.{u, v, w}) (U : X.carrier) :
-    (localizedRestriction.{z} X U).Additive := inferInstance
-
-/-- Restriction to a localized ringed site preserves finite limits. -/
-@[deprecated SheafOfModules.Localization.restriction_preservesFiniteLimits
-  (since := "2026-10-15")]
-theorem localizedRestriction_preservesFiniteLimits
-    (X : RingedSite.{u, v, w}) (U : X.carrier) :
-    PreservesFiniteLimits (localizedRestriction.{z} X U) := inferInstance
-
-/-- Restriction to a localized ringed site preserves finite colimits. -/
-@[deprecated SheafOfModules.Localization.restriction_preservesFiniteColimits
-  (since := "2026-10-15")]
-theorem localizedRestriction_preservesFiniteColimits
-    (X : RingedSite.{u, v, w}) (U : X.carrier) :
-    PreservesFiniteColimits (localizedRestriction.{z} X U) := inferInstance
 
 end
 

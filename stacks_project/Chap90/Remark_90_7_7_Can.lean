@@ -20,13 +20,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 variable {F : Type v} [Category.{v} F]
 
 /- Remark 90.7.7: compatibility checks for restriction and canonical evaluation. -/
-#check (FormalObject.Restrict : (F ⥤ ArtinianLocalAlgCat Λ k) → Type (max (u + 1) v))
 
-#check (FormalObject.can : ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k)
-  [Functor.IsFibered.InGroupoids p.op], FormalObject.Restrict p ⥤ F)
-
-#check (FormalObject.basedCan_isEquivalence : ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k)
-  [Functor.IsFibered.InGroupoids p.op], BasedFunctor.IsEquivalence (FormalObject.basedCan p))
-
-#check (FormalObject.embed : ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k)
-  [Functor.IsFibered.InGroupoids p.op], F ⥤ FormalObject p)

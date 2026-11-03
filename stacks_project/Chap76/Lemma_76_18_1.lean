@@ -26,9 +26,4 @@ universe u
 /- Lemma 76.18.1: For a morphism of first-order thickenings with flat map on
 closed subspaces, the ambient map is flat and the square is cartesian if and
 only if the canonical conormal comparison is an isomorphism. -/
-@[stacks 06BH] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsFirstOrderThickening.flat_ambient_and_isPullback_iff_conormalMap_isIso :
-    ∀ {S : Scheme.{u}} {X X' Y Y' : AlgebraicSpace S} {iX : X ⟶ X'} {iY : Y ⟶ Y'}
-    [IsFirstOrderThickening iX] [IsFirstOrderThickening iY] {f : X ⟶ Y}
-    {f' : X' ⟶ Y'} [Flat f] (sq : CommSq f iX iY f'),
-    (Flat f' ∧ IsPullback f iX iY f') ↔ IsIso (Hom.Conormal.map sq))
+

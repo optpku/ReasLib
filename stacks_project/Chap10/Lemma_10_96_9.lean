@@ -20,11 +20,3 @@ equivalence are owned by `ReasLib.RingTheory.AdicCompletion.Cofinal`.
 
 @[expose] public section
 
-@[stacks 0319 "canonical comparison map"]
-#check @AdicCompletion.comparisonMapOfPowLe
-
-@[stacks 0319 "completion equivalence"]
-#check @AdicCompletion.linearEquivOfPowLe
-
-@[stacks 0319 "adic-completeness comparison"]
-#check @AdicCompletion.isAdicComplete_iff_of_pow_le

@@ -21,5 +21,4 @@ than a Chapter-owned proof implementation.
 -/
 
 -- Lemma 10.162.6, tag `032U`: a localization of a Nagata ring is Nagata.
-@[stacks 032U]
-#check @NagataRing.of_isLocalization
+

@@ -13,10 +13,6 @@ import StacksCheckRecall
 
 /- Lemma 13.42.4: the first maps in a sequential system of distinguished triangles are a
 pro-isomorphism when the third vertex system is pro-zero. -/
-@[stacks 0G3C] #check @CategoryTheory.Pro.Sequential.Distinguished.ProZero.toHom_isIso
 
 #check @CategoryTheory.Pro.HasValue
-#check @CategoryTheory.Pro.SequentialHom.toHom_map_ofNatTrans
-#check @CategoryTheory.Pro.Sequential.Distinguished.ProZero.quotientToHom_isIso
-#check @CategoryTheory.Pro.Sequential.Distinguished.ProZero.hasRepresentativeInverse
-#check @CategoryTheory.Pro.SequentialHom.isIso_toHom_iff_hasRepresentativeInverse
+

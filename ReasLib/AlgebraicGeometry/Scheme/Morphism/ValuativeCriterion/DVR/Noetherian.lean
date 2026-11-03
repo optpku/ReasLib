@@ -26,17 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.ValuativeCriterion.DVR
 
-/-- For a finite-type morphism to a locally Noetherian scheme, universal closedness is equivalent
-to closedness after every finite-dimensional relative affine-space base change, existence in the
-valuative criterion, and existence in the DVR-valuative criterion. -/
-theorem universallyClosed_tfae {X S : Scheme.{u}} (f : X ⟶ S)
-    [Scheme.Hom.FiniteType f] [IsLocallyNoetherian S] :
-    List.TFAE
-      [ UniversallyClosed f
-      , ∀ n : ℕ,
-          IsClosedMap (pullback.snd f (AffineSpace (ULift.{u} (Fin n)) S ↘ S)).base
-      , ValuativeCriterion.Existence f
-      , ValuativeCriterion.DVR.Existence f
-      ] := sorry
-
 end AlgebraicGeometry.ValuativeCriterion.DVR

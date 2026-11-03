@@ -24,8 +24,4 @@ plumbing.
 /- Lemma 10.137.17, tag 00TG: for a finitely presented map `R → S` and a
 flat base change `R → R'`, the smooth locus of `R' → R' ⊗[R] S` is the inverse
 image of the smooth locus of `R → S`. -/
-@[stacks 00TG "flat base change of smooth loci"]
-#check @Algebra.smoothLocus_preimage_includeRight_eq_baseChange
 
-@[stacks 00TG "pointwise smooth-locus base change"]
-#check @Algebra.mem_smoothLocus_baseChange_iff

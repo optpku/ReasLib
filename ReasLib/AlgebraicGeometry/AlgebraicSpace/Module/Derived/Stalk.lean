@@ -31,23 +31,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.ModuleDerived
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
 
-/-- The étale module-stalk functor at a geometric point preserves finite limits. -/
-instance sheafModuleStalkFunctor_preservesFiniteLimits (xbar : GeometricPoint X) :
-    PreservesFiniteLimits
-      ((GeometricPoint.toSmallEtalePoint xbar).sheafModuleStalkFunctor (structureSheaf X)) :=
-  sorry
-
-/-- The étale module-stalk functor at a geometric point preserves finite colimits. -/
-instance sheafModuleStalkFunctor_preservesFiniteColimits (xbar : GeometricPoint X) :
-    PreservesFiniteColimits
-      ((GeometricPoint.toSmallEtalePoint xbar).sheafModuleStalkFunctor (structureSheaf X)) :=
-  sorry
-
-/-- The derived étale stalk of `E` at a geometric point, as an object of the derived
-category of modules over the étale local ring. -/
-noncomputable def stalkDerived (xbar : GeometricPoint X) (E : ModuleDerived X) :
-    DerivedCategory (ModuleCat (etaleLocalRing X xbar)) :=
-  ((GeometricPoint.toSmallEtalePoint xbar).sheafModuleStalkFunctor
-    (structureSheaf X)).mapDerivedCategory.obj E
-
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived

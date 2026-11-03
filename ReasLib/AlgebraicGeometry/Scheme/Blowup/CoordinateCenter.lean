@@ -27,30 +27,4 @@ namespace AlgebraicGeometry.Blowup.CoordinateCenter
 
 universe u
 
-/-- The blowup of an affine space along the coordinate subspace cut out by the outer variables
-is smooth over the base whenever there is at least one outer variable. -/
-@[instance]
-theorem smooth (R : Type u) [CommRing R] (m n : ℕ) [NeZero n]
-    (π : Blowup
-      (Spec (.of (MvPolynomial (Fin n) (MvPolynomial (Fin m) R))))
-      (Scheme.idealSheafDataOfIdealOnSpec
-        (MvPolynomial.idealOfVars (Fin n) (MvPolynomial (Fin m) R)))) :
-    Smooth
-      (π.hom ≫ Spec.map
-        (CommRingCat.ofHom
-          (algebraMap R (MvPolynomial (Fin n) (MvPolynomial (Fin m) R))))) := sorry
-
-/-- The exceptional divisor of the blowup along the coordinate subspace cut out by the outer
-variables is smooth over the base whenever there is at least one outer variable. -/
-@[instance]
-theorem exceptionalDivisor_smooth (R : Type u) [CommRing R] (m n : ℕ) [NeZero n]
-    (π : Blowup
-      (Spec (.of (MvPolynomial (Fin n) (MvPolynomial (Fin m) R))))
-      (Scheme.idealSheafDataOfIdealOnSpec
-        (MvPolynomial.idealOfVars (Fin n) (MvPolynomial (Fin m) R)))) :
-    Smooth
-      (π.exceptionalDivisor.subschemeι ≫ π.hom ≫ Spec.map
-        (CommRingCat.ofHom
-          (algebraMap R (MvPolynomial (Fin n) (MvPolynomial (Fin m) R))))) := sorry
-
 end AlgebraicGeometry.Blowup.CoordinateCenter

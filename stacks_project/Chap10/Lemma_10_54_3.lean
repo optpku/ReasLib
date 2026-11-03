@@ -30,5 +30,4 @@ theorem `RingHom.EssFiniteType.isStableUnderBaseChange`. -/
 
 /- Lemma 10.54.3: essential finite presentation is stable under base change. In the chapter's
 owner namespace, this is exactly `RingHom.EssFinitePresentation.isStableUnderBaseChange`. -/
-@[stacks 0AUF]
-#check @RingHom.EssFinitePresentation.isStableUnderBaseChange
+

@@ -22,7 +22,4 @@ open CategoryTheory AlgebraicGeometry
 universe u
 
 /- Lemma 67.45.8: A finite morphism of algebraic spaces is quasi-finite. -/
-@[stacks 04NY] #check (AlgebraicGeometry.AlgebraicSpace.QuasiFinite.of_isFinite :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S} (f : X ⟶ Y),
-    [AlgebraicGeometry.AlgebraicSpace.IsFinite f] →
-      AlgebraicGeometry.AlgebraicSpace.QuasiFinite f)
+

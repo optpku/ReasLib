@@ -23,29 +23,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules.PullbackTensor
 
 variable {S : Scheme.{u}}
 
-/-- The image pairing of an invertible module under algebraic-space module pullback. -/
-@[implicit_reducible]
-def imagePairing {Y Z : AlgebraicSpace S} (h : Y ⟶ Z)
-    (L : Z.Modules) [isInvertibleObject L] :
-    ExactPairing ((Modules.pullback h).obj L)
-      ((Modules.pullback h).obj (inverse L)) where
-  coevaluation' :=
-    (unitIso h).inv ≫
-      (Modules.pullback h).map (exactPairing L).coevaluation' ≫
-        RelativeProj.pullbackTensorOplax h L (inverse L)
-  evaluation' :=
-    RelativeProj.pullbackTensorLax h (inverse L) L ≫
-      (Modules.pullback h).map (exactPairing L).evaluation' ≫
-        (unitIso h).hom
-  coevaluation_evaluation' := sorry
-  evaluation_coevaluation' := sorry
-
-/-- Pullback of a chosen tensor inverse compared with the chosen inverse of the pullback. -/
-def inverseComparison {Y Z : AlgebraicSpace S} (h : Y ⟶ Z)
-    (L : Z.Modules) [isInvertibleObject L]
-    [isInvertibleObject ((Modules.pullback h).obj L)] :
-    (Modules.pullback h).obj (inverse L) ⟶ inverse ((Modules.pullback h).obj L) :=
-  (rightDualIso (imagePairing h L)
-      (exactPairing ((Modules.pullback h).obj L))).hom
-
 end AlgebraicGeometry.AlgebraicSpace.Modules.PullbackTensor

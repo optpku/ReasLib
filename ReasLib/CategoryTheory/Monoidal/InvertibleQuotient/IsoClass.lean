@@ -97,25 +97,4 @@ theorem targetIsoOfMkEq_refl {E : C} (q : InvertibleQuotient E) :
     targetIsoOfMkEq (q := q) (q' := q) rfl = Iso.refl q.object :=
   (targetIsoOfMkEq_unique (q := q) (q' := q) rfl (Iso.refl _) (Category.comp_id _)).symm
 
-/-- Source transport preserves compatible target isomorphism. -/
-theorem precomposeIso_rel {E E' : C} (e : E ≅ E')
-    {q q' : InvertibleQuotient E'} (h : Rel q q') :
-    Rel (precomposeIso e q) (precomposeIso e q') := sorry
-
-/-- Source transport induces a map on isomorphism classes of invertible quotients. -/
-def precomposeIsoClass {E E' : C} (e : E ≅ E') : IsoClass E' → IsoClass E :=
-  Quotient.map (precomposeIso e) (fun _ _ ↦ precomposeIso_rel e)
-
-/-- Transporting quotient classes along an isomorphism and its inverse is the identity. -/
-theorem precomposeIsoClass_symm_apply {E E' : C} (e : E ≅ E')
-    (q : IsoClass E') :
-    precomposeIsoClass e.symm (precomposeIsoClass e q) = q := sorry
-
-/-- Isomorphic source objects have equivalent types of invertible-quotient classes. -/
-def isoClassEquivOfIso {E E' : C} (e : E ≅ E') : IsoClass E ≃ IsoClass E' where
-  toFun := precomposeIsoClass e.symm
-  invFun := precomposeIsoClass e
-  left_inv := precomposeIsoClass_symm_apply e.symm
-  right_inv := precomposeIsoClass_symm_apply e
-
 end CategoryTheory.InvertibleQuotient

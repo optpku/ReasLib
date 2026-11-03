@@ -47,18 +47,6 @@ def quotient (C : Type u) [Category.{v} C] :
     SimplicialObject C ⥤ HomotopyCategory C :=
   CategoryTheory.Quotient.functor (homotopyRel C)
 
-/-- Two morphisms have equal images in the homotopy category exactly when they are homotopic. -/
-@[stacks 08RJ "equality in the simplicial homotopy category"]
-theorem quotient.map_eq_iff {C : Type u} [Category.{v} C]
-    {X Y : SimplicialObject C} (f g : X ⟶ Y) :
-    (quotient C).map f = (quotient C).map g ↔ Homotopic f g := sorry
-
-/-- Homotopic morphisms have equal images under the canonical quotient functor. -/
-@[stacks 08RJ "homotopic maps agree in the simplicial homotopy category"]
-theorem quotient.map_eq_of_homotopic {C : Type u} [Category.{v} C]
-    {X Y : SimplicialObject C} (f g : X ⟶ Y) (h : Homotopic f g) :
-    (quotient C).map f = (quotient C).map g := sorry
-
 end HomotopyCategory
 
 end CategoryTheory.SimplicialObject

@@ -40,12 +40,5 @@ map c : f⁻¹J ⟶ G of sheaves of f⁻¹O_B-modules, a solution of the diagram
 0 ⟶ G ⟶ ? ⟶ O ⟶ 0 over 0 ⟶ f⁻¹J ⟶ f⁻¹O_{B'} ⟶ f⁻¹O_B ⟶ 0
 is a first-order thickening i of (Sh(C), O) with Ker(i♯) identified with G
 together with a morphism of thickenings (f, f') such that (f')♯ induces c. -/
-@[stacks 08V4] #check (RingedSite.FirstOrderThickening.Solution :
-  (t : OB' ⟶ OB) → [IsFirstOrderThickening t] →
-    (f : RingedSite.ToposHom (RingedSite.ofCommRingSheaf JC O)
-      (RingedSite.ofCommRingSheaf JD OB)) →
-    (G : SheafOfModules.{max u v} (ringSheaf JC O)) →
-    (c : inverseImageIdeal f t ⟶ (SheafOfModules.restrictScalars f.structureMap).obj G) →
-    Type (max u v + 1))
 
 end

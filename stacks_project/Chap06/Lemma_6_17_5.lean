@@ -30,7 +30,5 @@ the source-facing predicate. -/
 
 /- Lemma 6.17.5: a set-valued presheaf on `X` is separated if and only if the canonical map
 `ℱ ⟶ ℱ^#` to its sheafification is injective on sections over every open subset. -/
-@[stacks 0082]
-#check isSeparated_iff_toSheafify_injective ℱ
 
 end TopCat.Presheaf

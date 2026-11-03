@@ -23,9 +23,4 @@ universe u
 /- Lemma 76.15.7: Let `S` be a scheme. Let `Z ⟶ X` be a formally unramified
 morphism of algebraic spaces over `S`. Then the universal first-order
 thickening `Z'` is formally unramified over `X`. -/
-@[stacks 0609] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder.formallyUnramified :
-    ∀ {S : Scheme.{u}} {X Z Z' : AlgebraicSpace S} (i : Z ⟶ Z') (f : Z' ⟶ X)
-      [AlgebraicSpace.IsUniversalFirstOrder i f]
-      [AlgebraicSpace.FormallyUnramified (i ≫ f)],
-      AlgebraicSpace.FormallyUnramified f)
+

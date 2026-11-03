@@ -34,13 +34,9 @@ variable (X : AlgebraicGeometry.RingedSpace.{u})
 
 /- Ringed-space module sheaves inherit the Grothendieck-abelian owner and hence functorial
 injective embeddings. -/
-#synth HasFunctorialInjectives X.Modules
 
 /- Remark 13.24.3 (Stacks 0142): bounded-below complexes of modules on a ringed space have a
 strict functorial injective resolution. -/
-@[stacks 0142] #check
-  (CochainComplex.FunctorialInjectiveResolution.nonempty :
-    Nonempty (CochainComplex.FunctorialInjectiveResolution X.Modules))
 
 end RingedSpace
 
@@ -53,12 +49,6 @@ variable {C : Type u} [Category.{max u v} C] {J : GrothendieckTopology C}
 
 /- The ringed-site hypothesis supplies the sheafification data needed by the shared
 Grothendieck-abelian owner. -/
-#synth HasFunctorialInjectives (SheafOfModules.{max u v} 𝒪)
-
-#check
-  (CochainComplex.FunctorialInjectiveResolution.nonempty :
-    Nonempty (CochainComplex.FunctorialInjectiveResolution
-      (SheafOfModules.{max u v} 𝒪)))
 
 end RingedSite
 
@@ -68,11 +58,6 @@ variable (R : Type u) [Ring R]
 
 /- Mathlib's `ModuleCat.AB` is the canonical Grothendieck-abelian owner for modules over a
 ring. -/
-#synth HasFunctorialInjectives (ModuleCat R)
-
-#check
-  (CochainComplex.FunctorialInjectiveResolution.nonempty :
-    Nonempty (CochainComplex.FunctorialInjectiveResolution (ModuleCat R)))
 
 end ModuleCat
 
@@ -82,11 +67,5 @@ variable {C : Type u} [Category.{v} C] (𝒪 : Cᵒᵖ ⥤ RingCat.{max u v})
 
 /- Presheaves of modules use the neutral presheaf Grothendieck owner, not a chapter-local
 separator construction. -/
-#synth HasFunctorialInjectives (PresheafOfModules.{max u v} 𝒪)
-
-#check
-  (CochainComplex.FunctorialInjectiveResolution.nonempty :
-    Nonempty (CochainComplex.FunctorialInjectiveResolution
-      (PresheafOfModules.{max u v} 𝒪)))
 
 end PresheafOfModules

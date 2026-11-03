@@ -136,41 +136,7 @@ attribute [instance] Reduction.siteFunctorPreservesPullbacks
 
 namespace Reduction
 
-/-- The site-morphism, finite-limit, terminal-object, factorization, and representability facts
-stored by a reduction. -/
-theorem spec
-    {f : MorphismOfTopoiIn.{u₂, u₁, v₂, v₁, max w u₁ u₂ v₁ v₂} K J}
-    {ℱ : I → Sheaf J (Type w)} {𝒢 : G → Sheaf K (Type w)}
-    (R : Reduction f ℱ 𝒢) :
-    IsMorphismOfSites R.targetTopology R.sourceTopology R.siteFunctor ∧
-      PreservesLimitsOfShape WalkingCospan R.siteFunctor ∧
-      Nonempty (IsTerminal (R.siteFunctor.obj (⊤_ R.targetCarrier))) ∧
-      Nonempty
-        (CatCommSq
-          (R.targetFunctor.sheafPushforwardContinuous
-            (Type (max w u₁ u₂ v₁ v₂)) K R.targetTopology)
-          R.lowerMorphism.inverseImageFunctor.obj
-          f.inverseImageFunctor.obj
-          (R.sourceFunctor.sheafPushforwardContinuous
-            (Type (max w u₁ u₂ v₁ v₂)) J R.sourceTopology)) ∧
-      (∀ i : I,
-        (((Functor.DenseSubsite.typeTransport R.sourceFunctor J R.sourceTopology).obj
-          (ℱ i)).obj).IsRepresentable) ∧
-      ∀ j : G,
-        (((Functor.DenseSubsite.typeTransport R.targetFunctor K R.targetTopology).obj
-          (𝒢 j)).obj).IsRepresentable := sorry
-
 end Reduction
-
-/-- Every morphism of topoi admits a finite-limit dense-subsite reduction in which chosen small
-families on both sides become representable. -/
-theorem exists_reduction
-    [HasWeakSheafify J (Type (max u₁ v₁))]
-    [HasWeakSheafify K (Type (max u₂ v₂))]
-    [Small.{max w u₁ v₁} I] [Small.{max w u₂ v₂} G]
-    (f : MorphismOfTopoiIn.{u₂, u₁, v₂, v₁, max w u₁ u₂ v₁ v₂} K J)
-    (ℱ : I → Sheaf J (Type w)) (𝒢 : G → Sheaf K (Type w)) :
-    Nonempty (Reduction f ℱ 𝒢) := sorry
 
 end MorphismOfTopoiIn
 

@@ -33,19 +33,7 @@ namespace RingHom
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B]
 
-/-- The target of a local ring map has eventually vanishing Tor with the residue field of the
-source, expressed in the canonical common-universe representative. -/
-abbrev torEventuallyIsZeroAtResidueField (f : A →+* B) [IsLocalRing A] : Prop :=
-  ModuleCat.Tor.EventuallyIsZero f.uliftMax.targetModule
-    (ModuleCat.of (ULift.{max u v} A) (ResidueField (ULift.{max u v} A)))
-
 namespace HasFiniteTorDimension
-
-/-- Finite Tor dimension implies eventual Tor vanishing against the source
-residue field. -/
-theorem torEventuallyIsZeroAtResidueField {f : A →+* B} [IsLocalRing A]
-    (h : f.HasFiniteTorDimension) :
-    f.torEventuallyIsZeroAtResidueField := sorry
 
 end HasFiniteTorDimension
 
@@ -56,46 +44,6 @@ variable [IsNoetherianRing A] [IsNoetherianRing B]
 variable {f : A →+* B} [IsLocalHom f]
 
 namespace CompleteIntersection
-
-/-- Eventual residue-field Tor vanishing and a complete-intersection target
-force the source to be a complete intersection. -/
-theorem source_of_target_of_tor
-    (hB : IsCompleteIntersectionLocalRing B)
-    (hTor : f.torEventuallyIsZeroAtResidueField) :
-    IsCompleteIntersectionLocalRing A := sorry
-
-/-- Eventual residue-field Tor vanishing and a complete-intersection target
-make the induced completion map a local complete intersection. -/
-theorem completion_of_target_of_tor
-    (hB : IsCompleteIntersectionLocalRing B)
-    (hTor : f.torEventuallyIsZeroAtResidueField) :
-    (AdicCompletion.mapLocal f).IsLocalCompleteIntersection := sorry
-
-/-- A complete-intersection source and a local-complete-intersection completion
-map force the target to be a complete intersection. -/
-theorem target_of_source_of_completion
-    (hA : IsCompleteIntersectionLocalRing A)
-    (hCompletion : (AdicCompletion.mapLocal f).IsLocalCompleteIntersection) :
-    IsCompleteIntersectionLocalRing B := sorry
-
-/-- A complete-intersection source and a local-complete-intersection completion
-map force eventual residue-field Tor vanishing. -/
-theorem tor_of_source_of_completion
-    (hA : IsCompleteIntersectionLocalRing A)
-    (hCompletion : (AdicCompletion.mapLocal f).IsLocalCompleteIntersection) :
-    f.torEventuallyIsZeroAtResidueField := sorry
-
-/-- Proposition 23.9.2 (Tag 09QB): for a local homomorphism of Noetherian
-local rings, the target complete-intersection condition together with eventual
-residue-field Tor vanishing is equivalent to the source complete-intersection
-condition together with the local-complete-intersection condition on the map
-of maximal-ideal completions. -/
-@[stacks 09QB]
-theorem target_and_tor_iff_source_and_completion
-    (f : A →+* B) [IsLocalHom f] :
-    (IsCompleteIntersectionLocalRing B ∧ f.torEventuallyIsZeroAtResidueField) ↔
-      (IsCompleteIntersectionLocalRing A ∧
-        (AdicCompletion.mapLocal f).IsLocalCompleteIntersection) := sorry
 
 end CompleteIntersection
 

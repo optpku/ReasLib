@@ -52,15 +52,6 @@ def fiberMap (f : X ⟶ B) {σ τ : SchemesOver B} (h : σ ⟶ τ) :
     ((Category.comp_id f).trans (Category.id_comp f).symm)
     ((Category.comp_id σ.hom).trans (CostructuredArrow.w h).symm)
 
-/-- The map `fiberMap f h` commutes with the projections to `X`. -/
-theorem fiberMap_fst (f : X ⟶ B) {σ τ : SchemesOver B} (h : σ ⟶ τ) :
-    fiberMap f h ≫ pullback.fst f τ.hom = pullback.fst f σ.hom := sorry
-
-/-- The map `fiberMap f h` commutes with the projections to the varying base. -/
-theorem fiberMap_snd (f : X ⟶ B) {σ τ : SchemesOver B} (h : σ ⟶ τ) :
-    fiberMap f h ≫ pullback.snd f τ.hom =
-      pullback.snd f σ.hom ≫ (ofOverFunctor S).map h.left := sorry
-
 /-- `fiberMap f (𝟙 σ)` is the identity on the fibre, by uniqueness of maps into
 a pullback together with `yoneda.map_id`. -/
 def fiberMap_id_eq (f : X ⟶ B) (σ : SchemesOver B) :
@@ -192,11 +183,5 @@ theorem fiberComparison_comm (π : X ⟶ Y) (y : Y ⟶ B)
     fiberMap (π ≫ y) h ≫ fiberComparison π y τ =
       fiberComparison π y σ ≫ fiberMap y h :=
   pullback.hom_ext (fiberComparison_comm_fst π y h) (fiberComparison_comm_snd π y h)
-
-/-- The fibre comparison square is a pullback. -/
-theorem fiberComparison_isPullback (π : X ⟶ Y) (y : Y ⟶ B)
-    {σ τ : SchemesOver B} (h : σ ⟶ τ) :
-    IsPullback (fiberMap (π ≫ y) h) (fiberComparison π y σ)
-      (fiberComparison π y τ) (fiberMap y h) := sorry
 
 end AlgebraicGeometry.AlgebraicSpace.CohStack

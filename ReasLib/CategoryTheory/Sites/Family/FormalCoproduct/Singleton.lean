@@ -59,51 +59,6 @@ namespace SimplicialObject.Augmented
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The singleton fixed-target family in every degree of an augmented simplicial object. -/
-@[stacks 0GM9 "singleton-family simplicial object"]
-def toOverFamily (A : SimplicialObject.Augmented C) :
-    SimplicialObject (SemiRepresentableFamily.OverFamily.{v, u, w} A.right) :=
-  A.toOver ⋙ SemiRepresentableFamily.OverFamily.singletonFunctor A.right
-
-/-- In each degree, `A.toOverFamily` is the singleton family on the augmentation component. -/
-@[simp] theorem toOverFamily_obj (A : SimplicialObject.Augmented C)
-    (Delta : SimplexCategoryᵒᵖ) :
-    A.toOverFamily.obj Delta =
-      SemiRepresentableFamily.OverFamily.singleton (A.hom.app Delta) := by
-  rfl
-
-/-- Every degree of `A.toOverFamily` has one index. -/
-@[simp] theorem toOverFamily_obj_index (A : SimplicialObject.Augmented C)
-    (Delta : SimplexCategoryᵒᵖ) :
-    (A.toOverFamily.obj Delta).index = PUnit := by
-  rfl
-
-/-- The source of the unique family member in degree `Delta` is `A.left.obj Delta`. -/
-@[simp] theorem toOverFamily_obj_left (A : SimplicialObject.Augmented C)
-    (Delta : SimplexCategoryᵒᵖ) (i : (A.toOverFamily.obj Delta).index) :
-    ((A.toOverFamily.obj Delta).obj i).left = A.left.obj Delta := by
-  rfl
-
-/-- The unique structure arrow in degree `Delta` is the augmentation component. -/
-@[simp] theorem toOverFamily_obj_hom (A : SimplicialObject.Augmented C)
-    (Delta : SimplexCategoryᵒᵖ) (i : (A.toOverFamily.obj Delta).index) :
-    ((A.toOverFamily.obj Delta).obj i).hom = A.hom.app Delta := by
-  rfl
-
-/-- Simplicial structure maps of singleton families have the unique index map. -/
-@[simp] theorem toOverFamily_map_f (A : SimplicialObject.Augmented C)
-    {Delta Delta' : SimplexCategoryᵒᵖ} (f : Delta ⟶ Delta') :
-    (A.toOverFamily.map f).f = fun _ ↦ PUnit.unit := by
-  rfl
-
-/-- The underlying component of a singleton-family structure map is the corresponding
-simplicial structure map. -/
-@[simp] theorem toOverFamily_map_phi_left (A : SimplicialObject.Augmented C)
-    {Delta Delta' : SimplexCategoryᵒᵖ} (f : Delta ⟶ Delta')
-    (i : (A.toOverFamily.obj Delta).index) :
-    ((A.toOverFamily.map f).φ i).left = A.left.map f := by
-  rfl
-
 end SimplicialObject.Augmented
 
 end CategoryTheory

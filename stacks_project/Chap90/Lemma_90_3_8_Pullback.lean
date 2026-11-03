@@ -28,16 +28,4 @@ namespace ArtinianLocalAlgCat
 
 variable {A A1 A2 : ArtinianLocalAlgCat Λ k}
 
-#check (ArtinianLocalAlgCat.instIsLocalRing_cospanPullback :
-  (f1 : A1 ⟶ A) → (f2 : A2 ⟶ A) → IsLocalRing (AlgHom.pullback f1.hom f2.hom))
-
-#check (ArtinianLocalAlgCat.instIsArtinianRing_cospanPullback :
-  (f1 : A1 ⟶ A) → (f2 : A2 ⟶ A) → IsArtinianRing (AlgHom.pullback f1.hom f2.hom))
-
-#check (ArtinianLocalAlgCat.instIsLocalHom_cospanPullbackFst :
-  (f1 : A1 ⟶ A) → (f2 : A2 ⟶ A) → IsLocalHom (AlgHom.pullbackFst f1.hom f2.hom))
-
-#check (ArtinianLocalAlgCat.instIsLocalHom_cospanPullbackSnd :
-  (f1 : A1 ⟶ A) → (f2 : A2 ⟶ A) → IsLocalHom (AlgHom.pullbackSnd f1.hom f2.hom))
-
 end ArtinianLocalAlgCat

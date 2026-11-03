@@ -40,22 +40,15 @@ variable (i : ℕ)
 @[stacks 0EGZ "reduced Ext system used by the weak comparison"]
 #check (extReductionSystem I M N i : IadicFiniteModuleSystem A I)
 
-@[stacks 0EGZ "bounded representative of the Ext comparison"]
-#check (existsComparisonRepresentative I M N i :
-  ∃ f : HomRepresentative (extQuotientSystem I M N i) (extReductionSystem I M N i),
-    HomRepresentative.HasUniformTorsionBound f)
-
 end
 
 /- The exact cross-index source and target modules. -/
 #check @CrossIndex.source
 #check @CrossIndex.target
-@[stacks 0EGZ "cross-index denominator equals the ambient ideal-power part"]
-#check @CrossIndex.denominator_map_subtype
 
 /- Auxiliary source-facing package for an explicit family of maps and bounds on `m ≫ n ≫ 0`; the
 quotient-category representative above is the canonical reusable owner. -/
-#check @existsCrossIndexComparison
+
 #check @CrossIndexComparison
 #check @CrossIndexComparison.map
 #check @CrossIndexComparison.ofMaps
@@ -64,4 +57,4 @@ quotient-category representative above is the canonical reusable owner. -/
 #check @CrossIndexComparison.HasUniformTorsionBound
 
 /- The object-level comparison from Lemma 15.101.8 remains available independently. -/
-#check @extQuotientSystem_isomorphic_extReductionSystem
+

@@ -32,43 +32,11 @@ namespace IsEtaleLocalAtSourceAndTarget
 
 variable (P : MorphismProperty Scheme.{u})
 
-/-- Étale locality on source-and-target implies invariance in commutative squares whose
-vertical maps are surjective and étale. -/
-instance toIsEtaleLocalInSurjectiveSquares [IsEtaleLocalAtSourceAndTarget P] :
-    IsEtaleLocalInSurjectiveSquares P := sorry
-
 end IsEtaleLocalAtSourceAndTarget
 
 namespace IsEtaleLocalInSurjectiveSquares
 
 variable (P : MorphismProperty Scheme.{u})
-
-/-- Invariance in surjective étale squares implies étale locality on the source for a
-property compatible with étale restriction, coproducts, and open-immersion
-postcomposition. -/
-instance toIsLocalAtSource [IsEtaleLocalInSurjectiveSquares P]
-    [P.RespectsLeft (@Etale : MorphismProperty Scheme.{u})]
-    [P.IsStableUnderCoproducts.{u}]
-    [P.RespectsRight (@IsOpenImmersion : MorphismProperty Scheme.{u})] :
-    P.IsLocalAtSource Scheme.etalePrecoverage := sorry
-
-/-- Invariance in surjective étale squares implies étale locality on the target for a
-property compatible with étale base change and coproducts. -/
-instance toIsLocalAtTarget [IsEtaleLocalInSurjectiveSquares P]
-    [P.IsStableUnderBaseChangeAgainst (@Etale : MorphismProperty Scheme.{u})]
-    [P.IsStableUnderCoproducts.{u}] :
-    P.IsLocalAtTarget Scheme.etalePrecoverage := sorry
-
-/-- For a property compatible with étale restriction, étale base change, coproducts, and
-open-immersion postcomposition, invariance in surjective étale squares is equivalent to
-étale locality on source-and-target. -/
-theorem iff_sourceAndTarget_of_respectsRightOpenImmersion
-    (P : MorphismProperty Scheme.{u})
-    [P.RespectsLeft (@Etale : MorphismProperty Scheme.{u})]
-    [P.IsStableUnderBaseChangeAgainst (@Etale : MorphismProperty Scheme.{u})]
-    [P.IsStableUnderCoproducts.{u}]
-    [P.RespectsRight (@IsOpenImmersion : MorphismProperty Scheme.{u})] :
-    IsEtaleLocalInSurjectiveSquares P ↔ IsEtaleLocalAtSourceAndTarget P := sorry
 
 end IsEtaleLocalInSurjectiveSquares
 

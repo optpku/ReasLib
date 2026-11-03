@@ -29,8 +29,4 @@ commute around this square. -/
 
 /- Lemma 7.27.5 (0EYV) (3): a cartesian slice square is Guitart exact, so the
 associated Beck--Chevalley comparison is invertible. -/
-@[stacks 0EYV "(3)"] #check @CategoryTheory.Over.mapCommSq_guitartExact_of_isPullback
 
-@[stacks 0EYV "(3)"] #check @CategoryTheory.CatCommSq.BeckChevalley.comparison
-
-@[stacks 0EYV "(3)"] #check @CategoryTheory.CatCommSq.BeckChevalley.comparison_isIso_of_guitartExact

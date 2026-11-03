@@ -25,32 +25,3 @@ open scoped nonZeroDivisors
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.PrimeDivisor.ord_spec :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsLocallyNoetherian X] [IsIntegral X]
-    (Z : PrimeDivisor X) (f : (RationalFunction X)ˣ)
-    (a b : henselianLocalRing X Z.genericPoint),
-    a ∈ nonZeroDivisors (henselianLocalRing X Z.genericPoint) →
-    ∀ (hb : b ∈ nonZeroDivisors (henselianLocalRing X Z.genericPoint)),
-    PrimeDivisor.functionFieldToHenselianFraction Z (f : RationalFunction X) =
-      IsLocalization.mk' (FractionRing (henselianLocalRing X Z.genericPoint))
-        a ⟨b, hb⟩ →
-    Z.ord f =
-      ((Ring.ord (henselianLocalRing X Z.genericPoint) a).toNat : ℤ) -
-        ((Ring.ord (henselianLocalRing X Z.genericPoint) b).toNat : ℤ))
-
-#check (AlgebraicGeometry.AlgebraicSpace.PrimeDivisor.ord_eq_length :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsLocallyNoetherian X] [IsIntegral X]
-    (Z : PrimeDivisor X) (f : (RationalFunction X)ˣ)
-    (a b : henselianLocalRing X Z.genericPoint),
-    a ∈ nonZeroDivisors (henselianLocalRing X Z.genericPoint) →
-    ∀ (hb : b ∈ nonZeroDivisors (henselianLocalRing X Z.genericPoint)),
-    PrimeDivisor.functionFieldToHenselianFraction Z (f : RationalFunction X) =
-      IsLocalization.mk' (FractionRing (henselianLocalRing X Z.genericPoint))
-        a ⟨b, hb⟩ →
-    Z.ord f =
-      ((Module.length (henselianLocalRing X Z.genericPoint)
-          (henselianLocalRing X Z.genericPoint ⧸ Ideal.span {a})).toNat : ℤ) -
-        ((Module.length (henselianLocalRing X Z.genericPoint)
-          (henselianLocalRing X Z.genericPoint ⧸ Ideal.span {b})).toNat : ℤ))

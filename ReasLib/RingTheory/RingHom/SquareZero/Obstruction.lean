@@ -33,7 +33,6 @@ open RingHom.SquareZeroExtension
 
 namespace RingHom.SquareZeroExtension
 
-
 variable {A₁' A₁ B₁ N₁ : Type u} {A₂' A₂ B₂ N₂ : Type u}
 variable [CommRing A₁'] [CommRing A₁] [CommRing B₁] [Algebra A₁ B₁]
 variable [CommRing A₂'] [CommRing A₂] [CommRing B₂] [Algebra A₂ B₂]
@@ -199,146 +198,13 @@ abbrev ConormalMaps (D : RelativeDiagram S₁ S₂) : Type u :=
   letI := moduleRestrict D
   (Generators.self A₁ B₁).toExtension.Cotangent →ₗ[B₁] N₂
 
-/-- The obstruction representative Hom_B₁(J/J², N₂) obtained by comparing generator lifts. -/
-def conormalHom (D : RelativeDiagram S₁ S₂) : ConormalMaps D :=
-  -- Local instance justification (noncanonical choice): the B₁-action on N₂ is restriction along D.g.
-  letI := moduleRestrict D
-  { toFun := fun f ↦
-    -- Local instance justification (proof-local temporary data): bundled `S₁.commRing` is not globally registered on the structure Solution.
-    letI := S₁.commRing
-    -- Local instance justification (proof-local temporary data): bundled `S₂.commRing` is not globally registered on the structure Solution.
-    letI := S₂.commRing
-    -- Local instance justification (proof-local temporary data): bundled `S₁.isSquareZero` is not globally registered on the structure Solution.
-    letI := S₁.isSquareZero
-    -- Local instance justification (proof-local temporary data): bundled `S₂.isSquareZero` is not globally registered on the structure Solution.
-    letI := S₂.isSquareZero
-    let x := Function.surjInv Cotangent.mk_surjective f
-    let f' := liftPoly π₁ x.1
-    S₂.kernelEquiv (ofMem (Iff.mpr (mem_ker (f := S₂.toB) (r := evalBack D f'))
-        (evalBack_lift_mem_ker D f))) -
-      D.ν (S₁.kernelEquiv (ofMem (Iff.mpr (mem_ker (f := S₁.toB) (r := evalFront f'))
-        (evalFront_lift_mem_ker D f)))),
-    map_add' := sorry
-    map_smul' := sorry }
-
-/-- `conormalHom` compares the back and front evaluations of a lifted cotangent class. -/
-theorem conormalHom_apply (D : RelativeDiagram S₁ S₂)
-    (f : (Generators.self A₁ B₁).toExtension.Cotangent) :
-    -- Local instance justification (noncanonical choice): the B₁-action on N₂ is restriction along D.g.
-    letI := moduleRestrict D
-    conormalHom D f =
-      -- Local instance justification (proof-local temporary data): bundled `S₁.commRing` is not globally registered on the structure Solution.
-      letI := S₁.commRing
-      -- Local instance justification (proof-local temporary data): bundled `S₂.commRing` is not globally registered on the structure Solution.
-      letI := S₂.commRing
-      -- Local instance justification (proof-local temporary data): bundled `S₁.isSquareZero` is not globally registered on the structure Solution.
-      letI := S₁.isSquareZero
-      -- Local instance justification (proof-local temporary data): bundled `S₂.isSquareZero` is not globally registered on the structure Solution.
-      letI := S₂.isSquareZero
-      let x := Function.surjInv Cotangent.mk_surjective f
-      let f' := liftPoly π₁ x.1
-      S₂.kernelEquiv (ofMem (Iff.mpr (mem_ker (f := S₂.toB) (r := evalBack D f'))
-          (evalBack_lift_mem_ker D f))) -
-        D.ν (S₁.kernelEquiv (ofMem (Iff.mpr (mem_ker (f := S₁.toB) (r := evalFront f'))
-        (evalFront_lift_mem_ker D f)))) := by
-  rfl
-
-/-- The conormal representative is additive in its cotangent input. -/
-theorem conormal_map_add (D : RelativeDiagram S₁ S₂)
-    (f g : (Generators.self A₁ B₁).toExtension.Cotangent) :
-    conormalHom D (f + g) = conormalHom D f + conormalHom D g := by
-  letI := moduleRestrict D
-  exact (conormalHom D).map_add f g
-
-/-- The conormal representative is linear in its cotangent input. -/
-theorem conormal_map_smul (D : RelativeDiagram S₁ S₂) (b : B₁)
-    (f : (Generators.self A₁ B₁).toExtension.Cotangent) :
-    -- Local instance justification (noncanonical choice): scalar multiplication on the codomain is the action restricted along D.g.
-    letI := moduleRestrict D
-    conormalHom D (b • f) = b • conormalHom D f := by
-  letI := moduleRestrict D
-  exact (conormalHom D).map_smul b f
-
 /-- The coefficient group containing the canonical obstruction class. -/
 abbrev ObstructionGroup (D : RelativeDiagram S₁ S₂) : Type u :=
   -- Local instance justification (noncanonical choice): the obstruction group uses the N₂ action restricted along D.g.
   letI := moduleRestrict D
   extOneNaiveCotangent A₁ B₁ N₂
 
-/-- The canonical class in Ext¹_{B₁}(NL_{B₁/A₁}, N₂) attached to a relative diagram. -/
-def mapObstruction (D : RelativeDiagram S₁ S₂) : ObstructionGroup D :=
-  -- Local instance justification (noncanonical choice): constructing the class requires the N₂ action restricted along D.g.
-  letI := moduleRestrict D
-  extOneNaiveCotangent_mk A₁ B₁ N₂ (conormalHom D)
-
-/-- `mapObstruction` is the class of `conormalHom`. -/
-theorem mapObstruction_spec (D : RelativeDiagram S₁ S₂) :
-    -- Local instance justification (noncanonical choice): the B₁-action on N₂ is restriction along D.g.
-    letI := moduleRestrict D
-    mapObstruction D = extOneNaiveCotangent_mk A₁ B₁ N₂ (conormalHom D) := by
-  rfl
-
-/-- Evaluation of a conormal representative on a relation and its polynomial lift. -/
-theorem conormalHom_eval (D : RelativeDiagram S₁ S₂)
-    (j : (Generators.self A₁ B₁).toExtension.ker)
-    (p' : MvPolynomial B₁ A₁') (n₁ : N₁) (n₂ : N₂)
-    (hp : MvPolynomial.map π₁ p' = j.1)
-    (hn₁ :
-      -- Local instance justification (proof-local temporary data): the front inclusion uses the ring structure stored in S₁.
-      letI := S₁.commRing
-      -- Local instance justification (proof-local temporary data): the front inclusion uses the square-zero structure stored in S₁.
-      letI := S₁.isSquareZero
-      Solution.inclusion π₁ c₁ S₁ n₁ = evalFront p')
-    (hn₂ :
-      -- Local instance justification (proof-local temporary data): the back inclusion uses the ring structure stored in S₂.
-      letI := S₂.commRing
-      -- Local instance justification (proof-local temporary data): the back inclusion uses the square-zero structure stored in S₂.
-      letI := S₂.isSquareZero
-      Solution.inclusion π₂ c₂ S₂ n₂ = evalBack D p') :
-    -- Local instance justification (noncanonical choice): the conormal representative is valued in N₂ with the action restricted along D.g.
-    letI := moduleRestrict D
-    conormalHom D (Cotangent.mk j) = n₂ - D.ν n₁ := sorry
-
-/-- A conormal representative computed from arbitrary valid generator lifts gives the canonical class. -/
-theorem mapObstruction_eq_of_representative (D : RelativeDiagram S₁ S₂)
-    (y : B₁ → S₁.carrier) (z : B₁ → S₂.carrier)
-    (hy : ∀ b : B₁,
-      -- Local instance justification (proof-local temporary data): the front projection is evaluated in S₁.carrier.
-      letI := S₁.commRing
-      S₁.toB (y b) = b)
-    (hz : ∀ b : B₁,
-      -- Local instance justification (proof-local temporary data): the back projection is evaluated in S₂.carrier.
-      letI := S₂.commRing
-      S₂.toB (z b) = D.g b)
-    (f : ConormalMaps D)
-    (hf : ∀ (j : (Generators.self A₁ B₁).toExtension.ker)
-      (p' : MvPolynomial B₁ A₁') (n₁ : N₁) (n₂ : N₂),
-      MvPolynomial.map π₁ p' = j.1 →
-      (
-        -- Local instance justification (defeq pin): polynomial evaluation must use the ring structure stored in S₁ so that its coefficient map is S₁.fromA'; Solution has no companion ring instance.
-        letI := S₁.commRing
-        -- Local instance justification (defeq pin): the front kernel inclusion must use the square-zero structure stored in S₁, matching S₁.kernelEquiv.
-        letI := S₁.isSquareZero
-        Solution.inclusion π₁ c₁ S₁ n₁ = eval₂Hom S₁.fromA' y p') →
-      (
-        -- Local instance justification (defeq pin): polynomial evaluation must use the ring structure stored in S₂ so that its coefficient map is S₂.fromA'.comp D.t'; Solution has no companion ring instance.
-        letI := S₂.commRing
-        -- Local instance justification (defeq pin): the back kernel inclusion must use the square-zero structure stored in S₂, matching S₂.kernelEquiv.
-        letI := S₂.isSquareZero
-        Solution.inclusion π₂ c₂ S₂ n₂ =
-          eval₂Hom (S₂.fromA'.comp D.t') z p') →
-      f (Cotangent.mk j) = n₂ - D.ν n₁) :
-    -- Local instance justification (noncanonical choice): the representative comparison is valued in N₂ with the action restricted along D.g.
-    letI := moduleRestrict D
-    mapObstruction D = extOneNaiveCotangent_mk A₁ B₁ N₂ f := sorry
-
 end RelativeDiagram
-
-/-- The obstruction vanishes exactly when the relative diagram has a filler. -/
-theorem mapObstruction_eq_zero_iff (D : RelativeDiagram S₁ S₂) :
-    -- Local instance justification (noncanonical choice): the obstruction group uses N₂ restricted along D.g.
-    letI := RelativeDiagram.moduleRestrict D
-    RelativeDiagram.mapObstruction D = 0 ↔ Nonempty (FittingMap D) := sorry
 
 end SquareZeroExtension
 

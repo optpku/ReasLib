@@ -38,13 +38,4 @@ structure IsTuplewiseOpenCover
   tuplewise_subset (σ : Fin (p + 1) → I) :
     (⋂ j, (V (σ j) : Set X)) ⊆ W σ
 
-/-- The cover and tuplewise-containment conditions defining a tuple-controlled open cover. -/
-@[stacks 09UX]
-theorem isTuplewiseOpenCover_iff
-    (Z : Set X) (p : ℕ) (W : (Fin (p + 1) → I) → Opens X)
-    (V : I → Opens X) :
-    IsTuplewiseOpenCover Z p W V ↔
-      Z ⊆ ⋃ i, (V i : Set X) ∧
-        ∀ σ : Fin (p + 1) → I, (⋂ j, (V (σ j) : Set X)) ⊆ W σ := sorry
-
 end TopologicalSpace

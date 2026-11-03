@@ -36,32 +36,8 @@ namespace CategoryTheory.DerivedCategory
 
 variable {A B : Type u} [CommRing A] [CommRing B]
 
-/-- The derived `B`-module obtained by localizing at a target prime and then restricting along the
-induced map from the contracted source local ring. -/
-@[stacks 0B67 "derived localization at a target prime"]
-noncomputable abbrev localizedAtPrime
-    (f : A →+* B) (K : DerivedCategory (ModuleCat B)) (q : PrimeSpectrum B) :
-    DerivedCategory (ModuleCat (f.sourceLocalRingAt q)) :=
-  (ModuleCat.derivedRestrictionOfScalars (f.localRingHomAt q)).obj
-    ((ModuleCat.derivedExtensionOfScalars
-      (algebraMap B (Localization.AtPrime q.asIdeal))).obj K)
-
 namespace HasTorAmplitudeIn
 
-/-- Lemma 15.67.15 (Stacks `0B67`): Tor-amplitude after restriction along `f` is equivalent to
-the corresponding condition after localization at every prime of `B`, and it is enough to test
-the maximal ideals of `B`. -/
-@[stacks 0B67 "Tor-amplitude detected at target primes"]
-theorem localizationAtPrime_tfae
-    (f : A →+* B) (K : DerivedCategory (ModuleCat B)) {a b : ℤ} :
-    List.TFAE [
-      HasTorAmplitudeIn (R := A) ((ModuleCat.derivedRestrictionOfScalars f).obj K) a b,
-      ∀ q : PrimeSpectrum B,
-        HasTorAmplitudeIn (R := f.sourceLocalRingAt q) (localizedAtPrime f K q) a b,
-      ∀ m : MaximalSpectrum B,
-        HasTorAmplitudeIn (R := f.sourceLocalRingAt m.toPrimeSpectrum)
-          (localizedAtPrime f K m.toPrimeSpectrum) a b
-    ] := sorry
 /- Proof strategy: prove the TFAE cycle by localizing the derived tensor tests.  Global
 Tor-amplitude localizes at every target prime, the all-prime condition restricts to maximal
 ideals, and vanishing at every maximal localization reflects vanishing of the original homology

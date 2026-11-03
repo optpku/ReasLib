@@ -27,9 +27,4 @@ instance subschemeIsLocallyNoetherian {X : Scheme.{u}} [IsLocallyNoetherian X]
     (I : X.IdealSheafData) : IsLocallyNoetherian I.subscheme :=
   IsLocallyNoetherian.of_isImmersion I.subschemeι
 
-/-- The closed subscheme cut out by an ideal sheaf on a Noetherian scheme is Noetherian. -/
-@[stacks 088A "Noetherian closed thickenings"]
-instance subschemeIsNoetherian {X : Scheme.{u}} [IsNoetherian X]
-    (I : X.IdealSheafData) : IsNoetherian I.subscheme := sorry
-
 end AlgebraicGeometry.Scheme.IdealSheafData

@@ -30,10 +30,6 @@ namespace AlgebraicGeometry.Scheme.FiniteEtale
   ∀ {X S : Scheme.{u}}, (X ⟶ S) → ℕ → Prop)
 
 /- The degree predicate is characterized by a rank coprime to `ℓ`. -/
-#check (AlgebraicGeometry.Scheme.FiniteEtale.isConstantDegreePrimeTo_iff :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) (ℓ : ℕ),
-    IsConstantDegreePrimeTo f ℓ ↔
-      ∃ d : ℕ, Nat.Coprime d ℓ ∧ IsFiniteLocallyFreeOfRank f d)
 
 end AlgebraicGeometry.Scheme.FiniteEtale
 

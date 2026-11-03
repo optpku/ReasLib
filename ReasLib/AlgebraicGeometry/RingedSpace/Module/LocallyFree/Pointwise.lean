@@ -32,25 +32,11 @@ open neighbourhood of `x`. -/
 def IsFreeOfRankAt (r : ℕ) (F : X.Modules) (x : X) : Prop :=
   ∃ (U : Opens X) (_ : x ∈ U), Nonempty (F.over U ≅ SheafOfModules.freeFin r)
 
-/-- Freeness of rank `r` at a point is characterized by a rank-`r` free trivialization on an
-open neighbourhood of that point. -/
-theorem isFreeOfRankAt_iff (r : ℕ) (F : X.Modules) (x : X) :
-    IsFreeOfRankAt r F x ↔
-      ∃ (U : Opens X) (_ : x ∈ U), Nonempty (F.over U ≅ SheafOfModules.freeFin r) := sorry
-
 namespace IsFreeOfRankAt
-
-/-- Pointwise freeness of fixed rank is invariant under isomorphism of module sheaves. -/
-theorem iff_of_iso {F G : X.Modules} (e : F ≅ G) (r : ℕ) (x : X) :
-    IsFreeOfRankAt r F x ↔ IsFreeOfRankAt r G x := sorry
 
 end IsFreeOfRankAt
 
 namespace IsFiniteLocallyFreeOfRank
-
-/-- A finite locally free module sheaf of rank `r` is free of rank `r` at every point. -/
-theorem isFreeOfRankAt (r : ℕ) (F : X.Modules) [IsFiniteLocallyFreeOfRank r F] (x : X) :
-    IsFreeOfRankAt r F x := sorry
 
 end IsFiniteLocallyFreeOfRank
 

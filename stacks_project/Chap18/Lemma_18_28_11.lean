@@ -20,15 +20,11 @@ presheaf and module sheaf interfaces.
 @[expose] public section
 
 /- Lemma 18.28.11 (1) (03EZ): the module-presheaf specialization. -/
-@[stacks 03EZ "(1)"]
-#check @PresheafOfModules.rightAugmentedExact_tensor_right_of_flat
 
 /- Lemma 18.28.11 (2) (03EZ): the module-sheaf specialization. -/
-@[stacks 03EZ "(2)"]
-#check @SheafOfModules.RingedSite.rightAugmentedExact_tensor_right_of_flat
 
 /- The reusable predicate for a right-augmented exact sequence. -/
 #check @CategoryTheory.RightAugmentedExact
 
 /- The category-level tensor exactness theorem. -/
-#check @CategoryTheory.RightAugmentedExact.map_tensorRight
+

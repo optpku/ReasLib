@@ -28,20 +28,6 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 namespace CartierRankFiltrations
 
-/-- A perfect scheme module of Tor dimension at most one which vanishes on an open
-subscheme acquires paired locally finite Cartier-rank filtrations after an admissible
-blowup away from that open subscheme. -/
-theorem exists_afterAdmissibleBlowup {X : Scheme.{u}}
-    [DerivedCategory.DerivedTensor.Right.Has (C := RingedSpace.Modules X.toRingedSpace)]
-    (F : X.Modules)
-    (U : X.Opens)
-    (hPerfect : SheafOfModules.IsPerfect F)
-    (hTor : RingedSpace.ModuleHasTorDimensionLE F 1)
-    (hZero : IsZero (F.over U)) :
-    ∃ (X' : Scheme.{u}) (b : X' ⟶ X)
-      (G : CartierRankFiltrations ((Scheme.Modules.pullback b).obj F)),
-      IsAdmissibleBlowup U b := sorry
-
 end CartierRankFiltrations
 
 end AlgebraicGeometry.Scheme.Modules

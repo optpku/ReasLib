@@ -24,11 +24,3 @@ as independent reusable API. -/
 @[stacks 06A9]
 #check @Algebra.Extension.Conormal.map
 
-@[stacks 06A9]
-#check @Algebra.Extension.Conormal.exact_map_cotangentComplex
-
-@[stacks 06A9]
-#check @Algebra.Extension.Conormal.map_injective
-
-@[stacks 06A9]
-#check @Algebra.Extension.Conormal.cotangentComplex_surjective

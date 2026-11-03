@@ -55,24 +55,6 @@ def of (arrow : T ⟶ X) (left : sq.fst ≫ arrow ≅ sq.snd)
   left := left
   right := right
 
-/-- The dotted morphism of `Triangles.of` is the supplied morphism. -/
-@[simp]
-theorem of_arrow (arrow : T ⟶ X) (left : sq.fst ≫ arrow ≅ sq.snd)
-    (right : y ≅ arrow ≫ p) : (of arrow left right).arrow = arrow :=
-  sorry
-
-/-- The upper-left comparison of `Triangles.of` is the supplied 2-isomorphism. -/
-@[simp]
-theorem of_left (arrow : T ⟶ X) (left : sq.fst ≫ arrow ≅ sq.snd)
-    (right : y ≅ arrow ≫ p) : (of arrow left right).left = left :=
-  sorry
-
-/-- The lower-right comparison of `Triangles.of` is the supplied 2-isomorphism. -/
-@[simp]
-theorem of_right (arrow : T ⟶ X) (left : sq.fst ≫ arrow ≅ sq.snd)
-    (right : y ≅ arrow ≫ p) : (of arrow left right).right = right :=
-  sorry
-
 /-- The composite 2-isomorphism of the two triangles, obtained by whiskering
 the lower-right comparison, reassociating, and whiskering the upper-left
 comparison. This is the cell that `DottedArrow.comm` compares with `sq.iso`. -/
@@ -88,24 +70,6 @@ def toDottedArrow (A : Triangles sq) (h : A.outerIso = sq.iso) : DottedArrow sq 
   right := A.right
   comm := h
 
-/-- The dotted morphism of `toDottedArrow` is the original dotted morphism. -/
-@[simp]
-theorem toDottedArrow_arrow (A : Triangles sq) (h : A.outerIso = sq.iso) :
-    (toDottedArrow A h).arrow = A.arrow :=
-  sorry
-
-/-- The upper-left comparison of `toDottedArrow` is the original comparison. -/
-@[simp]
-theorem toDottedArrow_left (A : Triangles sq) (h : A.outerIso = sq.iso) :
-    (toDottedArrow A h).left = A.left :=
-  sorry
-
-/-- The lower-right comparison of `toDottedArrow` is the original comparison. -/
-@[simp]
-theorem toDottedArrow_right (A : Triangles sq) (h : A.outerIso = sq.iso) :
-    (toDottedArrow A h).right = A.right :=
-  sorry
-
 end Triangles
 
 variable {sq : Bicategory.PseudoPullbackCone y p}
@@ -116,29 +80,5 @@ def toTriangles (A : DottedArrow sq) : Triangles sq where
   arrow := A.arrow
   left := A.left
   right := A.right
-
-/-- The dotted morphism of `toTriangles` is the original dotted morphism. -/
-@[simp]
-theorem toTriangles_arrow (A : DottedArrow sq) :
-    (toTriangles A).arrow = A.arrow :=
-  sorry
-
-/-- The upper-left comparison of `toTriangles` is the original comparison. -/
-@[simp]
-theorem toTriangles_left (A : DottedArrow sq) :
-    (toTriangles A).left = A.left :=
-  sorry
-
-/-- The lower-right comparison of `toTriangles` is the original comparison. -/
-@[simp]
-theorem toTriangles_right (A : DottedArrow sq) :
-    (toTriangles A).right = A.right :=
-  sorry
-
-/-- For a coherent dotted arrow, the composite of the two triangles is the
-chosen outer comparison. -/
-theorem outerIso_eq_iso_of_dottedArrow (A : DottedArrow sq) :
-    (toTriangles A).outerIso = sq.iso :=
-  sorry
 
 end CategoryTheory.DottedArrow

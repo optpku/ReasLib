@@ -20,8 +20,4 @@ The reusable projective-bundle owner is maintained in
 its defining module. -/
 recall CategoryTheory.InvertibleQuotient
 recall AlgebraicGeometry.Scheme.ProjectiveBundle.Lift
-recall AlgebraicGeometry.Scheme.ProjectiveBundle.Representation
-recall AlgebraicGeometry.Scheme.ProjectiveBundle.Representation.liftEquiv
-recall AlgebraicGeometry.Scheme.ProjectiveBundle.Representation.isSeparated
-recall AlgebraicGeometry.Scheme.ProjectiveBundle.sectionLiftEquiv
-recall AlgebraicGeometry.Scheme.ProjectiveBundle.sectionQuotient
+

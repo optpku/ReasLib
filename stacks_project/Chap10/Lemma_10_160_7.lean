@@ -20,11 +20,3 @@ recalls the algebra statement together with its characteristic and ring-hom view
 @stack 0329
 -/
 
-@[stacks 0329 "characteristic of the truncation"]
-#check @IsCohenRing.quotient_span_residueChar_pow_charP
-
-@[stacks 0329]
-#check @IsCohenRing.zmodPow_quotient_formallySmooth
-
-@[stacks 0329 "ring-hom view"]
-#check @IsCohenRing.zmodPow_quotient_algebraMap_formallySmooth

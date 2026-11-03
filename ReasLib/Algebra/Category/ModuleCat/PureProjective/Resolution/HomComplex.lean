@@ -28,11 +28,4 @@ noncomputable def cochainComplex (P : ModuleCat.PureProjectiveResolution M) :
     CochainComplex (ModuleCat.{v} A) ℤ :=
   P.complex.extend ComplexShape.embeddingDownNat
 
-/-- The module-valued Hom complex from a pure projective resolution to a module concentrated in
-degree zero. -/
-noncomputable def homComplex (P : ModuleCat.PureProjectiveResolution M)
-    (N : ModuleCat.{v} A) : CochainComplex (ModuleCat.{v} A) ℤ :=
-  CochainComplex.HomComplex.moduleComplex A P.cochainComplex
-    ((CochainComplex.singleFunctor (ModuleCat.{v} A) 0).obj N)
-
 end ModuleCat.PureProjectiveResolution

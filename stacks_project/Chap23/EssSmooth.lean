@@ -33,22 +33,8 @@ variable (f : R →+* S)
 
 end RingHom
 
-#check @Algebra.essSmooth_iff_exists_smooth
-#check @Algebra.essSmooth_iff_formallySmooth_and_essFinitePresentation
 #check @Algebra.EssSmooth.formallySmooth
 #check @Algebra.EssSmooth.essFinitePresentation
-#check @Algebra.EssSmooth.flat
-#check @Algebra.EssSmooth.of_isLocalization
-#check @RingHom.essSmooth_algebraMap
-#check @RingHom.essSmooth_def
-#check @RingHom.essSmooth_iff_exists_smooth
-#check @RingHom.EssSmooth.of_smooth
-#check @RingHom.EssSmooth.of_isLocalization
-#check @RingHom.EssSmooth.formallySmooth
-#check @RingHom.EssSmooth.essFinitePresentation
-#check @RingHom.EssSmooth.flat
+
 #check @RingHom.EssSmooth.comp
-#check @RingHom.EssSmooth.holdsForLocalizationAway
-#check @RingHom.EssSmooth.id
-#check @RingHom.EssSmooth.isStableUnderBaseChange
-#check @RingHom.EssSmooth.respectsIso
+

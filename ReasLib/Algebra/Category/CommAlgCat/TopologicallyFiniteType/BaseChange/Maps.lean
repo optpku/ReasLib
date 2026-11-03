@@ -35,13 +35,6 @@ def includeLeftToCompletion (I2 : Ideal A2) (B : Type u)
   (algebraMap (B ⊗[A1] A2) (completedBaseChange A1 I2 B)).comp
     Algebra.TensorProduct.includeLeftRingHom
 
-/-- `includeLeftToCompletion` sends `b` to the class of `b ⊗ₜ 1` in the
-completion. -/
-theorem includeLeftToCompletion_apply (I2 : Ideal A2) (B : Type u)
-    [CommRing B] [Algebra A1 B] (b : B) :
-    includeLeftToCompletion I2 B b =
-      algebraMap (B ⊗[A1] A2) (completedBaseChange A1 I2 B) (b ⊗ₜ 1) := sorry
-
 /-- The left inclusion commutes with the scalar maps from the common base ring. -/
 theorem includeLeftToCompletion_comp (I2 : Ideal A2) (B : Type u)
     [CommRing B] [Algebra A1 B] :

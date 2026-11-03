@@ -24,5 +24,3 @@ module-valued permutation/sublist criterion from the self-module polynomial
 comparison.
 -/
 
-@[stacks 07DW]
-#check @RingTheory.Sequence.IsRegular.perm_sublist_mvPolynomial_tfae

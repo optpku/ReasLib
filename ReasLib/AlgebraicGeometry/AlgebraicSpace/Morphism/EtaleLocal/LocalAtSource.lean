@@ -34,45 +34,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- If a scheme-morphism property `P` is étale local on the source-and-target and
-fpqc local on the source, then `etaleLocal P` is fpqc local on the source. -/
-instance etaleLocal_isLocalAtSource_fpqc {S : Scheme.{u}}
-    (P : MorphismProperty Scheme.{u}) [IsEtaleLocalAtSourceAndTarget P]
-    [P.IsLocalAtSource Scheme.fpqcPrecoverage] :
-    (etaleLocal P).IsLocalAtSource (fpqcPrecoverage S) :=
-  sorry
-
-/-- If a scheme-morphism property `P` is étale local on the source-and-target and
-fppf local on the source, then `etaleLocal P` is fppf local on the source. -/
-instance etaleLocal_isLocalAtSource_fppf {S : Scheme.{u}}
-    (P : MorphismProperty Scheme.{u}) [IsEtaleLocalAtSourceAndTarget P]
-    [P.IsLocalAtSource Scheme.fppfPrecoverage] :
-    (etaleLocal P).IsLocalAtSource (fppfPrecoverage S) :=
-  sorry
-
-/-- If a scheme-morphism property `P` is étale local on the source-and-target and
-syntomic local on the source, then `etaleLocal P` is syntomic local on the
-source. -/
-instance etaleLocal_isLocalAtSource_syntomic {S : Scheme.{u}}
-    (P : MorphismProperty Scheme.{u}) [IsEtaleLocalAtSourceAndTarget P]
-    [P.IsLocalAtSource Scheme.bigSyntomicPrecoverage] :
-    (etaleLocal P).IsLocalAtSource (precoverage (@Syntomic S)) :=
-  sorry
-
-/-- If a scheme-morphism property `P` is étale local on the source-and-target and
-smooth local on the source, then `etaleLocal P` is smooth local on the source. -/
-instance etaleLocal_isLocalAtSource_smooth {S : Scheme.{u}}
-    (P : MorphismProperty Scheme.{u}) [IsEtaleLocalAtSourceAndTarget P]
-    [P.IsLocalAtSource Scheme.bigSmoothPrecoverage] :
-    (etaleLocal P).IsLocalAtSource (precoverage (@Smooth S)) :=
-  sorry
-
-/-- If a scheme-morphism property `P` is étale local on the source-and-target and
-étale local on the source, then `etaleLocal P` is étale local on the source. -/
-instance etaleLocal_isLocalAtSource_etale {S : Scheme.{u}}
-    (P : MorphismProperty Scheme.{u}) [IsEtaleLocalAtSourceAndTarget P]
-    [P.IsLocalAtSource Scheme.etalePrecoverage] :
-    (etaleLocal P).IsLocalAtSource (@etalePrecoverage S) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

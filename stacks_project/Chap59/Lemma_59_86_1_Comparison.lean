@@ -83,26 +83,4 @@ abbrev DerivedBaseChangeMap
     (invImage f).obj ((directImage g).obj K) ⟶
       (directImage h).obj ((invImage e).obj K)
 
-/-- The morphism type between the degree-`q` higher-direct-image composites
-formed with a supplied family of inverse-image-direction functors. -/
-abbrev HigherBaseChangeMap
-    (invImage : forall {A B : Scheme.{u}}, (A ⟶ B) →
-      Sheaf B.smallEtaleTopology AddCommGrpCat.{u} ⥤
-        Sheaf A.smallEtaleTopology AddCommGrpCat.{u})
-    {X Y S T : Scheme.{u}}
-    [HasSheafify T.smallEtaleTopology AddCommGrpCat.{u}]
-    [HasSheafify S.smallEtaleTopology AddCommGrpCat.{u}]
-    [HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u}]
-    [HasSheafify X.smallEtaleTopology AddCommGrpCat.{u}]
-    [HasInjectiveResolutions
-      (Sheaf T.smallEtaleTopology AddCommGrpCat.{u})]
-    [HasInjectiveResolutions
-      (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u})]
-    (f : X ⟶ S) (h : Y ⟶ X) (e : Y ⟶ T) (g : T ⟶ S) (q : ℕ)
-    (F : Sheaf T.smallEtaleTopology AddCommGrpCat.{u}) :=
-    (invImage f).obj
-        ((Sheaf.higherDirectImageFunctor (Scheme.smallEtalePullback g) q).obj F) ⟶
-      (Sheaf.higherDirectImageFunctor (Scheme.smallEtalePullback h) q).obj
-        ((invImage e).obj F)
-
 end EtaleBaseChange

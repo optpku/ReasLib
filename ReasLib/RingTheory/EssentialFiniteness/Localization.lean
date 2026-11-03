@@ -26,11 +26,4 @@ variable {R : Type u} {S : Type v} {T : Type w}
 variable [CommRing R] [CommRing S] [CommRing T]
 variable [Algebra R S] [Algebra R T] [Algebra S T] [IsScalarTower R S T]
 
-/-- Essential finite presentation is preserved when the source algebra is a
-localization of the original source ring. -/
-theorem of_sourceLocalization
-    (N : Submonoid R) [IsLocalization N S]
-    (h : Algebra.EssFinitePresentation R T) :
-    Algebra.EssFinitePresentation S T := sorry
-
 end Algebra.EssFinitePresentation

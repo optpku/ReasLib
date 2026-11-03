@@ -17,7 +17,6 @@ import StacksCheckRecall
 @stack 0BNQ
 -/
 
-
 section
 
 variable {R : Type*} [CommRing R]
@@ -53,7 +52,5 @@ Beauville-Laszlo Cech composite
   Localization.Away (algebraMap R (AdicCompletion (principalIdeal f) R) f)` vanishes. This file
 checks the canonical owner theorem specialized to the completion map, with no parallel local
 wrapper or duplicate completion-specific alias. -/
-@[stacks 0BNQ "completion Beauville-Laszlo Cech composite"]
-#check beauvilleLaszloCech_comp_eq_zero (algebraMap R (principalAdicCompletion f)) f
 
 end

@@ -21,12 +21,4 @@ and let `φ : F ⟶ G` be a morphism of quasi-coherent `𝒪_X`-modules. If for 
 point `x` of `|X|` either the étale stalk map `F_{x̄} ⟶ G_{x̄}` is injective for
 every geometric point `x̄` lying over `x`, or `x ∉ F.weakAss`, then `φ` is a
 monomorphism. -/
-@[stacks 0CUR] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.mono_of_stalkwise_injective_or_not_mem_weakAss :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
-      (φ : F ⟶ G),
-      (∀ x : Points X,
-        (∀ xbar : GeometricPoint X,
-          xbar.liesOver x → Function.Injective (stalkModuleCatMap xbar φ)) ∨
-          x ∉ F.weakAss) → Mono φ)
+

@@ -42,17 +42,9 @@ def IsEpiAt (f : K ⟶ L) (n : ℤ) : Prop :=
 
 namespace IsIsoAbove
 
-/-- Extract the isomorphism condition at a degree above the bound. -/
-theorem of_lt {f : K ⟶ L} {n i : ℤ} (h : IsIsoAbove f n) (hi : n < i) :
-    IsIso (homologyMap f i) := sorry
-
 end IsIsoAbove
 
 namespace IsEpiAt
-
-/-- Extract the epimorphism condition at the distinguished degree. -/
-theorem epi {f : K ⟶ L} {n : ℤ} (h : IsEpiAt f n) :
-    Epi (homologyMap f n) := sorry
 
 end IsEpiAt
 

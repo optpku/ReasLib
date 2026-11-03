@@ -35,52 +35,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}}
 
-/-- The homotopy category of complexes of module sheaves on an algebraic space. -/
-abbrev modulesHomotopy (X : AlgebraicSpace S) :=
-  @HomotopyCategory ℤ X.Modules _ X.modulesAbelian.toPreadditive (up ℤ)
-
-/-- The localization from the module homotopy category to the derived category. -/
-abbrev modulesQh (X : AlgebraicSpace S) :
-    modulesHomotopy X ⥤ ModuleDerived X :=
-  @DerivedCategory.Qh X.Modules _ X.modulesAbelian (modulesHasDerivedCategory X)
-
-/-- The additive functor induced on module homotopy categories. -/
-abbrev modulesMapHomotopy {X Y : AlgebraicSpace S} (F : X.Modules ⥤ Y.Modules)
-    [F.Additive] :
-    modulesHomotopy X ⥤ modulesHomotopy Y :=
-  @mapHomotopyCategory ℤ X.Modules _ X.modulesAbelian.toPreadditive
-    Y.Modules _ Y.modulesAbelian.toPreadditive F inferInstance (up ℤ)
-
-/-- The homotopy-to-derived functor associated to an additive module functor. -/
-abbrev modulesHomotopyToDerived {X Y : AlgebraicSpace S} (F : X.Modules ⥤ Y.Modules)
-    [F.Additive] :
-    modulesHomotopy X ⥤ ModuleDerived Y :=
-  @Homotopy.toDerived X.Modules _ X.modulesAbelian.toPreadditive
-    Y.Modules _ Y.modulesAbelian (modulesHasDerivedCategory Y) F inferInstance
-
-/-- The K-injective total right-derived functor of an additive module functor. -/
-abbrev modulesHomotopyFunctor {X Y : AlgebraicSpace S} (F : X.Modules ⥤ Y.Modules)
-    [F.Additive] :
-    ModuleDerived X ⥤ ModuleDerived Y :=
-  @RightDerived.KInjective.functor.{u} X.Modules _ X.modulesAbelian
-    Y.Modules _ Y.modulesAbelian (modulesHasDerivedCategory X)
-    (modulesHasDerivedCategory Y) F inferInstance
-    (inferInstance : IsGrothendieckAbelian.{u} X.Modules) inferInstance
-
-/-- The homotopy-level unit for the K-injective derived module functor. -/
-abbrev modulesHomotopyUnit {X Y : AlgebraicSpace S} (F : X.Modules ⥤ Y.Modules)
-    [F.Additive] :
-    modulesHomotopyToDerived F ⟶ modulesQh X ⋙ modulesHomotopyFunctor F :=
-  @RightDerived.Homotopy.unit X.Modules _ X.modulesAbelian (modulesHasDerivedCategory X)
-    Y.Modules _ Y.modulesAbelian (modulesHasDerivedCategory Y) F inferInstance inferInstance
-
-/-- The homotopy-level unit for exact étale restriction. -/
-abbrev modulesRestrictFactorshInv {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Etale f] :
-    modulesHomotopyToDerived (restrictFunctor f) ⟶
-      modulesQh Y ⋙ restrictFunctorDerived f :=
-  (@mapDerivedCategoryFactorsh Y.Modules _ Y.modulesAbelian (modulesHasDerivedCategory Y)
-    X.Modules _ X.modulesAbelian (modulesHasDerivedCategory X)
-    (restrictFunctor f) inferInstance inferInstance inferInstance).inv
-
 end AlgebraicGeometry.AlgebraicSpace.Modules
 

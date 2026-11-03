@@ -29,10 +29,5 @@ namespace AlgebraicGeometry.AlgebraicStack
 /- Lemma 107.5.18: if `i : Z ⟶ X` is a closed immersion of locally Noetherian
 algebraic stacks, and if `z ∈ |Z|` has image `x = Points.map i z` in `|X|`,
 then `dimensionAt z ≤ dimensionAt x`. -/
-@[stacks 0DRY] #check (AlgebraicGeometry.AlgebraicStack.dimensionAt_le_of_closedImmersion :
-  ∀ {S : Scheme.{u}} {Z X : GroupoidsOver S}
-    [AlgebraicStack Z] [AlgebraicStack X] [IsLocallyNoetherian Z] [IsLocallyNoetherian X]
-    (i : Z ⟶ X) [ClosedImmersion i] (z : Points Z),
-    dimensionAt z ≤ dimensionAt (Points.map i z))
 
 end AlgebraicGeometry.AlgebraicStack

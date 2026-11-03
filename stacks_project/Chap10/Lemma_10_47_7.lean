@@ -24,8 +24,3 @@ projection `Spec (R ⊗[k] S) ⟶ Spec R` induces an equivalence on irreducible 
 @[stacks 037O "irreducible-components equivalence"]
 #check @AlgebraicGeometry.SchemeOverField.irreducibleComponentsEquiv_tensorProduct_projection
 
-@[stacks 037O "geometric irreducibility"]
-#check @AlgebraicGeometry.SchemeOverField.geometricallyIrreducible_tensorProduct_projection
-
-@[stacks 037O "geometric irreducibility instance"]
-#check @AlgebraicGeometry.SchemeOverField.instGeometricallyIrreducible_tensorProduct_projection

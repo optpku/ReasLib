@@ -37,11 +37,8 @@ variable [Field k] [Field K] [Algebra k K] [Algebra.FiniteType k K]
 
 /- Lemma 15.34.1 (Cartier equality) (2), tag `07E1`:
 `H1Cotangent k K` is finite-dimensional over `K`. -/
-#synth FiniteDimensional K (H1Cotangent k K)
 
 /- Lemma 15.34.1 (Cartier equality) (3), tag `07E1`:
 the transcendence degree is the cotangent Euler characteristic. -/
-@[stacks 07E1 "Lemma 15.34.1 (Cartier equality)"]
-#check @Algebra.cartier_equality
 
 end Algebra

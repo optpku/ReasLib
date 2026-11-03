@@ -36,22 +36,6 @@ namespace Projection
 
 namespace Groupoids
 
-/-- The relative-inertia projection of a cartesian functor is fibred in groupoids when its source
-projection is fibred in groupoids. -/
-theorem ofCartesian
-    [Functor.IsFibered.InGroupoids p]
-    (F : CartesianBasedFunctor p q) :
-    Functor.IsFibered.InGroupoids
-      (RelativeInertia.projection F.toFunctor p) := sorry
-
-/-- Lemma 4.35.12 (Stacks 042I): the self-relative-inertia projection of a category fibred in
-groupoids is again fibred in groupoids. -/
-@[stacks 042I "absolute inertia projection is fibred in groupoids"]
-instance self
-    (p : S ⥤ C) [Functor.IsFibered.InGroupoids p] :
-    Functor.IsFibered.InGroupoids
-      (RelativeInertia.projection p p) := sorry
-
 end Groupoids
 
 end Projection
@@ -67,13 +51,6 @@ namespace Inertia
 namespace Projection
 
 namespace Groupoids
-
-/-- The projection from based absolute inertia is fibred in groupoids whenever the original
-projection is. -/
-instance self
-    (X : BasedCategory.{vS, uS} C)
-    [Functor.IsFibered.InGroupoids X.p] :
-    Functor.IsFibered.InGroupoids (inertia X).p := sorry
 
 end Groupoids
 

@@ -22,10 +22,8 @@ namespace CategoryTheory.FilteredObject.Finite.FilteredInjective.Embedding
 
 /- Lemma 13.26.5 (`05TS`): every finite filtered object over an abelian category with enough
 injectives admits a strict monomorphism into a finite filtered-injective object. -/
-@[stacks 05TS] #check @nonempty
 
 /- The source-facing formulation with separate target and morphism witnesses. -/
-#check @nonempty_iff
 
 /- The strictness projection used by later resolution constructions. -/
 #check @strict

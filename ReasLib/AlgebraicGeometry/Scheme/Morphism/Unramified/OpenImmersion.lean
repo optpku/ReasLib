@@ -24,9 +24,4 @@ namespace AlgebraicGeometry
 
 variable {X Y : Scheme.{u}} {f : X ⟶ Y}
 
-/-- Every open immersion of schemes is G-unramified. -/
-instance instGUnramifiedOfIsOpenImmersion [IsOpenImmersion f] : GUnramified f where
-  toFormallyUnramified := FormallyUnramified.instOfIsOpenImmersionDiagonalScheme f
-  toLocallyOfFinitePresentation := locallyOfFinitePresentation_of_isOpenImmersion f
-
 end AlgebraicGeometry

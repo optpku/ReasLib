@@ -25,9 +25,4 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}}
 
-/-- The total category of an algebraic stack over `S` has equalizers. -/
-@[stacks 06WY]
-instance hasEqualizers (X : GroupoidsOver S) [AlgebraicStack X] :
-    HasEqualizers X.total := sorry
-
 end AlgebraicGeometry.GroupoidsOver

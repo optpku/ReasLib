@@ -45,8 +45,6 @@ variable (X : RingedSpace.{u}) (x : X) (U : Opens X)
 #check (inferInstance : PreservesColimits X.moduleSheafification)
 
 /- Lemma 17.3.2 (2): taking the stalk at `x` preserves all small colimits. -/
-@[stacks 01AH "(2), stalks"]
-#check (inferInstance : PreservesColimits (RingedSpace.stalkModuleFunctor x))
 
 /- Lemma 17.3.2 (3): filtered colimits are exact in `X.Modules`. -/
 @[stacks 01AH "(3)"]

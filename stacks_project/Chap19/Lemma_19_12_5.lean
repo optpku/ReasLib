@@ -30,11 +30,7 @@ variable (C : Type u) [Category.{v} C] [Abelian C] [IsGrothendieckAbelian.{w} C]
 /- Lemma 19.12.5: a Grothendieck abelian category admits a functorial termwise-monomorphic
 quasi-isomorphic enlargement whose degreewise comparison maps factor through injective
 subobjects. -/
-@[stacks 079N] #check
-  (FunctorialComplexApproximation.WithInjectiveFactors.nonempty (C := C) :
-    Nonempty (FunctorialComplexApproximation.WithInjectiveFactors C))
 
 /- The source-facing existential view is also reusable without importing this chapter. -/
-#check @FunctorialComplexApproximation.WithInjectiveFactors.exists_approximation
 
 end CochainComplex

@@ -23,9 +23,3 @@ universe u
 open CategoryTheory AlgebraicGeometry
 open scoped Bicategory
 
-#check
-  (AlgebraicGeometry.Groupoids.Hom.SurjectiveOnObjects.pullback_fst :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S} (f : X ⟶ Y) (g : Z ⟶ Y)
-      [AlgebraicGeometry.Groupoids.Hom.SurjectiveOnObjects f],
-      AlgebraicGeometry.Groupoids.Hom.SurjectiveOnObjects
-        (TwoFibreProduct.fst.{u + 1, u, u + 1, u} g f))

@@ -48,24 +48,6 @@ noncomputable def baseChange :
   BaseChange.map (R := R) (I ^ (n + 1)) (I ^ n)
     (Ideal.pow_le_pow_right (Nat.le_succ n))
 
-/-- The differential of `I ^ (n + 1)` vanishes modulo `I ^ n`; this is the
-Leibniz-rule input for the successive-power quotient comparison.  Its
-elementwise algebraic core is
-`Derivation.mem_smul_top_of_mem_pow_succ`. -/
-@[stacks 02HQ "successive ideal-power differential vanishing"]
-theorem differentialVanishesMod :
-    BaseChange.differentialVanishesMod (R := R) (I ^ (n + 1)) (I ^ n) := sorry
-
-/-- Lemma 10.131.11, tag `02HQ`: the successive ideal-power Kähler
-base-change map is bijective.  This formulation also covers `n = 0`, where
-both sides are canonically zero; the source assumption `1 ≤ n` is therefore
-not needed by the formal statement. -/
-@[stacks 02HQ "successive ideal-power Kähler base change"]
-theorem baseChange_bijective :
-    Function.Bijective
-      ((baseChange (R := R) I n) :
-        Sₙ ⊗[S] Ω[S⁄R] →ₗ[Sₙ] Sₙ ⊗[Sₙ₊₁] Ω[Sₙ₊₁⁄R]) := sorry
-
 end
 
 end KaehlerDifferential.Quotient.Pow

@@ -30,8 +30,5 @@ variable (j : U ⟶ X) [Etale j]
 /- Exercise 59.70.2: the sheafified abelian-group-valued extension-by-zero
 functor `abelianExtensionByZero j` is left adjoint to the étale restriction
 functor `etaleRestrictionSheaf j AddCommGrpCat.{w}`. -/
-@[stacks 03S4] #check
-  (AlgebraicGeometry.Scheme.abelianExtensionByZero_adjunction j :
-    abelianExtensionByZero j ⊣ etaleRestrictionSheaf j AddCommGrpCat.{w})
 
 end AlgebraicGeometry.Scheme

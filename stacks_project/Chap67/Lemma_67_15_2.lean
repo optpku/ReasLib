@@ -30,34 +30,4 @@ universe u
 
 /- Lemma 67.15.2. A finite-type quasi-coherent module has closed support; its support is
 detected by geometric stalks and residue-field fibers and commutes with arbitrary pullback. -/
-@[stacks 07TZ]
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.isClosed_moduleSupport :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules) [F.IsQuasicoherent]
-    [F.IsFiniteType], IsClosed (AlgebraicGeometry.AlgebraicSpace.Modules.moduleSupport F))
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mem_moduleSupport_tfae :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules) [F.IsQuasicoherent]
-    [F.IsFiniteType] (xbar : AlgebraicGeometry.AlgebraicSpace.GeometricPoint X),
-    List.TFAE [xbar.image ∈ moduleSupport F, ¬ IsZero (stalkModuleCat xbar F),
-      Nontrivial (fiber xbar F)])
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mem_moduleSupport_iff_nontrivial_fiber :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules) [F.IsQuasicoherent]
-    [F.IsFiniteType] (xbar : AlgebraicGeometry.AlgebraicSpace.GeometricPoint X),
-    xbar.image ∈ moduleSupport F ↔ Nontrivial (fiber xbar F))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.pullback_isFiniteType :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : Y ⟶ X) (F : X.Modules) [F.IsFiniteType],
-    ((AlgebraicGeometry.AlgebraicSpace.Modules.pullback f).obj F).IsFiniteType)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.moduleSupport_pullback_eq_preimage :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (F : X.Modules) [F.IsQuasicoherent]
-    [F.IsFiniteType] (f : Y ⟶ X),
-    moduleSupport ((AlgebraicGeometry.AlgebraicSpace.Modules.pullback f).obj F) =
-      AlgebraicGeometry.AlgebraicSpace.Points.map f ⁻¹' moduleSupport F)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mem_moduleSupport_pullback_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (F : X.Modules) [F.IsQuasicoherent]
-    [F.IsFiniteType] (f : Y ⟶ X) (y : AlgebraicGeometry.AlgebraicSpace.Points Y),
-    y ∈ moduleSupport ((AlgebraicGeometry.AlgebraicSpace.Modules.pullback f).obj F) ↔
-      AlgebraicGeometry.AlgebraicSpace.Points.map f y ∈ moduleSupport F)

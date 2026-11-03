@@ -94,26 +94,6 @@ theorem originIdeal_eq_span (k : Type u) [Field k] :
 abbrev scheme (k : Type u) [Field k] : Scheme.{u} :=
   Proj (ReesAlgebra.Grading.grade (originIdeal k))
 
-/-- The blowup morphism `b : X ⟶ A²_k`. -/
-abbrev hom (k : Type u) [Field k] : scheme k ⟶ affinePlane k :=
-  ReesProj.toSpec (originIdeal k)
-
-/-- The scheme-theoretic fibre `E` of `b` over the origin. -/
-abbrev exceptionalFiber (k : Type u) [Field k] : Scheme.{u} :=
-  (hom k).fiber (origin k)
-
-/-- The closed immersion of the exceptional fibre into the blowup. -/
-abbrev exceptionalι (k : Type u) [Field k] : exceptionalFiber k ⟶ scheme k :=
-  (hom k).fiberι (origin k)
-
-/-- The ideal sheaf `𝒪_X(-E)` of the exceptional fibre in the blowup. -/
-abbrev negSheaf (k : Type u) [Field k] : (scheme k).Modules :=
-  RingedSpace.Hom.idealSheaf (exceptionalι k).toShHom
-
-/-- The restriction `𝒪_X(-E)|_E` of the ideal sheaf of the exceptional fibre. -/
-abbrev restriction (k : Type u) [Field k] : (exceptionalFiber k).Modules :=
-  (Scheme.Modules.pullback (exceptionalι k)).obj (negSheaf k)
-
 /-- Constants in `k`, as elements of the residue field of the origin. -/
 def originIdealResidueFieldFromBase (k : Type u) [Field k] :
     k →+* (origin k).asIdeal.ResidueField :=
@@ -174,60 +154,10 @@ theorem originResidueFieldIso_inv (k : Type u) [Field k] :
       CommRingCat.ofHom (originIdealResidueFieldFromBase k) ≫
         (Scheme.Spec.residueFieldIso (.of (coordinateRing k)) (origin k)).inv := rfl
 
-/-- The structure morphism of the exceptional fibre over `Spec k`. -/
-abbrev exceptionalToSpec (k : Type u) [Field k] :
-    exceptionalFiber k ⟶ Spec (CommRingCat.of k) :=
-  (hom k).fiberToSpecResidueField (origin k) ≫ Spec.map (originResidueFieldIso k).inv
-
-/-- The exceptional fibre is proper over `Spec k`. -/
-instance exceptionalToSpec_isProper (k : Type u) [Field k] :
-    IsProper (exceptionalToSpec k) := by
-  let I := originIdeal k
-  letI : Algebra (coordinateRing k) (ReesAlgebra.Grading.grade I 0) :=
-    SetLike.GradeZero.instAlgebra (ReesAlgebra.Grading.grade I)
-  letI : IsScalarTower (coordinateRing k) (ReesAlgebra.Grading.grade I 0) (reesAlgebra I) :=
-    IsScalarTower.of_algebraMap_eq' (R := coordinateRing k)
-      (S := ReesAlgebra.Grading.grade I 0) (A := reesAlgebra I) rfl
-  letI : Algebra.FiniteType (ReesAlgebra.Grading.grade I 0) (reesAlgebra I) :=
-    Algebra.FiniteType.of_restrictScalars_finiteType
-      (coordinateRing k) (ReesAlgebra.Grading.grade I 0) (reesAlgebra I)
-  letI : IsProper (ReesProj.degreeZeroSpecIso I).hom :=
-    MorphismProperty.of_isIso @IsProper _
-  letI : IsProper (hom k) := by
-    unfold hom ReesProj.toSpec
-    infer_instance
-  letI : IsProper ((hom k).fiberToSpecResidueField (origin k)) :=
-    MorphismProperty.pullback_snd _ _ inferInstance
-  letI : IsProper (Spec.map (originResidueFieldIso k).inv) :=
-    MorphismProperty.of_isIso @IsProper _
-  unfold exceptionalToSpec
-  infer_instance
-
-/-- The exceptional fibre has topological Krull dimension at most one. -/
-theorem exceptionalFiber_topologicalKrullDim_le_one (k : Type u) [Field k] :
-    topologicalKrullDim (exceptionalFiber k) ≤ 1 := sorry
-
-/-- The restriction `𝒪_X(-E)|_E` is an invertible sheaf on the exceptional fibre. -/
-instance restriction_isInvertible (k : Type u) [Field k] :
-    Scheme.Modules.Invertible (restriction k) := sorry
-
 /-- The constant-polynomial section sends a scalar to the class of its constant polynomial. -/
 theorem originIdealResidueFieldFromBase_apply (k : Type u) [Field k] (r : k) :
     originIdealResidueFieldFromBase k r =
       algebraMap (coordinateRing k ⧸ (origin k).asIdeal) ((origin k).asIdeal.ResidueField)
         (Ideal.Quotient.mk (origin k).asIdeal (algebraMap k (coordinateRing k) r)) := rfl
-
-/-- The exceptional fibre is isomorphic over `Spec k` to the projective line. -/
-theorem exceptionalFiber_isIsomorphic_projectiveLine (k : Type u) [Field k] :
-    IsIsomorphic (Over.mk (exceptionalToSpec k)) (ProjectiveSpace.schemeOver k 1) := sorry
-
-/-- The exceptional fibre immersion is an effective Cartier divisor. -/
-instance exceptionalι_isEffectiveCartierDivisor (k : Type u) [Field k] :
-    IsEffectiveCartierDivisor (exceptionalι k) := sorry
-
-/-- The restricted ideal sheaf has degree one on the exceptional fibre. -/
-theorem restriction_curveDegree_eq_one (k : Type u) [Field k] :
-    Scheme.Modules.curveDegreeOfInvertible (exceptionalToSpec k)
-      (exceptionalFiber_topologicalKrullDim_le_one k) (restriction k) = 1 := sorry
 
 end AlgebraicGeometry.AffinePlaneBlowup

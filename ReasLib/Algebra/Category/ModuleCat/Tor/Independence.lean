@@ -47,16 +47,8 @@ def IsIndependent (M N : ModuleCat.{u} R) : Prop :=
 
 namespace IsIndependent
 
-/-- Positive Tor vanishing is available at each specified degree. -/
-@[stacks 0660 "positive Tor vanishing"]
-theorem isZero {M N : ModuleCat.{u} R} (h : IsIndependent M N)
-    {p : ℕ} (hp : 0 < p) : IsZero (obj p M N) := sorry
 /- Proof strategy: unfold `IsIndependent` and apply the defining vanishing clause. -/
 
-/-- Vanishing in every positive degree can equivalently be indexed by successors. -/
-@[stacks 0660 "successor-indexed Tor independence"]
-theorem iff_succ {M N : ModuleCat.{u} R} :
-    IsIndependent M N ↔ ∀ n : ℕ, IsZero (obj (n + 1) M N) := sorry
 /- Proof strategy: convert positive natural numbers to successor form and reuse `isZero`. -/
 
 end IsIndependent

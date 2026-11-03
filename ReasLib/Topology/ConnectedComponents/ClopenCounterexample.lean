@@ -56,23 +56,4 @@ def yTail (n : ℕ) : Set Point := insert y (zTail n)
 instance : TopologicalSpace Point :=
   TopologicalSpace.generateFrom (range zSingleton ∪ range xTail ∪ range yTail)
 
-/-- Remark 5.7.4 (2): the connected component of `x` is its singleton. -/
-@[stacks 0FIY "the connected component of x in the explicit space"]
-theorem connectedComponent_x :
-    connectedComponent x = ({x} : Set Point) := sorry
-
-/-- Remark 5.7.4 (3): the intersection of all clopen neighborhoods of `x` is
-the two-point subset `{x, y}`. -/
-@[stacks 0FIY "the clopen-neighborhood intersection of x in the explicit space"]
-theorem iInter_isClopen_x :
-    (⋂ Z : {Z : Set Point // IsClopen Z ∧ x ∈ Z}, (Z : Set Point)) =
-      ({x, y} : Set Point) := sorry
-
-/-- Remark 5.7.4 (4): the canonical connected-component inclusion is strict
-in this explicit space. -/
-@[stacks 0FIY "strictness of the clopen-neighborhood inclusion"]
-theorem connectedComponent_x_ssubset_iInter_isClopen :
-    connectedComponent x ⊂ ⋂ Z : {Z : Set Point // IsClopen Z ∧ x ∈ Z},
-      (Z : Set Point) := sorry
-
 end Topology.ConnectedComponents.ClopenCounterexample

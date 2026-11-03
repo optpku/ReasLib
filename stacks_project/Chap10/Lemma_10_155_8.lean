@@ -25,9 +25,4 @@ henselization-specific statement is the final owner theorem.
 henselizations of `Localization.AtPrime p` and `Localization.AtPrime q`, the
 target is the henselization of the localization of `Rh ⊗[R] S` at the prime
 selected by that local target. -/
-@[stacks 08HU]
-#check @Localization.AtPrime.LocalTarget.tensorMap
-#check @Localization.AtPrime.LocalTarget.tensorPrime
-#check @Localization.AtPrime.LocalTarget.localizedMap
-#check @Localization.AtPrime.LocalTarget.localizedAlgebra
-#check @IsHenselizationOf.BaseChange.AtPrime.Tensor.isHenselizationOf
+

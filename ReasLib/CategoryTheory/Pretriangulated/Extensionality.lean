@@ -27,15 +27,4 @@ namespace CategoryTheory.Pretriangulated
 variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ]
   [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]
 
-/-- Two pretriangulated structures are equal when they have the same distinguished triangles. -/
-@[ext]
-theorem ext {P Q : Pretriangulated C}
-    (h : P.distinguishedTriangles = Q.distinguishedTriangles) : P = Q := sorry
-
-/-- A pointwise membership characterization determines a pretriangulated structure. -/
-theorem ext_of_distinguished_iff {P Q : Pretriangulated C}
-    (h : ∀ T : Triangle C,
-      T ∈ P.distinguishedTriangles ↔ T ∈ Q.distinguishedTriangles) :
-    P = Q := sorry
-
 end CategoryTheory.Pretriangulated

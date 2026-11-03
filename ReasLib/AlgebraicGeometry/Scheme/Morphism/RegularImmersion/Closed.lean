@@ -16,8 +16,4 @@ universe u
 
 namespace AlgebraicGeometry.IsRegularClosedImmersion
 
-/-- Every regular closed immersion is a regular immersion. -/
-instance toIsRegularImmersion {X Y : Scheme.{u}} (i : Y ⟶ X)
-    [IsRegularClosedImmersion i] : IsRegularImmersion i := sorry
-
 end AlgebraicGeometry.IsRegularClosedImmersion

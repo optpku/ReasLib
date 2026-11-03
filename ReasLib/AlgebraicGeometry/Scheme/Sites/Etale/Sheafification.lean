@@ -92,30 +92,6 @@ noncomputable def restrictionMap {T T' : Over S} (F : (Over S)ᵒᵖ ⥤ Type u)
         (op (Scheme.Etale.mk (𝟙 T.left))) ≫
       (localSheaf F T').obj.map (identityPullbackHom f.left).op
 
-/-- Restricting a local identity section along the identity is the identity. -/
-theorem restrictionMap_id (F : (Over S)ᵒᵖ ⥤ Type u) (T : Over S) :
-    restrictionMap F (𝟙 T) = 𝟙 _ := sorry
-
-/-- Restricting local identity sections respects composition of test morphisms. -/
-theorem restrictionMap_comp (F : (Over S)ᵒᵖ ⥤ Type u)
-    {T T' T'' : Over S} (f : T' ⟶ T) (g : T'' ⟶ T') :
-    restrictionMap F (g ≫ f) = restrictionMap F f ≫ restrictionMap F g := sorry
-
-/-- The étale sheafification of a presheaf on schemes over `S`. -/
-noncomputable def sheafify (F : (Over S)ᵒᵖ ⥤ Type u) : (Over S)ᵒᵖ ⥤ Type u where
-  obj T := (localSheaf F T.unop).obj.obj (op (Scheme.Etale.mk (𝟙 T.unop.left)))
-  map f := restrictionMap F f.unop
-  map_id T := restrictionMap_id F T.unop
-  map_comp := by
-    intro X Y Z f g
-    exact restrictionMap_comp F f.unop g.unop
-
-/-- Evaluation of étale sheafification at an object is given by its local identity section. -/
-theorem sheafify_obj (F : (Over S)ᵒᵖ ⥤ Type u) (T : Over S) :
-    (sheafify F).obj (op T) =
-      (localSheaf F T).obj.obj (op (Scheme.Etale.mk (𝟙 T.left))) := by
-  rfl
-
 set_option backward.privateInPublic true in
 /-- The unit section at the identity object of the local étale site. -/
 def unitSection (F : (Over S)ᵒᵖ ⥤ Type u) (T : Over S) :
@@ -123,23 +99,6 @@ def unitSection (F : (Over S)ᵒᵖ ⥤ Type u) (T : Over S) :
   fun x ↦ (CategoryTheory.toSheafify T.left.smallEtaleTopology
     (restriction F T)).app (op (Scheme.Etale.mk (𝟙 T.left)))
       (F.map (identityOverHom (T := T)).op x)
-
-/-- The local unit sections commute with restriction of test schemes. -/
-theorem unitSection_naturality (F : (Over S)ᵒᵖ ⥤ Type u)
-    {T T' : Over S} (f : T' ⟶ T) :
-    F.map f.op ≫ TypeCat.ofHom (unitSection F T') =
-      TypeCat.ofHom (unitSection F T) ≫ restrictionMap F f := sorry
-
-/-- The unit from a presheaf to its étale sheafification. -/
-noncomputable def toSheafify (F : (Over S)ᵒᵖ ⥤ Type u) : F ⟶ sheafify F where
-  app T := TypeCat.ofHom (unitSection F T.unop)
-  naturality := by
-    intro X Y f
-    exact unitSection_naturality F f.unop
-
-/-- Étale descent for the sheafification constructed from local small-site sheafifications. -/
-theorem isSheaf (F : (Over S)ᵒᵖ ⥤ Type u) :
-    Presheaf.IsSheaf (Scheme.etaleTopology.over S) (sheafify F) := sorry
 
 /-- The étale-site inclusion is continuous for its actual induced topology. -/
 instance forget_continuous (T : Scheme.{u}) :
@@ -150,7 +109,6 @@ instance forget_continuous (T : Scheme.{u}) :
     flat_of_preservesFiniteLimits _
   exact Functor.isContinuous_iff_coverPreserving.mpr
     ((MorphismProperty.Over.forget @AlgebraicGeometry.Etale ⊤ T).coverPreserving_restrictedTopology _)
-
 
 /-- The genuine inclusion of étale covering sieves among fppf covering sieves. -/
 theorem etale_le_fppf_over (S : Scheme.{u}) :
@@ -227,27 +185,5 @@ theorem descendSection_toSheafify (P : (Over S)ᵒᵖ ⥤ Type u)
   change (Q.obj.map ((identityOverHom (T := T))).op ≫ Q.obj.map (identityOverInv T).op) (η.app (op T) q) = _
   rw [← Q.obj.map_comp, ← op_comp, identityOverInv_hom, op_id, Q.obj.map_id]
   rfl
-
-/-- Descent of identity sections commutes with restriction of test schemes. -/
-theorem descendSection_naturality (F : (Over S)ᵒᵖ ⥤ Type u)
-    (G : Sheaf (Scheme.etaleTopology.over S) (Type u)) (η : F ⟶ G.obj)
-    {T T' : Over S} (f : T' ⟶ T) :
-    restrictionMap F f ≫ TypeCat.ofHom (descendSection F G η T') =
-      TypeCat.ofHom (descendSection F G η T) ≫ G.obj.map f.op := sorry
-
-/-- The morphism from étale sheafification induced by a morphism to an étale sheaf. -/
-def desc (F : (Over S)ᵒᵖ ⥤ Type u)
-    (G : Sheaf (Scheme.etaleTopology.over S) (Type u)) (η : F ⟶ G.obj) :
-    sheafify F ⟶ G.obj where
-  app T := TypeCat.ofHom (descendSection F G η T.unop)
-  naturality := by
-    intro X Y f
-    exact descendSection_naturality F G η f.unop
-
-/-- The universal property of étale sheafification. -/
-theorem universal (F : (Over S)ᵒᵖ ⥤ Type u)
-    (G : Sheaf (Scheme.etaleTopology.over S) (Type u)) (η : F ⟶ G.obj) :
-    ∃! θ : sheafify F ⟶ G.obj, toSheafify F ≫ θ = η := by
-  sorry
 
 end AlgebraicGeometry.Scheme.EtaleSheafification

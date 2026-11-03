@@ -25,16 +25,3 @@ open scoped TensorProduct
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.etaleLocalRing.instIsLocalRingAtGeometricPoint :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (xbar : GeometricPoint X),
-    IsLocalRing (etaleLocalRing X xbar))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.fiber :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}, GeometricPoint X → X.Modules → Type u)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.fiber_def :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (xbar : GeometricPoint X) (F : X.Modules),
-    Modules.fiber xbar F =
-      IsLocalRing.ResidueField (etaleLocalRing X xbar) ⊗[etaleLocalRing X xbar]
-        (stalkModuleCat xbar F))
-

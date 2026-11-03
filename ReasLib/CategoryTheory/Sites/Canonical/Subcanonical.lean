@@ -37,14 +37,6 @@ end Sieve
 
 namespace GrothendieckTopology
 
-/-- A Grothendieck topology is subcanonical exactly when every covering sieve is universally
-effective epimorphic, meaning that every pullback of the sieve is effective epimorphic. -/
-@[stacks 00WQ]
-theorem subcanonical_iff_forall_cover_isUniversallyEffectiveEpimorphic
-    (J : GrothendieckTopology C) :
-    J.Subcanonical ↔
-      ∀ {X : C} (S : Sieve X), S ∈ J X → S.IsUniversallyEffectiveEpimorphic := sorry
-
 end GrothendieckTopology
 
 end CategoryTheory

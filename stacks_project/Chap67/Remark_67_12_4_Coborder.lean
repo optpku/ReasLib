@@ -17,8 +17,3 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsImmersion.exists_closedImmersion_openImmersion_factorization :
-    ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (f : Z ⟶ X) [AlgebraicSpace.IsImmersion f],
-      ∃ (U : AlgebraicSpace S) (c : Z ⟶ U) (o : U ⟶ X),
-        AlgebraicSpace.IsClosedImmersion c ∧ AlgebraicSpace.IsOpenImmersion o ∧ c ≫ o = f)

@@ -30,12 +30,4 @@ def of {R : Type u} [Ring R] {P : Type v} [AddCommGroup P] [Module R P]
     f.IsEssentialSurjection :=
   ⟨range_eq_top, eq_top_of_map_eq_top⟩
 
-/-- An essential surjection is equivalently a surjective map for which every submodule
-mapping onto the codomain is the whole domain. -/
-theorem iff_range_eq_top
-    {R : Type u} [Ring R] {P : Type v} [AddCommGroup P] [Module R P]
-    {M : Type w} [AddCommGroup M] [Module R M] {f : P →ₗ[R] M} :
-    f.IsEssentialSurjection ↔
-      f.range = ⊤ ∧ ∀ N : Submodule R P, N.map f = ⊤ → N = ⊤ := sorry
-
 end LinearMap.IsEssentialSurjection

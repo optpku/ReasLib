@@ -30,12 +30,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 /- Lemma 88.23.5: If `f : X' ⟶ X` is quasi-compact, then the induced morphism
 `completionAlong.map f T` of completions along a closed subset `T` of
 `Points X` is quasi-compact. -/
-@[stacks 0GDE] #check
-  (AlgebraicGeometry.AlgebraicSpace.quasiCompact_completionAlongMap :
-    ∀ {S : Scheme.{u}} {X X' : AlgebraicSpace S} (f : X' ⟶ X)
-      [AlgebraicSpace.QuasiCompact f] (T : Closeds (Points X)),
-      FormalAlgebraicSpace.ReductionData.QuasiCompact
-        (completionAlong.reductionData X' (T.preimage (Points.continuous_map f)))
-        (completionAlong.reductionData X T) (completionAlong.map f T))
 
 end AlgebraicGeometry.AlgebraicSpace

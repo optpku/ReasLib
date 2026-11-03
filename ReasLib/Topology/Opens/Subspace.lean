@@ -127,18 +127,6 @@ theorem homOfLE_mem_subspaceOpenOfLE {W U : Opens X} (h : W ≤ U) (x : space W)
     homOfLE h x ∈ subspaceOpenOfLE h :=
   x.2
 
-/-- Pulling a represented open back along an inclusion preserves its ambient representative. -/
-theorem homOfLE_functor_obj_subspaceOpenOfLE
-    {A B C : Opens X} (hAB : A ≤ B) (hBC : B ≤ C) :
-    (homOfLE_isOpenEmbedding hBC).functor.obj (subspaceOpenOfLE hAB) =
-      subspaceOpenOfLE (hAB.trans hBC) := by
-  ext x
-  constructor
-  · rintro ⟨y, hy, rfl⟩
-    exact hy
-  · intro hx
-    exact ⟨⟨x.1, hAB hx⟩, hx, Subtype.ext rfl⟩
-
 end TopCat.Opens.Subspace
 
 end

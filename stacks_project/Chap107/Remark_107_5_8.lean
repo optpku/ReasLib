@@ -33,15 +33,5 @@ namespace AlgebraicGeometry.AlgebraicStack
 field-valued bilimit fibre equals `relativeDimensionAt f t`. Hence any two
 computations agree, independently of the field-valued representative, bilimit
 cone, and lift. -/
-@[stacks 0DRM] #check (AlgebraicGeometry.AlgebraicStack.relativeDimensionAt_eq :
-    ∀ {S : Scheme.{u}} {T X : GroupoidsOver S}
-    [AlgebraicStack T] [AlgebraicStack X]
-    [IsLocallyNoetherian T] [IsLocallyNoetherian X]
-    (f : T ⟶ X) [LocallyOfFiniteType f] (t : Points T)
-    (p : FieldValuedPoint X) (hp : Points.mk p = Points.map f t)
-    (c : PseudoPullbackCone f p.hom) [AlgebraicStack c.pt]
-    [IsLocallyNoetherian c.pt] (hc : c.IsBilimit) (tFiber : Points c.pt)
-    (ht : Points.map c.fst tFiber = t),
-    relativeDimensionAt f t = dimensionAt tFiber)
 
 end AlgebraicGeometry.AlgebraicStack

@@ -24,17 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- If `a : F ⟶ G` and `b : G ⟶ H` are representable by algebraic spaces, then
-so is the composite `a ≫ b`. -/
-theorem representableByAlgebraicSpaces.comp {S : Scheme.{u}}
-    {F G H : (Over S)ᵒᵖ ⥤ Type u} (a : F ⟶ G) (b : G ⟶ H)
-    (ha : representableByAlgebraicSpaces a) (hb : representableByAlgebraicSpaces b) :
-    representableByAlgebraicSpaces (a ≫ b) := sorry
-
-/-- The property of being representable by algebraic spaces is stable under
-composition of presheaf morphisms. -/
-instance representableByAlgebraicSpaces.isStableUnderComposition {S : Scheme.{u}} :
-    IsStableUnderComposition (@representableByAlgebraicSpaces S) where
-  comp_mem a b ha hb := representableByAlgebraicSpaces.comp a b ha hb
-
 end AlgebraicGeometry.AlgebraicSpace

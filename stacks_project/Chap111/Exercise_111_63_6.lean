@@ -19,7 +19,4 @@ universe u
 immersion. If `I` is the homogeneous ideal of the image, so that the degree-`d` piece consists of
 the degree-`d` forms restricting to zero on that closed subscheme, then
 `Module.finrank k (idealDegree k d) = (5 + 1).multichoose d - (2 + 1).multichoose (2 * d)`. -/
-@[stacks 0G18] #check (AlgebraicGeometry.ProjectiveSpace.TwoUple.finrank_idealDegree :
-  ∀ {k : Type u} [Field k] [IsAlgClosed k] (d : ℕ),
-    Module.finrank k (AlgebraicGeometry.ProjectiveSpace.TwoUple.idealDegree k d) =
-      (5 + 1).multichoose d - (2 + 1).multichoose (2 * d))
+

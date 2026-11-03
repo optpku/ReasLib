@@ -21,9 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.FormalAlgebraicSpace.ClosedImmersion
 
-/-- A closed immersion of presheaves over a scheme is locally of finite type. -/
-instance locallyOfFiniteType {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    (f : X ⟶ Y) [ClosedImmersion f] : LocallyOfFiniteType f :=
-  sorry
-
 end AlgebraicGeometry.FormalAlgebraicSpace.ClosedImmersion

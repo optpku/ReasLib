@@ -29,23 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.QCoh.FormalGlueing
 
-/-- Pullback along a composite identifies with successive quasi-coherent pullbacks. -/
-def pullbackCompIso {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    pullback (f ≫ g) ≅ pullback g ⋙ pullback f :=
-  (AlgebraicGeometry.AlgebraicSpace.QCoh.pullbackCompIso g f).symm
-
-/-- The restriction `f|_V : V ⟶ U` of `f : Y ⟶ X` to the open complements of `Z` and
-`f⁻¹Z`. -/
-abbrev restrict {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : Y ⟶ X) (i : Z ⟶ X)
-    [IsClosedImmersion i] :
-    closedImmersionComplement (inverseImageι f i) ⟶ closedImmersionComplement i :=
-  restrictToComplement f i
-
-/-- The square with vertices `V`, `Y`, `U`, `X` commutes: `restrict ≫ j = j' ≫ f`. -/
-theorem restrict_comp {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : Y ⟶ X)
-    (i : Z ⟶ X) [IsClosedImmersion i] :
-    restrict f i ≫ closedImmersionComplementι i =
-      closedImmersionComplementι (inverseImageι f i) ≫ f :=
-  restrictToComplement_comp f i
-
 end AlgebraicGeometry.AlgebraicSpace.QCoh.FormalGlueing

@@ -32,18 +32,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.IsQuasiAffine
 
-/-- Quasi-affineness descends along finite locally free surjective morphisms. -/
-@[stacks 0BD5]
-theorem target_of_isFiniteLocallyFree_surjective
-    {X Y : Scheme.{u}} (π : X ⟶ Y) [IsFiniteLocallyFree π] [Surjective π]
-    (hX : X.IsQuasiAffine) :
-    Y.IsQuasiAffine := sorry
-
-/-- Quasi-affineness descends along a finite surjection to an integral normal scheme. -/
-@[stacks 0BD5]
-theorem target_of_isFinite_surjective_isIntegral_isNormal
-    {X Y : Scheme.{u}} (π : X ⟶ Y) [IsFinite π] [Surjective π] [IsIntegral Y]
-    (hYnormal : Y.isNormal) (hX : X.IsQuasiAffine) :
-    Y.IsQuasiAffine := sorry
-
 end AlgebraicGeometry.Scheme.IsQuasiAffine

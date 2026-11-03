@@ -42,11 +42,5 @@ abbrev etaleSheafBaseChangeMap (h_cart : IsPullback h e f g)
 `X_étale` admits an étale covering whose maps to `S` factor as quasi-compact morphisms with
 geometrically connected fibres onto étale objects of `S`, then for every sheaf of sets `F` on
 `T_étale` the comparison `f⁻¹ g_* F ⟶ h_* e⁻¹ F` is an isomorphism. -/
-@[stacks 0EZX] #check (AlgebraicGeometry.Scheme.Etale.BaseChange.setMap_isIso_of_flat :
-  ∀ {X Y S T : Scheme.{u}} (f : X ⟶ S) (h : Y ⟶ X) (e : Y ⟶ T) (g : T ⟶ S)
-    [Flat f] (cart : IsPullback h e f g)
-    (h_cover : AlgebraicGeometry.Scheme.Etale.HasConnectedFactorizationCover f)
-    (F : Sheaf T.smallEtaleTopology (Type (u + 1))),
-    IsIso (AlgebraicGeometry.Scheme.Etale.BaseChange.setMap f h e g cart F))
 
 end AlgebraicGeometry.Scheme

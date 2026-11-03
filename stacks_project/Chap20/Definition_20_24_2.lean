@@ -19,9 +19,4 @@ variable {X : Type u} [TopologicalSpace X] {ι : Type v}
 point has an open neighbourhood meeting only finitely many members `U i`. This is
 identified with `IsOpenCover U ∧ LocallyFinite (Opens.asSets U)` via
 `TopologicalSpace.locallyFiniteCover_iff`. -/
-@[stacks 02FS]
-#check (TopologicalSpace.locallyFiniteCover_iff :
-  ∀ U : ι → TopologicalSpace.Opens X,
-    (TopologicalSpace.IsOpenCover U ∧ LocallyFinite (TopologicalSpace.Opens.asSets U)) ↔
-      TopologicalSpace.IsOpenCover U ∧
-        ∀ x : X, ∃ W : TopologicalSpace.Opens X, x ∈ W ∧ {i | W.Meets (U i)}.Finite)
+

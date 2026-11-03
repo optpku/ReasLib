@@ -33,32 +33,4 @@ namespace CochainComplex.LowerTruncation.Resolution
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
-/-- Stacks 070M: every degreewise inverse system underlying an injective lower-truncation
-resolution has a limit. -/
-@[stacks 070M]
-noncomputable instance hasLimit_eval {K : CochainComplex 𝒜 ℤ}
-    [HasCountableProducts 𝒜] (S : LowerTruncation.Resolution (isInjective 𝒜) K) (i : ℤ) :
-    HasLimit (S.tower ⋙ HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) i) := sorry
-
-/-- Stacks 070M: an injective lower-truncation resolution has an inverse limit in cochain
-complexes. -/
-@[stacks 070M]
-noncomputable instance hasLimit {K : CochainComplex 𝒜 ℤ}
-    [HasCountableProducts 𝒜] (S : LowerTruncation.Resolution (isInjective 𝒜) K) :
-    HasLimit S.tower := sorry
-
-/-- Stacks 070M: every stage of an injective lower-truncation resolution is canonically
-K-injective. -/
-@[stacks 070M]
-instance stage_isKInjective {K : CochainComplex 𝒜 ℤ}
-    (S : LowerTruncation.Resolution (isInjective 𝒜) K) (n : ℕ) :
-    (S.stage n).IsKInjective := sorry
-
-/-- Stacks 070M: the inverse limit of an injective lower-truncation resolution is canonically
-K-injective. -/
-@[stacks 070M]
-noncomputable instance limit_isKInjective {K : CochainComplex 𝒜 ℤ}
-    [HasCountableProducts 𝒜] (S : LowerTruncation.Resolution (isInjective 𝒜) K) :
-    (limit S.tower).IsKInjective := sorry
-
 end CochainComplex.LowerTruncation.Resolution

@@ -22,4 +22,3 @@ of `j` over `y` is contained in the inverse image of `U` under `i`. -/
     {Z X Y : CategoryTheory.Over S} →
       (Z ⟶ X) → (Z ⟶ Y) → Prop)
 
-#check AlgebraicGeometry.Scheme.Pushout.IsAdmissibleSpan.iff

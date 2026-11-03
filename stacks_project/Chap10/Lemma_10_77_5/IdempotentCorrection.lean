@@ -23,11 +23,4 @@ section
 
 variable {A : Type u} [Ring A]
 
-/-- Helper for Lemma 10.77.5: in a possibly noncommutative ring, a nilpotent idempotency defect
-can be corrected by a right-multiple of that defect.  The correction element is obtained from the
-shared polynomial correction API, evaluated at `e`, so it is in fact a polynomial in `e`. -/
-theorem exists_idempotent_eq_add_defect_mul_aeval (e : A)
-    (hx : IsNilpotent (e ^ 2 - e)) :
-    ∃ c : A, IsIdempotentElem (e + (e ^ 2 - e) * c) := sorry
-
 end

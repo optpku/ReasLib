@@ -21,5 +21,4 @@ only the labeled source recall.
 @[expose] public section
 
 /- Lemma 15.11.7: equal closed subsets `V(I) = V(J)` give equivalent henselian-pair structures. -/
-@[stacks 09XJ]
-#check @henselianRing_iff_of_zeroLocus_eq
+

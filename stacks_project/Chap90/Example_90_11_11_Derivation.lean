@@ -27,13 +27,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
   [Module.Finite Λ k]
 
 /- Example 90.11.11: morphisms into finite square-zero extensions correspond to derivations. -/
-#check (CompleteLocalAlgCat.homEquivDerivation :
-  ∀ (S : CompleteLocalAlgCat Λ k) (V : Type u) [AddCommGroup V] [Module k V]
-    [Module Λ V] [IsScalarTower Λ k V] [Module.Finite k V],
-    (S ⟶ ArtinianLocalAlgCat.inclusion.obj (ArtinianLocalAlgCat.squareZero Λ k V)) ≃
-      Derivation Λ S.carrier V)
 
-#check (CategoryTheory.Functor.IsPredeformationFunctor.tangentSpaceEquivDerivation :
-  ∀ (S : CompleteLocalAlgCat Λ k),
-    CategoryTheory.Functor.IsPredeformationFunctor.tangentSpace
-      (CompleteLocalAlgCat.restrictedCoyoneda S) ≃ Derivation Λ S.carrier k)

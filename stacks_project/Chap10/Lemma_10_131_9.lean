@@ -24,6 +24,5 @@ from the standard mathlib surjectivity statement for the Kähler base-change
 map. -/
 @[stacks 00RU]
 #check @KaehlerDifferential.Quotient.conormalToBaseChange
-#check @KaehlerDifferential.Quotient.conormalToBaseChange_toCotangent
-#check @KaehlerDifferential.Quotient.conormalToBaseChange_exact
+
 #check @KaehlerDifferential.mapBaseChange_surjective

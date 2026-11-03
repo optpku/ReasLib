@@ -194,20 +194,6 @@ open CategoryTheory
 variable {X : Type u} [TopologicalSpace X]
 variable (H : OpenHypercovering.{u, v} X)
 
-/-- The simplicial topological space associated to the universe-lifted hypercovering family. -/
-@[stacks 02N9 "simplicial space of a universe-lifted open hypercovering"]
-abbrev simplicialSpace :
-    SimplicialObject TopCat.{max u v} :=
-  SSet.OpenFamily.simplicialSpace
-    (X := TopCat.of (ULift.{v} X)) H.ulift.family
-
-/-- The canonical augmentation of the universe-lifted hypercovering family. -/
-@[stacks 02N9 "augmentation of a universe-lifted open hypercovering"]
-abbrev augmented :
-    SimplicialObject.Augmented TopCat.{max u v} :=
-  SSet.OpenFamily.simplicialSpace.augmented
-    (X := TopCat.of (ULift.{v} X)) H.ulift.family
-
 end SSet.OpenHypercovering.ulift
 
 section UniverseBoundary

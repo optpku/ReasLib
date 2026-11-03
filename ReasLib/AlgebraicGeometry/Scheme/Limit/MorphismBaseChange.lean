@@ -59,17 +59,6 @@ def ofCone (c : Cone D) (hc : IsLimit c) (x0 : X0 ⟶ D.obj i0)
   hom := f0
   hom_over := hf0
 
-/-- The constructor preserves the specified limiting cone, structure morphisms,
-morphism, and compatibility equation. -/
-theorem ofCone_spec (c : Cone D) (hc : IsLimit c) (x0 : X0 ⟶ D.obj i0)
-    (y0 : Y0 ⟶ D.obj i0) (f0 : X0 ⟶ Y0) (hf0 : f0 ≫ y0 = x0) :
-    (ofCone D i0 X0 Y0 c hc x0 y0 f0 hf0).limitCone.cone = c ∧
-      (ofCone D i0 X0 Y0 c hc x0 y0 f0 hf0).limitCone.isLimit = hc ∧
-      (ofCone D i0 X0 Y0 c hc x0 y0 f0 hf0).sourceMap = x0 ∧
-      (ofCone D i0 X0 Y0 c hc x0 y0 f0 hf0).targetMap = y0 ∧
-      (ofCone D i0 X0 Y0 c hc x0 y0 f0 hf0).hom = f0 ∧
-      (ofCone D i0 X0 Y0 c hc x0 y0 f0 hf0).hom_over = hf0 := sorry
-
 end Constructor
 
 section BaseChange
@@ -108,17 +97,6 @@ def limitSource (s : QcqsMorphismBaseChange D i0 X0 Y0) : Scheme.{u} :=
 def limitHom (s : QcqsMorphismBaseChange D i0 X0 Y0) :
     s.limitSource ⟶ s.limitTarget :=
   pullback.snd s.hom (pullback.fst s.targetMap (s.limitCone.cone.π.app i0))
-
-/-- The stagewise base-changed morphism is the canonical second pullback projection. -/
-theorem stageHom_apply (s : QcqsMorphismBaseChange D i0 X0 Y0) (i : I)
-    (hi0i : i0 ≤ i) :
-    s.stageHom i hi0i =
-      pullback.snd s.hom (pullback.fst s.targetMap (D.map (homOfLE hi0i))) := sorry
-
-/-- The limit base-changed morphism is the canonical second pullback projection. -/
-theorem limitHom_apply (s : QcqsMorphismBaseChange D i0 X0 Y0) :
-    s.limitHom =
-      pullback.snd s.hom (pullback.fst s.targetMap (s.limitCone.cone.π.app i0)) := sorry
 
 end BaseChange
 

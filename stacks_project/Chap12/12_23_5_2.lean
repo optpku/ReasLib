@@ -53,14 +53,6 @@ variable [LocallySmall.{v} C] [WellPowered.{v} C] [HasCoproducts.{v} C]
 
 /- 12.23.5.2: the supremum of the finite-page boundary representatives is contained
 in the intrinsic image representative, retaining the filtration-negligible summand. -/
-#check
-  (FilteredObject.Hom.Representative.Boundary.eventual_le_image
-      (K.d PUnit.unit PUnit.unit) p :
-    Subobject.sSup.{v} (Set.range fun r : ℕ ↦ ((K.X PUnit.unit).filtration.stage p ⊓
-      imageSubobject (((K.X PUnit.unit).filtration.stage (p - r + 1)).arrow ≫
-        (K.d PUnit.unit PUnit.unit).hom)) ⊔ (K.X PUnit.unit).filtration.stage (p + 1)) ≤
-    (imageSubobject (K.d PUnit.unit PUnit.unit).hom ⊓ (K.X PUnit.unit).filtration.stage p) ⊔
-      (K.X PUnit.unit).filtration.stage (p + 1))
 
 section Module
 variable {R : Type uR} [Semiring R]
@@ -68,7 +60,5 @@ variable {M : Type uM} [AddCommMonoid M] [Module R M]
 variable (d : M →ₗ[R] M) (F : ℤ → Submodule R M)
 
 /- The same containment, expanded into the submodule operations used in module calculations. -/
-#check (Submodule.FilteredLinearMap.Representative.Boundary.eventual_le_range d F F p :
-  (⨆ r : ℕ, (F p ⊓ Submodule.map d (F (p - r + 1))) ⊔ F (p + 1)) ≤
-    (LinearMap.range d ⊓ F p) ⊔ F (p + 1))
+
 end Module

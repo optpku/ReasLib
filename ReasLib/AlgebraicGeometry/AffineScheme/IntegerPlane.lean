@@ -28,12 +28,4 @@ abbrev affinePlaneInt : Scheme :=
 abbrev coordX : Γ(affinePlaneInt, ⊤) :=
   (Scheme.ΓSpecIso _).inv (MvPolynomial.X (0 : Fin 2))
 
-/-- There is a module on the integer affine plane with a global section whose
-restriction to the basic open defined by `coordX` vanishes, while no power of
-`coordX` annihilates that section. -/
-theorem exists_section_not_pow_smul_eq_zero_of_isZero_restrict :
-    ∃ (F : affinePlaneInt.Modules) (s : Γ(F, ⊤)),
-      IsZero (F.restrict (affinePlaneInt.basicOpen coordX).ι) ∧
-        ∀ n : ℕ, coordX ^ n • s ≠ 0 := sorry
-
 end AlgebraicGeometry.AffinePlaneInt

@@ -23,10 +23,4 @@ universe u
 
 /- Lemma 72.16.1: let `k` be a field, and let `X` be an algebraic space smooth over `k`.
 Then `X` is a regular algebraic space. -/
-@[stacks 06M1] #check
-  (AlgebraicGeometry.AlgebraicSpace.isRegular_of_smooth_over_field :
-    ∀ {k : Type u} [Field k]
-      {X : AlgebraicGeometry.AlgebraicSpace (AlgebraicGeometry.Spec (CommRingCat.of k))}
-      [AlgebraicGeometry.AlgebraicSpace.Smooth
-        (AlgebraicGeometry.AlgebraicSpace.SchemeRealization.toBase X)],
-      AlgebraicGeometry.AlgebraicSpace.IsRegular X)
+

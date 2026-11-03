@@ -25,11 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A surjective proper morphism of algebraic spaces, regarded as a singleton
-family, is a ph covering. -/
-instance phCoveringSingletonOfProperSurjective {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : Y ⟶ X) [Proper f] [Surjective f] :
-    PhCovering (fun _ : PUnit ↦ Y) (fun _ ↦ f) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

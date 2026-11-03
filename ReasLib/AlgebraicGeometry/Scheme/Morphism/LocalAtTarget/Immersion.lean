@@ -18,10 +18,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.IsImmersion
 
-/-- Immersions of schemes are local on the target for the fppf precoverage. -/
-instance isLocalAtTargetFppf :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.IsImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fppfPrecoverage := sorry
-
 end AlgebraicGeometry.IsImmersion

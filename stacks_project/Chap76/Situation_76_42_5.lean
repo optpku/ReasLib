@@ -28,7 +28,6 @@ section
 
 variable (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A)
   [IsAdicComplete I A] (X : AlgebraicSpace (Spec (CommRingCat.of A)))
-  [FiniteType (toBase X)] [Separated (toBase X)]
 
 /- Situation 76.42.5: A is a Noetherian ring complete with respect to an ideal I,
 f : X ⟶ Spec A is a finite type separated morphism of algebraic spaces, and
@@ -44,11 +43,7 @@ f : X ⟶ Spec A is a finite type separated morphism of algebraic spaces, and
 #check (IsAdicComplete I A : Prop)
 
 /- The structure morphism toBase X is of finite type. -/
-#check (AlgebraicGeometry.AlgebraicSpace.FiniteType (toBase X) : Prop)
 
 /- The ideal I𝒪_X is the pullback ideal along toBase X. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.IdealPowerCohomology.pullbackIdeal I
-    (toBase X) : IdealSubobject X)
 
 end

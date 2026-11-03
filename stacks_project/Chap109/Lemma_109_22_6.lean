@@ -32,18 +32,6 @@ namespace Curves
 
 /- Lemma 109.22.6: the structure morphisms of the stable moduli stack and its
 genus-`g` loci, for `2 ≤ g`, are smooth, also after base change to a scheme. -/
-@[stacks 0E79] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instSmooth_stable :
-    ∀ (S : Scheme.{u}),
-    CohStack.Hom.Smooth
-      (inclusionOf (stable S) ≫ CohStack.toIdentitySlice (toGroupoids S)))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instSmooth_stableOfGenus :
-    ∀ (g : ℕ) (S : Scheme.{u}) [Fact (2 ≤ g)],
-    CohStack.Hom.Smooth
-      (inclusionOf (stableOfGenus g S) ≫
-        CohStack.toIdentitySlice (toGroupoids S)))
 
 end Curves
 end Spaces

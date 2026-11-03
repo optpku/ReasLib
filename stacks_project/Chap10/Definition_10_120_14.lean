@@ -31,7 +31,4 @@ formulation is the reusable `IsDedekindDomainByFactorization` owner.  Its two cl
 #check @Ideal.IsPrimeFactorization
 @[stacks 034W "unique prime factorization predicate"]
 #check @Ideal.HasUniquePrimeFactorization
-@[stacks 034W "Dedekind factorization owner"]
-#check @IsDedekindDomain.hasUniquePrimeFactorization
-@[stacks 034W "factorization characterization"]
-#check @isDedekindDomain_iff_isDedekindDomainByFactorization
+

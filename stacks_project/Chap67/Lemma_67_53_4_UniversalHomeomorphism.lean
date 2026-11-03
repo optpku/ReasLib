@@ -13,6 +13,3 @@ characterization of the topology on algebraic-space points. -/
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.UniversalHomeomorphism :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}},
-    CategoryTheory.MorphismProperty (AlgebraicGeometry.AlgebraicSpace S))

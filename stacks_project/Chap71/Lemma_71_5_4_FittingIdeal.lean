@@ -18,11 +18,3 @@ mathematical owners.
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.existsEtaleGeneratedBy :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X : AlgebraicGeometry.AlgebraicSpace S},
-    X.Modules → AlgebraicGeometry.AlgebraicSpace.Points X → ℕ → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.fittingIdealStalkIdeal :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X : AlgebraicGeometry.AlgebraicSpace S}
-    (F : X.Modules) (r : ℕ) (xbar : AlgebraicGeometry.AlgebraicSpace.GeometricPoint X),
-    Ideal (AlgebraicGeometry.AlgebraicSpace.etaleLocalRing X xbar))

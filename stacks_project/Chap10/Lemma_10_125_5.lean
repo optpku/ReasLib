@@ -19,5 +19,3 @@ import StacksCheckRecall
 The reusable polynomial-algebra dimension bound is owned by ReasLib.
 -/
 
-@[stacks 00QG]
-#check @Algebra.QuasiFinite.ringKrullDim_le_of_mvPolynomial

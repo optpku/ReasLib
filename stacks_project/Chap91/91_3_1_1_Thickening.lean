@@ -19,8 +19,3 @@ open CategoryTheory
 
 universe u
 
-#check (AlgebraicGeometry.RingedSpace.isThickening_iff :
-  {X X' : AlgebraicGeometry.RingedSpace.{u}} → (i : X ⟶ X') →
-    AlgebraicGeometry.RingedSpace.IsThickening i ↔
-      IsIso i.hom.base ∧ TopCat.Presheaf.IsLocallySurjective i.hom.c ∧
-        (AlgebraicGeometry.RingedSpace.Hom.kernelIdealSubobject i).IsLocallyNilpotent)

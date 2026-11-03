@@ -23,10 +23,4 @@ universe u v
 
 namespace AlgebraicGeometry.FppfCover
 
-/-- A member of an fppf cover followed by a locally finite type morphism is locally
-of finite type. -/
-theorem locallyOfFiniteType_comp {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (𝒰 : FppfCover.{u, v} X) (i : 𝒰.I₀) :
-    LocallyOfFiniteType (𝒰.f i ≫ f) := sorry
-
 end AlgebraicGeometry.FppfCover

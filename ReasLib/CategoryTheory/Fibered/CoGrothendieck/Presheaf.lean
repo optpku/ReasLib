@@ -44,23 +44,6 @@ def groupoidPresheafProjection (F : 𝒞ᵒᵖ ⥤ Grpd.{v₂, w}) :
 
 namespace groupoidPresheafProjection
 
-/-- The canonical projection associated to a strict presheaf of groupoids is fibred in
-groupoids. -/
-@[stacks 0049 "groupoid presheaf projection is fibred in groupoids"]
-instance inGroupoids
-    (F : 𝒞ᵒᵖ ⥤ Grpd.{v₂, w}) :
-    Functor.IsFibered.InGroupoids (groupoidPresheafProjection F) :=
-  letI (U : LocallyDiscrete 𝒞ᵒᵖ) :
-      Groupoid (((F ⋙ Grpd.forgetToCat).toPseudofunctor').obj U) :=
-    Grpd.str' (F.obj U.as)
-  have hGroupoid : ∀ U : LocallyDiscrete 𝒞ᵒᵖ,
-      IsGroupoid (((F ⋙ Grpd.forgetToCat).toPseudofunctor').obj U) := by
-    intro U
-    change IsGroupoid (F.obj U.as : Type _)
-    infer_instance
-  letI := hGroupoid
-  forgetInGroupoids ((F ⋙ Grpd.forgetToCat).toPseudofunctor')
-
 end groupoidPresheafProjection
 
 end CategoryTheory.Pseudofunctor.CoGrothendieck

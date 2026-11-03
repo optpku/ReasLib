@@ -23,8 +23,6 @@ leaf and recalled here.
 
 /- Lemma 10.63.19: if `R` is Noetherian, then the canonical map from `M` to the product of its
 localizations at the associated primes of `M` is injective. -/
-@[stacks 0311]
-#check @associatedPrimes.localizationProduct_injective
 
 @[stacks 0311 "associated-prime index"]
 #check @associatedPrimes

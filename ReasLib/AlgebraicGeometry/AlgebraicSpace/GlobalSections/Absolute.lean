@@ -26,32 +26,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The absolute canonical morphism `X ⟶ Spec Γ(X, 𝒪_X)`, obtained by extending
-the graph `toSpecGamma X` to `Spec ℤ` and projecting onto the spectrum. -/
-def toSpecA {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    extendBase (specULiftZIsTerminal.from S) X ⟶
-      ofOver (overSpecZ (Spec (globalSectionsRing X))) :=
-  NatTrans.vcomp
-    (extendBasePresheafMap (specULiftZIsTerminal.from S) (toSpecGamma X))
-    (NatTrans.vcomp
-      (extendBasePresheafYonedaIso (specULiftZIsTerminal.from S) (specGammaOver X)).hom
-      (ofOverMap
-        ((Over.mapPullbackAdj (specULiftZIsTerminal.from S)).counit.app
-          (overSpecZ (Spec (globalSectionsRing X))))))
-
-/-- `toSpecA X` is the extended graph `toSpecGamma X` followed by the counit
-projection onto `Spec (globalSectionsRing X)`. -/
-theorem toSpecA_eq {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    toSpecA X =
-      NatTrans.vcomp
-        (extendBasePresheafMap (specULiftZIsTerminal.from S) (toSpecGamma X))
-        (NatTrans.vcomp
-          (extendBasePresheafYonedaIso (specULiftZIsTerminal.from S) (specGammaOver X)).hom
-          (ofOverMap
-            ((Over.mapPullbackAdj (specULiftZIsTerminal.from S)).counit.app
-              (overSpecZ (Spec (globalSectionsRing X)))))) :=
-  rfl
-
 /-- The morphism `Spec R' ⟶ Spec R` of algebraic spaces over `Spec ℤ` induced
 by a ring map `R ⟶ R'`. -/
 def specMapSpecZ {R R' : CommRingCat.{u}} (φ : R ⟶ R') :

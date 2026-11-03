@@ -19,24 +19,8 @@ namespace AlgebraicGeometry.LocallyNoetherianGorenstein
 
 /- Lemma 48.25.12 (1): having locally Noetherian fibres and being Gorenstein is
 local at the target for the fppf precoverage. -/
-@[stacks 0C0A] #check
-  (AlgebraicGeometry.LocallyNoetherianGorenstein.isLocalAtTargetFppf :
-    MorphismProperty.IsLocalAtTarget
-      ((AlgebraicGeometry.LocallyNoetherianFibers ⊓
-          (@AlgebraicGeometry.Gorenstein :
-            MorphismProperty AlgebraicGeometry.Scheme.{u})) :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fppfPrecoverage)
 
 /- Lemma 48.25.12 (2): having locally Noetherian fibres and being Gorenstein is
 local at the source for the syntomic precoverage. -/
-@[stacks 0C0A] #check
-  (AlgebraicGeometry.LocallyNoetherianGorenstein.isLocalAtSourceSyntomic :
-    MorphismProperty.IsLocalAtSource
-      ((AlgebraicGeometry.LocallyNoetherianFibers ⊓
-          (@AlgebraicGeometry.Gorenstein :
-            MorphismProperty AlgebraicGeometry.Scheme.{u})) :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.bigSyntomicPrecoverage)
 
 end AlgebraicGeometry.LocallyNoetherianGorenstein

@@ -18,8 +18,4 @@ universe u
 separated morphism of finite type. If `X` has finitely many irreducible components, then there is
 a Chow modification of `f` whose proper surjective morphism is an isomorphism over a dense open
 of `X`. -/
-@[stacks 0203] #check
-  (AlgebraicGeometry.ChowLemmaModification.exists_of_separated_finiteType_of_finite_irreducibleComponents :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S]
-      [IsSeparated f] [Scheme.Hom.FiniteType f] [Finite (irreducibleComponents X)],
-      Nonempty (AlgebraicGeometry.ChowLemmaModification f))
+

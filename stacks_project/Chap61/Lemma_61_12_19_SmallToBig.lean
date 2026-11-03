@@ -25,11 +25,3 @@ universe u
     Sheaf (Scheme.proetaleTopology.{u}.over S) (Type (u + 1)) ⥤
       Sheaf (AlgebraicGeometry.Scheme.ProEt.topology T) (Type (u + 1)))
 
-#check (AlgebraicGeometry.Scheme.ProEt.SmallToBig.inverseImage_obj_obj :
-    ∀ {S T : Scheme.{u}} (f : T ⟶ S)
-    (𝒢 : Sheaf (Scheme.proetaleTopology.{u}.over S) (Type (u + 1)))
-    (U : T.ProEt),
-    ((AlgebraicGeometry.Scheme.ProEt.SmallToBig.inverseImage f).obj 𝒢).1.obj
-        (Opposite.op U) =
-      𝒢.1.obj (Opposite.op
-        ((AlgebraicGeometry.Scheme.ProEt.SmallToBig.relocalizationFunctor f).obj U)))

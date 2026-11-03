@@ -17,13 +17,4 @@ universe u
 has not yet been defined at this point. Smoothness is another omitted property, and there are
 many more such properties. In particular, the canonical projection from projective space over a
 scheme to that scheme is of finite type and smooth. -/
-@[stacks 01NI] #check
-  (AlgebraicGeometry.ProjectiveSpace.toBase_finiteType :
-    ∀ (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}),
-      AlgebraicGeometry.Scheme.Hom.FiniteType
-        (AlgebraicGeometry.ProjectiveSpace.toBase n S))
 
-#check
-  (AlgebraicGeometry.ProjectiveSpace.toBase_smooth :
-    ∀ (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}),
-      AlgebraicGeometry.Smooth (AlgebraicGeometry.ProjectiveSpace.toBase n S))

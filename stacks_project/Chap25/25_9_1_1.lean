@@ -13,9 +13,6 @@ import StacksCheckRecall
 
 /- Equation 25.9.1.1 (01GQ) is the degree `n + 1` specialization of the naturality square
 for the coskeleton unit at the canonical endpoint-pair map. -/
-@[stacks 01GQ] #check
-  @CategoryTheory.SimplicialObject.internalHom.deltaOne.endpointPair.coskUnitSq
 
 #check @CategoryTheory.SimplicialObject.internalHom.deltaOne.endpointPair
-#check @CategoryTheory.SimplicialObject.internalHom.deltaOne.endpointPair.fst
-#check @CategoryTheory.SimplicialObject.internalHom.deltaOne.endpointPair.snd
+

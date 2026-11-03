@@ -24,18 +24,4 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}}
 
-/-- Transport from fppf modules to modules on the associated étale ringed site. -/
-abbrev toEtaleRingedModules (X : GroupoidsOver S) :
-    RingedSite.ModuleCat.{u} (fppfRingedSite X) ⥤
-      SheafOfModules.{u} (etaleRingedSite X).structureSheaf :=
-  toEtaleModules X
-
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.restrict :
-  ∀ {S : Scheme.{u}} {F : AlgebraicSpace S} {X : GroupoidsOver S}
-    (e : F.toGroupoids ≌ X), QCoh X ⥤ AlgebraicSpace.QCoh F)
-
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.piStar :
-  ∀ {S : Scheme.{u}} {F : AlgebraicSpace S} {X : GroupoidsOver S}
-    (e : F.toGroupoids ≌ X), AlgebraicSpace.QCoh F ⥤ QCoh X)
-
 end AlgebraicGeometry.GroupoidsOver

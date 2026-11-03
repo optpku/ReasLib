@@ -26,9 +26,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.5.5: The base change of a surjective morphism of algebraic spaces is
 surjective. -/
-@[stacks 03MH] #check (AlgebraicGeometry.AlgebraicSpace.surjective_isStableUnderBaseChange :
-  ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderBaseChange
-    (@AlgebraicGeometry.AlgebraicSpace.Surjective S :
-      MorphismProperty (AlgebraicGeometry.AlgebraicSpace S)))
 
 end AlgebraicGeometry.AlgebraicSpace

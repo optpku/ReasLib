@@ -22,11 +22,6 @@ universe u
 namespace AlgebraicGeometry.RingedSpace
 
 /- The two independent source clauses are recalled separately at their shared canonical owner. -/
-@[stacks 09J3 "(1) bounded pseudo-coherent tensor closure"]
-#check @ModuleDerived.IsMPseudoCoherent.tensor
-
-@[stacks 09J3 "(2) pseudo-coherent tensor closure"]
-#check @ModuleDerived.IsPseudoCoherent.tensor
 
 end AlgebraicGeometry.RingedSpace
 

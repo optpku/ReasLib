@@ -39,18 +39,4 @@ abbrev satisfiesAffineFaithfullyFlatSingletonSheafProperty
   ∀ {U V : Scheme.{u}} (f : V ⟶ U) [IsAffine U] [IsAffine V] [Flat f] [Surjective f],
     satisfiesSheafPropertyForFamily F (fun _ : Unit ↦ V) (fun _ ↦ f)
 
-/-- Assuming Zariski descent, descent for every finite standard fpqc cover is
-equivalent to descent for every faithfully flat map between affine schemes. -/
-theorem satisfiesStandardFpqcSheafProperty_iff_affineFaithfullyFlatSingleton
-    (F : Scheme.{u}ᵒᵖ ⥤ Type v) (hzar : satisfiesZariskiSheafProperty F) :
-    satisfiesStandardFpqcSheafProperty F ↔
-      satisfiesAffineFaithfullyFlatSingletonSheafProperty F := sorry
-
-/-- The canonical fpqc sheaf condition is equivalent to the Zariski sheaf
-condition together with descent for every finite standard fpqc cover. -/
-theorem satisfiesFpqcSheafProperty_iff_zariski_and_standardFpqc
-    (F : Scheme.{u}ᵒᵖ ⥤ Type v) :
-    satisfiesFpqcSheafProperty F ↔
-      satisfiesZariskiSheafProperty F ∧ satisfiesStandardFpqcSheafProperty F := sorry
-
 end AlgebraicGeometry

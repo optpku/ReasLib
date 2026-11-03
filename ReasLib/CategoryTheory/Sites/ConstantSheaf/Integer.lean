@@ -63,34 +63,6 @@ noncomputable def globalSectionsEquivConstantIntegerSheafHomOnSite
     ((constantSheafΓAdj J AddCommGrpCat.{w}).homEquiv
       (AddCommGrpCat.of (ULift.{w} ℤ)) F).symm
 
-/-- The global-sections-to-Hom equivalence for the constant integer sheaf is natural in the
-sheaf variable. -/
-theorem globalSectionsEquivConstantIntegerSheafHomOnSite_naturality
-    {F G : Sheaf J AddCommGrpCat.{w}} (f : F ⟶ G)
-    (x : (Γ J AddCommGrpCat.{w}).obj F) :
-    globalSectionsEquivConstantIntegerSheafHomOnSite J G
-        ((Γ J AddCommGrpCat.{w}).map f x) =
-      globalSectionsEquivConstantIntegerSheafHomOnSite J F x ≫ f := sorry
-
-/-- Global sections of an additive sheaf identify additively with morphisms from the constant
-integer sheaf. -/
-noncomputable def globalSectionsAddEquivConstantIntegerSheafHomOnSite
-    [Preadditive (Sheaf J AddCommGrpCat.{w})]
-    (F : Sheaf J AddCommGrpCat.{w}) :
-    (Γ J AddCommGrpCat.{w}).obj F ≃+ (constantIntegerSheaf J ⟶ F) where
-  toEquiv := globalSectionsEquivConstantIntegerSheafHomOnSite J F
-  map_add' := sorry
-
-/-- The additive global-sections-to-Hom equivalence for the constant integer sheaf is natural in
-the sheaf variable. -/
-theorem globalSectionsAddEquivConstantIntegerSheafHomOnSite_naturality
-    [Preadditive (Sheaf J AddCommGrpCat.{w})]
-    {F G : Sheaf J AddCommGrpCat.{w}} (f : F ⟶ G)
-    (x : (Γ J AddCommGrpCat.{w}).obj F) :
-    globalSectionsAddEquivConstantIntegerSheafHomOnSite J G
-        ((Γ J AddCommGrpCat.{w}).map f x) =
-      globalSectionsAddEquivConstantIntegerSheafHomOnSite J F x ≫ f := sorry
-
 /-- The global section of the constant integer sheaf corresponding to `1 : ℤ`. -/
 noncomputable def constantIntegerSheafGlobalSection :
     (Γ J AddCommGrpCat.{w}).obj (constantIntegerSheaf J) :=
@@ -102,13 +74,6 @@ object of the site. -/
 noncomputable def constantIntegerSheafOne (U : Cᵒᵖ) :
     (constantIntegerSheaf J).obj.obj U :=
   ΓRes (constantIntegerSheaf J) U (constantIntegerSheafGlobalSection J)
-
-/-- The distinguished local section `1` of the constant integer sheaf is compatible with
-restriction. -/
-theorem constantIntegerSheafOne_naturality
-    {U V : Cᵒᵖ} (f : U ⟶ V) :
-    (constantIntegerSheaf J).obj.map f (constantIntegerSheafOne J U) =
-      constantIntegerSheafOne J V := sorry
 
 end Sheaf
 

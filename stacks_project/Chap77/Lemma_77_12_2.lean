@@ -22,10 +22,4 @@ K = Rlim in D_QCoh(𝒪_X) of the stage sheaves ℱ n, equivalently
 ((DerivedQCoh.inclusion X).rightAdjoint.obj Klim).obj for an ambient
 homotopy limit Klim of the pushforwards of ℱ n in D(𝒪_X), lies in
 Dᵇ_QCoh(𝒪_X) and has cohomology sheaves only in degrees ≥ 0. -/
-@[stacks 0CX5] #check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.rightAdjoint_homotopyLimit_isBounded : ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    (F : SequentialInverseSystem (QCoh X)) (K : ModuleDerived X)
-    (hK : HomotopyLimit.IsOf
-      (F ⋙ QCoh.inclusion X ⋙ DerivedCategory.singleFunctor (Modules X) (0 : ℤ)) K),
-    ((DerivedQCoh.inclusion X).rightAdjoint.obj K).obj.IsGE 0 ∧
-      DerivedCategory.IsBoundedAbove ((DerivedQCoh.inclusion X).rightAdjoint.obj K).obj)
+

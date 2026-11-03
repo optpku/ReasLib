@@ -17,10 +17,4 @@ universe u
 
 /- Lemma 87.34.6: formal algebraic spaces representably étale over a formal space
 are equivalent to algebraic spaces étale over its reduction. -/
-@[stacks 0DEG] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.ReductionData.spacesEtaleEquiv :
-    ∀ {S : Scheme.{u}} {X : (Over S)ᵒᵖ ⥤ Type u}
-      [AlgebraicGeometry.FormalAlgebraicSpace.IsFormalAlgebraicSpace X]
-      (R : AlgebraicGeometry.FormalAlgebraicSpace.ReductionData X),
-      AlgebraicGeometry.FormalAlgebraicSpace.EtaleOver X ≌
-        AlgebraicGeometry.AlgebraicSpace.spacesEtaleSite R.space)
+

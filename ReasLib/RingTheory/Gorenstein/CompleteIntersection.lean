@@ -18,9 +18,4 @@ namespace RingHom.IsLocalCompleteIntersection
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B]
 
-/-- A local complete-intersection homomorphism from a Gorenstein ring has Gorenstein target. -/
-@[stacks 0DWA]
-theorem isGorensteinRing [IsGorensteinRing A] {f : A →+* B}
-    (h : f.IsLocalCompleteIntersection) : IsGorensteinRing B := sorry
-
 end RingHom.IsLocalCompleteIntersection

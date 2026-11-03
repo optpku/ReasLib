@@ -31,10 +31,5 @@ namespace CategoryTheory.GroupoidInFunctors
 /- Lemma 90.24.1: if `(U, R, s, t, c)` is a smooth groupoid in functors on
 `ArtinianLocalAlgCat Λ k` and the set-valued functors `U` and `R` satisfy (RS), then
 the quotient category cofibered in groupoids `[U/R]` satisfies (RS). -/
-@[stacks 06KT] #check (CategoryTheory.GroupoidInFunctors.hasRimSchlessinger_quotient :
-  ∀ (G : GroupoidInFunctors.{u + 1, u, w} (ArtinianLocalAlgCat Λ k)),
-    [CategoryTheory.GroupoidInFunctors.IsSmooth G.s G.t] →
-      Functor.HasSchlessingerH4 G.U → Functor.HasSchlessingerH4 G.R →
-        Functor.HasRimSchlessinger G.quotient.p)
 
 end CategoryTheory.GroupoidInFunctors

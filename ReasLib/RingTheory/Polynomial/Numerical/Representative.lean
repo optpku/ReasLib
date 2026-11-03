@@ -25,19 +25,4 @@ universe u
 
 namespace IsNumericalPolynomial
 
-/-- A numerical polynomial with values in a characteristic-zero field has a polynomial
-representative on the integer tail. -/
-@[stacks 00JX "characteristic-zero polynomial representative"]
-theorem exists_eventuallyEqInt_polynomial {F : Type u} [Field F] [CharZero F]
-    {f : ℤ → F} (hf : IsNumericalPolynomial f) :
-    ∃ P : Polynomial F, P.EventuallyEqInt f := sorry
-
-/-- A numerical polynomial with values in a characteristic-zero field has a polynomial
-representative on the natural-number tail. -/
-@[stacks 00JX "natural-tail polynomial representative"]
-theorem exists_eventuallyEqNat_polynomial {F : Type u} [Field F] [CharZero F]
-    {f : ℕ → F}
-    (hf : IsNumericalPolynomial (fun n : ℤ ↦ f n.toNat)) :
-    ∃ P : Polynomial F, P.EventuallyEqNat f := sorry
-
 end IsNumericalPolynomial

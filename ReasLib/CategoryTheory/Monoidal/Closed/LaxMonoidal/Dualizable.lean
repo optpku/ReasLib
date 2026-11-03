@@ -32,10 +32,4 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 variable {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
 variable (F : C ⥤ D) [F.Monoidal]
 
-/-- A strong monoidal functor preserves the internal Hom out of a right-dualizable object. -/
-@[stacks 0GM7 "generic dualizable criterion"]
-theorem isIso_of_isRightDualizable {X : C} [Closed X] [Closed (F.obj X)]
-    (hX : IsRightDualizable X) (Y : C) :
-    IsIso (comparison F X Y) := sorry
-
 end CategoryTheory.Functor.LaxMonoidal.InternalHom

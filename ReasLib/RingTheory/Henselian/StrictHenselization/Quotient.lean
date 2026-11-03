@@ -33,12 +33,4 @@ namespace IsStrictHenselizationOf
 variable {R Rsh : Type u} [CommRing R] [IsLocalRing R]
 variable [CommRing Rsh] [Algebra R Rsh] [IsStrictHenselizationOf R Rsh]
 
-/-- Tag `05WS`: quotienting a chosen strict henselization by the image of a
-proper base ideal yields a strict henselization of the base quotient. -/
-@[stacks 05WS "strict henselization proper quotient"]
-theorem quotient
-    (I : Ideal R) (hI : I ≠ ⊤) :
-    let _ : IsLocalRing (R ⧸ I) := IsLocalRing.quotient I hI
-    IsStrictHenselizationOf (R ⧸ I) (Rsh ⧸ Ideal.map (algebraMap R Rsh) I) := sorry
-
 end IsStrictHenselizationOf

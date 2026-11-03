@@ -23,17 +23,3 @@ universe u
 
 open Scheme.Hom.CyclesOnFibers
 
-#check (AlgebraicGeometry.Scheme.Hom.CyclesOnFibers.Proper :
-  ∀ {X S : Scheme.{u}} {f : X ⟶ S} [LocallyOfFiniteType f] {r : ℕ},
-    Scheme.Hom.CyclesOnFibers f r → Prop)
-
-#check (AlgebraicGeometry.Scheme.Hom.CyclesOnFibers.proper_iff :
-  ∀ {X S : Scheme.{u}} {f : X ⟶ S} [LocallyOfFiniteType f] {r : ℕ}
-    (α : Scheme.Hom.CyclesOnFibers f r),
-    Proper α ↔ ∃ W : TopologicalSpace.Closeds X,
-      support α ⊆ W ∧ ClosedSubset.IsProperOver f W)
-
-#check (AlgebraicGeometry.Scheme.Hom.CyclesOnFibers.proper_of_subset :
-  ∀ {X S : Scheme.{u}} {f : X ⟶ S} [LocallyOfFiniteType f] {r : ℕ}
-    (α : Scheme.Hom.CyclesOnFibers f r) (W : TopologicalSpace.Closeds X),
-    support α ⊆ W → ClosedSubset.IsProperOver f W → Proper α)

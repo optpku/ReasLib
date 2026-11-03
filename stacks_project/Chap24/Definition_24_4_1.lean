@@ -42,9 +42,6 @@ for the degree-zero identity of 𝒜. -/
 #check (SheafOfModules.RingedSite.GradedModuleSheaf.moduleCategory 𝒜 :
   Type (max (u + 1) (v + 1)))
 
-#check (SheafOfModules.RingedSite.GradedModuleSheaf.instCategory 𝒜 :
-  Category.{max u v} (SheafOfModules.RingedSite.GradedModuleSheaf 𝒜))
-
 end
 
 end SheafOfModules.RingedSite

@@ -45,12 +45,6 @@ noncomputable def iso (k : ℕ) :
     Functor.isoWhiskerLeft (single A (ComplexShape.down ℕ) k) equivalence.counitIso ≪≫
       Functor.rightUnitor _
 
-/-- The component of the normalized Moore comparison is the Dold-Kan counit component. -/
-@[simp, stacks 0199 "d₀-oriented Eilenberg-MacLane normalized Moore comparison component formula"]
-theorem iso_app (k : ℕ) (X : A) :
-    (iso (A := A) k).app X =
-      equivalence.counitIso.app ((single A (ComplexShape.down ℕ) k).obj X) := sorry
-
 /-- Degree `k` of the normalized Moore complex of `K(B, k)` is canonically isomorphic to `B`. -/
 @[stacks 0199 "normalized Moore complex of an Eilenberg-MacLane object"]
 noncomputable def objIso (B : A) (k : ℕ) :
@@ -58,49 +52,5 @@ noncomputable def objIso (B : A) (k : ℕ) :
   (HomologicalComplex.eval A (ComplexShape.down ℕ) k).mapIso
       ((iso (A := A) k).app B) ≪≫
     singleObjXSelf (ComplexShape.down ℕ) k B
-
-/-- The degree-`k` normalized Moore comparisons are natural in the coefficient object. -/
-@[stacks 0199 "normalized Moore degree comparison naturality"]
-theorem objIso.hom_naturality (k : ℕ) {B D : A} (f : B ⟶ D) :
-    ((eilenbergMacLane.functor k ⋙
-        AlgebraicTopology.normalizedMooreComplex A).map f).f k ≫
-          (objIso D k).hom =
-      (objIso B k).hom ≫ f := sorry
-
-/-- The inverse degree-`k` normalized Moore comparisons are natural in the coefficient
-object. -/
-@[stacks 0199 "inverse normalized Moore degree comparison naturality"]
-theorem objIso.inv_naturality (k : ℕ) {B D : A} (f : B ⟶ D) :
-    f ≫ (objIso D k).inv =
-      (objIso B k).inv ≫
-        ((eilenbergMacLane.functor k ⋙
-          AlgebraicTopology.normalizedMooreComplex A).map f).f k := sorry
-
-/-- Degree `k` of the normalized Moore complex of the Eilenberg-MacLane functor is naturally
-isomorphic to the identity functor. -/
-@[stacks 0199 "functorial degreewise normalized Moore comparison"]
-noncomputable def evalIso (k : ℕ) :
-    (eilenbergMacLane.functor k ⋙ AlgebraicTopology.normalizedMooreComplex A) ⋙
-        HomologicalComplex.eval A (ComplexShape.down ℕ) k ≅ 𝟭 A :=
-  NatIso.ofComponents (fun B ↦ objIso B k) (fun f ↦ objIso.hom_naturality k f)
-
-/-- The component of the degreewise normalized Moore comparison is `objIso`. -/
-@[simp, stacks 0199 "degreewise normalized Moore comparison component formula"]
-theorem evalIso_app (k : ℕ) (B : A) :
-    (evalIso (A := A) k).app B = objIso B k := sorry
-
-/-- Away from degree `k`, evaluation of the normalized Moore complex of the
-Eilenberg-MacLane functor is the zero functor. -/
-@[stacks 0199 "functorial off-degree normalized Moore vanishing"]
-theorem isZero_comp_eval (k i : ℕ) (h : i ≠ k) :
-    IsZero
-      ((eilenbergMacLane.functor k ⋙ AlgebraicTopology.normalizedMooreComplex A) ⋙
-        HomologicalComplex.eval A (ComplexShape.down ℕ) i) := sorry
-
-/-- Away from degree `k`, the normalized Moore complex of `K(B, k)` vanishes. -/
-@[stacks 0199 "off-degree normalized Moore vanishing"]
-theorem isZero (B : A) (k i : ℕ) (h : i ≠ k) :
-    IsZero (((AlgebraicTopology.normalizedMooreComplex A).obj
-      (eilenbergMacLane B k)).X i) := sorry
 
 end CategoryTheory.SimplicialObject.eilenbergMacLane.normalizedMoore

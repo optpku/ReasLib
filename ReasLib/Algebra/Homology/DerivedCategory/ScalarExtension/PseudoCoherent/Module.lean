@@ -33,12 +33,6 @@ namespace CategoryTheory.ModuleCat.IsMPseudoCoherent
 
 variable {R : Type uR} {S : Type uS} [CommRing R] [CommRing S]
 
-/-- Lemma 15.65.13 (1): flat extension of scalars preserves `m`-pseudo-coherent modules. -/
-@[stacks 066C "(1), flat extension preserves m-pseudo-coherence"]
-theorem extension_of_flat
-    {M : ModuleCat.{v, uR} R} {m : ℤ} (hM : M.IsMPseudoCoherent m)
-    (σ : R →+* S) (hσ : σ.Flat) :
-    ((ModuleCat.extendScalars.{uR, uS, v} σ).obj M).IsMPseudoCoherent m := sorry
 -- Proof strategy: identify ordinary extension of the degree-zero module with derived extension
 -- using flatness of `σ`, then apply `DerivedCategory.IsMPseudoCoherent.extension`.
 
@@ -48,12 +42,6 @@ namespace CategoryTheory.ModuleCat.IsPseudoCoherent
 
 variable {R : Type uR} {S : Type uS} [CommRing R] [CommRing S]
 
-/-- Lemma 15.65.13 (2): flat extension of scalars preserves pseudo-coherent modules. -/
-@[stacks 066C "(2), flat extension preserves pseudo-coherence"]
-theorem extension_of_flat
-    {M : ModuleCat.{v, uR} R} (hM : M.IsPseudoCoherent)
-    (σ : R →+* S) (hσ : σ.Flat) :
-    ((ModuleCat.extendScalars.{uR, uS, v} σ).obj M).IsPseudoCoherent := sorry
 -- Proof strategy: use the flat comparison between ordinary and derived extension and apply
 -- `DerivedCategory.IsPseudoCoherent.extension`.
 

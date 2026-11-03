@@ -29,22 +29,4 @@ namespace AlgebraicGeometry.Scheme.ProjectiveBundle
 
 variable {X P : Scheme.{u}} {ℰ : X.Modules} [ℰ.IsQuasicoherent]
 
-/-- For a lift to a represented projective bundle, the kernel-tensor-inverse object of the
-classified quotient is isomorphic to the conormal sheaf of the induced base-change section. -/
-theorem liftConormal_isIsomorphic
-    {T : Scheme.{u}} [HasZeroMorphisms T.Modules] [HasKernels T.Modules]
-    (π : P ⟶ X) (hπ : Representation π ℰ) (f : T ⟶ X) (σ : Lift π f) :
-    IsIsomorphic
-      (CategoryTheory.InvertibleQuotient.conormalObject (hπ.liftSourceQuotient f σ))
-      (Scheme.Hom.conormalSheaf σ.baseChangeSection) := sorry
-
-/-- The kernel of the quotient classified by a projective-bundle section, tensored with the
-chosen tensor inverse of its target, is isomorphic to the conormal sheaf of the section. -/
-theorem sectionConormal_isIsomorphic
-    [HasZeroMorphisms X.Modules] [HasKernels X.Modules]
-    (π : P ⟶ X) (hπ : Representation π ℰ) (σ : Lift π (𝟙 X)) :
-    IsIsomorphic
-      (CategoryTheory.InvertibleQuotient.conormalObject (sectionQuotient π hπ σ))
-      (Scheme.Hom.conormalSheaf σ.hom) := sorry
-
 end AlgebraicGeometry.Scheme.ProjectiveBundle

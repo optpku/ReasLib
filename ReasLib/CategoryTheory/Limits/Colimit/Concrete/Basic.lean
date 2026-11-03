@@ -28,17 +28,4 @@ namespace CategoryTheory.Limits
 variable {J : Type uJ} [Category.{vJ} J]
 variable {C : Type uC} [Category.{vC} C]
 
-/-- Every underlying element of the point of a colimit cocone preserved by
-`U : C ⥤ Type w` has a representative at one of the diagram stages. -/
-theorem IsColimit.exists_ι_preimage (U : C ⥤ Type w) (B : J ⥤ C)
-    {c : Cocone B} (hc : IsColimit c) [PreservesColimit B U]
-    (x : U.obj c.pt) :
-    ∃ (j : J) (y : U.obj (B.obj j)), U.map (c.ι.app j) y = x := sorry
-
-/-- Every underlying element of a colimit preserved by `U : C ⥤ Type w` has a stage
-representative. -/
-theorem exists_colimit_ι_preimage (U : C ⥤ Type w) (B : J ⥤ C) [HasColimit B]
-    [PreservesColimit B U] (x : U.obj (colimit B)) :
-    ∃ (j : J) (y : U.obj (B.obj j)), U.map (colimit.ι B j) y = x := sorry
-
 end CategoryTheory.Limits

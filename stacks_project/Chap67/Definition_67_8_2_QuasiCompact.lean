@@ -25,19 +25,6 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace Limits Mo
 universe u
 
 #check (@quasiCompactSource : {S : Scheme.{u}} → MorphismProperty (AlgebraicSpace S))
-#check (quasiCompactSource_iff : {S : Scheme.{u}} → {X Y : AlgebraicSpace S} → (f : X ⟶ Y) →
-  quasiCompactSource f ↔ (IsQuasiCompact Y → IsQuasiCompact X))
+
 #check (QuasiCompact : {S : Scheme.{u}} → {X Y : AlgebraicSpace S} → (X ⟶ Y) → Prop)
-#check (QuasiCompact.id : {S : Scheme.{u}} → {X : AlgebraicSpace S} → QuasiCompact (𝟙 X))
-#check (QuasiCompact.of_isIso : {S : Scheme.{u}} → {X Y : AlgebraicSpace S} → (f : X ⟶ Y) →
-  [IsIso f] → QuasiCompact f)
-#check (QuasiCompact.spec : {S : Scheme.{u}} → {X Y Z P : AlgebraicSpace S} →
-  {f : X ⟶ Y} → {g : Z ⟶ Y} → {pZ : P ⟶ Z} → {pX : P ⟶ X} →
-  [QuasiCompact f] → [IsQuasiCompact Z] → IsPullback pZ pX g f → IsQuasiCompact P)
-#check (QuasiCompact.isQuasiCompact : {S : Scheme.{u}} → {X Y : AlgebraicSpace S} → (f : X ⟶ Y) →
-  [QuasiCompact f] → [IsQuasiCompact Y] → IsQuasiCompact X)
-#check (quasiCompact_iff_universally : {S : Scheme.{u}} → {X Y : AlgebraicSpace S} → (f : X ⟶ Y) →
-  QuasiCompact f ↔ universally quasiCompactSource f)
-#check (instIsQuasiCompact_pullback : {S : Scheme.{u}} → {X Y Z : AlgebraicSpace S} →
-  (f : X ⟶ Y) → (g : Z ⟶ Y) → [QuasiCompact f] → [IsQuasiCompact Z] → [HasPullback f g] →
-  IsQuasiCompact (pullback f g))
+

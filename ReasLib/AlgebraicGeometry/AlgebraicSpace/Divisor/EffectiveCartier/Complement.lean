@@ -26,12 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsEffectiveCartierDivisor
 
-/-- The inclusion of the open complement of an effective Cartier divisor on an
-algebraic space is scheme-theoretically dense. -/
-instance schemeTheoreticallyDense_closedImmersionComplementι
-    {S : Scheme.{u}} {D X : AlgebraicSpace S} (i : D ⟶ X)
-    [IsEffectiveCartierDivisor i] :
-    IsSchemeTheoreticallyDense (closedImmersionComplementι i) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.IsEffectiveCartierDivisor

@@ -32,11 +32,5 @@ algebraic spaces over `S`. Let `n : ℕ`. Assume `f` is locally of finite
 presentation. The set `W_n` of Lemma 67.34.4, consisting of the points of
 `Points X` at which the relative dimension of `f` is at most `n`, is
 retrocompact in the canonical topology on `Points X`. -/
-@[stacks 04NU] #check
-  (AlgebraicGeometry.AlgebraicSpace.isRetrocompact_fiberDimensionLELocus :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [LocallyOfFinitePresentation f] (n : ℕ) {τ : TopologicalSpace (Points X)}
-      (hτ : IsPointsTopology X τ),
-      @IsRetrocompact (Points X) τ (fiberDimensionLELocus f n))
 
 end AlgebraicGeometry.AlgebraicSpace

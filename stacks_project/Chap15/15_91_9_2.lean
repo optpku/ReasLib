@@ -30,9 +30,5 @@ variable (M : Type u) [AddCommGroup M] [Module R M]
 variable (f : R)
 
 -- 15.91.9.2: specialize the displayed module Cech sequence to `R^`.
-@[stacks 0BNV "15.91.9.2"]
-#check
-  (beauvilleLaszloModuleCechSequence (principalAdicCompletion f) M f :
-    ShortComplex (ModuleCat R))
 
 end

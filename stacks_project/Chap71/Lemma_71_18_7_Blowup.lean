@@ -29,24 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.IsBlowup :
-  {S : Scheme.{u}} → {X X' : AlgebraicSpace S} →
-    (X' ⟶ X) → ClosedSubspace X → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.isEffectiveCartierDivisor_inverseImage_of_isBlowup :
-  ∀ {S : Scheme.{u}} {X X' : AlgebraicSpace S} {f : X' ⟶ X} {Z : ClosedSubspace X}
-    [IsBlowup f Z], IsEffectiveCartierDivisor (pullback.snd Z.ι f))
-
-#check (AlgebraicGeometry.AlgebraicSpace.isBlowup_id_of_isEffectiveCartierDivisor :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (Z : ClosedSubspace X)
-    [IsEffectiveCartierDivisor Z.ι], IsBlowup (𝟙 X) Z)
-
-#check (AlgebraicGeometry.AlgebraicSpace.isBlowup_iff :
-  ∀ {S : Scheme.{u}} {X X' : AlgebraicSpace S} (f : X' ⟶ X) (Z : ClosedSubspace X),
-    IsBlowup f Z ↔
-      IsEffectiveCartierDivisor (pullback.snd Z.ι f) ∧
-        ∀ {Y : AlgebraicSpace S} (g : Y ⟶ X),
-          IsEffectiveCartierDivisor (pullback.snd Z.ι g) →
-            ExistsUnique fun h : Y ⟶ X' ↦ h ≫ f = g)
-
 end AlgebraicGeometry.AlgebraicSpace

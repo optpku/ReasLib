@@ -29,32 +29,7 @@ universe u z
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-variable {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
+variable {S : Scheme.{u}} (X : GroupoidsOver S) 
 variable [UnivLE.{u + 1, z}]
-
-/-- If an unbounded derived abelian sheaf has zero derived sections on every affine object
-flat over an algebraic stack, then its derived global sections are zero. -/
-theorem derivedGlobalSections_isZero_of_derivedSections_isZero_on_affine_flat
-    (K : DerivedCategory (Sheaf (inheritedFppfTopology X) AddCommGrpCat.{z}))
-    (h_sections :
-      ∀ (x : X.total),
-        IsAffine (X.p.obj x).left → isFlat X x →
-          IsZero ((siteAbelianSectionsDerived (inheritedFppfTopology X) x).obj K)) :
-    IsZero ((siteAbelianGlobalSectionsDerived (inheritedFppfTopology X)).obj K) :=
-  sorry
-
-/-- If an unbounded derived abelian sheaf has zero derived sections on every affine object
-flat over an algebraic stack, then its global cohomology is zero in every integer degree. -/
-theorem cohomology_isZero_of_derivedSections_isZero_on_affine_flat
-    (K : DerivedCategory (Sheaf (inheritedFppfTopology X) AddCommGrpCat.{z}))
-    (h_sections :
-      ∀ (x : X.total),
-        IsAffine (X.p.obj x).left → isFlat X x →
-          IsZero ((siteAbelianSectionsDerived (inheritedFppfTopology X) x).obj K))
-    (i : ℤ) :
-    IsZero
-      ((DerivedCategory.homologyFunctor AddCommGrpCat.{z} i).obj
-        ((siteAbelianGlobalSectionsDerived (inheritedFppfTopology X)).obj K)) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicStack

@@ -32,12 +32,3 @@ open AlgebraicGeometry.AlgebraicSpace.Modules
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.lowerShriekDerivedAdjunction :
-  ∀ {S : Scheme.{u}} {U X : AlgebraicSpace S} (f : U ⟶ X) [Etale f],
-    lowerShriekDerived f ⊣ restrictFunctorDerived f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.restrictFunctorDerivedCompIso :
-  ∀ {S : Scheme.{u}} {U X : AlgebraicSpace S} (j : U ⟶ X) [Etale j]
-    {W : AlgebraicSpace S} (p : W ⟶ U) [Etale p],
-    restrictFunctorDerived j ⋙ restrictFunctorDerived p ≅
-      restrictFunctorDerived (p ≫ j))

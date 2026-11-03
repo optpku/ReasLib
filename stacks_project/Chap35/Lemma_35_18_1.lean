@@ -14,9 +14,4 @@ import StacksCheckRecall
 universe u
 
 /- Lemma 35.18.1: reducedness of schemes is local for the smooth precoverage. -/
-@[stacks 034E] #check
-  (AlgebraicGeometry.IsReduced.smoothLocal :
-    CategoryTheory.ObjectProperty.IsLocal
-      (AlgebraicGeometry.IsReduced :
-        CategoryTheory.ObjectProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.bigSmoothPrecoverage)
+

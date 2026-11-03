@@ -29,12 +29,4 @@ variable {R : Sheaf J RingCat.{w}}
 variable [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{w}]
 variable [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-/-- Finite local freeness is preserved by restriction to a slice site. -/
-@[stacks 03DN "restriction stability"]
-instance over (M : SheafOfModules.{w} R) (U : C) [IsFiniteLocallyFree M]
-    [∀ V : Over U, HasWeakSheafify ((J.over U).over V) AddCommGrpCat.{w}]
-    [∀ V : Over U,
-      ((J.over U).over V).WEqualsLocallyBijective AddCommGrpCat.{w}] :
-    IsFiniteLocallyFree (M.over U) := sorry
-
 end SheafOfModules.IsFiniteLocallyFree

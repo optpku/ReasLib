@@ -21,12 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.Lift
 
-/-- The projection from smooth cartesian lifts across a thickening of algebraic stacks
-to the spaces-étale site of the original algebraic space is fibred in groupoids. -/
-@[stacks 0CJT]
-instance instIsFiberedInGroupoids {S : Scheme.{u}} {X X' : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack X'] (iX : X ⟶ X') [IsThickening iX]
-    {W : AlgebraicSpace S} (x : W.toGroupoids ⟶ X) [Groupoids.Hom.Smooth x] :
-    Functor.IsFibered.InGroupoids (p iX x) := sorry
-
 end AlgebraicGeometry.AlgebraicStack.Lift

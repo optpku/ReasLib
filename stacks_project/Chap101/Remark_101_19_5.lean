@@ -21,6 +21,4 @@ and `x` in the literature the terminology `f` is stabilizer preserving at `x`
 or `f` is fixed-point reflecting at `x` is used. We prefer to say `f` induces
 an isomorphism between automorphism groups at `x` and `f(x)`.
 -/
-@[stacks 0DTW] #check (AlgebraicGeometry.AlgebraicStack.automorphismGroup.IsIsoAt :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X]
-    [AlgebraicStack Y], (X ⟶ Y) → |X| → Prop)
+

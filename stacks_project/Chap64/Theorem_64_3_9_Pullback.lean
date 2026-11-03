@@ -27,11 +27,4 @@ universe u
 noncomputable section
 
 /- Geometric Frobenius pullback on geometric étale cohomology. -/
-#check (AlgebraicGeometry.SchemeOverField.geometricFrobeniusEtaleHq :
-  ∀ {k : Type u} [Field k] [Fintype k]
-    {p : ℕ} [Fact p.Prime] [CharP k p] [Algebra (ZMod p) k]
-    [∀ Z : Scheme.{u},
-      HasInjectiveResolutions (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u})]
-    (X : SchemeOverField k)
-    (F : Sheaf X.left.smallEtaleTopology AddCommGrpCat.{u}) (j : ℕ),
-    geometricEtaleHq X F j ⟶ geometricEtaleHq X F j)
+

@@ -42,14 +42,6 @@ def extOneNaiveCotangent_precomp :
   Cotangent.map
     (Hom.toExtensionHom (defaultHom (Generators.self A B) (Generators.self A C)))
 
-/-- The canonical cotangent precomposition map acts by the default generator hom. -/
-theorem extOneNaiveCotangent_precomp_apply
-    (x : (Generators.self A B).toExtension.Cotangent) :
-    extOneNaiveCotangent_precomp x =
-      Cotangent.map
-        (Hom.toExtensionHom (defaultHom (Generators.self A B) (Generators.self A C)))
-        x := sorry
-
 end Precomp
 
 section Map
@@ -75,16 +67,6 @@ def extOneNaiveCotangent_map (c : M →ₗ[B] N) (ξ : extOneNaiveCotangent A B 
       LinearMap.comp_apply]
     rw [← map_sub, ← LinearMap.sub_apply, ← hk]
     rfl)
-
-/-- Coefficient change on a Hom representative is postcomposition by c. -/
-theorem extOneNaiveCotangent_map_mk (c : M →ₗ[B] N)
-    (f : (Generators.self A B).toExtension.Cotangent →ₗ[B] M) :
-    extOneNaiveCotangent_map c (extOneNaiveCotangent_mk A B M f) =
-      extOneNaiveCotangent_mk A B N (c ∘ₗ f) := sorry
-
-/-- The zero Ext¹ class is sent to zero under coefficient change. -/
-theorem extOneNaiveCotangent_map_zero (c : M →ₗ[B] N) :
-    extOneNaiveCotangent_map c (0 : extOneNaiveCotangent A B M) = 0 := sorry
 
 end Map
 
@@ -120,24 +102,6 @@ def extOneNaiveCotangent_comap (B : Type u) {A C N : Type u}
       rw [CotangentSpace.map_cotangentComplex]
       rfl)
 
-/-- Restriction on Hom representatives restricts scalars along B → C and
-precomposes with the canonical cotangent map. -/
-theorem extOneNaiveCotangent_comap_mk (B : Type u) {A C N : Type u}
-    [CommRing A] [CommRing B] [CommRing C]
-    [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
-    [AddCommGroup N] [Module C N] [Module B N] [IsScalarTower B C N]
-    (f : (Generators.self A C).toExtension.Cotangent →ₗ[C] N) :
-    extOneNaiveCotangent_comap B (extOneNaiveCotangent_mk A C N f) =
-      extOneNaiveCotangent_mk A B N
-        (LinearMap.restrictScalars B f ∘ₗ extOneNaiveCotangent_precomp) := sorry
-
-/-- The zero Ext¹ class is sent to zero under restriction and precomposition. -/
-theorem extOneNaiveCotangent_comap_zero (B : Type u) {A C N : Type u}
-    [CommRing A] [CommRing B] [CommRing C]
-    [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
-    [AddCommGroup N] [Module C N] [Module B N] [IsScalarTower B C N] :
-    extOneNaiveCotangent_comap B (0 : extOneNaiveCotangent A C N) = 0 := sorry
-
 end Comap
 
 section AlgebraMap
@@ -151,47 +115,11 @@ variable [IsScalarTower A C N] [IsScalarTower A B N]
 
 namespace RelativeDiagram
 
-/-- The identity-base connecting diagram of two square-zero A-algebra extensions,
-with g = algebraMap B C and ν the additive map underlying c. -/
-def ofAlgebraMap [IsScalarTower A B C] [IsScalarTower B C N] (c : M →ₗ[B] N)
-    (SB : @Solution A A _ _ B _ _ (RingHom.id A) _ M _ _ _ (zeroKernelMap A B M) _)
-    (SC : @Solution A A _ _ C _ _ (RingHom.id A) _ N _ _ _ (zeroKernelMap A C N) _) :
-    RelativeDiagram SB SC where
-  t' := RingHom.id A
-  t := RingHom.id A
-  g := algebraMap B C
-  ν := c.toAddMonoidHom
-  map_smul_ν := sorry
-  comm_base := sorry
-  comm_alg := sorry
-  comm_kernel := sorry
-
 variable [IsScalarTower A B C] [IsScalarTower B C N]
-
-/-- The identity-base diagram has identity maps on A, the algebra map B → C,
-and the additive map underlying c on kernels. -/
-theorem ofAlgebraMap_spec (c : M →ₗ[B] N)
-    (SB : @Solution A A _ _ B _ _ (RingHom.id A) _ M _ _ _ (zeroKernelMap A B M) _)
-    (SC : @Solution A A _ _ C _ _ (RingHom.id A) _ N _ _ _ (zeroKernelMap A C N) _) :
-    (ofAlgebraMap c SB SC).t' = RingHom.id A ∧
-      (ofAlgebraMap c SB SC).t = RingHom.id A ∧
-      (ofAlgebraMap c SB SC).g = algebraMap B C ∧
-      (ofAlgebraMap c SB SC).ν = c.toAddMonoidHom := sorry
 
 end RelativeDiagram
 
 variable [IsScalarTower A B C] [IsScalarTower B C N]
-
-/-- A compatible map between square-zero A-algebra extensions exists if and only
-if coefficient change and restriction transport their classes to the same
-element of Ext¹_B(NL_{B/A}, N). -/
-theorem fittingMap_nonempty_iff (c : M →ₗ[B] N)
-    (SB : @Solution A A _ _ B _ _ (RingHom.id A) _ M _ _ _ (zeroKernelMap A B M) _)
-    (SC : @Solution A A _ _ C _ _ (RingHom.id A) _ N _ _ _ (zeroKernelMap A C N) _) :
-    Nonempty (FittingMap (RelativeDiagram.ofAlgebraMap c SB SC)) ↔
-      extOneNaiveCotangent_map c ((algebraExtensionEquiv A B M).symm (isoClassMk SB)) =
-        extOneNaiveCotangent_comap B
-          ((algebraExtensionEquiv A C N).symm (isoClassMk SC)) := sorry
 
 end AlgebraMap
 

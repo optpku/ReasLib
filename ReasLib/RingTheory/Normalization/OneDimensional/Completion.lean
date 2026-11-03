@@ -30,25 +30,4 @@ namespace Normalization.OneDimensional.Completion
 
 variable {A : Type u} [CommRing A] [IsLocalRing A] [NagataRing A] [IsReduced A]
 
-/-- The maximal-ideal completion of a reduced one-dimensional Nagata local ring is local. -/
-@[stacks 0C3V]
-theorem isLocalRing (h_dimension : ringKrullDim A = 1) :
-    IsLocalRing (AdicCompletion (maximalIdeal A) A) := sorry
-
-/-- The maximal-ideal completion of a reduced one-dimensional Nagata local ring is reduced. -/
-@[stacks 0C3V]
-theorem isReduced (h_dimension : ringKrullDim A = 1) :
-    IsReduced (AdicCompletion (maximalIdeal A) A) := sorry
-
-/-- The maximal-ideal completion of a reduced one-dimensional Nagata local ring is Nagata. -/
-@[stacks 0C3V]
-theorem isNagataRing (h_dimension : ringKrullDim A = 1) :
-    NagataRing (AdicCompletion (maximalIdeal A) A) := sorry
-
-/-- The maximal-ideal completion of a reduced one-dimensional Nagata local ring has Krull
-dimension one. -/
-@[stacks 0C3V]
-theorem krullDim_eq_one (h_dimension : ringKrullDim A = 1) :
-    ringKrullDim (AdicCompletion (maximalIdeal A) A) = 1 := sorry
-
 end Normalization.OneDimensional.Completion

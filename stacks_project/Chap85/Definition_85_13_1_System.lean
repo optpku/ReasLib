@@ -88,18 +88,6 @@ def of (obj : ∀ n : SimplexCategory, DerivedCategory (Sheaf (J n) AddCommGrpCa
   map_id := map_id
   map_comp := map_comp
 
-/-- The identity and composition laws defining a derived abelian system. -/
-theorem spec (K : DerivedAbelianSystem J fInv) :
-    (∀ n : SimplexCategory,
-      (derivedInverseImageIdComparisonOf J fInv (functoriality.pullbackIdIso n)).app (K.obj n) ≫
-        K.map (𝟙 n) = 𝟙 (K.obj n)) ∧
-      ∀ {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n),
-        (derivedInverseImageCompComparisonOf J fInv ψ φ
-            (functoriality.pullbackCompIso ψ φ)).app (K.obj l) ≫
-          K.map (ψ ≫ φ) =
-            (fInv φ).mapDerivedCategory.map (K.map ψ) ≫ K.map φ :=
-  sorry
-
 /-- A morphism of derived abelian systems is a family of maps in each `D(C_n)` commuting with
 the transitions `K_φ`. -/
 structure Hom (K L : DerivedAbelianSystem J fInv) where
@@ -120,34 +108,10 @@ def homMk {K L : DerivedAbelianSystem J fInv}
   app := app
   naturality := naturality
 
-/-- The identity morphism of a derived abelian system. -/
-def Hom.id (K : DerivedAbelianSystem J fInv) : Hom K K :=
-  homMk (fun n ↦ 𝟙 (K.obj n)) sorry
-
-/-- Composition of morphisms of derived abelian systems. -/
-def Hom.comp {K L M : DerivedAbelianSystem J fInv}
-    (α : Hom K L) (β : Hom L M) : Hom K M :=
-  homMk (fun n ↦ α.app n ≫ β.app n) sorry
-
-/-- Stagewise component of a morphism built by `homMk`. -/
-theorem homMk_app {K L : DerivedAbelianSystem J fInv}
-    (app : ∀ n : SimplexCategory, K.obj n ⟶ L.obj n)
-    (naturality : ∀ {m n : SimplexCategory} (φ : m ⟶ n),
-      K.map φ ≫ app n =
-        (fInv φ).mapDerivedCategory.map (app m) ≫ L.map φ)
-    (n : SimplexCategory) :
-    (homMk app naturality).app n = app n :=
-  sorry
-
 /-- A derived abelian system is cartesian when every transition `K_φ` is an isomorphism. -/
 class IsCartesian (K : DerivedAbelianSystem J fInv) : Prop where
   /-- Every simplex operator acts by an isomorphism in the derived category. -/
   isIso_map : ∀ {m n : SimplexCategory} (φ : m ⟶ n), IsIso (K.map φ)
-
-/-- Cartesianness is equivalent to every transition map being an isomorphism. -/
-theorem isCartesian_iff (K : DerivedAbelianSystem J fInv) :
-    IsCartesian K ↔ ∀ {m n : SimplexCategory} (φ : m ⟶ n), IsIso (K.map φ) :=
-  sorry
 
 /-- A system whose every transition is an isomorphism is cartesian. -/
 instance instIsCartesian_of_isIso
@@ -168,22 +132,5 @@ variable [∀ n, HasSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ AddCommGrpCat.{w}),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n), (abelianInverseImage C J φ).Additive]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n), PreservesFiniteLimits (abelianInverseImage C J φ)]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    PreservesFiniteColimits (abelianInverseImage C J φ)]
-
-/-- Case A of Situation 85.3.3: derived abelian systems on the component sites `C_n` with
-transitions along `f_φ⁻¹` and the canonical underived identifications of simplex operators. -/
-abbrev DerivedAbelianSystemOnComponents :=
-  DerivedAbelianSystem (fun n ↦ (J n).toGrothendieck) (fun φ ↦ abelianInverseImage C J φ)
-
-/-- The case A owner is the derived abelian system on component topologies with
-`abelianInverseImage` transitions. -/
-theorem DerivedAbelianSystemOnComponents_eq :
-    DerivedAbelianSystemOnComponents C J =
-      DerivedAbelianSystem (fun n ↦ (J n).toGrothendieck)
-        (fun φ ↦ abelianInverseImage C J φ) :=
-  sorry
 
 end CategoryTheory.SimplicialSites

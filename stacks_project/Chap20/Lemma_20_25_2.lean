@@ -69,7 +69,7 @@ section
 variable (𝒰 : ι → Opens X.carrier)
 
 local notation "Kplus" => CochainComplex.Plus X.Modules
-local notation "CechF" => moduleCechDerivedFunctor X 𝒰
+
 local notation "KplusToDplusModX" =>
   (DerivedCategory.Plus.Q : Kplus ⥤ DerivedCategory.Plus X.Modules)
 local notation "RΓplus" =>
@@ -79,27 +79,6 @@ local notation "RΓplus" =>
 -- hypothesis says that for every fixed internal degree `q`, the higher cohomology of `K.X q` on
 -- every finite intersection of the cover vanishes, so the spectral sequence is concentrated on the
 -- `p = 0` row. Therefore any comparison of Lemma `20.25.1` is an isomorphism on `K`.
-/-- Lemma 20.25.2: if `τ` is a comparison morphism of Lemma `20.25.1` and every
-positive-degree cohomology group of each term `K.obj.X q` vanishes on every finite intersection of
-the open cover `𝒰`, then `τ.app K` is an isomorphism. -/
-@[stacks 0FLH]
-theorem isIso_app_of_acyclic_on_intersections
-    (τ : CechF ⟶ KplusToDplusModX ⋙ RΓplus)
-    (K : Kplus)
-    (hτ : IsModuleCechToDerivedGlobalSectionsComparison X 𝒰 τ)
-    (hacyclic : ∀ q : ℤ,
-      ModuleCech.IsAcyclicOnIntersections 𝒰 (K.obj.X q)) :
-    IsIso (τ.app K) := sorry
-
-/-- Companion corollary to Lemma `20.25.2`: one may choose a comparison morphism of
-Lemma `20.25.1` whose component at `K` is an isomorphism. -/
-theorem exists_moduleCechToDerivedGlobalSections_isIso_app_of_acyclic_on_intersections
-    (h𝒰 : iSup 𝒰 = ⊤)
-    (K : Kplus)
-    (hacyclic : ∀ q : ℤ,
-      ModuleCech.IsAcyclicOnIntersections 𝒰 (K.obj.X q)) :
-    ∃ τ : CechF ⟶ KplusToDplusModX ⋙ RΓplus,
-      IsModuleCechToDerivedGlobalSectionsComparison X 𝒰 τ ∧ IsIso (τ.app K) := sorry
 
 end
 

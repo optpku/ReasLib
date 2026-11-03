@@ -32,28 +32,9 @@ homeomorphism, then `f` is a universal homeomorphism.
 
 Stacks writes the base change as `W ×_Y X ⟶ W`; the Lean projection is
 `TwoFibreProduct.snd f g`. -/
-@[stacks 0DTQ] #check
-  (AlgebraicGeometry.AlgebraicStack.UniversalHomeomorphism.of_covering :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    {W : AlgebraicSpace S} (g : W.toGroupoids ⟶ Y)
-    [Groupoids.Hom.Surjective g] [Groupoids.Hom.Flat g]
-    [Groupoids.Hom.LocallyOfFinitePresentation g]
-    [AlgebraicStack.UniversalHomeomorphism
-      (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g)],
-    AlgebraicStack.UniversalHomeomorphism f)
 
 /- A morphism of algebraic stacks is a universal homeomorphism if the second
 projection of a bilimit `PseudoPullbackCone` against a surjective, flat,
 locally of finite presentation morphism from an algebraic space is a
 universal homeomorphism. -/
-#check
-  (AlgebraicGeometry.AlgebraicStack.UniversalHomeomorphism.of_isBilimit_covering :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y}
-    {W : AlgebraicSpace S} {g : W.toGroupoids ⟶ Y}
-    [Groupoids.Hom.Surjective g] [Groupoids.Hom.Flat g]
-    [Groupoids.Hom.LocallyOfFinitePresentation g]
-    (c : PseudoPullbackCone f g) [AlgebraicStack c.pt] (hc : c.IsBilimit)
-    [AlgebraicStack.UniversalHomeomorphism c.snd],
-    AlgebraicStack.UniversalHomeomorphism f)
+

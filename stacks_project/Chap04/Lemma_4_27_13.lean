@@ -25,9 +25,5 @@ variable (g : ∀ i, L.obj X ⟶ L.obj (Y i))
 
 /- Lemma 4.27.13: a finite family of morphisms in a localization with common source admits
 right-fraction representatives with one common denominator. -/
-@[stacks 04VI]
-#check (exists_rightFraction_finite L W g :
-  ∃ (X' : C) (s : X' ⟶ X) (hs : W s) (f : ∀ i, X' ⟶ Y i),
-    ∀ i, g i = (RightFraction.mk s hs (f i)).map L (inverts L W))
 
 end CategoryTheory.Localization

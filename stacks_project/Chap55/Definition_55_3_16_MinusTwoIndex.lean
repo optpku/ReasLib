@@ -23,12 +23,4 @@ namespace NumericalType
     intersection i i = (-2 : ℤ) * weight i →
     NumericalType.IsMinusTwoIndex componentGenus weight intersection i)
 
-#check (NumericalType.IsMinusTwoIndex.reindex_iff :
-  {n : ℕ} → (componentGenus weight : Fin n → ℕ) →
-    (intersection : Matrix (Fin n) (Fin n) ℤ) →
-    (e : Equiv.Perm (Fin n)) → (i : Fin n) →
-    NumericalType.IsMinusTwoIndex (componentGenus ∘ e)
-        (weight ∘ e) (intersection.submatrix e e) i ↔
-      NumericalType.IsMinusTwoIndex componentGenus weight intersection (e i))
-
 end NumericalType

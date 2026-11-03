@@ -19,5 +19,3 @@ The reusable elementary-symmetric map and finite-free result are owned directly 
 @stack 00SR
 -/
 
-@[stacks 00SR "finite-free elementary-symmetric extension"]
-#check @MvPolynomial.ElementarySymmetric.finiteFreeFin

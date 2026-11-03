@@ -29,11 +29,4 @@ namespace CategoryTheory.CochainComplex.Stupid
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
-/-- Equipping cochain complexes with their stupid filtration is additive. -/
-@[stacks 0D8Z]
-noncomputable instance functor_additive :
-    (functor (A := A)).Additive := sorry
-
-#synth (functor (A := A)).Additive
-
 end CategoryTheory.CochainComplex.Stupid

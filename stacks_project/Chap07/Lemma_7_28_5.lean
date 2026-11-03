@@ -23,12 +23,7 @@ namespace CategoryTheory
 /- Lemma 7.28.5 (0D5R): for a cocontinuous functor `u : C ⥤ D` and `V : D`,
 the comma site `CostructuredArrow u V` maps cocontinuously to `D / V`; the
 resulting square induces the stated direct-image comparison. -/
-@[stacks 0D5R] #check @cocontinuousOverTopology.isContinuous
-
-@[stacks 0D5R] #check @CostructuredArrow.CocontinuousOver.toOver_isCocontinuous
 
 @[stacks 0D5R] #check @CostructuredArrow.CocontinuousOver.catCommSq
-
-@[stacks 0D5R] #check @CostructuredArrow.CocontinuousOver.directImageComparison
 
 end CategoryTheory

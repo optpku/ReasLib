@@ -21,11 +21,3 @@ with the addition and multiplication induced from their dense-open representativ
 @[stacks 01RU] #check
   (AlgebraicGeometry.Scheme.rationalFunctionRing : ∀ X : Scheme.{u}, CommRingCat.{u})
 
-#check (AlgebraicGeometry.Scheme.rationalFunctionRingEquivRationalMap :
-  ∀ X : Scheme.{u}, AlgebraicGeometry.Scheme.rationalFunctionRing X ≃
-    X.RationalMap (Spec (CommRingCat.of
-      AlgebraicGeometry.Scheme.RationalFunction.AffineLineRing.{u})))
-
-#check (AlgebraicGeometry.Scheme.rationalFunctionRing_equiv_functionField :
-  ∀ (X : Scheme.{u}) [IsIntegral X],
-    AlgebraicGeometry.Scheme.rationalFunctionRing X ≃+* X.functionField)

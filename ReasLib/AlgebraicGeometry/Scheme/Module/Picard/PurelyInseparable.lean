@@ -21,17 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.FieldExtension
 
-/-- For a quasi-compact and quasi-separated scheme over a field of positive characteristic
-whose canonical map to global sections is bijective, purely inseparable extension of scalars
-bijects the prime-to-characteristic torsion subgroups of the Picard groups. -/
-theorem picardPullback_bijOn_torsionBy
-    (p : ℕ) [Fact p.Prime] {k k' : Type u}
-    [Field k] [CharP k p] [Field k'] [Algebra k k'] [IsPurelyInseparable k k']
-    (X : AlgebraicGeometry.SchemeOverField k) [CompactSpace X.left.carrier]
-    [QuasiSeparatedSpace X.left.carrier]
-    (hΓ : Function.Bijective (Scheme.Hom.globalSectionsMap X.hom))
-    (n : ℤ) (h_n : IsCoprime n (p : ℤ)) :
-    Set.BijOn (Scheme.Hom.picardPullback (FieldExtension.toSource k k' X.hom))
-      X.left.PicardGroup[n] (FieldExtension.baseChange k k' X.hom).PicardGroup[n] := sorry
-
 end AlgebraicGeometry.FieldExtension

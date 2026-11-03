@@ -27,21 +27,12 @@ universe u
 If `i : D ⟶ X` is an effective Cartier divisor, then the open complement
 inclusion `closedImmersionComplementι i` is affine and scheme-theoretically
 dense in `X`. -/
-@[stacks 083S] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsEffectiveCartierDivisor.schemeTheoreticallyDense_closedImmersionComplementι :
-    ∀ {S : Scheme.{u}} {D X : AlgebraicSpace S} (i : D ⟶ X)
-      [IsEffectiveCartierDivisor i],
-      IsSchemeTheoreticallyDense (closedImmersionComplementι i))
 
 section
 
 variable {S : Scheme.{u}} {D X : AlgebraicSpace S} (i : D ⟶ X)
-  [IsEffectiveCartierDivisor i]
 
 /- Effective Cartier divisors are locally principal, so the canonical affine
 complement instance also gives the affine conclusion. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsLocallyPrincipal.affine_closedImmersionComplementι i :
-    Affine (closedImmersionComplementι i))
 
 end

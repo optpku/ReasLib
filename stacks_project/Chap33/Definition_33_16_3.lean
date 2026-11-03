@@ -22,12 +22,6 @@ space of `X` over `S` at `x` is the canonical `κ(x)`-vector space of relative t
     ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X), Type u)
 
 #check
-  (AlgebraicGeometry.Scheme.Hom.tangentSpaceAt_def :
-    ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X),
-      AlgebraicGeometry.Scheme.Hom.tangentSpaceAt f x =
-        AlgebraicGeometry.Scheme.Hom.relativeTangentSpaceAt f x)
-
-#check
   (AlgebraicGeometry.Scheme.Hom.tangentSpaceAtModule :
     ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X),
       Module (X.residueField x) (AlgebraicGeometry.Scheme.Hom.tangentSpaceAt f x))

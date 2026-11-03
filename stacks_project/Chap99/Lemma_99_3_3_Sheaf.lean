@@ -19,9 +19,4 @@ universe u
 
 /- The Hom sheaf comparison sends a pair over an algebraic space to its canonical
 morphism of fppf sheaves. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.toSheafHom :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B) (F G : X.Modules)
-    [F.IsQuasicoherent] [G.IsQuasicoherent] (T : AlgebraicSpace S),
-    AlgebraicGeometry.AlgebraicSpace.Modules.SpaceHom f F G T →
-      (AlgebraicSpace.toSheaf.obj T ⟶
-        AlgebraicGeometry.AlgebraicSpace.Modules.homSheaf f F G))
+

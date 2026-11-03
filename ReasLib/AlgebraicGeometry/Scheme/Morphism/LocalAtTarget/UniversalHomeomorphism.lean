@@ -26,11 +26,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.UniversalHomeomorphism
 
-/-- Universal homeomorphisms of schemes are local on the target for the fpqc
-precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.UniversalHomeomorphism : MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.UniversalHomeomorphism

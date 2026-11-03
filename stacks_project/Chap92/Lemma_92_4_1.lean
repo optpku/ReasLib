@@ -39,19 +39,9 @@ section AbelianGroups
 variable [HasColimitsOfShape (PolynomialSite A B)ᵒᵖ AddCommGrpCat.{u}]
 variable [HasDerivedCategory.{q'} AddCommGrpCat.{u}]
 variable [HasDerivedCategory.{q} ((PolynomialSite A B)ᵒᵖ ⥤ AddCommGrpCat.{u})]
-variable [Functor.HasLeftDerivedFunctor
-  (categoryOverPointColimitToDerived (PolynomialSite A B) AddCommGrpCat.{u})
-  (HomotopyCategory.quasiIso ((PolynomialSite A B)ᵒᵖ ⥤ AddCommGrpCat.{u})
-    (ComplexShape.up ℤ))]
 
 /- Lemma 92.4.1 (1). Derived lower shriek is computed by evaluation on
 the polynomial simplicial augmentation, functorially in presheaves of abelian groups. -/
-@[stacks 08PS] #check (Algebra.PolynomialSite.lowerShriek_eval_abelian ε hP :
-  I.rlp (underlyingSSetMap ε) →
-    IsIsomorphic
-      ((DerivedCategory.singleFunctor ((PolynomialSite A B)ᵒᵖ ⥤ AddCommGrpCat.{u}) (0 : ℤ)) ⋙
-        Lπ![(PolynomialSite A B), AddCommGrpCat.{u}])
-      (CosimplicialObject.Evaluation.toDerived AddCommGrpCat.{u} (asCosimplicial ε hP)))
 
 end AbelianGroups
 
@@ -60,19 +50,9 @@ section Modules
 variable [HasColimitsOfShape (PolynomialSite A B)ᵒᵖ (ModuleCat.{u} B)]
 variable [HasDerivedCategory.{q'} (ModuleCat.{u} B)]
 variable [HasDerivedCategory.{q} ((PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B)]
-variable [Functor.HasLeftDerivedFunctor
-  (categoryOverPointColimitToDerived (PolynomialSite A B) (ModuleCat.{u} B))
-  (HomotopyCategory.quasiIso ((PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B)
-    (ComplexShape.up ℤ))]
 
 /- Lemma 92.4.1 (2). Derived lower shriek is computed by evaluation on
 the polynomial simplicial augmentation, functorially in presheaves of B-modules. -/
-@[stacks 08PS] #check (Algebra.PolynomialSite.lowerShriek_eval_module ε hP :
-  I.rlp (underlyingSSetMap ε) →
-    IsIsomorphic
-      ((DerivedCategory.singleFunctor ((PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B) (0 : ℤ)) ⋙
-        Lπ![(PolynomialSite A B), (ModuleCat.{u} B)])
-      (CosimplicialObject.Evaluation.toDerived (ModuleCat.{u} B) (asCosimplicial ε hP)))
 
 end Modules
 

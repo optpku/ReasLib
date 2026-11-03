@@ -31,16 +31,4 @@ namespace AlgebraicGeometry.RingedSpace.ClosedSubset.SectionsWithSupport
 
 variable (X : RingedSpace.{u}) (Z : Closeds X)
 
-/-- The termwise sections-with-support image of an ambient cochain complex. -/
-@[stacks 0G6Z "sections with support on cochain complexes"]
-abbrev mapComplex (I : CochainComplex X.Modules ℤ) :
-    CochainComplex (RingedSpace.ClosedSubset.Modules X Z) ℤ :=
-  ((functor X Z).mapHomologicalComplex (up ℤ)).obj I
-
-/-- Sections with support in a bundled closed subset preserve K-injective cochain complexes. -/
-@[stacks 0G6Z "sections with support preserve K-injective complexes"]
-instance mapIsKInjective
-    (I : CochainComplex X.Modules ℤ) [I.IsKInjective] :
-    CochainComplex.IsKInjective (mapComplex X Z I) := sorry
-
 end AlgebraicGeometry.RingedSpace.ClosedSubset.SectionsWithSupport

@@ -30,11 +30,4 @@ representable by an algebraic space (`hU : IsRepresentableByAlgebraicSpace U`)
 and `u` is representable by algebraic spaces, surjective and smooth
 (`[Groupoids.Hom.Smooth u]` and `[Groupoids.Hom.Surjective u]`), then `X` is
 an algebraic stack over `S`. -/
-@[stacks 05UL]
-#check (AlgebraicGeometry.AlgebraicStack.of_smooth_surjective :
-    ∀ {S : Scheme.{u}} {U X : GroupoidsOver S}
-    [IsStack.InGroupoids (Scheme.fppfTopology.over S) U.p]
-    [IsStack.InGroupoids (Scheme.fppfTopology.over S) X.p]
-    (u : U ⟶ X) (hU : IsRepresentableByAlgebraicSpace U)
-    [Groupoids.Hom.Smooth u] [Groupoids.Hom.Surjective u],
-    AlgebraicStack X)
+

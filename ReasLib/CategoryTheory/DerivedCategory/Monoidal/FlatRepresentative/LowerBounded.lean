@@ -44,27 +44,4 @@ def flatRepresentativeGE (a : ℤ) : ObjectProperty (DerivedCategory C) :=
 abbrev HasFlatRepresentativeGE (E : DerivedCategory C) (a : ℤ) : Prop :=
   flatRepresentativeGE (C := C) a E
 
-/-- Having a lower-bounded flat representative unfolds to a supported K-flat, termwise-flat
-cochain representative. -/
-theorem hasFlatRepresentativeGE_iff (E : DerivedCategory C) (a : ℤ) :
-    HasFlatRepresentativeGE E a ↔
-      ∃ (K : CochainComplex C ℤ) (_ : E ≅ DerivedCategory.Q.obj K),
-        K.IsStrictlyGE a ∧ K.IsKFlat ∧ HomologicalComplex.IsTermwiseFlat K := sorry
-
-/-- A lower-bounded flat representative remains valid after lowering the bound. -/
-theorem HasFlatRepresentativeGE.mono
-    {E : DerivedCategory C} {a a' : ℤ} (hE : HasFlatRepresentativeGE E a)
-    (ha : a' ≤ a) :
-    HasFlatRepresentativeGE E a' := sorry
-
-/-- The existence of a lower-bounded flat representative is invariant under isomorphism. -/
-theorem HasFlatRepresentativeGE.ofIso
-    {E F : DerivedCategory C} {a : ℤ} (hE : HasFlatRepresentativeGE E a)
-    (e : E ≅ F) :
-    HasFlatRepresentativeGE F a := sorry
-
-/-- The lower-bounded flat-representative property is closed under isomorphisms. -/
-instance flatRepresentativeGE_isClosedUnderIsomorphisms (a : ℤ) :
-    (flatRepresentativeGE (C := C) a).IsClosedUnderIsomorphisms := sorry
-
 end CategoryTheory.DerivedCategory

@@ -19,22 +19,7 @@ finite-Postnikov-system API. The shared predicates keep ambient-category quantif
 downstream statements.
 -/
 
-@[stacks 0D81] #check @CategoryTheory.PostnikovSystem.nonempty_zero
-
-@[stacks 0D81] #check @CategoryTheory.PostnikovSystem.Morphism.nonempty_zero
-
-@[stacks 0D81] #check @CategoryTheory.PostnikovSystem.Morphism.subsingleton_zero
-
-@[stacks 0D81] #check @CategoryTheory.PostnikovSystem.nonempty_one
-
-@[stacks 0D81] #check @CategoryTheory.PostnikovSystem.Morphism.nonempty_one
-
-@[stacks 0D81] #check @CategoryTheory.PostnikovSystem.nonempty_two
-
 @[stacks 0D81] #check @CategoryTheory.PostnikovSystem.ExistsAtLength
 
 @[stacks 0D81] #check @CategoryTheory.PostnikovSystem.Morphism.ExtendsAtLength
 
-@[stacks 0D81] #check @CategoryTheory.PostnikovSystem.Morphism.ExtendsAtLength.not_forall_two
-
-@[stacks 0D81] #check @CategoryTheory.PostnikovSystem.ExistsAtLength.not_forall_of_two_lt

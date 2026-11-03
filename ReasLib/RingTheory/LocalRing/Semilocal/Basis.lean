@@ -36,13 +36,4 @@ variable [CommRing S] [Algebra R S] [Finite (MaximalSpectrum S)]
 variable [AddCommGroup M] [Module S M] [Module R M] [IsScalarTower R S M]
 variable [Module.Free S M] [Module.Finite S M]
 
-/-- If the extension of the maximal ideal of an infinite-residue-field local ring is contained in
-the Jacobson radical of a semilocal algebra, every spanning `R`-submodule contains an `S`-basis. -/
-@[stacks 03C1 "basis contained in a spanning submodule over a semilocal algebra"]
-theorem exists_basis_mem_of_span_eq_top
-    (N : Submodule R M)
-    (hmj : Ideal.map (algebraMap R S) (maximalIdeal R) ≤ Ring.jacobson S)
-    (hN : Submodule.span S (N : Set M) = ⊤) :
-    ∃ b : Module.Basis (Fin (Module.finrank S M)) S M, ∀ i, b i ∈ N := sorry
-
 end Submodule

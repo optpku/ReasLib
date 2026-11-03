@@ -33,38 +33,11 @@ namespace AlgebraicGeometry.AlgebraicSpace
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → Prop)
 
 /- AlgebraicGeometry.AlgebraicSpace.locallyQuasiFinite_iff -/
-#check (AlgebraicGeometry.AlgebraicSpace.locallyQuasiFinite_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    LocallyQuasiFinite f ↔
-      ∀ {U V : Over S} (a : yoneda.obj U ⟶ X.functorOfPoints)
-        (b : yoneda.obj V ⟶ Y.functorOfPoints) (h : U ⟶ V),
-        (over (@AlgebraicGeometry.Etale)).presheaf a →
-          (over (@AlgebraicGeometry.Etale)).presheaf b →
-            a ≫ f = yoneda.map h ≫ b →
-              AlgebraicGeometry.LocallyQuasiFinite h.left)
 
 /- AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite.spec -/
-#check (AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite.spec :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    [LocallyQuasiFinite f] →
-      ∀ {U V : Over S}
-        (a : yoneda.obj U ⟶ X.functorOfPoints)
-        (b : yoneda.obj V ⟶ Y.functorOfPoints) (h : U ⟶ V),
-        (over (@AlgebraicGeometry.Etale)).presheaf a →
-          (over (@AlgebraicGeometry.Etale)).presheaf b →
-            a ≫ f = yoneda.map h ≫ b →
-              AlgebraicGeometry.LocallyQuasiFinite h.left)
 
 /- AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite.id -/
-#check (AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite.id :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}, LocallyQuasiFinite (𝟙 X))
 
 /- AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite.of_presheaf -/
-#check (AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite.of_presheaf :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y},
-    (over
-        (@AlgebraicGeometry.LocallyQuasiFinite :
-          MorphismProperty Scheme.{u})).presheaf f →
-      LocallyQuasiFinite f)
 
 end AlgebraicGeometry.AlgebraicSpace

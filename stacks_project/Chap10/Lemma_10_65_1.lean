@@ -58,16 +58,6 @@ abbrev relativeAssassinAprime
         q.asIdeal ∈ associatedPrimesOfModule (p.asIdeal.Fiber S)
           ((p.asIdeal.Fiber S) ⊗[S] N)}
 
-/-- Membership in `A'` in terms of a point of a fiber spectrum. -/
-@[simp]
-theorem mem_relativeAssassinAprime_iff (q : PrimeSpectrum S) :
-    q ∈ relativeAssassinAprime R S N ↔
-      ∃ p : PrimeSpectrum R,
-        q ∈ PrimeSpectrum.comap (algebraMap S (p.asIdeal.Fiber S)) ''
-          {q' : PrimeSpectrum (p.asIdeal.Fiber S) |
-            q'.asIdeal ∈ associatedPrimesOfModule (p.asIdeal.Fiber S)
-              ((p.asIdeal.Fiber S) ⊗[S] N)} := sorry
-
 /-- The finite quotient description `A_fin` of the relative assassin. -/
 abbrev relativeAssassinAfin
     (R : Type u) [CommRing R] (S : Type v) [CommRing S] [Algebra R S]
@@ -75,13 +65,6 @@ abbrev relativeAssassinAfin
   {q : PrimeSpectrum S |
     q.asIdeal ∈ associatedPrimesOfModule S
       (relativeAssassinPrimeQuotient R S N (q.asIdeal.under R))}
-
-/-- Membership in `A_fin` is association to the quotient by the contracted prime. -/
-@[simp]
-theorem mem_relativeAssassinAfin_iff (q : PrimeSpectrum S) :
-    q ∈ relativeAssassinAfin R S N ↔
-      q.asIdeal ∈ associatedPrimesOfModule S
-        (relativeAssassinPrimeQuotient R S N (q.asIdeal.under R)) := sorry
 
 /-- The finite union `A'_fin` over prime quotients of `R`. -/
 abbrev relativeAssassinAprimeFin
@@ -91,14 +74,6 @@ abbrev relativeAssassinAprimeFin
     ∃ p : PrimeSpectrum R,
       q.asIdeal ∈ associatedPrimesOfModule S
         (relativeAssassinPrimeQuotient R S N p.asIdeal)}
-
-/-- Membership in `A'_fin` is association to `N / pN` for some prime `p` of `R`. -/
-@[simp]
-theorem mem_relativeAssassinAprimeFin_iff (q : PrimeSpectrum S) :
-    q ∈ relativeAssassinAprimeFin R S N ↔
-      ∃ p : PrimeSpectrum R,
-        q.asIdeal ∈ associatedPrimesOfModule S
-          (relativeAssassinPrimeQuotient R S N p.asIdeal) := sorry
 
 end Definitions
 
@@ -128,78 +103,7 @@ abbrev relativeAssassinBfin
       (_ : Module.Finite R M),
       q.asIdeal ∈ associatedPrimesOfModule S (N ⊗[R] M)}
 
-/-- Lemma 10.65.1 (1): the relative assassin `A` agrees with the fiber image `A'`. -/
-@[stacks 05GB "(1)"]
-theorem relativeAssassinA_eq_relativeAssassinAprime :
-    relativeAssassin R S N = relativeAssassinAprime R S N := sorry
-
-/-- Lemma 10.65.1 (2): `A_fin` is contained in `A`. -/
-@[stacks 05GB "(2)"]
-theorem relativeAssassinAfin_subset_relativeAssassinA :
-    relativeAssassinAfin R S N ⊆ relativeAssassin R S N := sorry
-
-/-- Lemma 10.65.1 (3): `B_fin` is contained in `B`. -/
-@[stacks 05GB "(3)"]
-theorem relativeAssassinBfin_subset_relativeAssassinB :
-    relativeAssassinBfin.{u, v, w, x} R S N ⊆
-      relativeAssassinB.{u, v, w, x} R S N := sorry
-
-/-- Lemma 10.65.1 (4): `A_fin` is contained in `A'_fin`. -/
-@[stacks 05GB "(4)"]
-theorem relativeAssassinAfin_subset_relativeAssassinAprimeFin :
-    relativeAssassinAfin R S N ⊆ relativeAssassinAprimeFin R S N := sorry
-
-/-- Lemma 10.65.1 (5): `A'_fin` is contained in `B_fin`. -/
-@[stacks 05GB "(5)"]
-theorem relativeAssassinAprimeFin_subset_relativeAssassinBfin :
-    relativeAssassinAprimeFin R S N ⊆
-      relativeAssassinBfin.{u, v, w, x} R S N := sorry
-
-/-- Lemma 10.65.1 (6): `A` is contained in `B`. -/
-@[stacks 05GB "(6)"]
-theorem relativeAssassinA_subset_relativeAssassinB :
-    relativeAssassin R S N ⊆
-      relativeAssassinB.{u, v, w, x} R S N := sorry
-
-/-- Lemma 10.65.1 (7): if `S` is Noetherian, then `A = A_fin`. -/
-@[stacks 05GB "(7)"]
-theorem relativeAssassinA_eq_relativeAssassinAfin_of_isNoetherianRing
-    [IsNoetherianRing S] :
-    relativeAssassin R S N = relativeAssassinAfin R S N := sorry
-
-/-- Lemma 10.65.1 (8): if `S` is Noetherian, then `B = B_fin`. -/
-@[stacks 05GB "(8)"]
-theorem relativeAssassinB_eq_relativeAssassinBfin_of_isNoetherianRing
-    [IsNoetherianRing S] :
-    relativeAssassinB.{u, v, w, x} R S N =
-      relativeAssassinBfin.{u, v, w, x} R S N := sorry
-
-/-- Lemma 10.65.1 (9): if `N` is flat over `R`, then `A = A_fin`. -/
-@[stacks 05GB "(9)"]
-theorem relativeAssassinA_eq_relativeAssassinAfin_of_flat [Module.Flat R N] :
-    relativeAssassin R S N = relativeAssassinAfin R S N := sorry
-
-/-- Lemma 10.65.1 (10): if `N` is flat over `R`, then `A_fin = A'_fin`. -/
-@[stacks 05GB "(10)"]
-theorem relativeAssassinAfin_eq_relativeAssassinAprimeFin_of_flat [Module.Flat R N] :
-    relativeAssassinAfin R S N = relativeAssassinAprimeFin R S N := sorry
-
-/-- Lemma 10.65.1 (11): if `N` is flat over `R`, then `B = B_fin`. -/
-@[stacks 05GB "(11)"]
-theorem relativeAssassinB_eq_relativeAssassinBfin_of_flat [Module.Flat R N] :
-    relativeAssassinB.{u, v, w, x} R S N =
-      relativeAssassinBfin.{u, v, w, x} R S N := sorry
-
-/-- Lemma 10.65.1 (12): if `R` is Noetherian and `N` is flat over `R`, then
-`A'_fin = B_fin`; together with (1) and (9)--(11), all six source sets are equal. -/
-@[stacks 05GB "(12)"]
-theorem relativeAssassinAprimeFin_eq_relativeAssassinBfin_of_isNoetherianRing_and_flat
-    [IsNoetherianRing R] [Module.Flat R N] :
-    relativeAssassinAprimeFin R S N =
-      relativeAssassinBfin.{u, v, w, x} R S N := sorry
-
 end Comparisons
 
 #check @relativeAssassinPrimeQuotient
-#check @relativeAssassinA_eq_relativeAssassinAprime
-#check @relativeAssassinAprimeFin_eq_relativeAssassinBfin_of_isNoetherianRing_and_flat
+

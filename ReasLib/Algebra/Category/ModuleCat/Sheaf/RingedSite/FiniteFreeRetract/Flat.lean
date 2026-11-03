@@ -40,36 +40,9 @@ variable [∀ U : C, ∀ V : Over U,
   HasWeakSheafify ((J.over U).over V) AddCommGrpCat.{max u v}]
 variable [∀ U : C, ∀ V : Over U,
   ((J.over U).over V).WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-/-- A flat finitely presented module sheaf is locally a retract of a finite free module
-sheaf. -/
-@[stacks 08FD, stacks 08BL "ringed-site form"]
-theorem FiniteFreeRetract.IsLocal.ofIsFinitePresentationOfFlat
-    (M : ringedSiteModuleCategory J 𝒪)
-    [M.IsFinitePresentation] [IsFlat 𝒪 M] :
-    FiniteFreeRetract.IsLocal M := sorry
 
 namespace FiniteFreeRetract.IsLocal
 
-/-- A module sheaf locally realized as a retract of a finite free module sheaf is finitely
-presented. -/
-@[stacks 08BL "converse, finite presentation", instance]
-theorem isFinitePresentation
-    (M : ringedSiteModuleCategory J 𝒪) [FiniteFreeRetract.IsLocal M] :
-    M.IsFinitePresentation := sorry
-
-/-- A module sheaf locally realized as a retract of a finite free module sheaf is flat. -/
-@[stacks 08BL "converse, flatness", instance]
-theorem isFlat
-    (M : ringedSiteModuleCategory J 𝒪) [FiniteFreeRetract.IsLocal M] :
-    IsFlat 𝒪 M := sorry
-
 end FiniteFreeRetract.IsLocal
-
-/-- Being locally a retract of a finite free module sheaf is equivalent to being finitely
-presented and flat. -/
-@[stacks 08BL "ringed-site characterization"]
-theorem FiniteFreeRetract.isLocal_iff_finitePresentation_and_flat
-    (M : ringedSiteModuleCategory J 𝒪) :
-    FiniteFreeRetract.IsLocal M ↔ M.IsFinitePresentation ∧ IsFlat 𝒪 M := sorry
 
 end SheafOfModules.RingedSite

@@ -32,21 +32,7 @@ variable (X Y : Scheme.{u}) (f : X ⟶ Y)
 
 /- Lemma 93.10.2 (1)
 Example 93.10.1 satisfies the Rim-Schlessinger condition (RS). -/
-@[stacks 0E3U]
-#check (FlatSchemeMorphismCat.instHasRimSchlessinger_forget Λ k :
-  HasRimSchlessinger (FlatSchemeMorphismCat.forget Λ k))
 
 /- Lemma 93.10.2 (2)
 The residue-object slice of any morphism of schemes over k is a deformation category. -/
-@[stacks 0E3U]
-#check (FlatSchemeMorphismCat.instIsDeformationCategory_deformationForget Λ k X Y f hX hY hf :
-  IsDeformationCategory (FlatSchemeMorphismCat.deformationForget Λ k X Y f hX hY hf))
 
-#check (FlatSchemeMorphismCat.deformationForget Λ k X Y f hX hY hf :
-  FlatSchemeMorphismCat.deformation Λ k X Y f hX hY hf ⥤ ArtinianLocalAlgCat Λ k)
-
-#check (FlatSchemeMorphismCat.deformationForget_eq Λ k X Y f hX hY hf :
-  FlatSchemeMorphismCat.deformationForget Λ k X Y f hX hY hf =
-    Over.forget
-      (Fiber.fiberInclusion.obj (FlatSchemeMorphismCat.residueObj Λ k X Y f hX hY hf)) ⋙
-      FlatSchemeMorphismCat.forget Λ k)

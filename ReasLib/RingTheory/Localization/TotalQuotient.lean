@@ -44,19 +44,6 @@ noncomputable def totalQuotientMap
     totalQuotientRing R →+* totalQuotientRing S :=
   IsLocalization.map (totalQuotientRing S) f h
 
-/-- Compute the total-quotient-ring map on an element of the source ring. -/
-theorem totalQuotientMap_apply
-    (f : R →+* S)
-    (h : nonZeroDivisors R ≤ Submonoid.comap f (nonZeroDivisors S))
-    (x : R) :
-    totalQuotientMap f h (algebraMap R (totalQuotientRing R) x) =
-      algebraMap S (totalQuotientRing S) (f x) := sorry
-
-/-- A flat algebra map preserves nonzerodivisors. -/
-theorem algebraMap_nonZeroDivisors_le_comap_of_flat
-    [Algebra R S] [Module.Flat R S] :
-    nonZeroDivisors R ≤ Submonoid.comap (algebraMap R S) (nonZeroDivisors S) := sorry
-
 end
 
 section MinimalPrimes

@@ -17,9 +17,6 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C]
 variable {J : GrothendieckTopology C}
-variable {U quotientStack :
-  StackOver.Groupoids.{u, v, max w (max u (max v vB)), max v vB} J}
-variable (atlas : U ⟶ quotientStack)
 
 namespace StackOver.Groupoids.TwoFibreProduct
 
@@ -34,9 +31,6 @@ U  ───▶ quotientStack
 ```
 
 with both maps `U ⟶ quotientStack` equal to `atlas` is `2`-cartesian. -/
-@[stacks 04LC]
-#check (CategoryTheory.StackOver.Groupoids.TwoFibreProduct.cone.isBilimit atlas atlas :
-  (CategoryTheory.StackOver.Groupoids.TwoFibreProduct.cone atlas atlas).IsBilimit)
 
 end StackOver.Groupoids.TwoFibreProduct
 

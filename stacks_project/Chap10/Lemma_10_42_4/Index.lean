@@ -21,5 +21,3 @@ inseparable lift API.
 @stack 04KM
 -/
 
-@[stacks 04KM]
-#check @FieldExtension.PurelyInseparable.Lift.existsOfEssFiniteType

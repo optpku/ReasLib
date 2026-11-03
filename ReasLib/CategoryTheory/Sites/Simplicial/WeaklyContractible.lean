@@ -33,29 +33,7 @@ namespace CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C] [HasPullbacks C]
 
-/-- A singleton hypercover is a simplicial object over `U` whose degree-zero augmentation
-and every relative matching map generate covering sieves. -/
-def IsSingletonHypercover (J : GrothendieckTopology C) {U : C}
-    (K : SimplicialObject (Over U)) : Prop :=
-  MorphismProperty.Hypercovering
-    (fun _ _ f ↦ Sieve.generate (Presieve.singleton f) ∈ J _) K
-
 namespace Cech
-
-/-- Derived sections of a bounded-below coefficient complex are computed by the total Čech
-complex of a degreewise weakly contractible singleton hypercover. -/
-theorem isIsomorphic_rGamma_total (J : GrothendieckTopology C) (U : C)
-    [HasSheafify J AddCommGrpCat.{w}]
-    [IsGrothendieckAbelian (Sheaf J AddCommGrpCat.{w})]
-    [Functor.HasRightDerivedFunctor
-      ((siteAbelianSectionsFunctor J U).mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
-      (HomotopyCategory.Plus.quasiIso (Sheaf J AddCommGrpCat.{w}))]
-    (K : SimplicialObject (Over U)) (hK : IsSingletonHypercover J K)
-    (hW : ∀ n : ℕ, J.IsWeaklyContractible ((K.obj (op (SimplexCategory.mk n))).left))
-    (ℰ : CochainComplex.Plus (Sheaf J AddCommGrpCat.{w})) :
-    IsIsomorphic
-      ((siteAbelianSectionsBoundedBelowDerived J U ⋙ DerivedCategory.Plus.ι).obj (Q.obj ℰ))
-      (DerivedCategory.Q.obj ((totalFunctor K).obj ℰ.obj)) := sorry
 
 end Cech
 

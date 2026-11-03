@@ -40,22 +40,4 @@ def FiberCriterion (q : PrimeSpectrum S) : Prop :=
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Lemma 10.137.16 (Stacks 00TF): the local smooth-fiber criterion makes the
-algebra smooth on a principal-open neighborhood of the target prime. -/
-@[stacks 00TF "smoothness at a prime from a local smooth fiber"]
-theorem of_fiberCriterion {q : PrimeSpectrum S} (h : FiberCriterion R S q) :
-    Algebra.SmoothAtPrime R S q := sorry
-
-/-- A source-style constructor for smoothness at a prime.  Prefer
-`of_fiberCriterion` when the three hypotheses are reused as one condition. -/
-@[stacks 00TF "smoothness at a prime from a local smooth fiber"]
-theorem of_fiber (q : PrimeSpectrum S)
-    (hfp : ∃ g : S, g ∉ q.asIdeal ∧ Algebra.FinitePresentation R (Localization.Away g))
-    (hflat :
-      (Localization.localRingHom (q.asIdeal.under R) q.asIdeal (algebraMap R S) rfl).Flat)
-    (hfiber :
-      Algebra.SmoothAtPrime (q.asIdeal.under R).ResidueField
-        ((q.asIdeal.under R).Fiber S) (fiberPrimeAt R S q)) :
-    Algebra.SmoothAtPrime R S q := sorry
-
 end Algebra.SmoothAtPrime

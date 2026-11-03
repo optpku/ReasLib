@@ -35,11 +35,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-#check (AlgebraicGeometry.AlgebraicStack.Points.isOpen_iff :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X] (s : Set (Points X)),
-    IsOpen s ↔
-      ∀ ⦃U : AlgebraicSpace S⦄ (p : U.toGroupoids ⟶ X)
-        [Groupoids.Hom.Flat p] [Groupoids.Hom.LocallyOfFinitePresentation p],
-        IsOpen (Points.mapSpace p ⁻¹' s))
-
 end AlgebraicGeometry.AlgebraicStack

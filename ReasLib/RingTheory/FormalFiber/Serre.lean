@@ -30,9 +30,4 @@ namespace FieldAlgebraProperty
 abbrev serreConditionS (n : ℕ) : FieldAlgebraProperty.{u, v} :=
   fun k A ↦ fun [Field k] [CommRing A] [Algebra k A] ↦ SerreConditionS A n
 
-/-- Serre's condition `(S_n)` satisfies the five formal-fiber permanence laws. -/
-@[stacks 0BIY "Serre condition formal-fiber laws"]
-instance serreConditionS.formalFiberLaws (n : ℕ) :
-    (serreConditionS n : FieldAlgebraProperty.{u, u}).FormalFiberLaws := sorry
-
 end FieldAlgebraProperty

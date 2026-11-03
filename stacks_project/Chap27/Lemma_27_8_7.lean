@@ -38,9 +38,6 @@ variable [SetLike.GradedSMul 𝒜 ℳ]
 
 /- Lemma 27.8.7 (3): for every `ℤ`-graded `A`-module, the sheaf associated by
 degree-zero homogeneous localization is quasi-coherent on `AlgebraicGeometry.Proj 𝒜`. -/
-@[stacks 01MB] #check
-  (AlgebraicGeometry.Proj.associatedSheaf_isQuasicoherent 𝒜 ℳ :
-    (AlgebraicGeometry.Proj.associatedSheaf 𝒜 ℳ).IsQuasicoherent)
 
 end
 

@@ -21,11 +21,3 @@ of a ReasLib saturation tower's eventual-realization invariant.
 open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
-@[stacks 00YP "omega refinement terminal system"] #check @OrderedRefinement.Saturation.Tower.telescopeTargetComplete
-
-@[stacks 00YP "omega refinement advance"] #check @OrderedRefinement.Saturation.Tower.ofAdvance
-
-@[stacks 00YP "omega tower separation"] #check @OrderedRefinement.Saturation.Tower.toDiagram
-
-@[stacks 00YP "omega tower request realization"] #check @OrderedRefinement.Saturation.Tower.eventuallyRealizes
-#check @OrderedRefinement.Saturation.Tower.telescopeStage.targetComplete

@@ -28,23 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.CoherentCompletion
 
-/-- The canonical completion functor `Coh(𝒪_X) ⥤ Coh(X, I)` is exact. -/
-theorem exact {S : Scheme.{u}} {X : AlgebraicSpace S} [IsNoetherian X]
-    (I : IdealSubobject X) [IsQuasiCoherent I] :
-    exactFunctor (Coh X) (CoherentFormalModules X I) (functor I) := sorry
-
-/-- Canonical coherent completion preserves finite limits. -/
-instance preservesFiniteLimits {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsNoetherian X] (I : IdealSubobject X) [IsQuasiCoherent I] :
-    PreservesFiniteLimits (functor I) := sorry
-
-/-- Canonical coherent completion preserves finite colimits. -/
-instance preservesFiniteColimits {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsNoetherian X] (I : IdealSubobject X) [IsQuasiCoherent I] :
-    PreservesFiniteColimits (functor I) := sorry
-
-/-- Canonical coherent completion is additive. -/
-instance additive {S : Scheme.{u}} {X : AlgebraicSpace S} [IsNoetherian X]
-    (I : IdealSubobject X) [IsQuasiCoherent I] : (functor I).Additive := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.CoherentCompletion

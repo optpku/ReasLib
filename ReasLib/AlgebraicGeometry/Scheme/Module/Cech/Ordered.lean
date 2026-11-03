@@ -68,24 +68,6 @@ theorem differential_π (𝒰 : ι → X.Opens) (ℱ : X.Modules) (p : ℕ)
             restriction 𝒰 ℱ σ j) := by
   exact biproduct.lift_π _ _
 
-/-- Two consecutive ordered Čech differentials compose to zero. -/
-theorem differential_comp (𝒰 : ι → X.Opens) (ℱ : X.Modules) (p : ℕ) :
-    differential 𝒰 ℱ p ≫ differential 𝒰 ℱ (p + 1) = 0 := sorry
-
-/-- The ordered module-valued Čech cochain complex of a finite family of opens. -/
-noncomputable def complex (𝒰 : ι → X.Opens) (ℱ : X.Modules) :
-    CochainComplex X.Modules ℕ :=
-  CochainComplex.of (term 𝒰 ℱ) (differential 𝒰 ℱ) (differential_comp 𝒰 ℱ)
-
-/-- The degree-`p` object of the ordered Čech complex is its finite biproduct term. -/
-theorem complex_X (𝒰 : ι → X.Opens) (ℱ : X.Modules) (p : ℕ) :
-    (complex 𝒰 ℱ).X p = term 𝒰 ℱ p := rfl
-
-/-- The differential from degree `p` to degree `p + 1` is the alternating restriction map. -/
-theorem complex_d (𝒰 : ι → X.Opens) (ℱ : X.Modules) (p : ℕ) :
-    (complex 𝒰 ℱ).d p (p + 1) = differential 𝒰 ℱ p := by
-  exact CochainComplex.of_d (term 𝒰 ℱ) (differential 𝒰 ℱ) p
-
 /-- The canonical map from a module sheaf to the degree-zero ordered Čech term. -/
 noncomputable def augmentationMap (𝒰 : ι → X.Opens) (ℱ : X.Modules) :
     ℱ ⟶ term 𝒰 ℱ 0 :=
@@ -102,35 +84,6 @@ theorem augmentationMap_π (𝒰 : ι → X.Opens) (ℱ : X.Modules)
       (RingedSpace.OpenSubspace.Pushforward.adjunction X.toRingedSpace
         (TopCat.Presheaf.Cech.intersection 𝒰 σ.toFun)).unit.app ℱ := by
   exact biproduct.lift_π _ _
-
-/-- The degree-zero augmentation is killed by the first ordered Čech differential. -/
-theorem augmentationMap_comp_d (𝒰 : ι → X.Opens) (ℱ : X.Modules) :
-    augmentationMap 𝒰 ℱ ≫ differential 𝒰 ℱ 0 = 0 := sorry
-
-/-- The canonical augmentation from the module sheaf concentrated in degree zero to its ordered
-Čech complex. -/
-noncomputable def augmentation (𝒰 : ι → X.Opens) (ℱ : X.Modules) :
-    (CochainComplex.single₀ X.Modules).obj ℱ ⟶ complex 𝒰 ℱ :=
-  (CochainComplex.fromSingle₀Equiv (complex 𝒰 ℱ) ℱ).symm
-    ⟨augmentationMap 𝒰 ℱ, augmentationMap_comp_d 𝒰 ℱ⟩
-
-/-- The degree-zero component of the canonical augmentation is the explicit augmentation map. -/
-theorem augmentation_f_zero (𝒰 : ι → X.Opens) (ℱ : X.Modules) :
-    (augmentation 𝒰 ℱ).f 0 = augmentationMap 𝒰 ℱ := by
-  exact CochainComplex.fromSingle₀Equiv_symm_apply_f_zero _ _
-
-/-- The extended ordered Čech complex, with the original module sheaf in degree zero. -/
-noncomputable def extended (𝒰 : ι → X.Opens) (ℱ : X.Modules) :
-    CochainComplex X.Modules ℕ :=
-  CochainComplex.fromSingle₀AsComplex (complex 𝒰 ℱ) ℱ (augmentation 𝒰 ℱ)
-
-/-- Degree zero of the extended ordered Čech complex is the original module sheaf. -/
-theorem extended_X_zero (𝒰 : ι → X.Opens) (ℱ : X.Modules) :
-    (extended 𝒰 ℱ).X 0 = ℱ := rfl
-
-/-- Degree `p + 1` of the extended ordered Čech complex is the ordered degree-`p` term. -/
-theorem extended_X_succ (𝒰 : ι → X.Opens) (ℱ : X.Modules) (p : ℕ) :
-    (extended 𝒰 ℱ).X (p + 1) = term 𝒰 ℱ p := rfl
 
 end AlgebraicGeometry.Scheme.ModuleCech.Ordered
 

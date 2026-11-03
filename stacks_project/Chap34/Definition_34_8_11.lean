@@ -34,6 +34,5 @@ and the finite affine covering families.
 
 #check AlgebraicGeometry.Scheme.AffineOver
 #check AlgebraicGeometry.Scheme.bigAffinePhPrecoverage
-#check AlgebraicGeometry.Scheme.mem_bigAffinePhPrecoverage_iff
-#check AlgebraicGeometry.Scheme.ofArrows_mem_bigAffinePhPrecoverage_iff
+
 #check AlgebraicGeometry.Scheme.bigAffinePhTopology

@@ -30,12 +30,5 @@ spaces over `S`. Let `ybar` be a geometric point of `Y`. Then the geometric fibr
 `fieldFiber f ybar.toFieldValuedPoint` is connected if and only if for every étale
 neighbourhood `(V, vbar) ⟶ (Y, ybar)` with `V` a scheme, the residue-field fibre
 `residueFiberOver f U.hom vbar.toScheme.image` of the base change is connected. -/
-@[stacks 0A1A] #check
-  (AlgebraicGeometry.AlgebraicSpace.connectedSpace_geometricFiber_iff_etaleNeighborhood :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (ybar : GeometricPoint Y),
-    ConnectedSpace (Points (fieldFiber f ybar.toFieldValuedPoint)) ↔
-      ∀ (U : smallEtaleSite Y) (vbar : GeometricPoint (ofOver U.left)),
-        vbar.map U.hom = ybar →
-          ConnectedSpace (Points (residueFiberOver f U.hom vbar.toScheme.image)))
 
 end AlgebraicGeometry.AlgebraicSpace

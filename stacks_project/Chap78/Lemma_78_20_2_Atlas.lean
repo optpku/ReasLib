@@ -25,14 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidAlgebraicSpace
 
-/-- The canonical fppf atlas with the definitionally compatible legacy quotient-stack type. -/
-def atlas {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B) :
-    CartesianBasedFunctor (stackInSets G.U.left).p (quotientStack G).p :=
-  fppfAtlas G
-
-#check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.fppfAtlas :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B),
-      CartesianBasedFunctor (stackInSets G.U.left).p (fppfQuotientStack G).p)
-
 end AlgebraicGeometry.GroupoidAlgebraicSpace

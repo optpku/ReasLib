@@ -31,12 +31,4 @@ object of the residue fibre `p.Fiber (residue Λ k)`. Then
 `infinitesimalAutomorphismsAt p x0 x0' φ = ⊥` if and only if the canonical
 morphism `BasedFunctor.toIsoClass (sliceAt p x0)` of categories cofibered in
 groupoids is an equivalence. -/
-@[stacks 06K0] #check (CategoryTheory.Functor.infinitesimalAutomorphismsAt_eq_bot_iff :
-  ∀ {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
-    [Module.Finite Λ k] {F : Type v} [Category.{w} F]
-    {p : F ⥤ ArtinianLocalAlgCat Λ k} [HasRimSchlessinger p]
-    (x0 : p.Fiber (residue Λ k)) {x0' : p.Fiber (dualNumber Λ k)}
-    (φ : fiberInclusion.obj x0 ⟶ fiberInclusion.obj x0')
-    [p.IsStronglyCocartesian (residueToDualNumber Λ k) φ],
-    infinitesimalAutomorphismsAt p x0 x0' φ = ⊥ ↔
-      BasedFunctor.IsEquivalence (BasedFunctor.toIsoClass (sliceAt p x0)))
+

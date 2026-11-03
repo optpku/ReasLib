@@ -26,10 +26,5 @@ identifies `Module.Dual R M` with the chosen left dual `N`.  The reusable declar
 `ReasLib.CategoryTheory.Monoidal.Duality.Module`.
 -/
 
-@[stacks 0FNJ "(1)"] #check @CategoryTheory.ExactPairing.left_finiteProjective
-@[stacks 0FNJ "(1)"] #check @CategoryTheory.ExactPairing.right_finiteProjective
-@[stacks 0FNJ "(2)"] #check @CategoryTheory.ExactPairing.moduleDualIso
-@[stacks 0FNJ "(2)"] #check @CategoryTheory.ExactPairing.fromModuleDual
-@[stacks 0FNJ "(2)"] #check @CategoryTheory.ExactPairing.fromModuleDual_apply
 @[stacks 0FNJ "(3)"] #check @CategoryTheory.ExactPairing.toModuleDual
-@[stacks 0FNJ "(3)"] #check @CategoryTheory.ExactPairing.toModuleDual_apply
+

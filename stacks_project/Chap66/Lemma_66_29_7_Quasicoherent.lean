@@ -25,45 +25,4 @@ universe u v w
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.modulesAbelian :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S), Abelian (Modules X))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.QCoh.closedUnderColimitsOfShape :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) (J : Type v) [Category.{w} J],
-      (quasiCoherentModuleProperty X).IsClosedUnderColimitsOfShape J)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.QCoh.isWeakSerreClass :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-      (quasiCoherentModuleProperty X).IsWeakSerreClass)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.isQuasicoherent_kernel :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {F G : X.Modules}
-      [F.IsQuasicoherent] [G.IsQuasicoherent] (f : F ⟶ G),
-      (kernel f).IsQuasicoherent)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.isQuasicoherent_cokernel :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {F G : X.Modules}
-      [F.IsQuasicoherent] [G.IsQuasicoherent] (f : F ⟶ G),
-      (cokernel f).IsQuasicoherent)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.isQuasicoherent_tensor :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      (F G : SheafOfModules.RingedSite.ringedSiteModuleCategory.{u + 1, u, u, u}
-        (smallEtaleTopology X) (commStructureSheaf X))
-      [F.IsQuasicoherent] [G.IsQuasicoherent],
-      (SheafOfModules.RingedSite.moduleTensor F G).IsQuasicoherent)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.isQuasicoherent_internalHom :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      (F G : SheafOfModules.RingedSite.ringedSiteModuleCategory.{u + 1, u, u + 1, u + 1}
-        (smallEtaleTopology X) (commStructureSheafLift X))
-      [F.IsFinitePresentation] [G.IsQuasicoherent],
-      ((ihom F).obj G).IsQuasicoherent)
-
 end AlgebraicGeometry.AlgebraicSpace

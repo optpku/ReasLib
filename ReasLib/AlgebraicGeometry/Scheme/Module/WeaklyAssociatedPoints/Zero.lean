@@ -24,17 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- A quasicoherent module on a scheme is zero if and only if its weakly
-associated locus is empty. -/
-@[stacks 05AP]
-theorem isZero_iff_weakAss_eq_empty {X : Scheme.{u}} (ℱ : X.Modules)
-    [ℱ.IsQuasicoherent] :
-    IsZero ℱ ↔ ℱ.weakAss = (∅ : Set X) := sorry
-
-/-- A quasicoherent module on a scheme is zero if and only if no point is
-weakly associated to it. -/
-theorem isZero_iff_forall_not_weaklyAssociatedAt {X : Scheme.{u}} (ℱ : X.Modules)
-    [ℱ.IsQuasicoherent] :
-    IsZero ℱ ↔ ∀ x : X, ¬ ℱ.weaklyAssociatedAt x := sorry
-
 end AlgebraicGeometry.Scheme.Modules

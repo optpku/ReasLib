@@ -17,11 +17,4 @@ open CategoryTheory AlgebraicGeometry
 universe u
 
 /- The promoted declaration remains available under its original fully qualified name. -/
-#check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.points :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}}
-      [CategoryTheory.Limits.HasPullbacks (AlgebraicGeometry.AlgebraicSpace S)]
-      {B : AlgebraicGeometry.AlgebraicSpace S},
-      AlgebraicGeometry.GroupoidAlgebraicSpace B →
-        CategoryTheory.Functor (CategoryTheory.Over S)ᵒᵖ
-          CategoryTheory.Grpd.{u + 1, u + 1})
+

@@ -52,11 +52,6 @@ theorem basicOpen_isAffineOpen (n : ℕ) (f : MvPolynomial (Fin (n + 1)) R)
 abbrev coordinate (n : ℕ) (i : Fin (n + 1)) : MvPolynomial (Fin (n + 1)) R :=
   MvPolynomial.X i
 
-/-- The coordinate polynomial `T_i` has degree `1` in the standard grading on
-`R[T_0, ..., T_n]`. -/
-theorem coordinate_mem_grading_one (n : ℕ) (i : Fin (n + 1)) :
-    coordinate (R := R) n i ∈ grading R n 1 := sorry
-
 /-- The standard chart `D₊(T_i)` on `scheme R n` is affine. -/
 @[stacks 01MB "projective coordinate chart affineness"]
 theorem coordinateBasicOpen_isAffineOpen (n : ℕ) (i : Fin (n + 1)) :
@@ -71,18 +66,6 @@ abbrev coordinateBasicOpen (n : ℕ) (i : Fin (n + 1)) :
   ⟨basicOpen (R := R) n (coordinate (R := R) n i),
     Proj.isAffineOpen_basicOpen (grading R n) (MvPolynomial.X i)
       (MvPolynomial.isHomogeneous_X R i) Nat.zero_lt_one⟩
-
-/-- The homogeneous coordinates generate the standard projective coordinate ring over its
-degree-zero piece. -/
-theorem coordinates_generate (n : ℕ) :
-    Algebra.adjoin (grading R n 0)
-      (Set.range (coordinate (R := R) n)) = ⊤ := sorry
-
-/-- The standard affine coordinate charts cover projective space. -/
-@[stacks 01NG "projective coordinate chart cover"]
-theorem iSup_coordinateBasicOpen_eq_top (n : ℕ) :
-    (⨆ i : Fin (n + 1),
-      (coordinateBasicOpen (R := R) n i : (scheme R n).Opens)) = ⊤ := sorry
 
 /-- The degree-zero homogeneous localization away from the coordinate `T_i`. -/
 abbrev coordinateAway (n : ℕ) (i : Fin (n + 1)) :=
@@ -283,7 +266,6 @@ theorem affineChartHom_comp_dehomogenization (n : ℕ) (i : Fin (n + 1))
     HomogeneousLocalization.Away.val_mk, coordinate]
   rfl
 
-
 /-- The explicit ring equivalence from the degree-zero coordinate localization to affine
 polynomial coordinates. -/
 @[stacks 01NG "projective coordinate chart ring equivalence"]
@@ -358,12 +340,6 @@ noncomputable abbrev comparison (n : ℕ) (i : Fin (n + 1)) :
     (coordinateBasicOpen (R := R) n i : (scheme R n).Opens).toScheme ⟶
       𝔸(ULift.{u} (Fin n); Spec (CommRingCat.of R)) :=
   (iso (R := R) n i).hom
-
-/-- The standard coordinate-chart comparison respects the structure maps to `Spec(R)`. -/
-theorem comparison_toSpec (n : ℕ) (i : Fin (n + 1)) :
-    comparison (R := R) n i ≫
-        (𝔸(ULift.{u} (Fin n); Spec (CommRingCat.of R)) ↘ Spec (CommRingCat.of R)) =
-      (coordinateBasicOpen (R := R) n i).1.ι ≫ toSpec R n := sorry
 
 end CoordinateChart
 

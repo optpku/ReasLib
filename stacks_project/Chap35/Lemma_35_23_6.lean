@@ -13,8 +13,4 @@ universe u
 
 /- Lemma 35.23.6: the property `P(f)` given by “`f` is separated” is fpqc local
 on the base. -/
-@[stacks 02KU] #check (AlgebraicGeometry.IsSeparated.isLocalAtTargetFpqc :
-  CategoryTheory.MorphismProperty.IsLocalAtTarget
-    (@AlgebraicGeometry.IsSeparated :
-      CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-    AlgebraicGeometry.Scheme.fpqcPrecoverage)
+

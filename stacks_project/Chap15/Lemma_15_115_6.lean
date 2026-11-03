@@ -21,5 +21,4 @@ tag `0EXV`; the reusable field-model owner is `DVR.Field.IsTamelyRamified`.
 -/
 
 /- Lemma 15.115.6: tameness descends in a finite separable tower. -/
-@[stacks 0EXV "Lemma 15.115.6: tame ramification descends in a finite separable tower"]
-#check @DVR.Field.IsTamelyRamified.ofTower
+

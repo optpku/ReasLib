@@ -34,15 +34,7 @@ variable {A : Type u} [CommRing A]
     (hIJ : Ideal.map (algebraMap A (tensorPowerCarrier A ι n)) I ≤ J)
     (E : DividedPowerEnvelope I γ
       (algebraMap A (tensorPowerCarrier A ι n)) J hIJ)
-    (hE : DividedPowerEnvelope.IsUniversal γ
-      (algebraMap A (tensorPowerCarrier A ι n)) hIJ E)
 
 /- 60.17.1.1: `crystallineDn` is the inverse limit of the positive `p`-power quotient rings
 of its divided-power envelope. -/
-@[stacks 07L3]
-#check
-  (CategoryTheory.CommRingCat.IdealPower.Positive.adicCompletionLimitIso
-    (Ideal.span {(p : E.D)}) :
-      CommRingCat.of (crystallineDn p I γ π hπ n hIC hpnil J hJ hIJ E hE) ≅
-        limit (CategoryTheory.CommRingCat.IdealPower.Positive.system
-          (Ideal.span {(p : E.D)})))
+

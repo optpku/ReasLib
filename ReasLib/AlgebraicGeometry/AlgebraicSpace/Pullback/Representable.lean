@@ -35,16 +35,4 @@ def representablePullbackSnd {f : X ⟶ Y} (hf : yoneda.relativelyRepresentable 
     ofOver (hf.pullback g) ⟶ ofOver V :=
   ofOverMap (hf.snd g)
 
-/-- The represented projections form a cartesian square of algebraic spaces. -/
-theorem representablePullback_isPullback {f : X ⟶ Y} (hf : yoneda.relativelyRepresentable f)
-    {V : Over S} (g : ofOver V ⟶ Y) :
-    IsPullback (representablePullbackFst hf g) (representablePullbackSnd hf g) f g :=
-  sorry
-
-/-- The projection to the source space is étale when the morphism from the base scheme is étale. -/
-instance instEtaleRepresentablePullbackFst {f : X ⟶ Y}
-    (hf : yoneda.relativelyRepresentable f) {V : Over S} (g : ofOver V ⟶ Y) [Etale g] :
-    Etale (representablePullbackFst hf g) :=
-  Etale.of_isPullback (representablePullback_isPullback hf g).flip inferInstance
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

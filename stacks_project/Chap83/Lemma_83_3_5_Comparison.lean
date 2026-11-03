@@ -26,7 +26,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.PreRelation
 variable {S : Scheme.{u}} {B : AlgebraicSpace S} {U X X' : Over B}
 variable (P : PreRelation U) {φ : U ⟶ X} (hφ : P.IsInvariantHom φ) (f : X' ⟶ X)
 
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.isInvariantHom_pullback_snd P hφ f :
-  (P.baseChange hφ f).IsInvariantHom (pullback.snd φ f))
-
 end AlgebraicGeometry.AlgebraicSpace.PreRelation

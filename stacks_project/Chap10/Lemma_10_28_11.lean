@@ -42,6 +42,5 @@ resulting `IsPrincipalIdealRing R` instance to an ideal `I`. -/
 
 /- The source-shaped companion returns the result for a chosen ideal without
 installing a local `IsPrincipalIdealRing` instance. -/
-#check @Ideal.isPrincipal_of_prime
 
 end

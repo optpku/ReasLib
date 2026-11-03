@@ -30,13 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-/-- The associated points of a coherent module on a locally Noetherian algebraic space
-that lie in a quasi-compact open subset form a finite set. -/
-@[stacks 0CUN]
-theorem associatedPoints_inter_quasiCompactOpen_finite
-    {S : Scheme.{u}} {X : AlgebraicSpace S} [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (W : Opens |X|) (hW : IsCompact (W : Set |X|)) :
-    (F.weakAss ∩ (W : Set |X|)).Finite :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

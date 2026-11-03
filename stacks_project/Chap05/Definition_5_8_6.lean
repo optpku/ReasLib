@@ -23,8 +23,6 @@ Generic-point and sober-space statements are owned by
 #check @IsGenericPoint
 
 /- Definition 5.8.6 (1): the irreducible-closed specialization has a reusable specification. -/
-@[stacks 004X "generic points of irreducible closed subsets"]
-#check @TopologicalSpace.IrreducibleCloseds.isGenericPoint_iff_mem_and_eq_closure_singleton
 
 /- Definition 5.8.6 (2): Kolmogorov spaces are the canonical Mathlib predicate. -/
 @[stacks 004X "Kolmogorov spaces"]
@@ -35,5 +33,4 @@ Generic-point and sober-space statements are owned by
 #check @QuasiSober
 
 /- Definition 5.8.6 (4): sober spaces are represented by `T0Space` and `QuasiSober`. -/
-@[stacks 004X "sober spaces via unique generic points"]
-#check @sober_iff_forall_irreducibleCloseds_existsUnique_genericPoint
+

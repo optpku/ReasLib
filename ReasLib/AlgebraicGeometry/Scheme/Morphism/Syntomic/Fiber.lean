@@ -26,11 +26,4 @@ namespace AlgebraicGeometry.Syntomic
 
 variable {X S : Scheme.{u}}
 
-/-- A flat, locally finitely presented scheme morphism whose residue-field fibers are syntomic
-is syntomic. -/
-theorem of_syntomic_fiberToSpecResidueField
-    (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
-    (h : ∀ s : S, Syntomic (f.fiberToSpecResidueField s)) :
-    Syntomic f := sorry
-
 end AlgebraicGeometry.Syntomic

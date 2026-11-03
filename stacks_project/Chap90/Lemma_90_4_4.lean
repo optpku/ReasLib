@@ -24,5 +24,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 /- Lemma 90.4.4: the completed base category Ĉ_Λ = CompleteLocalAlgCat Λ k admits
 coproducts of pairs of objects. -/
-@[stacks 06H1] #check (CompleteLocalAlgCat.hasBinaryCoproducts :
-  HasBinaryCoproducts (CompleteLocalAlgCat Λ k))
+

@@ -29,14 +29,4 @@ namespace AlgebraicGeometry.Scheme
 
 variable (X : Scheme.{u})
 
-/-- A Noetherian scheme is geometrically unibranch exactly when the punctured spectrum of every
-strict Henselization of each stalk away from the generic points is connected. -/
-theorem isGeometricallyUnibranch_iff_connectedSpace_puncturedSpectrum [IsNoetherian X] :
-    X.isGeometricallyUnibranch ↔
-      ∀ x : X,
-        x ∉ genericPoints X →
-          ∀ (Ash : Type u) [CommRing Ash] [Algebra (X.presheaf.stalk x) Ash]
-            [IsStrictHenselizationOf (X.presheaf.stalk x) Ash],
-              ConnectedSpace (AlgebraicGeometry.PuncturedSpectrum.scheme Ash) := sorry
-
 end AlgebraicGeometry.Scheme

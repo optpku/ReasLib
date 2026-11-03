@@ -22,7 +22,4 @@ bounded-chain and equal-length prime-interval views are provided by
 `ReasLib.RingTheory.Catenary.PrimeSpectrum`. -/
 @[stacks 00NI "catenary ring"]
 #check @IsCatenaryRing
-@[stacks 00NI "bounded finite prime chains"]
-#check @IsCatenaryRing.primeChainsBounded
-@[stacks 00NI "equal lengths of maximal prime chains"]
-#check @IsCatenaryRing.maximalPrimeChainsHaveSameLength
+

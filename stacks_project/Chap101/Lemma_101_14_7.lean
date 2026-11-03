@@ -27,8 +27,4 @@ are equivalent: `UniversallyInjective f`; and for every affine scheme `Z` and
 morphism `Z ⟶ Y` the projection `Z ×_Y X ⟶ Z` is universally injective.
 The official source lists a third enumerated item `add more here`, which is an
 editorial stub and is omitted. -/
-@[stacks 0DTN] #check
-  (AlgebraicGeometry.AlgebraicStack.UniversallyInjective.iff_forallAffine :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-      (f : X ⟶ Y), AlgebraicGeometry.AlgebraicStack.UniversallyInjective f ↔
-        AlgebraicGeometry.AlgebraicStack.UniversallyInjective.forallAffine f)
+

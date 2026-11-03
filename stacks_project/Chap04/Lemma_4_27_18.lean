@@ -25,8 +25,5 @@ variable (hcomm : CommSq a (L.map f) (L.map f') b)
 
 /- Lemma 4.27.18: a commutative square in a localization with a right calculus of fractions lifts
 to a diagram of right fractions in the original category. -/
-@[stacks 05Q7]
-#check (existsCommSqLift L W f f' a b hcomm :
-  Nonempty (CommSqLift L W f f' a b))
 
 end CategoryTheory.MorphismProperty.RightFraction

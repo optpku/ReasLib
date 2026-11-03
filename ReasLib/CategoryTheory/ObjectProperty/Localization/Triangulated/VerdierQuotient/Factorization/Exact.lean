@@ -54,13 +54,6 @@ noncomputable abbrev facIso (F : D ⥤ E) [F.CommShift ℤ] [F.IsTriangulated]
     P.trW.Q ⋙ factor P F h_inverts ≅ F :=
   Localization.Lifting.iso P.trW.Q P.trW F (factor P F h_inverts)
 
-/-- The canonical exact factor strictly composes with the quotient functor to the original
-functor. -/
-@[simp, stacks 05RJ "strict factorization of the exact Verdier factor"]
-theorem fac (F : D ⥤ E) [F.CommShift ℤ] [F.IsTriangulated]
-    (h_inverts : P.trW.IsInvertedBy F) :
-    P.trW.Q ⋙ factor P F h_inverts = F := sorry
-
 section
 
 variable [IsTriangulated D] [P.IsTriangulated]
@@ -72,43 +65,13 @@ noncomputable instance commShift (F : D ⥤ E) [F.CommShift ℤ]
     (factor P F h_inverts).CommShift ℤ :=
   Functor.commShiftOfLocalization P.trW.Q P.trW ℤ F (factor P F h_inverts)
 
-/-- The canonical factor of an exact functor through a Verdier quotient is triangulated. -/
-@[stacks 05RJ "exactness of the canonical Verdier factor"]
-noncomputable instance isTriangulated (F : D ⥤ E) [F.CommShift ℤ]
-    [F.IsTriangulated] (h_inverts : P.trW.IsInvertedBy F) :
-    (factor P F h_inverts).IsTriangulated := sorry
-
-/-- The canonical exact factor admits the triangulated structure used in the source-facing
-universal property. -/
-@[stacks 05RJ "triangulated structure on the canonical exact Verdier factor"]
-theorem hasTriangulatedStructure (F : D ⥤ E) [F.CommShift ℤ]
-    [F.IsTriangulated] (h_inverts : P.trW.IsInvertedBy F) :
-    (factor P F h_inverts).HasTriangulatedStructure := sorry
-
 end
-
-/-- The canonical exact factor maps a morphism from the quotient functor by conjugating its
-original image with `facIso`. -/
-@[reassoc, stacks 05RJ "map computation for the exact Verdier factor"]
-theorem map_Q (F : D ⥤ E) [F.CommShift ℤ] [F.IsTriangulated]
-    (h_inverts : P.trW.IsInvertedBy F) {X Y : D} (f : X ⟶ Y) :
-    (factor P F h_inverts).map (P.trW.Q.map f) =
-      (facIso P F h_inverts).hom.app X ≫ F.map f ≫
-        (facIso P F h_inverts).inv.app Y := sorry
 
 end factor
 
 section
 
 variable [IsTriangulated D] [P.IsTriangulated]
-
-/-- Stacks 05RJ: an exact functor vanishing on `P` has a unique strict factorization through
-the Verdier quotient by `P`, with triangulated structure. -/
-@[stacks 05RJ]
-theorem existsUnique (F : D ⥤ E) [F.CommShift ℤ] [F.IsTriangulated]
-    (hP : P ≤ F.kernel) :
-    ∃! F' : D / P ⥤ E,
-      P.trW.Q ⋙ F' = F ∧ F'.HasTriangulatedStructure := sorry
 
 end
 

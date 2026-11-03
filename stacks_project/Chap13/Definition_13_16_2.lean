@@ -19,9 +19,9 @@ localization `unit`. -/
 @[stacks 015A] #check @CategoryTheory.Functor.RightDerived.Bounded.functor
 @[stacks 015A] #check @CategoryTheory.Functor.RightDerived.Bounded.unit
 @[stacks 015A] #check @CategoryTheory.Functor.RightDerived.Bounded.degree
-@[stacks 015A] #check @CategoryTheory.Functor.RightDerived.Bounded.zero
+
 @[stacks 015A] #check @CategoryTheory.Functor.RightDerived.Bounded.Vanishes.inDegree
-@[stacks 015A] #check @CategoryTheory.Functor.toBoundedBelowDerived.singleIso
+
 #check @CategoryTheory.DerivedCategory.Plus.singleFunctor.fromHomotopy.iso
 
 end

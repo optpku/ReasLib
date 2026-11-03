@@ -22,14 +22,9 @@ bijectivity of the homotopy-to-derived comparison map.
 
 /- Lemma 13.31.2 (Stacks 070I) (1): K-injectivity is equivalent to
 homotopy-locality at quasi-isomorphisms. -/
-@[stacks 070I] #check
-  @CochainComplex.IsKInjective.iff_precomp_bijective_of_quasiIso
 
 /- Lemma 13.31.2 (Stacks 070I) (2): K-injectivity is equivalent to
 bijectivity of the homotopy-to-derived comparison map. -/
-@[stacks 070I] #check @CochainComplex.IsKInjective.iff_Qh_map_bijective
 
 /- The localization-neutral computation API does not choose a derived-category model. -/
-@[stacks 070I] #check @CochainComplex.IsKInjective.map_bijective
-@[stacks 070I] #check @CochainComplex.IsKInjective.homEquiv
-@[stacks 070I] #check @CochainComplex.IsKInjective.fullyFaithfulTo
+

@@ -26,24 +26,10 @@ universe u v
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 73.5.2: any étale covering is a smooth covering. -/
-@[stacks 0DFA] #check (AlgebraicGeometry.AlgebraicSpace.smoothCovering_of_etaleCovering :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {ι : Type v}
-    {family : ι → Over X},
-    EtaleCovering family → SmoothCovering family)
 
 /- Lemma 73.5.2: any Zariski covering is a smooth covering. -/
-@[stacks 0DFA] #check (AlgebraicGeometry.AlgebraicSpace.smoothCovering_of_zariskiPrecoverage :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {ι : Type v}
-    {Xᵢ : ι → AlgebraicSpace S} {f : ∀ i, Xᵢ i ⟶ X},
-    Presieve.ofArrows Xᵢ f ∈ zariskiPrecoverage S X →
-      SmoothCovering (fun i ↦ Over.mk (f i)))
 
 /- An indexed family that belongs to `etalePrecoverage` is a `SmoothCovering`
 after presentation as an `Over` family. -/
-#check (AlgebraicGeometry.AlgebraicSpace.smoothCovering_of_mem_etalePrecoverage :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {ι : Type v}
-    {Xᵢ : ι → AlgebraicSpace S} {f : ∀ i, Xᵢ i ⟶ X},
-    Presieve.ofArrows Xᵢ f ∈ etalePrecoverage X →
-      SmoothCovering (fun i ↦ Over.mk (f i)))
 
 end AlgebraicGeometry.AlgebraicSpace

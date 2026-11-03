@@ -28,20 +28,6 @@ namespace End
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The multiplicative endomorphism monoid is commutative when categorical
-composition at the object is commutative. -/
-theorem mul_comm_of_comp_comm [IsGroupoid C] (X : C)
-    (h_comm : ∀ f g : X ⟶ X, f ≫ g = g ≫ f) (f g : End X) :
-    f * g = g * f := sorry
-
-/-- The canonical commutative-group structure on `End X` in a groupoid whose
-endomorphisms at `X` commute under categorical composition. -/
-noncomputable def commGroupOfCompComm [IsGroupoid C] (X : C)
-    (h_comm : ∀ f g : X ⟶ X, f ≫ g = g ≫ f) :
-    CommGroup (End X) :=
-  { @End.group C (Groupoid.ofIsGroupoid) X with
-    mul_comm := fun f g ↦ mul_comm_of_comp_comm X h_comm f g }
-
 end End
 
 end CategoryTheory

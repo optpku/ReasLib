@@ -39,39 +39,6 @@ variable [Q.IsLocalization (HomotopyCategory.Plus.quasiIso A)]
 variable [Functor.RightDerived.EverywhereDefined F.toBoundedBelowDerived
   (HomotopyCategory.Plus.quasiIso A)]
 
-/-- Derived cohomology sends the zero resolution map to zero. -/
-@[simp, stacks 015J "zero derived-abutment map of a Cartan-Eilenberg resolution"]
-theorem derivedHomology_zero (I : CartanEilenbergResolution K)
-    (J : CartanEilenbergResolution L) (n : ℤ) :
-    derivedHomology F Q (zero : Map I J) n = 0 := sorry
-
-/-- Derived cohomology preserves addition of resolution maps. -/
-@[simp, stacks 015J "additive derived-abutment map of a Cartan-Eilenberg resolution"]
-theorem derivedHomology_add (f g : Map I J) (n : ℤ) :
-    derivedHomology F Q (f + g) n =
-      derivedHomology F Q f n + derivedHomology F Q g n := sorry
-
-/-- Derived cohomology preserves additive inverses. -/
-@[simp]
-theorem derivedHomology_neg (f : Map I J) (n : ℤ) :
-    derivedHomology F Q (-f) n = -derivedHomology F Q f n := sorry
-
-/-- Derived cohomology preserves subtraction. -/
-@[simp]
-theorem derivedHomology_sub (f g : Map I J) (n : ℤ) :
-    derivedHomology F Q (f - g) n =
-      derivedHomology F Q f n - derivedHomology F Q g n := sorry
-
-/-- Derived cohomology preserves natural-number scalar multiplication. -/
-@[simp]
-theorem derivedHomology_nsmul (r : ℕ) (f : Map I J) (n : ℤ) :
-    derivedHomology F Q (r • f) n = r • derivedHomology F Q f n := sorry
-
-/-- Derived cohomology preserves integer scalar multiplication. -/
-@[simp]
-theorem derivedHomology_zsmul (r : ℤ) (f : Map I J) (n : ℤ) :
-    derivedHomology F Q (r • f) n = r • derivedHomology F Q f n := sorry
-
 end CochainComplex.CartanEilenbergResolution.Map
 
 namespace CochainComplex.CartanEilenbergResolution.Bundled
@@ -84,10 +51,5 @@ variable (Q : HomotopyCategory.Plus A ⥤ E)
 variable [Q.IsLocalization (HomotopyCategory.Plus.quasiIso A)]
 variable [Functor.RightDerived.EverywhereDefined F.toBoundedBelowDerived
   (HomotopyCategory.Plus.quasiIso A)]
-
-/-- The bundled derived-abutment functor is additive in resolution morphisms. -/
-@[stacks 015J "additivity of the derived-abutment functor"]
-noncomputable instance derivedHomology_additive (n : ℤ) :
-    (derivedHomology F Q n).Additive := sorry
 
 end CochainComplex.CartanEilenbergResolution.Bundled

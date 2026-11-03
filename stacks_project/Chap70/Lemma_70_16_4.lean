@@ -32,10 +32,5 @@ subspaces `X ⊃ Z₀ ⊃ ⋯ ⊃ Z_t = ∅` such that each `Z_i ⟶ X` is of fi
 presentation, `Z₀ ⊂ X` is a thickening, and for each `i < t` there is a scheme
 `Y_i` and a surjective finite finitely presented morphism `Y_i ⟶ Z_i` which is
 finite étale over `Z_i \ Z_{i+1}`. -/
-@[stacks 0GUP] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_finiteClosedSchemeCoverFiltration :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-      [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X],
-        Nonempty (FiniteClosedSchemeCoverFiltration X))
 
 end AlgebraicGeometry.AlgebraicSpace

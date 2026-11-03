@@ -246,15 +246,4 @@ theorem fiberProduct_isPullback {W W' : Scheme.{u}} {U U' : Scheme.{u}ᵒᵖ ⥤
   exact H.of_right (by simp only [← Functor.map_comp, fiberProductMap_snd])
     (fiberProduct_spec w' hw')
 
-/-- Cartesian transitions of charts and open subschemes induce a cartesian source square
-of the glued relations. -/
-theorem source_isPullback {W V W' V' : Scheme.{u}} {U U' : Scheme.{u}ᵒᵖ ⥤ Type u}
-    (ιW : W ⟶ V) (w : yoneda.obj W ⟶ U) (hw : MorphismProperty.presheaf (@Etale) w)
-    (ιW' : W' ⟶ V') (w' : yoneda.obj W' ⟶ U') (hw' : MorphismProperty.presheaf (@Etale) w')
-    [IsOpenImmersion ιW] [IsOpenImmersion ιW']
-    (hW : W ⟶ W') (v : V ⟶ V') (u : U ⟶ U')
-    (hWU : IsPullback (yoneda.map hW) w w' u) (hWV : IsPullback ιW hW v ιW') :
-    IsPullback (map ιW w hw ιW' w' hw' hW v u hWU hWV)
-      (source ιW w hw) (source ιW' w' hw') v := sorry
-
 end AlgebraicGeometry.Scheme.PreRelation.ExtendOpen

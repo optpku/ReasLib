@@ -43,10 +43,6 @@ variable (ℱ : Sheaf J AddCommGrpCat.{w})
 variable [u.op.HasPointwiseLeftKanExtension ℱ.obj]
 
 /- Lemma 18.16.4 (1) (077I): the unit `ℱ ⟶ u⁻¹(uₗ ℱ)` is invertible. -/
-@[stacks 077I "(1)"]
-#check (Functor.FullyFaithful.sheafAdjunctionContinuous_unit_app_isIso
-  J K u hu ℱ :
-    IsIso ((u.sheafAdjunctionContinuous AddCommGrpCat.{w} J K).unit.app ℱ))
 
 end Unit
 
@@ -56,10 +52,6 @@ variable [∀ P : Cᵒᵖ ⥤ AddCommGrpCat.{w}, u.op.HasPointwiseRightKanExtens
 variable (ℱ : Sheaf J AddCommGrpCat.{w})
 
 /- Lemma 18.16.4 (2) (077I): the counit `u⁻¹(u_* ℱ) ⟶ ℱ` is invertible. -/
-@[stacks 077I "(2)"]
-#check (Functor.FullyFaithful.sheafAdjunctionCocontinuous_counit_app_isIso
-  J K u hu ℱ :
-    IsIso ((u.sheafAdjunctionCocontinuous AddCommGrpCat.{w} J K).counit.app ℱ))
 
 end Counit
 

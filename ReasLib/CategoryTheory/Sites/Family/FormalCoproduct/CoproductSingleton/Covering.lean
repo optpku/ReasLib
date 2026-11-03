@@ -26,14 +26,4 @@ namespace CategoryTheory.Limits.FormalCoproduct.IsCovering
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The singleton family on the coproduct of the sources of a finite covering family is covering
-over the same target. -/
-theorem coproductSingleton
-    (J : GrothendieckTopology C) {U : C}
-    (K : FormalCoproduct.{w} (CategoryTheory.Over U)) [Finite K.I]
-    [HasCoproduct (fun i ↦ (K.obj i).left)]
-    (hK : FormalCoproduct.IsCovering J.toPrecoverage K) :
-    FormalCoproduct.IsCovering J.toPrecoverage
-      (FormalCoproduct.Over.coproductSingleton K) := sorry
-
 end CategoryTheory.Limits.FormalCoproduct.IsCovering

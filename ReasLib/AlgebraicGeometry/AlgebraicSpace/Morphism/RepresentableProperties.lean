@@ -57,8 +57,4 @@ if it is representable and all its scheme base changes are quasi-compact. -/
 abbrev QuasiCompact {S : Scheme.{u}} : MorphismProperty ((Over S)ᵒᵖ ⥤ Type u) :=
   (MorphismProperty.over (@AlgebraicGeometry.QuasiCompact : MorphismProperty Scheme.{u})).presheaf
 
-/-- Every representable open immersion of presheaves is representably étale. -/
-theorem isOpenImmersion_etale {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type u}
-    (ι : F ⟶ G) (h_open : IsOpenImmersion ι) : Etale ι := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Representable

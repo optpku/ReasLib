@@ -27,24 +27,8 @@ universe u
 /- Lemma 67.48.9: let `S` be a scheme. Let `f : X ⟶ Y` be a quasi-compact,
 quasi-separated and universally closed morphism of algebraic spaces over `S`.
 Then `f_* 𝒪_X` is integral over `𝒪_Y`. -/
-@[stacks 0A0Q] #check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.instIsIntegral_pushforwardStructureQcAlgebra :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [QuasiCompact f] [QuasiSeparated f] [UniversallyClosed f],
-      QcAlgebraUnder.IsIntegral (pushforwardStructureQcAlgebra f))
 
 /- In other words, the normalization of `Y` in `X` is the
 factorization `X ⟶ relativeSpec (pushforwardStructureQcAlgebra f) ⟶ Y` of
 Remark 67.20.9. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.isNormalization_toPushforwardRelativeSpec :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [QuasiCompact f] [QuasiSeparated f] [UniversallyClosed f],
-      IsNormalization f (Hom.toPushforwardRelativeSpec f)
-        (relativeSpecπ (pushforwardStructureQcAlgebra f)))
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.instIsIso_integralClosureAlgebra_inclusion :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [QuasiCompact f] [QuasiSeparated f] [UniversallyClosed f],
-      IsIso (integralClosureAlgebra_inclusion f))

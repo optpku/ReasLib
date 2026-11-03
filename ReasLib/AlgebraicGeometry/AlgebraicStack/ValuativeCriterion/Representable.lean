@@ -20,15 +20,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicStack
 namespace ValuativeCriterion.Existence
 
-/-- A morphism of algebraic stacks representable by algebraic spaces satisfies
-the existence part of the valuative criterion if and only if every scheme-slice
-representing morphism of algebraic spaces satisfies that criterion. -/
-theorem iff_has {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y}
-    (hf : relativelyRepresentableByAlgebraicSpaces f) :
-    Existence f ↔
-      Groupoids.Hom.has (@AlgebraicSpace.ValuativeCriterion.Existence S) f :=
-  sorry
-
 end ValuativeCriterion.Existence
 end AlgebraicGeometry.AlgebraicStack

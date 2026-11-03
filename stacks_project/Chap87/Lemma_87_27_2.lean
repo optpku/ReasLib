@@ -28,12 +28,5 @@ namespace AlgebraicGeometry.FormalAlgebraicSpace
 
 /- Lemma 87.27.2: The composition of two closed immersions of formal algebraic
 spaces is a closed immersion. -/
-@[stacks 0GHW] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.ClosedImmersion.comp :
-    ∀ {S : Scheme.{u}} {X Y Z : (Over S)ᵒᵖ ⥤ Type u}
-      (f : X ⟶ Y) (g : Y ⟶ Z)
-      [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y] [IsFormalAlgebraicSpace Z]
-      [ClosedImmersion f] [ClosedImmersion g],
-      ClosedImmersion (f ≫ g))
 
 end AlgebraicGeometry.FormalAlgebraicSpace

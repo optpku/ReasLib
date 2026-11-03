@@ -18,12 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType
 
-/-- Local finite type of morphisms of algebraic spaces is local on the source
-for the fppf precoverage. -/
-instance isLocalAtSourceFppf {S : Scheme.{u}} :
-    MorphismProperty.IsLocalAtSource
-      (@LocallyOfFiniteType S : MorphismProperty (AlgebraicSpace S))
-      (fppfPrecoverage S) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType

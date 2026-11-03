@@ -25,16 +25,5 @@ variable [IsLocalRing A] [IsLocalRing B]
 variable [IsNoetherianRing A] [IsNoetherianRing B]
 variable (f : A →+* B) [IsLocalHom f]
 
-@[stacks 09QB]
-#check (RingHom.CompleteIntersection.target_and_tor_iff_source_and_completion f :
-  (IsCompleteIntersectionLocalRing B ∧ f.torEventuallyIsZeroAtResidueField) ↔
-    (IsCompleteIntersectionLocalRing A ∧
-      (AdicCompletion.mapLocal f).IsLocalCompleteIntersection))
-
 end
 
-#check @RingHom.torEventuallyIsZeroAtResidueField
-#check @RingHom.CompleteIntersection.source_of_target_of_tor
-#check @RingHom.CompleteIntersection.completion_of_target_of_tor
-#check @RingHom.CompleteIntersection.target_of_source_of_completion
-#check @RingHom.CompleteIntersection.tor_of_source_of_completion

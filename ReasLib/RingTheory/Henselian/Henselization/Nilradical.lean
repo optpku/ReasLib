@@ -31,12 +31,6 @@ variable {R : Type u} {S : Type v}
 variable [CommRing R] [IsLocalRing R]
 variable [CommRing S] [Algebra R S] [IsHenselizationOf R S]
 
-/-- Lemma 15.45.5 (1) (0ASE): the extension of the nilradical to a
-henselization is its nilradical. -/
-@[stacks 0ASE "Lemma 15.45.5 (1): nilradical of a henselization"]
-theorem map_nilradical :
-    Ideal.map (algebraMap R S) (nilradical R) = nilradical S := sorry
-
 end IsHenselizationOf
 
 namespace IsStrictHenselizationOf
@@ -44,11 +38,5 @@ namespace IsStrictHenselizationOf
 variable {R : Type u} {S : Type v}
 variable [CommRing R] [IsLocalRing R]
 variable [CommRing S] [Algebra R S] [IsStrictHenselizationOf R S]
-
-/-- Lemma 15.45.5 (2) (0ASE): the extension of the nilradical to a
-strict henselization is its nilradical. -/
-@[stacks 0ASE "Lemma 15.45.5 (2): nilradical of a strict henselization"]
-theorem map_nilradical :
-    Ideal.map (algebraMap R S) (nilradical R) = nilradical S := sorry
 
 end IsStrictHenselizationOf

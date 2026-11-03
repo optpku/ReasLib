@@ -17,10 +17,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.overPullback :
-  ∀ {S : Scheme.{u}} {V W : AlgebraicSpace S} (f : V ⟶ W), Over W ⥤ Over V)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsoOverOpen.baseChange :
-  ∀ {S : Scheme.{u}} {V W U : AlgebraicSpace S}
-    (f : V ⟶ W) (ι : U ⟶ W) [IsOpenImmersion ι],
-    IsoOverOpen ι ⥤ IsoOverOpen (openInverseImageι f ι))

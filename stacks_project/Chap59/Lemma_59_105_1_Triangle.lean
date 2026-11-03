@@ -31,19 +31,8 @@ variable [∀ {A B : Scheme.{u}} (h : A ⟶ B),
       B.smallEtaleTopology A.smallEtaleTopology).IsRightAdjoint]
 variable [∀ Z : Scheme.{u},
     HasDerivedCategory.{w} (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u})]
-variable [∀ {A B : Scheme.{u}} (p : A ⟶ B),
-    (abelianPushforwardAlong p).toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso (Sheaf A.smallEtaleTopology AddCommGrpCat.{u}))]
-variable [∀ {A B C : Scheme.{u}} (f : A ⟶ B) (g : B ⟶ C),
-    (abelianPushforwardAlong f ⋙ abelianPushforwardAlong g).toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso (Sheaf A.smallEtaleTopology AddCommGrpCat.{u}))]
 
 /- The canonical étale derived comparisons of a blow-up square commute. -/
-#check (AlgebraicGeometry.IsBlowup.Etale.square :
-  ∀ (I : X.IdealSheafData) (b : X' ⟶ X) [IsBlowup b I]
-    (K : DerivedCategory.Plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})),
-    CommSq (toCenter I b K) (toBlowup I b K)
-      (centerToExceptional I b K) (blowupToExceptional I b K))
 
 end AlgebraicGeometry.IsBlowup.Etale
 

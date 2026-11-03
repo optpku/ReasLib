@@ -21,7 +21,4 @@ owned by `ReasLib.CategoryTheory.Sites.Descent.AbsoluteGlueing`.
 /- Lemma 7.26.6 (0GWK): sheaves on a site are equivalent to absolute glueing data formed from
 sheaves on its slice sites. -/
 @[stacks 0GWK] #check @CategoryTheory.GrothendieckTopology.AbsoluteGlueing
-#check @CategoryTheory.GrothendieckTopology.AbsoluteGlueing.FromSheaf.functor
-#check @CategoryTheory.GrothendieckTopology.AbsoluteGlueing.ToSheaf.functor
-#check @CategoryTheory.GrothendieckTopology.AbsoluteGlueing.FromSheaf.functorIsEquivalence
-#check @CategoryTheory.GrothendieckTopology.AbsoluteGlueing.sheafEquivalence
+

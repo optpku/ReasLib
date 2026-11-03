@@ -44,67 +44,6 @@ variable {J : Type uJ} [Bicategory.{wJ, vJ} J]
 variable {B : Type uB} [Bicategory.{wB, vB} B]
 variable {E F : Pseudofunctor J B}
 
-/-- The contravariant pseudocone-morphism component induced by a modification of
-diagram transformations.
-
-The apex map is `𝟙 S.pt`. The comparison first identifies the comparison of that
-identity map with `(postcomposeObj α S).π`, then applies the left-whiskered
-modification from `α` to `β`. -/
-abbrev postcomposeModificationMap
-    {α β : Pseudofunctor.StrongTrans E F}
-    (Γ : α ⟶ β) (S : PseudoCone E) :
-    postcomposeObj β S ⟶ postcomposeObj α S :=
-  ColaxCostructuredArrow.postcompose.cellComponent
-    (K := Pseudofunctor.constDiagram J B) (X := E) (Y := F) Γ S
-
-/-- A modification component acts by the identity on the pseudocone apex. -/
-@[simp]
-theorem postcomposeModificationMap_map
-    {α β : Pseudofunctor.StrongTrans E F}
-    (Γ : α ⟶ β) (S : PseudoCone E) :
-    PseudoCone.map (postcomposeModificationMap Γ S) =
-      𝟙 S.pt := sorry
-
-/-- The comparison of a modification component is the identity-cone comparison followed
-by the left-whiskered diagram modification. -/
-@[simp]
-theorem postcomposeModificationMap_fac
-    {α β : Pseudofunctor.StrongTrans E F}
-    (Γ : α ⟶ β) (S : PseudoCone E) :
-    PseudoCone.fac (postcomposeModificationMap Γ S) =
-      PseudoCone.fac (𝟙 (postcomposeObj α S)) ≫
-        postcomposeModification Γ S := sorry
-
-/-- At a diagram vertex, the comparison of a modification component is the
-identity-cone comparison followed by ordinary left whiskering by `Γ`. -/
-@[simp]
-theorem postcomposeModificationMap_fac_app
-    {α β : Pseudofunctor.StrongTrans E F}
-    (Γ : α ⟶ β) (S : PseudoCone E) (j : J) :
-    (PseudoCone.fac
-        (postcomposeModificationMap Γ S)).as.app j =
-      (PseudoCone.fac
-          (𝟙 (postcomposeObj α S))).as.app j ≫
-        S.π.app j ◁ Γ.as.app j := sorry
-
-/-- The component induced by an identity diagram modification is the identity
-pseudocone morphism. -/
-@[simp]
-theorem postcomposeModificationMap_id
-    (α : Pseudofunctor.StrongTrans E F) (S : PseudoCone E) :
-    postcomposeModificationMap (𝟙 α) S =
-      𝟙 (postcomposeObj α S) := sorry
-
-/-- Components reverse vertical composition of diagram modifications, as forced by
-the colax orientation of pseudocone morphisms. -/
-@[simp]
-theorem postcomposeModificationMap_comp
-    {α β γ : Pseudofunctor.StrongTrans E F}
-    (Γ : α ⟶ β) (Δ : β ⟶ γ) (S : PseudoCone E) :
-    postcomposeModificationMap (Γ ≫ Δ) S =
-      postcomposeModificationMap Δ S ≫
-        postcomposeModificationMap Γ S := sorry
-
 /- Data and axiom audit (mathlib 4.32):
 
 `postcomposeModificationMap` has the explicit identity apex map. Its comparison is the

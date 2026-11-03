@@ -26,10 +26,5 @@ universe u
 presentation, an object `K : D(A)` is `R`-perfect when it is pseudo-coherent over `A` and has
 finite Tor dimension over `R`.  The reusable owner is intentionally defined for every
 commutative algebra; the flat finite-presentation assumptions belong to the later theorems. -/
-@[stacks 0DHS]
-#check fun (R : Type u) (A : Type u) [CommRing R] [CommRing A] [Algebra R A]
-    [Module.Flat R A] [Algebra.FinitePresentation R A]
-    (K : DerivedCategory (ModuleCat A)) =>
-  (CategoryTheory.DerivedCategory.IsPerfectOver R K : Prop)
 
 end

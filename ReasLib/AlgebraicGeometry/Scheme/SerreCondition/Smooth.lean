@@ -26,26 +26,8 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.Scheme.satisfiesSerreConditionS
 
-/-- For every `k`, being locally Noetherian and satisfying `(S_k)` is local for the
-smooth precoverage. -/
-instance smoothLocal (k : ℕ) :
-    ObjectProperty.IsLocal
-      (fun X : AlgebraicGeometry.Scheme.{u} ↦
-        AlgebraicGeometry.IsLocallyNoetherian X ∧
-          AlgebraicGeometry.Scheme.satisfiesSerreConditionS X k)
-      AlgebraicGeometry.Scheme.bigSmoothPrecoverage := sorry
-
 end AlgebraicGeometry.Scheme.satisfiesSerreConditionS
 
 namespace AlgebraicGeometry.Scheme.satisfiesSerreConditionR
-
-/-- For every `k`, being locally Noetherian and satisfying `(R_k)` is local for the smooth
-precoverage. -/
-instance smoothLocal (k : ℕ) :
-    ObjectProperty.IsLocal
-      (fun X : AlgebraicGeometry.Scheme.{u} ↦
-        AlgebraicGeometry.IsLocallyNoetherian X ∧
-          AlgebraicGeometry.Scheme.satisfiesSerreConditionR X k)
-      AlgebraicGeometry.Scheme.bigSmoothPrecoverage := sorry
 
 end AlgebraicGeometry.Scheme.satisfiesSerreConditionR

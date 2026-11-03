@@ -79,5 +79,4 @@ universe u
 #check AlgebraicGeometry.Scheme.FiniteEtale.isUnramifiedInCodimensionOne_iff
 #check AlgebraicGeometry.Scheme.FiniteEtale.isTamelyRamifiedInCodimensionOne_iff
 #check AlgebraicGeometry.Scheme.FiniteEtale.IsUnramifiedInCodimensionOne.isTamelyRamified
-#check AlgebraicGeometry.Scheme.FiniteEtale.IsUnramifiedInCodimensionOne.baseChange
-#check AlgebraicGeometry.Scheme.FiniteEtale.IsTamelyRamifiedInCodimensionOne.baseChange
+

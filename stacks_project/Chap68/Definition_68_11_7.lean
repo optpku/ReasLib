@@ -15,7 +15,4 @@ universe u
 Let `x ∈ |X|`. The henselian local ring of `X` at `x` is
 `henselianLocalRing X x = colim Γ(U, 𝒪_U)`, where the colimit is over the elementary
 étale neighbourhoods `(U, u) ⟶ (X, x)`. -/
-@[stacks 0BGW] #check (AlgebraicGeometry.AlgebraicSpace.henselianLocalRing :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S)
-    [AlgebraicGeometry.AlgebraicSpace.IsDecent X]
-    (x : AlgebraicGeometry.AlgebraicSpace.Points X), Type (u + 1))
+

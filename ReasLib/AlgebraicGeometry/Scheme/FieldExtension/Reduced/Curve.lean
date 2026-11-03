@@ -19,10 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.FieldExtension.Reduced
 
-/-- The reduced base change of a geometrically irreducible curve is a curve. -/
-instance instCurveBaseChange
-    {k K : Type u} [Field k] [Field K] [Algebra k K]
-    (X : SchemeOverField k) [Curve X] [GeometricallyIrreducible X.hom] :
-    Curve (baseChange k K X) := sorry
-
 end AlgebraicGeometry.FieldExtension.Reduced

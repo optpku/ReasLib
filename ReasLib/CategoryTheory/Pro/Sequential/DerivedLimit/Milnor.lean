@@ -49,18 +49,4 @@ noncomputable def secondProductMap (r : Pro.SequentialHom X Y) :
     (∏ᶜ X.family) ⟶ ∏ᶜ Y.family :=
   Pi.lift fun n ↦ r.secondProductComponent n
 
-/-- The first product map is computed by the corresponding product projection. -/
-theorem firstProductMap_comp_π (r : Pro.SequentialHom X Y) (n : ℕ) :
-    r.firstProductMap ≫ Pi.π Y.family n =
-      Pi.π X.family (r.reindex n) ≫ r.hom.app (op n) := sorry
-
-/-- The second product map is computed by its telescoping component. -/
-theorem secondProductMap_comp_π (r : Pro.SequentialHom X Y) (n : ℕ) :
-    r.secondProductMap ≫ Pi.π Y.family n = r.secondProductComponent n := sorry
-
-/-- The two product maps form the canonical Milnor square with the difference endomorphisms. -/
-theorem milnorDifferenceCommSq (r : Pro.SequentialHom X Y) :
-    CommSq X.milnorDifferenceMap r.firstProductMap r.secondProductMap
-      Y.milnorDifferenceMap := sorry
-
 end CategoryTheory.Pro.SequentialHom

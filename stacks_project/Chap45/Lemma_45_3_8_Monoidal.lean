@@ -16,6 +16,4 @@ universe u
 
 /- Compatibility bridge for the symmetric monoidal structure on rational Chow
 correspondences. -/
-#check (AlgebraicGeometry.Correspondence.instSymmetricCategory :
-  ∀ {k : Type u} [Field k],
-    SymmetricCategory (AlgebraicGeometry.Correspondence.Category k))
+

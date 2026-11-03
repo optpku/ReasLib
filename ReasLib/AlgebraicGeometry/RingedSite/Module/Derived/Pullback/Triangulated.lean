@@ -40,21 +40,4 @@ variable [JX.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [HasWeakSheafify JY AddCommGrpCat.{w}]
 variable [JY.WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-variable (f : RingedSite.Hom (RingedSite.ofCommRingSheaf JX OX)
-  (RingedSite.ofCommRingSheaf JY OY))
-variable [(f.modulePushforward.{w}).IsRightAdjoint]
-variable [CategoryWithHomology
-  (ModuleCat.{w} (RingedSite.ofCommRingSheaf JY OY))]
-
-/-- Unbounded derived module pullback carries the canonical comparison with integer shifts. -/
-@[stacks 06YY "exact derived pullback"]
-noncomputable instance commShift :
-    (modulePullbackDerived.{w} f).CommShift ℤ := inferInstance
-
-/-- Lemma 21.18.2: unbounded derived module pullback is an exact functor of triangulated
-categories. -/
-@[stacks 06YY "exact derived pullback", instance]
-theorem isTriangulated :
-    (modulePullbackDerived.{w} f).IsTriangulated := sorry
-
 end RingedSite.Hom.modulePullbackDerived

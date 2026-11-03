@@ -71,38 +71,10 @@ variable {S : ShortComplex (CochainComplex A ℤ)}
 abbrev row (H : Horseshoe S R) : ShortComplex (Plus.TermsIn P) :=
   ShortComplex.mk H.f H.g H.zero
 
-/-- The named resolving row remains short exact after forgetting to cochain complexes. -/
-theorem row_shortExact (H : Horseshoe S R) :
-    (H.row.map (Plus.TermsIn.ι P)).ShortExact := sorry
-
 /-- The degree-`n` short complex underlying the resolving row. -/
 abbrev rowEval (H : Horseshoe S R) (n : ℤ) : ShortComplex A :=
   (H.row.map (Plus.TermsIn.ι P)).map
     (HomologicalComplex.eval A (ComplexShape.up ℤ) n)
-
-/-- The degree-`n` resolving row is short exact. -/
-theorem rowEval_shortExact (H : Horseshoe S R) (n : ℤ) :
-    (H.rowEval n).ShortExact := sorry
-
-/-- The left object of the resolving row is the prescribed model. -/
-@[simp]
-theorem row_X₁ (H : Horseshoe S R) : H.row.X₁ = R.model := sorry
-
-/-- The middle object of the resolving row is the horseshoe middle model. -/
-@[simp]
-theorem row_X₂ (H : Horseshoe S R) : H.row.X₂ = H.middle := sorry
-
-/-- The right object of the resolving row is the chosen right model. -/
-@[simp]
-theorem row_X₃ (H : Horseshoe S R) : H.row.X₃ = H.rightResolution.model := sorry
-
-/-- The left arrow of the resolving row is the horseshoe left model morphism. -/
-@[simp]
-theorem row_f (H : Horseshoe S R) : H.row.f = H.f := sorry
-
-/-- The right arrow of the resolving row is the horseshoe right model morphism. -/
-@[simp]
-theorem row_g (H : Horseshoe S R) : H.row.g = H.g := sorry
 
 /-- The comparison from the source row to the resolving row, expressed through `row`. -/
 abbrev rowComparison (H : Horseshoe S R) : S ⟶ H.row.map (Plus.TermsIn.ι P) :=
@@ -112,55 +84,6 @@ abbrev rowComparison (H : Horseshoe S R) : S ⟶ H.row.map (Plus.TermsIn.ι P) :
 abbrev middleComparison (H : Horseshoe S R) : S.X₂ ⟶ H.middle :=
   H.comparison.τ₂
 
-/-- The left component of the row comparison is the prescribed resolution comparison. -/
-@[simp]
-theorem rowComparison_τ₁ (H : Horseshoe S R) :
-    H.rowComparison.τ₁ = R.comparison := sorry
-
-/-- The middle component of the row comparison is the horseshoe middle comparison. -/
-@[simp]
-theorem rowComparison_τ₂ (H : Horseshoe S R) :
-    H.rowComparison.τ₂ = H.middleComparison := sorry
-
-/-- The right component of the row comparison is the chosen right-resolution comparison. -/
-@[simp]
-theorem rowComparison_τ₃ (H : Horseshoe S R) :
-    H.rowComparison.τ₃ = H.rightResolution.comparison := sorry
-
-/-- The left component of a property-indexed horseshoe comparison is a quasi-isomorphism. -/
-theorem leftComparison_quasiIso (H : Horseshoe S R) :
-    QuasiIso H.comparison.τ₁ := sorry
-
-/-- The right component of a property-indexed horseshoe comparison is a quasi-isomorphism. -/
-theorem rightComparison_quasiIso (H : Horseshoe S R) :
-    QuasiIso H.comparison.τ₃ := sorry
-
-/-- The middle component of a property-indexed horseshoe comparison is a quasi-isomorphism. -/
-theorem middleComparison_quasiIso (H : Horseshoe S R) :
-    QuasiIso H.middleComparison := sorry
-
-/-- The property-indexed bounded-below resolution of the middle term supplied by a horseshoe. -/
-@[stacks 013T "middle resolution of a property-indexed bounded-below horseshoe"]
-def middleResolution (H : Horseshoe S R) : QuasiIsoTo P S.X₂ :=
-  QuasiIsoTo.mk H.middle H.middleComparison H.middleComparison_quasiIso
-
-/-- The bundled model of the middle resolution is the horseshoe middle object. -/
-@[simp]
-theorem middleResolution_model (H : Horseshoe S R) :
-    H.middleResolution.model = H.middle := sorry
-
-/-- The underlying complex of the middle resolution is the horseshoe middle complex. -/
-@[simp]
-theorem middleResolution_complex (H : Horseshoe S R) :
-    H.middleResolution.complex = (H.middle : CochainComplex A ℤ) := sorry
-
-/-- The comparison of the middle resolution is the middle comparison of the horseshoe. -/
-@[simp]
-theorem middleResolution_comparison (H : Horseshoe S R) :
-    H.middleResolution.comparison = H.middleComparison := sorry
-
-
 end Horseshoe
-
 
 end CochainComplex.Plus.TermsIn.QuasiIsoTo

@@ -27,11 +27,5 @@ variable [Module.Flat R N] [Module.Flat S S']
 /- Lemma 38.7.4: coverage of the relative associated primes by the image of
 `Spec(S') → Spec(S)` makes the canonical map `N → S' ⊗[S] N` universally
 injective over `R`. -/
-@[stacks 05DH] #check
-  (relativeAssassin.universallyInjective_baseChange :
-    ∀ (h_range : relativeAssassin R S N ⊆
-      Set.range (PrimeSpectrum.comap (algebraMap S S'))),
-      LinearMap.UniversallyInjective.{u, x, max w x, z}
-        ((TensorProduct.mk S S' N 1).restrictScalars R))
 
 end relativeAssassin

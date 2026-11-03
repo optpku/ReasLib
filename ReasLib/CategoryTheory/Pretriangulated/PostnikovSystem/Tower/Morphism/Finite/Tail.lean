@@ -28,11 +28,4 @@ variable {D : Type u} [Category.{v} D] [Limits.HasZeroObject D] [HasShift D ℤ]
   [∀ n : ℤ, Functor.Additive (shiftFunctor D n)] [Pretriangulated D]
 variable {T T' : Tower D}
 
-/-- Taking the tail of a successor finite-system restriction recovers the preceding restriction,
-after transporting its underlying row map along successor compatibility. -/
-@[simp, stacks 0D8Z "successor compatibility of finite Postnikov-system morphisms"]
-theorem finite_succ_tail (f : Hom T T') (n : ℕ) :
-    PostnikovSystem.Morphism.changeBase (row_succ_δ₀ f n)
-      (PostnikovSystem.Morphism.tail (finite f (n + 1))) = finite f n := sorry
-
 end CategoryTheory.PostnikovSystem.Tower.Hom

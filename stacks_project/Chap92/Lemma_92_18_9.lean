@@ -42,18 +42,6 @@ variable {A B : Sheaf J CommRingCat.{u}} (φ : A ⟶ B) (p : Point.{u} J)
 
 /- Lemma 92.18.9. The stalk of the cotangent complex of a morphism of ring sheaves
 is canonically the cotangent complex of the induced stalk homomorphism. -/
-@[stacks 08T0] #check (SheafOfModules.RingedSite.CotangentComplex.Stalk.iso :
-  ∀ {A B : Sheaf J CommRingCat.{u}} (φ : A ⟶ B) (p : Point.{u} J),
-    (p.moduleStalkComplex B).obj
-        (SheafOfModules.RingedSite.CotangentComplex.obj A (Under.mk φ)) ≅
-      CategoryTheory.CommRingCat.Under.CotangentComplex.obj
-        (p.stalkCommRing A) (Under.mk (p.stalkCommRingMap φ)))
-
-#check (SheafOfModules.RingedSite.CotangentComplex.Stalk.iso_hom_f :
-  ∀ {A B : Sheaf J CommRingCat.{u}} (φ : A ⟶ B) (p : Point.{u} J) (n : ℕ),
-    (Stalk.iso φ p).hom.f (-n) =
-      (Stalk.sourceXIso φ p n).hom ≫
-        (Stalk.termIso φ p n).hom ≫ (Stalk.targetXIso φ p n).inv)
 
 end
 end

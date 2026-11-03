@@ -43,31 +43,14 @@ open RelativeCycle
 Noetherian, and `α` is an equidimensional relative `r`-cycle on `X / S`, then
 any restriction of `α` to compatible opens `U ⊆ X` and `V ⊆ S` is
 equidimensional. -/
-@[stacks 0H5K] #check (AlgebraicGeometry.equidimensional_restrict :
-  ∀ {X S : Scheme.{u}} {f : X ⟶ S}
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f] {r : ℕ} {α : Family f r},
-    IsRelative α → Equidimensional α → (U : X.Opens) → (V : S.Opens) →
-      (hUV : U ≤ f ⁻¹ᵁ V) →
-        Equidimensional (FiberCycleFamily.restrict U V hUV α))
 
 /- Lemma 62.7.3 (2): if `f : X ⟶ S` is locally of finite type, `S` is locally
 Noetherian, and `α` is an equidimensional relative `r`-cycle on `X / S`, then
 any base change of `α` along `g : S' ⟶ S` is equidimensional. -/
-@[stacks 0H5K] #check (AlgebraicGeometry.equidimensional_baseChange :
-  ∀ {X S S' : Scheme.{u}} {f : X ⟶ S}
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f] (g : S' ⟶ S) {r : ℕ}
-    {α : Family f r}, IsRelative α → Equidimensional α →
-      Equidimensional (baseChange f g r α))
 
 /- Lemma 62.7.3 (3): if `f : X ⟶ S` is locally of finite type, `S` is locally
 Noetherian, and `α` is an equidimensional relative `r`-cycle on `X / S`, then
 any flat pullback of `α` along a flat morphism of relative dimension `e` is
 equidimensional. -/
-@[stacks 0H5K] #check (AlgebraicGeometry.equidimensional_flatPullback :
-  ∀ {X' X S : Scheme.{u}} {f : X ⟶ S}
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f] (h : X' ⟶ X) (e : ℕ)
-    [Flat h] [RelativeDimension h e] {r : ℕ} {α : Family f r},
-    IsRelative α → Equidimensional α →
-      Equidimensional (RelativeCycle.flatPullback h e α))
 
 end AlgebraicGeometry

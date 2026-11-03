@@ -39,10 +39,4 @@ theorem isEtaleFromScheme_def {S : Scheme.{u}} {U : Over S} {X : AlgebraicSpace 
       (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf f :=
   Iff.rfl
 
-/-- A morphism from a scheme, viewed as an algebraic space, is étale if and only if it is étale
-as a morphism from a scheme to an algebraic space. -/
-theorem isEtale_iff_isEtaleFromScheme {S : Scheme.{u}} {U : Over S} {X : AlgebraicSpace S}
-    (f : ofOver U ⟶ X) : Etale f ↔ isEtaleFromScheme f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

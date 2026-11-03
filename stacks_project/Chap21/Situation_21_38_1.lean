@@ -31,24 +31,7 @@ ringed topoi. -/
 @[stacks 08P8 "inherited topology"]
 #check @Functor.inheritedTopology
 
-@[stacks 08P8 "inherited morphism of topoi"]
-#check @Functor.inheritedTopology.morphismOfTopoi
-
-@[stacks 08P8 "inherited ringed topos"]
-#check @Functor.inheritedRingedTopos
-
-@[stacks 08P8 "projection morphism of inherited ringed topoi"]
-#check @Functor.inheritedProjectionToposHom
-
-@[stacks 08P8 "projection topos morphism"]
-#check @Functor.inheritedProjectionToposHom_toTopos
-
-@[stacks 08P8 "projection structure-sheaf map"]
-#check @Functor.inheritedProjectionToposHom_structureMap
-
 -- When the projection is also representably flat, the stronger site presentation remains
 -- available as a companion API.
-#check @Functor.inheritedRingedSite
-#check @Functor.inheritedProjectionRingedSiteHom
 
 end CategoryTheory

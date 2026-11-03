@@ -31,12 +31,6 @@ namespace TopCat.Sheaf.ExtensionByInitial
 variable {X : TopCat.{w}} {C : Type u} [Category.{v} C] [HasInitial C]
 variable [CategoryTheory.HasWeakSheafify (Opens.grothendieckTopology X) C]
 
-/-- Sheaf-level extension by the initial object: `j! = sheafify ∘ jₚ!`. -/
-noncomputable def functor (U : Opens X) : (space U).Sheaf C ⥤ X.Sheaf C :=
-  TopCat.Sheaf.forget C (space U) ⋙
-    TopCat.Presheaf.ExtensionByInitial.functor U ⋙
-    CategoryTheory.presheafToSheaf (Opens.grothendieckTopology X) C
-
 end TopCat.Sheaf.ExtensionByInitial
 
 /-- Notation `j!` for the sheaf-level extension-by-initial functor. -/

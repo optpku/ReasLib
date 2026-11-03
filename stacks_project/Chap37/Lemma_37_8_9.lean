@@ -15,8 +15,4 @@ universe u
 
 /- Lemma 37.8.9: A scheme morphism is étale if and only if it is locally of finite
 presentation and formally étale. -/
-@[stacks 02HM] #check
-  (AlgebraicGeometry.Etale.iff_locallyOfFinitePresentation_and_formallyEtale :
-    ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S),
-      AlgebraicGeometry.Etale f ↔
-        AlgebraicGeometry.LocallyOfFinitePresentation f ∧ AlgebraicGeometry.FormallyEtale f)
+

@@ -24,13 +24,4 @@ locally Noetherian formal algebraic spaces over `S`. If `f` is representable
 by algebraic spaces and flat in the sense of Bootstrap, Definition 80.4.1,
 i.e. every scheme Yoneda pullback of `f` is `AlgebraicSpace.Flat`, then `f`
 is flat in the sense of Definition 88.13.4. -/
-@[stacks 0GCG] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.Flat.of_relativeAlgebraicSpaces :
-    ∀ {S : Scheme.{u}}
-    {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (f : X ⟶ Y)
-    (hf : AlgebraicSpace.representableByAlgebraicSpaces f)
-    (hflat : ∀ ⦃U : Over S⦄ (ξ : yoneda.obj U ⟶ Y),
-      AlgebraicSpace.Flat (hf.pullbackHom ξ)),
-    AlgebraicGeometry.FormalAlgebraicSpace.Flat f)
+

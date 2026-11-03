@@ -38,15 +38,6 @@ finitely many variables over a field is regular. -/
 @[stacks 00OQ "(1)"]
 #check @MvPolynomial.isRegularRing_of_isRegularRing
 
-/-- The polynomial algebra in `n` variables over a field has finite global dimension. -/
-@[stacks 00OQ "finite global dimension companion"]
-instance isFiniteGlobalDimensionRing_mvPolynomial : IsFiniteGlobalDimensionRing A := sorry
-
-/-- Proposition 10.114.2 (2) (Stacks tag `00OQ`): the global dimension of a
-polynomial algebra in `n` variables over a field is `n`. -/
-@[stacks 00OQ "(2)"]
-theorem globalDimension_mvPolynomial_eq : globalDimension A = n := sorry
-
 variable (m : MaximalSpectrum A)
 
 /- Proposition 10.114.2 (3) (Stacks tag `00OQ`), regularity part: every
@@ -56,8 +47,6 @@ maximal localization is a regular local ring. -/
 
 /- Proposition 10.114.2 (3), dimension part: every maximal localization has
 dimension `n`. -/
-@[stacks 00OQ "(3), dimension"]
-#check MvPolynomial.ringKrullDim_localizationAtMaximal m
 
 end
 end

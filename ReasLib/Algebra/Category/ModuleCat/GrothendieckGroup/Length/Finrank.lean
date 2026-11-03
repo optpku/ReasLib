@@ -27,10 +27,4 @@ open CategoryTheory
 
 namespace Module.EulerPoincareFunction
 
-/-- Over a field, the finite-length Euler-Poincaré function evaluates as vector-space
-dimension. -/
-theorem eval_eq_finrank (k : Type u) [Field k] (M : Type v)
-    [AddCommGroup M] [Module k M] [Module.Finite k M] :
-    eval (ModuleCat.K0.finiteLength k) M = Module.finrank k M := sorry
-
 end Module.EulerPoincareFunction

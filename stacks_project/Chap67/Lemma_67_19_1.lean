@@ -26,9 +26,4 @@ universe u
 morphism of algebraic spaces over `S`. Then `f` is universally injective in the
 sense of Section 67.3 if and only if for all fields `K` the map `X(K) → Y(K)` is
 injective. -/
-@[stacks 03MU] #check
-  (AlgebraicGeometry.AlgebraicSpace.universallyInjective_iff_injectiveOnFieldPoints :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y},
-      yoneda.relativelyRepresentable f →
-      ((over (@AlgebraicGeometry.UniversallyInjective : MorphismProperty Scheme.{u})).presheaf f ↔
-        AlgebraicGeometry.AlgebraicSpace.injectiveOnFieldPoints f))
+

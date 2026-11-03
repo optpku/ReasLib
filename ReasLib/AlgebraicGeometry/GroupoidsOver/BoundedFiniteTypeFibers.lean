@@ -49,39 +49,6 @@ class HasBoundedFiniteTypeFibers {S : Scheme.{u}} (X : GroupoidsOver S) : Prop w
 
 namespace HasBoundedFiniteTypeFibers
 
-/-- The canonical slice fibration of a scheme over `S` has uniformly bounded
-finite-type field fibres. -/
-instance slice {S : Scheme.{u}} (U : Over S) :
-    HasBoundedFiniteTypeFibers (GroupoidsOver.slice U) :=
-  sorry
-
-/-- Bounded finite-type field fibres admit one scheme over `S` bounding both
-isomorphism-class and arrow cardinals of every such fibre. -/
-theorem spec {S : Scheme.{u}} (X : GroupoidsOver S)
-    [HasBoundedFiniteTypeFibers X] :
-    ∃ T : Over S,
-      ∀ {k : Type u} [Field k] (kToS : Spec (CommRingCat.of k) ⟶ S)
-        [LocallyOfFiniteType kToS],
-        #(Quotient (isIsomorphicSetoid (X.p.Fiber (Over.mk kToS)))) ≤
-            Cardinal.lift.{u + 1} T.left.size ∧
-          #(Arrow (X.p.Fiber (Over.mk kToS))) ≤
-            Cardinal.lift.{u + 1} T.left.size :=
-  sorry
-
-/-- Boundedness of finite-type field fibres is equivalent to the existence of
-one scheme over `S` bounding both isomorphism-class and arrow cardinals of
-every such fibre. -/
-theorem iff {S : Scheme.{u}} (X : GroupoidsOver S) :
-    HasBoundedFiniteTypeFibers X ↔
-      ∃ T : Over S,
-        ∀ {k : Type u} [Field k] (kToS : Spec (CommRingCat.of k) ⟶ S)
-          [LocallyOfFiniteType kToS],
-          #(Quotient (isIsomorphicSetoid (X.p.Fiber (Over.mk kToS)))) ≤
-              Cardinal.lift.{u + 1} T.left.size ∧
-            #(Arrow (X.p.Fiber (Over.mk kToS))) ≤
-              Cardinal.lift.{u + 1} T.left.size :=
-  sorry
-
 end HasBoundedFiniteTypeFibers
 
 end AlgebraicGeometry.GroupoidsOver

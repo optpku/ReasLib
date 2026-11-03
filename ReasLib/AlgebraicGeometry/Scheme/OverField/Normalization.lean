@@ -32,24 +32,12 @@ noncomputable section
 
 variable {k : Type u} [Field k]
 
-/-- A stalk of a locally algebraic scheme over a field is a Nagata local ring. -/
-@[instance]
-instance instNagataRingStalkOfLocallyAlgebraic
-    (X : Over (Spec (CommRingCat.of k))) [LocallyAlgebraic X] (x : X.left) :
-    NagataRing (stalkRing X x) := sorry
-
 /-- The pointwise `δ`-invariant of a scheme over a field is
 the normalization `δ`-invariant of its stalk. -/
 @[stacks 0C1T]
 noncomputable def deltaInvariantAt
     (X : Over (Spec (CommRingCat.of k))) (x : X.left) : ℕ∞ :=
   Normalization.deltaInvariant (stalkRing X x)
-
-/-- The pointwise `δ`-invariant of a scheme over a field is the normalization
-`δ`-invariant of its stalk. -/
-@[simp]
-theorem deltaInvariantAt_def (X : Over (Spec (CommRingCat.of k))) (x : X.left) :
-    deltaInvariantAt X x = Normalization.deltaInvariant (stalkRing X x) := sorry
 
 end
 

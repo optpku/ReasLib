@@ -27,16 +27,4 @@ open scoped Bicategory
 variable {C : Type u} [Category.{v} C]
 variable {J : GrothendieckTopology C}
 
-/-- The setoid-stack view of relative inertia is the neutral setoid-stack owner. -/
-@[simp, stacks 036Y "underlying setoid-stack relative inertia"]
-theorem relativeInertia.toSetoids
-    {X Y : StackOver.Sets.{u, v, w, vS} J} (F : X ⟶ Y) :
-    (relativeInertia F).toSetoids =
-      StackOver.Setoids.relativeInertia (Hom.toSetoidsMor F) := sorry
-
-/-- The setoid-stack view of absolute inertia is the neutral setoid-stack owner. -/
-@[simp, stacks 036Y "underlying setoid-stack absolute inertia"]
-theorem inertia.toSetoids (X : StackOver.Sets.{u, v, w, vS} J) :
-    (inertia X).toSetoids = StackOver.Setoids.inertia X.toSetoids := sorry
-
 end CategoryTheory.StackOver.Sets

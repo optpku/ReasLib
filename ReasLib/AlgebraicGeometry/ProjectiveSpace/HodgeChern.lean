@@ -34,16 +34,6 @@ universe u
 
 namespace AlgebraicGeometry.ProjectiveSpace
 
-/-- Diagonal Hodge cohomology of standard projective space in bidegree `(p, p)`. -/
-abbrev hodgeCohomology (A : Type u) [CommRing A] (n p : ℕ) : ModuleCat A :=
-  Scheme.Hom.cohomology (toSpec A n) (Λ[p] Ω[(toSpec A n).toShHom]) p
-
-/-- The projective-space Hodge cohomology abbreviation expands to sheaf cohomology of
-relative differential forms. -/
-theorem hodgeCohomology_def (A : Type u) [CommRing A] (n p : ℕ) :
-    hodgeCohomology A n p =
-      Scheme.Hom.cohomology (toSpec A n) (Λ[p] Ω[(toSpec A n).toShHom]) p := rfl
-
 /-- The support of the logarithmic Hodge cocycle: the whole space in degree zero, and the
 intersection of the selected coordinate charts otherwise. -/
 noncomputable def hodgeChernSupport (A : Type u) [CommRing A] (n p : ℕ)
@@ -165,69 +155,5 @@ noncomputable def hodgeChernTransitionUnit (A : Type u) [CommRing A]
         (homOfLE (hodgeChernSupport_le_coordinatePair A n p hp I k)).op).hom.toMonoidHom)
     (Units.map (coordinatePairSectionsIso A n (I k.castSucc) (I k.succ)).hom.hom.toMonoidHom
       (coordinatePairRatioUnit A n (I k.castSucc) (I k.succ)))
-
-/-- The additive-units section determined by a consecutive coordinate-ratio transition. -/
-noncomputable def hodgeChernTransition (A : Type u) [CommRing A]
-    (n p : ℕ) (hp : p ≠ 0) (I : Fin (p + 1) → Fin (n + 1)) (k : Fin p) :
-    (Sheaf.unitsAddSheaf (scheme A n).sheaf).1.obj (op (hodgeChernSupport A n p I)) :=
-  Sheaf.unitsAddSheafSection (scheme A n).sheaf (hodgeChernTransitionUnit A n p hp I k)
-
-/-- The logarithmic Čech cocycle whose component on the intersection of coordinate charts
-`D₊(T_{I 0}) ∩ ⋯ ∩ D₊(T_{I p})` is `dlog(T_{I 1}/T_{I 0}) ∧ ⋯ ∧ dlog(T_{I p}/T_{I (p-1)})`.
-In degree zero the component is the constant-one generator on the whole space. -/
-noncomputable def hodgeChernPower (A : Type u) [CommRing A] (n p : ℕ)
-    (I : Fin (p + 1) → Fin (n + 1)) :
-    (Scheme.DeRham.additiveTerm (toSpec A n) p).1.obj
-      (op (hodgeChernSupport A n p I)) :=
-  if hp : p = 0 then
-    (by
-      subst hp
-      exact Scheme.DeRham.logarithmicGenerator (toSpec A n) 0 ⊤ Fin.elim0)
-  else
-    Scheme.DeRham.logarithmicGenerator (toSpec A n) p (hodgeChernSupport A n p I)
-      (hodgeChernTransition A n p hp I)
-
-/-- The Hodge generator is the logarithmic Čech section of consecutive coordinate-ratio
-units, or the constant-one generator in degree zero. -/
-theorem hodgeChernPower_def (A : Type u) [CommRing A] (n p : ℕ)
-    (I : Fin (p + 1) → Fin (n + 1)) :
-    hodgeChernPower A n p I =
-      if hp : p = 0 then
-        (by
-          subst hp
-          exact Scheme.DeRham.logarithmicGenerator (toSpec A n) 0 ⊤ Fin.elim0)
-      else
-        Scheme.DeRham.logarithmicGenerator (toSpec A n) p (hodgeChernSupport A n p I)
-          (hodgeChernTransition A n p hp I) := rfl
-
-/-- Degree-zero Hodge cohomology of standard projective space, forgotten to additive groups,
-is isomorphic to degree-zero cohomology of the degree-zero relative de Rham additive term
-on the whole space. -/
-theorem hodgeCohomology_zero_isIsomorphic_additiveTermH (A : Type u) [CommRing A] (n : ℕ) :
-    IsIsomorphic
-      ((forget₂ (ModuleCat A) AddCommGrpCat).obj (hodgeCohomology A n 0))
-      ((Scheme.DeRham.additiveTerm (toSpec A n) 0).H' 0 (⊤ : (scheme A n).Opens)) := sorry
-
-/-- For `1 ≤ n` and `p ≤ n`, the rank-one module `H^p(ℙⁿ_A, Ω^p)` admits a
-`Fin 1` basis, unique up to `Aˣ`. In degree zero the named Čech section is the
-constant-one logarithmic generator, and for positive degree the Čech representative is
-the named logarithmic family `hodgeChernPower`. -/
-theorem hodgeChernPower_basis (A : Type u) [CommRing A] (n : ℕ) (hn : 1 ≤ n)
-    (p : ℕ) (hp : p ≤ n) :
-    ∃ b : Module.Basis (Fin 1) A (hodgeCohomology A n p),
-      Submodule.span A {(b (0 : Fin 1) : hodgeCohomology A n p)} = ⊤ ∧
-        (∀ b' : Module.Basis (Fin 1) A (hodgeCohomology A n p),
-          ∃ u : Aˣ,
-            (b' (0 : Fin 1) : hodgeCohomology A n p) =
-              u • (b (0 : Fin 1) : hodgeCohomology A n p)) ∧
-        ((hp0 : p = 0) →
-          hodgeChernPower A n 0 (fun _ => 0) =
-            Scheme.DeRham.logarithmicGenerator (toSpec A n) 0 ⊤ Fin.elim0) ∧
-        ((hpos : 0 < p) →
-          ∀ I : Fin (p + 1) → Fin (n + 1),
-            hodgeChernPower A n p I =
-              Scheme.DeRham.logarithmicGenerator (toSpec A n) p
-                (hodgeChernSupport A n p I)
-                (hodgeChernTransition A n p (Nat.pos_iff_ne_zero.mp hpos) I)) := sorry
 
 end AlgebraicGeometry.ProjectiveSpace

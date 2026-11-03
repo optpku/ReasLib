@@ -20,4 +20,4 @@ variable (u : ℱ ⟶ 𝒢)
 
 /- This typed check preserves the historical import surface while the implementation is owned
 by the reusable base-change module. -/
-#check (AlgebraicGeometry.Scheme.Modules.isomorphismFunctor f u : (Over S)ᵒᵖ ⥤ Type u)
+

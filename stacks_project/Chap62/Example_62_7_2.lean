@@ -28,19 +28,4 @@ when `b = 0` and otherwise is the difference of the rational-point cycles at
 `a / b` and `(a + b²) / b`. It is compatible with specializations, its support
 closure contains the whole fibre over `(0, 0)`, and it is not equidimensional.
 -/
-@[stacks 0H5J] #check (AlgebraicGeometry.AffineLineOverPlane.family_isRelative :
-  ∀ (k : Type u) [Field k],
-    AlgebraicGeometry.RelativeCycle.IsRelative
-      (AlgebraicGeometry.AffineLineOverPlane.family k))
 
-#check (AlgebraicGeometry.AffineLineOverPlane.closure_support_contains_originFiber :
-  ∀ (k : Type u) [Field k],
-    Set.range ((AlgebraicGeometry.AffineLineOverPlane.hom k).fiberι
-      (AlgebraicGeometry.AffineLineOverPlane.origin k)) ⊆
-      closure (AlgebraicGeometry.Scheme.Hom.CyclesOnFibers.support
-        (AlgebraicGeometry.AffineLineOverPlane.family k)))
-
-#check (AlgebraicGeometry.AffineLineOverPlane.not_equidimensional :
-  ∀ (k : Type u) [Field k],
-    ¬ AlgebraicGeometry.Scheme.Hom.CyclesOnFibers.Equidimensional
-      (AlgebraicGeometry.AffineLineOverPlane.family k))

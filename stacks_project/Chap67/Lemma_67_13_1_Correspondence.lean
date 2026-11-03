@@ -26,24 +26,6 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.idealSheaf :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (Z : ClosedSubspace X), IdealSubobject X)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.idealSheaf_eq :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (Z : ClosedSubspace X),
-      Z.idealSheaf = Hom.idealSheafSubobject Z.ι)
-
 /- Lemma 67.13.1. Every quasi-coherent ideal sheaf defines a closed subspace
 through its vanishing subfunctor. -/
-@[stacks 03MB] #check
-  (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.ofQuasiCoherentIdeal :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (I : IdealSubobject X) [IsQuasiCoherent I],
-      ClosedSubspace X)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.ofQuasiCoherentIdeal_ι :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (I : IdealSubobject X) [IsQuasiCoherent I],
-      (ClosedSubspace.ofQuasiCoherentIdeal I).ι = subschemeι I)
 

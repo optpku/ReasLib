@@ -27,19 +27,4 @@ def toFiniteTypeOver (X : FiniteTypeSeparatedOver S) : FiniteTypeOver S :=
 def homToFiniteTypeOver {X Y : FiniteTypeSeparatedOver S} (f : X ⟶ Y) :
     toFiniteTypeOver X ⟶ toFiniteTypeOver Y := ObjectProperty.homMk f.hom
 
-/-- The underlying map of `homToFiniteTypeOver f` equals `f.hom`. -/
-theorem homToFiniteTypeOver_hom {X Y : FiniteTypeSeparatedOver S} (f : X ⟶ Y) :
-    (homToFiniteTypeOver f).hom = f.hom := sorry
-
-/-- The identity structure morphism of the base scheme is separated. -/
-theorem baseSeparated (S : Scheme.{u}) : IsSeparated (Over.mk (𝟙 S)).hom := sorry
-
-/-- The base scheme regarded as separated and finite type over itself. -/
-def base (S : Scheme.{u}) [IsNoetherian S] : FiniteTypeSeparatedOver S :=
-  ⟨Over.mk (𝟙 S), baseSeparated S, FiniteTypeOver.baseFiniteType S⟩
-
-/-- The structure morphism from a separated finite-type scheme to its base object. -/
-def toBase (X : FiniteTypeSeparatedOver S) : X ⟶ base S :=
-  ObjectProperty.homMk (Over.homMk X.obj.hom)
-
 end AlgebraicGeometry.Scheme.FiniteTypeSeparatedOver

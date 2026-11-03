@@ -29,17 +29,4 @@ namespace Module.MaximalCohenMacaulay
 variable {R : Type u} [CommRing R] [IsRegularLocalRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- The depth of a maximal Cohen--Macaulay module over a regular local ring is the span rank of
-the maximal ideal. -/
-@[stacks 00NT "depth of a maximal Cohen--Macaulay module"]
-theorem moduleDepth_eq_spanFinrank_maximalIdeal
-    (hMCM : Module.MaximalCohenMacaulay R M) :
-    moduleDepth R M = (IsLocalRing.maximalIdeal R).spanFinrank := sorry
-
-/-- Tag `00NT`: a maximal Cohen--Macaulay module over a regular local ring is free. -/
-@[stacks 00NT "maximal Cohen--Macaulay modules over regular local rings are free"]
-theorem free_of_isRegularLocalRing
-    (hMCM : Module.MaximalCohenMacaulay R M) :
-    Module.Free R M := sorry
-
 end Module.MaximalCohenMacaulay

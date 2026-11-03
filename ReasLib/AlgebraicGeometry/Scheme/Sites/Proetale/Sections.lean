@@ -41,39 +41,4 @@ variable [HasSheafify (topology Z) AddCommGrpCat.{u + 1}]
 variable [∀ P : X.ProEtᵒᵖ ⥤ AddCommGrpCat.{u + 1},
   (smallProetalePullback i).op.HasLeftKanExtension P]
 
-/-- The canonical comparison from sections of an abelian sheaf on `U` to
-sections of its inverse image on `U ×_X Z`, obtained from the adjunction unit. -/
-def smallInverseImage_obj_to (F : Sheaf (topology X) AddCommGrpCat.{u + 1})
-    (U : X.ProEt) :
-    F.obj.obj (op U) ⟶
-      ((smallInverseImage i).obj F).obj.obj
-        (op ((smallProetalePullback i).obj U)) :=
-  (((smallProetalePullback i).sheafAdjunctionContinuous AddCommGrpCat.{u + 1}
-        (topology X) (topology Z)).unit.app F).hom.app (op U) ≫
-    (Functor.sheafPushforwardContinuousObjObjIso (smallProetalePullback i)
-        AddCommGrpCat.{u + 1} ((smallInverseImage i).obj F) U).hom
-
-/-- The comparison on sections is the adjunction unit at `U`, transported along
-continuous sheaf pushforward. -/
-theorem smallInverseImage_obj_to_eq (F : Sheaf (topology X) AddCommGrpCat.{u + 1})
-    (U : X.ProEt) :
-    smallInverseImage_obj_to i F U =
-      (((smallProetalePullback i).sheafAdjunctionContinuous AddCommGrpCat.{u + 1}
-            (topology X) (topology Z)).unit.app F).hom.app (op U) ≫
-        (Functor.sheafPushforwardContinuousObjObjIso (smallProetalePullback i)
-            AddCommGrpCat.{u + 1} ((smallInverseImage i).obj F) U).hom :=
-  rfl
-
-/-- For a closed immersion `i : Z ⟶ X` and an affine weakly contractible object
-`U` of `X.ProEt` whose every point specializes into `U ×_X Z`, the canonical
-comparison on sections is an isomorphism for every abelian sheaf on `X.ProEt`. -/
-theorem smallInverseImage_obj_to_isIso [IsClosedImmersion i] (U : X.ProEt)
-    [IsAffine U.left] [(topology X).IsWeaklyContractible U]
-    (hU : ∀ x : U.left,
-      ∃ z : (pullback U.hom i : Scheme.{u}),
-        x ⤳ (pullback.fst U.hom i) z)
-    (F : Sheaf (topology X) AddCommGrpCat.{u + 1}) :
-    IsIso (smallInverseImage_obj_to i F U) :=
-  sorry
-
 end AlgebraicGeometry.Scheme.ProEt

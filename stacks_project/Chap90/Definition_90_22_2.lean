@@ -23,7 +23,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 functors `GroupoidInFunctors.completion G` on `CompleteLocalAlgCat Λ k`, obtained by
 completing the object and arrow functors and the source, target, identity, and inverse
 maps, and transporting composition along `Functor.typesCompletionPullbackIso`. -/
-@[stacks 06KE]
-#check (CategoryTheory.GroupoidInFunctors.completion :
-  CategoryTheory.GroupoidInFunctors.{u + 1, u, w} (ArtinianLocalAlgCat Λ k) →
-    CategoryTheory.GroupoidInFunctors.{u + 1, u, w} (CompleteLocalAlgCat Λ k))
+

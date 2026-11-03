@@ -21,6 +21,3 @@ open CategoryTheory RingedSite RingedSite.Hom
 
 universe u v w z
 
-#check (RingedSite.ModuleDerived.restriction :
-  ∀ {X : RingedSite.{u, v, w}} [UnivLE.{max u v, z}] {U V : X},
-    (V ⟶ U) → ModuleCat.{z} (X.localization U) ⥤ ModuleCat.{z} (X.localization V))

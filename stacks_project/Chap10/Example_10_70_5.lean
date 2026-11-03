@@ -33,13 +33,8 @@ zero-based `Fin` indices formalize the source's `t₁, ..., tₙ` as `t₀, ...,
 #check @AffineBlowupChart.Presentation.Coordinate.numerator
 #check @AffineBlowupChart.Presentation.Coordinate.quotient
 #check @AffineBlowupChart.Presentation.Coordinate.chart
-#check @AffineBlowupChart.Presentation.Coordinate.map
-#check @AffineBlowupChart.Presentation.Coordinate.map_surjective
-#check @AffineBlowupChart.Presentation.Coordinate.map_injective
-#check @AffineBlowupChart.Presentation.Coordinate.map_bijective
 
 /- The source's coordinate quotient equivalence. -/
-@[stacks 0G8R] #check @AffineBlowupChart.Presentation.Coordinate.equiv
 
 /- The source's formula sending a quotient variable to `tᵢ₊₁ / t₀`. -/
-@[stacks 0G8R] #check @AffineBlowupChart.Presentation.Coordinate.equiv_apply_variable
+

@@ -74,14 +74,6 @@ theorem rationalFunctionRingToPiStalk_stage_apply (X : Scheme.{u})
       X.presheaf.germ U.1 η.1 hη s := by
   simp [rationalFunctionRingToPiStalk, RationalFunction.stage]
 
-/-- For a scheme with finitely many irreducible components, the comparison from its
-rational-function ring to the product of the component-generic stalks is bijective. -/
-theorem rationalFunctionRingToPiStalk_bijective (X : Scheme.{u})
-    [Finite (irreducibleComponents X)] :
-    Function.Bijective
-      (X.rationalFunctionRingToPiStalk :
-        X.rationalFunctionRing → ∀ η : genericPoints X, X.presheaf.stalk η.1) := sorry
-
 /-- The comparison from the rational-function ring to the product of the residue fields at
 component generic points. -/
 def rationalFunctionRingToPiResidueField (X : Scheme.{u})
@@ -100,36 +92,5 @@ theorem rationalFunctionRingToPiResidueField_apply (X : Scheme.{u})
     (η : genericPoints X) :
     X.rationalFunctionRingToPiResidueField f η =
       X.residue η.1 (X.rationalFunctionRingToPiStalk f η) := rfl
-
-/-- For a reduced scheme with finitely many irreducible components, the comparison from its
-rational-function ring to the product of the component-generic residue fields is bijective. -/
-theorem rationalFunctionRingToPiResidueField_bijective (X : Scheme.{u})
-    [Finite (irreducibleComponents X)] [IsReduced X] :
-    Function.Bijective
-      (X.rationalFunctionRingToPiResidueField :
-        X.rationalFunctionRing → ∀ η : genericPoints X, X.residueField η.1) := sorry
-
-/-- The comparison from the rational-function ring of an integral scheme to the residue field
-at its generic point. -/
-def rationalFunctionRingToResidueField_genericPoint (X : Scheme.{u}) [IsIntegral X] :
-    X.rationalFunctionRing →+* X.residueField (genericPoint X) :=
-  (X.residue (genericPoint X)).hom.comp
-    X.rationalFunctionRing_equiv_functionField.toRingHom
-
-/-- The generic-point residue-field comparison is the residue map applied after the canonical
-rational-function/function-field equivalence. -/
-@[simp]
-theorem rationalFunctionRingToResidueField_genericPoint_apply (X : Scheme.{u}) [IsIntegral X]
-    (f : X.rationalFunctionRing) :
-    X.rationalFunctionRingToResidueField_genericPoint f =
-      X.residue (genericPoint X) (X.rationalFunctionRing_equiv_functionField f) := rfl
-
-/-- For an integral scheme, the comparison from its rational-function ring to the residue field
-at the generic point is bijective. -/
-theorem rationalFunctionRingToResidueField_genericPoint_bijective (X : Scheme.{u})
-    [IsIntegral X] :
-    Function.Bijective
-      (X.rationalFunctionRingToResidueField_genericPoint :
-        X.rationalFunctionRing → X.residueField (genericPoint X)) := sorry
 
 end AlgebraicGeometry.Scheme

@@ -28,13 +28,4 @@ namespace CategoryTheory
 
 variable {I : Type u} [Category.{v} I] [Small.{v} I] [HasSpanCocones I]
 
-/-- Lemma 10.8.10: span cocones and postcomposition equalizers imply that colimits of diagrams
-of abelian groups are exact. -/
-@[stacks 04B0 "exact abelian-group colimits"]
-theorem hasExactColimitsOfShape_addCommGrp_of_postcomposition
-    (hMap :
-      ∀ ⦃X Y : I⦄ (f g : X ⟶ Y),
-        ∃ (Z : I) (h : Y ⟶ Z), f ≫ h = g ≫ h) :
-    HasExactColimitsOfShape I AddCommGrpCat := sorry
-
 end CategoryTheory

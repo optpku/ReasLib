@@ -18,5 +18,3 @@ fraction-field model criterion for an essentially finite-type field extension.
 @stack 037X
 -/
 
-@[stacks 037X]
-#check @Algebra.IsSeparableOver.iff_exists_smooth_subalgebra_isFractionRing

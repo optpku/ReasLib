@@ -57,34 +57,6 @@ instance ofPullbacks (f : Arrow C) [HasPullbacks C] : f.HasCechNerve :=
       (WidePullbackShape.wideCospan f.right
         (fun _ : Fin (n + 1) ↦ f.left) (fun _ ↦ f.hom))
 
-/-- Opposing an arrow with a Cech nerve supplies the wide pushout required in each degree of
-the Cech conerve of the opposite arrow. -/
-@[stacks 019Z "opposite Cech-nerve existence bridge"]
-instance op (f : X ⟶ Y) [h : (Arrow.mk f).HasCechNerve] (n : ℕ) :
-    HasWidePushout.{0} (Arrow.mk f.op).left
-      (fun _ : Fin (n + 1) ↦ (Arrow.mk f.op).right)
-      (fun _ ↦ (Arrow.mk f.op).hom) :=
-  HasWidePullback.op (h n)
-
-/-- A Cech nerve on an opposite-category arrow supplies a Cech conerve after applying the
-inverse opposite-arrow functor. -/
-@[stacks 019Z "inverse opposite-arrow Cech-nerve existence bridge"]
-instance unopFunctor (f : Arrow Cᵒᵖ) [h : f.HasCechNerve] :
-    ((Arrow.unopFunctor C).obj f).unop.HasCechConerve :=
-  fun n ↦ HasWidePullback.unop (h n)
-
-/-- The opposite-arrow functor exchanges Cech-nerve availability with Cech-conerve
-availability. This named equivalence is the non-instance API for rewriting in either direction. -/
-@[stacks 019Z "opposite-arrow Cech-nerve availability equivalence"]
-theorem opFunctor_iff (f : Arrow C) :
-    ((Arrow.opFunctor C).obj (Opposite.op f)).HasCechConerve ↔ f.HasCechNerve := sorry
-
-/-- The inverse opposite-arrow functor exchanges Cech-nerve availability with Cech-conerve
-availability. This is the bundled inverse form of `opFunctor_iff`. -/
-@[stacks 019Z "inverse opposite-arrow Cech-nerve availability equivalence"]
-theorem unopFunctor_iff (f : Arrow Cᵒᵖ) :
-    ((Arrow.unopFunctor C).obj f).unop.HasCechConerve ↔ f.HasCechNerve := sorry
-
 end HasCechNerve
 
 namespace HasCechConerve
@@ -98,34 +70,6 @@ instance ofPushouts (f : Arrow C) [HasPushouts C] : f.HasCechConerve :=
     (HasPushouts.widePushoutShape (C := C) (J := Fin (n + 1))).has_colimit
       (WidePushoutShape.wideSpan f.left
         (fun _ : Fin (n + 1) ↦ f.right) (fun _ ↦ f.hom))
-
-/-- Opposing an arrow with a Cech conerve supplies the wide pullback required in each degree of
-the Cech nerve of the opposite arrow. -/
-@[stacks 019Z "opposite Cech-conerve existence bridge"]
-instance op (f : X ⟶ Y) [h : (Arrow.mk f).HasCechConerve] (n : ℕ) :
-    HasWidePullback.{0} (Arrow.mk f.op).right
-      (fun _ : Fin (n + 1) ↦ (Arrow.mk f.op).left)
-      (fun _ ↦ (Arrow.mk f.op).hom) :=
-  HasWidePushout.op (h n)
-
-/-- A Cech conerve on an arrow supplies a Cech nerve after applying the opposite-arrow
-functor. -/
-@[stacks 019Z "opposite-arrow Cech-conerve existence bridge"]
-instance opFunctor (f : (Arrow C)ᵒᵖ) [h : f.unop.HasCechConerve] :
-    ((Arrow.opFunctor C).obj f).HasCechNerve :=
-  fun n ↦ HasWidePushout.op (h n)
-
-/-- The opposite-arrow functor exchanges Cech-conerve availability with Cech-nerve
-availability. This named equivalence is the non-instance API for rewriting in either direction. -/
-@[stacks 019Z "opposite-arrow Cech-conerve availability equivalence"]
-theorem opFunctor_iff (f : Arrow C) :
-    ((Arrow.opFunctor C).obj (Opposite.op f)).HasCechNerve ↔ f.HasCechConerve := sorry
-
-/-- The inverse opposite-arrow functor exchanges Cech-conerve availability with Cech-nerve
-availability. This is the bundled inverse form of `opFunctor_iff`. -/
-@[stacks 019Z "inverse opposite-arrow Cech-conerve availability equivalence"]
-theorem unopFunctor_iff (f : Arrow Cᵒᵖ) :
-    ((Arrow.unopFunctor C).obj f).unop.HasCechNerve ↔ f.HasCechConerve := sorry
 
 end HasCechConerve
 

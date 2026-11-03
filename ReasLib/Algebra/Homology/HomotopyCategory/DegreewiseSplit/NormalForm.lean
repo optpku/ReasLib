@@ -83,60 +83,9 @@ noncomputable abbrev triangle (M : DegreewiseSplitModel f g h) :
     Triangle (HomotopyCategory A (up ℤ)) :=
   CochainComplex.trianglehOfDegreewiseSplit M.shortComplex M.splitting
 
-/-- The first morphism of the model triangle is induced by its inclusion. -/
-@[simp]
-theorem triangle_mor₁ (M : DegreewiseSplitModel f g h) :
-    M.triangle.mor₁ = (HomotopyCategory.quotient A (up ℤ)).map M.ι := sorry
-
-/-- The second morphism of the model triangle is induced by its projection. -/
-@[simp]
-theorem triangle_mor₂ (M : DegreewiseSplitModel f g h) :
-    M.triangle.mor₂ = (HomotopyCategory.quotient A (up ℤ)).map M.π := sorry
-
-/-- The degreewise-split triangle underlying a normalized model is
-distinguished. -/
-theorem triangle_distinguished (M : DegreewiseSplitModel f g h) :
-    M.triangle ∈ distTriang (HomotopyCategory A (up ℤ)) := sorry
-
-/-- The source triangle of a normalized model is distinguished. -/
-theorem source_distinguished (M : DegreewiseSplitModel f g h) :
-    Triangle.mk f g h ∈ distTriang (HomotopyCategory A (up ℤ)) := sorry
-
-/-- Endpoint normalization makes the connecting morphism of the model
-literally equal to that of the source triangle. -/
-@[simp]
-theorem triangle_mor₃ (M : DegreewiseSplitModel f g h) :
-    M.triangle.mor₃ = h := sorry
-
 end DegreewiseSplitModel
 
 namespace DegreewiseSplitModel
-
-/-- Stacks 0G6C: every distinguished triangle in the homotopy category of
-cochain complexes has an endpoint-normalized degreewise-split model. -/
-@[stacks 0G6C]
-theorem nonempty_of_distinguished {X Y Z : CochainComplex A ℤ}
-    {f : (HomotopyCategory.quotient A (up ℤ)).obj X ⟶
-      (HomotopyCategory.quotient A (up ℤ)).obj Y}
-    {g : (HomotopyCategory.quotient A (up ℤ)).obj Y ⟶
-      (HomotopyCategory.quotient A (up ℤ)).obj Z}
-    {h : (HomotopyCategory.quotient A (up ℤ)).obj Z ⟶
-      ((HomotopyCategory.quotient A (up ℤ)).obj X)⟦(1 : ℤ)⟧}
-    (hT : Triangle.mk f g h ∈ distTriang (HomotopyCategory A (up ℤ))) :
-    Nonempty (DegreewiseSplitModel f g h) := sorry
-
-/-- A triangle is distinguished exactly when it has an endpoint-normalized
-degreewise-split model. -/
-theorem distinguished_iff_nonempty
-    {X Y Z : CochainComplex A ℤ}
-    {f : (HomotopyCategory.quotient A (up ℤ)).obj X ⟶
-      (HomotopyCategory.quotient A (up ℤ)).obj Y}
-    {g : (HomotopyCategory.quotient A (up ℤ)).obj Y ⟶
-      (HomotopyCategory.quotient A (up ℤ)).obj Z}
-    {h : (HomotopyCategory.quotient A (up ℤ)).obj Z ⟶
-      ((HomotopyCategory.quotient A (up ℤ)).obj X)⟦(1 : ℤ)⟧} :
-    Triangle.mk f g h ∈ distTriang (HomotopyCategory A (up ℤ)) ↔
-      Nonempty (DegreewiseSplitModel f g h) := sorry
 
 end DegreewiseSplitModel
 

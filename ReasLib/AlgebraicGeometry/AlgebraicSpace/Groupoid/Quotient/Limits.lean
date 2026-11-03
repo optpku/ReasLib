@@ -26,11 +26,4 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}}
 
-/-- The total category of the quotient stack of a groupoid in algebraic spaces
-over `S` has equalizers. -/
-@[stacks 06WY]
-theorem hasEqualizers_quotientStack {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) :
-    HasEqualizers (GroupoidAlgebraicSpace.SmallQuotient.quotientStack G).total := sorry
-
 end AlgebraicGeometry.GroupoidsOver

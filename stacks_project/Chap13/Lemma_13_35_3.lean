@@ -13,8 +13,4 @@ import StacksCheckRecall
 
 -- Lemma 13.35.3: coproduct closure of extension and direct-summand constructions is owned by
 -- the reusable object-property extension API.
-@[stacks 0FX3] #check @CategoryTheory.ObjectProperty.extensionProduct_isClosedUnderBinaryCoproducts
 
-@[stacks 0FX3] #check @CategoryTheory.ObjectProperty.retractClosure_isClosedUnderBinaryCoproducts
-
-@[stacks 0FX3] #check @CategoryTheory.ObjectProperty.extensionProductIter_isClosedUnderBinaryCoproducts

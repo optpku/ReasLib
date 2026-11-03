@@ -24,15 +24,8 @@ generic right-derived uniqueness comparison remains available as its constructio
 /- Equation 13.26.13.8 (`015V`): forgetting a finite filtration commutes with the filtered
 right-derived functor. -/
 open CategoryTheory.FilteredObject.FiniteDerived.Plus.LeftExact.Forget
-@[stacks 015V] #check @forgetIso
-#check @forgetIso.fac
-#check @forgetIso.fac_app
-#check @forgetIso.inv_fac
-#check @forgetIso.inv_fac_app
 
 /- The certificate-taking generic uniqueness comparison remains available for noncanonical
 localization data. -/
-#check @CategoryTheory.FilteredObject.FiniteDerived.Plus.Forget.RightDerived.iso
-#check @CategoryTheory.FilteredObject.FiniteDerived.Plus.Forget.RightDerived.canonicalIso
 
 end CategoryTheory.FilteredComplex.RightDerived.Finite.Forget

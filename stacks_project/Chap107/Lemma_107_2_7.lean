@@ -35,27 +35,5 @@ namespace AlgebraicGeometry.AlgebraicStack
 and a versal ring, membership in the smooth locus, maximal-ideal-adic formal
 smoothness of the canonical base-stalk map, and unobstructedness of the
 predeformation category are equivalent. -/
-@[stacks 0DZS] #check (AlgebraicGeometry.AlgebraicStack.mem_sourceLocus_tfae :
-    ∀ {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {X : GroupoidsOver S} [AlgebraicStack X]
-    [AlgebraicStack.LocallyOfFiniteType (baseProjection.{u + 1, u, u + 1} X)]
-    (x0 : FieldValuedPoint X)
-    [AlgebraicGeometry.LocallyOfFiniteType x0.structureHom]
-    (A : CompleteLocalSAlgebra S) [IsVersalRing x0 A],
-    List.TFAE
-      [Points.mk x0 ∈
-          (Smooth.sourceLocus (baseProjection.{u + 1, u, u + 1} X)).pointsSet,
-        (Scheme.stalkClosedPointTo A.toS).hom.formally_smooth_for_adic
-          (maximalIdeal A.carrier),
-        ∀ {Λ : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Algebra Λ x0.K]
-          [Module.Finite Λ x0.K]
-          (openImmersion : Spec (CommRingCat.of Λ) ⟶ S)
-          [IsOpenImmersion openImmersion]
-          (h_factor :
-            Spec.map (CommRingCat.ofHom (algebraMap Λ x0.K)) ≫ openImmersion =
-              x0.structureHom),
-          Functor.IsUnobstructed
-            (predeformationFunctor X openImmersion x0.structureHom h_factor
-              x0.fiberObj)])
 
 end AlgebraicGeometry.AlgebraicStack

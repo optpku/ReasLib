@@ -45,22 +45,4 @@ noncomputable def homotopyIso (F : A ⥤ B) [F.Additive]
     (Functor.RightDerived.Homotopy.unit F)
     (Iso.refl (Functor.Homotopy.toDerived F))
 
-/-- The forward map of `homotopyIso` satisfies the right-derived universal-property equation. -/
-@[simp, reassoc (attr := simp), stacks 015F "exact homotopy comparison forward equation"]
-theorem homotopyIso_fac (F : A ⥤ B) [F.Additive]
-    [PreservesFiniteLimits F] [PreservesFiniteColimits F] :
-    F.mapDerivedCategoryFactorsh.inv ≫
-        Functor.whiskerLeft
-          (DerivedCategory.Qh : HomotopyCategory A (up ℤ) ⥤ DerivedCategory A) (homotopyIso F).hom =
-      Functor.RightDerived.Homotopy.unit F := sorry
-
-/-- The inverse map of `homotopyIso` transports the homotopy unit back to the exact presentation. -/
-@[simp, reassoc (attr := simp), stacks 015F "exact homotopy comparison inverse equation"]
-theorem homotopyIso_inv_fac (F : A ⥤ B) [F.Additive]
-    [PreservesFiniteLimits F] [PreservesFiniteColimits F] :
-    Functor.RightDerived.Homotopy.unit F ≫
-        Functor.whiskerLeft
-          (DerivedCategory.Qh : HomotopyCategory A (up ℤ) ⥤ DerivedCategory A) (homotopyIso F).inv =
-      F.mapDerivedCategoryFactorsh.inv := sorry
-
 end CategoryTheory.Functor.RightDerived.Exact

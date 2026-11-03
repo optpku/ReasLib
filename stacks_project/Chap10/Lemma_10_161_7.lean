@@ -21,9 +21,6 @@ module-finite maps of Noetherian domains.
 -/
 
 -- Lemma 10.161.7 (1), tag `032K`: an injective finite extension descends `N-1`.
-@[stacks 032K "(1)"]
-#check @IsN1Ring.of_moduleFinite
 
 -- Lemma 10.161.7 (2), tag `032K`: an injective finite extension descends `N-2`.
-@[stacks 032K "(2)"]
-#check @IsN2Ring.of_moduleFinite
+

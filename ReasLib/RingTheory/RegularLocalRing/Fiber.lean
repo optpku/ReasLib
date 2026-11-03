@@ -45,14 +45,4 @@ end Ideal.Fiber
 
 namespace IsRegularLocalRing
 
-/-- A flat local homomorphism from a regular local ring to a Noetherian local ring with regular
-closed fiber has regular target. -/
-@[stacks 031E]
-theorem of_flat_localHom_of_regular_closedFiber
-    {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
-    [IsRegularLocalRing R] [IsNoetherianRing S] [IsLocalRing S]
-    [IsLocalHom (algebraMap R S)] [Module.Flat R S]
-    (hclosedFiber : IsRegularLocalRing ((maximalIdeal R).Fiber S)) :
-    IsRegularLocalRing S := sorry
-
 end IsRegularLocalRing

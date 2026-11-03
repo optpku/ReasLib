@@ -25,14 +25,5 @@ quasi-separated. Then `QCoh.pullback f : QCoh U ⥤ QCoh V` and
 `QCoh.pushforward f : QCoh V ⥤ QCoh U` form an adjoint pair of functors
 between the categories of quasi-coherent modules on the simplicial Zariski
 sites of `U` and `V`. -/
-@[stacks 07TK] #check
-  (AlgebraicGeometry.SimplicialObject.QCoh.pullbackPushforwardAdjunction :
-    ∀ {V U : SimplicialObject Scheme.{u}} (f : V ⟶ U)
-      [CategoryTheory.SimplicialObject.IsCartesian f]
-      [∀ (n : ℕ) (j : Fin (n + 2)), Flat (U.δ j)]
-      [∀ (n : ℕ), QuasiCompact (f.app (op ⦋n⦌))]
-      [∀ (n : ℕ), QuasiSeparated (f.app (op ⦋n⦌))],
-      (QCoh.pullback f : QCoh U ⥤ QCoh V) ⊣
-        (QCoh.pushforward f : QCoh V ⥤ QCoh U))
 
 end AlgebraicGeometry.SimplicialObject

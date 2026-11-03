@@ -15,8 +15,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- Every stalk of an excellent scheme is an excellent ring. -/
-instance instIsExcellentRingStalk {X : Scheme.{u}} [Excellent X] (x : X) :
-    IsExcellentRing.{u, u} (X.presheaf.stalk x) := sorry
-
 end AlgebraicGeometry.Scheme

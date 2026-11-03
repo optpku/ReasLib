@@ -21,7 +21,3 @@ where `ℓ` is the second prime strictly larger than `768 * g`. -/
 noncomputable def semistableReductionBound (g : ℕ) : ℕ :=
   (2 * g - 2) * Nat.factorial (semistableReductionPrime g ^ (2 * g))
 
-/-- The natural-number bound is given by its defining factorial formula for genus `g` at least `2`. -/
-theorem semistableReductionBound_eq (g : ℕ) (h_genus : 2 ≤ g) :
-    semistableReductionBound g =
-      (2 * g - 2) * Nat.factorial (semistableReductionPrime g ^ (2 * g)) := sorry

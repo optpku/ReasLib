@@ -55,57 +55,9 @@ namespace HomotopyEquiv
 
 variable {U V : CosimplicialObject C}
 
-/-- The type of product-free homotopy self-equivalences is inhabited by the identity. -/
-protected instance inhabited (U : CosimplicialObject C) : Inhabited (HomotopyEquiv U U) :=
-  ⟨HomRel.Equiv.refl (homotopyRel C) U⟩
-
-/-- The forward morphism of a product-free cosimplicial homotopy equivalence has the corresponding
-morphism property. -/
-@[stacks 019N "forward map of a cosimplicial homotopy equivalence"]
-theorem isHomotopyEquivalence (e : HomotopyEquiv U V) :
-    IsHomotopyEquivalence e.hom := sorry
-
-/-- Applying a functor to a product-free cosimplicial homotopy equivalence gives a product-free
-homotopy equivalence. -/
-@[stacks 019Y "functoriality of cosimplicial homotopy equivalences"]
-def whiskerRight (e : HomotopyEquiv U V) (F : C ⥤ D) :
-    HomotopyEquiv (U ⋙ F) (V ⋙ F) :=
-  e.map ((Functor.whiskeringRight SimplexCategory C D).obj F)
-
-/-- The forward morphism of a whiskered homotopy equivalence is the whiskered forward morphism. -/
-@[simp, stacks 019Y "forward map of a whiskered cosimplicial homotopy equivalence"]
-theorem whiskerRight.hom (e : HomotopyEquiv U V) (F : C ⥤ D) :
-    (e.whiskerRight F).hom = Functor.whiskerRight e.hom F := sorry
-
-/-- The inverse morphism of a whiskered homotopy equivalence is the whiskered inverse morphism. -/
-@[simp, stacks 019Y "inverse map of a whiskered cosimplicial homotopy equivalence"]
-theorem whiskerRight.inv (e : HomotopyEquiv U V) (F : C ⥤ D) :
-    (e.whiskerRight F).inv = Functor.whiskerRight e.inv F := sorry
-
 end HomotopyEquiv
 
 namespace IsHomotopyEquivalence
-
-/-- A cosimplicial map is a product-free homotopy equivalence exactly when it is the forward
-map of structured product-free homotopy-equivalence data. -/
-@[stacks 019N "structured cosimplicial homotopy-equivalence criterion"]
-theorem iff_exists_equiv {U V : CosimplicialObject C} (f : U ⟶ V) :
-    IsHomotopyEquivalence f ↔ ∃ e : HomotopyEquiv U V, e.hom = f := sorry
-
-/-- A cosimplicial map is a product-free homotopy equivalence exactly when it admits a map in
-the other direction whose composites are product-free homotopic to the identities. -/
-@[stacks 019N "inverse criterion for cosimplicial homotopy equivalences"]
-theorem iff_exists_inverse {U V : CosimplicialObject C} (f : U ⟶ V) :
-    IsHomotopyEquivalence f ↔
-      ∃ g : V ⟶ U, DeltaOneHomotopic (f ≫ g) (𝟙 U) ∧
-        DeltaOneHomotopic (g ≫ f) (𝟙 V) := sorry
-
-/-- Applying a functor preserves the morphism property of being a product-free cosimplicial
-homotopy equivalence. -/
-@[stacks 019Y "functoriality of the cosimplicial homotopy-equivalence property"]
-theorem whiskerRight {U V : CosimplicialObject C} {f : U ⟶ V}
-    (hf : IsHomotopyEquivalence f) (F : C ⥤ D) :
-    IsHomotopyEquivalence (Functor.whiskerRight f F) := sorry
 
 end IsHomotopyEquivalence
 

@@ -22,9 +22,4 @@ internal group object in the category of algebraic spaces over `B`. -/
 
 /- Definition 78.5.1 (2): a morphism of group algebraic spaces over `B` is a morphism
 of algebraic spaces over `B` inducing a group homomorphism on scheme-valued points. -/
-@[stacks 043H] #check (AlgebraicGeometry.GroupAlgebraicSpace.hom_iff_schemePoints :
-  ∀ {S : Scheme.{u}} {B : AlgebraicGeometry.AlgebraicSpace S}
-    {G G' : AlgebraicGeometry.GroupAlgebraicSpace B} (ψ : G.X ⟶ G'.X),
-    IsMonHom ψ ↔
-      ∀ (T : Over S) (t : AlgebraicSpace.ofOver T ⟶ B),
-        ∀ a b : Over.mk t ⟶ G.X, (a ≫ ψ) * (b ≫ ψ) = (a * b) ≫ ψ)
+

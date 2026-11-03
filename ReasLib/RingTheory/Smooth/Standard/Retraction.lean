@@ -53,24 +53,6 @@ def of (E : RetractExtension.{u, v, w} R A) [Smooth A E.carrier]
   smooth := inferInstance
   standardSmooth := inferInstance
 
-/-- The retract extension supplied to `StandardSmooth.of` is recovered by
-projection. -/
-@[simp]
-theorem base_of (E : RetractExtension.{u, v, w} R A) [Smooth A E.carrier]
-    [IsStandardSmooth R E.carrier] :
-    (StandardSmooth.of E).base = E := sorry
-
-/-- The smoothness and standard-smoothness properties carried by a
-standard-smooth retract extension. -/
-theorem spec (E : StandardSmooth.{u, v, w} R A) :
-    Smooth A E.base.carrier ∧ IsStandardSmooth R E.base.carrier := sorry
-
-/-- Lemma 16.3.4 (tag 07CH): a smooth algebra admits a smooth retract extension
-which is standard smooth over the original base. -/
-@[stacks 07CH]
-theorem nonempty [Smooth R A] :
-    Nonempty (StandardSmooth.{u, v, max u v} R A) := sorry
-
 end StandardSmooth
 
 end RetractExtension

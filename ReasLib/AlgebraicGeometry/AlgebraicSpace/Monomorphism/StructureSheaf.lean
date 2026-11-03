@@ -26,24 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Monomorphisms
 
-/-- A quasi-compact monomorphism of algebraic spaces over a scheme whose canonical
-structure sheaf map is injective after every base change is an isomorphism. -/
-theorem isIso_of_universallyInjectiveStructureSheaf
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [QuasiCompact f] [Mono f]
-    (h_injective : ∀ {T : AlgebraicSpace S} (g : T ⟶ Y),
-      Mono (Modules.unitToPushforwardObjUnit (pullback.snd f g))) :
-    IsIso f :=
-  sorry
-
-/-- A quasi-compact monomorphism of algebraic spaces over a scheme whose canonical
-structure sheaf map is injective after every base change is representable by schemes. -/
-theorem relativelyRepresentable_of_universallyInjectiveStructureSheaf
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [QuasiCompact f] [Mono f]
-    (h_injective : ∀ {T : AlgebraicSpace S} (g : T ⟶ Y),
-      Mono (Modules.unitToPushforwardObjUnit (pullback.snd f g))) :
-    yoneda.relativelyRepresentable f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Monomorphisms

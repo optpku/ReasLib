@@ -29,8 +29,5 @@ variable (G : Cᵒᵖ ⥤ Type v) (X U : C)
 #check (FreeAbelianYoneda.obj X : Cᵒᵖ ⥤ AddCommGrpCat.{v})
 
 /- The objectwise evaluation formula is exposed by the neutral owner. -/
-#check (FreeAbelianPresheaf.obj_obj G (op U) :
-  (FreeAbelianPresheaf.obj G).obj (op U) =
-    AddCommGrpCat.of (FreeAbelianGroup (G.obj (op U))))
 
 end CategoryTheory

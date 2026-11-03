@@ -44,13 +44,6 @@ noncomputable def representingFunctor (f : X ⟶ Y)
   (toFunctor f).rightAdjointObjIsDefined.lift (𝟭 _) (fun y ↦ h y) ⋙
     (toFunctor f).partialRightAdjoint
 
-/-- On objects, `representingFunctor f h` is the chosen representing object of
-`targetYoneda f y`. -/
-theorem representingFunctor_obj (f : X ⟶ Y) (h : targetYoneda.representable f)
-    (y : Y.total) :
-    (representingFunctor f h).obj y = (targetYoneda f y).reprX (hF := h y) :=
-  sorry
-
 namespace representingFunctor
 
 /-- The universal hom-equivalence `(x ⟶ u.obj y) ≃ ((toFunctor f).obj x ⟶ y)`
@@ -74,24 +67,12 @@ instance isRightAdjoint (f : X ⟶ Y) (h : targetYoneda.representable f) :
     (representingFunctor f h).IsRightAdjoint :=
   (adjunction f h).isRightAdjoint
 
-/-- The adjunction hom-equivalence is the opposite of `homEquiv`. -/
-theorem adjunction_homEquiv (f : X ⟶ Y) (h : targetYoneda.representable f)
-    (x : X.total) (y : Y.total) :
-    (adjunction f h).homEquiv x y = (homEquiv f h x y).symm :=
-  sorry
-
 /-- The canonical morphism `(toFunctor f).obj (u.obj y) ⟶ y` associated with the
 representing object `u.obj y`. -/
 noncomputable def counit_app (f : X ⟶ Y) (h : targetYoneda.representable f)
     (y : Y.total) :
     (toFunctor f).obj ((representingFunctor f h).obj y) ⟶ y :=
   (homEquiv f h ((representingFunctor f h).obj y) y) (𝟙 _)
-
-/-- `counit_app` is the counit of `representingFunctor.adjunction` at `y`. -/
-theorem counit_app_eq (f : X ⟶ Y) (h : targetYoneda.representable f)
-    (y : Y.total) :
-    counit_app f h y = (adjunction f h).counit.app y :=
-  sorry
 
 /-- The structure morphism `p(u(y)) ⟶ q(y)` obtained by applying the target
 projection to the counit `(toFunctor f).obj (u.obj y) ⟶ y`. -/

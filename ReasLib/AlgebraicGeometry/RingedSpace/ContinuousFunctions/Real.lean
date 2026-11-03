@@ -29,22 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace.ContinuousFunctions.Real
 
-/-- A topological space equipped with its sheaf of continuous real-valued functions. -/
-@[stacks 01BL "continuous real-valued functions"]
-noncomputable def ringedSpace (X : TopCat.{u}) : RingedSpace.{u} :=
-  { carrier := X
-    presheaf :=
-      ((sheafCompose (Opens.grothendieckTopology X)
-        (forget₂ (CommAlgCat.{u} ℝ) CommRingCat)).obj
-          (TopCat.ContinuousFunctions.Real.sheaf X)).1
-    IsSheaf :=
-      ((sheafCompose (Opens.grothendieckTopology X)
-        (forget₂ (CommAlgCat.{u} ℝ) CommRingCat)).obj
-          (TopCat.ContinuousFunctions.Real.sheaf X)).2 }
-
-/-- The underlying topological space of `ringedSpace X` is definitionally `X`. -/
-@[simp]
-theorem carrier_ringedSpace (X : TopCat.{u}) :
-    (ringedSpace X).carrier = X := sorry
-
 end AlgebraicGeometry.RingedSpace.ContinuousFunctions.Real

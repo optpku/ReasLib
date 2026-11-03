@@ -33,29 +33,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The geometric fibre-component count of a proper, flat morphism of finite
-presentation of algebraic spaces is lower semicontinuous on the target. -/
-theorem lowerSemicontinuous_geometricFiberComponentCount {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Proper f] [Flat f] [FinitePresentation f] :
-    LowerSemicontinuous (geometricFiberComponentCount f) :=
-  sorry
-
-/-- The geometric fibre-component count of a proper, flat morphism of finite
-presentation of algebraic spaces with reduced geometric fibres is locally
-constant on the target. -/
-theorem isLocallyConstant_geometricFiberComponentCount {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Proper f] [Flat f] [FinitePresentation f]
-    (h_reduced : geometricallyReducedFiberLocus f = Set.univ) :
-    IsLocallyConstant (geometricFiberComponentCount f) :=
-  sorry
-
-/-- The geometric fibre-component count of a proper, flat, finite-presentation
-morphism of algebraic spaces with reduced geometric fibres is locally constant
-at a point of the target. -/
-theorem eventually_eq_geometricFiberComponentCount {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Proper f] [Flat f] [FinitePresentation f]
-    (h_reduced : geometricallyReducedFiberLocus f = Set.univ) (y : Points Y) :
-    ∀ᶠ y' in 𝓝 y, geometricFiberComponentCount f y' = geometricFiberComponentCount f y :=
-  (isLocallyConstant_geometricFiberComponentCount f h_reduced).eventually_eq y
-
 end AlgebraicGeometry.AlgebraicSpace

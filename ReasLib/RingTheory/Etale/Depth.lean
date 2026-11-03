@@ -16,11 +16,4 @@ namespace RingHom.Etale
 
 universe u v
 
-/-- An étale local homomorphism of Noetherian local rings preserves ring depth. -/
-theorem moduleDepth_eq
-    {A : Type u} {B : Type v} [CommRing A] [CommRing B]
-    [IsLocalRing A] [IsLocalRing B] [IsNoetherianRing A] [IsNoetherianRing B]
-    {f : A →+* B} [IsLocalHom f] (hf : f.Etale) :
-    moduleDepth A A = moduleDepth B B := sorry
-
 end RingHom.Etale

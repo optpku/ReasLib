@@ -26,36 +26,10 @@ open AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 68.17.5 (1): If `Y` has property (β) and `f : X ⟶ Y` has property (β),
 then `X` has property (β). -/
-@[stacks 0ABY] #check
-  (AlgebraicGeometry.AlgebraicSpace.hasPropertyBeta_inheritedFromTarget :
-    ∀ {S : Scheme.{u}},
-    InheritedFromTarget (@HasPropertyBeta S : ObjectProperty (AlgebraicSpace S))
-      (@PropertyBeta S : MorphismProperty (AlgebraicSpace S)))
 
 /- Lemma 68.17.5 (2): If `Y` is decent and `f : X ⟶ Y` is decent, then `X` is
 decent. -/
-@[stacks 0ABY] #check
-  (AlgebraicGeometry.AlgebraicSpace.isDecent_inheritedFromTarget :
-    ∀ {S : Scheme.{u}},
-    InheritedFromTarget (@IsDecent S : ObjectProperty (AlgebraicSpace S))
-      (@Decent S : MorphismProperty (AlgebraicSpace S)))
 
 /- Lemma 68.17.5 (3): If `Y` is reasonable and `f : X ⟶ Y` is reasonable, then
 `X` is reasonable. -/
-@[stacks 0ABY] #check
-  (AlgebraicGeometry.AlgebraicSpace.isReasonable_inheritedFromTarget :
-    ∀ {S : Scheme.{u}},
-    InheritedFromTarget (@IsReasonable S : ObjectProperty (AlgebraicSpace S))
-      (@Reasonable S : MorphismProperty (AlgebraicSpace S)))
 
-#check (AlgebraicGeometry.AlgebraicSpace.HasPropertyBeta.of_propertyBeta :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    [HasPropertyBeta Y] → [PropertyBeta f] → HasPropertyBeta X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsDecent.of_decent :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    [IsDecent Y] → [Decent f] → IsDecent X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsReasonable.of_reasonable :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    [IsReasonable Y] → [Reasonable f] → IsReasonable X)

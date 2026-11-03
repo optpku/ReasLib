@@ -23,11 +23,4 @@ universe u v
 
 namespace AlgebraicGeometry.Scheme.Ph.Sheaf
 
-/-- A sheaf on the big ph site sends a thickening contravariantly to a bijection
-on sections. -/
-theorem map_bijective_of_isThickening {S : Scheme.{u}}
-    (𝓕 : CategoryTheory.Sheaf (Scheme.bigPhSite S) (Type v)) {X X' : Over S}
-    (f : X ⟶ X') [IsThickening f.left] :
-    Function.Bijective (𝓕.obj.map f.op) := sorry
-
 end AlgebraicGeometry.Scheme.Ph.Sheaf

@@ -19,11 +19,4 @@ universe u
 canonical restriction maps `Hom(Iₑ, E) ⟶ H⁰(U, E)` induce
 `colimₑ Hom(Iₑ, E) ⟶ H⁰(U, E)`, where `X = Spec(A)` and
 `U = AlgebraicGeometry.Scheme.PrincipalOpenCech.openSubset f`. -/
-@[stacks 08DC]
-#check
-  (AlgebraicGeometry.RingedSpace.ModuleDerived.Koszul.homColimitToOpenH0 :
-    ∀ {A : Type u} [CommRing A] {r : ℕ} (f : Fin r → A)
-      (E : AlgebraicGeometry.RingedSpace.ModuleDerived
-        (Spec (CommRingCat.of A)).toRingedSpace),
-      colimit (homDiagram (derivedIdealSystem f ⋙ affineDerivedTilde A) E) ⟶
-        restrictionHomH0 f E)
+

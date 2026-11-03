@@ -21,6 +21,5 @@ cohomology over every sheaf of sets vanishes. -/
 /- The class specification and the presheaf-level vanishing projection are reusable companions. -/
 #check @CategoryTheory.Sheaf.isTotallyAcyclic_iff
 #check @CategoryTheory.Sheaf.IsTotallyAcyclic.isZero_higherCohomologyOverSheaf
-#check @CategoryTheory.Sheaf.IsTotallyAcyclic.isZero_higherCohomologyOverPresheaf
 
 end

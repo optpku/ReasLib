@@ -33,27 +33,4 @@ noncomputable def map
     Spec (CommRingCat.of L) ⟶ S :=
   FieldExtension.specMap S.functionField L ≫ S.fromSpecStalk (genericPoint S)
 
-/-- The function-field extension map factors through the spectrum of the function field. -/
-theorem map_eq
-    (S : Scheme.{u}) [IsIntegral S] (L : Type u) [Field L]
-    [Algebra S.functionField L] :
-    map S L =
-      FieldExtension.specMap S.functionField L ≫ S.fromSpecStalk (genericPoint S) := sorry
-
-/-- The normalization of a Nagata integral scheme in a finite extension of its function field
-is finite over the original scheme. -/
-instance instIsFiniteFromNormalization
-    (S : Scheme.{u}) [IsIntegral S] [Scheme.Nagata S]
-    (L : Type u) [Field L] [Algebra S.functionField L]
-    [FiniteDimensional S.functionField L] :
-    IsFinite (map S L).fromNormalization := sorry
-
-/-- The normalization of a Nagata integral scheme in a finite extension of its function field
-is locally Noetherian. -/
-instance instIsLocallyNoetherianNormalization
-    (S : Scheme.{u}) [IsIntegral S] [Scheme.Nagata S]
-    (L : Type u) [Field L] [Algebra S.functionField L]
-    [FiniteDimensional S.functionField L] :
-    IsLocallyNoetherian (map S L).normalization := sorry
-
 end AlgebraicGeometry.Scheme.FunctionFieldExtension

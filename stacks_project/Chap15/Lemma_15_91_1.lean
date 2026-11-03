@@ -27,8 +27,4 @@ variable {R : Type u} [CommRing R] (f : R) (n : ℕ+)
 
 /- Lemma 15.91.1 (0BNJ): the canonical map
 `R / (f)^n ⟶ R^ / (f)^n R^` is bijective for every positive `n`. -/
-@[stacks 0BNJ "principal-adic completion quotient comparison"]
-#check (AdicCompletion.principalPowerQuotientMap_bijective f n :
-  Function.Bijective
-    (principalPowerIdealImageQuotientMap
-      (algebraMap R (principalAdicCompletion f)) f n))
+

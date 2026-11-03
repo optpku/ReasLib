@@ -22,11 +22,3 @@ its source-facing specialization.
 
 @[expose] public section
 
-@[stacks 02M0 "enumeration-free length formula"]
-#check @Module.length_eq_finsum_inertiaDeg_mul_localized
-
-@[stacks 02M0 "finite maximal-spectrum length formula"]
-#check @Module.length_eq_sum_inertiaDeg_mul_localized
-
-@[stacks 02M0 "finite-length consequence"]
-#check @Module.isFiniteLength_restrictScalars_of_residueFinite

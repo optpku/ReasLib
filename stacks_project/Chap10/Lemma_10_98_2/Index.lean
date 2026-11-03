@@ -20,8 +20,3 @@ should import the shared adic inverse-system leaf directly.
 @stack 09B8
 -/
 
-@[stacks 09B8 "successive quotient comparison equivalence"]
-#check @CategoryTheory.PNatInverseSystem.limitProjectionQuotientEquiv
-
-@[stacks 09B8 "adic completeness of the inverse limit"]
-#check @CategoryTheory.PNatInverseSystem.isAdicComplete_limit_of_successiveIdealPowerQuotients

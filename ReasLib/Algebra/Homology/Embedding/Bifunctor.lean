@@ -64,30 +64,6 @@ noncomputable def extendBifunctorHomF [e.IsAdditive] (n' : I') :
                     (e.f_eq_of_r_eq_some hj)).trans hij))).inv
     | _, _ => 0)
 
-/-- The degreewise heterogeneous extension comparison commutes with the differentials. -/
-@[stacks 07MB "chain compatibility of the heterogeneous extension comparison"]
-theorem extendBifunctorHomF_comm [e.PreservesTensorSigns]
-    (i' j' : I') (hij : c'.Rel i' j') :
-    e.extendBifunctorHomF (K := K) (L := L) T i' ≫
-        ((HomologicalComplex.mapBifunctor K L T c).extend e).d i' j' =
-      (HomologicalComplex.mapBifunctor (K.extend e) (L.extend e) T c').d i' j' ≫
-        e.extendBifunctorHomF (K := K) (L := L) T j' := sorry
-
-/-- Extension by zero commutes with totalizing a heterogeneous bifunctor. -/
-@[stacks 07MB "heterogeneous bifunctor comparison for extension by zero"]
-noncomputable def extendBifunctorHom [e.PreservesTensorSigns] :
-    HomologicalComplex.mapBifunctor (K.extend e) (L.extend e) T c' ⟶
-      (HomologicalComplex.mapBifunctor K L T c).extend e :=
-  HomologicalComplex.Hom.mk (e.extendBifunctorHomF (K := K) (L := L) T)
-    (e.extendBifunctorHomF_comm (K := K) (L := L) T)
-
-/-- The degree component of the heterogeneous extension comparison is its explicit summand
-descent. -/
-@[simp, stacks 07MB "degree component of the heterogeneous extension comparison"]
-theorem extendBifunctorHom_f [e.PreservesTensorSigns] (n' : I') :
-    (e.extendBifunctorHom (K := K) (L := L) T).f n' =
-      e.extendBifunctorHomF (K := K) (L := L) T n' := sorry
-
 end ComplexShape.Embedding
 
 end

@@ -27,19 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.Groupoids.Hom.ClosedImmersion
 
-/-- A morphism from a reduced algebraic stack factors through a closed immersion
-if and only if its range on points is contained in that of the closed immersion. -/
-theorem factorsThrough_iff_range_subset {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    [AlgebraicStack.IsReduced Y] (i : Z ⟶ X) [ClosedImmersion i] (f : Y ⟶ X) :
-    FactorsThrough f i ↔
-      Set.range (AlgebraicStack.Points.map f) ⊆ Set.range (AlgebraicStack.Points.map i) := sorry
-
-/-- Two factorizations of a morphism through a closed immersion of algebraic
-stacks, each equipped with a factorization 2-isomorphism, are 2-isomorphic. -/
-theorem lift_unique {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (i : Z ⟶ X) [ClosedImmersion i] {f : Y ⟶ X} {g g' : Y ⟶ Z}
-    (hg : g ≫ i ≅ f) (hg' : g' ≫ i ≅ f) : Nonempty (g ≅ g') := sorry
-
 end AlgebraicGeometry.Groupoids.Hom.ClosedImmersion

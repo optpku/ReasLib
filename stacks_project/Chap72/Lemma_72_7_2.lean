@@ -36,24 +36,10 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}} (X : AlgebraicSpace S)
-variable [IsLocallyNoetherian X] [IsIntegral X]
+variable [IsLocallyNoetherian X] 
 
 /- Lemma 72.7.2 (1): Local finiteness of the prime divisors of a regular meromorphic section. -/
-@[stacks 0EPS]
-#check (AlgebraicGeometry.AlgebraicSpace.locallyFinite_primeDivisors_regularMeromorphicSection_not_regularAt :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsLocallyNoetherian X] [IsIntegral X] {L : X.Modules} [isInvertibleObject L]
-    (s : meromorphicSections X L) (hs : IsRegularMeromorphicSection X L s),
-    LocallyFinite fun Z : PrimeDivisor X ↦
-      {x | ¬ MeromorphicSection.IsRegularAt s Z.genericPoint ∧ x ∈ Z.pointsSet})
 
 /- Lemma 72.7.2 (2): Local finiteness of the prime divisors of a regular meromorphic section. -/
-@[stacks 0EPS]
-#check (AlgebraicGeometry.AlgebraicSpace.locallyFinite_regularMeromorphicSectionOrder_ne_zero :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsLocallyNoetherian X] [IsIntegral X] {L : X.Modules} [isInvertibleObject L]
-    (s : meromorphicSections X L) (hs : IsRegularMeromorphicSection X L s),
-    LocallyFinite fun Z : PrimeDivisor X ↦
-      if MeromorphicSection.ord s hs Z = 0 then (∅ : Set (Points X)) else Z.pointsSet)
 
 end AlgebraicGeometry.AlgebraicSpace

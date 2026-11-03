@@ -24,6 +24,3 @@ universe u
 variable {S : Scheme.{u}} {B X Z : AlgebraicSpace S}
 variable (i : Z ⟶ X) [IsImmersion i] (f : X ⟶ B)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.Differentials.exact_and_epi i f :
-  (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.Differentials.complex i f).Exact ∧
-    Epi (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.Differentials.comparison i f))

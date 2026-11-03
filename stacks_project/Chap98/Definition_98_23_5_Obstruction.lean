@@ -16,13 +16,6 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.GroupoidsOver DerivedCat
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidsOver.NaiveObstructionTheory :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S] (X : GroupoidsOver S)
-    [HasStrongRimSchlessinger X], Type (u + 1))
-
 variable {S : Scheme.{u}} [IsLocallyNoetherian S]
-variable {X : GroupoidsOver S} [HasStrongRimSchlessinger X]
+variable {X : GroupoidsOver S} 
 
-#check (NaiveObstructionTheory.obstructionModule :
-  ∀ (𝒪 : NaiveObstructionTheory X) (ξ : ObjectOverAffineOpen X),
-    ModuleCat.{u} ξ.carrier ⥤ ModuleCat.{u + 1} ξ.carrier)

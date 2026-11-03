@@ -22,7 +22,4 @@ The reusable ModuleCat specialization is
 @[expose] public section
 
 /- Lemma 15.59.7 (064K): a bounded-above complex of flat modules is K-flat. -/
-@[stacks 064K "bounded-above complexes of flat modules are K-flat"]
-#check @CochainComplex.isKFlat_of_boundedAbove_of_flat
 
-#check @HomologicalComplex.IsTermwiseFlat.isKFlat_of_boundedAbove

@@ -26,13 +26,4 @@ universe u v
 
 namespace RingHom.FiniteType
 
-/-- A finite-type map out of a Noetherian ring sends constructible subsets of the target spectrum
-to constructible subsets of the source spectrum. -/
-@[stacks 00GE "constructible image under a finite-type map"]
-theorem isConstructible_comap_image
-    {R : Type u} {S : Type v} [CommRing R] [IsNoetherianRing R] [CommRing S]
-    {f : R →+* S} (hf : f.FiniteType) {E : Set (PrimeSpectrum S)}
-    (hE : Topology.IsConstructible E) :
-    Topology.IsConstructible (PrimeSpectrum.comap f '' E) := sorry
-
 end RingHom.FiniteType

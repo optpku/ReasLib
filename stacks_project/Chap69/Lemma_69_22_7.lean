@@ -30,16 +30,4 @@ Writing `X_n = space f ȳ n` for the infinitesimal neighbourhood
 `limitComparison f F ȳ p` from the `m_ȳ`-adic completion of
 `(R^p f_* F)_ȳ` to `lim_n H^p(X_n, F_n)` is an isomorphism of
 `O_{Y,ȳ}^∧`-modules. -/
-@[stacks 08B1] #check
-  (AlgebraicGeometry.AlgebraicSpace.FormalFunctions.isIso_limitComparison :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} [IsLocallyNoetherian Y] (f : X ⟶ Y) [Proper f]
-    (F : X.Modules) [F.IsQuasicoherent] [F.IsCoherent] (ybar : GeometricPoint Y)
-    [Abelian X.Modules] [Abelian Y.Modules]
-    [∀ n, Abelian (space f ybar n).Modules]
-    [∀ n, Abelian (thickening ybar n).Modules]
-    [Abelian (spaceInf f ybar).Modules]
-    [Abelian (specSpace ybar).Modules]
-    [HasInjectiveResolutions X.Modules]
-    [∀ n, HasInjectiveResolutions (space f ybar n).Modules]
-    [HasInjectiveResolutions (spaceInf f ybar).Modules] (p : ℕ),
-    IsIso (limitComparison f F ybar p))
+

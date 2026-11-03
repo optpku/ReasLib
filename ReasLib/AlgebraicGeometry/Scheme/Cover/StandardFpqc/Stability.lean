@@ -39,12 +39,6 @@ noncomputable def singletonOfIsIso {T T' : Scheme.{u}} [IsAffine T]
     cover := fun t ↦
       ⟨0, inv f t, by simp [← Scheme.Hom.comp_apply]⟩
 
-/-- Each component of the singleton standard fpqc cover is the original
-isomorphism. -/
-theorem singletonOfIsIso_toOverFamily_obj {T T' : Scheme.{u}} [IsAffine T]
-    (f : T' ⟶ T) [IsIso f] (j : Fin 1) :
-    (singletonOfIsIso f).toOverFamily.obj j = Over.mk f := sorry
-
 /-- Dependent composition of standard fpqc covers, canonically reindexed by a
 finite ordinal. -/
 noncomputable def comp {T : Scheme.{u}} (cover : StandardFpqcCover T)
@@ -64,14 +58,6 @@ noncomputable def comp {T : Scheme.{u}} (cover : StandardFpqcCover T)
     flat := Scheme.Cover.map_prop E
     cover := Scheme.Cover.exists_eq E }
 
-/-- A component of a dependent composite is the corresponding refinement map
-followed by the original chart map. -/
-theorem comp_toOverFamily_obj {T : Scheme.{u}} (cover : StandardFpqcCover T)
-    (refinement : ∀ i : Fin cover.n, StandardFpqcCover (cover.U i))
-    (ij : Sigma fun i : Fin cover.n ↦ Fin (refinement i).n) :
-    (comp cover refinement).toOverFamily.obj (finSigmaFinEquiv ij) =
-      Over.mk ((refinement ij.1).map ij.2 ≫ cover.map ij.1) := sorry
-
 /-- Pulling a standard fpqc cover back to an affine scheme gives a standard
 fpqc cover with the same finite index type. -/
 noncomputable def pullback {T T' : Scheme.{u}} [IsAffine T']
@@ -86,12 +72,5 @@ noncomputable def pullback {T T' : Scheme.{u}} [IsAffine T']
         inferInstance (cover.isAffine i) cover.isAffineTarget
     flat := Scheme.Cover.map_prop E
     cover := Scheme.Cover.exists_eq E }
-
-/-- A component of a pulled-back standard fpqc cover is the first projection
-from the corresponding scheme pullback. -/
-theorem pullback_toOverFamily_obj {T T' : Scheme.{u}} [IsAffine T']
-    (cover : StandardFpqcCover T) (f : T' ⟶ T) (i : Fin cover.n) :
-    (pullback cover f).toOverFamily.obj i =
-      Over.mk (Limits.pullback.fst f (cover.map i)) := sorry
 
 end AlgebraicGeometry.StandardFpqcCover

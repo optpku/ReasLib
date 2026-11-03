@@ -57,12 +57,5 @@ instance Opens.instHasFiniteProductsOver
     HasFiniteProducts (Over U) :=
   hasFiniteProducts_of_has_binary_and_terminal
 
-/-- Forgetting from the slice over an open preserves finite nonempty limits.  The nonempty
-restriction is essential: the terminal object of `Over U` maps to `U`, not generally to `⊤`. -/
-instance Opens.overForget_preservesFiniteNonemptyLimits (X : Type u)
-    [TopologicalSpace X] (U : Opens X) :
-    PreservesFiniteNonemptyLimits (Over.forget U) := sorry
-
 end TopologicalSpace
-
 

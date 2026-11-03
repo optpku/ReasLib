@@ -22,14 +22,4 @@ namespace GaloisCohomology
 variable (K Ksep : Type u) [Field K] [Field Ksep]
   [Algebra K Ksep] [IsSepClosure K Ksep]
 
-/-- The first derived-invariants cohomology of separable-closure units vanishes. -/
-theorem hilbert90 :
-    IsZero ((DiscreteModuleCat.derivedCohomologyFunctor ℤ (Gal(Ksep / K)) 1).obj
-      (unitsModule K Ksep)) := sorry
-
-/-- Positive-degree derived-invariants cohomology of the additive separable closure vanishes. -/
-theorem additiveCohomologyIsZero (i : ℕ) (hi : 0 < i) :
-    IsZero ((DiscreteModuleCat.derivedCohomologyFunctor ℤ (Gal(Ksep / K)) i).obj
-      (additiveModule K Ksep)) := sorry
-
 end GaloisCohomology

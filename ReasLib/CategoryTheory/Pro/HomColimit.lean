@@ -100,27 +100,6 @@ noncomputable def map
     Pro.homColimit G ⟶ Pro.homColimit F :=
   Pro.homColimit.homEquiv F G f
 
-/-- The identity morphism of a presented pro-object induces the identity transformation of
-its Hom-colimit functor. -/
-@[simp]
-theorem map_id
-    {I : Type uI} [Category.{vI} I] [Small.{vC} I] [LocallySmall.{vC} I]
-    [IsCofiltered I] (F : I ⥤ C) :
-    map (𝟙 ((Pro.lim I).obj F)) = 𝟙 (Pro.homColimit F) := sorry
-
-/-- Composition of presented pro-object morphisms acts contravariantly on their
-Hom-colimit functors. -/
-@[reassoc]
-theorem map_comp
-    {I : Type uI} [Category.{vI} I] [Small.{vC} I] [LocallySmall.{vC} I]
-    [IsCofiltered I] {J : Type uJ} [Category.{vJ} J] [Small.{vC} J]
-    [LocallySmall.{vC} J] [IsCofiltered J] {K : Type uK} [Category.{vK} K]
-    [Small.{vC} K] [LocallySmall.{vC} K] [IsCofiltered K]
-    {F : I ⥤ C} {G : J ⥤ C} {H : K ⥤ C}
-    (f : (Pro.lim I).obj F ⟶ (Pro.lim J).obj G)
-    (g : (Pro.lim J).obj G ⟶ (Pro.lim K).obj H) :
-    map (f ≫ g) = map g ≫ map f := sorry
-
 /-- Natural transformations between the Hom-colimit functors of `G` and `F` are equivalently the
 compatible families in `lim_j colim_i (F.obj i ⟶ G.obj j)`. -/
 @[stacks 0G2X "transformations as compatible Hom-colimit families"]
@@ -140,18 +119,6 @@ noncomputable def natTransEquivLimit
       (Equiv.ulift : ULift (limit (G ⋙ Pro.homColimit F)) ≃
         limit (G ⋙ Pro.homColimit F))
   (Limits.colimitCoyonedaHomIsoLimit' G (Pro.homColimit F)).toEquiv.trans e
-
-/-- The compatible family associated to a transformation is obtained at `j` by evaluating the
-transformation on the identity class of `G.obj j`. -/
-@[stacks 0G2X "evaluation on identity classes", simp]
-theorem natTransEquivLimit_π_apply
-    {I : Type uI} [Category.{vI} I] [Small.{vC} I]
-    {J : Type uJ} [Category.{vJ} J] [Small.{vC} J]
-    (F : I ⥤ C) (G : J ⥤ C)
-    (η : Pro.homColimit G ⟶ Pro.homColimit F) (j : J) :
-    limit.π (G ⋙ Pro.homColimit F) j (natTransEquivLimit F G η) =
-      η.app (G.obj j)
-        ((colimit.ι (G.op ⋙ coyoneda) (op j)).app (G.obj j) (𝟙 (G.obj j))) := sorry
 
 end homColimit
 

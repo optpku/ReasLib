@@ -50,10 +50,6 @@ def y (r s t : ℕ) : Ring r s t :=
 def z (r s t : ℕ) : Ring r s t :=
   Ideal.Quotient.mk _ (X 2)
 
-/-- The defining coordinate relation in the Pham–Brieskorn quotient. -/
-theorem x_pow_add_y_pow_add_z_pow (r s t : ℕ) :
-    x r s t ^ r + y r s t ^ s + z r s t ^ t = 0 := sorry
-
 /-- The binomial power series with rational exponent `1 / 7`. -/
 def seventhRootSeries : PowerSeries ℂ :=
   PowerSeries.binomialSeries ℂ (7⁻¹ : ℚ)
@@ -146,19 +142,6 @@ def psi (ζ : rootsOfUnity 7 ℂ) : Ring 2 5 7 →+* PowerSeries ℂ :=
   Ideal.Quotient.lift (Ideal.span {relation 2 5 7}) (psiCover ζ).toRingHom
     fun _ hf ↦ psiCover_mem_ideal ζ hf
 
-/-- The first coordinate is sent to `T ^ 7` by `psi ζ`. -/
-theorem psi_x (ζ : rootsOfUnity 7 ℂ) :
-    psi ζ (x 2 5 7) = PowerSeries.X ^ 7 := sorry
-
-/-- The second coordinate is sent to `T ^ 3` by `psi ζ`. -/
-theorem psi_y (ζ : rootsOfUnity 7 ℂ) :
-    psi ζ (y 2 5 7) = PowerSeries.X ^ 3 := sorry
-
-/-- The third coordinate is sent to its binomial-series branch value by `psi ζ`. -/
-theorem psi_z (ζ : rootsOfUnity 7 ℂ) :
-    psi ζ (z 2 5 7) =
-      -(PowerSeries.C ((ζ : ℂˣ) : ℂ) * PowerSeries.X ^ 2 * seventhRootSeries) := sorry
-
 /-- The kernel ideal defining the branch indexed by `ζ`. -/
 def prime (ζ : rootsOfUnity 7 ℂ) : Ideal (Ring 2 5 7) :=
   RingHom.ker (psi ζ)
@@ -167,37 +150,8 @@ def prime (ζ : rootsOfUnity 7 ℂ) : Ideal (Ring 2 5 7) :=
 instance prime_isPrime (ζ : rootsOfUnity 7 ℂ) : (prime ζ).IsPrime := by
   exact RingHom.ker_isPrime (psi ζ)
 
-/-- Each branch kernel has height one. -/
-theorem prime_height (ζ : rootsOfUnity 7 ℂ) : (prime ζ).height = 1 := sorry
-
 /-- The element `x ^ 3 - y ^ 7` in the `(2, 5, 7)` quotient. -/
 def xyDiff : Ring 2 5 7 :=
   x 2 5 7 ^ 3 - y 2 5 7 ^ 7
-
-/-- The zero locus of `xyDiff` is the union of the seven branch zero loci. -/
-theorem zeroLocus_xyDiff_eq_iUnion_prime :
-    PrimeSpectrum.zeroLocus {xyDiff} =
-      ⋃ ζ : rootsOfUnity 7 ℂ, PrimeSpectrum.zeroLocus (prime ζ) := sorry
-
-/-- The quotient by `xyDiff` is local. -/
-instance instIsLocalRing_xyDiffQuotient :
-    IsLocalRing (Ring 2 5 7 ⧸ Ideal.span {xyDiff}) := sorry
-
-/-- The quotient by `xyDiff` is reduced away from its closed point. -/
-theorem xyDiff_isReduced_away_from_closedPoint
-    (p : PrimeSpectrum (Ring 2 5 7 ⧸ Ideal.span {xyDiff}))
-    (hp : p ≠ IsLocalRing.closedPoint (Ring 2 5 7 ⧸ Ideal.span {xyDiff})) :
-    IsReduced (Localization.AtPrime p.asIdeal) := sorry
-
-/-- If `1 < r < s < t` are pairwise coprime and `(r, s, t) ≠ (2, 3, 5)`,
-then the corresponding Pham–Brieskorn quotient is not factorial. -/
-theorem not_uniqueFactorizationMonoid {r s t : ℕ} (hr : 1 < r) (hrs : r < s) (hst : s < t)
-    (h_rs : Nat.Coprime r s) (h_rt : Nat.Coprime r t) (h_st : Nat.Coprime s t)
-    (h235 : ¬ (r = 2 ∧ s = 3 ∧ t = 5)) :
-    ¬ UniqueFactorizationMonoid (Ring r s t) := sorry
-
-/-- The `(2, 5, 7)` Pham–Brieskorn quotient is not factorial. -/
-theorem not_uniqueFactorizationMonoid_two_five_seven :
-    ¬ UniqueFactorizationMonoid (Ring 2 5 7) := sorry
 
 end MvPowerSeries.PhamBrieskorn

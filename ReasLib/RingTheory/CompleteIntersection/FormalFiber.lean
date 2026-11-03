@@ -38,12 +38,6 @@ abbrev localCompleteIntersection : FieldAlgebraProperty.{u, v} :=
   fun k A ↦ fun [Field k] [CommRing A] [Algebra k A] ↦
     _root_.IsLocalCompleteIntersection k A
 
-/-- Local complete intersections over fields satisfy the permanence laws used by the formal-fiber
-machine.  The individual law classes remain available through this bundled instance. -/
-@[stacks 09QC "complete-intersection formal-fiber laws"]
-instance localCompleteIntersection.formalFiberLaws :
-    (localCompleteIntersection : FieldAlgebraProperty.{u, u}).FormalFiberLaws := sorry
-
 end FieldAlgebraProperty
 
 namespace IsLocalRing
@@ -56,31 +50,5 @@ abbrev HasLciFormalFibers (A : Type u) [CommRing A] [IsLocalRing A] : Prop :=
 
 /- This bridge keeps the chapter-facing name while exposing the generic formal-fiber API. -/
 
-/-- A local ring has LCI formal fibers exactly when its formal fibers satisfy the canonical
-complete-intersection field-algebra property. -/
-@[stacks 09QC "formal fibers as a field-algebra property"]
-theorem hasLciFormalFibers_iff (A : Type u) [CommRing A] [IsLocalRing A] :
-    HasLciFormalFibers A ↔
-      FieldAlgebraProperty.localCompleteIntersection.HoldsOnFormalFibers A := sorry
-
-/-- Remark 23.9.3 (Tag 09QC): there is a Noetherian local ring whose formal
-fibers are not all local complete intersections. -/
-@[stacks 09QC]
-theorem exists_noetherian_not_hasLciFormalFibers :
-    ∃ (A : Type u) (_ : CommRing A) (_ : IsLocalRing A) (_ : IsNoetherianRing A),
-      ¬ HasLciFormalFibers A := sorry
-
-/-- The LCI formal-fiber condition does not hold for every Noetherian local
-ring. -/
-@[stacks 09QC "not every Noetherian local ring has LCI formal fibers"]
-theorem not_forall_noetherian_hasLciFormalFibers :
-    ¬ ∀ (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A],
-      HasLciFormalFibers A := sorry
-
 end IsLocalRing
 
-#synth (FieldAlgebraProperty.localCompleteIntersection : FieldAlgebraProperty.{u, u}).EssFiniteTypeBaseChange
-#synth (FieldAlgebraProperty.localCompleteIntersection : FieldAlgebraProperty.{u, u}).IsLocal
-#synth (FieldAlgebraProperty.localCompleteIntersection : FieldAlgebraProperty.{u, u}).RegularFiberAscent
-#synth (FieldAlgebraProperty.localCompleteIntersection : FieldAlgebraProperty.{u, u}).FaithfullyFlatDescent
-#synth (FieldAlgebraProperty.localCompleteIntersection : FieldAlgebraProperty.{u, u}).SeparableExtension

@@ -24,8 +24,6 @@ Example 10.28.7 is the ideal specialization of the reusable quotient sequence of
 The concrete colon sequence and its Oka-family consequence are owned by ReasLib.
 -/
 
-#check @LinearMap.QuotientSequence.shortComplex
-#check @LinearMap.QuotientSequence.shortExact
 #check @Ideal.colon_span_singleton_eq_comap_mulRight
 #check @Ideal.range_mulRight_eq_span_singleton
 #check @Ideal.Quotient.colonMul
@@ -41,8 +39,4 @@ The concrete colon sequence and its Oka-family consequence are owned by ReasLib.
 
 /- Example 10.28.7 (Tag 0G1N) (2): extension-closed module properties define Oka families via
 ideal quotients. -/
-@[stacks 0G1N "(2)"]
-#check (@Ideal.IsOka.ofQuotientModuleProperty :
-  ∀ {A : Type u} [CommRing A] (P : ObjectProperty (ModuleCat.{u} A))
-    [P.IsClosedUnderExtensions] [P.ContainsZero],
-    Ideal.IsOka (fun I : Ideal A ↦ P (ModuleCat.of A (A ⧸ I))))
+

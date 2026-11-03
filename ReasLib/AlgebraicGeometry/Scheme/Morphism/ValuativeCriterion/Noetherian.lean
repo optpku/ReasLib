@@ -64,27 +64,9 @@ noncomputable def closedPointImage {X Y : Scheme.{u}} {f : X ⟶ Y}
     (sq : DvrOrFieldValuativeCommSqAt f) : Y :=
   sq.toTarget (IsLocalRing.closedPoint sq.V)
 
-/-- A DVR-or-field valuative square records generic-point membership, the DVR-or-field
-alternative, and the commutativity of its underlying square. -/
-theorem spec {X Y : Scheme.{u}} {f : X ⟶ Y} (sq : DvrOrFieldValuativeCommSqAt f) :
-    sq.sourcePoint ∈ genericPoints X ∧
-      (IsDiscreteValuationRing sq.V ∨ IsField sq.V) ∧
-        CommSq (X.fromSpecResidueField sq.sourcePoint)
-          (Spec.map (CommRingCat.ofHom
-            (algebraMap sq.V (X.residueField sq.sourcePoint)))) f sq.toTarget := sorry
-
 end DvrOrFieldValuativeCommSqAt
 
 namespace Scheme.Hom
-
-/-- For a finite-type morphism to a locally Noetherian scheme, every point in the closure of the
-image is the closed-point image of a DVR-or-field valuative square based at a generic point of the
-source. -/
-@[stacks 0CM2]
-theorem exists_dvrOrFieldValuativeCommSqAt_of_mem_closure_range
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Scheme.Hom.FiniteType f] [IsLocallyNoetherian Y]
-    {y : Y} (hy : y ∈ closure (Set.range f.base)) :
-    ∃ sq : DvrOrFieldValuativeCommSqAt f, sq.closedPointImage = y := sorry
 
 end Scheme.Hom
 end AlgebraicGeometry

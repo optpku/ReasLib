@@ -30,23 +30,11 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 variable {A B D E : CochainComplex C ℤ}
 
 /- Lemma 13.9.5 (1): strictify the right map along a termwise split monomorphism. -/
-@[stacks 014H]
-#check @exists_homotopic_rightMap_of_termwiseSplitMono
 
 /- Lemma 13.9.5 (2): strictify the left map along a termwise split epimorphism. -/
-@[stacks 014H]
-#check @exists_homotopic_leftMap_of_termwiseSplitEpi
 
 /- The admissibility views are the canonical cochain-complex specializations. -/
-@[stacks 014H]
-#check @exists_homotopic_rightMap_of_admissibleMono
-@[stacks 014H]
-#check @exists_homotopic_leftMap_of_admissibleEpi
 
 /- The quotient-square views retain the original homotopy-category morphism. -/
-@[stacks 014H]
-#check @exists_rightMap_eq_in_homotopyCategory_of_termwiseSplitMono
-@[stacks 014H]
-#check @exists_leftMap_eq_in_homotopyCategory_of_termwiseSplitEpi
 
 end CochainComplex

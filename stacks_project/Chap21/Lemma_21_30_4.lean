@@ -21,10 +21,8 @@ reverse dependency on Chap21.
 
 open CategoryTheory
 open scoped CategoryTheory CategoryTheory.GrothendieckTopology
-  GrothendieckTopology GrothendieckTopologyDerivedSections
+  GrothendieckTopology 
 
 /- Lemma 21.30.4 (0EZB): hypercohomology comparison under `(V_n)`. -/
-@[stacks 0EZB]
-#check @CategoryTheory.GrothendieckTopology.TopologyComparison.Hypercohomology.isomorphic_of_conditionV
 
 end

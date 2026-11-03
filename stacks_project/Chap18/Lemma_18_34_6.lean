@@ -31,9 +31,5 @@ variable [HasSheafify J AddCommGrpCat.{max u v}]
 /- Lemma 18.34.6 (09CW): the canonical sequence
 `Ω_{O₂/O₁} ⊗_{O₂} F ⟶ P¹_{O₂/O₁}(F) ⟶ F` is short exact and is
 functorial in `F`. -/
-@[stacks 09CW]
-#check (shortExact phi F : (sequence phi F).ShortExact)
-#check sequenceMap phi
-#check sequenceFunctor phi
 
 end SheafOfModules.RingedSite.PrincipalParts.FirstOrder

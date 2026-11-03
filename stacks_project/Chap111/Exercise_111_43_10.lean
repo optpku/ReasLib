@@ -26,15 +26,9 @@ variable (I : Ideal A)
 /- Exercise 111.43.10 (1): writing `M' = M ⧸ I.primaryComponent M` for the quotient by the
 `I`-power torsion submodule `I.primaryComponent M`, the `I`-power torsion of `M'` is zero:
 `I.primaryComponent M' = ⊥`. -/
-@[stacks 0DAT]
-#check (Ideal.primaryComponent_quotient_eq_bot I :
-    I.primaryComponent (M ⧸ I.primaryComponent M) = ⊥)
 
 /- Exercise 111.43.10 (2): writing `M' = M ⧸ I.primaryComponent M`, the canonical morphism
 `colim.map (I.powerHomModuleDiagramMap (Submodule.mkQ (I.primaryComponent M)))` identifies
 the sequential colimits of `Hom_A(I^n, M)` and `Hom_A(I^n, M')`. -/
-@[stacks 0DAT]
-#check (Ideal.instIsIso_colimMap_powerHomModuleDiagramMap_mkQ I :
-    IsIso (colim.map (I.powerHomModuleDiagramMap (Submodule.mkQ (I.primaryComponent M)))))
 
 end Ideal

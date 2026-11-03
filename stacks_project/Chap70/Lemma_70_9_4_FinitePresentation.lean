@@ -25,8 +25,4 @@ universe u
 
 /- Quasi-coherent algebras on a QCQS algebraic space are filtered colimits of finitely
 presented quasi-coherent algebras. -/
-#check (AlgebraicGeometry.AlgebraicSpace.QcAlgebraUnder.finitelyPresentable_ind :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsQuasiCompact X]
-    [IsAbsolutelyQuasiSeparated X] (A : X.QcAlgebraUnder),
-    (AlgebraicGeometry.AlgebraicSpace.QcAlgebraUnder.finitelyPresentableProperty X).ind.{u} A.obj)
 

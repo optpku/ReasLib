@@ -46,12 +46,6 @@ class IsCompactObject (K : D) : Prop where
   preservesCoproducts (I : Type v) :
     PreservesColimitsOfShape (Discrete I) (preadditiveCoyoneda.obj (op K))
 
-/-- A compact object preserves coproducts indexed by every universe that embeds in the ambient
-universe. -/
-instance instPreservesCoproductsOfIsCompactObject (K : D) [IsCompactObject K]
-    (I : Type w) [UnivLE.{w, v}] :
-    PreservesColimitsOfShape (Discrete I) (preadditiveCoyoneda.obj (op K)) := sorry
-
 /-- The full subcategory of compact objects. -/
 @[stacks 09QH]
 abbrev compactObjectSubcategory (D : Type u) [Category.{v} D] [Preadditive D] :
@@ -62,9 +56,6 @@ end
 section
 
 variable {D : Type u} [Category.{v} D] [HasZeroObject D] [Preadditive D]
-
-/-- The zero object is compact. -/
-instance isCompactObject_zero : IsCompactObject (0 : D) := sorry
 
 end
 

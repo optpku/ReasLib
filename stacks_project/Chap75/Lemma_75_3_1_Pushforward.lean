@@ -29,17 +29,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
-/-- Compatibility name for the unbounded derived pushforward of sheaves of modules. -/
-abbrev pushforwardDerived (f : X ⟶ Y) :
-    ModuleDerived X ⥤ ModuleDerived Y :=
-  moduleDerivedPushforward f
-
-#check (pushforwardDerived : ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S},
-  (X ⟶ Y) → ModuleDerived X ⥤ ModuleDerived Y)
-#check (moduleDerivedPushforward.isRightDerived : ∀ {S : Scheme.{u}}
-  {X Y : AlgebraicGeometry.AlgebraicSpace S} (f : X ⟶ Y),
-  (moduleDerivedPushforward f).IsRightDerivedFunctor
-    (moduleDerivedPushforward.unit f)
-    (HomologicalComplex.quasiIso X.Modules (up ℤ)))
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

@@ -33,12 +33,6 @@ namespace Bicategory.LocallyInducedBicategory
 variable {B : Type u'} {C : Type u} [Bicategory.{w, v} C]
 variable {F : B → C} {Q : HomProperty F} [Q.IsMultiplicative]
 
-/-- Each hom-category of a locally induced bicategory inherits groupoidality
-from its corresponding ambient hom-category. -/
-@[stacks 0040 "groupoidal homs of a locally induced bicategory"]
-instance homGroupoid
-    (X Y : LocallyInducedBicategory C F Q) [IsGroupoid (F X ⟶ F Y)] :
-    IsGroupoid (X ⟶ Y) := sorry
 /- Proof strategy: identify `X ⟶ Y` with `(Q X Y).FullSubcategory`; lift the
 ambient inverse of each `2`-morphism through `ObjectProperty.homMk`, and prove
 both inverse laws with `ObjectProperty.hom_ext`. -/

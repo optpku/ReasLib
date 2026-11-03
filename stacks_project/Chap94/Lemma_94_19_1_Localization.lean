@@ -23,8 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStacks
 
-#check (AlgebraicStack.viewedOver : ∀ {S S' : Scheme.{u}}, (S ⟶ S') → GroupoidsOver S → GroupoidsOver S')
-#check (toOverSlice : ∀ {S S' : Scheme.{u}}, ∀ (g : S ⟶ S'), StrictPseudofunctor (AlgebraicStacks S) (OverSlice g))
-#check (ofOverSlice : ∀ {S S' : Scheme.{u}}, ∀ (g : S ⟶ S'), StrictPseudofunctor (OverSlice g) (AlgebraicStacks S))
-
 end AlgebraicGeometry.AlgebraicStacks

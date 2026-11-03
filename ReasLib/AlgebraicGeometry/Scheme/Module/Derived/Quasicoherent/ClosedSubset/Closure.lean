@@ -16,10 +16,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DerivedQCoh.SupportedOn
 
-/-- The property of having quasi-coherent cohomology supported on a closed subset is
-triangulated. -/
-instance quasiCoherentOnSupportIsTriangulated (X : Scheme.{u})
-    (T : TopologicalSpace.Closeds X) :
-    (quasiCoherentOnSupport X T).IsTriangulated := sorry
-
 end AlgebraicGeometry.Scheme.DerivedQCoh.SupportedOn

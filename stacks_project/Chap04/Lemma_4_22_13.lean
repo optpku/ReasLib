@@ -22,8 +22,5 @@ variable (H : I ⥤ J) [H.Initial] (M : J ⥤ C)
 
 /- Lemma 4.22.13: essential constancy of a cofiltered diagram is invariant under restriction
 along an initial functor. -/
-@[stacks 0A1T]
-#check (IsCofiltered.IsEssentiallyConstant.iff_comp_initial H M :
-  IsCofiltered.IsEssentiallyConstant M ↔ IsCofiltered.IsEssentiallyConstant (H ⋙ M))
 
 end CategoryTheory

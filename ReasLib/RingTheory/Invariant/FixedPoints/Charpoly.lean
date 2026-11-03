@@ -38,32 +38,12 @@ noncomputable def charpolyCoeff (G : Type v) [Group G] [MulSemiringAction G R] [
   ⟨(MulSemiringAction.charpoly G x).coeff n,
     fun g ↦ MulSemiringAction.smul_coeff_charpoly x n g⟩
 
-/-- The underlying ring element of `FixedPoints.charpolyCoeff` is the ambient orbit coefficient. -/
-@[simp, stacks 0H34 "orbit-polynomial coefficient coercion"]
-theorem coe_charpolyCoeff (G : Type v) [Group G] [MulSemiringAction G R] [Fintype G]
-    (x : R) (n : ℕ) :
-    (charpolyCoeff G x n : R) = (MulSemiringAction.charpoly G x).coeff n := sorry
 -- Proof strategy: unfold `charpolyCoeff`; coercion from the fixed-point subtype returns the
 -- first component of its defining pair, so the result is definitional.
 
-/-- The fixedness equation carried by an orbit-polynomial coefficient. -/
-@[stacks 0H34 "orbit-polynomial coefficient fixedness"]
-theorem smul_charpolyCoeff (G : Type v) [Group G] [MulSemiringAction G R] [Fintype G]
-    (x : R) (n : ℕ) (g : G) :
-    g • (charpolyCoeff G x n : R) = (charpolyCoeff G x n : R) := sorry
 -- Proof strategy: use the second component of `charpolyCoeff G x n`, whose fixedness witness is
 -- `MulSemiringAction.smul_coeff_charpoly x n`; rewrite coercions with `coe_charpolyCoeff`.
 
-/-- Nonleading orbit-polynomial coefficients lie in the extended fixed-subring ideal.
-
-This is the reusable algebraic core of Stacks tag `0H34`; the source-facing `Fin` indexing is
-recovered by applying this theorem with `n = i` and `i.isLt`. -/
-@[stacks 0H34 "nonleading orbit coefficients in a fixed-subring ideal"]
-theorem charpolyCoeff_mem (G : Type v) [Group G] [MulSemiringAction G R] [Fintype G]
-    (J : Ideal (FixedPoints.subring R G)) {x : R}
-    (hx : x ∈ Ideal.map (FixedPoints.subring R G).subtype J)
-    {n : ℕ} (hn : n < Fintype.card G) :
-    charpolyCoeff G x n ∈ J := sorry
 -- Proof strategy: unfold `Ideal.map` as the ideal span of the image of `J` and use
 -- `Submodule.span_induction` to write `x` as a finite sum of terms `f * b`, with `f : J` fixed
 -- by `G`.  Strengthen the induction statement to coefficientwise congruence modulo `J` between

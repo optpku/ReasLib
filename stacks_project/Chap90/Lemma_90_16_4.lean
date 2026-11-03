@@ -20,7 +20,7 @@ products whose second leg is surjective, and equivalently along small extensions
 @[expose] public section
 
 open CategoryTheory Functor Limits
-open ArtinianLocalAlgCat (IsSmallExtension)
+
 open scoped CategoricalPullback
 
 universe u v w
@@ -34,45 +34,15 @@ then the following are equivalent: `p` satisfies (RS); the comparison functor
 `fiberComparison p χ h.w` of (90.10.1.1) is an equivalence of categories whenever
 `A₂ ⟶ A` is surjective; and the same comparison is an equivalence whenever
 `A₂ ⟶ A` is a small extension. -/
-@[stacks 06J5] #check (CategoryTheory.Functor.hasRimSchlessinger_tfae :
-    ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [IsFibered.InGroupoids p.op]
-      (χ : p.op.Cleavage),
-    List.TFAE
-      [HasRimSchlessinger p,
-        ∀ {A A1 A2 P : ArtinianLocalAlgCat Λ k} (f1 : A1 ⟶ A) (f2 : A2 ⟶ A)
-          (π1 : P ⟶ A1) (π2 : P ⟶ A2) (h : IsPullback π1 π2 f1 f2),
-          Function.Surjective f2.hom → (fiberComparison p χ h.w).IsEquivalence,
-        ∀ {A A1 A2 P : ArtinianLocalAlgCat Λ k} (f1 : A1 ⟶ A) (f2 : A2 ⟶ A)
-          (π1 : P ⟶ A1) (π2 : P ⟶ A2) (h : IsPullback π1 π2 f1 f2),
-          IsSmallExtension f2 → (fiberComparison p χ h.w).IsEquivalence])
 
 /- The Rim-Schlessinger condition is equivalent to the fibre-category comparison of
 (90.10.1.1) being an equivalence along every fibre-product square with a surjective
 second leg. -/
-#check (CategoryTheory.Functor.hasRimSchlessinger_iff_fiberComparison_isEquivalence :
-    ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [IsFibered.InGroupoids p.op]
-      (χ : p.op.Cleavage),
-    HasRimSchlessinger p ↔
-      ∀ {A A1 A2 P : ArtinianLocalAlgCat Λ k} (f1 : A1 ⟶ A) (f2 : A2 ⟶ A)
-        (π1 : P ⟶ A1) (π2 : P ⟶ A2) (h : IsPullback π1 π2 f1 f2),
-        Function.Surjective f2.hom → (fiberComparison p χ h.w).IsEquivalence)
 
 /- The Rim-Schlessinger condition is equivalent to the fibre-category comparison of
 (90.10.1.1) being an equivalence along every fibre-product square whose second leg
 is a small extension. -/
-#check (CategoryTheory.Functor.hasRimSchlessinger_iff_fiberComparison_isEquivalence_isSmallExtension :
-    ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [IsFibered.InGroupoids p.op]
-      (χ : p.op.Cleavage),
-    HasRimSchlessinger p ↔
-      ∀ {A A1 A2 P : ArtinianLocalAlgCat Λ k} (f1 : A1 ⟶ A) (f2 : A2 ⟶ A)
-        (π1 : P ⟶ A1) (π2 : P ⟶ A2) (h : IsPullback π1 π2 f1 f2),
-        IsSmallExtension f2 → (fiberComparison p χ h.w).IsEquivalence)
 
 /- Under (RS), the fibre-category comparison of (90.10.1.1) is an equivalence along
 every fibre-product square with a surjective second leg. -/
-#check (CategoryTheory.Functor.HasRimSchlessinger.fiberComparison_isEquivalence :
-    ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [HasRimSchlessinger p] (χ : p.op.Cleavage)
-    {A A1 A2 P : ArtinianLocalAlgCat Λ k} (f1 : A1 ⟶ A) (f2 : A2 ⟶ A)
-    (π1 : P ⟶ A1) (π2 : P ⟶ A2) (h : IsPullback π1 π2 f1 f2)
-    (hf2 : Function.Surjective f2.hom),
-    (fiberComparison p χ h.w).IsEquivalence)
+

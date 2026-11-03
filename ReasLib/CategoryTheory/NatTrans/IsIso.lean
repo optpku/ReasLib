@@ -31,16 +31,4 @@ variable {F G : C ⥤ D} (α : F ⟶ G)
 abbrev isomorphismLocus : ObjectProperty C :=
   fun X ↦ IsIso (α.app X)
 
-/-- A natural transformation is an isomorphism exactly when its isomorphism locus is the whole
-source category. -/
-theorem isIso_iff_isomorphismLocus_eq_top :
-    IsIso α ↔ isomorphismLocus α = ⊤ := sorry
-
-/-- If both functors invert `f`, then the component of `α` at the source of `f` is an
-isomorphism exactly when its component at the target is. -/
-@[stacks 015M "transport of a natural-transformation isomorphism locus"]
-theorem isIso_app_iff_of_map_isIso {X Y : C} (f : X ⟶ Y)
-    [IsIso (F.map f)] [IsIso (G.map f)] :
-    IsIso (α.app X) ↔ IsIso (α.app Y) := sorry
-
 end CategoryTheory.NatTrans

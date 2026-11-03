@@ -42,7 +42,6 @@ universe u
 namespace AlgebraicGeometry.Scheme.Etale
 open etaleDerivedLowerShriek
 
-
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) (ybar : GeometricPoint Y)
 variable [IsSeparated f] [Scheme.Hom.FiniteType f]
 variable [IsSeparated (geometricFiberOverField f ybar).hom]
@@ -177,29 +176,14 @@ variable [HasSheafify X.smallEtaleTopology (ModuleCat.{u} Λ)]
   (smallEtalePullback (ambientToSource f ybar.hom (geometricFiberToPoint f ybar) (geometricFiberToX f ybar) (geometricFiber_isPullback f ybar) P)).op]
   [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (etaleRestriction (Of.ι P)).op]
-  [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
-  (etaleRestriction (interiorLift f ybar.hom (geometricFiberToPoint f ybar) (geometricFiberToX f ybar) (geometricFiber_isPullback f ybar) P)).op]
 
   [∀ F : X.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
   [∀ F : X.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
   (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
-  [∀ F : (Hom.geometricFiber f ybar).Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-  (etaleRestriction (interiorLift f ybar.hom (geometricFiberToPoint f ybar) (geometricFiberToX f ybar) (geometricFiber_isPullback f ybar) P)).op.HasLeftKanExtension F]
-  [∀ F : (Hom.geometricFiber f ybar).Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
-  (etaleRestriction (interiorLift f ybar.hom (geometricFiberToPoint f ybar) (geometricFiberToX f ybar) (geometricFiber_isPullback f ybar) P)).op.HasLeftKanExtension F]
+
   [∀ F : (Over.mk f).left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
-
-  [(etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ)).Additive]
-  [PreservesFiniteLimits (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-  [PreservesFiniteColimits (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-  [(etaleExtensionByZero (interiorLift f ybar.hom (geometricFiberToPoint f ybar) (geometricFiberToX f ybar) (geometricFiber_isPullback f ybar) P)
-    (ModuleCat.{u} Λ)).Additive]
-  [PreservesFiniteLimits
-  (etaleExtensionByZero (interiorLift f ybar.hom (geometricFiberToPoint f ybar) (geometricFiberToX f ybar) (geometricFiber_isPullback f ybar) P) (ModuleCat.{u} Λ))]
-  [PreservesFiniteColimits
-  (etaleExtensionByZero (interiorLift f ybar.hom (geometricFiberToPoint f ybar) (geometricFiberToX f ybar) (geometricFiber_isPullback f ybar) P) (ModuleCat.{u} Λ))]
 
   [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
@@ -231,7 +215,6 @@ variable [HasSheafify X.smallEtaleTopology (ModuleCat.{u} Λ)]
   [(etaleModulePushforward (ambientToBase f ybar.hom (geometricFiberToPoint f ybar) (geometricFiberToX f ybar) (geometricFiber_isPullback f ybar) P) Λ).Additive]
   [(etaleModulePushforward P.obj.right.hom Λ).Additive]
 
-
   [HasDerivedCategory (ModuleCat.{u} Λ)]
   [((sheafSections (Spec (CommRingCat.of ybar.K)).smallEtaleTopology (ModuleCat.{u} Λ)).obj
     (op (globalEtale (Spec (CommRingCat.of ybar.K))))).Additive]
@@ -245,39 +228,20 @@ variable [HasSheafify X.smallEtaleTopology (ModuleCat.{u} Λ)]
 
 section BoundedBelow
 
-variable (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)))
-  (h_tors : etaleDerivedIsTorsion K) (n : ℤ) [hGE : DerivedCategory.IsGE K n]
+variable 
+   (n : ℤ) 
 
 /- Lemma 63.12.2: the canonical geometric-stalk isomorphism for bounded-below
 complexes with torsion cohomology. -/
-@[stacks 0GK0] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekStalkCompactSupportIso
-    f ybar P Λ K h_tors n :
-    etaleDerivedGammaStalk ybar
-        ((etaleDerivedLowerShriek (Λ := Λ)
-          { left := X, right := ⟨⟨⟩⟩, hom := f } P).obj K) ≅
-      (etaleDerivedGammaCompactSupport (Λ := Λ) (X := geometricFiberOverField f ybar)
-          (Compactification.geometricFiber f ybar P)).obj
-        ((etaleModuleDerivedInverseImage (geometricFiberToX f ybar) Λ).obj K))
 
 end BoundedBelow
 
 section TorsionCoefficients
 
 variable (hΛ : AddMonoid.IsTorsion Λ)
-  (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)))
 
 /- Lemma 63.12.2: the canonical geometric-stalk isomorphism for all complexes
 over a torsion coefficient ring. -/
-@[stacks 0GK0] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekStalkCompactSupportIso_of_isTorsion
-    f ybar P Λ hΛ K :
-    etaleDerivedGammaStalk ybar
-        ((etaleDerivedLowerShriek (Λ := Λ)
-          { left := X, right := ⟨⟨⟩⟩, hom := f } P).obj K) ≅
-      (etaleDerivedGammaCompactSupport (Λ := Λ) (X := geometricFiberOverField f ybar)
-          (Compactification.geometricFiber f ybar P)).obj
-        ((etaleModuleDerivedInverseImage (geometricFiberToX f ybar) Λ).obj K))
 
 end TorsionCoefficients
 

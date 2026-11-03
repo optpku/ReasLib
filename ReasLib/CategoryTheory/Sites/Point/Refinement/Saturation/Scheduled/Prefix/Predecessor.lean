@@ -39,18 +39,8 @@ variable [HasColimitsOfShape (EssentiallySmallFiber.fiber S).Elementsᵒᵖ (Typ
 variable {P : Cᵒᵖ ⥤ Type q}
 variable {x y : (EssentiallySmallFiber.presheafFiber S).obj P}
 variable {M : Type z} [Preorder M]
-variable {A : Stage.{u, v, q, r, r'} (J := J) S P x y}
-variable {request : M → A.target.Request J}
-variable {cut : WithTop (WithBot M)}
 
-/-- The open-prefix realization invariant on a based diagram indexed by all
-strict predecessors of a cut. -/
-def PredecessorRealizes
-    (D : Stage.Diagram (J := J) A
-      {i : WithTop (WithBot M) // i < cut}) : Prop :=
-  ∀ (i : {j : WithTop (WithBot M) // j < cut}) (m : M),
-    ((m : WithBot M) : WithTop (WithBot M)) < i.1 →
-    ((D.fromBase i).mapRequest (request m)).is_realized
+variable {cut : WithTop (WithBot M)}
 
 end Stage.Scheduled.OpenPrefix
 end Saturation

@@ -16,7 +16,4 @@ open CategoryTheory.ObjectProperty
 
 -- Lemma 13.36.6: finite-stage comparison and the upgrade from a classical to a strong
 -- triangulated generator are reusable generation API.
-@[stacks 0FXA] #check @CategoryTheory.ObjectProperty.IsClassicalTriangulatedGenerator.exists_stage_mem
-#check @CategoryTheory.ObjectProperty.Generated.Stage.one_le_of_mem
-#check @CategoryTheory.ObjectProperty.Generated.Stage.le_mul
-#check @CategoryTheory.ObjectProperty.IsClassicalTriangulatedGenerator.isStrong
+

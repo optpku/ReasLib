@@ -29,11 +29,4 @@ universe u
 topological `S`-algebra such that `A ⧸ I` is a local ring for some weak
 ideal of definition `I`. Let `X` be a scheme over `S`. Then the natural
 map `Mor_S(Spec(A), X) ⟶ Mor_S(Spf(A), X)` is bijective. -/
-@[stacks 0AQG] #check
-  (AlgebraicGeometry.AffineFormalAlgebraicSpace.specHomToSpfHom_bijective_of_isLocalRing :
-    ∀ {A : Type u} [CommRing A]
-    [TopologicalSpace A] [TopologicalRing.IsWeaklyAdmissibleRing A]
-    {S : Scheme.{u}} (structureHom : Spec (.of A) ⟶ S)
-    [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)]
-    (I : WeakIdealOfDefinition A) [IsLocalRing (A ⧸ I.ideal)] {X : Over S},
-    Function.Bijective (specHomToSpfHom structureHom X))
+

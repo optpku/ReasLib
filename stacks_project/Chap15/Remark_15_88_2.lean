@@ -38,10 +38,7 @@ given by the inverse limit of its stage rings. -/
 
 /- Remark 15.88.2: the total right-derived inverse-limit functor is the reusable varying-ring
 module owner. -/
-@[stacks 091E "derived inverse limit as derived global sections"] #check
-  @CategoryTheory.SequentialInverseSystem.ModuleSystem.DerivedLimit.ringedModuleDerivedInverseLimitFunctor
 
 /- Remark 15.88.2: cohomology computed in modules agrees with cohomology of the underlying
 abelian groups by the general ringed-site comparison. -/
-@[stacks 091E "module and underlying-group cohomology comparison"] #check
-  @underlying_isomorphic
+

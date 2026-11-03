@@ -27,13 +27,4 @@ Assume `{s : R ⟶ U}` and `{t : R ⟶ U}` are coverings for the `τ`-topology.
 Let `W ⊂ U` be the maximal open subspace such that `G_W ⟶ W` has property `P`,
 namely `W = AlgebraicSpace.targetLocus P G.stabilizerMap.left`. Then `W` is
 `R`-invariant: its inclusion is forward invariant under `G.s.left` and `G.t.left`. -/
-@[stacks 06R4] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.isOpenInvariant_targetLocus_stabilizerMap :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (P : MorphismProperty (AlgebraicSpace S))
-    {K : Precoverage (AlgebraicSpace S)} [P.IsLocalAtTarget K]
-    (hτ : AlgebraicSpace.isFppfToEtalePrecoverage K)
-    (hs : Presieve.singleton G.s.left ∈ K.coverings G.U.left)
-    (ht : Presieve.singleton G.t.left ∈ K.coverings G.U.left),
-    CategoryTheory.Morphism.IsForwardInvariant G.s.left G.t.left
-      (AlgebraicSpace.targetLocus P G.stabilizerMap.left).ι)
+

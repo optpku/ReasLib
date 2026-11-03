@@ -35,30 +35,11 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules.Intersection
 
 attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHasZeroMorphisms
 
-#check (pullbackTensorPower :
-  ∀ {S : Scheme.{u}} {X Z : AlgebraicSpace S} (i : Z ⟶ X) {d : ℕ}
-    (L : Fin d → X.Modules) [∀ j : Fin d, isInvertibleObject (L j)]
-    (n : Fin d → ℤ) (j : Fin d), Z.Modules)
-
-#check (pullbackTensorTwist :
-  ∀ {S : Scheme.{u}} {X Z : AlgebraicSpace S} (i : Z ⟶ X) {d : ℕ}
-    (L : Fin d → X.Modules) [∀ j : Fin d, isInvertibleObject (L j)]
-    (n : Fin d → ℤ), Z.Modules)
-
 variable {k : Type u} [Field k]
 variable {X Z : AlgebraicSpace (Spec (CommRingCat.of k))}
-variable (i : Z ⟶ X) [IsClosedImmersion i] [Proper (SchemeRealization.toBase X)]
+variable (i : Z ⟶ X) [IsClosedImmersion i] 
 variable [IsLocallyNoetherian X] [IsLocallyNoetherian Z] {d : ℕ}
-variable [Abelian X.Modules] [Abelian Z.Modules]
-variable [Abelian (ofOver (Over.mk (𝟙 (Spec (CommRingCat.of k))))).Modules]
-variable [HasInjectiveResolutions X.Modules] [HasInjectiveResolutions Z.Modules]
-variable (L : Fin d → X.Modules) [∀ j : Fin d, isInvertibleObject (L j)]
-variable (n : Fin d → ℤ)
 
-#check (eulerCharacteristic i L n : ℤ)
-#check (eulerCharacteristic_pushforwardStructureTwist_eq i L n :
-  AlgebraicGeometry.AlgebraicSpace.eulerCharacteristic
-      (𝟙 (Spec (CommRingCat.of k))) (SchemeRealization.toBase X)
-      (pushforwardStructureTwist i L n) = eulerCharacteristic i L n)
+variable (n : Fin d → ℤ)
 
 end AlgebraicGeometry.AlgebraicSpace.Modules.Intersection

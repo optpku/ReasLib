@@ -91,45 +91,6 @@ def ambientDividedPowerDifferentialDerivation
     Derivation A B (ambientDividedPowerDifferential (A := A) (B := B) δ) :=
   (ambientDividedPowerRelations (A := A) δ).mkQ.compDer (KaehlerDifferential.D A B)
 
-/-- Every positive-degree divided-power relation belongs to the relation submodule. -/
-theorem mem_dividedPowerRelations
-    {A : Type u} [CommRing A] {B : Type v} [CommRing B]
-    (f : A →+* B) {J : Ideal B} (δ : DividedPowers J)
-    (n : ℕ) (x : B) (hx : x ∈ J) (hn : 1 ≤ n) :
-    -- Local instance justification (instance diamond): f.toAlgebra is scoped locally to avoid competing Algebra A B instances derived from unrelated ring-hom choices.
-    letI : Algebra A B := f.toAlgebra
-    KaehlerDifferential.D A B (δ.dpow n x) -
-        δ.dpow (n - 1) x • KaehlerDifferential.D A B x ∈
-      dividedPowerRelations f δ := sorry
-
-/-- The quotient derivation is the Kähler derivation followed by the quotient map. -/
-theorem dividedPowerDifferentialDerivation_apply
-    {A : Type u} [CommRing A] {B : Type v} [CommRing B]
-    (f : A →+* B) {J : Ideal B} (δ : DividedPowers J) (b : B) :
-    -- Local instance justification (instance diamond): f.toAlgebra is scoped locally to avoid competing Algebra A B instances derived from unrelated ring-hom choices.
-    letI : Algebra A B := f.toAlgebra
-    dividedPowerDifferentialDerivation f δ b =
-      (dividedPowerRelations f δ).mkQ (KaehlerDifferential.D A B b) := sorry
-
-/-- Degree-zero divided-power forms are the coefficient ring `B`. -/
-theorem dividedPowerDifferentialForm_zero
-    {A : Type u} [CommRing A] {B : Type v} [CommRing B]
-    (f : A →+* B) {J : Ideal B} (δ : DividedPowers J) :
-    -- Local instance justification (instance diamond): f.toAlgebra is scoped locally to avoid competing Algebra A B instances derived from unrelated ring-hom choices.
-    letI : Algebra A B := f.toAlgebra
-    dividedPowerDifferentialForm f δ 0 = B := sorry
-
-/-- The quotient module of divided-power relative differentials admits a de Rham
-differential family extending its universal derivation. -/
-theorem existsDividedPowerFamily
-    {A : Type u} [CommRing A] {B : Type v} [CommRing B]
-    (f : A →+* B) {J : Ideal B} (δ : DividedPowers J) :
-    -- Local instance justification (instance diamond): f.toAlgebra is scoped locally to avoid competing Algebra A B instances derived from unrelated ring-hom choices.
-    letI : Algebra A B := f.toAlgebra
-    ∃ dδ : DifferentialOperator.DeRham.Family A B (dividedPowerDifferential f δ),
-      DifferentialOperator.DeRham.IsDifferential
-        (dividedPowerDifferentialDerivation f δ) dδ := sorry
-
 end KaehlerDifferential.DeRham
 
 end

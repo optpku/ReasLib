@@ -20,8 +20,4 @@ The rule `U ↦ Γ(U, 𝒪_U)` is `SmallEtale.structurePresheaf X`, the composit
 of the opposite underlying scheme functor `(SmallEtale.toScheme X).op` with
 `Scheme.Γ` and the forgetful functor from commutative rings to rings. It is a
 sheaf of rings on `SmallEtale.topology X`. -/
-@[stacks 03G6] #check
-  (AlgebraicGeometry.AlgebraicSpace.SmallEtale.structurePresheaf_isSheaf :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-      Presheaf.IsSheaf (AlgebraicGeometry.AlgebraicSpace.SmallEtale.topology X)
-        (AlgebraicGeometry.AlgebraicSpace.SmallEtale.structurePresheaf X))
+

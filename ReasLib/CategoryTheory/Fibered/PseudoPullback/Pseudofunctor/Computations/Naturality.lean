@@ -37,26 +37,6 @@ namespace PseudoPullback
 
 noncomputable section
 
-/-- The bundled pseudo-pullback `2`-cell action is natural in source pseudo-pullback morphisms. -/
-@[reassoc]
-theorem pseudofunctor.map₂.naturality
-    {S T : Bicategory.Cospan (BasedCategory.{max v vB, max w (max u (max v vB))} C)}
-    {ψ φ : S ⟶ T} (Γ : ψ ⟶ φ)
-    {P Q : (PseudoPullback S.fst S.snd).obj} (χ : P ⟶ Q) :
-    ((pseudofunctor C).map ψ).toFunctor.map χ ≫
-        ((pseudofunctor C).map₂ Γ).toNatTrans.app Q =
-      ((pseudofunctor C).map₂ Γ).toNatTrans.app P ≫
-        ((pseudofunctor C).map φ).toFunctor.map χ := sorry
-
-/-- Packaged pseudo-pullback `2`-cells are determined by their objectwise components. -/
-theorem pseudofunctor.map₂.ext
-    {S T : Bicategory.Cospan (BasedCategory.{max v vB, max w (max u (max v vB))} C)}
-    {ψ φ : S ⟶ T} {Γ Δ : ψ ⟶ φ}
-    (h : ∀ P : (PseudoPullback S.fst S.snd).obj,
-      ((pseudofunctor C).map₂ Γ).toNatTrans.app P =
-        ((pseudofunctor C).map₂ Δ).toNatTrans.app P) :
-    (pseudofunctor C).map₂ Γ = (pseudofunctor C).map₂ Δ := sorry
-
 end
 
 end PseudoPullback

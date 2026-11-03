@@ -29,12 +29,4 @@ namespace AlgebraicGeometry.Scheme.Hom
   ∀ {X Y : Scheme.{u}} (f : X ⟶ Y),
     Filter.TendstoCofinite (fun x : X ↦ f x) → (X → ℤ) → Y → ℤ)
 
-#check (AlgebraicGeometry.Scheme.Hom.fiberIntegral_apply :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y)
-      (hf : Filter.TendstoCofinite (fun x : X ↦ f x)) (w : X → ℤ) (y : Y),
-    f.fiberIntegral hf w y =
-      ((Filter.tendstoCofinite_iff_finite_preimage_singleton (fun x : X ↦ f x)).mp hf y).toFinset.sum
-        (fun x ↦ w x *
-          (Field.finSepDegree (Y.residueField (f x)) (X.residueField x) : ℤ)))
-
 end AlgebraicGeometry.Scheme.Hom

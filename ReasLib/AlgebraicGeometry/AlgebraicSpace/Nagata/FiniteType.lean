@@ -27,13 +27,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace LocallyOfFiniteType
 
-/-- The source of a locally-of-finite-type morphism of algebraic spaces with Nagata target
-is Nagata. -/
-theorem isNagata {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [IsNagata Y] :
-    IsNagata X :=
-  sorry
-
 end LocallyOfFiniteType
 
 end AlgebraicGeometry.AlgebraicSpace

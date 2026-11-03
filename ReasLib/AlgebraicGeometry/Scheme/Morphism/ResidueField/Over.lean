@@ -32,13 +32,4 @@ def IsomorphicResidueFieldPointsOver
     (Over.mk (X.fromSpecResidueField x ≫ (X ↘ S)) ≅
       Over.mk (Y.fromSpecResidueField y ≫ (Y ↘ S)))
 
-/-- Unfold isomorphism of residue-field-valued points over a common base. -/
-theorem isomorphicResidueFieldPointsOver_iff
-    (S X Y : Scheme.{u}) [X.Over S] [Y.Over S] (x : X) (y : Y) :
-    IsomorphicResidueFieldPointsOver S X Y x y ↔
-      Nonempty
-        (Over.mk (X.fromSpecResidueField x ≫ (X ↘ S)) ≅
-          Over.mk (Y.fromSpecResidueField y ≫ (Y ↘ S))) :=
-  sorry
-
 end AlgebraicGeometry.Scheme.Hom

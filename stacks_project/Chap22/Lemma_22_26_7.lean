@@ -21,7 +21,4 @@ variable (F : C ⥤ D) [F.Additive]
 
 /- Lemma 22.26.7 (09LB): an additive functor induces a differential graded functor between the
 differential graded categories of cochain complexes. -/
-@[stacks 09LB] #check
-  (CategoryTheory.Functor.mapCochainDg F :
-    DgFunctor ℤ (CochainComplex C ℤ) (CochainComplex D ℤ))
-#check @CategoryTheory.Functor.mapCochainDg.map
+

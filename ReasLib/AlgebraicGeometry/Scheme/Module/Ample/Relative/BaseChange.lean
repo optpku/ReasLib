@@ -26,21 +26,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- Pulling a relatively ample module back around a cartesian square preserves relative
-ampleness. -/
-theorem RelativelyAmple.of_isPullback
-    {S X S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
-    {g' : X' ⟶ X} {f' : X' ⟶ S'} {L : X.Modules}
-    (sq : IsPullback g' f' f g) (hL : RelativelyAmple f L) :
-    RelativelyAmple f' ((Scheme.Modules.pullback g').obj L) := sorry
-
-/-- The pullback of a relatively ample module along the canonical projection is relatively
-ample over the other projection. -/
-instance instRelativelyAmplePullback
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (L : X.Modules)
-    [hL : RelativelyAmple f L] :
-    RelativelyAmple (pullback.snd f g)
-      ((Scheme.Modules.pullback (pullback.fst f g)).obj L) :=
-  RelativelyAmple.of_isPullback (IsPullback.of_hasPullback f g) hL
-
 end AlgebraicGeometry

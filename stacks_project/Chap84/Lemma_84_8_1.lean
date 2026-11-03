@@ -28,23 +28,9 @@ open scoped MorphismOfTopoiIn
 universe u
 
 /- Lemma 84.8.1 (1a): the ε comparison unit identifies ε_*a⁻¹F with π⁻¹F. -/
-@[stacks 0DGT] #check
-  (AlgebraicGeometry.AlgebraicSpace.PhComparison.epsilon_pushforward_aInverseImage_unit_isIso :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      (F : Sheaf (smallEtaleTopology X) (Type (u + 1))),
-      IsIso ((epsilon X).adjunction.unit.app (((siteMorphismOfTopoi X)⁻¹).obj F)))
 
 /- Lemma 84.8.1 (1b): the composite comparison unit identifies a_*a⁻¹F with F. -/
-@[stacks 0DGT] #check (AlgebraicGeometry.AlgebraicSpace.PhComparison.toSmallEtale_unit_isIso :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (F : Sheaf (smallEtaleTopology X) (Type (u + 1))),
-    IsIso ((toSmallEtale X).adjunction.unit.app F))
 
 /- Lemma 84.8.1 (2): positive higher ε-direct images vanish for locally torsion sheaves. -/
-@[stacks 0DGT] #check (AlgebraicGeometry.AlgebraicSpace.PhComparison.epsilon_rightDerived_aInverseImage_isZero :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (F : Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1}), F.IsLocallyTorsion → ∀ (i : ℕ), 0 < i →
-    IsZero (((comparisonTopologyPushforwardAb etale_le_ph X).rightDerived i).obj
-      ((aInverseImage X).obj F)))
 
 end

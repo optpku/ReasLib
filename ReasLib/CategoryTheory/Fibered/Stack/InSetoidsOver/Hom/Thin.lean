@@ -29,10 +29,6 @@ namespace StackOver.Setoids
 
 variable {J : GrothendieckTopology C}
 
-/-- Every Hom category of stacks in setoids is thin. -/
-@[stacks 0433 "stack-in-setoids Hom categories are thin"]
-instance homIsThin (X Y : StackOver.Setoids J) : Quiver.IsThin (X ⟶ Y) := sorry
-
 end StackOver.Setoids
 
 end CategoryTheory

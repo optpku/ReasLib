@@ -28,6 +28,3 @@ stage objects and arrows. -/
 
 @[stacks 09YL "morphism representatives"] #check @CategoryTheory.CofilteredSiteDiagram.HomRep
 
-@[stacks 09YL "cocone"] #check @CategoryTheory.CofilteredSiteDiagram.stageCoconeFunctor
-
-@[stacks 09YL "descent"] #check @CategoryTheory.CofilteredSiteDiagram.exists_hom_rep

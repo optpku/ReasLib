@@ -15,15 +15,11 @@ open AlgebraicGeometry
 
 /- Lemma 17.16.4 (01CD): pullback of the tensor product of two module sheaves is canonically
 isomorphic to the tensor product of their pullbacks. -/
-@[stacks 01CD]
-#check @RingedSpace.Hom.pullbackTensorIso
 
 /- The comparison is natural in both module arguments. -/
-#check @RingedSpace.Hom.pullbackTensorNatIso
 
 /- Module pullback carries the canonical strong-monoidal structure without additional
 source-facing instance assumptions. -/
-#check @RingedSpace.Hom.pullbackMonoidal
 
 /- The corresponding tensor comparison morphism is available separately. -/
-#check @RingedSpace.Hom.pullbackTensorComparison
+

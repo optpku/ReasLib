@@ -41,19 +41,6 @@ section Compact
 
 variable [Preadditive C] [Preadditive D]
 
-/-- An additive equivalence identifies compact objects.  This is stated as an equivalence so
-both transport directions are available without rebuilding an argument from a quasi-inverse. -/
-@[stacks 09S9 "equivalences preserve compact objects"]
-theorem isCompactObject_obj_iff (e : C ≌ D) [e.functor.Additive] (X : C) :
-    IsCompactObject (e.functor.obj X) ↔ IsCompactObject X := sorry
-
-/-- An additive equivalence sends compact objects to compact objects. -/
-@[stacks 09S9 "equivalences send compact objects to compact objects"]
-theorem isCompactObject_obj (e : C ≌ D) [e.functor.Additive]
-    (X : C) (hX : IsCompactObject X) :
-    IsCompactObject (e.functor.obj X) :=
-  (e.isCompactObject_obj_iff X).2 hX
-
 end Compact
 
 section Generator
@@ -135,48 +122,6 @@ theorem selfShiftMap_bijective (e : C ≌ D) [e.functor.CommShift ℤ]
     Functor.mapIso_hom, Iso.app_hom, Category.assoc] using
     (h.homCongr t).bijective.comp (e.fullyFaithfulFunctor.map_bijective X (X⟦n⟧))
 
-/-- The shifted self-Hom comparison induced by an additive linear equivalence, bundled as a
-linear map. -/
-noncomputable def selfShiftLinearMap {R : Type uR} [Ring R]
-    [Preadditive C] [Preadditive D] [Linear R C] [Linear R D]
-    (e : C ≌ D) [e.functor.CommShift ℤ] [e.functor.Additive] [e.functor.Linear R]
-    {X : C} {Y : D} (h : e.functor.obj X ≅ Y) (n : ℤ) :
-    (X ⟶ X⟦n⟧) →ₗ[R] (Y ⟶ Y⟦n⟧) :=
-  e.shiftedHomLinearMap h h n
-
-/-- An additive linear equivalence with a chosen image identification induces a linear equivalence on
-every shifted self-Hom module.  For diagonal bimodules this is the Hochschild cohomology
-comparison under a derived Morita equivalence. -/
-@[stacks 09S9 "shifted self-Hom linear equivalence"]
-noncomputable def selfShiftLinearEquiv {R : Type uR} [Ring R]
-    [Preadditive C] [Preadditive D] [Linear R C] [Linear R D]
-    (e : C ≌ D) [e.functor.CommShift ℤ] [e.functor.Additive] [e.functor.Linear R]
-    {X : C} {Y : D} (h : e.functor.obj X ≅ Y) (n : ℤ) :
-    (X ⟶ X⟦n⟧) ≃ₗ[R] (Y ⟶ Y⟦n⟧) :=
-  e.shiftedHomLinearEquiv h h n
-
-/-- The linear shifted self-Hom equivalence uses the same conjugated shifted image as the
-underlying set-level comparison. -/
-@[simp]
-theorem selfShiftLinearEquiv_apply {R : Type uR} [Ring R]
-    [Preadditive C] [Preadditive D] [Linear R C] [Linear R D]
-    (e : C ≌ D) [e.functor.CommShift ℤ] [e.functor.Additive] [e.functor.Linear R]
-    {X : C} {Y : D} (h : e.functor.obj X ≅ Y) (n : ℤ)
-    (f : X ⟶ X⟦n⟧) :
-    e.selfShiftLinearEquiv (R := R) h n f =
-      h.inv ≫ ShiftedHom.map f e.functor ≫ (shiftFunctor D n).map h.hom := rfl
-
-/-- The inverse shifted self-Hom equivalence is the explicit transport along the chosen
-quasi-inverse. -/
-@[simp]
-theorem selfShiftLinearEquiv_symm_apply {R : Type uR} [Ring R]
-    [Preadditive C] [Preadditive D] [Linear R C] [Linear R D]
-    (e : C ≌ D) [e.functor.CommShift ℤ] [e.functor.Additive] [e.functor.Linear R]
-    {X : C} {Y : D} (h : e.functor.obj X ≅ Y) (n : ℤ)
-    (f : Y ⟶ Y⟦n⟧) :
-    (e.selfShiftLinearEquiv (R := R) h n).symm f =
-      e.shiftedHomInverseMap h h n f := rfl
-
 end SelfShift
 
 end Equivalence
@@ -222,20 +167,6 @@ variable [∀ n : ℤ, (shiftFunctor D n).Additive]
 variable [Pretriangulated C] [Pretriangulated D]
 variable {F : C ⥤ D} {G : D ⥤ C}
 variable [F.CommShift ℤ] [G.CommShift ℤ] [F.IsTriangulated]
-
-/-- A triangulated left adjoint is an equivalence when one compact source object localizing-
-generates and detects isomorphisms, its image is a compact weak generator, and the functor is
-bijective on every shifted self-Hom of the source generator. -/
-@[stacks 09S7 "compact-generator equivalence criterion"]
-theorem ofCompactGenerator
-    (adj : F ⊣ G) (E : C)
-    (h_localizing : (ObjectProperty.singleton E).IsLocalizingGenerator)
-    (h_detecting : ((ObjectProperty.singleton E).shiftClosure ℤ).IsDetecting)
-    (h_source_compact : IsCompactObject E)
-    (h_target_compact : IsCompactObject (F.obj E))
-    (h_target_generator : IsWeakGenerator (F.obj E))
-    (h_ext : F.IsFullyFaithfulOnSelfShifts E) :
-    F.IsEquivalence := sorry
 
 end Functor.IsEquivalence
 

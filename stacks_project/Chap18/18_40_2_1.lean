@@ -15,5 +15,4 @@ open CategoryTheory
 
 /- Equation 18.40.2.1 (05D7): the canonical map from the sheafified empty presheaf to the
 equalizer of the zero and one sections. -/
-@[stacks 05D7]
-#check @Sheaf.nontrivialityMap
+

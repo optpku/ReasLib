@@ -17,10 +17,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.FiniteTypeSeparatedOver
 
-/-- Scheme-theoretic fibres of finite-type separated morphisms over a Noetherian scheme are locally Noetherian. -/
-instance instFiberIsLocallyNoetherian
-    {S : Scheme.{u}} [IsNoetherian S]
-    {X Y : FiniteTypeSeparatedOver S} (f : X ⟶ Y) (y : Y.obj.left) :
-    IsLocallyNoetherian (f.hom.left.fiber y) := sorry
-
 end AlgebraicGeometry.Scheme.FiniteTypeSeparatedOver

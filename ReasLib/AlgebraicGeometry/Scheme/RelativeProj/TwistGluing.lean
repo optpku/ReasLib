@@ -141,13 +141,6 @@ theorem spec {𝒜 : GradedAlgebraSheaf.{u, u} S.sheaf}
           ((Scheme.Modules.Hom.app (ψ.hom j) U).hom y) :=
   ⟨ψ.map_one, ψ.map_mul⟩
 
-/-- Two relative-projective twist maps are equal when all their homogeneous components agree. -/
-@[ext]
-theorem ext {𝒜 : GradedAlgebraSheaf.{u, u} S.sheaf}
-    {X : Scheme.{u}} {π : X ⟶ S}
-    {twistAlgebra : GradedAlgebraSheaf.{u, u} X.sheaf}
-    (f g : Hom 𝒜 π twistAlgebra) (h : ∀ n : ℕ, f.hom n = g.hom n) : f = g := sorry
-
 end Hom
 
 /-- The degree-zero unit of a relative twist algebra restricted to an affine chart. -/
@@ -293,163 +286,9 @@ variable (sectionRestrict_spec :
         ((((𝒜 (Int.ofNat d)).val.map (homOfLE h).op).hom) ((model U' d).symm x)) =
       (sectionRestrict h).gradedAddHom d x)
 
-/-- Explicit integral-twist transition isomorphisms for the affine pieces of a relative
-projective spectrum, faithful to the canonical transition morphisms and their cocycle. -/
-structure TransitionSystem where
-  /-- The transition isomorphism for every inclusion of affine opens and every integral degree. -/
-  theta : ∀ ⦃U U' : S.affineOpens⦄ (h : (U : S.Opens) ≤ (U' : S.Opens)) (n : ℤ),
-    (Scheme.Modules.pullback
-      ((relativeProjGluingData 𝒜 hqc A σ sectionGrading model hModel P
-        sectionRestrict sectionRestrict_spec).rho h)).obj ((P U').actualTwist n) ≅
-      (P U).actualTwist n
-  /-- Each chosen isomorphism has the canonical transported theta morphism as its forward map. -/
-  theta_hom : ∀ ⦃U U' : S.affineOpens⦄
-      (h : (U : S.Opens) ≤ (U' : S.Opens)) (n : ℤ),
-    (theta h n).hom =
-      let hTop := AffineOpenSectionProj.domain_eq_top
-        (sectionGrading U) (sectionGrading U') h 𝒜 hqc
-        (model U) (model U') (hModel U) (hModel U')
-        (sectionRestrict h) (sectionRestrict_spec h)
-      projMapThetaOnTarget (sectionRestrict h)
-        ((P U').actualTwist n) ((P U).actualTwist n)
-        (projMap (P U') (P U) (sectionRestrict h)).map
-        ((projMap (P U') (P U) (sectionRestrict h)).theta n) hTop
-        (projMapDomainTopInclusion_comp_ι (sectionRestrict h) hTop)
-  /-- The transition isomorphisms compose along nested affine inclusions. -/
-  theta_cocycle : ∀ ⦃U U' U'' : S.affineOpens⦄
-      (h : (U : S.Opens) ≤ (U' : S.Opens))
-      (h' : (U' : S.Opens) ≤ (U'' : S.Opens)) (n : ℤ),
-    ((Scheme.Modules.pullbackCongr
-      ((relativeProjGluingData 𝒜 hqc A σ sectionGrading model hModel P
-        sectionRestrict sectionRestrict_spec).cocycle h h')).hom.app
-          ((P U'').actualTwist n)) ≫
-      ((Scheme.Modules.pullbackComp
-        ((relativeProjGluingData 𝒜 hqc A σ sectionGrading model hModel P
-          sectionRestrict sectionRestrict_spec).rho h)
-        ((relativeProjGluingData 𝒜 hqc A σ sectionGrading model hModel P
-          sectionRestrict sectionRestrict_spec).rho h')).inv.app
-            ((P U'').actualTwist n)) ≫
-      (Scheme.Modules.pullback
-        ((relativeProjGluingData 𝒜 hqc A σ sectionGrading model hModel P
-          sectionRestrict sectionRestrict_spec).rho h)).map (theta h' n).hom ≫
-      (theta h n).hom = (theta (h.trans h') n).hom
-
 namespace TransitionSystem
 
-/-- Construct faithful twist-transition data from explicitly supplied isomorphisms and laws. -/
-def ofComponents
-    (theta : ∀ ⦃U U' : S.affineOpens⦄
-      (h : (U : S.Opens) ≤ (U' : S.Opens)) (n : ℤ),
-      (Scheme.Modules.pullback
-        ((relativeProjGluingData 𝒜 hqc A σ sectionGrading model hModel P
-          sectionRestrict sectionRestrict_spec).rho h)).obj ((P U').actualTwist n) ≅
-        (P U).actualTwist n)
-    (theta_hom : ∀ ⦃U U' : S.affineOpens⦄
-      (h : (U : S.Opens) ≤ (U' : S.Opens)) (n : ℤ),
-      (theta h n).hom =
-        let hTop := AffineOpenSectionProj.domain_eq_top
-          (sectionGrading U) (sectionGrading U') h 𝒜 hqc
-          (model U) (model U') (hModel U) (hModel U')
-          (sectionRestrict h) (sectionRestrict_spec h)
-        projMapThetaOnTarget (sectionRestrict h)
-          ((P U').actualTwist n) ((P U).actualTwist n)
-          (projMap (P U') (P U) (sectionRestrict h)).map
-          ((projMap (P U') (P U) (sectionRestrict h)).theta n) hTop
-          (projMapDomainTopInclusion_comp_ι (sectionRestrict h) hTop))
-    (theta_cocycle : ∀ ⦃U U' U'' : S.affineOpens⦄
-      (h : (U : S.Opens) ≤ (U' : S.Opens))
-      (h' : (U' : S.Opens) ≤ (U'' : S.Opens)) (n : ℤ),
-      ((Scheme.Modules.pullbackCongr
-        ((relativeProjGluingData 𝒜 hqc A σ sectionGrading model hModel P
-          sectionRestrict sectionRestrict_spec).cocycle h h')).hom.app
-            ((P U'').actualTwist n)) ≫
-        ((Scheme.Modules.pullbackComp
-          ((relativeProjGluingData 𝒜 hqc A σ sectionGrading model hModel P
-            sectionRestrict sectionRestrict_spec).rho h)
-          ((relativeProjGluingData 𝒜 hqc A σ sectionGrading model hModel P
-            sectionRestrict sectionRestrict_spec).rho h')).inv.app
-              ((P U'').actualTwist n)) ≫
-        (Scheme.Modules.pullback
-          ((relativeProjGluingData 𝒜 hqc A σ sectionGrading model hModel P
-            sectionRestrict sectionRestrict_spec).rho h)).map (theta h' n).hom ≫
-        (theta h n).hom = (theta (h.trans h') n).hom) :
-    TransitionSystem 𝒜 hqc A σ sectionGrading model hModel P
-      sectionRestrict sectionRestrict_spec where
-  theta := theta
-  theta_hom := theta_hom
-  theta_cocycle := theta_cocycle
-
-/-- Faithfulness to the canonical theta maps and the cocycle law of a transition system. -/
-theorem spec
-    (T : TransitionSystem 𝒜 hqc A σ sectionGrading model hModel P
-      sectionRestrict sectionRestrict_spec) :
-    (∀ ⦃U U' : S.affineOpens⦄
-      (h : (U : S.Opens) ≤ (U' : S.Opens)) (n : ℤ),
-      (T.theta h n).hom =
-        let hTop := AffineOpenSectionProj.domain_eq_top
-          (sectionGrading U) (sectionGrading U') h 𝒜 hqc
-          (model U) (model U') (hModel U) (hModel U')
-          (sectionRestrict h) (sectionRestrict_spec h)
-        projMapThetaOnTarget (sectionRestrict h)
-          ((P U').actualTwist n) ((P U).actualTwist n)
-          (projMap (P U') (P U) (sectionRestrict h)).map
-          ((projMap (P U') (P U) (sectionRestrict h)).theta n) hTop
-          (projMapDomainTopInclusion_comp_ι (sectionRestrict h) hTop)) ∧
-    ∀ ⦃U U' U'' : S.affineOpens⦄
-      (h : (U : S.Opens) ≤ (U' : S.Opens))
-      (h' : (U' : S.Opens) ≤ (U'' : S.Opens)) (n : ℤ),
-      ((Scheme.Modules.pullbackCongr
-        ((relativeProjGluingData 𝒜 hqc A σ sectionGrading model hModel P
-          sectionRestrict sectionRestrict_spec).cocycle h h')).hom.app
-            ((P U'').actualTwist n)) ≫
-        ((Scheme.Modules.pullbackComp
-          ((relativeProjGluingData 𝒜 hqc A σ sectionGrading model hModel P
-            sectionRestrict sectionRestrict_spec).rho h)
-          ((relativeProjGluingData 𝒜 hqc A σ sectionGrading model hModel P
-            sectionRestrict sectionRestrict_spec).rho h')).inv.app
-              ((P U'').actualTwist n)) ≫
-        (Scheme.Modules.pullback
-          ((relativeProjGluingData 𝒜 hqc A σ sectionGrading model hModel P
-            sectionRestrict sectionRestrict_spec).rho h)).map (T.theta h' n).hom ≫
-        (T.theta h n).hom = (T.theta (h.trans h') n).hom :=
-  ⟨T.theta_hom, T.theta_cocycle⟩
-
 end TransitionSystem
-
-/-- The basis-indexed quasi-coherent gluing datum for one integral twist degree. -/
-def gluingData
-    (T : TransitionSystem 𝒜 hqc A σ sectionGrading model hModel P
-      sectionRestrict sectionRestrict_spec) (n : ℤ) :
-    Scheme.Modules.BasisQuasiCoherentGluing.{u, u} S :=
-  Scheme.Modules.BasisQuasiCoherentGluing.ofBasisSchemeGluing
-    (relativeProjGluingData 𝒜 hqc A σ sectionGrading model hModel P
-      sectionRestrict sectionRestrict_spec)
-    (fun U ↦ (P U).actualTwist n)
-    (fun U ↦ (P U).twistAlgebra.isQuasicoherent n)
-    (fun {_ _} h ↦ T.theta h n)
-    (fun {_ _ _} h h' ↦ T.theta_cocycle h h' n)
-
-/-- The local modules and transition maps of the integral-twist gluing datum are the prescribed
-absolute twists and the canonical transported theta maps. -/
-theorem gluingData_spec
-    (T : TransitionSystem 𝒜 hqc A σ sectionGrading model hModel P
-      sectionRestrict sectionRestrict_spec) (n : ℤ) :
-    (∀ U : S.affineOpens,
-      (gluingData 𝒜 hqc A σ sectionGrading model hModel P
-        sectionRestrict sectionRestrict_spec T n).F U = (P U).actualTwist n) ∧
-    ∀ ⦃U U' : S.affineOpens⦄ (h : (U : S.Opens) ≤ (U' : S.Opens)),
-      ((gluingData 𝒜 hqc A σ sectionGrading model hModel P
-        sectionRestrict sectionRestrict_spec T n).theta h).hom =
-        let hTop := AffineOpenSectionProj.domain_eq_top
-          (sectionGrading U) (sectionGrading U') h 𝒜 hqc
-          (model U) (model U') (hModel U) (hModel U')
-          (sectionRestrict h) (sectionRestrict_spec h)
-        projMapThetaOnTarget (sectionRestrict h)
-          ((P U').actualTwist n) ((P U).actualTwist n)
-          (projMap (P U') (P U) (sectionRestrict h)).map
-          ((projMap (P U') (P U) (sectionRestrict h)).theta n) hTop
-          (projMapDomainTopInclusion_comp_ι (sectionRestrict h) hTop) :=
-  ⟨fun _ ↦ rfl, fun {_ _} h ↦ T.theta_hom h n⟩
 
 end TransitionData
 
@@ -569,17 +408,6 @@ def HomCompatibility
 
 namespace Hom
 
-/-- A compatible multiplicative map into the twist algebra of a presentation is uniquely the
-map carried by that presentation. -/
-theorem unique
-    {X : Scheme.{u}} {π : X ⟶ S}
-    (presentation : Presentation 𝒜 A σ sectionGrading P model π)
-    {ψ' : Hom 𝒜 π presentation.twistAlgebra}
-    (hψ' : HomCompatibility 𝒜 A σ sectionGrading P model
-      π presentation.twistAlgebra presentation.localSchemeIso
-        presentation.localTwistComparison ψ') :
-    ψ' = presentation.psi := sorry
-
 end Hom
 
 end Presentations
@@ -607,20 +435,6 @@ variable (sectionRestrict_spec :
     model U d
         ((((𝒜 (Int.ofNat d)).val.map (homOfLE h).op).hom) ((model U' d).symm x)) =
       (sectionRestrict h).gradedAddHom d x)
-
-/-- An equipped realization of relative projective spectrum admits a quasi-coherent integral
-twist algebra and its uniquely determined compatible multiplicative section map. -/
-theorem existsPresentation
-    (R : (relativeProjGluingData 𝒜 hqc A σ sectionGrading model hModel P
-      sectionRestrict sectionRestrict_spec).Realization) :
-    ∃ presentation : Presentation 𝒜 A σ sectionGrading P
-        (fun U d ↦ (model U d).toEquiv) R.toBase,
-      (∀ U : S.affineOpens, presentation.localSchemeIso U = R.localIso U) ∧
-      ∀ (ψ' : Hom 𝒜 R.toBase presentation.twistAlgebra),
-        HomCompatibility 𝒜 A σ sectionGrading P (fun U d ↦ (model U d).toEquiv)
-          R.toBase presentation.twistAlgebra presentation.localSchemeIso
-            presentation.localTwistComparison ψ' →
-          ψ' = presentation.psi := sorry
 
 end Existence
 

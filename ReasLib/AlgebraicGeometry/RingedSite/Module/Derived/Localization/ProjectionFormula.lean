@@ -23,7 +23,6 @@ strong-monoidality assertion for `j_!`.
 
 -- Keep these operations on the already specified canonical derived-category model.
 -- Local instance justification (defeq pin): the projection-formula types use the commutative-ring-sheaf module alias, while their derived functors already explicitly select this named standard quotient.
-attribute [local instance] RingedSite.Hom.CommRingPresentation.moduleHasDerivedCategory
 
 open CategoryTheory CategoryTheory.Limits ComplexShape
 open scoped CategoryTheory.DerivedCategory.DerivedTensor
@@ -51,38 +50,6 @@ variable [HasSheafify (J.over U) AddCommGrpCat.{w}]
 variable [(J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
 namespace DerivedAdjunction
-
-/-- Derived extension by zero from a localized ringed site satisfies the projection formula
-against an ambient derived module. -/
-@[stacks 0GL1]
-theorem projectionFormula :
-    @CategoryTheory.Adjunction.DerivedProjectionFormula
-      (ringedSiteModuleCategory.{max u v, v, w, w} (J.over U) (O.over U)) _ _ _ _ _
-      (SheafOfModules.RingedSite.moduleCategoryHasMapBifunctor (O.over U))
-      (SheafOfModules.RingedSite.moduleCategoryHasDerivedTensor (O.over U)).right
-      (ringedSiteModuleCategory.{u, v, w, w} J O) _ _ _ _ _
-      (SheafOfModules.RingedSite.moduleCategoryHasMapBifunctor O)
-      (SheafOfModules.RingedSite.moduleCategoryHasDerivedTensor O).right
-      _ _ (derivedAdjunction O U) := sorry
-
-/-- The objectwise localization projection formula, exposed directly for downstream use. -/
-@[stacks 0GL1 "objectwise localization projection formula"]
-theorem isomorphic
-    (L : DerivedCategory
-      (ringedSiteModuleCategory.{max u v, v, w, w} (J.over U) (O.over U)))
-    (K : DerivedCategory (ringedSiteModuleCategory.{u, v, w, w} J O)) :
-    IsIsomorphic
-      (@DerivedCategory.DerivedTensor.Right.obj
-        (ringedSiteModuleCategory.{u, v, w, w} J O) _ _ _ _ _
-        (SheafOfModules.RingedSite.moduleCategoryHasMapBifunctor O)
-        ((lowerShriekDerived O U).obj L) K
-        (SheafOfModules.RingedSite.moduleCategoryHasDerivedTensor O).right)
-      ((lowerShriekDerived O U).obj
-        (@DerivedCategory.DerivedTensor.Right.obj
-          (ringedSiteModuleCategory.{max u v, v, w, w} (J.over U) (O.over U)) _ _ _ _ _
-          (SheafOfModules.RingedSite.moduleCategoryHasMapBifunctor (O.over U))
-          L ((restrictionDerived O U).obj K)
-          (SheafOfModules.RingedSite.moduleCategoryHasDerivedTensor (O.over U)).right)) := sorry
 
 end DerivedAdjunction
 

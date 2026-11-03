@@ -25,8 +25,4 @@ universe u
 
 /- Lemma 101.41.3: If `f : X ⟶ Y` is a separated morphism of algebraic stacks,
 then `f` satisfies the uniqueness part of the valuative criterion. -/
-@[stacks 0CLU] #check (AlgebraicGeometry.AlgebraicStack.ValuativeCriterion.Uniqueness.of_separated :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [AlgebraicGeometry.AlgebraicStack.Separated f],
-    AlgebraicGeometry.AlgebraicStack.ValuativeCriterion.Uniqueness f)
+

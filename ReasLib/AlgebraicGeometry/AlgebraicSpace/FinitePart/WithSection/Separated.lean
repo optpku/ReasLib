@@ -28,18 +28,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.FinitePart
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
-/-- The finite-part-with-section space `(X / Y, σ)_fin` is a scheme when `f` is
-separated, flat, and locally of finite presentation and `Y` is a scheme. -/
-instance instIsScheme_withSectionSpace (f : X ⟶ Y) [Separated f]
-    [LocallyOfFiniteType f] [Flat f] [LocallyOfFinitePresentation f] [IsScheme Y]
-    (σ : Y ⟶ X) (hσ : σ ≫ f = 𝟙 Y) : IsScheme (withSectionSpace f σ hσ) :=
-  sorry
-
-/-- The structure morphism `(X / Y, σ)_fin ⟶ Y` is separated when `f` is
-separated, flat, and locally of finite presentation. -/
-instance instSeparated_withSectionToY (f : X ⟶ Y) [Separated f]
-    [LocallyOfFiniteType f] [Flat f] [LocallyOfFinitePresentation f]
-    (σ : Y ⟶ X) (hσ : σ ≫ f = 𝟙 Y) : Separated (withSectionToY f σ hσ) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.FinitePart

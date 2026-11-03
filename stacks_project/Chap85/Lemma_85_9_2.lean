@@ -35,7 +35,7 @@ variable {D : Type u} [Category.{v} D] (K : Precoverage D)
 variable (u0 : D ⥤ C.obj ⦋0⦌)
 variable [HasWeakSheafify K.toGrothendieck (Type w)]
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
-variable [HasWeakSheafify (topology C J) (Type w)]
+
 variable [∀ P : Dᵒᵖ ⥤ Type w, u0.op.HasLeftKanExtension P]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Type w),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
@@ -43,18 +43,15 @@ variable [h_morphism : IsMorphismDiagram C J]
 variable [h_aug : IsAugmentation C J K u0]
 variable [∀ (n : SimplexCategory) (P : Dᵒᵖ ⥤ Type w),
     (IsAugmentation.stageFunctor C u0 n).op.HasLeftKanExtension P]
-variable [∀ n, (ofStage C n).IsContinuous (J n).toGrothendieck (topology C J)]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w, (ofStage C n).op.HasLeftKanExtension P]
+
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ (n : SimplexCategory) (P : Dᵒᵖ ⥤ AddCommGrpCat.{w}),
     (IsAugmentation.stageFunctor C u0 n).op.HasLeftKanExtension P]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ AddCommGrpCat.{w}),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
-variable [HasWeakSheafify (topology C J) AddCommGrpCat.{w}]
-variable [HasSheafify (topology C J) AddCommGrpCat.{w}]
+
 variable [HasSheafify K.toGrothendieck AddCommGrpCat.{w}]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ AddCommGrpCat.{w},
-    (ofStage C n).op.HasLeftKanExtension P]
+
 variable [HasEqualizers (Sheaf K.toGrothendieck AddCommGrpCat.{w})]
 include h_morphism
 include h_aug
@@ -63,19 +60,10 @@ include h_aug
 site `D` as in Remark 85.4.1, let `F` be an abelian sheaf on `C_total`. The
 canonical complex `0 → a_* F → a_{0,*} F_0 → a_{1,*} F_1 → ⋯` of abelian sheaves
 on `D` is exact in degrees `-1` and `0`. -/
-@[stacks 0D79] #check
-  (CategoryTheory.SimplicialSites.augmentationCechCochain_exactAt_negOne_zero C J K u0 :
-    ∀ (F : Sheaf (topology C J) AddCommGrpCat.{w}) (n : ℤ),
-      n = (-1 : ℤ) ∨ n = (0 : ℤ) →
-        (CategoryTheory.SimplicialSites.augmentationCechCochain C J K u0 F).ExactAt n)
 
 /- Lemma 85.9.2 (2): in Situation 85.3.3 case A, if `F` is injective then the
 canonical complex `0 → a_* F → a_{0,*} F_0 → a_{1,*} F_1 → ⋯` is exact in every
 degree. -/
-@[stacks 0D79] #check
-  (CategoryTheory.SimplicialSites.augmentationCechCochain_acyclic_of_injective C J K u0 :
-    ∀ (F : Sheaf (topology C J) AddCommGrpCat.{w}), Injective F →
-      (CategoryTheory.SimplicialSites.augmentationCechCochain C J K u0 F).Acyclic)
 
 end CategoryTheory.SimplicialSites
 
@@ -103,18 +91,9 @@ variable [HasEqualizers (Sheaf K.toGrothendieck AddCommGrpCat.{w})]
 site `D` as in Remark 85.4.1, let `G` be an abelian sheaf on `C_total`. The
 canonical complex `0 → a_* G → a_{0,*} G_0 → a_{1,*} G_1 → ⋯` of abelian sheaves
 on `D` is exact in degrees `-1` and `0`. -/
-@[stacks 0D79] #check
-  (CategoryTheory.Grothendieck.fiberAugmentationCechCochain_exactAt_negOne_zero F J K u0 :
-    ∀ (G : Sheaf (topology F J) AddCommGrpCat.{w}) (n : ℤ),
-      n = (-1 : ℤ) ∨ n = (0 : ℤ) →
-        (CategoryTheory.Grothendieck.fiberAugmentationCechCochain F J K u0 G).ExactAt n)
 
 /- Lemma 85.9.2 (4): in Situation 85.3.3 case B, if `G` is injective then the
 canonical complex `0 → a_* G → a_{0,*} G_0 → a_{1,*} G_1 → ⋯` is exact in every
 degree. -/
-@[stacks 0D79] #check
-  (CategoryTheory.Grothendieck.fiberAugmentationCechCochain_acyclic_of_injective F J K u0 :
-    ∀ (G : Sheaf (topology F J) AddCommGrpCat.{w}), Injective G →
-      (CategoryTheory.Grothendieck.fiberAugmentationCechCochain F J K u0 G).Acyclic)
 
 end CategoryTheory.Grothendieck

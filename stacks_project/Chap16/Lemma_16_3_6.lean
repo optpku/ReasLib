@@ -33,10 +33,5 @@ submersive presentation containing a prescribed finite family of generators. -/
 #check @quotientEquiv
 #check @quotientEquiv_mk_eq_aeval
 #check @submersive
-#check @IsStandardSmooth.exists_presentation_containing
-#check @SubmersivePresentation.exists_reindex_extending
-#check @SubmersivePresentation.exists_finReindex_extending
-@[stacks 07EY]
-#check @IsStandardSmooth.exists_finPresentation_containing
 
 end Algebra

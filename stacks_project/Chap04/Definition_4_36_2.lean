@@ -22,12 +22,5 @@ variable (p : S ⥤ C)
 /- Definition 4.36.2: a split fibred category is intrinsically represented by
 `Functor.IsFibered.Split`; its strict co-Grothendieck presentation is the canonical recognition
 theorem below. -/
-@[stacks 02XW]
-#check (Functor.IsFibered.Split.iff_existsCoGrothendieckModel p :
-  Functor.IsFibered.Split p ↔
-    ∃ F : Cᵒᵖ ⥤ Cat.{v₂, u₂},
-      Nonempty (BasedCategory.StrictIso (BasedCategory.ofFunctor p)
-        (BasedCategory.ofFunctor
-          (Pseudofunctor.CoGrothendieck.forget F.toPseudofunctor'))))
 
 end CategoryTheory

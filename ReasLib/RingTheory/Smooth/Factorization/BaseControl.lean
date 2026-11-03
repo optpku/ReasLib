@@ -59,13 +59,6 @@ def of (F : AlgHom.Factorisation.Finite f)
   base := F
   singularIdeal_le := hI
 
-/-- Forgetting the control attached by `of` recovers the supplied finite
-factorisation. -/
-@[simp]
-theorem base_of (F : AlgHom.Factorisation.Finite f)
-    (hI : Ideal.map (algebraMap R F.mid) I ≤ Algebra.singularIdeal R F.mid) :
-    (of F hI).base = F := sorry
-
 /-- Attach base-ideal control to a factorisation with a finitely presented
 midpoint. -/
 def ofFactorisation (F : f.Factorisation)
@@ -82,42 +75,6 @@ noncomputable def ofMaps
     (hI : Ideal.map (algebraMap R C) I ≤ Algebra.singularIdeal R C) :
     BaseControl f I :=
   of (AlgHom.Factorisation.Finite.ofMaps g h hfactor) hI
-
-/-- The source projection of a directly constructed controlled
-factorisation is the supplied source map. -/
-@[simp]
-theorem fromSource_ofMaps
-    {C : Type (max u v w)} [CommRing C] [Algebra R C]
-    [Algebra.FinitePresentation R C]
-    (g : A →ₐ[R] C) (h : C →ₐ[R] B) (hfactor : h.comp g = f)
-    (hI : Ideal.map (algebraMap R C) I ≤ Algebra.singularIdeal R C) :
-    (ofMaps g h hfactor hI).fromSource = g := sorry
-
-/-- The target projection of a directly constructed controlled
-factorisation is the supplied target map. -/
-@[simp]
-theorem toTarget_ofMaps
-    {C : Type (max u v w)} [CommRing C] [Algebra R C]
-    [Algebra.FinitePresentation R C]
-    (g : A →ₐ[R] C) (h : C →ₐ[R] B) (hfactor : h.comp g = f)
-    (hI : Ideal.map (algebraMap R C) I ≤ Algebra.singularIdeal R C) :
-    (ofMaps g h hfactor hI).toTarget = h := sorry
-
-/-- Restricting the controlled ideal preserves its singular-ideal
-containment. -/
-theorem singularIdeal_le_ofLE (F : BaseControl f I) (hJI : J ≤ I) :
-    Ideal.map (algebraMap R F.mid) J ≤ Algebra.singularIdeal R F.mid := sorry
-
-/-- Base-ideal control is contravariant in the controlled ideal. -/
-def ofLE (F : BaseControl f I) (hJI : J ≤ I) : BaseControl f J :=
-  of F.base (F.singularIdeal_le_ofLE hJI)
-
-/-- The finite presentation, triangle, and base-ideal containment carried by
-a base-controlled factorisation. -/
-theorem spec (F : BaseControl f I) :
-    Algebra.FinitePresentation R F.mid ∧
-      F.toTarget.comp F.fromSource = f ∧
-      Ideal.map (algebraMap R F.mid) I ≤ Algebra.singularIdeal R F.mid := sorry
 
 end BaseControl
 

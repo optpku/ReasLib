@@ -23,7 +23,4 @@ equivalence remain explicit in the ReasLib producer.
 
 @[stacks 09E0 "ind-etale owner"]
 #check @RingHom.IndEtale
-@[stacks 09E0 "etale bridge"]
-#check @RingHom.IndEtale.ofEtale
-@[stacks 09E0 "source bridge"]
-#check @IsLocalRing.ResidueField.exists_indEtale_localExtension
+

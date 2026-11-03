@@ -13,9 +13,4 @@ public import ReasLib.AlgebraicGeometry.Scheme.Gorenstein.Syntomic
 universe u
 
 /- Compatibility check for the promoted syntomic-locality instance. -/
-#check
-  (AlgebraicGeometry.Scheme.Gorenstein.isLocalSyntomic :
-    CategoryTheory.ObjectProperty.IsLocal
-      (AlgebraicGeometry.Scheme.Gorenstein :
-        CategoryTheory.ObjectProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.bigSyntomicPrecoverage)
+

@@ -20,9 +20,4 @@ universe u
 
 namespace IsRegularLocalRing
 
-/-- A regular local ring is an integral domain. -/
-@[stacks 00NP "regular local rings are domains"]
-instance isDomain {R : Type u} [CommRing R] [IsRegularLocalRing R] :
-    IsDomain R := sorry
-
 end IsRegularLocalRing

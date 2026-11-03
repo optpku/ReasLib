@@ -28,9 +28,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.FieldValuedPoint
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
 
-/-- Geometric points with the same image in `|X|` admit a common geometric extension. -/
-theorem exists_geometric_commonExtension (p q : FieldValuedPoint X)
-    [IsAlgClosed p.K] [IsAlgClosed q.K] (h : Points.mk p = Points.mk q) :
-    ∃ e : CommonExtension p q, IsAlgClosed e.point.K := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.FieldValuedPoint

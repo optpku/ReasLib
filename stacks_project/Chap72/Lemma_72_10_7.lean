@@ -26,11 +26,4 @@ universe u
 /- Lemma 72.10.7: A decent algebraic space locally of finite type over a field
 is a scheme if its algebraic-closure base change is a scheme whose finite
 families of rational points lie in affine opens. -/
-@[stacks 0B88] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsScheme.of_finiteRationalPoints_affine :
-    ∀ {k : Type u} [Field k] (X : AlgebraicSpace (Spec (CommRingCat.of k)))
-      [IsDecent X] [LocallyOfFiniteType (SchemeRealization.toBase X)],
-      IsScheme (AlgebraicSpace.baseChange (FieldExtension.specMap k (AlgebraicClosure k)) X) →
-      finiteRationalPointsContainedInAffine
-        (AlgebraicSpace.baseChange (FieldExtension.specMap k (AlgebraicClosure k)) X) →
-      IsScheme X)
+

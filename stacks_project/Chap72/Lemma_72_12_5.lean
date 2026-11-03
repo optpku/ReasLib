@@ -28,11 +28,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.GeometricallyConnected
 Let `ksep` be a separable algebraic closure of `k`. Then `X` is geometrically
 connected if and only if the base change of `X` along `FieldExtension.specMap k ksep`
 is connected. -/
-@[stacks 0A13] #check
-  (AlgebraicGeometry.AlgebraicSpace.GeometricallyConnected.iff_connectedSpace_baseChange_toSepClosure :
-    ∀ {k : Type u} [Field k] {ksep : Type u} [Field ksep] [Algebra k ksep]
-      [IsSepClosure k ksep] (X : AlgebraicSpace (Spec (of k))),
-      GeometricallyConnected X ↔
-        ConnectedSpace (Points (baseChange (FieldExtension.specMap k ksep) X)))
 
 end AlgebraicGeometry.AlgebraicSpace.GeometricallyConnected

@@ -21,5 +21,4 @@ and only if it is a finite union of sets
 
 The reusable statement belongs to the canonical prime-spectrum namespace; its
 finite-set indexing is the formal counterpart of a finite list of generators. -/
-@[stacks 0G1P]
-#check @PrimeSpectrum.Constructible.iff_finset_union
+

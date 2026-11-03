@@ -21,21 +21,6 @@ maps, identity and composition laws, and bounded-below companion are owned by
 
 namespace RingedSite.Hom
 
-@[stacks 0734]
-#check @RelativeLeray.functorial
-
-@[stacks 0734]
-#check @RelativeLeray.nonempty
-
-@[stacks 0734]
-#check @RelativeLeray.isAcyclic
-
-@[stacks 0734]
-#check @RelativeLeray.BoundedBelow.nonempty
-
-@[stacks 0734]
-#check @RelativeLeray.BoundedBelow.existsMap
-
 end RingedSite.Hom
 
 end

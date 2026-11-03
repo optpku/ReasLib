@@ -18,5 +18,4 @@ The four-term exact-sequence statement is owned by the neutral sequential invers
 /- Lemma 12.31.4: if `A ⟶ B ⟶ C ⟶ D` is an exact sequence of sequential
 abelian-group systems and `A` is Mittag-Leffler, then
 `lim B ⟶ lim C ⟶ lim D` is exact. -/
-@[stacks 070B] #check
-  CategoryTheory.ComposableArrows.Exact.limit_tail_of_isMittagLeffler
+

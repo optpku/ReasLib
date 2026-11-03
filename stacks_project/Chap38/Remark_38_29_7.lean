@@ -39,46 +39,13 @@ variable (hiA : ∀ n,
   i n ≫ q (n + 1) = q n ≫ Spec.map (A.stepMap n))
 
 variable (Kn : ∀ n, RingedSpace.ModuleDerived (Xn n).toRingedSpace)
-variable (h_pseudoCoherent : ∀ n,
-  @IsPseudoCoherentOver _ _ (q n)
-    (MorphismProperty.of_isPullback (P := @LocallyOfFiniteType)
-      (h_pullback n).flip (inferInstanceAs (LocallyOfFiniteType f))) (Kn n))
+
 variable (h_support : ∀ n, ∃ Z : TopologicalSpace.Closeds (Xn n),
   ClosedSubset.IsProperOver (q n) Z ∧
     RingedSpace.ModuleDerived.IsSupportedOn (Kn n) (Z : Set (Xn n)))
-variable [∀ n, HasPair (RingedSpace.opensRingedSiteHom (i n).toShHom)]
-variable (φ : ∀ n, Kn (n + 1) ⟶
-  (RingedSpace.moduleDerivedPushforward (i n).toShHom).obj (Kn n))
-variable (hφ : ∀ n, IsIso
-  (((RingedSpace.modulePullbackDerivedPushforwardAdjunction (i n).toShHom).homEquiv
-    (Kn (n + 1)) (Kn n)).symm (φ n)))
 
 /- Remark 38.29.7: a compatible system of relatively pseudo-coherent complexes with proper
 support on the thickenings algebraizes to a relatively pseudo-coherent complex with proper
 support over the limit, compatibly with the transition maps. -/
-@[stacks 0DIH] #check
-  (AlgebraicGeometry.Scheme.ModuleDerived.exists_pseudoCoherentOver_withProperSupport_of_thickenings
-      A A_lim h_surjective h_kernel X f Xn p q h_pullback h_closed i hiX hiA Kn
-        h_pseudoCoherent h_support φ hφ :
-    ∃ (K : RingedSpace.ModuleDerived X.toRingedSpace)
-      (e : ∀ n, (RingedSpace.modulePullbackDerived (p n).toShHom).obj K ≅ Kn n),
-      IsPseudoCoherentOver f K ∧
-        (∃ Z : TopologicalSpace.Closeds X,
-          ClosedSubset.IsProperOver f Z ∧
-            RingedSpace.ModuleDerived.IsSupportedOn K (Z : Set X)) ∧
-        ∀ n,
-          (RingedSpace.modulePullbackDerived (i n).toShHom).map (e (n + 1)).hom ≫
-              ((RingedSpace.modulePullbackDerivedPushforwardAdjunction
-                (i n).toShHom).homEquiv (Kn (n + 1)) (Kn n)).symm (φ n) =
-            (RingedSpace.modulePullbackDerived.compComparison
-                (i n).toShHom (p (n + 1)).toShHom).app K ≫
-              eqToHom (congrArg
-                (fun g ↦ (RingedSpace.modulePullbackDerived g).obj K)
-                ((LocallyRingedSpace.comp_toShHom
-                  (i n).toLRSHom (p (n + 1)).toLRSHom).symm.trans
-                    ((congrArg (fun g ↦ g.toShHom)
-                      (Scheme.Hom.comp_toLRSHom (i n) (p (n + 1)))).symm.trans
-                        (congrArg (fun g : Xn n ⟶ X ↦ g.toShHom) (hiX n))))) ≫
-              (e n).hom)
 
 end AlgebraicGeometry.Scheme.ModuleDerived

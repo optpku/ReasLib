@@ -37,18 +37,9 @@ abbrev coordinateSubmodule (k : Subfield K) (ι : Type v) :
 
 namespace CoordinateSubmodule
 
-/-- Membership in the coordinatewise copy is coordinatewise membership in the subfield. -/
-@[simp, stacks 07P3 "coordinatewise membership"]
-theorem mem_iff {k : Subfield K} {ι : Type v} {x : ι → K} :
-    x ∈ k.coordinateSubmodule ι ↔ ∀ i, x i ∈ k := sorry
 /- Proof strategy: unfold `coordinateSubmodule`, use `Submodule.mem_pi`, and identify the bottom
 subalgebra with the canonical copy of `k` in `K`. -/
 
-/-- Coordinatewise membership is preserved when the subfield is enlarged. -/
-@[stacks 07P3 "coordinatewise inclusion"]
-theorem mem_of_le {k l : Subfield K} (hkl : k ≤ l) {ι : Type v} {x : ι → K}
-    (hx : x ∈ k.coordinateSubmodule ι) :
-    x ∈ l.coordinateSubmodule ι := sorry
 /- Proof strategy: rewrite both memberships with `CoordinateSubmodule.mem_iff` and apply `hkl`
 to each coordinate. -/
 
@@ -68,10 +59,6 @@ abbrev rationalPoints {ι : Type v} (V : Submodule K (ι → K)) (k : Subfield K
 
 namespace RationalPoints
 
-/-- Membership in rational points records submodule membership and coordinatewise field membership. -/
-@[simp, stacks 07P3 "rational-point membership"]
-theorem mem_iff {ι : Type v} {V : Submodule K (ι → K)} {k : Subfield K} {x : ι → K} :
-    x ∈ V.rationalPoints k ↔ x ∈ V ∧ ∀ i, x i ∈ k := sorry
 /- Proof strategy: unfold `rationalPoints`, use lattice intersection membership, and apply
 `Subfield.CoordinateSubmodule.mem_iff`. -/
 

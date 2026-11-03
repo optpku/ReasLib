@@ -30,16 +30,3 @@ universe u
     AlgebraicGeometry.AlgebraicSpace.PreRelation U →
       (U ⟶ X) → Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.isInvariantHom_iff :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}
-    {B : AlgebraicGeometry.AlgebraicSpace S}
-    {U X : CategoryTheory.Over B}
-    (P : AlgebraicGeometry.AlgebraicSpace.PreRelation U) (φ : U ⟶ X),
-    P.IsInvariantHom φ ↔ P.t ≫ φ = P.s ≫ φ)
-
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.isInvariantHom_left :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}
-    {B : AlgebraicGeometry.AlgebraicSpace S}
-    {U X : CategoryTheory.Over B}
-    (P : AlgebraicGeometry.AlgebraicSpace.PreRelation U) (φ : U ⟶ X),
-    P.IsInvariantHom φ ↔ P.t.left ≫ φ.left = P.s.left ≫ φ.left)

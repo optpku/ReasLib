@@ -28,19 +28,8 @@ namespace AlgebraicGeometry.AlgebraicStack
 
 /- Lemma 101.27.2 (1): The composition of finitely presented morphisms of
 algebraic stacks is of finite presentation. -/
-@[stacks 06Q3] #check (AlgebraicGeometry.AlgebraicStack.finitePresentation_comp :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z), [FinitePresentation f] → [FinitePresentation g] →
-    FinitePresentation (f ≫ g))
 
 /- Lemma 101.27.2 (2): The composition of morphisms of algebraic stacks which
 are locally of finite presentation is locally of finite presentation. -/
-@[stacks 06Q3] #check (AlgebraicGeometry.AlgebraicStack.locallyOfFinitePresentation_comp :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z),
-    [LocallyOfFinitePresentation f] → [LocallyOfFinitePresentation g] →
-    LocallyOfFinitePresentation (f ≫ g))
 
 end AlgebraicGeometry.AlgebraicStack

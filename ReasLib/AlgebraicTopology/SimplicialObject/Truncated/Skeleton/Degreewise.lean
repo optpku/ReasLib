@@ -82,23 +82,6 @@ noncomputable abbrev iso {m n : ℕ} (U : SimplicialObject.Truncated C m) (hn : 
   Functor.LeftKanExtension.AtImage.iso
     (SimplexCategory.Truncated.inclusion m).op U (op ⦋n, hn⦌ₘ)
 
-/-- The forward map of the in-range skeleton coordinate is the injection indexed by the identity
-costructured arrow. -/
-@[simp, stacks 018M "in-range skeleton coordinate on the identity injection"]
-theorem iso.hom {m n : ℕ} (U : SimplicialObject.Truncated C m) (hn : n ≤ m) :
-    (iso U hn).hom =
-      colimit.ι (inRange.diagram U hn)
-        (CostructuredArrow.mk
-          (𝟙 ((SimplexCategory.Truncated.inclusion m).op.obj (op ⦋n, hn⦌ₘ)))) := sorry
-
-/-- Any injection into the in-range skeleton colimit followed by the inverse coordinate applies
-the truncated object to the unique preimage of that costructured-arrow leg. -/
-@[reassoc (attr := simp), stacks 018M "in-range skeleton coordinate on every injection"]
-theorem iso.ι_inv {m n : ℕ} (U : SimplicialObject.Truncated C m) (hn : n ≤ m)
-    (g : inRange.Index m n hn) :
-    colimit.ι (inRange.diagram U hn) g ≫ (iso U hn).inv =
-      U.map ((SimplexCategory.Truncated.inclusion m).op.preimage g.hom) := sorry
-
 end inRange
 
 /-- The canonical coordinate identifying a skeleton value with its pointwise colimit. -/
@@ -110,15 +93,6 @@ noncomputable abbrev isoColimit {m : ℕ}
   (SimplexCategory.Truncated.inclusion m).op.leftKanExtensionObjIsoColimit U (op Delta)
 
 namespace inRange
-
-/-- The in-range colimit coordinate followed by the inverse chosen skeleton coordinate is the
-component of the objectwise left-Kan-extension unit. -/
-@[simp, stacks 018M "in-range skeleton coordinate as the left Kan extension unit"]
-theorem iso.unit {m n : ℕ} (U : SimplicialObject.Truncated C m)
-    [U.HasPointwiseSkeleton] (hn : n ≤ m) :
-    (iso U hn).hom ≫ (isoColimit U ⦋n⦌).inv =
-      ((SimplexCategory.Truncated.inclusion m).op.leftKanExtensionUnit U).app
-        (op ⦋n, hn⦌ₘ) := sorry
 
 end inRange
 
@@ -133,82 +107,7 @@ noncomputable abbrev colimitMap {m : ℕ} (U : SimplicialObject.Truncated C m)
   Functor.LeftKanExtension.colimitMap
     (SimplexCategory.Truncated.inclusion m).op U f.op
 
-/-- The degreewise colimit map sends an injection to the injection indexed by the reindexed
-costructured arrow. -/
-@[reassoc (attr := simp), stacks 018L "degreewise skeleton colimit map on injections"]
-theorem colimitMap.ι {m : ℕ} (U : SimplicialObject.Truncated C m)
-    {Delta Delta' : SimplexCategory} (f : Delta ⟶ Delta') (g : Index m Delta')
-    [HasColimit (diagram U Delta')]
-    [HasColimit (diagram U Delta)] :
-    colimit.ι (diagram U Delta') g ≫ colimitMap U f =
-      colimit.ι (diagram U Delta) ((Index.map f).obj g) := sorry
-
-/-- The degreewise colimit map associated to an identity is the identity. -/
-@[simp, stacks 018L "identity law for degreewise skeleton colimit maps"]
-theorem colimitMap.id {m : ℕ} (U : SimplicialObject.Truncated C m)
-    (Delta : SimplexCategory) [HasColimit (diagram U Delta)] :
-    colimitMap U (𝟙 Delta) = 𝟙 (colimit (diagram U Delta)) := sorry
-
-/-- Degreewise skeleton colimit maps respect composition, with the order reversed by
-contravariance in the simplex category. -/
-@[stacks 018L "composition law for degreewise skeleton colimit maps"]
-theorem colimitMap.comp {m : ℕ} (U : SimplicialObject.Truncated C m)
-    {Delta Delta' Delta'' : SimplexCategory}
-    (f : Delta ⟶ Delta') (g : Delta' ⟶ Delta'')
-    [HasColimit (diagram U Delta'')]
-    [HasColimit (diagram U Delta')]
-    [HasColimit (diagram U Delta)] :
-    colimitMap U (f ≫ g) = colimitMap U g ≫ colimitMap U f := sorry
-
 namespace isoColimit
-
-/-- A colimit injection followed by the inverse skeleton coordinate is the leg determined by
-the left-Kan-extension unit and its indexing arrow. -/
-@[reassoc (attr := simp), stacks 018L "inverse degreewise skeleton coordinate"]
-theorem injection_inv {m : ℕ}
-    (U : SimplicialObject.Truncated C m) [U.HasPointwiseSkeleton]
-    {Delta : SimplexCategory}
-    (g : Index m Delta) :
-    colimit.ι (diagram U Delta) g ≫ (isoColimit U Delta).inv =
-      ((SimplexCategory.Truncated.inclusion m).op.leftKanExtensionUnit U).app g.left ≫
-        U.skeleton.map g.hom := sorry
-
-/-- The forward skeleton coordinate sends the left-Kan-extension leg at a costructured arrow to
-the corresponding colimit injection. -/
-@[reassoc (attr := simp), stacks 018L "forward degreewise skeleton coordinate"]
-theorem injection_hom {m : ℕ}
-    (U : SimplicialObject.Truncated C m) [U.HasPointwiseSkeleton]
-    {Delta : SimplexCategory}
-    (g : Index m Delta) :
-    ((SimplexCategory.Truncated.inclusion m).op.leftKanExtensionUnit U).app g.left ≫
-          U.skeleton.map g.hom ≫
-        (isoColimit U Delta).hom =
-      colimit.ι (diagram U Delta) g := sorry
-
-/-- In canonical degreewise colimit coordinates, the skeleton structure map is induced by
-reindexing costructured arrows. -/
-@[stacks 018L "skeleton structure map in degreewise colimit coordinates"]
-theorem map {m : ℕ}
-    (U : SimplicialObject.Truncated C m) [U.HasPointwiseSkeleton]
-    {Delta Delta' : SimplexCategory}
-    (f : Delta ⟶ Delta') :
-    (isoColimit U Delta').inv ≫
-          U.skeleton.map f.op ≫
-        (isoColimit U Delta).hom =
-      colimitMap U f := sorry
-
-/-- In canonical degreewise colimit coordinates, a skeleton structure map sends an injection to
-the injection indexed by the reindexed costructured arrow. -/
-@[stacks 018L "skeleton structure map on degreewise colimit injections"]
-theorem injection_map {m : ℕ}
-    (U : SimplicialObject.Truncated C m) [U.HasPointwiseSkeleton]
-    {Delta Delta' : SimplexCategory}
-    (f : Delta ⟶ Delta') (g : Index m Delta') :
-    colimit.ι (diagram U Delta') g ≫
-          (isoColimit U Delta').inv ≫
-          U.skeleton.map f.op ≫
-        (isoColimit U Delta).hom =
-      colimit.ι (diagram U Delta) ((Index.map f).obj g) := sorry
 
 end isoColimit
 

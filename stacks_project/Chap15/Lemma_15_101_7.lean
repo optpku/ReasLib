@@ -34,7 +34,4 @@ ReasLib; this chapter file is boundary-only.
 #check @IadicFiniteModuleSystem.HomRepresentative.HasUniformTorsionBound
 @[stacks 0EGX "eventual bounded kernel and cokernel in the quotient category"]
 #check @IadicFiniteModuleSystem.Category.HasBound
-@[stacks 0EGX "isomorphism criterion by eventual kernel-cokernel bounds"]
-#check @IadicFiniteModuleSystem.Category.isIso_iff_hasBound
-@[stacks 0EGX "representative-level isomorphism criterion"]
-#check @IadicFiniteModuleSystem.HomRepresentative.isIso_quotientMap_iff
+

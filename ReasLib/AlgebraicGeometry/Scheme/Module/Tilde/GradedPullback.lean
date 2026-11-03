@@ -141,51 +141,6 @@ def toGradedPullback
     Scheme.RelativeProjGradedPullback f pullbackData.tildeB pullbackTildeB :=
   pullbackData.pullbackIso
 
-/-- The pullback-tilde comparison simultaneously specifies negative-degree vanishing, its
-canonical homogeneous sections, their unit and multiplication laws, and the algebra laws of the
-degreewise pullback. -/
-@[stacks 0897 "specification of the pullback-tilde graded algebra comparison"]
-theorem spec
-    {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    (𝒜 : ℕ → Submodule A B) [GradedAlgebra 𝒜]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
-    {pullbackTildeB : GradedAlgebraSheaf.{u, u} X.sheaf}
-    (pullbackData : Comparison 𝒜 f pullbackTildeB) :
-    (∀ n : ℤ, n < 0 → IsZero (pullbackData.tildeB.obj n)) ∧
-    (∀ (n : ℕ) (b : 𝒜 n),
-      pullbackData.homogeneousSection n b =
-        (SheafOfModules.sectionsMap (pullbackData.pullbackIso.degreeIso (n : ℤ)).hom
-          (Scheme.Modules.sectionsPullback f (pullbackData.tildeB.obj (n : ℤ))
-            (SheafOfModules.sectionsMap (pullbackData.degreeIso n).hom
-              (RingedSpace.sectionFromTop
-                ((tilde.functor (CommRingCat.of A)).obj (ModuleCat.of A (𝒜 n)))
-                ((tilde.isoTop
-                  (R := CommRingCat.of A)
-                  (ModuleCat.of (CommRingCat.of A) (𝒜 n))).hom b))))).1
-          (Opposite.op ⊤)) ∧
-    (pullbackData.homogeneousSection 0
-        (@GradedMonoid.GOne.one ℕ (fun n ↦ 𝒜 n) _ _) =
-      pullbackTildeB.one (Opposite.op ⊤)) ∧
-    (∀ (m n : ℕ) (a : 𝒜 m) (b : 𝒜 n),
-      HEq (pullbackData.homogeneousSection (m + n)
-          (@GradedMonoid.GMul.mul ℕ (fun n ↦ 𝒜 n) _ _ m n a b))
-        (pullbackTildeB.mul (Opposite.op ⊤) (m : ℤ) (n : ℤ)
-          (pullbackData.homogeneousSection m a)
-          (pullbackData.homogeneousSection n b))) ∧
-    ((∀ U : (X.Opens)ᵒᵖ,
-        pullbackData.pullbackIso.degreeMap 0 U
-            (pullbackData.pullbackIso.pullbackOne U) = pullbackTildeB.one U) ∧
-      (∀ (U : (X.Opens)ᵒᵖ) (n m : ℤ)
-        (a : Scheme.pulledBackGradedAlgebraSection
-          f pullbackData.tildeB n U)
-        (b : Scheme.pulledBackGradedAlgebraSection
-          f pullbackData.tildeB m U),
-        pullbackData.pullbackIso.degreeMap (n + m) U
-            (pullbackData.pullbackIso.pullbackMul U n m a b) =
-          pullbackTildeB.mul U n m
-            (pullbackData.pullbackIso.degreeMap n U a)
-            (pullbackData.pullbackIso.degreeMap m U b))) := sorry
-
 end Comparison
 
 end PullbackTilde

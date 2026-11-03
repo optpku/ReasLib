@@ -24,12 +24,6 @@ namespace IsMPseudoCoherentOver
 locally of finite type and `T ⟶ S` flat and locally of finite presentation, a
 derived `𝒪_X`-module is `m`-pseudo-coherent over `S` exactly when it is
 `m`-pseudo-coherent over `T`. -/
-@[stacks 0CSP] #check
-  (AlgebraicGeometry.Scheme.ModuleDerived.IsMPseudoCoherentOver.comp_iff_of_flat_of_locallyOfFinitePresentation :
-    ∀ {X T S : Scheme.{u}} (f : X ⟶ T) (g : T ⟶ S)
-      [LocallyOfFiniteType f] [Flat g] [LocallyOfFinitePresentation g]
-      (E : RingedSpace.ModuleDerived X.toRingedSpace) (m : ℤ),
-      IsMPseudoCoherentOver (f ≫ g) E m ↔ IsMPseudoCoherentOver f E m)
 
 end IsMPseudoCoherentOver
 end ModuleDerived

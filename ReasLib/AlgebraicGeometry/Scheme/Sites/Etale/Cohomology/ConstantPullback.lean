@@ -82,25 +82,4 @@ noncomputable def constantSheaf_sheafPullback
       (constantSheaf Z'.smallEtaleTopology AddCommGrpCat.{u}).obj M :=
   asIso (constantSheaf_sheafPullback_hom p M)
 
-/-- The pullback map on small-étale cohomology of a constant abelian sheaf. -/
-noncomputable def etaleHq_constant_pullback
-    {Z Z' : Scheme.{u}} (p : Z' ⟶ Z) (M : AddCommGrpCat.{u}) (q : ℕ) :
-    (Sheaf.functorH Z.smallEtaleTopology q).obj
-      ((constantSheaf Z.smallEtaleTopology AddCommGrpCat.{u}).obj M) ⟶
-    (Sheaf.functorH Z'.smallEtaleTopology q).obj
-      ((constantSheaf Z'.smallEtaleTopology AddCommGrpCat.{u}).obj M) :=
-  AddCommGrpCat.ofHom
-    ((etaleAbelianSheafPullback p).mapExtAddHom
-      ((constantSheaf Z.smallEtaleTopology AddCommGrpCat.{u}).obj
-        (AddCommGrpCat.of (ULift ℤ)))
-      ((constantSheaf Z.smallEtaleTopology AddCommGrpCat.{u}).obj M) q) ≫
-    AddCommGrpCat.ofHom
-      (((Abelian.extFunctor q).map
-          (inv (constantSheaf_sheafPullback_hom p
-            (AddCommGrpCat.of (ULift ℤ)))).op).app
-        ((etaleAbelianSheafPullback p).obj
-          ((constantSheaf Z.smallEtaleTopology AddCommGrpCat.{u}).obj M))).hom ≫
-    (Sheaf.functorH Z'.smallEtaleTopology q).map
-      (constantSheaf_sheafPullback_hom p M)
-
 end AlgebraicGeometry.Scheme.Hom

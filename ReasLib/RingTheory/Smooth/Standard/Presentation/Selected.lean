@@ -49,12 +49,4 @@ def IsStrictlyFor
     (P : Presentation R A ι σ) (a : A) (rows : Fin c ↪ σ) : Prop :=
   a ∈ P.jacobianIdeal rows ∧ P.relationCondition a (Set.range rows)
 
-/-- Elementary data for a fixed minor gives strict data for the same selected
-relation rows. -/
-@[stacks 07EZ "selected elementary data gives selected strict data"]
-theorem IsElementaryFor.isStrictlyFor
-    {P : Presentation R A ι σ} {a : A}
-    {cols : Fin c ↪ ι} {rows : Fin c ↪ σ}
-    (h : P.IsElementaryFor a cols rows) : P.IsStrictlyFor a rows := sorry
-
 end Algebra.Presentation

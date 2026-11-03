@@ -54,46 +54,13 @@ theorem relativeInertia.p.map (F : X ⥤ᵇ Y)
     {A B : (relativeInertia F).obj} (φ : A ⟶ B) :
     (relativeInertia F).p.map φ = X.p.map (CategoryTheory.RelativeInertia.hom φ) := rfl
 
-/-- The total category of based absolute inertia is the neutral self-relative-inertia category,
-so its chosen automorphisms are precisely those vertical over the base. -/
-@[simp, stacks 034I "based absolute-inertia total category"]
-theorem inertia.obj (X : BasedCategory.{vX, uX} C) :
-    (inertia X).obj = CategoryTheory.RelativeInertia X.p := rfl
 /- Proof strategy: unfold `inertia`, `relativeInertia`, `BasedCategory.toBase`, and the neutral
 relative-inertia specialization. -/
 
-/-- The absolute-inertia projection is the self-relative-inertia projection of `X.p`. -/
-@[simp, stacks 034I "based absolute-inertia projection"]
-theorem inertia.p (X : BasedCategory.{vX, uX} C) :
-    (inertia X).p = CategoryTheory.RelativeInertia.projection X.p X.p := rfl
 /- Proof strategy: unfold `inertia`, `relativeInertia`, and `BasedCategory.toBase`. -/
 
-/-- The based absolute-inertia projection sends an object to the base of its underlying object. -/
-@[simp, stacks 034I "based absolute-inertia projection on objects"]
-theorem inertia.p.obj (X : BasedCategory.{vX, uX} C) (A : (inertia X).obj) :
-    (inertia X).p.obj A = X.p.obj A.obj := rfl
-
-/-- The based absolute-inertia projection sends an arrow to the base of its underlying inertia
-arrow. -/
-@[simp, stacks 034I "based absolute-inertia projection on arrows"]
-theorem inertia.p.map (X : BasedCategory.{vX, uX} C)
-    {A B : (inertia X).obj} (φ : A ⟶ B) :
-    (inertia X).p.map φ = X.p.map (CategoryTheory.RelativeInertia.hom φ) := rfl
-
-/-- The underlying functor of the based relative-inertia structure map is the neutral forgetful
-functor. -/
-@[simp, stacks 042H "based relative-inertia forgetful functor"]
-theorem RelativeInertia.forget.toFunctor (F : X ⥤ᵇ Y) :
-    (RelativeInertia.forget F).toFunctor =
-      CategoryTheory.RelativeInertia.forget F.toFunctor := rfl
 /- Proof strategy: unfold `RelativeInertia.forget`. -/
 
-/-- The underlying functor of the absolute-inertia structure map is the corresponding neutral
-relative-inertia forgetful functor. -/
-@[simp, stacks 042H "based absolute-inertia forgetful functor"]
-theorem Inertia.forget.toFunctor (X : BasedCategory.{vX, uX} C) :
-    (Inertia.forget X).toFunctor =
-      CategoryTheory.RelativeInertia.forget X.toBase.toFunctor := rfl
 /- Proof strategy: unfold `Inertia.forget` and `RelativeInertia.forget`. -/
 
 end BasedCategory

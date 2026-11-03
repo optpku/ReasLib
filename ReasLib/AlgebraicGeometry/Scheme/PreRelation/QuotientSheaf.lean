@@ -28,36 +28,6 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.PreRelation
 
-/-- The Type-valued sheafification of a pre-relation's quotient presheaf on the big étale site. -/
-noncomputable def smallEtaleQuotientSheaf {S : Scheme.{u}} {U : Over S} (P : PreRelation U) :
-    Sheaf (Scheme.etaleTopology.over S) (Type u) :=
-  ⟨EtaleSheafification.sheafify P.quotientPresheaf,
-    EtaleSheafification.isSheaf P.quotientPresheaf⟩
-
-/-- The canonical map from the quotient presheaf to its Type-valued étale sheafification. -/
-noncomputable def toSmallEtaleQuotientSheaf {S : Scheme.{u}} {U : Over S}
-    (P : PreRelation U) : P.quotientPresheaf ⟶ P.smallEtaleQuotientSheaf.obj :=
-  EtaleSheafification.toSheafify P.quotientPresheaf
-
-/-- The quotient projection into the Type-valued étale sheafification. -/
-noncomputable def smallEtaleQuotientSheafMk {S : Scheme.{u}} {U : Over S}
-    (P : PreRelation U) : yoneda.obj U ⟶ P.smallEtaleQuotientSheaf.obj :=
-  P.quotientMk ≫ P.toSmallEtaleQuotientSheaf
-
-/-- The Type-valued quotient sheaf satisfies étale descent. -/
-theorem smallEtaleQuotientSheaf_isSheaf {S : Scheme.{u}} {U : Over S}
-    (P : PreRelation U) :
-    Presheaf.IsSheaf (Scheme.etaleTopology.over S) P.smallEtaleQuotientSheaf.obj :=
-  P.smallEtaleQuotientSheaf.property
-
-/-- The Type-valued quotient sheaf has the universal property of étale sheafification. -/
-theorem smallEtaleQuotientSheaf_universal {S : Scheme.{u}} {U : Over S}
-    (P : PreRelation U) (G : Sheaf (Scheme.etaleTopology.over S) (Type u))
-    (η : P.quotientPresheaf ⟶ G.obj) :
-    ∃! θ : P.smallEtaleQuotientSheaf.obj ⟶ G.obj,
-      P.toSmallEtaleQuotientSheaf ≫ θ = η :=
-  EtaleSheafification.universal P.quotientPresheaf G η
-
 /-- The quotient sheaf of a scheme pre-relation for a Grothendieck topology on schemes over the
 base. Its values are raised one universe before sheafification. -/
 noncomputable def quotientSheaf {S : Scheme.{u}} {U : Over S}
@@ -143,59 +113,6 @@ theorem quotientMap_app {S : Scheme.{u}} {U T : Over S}
     ((CategoryTheory.toSheafify J
       (P.quotientPresheaf ⋙ CategoryTheory.uliftFunctor.{u + 1, u})).app (op T))
     hmap
-
-/-- The quotient map identifies the source and target maps of the pre-relation. -/
-theorem quotientMap_s_eq_t {S : Scheme.{u}} {U : Over S}
-    (J : GrothendieckTopology (Over S)) [J.Subcanonical] (P : PreRelation U) :
-    J.uliftYoneda.{u + 1}.map P.s ≫ P.quotientMap J =
-      J.uliftYoneda.{u + 1}.map P.t ≫ P.quotientMap J := by
-  apply J.uliftYonedaEquiv.injective
-  change (P.quotientMap J).hom.app (op P.left) (ULift.up P.s) =
-      (P.quotientMap J).hom.app (op P.left) (ULift.up P.t)
-  rw [quotientMap_app, quotientMap_app]
-  change
-    (CategoryTheory.toSheafify J
-      (P.quotientPresheaf ⋙ CategoryTheory.uliftFunctor.{u + 1, u})).app (op P.left)
-        (ULift.up (Quot.mk (P.pointRel P.left) P.s)) =
-      (CategoryTheory.toSheafify J
-        (P.quotientPresheaf ⋙ CategoryTheory.uliftFunctor.{u + 1, u})).app (op P.left)
-          (ULift.up (Quot.mk (P.pointRel P.left) P.t))
-  have hrel : P.pointRel P.left P.t P.s := by
-    rw [P.pointRel_iff]
-    exact ⟨𝟙 P.left, by simp, by simp⟩
-  have hquot :
-      ULift.up (Quot.mk (P.pointRel P.left) P.t) =
-        ULift.up (Quot.mk (P.pointRel P.left) P.s) :=
-    congrArg ULift.up (Quot.sound hrel)
-  exact congrArg
-    ((CategoryTheory.toSheafify J
-      (P.quotientPresheaf ⋙ CategoryTheory.uliftFunctor.{u + 1, u})).app (op P.left))
-    hquot.symm
-
-/-- The represented pre-relation maps canonically to the kernel pair of the quotient map. -/
-noncomputable def relationToKernelPair {S : Scheme.{u}} {U : Over S}
-    (J : GrothendieckTopology (Over S)) [J.Subcanonical] (P : PreRelation U) :
-    J.uliftYoneda.{u + 1}.obj P.left ⟶ pullback (P.quotientMap J) (P.quotientMap J) :=
-  pullback.lift (J.uliftYoneda.{u + 1}.map P.s) (J.uliftYoneda.{u + 1}.map P.t)
-    (P.quotientMap_s_eq_t J)
-
-/-- The first projection of `relationToKernelPair` is represented by `P.s`. -/
-theorem relationToKernelPair_fst {S : Scheme.{u}} {U : Over S}
-    (J : GrothendieckTopology (Over S)) [J.Subcanonical] (P : PreRelation U) :
-    P.relationToKernelPair J ≫ pullback.fst (P.quotientMap J) (P.quotientMap J) =
-      J.uliftYoneda.{u + 1}.map P.s := by
-  simpa [relationToKernelPair] using
-    (pullback.lift_fst (J.uliftYoneda.{u + 1}.map P.s) (J.uliftYoneda.{u + 1}.map P.t)
-      (P.quotientMap_s_eq_t J))
-
-/-- The second projection of `relationToKernelPair` is represented by `P.t`. -/
-theorem relationToKernelPair_snd {S : Scheme.{u}} {U : Over S}
-    (J : GrothendieckTopology (Over S)) [J.Subcanonical] (P : PreRelation U) :
-    P.relationToKernelPair J ≫ pullback.snd (P.quotientMap J) (P.quotientMap J) =
-      J.uliftYoneda.{u + 1}.map P.t := by
-  simpa [relationToKernelPair] using
-    (pullback.lift_snd (J.uliftYoneda.{u + 1}.map P.s) (J.uliftYoneda.{u + 1}.map P.t)
-      (P.quotientMap_s_eq_t J))
 
 /-- The sheafification unit commutes with restriction of quotient-presheaf sections. -/
 private lemma quotientSheafMap_apply_toSheafify {S : Scheme.{u}} {U T T' : Over S}

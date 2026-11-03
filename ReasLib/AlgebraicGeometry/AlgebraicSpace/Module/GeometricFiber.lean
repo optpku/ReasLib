@@ -52,28 +52,4 @@ theorem geometricFiberPoint_hom (f : X ⟶ Y) (xbar : GeometricPoint X) :
         exact (Category.id_comp _).symm) :=
   rfl
 
-/-- The étale local ring of the geometric fibre at the induced geometric point. -/
-abbrev geometricFiberRing (f : X ⟶ Y) (xbar : GeometricPoint X) :=
-  etaleLocalRing (fieldFiber f (xbar.map f).toFieldValuedPoint)
-    (geometricFiberPoint f xbar)
-
-/-- The geometric-fibre ring is the étale local ring at the induced geometric point. -/
-theorem geometricFiberRing_eq (f : X ⟶ Y) (xbar : GeometricPoint X) :
-    geometricFiberRing f xbar =
-      etaleLocalRing (fieldFiber f (xbar.map f).toFieldValuedPoint)
-        (geometricFiberPoint f xbar) :=
-  rfl
-
-/-- The stalk at the induced geometric point of the module pulled back to the geometric fibre. -/
-abbrev geometricFiberStalk (F : X.Modules) (f : X ⟶ Y) (xbar : GeometricPoint X) :=
-  stalkModuleCat (geometricFiberPoint f xbar)
-    ((pullback (fieldFiberι f (xbar.map f).toFieldValuedPoint)).obj F)
-
-/-- The geometric-fibre stalk is the module stalk of the pullback along the fibre projection. -/
-theorem geometricFiberStalk_eq (F : X.Modules) (f : X ⟶ Y) (xbar : GeometricPoint X) :
-    geometricFiberStalk F f xbar =
-      stalkModuleCat (geometricFiberPoint f xbar)
-        ((pullback (fieldFiberι f (xbar.map f).toFieldValuedPoint)).obj F) :=
-  rfl
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

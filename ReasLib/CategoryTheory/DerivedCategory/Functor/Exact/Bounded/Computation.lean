@@ -33,33 +33,9 @@ namespace Plus
 
 namespace functor
 
-/-- The underlying object of the bounded-below restriction is the image under
-the ambient exact derived functor. -/
-@[simp, stacks 015F "bounded-below exact derived functor object computation"]
-theorem obj_obj (F : A ⥤ₑ B) (X : DerivedCategory.Plus A) :
-    ((functor F).obj X).obj = F.mapDerivedCategory.obj X.obj := sorry
-
-/-- The underlying morphism of the bounded-below restriction is the image
-under the ambient exact derived functor. -/
-@[simp, stacks 015F "bounded-below exact derived functor map computation"]
-theorem map_hom (F : A ⥤ₑ B) {X Y : DerivedCategory.Plus A} (f : X ⟶ Y) :
-    ((functor F).map f).hom = F.mapDerivedCategory.map f.hom := sorry
-
 end functor
 
 namespace compιIso
-
-/-- The forward inclusion-comparison component for the bounded-below
-restriction is the identity. -/
-@[simp, stacks 015F "bounded-below exact derived inclusion comparison hom component"]
-theorem hom_app (F : A ⥤ₑ B) (X : DerivedCategory.Plus A) :
-    (compιIso F).hom.app X = 𝟙 (F.mapDerivedCategory.obj X.obj) := sorry
-
-/-- The inverse inclusion-comparison component for the bounded-below
-restriction is the identity. -/
-@[simp, stacks 015F "bounded-below exact derived inclusion comparison inverse component"]
-theorem inv_app (F : A ⥤ₑ B) (X : DerivedCategory.Plus A) :
-    (compιIso F).inv.app X = 𝟙 (F.mapDerivedCategory.obj X.obj) := sorry
 
 end compιIso
 
@@ -69,33 +45,9 @@ namespace Minus
 
 namespace functor
 
-/-- The underlying object of the bounded-above restriction is the image under
-the ambient exact derived functor. -/
-@[simp, stacks 015F "bounded-above exact derived functor object computation"]
-theorem obj_obj (F : A ⥤ₑ B) (X : DerivedCategory.Minus A) :
-    ((functor F).obj X).obj = F.mapDerivedCategory.obj X.obj := sorry
-
-/-- The underlying morphism of the bounded-above restriction is the image
-under the ambient exact derived functor. -/
-@[simp, stacks 015F "bounded-above exact derived functor map computation"]
-theorem map_hom (F : A ⥤ₑ B) {X Y : DerivedCategory.Minus A} (f : X ⟶ Y) :
-    ((functor F).map f).hom = F.mapDerivedCategory.map f.hom := sorry
-
 end functor
 
 namespace compιIso
-
-/-- The forward inclusion-comparison component for the bounded-above
-restriction is the identity. -/
-@[simp, stacks 015F "bounded-above exact derived inclusion comparison hom component"]
-theorem hom_app (F : A ⥤ₑ B) (X : DerivedCategory.Minus A) :
-    (compιIso F).hom.app X = 𝟙 (F.mapDerivedCategory.obj X.obj) := sorry
-
-/-- The inverse inclusion-comparison component for the bounded-above
-restriction is the identity. -/
-@[simp, stacks 015F "bounded-above exact derived inclusion comparison inverse component"]
-theorem inv_app (F : A ⥤ₑ B) (X : DerivedCategory.Minus A) :
-    (compιIso F).inv.app X = 𝟙 (F.mapDerivedCategory.obj X.obj) := sorry
 
 end compιIso
 
@@ -105,33 +57,9 @@ namespace Bounded
 
 namespace functor
 
-/-- The underlying object of the bounded restriction is the image under the
-ambient exact derived functor. -/
-@[simp, stacks 015F "bounded exact derived functor object computation"]
-theorem obj_obj (F : A ⥤ₑ B) (X : DerivedCategory.Bounded A) :
-    ((functor F).obj X).obj = F.mapDerivedCategory.obj X.obj := sorry
-
-/-- The underlying morphism of the bounded restriction is the image under the
-ambient exact derived functor. -/
-@[simp, stacks 015F "bounded exact derived functor map computation"]
-theorem map_hom (F : A ⥤ₑ B) {X Y : DerivedCategory.Bounded A} (f : X ⟶ Y) :
-    ((functor F).map f).hom = F.mapDerivedCategory.map f.hom := sorry
-
 end functor
 
 namespace compιIso
-
-/-- The forward inclusion-comparison component for the bounded restriction is
-the identity. -/
-@[simp, stacks 015F "bounded exact derived inclusion comparison hom component"]
-theorem hom_app (F : A ⥤ₑ B) (X : DerivedCategory.Bounded A) :
-    (compιIso F).hom.app X = 𝟙 (F.mapDerivedCategory.obj X.obj) := sorry
-
-/-- The inverse inclusion-comparison component for the bounded restriction is
-the identity. -/
-@[simp, stacks 015F "bounded exact derived inclusion comparison inverse component"]
-theorem inv_app (F : A ⥤ₑ B) (X : DerivedCategory.Bounded A) :
-    (compιIso F).inv.app X = 𝟙 (F.mapDerivedCategory.obj X.obj) := sorry
 
 end compιIso
 

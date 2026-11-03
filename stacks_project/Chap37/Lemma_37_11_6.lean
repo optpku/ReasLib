@@ -18,5 +18,4 @@ variable [IsAffine X] [IsAffine S]
 
 /- Lemma 37.11.6: For a morphism of affine schemes, formal smoothness is equivalent
 to formal smoothness of the induced map on global sections. -/
-@[stacks 02H4] #check (AlgebraicGeometry.FormallySmooth.iff_of_isAffine (f := f) :
-  FormallySmooth f ↔ f.appTop.hom.FormallySmooth)
+

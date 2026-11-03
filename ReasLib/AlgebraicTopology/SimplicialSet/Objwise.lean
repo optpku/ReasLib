@@ -29,12 +29,6 @@ universe u
 
 namespace SSet
 
-/-- A simplicial set with a vertex has a simplex in every simplicial degree. This is the named
-term-level form of mathlib's degreewise nonemptiness instance. -/
-@[stacks 017I "degreewise nonemptiness from a vertex"]
-theorem Nonempty.obj (U : SSet.{u}) [U.Nonempty]
-    (Delta : SimplexCategoryᵒᵖ) : _root_.Nonempty (U.obj Delta) := sorry
-
 namespace Finite
 
 /-- A finite simplicial set is objectwise finite. -/
@@ -46,22 +40,9 @@ end Finite
 
 namespace ObjFinite
 
-/-- The tensor product of objectwise finite simplicial sets is objectwise finite. -/
-@[stacks 017I "objectwise finite simplicial-set tensor"]
-instance tensor (U V : SSet.{u}) [U.ObjFinite] [V.ObjFinite] : (U ⊗ V).ObjFinite := sorry
-
 end ObjFinite
 
 namespace Nonempty
-
-/-- A simplicial set with a vertex is objectwise nonempty. This is a theorem rather than an
-instance to avoid a cycle with evaluation of `Functor.ObjNonempty` in degree zero. -/
-@[stacks 017E "nonempty simplicial sets are objectwise nonempty"]
-theorem objNonempty (U : SSet.{u}) [U.Nonempty] : U.ObjNonempty := sorry
-
-/-- The tensor product of nonempty simplicial sets is nonempty. -/
-@[stacks 017I "nonempty simplicial-set tensor"]
-instance tensor (U V : SSet.{u}) [U.Nonempty] [V.Nonempty] : (U ⊗ V).Nonempty := sorry
 
 end Nonempty
 

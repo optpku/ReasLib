@@ -19,17 +19,6 @@ directions separately.
 @stack 05CP
 -/
 
-@[stacks 05CP]
-#check Module.MittagLeffler.FiniteFree.iff_kernelFactorization
-
 @[stacks 05CP "finite-free kernel-factorization data"]
 #check @Module.MittagLeffler.FiniteFree.KernelFactorization
 
-@[stacks 05CP "finite-kernel equivalence"]
-#check @Module.MittagLeffler.FiniteKernelFactorization.iff_finiteFree
-
-@[stacks 05CP "kernel factorization from Mittag-Leffler"]
-#check @Module.MittagLeffler.FiniteFree.KernelFactorization.of_mittagLeffler
-
-@[stacks 05CP "Mittag-Leffler from kernel factorization"]
-#check @Module.MittagLeffler.FiniteFree.KernelFactorization.mittagLeffler

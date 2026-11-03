@@ -28,7 +28,4 @@ ReasLib.  This source file keeps the textbook grouping as a recall block.
 -- over Nagata rings are Nagata.
 @[stacks 0335]
 #check @NagataRing.instOfField
-#check @IsCompleteLocalRing.nagataRing
-#check @NagataRing.instOfDedekindDomainCharZero
-#check @NagataRing.of_finiteType
-#check (inferInstance : NagataRing ℤ)
+

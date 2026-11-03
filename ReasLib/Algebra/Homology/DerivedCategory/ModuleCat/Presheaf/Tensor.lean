@@ -35,17 +35,4 @@ variable {C : Type u} [Category.{v} C]
 variable (B : Type w) [CommRing B]
 variable [HasDerivedCategory.{q} (Presheaf C B)]
 
-/-- Module-valued presheaves admit the canonical fixed-left and fixed-right unbounded derived
-tensor functors. -/
-@[stacks 06YU "module-presheaf derived tensor"]
-instance hasDerivedTensor :
-    DerivedCategory.DerivedTensor.Has (C := Presheaf C B) := sorry
-
-/-- The pointwise tensor bifunctor on module-valued presheaves admits a canonical total left
-derived bifunctor in both variables. -/
-@[stacks 06YU "module-presheaf two-variable derived tensor"]
-instance hasDerivedTensorBifunctor :
-    DerivedCategory.DerivedTensor.Bifunctor.Has
-      (C := Presheaf C B) := sorry
-
 end ModuleCat.Presheaf

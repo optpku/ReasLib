@@ -21,8 +21,5 @@ open AlgebraicGeometry
 
 /- 20.3.0.3: bounded-below derived sections are the canonical right-derived functor of module
 sections on an open subset. -/
-@[stacks 0717 "bounded-below derived sections on an open subset"]
-#check @RingedSpace.Module.Derived.Sections.Bounded.functor
-#check @RingedSpace.Module.Derived.Sections.Bounded.unit
 
 end

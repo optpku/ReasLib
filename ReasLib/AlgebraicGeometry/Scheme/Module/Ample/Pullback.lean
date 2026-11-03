@@ -29,13 +29,6 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 namespace IsAmple
 
-/-- Pullback of an ample invertible module along an embedding is ample if either the morphism or
-its source is quasi-compact. -/
-theorem pullback_of_isEmbedding
-    {X X' : Scheme.{u}} {L : X.Modules} [Invertible L] (hL : IsAmple L)
-    (i : X' ⟶ X) (hi : IsEmbedding i) (hcompact : QuasiCompact i ∨ CompactSpace X') :
-    IsAmple ((Scheme.Modules.pullback i).obj L) := sorry
-
 end IsAmple
 
 end AlgebraicGeometry.Scheme.Modules

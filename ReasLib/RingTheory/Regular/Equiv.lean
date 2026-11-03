@@ -27,36 +27,10 @@ universe u v w x
 variable {A : Type u} {B : Type v} {A' : Type w} {B' : Type x}
 variable [CommRing A] [CommRing B] [CommRing A'] [CommRing B']
 
-/-- Regularity is transported across a commuting square of ring equivalences. -/
-@[stacks 07BZ "regularity under a square of ring equivalences"]
-theorem of_ringEquiv {f : A →+* B} {f' : A' →+* B'}
-    (eA : A ≃+* A') (eB : B ≃+* B')
-    (hcomm : ∀ a : A, eB (f a) = f' (eA a)) (hf : f.Regular) :
-    f'.Regular := sorry
-
-/-- Regularity is invariant under a commuting square of ring equivalences. -/
-theorem ringEquiv_iff {f : A →+* B} {f' : A' →+* B'}
-    (eA : A ≃+* A') (eB : B ≃+* B')
-    (hcomm : ∀ a : A, eB (f a) = f' (eA a)) :
-    f.Regular ↔ f'.Regular := sorry
-
-/-- Postcomposition with a ring equivalence preserves regularity. -/
-theorem comp_equiv {f : A →+* B} (hf : f.Regular) (e : B ≃+* B') :
-    (e.toRingHom.comp f).Regular := sorry
-
-/-- Precomposition with a ring equivalence preserves regularity. -/
-theorem equiv_comp (e : A' ≃+* A) {f : A →+* B} (hf : f.Regular) :
-    (f.comp e.toRingHom).Regular := sorry
-
 end RingHom.Regular
 
 namespace RingEquiv
 
 universe u v
-
-/-- Every ring equivalence is a regular ring map. -/
-@[stacks 07BZ "ring equivalences are regular"]
-instance instRegular {A : Type u} {B : Type v} [CommRing A] [CommRing B]
-    (e : A ≃+* B) : e.toRingHom.Regular := sorry
 
 end RingEquiv

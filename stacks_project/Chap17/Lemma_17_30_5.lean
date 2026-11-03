@@ -13,5 +13,4 @@ import StacksCheckRecall
 
 /- Lemma 17.30.5 (0G3Z): each relative de Rham differential of a morphism of ringed spaces is a
 differential operator of order at most one. -/
-@[stacks 0G3Z]
-#check @AlgebraicGeometry.RingedSpace.DeRham.d_isOrderOne
+

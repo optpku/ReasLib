@@ -39,21 +39,10 @@ namespace IsTermwiseFinitePresentation
 
 variable {K : HomologicalComplex (ModuleCat R) c}
 
-/-- Stacks `058R`: a specified component of a termwise finitely presented complex is finitely presented. -/
-@[stacks 0E1U "finite-presentation components of termwise finite-presentation complexes"]
-theorem finitePresentation
-    (hK : K.IsTermwiseFinitePresentation) (i : ι) :
-    Module.FinitePresentation R (K.X i) := sorry
 /- Proof strategy: specialize the defining degreewise predicate at `i`. -/
 
 end IsTermwiseFinitePresentation
 
-/-- Stacks `058R`: termwise finite presentation unfolds degreewise. -/
-@[stacks 0E1U "degreewise termwise finite-presentation criterion"]
-theorem isTermwiseFinitePresentation_iff
-    (K : HomologicalComplex (ModuleCat R) c) :
-    K.IsTermwiseFinitePresentation ↔
-      ∀ i : ι, Module.FinitePresentation R (K.X i) := sorry
 /- Proof strategy: unfold `HomologicalComplex.IsTermwiseFinitePresentation` and use the identity
 implications in the two directions. -/
 

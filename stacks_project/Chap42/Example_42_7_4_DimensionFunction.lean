@@ -16,11 +16,3 @@ universe u
   (S : AlgebraicGeometry.Scheme.{u}) →
     [AlgebraicGeometry.Scheme.CohenMacaulay S] → S → ℤ)
 
-#check (AlgebraicGeometry.Scheme.CohenMacaulay.dimensionFunction_apply :
-  ∀ (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.Scheme.CohenMacaulay S] (s : S),
-    AlgebraicGeometry.Scheme.CohenMacaulay.dimensionFunction S s =
-      -(((ringKrullDim (S.presheaf.stalk s)).unbotD 0).toNat : ℤ))
-
-#check (AlgebraicGeometry.Scheme.CohenMacaulay.instIsDimensionFunction :
-  ∀ (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.Scheme.CohenMacaulay S],
-    IsDimensionFunction (AlgebraicGeometry.Scheme.CohenMacaulay.dimensionFunction S))

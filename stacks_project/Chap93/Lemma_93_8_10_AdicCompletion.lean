@@ -24,7 +24,3 @@ universe u
 variable (Λ k : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
 
-#check (FlatAlgebraCat.adicCompletionBasedFunctor Λ k :
-  ∀ (P : Type u) [CommRing P] [Algebra k P] [IsNoetherianRing P] (J : Ideal P),
-    BasedCategory.ofFunctor (FlatAlgebraCat.deformationForget Λ k P) ⥤ᵇ
-      BasedCategory.ofFunctor (FlatAlgebraCat.deformationForget Λ k (AdicCompletion J P)))

@@ -25,17 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Hom
 
-/-- A morphism of algebraic spaces has integral geometric fibres if the fibre over
-every geometric point of the target is integral. -/
-@[mk_iff]
-class HasIntegralGeometricFibres {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) : Prop where
-  /-- The geometric fibre over every geometric point of the target is integral. -/
-  isIntegral_geometricFiber (ybar : GeometricPoint Y) :
-    IsIntegral (fieldFiber f ybar.toFieldValuedPoint)
-
-/-- The identity morphism of an algebraic space has integral geometric fibres. -/
-instance instHasIntegralGeometricFibres_id {S : Scheme.{u}} {X : AlgebraicSpace S} :
-    HasIntegralGeometricFibres (𝟙 X) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Hom

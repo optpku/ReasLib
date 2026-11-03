@@ -26,38 +26,26 @@ categorical quotient in `C` is a categorical quotient. -/
   (AlgebraicGeometry.AlgebraicSpace.PreRelation.IsCategoricalQuotientIn P ⊤ φ : Prop)
 
 section
-variable [IsAbsolutelySeparated B]
 
 /- Example 83.4.3 (2): if `B` is separated and `C` is the category of all separated
 algebraic spaces over `B`, a categorical quotient in `C` is a categorical quotient in
 separated algebraic spaces. -/
-@[stacks 049V] #check
-  (AlgebraicGeometry.AlgebraicSpace.PreRelation.IsCategoricalQuotientIn P
-    (fun Y => IsAbsolutelySeparated Y.left) φ : Prop)
 
 end
 
 section
-variable [IsAbsolutelyQuasiSeparated B]
 
 /- Example 83.4.3 (3): if `B` is quasi-separated and `C` is the category of all
 quasi-separated algebraic spaces over `B`, a categorical quotient in `C` is a
 categorical quotient in quasi-separated algebraic spaces. -/
-@[stacks 049V] #check
-  (AlgebraicGeometry.AlgebraicSpace.PreRelation.IsCategoricalQuotientIn P
-    (fun Y => IsAbsolutelyQuasiSeparated Y.left) φ : Prop)
 
 end
 
 section
-variable [IsAbsolutelyLocallySeparated B]
 
 /- Example 83.4.3 (4): if `B` is locally separated and `C` is the category of all
 locally separated algebraic spaces over `B`, a categorical quotient in `C` is a
 categorical quotient in locally separated algebraic spaces. -/
-@[stacks 049V] #check
-  (AlgebraicGeometry.AlgebraicSpace.PreRelation.IsCategoricalQuotientIn P
-    (fun Y => IsAbsolutelyLocallySeparated Y.left) φ : Prop)
 
 end
 

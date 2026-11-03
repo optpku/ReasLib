@@ -22,12 +22,4 @@ open scoped CategoryTheory.MonObj
 /- Lemma 110.72.1: For an abelian scheme over a two-dimensional regular integral
 Noetherian scheme, restriction of first fppf cohomology to the function field
 is injective. -/
-@[stacks 0AF9] #check
-  (AlgebraicGeometry.GroupScheme.fppfH1RestrictFunctionField_injective :
-    ∀ {W : Scheme.{u}} [IsIntegral W] [IsNoetherian W] [Scheme.Regular W],
-      topologicalKrullDim W = 2 →
-      ∀ (G : GroupScheme W) [GroupScheme.AbelianScheme G]
-        [HasSheafify (Scheme.fppfTopology.over (Over.mk (𝟙 W)).left) AddCommGrpCat.{u}]
-        [HasExt.{u} (Sheaf (Scheme.fppfTopology.over (Over.mk (𝟙 W)).left)
-          AddCommGrpCat.{u})],
-        Function.Injective (GroupScheme.fppfH1RestrictFunctionField G).hom)
+

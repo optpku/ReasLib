@@ -40,22 +40,4 @@ noncomputable def stalkGaloisAction
     (⟨geometricPointFiberMap s σ⟩ :
       Scheme.pointSmallEtale s ⟶ Scheme.pointSmallEtale s)).app F
 
-/-- The induced stalk endomorphism sends a canonical generator to the generator
-whose pointed lift is transformed by the geometric-point automorphism. -/
-theorem stalkGaloisAction_on_generator
-    (s : Spec (.of Ω) ⟶ S) (σ : Over.mk s ≅ Over.mk s)
-    (F : S.Etaleᵒᵖ ⥤ Type u) (U : S.Etale)
-    (u : (Scheme.pointSmallEtale s).fiber.obj U) (t : F.obj (op U)) :
-    stalkGaloisAction s σ F
-        ((Scheme.pointSmallEtale s).toPresheafFiber U u F t) =
-      (Scheme.pointSmallEtale s).toPresheafFiber U
-        ((geometricPointFiberMap s σ).app U u) F t := sorry
-
-/-- The underlying scheme map of the transformed pointed lift is the composite
-of the automorphism's underlying map with the original lift. -/
-theorem geometricPointFiberMap_app_left
-    (s : Spec (.of Ω) ⟶ S) (σ : Over.mk s ≅ Over.mk s)
-    (U : S.Etale) (u : (Scheme.pointSmallEtale s).fiber.obj U) :
-    ((geometricPointFiberMap s σ).app U u).left = σ.hom.left ≫ u.left := sorry
-
 end AlgebraicGeometry.Scheme.Etale

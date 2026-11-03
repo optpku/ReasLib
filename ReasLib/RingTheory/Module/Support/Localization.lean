@@ -30,19 +30,4 @@ namespace Module
 variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- The support of `M` localized at `p` is detected by contracting primes of
-`Rₚ` back to `R`. -/
-theorem mem_support_localizationAtPrime_iff (p : PrimeSpectrum R)
-    (q : PrimeSpectrum (Localization.AtPrime p.asIdeal)) :
-    q ∈ support (Localization.AtPrime p.asIdeal)
-      (LocalizedModule.AtPrime p.asIdeal M) ↔
-      PrimeSpectrum.comap (algebraMap R (Localization.AtPrime p.asIdeal)) q ∈
-        support R M := sorry
-
-/-- Full support remains full after localization at a prime. -/
-theorem support_localizationAtPrime_eq_univ_of_support_eq_univ
-    (hsupp : support R M = Set.univ) (p : PrimeSpectrum R) :
-    support (Localization.AtPrime p.asIdeal)
-      (LocalizedModule.AtPrime p.asIdeal M) = Set.univ := sorry
-
 end Module

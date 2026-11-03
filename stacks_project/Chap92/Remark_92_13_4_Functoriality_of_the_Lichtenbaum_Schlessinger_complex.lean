@@ -32,41 +32,6 @@ functoriality in the derived category.
 /-!
 Remark 92.13.4 (Functoriality of the Lichtenbaum-Schlessinger complex)
 -/
-@[stacks 09D7]
-#check (Algebra.Presentation.LichtenbaumSchlessinger.map :
-  ∀ {A B A' B' ι ι' σ τ : Type u}
-    [CommRing A] [CommRing B] [CommRing A'] [CommRing B']
-    [Algebra A B] [Algebra A' B'] [Algebra A A'] [Algebra B B'] [Algebra A B']
-    [IsScalarTower A A' B'] [IsScalarTower A B B']
-    (P : Algebra.Presentation A B ι σ)
-    (P' : Algebra.Presentation A' B' ι' (σ ⊕ τ))
-    (f : P.toExtension.Hom P'.toExtension)
-    (h_rel : ∀ t, f.toRingHom (P.relation t) = P'.relation (Sum.inl t)),
-    ((ModuleCat.extendScalars (algebraMap B B')).mapHomologicalComplex
-      (ComplexShape.up ℤ)).obj (Algebra.Presentation.LichtenbaumSchlessinger.complex P) ⟶
-      Algebra.Presentation.LichtenbaumSchlessinger.complex P')
 
 /-! Remark 92.13.4 (Functoriality of the Lichtenbaum-Schlessinger complex) -/
-@[stacks 09D7]
-#check (Algebra.Presentation.LichtenbaumSchlessinger.comparison_commSq :
-  ∀ {A B A' B' ι ι' σ τ : Type u}
-    [CommRing A] [CommRing B] [CommRing A'] [CommRing B']
-    [Algebra A B] [Algebra A' B'] [Algebra A A'] [Algebra B B'] [Algebra A B']
-    [IsScalarTower A A' B'] [IsScalarTower A B B']
-    (P : Algebra.Presentation A B ι σ)
-    (P' : Algebra.Presentation A' B' ι' (σ ⊕ τ))
-    (f : P.toExtension.Hom P'.toExtension)
-    (h_rel : ∀ t, f.toRingHom (P.relation t) = P'.relation (Sum.inl t)),
-    CommSq
-      (DerivedCategory.Q.map
-        (((ModuleCat.extendScalars (algebraMap B B')).mapHomologicalComplex
-          (ComplexShape.up ℤ)).map
-          (Algebra.Presentation.LichtenbaumSchlessinger.toComplex P)))
-      (DerivedCategory.Q.map
-        (Algebra.CotangentComplex.map (algebraMap A B) (algebraMap A' B')
-          (algebraMap A A') (algebraMap B B')
-            (Algebra.Presentation.LichtenbaumSchlessinger.algebraMap_comp)))
-      (DerivedCategory.Q.map
-        (Algebra.Presentation.LichtenbaumSchlessinger.map P P' f h_rel))
-      (DerivedCategory.Q.map
-        (Algebra.Presentation.LichtenbaumSchlessinger.toComplex P')))
+

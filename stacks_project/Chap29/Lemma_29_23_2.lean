@@ -24,6 +24,4 @@ universe u
 
 /- Lemma 29.23.2 (2): a locally finitely presented morphism that lifts generalizations after
 every base change is universally open. -/
-@[stacks 01U1] #check (AlgebraicGeometry.universallyOpen_of_universallyGeneralizing :
-  ∀ {X S : Scheme.{u}} {f : X ⟶ S} [LocallyOfFinitePresentation f],
-    (topologically GeneralizingMap).universally f → UniversallyOpen f)
+

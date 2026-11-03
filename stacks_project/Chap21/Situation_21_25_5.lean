@@ -21,9 +21,6 @@ open CategoryTheory CategoryTheory.Limits
 
 namespace RingedSite.Hom
 
-@[stacks 0D6V] #check @BoundedCohomologyBasis
-@[stacks 0D6V] #check @PullbackBasis
-
 end RingedSite.Hom
 
 end

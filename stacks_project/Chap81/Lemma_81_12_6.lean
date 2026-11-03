@@ -31,11 +31,4 @@ universe u
 `V = obj.fst.left`, `V' = (overlap obj).left`, and `Y' = obj.snd.left` are
 quasi-affine is isomorphic to the image under `functor R' f` (81.12.0.1) of a
 separated algebraic space `Y` over `X = space R`. -/
-@[stacks 0F9U] #check
-  (AlgebraicGeometry.AlgebraicSpace.BeauvilleLaszloGlueing.exists_separated_of_isQuasiAffine :
-    ∀ {R R' : Type u} [CommRing R] [CommRing R']
-    [Algebra R R'] (f : R) [IsBeauvilleLaszloGlueingPairAlong (algebraMap R R') f]
-    (obj : category R' f) [IsQuasiAffine obj.fst.left]
-    [IsQuasiAffine (overlap obj).left] [IsQuasiAffine obj.snd.left],
-    ∃ (Y : Over (space R)), AlgebraicSpace.Separated Y.hom ∧
-      Nonempty ((functor R' f).obj Y ≅ obj))
+

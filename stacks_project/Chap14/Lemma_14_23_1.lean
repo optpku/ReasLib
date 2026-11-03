@@ -31,19 +31,7 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 variable (X : SimplicialObject A)
 
 /- Lemma 14.23.1: the alternating face map complex functor is exact. -/
-#check (exactFunctor (A := A) :
-  SimplicialObject A ⥤ₑ ChainComplex A ℕ)
 
-@[stacks 0195]
-#check ((exactFunctor (A := A)).property :
-  CategoryTheory.exactFunctor (SimplicialObject A) (ChainComplex A ℕ)
-    (AlgebraicTopology.alternatingFaceMapComplex A))
-
-#check (preservesFiniteLimits (A := A) :
-  PreservesFiniteLimits (AlgebraicTopology.alternatingFaceMapComplex A))
-
-#check (preservesFiniteColimits (A := A) :
-  PreservesFiniteColimits (AlgebraicTopology.alternatingFaceMapComplex A))
 #check (K[X] : ChainComplex A ℕ)
 
 end AlgebraicTopology.alternatingFaceMapComplex

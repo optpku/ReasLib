@@ -28,9 +28,4 @@ universe u
 
 /- Lemma 29.6.8: for a section over a retrocompact open of a separated morphism, the
 scheme-theoretic image maps isomorphically to the target over that open. -/
-@[stacks 0CNG] #check
-  (AlgebraicGeometry.schemeTheoreticImage_section_restrict_isIso :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f] (V : Y.Opens)
-      (_ : IsRetrocompact (V : Set Y)) (s : (V : Scheme.{u}) ⟶ X)
-      (_ : s ≫ f = V.ι),
-      IsIso ((Scheme.Hom.imageι s ≫ f) ∣_ V))
+

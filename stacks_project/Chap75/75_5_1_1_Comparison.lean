@@ -21,5 +21,3 @@ universe u
 
 variable {S : Scheme.{u}} (X : AlgebraicSpace S)
 
-#check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.comparison X :
-  DerivedCategory (QCoh X) ⥤ DerivedQCoh X)

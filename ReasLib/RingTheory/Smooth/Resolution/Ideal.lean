@@ -71,37 +71,6 @@ def ofFactorisation (F : φ.Factorisation)
     (not_le : ¬ F.toTarget.singularIdealIn ≤ J) : Resolution φ J :=
   of (Factorisation.Finite.of F) singularIdeal_le not_le
 
-/-- Transport the singular-ideal comparison through a finite factorisation
-built directly from its two maps. -/
-theorem singularIdeal_le_ofMaps
-    {B : Type (max u v w)} [CommRing B] [Algebra R B]
-    [Algebra.FinitePresentation R B]
-    (f : A →ₐ[R] B) (g : B →ₐ[R] Λ) (hcomp : g.comp f = φ)
-    (hSing : φ.singularIdealIn ≤ g.singularIdealIn) :
-    φ.singularIdealIn ≤
-      (Factorisation.Finite.ofMaps f g hcomp).toTarget.singularIdealIn := sorry
-
-/-- Transport target-ideal avoidance through a finite factorisation built
-directly from its two maps. -/
-theorem not_le_ofMaps
-    {B : Type (max u v w)} [CommRing B] [Algebra R B]
-    [Algebra.FinitePresentation R B]
-    (f : A →ₐ[R] B) (g : B →ₐ[R] Λ) (hcomp : g.comp f = φ)
-    (hnot : ¬ g.singularIdealIn ≤ J) :
-    ¬ (Factorisation.Finite.ofMaps f g hcomp).toTarget.singularIdealIn ≤ J := sorry
-
-/-- Build a singular resolution directly from its midpoint maps and the two
-singular-ideal comparisons. -/
-noncomputable def ofMaps
-    {B : Type (max u v w)} [CommRing B] [Algebra R B]
-    [Algebra.FinitePresentation R B]
-    (f : A →ₐ[R] B) (g : B →ₐ[R] Λ) (hcomp : g.comp f = φ)
-    (hSing : φ.singularIdealIn ≤ g.singularIdealIn)
-    (hnot : ¬ g.singularIdealIn ≤ J) : Resolution φ J :=
-  of (Factorisation.Finite.ofMaps f g hcomp)
-    (singularIdeal_le_ofMaps f g hcomp hSing)
-    (not_le_ofMaps f g hcomp hnot)
-
 /-- Promote an avoiding factorisation once its singular ideal contains that
 of the original map. -/
 def ofAvoids (F : Avoids φ J)
@@ -109,45 +78,6 @@ def ofAvoids (F : Avoids φ J)
     Resolution φ J :=
   { toAvoids := F
     singularIdeal_le := singularIdeal_le }
-
-/-- The canonical source factorisation contains the transported singular ideal
-of the original map. -/
-theorem singularIdeal_le_initial [Algebra.FinitePresentation R A]
-    (φ : A →ₐ[R] Λ) :
-    φ.singularIdealIn ≤
-      (Factorisation.Finite.initial φ).toTarget.singularIdealIn := sorry
-
-/-- The canonical source factorisation avoids every ideal avoided by the
-original transported singular ideal. -/
-theorem not_le_initial [Algebra.FinitePresentation R A]
-    (φ : A →ₐ[R] Λ) (J : Ideal Λ)
-    (hnot : ¬ φ.singularIdealIn ≤ J) :
-    ¬ (Factorisation.Finite.initial φ).toTarget.singularIdealIn ≤ J := sorry
-
-/-- A finitely presented source gives a singular resolution along every ideal
-avoided by the original transported singular ideal. -/
-noncomputable def ofNotLe [Algebra.FinitePresentation R A]
-    (φ : A →ₐ[R] Λ) (J : Ideal Λ)
-    (hnot : ¬ φ.singularIdealIn ≤ J) : Resolution φ J :=
-  of (Factorisation.Finite.initial φ) (singularIdeal_le_initial φ)
-    (not_le_initial φ J hnot)
-
-/-- Avoidance is contravariant in the prescribed target ideal. -/
-theorem not_le_of_le (W : Resolution φ J) (hKJ : K ≤ J) :
-    ¬ W.toTarget.singularIdealIn ≤ K := sorry
-
-/-- Restrict a singular resolution to a smaller target ideal. -/
-def ofLE (W : Resolution φ J) (hKJ : K ≤ J) : Resolution φ K :=
-  of W.factorisation W.singularIdeal_le (W.not_le_of_le hKJ)
-
-/-- The finite presentation, triangle law, and two singular-ideal comparisons
-carried by a singular resolution. -/
-@[stacks 07F7 "singular resolution specification"]
-theorem spec (W : Resolution φ J) :
-    Algebra.FinitePresentation R W.mid ∧
-      W.toTarget.comp W.fromSource = φ ∧
-      φ.singularIdealIn ≤ W.toTarget.singularIdealIn ∧
-      ¬ W.toTarget.singularIdealIn ≤ J := sorry
 
 end Resolution
 

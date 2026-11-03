@@ -25,13 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An affine scheme étale over a decent algebraic space with finitely many
-irreducible components, viewed via `ofOver`, has finitely many irreducible
-components. -/
-theorem HasFiniteIrreducibleComponents.ofOver_etale {S : Scheme.{u}}
-    {Y : AlgebraicSpace S} [IsDecent Y] [HasFiniteIrreducibleComponents Y]
-    {V : Over S} [IsAffine V.left] (g : ofOver V ⟶ Y) [Etale g] :
-    HasFiniteIrreducibleComponents (ofOver V) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

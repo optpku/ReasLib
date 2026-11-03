@@ -34,38 +34,6 @@ isomorphic to `X` and all maps into that stage are eventually invertible. -/
 def IsEventuallyConstantWithValue (F : SequentialInverseSystem A) (X : A) : Prop :=
   ∃ n : ℕ, F.IsEventuallyConstantTo (op n) ∧ IsIsomorphic (F.obj (op n)) X
 
-/-- On a sequential inverse system, eventual constancy at stage `N` is equivalent to
-invertibility of every transition map from a later stage to `N`. -/
-@[stacks 0D6T]
-theorem isEventuallyConstantTo_iff_transitionMap_isIso
-    (F : SequentialInverseSystem A) (N : ℕ) :
-    F.IsEventuallyConstantTo (op N) ↔
-      ∀ (n : ℕ) (hNn : N ≤ n), IsIso (F.transitionMap hNn) := sorry
-
-/-- An eventual value can be exhibited by a stage and invertible transition maps into it. -/
-@[stacks 0D6T]
-theorem isEventuallyConstantWithValue_of_transitionMap_isIso
-    (F : SequentialInverseSystem A) (X : A) (N : ℕ)
-    (hX : IsIsomorphic (F.obj (op N)) X)
-    (htransition : ∀ (n : ℕ) (hNn : N ≤ n), IsIso (F.transitionMap hNn)) :
-    F.IsEventuallyConstantWithValue X := sorry
-
-/-- An eventual value supplies a stage representing it together with all transition
-isomorphisms into that stage. -/
-@[stacks 0D6T]
-theorem exists_stage_transitionMap_isIso
-    {F : SequentialInverseSystem A} {X : A}
-    (h : F.IsEventuallyConstantWithValue X) :
-    ∃ N : ℕ, IsIsomorphic (F.obj (op N)) X ∧
-      ∀ (n : ℕ) (hNn : N ≤ n), IsIso (F.transitionMap hNn) := sorry
-
-/-- An eventual value is represented, up to isomorphism, by every sufficiently late stage. -/
-@[stacks 0D6T]
-theorem exists_late_isomorphic_to
-    {F : SequentialInverseSystem A} {X : A}
-    (h : F.IsEventuallyConstantWithValue X) :
-    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → IsIsomorphic (F.obj (op n)) X := sorry
-
 end CategoryTheory.SequentialInverseSystem
 
 end

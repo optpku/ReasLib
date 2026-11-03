@@ -23,15 +23,9 @@ variable [IsCompleteLocalRing A] [IsCompleteLocalRing B]
 variable (f : A →+* B) [IsLocalHom f]
 variable [IsNoetherianRing A] [IsNoetherianRing B]
 
-@[stacks 09QA]
-#check (RingHom.GoodFactorization.exists_isCompleteIntersection_iff_forall f :
-  (∃ P : RingHom.GoodFactorization.{u, v, max u v} f, P.IsCompleteIntersection) ↔
-    ∀ P : RingHom.GoodFactorization.{u, v, max u v} f, P.IsCompleteIntersection)
-
 end
 
 #check @RingHom.GoodFactorization
 #check @RingHom.GoodFactorization.ClosedFiber
 #check @RingHom.GoodFactorization.IsCompleteIntersection
-#check @RingHom.GoodFactorization.isCompleteIntersection_iff_of_complete
-#check @RingHom.GoodFactorization.nonempty
+

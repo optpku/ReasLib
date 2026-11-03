@@ -17,10 +17,5 @@ tensorator of its canonical lax monoidal structure. -/
 
 namespace RingedSite.Hom.modulePushforwardDerived
 
-#check @laxMonoidal
-@[stacks 0B68] #check @cupProduct
-#check @map_cupProduct_comp_counit
-
 end RingedSite.Hom.modulePushforwardDerived
 
-#check @AlgebraicGeometry.RingedSpace.opensRingedSiteHom

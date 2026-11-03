@@ -25,16 +25,3 @@ open scoped Set.Notation
 
 variable {X : Type u} [TopologicalSpace X]
 
-/-- The trace of a finite union of locally closed subsets on an irreducible set is dense exactly
-when it contains an open dense subtrace. -/
-@[stacks 005K "open-dense trace criterion"]
-theorem IsIrreducible.exists_open_dense_iff_dense_preimage_of_isFiniteUnionOfLocallyClosed
-    {Z E : Set X} (hZ : IsIrreducible Z) (hE : IsFiniteUnionOfLocallyClosed E) :
-    (∃ U : Opens Z, Dense (U : Set Z) ∧ (U : Set Z) ⊆ Z ↓∩ E) ↔ Dense (Z ↓∩ E) := sorry
-
-/-- A finite union of locally closed subsets has dense trace on the subset owned by a generic
-point exactly when that generic point belongs to the subset. -/
-@[stacks 005K "generic-point membership criterion"]
-theorem IsGenericPoint.dense_preimage_iff_mem_of_isFiniteUnionOfLocallyClosed
-    {Z E : Set X} {x : X} (hx : IsGenericPoint x Z) (hE : IsFiniteUnionOfLocallyClosed E) :
-    Dense (Z ↓∩ E) ↔ x ∈ E := sorry

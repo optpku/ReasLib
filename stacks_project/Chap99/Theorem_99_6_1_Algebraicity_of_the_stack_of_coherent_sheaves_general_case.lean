@@ -24,9 +24,4 @@ universe u
 /- Theorem 99.6.1 (Algebraicity of the stack of coherent sheaves; general case)
 For a finitely presented separated morphism of algebraic spaces over a scheme,
 the groupoid fibration of coherent sheaves is an algebraic stack. -/
-@[stacks 09DS] #check
-  (AlgebraicGeometry.AlgebraicSpace.CohStack.instAlgebraicStackOfSeparated :
-    ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B),
-      [FinitePresentation f] → [Separated f] →
-        AlgebraicGeometry.AlgebraicSpace.CohStack.AlgebraicStack
-          (AlgebraicGeometry.AlgebraicSpace.CohStack.toGroupoids f))
+

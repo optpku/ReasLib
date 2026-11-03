@@ -33,21 +33,4 @@ open RingedSpace.Hom
 
 variable {X S : RingedSpace.{u}}
 
-/-- The canonical comparison morphism from degree-zero homology to relative differentials. -/
-noncomputable abbrev homologyZeroMap (f : X ⟶ S) :
-    (cotangentComplex f).homology 0 ⟶ Hom.differentials f :=
-  SheafOfModules.RingedSite.CotangentComplex.homologyZeroMap
-    (inverseImageStructureSheafHomComm f)
-
-/-- The canonical isomorphism from degree-zero homology to relative differentials. -/
-noncomputable abbrev homologyZeroIso (f : X ⟶ S) :
-    (cotangentComplex f).homology 0 ≅ Hom.differentials f :=
-  SheafOfModules.RingedSite.CotangentComplex.homologyZeroIso
-    (inverseImageStructureSheafHomComm f)
-
-/-- The degree-zero comparison morphism is an isomorphism. -/
-instance homologyZeroMap_isIso (f : X ⟶ S) : IsIso (homologyZeroMap f) :=
-  SheafOfModules.RingedSite.CotangentComplex.homologyZeroMap_isIso
-    (inverseImageStructureSheafHomComm f)
-
 end AlgebraicGeometry.RingedSpace

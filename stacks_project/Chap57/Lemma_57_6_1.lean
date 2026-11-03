@@ -23,5 +23,4 @@ variable {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ]
 variable (P : ObjectProperty D) [P.IsTriangulated] (X : D)
 
 /- Lemma 57.6.1: the category of arrows `E ⟶ X` with `P E` is filtered. -/
-@[stacks 0FYF] #check
-  (CategoryTheory.ObjectProperty.representablyCoflat_ι P : RepresentablyCoflat P.ι)
+

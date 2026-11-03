@@ -27,7 +27,5 @@ variable [Fibration f]
 
 /- Lemma 14.31.2 (08NV): base change preserves Kan fibrations. The required stability is now a
 global owner instance rather than a chapter-local reconstruction. -/
-@[stacks 08NV]
-#check (inferInstance : Fibration (pullback.snd f g))
 
 end SSet.modelCategoryQuillen

@@ -23,12 +23,4 @@ This chapter entry directly recalls the shared comparison-diagram owner.
 
 /- Lemma 15.94.6 (0H32): ordinary principal-adic completion of cohomology and cohomology of
 principal derived completion fit into the canonical comparison diagram. -/
-@[stacks 0H32]
-#check @CategoryTheory.DerivedCategory.PrincipalPower.CohomologyDiagram.existsComparison
 
-#check @CategoryTheory.DerivedCategory.PrincipalPower.CohomologyDiagram.Comparison
-#check @CategoryTheory.DerivedCategory.PrincipalPower.CohomologyDiagram.Comparison.topRow
-#check @CategoryTheory.DerivedCategory.PrincipalPower.CohomologyDiagram.Comparison.middleRow
-#check @CategoryTheory.DerivedCategory.PrincipalPower.CohomologyDiagram.Comparison.leftColumn
-#check @CategoryTheory.DerivedCategory.PrincipalPower.CohomologyDiagram.Comparison.middleColumn
-#check @CategoryTheory.DerivedCategory.PrincipalPower.CohomologyDiagram.Comparison.spec

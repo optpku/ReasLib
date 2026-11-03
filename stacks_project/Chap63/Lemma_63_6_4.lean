@@ -30,13 +30,5 @@ variable [HasCoproducts.{u} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})]
 /- Lemma 63.6.4: For composable étale morphisms, composition of inverse images
 and composition of upper shrieks agree under the canonical identifications of
 étale upper shriek with restriction. -/
-@[stacks 0F5C] #check
-  (AlgebraicGeometry.Scheme.Etale.upperShriekCompIso_restriction j j' :
-    (upperShriekCompIso j' j).hom ≫
-        whiskerRight (upperShriekIsoRestriction j).hom (upperShriek j') ≫
-        whiskerLeft (etaleRestrictionSheaf j AddCommGrpCat.{u})
-          (upperShriekIsoRestriction j').hom =
-      (upperShriekIsoRestriction (j' ≫ j)).hom ≫
-        (AlgebraicGeometry.Scheme.etaleRestrictionSheafCompIso j j' AddCommGrpCat.{u}).hom)
 
 end

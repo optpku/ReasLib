@@ -28,9 +28,5 @@ variable (F : X ⥤ᵇ S) (G : Y ⥤ᵇ S) (U : C)
 /- Lemma 4.32.5: for morphisms of categories over `C`, the fibre over `U` of the bundled
 `2`-fibre-product category over `C` is canonically equivalent to the pullback of the fibre
 categories. The reusable owner is `BasedCategory.PseudoPullback.Fiber.comparison.equivalence`. -/
-@[stacks 02XI]
-#check (CategoryTheory.BasedCategory.PseudoPullback.Fiber.comparison.equivalence F G U :
-  Functor.Fiber (PseudoPullback F G).p U ≌
-    ((F.fiberFunctor U) ⊡ (G.fiberFunctor U)))
 
 end CategoryTheory.BasedCategory.PseudoPullback.Fiber

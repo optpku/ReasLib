@@ -21,6 +21,4 @@ universe u
 /- 88.27.0.1: completion along a closed subset sends locally of finite type
 morphisms isomorphic over its open complement to rig-étale morphisms of locally
 Noetherian formal algebraic spaces. -/
-@[stacks 0AR5] #check (AlgebraicGeometry.AlgebraicSpace.completionFunctor :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsLocallyNoetherian X]
-    (T : Closeds (Points X)), completionAlong.Source X T ⥤ completionAlong.Target X T)
+

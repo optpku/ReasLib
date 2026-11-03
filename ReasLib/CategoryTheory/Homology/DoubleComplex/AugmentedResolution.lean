@@ -60,15 +60,6 @@ noncomputable abbrev zeroColumnMap
     (bicomplex A).X 0 ⟶ M :=
   (zeroColumnIso A).hom ≫ augmentation
 
-/-- The augmentation relation says exactly that the zeroth-column map kills the horizontal
-differential entering the zeroth column of the reindexed resolution. -/
-@[stacks 09IZ, stacks 0E1R "augmentation zeroth-column cycle condition"]
-theorem incoming_comp_zero
-    {M : CochainComplex C ℤ} (A : ChainComplex (CochainComplex C ℤ) ℕ)
-    (augmentation : A.X 0 ⟶ M) (h_augmentation : A.d 1 0 ≫ augmentation = 0) :
-    (bicomplex A).d (-1) 0 ≫
-      zeroColumnMap A augmentation = 0 := sorry
-
 /-- The short complex consisting of the first differential of a resolution and its
 augmentation. -/
 @[stacks 09IZ "the initial short complex of an augmented resolution"]
@@ -85,45 +76,9 @@ abbrev shortComplex
 
 namespace FromTotal
 
-/-- The canonical map from the coproduct total of a reindexed resolution to its augmentation
-target. -/
-@[stacks 09IZ "the total-to-augmentation comparison"]
-noncomputable def map [HasCountableCoproducts C]
-    {M : CochainComplex C ℤ} (A : ChainComplex (CochainComplex C ℤ) ℕ)
-    (augmentation : A.X 0 ⟶ M) (h_augmentation : A.d 1 0 ≫ augmentation = 0) :
-    HomologicalComplex₂.total (bicomplex A) (up ℤ) ⟶ M :=
-  ZeroColumn.FromTotal.map (zeroColumnMap A augmentation)
-    (incoming_comp_zero A augmentation h_augmentation)
-
-/-- The augmented-resolution total map is independent of the proof of the augmentation
-relation. -/
-theorem map_proof_irrel [HasCountableCoproducts C]
-    {M : CochainComplex C ℤ} (A : ChainComplex (CochainComplex C ℤ) ℕ)
-    (augmentation : A.X 0 ⟶ M)
-    (h h' : A.d 1 0 ≫ augmentation = 0) :
-    map A augmentation h = map A augmentation h' := sorry
-
 end FromTotal
 
 namespace FromProductTotal
-
-/-- The canonical map from the product total of a reindexed resolution to its augmentation
-target. -/
-@[stacks 0E1R "the product-total-to-augmentation comparison"]
-noncomputable def map [HasCountableProducts C]
-    {M : CochainComplex C ℤ} (A : ChainComplex (CochainComplex C ℤ) ℕ)
-    (augmentation : A.X 0 ⟶ M) (h_augmentation : A.d 1 0 ≫ augmentation = 0) :
-    ProductTotal.complex (bicomplex A) ⟶ M :=
-  ProductTotal.ZeroColumn.FromTotal.map (zeroColumnMap A augmentation)
-    (incoming_comp_zero A augmentation h_augmentation)
-
-/-- The augmented-resolution product-total map is independent of the proof of the augmentation
-relation. -/
-theorem map_proof_irrel [HasCountableProducts C]
-    {M : CochainComplex C ℤ} (A : ChainComplex (CochainComplex C ℤ) ℕ)
-    (augmentation : A.X 0 ⟶ M)
-    (h h' : A.d 1 0 ≫ augmentation = 0) :
-    map A augmentation h = map A augmentation h' := sorry
 
 end FromProductTotal
 
@@ -138,23 +93,6 @@ outer chain complex. -/
 abbrev cycles (A : ChainComplex (CochainComplex C ℤ) ℕ) (p : ℤ) : ChainComplex C ℕ :=
   ((cyclesFunctor C (up ℤ) p).mapHomologicalComplex (down ℕ)).obj A
 
-/-- Applying cycles to an augmentation relation gives the zero composite needed for the
-augmented cycles row. -/
-theorem cyclesMap_comp_zero
-    {M : CochainComplex C ℤ} (A : ChainComplex (CochainComplex C ℤ) ℕ)
-    (augmentation : A.X 0 ⟶ M) (h_augmentation : A.d 1 0 ≫ augmentation = 0)
-    (p : ℤ) :
-    (cycles A p).d 1 0 ≫ cyclesMap augmentation p = 0 := sorry
-
-/-- The augmented short complex obtained by applying degree-`p` cycles to the resolution. -/
-@[stacks 09IZ "the cycles short complex of an augmented resolution"]
-noncomputable abbrev cyclesShortComplex
-    {M : CochainComplex C ℤ} (A : ChainComplex (CochainComplex C ℤ) ℕ)
-    (augmentation : A.X 0 ⟶ M) (h_augmentation : A.d 1 0 ≫ augmentation = 0)
-    (p : ℤ) : ShortComplex C :=
-  ShortComplex.mk ((cycles A p).d 1 0) (cyclesMap augmentation p)
-    (cyclesMap_comp_zero A augmentation h_augmentation p)
-
 end Cycles
 
 section Abelian
@@ -163,38 +101,11 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 
 namespace FromTotal
 
-/-- In an abelian category with exact countable coproducts, exactness of an augmented resolution
-and of all its cycles rows, together with the epimorphic terminal maps, makes the canonical map
-from the coproduct total to the augmentation target a quasi-isomorphism. -/
-@[stacks 09IZ "exact augmented rows and exact cycles rows compute the augmentation target"]
-theorem quasiIso_of_exact_cycles [HasCountableCoproducts C] [CountableAB4 C]
-    {M : CochainComplex C ℤ} (A : ChainComplex (CochainComplex C ℤ) ℕ)
-    (augmentation : A.X 0 ⟶ M) (h_augmentation : A.d 1 0 ≫ augmentation = 0)
-    [Epi augmentation]
-    (h_exact_zero : (shortComplex A augmentation h_augmentation).Exact)
-    (h_exact : ∀ n : ℕ, A.ExactAt (n + 1))
-    (h_cycles_epi : ∀ p : ℤ, Epi (cyclesMap augmentation p))
-    (h_cycles_exact_zero : ∀ p : ℤ,
-      (cyclesShortComplex A augmentation h_augmentation p).Exact)
-    (h_cycles_exact : ∀ p : ℤ, ∀ n : ℕ, (cycles A p).ExactAt (n + 1)) :
-    QuasiIso (map A augmentation h_augmentation) := sorry
-
 end FromTotal
 
 end Abelian
 
 namespace FromProductTotal
-
-/-- An exact augmented resolution of complexes of abelian groups computes its target by the
-product total complex. -/
-@[stacks 0E1R "an exact augmented resolution computes its target by product totalization"]
-theorem quasiIso_of_exact
-    {M : CochainComplex AddCommGrpCat.{u} ℤ}
-    (A : ChainComplex (CochainComplex AddCommGrpCat.{u} ℤ) ℕ)
-    (augmentation : A.X 0 ⟶ M) (h_augmentation : A.d 1 0 ≫ augmentation = 0)
-    (h_exact_zero : (shortComplex A augmentation h_augmentation).Exact)
-    [Epi augmentation] (h_exact : ∀ n : ℕ, A.ExactAt (n + 1)) :
-    QuasiIso (map A augmentation h_augmentation) := sorry
 
 end FromProductTotal
 

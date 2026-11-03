@@ -53,12 +53,6 @@ instance instPieceIndexFintype {P : ModuleCat.DGMod A}
     Fintype (F.pieceIndex i) :=
   F.pieceFintype i
 
-/-- The consecutive maps of a finite cell filtration are monomorphisms. -/
-instance instMonoInclusion {P : ModuleCat.DGMod A}
-    (F : FiniteCell P) (n : ℕ) :
-    Mono (F.inclusion n) :=
-  F.toSemiFreeFiltration.mono n
-
 /-- Transport a finite cell filtration across an isomorphism of ambient cochain complexes. -/
 noncomputable def transport {P Q : ModuleCat.DGMod A}
     (F : FiniteCell P) (e : P ≅ Q) : FiniteCell Q :=
@@ -83,15 +77,6 @@ theorem hasSemiFreeFiltration {P : ModuleCat.DGMod A}
 end FiniteCell
 
 namespace HasFiniteCellFiltration
-
-/-- Finite cell filtrations are invariant under isomorphisms of cochain complexes. -/
-theorem ofIso {P Q : ModuleCat.DGMod A} (e : P ≅ Q)
-    (hP : HasFiniteCellFiltration P) :
-    HasFiniteCellFiltration Q := sorry
-
-/-- Finite cell filtration existence is invariant under isomorphisms of cochain complexes. -/
-theorem iff_ofIso {P Q : ModuleCat.DGMod A} (e : P ≅ Q) :
-    HasFiniteCellFiltration P ↔ HasFiniteCellFiltration Q := sorry
 
 end HasFiniteCellFiltration
 

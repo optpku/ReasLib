@@ -44,93 +44,13 @@ theorem residueFiberOver_eq {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶
         ((FieldValuedPoint.ofScheme (Scheme.FieldValuedPoint.residuePoint v)).map a) :=
   rfl
 
-/-- The residue-field point of a scheme chart, mapped to `Y`, represents the image
-point `Points.mapOfOver a v`. -/
-theorem residueFiberOver_mk {S : Scheme.{u}} {Y : AlgebraicSpace S} {V : Over S}
-    (a : ofOver V ⟶ Y) (v : V.left) :
-    Points.mk
-        ((FieldValuedPoint.ofScheme (Scheme.FieldValuedPoint.residuePoint v)).map a) =
-      Points.mapOfOver a v :=
-  rfl
-
 namespace LocallyNoetherianFiber
-
-/-- There exist a scheme `V` over `S`, an étale morphism `a : ofOver V ⟶ Y`, and a
-point `v` of `V` mapping to `y` such that `residueFiberOver f a v` is locally
-Noetherian. -/
-def existsEtale {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (y : Points Y) : Prop :=
-  ∃ (V : Over S) (a : ofOver V ⟶ Y) (v : V.left),
-    Etale a ∧ Points.mapOfOver a v = y ∧
-      IsLocallyNoetherian (residueFiberOver f a v)
-
-/-- `existsEtale f y` unpacks as existence of an étale scheme chart through `y`
-whose residue-field fibre is locally Noetherian. -/
-theorem existsEtale_iff {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (y : Points Y) :
-    existsEtale f y ↔
-      ∃ (V : Over S) (a : ofOver V ⟶ Y) (v : V.left),
-        Etale a ∧ Points.mapOfOver a v = y ∧
-          IsLocallyNoetherian (residueFiberOver f a v) :=
-  Iff.rfl
 
 namespace existsEtale
 
-/-- An étale scheme chart through `y` with locally Noetherian residue-field fibre
-witnesses `existsEtale f y`. -/
-theorem of {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y} {y : Points Y}
-    {V : Over S} (a : ofOver V ⟶ Y) (v : V.left) (ha : Etale a)
-    (hv : Points.mapOfOver a v = y)
-    (hN : IsLocallyNoetherian (residueFiberOver f a v)) :
-    existsEtale f y :=
-  ⟨V, a, v, ha, hv, hN⟩
-
-/-- `existsEtale f y` supplies an étale scheme chart through `y` whose residue-field
-fibre is locally Noetherian. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y} {y : Points Y}
-    (h : existsEtale f y) :
-    ∃ (V : Over S) (a : ofOver V ⟶ Y) (v : V.left),
-      Etale a ∧ Points.mapOfOver a v = y ∧
-        IsLocallyNoetherian (residueFiberOver f a v) :=
-  h
-
 end existsEtale
 
-/-- Every étale morphism from a scheme through `y` has locally Noetherian
-residue-field fibre. -/
-def forallEtale {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (y : Points Y) : Prop :=
-  ∀ (V : Over S) (a : ofOver V ⟶ Y) (v : V.left),
-    Etale a → Points.mapOfOver a v = y →
-      IsLocallyNoetherian (residueFiberOver f a v)
-
-/-- `forallEtale f y` unpacks as local Noetherianity of the residue-field fibre on
-every étale scheme chart through `y`. -/
-theorem forallEtale_iff {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (y : Points Y) :
-    forallEtale f y ↔
-      ∀ (V : Over S) (a : ofOver V ⟶ Y) (v : V.left),
-        Etale a → Points.mapOfOver a v = y →
-          IsLocallyNoetherian (residueFiberOver f a v) :=
-  Iff.rfl
-
 namespace forallEtale
-
-/-- The universal étale-chart condition witnesses `forallEtale f y`. -/
-theorem of {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y} {y : Points Y}
-    (h : ∀ (V : Over S) (a : ofOver V ⟶ Y) (v : V.left),
-      Etale a → Points.mapOfOver a v = y →
-        IsLocallyNoetherian (residueFiberOver f a v)) :
-    forallEtale f y :=
-  h
-
-/-- If `forallEtale f y`, then every étale scheme chart through `y` has locally
-Noetherian residue-field fibre. -/
-theorem apply {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y} {y : Points Y}
-    (h : forallEtale f y) {V : Over S} (a : ofOver V ⟶ Y) (v : V.left)
-    (ha : Etale a) (hv : Points.mapOfOver a v = y) :
-    IsLocallyNoetherian (residueFiberOver f a v) :=
-  h V a v ha hv
 
 end forallEtale
 
@@ -198,29 +118,6 @@ end LocallyNoetherianFiber
 
 open LocallyNoetherianFiber
 
-/-- Let `S` be a scheme, let `f : X ⟶ Y` be a morphism of
-algebraic spaces over `S`, and let `y` be a point of `Points Y`. The following
-are equivalent: there exist a scheme `V` over `S`, a point `v` of `V`, and an
-étale morphism `a : ofOver V ⟶ Y` mapping `v` to `y` such that
-`residueFiberOver f a v` is locally Noetherian; the same holds for every such
-étale morphism; and there exists a field-valued point of `Y` representing `y`
-such that `fieldFiber f p` is locally Noetherian. -/
-@[stacks 0CUW]
-theorem locallyNoetherianFiber_tfae {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) (y : Points Y) :
-    List.TFAE [existsEtale f y, forallEtale f y, existsField f y] :=
-  sorry
-
-/-- For a monomorphic field-valued representative of a point, local Noetherianity
-of its fibre is equivalent to existence of a field-valued representative of that
-point with locally Noetherian fibre. -/
-@[stacks 0CUW]
-theorem locallyNoetherianFiber_iff_of_mono {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) (y : Points Y) (p₀ : FieldValuedPoint Y) [Mono p₀.hom]
-    (hp₀ : Points.mk p₀ = y) :
-    IsLocallyNoetherian (fieldFiber f p₀) ↔ existsField f y :=
-  sorry
-
 /-- The fibre of a morphism `f : X ⟶ Y` of algebraic spaces over a point `y` of
 `Points Y` is locally Noetherian when some field-valued representative of `y`
 has locally Noetherian fibre. -/
@@ -229,42 +126,6 @@ class IsLocallyNoetherianFiber {S : Scheme.{u}} {X Y : AlgebraicSpace S}
     (f : X ⟶ Y) (y : Points Y) : Prop where
   /-- Some field-valued representative of `y` has locally Noetherian fibre. -/
   existsField : LocallyNoetherianFiber.existsField f y
-
-/-- The fibre of `f` over `y` is locally Noetherian if and only if some étale
-scheme chart through `y` has locally Noetherian residue-field fibre, every such
-chart has locally Noetherian residue-field fibre, and some field-valued
-representative of `y` has locally Noetherian fibre. -/
-theorem isLocallyNoetherianFiber_spec {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) (y : Points Y) :
-    IsLocallyNoetherianFiber f y ↔
-      LocallyNoetherianFiber.existsEtale f y ∧
-        LocallyNoetherianFiber.forallEtale f y ∧
-          LocallyNoetherianFiber.existsField f y :=
-  by
-    constructor
-    · show IsLocallyNoetherianFiber f y → _
-      intro h
-      exact ⟨((locallyNoetherianFiber_tfae f y).out 0 2).mpr h.existsField,
-        ((locallyNoetherianFiber_tfae f y).out 1 2).mpr h.existsField, h.existsField⟩
-    · show _ → IsLocallyNoetherianFiber f y
-      intro h
-      exact ⟨h.2.2⟩
-
-/-- The fibre of `f` over `y` is locally Noetherian if and only if some étale
-scheme chart through `y` has locally Noetherian residue-field fibre. -/
-theorem isLocallyNoetherianFiber_iff_existsEtale {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) (y : Points Y) :
-    IsLocallyNoetherianFiber f y ↔ LocallyNoetherianFiber.existsEtale f y :=
-  ⟨fun h ↦ ((locallyNoetherianFiber_tfae f y).out 0 2).mpr h.existsField,
-    fun h ↦ ⟨((locallyNoetherianFiber_tfae f y).out 0 2).mp h⟩⟩
-
-/-- The fibre of `f` over `y` is locally Noetherian if and only if every étale
-scheme chart through `y` has locally Noetherian residue-field fibre. -/
-theorem isLocallyNoetherianFiber_iff_forallEtale {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) (y : Points Y) :
-    IsLocallyNoetherianFiber f y ↔ LocallyNoetherianFiber.forallEtale f y :=
-  ⟨fun h ↦ ((locallyNoetherianFiber_tfae f y).out 1 2).mpr h.existsField,
-    fun h ↦ ⟨((locallyNoetherianFiber_tfae f y).out 1 2).mp h⟩⟩
 
 /-- The fibre of `f` over `y` is locally Noetherian if and only if some
 field-valued representative of `y` has locally Noetherian fibre. -/
@@ -299,27 +160,6 @@ class LocallyNoetherianFibers {S : Scheme.{u}} {X Y : AlgebraicSpace S}
   /-- The fibre of `f` over every point of `Points Y` is locally Noetherian. -/
   fiber : ∀ y : Points Y, IsLocallyNoetherianFiber f y
 
-/-- The fibres of `f` are locally Noetherian if and only if, at every point of
-`Points Y`, some étale scheme chart has locally Noetherian residue-field fibre,
-every such chart has locally Noetherian residue-field fibre, and some
-field-valued representative has locally Noetherian fibre. -/
-theorem locallyNoetherianFibers_spec {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) :
-    LocallyNoetherianFibers f ↔
-      (∀ y : Points Y, LocallyNoetherianFiber.existsEtale f y) ∧
-        (∀ y : Points Y, LocallyNoetherianFiber.forallEtale f y) ∧
-          (∀ y : Points Y, LocallyNoetherianFiber.existsField f y) :=
-  by
-    constructor
-    · show LocallyNoetherianFibers f → _
-      intro h
-      exact ⟨fun y ↦ ((isLocallyNoetherianFiber_spec f y).mp (h.fiber y)).1,
-        fun y ↦ ((isLocallyNoetherianFiber_spec f y).mp (h.fiber y)).2.1,
-        fun y ↦ (h.fiber y).existsField⟩
-    · show _ → LocallyNoetherianFibers f
-      intro h
-      exact ⟨fun y ↦ ⟨h.2.2 y⟩⟩
-
 /-- If the fibres of `f` are locally Noetherian, then the fibre over any point
 of the target is locally Noetherian. -/
 instance IsLocallyNoetherianFiber.ofFibers {S : Scheme.{u}}
@@ -328,23 +168,6 @@ instance IsLocallyNoetherianFiber.ofFibers {S : Scheme.{u}}
   h.fiber y
 
 namespace LocallyNoetherianFibers
-
-/-- The fibres of `f` are locally Noetherian if and only if, at every target
-point, some field-valued representative has locally Noetherian fibre and every
-étale scheme chart has locally Noetherian residue-field fibre. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    LocallyNoetherianFibers f ↔
-      (∀ y : Points Y, LocallyNoetherianFiber.existsField f y) ∧
-        (∀ y : Points Y, LocallyNoetherianFiber.forallEtale f y) :=
-  by
-    constructor
-    · show LocallyNoetherianFibers f → _
-      intro h
-      exact ⟨fun y ↦ (h.fiber y).existsField,
-        fun y ↦ (isLocallyNoetherianFiber_iff_forallEtale f y).mp (h.fiber y)⟩
-    · show _ → LocallyNoetherianFibers f
-      intro h
-      exact ⟨fun y ↦ ⟨h.1 y⟩⟩
 
 /-- The identity morphism of an algebraic space has locally Noetherian fibres. -/
 instance id {S : Scheme.{u}} {X : AlgebraicSpace S} :

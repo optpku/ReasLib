@@ -67,24 +67,6 @@ def ExistsUnique {U X S : Scheme.{u}} (h : U ⟶ X) (f : X ⟶ S) : Prop :=
   ∀ sq : ValuativeCommSqFactorsThrough h f,
     sq.commSq.HasLift ∧ Subsingleton sq.commSq.LiftStruct
 
-/-- Restricted valuative existence-and-uniqueness is equivalent to its separate existence and
-uniqueness conditions. -/
-theorem existsUnique_iff {U X S : Scheme.{u}} {h : U ⟶ X} {f : X ⟶ S} :
-    ExistsUnique h f ↔ Existence h f ∧ Uniqueness h f := sorry
-
-/-- Restricted valuative existence-and-uniqueness implies restricted valuative existence. -/
-theorem existence {U X S : Scheme.{u}} {h : U ⟶ X} {f : X ⟶ S}
-    (h_criterion : ExistsUnique h f) : Existence h f := sorry
-
-/-- Restricted valuative existence-and-uniqueness implies restricted valuative uniqueness. -/
-theorem uniqueness {U X S : Scheme.{u}} {h : U ⟶ X} {f : X ⟶ S}
-    (h_criterion : ExistsUnique h f) : Uniqueness h f := sorry
-
-/-- A separated morphism has at most one lift in every valuative square whose generic arrow
-factors through a fixed morphism. -/
-theorem uniqueness_of_isSeparated {U X S : Scheme.{u}} (f : X ⟶ S) (h : U ⟶ X)
-    [IsSeparated f] : Uniqueness h f := sorry
-
 end ValuativeCriterion.Along
 
 end AlgebraicGeometry

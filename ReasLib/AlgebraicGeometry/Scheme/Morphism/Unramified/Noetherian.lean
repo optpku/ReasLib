@@ -46,13 +46,6 @@ theorem Unramified.iff_gUnramified (f : X ⟶ S) [IsLocallyNoetherian S] :
 
 namespace LocallyOfFiniteType
 
-/-- A locally finite type morphism to a locally Noetherian scheme is unramified if and only if
-it is formally unramified. -/
-@[stacks 024R]
-theorem unramified_iff_formallyUnramified (f : X ⟶ S)
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f] :
-    Unramified f ↔ FormallyUnramified f := sorry
-
 end LocallyOfFiniteType
 
 end AlgebraicGeometry

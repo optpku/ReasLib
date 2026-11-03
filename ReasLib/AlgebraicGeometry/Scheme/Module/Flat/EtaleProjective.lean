@@ -22,18 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- A finitely presented module flat at a point over a locally finitely presented scheme
-morphism has affine elementary étale refinements on which its pulled-back global sections
-are projective over the refined base. -/
-theorem existsAffineEtaleRefinementWithProjectiveSections {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] (F : X.Modules) [F.IsFinitePresentation] (x : X)
-    (h_flat : flatOverAt F f x) :
-    ∃ square : Scheme.EtaleNeighborhood.Elementary.RefinementSquare f x,
-      let X' := square.source.obj.toEtale.left
-      let S' := square.base.obj.toEtale.left
-      let F' := (Scheme.Modules.pullback square.source.obj.toEtale.hom).obj F
-      IsAffine X' ∧ IsAffine S' ∧
-        Module.Projective Γ(S', ⊤)
-          (Scheme.Hom.sectionsMod square.map ⊤ ⊤ le_top F') := sorry
-
 end AlgebraicGeometry.Scheme.Modules

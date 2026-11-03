@@ -34,16 +34,6 @@ variable [∀ (K₁ K₂ : CochainComplex (ModuleCat R) ℤ),
 variable (P : CochainComplex (ModuleCat R) ℤ)
 
 /- Lemma 15.58.4 (1): fixing the left complex gives an exact endofunctor of `K(R)`. -/
-@[stacks 064J "left fixed-factor totalization is exact"]
-#check (inferInstance :
-  (Functor.Homotopy.BifunctorTotal.leftFixed (curriedTensor (ModuleCat R)) P).IsTriangulated)
 
 /- Lemma 15.58.4 (2): fixing the right complex gives the symmetric exact endofunctor. -/
-@[stacks 064J "right fixed-factor totalization is exact"]
-#check (inferInstance :
-  (Functor.Homotopy.BifunctorTotal.rightFixed (curriedTensor (ModuleCat R)) P).IsTriangulated)
 
-#check @Functor.Homotopy.BifunctorTotal.leftFixed
-#check @Functor.Homotopy.BifunctorTotal.rightFixed
-#check @Functor.Homotopy.BifunctorTotal.leftFixedIsTriangulated
-#check @Functor.Homotopy.BifunctorTotal.rightFixedIsTriangulated

@@ -55,33 +55,7 @@ noncomputable def comparisonHom (G : Sheaf (J.over U) (Type (max u v))) :
       ((GrothendieckTopology.SheafifiedRepresentable.Over.mkIdIsTerminal J U).from G) ≫
     (identityPullbackIso J U).inv
 
-/-- The canonical maps from localized lower shriek to the sheafified representable are natural. -/
-theorem comparisonHom_naturality
-    {G G' : Sheaf (J.over U) (Type (max u v))} (f : G ⟶ G') :
-    ((Over.forget U).sheafPullback (Type (max u v)) (J.over U) J).map f ≫
-        comparisonHom J U G' =
-      comparisonHom J U G := sorry
-
-/-- The canonical comparison from sheaves on `C / U` to sheaves on `C` over the sheafified
-representable at `U`. -/
-@[stacks 04J3 "representable comparison"]
-noncomputable def comparison :
-    Functor (Sheaf (J.over U) (Type (max u v))) (Over (J.sheafifiedRepresentable U)) :=
-  ((Over.forget U).sheafPullback (Type (max u v)) (J.over U) J).toOver
-    (J.sheafifiedRepresentable U) (comparisonHom J U) (comparisonHom_naturality J U)
-
 namespace comparison
-
-/-- Forgetting the structure morphism from representable localization recovers localization
-lower shriek. -/
-@[simp]
-theorem forget :
-    comparison J U ⋙ Over.forget (J.sheafifiedRepresentable U) =
-      (Over.forget U).sheafPullback (Type (max u v)) (J.over U) J := sorry
-
-/-- The representable-localization comparison is an equivalence. -/
-@[stacks 04J3 "representable equivalence"]
-theorem isEquivalence : Functor.IsEquivalence (comparison J U) := sorry
 
 end comparison
 

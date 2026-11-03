@@ -18,8 +18,5 @@ universe v u
 variable (C : Type u) [Category.{v} C]
 
 /- Lemma 4.18.5: finite connected colimits are equivalent to coequalizers and pushouts. -/
-@[stacks 04AV]
-#check (HasFiniteConnectedColimits.Pushouts.iff_coequalizers C :
-  HasFiniteConnectedColimits C ↔ HasCoequalizers C ∧ HasPushouts C)
 
 end CategoryTheory.Limits

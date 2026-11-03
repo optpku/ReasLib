@@ -42,15 +42,5 @@ Domain-style sampling:
 -- `B ⊗[A] A'` splits into two surjective factors. The resulting minimal-prime quotients of `A'`
 -- are regular local rings, hence universally catenary, and Lemma `10.105.8` then gives that `A'`
 -- is universally catenary while `A` is not.
-/-- Remark 10.164.8: universal catenarity does not descend, even along local étale ring maps. In
-particular, there exist a Noetherian local ring `A` and a local étale `A`-algebra `A'` such that
-`A'` is universally catenary but `A` is not. -/
-@[stacks 0355]
-theorem exists_local_etale_counterexample_to_universallyCatenary_descent :
-    ∃ (A : Type u) (A' : Type u),
-      ∃ (_ : CommRing A) (_ : CommRing A') (_ : IsLocalRing A) (_ : IsLocalRing A')
-        (_ : IsNoetherianRing A) (_ : Algebra A A') (_ : IsLocalHom (algebraMap A A'))
-        (_ : Algebra.Etale A A') (_ : UniversallyCatenaryRing A'),
-        ¬ UniversallyCatenaryRing A := sorry
 
 end

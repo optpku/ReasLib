@@ -25,13 +25,5 @@ variable (F : C ⥤ D)
 
 /- Lemma 12.7.1 [0DLP]: additivity is equivalent to invertibility of either
 canonical binary biproduct comparison. -/
-@[stacks 0DLP]
-#check (F.additive_tfae_biprodComparison_isIso :
-  List.TFAE [F.Additive,
-    ∀ X Y : C, IsIso (F.biprodComparison' X Y),
-    ∀ X Y : C, IsIso (F.biprodComparison X Y)])
-
-#check F.additive_iff_biprodComparison'_isIso
-#check F.additive_iff_biprodComparison_isIso
 
 end CategoryTheory

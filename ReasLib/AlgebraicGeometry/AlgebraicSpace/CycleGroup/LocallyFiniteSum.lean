@@ -32,36 +32,6 @@ namespace Hom
 variable {S : Scheme.{u}} {B X : AlgebraicSpace S}
 variable (f : X ⟶ B) [LocallyOfFiniteType f] (δ : Points B → ℤ) (k : ℤ)
 
-/-- The pointwise sum of a locally finite family of `k`-cycles is again a
-`k`-cycle. -/
-theorem locallyFiniteSum_mem {I : Type v} (α : I → (cycleGroup f δ k))
-    (hα : LocallyFinite fun i ↦
-      (α i : Function.locallyFinsupp (Points X) ℤ).support) :
-    AlgebraicCycle.locallyFiniteSum
-      (fun i ↦ (α i : Function.locallyFinsupp (Points X) ℤ)) hα ∈
-        (cycleGroup f δ k) :=
-  sorry
-
-/-- The locally finite sum of a family of `k`-cycles whose coefficient supports
-form a locally finite collection. -/
-noncomputable def locallyFiniteSum {I : Type v} (α : I → (cycleGroup f δ k))
-    (hα : LocallyFinite fun i ↦
-      (α i : Function.locallyFinsupp (Points X) ℤ).support) :
-    (cycleGroup f δ k) :=
-  ⟨AlgebraicCycle.locallyFiniteSum
-    (fun i ↦ (α i : Function.locallyFinsupp (Points X) ℤ)) hα,
-    locallyFiniteSum_mem f δ k α hα⟩
-
-/-- A coefficient of a locally finite sum of `k`-cycles is the corresponding
-pointwise finite sum of coefficients. -/
-theorem locallyFiniteSum_apply {I : Type v} (α : I → (cycleGroup f δ k))
-    (hα : LocallyFinite fun i ↦
-      (α i : Function.locallyFinsupp (Points X) ℤ).support)
-    (x : Points X) :
-    (locallyFiniteSum f δ k α hα : Function.locallyFinsupp (Points X) ℤ) x =
-      ∑ᶠ i, (α i : Function.locallyFinsupp (Points X) ℤ) x :=
-  sorry
-
 end Hom
 
 end AlgebraicGeometry.AlgebraicSpace

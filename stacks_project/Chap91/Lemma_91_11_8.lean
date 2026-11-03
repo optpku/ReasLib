@@ -55,14 +55,5 @@ thickenings and `F` is flat over `O_B`. There exists an `O'`-module `F'` flat ov
 `O_{B'}` with `i^* F' ≅ F` if and only if the canonical map `f^* J ⊗_O F ⟶ I ⊗_O F`
 is an isomorphism and the class `o(F, I ⊗_O F, 1)` in `Ext^2_O(F, I ⊗_O F)` of
 Lemma 91.10.4 is zero. -/
-@[stacks 08MV] #check
-  (SheafOfModules.RingedSite.FirstOrderThickening.exists_flatOver_iff f f' hcomm F :
-    ∀ [hflat : IsFlat OB ((restrictionAlong f).obj F)], IsStrict f f' hcomm →
-    ((∃ F' : ringedSiteModuleCategory.{u, v, max u v, max u v} J O',
-        IsFlat OB' ((restrictionAlong f').obj F') ∧
-          Nonempty ((extendScalars (ringSheafMap π)).obj F' ≅ F)) ↔
-      IsIso (moduleTensorMap (kernelPullbackMap f f' hcomm) (𝟙 F)) ∧
-        ModuleExtension.existenceObstruction π F (moduleTensor (ideal π) F)
-          (𝟙 (moduleTensor (ideal π) F)) = 0))
 
 end SheafOfModules.RingedSite.FirstOrderThickening

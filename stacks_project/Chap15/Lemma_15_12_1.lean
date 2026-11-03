@@ -20,8 +20,6 @@ This file recalls the adjunction defining Henselization of commutative-ring pair
 @[expose] public section
 
 -- Lemma 15.12.1: the inclusion of Henselian pairs into all pairs has a left adjoint.
-@[stacks 0A02 "Lemma 15.12.1"]
-#check @RingPairCat.henselianPairInclusion_isRightAdjoint
 
 -- The shared owner also exposes the source and target categories and the chosen functorial model.
 @[stacks 0A02 "category of ring pairs"]

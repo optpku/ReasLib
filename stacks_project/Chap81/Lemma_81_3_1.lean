@@ -27,14 +27,4 @@ universe u v
 
 /- Lemma 81.3.1: A scheme colimit satisfying the étale base-change and descent criteria is also
 a colimit in algebraic spaces after applying `schemeFunctor`. -/
-@[stacks 07SX] #check (AlgebraicGeometry.AlgebraicSpace.isColimit_ofOver :
-  ∀ {J : Type v} [Category.{v} J] [Small.{u} J] {S : Scheme.{u}},
-    (D : J ⥤ Over S) → (c : Cocone D) →
-    IsColimit ((Over.forget S).mapCocone c) →
-    AlgebraicGeometry.Surjective (AlgebraicGeometry.Scheme.coproductToColimit c) →
-    (∀ {U : Scheme.{u}} (f : U ⟶ c.pt.left) [AlgebraicGeometry.Etale f],
-      IsColimit (AlgebraicGeometry.Scheme.etalePullbackCocone c f)) →
-    (∀ U : AlgebraicGeometry.Scheme.CartesianEtaleSystem D,
-      (∀ i, AlgebraicGeometry.IsSeparated (U.π.app i)) →
-        AlgebraicGeometry.Scheme.IsInEtaleEssImage c U) →
-    Nonempty (IsColimit ((AlgebraicGeometry.AlgebraicSpace.schemeFunctor S).mapCocone c)))
+

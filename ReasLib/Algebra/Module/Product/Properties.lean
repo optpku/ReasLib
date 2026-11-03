@@ -34,16 +34,6 @@ variable {M : Type v} [AddCommMonoid M] [Module R M]
 variable {N : Type w} [AddCommMonoid N] [Module R N]
 variable {P : Type x} [AddCommMonoid P] [Module R P]
 
-/-- The first factor of a product decomposition of a flat module is flat. -/
-@[stacks 00JH "flat module product first factor"]
-theorem of_linearEquiv_prod_fst [Module.Flat R M] (e : M ≃ₗ[R] N × P) :
-    Module.Flat R N := sorry
-
-/-- The second factor of a product decomposition of a flat module is flat. -/
-@[stacks 00JH "flat module product second factor"]
-theorem of_linearEquiv_prod_snd [Module.Flat R M] (e : M ≃ₗ[R] N × P) :
-    Module.Flat R P := sorry
-
 end Module.Flat
 
 namespace Module.Finite
@@ -52,15 +42,5 @@ variable {R : Type u} [Semiring R]
 variable {M : Type v} [AddCommMonoid M] [Module R M]
 variable {N : Type w} [AddCommMonoid N] [Module R N]
 variable {P : Type x} [AddCommMonoid P] [Module R P]
-
-/-- The first factor of a product decomposition of a finite module is finite. -/
-@[stacks 00JH "finite module product first factor"]
-theorem of_linearEquiv_prod_fst [Module.Finite R M] (e : M ≃ₗ[R] N × P) :
-    Module.Finite R N := sorry
-
-/-- The second factor of a product decomposition of a finite module is finite. -/
-@[stacks 00JH "finite module product second factor"]
-theorem of_linearEquiv_prod_snd [Module.Finite R M] (e : M ≃ₗ[R] N × P) :
-    Module.Finite R P := sorry
 
 end Module.Finite

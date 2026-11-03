@@ -25,5 +25,4 @@ reduction is a domain and the normalization of that reduction is local. -/
 /- Definition 15.107.1 (2), tag `0BPZ`: a local ring is geometrically
 unibranch when it is unibranch and the induced residue-field extension is
 purely inseparable. -/
-@[stacks 0BPZ "geometrically unibranch local rings"]
-#check @IsGeometricallyUnibranch
+

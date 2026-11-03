@@ -26,18 +26,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.finiteTypeQuasiCoherentSubobjects :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules), Set (Subobject F))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mem_finiteTypeQuasiCoherentSubobjects :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules) (G : Subobject F),
-    G ∈ AlgebraicGeometry.AlgebraicSpace.Modules.finiteTypeQuasiCoherentSubobjects F ↔
-      ((G : X.Modules)).IsQuasicoherent ∧ ((G : X.Modules)).IsFiniteType)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.finiteTypeQuasiCoherentSubobjects_isDirectedColimit :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsQuasiCompact X]
-    [IsAbsolutelyQuasiSeparated X] (F : X.Modules) [F.IsQuasicoherent],
-    DirectedOn (· ≤ ·)
-        (AlgebraicGeometry.AlgebraicSpace.Modules.finiteTypeQuasiCoherentSubobjects F) ∧
-      IsLUB (AlgebraicGeometry.AlgebraicSpace.Modules.finiteTypeQuasiCoherentSubobjects F)
-        (⊤ : Subobject F))

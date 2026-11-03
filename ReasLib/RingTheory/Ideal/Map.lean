@@ -25,13 +25,4 @@ namespace Ideal
 
 variable {R : Type u} {S : Type v} [CommSemiring R] [CommSemiring S]
 
-/-- A ring homomorphism sends a zero power of an ideal to a zero power of its image. -/
-theorem map_pow_eq_bot (f : R →+* S) (I : Ideal R) (n : ℕ)
-    (hI : I ^ n = ⊥) :
-    (I.map f) ^ n = ⊥ := sorry
-
-/-- The image of a nilpotent ideal under a ring homomorphism is nilpotent. -/
-theorem isNilpotent_map (f : R →+* S) {I : Ideal R} (hI : IsNilpotent I) :
-    IsNilpotent (I.map f) := sorry
-
 end Ideal

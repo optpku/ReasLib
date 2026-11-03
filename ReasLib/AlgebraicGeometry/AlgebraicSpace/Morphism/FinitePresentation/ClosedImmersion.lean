@@ -24,12 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A closed immersion `i : Z ⟶ X` of algebraic spaces is of finite presentation
-if and only if the associated quasi-coherent sheaf of ideals
-`I = Ker(𝒪_X ⟶ i_* 𝒪_Z)` is of finite type as an `𝒪_X`-module. -/
-theorem finitePresentation_iff_idealSheaf_isFiniteType
-    {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsClosedImmersion i] :
-    FinitePresentation i ↔ SheafOfModules.IsFiniteType (Hom.idealSheaf i) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

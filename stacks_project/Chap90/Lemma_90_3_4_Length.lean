@@ -48,25 +48,14 @@ variable [Module.Finite Λ k]
 
 end Finite
 
-#check (residueImage.algebraMap_surjective :
-  Function.Surjective (algebraMap Λ (residueImage Λ k)))
-
 #check (residueImage.algEquivOfSurjective :
   Function.Surjective (algebraMap Λ k) → residueImage Λ k ≃ₐ[Λ] k)
-
-#check (residueImage.algEquivOfSurjective_mk :
-  ∀ (hsurj : Function.Surjective (algebraMap Λ k)) (x : Λ),
-    residueImage.algEquivOfSurjective hsurj
-      (Ideal.Quotient.mk (RingHom.ker (algebraMap Λ k)) x) = algebraMap Λ k x)
 
 section Local
 
 variable [IsLocalRing Λ] [IsLocalHom (algebraMap Λ k)] [Algebra.IsIntegral Λ k]
 
 #check (residueImage.equivResidueField : residueImage Λ k ≃ₐ[Λ] ResidueField Λ)
-#check (residueImage.equivResidueField_mk :
-  ∀ x : Λ, residueImage.equivResidueField
-    (Ideal.Quotient.mk (RingHom.ker (algebraMap Λ k)) x) = residue Λ x)
 
 end Local
 
@@ -75,21 +64,5 @@ end Algebra
 namespace IsLocalRing
 
 open Algebra
-
-#check (length_eq_mul_length_residueImage :
-  ∀ {Λ : Type u} {A : Type v} {M : Type w}
-    [CommRing Λ] [CommRing A] [IsLocalRing A] [Algebra Λ A]
-    [AddCommGroup M] [Module A M] [Module Λ M] [IsScalarTower Λ A M]
-    [Algebra.IsIntegral Λ (ResidueField A)],
-    Module.length Λ M = Module.length A M *
-      Module.length (residueImage Λ (ResidueField A)) (ResidueField A))
-
-#check (length_eq_mul_finrank_residueImage :
-  ∀ {Λ : Type u} {A : Type v} {M : Type w}
-    [CommRing Λ] [CommRing A] [IsLocalRing A] [Algebra Λ A]
-    [AddCommGroup M] [Module A M] [Module Λ M] [IsScalarTower Λ A M]
-    [Module.Finite Λ (ResidueField A)],
-    Module.length Λ M = Module.length A M *
-      (Module.finrank (residueImage Λ (ResidueField A)) (ResidueField A) : ℕ∞))
 
 end IsLocalRing

@@ -68,24 +68,4 @@ theorem fieldFiberι_comp :
     fieldFiberι f p ≫ f = fieldFiberToSpec f p ≫ p.hom :=
   pullback.condition
 
-/-- The scheme-theoretic fibre of `f` over a field-valued point `p`, viewed as an algebraic
-space over `Spec (.of p.K)` by reindexing along `fieldFiberToSpec f p`. -/
-def fiberOverField : AlgebraicSpace (Spec (.of p.K)) :=
-  restrictOver (Over.mk (fieldFiberToSpec f p))
-
-/-- The fibre over its representative field is the restriction of its canonical
-structure morphism to that field. -/
-theorem fiberOverField_eq :
-    fiberOverField f p = restrictOver (Over.mk (fieldFiberToSpec f p)) :=
-  rfl
-
-/-- If `p₀.hom` is a monomorphism representing `f(x)`, there is a unique point of
-the fibre mapping to `x`. -/
-theorem existsUnique_fieldFiber_point_of_mono {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) (x : Points X)
-    (p₀ : FieldValuedPoint Y) [Mono p₀.hom]
-    (hp₀ : Points.mk p₀ = Points.map f x) :
-    ∃! t : Points (fieldFiber f p₀), Points.map (fieldFiberι f p₀) t = x :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

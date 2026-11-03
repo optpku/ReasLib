@@ -32,36 +32,4 @@ universe u
 
 namespace TopCat.Sheaf
 
-/-- Inverse image of sheaves of abelian groups along a continuous map is exact. -/
-@[stacks 01AJ "(3)"]
-theorem pullback_addCommGrp_exact
-    {X Y : TopCat.{u}} (f : X ⟶ Y) :
-    exactFunctor (Y.Sheaf AddCommGrpCat.{u}) (X.Sheaf AddCommGrpCat.{u})
-      (pullback AddCommGrpCat.{u} f) := sorry
-
-/-- Inverse image of abelian sheaves is additive, available to typeclass search. -/
-@[stacks 01AJ "(3), additive inverse image"]
-noncomputable instance pullbackAddCommGrpAdditive
-    {X Y : TopCat.{u}} (f : X ⟶ Y) :
-    (pullback AddCommGrpCat.{u} f).Additive := sorry
-
-/-- Inverse image of abelian sheaves preserves finite limits, available to typeclass search. -/
-@[stacks 01AJ "(3), finite limits"]
-noncomputable instance pullbackAddCommGrpPreservesFiniteLimits
-    {X Y : TopCat.{u}} (f : X ⟶ Y) :
-    PreservesFiniteLimits (pullback AddCommGrpCat.{u} f) := sorry
-
-/-- Inverse image of abelian sheaves preserves finite colimits, available to typeclass search. -/
-@[stacks 01AJ "(3), finite colimits"]
-noncomputable instance pullbackAddCommGrpPreservesFiniteColimits
-    {X Y : TopCat.{u}} (f : X ⟶ Y) :
-    PreservesFiniteColimits (pullback AddCommGrpCat.{u} f) := sorry
-
-/-- Inverse image of abelian sheaves, bundled as an exact functor. -/
-@[stacks 01AJ "(3), bundled exact inverse image"]
-noncomputable abbrev exactPullback
-    {X Y : TopCat.{u}} (f : X ⟶ Y) :
-    Y.Sheaf AddCommGrpCat.{u} ⥤ₑ X.Sheaf AddCommGrpCat.{u} :=
-  ExactFunctor.of (pullback AddCommGrpCat.{u} f)
-
 end TopCat.Sheaf

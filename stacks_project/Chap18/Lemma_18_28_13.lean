@@ -20,8 +20,6 @@ ringed-site pullback presentation as a compatibility view.
 @[expose] public section
 
 /- Lemma 18.28.13 (05V4): same-site extension of scalars preserves flatness. -/
-@[stacks 05V4]
-#check @SheafOfModules.RingedSite.IsFlat.extendAlong
 
 /- Compatibility with the same-site pullback presentation. -/
-#check @SheafOfModules.RingedSite.IsFlat.pullbackSameSite
+

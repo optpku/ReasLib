@@ -23,10 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.IsProper
 
-/-- Properness over a field descends along an arbitrary extension of the ground field. -/
-theorem of_baseChangeToFieldExtension
-    {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    [IsProper (FieldExtension.toBase k K f)] : IsProper f := sorry
-
 end AlgebraicGeometry.IsProper

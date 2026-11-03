@@ -24,13 +24,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- Every Cohen-Macaulay scheme is universally catenary. -/
-instance instUniversallyCatenaryOfCohenMacaulay (S : Scheme.{u}) [Scheme.CohenMacaulay S] :
-    UniversallyCatenary S := by
-  rw [UniversallyCatenary.iff_forall_affineOpen]
-  intro U
-  exact universallyCatenaryRing_of_cohenMacaulayRing
-    ((Scheme.cohenMacaulay_iff_forall_affineOpen_sectionsRing_cohenMacaulayRing S).1
-      inferInstance U)
-
 end AlgebraicGeometry

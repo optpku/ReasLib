@@ -43,51 +43,11 @@ def mapNatTrans {ψ ψ' : CatCospanTransform H I F G} (η : ψ ⟶ ψ') :
     map ψ ⟶ map ψ' :=
   mapFunctor.map η
 
-/-- The left component of the natural transformation induced on pullback maps. -/
-@[simp]
-theorem mapNatTrans.app.fst {ψ ψ' : CatCospanTransform H I F G}
-    (η : ψ ⟶ ψ') (P : H ⊡ I) :
-    ((mapNatTrans η).app P).fst = η.left.app P.fst := sorry
-
-/-- The right component of the natural transformation induced on pullback maps. -/
-@[simp]
-theorem mapNatTrans.app.snd {ψ ψ' : CatCospanTransform H I F G}
-    (η : ψ ⟶ ψ') (P : H ⊡ I) :
-    ((mapNatTrans η).app P).snd = η.right.app P.snd := sorry
-
 /-- An isomorphism of cospan transformations induces a natural isomorphism between the
 corresponding pullback maps. -/
 def mapNatIso {ψ ψ' : CatCospanTransform H I F G} (e : ψ ≅ ψ') :
     map ψ ≅ map ψ' :=
   mapFunctor.mapIso e
-
-/-- The left component of the forward map of the natural isomorphism induced on pullback
-maps. -/
-@[simp]
-theorem mapNatIso.hom.app.fst {ψ ψ' : CatCospanTransform H I F G}
-    (e : ψ ≅ ψ') (P : H ⊡ I) :
-    ((mapNatIso e).hom.app P).fst = e.hom.left.app P.fst := sorry
-
-/-- The right component of the forward map of the natural isomorphism induced on pullback
-maps. -/
-@[simp]
-theorem mapNatIso.hom.app.snd {ψ ψ' : CatCospanTransform H I F G}
-    (e : ψ ≅ ψ') (P : H ⊡ I) :
-    ((mapNatIso e).hom.app P).snd = e.hom.right.app P.snd := sorry
-
-/-- The left component of the inverse map of the natural isomorphism induced on pullback
-maps. -/
-@[simp]
-theorem mapNatIso.inv.app.fst {ψ ψ' : CatCospanTransform H I F G}
-    (e : ψ ≅ ψ') (P : H ⊡ I) :
-    ((mapNatIso e).inv.app P).fst = e.inv.left.app P.fst := sorry
-
-/-- The right component of the inverse map of the natural isomorphism induced on pullback
-maps. -/
-@[simp]
-theorem mapNatIso.inv.app.snd {ψ ψ' : CatCospanTransform H I F G}
-    (e : ψ ≅ ψ') (P : H ⊡ I) :
-    ((mapNatIso e).inv.app P).snd = e.inv.right.app P.snd := sorry
 
 end Limits.CategoricalPullback
 

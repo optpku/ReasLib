@@ -39,29 +39,4 @@ variable (φ : (SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).ob
     CommSq hom (extendRestrictUnit π F') (extendRestrictUnit π G')
       ((restrictionAlong π).map φ) → Lift F' G' φ)
 
-#check (SheafOfModules.RingedSite.FirstOrderThickening.Lift.spec F' G' φ :
-  ∀ f : Lift F' G' φ,
-    CommSq f.hom (extendRestrictUnit π F') (extendRestrictUnit π G')
-      ((restrictionAlong π).map φ))
-
-#check (SheafOfModules.RingedSite.FirstOrderThickening.Lift.vadd_comm F' G' φ :
-  ∀ (β : F' ⟶ idealMulO' π G') (f : Lift F' G' φ),
-    (f.hom + β ≫ kernel.ι (extendRestrictUnit π G')) ≫ extendRestrictUnit π G' =
-      extendRestrictUnit π F' ≫ (restrictionAlong π).map φ)
-
-#check (SheafOfModules.RingedSite.FirstOrderThickening.Lift.vadd F' G' φ :
-  (β : F' ⟶ idealMulO' π G') → (f : Lift F' G' φ) → Lift F' G' φ)
-
-#check (SheafOfModules.RingedSite.FirstOrderThickening.Lift.vadd_hom F' G' φ :
-  ∀ (β : F' ⟶ idealMulO' π G') (f : Lift F' G' φ),
-    (Lift.vadd F' G' φ β f).hom = f.hom + β ≫ kernel.ι (extendRestrictUnit π G'))
-
-#check (SheafOfModules.RingedSite.FirstOrderThickening.Lift.existsUnique_vsub F' G' φ :
-  ∀ f g : Lift F' G' φ,
-    ∃! α : (SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).obj F' ⟶
-        idealMul π G',
-      ∃ β : F' ⟶ idealMulO' π G',
-        (SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).map β = α ∧
-          Lift.vadd F' G' φ β g = f)
-
 end SheafOfModules.RingedSite.FirstOrderThickening

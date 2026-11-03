@@ -28,5 +28,4 @@ open CategoryTheory
 #check @InjectiveTest.target
 #check @InjectiveTest.arrow
 #check @InjectiveTest.arrow_mono
-@[stacks 0FSN] #check @InjectiveTest.injective_iff_lifts
-#check @InjectiveTest.exists_family
+

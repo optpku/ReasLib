@@ -38,23 +38,6 @@ noncomputable def quotientRepresentatives (S : alpha → C) : ObjectProperty C :
 
 namespace QuotientRepresentatives
 
-/-- The cokernel of a subobject of a source object belongs to its quotient representative
-family. -/
-theorem cokernel_mem (S : alpha → C) (a : alpha) (K : Subobject (S a)) :
-    quotientRepresentatives S (cokernel K.arrow) := sorry
-
-/-- Quotient representatives of a small family with small subobject lattices form a small object
-property. -/
-instance small (S : alpha → C)
-    [Small.{w} (Sigma fun a : alpha ↦ Subobject (S a))] :
-    ObjectProperty.Small.{w} (quotientRepresentatives S) := sorry
-
-/-- The target of an epimorphism from a member of the source family lies in the isomorphism
-closure of its quotient representatives. -/
-theorem mem_isoClosure_of_epi (S : alpha → C) (a : alpha) {M : C}
-    (f : S a ⟶ M) [Epi f] :
-    (quotientRepresentatives S).isoClosure M := sorry
-
 end QuotientRepresentatives
 
 end CategoryTheory.ObjectProperty

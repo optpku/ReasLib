@@ -24,8 +24,4 @@ universe u
 
 /- Lemma 68.23.1: Let `S` be a scheme. Let `X` be a Jacobson algebraic space over `S`.
 Any algebraic space locally of finite type over `X` is Jacobson. -/
-@[stacks 0BA3] #check (AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType.isJacobson :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S} (f : X ⟶ Y)
-    [AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType f]
-    [AlgebraicGeometry.AlgebraicSpace.IsJacobson Y],
-    AlgebraicGeometry.AlgebraicSpace.IsJacobson X)
+

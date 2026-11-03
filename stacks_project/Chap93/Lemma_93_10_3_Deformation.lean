@@ -18,7 +18,3 @@ variable (X Y : Scheme.{u}) (f : X ⟶ Y)
 variable (hX : X ⟶ Spec (CommRingCat.of k)) (hY : Y ⟶ Spec (CommRingCat.of k))
 variable (hf : f ≫ hY = hX)
 
-#check (FlatSchemeCat.inf Λ k X hX : Type u)
-#check (FlatSchemeCat.tangentSpace Λ k X hX : Type (u + 1))
-#check (FlatSchemeMorphismCat.inf Λ k f hX hY hf : Type u)
-#check (FlatSchemeMorphismCat.tangentSpace Λ k f hX hY hf : Type (u + 1))

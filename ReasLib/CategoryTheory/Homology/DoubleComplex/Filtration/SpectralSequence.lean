@@ -33,15 +33,6 @@ namespace SpectralSequence
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-/-- The two standard filtrations of a cohomological double complex admit associated
-cohomological spectral sequences. -/
-@[stacks 0130 "the two spectral sequences of a double complex"]
-theorem existsPair
-    (K : HomologicalComplex₂ C (up ℤ) (up ℤ)) [K.HasTotal (up ℤ)] :
-    ∃ E₁ E₂ : CohomologicalSpectralSequence C 0,
-      FilteredComplex.IsAssociated (First.Filtration.total K) E₁ ∧
-        FilteredComplex.IsAssociated (Second.Filtration.total K) E₂ := sorry
-
 end SpectralSequence
 
 end Filtration

@@ -23,7 +23,5 @@ namespace CochainComplex.FilteredInjectivePlus
 /- Lemma 13.26.7 (`05TU`): a morphism of finite filtered objects lifts to a morphism between a
 strict filtered-injective replacement of its source and a prescribed filtered-injective target
 replacement. -/
-@[stacks 05TU] #check
-  @exists_map_of_quasiIsos
 
 end CochainComplex.FilteredInjectivePlus

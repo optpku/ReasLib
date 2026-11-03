@@ -41,22 +41,7 @@ namespace MaximalCohenMacaulay
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- A maximal Cohen-Macaulay module is nontrivial. -/
-theorem nontrivial (h : MaximalCohenMacaulay R M) : Nontrivial M := sorry
-
-/-- A maximal Cohen-Macaulay module has support dimension equal to the Krull dimension of the
-base ring. -/
-theorem supportDim_eq_ringKrullDim (h : MaximalCohenMacaulay R M) :
-    Module.supportDim R M = ringKrullDim R := sorry
-
-/-- A maximal Cohen-Macaulay module is Cohen-Macaulay. -/
-theorem toCohenMacaulay (h : MaximalCohenMacaulay R M) : Module.CohenMacaulay R M := sorry
-
 end MaximalCohenMacaulay
-
-/-- The maximal Cohen-Macaulay condition supplies the Cohen-Macaulay instance. -/
-instance cohenMacaulay_of_maximalCohenMacaulay [MaximalCohenMacaulay R M] :
-    Module.CohenMacaulay R M := sorry
 
 end Module
 

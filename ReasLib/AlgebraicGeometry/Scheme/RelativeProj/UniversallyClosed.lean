@@ -38,13 +38,6 @@ def IntegralDegreeZeroAlgebra (P : RelativeProjPresentation p) : Prop :=
 
 namespace IntegralDegreeZeroAlgebra
 
-/-- A relative projective-spectrum morphism is universally closed when its affine models are
-integral over degree zero and finite type over degree zero. -/
-theorem universallyClosed {P : RelativeProjPresentation p}
-    (hIntegral : P.IntegralDegreeZeroAlgebra)
-    (hFiniteType : P.FiniteTypeAsDegreeZeroAlgebra) :
-    UniversallyClosed p := sorry
-
 end IntegralDegreeZeroAlgebra
 
 end RelativeProjPresentation

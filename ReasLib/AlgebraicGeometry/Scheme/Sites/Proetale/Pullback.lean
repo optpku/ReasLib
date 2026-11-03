@@ -35,9 +35,4 @@ noncomputable abbrev smallProetalePullback (f : T ⟶ S) :
     S.ProEt ⥤ T.ProEt :=
   MorphismProperty.Over.pullback @WeaklyEtale ⊤ f
 
-/-- Base change is continuous for the small pro-étale topologies. -/
-instance smallProetalePullback_isContinuous (f : T ⟶ S) :
-    Functor.IsContinuous (smallProetalePullback f)
-      (ProEt.topology S) (ProEt.topology T) := sorry
-
 end AlgebraicGeometry.Scheme

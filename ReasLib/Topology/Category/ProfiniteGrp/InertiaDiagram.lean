@@ -67,13 +67,4 @@ def InertiaDiagram.of
     square := square
     diagonalTrivial := diagonalTrivial }
 
-/-- The defining specification of an inertia diagram exposes its triangle, square, and trivial
-diagonal laws together. -/
-theorem InertiaDiagram.spec
-    {pi1Ush pi1Uh pi1U pi1Xh pi1X : ProfiniteGrp.{u}}
-    (D : InertiaDiagram pi1Ush pi1Uh pi1U pi1Xh pi1X) :
-    D.ushToUh ≫ D.uhToXh = D.ushToXh ∧
-      CategoryTheory.CommSq D.uhToU D.uhToXh D.uToX D.xhToX ∧
-        (∀ g : pi1Ush, D.ushToXh g = 1) := sorry
-
 end EtaleFundamentalGroup

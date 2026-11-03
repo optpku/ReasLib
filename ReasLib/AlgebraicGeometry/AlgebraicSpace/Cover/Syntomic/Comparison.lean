@@ -25,35 +25,5 @@ universe u v
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Every smooth covering family of algebraic spaces is a syntomic covering. -/
-theorem syntomicCovering_of_smoothCovering {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {ι : Type v} {family : ι → Over X} :
-    SmoothCovering family → SyntomicCovering family :=
-  sorry
-
-/-- Every étale covering family of algebraic spaces is a syntomic covering. -/
-theorem syntomicCovering_of_etaleCovering {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {ι : Type v} {family : ι → Over X} :
-    EtaleCovering family → SyntomicCovering family :=
-  sorry
-
-/-- Every displayed Zariski covering family of algebraic spaces is a syntomic
-covering. -/
-theorem syntomicCovering_of_zariskiPrecoverage {S : Scheme.{u}}
-    {X : AlgebraicSpace S} {ι : Type v} {Xᵢ : ι → AlgebraicSpace S}
-    {f : ∀ i, Xᵢ i ⟶ X} :
-    Presieve.ofArrows Xᵢ f ∈ zariskiPrecoverage S X →
-      SyntomicCovering (fun i ↦ Over.mk (f i)) :=
-  sorry
-
-/-- Every displayed family in the étale precoverage is a syntomic covering after
-presentation as an Over family. -/
-theorem syntomicCovering_of_mem_etalePrecoverage {S : Scheme.{u}}
-    {X : AlgebraicSpace S} {ι : Type v} {Xᵢ : ι → AlgebraicSpace S}
-    {f : ∀ i, Xᵢ i ⟶ X} :
-    Presieve.ofArrows Xᵢ f ∈ etalePrecoverage X →
-      SyntomicCovering (fun i ↦ Over.mk (f i)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace
 

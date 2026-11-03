@@ -51,12 +51,7 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -69,21 +64,6 @@ variable [HasRightDerivedFunctor
     (Sheaf P.obj.right.left.smallEtaleTopology (ModuleCat.{u} Λ))
     (ComplexShape.up ℤ))]
 variable [CompactSpace X.left] [QuasiSeparatedSpace X.left]
-variable [((etaleDerivedLowerShriek X P :
-    EtaleDerived X.left Λ ⥤ EtaleDerived Y Λ)).IsLeftAdjoint]
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedUpperShriek X Λ P : EtaleDerived Y Λ ⥤ EtaleDerived X.left Λ)
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedUpperShriek_def X Λ P :
-    etaleDerivedUpperShriek X Λ P = (etaleDerivedLowerShriek X P).rightAdjoint)
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekAdjunction X Λ P :
-    etaleDerivedLowerShriek X P ⊣ etaleDerivedUpperShriek X Λ P)
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekAdjunction_homEquiv X Λ P :
-  ∀ (L : EtaleDerived X.left Λ) (K : EtaleDerived Y Λ),
-    ((etaleDerivedLowerShriek X P).obj L ⟶ K) ≃
-      (L ⟶ (etaleDerivedUpperShriek X Λ P).obj K))
 
 end AlgebraicGeometry.Scheme.Etale
 

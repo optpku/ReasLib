@@ -29,12 +29,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
 
-/-- The tensor power of an `𝒪_X`-module, based at the monoidal unit of `X.Modules`. -/
-noncomputable def tensorPowerInt (L : X.Modules) (d : ℕ) : X.Modules :=
-  tensorPower L d
-
-/-- The twist of a module by a tensor power of another module. -/
-noncomputable def twist (F L : X.Modules) (d : ℕ) : X.Modules :=
-  tensorObj F (tensorPowerInt L d)
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

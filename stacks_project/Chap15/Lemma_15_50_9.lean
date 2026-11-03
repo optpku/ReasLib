@@ -17,10 +17,6 @@ import StacksCheckRecall
 @stack 07PU
 -/
 
-
 /- Lemma 15.50.9: the polynomial formal fiber in the specified complete-local-domain situation is
 geometrically regular. -/
-@[stacks 07PU "Lemma 15.50.9"]
-#check @IsCompleteLocalRing.polynomial_formalFiber_isGeometricallyRegular
 
-#check @IsGRing.of_finiteType

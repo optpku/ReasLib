@@ -27,12 +27,4 @@ def baseChange {S : Scheme.{u}} {B B' : AlgebraicSpace S}
     (G : GroupAlgebraicSpace B) (f : B' ⟶ B) : GroupAlgebraicSpace B' :=
   (Over.pullback f).mapGrp.obj G
 
-/-- Base change of a group algebraic space locally of finite type is locally of finite type. -/
-instance locallyOfFiniteType_baseChange {S : Scheme.{u}}
-    {B B' : AlgebraicSpace S} (G : GroupAlgebraicSpace B) (g : B' ⟶ B)
-    [AlgebraicSpace.LocallyOfFiniteType G.X.hom] :
-    AlgebraicSpace.LocallyOfFiniteType (baseChange G g).X.hom :=
-  AlgebraicSpace.LocallyOfFiniteType.pullback_snd
-    (inferInstance : AlgebraicSpace.LocallyOfFiniteType G.X.hom) g
-
 end AlgebraicGeometry.GroupAlgebraicSpace

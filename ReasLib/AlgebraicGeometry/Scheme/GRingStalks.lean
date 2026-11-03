@@ -32,20 +32,4 @@ class HasGRingStalks (S : Scheme.{u}) : Prop where
 
 attribute [instance] HasGRingStalks.isGRing_stalk
 
-/-- Every stalk of a scheme with G-ring stalks is a G-ring. -/
-theorem HasGRingStalks.spec (S : Scheme.{u}) [HasGRingStalks S] (x : S) :
-    IsGRing (S.presheaf.stalk x) :=
-  sorry
-
-/-- A scheme has G-ring stalks if and only if every structure-sheaf stalk is a
-G-ring. -/
-theorem hasGRingStalks_iff_forall (S : Scheme.{u}) :
-    HasGRingStalks S ↔ ∀ x : S, IsGRing (S.presheaf.stalk x) :=
-  sorry
-
-/-- The spectrum of a G-ring has G-ring stalks. -/
-instance instHasGRingStalks_of_isGRing {R : Type u} [CommRing R] [IsGRing R] :
-    HasGRingStalks (Spec (.of R)) :=
-  sorry
-
 end AlgebraicGeometry.Scheme

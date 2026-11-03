@@ -32,13 +32,4 @@ etale structure and the morphism to `S`. -/
 abbrev smallEtaleToScheme (S : Scheme.{u}) : S.Etale ⥤ Scheme :=
   MorphismProperty.Over.forget @Etale ⊤ S ⋙ Over.forget S
 
-/-- The source-scheme functor from the small etale site preserves pullbacks. -/
-theorem smallEtaleToScheme_preservesPullbacks_spec (S : Scheme.{u}) :
-    PreservesLimitsOfShape WalkingCospan (smallEtaleToScheme S) := sorry
-
-/-- Typeclass access to pullback preservation by the small etale source functor. -/
-instance smallEtaleToScheme_preservesPullbacks (S : Scheme.{u}) :
-    PreservesLimitsOfShape WalkingCospan (smallEtaleToScheme S) :=
-  smallEtaleToScheme_preservesPullbacks_spec S
-
 end AlgebraicGeometry.Scheme

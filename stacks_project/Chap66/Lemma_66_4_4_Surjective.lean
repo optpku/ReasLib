@@ -24,7 +24,3 @@ universe u
 
 open AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.ofOver_presheaf_surjective_iff :
-  ∀ {S : Scheme.{u}} {T : Over S} {X : AlgebraicSpace S} (f : ofOver T ⟶ X),
-    (MorphismProperty.over (@AlgebraicGeometry.Surjective)).presheaf f ↔
-      Function.Surjective (Points.map f))

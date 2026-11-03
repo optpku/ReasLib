@@ -22,8 +22,6 @@ open CategoryTheory
 /- Lemma 15.87.6 (Stacks 0H9L): a pro-isomorphism of sequential systems induces a
 non-canonical isomorphism between chosen derived limits.  The reusable statement is owned by
 `IsDerivedLimit.existsIso_of_proIso`; this chapter entry is only the source-labelled recall. -/
-@[stacks 0H9L]
-#check @CategoryTheory.IsDerivedLimit.existsIso_of_proIso
 
 #check @CategoryTheory.IsDerivedLimit
 #check @CategoryTheory.Pro.lim

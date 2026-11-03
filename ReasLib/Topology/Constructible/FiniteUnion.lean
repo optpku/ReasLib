@@ -29,10 +29,6 @@ variable {X : Type u} [TopologicalSpace X]
 
 namespace Topology
 
-/-- Any constructible subset is a finite union of locally closed subsets. -/
-theorem IsConstructible.isFiniteUnionOfLocallyClosed {E : Set X} (hE : IsConstructible E) :
-    IsFiniteUnionOfLocallyClosed E := sorry
-
 end Topology
 
 end

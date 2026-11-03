@@ -48,17 +48,6 @@ noncomputable abbrev baseChangeMap {V : D} {U : C} (c : U ⟶ u.obj V) :
   JC.sheafifiedRepresentableMap c ≫
     Functor.SheafifiedRepresentable.pullbackComparison u JD JC V
 
-/-- The representable base-change parameters associated to a commuting square
-`c' ≫ u.map b = a ≫ c` form the corresponding commuting square of sheaves. -/
-@[stacks 04J9 "parameter naturality"]
-theorem baseChangeMap_naturality {V V' : D} {U U' : C}
-    (c : U ⟶ u.obj V) (b : V' ⟶ V) (a : U' ⟶ U)
-    (c' : U' ⟶ u.obj V') (h : c' ≫ u.map b = a ≫ c) :
-    baseChangeMap u c' ≫
-        (u.sheafPullback (Type (max u v)) JD JC).map
-          (JD.sheafifiedRepresentableMap b) =
-      JC.sheafifiedRepresentableMap a ≫ baseChangeMap u c := sorry
-
 end Parameter
 
 section LocalizedInverseImage
@@ -77,24 +66,11 @@ variable [HasWeakSheafify (JC.over (u.obj V)) (Type (max u v))]
 variable [∀ P : (Over V)ᵒᵖ ⥤ Type (max u v),
   (Over.post u).op.HasLeftKanExtension P]
 
-variable [PreservesFiniteLimits
-  ((Over.post u).sheafPullback (Type (max u v)) (JD.over V) (JC.over (u.obj V)))]
 variable [HasSheafify (JC.over U) (Type (max u v))]
 variable [∀ P : (Over U)ᵒᵖ ⥤ Type (max u v),
   (Over.forget U).op.HasLeftKanExtension P]
 variable [∀ P : (Over U)ᵒᵖ ⥤ Type (max u v),
   (Over.map c).op.HasPointwiseRightKanExtension P]
-
-/-- Under representable localization, the inverse image of the localized morphism induced by
-`c : U ⟶ u.obj V` is pullback along the composite of the representable map and the canonical
-pullback comparison. -/
-theorem localizedInverseImage :
-    IsIsomorphic
-      ((u.localizedMorphismOfTopoi c).inverseImage ⋙
-        comparison JC U)
-      (comparison JD V ⋙
-        Over.post (u.sheafPullback (Type (max u v)) JD JC) ⋙
-        Over.pullback (baseChangeMap u c)) := sorry
 
 end LocalizedInverseImage
 
@@ -115,19 +91,6 @@ variable [∀ P : (Over U)ᵒᵖ ⥤ Type (max u v),
 variable [HasWeakSheafify (JD.over V) (Type (max u v))]
 variable [HasWeakSheafify (JC.over U) (Type (max u v))]
 
-/-- Sheaf pullback commutes with representable localization and pullback along the map induced
-by `c : U ⟶ u.obj V`. -/
-@[stacks 04J9 "underlying topos"]
-theorem sheafPullbackOverPullback :
-    IsIsomorphic
-      (u.sheafPullback (Type (max u v)) JD JC ⋙
-        JC.overPullback (Type (max u v)) U ⋙
-        comparison JC U)
-      (JD.overPullback (Type (max u v)) V ⋙
-        comparison JD V ⋙
-        Over.post (u.sheafPullback (Type (max u v)) JD JC) ⋙
-        Over.pullback (baseChangeMap u c)) := sorry
-
 end SheafPullbackAlong
 
 section SheafPullbackAtImage
@@ -145,18 +108,6 @@ variable [∀ P : (Over (u.obj V))ᵒᵖ ⥤ Type (max u v),
   (Over.forget (u.obj V)).op.HasLeftKanExtension P]
 variable [HasWeakSheafify (JD.over V) (Type (max u v))]
 variable [HasWeakSheafify (JC.over (u.obj V)) (Type (max u v))]
-
-/-- The identity-object specialization of `sheafPullbackOverPullback`, stated with the canonical
-representable pullback comparison rather than a redundant identity representable map. -/
-theorem sheafPullbackAtImage :
-    IsIsomorphic
-      (u.sheafPullback (Type (max u v)) JD JC ⋙
-        JC.overPullback (Type (max u v)) (u.obj V) ⋙
-        comparison JC (u.obj V))
-      (JD.overPullback (Type (max u v)) V ⋙
-        comparison JD V ⋙
-        Over.post (u.sheafPullback (Type (max u v)) JD JC) ⋙
-        Over.pullback (Functor.SheafifiedRepresentable.pullbackComparison u JD JC V)) := sorry
 
 end SheafPullbackAtImage
 

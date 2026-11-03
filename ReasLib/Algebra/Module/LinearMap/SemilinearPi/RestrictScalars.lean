@@ -38,21 +38,4 @@ noncomputable def extendPi
     (ι → S) →ₗ[S] ((ModuleCat.restrictScalars φ).obj (ModuleCat.of T M)) :=
   (Pi.basisFun S ι).constr S (fun i ↦ τ (Pi.single i 1))
 
-/-- Evaluation of `LinearMap.RestrictScalars.extendPi` by the transported standard-basis sum. -/
-@[simp, stacks 052N "semilinear finite free scalar transport evaluation"]
-theorem extendPi_apply
-    [Fintype ι] [DecidableEq ι]
-    (σ : R →+* T) (φ : S →+* T) (τ : (ι → R) →ₛₗ[σ] M)
-    (x : ι → S) :
-    extendPi σ φ τ x = ∑ i, φ (x i) • τ (Pi.single i 1) := sorry
-
-/-- The bundled scalar-transport extension is surjective when both the scalar map and the
-original semilinear presentation are surjective. -/
-@[stacks 052N "semilinear finite free scalar transport surjective"]
-theorem extendPi_surjective
-    [Fintype ι] [DecidableEq ι]
-    (σ : R →+* T) (φ : S →+* T) (τ : (ι → R) →ₛₗ[σ] M)
-    (hφ : Function.Surjective φ) (hτ : Function.Surjective τ) :
-    Function.Surjective (extendPi σ φ τ) := sorry
-
 end LinearMap.RestrictScalars

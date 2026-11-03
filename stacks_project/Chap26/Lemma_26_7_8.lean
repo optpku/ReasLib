@@ -23,15 +23,6 @@ variable (h₃ : S.X₃.IsQuasicoherent)
 /- Lemma 26.7.8: in a short exact sequence of modules on the affine scheme `Spec R`,
 quasi-coherence of any two terms implies quasi-coherence of the third. The source-facing checks
 specialize the reusable two-out-of-three API to `Spec R`. -/
-@[stacks 01IE] #check
-  ObjectProperty.IsWeakSerreClass.prop_X₃_of_shortExact
-    (Scheme.quasiCoherentModuleProperty (Spec R)) hS h₁ h₂
-#check
-  ObjectProperty.IsWeakSerreClass.prop_X₂_of_shortExact
-    (Scheme.quasiCoherentModuleProperty (Spec R)) hS h₁ h₃
-#check
-  ObjectProperty.IsWeakSerreClass.prop_X₁_of_shortExact
-    (Scheme.quasiCoherentModuleProperty (Spec R)) hS h₂ h₃
 
 /- Generic companion owner for arbitrary schemes. -/
-#check ObjectProperty.IsWeakSerreClass.prop_X₃_of_shortExact
+

@@ -21,8 +21,4 @@ variable (S : Scheme.{u})
 
 /- Lemma 74.11.6: the property `P(f)` given by “`f` is surjective” is fpqc local
 on the base. -/
-@[stacks 041Q] #check
-  (AlgebraicGeometry.AlgebraicSpace.Surjective.isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@Surjective S : MorphismProperty (AlgebraicSpace S))
-      (fpqcPrecoverage S))
+

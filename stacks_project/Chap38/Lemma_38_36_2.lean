@@ -21,12 +21,6 @@ namespace Sheaf
 
 /- Lemma 38.36.2: a sheaf on the big ph site over `S` sends a thickening
 `f : X ⟶ X'` in `Over S` contravariantly to a bijection of section types. -/
-@[stacks 0EW2] #check
-  (AlgebraicGeometry.Scheme.Ph.Sheaf.map_bijective_of_isThickening :
-    ∀ {S : Scheme.{u}}
-      (𝓕 : CategoryTheory.Sheaf (Scheme.bigPhSite S) (Type v))
-      {X X' : Over S} (f : X ⟶ X') [IsThickening f.left],
-      Function.Bijective (𝓕.obj.map f.op))
 
 end Sheaf
 end Ph

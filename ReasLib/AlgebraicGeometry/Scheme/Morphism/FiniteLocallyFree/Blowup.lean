@@ -26,16 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- A proper morphism over a quasi-compact quasi-separated scheme that is finite locally free
-over a quasi-compact open has a finite locally free strict transform after an admissible blowup
-away from that open. -/
-theorem exists_isAdmissibleBlowup_finiteLocallyFree
-    {S X : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
-    (f : X ⟶ S) [IsProper f]
-    (U : S.Opens) [QuasiCompact U.ι]
-    [IsFiniteLocallyFree (f ∣_ U)] :
-    ∃ (S' : Scheme.{u}) (b : S' ⟶ S) (I : S.IdealSheafData),
-      IsAdmissibleBlowupCenter U b I ∧
-        IsFiniteLocallyFree (strictTransformSnd b (I.comap b) f) := sorry
-
 end AlgebraicGeometry.Scheme.Hom

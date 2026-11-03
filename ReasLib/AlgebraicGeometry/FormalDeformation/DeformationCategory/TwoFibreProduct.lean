@@ -29,23 +29,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace CategoryTheory.Functor
 
-attribute [instance] IsDeformationCategory.hasRimSchlessinger
-
-/-- The 2-fibre product of predeformation categories is a predeformation category. Its residue
-fibre is nonempty with a unique morphism between any two objects. -/
-instance instIsPredeformationCategory_twoFibreProduct
-    {F G H : CofiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u} (ArtinianLocalAlgCat Λ k)}
-    (f : H ⟶ F) (g : G ⟶ F)
-    [IsPredeformationCategory F.p] [IsPredeformationCategory G.p] [IsPredeformationCategory H.p] :
-    IsPredeformationCategory (p (TwoFibreProduct.apex.{u + 1, u, u + 1, u} f g)) := sorry
-
-/-- The two-fibre product of a cospan of deformation categories is a deformation category. -/
-instance instIsDeformationCategory_twoFibreProduct
-    {F G H : CofiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u} (ArtinianLocalAlgCat Λ k)}
-    (f : H ⟶ F) (g : G ⟶ F)
-    [IsDeformationCategory F.p] [IsDeformationCategory G.p] [IsDeformationCategory H.p] :
-    IsDeformationCategory (p (TwoFibreProduct.apex.{u + 1, u, u + 1, u} f g)) where
-  toIsPredeformationCategory := instIsPredeformationCategory_twoFibreProduct f g
-  hasRimSchlessinger := instHasRimSchlessingerPseudoPullback f.hom g.hom
-
 end CategoryTheory.Functor

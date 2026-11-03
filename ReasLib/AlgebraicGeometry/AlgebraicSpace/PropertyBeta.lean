@@ -35,23 +35,6 @@ class HasPropertyBeta {S : Scheme.{u}} (X : AlgebraicSpace S) : Prop where
 
 namespace HasPropertyBeta
 
-/-- An algebraic space with property (β) has, at every point, a monomorphism from the spectrum
-of a field representing that point. -/
-theorem spec {S : Scheme.{u}} (X : AlgebraicSpace S) [HasPropertyBeta X] :
-    ∀ x : Points X, ∃ p : FieldValuedPoint X, Mono p.hom ∧ Points.mk p = x :=
-  sorry
-
-/-- A choice of monomorphism `Spec(K) ⟶ X` at every point witnesses property (β). -/
-theorem of {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (h : ∀ x : Points X, ∃ p : FieldValuedPoint X, Mono p.hom ∧ Points.mk p = x) :
-    HasPropertyBeta X :=
-  sorry
-
 end HasPropertyBeta
-
-/-- A scheme over `S`, viewed as an algebraic space, has property (β). -/
-instance instHasPropertyBeta_ofOver {S : Scheme.{u}} (T : Over S) :
-    HasPropertyBeta (ofOver T) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

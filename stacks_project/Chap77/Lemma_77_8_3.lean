@@ -22,10 +22,4 @@ is zero iff `φ(I) = 0`. The witnessing ideal is `LinearMap.coefficientIdeal`.
 universe uR uM uN uS
 
 /- Lemma 77.8.3 -/
-@[stacks 083L]
-#check (LinearMap.exists_ideal_baseChange_eq_zero_iff :
-  ∀ {R : Type uR} [CommRing R] {M : Type uM} [AddCommGroup M] [Module R M]
-    {N : Type uN} [AddCommGroup N] [Module R N] [Module.Projective R N]
-    (f : M →ₗ[R] N),
-    ∃ I : Ideal R, ∀ (S : Type uS) [CommRing S] [Algebra R S],
-      f.baseChange S = 0 ↔ I.map (algebraMap R S) = ⊥)
+

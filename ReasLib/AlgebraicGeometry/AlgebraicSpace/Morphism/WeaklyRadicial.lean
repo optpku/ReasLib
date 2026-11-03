@@ -209,30 +209,6 @@ theorem exists_mono {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
         ι ≫ pullback.fst p.hom f = specFieldExtensionHom p.structureHom L :=
   isWeaklyRadicialOver.exists_mono _ _ (spec p)
 
-/-- A weakly radicial morphism is surjective, since every field-valued fibre has
-singleton points space. -/
-instance surjective {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [WeaklyRadicial f] : Surjective f := by
-  constructor
-  intro y
-  refine Quotient.inductionOn y ?_
-  intro p
-  obtain ⟨L, hL, hA, hpi, ι, _, hι⟩ := exists_mono (f := f) p
-  letI := hL
-  letI := hA
-  letI := hpi
-  let q : FieldValuedPoint X := FieldValuedPoint.of L
-    (Spec.map (CommRingCat.ofHom (algebraMap p.K L)) ≫ p.structureHom)
-    (ι ≫ pullback.snd p.hom f)
-  refine ⟨Points.mk q, ?_⟩
-  change Points.mk (q.map f) = Points.mk p
-  apply weaklyRadicial_points_mk_eq_of_factorization
-  refine FieldValuedPoint.Factorization.of
-    (Spec.map (CommRingCat.ofHom (algebraMap p.K L))) rfl ?_
-  change specFieldExtensionHom p.structureHom L ≫ p.hom =
-    (ι ≫ pullback.snd p.hom f) ≫ f
-  rw [Category.assoc, ← pullback.condition, ← Category.assoc, hι]
-
 end WeaklyRadicial
 
 /-- A morphism of algebraic spaces is weakly radicial if and only if for every
@@ -250,80 +226,7 @@ theorem weaklyRadicial_iff_forall_specField {S : Scheme.{u}}
   · intro hf
     exact ⟨fun p ↦ hf p.K p.structureHom p.hom⟩
 
-/-- A nonempty field-valued fibre of a universally injective morphism with
-property (β) has singleton points and contains a purely inseparable field spectrum
-as a monomorphism over the source field. -/
-@[stacks 049E]
-theorem isWeaklyRadicialOver.of_universallyInjective_of_propertyBeta
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [UniversallyInjective f] [PropertyBeta f] (p : FieldValuedPoint Y)
-    (hne : Nonempty (Points (pullback p.hom f))) :
-    isWeaklyRadicialOver p.structureHom (pullback.fst p.hom f) :=
-  sorry
-
 namespace WeaklyRadicial
-
-/-- A surjective weakly radicial morphism is surjective on points valued in
-any algebraically closed field. -/
-@[stacks 049E]
-theorem surjectiveOnAlgClosedFieldPoints {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    {f : X ⟶ Y} [WeaklyRadicial f] [Surjective f] (k : Type u) [Field k]
-    [IsAlgClosed k] (σ : Spec (.of k) ⟶ S) :
-    Function.Surjective (fun x : ofOver (Over.mk σ) ⟶ X ↦ x ≫ f) := by
-  intro y
-  obtain ⟨L, hL, hA, hpi, ι, _, hι⟩ :=
-    isWeaklyRadicialOver.exists_mono σ (pullback.fst y f)
-      ((weaklyRadicial_iff_forall_specField f).mp inferInstance k σ y)
-  letI : Field L := hL
-  letI : Algebra k L := hA
-  letI : IsPurelyInseparable k L := hpi
-  let φ : L →ₐ[k] k := IsAlgClosed.lift
-  have hφ : CommRingCat.ofHom (algebraMap k L) ≫ CommRingCat.ofHom φ.toRingHom =
-      𝟙 (CommRingCat.of k) := by
-    ext x
-    exact φ.commutes x
-  have hSpec : Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap k L)) = 𝟙 _ := by
-    rw [← Spec.map_comp, hφ, Spec.map_id]
-  let a : Over.mk σ ⟶
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap k L)) ≫ σ) :=
-    Over.homMk (Spec.map (CommRingCat.ofHom φ.toRingHom)) (by
-      change Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
-        (Spec.map (CommRingCat.ofHom (algebraMap k L)) ≫ σ) = σ
-      rw [← Category.assoc, hSpec, Category.id_comp])
-  let b : ofOver (Over.mk σ) ⟶ specFieldExtension σ L := yoneda.map a
-  have hb : b ≫ specFieldExtensionHom σ L = 𝟙 _ := by
-    change yoneda.map a ≫ yoneda.map _ = 𝟙 _
-    rw [← yoneda.map_comp, ← yoneda.map_id (Over.mk σ)]
-    congr 1
-    exact Over.OverMorphism.ext hSpec
-  refine ⟨b ≫ ι ≫ pullback.snd y f, ?_⟩
-  calc
-    (b ≫ ι ≫ pullback.snd y f) ≫ f =
-        b ≫ ι ≫ pullback.fst y f ≫ y := by
-          simp only [Category.assoc, ← pullback.condition]
-    _ = y := by rw [← Category.assoc ι, hι, ← Category.assoc, hb, Category.id_comp]
-
-/-- A surjective universally injective morphism with property (β) is weakly radicial. -/
-@[stacks 049E]
-instance of_universallyInjective_of_propertyBeta {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [UniversallyInjective f]
-    [PropertyBeta f] [Surjective f] : WeaklyRadicial f := by
-  constructor
-  intro p
-  apply isWeaklyRadicialOver.of_universallyInjective_of_propertyBeta f p
-  obtain ⟨x, hx⟩ := Surjective.map_surjective (f := f) (Points.mk p)
-  revert hx
-  refine Quotient.inductionOn x ?_
-  intro q hq
-  have heq : Points.mk (q.map f) = Points.mk p := hq
-  obtain ⟨e⟩ := Quotient.exact heq
-  let a := ofOverHomMk e.right.schemeHom e.right.fac_structure
-  let b := ofOverHomMk e.left.schemeHom e.left.fac_structure ≫ q.hom
-  have hab : a ≫ p.hom = b ≫ f :=
-    e.right.fac_hom.trans e.left.fac_hom.symm
-  exact ⟨Points.mk (FieldValuedPoint.of e.point.K e.point.structureHom
-    (pullback.lift a b hab))⟩
 
 end WeaklyRadicial
 

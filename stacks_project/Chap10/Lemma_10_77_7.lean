@@ -23,4 +23,4 @@ chapter's auxiliary quotient-exactness proof graph.
 
 /- Lemma 10.77.7 (05CG): if `I` is a nilpotent ideal of a commutative ring `R`, `M / IM` is a
 projective `R ⧸ I`-module, and `M` is flat over `R`, then `M` is projective over `R`. -/
-@[stacks 05CG] #check @Module.Projective.of_flat_of_quotient_of_isNilpotent
+

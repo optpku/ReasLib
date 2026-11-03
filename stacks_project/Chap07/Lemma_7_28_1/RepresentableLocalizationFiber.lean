@@ -18,4 +18,4 @@ source-facing recall.
 @[expose] public section
 
 #check @CategoryTheory.GrothendieckTopology.RepresentableLocalization.comparisonHom
-#check @CategoryTheory.GrothendieckTopology.RepresentableLocalization.lowerShriekOverPullbackComparison
+

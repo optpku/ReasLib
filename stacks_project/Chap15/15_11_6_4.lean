@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- 15.11.6.4: integral-algebra idempotent lifting promotes the quotient section to a product
 decomposition of the integral closure. -/
-@[stacks 0EM4 "integral-closure product decomposition"]
-#check @Ideal.HasIntegralAlgebraIdempotentLifting.exists_integralClosureProductEquiv_of_etaleSection
+

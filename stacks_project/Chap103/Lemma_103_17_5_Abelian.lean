@@ -19,10 +19,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicStack
 
 variable {S : Scheme.{u}} {X : GroupoidsOver S}
-variable [AlgebraicStack X] [IsLocallyNoetherian X]
-
-/-- The inclusion of coherent modules into quasi-coherent modules. -/
-abbrev Coh.qCohLift : Coh X ⥤ QCoh X :=
-  Coh.toQCoh
 
 end AlgebraicGeometry.AlgebraicStack

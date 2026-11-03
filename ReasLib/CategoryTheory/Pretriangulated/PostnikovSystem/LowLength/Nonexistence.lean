@@ -195,27 +195,7 @@ theorem ExistsAtLength.three_of_extends_two
   obtain ⟨Y, toX, connecting, hT⟩ := distinguished_cocone_triangle₁ (ψ.yMap 0)
   exact ⟨mkSucc P Y toX (ψ.yMap 0) connecting hT hfactor⟩
 
-/-- Lemma 13.41.3 (8): for every `n > 2`, existence of Postnikov systems on all complex rows of
-length `n` is not a property of all triangulated categories. -/
-@[stacks 0D81 "failure of universal finite Postnikov-system existence"]
-theorem ExistsAtLength.not_forall_of_two_lt (n : ℕ) (hn : 2 < n) :
-    ¬ ∀ {D : Type 1} [Category.{0} D] [Limits.HasZeroObject D] [HasShift D ℤ] [Preadditive D]
-        [∀ m : ℤ, Functor.Additive (shiftFunctor D m)] [Pretriangulated D],
-      ExistsAtLength D n := sorry
-
 namespace Morphism
-
-/-- Lemma 13.41.3 (7): extension of row morphisms between length-two Postnikov systems is not a
-property of all triangulated categories. -/
-@[stacks 0D81 "failure of universal length-two Postnikov morphism extension"]
-theorem ExtendsAtLength.not_forall_two :
-    ¬ ∀ {D : Type 1} [Category.{0} D] [Limits.HasZeroObject D] [HasShift D ℤ] [Preadditive D]
-        [∀ m : ℤ, Functor.Additive (shiftFunctor D m)] [Pretriangulated D],
-      ExtendsAtLength D 2 := by
-  intro h
-  apply ExistsAtLength.not_forall_of_two_lt 3 (by decide)
-  intro D _ _ _ _ _ _
-  exact ExistsAtLength.three_of_extends_two D (h (D := D))
 
 end Morphism
 

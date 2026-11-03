@@ -31,29 +31,10 @@ namespace AlgebraicGeometry.AlgebraicStack.QuasiCompact
 `g : Z ⟶ Y` be a surjective, flat, locally of finite presentation morphism of
 algebraic stacks. If the base change `TwoFibreProduct.snd f g` is quasi-compact,
 then `f` is quasi-compact. -/
-@[stacks 0DQK] #check
-  (AlgebraicGeometry.AlgebraicStack.QuasiCompact.of_surjective_flat_locallyOfFinitePresentation :
-    ∀ {S : Scheme.{u}}
-    {X Y Z : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    [AlgebraicStack Z] (f : X ⟶ Y) (g : Z ⟶ Y)
-    [Surjective g] [Flat g] [LocallyOfFinitePresentation g]
-    [AlgebraicStack (TwoFibreProduct.apex.{u + 1, u, u + 1, u} f g)]
-    [QuasiCompact (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g)],
-    QuasiCompact f)
 
 /- Quasi-compactness of a morphism of algebraic stacks follows from
 quasi-compactness of the second projection of a bilimit `PseudoPullbackCone`
 against a surjective, flat, locally of finite presentation morphism of
 algebraic stacks. -/
-#check
-  (AlgebraicGeometry.AlgebraicStack.QuasiCompact.of_isBilimit_surjective_flat_locallyOfFinitePresentation :
-    ∀
-    {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    {f : X ⟶ Y} {g : Z ⟶ Y}
-    [Surjective g] [Flat g] [LocallyOfFinitePresentation g]
-    (c : PseudoPullbackCone f g) [AlgebraicStack c.pt] (hc : c.IsBilimit)
-    [QuasiCompact c.snd],
-    QuasiCompact f)
 
 end AlgebraicGeometry.AlgebraicStack.QuasiCompact

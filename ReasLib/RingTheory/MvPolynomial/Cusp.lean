@@ -67,26 +67,4 @@ def originIdeal (k : Type u) [Field k] : Ideal (CoordinateRing k) :=
 theorem originIdeal_eq_span (k : Type u) [Field k] :
     originIdeal k = Ideal.span {coordX k, coordY k} := rfl
 
-/-- The class of `x` lies in the origin ideal. -/
-theorem coordX_mem_originIdeal (k : Type u) [Field k] : coordX k ∈ originIdeal k := sorry
-
-/-- The class of `y` lies in the origin ideal. -/
-theorem coordY_mem_originIdeal (k : Type u) [Field k] : coordY k ∈ originIdeal k := sorry
-
-/-- The origin ideal is the extension of `(x, y) = idealOfVars (Fin 2) k`. -/
-theorem originIdeal_eq_map (k : Type u) [Field k] :
-    originIdeal k =
-      Ideal.map (Ideal.Quotient.mk (relationIdeal k)) (idealOfVars (Fin 2) k) := sorry
-
-/-- The origin ideal is maximal, so it is the prime at which we localize. -/
-instance originIdeal_isMaximal (k : Type u) [Field k] : (originIdeal k).IsMaximal := sorry
-
-/-- The local ring of `k[x, y] ⧸ (y ^ 2 - x ^ 3)` at the origin `(x, y)`. -/
-abbrev LocalRing (k : Type u) [Field k] : Type u :=
-  Localization.AtPrime (originIdeal k)
-
-/-- The local ring of the plane cusp at the origin is Cohen--Macaulay. -/
-instance localRing_cohenMacaulay (k : Type u) [Field k] :
-    Module.CohenMacaulay (LocalRing k) (LocalRing k) := sorry
-
 end MvPolynomial.Cusp

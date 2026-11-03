@@ -40,11 +40,5 @@ variable (G : SheafOfModules (ringSheaf J (Under.mk φ).right))
 variable [HasDerivedCategory (SheafOfModules (ringSheaf J (Under.mk φ).right))]
 
 /- The conormal class is owned by the derived presentation API. -/
-#check (SheafOfModules.RingedSite.NaiveCotangent.conormalHomClass φ G :
-  (E : Sheaf J (Type w)) →
-  (α : E ⟶ FreeAlgebra.Presentation.generators (Under.mk φ)) →
-  (f : (Presentation.ofGenerators E α).X (-1) ⟶ G) →
-  Ext⁽(1 : ℤ)⁾(DerivedCategory.Q.obj (Presentation.ofGenerators E α),
-    DerivedCategory.Q.obj ((CochainComplex.singleFunctor _ 0).obj G)))
 
 end SheafOfModules.RingedSite.NaiveCotangent

@@ -59,36 +59,9 @@ variable {B : RefinementStage.{u, v, q, r, r''} S}
 abbrev toRefinement (f : Hom A B) : OrderedRefinement A.diagram B.diagram :=
   f.refinement
 
-/-- Transport a finite-cover request along a refinement-stage morphism. -/
-noncomputable def mapRequest (f : Hom A B) (request : A.target.Request J) :
-    B.target.Request J :=
-  f.toRefinement.mapRequest request
-
 namespace mapRequest
 
-/-- A realized target request remains realized after transport along a compatible
-refinement-stage morphism. -/
-theorem isRealized (f : Hom A B) (request : A.target.Request J) :
-    request.is_realized → (f.mapRequest request).is_realized := sorry
-
-/-- Transport through a compatible stage morphism agrees with direct transport from the
-original system. -/
-theorem fromSource (f : Hom A B)
-    (request : EssentiallySmallFiber.CoverLift.Request J S) :
-    f.mapRequest (A.mapRequest request) = B.mapRequest request := sorry
-
 end mapRequest
-
-/-- A refinement-stage morphism realizes every finite-cover request already present at its
-source target. -/
-def realizesAll (f : Hom A B) : Prop :=
-  ∀ request : A.target.Request J, (f.mapRequest request).is_realized
-
-/-- Realizing every source-target request is finite-cover lifting by the underlying refinement. -/
-theorem realizesAll_iff_finiteCoverLifts (f : Hom A B) :
-    f.realizesAll (J := J) ↔
-      NatTrans.FiniteCoverLifts.{u, v, q, w'}
-        (OrderedRefinement.EssentiallySmall.fiberMap f.toRefinement) J := sorry
 
 /-- Forget the common-source factorization condition from a refinement-stage morphism, retaining
 the underlying source-free target refinement. -/
@@ -96,22 +69,6 @@ noncomputable def toTarget (f : Hom A B) : Target.Hom A.target B.target where
   refinement := f.toRefinement
 
 namespace toTarget
-
-/-- The target refinement underlying a forgotten refinement-stage morphism is unchanged. -/
-@[simp]
-theorem toRefinement (f : Hom A B) :
-    f.toTarget.toRefinement = f.toRefinement := sorry
-
-/-- Forgetting the common-source factorization does not change finite-cover request transport. -/
-@[simp]
-theorem mapRequest (f : Hom A B) (request : A.target.Request J) :
-    f.toTarget.mapRequest request = f.mapRequest request := sorry
-
-/-- Forgetting the common-source factorization preserves the all-request realization
-predicate. -/
-@[simp]
-theorem realizesAll_iff (f : Hom A B) :
-    f.toTarget.realizesAll (J := J) ↔ f.realizesAll (J := J) := sorry
 
 end toTarget
 end Hom

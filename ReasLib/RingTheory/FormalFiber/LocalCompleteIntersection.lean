@@ -22,13 +22,6 @@ abbrev localCompleteIntersectionRing : FieldAlgebraProperty.{u, v} :=
 
 namespace localCompleteIntersectionRing
 
-/-- Intrinsic local complete intersections satisfy the five formal-fiber permanence laws. -/
-@[stacks 0BJP "local complete intersection formal-fiber laws"]
-theorem formalFiberLaws :
-    (localCompleteIntersectionRing : FieldAlgebraProperty.{u, u}).FormalFiberLaws := sorry
-
 end localCompleteIntersectionRing
-
-attribute [instance] FieldAlgebraProperty.localCompleteIntersectionRing.formalFiberLaws
 
 end FieldAlgebraProperty

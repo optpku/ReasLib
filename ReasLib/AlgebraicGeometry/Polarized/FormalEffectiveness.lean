@@ -29,18 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.Polarized
 
-/-- Every Artin formal object of the stack of polarized proper schemes over
-`specZ` is effective. -/
-@[stacks 0D4U]
-instance instFormalObjectIsEffective (ξ : FormalObject toGroupoidsOverSpecZ) :
-    FormalObject.IsEffective ξ :=
-  sorry
-
-/-- Every formal object of polarized proper schemes over `specZ` is isomorphic
-to the approximation of some complete local object. -/
-theorem exists_completeLocalObject (ξ : FormalObject toGroupoidsOverSpecZ) :
-    ∃ x : CompleteLocalObject toGroupoidsOverSpecZ,
-      Nonempty ((approximation toGroupoidsOverSpecZ).obj x ≅ ξ) :=
-  sorry
-
 end AlgebraicGeometry.Polarized

@@ -27,17 +27,4 @@ namespace HasGlobalDimensionLE
 
 variable {R : Type u} [CommRing R]
 
-/-- Stacks 065T: a common projective-dimension bound for all ideal quotients `R ⧸ I` is a
-global-dimension bound for `R`. -/
-@[stacks 065T "ideal-quotient constructor"]
-theorem of_idealQuotients {n : ℕ}
-    (h : ∀ I : Ideal R, HasProjectiveDimensionLE (ModuleCat.of R (R ⧸ I)) n) :
-    HasGlobalDimensionLE R n := sorry
-
-/-- Stacks 065T: global dimension at most `n` can be tested on the cyclic modules `R ⧸ I`. -/
-@[stacks 065T "ideal-quotient characterization"]
-theorem iff_idealQuotients (n : ℕ) :
-    HasGlobalDimensionLE R n ↔
-      ∀ I : Ideal R, HasProjectiveDimensionLE (ModuleCat.of R (R ⧸ I)) n := sorry
-
 end HasGlobalDimensionLE

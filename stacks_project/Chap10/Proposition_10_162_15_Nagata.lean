@@ -21,7 +21,3 @@ The neutral ring-level Nagata characterization is owned by
 compatibility entry point for the textbook proposition.
 -/
 
-@[stacks 0334]
-#check @NagataRing.tfae
-#check @NagataRing.iff_universallyJapanese_noetherian
-#check @NagataRing.toUniversallyJapanese

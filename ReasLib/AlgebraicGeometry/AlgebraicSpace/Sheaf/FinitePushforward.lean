@@ -30,16 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The geometric stalk of the pushforward of a set-valued small étale sheaf along a finite
-morphism of algebraic spaces is isomorphic to the product of its stalks over the same-field
-geometric fiber. -/
-theorem finite_pushforward_stalk_product
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsFinite f]
-    (ybar : GeometricPoint Y) (F : Sheaf (smallEtaleTopology X) (Type (u + 1))) :
-    IsIsomorphic
-      (GeometricPoint.stalk ybar ((sheafPushforwardType f).obj F).obj)
-      ((x : CategoryTheory.Over.mk ybar.hom ⟶ CategoryTheory.Over.mk f) →
-        GeometricPoint.stalk (GeometricPoint.ofHom ybar x.left) F.obj) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

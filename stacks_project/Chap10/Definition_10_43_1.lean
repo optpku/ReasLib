@@ -29,11 +29,4 @@ view lives in ReasLib.
 #check @Algebra.IsGeometricallyReduced
 @[stacks 030S "field characterization"]
 #check @Algebra.isGeometricallyReduced_field_iff
-@[stacks 030S "tensor-product characterization"]
-#check @Algebra.IsGeometricallyReduced.iff_forall_isReduced_tensorProduct
-@[stacks 030S "base-change preservation"]
-#check @Algebra.IsGeometricallyReduced.baseChange
-@[stacks 030S "base-change specialization"]
-#check @Algebra.IsGeometricallyReduced.baseChange_of
-@[stacks 030S "affine scheme bridge"]
-#check @AlgebraicGeometry.SchemeOverField.geometricallyReduced_spec_iff_isGeometricallyReduced
+

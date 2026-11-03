@@ -17,10 +17,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- A surjective morphism from a smooth curve to a normal curve over a field has smooth target. -/
-theorem smooth_of_surjective_of_normal
-    {k : Type u} [Field k] {X Y : SchemeOverField k} [Curve X] [Curve Y]
-    (f : X ⟶ Y) [Surjective f.left] [Smooth X.hom] (hY : Y.left.isNormal) :
-    Smooth Y.hom := sorry
-
 end AlgebraicGeometry.Scheme.Hom

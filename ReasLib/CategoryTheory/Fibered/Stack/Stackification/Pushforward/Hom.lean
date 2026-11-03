@@ -32,73 +32,7 @@ variable {K : GrothendieckTopology D}
 
 namespace CartesianBasedFunctor.PushforwardHom
 
-/-- Lemma 8.12.10 (tag 04WK), functor owner: compose precomposition by a heterogeneous
-stackification with the cartesian pushforward-pullback Hom functor. The three total categories
-may live in independent universes. -/
-@[stacks 04WK "pushforward Hom functor after stackification"]
-noncomputable def functor
-    {u : C ⥤ D} [HasPullbacks C] [HasEqualizers C]
-    [PreservesLimitsOfShape WalkingCospan u]
-    [PreservesLimitsOfShape WalkingParallelPair u]
-    {X : FiberedCategoryOver.{uC, vC, uX, vX} C}
-    {hX : FiberedCategoryOver.Pushforward.ProjectionChoice u X}
-    {Y : FiberedCategoryOver.{uD, vD, uY, vY} D}
-    (i : CartesianBasedFunctor (FiberedCategoryOver.pushforward u X hX).p Y.p)
-    (T : FiberedCategoryOver.{uD, vD, uT, vT} D) :
-    CartesianBasedFunctor Y.p T.p ⥤
-      CartesianBasedFunctor X.p (FiberedCategoryOver.pullback u T).p :=
-  CartesianBasedFunctor.precomp T.p i ⋙
-    FiberedCategoryOver.Pushforward.CartesianHom.functor u hX T
-
 namespace functor
-
-/-- The object action first precomposes with the stackification map and then applies the
-pushforward-pullback Hom construction. -/
-@[simp, stacks 04WK "pushforward Hom object after stackification"]
-theorem obj
-    {u : C ⥤ D} [HasPullbacks C] [HasEqualizers C]
-    [PreservesLimitsOfShape WalkingCospan u]
-    [PreservesLimitsOfShape WalkingParallelPair u]
-    {X : FiberedCategoryOver.{uC, vC, uX, vX} C}
-    {hX : FiberedCategoryOver.Pushforward.ProjectionChoice u X}
-    {Y : FiberedCategoryOver.{uD, vD, uY, vY} D}
-    (i : CartesianBasedFunctor (FiberedCategoryOver.pushforward u X hX).p Y.p)
-    (T : FiberedCategoryOver.{uD, vD, uT, vT} D)
-    (G : CartesianBasedFunctor Y.p T.p) :
-    (PushforwardHom.functor i T).obj G =
-      FiberedCategoryOver.Pushforward.CartesianHom.obj (hX := hX) u (i.comp G) := sorry
-
-/-- The morphism action first whisks with the stackification map and then applies the
-pushforward-pullback Hom construction. -/
-@[simp, stacks 04WK "pushforward Hom map after stackification"]
-theorem map
-    {u : C ⥤ D} [HasPullbacks C] [HasEqualizers C]
-    [PreservesLimitsOfShape WalkingCospan u]
-    [PreservesLimitsOfShape WalkingParallelPair u]
-    {X : FiberedCategoryOver.{uC, vC, uX, vX} C}
-    {hX : FiberedCategoryOver.Pushforward.ProjectionChoice u X}
-    {Y : FiberedCategoryOver.{uD, vD, uY, vY} D}
-    (i : CartesianBasedFunctor (FiberedCategoryOver.pushforward u X hX).p Y.p)
-    (T : FiberedCategoryOver.{uD, vD, uT, vT} D)
-    {G H : CartesianBasedFunctor Y.p T.p} (eta : G ⟶ H) :
-    (PushforwardHom.functor i T).map eta =
-      FiberedCategoryOver.Pushforward.CartesianHom.map (hX := hX) u
-        ((CartesianBasedFunctor.precomp T.p i).map eta) := sorry
-
-/-- The composite pushforward Hom functor is an equivalence when its first map is a
-stackification and the final target is a stack. -/
-@[stacks 04WK "heterogeneous inverse-image/direct-image Hom equivalence"]
-theorem isEquivalence
-    {u : C ⥤ D} [HasPullbacks C] [HasEqualizers C]
-    [PreservesLimitsOfShape WalkingCospan u]
-    [PreservesLimitsOfShape WalkingParallelPair u]
-    {X : FiberedCategoryOver.{uC, vC, uX, vX} C}
-    {hX : FiberedCategoryOver.Pushforward.ProjectionChoice u X}
-    {Y : FiberedCategoryOver.{uD, vD, uY, vY} D}
-    (i : CartesianBasedFunctor (FiberedCategoryOver.pushforward u X hX).p Y.p)
-    (hi : CartesianBasedFunctor.IsStackification K i)
-    (T : FiberedCategoryOver.{uD, vD, uT, vT} D) [IsStack.OnSite K T.p] :
-    (PushforwardHom.functor i T).IsEquivalence := sorry
 
 end functor
 

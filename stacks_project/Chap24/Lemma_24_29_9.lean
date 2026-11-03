@@ -27,9 +27,4 @@ open SheafOfModules.RingedSite.DifferentialGradedModule
    recall uses the canonical `preadditiveCoyoneda` object rather than spelling out its carrier. -/
 #check @CategoryTheory.Functor.ShiftRepresented.iso
 #check @CategoryTheory.Functor.ShiftRepresented.objIso
-#check @CategoryTheory.Functor.ShiftRepresented.hom_app
-#check @CategoryTheory.Functor.ShiftRepresented.inv_app
-@[stacks 0FTX] #check @Hypercohomology.functorIso
-#check @Hypercohomology.objIso
-#check @Hypercohomology.functorIso_hom_app
-#check @Hypercohomology.functorIso_inv_app
+

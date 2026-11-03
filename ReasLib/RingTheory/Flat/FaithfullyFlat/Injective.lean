@@ -16,9 +16,4 @@ universe u
 
 namespace Module.FaithfullyFlat
 
-/-- A faithfully flat commutative algebra over `ℤ` is not injective as a `ℤ`-module. -/
-@[stacks 08XF]
-theorem not_injective_int (T : Type u) [CommRing T] [Module.FaithfullyFlat ℤ T] :
-    ¬ Module.Injective ℤ T := sorry
-
 end Module.FaithfullyFlat

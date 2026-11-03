@@ -55,22 +55,4 @@ def inducedLocalizedFunctor_fac (S : Submonoid R) :
     (((isTorsion' S).isoModSerre_isInvertedBy_iff (localizedExactFunctor S).obj).2 le_rfl)
     (isTorsion' S).isoModSerre.Q
 
-/-- The inverse sends an `S⁻¹R`-module to its restriction of scalars in the Serre quotient. -/
-theorem quotientRestrictScalars_obj (S : Submonoid R)
-    (N : ModuleCat.{v} (Localization S)) :
-    (quotientRestrictScalars S).obj N =
-      (isTorsion' S).isoModSerre.Q.obj
-        ((restrictScalars (algebraMap R (Localization S))).obj N) :=
-  sorry
-
-/-- The induced localization functor on the Serre quotient by `S`-torsion is an equivalence. -/
-theorem inducedLocalizedFunctor_isEquivalence (S : Submonoid R) :
-    (inducedLocalizedFunctor S).IsEquivalence :=
-  sorry
-
-/-- Localization induces a canonical equivalence from the Serre quotient by `S`-torsion. -/
-instance instIsEquivalenceInducedLocalizedFunctor (S : Submonoid R) :
-    (inducedLocalizedFunctor S).IsEquivalence :=
-  inducedLocalizedFunctor_isEquivalence S
-
 end ModuleCat

@@ -16,9 +16,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupScheme
 
-/-- A group scheme over a characteristic-zero field has reduced underlying scheme. -/
-instance instIsReducedOfCharZero {k : Type u} [Field k] [CharZero k]
-    (G : AlgebraicGeometry.SchemeOverField k) [CategoryTheory.GrpObj G] :
-    AlgebraicGeometry.IsReduced G.left := sorry
-
 end AlgebraicGeometry.GroupScheme

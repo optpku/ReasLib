@@ -21,9 +21,4 @@ variable [∀ P : Y.Etaleᵒᵖ ⥤ Type u,
 variable (xbar : Scheme.GeometricPoint X) (G : Sheaf Y.smallEtaleTopology (Type u))
 
 /- The canonical geometric stalk comparison for inverse image on small étale sites. -/
-#check (AlgebraicGeometry.Scheme.smallEtaleInverseImage_stalkIso f xbar G :
-  (Scheme.GeometricPoint.toSmallEtalePoint xbar).sheafFiber.obj
-    (((Scheme.smallEtalePullback f).sheafPullback (Type u)
-      Y.smallEtaleTopology X.smallEtaleTopology).obj G) ≅
-    (Scheme.GeometricPoint.toSmallEtalePoint
-      (Scheme.smallEtaleInverseImage_imagePoint f xbar)).sheafFiber.obj G)
+

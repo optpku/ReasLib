@@ -43,12 +43,4 @@ variable [Module (MvPolynomial (Fin d) k) M] [IsScalarTower k (MvPolynomial (Fin
 -- in the quotient carrier and scalar-action statements below.
 local notation "S" => MvPolynomial (Fin d) k
 
-omit [Module k M] [IsScalarTower k S M] in
-/-- Helper for Chap10 Lemma 10 58 10: the quotient by `(a)M` is killed by multiplication by
-`a`. -/
-@[stacks 052N "principal scalar quotient annihilation"]
-lemma quotient_smul_eq_zero_of_span_singleton_smul_top
-    (a : S) (q : M ⧸ ((Ideal.span ({a} : Set S)) • (⊤ : Submodule S M))) :
-    a • q = 0 := sorry
-
 end

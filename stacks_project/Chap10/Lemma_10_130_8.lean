@@ -35,5 +35,3 @@ import StacksCheckRecall
 @[stacks 00RL "complete source-facing specification"]
 #check @Algebra.CohenMacaulayFiber.Decomposition.spec
 
-@[stacks 00RL]
-#check @Algebra.CohenMacaulayFiber.Decomposition.nonempty_of_finitePresentation_flat

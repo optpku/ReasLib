@@ -80,42 +80,4 @@ def quotientSpecMap : U.left ⟶ Spec (quotientRing g) :=
   ΓSpec.adjunction.homEquiv U.left (op (quotientRing g))
     (quotientEvaluation σA p f g h hrel).op
 
-/-- The morphism induced by quotient evaluation recovers the original affine-target morphism
-after composition with the coefficient inclusion on spectra. -/
-theorem quotientSpecMap_comp :
-    quotientSpecMap σA p f g h hrel ≫ Spec.map (quotientMap g) =
-      (yoneda.preimage (f ≫ p)).left := by
-  sorry
-
-/-- The morphism induced by quotient evaluation is compatible with the structure map to the base. -/
-theorem quotientSpecMap_over :
-    quotientSpecMap σA p f g h hrel ≫ (Spec.map (quotientMap g) ≫ σA) = U.hom := by
-  rw [← Category.assoc, quotientSpecMap_comp]
-  exact Over.w (yoneda.preimage (f ≫ p))
-
-/-- Quotient evaluation as a morphism of schemes over the base. -/
-def quotientSpecOverMap :
-    U ⟶ Over.mk (Spec.map (quotientMap g) ≫ σA) :=
-  Over.homMk (quotientSpecMap σA p f g h hrel) (quotientSpecMap_over σA p f g h hrel)
-
-/-- Evaluation of sections satisfying polynomial relations gives a commutative square of
-algebraic spaces with the original morphism to the spectrum of the coefficient ring. -/
-theorem quotientEvaluation_commSq :
-    CommSq f (AlgebraicGeometry.AlgebraicSpace.ofOverMap
-      (quotientSpecOverMap σA p f g h hrel)) p
-      (AlgebraicGeometry.AlgebraicSpace.ofOverHomMk (Spec.map (quotientMap g)) rfl) := by
-  constructor
-  change f ≫ p = yoneda.map (quotientSpecOverMap σA p f g h hrel) ≫
-    yoneda.map (Over.homMk (Spec.map (quotientMap g)) rfl :
-      Over.mk (Spec.map (quotientMap g) ≫ σA) ⟶ Over.mk σA)
-  have hw : quotientSpecOverMap σA p f g h hrel ≫
-      (Over.homMk (Spec.map (quotientMap g)) rfl :
-        Over.mk (Spec.map (quotientMap g) ≫ σA) ⟶ Over.mk σA) =
-      yoneda.preimage (f ≫ p) := by
-    apply Over.OverMorphism.ext
-    exact quotientSpecMap_comp σA p f g h hrel
-  exact (yoneda.map_preimage (f ≫ p)).symm.trans
-    ((congrArg (fun k : U ⟶ Over.mk σA => yoneda.map k) hw).symm.trans
-      (yoneda.map_comp _ _))
-
 end AlgebraicGeometry.AlgebraicSpace.AffineComparison

@@ -32,27 +32,4 @@ variable {A : Type u₁} {B : Type u₂}
   [Category.{v₁} A] [Category.{v₂} B]
   [Abelian A] [Abelian B] [HasDerivedCategory.{w} B]
 
-/-- Stacks 05T5: the localization-indexed diagram of a bounded-below object is essentially
-constant in the unbounded setting exactly when it is essentially constant in the bounded-below
-setting. -/
-@[stacks 05T5]
-theorem RightDerived.DefinedAt.iff_boundedBelow
-    (F : A ⥤ B) [F.Additive] (K : HomotopyCategory.Plus A) :
-    RightDerived.DefinedAt (Functor.Homotopy.toDerived F)
-      (HomotopyCategory.quasiIso A (up ℤ)) K.obj ↔
-      RightDerived.DefinedAt F.toBoundedBelowDerived
-        (HomotopyCategory.Plus.quasiIso A) K := sorry
-
-/-- Stacks 05T5: the localization-indexed diagram of a bounded-above object is essentially
-constant in the unbounded setting exactly when it is essentially constant in the bounded-above
-setting. -/
-@[stacks 05T5]
-theorem LeftDerived.DefinedAt.iff_boundedAbove
-    (F : A ⥤ B) [F.Additive] (K : HomotopyCategory.Minus A) :
-    LeftDerived.DefinedAt (Functor.Homotopy.toDerived F)
-      (HomotopyCategory.quasiIso A (up ℤ)) K.obj ↔
-      LeftDerived.DefinedAt F.toBoundedAboveDerived
-        (HomotopyCategory.Minus.quasiIso A) K := sorry
-
-
 end CategoryTheory.Functor

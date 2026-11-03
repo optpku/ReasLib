@@ -31,17 +31,9 @@ variable (J : Type uJ) [Category.{vJ} J]
 
 namespace RightOrthogonal
 
-/-- The right orthogonal of any object property is closed under limits of every shape. -/
-instance closedUnderLimitsOfShape :
-    P.rightOrthogonal.IsClosedUnderLimitsOfShape J := sorry
-
 end RightOrthogonal
 
 namespace LeftOrthogonal
-
-/-- The left orthogonal of any object property is closed under colimits of every shape. -/
-instance closedUnderColimitsOfShape :
-    P.leftOrthogonal.IsClosedUnderColimitsOfShape J := sorry
 
 end LeftOrthogonal
 

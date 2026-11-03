@@ -37,29 +37,6 @@ class IsUniversalEffectiveEpiFamily (K : Over.{w} U) : Prop where
       [∀ i : K.index, HasPullback (K.obj i).hom f] :
     IsEffectiveEpiFamily (K.baseChange f)
 
-/-- Characterization of universally effective epimorphic families by their components and
-all componentwise base changes. -/
-theorem isUniversalEffectiveEpiFamily_iff (K : Over.{w} U) :
-    IsUniversalEffectiveEpiFamily K ↔
-      (∀ i : K.index, (𝟭 C).relativelyRepresentable (K.obj i).hom) ∧
-        ∀ {V : C} (f : V ⟶ U) [∀ i : K.index, HasPullback (K.obj i).hom f],
-          IsEffectiveEpiFamily (K.baseChange f) := sorry
-
-/-- A universally effective epimorphic family is effective epimorphic over its original
-target. -/
-@[instance]
-theorem IsUniversalEffectiveEpiFamily.toIsEffectiveEpiFamily
-    (K : Over.{w} U) [IsUniversalEffectiveEpiFamily K] :
-    IsEffectiveEpiFamily K := sorry
-
-/-- Every componentwise base change of a universally effective epimorphic family is again
-universally effective epimorphic. -/
-@[instance]
-theorem IsUniversalEffectiveEpiFamily.baseChange
-    (K : Over.{w} U) [IsUniversalEffectiveEpiFamily K]
-    {V : C} (f : V ⟶ U) [∀ i : K.index, HasPullback (K.obj i).hom f] :
-    IsUniversalEffectiveEpiFamily (K.baseChange f) := sorry
-
 end SemiRepresentableFamily.Over
 
 end CategoryTheory

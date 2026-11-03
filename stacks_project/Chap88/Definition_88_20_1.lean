@@ -31,7 +31,4 @@ of locally Noetherian formal algebraic spaces over `S`. The morphism `f` is
 rig-étale if every commutative square with affine formal algebraic spaces `U`,
 `V` and étale maps `U ⟶ X`, `V ⟶ Y` representable by algebraic spaces has
 `U ⟶ V` corresponding to a rig-étale map of adic Noetherian topological rings. -/
-@[stacks 0AQM] #check (AlgebraicGeometry.FormalAlgebraicSpace.RigEtale :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y], (X ⟶ Y) → Prop)
+

@@ -77,10 +77,6 @@ theorem chartToS_etale {S : Scheme.{u}} {A : BaseAtlas S} {i : S.carrier}
 /- This is the finite-presentation API entry point used by the classification
    proof.  The target is exactly Mathlib's affine characterization, rather
    than an unrestricted `Scheme` or ring field in the code. -/
-theorem chartToAffine_locallyOfFinitePresentation
-    {S : Scheme.{u}} {A : BaseAtlas S} {i : S.carrier}
-    (c : ChartCode A i) : LocallyOfFinitePresentation (chartToAffine c.1) := by
-  sorry
 
 /- The source index is the carrier of the given étale object.  This is fixed
    before coding and therefore remains in `Type u`. -/
@@ -220,31 +216,15 @@ theorem gluedToS_restricts {S T : Scheme.{u}} {A : BaseAtlas S} {f : T ⟶ S}
 
 /- PROOF DEBT: étaleness is local on the actual open cover.  This theorem is
    intentionally a Prop and is not used to construct the scheme or map. -/
-theorem gluedToS_etale {S T : Scheme.{u}} {A : BaseAtlas S} {f : T ⟶ S}
-    {V : T.Etale} (D : BoundedAtlas A f V) (coverCompat : ∀ x y,
-      pullback.fst ((schemeGlueData D).ι x) ((schemeGlueData D).ι y) ≫ Umap D x =
-        pullback.snd ((schemeGlueData D).ι x) ((schemeGlueData D).ι y) ≫ Umap D y) :
-    Etale (gluedToS D coverCompat) := by
-  sorry
 
 /- PROOF DEBT: this is the exact finite-presentation completeness statement
    needed to populate `BoundedAtlas.chart`.  The witness is Prop-valued; no
    an untracked choice is used here or hidden in a data definition. -/
-theorem affine_etale_chart_code_exists {S : Scheme.{u}} (A : BaseAtlas S)
-    {U : Scheme.{u}} (p : U ⟶ S) [Etale p] (i : S.carrier) (y : U.carrier)
-    (hy : p.base y ∈ A.affineOpen i) :
-    ∃ (W : U.Opens), y ∈ W ∧ IsAffineOpen W ∧
-      W ≤ p ⁻¹ᵁ A.affineOpen i ∧
-      ∃ c : ChartCode A i,
-        ∃ e : chartScheme c ≅ W.toScheme,
-          e.hom ≫ W.ι ≫ p = chartToS c := by
-  sorry
 
 /- The remaining bounded-comma statement is deliberately not encoded as a
    data field.  It still needs the open-union factorization, the comparison
    isomorphism, Hom-smallness, and finality proof; those obligations are listed
    in the accompanying report rather than asserted here. -/
-
 
 /- The canonical point-indexed atlas uses the native range-membership field
    `AffineCover.covers`; it does not wrap that membership in a second witness. -/
@@ -430,12 +410,6 @@ def comparisonIsoOfRangeEq {X Y Z : Scheme.{u}}
     (a : Y ⟶ X) (b : Z ⟶ X) [IsOpenImmersion a] [IsOpenImmersion b]
     (hrange : Set.range a.base = Set.range b.base) : Y ≅ Z :=
   IsOpenImmersion.isoOfRangeEq a b hrange
-
-theorem commaOpenUnion_covers_source {S T : Scheme.{u}} {A : BaseAtlas S}
-    {f : T ⟶ S} {V : T.Etale} {D : BoundedAtlas A f V}
-    {hcompat : coverCompatLaw (A := A) (f := f) V}
-    (k : CommaArrow D hcompat) : commaOpenUnion k = ⊤ := by
-  sorry
 
 /- This is a relation for one supplied witness.  It does not assert a false
    comparison with every arbitrary scheme. -/

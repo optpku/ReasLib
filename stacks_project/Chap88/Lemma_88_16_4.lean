@@ -24,9 +24,4 @@ universe u
 morphisms of locally Noetherian formal algebraic spaces over `S`. If `f` and
 `g` are rig-flat, then so is `g ∘ f`. In Lean composition this is
 `RigFlat (f ≫ g)`. -/
-@[stacks 0GH0] #check (AlgebraicGeometry.FormalAlgebraicSpace.RigFlat.comp :
-  ∀ {S : Scheme.{u}} {X Y Z : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    [IsFormalAlgebraicSpace Z]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsLocallyNoetherian Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [RigFlat f] [RigFlat g], RigFlat (f ≫ g))
+

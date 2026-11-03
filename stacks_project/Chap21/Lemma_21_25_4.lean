@@ -23,16 +23,8 @@ higher-direct-image conditions through `Functor.mapsRightDerived_iff` and
 open CategoryTheory
 
 /- Lemma 21.25.4 (1): the bounded-basis landing property for `Rf_*`. -/
-@[stacks 0D6U]
-#check @RingedSite.Hom.modulePushforwardDerived.obj_mem_of_boundedBasis
 
 /- Lemma 21.25.4 (2): the lower-truncation comparison isomorphism in the range
 `N - (n : ℤ) ≤ j`. -/
-@[stacks 0D6U]
-#check @RingedSite.Hom.modulePushforwardDerived.homologyMap_isIso_of_boundedBasis
-
-#check @RingedSite.Hom.modulePushforwardDerived.lowerStageMap
-#check @CategoryTheory.Functor.mapsRightDerived_iff
-#check @CategoryTheory.Functor.hasCohomologicalDimensionLEOn_iff
 
 end

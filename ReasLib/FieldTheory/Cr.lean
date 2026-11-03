@@ -22,12 +22,4 @@ def IsCr (K : Type u) [Field K] (r : ℕ) : Prop :=
     ∀ (f : MvPolynomial (Fin n) K), f.IsHomogeneous d →
       ∃ α : Fin n → K, MvPolynomial.IsNontrivialSolution f α
 
-/-- The quantified characterization of the `C_r` property of a field using
-homogeneous polynomials of positive degree. -/
-theorem isCr_iff (K : Type u) [Field K] (r : ℕ) :
-    IsCr K r ↔
-      ∀ (d n : ℕ), (0 < d ∧ d ^ r < n) →
-        ∀ (f : MvPolynomial (Fin n) K), f.IsHomogeneous d →
-          ∃ α : Fin n → K, MvPolynomial.IsNontrivialSolution f α := sorry
-
 end Field

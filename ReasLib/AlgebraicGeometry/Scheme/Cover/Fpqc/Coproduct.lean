@@ -29,12 +29,4 @@ namespace AlgebraicGeometry.Scheme
 
 variable {T : Scheme.{u}} {ι : Type v}
 
-/-- An indexed family of scheme morphisms is an fpqc covering if and only if the singleton family
-formed by its coproduct descent morphism is an fpqc covering. -/
-theorem fpqcCovering_iff_coproductSingleton (X : ι → Over T)
-    [HasCoproduct (fun i ↦ (X i).left)] :
-    FpqcCovering X ↔
-      FpqcCovering
-        (FormalCoproduct.Over.coproductSingleton (FormalCoproduct.mk ι X)).obj := sorry
-
 end AlgebraicGeometry.Scheme

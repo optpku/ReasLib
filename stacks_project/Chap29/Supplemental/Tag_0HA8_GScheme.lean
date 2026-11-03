@@ -23,6 +23,3 @@ open scoped AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.Scheme.gScheme_iff :
-  ∀ X : Scheme.{u},
-    X.GScheme ↔ ∀ x : X, ∃ U : X.affineOpens, x ∈ U ∧ IsGRing (Γ(X, U)))

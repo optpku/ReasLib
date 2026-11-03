@@ -20,13 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.ModuleDerived
 
-/-- Derived pullback along equal morphisms of algebraic spaces is isomorphic. -/
-def pullbackCongr {S : Scheme.{u}} {Y X : AlgebraicSpace S} {f g : Y ⟶ X} (h : f = g) :
-    pullback f ≅ pullback g :=
-  eqToIso (congrArg pullback h)
-
-/-- `pullbackCongr` is the functoriality of derived pullback on equal morphisms. -/
-theorem pullbackCongr_eq {S : Scheme.{u}} {Y X : AlgebraicSpace S} {f g : Y ⟶ X}
-    (h : f = g) : pullbackCongr h = eqToIso (congrArg pullback h) := rfl
-
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived

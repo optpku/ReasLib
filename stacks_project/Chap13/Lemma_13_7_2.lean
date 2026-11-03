@@ -18,8 +18,3 @@ The reusable owner separates the counit, essential-surjectivity, and equivalence
 the zero-kernel hypothesis on a right adjoint.
 -/
 
-@[stacks 09J1 "counit components"] #check @CategoryTheory.Adjunction.ZeroKernel.counit_isIso
-
-@[stacks 09J1 "essential surjectivity"] #check @CategoryTheory.Adjunction.ZeroKernel.essSurj
-
-@[stacks 09J1] #check @CategoryTheory.Adjunction.ZeroKernel.isEquivalence

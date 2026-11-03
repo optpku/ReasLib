@@ -31,37 +31,8 @@ variable [P.EssFiniteTypeBaseChange] [P.IsLocal]
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
 variable [IsNoetherianRing R] [Algebra.FiniteType R S]
 
-/-- A quasi-finite map at `p'` transfers property `P` from the corresponding source formal fiber
-to a target formal fiber. -/
-@[stacks 0BIT "(1)"]
-theorem formalFiber (p q : PrimeSpectrum R) (p' q' : PrimeSpectrum S)
-    (hp : PrimeSpectrum.comap (algebraMap R S) p' = p)
-    (hq : PrimeSpectrum.comap (algebraMap R S) q' = q)
-    (hqp' : q'.asIdeal ≤ p'.asIdeal) [Algebra.QuasiFiniteAt R p'.asIdeal]
-    (hP : P q.asIdeal.ResidueField
-      (q.asIdeal.Fiber (PrimeSpectrum.CompletedLocalRing p))) :
-    P q'.asIdeal.ResidueField
-      (q'.asIdeal.Fiber (PrimeSpectrum.CompletedLocalRing p')) := sorry
-
-/-- A quasi-finite map at `p'` transfers property `P` on all formal fibers of the source prime
-localization to all formal fibers of the target prime localization. -/
-@[stacks 0BIT "(2)"]
-theorem formalFibers (p : PrimeSpectrum R) (p' : PrimeSpectrum S)
-    (hp : PrimeSpectrum.comap (algebraMap R S) p' = p)
-    [Algebra.QuasiFiniteAt R p'.asIdeal]
-    (hP : P.HoldsOnFormalFibers (Localization.AtPrime p.asIdeal)) :
-    P.HoldsOnFormalFibers (Localization.AtPrime p'.asIdeal) := sorry
-
 end FieldAlgebraProperty.QuasiFiniteAt
 
 namespace IsPRing
-
-/-- A finite-type quasi-finite algebra over a `P`-ring is again a `P`-ring. -/
-@[stacks 0BIT "(3)"]
-theorem of_quasiFinite (P : FieldAlgebraProperty.{u, u})
-    [P.EssFiniteTypeBaseChange] [P.IsLocal]
-    {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
-    [Algebra.FiniteType R S] [Algebra.QuasiFinite R S]
-    (hR : IsPRing P R) : IsPRing P S := sorry
 
 end IsPRing

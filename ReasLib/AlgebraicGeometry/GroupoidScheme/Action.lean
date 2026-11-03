@@ -239,46 +239,4 @@ theorem ofAction_e {B : Scheme.{u}} (G : Grp (Over B)) (X : GroupScheme.Action G
 theorem ofAction_i {B : Scheme.{u}} (G : Grp (Over B)) (X : GroupScheme.Action G) :
     (ofAction G X).i = actionInverse G X := rfl
 
-/-- The action groupoid over `Y`, regarded over `S` through the structure map `Y ⟶ S`. -/
-def action {S : Scheme.{u}} (Y : Over S) (G : Grp (Over Y.left))
-    (X : GroupScheme.Action G) : GroupoidScheme S :=
-  changeBase Y.hom (ofAction G X)
-
-/-- The object scheme of an action groupoid over `S` is `X` regarded over `S`. -/
-theorem action_U {S : Scheme.{u}} (Y : Over S) (G : Grp (Over Y.left))
-    (X : GroupScheme.Action G) :
-    (action Y G X).U = (Over.map Y.hom).obj X.X := rfl
-
-/-- The arrow scheme is `G.X ⊗ X.X` over `Y`, regarded over `S`. -/
-theorem action_R {S : Scheme.{u}} (Y : Over S) (G : Grp (Over Y.left))
-    (X : GroupScheme.Action G) :
-    (action Y G X).R = (Over.map Y.hom).obj (G.X ⊗ X.X) := rfl
-
-/-- The source map of an action groupoid is the mapped projection `(g, x) ↦ x`. -/
-theorem action_s {S : Scheme.{u}} (Y : Over S) (G : Grp (Over Y.left))
-    (X : GroupScheme.Action G) :
-    (action Y G X).s = (Over.map Y.hom).map (actionSource G X) := rfl
-
-/-- The target map of an action groupoid is the mapped action `(g, x) ↦ g • x`. -/
-theorem action_t {S : Scheme.{u}} (Y : Over S) (G : Grp (Over Y.left))
-    (X : GroupScheme.Action G) :
-    (action Y G X).t = (Over.map Y.hom).map (actionTarget G X) := rfl
-
-/-- Composition in an action groupoid is the mapped group multiplication formula. -/
-theorem action_c {S : Scheme.{u}} (Y : Over S) (G : Grp (Over Y.left))
-    (X : GroupScheme.Action G) :
-    (action Y G X).c =
-      changeBaseComposable Y.hom (ofAction G X) ≫
-        (Over.map Y.hom).map (actionComposition G X) := rfl
-
-/-- The identity map of an action groupoid is the mapped formula `x ↦ (1, x)`. -/
-theorem action_e {S : Scheme.{u}} (Y : Over S) (G : Grp (Over Y.left))
-    (X : GroupScheme.Action G) :
-    (action Y G X).e = (Over.map Y.hom).map (actionIdentity G X) := rfl
-
-/-- The inverse map of an action groupoid is the mapped formula `(g, x) ↦ (g⁻¹, g • x)`. -/
-theorem action_i {S : Scheme.{u}} (Y : Over S) (G : Grp (Over Y.left))
-    (X : GroupScheme.Action G) :
-    (action Y G X).i = (Over.map Y.hom).map (actionInverse G X) := rfl
-
 end AlgebraicGeometry.GroupoidScheme

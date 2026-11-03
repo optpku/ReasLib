@@ -32,19 +32,6 @@ namespace FiberedCategoryOver.Groupoids
 
 open scoped CategoryTheory.TwoFibreProduct
 
-/-- Representability of a two-fibre product is unchanged when both legs are replaced through
-isomorphisms of their underlying based functors. The based-functor owner ensures that every
-component of the comparison lies over an identity of the base. -/
-@[stacks 02Y7 "transport of representability along based-functor isomorphisms"]
-theorem _root_.CategoryTheory.TwoFibreProduct.IsRepresentable.congr_iff_of_basedIso
-    {A B T : FiberedCategoryOver.Groupoids C}
-    {F F' : A ⟶ T} {G G' : B ⟶ T}
-    (α : FiberedCategoryOver.Groupoids.toBasedFunctor F ≅
-      FiberedCategoryOver.Groupoids.toBasedFunctor F')
-    (β : FiberedCategoryOver.Groupoids.toBasedFunctor G ≅
-      FiberedCategoryOver.Groupoids.toBasedFunctor G') :
-    IsRepresentable (F ⊡₂ G) ↔
-      IsRepresentable (F' ⊡₂ G') := sorry
 /- Proof strategy: lift `α` and `β` with
 `Bicategory.InducedBicategory.isoMk`, then apply
 `TwoFibreProduct.ObjectProperty.congr_iff`, specialized to

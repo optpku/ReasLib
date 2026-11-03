@@ -34,22 +34,4 @@ variable {R : Type u} [Ring R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 variable {F : ChainComplex (ModuleCat R) ℕ}
 
-/-- The explicit syzygy family of a free resolution is definitionally the concrete kernel family
-of its associated projective resolution. -/
-@[simp, stacks 00NG "free-resolution syzygy kernel model"]
-theorem syzygy_toProjectiveResolution
-    (π : F ⟶ ChainComplex.moduleSingle R M) [IsFreeResolution π] (d : ℕ) :
-    ChainComplex.syzygy π d =
-      CategoryTheory.ModuleCat.ProjectiveResolution.kernelSyzygy
-        (toProjectiveResolution π) d := sorry
-
-/-- The explicit syzygy of a free resolution is canonically isomorphic to the categorical syzygy
-of its associated projective resolution. -/
-@[stacks 00NG "free-resolution categorical syzygy bridge"]
-noncomputable def syzygyIso
-    (π : F ⟶ ChainComplex.moduleSingle R M) [IsFreeResolution π] (d : ℕ) :
-    ChainComplex.syzygy π d ≅ (toProjectiveResolution π).syzygy d :=
-  (CategoryTheory.ModuleCat.ProjectiveResolution.kernelSyzygy.syzygyIsoKernel
-    (toProjectiveResolution π) d).symm
-
 end ChainComplex.IsFreeResolution

@@ -29,10 +29,4 @@ universe u
 representable by algebraic spaces. Then `f` is universally injective as in
 Properties of Stacks, Section 100.3 if and only if for every morphism of
 algebraic stacks `Z ⟶ Y` the map `|Z ×_Y X| ⟶ |Z|` is injective. -/
-@[stacks 0CI1]
-#check (AlgebraicGeometry.Groupoids.Hom.has_universallyInjective_iff :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y},
-    relativelyRepresentableByAlgebraicSpaces f →
-      (AlgebraicGeometry.Groupoids.Hom.has (@AlgebraicSpace.UniversallyInjective S) f ↔
-        AlgebraicStack.UniversallyInjective f))
+

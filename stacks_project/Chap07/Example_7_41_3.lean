@@ -27,8 +27,7 @@ is already canonical mathlib API. -/
 
 /- Example 7.41.3 (1) (04D8): the collapse pushforward does not preserve
 coequalizers. -/
-@[stacks 04D8 "(1)"] #check @TopCat.Counterexample.DiscreteTwoPoint.not_preservesCoequalizers
 
 /- Example 7.41.3 (2) (04D8): the collapse pushforward does not preserve
 pushouts. -/
-@[stacks 04D8 "(2)"] #check @TopCat.Counterexample.DiscreteTwoPoint.not_preservesPushouts
+

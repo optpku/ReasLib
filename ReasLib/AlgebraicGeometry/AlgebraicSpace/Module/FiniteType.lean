@@ -20,10 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-/-- The structure sheaf of an algebraic space, viewed as a module over itself, is of
-finite type. -/
-instance instIsFiniteTypeUnit {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    (SheafOfModules.unit (structureSheaf X) : X.Modules).IsFiniteType :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

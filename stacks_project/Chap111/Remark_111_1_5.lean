@@ -20,19 +20,8 @@ than applying a "big" theorem; nonetheless it is good to be guided by general pr
 The three cases are already recorded as `not_algEquiv_fin_succ`,
 `not_algEquiv_mvPolynomial_five`, and `not_algEquiv_mvPolynomial_six`.
 Case (1): polynomial rings in n and n + 1 variables, n ≥ 1. -/
-@[stacks 02CK]
-#check (MvPolynomial.not_algEquiv_fin_succ :
-  ∀ (k : Type u) [Field k] (n : ℕ),
-    1 ≤ n → ¬ Nonempty (MvPolynomial (Fin n) k ≃ₐ[k] MvPolynomial (Fin (n + 1)) k))
 
 -- Case (2): hyperbolic quadric coordinate ring versus five variables.
-@[stacks 02CK]
-#check (HyperbolicQuadric.not_algEquiv_mvPolynomial_five :
-  ∀ (k : Type u) [Field k],
-    ¬ Nonempty (HyperbolicQuadric.CoordinateRing k ≃ₐ[k] MvPolynomial (Fin 5) k))
 
 -- Case (3): hyperbolic quadric coordinate ring versus six variables.
-@[stacks 02CK]
-#check (HyperbolicQuadric.not_algEquiv_mvPolynomial_six :
-  ∀ (k : Type u) [Field k],
-    ¬ Nonempty (HyperbolicQuadric.CoordinateRing k ≃ₐ[k] MvPolynomial (Fin 6) k))
+

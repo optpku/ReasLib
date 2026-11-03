@@ -29,9 +29,4 @@ namespace CategoryTheory
 
 variable [HasProducts.{w} AddCommGrpCat.{z}]
 
-/-- Products of any declared size in `AddCommGrpCat` are exact. -/
-@[stacks 079B "universe-polymorphic exact products of abelian groups"]
-noncomputable instance addCommGrpCat_ab4StarOfSize :
-    AB4StarOfSize.{w} AddCommGrpCat.{z} := sorry
-
 end CategoryTheory

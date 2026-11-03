@@ -28,15 +28,4 @@ variable (Λ k : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace ArtinianLocalAlgCat
 
-/-- Dual-number scalar multiplication is the canonical scaling of the epsilon coefficient. -/
-abbrev dualNumberSMul (scalar : k) : dualNumber Λ k ⟶ dualNumber Λ k :=
-  dualNumberScaleHom Λ scalar
-
-#check (ArtinianLocalAlgCat.squareZeroFunctor Λ k :
-  FGModuleCat.{u} k ⥤ ArtinianLocalAlgCat Λ k)
-
-#check (ArtinianLocalAlgCat.dualNumberScaleHom_hom Λ k :
-  ∀ scalar : k, (dualNumberSMul Λ k scalar).hom =
-    (TrivSqZeroExt.map (LinearMap.lsmul k k scalar)).restrictScalars Λ)
-
 end ArtinianLocalAlgCat

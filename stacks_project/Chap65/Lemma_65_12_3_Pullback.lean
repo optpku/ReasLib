@@ -44,11 +44,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
   ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (g : Z ⟶ Y)
     [IsImmersion f] [HasPullback f g], IsImmersion (pullback.snd f g))
 
-#check (AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion.of_isPullback :
-  ∀ {S : Scheme.{u}} {X Y U P : AlgebraicSpace S}
-    {f : Y ⟶ X} {ι : U ⟶ X} {pY : P ⟶ Y} {pU : P ⟶ U} [IsClosedImmersion ι],
-    IsPullback pY pU f ι → IsClosedImmersion pY)
-
 #check (AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion.pullback_snd :
   ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} {f : X ⟶ Y},
     IsClosedImmersion f → ∀ (g : Z ⟶ Y) [HasPullback f g],
@@ -57,11 +52,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 #check (AlgebraicGeometry.AlgebraicSpace.isClosedImmersion_pullback_snd :
   ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (g : Z ⟶ Y)
     [IsClosedImmersion f] [HasPullback f g], IsClosedImmersion (pullback.snd f g))
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsOpenImmersion.of_isPullback :
-  ∀ {S : Scheme.{u}} {X Y U P : AlgebraicSpace S}
-    {f : Y ⟶ X} {ι : U ⟶ X} {pY : P ⟶ Y} {pU : P ⟶ U} [IsOpenImmersion ι],
-    IsPullback pY pU f ι → IsOpenImmersion pY)
 
 #check (AlgebraicGeometry.AlgebraicSpace.IsOpenImmersion.pullback_snd :
   ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} {f : X ⟶ Y},

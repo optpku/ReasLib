@@ -40,16 +40,6 @@ theorem finite_connectedComponents_of_compactSpace_of_isOpen_connectedComponent
     ConnectedComponents.discreteTopology_iff.mpr hopen
   exact finite_of_compact_of_discrete
 
-/-- A space with finitely many irreducible components has finitely many connected components. -/
-theorem finite_connectedComponents_of_finite_irreducibleComponents
-    [Finite (irreducibleComponents X)] :
-    Finite (ConnectedComponents X) := sorry
-
 namespace ConnectedComponents
-
-/-- In a space with finitely many irreducible components, every connected component is clopen. -/
-theorem isClopen_set_of_finite_irreducibleComponents
-    [Finite (irreducibleComponents X)] (C : ConnectedComponents X) :
-    IsClopen C.set := sorry
 
 end ConnectedComponents

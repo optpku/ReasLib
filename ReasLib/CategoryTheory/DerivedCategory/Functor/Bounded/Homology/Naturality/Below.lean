@@ -59,30 +59,6 @@ noncomputable abbrev derivedNatTrans (α : F ⟶ G) (n : ℤ) :
 
 namespace homologyFunctorIso
 
-/-- The forward bounded-below homology comparison is natural in the additive functor. -/
-@[reassoc, stacks 015H "naturality of bounded-below termwise homology comparison"]
-theorem naturality (α : F ⟶ G) (n : ℤ) :
-    cochainNatTrans α n ≫ (homologyFunctorIso G n).hom =
-      (homologyFunctorIso F n).hom ≫ derivedNatTrans α n := sorry
-
-/-- Pointwise form of naturality for the forward bounded-below homology comparison. -/
-@[reassoc]
-theorem naturality_app (α : F ⟶ G) (L : CochainComplex.Plus A) (n : ℤ) :
-    (cochainNatTrans α n).app L ≫ (homologyIso G L n).hom =
-      (homologyIso F L n).hom ≫ (derivedNatTrans α n).app L := sorry
-
-/-- The inverse bounded-below homology comparison is natural in the additive functor. -/
-@[reassoc]
-theorem inv_naturality (α : F ⟶ G) (n : ℤ) :
-    derivedNatTrans α n ≫ (homologyFunctorIso G n).inv =
-      (homologyFunctorIso F n).inv ≫ cochainNatTrans α n := sorry
-
-/-- Pointwise form of naturality for the inverse bounded-below homology comparison. -/
-@[reassoc]
-theorem inv_naturality_app (α : F ⟶ G) (L : CochainComplex.Plus A) (n : ℤ) :
-    (derivedNatTrans α n).app L ≫ (homologyIso G L n).inv =
-      (homologyIso F L n).inv ≫ (cochainNatTrans α n).app L := sorry
-
 end homologyFunctorIso
 
 end CategoryTheory.Functor.Homotopy.Plus.Homology

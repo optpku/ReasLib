@@ -21,6 +21,5 @@ Cech complex. -/
 
 /- The construction is natural in the coefficient presheaf, with a named degreewise formula. -/
 #check @CategoryTheory.cechComplexMapOfRefinementNatTrans
-#check @CategoryTheory.cechComplexMapOfRefinement_f
 
 end

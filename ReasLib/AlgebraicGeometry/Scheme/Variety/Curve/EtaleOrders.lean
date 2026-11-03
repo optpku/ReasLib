@@ -81,66 +81,12 @@ instance IntegralAffineOpen.toEtale_isAffine (U : X.left.Etale)
   change IsAffine (V.1 : Scheme)
   infer_instance
 
-/-- The integral affine opens cover every étale object. -/
-theorem integralAffineOpenCover (U : X.left.Etale) :
-    Sieve.ofArrows (fun V : IntegralAffineOpen X U => V.toEtale)
-        (fun V => V.inclusion) ∈ X.left.smallEtaleTopology U := sorry
-
 /-- Every étale object over the smooth curve is locally Noetherian. -/
 theorem isLocallyNoetherian (U : X.left.Etale) : IsLocallyNoetherian U.left := by
   exact @LocallyOfFiniteType.isLocallyNoetherian U.left X.left U.hom inferInstance
     (LocallyOfFiniteType.isLocallyNoetherian X.hom)
 
 variable (U : X.left.Etale) [IsIntegral U.left]
-
-/-- The image of the generic point of an integral étale object is the generic point. -/
-theorem genericPoint_image : U.hom (genericPoint U.left) = genericPoint X.left := sorry
-
-/-- The generic point of an integral étale object lifted to its generic fibre. -/
-noncomputable def genericPointLift :
-    Spec (U.left.residueField (genericPoint U.left)) ⟶
-      (smallEtalePullback (genericPointInclusion X)).obj U |>.left :=
-  pullback.lift
-    (U.left.fromSpecResidueField (genericPoint U.left))
-    (Spec.map ((X.left.residueFieldCongr (genericPoint_image X U)).inv ≫
-      U.hom.residueFieldMap (genericPoint U.left)))
-    (by sorry)
-
-/-- Evaluation of a generic-fibre unit in the function field of an integral object. -/
-noncomputable def genericUnit :
-    Γ(((smallEtalePullback (genericPointInclusion X)).obj U).left, ⊤)ˣ →*
-      U.left.functionFieldˣ :=
-  Units.map
-    ((IsLocalRing.ResidueField.lift (RingHom.id U.left.functionField)).comp
-      ((Scheme.ΓSpecIso (U.left.residueField (genericPoint U.left))).hom.hom.comp
-        (genericPointLift X U).appTop.hom))
-
-/-- The order of a generic-fibre unit at a point of a closed fibre. -/
-noncomputable def fibreOrder (x : ClosedPoint X) :
-    Additive Γ(((smallEtalePullback (genericPointInclusion X)).obj U).left, ⊤)ˣ →+
-      ((smallEtalePullback (closedPointInclusion X x.1 x.2)).obj U).left → ULift.{u} ℤ :=
-  AddMonoidHom.mk'
-    (fun s point =>
-      ULift.up
-        (@Scheme.ord U.left inferInstance (isLocallyNoetherian X U)
-          (genericUnit X U (Additive.toMul s)).val
-          ((pullback.fst U.hom (closedPointInclusion X x.1 x.2)) point)))
-    (by sorry)
-
-/-- Fibre orders commute with restriction along a morphism of integral étale objects. -/
-theorem fibreOrder_map {V : X.left.Etale} [IsIntegral V.left]
-    (f : U ⟶ V) (x : ClosedPoint X) (s :
-      Additive Γ(((smallEtalePullback (genericPointInclusion X)).obj V).left, ⊤)ˣ)
-    (point : ((smallEtalePullback (closedPointInclusion X x.1 x.2)).obj U).left) :
-    fibreOrder X U x ((unitsAddPresheaf _).map
-        ((smallEtalePullback (genericPointInclusion X)).map f).op s) point =
-      fibreOrder X V x s (((smallEtalePullback (closedPointInclusion X x.1 x.2)).map f).left
-        point) := sorry
-
-/-- On an integral affine étale object, a fibre order has finite support. -/
-theorem fibreOrder_finite (hU : IsAffine U.left) (s :
-      Additive Γ(((smallEtalePullback (genericPointInclusion X)).obj U).left, ⊤)ˣ) :
-    {x : ClosedPoint X | fibreOrder X U x s ≠ 0}.Finite := sorry
 
 end EtaleOrders
 

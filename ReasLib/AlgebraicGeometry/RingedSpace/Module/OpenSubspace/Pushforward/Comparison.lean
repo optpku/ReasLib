@@ -71,56 +71,11 @@ noncomputable def restrictionMap {W U : Opens X.carrier} (h : W ≤ U)
       ((moduleRestrictionBetweenOpens X h).obj ((moduleRestrictionToOpen X U).obj F)) ≫
     (modulePushforwardFromOpen W).map ((OpenSubspace.Restriction.compIso X h).hom.app F)
 
-/-- The open-subspace restriction comparison is natural in the ambient module. -/
-theorem restrictionMap_naturality {W U : Opens X.carrier} (h : W ≤ U)
-    {F G : RingedSpace.Modules X} (φ : F ⟶ G) :
-    (moduleRestrictionToOpen X U ⋙ modulePushforwardFromOpen U).map φ ≫
-        restrictionMap h G =
-      restrictionMap h F ≫
-        (moduleRestrictionToOpen X W ⋙ modulePushforwardFromOpen W).map φ := sorry
-
 /-- Restrict to `U`, push forward to `X`, then push forward along `f : X ⟶ Y`. -/
 @[stacks 08DP "pushforward after restriction to an open subspace"]
 abbrev along {Y : RingedSpace.{u}} (f : X ⟶ Y) (U : Opens X.carrier) :
     RingedSpace.Modules X ⥤ RingedSpace.Modules Y :=
   moduleRestrictionToOpen X U ⋙ modulePushforwardFromOpen U ⋙
     RingedSpace.Hom.pushforward f
-
-/-- Pushforward after restriction to an open subspace is additive whenever pushforward along the
-ambient morphism is additive. -/
-@[stacks 08DP "additivity of pushforward after open restriction"]
-instance alongAdditive {Y : RingedSpace.{u}} (f : X ⟶ Y)
-    [(RingedSpace.Hom.pushforward f).Additive] (U : Opens X.carrier) :
-    (along f U).Additive := sorry
-
-/-- Naturality of the unit comparison after applying direct image along `f`. -/
-theorem alongUnit_naturality {Y : RingedSpace.{u}} (f : X ⟶ Y)
-    (U : Opens X.carrier) {F G : RingedSpace.Modules X} (φ : F ⟶ G) :
-    (RingedSpace.Hom.pushforward f).map φ ≫
-        (RingedSpace.Hom.pushforward f).map ((adjunction X U).unit.app G) =
-      (RingedSpace.Hom.pushforward f).map ((adjunction X U).unit.app F) ≫
-        (RingedSpace.Hom.pushforward f).map
-          ((moduleRestrictionToOpen X U ⋙ modulePushforwardFromOpen U).map φ) := sorry
-
-/-- The adjunction unit, followed by direct image along `f`, as a natural transformation. -/
-@[stacks 08DP "unit after pushforward from an open subspace"]
-noncomputable def alongUnit {Y : RingedSpace.{u}} (f : X ⟶ Y) (U : Opens X.carrier) :
-    RingedSpace.Hom.pushforward f ⟶ along f U where
-  app F := (RingedSpace.Hom.pushforward f).map ((adjunction X U).unit.app F)
-  naturality {_ _} φ := alongUnit_naturality f U φ
-
-/-- Naturality of the nested-open comparison after applying direct image along `f`. -/
-theorem alongRestriction_naturality {Y : RingedSpace.{u}} (f : X ⟶ Y)
-    {W U : Opens X.carrier} (h : W ≤ U) {F G : RingedSpace.Modules X} (φ : F ⟶ G) :
-    (along f U).map φ ≫ (RingedSpace.Hom.pushforward f).map (restrictionMap h G) =
-      (RingedSpace.Hom.pushforward f).map (restrictionMap h F) ≫ (along f W).map φ := sorry
-
-/-- The restriction comparison for nested opens, followed by direct image along `f`, as a
-natural transformation. -/
-@[stacks 08DP "restriction comparison after further pushforward"]
-noncomputable def alongRestriction {Y : RingedSpace.{u}} (f : X ⟶ Y)
-    {W U : Opens X.carrier} (h : W ≤ U) : along f U ⟶ along f W where
-  app F := (RingedSpace.Hom.pushforward f).map (restrictionMap h F)
-  naturality {_ _} φ := alongRestriction_naturality f h φ
 
 end AlgebraicGeometry.RingedSpace.OpenSubspace.Pushforward

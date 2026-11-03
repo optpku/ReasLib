@@ -40,47 +40,6 @@ abbrev object (hXY : X ≤ Y) : FilteredObject C :=
   (FilteredObject.Subobject.quotient A X).subobject
     (CategoryTheory.subobjectSubquotientSubobject hXY)
 
-/-- The canonical map `Y ⟶ Y / X` preserves the induced and subquotient filtrations. -/
-theorem map_preserves (hXY : X ≤ Y) (i : ℤ) :
-    ((object A hXY).filtration i).Factors
-      (((A.subobject Y).filtration i).arrow ≫
-        CategoryTheory.subobjectToSubquotient hXY) := sorry
-
-/-- The canonical quotient morphism from the induced filtration on `Y` to the filtered
-subquotient `Y / X`. -/
-def map (hXY : X ≤ Y) :
-    A.subobject Y ⟶ object A hXY where
-  hom := CategoryTheory.subobjectToSubquotient hXY
-  preserves := map_preserves A hXY
-
-/-- Forgetting filtrations identifies the filtered subquotient morphism with the canonical
-categorical map `Y ⟶ Y / X`. -/
-theorem map_hom (hXY : X ≤ Y) :
-    (map A hXY).hom = CategoryTheory.subobjectToSubquotient hXY := sorry
-
-/-- After embedding `Y / X` into `A / X`, its `i`-th filtered stage is the image of the
-`i`-th induced stage of `Y` under the ambient quotient map. -/
-@[stacks 0129]
-theorem stageMap_eq_image (hXY : X ≤ Y) (i : ℤ) :
-    (Subobject.map (CategoryTheory.subobjectSubquotientSubobject hXY).arrow).obj
-        ((object A hXY).filtration i) =
-      imageSubobject
-        ((((A.subobject Y).filtration i).arrow ≫ Y.arrow) ≫
-          cokernel.π X.arrow) := sorry
-
-/-- The quotient filtration on `Y / X` obtained from the induced filtration on `Y` agrees with
-the filtration induced from the ambient quotient `A / X`. -/
-@[stacks 0129]
-theorem quotientFiltration_eq_induced (hXY : X ≤ Y) :
-    (A.subobject Y).filtration.quotient
-        (map A hXY).hom =
-      (object A hXY).filtration := sorry
-
-/-- The canonical morphism from an induced subobject filtration to its subquotient is strict. -/
-@[stacks 0129]
-theorem map_strict (hXY : X ≤ Y) :
-    Hom.Strict (map A hXY) := sorry
-
 end Subobject.Subquotient
 
 end CategoryTheory.FilteredObject

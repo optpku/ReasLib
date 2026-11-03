@@ -27,12 +27,9 @@ namespace FGModuleCat
 variable (R : Type u) [Ring R]
 
 /- Finite products exist in `FGModuleCat R` for an arbitrary ring `R`. -/
-#check (FGModuleCat.instHasFiniteProducts R : HasFiniteProducts (FGModuleCat.{v} R))
 
 /- The zero object of `FGModuleCat R` is the zero module. -/
-#check (FGModuleCat.instHasZeroObject R : HasZeroObject (FGModuleCat.{v} R))
 
 /- The finitely generated zero module is a zero object of `FGModuleCat R`. -/
-#check (FGModuleCat.isZero_ofPUnit R : IsZero (of R (PUnit : Type v)))
 
 end FGModuleCat

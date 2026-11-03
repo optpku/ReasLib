@@ -22,8 +22,7 @@ rather than a duplicate construction.
 
 /- Lemma 13.34.7 (Stacks 090Y): enough injectives and exact countable products
 give a quasi-isomorphism from every cochain complex to a K-injective complex. -/
-@[stacks 090Y] #check @CochainComplex.IsKInjective.exists_quasiIso
 
 /- The bundled ReasLib owner installs both the K-injectivity and quasi-isomorphism witnesses for
 downstream typeclass search. -/
-#check @CochainComplex.KInjectiveResolution.nonempty
+

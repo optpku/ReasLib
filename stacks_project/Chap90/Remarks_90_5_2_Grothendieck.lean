@@ -22,13 +22,4 @@ namespace CategoryTheory
 universe u v w vS
 variable {C : Type u} [Category.{v} C]
 
-#check (CategoryTheory.Functor.ofGroupoidValued :
-  (C ⥤ Grpd.{vS, w}) → CofiberedCategoryOver.Groupoids.{u, v, max u w, max v vS} C)
-#check (CategoryTheory.Functor.ofTypeValued :
-  (C ⥤ Type w) → CofiberedCategoryOver.Groupoids.{u, v, max u w, v} C)
-#check (CategoryTheory.Functor.ofTypeValuedMap.bijective :
-  {F G : C ⥤ Type w} →
-    Function.Bijective (Functor.ofTypeValuedMap : (F ⟶ G) →
-      (Functor.ofTypeValued F ⟶ Functor.ofTypeValued G)))
-
 end CategoryTheory

@@ -50,16 +50,6 @@ def carrier {i : Z ⟶ X} [IsClosedImmersion i] {c : ℕ} :
   | .equations P => P.carrier
   | .away U _ => U
 
-/-- The local section map on a geometric chart; on an off-support chart it is the canonical zero
-map. -/
-noncomputable def localMap {i : Z ⟶ X} [IsClosedImmersion i] {c : ℕ}
-    (P : Presentation i c) (ℱ : Scheme.QCoh X) :
-    ((sourceFunctor i c).obj ℱ).val.presheaf.obj (op P.carrier) ⟶
-      ((functor i c).obj ℱ).val.presheaf.obj (op P.carrier) :=
-  match P with
-  | .equations Q => EquationPresentation.localMap Q ℱ
-  | .away _ _ => 0
-
 end Presentation
 
 /-- The induced category of geometric equation charts and off-support charts. Its morphisms are
@@ -71,35 +61,6 @@ abbrev PresentationCategory (i : Z ⟶ X) [IsClosedImmersion i] (c : ℕ) :=
 def presentationFunctor (i : Z ⟶ X) [IsClosedImmersion i] (c : ℕ) :
     PresentationCategory i c ⥤ X.Opens :=
   inducedFunctor (Presentation.carrier (i := i) (c := c))
-
-/-- Equation charts near the support together with all off-support charts form a topological
-basis. The off-support charts are essential for rank `c = 0`. -/
-theorem presentations_isBasis (i : Z ⟶ X) (c : ℕ)
-    [IsClosedImmersion i] [Scheme.Hom.FinitePresentation i]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank c (Scheme.Hom.conormalSheaf i)] :
-    Opens.IsBasis (Set.range (Presentation.carrier (i := i) (c := c))) := sorry
-
-/-- Restriction compatibility of the chart maps. For equation charts this is derived from a
-genuine change-of-generators matrix and `ModuleCech.LocalCohomology.classMap_mulVec`; if either
-chart is off the support it is compatibility of the canonical zero map. -/
-theorem Presentation.localMap_naturality (i : Z ⟶ X) (c : ℕ) (ℱ : Scheme.QCoh X)
-    [IsClosedImmersion i] {P Q : (PresentationCategory i c)ᵒᵖ} (r : P ⟶ Q) :
-    (((presentationFunctor i c).op ⋙
-        ((sourceFunctor i c).obj ℱ).val.presheaf).map r) ≫
-          Presentation.localMap Q.unop ℱ =
-      Presentation.localMap P.unop ℱ ≫
-        (((presentationFunctor i c).op ⋙
-          ((functor i c).obj ℱ).val.presheaf).map r) := sorry
-
-/-- The additive-presheaf morphism on the geometric presentation basis. -/
-noncomputable def localMap (i : Z ⟶ X) (c : ℕ) (ℱ : Scheme.QCoh X)
-    [IsClosedImmersion i] :
-    (presentationFunctor i c).op ⋙
-        ((sourceFunctor i c).obj ℱ).val.presheaf ⟶
-      (presentationFunctor i c).op ⋙
-        ((functor i c).obj ℱ).val.presheaf where
-  app P := Presentation.localMap P.unop ℱ
-  naturality _ _ r := Presentation.localMap_naturality i c ℱ r
 
 end AlgebraicGeometry.Scheme.Hom.LocalCohomology
 

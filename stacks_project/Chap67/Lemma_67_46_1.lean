@@ -19,12 +19,4 @@ universe u
 morphism of algebraic spaces over `S`. Then `f` is finite locally free in the
 sense of Section 67.3 if and only if `f` is affine and the sheaf `f_* 𝒪_X` is a
 finite locally free `𝒪_Y`-module. -/
-@[stacks 03ZU] #check
-  (AlgebraicGeometry.AlgebraicSpace.finiteLocallyFree_presheaf_iff :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y},
-      yoneda.relativelyRepresentable f →
-        ((over (@AlgebraicGeometry.IsFiniteLocallyFree :
-          MorphismProperty Scheme.{u})).presheaf f ↔
-          AlgebraicGeometry.AlgebraicSpace.Affine f ∧
-            SheafOfModules.IsFiniteLocallyFree
-              (AlgebraicGeometry.AlgebraicSpace.Modules.pushforwardStructureModule f)))
+

@@ -37,12 +37,6 @@ variable (M : I → Type v) [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)]
 variable (μ : ∀ i j, i ≤ j → M i →ₗ[R] M j)
 variable [DirectedSystem M (μ · · ·)]
 
-/-- The explicit eventual-equality criterion for the disjoint-union direct-limit presentation. -/
-@[stacks 00D6 "direct-limit stage equality"]
-theorem of_eq_iff {i j : I} {x : M i} {y : M j} :
-    of R I M μ i x = of R I M μ j y ↔
-      ∃ k, ∃ hik : i ≤ k, ∃ hjk : j ≤ k, μ i k hik x = μ j k hjk y := sorry
-
 end DirectLimit.Module
 
 namespace ModuleCat
@@ -66,12 +60,6 @@ noncomputable def directLimitColimitIso :
       (⟨directLimitCocone M μ, directLimitIsColimit M μ⟩ :
         ColimitCocone (directLimitDiagram M μ)) ≪≫
     (Module.DirectLimit.linearEquiv M μ).toModuleIso
-
-/-- The comparison sends the categorical colimit leg to the canonical quotient map. -/
-@[stacks 00D6 "direct-limit colimit comparison leg"]
-theorem directLimitColimitIso_ι (i : I) :
-    colimit.ι (directLimitDiagram M μ) i ≫ (directLimitColimitIso M μ).hom =
-      ModuleCat.ofHom (DirectLimit.Module.of R I M μ i) := sorry
 
 end ModuleCat
 

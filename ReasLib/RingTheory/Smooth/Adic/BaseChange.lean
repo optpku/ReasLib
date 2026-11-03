@@ -32,13 +32,6 @@ variable {R : Type u} {S : Type v} {R' : Type w}
 variable [CommRing R] [CommRing S] [CommRing R']
 variable [Algebra R S] [Algebra R R']
 
-/-- Lemma 15.37.8: adic formal smoothness is stable under arbitrary base change. -/
-@[stacks 07EG "base change of adic formal smoothness"]
-theorem formally_smooth_for_adic_baseChange
-    (𝔫 : Ideal S) (hf : formally_smooth_for_adic (algebraMap R S) 𝔫) :
-    formally_smooth_for_adic
-      (includeLeftRingHom : R' →+* R' ⊗[R] S) (Ideal.map includeRight.toRingHom 𝔫) := sorry
-
 end
 
 end RingHom

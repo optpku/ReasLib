@@ -80,26 +80,6 @@ def leftSquare (d : DottedArrow (middleSquare x j f g z γ)) :
     Bicategory.PseudoPullbackCone d.arrow f :=
   DottedArrow.leftFactorSquare (outerSquare x j f g z γ) d
 
-/-- The canonical functor from outer dotted arrows to middle dotted arrows. -/
-def outerToMiddle :
-    DottedArrow (outerSquare x j f g z γ) ⥤
-      DottedArrow (middleSquare x j f g z γ) :=
-  DottedArrow.factorRightFunctor (outerSquare x j f g z γ)
-
-/-- The canonical comparison from outer dotted arrows to their mapping-path factorizations. -/
-def outerComparison :
-    DottedArrow (outerSquare x j f g z γ) ⥤
-      Functor.MappingPath (outerToMiddle x j f g z γ) :=
-  Functor.MappingPath.inclusion (outerToMiddle x j f g z γ)
-
-/-- The category of outer dotted arrows is equivalent to the mapping-path
-factorization category D''.
-
-Proof strategy: specialize Functor.MappingPath.inclusionIsEquivalence to outerToMiddle. -/
-@[stacks 0H1B "(1) outer comparison"]
-instance outerComparison.isEquivalence :
-    (outerComparison x j f g z γ).IsEquivalence := sorry
-
 end DottedArrowPasting
 
 end CompositionPasting

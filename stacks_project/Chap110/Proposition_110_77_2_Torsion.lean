@@ -29,13 +29,6 @@ variable {R : Type u} [CommRing R] [Small.{v} R]
 
 #check (ModuleCat.isTorsion : ObjectProperty (ModuleCat.{v} R))
 
-#check (ModuleCat.isTorsion'_iff (nonZeroDivisors R) :
-  ∀ M : ModuleCat.{v} R, ModuleCat.isTorsion M ↔ Module.IsTorsion R M)
-
-#check (ModuleCat.isTorsion'_iff_exists_smul_eq_zero (nonZeroDivisors R) :
-  ∀ M : ModuleCat.{v} R,
-    ModuleCat.isTorsion M ↔ ∀ m : M, ∃ a : nonZeroDivisors R, (a : R) • m = 0)
-
 #check (ModuleCat.instIsSerreClassIsTorsion' (nonZeroDivisors R) :
   (ModuleCat.isTorsion : ObjectProperty (ModuleCat.{v} R)).IsSerreClass)
 

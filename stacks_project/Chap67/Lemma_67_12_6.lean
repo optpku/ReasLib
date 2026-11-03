@@ -30,21 +30,9 @@ namespace IsImmersion
 algebraic spaces over `S`. Assume `f` is quasi-compact. There exists a
 factorization `Z ⟶ Zbar ⟶ X` where `Z ⟶ Zbar` is an open immersion and
 `Zbar ⟶ X` is a closed immersion. -/
-@[stacks 081U] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsImmersion.exists_openImmersion_closedImmersion_factorization :
-    ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (f : Z ⟶ X)
-      [IsImmersion f] [QuasiCompact f],
-    ∃ (Zbar : AlgebraicSpace S) (j : Z ⟶ Zbar) (i : Zbar ⟶ X),
-      IsOpenImmersion j ∧ IsClosedImmersion i ∧ j ≫ i = f)
 
 /- A quasi-compact morphism of algebraic spaces is an immersion if and only if
 it factors as an open immersion followed by a closed immersion. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsImmersion.iff_exists_of_quasiCompact :
-    ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (f : Z ⟶ X) [QuasiCompact f],
-    IsImmersion f ↔
-      ∃ (Zbar : AlgebraicSpace S) (j : Z ⟶ Zbar) (i : Zbar ⟶ X),
-        IsOpenImmersion j ∧ IsClosedImmersion i ∧ j ≫ i = f)
 
 end IsImmersion
 

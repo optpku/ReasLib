@@ -32,22 +32,4 @@ namespace AlgebraicGeometry.Scheme.MeromorphicFunction.Noetherian
 
 variable (X : Scheme.{u}) [IsLocallyNoetherian X]
 
-/-- At every point of a locally Noetherian scheme, germs of local meromorphic denominators
-are exactly the non-zero-divisors of the local ring. -/
-theorem denominatorStalk_eq_nonZeroDivisors (x : X) :
-    meromorphicDenominatorStalk X x = nonZeroDivisors (X.presheaf.stalk x) := sorry
-
-/-- At every point of a locally Noetherian scheme, the meromorphic-function stalk is a
-localization of the local ring at its non-zero-divisors. -/
-theorem stalk_isLocalization (x : X) :
-    IsLocalization (nonZeroDivisors (X.presheaf.stalk x))
-      (X.toLocallyRingedSpace.meromorphicFunctionSheaf.presheaf.stalk x) := sorry
-
-/-- On an affine open of a locally Noetherian scheme, meromorphic functions form the
-localization of regular functions at the non-zero-divisors. -/
-theorem sections_isLocalization_of_isAffineOpen
-    (U : X.Opens) (hU : IsAffineOpen U) :
-    IsLocalization (nonZeroDivisors Γ(X, U))
-      (X.toLocallyRingedSpace.meromorphicFunctionSheaf.presheaf.obj (op U)) := sorry
-
 end AlgebraicGeometry.Scheme.MeromorphicFunction.Noetherian

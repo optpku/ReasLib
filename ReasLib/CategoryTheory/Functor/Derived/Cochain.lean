@@ -38,21 +38,4 @@ abbrev toDerived (F : A ⥤ B) [F.Additive] :
   F.mapHomologicalComplex (up ℤ) ⋙
     (DerivedCategory.Q : CochainComplex B ℤ ⥤ DerivedCategory B)
 
-/-- Objectwise form of cochain-level derived localization. -/
-@[stacks 05TH "cochain-level derived localization on objects"]
-theorem toDerived_obj (F : A ⥤ B) [F.Additive] (K : CochainComplex A ℤ) :
-    (toDerived F).obj K =
-      (DerivedCategory.Q : CochainComplex B ℤ ⥤ DerivedCategory B).obj
-        ((F.mapHomologicalComplex (up ℤ)).obj K) := sorry
-
-/-- Morphismwise form of cochain-level derived localization. -/
-@[stacks 05TH "cochain-level derived localization on morphisms"]
-theorem toDerived_map (F : A ⥤ B) [F.Additive]
-    {K L : CochainComplex A ℤ} (f : K ⟶ L) :
-    (toDerived F).map f =
-      (DerivedCategory.Q : CochainComplex B ℤ ⥤ DerivedCategory B).map
-        ((F.mapHomologicalComplex (up ℤ)).map f) := sorry
-
-
-
 end CategoryTheory.Functor.Derived.Cochain

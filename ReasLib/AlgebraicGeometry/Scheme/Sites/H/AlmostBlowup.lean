@@ -25,29 +25,4 @@ universe u v w
 
 namespace AlgebraicGeometry.ChosenBigHSite.Sheaf
 
-/-- A sheaf of types on a chosen big h-site slice sends a cartesian almost
-blowup square to a pullback square of section types. -/
-theorem map_isPullback_of_isAlmostBlowup
-    (Schh : ChosenBigHSite.{u, v}) (S : Schh.carrier)
-    (F : Sheaf (bigTopology Schh S) (Type w)) (sq : Square (Over S))
-    [IsClosedImmersion ((ChosenBigSite.sliceToScheme Schh S).map sq.f₃₄)]
-    (h_pullback : (sq.map (ChosenBigSite.sliceToScheme Schh S)).IsPullback)
-    (h_almostBlowup : IsAlmostBlowupSquare
-      ((ChosenBigSite.sliceToScheme Schh S).map sq.f₂₄)
-      ((ChosenBigSite.sliceToScheme Schh S).map sq.f₃₄).ker) :
-    (sq.op.map F.obj).IsPullback := sorry
-
-/-- A sheaf of types on the affine subsite of a chosen big h-site slice sends
-a cartesian almost blowup square to a pullback square of section types. -/
-theorem affineMap_isPullback_of_isAlmostBlowup
-    (Schh : ChosenBigHSite.{u, v}) (S : Schh.carrier)
-    (F : Sheaf (bigAffineTopology Schh S) (Type w))
-    (sq : Square (ChosenBigSite.affineSite Schh S))
-    [IsClosedImmersion ((ChosenBigSite.affineToScheme Schh S).map sq.f₃₄)]
-    (h_pullback : (sq.map (ChosenBigSite.affineToScheme Schh S)).IsPullback)
-    (h_almostBlowup : IsAlmostBlowupSquare
-      ((ChosenBigSite.affineToScheme Schh S).map sq.f₂₄)
-      ((ChosenBigSite.affineToScheme Schh S).map sq.f₃₄).ker) :
-    (sq.op.map F.obj).IsPullback := sorry
-
 end AlgebraicGeometry.ChosenBigHSite.Sheaf

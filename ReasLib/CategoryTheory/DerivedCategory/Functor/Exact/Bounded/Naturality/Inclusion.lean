@@ -31,37 +31,13 @@ variable {B : Type u₂} [Category.{v₂} B] [Abelian B] [HasDerivedCategory.{w�
 
 namespace Plus.map
 
-/-- Forgetting a bounded-below exact-derived transformation recovers the
-ambient derived transformation after the bounded-below inclusion. -/
-@[simp, stacks 015F "bounded-below exact-derived transformation inclusion compatibility"]
-theorem whiskerRight_ι {F G : A ⥤ₑ B} (α : F ⟶ G) :
-    Functor.whiskerRight (Plus.map α) DerivedCategory.Plus.ι =
-      Functor.whiskerLeft DerivedCategory.Plus.ι
-        (ExactFunctor.MapDerivedCategory.map α) := sorry
-
 end Plus.map
 
 namespace Minus.map
 
-/-- Forgetting a bounded-above exact-derived transformation recovers the
-ambient derived transformation after the bounded-above inclusion. -/
-@[simp, stacks 015F "bounded-above exact-derived transformation inclusion compatibility"]
-theorem whiskerRight_ι {F G : A ⥤ₑ B} (α : F ⟶ G) :
-    Functor.whiskerRight (Minus.map α) DerivedCategory.Minus.ι =
-      Functor.whiskerLeft DerivedCategory.Minus.ι
-        (ExactFunctor.MapDerivedCategory.map α) := sorry
-
 end Minus.map
 
 namespace Bounded.map
-
-/-- Forgetting a bounded exact-derived transformation recovers the ambient
-derived transformation after the bounded inclusion. -/
-@[simp, stacks 015F "bounded exact-derived transformation inclusion compatibility"]
-theorem whiskerRight_ι {F G : A ⥤ₑ B} (α : F ⟶ G) :
-    Functor.whiskerRight (Bounded.map α) DerivedCategory.Bounded.ι =
-      Functor.whiskerLeft DerivedCategory.Bounded.ι
-        (ExactFunctor.MapDerivedCategory.map α) := sorry
 
 end Bounded.map
 

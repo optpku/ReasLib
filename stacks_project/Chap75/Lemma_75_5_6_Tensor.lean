@@ -29,23 +29,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
 variable {S : Scheme.{u}}
 
-#check (tensorRight.mapsTo : ∀ {X : AlgebraicSpace S} (L : DerivedQCoh X),
-  derivedQuasiCoherentModuleProperty X ≤
-    (derivedQuasiCoherentModuleProperty X).inverseImage (DerivedTensor.Right.functor L.obj))
-
-#check (tensorRight : ∀ {X : AlgebraicSpace S} (L : DerivedQCoh X),
-  DerivedQCoh X ⥤ DerivedQCoh X)
-
-#check (tensorRight.inclusionIso : ∀ {X : AlgebraicSpace S} (L : DerivedQCoh X),
-  tensorRight L ⋙ (derivedQuasiCoherentModuleProperty X).ι ≅
-    (derivedQuasiCoherentModuleProperty X).ι ⋙ DerivedTensor.Right.functor L.obj)
-
-#check (tensorObj : ∀ {X : AlgebraicSpace S} (K L : DerivedQCoh X), DerivedQCoh X)
-
-#check (tensorObj_obj : ∀ {X : AlgebraicSpace S} (K L : DerivedQCoh X),
-  (tensorObj K L).obj = (DerivedTensor.Right.functor L.obj).obj K.obj)
-
-#check (tensor_mem : ∀ {X : AlgebraicSpace S} (K L : DerivedQCoh X),
-  derivedQuasiCoherentModuleProperty X ((DerivedTensor.Right.functor L.obj).obj K.obj))
-
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

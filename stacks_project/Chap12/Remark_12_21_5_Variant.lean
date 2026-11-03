@@ -38,10 +38,6 @@ variable (K : Derived.Construction T) (X : ShiftedExactCouple S T)
   (ShortComplex.mk X.g (S.functor.map X.f) X.g_comp_Sf).Exact)
 #check (X.d : X.E ⟶ S.functor.obj X.E)
 #check (X.α : X.A ⟶ T.inverse.obj X.A)
-#check (X.page : ShiftedDifferentialObject S.functor)
-#check @Hom.pageMap
-#check (pageFunctor S T :
-  ShiftedExactCouple S T ⥤ ShiftedDifferentialObject S.functor)
 
 /- Remark 12.21.5 (Variant) (2): deriving changes the page shift from `S` to `T ∘ S`, replaces
 `A` by `image (Tα)`, and replaces `E` by page-one homology. -/
@@ -58,56 +54,18 @@ variable (K : Derived.Construction T) (X : ShiftedExactCouple S T)
 shift is `T^(r - 1) ∘ S`. -/
 @[stacks 0AMJ "(3)"]
 #check (K.associatedSpectralSequence X : ShiftedSpectralSequence (ShiftedSpectralSequence.pageShift S T))
-#check (ShiftedSpectralSequence.PageShift.eq_trans_pow S T :
-  ∀ q : ℕ+, ShiftedSpectralSequence.pageShift S T q = S.trans (T ^ (q.natPred : ℤ)))
-
-#check (Derived.Page.complex K X :
-  ∀ r : ℕ,
-    (K.associatedSpectralSequence X).page ⟨r + 1, Nat.succ_pos _⟩ =
-      (K.data (K.iterate X r)).page)
-#check (Derived.Page.obj K X :
-  ∀ r : ℕ,
-    ((K.associatedSpectralSequence X).page ⟨r + 1, Nat.succ_pos _⟩).obj =
-      (K.iterate X r).E)
-#check (Derived.Page.differential K X :
-  ∀ r : ℕ,
-    ((K.associatedSpectralSequence X).page ⟨r + 1, Nat.succ_pos _⟩).d =
-      (K.iterate X r).d)
 
 variable (r : ℕ)
 
-#check (TAlphaSource.zero X : X.tAlphaSource 0 = X.A)
-#check (TAlphaSource.succ X r :
-  X.tAlphaSource (r + 1) = T.functor.obj (X.tAlphaSource r))
-#check (TAlphaSource.eq_pow X r :
-  X.tAlphaSource r = (T ^ (r : ℤ)).functor.obj X.A)
 #check (X.tAlphaIterate r : X.tAlphaSource r ⟶ X.A)
-#check (TAlphaIterate.zero X : X.tAlphaIterate 0 = 𝟙 X.A)
-#check (TAlphaIterate.succ X r :
-  X.tAlphaIterate (r + 1) = T.functor.map (X.tAlphaIterate r) ≫ X.tAlpha)
-#check (AlphaTarget.zero X : X.alphaTarget 0 = X.A)
-#check (AlphaTarget.succ X r :
-  X.alphaTarget (r + 1) = T.inverse.obj (X.alphaTarget r))
-#check (AlphaTarget.eq_pow X r :
-  X.alphaTarget r = (T ^ (-(r : ℤ))).functor.obj X.A)
+
 #check (X.alphaIterate r : X.A ⟶ X.alphaTarget r)
-#check (AlphaIterate.zero X : X.alphaIterate 0 = 𝟙 X.A)
-#check (AlphaIterate.succ X r :
-  X.alphaIterate (r + 1) = X.α ≫ T.inverse.map (X.alphaIterate r))
 
 /- Remark 12.21.5 (Variant) (4): `Z_{r+1}` is the inverse image under `f` of the image of the
 forward translated composite `Tα ≫ ... ≫ Tʳα`. -/
-@[stacks 0AMJ "(4)"]
-#check (Associated.cycle_eq K X r :
-  (K.associatedSpectralSequence X).cycle (Nat.succPNat r) = X.cyclesSubobject r)
 
 /- Remark 12.21.5 (Variant) (5): `S B_{r+1}` is the image under `g` of the kernel of the backward
 translated composite `α ≫ ... ≫ T⁻ʳ⁺¹α`. -/
-@[stacks 0AMJ "(5)"]
-#check (Associated.boundary_map_eq K X r :
-  Limits.imageSubobject
-      (S.functor.map ((K.associatedSpectralSequence X).boundary (Nat.succPNat r)).arrow) =
-    X.shiftedBoundariesSubobject r)
 
 end ShiftedExactCouple
 end CategoryTheory

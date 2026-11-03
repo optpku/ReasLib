@@ -57,18 +57,6 @@ def fibreBranchPoint (t : Over.mk point ⟶ Over.mk (Sigma.desc p)) :
       _ = t.left ≫ Sigma.desc p := by rw [← Category.assoc, IsOpenImmersion.lift_fac]
       _ = point := Over.w t)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
-def sigmaFibreEquiv :
-    (Σ i, (Over.mk point ⟶ Over.mk (p i))) ≃ (Over.mk point ⟶ Over.mk (Sigma.desc p)) where
-  toFun z := Over.homMk (z.2.left ≫ Sigma.ι Y z.1) (w := by
-    change (z.2.left ≫ Sigma.ι Y z.1) ≫ Sigma.desc p = point
-    rw [Category.assoc, Sigma.ι_desc]
-    exact Over.w z.2)
-  invFun t := ⟨fibreBranch Y p point t, fibreBranchPoint Y p point t⟩
-  left_inv := sorry
-  right_inv := sorry
-
 /-- Étale coproduct structure maps use native locality at the source. -/
 theorem etale_sigmaDesc [∀ i, Etale (p i)] : Etale (Sigma.desc p) :=
   IsZariskiLocalAtSource.sigmaDesc (P := @Etale) (fun i ↦ inferInstance)

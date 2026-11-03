@@ -29,25 +29,4 @@ subset of a member up to isomorphism. The full preceding hypothesis is retained 
 /- Discrete countable diagrams give products and coproducts, including finite and empty
 families. Walking cospans give fibre products, and walking spans give pushouts.
 The canonical comparison morphisms express agreement with the ambient constructions. -/
-#check (Action.hasLimit :
-  ∀ {P : ObjectProperty (Action (Type u) G)}, Action.IsSmallBoundClosed P →
-    ∀ {J : Type} [SmallCategory J] [CountableCategory J] (F : J ⥤ P.FullSubcategory),
-      HasLimit F)
-#check (Action.isIso_limit_post :
-  ∀ {P : ObjectProperty (Action (Type u) G)}, Action.IsSmallBoundClosed P →
-    ∀ {J : Type} [SmallCategory J] [CountableCategory J] (F : J ⥤ P.FullSubcategory)
-      [HasLimit F] [HasLimit (F ⋙ P.ι)], IsIso (limit.post F P.ι))
-#check (Action.hasColimit :
-  ∀ {P : ObjectProperty (Action (Type u) G)}, Action.IsSmallBoundClosed P →
-    ∀ {J : Type} [SmallCategory J] [CountableCategory J] (F : J ⥤ P.FullSubcategory),
-      HasColimit F)
-#check (Action.isIso_colimit_post :
-  ∀ {P : ObjectProperty (Action (Type u) G)}, Action.IsSmallBoundClosed P →
-    ∀ {J : Type} [SmallCategory J] [CountableCategory J] (F : J ⥤ P.FullSubcategory)
-      [HasColimit F] [HasColimit (F ⋙ P.ι)], IsIso (colimit.post F P.ι))
 
-#check (Action.isoClosure_of_stableSubset :
-  ∀ {P : ObjectProperty (Action (Type u) G)}, Action.IsSmallBoundClosed P →
-    ∀ {U : Action (Type u) G}, P U → ∀ (O : Set U.V)
-      (hO : ∀ g : G, Set.MapsTo (fun x : U.V ↦ U.ρ g x) O O),
-      P.isoClosure (Action.ofStableSubset U O hO))

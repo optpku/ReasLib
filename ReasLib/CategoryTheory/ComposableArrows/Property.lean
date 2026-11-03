@@ -47,21 +47,5 @@ def componentProperty {n : ℕ} (W : MorphismProperty C) :
     MorphismProperty (ComposableArrows C n) :=
   fun _ _ φ ↦ ∀ i : Fin (n + 1), W (φ.app i)
 
-/-- Unfolding the successor-map property exposes the canonical `Fin n` indexing. -/
-@[simp]
-theorem arrowProperty_iff {n : ℕ} (W : MorphismProperty C) (F : ComposableArrows C n) :
-    arrowProperty W F ↔ ∀ i : Fin n, W (F.map' i.1 (i.1 + 1)) := sorry
-
-/-- Unfolding the object property exposes the canonical `Fin (n + 1)` indexing. -/
-@[simp]
-theorem objectProperty_iff {n : ℕ} (P : ObjectProperty C) (F : ComposableArrows C n) :
-    objectProperty P F ↔ ∀ i : Fin (n + 1), P (F.obj i) := sorry
-
-/-- Unfolding the component property exposes the canonical component indexing. -/
-@[simp]
-theorem componentProperty_iff {n : ℕ} (W : MorphismProperty C)
-    {F G : ComposableArrows C n} (φ : F ⟶ G) :
-    componentProperty W φ ↔ ∀ i : Fin (n + 1), W (φ.app i) := sorry
-
 end ComposableArrows
 end CategoryTheory

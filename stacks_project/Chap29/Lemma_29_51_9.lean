@@ -18,12 +18,4 @@ universe u
 
 /- Lemma 29.51.9: for integral schemes and dominant locally finite type morphisms with finite
 induced function-field extensions, the degree of the composite is the product of the degrees. -/
-@[stacks 02NZ] #check
-  (AlgebraicGeometry.Scheme.Hom.inducedFunctionFieldDegree_comp :
-    ∀ {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-      [IsIntegral X] [IsIntegral Y] [IsIntegral Z]
-      [LocallyOfFiniteType f] [LocallyOfFiniteType g]
-      [IsDominant f] [IsDominant g],
-      f.FiniteFunctionFieldExtension → g.FiniteFunctionFieldExtension →
-        (f ≫ g).inducedFunctionFieldDegree =
-          f.inducedFunctionFieldDegree * g.inducedFunctionFieldDegree)
+

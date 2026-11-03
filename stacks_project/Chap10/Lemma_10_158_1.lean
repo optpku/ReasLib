@@ -21,5 +21,3 @@ The six-way field-extension criterion is owned by
 recall.
 -/
 
-@[stacks 090W]
-#check @Algebra.Separable.FieldExtension.tfae

@@ -23,11 +23,4 @@ open CategoryTheory
 
 namespace ModuleCat.RestrictScalars
 
-/-- Remark 12.29.2 (5) [03B8]: for a prime `p`, restriction of scalars along
-`ℤ → ZMod p` does not preserve injective objects. -/
-@[stacks 03B8]
-theorem intToZMod_not_preservesInjectiveObjects
-    (p : ℕ) [Fact p.Prime] :
-    ¬ (ModuleCat.restrictScalars.{0} (Int.castRingHom (ZMod p))).PreservesInjectiveObjects := sorry
-
 end ModuleCat.RestrictScalars

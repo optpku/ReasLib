@@ -31,17 +31,4 @@ spaces over S. The following are equivalent:
 The identity being universal expresses equality of the thickening with X.
 Vanishing of relative differentials implies formal unramifiedness, ensuring
 that the universal thickening defining the conormal sheaf exists. -/
-@[stacks 0614] #check
-  (AlgebraicGeometry.AlgebraicSpace.FormallyEtale.iff_isUniversalFirstOrder_id :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      FormallyEtale f ↔ FormallyUnramified f ∧ IsUniversalFirstOrder (𝟙 X) f)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.FormallyEtale.iff_isZero_conormal :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      FormallyEtale f ↔ FormallyUnramified f ∧ isZeroConormal f)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.FormallyEtale.iff_isZero_relativeDifferentials_and_conormal :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      FormallyEtale f ↔ IsZero (Ω[f]) ∧ isZeroConormal f)

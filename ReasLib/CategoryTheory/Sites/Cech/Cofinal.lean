@@ -143,40 +143,8 @@ theorem cofinal
 
 end CofinalSystem
 
-/-- An abelian sheaf is Čech-acyclic on a cofinal system when every positive-degree Čech
-cohomology object associated to a chosen cover is zero. -/
-@[stacks 03F9 "Cech acyclicity on a cofinal covering system"]
-structure IsAcyclic
-    {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-    [HasProducts.{w} AddCommGrpCat.{v}]
-    (F : Sheaf J AddCommGrpCat.{v}) (B : Set C)
-    (Cov : ∀ U : C, Set (FormalCoproduct.{w} (Over U))) : Prop
-    extends CofinalSystem J B Cov where
-  /-- Positive-degree Cech cohomology vanishes on every selected cover, using its local witness. -/
-  isZero_cechCohomology :
-    ∀ ⦃U : C⦄ {cover : FormalCoproduct.{w} (Over U)},
-      (hcover : cover ∈ Cov U) → ∀ {p : ℕ}, 0 < p →
-        letI := toCofinalSystem.hasIteratedFiberProducts cover hcover
-        IsZero (((FormalCoproduct.cochainComplexFunctor (familyCech cover.obj)).obj
-          ((restrictPresheafToOver U).obj
-            ((sheafToPresheaf J AddCommGrpCat.{v}).obj F))).homology p)
-
 namespace IsAcyclic
 
-/-- Lemma 21.10.9 (03F9): positive-degree sheaf cohomology vanishes on every object covered by
-a cofinal Čech-acyclic system. -/
-@[stacks 03F9 "cohomology vanishing from a cofinal Cech-acyclic system"]
-theorem isZero_cohomology
-    {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-    [HasProducts.{w} AddCommGrpCat.{v}]
-    [HasSheafify J AddCommGrpCat.{v}] [HasExt.{v} (Sheaf J AddCommGrpCat.{v})]
-    {F : Sheaf J AddCommGrpCat.{v}} {B : Set C}
-    {Cov : ∀ U : C, Set (FormalCoproduct.{w} (Over U))}
-    (hF : IsAcyclic F B Cov) {U : C} (hU : U ∈ B) {p : ℕ} (hp : 0 < p) :
-    IsZero (F.H' p U) := sorry
-
 end IsAcyclic
-
-
 
 end CategoryTheory.Sheaf.Cech

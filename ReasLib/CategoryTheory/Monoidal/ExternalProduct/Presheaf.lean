@@ -64,28 +64,4 @@ def presheaf :
     (Functor.whiskeringLeft (C₁ × C₂)ᵒᵖ (C₁ᵒᵖ × C₂ᵒᵖ) A).obj
       (prodOpEquiv (C := C₁) (D := C₂)).functor
 
-/-- At each object of `(C₁ × C₂)ᵒᵖ`, the external product and the tensor of the two
-projection inverse images have the same value. -/
-@[stacks 08QB "pointwise external product comparison"]
-theorem presheafObjEq (F₁ : C₁ᵒᵖ ⥤ A) (F₂ : C₂ᵒᵖ ⥤ A)
-    (X : (C₁ × C₂)ᵒᵖ) :
-    ((presheaf (C₁ := C₁) (C₂ := C₂) (A := A)).obj (F₁, F₂)).obj X =
-      ((tensorPullback (C₁ := C₁) (C₂ := C₂) (A := A)).obj (F₁, F₂)).obj X := sorry
-
-/-- Objectwise identification of the external product with the tensor of the two projection
-inverse images. -/
-@[stacks 08QB "external product as tensor of projection inverse images"]
-theorem presheafObjIsomorphic (F₁ : C₁ᵒᵖ ⥤ A) (F₂ : C₂ᵒᵖ ⥤ A) :
-    IsIsomorphic
-      ((presheaf (C₁ := C₁) (C₂ := C₂) (A := A)).obj (F₁, F₂))
-      ((tensorPullback (C₁ := C₁) (C₂ := C₂) (A := A)).obj (F₁, F₂)) := sorry
-
-/-- The ordinary presheaf external product is naturally the tensor of the two projection inverse
-images.  This functor-level proposition records naturality in both variables without choosing a
-comparison witness in the data layer. -/
-@[stacks 08QB "presheaf external product comparison"]
-theorem presheafIsomorphic :
-    IsIsomorphic (presheaf (C₁ := C₁) (C₂ := C₂) (A := A))
-      (tensorPullback (C₁ := C₁) (C₂ := C₂) (A := A)) := sorry
-
 end CategoryTheory.MonoidalCategory.ExternalProduct

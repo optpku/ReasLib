@@ -37,22 +37,4 @@ noncomputable def ambientFiberSupportDimensionAt {X S : Scheme.{u}} (f : X ⟶ S
       (Set.inter (U : Set (f.fiber (f x)))
         (moduleSupport ((pullback (f.fiberι (f x))).obj F)))
 
-/-- The ambient-point fibre-support dimension is computed from intersections with open
-neighbourhoods in the ambient fibre. -/
-theorem ambientFiberSupportDimensionAt_def {X S : Scheme.{u}} (f : X ⟶ S)
-    (F : X.Modules) (x : X) :
-    ambientFiberSupportDimensionAt f F x =
-      ⨅ U : OpenNhdsOf (f.asFiber x),
-        topologicalKrullDim
-          (Set.inter (U : Set (f.fiber (f x)))
-            (moduleSupport ((pullback (f.fiberι (f x))).obj F))) := sorry
-
-/-- At a point of the fibre support, ambient-point fibre-support dimension agrees with
-the local dimension of the corresponding support point. -/
-theorem ambientFiberSupportDimensionAt_eq_topologicalKrullDimAt {X S : Scheme.{u}}
-    (f : X ⟶ S) (F : X.Modules) (x : X)
-    (supportPoint : moduleSupport ((pullback (f.fiberι (f x))).obj F))
-    (supportPoint_eq : (supportPoint : f.fiber (f x)) = f.asFiber x) :
-    ambientFiberSupportDimensionAt f F x = topologicalKrullDimAt supportPoint := sorry
-
 end AlgebraicGeometry.Scheme.Modules

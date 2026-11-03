@@ -19,8 +19,4 @@ open AlgebraicGeometry CategoryTheory
 
 namespace AlgebraicGeometry.GroupScheme
 
-/-- The structure morphism of an algebraic group scheme over a field is quasi-projective. -/
-instance instQuasiProjective {k : Type u} [Field k]
-    (G : SchemeOverField k) [GrpObj G] [Algebraic G] : QuasiProjective G.hom := sorry
-
 end AlgebraicGeometry.GroupScheme

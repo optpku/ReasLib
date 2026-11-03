@@ -20,11 +20,4 @@ universe u v
 For a locally finite type morphism of algebraic spaces, a finite union of closed
 subsets proper over the base is proper over the base.
 -/
-@[stacks 0CZH] #check
-  (AlgebraicGeometry.AlgebraicSpace.ClosedSubset.ProperOver.iSup :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S}
-      (f : X ⟶ Y) [AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType f]
-      {ι : Type v} [Finite ι]
-      (T : ι → TopologicalSpace.Closeds (AlgebraicGeometry.AlgebraicSpace.Points X)),
-      (∀ i, AlgebraicGeometry.AlgebraicSpace.ClosedSubset.ProperOver f (T i)) →
-        AlgebraicGeometry.AlgebraicSpace.ClosedSubset.ProperOver f (iSup T))
+

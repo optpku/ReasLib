@@ -117,28 +117,10 @@ theorem lift.isHomLift
     p.IsHomLift f (lift p f).hom :=
   (lift p f).isHomLift
 
-/-- Every lift of the same base morphism with the same codomain is the selected lift. -/
-theorem lift.eq
-    (p : S ⥤ C) [Functor.IsDiscreteFibration p]
-    {R : C} {a : S} (f : R ⟶ p.obj a) (l : Functor.HomLift p f) :
-    lift p f = l := sorry
 /- Proof strategy: apply `(Functor.IsDiscreteFibration.homLiftSubsingleton f).elim`. -/
 
-/-- The domain of the selected lift lies over the domain of the displayed base morphism. -/
-@[simp]
-theorem lift.domain_eq
-    (p : S ⥤ C) [Functor.IsDiscreteFibration p]
-    {R : C} {a : S} (f : R ⟶ p.obj a) :
-    p.obj (lift p f).domain = R := sorry
 /- Proof strategy: apply `IsHomLift.domain_eq` to `lift.isHomLift p f`. -/
 
-/-- The image of the selected lift is the displayed base morphism, with the necessary transport
-at its domain. -/
-@[simp]
-theorem lift.map
-    (p : S ⥤ C) [Functor.IsDiscreteFibration p]
-    {R : C} {a : S} (f : R ⟶ p.obj a) :
-    p.map (lift p f).hom = eqToHom (lift.domain_eq p f) ≫ f := sorry
 /- Proof strategy: use `IsHomLift.fac'`; its codomain transport is an endomorphism induced by a
 proof of reflexive equality and hence is the identity. -/
 
@@ -146,39 +128,9 @@ end IsDiscreteFibration
 
 namespace IsHomLift
 
-/-- In a discrete fibration, every morphism lying over a displayed base arrow is strongly
-cartesian. The factor arrow is the supplied unique lift of the remaining base arrow, transported
-along the domain equality obtained from uniqueness of the composite lift. -/
-theorem isStronglyCartesian
-    {p : S ⥤ C} [Functor.IsDiscreteFibration p]
-    {R T : C} {a b : S} {f : R ⟶ T} {φ : a ⟶ b}
-    (hφ : p.IsHomLift f φ) : p.IsStronglyCartesian f φ := by
-  obtain ⟨⟩ := hφ
-  refine { universal_property' := ?_ }
-  intro a' g φ' hφ'
-  let l := IsDiscreteFibration.lift p g
-  letI : p.IsHomLift g l.hom := l.isHomLift
-  let composite : HomLift p (g ≫ p.map φ) :=
-    ⟨l.domain, l.hom ≫ φ, IsHomLift.comp p g (p.map φ) l.hom φ⟩
-  let original : HomLift p (g ≫ p.map φ) := ⟨a', φ', hφ'⟩
-  have domain_eq : l.domain = a' :=
-    congrArg HomLift.domain
-      ((IsDiscreteFibration.homLiftSubsingleton (g ≫ p.map φ)).elim composite original)
-  refine ⟨eqToHom domain_eq.symm ≫ l.hom, ⟨?_, ?_⟩, ?_⟩
-  · infer_instance
-  · sorry
-  · sorry
-
 end IsHomLift
 
 namespace IsDiscreteFibration
-
-/-- The selected lift in a discrete fibration is strongly cartesian. -/
-theorem lift.isStronglyCartesian
-    (p : S ⥤ C) [Functor.IsDiscreteFibration p]
-    {R : C} {a : S} (f : R ⟶ p.obj a) :
-    p.IsStronglyCartesian f (lift p f).hom :=
-  IsHomLift.isStronglyCartesian (lift p f).isHomLift
 
 end IsDiscreteFibration
 

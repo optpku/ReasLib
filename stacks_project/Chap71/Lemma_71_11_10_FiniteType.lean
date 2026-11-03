@@ -20,15 +20,3 @@ open AlgebraicGeometry.AlgebraicSpace.RelativeProj SheafOfModules.RingedSite
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeProj.IsEtaleLocallyProj :
-    {S : Scheme.{u}} → {X : AlgebraicSpace S} →
-    GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X) →
-    {P : AlgebraicSpace S} → (P ⟶ X) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeProj.FiniteTypeAsDegreeZeroAlgebra :
-    {S : Scheme.{u}} → {X : AlgebraicSpace S} →
-    GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeProj.FiniteTypeAsBaseAlgebra :
-    {S : Scheme.{u}} → {X : AlgebraicSpace S} →
-    GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X) → Prop)

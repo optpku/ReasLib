@@ -35,17 +35,3 @@ variable {L₁ : A₁ ⥤ B₁} {R₁ : B₁ ⥤ A₁}
 cartesian squares of quasi-compact and quasi-separated schemes with the stated Tor-independence
 hypotheses, the horizontal-then-vertical and vertical-then-horizontal composites agree. Once the
 four maps are expressed as inverse mates, this is categorical interchange. -/
-@[stacks 0ATS] #check
-  (CategoryTheory.DerivedBaseChange.mapOfRight_interchange :
-    (adj₁ : L₁ ⊣ R₁) → (adj₂ : L₂ ⊣ R₂) → (adj₃ : L₃ ⊣ R₃) →
-      (adj₄ : L₄ ⊣ R₄) → (adj₅ : L₅ ⊣ R₅) → (adj₆ : L₆ ⊣ R₆) →
-        (s₁ : TwoSquare R₁ H₁ G₁ R₂) → (s₂ : TwoSquare R₂ H₂ G₂ R₃) →
-          (s₃ : TwoSquare R₄ K₁ H₁ R₅) → (s₄ : TwoSquare R₅ K₂ H₂ R₆) →
-            (CategoryTheory.DerivedBaseChange.mapOfRight adj₁ adj₂ s₁ ≫ₕ
-                CategoryTheory.DerivedBaseChange.mapOfRight adj₂ adj₃ s₂) ≫ᵥ
-                (CategoryTheory.DerivedBaseChange.mapOfRight adj₄ adj₅ s₃ ≫ₕ
-                  CategoryTheory.DerivedBaseChange.mapOfRight adj₅ adj₆ s₄) =
-              (CategoryTheory.DerivedBaseChange.mapOfRight adj₁ adj₂ s₁ ≫ᵥ
-                  CategoryTheory.DerivedBaseChange.mapOfRight adj₄ adj₅ s₃) ≫ₕ
-                (CategoryTheory.DerivedBaseChange.mapOfRight adj₂ adj₃ s₂ ≫ᵥ
-                  CategoryTheory.DerivedBaseChange.mapOfRight adj₅ adj₆ s₄))

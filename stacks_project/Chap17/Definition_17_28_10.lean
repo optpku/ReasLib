@@ -31,9 +31,4 @@ universal derivation `d_{X/S}`.
 #check @AlgebraicGeometry.RingedSpace.Hom.universalDerivation
 
 #check @AlgebraicGeometry.RingedSpace.Hom.differentialDesc
-#check @AlgebraicGeometry.RingedSpace.Hom.differentialDesc_fac
-#check @AlgebraicGeometry.RingedSpace.Hom.derivationsFunctor
-#check @AlgebraicGeometry.RingedSpace.Hom.homEquiv
-#check @AlgebraicGeometry.RingedSpace.Hom.corepresentableBy
-#check @AlgebraicGeometry.RingedSpace.Hom.representingIso
-#check @AlgebraicGeometry.RingedSpace.Hom.differentials_representsDerivations
+

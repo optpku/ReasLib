@@ -25,13 +25,8 @@ colimit leg is the canonical homology map. -/
 @[stacks 077J "exact-colimit homology comparison"]
 #check @HomologicalComplex.homologyColimitIso
 
-#check @HomologicalComplex.homologyColimitIso_hom_ι
-#check @HomologicalComplex.homologyColimitIso_inv_homologyMap_ι
-
 /- The generic quasi-isomorphism criterion used for the colimit map in Lemma 21.17.10. -/
-#check @HomologicalComplex.quasiIso_colimitDesc_of_mapCocone_isColimit
 
 /- Exact colimits of any diagram shape preserve homology. -/
-#check @HomologicalComplex.homologyFunctor_preservesColimitsOfShape_of_exact
 
 end

@@ -30,16 +30,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.8.10: quasi-compactness and quasi-separatedness of morphisms from
 properties of their source and target. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.QuasiCompact.of_isQuasiCompact :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated Y],
-      QuasiCompact f)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.QuasiSeparated.of_isAbsolutelyQuasiSeparated :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [IsAbsolutelyQuasiSeparated X],
-      QuasiSeparated f)
 
 end AlgebraicGeometry.AlgebraicSpace

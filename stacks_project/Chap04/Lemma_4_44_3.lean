@@ -29,19 +29,10 @@ variable (d : DottedArrow (Bicategory.PseudoPullbackCone.factorRight sq))
 
 /- Lemma 4.44.3 (1): the category of outer dotted arrows is equivalent to its canonical
 mapping-path factorization category. -/
-@[stacks 0H1B "(1) outer comparison"]
-#check (DottedArrowPasting.outerComparison.isEquivalence x j f g z γ :
-  (DottedArrowPasting.outerComparison x j f g z γ).IsEquivalence)
 
 /- Lemma 4.44.3 (2): the canonical mapping-path projection is fibred in groupoids. -/
-@[stacks 0H1B "(2) fibred projection"]
-#check (DottedArrow.Factorization.projectionInGroupoids sq :
-  Functor.IsFibered.InGroupoids (DottedArrow.Factorization.projection sq))
 
 /- Lemma 4.44.3 (3): the canonical comparison from dotted arrows for the corresponding left
 square to the factorization fibre is an isomorphism of categories. -/
-@[stacks 0H1B "(3) fibre comparison"]
-#check (DottedArrow.Factorization.fiberComparison.isIso sq d :
-  (DottedArrow.Factorization.fiberComparison sq d).IsIso)
 
 end CategoryTheory

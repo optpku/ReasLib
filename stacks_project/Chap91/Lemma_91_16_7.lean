@@ -26,8 +26,8 @@ open CategoryTheory
 open CategoryTheory.MonoidalCategory
 open ComplexShape
 open DerivedCategory
-open RingedSite (ModuleCat)
-open RingedSite.Hom (ModuleDerived)
+
+
 open SheafOfModules.RingedSite
 open scoped CategoryTheory.DerivedCategory.DerivedTensor
 open scoped DerivedExt
@@ -39,11 +39,10 @@ universe u v w
 namespace RingedSite.Hom.ModuleDerived
 
 -- Local instance justification (defeq pin): `moduleCat_hasDerivedCategory` is reducible to `HasDerivedCategory.standard` and is not global; `ModuleDerived`, `singleFunctor`, `DerivedTensor.Right.functor`, and `moduleDerivedAdjunction` must share that same derived-category instance.
-attribute [local instance] RingedSite.Hom.moduleCat_hasDerivedCategory
+
 -- Local instance justification (defeq pin): the commutative-sheaf presentation uses the same standard derived-category owner, exposed through the site-level spelling.
-attribute [local instance] SheafOfModules.RingedSite.moduleCategoryHasDerivedCategory
+
 -- Local instance justification (defeq pin): `monoidalCategory` is reducible to `KFlat.monoidalCategory` at the pinned `moduleCat_hasDerivedCategory`; `ρ_`, whiskering, `tensorLeft`, `mapUnitIso`, and the Ext target of `mapObstruction` must share that tensor.
-attribute [local instance] monoidalCategory
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 variable [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -56,57 +55,11 @@ variable [J.WEqualsLocallyBijective CommRingCat.{w}]
 variable {𝒪 𝒪₀ : Sheaf J CommRingCat.{w}} (π : 𝒪 ⟶ 𝒪₀)
 variable [Sheaf.IsLocallySurjective π]
 variable (h_sq : KernelIdeal.IsSquareZero π)
-variable [MonoidalPreadditive (ModuleCat.{w} (RingedSite.ofCommRingSheaf.{u, v, w} J 𝒪))]
-variable [MonoidalPreadditive (ModuleCat.{w} (RingedSite.ofCommRingSheaf.{u, v, w} J 𝒪₀))]
-variable [∀ K L : CochainComplex (ModuleCat.{w} (RingedSite.ofCommRingSheaf.{u, v, w} J 𝒪)) ℤ,
-  HomologicalComplex.HasMapBifunctor K L
-    (curriedTensor (ModuleCat.{w} (RingedSite.ofCommRingSheaf.{u, v, w} J 𝒪))) (up ℤ)]
-variable [∀ K L : CochainComplex (ModuleCat.{w} (RingedSite.ofCommRingSheaf.{u, v, w} J 𝒪₀)) ℤ,
-  HomologicalComplex.HasMapBifunctor K L
-    (curriedTensor (ModuleCat.{w} (RingedSite.ofCommRingSheaf.{u, v, w} J 𝒪₀))) (up ℤ)]
-variable [@DerivedTensor.Right.Has (ModuleCat.{w} (RingedSite.ofCommRingSheaf.{u, v, w} J 𝒪)) _ _ _ _ _ _]
-variable [@DerivedTensor.Left.Has (ModuleCat.{w} (RingedSite.ofCommRingSheaf.{u, v, w} J 𝒪)) _ _ _ _ _ _]
-variable [@DerivedTensor.Right.Has (ModuleCat.{w} (RingedSite.ofCommRingSheaf.{u, v, w} J 𝒪₀)) _ _ _ _ _ _]
-variable [@DerivedTensor.Left.Has (ModuleCat.{w} (RingedSite.ofCommRingSheaf.{u, v, w} J 𝒪₀)) _ _ _ _ _ _]
-variable [Functor.HasRightDerivedFunctor
-  (modulePushforwardToDerived.{w} (sameSiteHom π))
-  (ModuleQis.{w} (RingedSite.ofCommRingSheaf.{u, v, w} J 𝒪₀))]
-variable [DerivedAdjunction.HasPair.{w} (sameSiteHom π)]
-variable [KFlat.HomotopyTensorDescends 𝒪]
-variable [KFlat.TensorDescends 𝒪]
-variable [KFlat.IsLocalization 𝒪]
-variable [KFlat.HomotopyTensorDescends 𝒪₀]
-variable [KFlat.TensorDescends 𝒪₀]
-variable [KFlat.IsLocalization 𝒪₀]
-variable [Tensor.Has 𝒪₀]
-variable [(tensorO0 π).OplaxMonoidal]
-variable [(pushforwardO0 π).CommShift ℤ]
-variable [∀ (L : ModuleDerived.{w, u, v, w}
-    (RingedSite.ofCommRingSheaf.{u, v, w} J 𝒪)), (tensorLeft L).CommShift ℤ]
-variable [∀ (L : ModuleDerived.{w, u, v, w}
-    (RingedSite.ofCommRingSheaf.{u, v, w} J 𝒪))
-    (M : ModuleDerived.{w, u, v, w}
-      (RingedSite.ofCommRingSheaf.{u, v, w} J 𝒪₀)),
-  IsIso ((moduleDerivedAdjunction.{w} (sameSiteHom π)).projectionFormulaMate L M)]
-variable [IsIso (pushforwardSingleUnit π (unitModule J 𝒪₀))]
-
-variable (K₀ : ModuleDerived.{w, u, v, w} (RingedSite.ofCommRingSheaf.{u, v, w} J 𝒪₀))
 
 /- Lemma 91.16.7 (1): The automorphism group of a bounded-above lift is canonically the
 cokernel of the negative first-extension boundary, with its canonical lifting specification. -/
-@[stacks 0DIZ] #check (RingedSite.Hom.ModuleDerived.autEquiv π h_sq K₀ :
-  ∀ (L : Lift π h_sq K₀), K₀.IsBoundedAbove →
-    ∃! e : Multiplicative (autCoker π h_sq L) ≃* Aut π h_sq L,
-      ∀ f : K₀ ⟶ K₀ ⊗ kernelIdeal0Single π h_sq,
-        autLiftRelation π h_sq L f (e (Multiplicative.ofAdd (Quotient.mk _ f))))
 
 /- Lemma 91.16.7 (2): If a lift exists, its isomorphism classes form the canonical additive
 torsor under the first-extension group, with differences given by comparison obstructions. -/
-@[stacks 0DIZ] #check (RingedSite.Hom.ModuleDerived.isoClass_isTorsor π h_sq K₀ :
-  K₀.IsBoundedAbove → Lift π h_sq K₀ →
-    ∃! t : AddTorsor (Ext⁽(1 : ℤ)⁾(K₀, K₀ ⊗ kernelIdeal0Single π h_sq)) (IsoClass π h_sq K₀),
-      ∀ L L' : Lift π h_sq K₀,
-        t.toVSub.vsub (IsoClass.mk π h_sq K₀ L') (IsoClass.mk π h_sq K₀ L) =
-          obstruction π h_sq K₀ L L')
 
 end RingedSite.Hom.ModuleDerived

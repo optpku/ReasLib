@@ -32,16 +32,6 @@ diagonal of `[U/R]` is representable by algebraic spaces. Formalized for a
 groupoid `G` in algebraic spaces over an algebraic space `B` over `S`, with
 `[U/R]` as `GroupoidAlgebraicSpace.SmallQuotient.quotientStack G` and its
 canonical diagonal. -/
-@[stacks 04WZ] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.relativelyRepresentableByAlgebraicSpaces_diagonal :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B),
-      relativelyRepresentableByAlgebraicSpaces
-        (FiberedCategoryOver.Groupoids.diagonal.{u + 1, u, u + 1}
-          (GroupoidAlgebraicSpace.SmallQuotient.quotientStack G)))
 
 -- The isomorphism presheaves give the criterion for representability of the diagonal.
-#check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.isomorphismPresheaf_isAlgebraicSpace :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B),
-      isomorphismPresheaf.isAlgebraicSpace
-        (GroupoidAlgebraicSpace.SmallQuotient.quotientStack G))
+

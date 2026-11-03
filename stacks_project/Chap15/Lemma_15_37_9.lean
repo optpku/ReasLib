@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.37.9 (07EH): adic formal smoothness descends after a base change that splits as a
 map of modules. -/
-@[stacks 07EH]
-#check @RingHom.formally_smooth_for_adic_of_split_baseChange
+

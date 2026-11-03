@@ -44,13 +44,6 @@ def ofComponents {Y S : Scheme.{u}} (f : Y ⟶ S) (y : Y)
   comm := comm
   map_point := map_point
 
-/-- A pointed elementary étale refinement square consists of elementary neighbourhoods,
-a commutative square of structural morphisms, and a point-preserving comparison map. -/
-theorem spec {Y S : Scheme.{u}} {f : Y ⟶ S} {y : Y} (sq : RefinementSquare f y) :
-    sq.source.obj.IsElementary ∧ sq.base.obj.IsElementary ∧
-      CommSq sq.source.obj.toEtale.hom sq.map f sq.base.obj.toEtale.hom ∧
-        sq.map sq.source.obj.point = sq.base.obj.point := sorry
-
 end RefinementSquare
 
 end AlgebraicGeometry.Scheme.EtaleNeighborhood.Elementary

@@ -19,5 +19,3 @@ The source-facing predicate in Lemma 10.127.10 is definitionally the neutral
 
 @[expose] public section
 
-#check @DirectedLocalHomApproximation.HasLocalizationOfQuotientTransitions
-#check @Ring.DirectLimit.Algebra.Approximation.Hom.baseChange_isLocalizationOfQuotient

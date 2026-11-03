@@ -27,11 +27,7 @@ variable (h_generate : ∀ ⦃Y : C⦄ (g : F.obj Y),
 
 /- Lemma 4.25.1: a limit-preserving type-valued functor with a small jointly generating family
 of elements is corepresentable. -/
-@[stacks 0AHN]
-#check (isCorepresentable_of_preservesLimits_of_generating_family F X x h_generate :
-  F.IsCorepresentable)
 
 /- The construction factors through the reusable initial-element criterion. -/
-#check CategoryTheory.Functor.isCorepresentable_of_hasInitial_elements
 
 end CategoryTheory.Functor

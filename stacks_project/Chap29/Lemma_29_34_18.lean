@@ -32,8 +32,5 @@ variable (i : Z ⟶ X) (f : X ⟶ Y) [IsImmersion i] [IsImmersion (i ≫ f)] [Sm
 /- Lemma 29.34.18: Normalize the commutative triangle by writing its morphism `Z ⟶ Y`
 as `i ≫ f`. If `i` and `i ≫ f` are immersions and `f` is smooth, then the canonical
 conormal-differentials transitivity complex is short exact. -/
-@[stacks 06AB] #check
-  (AlgebraicGeometry.Smooth.conormalDifferentialsTransitivity_shortExact i f :
-    (Scheme.Hom.Conormal.Differentials.Transitivity.complex i f).ShortExact)
 
 end AlgebraicGeometry

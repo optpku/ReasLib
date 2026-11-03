@@ -26,5 +26,3 @@ infinite-cardinal specialization `Ideal.isOka_spanRank_le`.
 @[stacks 05KD "generator-cardinality owner"]
 #check @Submodule.spanRank
 
-@[stacks 05KD "infinite-cardinal specialization"]
-#check @Ideal.isOka_spanRank_le

@@ -72,18 +72,4 @@ def normalForm : Polynomial ℂ × (ℂ →₀ ℂ) → CoordinateRing := fun da
   Polynomial.eval₂ (algebraMap ℂ CoordinateRing) x data.1 +
     data.2.sum fun α c ↦ algebraMap ℂ CoordinateRing c * y α
 
-/-- Every element of the coordinate ring has a unique polynomial-plus-finitely-supported-fiber
-expression. -/
-theorem normalForm_bijective : Function.Bijective normalForm := sorry
-
-/-- Every non-zero-divisor in every principal localization of the coordinate ring is a unit. -/
-theorem isUnit_of_mem_nonZeroDivisors_localizationAway
-    (f : CoordinateRing) (z : Localization.Away f)
-    (hz : z ∈ nonZeroDivisors (Localization.Away f)) : IsUnit z := sorry
-
-/-- The canonical map from the structure sheaf of the affine spectrum to its
-meromorphic-function sheaf is an isomorphism. -/
-noncomputable instance toMeromorphicFunctionSheafHom_isIso :
-    IsIso (spectrum.toLocallyRingedSpace.toMeromorphicFunctionSheafHom) := sorry
-
 end AlgebraicGeometry.ComplexLineWithSquareZeroFibers

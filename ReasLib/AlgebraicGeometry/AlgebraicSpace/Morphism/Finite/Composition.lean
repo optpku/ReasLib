@@ -24,26 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Integral morphisms of algebraic spaces are stable under composition. -/
-instance isIntegralHom_isStableUnderComposition {S : Scheme.{u}} :
-    MorphismProperty.IsStableUnderComposition
-      (@IsIntegralHom S : MorphismProperty (AlgebraicSpace S)) := sorry
-
-/-- The composition of two integral morphisms of algebraic spaces is integral. -/
-instance isIntegralHom_comp {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Y ⟶ Z) [IsIntegralHom f] [IsIntegralHom g] :
-    IsIntegralHom (f ≫ g) :=
-  MorphismProperty.comp_mem (@IsIntegralHom S) f g inferInstance inferInstance
-
-/-- Finite morphisms of algebraic spaces are stable under composition. -/
-instance isFinite_isStableUnderComposition {S : Scheme.{u}} :
-    MorphismProperty.IsStableUnderComposition
-      (@IsFinite S : MorphismProperty (AlgebraicSpace S)) := sorry
-
-/-- The composition of two finite morphisms of algebraic spaces is finite. -/
-instance isFinite_comp {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Y ⟶ Z) [IsFinite f] [IsFinite g] :
-    IsFinite (f ≫ g) :=
-  MorphismProperty.comp_mem (@IsFinite S) f g inferInstance inferInstance
-
 end AlgebraicGeometry.AlgebraicSpace

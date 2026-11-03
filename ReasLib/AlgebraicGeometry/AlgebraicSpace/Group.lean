@@ -34,20 +34,6 @@ instance schemePoints_group {S : Scheme.{u}} {B : AlgebraicSpace S}
     Group (Over.mk t ⟶ G.X) :=
   Hom.group
 
-/-- An underlying morphism is induced by a morphism of internal monoid objects exactly when it
-is the underlying morphism of a group-object morphism. -/
-theorem hom_iff_isMonHom {S : Scheme.{u}} {B : AlgebraicSpace S}
-    {G G' : GroupAlgebraicSpace B} (ψ : G.X ⟶ G'.X) :
-    (∃ φ : G ⟶ G', φ.hom.hom = ψ) ↔ IsMonHom ψ := sorry
-
-/-- An underlying morphism preserves multiplication exactly when it induces homomorphisms on all
-scheme-valued points. -/
-theorem hom_iff_schemePoints {S : Scheme.{u}} {B : AlgebraicSpace S}
-    {G G' : GroupAlgebraicSpace B} (ψ : G.X ⟶ G'.X) :
-    IsMonHom ψ ↔
-      ∀ (T : Over S) (t : AlgebraicSpace.ofOver T ⟶ B),
-        ∀ a b : Over.mk t ⟶ G.X, (a ≫ ψ) * (b ≫ ψ) = (a * b) ≫ ψ := sorry
-
 end GroupAlgebraicSpace
 
 end AlgebraicGeometry

@@ -25,11 +25,4 @@ namespace IsRegularLocalRing
 
 variable {R : Type u} [CommRing R] [IsRegularLocalRing R]
 
-/-- Proposition 10.110.1 (2), tag 00O7: a regular local ring has global dimension bounded by its
-Krull dimension. -/
-@[stacks 00O7 "global dimension of a regular local ring"]
-theorem hasGlobalDimensionLE_of_ringKrullDim
-    {d : ℕ} (hdim : ringKrullDim R = d) :
-    HasGlobalDimensionLE R d := sorry
-
 end IsRegularLocalRing

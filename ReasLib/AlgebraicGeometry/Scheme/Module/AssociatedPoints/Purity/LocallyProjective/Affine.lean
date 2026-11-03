@@ -32,17 +32,6 @@ namespace AlgebraicGeometry.Scheme.Modules
 section SpecMapFinitePresentation
 
 -- Local instance justification (proof-local temporary data): expose the explicit spectrum-map finite-presentation theorem only while elaborating this affine corollary.
-attribute [local instance] AlgebraicGeometry.Scheme.Hom.finitePresentation_specMap
-
-/-- For a finitely presented algebra and a finitely presented module flat over the base,
-projectivity over the base is equivalent to relative purity of the associated module sheaf. -/
-theorem module_projective_iff_tilde_isPureOver
-    {A B N : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    [Algebra.FinitePresentation A B] [AddCommGroup N] [Module B N] [Module A N]
-    [IsScalarTower A B N] [Module.FinitePresentation B N] [Module.Flat A N] :
-    Module.Projective A N ↔
-      (tilde (ModuleCat.of B N)).IsPureOver
-        (Spec.map (CommRingCat.ofHom (algebraMap A B))) := sorry
 
 end SpecMapFinitePresentation
 

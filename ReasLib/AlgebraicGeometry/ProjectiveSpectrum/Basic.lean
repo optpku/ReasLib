@@ -26,11 +26,4 @@ namespace AlgebraicGeometry.Proj
 variable {A : Type u} {σ : Type v} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
 variable (𝒜 : ℕ → σ) [GradedRing 𝒜]
 
-/-- The point of the degree-zero spectrum underlying the canonical morphism from `Proj` is
-obtained by contracting the corresponding homogeneous prime ideal along the degree-zero
-inclusion. -/
-theorem toSpecZero_base_asIdeal (x : ProjectiveSpectrum 𝒜) :
-    ((toSpecZero 𝒜).base x).asIdeal =
-      Ideal.comap (algebraMap (𝒜 0) A) x.asHomogeneousIdeal.toIdeal := sorry
-
 end AlgebraicGeometry.Proj

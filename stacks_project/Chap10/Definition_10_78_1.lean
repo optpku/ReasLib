@@ -30,5 +30,4 @@ module API in `ReasLib.RingTheory.Flatness.LocallyFree`.
 #check @Module.FiniteLocallyFreeOfRank
 
 /- The reusable rank bridge API. -/
-@[stacks 00NW "forget fixed rank"]
-#check @Module.FiniteLocallyFreeOfRank.finiteLocallyFree
+

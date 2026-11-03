@@ -18,10 +18,4 @@ universe u
 
 namespace TopologicalRing
 
-/-- A commutative ring with the discrete topology is weakly admissible. -/
-instance instIsWeaklyAdmissibleRing_of_discreteTopology
-    {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R] :
-    IsWeaklyAdmissibleRing R :=
-  sorry
-
 end TopologicalRing

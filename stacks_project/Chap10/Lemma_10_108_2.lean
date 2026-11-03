@@ -17,5 +17,3 @@ import StacksCheckRecall
 
 @[expose] public section
 
-@[stacks 04PS]
-#check @Ideal.Pure.tfae

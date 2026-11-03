@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.76.5: bounded-above finite-stably-free representatives lift across a Jacobson
 quotient, preserving termwise freeness. -/
-@[stacks 0BCB "Lemma 15.76.5"]
-#check @CategoryTheory.DerivedCategory.QuotientLifting.exists_finiteStablyFree
+

@@ -25,28 +25,4 @@ open AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.InseparablePowerMap
 
-/-- The relative tangent space of `hom p` at the unique point is
-finite-dimensional over the residue field. -/
-instance instFiniteDimensionalFunctionFieldTangentSpace (p : ℕ) [Fact p.Prime] :
-    FiniteDimensional ((scheme p).residueField default)
-      (tangentSpaceAt (hom p) default) := sorry
-
-/-- The relative tangent space of `affineLineHom p` is finite-dimensional over
-the residue field at every point. -/
-instance instFiniteDimensionalAffineLineTangentSpace (p : ℕ) [Fact p.Prime]
-    (x : affineLine p) :
-    FiniteDimensional ((affineLine p).residueField x)
-      (tangentSpaceAt (affineLineHom p) x) := sorry
-
-/-- The relative tangent space of the p-power morphism on `Spec (𝔽_p(t))`
-has dimension one at its unique point. -/
-theorem tangentDimension_eq_one (p : ℕ) [Fact p.Prime] :
-    tangentDimensionAt (hom p) default = 1 := sorry
-
-/-- The relative tangent space of the p-power morphism on `Spec (𝔽_p[t])`
-has dimension one at every point. -/
-theorem affineLine_tangentDimension_eq_one (p : ℕ) [Fact p.Prime]
-    (x : affineLine p) :
-    tangentDimensionAt (affineLineHom p) x = 1 := sorry
-
 end AlgebraicGeometry.InseparablePowerMap

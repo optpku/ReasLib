@@ -25,18 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.SchemeOverField
 
-/-- On a geometrically integral proper one-dimensional scheme over a field with constant
-global functions, an invertible module of degree at least twice the genus plus one is
-relatively very ample. -/
-@[stacks 0H2V]
-theorem relativelyVeryAmple_of_degreeBound
-    {k : Type u} [Field k] (X : SchemeOverField k) [IsProper X.hom]
-    [GeometricallyIntegral X.hom]
-    (h_dimension : topologicalKrullDim X.left = 1)
-    (hΓ : Function.Bijective (Scheme.Hom.globalSectionsMap X.hom))
-    (L : X.left.Modules) [Scheme.Modules.Invertible L]
-    (h_degree : 2 * (genus X h_dimension hΓ : ℤ) + 1 ≤
-      Scheme.Modules.curveDegreeOfInvertible X.hom h_dimension.le L) :
-    RelativelyVeryAmple X.hom L := sorry
-
 end AlgebraicGeometry.SchemeOverField

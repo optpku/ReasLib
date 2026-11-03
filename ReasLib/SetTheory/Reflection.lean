@@ -46,39 +46,15 @@ open scoped ZFSet
 instance instSetTheoryStructure : Language.setTheory.Structure ZFSet.{u} where
   RelMap | .mem => fun x ↦ x 0 ∈ x 1
 
-/-- The membership symbol is realized as `ZFSet` membership. -/
-theorem relMap_mem {x y : ZFSet.{u}} : RelMap Language.mem ![x, y] ↔ x ∈ y := sorry
-
 /-- The `Language.setTheory`-substructure with carrier `M`. Relativization of a formula to `M` is
 satisfaction in this substructure. -/
 def toSubstructure (M : ZFSet.{u}) : Language.setTheory.Substructure ZFSet.{u} where
   carrier := M
   fun_mem {_} f := isEmptyElim f
 
-/-- Membership in `M.toSubstructure` agrees with membership in `M`. -/
-theorem mem_toSubstructure {M x : ZFSet.{u}} : x ∈ M.toSubstructure ↔ x ∈ M := sorry
-
 /-- A formula `φ` is reflected by `M` when, for every tuple from `M`, satisfaction of `φ` in
 `ZFSet` agrees with satisfaction in `M.toSubstructure`. -/
 def Reflects {α : Type v} (M : ZFSet.{u}) (φ : Language.setTheory.Formula α) : Prop :=
   ∀ v : α → M.toSubstructure, φ.Realize (M.toSubstructure.subtype ∘ v) ↔ φ.Realize v
-
-/-- If `M` reflects `φ`, then realization of `φ` on tuples from `M` is absolute between `ZFSet` and
-`M.toSubstructure`. -/
-theorem reflects_realize {α : Type v} {M : ZFSet.{u}} {φ : Language.setTheory.Formula α}
-    (h : Reflects M φ) (v : α → M.toSubstructure) :
-    φ.Realize (M.toSubstructure.subtype ∘ v) ↔ φ.Realize v := sorry
-
-/-- A finite conjunction of formulas is reflected by `M` if each conjunct is. -/
-theorem reflects_iInf {α : Type v} {ι : Type w} [Finite ι] {M : ZFSet.{u}}
-    {φ : ι → Language.setTheory.Formula α} (h : ∀ i, Reflects M (φ i)) :
-    Reflects M (Language.Formula.iInf φ) := sorry
-
-/-- For any finite family of set-theoretic formulas and any set `M0`, some limit level of the
-von Neumann hierarchy contains `M0` and reflects the conjunction of the family. -/
-theorem exists_vonNeumann_reflects {n m : ℕ}
-    (φ : Fin m → Language.setTheory.Formula (Fin n)) (M0 : ZFSet.{u}) :
-    ∃ o : Ordinal.{u}, IsSuccLimit o ∧ M0 ⊆ V_ o ∧
-      Reflects (V_ o) (Language.Formula.iInf φ) := sorry
 
 end ZFSet

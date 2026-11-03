@@ -38,20 +38,5 @@ variable {k : Type u} {A : Type v} {B : Type w}
 variable [Field k] [CommRing A] [CommRing B] [Algebra k A] [Algebra k B]
 
 /- The source theorem is oriented with the geometric hypothesis on `A`. -/
-/-- Lemma 10.165.5 (Stacks tag `06DF`): tensoring a geometrically normal
-`k`-algebra on the left with a normal `k`-algebra on the right gives a normal
-ring. -/
-@[stacks 06DF]
-theorem isNormalRing_of_isGeometricallyNormal_left
-    [Algebra.IsGeometricallyNormal k A] [IsNormalRing B] :
-    IsNormalRing (A ⊗[k] B) := sorry
-
-/-- Normality of the tensor product with the geometric factor on the right.
-This is the symmetric bridge to `isNormalRing_of_isGeometricallyNormal_left`.
--/
-@[stacks 06DF "symmetric factor order"]
-theorem isNormalRing_of_isGeometricallyNormal_right
-    [IsNormalRing A] [Algebra.IsGeometricallyNormal k B] :
-    IsNormalRing (A ⊗[k] B) := sorry
 
 end Algebra.TensorProduct

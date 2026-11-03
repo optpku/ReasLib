@@ -28,23 +28,9 @@ variable {n m : ℕ}
 
 namespace IsElementaryStandard
 
-/-- An elementary standard witness makes the corresponding principal localization standard
-smooth. -/
-@[stacks 07EZ "elementary standard localization"]
-theorem isStandardSmoothAway {P : Presentation R A (Fin n) (Fin m)} {a : A}
-    (h : P.IsElementaryStandard a) :
-    IsStandardSmooth R (Localization.Away a) := sorry
-
 end IsElementaryStandard
 
 namespace IsStrictlyStandard
-
-/-- A strictly standard witness makes the corresponding principal localization smooth, without
-exposing the stronger stable-freeness output. -/
-@[stacks 07EZ "strictly standard localization"]
-theorem smoothAway {P : Presentation R A (Fin n) (Fin m)} {a : A}
-    (h : P.IsStrictlyStandard a) :
-    Smooth R (Localization.Away a) := sorry
 
 end IsStrictlyStandard
 

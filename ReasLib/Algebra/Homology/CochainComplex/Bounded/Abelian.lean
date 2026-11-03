@@ -30,46 +30,13 @@ variable (C : Type u) [Category.{v} C] [Abelian C]
 
 namespace Plus
 
-/-- Bounded-below cochain complexes are closed under kernels. -/
-@[stacks 0159 "bounded-below complexes are closed under kernels"]
-instance isClosedUnderKernels : (CochainComplex.plus C).IsClosedUnderKernels := sorry
-
-/-- Bounded-below cochain complexes are closed under cokernels. -/
-@[stacks 0159 "bounded-below complexes are closed under cokernels"]
-instance isClosedUnderCokernels : (CochainComplex.plus C).IsClosedUnderCokernels := sorry
-
-/-- Bounded-below cochain complexes are closed under finite products. -/
-@[stacks 0159 "bounded-below complexes are closed under finite products"]
-instance isClosedUnderFiniteProducts :
-    (CochainComplex.plus C).IsClosedUnderFiniteProducts := sorry
-
 end Plus
 
 namespace Minus
 
-/-- Bounded-above cochain complexes are closed under kernels. -/
-instance isClosedUnderKernels : (CochainComplex.minus C).IsClosedUnderKernels := sorry
-
-/-- Bounded-above cochain complexes are closed under cokernels. -/
-instance isClosedUnderCokernels : (CochainComplex.minus C).IsClosedUnderCokernels := sorry
-
-/-- Bounded-above cochain complexes are closed under finite products. -/
-instance isClosedUnderFiniteProducts :
-    (CochainComplex.minus C).IsClosedUnderFiniteProducts := sorry
-
 end Minus
 
 namespace Bounded
-
-/-- Bounded cochain complexes are closed under kernels. -/
-instance isClosedUnderKernels : (CochainComplex.bounded C).IsClosedUnderKernels := sorry
-
-/-- Bounded cochain complexes are closed under cokernels. -/
-instance isClosedUnderCokernels : (CochainComplex.bounded C).IsClosedUnderCokernels := sorry
-
-/-- Bounded cochain complexes are closed under finite products. -/
-instance isClosedUnderFiniteProducts :
-    (CochainComplex.bounded C).IsClosedUnderFiniteProducts := sorry
 
 end Bounded
 

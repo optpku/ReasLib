@@ -32,12 +32,6 @@ section Product
 variable {R : Type u} [CommSemiring R]
 variable {ι : Type v} [Fintype ι]
 
-/-- A finite pairwise-comaximal family of ideals has equal product and infimum. -/
-@[stacks 00DT "finite pairwise-comaximal ideal product"]
-theorem prod_eq_iInf (I : ι → Ideal R)
-    (hI : Pairwise (IsCoprime on I)) :
-    ∏ i, I i = ⨅ i, I i := sorry
-
 end Product
 
 section Quotient
@@ -58,14 +52,6 @@ noncomputable def quotientProdEquiv (I : ι → Ideal R)
         ((Finset.inf_eq_iInf (Finset.univ : Finset ι) I).symm.trans
           (Finset.inf_univ_eq_iInf I)))).trans
     (Ideal.quotientInfRingEquivPiQuotient I hI)
-
-/-- The product-form Chinese remainder equivalence sends a quotient class to
-the tuple of its coordinate quotient classes. -/
-@[stacks 00DT "finite Chinese remainder quotient evaluation", simp]
-theorem quotientProdEquiv_apply_mk (I : ι → Ideal R)
-    (hI : Pairwise (IsCoprime on I)) (x : R) :
-    quotientProdEquiv I hI (Ideal.Quotient.mk (∏ i, I i) x) =
-      fun i ↦ Ideal.Quotient.mk (I i) x := sorry
 
 end Quotient
 

@@ -24,15 +24,5 @@ namespace FlatAlgebraicSpaceCat
 variable (Λ k : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
 variable (X : AlgebraicSpace (Spec (CommRingCat.of k)))
-variable [AlgebraicSpace.Proper (AlgebraicGeometry.AlgebraicSpace.SchemeRealization.toBase X)]
-
-/-- The infinitesimal automorphism space of a proper algebraic space over a field is
-finite-dimensional over that field. -/
-instance instFiniteDimensional_inf : FiniteDimensional k (inf Λ k X) := sorry
-
-/-- The tangent space of the deformation category of a proper algebraic space over a field is
-finite-dimensional over that field. -/
-instance instFiniteDimensional_tangentSpace :
-    FiniteDimensional k (tangentSpace Λ k X) := sorry
 
 end FlatAlgebraicSpaceCat

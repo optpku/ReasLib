@@ -23,20 +23,4 @@ open scoped TensorProduct
 
 namespace CategoryTheory.DerivedCategory.IsRelativeDualizingComplex
 
-/-- The derived tensor product of relative dualizing complexes for two successive flat
-finitely presented ring maps is relative dualizing for their composite. -/
-theorem trans
-    {R A B : Type u} [CommRing R] [CommRing A] [CommRing B]
-    [Algebra R A] [Algebra A B] [Algebra R B] [IsScalarTower R A B]
-    [Module.Flat R A] [Module.Flat A B]
-    [Algebra.FinitePresentation R A] [Algebra.FinitePresentation A B]
-    [InternalHom.RHom.Has (A := A ⊗[R] A)]
-    [InternalHom.RHom.Has (A := B ⊗[A] B)]
-    [InternalHom.RHom.Has (A := B ⊗[R] B)]
-    {KAR : DerivedCategory (ModuleCat A)} {KBA : DerivedCategory (ModuleCat B)}
-    (hKAR : IsRelativeDualizingComplex R KAR)
-    (hKBA : IsRelativeDualizingComplex A KBA) :
-    @IsRelativeDualizingComplex R _ B _ _ (Module.Flat.trans R A B)
-      (Algebra.FinitePresentation.trans R A B) inferInstance (KAR ⊗[A]^L[B] KBA) := sorry
-
 end CategoryTheory.DerivedCategory.IsRelativeDualizingComplex

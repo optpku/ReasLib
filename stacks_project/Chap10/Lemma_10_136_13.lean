@@ -22,5 +22,4 @@ relative-global-complete-intersection algebra predicate and syntomicity.
 
 /- Lemma 10.136.13, tag 00SW: every relative global complete-intersection
 `R`-algebra is syntomic over `R`. -/
-@[stacks 00SW "relative global complete intersections are syntomic"]
-#check @Algebra.IsRelativeGlobalCompleteIntersection.syntomic
+

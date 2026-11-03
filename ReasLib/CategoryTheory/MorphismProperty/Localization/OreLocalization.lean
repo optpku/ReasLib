@@ -33,15 +33,6 @@ namespace CategoryTheory.SingleObj
 
 variable {R : Type u} [Monoid R]
 
-/-- Remark 4.27.3 (6) (Stacks 0BM1): the functor induced by the Ore-localization monoid
-homomorphism is the categorical localization of `SingleObj R` at the morphisms represented by
-`S`. -/
-@[stacks 0BM1 "Ore localization of a one-object monoid"]
-instance oreLocalizationFunctor_isLocalization
-    (S : Submonoid R) [OreSet S] :
-    ((numeratorHom (R := R) (S := S)).toFunctor :
-      SingleObj R ⥤ SingleObj R[S⁻¹]).IsLocalization
-        (submonoidProperty S) := sorry
 /- Proof strategy: map a functor out of `SingleObj R` to the monoid of endomorphisms of its unique
 image object. If it inverts `S`, package those endomorphisms as units and apply
 `OreLocalization.universalMulHom`; `universalMulHom_commutes` gives factorization and

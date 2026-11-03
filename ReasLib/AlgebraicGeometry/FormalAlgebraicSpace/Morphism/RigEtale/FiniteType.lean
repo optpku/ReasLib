@@ -17,11 +17,4 @@ universe u
 
 namespace AlgebraicGeometry.FormalAlgebraicSpace.RigEtale
 
-/-- A rig-étale morphism of locally Noetherian formal algebraic spaces is
-locally of finite type. -/
-instance toLocallyOfFiniteType {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    (f : X ⟶ Y) [RigEtale f] : LocallyOfFiniteType f := sorry
-
 end AlgebraicGeometry.FormalAlgebraicSpace.RigEtale

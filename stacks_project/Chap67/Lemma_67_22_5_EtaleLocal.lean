@@ -28,6 +28,3 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.existsEtaleSquareAt :
-  ∀ {S : Scheme.{u}} (Q : MorphismProperty Scheme.Germ.{u})
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) (x : AlgebraicSpace.Points X), Prop)

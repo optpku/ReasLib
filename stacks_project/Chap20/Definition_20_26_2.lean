@@ -23,10 +23,4 @@ coefficient-category predicate `CochainComplex.IsKFlat`; no ringed-space wrapper
 
 variable (X : RingedSpace.{u})
 
-@[stacks 06Y9 "K-flat complexes of modules on a ringed space"]
-#check
-  (CochainComplex.IsKFlat : CochainComplex (Modules X) ℤ → Prop)
-
-#check @CochainComplex.isKFlat_iff
-
 end AlgebraicGeometry.RingedSpace

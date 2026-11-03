@@ -30,10 +30,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 /- Lemma 88.23.2: If `f : X' ⟶ X` is étale, then the induced morphism
 `completionAlong.map f T` of completions along a closed subset `T` of
 `Points X` is étale. -/
-@[stacks 0GI0] #check
-  (AlgebraicGeometry.AlgebraicSpace.etale_completionAlongMap :
-    ∀ {S : Scheme.{u}} {X X' : AlgebraicSpace S} (f : X' ⟶ X)
-      [AlgebraicSpace.Etale f] (T : Closeds (Points X)),
-      FormalAlgebraicSpace.Etale (completionAlong.map f T))
 
 end AlgebraicGeometry.AlgebraicSpace

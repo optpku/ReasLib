@@ -14,10 +14,3 @@ open AlgebraicGeometry.AlgebraicSpace.Cotangent.FibreProduct
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Cotangent.FibreProduct.cone :
-  ∀ {S : Scheme.{u}} {B X Y : AlgebraicSpace S} (f : X ⟶ B) (g : Y ⟶ B),
-    DerivedCategory (CommModules (pullback f g)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Cotangent.FibreProduct.coneInr :
-  ∀ {S : Scheme.{u}} {B X Y : AlgebraicSpace S} (f : X ⟶ B) (g : Y ⟶ B),
-    cotangent (toBase f g) ⟶ cone f g)

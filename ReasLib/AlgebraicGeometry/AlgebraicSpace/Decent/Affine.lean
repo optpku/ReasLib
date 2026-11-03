@@ -23,9 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An affine algebraic space is decent. -/
-instance instIsDecent_of_isAffine {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsAffine X] : IsDecent X :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

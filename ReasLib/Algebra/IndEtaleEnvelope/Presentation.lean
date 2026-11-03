@@ -96,51 +96,6 @@ noncomputable def toSubmersive (P : Presentation A) :
   toPreSubmersivePresentation := naivePresentation P.n P.relations
   jacobian_isUnit := P.jacobian_isUnit
 
-/-- A presentation in `S(A)` has invertible Jacobian and is faithfully flat. -/
-theorem spec (P : Presentation A) :
-    IsUnit (jacobian P) ∧ Module.FaithfullyFlat A P.Ring :=
-  sorry
-
-/-- A family of `n` relations in `n` variables lies in `S(A)` if and only if
-the Jacobian is a unit and the quotient is faithfully flat. -/
-theorem iff (n : ℕ) (relations : Fin n → MvPolynomial (Fin n) A) :
-    (∃ (P : Presentation A) (h : P.n = n), h ▸ P.relations = relations) ↔
-      IsUnit (jacobianOfRelations n relations) ∧
-        Module.FaithfullyFlat A
-          (MvPolynomial (Fin n) A ⧸ Ideal.span (Set.range relations)) :=
-  sorry
-
-/-- Coefficient pushforward of a presentation along `φ : A →+* A'`, sending
-each relation `f` to the polynomial `f^φ` obtained by applying `φ` to
-coefficients. -/
-noncomputable def map {A' : Type u} [CommRing A'] (φ : A →+* A')
-    (P : Presentation A) : Presentation A' where
-  n := P.n
-  relations := MvPolynomial.map φ ∘ P.relations
-  jacobian_isUnit := sorry
-  faithfullyFlat := sorry
-
-/-- The relation ideal of a presentation is sent into the relation ideal of
-its coefficient pushforward. -/
-theorem map_span_le {A' : Type u} [CommRing A'] (φ : A →+* A')
-    (P : Presentation A) :
-    P.relationIdeal ≤ (P.map φ).relationIdeal.comap (MvPolynomial.map φ) :=
-  sorry
-
-/-- The vertical arrow of the inner presentation square, as the quotient map
-induced by `MvPolynomial.map φ`. -/
-noncomputable def mapRingHom {A' : Type u} [CommRing A'] (φ : A →+* A')
-    (P : Presentation A) : P.Ring →+* (P.map φ).Ring :=
-  Ideal.quotientMap (P.map φ).relationIdeal (MvPolynomial.map φ) (P.map_span_le φ)
-
-/-- Inner presentation square: coefficient pushforward commutes with the
-structure maps `A → P.Ring` and `A' → (P.map φ).Ring`. -/
-theorem map_comp_algebraMap {A' : Type u} [CommRing A'] (φ : A →+* A')
-    (P : Presentation A) :
-    (P.mapRingHom φ).comp (algebraMap A P.Ring) =
-      (algebraMap A' (P.map φ).Ring).comp φ :=
-  sorry
-
 end Presentation
 
 end Algebra.IndEtaleEnvelope

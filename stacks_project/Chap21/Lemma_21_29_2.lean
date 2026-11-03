@@ -25,20 +25,12 @@ open CategoryTheory.GrothendieckTopology.Derived.Absolute.MayerVietoris
 
 /- Lemma 21.29.2 (0F18): for the ringed-site topology comparison, the bounded-below
 essential-image criterion is expressed through the canonical module Mayer--Vietoris condition. -/
-@[stacks 0F18]
-#check @RingedSite.TopologyComparison.ModuleDerived.MayerVietoris.essImage_iff_condition
 
 /- The representation-independent additive criterion is the generic companion. -/
-#check @essImage_iff_condition
 
 /- The additive family corollary keeps the pushout and monomorphism hypotheses explicit. -/
-#check @CategoryTheory.GrothendieckTopology.Derived.Absolute.MayerVietoris.essImage_iff_condition_of_mayerVietoris_family
-
-#check @RingedSite.Hom.ModuleDerived.MayerVietoris.Condition
 
 #check @Square
 #check @Square.ofCommSq
-#check @Square.Condition
-#check @CategoryTheory.GrothendieckTopology.Derived.Absolute.rightDerived
 
 end

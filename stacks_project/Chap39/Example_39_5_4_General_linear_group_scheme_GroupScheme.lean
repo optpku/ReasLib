@@ -13,6 +13,3 @@ open AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.GeneralLinear.groupScheme :
-  (R : Type u) → [CommRing R] → (I : Type u) → [Fintype I] → [DecidableEq I] →
-    Grp (Over (Spec (CommRingCat.of R))))

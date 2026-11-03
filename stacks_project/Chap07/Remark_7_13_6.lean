@@ -24,9 +24,3 @@ tautologically equivalent selected covers and preserves the relevant pullback
 comparisons; it consequently induces continuity for generated topologies. -/
 @[stacks 00WZ "definition"] #check @CategoryTheory.Functor.Precoverage.IsQuasiContinuous
 
-@[stacks 00WZ "cover image"] #check @CategoryTheory.Functor.Precoverage.IsQuasiContinuous.map_mem
-
-@[stacks 00WZ "site continuity"]
-#check @CategoryTheory.Functor.Precoverage.IsQuasiContinuous.toIsContinuous
-
-@[stacks 00WZ "topology continuity"] #check @CategoryTheory.Functor.Precoverage.IsQuasiContinuous.toContinuous

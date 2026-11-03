@@ -42,27 +42,6 @@ namespace AntidiagonalSupport.Finite
 
 variable {D : Type*} [Category D] [HasZeroMorphisms D]
 
-/-- Applying a zero-morphism-preserving functor termwise to a double complex preserves finite
-antidiagonal support.
-
-This is the cohomological facade of `Total.Support.Finite.map`.
--/
-@[stacks 0132 "functoriality of finite antidiagonal support"]
-theorem map {K : HomologicalComplex₂ C (up ℤ) (up ℤ)}
-    (hfin : AntidiagonalSupport.Finite K) (F : C ⥤ D) [F.PreservesZeroMorphisms] :
-    AntidiagonalSupport.Finite
-      ((F.mapHomologicalComplex₂ (up ℤ) (up ℤ)).obj K) := sorry
-
-/-- Swapping the two indices of a double complex preserves finite antidiagonal support. -/
-@[stacks 0132 "flip of finite antidiagonal support"]
-theorem flip {K : HomologicalComplex₂ C (up ℤ) (up ℤ)}
-    (hfin : AntidiagonalSupport.Finite K) : AntidiagonalSupport.Finite K.flip := sorry
-
-/-- Finite antidiagonal support is invariant under swapping the two indices. -/
-@[stacks 0132 "flip invariance of finite antidiagonal support"]
-theorem flip_iff (K : HomologicalComplex₂ C (up ℤ) (up ℤ)) :
-    AntidiagonalSupport.Finite K.flip ↔ AntidiagonalSupport.Finite K := sorry
-
 end AntidiagonalSupport.Finite
 
 end HomologicalComplex₂

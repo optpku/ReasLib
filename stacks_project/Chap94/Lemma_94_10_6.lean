@@ -26,12 +26,4 @@ morphisms of algebraic spaces as in Definition 94.10.1. Let `f : X ⟶ Y` be a
 `g' := TwoFibreProduct.snd g f`. If `f` has `P`, then `f'` has `P`.
 Representability of `f'` is `relativelyRepresentableByAlgebraicSpaces.pullback_fst`
 (Lemma 94.9.7). -/
-@[stacks 045C]
-#check (AlgebraicGeometry.Groupoids.Hom.has.pullback_fst :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    (P : MorphismProperty (AlgebraicSpace S))
-    [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget (AlgebraicSpace.fppfPrecoverage S)]
-    (f : X ⟶ Y) (g : Z ⟶ Y) (hf : relativelyRepresentableByAlgebraicSpaces f)
-    (hP : has P f),
-    has P (TwoFibreProduct.fst.{u + 1, u, u + 1, u} g f))
+

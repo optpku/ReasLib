@@ -31,25 +31,3 @@ universe u
 open AlgebraicGeometry.RingedSpace.Hom
 open AlgebraicGeometry.RingedSpace.Thickening.Hom
 
-#check (AlgebraicGeometry.RingedSpace.Hom.actionToIdealMulRestrict :
-  {X X' : RingedSpace.{u}} → (i : X ⟶ X') → [IsFirstOrderThickening i] →
-    (F' : X'.Modules) → idealModule i ⊗ (i ^*).obj F' ⟶ idealMulRestrict i F')
-
-#check (AlgebraicGeometry.RingedSpace.Hom.actionToIdealMulRestrict_comp :
-  ∀ {X X' : RingedSpace.{u}} (i : X ⟶ X') [IsFirstOrderThickening i] (F' : X'.Modules),
-    actionToIdealMulRestrict i F' =
-      (Functor.Monoidal.μIso (pullback i) (kernelIdealSheaf i) F').hom ≫
-        (i ^*).map (actionToIdealMul i F'))
-
-#check (AlgebraicGeometry.RingedSpace.Thickening.Hom.sourceIdealMulMap :
-  {T U : Thickening.{u}} → [IsFirstOrderThickening T.hom] →
-    [IsFirstOrderThickening U.hom] → (g : T ⟶ U) → (F' : T.right.Modules) →
-      (g.left ^*).obj (idealModule U.hom) ⊗ (T.hom^*).obj F' ⟶
-        idealMulRestrict T.hom F')
-
-#check (AlgebraicGeometry.RingedSpace.Thickening.Hom.sourceIdealMulMap_comp :
-  ∀ {T U : Thickening.{u}} [IsFirstOrderThickening T.hom] [IsFirstOrderThickening U.hom]
-    (g : T ⟶ U) (F' : T.right.Modules),
-    sourceIdealMulMap g F' =
-      tensorHom (sourceIdealMap g) (𝟙 ((T.hom^*).obj F')) ≫
-        actionToIdealMulRestrict T.hom F')

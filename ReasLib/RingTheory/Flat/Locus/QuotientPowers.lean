@@ -32,18 +32,6 @@ variable {R : Type u} {S : Type v} {M : Type w}
 variable [CommRing R] [CommRing S] [Algebra R S]
 variable [AddCommGroup M] [Module S M] [Module R M] [IsScalarTower R S M]
 
-/-- Lemma 15.19.5: ideal-power quotient flatness at every prime in
-`V(I.map (algebraMap R S) + J)` places that closed subset inside the flat-over-`R` locus. -/
-@[stacks 05LU "Lemma 15.19.5"]
-theorem zeroLocus_add_subset_flatOverBaseLocus
-    [IsNoetherianRing R] [IsNoetherianRing S] [Module.Finite S M]
-    (I : Ideal R) (J : Ideal S)
-    (hquot : ∀ (q : PrimeSpectrum S)
-      (_ : q ∈ zeroLocus ((I.map (algebraMap R S) + J : Ideal S) : Set S)),
-      Module.Flat.QuotientPowers (R := R)
-        (M := LocalizedModule.AtPrime q.asIdeal M) I) :
-    zeroLocus ((I.map (algebraMap R S) + J : Ideal S) : Set S) ⊆
-      Module.flatOverBaseLocus R S M := sorry
 -- Proof strategy: rewrite the closed-subset inclusion with the canonical flat-locus membership
 -- bridge.  For `q` in the zero locus, its defining ideal containment gives
 -- `I.map (algebraMap R S) ≤ q.asIdeal`; map this inclusion to

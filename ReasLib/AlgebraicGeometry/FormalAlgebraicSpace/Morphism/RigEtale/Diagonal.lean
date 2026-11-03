@@ -24,12 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.FormalAlgebraicSpace.RigEtale
 
-/-- The relative diagonal of a rig-étale morphism of locally Noetherian formal
-algebraic spaces is rig-étale. -/
-instance diagonal {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (f : X ⟶ Y)
-    [RigEtale f] : RigEtale (pullback.diagonal f) :=
-  sorry
-
 end AlgebraicGeometry.FormalAlgebraicSpace.RigEtale

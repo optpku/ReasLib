@@ -24,8 +24,5 @@ finite free module sheaf. -/
 
 #check @SheafOfModules.CochainComplex.IsStrictlyPerfect
 #check @SheafOfModules.CochainComplex.StrictlyPerfect
-#check @SheafOfModules.CochainComplex.isStrictlyPerfect_iff_explicit
-#check @SheafOfModules.CochainComplex.IsStrictlyPerfect.bounded
-#check @SheafOfModules.CochainComplex.IsStrictlyPerfect.term_retract_free
 
 end

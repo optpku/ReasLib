@@ -24,29 +24,3 @@ open Set TopologicalSpace
 
 variable {X : Type u} [TopologicalSpace X]
 
-/-- A point is generic for an irreducible closed subset exactly when it belongs to that
-subset and its singleton closure equals the subset. -/
-@[stacks 004X "generic points of irreducible closed subsets"]
-theorem TopologicalSpace.IrreducibleCloseds.isGenericPoint_iff_mem_and_eq_closure_singleton
-    (Z : IrreducibleCloseds X) (x : X) :
-    IsGenericPoint x (Z : Set X) ↔
-      x ∈ (Z : Set X) ∧ (Z : Set X) = closure {x} := sorry
-
-/-- A space is `T0` and quasi-sober exactly when each irreducible closed subset has a
-unique generic point. -/
-@[stacks 004X "sober spaces via unique generic points"]
-theorem sober_iff_forall_irreducibleCloseds_existsUnique_genericPoint :
-    (T0Space X ∧ QuasiSober X) ↔
-      ∀ Z : IrreducibleCloseds X, ∃! x : X, IsGenericPoint x (Z : Set X) := sorry
-
-/-- Every irreducible closed subset of a sober `T0` space has a unique generic point. -/
-@[stacks 01IS]
-theorem IsIrreducible.existsUnique_isGenericPoint
-    [QuasiSober X] [T0Space X] {Z : Set X} (hZ : IsIrreducible Z)
-    (hZclosed : IsClosed Z) :
-    ∃! x : X, IsGenericPoint x Z := sorry
-
-/-- Every irreducible closed subset of a `T0` space has at most one generic point. -/
-theorem IsIrreducible.subsingleton_isGenericPoint
-    [T0Space X] {Z : Set X} (hZ : IsIrreducible Z) (hZclosed : IsClosed Z) :
-    Set.Subsingleton {x : X | IsGenericPoint x Z} := sorry

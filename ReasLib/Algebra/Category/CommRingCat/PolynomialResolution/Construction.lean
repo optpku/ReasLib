@@ -46,60 +46,7 @@ noncomputable abbrev comonad : Comonad (Under A) := (adjunction A).toComonad
 noncomputable abbrev functor : Under A ⥤ Under A :=
   CommRingCat.Under.FreeAlgebra.comonadFunctor A
 
-/-- The canonical augmented simplicial endofunctor resolution on `Under A`. -/
-@[stacks 08NA "polynomial augmented endofunctor resolution"]
-noncomputable abbrev augmented :
-    SimplicialObject.Augmented (Under A ⥤ Under A) :=
-  Comonad.simplicialResolution.augmented (comonad A)
-
-/-- The polynomial-algebra resolution, functorial in the resolved `A`-algebra. -/
-@[stacks 08NA "evaluated polynomial resolution functor"]
-noncomputable abbrev evaluation : Under A ⥤ SimplicialObject.Augmented (Under A) :=
-  Adjunction.SimplicialResolution.eval (adjunction A)
-
 namespace underlying
-
-/-- The polynomial-algebra resolution after forgetting functorially to augmented simplicial
-sets. -/
-@[stacks 08NA "polynomial resolution underlying set functor"]
-noncomputable abbrev setFunctor : Under A ⥤ SimplicialObject.Augmented (Type u) :=
-  Adjunction.SimplicialResolution.postcompose.eval (adjunction A)
-
-/-- Forgetting the evaluated polynomial resolution degreewise agrees with the canonical
-postcomposed adjunction resolution. -/
-@[stacks 08NA "polynomial resolution underlying-set comparison"]
-theorem setFunctor_eq :
-    setFunctor A =
-      evaluation A ⋙ SimplicialObject.Augmented.whiskeringObj
-        (Under A) (Type u) (CommRingCat.Under.FreeAlgebra.carrier A) := sorry
-
-/-- The polynomial-algebra resolution of `B` after forgetting to an augmented simplicial set. -/
-@[stacks 08NA "polynomial resolution underlying set view"]
-noncomputable abbrev set (B : Under A) :
-    SimplicialObject.Augmented (Type u) :=
-  (setFunctor A).obj B
-
-/-- The polynomial-algebra resolution after forgetting functorially to augmented simplicial
-`A`-modules. -/
-@[stacks 08NA "polynomial resolution underlying module functor"]
-noncomputable abbrev moduleFunctor :
-    Under A ⥤ SimplicialObject.Augmented (ModuleCat.{u} A) :=
-  evaluation A ⋙ SimplicialObject.Augmented.whiskeringObj (Under A) (ModuleCat.{u} A)
-    (CommRingCat.Under.forgetToModule A)
-
-/-- Forgetting the module view degreewise recovers the underlying-set polynomial resolution. -/
-@[stacks 08NA "underlying module and set polynomial-resolution compatibility"]
-theorem moduleFunctor_comp_forget :
-    moduleFunctor A ⋙ SimplicialObject.Augmented.whiskeringObj
-        (ModuleCat.{u} A) (Type u) (CategoryTheory.forget (ModuleCat.{u} A)) =
-      setFunctor A := sorry
-
-/-- The polynomial-algebra resolution of `B` after forgetting to an augmented simplicial
-`A`-module. -/
-@[stacks 08NA "polynomial resolution underlying module view"]
-noncomputable abbrev module (B : Under A) :
-    SimplicialObject.Augmented (ModuleCat.{u} A) :=
-  (moduleFunctor A).obj B
 
 end underlying
 
@@ -124,22 +71,5 @@ noncomputable abbrev degeneracy (n : ℕ) (j : Fin (n + 1)) :
     IteratedEndofunctor.obj (functor A) n ⟶
       IteratedEndofunctor.obj (functor A) (n + 1) :=
   IteratedEndofunctor.degeneracy (comultiplication A) n j
-
-/-- Degree `n` of the polynomial-algebra resolution is the `(n + 1)`-fold comonad iterate. -/
-@[stacks 08NA "polynomial resolution degree formula"]
-theorem evaluation.obj_eq (B : Under A) (n : ℕ) :
-    ((evaluation A).obj B).left.obj (op ⦋n⦌) = (functor A) ⁺⦋n⦌.obj B := sorry
-
-/-- The polynomial resolution, functorial in the generator type. -/
-@[stacks 08NE "polynomial resolution on free-algebra generators"]
-noncomputable abbrev freeResolution : Type u ⥤ SimplicialObject.Augmented (Under A) :=
-  Adjunction.SimplicialResolution.precompose.eval (adjunction A)
-
-/-- The free polynomial resolution is obtained by evaluating the polynomial resolution on the
-free `A`-algebra functor. -/
-@[stacks 08NE "free polynomial resolution comparison"]
-theorem freeResolution_eq :
-    freeResolution A =
-      CommRingCat.Under.FreeAlgebra.functor A ⋙ evaluation A := sorry
 
 end CategoryTheory.CommRingCat.Under.PolynomialResolution

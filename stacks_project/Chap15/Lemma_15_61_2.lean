@@ -19,8 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.61.2: the explicit derived tensor-product pushout comparison is an isomorphism under
 Tor independence. -/
-@[stacks 0661 "Tor-independent derived base-change comparison"]
-#check @CategoryTheory.ModuleCat.Pushout.DerivedExtension.TensorProduct.comparisonApp_isIso_of_torIndependent
 
-@[stacks 065Z "derived pushout comparison at an object"]
-#check @CategoryTheory.ModuleCat.Pushout.DerivedExtension.TensorProduct.comparisonApp

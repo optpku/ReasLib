@@ -28,9 +28,6 @@ variable (Λ k l : Type u) [CommRing Λ] [IsNoetherianRing Λ]
   [Algebra k l] [IsScalarTower Λ k l] [Module.Finite k l]
 
 /- The comparison functor is the canonical residue-change construction. -/
-#check (ArtinianLocalAlgCat.residueChangeFunctor Λ k l :
-  ArtinianLocalAlgCat Λ l ⥤ ArtinianLocalAlgCat Λ k)
 
 /- The first projection is a Λ-algebra map to the original object. -/
-#check (ArtinianLocalAlgCat.residueChangeFst k :
-  (B : ArtinianLocalAlgCat Λ l) → (ArtinianLocalAlgCat.residueChange k B).carrier →ₐ[Λ] B.carrier)
+

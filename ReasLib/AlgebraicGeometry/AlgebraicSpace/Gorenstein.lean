@@ -49,19 +49,4 @@ theorem of {S : Scheme.{u}} {X : AlgebraicSpace S}
 
 end IsGorenstein
 
-/-- A Gorenstein scheme over `S`, viewed as an algebraic space, is Gorenstein. -/
-instance instIsGorenstein_ofOver {S : Scheme.{u}} (T : Over S)
-    [Scheme.Gorenstein T.left] : IsGorenstein (ofOver T) where
-  exists_gorenstein_etaleCover :=
-    (existsSurjectiveEtale_ofOver (Scheme.Gorenstein : ObjectProperty Scheme.{u}) T).mpr
-      inferInstance
-
-/-- An algebraic space is Gorenstein if and only if every étale morphism from a
-scheme to it has Gorenstein source. -/
-theorem isGorenstein_iff_forallEtale {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    IsGorenstein X ↔
-      forallEtale (Scheme.Gorenstein : ObjectProperty Scheme.{u}) X :=
-  ⟨fun h ↦ (existsSurjectiveEtale_iff_forallEtale _ X).mp h.exists_gorenstein_etaleCover,
-    fun h ↦ ⟨(existsSurjectiveEtale_iff_forallEtale _ X).mpr h⟩⟩
-
 end AlgebraicGeometry.AlgebraicSpace

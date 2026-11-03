@@ -21,5 +21,3 @@ characterizes the unique lift.  Etale algebras and henselizations give the sourc
 
 @[expose] public section
 
-@[stacks 04GR "unique lift characterized by its inverse-image prime"]
-#check @RingHom.IndEtale.ResiduePoint.existsUnique_lift_ofIdeal_comap_ofBijective

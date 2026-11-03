@@ -89,22 +89,6 @@ instance (E : YonedaExtension A B n) : Mono E.firstMap :=
 instance (E : YonedaExtension A B n) : Epi E.lastMap :=
   E.property.epi_last
 
-/-- The two maps in a degree-one Yoneda extension compose to zero. -/
-theorem firstMap_comp_lastMap (E : YonedaExtension A B 1) :
-    E.firstMap ≫ E.lastMap = 0 := sorry
-
-/-- The degree-one row underlying a Yoneda extension is a short exact sequence. -/
-theorem shortExact (E : YonedaExtension A B 1) :
-    (ShortComplex.mk E.firstMap E.lastMap E.firstMap_comp_lastMap).ShortExact := sorry
-
-/-- The degree-one fixed-endpoint extension represented by a Yoneda extension. -/
-abbrev toExtension (E : YonedaExtension A B 1) : Extension A B where
-  E := E.obj.obj' 1
-  f := E.firstMap
-  g := E.lastMap
-  zero := E.firstMap_comp_lastMap
-  shortExact := E.shortExact
-
 /-- A ladder between fixed-endpoint Yoneda extensions fixes both endpoints after transport along
 their chosen endpoint identifications. -/
 def idOnEndpoints (E F : YonedaExtension A B n) (phi : E ⟶ F) : Prop :=
@@ -116,12 +100,6 @@ endpoint-fixed commutative ladders. -/
 def Equivalent (E F : YonedaExtension A B n) : Prop :=
   ∃ (G : YonedaExtension A B n) (phi : G ⟶ E) (psi : G ⟶ F),
     idOnEndpoints G E phi ∧ idOnEndpoints G F psi
-
-/-- In degree `1`, categorically isomorphic fixed-endpoint short exact sequences induce
-equivalent Yoneda extensions. -/
-theorem equivalent_of_toExtension_isIsomorphic {E F : YonedaExtension A B 1}
-    (h : IsIsomorphic E.toExtension F.toExtension) :
-    Equivalent E F := sorry
 
 end YonedaExtension
 

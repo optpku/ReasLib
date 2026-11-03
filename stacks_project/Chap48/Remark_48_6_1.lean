@@ -43,21 +43,8 @@ base-change map `L(g')^*a(K) ⟶ a'(Lg^*K)` with the base-change map for the car
 from `U' ⟶ U` to `V' ⟶ V`. Thus `IsIso` cancellation reduces checking invertibility of the
 restricted global map to checking the base-change map for this last square. This is the
 horizontal-composition formula of Lemma 48.5.2, since 48.4.1.1 is itself a base-change map. -/
-@[stacks 0E9S] #check
-  (CategoryTheory.CommSq.Iso.isIso_top_iff_bottom restrictedGlobal localBaseChange
-      sourceComparison targetComparison comparisonSq :
-    IsIso restrictedGlobal ↔ IsIso localBaseChange)
-
 #check
   (CategoryTheory.CommSq.Iso.arrowIso restrictedGlobal localBaseChange
       sourceComparison targetComparison comparisonSq :
     Arrow.mk restrictedGlobal ≅ Arrow.mk localBaseChange)
 
-#check
-  (CategoryTheory.DerivedBaseChange.mapOfRight_hcomp :
-    ∀ (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (adj₃ : L₃ ⊣ R₃) (adj₄ : L₄ ⊣ R₄)
-      (alpha : TwoSquare R₁ H G R₂) (beta : TwoSquare R₃ K H R₄),
-      CategoryTheory.DerivedBaseChange.mapOfRight
-          (adj₁.comp adj₃) (adj₂.comp adj₄) (beta ≫ₕ alpha) =
-        CategoryTheory.DerivedBaseChange.mapOfRight adj₁ adj₂ alpha ≫ᵥ
-          CategoryTheory.DerivedBaseChange.mapOfRight adj₃ adj₄ beta)

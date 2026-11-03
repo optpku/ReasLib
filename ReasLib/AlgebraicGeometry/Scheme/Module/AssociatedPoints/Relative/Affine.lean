@@ -61,23 +61,4 @@ theorem mem_sections_iff
       p.asIdeal ∈ associatedPrimesOfModule (Γ(X, U)) (sectionsResidueModule f ℱ U V e p) := by
   rfl
 
-/-- An affine-open prime in the relative assassin of sections determines a point in the
-scheme-theoretic relative assassin. -/
-theorem fromSpec_mem_of_mem_sections
-    [ℱ.IsQuasicoherent]
-    {U : X.Opens} {V : S.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    (e : U ≤ f ⁻¹ᵁ V) (p : PrimeSpectrum (Γ(X, U)))
-    (hp : p ∈ sections f ℱ U V e) :
-    hU.fromSpec p ∈ AlgebraicGeometry.Scheme.Modules.relativeAssassin f ℱ := sorry
-
-/-- If every fiber is locally Noetherian, an affine-open prime lies in the relative assassin of
-sections exactly when its corresponding point lies in the scheme-theoretic relative assassin. -/
-theorem mem_sections_iff_fromSpec_mem_of_isLocallyNoetherian_fibers
-    [ℱ.IsQuasicoherent]
-    {U : X.Opens} {V : S.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    (e : U ≤ f ⁻¹ᵁ V) (hfib : ∀ s : S, IsLocallyNoetherian (Scheme.Hom.fiber f s))
-    (p : PrimeSpectrum (Γ(X, U))) :
-    p ∈ sections f ℱ U V e ↔
-      hU.fromSpec p ∈ AlgebraicGeometry.Scheme.Modules.relativeAssassin f ℱ := sorry
-
 end AlgebraicGeometry.Scheme.Modules.relativeAssassin

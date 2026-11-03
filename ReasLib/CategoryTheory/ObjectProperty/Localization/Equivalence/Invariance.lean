@@ -33,14 +33,6 @@ variable {D : Type u} [Category.{v} D]
 
 namespace fullSubcategoryLocalizerMorphism.invariance
 
-/-- denominator invariance makes the inclusion-induced localizer morphism fully
-faithful after localization. -/
-@[stacks 05SE]
-instance isLocalizedFullyFaithful [IsSaturatedMultiplicativeSystem S]
-    [P.InheritedFromSource S] [P.InheritedFromTarget S] :
-    (fullSubcategoryLocalizerMorphism P S).IsLocalizedFullyFaithful := sorry
-
 end fullSubcategoryLocalizerMorphism.invariance
-
 
 end CategoryTheory

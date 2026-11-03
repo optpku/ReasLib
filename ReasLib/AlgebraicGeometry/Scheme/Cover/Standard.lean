@@ -62,12 +62,6 @@ def Covers (family : AffineFamilyOver T) : Prop :=
   ∀ t : T, ∃ j : Fin family.n,
     t ∈ Set.range ⇑(ConcreteCategory.hom (family.map j).base)
 
-/-- The pointwise covering condition unfolds to the defining existential. -/
-theorem covers_iff (family : AffineFamilyOver T) :
-    family.Covers ↔
-      ∀ t : T, ∃ j : Fin family.n,
-        t ∈ Set.range ⇑(ConcreteCategory.hom (family.map j).base) := sorry
-
 end AffineFamilyOver
 
 namespace StandardTopology
@@ -104,25 +98,6 @@ piece they need without unpacking a topology-specific wrapper.
 -/
 def IsCover (τ : StandardTopology) (family : AffineFamilyOver T) : Prop :=
   IsAffine T ∧ family.Covers ∧ τ.ChartCondition family
-
-/-- The affine-target part of a standard-cover witness. -/
-theorem IsCover.isAffine {τ : StandardTopology}
-    {family : AffineFamilyOver T} (h : τ.IsCover family) :
-    IsAffine T := sorry
-
-/-- The joint-surjectivity part of a standard-cover witness. -/
-theorem IsCover.covers {τ : StandardTopology}
-    {family : AffineFamilyOver T} (h : τ.IsCover family) :
-    family.Covers := sorry
-
-/-- The memberwise topology-specific part of a standard-cover witness. -/
-theorem IsCover.chartCondition {τ : StandardTopology}
-    {family : AffineFamilyOver T} (h : τ.IsCover family) :
-    τ.ChartCondition family := sorry
-
-/-- The three defining components of a standard-cover witness. -/
-theorem isCover_iff (τ : StandardTopology) (family : AffineFamilyOver T) :
-    τ.IsCover family ↔ IsAffine T ∧ family.Covers ∧ τ.ChartCondition family := sorry
 
 end StandardTopology
 

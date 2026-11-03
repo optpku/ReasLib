@@ -30,21 +30,7 @@ over `k`. Let `F` be a quasi-coherent `𝒪_X`-module. Let `y` be a point of
 `GenericFiber.baseChange k K X` with image `x` in `X`. If `y`
 is a weakly associated point of the pullback `FieldExtension.baseChange k K F`, then `x` is a
 weakly associated point of `F`. -/
-@[stacks 0CUS] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.FieldExtension.mem_weakAss_of_mem_weakAss :
-    ∀ {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : AlgebraicSpace (Spec (CommRingCat.of k))} (F : X.Modules)
-    [F.IsQuasicoherent]
-    (y : Points (GenericFiber.baseChange k K X))
-    (hy : y ∈ (AlgebraicGeometry.AlgebraicSpace.Modules.FieldExtension.baseChange k K F).weakAss),
-    Points.map (GenericFiber.toSource k K X) y ∈ F.weakAss)
 
 /- The image of the weakly associated locus of a field-extension pullback is
 contained in the weakly associated locus of the original quasi-coherent module. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.FieldExtension.weakAss_map_subset :
-    ∀ {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : AlgebraicSpace (Spec (CommRingCat.of k))} (F : X.Modules)
-    [F.IsQuasicoherent],
-    Points.map (GenericFiber.toSource k K X) ''
-        (AlgebraicGeometry.AlgebraicSpace.Modules.FieldExtension.baseChange k K F).weakAss ⊆
-      F.weakAss)
+

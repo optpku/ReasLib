@@ -18,8 +18,6 @@ namespace AlgebraicGeometry.SchemeOverField
 
 #check (point : (k : Type u) → [Field k] → SchemeOverField k)
 
-#check (pointHomIsIso : (k : Type u) → [Field k] → IsIso (point k).hom)
-
 #check (pointIsTerminal :
   (k : Type u) → [Field k] → IsTerminal (point k))
 

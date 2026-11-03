@@ -22,22 +22,4 @@ quasi-coherent ideal sheaf `I ⊂ 𝒪_X` with corresponding closed subspace `Z`
 blowing up of `X` along `Z` (equivalently, the blowing up of `X` in `I`) is the
 morphism `b : Proj_X (⊕_{n ≥ 0} I ^ n) ⟶ X` packaged as a chosen
 `Blowup X I`; its exceptional divisor is `b⁻¹(Z)`, and `Z` is the center. -/
-@[stacks 085Q] #check (AlgebraicGeometry.AlgebraicSpace.Blowup :
-    {S : Scheme.{u}} → (X : AlgebraicSpace S) → (I : IdealSubobject X) →
-      [IsQuasiCoherent I] → Type (u + 2))
 
-#check (AlgebraicGeometry.AlgebraicSpace.reesAlgebra :
-    {S : Scheme.{u}} → {X : AlgebraicSpace S} → (I : IdealSubobject X) →
-      [IsQuasiCoherent I] → GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X) ℤ)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Blowup.center :
-    {S : Scheme.{u}} → {X : AlgebraicSpace S} → (I : IdealSubobject X) →
-      [IsQuasiCoherent I] → ClosedSubspace X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Blowup.exceptionalDivisor :
-    {S : Scheme.{u}} → {X : AlgebraicSpace S} → {I : IdealSubobject X} →
-      [IsQuasiCoherent I] → (π : Blowup X I) → ClosedSubspace π.space)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Blowup.along :
-    {S : Scheme.{u}} → {X : AlgebraicSpace S} → (Z : ClosedSubspace X) →
-      Type (u + 2))

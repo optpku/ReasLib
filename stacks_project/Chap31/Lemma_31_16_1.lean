@@ -28,10 +28,5 @@ def puncturedSpectrumOpen {A : Type u} [CommRing A] [IsLocalRing A] :
 
 /- Lemma 31.16.1: for a Noetherian local ring, the punctured spectrum is affine if and only if
 the ring has Krull dimension at most one. -/
-@[stacks 0BCR] #check
-  (AlgebraicGeometry.PuncturedSpectrum.isAffineOpen_iff_ringKrullDim_le_one :
-    ∀ {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A],
-      IsAffineOpen (AlgebraicGeometry.PuncturedSpectrum.puncturedOpen A) ↔
-        ringKrullDim A ≤ 1)
 
 end

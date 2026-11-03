@@ -26,8 +26,4 @@ variable (X : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u} (Over S))
 variable (x0 : X.p.Fiber (Over.mk kToS))
 
 /- The category of residue lifts and its projection to Artinian local algebras. -/
-#check (AlgebraicGeometry.GroupoidsOver.Predeformation.Obj openImmersion kToS h_factor X x0 :
-  Type (u + 1))
 
-#check (AlgebraicGeometry.GroupoidsOver.Predeformation.forget openImmersion kToS h_factor X x0 :
-  Obj openImmersion kToS h_factor X x0 ⥤ ArtinianLocalAlgCat Λ k)

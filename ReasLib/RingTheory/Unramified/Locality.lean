@@ -19,16 +19,8 @@ of commutative ring homomorphisms.
 
 namespace RingHom.Unramified
 
-/-- Unramifiedness is a local property of commutative ring homomorphisms. -/
-theorem propertyIsLocal :
-    RingHom.PropertyIsLocal RingHom.Unramified := sorry
-
 end RingHom.Unramified
 
 namespace RingHom.GUnramified
-
-/-- G-unramifiedness is a local property of commutative ring homomorphisms. -/
-theorem propertyIsLocal :
-    RingHom.PropertyIsLocal RingHom.GUnramified := sorry
 
 end RingHom.GUnramified

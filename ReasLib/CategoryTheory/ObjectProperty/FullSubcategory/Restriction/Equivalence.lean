@@ -30,11 +30,4 @@ variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]
 variable {P : ObjectProperty C} {Q : ObjectProperty D}
 
-/-- Restricting an equivalence to an isomorphism-invariant target property gives an equivalence
-of the corresponding full subcategories. -/
-@[stacks 001D "equivalences restricted to invariant full subcategories"]
-theorem isEquivalence_of_inverseImage_eq (F : C ⥤ D) [F.IsEquivalence]
-    [Q.IsClosedUnderIsomorphisms] (h : Q.inverseImage F = P) :
-    (restrict F (le_of_eq h.symm)).IsEquivalence := sorry
-
 end CategoryTheory.ObjectProperty.FullSubcategory.restrict

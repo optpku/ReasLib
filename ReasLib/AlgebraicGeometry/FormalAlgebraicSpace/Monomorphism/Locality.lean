@@ -98,42 +98,7 @@ theorem spec (h : forallAffine f) {Z : Over S}
 
 end forallAffine
 
-/-- There is an affine étale cover of the target along which every pullback
-projection is a monomorphism. -/
-def existsCoverOnTarget : Prop :=
-  ∃ (ι : Type u) (Y_ : ι → ((Over S)ᵒᵖ ⥤ Type u)) (π : (j : ι) → Y_ j ⟶ Y),
-    IsEtaleAffineCover π ∧
-      ∀ j {P : (Over S)ᵒᵖ ⥤ Type u} {pY : P ⟶ Y_ j} {pX : P ⟶ X},
-        IsPullback pY pX (π j) f → Mono pY
-
-/-- The affine étale cover test is equivalent to the existence of an explicit
-covering family with monomorphic pullback projections. -/
-theorem existsCoverOnTarget_iff : existsCoverOnTarget f ↔
-    ∃ (ι : Type u) (Y_ : ι → ((Over S)ᵒᵖ ⥤ Type u)) (π : (j : ι) → Y_ j ⟶ Y),
-      IsEtaleAffineCover π ∧
-        ∀ j {P : (Over S)ᵒᵖ ⥤ Type u} {pY : P ⟶ Y_ j} {pX : P ⟶ X},
-          IsPullback pY pX (π j) f → Mono pY :=
-  Iff.rfl
-
 namespace existsCoverOnTarget
-
-/-- An affine étale covering family with monomorphic pullback projections
-satisfies the affine étale cover test. -/
-theorem of {ι : Type u} {Y_ : ι → ((Over S)ᵒᵖ ⥤ Type u)}
-    (π : (j : ι) → Y_ j ⟶ Y) (hCover : IsEtaleAffineCover π)
-    (hMono : ∀ j {P : (Over S)ᵒᵖ ⥤ Type u} {pY : P ⟶ Y_ j} {pX : P ⟶ X},
-      IsPullback pY pX (π j) f → Mono pY) :
-    existsCoverOnTarget f :=
-  ⟨ι, Y_, π, hCover, hMono⟩
-
-/-- The affine étale cover test supplies a covering family with monomorphic
-pullback projections. -/
-theorem spec (h : existsCoverOnTarget f) :
-    ∃ (ι : Type u) (Y_ : ι → ((Over S)ᵒᵖ ⥤ Type u)) (π : (j : ι) → Y_ j ⟶ Y),
-      IsEtaleAffineCover π ∧
-        ∀ j {P : (Over S)ᵒᵖ ⥤ Type u} {pY : P ⟶ Y_ j} {pX : P ⟶ X},
-          IsPullback pY pX (π j) f → Mono pY :=
-  h
 
 end existsCoverOnTarget
 
@@ -183,85 +148,8 @@ theorem spec (h : existsSheafSurjection f) :
 
 end existsSheafSurjection
 
-/-- There is a morphism of formal algebraic spaces to `Y`, representable by
-algebraic spaces, surjective, flat, and locally of finite presentation, along
-which every pullback of `f` is a monomorphism. -/
-def existsFppf : Prop :=
-  ∃ (Z : (Over S)ᵒᵖ ⥤ Type u) (_ : IsFormalAlgebraicSpace Z) (g : Z ⟶ Y),
-    AlgebraicSpace.representableSurjectiveFppf g ∧
-      ∀ {P : (Over S)ᵒᵖ ⥤ Type u} {pZ : P ⟶ Z} {pX : P ⟶ X},
-        IsPullback pZ pX g f → Mono pZ
-
-/-- `existsFppf f` is the existence of a representable fppf morphism of formal
-algebraic spaces to `Y` along which pullbacks of `f` are monomorphisms. -/
-theorem existsFppf_iff : existsFppf f ↔
-    ∃ (Z : (Over S)ᵒᵖ ⥤ Type u) (_ : IsFormalAlgebraicSpace Z) (g : Z ⟶ Y),
-      AlgebraicSpace.representableSurjectiveFppf g ∧
-        ∀ {P : (Over S)ᵒᵖ ⥤ Type u} {pZ : P ⟶ Z} {pX : P ⟶ X},
-          IsPullback pZ pX g f → Mono pZ :=
-  Iff.rfl
-
 namespace existsFppf
 
-/-- A representable fppf morphism of formal algebraic spaces to `Y` with
-monomorphic pullbacks of `f` witnesses `existsFppf f`. -/
-theorem of {Z : (Over S)ᵒᵖ ⥤ Type u} [IsFormalAlgebraicSpace Z] (g : Z ⟶ Y)
-    (hg : AlgebraicSpace.representableSurjectiveFppf g)
-    (hMono : ∀ {P : (Over S)ᵒᵖ ⥤ Type u} {pZ : P ⟶ Z} {pX : P ⟶ X},
-      IsPullback pZ pX g f → Mono pZ) :
-    existsFppf f :=
-  ⟨Z, inferInstance, g, hg, hMono⟩
-
-/-- `existsFppf f` supplies a representable fppf morphism of formal algebraic
-spaces to `Y` along which pullbacks of `f` are monomorphisms. -/
-theorem spec (h : existsFppf f) :
-    ∃ (Z : (Over S)ᵒᵖ ⥤ Type u) (_ : IsFormalAlgebraicSpace Z) (g : Z ⟶ Y),
-      AlgebraicSpace.representableSurjectiveFppf g ∧
-        ∀ {P : (Over S)ᵒᵖ ⥤ Type u} {pZ : P ⟶ Z} {pX : P ⟶ X},
-          IsPullback pZ pX g f → Mono pZ :=
-  h
-
 end existsFppf
-
-/-- For a morphism of formal algebraic spaces, monicity is equivalent to
-monicity after every scheme or affine scheme base change, after an affine étale
-cover, after a surjective family of fppf sheaves, and after a representable
-surjective flat locally finitely presented cover. -/
-theorem tfae [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    (f : X ⟶ Y) :
-    List.TFAE [Mono f, forallScheme f, forallAffine f, existsCoverOnTarget f,
-      existsSheafSurjection f, existsFppf f] :=
-  sorry
-
-/-- A morphism of formal algebraic spaces is a monomorphism iff every
-scheme-valued base change has monomorphic projection. -/
-theorem iff_forallScheme [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    (f : X ⟶ Y) : Mono f ↔ forallScheme f :=
-  (tfae f).out 0 1
-
-/-- A morphism of formal algebraic spaces is a monomorphism iff every
-affine-scheme-valued base change has monomorphic projection. -/
-theorem iff_forallAffine [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    (f : X ⟶ Y) : Mono f ↔ forallAffine f :=
-  (tfae f).out 0 2
-
-/-- A morphism of formal algebraic spaces is a monomorphism iff some affine
-étale cover of the target has monomorphic pullbacks of `f`. -/
-theorem iff_existsCoverOnTarget [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    (f : X ⟶ Y) : Mono f ↔ existsCoverOnTarget f :=
-  (tfae f).out 0 3
-
-/-- A morphism of formal algebraic spaces is a monomorphism iff some jointly
-fppf-locally surjective family of sheaves has monomorphic pullbacks of `f`. -/
-theorem iff_existsSheafSurjection [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    (f : X ⟶ Y) : Mono f ↔ existsSheafSurjection f :=
-  (tfae f).out 0 4
-
-/-- A morphism of formal algebraic spaces is a monomorphism iff some
-representable fppf morphism of formal algebraic spaces to the target has
-monomorphic pullbacks of `f`. -/
-theorem iff_existsFppf [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    (f : X ⟶ Y) : Mono f ↔ existsFppf f :=
-  (tfae f).out 0 5
 
 end AlgebraicGeometry.FormalAlgebraicSpace.Monomorphisms

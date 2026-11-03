@@ -54,49 +54,6 @@ variable {C : Type uC} [Category.{vC} C]
   {K : GrothendieckTopology D} {P : Sheaf K RingCat.{w}}
   {L : GrothendieckTopology E} {Q : Sheaf L RingCat.{w}}
 
-/-- The identity ringed-site map has identity base functor and identity sheaf map. -/
-def id (J : GrothendieckTopology C) (O : Sheaf J RingCat.{w}) : RingedSiteMap J O J O where
-  base := 𝟭 C
-  isMorphismOfSites := IsMorphismOfSites.id J
-  structureSheafMap := 𝟙 O
-
-/-- Composition of ringed-site maps composes base functors contravariantly and sheaf maps
-in adjoint pushforward form. -/
-def comp (f : RingedSiteMap J O K P) (g : RingedSiteMap K P L Q) :
-    RingedSiteMap J O L Q where
-  base := g.base ⋙ f.base
-  isMorphismOfSites :=
-    @IsMorphismOfSites.comp _ _ _ _ _ _ _ K _ g.base f.base
-      g.isMorphismOfSites f.isMorphismOfSites
-  structureSheafMap :=
-    g.structureSheafMap ≫
-      (pushforward g.base g.isMorphismOfSites).map f.structureSheafMap
-
-/-- The identity ringed-site map has the identity base functor. -/
-@[simp]
-theorem id_base (J : GrothendieckTopology C) (O : Sheaf J RingCat.{w}) :
-    (id J O).base = 𝟭 C := rfl
-
-/-- The base functor of a composite is the reverse composite of the base functors. -/
-@[simp]
-theorem comp_base (f : RingedSiteMap J O K P) (g : RingedSiteMap K P L Q) :
-    (comp f g).base = g.base ⋙ f.base := rfl
-
-/-- An isomorphism of ringed sites is a pair of explicit maps satisfying both inverse laws. -/
-structure Iso (J : GrothendieckTopology C) (O : Sheaf J RingCat.{w})
-    (K : GrothendieckTopology D) (P : Sheaf K RingCat.{w}) where
-  hom : RingedSiteMap J O K P
-  inv : RingedSiteMap K P J O
-  hom_inv_id : comp hom inv = id J O
-  inv_hom_id : comp inv hom = id K P
-
-/-- Reversing a ringed-site isomorphism swaps its maps and inverse laws. -/
-def Iso.symm (e : Iso J O K P) : Iso K P J O where
-  hom := e.inv
-  inv := e.hom
-  hom_inv_id := e.inv_hom_id
-  inv_hom_id := e.hom_inv_id
-
 end RingedSiteMap
 
 end CategoryTheory

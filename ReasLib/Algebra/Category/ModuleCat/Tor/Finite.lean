@@ -31,10 +31,4 @@ namespace CategoryTheory.ModuleCat.Tor
 
 variable {R : Type u} [CommRing R] [IsNoetherianRing R]
 
-/-- Lemma 10.75.7, tag `0AZ4`: every `Tor` degree of finite modules over a
-Noetherian ring is finite. -/
-@[stacks 0AZ4 "finiteness of Tor"]
-theorem finite (M N : ModuleCat R) [Module.Finite R M] [Module.Finite R N] (p : ℕ) :
-    Module.Finite R (((CategoryTheory.Tor (ModuleCat R) p).obj M).obj N) := sorry
-
 end CategoryTheory.ModuleCat.Tor

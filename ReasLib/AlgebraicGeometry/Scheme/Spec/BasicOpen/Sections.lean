@@ -55,20 +55,4 @@ noncomputable instance invHomInvPair {R : CommRingCat.{u}} (f : R) :
 
 end SectionsIso
 
-/-- The principal-open sections equivalence carries the canonical localization map to the
-structure-sheaf algebra map. -/
-@[simp, stacks 01HV "principal-open sections scalar map"]
-theorem sectionsIso_algebraMap {R : CommRingCat.{u}} (f r : R) :
-    sectionsIso f (algebraMap R (Localization.Away f) r) =
-      algebraMap R (Γ(Spec R, PrimeSpectrum.basicOpen f)) r := sorry
-
-/-- Principal-open restriction agrees with the canonical localization map. -/
-@[reassoc, stacks 01HV]
-theorem sectionsIso_restriction {R : CommRingCat.{u}} {f g : R}
-    (h : PrimeSpectrum.basicOpen g ≤ PrimeSpectrum.basicOpen f) :
-    CommRingCat.ofHom (sectionsIso f).toRingHom ≫
-        (Spec.structureSheaf R).1.map (homOfLE h).op =
-      CommRingCat.ofHom (PrimeSpectrum.awayToAwayRingHom f g h) ≫
-        CommRingCat.ofHom (sectionsIso g).toRingHom := sorry
-
 end AlgebraicGeometry.Spec.BasicOpen

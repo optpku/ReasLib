@@ -32,22 +32,4 @@ variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]
 variable {J : GrothendieckTopology C} {K : GrothendieckTopology D}
 
-/-- Direct image along a closed immersion preserves epimorphisms. -/
-@[stacks 08M1 "(2)"]
-theorem pushforwardPreservesEpimorphisms
-    (i : MorphismOfTopoiIn.{u₁, u₂, v₁, v₂, w} J K) [i.IsClosedImmersion] :
-    i.pushforward.PreservesEpimorphisms := sorry
-
-/-- Direct image along a closed immersion preserves coequalizers. -/
-@[stacks 08M1 "(3)"]
-instance pushforwardPreservesCoequalizers
-    (i : MorphismOfTopoiIn.{u₁, u₂, v₁, v₂, w} J K) [i.IsClosedImmersion] :
-    PreservesColimitsOfShape WalkingParallelPair i.pushforward := sorry
-
-/-- Direct image along a closed immersion preserves pushouts. -/
-@[stacks 08M1 "(4)"]
-instance pushforwardPreservesPushouts
-    (i : MorphismOfTopoiIn.{u₁, u₂, v₁, v₂, w} J K) [i.IsClosedImmersion] :
-    PreservesColimitsOfShape WalkingSpan i.pushforward := sorry
-
 end CategoryTheory.MorphismOfTopoiIn.IsClosedImmersion

@@ -88,24 +88,4 @@ def degreeOpenFactorizationMap {Y Z : Schemeᵒᵖ} (f : Y ⟶ Z) :
   TypeCat.ofHom (Quotient.map (DegreeOpenFactorization.pullback 𝒜 f.unop)
     (fun _ _ h ↦ DegreeOpenFactorization.pullback_respects 𝒜 f.unop h))
 
-/-- Pullback of degree-open factorization classes preserves identity morphisms. -/
-theorem degreeOpenFactorizationMap_id (Y : Schemeᵒᵖ) :
-    degreeOpenFactorizationMap 𝒜 (𝟙 Y) = 𝟙 (DegreeOpenFactorizationClass 𝒜 Y.unop) := sorry
-
-/-- Pullback of degree-open factorization classes preserves composition. -/
-theorem degreeOpenFactorizationMap_comp {Y Z W : Schemeᵒᵖ} (f : Y ⟶ Z) (g : Z ⟶ W) :
-    degreeOpenFactorizationMap 𝒜 (f ≫ g) =
-      degreeOpenFactorizationMap 𝒜 f ≫ degreeOpenFactorizationMap 𝒜 g := sorry
-
-/-- The contravariant functor of positive-degree-open factorization classes into `Proj 𝒜`. -/
-def degreeOpenFactorizationFunctor : Schemeᵒᵖ ⥤ Type u where
-  obj Y := DegreeOpenFactorizationClass 𝒜 Y.unop
-  map := degreeOpenFactorizationMap 𝒜
-  map_id := degreeOpenFactorizationMap_id 𝒜
-  map_comp := degreeOpenFactorizationMap_comp 𝒜
-
-/-- Divisibility of positive degrees induces inclusion of the corresponding fixed-degree opens. -/
-theorem degreeOpen_le_of_dvd {d d' : {n : ℕ // 1 ≤ n}} (hdd' : d.1 ∣ d'.1) :
-    degreeOpen 𝒜 d.1 ≤ degreeOpen 𝒜 d'.1 := sorry
-
 end AlgebraicGeometry.Proj

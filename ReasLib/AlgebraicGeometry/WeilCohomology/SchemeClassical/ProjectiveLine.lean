@@ -35,28 +35,4 @@ variable {cyclePullback : ∀ {X Y : V},
   (X ⟶ Y) → CHgrade Y →ₐᵍ[ℤ] CHgrade X}
 variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 
-variable (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-  H CH Hgrade CHgrade cyclePullback cyclePushforward)
-
-/-- The untwisted cohomology of a represented projective line has finrank one in degree zero. -/
-theorem projectiveLineCohomologyFinrankZero (X : V)
-    (eX : T.scheme.obj X ≅ ProjectiveSpace.schemeOver k 1) :
-    Module.finrank F (Hgrade X (0)) = 1 := sorry
-
-/-- The untwisted cohomology of a represented projective line has finrank one in degree two. -/
-theorem projectiveLineCohomologyFinrankTwo (X : V)
-    (eX : T.scheme.obj X ≅ ProjectiveSpace.schemeOver k 1) :
-    Module.finrank F (Hgrade X (2)) = 1 := sorry
-
-/-- The untwisted cohomology of a represented projective line vanishes outside degrees zero and two. -/
-theorem projectiveLineCohomologyEqBot (X : V)
-    (eX : T.scheme.obj X ≅ ProjectiveSpace.schemeOver k 1)
-    (i : ℤ) (hi0 : i ≠ 0) (hi2 : i ≠ 2) :
-    Hgrade X (i) = ⊥ := sorry
-
-/-- The finrank of untwisted cohomology of a represented projective line is one in degrees zero and two and zero otherwise. -/
-theorem projectiveLineCohomologyFinrank (X : V)
-    (eX : T.scheme.obj X ≅ ProjectiveSpace.schemeOver k 1) (i : ℤ) :
-    Module.finrank F (Hgrade X (i)) = if i = 0 ∨ i = 2 then 1 else 0 := sorry
-
 end WeilCohomology.SchemeClassicalTheory

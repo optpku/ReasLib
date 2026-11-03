@@ -27,10 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.ProjectiveSpace
 
-/-- On standard projective space over a commutative ring, the degree-zero
-Beilinson object is a weak generator of the derived category with quasicoherent cohomology. -/
-theorem derivedBeilinsonGenerator_isWeakGenerator
-    (A : Type u) [CommRing A] (n : ℕ) :
-    IsWeakGenerator (derivedBeilinsonGenerator A n) := sorry
-
 end AlgebraicGeometry.ProjectiveSpace

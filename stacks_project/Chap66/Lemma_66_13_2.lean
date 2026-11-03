@@ -30,26 +30,5 @@ If there exists a finite, étale, surjective morphism U → X where U is a
 quasi-separated scheme, then there exists a dense open subspace X' of X which
 is a scheme. More precisely, every point x of codimension 0 in X is contained
 in X'. -/
-@[stacks 0BAS]
-#check (AlgebraicGeometry.AlgebraicSpace.exists_dense_open_isScheme_of_finiteEtale :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S} (f : ofOver U ⟶ X)
-    (hf_finite : (MorphismProperty.over (@AlgebraicGeometry.IsFinite)).presheaf f)
-    (hf_etale : (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf f)
-    (hf_surj : (MorphismProperty.over (@AlgebraicGeometry.Surjective)).presheaf f)
-    [QuasiSeparatedSpace U.left],
-    ∃ X' : OpenSubspace X, IsScheme X'.X ∧ Dense X'.pointsSet ∧
-      ∀ x : Points X, localRingDimAt x = 0 → x ∈ X'.pointsSet)
-
-#check (AlgebraicGeometry.AlgebraicSpace.codimZero_subset_schematicLocus_of_finiteEtale :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S} (f : ofOver U ⟶ X)
-    (hf_finite : (MorphismProperty.over (@AlgebraicGeometry.IsFinite)).presheaf f)
-    (hf_etale : (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf f)
-    (hf_surj : (MorphismProperty.over (@AlgebraicGeometry.Surjective)).presheaf f)
-    [QuasiSeparatedSpace U.left],
-    (setOf fun x : Points X ↦ localRingDimAt x = 0) ⊆ (schematicLocus X).pointsSet)
-
-#check (AlgebraicGeometry.AlgebraicSpace.dense_schematicLocus_of_finiteEtaleCover :
-  ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} [IsScheme U] (f : U ⟶ X)
-    [IsFinite f] [Etale f] [Surjective f], Dense (schematicLocus X).pointsSet)
 
 end AlgebraicGeometry.AlgebraicSpace

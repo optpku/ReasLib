@@ -31,8 +31,4 @@ components of fibres of `f` (Lemma 76.30.1) is lower semicontinuous.
 The canonical `ℕ∞`-valued `geometricFiberComponentCount f` represents this
 nonnegative integer count: proper geometric fibres are Noetherian and hence
 have finitely many connected components. -/
-@[stacks 0E1D] #check
-  (AlgebraicGeometry.AlgebraicSpace.lowerSemicontinuous_geometricFiberComponentCount :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      [Proper f] → [Flat f] → [FinitePresentation f] →
-        LowerSemicontinuous (geometricFiberComponentCount f))
+

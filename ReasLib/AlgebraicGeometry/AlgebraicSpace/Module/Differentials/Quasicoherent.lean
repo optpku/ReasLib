@@ -27,11 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The sheaf of relative differentials of a morphism of algebraic spaces over a scheme
-is a quasi-coherent module. -/
-instance isQuasicoherent_relativeDifferentials {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) :
-    (Ω[f]).IsQuasicoherent :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

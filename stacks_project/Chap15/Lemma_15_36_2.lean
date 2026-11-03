@@ -15,4 +15,3 @@ by a positive-power containment. The reusable owner is `RingHom.AdicContinuous` 
 @stack 07E9
 -/
 
-@[stacks 07E9] #check @RingHom.AdicContinuous.continuous_iff_exists_pos

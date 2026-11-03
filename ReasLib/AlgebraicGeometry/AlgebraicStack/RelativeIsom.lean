@@ -30,16 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- For a morphism of algebraic stacks, a map to the automorphism presheaf
-factors uniquely through the relative automorphism presheaf if and only if its
-image under the induced automorphism map is the identity section. -/
-@[stacks 0CPJ]
-theorem isomExactSequence {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) {T : Over S}
-    (x : X.p.Fiber T) {G : (Over T)ᵒᵖ ⥤ Type (u + 1)}
-    (φ : G ⟶ isom x x) :
-    (∃! ψ : G ⟶ relativeIsom f x, ψ ≫ relativeIsom.ι f x = φ) ↔
-      φ ≫ isomMap f x x = φ ≫ constIdentity f x :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

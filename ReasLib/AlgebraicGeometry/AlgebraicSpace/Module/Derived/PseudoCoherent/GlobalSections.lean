@@ -33,22 +33,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
-/-- Let `X` be a quasi-compact and quasi-separated algebraic space over `A`, and let
-`K` be a bounded-above derived module with quasi-coherent cohomology. If
-`RΓ(X, E ⊗^L K)` is pseudo-coherent over `A` for every perfect `E`, then it is
-pseudo-coherent over `A` for every pseudo-coherent `E`. -/
-theorem globalSectionsTensor_isPseudoCoherent
-    {A : Type u} [CommRing A]
-    {X : AlgebraicSpace (Spec (CommRingCat.of A))}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A)))))
-    (K : DerivedQCoh X)
-    (hK_minus : (t.minus : ObjectProperty (ModuleDerived X)) K.obj)
-    (hperfect :
-      ∀ E : ModuleDerived X, ModuleDerived.IsPerfect E →
-        ((Right.functor K.obj ⋙ Modules.globalSectionsOver f).obj E).IsPseudoCoherent)
-    {E : ModuleDerived X} (hE : IsPseudoCoherent X E) :
-    ((Right.functor K.obj ⋙ Modules.globalSectionsOver f).obj E).IsPseudoCoherent :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

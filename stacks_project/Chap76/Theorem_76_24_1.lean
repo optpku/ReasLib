@@ -30,10 +30,4 @@ locally Noetherian, and `F` a coherent `𝒪_X`-module. Let `x ∈ |X|` with ima
 flat over `Z` at `x` and the restriction of `F` to its fibre over `z` is flat at `x` over
 the fibre of `Y` over `z` if and only if `Y` is flat over `Z` at `y` and `F` is flat over
 `Y` at `x`. -/
-@[stacks 0APR] #check (AlgebraicGeometry.AlgebraicSpace.Modules.flatOverAt_and_fiber_iff :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (h : Y ⟶ Z) [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    [IsLocallyNoetherian Z] (F : X.Modules) [F.IsQuasicoherent] [F.IsCoherent]
-    (x : Points X) (h_stalk : x ∈ moduleSupport F),
-    (flatOverAt F (f ≫ h) x ∧ flatOnFiberAt_field F f h x) ↔
-      (FlatAt h (Points.map f x) ∧ flatOverAt F f x))
+

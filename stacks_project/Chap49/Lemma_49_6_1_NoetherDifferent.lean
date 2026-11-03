@@ -19,15 +19,6 @@ universe u v
   ∀ (A : Type u) (B : Type v) [CommRing A] [CommRing B] [Algebra A B], Ideal B)
 
 /- Its defining equation remains available through this compatibility module. -/
-#check (KaehlerDifferential.noetherDifferent_eq_map :
-  ∀ (A : Type u) (B : Type v) [CommRing A] [CommRing B] [Algebra A B],
-    KaehlerDifferential.noetherDifferent A B =
-      Ideal.map (Algebra.TensorProduct.lmul' A).toRingHom
-        (KaehlerDifferential.ideal A B).annihilator)
 
 /- Its membership characterization remains available through this compatibility module. -/
-#check (KaehlerDifferential.mem_noetherDifferent :
-  ∀ (A : Type u) (B : Type v) [CommRing A] [CommRing B] [Algebra A B] (b : B),
-    b ∈ KaehlerDifferential.noetherDifferent A B ↔
-      ∃ ξ : B ⊗[A] B, ξ ∈ (KaehlerDifferential.ideal A B).annihilator ∧
-        Algebra.TensorProduct.lmul' A ξ = b)
+

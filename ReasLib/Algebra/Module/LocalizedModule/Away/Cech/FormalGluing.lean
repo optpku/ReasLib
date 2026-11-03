@@ -101,31 +101,4 @@ noncomputable def beta
     Middle S f M →ₗ[R] Target S f M :=
   LinearMap.prod (betaTensor S f M) (betaOverlap S f M)
 
-/-- Consecutive maps in the formal-gluing Cech complex have zero composite. -/
-@[stacks 05EJ "formal-gluing Cech complex"]
-theorem comp_eq_zero
-    (S : Type u) [CommRing S] [Algebra R S]
-    (f : ι → R) (M : ModuleCat.{max u v} R) :
-    (beta S f M).comp (alpha S f M) = 0 := sorry
-
-/-- Equation 15.90.8.1: the formal-gluing module sequence as a short complex. -/
-@[stacks 05EJ "formal-gluing Cech short complex"]
-noncomputable def complex
-    (S : Type u) [CommRing S] [Algebra R S]
-    (f : ι → R) (M : ModuleCat.{max u v} R) :
-    ShortComplex (ModuleCat.{max u v} R) :=
-  let X₂ : Type (max u v) := Middle S f M
-  let X₃ : Type (max u v) := Target S f M
-  let middleGroup : AddCommGroup X₂ := inferInstance
-  let targetGroup : AddCommGroup X₃ := inferInstance
-  -- Local instance justification (defeq pin): `moduleCatMk` must use the same additive monoid as
-  -- the explicit middle linear map.
-  letI : AddCommGroup X₂ :=
-    { middleGroup with toAddCommMonoid := (inferInstance : AddCommMonoid X₂) }
-  -- Local instance justification (defeq pin): align the target object with the additive monoid
-  -- already present in the explicit second linear map.
-  letI : AddCommGroup X₃ :=
-    { targetGroup with toAddCommMonoid := (inferInstance : AddCommMonoid X₃) }
-  ShortComplex.moduleCatMk (alpha S f M) (beta S f M) (comp_eq_zero S f M)
-
 end LocalizedModule.Away.Cech.FormalGluing

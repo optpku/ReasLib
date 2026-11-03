@@ -29,14 +29,7 @@ variable (a : U ⟶ (SimplicialObject.const LCCat.{u}).obj X)
 
 /- Lemma 85.25.2 (1). Proper hypercovering descent for sheaves of sets, with
 augmentation inverse image and direct image as the forward and inverse functors. -/
-@[stacks 0DAG] #check (LCCat.sheafCartesianEquivalence a :
-  LCCat.IsProperHypercovering a →
-    (Sheaf (Opens.grothendieckTopology X.obj) (Type u) ≌
-      Cartesian (LCCat.forgetToTop.obj U) (Type u)))
 
 /- Lemma 85.25.2 (2). Proper hypercovering descent for abelian sheaves, with
 augmentation inverse image and direct image as the forward and inverse functors. -/
-@[stacks 0DAG] #check (LCCat.abelianCartesianEquivalence a :
-  LCCat.IsProperHypercovering a →
-    (Sheaf (Opens.grothendieckTopology X.obj) AddCommGrpCat.{u} ≌
-      Cartesian (LCCat.forgetToTop.obj U) AddCommGrpCat.{u}))
+

@@ -42,41 +42,6 @@ def swap (P : PseudoPullbackCone f g) : PseudoPullbackCone g f where
   snd := P.fst
   iso := P.iso.symm
 
-/-- Swapping a readable pseudopullback cone leaves its apex unchanged. -/
-@[simp]
-theorem swap.pt (P : PseudoPullbackCone f g) :
-    P.swap.pt = P.pt := sorry
-
-/-- The first projection of a swapped cone is the original second projection. -/
-@[simp]
-theorem swap.fst (P : PseudoPullbackCone f g) :
-    P.swap.fst = P.snd := sorry
-
-/-- The second projection of a swapped cone is the original first projection. -/
-@[simp]
-theorem swap.snd (P : PseudoPullbackCone f g) :
-    P.swap.snd = P.fst := sorry
-
-/-- The comparison isomorphism of a swapped cone is the inverse original comparison. -/
-@[simp]
-theorem swap.iso (P : PseudoPullbackCone f g) :
-    P.swap.iso = P.iso.symm := sorry
-
-/-- The forward comparison cell of a swapped cone is the inverse original comparison cell. -/
-@[simp]
-theorem swap.iso.hom (P : PseudoPullbackCone f g) :
-    P.swap.iso.hom = P.iso.inv := sorry
-
-/-- The inverse comparison cell of a swapped cone is the forward original comparison cell. -/
-@[simp]
-theorem swap.iso.inv (P : PseudoPullbackCone f g) :
-    P.swap.iso.inv = P.iso.hom := sorry
-
-/-- Reversing the legs of a readable pseudopullback cone twice recovers the original cone. -/
-@[simp]
-theorem swap.involution (P : PseudoPullbackCone f g) :
-    P.swap.swap = P := sorry
-
 /- Data and axiom audit (mathlib 4.32): `swap` copies the apex and projections directly and
 applies `Iso.symm` to the stored comparison. Its non-`Prop` data therefore introduces no choice
 and no `sorryAx`; all deferred content is confined to equality statements. -/

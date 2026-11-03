@@ -25,6 +25,3 @@ target. -/
 @[stacks 0112]
 #check (Homotopy.whisker a h c : Homotopy ((a ≫ f) ≫ c) ((a ≫ g) ≫ c))
 
-#check (Homotopy.whisker_hom a h c i (i - 1) :
-  (Homotopy.whisker a h c).hom i (i - 1) =
-    a.f i ≫ h.hom i (i - 1) ≫ c.f (i - 1))

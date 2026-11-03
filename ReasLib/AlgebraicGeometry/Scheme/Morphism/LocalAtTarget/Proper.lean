@@ -19,11 +19,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.IsProper
 
-/-- Properness of scheme morphisms is local on the target for the fpqc
-precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.IsProper : MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.IsProper

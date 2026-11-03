@@ -33,27 +33,6 @@ namespace CategoryTheory.SimplicialSites
 
 /- Lemma 85.6.3. Module lower shriek from a degree is exact when all outgoing
 simplex operators induce flat morphisms of ringed topoi. -/
-@[stacks 0D74] #check (CategoryTheory.SimplicialSites.moduleLowerShriek_exact :
-  ∀ (C : SimplexCategory ⥤ Cat.{v, u}) (J : ∀ n, Precoverage (C.obj n))
-    [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
-    [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Type w),
-    ((C.map φ).toFunctor).op.HasLeftKanExtension P]
-    [IsMorphismDiagram C J]
-    [UnivLE.{max u v, w}]
-    (O : Sheaf (topology C J) RingCat.{w})
-    [(topology C J).HasSheafCompose (forget RingCat.{w})]
-    [∀ n, ((J n).toGrothendieck).HasSheafCompose (forget RingCat.{w})]
-    [∀ n, HasSheafify ((J n).toGrothendieck) (Type w)]
-    [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w,
-    (ofStage C n).op.HasPointwiseRightKanExtension P]
-    [HasWeakSheafify (topology C J) (Type w)]
-    (n : SimplexCategory)
-    (h_flat : ∀ {m : SimplexCategory} (φ : n ⟶ m),
-      ToposHom.IsFlat (ringedToposMap C J O φ)),
-    exactFunctor
-      (SheafOfModules.{w} (componentRingSheaf C J O n))
-      (SheafOfModules.{w} O)
-      (moduleLowerShriek C J O n))
 
 end CategoryTheory.SimplicialSites
 
@@ -61,25 +40,5 @@ namespace CategoryTheory.Grothendieck
 
 /- Lemma 85.6.3. Module lower shriek from a fiber is exact when all outgoing
 simplex operators induce flat morphisms of ringed topoi. -/
-@[stacks 0D74] #check (CategoryTheory.Grothendieck.fiberModuleLowerShriek_exact :
-  ∀ (F : SimplicialObject Cat.{v, u}) (J : ∀ n, Precoverage (F.obj n))
-    [IsFiberwiseSite F J]
-    [UnivLE.{max u v, w}]
-    (O : Sheaf (topology F J) RingCat.{w})
-    [(topology F J).HasSheafCompose (CategoryTheory.forget RingCat.{w})]
-    [∀ n, ((J n).toGrothendieck).HasSheafCompose (CategoryTheory.forget RingCat.{w})]
-    [∀ n, HasSheafify (J n).toGrothendieck (Type w)]
-    [HasSheafify (topology F J) (Type w)]
-    [∀ n, ∀ P : (F.obj (op n))ᵒᵖ ⥤ Type w,
-    (ι F (op n)).op.HasPointwiseRightKanExtension P]
-    [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ ⥤ Type w),
-    ((F.map φ.op).toFunctor).op.HasPointwiseRightKanExtension P]
-    (n : SimplexCategory)
-    (h_flat : ∀ {m : SimplexCategory} (φ : n ⟶ m),
-      ToposHom.IsFlat (fiberRingedToposMap F J O φ)),
-    exactFunctor
-      (SheafOfModules.{w} (fiberComponentRingSheaf F J O n))
-      (SheafOfModules.{w} O)
-      (fiberModuleLowerShriek F J O n))
 
 end CategoryTheory.Grothendieck

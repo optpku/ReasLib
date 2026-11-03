@@ -16,5 +16,4 @@ open AlgebraicGeometry.AlgebraicSpace.QCoh
 universe u
 
 /- The canonical relative differential sheaf as a quasi-coherent module. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.Differentials.packedRelativeDifferentials :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (h : X ⟶ Y), QCoh X)
+

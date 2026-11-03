@@ -17,11 +17,4 @@ universe u v
 
 namespace Algebra.DualModule
 
-/-- The dual module of a zero-dimensional global complete intersection over a field is
-invertible over the algebra. -/
-instance instInvertibleOfGlobalCompleteIntersection
-    (k : Type u) (B : Type v) [Field k] [CommRing B] [Algebra k B] [Nontrivial B]
-    [IsGlobalCompleteIntersection k B] [Ring.KrullDimLE 0 B] :
-    Module.Invertible B (Algebra.DualModule.of k B) := sorry
-
 end Algebra.DualModule

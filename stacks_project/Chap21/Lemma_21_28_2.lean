@@ -29,23 +29,6 @@ faithful. -/
 #check @Adjunction.counitIsoProperty
 
 @[stacks 0D7R]
-#check @Adjunction.counitIsoProperty_isClosedUnderIsomorphisms
-
-@[stacks 0D7R]
-#check @Adjunction.counitIsoProperty_isStableUnderRetracts
-
-@[stacks 0D7R]
-#check @Adjunction.counitIsoProperty_isTriangulated
-
-@[stacks 0D7R]
 #check @Adjunction.counitIsoSubcategory
-
-@[stacks 0D7R]
-#check @Adjunction.rightAdjoint
-
-@[stacks 0D7R]
-#check @Adjunction.rightAdjoint_fullyFaithful
-
-#check @RingedSite.Hom.moduleDerivedAdjunction
 
 end

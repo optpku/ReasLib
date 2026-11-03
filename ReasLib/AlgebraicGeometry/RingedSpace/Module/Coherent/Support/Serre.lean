@@ -25,8 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace.Coh
 
-/-- Coherent module sheaves supported on `T` form a Serre class. -/
-instance supportedOnIsSerreClass {X : RingedSpace.{u}} (T : Set X) :
-    (supportedOn T).IsSerreClass := sorry
-
 end AlgebraicGeometry.RingedSpace.Coh

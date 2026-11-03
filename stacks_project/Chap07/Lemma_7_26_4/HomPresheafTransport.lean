@@ -18,6 +18,3 @@ Hom-presheaf base-change API together with `pullHom` composition calculations.
 
 @[expose] public section
 
-#check @CategoryTheory.Pseudofunctor.PresheafHom.BaseChange.Hom.app
-#check @CategoryTheory.Pseudofunctor.PresheafHom.BaseChange.Inv.app
-#check @CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom_map_comp

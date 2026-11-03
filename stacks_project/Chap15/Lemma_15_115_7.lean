@@ -25,5 +25,4 @@ tag `0EXW`.
 #check @DVR.UniformizerRoot.HasUnramifiedCover
 
 -- Lemma 15.115.7, tame ramification via uniformizer-root extensions.
-@[stacks 0EXW "Lemma 15.115.7: tame ramification via uniformizer-root extensions"]
-#check @DVR.UniformizerRoot.isTamelyRamified_tfae_uniformizerRootCover
+

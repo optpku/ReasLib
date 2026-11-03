@@ -19,5 +19,4 @@ no chapter-local aliases or monoidal instances are needed.
 @[expose] public section
 
 /- Lemma 18.28.4 (0GN1): coverwise flat section modules imply flat sheafification. -/
-@[stacks 0GN1]
-#check @PresheafOfModules.sheafification_isFlat_of_locally_flat
+

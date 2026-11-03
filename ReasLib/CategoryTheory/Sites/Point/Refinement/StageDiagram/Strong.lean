@@ -47,12 +47,6 @@ namespace StageDiagram
 variable {δ : Type d} [Preorder δ]
 variable (D : StageDiagram.{u, v, d, r, q} δ C)
 
-/-- Strong stage diagrams are determined by their lower diagram; the added
-nonemptiness and essential-smallness fields are proposition-valued. -/
-@[ext]
-theorem ext {D E : StageDiagram.{u, v, d, r, q} δ C}
-    (h_lower : D.lower = E.lower) : D = E := sorry
-
 /-- The directed inverse system at one stage of a strong diagram. -/
 noncomputable def obj (a : δ) : DirectedInverseSystem.{u, v, r, q} C where
   index := (D.lower.obj a).index
@@ -68,19 +62,6 @@ noncomputable def map {a b : δ} (hab : a ≤ b) :
   restrictionIso := (D.lower.map hab).restrictionIso
 
 namespace map
-
-/-- A reflexive strong-diagram comparison is the identity refinement. -/
-theorem refl (a : δ) :
-    D.map (a := a) (b := a) le_rfl = RefinementHom.id (D.obj a) := sorry
-
-/-- Strong-diagram refinements compose along comparable stages. -/
-theorem comp {a b c : δ} (hab : a ≤ b) (hbc : b ≤ c) :
-    D.map (le_trans hab hbc) = (D.map hab).comp (D.map hbc) := sorry
-
-/-- A composed stage transition has the expected composite order embedding. -/
-theorem compEmbedding {a b c : δ} (hab : a ≤ b) (hbc : b ≤ c) :
-    (D.map (le_trans hab hbc)).embedding =
-      (D.map hab).embedding.comp (D.map hbc).embedding := sorry
 
 end map
 
@@ -108,54 +89,13 @@ variable {δ : Type d} [Preorder δ]
 variable {D : DirectedInverseSystem.StageDiagram.{u, v, d, r, q} δ C}
 variable {J : GrothendieckTopology C}
 
-/-- Strong refinement cocones are determined by their vertex and legs; the
-compatibility law is proposition-valued. -/
-@[ext]
-theorem ext {Q R : DirectedInverseSystem.StageDiagram.Cocone D}
-    (h_vertex : Q.vertex = R.vertex) (h_leg : HEq Q.leg R.leg) :
-    Q = R := sorry
-
 section Requests
 
 variable [LocallySmall.{q} C]
 
-/-- Transport an essentially-small finite-cover request from one stage through a strong cocone.
-The cocone leg is the only data needed by downstream request-scheduling code. -/
-noncomputable def mapRequest
-    (Q : DirectedInverseSystem.StageDiagram.Cocone D) (a : δ)
-    (r : EssentiallySmallFiber.CoverLift.Request J (D.obj a).diagram) :
-    EssentiallySmallFiber.CoverLift.Request J Q.vertex.diagram :=
-  (Q.leg a).mapRequest r
-
 namespace mapRequest
 
-/-- Request transport through strong cocone legs is natural in the stage
-index. -/
-@[simp] theorem naturality
-    (Q : DirectedInverseSystem.StageDiagram.Cocone D)
-    {a b : δ} (hab : a ≤ b)
-    (r : EssentiallySmallFiber.CoverLift.Request J (D.obj a).diagram) :
-    Q.mapRequest a r = Q.mapRequest b ((D.map hab).mapRequest r) := sorry
-
-/-- Realization of a request is preserved by every strong cocone leg. -/
-theorem isRealized
-    (Q : DirectedInverseSystem.StageDiagram.Cocone D) (a : δ)
-    (r : EssentiallySmallFiber.CoverLift.Request J (D.obj a).diagram) :
-    r.is_realized → (Q.mapRequest a r).is_realized := sorry
-
 end mapRequest
-
-/-- A stage request is solved by a strong cocone when its cocone transport is realized. -/
-def isSolvedBy
-    (Q : DirectedInverseSystem.StageDiagram.Cocone D) (a : δ)
-    (r : EssentiallySmallFiber.CoverLift.Request J (D.obj a).diagram) : Prop :=
-  (Q.leg a).solves r
-
-/-- The cocone-level solved predicate is exactly realization after request transport. -/
-@[simp] theorem isSolvedBy_iff
-    (Q : DirectedInverseSystem.StageDiagram.Cocone D) (a : δ)
-    (r : EssentiallySmallFiber.CoverLift.Request J (D.obj a).diagram) :
-    Q.isSolvedBy a r ↔ (Q.mapRequest a r).is_realized := sorry
 
 end Requests
 
@@ -175,19 +115,7 @@ noncomputable def leg
   embedding := (Q.leg a).embedding
   restrictionIso := (Q.leg a).restrictionIso
 
-/-- Coherence of the lower cocone obtained from a strong cocone. -/
-theorem legComp (Q : DirectedInverseSystem.StageDiagram.Cocone D)
-    {a b : δ} (hab : a ≤ b) :
-    (D.toPreorder.map hab).comp (leg Q b) = leg Q a := sorry
-
 end toPreorder
-
-/-- Forget the nonemptiness and smallness fields from a strong cocone. -/
-noncomputable def toPreorder (Q : DirectedInverseSystem.StageDiagram.Cocone D) :
-    DirectedPreorderSystem.StageDiagram.Cocone D.toPreorder where
-  vertex := toPreorder.vertex Q
-  leg := toPreorder.leg Q
-  leg_comp := toPreorder.legComp Q
 
 end StageDiagram.Cocone
 

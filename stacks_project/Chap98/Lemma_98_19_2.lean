@@ -33,16 +33,5 @@ category fibred in groupoids over `(Sch/S)_fppf`. Assume the diagonal
 `X` is limit preserving. Let `x` be an object of `X` over a scheme `U` of
 finite type over `S`, and let `u ⤳ u0` be a specialization of finite type
 points of `U` such that `x` is versal at `u0`. Then `x` is versal at `u`. -/
-@[stacks 0G2K] #check (AlgebraicGeometry.GroupoidsOver.isVersalAt_of_specializes :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {X : GroupoidsOver S} [HasStrongRimSchlessinger X]
-    [Groupoids.LimitPreserving X]
-    (h_diag : relativelyRepresentableByAlgebraicSpaces
-      (FiberedCategoryOver.Groupoids.diagonal.{u + 1, u, u + 1} X))
-    {U : Scheme.{u}} (hU : U ⟶ S) [Scheme.Hom.FiniteType hU]
-    (x : X.total) (hx : X.p.obj x = Over.mk hU) {u u0 : U}
-    [IsFiniteTypePoint u] [IsFiniteTypePoint u0]
-    (h_specializes : Specializes u u0) (h_versal : IsVersalAt hU x hx u0),
-    IsVersalAt hU x hx u)
 
 end AlgebraicGeometry.GroupoidsOver

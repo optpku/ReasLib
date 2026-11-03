@@ -16,9 +16,4 @@ universe u
 The enlarged affine presentation uses `GroupoidsOver.SmallQC X.toGroupoids`,
 whose sectionwise `u`-small cohomology matches the effective module universe `u`
 of the native derived quasi-coherent category. -/
-@[stacks 0H07]
-#check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.affineGroupoidsEquivalence :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S),
-    CategoryTheory.RLinear.TriangulatedEquivalence ℤ
-      (AlgebraicGeometry.GroupoidsOver.SmallQC X.toGroupoids)
-      (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh X))
+

@@ -31,21 +31,8 @@ namespace AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank
 
 variable {X : Scheme.{u}}
 
-/-- The tensor product of finite locally free scheme modules of ranks `rE` and `rV` has rank
-`rE * rV`. -/
-instance tensor
-    (ℰ : X.Modules) (rE : ℕ) [IsFiniteLocallyFreeOfRank rE ℰ]
-    (𝒱 : X.Modules) (rV : ℕ) [IsFiniteLocallyFreeOfRank rV 𝒱] :
-    IsFiniteLocallyFreeOfRank (rE * rV) (ℰ ⊗ 𝒱 : X.Modules) := sorry
-
 end AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank
 
 namespace AlgebraicGeometry.Scheme.Modules
-
-/-- The tensor product of finite locally free modules on a scheme is finite locally free. -/
-instance instIsFiniteLocallyFreeTensor {X : Scheme.{u}} (E F : X.Modules)
-    [E.IsFiniteLocallyFree] [F.IsFiniteLocallyFree] :
-    (E ⊗ F : X.Modules).IsFiniteLocallyFree :=
-  SheafOfModules.IsFiniteLocallyFree.tensor E F
 
 end AlgebraicGeometry.Scheme.Modules

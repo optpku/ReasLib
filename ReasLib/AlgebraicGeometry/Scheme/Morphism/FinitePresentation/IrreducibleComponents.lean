@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.FinitePresentation
 
-/-- For a finite-presentation morphism, every finite level set of the geometric
-irreducible-fibre component count is locally constructible. -/
-@[stacks 055B]
-theorem geometricIrreducibleFiberComponentCount_levelSet_isLocallyConstructible
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Scheme.Hom.FinitePresentation f] (n : ℕ) :
-    Topology.IsLocallyConstructible
-      {y : Y | f.geometricIrreducibleFiberComponentCount y = n} := sorry
-
 end AlgebraicGeometry.Scheme.Hom.FinitePresentation

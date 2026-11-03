@@ -16,7 +16,3 @@ open CategoryTheory AlgebraicGeometry CategoryTheory.ObjectProperty
 
 universe u v
 
-#check (AlgebraicGeometry.Scheme.Over.OpennessOfVersality :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S]
-    (F : (AlgebraicGeometry.Scheme.Over.locallyNoetherian S).FullSubcategoryᵒᵖ ⥤ Type v),
-    Prop)

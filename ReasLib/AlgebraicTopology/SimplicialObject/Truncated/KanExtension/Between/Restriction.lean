@@ -58,54 +58,9 @@ noncomputable def appIso {n : ℕ} (U : SimplicialObject.Truncated C n)
 
 namespace appIso
 
-/-- The limit-coordinate comparison is natural in the intermediate simplex. -/
-@[stacks 018B "naturality of the componentwise coskeleton comparison"]
-theorem naturality {n : ℕ} (U : SimplicialObject.Truncated C n)
-    (m : ℕ) (h : n ≤ m) [U.HasPointwiseCoskeleton]
-    {Y Z : (SimplexCategory.Truncated m)ᵒᵖ} (f : Y ⟶ Z) :
-    (Between.coskeleton U m h).map f ≫ (appIso U m h Z).hom =
-      (appIso U m h Y).hom ≫
-        ((SimplicialObject.truncation m).obj U.coskeleton).map f := sorry
-
 end appIso
 
-/-- The chosen coskeleton between levels `n` and `m` agrees with the restriction of the full
-`n`-coskeleton. -/
-@[stacks 018B "comparison of intermediate and full coskeletons"]
-noncomputable def iso {n : ℕ} (U : SimplicialObject.Truncated C n)
-    (m : ℕ) (h : n ≤ m) [U.HasPointwiseCoskeleton] :
-    Between.coskeleton U m h ≅
-      (SimplicialObject.truncation m).obj U.coskeleton :=
-  NatIso.ofComponents (fun Y ↦ appIso U m h Y)
-    (fun f ↦ appIso.naturality U m h f)
-
-/-- Restricting the full pointwise coskeleton to level `m` is a right Kan extension from
-level `n` to level `m`. -/
-@[stacks 018B "full coskeleton restricted between truncation levels"]
-instance isRightKanExtension {n : ℕ} (U : SimplicialObject.Truncated C n)
-    (m : ℕ) (h : n ≤ m) [U.HasPointwiseCoskeleton] :
-    ((SimplicialObject.truncation m).obj U.coskeleton).IsRightKanExtension
-      (counit U m h) := sorry
-
 namespace iso
-
-/-- The forward comparison from the intermediate coskeleton commutes with its counit. -/
-@[reassoc (attr := simp), stacks 018B "intermediate coskeleton comparison on counits"]
-theorem hom_counit {n : ℕ} (U : SimplicialObject.Truncated C n)
-    (m : ℕ) (h : n ≤ m) [U.HasPointwiseCoskeleton] :
-    Functor.whiskerLeft (SimplexCategory.Truncated.incl n m h).op
-        (coskeleton.restriction.iso U m h).hom ≫
-      coskeleton.restriction.counit U m h =
-        Between.coskeleton.counit U m h := sorry
-
-/-- The inverse comparison from the restricted full coskeleton commutes with its counit. -/
-@[reassoc (attr := simp), stacks 018B "inverse intermediate coskeleton comparison on counits"]
-theorem inv_counit {n : ℕ} (U : SimplicialObject.Truncated C n)
-    (m : ℕ) (h : n ≤ m) [U.HasPointwiseCoskeleton] :
-    Functor.whiskerLeft (SimplexCategory.Truncated.incl n m h).op
-        (coskeleton.restriction.iso U m h).inv ≫
-      Between.coskeleton.counit U m h =
-        coskeleton.restriction.counit U m h := sorry
 
 end iso
 
@@ -138,54 +93,9 @@ noncomputable def appIso {n : ℕ} (U : SimplicialObject.Truncated C n)
 
 namespace appIso
 
-/-- The colimit-coordinate comparison is natural in the intermediate simplex. -/
-@[stacks 018N "naturality of the componentwise skeleton comparison"]
-theorem naturality {n : ℕ} (U : SimplicialObject.Truncated C n)
-    (m : ℕ) (h : n ≤ m) [U.HasPointwiseSkeleton]
-    {Y Z : (SimplexCategory.Truncated m)ᵒᵖ} (f : Y ⟶ Z) :
-    (Between.skeleton U m h).map f ≫ (appIso U m h Z).hom =
-      (appIso U m h Y).hom ≫
-        ((SimplicialObject.truncation m).obj U.skeleton).map f := sorry
-
 end appIso
 
-/-- The chosen skeleton between levels `n` and `m` agrees with the restriction of the full
-`n`-skeleton. -/
-@[stacks 018N "comparison of intermediate and full skeletons"]
-noncomputable def iso {n : ℕ} (U : SimplicialObject.Truncated C n)
-    (m : ℕ) (h : n ≤ m) [U.HasPointwiseSkeleton] :
-    Between.skeleton U m h ≅
-      (SimplicialObject.truncation m).obj U.skeleton :=
-  NatIso.ofComponents (fun Y ↦ appIso U m h Y)
-    (fun f ↦ appIso.naturality U m h f)
-
-/-- Restricting the full pointwise skeleton to level `m` is a left Kan extension from level `n`
-to level `m`. -/
-@[stacks 018N "full skeleton restricted between truncation levels"]
-instance isLeftKanExtension {n : ℕ} (U : SimplicialObject.Truncated C n)
-    (m : ℕ) (h : n ≤ m) [U.HasPointwiseSkeleton] :
-    ((SimplicialObject.truncation m).obj U.skeleton).IsLeftKanExtension
-      (unit U m h) := sorry
-
 namespace iso
-
-/-- The forward comparison from the intermediate skeleton commutes with its unit. -/
-@[reassoc (attr := simp), stacks 018N "intermediate skeleton comparison on units"]
-theorem unit_hom {n : ℕ} (U : SimplicialObject.Truncated C n)
-    (m : ℕ) (h : n ≤ m) [U.HasPointwiseSkeleton] :
-    Between.skeleton.unit U m h ≫
-      Functor.whiskerLeft (SimplexCategory.Truncated.incl n m h).op
-        (skeleton.restriction.iso U m h).hom =
-          skeleton.restriction.unit U m h := sorry
-
-/-- The inverse comparison from the restricted full skeleton commutes with its unit. -/
-@[reassoc (attr := simp), stacks 018N "inverse intermediate skeleton comparison on units"]
-theorem unit_inv {n : ℕ} (U : SimplicialObject.Truncated C n)
-    (m : ℕ) (h : n ≤ m) [U.HasPointwiseSkeleton] :
-    skeleton.restriction.unit U m h ≫
-      Functor.whiskerLeft (SimplexCategory.Truncated.incl n m h).op
-        (skeleton.restriction.iso U m h).inv =
-          Between.skeleton.unit U m h := sorry
 
 end iso
 

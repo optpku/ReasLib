@@ -27,16 +27,4 @@ namespace IsIntegral
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- An element of an `R`-algebra is integral over `R` exactly when its image is
-integral after localization at every prime of `R`.
-
-This is Lemma 10.36.12 of the Stacks project. -/
-@[stacks 034K]
-theorem iff_forall_atPrime {x : S} :
-    IsIntegral R x ↔
-      ∀ p : PrimeSpectrum R,
-        IsIntegral (Localization.AtPrime p.asIdeal)
-          (algebraMap S
-            (Localization (Algebra.algebraMapSubmonoid S p.asIdeal.primeCompl)) x) := sorry
-
 end IsIntegral

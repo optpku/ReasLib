@@ -65,14 +65,6 @@ theorem ringHom_comp_ringEquiv_symm_isLocalHom
   -- ring equivalence.
   exact RingHom.isLocalHom_comp _ _
 
-/-- Helper for Chap10 Lemma 10 127 13: postcomposing an essentially finite-presentation map with
-the inverse of a ring equivalence preserves essential finite presentation. -/
-theorem ringHom_comp_ringEquiv_symm_essFinitePresentation
-    {A : Type u} {B : Type v} {C : Type w}
-    [CommRing A] [CommRing B] [CommRing C]
-    (g : A →+* B) (e : C ≃+* B) (hg : g.EssFinitePresentation) :
-    (e.symm.toRingHom.comp g).EssFinitePresentation := sorry
-
 /-- Helper for Chap10 Lemma 10 127 13: transport a ring homomorphism through canonical small
 models of source and target. -/
 noncomputable def smallModelRingHom
@@ -312,38 +304,7 @@ noncomputable def targetShrinkSameIndex
 
 end DirectedLocalHomApproximation
 
-/-- Helper for Chap10 Lemma 10 127 13: composing a localization map with the inverse of a
-codomain ring equivalence preserves the localization-map property. -/
-theorem isLocalizationMap_comp_ringEquiv_symm
-    {A : Type u} {B : Type v} {C : Type w} [CommRing A] [CommRing B] [CommRing C]
-    (M : Submonoid A) (γ : A →+* B) (e : C ≃+* B)
-    (hγ : M.IsLocalizationMap γ) :
-    M.IsLocalizationMap (e.symm.toRingHom.comp γ) := sorry
-
 namespace DirectedLocalHomApproximation
-
-/-- Helper for Chap10 Lemma 10 127 13: the target-shrink base-change source is ring-equivalent
-to the original base-change source, and under this equivalence the shrunken base-change map is the
-original one followed by the inverse shrink equivalence on the target. -/
-theorem targetShrinkSameIndex_stageBaseChangeMap_comp
-    {T : Type uR} [CommRing T] [IsLocalRing T] (e : T ≃+* S)
-    (A : DirectedLocalHomApproximation.{uR, uR, uR} (e.symm.toRingHom.comp f))
-    (hsmall : ∀ i : A.Λ, Small.{uS} (A.SStage i))
-    {i j : A.Λ} (h : i ≤ j) :
-    ∃ eSrc : (A.targetShrinkSameIndex (f := f) e hsmall).targetStageBaseChange h ≃+*
-      A.targetStageBaseChange h,
-      ((A.targetShrinkSameIndex (f := f) e hsmall).stageBaseChangeMap h).comp
-          eSrc.symm.toRingHom =
-        (Shrink.ringEquiv (A.SStage j)).symm.toRingHom.comp (A.stageBaseChangeMap h) := sorry
-
-/-- Helper for Chap10 Lemma 10 127 13: shrinking only target stages preserves the property that
-all transition base changes are localizations at prime ideals. -/
-theorem targetShrinkSameIndex_hasPrimeLocalizationTransitions
-    {T : Type uR} [CommRing T] [IsLocalRing T] (e : T ≃+* S)
-    (A : DirectedLocalHomApproximation.{uR, uR, uR} (e.symm.toRingHom.comp f))
-    (hsmall : ∀ i : A.Λ, Small.{uS} (A.SStage i))
-    (hA : A.HasPrimeLocalizationTransitions) :
-    (A.targetShrinkSameIndex (f := f) e hsmall).HasPrimeLocalizationTransitions := sorry
 
 end DirectedLocalHomApproximation
 
@@ -545,153 +506,12 @@ noncomputable def reindexULiftAny {R : Type u} {S : Type v}
     source_essFiniteType := fun i ↦ A.source_essFiniteType i.down
     target_essFiniteType := fun i ↦ A.target_essFiniteType i.down }
 
-/-- Helper for Chap10 Lemma 10 127 13: prime-localization transitions persist after arbitrary
-`ULift` reindexing. -/
-theorem hasPrimeLocalizationTransitions_reindexULiftAny {R : Type u} {S : Type v}
-    [CommRing R] [IsLocalRing R] [CommRing S] [IsLocalRing S] {f : R →+* S}
-    {A : DirectedLocalHomApproximation.{u, v, uM} f}
-    (hA : A.HasPrimeLocalizationTransitions) :
-    (A.reindexULiftAny :
-      DirectedLocalHomApproximation.{u, v, max uM uN} f).HasPrimeLocalizationTransitions := sorry
-
 end DirectedLocalHomApproximation
-
-/-- Chap10 Lemma 10 127 13: the mixed-universe ring approximation provides a directed local
-approximation of `f` with prime-localization transitions. -/
-theorem exists_localEssFinitePresentationApproximation_mixed_universe
-    (hf : f.EssFinitePresentation) :
-    ∃ A : DirectedLocalHomApproximation.{uR, uS, max uR uS} f,
-      DirectedLocalHomApproximation.HasPrimeLocalizationTransitions A := by
-  classical
-  -- Route correction: the earlier same-universe `ULift` approximation has arbitrary common-
-  -- universe stages, so it cannot be lowered to the required source and target universes.  We
-  -- instead start from the descended source model and build the mixed tail data directly.
-  obtain
-    ⟨A₀, _hA₀map, _hA₀lim, P, hPcomm, hPalgInst, g, _hgfp, hPalg, q, hq, hPSalg,
-      hlocq, hfg, _hqR, i₀, P₀, hP₀comm, hP₀alg, hP₀fp, ⟨e⟩⟩ :=
-    exists_descended_local_finitePresentation_model_mixed_universe (f := f) hf
-  letI : CommRing P := hPcomm
-  letI : Algebra R P := hPalgInst
-  letI : q.IsPrime := hq
-  letI : Algebra P S := hPSalg
-  letI : CommRing P₀ := hP₀comm
-  letI : Algebra (A₀.RStage i₀) P₀ := hP₀alg
-  letI : Algebra.FinitePresentation (A₀.RStage i₀) P₀ := hP₀fp
-  letI : Algebra (A₀.RStage i₀) R :=
-    (Ring.DirectLimit.toLimitHom A₀.RStage (fun i j h ↦ A₀.map i j h) A₀.colimitIso
-      i₀).toAlgebra
-  have hRalg : algebraMap (A₀.RStage i₀) R =
-      Ring.DirectLimit.toLimitHom A₀.RStage (fun i j h ↦ A₀.map i j h) A₀.colimitIso i₀ := by
-    rfl
-  have hfg_alg : f = (algebraMap P S).comp (algebraMap R P) := by
-    -- Proof comment: replace the named finite-presentation map `g` by the canonical algebra map
-    -- before passing to the joint-universe tail API.
-    rw [hPalg]
-    exact hfg
-  have hσ_raw_comp :
-      ∀ (j k : Set.Ici i₀) (hjk : j ≤ k),
-        descendedTailSigmaJointUniverse (S := S) A₀ i₀ P₀ hRalg e j =
-          (descendedTailSigmaJointUniverse (S := S) A₀ i₀ P₀ hRalg e k).comp
-            (descendedTailRawMap A₀ i₀ P₀ j k hjk) := by
-    intro j k hjk
-    -- Proof comment: compatibility of the raw descended comparisons is inherited from the
-    -- directed source system after rebuilding the comparison in the ambient target universe.
-    exact descended_tail_sigma_joint_universe_comp (S := S) A₀ i₀ P₀ hRalg e j k hjk
-  let bundle :
-      JointUniverseTargetTailData (f := f) (S := S) A₀ i₀ P₀ hRalg e hσ_raw_comp :=
-    joint_universe_target_tail_data (f := f) (S := S) A₀ i₀ P₀ hfg_alg hRalg e
-      hσ_raw_comp
-  letI : IsDirectedOrder (Set.Ici i₀) := bundle.instTailDirected
-  letI : DirectedSystem (descendedTailRawStage A₀ i₀ P₀)
-      (fun j k h ↦ descendedTailRawMap A₀ i₀ P₀ j k h) :=
-    bundle.instDirectedSystemRaw
-  letI : DirectedSystem (descendedTailSStageJointUniverse (S := S) A₀ i₀ P₀ hRalg e)
-      (fun j k h ↦ descendedTailTargetMapJointUniverse
-        (S := S) A₀ i₀ P₀ hRalg e hσ_raw_comp j k h) :=
-    bundle.instDirectedSystemTarget
-  obtain ⟨eTail, hTail⟩ :=
-    joint_universe_target_colimit_equiv_from_bundle (f := f) (S := S) A₀ g q hlocq hfg i₀
-      P₀ hRalg hPalg e hσ_raw_comp bundle
-  -- Proof comment: at this point the source model, target tail data, and target colimit
-  -- comparison are fixed.  The remaining missing API must package these data into a
-  -- `DirectedLocalHomApproximation` with target stages in `Type uS` and transport the
-  -- prime-localization transition witnesses to that owner.
-  -- TODO: prove the mixed-universe owner construction from `bundle`, `eTail`, and `hTail`.
-  have howner :
-      ∃ A : DirectedLocalHomApproximation.{uR, uS, max uR uS} f,
-        DirectedLocalHomApproximation.HasPrimeLocalizationTransitions A := by
-    let T : Type uR :=
-      descendedTailTargetLimitJointUniverse (S := S) A₀ i₀ P₀ hRalg e hσ_raw_comp
-    letI : CommRing T := inferInstance
-    letI : IsLocalRing T := RingEquiv.isLocalRing eTail.symm
-    let fT : R →+* T := eTail.symm.toRingHom.comp f
-    letI : IsLocalHom fT :=
-      ringHom_comp_ringEquiv_symm_isLocalHom f eTail
-    have hfT : fT.EssFinitePresentation :=
-      ringHom_comp_ringEquiv_symm_essFinitePresentation f eTail hf
-    obtain ⟨A, hA⟩ := exists_localEssFinitePresentationApproximation (f := fT) hfT
-    have hsmallTarget : ∀ i : A.Λ, Small.{uS} (A.SStage i) := by
-      intro i
-      letI : Small.{uS} ℤ := Small.mk' ((Equiv.ulift : ULift.{uS} ℤ ≃ ℤ).symm)
-      letI : Algebra ℤ (A.RStage i) := (Int.castRingHom (A.RStage i)).toAlgebra
-      have hR : Algebra.EssFiniteType ℤ (A.RStage i) := by
-        rw [← RingHom.essFiniteType_algebraMap]
-        exact A.source_essFiniteType i
-      letI : Algebra.EssFiniteType ℤ (A.RStage i) := hR
-      have hsmallR : Small.{uS} (A.RStage i) :=
-        small_of_essFiniteType_of_small_base (A := ℤ) (B := A.RStage i)
-      letI : Small.{uS} (A.RStage i) := hsmallR
-      letI : Algebra (A.RStage i) (A.SStage i) := (A.stageMap i).toAlgebra
-      have hS : Algebra.EssFiniteType (A.RStage i) (A.SStage i) := by
-        rw [← RingHom.essFiniteType_algebraMap]
-        exact A.target_essFiniteType i
-      letI : Algebra.EssFiniteType (A.RStage i) (A.SStage i) := hS
-      -- Proof comment: the target stage is essentially finite type over a small source stage, so
-      -- it has a model in the target universe.
-      exact small_of_essFiniteType_of_small_base (A := A.RStage i) (B := A.SStage i)
-    -- Route correction: the old target-stage `ULift` route has the wrong carrier universe.
-    -- The verified replacement prefix constructs a same-universe approximation of
-    -- `fT : R → T`, where `T` is the joint-universe target colimit ring-equivalent to `S`, and
-    -- proves all of its target stages are small in `uS`.  The remaining structural step is a
-    -- generic transport theorem: shrink the target stages of `A`, compose the target colimit with
-    -- `eTail`, and transport `hA` across the stagewise shrink equivalences.
-    let Bsame : DirectedLocalHomApproximation.{uR, uS, uR} f :=
-      A.targetShrinkSameIndex (f := f) eTail hsmallTarget
-    -- Proof comment: the same-index target-shrunk owner is now constructed.  The remaining
-    -- step transports the prime-localization witnesses across target shrink and then lifts its
-    -- index type from `Type uR` to `Type (max uR uS)`.
-    have hBsame : Bsame.HasPrimeLocalizationTransitions :=
-      A.targetShrinkSameIndex_hasPrimeLocalizationTransitions (f := f) eTail hsmallTarget hA
-    refine ⟨(Bsame.reindexULiftAny :
-      DirectedLocalHomApproximation.{uR, uS, max uR uS} f), ?_⟩
-    exact DirectedLocalHomApproximation.hasPrimeLocalizationTransitions_reindexULiftAny hBsame
-  exact howner
 
 -- source stages are essentially of finite type over `ℤ` and whose target stages are essentially
 -- of finite type over the source stages. Then descend a finite presentation matrix for `M` to a
 -- sufficiently large target stage, define the stage modules by cokernels of the descended
 -- matrices, and use finite presentation to obtain the base-change isomorphisms between stages and
 -- after passage to the colimit.
-/-- Lemma 10.127.13: if `f : R →+* S` is a local homomorphism of local rings, `S` is essentially
-of finite presentation over `R`, and `M` is a finitely presented `S`-module, then there is a
-directed approximation of `f` by local ring maps whose source stages are essentially of finite
-type over `ℤ`, whose target stages are essentially of finite type over the corresponding source
-stages, whose transition base changes are localizations at prime ideals, together with finite
-stage modules whose base changes recover the later stages and the limiting module `M`. -/
-@[stacks 00QX]
-theorem exists_localEssFinitePresentationModuleApproximation
-    [_root_.Module.FinitePresentation S M]
-    (hf : f.EssFinitePresentation) :
-    Nonempty
-      (DirectedLocalHomApproximation.Module.{uR, uS, uM, uS, max uR uS} f M) := by
-  obtain ⟨A, hA⟩ := exists_localEssFinitePresentationApproximation_mixed_universe (f := f) hf
-  obtain ⟨i₀, M₀, _, _, _, ⟨eM⟩⟩ :=
-    Ring.DirectLimit.Module.FinitePresentation.exists_stage_of_ringEquiv
-      (R := A.SStage) (f := fun i j h ↦ A.targetMap i j h) A.targetColimit (M := M)
-  -- Proof comment: Lemma `10.127.11` provides the ring approximation, while
-  -- `Ring.DirectLimit.Module.FinitePresentation.exists_stage` descends the finitely presented module
-  -- to one target stage. The only remaining source-faithful
-  -- step is the textbook tail construction from that descended stage.
-  simpa using tail_module_system_from_descended_stage (f := f) (M := M) A hA i₀ eM
 
 end

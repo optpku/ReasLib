@@ -26,12 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsLocalCompleteIntersection
 
-/-- Local complete intersection morphisms of algebraic spaces are local on the
-source for the syntomic precoverage. -/
-instance isLocalAtSourceSyntomic {S : Scheme.{u}} :
-    MorphismProperty.IsLocalAtSource
-      (@IsLocalCompleteIntersection S : MorphismProperty (AlgebraicSpace S))
-      (precoverage (@Syntomic S)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.IsLocalCompleteIntersection

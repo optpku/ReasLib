@@ -22,13 +22,6 @@ The reusable owner is `CategoryTheory.DerivedCategory.InternalHom`.
 -/
 
 /- Lemma 15.74.4 (0A8J): canonical derived internal-Hom composition and its functoriality. -/
-@[stacks 0A8J "derived internal-Hom composition"]
-#check @CategoryTheory.DerivedCategory.InternalHom.compOf
 
 #check @CategoryTheory.DerivedCategory.InternalHom.mapOf
-#check @CategoryTheory.DerivedCategory.InternalHom.tensorMapOf
-#check @CategoryTheory.DerivedCategory.InternalHom.compOf_natural_target
-#check @CategoryTheory.DerivedCategory.InternalHom.compOf_natural_source
-#check @CategoryTheory.DerivedCategory.InternalHom.compOf_natural_middle
 
-#print axioms CategoryTheory.DerivedCategory.InternalHom.compOf

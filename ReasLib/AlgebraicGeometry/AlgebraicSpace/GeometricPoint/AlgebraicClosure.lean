@@ -38,12 +38,6 @@ noncomputable def extend {S : Scheme.{u}} {X : AlgebraicSpace S}
   let f := AlgebraicGeometry.FieldExtension.specMap p.K (AlgebraicClosure p.K)
   of (AlgebraicClosure p.K) (f ≫ p.structureHom) (ofOverHomMk f rfl ≫ p.hom)
 
-/-- The algebraic-closure extension of a field-valued point has image the class
-of that point. -/
-theorem extend_image {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (p : FieldValuedPoint X) : (extend p).image = Points.mk p :=
-  sorry
-
 end GeometricPoint
 
 /-- A chosen geometric point of `Y` lying over `y`, obtained by algebraic closure
@@ -51,10 +45,5 @@ of a field-valued representative. -/
 noncomputable def geometricPointOver {S : Scheme.{u}} {Y : AlgebraicSpace S}
     (y : Points Y) : GeometricPoint Y :=
   GeometricPoint.extend (Quotient.out (y : Quotient (equivalentSetoid Y)))
-
-/-- The chosen geometric point over `y` has image `y`. -/
-theorem geometricPointOver_image {S : Scheme.{u}} {Y : AlgebraicSpace S}
-    (y : Points Y) : (geometricPointOver y).image = y :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

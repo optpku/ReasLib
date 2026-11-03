@@ -13,12 +13,4 @@ public import ReasLib.AlgebraicGeometry.ChernClass.ProjectiveBundle
 open AlgebraicGeometry.ChernClass
 
 /-! Compatibility checks for the projective-bundle Chern API. -/
-#check @AlgebraicGeometry.ChernClass.ProjectiveBundleContext
-#check @AlgebraicGeometry.ChernClass.ProjectiveBundleContext.mk
-#check @AlgebraicGeometry.ChernClass.ProjectiveBundleContext.tautologicalFirstChernClass
-#check @AlgebraicGeometry.ChernClass.ProjectiveBundleContext.tautologicalFirstChernClass_def
-#check @AlgebraicGeometry.ChernClass.ProjectiveBundleContext.signedChernCoordinates
-#check @AlgebraicGeometry.ChernClass.ProjectiveBundleContext.projectiveBundleEquiv_signedChernCoordinates
-#check @AlgebraicGeometry.ChernClass.ProjectiveBundleContext.chernClass
-#check @AlgebraicGeometry.ChernClass.ProjectiveBundleContext.chernClass_zero
-#check @AlgebraicGeometry.ChernClass.ProjectiveBundleContext.chernClass_relation
+

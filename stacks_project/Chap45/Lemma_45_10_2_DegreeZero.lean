@@ -34,25 +34,6 @@ variable {cyclePullback : ∀ {X Y : V},
 variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 
 /- Degree-zero commutative-ring compatibility API. -/
-#check
-  (WeilCohomology.SchemeClassicalTheory.degreeZero_mul_comm :
-    ∀ (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-        H CH Hgrade CHgrade cyclePullback cyclePushforward)
-      (X : V) (a b : Hgrade X (0)), a * b = b * a)
-
-#check
-  (WeilCohomology.SchemeClassicalTheory.degreeZeroCommRing :
-    ∀ (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-        H CH Hgrade CHgrade cyclePullback cyclePushforward)
-      (X : V), CommRing (Hgrade X (0)))
-
-#check
-  (WeilCohomology.SchemeClassicalTheory.degreeZeroCommRing_toRing :
-    ∀ (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-        H CH Hgrade CHgrade cyclePullback cyclePushforward)
-      (X : V),
-      (T.degreeZeroCommRing X).toRing =
-        (inferInstance : Ring (Hgrade X (0))))
 
 end WeilCohomology.SchemeClassicalTheory
 

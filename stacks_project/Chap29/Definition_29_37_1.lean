@@ -23,6 +23,4 @@ universe u
 /- Definition 29.37.1: An invertible module on `X` is relatively ample over `f : X ⟶ S`
 when `f` is quasi-compact and its restriction to the preimage of every affine open of `S` is
 ample. -/
-@[stacks 01VH] #check
-  (AlgebraicGeometry.RelativelyAmple :
-    ∀ {X S : AlgebraicGeometry.Scheme.{u}}, (X ⟶ S) → X.Modules → Prop)
+

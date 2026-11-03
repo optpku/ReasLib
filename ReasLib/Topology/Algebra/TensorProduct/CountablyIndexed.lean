@@ -37,14 +37,6 @@ variable [TopologicalSpace B] [TopologicalSpace A] [TopologicalSpace C]
 variable [IsTopologicalRing B] [IsLinearTopology B B]
 variable [ContinuousSMul B A] [ContinuousSMul B C]
 
-/-- If `A` and `C` are weakly pre-admissible, then the completed tensor
-`Completed B A C` is weakly admissible. -/
-instance instIsWeaklyAdmissibleRing
-    [TopologicalRing.IsWeaklyPreadmissibleRing A]
-    [TopologicalRing.IsWeaklyPreadmissibleRing C] :
-    TopologicalRing.IsWeaklyAdmissibleRing (Completed B A C) :=
-  isWeaklyAdmissibleRing (continuous_algebraMap B A) (continuous_algebraMap B C)
-
 /-- If `A` and `C` have countably generated neighbourhoods of zero, then so
 does `Completed B A C`. -/
 instance instNhdsZeroIsCountablyGenerated
@@ -54,13 +46,5 @@ instance instNhdsZeroIsCountablyGenerated
     [(nhds (0 : C)).IsCountablyGenerated] :
     (nhds (0 : Completed B A C)).IsCountablyGenerated :=
   isCountablyGenerated_nhds (continuous_algebraMap B A) (continuous_algebraMap B C)
-
-/-- If `A` and `C` are countably indexed, then so is `Completed B A C`. -/
-instance instIsCountablyIndexed
-    [IsTopologicalRing A] [IsLinearTopology A A]
-    [IsTopologicalRing C] [IsLinearTopology C C]
-    [TopologicalRing.IsCountablyIndexed A]
-    [TopologicalRing.IsCountablyIndexed C] :
-    TopologicalRing.IsCountablyIndexed (Completed B A C) := sorry
 
 end Algebra.TensorProduct.Completed

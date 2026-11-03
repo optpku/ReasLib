@@ -25,12 +25,4 @@ Then
 This states the source arithmetic bound `dim_x(X_y) ≤ d + dim(𝒪_{Y, f x}) - 1` directly on the
 canonical owner `Scheme.Hom.fiberDimensionAt`, with `y = f x`, in the ambient `WithBot ℕ∞`
 dimension codomain. -/
-@[stacks 0B2K] #check
-  (AlgebraicGeometry.Scheme.Hom.FiberDimension.at_le_generic_add_ringKrullDim_sub_one :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] (x : X) (d : ℕ),
-      IsNoetherianRing (Y.presheaf.stalk (f x)) →
-      (∀ η : X, η ∈ genericPoints X → Specializes η x → f η ≠ f x) →
-      (∀ η : X, η ∈ genericPoints X → Specializes η x →
-        f.fiberDimensionAt η = d) →
-      f.fiberDimensionAt x ≤
-        (((d + (ringKrullDim (Y.presheaf.stalk (f x))).unbotD 0 - 1 : ℕ∞) : WithBot ℕ∞)))
+

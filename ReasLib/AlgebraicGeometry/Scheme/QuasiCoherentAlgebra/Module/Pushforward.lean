@@ -50,40 +50,9 @@ namespace QCoh
 
 namespace pushforwardAsModule
 
-/-- Direct image as a module over the pushed-forward structure sheaf carries
-quasi-coherent modules to quasi-coherent modules along a quasi-compact,
-quasi-separated morphism. -/
-theorem mapsTo (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f] :
-    quasiCoherentModuleProperty X ≤
-      (pushforwardStructureSheafQcAlgebra f).quasiCoherentModuleProperty.inverseImage
-        (Modules.pushforwardAsModule f) := sorry
-
 end pushforwardAsModule
 
-/-- Direct image from quasi-coherent modules to quasi-coherent modules over the
-pushed-forward structure sheaf. -/
-noncomputable def pushforwardAsModule
-    (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f] :
-    QCoh X ⥤ (pushforwardStructureSheafQcAlgebra f).QCoh :=
-  FullSubcategory.restrict
-    (Modules.pushforwardAsModule f) (pushforwardAsModule.mapsTo f)
-
 namespace pushforwardAsModule
-
-/-- Forgetting quasi-coherence after direct image as a module over the
-pushed-forward structure sheaf recovers the ambient direct-image functor. -/
-noncomputable def inclusionIso
-    (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f] :
-    QCoh.pushforwardAsModule f ⋙
-        QcAlgebraUnder.QCoh.inclusion (pushforwardStructureSheafQcAlgebra f) ≅
-      QCoh.inclusion X ⋙ Modules.pushforwardAsModule f :=
-  FullSubcategory.restrict.compιIso
-    (Modules.pushforwardAsModule f) (mapsTo f)
-
-/-- For an affine morphism, direct image is an equivalence from quasi-coherent
-modules to quasi-coherent modules over the pushed-forward structure sheaf. -/
-instance isEquivalence (f : X ⟶ S) [IsAffineHom f] :
-    Functor.IsEquivalence (QCoh.pushforwardAsModule f) := sorry
 
 end pushforwardAsModule
 

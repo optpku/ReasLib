@@ -30,9 +30,5 @@ variable
 /- Definition 59.66.1: for a finite étale morphism `f : Y ⟶ X` of schemes, the
 natural map `f_* f⁻¹ ⟶ 𝟭` of abelian sheaves on the small étale site of `X`
 (the counit of `f_! ⊣ f⁻¹`, using `f_* = f_!`) is called the trace. -/
-@[stacks 03SE] #check
-  (AlgebraicGeometry.Scheme.abelianEtaleTrace f :
-    etaleRestrictionSheaf f AddCommGrpCat.{w} ⋙ abelianExtensionByZero f ⟶
-      𝟭 (Sheaf X.smallEtaleTopology AddCommGrpCat.{w}))
 
 end AlgebraicGeometry.Scheme

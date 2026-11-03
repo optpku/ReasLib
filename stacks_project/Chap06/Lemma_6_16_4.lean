@@ -27,7 +27,5 @@ criterion, so this declaration is the thin source-facing bridge. Uniqueness reco
 claim that the given map itself is a morphism and makes the result directly reusable. -/
 /- Lemma 6.16.4: an underlying morphism of sheaves of sets whose induced map on every stalk is
 the underlying map of a morphism in `C` comes from a unique morphism of `C`-valued sheaves. -/
-@[stacks 007W]
-#check TopCat.Sheaf.Algebraic.existsUnique_hom_of_stalkwise F
 
 end

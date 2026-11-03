@@ -34,14 +34,6 @@ section Semigroupal
 
 variable {C : Type u} [Category.{v} C] [SemigroupalCategory C]
 
-/-- A commutativity constraint is natural and involutive. -/
-theorem spec (ψ : CommutativityConstraint C) :
-    (∀ {X₁ Y₁ X₂ Y₂ : C} (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂),
-      tensorHom f g ≫ (ψ.braiding Y₁ Y₂).hom =
-        (ψ.braiding X₁ X₂).hom ≫ tensorHom g f) ∧
-    (∀ X Y : C,
-      (ψ.braiding X Y).hom ≫ (ψ.braiding Y X).hom = 𝟙 (tensorObj X Y)) := sorry
-
 /-- A commutativity constraint is compatible with the associator when the
 inverse-associator hexagon commutes for every triple of objects. -/
 def IsCompatible (ψ : CommutativityConstraint C) : Prop :=
@@ -51,41 +43,11 @@ def IsCompatible (ψ : CommutativityConstraint C) : Prop :=
       whiskerLeft X (ψ.braiding Y Z).hom ≫ (associator X Z Y).inv ≫
         whiskerRight (ψ.braiding X Z).hom Y
 
-/-- A commutativity constraint is compatible with the associator if and only if
-the inverse-associator hexagon commutes for all objects. -/
-theorem isCompatible_iff (ψ : CommutativityConstraint C) :
-    ψ.IsCompatible ↔ ∀ X Y Z : C,
-      (associator X Y Z).inv ≫ (ψ.braiding (tensorObj X Y) Z).hom ≫
-          (associator Z X Y).inv =
-        whiskerLeft X (ψ.braiding Y Z).hom ≫ (associator X Z Y).inv ≫
-          whiskerRight (ψ.braiding X Z).hom Y := sorry
-
-/-- Apply compatibility at three objects to obtain the hexagon equality. -/
-theorem hexagon (ψ : CommutativityConstraint C) (h : ψ.IsCompatible) (X Y Z : C) :
-    (associator X Y Z).inv ≫ (ψ.braiding (tensorObj X Y) Z).hom ≫
-        (associator Z X Y).inv =
-      whiskerLeft X (ψ.braiding Y Z).hom ≫ (associator X Z Y).inv ≫
-        whiskerRight (ψ.braiding X Z).hom Y := sorry
-
 end Semigroupal
 
 section Symmetric
 
 variable (C : Type u) [Category.{v} C] [MonoidalCategory C] [SymmetricCategory C]
-
-/-- Forget the unit of a symmetric monoidal category and retain its given braiding. -/
-def ofSymmetric : CommutativityConstraint C where
-  braiding := fun X Y ↦ BraidedCategory.braiding X Y
-  naturality := sorry
-  symmetry := sorry
-
-/-- The commutativity constraint obtained from a symmetric monoidal category
-has exactly its original braiding components. -/
-theorem ofSymmetric_braiding (X Y : C) :
-    (ofSymmetric C).braiding X Y = BraidedCategory.braiding X Y := sorry
-
-/-- The braiding of a symmetric monoidal category is compatible with its associator. -/
-theorem ofSymmetric_isCompatible : (ofSymmetric C).IsCompatible := sorry
 
 end Symmetric
 

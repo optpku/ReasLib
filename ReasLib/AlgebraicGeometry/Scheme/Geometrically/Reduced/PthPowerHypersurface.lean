@@ -45,10 +45,6 @@ def overBase (p : ℕ) [Fact p.Prime] :
     Over (Spec (CommRingCat.of (BaseField p))) :=
   Over.mk (toBase p)
 
-/-- The rational-function-plane p-th-power hypersurface is a variety over its
-coefficient field. -/
-instance instVariety (p : ℕ) [Fact p.Prime] : Variety (overBase p) := sorry
-
 /-- The scheme obtained by pulling the p-th-power hypersurface back along a
 field extension. -/
 def baseChange (p : ℕ) [Fact p.Prime]
@@ -57,14 +53,5 @@ def baseChange (p : ℕ) [Fact p.Prime]
     Scheme :=
   pullback (toBase p)
     (Spec.map (CommRingCat.ofHom (algebraMap (BaseField p) L)))
-
-/-- If both coordinate rational functions acquire p-th roots in a field
-extension, the corresponding scheme-theoretic base change is not reduced. -/
-theorem baseChange_not_isReduced (p : ℕ) [Fact p.Prime]
-    (L : Type) [Field L]
-    [Algebra (BaseField p) L]
-    (ha : ∃ a : L, a ^ p = algebraMap (BaseField p) L (s p))
-    (hb : ∃ b : L, b ^ p = algebraMap (BaseField p) L (t p)) :
-    ¬ IsReduced (baseChange p L) := sorry
 
 end AlgebraicGeometry.PthPowerHypersurface.RationalFunctionPlane

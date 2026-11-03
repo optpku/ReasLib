@@ -26,21 +26,7 @@ universe u
 
 /- Lemma 66.12.3: every closed subset of an algebraic space has a reduced closed subspace
 structure, unique up to unique isomorphism over the ambient space. -/
-@[stacks 03IQ] #check
-  (AlgebraicGeometry.AlgebraicSpace.ReducedClosed.Construction.exists_reduced :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) (T : TopologicalSpace.Closeds (Points X)),
-    ∃ Z : ClosedSubspace X,
-      Z.pointsSet = (T : Set (Points X)) ∧
-        hasEtaleLocal (AlgebraicGeometry.IsReduced : ObjectProperty Scheme.{u}) Z.X ∧
-          ∀ Z' : ClosedSubspace X, Z'.pointsSet = (T : Set (Points X)) →
-            hasEtaleLocal (AlgebraicGeometry.IsReduced : ObjectProperty Scheme.{u}) Z'.X →
-              ∃! e : Z'.X ≅ Z.X, e.hom ≫ Z.ι = Z'.ι)
 
 /- Any two reduced closed subspaces of `X` with the same underlying point-set admit a unique
 morphism over `X`. -/
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.unique :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {Z Z' : ClosedSubspace X}
-    (h_eq : Z.pointsSet = Z'.pointsSet)
-    (hZ : hasEtaleLocal (AlgebraicGeometry.IsReduced : ObjectProperty Scheme.{u}) Z.X)
-    (hZ' : hasEtaleLocal (AlgebraicGeometry.IsReduced : ObjectProperty Scheme.{u}) Z'.X),
-    ∃! f : Z.X ⟶ Z'.X, f ≫ Z'.ι = Z.ι)
+

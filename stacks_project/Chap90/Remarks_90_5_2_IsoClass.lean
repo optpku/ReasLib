@@ -24,9 +24,6 @@ open scoped Bicategory
 variable {C : Type u} [Category.{v} C] {F : Type w} [Category.{vS} F]
 variable (p : F ⥤ C) [Functor.IsFibered.InGroupoids p.op]
 
-#check (CategoryTheory.Functor.fiberIsoClassFunctor p : C ⥤ Type w)
 variable {X Y : CofiberedCategoryOver.Groupoids.{u, v, w, vS} C} (φ : X ⟶ Y)
-#check (CategoryTheory.CofiberedCategoryOver.Groupoids.fiberIsoClassFunctorMap φ :
-  Functor.fiberIsoClassFunctor X.p ⟶ Functor.fiberIsoClassFunctor Y.p)
 
 end CategoryTheory

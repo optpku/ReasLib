@@ -29,28 +29,3 @@ homomorphisms of adic-star rings. -/
       [CommRing B] [TopologicalSpace B] [IsAdicStarRing B],
       (B →+* A) → Prop) → Prop)
 
-#check (TopologicalRing.IsAdicStarRing.isStableUnderComposition_iff :
-  ∀ (P : ∀ {A B : Type u}
-      [CommRing A] [TopologicalSpace A] [IsAdicStarRing A]
-      [CommRing B] [TopologicalSpace B] [IsAdicStarRing B],
-      (B →+* A) → Prop),
-    IsAdicStarRing.IsStableUnderComposition P ↔
-      ∀ {A B C : Type u}
-      [CommRing A] [TopologicalSpace A] [IsAdicStarRing A]
-      [CommRing B] [TopologicalSpace B] [IsAdicStarRing B]
-      [CommRing C] [TopologicalSpace C] [IsAdicStarRing C]
-      (φ : B →+* A) (ψ : C →+* B),
-      Continuous φ → Continuous ψ → P φ → P ψ → P (φ.comp ψ))
-
-#check (TopologicalRing.IsAdicStarRing.IsStableUnderComposition.comp :
-  ∀ (P : ∀ {A B : Type u}
-      [CommRing A] [TopologicalSpace A] [IsAdicStarRing A]
-      [CommRing B] [TopologicalSpace B] [IsAdicStarRing B],
-      (B →+* A) → Prop)
-    {A B C : Type u}
-    [CommRing A] [TopologicalSpace A] [IsAdicStarRing A]
-    [CommRing B] [TopologicalSpace B] [IsAdicStarRing B]
-    [CommRing C] [TopologicalSpace C] [IsAdicStarRing C],
-    IsAdicStarRing.IsStableUnderComposition P →
-    ∀ (φ : B →+* A) (ψ : C →+* B),
-      Continuous φ → Continuous ψ → P φ → P ψ → P (φ.comp ψ))

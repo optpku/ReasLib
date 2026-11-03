@@ -34,32 +34,3 @@ universe u
   ∀ (X : Scheme.{u}) [HasWeakSheafify X.smallEtaleTopology AddCommGrpCat.{u}],
     Sheaf X.smallEtaleTopology AddCommGrpCat.{u})
 
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.finitePartEtale :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), Sheaf Y.smallEtaleTopology (Type u))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.finitePartEtale_obj_equiv :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Etale),
-    (finitePartEtale f).obj.obj (op V) ≃
-      Point (ofSchemeHom f) ((Scheme.Etale.forget Y).obj V))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.ofSection :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    [HasWeakSheafify X.smallEtaleTopology AddCommGrpCat.{u}]
-    [AlgebraicGeometry.IsSeparated f] [LocallyQuasiFinite f] (V : Y.Etale),
-    compactSupportSections f (constantF2 X) V →
-      Point (ofSchemeHom f) ((Scheme.Etale.forget Y).obj V))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.lowerShriekF2Equiv :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    [HasWeakSheafify X.smallEtaleTopology AddCommGrpCat.{u}]
-    [AlgebraicGeometry.IsSeparated f] [LocallyQuasiFinite f] (V : Y.Etale),
-    (CategoryTheory.forget AddCommGrpCat.{u}).obj
-      (((etaleLowerShriek f).obj (constantF2 X)).obj.obj (op V)) ≃
-        (finitePartEtale f).obj.obj (op V))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.lowerShriekF2Iso :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    [HasWeakSheafify X.smallEtaleTopology AddCommGrpCat.{u}]
-    [AlgebraicGeometry.IsSeparated f] [LocallyQuasiFinite f],
-    ((etaleLowerShriek f).obj (constantF2 X)).obj ⋙
-      CategoryTheory.forget AddCommGrpCat.{u} ≅ (finitePartEtale f).obj)

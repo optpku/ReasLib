@@ -28,20 +28,8 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 /- Lemma 76.23.8 (1): The finite-free étale locus is open. -/
-@[stacks 0CZT] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.isOpen_finiteFreeEtaleLocus.{u} :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [LocallyOfFinitePresentation f] (F : X.Modules) [F.IsFinitePresentation]
-      (h_flat : flatOver F f), IsOpen (finiteFreeEtaleLocus F))
 
 /- Lemma 76.23.8 (2): Formation of the finite-free étale locus commutes with arbitrary
 base change. -/
-@[stacks 0CZT] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.finiteFreeEtaleLocus_baseChange_eq_preimage.{u} :
-    ∀ {S : Scheme.{u}} {X Y Y' : AlgebraicSpace S} (f : X ⟶ Y)
-      [LocallyOfFinitePresentation f] (F : X.Modules) [F.IsFinitePresentation]
-      (h_flat : flatOver F f) (g : Y' ⟶ Y),
-        finiteFreeEtaleLocus ((pullback (pullback.fst f g)).obj F) =
-          Points.map (pullback.fst f g) ⁻¹' finiteFreeEtaleLocus F)
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

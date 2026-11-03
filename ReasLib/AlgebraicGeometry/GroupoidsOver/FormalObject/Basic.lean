@@ -65,7 +65,6 @@ def over_step (ξ : FormalObject X) (n : ℕ) :
 /-- The functor on the ordered natural numbers determined by the stages and transitions. -/
 def toFunctor (ξ : FormalObject X) : ℕ ⥤ X.total := Functor.ofSequence ξ.step
 
-
 /-- Package a complete local `S`-algebra and a compatible forward system as a formal
 object of `X`. -/
 def of (base : CompleteLocalSAlgebra S) (objects : ℕ → X.total)
@@ -110,25 +109,6 @@ theorem stageOne_over (ξ : FormalObject X) :
 
 variable {Y : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, v} (Over S)}
 
-/-- The image `F(ξ)` of a formal object along a 1-morphism of categories fibred in
-groupoids: the same complete local base, with stages and transitions mapped by `F`. -/
-def map (F : X ⟶ Y) (ξ : FormalObject X) : FormalObject Y :=
-  ⟨ξ.base, (fun n ↦ (FiberedCategoryOver.Groupoids.toFunctor F).obj (ξ.objects n)),
-    (fun n ↦ (FiberedCategoryOver.Groupoids.toFunctor F).map (ξ.step n)), sorry⟩
-
-/-- Mapping a formal object along `F` preserves the complete local base. -/
-theorem map_base (F : X ⟶ Y) (ξ : FormalObject X) :
-    (map F ξ).base = ξ.base := rfl
-
-/-- Stage `n` of `F(ξ)` is the image of the original stage under `F`. -/
-theorem map_objects (F : X ⟶ Y) (ξ : FormalObject X) (n : ℕ) :
-    (map F ξ).objects n = (FiberedCategoryOver.Groupoids.toFunctor F).obj (ξ.objects n) := rfl
-
-/-- Successor transitions of `F(ξ)` are the images of the original transitions under
-`F`. -/
-theorem map_step (F : X ⟶ Y) (ξ : FormalObject X) (n : ℕ) :
-    (map F ξ).step n = (FiberedCategoryOver.Groupoids.toFunctor F).map (ξ.step n) := rfl
-
 /-- Unpacked meaning of `F(ξ) ≅ η`: the same complete local `S`-algebra, together with
 a natural family of fibre isomorphisms over identities on the truncations. -/
 def IsMappedIso (F : X ⟶ Y) (ξ : FormalObject X) (η : FormalObject Y) : Prop :=
@@ -137,16 +117,6 @@ def IsMappedIso (F : X ⟶ Y) (ξ : FormalObject X) (η : FormalObject Y) : Prop
       (∀ n, Y.p.IsHomLift (𝟙 (η.base.stageOver n)) (α n).hom) ∧
         ∀ n, (FiberedCategoryOver.Groupoids.toFunctor F).map (ξ.step n) ≫ (α (n + 1)).hom =
           (α n).hom ≫ η.step n
-
-/-- `IsMappedIso F ξ η` is the same-base condition together with a natural family of
-fibre isomorphisms `F(ξ_n) ≅ η_n`. -/
-theorem isMappedIso_iff (F : X ⟶ Y) (ξ : FormalObject X) (η : FormalObject Y) :
-    IsMappedIso F ξ η ↔
-      ξ.base = η.base ∧
-        ∃ α : ∀ n, (map F ξ).objects n ≅ η.objects n,
-          (∀ n, Y.p.IsHomLift (𝟙 (η.base.stageOver n)) (α n).hom) ∧
-            ∀ n, (map F ξ).step n ≫ (α (n + 1)).hom = (α n).hom ≫ η.step n :=
-  Iff.rfl
 
 end FormalObject
 

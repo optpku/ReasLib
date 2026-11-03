@@ -34,29 +34,6 @@ variable [DirectedSystem R (fun i j h ↦ (f i j h : R i →+* R j))]
 
 namespace BaseChange.FinitePresentation
 
-/-- A linear map out of the base change of a finitely presented module to the
-direct limit comes from one stage. -/
-@[stacks 05LI "finitely presented module base-change descent"]
-theorem exists_stageMap
-    {M : Type x} [AddCommGroup M] [Module A M] [Module.FinitePresentation A M]
-    {N : Type y} [AddCommGroup N] [Module A N]
-    (v : Ring.DirectLimit R (fun i j h ↦ (f i j h : R i →+* R j)) ⊗[A] M →ₗ[Ring.DirectLimit R
-      (fun i j h ↦ (f i j h : R i →+* R j))]
-        Ring.DirectLimit R (fun i j h ↦ (f i j h : R i →+* R j)) ⊗[A] N) :
-    ∃ i : I, ∃ v_i : R i ⊗[A] M →ₗ[R i] R i ⊗[A] N,
-      Ring.DirectLimit.BaseChange.stageMap f i v_i = v := sorry
-
-/-- Bijectivity of the base change of a map from a finite module to a finitely
-presented module is already witnessed at one stage of a direct limit. -/
-@[stacks 05LI "finitely presented module base-change descent"]
-theorem exists_bijective
-    {M : Type x} [AddCommGroup M] [Module A M] [Module.Finite A M]
-    {N : Type y} [AddCommGroup N] [Module A N] [Module.FinitePresentation A N]
-    (u : M →ₗ[A] N)
-    (h : Function.Bijective
-      (u.baseChange (Ring.DirectLimit R (fun i j h ↦ (f i j h : R i →+* R j))))) :
-    ∃ i : I, Function.Bijective (u.baseChange (R i)) := sorry
-
 end BaseChange.FinitePresentation
 
 end Ring.DirectLimit

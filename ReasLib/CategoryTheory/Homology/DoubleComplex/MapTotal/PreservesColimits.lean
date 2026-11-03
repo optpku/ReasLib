@@ -45,25 +45,4 @@ abbrev PreservesTotalDegreeCoproducts : Prop :=
     (Discrete.functor
       (K.toGradedObject.mapObjFun (ComplexShape.π c₁ c₂ c₁₂) n)) F
 
-/-- If `F` preserves the coproduct defining a total degree, then the canonical comparison in
-that degree is invertible. -/
-@[stacks 0132 "preserved total-degree comparison"]
-theorem component_isIso_of_preservesTotalDegreeCoproducts
-    [PreservesTotalDegreeCoproducts F K c₁₂] (n : I₁₂) :
-    IsIso (component F K c₁₂ n) := sorry
-
-/-- An additive functor preserving all coproducts used by a double complex commutes with its
-possibly unbounded total complex. -/
-@[stacks 07A4 "pullback commutes with unbounded totalization"]
-theorem isIso_of_preservesTotalDegreeCoproducts
-    [PreservesTotalDegreeCoproducts F K c₁₂] :
-    IsIso (hom F K c₁₂) := sorry
-
-/-- Preservation of all colimits of the relevant universe implies preservation of the
-coproducts in every total degree. -/
-@[stacks 0132 "cocontinuous functors commute with totalization"]
-theorem isIso_of_preservesColimits
-    [PreservesColimitsOfSize.{max w₁ w₂, max w₁ w₂} F] :
-    IsIso (hom F K c₁₂) := sorry
-
 end HomologicalComplex₂.Total.Map.Comparison

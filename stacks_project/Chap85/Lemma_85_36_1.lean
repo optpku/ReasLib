@@ -26,8 +26,4 @@ commutative diagram of topoi
 `Sh (bigPhSite X) ⟶ Sh (spacesEtaleTopology X)`, whose left vertical arrow is the
 Section 85.21 slice augmentation and whose right vertical arrow is the
 Section 85.32 étale augmentation. -/
-@[stacks 0DHJ] #check (AlgebraicGeometry.AlgebraicSpace.Simplicial.phEtaleAugmentationInverseImageIso :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) (U : SimplicialObject (AlgebraicSpace S))
-    (a : U ⟶ (Functor.const SimplexCategoryᵒᵖ).obj X),
-    (spacesEtaleAugmentation U a)⁻¹ ⋙ (phEtaleComparison U)⁻¹ ≅
-      (spacesPhComparison X)⁻¹ ⋙ (phAugmentation U a)⁻¹)
+

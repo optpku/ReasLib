@@ -55,17 +55,6 @@ end
 
 section
 
-/-- Lemma 7.20.4 (00XM) (2): the concrete weak-sheafification map induced by
-presheaf pullback along a cocontinuous functor is invertible. -/
-@[stacks 00XM "(2)"]
-instance sheafifyMap_isIso
-    [HasWeakSheafify J (Type (max u₁ u₂ v₁ v₂))]
-    [HasWeakSheafify K (Type (max u₁ u₂ v₁ v₂))]
-    [G.IsCocontinuous J K]
-    [∀ F : Cᵒᵖ ⥤ Type (max u₁ u₂ v₁ v₂), G.op.HasPointwiseRightKanExtension F]
-    (F : Dᵒᵖ ⥤ Type (max u₁ u₂ v₁ v₂)) :
-    IsIso (J.sheafifyMap (whiskerLeft G.op (K.toSheafify F))) := sorry
-
 end
 
 end CategoryTheory.Functor.CocontinuousPullback

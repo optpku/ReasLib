@@ -24,11 +24,6 @@ variable [MonoidalCategory (DerivedCategory (ModuleCat.{u} A))]
 variable (H : MonoidalClosed (DerivedCategory (ModuleCat.{u} A)))
 variable (ω : DerivedCategory (ModuleCat.{u} A)) (hω : ω.IsNormalizedDualizingComplex H)
 
-/-- The dualizing module of a normalized dualizing complex satisfies Serre's
-condition `(S₂)`. -/
-theorem dualizingModuleSerreConditionSTwo :
-    Module.SerreConditionS A (dualizingModule H ω hω) 2 := sorry
-
 end CategoryTheory.DerivedCategory.IsNormalizedDualizingComplex
 
 end

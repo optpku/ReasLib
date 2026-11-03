@@ -56,23 +56,10 @@ section
 
 variable (𝒰 : ι → Opens X.carrier)
 
-local notation "CechF" => moduleCechDerivedFunctor X 𝒰
 local notation "KplusToDplusModX" =>
   (DerivedCategory.Plus.Q : CochainComplex.Plus X.Modules ⥤
     DerivedCategory.Plus X.Modules)
 local notation "RΓplus" => Module.Derived.GlobalSections.Bounded.functor X
-
-/-- Remark 20.25.3: once the source and target functors are equipped with their shift-commuting
-structures, one may choose the comparison morphism of Lemma `20.25.1` so that the resulting
-source-facing comparison itself satisfies the canonical shift-compatibility owner
-`NatTrans.CommShift`. -/
-@[stacks 0FLI]
-theorem exists_moduleCechToDerivedGlobalSections_commShift
-    (h𝒰 : iSup 𝒰 = ⊤)
-    [(CechF).CommShift ℤ] [((KplusToDplusModX ⋙ RΓplus)).CommShift ℤ] :
-    ∃ τ : CechF ⟶ KplusToDplusModX ⋙ RΓplus,
-      IsModuleCechToDerivedGlobalSectionsComparison X 𝒰 τ ∧
-        NatTrans.CommShift τ ℤ := sorry
 
 /- For any chosen comparison `τ` with a witness `hτshift : NatTrans.CommShift τ ℤ`,
 installing `letI := hτshift` recovers the canonical owner formula

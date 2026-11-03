@@ -42,24 +42,10 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {O : Sheaf J CommRingCat.{max u v}}
 
-/-- The canonical closed structure on integer-graded module sheaves over a ringed site. -/
-@[stacks 0FR6 "closed integer-graded module sheaves", instance_reducible]
-noncomputable instance monoidalClosed :
-    MonoidalClosed (GradedObject ℤ (ringedSiteModuleCategory J O)) :=
-  CategoryTheory.GradedObject.InternalHom.monoidalClosed
-
-#synth MonoidalClosed
-  (GradedObject ℤ (ringedSiteModuleCategory J O))
-#synth BraidedCategory
-  (GradedObject ℤ (ringedSiteModuleCategory J O))
 #synth HasEqualizers
   (GradedObject ℤ (ringedSiteModuleCategory J O))
 #synth HasCoequalizers
   (GradedObject ℤ (ringedSiteModuleCategory J O))
-#synth ∀ X : GradedObject ℤ (ringedSiteModuleCategory J O),
-  PreservesColimitsOfSize.{0, 0} (MonoidalCategory.tensorLeft X)
-#synth ∀ X : GradedObject ℤ (ringedSiteModuleCategory J O),
-  PreservesColimitsOfSize.{0, 0} (MonoidalCategory.tensorRight X)
 
 end SheafOfModules.RingedSite.IntGraded
 

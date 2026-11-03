@@ -37,13 +37,5 @@ The open neighbourhood is an open immersion `ι : V ⟶ Y` with
 `Finite (Points (fieldFiber f ybar.toFieldValuedPoint))`. A more general
 version without local Noetherianity, using quasi-finiteness at ordinary
 points over `y`, is Lemma 76.35.2. -/
-@[stacks 0A4W] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_isFinite_openInverseImageTo_of_finite_fieldFiber :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} [IsLocallyNoetherian Y]
-      (f : X ⟶ Y) [Proper f] (ybar : GeometricPoint Y),
-      Finite (Points (fieldFiber f ybar.toFieldValuedPoint)) →
-    ∃ (V : AlgebraicSpace S) (ι : V ⟶ Y) (hι : IsOpenImmersion ι),
-      ybar.image ∈ Set.range (Points.map ι) ∧
-        IsFinite (openInverseImageTo f ι))
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -26,11 +26,4 @@ def IsCrystallineBase (p : ℕ) [Fact (Nat.Prime p)] (γ : DividedPowers I)
     {C : Type v} [CommRing C] (f : A →+* C) : Prop :=
   Ideal.map f I = (⊥ : Ideal C) ∧ IsNilpotent (p : C)
 
-/-- The crystalline-base condition is equivalent to containment of the divided-power ideal in
-the kernel of the structure map together with nilpotence of the chosen prime. -/
-theorem isCrystallineBase_iff (p : ℕ) [Fact (Nat.Prime p)] (γ : DividedPowers I)
-    [Algebra (Localization.AtPrime (Ideal.span ({(p : ℤ)} : Set ℤ))) A]
-    {C : Type v} [CommRing C] (f : A →+* C) :
-    IsCrystallineBase p γ f ↔ I ≤ RingHom.ker f ∧ IsNilpotent (p : C) := sorry
-
 end DividedPowers

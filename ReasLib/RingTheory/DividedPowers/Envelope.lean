@@ -63,16 +63,4 @@ def sequence (E : DividedPowerEnvelope I gamma f J hIJ) :
     ComposableArrows CommRingCat 2 :=
   ComposableArrows.mk₂ (CommRingCat.ofHom E.toD) (CommRingCat.ofHom E.toQuotient)
 
-/-- The composite map of the envelope sequence is the canonical quotient map `B ⟶ B ⧸ J`. -/
-theorem sequence_hom_eq (E : DividedPowerEnvelope I gamma f J hIJ) :
-    E.sequence.hom = CommRingCat.ofHom (Ideal.Quotient.mk J) := sorry
-
-/-- The base compatibility and ideal-containment specifications of an envelope. -/
-theorem base_spec (E : DividedPowerEnvelope I gamma f J hIJ) :
-    (E.base.toRingHom = E.toD.comp f) ∧ (Ideal.map E.toD J ≤ E.D.ideal) := sorry
-
-/-- The quotient-map specification of an envelope. -/
-theorem quotient_spec (E : DividedPowerEnvelope I gamma f J hIJ) :
-    E.toQuotient.comp E.toD = Ideal.Quotient.mk J := sorry
-
 end DividedPowerEnvelope

@@ -41,17 +41,4 @@ def IsCycleOfCurves {X : Scheme.{u}} {n : ℕ}
     (Pairwise fun i j ↦ x i ≠ x j) ∧
     ∀ i, x i ∈ (C i).support ∧ x i ∈ (C (finRotate n i)).support
 
-/-- `IsCycleOfCurves C x` holds exactly when the cycle-size, distinctness,
-integrality, dimension, closed-point, and cyclic-incidence conditions hold. -/
-theorem isCycleOfCurves_iff {X : Scheme.{u}} {n : ℕ}
-    (C : Fin n → X.IdealSheafData) (x : Fin n → X) :
-    IsCycleOfCurves C x ↔
-      2 ≤ n ∧
-        (Pairwise fun i j ↦ C i ≠ C j) ∧
-        (∀ i, IsIntegral (C i).subscheme) ∧
-        (∀ i, topologicalKrullDim (C i).subscheme = 1) ∧
-        (∀ i, x i ∈ closedPoints X) ∧
-        (Pairwise fun i j ↦ x i ≠ x j) ∧
-        ∀ i, x i ∈ (C i).support ∧ x i ∈ (C (finRotate n i)).support := sorry
-
 end AlgebraicGeometry.Scheme

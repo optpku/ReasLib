@@ -19,7 +19,4 @@ variable {C : Type u} [Category.{v} C] [SemigroupalCategory C]
 
 /- Equation (0HAV). The triangle for an explicitly chosen unit of a coherent tensor.
 The source's φ is the inverse associator (associator X unit.obj Y).inv. -/
-@[stacks 0HAV] #check
-  (CategoryTheory.SemigroupalCategory.triangle_stacks : ∀ (unit : Unit C) (X Y : C),
-    (associator X unit.obj Y).inv ≫ whiskerRight (unit.rightUnitor.hom.app X) Y =
-      whiskerLeft X (unit.leftUnitor.hom.app Y))
+

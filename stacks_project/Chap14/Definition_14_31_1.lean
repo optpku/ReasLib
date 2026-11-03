@@ -39,11 +39,6 @@ inclusions. -/
 #check (modelCategoryQuillen.fibration_iff (f := f) : Fibration f ↔ J.rlp f)
 
 /- The generators in `J` are precisely the horn inclusions used in the source definition. -/
-@[stacks 08NU "explicit horn-lifting characterization of Kan fibrations"]
-#check
-  (J.rlp.iff_horn (f := f) :
-    J.rlp f ↔ ∀ (n : ℕ) (i : Fin (n + 2)),
-      HasLiftingProperty (horn (n + 1) i).ι f)
 
 /- Definition 14.31.1 (2): a Kan complex is a fibrant simplicial set, equivalently one whose
 canonical map to the terminal simplicial set is a Kan fibration. -/

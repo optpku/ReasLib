@@ -36,19 +36,6 @@ variable [HasPullbacks C] [HasEqualizers C]
 variable [PreservesLimitsOfShape WalkingCospan u]
 variable [PreservesLimitsOfShape WalkingParallelPair u]
 
-/-- The bundled specialization of the generic inverse-image/direct-image Hom equivalence. -/
-@[stacks 04WK]
-instance homFunctor.isEquivalence
-    [u.IsContinuous J K]
-    {S : StackOver.{uC, vC,
-      max w₀ (max uC (max uD (max vC vD))),
-      max w₁ (max w₀ (max uC (max uD (max vC vD))))} J}
-    (I : StackOver.InverseImage K u S)
-    (T : StackOver.{uD, vD,
-      max w₀ (max uC (max uD (max vC vD))),
-      max w₁ (max w₀ (max uC (max uD (max vC vD))))} K) :
-    (homFunctor I T).IsEquivalence := sorry
-
 end StackOver.InverseImage
 
 end CategoryTheory

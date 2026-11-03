@@ -21,14 +21,9 @@ no dependency on any Chapter 21 file.
 
 /- Lemma 21.22.4 (0GYT): Noetherianity of the stable ideal-power cohomology direct sum identifies
 the inverse-limit topology with the adic topology. -/
-@[stacks 0GYT]
-#check @CategoryTheory.SiteModuleCohomology.IdealPower.Eventual.Site.limitTopology_eq_adic_of_isNoetherian
 
 #check @CategoryTheory.PNatInverseSystem.IdealPower.Family
 #check @CategoryTheory.PNatInverseSystem.IdealPower.Family.fixedTower
-#check @CategoryTheory.PNatInverseSystem.IdealPower.Family.diagonalPresentation
+
 #check @CategoryTheory.PNatInverseSystem.IdealPower.Family.Multiplication
-#check @CategoryTheory.SiteModuleCohomology.IdealPower.Eventual.piece
-#check @CategoryTheory.SiteModuleCohomology.IdealPower.Eventual.mem_piece_iff
-#check @CategoryTheory.SiteModuleCohomology.IdealPower.Eventual.directSum
-#check @CategoryTheory.SiteModuleCohomology.IdealPower.Eventual.Action
+

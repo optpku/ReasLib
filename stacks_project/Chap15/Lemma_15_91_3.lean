@@ -41,14 +41,7 @@ variable (hquot :
 
 /- Lemma 15.91.3 (0BNM): if `R / fR ⟶ R' / fR'` is bijective, the
 displayed map from the two spectra is surjective. -/
-@[stacks 0BNM "surjectivity of the Beauville-Laszlo prime-spectrum cover"]
-#check (coverMap_surjective_of_principalQuotientMap_bijective
-  φ f hquot : Function.Surjective (coverMap φ f))
 
 /- The principal-adic completion supplies the required quotient comparison. -/
-@[stacks 0BNM "principal-adic prime-spectrum cover"]
-#check (coverMap_principalAdicCompletion_surjective f :
-  Function.Surjective
-    (coverMap (algebraMap R (principalAdicCompletion f)) f))
 
 end Lemma_15_91_3

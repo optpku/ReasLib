@@ -27,9 +27,6 @@ owns the maximal-component bridges.
 #check @isClosed_connectedComponent
 
 /- Lemma 5.7.3 (3): a connected subset lies in a unique maximal connected subset. -/
-@[stacks 004T "connected subsets lie in unique connected components"]
-#check @IsConnected.existsUnique_maximalSuperset
 
 /- Lemma 5.7.3 (4): every point lies in a unique maximal connected subset. -/
-@[stacks 004T "every point lies in a unique connected component"]
-#check @existsUnique_maximal_isConnected_containing
+

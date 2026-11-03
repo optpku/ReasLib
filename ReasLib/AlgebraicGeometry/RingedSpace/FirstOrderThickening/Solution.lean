@@ -41,9 +41,6 @@ abbrev bottomShortComplex : ShortComplex S'.Modules :=
       (SheafOfModules.RingedSite.KernelIdeal.map
         (RingedSpace.Hom.commRingSheafPushforwardMap t)))
 
-/-- The bottom kernel short complex is short exact. -/
-theorem bottomShortComplex_shortExact : (bottomShortComplex t).ShortExact := sorry
-
 variable (G : X.Modules) (c : RingedSpace.Hom.idealModule t ⟶ (f _*).obj G)
 
 /-- A solution is a first-order thickening of `X` equipped with a compatible ambient map and
@@ -101,73 +98,11 @@ abbrev topShortComplex (sol : Solution t f G c) : ShortComplex sol.space.Modules
       (SheafOfModules.RingedSite.KernelIdeal.map
         (RingedSpace.Hom.commRingSheafPushforwardMap sol.i)))
 
-/-- The top kernel short complex of a solution is short exact. -/
-theorem topShortComplex_shortExact (sol : Solution t f G c) :
-    (topShortComplex sol).ShortExact := sorry
-
 /-- The morphism of bundled thickenings determined by the maps `f` and `f'`. -/
 def toArrowHom (sol : Solution t f G c) :
     MorphismProperty.Arrow.mk sol.i sol.i_isFirstOrder.toIsThickening ⟶
       Thickening.of t :=
   homMk f sol.f' sol.commutes.symm
-
-/-- The two component squares of the filled short-complex diagram commute. -/
-theorem toHom_comm (sol : Solution t f G c) :
-    ((RingedSpace.Hom.pullbackPushforwardAdjunction sol.f').homEquiv
-        (RingedSpace.Hom.kernelIdealSheaf t) (RingedSpace.Hom.kernelIdealSheaf sol.i)
-        (Hom.idealMap (toArrowHom sol))) ≫
-        ((topShortComplex sol).map (sol.f' _*)).f =
-      (bottomShortComplex t).f ≫
-        SheafOfModules.unitToPushforwardObjUnit
-          (RingedSpace.Hom.toRingCatSheafHom sol.f') ∧
-    SheafOfModules.unitToPushforwardObjUnit
-          (RingedSpace.Hom.toRingCatSheafHom sol.f') ≫
-        ((topShortComplex sol).map (sol.f' _*)).g =
-      (bottomShortComplex t).g ≫
-        ((t _*).map
-            (SheafOfModules.unitToPushforwardObjUnit
-              (RingedSpace.Hom.toRingCatSheafHom f)) ≫
-          (RingedSpace.Hom.pushforwardCompIso f t).inv.app
-            (SheafOfModules.unit X.ringCatSheaf) ≫
-          (eqToIso
-              (congrArg (fun h : X ⟶ S' ↦ RingedSpace.Hom.pushforward h)
-                sol.commutes.symm)).hom.app
-            (SheafOfModules.unit X.ringCatSheaf) ≫
-          (RingedSpace.Hom.pushforwardCompIso sol.i sol.f').hom.app
-            (SheafOfModules.unit X.ringCatSheaf)) := sorry
-
-/-- The filled diagram of a solution as a morphism of short complexes after pushforward. -/
-def toHom (sol : Solution t f G c) :
-    (bottomShortComplex t).Hom ((topShortComplex sol).map (sol.f' _*)) where
-  τ₁ :=
-    (RingedSpace.Hom.pullbackPushforwardAdjunction sol.f').homEquiv
-      (RingedSpace.Hom.kernelIdealSheaf t) (RingedSpace.Hom.kernelIdealSheaf sol.i)
-      (Hom.idealMap (toArrowHom sol))
-  τ₂ :=
-    SheafOfModules.unitToPushforwardObjUnit (RingedSpace.Hom.toRingCatSheafHom sol.f')
-  τ₃ :=
-    (t _*).map
-        (SheafOfModules.unitToPushforwardObjUnit (RingedSpace.Hom.toRingCatSheafHom f)) ≫
-      (RingedSpace.Hom.pushforwardCompIso f t).inv.app
-        (SheafOfModules.unit X.ringCatSheaf) ≫
-      (eqToIso
-          (congrArg (fun h : X ⟶ S' ↦ RingedSpace.Hom.pushforward h)
-            sol.commutes.symm)).hom.app
-        (SheafOfModules.unit X.ringCatSheaf) ≫
-      (RingedSpace.Hom.pushforwardCompIso sol.i sol.f').hom.app
-        (SheafOfModules.unit X.ringCatSheaf)
-  comm₁₂ := (toHom_comm sol).1
-  comm₂₃ := (toHom_comm sol).2
-
-/-- A solution satisfies the first-order, commutativity, and induced-kernel conditions. -/
-theorem spec (sol : Solution t f G c) :
-    IsFirstOrderThickening sol.i ∧
-      sol.i ≫ sol.f' = f ≫ t ∧
-        kernelMap sol ≫ (f _*).map sol.kernelIso.hom = c := sorry
-
-/-- The kernel identification of a solution induces the prescribed map `c`. -/
-theorem induces_c_eq (sol : Solution t f G c) :
-    kernelMap sol ≫ (f _*).map sol.kernelIso.hom = c := sorry
 
 /-- Inverse image of `𝒪_{X'}` along the thickening of a solution. -/
 def inverseImageX' (sol : Solution t f G c) :
@@ -192,13 +127,6 @@ def inverseImageS'IsoComposite (sol : Solution t f G c) :
       (TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ t).hom.base).obj S'.sheaf :=
   (TopCat.Sheaf.pullbackCongr (A := CommRingCat.{u})
     (congrArg (fun k : X ⟶ S' ↦ k.hom.base) sol.commutes)).app S'.sheaf
-
-/-- The conormal sheaf maps to the pulled-back kernel ideal through its square-zero target
-module. -/
-def conormalToIdeal (sol : Solution t f G c) :
-    Hom.conormalSheaf sol.i ⟶ Hom.idealModule sol.i :=
-  @conormalToTargetModule _ _ sol.i sol.i_isFirstOrder ≫
-    @targetModuleToIdealModule _ _ sol.i sol.i_isFirstOrder
 
 end Solution
 

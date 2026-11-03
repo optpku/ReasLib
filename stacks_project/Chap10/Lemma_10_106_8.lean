@@ -22,5 +22,4 @@ Stacks source contract directly.
 
 /- Lemma 10.106.8 (Tag 07DX): a directed colimit of regular local rings along
 local ring homomorphisms is a regular local ring whenever the colimit is Noetherian. -/
-@[stacks 07DX]
-#check @Ring.DirectLimit.isRegularLocalRing
+

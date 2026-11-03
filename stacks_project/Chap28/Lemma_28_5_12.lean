@@ -50,17 +50,9 @@ trivial. -/
 
 /- Lemma 28.5.12 (2): every point of `T` is a specialization of a minimal specialization point
 of `T`. -/
-@[stacks 0G2R] #check
-  (AlgebraicGeometry.Scheme.exists_mem_minimalSpecializationPoints_specializingTo (S := S) :
-    ∀ [AlgebraicGeometry.IsNoetherian S] {T : Set S} {t : S},
-      t ∈ T → ∃ t₀ ∈ S.minimalSpecializationPoints T, t₀ ⤳ t)
 
 /- Lemma 28.5.12 (3): the closure of `T` equals the closure of its minimal specialization
 points. -/
-@[stacks 0G2R] #check
-  (AlgebraicGeometry.Scheme.closure_eq_closure_minimalSpecializationPoints (S := S) :
-    ∀ [AlgebraicGeometry.IsNoetherian S] {T : Set S},
-      closure T = closure (S.minimalSpecializationPoints T))
 
 end
 

@@ -29,36 +29,4 @@ namespace RingHom.Flat
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
   [IsNoetherianRing A] [IsNoetherianRing B]
 
-/-- Preservation of nonzerodivisors and flatness after base change to the total quotient ring
-imply flatness at associated primes of the target and at primes lying over associated primes of
-the source. -/
-theorem overAssociatedPrimes_of_totalQuotientBaseChange
-    (h : nonZeroDivisors A ≤ Submonoid.comap (algebraMap A B) (nonZeroDivisors B) ∧
-      (Algebra.TensorProduct.includeLeft :
-        FractionRing A →ₐ[A] FractionRing A ⊗[A] B).toRingHom.Flat) :
-    (∀ q : PrimeSpectrum B, q.asIdeal ∈ associatedPrimes B B →
-      (algebraMap A (Localization.AtPrime q.asIdeal)).Flat) ∧
-    (∀ q : PrimeSpectrum B, q.asIdeal.under A ∈ associatedPrimes A A →
-      (algebraMap A (Localization.AtPrime q.asIdeal)).Flat) := sorry
-
-/-- Flatness at every associated prime of the target implies that nonzerodivisors of the source
-map to nonzerodivisors of the target. -/
-theorem preservesNonZeroDivisors_of_atAssociatedPrimes
-    (h : ∀ q : PrimeSpectrum B, q.asIdeal ∈ associatedPrimes B B →
-      (algebraMap A (Localization.AtPrime q.asIdeal)).Flat) :
-    nonZeroDivisors A ≤ Submonoid.comap (algebraMap A B) (nonZeroDivisors B) := sorry
-
-/-- If going up holds, preservation of nonzerodivisors together with total-quotient-ring
-base-change flatness is equivalent to flatness at associated primes of the target and at primes
-lying over associated primes of the source. -/
-theorem totalQuotientBaseChange_iff_overAssociatedPrimes_of_goingUp
-    (h_goingUp : SpecializingMap (PrimeSpectrum.comap (algebraMap A B))) :
-    (nonZeroDivisors A ≤ Submonoid.comap (algebraMap A B) (nonZeroDivisors B) ∧
-      (Algebra.TensorProduct.includeLeft :
-        FractionRing A →ₐ[A] FractionRing A ⊗[A] B).toRingHom.Flat) ↔
-    (∀ q : PrimeSpectrum B, q.asIdeal ∈ associatedPrimes B B →
-        (algebraMap A (Localization.AtPrime q.asIdeal)).Flat) ∧
-      (∀ q : PrimeSpectrum B, q.asIdeal.under A ∈ associatedPrimes A A →
-        (algebraMap A (Localization.AtPrime q.asIdeal)).Flat) := sorry
-
 end RingHom.Flat

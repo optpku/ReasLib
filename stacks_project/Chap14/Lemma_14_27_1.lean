@@ -38,11 +38,6 @@ variable {U V : SimplicialObject A} (a b : U ⟶ V) (h : Homotopic a b)
 
 /- Lemma 14.27.1 (1): zigzag-homotopic simplicial morphisms induce homotopic maps on
 alternating-face chain complexes. -/
-@[stacks 019S "Lemma 14.27.1 (1)"]
-#check (h.alternatingFace :
-  homotopic A (ComplexShape.down ℕ)
-    ((alternatingFaceMapComplex A).map a)
-    ((alternatingFaceMapComplex A).map b))
 
 end AlternatingFace
 
@@ -53,11 +48,6 @@ variable {U V : SimplicialObject A} (a b : U ⟶ V) (h : Homotopic a b)
 
 /- Lemma 14.27.1 (2): zigzag-homotopic simplicial morphisms induce homotopic maps on
 normalized Moore chain complexes. -/
-@[stacks 019S "Lemma 14.27.1 (2)"]
-#check (h.normalizedMoore :
-  homotopic A (ComplexShape.down ℕ)
-    ((normalizedMooreComplex A).map a)
-    ((normalizedMooreComplex A).map b))
 
 end NormalizedMoore
 

@@ -35,10 +35,6 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f]
   [LocallyOfFiniteType f]
 variable [HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u}]
 
-#check (AlgebraicGeometry.Scheme.Etale.lowerShriek_isLocallyTorsion f :
-  ∀ (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}),
-    IsLocallyTorsion F → IsLocallyTorsion ((lowerShriek f).obj F))
-
 end Sheaf
 
 section Derived
@@ -65,11 +61,6 @@ schemes. Let `Λ` be a ring. The functor
 Lemma 63.7.1 sends complexes with torsion cohomology sheaves to complexes
 with torsion cohomology sheaves. This is immediate from the description of
 the stalks of `f_!`, see Lemma 63.4.5. -/
-@[stacks 0GJX] #check
-  (AlgebraicGeometry.Scheme.Etale.lowerShriekModuleDerived_etaleDerivedIsTorsion f Λ :
-    ∀ (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))),
-      etaleDerivedIsTorsion K →
-        etaleDerivedIsTorsion ((lowerShriekModuleDerived f Λ).obj K))
 
 end Derived
 

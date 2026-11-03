@@ -38,53 +38,8 @@ noncomputable abbrev fiberModule (f : X ⟶ S) (F : X.Modules) (s : S) :
     (f.fiber s).Modules :=
   (Modules.pullback (f.fiberι s)).obj F
 
-/-- The fibre module `F_s` is the pullback of `F` along the fibre inclusion. -/
-theorem fiberModule_def (f : X ⟶ S) (F : X.Modules) (s : S) :
-    f.fiberModule F s = (Modules.pullback (f.fiberι s)).obj F := sorry
-
 /-- The fibrewise bound `dim(Supp(F_s)) ≤ r` on a module. -/
 def fiberModuleSupportDimensionLE (f : X ⟶ S) (F : X.Modules) (r : ℕ) : Prop :=
   ∀ s : S, Modules.fiberSupportDimension f F s ≤ (r : WithBot ℕ∞)
-
-/-- The fibrewise support-dimension bound is a bound on the topological Krull
-dimension of the support of the fibre module. -/
-theorem fiberModuleSupportDimensionLE_def (f : X ⟶ S) (F : X.Modules) (r : ℕ) :
-    f.fiberModuleSupportDimensionLE F r ↔
-      ∀ s : S,
-        topologicalKrullDim (Modules.moduleSupport (f.fiberModule F s)) ≤
-          (r : WithBot ℕ∞) := sorry
-
-/-- The pullback of a quasi-coherent finite-type module to a fibre of a locally
-finite-type morphism is coherent. -/
-instance instIsCoherentFiberModule (f : X ⟶ S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (s : S) :
-    (f.fiberModule F s).IsCoherent := sorry
-
-/-- The family of `r`-cycles on fibres of `X/S` associated to a quasi-coherent
-finite-type module of fibrewise support dimension at most `r`. -/
-noncomputable def moduleFiberCycleFamily (f : X ⟶ S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (r : ℕ)
-    (hF : f.fiberModuleSupportDimensionLE F r) :
-    f.FiberCycleFamily (r : ℤ) :=
-  fun s ↦ Modules.relativeAssociatedCycle (f.fiberToSpecResidueField s)
-    (fun _ ↦ 0) (f.fiberModule F s) (r : ℤ)
-
-/-- Evaluating the associated fibrewise cycle family recovers the relative
-associated cycle of the fibre module. -/
-theorem moduleFiberCycleFamily_apply (f : X ⟶ S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (r : ℕ)
-    (hF : f.fiberModuleSupportDimensionLE F r) (s : S) :
-    moduleFiberCycleFamily f F r hF s =
-      Modules.relativeAssociatedCycle (f.fiberToSpecResidueField s) (fun _ ↦ 0)
-        (f.fiberModule F s) (r : ℤ) := sorry
-
-/-- The associated fibrewise cycle family is `([F_s]_r)_{s ∈ S}`, where `F_s` is
-the pullback of `F` to the fibre `X_s`. -/
-theorem moduleFiberCycleFamily_spec (f : X ⟶ S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (r : ℕ)
-    (hF : f.fiberModuleSupportDimensionLE F r) (s : S) :
-    moduleFiberCycleFamily f F r hF s =
-      Modules.relativeAssociatedCycle (f.fiberToSpecResidueField s) (fun _ ↦ 0)
-        ((Modules.pullback (f.fiberι s)).obj F) (r : ℤ) := sorry
 
 end AlgebraicGeometry.Scheme.Hom

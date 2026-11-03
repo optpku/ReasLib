@@ -22,8 +22,5 @@ variable (X : Scheme.{u})
 
 /- Lemma 36.3.1: for a scheme `X`, the category `D_QCoh(𝒪_X)` has arbitrary
 coproducts indexed by types in the fixed ambient universe. -/
-@[stacks 08DT] #check
-  (AlgebraicGeometry.Scheme.DerivedQCoh.hasCoproducts X :
-    HasCoproducts.{u} (DerivedQCoh X))
 
 end AlgebraicGeometry.Scheme.DerivedQCoh

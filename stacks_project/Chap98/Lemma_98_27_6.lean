@@ -28,10 +28,4 @@ universe u
 finite type over `S` and there is a functorial bijection
 `σ.functor V = Mor_S(V, X)` on locally Noetherian schemes `V` over `S`, then
 `X` is a solution. -/
-@[stacks 0GHC] #check
-  (AlgebraicGeometry.AlgebraicSpace.ContractionSituation.nonempty_solutionFor_of_natIso :
-    ∀ {S : Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
-      (σ : ContractionSituation S) (X : AlgebraicSpace S)
-      [AlgebraicSpace.LocallyOfFiniteType (SchemeRealization.toBase X)]
-      (e : σ.functor ≅ homOnLocallyNoetherian X),
-      Nonempty (ContractionSituation.SolutionFor σ X))
+

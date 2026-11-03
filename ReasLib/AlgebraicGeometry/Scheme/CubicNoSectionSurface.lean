@@ -60,8 +60,4 @@ abbrev totalSpace : Scheme :=
 def π : totalSpace ⟶ base :=
   Spec.map (CommRingCat.ofHom (algebraMap BaseRing coordinateRing))
 
-/-- No nonempty open of `base` admits a section of the projection `π`. -/
-theorem not_exists_nonempty_open_section :
-    ¬ ∃ (U : base.Opens), Nonempty U ∧ ∃ σ : U.toScheme ⟶ totalSpace, σ ≫ π = U.ι := sorry
-
 end AlgebraicGeometry.CubicNoSectionSurface

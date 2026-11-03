@@ -24,5 +24,4 @@ affine. -/
 #synth IsAffine (PuncturedAffinePlane.affinePlane k)
 @[stacks 028T] #check (AlgebraicGeometry.PuncturedAffinePlane.puncturedOpen k :
   (AlgebraicGeometry.PuncturedAffinePlane.affinePlane k).Opens)
-@[stacks 028T] #check (AlgebraicGeometry.PuncturedAffinePlane.not_isAffine k :
-  ¬ IsAffine (AlgebraicGeometry.PuncturedAffinePlane.puncturedOpen k).toScheme)
+

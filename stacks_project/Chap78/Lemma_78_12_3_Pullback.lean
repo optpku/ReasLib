@@ -17,4 +17,3 @@ universe u
 variable {S : Scheme.{u}} {B : AlgebraicSpace S}
 variable {G H : GroupoidAlgebraicSpace B} (f : GroupoidAlgebraicSpace.Hom G H)
 
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.QCoh.pullback f : H.QCoh ⥤ G.QCoh)

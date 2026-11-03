@@ -23,7 +23,5 @@ records its source contract.
 /- Lemma 10.57.6: a homogeneous ideal contained in the irrelevant ideal and not contained in
 any of finitely many homogeneous prime ideals contains a positive-degree homogeneous element
 avoiding all of them. -/
-@[stacks 00JS]
-#check @HomogeneousIdeal.exists_posDegree_mem_avoid_primes
 
 end

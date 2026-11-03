@@ -40,14 +40,4 @@ def idIso : derivedRestrictionOfScalars.{u, v} (RingHom.id R) ≅
     𝟭 (DerivedCategory (ModuleCat.{max u v} R)) :=
   idIsoOfEq (RingHom.id R) rfl
 
-/-- The identity comparison on a localized complex is induced by the
-underived identity restriction comparison. -/
-theorem idIsoOfEq_hom_app_Q (σ : R →+* R) (hσ : σ = RingHom.id R)
-    (K : CochainComplex (ModuleCat.{max u v} R) ℤ) :
-    (idIsoOfEq σ hσ).hom.app (DerivedCategory.Q.obj K) =
-      (ModuleCat.restrictScalars σ).mapDerivedCategoryFactors.hom.app K ≫
-        (Functor.isoWhiskerRight
-          (NatIso.mapHomologicalComplex (ModuleCat.restrictScalarsId' σ hσ) (up ℤ))
-            DerivedCategory.Q ≪≫ Functor.leftUnitor DerivedCategory.Q).hom.app K := sorry
-
 end CategoryTheory.ModuleCat.DerivedRestriction

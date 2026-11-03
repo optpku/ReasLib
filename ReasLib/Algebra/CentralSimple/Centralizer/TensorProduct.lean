@@ -125,44 +125,6 @@ end TensorProductSimplicity
 
 variable [IsSimpleRing B] [Algebra.IsCentral k B]
 
-/-- The tensor product of the simple central algebra `B` with its
-centralizer in `A` is simple. -/
-private theorem centralizer_tensorProduct_isSimpleRing :
-    IsSimpleRing (B ⊗[k] C) := by
-  -- The source proof first makes the tensor-product domain simple using the finite-central tensor
-  -- product criterion.
-  letI : IsSimpleRing C := B.isSimpleRing_centralizer A
-  exact tensorProduct_isSimple_of_finite_central_left_factor (k := k) (A' := C)
-
-/-- The tensor product `B ⊗[k] C_A(B)` has the same `k`-dimension as
-`A`. -/
-private theorem centralizer_tensorProduct_finrank_eq :
-    Module.finrank k (B ⊗[k] C) = Module.finrank k A := by
-  -- Rewrite the tensor-product dimension and then insert Theorem 11.7.1.
-  calc
-    Module.finrank k (B ⊗[k] C) = Module.finrank k B * Module.finrank k C := by
-      rw [Module.finrank_tensorProduct]
-    _ = Module.finrank k A := by
-      simpa using (B.finrank_centralizer A).symm
-
-/-- The canonical multiplication map from `B ⊗[k] C_A(B)` onto `A` is
-surjective. -/
-private theorem centralizer_tensorProduct_surjective :
-    Function.Surjective
-      (lift B.val (centralizer k (B : Set A)).val (centralizer_commutes A B)) := by
-  let μ : B ⊗[k] C →ₐ[k] A :=
-    lift B.val (centralizer k (B : Set A)).val (centralizer_commutes A B)
-  let f : (B ⊗[k] C) →ₗ[k] A := μ.toLinearMap
-  haveI : IsSimpleRing (B ⊗[k] C) := centralizer_tensorProduct_isSimpleRing A B
-  have h_inj : Function.Injective f := by
-    -- Simplicity of the source forces the multiplication map to be injective.
-    exact RingHom.injective μ.toRingHom
-  have h_finrank : Module.finrank k (B ⊗[k] C) = Module.finrank k A := by
-    -- The dimension comparison is exactly the centralizer dimension formula.
-    exact centralizer_tensorProduct_finrank_eq A B
-  -- Equal finite dimensions upgrade injectivity of the linear map to surjectivity.
-  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank h_finrank).mp h_inj
-
 /- Domain sampling for Lemma 11.7.2.
 - primary domain: tensor products of central simple algebras and centralizers of subalgebras;
 - inspected owner declarations:
@@ -187,40 +149,6 @@ equivalence `B ⊗[k] C_A(B) ≃ₐ[k] A`, while the core owner map is the canon
 -- `[A : k] = [B : k] [C_A(B) : k]`, while Lemma 11.4.7 shows that `B ⊗[k] C_A(B)` is simple
 -- because `B` is central simple over `k`. The canonical multiplication map is therefore injective,
 -- and the dimension equality forces surjectivity.
-/-- The canonical multiplication map
-`B ⊗[k] Subalgebra.centralizer k (B : Set A) →ₐ[k] A` is bijective. -/
-@[stacks 074U]
-theorem centralizer_tensorProduct_bijective :
-    Function.Bijective
-      (lift B.val (centralizer k (B : Set A)).val (centralizer_commutes A B)) := by
-  have h_inj :
-      Function.Injective
-        (lift B.val (centralizer k (B : Set A)).val (centralizer_commutes A B)) := by
-    -- The domain is simple, so the canonical multiplication map has zero kernel.
-    letI : IsSimpleRing (B ⊗[k] C) := centralizer_tensorProduct_isSimpleRing A B
-    exact RingHom.injective _
-  have h_surj :
-      Function.Surjective
-        (lift B.val (centralizer k (B : Set A)).val (centralizer_commutes A B)) := by
-    -- Route correction: follow the source proof through equal dimensions, not a double-centralizer
-    -- detour.
-    exact centralizer_tensorProduct_surjective A B
-  exact ⟨h_inj, h_surj⟩
-
-/-- If `A` is a finite central simple `k`-algebra and `B` is a simple central
-`k`-subalgebra of `A`, then the canonical multiplication map identifies
-`B ⊗[k] Subalgebra.centralizer k (B : Set A)` with `A`. -/
-@[stacks 074U, no_expose]
-noncomputable def centralizer_tensorProduct_algEquiv :
-    B ⊗[k] C ≃ₐ[k] A :=
-  AlgEquiv.ofBijective
-    (lift B.val (centralizer k (B : Set A)).val (centralizer_commutes A B))
-    (centralizer_tensorProduct_bijective A B)
-
-@[simp]
-theorem centralizer_tensorProduct_algEquiv_tmul (b : B) (c : C) :
-    centralizer_tensorProduct_algEquiv A B (b ⊗ₜ[k] c) = (b : A) * c := by
-  simp [centralizer_tensorProduct_algEquiv]
 
 end
 

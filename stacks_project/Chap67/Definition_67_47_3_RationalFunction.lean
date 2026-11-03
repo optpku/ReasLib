@@ -12,5 +12,3 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RationalFunction.Basic
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.RationalFunction :
-  {S : AlgebraicGeometry.Scheme.{u}} → AlgebraicGeometry.AlgebraicSpace S → Type (u + 1))

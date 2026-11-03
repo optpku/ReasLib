@@ -34,21 +34,5 @@ variable [((smallEtalePullback j).sheafPushforwardContinuous AddCommGrpCat.{u}
     X.smallEtaleTopology U.smallEtaleTopology).IsRightAdjoint]
 
 /- Proposition 59.70.3 -/
-@[stacks 03S5] #check
-  (AlgebraicGeometry.Scheme.abelianExtensionByZero_stalkIso j :
-    ∀ (F : Sheaf U.smallEtaleTopology AddCommGrpCat.{u})
-      (xbar : GeometricPoint X)
-      [∀ u : GeometricPoint.Fiber j xbar,
-        InitiallySmall
-          ((smallEtalePullback j ⋙
-            (GeometricPoint.toSmallEtalePoint u.point).fiber).Elements)],
-      IsIso (abelianExtensionByZero_stalkComparison j F xbar))
-
-#check
-  (abelianExtensionByZero_exact j :
-    exactFunctor
-      (Sheaf U.smallEtaleTopology AddCommGrpCat.{u})
-      (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})
-      (abelianExtensionByZero j))
 
 end AlgebraicGeometry.Scheme

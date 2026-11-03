@@ -26,15 +26,4 @@ section
 
 variable {R : Type u} [Ring R]
 
-/-- Lemma 10.75.3 support: if the rows of `A` resolve `R(A)_•`, then the canonical map from
-`Tot(A)` to `R(A)_•` is a quasi-isomorphism. -/
-@[stacks 00M1 "row comparison quasi-isomorphism"]
-theorem totalToRowCokernel_quasiIso
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ))
-    (hrows : RowsResolve A) :
-    QuasiIso (totalToRowCokernel A) := sorry
-
-@[stacks 00M1 "row comparison quasi-isomorphism"]
-#check @totalToRowCokernel_quasiIso
-
 end

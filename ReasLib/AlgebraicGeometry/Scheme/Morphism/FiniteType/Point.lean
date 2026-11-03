@@ -97,80 +97,9 @@ theorem hasClosedImageWithFiniteResidueExtensionOnAffineOpen_iff
               HasFiniteResidueFieldExtension g :=
   Iff.rfl
 
-/-- A field-valued point is of finite type if and only if it is locally of finite type. -/
-theorem finiteType_iff_locallyOfFiniteType
-    (f : Spec (CommRingCat.of k) ⟶ S) :
-    FiniteType f ↔ LocallyOfFiniteType f := sorry
-
-/-- A field-valued point is locally of finite type if and only if it has a finite coordinate-ring
-map on an affine open. -/
-theorem locallyOfFiniteType_iff_finiteCoordinateRingMapOnAffineOpen
-    (f : Spec (CommRingCat.of k) ⟶ S) :
-    LocallyOfFiniteType f ↔ HasFiniteCoordinateRingMapOnAffineOpen f := sorry
-
-/-- A field-valued point has a finite coordinate-ring map on an affine open if and only if it has
-closed image with finite residue extension on an affine open. -/
-theorem finiteCoordinateRingMap_iff_closedImageFiniteResidueExtension
-    (f : Spec (CommRingCat.of k) ⟶ S) :
-    HasFiniteCoordinateRingMapOnAffineOpen f ↔
-      HasClosedImageWithFiniteResidueExtensionOnAffineOpen f := sorry
-
-/-- A field-valued point is locally of finite type if and only if it is of finite type at the
-unique closed point of its source. -/
-theorem locallyOfFiniteType_iff_finiteTypeAt_closedPoint
-    (f : Spec (CommRingCat.of k) ⟶ S) :
-    LocallyOfFiniteType f ↔ f.FiniteTypeAt (IsLocalRing.closedPoint k) := sorry
-
-/-- A field-valued point has closed image with finite residue extension on an affine open if and
-only if its image is a finite-type point and its residue-field extension is finite. -/
-theorem closedImageFiniteResidueExtensionOnAffineOpen_iff_imageFiniteTypePoint
-    (f : Spec (CommRingCat.of k) ⟶ S) :
-    HasClosedImageWithFiniteResidueExtensionOnAffineOpen f ↔
-      IsFiniteTypePoint (closedPointImage f) ∧ HasFiniteResidueFieldExtension f := sorry
-
-/-- A field-valued point is of finite type if and only if its image is a finite-type point and its
-residue-field extension is finite. -/
-theorem finiteType_iff_imageFiniteTypePoint
-    (f : Spec (CommRingCat.of k) ⟶ S) :
-    FiniteType f ↔
-      IsFiniteTypePoint (closedPointImage f) ∧ HasFiniteResidueFieldExtension f := sorry
-
-/-- For a field-valued point, finite type, local finite type, finite affine coordinate-ring map,
-and closed affine image with finite residue extension are equivalent. -/
-theorem finiteType_tfae
-    (f : Spec (CommRingCat.of k) ⟶ S) :
-    List.TFAE [
-      FiniteType f,
-      LocallyOfFiniteType f,
-      HasFiniteCoordinateRingMapOnAffineOpen f,
-      HasClosedImageWithFiniteResidueExtensionOnAffineOpen f] := sorry
-
 end Scheme.Hom.FieldValuedPoint
 
-/-- The finite-type points of a scheme are the images of the closed points of its open
-subschemes. -/
-theorem finiteTypePoints_eq_iUnion_image_closedPoints_open (S : Scheme.{u}) :
-    finiteTypePoints S =
-      ⋃ U : S.Opens, (Subtype.val '' closedPoints U : Set S) := sorry
-
-/-- The finite-type points of a scheme are the images of the closed points of its affine open
-subschemes. -/
-theorem finiteTypePoints_eq_iUnion_image_closedPoints_affineOpen (S : Scheme.{u}) :
-    finiteTypePoints S =
-      ⋃ U : S.affineOpens, (Subtype.val '' closedPoints U.1 : Set S) := sorry
-
 namespace LocallyOfFiniteType
-
-/-- A locally finite type morphism maps finite-type points to finite-type points. -/
-theorem image_finiteTypePoints_subset
-    {T S : Scheme.{u}} (f : T ⟶ S) [LocallyOfFiniteType f] :
-    f '' finiteTypePoints T ⊆ finiteTypePoints S := sorry
-
-/-- A surjective locally finite type morphism maps the finite-type points of its source onto the
-finite-type points of its target. -/
-theorem image_finiteTypePoints_eq_of_surjective
-    {T S : Scheme.{u}} (f : T ⟶ S) [LocallyOfFiniteType f] [Surjective f] :
-    f '' finiteTypePoints T = finiteTypePoints S := sorry
 
 end LocallyOfFiniteType
 

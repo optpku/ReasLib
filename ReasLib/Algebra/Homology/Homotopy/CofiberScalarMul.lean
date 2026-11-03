@@ -34,16 +34,4 @@ namespace ChainComplex.homotopyCofiber
 
 variable {R : Type u} [CommRing R]
 
-/-- Lemma 15.28.9 (062A): for a chain complex `A` of `R`-modules and `f g : R`, the homotopy
-cofiber of multiplication by `f * g` is homotopy equivalent to the cofiber of some map from the
-degree-one shift of the `f`-cofiber to the `g`-cofiber. -/
-@[stacks 062A "homotopy cofiber of a product scalar"]
-theorem exists_homotopyEquiv_smul_mul (A : ChainComplex (ModuleCat R) ℤ) (f g : R) :
-    ∃ α : (HomologicalComplex.homotopyCofiber (f • 𝟙 A))⟦(1 : ℤ)⟧ ⟶
-        HomologicalComplex.homotopyCofiber (g • 𝟙 A),
-      Nonempty
-        (HomotopyEquiv
-          (HomologicalComplex.homotopyCofiber ((f * g) • 𝟙 A))
-          (HomologicalComplex.homotopyCofiber α)) := sorry
-
 end ChainComplex.homotopyCofiber

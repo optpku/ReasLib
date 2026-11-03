@@ -30,24 +30,6 @@ namespace FiberedCategoryOver.Inertia
 
 variable {C : Type u} [Category.{v} C]
 
-variable (C) in
-/-- Forgetting the automorphism is a strong transformation from the fibred-inertia
-pseudofunctor to the identity pseudofunctor. -/
-@[stacks 042H "cartesian inertia forgetful strong transformation"]
-def forget.strongTrans :
-    Pseudofunctor.StrongTrans
-      ((pseudofunctor C) :
-        Pseudofunctor
-          (FiberedCategoryOver.{u, v, max w vS, vS} C)
-          (FiberedCategoryOver.{u, v, max w vS, vS} C))
-      (Pseudofunctor.id
-        (FiberedCategoryOver.{u, v, max w vS, vS} C)) :=
-  Bicategory.LocallyInducedBicategory.StrongTrans.toId
-    (objectLift.{u, v, vS, max w vS} C)
-    objectLift.map_mem
-    (objectLift.forget.strongTrans.{u, v, vS, w} C)
-    (objectLift.forget.strongTrans.app_mem.{u, v, vS, w})
-
 end FiberedCategoryOver.Inertia
 
 end CategoryTheory

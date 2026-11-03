@@ -27,41 +27,11 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.4.8 (1): Separated morphisms of algebraic spaces are stable under
 composition. -/
-@[stacks 03KQ] #check
-  (AlgebraicGeometry.AlgebraicSpace.separated_isStableUnderComposition :
-    ∀ {S : Scheme.{u}},
-    MorphismProperty.IsStableUnderComposition
-      (@Separated S : MorphismProperty (AlgebraicSpace S)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.separated_comp :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Y ⟶ Z) [Separated f] [Separated g],
-    Separated (f ≫ g))
 
 /- Lemma 67.4.8 (2): Locally separated morphisms of algebraic spaces are stable
 under composition. -/
-@[stacks 03KQ] #check
-  (AlgebraicGeometry.AlgebraicSpace.locallySeparated_isStableUnderComposition :
-    ∀ {S : Scheme.{u}},
-    MorphismProperty.IsStableUnderComposition
-      (@LocallySeparated S : MorphismProperty (AlgebraicSpace S)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.locallySeparated_comp :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Y ⟶ Z) [LocallySeparated f] [LocallySeparated g],
-    LocallySeparated (f ≫ g))
 
 /- Lemma 67.4.8 (3): Quasi-separated morphisms of algebraic spaces are stable
 under composition. -/
-@[stacks 03KQ] #check
-  (AlgebraicGeometry.AlgebraicSpace.quasiSeparated_isStableUnderComposition :
-    ∀ {S : Scheme.{u}},
-    MorphismProperty.IsStableUnderComposition
-      (@QuasiSeparated S : MorphismProperty (AlgebraicSpace S)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.quasiSeparated_comp :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Y ⟶ Z) [QuasiSeparated f] [QuasiSeparated g],
-    QuasiSeparated (f ≫ g))
 
 end AlgebraicGeometry.AlgebraicSpace

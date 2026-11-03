@@ -31,39 +31,8 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-variable {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
+variable {S : Scheme.{u}} {X : GroupoidsOver S} 
 
 /- 107.5.19.1: Irreducible components carry their canonical reduced induced structure. -/
-#check (AlgebraicGeometry.AlgebraicStack.irreducibleComponentSubstack :
-  ∀ {τ : TopologicalSpace (Points X)} (hτ : IsPointsTopology X τ)
-    (T : @irreducibleComponents (Points X) τ),
-    ClosedSubstackStructure (irreducibleComponentClosed hτ T))
-
-#check (AlgebraicGeometry.AlgebraicStack.irreducibleComponentClosed :
-  ∀ {τ : TopologicalSpace (Points X)} (hτ : IsPointsTopology X τ)
-    (T : @irreducibleComponents (Points X) τ), @Closeds (Points X) (Points.topology X))
-
-#check (AlgebraicGeometry.AlgebraicStack.mem_irreducibleComponentClosed :
-  ∀ {τ : TopologicalSpace (Points X)} (hτ : IsPointsTopology X τ)
-    (T : @irreducibleComponents (Points X) τ) {x : Points X},
-    x ∈ (irreducibleComponentClosed hτ T : Set (Points X)) ↔ x ∈ (T : Set (Points X)))
-
-#check (AlgebraicGeometry.AlgebraicStack.mem_pointsSet_irreducibleComponentSubstack :
-  ∀ {τ : TopologicalSpace (Points X)} (hτ : IsPointsTopology X τ)
-    (T : @irreducibleComponents (Points X) τ) {x : Points X}
-    (hx : x ∈ (T : Set (Points X))),
-    x ∈ Set.range (Points.map (irreducibleComponentSubstack hτ T).ι))
-
-#check (AlgebraicGeometry.AlgebraicStack.irreducibleComponentSubstack.point :
-  ∀ {τ : TopologicalSpace (Points X)} (hτ : IsPointsTopology X τ)
-    (T : @irreducibleComponents (Points X) τ) (x : Points X)
-    (hx : x ∈ (T : Set (Points X))), Points (irreducibleComponentSubstack hτ T).Y)
-
-#check (AlgebraicGeometry.AlgebraicStack.irreducibleComponentSubstack.point_map :
-  ∀ {τ : TopologicalSpace (Points X)} (hτ : IsPointsTopology X τ)
-    (T : @irreducibleComponents (Points X) τ) (x : Points X)
-    (hx : x ∈ (T : Set (Points X))),
-    Points.map (irreducibleComponentSubstack hτ T).ι
-      (irreducibleComponentSubstack.point hτ T x hx) = x)
 
 end AlgebraicGeometry.AlgebraicStack

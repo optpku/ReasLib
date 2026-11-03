@@ -78,9 +78,6 @@ abbrev fromSource (F : Projective f) : M →ₗ[R] F.mid := F.base.fromSource
 @[stacks 0G90 "target map of a projective factorisation"]
 abbrev toTarget (F : Projective f) : F.mid →ₗ[R] N := F.base.toTarget
 
-/-- The triangle equation of a projective factorisation. -/
-theorem factor (F : Projective f) : F.toTarget.comp F.fromSource = f := sorry
-
 end Projective
 
 namespace Free
@@ -112,9 +109,6 @@ abbrev fromSource (F : Free f) : M →ₗ[R] F.mid := F.base.fromSource
 @[stacks 0G90 "target map of a free factorisation"]
 abbrev toTarget (F : Free f) : F.mid →ₗ[R] N := F.base.toTarget
 
-/-- The triangle equation of a free factorisation. -/
-theorem factor (F : Free f) : F.toTarget.comp F.fromSource = f := sorry
-
 /-- Forget freeness while retaining the induced projective factorisation. -/
 @[stacks 0G90 "free factorisation as a projective factorisation"]
 def toProjective (F : Free f) : Projective f where
@@ -135,52 +129,6 @@ abbrev FactorsThroughProjective (f : M →ₗ[R] N) : Prop :=
 abbrev FactorsThroughFree (f : M →ₗ[R] N) : Prop :=
   Nonempty (Factorisation.Free f)
 
-/-- The zero map factors through a projective module. -/
-theorem factorsThroughProjective_zero :
-    FactorsThroughProjective (0 : M →ₗ[R] N) := sorry
-
-/-- Every map with projective source factors through a projective module. -/
-theorem FactorsThroughProjective.of_projective_source (f : M →ₗ[R] N)
-    [Module.Projective R M] : f.FactorsThroughProjective := sorry
-
-/-- Every map with projective target factors through a projective module. -/
-theorem FactorsThroughProjective.of_projective_target (f : M →ₗ[R] N)
-    [Module.Projective R N] : f.FactorsThroughProjective := sorry
-
-/-- Projective-factor maps are closed under addition. -/
-theorem FactorsThroughProjective.add {f g : M →ₗ[R] N}
-    (hf : f.FactorsThroughProjective) (hg : g.FactorsThroughProjective) :
-    (f + g).FactorsThroughProjective := sorry
-
-/-- A free factorisation is a projective factorisation. -/
-theorem FactorsThroughFree.projective {f : M →ₗ[R] N}
-    (hf : f.FactorsThroughFree) : f.FactorsThroughProjective := sorry
-
-/-- A projective factorisation can be refined to a free factorisation. -/
-theorem FactorsThroughProjective.free {f : M →ₗ[R] N}
-    (hf : f.FactorsThroughProjective) : f.FactorsThroughFree := sorry
-
-/-- Factorisation through a projective module is equivalent to factorisation through a free module. -/
-@[stacks 0G90 "(1), projective versus free factorisation"]
-theorem FactorsThroughProjective.iff_free (f : M →ₗ[R] N) :
-    f.FactorsThroughProjective ↔ f.FactorsThroughFree := sorry
-
-/-- Projective factorisation is stable under precomposition. -/
-theorem FactorsThroughProjective.precomp {f : M →ₗ[R] N}
-    (hf : f.FactorsThroughProjective) (g : M' →ₗ[R] M) :
-    (f.comp g).FactorsThroughProjective := sorry
-
-/-- Projective factorisation is stable under postcomposition. -/
-theorem FactorsThroughProjective.postcomp {f : M →ₗ[R] N}
-    (hf : f.FactorsThroughProjective) (g : N →ₗ[R] N') :
-    (g.comp f).FactorsThroughProjective := sorry
-
-/-- Arbitrary pre- and postcomposition preserve projective factorisation. -/
-@[stacks 0G90 "(3), composition stability"]
-theorem FactorsThroughProjective.comp {f : M →ₗ[R] N}
-    (hf : f.FactorsThroughProjective) (g : M' →ₗ[R] M) (h : N →ₗ[R] N') :
-    (h.comp (f.comp g)).FactorsThroughProjective := sorry
-
 end Semiring
 
 section CommSemiring
@@ -188,22 +136,6 @@ section CommSemiring
 variable {R : Type u} [CommSemiring R]
 variable {M : Type v} [AddCommMonoid M] [Module R M]
 variable {N : Type w} [AddCommMonoid N] [Module R N]
-
-/-- Projective-factor maps are closed under scalar multiplication. -/
-theorem FactorsThroughProjective.smul (r : R) {f : M →ₗ[R] N}
-    (hf : f.FactorsThroughProjective) : (r • f).FactorsThroughProjective := sorry
-
-/-- The submodule of linear maps which factor through a projective module. -/
-@[stacks 0G90 "(2), projective-factor submodule"]
-def projectiveFactors : Submodule R (M →ₗ[R] N) where
-  carrier := FactorsThroughProjective
-  zero_mem' := factorsThroughProjective_zero
-  add_mem' := FactorsThroughProjective.add
-  smul_mem' := FactorsThroughProjective.smul
-
-/-- Membership in `projectiveFactors` is factorisation through a projective module. -/
-theorem mem_projectiveFactors (f : M →ₗ[R] N) :
-    f ∈ projectiveFactors (R := R) (M := M) (N := N) ↔ f.FactorsThroughProjective := sorry
 
 end CommSemiring
 

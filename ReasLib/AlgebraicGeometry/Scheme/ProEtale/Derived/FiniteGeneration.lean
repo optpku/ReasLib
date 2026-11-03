@@ -65,26 +65,5 @@ variable [WellPowered
 variable [∀ U : X.ProEt, HasWeakSheafify ((topology X).over U) (ModuleCat.{w} Λ)]
 
 -- The public type uses only the private proof of canonical colimit existence.
-set_option backward.privateInPublic true in
-/-- On a weakly contractible affine scheme, a derived-complete sheaf of modules
-over a Noetherian ring whose reduction modulo an ideal is locally constant of
-finite type is an epimorphic image of a finite coproduct of completed constant
-coefficient sheaves. -/
-theorem exists_epi_from_lambdaHat
-    [IsAffine X] [IsNoetherianRing Λ]
-    [(topology X).IsWeaklyContractible (ProEt.mk (𝟙 X))]
-    (I : Ideal Λ) (F : Sheaf (topology X) (ModuleCat.{w} Λ))
-    (hF : DerivedComplete.IsDerivedComplete I F)
-    (hquot : IsFiniteTypeLocallyConstantModule (IdealPower.quotient I F 1)) :
-    ∃ t : ℕ,
-      -- Local instance justification (search instability): Pin the proved colimit evidence for this exact completed-constant diagram after t is fixed, avoiding the previously timing-out polymorphic instance lookup.
-      letI : HasColimit (Discrete.functor (fun _ : Fin t ↦
-          ConstantSheaf.AdicCompletion.ofModule (topology X) I (ModuleCat.of Λ Λ))) :=
-        finiteDiscreteSheafHasColimit t (Discrete.functor (fun _ : Fin t ↦
-          ConstantSheaf.AdicCompletion.ofModule (topology X) I (ModuleCat.of Λ Λ)))
-      ∃ (π : (∐ fun _ : Fin t ↦
-          ConstantSheaf.AdicCompletion.ofModule (topology X) I (ModuleCat.of Λ Λ)) ⟶ F),
-        Epi π :=
-  sorry
 
 end AlgebraicGeometry.Scheme.ProEt

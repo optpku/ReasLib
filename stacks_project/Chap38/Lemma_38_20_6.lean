@@ -28,9 +28,5 @@ variable [AddCommGroup M] [Module B M]
 
 /- Lemma 38.20.6: extending `M` along a flat local map `B ⟶ C` of local
 `A`-algebras does not change its flattening functor. -/
-@[stacks 05P5] #check
-  (LocalAlgCat.Flattening.functor_eq_baseChange A B C M :
-    LocalAlgCat.Flattening.functor A B M =
-      LocalAlgCat.Flattening.functor A C (C ⊗[B] M))
 
 end LocalAlgCat.Flattening

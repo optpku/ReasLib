@@ -25,13 +25,3 @@ submodule with the ideal multiple of `⊤`.  The bundled `Ideal.mapInfTopHom`
 is the canonical finite-infimum API used by downstream files.
 -/
 
-@[stacks 0BBY "flat module ideal intersection"]
-#check @Ideal.smul_top_inf_smul_top_eq_inf_smul_top_of_flat
-
-@[stacks 0BBY "flat algebra ideal intersection"]
-#check @Ideal.map_inf_of_flat
-
-@[stacks 0BBY "flat ideal extension InfTopHom"]
-#check @Ideal.mapInfTopHom
-
-#check @Ideal.mapInfTopHom_apply

@@ -29,10 +29,4 @@ namespace CommRingCat.Under
     P ⋙ Over.forget B ⋙ Under.forget A ⋙ forget CommRingCat ⟶
       (SimplicialObject.const (Type u)).obj B)
 
-#check (CommRingCat.Under.overAugmentation_app :
-  ∀ {A : CommRingCat.{u}} {B : Under A} (P : SimplicialObject (Over B))
-    (n : SimplexCategoryᵒᵖ),
-    (overAugmentation P).app n =
-      (Under.forget A ⋙ forget CommRingCat).map (P.obj n).hom)
-
 end CommRingCat.Under

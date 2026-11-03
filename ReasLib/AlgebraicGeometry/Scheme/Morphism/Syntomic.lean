@@ -38,25 +38,6 @@ def SyntomicAt (x : X) : Prop :=
       ∃ e : U ≤ f ⁻¹ᵁ V,
         RingHom.Syntomic (f.appLE V U e).hom
 
-/-- A syntomic-at hypothesis supplies its affine-neighborhood witness. -/
-@[stacks 01UC "affine witness for a syntomic point"]
-theorem SyntomicAt.exists_affineNeighborhood
-    {x : X} (hx : SyntomicAt f x) :
-    ∃ U : X.affineOpens, x ∈ (U : X.Opens) ∧
-      ∃ V : S.affineOpens,
-        ∃ e : U ≤ f ⁻¹ᵁ V,
-          RingHom.Syntomic (f.appLE V U e).hom := sorry
-
-/-- A morphism is syntomic at a point exactly when it has the stated affine-neighborhood
-witness. -/
-@[stacks 01UC "syntomic-at affine-neighborhood criterion"]
-theorem syntomicAt_iff (x : X) :
-    SyntomicAt f x ↔
-      ∃ U : X.affineOpens, x ∈ (U : X.Opens) ∧
-        ∃ V : S.affineOpens,
-          ∃ e : U ≤ f ⁻¹ᵁ V,
-            RingHom.Syntomic (f.appLE V U e).hom := sorry
-
 /-- A scheme morphism is syntomic when it is locally induced by syntomic ring maps. -/
 @[stacks 01UC "syntomic scheme morphism"]
 abbrev Syntomic : Prop :=
@@ -73,11 +54,6 @@ def closedFiberCompleteIntersectionAt (x : X) : Prop :=
     (IsLocalRing.closedPoint (X.presheaf.stalk x))
 
 end Scheme.Hom
-
-/-- A morphism is syntomic exactly when it is syntomic at every point of its source. -/
-@[stacks 01UC "pointwise criterion for syntomic morphisms"]
-theorem syntomic_iff_forall_syntomicAt :
-    Syntomic f ↔ ∀ x : X, SyntomicAt f x := sorry
 
 /-- A scheme over a field is a local complete intersection over that field when its structure
 morphism is syntomic. -/

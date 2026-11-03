@@ -29,12 +29,6 @@ restriction of scalars.  The first recall is the reusable Mathlib-level
 predicate; the second includes the finite-type condition in the Stacks
 definition. -/
 
-@[stacks 0C6H "quasi-finite-at core"]
-#check @Algebra.QuasiFiniteAt.of_restrictScalars
-
-@[stacks 0C6H]
-#check @Algebra.FiniteType.QuasiFiniteAt.of_restrictScalars
-
 @[stacks 0C6H "finite-type quasi-finite predicate"]
 #check @Algebra.FiniteType.QuasiFiniteAt
 

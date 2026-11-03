@@ -22,12 +22,4 @@ open IsLocalRing
 
 namespace AdicCompletion
 
-/-- The completion of a Noetherian local ring of prime characteristic with residue field finite
-over its Frobenius subfield is formally unramified over the original ring. -/
-instance instFormallyUnramified {A : Type u} [CommRing A] {p : ℕ} [Fact p.Prime]
-    [CharP A p] [IsNoetherianRing A] [IsLocalRing A] [CharP (ResidueField A) p]
-    [FiniteDimensional (FieldExtension.Frobenius.subfield p (ResidueField A))
-      (ResidueField A)] :
-    Algebra.FormallyUnramified A (AdicCompletion (maximalIdeal A) A) := sorry
-
 end AdicCompletion

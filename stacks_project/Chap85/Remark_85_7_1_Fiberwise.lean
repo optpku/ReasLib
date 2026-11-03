@@ -54,32 +54,14 @@ namespace RingedMorphism
 
 variable {J J' O O'}
 
-variable (f : RingedMorphism J J' O O')
-
 /- Remark 85.7.1
 Canonical shared mathematical interface. -/
-#check (CategoryTheory.Grothendieck.RingedMorphism.toToposHom f :
-    RingedSite.ToposHom (RingedSite.ofRingSheaf (topology F J) O) (RingedSite.ofRingSheaf (topology F' J') O'))
-
-#check (CategoryTheory.Grothendieck.RingedMorphism.toToposHom_toTopos f :
-    (toToposHom f).toTopos = f.totalTopos)
-
-#check (CategoryTheory.Grothendieck.RingedMorphism.toToposHom_structureMap f :
-    (toToposHom f).structureMap = f.structureMap)
 
 variable [UnivLE.{max u v, w}]
 variable [∀ n, HasSheafify (J n).toGrothendieck (Type w)]
 variable [∀ n, (J n).toGrothendieck.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
 variable [∀ n, ∀ P : (F.obj (op n))ᵒᵖ ⥤ Type w,
     (ι F (op n)).op.HasPointwiseRightKanExtension P]
-
-#check (CategoryTheory.Grothendieck.fiberModulePullback_underlyingIso F J O :
-    ∀ (n : SimplexCategory) (M : SheafOfModules.{w} O),
-    (Sheaf.InternalModule.ToInternal.underlying (fiberComponentRingSheaf F J O n)).obj
-        ((fiberStageMorphism F J O n).modulePullback.obj M) ≅
-      ((ι F (op n)).sheafPushforwardContinuous (Type w)
-        (J (op n)).toGrothendieck (topology F J)).obj
-        ((Sheaf.InternalModule.ToInternal.underlying O).obj M))
 
 end RingedMorphism
 

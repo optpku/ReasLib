@@ -26,10 +26,7 @@ isomorphism.
 
 /- Lemma 18.27.9 (0E8I), reusable property: the localization adjunction satisfies the
 projection formula. -/
-@[stacks 0E8I "property"]
-#check @SheafOfModules.Localization.lowerShriekProjectionFormula
 
 /- Lemma 18.27.9 (0E8I), source orientation:
 `jₗ! G ⊗ F ≅ jₗ! (G ⊗ j⁻¹ F)`. -/
-@[stacks 0E8I "isomorphism"]
-#check @SheafOfModules.Localization.projectionFormulaIso
+

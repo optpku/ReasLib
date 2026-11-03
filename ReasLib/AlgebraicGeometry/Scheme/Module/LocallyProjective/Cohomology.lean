@@ -21,14 +21,6 @@ namespace AlgebraicGeometry
 namespace Scheme.Modules
 namespace IsLocallyProjective
 
-/-- If `T` is affine, `F` and `G` are quasi-coherent `T`-modules, and `F` is locally
-projective, then the first cohomology of `internalHom F G` vanishes. -/
-@[stacks 0D0E]
-theorem internalHom_firstCohomology_isZero
-    {T : Scheme.{u}} [IsAffine T]
-    (F G : T.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent] [IsLocallyProjective F] :
-    IsZero (cohomology (internalHom F G) 1) := sorry
-
 end IsLocallyProjective
 end Scheme.Modules
 end AlgebraicGeometry

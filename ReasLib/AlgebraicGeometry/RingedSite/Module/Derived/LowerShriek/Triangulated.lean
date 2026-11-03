@@ -40,29 +40,6 @@ variable [UnivLE.{max uC vC, w}] [UnivLE.{max uD vD, w}]
 
 namespace derived
 
-variable [Functor.HasPointwiseLeftDerivedFunctor
-  (toDerived (J := J) (K := K) f R)
-  (RingedSite.Hom.ModuleQis.{w}
-    (moduleInverseImage.source (J := J) (K := K) f R))]
-
-/-- The total left-derived lower shriek commutes with integer shifts. -/
-@[stacks 07AC "derived lower-shriek shift"]
-noncomputable instance commShift
-    [HasWeakSheafify J AddCommGrpCat.{w}]
-    [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-    [HasWeakSheafify K AddCommGrpCat.{w}]
-    [K.WEqualsLocallyBijective AddCommGrpCat.{w}] :
-    (moduleLowerShriek.derived (J := J) (K := K) f R).CommShift ℤ := inferInstance
-
-/-- The total left-derived lower shriek is exact in the triangulated sense. -/
-@[stacks 07AC "derived lower-shriek is triangulated", instance]
-theorem isTriangulated
-    [HasWeakSheafify J AddCommGrpCat.{w}]
-    [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-    [HasWeakSheafify K AddCommGrpCat.{w}]
-    [K.WEqualsLocallyBijective AddCommGrpCat.{w}] :
-    (moduleLowerShriek.derived (J := J) (K := K) f R).IsTriangulated := sorry
-
 end derived
 
 end RingedSite.Cocontinuous.moduleLowerShriek

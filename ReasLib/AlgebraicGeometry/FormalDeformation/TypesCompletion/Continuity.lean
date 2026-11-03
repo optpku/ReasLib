@@ -28,14 +28,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace CategoryTheory.Functor
 
-/-- A limit-preserving functor is recovered by the completion of its restriction. -/
-instance typesCompletionUnit_isIso (G : CompleteLocalAlgCat Λ k ⥤ Type w)
-    [PreservesLimits G] : IsIso (typesCompletionUnit.app G) :=
-  sorry
-
-/-- The completion unit is an isomorphism for every representable functor. -/
-instance coyoneda_typesCompletionUnit_isIso (R : CompleteLocalAlgCat Λ k) :
-    IsIso (typesCompletionUnit.app (coyoneda.obj (op R))) :=
-  typesCompletionUnit_isIso (coyoneda.obj (op R))
-
 end CategoryTheory.Functor

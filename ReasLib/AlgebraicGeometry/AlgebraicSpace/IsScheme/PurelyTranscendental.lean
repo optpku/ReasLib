@@ -29,14 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsScheme
 
-/-- If the base change of a quasi-separated algebraic space along a purely
-transcendental field extension is a scheme, then the original algebraic space
-is a scheme. -/
-theorem of_isScheme_baseChange_isPurelyTranscendental {k K : Type u} [Field k] [Field K]
-    [Algebra k K] (hK : _root_.FieldExtension.IsPurelyTranscendental k K)
-    (X : AlgebraicSpace (Spec (CommRingCat.of k))) [IsAbsolutelyQuasiSeparated X]
-    (hX : IsScheme (baseChange (FieldExtension.specMap k K) X)) :
-    IsScheme X :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.IsScheme

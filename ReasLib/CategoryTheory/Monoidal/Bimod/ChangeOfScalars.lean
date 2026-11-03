@@ -154,32 +154,6 @@ def unitMonHom : Mon.trivial D ⟶ F.mapMon.obj (Mon.trivial C) :=
       rw [← LaxMonoidal.tensorUnit_whiskerLeft_comp_leftUnitor_hom F]
       exact (leftUnitor_naturality (LaxMonoidal.ε F)).symm)
 
-/-- A lax monoidal functor transports right modules, with the left unit action normalized by its
-lax unit morphism. -/
-@[stacks 0FSA "monoidal transport of right modules"]
-def mapRightModule (A : Mon C) :
-    Bimod.RightModule A ⥤ Bimod.RightModule (F.mapMon.obj A) :=
-  F.mapBimod (Mon.trivial C) A ⋙
-    Bimod.restrictLeft (unitMonHom F) (F.mapMon.obj A)
-
-/-- A lax monoidal functor transports left modules, with the right unit action normalized by its
-lax unit morphism. -/
-@[stacks 0FSA "monoidal transport of left modules"]
-def mapLeftModule (A : Mon C) :
-    Bimod.LeftModule A ⥤ Bimod.LeftModule (F.mapMon.obj A) :=
-  F.mapBimod A (Mon.trivial C) ⋙
-    Bimod.restrictRight (F.mapMon.obj A) (unitMonHom F)
-
-/-- Transporting a right module applies the underlying functor to its carrier. -/
-@[simp]
-theorem mapRightModule_obj_X (A : Mon C) (M : Bimod.RightModule A) :
-    ((mapRightModule F A).obj M).X = F.obj M.X := rfl
-
-/-- Transporting a left module applies the underlying functor to its carrier. -/
-@[simp]
-theorem mapLeftModule_obj_X (A : Mon C) (M : Bimod.LeftModule A) :
-    ((mapLeftModule F A).obj M).X = F.obj M.X := rfl
-
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Mon.Hom
@@ -263,36 +237,6 @@ variable (F : C ⥤ D) [F.LaxMonoidal]
 variable [HasCoequalizers D]
 variable [∀ X : D, PreservesColimitsOfSize.{0, 0} (MonoidalCategory.tensorLeft X)]
 variable [∀ X : D, PreservesColimitsOfSize.{0, 0} (MonoidalCategory.tensorRight X)]
-
-/-- Base change of right modules: first transport a module along a lax monoidal functor, then
-extend scalars along the displayed morphism of target monoids. -/
-@[stacks 0FSA "right module base change"]
-noncomputable def baseChangeRight (A : Mon C) {B : Mon D}
-    (f : F.mapMon.obj A ⟶ B) :
-    Bimod.RightModule A ⥤ Bimod.RightModule B :=
-  F.mapRightModule A ⋙ Bimod.extendRight f
-
-/-- Base change of left modules: first transport a module along a lax monoidal functor, then
-extend scalars along the displayed morphism of target monoids. -/
-@[stacks 0FSA "left module base change"]
-noncomputable def baseChangeLeft (A : Mon C) {B : Mon D}
-    (f : F.mapMon.obj A ⟶ B) :
-    Bimod.LeftModule A ⥤ Bimod.LeftModule B :=
-  F.mapLeftModule A ⋙ Bimod.extendLeft f
-
-/-- Evaluating right-module base change is transport followed by extension of scalars. -/
-@[simp]
-theorem baseChangeRight_obj (A : Mon C) {B : Mon D}
-    (f : F.mapMon.obj A ⟶ B) (M : Bimod.RightModule A) :
-    (baseChangeRight F A f).obj M =
-      (Bimod.extendRight f).obj ((F.mapRightModule A).obj M) := rfl
-
-/-- Evaluating left-module base change is transport followed by extension of scalars. -/
-@[simp]
-theorem baseChangeLeft_obj (A : Mon C) {B : Mon D}
-    (f : F.mapMon.obj A ⟶ B) (M : Bimod.LeftModule A) :
-    (baseChangeLeft F A f).obj M =
-      (Bimod.extendLeft f).obj ((F.mapLeftModule A).obj M) := rfl
 
 -- Base change is the explicit composite of monoidal transport and balanced extension of scalars;
 -- all `sorryAx` dependencies are confined to the coherence fields of those two owners.

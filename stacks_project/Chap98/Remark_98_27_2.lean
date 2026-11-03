@@ -23,12 +23,3 @@ remains unresolved without this assumption. -/
 @[stacks 0GH9] #check
   (AlgebraicGeometry.Scheme.HasGRingStalks : AlgebraicGeometry.Scheme.{u} → Prop)
 
-#check (AlgebraicGeometry.Scheme.HasGRingStalks.spec :
-  ∀ (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.Scheme.HasGRingStalks S]
-    (x : S), IsGRing (S.presheaf.stalk x))
-#check (AlgebraicGeometry.Scheme.hasGRingStalks_iff_forall :
-  ∀ (S : AlgebraicGeometry.Scheme.{u}),
-    AlgebraicGeometry.Scheme.HasGRingStalks S ↔ ∀ x : S, IsGRing (S.presheaf.stalk x))
-#check (AlgebraicGeometry.Scheme.instHasGRingStalks_of_isGRing :
-  ∀ {R : Type u} [CommRing R] [IsGRing R],
-    AlgebraicGeometry.Scheme.HasGRingStalks (AlgebraicGeometry.Spec (.of R)))

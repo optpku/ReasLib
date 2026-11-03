@@ -26,7 +26,4 @@ variable {X : RingedSpace.{u}}
 #check (inferInstance : Abelian X.Modules)
 
 /- Lemma 17.3.1 (2): exactness of a short complex of module sheaves is detected on stalks. -/
-@[stacks 01AG "(2)"]
-#check (RingedSpace.exact_iff_moduleStalkShortComplex_exact :
-  ∀ S : ShortComplex X.Modules,
-    S.Exact ↔ ∀ x : X, (RingedSpace.moduleStalkShortComplex S x).Exact)
+

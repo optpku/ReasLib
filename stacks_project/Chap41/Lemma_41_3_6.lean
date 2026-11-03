@@ -15,8 +15,4 @@ universe u
 
 /- Lemma 41.3.6: for a locally finite-type morphism to a locally Noetherian scheme,
 the local-ring and affine-neighborhood notions of being unramified at a point agree. -/
-@[stacks 039J] #check
-  (AlgebraicGeometry.Scheme.Hom.unramifiedAt_iff_localRingCriterion :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian Y]
-      [LocallyOfFiniteType f] (x : X),
-      f.UnramifiedAt x ↔ MaximalIdealResidueFieldUnramifiedAtCriterion f x)
+

@@ -18,28 +18,7 @@ open Polynomial PrimeSpectrum
 
 #check (IntPolynomial.IrreduciblePairIdealForm : Ideal ℤ[X] → Prop)
 
-#check (IntPolynomial.IrreduciblePrincipalIdealForm.isPrime :
-  ∀ {I : Ideal ℤ[X]}, IntPolynomial.IrreduciblePrincipalIdealForm I → I.IsPrime)
-
-#check (IntPolynomial.IrreduciblePairIdealForm.isMaximal :
-  ∀ {I : Ideal ℤ[X]}, IntPolynomial.IrreduciblePairIdealForm I → I.IsMaximal)
-
-#check (IntPolynomial.IrreduciblePairIdealForm.isPrime :
-  ∀ {I : Ideal ℤ[X]}, IntPolynomial.IrreduciblePairIdealForm I → I.IsPrime)
-
-#check (IntPolynomial.isPrime_iff :
-  ∀ I : Ideal ℤ[X],
-    I.IsPrime ↔
-      I = ⊥ ∨
-        IntPolynomial.IrreduciblePrincipalIdealForm I ∨
-        IntPolynomial.IrreduciblePairIdealForm I)
-
 /- Exercise 111.6.31 -/
-@[stacks 02DK] #check (IntPolynomial.eq_bot_or_principal_or_pair :
-  ∀ p : PrimeSpectrum ℤ[X],
-    p.asIdeal = ⊥ ∨
-      IntPolynomial.IrreduciblePrincipalIdealForm p.asIdeal ∨
-      IntPolynomial.IrreduciblePairIdealForm p.asIdeal)
 
 #check (PrimeSpectrum.le_iff_specializes :
   ∀ x y : PrimeSpectrum ℤ[X], x ≤ y ↔ x ⤳ y)

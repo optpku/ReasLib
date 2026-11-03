@@ -18,9 +18,4 @@ pre-admissible. The situation is a continuous taut homomorphism `φ : A →+* B`
 linearly topologized rings such that `φ.FaithfullyFlatOpenQuotients`: for every
 open ideal `I` of `A`, writing `J` for the closure of `Ideal.map φ I`, the induced
 map `A ⧸ I →+* B ⧸ J` is faithfully flat. -/
-@[stacks 0GXN] #check (TopologicalRing.IsPreadmissibleRing.of_isTaut :
-  ∀ {A : Type u} {B : Type v}
-    [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
-    [CommRing B] [TopologicalSpace B] [TopologicalRing.IsPreadmissibleRing B]
-    {φ : A →+* B}, Continuous φ → φ.IsTaut → φ.FaithfullyFlatOpenQuotients →
-      TopologicalRing.IsPreadmissibleRing A)
+

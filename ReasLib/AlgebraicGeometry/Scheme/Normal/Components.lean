@@ -53,23 +53,4 @@ abbrev HasFinitePairwiseDisjointOpenCoverByNormalIntegral : Prop :=
       Pairwise (fun i j ↦ Disjoint (U i : Set X) (U j : Set X)) ∧
         ∀ i, AlgebraicGeometry.IsIntegral (U i).toScheme ∧ (U i).toScheme.isNormal
 
-/-- The finite pairwise disjoint normal integral open-cover property unfolds to its cover data. -/
-theorem hasFinitePairwiseDisjointOpenCoverByNormalIntegral_iff :
-    X.HasFinitePairwiseDisjointOpenCoverByNormalIntegral ↔
-      ∃ n : ℕ, ∃ U : Fin n → X.Opens,
-        TopologicalSpace.IsOpenCover U ∧
-          Pairwise (fun i j ↦ Disjoint (U i : Set X) (U j : Set X)) ∧
-            ∀ i, AlgebraicGeometry.IsIntegral (U i).toScheme ∧ (U i).toScheme.isNormal := sorry
-
-/-- A scheme covered by pairwise disjoint normal integral open subschemes is normal. -/
-theorem HasPairwiseDisjointOpenCoverByNormalIntegral.isNormal
-    {X : Scheme.{u}} (hX : X.HasPairwiseDisjointOpenCoverByNormalIntegral) :
-    X.isNormal := sorry
-
-/-- A scheme whose quasi-compact opens have finitely many irreducible components is normal if and
-only if it admits a pairwise disjoint open cover by normal integral open subschemes. -/
-theorem isNormal_iff_hasPairwiseDisjointOpenCoverByNormalIntegral
-    [HasFiniteIrreducibleComponentsOnCompactOpens X] :
-    X.isNormal ↔ X.HasPairwiseDisjointOpenCoverByNormalIntegral := sorry
-
 end AlgebraicGeometry.Scheme

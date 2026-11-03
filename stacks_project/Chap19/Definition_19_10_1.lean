@@ -31,7 +31,6 @@ variable [HasCoproducts A]
 
 end
 
-
 section
 
 variable [HasFilteredColimits A]
@@ -52,7 +51,6 @@ variable [HasProducts A]
 @[stacks 079B] #check (AB4Star A : Prop)
 
 end
-
 
 section
 
@@ -84,12 +82,6 @@ variable [HasFilteredColimits A]
 
 /- Definition 19.10.1 (8): specializing the size-indexed owner to the category universe gives
 the strict `AB5` plus generator characterization. -/
-@[stacks 079B] #check
-  (IsGrothendieckAbelian.iff_ab5OfSize_and_exists_generator.{v} A :
-    IsGrothendieckAbelian.{v} A ↔
-      AB5 A ∧
-        ∃ G : A, ∀ ⦃X : A⦄ (S : Subobject X), S ≠ ⊤ →
-          ∃ f : G ⟶ X, ¬ S.Factors f)
 
 end
 

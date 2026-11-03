@@ -30,9 +30,4 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 
 /- Lemma 19.15.1: a contravariant cohomological functor on `D(A)` which sends direct sums to
 products is representable. -/
-@[stacks 0F5X] #check
-  fun (H : (DerivedCategory A)ᵒᵖ ⥤ AddCommGrpCat.{max u v})
-      (hH : H.rightOp.IsHomological)
-      [∀ J : Type (max u v), PreservesLimitsOfShape (Discrete J) H] ↦
-    (DerivedCategory.Brown.existsRepresentation H hH :
-      ∃ X : DerivedCategory A, Nonempty (preadditiveYoneda.obj X ≅ H))
+

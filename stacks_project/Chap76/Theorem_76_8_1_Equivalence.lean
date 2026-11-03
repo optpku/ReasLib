@@ -20,9 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.spacesEtalePullback.isEquivalence :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [IsIntegralHom f] [UniversallyInjective f] [Surjective f],
-      (spacesEtalePullback f).IsEquivalence)
-
 end AlgebraicGeometry.AlgebraicSpace

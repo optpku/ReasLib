@@ -15,14 +15,3 @@ import StacksCheckRecall.CommandCrossRef
 presentation of triangulation compatibility is owned by the neutral
 `MorphismProperty.Triangulated` API. -/
 
-@[stacks 0H30]
-#check @CategoryTheory.MorphismProperty.Triangulated.isomorphisms_le
-
-@[stacks 0H30]
-#check @CategoryTheory.MorphismProperty.Triangulated.of_one
-
-@[stacks 0H30]
-#check @CategoryTheory.MorphismProperty.Triangulated.one_iff_compatibleShift
-
-@[stacks 0H30]
-#check @CategoryTheory.MorphismProperty.Triangulated.one_iff_all

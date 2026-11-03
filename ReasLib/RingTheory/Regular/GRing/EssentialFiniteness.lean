@@ -27,16 +27,4 @@ universe u v
 
 namespace IsGRing
 
-/-- An essentially finite type algebra over a G-ring is a G-ring. -/
-@[stacks 07PV "essentially finite type extension of a G-ring"]
-theorem of_essFiniteType (R : Type u) {S : Type v}
-    [CommRing R] [CommRing S] [Algebra R S] [IsGRing R]
-    [Algebra.EssFiniteType R S] : IsGRing S := sorry
-
-/-- A finite type algebra over a G-ring is a G-ring. -/
-@[stacks 07PX "finite type extension of a G-ring"]
-theorem of_finiteType (R : Type u) {S : Type v}
-    [CommRing R] [CommRing S] [Algebra R S] [IsGRing R]
-    [Algebra.FiniteType R S] : IsGRing S := sorry
-
 end IsGRing

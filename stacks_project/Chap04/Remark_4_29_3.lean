@@ -63,14 +63,10 @@ hom-categories without an additional size package. -/
 @[stacks 003J "strict 2-category of categories"]
 #check (inferInstance : Strict Cat.{v, u})
 
-@[stacks 003J "strictness of the (2,1)-category of categories"]
-#check (inferInstance : Strict (Pith Cat.{v, u}))
-
 /- The canonical `(2,1)` variant retains the objects and functors of `Cat` and replaces each
 hom-category by its core. No item-specific category-of-natural-isomorphisms wrapper is needed. -/
 @[stacks 003J "(2,1)-category of categories"]
 #check (inferInstance : IsLocallyGroupoid (Pith Cat.{v, u}))
-
 
 /- The strict `2`-category of groupoids is the full-object bicategory induced inside `Cat` by
 the canonical forgetful object map. Its `1`- and `2`-morphisms remain functors and natural
@@ -85,8 +81,5 @@ transformations, rather than a second project-local wrapper. -/
 /- Unlike the generic `Pith` construction, this checks the source's stronger statement that the
 groupoid owner itself is locally groupoidal: natural transformations into a groupoid are already
 pointwise invertible. -/
-@[stacks 003J "(2,1)-category of groupoids"]
-#check (inferInstance :
-  IsLocallyGroupoid (InducedBicategory Cat.{v, u} Grpd.forgetToCat.obj))
 
 end CategoryTheory

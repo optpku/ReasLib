@@ -29,21 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.LocallyOfFinitePresentation
 
-/-- An algebraic stack over a scheme whose structure morphism is locally of
-finite presentation is limit preserving. -/
-@[stacks 0CMX]
-instance toLimitPreserving {S : Scheme.{u}} {X : GroupoidsOver S}
-    [AlgebraicStack X]
-    [AlgebraicStack.LocallyOfFinitePresentation (baseProjection.{u + 1, u, u + 1} X)] :
-    Groupoids.LimitPreserving X := sorry
-
-/-- The structure morphism of an algebraic stack locally of finite presentation
-over `S` is limit preserving as a 1-morphism of categories fibred in groupoids. -/
-instance toHomLimitPreserving {S : Scheme.{u}} {X : GroupoidsOver S}
-    [AlgebraicStack X]
-    [AlgebraicStack.LocallyOfFinitePresentation (baseProjection.{u + 1, u, u + 1} X)] :
-    Groupoids.Hom.LimitPreserving
-      (baseProjection.{u + 1, u, u + 1} X) :=
-  (Groupoids.LimitPreserving.iff_baseProjection X).mp inferInstance
-
 end AlgebraicGeometry.AlgebraicStack.LocallyOfFinitePresentation

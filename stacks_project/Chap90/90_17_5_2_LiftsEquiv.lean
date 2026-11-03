@@ -43,10 +43,6 @@ end LiftTransport
 variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
 variable {F : Type v} [Category.{w} F]
-variable {p : F ⥤ ArtinianLocalAlgCat Λ k} [Functor.HasRimSchlessinger p]
-variable {A A' : ArtinianLocalAlgCat Λ k} (f : A' ⟶ A)
-variable (hf : Function.Surjective f.hom) (x : p.Fiber A)
 
-#check (CategoryTheory.Functor.liftsSelfPullbackEquiv f hf x :
-  Functor.lifts p f x × Functor.lifts p f x ≃
-    Functor.lifts p (ArtinianLocalAlgCat.selfPullbackToBase f) x)
+variable {A A' : ArtinianLocalAlgCat Λ k} 
+

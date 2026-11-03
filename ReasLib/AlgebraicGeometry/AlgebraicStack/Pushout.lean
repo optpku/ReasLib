@@ -30,17 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidsOver
 
-/-- For an algebraic stack over a scheme, restriction along a pushout in the
-category of schemes over that base, with one leg a thickening and the other
-affine, is an equivalence from the fibre over the pushout to the categorical
-pullback of the other two fibres over the common fibre. -/
-@[stacks 07WN]
-instance restrictionComparison.instIsEquivalence_algebraicStack
-    {S : Scheme.{u}} {Z : GroupoidsOver S} [AlgebraicStack Z]
-    {X X' Y Y' : Over S} {toX' : X ⟶ X'} {toY : X ⟶ Y}
-    {fromX' : X' ⟶ Y'} {fromY : Y ⟶ Y'}
-    [IsThickening toX'.left] [IsAffineHom toY.left]
-    (h : IsPushout toX' toY fromX' fromY) :
-    (restrictionComparison Z.p h.w).IsEquivalence := sorry
-
 end AlgebraicGeometry.GroupoidsOver

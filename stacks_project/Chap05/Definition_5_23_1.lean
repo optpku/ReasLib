@@ -19,5 +19,4 @@ spectral topological spaces. -/
 
 /- Definition 5.23.1 (2): `IsSpectralMap` is the canonical map predicate, and
 the ReasLib characterization presents its textbook form. -/
-@[stacks 08YG "spectral maps"]
-#check IsSpectralMap.iff_continuous_and_isCompact_preimage_of_isOpen
+

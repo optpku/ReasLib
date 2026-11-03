@@ -42,27 +42,4 @@ variable {K : Type v} [Field K] [Algebra A K] [IsFractionRing A K]
 variable {L : Type w} [Field L] [Algebra A L] [Algebra K L]
 variable [IsScalarTower A K L] [IsGalois K L]
 
-@[stacks 0BRK "Lemma 15.111.10 (1)"]
-#check fun (p : Ideal A) [p.IsPrime]
-    (q q' : Ideal (integralClosure A L)) [q.IsPrime] [q'.IsPrime]
-    [q.LiesOver p] [q'.LiesOver p] ↦
-  (integralClosure.exists_smul_eq_of_under_eq (K := K) q q'
-    ((q.over_def p).symm.trans (q'.over_def p)) :
-    ∃ σ : Gal(L/K), σ • q = q')
-
-@[stacks 0BRK "Lemma 15.111.10 (2)"]
-#check fun (p : Ideal A) [p.IsPrime]
-    (q : Ideal (integralClosure A L)) [q.IsPrime] [q.LiesOver p] ↦
-  (integralClosure.ResidueField.normal (K := K) p q :
-    letI : Algebra p.ResidueField q.ResidueField :=
-      Ideal.ResidueField.algebraOfLiesOver p q
-    Normal p.ResidueField q.ResidueField)
-
-@[stacks 0BRK "Lemma 15.111.10 (3)"]
-#check fun (p : Ideal A) [p.IsPrime]
-    (q : Ideal (integralClosure A L)) [q.IsPrime] [q.LiesOver p] ↦
-  (integralClosure.ResidueField.stabilizerHom_surjective (K := K) p q :
-    Function.Surjective
-      (Ideal.ResidueField.Invariant.stabilizerHom (G := Gal(L/K)) p q))
-
 end

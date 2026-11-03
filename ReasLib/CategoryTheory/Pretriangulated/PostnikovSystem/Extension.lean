@@ -33,14 +33,6 @@ section
 variable {D : Type u} [Category.{v} D] [Limits.HasZeroObject D] [HasShift D ℤ] [Preadditive D]
   [∀ m : ℤ, Functor.Additive (shiftFunctor D m)] [Pretriangulated D]
 
-/-- Stacks 0D82, Lemma 13.41.4: successor-diagonal vanishing into a finite row transfers to the
-auxiliary objects of any Postnikov system on that row. -/
-@[stacks 0D82]
-theorem vanishesAboveSuccessor_auxiliary
-    {n : ℕ} {X X' : ComposableArrows D n} (P' : PostnikovSystem X')
-    (h : ShiftedHom.vanishesAboveSuccessor X.intFamily X'.intFamily) :
-    ShiftedHom.vanishesAboveSuccessor X.intFamily P'.intFamily := sorry
-
 end
 
 end PostnikovSystem
@@ -51,14 +43,6 @@ section
 
 variable {D : Type u} [Category.{v} D] [Limits.HasZeroObject D] [HasShift D ℤ] [Preadditive D]
   [∀ m : ℤ, Functor.Additive (shiftFunctor D m)] [Pretriangulated D]
-
-/-- Stacks 0D82, Lemma 13.41.4: successor-diagonal shifted-Hom vanishing lets a finite-row
-morphism extend to a morphism of Postnikov systems. -/
-@[stacks 0D82]
-theorem nonempty_of_vanishesAboveSuccessor
-    {n : ℕ} {X X' : ComposableArrows D n} (P : PostnikovSystem X) (P' : PostnikovSystem X')
-    (φ : X ⟶ X') (h : ShiftedHom.vanishesAboveSuccessor X.intFamily X'.intFamily) :
-    Nonempty (PostnikovSystem.Morphism P P' φ) := sorry
 
 end
 

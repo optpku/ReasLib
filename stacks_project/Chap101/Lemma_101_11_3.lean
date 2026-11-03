@@ -24,8 +24,4 @@ universe u
 
 /- Lemma 101.11.3: The base change of a universally open morphism of algebraic
 stacks by any morphism of algebraic stacks is universally open. -/
-@[stacks 06U3] #check (AlgebraicGeometry.AlgebraicStack.universallyOpen_pullback_snd :
-  {S : Scheme.{u}} → {X Y Z : GroupoidsOver S} →
-    [AlgebraicStack X] → [AlgebraicStack Y] → [AlgebraicStack Z] →
-    (f : X ⟶ Y) → (g : Z ⟶ Y) → [AlgebraicStack.UniversallyOpen f] →
-    AlgebraicStack.UniversallyOpen (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g))
+

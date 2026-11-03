@@ -38,11 +38,4 @@ def henselizationIntersectionToPi (I : ι → Ideal A) :
   RingHom.pi fun i ↦
     henselizationRingMap (pairOfIdealMap (⨅ j, I j) (I i) (iInf_le I i))
 
-/-- Lemma 15.12.8: for a finite nonempty pairwise-comaximal family, the natural product
-comparison on Henselization rings is bijective. -/
-@[stacks 0H7Q "Lemma 15.12.8"]
-theorem henselizationIntersectionToPi_bijective [Finite ι] [Nonempty ι]
-    (I : ι → Ideal A) (hI : Pairwise fun i j ↦ IsCoprime (I i) (I j)) :
-    Function.Bijective (henselizationIntersectionToPi I) := sorry
-
 end RingPairCat

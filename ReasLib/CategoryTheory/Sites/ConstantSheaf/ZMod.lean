@@ -36,17 +36,4 @@ noncomputable abbrev constantZModSheaf (J : GrothendieckTopology C)
     [HasWeakSheafify J AddCommGrpCat.{w}] (n : ℕ) : Sheaf J AddCommGrpCat.{w} :=
   (constantSheaf J AddCommGrpCat.{w}).obj (AddCommGrpCat.of (ULift.{w} (ZMod n)))
 
-/-- The constant additive sheaf of integers modulo `n` is the sheafification of
-the constant presheaf with coefficients in `ULift (ZMod n)`. -/
-theorem constantZModSheaf_eq_sheafification (J : GrothendieckTopology C)
-    [HasWeakSheafify J AddCommGrpCat.{w}] (n : ℕ) :
-    constantZModSheaf J n = (presheafToSheaf J AddCommGrpCat.{w}).obj
-      ((Functor.const Cᵒᵖ).obj (AddCommGrpCat.of (ULift.{w} (ZMod n)))) := sorry
-
-/-- The constant additive sheaf of integers modulo a nonzero natural number is
-locally torsion. -/
-theorem constantZModSheaf_isLocallyTorsion (J : GrothendieckTopology C)
-    [HasSheafify J AddCommGrpCat.{w}] (n : ℕ) (hn : n ≠ 0) :
-    Sheaf.IsLocallyTorsion (constantZModSheaf J n) := sorry
-
 end CategoryTheory

@@ -65,44 +65,5 @@ structure SplitMonoReplacement {n : ℕ}
   bounded : objectProperty (CochainComplex.bounded 𝒜) S →
     objectProperty (CochainComplex.bounded 𝒜) target
 
-/-- Every finite sequence of cochain complexes has split-monomorphic homotopy replacement data. -/
-@[stacks 014M "existence of finite split-monomorphic homotopy replacement data"]
-theorem SplitMonoReplacement.nonempty
-    {n : ℕ} (S : ComposableArrows (CochainComplex 𝒜 ℤ) n) :
-    Nonempty (SplitMonoReplacement S) := sorry
-
-/-- Lemma 13.9.15: every finite composable sequence of cochain complexes admits a comparison
-row whose successor maps are termwise split monomorphisms and whose component maps are homotopy
-equivalences.  The three standard boundedness properties are preserved termwise. -/
-@[stacks 014M "finite split-monomorphic homotopy replacement"]
-theorem exists_splitMonoReplacement
-    {n : ℕ} (S : ComposableArrows (CochainComplex 𝒜 ℤ) n) :
-    ∃ (T : ComposableArrows (CochainComplex 𝒜 ℤ) n) (φ : T ⟶ S),
-      arrowProperty (HomologicalComplex.termwiseSplitMono 𝒜 (up ℤ)) T ∧
-      componentProperty (HomologicalComplex.homotopyEquivalences 𝒜 (up ℤ)) φ ∧
-      (objectProperty (CochainComplex.plus 𝒜) S →
-        objectProperty (CochainComplex.plus 𝒜) T) ∧
-      (objectProperty (CochainComplex.minus 𝒜) S →
-        objectProperty (CochainComplex.minus 𝒜) T) ∧
-      (objectProperty (CochainComplex.bounded 𝒜) S →
-        objectProperty (CochainComplex.bounded 𝒜) T) := sorry
-
-/-- Pointwise source-facing form of `exists_splitMonoReplacement`.
-
-This bridge expands the reusable property views into the explicitly indexed conditions used by
-finite ladder arguments. -/
-@[stacks 014M "pointwise bridge for finite homotopy replacement"]
-theorem exists_splitMono_homotopyReplacement
-    {n : ℕ} (S : ComposableArrows (CochainComplex 𝒜 ℤ) n) :
-    ∃ (T : ComposableArrows (CochainComplex 𝒜 ℤ) n) (φ : T ⟶ S),
-      (∀ i : Fin n, ∀ k : ℤ, IsSplitMono ((T.map' i.1 (i.1 + 1)).f k)) ∧
-      (∀ i : Fin (n + 1), homotopyEquivalences 𝒜 (up ℤ) (φ.app i)) ∧
-      ((∀ i : Fin (n + 1), CochainComplex.plus 𝒜 (S.obj i)) →
-        ∀ i : Fin (n + 1), CochainComplex.plus 𝒜 (T.obj i)) ∧
-      ((∀ i : Fin (n + 1), CochainComplex.minus 𝒜 (S.obj i)) →
-        ∀ i : Fin (n + 1), CochainComplex.minus 𝒜 (T.obj i)) ∧
-      ((∀ i : Fin (n + 1), CochainComplex.bounded 𝒜 (S.obj i)) →
-        ∀ i : Fin (n + 1), CochainComplex.bounded 𝒜 (T.obj i)) := sorry
-
 end ComposableArrows
 end CategoryTheory

@@ -35,16 +35,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Universe-raised functor of points of an algebraic space over `S`. -/
-abbrev uliftFunctorOfPoints {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    (Over S)ᵒᵖ ⥤ Type (u + 1) :=
-  (AlgebraicSpace.toSheaf.obj X).obj
-
-/-- The fppf sheaf on `Over S` obtained by universe-raising the functor of points. -/
-abbrev uliftSheafOfPoints {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    Sheaf (Scheme.fppfTopology.over S) (Type (u + 1)) :=
-  AlgebraicSpace.toSheaf.obj X
-
 namespace RelativeHom
 
 /-- A point of the relative-morphism presheaf over a test scheme. -/

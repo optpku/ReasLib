@@ -22,14 +22,3 @@ universe u
 
 open scoped Cardinal
 
-#check (Algebra.WLocalHull.cardinalMk_stage_le :
-  ∀ (A : Type u) [CommRing A] {κ : Cardinal.{u}},
-    ℵ₀ ≤ κ → #A ≤ κ → ∀ (E : Finset A), #(Algebra.WLocalHull.stage A E) ≤ κ)
-
-#check (Algebra.WLocalHull.cardinalMk_le :
-  ∀ (A : Type u) [CommRing A] {κ : Cardinal.{u}},
-    ℵ₀ ≤ κ → #A ≤ κ → #(Algebra.WLocalHull.wLocalization A) ≤ κ)
-
-#check (Algebra.WLocalHull.cardinalMk_le_max :
-  ∀ (A : Type u) [CommRing A],
-    #(Algebra.WLocalHull.wLocalization A) ≤ max ℵ₀ #A)

@@ -32,5 +32,3 @@ but they are not stable under composition.
 @[stacks 00UC "(3), principal localization"]
 #check @Algebra.IsStandardEtale.of_isLocalizationAway
 
-@[stacks 00UC "(4), composition counterexample"]
-#check @Algebra.IsStandardEtale.exists_tower_with_nonstandard_composite

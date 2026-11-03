@@ -56,11 +56,8 @@ variable (I : Ideal Λ) (K : DerivedCategory (Sheaf (topology X) (ModuleCat.{w} 
 /- Definition 61.29.4 (1): an object `K` of `D(X_proétale, Λ)` is adic lisse when there exists
 a finite complex of finite projective `Λ^∧`-modules whose completed constant complex, with
 constant differentials, is locally isomorphic to `K`. -/
-@[stacks 09C4] #check
-  (AlgebraicGeometry.Scheme.ProEt.Derived.IsAdicLisse (I := I) (K := K) : Prop)
 
 /- Definition 61.29.4 (2): an object `K` of `D(X_proétale, Λ)` is adic constructible when every
 affine open of `X` admits a decomposition into constructible locally closed subschemes on which
 the restriction of `K` is adic lisse. -/
-@[stacks 09C4] #check
-  (AlgebraicGeometry.Scheme.ProEt.Derived.IsAdicConstructible (I := I) (K := K) : Prop)
+

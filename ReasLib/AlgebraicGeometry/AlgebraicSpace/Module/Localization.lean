@@ -26,13 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Sheafification of abelian-group-valued presheaves on every slice of the small étale site of
-an algebraic space is left exact. The adjunction is the actual dense-subsite construction
-`smallEtaleTopology_over_hasWeakSheafify`. -/
-instance smallEtaleTopology_over_hasSheafify_addCommGrp {S : Scheme.{u}}
-    (X : AlgebraicSpace S) (U : smallEtaleSite X) :
-    HasSheafify ((smallEtaleTopology X).over U) AddCommGrpCat.{u} where
-  isRightAdjoint := inferInstance
-  isLeftExact := sorry
-
 end AlgebraicGeometry.AlgebraicSpace

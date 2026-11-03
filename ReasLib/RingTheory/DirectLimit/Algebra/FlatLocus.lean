@@ -58,35 +58,4 @@ local notation "M∞" => S∞ ⊗[S] M
 local notation "S[" i "]" => S ⊗[R] A i
 local notation "M[" i "]" => S[i] ⊗[S] M
 
-/-- Lemma 15.18.3: if the closed-subset flatness condition holds after base change to a directed
-colimit, then it already holds after base change to one stage. -/
-@[stacks 05LM "Lemma 15.18.3"]
-theorem exists_stage
-    (hI : ∀ ⦃i j⦄, (hij : i ≤ j) → Ideal.map (ρ i j hij) (I i) ≤ I j)
-    (hflat_inf :
-      zeroLocus (Ideal.map (Algebra.algebraMap A∞ S∞) I∞ : Set S∞) ⊆
-        Module.flatOverBaseLocus A∞ S∞ M∞) :
-    ∃ i : Λ,
-      zeroLocus (Ideal.map (Algebra.algebraMap (A i) S[i]) (I i) : Set S[i]) ⊆
-        Module.flatOverBaseLocus (A i) S[i] M[i] := sorry
-
-omit [Algebra.FinitePresentation R S] in
-/-- Lemma 15.19.4: for an essentially finitely presented algebra, a closed-subset flatness
-condition also involving a fixed ideal of the algebra descends from a directed colimit to one
-stage. -/
-@[stacks 05LT "Lemma 15.19.4"]
-theorem exists_stage_add (J : Ideal S)
-    (hS : RingHom.EssFinitePresentation (Algebra.algebraMap R S))
-    (hI : ∀ ⦃i j⦄, (hij : i ≤ j) → Ideal.map (ρ i j hij) (I i) ≤ I j)
-    (hflat_inf :
-      zeroLocus
-          ((Ideal.map (Algebra.algebraMap A∞ S∞) I∞ +
-            Ideal.map (Algebra.algebraMap S S∞) J : Ideal S∞) : Set S∞) ⊆
-        Module.flatOverBaseLocus A∞ S∞ M∞) :
-    ∃ i : Λ,
-      zeroLocus
-          ((Ideal.map (Algebra.algebraMap (A i) S[i]) (I i) +
-            Ideal.map (Algebra.algebraMap S S[i]) J : Ideal S[i]) : Set S[i]) ⊆
-        Module.flatOverBaseLocus (A i) S[i] M[i] := sorry
-
 end Ring.DirectLimit.FlatLocus

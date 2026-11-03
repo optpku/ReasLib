@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidScheme.Hom
 
-/-- For an identity-on-objects morphism of groupoid schemes over a field spectrum, a locally
-closed arrow-image is closed. -/
-theorem isClosed_range_of_isLocallyClosed {S : Scheme.{u}} {k : Type u} [Field k]
-    {G₁ G₂ : GroupoidScheme S} (eU : Spec (CommRingCat.of k) ≅ G₁.U.left)
-    (hU : G₁.U = G₂.U) (f : Hom G₁ G₂) (hf : f.IsIdentityOnObjects hU)
-    (h_locallyClosed : IsLocallyClosed (Set.range f.arrow.left)) :
-    IsClosed (Set.range f.arrow.left) := sorry
-
 end AlgebraicGeometry.GroupoidScheme.Hom

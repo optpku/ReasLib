@@ -86,42 +86,6 @@ def underivedBaseChange
       Y'.smallEtaleTopology X'.smallEtaleTopology)
     (etaleAbelianSheafPullback_square f g f' g' h_cart)
 
-/-- The degreewise right-derived component of the underived base-change mate
-between the two composite functors. -/
-def higherDirectImage_baseChangeHom
-    (f : X ⟶ Y) {X' Y' : Scheme.{u}} (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
-    (h_cart : IsPullback g' f' f g)
-    (sheaf : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) (degree : ℕ) :
-    ((abelianPushforwardAlong f ⋙ etaleAbelianSheafPullback g).rightDerived degree).obj
-        sheaf ⟶
-      ((etaleAbelianSheafPullback g' ⋙ abelianPushforwardAlong f').rightDerived degree).obj
-        sheaf :=
-  (NatTrans.rightDerived (underivedBaseChange f g f' g' h_cart) degree).app sheaf
-
-/-- The composite-derived base-change morphism is computed by deriving the
-underived base-change natural transformation. -/
-theorem higherDirectImage_baseChangeHom_eq
-    (f : X ⟶ Y) {X' Y' : Scheme.{u}} (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
-    (h_cart : IsPullback g' f' f g)
-    (sheaf : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) (degree : ℕ) :
-    higherDirectImage_baseChangeHom f g f' g' h_cart sheaf degree =
-      (NatTrans.rightDerived (underivedBaseChange f g f' g' h_cart) degree).app sheaf :=
-  rfl
-
-/-- The canonical base-change comparison from inverse image of a higher direct
-image to the higher direct image of the inverse-image sheaf. -/
-def higherDirectImageBaseChange
-    (f : X ⟶ Y) {X' Y' : Scheme.{u}} (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
-    (h_cart : IsPullback g' f' f g)
-    (sheaf : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) (degree : ℕ) :
-    abelianPullbackAlong g (schemeHigherDirectImage f sheaf degree) ⟶
-      schemeHigherDirectImage f' (abelianPullbackAlong g' sheaf) degree :=
-  (Functor.RightDerived.postcompObjIso (abelianPushforwardAlong f)
-      (etaleAbelianSheafPullback g) degree sheaf).inv ≫
-    higherDirectImage_baseChangeHom f g f' g' h_cart sheaf degree ≫
-    Functor.RightDerived.precompExactComparisonApp (etaleAbelianSheafPullback g')
-      (abelianPushforwardAlong f') degree sheaf
-
 end AlgebraicGeometry.Scheme.Hom
 
 end

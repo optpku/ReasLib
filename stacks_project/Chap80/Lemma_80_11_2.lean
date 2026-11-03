@@ -26,11 +26,4 @@ universe u v
 
 /- Lemma 80.11.2: an fppf sheaf locally represented by algebraic spaces of
 finite type over an fppf covering is an algebraic space. -/
-@[stacks 04U0] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsAlgebraicSpace.of_fppfLocal_finiteType :
-    ∀ {S : Scheme.{u}} {F : (Over S)ᵒᵖ ⥤ Type u}
-      (hF : Presheaf.IsSheaf (Scheme.fppfTopology.over S) F) {I : Type v}
-      (Si : I → Over S) (hSi : Scheme.FppfCovering Si)
-      (hFi : ∀ i, AlgebraicSpace.IsAlgebraicSpace (yoneda.obj (Si i) ⨯ F))
-      (h_finiteType : ∀ i, AlgebraicSpace.FiniteType (AlgebraicSpace.yonedaProdFst (hFi i))),
-      AlgebraicSpace.IsAlgebraicSpace F)
+

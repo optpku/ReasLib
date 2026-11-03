@@ -52,13 +52,5 @@ abbrev ringSectionModule
     Module ((ringSheaf J O₁).obj.obj X) (F.val.obj X) :=
   Module.compHom (F.val.obj X) ((ringSheafMap φ).hom.app X).hom
 
-/-- The sectionwise scalar-tower law for restriction along `φ`. -/
-@[stacks 0G3T "section scalar tower"]
-theorem sectionIsScalarTower (φ : O₁ ⟶ O₂) (F : ringedSiteModuleCategory J O₂) (X : Cᵒᵖ) :
-    @IsScalarTower (O₁.obj.obj X) (O₂.obj.obj X) (F.val.obj X)
-      (sectionAlgebra φ X).toSMul (F.val.obj X).isModule.toSMul
-      (sectionModule φ F X).toSMul := sorry
-
 end SheafOfModules.RingedSite
-
 

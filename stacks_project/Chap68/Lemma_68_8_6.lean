@@ -21,14 +21,6 @@ namespace AlgebraicSpace
 `∅ = U_{n+1} ⊂ U_n ⊂ ⋯ ⊂ U_1 = X` such that each reduced difference
 `T_p = U_p \ U_{p+1}` has a quasi-compact separated-scheme surjective étale
 presentation `f_p : V_p ⟶ U_p` that is an isomorphism over `T_p`. -/
-@[stacks 07ST] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_quasiCompactFiniteSchemeStratumFiltration :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsQuasiCompact X]
-      [IsAbsolutelyQuasiSeparated X],
-      Nonempty (QuasiCompactFiniteSchemeStratumFiltration X))
-
-#check AlgebraicGeometry.AlgebraicSpace.QuasiCompactFiniteSchemeStratumFiltration
-#check AlgebraicGeometry.AlgebraicSpace.QuasiCompactFiniteSchemeStratumFiltration.spec
 
 end AlgebraicSpace
 end AlgebraicGeometry

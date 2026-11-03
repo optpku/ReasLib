@@ -133,17 +133,6 @@ instance instGroundAlgebra
     Algebra k ((FieldExtension.baseChange k K f).presheaf.stalk y) :=
   groundAlgebra k K f y
 
-/-- The ground-field action on a base-change stalk factors through `K`. -/
-theorem groundTower
-    (y : FieldExtension.baseChange k K f) :
-    IsScalarTower k K ((FieldExtension.baseChange k K f).presheaf.stalk y) := sorry
-
-/-- Typeclass bridge for the canonical base-change-stalk scalar tower. -/
-instance instGroundTower
-    (y : FieldExtension.baseChange k K f) :
-    IsScalarTower k K ((FieldExtension.baseChange k K f).presheaf.stalk y) :=
-  groundTower f y
-
 /-- The residue field at the base coordinate of a field-extension base-change point maps
 canonically to the extension field. -/
 noncomputable abbrev residueMap
@@ -161,32 +150,6 @@ noncomputable abbrev residueMap
 end BaseChange
 
 namespace Source
-
-/-- The source-stalk map at a base-change point, regarded as a `k`-algebra map. -/
-abbrev map
-    (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    (y : FieldExtension.baseChange k K f) :
-    X.presheaf.stalk (FieldExtension.toSource k K f y) →ₐ[k]
-      ((FieldExtension.baseChange k K f).presheaf.stalk y) :=
-  { toRingHom := (FieldExtension.Stalk.toSourceMap k K f y).hom
-    commutes' := sorry }
-
-/-- The canonical algebra structure induced by the source-stalk map. -/
-abbrev algebra
-    (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    (y : FieldExtension.baseChange k K f) :
-    Algebra (X.presheaf.stalk (FieldExtension.toSource k K f y))
-      ((FieldExtension.baseChange k K f).presheaf.stalk y) :=
-  (map k K f y).toRingHom.toAlgebra
-
-/-- Typeclass bridge for the source-stalk algebra on a base-change stalk. -/
-instance instAlgebra
-    (y : FieldExtension.baseChange k K f) :
-    Algebra (X.presheaf.stalk (FieldExtension.toSource k K f y))
-      ((FieldExtension.baseChange k K f).presheaf.stalk y) :=
-  algebra k K f y
 
 end Source
 
@@ -254,55 +217,6 @@ instance instGroundTower
 end Point
 
 namespace Tensor
-
-/-- The canonical `k`-algebra map from the source stalk to the pullback-point tensor ring. -/
-abbrev sourceMap
-    (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    (y : FieldExtension.baseChange k K f) :
-    X.presheaf.stalk (FieldExtension.toSource k K f y) →ₐ[k]
-      pointTensor k K f y :=
-  { toRingHom := ((Triplet.ofPoint y).tensorInl.hom).comp
-      (X.residue (FieldExtension.toSource k K f y)).hom
-    commutes' := sorry }
-
-/-- The map from the source-stalk tensor product to the pullback-point tensor ring. -/
-abbrev pointMap
-    (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    (y : FieldExtension.baseChange k K f) :
-    stalkTensor k K f y →ₐ[k] pointTensor k K f y :=
-  Algebra.TensorProduct.productMap
-    (sourceMap k K f y)
-    (IsScalarTower.toAlgHom k K (pointTensor k K f y))
-
-/-- The canonical algebra structure from the source-stalk tensor product to a base-change stalk. -/
-noncomputable abbrev algebra
-    (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    (y : FieldExtension.baseChange k K f) :
-    Algebra (stalkTensor k K f y)
-      ((FieldExtension.baseChange k K f).presheaf.stalk y) :=
-  (Algebra.TensorProduct.productMap
-    (Source.map k K f y)
-    (IsScalarTower.toAlgHom k K ((FieldExtension.baseChange k K f).presheaf.stalk y))).toRingHom.toAlgebra
-
-/-- Typeclass bridge for the source-stalk tensor algebra on a base-change stalk. -/
-noncomputable instance instAlgebra
-    (y : FieldExtension.baseChange k K f) :
-    Algebra (stalkTensor k K f y)
-      ((FieldExtension.baseChange k K f).presheaf.stalk y) :=
-  algebra k K f y
-
-/-- The prime of the source-stalk tensor product lying over a base-change point. -/
-abbrev primeIdeal
-    (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    (y : FieldExtension.baseChange k K f) :
-    Ideal (stalkTensor k K f y) :=
-  Ideal.comap
-    (pointMap k K f y).toRingHom
-    (pointPrimeIdeal k K f y)
 
 end Tensor
 

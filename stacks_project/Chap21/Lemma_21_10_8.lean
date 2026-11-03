@@ -18,8 +18,6 @@ short exact sequence of abelian sheaves surjective on sections.  The reusable ow
 degree-parametric cofinal-vanishing predicate specialized to degree one. -/
 
 #check @CategoryTheory.Cech.VanishesCofinally
-#check @CategoryTheory.Cech.VanishesCofinally.exists_refinement
+
 #check @CategoryTheory.Sheaf.Cech.VanishesCofinally
 
-@[stacks 03F8 "surjectivity on sections from cofinal Cech vanishing"]
-#check @CategoryTheory.Sheaf.Cech.VanishesCofinally.surjective_right

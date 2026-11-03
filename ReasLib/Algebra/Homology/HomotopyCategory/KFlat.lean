@@ -41,10 +41,6 @@ variable {I : Type w} [AddMonoid I] [DecidableEq I]
 abbrev IsKFlat (K : HomotopyCategory C c) : Prop :=
   HomologicalComplex.IsKFlat K.as
 
-/-- K-flatness of a homotopy-category object is K-flatness of its representative complex. -/
-theorem isKFlat_iff (K : HomotopyCategory C c) :
-    K.IsKFlat ↔ HomologicalComplex.IsKFlat K.as := sorry
-
 end Shape
 
 /-- K-flat cochain complexes in the homotopy category, as an object property. -/
@@ -59,19 +55,8 @@ abbrev KFlat (C : Type u) [Category.{v} C] [Preadditive C]
     [MonoidalCategory C] [MonoidalPreadditive C] :=
   (kFlat C).FullSubcategory
 
-/-- Membership in `kFlat C` is K-flatness of the represented cochain complex. -/
-theorem mem_kFlat (K : HomotopyCategory C (up ℤ)) :
-    kFlat C K ↔ K.IsKFlat := sorry
-
 namespace KFlat
 
-/-- K-flat homotopy objects are closed under isomorphisms. -/
-@[stacks 06XZ "isomorphism stability of K-flat homotopy objects"]
-instance isClosedUnderIsomorphisms :
-    (kFlat C).IsClosedUnderIsomorphisms := sorry
-
 end KFlat
-
-
 
 end CategoryTheory.HomotopyCategory

@@ -47,19 +47,4 @@ noncomputable def quotientEquivTensor (I : Ideal R) :
     (TensorProduct.comm S _ N).trans <|
     TensorProduct.AlgebraTensorModule.cancelBaseChange R S S N (R ⧸ I)
 
-/-- `quotientEquivTensor` sends a quotient representative to the corresponding tensor with
-`1 : R / I`. -/
-@[simp, stacks 0312 "mapped-ideal quotient tensor equivalence on representatives"]
-theorem quotientEquivTensor_apply_mk (I : Ideal R) (n : N) :
-    quotientEquivTensor (R := R) (S := S) I (Submodule.Quotient.mk n) =
-      n ⊗ₜ[R] (1 : R ⧸ I) := sorry
-
-/-- The inverse tensor presentation sends `n tensor 1` to the quotient class of `n`. -/
-@[simp, stacks 0312 "inverse mapped-ideal quotient tensor equivalence on generators"]
-theorem quotientEquivTensor_symm_apply_tmul_one (I : Ideal R) (n : N) :
-    (quotientEquivTensor (R := R) (S := S) I).symm (n ⊗ₜ[R] (1 : R ⧸ I)) =
-      Submodule.Quotient.mk n := by
-  apply (quotientEquivTensor (R := R) (S := S) I).injective
-  simp
-
 end Ideal.Quotient.Map

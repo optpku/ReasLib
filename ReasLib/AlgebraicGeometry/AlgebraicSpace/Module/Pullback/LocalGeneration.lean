@@ -25,10 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-/-- The pullback of a finite-type module sheaf along any morphism of algebraic spaces is of
-finite type. -/
-instance pullback_isFiniteType {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : Y ⟶ X)
-    (F : X.Modules) [F.IsFiniteType] : ((pullback f).obj F).IsFiniteType :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

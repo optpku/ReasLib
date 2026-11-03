@@ -334,50 +334,6 @@ instance instVarietyOverBase (p : ℕ) [Fact p.Prime] [Fact (2 < p)] :
     Variety (overBase p) :=
   overBase_variety p (Fact.out : 2 < p)
 
-/-- If `2 < p`, the cusp hypersurface is regular. -/
-theorem scheme_regular (p : ℕ) [Fact p.Prime] (hp : 2 < p) :
-    Scheme.Regular (scheme p) := sorry
-
-/-- The canonical regular scheme structure on the cusp hypersurface in
-characteristic greater than two. -/
-instance instRegularScheme (p : ℕ) [Fact p.Prime] [Fact (2 < p)] :
-    Scheme.Regular (scheme p) :=
-  scheme_regular p (Fact.out : 2 < p)
-
-/-- If `2 < p`, the cusp coordinate ring is geometrically reduced over
-`𝔽_p(t)`. -/
-theorem coordinateRing_isGeometricallyReduced (p : ℕ) [Fact p.Prime]
-    (hp : 2 < p) :
-    Algebra.IsGeometricallyReduced (BaseField p) (CoordinateRing p) := sorry
-
-/-- The canonical geometrically reduced algebra structure on the cusp
-coordinate ring in characteristic greater than two. -/
-instance instIsGeometricallyReducedCoordinateRing
-    (p : ℕ) [Fact p.Prime] [Fact (2 < p)] :
-    Algebra.IsGeometricallyReduced (BaseField p) (CoordinateRing p) :=
-  coordinateRing_isGeometricallyReduced p (Fact.out : 2 < p)
-
-/-- If `2 < p`, the cusp hypersurface is geometrically reduced over `𝔽_p(t)`. -/
-theorem overBase_geometricallyReduced (p : ℕ) [Fact p.Prime] (hp : 2 < p) :
-    SchemeOverField.geometricallyReduced (overBase p) := by
-  apply (SchemeOverField.geometricallyReduced_iff_morphismGeometricallyReduced (overBase p)).2
-  exact SchemeOverField.geometricallyReduced_spec_iff_isGeometricallyReduced.2
-    (coordinateRing_isGeometricallyReduced p hp)
-
-/-- If `2 < p`, the cusp coordinate ring is not geometrically normal over
-`𝔽_p(t)`. -/
-theorem coordinateRing_not_isGeometricallyNormal (p : ℕ) [Fact p.Prime]
-    (hp : 2 < p) :
-    ¬ Algebra.IsGeometricallyNormal (BaseField p) (CoordinateRing p) := sorry
-
-/-- If `2 < p`, the cusp hypersurface is not geometrically normal over
-`𝔽_p(t)`. -/
-theorem overBase_not_geometricallyNormal (p : ℕ) [Fact p.Prime] (hp : 2 < p) :
-    ¬ SchemeOverField.geometricallyNormal (overBase p) := by
-  intro h
-  exact coordinateRing_not_isGeometricallyNormal p hp
-    (isGeometricallyNormal_of_geometricallyNormal_spec (BaseField p) (CoordinateRing p) h)
-
 end Cusp
 
 end AlgebraicGeometry.RationalFunctionRegularityCounterexample

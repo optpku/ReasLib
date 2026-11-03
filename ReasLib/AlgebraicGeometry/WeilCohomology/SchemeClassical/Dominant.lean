@@ -36,17 +36,6 @@ variable [∀ X, GradedAlgebra (Hgrade X)] [∀ X, GradedAlgebra (CHgrade X)]
 variable {cyclePullback : ∀ {X Y : V}, (X ⟶ Y) → CHgrade Y →ₐᵍ[ℤ] CHgrade X}
 variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 
-/-- Pullback along a dominant morphism between irreducible represented schemes is injective
-on total cohomology. -/
-theorem pullback_injective_of_isDominant
-    (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward)
-    {X Y : V} (f : X ⟶ Y)
-    [IrreducibleSpace (T.scheme.obj X).left]
-    [IrreducibleSpace (T.scheme.obj Y).left]
-    [IsDominant (T.scheme.map f).left] :
-    Function.Injective (T.pullback f) := sorry
-
 end SchemeClassicalTheory
 
 end WeilCohomology

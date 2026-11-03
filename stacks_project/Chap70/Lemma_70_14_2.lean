@@ -26,26 +26,8 @@ universe u
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
 
 /- Lemma 70.14.2 (1): the ideal-torsion subsheaf is quasi-coherent. -/
-@[stacks 0856] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.idealTorsionSubsheaf_isQuasicoherent :
-    ∀ (I : IdealSubobject X) (ℱ : X.Modules),
-      [(I : X.Modules).IsQuasicoherent] → [(I : X.Modules).IsFiniteType] →
-      [ℱ.IsQuasicoherent] → (idealTorsionSubsheaf I ℱ).IsQuasicoherent)
 
 /- Lemma 70.14.2 (2): affine sections are annihilated by the ideal sections. -/
-@[stacks 0856] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.range_idealTorsionSubsheafι_app_eq_affine_annihilatedSections :
-    ∀ (I : IdealSubobject X) (ℱ : X.Modules),
-      [(I : X.Modules).IsQuasicoherent] → [(I : X.Modules).IsFiniteType] →
-      [ℱ.IsQuasicoherent] → ∀ (U : affineEtaleSite X),
-      Set.range ((idealTorsionSubsheafι I ℱ).val.app (op U.obj)) =
-        setOf (fun s ↦ ∀ a, a ∈ SheafOfModules.Subobject.sections I (op U.obj) → a • s = 0))
 
 /- Lemma 70.14.2 (3): stalk sections are annihilated by the ideal germs. -/
-@[stacks 0856] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.range_idealTorsionSubsheafι_stalk_eq_annihilatedStalkSections :
-    ∀ (I : IdealSubobject X) (ℱ : X.Modules),
-      [(I : X.Modules).IsQuasicoherent] → [(I : X.Modules).IsFiniteType] →
-      [ℱ.IsQuasicoherent] → ∀ (xbar : GeometricPoint X),
-      Set.range (stalkMap xbar (idealTorsionSubsheafι I ℱ)) =
-        setOf (isAnnihilatedByIdealStalk I ℱ xbar))
+

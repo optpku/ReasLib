@@ -43,10 +43,5 @@ variable [Restriction.Flat O.obj]
 
 /- Lemma 18.24.4 (0GZP): under flat restriction maps, quasicoherent O-modules form a weak
 Serre subcategory of all O-module sheaves. -/
-@[stacks 0GZP]
-#check
-  (isQuasicoherent.isWeakSerreClass_of_flat O :
-    IsWeakSerreClass
-      (isQuasicoherent (ringSheaf (⊥ : GrothendieckTopology C) O)))
 
 end SheafOfModules

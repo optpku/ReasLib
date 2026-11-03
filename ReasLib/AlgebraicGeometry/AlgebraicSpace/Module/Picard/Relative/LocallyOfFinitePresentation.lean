@@ -18,21 +18,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.RelativePicard
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- The relative Picard functor of a flat, finitely presented, proper morphism
-preserving the structure sheaf after every scheme-valued base change is locally
-of finite presentation over the base. -/
-theorem isLocallyOfFinitePresentationOver (f : X ⟶ B)
-    [Flat f] [FinitePresentation f] [Proper f]
-    [Hom.IsIsoBaseChangeStructurePushforward f] :
-    IsLocallyOfFinitePresentationOver (picardFunctor f).obj := sorry
-
-/-- A morphism representing the relative Picard functor of a flat, finitely
-presented, proper morphism preserving the structure sheaf after every
-scheme-valued base change is locally of finite presentation. -/
-theorem isLocallyOfFinitePresentationOver_of_representable (f : X ⟶ B)
-    [Flat f] [FinitePresentation f] [Proper f]
-    [Hom.IsIsoBaseChangeStructurePushforward f] {Y : AlgebraicSpace S}
-    {π : Y ⟶ B} (e : (picardFunctor f).obj ≅ yonedaOver π) :
-    LocallyOfFinitePresentation π := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.RelativePicard

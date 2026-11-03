@@ -12,10 +12,3 @@ open CategoryTheory
 
 universe u v
 
-#check (AlgebraicGeometry.Scheme.DescentData.restrictCoproduct :
-  ∀ {I : Type v} [Small.{u} I] {S : AlgebraicGeometry.Scheme.{u}}
-    (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ S),
-    AlgebraicGeometry.Scheme.DescentData
-        (AlgebraicGeometry.Scheme.DescentData.coproductFamily X)
-        (AlgebraicGeometry.Scheme.DescentData.coproductArrow X f) ⥤
-      AlgebraicGeometry.Scheme.DescentData X f)

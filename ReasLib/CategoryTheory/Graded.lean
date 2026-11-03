@@ -53,13 +53,6 @@ instance instHomDecomposition [h : GradedCategory R C ι] (X Y : C) :
     DirectSum.Decomposition (fun i ↦ h.homDegree X Y i) :=
   h.homDecomposition X Y
 
-/-- The composite of two degree-zero morphisms again has degree zero. -/
-theorem comp_mem_homDegree_zero [GradedCategory R C ι]
-    {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z}
-    (hf : f ∈ GradedCategory.homDegree (R := R) (ι := ι) X Y 0)
-    (hg : g ∈ GradedCategory.homDegree (R := R) (ι := ι) Y Z 0) :
-    f ≫ g ∈ GradedCategory.homDegree (R := R) (ι := ι) X Z 0 := sorry
-
 end
 
 end GradedCategory

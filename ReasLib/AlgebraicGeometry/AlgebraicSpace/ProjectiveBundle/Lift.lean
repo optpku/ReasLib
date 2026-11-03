@@ -57,16 +57,6 @@ def baseChangeSection {T : AlgebraicSpace S} {π : P ⟶ X} {f : T ⟶ X}
     (σ : Lift π f) : T ⟶ pullback π f :=
   pullback.lift σ.hom (𝟙 T) (σ.fac.trans (Category.id_comp f).symm)
 
-/-- The sections of successive base changes form the canonical commutative square. -/
-theorem baseChangeSection_precomp {R T : AlgebraicSpace S} {π : P ⟶ X} {f : T ⟶ X}
-    (σ : Lift π f) (g : R ⟶ T) :
-    (precomp σ g).baseChangeSection ≫
-        pullback.lift (pullback.fst π (g ≫ f))
-          (pullback.snd π (g ≫ f) ≫ g)
-          ((pullback.condition (f := π) (g := g ≫ f)).trans
-            (Category.assoc (pullback.snd π (g ≫ f)) g f).symm) =
-      g ≫ σ.baseChangeSection := sorry
-
 /-- The canonical identity lift of a projective-bundle morphism along its own base map. -/
 def identity (π : P ⟶ X) : Lift π π :=
   ⟨𝟙 P, Category.id_comp π⟩
@@ -76,23 +66,7 @@ def identity (π : P ⟶ X) : Lift π π :=
 theorem identity_hom (π : P ⟶ X) :
     (identity π).hom = 𝟙 P := rfl
 
-/-- Pullback first along the structure morphism and then along a lift agrees with pullback
-along the specified source morphism of the lift. -/
-def pullbackSourceIso {T : AlgebraicSpace S} {π : P ⟶ X} {f : T ⟶ X}
-    (σ : Lift π f) (ℰ : X.Modules) :
-    (Modules.pullback σ.hom).obj ((Modules.pullback π).obj ℰ) ≅
-      (Modules.pullback f).obj ℰ :=
-  (Modules.pullbackCompIso σ.hom π).app ℰ ≪≫
-    eqToIso (congrArg (fun h ↦ (Modules.pullback h).obj ℰ) σ.fac)
-
 end Lift
-
-/-- Lifts through a fixed projective-bundle morphism are determined by their morphism into
-the total space. -/
-@[ext]
-theorem Lift.ext {T : AlgebraicSpace S} {π : P ⟶ X} {f : T ⟶ X}
-    (a b : Lift π f) (h : a.hom = b.hom) :
-    a = b := sorry
 
 /-- The commuting triangle of a lift. -/
 theorem Lift.fac_spec {T : AlgebraicSpace S} {π : P ⟶ X} {f : T ⟶ X}

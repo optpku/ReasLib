@@ -33,12 +33,5 @@ finite type and universally closed, and that `q` is separated. Then a
 morphism `g : Z' ⟶ Z` factors through the open subspace
 `baseLocus f q ⊂ Z` if and only if the base change
 `Unramified.overBaseChange f q g : X_{Z'} ⟶ Y_{Z'}` is a closed immersion. -/
-@[stacks 05XA] #check (AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion.exists_lift_iff_overBaseChange :
-    ∀ {S : Scheme.{u}}
-    {X Y Z Z' : AlgebraicSpace S} (f : X ⟶ Y) (q : Y ⟶ Z) (g : Z' ⟶ Z)
-    [LocallyOfFiniteType (f ≫ q)] [UniversallyClosed (f ≫ q)]
-    [Separated q],
-    (∃ ℓ : Z' ⟶ (baseLocus f q).X, ℓ ≫ (baseLocus f q).ι = g) ↔
-      IsClosedImmersion (Unramified.overBaseChange f q g))
 
 end AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion

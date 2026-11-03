@@ -14,5 +14,4 @@ import StacksCheckRecall
 /- Lemma 17.30.3 (0G3Y): each differential in the relative de Rham
 complex of a morphism of commutative ring sheaves is a differential operator
 of order at most one. -/
-@[stacks 0G3Y]
-#check @SheafOfModules.RingedSite.DeRham.d_isOrderOne
+

@@ -36,46 +36,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.ModuleDerived
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
-/-- Derived pushforward of a perfect complex along a flat proper finitely
-presented morphism of algebraic spaces is perfect. -/
-theorem pushforwardDerived_isPerfect_of_proper_flat
-    (f : X ⟶ Y) [Proper f] [FinitePresentation f] [Flat f]
-    (E : ModuleDerived X) (hE : IsPerfect E) :
-    IsPerfect ((Modules.moduleDerivedPushforward f).obj E) := sorry
-
-/-- The canonical derived base-change map for a perfect complex along a flat
-proper finitely presented morphism of algebraic spaces is an isomorphism for
-every cartesian base change. -/
-theorem pushforwardDerived_baseChange_isIso_of_proper_flat
-    {X' Y' : AlgebraicSpace S} (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
-    [Proper f] [Flat f] [FinitePresentation f]
-    (sq : IsPullback g' f' f g) (E : ModuleDerived X) (hE : IsPerfect E) :
-    IsIso ((DerivedBaseChange.map (derivedPullbackPushforwardAdjunction f)
-        (derivedPullbackPushforwardAdjunction f')
-        (DerivedQCoh.cohomologyBaseChangeCartesianIso sq)).app E) := sorry
-
-/-- Derived pushforward of a finitely presented module flat over the target of a
-proper finitely presented morphism of algebraic spaces is perfect when the module
-is viewed as a complex concentrated in degree zero. -/
-theorem pushforwardDerived_single_isPerfect_of_proper
-    (f : X ⟶ Y) [Proper f] [FinitePresentation f]
-    (G : Modules X) (hG_fp : G.IsFinitePresentation)
-    (hG_flat : ∀ x, Modules.flatOverAt G f x) :
-    IsPerfect ((Modules.moduleDerivedPushforward f).obj
-      ((DerivedCategory.singleFunctor (Modules X) 0).obj G)) := sorry
-
-/-- The canonical derived base-change map for a finitely presented module flat
-over the target of a proper finitely presented morphism of algebraic spaces is
-an isomorphism for every cartesian base change, with the module concentrated in
-degree zero. -/
-theorem pushforwardDerived_single_baseChange_isIso_of_proper
-    {X' Y' : AlgebraicSpace S} (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
-    [Proper f] [FinitePresentation f]
-    (sq : IsPullback g' f' f g) (G : Modules X) (hG_fp : G.IsFinitePresentation)
-    (hG_flat : ∀ x, Modules.flatOverAt G f x) :
-    IsIso ((DerivedBaseChange.map (derivedPullbackPushforwardAdjunction f)
-        (derivedPullbackPushforwardAdjunction f')
-        (DerivedQCoh.cohomologyBaseChangeCartesianIso sq)).app
-      ((DerivedCategory.singleFunctor (Modules X) 0).obj G)) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived

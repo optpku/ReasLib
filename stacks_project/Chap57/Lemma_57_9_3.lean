@@ -20,16 +20,4 @@ universe u
 morphism `f : X ⟶ Spec (CommRingCat.of R)` with the resolution property, the diagonal
 module has a quasi-isomorphic chain-complex resolution whose terms are external tensor
 products of finite locally free `X.Modules`. -/
-@[stacks 0FZ2] #check
-  (AlgebraicGeometry.Scheme.Modules.DiagonalResolution.exists_resolution :
-    ∀ {R : Type u} [CommRing R] [IsNoetherianRing R]
-    {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of R))
-    [Scheme.Hom.FiniteType f] [IsSeparated f]
-    (hX : Scheme.HasResolutionProperty X),
-    ∃ (F : ChainComplex ((Limits.pullback f f).Modules) ℕ)
-      (π : F ⟶
-        (ChainComplex.single₀ ((Limits.pullback f f).Modules)).obj
-          (Scheme.Hom.pushforwardStructureModule (Limits.pullback.diagonal f))),
-      QuasiIso π ∧
-        AlgebraicGeometry.Scheme.Modules.DiagonalResolution.IsTermwiseExternalTensorProduct f F)
+

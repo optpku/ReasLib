@@ -25,9 +25,4 @@ universe u v
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
-/-- Normality descends along a faithfully flat ring homomorphism. -/
-@[stacks 033G, stacks 0FIZ "normality descends along faithfully flat maps"]
-theorem isNormalRing {f : R →+* S} (hff : f.FaithfullyFlat) [IsNormalRing S] :
-    IsNormalRing R := sorry
-
 end RingHom.FaithfullyFlat

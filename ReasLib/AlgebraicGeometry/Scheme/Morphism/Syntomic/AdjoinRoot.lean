@@ -21,12 +21,4 @@ namespace AdjoinRoot
 
 variable {A : Type u} [CommRing A] {d : ℕ}
 
-/-- The spectrum map of an `AdjoinRoot` quotient by a bundled monic polynomial is finite. -/
-instance specMapIsFinite (p : Polynomial.MonicDegreeEq A d) :
-    IsFinite (Spec.map (CommRingCat.ofHom (AdjoinRoot.of p.1))) := sorry
-
-/-- The spectrum map of an `AdjoinRoot` quotient by a bundled monic polynomial is syntomic. -/
-instance specMapSyntomic (p : Polynomial.MonicDegreeEq A d) :
-    Syntomic (Spec.map (CommRingCat.ofHom (AdjoinRoot.of p.1))) := sorry
-
 end AdjoinRoot

@@ -27,11 +27,4 @@ namespace AlgebraicGeometry.Scheme.Flattening
 variable {X S : Scheme.{u}} (f : X ⟶ S) (ℱ : X.Modules) (p : ℕ)
 variable [Smooth f] [GeometricallyIrreducible f]
 
-/-- For a finitely presented module, the functor detecting fixed-rank freeness near every fibre
-generic point preserves directed limits of affine schemes over the base. -/
-theorem freeAtGenericPointsFunctor_preservesDirectedAffineLimits
-    [ℱ.IsFinitePresentation] :
-    Scheme.Over.PreservesDirectedAffineLimits S
-      (freeAtGenericPointsFunctor f ℱ p) := sorry
-
 end AlgebraicGeometry.Scheme.Flattening

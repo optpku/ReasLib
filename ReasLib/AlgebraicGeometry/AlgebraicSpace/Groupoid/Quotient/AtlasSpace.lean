@@ -27,21 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidAlgebraicSpace
 
-/-- The morphism from the object space to an algebraic space presenting the quotient
-stack, recovered from the canonical quotient atlas. -/
-def atlasSpace {S : Scheme.{u}} {Y : AlgebraicSpace S} (G : GroupoidAlgebraicSpace Y)
-    {X : AlgebraicSpace S} (e : SmallQuotient.quotientStack G ≌ X.toGroupoids) :
-    G.U.left ⟶ X :=
-  AlgebraicSpace.toGroupoids.recover (Bicategory.Equivalence.id _) e (SmallQuotient.atlas G)
-
-/-- The atlas morphism is the recovery of the canonical quotient atlas through the
-identity presentation of the object space and the given quotient presentation. -/
-theorem atlasSpace_spec {S : Scheme.{u}} {Y : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace Y) {X : AlgebraicSpace S}
-    (e : SmallQuotient.quotientStack G ≌ X.toGroupoids) :
-    atlasSpace G e =
-      AlgebraicSpace.toGroupoids.recover (Bicategory.Equivalence.id _) e
-        (SmallQuotient.atlas G) :=
-  rfl
-
 end AlgebraicGeometry.GroupoidAlgebraicSpace

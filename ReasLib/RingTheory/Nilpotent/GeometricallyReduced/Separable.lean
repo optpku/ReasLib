@@ -27,14 +27,4 @@ universe u v w
 
 namespace Algebra.IsGeometricallyReduced
 
-/-- Lemma 10.43.9 (Tag 0C2Y): geometric reducedness of a commutative algebra is invariant under
-restricting scalars along a separable algebraic extension of the ground field. -/
-@[stacks 0C2Y]
-theorem iff_of_isSeparable
-    {k : Type u} {k' : Type v} {A : Type w}
-    [Field k] [Field k'] [CommRing A]
-    [Algebra k k'] [Algebra k' A] [Algebra k A] [IsScalarTower k k' A]
-    [Algebra.IsSeparable k k'] :
-    IsGeometricallyReduced k A ↔ IsGeometricallyReduced k' A := sorry
-
 end Algebra.IsGeometricallyReduced

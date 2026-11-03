@@ -45,18 +45,9 @@ abbrev category (C : Type u) [Category.{v} C] [HasZeroObject C] [HasZeroMorphism
 
 namespace category
 
-/-- An object of the filtered-injective full subcategory has its canonical filtered-injective
-instance. -/
-instance isFilteredInjective (I : category C) : FilteredObject.IsFilteredInjective I.obj.obj :=
-  sorry
-
 end category
 
 namespace property
-
-/-- Finite filtered-injective objects are invariant under isomorphism. -/
-instance closedUnderIsomorphisms :
-    (property C).IsClosedUnderIsomorphisms := sorry
 
 end property
 
@@ -70,16 +61,6 @@ abbrev inclusion (C : Type u) [Category.{v} C] [HasZeroObject C] [HasZeroMorphis
 abbrev forget (C : Type u) [Category.{v} C] [HasZeroObject C] [HasZeroMorphisms C]
     [HasCokernels C] : category C ⥤ C :=
   inclusion C ⋙ FilteredObject.Finite.Forget.functor C
-
-/-- Objectwise computation for the filtered-injective forgetful functor. -/
-@[simp]
-theorem forget_obj (I : category C) :
-    (forget C).obj I = I.obj.obj.obj := sorry
-
-/-- Morphismwise computation for the filtered-injective forgetful functor. -/
-@[simp]
-theorem forget_map {I J : category C} (f : I ⟶ J) :
-    (forget C).map f = f.hom.hom.hom := sorry
 
 end FilteredObject.Finite.FilteredInjective
 

@@ -38,65 +38,9 @@ noncomputable abbrev componentIso (n : ℕ) :
       (i := n) (i' := Int.ofNat n) rfl ≪≫
     I.cochainComplexXIso (Int.ofNat n) n rfl
 
-/-- The components of `iso` commute with the differentials. -/
-theorem componentIso_comm (i j : ℕ)
-    (hij : (up ℕ).Rel i j) :
-    (componentIso I i).hom ≫ I.cocomplex.d i j =
-      (I.cochainComplex.restriction embeddingUpNat).d i j ≫
-        (componentIso I j).hom := sorry
-
-/-- Restricting the integer-indexed extension of an injective resolution along
-`embeddingUpNat` recovers its native cocomplex. -/
-noncomputable def iso :
-    I.cochainComplex.restriction embeddingUpNat ≅ I.cocomplex :=
-  HomologicalComplex.Hom.isoOfComponents
-    (componentIso I)
-    (componentIso_comm I)
-
-/-- The components of `iso` are the canonical restriction and extension
-comparisons. -/
-@[simp]
-theorem iso_hom_f (n : ℕ) :
-    (iso I).hom.f n = (componentIso I n).hom := sorry
-
-/-- The inverse components of `iso` are the canonical restriction and
-extension comparisons. -/
-@[simp]
-theorem iso_inv_f (n : ℕ) :
-    (iso I).inv.f n = (componentIso I n).inv := sorry
-
-/-- The restriction comparison is natural in a morphism of injective resolutions. -/
-@[reassoc]
-theorem iso_hom_naturality
-    {Y : C} {J : InjectiveResolution Y} {f : X ⟶ Y}
-    (g : Hom I J f) :
-    HomologicalComplex.restrictionMap g.hom' embeddingUpNat ≫
-        (iso J).hom =
-      (iso I).hom ≫ g.hom := sorry
-
 namespace Map
 
 variable {D : Type u₂} [Category.{v₂} D] [Abelian D]
-
-/-- After applying an additive functor, restricting the mapped integer-indexed resolution
-recovers the mapped native cocomplex. -/
-noncomputable def iso
-    (F : C ⥤ D) [F.Additive] :
-    (((F.mapHomologicalComplex (up ℤ)).obj I.cochainComplex).restriction embeddingUpNat) ≅
-      ((F.mapHomologicalComplex (up ℕ)).obj I.cocomplex) :=
-  (F.mapHomologicalComplex (up ℕ)).mapIso (Restriction.iso I)
-
-/-- The mapped restriction comparison is natural in a morphism of injective resolutions. -/
-@[reassoc]
-theorem iso_hom_naturality
-    (F : C ⥤ D) [F.Additive]
-    {Y : C} {J : InjectiveResolution Y} {f : X ⟶ Y}
-    (g : Hom I J f) :
-    HomologicalComplex.restrictionMap
-          ((F.mapHomologicalComplex (up ℤ)).map g.hom') embeddingUpNat ≫
-        (iso J F).hom =
-      (iso I F).hom ≫
-        (F.mapHomologicalComplex (up ℕ)).map g.hom := sorry
 
 end Map
 

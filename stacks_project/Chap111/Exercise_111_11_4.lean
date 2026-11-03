@@ -21,11 +21,5 @@ namespace MvPolynomial
 
 /- Exercise 111.11.4: for a field `k`, take `R = MvPolynomial ℕ k` and
 `I = idealOfVars ℕ k`. The quotient's degree-one self-Ext is not finite over `R`. -/
-@[stacks 0CRF] #check (MvPolynomial.ext_one_quotient_idealOfVars_not_finite :
-    (k : Type u) → [Field k] →
-      ¬ Module.Finite (MvPolynomial ℕ k)
-        (Abelian.Ext
-          (ModuleCat.of (MvPolynomial ℕ k) (MvPolynomial ℕ k ⧸ idealOfVars ℕ k))
-          (ModuleCat.of (MvPolynomial ℕ k) (MvPolynomial ℕ k ⧸ idealOfVars ℕ k)) 1))
 
 end MvPolynomial

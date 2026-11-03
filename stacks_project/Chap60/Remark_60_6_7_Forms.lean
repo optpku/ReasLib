@@ -13,8 +13,8 @@ public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers
 universe u v
 
 export KaehlerDifferential.DeRham (dividedPowerRelations dividedPowerDifferential
-  dividedPowerDifferentialForm dividedPowerDifferentialDerivation mem_dividedPowerRelations
-  dividedPowerDifferentialDerivation_apply dividedPowerDifferentialForm_zero)
+  dividedPowerDifferentialForm dividedPowerDifferentialDerivation 
+   )
 
 /- The divided-power differential quotient and its exterior powers. -/
 #check (KaehlerDifferential.DeRham.dividedPowerDifferential :

@@ -71,14 +71,6 @@ theorem localizedRing_depth_eq_krullDim (p : PrimeSpectrum R) [h : CohenMacaulay
   rw [← Module.supportDim_self_eq_ringKrullDim]
   exact (localizedRing_cohenMacaulay R p).supportDim_eq_moduleDepth.symm
 
-/-- A Cohen-Macaulay ring satisfies Serre's condition `(S_k)` for every `k`. -/
-theorem serreS (k : ℕ) [h : CohenMacaulayRing R] : SerreConditionS R k := sorry
-
-/-- A Noetherian ring is Cohen-Macaulay if it satisfies Serre's condition `(S_k)` for every
-`k`. -/
-theorem of_serreS [IsNoetherianRing R] (hS : ∀ k : ℕ, SerreConditionS R k) :
-    CohenMacaulayRing R := sorry
-
 end CohenMacaulayRing
 
 end

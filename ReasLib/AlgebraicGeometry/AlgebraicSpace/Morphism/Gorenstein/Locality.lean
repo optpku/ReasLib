@@ -27,51 +27,8 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- For a morphism with locally Noetherian fibres, Gorensteinness is equivalent
-to flatness and Gorenstein residue-field fibres after some surjective étale
-scheme chart, equivalently after every étale scheme chart. -/
-theorem gorenstein_tfae {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyNoetherianFibers f] :
-    List.TFAE
-      [ Gorenstein f
-      , Flat f ∧
-          ∃ (V : Over S) (b : ofOver V ⟶ Y),
-            (over (@AlgebraicGeometry.Etale)).presheaf b ∧
-              Surjective b ∧ residueFibersIsGorenstein (pullbackAlongScheme.snd f b)
-      , Flat f ∧
-          ∀ (V : Over S) (b : ofOver V ⟶ Y),
-            (over (@AlgebraicGeometry.Etale)).presheaf b →
-              residueFibersIsGorenstein (pullbackAlongScheme.snd f b) ] :=
-  sorry
-
 namespace Gorenstein
 
-/-- A morphism with locally Noetherian fibres is Gorenstein if and only if it is
-flat and some surjective étale scheme base change has Gorenstein residue-field
-fibres. -/
-theorem gorenstein_iff_flat_and_existsSurjectiveEtaleTarget {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyNoetherianFibers f] :
-    Gorenstein f ↔ Flat f ∧ existsSurjectiveEtaleTarget f :=
-  sorry
-
-/-- A morphism with locally Noetherian fibres is Gorenstein if and only if it is
-flat and every étale scheme base change has Gorenstein residue-field fibres. -/
-theorem gorenstein_iff_flat_and_forallEtaleTarget {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyNoetherianFibers f] :
-    Gorenstein f ↔ Flat f ∧ forallEtaleTarget f :=
-  sorry
-
 end Gorenstein
-
-/-- At a point of a morphism with locally Noetherian fibres, Gorensteinness
-is equivalent to flatness of the canonical étale local-ring map and
-Gorensteinness of its closed fibre. -/
-theorem gorensteinAt_iff_etaleLocalRingMap {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyNoetherianFibers f]
-    (xbar : GeometricPoint X) (x : Points X) (hx : xbar.liesOver x) :
-    GorensteinAt f x ↔
-      (etaleLocalRingMap f xbar).Flat ∧
-        IsGorensteinLocalRing (fiberEtaleLocalRing f xbar) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

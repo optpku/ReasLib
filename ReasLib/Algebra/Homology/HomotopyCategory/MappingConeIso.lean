@@ -31,12 +31,4 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Limits.HasZeroObject 𝒜] [Preadd
 variable {K₁ L₁ K₂ L₂ : CochainComplex 𝒜 ℤ}
 variable {f₁ : K₁ ⟶ L₁} {f₂ : K₂ ⟶ L₂}
 
-/-- Lemma 13.9.13: a morphism of standard mapping-cone triangles whose first two components are
-isomorphisms has an isomorphism as its third component. -/
-@[stacks 014K "mapping-cone triangle two-out-of-three"]
-theorem mappingCone_triangleh_isIso₃_of_isIso₁₂
-    (φ : mappingCone.triangleh f₁ ⟶ mappingCone.triangleh f₂)
-    [IsIso φ.hom₁] [IsIso φ.hom₂] :
-    IsIso φ.hom₃ := sorry
-
 end CategoryTheory

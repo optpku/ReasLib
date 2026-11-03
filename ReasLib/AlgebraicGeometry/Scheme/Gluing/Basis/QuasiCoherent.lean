@@ -304,29 +304,6 @@ def RealizesWithModule {X : Scheme.{u}} (f : X ⟶ S) (𝓕 : X.Modules) : Prop 
                 𝓕.restrict (f ⁻¹ᵁ D.U i).ι,
             LocalModuleCompatibility D f 𝓕 iScheme localTransition iModule
 
-/-- A realization supplies a realization witness for its underlying scheme-module pair. -/
-theorem Realization.realizesWithModule (R : D.Realization) :
-    D.RealizesWithModule R.toBase R.M := sorry
-
-/-- Every compatible basis-indexed quasi-coherent gluing datum admits an equipped global
-realization. -/
-@[stacks 01LI]
-theorem Realization.nonempty :
-    Nonempty D.Realization := sorry
-
-/-- Two chosen realizations have a unique compatible isomorphism intertwining all their local
-scheme and module identifications. -/
-theorem Realization.existsUniqueIso (R R' : D.Realization) :
-    ∃ e : RealizationIso D R R', ∀ e' : RealizationIso D R R', e' = e := sorry
-
-/-- Compatible basis-indexed quasi-coherent gluing data have a realization that is unique up
-to a unique compatible isomorphism. -/
-theorem existsRealizationUniqueUpToUniqueIso :
-    ∃ R : D.Realization, ∀ R' : D.Realization,
-      ∃ e : RealizationIso D R R', ∀ e' : RealizationIso D R R', e' = e := by
-  rcases Realization.nonempty D with ⟨R⟩
-  exact ⟨R, fun R' => Realization.existsUniqueIso D R R'⟩
-
 end BasisQuasiCoherentGluing
 
 end AlgebraicGeometry.Scheme.Modules

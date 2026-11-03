@@ -64,40 +64,6 @@ noncomputable def DomainChange.Left.inverse
 
 namespace DomainChange.Left.map
 
-/-- Left-domain transport is faithful when the changing-domain functor is faithful.
-
-This owner-specialized instance exposes `CategoricalPullback.map.faithful` without asking
-typeclass search to unfold `DomainChange.Left.map`. -/
-instance faithful
-    {A₀' : Type*} [Category A₀'] (E : A₀' ⥤ A₀)
-    (F : A₀ ⥤ D₀) (G : B₀ ⥤ D₀) [E.Faithful] :
-    (DomainChange.Left.map E F G).Faithful := sorry
-
-/-- Left-domain transport is full when the changing-domain functor is full.
-
-This owner-specialized instance exposes `CategoricalPullback.map.full`. -/
-instance full
-    {A₀' : Type*} [Category A₀'] (E : A₀' ⥤ A₀)
-    (F : A₀ ⥤ D₀) (G : B₀ ⥤ D₀) [E.Full] :
-    (DomainChange.Left.map E F G).Full := sorry
-
-/-- Left-domain transport is essentially surjective when the changing-domain functor is.
-
-This owner-specialized instance exposes `CategoricalPullback.map.essSurj`. -/
-instance essSurj
-    {A₀' : Type*} [Category A₀'] (E : A₀' ⥤ A₀)
-    (F : A₀ ⥤ D₀) (G : B₀ ⥤ D₀) [E.EssSurj] :
-    (DomainChange.Left.map E F G).EssSurj := sorry
-
-/-- Left-domain transport is an equivalence when the changing-domain functor is fully faithful
-and essentially surjective.
-
-This owner-specialized instance exposes `CategoricalPullback.map.isEquivalence`. -/
-instance isEquivalence
-    {A₀' : Type*} [Category A₀'] (E : A₀' ⥤ A₀)
-    (F : A₀ ⥤ D₀) (G : B₀ ⥤ D₀) [E.Full] [E.Faithful] [E.EssSurj] :
-    (DomainChange.Left.map E F G).IsEquivalence := sorry
-
 end DomainChange.Left.map
 
 end CatPullbackMore

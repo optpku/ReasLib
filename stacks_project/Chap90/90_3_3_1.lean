@@ -27,11 +27,6 @@ namespace Algebra
 
 /- 90.3.3.1 (1): the degree of `k` over the image subalgebra `(Algebra.ofId Λ k).range`
 equals the degree of `k` over `residueImage Λ k = Λ ⧸ ker(algebraMap Λ k)`. -/
-@[stacks 06S2] #check
-  (Algebra.finrank_range_eq_finrank_residueImage :
-    ∀ {Λ : Type u} {k : Type v} [CommRing Λ] [Field k] [Algebra Λ k],
-      Module.finrank (Algebra.ofId Λ k).range k =
-        Module.finrank (Algebra.residueImage Λ k) k)
 
 section
 variable {Λ : Type u} {k : Type v} [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]

@@ -29,8 +29,4 @@ universe u
 /- Lemma 32.20.3: Finite-presentation schemes over open neighborhoods of `s` containing `U`
 have colimit equivalent to compatible finite-presentation schemes over `U` and
 `Spec(𝒪_{S,s})`, identified over `Spec(𝒪_{S,s}) ×_S U`. -/
-@[stacks 0BQ5] #check
-  (AlgebraicGeometry.FinitePresentationOver.OpenNeighborhood.stalkGluingFunctor_isEquivalence :
-    ∀ (S : Scheme.{u}) (U : S.Opens) [QuasiCompact U.ι]
-      (s : S), s ∉ (U : Set S) →
-      (AlgebraicGeometry.FinitePresentationOver.OpenNeighborhood.stalkGluingFunctor S U s).IsEquivalence)
+

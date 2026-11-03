@@ -34,23 +34,5 @@ point of `Spec(A)` maps to a point of `|Y|` in the image of `|X| ⟶ |Y|`, then
 there exists a 2-commutative diagram `Spec(A') ⟶ X` over `Spec(A) ⟶ Y` where
 `A → A'` is an extension of valuation rings in the sense of
 `IsExtensionOfValuationRings` (More on Algebra, Definition 15.124.1). -/
-@[stacks 0DN5] #check
-  (AlgebraicGeometry.AlgebraicStack.Flat.exists_isExtensionOfValuationRings :
-    ∀ {S : Scheme.{u}}
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    {f : X ⟶ Y} [Flat f] {A : Type u} [CommRing A] [IsDomain A] [ValuationRing A]
-    (σ : Spec (.of A) ⟶ S) (g : GroupoidsOver.slice (Over.mk σ) ⟶ Y)
-    (h_image : Points.map g (Points.ofSlice (IsLocalRing.closedPoint A)) ∈
-      Set.range (Points.map f)),
-    ∃ (A' : Type u) (_ : CommRing A') (_ : IsDomain A') (_ : ValuationRing A')
-      (_ : Algebra A A') (_ : IsExtensionOfValuationRings A A')
-      (lift :
-        GroupoidsOver.slice
-            (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap A A')) ≫ σ)) ⟶
-          X),
-      Nonempty
-        (FiberedCategoryOver.Groupoids.overMap
-            (Over.homMk (Spec.map (CommRingCat.ofHom (algebraMap A A'))) rfl) ≫ g ≅
-          lift ≫ f))
 
 end AlgebraicGeometry.AlgebraicStack

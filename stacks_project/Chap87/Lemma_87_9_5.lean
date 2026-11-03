@@ -25,13 +25,4 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology
 universe u
 
 /- Lemma 87.9.5 -/
-@[stacks 0AIB] #check
-  (AlgebraicGeometry.IsAffineFormalAlgebraicSpace.iff_factorsThroughRepresentableAffineThickening :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}}
-      [HasWeakSheafify (AlgebraicGeometry.ChosenBigFppfSite.full.bigTopology S) (Type (u + 1))]
-      [HasPullbacks
-        (Sheaf (AlgebraicGeometry.ChosenBigFppfSite.full.bigTopology S) (Type (u + 1)))]
-      (X : Sheaf (AlgebraicGeometry.ChosenBigFppfSite.full.bigTopology S) (Type (u + 1))),
-      AlgebraicGeometry.IsAffineFormalAlgebraicSpace X ↔
-        AlgebraicGeometry.IsAffineFormalAlgebraicSpace.factorsThroughRepresentableAffineThickening X ∧
-          AlgebraicGeometry.ChosenBigFppfSite.IsCoequalizerOfRepresentables X)
+

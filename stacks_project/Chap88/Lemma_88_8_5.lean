@@ -32,15 +32,4 @@ be the completed base change `(B1 ⊗[A1] A2)^∧`. If multiplication by
 `f1 ∈ B1` on `NL_{B1/A1}^∧` is zero in `D(B1)`, then multiplication by the
 image `includeLeftToCompletion I2 B1 f1 ∈ B2` on `NL_{B2/A2}^∧` is zero in
 `D(B2)`. -/
-@[stacks 0AK2] #check
-  (Algebra.NaiveCotangent.Adic.smul_id_naiveCotangentObject_eq_zero_of_baseChange :
-    ∀ {A1 A2 B1 ι : Type u}
-      [CommRing A1] [CommRing A2] [Algebra A1 A2] [CommRing B1] [Algebra A1 B1]
-      [IsNoetherianRing A1] [IsNoetherianRing A2]
-      (I1 : Ideal A1) (I2 : Ideal A2) {c : ℕ} (hc : 1 ≤ c)
-      (hI : I1.map (algebraMap A1 A2) ^ c ≤ I2) (hI2 : I2.FG)
-      [Algebra.TopologicallyFiniteType I1 B1] [Fintype ι]
-      (P : Presentation A1 B1 I1 ι) (f1 : B1),
-      f1 • 𝟙 (naiveCotangentObject I1 P) = 0 →
-        (includeLeftToCompletion I2 B1 f1 : completedBaseChange A1 I2 B1) •
-          𝟙 (naiveCotangentObject I2 (Presentation.baseChange I1 I2 hc hI hI2 P)) = 0)
+

@@ -46,10 +46,3 @@ def axByHom (k : Type u) [CommRing k] :
 
 end AxBy
 
-/-- The image of the incidence projection is `D(x) ∪ D(y)` on prime spectra. -/
-theorem axByHom_comap_range (k : Type u) [Field k] [IsAlgClosed k] :
-    Set.range (comap (AxBy.axByHom k).toRingHom) =
-      (basicOpen (X 0 : MvPolynomial (Fin 2) k) :
-          Set (PrimeSpectrum (MvPolynomial (Fin 2) k))) ∪
-        (basicOpen (X 1 : MvPolynomial (Fin 2) k) :
-          Set (PrimeSpectrum (MvPolynomial (Fin 2) k))) := sorry

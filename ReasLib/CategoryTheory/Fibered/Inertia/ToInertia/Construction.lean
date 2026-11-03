@@ -32,22 +32,8 @@ section ToInertia
 
 variable {X : BasedCategory.{v₁, u₁} C} {Y : BasedCategory.{v₁', u₁'} C}
 
-/-- Forgetting the relative kernel condition commutes with projection to the base. -/
-@[stacks 04Z5 "relative-to-absolute inertia projection computation"]
-theorem RelativeInertia.toInertia.comm (F : X ⥤ᵇ Y) :
-    CategoryTheory.RelativeInertia.map (𝟭 X.obj) Y.p F.projectionIso ⋙
-        (inertia X).p =
-      (relativeInertia F).p := sorry
-
 /- Proof strategy: unfold the relative- and absolute-inertia projections; both sides map an
 inertia object and morphism through X.p. -/
-
-/-- Forget the relative kernel condition, mapping based relative inertia to absolute inertia. -/
-@[stacks 04Z5 "relative-to-absolute inertia comparison"]
-def RelativeInertia.toInertia (F : X ⥤ᵇ Y) :
-    relativeInertia F ⥤ᵇ inertia X where
-  toFunctor := CategoryTheory.RelativeInertia.map (𝟭 X.obj) Y.p F.projectionIso
-  w := RelativeInertia.toInertia.comm F
 
 end ToInertia
 

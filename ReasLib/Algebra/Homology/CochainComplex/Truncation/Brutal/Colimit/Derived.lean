@@ -29,11 +29,4 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
   [HasDerivedCategory.{w} A]
   [HasColimitsOfShape ℕ A] [HasExactColimitsOfShape ℕ A]
 
-/-- Stacks 0D8Z: the derived images of the brutal truncation stages have the
-original complex as a sequential homotopy colimit. -/
-@[stacks 0D8Z]
-theorem isOf (K : CochainComplex A ℤ) :
-    HomotopyColimit.IsOf (Trunc.diagram K ⋙ DerivedCategory.Q)
-      (DerivedCategory.Q.obj K) := sorry
-
 end CategoryTheory.CochainComplex.Brutal.Trunc.Colimit.Derived

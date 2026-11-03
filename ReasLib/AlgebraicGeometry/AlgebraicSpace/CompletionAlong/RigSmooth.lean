@@ -28,15 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A locally of finite type morphism into a locally Noetherian algebraic space
-that is smooth over the complement of a closed subset induces a rig-smooth map
-from the completion along its inverse image to the completion along that subset. -/
-@[stacks 0GDH]
-instance rigSmooth_completionAlongMap {S : Scheme.{u}}
-    {X X' : AlgebraicSpace S} [IsLocallyNoetherian X] (f : X' ⟶ X)
-    [AlgebraicSpace.LocallyOfFiniteType f] (T : Closeds (Points X))
-    [AlgebraicSpace.Smooth (Open.complementComparison f T)] :
-    FormalAlgebraicSpace.RigSmooth (completionAlong.map f T) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

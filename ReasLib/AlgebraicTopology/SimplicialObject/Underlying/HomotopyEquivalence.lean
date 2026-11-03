@@ -35,21 +35,4 @@ def homotopyEquivalences (U : A ⥤ Type w) :
   (SimplicialObject.homotopyEquivalences (Type w)).inverseImage
     ((SimplicialObject.whiskering A (Type w)).obj U)
 
-/-- Membership in `Underlying.homotopyEquivalences U` means that the degreewise image under
-`U` is a simplicial homotopy equivalence. -/
-@[simp, stacks 08P2 "membership in underlying homotopy equivalences"]
-theorem homotopyEquivalences_iff (U : A ⥤ Type w)
-    {X Y : SimplicialObject A} (f : X ⟶ Y) :
-    homotopyEquivalences U f ↔
-      IsHomotopyEquivalence (Functor.whiskerRight f U) := sorry
-
-/-- Detecting homotopy equivalences through a composite functor is the inverse image of the
-property detected after the second functor. -/
-@[stacks 08P2 "composition of underlying homotopy-equivalence detectors"]
-theorem homotopyEquivalences_comp
-    {B : Type u'} [Category.{v'} B] (F : A ⥤ B) (U : B ⥤ Type w) :
-    homotopyEquivalences (F ⋙ U) =
-      (homotopyEquivalences U).inverseImage
-        ((SimplicialObject.whiskering A B).obj F) := sorry
-
 end CategoryTheory.SimplicialObject.Underlying

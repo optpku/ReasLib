@@ -35,12 +35,4 @@ variable (O : Sheaf J CommRingCat.{w})
 variable [HasWeakSheafify J AddCommGrpCat.{w}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-/-- Invertible module sheaves form an essentially small object property at the natural universe
-of the module-sheaf category. -/
-@[stacks 040B "essential smallness"]
-instance invertibleObjects_essentiallySmall :
-    ObjectProperty.EssentiallySmall.{max u v w + 1}
-      (MonoidalCategory.isInvertibleObject
-        (C := ringedSiteModuleCategory.{u, v, w, w} J O)) := sorry
-
 end SheafOfModules.RingedSite

@@ -22,5 +22,3 @@ ring-map statement is owned by `DerivedCategory.IsPerfect.extension`.
 
 open CategoryTheory
 
-@[stacks 066W "Lemma 15.75.9"]
-#check @DerivedCategory.IsPerfect.extension

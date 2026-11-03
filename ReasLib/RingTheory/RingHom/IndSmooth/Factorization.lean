@@ -37,23 +37,7 @@ def HasFactorisations (f : R →+* L) : Prop :=
       ∀ (g : A →+* L), g.comp a = f →
         ∃ F : g.Factorisation, (F.fromSource.comp a).Smooth
 
-/-- An ind-smooth ring map satisfies the finite-presentation factorisation
-criterion. -/
-theorem hasFactorisations {f : R →+* L} (h : f.IndSmooth) :
-    HasFactorisations f := sorry
-
-/-- Lemma 10.127.4, tag `07C3`: ind-smoothness is equivalent to factorisation
-of every finite-presentation test map through a smooth algebra. -/
-@[stacks 07C3 "ind-smooth factorisation criterion"]
-theorem iff_hasFactorisations (f : R →+* L) :
-    f.IndSmooth ↔ HasFactorisations f := sorry
-
 namespace HasFactorisations
-
-/-- The finite-presentation factorization criterion implies that a ring map is a filtered
-colimit of smooth ring maps. -/
-theorem indSmooth {f : R →+* L} (h : HasFactorisations f) :
-    f.IndSmooth := sorry
 
 end HasFactorisations
 

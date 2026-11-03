@@ -14,8 +14,6 @@ import StacksCheckRecall
 
 /- Lemma 5.22.2: a space is profinite exactly under the canonical compact,
 Hausdorff, totally disconnected recognition criterion. -/
-@[stacks 08ZY "profinite recognition"]
-#check Profinite.exists_homeomorph_iff_t2Space_compactSpace_totallyDisconnectedSpace
 
 /- Lemma 5.22.2: every bundled profinite space has Mathlib's canonical
 cofiltered finite-discrete limit presentation. -/

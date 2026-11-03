@@ -20,7 +20,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 /- Lemma 90.28.1: being formally homotopic is an equivalence relation on sets
 of morphisms in CompleteLocalAlgCat Λ k. -/
-@[stacks 0DQB] #check (CompleteLocalAlgCat.FormallyHomotopic.equivalence :
-  ∀ {R S : CompleteLocalAlgCat Λ k},
-    _root_.Equivalence (CompleteLocalAlgCat.FormallyHomotopic :
-      (R ⟶ S) → (R ⟶ S) → Prop))
+

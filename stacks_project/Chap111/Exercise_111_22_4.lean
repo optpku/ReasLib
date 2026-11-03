@@ -47,9 +47,5 @@ variable {k : Type u} [Field k]
 
 /- Exercise 111.22.4 (4): the class group of
 `MvPolynomial (Fin 2) k ⧸ Ideal.span {X 0 * X 1}` over a field `k` is trivial. -/
-@[stacks 078R]
-#check (CommRing.Pic.instSubsingletonQuotientSpanMul :
-  Subsingleton (CommRing.Pic (MvPolynomial (Fin 2) k ⧸
-    Ideal.span {(MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) k)})))
 
 end

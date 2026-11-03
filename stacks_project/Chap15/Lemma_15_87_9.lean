@@ -21,4 +21,4 @@ import StacksCheckRecall
 sequential inverse systems of abelian groups admits derived-limit data for its stagewise tower.
 The data are noncanonical, so the shared statement correctly records their nonemptiness rather
 than choosing a derived-limit presentation. -/
-@[stacks 07KX] #check @CategoryTheory.DerivedLimit.isDerivedLimit_of_tower
+

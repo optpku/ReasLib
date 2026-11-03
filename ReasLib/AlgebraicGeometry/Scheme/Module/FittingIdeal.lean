@@ -41,15 +41,6 @@ def fittingIdealSheaf
   Scheme.IdealSheafData.ofIdeals fun U ↦
     Fit[Γ(S, U)]_(i)(Γ(ℱ, (U : S.Opens)))
 
-/-- On an affine open, `fittingIdealSheaf` is the ordinary Fitting ideal of the corresponding
-module of sections when the sheaf is finite type and quasi-coherent. -/
-@[simp]
-theorem fittingIdealSheaf_ideal
-    {S : Scheme.{u}} (ℱ : S.Modules) [ℱ.IsFiniteType] [ℱ.IsQuasicoherent]
-    (i : ℕ) (U : S.affineOpens) :
-    (fittingIdealSheaf ℱ i).ideal U =
-      Fit[Γ(S, U)]_(i)(Γ(ℱ, (U : S.Opens))) := sorry
-
 /-- The Fitting ideal sheaf one step below the indicated rank, with the predecessor of the
 zeroth Fitting ideal sheaf defined to be the zero ideal sheaf. -/
 abbrev precedingFittingIdealSheaf
@@ -72,14 +63,5 @@ theorem precedingFittingIdealSheaf_succ
     {S : Scheme.{u}} (ℱ : S.Modules) (r : ℕ) :
     precedingFittingIdealSheaf ℱ (r + 1) = fittingIdealSheaf ℱ r :=
   rfl
-
-/-- On an affine open, the predecessor Fitting ideal sheaf is the predecessor Fitting ideal of
-the corresponding module of sections. -/
-@[simp]
-theorem precedingFittingIdealSheaf_ideal
-    {S : Scheme.{u}} (ℱ : S.Modules) [ℱ.IsFiniteType] [ℱ.IsQuasicoherent]
-    (r : ℕ) (U : S.affineOpens) :
-    (precedingFittingIdealSheaf ℱ r).ideal U =
-      precedingFittingIdeal (Γ(S, U)) (Γ(ℱ, U)) r := sorry
 
 end AlgebraicGeometry.Scheme

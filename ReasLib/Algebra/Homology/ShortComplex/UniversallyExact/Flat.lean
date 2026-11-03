@@ -205,14 +205,4 @@ open CategoryTheory
 variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- An `R`-module `M` is flat if and only if every short exact complex whose right term is
-isomorphic to `M` is universally exact. -/
-@[stacks 058M]
-theorem iff_forall_shortExact_universallyExact :
-    Module.Flat R M ↔
-      ∀ (S : CategoryTheory.ShortComplex (ModuleCat.{v} R)),
-        S.ShortExact →
-        Nonempty (S.X₃ ≅ ModuleCat.of R M) →
-        S.UniversallyExact := sorry
-
 end Module.Flat

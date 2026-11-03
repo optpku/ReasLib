@@ -21,17 +21,4 @@ universe u
 
 namespace CategoryTheory.DerivedCategory.IsDualizingComplex
 
-/-- For a dualizing complex over a Noetherian commutative ring, localization of its
-cohomology at a minimal prime is nontrivial in exactly one integer degree. -/
-theorem existsUnique_localizedCohomology_nontrivial
-    {A : Type u} [CommRing A] [IsNoetherianRing A]
-    [MonoidalCategory (DerivedCategory (ModuleCat.{u} A))]
-    (H : MonoidalClosed (DerivedCategory (ModuleCat.{u} A)))
-    (ω : DerivedCategory (ModuleCat.{u} A)) (hω : ω.IsDualizingComplex H)
-    (p : PrimeSpectrum A) (hp : p.asIdeal ∈ minimalPrimes A) :
-    ∃! i : ℤ,
-      Nontrivial
-        (LocalizedModule.AtPrime p.asIdeal
-          ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj ω)) := sorry
-
 end CategoryTheory.DerivedCategory.IsDualizingComplex

@@ -28,12 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.ProjectiveSpace
 
-/-- Base change of standard projective `n`-space along a ring homomorphism is
-isomorphic, as a slice object, to standard projective `n`-space over the target. -/
-theorem schemeOver_baseChange
-    {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S) (n : ℕ) :
-    Nonempty
-      ((Over.pullback (Spec.map (CommRingCat.ofHom φ))).obj (schemeOver R n) ≅
-        schemeOver S n) := sorry
-
 end AlgebraicGeometry.ProjectiveSpace

@@ -28,12 +28,4 @@ namespace IsLocalRing.Kollar
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 
-/-- Lemma 10.119.3 (00P9): a one-dimensional Noetherian local ring of
-embedding dimension greater than one has a Kollar exceptional extension. -/
-@[stacks 00P9]
-theorem hasExceptionalExtension_of_embeddingDimension_gt_one
-    (hdim : ringKrullDim R = 1)
-    (hcot : 1 < Module.finrank (ResidueField R) (CotangentSpace R)) :
-    HasExceptionalExtension R := sorry
-
 end IsLocalRing.Kollar

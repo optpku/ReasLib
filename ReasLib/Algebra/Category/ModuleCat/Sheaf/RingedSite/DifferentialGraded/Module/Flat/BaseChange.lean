@@ -45,47 +45,6 @@ variable (F : CochainComplex
     (DifferentialGradedAlgebra.moduleCategory (J := JC) (𝒪 := OC)) ℤ ⥤
   CochainComplex
     (DifferentialGradedAlgebra.moduleCategory (J := JD) (𝒪 := OD)) ℤ)
-variable [F.LaxMonoidal]
-variable {A : DGA(OC)} {B : DGA(OD)}
-
-/-- A right DG module is graded-flat after the specified algebraic base change. -/
-@[stacks 0FSA "graded flatness after a specified base change"]
-def IsGradedFlat (φ : (DifferentialGradedAlgebra.map F).obj A ⟶ B)
-    (M : Mod(A, d)) : Prop :=
-  DifferentialGradedModule.IsGradedFlat ((DifferentialGradedModule.baseChange F φ).obj M)
-
-/-- Modules which are graded-flat after the specified algebraic base change. -/
-abbrev gradedFlatObjects
-    (φ : (DifferentialGradedAlgebra.map F).obj A ⟶ B) : ObjectProperty Mod(A, d) :=
-  fun M ↦ IsGradedFlat F φ M
-
-/-- A right DG module is relatively K-flat after the specified algebraic base change. -/
-@[stacks 0FSA "relative K-flatness after a specified base change"]
-def IsKFlat (φ : (DifferentialGradedAlgebra.map F).obj A ⟶ B)
-    (M : Mod(A, d)) : Prop :=
-  DifferentialGradedModule.IsKFlat ((DifferentialGradedModule.baseChange F φ).obj M)
-
-/-- Modules which are relatively K-flat after the specified algebraic base change. -/
-abbrev kFlatObjects
-    (φ : (DifferentialGradedAlgebra.map F).obj A ⟶ B) : ObjectProperty Mod(A, d) :=
-  fun M ↦ IsKFlat F φ M
-
-/-- A right DG module satisfies both fixed-base goodness conditions after the specified algebraic
-base change. -/
-@[stacks 0FSA "goodness after a specified base change"]
-def IsGoodAtBase (φ : (DifferentialGradedAlgebra.map F).obj A ⟶ B)
-    (M : Mod(A, d)) : Prop :=
-  DifferentialGradedModule.IsGoodAtBase ((DifferentialGradedModule.baseChange F φ).obj M)
-
-/-- Modules satisfying both fixed-base goodness conditions after the specified base change. -/
-abbrev goodAtBaseObjects
-    (φ : (DifferentialGradedAlgebra.map F).obj A ⟶ B) : ObjectProperty Mod(A, d) :=
-  fun M ↦ IsGoodAtBase F φ M
-
-/-- Goodness after a specified base change is the conjunction of its two atomic conditions. -/
-theorem isGoodAtBase_iff
-    (φ : (DifferentialGradedAlgebra.map F).obj A ⟶ B) (M : Mod(A, d)) :
-    IsGoodAtBase F φ M ↔ IsGradedFlat F φ M ∧ IsKFlat F φ M := sorry
 
 end SheafOfModules.RingedSite.DifferentialGradedModule.BaseChange
 

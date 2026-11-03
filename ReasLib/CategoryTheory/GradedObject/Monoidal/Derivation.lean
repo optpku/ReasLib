@@ -71,22 +71,6 @@ structure IsDerivation (A : GradedObject ℕ C)
     mul 0 (m + 1) ≫ A.reindex (Nat.zero_add (m + 1)) ≫ d m =
       (A 0 ◁ d m) ≫ mul 0 m ≫ A.reindex (Nat.zero_add m)
 
-/-- A derivation is determined by degree one when left multiplication by degree one generates
-every higher component. -/
-theorem IsDerivation.ext_left {A : GradedObject ℕ C}
-    {mul : ∀ n m : ℕ, A n ⊗ A m ⟶ A (n + m)}
-    {d e : A.Predifferential} [∀ n : ℕ, Epi (mul 1 (n + 1))]
-    (hd : IsDerivation A mul d) (he : IsDerivation A mul e)
-    (h₀ : d 0 = e 0) : d = e := sorry
-
-/-- A derivation is determined by degree one when right multiplication by degree one generates
-every higher component. -/
-theorem IsDerivation.ext_right {A : GradedObject ℕ C}
-    {mul : ∀ n m : ℕ, A n ⊗ A m ⟶ A (n + m)}
-    {d e : A.Predifferential} [∀ n : ℕ, Epi (mul (n + 1) 1)]
-    (hd : IsDerivation A mul d) (he : IsDerivation A mul e)
-    (h₀ : d 0 = e 0) : d = e := sorry
-
 end Monoidal
 
 end CategoryTheory.GradedObject

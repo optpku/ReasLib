@@ -22,14 +22,3 @@ needed in this source-facing file.
 
 @[expose] public section
 
-@[stacks 00NO "homogeneous grade and successive quotient"]
-#check @Ideal.AssociatedGraded.gradeEquivPiece
-
-@[stacks 00NO "residue-field-linear homogeneous comparison"]
-#check @Ideal.AssociatedGraded.gradeEquivPieceResidueField
-
-@[stacks 00NO "comparison on a stage class"]
-#check @Ideal.AssociatedGraded.gradeEquivPieceResidueField_stageClassLinear
-
-@[stacks 00NO "associated-graded piece Hilbert value"]
-#check @Ideal.AssociatedGraded.piece_length_eq_phi

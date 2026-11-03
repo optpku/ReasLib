@@ -34,18 +34,8 @@ endomorphism of the `Λ[G]`-module `M`. Then the G-trace of the mixed-ring
 tensor `u ⊗ v` on the diagonal tensor `P ⊗[A] M` equals the product
 `Tr_A^G(u; P) · Tr_Λ(v; M)` in `Λ♮`, where the product is the `A`-module
 action on `Λ♮` after the identification `A♮ ≃+ A`. -/
-@[stacks 03UA] #check (LinearMap.FiniteProjective.traceG_tmulEnd :
-  ∀ (u : Module.End (A[G]) P) (v : Module.End (Λ[G]) M),
-    traceG (Diagonal.tmulEnd A Λ G P M u v) =
-      CommutatorQuotient.mkAddEquiv.symm (traceG u) •
-        (traceNatural (v.restrictScalars Λ) : Λ♮))
 
 /- If `Tr_A^G(u; P)` is the class of `a` in `A♮`, then the mixed-ring identity
 specializes to `Tr_Λ^G(u ⊗ v) = a • Tr_Λ(v; M)`. -/
-#check (LinearMap.FiniteProjective.traceG_tmulEnd_mk :
-  ∀ (u : Module.End (A[G]) P) (v : Module.End (Λ[G]) M) (a : A)
-    (ha : CommutatorQuotient.mk a = traceG u),
-    traceG (Diagonal.tmulEnd A Λ G P M u v) =
-      a • traceNatural (v.restrictScalars Λ))
 
 end LinearMap.FiniteProjective

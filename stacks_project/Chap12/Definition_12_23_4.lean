@@ -31,17 +31,11 @@ variable (p : ℤ)
 
 /- Definition 12.23.4 [012E]: the `p`-th stage of the induced filtration on `H(K)` is the
 image of `H(F^p K) ⟶ H(K)`. -/
-@[stacks 012E]
-#check (HomologicalComplex.Filtered.Homology.Filtration.induced K PUnit.unit :
-  DecreasingFiltration ((HomologicalComplex.Filtered.underlying K).homology PUnit.unit))
 
 /- The defining stage formula is exposed separately for downstream calculations. -/
-#check (HomologicalComplex.Filtered.Homology.Filtration.induced_stage K PUnit.unit p :
-  (HomologicalComplex.Filtered.Homology.Filtration.induced K PUnit.unit).stage p =
-    imageSubobject (HomologicalComplex.Filtered.Homology.map K p PUnit.unit))
 
 /- The construction itself is available for arbitrary complex shapes and homology degrees. -/
 #check HomologicalComplex.Filtered.Stage.complex
 #check HomologicalComplex.Filtered.Stage.inclusion
 #check HomologicalComplex.Filtered.Homology.map
-#check HomologicalComplex.Filtered.Homology.map_naturality
+

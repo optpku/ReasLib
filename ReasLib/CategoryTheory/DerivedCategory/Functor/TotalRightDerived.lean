@@ -45,15 +45,6 @@ abbrev Functor.RightDerived.KInjective.HasDerived (F : A ⥤ B) [F.Additive] : P
   (Functor.Homotopy.toDerived F).HasRightDerivedFunctor
     (HomotopyCategory.quasiIso A (up ℤ))
 
-/-- K-injective resolutions give a right derived functor for the homotopy-to-derived functor
-associated to an additive functor with Grothendieck-abelian source. -/
-@[stacks 05TH]
-instance Functor.RightDerived.KInjective.hasDerived
-    (F : A ⥤ B) [F.Additive] [IsGrothendieckAbelian.{w} A] :
-    Functor.RightDerived.KInjective.HasDerived F := by
-  letI := HasDerivedCategory.standard A
-  exact Functor.KInjectiveModel.Homotopy.hasRightDerived F
-
 /-- The K-injective specialization of the total right derived functor. -/
 @[stacks 05TH]
 abbrev Functor.RightDerived.KInjective.functor
@@ -102,69 +93,10 @@ def cochainExtensionDesc (F : A ⥤ B) [F.Additive]
   exact (functor F).rightDerivedDesc (unit F)
     (HomotopyCategory.quasiIso A (up ℤ)) G (cochainExtensionHomotopy F G β)
 
-/-- The cochain extension map has the required comparison with the given cochain unit. -/
-theorem cochainExtensionDesc_fac (F : A ⥤ B) [F.Additive]
-    [(Functor.Homotopy.toDerived F).HasRightDerivedFunctor
-      (HomotopyCategory.quasiIso A (up ℤ))]
-    (G : DerivedCategory A ⥤ DerivedCategory B)
-    (β : F.mapHomologicalComplex (up ℤ) ⋙ DerivedCategory.Q ⟶ DerivedCategory.Q ⋙ G) :
-    cochainUnit F ≫ Functor.whiskerLeft DerivedCategory.Q (cochainExtensionDesc F G β) = β :=
-  sorry
-
-/-- The actual cochain left-extension arrow uses that chosen universal map. -/
-def cochainInitialExtensionDesc (F : A ⥤ B) [F.Additive]
-    [(Functor.Homotopy.toDerived F).HasRightDerivedFunctor
-      (HomotopyCategory.quasiIso A (up ℤ))]
-    (E : Functor.LeftExtension (DerivedCategory.Q (C := A))
-      (F.mapHomologicalComplex (up ℤ) ⋙ DerivedCategory.Q (C := B))) :
-    Functor.LeftExtension.mk (functor F) (cochainUnit F) ⟶ E :=
-  StructuredArrow.homMk (cochainExtensionDesc F E.right E.hom)
-    (cochainExtensionDesc_fac F E.right E.hom)
-
-/-- Quotient descent and the caller's homotopy-derived uniqueness determine this arrow. -/
-theorem cochainInitialExtensionDesc_unique (F : A ⥤ B) [F.Additive]
-    [(Functor.Homotopy.toDerived F).HasRightDerivedFunctor
-      (HomotopyCategory.quasiIso A (up ℤ))]
-    (E : Functor.LeftExtension (DerivedCategory.Q (C := A))
-      (F.mapHomologicalComplex (up ℤ) ⋙ DerivedCategory.Q (C := B)))
-    (m : Functor.LeftExtension.mk (functor F) (cochainUnit F) ⟶ E) :
-    m = cochainInitialExtensionDesc F E := sorry
-
-/-- The cochain universal witness retains the caller's chosen homotopy-derived model. -/
-def cochainInitialWitness (F : A ⥤ B) [F.Additive]
-    [(Functor.Homotopy.toDerived F).HasRightDerivedFunctor
-      (HomotopyCategory.quasiIso A (up ℤ))] :
-    (Functor.LeftExtension.mk (functor F) (cochainUnit F)).IsUniversal :=
-  CategoryTheory.Limits.IsInitial.ofUniqueHom
-    (cochainInitialExtensionDesc F) (cochainInitialExtensionDesc_unique F)
-
 end Functor.RightDerived.Homotopy
 
 namespace Functor.RightDerived.KInjective
 
-/-- The K-injective cochain comparison exhibits the specialization as a right derived functor. -/
-@[stacks 05TH]
-theorem isRightDerived
-    (F : A ⥤ B) [F.Additive] [IsGrothendieckAbelian.{w} A]
-    [Functor.RightDerived.KInjective.HasDerived F] :
-    (Functor.RightDerived.KInjective.functor F).IsRightDerivedFunctor
-      (Functor.RightDerived.KInjective.unit F)
-      (HomologicalComplex.quasiIso A (up ℤ)) where
-  isLeftKanExtension :=
-    { nonempty_isUniversal := ⟨Functor.RightDerived.Homotopy.cochainInitialWitness F⟩ }
-
 end Functor.RightDerived.KInjective
-
-/-- The cochain-level functor induced by an additive functor admits the canonical total right
-derived functor obtained through K-injective resolutions. -/
-@[stacks 05TH]
-instance Functor.RightDerived.Cochain.hasDerived
-    (F : A ⥤ B) [F.Additive] [IsGrothendieckAbelian.{w} A] :
-    (Functor.RightDerived.Cochain.toDerived F).HasRightDerivedFunctor
-      (HomologicalComplex.quasiIso A (up ℤ)) := by
-  letI := HasDerivedCategory.standard A
-  exact Functor.KInjectiveModel.hasRightDerived F
-
-
 
 end CategoryTheory

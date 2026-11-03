@@ -26,18 +26,9 @@ namespace Scheme.Hom
 
 variable {X S : Scheme.{u}}
 
-/-- A scheme morphism is étale at a source point if and only if it is flat and
-G-unramified at that point. -/
-theorem etaleAt_iff_flatAt_and_gUnramifiedAt (f : X ⟶ S) (x : X) :
-    f.EtaleAt x ↔ Scheme.Hom.flatAt f x ∧ f.GUnramifiedAt x := sorry
-
 end Scheme.Hom
 
 namespace Etale
-
-/-- A scheme morphism is étale if and only if it is flat and G-unramified. -/
-theorem iff_flat_and_gUnramified {X S : Scheme.{u}} (f : X ⟶ S) :
-    Etale f ↔ Flat f ∧ GUnramified f := sorry
 
 end Etale
 

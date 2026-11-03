@@ -51,42 +51,11 @@ structure DeltaOneHomotopy (a b : U ⟶ V) where
 
 namespace DeltaOneHomotopy
 
-/-- Extensionality for product-free `Δ[1]`-indexed cosimplicial homotopies. -/
-@[ext, stacks 0FKJ "product-free cosimplicial homotopy extensionality"]
-theorem ext {H K : DeltaOneHomotopy a b}
-    (h : ∀ ⦃n : SimplexCategory⦄, (i : (Δ[1] : SSet.{0}).obj (op n)) →
-      H.hom i = K.hom i) : H = K := sorry
-
 /-- A product-free homotopy evaluates to its component at every simplex of `Δ[1]`. -/
 @[stacks 0FKJ "evaluation of a product-free cosimplicial homotopy"]
 instance : CoeFun (DeltaOneHomotopy a b) (fun _ ↦ ∀ ⦃n : SimplexCategory⦄,
     (Δ[1] : SSet.{0}).obj (op n) → (U.obj n ⟶ V.obj n)) where
   coe H := fun {_} i ↦ H.hom i
-
-/-- The constant product-free `Δ[1]`-indexed homotopy on a cosimplicial morphism. -/
-@[stacks 0FKJ "constant product-free cosimplicial homotopy"]
-def refl (a : U ⟶ V) : DeltaOneHomotopy a a where
-  hom {_} _ := a.app _
-  zero_endpoint := sorry
-  one_endpoint := sorry
-  naturality := sorry
-
-/-- Every component of the constant product-free homotopy is the original morphism component. -/
-@[simp, stacks 0FKJ "constant product-free homotopy component"]
-theorem refl.hom (a : U ⟶ V) {n : SimplexCategory}
-    (i : (Δ[1] : SSet.{0}).obj (op n)) :
-    (refl a).hom i = a.app n := sorry
-
-/-- Transport the constant product-free homotopy along an equality of morphisms. -/
-@[stacks 0FKJ "equality transport for product-free cosimplicial homotopy"]
-def ofEq (h : a = b) : DeltaOneHomotopy a b :=
-  h ▸ refl a
-
-/-- Every component of an equality-transport product-free homotopy is the source component. -/
-@[simp, stacks 0FKJ "equality-transport product-free homotopy component"]
-theorem ofEq.hom (h : a = b) {n : SimplexCategory}
-    (i : (Δ[1] : SSet.{0}).obj (op n)) :
-    (ofEq h).hom i = a.app n := sorry
 
 /-- Transport a product-free `Δ[1]`-indexed homotopy along endpoint equalities. -/
 @[stacks 0FKJ "endpoint transport for product-free cosimplicial homotopies"]
@@ -94,13 +63,6 @@ def cast {a b a' b' : U ⟶ V}
     (ha : a = a') (hb : b = b') (H : DeltaOneHomotopy a b) :
     DeltaOneHomotopy a' b' :=
   ha ▸ hb ▸ H
-
-/-- The simplex-indexed component is unchanged by endpoint transport. -/
-@[simp, stacks 0FKJ "component formula for transported product-free homotopies"]
-theorem cast.hom {a b a' b' : U ⟶ V}
-    (ha : a = a') (hb : b = b') (H : DeltaOneHomotopy a b)
-    {n : SimplexCategory} (i : (Δ[1] : SSet.{0}).obj (op n)) :
-    (cast ha hb H).hom i = H.hom i := sorry
 
 end DeltaOneHomotopy
 

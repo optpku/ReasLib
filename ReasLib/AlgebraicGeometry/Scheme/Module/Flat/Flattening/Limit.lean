@@ -27,9 +27,4 @@ namespace AlgebraicGeometry.Scheme.Modules.Flattening
 variable {X S : Scheme.{u}} (f : X ⟶ S) (ℱ : X.Modules)
 variable [QuasiCompact f] [LocallyOfFinitePresentation f] [ℱ.IsFinitePresentation]
 
-/-- For a finitely presented module over a quasi-compact, locally finitely presented morphism,
-the flattening functor preserves directed limits of affine schemes over the base. -/
-theorem functor_preservesDirectedAffineLimits :
-    Scheme.Over.PreservesDirectedAffineLimits S (functor f ℱ) := sorry
-
 end AlgebraicGeometry.Scheme.Modules.Flattening

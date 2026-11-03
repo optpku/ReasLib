@@ -28,27 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DeRham
 
-/-- The canonical map from an affine base ring to the global sections of its inverse-image
-coefficient sheaf on a scheme over that base. -/
-noncomputable abbrev baseRingMapOfAffineTarget {A : CommRingCat.{u}} {X : Scheme.{u}}
-    (p : X ⟶ Spec A) :
-    RingCat.of A ⟶ RingedSite.Hom.globalSectionsRing
-      (RingedSpace.DeRham.coefficientSite p.toLRSHom.toShHom) :=
-  (forget₂ CommRingCat RingCat).map
-      ((ΓSpecIso A).inv ≫
-        (ModuleCech.relativeSpaceMap p.toLRSHom.toShHom).hom.c.app (Opposite.op ⊤)) ≫
-    ((Sheaf.ΓNatIsoSheafSections (Opens.grothendieckTopology X) RingCat
-      Limits.isTerminalTop).app
-        (TopCat.Sheaf.ringSheafOfComm
-          (RingedSpace.DeRham.coefficients p.toLRSHom.toShHom))).inv ≫
-    ((Sheaf.ΓNatIsoLim (Opens.grothendieckTopology X) RingCat).app
-      (TopCat.Sheaf.ringSheafOfComm
-        (RingedSpace.DeRham.coefficients p.toLRSHom.toShHom))).hom
-
-/-- Relative de Rham cohomology over an affine base, with its natural module structure over the
-base ring. -/
-noncomputable abbrev cohomologyOverAffineBase {A : CommRingCat.{u}} {X : Scheme.{u}}
-    (p : X ⟶ Spec A) (i : ℤ) : ModuleCat.{u} A :=
-  (ModuleCat.restrictScalars (baseRingMapOfAffineTarget p).hom).obj (cohomology p i)
-
 end AlgebraicGeometry.Scheme.DeRham

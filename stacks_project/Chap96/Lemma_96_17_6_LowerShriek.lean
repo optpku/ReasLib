@@ -37,12 +37,4 @@ namespace AlgebraicGeometry.GroupoidsOver
 variable {S : Scheme.{u}}
 variable {X Y : GroupoidsOver S} (f : X ⟶ Y) (τ : StandardTopology)
 
-/-- The identification `f⁻¹ O_Y ≅ O_X` of associated `τ`-structure sheaves along
-the cartesian total functor of a 1-morphism. -/
-def associatedStructureSheafInverseImageIso_cartesian :
-    ((toCartesianBasedFunctor f).toFunctor.sheafPushforwardContinuous RingCat.{u}
-        (X.associatedTopology τ) (Y.associatedTopology τ)).obj
-      (associatedStructureSheaf Y τ) ≅ associatedStructureSheaf X τ :=
-  associatedStructureSheafInverseImageIso f τ
-
 end AlgebraicGeometry.GroupoidsOver

@@ -39,8 +39,6 @@ square of cocontinuous sheaf direct images is the reusable ReasLib comparison
   (inferInstance :
     (Over.post u).IsCocontinuous (J.over U) (K.over (u.obj U)))
 
-@[stacks 03EG] #check @Functor.sheafPushforwardCocontinuousOverPostComp
-
 end
 
 end CategoryTheory

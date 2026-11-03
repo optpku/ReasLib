@@ -28,33 +28,6 @@ universe u
 
 namespace AlgebraicGeometry.FormalAlgebraicSpace
 
-/-- The chosen index type of a locally Noetherian étale atlas. -/
-def atlasIndex {S : Scheme.{u}} (X : (Over S)ᵒᵖ ⥤ Type u)
-    [IsFormalAlgebraicSpace X] [IsLocallyNoetherian X] : Type u :=
-  Classical.choose ‹IsLocallyNoetherian X›.exists_noetherian_atlas
-
-/-- The chosen Noetherian affine charts of a locally Noetherian étale atlas. -/
-def atlasCover {S : Scheme.{u}} (X : (Over S)ᵒᵖ ⥤ Type u)
-    [IsFormalAlgebraicSpace X] [IsLocallyNoetherian X] :
-    atlasIndex X → ((Over S)ᵒᵖ ⥤ Type u) :=
-  Classical.choose (Classical.choose_spec ‹IsLocallyNoetherian X›.exists_noetherian_atlas)
-
-/-- The chosen morphisms from the Noetherian affine charts into `X`. -/
-def atlasπ {S : Scheme.{u}} (X : (Over S)ᵒᵖ ⥤ Type u)
-    [IsFormalAlgebraicSpace X] [IsLocallyNoetherian X] :
-    (i : atlasIndex X) → atlasCover X i ⟶ X :=
-  Classical.choose
-    (Classical.choose_spec
-      (Classical.choose_spec ‹IsLocallyNoetherian X›.exists_noetherian_atlas))
-
-/-- Each chosen atlas chart is a Noetherian affine formal algebraic space. -/
-instance instIsNoetherianAffine_atlasCover {S : Scheme.{u}}
-    (X : (Over S)ᵒᵖ ⥤ Type u) [IsFormalAlgebraicSpace X] [IsLocallyNoetherian X]
-    (i : atlasIndex X) : IsNoetherianAffine (atlasCover X i) :=
-  (Classical.choose_spec
-      (Classical.choose_spec
-        (Classical.choose_spec ‹IsLocallyNoetherian X›.exists_noetherian_atlas))).1 i
-
 /-- The adic Noetherian ring presenting a Noetherian affine formal algebraic
 space. -/
 def chartRing {S : Scheme.{u}} (U : (Over S)ᵒᵖ ⥤ Type u)
@@ -114,19 +87,6 @@ theorem chartIdeal_isIdealOfDefinition {S : Scheme.{u}}
             (Classical.choose_spec
               (Classical.choose_spec ‹IsNoetherianAffine U›.exists_adicNoetherian))))))
 
-/-- The selected ideal induces the actual topology and is complete. -/
-theorem chartIdeal_properties {S : Scheme.{u}}
-    (U : (Over S)ᵒᵖ ⥤ Type u) [IsNoetherianAffine U] :
-    IsAdic (chartIdeal U) ∧ IsAdicComplete (chartIdeal U) (chartRing U) :=
-  ⟨(chartIdeal_isIdealOfDefinition U).isAdic,
-    (chartIdeal_isIdealOfDefinition U).isAdicComplete⟩
-
-/-- The presenting ring is complete for its selected ideal of definition. -/
-instance instIsAdicComplete_chartIdeal {S : Scheme.{u}}
-    (U : (Over S)ᵒᵖ ⥤ Type u) [IsNoetherianAffine U] :
-    IsAdicComplete (chartIdeal U) (chartRing U) :=
-  (chartIdeal_properties U).2
-
 /-- The structure morphism `Spec(chartRing U) ⟶ S`. -/
 def chartStructureHom {S : Scheme.{u}} (U : (Over S)ᵒᵖ ⥤ Type u)
     [IsNoetherianAffine U] : Spec (.of (chartRing U)) ⟶ S :=
@@ -178,11 +138,5 @@ def presentationCoconeι {S : Scheme.{u}} (U : (Over S)ᵒᵖ ⥤ Type u)
   Classical.choose
     (Classical.choose_spec
       (instIsDirectedAffineThickeningColimit_presentationDiagram U).exists_colimit)
-
-/-- A Noetherian affine formal algebraic space is a formal algebraic space. -/
-instance instIsFormalAlgebraicSpace_isNoetherianAffine {S : Scheme.{u}}
-    (U : (Over S)ᵒᵖ ⥤ Type u) [IsNoetherianAffine U] :
-    IsFormalAlgebraicSpace U :=
-  sorry
 
 end AlgebraicGeometry.FormalAlgebraicSpace

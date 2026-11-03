@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.164.7 [stacks 0354]: canonical recall of Nagata descent along a
 smooth algebra map which is surjective on prime spectra. -/
-@[stacks 0354]
-#check @NagataRing.of_smooth_of_specComap_surjective
+

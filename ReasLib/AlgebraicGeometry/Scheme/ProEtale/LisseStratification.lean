@@ -34,16 +34,4 @@ variable [∀ {Y : Scheme.{u}} (U : Y.ProEt),
 
 variable (I : Ideal Λ) (F : Sheaf (topology X) (ModuleCat.{w} Λ))
 
-/-- A constructible sheaf of modules over a Noetherian ring on the pro-étale site of a
-Noetherian scheme admits a finite partition into locally closed subschemes on which its
-restriction is lisse. -/
-theorem exists_locallyClosedPartition_isLisse [IsNoetherian X]
-    [IsConstructibleLambdaSheaf I F] :
-    ∃ (Q : LocallyClosedPartition X), Q.toSet.Finite ∧
-      ∀ (s : Q.toSet),
-        let T : LocallyCloseds X :=
-          ⟨(s : Set X), Q.locallyClosed_of_mem s.property⟩
-        IsLisse I (moduleRestrict (LocallyClosedReduction.ι T) F) :=
-  sorry
-
 end AlgebraicGeometry.Scheme.ProEt

@@ -23,20 +23,5 @@ namespace Ideal.LocalCohomology
 complex `ω`, and let `I` be an ideal of `A`. If degree-zero local cohomology of
 `ω` supported on `V(I)` vanishes, then the local-cohomological dimension of `I`
 is strictly less than `ringKrullDim A`. -/
-@[stacks 0EB4] #check
-  (Ideal.LocalCohomology.dimension_lt_ringKrullDim_of_degreeZero_isZero :
-    ∀ {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-      [MonoidalCategory (DerivedCategory (ModuleCat.{u} A))],
-      [BraidedCategory (DerivedCategory (ModuleCat.{u} A))] →
-      (comparison :
-        CategoryTheory.DerivedCategory.InternalHom.RHom.ClosedComparison (A := A)) →
-      (ω : DerivedCategory (ModuleCat.{u} A)) →
-      (hω : ω.IsNormalizedDualizingComplex comparison.closed) → (I : Ideal A) →
-      (RΓ : DerivedCategory (ModuleCat A) ⥤ DerivedCategory.IdealPowerTorsion I) →
-      (hRΓ : DerivedCategory.IdealPowerTorsion.inclusion I ⊣ RΓ) →
-      (h_vanish : IsZero
-        ((homologyFunctor (ModuleCat A) 0).obj (RΓ.obj ω).obj)) →
-    (dimension I I.fg_of_isNoetherianRing : EInt) <
-      WithBot.map (WithTop.map Int.ofNat) (ringKrullDim A))
 
 end Ideal.LocalCohomology

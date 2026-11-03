@@ -91,13 +91,6 @@ theorem map_rightAction {M N : Bimodule.{x, y, w, v, u} 𝒜 𝒝}
     toLinearMap f (M.rightAction x b) = N.rightAction (toLinearMap f x) b := by
   exact (toLinearMap f).map_smul (MulOpposite.op b) x
 
-/-- The identity morphism of a graded bimodule. -/
-def id (M : Bimodule.{x, y, w, v, u} 𝒜 𝒝) : Hom M M :=
-  ⟨Right.HomogeneousMap.id M.toRight, by
-    intro a x
-    exact (GradedModule.HomogeneousMap.id_apply (M.leftAction a x)).trans
-      (congrArg (M.leftAction a) (GradedModule.HomogeneousMap.id_apply x).symm)⟩
-
 /-- Composition of graded bimodule morphisms. -/
 def comp {L M N : Bimodule.{x, y, w, v, u} 𝒜 𝒝} (g : Hom M N) (f : Hom L M) :
     Hom L N :=
@@ -108,11 +101,6 @@ def comp {L M N : Bimodule.{x, y, w, v, u} 𝒜 𝒝} (g : Hom M N) (f : Hom L M
     change toLinearMap g (toLinearMap f (L.leftAction a x)) =
       N.leftAction a (toLinearMap g (toLinearMap f x))
     rw [map_leftAction, map_leftAction]⟩
-
-/-- The underlying degree-zero right-module morphism of the identity is the identity. -/
-@[simp]
-theorem id_toRightHom (M : Bimodule.{x, y, w, v, u} 𝒜 𝒝) :
-    toRightHom (id M) = Right.HomogeneousMap.id M.toRight := rfl
 
 /-- The underlying right-linear map of a composite is the composite of the underlying maps. -/
 @[simp]
@@ -165,213 +153,9 @@ theorem hom_ext_apply {M N : Bimodule.{x, y, w, v, u} 𝒜 𝒝} {f g : Hom M N}
   apply Subtype.ext
   exact LinearMap.ext h
 
-/-- The identity graded bimodule morphism acts as the identity. -/
-@[simp]
-theorem id_apply (M : Bimodule.{x, y, w, v, u} 𝒜 𝒝) (x : M) : Hom.id M x = x := by
-  exact GradedModule.HomogeneousMap.id_apply x
-
 /-- Composition of graded bimodule morphisms evaluates by ordinary function composition. -/
 @[simp]
 theorem comp_apply {L M N : Bimodule.{x, y, w, v, u} 𝒜 𝒝}
     (g : Hom M N) (f : Hom L M) (x : L) : Hom.comp g f x = g (f x) := rfl
-
-/-- Graded bimodules over fixed graded algebras form a category. -/
-instance instCategory : Category (Bimodule.{x, y, w, v, u} 𝒜 𝒝) where
-  Hom := Hom
-  id := Hom.id
-  comp f g := Hom.comp g f
-  id_comp := by
-    intro M N f
-    apply hom_ext_apply
-    intro x
-    show Hom.comp f (Hom.id M) x = f x
-    rw [comp_apply, id_apply]
-  comp_id := by
-    intro M N f
-    apply hom_ext_apply
-    intro x
-    show Hom.comp (Hom.id N) f x = f x
-    rw [comp_apply, id_apply]
-  assoc := by
-    intro K L M N f g h
-    apply hom_ext_apply
-    intro x
-    rfl
-
-/-- The category of graded bimodules is preadditive. -/
-instance instPreadditive : Preadditive (Bimodule.{x, y, w, v, u} 𝒜 𝒝) where
-  homGroup M N := inferInstanceAs (AddCommGroup (Hom M N))
-  add_comp := by
-    intro L M N f f' g
-    apply hom_ext_apply
-    intro x
-    change Hom.toLinearMap g (Hom.toLinearMap f x + Hom.toLinearMap f' x) =
-      Hom.toLinearMap g (Hom.toLinearMap f x) + Hom.toLinearMap g (Hom.toLinearMap f' x)
-    exact map_add (Hom.toLinearMap g) _ _
-  comp_add := by
-    intro L M N f g g'
-    apply hom_ext_apply
-    intro x
-    rfl
-
-/-- The category of graded bimodules is `R`-linear. -/
-instance instLinear : Linear R (Bimodule.{x, y, w, v, u} 𝒜 𝒝) where
-  homModule M N := inferInstanceAs (Module R (Hom M N))
-  smul_comp := by
-    intro L M N r f g
-    apply hom_ext_apply
-    intro x
-    change Hom.toLinearMap g (r • Hom.toLinearMap f x) =
-      r • Hom.toLinearMap g (Hom.toLinearMap f x)
-    exact (Hom.toLinearMap g).map_smul_of_tower r _
-  comp_smul := by
-    intro L M N f r g
-    apply hom_ext_apply
-    intro x
-    rfl
-
-/-- Forget the left action of a graded bimodule, retaining its degree-zero right-module
-morphisms. -/
-@[stacks 0FQH "forgetful functor from graded bimodules"]
-def forgetToRight :
-    Bimodule.{x, y, w, v, u} 𝒜 𝒝 ⥤ Right.DegreeZero (R := R) (A := B) (𝒜 := 𝒝) where
-  obj M := ⟨(M : Bimodule.{x, y, w, v, u} 𝒜 𝒝).toRight⟩
-  map {M N} f := Right.degreeZeroHomEquiv M.toRight N.toRight (Hom.toRightHom f)
-  map_id := by
-    intro M
-    rfl
-  map_comp := by
-    intro L M N f g
-    apply WideSubcategory.hom_ext
-    -- Supply the linearity proofs before computing the direct-sum composition, so unfolding
-    -- the ambient construction does not copy its unproved proof fields into this proof.
-    let component {m : ι} (q : Right.HomogeneousMap M.toRight N.toRight m) (n : ι) :
-        Right.HomogeneousMap L.toRight M.toRight n →ₗ[R]
-          Right.HomogeneousMap L.toRight N.toRight (n + m) :=
-      { toFun p := Right.HomogeneousMap.comp q p
-        map_add' := by
-          intro p p'
-          apply Subtype.ext
-          apply LinearMap.ext
-          intro x
-          change (Right.HomogeneousMap.comp q (p + p')).1 x =
-            (Right.HomogeneousMap.comp q p).1 x + (Right.HomogeneousMap.comp q p').1 x
-          simp only [GradedModule.HomogeneousMap.comp_apply]
-          exact map_add q.1 _ _
-        map_smul' := by
-          intro r p
-          apply Subtype.ext
-          apply LinearMap.ext
-          intro x
-          change (Right.HomogeneousMap.comp q (r • p)).1 x =
-            r • (Right.HomogeneousMap.comp q p).1 x
-          simp only [GradedModule.HomogeneousMap.comp_apply]
-          exact q.1.map_smul_of_tower r _ }
-    let postcomp {m : ι} (q : Right.HomogeneousMap M.toRight N.toRight m) :
-        Right.Hom L.toRight M.toRight →ₗ[R] Right.Hom L.toRight N.toRight :=
-      DirectSum.toModule R ι (Right.Hom L.toRight N.toRight) fun n ↦
-        (Right.Hom.of L.toRight N.toRight (n + m)).comp (component q n)
-    let postcompLinear (m : ι) :
-        Right.HomogeneousMap M.toRight N.toRight m →ₗ[R]
-          Right.Hom L.toRight M.toRight →ₗ[R] Right.Hom L.toRight N.toRight :=
-      { toFun q := postcomp q
-        map_add' := by
-          intro q q'
-          apply DirectSum.linearMap_ext
-          intro n
-          apply LinearMap.ext
-          intro p
-          change postcomp (q + q') (Right.Hom.of L.toRight M.toRight n p) =
-            postcomp q (Right.Hom.of L.toRight M.toRight n p) +
-              postcomp q' (Right.Hom.of L.toRight M.toRight n p)
-          simp only [postcomp, Right.Hom.of, DirectSum.toModule_lof, LinearMap.comp_apply]
-          rw [← (Right.Hom.of L.toRight N.toRight (n + m)).map_add]
-          apply congrArg (Right.Hom.of L.toRight N.toRight (n + m))
-          apply Subtype.ext
-          apply LinearMap.ext
-          intro x
-          change (Right.HomogeneousMap.comp (q + q') p).1 x =
-            (Right.HomogeneousMap.comp q p).1 x + (Right.HomogeneousMap.comp q' p).1 x
-          simp only [GradedModule.HomogeneousMap.comp_apply]
-          rfl
-        map_smul' := by
-          intro r q
-          apply DirectSum.linearMap_ext
-          intro n
-          apply LinearMap.ext
-          intro p
-          change postcomp (r • q) (Right.Hom.of L.toRight M.toRight n p) =
-            r • postcomp q (Right.Hom.of L.toRight M.toRight n p)
-          simp only [postcomp, Right.Hom.of, DirectSum.toModule_lof, LinearMap.comp_apply]
-          rw [← (Right.Hom.of L.toRight N.toRight (n + m)).map_smul]
-          apply congrArg (Right.Hom.of L.toRight N.toRight (n + m))
-          apply Subtype.ext
-          apply LinearMap.ext
-          intro x
-          change (Right.HomogeneousMap.comp (r • q) p).1 x =
-            r • (Right.HomogeneousMap.comp q p).1 x
-          simp only [GradedModule.HomogeneousMap.comp_apply]
-          rfl }
-    change Right.Hom.of L.toRight N.toRight 0 (Hom.toRightHom (Hom.comp g f)) =
-      (DirectSum.toModule R ι _ postcompLinear
-        (Right.Hom.of M.toRight N.toRight 0 (Hom.toRightHom g)))
-        (Right.Hom.of L.toRight M.toRight 0 (Hom.toRightHom f))
-    simp only [Right.Hom.of, DirectSum.toModule_lof, postcompLinear, postcomp, component,
-      LinearMap.comp_apply, LinearMap.coe_mk, AddHom.coe_mk]
-    have of_eq {i j : ι} (hij : i = j)
-        (p : Right.HomogeneousMap L.toRight N.toRight i)
-        (q : Right.HomogeneousMap L.toRight N.toRight j) (hpq : p.1 = q.1) :
-        Right.Hom.of L.toRight N.toRight i p = Right.Hom.of L.toRight N.toRight j q := by
-      subst j
-      exact congrArg (Right.Hom.of L.toRight N.toRight i) (Subtype.ext hpq)
-    apply of_eq (zero_add (0 : ι)).symm
-    apply LinearMap.ext
-    intro x
-    exact (GradedModule.HomogeneousMap.comp_apply _ _ x).symm
-
-/-- Forgetting the left action returns the stored right graded module. -/
-@[simp]
-theorem forgetToRight_obj_obj (M : Bimodule.{x, y, w, v, u} 𝒜 𝒝) :
-    ((forgetToRight (𝒜 := 𝒜) (𝒝 := 𝒝)).obj M).obj = M.toRight := rfl
-
-/-- On morphisms, forgetting the left action is the canonical degree-zero inclusion. -/
-@[simp]
-theorem forgetToRight_map_hom {M N : Bimodule.{x, y, w, v, u} 𝒜 𝒝} (f : M ⟶ N) :
-    ((forgetToRight (𝒜 := 𝒜) (𝒝 := 𝒝)).map f).hom =
-      Right.Hom.of M.toRight N.toRight 0 (Hom.toRightHom f) := rfl
-
-/-- Forgetting the left action is faithful. -/
-instance forgetToRight_faithful :
-    Functor.Faithful (forgetToRight (𝒜 := 𝒜) (𝒝 := 𝒝)) where
-  map_injective := by
-    intro M N f g h
-    apply hom_ext
-    have h' := congrArg (fun k :
-        (forgetToRight (𝒜 := 𝒜) (𝒝 := 𝒝)).obj M ⟶
-          (forgetToRight (𝒜 := 𝒜) (𝒝 := 𝒝)).obj N ↦
-        DirectSum.component R ι (fun i ↦ Right.HomogeneousMap M.toRight N.toRight i) 0
-          k.hom) h
-    simpa only [forgetToRight_map_hom, Right.Hom.of, DirectSum.component.lof_self] using h'
-
-/-- Forgetting the left action is additive. -/
-instance forgetToRight_additive :
-    (forgetToRight (𝒜 := 𝒜) (𝒝 := 𝒝)).Additive where
-  map_add := by
-    intro M N f g
-    apply WideSubcategory.hom_ext
-    change Right.Hom.of M.toRight N.toRight 0 (Hom.toRightHom f + Hom.toRightHom g) =
-      Right.Hom.of M.toRight N.toRight 0 (Hom.toRightHom f) +
-        Right.Hom.of M.toRight N.toRight 0 (Hom.toRightHom g)
-    exact map_add _ _ _
-
-/-- Forgetting the left action is `R`-linear. -/
-instance forgetToRight_linear :
-    Functor.Linear R (forgetToRight (𝒜 := 𝒜) (𝒝 := 𝒝)) where
-  map_smul := by
-    intro M N f r
-    apply WideSubcategory.hom_ext
-    change Right.Hom.of M.toRight N.toRight 0 (r • Hom.toRightHom f) =
-      r • Right.Hom.of M.toRight N.toRight 0 (Hom.toRightHom f)
-    exact map_smul _ _ _
 
 end GradedModule.Bimodule

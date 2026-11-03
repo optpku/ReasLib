@@ -59,75 +59,7 @@ theorem of [h : HasEverywhereDefinedDerivedFunctor A] : TriangulatedModel A := h
 
 end TriangulatedModel
 
-/-- K-injective resolutions of sequential systems give source-definedness everywhere.
-The resolutions use the existing functorial Grothendieck construction. -/
-theorem HasEverywhereDefinedDerivedFunctor.ofGrothendieck
-    [IsGrothendieckAbelian.{w} A] : HasEverywhereDefinedDerivedFunctor A := by
-  apply Functor.KInjective.RightDerived.EverywhereDefined.of_kInjective_resolutions
-  intro K
-  exact ⟨CochainComplex.KInjectiveResolution.mk
-    ((CochainComplex.KInjectiveResolution.Construction.replacement.{w}
-      (SequentialInverseSystem A)).obj K)
-    (CochainComplex.KInjectiveResolution.Construction.replacement_isKInjective
-      (SequentialInverseSystem A) K)
-    ((CochainComplex.KInjectiveResolution.Construction.augmentation.{w}
-      (SequentialInverseSystem A)).app K)
-    (CochainComplex.KInjectiveResolution.Construction.augmentation_quasiIso
-      (SequentialInverseSystem A) K)⟩
-
 variable [HasDerivedCategory.{wSys} (SequentialInverseSystem A)]
 variable [HasDerivedFunctor A]
-
-/-- The shift comparison is the canonical one on the total right derived functor. -/
-@[stacks 05SE "sequential derived-limit shift comparison"]
-noncomputable instance functor.commShift [HasEverywhereDefinedDerivedFunctor A] :
-    (functor A).CommShift ℤ :=
-  Functor.totalRightDerived_commShift
-    (Functor.Homotopy.toDerived (lim : SequentialInverseSystem A ⥤ A))
-    (HomotopyCategory.quasiIso (SequentialInverseSystem A) (up ℤ))
-    (DerivedCategory.Qh (C := SequentialInverseSystem A))
-
-/-- The sequential derived-limit comparison is anchored to the total-derived comparison. -/
-@[simp]
-theorem functor.commShiftIso_eq_totalRightDerivedShiftIso
-    [HasEverywhereDefinedDerivedFunctor A] (n : ℤ) :
-    (functor A).commShiftIso n =
-      Functor.totalRightDerivedShiftIso
-        (Functor.Homotopy.toDerived (lim : SequentialInverseSystem A ⥤ A))
-        (HomotopyCategory.quasiIso (SequentialInverseSystem A) (up ℤ))
-        (DerivedCategory.Qh (C := SequentialInverseSystem A)) n := rfl
-
-/-- An everywhere source-defined sequential derived-limit functor is triangulated,
-with respect to its canonical total-derived shift comparison. -/
-@[stacks 05SE "sequential derived-limit exactness"]
-instance functor.isTriangulated [HasEverywhereDefinedDerivedFunctor A] :
-    (functor A).IsTriangulated :=
-  Functor.totalRightDerived_isTriangulated
-    (Functor.Homotopy.toDerived (lim : SequentialInverseSystem A ⥤ A))
-    (HomotopyCategory.quasiIso (SequentialInverseSystem A) (up ℤ))
-    (DerivedCategory.Qh (C := SequentialInverseSystem A))
-
-/-- The canonical shift comparison under the former projection name. -/
-noncomputable abbrev TriangulatedModel.commShift [TriangulatedModel A] :
-    (functor A).CommShift ℤ := functor.commShift A
-
-/-- The derived exactness theorem under the former projection name. -/
-theorem TriangulatedModel.isTriangulated [TriangulatedModel A] :
-    (functor A).IsTriangulatedWith (TriangulatedModel.commShift A) :=
-  functor.isTriangulated A
-
-/-- Source-definedness yields the construction-neutral Prop-valued exactness interface. -/
-theorem TriangulatedModel.hasTriangulatedStructure [TriangulatedModel A] :
-    (functor A).HasTriangulatedStructure :=
-  ⟨functor.commShift A, functor.isTriangulated A⟩
-
-/-- The standard Grothendieck situation supplies the exact sequential derived-limit functor.
-Countable-product exactness is needed for preservation of homotopy limits, separately from
-this triangulated-exactness conclusion. -/
-@[stacks 05SE "Grothendieck sequential derived-limit exactness"]
-theorem functor.hasTriangulatedStructure_ofGrothendieck
-    [IsGrothendieckAbelian.{w} A] : (functor A).HasTriangulatedStructure := by
-  letI := HasEverywhereDefinedDerivedFunctor.ofGrothendieck A
-  exact TriangulatedModel.hasTriangulatedStructure A
 
 end CategoryTheory.DerivedLimit

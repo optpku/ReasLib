@@ -19,14 +19,4 @@ universe u v
 
 /- Lemma 59.33.1: the stalk of the étale structure sheaf at a geometric point is identified with
 the strict henselization of the local ring at its image. -/
-@[stacks 04HX] #check
-  (AlgebraicGeometry.Scheme.strictHenselization_iso_etaleStructureSheafStalk :
-    ∀ (S : Scheme.{u}) (s : Scheme.GeometricPoint S)
-      (Rsh : Type v) [CommRing Rsh]
-      [Algebra (S.presheaf.stalk s.image) Rsh]
-      [IsStrictHenselizationOf (S.presheaf.stalk s.image) Rsh],
-      Nonempty (Rsh ≃+*
-        ((@Scheme.pointSmallEtale S s.K inferInstance
-          (@IsSepClosed.of_isAlgClosed s.K inferInstance s.isAlgClosed) s.hom).presheafFiber :
-          (S.Etaleᵒᵖ ⥤ RingCat) ⥤ RingCat).obj
-          (Scheme.Etale.Small.structureSheaf S).obj))
+

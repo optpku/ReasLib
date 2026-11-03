@@ -49,32 +49,7 @@ is quasi-coherent and finite over the structure sheaf. -/
 
 namespace IsIntegral
 
-/-- For an integral quasi-coherent algebra sheaf, a quasi-coherent subalgebra is of finite type
-exactly when it is finite over the structure sheaf. -/
-theorem finiteTypeQuasiCoherentSubalgebras_eq_finiteQuasiCoherentSubalgebras
-    {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
-    {A : S.QcAlgebraUnder} (hA : A.IsIntegral) :
-    finiteTypeQuasiCoherentSubalgebras A = finiteQuasiCoherentSubalgebras A := sorry
-
 end IsIntegral
-
-/-- On a quasi-compact quasi-separated scheme, the finite quasi-coherent subalgebras of an
-integral quasi-coherent algebra sheaf are directed by inclusion and have supremum the whole
-algebra. -/
-theorem finiteQuasiCoherentSubalgebras_isDirectedColimit_of_isIntegral
-    {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
-    (A : S.QcAlgebraUnder) (hA : A.IsIntegral) :
-    DirectedOn (· ≤ ·) (finiteQuasiCoherentSubalgebras A) ∧
-      IsLUB (finiteQuasiCoherentSubalgebras A) (⊤ : Subobject A.obj) := sorry
-
-/-- On a quasi-compact quasi-separated scheme, an integral quasi-coherent algebra sheaf is a
-filtered colimit of algebra sheaves that are both finite and finitely presentable. -/
-theorem finiteFinitelyPresentable_ind_of_isIntegral
-    {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
-    (A : S.QcAlgebraUnder) (hA : A.IsIntegral) :
-    ObjectProperty.ind.{u}
-      (fun B : Under (schemeCommRingSheaf S) ↦
-        finiteProperty S B ∧ finitelyPresentableProperty S B) A.obj := sorry
 
 end AlgebraicGeometry.Scheme.QcAlgebraUnder
 

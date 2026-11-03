@@ -24,9 +24,5 @@ variable {R : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R] [Small.{v} 
 finitely generated torsion modules is canonically equivalent to
 `FGModuleCat (FractionRing R)`, the category of finite-dimensional
 `FractionRing R`-vector spaces. -/
-@[stacks 0B0L] #check (FGModuleCat.inducedLocalizedFunctor_isEquivalence :
-  (FGModuleCat.inducedLocalizedFunctor :
-    FGModuleCat.isTorsion.isoModSerre.Localization ⥤
-      FGModuleCat.{v} (FractionRing R)).IsEquivalence)
 
 end FGModuleCat

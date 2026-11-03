@@ -29,30 +29,7 @@ namespace FiberedCategoryOver.RelativeInertia.pseudoComma
 
 variable {C : Type u} [Category.{v} C]
 
-variable
-    {S T : Bicategory.PseudoComma
-      (Pseudofunctor.id (FiberedCategoryOver.{u, v, w, vS} C))
-      (Pseudofunctor.id (FiberedCategoryOver.{u, v, w, vS} C))}
-
 noncomputable section
-
-/-- Fibred relative inertia acts functorially on each hom category of pseudo-comma squares. -/
-def mapFunctor
-    (S T : Bicategory.PseudoComma
-      (Pseudofunctor.id (FiberedCategoryOver.{u, v, w, vS} C))
-      (Pseudofunctor.id (FiberedCategoryOver.{u, v, w, vS} C))) :
-    (S ⟶ T) ⥤
-      (FiberedCategoryOver.relativeInertia S.hom ⟶
-        FiberedCategoryOver.relativeInertia T.hom) where
-  obj := map
-  map := map₂
-  map_id := map₂.id
-  map_comp := map₂.comp
-
-/-- An invertible pseudo-comma `2`-morphism induces an isomorphism between the corresponding
-fibred relative-inertia maps. -/
-def mapIso {f g : S ⟶ T} (e : f ≅ g) : map f ≅ map g :=
-  (mapFunctor S T).mapIso e
 
 end
 

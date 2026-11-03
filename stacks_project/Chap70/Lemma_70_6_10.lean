@@ -18,16 +18,4 @@ universe u
 /- Lemma 70.6.10: in the notation and assumptions of Situation 70.6.1, if the limit base
 change of `f₀` is an isomorphism and `f₀` is locally of finite presentation, then some
 stagewise base change `fᵢ` is an isomorphism for a stage `i ≥ i₀`. -/
-@[stacks 0852] #check
-  (AlgebraicGeometry.AlgebraicSpace.Limit.QcqsMorphismBaseChange.exists_isIso_stage_of_limitHom :
-    ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-      {S : Scheme.{u}} {D : OrderDual I ⥤ AlgebraicSpace S} {i0 : I}
-      {X0 Y0 : AlgebraicSpace S}
-      [IsQuasiCompact (D.obj i0)] [IsAbsolutelyQuasiSeparated (D.obj i0)]
-      [IsQuasiCompact X0] [IsAbsolutelyQuasiSeparated X0]
-      [IsQuasiCompact Y0] [IsAbsolutelyQuasiSeparated Y0]
-      [∀ {i i' : I} (h : i ≤ i'), Affine (D.map (homOfLE h))]
-      (s : AlgebraicSpace.Limit.QcqsMorphismBaseChange D i0 X0 Y0),
-      IsIso s.limitHom →
-        AlgebraicSpace.LocallyOfFinitePresentation s.hom →
-          ∃ (i : I) (hi0i : i0 ≤ i), IsIso (s.stageHom i hi0i))
+

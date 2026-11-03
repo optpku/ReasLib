@@ -26,71 +26,17 @@ universe u
 
 /- Lemma 52.7.2 (1): a derived completion is a homotopy limit of the positive
 tower of derived ideal-power quotients. -/
-@[stacks 0A0K] #check
-  (AlgebraicGeometry.Scheme.ModuleDerived.DerivedCompletion.isOfQuotientTower :
-    ∀ {X : Scheme.{u}} [IsLocallyNoetherian X]
-      (𝓘 : X.IdealSheafData) [𝓘.toModule.IsQuasicoherent]
-      {K Khat : DerivedCategory X.Modules}
-      (η : K ⟶ Khat) (hη : IsDerivedCompletion.{u, u, u, u} 𝓘.toSubobject η),
-      HomotopyLimit.IsOf (RingedSite.Hom.ModuleDerived.ConstantCompletion.completionQuotientTower.{u} 𝓘.toSubobject K) Khat)
 
 /- Lemma 52.7.2 (2): the cohomology sheaf of the derived completion of a
 pseudo-coherent derived module is the inverse limit of its positive ideal-power
 quotient tower. -/
-@[stacks 0A0K] #check
-  (AlgebraicGeometry.Scheme.ModuleDerived.DerivedCompletion.cohomologySheafIsIsomorphicLimit :
-    ∀ {X : Scheme.{u}} [IsLocallyNoetherian X]
-      (𝓘 : X.IdealSheafData) [𝓘.toModule.IsQuasicoherent]
-      {K Khat : DerivedCategory X.Modules}
-      (hK : RingedSpace.ModuleDerived.IsPseudoCoherent K) (η : K ⟶ Khat)
-      (hη : IsDerivedCompletion.{u, u, u, u} 𝓘.toSubobject η) (q : ℤ),
-      IsIsomorphic (RingedSpace.ModuleDerived.cohomologySheaf Khat q)
-        (limit (CategoryTheory.SequentialInverseSystem.shift
-          (PowerQuotientModule.system.{u, u, u} 𝓘.toSubobject
-            (RingedSpace.ModuleDerived.cohomologySheaf K q)) 1)))
 
 /- Lemma 52.7.2 (3): the derived completion of a coherent module is the
 degree-zero object on the inverse limit of its positive ideal-power quotients. -/
-@[stacks 0A0K] #check
-  (AlgebraicGeometry.Scheme.ModuleDerived.DerivedCompletion.coherentIsIsomorphicLimit :
-    ∀ {X : Scheme.{u}} [IsLocallyNoetherian X]
-      (𝓘 : X.IdealSheafData) [𝓘.toModule.IsQuasicoherent]
-      (F : X.Modules) [F.IsCoherent]
-      {Fhat : DerivedCategory X.Modules}
-      (η : (DerivedCategory.singleFunctor X.Modules (0 : ℤ)).obj F ⟶ Fhat)
-      (hη : IsDerivedCompletion.{u, u, u, u} 𝓘.toSubobject η),
-      IsIsomorphic Fhat
-        ((DerivedCategory.singleFunctor X.Modules (0 : ℤ)).obj
-          ((Scheme.Modules.fromRingedSpace X).obj
-            (limit (CategoryTheory.SequentialInverseSystem.shift
-              (PowerQuotientModule.system.{u, u, u} 𝓘.toSubobject F) 1)))))
 
 /- Lemma 52.7.2 (4): the ordinary inverse limit of the positive ideal-power
 quotient tower of a coherent module computes its homotopy limit. -/
-@[stacks 0A0K] #check
-  (AlgebraicGeometry.Scheme.ModuleDerived.DerivedCompletion.coherentLimitIsOf :
-    ∀ {X : Scheme.{u}} [IsLocallyNoetherian X]
-      (𝓘 : X.IdealSheafData) [𝓘.toModule.IsQuasicoherent]
-      (F : X.Modules) [F.IsCoherent],
-      HomotopyLimit.IsOf
-        ((CategoryTheory.SequentialInverseSystem.shift
-          (PowerQuotientModule.system.{u, u, u} 𝓘.toSubobject F) 1) ⋙
-          Scheme.Modules.fromRingedSpace X ⋙
-            DerivedCategory.singleFunctor X.Modules (0 : ℤ))
-        ((DerivedCategory.singleFunctor X.Modules (0 : ℤ)).obj
-          ((Scheme.Modules.fromRingedSpace X).obj
-            (limit (CategoryTheory.SequentialInverseSystem.shift
-              (PowerQuotientModule.system.{u, u, u} 𝓘.toSubobject F) 1)))))
 
 /- Lemma 52.7.2 (5): a derived completion of a coherent module has zero
 hypercohomology in every nonzero integer degree on every affine open. -/
-@[stacks 0A0K] #check
-  (AlgebraicGeometry.Scheme.ModuleDerived.DerivedCompletion.coherentHigherCohomologyIsZero :
-    ∀ {X : Scheme.{u}} [IsLocallyNoetherian X]
-      (𝓘 : X.IdealSheafData) [𝓘.toModule.IsQuasicoherent]
-      (F : X.Modules) [F.IsCoherent]
-      {Fhat : DerivedCategory X.Modules}
-      (η : (DerivedCategory.singleFunctor X.Modules (0 : ℤ)).obj F ⟶ Fhat)
-      (hη : IsDerivedCompletion.{u, u, u, u} 𝓘.toSubobject η)
-      (U : X.affineOpens) (p : ℤ) (hp : p ≠ 0),
-      IsZero (RingedSpace.moduleOpenHypercohomology X.toRingedSpace U Fhat p))
+

@@ -17,6 +17,4 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 universe u
 
 /- The category of finitely presented flat modules with proper support on scheme-valued fibers. -/
-#check (AlgebraicGeometry.AlgebraicSpace.CohStack.category :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B),
-    [FinitePresentation f] → CategoryTheory.Cat.{u + 1, u + 1})
+

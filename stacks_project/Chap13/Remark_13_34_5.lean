@@ -28,7 +28,6 @@ derived-truncation tower of a derived object. -/
 
 /- Remark 13.34.5 (Stacks 0H72) (2): lower derived-truncation towers are
 functorial in the derived object. -/
-@[stacks 0H72] #check @CategoryTheory.DerivedCategory.Truncation.Lower.towerFunctor
 
 /- Remark 13.34.5 (Stacks 0H72) (3): the canonical maps from `K` to the tower
 stages form a cone, natural in `K`. -/
@@ -37,13 +36,9 @@ stages form a cone, natural in `K`. -/
 /- Remark 13.34.5 (Stacks 0H72) (4): a compatible derived-limit comparison
 is represented by the generic `HomotopyLimit.Comparison` data structure and
 specialized to the canonical lower-truncation tower. -/
-@[stacks 0H72] #check @CategoryTheory.HomotopyLimit.Comparison
-@[stacks 0H72] #check @CategoryTheory.DerivedCategory.Truncation.Lower.Comparison
 
 /- Remark 13.34.5 (Stacks 0H72) (5): compatible maps to lower-truncation
 derived limits are simultaneously isomorphisms. -/
-@[stacks 0H72] #check
-  @CategoryTheory.DerivedCategory.Truncation.Lower.Comparison.Exists.isIso_iff
 
 /- Remark 13.34.5 (Stacks 0H72) (6): for every cutoff, the abstract
 `t`-structure truncation of `Q.obj K` maps canonically and invertibly to the

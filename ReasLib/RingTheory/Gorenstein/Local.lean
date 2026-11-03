@@ -29,10 +29,4 @@ variable (R : Type u) [CommRing R] [IsLocalRing R]
 instance instIsNoetherianRing [h : IsGorensteinLocalRing R] : IsNoetherianRing R :=
   h.isNoetherian
 
-/-- The defining conditions for a Gorenstein local ring. -/
-theorem iff_isNoetherian_and_finiteSelfInjectiveDimension :
-    IsGorensteinLocalRing R ↔
-      IsNoetherianRing R ∧
-        CategoryTheory.injectiveDimension (ModuleCat.of R R) ≠ ⊤ := sorry
-
 end IsGorensteinLocalRing

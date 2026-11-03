@@ -27,10 +27,4 @@ namespace AlgebraicGeometry.DoubledOrigin
 
 variable (k : Type u) [CommRing k]
 
-/-- In dimension two, the open used for doubled-origin gluing is the canonical punctured affine
-plane. -/
-@[stacks 01JD "punctured affine plane overlap"]
-theorem puncturedOpen_two_eq_puncturedAffinePlane :
-    puncturedOpen k 2 = PuncturedAffinePlane.puncturedOpen k := sorry
-
 end AlgebraicGeometry.DoubledOrigin

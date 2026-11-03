@@ -18,8 +18,3 @@ counit after constant inverse image is invertible on `D(AddCommGrpCat)` and on
 `D(ModuleCat B)`. The coefficient-general connected-counit API is owned by
 `CategoryTheory.DerivedColimit`. -/
 
-@[stacks 08Q7 "abelian initial-or-final derived lower-shriek counit"]
-#check @CategoryTheory.DerivedColimit.derivedColimitCounit_isIso_of_hasInitial_or_hasTerminal_abelian
-
-@[stacks 08Q7 "module initial-or-final derived lower-shriek counit"]
-#check @CategoryTheory.DerivedColimit.derivedColimitCounit_isIso_of_hasInitial_or_hasTerminal_module

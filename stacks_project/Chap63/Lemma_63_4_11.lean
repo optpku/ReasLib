@@ -32,13 +32,6 @@ variable [IsSeparated g] [LocallyOfFiniteType g]
 
 /- Lemma 63.4.11: canonical mixed composition of finite-support and compact-support
 direct image, compatible with open covariance, base change, and separated composition. -/
-@[stacks 0F79] #check
-  (AlgebraicGeometry.Scheme.Etale.lowerShriekCompIso :
-    ∀ {X Y' Y : Scheme.{u}} (f' : X ⟶ Y') (g : Y' ⟶ Y)
-      [LocallyQuasiFinite f'] [LocallyOfFiniteType f']
-      [LocallyQuasiFinite (f' ≫ g)] [LocallyOfFiniteType (f' ≫ g)]
-      [IsSeparated g] [LocallyOfFiniteType g],
-      lowerShriek (f' ≫ g) ≅ lowerShriek f' ⋙ etaleLowerShriek g)
 
 section openImmersion
 
@@ -49,10 +42,6 @@ variable [LocallyQuasiFinite f₁'] [LocallyOfFiniteType f₁']
 variable [LocallyQuasiFinite (f₁' ≫ j' ≫ g)] [LocallyOfFiniteType (f₁' ≫ j' ≫ g)]
 variable [LocallyQuasiFinite (a ≫ f' ≫ g)] [LocallyOfFiniteType (a ≫ f' ≫ g)]
 variable [IsSeparated (j' ≫ g)] [LocallyOfFiniteType (j' ≫ g)]
-
-#check (AlgebraicGeometry.Scheme.Etale.lowerShriekCompIso_openImmersion f' g a f₁' j' h_cart :
-    lowerShriekCompIso_openImmersion_inner f' g a f₁' j' h_cart =
-      lowerShriekCompIso_openImmersion_outer f' g a)
 
 end openImmersion
 
@@ -66,19 +55,11 @@ variable [LocallyQuasiFinite f₁'] [LocallyOfFiniteType f₁']
 variable [LocallyQuasiFinite (f₁' ≫ g₁)] [LocallyOfFiniteType (f₁' ≫ g₁)]
 variable [IsSeparated g₁] [LocallyOfFiniteType g₁]
 
-#check (AlgebraicGeometry.Scheme.Etale.lowerShriekCompIso_baseChange f' g f₁' g₁ b b' a h_upper h_lower :
-    lowerShriekCompIso_baseChange_inner f' g f₁' g₁ b b' a h_upper h_lower =
-      lowerShriekCompIso_baseChange_outer f' g f₁' g₁ b b' a h_upper h_lower)
-
 end baseChange
 
 section separated
 
 variable [IsSeparated f']
-
-#check (AlgebraicGeometry.Scheme.Etale.lowerShriekCompIso_separated f' g :
-    lowerShriekCompIso_separated_left f' g =
-      lowerShriekCompIso_separated_right f' g)
 
 end separated
 

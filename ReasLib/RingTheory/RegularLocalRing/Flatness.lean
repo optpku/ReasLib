@@ -35,16 +35,6 @@ variable [IsLocalHom (algebraMap R S)]
 
 include S
 
-/-- Stacks 07DY: a local algebra over a regular local ring is flat when a regular system of
-parameters of the source maps to a regular sequence in the target. -/
-@[stacks 07DY "flatness from a regular system of parameters"]
-theorem of_regularSystemOfParameters_image_isRegular
-    {d : ℕ} (x : Fin d → maximalIdeal R)
-    (hx : IsRegularSystemOfParameters x)
-    (hreg : RingTheory.Sequence.IsRegular S
-      (List.ofFn fun i ↦ algebraMap R S (x i : R))) :
-    Module.Flat R S := sorry
-
 omit S
 
 end Module.Flat

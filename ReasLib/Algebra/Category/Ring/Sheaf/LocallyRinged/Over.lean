@@ -30,12 +30,4 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 variable [HasWeakSheafify J (Type (max u v))]
 variable [J.HasSheafCompose (forget CommRingCat.{max u v})]
 
-/-- Lemma 18.40.12 (04IH) (1): the restriction of a locally ringed sheaf to a slice site is
-locally ringed. -/
-@[stacks 04IH "(1)"]
-theorem over (𝒪 : Sheaf J CommRingCat.{max u v}) [𝒪.IsLocallyRinged] (U : C)
-    [HasWeakSheafify (J.over U) (Type (max u v))]
-    [(J.over U).HasSheafCompose (forget CommRingCat.{max u v})] :
-    (𝒪.over U).IsLocallyRinged := sorry
-
 end CategoryTheory.Sheaf.IsLocallyRinged

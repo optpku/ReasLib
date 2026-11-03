@@ -33,8 +33,4 @@ variable [HasSheafify (proetaleTopology.over S) AddCommGrpCat.{u + 1}]
 variable [∀ P : S.ProEtᵒᵖ ⥤ AddCommGrpCat.{u + 1},
     (ProEt.forget S).op.HasLeftKanExtension P]
 
-#check (AlgebraicGeometry.Scheme.ProEt.piExact S :
-  Sheaf (topology S) AddCommGrpCat.{u + 1} ⥤ₑ
-    Sheaf (proetaleTopology.over S) AddCommGrpCat.{u + 1})
-
 end AlgebraicGeometry.Scheme.ProEt

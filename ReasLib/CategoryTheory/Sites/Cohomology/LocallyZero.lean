@@ -52,27 +52,6 @@ namespace CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{max u v} C]
 
-/-- Positive-degree cohomology classes of an abelian sheaf are locally zero. -/
-@[stacks 01FW "positive cohomology classes are locally zero"]
-theorem cohomology_isLocallyZero_of_positive
-    {J : GrothendieckTopology C}
-    [HasSheafify J AddCommGrpCat.{max u v}]
-    [HasExt.{max u v} (Sheaf J AddCommGrpCat.{max u v})]
-    (F : Sheaf J AddCommGrpCat.{max u v}) {U : C} {n : ℕ} (hn : 0 < n)
-    (ξ : F.H' n U) :
-    Presheaf.IsLocallyZero J (F.cohomologyPresheaf n) ξ := sorry
-
-/-- The cover form of positive-degree local cohomology vanishing. -/
-@[stacks 01FW "positive cohomology classes admit a vanishing cover"]
-theorem exists_cover_restrict_eq_zero_of_positive_cohomology_class
-    {J : GrothendieckTopology C}
-    [HasSheafify J AddCommGrpCat.{max u v}]
-    [HasExt.{max u v} (Sheaf J AddCommGrpCat.{max u v})]
-    (F : Sheaf J AddCommGrpCat.{max u v}) {U : C} {n : ℕ} (hn : 0 < n)
-    (ξ : F.H' n U) :
-    ∃ T : J.Cover U, ∀ I : T.Arrow,
-      (((F.cohomologyPresheaf n).map I.f.op) ξ = 0) := sorry
-
 end CategoryTheory.Sheaf
 
 end

@@ -22,21 +22,4 @@ Definition 8.6.1 defines stacks in setoids and stacks in sets. The canonical own
 
 namespace CategoryTheory
 
-@[stacks 042Z]
-#check @IsStack.InSetoids
-
-@[stacks 042Z "stacks in sets"]
-#check @IsStack.InSets
-#check @IsStack.InSetoids.iff_fibered_and_stackOnSite
-#check @IsStack.InSetoids.iff_stackOnSite_and_fibersSetoid
-#check @IsStack.InSetoids.toOnSite
-#check @IsStack.InSets.iff_discreteFibration_and_stackOnSite
-#check @IsStack.InSets.iff_stackOnSite_and_fibersDiscrete
-#check @IsStack.InSets.toOnSite
-#check @StackOver.Setoids
-#check @StackOver.Sets
-#check @StackOver.Sets.mk
-#check @StackOver.Sets.mk.toSetsIso
-#check @StackOver.Sets.toSets
-
 end CategoryTheory

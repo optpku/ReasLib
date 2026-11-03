@@ -31,44 +31,4 @@ namespace AlgebraicGeometry
 
 variable {X S : Scheme.{u}}
 
-/-- Smoothness gives the sheaf of relative differentials its canonical finite locally free
-instance. -/
-instance instIsFiniteLocallyFreeDifferentialsOfSmooth
-    (f : X ⟶ S) [Smooth f] :
-    (Ω[f.toShHom]).IsFiniteLocallyFree := by
-  sorry
-
-/-- A locally finite type morphism to the spectrum of a characteristic-zero field is smooth when
-its sheaf of relative differentials is locally free. -/
-instance instSmoothOfCharZeroOfIsLocallyFreeDifferentials
-    {k : Type u} [Field k] [CharZero k] (f : X ⟶ Spec (CommRingCat.of k))
-    [LocallyOfFiniteType f]
-    [(Ω[f.toShHom]).IsLocallyFree] :
-    Smooth f := sorry
-
-/-- A locally finite type morphism from a reduced scheme to the spectrum of a perfect field is
-smooth when its sheaf of relative differentials is locally free. -/
-instance instSmoothOfPerfectFieldOfIsReducedOfIsLocallyFreeDifferentials
-    {k : Type u} [Field k] [PerfectField k] (f : X ⟶ Spec (CommRingCat.of k))
-    [LocallyOfFiniteType f] [IsReduced X]
-    [(Ω[f.toShHom]).IsLocallyFree] :
-    Smooth f := sorry
-
-/-- The relative differentials of a smooth morphism are finite locally free. -/
-@[stacks 02G1 "(1)"]
-theorem Smooth.differentials_isFiniteLocallyFree
-    (f : X ⟶ S) (hf : Smooth f) :
-    (Ω[f.toShHom]).IsFiniteLocallyFree := by
-  exact @instIsFiniteLocallyFreeDifferentialsOfSmooth _ _ f hf
-
-/-- The rank of the relative differentials of a smooth morphism equals its fiber dimension. -/
-@[stacks 02G1 "(2)"]
-theorem Smooth.rankAtClosedPoint_differentials_eq_fiberDimensionAt
-    (f : X ⟶ S) (hf : Smooth f) (x : X) :
-    (Module.rankAtStalk
-      (RingedSpace.stalkModuleCat (Ω[f.toShHom]) x)
-      (IsLocalRing.closedPoint (X.presheaf.stalk x)) : WithBot ℕ∞) =
-      f.fiberDimensionAt x := by
-  sorry
-
 end AlgebraicGeometry

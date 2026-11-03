@@ -30,13 +30,6 @@ variable {R : Type u} {S : Type v} {S' : Type w}
 variable [CommRing R] [CommRing S] [CommRing S']
 variable [Algebra R S] [Algebra S S'] [Algebra R S'] [IsScalarTower R S S']
 
-/-- Lemma 10.136.17 (2): relative global complete intersections are stable
-under composition. -/
-@[stacks 00SZ "composition of relative global complete intersections"]
-theorem comp (hRS : IsRelativeGlobalCompleteIntersection R S)
-    (hSS' : IsRelativeGlobalCompleteIntersection S S') :
-    IsRelativeGlobalCompleteIntersection R S' := sorry
-
 end IsRelativeGlobalCompleteIntersection
 
 end Algebra

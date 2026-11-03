@@ -28,25 +28,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace LocallyOfFiniteType
 
-/-- A locally-of-finite-type morphism of algebraic spaces over a scheme with
-locally Noetherian target has locally Noetherian source. -/
-@[stacks 04ZK]
-theorem isLocallyNoetherian {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [IsLocallyNoetherian Y] :
-    IsLocallyNoetherian X :=
-  sorry
-
 end LocallyOfFiniteType
-
-/-- An algebraic space locally of finite type over a locally Noetherian scheme is
-locally Noetherian via its unique structure morphism. -/
-instance instIsLocallyNoetherian_of_locallyOfFiniteType_toBase
-    {S : Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
-    (X : AlgebraicSpace S) [LocallyOfFiniteType (SchemeRealization.toBase X)] :
-    IsLocallyNoetherian X :=
-  @LocallyOfFiniteType.isLocallyNoetherian S X (ofOver (Over.mk (𝟙 S)))
-    (SchemeRealization.toBase X) inferInstance
-    (@instIsLocallyNoetherian_ofOver S (Over.mk (𝟙 S))
-      (inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian S)))
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -18,14 +18,4 @@ universe u
 
 /- Lemma 66.18.8 (3): transporting along Lemma 66.18.3 yields a morphism of topoi
 `f_small : Sh(X_étale) ⟶ Sh(Y_étale)` compatible with composition. -/
-@[stacks 03G2] #check
-  (AlgebraicGeometry.AlgebraicSpace.smallEtaleMorphismOfTopoi :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S},
-      (X ⟶ Y) → MorphismOfTopoiIn (smallEtaleTopology Y) (smallEtaleTopology X))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.smallEtaleMorphismOfTopoiComp :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (g : Y ⟶ Z),
-      (smallEtaleMorphismOfTopoi (f ≫ g)).inverseImage ≅
-        ((smallEtaleMorphismOfTopoi g).comp (smallEtaleMorphismOfTopoi f)).inverseImage)
 

@@ -31,13 +31,5 @@ scheme. Let `F : (Over S)ᵒᵖ ⥤ Type u` be a presheaf. If `F` is a sheaf for
 étale topology, and there is an algebraic space `U` over `S` with a map `U ⟶ F`
 which is representable by algebraic spaces, surjective, and étale, then `F` is an
 algebraic space in the sense of Algebraic Spaces, Definition 65.6.1. -/
-@[stacks 0BH4] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsAlgebraicSpace.of_etaleSheaf_etale_surjective :
-    ∀ {S : Scheme.{u}} {F : (Over S)ᵒᵖ ⥤ Type u}
-      (hF : Presheaf.IsSheaf (Scheme.etaleTopology.over S) F)
-      {U : (Over S)ᵒᵖ ⥤ Type u} [IsAlgebraicSpace U] (a : U ⟶ F)
-      (ha : relativeAlgebraicSpaces
-        (@Surjective S ⊓ @Etale S : MorphismProperty (AlgebraicSpace S)) a),
-      IsAlgebraicSpace F)
 
 end AlgebraicGeometry.AlgebraicSpace

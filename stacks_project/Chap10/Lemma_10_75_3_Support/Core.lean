@@ -194,26 +194,6 @@ private theorem totalDegreeFirst_lt_succ
     simpa [ComplexShape.π] using pq.2
   omega
 
-/-- Helper for Chap10 Lemma 10 75 3: the custom antidiagonal projection is the standard
-`Sigma.π` projection from the coproduct defining the total object. -/
-private theorem totalAntidiagonalProjection_sigmaπ
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ))
-    (n : ℕ) (i : Fin (n + 1)) :
-    totalAntidiagonalProjection A n i =
-      Sigma.π (A.toGradedObject.mapObjFun
-        (ComplexShape.π (down ℕ) (down ℕ) (down ℕ)) n)
-        ⟨(i.1, n - i.1), totalAntidiagonalDegree n i⟩ := sorry
-
-/-- Helper for Chap10 Lemma 10 75 3: the finite antidiagonal projections are jointly monic
-for maps into a fixed total degree. -/
-theorem totalAntidiagonalProjection_ext
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ))
-    {T : ModuleCat R} {n : ℕ} {f g : T ⟶ (A.total (down ℕ)).X n}
-    (h : ∀ i : Fin (n + 1),
-      f ≫ totalAntidiagonalProjection A n i =
-        g ≫ totalAntidiagonalProjection A n i) :
-    f = g := sorry
-
 /-- Helper for Chap10 Lemma 10 75 3: the summand `(j + 1, n + 1 - (j + 1))` lies in total degree
 `n + 1`. -/
 private theorem succAntidiagonalTotalDegree
@@ -389,25 +369,6 @@ private theorem verticalProjectionMismatch
     exact hji (Fin.ext hpair.1)
   simpa [ιTotal_totalAntidiagonalProjection, hpq]
 
-/-- Helper for Chap10 Lemma 10 75 3: a single vertical total-differential summand projects to
-the same horizontal component on the adjacent antidiagonal, with the total-complex sign. -/
-private theorem singleVerticalDifferential_projection
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ))
-    {T : ModuleCat R} (n : ℕ) (j i : Fin (n + 1))
-    (x : T ⟶ (A.X j.1).X (n + 1 - j.1)) :
-    (x ≫ A.ιTotal (down ℕ) j.1 (n + 1 - j.1) (n + 1)
-        (by
-          simp [ComplexShape.π]) ≫
-      A.D₂ (down ℕ) (n + 1) n) ≫ totalAntidiagonalProjection A n i =
-      if hji : j = i then
-        x ≫ (ComplexShape.ε₂ (down ℕ) (down ℕ) (down ℕ) (j.1, n + 1 - j.1) •
-          (A.X j.1).d (n + 1 - j.1) (n - j.1)) ≫
-          (HomologicalComplex₂.XXIsoOfEq (ModuleCat R) (down ℕ) (down ℕ) A
-            (by simpa [hji] using congrArg Fin.val hji)
-            (by simpa [hji] using congrArg (fun k : ℕ ↦ n - k) (congrArg Fin.val hji))).hom
-      else
-        0 := sorry
-
 /-- Helper for Chap10 Lemma 10 75 3: the horizontal part of the total differential of an
 antidiagonal lift has the expected projection to each target antidiagonal summand. -/
 private theorem totalAntidiagonalLift_D₁_projection
@@ -442,43 +403,6 @@ private theorem totalAntidiagonalLift_D₁_projection
   · simpa using singleHorizontalDifferential_projection A n i i (x i.succ)
   · intro j _ hji
     simpa [hji] using singleHorizontalDifferential_projection A n j i (x j.succ)
-  · intro hi
-    simp at hi
-
-/-- Helper for Chap10 Lemma 10 75 3: the vertical part of the total differential of an
-antidiagonal lift has the expected projection to each target antidiagonal summand. -/
-private theorem totalAntidiagonalLift_D₂_projection
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ))
-    {T : ModuleCat R} (n : ℕ)
-    (x : ∀ i : Fin (n + 2), T ⟶ (A.X i.1).X (n + 1 - i.1)) (i : Fin (n + 1)) :
-    (totalAntidiagonalLift A (n + 1) x ≫ A.D₂ (down ℕ) (n + 1) n) ≫
-        totalAntidiagonalProjection A n i =
-      x i.castSucc ≫
-        (ComplexShape.ε₂ (down ℕ) (down ℕ) (down ℕ) (i.1, n + 1 - i.1) •
-          (A.X i.1).d (n + 1 - i.1) (n - i.1)) := by
-  -- Split off the vertical-degree-zero summand, which has no vertical differential, and
-  -- collapse the remaining finite sum to the unique surviving `i.castSucc` component.
-  unfold totalAntidiagonalLift
-  rw [Preadditive.sum_comp, Fin.sum_univ_castSucc, Preadditive.add_comp, Preadditive.sum_comp]
-  have hzero :
-      (((x (Fin.last (n + 1)) ≫
-          A.ιTotal (down ℕ) ↑(Fin.last (n + 1))
-            (n + 1 - ↑(Fin.last (n + 1))) (n + 1)
-            (totalAntidiagonalDegree (n + 1) (Fin.last (n + 1)))) ≫
-        A.D₂ (down ℕ) (n + 1) n) ≫
-          totalAntidiagonalProjection A n i) = 0 := by
-    repeat rw [Category.assoc]
-    rw [HomologicalComplex₂.ι_D₂_assoc]
-    rw [A.d₂_eq_zero (down ℕ) ↑(Fin.last (n + 1))
-      (n + 1 - ↑(Fin.last (n + 1))) n
-      (by
-        simp [ComplexShape.down, ComplexShape.down'])]
-    rw [zero_comp, comp_zero]
-  rw [hzero, add_zero]
-  rw [Finset.sum_eq_single i]
-  · simpa using singleVerticalDifferential_projection A n i i (x i.castSucc)
-  · intro j _ hji
-    simpa [hji] using singleVerticalDifferential_projection A n j i (x j.castSucc)
   · intro hi
     simp at hi
 
@@ -519,103 +443,6 @@ private theorem projectedTotalDifferentialSplit
               (x ≫ A.D₂ (down ℕ) (n + 1) n)
               (totalAntidiagonalProjection A n i)
 
-/-- Helper for Chap10 Lemma 10 75 3: the projection of the differential of an antidiagonal lift
-is the expected horizontal-plus-vertical staircase relation. -/
-private theorem totalAntidiagonalLift_d_projection
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ))
-    {T : ModuleCat R} (n : ℕ)
-    (x : ∀ i : Fin (n + 2), T ⟶ (A.X i.1).X (n + 1 - i.1)) (i : Fin (n + 1)) :
-    (totalAntidiagonalLift A (n + 1) x ≫ (A.total (down ℕ)).d (n + 1) n) ≫
-        totalAntidiagonalProjection A n i =
-      x i.succ ≫ (A.d i.succ.1 i.castSucc.1).f (n + 1 - i.succ.1) ≫
-        (HomologicalComplex₂.XXIsoOfEq (ModuleCat R) (down ℕ) (down ℕ) A
-          (by simp)
-          (antidiagonalSuccVertical_eq n i)).hom +
-      x i.castSucc ≫
-          (ComplexShape.ε₂ (down ℕ) (down ℕ) (down ℕ) (i.1, n + 1 - i.1) •
-            (A.X i.1).d (n + 1 - i.1) (n - i.1)) := by
-  -- Route correction: split the projected total differential once, then reuse the already
-  -- normalized `D₁` and `D₂` projection formulas without reopening the summand-level transport.
-  rw [projectedTotalDifferentialSplit A n (totalAntidiagonalLift A (n + 1) x) i]
-  rw [totalAntidiagonalLift_D₁_projection, totalAntidiagonalLift_D₂_projection]
-  rfl
-
-/-- Helper for Chap10 Lemma 10 75 3: every map into one total degree is recovered from its
-finite antidiagonal projections. -/
-private theorem totalMorph_eq_totalAntidiagonalLift
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ))
-    {T : ModuleCat R} (n : ℕ) (f : T ⟶ (A.total (down ℕ)).X n) :
-    f = totalAntidiagonalLift A n (fun i ↦ f ≫ totalAntidiagonalProjection A n i) := by
-  -- Compare both maps after every finite antidiagonal projection.
-  apply totalAntidiagonalProjection_ext A
-  intro i
-  simpa using (totalAntidiagonalLift_projection A n
-    (fun i ↦ f ≫ totalAntidiagonalProjection A n i) i).symm
-
-/-- Helper for Chap10 Lemma 10 75 3: a staircase relation on every projected antidiagonal
-component forces the assembled lift to be a total cycle. -/
-theorem totalAntidiagonalLift_cycleOfStaircase
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ))
-    {T : ModuleCat R} (n : ℕ)
-    (x : ∀ i : Fin (n + 2), T ⟶ (A.X i.1).X (n + 1 - i.1))
-    (hx : ∀ i : Fin (n + 1),
-      x i.succ ≫ (A.d i.succ.1 i.castSucc.1).f (n + 1 - i.succ.1) ≫
-          (HomologicalComplex₂.XXIsoOfEq (ModuleCat R) (down ℕ) (down ℕ) A
-            (by simp)
-            (antidiagonalSuccVertical_eq n i)).hom +
-        x i.castSucc ≫
-          (ComplexShape.ε₂ (down ℕ) (down ℕ) (down ℕ) (i.1, n + 1 - i.1) •
-            (A.X i.1).d (n + 1 - i.1) (n - i.1)) = 0) :
-    totalAntidiagonalLift A (n + 1) x ≫ (A.total (down ℕ)).d (n + 1) n = 0 := by
-  -- Compare after every finite antidiagonal projection; the staircase hypothesis is exactly the
-  -- projected differential formula, and the projections are jointly monic.
-  apply totalAntidiagonalProjection_ext A
-  intro i
-  rw [zero_comp, totalAntidiagonalLift_d_projection]
-  exact hx i
-
-/-- Helper for Chap10 Lemma 10 75 3: a total cycle yields the staircase relation on its
-projected antidiagonal components. -/
-private theorem projectedTotalCycle_staircase
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ))
-    {T : ModuleCat R} (n : ℕ)
-    (x₂ : T ⟶ (A.total (down ℕ)).X (n + 1))
-    (hx₂ : x₂ ≫ (A.total (down ℕ)).d (n + 1) n = 0)
-    (i : Fin (n + 1)) :
-    x₂ ≫ totalAntidiagonalProjection A (n + 1) i.succ ≫
-        (A.d i.succ.1 i.castSucc.1).f (n + 1 - i.succ.1) ≫
-          (HomologicalComplex₂.XXIsoOfEq (ModuleCat R) (down ℕ) (down ℕ) A
-            (by simp)
-            (antidiagonalSuccVertical_eq n i)).hom +
-      x₂ ≫ totalAntidiagonalProjection A (n + 1) i.castSucc ≫
-        (ComplexShape.ε₂ (down ℕ) (down ℕ) (down ℕ) (i.1, n + 1 - i.1) •
-          (A.X i.1).d (n + 1 - i.1) (n - i.1)) = 0 := by
-  -- Rewrite the total cycle through its antidiagonal lift decomposition, then project the
-  -- differential with the staircase formula.
-  have hproj :
-      (x₂ ≫ (A.total (down ℕ)).d (n + 1) n) ≫ totalAntidiagonalProjection A n i = 0 := by
-    simpa [Category.assoc] using
-      congrArg (fun f ↦ f ≫ totalAntidiagonalProjection A n i) hx₂
-  calc
-    x₂ ≫ totalAntidiagonalProjection A (n + 1) i.succ ≫
-        (A.d i.succ.1 i.castSucc.1).f (n + 1 - i.succ.1) ≫
-          (HomologicalComplex₂.XXIsoOfEq (ModuleCat R) (down ℕ) (down ℕ) A
-            (by simp)
-            (antidiagonalSuccVertical_eq n i)).hom +
-      x₂ ≫ totalAntidiagonalProjection A (n + 1) i.castSucc ≫
-        (ComplexShape.ε₂ (down ℕ) (down ℕ) (down ℕ) (i.1, n + 1 - i.1) •
-          (A.X i.1).d (n + 1 - i.1) (n - i.1)) =
-      ((totalAntidiagonalLift A (n + 1)
-          (fun j ↦ x₂ ≫ totalAntidiagonalProjection A (n + 1) j) ≫
-            (A.total (down ℕ)).d (n + 1) n) ≫
-          totalAntidiagonalProjection A n i) := by
-            simpa [Category.assoc] using
-              (totalAntidiagonalLift_d_projection A n
-                (fun j ↦ x₂ ≫ totalAntidiagonalProjection A (n + 1) j) i).symm
-  _ = (x₂ ≫ (A.total (down ℕ)).d (n + 1) n) ≫ totalAntidiagonalProjection A n i := by
-        rw [← totalMorph_eq_totalAntidiagonalLift A (n + 1) x₂]
-  _ = 0 := hproj
-
 /-- Helper for Chap10 Lemma 10 75 3: the triangular sign exponent advances by `i + 1` along the
 finite antidiagonal. -/
 private theorem staircaseTwistExponent_succ
@@ -639,134 +466,6 @@ private theorem staircaseTwistExponent_succ
           rw [Nat.add_div_of_dvd_right (Nat.two_dvd_mul_add_one i.1)]
     _ = i.castSucc.1 * (i.castSucc.1 + 1) / 2 + (i.1 + 1) := by
           simp
-
-/-- Helper for Chap10 Lemma 10 75 3: the triangular sign twist converts the vertical staircase
-sign into the negated successor coefficient. -/
-private theorem rawZigzagSignCoefficient
-    (n : ℕ) (i : Fin (n + 1)) :
-    -((((-1 : ℤˣ) ^ (i.castSucc.1 * (i.castSucc.1 + 1) / 2)) *
-        ComplexShape.ε₂ (down ℕ) (down ℕ) (down ℕ) (i.1, n + 1 - i.1))) =
-      (-1 : ℤˣ) ^ (i.succ.1 * (i.succ.1 + 1) / 2) := sorry
-
-/-- Helper for Chap10 Lemma 10 75 3: the shifted inverse triangular twist absorbs the total
-vertical sign on adjacent antidiagonal components. -/
-theorem boundaryRawProjectionCoefficient
-    (n : ℕ) (i : Fin (n + 1)) :
-    (((-1 : ℤˣ) ^ ((i.succ.1 + 1) * (i.succ.1 + 2) / 2))⁻¹) *
-      ComplexShape.ε₂ (down ℕ) (down ℕ) (down ℕ) (i.1, n + 1 - i.1) =
-      (((-1 : ℤˣ) ^ ((i.castSucc.1 + 1) * (i.castSucc.1 + 2) / 2))⁻¹) := sorry
-
-/-- Helper for Chap10 Lemma 10 75 3: an unsigned zig-zag becomes a total-complex staircase after
-the standard triangular sign twist. -/
-theorem rawZigzagSignTwist
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ))
-    {T : ModuleCat R} (n : ℕ)
-    (z : ∀ i : Fin (n + 2), T ⟶ (A.X i.1).X (n + 1 - i.1))
-    (hz : ∀ i : Fin (n + 1),
-      z i.succ ≫ (A.d i.succ.1 i.castSucc.1).f (n + 1 - i.succ.1) ≫
-          (HomologicalComplex₂.XXIsoOfEq (ModuleCat R) (down ℕ) (down ℕ) A
-            (by simp)
-            (antidiagonalSuccVertical_eq n i)).hom =
-        z i.castSucc ≫ (A.X i.1).d (n + 1 - i.1) (n - i.1)) :
-    ∀ i : Fin (n + 1),
-      (((-1 : ℤˣ) ^ (i.succ.1 * (i.succ.1 + 1) / 2)) • z i.succ) ≫
-          (A.d i.succ.1 i.castSucc.1).f (n + 1 - i.succ.1) ≫
-            (HomologicalComplex₂.XXIsoOfEq (ModuleCat R) (down ℕ) (down ℕ) A
-            (by simp)
-            (antidiagonalSuccVertical_eq n i)).hom +
-        (((-1 : ℤˣ) ^ (i.castSucc.1 * (i.castSucc.1 + 1) / 2)) • z i.castSucc) ≫
-          (ComplexShape.ε₂ (down ℕ) (down ℕ) (down ℕ) (i.1, n + 1 - i.1) •
-            (A.X i.1).d (n + 1 - i.1) (n - i.1)) = 0 := by
-  intro i
-  -- Route correction: push both scalars onto the common vertical defect first, so the final step
-  -- is just coefficient cancellation against `rawZigzagSignCoefficient`.
-  let u : ℤˣ :=
-    ((-1 : ℤˣ) ^ (i.castSucc.1 * (i.castSucc.1 + 1) / 2)) *
-      ComplexShape.ε₂ (down ℕ) (down ℕ) (down ℕ) (i.1, n + 1 - i.1)
-  let c : T ⟶ (A.X i.1).X (n - i.1) :=
-    z i.castSucc ≫ (A.X i.1).d (n + 1 - i.1) (n - i.1)
-  calc
-    (((-1 : ℤˣ) ^ (i.succ.1 * (i.succ.1 + 1) / 2)) • z i.succ) ≫
-        (A.d i.succ.1 i.castSucc.1).f (n + 1 - i.succ.1) ≫
-          (HomologicalComplex₂.XXIsoOfEq (ModuleCat R) (down ℕ) (down ℕ) A
-            (by simp)
-            (antidiagonalSuccVertical_eq n i)).hom +
-      (((-1 : ℤˣ) ^ (i.castSucc.1 * (i.castSucc.1 + 1) / 2)) • z i.castSucc) ≫
-        (ComplexShape.ε₂ (down ℕ) (down ℕ) (down ℕ) (i.1, n + 1 - i.1) •
-          (A.X i.1).d (n + 1 - i.1) (n - i.1)) =
-      (((-1 : ℤˣ) ^ (i.succ.1 * (i.succ.1 + 1) / 2)) •
-          (z i.succ ≫ (A.d i.succ.1 i.castSucc.1).f (n + 1 - i.succ.1) ≫
-            (HomologicalComplex₂.XXIsoOfEq (ModuleCat R) (down ℕ) (down ℕ) A
-              (by simp)
-              (antidiagonalSuccVertical_eq n i)).hom)) +
-        (u • c) := by
-            repeat rw [← Category.assoc]
-            erw [Linear.units_smul_comp, Linear.units_smul_comp]
-            erw [Linear.units_smul_comp, Linear.comp_units_smul]
-            simp [u, c, smul_smul]
-    _ = 0 := by
-          have hu :
-              -u = ((-1 : ℤˣ) ^ (i.succ.1 * (i.succ.1 + 1) / 2)) := by
-                dsimp [u]
-                simpa using rawZigzagSignCoefficient n i
-          rw [hz i, ← hu]
-          have hcancel :
-              -(u • (z i.castSucc ≫ (A.X i.1).d (n + 1 - i.1) (n - i.1))) +
-                  u • (z i.castSucc ≫ (A.X i.1).d (n + 1 - i.1) (n - i.1)) = 0 :=
-            neg_add_cancel (u • (z i.castSucc ≫ (A.X i.1).d (n + 1 - i.1) (n - i.1)))
-          have hcancel0 :
-              (-u) • z i.castSucc ≫ (A.X i.1).d (n + 1 - i.1) (n - i.1) +
-                  u • z i.castSucc ≫ (A.X i.1).d (n + 1 - i.1) (n - i.1) = 0 := by
-            simpa [c] using hcancel
-          exact hcancel0
-
-/-- Helper for Chap10 Lemma 10 75 3: in total degree `0`, the row comparison component is the
-unique antidiagonal projection followed by the cokernel map. -/
-theorem totalDegreeZeroComponent_eq_projection
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ))
-    {T : ModuleCat R} (x : T ⟶ (A.total (down ℕ)).X 0) :
-    x ≫ totalToRowCokernelComponent A 0 =
-      (show T ⟶ (A.X 0).X 0 from x ≫ totalAntidiagonalProjection A 0 0) ≫
-        cokernel.π ((A.d 1 0).f 0) := by
-  -- Degree zero has a single antidiagonal summand, so `totalToRowCokernelComponent` just reads
-  -- that summand and applies the defining cokernel projection.
-  calc
-    x ≫ totalToRowCokernelComponent A 0 =
-        totalAntidiagonalLift A 0 (fun i ↦ x ≫ totalAntidiagonalProjection A 0 i) ≫
-          totalToRowCokernelComponent A 0 := by
-            simpa [Category.assoc] using
-              congrArg (fun f ↦ f ≫ totalToRowCokernelComponent A 0)
-                (totalMorph_eq_totalAntidiagonalLift A 0 x)
-    _ =
-        (show T ⟶ (A.X 0).X 0 from x ≫ totalAntidiagonalProjection A 0 0) ≫
-          cokernel.π ((A.d 1 0).f 0) := by
-            simpa [Category.assoc] using
-              (totalAntidiagonalLift_totalToRowCokernelComponent A 0
-                (fun i ↦ x ≫ totalAntidiagonalProjection A 0 i))
-
-/-- Helper for Chap10 Lemma 10 75 3: in every total degree, the row comparison component is the
-horizontal-degree-zero antidiagonal projection followed by the cokernel map. -/
-theorem totalToRowCokernelComponent_eq_headProjection
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ))
-    {T : ModuleCat R} (n : ℕ) (x : T ⟶ (A.total (down ℕ)).X n) :
-    x ≫ totalToRowCokernelComponent A n =
-      (show T ⟶ (A.X 0).X n from x ≫ totalAntidiagonalProjection A n 0) ≫
-        cokernel.π ((A.d 1 0).f n) := by
-  -- Rewrite the given map through its finite antidiagonal lift, then keep only the head
-  -- component in the row-cokernel comparison.
-  calc
-    x ≫ totalToRowCokernelComponent A n =
-        totalAntidiagonalLift A n (fun i ↦ x ≫ totalAntidiagonalProjection A n i) ≫
-          totalToRowCokernelComponent A n := by
-            simpa [Category.assoc] using
-              congrArg (fun f ↦ f ≫ totalToRowCokernelComponent A n)
-                (totalMorph_eq_totalAntidiagonalLift A n x)
-    _ =
-        (show T ⟶ (A.X 0).X n from x ≫ totalAntidiagonalProjection A n 0) ≫
-          cokernel.π ((A.d 1 0).f n) := by
-            simpa [Category.assoc] using
-              (totalAntidiagonalLift_totalToRowCokernelComponent A n
-                (fun i ↦ x ≫ totalAntidiagonalProjection A n i))
 
 /-- Helper for Chap10 Lemma 10 75 3: the subtraction identity used in the zig-zag staircase
 depends only on the underlying value of the finite index. -/

@@ -28,9 +28,4 @@ namespace AlgebraicGeometry.RingedSpace
 
 variable {X : RingedSpace.{u}}
 
-/-- The morphism `ℱ ⟶ ℱ ⊗ ℒ` induced by tensoring with a global section of `ℒ`. -/
-noncomputable abbrev tensorSectionHom (ℱ ℒ : X.Modules) (s : ℒ.sections) : ℱ ⟶ ℱ ⊗ ℒ :=
-  (ρ_ ℱ).inv ≫
-    (𝟙 ℱ ⊗ₘ (tensorUnitToUnitModule X ≫ regularSectionHom ℒ s))
-
 end AlgebraicGeometry.RingedSpace

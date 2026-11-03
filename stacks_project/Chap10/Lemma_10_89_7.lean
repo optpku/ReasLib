@@ -19,13 +19,7 @@ import StacksCheckRecall
 
 /- Chap10 Lemma 10 89 7 (1): a universally exact submodule of a Mittag-Leffler module is
 Mittag-Leffler. -/
-@[stacks 059N "(1)"]
-#check @CategoryTheory.ShortComplex.UniversallyExact.mittagLeffler_X₁
 
 /- Chap10 Lemma 10 89 7 (2): in a universally exact short complex, Mittag-Leffler endpoints
 force the middle term to be Mittag-Leffler. -/
-@[stacks 059N "(2)"]
-#check @CategoryTheory.ShortComplex.UniversallyExact.mittagLeffler_X₂
 
-#check @Module.MittagLeffler.of_universallyInjective
-#check @Module.MittagLeffler.of_exact

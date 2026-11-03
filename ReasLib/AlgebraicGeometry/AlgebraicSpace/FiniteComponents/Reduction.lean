@@ -24,12 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The reduction of an algebraic space with finitely many irreducible components
-on compact opens has the same finiteness property. -/
-instance instHasFiniteIrreducibleComponentsOnCompactOpensReduction
-    {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [HasFiniteIrreducibleComponentsOnCompactOpens X] :
-    HasFiniteIrreducibleComponentsOnCompactOpens X.reduction :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

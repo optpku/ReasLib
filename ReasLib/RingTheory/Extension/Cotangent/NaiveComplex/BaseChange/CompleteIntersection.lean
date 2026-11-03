@@ -47,16 +47,6 @@ local instance :
   Submodule.module
     (LinearMap.ker (baseChangeComparison (R := A) (R' := A') (S := B)))
 
-/-- Lemma 15.86.5 (0FV1): in the canonical cocartesian square, if both vertical maps are local
-complete intersections, the kernel of the degree-minus-one naive-cotangent base-change
-comparison is a finite projective module over the pushout. -/
-@[stacks 0FV1 "finite-projective kernel of H1 cotangent base change"]
-theorem baseChangeComparison_ker_finiteProjective
-    [RingHom.IsLocalCompleteIntersection (algebraMap A B)]
-    [RingHom.IsLocalCompleteIntersection (algebraMap A' B')] :
-    Module.FiniteProjective B'
-      ↥(LinearMap.ker
-        (baseChangeComparison (R := A) (R' := A') (S := B))) := sorry
 /- Proof strategy: compare the two Jacobi-Zariski triangles for the pushout square.  The two LCI
 hypotheses make the relevant naive cotangent objects perfect of Tor amplitude `[-1, 0]`; use the
 surjective `H1` comparison and the degree-zero base-change isomorphism to identify its kernel with

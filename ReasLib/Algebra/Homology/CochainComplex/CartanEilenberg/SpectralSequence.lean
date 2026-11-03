@@ -33,89 +33,25 @@ variable (F : A ⥤ B) [F.Additive]
 
 namespace SpectralSequence.First
 
-/-- The first standard filtration on a mapped Cartan--Eilenberg total is finite in every
-degree. -/
-@[stacks 015J "finite first filtration of a mapped Cartan-Eilenberg total"]
-theorem hasFiniteFiltrations :
-    (HomologicalComplex₂.First.Filtration.total (I.mapBicomplex F)).HasFiniteFiltrations := sorry
-
-/-- A spectral sequence associated to the first standard filtration of a mapped
-Cartan--Eilenberg resolution is bounded. -/
-@[stacks 015J "boundedness of the first Cartan-Eilenberg spectral sequence"]
-theorem associated_isBounded
-    {E : CohomologicalSpectralSequence B 0}
-    (hAssoc : FilteredComplex.IsAssociated
-      (HomologicalComplex₂.First.Filtration.total (I.mapBicomplex F)) E) :
-    E.IsBounded := sorry
-
 end SpectralSequence.First
 
 namespace SpectralSequence.Second
-
-/-- The second standard filtration on a mapped Cartan--Eilenberg total is finite in every
-degree. -/
-@[stacks 015J "finite second filtration of a mapped Cartan-Eilenberg total"]
-theorem hasFiniteFiltrations :
-    (HomologicalComplex₂.Second.Filtration.total (I.mapBicomplex F)).HasFiniteFiltrations := sorry
-
-/-- A spectral sequence associated to the second standard filtration of a mapped
-Cartan--Eilenberg resolution is bounded. -/
-@[stacks 015J "boundedness of the second Cartan-Eilenberg spectral sequence"]
-theorem associated_isBounded
-    {E : CohomologicalSpectralSequence B 0}
-    (hAssoc : FilteredComplex.IsAssociated
-      (HomologicalComplex₂.Second.Filtration.total (I.mapBicomplex F)) E) :
-    E.IsBounded := sorry
 
 end SpectralSequence.Second
 
 namespace SpectralSequence.First
 
-/-- The first standard filtration on the cohomology of a mapped Cartan--Eilenberg total is
-finite in every degree. -/
-@[stacks 015J "finiteness of the first Cartan-Eilenberg abutment filtration"]
-theorem Cohomology.isFinite :
-    FilteredComplex.Cohomology.Filtration.IsFinite
-      (HomologicalComplex₂.First.Filtration.total (I.mapBicomplex F)) := sorry
-
 end SpectralSequence.First
 
 namespace SpectralSequence.Second
-
-/-- The second standard filtration on the cohomology of a mapped Cartan--Eilenberg total is
-finite in every degree. -/
-@[stacks 015J "finiteness of the second Cartan-Eilenberg abutment filtration"]
-theorem Cohomology.isFinite :
-    FilteredComplex.Cohomology.Filtration.IsFinite
-      (HomologicalComplex₂.Second.Filtration.total (I.mapBicomplex F)) := sorry
 
 end SpectralSequence.Second
 
 namespace SpectralSequence.First
 
-/-- The first standard spectral sequence of a mapped Cartan--Eilenberg resolution converges to
-the cohomology of its total complex. -/
-@[stacks 015J "convergence of the first Cartan-Eilenberg spectral sequence"]
-theorem converges
-    {E : CohomologicalSpectralSequence B 0}
-    (hAssoc : FilteredComplex.IsAssociated
-      (HomologicalComplex₂.First.Filtration.total (I.mapBicomplex F)) E) :
-    FilteredComplex.Cohomology.Convergence.Converges
-      (HomologicalComplex₂.First.Filtration.total (I.mapBicomplex F)) E := sorry
-
 end SpectralSequence.First
 
 namespace SpectralSequence.Second
-
-/-- The second standard spectral sequence of a mapped Cartan--Eilenberg resolution converges to
-the cohomology of its total complex. -/
-@[stacks 015J "convergence of the second Cartan-Eilenberg spectral sequence"]
-theorem converges
-    {E : CohomologicalSpectralSequence B 0}
-    (hAssoc : FilteredComplex.IsAssociated
-      (HomologicalComplex₂.Second.Filtration.total (I.mapBicomplex F)) E) :
-    FilteredComplex.Cohomology.Convergence.Converges
-      (HomologicalComplex₂.Second.Filtration.total (I.mapBicomplex F)) E := sorry
 
 end SpectralSequence.Second
 

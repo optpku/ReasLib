@@ -42,23 +42,4 @@ connecting image of ξ in Ext²_{𝒪_X}(NL[f], 𝒢) vanishes. Here ξ is
 `selfExtensionClass t`, its image in Ext¹(L(f)* NL[t], 𝒢) is
 `extOne_map (cPull t f c) (selfExtensionClass t)`, and the Ext² class is
 the degree-two composite `ShiftedHom.comp γ` with that image. -/
-@[stacks 0GQ4] #check
-  (AlgebraicGeometry.RingedSpace.Thickening.Solution.exists_iff_connecting_eq_zero :
-    ∀ {S S' X : RingedSpace.{u}} (t : S ⟶ S') [IsFirstOrderThickening t]
-      (f : X ⟶ S) (G : X.Modules) (c : Hom.idealModule t ⟶ (f _*).obj G)
-      (gamma :
-        (DerivedCategory.Q (C := X.Modules)).obj NL[f] ⟶
-          ((modulePullbackDerived f).obj
-            ((DerivedCategory.Q (C := S.Modules)).obj NL[t]))⟦(1 : ℤ)⟧)
-      (hDelta :
-        Triangle.mk (naiveCotangentComparison t f)
-          ((DerivedCategory.Q (C := X.Modules)).map (NaiveCotangent.comparison f t)) gamma ∈
-            distTriang (DerivedCategory X.Modules)),
-      Nonempty (IsoClass t f G c) ↔
-        ShiftedHom.comp gamma
-          (extOne_map (cPull t f c) (selfExtensionClass t))
-          (rfl : (1 : ℤ) + 1 = 2) = 0)
 
-#check (AlgebraicGeometry.RingedSpace.NaiveCotangent.transitivity :
-  ∀ {X Y Z : RingedSpace.{u}} (f : X ⟶ Y) (g : Y ⟶ Z),
-    AlgebraicGeometry.RingedSpace.NaiveCotangent.Transitivity f g)

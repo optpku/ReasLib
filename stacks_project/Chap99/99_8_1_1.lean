@@ -24,6 +24,4 @@ presentation of algebraic spaces over a scheme `S`. It sends a scheme `T` over
 `Q` quasi-coherent of finite presentation, flat over `T`, and with support
 proper over `T`. It is the subfunctor of `Q^{fp}_{F/X/B}` cut out by proper
 support. -/
-@[stacks 09TS] #check (AlgebraicGeometry.AlgebraicSpace.Quot.quot :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B) [FinitePresentation f]
-    (F : X.Modules) [F.IsQuasicoherent], (SchemeOver B)ᵒᵖ ⥤ Type (u + 1))
+

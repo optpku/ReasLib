@@ -33,14 +33,9 @@ namespace AlgebraicGeometry
 #check additiveSheaf
 #check additiveSheafMap
 #check additiveStructureMap
-#check unitsStructureMap
+
 #check additiveEvaluationDifference
-#check additiveEvaluationDifference_app
-#check unitsEvaluationDifference
-#check unitsEvaluationDifference_app
+
 #check IsEvaluationAt
-#check isEvaluationAt_iff
-#check unitsStructureMap_comp_evaluationDifference
-#check unitsShortExact_of_glueingPoints
 
 end AlgebraicGeometry

@@ -21,11 +21,8 @@ only an adjunction and exactness rather than proof-local additive instances.
 
 /- Lemma 13.31.9 (Stacks 08BJ): the right adjoint of an exact functor sends
 K-injective cochain complexes to K-injective cochain complexes. -/
-@[stacks 08BJ] #check @CochainComplex.IsKInjective.map_of_exactLeftAdjoint
 
 /- Standard-functor bridge for applications that already have an additive right adjoint. -/
-@[stacks 08BJ] #check
-  @CochainComplex.IsKInjective.mapHomologicalComplex_of_exactLeftAdjoint
 
 /- Supporting neutral API: the right adjoint of an exact functor acts on
 homological complexes without extra ambient additive assumptions. -/

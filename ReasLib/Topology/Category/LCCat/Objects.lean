@@ -31,11 +31,6 @@ namespace LCCat
 abbrev property : ObjectProperty TopCat.{u} :=
   fun X ↦ T2Space X ∧ LocallyCompactSpace X
 
-/-- In a Hausdorff space, the locally compact and weakly locally compact formulations of
-`LCCat.property` agree. -/
-theorem iff_weaklyLocallyCompact (X : TopCat.{u}) :
-    property X ↔ T2Space X ∧ WeaklyLocallyCompactSpace X := sorry
-
 end LCCat
 
 /-- The full subcategory of `TopCat` on Hausdorff locally compact spaces. -/
@@ -54,13 +49,5 @@ abbrev of (X : Type u) [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X] 
 @[stacks 09WZ "canonical inclusion of LCCat into TopCat"]
 abbrev toTopCat : LCCat.{u} ⥤ TopCat.{u} :=
   property.ι
-
-/-- The underlying space of an object of `LCCat` is Hausdorff. -/
-@[stacks 09WZ "Hausdorff instance on LCCat objects", instance]
-instance instT2SpaceObj (X : LCCat.{u}) : T2Space X.obj := sorry
-
-/-- The underlying space of an object of `LCCat` is locally compact. -/
-@[stacks 09WZ "locally compact instance on LCCat objects", instance]
-instance instLocallyCompactSpaceObj (X : LCCat.{u}) : LocallyCompactSpace X.obj := sorry
 
 end LCCat

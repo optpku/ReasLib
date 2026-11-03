@@ -21,8 +21,3 @@ The two source conclusions are owned separately: coefficient-subring existence b
 
 @[expose] public section
 
-@[stacks 032A "(1), existence of a coefficient ring"]
-#check @IsCompleteLocalRing.exists_coefficientSubring
-
-@[stacks 032A "(2), power-series quotient presentation"]
-#check @IsCompleteLocalRing.exists_mvPowerSeries_quotient

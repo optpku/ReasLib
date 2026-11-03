@@ -42,30 +42,6 @@ section PseudofunctorLift
 
 variable {A : Type u''} [Bicategory.{w', v'} A]
 
-/-- Lift a pseudofunctor into a locally induced bicategory when every mapped
-1-morphism satisfies the selected hom property.
-
-The lifted pseudofunctor retains the object, 1-morphism, 2-morphism,
-identity-comparison, and composition-comparison data of G; only
-Prop-valued hom-membership witnesses are added. -/
-@[stacks 0040 "lift a pseudofunctor through a hom property"]
-def liftPseudofunctor (G : Pseudofunctor A (InducedBicategory C F))
-    (map_mem : ∀ {X Y : A} (f : X ⟶ Y),
-      Q (G.obj X) (G.obj Y) (G.map f).hom) :
-    Pseudofunctor A (LocallyInducedBicategory C F Q) where
-  obj := G.obj
-  map := fun f ↦ mkHom (G.map f).hom (map_mem f)
-  map₂ := fun η ↦ mkHom₂ (G.map₂ η).hom
-  map₂_id := sorry
-  map₂_comp := sorry
-  mapId := fun X ↦ isoMk (InducedBicategory.Iso.toAmbient (G.mapId X))
-  mapComp := fun f g ↦ isoMk (InducedBicategory.Iso.toAmbient (G.mapComp f g))
-  map₂_whisker_left := sorry
-  map₂_whisker_right := sorry
-  map₂_associator := sorry
-  map₂_left_unitor := sorry
-  map₂_right_unitor := sorry
-
 end PseudofunctorLift
 
 /- Data audit (mathlib 4.32): `liftPseudofunctor` copies all object, map,

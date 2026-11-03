@@ -29,11 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace.IsClosedImmersion
 
-/-- A scheme morphism whose underlying ringed-space morphism is a closed
-immersion is a closed immersion of schemes. -/
-@[stacks 01C2 "scheme bridge"]
-instance toScheme
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [RingedSpace.IsClosedImmersion f.toShHom] : AlgebraicGeometry.IsClosedImmersion f := sorry
-
 end AlgebraicGeometry.RingedSpace.IsClosedImmersion

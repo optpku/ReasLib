@@ -24,8 +24,4 @@ open TopologicalRing
 
 /- Lemma 87.5.9: A continuous taut homomorphism of linearly topologized rings
 from a pre-admissible ring has a pre-admissible target. -/
-@[stacks 0GX8] #check (RingHom.IsTaut.isPreadmissibleRing :
-  ∀ {A : Type u} {B : Type v}
-    [CommRing A] [TopologicalSpace A] [IsPreadmissibleRing A]
-    [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsLinearTopology B B]
-    {φ : A →+* B}, Continuous φ → φ.IsTaut → IsPreadmissibleRing B)
+

@@ -22,33 +22,10 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- A first-order thickening of schemes is a first-order thickening of the underlying
-ringed spaces. -/
-instance instIsFirstOrderThickening_toShHom {X Y : Scheme.{u}} (h : X ⟶ Y)
-    [IsFirstOrderThickening h] :
-    RingedSpace.IsFirstOrderThickening h.toShHom := sorry
-
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Scheme.Thickening
 
-open AlgebraicGeometry.RingedSpace.Thickening (conormalToTargetModule targetModuleToIdealModule)
-open AlgebraicGeometry.RingedSpace.Hom (conormalSheaf idealModule)
-
-/-- The square-zero identification of the inverse-image conormal sheaf with the
-kernel ideal module of a first-order thickening of schemes. -/
-def conormalToIdeal {Y Y' : Scheme.{u}} (h : Y ⟶ Y') [IsFirstOrderThickening h] :
-    conormalSheaf h.toShHom ⟶ idealModule h.toShHom :=
-  conormalToTargetModule h.toShHom ≫ targetModuleToIdealModule h.toShHom
-
-/-- The comparison `conormalToIdeal` is an isomorphism. -/
-instance instIsIso_conormalToIdeal {Y Y' : Scheme.{u}} (h : Y ⟶ Y')
-    [IsFirstOrderThickening h] : IsIso (conormalToIdeal h) := sorry
-
-/-- Canonical isomorphism between the conormal sheaf and the kernel ideal module of a
-first-order thickening. -/
-def conormalIdealIso {Y Y' : Scheme.{u}} (h : Y ⟶ Y') [IsFirstOrderThickening h] :
-    conormalSheaf h.toShHom ≅ idealModule h.toShHom :=
-  asIso (conormalToIdeal h)
+open AlgebraicGeometry.RingedSpace.Hom ( idealModule)
 
 end AlgebraicGeometry.Scheme.Thickening

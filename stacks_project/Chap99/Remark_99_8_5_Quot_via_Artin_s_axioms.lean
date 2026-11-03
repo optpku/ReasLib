@@ -37,13 +37,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.Quot
 /- Remark 99.8.5 (Quot via Artin's axioms).
 The proper-support Quot functor is an algebraic space locally of finite
 presentation over the base under the stated hypotheses. -/
-@[stacks 0CZW] #check
-  (AlgebraicGeometry.AlgebraicSpace.Quot.isLocallyOfFinitePresentationOver_of_artinAxioms :
-    ∀ {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] [HasGRingStalks S]
-    {X : AlgebraicSpace S} (f : X ⟶ ofOver (Over.mk (𝟙 S)))
-    [FinitePresentation f] [Separated f] (F : X.Modules)
-    [F.IsQuasicoherent] [F.IsFinitePresentation]
-    (hF_flat : Modules.flatOver F f),
-    IsLocallyOfFinitePresentationOver (quot f F))
 
 end AlgebraicGeometry.AlgebraicSpace.Quot

@@ -23,7 +23,4 @@ open AlgebraicGeometry CategoryTheory
 universe u
 
 /- Lemma 29.36.5: pointwise étaleness is smoothness plus unramifiedness. -/
-@[stacks 02GK] #check
-  (AlgebraicGeometry.Scheme.Hom.etaleAt_iff_smoothAt_and_unramifiedAt :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S) (x : X),
-      f.EtaleAt x ↔ f.SmoothAt x ∧ f.UnramifiedAt x)
+

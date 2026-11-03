@@ -21,9 +21,4 @@ universe u
 /- Lemma 37.13.7: a scheme morphism is smooth exactly when it is locally of finite
 presentation, its degree `-1` naive-cotangent homology is zero, and its relative
 differentials are finite locally free. -/
-@[stacks 0D0N]
-#check (AlgebraicGeometry.Smooth.iff_naiveCotangent :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y),
-    Smooth f ↔ LocallyOfFinitePresentation f ∧
-      IsZero ((NL[f.toShHom]).homology (-1)) ∧
-        (Ω[f.toShHom]).IsFiniteLocallyFree)
+

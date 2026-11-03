@@ -30,18 +30,10 @@ namespace IsLocalCompleteIntersection
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B]
 
-/-- Lemma 15.83.6 (Stacks `07EN`): a local complete-intersection homomorphism is perfect. -/
-@[stacks 07EN "local complete-intersection homomorphisms are perfect"]
-theorem isPerfectRingMap {f : A →+* B} (h : f.IsLocalCompleteIntersection) :
-    f.IsPerfectRingMap := sorry
 /- Proof strategy: extract the finite polynomial presentation with Koszul kernel from `h`; locally
 resolve that kernel by the Koszul complex, obtain a finite projective resolution of the quotient,
 and apply `RingHom.isPerfectRingMap_iff_hasPerfectPolynomialPresentation`. -/
 
-/-- A local complete-intersection hypothesis supplies the canonical perfect-ring-map instance. -/
-@[stacks 07EN "perfect instance of a local complete-intersection homomorphism"]
-instance instIsPerfectRingMap {f : A →+* B}
-    [h : f.IsLocalCompleteIntersection] : f.IsPerfectRingMap := sorry
 /- Proof strategy: apply `h.isPerfectRingMap`; this instance only exposes the canonical property
 to typeclass search and introduces no independent construction. -/
 

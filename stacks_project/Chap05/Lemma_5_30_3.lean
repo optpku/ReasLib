@@ -23,5 +23,3 @@ are supplied by the ReasLib limits API and its concrete forgetful bridges. -/
 @[stacks 0B20 "limits commute with the forgetful functor to topological spaces"]
 #check (inferInstance : PreservesLimits (Grp.forget TopCat.{u}))
 
-@[stacks 0B20 "limits commute with the forgetful functor to groups"]
-#check (inferInstance : PreservesLimits (forget₂ (Grp TopCat.{u}) GrpCat.{u}))

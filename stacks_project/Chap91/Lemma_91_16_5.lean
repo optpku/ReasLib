@@ -29,17 +29,4 @@ Given a complex `F` of `O`-modules, a complex `K₀` of `O₀`-modules, and a qu
 `α : K₀ ⟶ (extendComplex π).obj F`, there exists a quasi-isomorphism `q : G ⟶ F` such that
 `(extendComplex π).map q` factors through `α` in the homotopy category of complexes of
 `O₀`-modules. -/
-@[stacks 0DIX] #check (SheafOfModules.RingedSite.exists_quasiIso_homotopyFactor :
-  ∀ {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-    [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
-    [HasWeakSheafify J AddCommGrpCat.{w}]
-    [HasSheafify J AddCommGrpCat.{w}]
-    [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-    {O O₀ : Sheaf J CommRingCat.{w}} (π : O ⟶ O₀)
-    [Sheaf.IsLocallySurjective π]
-    (F : CochainComplex (ringedSiteModuleCategory.{u, v, w, w} J O) ℤ)
-    (K₀ : CochainComplex (ringedSiteModuleCategory.{u, v, w, w} J O₀) ℤ)
-    (α : K₀ ⟶ (extendComplex π).obj F) [QuasiIso α],
-    ∃ (G : CochainComplex (ringedSiteModuleCategory.{u, v, w, w} J O) ℤ) (q : G ⟶ F),
-      QuasiIso q ∧ ∃ (h : (extendComplex π).obj G ⟶ K₀),
-        Nonempty (Homotopy ((extendComplex π).map q) (h ≫ α)))
+

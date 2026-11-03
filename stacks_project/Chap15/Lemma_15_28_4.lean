@@ -19,9 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.28.4: an invertible matrix of linear combinations induces an isomorphism of
 the corresponding finite-family Koszul complexes. -/
-@[stacks 0625 "Lemma 15.28.4"]
-#check @KoszulComplex.matrixLinearCombinationIso
 
-#check @KoszulComplex.linearForm_matrixTranspose
-#check @KoszulComplex.linearForm_matrixTranspose_comp_inv
-#check @KoszulComplex.matrixLinearCombinationIso_hom_f

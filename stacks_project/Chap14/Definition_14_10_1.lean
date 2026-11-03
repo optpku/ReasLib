@@ -39,14 +39,5 @@ variable {m n : ℕ} (φ : ⦋n⦌ ⟶ ⦋m⦌)
 
 /- Definition 14.10.1 (2): every structure map is the canonical map between the corresponding
 degreewise pullbacks. -/
-@[stacks 0172 "Definition 14.10.1 (2)"]
-#check (Limits.FunctorCategory.evaluation.pullbackIso.map a b φ :
-  (pullback a b).map φ ≫
-      (Limits.FunctorCategory.evaluation.pullbackIso a b ⦋m⦌).hom =
-    (Limits.FunctorCategory.evaluation.pullbackIso a b ⦋n⦌).hom ≫
-      Limits.FunctorCategory.evaluation.pullbackMap a b φ)
-
-#check Limits.FunctorCategory.evaluation.pullbackMap.fst a b φ
-#check Limits.FunctorCategory.evaluation.pullbackMap.snd a b φ
 
 end CategoryTheory.CosimplicialObject

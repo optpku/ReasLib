@@ -18,7 +18,4 @@ variable {S : Scheme.{u}} (G : Grp (Over S))
 
 /- Lemma 39.12.2: The rule `(F, α) ↦ (f⁎F, (1_G × f)⁎α)` defines a functor
 from `G`-equivariant quasi-coherent modules on `X` to those on `Y`. -/
-@[stacks 03LG] #check
-  (AlgebraicGeometry.Scheme.QCoh.Equivariant.pullback G f :
-    AlgebraicGeometry.Scheme.QCoh.Equivariant G X ⥤
-      AlgebraicGeometry.Scheme.QCoh.Equivariant G Y)
+

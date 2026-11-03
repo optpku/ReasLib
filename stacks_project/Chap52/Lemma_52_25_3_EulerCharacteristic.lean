@@ -20,10 +20,4 @@ namespace AlgebraicGeometry.CoherentTriple
 variable {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
 variable {S : CoherentTripleSetup A}
 
-/-- The intrinsic Euler characteristic of a coherent triple, obtained from any admissible
-comparison. -/
-noncomputable def eulerCharacteristic (T : CoherentTriple S) : ℤ :=
-  @AlgebraicGeometry.Scheme.Modules.CoherentTriple.eulerCharacteristic A _ _ _
-    S.f S.f_mem_maximalIdeal T.F T.F₀ T.coherent_F T.coherent_F₀ T.mul_f_injective T.α
-
 end AlgebraicGeometry.CoherentTriple

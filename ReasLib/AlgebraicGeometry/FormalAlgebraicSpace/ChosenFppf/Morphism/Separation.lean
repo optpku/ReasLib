@@ -27,13 +27,4 @@ universe u v
 
 namespace AlgebraicGeometry.ChosenBigFppfSite.Separated
 
-/-- Every morphism from a separated algebraic space to a formal algebraic
-space on a chosen big fppf site is separated. -/
-instance of_isSeparated {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-    {U X : Sheaf (𝒮.bigTopology S) (Type (max u v))}
-    [IsSeparated U] [IsFormalAlgebraicSpace X] (f : U ⟶ X) :
-    Separated f := sorry
-
 end AlgebraicGeometry.ChosenBigFppfSite.Separated

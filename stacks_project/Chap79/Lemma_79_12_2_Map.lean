@@ -14,7 +14,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicSpace Opposite
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.finitePartOpenMap :
-  ∀ {S : Scheme.{u}} {X' X Y : AlgebraicSpace S} {f' : X' ⟶ Y} {f : X ⟶ Y}
-    (j : X' ⟶ X) [IsOpenImmersion j] (hcomm : j ≫ f = f'),
-    finitePartSheaf f' ⟶ finitePartSheaf f)

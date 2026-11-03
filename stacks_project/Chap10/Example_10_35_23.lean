@@ -102,16 +102,7 @@ section MatrixProduct
 
 variable (k : Type u) [Field k]
 
-/-- Example 10.35.23 (2): the affine scheme of pairs of `2 × 2` matrices
-`X` and `Y` satisfying `X * Y = 0` has three irreducible components: `Y = 0`,
-`det X = det Y = 0`, and `X = 0`. -/
-@[stacks 00GF "(2)"]
-theorem matrixProductCoordinateRing_irreducibleComponents :
-    irreducibleComponents (PrimeSpectrum (matrixProductCoordinateRing k)) =
-      {matrixProductYZeroComponent k, matrixProductDeterminantZeroComponent k,
-        matrixProductXZeroComponent k} := sorry
-
 end MatrixProduct
 
 #check @nodeCoordinateRing_irreducibleComponents
-#check @matrixProductCoordinateRing_irreducibleComponents
+

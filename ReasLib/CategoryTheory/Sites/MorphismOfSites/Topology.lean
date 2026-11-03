@@ -24,9 +24,4 @@ namespace CategoryTheory.IsMorphismOfSites
 
 variable {C : Type u} [Category.{v} C] {J J' : GrothendieckTopology C}
 
-/-- The identity functor defines a morphism of sites along an inclusion of Grothendieck
-topologies. -/
-theorem id_of_le (h : J' ≤ J) :
-    IsMorphismOfSites J' J (𝟭 C) := sorry
-
 end CategoryTheory.IsMorphismOfSites

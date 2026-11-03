@@ -30,11 +30,4 @@ namespace AlgebraicGeometry.RingedSpace
 
 variable {X : RingedSpace.{u}}
 
-/-- The stalk of a finite locally free rank-one module sheaf is a free rank-one module over the
-stalk ring, without a chosen basis. -/
-@[stacks 01C9 "rank-one stalk", stacks 0GTA "rank-one stalk"]
-theorem stalkModuleCat_freeRankOne
-    (L : X.Modules) [SheafOfModules.IsFiniteLocallyFreeOfRank 1 L] (x : X) :
-    ModuleCat.freeRankOne (X.presheaf.stalk x) (stalkModuleCat L x) := sorry
-
 end AlgebraicGeometry.RingedSpace

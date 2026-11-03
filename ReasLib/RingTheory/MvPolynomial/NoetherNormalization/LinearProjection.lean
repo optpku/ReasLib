@@ -35,10 +35,4 @@ theorem linearFormAeval_X {k : Type u} [CommRing k] (f : MvPolynomial (Fin 2) k)
   unfold linearFormAeval
   exact Polynomial.aeval_X _
 
-/-- A nonconstant polynomial in two variables over an infinite field admits a linear form
-whose evaluation map to the quotient by that polynomial is finite. -/
-theorem exists_linearFormAeval_finite {k : Type u} [Field k] [Infinite k]
-    (f : MvPolynomial (Fin 2) k) (hf : 0 < f.totalDegree) :
-    ∃ α β : k, (linearFormAeval f α β).Finite := sorry
-
 end MvPolynomial

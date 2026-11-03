@@ -32,20 +32,6 @@ variable {C : Type u₁} [Category.{v₁} C] [HasZeroObject C] [Preadditive C]
 variable {D : Type u₂} [Category.{v₂} D] [HasZeroObject D] [Preadditive D]
   [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
 
-/-- Passing a sequential homotopy-colimit presentation to the opposite category gives the
-corresponding homotopy-limit presentation. -/
-@[stacks 0DJI "opposite of a sequential homotopy colimit"]
-theorem op {K : ℕ ⥤ C} {X : C} (hK : HomotopyColimit.IsOf K X) :
-    HomotopyLimit.IsOf K.op (Opposite.op X) := sorry
-
-/-- A contravariant triangulated functor preserving countable products sends a sequential
-homotopy colimit to the homotopy limit of the induced inverse system. -/
-@[stacks 0DJI "contravariant image of a sequential homotopy colimit"]
-theorem mapOp {K : ℕ ⥤ C} {X : C} (hK : HomotopyColimit.IsOf K X)
-    (F : Cᵒᵖ ⥤ D) [F.CommShift ℤ] [F.IsTriangulated]
-    [PreservesLimitsOfShape (Discrete ℕ) F] :
-    HomotopyLimit.IsOf (K.op ⋙ F) (F.obj (Opposite.op X)) := sorry
-
 end CategoryTheory.HomotopyColimit.IsOf
 
 end

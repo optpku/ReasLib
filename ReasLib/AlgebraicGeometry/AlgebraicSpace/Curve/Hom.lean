@@ -24,38 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 
-private def homMkRaw {S : Scheme.{u}} {P Q : Obj S} (left : space P ⟶ space Q)
-    (right : base P ⟶ base Q)
-    (w : left ≫ hom Q = hom P ≫ (ofOverFunctor S).map right) :
-    P.obj.obj.obj ⟶ Q.obj.obj.obj :=
-  { hom := { left := left, right := right, w := w } }
-
-private theorem homMk_stronglyCartesian {S : Scheme.{u}} {P Q : Obj S}
-    (left : space P ⟶ space Q) (right : base P ⟶ base Q)
-    (w : left ≫ hom Q = hom P ≫ (ofOverFunctor S).map right)
-    (sq : IsPullback left (hom P) (hom Q) ((ofOverFunctor S).map right)) :
-    Functor.IsStronglyCartesian.property ((finiteType S).ι ⋙ Spaces.p)
-      (homMkRaw left right w) := sorry
-
-/-- A cartesian square of curve families defines a morphism in the category of curves. -/
-def homMk {S : Scheme.{u}} {P Q : Obj S} (left : space P ⟶ space Q)
-    (right : base P ⟶ base Q)
-    (w : left ≫ hom Q = hom P ≫ (ofOverFunctor S).map right)
-    (sq : IsPullback left (hom P) (hom Q) ((ofOverFunctor S).map right)) : P ⟶ Q :=
-  { hom := { hom := ⟨homMkRaw left right w, homMk_stronglyCartesian left right w sq⟩ } }
-
-/-- The total-space component of the cartesian-square constructor is the supplied map. -/
-theorem homMk_left {S : Scheme.{u}} {P Q : Obj S} (left : space P ⟶ space Q)
-    (right : base P ⟶ base Q)
-    (w : left ≫ hom Q = hom P ≫ (ofOverFunctor S).map right)
-    (sq : IsPullback left (hom P) (hom Q) ((ofOverFunctor S).map right)) :
-    spaceMap (homMk left right w sq) = left := rfl
-
-/-- The base component of the cartesian-square constructor is the supplied map. -/
-theorem homMk_right {S : Scheme.{u}} {P Q : Obj S} (left : space P ⟶ space Q)
-    (right : base P ⟶ base Q)
-    (w : left ≫ hom Q = hom P ≫ (ofOverFunctor S).map right)
-    (sq : IsPullback left (hom P) (hom Q) ((ofOverFunctor S).map right)) :
-    baseMap (homMk left right w sq) = right := rfl
-
 end AlgebraicGeometry.AlgebraicSpace.Spaces.Curves

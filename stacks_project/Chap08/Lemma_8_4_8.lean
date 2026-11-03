@@ -17,9 +17,5 @@ namespace CategoryTheory
 equivalence over the base is equivalent to every target-fiber object being locally in the
 essential image.  The source-facing owner is the bundled stack statement; the heterogeneous
 cartesian theorem is its universe-polymorphic reusable companion. -/
-@[stacks 046N]
-#check @StackOver.Hom.IsEquivalence.iff_locallyEssentiallySurjective
-
-#check @CartesianBasedFunctor.isEquivalence_iff_locallyEssentiallySurjective
 
 end CategoryTheory

@@ -57,13 +57,6 @@ variable [AddCommGroup M₃] [Module S M₃] [Module R M₃] [IsScalarTower R S 
 
 namespace IsExtension
 
-/-- Compatible scalar extensions are closed under composition. -/
-theorem comp {D₁ : M₁ →ₗ[R] M₂} {D₂ : M₂ →ₗ[R] M₃}
-    {D₁' : S' ⊗[S] M₁ →ₗ[R] S' ⊗[S] M₂}
-    {D₂' : S' ⊗[S] M₂ →ₗ[R] S' ⊗[S] M₃}
-    (hD₁ : IsExtension D₁ D₁') (hD₂ : IsExtension D₂ D₂') :
-    IsExtension (D₂.comp D₁) (D₂'.comp D₁') := sorry
-
 end IsExtension
 
 end Composition
@@ -90,18 +83,6 @@ def IsExtension (D : M →ₗ[R] N) (k : ℕ)
 
 namespace IsExtension
 
-/-- The linear-map compatibility contained in a differential-operator extension. -/
-theorem commutes {D : M →ₗ[R] N} {k : ℕ}
-    {D' : S' ⊗[S] M →ₗ[R] S' ⊗[S] N}
-    (hD : IsExtension D k D') :
-    LinearMap.BaseChange.IsExtension D D' := sorry
-
-/-- The order bound contained in a differential-operator extension. -/
-theorem order {D : M →ₗ[R] N} {k : ℕ}
-    {D' : S' ⊗[S] M →ₗ[R] S' ⊗[S] N}
-    (hD : IsExtension D k D') :
-    D'.IsDifferentialOperatorOfOrder S' k := sorry
-
 end IsExtension
 
 end BaseChange
@@ -117,15 +98,6 @@ variable [AddCommGroup M₂] [Module S M₂] [Module R M₂] [IsScalarTower R S 
 variable [AddCommGroup M₃] [Module S M₃] [Module R M₃] [IsScalarTower R S M₃]
 
 namespace IsExtension
-
-/-- Composing two scalar-extended differential operators composes their source operators and
-adds their order bounds. -/
-@[stacks 0H95]
-theorem comp {D₁ : M₁ →ₗ[R] M₂} {D₂ : M₂ →ₗ[R] M₃} {k₁ k₂ : ℕ}
-    {D₁' : S' ⊗[S] M₁ →ₗ[R] S' ⊗[S] M₂}
-    {D₂' : S' ⊗[S] M₂ →ₗ[R] S' ⊗[S] M₃}
-    (hD₁ : IsExtension D₁ k₁ D₁') (hD₂ : IsExtension D₂ k₂ D₂') :
-    IsExtension (D₂.comp D₁) (k₁ + k₂) (D₂'.comp D₁') := sorry
 
 end IsExtension
 

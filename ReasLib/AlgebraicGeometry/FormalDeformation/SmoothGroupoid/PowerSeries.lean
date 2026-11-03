@@ -28,14 +28,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace CategoryTheory.GroupoidInFunctors
 
-/-- Two parallel maps of complete local algebras induce smooth groupoid structure
-maps on restricted coyoneda functors if and only if the target is a finite-variable
-power series algebra over the source along each map. -/
-@[stacks 06KK]
-theorem isSmooth_iff_isPowerSeriesOver {R0 R1 : CompleteLocalAlgCat Λ k}
-    (s t : R0 ⟶ R1) :
-    IsSmooth (restrictedCoyonedaMap s) (restrictedCoyonedaMap t) ↔
-      IsPowerSeriesOver s ∧ IsPowerSeriesOver t :=
-  sorry
-
 end CategoryTheory.GroupoidInFunctors

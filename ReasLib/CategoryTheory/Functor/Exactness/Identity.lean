@@ -36,18 +36,4 @@ the identity functor. -/
 noncomputable instance id_additive [Preadditive C] : (id C).obj.Additive :=
   inferInstanceAs (𝟭 C).Additive
 
-/-- The underlying functor of the bundled exact identity is the identity
-functor. -/
-@[simp]
-theorem id_obj : (id C).obj = 𝟭 C := sorry
-
-/-- The bundled exact identity fixes objects. -/
-@[simp]
-theorem id_obj_obj (X : C) : (id C).obj.obj X = X := sorry
-
-/-- The bundled exact identity fixes morphisms. -/
-@[simp]
-theorem id_obj_map {X Y : C} (f : X ⟶ Y) :
-    (id C).obj.map f = f := sorry
-
 end CategoryTheory.ExactFunctor

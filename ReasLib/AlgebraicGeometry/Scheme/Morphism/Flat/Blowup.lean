@@ -28,17 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- A finite-type quasi-separated morphism that is flat and locally of finite presentation over
-a quasi-compact open has a flat finitely presented strict transform after an admissible blowup
-away from that open. -/
-theorem exists_isAdmissibleBlowup_flattening
-    {S X : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
-    (f : X ⟶ S) [Scheme.Hom.FiniteType f] [QuasiSeparated f]
-    (U : S.Opens) [QuasiCompact U.ι]
-    [Flat (f ∣_ U)] [LocallyOfFinitePresentation (f ∣_ U)] :
-    ∃ (S' : Scheme.{u}) (b : S' ⟶ S) (I : S.IdealSheafData),
-      IsAdmissibleBlowupCenter U b I ∧
-        let f' := strictTransformSnd b (I.comap b) f
-        Flat f' ∧ Scheme.Hom.FinitePresentation f' := sorry
-
 end AlgebraicGeometry.Scheme.Hom

@@ -19,11 +19,4 @@ universe u
 spectrum of its tensor-power section ring admits the canonical morphism from `X`, together with
 the canonical graded comparison from pulled-back projective twists to the integral powers of
 `L`. -/
-@[stacks 01QH] #check
-  (AlgebraicGeometry.Scheme.Modules.IsAmple.exists_sectionRingProj :
-    ∀ {X : AlgebraicGeometry.Scheme.{u}} {L : X.Modules}
-      [AlgebraicGeometry.Scheme.Modules.Invertible L],
-      AlgebraicGeometry.Scheme.Modules.IsAmple L →
-        ∃ f : X ⟶ AlgebraicGeometry.Proj
-            (AlgebraicGeometry.RingedSpace.GradedSections.grading L),
-          AlgebraicGeometry.Scheme.Modules.IsSectionRingProjMap L f)
+

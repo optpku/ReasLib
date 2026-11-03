@@ -58,12 +58,6 @@ theorem fromNormalization_comp_toScheme (W : WeakNormalization X) :
     W.fromNormalization ≫ W.toScheme = X.normalizationTo :=
   W.1.1.ι_π
 
-/-- The morphism from a weak normalization to the original scheme is a universal
-homeomorphism. -/
-theorem isUniversalHomeomorphism_toScheme (W : WeakNormalization X) :
-    UniversalHomeomorphism W.toScheme :=
-  Scheme.Hom.RelativeWeakNormalizationFactorizations.property W.1
-
 /-- A weak normalization is initial among relative weak-normalization factorizations. -/
 theorem nonempty_isInitial (W : WeakNormalization X) : Nonempty (IsInitial W.1) :=
   W.2
@@ -71,19 +65,6 @@ theorem nonempty_isInitial (W : WeakNormalization X) : Nonempty (IsInitial W.1) 
 end WeakNormalization
 
 namespace AbsoluteWeakNormalizationOver
-
-/-- For a scheme with finitely many irreducible components on every compact open, its absolute
-weak normalization is initial among factorizations of its normalization morphism through a
-universal homeomorphism. -/
-theorem initial_isRelativeOfNormalization
-    (X : Scheme.{u}) [HasFiniteIrreducibleComponentsOnCompactOpens X] :
-    ∃ ι : X.normalization ⟶ (⊥_ (AbsoluteWeakNormalizationOver X)).1.left,
-      ι ≫ (⊥_ (AbsoluteWeakNormalizationOver X)).1.hom = X.normalizationTo ∧
-        ∀ {Z : Scheme.{u}} (g : X.normalization ⟶ Z) (π : Z ⟶ X),
-          UniversalHomeomorphism π →
-          g ≫ π = X.normalizationTo →
-          ∃! h : (⊥_ (AbsoluteWeakNormalizationOver X)).1.left ⟶ Z,
-            h ≫ π = (⊥_ (AbsoluteWeakNormalizationOver X)).1.hom ∧ ι ≫ h = g := sorry
 
 end AbsoluteWeakNormalizationOver
 

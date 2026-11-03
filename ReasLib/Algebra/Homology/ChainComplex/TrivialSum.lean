@@ -82,42 +82,6 @@ namespace trivialSums
 
 variable {P : ObjectProperty C}
 
-/-- An object satisfying `P`, placed in degree zero, belongs to
-`trivialSums P`. -/
-@[stacks 00MY "single complex in a trivial sum"]
-theorem single {A : C} (hA : P A) :
-    trivialSums P ((single₀ C).obj A) := sorry
-
-/-- An identity disk on an object satisfying `P` belongs to
-`trivialSums P`. -/
-@[stacks 00MY "identity disk in a trivial sum"]
-theorem disk (i : ℕ) {A : C} (hA : P A) :
-    trivialSums P (ChainComplex.disk A i) := sorry
-
-/-- A finite coproduct of trivial sums is a trivial sum. -/
-@[stacks 00MY "finite coproduct of trivial sums"]
-theorem coproduct {J : Type*} [Finite J]
-    (K : J → ChainComplex C ℕ) [HasCoproduct K]
-    (hK : ∀ j, trivialSums P (K j)) :
-    trivialSums P (∐ K) := sorry
-
-/-- A binary biproduct of trivial sums is a trivial sum. -/
-@[stacks 00MY "biproduct of trivial sums"]
-theorem biprod {K L : ChainComplex C ℕ} [HasBinaryBiproduct K L]
-    (hK : trivialSums P K) (hL : trivialSums P L) :
-    trivialSums P (K ⊞ L) := sorry
-
-/-- Every zero chain complex belongs to a trivial-sum closure. -/
-@[stacks 00MY "zero object in a trivial sum"]
-theorem of_isZero {Z : ChainComplex C ℕ} (hZ : IsZero Z) :
-    trivialSums P Z := sorry
-
-/-- The canonical zero complex belongs to every trivial-sum closure. -/
-@[stacks 00MY "zero trivial sum"]
-theorem zero :
-    trivialSums P (HomologicalComplex.zero : ChainComplex C ℕ) :=
-  of_isZero HomologicalComplex.isZero_zero
-
 /-- Trivial sums are closed under isomorphism. -/
 @[stacks 00MY "transport of a trivial sum"]
 theorem of_iso {K L : ChainComplex C ℕ}

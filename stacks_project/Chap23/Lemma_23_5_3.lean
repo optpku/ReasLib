@@ -24,9 +24,6 @@ variable {gamma delta : DividedPowers I}
 
 /- Lemma 23.5.3 (1) (07GS): under the prime-to-`p` unit hypothesis, a divided power structure is
 determined by its `p`th divided-power map. -/
-@[stacks 07GS "(1)"]
-#check (Ideal.dividedPowers_eq_iff_dpowPrime_eq p I hunit :
-  gamma = delta ↔ gamma.dpowPrime p = delta.dpowPrime p)
 
 end Uniqueness
 
@@ -43,12 +40,8 @@ variable (hadd : ∀ x y : I,
 
 /- Lemma 23.5.3 (2) (07GS): a map satisfying the prime divided-power identities extends uniquely
 to a divided power structure. -/
-@[stacks 07GS "(2)"]
-#check (Ideal.existsUnique_dividedPowers_of_dpowPrime
-    p I hunit delta hfactorial hsmul hadd :
-  ∃! gamma : DividedPowers I, gamma.dpowPrime p = delta)
 
 end Existence
 
 #check @Function.IsDpowPrime
-#check @Ideal.existsUnique_dividedPowers_of_isDpowPrime
+

@@ -26,8 +26,6 @@ section
 variable [HasFiniteColimits C]
 
 /- Lemma 4.24.6 (1): a left adjoint from a finitely cocomplete category is right exact. -/
-@[stacks 0039 "left adjoints are right exact"]
-#check (adj.leftAdjoint_rightExact : rightExactFunctor C D L)
 
 end
 
@@ -36,8 +34,6 @@ section
 variable [HasFiniteLimits D]
 
 /- Lemma 4.24.6 (2): a right adjoint from a finitely complete category is left exact. -/
-@[stacks 0039 "right adjoints are left exact"]
-#check (adj.rightAdjoint_leftExact : leftExactFunctor D C R)
 
 end
 

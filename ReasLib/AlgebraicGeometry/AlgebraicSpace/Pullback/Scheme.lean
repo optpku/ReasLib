@@ -93,23 +93,6 @@ theorem tensorHom_eq {S : Scheme.{u}} {X : AlgebraicSpace S} {U V : Over S}
             fun _ _ ↦ Commute.all _ _).toRingHom :=
   rfl
 
-/-- The Yoneda square of the two projections exhibits `schemePullback f g` as the fibre product
-of `f` and `g`. -/
-theorem isPullback {S : Scheme.{u}} {X : AlgebraicSpace S} {U V : Over S}
-    (f : ofOver U ⟶ X) (g : ofOver V ⟶ X) :
-    IsPullback (yoneda.map (fst f g)) (yoneda.map (snd f g)) f g :=
-  sorry
-
-/-- On affine tests, the comparison `U ×_X V ⟶ U × V` is a closed immersion if and only if the
-fibre product is affine and the tensor map on global sections is surjective. -/
-theorem isClosedImmersion_toProd_iff
-    {S : Scheme.{u}} {X : AlgebraicSpace S} {U V : Over S}
-    [IsAffine U.left] [IsAffine V.left] (f : ofOver U ⟶ X) (g : ofOver V ⟶ X) :
-    IsClosedImmersion (schemePullback.toProd f g) ↔
-      IsAffine (schemePullback f g).left ∧
-        Function.Surjective (schemePullback.tensorHom f g).hom :=
-  sorry
-
 end schemePullback
 
 end AlgebraicGeometry.AlgebraicSpace

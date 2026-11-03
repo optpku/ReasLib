@@ -19,4 +19,4 @@ open CategoryTheory
 
 /- Example 25.3.6 (Cech hypercovering associated to a cover): a covering arrow determines the
 Cech hypercovering of its singleton family. -/
-@[stacks 0GMA] #check @Hypercovering.cechOfArrow
+

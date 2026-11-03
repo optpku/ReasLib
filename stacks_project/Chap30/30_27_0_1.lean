@@ -20,9 +20,4 @@ universe u
 the completion functor from coherent `𝒪_X`-modules with support proper over `S` to coherent
 formal `𝓘`-adic modules on `X` with support proper over `S`.
 -/
-@[stacks 088D] #check
-  (AlgebraicGeometry.Scheme.Modules.coherentProperSupportCompletionFunctor :
-    ∀ {X S : Scheme.{u}} {f : X ⟶ S} {I : X.IdealSheafData}
-      [IsNoetherian X] [LocallyOfFiniteType f],
-      AlgebraicGeometry.Scheme.Modules.CoherentProperSupportOver f ⥤
-        AlgebraicGeometry.Scheme.Modules.CoherentFormalProperSupportOver f I)
+

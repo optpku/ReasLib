@@ -28,16 +28,4 @@ namespace DifferentialGradedModule
 
 variable {R : Type u} [CommRing R]
 
-/-- Lemma 22.4.2 (09JJ) (1): right differential graded modules over `A` form an abelian
-category.  Its preadditive data is the canonical degreewise structure. -/
-@[stacks 09JJ "abelian category of differential graded modules"]
-instance abelian (A : CochainDGAlgebra.{u, v} R) :
-    Abelian (DifferentialGradedModule.{u, w} A) where
-  toPreadditive := instPreadditive A
-  toIsNormalMonoCategory := sorry
-  toIsNormalEpiCategory := sorry
-  has_finite_products := inferInstance
-  has_kernels := inferInstance
-  has_cokernels := inferInstance
-
 end DifferentialGradedModule

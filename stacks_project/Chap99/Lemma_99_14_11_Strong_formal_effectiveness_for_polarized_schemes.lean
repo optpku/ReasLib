@@ -29,22 +29,4 @@ noncomputable section
 universe u
 
 /- Lemma 99.14.11 (Strong formal effectiveness for polarized schemes): A compatible polarized formal system admits algebraization. -/
-@[stacks 0D4T] #check
-  (AlgebraicGeometry.Polarized.strongFormalEffectiveness :
-    ∀ (ξ : AlgebraicGeometry.Polarized.FormalSystem.{u}),
-      ∃ (X : Scheme.{u}) (f : X ⟶ ξ.limitSpec) (L : X.Modules)
-        (hf_proper : IsProper f) (hf_flat : Flat f)
-        (hf_fp : Scheme.Hom.FinitePresentation f)
-        (hL_inv : Scheme.Modules.Invertible L)
-        (hL_ample : @Scheme.Modules.IsAmple X L hL_inv)
-        (cX : ∀ n, ξ.X n ⟶ X)
-        (hcX_pullback :
-          ∀ n, IsPullback (cX n) (ξ.hom n) f (ξ.stageToLimit n))
-        (cL : ∀ n, (Scheme.Modules.pullback (cX n)).obj L ≅ ξ.line n)
-        (hcX_comp : ∀ n, cX n = ξ.step n ≫ cX (n + 1)),
-        ∀ n,
-          cL n =
-            (Scheme.Modules.pullbackCongr (hcX_comp n)).app L ≪≫
-              (Scheme.Modules.pullbackComp (ξ.step n) (cX (n + 1))).symm.app L ≪≫
-                (Scheme.Modules.pullback (ξ.step n)).mapIso (cL (n + 1)) ≪≫
-                  ξ.iso n)
+

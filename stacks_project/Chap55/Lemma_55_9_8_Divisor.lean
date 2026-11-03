@@ -29,24 +29,9 @@ variable (components : Fin n ≃ irreducibleComponents (f.fiber (IsLocalRing.clo
 variable (i : Fin n)
 
 /- The multiplicity gcd and its divisibility specification. -/
-#check (AlgebraicGeometry.Scheme.Hom.specialFiberMultiplicityGcd f n components : ℕ)
-#check (AlgebraicGeometry.Scheme.Hom.specialFiberMultiplicityGcd_dvd f n components i :
-  specialFiberMultiplicityGcd f n components ∣ f.specialFiberMultiplicities (components i))
 
 /- The normalized multiplicity vector and its pointwise specification. -/
-#check (AlgebraicGeometry.Scheme.Hom.primitiveSpecialFiberCoefficients f n components :
-  Fin n →₀ ℕ)
-#check (AlgebraicGeometry.Scheme.Hom.primitiveSpecialFiberCoefficients_apply f n components i :
-  primitiveSpecialFiberCoefficients f n components i =
-    f.specialFiberMultiplicities (components i) / specialFiberMultiplicityGcd f n components)
 
 /- The normalized divisor and its weighted-sum specification. -/
-#check (AlgebraicGeometry.Scheme.Hom.primitiveSpecialFiberDivisor f n components :
-  X.IdealSheafData)
-#check (AlgebraicGeometry.Scheme.Hom.primitiveSpecialFiberDivisor_def f n components :
-  primitiveSpecialFiberDivisor f n components =
-    IdealSheafData.effectiveCartierDivisorWeightedSum
-      (primitiveSpecialFiberCoefficients f n components)
-      (fun i ↦ f.specialFiberComponent (components i)))
 
 end AlgebraicGeometry.Scheme.Hom

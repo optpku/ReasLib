@@ -46,16 +46,5 @@ with `W ×_{Spec A} Spec(A ⧸ I) = Y`.
 
 The fibre-product equality is the comparison isomorphism of `Y` with
 `W ×_X X₀` over `X₀`. -/
-@[stacks 0CWI] #check (AlgebraicGeometry.AlgebraicSpace.exists_clopen_proper_lift :
-  ∀ {A : Type u} [CommRing A] (I : Ideal A) [HenselianRing A I]
-    (X : AlgebraicSpace (Spec (CommRingCat.of A)))
-    [Separated (toBase X)] [FiniteType (toBase X)]
-    (Y : OpenSubspace (fiberOverQuotient I X)) (hY : IsClopen Y.pointsSet)
-    [Proper (Y.ι ≫ pullback.snd (toBase X) (specQuotientι I))],
-    ∃ (W : OpenSubspace X)
-      (e : Y.X ≅ pullback W.ι (pullback.fst (toBase X) (specQuotientι I))),
-      IsClopen W.pointsSet ∧ Proper (W.ι ≫ toBase X) ∧
-        e.hom ≫ pullback.snd W.ι (pullback.fst (toBase X) (specQuotientι I)) =
-          Y.ι)
 
 end AlgebraicGeometry.AlgebraicSpace

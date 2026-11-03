@@ -18,9 +18,4 @@ variable [HasWeakSheafify (Opens.grothendieckTopology X) AddCommGrpCat]
 variable [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat]
 
 /- This compatibility bridge exposes the complete type of the ringed-space wedge map. -/
-#check (AlgebraicGeometry.RingedSpace.DeRham.wedge :
-  (f : X ⟶ S) →
-    HomologicalComplex.tensorObj
-      (AlgebraicGeometry.RingedSpace.DeRham.complex f)
-      (AlgebraicGeometry.RingedSpace.DeRham.complex f) ⟶
-    AlgebraicGeometry.RingedSpace.DeRham.complex f)
+

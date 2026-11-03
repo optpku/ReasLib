@@ -33,13 +33,4 @@ variable {cyclePullback : ∀ {X Y : V},
   (X ⟶ Y) → CHgrade Y →ₐᵍ[ℤ] CHgrade X}
 variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 
-variable (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-  H CH Hgrade CHgrade cyclePullback cyclePushforward)
-
-include T
-
-/-- The scheme over `k` represented by an object of a scheme-valued theory. -/
-def SchemeClassicalTheory.schemeObj (X : V) : SchemeOverField k :=
-  T.scheme.obj X
-
 end WeilCohomology

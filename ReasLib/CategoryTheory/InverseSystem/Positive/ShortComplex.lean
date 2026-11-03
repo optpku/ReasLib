@@ -44,12 +44,4 @@ def IsStepShortExact
     (hι : ∀ n : ℕ+, ι n ≫ F.stepMap n = 0) : Prop :=
   ∀ n : ℕ+, (F.stepRow K ι hι n).ShortExact
 
-/-- Extract short exactness of one successor row. -/
-theorem IsStepShortExact.shortExact
-    {F : PNatInverseSystem C} {K : ℕ+ → C}
-    {ι : ∀ n : ℕ+, K n ⟶ F.stage (n + 1)}
-    {hι : ∀ n : ℕ+, ι n ≫ F.stepMap n = 0}
-    (h : F.IsStepShortExact K ι hι) (n : ℕ+) :
-    (F.stepRow K ι hι n).ShortExact := sorry
-
 end CategoryTheory.PNatInverseSystem

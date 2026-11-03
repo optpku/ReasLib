@@ -41,15 +41,6 @@ def coproductSectionsMap (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w}) (U : C) {n : ℕ}
     ((FormalCoproduct.Over.coproductSingleton
       (FormalCoproduct.mk (Fin n) family)).obj PUnit.unit).hom.op)
 
-/-- `coproductSectionsMap` is the restriction map along the unique coproduct arrow to the
-covered object. -/
-theorem coproductSectionsMap_def (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w}) (U : C) {n : ℕ}
-    (family : Fin n → Over U) [HasCoproduct (fun i ↦ (family i).left)] :
-    coproductSectionsMap 𝒪 U family =
-      CommRingCat.Hom.hom (𝒪.map
-        ((FormalCoproduct.Over.coproductSingleton
-          (FormalCoproduct.mk (Fin n) family)).obj PUnit.unit).hom.op) := sorry
-
 /-- The ordinary Amitsur complex for the coproduct restriction map, with coefficients in the
 module of sections over the covered object. -/
 def amitsurComplex (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w}) (U : C) {n : ℕ}
@@ -60,15 +51,5 @@ def amitsurComplex (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w}) (U : C) {n : ℕ}
     (𝒪.obj (op ((FormalCoproduct.Over.coproductSingleton
       (FormalCoproduct.mk (Fin n) family)).obj PUnit.unit).left)) (M.obj (op U))
     _ _ (coproductSectionsMap 𝒪 U family).toAlgebra _ _
-
-/-- `amitsurComplex` is the ordinary Amitsur complex of the explicit coproduct sections map. -/
-theorem amitsurComplex_def (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w}) (U : C) {n : ℕ}
-    (family : Fin n → Over U) [HasCoproduct (fun i ↦ (family i).left)]
-    (M : PresheafOfModules.{w} (𝒪 ⋙ forget₂ CommRingCat RingCat)) :
-    amitsurComplex 𝒪 U family M =
-      @Algebra.Amitsur.complex (𝒪.obj (op U))
-        (𝒪.obj (op ((FormalCoproduct.Over.coproductSingleton
-          (FormalCoproduct.mk (Fin n) family)).obj PUnit.unit).left)) (M.obj (op U))
-        _ _ (coproductSectionsMap 𝒪 U family).toAlgebra _ _ := sorry
 
 end SheafOfModules.RingedSite.Cech

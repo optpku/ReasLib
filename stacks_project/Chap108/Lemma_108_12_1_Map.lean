@@ -29,12 +29,3 @@ open scoped Bicategory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Complexes.toSchemesOver :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    [Proper f] [Flat f] [FinitePresentation f],
-    AlgebraicGeometry.AlgebraicSpace.Complexes.category f ⥤ SchemeOver B)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Complexes.toBase :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    [Proper f] [Flat f] [FinitePresentation f],
-    AlgebraicGeometry.AlgebraicSpace.Complexes.toGroupoids f ⟶ Classifying.toGroupoids B)

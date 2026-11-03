@@ -32,17 +32,5 @@ every étale scheme square over `f` has étale top arrow; some étale scheme
 square over `f` with surjective vertical source arrow has étale top arrow;
 and there are Zariski coverings of `Y` and of the inverse images in `X` on
 which the pieces of `f` are étale. -/
-@[stacks 03XT] #check (AlgebraicGeometry.AlgebraicSpace.etale_tfae :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    List.TFAE
-      [ Etale f
-      , ∀ x : Points X, EtaleAt f x
-      , Etale.baseChangeOnSchemes f
-      , Etale.baseChangeOnAffineSchemes f
-      , Etale.existsOnTarget f
-      , Etale.existsOnSource f
-      , etaleLocal (fun _ _ h ↦ AlgebraicGeometry.Etale h) f
-      , Etale.existsSquare f
-      , Etale.existsZariskiCover.{u, v} f ])
 
 end AlgebraicGeometry.AlgebraicSpace

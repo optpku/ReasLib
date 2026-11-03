@@ -17,9 +17,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.GeometricallyUnibranchAt
 
-/-- Geometric unibranchness descends at a point along a morphism that is flat there. -/
-theorem of_flatAt {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (x : Points X)
-    (hf : FlatAt f x) [GeometricallyUnibranchAt X x] :
-    GeometricallyUnibranchAt Y (Points.map f x) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.GeometricallyUnibranchAt

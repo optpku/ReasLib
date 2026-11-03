@@ -32,20 +32,5 @@ universe u
 namespace SheafOfModules
 
 variable {X : RingedSpace.{u}}
-/-- The ringed-site finite-free-retract predicate has the expected point-neighborhood form on
-a ringed space. -/
-@[stacks 0B8K "local finite-free retract"]
-theorem RingedSite.FiniteFreeRetract.IsLocal.existsNeighborhood
-    {M : RingedSpace.Modules X} (hM : RingedSite.FiniteFreeRetract.IsLocal M) (x : X) :
-    ∃ (U : Opens X) (_ : x ∈ U) (I : Type u), Finite I ∧
-      Nonempty (Retract (M.over U) (SheafOfModules.free.{u} I)) := sorry
-
-/-- An invertible module sheaf is a retract of a finite free module sheaf on a neighborhood of
-every point. -/
-@[stacks 0B8K "locally a finite-free retract"]
-theorem RingedSite.FiniteFreeRetract.existsNeighborhood_of_isInvertible
-    (M : RingedSpace.Modules X) [MonoidalCategory.isInvertibleObject M] (x : X) :
-    ∃ (U : Opens X) (_ : x ∈ U) (I : Type u), Finite I ∧
-      Nonempty (Retract (M.over U) (SheafOfModules.free.{u} I)) := sorry
 
 end SheafOfModules

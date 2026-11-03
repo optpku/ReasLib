@@ -32,11 +32,6 @@ namespace Bicategory.PseudoPullbackCone
 variable {B : Type u} [Bicategory.{w, v} B]
 variable {x y z : B} {f : x ⟶ z} {g : y ⟶ z}
 
-/-- Restricting a readable pseudopullback cone to the pith commutes with exchanging its legs. -/
-@[simp]
-theorem toPith.swap (P : PseudoPullbackCone f g) :
-    P.toPith.swap = P.swap.toPith := sorry
-
 end Bicategory.PseudoPullbackCone
 
 end CategoryTheory

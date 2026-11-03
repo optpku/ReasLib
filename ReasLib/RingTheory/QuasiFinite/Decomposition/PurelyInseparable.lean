@@ -34,24 +34,4 @@ def HasPurelyInseparableResidueFields
     (D : QuasiFiniteDecomposition p S) : Prop :=
   ∀ i, (D.factorResidueMap i).IsPurelyInseparable
 
-/-- The residue-field map at each selected factor is purely inseparable. -/
-@[stacks 00UL "purely inseparable residue field map of a quasi-finite factor"]
-theorem factorResidueMap_isPurelyInseparable
-    {R : Type u} [CommRing R] {p : PrimeSpectrum R}
-    {S : Type v} [CommRing S] [Algebra R S]
-    {D : QuasiFiniteDecomposition p S}
-    (hD : D.HasPurelyInseparableResidueFields) (i : D.ι) :
-    (D.factorResidueMap i).IsPurelyInseparable := sorry
-
-/-- The canonical residue-field map at a selected factor is finite and purely
-inseparable. -/
-@[stacks 00UL "finite purely inseparable residue field map"]
-theorem factorResidueMap_spec
-    {R : Type u} [CommRing R] {p : PrimeSpectrum R}
-    {S : Type v} [CommRing S] [Algebra R S]
-    {D : QuasiFiniteDecomposition p S}
-    (hD : D.HasPurelyInseparableResidueFields) (i : D.ι) :
-    (D.factorResidueMap i).Finite ∧
-      (D.factorResidueMap i).IsPurelyInseparable := sorry
-
 end PrimeSpectrum.QuasiFiniteDecomposition

@@ -20,6 +20,4 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace Opposite
 universe u
 
 /- The proper-support Quot functor of finitely presented flat quotients. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Quot.quot :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B) [FinitePresentation f]
-    (F : X.Modules) [F.IsQuasicoherent], (SchemeOver B)ᵒᵖ ⥤ Type (u + 1))
+

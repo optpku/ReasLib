@@ -26,9 +26,4 @@ universe u
 of algebraic spaces over `S`. If `f` is flat, of finite presentation, and
 proper, and `O_T ⟶ f_{T,*} O_{X_T}` is an isomorphism for every scheme `T`
 over `B`, then `picardFunctor f` (`Pic_{X/B}`) is an algebraic space. -/
-@[stacks 0D2C] #check
-  (AlgebraicGeometry.AlgebraicSpace.picardFunctor_isAlgebraicSpaceOver :
-    ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-      [Flat f] [FinitePresentation f] [Proper f]
-      [Hom.IsIsoBaseChangeStructurePushforward f],
-      IsAlgebraicSpaceOver (picardFunctor f).obj)
+

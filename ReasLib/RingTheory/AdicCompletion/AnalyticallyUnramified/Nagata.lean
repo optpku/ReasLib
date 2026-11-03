@@ -27,10 +27,4 @@ namespace NagataRing
 
 variable (R : Type u)
 
-/-- Every local Nagata domain is analytically unramified. -/
-@[stacks 0331]
-instance analyticallyUnramified
-    [CommRing R] [IsLocalRing R] [IsDomain R] [NagataRing R] :
-    IsAnalyticallyUnramified R := sorry
-
 end NagataRing

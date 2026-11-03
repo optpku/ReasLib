@@ -65,44 +65,4 @@ theorem spanXY_eq_span (k : Type u) [CommRing k] :
     spanXY k = Ideal.span {mkX k 0, mkX k 1} :=
   rfl
 
-/-- Over a field, the ideal `(x)` is prime in `Quot k`. -/
-instance spanX.instIsPrime (k : Type u) [Field k] : (spanX k).IsPrime :=
-  sorry
-
-/-- Over a field, the ideal `(x, y)` is maximal in `Quot k`. -/
-instance spanXY.instIsMaximal (k : Type u) [Field k] : (spanXY k).IsMaximal :=
-  sorry
-
-/-- The square of `spanX k` is the zero ideal of `Quot k`. -/
-theorem spanX_pow_eq_bot (k : Type u) [CommRing k] : spanX k ^ 2 = ⊥ :=
-  sorry
-
-/-- The prime `spanX k` is associated to the `Quot k`-module `Quot k ⧸ spanX k ^ 2`. -/
-theorem spanX_mem (k : Type u) [Field k] :
-    spanX k ∈ associatedPrimesOfModule (Quot k) (Quot k ⧸ spanX k ^ 2) :=
-  sorry
-
-/-- The maximal ideal `spanXY k` is an associated prime of `Quot k ⧸ spanX k ^ 2`. -/
-theorem spanXY_mem (k : Type u) [Field k] :
-    spanXY k ∈ associatedPrimesOfModule (Quot k) (Quot k ⧸ spanX k ^ 2) :=
-  sorry
-
-/-- The primes `(x)` and `(x, y)` of `Quot k` are distinct. -/
-theorem spanX_ne_spanXY (k : Type u) [Field k] : spanX k ≠ spanXY k :=
-  sorry
-
-/-- The associated primes of `Quot k ⧸ spanX k ^ 2` are exactly `(x)` and `(x, y)`. -/
-theorem associatedPrimesOfModule_quot_spanX_sq_eq (k : Type u) [Field k] :
-    associatedPrimesOfModule (Quot k) (Quot k ⧸ spanX k ^ 2) = {spanX k, spanXY k} :=
-  sorry
-
-/-- Over a field `k`, the ring `k[x, y] ⧸ (x ^ 2, x * y)` is Noetherian, its ideal
-`(x)` is prime, and the singleton containing `(x)` is a proper subset of the associated
-primes of the quotient by `(x) ^ 2`. -/
-@[stacks 0CR9]
-theorem associatedPrimesOfModule_quot_spanX_sq (k : Type u) [Field k] :
-    IsNoetherianRing (Quot k) ∧ (spanX k).IsPrime ∧
-      ({spanX k} ⊂ associatedPrimesOfModule (Quot k) (Quot k ⧸ spanX k ^ 2)) :=
-  sorry
-
 end MvPolynomial.XSqXY

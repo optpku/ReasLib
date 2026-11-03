@@ -19,8 +19,4 @@ universe u
 spaces over `S`. If `f` is flat, proper, and of finite presentation, then the set
 `E = geometricallyReducedFiberLocus f` of points of `|Y|` at which the fibre of `f`
 is geometrically reduced is open in `|Y|`. -/
-@[stacks 0E0C]
-#check (AlgebraicGeometry.AlgebraicSpace.isOpen_geometricallyReducedFiberLocus :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    [Flat f] → [Proper f] → [FinitePresentation f] →
-      IsOpen (geometricallyReducedFiberLocus f))
+

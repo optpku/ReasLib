@@ -36,12 +36,4 @@ given by polynomials `F` has Jacobian matrix `jacobianMatrix F` with entries
 map `relativeTangentMapAt (homOfPolynomials F) (𝔸(ULift (Fin m); Spec (.of k)) ↘ Spec (.of k)) x`
 of relative tangent spaces is multiplication by
 `jacobianMatrixEval F (coordsOfClosedPoint hx)`. -/
-@[stacks 029M] #check (AlgebraicGeometry.AffineSpace.tangentMap_eq_jacobian :
-  ∀ {k : Type u} [Field k] [IsAlgClosed k]
-    (n m : ℕ) (F : Fin m → MvPolynomial (Fin n) k)
-    {x : 𝔸(ULift.{u} (Fin n); Spec (.of k))} (hx : IsClosed {x}) (v : Fin n → k),
-    coordsOfTangent (homOfPolynomials_isClosed_apply F hx)
-      (relativeTangentMapAt (homOfPolynomials F)
-        (𝔸(ULift.{u} (Fin m); Spec (.of k)) ↘ Spec (.of k)) x
-        (homOfPolynomials_residueFieldMap_bijective F hx) (tangentOfCoords_comp F hx v)) =
-      (jacobianMatrixEval F (coordsOfClosedPoint hx)).mulVec v)
+

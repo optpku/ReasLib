@@ -29,18 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A quasi-coherent ideal on a Noetherian algebraic space whose quotient is supported on
-finitely many closed regular points with two-dimensional local rings becomes invertible
-after finitely many blowups at closed points lying over that support. -/
-theorem existsInvertibleIdealAfterPointBlowups {S : Scheme.{u}}
-    (X : AlgebraicSpace S) [IsNoetherian X] (T : Set (Points X))
-    (hT_finite : T.Finite) (hT_closed : T ⊆ closedPoints (Points X))
-    (hT_regular : ∀ x, x ∈ T → RegularAt X x)
-    (hT_dimension : ∀ x, x ∈ T → localRingDimAt x = 2)
-    (I : IdealSubobject X) [IsQuasiCoherent I]
-    (hI_support : (ClosedSubspace.ofQuasiCoherentIdeal I).pointsSet ⊆ T) :
-    ∃ (Xn : AlgebraicSpace S) (s : PointBlowupSequence X Xn),
-      s.EveryCenterOver T ∧ isInvertibleObject (I.pullback s.toSource).toModule :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

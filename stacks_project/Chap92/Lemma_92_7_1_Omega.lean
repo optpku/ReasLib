@@ -40,7 +40,4 @@ theorem isScalarTower_toBase {X Y : Algebra.PolynomialOver A B} (f : X ⟶ Y)
       (algebraToBase Y).toSMul (algebraToBase X).toSMul :=
   toBase_isScalarTower f
 
-#check (omegaSheaf : (A B : Type u) → [CommRing A] → [CommRing B] → [Algebra A B] →
-  (Algebra.PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B)
-
 end CommAlgCat.Over.Polynomial.Site

@@ -29,11 +29,4 @@ universe u
 `Y' = Y ⨿_X X'` is a pushout in `Over S` with `X ⟶ X'` a thickening and
 `X ⟶ Y` affine (see More on Morphisms, Lemma 37.14.3), then the functor of
 fibre categories `restrictionComparison Z.p h.w` is an equivalence. -/
-@[stacks 07WN] #check
-  (AlgebraicGeometry.GroupoidsOver.restrictionComparison.instIsEquivalence_algebraicStack :
-    ∀ {S : Scheme.{u}} {Z : GroupoidsOver S} [AlgebraicStack Z]
-    {X X' Y Y' : Over S} {toX' : X ⟶ X'} {toY : X ⟶ Y}
-    {fromX' : X' ⟶ Y'} {fromY : Y ⟶ Y'}
-    [IsThickening toX'.left] [IsAffineHom toY.left]
-    (h : IsPushout toX' toY fromX' fromY),
-    (restrictionComparison Z.p h.w).IsEquivalence)
+

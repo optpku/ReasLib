@@ -25,18 +25,7 @@ universe u
 
 /- Lemma 31.17.10: the target of a finite locally free surjection from a quasi-affine scheme is
 quasi-affine. -/
-@[stacks 0BD5]
-#check (AlgebraicGeometry.Scheme.IsQuasiAffine.target_of_isFiniteLocallyFree_surjective :
-  ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ Y)
-      [AlgebraicGeometry.IsFiniteLocallyFree π] [AlgebraicGeometry.Surjective π]
-      (hX : X.IsQuasiAffine),
-    Y.IsQuasiAffine)
 
 /- The integral-normal branch: the target of a finite surjection from a quasi-affine scheme is
 quasi-affine when the target is integral and normal. -/
-#check (AlgebraicGeometry.Scheme.IsQuasiAffine.target_of_isFinite_surjective_isIntegral_isNormal :
-  ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (π : X ⟶ Y)
-      [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.Surjective π]
-      [AlgebraicGeometry.IsIntegral Y]
-      (hYnormal : Y.isNormal) (hX : X.IsQuasiAffine),
-    Y.IsQuasiAffine)
+

@@ -21,32 +21,6 @@ universe u v
 namespace AlgebraicGeometry
 
 /- Lemma 87.20.10 -/
-#check (IsLocallyCountablyIndexed : ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-  [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-  [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-  (X : Sheaf (𝒮.bigTopology S) (Type (max u v))), Prop)
-#check (IsLocallyClassical : ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-  [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-  [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-  (X : Sheaf (𝒮.bigTopology S) (Type (max u v))), Prop)
-#check (IsLocallyWeaklyAdic : ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-  [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-  [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-  (X : Sheaf (𝒮.bigTopology S) (Type (max u v))), Prop)
-#check (IsFormalAlgebraicSpace.IsLocallyNoetherian : ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-  [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-  [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-  (X : Sheaf (𝒮.bigTopology S) (Type (max u v))), Prop)
-#check (IsFormalAlgebraicSpace.reduction : ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-  [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-  [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-  (X : Sheaf (𝒮.bigTopology S) (Type (max u v))) [IsFormalAlgebraicSpace X],
-  Sheaf (𝒮.bigTopology S) (Type (max u v)))
-#check (IsFormalAlgebraicSpace.reductionι : ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-  [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-  [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-  (X : Sheaf (𝒮.bigTopology S) (Type (max u v))) [IsFormalAlgebraicSpace X],
-  IsFormalAlgebraicSpace.reduction X ⟶ X)
 
 end AlgebraicGeometry
 end

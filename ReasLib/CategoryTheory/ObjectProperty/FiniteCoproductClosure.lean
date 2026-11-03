@@ -32,11 +32,6 @@ variable {C : Type u} [Category.{v} C]
 abbrev additiveClosure (P : ObjectProperty C) : ObjectProperty C :=
   P.colimitsClosure fun n : ℕ ↦ Discrete (Fin n)
 
-/-- The additive closure of an object property is closed under finite coproducts. -/
-@[stacks 0FX5]
-instance additiveClosure_isClosedUnderFiniteCoproducts (P : ObjectProperty C) :
-    P.additiveClosure.IsClosedUnderFiniteCoproducts := sorry
-
 /-- The additive closure is the least isomorphism- and finite-coproduct-closed
 object property containing `P`. -/
 @[stacks 0FX5 "universal property of additive closure"]

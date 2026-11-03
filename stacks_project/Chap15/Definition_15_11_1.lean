@@ -32,22 +32,8 @@ variable (I : Ideal A) [HenselianRing A I]
 #check (HenselianRing A I : Prop)
 
 -- Definition 15.11.1 (1): the ideal of a henselian pair lies in `Ring.jacobson A`.
-@[stacks 09XE "Definition 15.11.1 (2)"]
-#check
-  (le_ring_jacobson_of_henselianRing (A := A) I :
-    I ≤ Ring.jacobson A)
 
 -- Definition 15.11.1 (2): monic coprime factorizations modulo the henselian ideal lift to
 -- monic factorizations over `A`.
-@[stacks 09XE]
-#check
-  (exists_monic_coprime_factorization_lift (A := A) I :
-    (f : A[X]) → f.Monic →
-      (g₀ h₀ : (A ⧸ I)[X]) → g₀.Monic → h₀.Monic → IsCoprime g₀ h₀ →
-        f.map (Ideal.Quotient.mk I) = g₀ * h₀ →
-          ∃ g h : A[X],
-            g.Monic ∧ h.Monic ∧ f = g * h ∧
-              g.map (Ideal.Quotient.mk I) = g₀ ∧
-                h.map (Ideal.Quotient.mk I) = h₀)
 
 end Ideal

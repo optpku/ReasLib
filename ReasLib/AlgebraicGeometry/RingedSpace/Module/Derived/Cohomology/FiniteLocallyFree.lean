@@ -32,19 +32,4 @@ namespace AlgebraicGeometry.RingedSpace.ModuleDerived.Cohomology
 
 variable {X : RingedSpace.{u}}
 
-/-- Every cohomology sheaf of `E` becomes finite locally free after restriction to `U`. -/
-abbrev finiteLocallyFreeOn (E : ModuleDerived X) (U : Opens X.carrier) : Prop :=
-  DerivedCategory.cohomologyIn
-    (SheafOfModules.IsFiniteLocallyFree :
-      ObjectProperty (RingedSpace.Modules (X.restrict U.isOpenEmbedding)))
-    ((moduleRestrictionToOpenDerived X U).obj E)
-
-/-- Finite local freeness on an open subspace is a degreewise cohomology condition. -/
-theorem finiteLocallyFreeOn_iff (E : ModuleDerived X) (U : Opens X.carrier) :
-    finiteLocallyFreeOn E U ↔
-      ∀ i : ℤ, SheafOfModules.IsFiniteLocallyFree
-        ((DerivedCategory.homologyFunctor
-          (RingedSpace.Modules (X.restrict U.isOpenEmbedding)) i).obj
-            ((moduleRestrictionToOpenDerived X U).obj E)) := sorry
-
 end AlgebraicGeometry.RingedSpace.ModuleDerived.Cohomology

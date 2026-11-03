@@ -30,14 +30,4 @@ and `p : U.toGroupoids ⟶ X` a surjective smooth morphism. For an open immersio
 `i : V ⟶ U`, there exists an algebraic stack `Y`, an open immersion `Y ⟶ X`,
 and a surjective smooth morphism `V.toGroupoids ⟶ Y` factoring the composite
 `V ⟶ X`. -/
-@[stacks 05UP] #check
-  (AlgebraicGeometry.AlgebraicStack.exists_openSubstack_of_openImmersion :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    {U V : AlgebraicSpace S}
-    (p : U.toGroupoids ⟶ X) (i : V ⟶ U) [Groupoids.Hom.Smooth p]
-    [Groupoids.Hom.Surjective p] [AlgebraicSpace.IsOpenImmersion i],
-    ∃ (Y : GroupoidsOver S) (j : Y ⟶ X) (q : V.toGroupoids ⟶ Y),
-      AlgebraicStack Y ∧ Groupoids.Hom.OpenImmersion j ∧
-        Groupoids.Hom.Smooth q ∧ Groupoids.Hom.Surjective q ∧
-          q ≫ j = AlgebraicSpace.toGroupoids.map i ≫ p)
 

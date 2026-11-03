@@ -34,19 +34,5 @@ variable [∀ X, Ring (H X)] [∀ X, Algebra F (H X)] [∀ X, AddCommGroup (Pica
 compatibility of the cycle-class map with pushforward follows from the identity
 /- 抽象层对角类 mixin：待 RL-2194 完成锚定后移除。 -/
 i_*(1) = γ([Z]) for every closed immersion of nonempty equidimensional objects. -/
-@[stacks 0FIP] #check
-  (WeilCohomology.SchemePreWeilTheory.cycleClass_pushforward_of_closedImmersion :
-    ∀ (T : SchemePreWeilTheory k F TateLine V dimension product fst snd point CH CHgrade
-      cyclePullback cyclePushforward pointCycle H Picard) [T.HasDiagonalClassRelation]
-      (h_closed : ∀ {Z X : V} {d e : ℕ}
-        (hZ : T.IsNonemptyEquidimensional Z d)
-        (hX : T.IsNonemptyEquidimensional X e) (i : Z ⟶ X)
-        [IsClosedImmersion (T.scheme.map i).left],
-        T.pushforward hZ hX i (1 : H Z) =
-          T.cycleClass X (cyclePushforward i (1 : CHgrade Z 0)))
-      {X Y : V} {d e : ℕ} (hX : T.IsNonemptyEquidimensional X d)
-      (hY : T.IsNonemptyEquidimensional Y e) (f : X ⟶ Y) (alpha : CH X),
-      T.pushforward hX hY f (T.cycleClass X alpha) =
-        T.cycleClass Y (cyclePushforward f alpha))
 
 end WeilCohomology

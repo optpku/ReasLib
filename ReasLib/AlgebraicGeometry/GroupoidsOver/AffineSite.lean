@@ -33,28 +33,12 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}} (X : GroupoidsOver S)
 
-/-- An object lies in `affineObjects X` if and only if its image scheme is
-affine. -/
-theorem affineObjects_iff (x : X.total) :
-    affineObjects X x ↔ IsAffine (X.p.obj x).left :=
-  sorry
-
 /-- The full subcategory `𝒳_affine` of objects lying over affine schemes. -/
 abbrev affineSite := (affineObjects X).FullSubcategory
-
-/-- The inclusion of an affine object is the underlying object of `X`. -/
-theorem affineInclusion_obj (x : affineSite X) :
-    (affineInclusion X).obj x = x.obj :=
-  sorry
 
 /-- The restricted projection `𝒳_affine ⥤ Sch/S`. -/
 abbrev affineToOver : affineSite X ⥤ Over S :=
   affineInclusion X ⋙ X.p
-
-/-- `affineToOver X` is the projection of `X` composed with the affine
-inclusion. -/
-theorem affineToOver_eq : affineToOver X = affineInclusion X ⋙ X.p :=
-  sorry
 
 /-- The projection from affine objects to affine schemes over the base. -/
 def affineSiteToAffineOver : affineSite X ⥤ S.AffineOver where
@@ -78,17 +62,5 @@ theorem affineSiteToAffineOver_obj (x : affineSite X) :
 theorem affineSiteToAffineOver_map {x y : affineSite X} (f : x ⟶ y) :
     (Scheme.AffineOver.toScheme S).map ((affineSiteToAffineOver X).map f) =
       (X.p.map f.hom).left := rfl
-
-/-- The chaotic commutative structure sheaf `𝒪` on `𝒳_affine`, obtained by
-restricting universe-lifted global sections along the projection. -/
-def affineStructureSheaf :
-    Sheaf (⊥ : GrothendieckTopology (affineSite X)) CommRingCat.{u + 1} :=
-  ⟨Scheme.Over.commStructurePresheaf (affineToOver X), Presheaf.isSheaf_bot _⟩
-
-/-- The underlying presheaf of `affineStructureSheaf X` is the universe-lifted
-global-sections presheaf of the restricted projection. -/
-theorem affineStructureSheaf_obj :
-    (affineStructureSheaf X).obj = Scheme.Over.commStructurePresheaf (affineToOver X) :=
-  sorry
 
 end AlgebraicGeometry.GroupoidsOver

@@ -55,13 +55,6 @@ def linearSubst {K : Type u} [CommRing K] (n : ℕ) (A : GL (Fin (n + 1)) K) :
   MvPolynomial.aeval fun i =>
     Finset.univ.sum fun j : Fin (n + 1) => MvPolynomial.C (A i j) * MvPolynomial.X j
 
-/-- Linear substitution by `A : GL (n+1) K` preserves the degree-`d` summand of the
-standard grading. -/
-theorem linearSubst_isHomogeneous {K : Type u} [CommRing K] {n d : ℕ}
-    (A : GL (Fin (n + 1)) K) {F : MvPolynomial (Fin (n + 1)) K}
-    (hF : F ∈ ProjectiveSpace.grading K n d) :
-    linearSubst n A F ∈ ProjectiveSpace.grading K n d := sorry
-
 /-- Two degree-`d` hypersurfaces in `P^n_K` are projectively linearly equivalent if some
 invertible coordinate change carries one homogeneous equation to the other up to a
 nonzero scalar. -/
@@ -83,10 +76,5 @@ theorem isLinearEquivalent_iff {K : Type u} [Field K] {n d : ℕ}
           F ∈ ProjectiveSpace.grading K n d ∧ G ∈ ProjectiveSpace.grading K n d ∧
             HasHomogeneousEquation n X F ∧ HasHomogeneousEquation n Y G ∧
               linearSubst n A F = MvPolynomial.C (c : K) * G := Iff.rfl
-
-/-- Projective-linear equivalence is reflexive on degree-`d` hypersurfaces. -/
-theorem IsLinearEquivalent.refl {K : Type u} [Field K] {n d : ℕ}
-    {Z : (ProjectiveSpace.scheme K n).IdealSheafData} (hZ : IsOfDegree n d Z) :
-    IsLinearEquivalent n d Z Z := sorry
 
 end AlgebraicGeometry.ProjectiveSpace.Hypersurface

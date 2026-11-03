@@ -15,9 +15,4 @@ universe u
 
 namespace AlgebraicGeometry.Blowup
 
-/-- The blowup of an integral scheme at a nonzero ideal sheaf is integral. -/
-@[stacks 02ND]
-theorem isIntegral {X : Scheme.{u}} {I : X.IdealSheafData} (π : Blowup X I)
-    [IsIntegral X] (hI : I ≠ 0) : IsIntegral π.scheme := sorry
-
 end AlgebraicGeometry.Blowup

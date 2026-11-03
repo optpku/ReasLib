@@ -35,8 +35,4 @@ unit vanishes on `I ⊗ I`. -/
 def IsSquareZero {I : C} (i : I ⟶ 𝟙_ C) : Prop :=
   (i ▷ I) ≫ (λ_ I).hom ≫ i = 0
 
-/-- The defining composite for a square-zero morphism to the tensor unit. -/
-theorem isSquareZero_iff {I : C} (i : I ⟶ 𝟙_ C) :
-    IsSquareZero i ↔ (i ▷ I) ≫ (λ_ I).hom ≫ i = 0 := sorry
-
 end CategoryTheory.MonoidalCategory

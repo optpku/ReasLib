@@ -34,10 +34,8 @@ variable (K L : CochainComplex (ModuleCat R) ℤ)
 
 /- Remark 15.72.2: the closed internal Hom of module cochain complexes is naturally the
 module-valued Hom-complex bifunctor. -/
-@[stacks 0GWQ "closed symmetric module complexes and their internal Hom"]
-#check moduleComplexNatIso (R := R)
 
 #check @moduleCat
-#check @CochainComplex.Koszul.symmetricCategory
+
 #check Cocycle.equivHom K L
-#check @CochainComplex.HomComplex.bifunctor
+

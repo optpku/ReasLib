@@ -25,19 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidsOver
 
-/-- The approximation functor of an algebraic stack over a locally Noetherian
-scheme is an equivalence of categories. -/
-instance approximation.instIsEquivalence {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {X : GroupoidsOver S} [AlgebraicStack X] :
-    (approximation X).IsEquivalence :=
-  sorry
-
-/-- Every formal object of an algebraic stack over a locally Noetherian scheme is
-effective. -/
-instance FormalObject.instIsEffective_algebraicStack {S : Scheme.{u}}
-    [IsLocallyNoetherian S] {X : GroupoidsOver S} [AlgebraicStack X]
-    (ξ : FormalObject X) :
-    FormalObject.IsEffective ξ where
-  mem_essImage := CategoryTheory.Functor.EssSurj.mem_essImage (approximation X) ξ
-
 end AlgebraicGeometry.GroupoidsOver

@@ -25,16 +25,5 @@ The native inverse-image pushout construction supplies arbitrary base change.
 
 open AlgebraicGeometry CategoryTheory
 
-#check AlgebraicSpace.relativeSpectrumPair
-#check AlgebraicSpace.relativeSpectrumFunctor
-#check AlgebraicSpace.relativeSpec
-#check AlgebraicSpace.relativeSpecπ
-#check AlgebraicSpace.relativeSpecπ_isAffine
-#check AlgebraicSpace.relativeSpecπ_presheaf_affine
 /- Definition 67.20.8: the relative spectrum corresponds to the supplied algebra. -/
-@[stacks 081W] #check
-  (AlgebraicSpace.relativeSpecUniversalAlgebraIso :
-    {S : Scheme} → {X : AlgebraicSpace S} → (A : X.QcAlgebraUnder) →
-      A.obj ≅ CategoryTheory.Under.mk (AlgebraicSpace.commStructureSheafMap (AlgebraicSpace.relativeSpecπ A)))
-#check AlgebraicSpace.relativeSpecHomEquiv
-#check AlgebraicSpace.relativeSpecBaseChange_isPullback
+

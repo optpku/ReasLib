@@ -37,13 +37,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
     QuasiFinite f ↔ FiniteType f ∧ LocallyQuasiFinite f)
 
-#check (AlgebraicGeometry.AlgebraicSpace.QuasiFinite.id :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}, QuasiFinite (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.QuasiFinite.of_isIso :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    [IsIso f] → QuasiFinite f)
-
 #check (AlgebraicGeometry.AlgebraicSpace.QuasiFinite.instOfFiniteTypeLocallyQuasiFinite :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
     [FiniteType f] → [LocallyQuasiFinite f] → QuasiFinite f)

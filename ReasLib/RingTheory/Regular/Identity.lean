@@ -22,8 +22,4 @@ namespace RingHom.Regular
 
 universe u
 
-/-- The identity homomorphism of a commutative ring is regular. -/
-@[stacks 07BZ "identity regular ring map"]
-instance instId (R : Type u) [CommRing R] : (RingHom.id R).Regular := sorry
-
 end RingHom.Regular

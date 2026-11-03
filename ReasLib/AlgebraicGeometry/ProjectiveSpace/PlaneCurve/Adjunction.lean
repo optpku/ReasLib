@@ -34,14 +34,4 @@ namespace AlgebraicGeometry.ProjectiveSpace.PlaneCurve
 variable {k : Type u} [Field k] (d : ℕ) (F : MvPolynomial (Fin 3) k)
   (hF : F ∈ ProjectiveSpace.grading k 2 d)
 
-/-- The relative differential sheaf of a smooth degree-`d` plane curve is isomorphic
-to the restriction of `O(d - 3)` from projective space. -/
-theorem canonicalSheaf_isIsomorphic
-    [Curve (Over.mk (Hypersurface.hom 2 d F hF))]
-    [Smooth (Hypersurface.hom 2 d F hF)] :
-    IsIsomorphic
-      ((Scheme.Modules.pullback (Hypersurface.closedImmersion 2 d F hF)).obj
-        (twistingSheaf k 2 ((d : ℤ) - 3)))
-      Ω[(Hypersurface.hom 2 d F hF).toShHom] := sorry
-
 end AlgebraicGeometry.ProjectiveSpace.PlaneCurve

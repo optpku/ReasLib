@@ -59,19 +59,6 @@ def ofEquiv
       baseMap) : Coordinate (S := S) baseMap :=
   { equiv, commutes }
 
-/-- The compatibility equation defining a residue-field coordinate. -/
-@[stacks 04GW "specification of a strict-henselization residue-field coordinate"]
-theorem spec (coordinate : Coordinate (S := S) baseMap) :
-    coordinate.equiv.toRingHom.comp
-        (IsLocalRing.ResidueField.map (algebraMap L S)) =
-      baseMap := sorry
-
-/-- Residue-field coordinates are determined by their target field
-equivalence. -/
-@[ext]
-theorem ext {coordinate₁ coordinate₂ : Coordinate (S := S) baseMap}
-    (hequiv : coordinate₁.equiv = coordinate₂.equiv) : coordinate₁ = coordinate₂ := sorry
-
 /-- The target coordinate transported to the residue field of the target
 maximal ideal. -/
 @[stacks 04GW "maximal-ideal strict-henselization residue-field coordinate"]
@@ -79,26 +66,6 @@ noncomputable def maximalIdealEquiv (coordinate : Coordinate (S := S) baseMap) :
     (IsLocalRing.maximalIdeal S).ResidueField ≃+* K :=
   (IsLocalRing.ResidueField.maximalIdealAlgEquiv S).symm.toRingEquiv.trans
     coordinate.equiv
-
-/-- The maximal-ideal form of the residue-coordinate compatibility equation. -/
-@[stacks 04GW "maximal-ideal strict-henselization residue-coordinate compatibility"]
-theorem maximalIdealEquiv_comp (coordinate : Coordinate (S := S) baseMap) :
-    coordinate.maximalIdealEquiv.toRingHom.comp
-        (Ideal.ResidueField.map
-          (IsLocalRing.maximalIdeal L) (IsLocalRing.maximalIdeal S)
-          (algebraMap L S)
-          (IsLocalRing.maximalIdeal_comap (algebraMap L S)).symm) =
-      baseMap.comp
-        (IsLocalRing.ResidueField.maximalIdealAlgEquiv L).symm.toRingHom := sorry
-
-/-- A map-oriented separable-closure target admits a compatible coordinate on
-the residue field of every strict henselization.  The result is proposition-
-valued so the neutral owner does not choose a noncanonical equivalence. -/
-@[stacks 04GW "existence of a strict-henselization residue coordinate"]
-theorem exists_of_isSepClosure
-    (baseMap : IsLocalRing.ResidueField L →+* K)
-    (h_sep : RingHom.IsSepClosure baseMap) :
-    Nonempty (Coordinate (S := S) baseMap) := sorry
 
 end Coordinate
 

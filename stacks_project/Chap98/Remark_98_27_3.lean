@@ -25,13 +25,4 @@ open CategoryTheory
 universe u
 
 /- Remark 98.27.3 -/
-@[stacks 0GID] #check
-  (AlgebraicGeometry.AlgebraicSpace.ContractionSituation.IsCompatible :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
-      (σ : AlgebraicGeometry.AlgebraicSpace.ContractionSituation S)
-      (V : CategoryTheory.Over S) [AlgebraicGeometry.IsLocallyNoetherian V.left]
-      (Z : TopologicalSpace.Closeds (AlgebraicGeometry.AlgebraicSpace.ofOver V).Points)
-      (u' : (AlgebraicGeometry.AlgebraicSpace.ofOver V).openComplementAlong Z ⟶
-        σ.openComplement)
-      (hatx : (AlgebraicGeometry.AlgebraicSpace.ofOver V).completionAlong Z ⟶ σ.W),
-      Prop)
+

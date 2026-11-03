@@ -16,7 +16,6 @@ universe u
 
 variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (L : X.Modules)
 variable [AlgebraicGeometry.QuasiCompact f]
-variable [AlgebraicGeometry.Scheme.Modules.Invertible L]
 
 /- Lemma 29.38.7
 For a quasi-compact morphism and an invertible module, relative very ampleness is equivalent to
@@ -25,10 +24,4 @@ presentation whose associated relative projective morphism is an immersion, and 
 quasi-separatedness together with an epic canonical pushforward counit whose classified
 projective-bundle morphism is an immersion.
 -/
-@[stacks 01VR] #check
-  (AlgebraicGeometry.relativelyVeryAmple_tfae f L :
-    List.TFAE [
-      AlgebraicGeometry.RelativelyVeryAmple f L,
-      AlgebraicGeometry.RelativelyVeryAmpleOnBaseOpenCover f L,
-      AlgebraicGeometry.HasDegreeOneGeneratedImmersionRelativeProjSectionMap f L,
-      AlgebraicGeometry.HasCanonicalPushforwardImmersion f L])
+

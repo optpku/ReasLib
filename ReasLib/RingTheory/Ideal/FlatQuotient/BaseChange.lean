@@ -33,11 +33,6 @@ variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 variable {R' : Type w} [CommRing R'] [Algebra R R']
 
-/-- The vanishing image of `J` makes every element of `J` vanish in the target algebra. -/
-theorem mapMemZero {J : Ideal R}
-    (hmap : J.map (algebraMap R R') = ⊥) {a : R} (ha : a ∈ J) :
-    (algebraMap R R') a = 0 := sorry
-
 /-- Construct the quotient factorization from an explicit elementwise vanishing proof. -/
 @[stacks 0525 "explicit quotient factorization"]
 noncomputable def factorAlgHomOf {J : Ideal R}
@@ -46,24 +41,11 @@ noncomputable def factorAlgHomOf {J : Ideal R}
   Ideal.Quotient.liftₐ (R₁ := R) (I := J) (Algebra.ofId R R')
     (fun a ha ↦ hzero a ha)
 
-/-- The canonical `R ⧸ J →ₐ[R] R'` when the image of `J` in `R'` is zero. -/
-@[stacks 0525 "quotient factorization through a vanishing ideal"]
-noncomputable def factorAlgHom {J : Ideal R}
-    (hmap : J.map (algebraMap R R') = ⊥) :
-    R ⧸ J →ₐ[R] R' :=
-  factorAlgHomOf (R := R) (R' := R')
-    (fun _ ha ↦ mapMemZero (R := R) (R' := R') hmap ha)
-
 /-- The quotient by the kernel of `R → R'` has its canonical comparison algebra hom to `R'`. -/
 @[stacks 0525 "kernel quotient comparison map"]
 noncomputable def kernelAlgHom :
     R ⧸ RingHom.ker (algebraMap R R') →ₐ[R] R' :=
   Ideal.kerLiftAlg (Algebra.ofId R R')
-
-/-- The ideal action on `R' ⊗[R] M` vanishes when the ideal image is zero. -/
-theorem mapSmulTop_eq_bot {J : Ideal R}
-    (hmap : J.map (algebraMap R R') = ⊥) :
-    J.map (algebraMap R R') • (⊤ : Submodule R' (R' ⊗[R] M)) = ⊥ := sorry
 
 /-- Compare tensoring the quotient module over `R ⧸ J` and over `R`, after an algebra structure
 `R ⧸ J → R'` has been supplied. -/
@@ -105,14 +87,6 @@ noncomputable def baseTensorOf {J : Ideal R}
         (R' ⊗[R] (M ⧸ (J • (⊤ : Submodule R M)))) :=
     TensorProduct.tensorQuotMapSMulEquivTensorQuot (S := R') (M := M) J
   (eBot.trans eTensorQuot).symm
-
-/-- The canonical quotient/tensor comparison when the image of `J` is zero. -/
-@[stacks 0525 "base-change tensor comparison for a vanishing ideal"]
-noncomputable def baseTensor {J : Ideal R}
-    (hmap : J.map (algebraMap R R') = ⊥) :
-    (R' ⊗[R] (M ⧸ (J • (⊤ : Submodule R M)))) ≃ₗ[R'] (R' ⊗[R] M) :=
-  baseTensorOf (R := R) (M := M) (R' := R')
-    (mapSmulTop_eq_bot (R := R) (M := M) (R' := R') hmap)
 
 end Ideal.FlatQuotient
 

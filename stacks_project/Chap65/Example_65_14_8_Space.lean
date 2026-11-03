@@ -33,6 +33,3 @@ open AlgebraicGeometry.AlgebraicSpace.AffineLineTranslation
 
 universe u
 
-#check (genericHom : ∀ (k : Type u) [Field k] [CharZero k],
-  AlgebraicGeometry.Scheme.PreRelation.specToQuotientHom
-    (action k) (genericStructure k))

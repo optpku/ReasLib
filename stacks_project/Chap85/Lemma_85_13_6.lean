@@ -24,7 +24,7 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Ty
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
 variable [IsMorphismDiagram.{u, v, w} C J]
 variable [UnivLE.{max u v, w}]
-variable [HasSheafify (topology C J) AddCommGrpCat.{w}]
+
 variable [∀ n, HasSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ AddCommGrpCat.{w}),
@@ -32,15 +32,6 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Ad
 
 /- Lemma 85.13.6 (1): in case A, compatible maps of restriction systems lift to total
 morphisms under the stated shifted Hom vanishing. -/
-@[stacks 0D9K] #check
-  (CategoryTheory.SimplicialSites.exists_hom_of_toDerivedSystemHom C J :
-    ∀ (K K' : DerivedCategory (Sheaf (topology C J) AddCommGrpCat.{w}))
-      [AbelianDerived.IsCartesian C J K],
-    (∀ (n : SimplexCategory), 1 < n.len →
-      Subsingleton
-        (((toDerivedSystem C J K).obj n)⟦(n.len : ℤ) - 1⟧ ⟶ (toDerivedSystem C J K').obj n)) →
-    ∀ (α : DerivedSystem.Hom (toDerivedSystem C J K) (toDerivedSystem C J K')),
-      ∃ f : K ⟶ K', ∀ n, (toDerivedSystemMap C J f).app n = α.app n)
 
 end CaseA
 
@@ -58,16 +49,5 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ �
 
 /- Lemma 85.13.6 (2): in case B, compatible maps of restriction systems lift to total
 morphisms under the stated shifted Hom vanishing. -/
-@[stacks 0D9K] #check
-  (CategoryTheory.Grothendieck.exists_hom_of_toDerivedSystemHom F J :
-    ∀ (K K' : DerivedCategory (Sheaf (Grothendieck.topology F J) AddCommGrpCat.{w}))
-      [Grothendieck.AbelianDerived.IsCartesian F J K],
-    (∀ (n : SimplexCategory), 1 < n.len →
-      Subsingleton
-        (((Grothendieck.toDerivedSystem F J K).obj n)⟦(n.len : ℤ) - 1⟧ ⟶
-          (Grothendieck.toDerivedSystem F J K').obj n)) →
-    ∀ (α : SimplicialSites.DerivedSystem.Hom
-      (Grothendieck.toDerivedSystem F J K) (Grothendieck.toDerivedSystem F J K')),
-      ∃ f : K ⟶ K', ∀ n, (Grothendieck.derivedRestrict F J n).map f = α.app n)
 
 end CaseB

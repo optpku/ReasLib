@@ -98,68 +98,6 @@ def translateLeft (k : Type u) [Field k] (G : ProfiniteGrp.{u}) (g : G) :
 theorem translateLeft_eq (k : Type u) [Field k] (G : ProfiniteGrp.{u}) (g : G) :
     translateLeft k G g = Spec.map (CommRingCat.ofHom (translateRingHom k G g)) := by rfl
 
-/-- Left translation commutes with the structure morphism of `Y`. -/
-theorem translate_w (k : Type u) [Field k] (G : ProfiniteGrp.{u}) (g : G) :
-    translateLeft k G g ≫ (YOver k G).hom = (YOver k G).hom := sorry
-
-/-- Left translation by `g` as a morphism of `Y` over `Spec(k)`. -/
-def translate (k : Type u) [Field k] (G : ProfiniteGrp.{u}) (g : G) :
-    YOver k G ⟶ YOver k G :=
-  Over.homMk (translateLeft k G g) (translate_w k G g)
-
-/-- The underlying scheme morphism of `translate` is `translateLeft`. -/
-theorem translate_left (k : Type u) [Field k] (G : ProfiniteGrp.{u}) (g : G) :
-    (translate k G g).left = translateLeft k G g := by rfl
-
-/-- Translation by the identity is the identity morphism. -/
-theorem translate_one (k : Type u) [Field k] (G : ProfiniteGrp.{u}) :
-    translate k G 1 = 𝟙 (YOver k G) := sorry
-
-/-- Left translation by `g * h` is translation by `h` followed by translation by `g`. -/
-theorem translate_mul (k : Type u) [Field k] (G : ProfiniteGrp.{u}) (g h : G) :
-    translate k G (g * h) = translate k G h ≫ translate k G g := sorry
-
-/-- Translation by `g` is inverted by translation by `g⁻¹`. -/
-theorem translate_inv (k : Type u) [Field k] (G : ProfiniteGrp.{u}) (g : G) :
-    translate k G g ≫ translate k G g⁻¹ = 𝟙 (YOver k G) := sorry
-
-/-- Translation by `g⁻¹` is inverted by translation by `g`. -/
-theorem translate_inv' (k : Type u) [Field k] (G : ProfiniteGrp.{u}) (g : G) :
-    translate k G g⁻¹ ≫ translate k G g = 𝟙 (YOver k G) := sorry
-
-/-- Left translation by `g` as an automorphism of `Y` over `Spec(k)`. -/
-def translateAut (k : Type u) [Field k] (G : ProfiniteGrp.{u}) (g : G) : Aut (YOver k G) where
-  hom := translate k G g
-  inv := translate k G g⁻¹
-  hom_inv_id := translate_inv k G g
-  inv_hom_id := translate_inv' k G g
-
-/-- The forward map of `translateAut` is translation by `g`. -/
-theorem translateAut_hom (k : Type u) [Field k] (G : ProfiniteGrp.{u}) (g : G) :
-    (translateAut k G g).hom = translate k G g := by rfl
-
-/-- The inverse map of `translateAut` is translation by `g⁻¹`. -/
-theorem translateAut_inv (k : Type u) [Field k] (G : ProfiniteGrp.{u}) (g : G) :
-    (translateAut k G g).inv = translate k G g⁻¹ := by rfl
-
-/-- The left translation action of `G` on `Y`. -/
-def action (k : Type u) [Field k] (G : ProfiniteGrp.{u}) : G →* Aut (YOver k G) where
-  toFun g := translateAut k G g
-  map_one' := by
-    apply Iso.ext
-    exact translate_one k G
-  map_mul' g h := by
-    apply Iso.ext
-    exact translate_mul k G g h
-
-/-- The action of `g` is translation by `g`. -/
-theorem action_apply (k : Type u) [Field k] (G : ProfiniteGrp.{u}) (g : G) :
-    action k G g = translateAut k G g := by rfl
-
-/-- The translation action on the spectrum of locally constant functions is residue-field free. -/
-instance instIsResidueFieldFree_action (k : Type u) [Field k] (G : ProfiniteGrp.{u}) :
-    IsResidueFieldFree (action k G) := sorry
-
 /-- The discrete coproduct `Γ = ∐_G Spec(k)` over `Spec(k)`. -/
 def ΓOver (k : Type u) [Field k] (G : ProfiniteGrp.{u}) : Over (base k) :=
   ∐ fun _ : G ↦ Over.mk (𝟙 (base k))
@@ -193,32 +131,5 @@ def originLeft (k : Type u) [Field k] (G : ProfiniteGrp.{u}) :
 /-- `originLeft` is `Spec.map` of evaluation at `1`. -/
 theorem originLeft_eq (k : Type u) [Field k] (G : ProfiniteGrp.{u}) :
     originLeft k G = Spec.map (CommRingCat.ofHom (originRingHom k G)) := by rfl
-
-/-- The origin morphism is a section of the structure morphism of `Y`. -/
-theorem origin_w (k : Type u) [Field k] (G : ProfiniteGrp.{u}) :
-    originLeft k G ≫ (YOver k G).hom = 𝟙 (base k) := sorry
-
-/-- The origin of `G` as a `k`-point of `Y` over `Spec(k)`. -/
-def originHom (k : Type u) [Field k] (G : ProfiniteGrp.{u}) :
-    Over.mk (𝟙 (base k)) ⟶ YOver k G :=
-  Over.homMk (originLeft k G) (origin_w k G)
-
-/-- The underlying scheme morphism of `originHom` is `originLeft`. -/
-theorem originHom_left (k : Type u) [Field k] (G : ProfiniteGrp.{u}) :
-    (originHom k G).left = originLeft k G := by rfl
-
-/-- The orbit map `Γ ⟶ Y` sending the `g`-component to the translate of the origin by `g`. -/
-def orbit (k : Type u) [Field k] (G : ProfiniteGrp.{u}) : ΓOver k G ⟶ YOver k G :=
-  Sigma.desc fun g : G ↦ originHom k G ≫ (action k G g).hom
-
-/-- `orbit` is the coproduct fold of the translated origins. -/
-theorem orbit_eq (k : Type u) [Field k] (G : ProfiniteGrp.{u}) :
-    orbit k G = Sigma.desc fun g : G ↦ originHom k G ≫ (action k G g).hom := by rfl
-
-/-- On the `g`-summand, the orbit map is translation of the origin by `g`. -/
-theorem orbit_ι (k : Type u) [Field k] (G : ProfiniteGrp.{u}) (g : G) :
-    Sigma.ι (fun _ : G ↦ Over.mk (𝟙 (base k))) g ≫ orbit k G =
-      originHom k G ≫ (action k G g).hom := by
-  exact Sigma.ι_desc _ _
 
 end AlgebraicGeometry.AlgebraicSpace.ProfiniteTranslation

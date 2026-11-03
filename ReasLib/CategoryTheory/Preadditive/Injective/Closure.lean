@@ -31,14 +31,6 @@ variable {C : Type u} [Category.{v} C]
 
 namespace Injective
 
-/-- Stacks 090Y support: injective objects are closed under finite products
-whenever those products exist. -/
-@[stacks 090Y]
-instance closedUnderFiniteProducts :
-    (isInjective C).IsClosedUnderFiniteProducts := sorry
-
-#synth (isInjective C).IsClosedUnderFiniteProducts
-
 end Injective
 
 end CategoryTheory

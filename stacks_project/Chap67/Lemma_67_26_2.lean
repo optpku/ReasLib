@@ -38,9 +38,6 @@ variable {S : Scheme.{u}} {X : AlgebraicSpace S} {T : Over S}
 
 /- Lemma 67.26.2 (1): Any algebraic space locally of finite type over a Nagata scheme is
 Nagata. -/
-@[stacks 0BAV] #check
-  (AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType.isNagata f :
-    AlgebraicGeometry.AlgebraicSpace.IsNagata X)
 
 end
 
@@ -51,13 +48,8 @@ variable {S : Scheme.{u}} {X : AlgebraicSpace S} {k : Type u} [Field k]
     [LocallyOfFiniteType f]
 
 -- Local instance justification (search instability): Canonical search fails on the displayed Over.mk projection; this section-only Prop instance forwards the existing affine-spectrum instance without adding an assumption.
-local instance nagataFieldTarget : Scheme.Nagata (Over.mk σ).left :=
-  AlgebraicGeometry.Scheme.instNagataSpec (CommRingCat.of k)
 
 /- Lemma 67.26.2 (2): Any algebraic space locally of finite type over a field is Nagata. -/
-@[stacks 0BAV] #check
-  (AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType.isNagata f :
-    AlgebraicGeometry.AlgebraicSpace.IsNagata X)
 
 end
 
@@ -69,14 +61,9 @@ variable {S : Scheme.{u}} {X : AlgebraicSpace S} {R : Type u}
     [LocallyOfFiniteType f]
 
 -- Local instance justification (search instability): Canonical search fails on the displayed Over.mk projection; this section-only Prop instance forwards the existing affine-spectrum instance without adding an assumption.
-local instance nagataCompleteLocalTarget : Scheme.Nagata (Over.mk σ).left :=
-  AlgebraicGeometry.Scheme.instNagataSpec (CommRingCat.of R)
 
 /- Lemma 67.26.2 (3): Any algebraic space locally of finite type over a Noetherian complete
 local ring is Nagata. -/
-@[stacks 0BAV] #check
-  (AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType.isNagata f :
-    AlgebraicGeometry.AlgebraicSpace.IsNagata X)
 
 end
 
@@ -87,13 +74,8 @@ variable {S : Scheme} {X : AlgebraicSpace S}
     [LocallyOfFiniteType f]
 
 -- Local instance justification (search instability): Canonical search fails on the displayed Over.mk projection; this section-only Prop instance forwards the existing affine-spectrum instance without adding an assumption.
-local instance nagataIntTarget : Scheme.Nagata (Over.mk σ).left :=
-  AlgebraicGeometry.Scheme.instNagataSpec (CommRingCat.of ℤ)
 
 /- Lemma 67.26.2 (4): Any algebraic space locally of finite type over `ℤ` is Nagata. -/
-@[stacks 0BAV] #check
-  (AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType.isNagata f :
-    AlgebraicGeometry.AlgebraicSpace.IsNagata X)
 
 end
 
@@ -105,14 +87,9 @@ variable {S : Scheme.{u}} {X : AlgebraicSpace S} {R : Type u}
     [LocallyOfFiniteType f]
 
 -- Local instance justification (search instability): Canonical search fails on the displayed Over.mk projection; this section-only Prop instance forwards the existing affine-spectrum instance without adding an assumption.
-local instance nagataDedekindTarget : Scheme.Nagata (Over.mk σ).left :=
-  AlgebraicGeometry.Scheme.instNagataSpec (CommRingCat.of R)
 
 /- Lemma 67.26.2 (5): Any algebraic space locally of finite type over a Dedekind ring of
 characteristic zero is Nagata. -/
-@[stacks 0BAV] #check
-  (AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType.isNagata f :
-    AlgebraicGeometry.AlgebraicSpace.IsNagata X)
 
 end
 

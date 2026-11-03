@@ -203,39 +203,4 @@ theorem iso_hom_comp_inr (f : M →ₗ[R] N) (g : M →ₗ[R] P) :
   simpa only [ModuleCat.hom_comp, ModuleCat.hom_ofHom] using
     congrArg ModuleCat.Hom.hom (inr_iso_hom f g)
 
-/-- The kernel of the left pushout leg is the image under `f` of the kernel of `g`. -/
-@[stacks 00D8 "kernel of the left pushout leg"]
-theorem ker_inl (f : M →ₗ[R] N) (g : M →ₗ[R] P) :
-    LinearMap.ker (inl f g) = Submodule.map f (LinearMap.ker g) := sorry
-
-/-- The kernel of the right pushout leg is the image under `g` of the kernel of `f`. -/
-@[stacks 00D8, stacks 0AUM "kernel of the right pushout leg"]
-theorem ker_inr (f : M →ₗ[R] N) (g : M →ₗ[R] P) :
-    LinearMap.ker (inr f g) = Submodule.map g (LinearMap.ker f) := sorry
-
-/-- The common source map to the pushout has kernel `ker f sup ker g`. -/
-@[stacks 00D8 "kernel of the source map to a pushout"]
-theorem ker_inl_comp (f : M →ₗ[R] N) (g : M →ₗ[R] P) :
-    LinearMap.ker ((inl f g).comp f) = LinearMap.ker f ⊔ LinearMap.ker g := sorry
-
-/-- Symmetric form of `ker_inl_comp` using the right structure map. -/
-@[stacks 00D8 "kernel of the source map through the right pushout leg"]
-theorem ker_inr_comp (f : M →ₗ[R] N) (g : M →ₗ[R] P) :
-    LinearMap.ker ((inr f g).comp g) = LinearMap.ker f ⊔ LinearMap.ker g := by
-  rw [← condition f g]
-  exact ker_inl_comp f g
-
-/-- Example 10.8.5 (Tag `00D8`): if the image under the left map of the kernel of the right map
-is nonzero, then an element dies in the pushout although it does not die at any later vertex of
-the walking-span diagram. This is the direct failure of the eventual-vanishing conclusion without
-directedness. -/
-@[stacks 00D8 "failure of eventual vanishing without directedness"]
-theorem exists_inl_eq_zero_not_eventually_zero
-    (f : M →ₗ[R] N) (g : M →ₗ[R] P)
-    (hker : Submodule.map f (LinearMap.ker g) ≠ ⊥) :
-    ∃ x : N,
-      inl f g x = 0 ∧
-        ¬ ∃ j : WalkingSpan, ∃ h : WalkingSpan.left ⟶ j,
-          ((span (ModuleCat.ofHom f) (ModuleCat.ofHom g)).map h).hom x = 0 := sorry
-
 end ModuleCat.PushoutQuotient

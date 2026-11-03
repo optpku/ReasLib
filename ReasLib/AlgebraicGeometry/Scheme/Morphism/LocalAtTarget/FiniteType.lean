@@ -18,12 +18,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.Scheme.Hom.FiniteType
 
-/-- Finite type for scheme morphisms is local on the target for the fpqc
-precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.Scheme.Hom.FiniteType :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.Scheme.Hom.FiniteType

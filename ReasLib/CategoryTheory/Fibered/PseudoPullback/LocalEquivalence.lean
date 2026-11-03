@@ -43,17 +43,6 @@ variable [X₂.p.IsFibered] [Y₂.p.IsFibered] [S₂.p.IsFibered]
 
 namespace BasedCategory.PseudoPullback.cartesianMap
 
-/-- A cospan transformation whose three cartesian components are heterogeneous local
-equivalences induces a local equivalence between the explicit pseudo-pullbacks. -/
-@[stacks 04Y1 "pseudo-pullback closure under local equivalences"]
-theorem isLocalEquivalence
-    (ψ : CartesianCospanTransform F₁ G₁ F₂ G₂)
-    (hleft : CartesianBasedFunctor.IsLocalEquivalence J ψ.left)
-    (hright : CartesianBasedFunctor.IsLocalEquivalence J ψ.right)
-    (hbase : CartesianBasedFunctor.IsLocalEquivalence J ψ.base) :
-    CartesianBasedFunctor.IsLocalEquivalence J
-      (BasedCategory.PseudoPullback.cartesianMap ψ) := sorry
-
 end BasedCategory.PseudoPullback.cartesianMap
 
 end CategoryTheory

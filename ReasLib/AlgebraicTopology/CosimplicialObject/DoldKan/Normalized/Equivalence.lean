@@ -35,13 +35,6 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 
 namespace normalizedCochainComplex
 
-/-- The quotient-defined normalized cochains realize the cosimplicial Dold--Kan equivalence
-`CosimplicialObject A ≌ CochainComplex A ℕ`. -/
-@[stacks 019I "cosimplicial Dold-Kan equivalence"]
-def equivalence : CosimplicialObject A ≌ CochainComplex A ℕ :=
-  (normalizedMooreCochainComplex.equivalence (A := A)).changeFunctor
-    (comparison.natIso (A := A))
-
 end normalizedCochainComplex
 
 end CategoryTheory.CosimplicialObject

@@ -22,5 +22,4 @@ induction and quotient transport belong to the proof stage.
 -/
 
 /- Lemma 10.68.9: positive entrywise powers preserve and reflect regularity. -/
-@[stacks 07DV]
-#check @RingTheory.Sequence.isRegular_iff_isRegular_pow
+

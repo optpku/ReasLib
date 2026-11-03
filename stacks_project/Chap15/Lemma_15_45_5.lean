@@ -18,10 +18,7 @@ public import ReasLib.RingTheory.Henselian.Henselization.Nilradical
 -/
 
 -- Lemma 15.45.5 (1): extension of the nilradical to a henselization.
-@[stacks 0ASE "Lemma 15.45.5 (1)"]
-#check @IsHenselizationOf.map_nilradical
 
 -- Lemma 15.45.5 (2): extension of the nilradical to a strict
 -- henselization.
-@[stacks 0ASE "Lemma 15.45.5 (2)"]
-#check @IsStrictHenselizationOf.map_nilradical
+

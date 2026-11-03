@@ -53,26 +53,6 @@ abbrev cohomologyAtObjectFunctor
   cohomologyPresheafFunctor.{w', v, u} J i ⋙
     (evaluation Cᵒᵖ AddCommGrpCat.{w'}).obj (op X)
 
-/-- Evaluating `cohomologyAtObjectFunctor` gives the usual objectwise cohomology object `H'`. -/
-@[simp, stacks 03AY "objectwise cohomology evaluation"]
-theorem cohomologyAtObjectFunctor_obj
-    (J : GrothendieckTopology C)
-    [HasSheafify J AddCommGrpCat.{v}]
-    [HasExt.{w'} (Sheaf J AddCommGrpCat.{v})]
-    (X : C) (i : ℕ) (F : Sheaf J AddCommGrpCat.{v}) :
-    (cohomologyAtObjectFunctor J X i).obj F = F.H' i X := sorry
-
-/-- A sheaf morphism acts on `cohomologyAtObjectFunctor` by the corresponding evaluated
-cohomology-presheaf morphism. -/
-@[simp, stacks 03AY "objectwise cohomology map evaluation"]
-theorem cohomologyAtObjectFunctor_map
-    (J : GrothendieckTopology C)
-    [HasSheafify J AddCommGrpCat.{v}]
-    [HasExt.{w'} (Sheaf J AddCommGrpCat.{v})]
-    (X : C) (i : ℕ) {F G : Sheaf J AddCommGrpCat.{v}} (φ : F ⟶ G) :
-    (cohomologyAtObjectFunctor J X i).map φ =
-      ((cohomologyPresheafFunctor.{w', v, u} J i).map φ).app (op X) := sorry
-
 /-- Objectwise sheaf cohomology with coefficients raised independently of the site universe. -/
 @[stacks 03AY "objectwise cohomology with raised coefficients"]
 abbrev cohomologyOverObject
@@ -81,36 +61,5 @@ abbrev cohomologyOverObject
     [HasExt.{z} (Sheaf J AddCommGrpCat.{max w v})]
     (X : C) (i : ℕ) : AddCommGrpCat.{z} :=
   (cohomologyOverObjectFunctor J X i).obj F
-
-/-- Evaluating `cohomologyOverObjectFunctor` at a sheaf gives the standard objectwise sheaf
-cohomology object `H^i(X, F)`. -/
-@[simp, stacks 03AY "raised objectwise cohomology evaluation"]
-theorem cohomologyOverObjectFunctor_obj
-    [HasSheafify J AddCommGrpCat.{max w v}]
-    [HasExt.{z} (Sheaf J AddCommGrpCat.{max w v})]
-    (X : C) (i : ℕ) (F : Sheaf J AddCommGrpCat.{max w v}) :
-    (cohomologyOverObjectFunctor J X i).obj F =
-      (cohomologyOverPresheafFunctor J (uliftYoneda.{w}.obj X) i).obj F := sorry
-
-/-- The map of `cohomologyOverObjectFunctor` induced by a sheaf morphism is the corresponding
-component of the cohomology presheaf map. -/
-@[simp, stacks 03AY "raised objectwise cohomology map evaluation"]
-theorem cohomologyOverObjectFunctor_map
-    [HasSheafify J AddCommGrpCat.{max w v}]
-    [HasExt.{z} (Sheaf J AddCommGrpCat.{max w v})]
-    (X : C) (i : ℕ) {F G : Sheaf J AddCommGrpCat.{max w v}} (φ : F ⟶ G) :
-    (cohomologyOverObjectFunctor J X i).map φ =
-      ((uliftCohomologyPresheafFunctor J i).map φ).app (op X) := sorry
-
-/-- In the unraised coefficient universe, cohomology over the raised representable agrees with
-mathlib's standard objectwise sheaf cohomology. -/
-@[stacks 03AY "objectwise cohomology compatibility with H'"]
-theorem cohomologyOverObjectFunctor_obj_isomorphic_H'
-    [HasSheafify J AddCommGrpCat.{v}]
-    [HasExt.{z} (Sheaf J AddCommGrpCat.{v})]
-    (X : C) (i : ℕ) (F : Sheaf J AddCommGrpCat.{v}) :
-    IsIsomorphic
-      ((cohomologyOverObjectFunctor.{z, 0, v, u} J X i).obj F)
-      (CategoryTheory.Sheaf.H' F i X) := sorry
 
 end CategoryTheory.Sheaf

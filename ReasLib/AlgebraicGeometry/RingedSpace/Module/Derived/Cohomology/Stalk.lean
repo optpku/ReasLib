@@ -32,26 +32,7 @@ namespace AlgebraicGeometry.RingedSpace.ModuleDerived
 
 variable {X : RingedSpace.{u}}
 
-/-- The stalk at `x` of the degree-`i` cohomology sheaf of `E`, bundled over `𝒪_{X,x}`. -/
-@[stacks 0GT1 "cohomology stalk"]
-abbrev cohomologyStalk (E : ModuleDerived X) (i : ℤ) (x : X) :
-    ModuleCat (X.presheaf.stalk x) :=
-  RingedSpace.stalkModuleCat (cohomologySheaf E i) x
-
-/-- The degree-`i` cohomology stalk of `E` at `x` is finite free over `𝒪_{X,x}`. -/
-abbrev cohomologyStalkFiniteFree (E : ModuleDerived X) (i : ℤ) (x : X) : Prop :=
-  ModuleCat.finiteFree (X.presheaf.stalk x) (cohomologyStalk E i x)
-
 namespace Cohomology
-
-/-- Points where every cohomology stalk of `E` is finite free. -/
-def finiteFreeLocus (E : ModuleDerived X) : Set X :=
-  {x | ∀ i : ℤ, cohomologyStalkFiniteFree E i x}
-
-/-- Membership in the finite-free cohomology locus is the pointwise condition in every degree. -/
-@[simp]
-theorem mem_finiteFreeLocus_iff (E : ModuleDerived X) (x : X) :
-    x ∈ finiteFreeLocus E ↔ ∀ i : ℤ, cohomologyStalkFiniteFree E i x := sorry
 
 end Cohomology
 

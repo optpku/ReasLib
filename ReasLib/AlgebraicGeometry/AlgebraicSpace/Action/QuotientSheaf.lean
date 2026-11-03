@@ -27,17 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupAlgebraicSpace.Action
 
-/-- The quotient sheaf `U/G` associated to an action of a group algebraic space, as the
-quotient sheaf of the corresponding action groupoid pre-relation. -/
-abbrev quotientSheaf {S : Scheme.{u}} {B : AlgebraicSpace S}
-    {G : GroupAlgebraicSpace B} (X : Action G) :
-    Sheaf (Scheme.fppfTopology.over S) (Type (u + 1)) :=
-  (GroupoidAlgebraicSpace.ofAction G X).toPreRelation.quotientSheaf
-
-/-- `Action.quotientSheaf` is the quotient sheaf of the action groupoid pre-relation. -/
-theorem quotientSheaf_eq {S : Scheme.{u}} {B : AlgebraicSpace S}
-    {G : GroupAlgebraicSpace B} (X : Action G) :
-    quotientSheaf X =
-      (GroupoidAlgebraicSpace.ofAction G X).toPreRelation.quotientSheaf := sorry
-
 end AlgebraicGeometry.GroupAlgebraicSpace.Action

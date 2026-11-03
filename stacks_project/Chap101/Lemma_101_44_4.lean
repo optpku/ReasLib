@@ -19,10 +19,4 @@ universe u
 /- Lemma 101.44.4: if `Y ⟶ Z` is smooth and `X ⟶ Z` is a local complete
 intersection morphism, then `f : X ⟶ Y` is a local complete intersection
 morphism. -/
-@[stacks 0CJ6] #check
-  (AlgebraicGeometry.AlgebraicStack.IsLocalCompleteIntersection.of_comp :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-      (f : X ⟶ Y) (g : Y ⟶ Z)
-      [Smooth g] [IsLocalCompleteIntersection (f ≫ g)],
-      IsLocalCompleteIntersection f)
+

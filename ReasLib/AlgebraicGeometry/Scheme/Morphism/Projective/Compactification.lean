@@ -32,41 +32,4 @@ universe u
 
 namespace AlgebraicGeometry.HProjective
 
-/-- Every separated finite-type scheme over a field whose topological Krull dimension is at most
-one admits an open immersion into an H-projective scheme over the field. Its image is dense and
-scheme-theoretically dense, and its complement is a finite set of closed points. -/
-theorem exists_compactification_of_dimension_le_one
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    [Scheme.Hom.FiniteType f] [IsSeparated f] (hdim : topologicalKrullDim X ≤ 1) :
-    ∃ (Xbar : Scheme.{u}) (fbar : Xbar ⟶ Spec (CommRingCat.of k)) (j : X ⟶ Xbar)
-      (hj : IsOpenImmersion j),
-      let U : Xbar.Opens := @Scheme.Hom.opensRange _ _ j hj
-      j ≫ fbar = f ∧
-        HProjective fbar ∧
-        Dense (U : Set Xbar) ∧
-        schemeTheoreticallyDense U ∧
-        Set.Finite ((U : Set Xbar)ᶜ) ∧
-        ∀ x ∈ ((U : Set Xbar)ᶜ), x ∈ closedPoints Xbar := sorry
-
-/-- Every reduced separated finite-type scheme over a field whose topological Krull dimension is
-at most one admits an open immersion into an H-projective scheme over the field. Its image is
-dense and scheme-theoretically dense, its complement is a finite set of closed points, and every
-boundary stalk is a discrete valuation ring. -/
-theorem exists_compactification_with_dvr_boundary_of_dimension_le_one
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    [Scheme.Hom.FiniteType f] [IsSeparated f] [IsReduced X]
-    (hdim : topologicalKrullDim X ≤ 1) :
-    ∃ (Xbar : Scheme.{u}) (fbar : Xbar ⟶ Spec (CommRingCat.of k)) (j : X ⟶ Xbar)
-      (hj : IsOpenImmersion j),
-      let U : Xbar.Opens := @Scheme.Hom.opensRange _ _ j hj
-      j ≫ fbar = f ∧
-        HProjective fbar ∧
-        Dense (U : Set Xbar) ∧
-        schemeTheoreticallyDense U ∧
-        Set.Finite ((U : Set Xbar)ᶜ) ∧
-        ∀ x ∈ ((U : Set Xbar)ᶜ),
-          x ∈ closedPoints Xbar ∧
-            ∃ (_ : IsDomain (Xbar.presheaf.stalk x)),
-              IsDiscreteValuationRing (Xbar.presheaf.stalk x) := sorry
-
 end AlgebraicGeometry.HProjective

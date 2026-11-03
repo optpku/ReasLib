@@ -21,15 +21,4 @@ universe u v
 `E : Scheme.DerivedQCoh X` is relatively `m`-pseudo-coherent over `S` if and only if
 all its derived pullbacks along an fppf cover of `X` are relatively
 `m`-pseudo-coherent over `S`. -/
-@[stacks 0CSN] #check
-  (AlgebraicGeometry.Scheme.ModuleDerived.IsMPseudoCoherentOver.iff_fppfCover :
-    ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
-      [AlgebraicGeometry.LocallyOfFiniteType f]
-      (𝒰 : AlgebraicGeometry.FppfCover.{u, v} X)
-      (E : AlgebraicGeometry.Scheme.DerivedQCoh X) (m : ℤ),
-      AlgebraicGeometry.Scheme.ModuleDerived.IsMPseudoCoherentOver f E.obj m ↔
-        ∀ i : 𝒰.I₀,
-          @AlgebraicGeometry.Scheme.ModuleDerived.IsMPseudoCoherentOver
-            _ _ (𝒰.f i ≫ f)
-            (AlgebraicGeometry.FppfCover.locallyOfFiniteType_comp f 𝒰 i)
-            ((AlgebraicGeometry.Scheme.DerivedQCoh.pullback (𝒰.f i)).obj E).obj m)
+

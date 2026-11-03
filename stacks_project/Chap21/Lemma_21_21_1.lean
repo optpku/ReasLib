@@ -31,14 +31,5 @@ in a site `𝒞`, the inverse image along `Y' ⟶ Y` commutes with the derived d
 `X ⟶ Y`; equivalently, the canonical map
 `Rj_{X/Y,*} ⋙ j_{Y'/Y}^{-1} ⟶ j_{X'/X}^{-1} ⋙ Rj_{X'/Y',*}`
 is an isomorphism. -/
-@[stacks 0EZ0 "cartesian derived base-change isomorphism"]
-#check @CategoryTheory.GrothendieckTopology.Derived.Over.BaseChange.iso
-
-#check @CategoryTheory.GrothendieckTopology.Derived.Over.Pullback.squareIso
-#check @CategoryTheory.GrothendieckTopology.Derived.Over.BaseChange.map
-#check @CategoryTheory.GrothendieckTopology.Derived.Over.BaseChange.map_isMap
-#check @CategoryTheory.GrothendieckTopology.Derived.Over.BaseChange.app
-#check @CategoryTheory.GrothendieckTopology.Derived.Over.BaseChange.app_spec
-#check @CategoryTheory.GrothendieckTopology.Derived.Over.BaseChange.appIso
 
 end

@@ -26,13 +26,4 @@ universe u v
 
 namespace RingHom.HasReducedFibers
 
-/-- Tag `0C21`: a flat map from a reduced Noetherian ring with reduced fibers
-has reduced target. -/
-@[stacks 0C21 "ring-hom formulation"]
-theorem isReduced_of_flat
-    {R : Type u} {S : Type v} [CommRing R] [CommRing S] {f : R →+* S}
-    [IsNoetherianRing R] [IsNoetherianRing S] [IsReduced R]
-    (hflat : f.Flat) (hfiber : f.HasReducedFibers) :
-    IsReduced S := sorry
-
 end RingHom.HasReducedFibers

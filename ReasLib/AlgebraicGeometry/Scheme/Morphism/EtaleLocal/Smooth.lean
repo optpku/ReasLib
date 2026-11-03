@@ -18,9 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.Smooth
 
-/-- Smoothness of scheme morphisms is étale local on the source and target. -/
-instance isEtaleLocalAtSourceAndTarget :
-    AlgebraicGeometry.IsEtaleLocalAtSourceAndTarget
-      (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}) := sorry
-
 end AlgebraicGeometry.Smooth

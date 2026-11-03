@@ -36,18 +36,6 @@ def Unramified (f : R →+* S) : Prop :=
 
 namespace Unramified
 
-/-- The intrinsic ring-hom predicate recovers the canonical algebra-level
-unramified structure induced by the map. -/
-@[stacks 00UU "unramified ring homomorphism"]
-theorem toAlgebra {f : R →+* S} (hf : f.Unramified) :
-    @Algebra.Unramified R _ S _ f.toAlgebra := sorry
-
 end Unramified
-
-/-- The intrinsic ring-hom predicate on an algebra map is equivalent to the
-ambient algebra-level unramified predicate. -/
-@[stacks 00UU "unramified algebra maps"]
-theorem unramified_algebraMap [Algebra R S] :
-    (algebraMap R S).Unramified ↔ Algebra.Unramified R S := sorry
 
 end RingHom

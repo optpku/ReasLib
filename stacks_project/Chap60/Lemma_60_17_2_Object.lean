@@ -30,25 +30,3 @@ private theorem tensorPowerAlgHom_surjective
         (polynomial ⊗ₜ[A] 1) = value
       rw [Algebra.TensorProduct.productMap_apply_tmul, map_one, mul_one, hpolynomial]
 
-/-- The completed envelope of the `(n + 1)`-fold tensor-power presentation as a
-`Cris^∧(C/A)` object. -/
-noncomputable def crystallineDnCrisObject
-    {A : Type u} [CommRing A] (p : ℕ) [Fact (Nat.Prime p)]
-    [Algebra (Localization.AtPrime (Ideal.span ({(p : ℤ)} : Set ℤ))) A]
-    (I : Ideal A) (γ : DividedPowers I) {C : Type u} [CommRing C] [Algebra A C]
-    {ι : Type u} (π : MvPolynomial ι A →ₐ[A] C) (hπ : Function.Surjective π) (n : ℕ)
-    (hIC : Ideal.map (algebraMap A C) I = (⊥ : Ideal C)) (hpnil : IsNilpotent (p : C))
-    (J : Ideal (tensorPowerCarrier A ι n))
-    (hJ : J = RingHom.ker (tensorPowerAlgHom π n).toRingHom)
-    (hIJ : Ideal.map (algebraMap A (tensorPowerCarrier A ι n)) I ≤ J)
-    (E : DividedPowerEnvelope I γ (algebraMap A (tensorPowerCarrier A ι n)) J hIJ)
-    (hE : DividedPowerEnvelope.IsUniversal γ (algebraMap A (tensorPowerCarrier A ι n)) hIJ E)
-    (N : ℕ) (hN : Ideal.span {(p : E.D)} ^ N ≤ E.D.ideal)
-    (γhat : DividedPowers (RingHom.ker
-      (AdicCompletion.toQuotient (Ideal.span {(p : E.D)}) E.D.ideal N hN)))
-    (hγhat : DividedPowers.IsDPMorphism E.D.dividedPowers γhat
-      (algebraMap E.D (AdicCompletion (Ideal.span {(p : E.D)}) E.D))) :
-    CompletedCrisObject p A I γ C (algebraMap A C) hIC hpnil :=
-  envelopeCompletedCrisObject p γ (algebraMap A C) (tensorPowerAlgHom π n).toRingHom
-    (by exact tensorPowerAlgHom_surjective π hπ n) (tensorPowerAlgHom π n).comp_algebraMap
-    hIC hpnil hJ E hE N hN γhat hγhat

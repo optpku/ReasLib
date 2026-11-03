@@ -32,10 +32,6 @@ open AlgebraicGeometry.AlgebraicSpace.ClosedSubspace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.genericPoints_eq_canonical :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    genericPoints X = _root_.genericPoints (Points X))
-
 #check (_root_.genericPoints.equiv :
   ∀ {α : Type u} [TopologicalSpace α] [T0Space α] [QuasiSober α],
     _root_.genericPoints α ≃ irreducibleComponents α)
@@ -45,65 +41,3 @@ universe u
     (T : irreducibleComponents α),
     IsGenericPoint (_root_.genericPoints.ofComponent T).1 (T : Set α))
 
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.instIsQuasiSeparated :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiSeparated X] (Y : ClosedSubspace X),
-    IsQuasiSeparated Y.X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.instIsDecent :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X]
-    (Y : ClosedSubspace X),
-    IsDecent Y.X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.IsIrreducibleComponent :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (Y : ClosedSubspace X) (Z : ClosedSubspace Y.X),
-    Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.isIrreducibleComponent_iff :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (Y : ClosedSubspace X) (Z : ClosedSubspace Y.X),
-    IsIrreducibleComponent Y Z ↔
-      IsIntegral Z.X ∧ Z.pointsSet ∈ irreducibleComponents (Points Y.X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.irreducibleComponent :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (Y : ClosedSubspace X) [IsDecent Y.X] (η : genericPoints Y.X),
-    ClosedSubspace Y.X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.irreducibleComponent_spec :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (Y : ClosedSubspace X) [IsDecent Y.X] (η : genericPoints Y.X),
-    IsIntegral (irreducibleComponent Y η).X ∧
-      IsIrreducibleComponent Y (irreducibleComponent Y η))
-
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.pointsSet_irreducibleComponent :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (Y : ClosedSubspace X) [IsDecent Y.X] (η : genericPoints Y.X),
-    (irreducibleComponent Y η).pointsSet = closure {η.1})
-
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.genericPoint :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {Y : ClosedSubspace X} [IsDecent Y.X] (Z : ClosedSubspace Y.X)
-    [IsIntegral Z.X],
-    Points Y.X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.isGenericPoint_genericPoint :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {Y : ClosedSubspace X} [IsDecent Y.X] (Z : ClosedSubspace Y.X)
-    [IsIntegral Z.X],
-    IsGenericPoint (genericPoint Z) Z.pointsSet)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.mem_genericPoints_genericPoint :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {Y : ClosedSubspace X} [IsDecent Y.X] (Z : ClosedSubspace Y.X)
-    [IsIntegral Z.X] (hZ : IsIrreducibleComponent Y Z),
-    genericPoint Z ∈ genericPoints Y.X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.existsUnique_hom_irreducibleComponent :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (Y : ClosedSubspace X) [IsDecent Y.X] (η : genericPoints Y.X)
-    (Z' : ClosedSubspace Y.X) [IsIntegral Z'.X]
-    (h : Z'.pointsSet = (irreducibleComponent Y η).pointsSet),
-    ∃! g : Z'.X ⟶ (irreducibleComponent Y η).X,
-      g ≫ (irreducibleComponent Y η).ι = Z'.ι)

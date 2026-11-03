@@ -22,12 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules.Invertible
 
-/-- A section of an invertible module on a locally Noetherian scheme is regular exactly when it
-is nonvanishing at every associated point of the scheme. -/
-theorem isRegularSection_iff_associatedPoints_subset_sectionNonvanishingLocus
-    {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (ℒ : X.Modules) [Scheme.Modules.Invertible ℒ] (s : ℒ.sections) :
-    RingedSpace.IsRegularSection ℒ s ↔
-      X.associatedPoints ⊆ RingedSpace.sectionNonvanishingLocus X.toRingedSpace ℒ s := sorry
-
 end AlgebraicGeometry.Scheme.Modules.Invertible

@@ -51,34 +51,8 @@ def y : CoordinateRing :=
 def z : CoordinateRing :=
   Ideal.Quotient.mk ideal (X 2)
 
-/-- The coordinate equation `x ^ 3 + y ^ 3 + z ^ 3 + x ^ 4 + y ^ 4 + z ^ 4 = 0`
-in `CoordinateRing`. -/
-theorem x_pow_add_y_pow_add_z_pow :
-    x ^ 3 + y ^ 3 + z ^ 3 + x ^ 4 + y ^ 4 + z ^ 4 = 0 := sorry
-
 /-- The origin ideal `(x, y, z)` of the unique singular point `(0, 0, 0)`. -/
 def originIdeal : Ideal CoordinateRing :=
   Ideal.span {x, y, z}
-
-/-- The origin ideal is a maximal ideal. -/
-instance instIsMaximal_originIdeal : originIdeal.IsMaximal := sorry
-
-/-- The local ring `A = O_{X,(0,0,0)}` of the cubic-quartic surface at the origin. -/
-abbrev localRing : Type :=
-  Localization.AtPrime originIdeal
-
-/-- `localRing` is excellent. -/
-instance instIsExcellentRing_localRing : IsExcellentRing localRing := sorry
-
-/-- `localRing` is a domain. -/
-instance instIsDomain_localRing : IsDomain localRing := sorry
-
-/-- `localRing` has Krull dimension `2`. -/
-theorem localRing_ringKrullDim : ringKrullDim localRing = 2 := sorry
-
-/-- `localRing` is an excellent 2-dimensional Noetherian local ring. -/
-theorem localRing_spec :
-    IsExcellentRing localRing ∧ IsNoetherianRing localRing ∧ IsLocalRing localRing ∧
-      ringKrullDim localRing = 2 := sorry
 
 end AlgebraicGeometry.CubicQuarticSurface

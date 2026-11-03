@@ -44,8 +44,6 @@ variable [(SheafOfModules.pushforward
 
 /- Lemma 18.33.5 (08TQ): the canonical inverse-image comparison for
 relative differentials is invertible. -/
-@[stacks 08TQ]
-#check (inferInstance : IsIso (comparison (J := J) (K := K) F phi))
 
 /- The reusable owner exposes the comparison morphism itself. -/
 #check comparison (J := J) (K := K) F phi

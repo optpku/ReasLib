@@ -28,20 +28,6 @@ universe u
   ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U X : Over B},
     PreRelation U → (U ⟶ X) → Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.isSetTheoreticallyInvariant_iff :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U X : Over B}
-    (P : PreRelation U) (f : U ⟶ X),
-    PreRelation.IsSetTheoreticallyInvariant P f ↔
-      ∀ (kbar : GeometricPoint B) (r : Over.mk kbar.hom ⟶ P.left),
-        r ≫ P.s ≫ f = r ≫ P.t ≫ f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.isSetTheoreticallyInvariant_pointRel :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U X : Over B}
-    {P : PreRelation U} {f : U ⟶ X},
-    PreRelation.IsSetTheoreticallyInvariant P f →
-      ∀ {kbar : GeometricPoint B} {x y : Over.mk kbar.hom ⟶ U},
-        P.pointRel (Over.mk kbar.hom) x y → x ≫ f = y ≫ f)
-
 #check (AlgebraicGeometry.AlgebraicSpace.PreRelation.SeparatesOrbits :
   ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U X : Over B},
     PreRelation U → (U ⟶ X) → Prop)
@@ -54,18 +40,3 @@ universe u
         x ≫ f = y ≫ f → PreRelation.orbitEquivalent P kbar x y) →
       PreRelation.SeparatesOrbits P f)
 
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.separatesOrbits_iff :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U X : Over B}
-    (P : PreRelation U) (f : U ⟶ X),
-    PreRelation.SeparatesOrbits P f ↔
-      PreRelation.IsSetTheoreticallyInvariant P f ∧
-        ∀ (kbar : GeometricPoint B) (x y : Over.mk kbar.hom ⟶ U),
-          x ≫ f = y ≫ f → PreRelation.orbitEquivalent P kbar x y)
-
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.separatesOrbits_spec :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U X : Over B}
-    {P : PreRelation U} {f : U ⟶ X},
-    PreRelation.SeparatesOrbits P f →
-      PreRelation.IsSetTheoreticallyInvariant P f ∧
-        ∀ (kbar : GeometricPoint B) (x y : Over.mk kbar.hom ⟶ U),
-          x ≫ f = y ≫ f → y ∈ PreRelation.orbit P kbar x)

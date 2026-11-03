@@ -24,9 +24,3 @@ product of `X` over `S`, i.e. the Čech nerve of `f`. -/
 @[stacks 024A] #check (AlgebraicGeometry.Scheme.Hom.simplicialScheme :
   ∀ {X S : Scheme.{u}}, (X ⟶ S) → SimplicialObject Scheme.{u})
 
-#check Arrow.cechNerve.degreeZero.iso (Arrow.mk f)
-#check Arrow.cechNerve.degreeOne.face_zero_iso_hom (Arrow.mk f)
-#check Arrow.cechNerve.degreeOne.face_one_iso_hom (Arrow.mk f)
-#check Arrow.cechNerve.degreeOne.diagonal (Arrow.mk f)
-#check Arrow.cechNerve.degreeOne.diagonal_fst (Arrow.mk f)
-#check Arrow.cechNerve.degreeOne.diagonal_snd (Arrow.mk f)

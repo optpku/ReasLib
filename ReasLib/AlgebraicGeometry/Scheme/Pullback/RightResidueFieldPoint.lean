@@ -100,32 +100,10 @@ theorem point_snd : pullback.snd f g (point f g x y hxy) = y :=
   SelectedResidue.point_snd f g x y (residueHom f g x y hxy)
     (residueHom_square f g x y hxy)
 
-/-- The selected-residue equivalence, with its original forward and inverse maps. -/
-def residueEquiv : (pullback f g).residueField (point f g x y hxy) ≃+*
-    X.residueField x :=
-  SelectedResidue.residueEquiv f g x y (residueHom f g x y hxy)
-    (residueHom_square f g x y hxy)
-
-/-- The inverse is the canonical first-projection residue map with its point transport. -/
-@[simp]
-theorem residueEquiv_symm_toRingHom :
-    (residueEquiv f g x y hxy).symm.toRingHom =
-      ((X.residueFieldCongr (point_fst f g x y hxy)).inv ≫
-        (pullback.fst f g).residueFieldMap (point f g x y hxy)).hom :=
-  SelectedResidue.residueEquiv_symm_toRingHom f g x y (residueHom f g x y hxy)
-    (residueHom_square f g x y hxy)
-
 /-- The canonical second-projection residue map at the supplied point. -/
 def canonicalMap : Y.residueField y →+*
     (pullback f g).residueField (point f g x y hxy) :=
   SelectedResidue.canonicalMap f g x y (residueHom f g x y hxy)
-    (residueHom_square f g x y hxy)
-
-/-- The residue equivalence sends the second canonical map to the extracted homomorphism. -/
-theorem canonical_map_commutes :
-    (residueEquiv f g x y hxy).toRingHom.comp (canonicalMap f g x y hxy) =
-      residueHom f g x y hxy :=
-  SelectedResidue.canonical_map_commutes f g x y (residueHom f g x y hxy)
     (residueHom_square f g x y hxy)
 
 end AlgebraicGeometry.Scheme.Pullback.RightResidueFieldPoint

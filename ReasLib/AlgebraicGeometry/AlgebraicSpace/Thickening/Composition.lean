@@ -24,17 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A composite of thickenings of algebraic spaces over a scheme is a thickening. -/
-instance IsThickening.comp {S : Scheme.{u}} {X X' X'' : AlgebraicSpace S}
-    (i : X ⟶ X') (i' : X' ⟶ X'') [IsThickening i] [IsThickening i'] :
-    IsThickening (i ≫ i') :=
-  sorry
-
-/-- Thickenings of algebraic spaces over `S` are stable under composition as a morphism
-property. -/
-instance isThickening_isStableUnderComposition {S : Scheme.{u}} :
-    MorphismProperty.IsStableUnderComposition
-      (@IsThickening S : MorphismProperty (AlgebraicSpace S)) where
-  comp_mem i i' _ _ := IsThickening.comp i i'
-
 end AlgebraicGeometry.AlgebraicSpace

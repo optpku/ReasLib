@@ -46,22 +46,6 @@ abbrev Family
 variable {N : Type v}
 variable [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
 
-/-- A degreewise map of exterior-power terms intertwines two differential families. -/
-@[stacks 07HY]
-def Descends (f : M →ₗ[S] N) (δM : Family R S M) (δN : Family R S N) : Prop :=
-  ∀ p : ℕ,
-    (δN p).comp (exteriorPower.form.mapRestrictScalars R f p) =
-      (exteriorPower.form.mapRestrictScalars R f (p + 1)).comp (δM p)
-
-/-- A differential family maps the kernel of every component of an induced exterior-form map
-into the kernel in the next degree. -/
-@[stacks 07HY]
-def PreservesKernel (f : M →ₗ[S] N) (δ : Family R S M) : Prop :=
-  ∀ p : ℕ,
-    exteriorPower.form.ker (exteriorPower.form.mapRestrictScalars R f p) ≤
-      exteriorPower.form.ker
-        ((exteriorPower.form.mapRestrictScalars R f (p + 1)).comp (δ p))
-
 /-- The exact `p`-form `D b₁ ∧ ... ∧ D bₚ` associated to a derivation.  In degree zero this is
 the unit of `S`. -/
 @[stacks 0FKG]
@@ -95,23 +79,6 @@ def SatisfiesFormula.ofBasic {D : Derivation R S M} {δ : Family R S M}
 
 namespace SatisfiesFormula
 
-/-- The degree-zero differential of a family satisfying the de Rham formula is the derivation. -/
-theorem degree_zero {D : Derivation R S M} {δ : Family R S M}
-    (hδ : SatisfiesFormula D δ) :
-    δ 0 = D.toLinearMap := sorry
-
-/-- The degree-one specialization of the uniform basic-form rule. -/
-theorem degree_one {D : Derivation R S M} {δ : Family R S M}
-    (hδ : SatisfiesFormula D δ) (f₀ f₁ : S) :
-    δ 1 (f₀ • D f₁) =
-      exteriorPower.ιMulti S 2 (Fin.cases (D f₀) fun _ ↦ D f₁) := sorry
-
-/-- The positive higher-degree specialization of the uniform basic-form rule. -/
-theorem higher {D : Derivation R S M} {δ : Family R S M}
-    (hδ : SatisfiesFormula D δ) (p : ℕ) (f₀ : S) (fs : Fin (p + 2) → S) :
-    δ (p + 2) (f₀ • exteriorPower.ιMulti S (p + 2) (fun i ↦ D (fs i))) =
-      exteriorPower.ιMulti S (p + 3) (Fin.cases (D f₀) fun i ↦ D (fs i)) := sorry
-
 end SatisfiesFormula
 
 /-- Consecutive maps in a degree-raising exterior-power family compose to zero. -/
@@ -134,38 +101,6 @@ def IsDifferential.ofFormula {D : Derivation R S M} {δ : Family R S M}
     IsDifferential D δ :=
   { formula := hformula
     square_zero := hsquare_zero }
-
-/-- The differential predicate is equivalent to its formula and square-zero conditions. -/
-theorem isDifferential_iff {D : Derivation R S M} {δ : Family R S M} :
-    IsDifferential D δ ↔ SatisfiesFormula D δ ∧ SquaresToZero δ := sorry
-
-/-- The degree-`p` map of an exterior-power family is an order-one differential operator over
-`S`, with the scalar-tower actions on its source and target form terms fixed canonically. -/
-@[stacks 0G34]
-def IsOrderOne (δ : Family R S M) (p : ℕ) : Prop :=
-  -- Local instance justification (defeq pin): preserve the caller's degree-dependent scalar action.
-  letI : Module R (exteriorPower.form S M p) :=
-    exteriorPower.form.moduleOfScalarTower (A := R) (B := S) (M := M) p
-  -- Local instance justification (defeq pin): preserve the caller's degree-dependent scalar action.
-  letI : Module R (exteriorPower.form S M (p + 1)) :=
-    exteriorPower.form.moduleOfScalarTower (A := R) (B := S) (M := M) (p + 1)
-  -- Local instance justification (defeq pin): preserve the canonical scalar-tower witness for the fixed action.
-  letI : SMulCommClass S R (exteriorPower.form S M p) :=
-    exteriorPower.form.smulCommClass_moduleOfScalarTower (A := R) (B := S) (M := M) p
-  -- Local instance justification (defeq pin): preserve the canonical scalar-tower witness for the fixed action.
-  letI : SMulCommClass S R (exteriorPower.form S M (p + 1)) :=
-    exteriorPower.form.smulCommClass_moduleOfScalarTower (A := R) (B := S) (M := M) (p + 1)
-  (δ p).IsDifferentialOperatorOfOrder S 1
-
-/-- If a derivation spans its target module, then every member of an
-exterior-power family satisfying the de Rham formulas is a differential operator of order at most
-one.  The square-zero relation is intentionally not required. -/
-@[stacks 0G34]
-theorem isOrderOne {D : Derivation R S M} {δ : Family R S M}
-    (hδ : SatisfiesFormula D δ)
-    (hspan : Submodule.span S (Set.range D) = ⊤)
-    (p : ℕ) :
-    IsOrderOne δ p := sorry
 
 end
 

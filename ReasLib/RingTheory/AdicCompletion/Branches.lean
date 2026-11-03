@@ -36,12 +36,6 @@ variable {Ahat : Type w} [CommRing Ahat]
 variable [Algebra (AdicCompletion (maximalIdeal A) A) Ahat]
 variable [IsHenselizationOf (AdicCompletion (maximalIdeal A) A) Ahat]
 
-/-- Maximal-ideal completion preserves the branch number of a one-dimensional
-Noetherian local ring. -/
-@[stacks 0C2D "branches of a one-dimensional local ring and its completion"]
-theorem eq_completion_of_ringKrullDim_eq_one (hdim : ringKrullDim A = 1) :
-    branchNumber A Ah =
-      branchNumber (AdicCompletion (maximalIdeal A) A) Ahat := sorry
 -- Proof strategy: combine `BranchNumber.le_completion` with the dimension-one description of
 -- completion minimal primes from `exists_minimalPrime_of_completion_quotient_dimension_one`,
 -- and conclude by antisymmetry of the two cardinal bounds.
@@ -57,12 +51,6 @@ variable {Ahatsh : Type w} [CommRing Ahatsh]
 variable [Algebra (AdicCompletion (maximalIdeal A) A) Ahatsh]
 variable [IsStrictHenselizationOf (AdicCompletion (maximalIdeal A) A) Ahatsh]
 
-/-- Maximal-ideal completion preserves the geometric branch number of a
-one-dimensional Noetherian local ring. -/
-@[stacks 0C2D "geometric branches of a one-dimensional local ring and its completion"]
-theorem eq_completion_of_ringKrullDim_eq_one (hdim : ringKrullDim A = 1) :
-    geometricBranchNumber A Ash =
-      geometricBranchNumber (AdicCompletion (maximalIdeal A) A) Ahatsh := sorry
 -- Proof strategy: apply the ordinary branch-number equality to the chosen strict
 -- henselizations and rewrite both sides by the definition of geometric branch number.
 

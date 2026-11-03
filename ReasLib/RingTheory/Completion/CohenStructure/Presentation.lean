@@ -30,20 +30,4 @@ open IsLocalRing
 
 namespace IsCompleteLocalRing
 
-/-- Lemma 10.160.11 (032D): a Noetherian complete local domain contains a finite regular
-complete-local subring inducing an isomorphism on residue fields, and that subring is a
-finite-variable power-series ring over either its residue field or a Cohen ring. -/
-@[stacks 032D "power-series Cohen subring"]
-theorem exists_powerSeries_cohenSubring
-    {R : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R]
-    [IsCompleteLocalRing R] :
-    ∃ (R₀ : Subring R) (_ : IsCompleteLocalRing R₀) (_ : IsRegularLocalRing R₀)
-      (_ : IsLocalHom (R₀.subtype : R₀ →+* R))
-      (_ : Function.Bijective (ResidueField.map (R₀.subtype : R₀ →+* R)))
-      (_ : Module.Finite R₀ R),
-      ∃ d : ℕ,
-        Nonempty (MvPowerSeries (Fin d) (ResidueField R₀) ≃+* R₀) ∨
-        ∃ (Λ : Type u) (_ : CommRing Λ) (_ : IsCohenRing Λ),
-          Nonempty (MvPowerSeries (Fin d) Λ ≃+* R₀) := sorry
-
 end IsCompleteLocalRing

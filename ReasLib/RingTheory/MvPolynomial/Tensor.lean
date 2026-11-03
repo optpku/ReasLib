@@ -49,24 +49,6 @@ noncomputable def scalarRTensor (R : Type u) (N : Type v) (σ : Type*)
         (LinearEquiv.refl R N)).trans
         (TensorProduct.finsuppScalarLeft R N (σ →₀ ℕ))
 
-/-- Stacks `061P`: the coefficient coordinate of a pure polynomial tensor is scalar multiplication
-by the corresponding polynomial coefficient. -/
-@[simp, stacks 061P "polynomial tensor coefficient formula"]
-theorem scalarRTensor_apply_tmul_apply (p : MvPolynomial σ R) (n : N)
-    (e : σ →₀ ℕ) :
-    scalarRTensor R N σ (p ⊗ₜ[R] n) e = p.coeff e • n := sorry
-
-/-- Stacks `061P`: the inverse coefficient coordinate of a single-support family is the
-corresponding unit-coefficient monomial tensor. -/
-@[stacks 061P "inverse polynomial tensor coefficient formula"]
-theorem scalarRTensor_symm_apply_single (e : σ →₀ ℕ) (n : N) :
-    (scalarRTensor R N σ).symm (Finsupp.single e n) =
-      MvPolynomial.monomial e (1 : R) ⊗ₜ[R] n := sorry
-
-/-- Stacks `061P`: the coefficient expansion is injective. -/
-@[stacks 061P "injectivity of polynomial tensor coefficient expansion"]
-theorem scalarRTensor_injective : Function.Injective (scalarRTensor R N σ) := sorry
-
 end MvPolynomial
 
 namespace TensorProduct
@@ -80,14 +62,6 @@ The finite-support normal form below is stated in the tensor orientation used by
 graded constructions (`N ⊗ MvPolynomial`).  The coefficient family is concrete `Finsupp` data;
 the existence proposition does not choose a second tensor carrier.
 -/
-
-/-- Stacks `061P`: every tensor with a multivariable polynomial factor is a finite sum of
-unit-coefficient monomial pure tensors. -/
-@[stacks 061P "finite monomial expansion of a polynomial tensor"]
-theorem exists_sum_tmul_monomial
-    (z : N ⊗[R] MvPolynomial σ R) :
-    ∃ coeffs : (σ →₀ ℕ) →₀ N,
-      z = coeffs.sum fun e n ↦ n ⊗ₜ[R] MvPolynomial.monomial e (1 : R) := sorry
 
 end TensorProduct
 

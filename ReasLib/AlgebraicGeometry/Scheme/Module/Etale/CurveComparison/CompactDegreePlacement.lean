@@ -38,17 +38,4 @@ theorem curveDegree_two : curveDegreeEmbedding.f 2 = 0 := rfl
 variable (Λ G : Type u) [CommRing Λ] [Finite Λ]
 variable [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- Actual zero extension of the closed-coinvariant chain at the source's
-curve degrees. The finite input must already carry the actual inverse Tate
-twist; no untwisted coefficient is silently identified with it here. -/
-def curveHomologyComplex {M : CategoryTheory.Action.ModuleCat.DiscreteModuleCat Λ G}
-    (I : InjectiveResolution M) : CochainComplex (CompactModule Λ) ℤ :=
-  (coinvariantChain Λ G I).extend curveDegreeEmbedding
-
-/-- Canonical comparison of homology for the explicit degree embedding. -/
-def curveHomologyDegreeIso {M : CategoryTheory.Action.ModuleCat.DiscreteModuleCat Λ G}
-    (I : InjectiveResolution M) (i : ℕ) :
-    (curveHomologyComplex Λ G I).homology (2 - (i : ℤ)) ≅ homology Λ G I i :=
-  (coinvariantChain Λ G I).extendHomologyIso curveDegreeEmbedding rfl
-
 end CompactRepresentation

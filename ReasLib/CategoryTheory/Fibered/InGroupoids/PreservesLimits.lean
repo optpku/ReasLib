@@ -30,15 +30,4 @@ open scoped BasedFunctor
 variable {C : Type u} [Category.{v} C]
 variable {X : BasedCategory.{vX, uX} C} {Y : BasedCategory.{vY, uY} C}
 
-/-- A based functor between categories fibred in groupoids preserves pullbacks. -/
-instance preservesPullbacksInGroupoids (F : X ⥤ᵇ Y)
-    [Functor.IsFibered.InGroupoids X.p] [Functor.IsFibered.InGroupoids Y.p] :
-    PreservesLimitsOfShape WalkingCospan F.toFunctor := sorry
-
-/-- A faithful based functor between categories fibred in groupoids preserves equalizers. -/
-instance preservesEqualizersInGroupoids (F : X ⥤ᵇ Y)
-    [Functor.IsFibered.InGroupoids X.p] [Functor.IsFibered.InGroupoids Y.p]
-    [Functor.Faithful F.toFunctor] :
-    PreservesLimitsOfShape WalkingParallelPair F.toFunctor := sorry
-
 end CategoryTheory.BasedFunctor

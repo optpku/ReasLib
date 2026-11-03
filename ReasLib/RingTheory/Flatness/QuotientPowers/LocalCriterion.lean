@@ -37,21 +37,4 @@ variable [IsNoetherianRing R] [IsNoetherianRing S]
 variable [AddCommGroup M] [Module S M] [Module R M] [IsScalarTower R S M]
 variable [Module.Finite S M]
 
-/-- If all positive ideal-power quotients are flat, the localization at a prime containing the
-extended ideal is flat over the original base ring. -/
-@[stacks 0523 "local quotient-power criterion at a prime"]
-theorem atPrime
-    (I : Ideal R) (q : PrimeSpectrum S)
-    (hq : I.map (algebraMap R S) ≤ q.asIdeal)
-    (hflat : Module.Flat.QuotientPowers (M := M) I) :
-    Module.Flat R (LocalizedModule.AtPrime q.asIdeal M) := sorry
-
-/-- Over a local target ring, ideal-power quotient flatness implies flatness of the whole module. -/
-@[stacks 0523 "local quotient-power criterion"]
-theorem of_isLocalRing
-    [IsLocalRing S] (I : Ideal R)
-    (hI : I.map (algebraMap R S) ≤ IsLocalRing.maximalIdeal S)
-    (hflat : Module.Flat.QuotientPowers (M := M) I) :
-    Module.Flat R M := sorry
-
 end Module.Flat.QuotientPowers

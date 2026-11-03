@@ -23,6 +23,4 @@ variable (𝒜 : ℕ → Submodule ℤ A) [GradedAlgebra 𝒜]
 variable (ℳ : ℤ → Submodule ℤ M) [SetLike.GradedSMul 𝒜 ℳ]
 
 /- 27.9.0.1: the canonical degree-zero map is the actual fraction section construction. -/
-@[stacks 0AG1] #check
-  ((Proj.AssociatedModule.degreeZeroToGlobalSections 𝒜 ℳ).toAddMonoidHom :
-    ℳ 0 →+ Γ(Proj.AssociatedModule.sheaf 𝒜 ℳ, ⊤))
+

@@ -29,37 +29,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 namespace PreRelation
 
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.isSetTheoreticallyInvariant_of_isInvariant :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U X : Over B}
-    (P : PreRelation U) {φ : U ⟶ X},
-    P.IsInvariantHom φ → P.IsSetTheoreticallyInvariant φ)
-
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.IsOrbitSpace :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U X : Over B},
-    PreRelation U → (U ⟶ X) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.isOrbitSpace_iff :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U X : Over B}
-    (P : PreRelation U) (φ : U ⟶ X),
-    IsOrbitSpace P φ ↔
-      P.IsInvariantHom φ ∧ P.SeparatesOrbits φ ∧ Surjective φ.left)
-
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.IsOrbitSpace.instIdDiag :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (U : Over B),
-    (ofHom (CategoryTheory.Limits.diag U : U ⟶ U ⨯ U)).IsOrbitSpace (𝟙 U))
-
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.IsOrbitSpace.surjective_left :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U X : Over B}
-    (P : PreRelation U) (φ : U ⟶ X) [h : P.IsOrbitSpace φ], Surjective φ.left)
-
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.IsOrbitSpace.spec :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U X : Over B}
-    (P : PreRelation U) (φ : U ⟶ X) [P.IsOrbitSpace φ],
-    P.IsInvariantHom φ ∧
-      P.IsSetTheoreticallyInvariant φ ∧
-        (∀ (kbar : GeometricPoint B) (x y : Over.mk kbar.hom ⟶ U),
-          x ≫ φ = y ≫ φ → P.orbitEquivalent kbar x y) ∧
-        Surjective φ.left)
-
 end PreRelation
 end AlgebraicGeometry.AlgebraicSpace

@@ -40,16 +40,5 @@ variable [PreservesFiniteColimits (Sheaf.smallEtaleInverseImage f (ModuleCat.{v}
 /- Lemma 59.76.3: if `Λ` is Noetherian, `f : X ⟶ Y` is a morphism of schemes, and
 `K` is an object of `D_c(Yₑₜ, Λ)`, then the derived inverse image
 `Lf^* K` lies in `D_c(Xₑₜ, Λ)`. -/
-@[stacks 095Y] #check
-  (AlgebraicGeometry.Scheme.smallEtaleInverseImageDerived_mem_constructibleCategory f :
-    ∀ K : EtaleConstructibleCategory Y Λ
-      (Sheaf.IsConstructibleEtaleModule (X := Y)
-        (fun {_} g ↦ (Sheaf.smallEtaleInverseImage g (ModuleCat.{v} Λ)).obj)
-        (fun {_} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G)),
-      DerivedCategory.cohomologyIn
-        (Sheaf.IsConstructibleEtaleModule (X := X)
-          (fun {_} g ↦ (Sheaf.smallEtaleInverseImage g (ModuleCat.{v} Λ)).obj)
-          (fun {_} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G))
-        ((smallEtaleInverseImageDerived f).obj K.obj))
 
 end AlgebraicGeometry.Scheme

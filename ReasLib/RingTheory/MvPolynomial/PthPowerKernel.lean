@@ -50,9 +50,4 @@ theorem quotient_relation_eq_zero {k : Type u} [CommRing k] (p : ℕ) (α : k) :
   rw [Ideal.Quotient.eq_zero_iff_mem]
   exact Ideal.subset_span (by simp)
 
-/-- If `α` is not a p-th power, the coordinate ring of the homogeneous kernel is a domain. -/
-theorem isDomain (p : ℕ) [Fact p.Prime] {k : Type u} [Field k] [CharP k p]
-    (α : k) (hα : α ∉ Set.range (fun β : k ↦ β ^ p)) :
-    IsDomain (Ring p α) := sorry
-
 end MvPolynomial.PthPowerKernel

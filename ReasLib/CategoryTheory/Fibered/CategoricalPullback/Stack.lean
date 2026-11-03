@@ -44,24 +44,6 @@ variable {C : Type uC} {D : Type uD} {S : Type uS}
 variable [Category.{vC} C] [Category.{vD} D] [Category.{vS} S]
 variable {J : GrothendieckTopology C} {K : GrothendieckTopology D}
 
-/-- Lemma 8.12.2 (tag 04WC): if `u` is continuous and preserves pullbacks, then base change
-along `u` carries a stack over `(D, K)` to a stack over `(C, J)`. -/
-@[stacks 04WC "projection-level stack pullback closure"]
-theorem isStackOnSite
-    (u : C ⥤ D) (p : S ⥤ D) [u.IsContinuous J K]
-    [HasPullbacks C] [PreservesLimitsOfShape WalkingCospan u]
-    [IsStack.OnSite K p] :
-    IsStack.OnSite J (π₁ u p) := sorry
-
-/-- Lemma 8.12.3 (tag 04WD): under the same site hypotheses, base change along `u` carries a
-stack in groupoids over `(D, K)` to a stack in groupoids over `(C, J)`. -/
-@[stacks 04WD]
-theorem isStackInGroupoids
-    (u : C ⥤ D) (p : S ⥤ D) [u.IsContinuous J K]
-    [HasPullbacks C] [PreservesLimitsOfShape WalkingCospan u]
-    [IsStack.InGroupoids K p] :
-    IsStack.InGroupoids J (π₁ u p) := sorry
-
 end Left
 
 end Limits.CategoricalPullback

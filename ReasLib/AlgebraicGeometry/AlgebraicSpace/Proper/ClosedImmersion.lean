@@ -26,12 +26,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace Proper
 
-/-- A closed immersion of algebraic spaces is a proper morphism. -/
-@[stacks 04XZ]
-instance of_isClosedImmersion {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [IsClosedImmersion f] : Proper f :=
-  sorry
-
 end Proper
 
 end AlgebraicGeometry.AlgebraicSpace

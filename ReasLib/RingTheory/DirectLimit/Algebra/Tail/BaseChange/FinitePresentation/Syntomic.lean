@@ -38,18 +38,4 @@ variable [Algebra (G i0) B] [Algebra (G i0) C]
 
 local notation "G∞" => Ring.DirectLimit G (fun i j h ↦ f i j h)
 
-/-- Stacks tag `0C33` (2): syntomicity of the base change to the full direct
-limit is witnessed on a cofinal tail. -/
-@[stacks 0C33 "syntomic tail base-change descent"]
-theorem exists_stage
-    (φ : B →ₐ[G i0] C)
-    (hfinitePresentation : φ.FinitePresentation)
-    (hsyntomic :
-      letI : Algebra (G i0) G∞ := Ring.DirectLimit.Algebra.stageAlgebra f i0
-      RingHom.Syntomic (Algebra.TensorProduct.map φ (AlgHom.id (G i0) G∞)).toRingHom) :
-    ∃ j : Set.Ici i0,
-      letI : Algebra (G i0) (G j.1) := Ring.DirectLimit.Algebra.Tail.stageAlgebra f i0 j
-      RingHom.Syntomic
-        (Algebra.TensorProduct.map φ (AlgHom.id (G i0) (G j.1))).toRingHom := sorry
-
 end Ring.DirectLimit.Algebra.Tail.BaseChange.FinitePresentation.Syntomic

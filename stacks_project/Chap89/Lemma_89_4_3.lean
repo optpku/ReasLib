@@ -27,14 +27,4 @@ quasi-coherent sheaf of ideals such that `𝒪_X / I` is supported on `T`. Then 
 exists a sequence `X_m ⟶ ⋯ ⟶ X_0 = X` of blowups at closed points lying over `T`
 such that the inverse-image ideal `I.pullback s.toSource` is an invertible ideal
 sheaf. -/
-@[stacks 0BHG] #check
-  (AlgebraicGeometry.AlgebraicSpace.existsInvertibleIdealAfterPointBlowups :
-    ∀ {S : Scheme.{u}}
-    (X : AlgebraicSpace S) [IsNoetherian X] (T : Set (Points X))
-    (hT_finite : T.Finite) (hT_closed : T ⊆ closedPoints (Points X))
-    (hT_regular : ∀ x, x ∈ T → RegularAt X x)
-    (hT_dimension : ∀ x, x ∈ T → localRingDimAt x = 2)
-    (I : IdealSubobject X) [IsQuasiCoherent I]
-    (hI_support : (ClosedSubspace.ofQuasiCoherentIdeal I).pointsSet ⊆ T),
-    ∃ (Xn : AlgebraicSpace S) (s : PointBlowupSequence X Xn),
-      s.EveryCenterOver T ∧ isInvertibleObject (I.pullback s.toSource).toModule)
+

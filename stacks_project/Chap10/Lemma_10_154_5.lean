@@ -20,8 +20,4 @@ ind-etale ring-map API.
 -/
 
 /- Lemma 10.154.5, tag `08HS`: the canonical common-base comparison is ind-etale. -/
-@[stacks 08HS]
-#check @RingHom.IndEtale.of_comp
 
-@[stacks 08HS "common-base comparison"]
-#check @RingHom.IndEtale.Raw.of_over_common_base

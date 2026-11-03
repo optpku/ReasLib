@@ -44,34 +44,6 @@ noncomputable def cofork [HasParallelPairCocones I]
     {X Y : I} (f g : X ⟶ Y) : Cofork f g :=
   Classical.choice (HasParallelPairCocones.nonempty f g)
 
-/-- Construct the parallel-pair-cocone property from the explicit equalizing-arrow condition. -/
-theorem of
-    (h : ∀ ⦃X Y : I⦄ (f g : X ⟶ Y),
-      ∃ (Z : I) (q : Y ⟶ Z), f ≫ q = g ≫ q) :
-    HasParallelPairCocones I := sorry
-
 end HasParallelPairCocones
-
-/-- Every parallel pair has an explicit postcomposition equalizer. -/
-theorem HasParallelPairCocones.exists [HasParallelPairCocones I]
-    {X Y : I} (f g : X ⟶ Y) :
-    ∃ (Z : I) (q : Y ⟶ Z), f ≫ q = g ≫ q := sorry
-
-/-- The class unfolds to the explicit postcomposition-equalizer condition. -/
-@[stacks 002X "parallel-pair cocone criterion"]
-theorem hasParallelPairCocones_iff :
-    HasParallelPairCocones I ↔
-      ∀ ⦃X Y : I⦄ (f g : X ⟶ Y),
-        ∃ (Z : I) (h : Y ⟶ Z), f ≫ h = g ≫ h := sorry
-
-/-- A filtered-or-empty category has cocones on all parallel pairs. -/
-instance (priority := 100) hasParallelPairCocones_of_isFilteredOrEmpty
-    [IsFilteredOrEmpty I] :
-    HasParallelPairCocones I := sorry
-
-/-- A category with coequalizers has cocones on all parallel pairs. -/
-instance (priority := 100) hasParallelPairCocones_of_hasCoequalizers
-    [HasCoequalizers I] :
-    HasParallelPairCocones I := sorry
 
 end CategoryTheory

@@ -29,12 +29,8 @@ predicate where that is the actual sheaf-theoretic notion. -/
 
 /- Lemma 6.17.6 (1): sheafification sends a surjective morphism of presheaves of sets on `X` to
 a surjective morphism of sheaves. -/
-@[stacks 0H7I "sheafification preserves surjective morphisms of presheaves of sets"]
-#check TopCat.Presheaf.isLocallySurjective_presheafToSheaf_map_of_app_surjective φ
 
 /- Lemma 6.17.6 (2): sheafification sends an injective morphism of presheaves of sets on `X` to
 an injective morphism of sheaves. -/
-@[stacks 0H7I "sheafification preserves injective morphisms of presheaves of sets"]
-#check TopCat.Presheaf.app_injective_presheafToSheaf_map_of_app_injective φ
 
 end

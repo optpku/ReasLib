@@ -21,12 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- A quasi-compact quasi-separated morphism of algebraic stacks need not have
-unbounded fppf derived direct image preserving locally quasi-coherent cohomology
-with flat base change. -/
-theorem not_forall_mapsDerivedLQCohFbc :
-    ¬ ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-        [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-        [QuasiCompact f] [QuasiSeparated f], mapsDerivedLQCohFbc f := sorry
-
 end AlgebraicGeometry.AlgebraicStack

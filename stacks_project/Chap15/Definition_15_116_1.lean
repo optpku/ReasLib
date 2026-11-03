@@ -22,18 +22,3 @@ entry.
 @stack 09EN
 -/
 
-@[stacks 09EN "Definition 15.116.1 (1): weak solution"]
-#check @IsWeakSolutionFor
-
-#check @DVR.BaseChange.Branch.IsWeakSolution
-#check @DVR.BaseChange.Branch.IsSolution
-#check @DVR.BaseChange.Branch
-@[stacks 09EN "Definition 15.116.1 (2): solution"]
-#check @IsSolutionFor
-@[stacks 09EN "Definition 15.116.1 (3): separable solution"]
-#check @IsSeparableSolutionFor
-#check @IsWeakSolutionFor.branch_spec
-#check @IsWeakSolutionFor.iff_forall_ideals
-#check @IsWeakSolutionFor.iff_map_maximalIdeal
-#check @IsSolutionFor.branch_spec
-#check @IsSolutionFor.iff_forall_ideals

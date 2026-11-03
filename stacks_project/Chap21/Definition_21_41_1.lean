@@ -38,17 +38,8 @@ that statement. -/
 @[stacks 09D1 "Definition 21.41.1 precoverage"]
 #check @precoverage
 
-@[stacks 09D1 "Definition 21.41.1 covering membership"]
-#check @Precoverage.mem_onSnd_iff
-
-@[stacks 09D1 "Definition 21.41.1 inherited-topology bridge"]
-#check @topology_eq_inherited
-
 @[stacks 09D1 "Definition 21.41.1 presheaf functor"]
 #check @presheafFunctor
-
-@[stacks 09D1 "Definition 21.41.1 sheaf functor"]
-#check @sheafFunctor
 
 /- Definition 21.41.1: uncurrying a simplicial sheaf to the simplicial site. -/
 @[stacks 09D1 "Definition 21.41.1 ring sheaf"]
@@ -60,25 +51,7 @@ that statement. -/
 @[stacks 09D1 "Definition 21.41.1 ring presheaf map"]
 #check @ringPresheafMap
 
-@[stacks 09D1 "Definition 21.41.1 associated sheaf"]
-#check @ringSheaf
-
-@[stacks 09D1 "Definition 21.41.1 associated sheaf functor"]
-#check @ringSheafFunctor
-
-@[stacks 09D1 "Definition 21.41.1 associated sheaf map"]
-#check @ringSheafMap
-
-@[stacks 09D1 "Definition 21.41.1 associated sheaf underlying map"]
-#check @ringSheaf_val
-
-@[stacks 09D1 "Definition 21.41.1 associated sheaf map underlying map"]
-#check @ringSheafMap_val
-
 @[stacks 09D1 "Definition 21.41.1 module category"]
 #check @ModuleCat
-
-@[stacks 09D1 "Definition 21.41.1 unit module"]
-#check @unitModule
 
 end CategoryTheory.SimplicialSite

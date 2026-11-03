@@ -35,11 +35,4 @@ variable {k : Type u} [Field k]
 variable {K : Type u} [Field K] [Algebra k K] [Algebra.EssFiniteType k K]
 variable {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
 
-/-- A scheme over a field is locally Noetherian exactly when its base change along a finitely
-generated field extension is locally Noetherian. -/
-@[stacks 038R]
-theorem isLocallyNoetherian_iff_isLocallyNoetherian_pullback_fieldExtension :
-    IsLocallyNoetherian X ↔
-      IsLocallyNoetherian (FieldExtension.baseChange k K f) := sorry
-
 end AlgebraicGeometry.Scheme.Hom

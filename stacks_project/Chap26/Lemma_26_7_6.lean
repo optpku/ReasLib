@@ -20,9 +20,6 @@ variable {R : CommRingCat.{u}}
 /- Lemma 26.7.6: for an affine scheme `Spec R`, kernels and cokernels of quasi-coherent modules
 are quasi-coherent.  The reusable owner is intentionally generic in `Scheme.Modules`; these
 checks pin the chapter entry to the affine situation of the source. -/
-@[stacks 01IC] #check @Scheme.Modules.isQuasicoherent_kernel (Spec R)
-#check @Scheme.Modules.isQuasicoherent_cokernel (Spec R)
 
 /- Generic companion API for later non-affine reuse. -/
-#check Scheme.Modules.isQuasicoherent_kernel
-#check Scheme.Modules.isQuasicoherent_cokernel
+

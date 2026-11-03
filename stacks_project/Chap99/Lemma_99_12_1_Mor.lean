@@ -27,6 +27,4 @@ noncomputable section
 universe u
 
 /- Lemma 99.12.1: the relative-morphism functor on schemes over the base. -/
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeHom.mor :
-  ∀ {S : Scheme.{u}} {Z B X : AlgebraicSpace S} (z : Z ⟶ B) (x : X ⟶ B),
-    (SchemesOver B)ᵒᵖ ⥤ Type (u + 1))
+

@@ -269,65 +269,6 @@ def Hom.base {ξ η : FormalObject X} (a : Hom ξ η) :
   isLocalHom := a.baseRingHom_isLocalHom
   over_S := a.baseRingHom_over_S
 
-/-- Every stage map lifts the corresponding truncation of its reconstructed base map. -/
-theorem Hom.over {ξ η : FormalObject X} (a : Hom ξ η) (n : ℕ) :
-    X.p.IsHomLift (a.base.stageMap n) (a.app n) := by
-  apply IsHomLift.of_fac X.p _ _ (ξ.over_obj n) (η.over_obj n)
-  change a.base.stageMap n = a.stageOverMap n
-  apply Over.OverMorphism.ext
-  rw [CompleteLocalSAlgebra.Hom.stageMap_left, ← a.quotientHom_spec n]
-  congr 1
-  apply CommRingCat.hom_ext
-  apply Ideal.Quotient.ringHom_ext
-  ext x
-  exact RingHom.congr_fun (a.baseRingHom_mk n) x
-
-/-- The base morphism is uniquely characterized by its lifted stage maps. -/
-theorem Hom.base_unique {ξ η : FormalObject X} (a : Hom ξ η)
-    (b : CompleteLocalSAlgebra.Hom ξ.base η.base)
-    (over : ∀ n, X.p.IsHomLift (b.stageMap n) (a.app n)) : a.base = b := by
-  have ext_hom (f g : CompleteLocalSAlgebra.Hom ξ.base η.base)
-      (h : f.hom = g.hom) : f = g := by
-    cases f
-    cases g
-    cases h
-    rfl
-  apply ext_hom
-  apply RingHom.ext
-  intro x
-  apply (AdicCompletion.ofAlgEquiv (maximalIdeal ξ.base.carrier)).injective
-  apply AdicCompletion.ext_evalₐ
-  intro n
-  simp only [AdicCompletion.ofAlgEquiv_apply, AdicCompletion.evalₐ_of]
-  have hstage (k : ℕ) : a.stageOverMap k = b.stageMap k := by
-    letI := over k
-    exact (IsHomLift.fac X.p (b.stageMap k) (a.app k)).symm
-  have hq (k : ℕ) : a.quotientHom k = (b.stageRingHom k).hom := by
-    have he : CommRingCat.ofHom (a.quotientHom k) = b.stageRingHom k := by
-      apply Spec.map_injective
-      rw [a.quotientHom_spec k, hstage k]
-      rfl
-    exact congrArg CommRingCat.Hom.hom he
-  have hm := RingHom.congr_fun (a.baseRingHom_mk n) x
-  rw [hq n] at hm
-  exact congrArg (Ideal.Quotient.factorPow (maximalIdeal ξ.base.carrier)
-    (Nat.le_succ n)) hm
-
-/-- Construct a natural stage family with a specified compatible base morphism. -/
-def Hom.of {ξ η : FormalObject X} (app : ∀ n, ξ.objects n ⟶ η.objects n)
-    (base : CompleteLocalSAlgebra.Hom ξ.base η.base)
-    (over : ∀ n, X.p.IsHomLift (base.stageMap n) (app n))
-    (naturality : ∀ n, ξ.step n ≫ app (n + 1) = app n ≫ η.step n) : Hom ξ η :=
-  Hom.ofStages app naturality
-
-/-- The reconstructed base of a family lifting a specified base is that specified base. -/
-theorem Hom.of_base {ξ η : FormalObject X} (app : ∀ n, ξ.objects n ⟶ η.objects n)
-    (base : CompleteLocalSAlgebra.Hom ξ.base η.base)
-    (over : ∀ n, X.p.IsHomLift (base.stageMap n) (app n))
-    (naturality : ∀ n, ξ.step n ≫ app (n + 1) = app n ≫ η.step n) :
-    (Hom.of app base over naturality).base = base :=
-  Hom.base_unique _ base over
-
 /-- Identity natural transformation of a formal object. -/
 def Hom.id (ξ : FormalObject X) : Hom ξ ξ := 𝟙 ξ.toFunctor
 
@@ -338,54 +279,9 @@ def Hom.comp {ξ η ζ : FormalObject X} (a : Hom ξ η) (b : Hom η ζ) : Hom �
 theorem Hom.id_app (ξ : FormalObject X) (n : ℕ) :
     (Hom.id ξ).app n = 𝟙 (ξ.objects n) := rfl
 
-/-- Reconstruction takes identity stage maps to the identity base morphism. -/
-theorem Hom.id_base (ξ : FormalObject X) :
-    (Hom.id ξ).base = CompleteLocalSAlgebra.Hom.id ξ.base := by
-  apply Hom.base_unique
-  intro n
-  have h : (CompleteLocalSAlgebra.Hom.id ξ.base).stageMap n =
-      𝟙 (ξ.base.stageOver n) := by
-    apply Over.OverMorphism.ext
-    change Spec.map _ = 𝟙 _
-    rw [Spec.map_eq_id]
-    apply CommRingCat.hom_ext
-    apply Ideal.Quotient.ringHom_ext
-    rfl
-  rw [h, Hom.id_app]
-  exact IsHomLift.id (ξ.over_obj n)
-
 /-- Composition of natural transformations is stagewise composition. -/
 theorem Hom.comp_app {ξ η ζ : FormalObject X} (a : Hom ξ η) (b : Hom η ζ) (n : ℕ) :
     (Hom.comp a b).app n = a.app n ≫ b.app n := rfl
-
-/-- Reconstruction commutes with composition of compatible stage families. -/
-theorem Hom.comp_base {ξ η ζ : FormalObject X} (a : Hom ξ η) (b : Hom η ζ) :
-    (Hom.comp a b).base = CompleteLocalSAlgebra.Hom.comp a.base b.base := by
-  apply Hom.base_unique
-  intro n
-  have h : (CompleteLocalSAlgebra.Hom.comp a.base b.base).stageMap n =
-      a.base.stageMap n ≫ b.base.stageMap n := by
-    apply Over.OverMorphism.ext
-    change Spec.map _ = Spec.map _ ≫ Spec.map _
-    rw [← Spec.map_comp]
-    congr 1
-    apply CommRingCat.hom_ext
-    apply Ideal.Quotient.ringHom_ext
-    rfl
-  rw [h, Hom.comp_app]
-  letI := a.over n
-  letI := b.over n
-  infer_instance
-
-/-- Stage maps lift the reconstructed base and commute with successor transitions. -/
-theorem Hom.spec {ξ η : FormalObject X} (a : Hom ξ η) (n : ℕ) :
-    X.p.IsHomLift (a.base.stageMap n) (a.app n) ∧
-      ξ.step n ≫ a.app (n + 1) = a.app n ≫ η.step n := by
-  refine ⟨a.over n, ?_⟩
-  have h := a.naturality (homOfLE (Nat.le_add_right n 1))
-  dsimp only [toFunctor, Functor.ofSequence] at h
-  rw [Functor.OfSequence.map_le_succ, Functor.OfSequence.map_le_succ] at h
-  exact h
 
 /-- The spectrum morphism induced by the reconstructed map on complete local rings. -/
 def Hom.overMorphism {ξ η : FormalObject X} (a : Hom ξ η) :

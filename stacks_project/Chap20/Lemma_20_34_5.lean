@@ -17,11 +17,3 @@ forget-support and restriction maps extend functorially to a distinguished trian
 The bundled closed-subset owner and its objectwise companion live in
 `AlgebraicGeometry.RingedSpace.ClosedSubset.GlobalSectionsWithSupport.Localization`. -/
 
-@[stacks 0G71]
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.GlobalSectionsWithSupport.Localization.exists_boundary
-
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.GlobalSectionsWithSupport.Localization.openTerm
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.GlobalSectionsWithSupport.Localization.shifted
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.GlobalSectionsWithSupport.Localization.triangleFunctor
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.GlobalSectionsWithSupport.Localization.IsBoundary
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.GlobalSectionsWithSupport.Localization.triangle

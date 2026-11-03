@@ -20,22 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Postcomposing an open-subspace inclusion with an ambient isomorphism is an open immersion. -/
-theorem OpenSubspace.mapIso_isOpenImmersion {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (e : X ≅ Y) (U : OpenSubspace X) : IsOpenImmersion (U.ι ≫ e.hom) :=
-  sorry
-
-/-- Transport an open subspace along an isomorphism of ambient algebraic spaces,
-keeping the same underlying space and postcomposing the inclusion. -/
-def OpenSubspace.mapIso {S : Scheme.{u}} {X Y : AlgebraicSpace S} (e : X ≅ Y)
-    (U : OpenSubspace X) : OpenSubspace Y where
-  X := U.X
-  ι := U.ι ≫ e.hom
-  isOpenImmersion := OpenSubspace.mapIso_isOpenImmersion e U
-
-/-- The inclusion of `OpenSubspace.mapIso e U` is `U.ι ≫ e.hom`. -/
-theorem OpenSubspace.mapIso_ι {S : Scheme.{u}} {X Y : AlgebraicSpace S} (e : X ≅ Y)
-    (U : OpenSubspace X) : (OpenSubspace.mapIso e U).ι = U.ι ≫ e.hom :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

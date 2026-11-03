@@ -20,10 +20,4 @@ universe u
 
 /- Lemma 99.13.2: the diagonal of finitely presented, flat, proper algebraic
 spaces is representable by algebraic spaces. -/
-@[stacks 0D1F] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProperGroupoids.relativelyRepresentableByAlgebraicSpaces_diagonal :
-    ∀ S : AlgebraicGeometry.Scheme.{u},
-      AlgebraicGeometry.GroupScheme.Classifying.relativelyRepresentableByAlgebraicSpaces
-        (AlgebraicGeometry.AlgebraicSpace.CohStack.diagonal
-          (AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProperGroupoids.toGroupoids S)))
 

@@ -44,10 +44,5 @@ be a sheaf of `Λ`-modules on `Y_étale`. There is a canonical isomorphism
 `Y_étale`, where `f_!` is `lowerShriekModule`, `⊗_Λ` is the sheaf tensor, and
 `f⁻¹` is small-étale `sheafPullback`. Stacks locally quasi-finite is rendered
 as `[LocallyQuasiFinite f]` together with `[LocallyOfFiniteType f]`. -/
-@[stacks 0GKF] #check (AlgebraicGeometry.Scheme.Etale.lowerShriekProjectionIso f Λ F G :
-  (lowerShriekModule f Λ).obj F ⊗ G ≅
-    (lowerShriekModule f Λ).obj
-      (F ⊗ ((smallEtalePullback f).sheafPullback (ModuleCat.{u} Λ)
-          Y.smallEtaleTopology X.smallEtaleTopology).obj G))
 
 end

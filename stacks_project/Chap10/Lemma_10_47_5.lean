@@ -23,5 +23,4 @@ canonical ring model of `Spec R`.
 
 /- Lemma 10.47.5 (Tag 037M): over a separably closed field, an affine algebra
 is geometrically irreducible exactly when its prime spectrum is irreducible. -/
-@[stacks 037M]
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyIrreducible.Spectrum.iff_of_isSepClosed
+

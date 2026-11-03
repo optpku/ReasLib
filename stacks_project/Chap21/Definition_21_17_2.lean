@@ -29,6 +29,4 @@ namespace SheafOfModules.RingedSite
 if for every acyclic cochain complex `F`, the totalized tensor product `Tot(F ⊗ K)` is acyclic. -/
 @[stacks 06YN] #check @CochainComplex.IsKFlat
 
-#check @CochainComplex.isKFlat_iff
-
 end SheafOfModules.RingedSite

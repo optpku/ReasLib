@@ -43,24 +43,6 @@ variable [∀ {X Y : Scheme.{u}} (f : X ⟶ Y),
 variable [∀ Z : Scheme.{u},
     HasInjectiveResolutions (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u})]
 variable (X : SchemeOverField k)
-variable [Curve X] [Projective X.hom]
-
-/-- The global Lefschetz number is the commutator-quotient trace of geometric
-Frobenius acting on perfect geometric derived global sections. -/
-@[stacks 03TX]
-def globalLefschetzNumber
-    (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))
-    (hK : DerivedCategory.IsPerfect (geometricRGamma X K)) :
-    Λ♮ :=
-  hK.traceNatural (geometricFrobeniusRGamma X K)
-
-/-- The global Lefschetz number is the finite-projective trace of `π_X^*` on
-`RΓ(X_k̄, K|_{X_k̄})`. -/
-theorem globalLefschetzNumber_spec
-    (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))
-    (hK : DerivedCategory.IsPerfect (geometricRGamma X K)) :
-    globalLefschetzNumber X K hK =
-      hK.traceNatural (geometricFrobeniusRGamma X K) :=
-  rfl
+variable [Curve X] 
 
 end AlgebraicGeometry.SchemeOverField

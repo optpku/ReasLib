@@ -24,7 +24,4 @@ open scoped AlgebraicGeometry
 universe u
 
 /- The weakly étale locality API remains available through this compatibility module. -/
-#check
-  (AlgebraicGeometry.Scheme.Hom.weaklyEtale_iff_locallyOfType :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S),
-      WeaklyEtale f ↔ LocallyOfType RingHom.WeaklyEtale f)
+

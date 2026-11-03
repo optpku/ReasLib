@@ -296,15 +296,6 @@ theorem isIso_tensorIhomUnitToEnd
   rw [← tensorComparison_self]
   infer_instance
 
-/-- The source-order canonical exact pairing
-`ExactPairing X (dual X)`.  Its coevaluation has target `X ⊗ dual X`, and its evaluation has
-source `dual X ⊗ X`. -/
-@[stacks 0FPC "closed-monoidal canonical exact pairing", implicit_reducible]
-def exactPairing
-    (X : C) [IsIso (tensorIhomUnitToEnd X)] :
-    ExactPairing X (dual X) :=
-  BraidedCategory.exactPairing_swap (dual X) X
-
 /-- The canonical coevaluation from the tensor unit to an object tensored with its
 closed-monoidal dual. -/
 @[stacks 0FPC "closed-monoidal canonical coevaluation"]
@@ -312,15 +303,6 @@ def coevaluation
     (X : C) [IsIso (tensorIhomUnitToEnd X)] :
     𝟙_ C ⟶ X ⊗ dual X :=
   curry' (𝟙 X) ≫ inv (tensorIhomUnitToEnd X)
-
-/-- Coevaluation in the source-order canonical exact pairing is `Dual.coevaluation`. -/
-@[simp]
-theorem exactPairing_coevaluation
-    (X : C) [IsIso (tensorIhomUnitToEnd X)] :
-    @ExactPairing.coevaluation' C _ _ X (dual X) (exactPairing X) = coevaluation X := by
-  change (curry' (𝟙 X) ≫ inv (tensorIhomUnitToEnd X) ≫
-    (β_ X (dual X)).hom) ≫ (β_ X (dual X)).inv = coevaluation X
-  simp [coevaluation]
 
 /-- The canonical coevaluation corresponds to the identity under the tensor-to-internal-Hom
 comparison. -/
@@ -347,12 +329,6 @@ theorem coevaluation_unique
   refine ⟨coevaluation X, coevaluation_comp_tensorComparison X, ?_⟩
   intro η hη
   exact (eq_coevaluation_iff X η).2 hη
-
-/-- Evaluation in the source-order canonical exact pairing is `Dual.evaluation`. -/
-@[simp]
-theorem exactPairing_evaluation
-    (X : C) [IsIso (tensorIhomUnitToEnd X)] :
-    @ExactPairing.evaluation _ _ _ X (dual X) (exactPairing X) = evaluation X := rfl
 
 /-- The first object of an exact pairing is canonically isomorphic to the closed-monoidal dual
 of the second object. -/

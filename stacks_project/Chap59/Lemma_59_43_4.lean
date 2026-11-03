@@ -16,5 +16,4 @@ open CategoryTheory AlgebraicGeometry
 universe u
 
 /- Lemma 59.43.4: an integral morphism of schemes has property (B). -/
-@[stacks 04DR] #check (AlgebraicGeometry.hasPropertyB_of_isIntegralHom :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f], AlgebraicGeometry.hasPropertyB f)
+

@@ -18,14 +18,3 @@ for which such a stratification has ordered index `Fin (n + 1)`. -/
   (X : AlgebraicGeometry.Scheme.{u}) → [Nonempty X] → [CompactSpace X] →
     [QuasiSeparatedSpace X] → ℕ)
 
-#check (AlgebraicGeometry.Scheme.FiniteAffineStratification.number_isLeast :
-  ∀ (X : AlgebraicGeometry.Scheme.{u}), [Nonempty X] → [CompactSpace X] →
-    [QuasiSeparatedSpace X] →
-      IsLeast
-        {n | AlgebraicGeometry.Scheme.FiniteAffineStratification.HasLength X n}
-        (AlgebraicGeometry.Scheme.FiniteAffineStratification.number X))
-
-#check (AlgebraicGeometry.Scheme.FiniteAffineStratification.hasLength_iff_hasFinIndex :
-  ∀ (X : AlgebraicGeometry.Scheme.{u}) (n : ℕ),
-    AlgebraicGeometry.Scheme.FiniteAffineStratification.HasLength X n ↔
-      AlgebraicGeometry.Scheme.FiniteAffineStratification.HasFinIndex X n)

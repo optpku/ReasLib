@@ -39,12 +39,5 @@ functor `F` sending `A` to the isomorphism classes of objects of `Def_P(A)`,
 i.e. `(fiberIsoClassFunctor (deformationForget Λ k P)).obj A`, has a hull.
 Equivalently, there exists a hull of the associated cofibered set
 `isoClassProjection (deformationForgetULift Λ k P)`. -/
-@[stacks 0ET4] #check (FlatAlgebraCat.exists_isHull_isoClass Λ k :
-  ∀ (P : Type u) [CommRing P] [Algebra k P]
-    [Algebra.FiniteType k P] [ArtinianLocalAlgCat.IsClassical Λ k],
-    (smoothLocus k P)ᶜ.Finite →
-    ∃ ξ : FormalObject
-      (isoClassProjection (FlatAlgebraCat.deformationForgetULift Λ k P)),
-      FormalObject.IsHull ξ)
 
 end FlatAlgebraCat

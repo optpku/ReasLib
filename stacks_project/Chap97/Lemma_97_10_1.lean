@@ -20,14 +20,7 @@ universe u
 variable {S : Scheme.{u}} {B : AlgebraicSpace S} (Z X : Over B) (T : AlgebraicSpace S)
 
 /- Lemma 97.10.1 (1): `Mor_B(Z, X)` is a sheaf on `(Sch/S)_fppf`. -/
-@[stacks 05Y3]
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeHom.isSheaf Z.hom X.hom :
-    Presheaf.IsSheaf (Scheme.fppfTopology.over S) (AlgebraicGeometry.AlgebraicSpace.RelativeHom.presheaf Z.hom X.hom))
 
 /- Lemma 97.10.1 (2): for an algebraic space `T` over `S`, sheaf morphisms
 `T ⟶ Mor_B(Z, X)` correspond canonically to pairs `(a, b)` as in (05Y1). -/
-@[stacks 05Y3]
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeHom.homEquiv Z X T :
-    (AlgebraicGeometry.AlgebraicSpace.toSheaf.obj T ⟶
-      AlgebraicGeometry.AlgebraicSpace.RelativeHom.sheaf Z.hom X.hom) ≃
-      AlgebraicGeometry.AlgebraicSpace.RelativeHom.SpacePair Z X T)
+

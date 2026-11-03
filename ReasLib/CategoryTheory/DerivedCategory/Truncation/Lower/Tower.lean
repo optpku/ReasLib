@@ -35,16 +35,6 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [HasDerivedCategory.
 abbrev index (n : ℕ) : ℤ :=
   -(n : ℤ)
 
-/-- The standard lower-truncation cutoff sequence is antitone. -/
-@[stacks 0H72]
-theorem index_antitone : Antitone index := sorry
-
-/-- Consecutive indices of the lower truncation tower are ordered in the
-direction required for the transition map. -/
-@[stacks 0H72]
-theorem index_succ_le (n : ℕ) :
-    index (n + 1) ≤ index n := sorry
-
 /-- The `n`th stage `τ≥(-n) K` of the lower
 derived-truncation tower. -/
 @[stacks 0H72]
@@ -68,38 +58,11 @@ noncomputable def tower (K : DerivedCategory 𝒜) :
   Sequence.ofAntitone t K index
     (fun _ _ h ↦ neg_le_neg (Int.ofNat_le_ofNat_of_le h))
 
-/-- A lower tower stage computes to the corresponding canonical lower
-truncation. -/
-@[simp, stacks 0H72]
-theorem tower_obj (K : DerivedCategory 𝒜) (n : ℕ) :
-    (tower K).obj (op n) = stage K n := sorry
-
-/-- The successor map of the lower tower is its declared truncation
-comparison. -/
-@[simp, stacks 0H72]
-theorem tower_stepMap (K : DerivedCategory 𝒜) (n : ℕ) :
-    (tower K).stepMap n = step K n := sorry
-
-/-- Every transition of the lower tower is the direct canonical comparison
-between its endpoint truncations. -/
-@[stacks 0H72]
-theorem tower_transitionMap (K : DerivedCategory 𝒜) {m n : ℕ} (h : m ≤ n) :
-    (tower K).transitionMap h =
-      (t.natTransTruncGEOfLE (index n) (index m)
-        (neg_le_neg (Int.ofNat_le_ofNat_of_le h))).app K := sorry
-
 /-- The canonical map from `K` to the `n`th stage of its lower
 derived-truncation tower. -/
 @[stacks 0H72]
 noncomputable abbrev toStage (K : DerivedCategory 𝒜) (n : ℕ) :
     K ⟶ (tower K).obj (op n) :=
   (t.truncGEπ (index n)).app K
-
-/-- The canonical maps from `K` to its lower truncations commute with the
-successor transition maps of the tower. -/
-@[reassoc (attr := simp), stacks 0H72]
-theorem toStage_comp_transition (K : DerivedCategory 𝒜) (n : ℕ) :
-    toStage K (n + 1) ≫ (tower K).transitionMap (Nat.le_succ n) =
-      toStage K n := sorry
 
 end CategoryTheory.DerivedCategory.Truncation.Lower

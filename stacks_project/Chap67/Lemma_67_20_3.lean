@@ -17,10 +17,4 @@ universe u
 representable affineness, affineness of affine-scheme étale pullbacks,
 affineness after a surjective étale scheme atlas, and affineness over a
 Zariski covering of the target. -/
-@[stacks 03WG] #check (AlgebraicGeometry.AlgebraicSpace.Affine.tfae :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    List.TFAE [AlgebraicGeometry.AlgebraicSpace.Affine.representableAffine f,
-      AlgebraicGeometry.AlgebraicSpace.Affine f,
-      AlgebraicGeometry.AlgebraicSpace.Affine.forallAffineEtale f,
-      AlgebraicGeometry.AlgebraicSpace.Affine.existsSurjectiveEtaleTarget f,
-      AlgebraicGeometry.AlgebraicSpace.Affine.existsZariskiCover f])
+

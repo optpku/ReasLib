@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A decent algebraic space over a scheme is Jacobson if and only if its space of
-points is Jacobson. -/
-@[stacks 0BA6]
-theorem isJacobson_iff_jacobsonSpace {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsDecent X] :
-    IsJacobson X ↔ JacobsonSpace (Points X) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

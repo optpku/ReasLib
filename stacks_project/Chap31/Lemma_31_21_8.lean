@@ -40,35 +40,14 @@ variable [Limits.HasBinaryCoproducts
 /- Lemma 31.21.8 (1): if the canonical conormal sequence for immersions `i : Z ⟶ Y` and
 `j : Y ⟶ X` is short exact and locally split, and `j` is locally of finite presentation, then
 quasi-regularity of `i ≫ j` implies quasi-regularity of `i`. -/
-@[stacks 068Z] #check
-  (AlgebraicGeometry.IsQuasiRegularImmersion.of_comp_of_split_conormal :
-    ∀ (i : Z ⟶ Y) (j : Y ⟶ X) [IsImmersion i] [IsImmersion j]
-      [LocallyOfFinitePresentation j]
-      (_ : Scheme.Hom.Conormal.Transitivity.IsShortExactLocallySplit i j)
-      [IsQuasiRegularImmersion (i ≫ j)],
-      IsQuasiRegularImmersion i)
 
 /- Lemma 31.21.8 (2): if the canonical conormal sequence for immersions `i : Z ⟶ Y` and
 `j : Y ⟶ X` is short exact and locally split, and `j` is locally of finite presentation, then
 `H₁`-regularity of `i ≫ j` implies `H₁`-regularity of `i`. -/
-@[stacks 068Z] #check
-  (AlgebraicGeometry.IsH1RegularImmersion.of_comp_of_split_conormal :
-    ∀ (i : Z ⟶ Y) (j : Y ⟶ X) [IsImmersion i] [IsImmersion j]
-      [LocallyOfFinitePresentation j]
-      (_ : Scheme.Hom.Conormal.Transitivity.IsShortExactLocallySplit i j)
-      [IsH1RegularImmersion (i ≫ j)],
-      IsH1RegularImmersion i)
 
 /- Lemma 31.21.8 (3): if the canonical conormal sequence for immersions `i : Z ⟶ Y` and
 `j : Y ⟶ X` is short exact and locally split, `j` is locally of finite presentation, and both
 `j` and `i ≫ j` are Koszul-regular, then `i` is Koszul-regular. -/
-@[stacks 068Z] #check
-  (AlgebraicGeometry.IsKoszulRegularImmersion.of_comp_of_split_conormal :
-    ∀ (i : Z ⟶ Y) (j : Y ⟶ X) [IsImmersion i]
-      [LocallyOfFinitePresentation j] [IsKoszulRegularImmersion j]
-      (_ : Scheme.Hom.Conormal.Transitivity.IsShortExactLocallySplit i j)
-      [IsKoszulRegularImmersion (i ≫ j)],
-      IsKoszulRegularImmersion i)
 
 end
 

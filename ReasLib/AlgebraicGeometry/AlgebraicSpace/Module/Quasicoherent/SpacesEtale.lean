@@ -28,19 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-/-- Restriction along an étale morphism of algebraic spaces preserves quasi-coherence. -/
-instance restrict_isQuasicoherent {S : Scheme.{u}} {Y Z : AlgebraicSpace S}
-    (f : Y ⟶ Z) [Etale f] (F : Z.Modules) [F.IsQuasicoherent] :
-    (restrict F f).IsQuasicoherent :=
-  sorry
-
-/-- A module is quasi-coherent if and only if its restrictions to every member of a
-spaces-étale covering family are quasi-coherent. -/
-theorem isQuasicoherent_iff_of_spacesEtaleCover {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {U : spacesEtaleSite X} {ι : Type u} [Small.{u} ι] {V : ι → spacesEtaleSite X}
-    (f : ∀ i, V i ⟶ U) (hf : Presieve.ofArrows V f ∈ spacesEtalePrecoverage X U)
-    (F : U.left.Modules) :
-    F.IsQuasicoherent ↔ ∀ i, (restrict F (f i).left).IsQuasicoherent :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

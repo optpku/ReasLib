@@ -33,21 +33,6 @@ variable (F0 : X0.Modules) [F0.IsQuasicoherent] [F0.IsFiniteType]
 scheme-theoretic support of the limit pullback of a finite-type quasicoherent module is proper
 over the limit target and `f0` is locally of finite type, then the scheme-theoretic support of
 the corresponding pullback is proper over some stage target at a stage `i ≥ i0`. -/
-@[stacks 081G] #check
-  (AlgebraicGeometry.Scheme.Limit.QcqsMorphismBaseChange.exists_isProper_schemeTheoreticSupport_stage_of_limit
-    (AlgebraicGeometry.Scheme.Limit.QcqsMorphismBaseChange.ofCone
-      D i0 X0 Y0 c hc x0 y0 f0 hf0) F0 :
-    IsProper
-      ((Scheme.Modules.schemeTheoreticSupport
-        ((Scheme.Modules.pullback
-          (pullback.fst f0 (pullback.fst y0 (c.π.app i0)))).obj F0)).subschemeι ≫
-        pullback.snd f0 (pullback.fst y0 (c.π.app i0))) →
-      LocallyOfFiniteType f0 →
-        ∃ (i : I) (hi0i : i0 ≤ i), IsProper
-          ((Scheme.Modules.schemeTheoreticSupport
-            ((Scheme.Modules.pullback
-              (pullback.fst f0 (pullback.fst y0 (D.map (homOfLE hi0i))))).obj F0)).subschemeι ≫
-            pullback.snd f0 (pullback.fst y0 (D.map (homOfLE hi0i)))))
 
 end
 

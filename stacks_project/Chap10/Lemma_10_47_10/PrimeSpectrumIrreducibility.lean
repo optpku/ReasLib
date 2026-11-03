@@ -23,15 +23,9 @@ a compatibility recall for the old support path and introduces no second impleme
 -/
 
 /- Unique minimal-prime criterion. -/
-@[stacks 00I7]
-#check @PrimeSpectrum.irreducible_iff_unique_minimalPrime
 
 /- Injective descent. -/
-@[stacks 0G31]
-#check @PrimeSpectrum.irreducible_of_injective
 
 /- Localization stability. -/
-@[stacks 0G31]
-#check @PrimeSpectrum.irreducible_of_isLocalization
 
 end

@@ -25,14 +25,4 @@ variable (Λ k : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 variable (X : Scheme.{u})
 variable (hX : X ⟶ Spec (CommRingCat.of (ArtinianLocalAlgCat.residue Λ k).carrier))
 
-/-- The infinitesimal automorphism space of a proper scheme over a field is
-finite-dimensional over that field. -/
-instance instFiniteDimensional_inf [AlgebraicGeometry.Flat hX] [IsProper hX] :
-    FiniteDimensional k (inf Λ k X hX) := sorry
-
-/-- The tangent space of the deformation category of a proper scheme over a field is
-finite-dimensional over that field. -/
-instance instFiniteDimensional_tangentSpace [AlgebraicGeometry.Flat hX] [IsProper hX] :
-    FiniteDimensional k (tangentSpace Λ k X hX) := sorry
-
 end FlatSchemeCat

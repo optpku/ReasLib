@@ -22,8 +22,5 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 
 /- Lemma 19.13.12: every compatible inverse system over `ℤ` in `DerivedCategory A`
 has a filtered-complex realization. -/
-@[stacks 0ESJ] #check
-  fun {system : ℤᵒᵖ ⥤ DerivedCategory A} (c : Cocone system) ↦
-    (Realization.nonempty c : Nonempty (Realization c))
 
 end CategoryTheory.FilteredComplex

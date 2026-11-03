@@ -30,23 +30,6 @@ variable {C : Type uC} {S : Type uS} [Category.{vC} C] [Category.{vS} S]
 
 namespace IsStack.InSetoids
 
-/-- A category fibered in setoids is a stack over `(C, J)` exactly when its presheaf of
-fiberwise isomorphism classes is a sheaf. -/
-@[stacks 0432]
-theorem iff_fiberIsoClass_isSheaf
-    (J : GrothendieckTopology C) (p : S ⥤ C)
-    [Functor.IsFibered.InSetoids p] :
-    IsStack.InSetoids J p ↔
-      Presheaf.IsSheaf J (Functor.fiberIsoClassPresheaf p) := sorry
-
-/-- A setoid-fibred category is a stack exactly when its canonical associated category fibred in
-sets is a stack.  Both sides use the same isomorphism-class presheaf, so no representatives are
-chosen. -/
-@[stacks 0432 "associated sets stack criterion"]
-theorem iff_associatedSets
-    (J : GrothendieckTopology C) (Z : FiberedCategoryOver.Setoids C) :
-    IsStack.InSetoids J Z.p ↔ IsStack.InSets J Z.associatedSets.p := sorry
-
 end IsStack.InSetoids
 
 end CategoryTheory

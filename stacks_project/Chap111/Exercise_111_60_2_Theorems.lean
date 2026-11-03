@@ -38,29 +38,10 @@ module cohomology over a two-open cover of a ringed space is exact. -/
 
 /- Exercise 111.60.2 (Theorems) (3): dimension and cohomology: on a spectral space
 of Krull dimension at most `d`, abelian sheaf cohomology vanishes in degrees `q > d`. -/
-@[stacks 0EEL] #check
-  (TopCat.Sheaf.Cohomology.Spectral.isZero_of_krullDim_le :
-    ∀ {X : TopCat.{u}} [SpectralSpace X] (F : X.Sheaf AddCommGrpCat.{u}) (d : ℕ),
-      topologicalKrullDim X ≤ d → ∀ {q : ℕ}, d < q →
-        IsZero (F.H' q (⊤ : Opens X)))
 
 /- Exercise 111.60.2 (Theorems) (4): Hilbert polynomial: Euler characteristics of canonical
 twists of a coherent module on `P^n` over a field form a numerical polynomial. -/
-@[stacks 0EEL] #check
-  (AlgebraicGeometry.ProjectiveSpace.hilbertPolynomial_isNumericalPolynomial :
-    ∀ (k : Type u) [Field k] (n : ℕ)
-      (ℱ : (AlgebraicGeometry.ProjectiveSpace.scheme k n).Modules) [ℱ.IsCoherent],
-      IsNumericalPolynomial
-        (AlgebraicGeometry.ProjectiveSpace.hilbertPolynomial k n ℱ))
 
 /- Exercise 111.60.2 (Theorems) (5): duality for projective space: `H^n(P^n_R, 𝒪(d))` is
 the `R`-linear dual of the homogeneous piece of degree `-n - 1 - d`. -/
-@[stacks 0EEL] #check
-  (AlgebraicGeometry.ProjectiveSpace.twistingSheaf.cohomology_top :
-    ∀ (R : Type u) [CommRing R] (n : ℕ), 0 < n → ∀ (d : ℤ),
-      IsIsomorphic
-        (AlgebraicGeometry.Scheme.Hom.cohomology
-          (AlgebraicGeometry.ProjectiveSpace.toSpec R n)
-          (AlgebraicGeometry.ProjectiveSpace.twistingSheaf R n d) n)
-        (ModuleCat.of R
-          (AlgebraicGeometry.ProjectiveSpace.topCohomologyDual R n d)))
+

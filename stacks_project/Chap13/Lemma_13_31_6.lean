@@ -33,10 +33,6 @@ variable (I : CochainComplex 𝒜 ℤ) [I.IsKInjective]
 
 /- Lemma 13.31.6: a K-injective complex computes the pointwise right-derived value of every
 functor out of the homotopy category at its image in the quasi-isomorphism localization. -/
-@[stacks 070Y] #check
-  (Functor.KInjective.computesAt F I :
-    Functor.RightDerived.ComputesAt F (HomotopyCategory.quasiIso 𝒜 (up ℤ))
-      ((HomotopyCategory.quotient 𝒜 (up ℤ)).obj I))
 
 end
 

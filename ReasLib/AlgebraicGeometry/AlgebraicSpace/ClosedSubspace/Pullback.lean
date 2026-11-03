@@ -28,38 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.ClosedSubspace
 
-/-- The inclusion of an inverse image is the unbundled inverse-image immersion. -/
-theorem inverseImage_ι {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (Z : ClosedSubspace X) (f : Y ⟶ X) :
-    (Z.inverseImageSubspace f).ι =
-      @inverseImageι S X Y Z.X f Z.ι Z.isClosedImmersion :=
-  sorry
-
-/-- An inverse-image closed subspace has the fibre-product inclusion, which is
-a closed immersion. -/
-theorem inverseImage_spec {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (Z : ClosedSubspace X) (f : Y ⟶ X) :
-    (Z.inverseImageSubspace f).ι =
-        @inverseImageι S X Y Z.X f Z.ι Z.isClosedImmersion ∧
-      IsClosedImmersion (Z.inverseImageSubspace f).ι :=
-  sorry
-
-/-- The pullback of a closed subspace by `f` is defined when the inverse image is
-an effective Cartier divisor. -/
-abbrev pullbackDefined {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (Z : ClosedSubspace X) (f : Y ⟶ X) : Prop :=
-  IsEffectiveCartierDivisor (Z.inverseImageSubspace f).ι
-
-/-- Definedness of the pullback is effective Cartier-ness of the inverse image. -/
-theorem pullbackDefined_iff {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (Z : ClosedSubspace X) (f : Y ⟶ X) :
-    Z.pullbackDefined f ↔ IsEffectiveCartierDivisor (Z.inverseImageSubspace f).ι :=
-  sorry
-
-/-- The kernel ideal of an inverse image is the inverse-image ideal sheaf. -/
-theorem inverseImage_idealSheaf {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (Z : ClosedSubspace X) (f : Y ⟶ X) :
-    (Z.inverseImageSubspace f).idealSheaf = Z.idealSheaf.pullback f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.ClosedSubspace

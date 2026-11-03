@@ -63,16 +63,4 @@ def unitShortComplex (M : ringedSiteModuleCategory.{u, v, max u v, max u v} J �
   ShortComplex.mk (kernel.ι (extendRestrictUnit π M)) (extendRestrictUnit π M)
     (kernel.condition (extendRestrictUnit π M))
 
-/-- The unit sequence 0 ⟶ ℐ M ⟶ M ⟶ i_* i^* M ⟶ 0 is short exact as 𝒪'-modules. -/
-theorem unitShortComplex_shortExact
-    (M : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪') :
-    (unitShortComplex π M).ShortExact := sorry
-
-/-- Extension of scalars along π identifies Hom_{𝒪'}(ℱ', ℐ 𝒢') with Hom_𝒪(ℱ, ℐ 𝒢'). -/
-theorem map_kernel_bijective
-    (F' G' : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪') :
-    Function.Bijective fun β : F' ⟶ idealMulO' π G' ↦
-      (SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).map β :=
-  sorry
-
 end SheafOfModules.RingedSite.FirstOrderThickening

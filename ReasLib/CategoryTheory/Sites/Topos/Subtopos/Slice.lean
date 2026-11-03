@@ -48,14 +48,6 @@ def PresentsSlice
     (f : MorphismOfTopoiIn.{u₁, u₂, v₁, v₂, w} J K) (U : Sheaf J (Type w)) : Prop :=
   Nonempty (SlicePresentation f U)
 
-/-- The source-semantic existence form of a slice presentation. -/
-theorem PresentsSlice.spec
-    {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-    {J : GrothendieckTopology C} {K : GrothendieckTopology D}
-    {f : MorphismOfTopoiIn.{u₁, u₂, v₁, v₂, w} J K} {U : Sheaf J (Type w)}
-    (h : f.PresentsSlice U) :
-    ∃ e : Sheaf K (Type w) ≌ Over U, Nonempty (f.inverseImage ⋙ e.functor ≅ Over.star U) := sorry
-
 end MorphismOfTopoiIn
 
 namespace GrothendieckTopology
@@ -78,16 +70,6 @@ structure OpenSubtoposPresentation
       toSubtoposPresentation.categoryD J toSubtoposPresentation.K
       toSubtoposPresentation.morphism U
 
-/-- The concrete slice data of an open-subtopos presentation yields the
-corresponding proposition-level slice condition. -/
-theorem OpenSubtoposPresentation.presentsSlice
-    {C : Type u₁} [Category.{v₁} C]
-    {J : GrothendieckTopology C} {P : ObjectProperty (Sheaf J (Type w))}
-    (presentation : OpenSubtoposPresentation.{u₁, u₂, v₁, v₂, w} J P) :
-    @MorphismOfTopoiIn.PresentsSlice C _ presentation.toSubtoposPresentation.D
-      presentation.toSubtoposPresentation.categoryD J presentation.toSubtoposPresentation.K
-      presentation.toSubtoposPresentation.morphism presentation.U := sorry
-
 /-- Definition 7.43.4: an open subtopos is the essential image of the direct
 image of a site presentation of the slice at a subterminal sheaf. -/
 @[stacks 08LX]
@@ -96,13 +78,6 @@ def IsOpenSubtopos
     {J : GrothendieckTopology C}
     (P : ObjectProperty (Sheaf J (Type w))) : Prop :=
   Nonempty (OpenSubtoposPresentation.{u₁, u₂, v₁, v₂, w} J P)
-
-/-- The carrier of an open subtopos is a subtopos. -/
-theorem IsOpenSubtopos.isSubtopos
-    {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
-    {P : ObjectProperty (Sheaf J (Type w))}
-    (hP : IsOpenSubtopos.{u₁, u₂, v₁, v₂, w} P) :
-    IsSubtopos.{u₁, u₂, v₁, v₂, w} J P := sorry
 
 end GrothendieckTopology
 

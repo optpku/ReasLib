@@ -38,19 +38,6 @@ variable (P : CatCommSqOver (G₁.prod' G₂) (Functor.diag S) C')
 
 namespace CategoricalPullback.CatCommSqOver.iteratedDiagonalComparison
 
-/-- If `P` is a bilimit square over `G₁.prod' G₂` and `Functor.diag S`, its specified comparison
-to the iterated diagonal categorical-pullback model
-`((π₁ G₁ G₂).prod' (π₂ G₁ G₂)) ⊡ Functor.diag C` is an equivalence.
-
-An explicit inverse is intentionally not a second public owner here: an inverse to
-`P.comparison` is selected from the universal property, whereas the concrete-model inverse is
-deterministic. Consumers needing such a choice can use
-`P.iteratedDiagonalComparison.asEquivalence`. -/
-@[stacks 02XF "diagonal iterated-pullback comparison equivalence"]
-instance isEquivalence
-    [P.IsBilimit] :
-    P.iteratedDiagonalComparison.IsEquivalence := sorry
-
 end CategoricalPullback.CatCommSqOver.iteratedDiagonalComparison
 
 end CategoryTheory.Limits

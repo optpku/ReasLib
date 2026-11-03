@@ -39,18 +39,4 @@ theorem toFunctorOfPoints_eq {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X �
     toFunctorOfPoints f = f :=
   rfl
 
-#check (AlgebraicGeometry.AlgebraicSpace.inverseImage_spec :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicGeometry.AlgebraicSpace S}
-    (f : Y ⟶ X) (i : Z ⟶ X) [AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion i],
-    (AlgebraicGeometry.AlgebraicSpace.inverseImage f i).functorOfPoints =
-        CategoryTheory.Limits.pullback (C := (Over S)ᵒᵖ ⥤ Type u) f i ∧
-      (AlgebraicGeometry.AlgebraicSpace.inverseImageι f i :
-        (AlgebraicGeometry.AlgebraicSpace.inverseImage f i).functorOfPoints ⟶
-          Y.functorOfPoints) =
-        CategoryTheory.Limits.pullback.fst (C := (Over S)ᵒᵖ ⥤ Type u) f i ∧
-      AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion
-        (AlgebraicGeometry.AlgebraicSpace.inverseImageι f i) ∧
-      IsPullback (AlgebraicGeometry.AlgebraicSpace.inverseImageι f i)
-        (AlgebraicGeometry.AlgebraicSpace.inverseImageTo f i) f i)
-
 end AlgebraicGeometry.AlgebraicSpace

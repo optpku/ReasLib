@@ -53,28 +53,4 @@ def squareCubeBlockEnd (a : ℤ_[p]ˣ) (b c : ℤ_[p]) (d : ℤ_[p]ˣ) :
     LinearMap.lsmul ℤ_[p] (ℤ_[p] ⧸ maximalIdeal ℤ_[p] ^ 3) (d : ℤ_[p])
   (diagonalA.coprod upperRight).prod (lowerLeft.coprod diagonalD)
 
-/-- On quotient representatives, `squareCubeBlockEnd` acts by
-`(x, y) ↦ (a * x + b * y, p * c * x + d * y)`. -/
-theorem squareCubeBlockEnd_mk (a : ℤ_[p]ˣ) (b c : ℤ_[p]) (d : ℤ_[p]ˣ)
-    (x y : ℤ_[p]) :
-    squareCubeBlockEnd p a b c d
-        ((maximalIdeal ℤ_[p] ^ 2).mkQ x, (maximalIdeal ℤ_[p] ^ 3).mkQ y) =
-      ((maximalIdeal ℤ_[p] ^ 2).mkQ ((a : ℤ_[p]) * x + b * y),
-        (maximalIdeal ℤ_[p] ^ 3).mkQ
-          ((p : ℤ_[p]) * c * x + (d : ℤ_[p]) * y)) := sorry
-
-/-- The product of the square and cube quotients of the `p`-adic integers has finite length. -/
-theorem squareCubeQuotient_isFiniteLength :
-    IsFiniteLength ℤ_[p] (SquareCubeQuotient p) := sorry
-
-/-- After identifying the residue field of the `p`-adic integers with `ZMod p`, the
-finite-length determinant of `squareCubeBlockEnd p a b c d` is the reduction of
-`a ^ 2 * d ^ 3`. -/
-theorem finiteLengthDeterminant_squareCubeBlockEnd
-    (a : ℤ_[p]ˣ) (b c : ℤ_[p]) (d : ℤ_[p]ˣ) :
-    residueField
-        ((squareCubeBlockEnd p a b c d).finiteLengthDeterminant
-          (squareCubeQuotient_isFiniteLength p)) =
-      (Units.map toZMod.toMonoidHom (a ^ 2 * d ^ 3)).val := sorry
-
 end PadicInt

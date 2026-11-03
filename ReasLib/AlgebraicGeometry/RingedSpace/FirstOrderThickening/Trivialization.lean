@@ -33,10 +33,6 @@ namespace AlgebraicGeometry.RingedSpace.IsFirstOrderThickening
 class IsTrivial {X X' : RingedSpace.{u}} (i : X ⟶ X') [IsFirstOrderThickening i] : Prop
     extends IsSplitMono i
 
-/-- A first-order thickening is trivial if and only if it admits a left inverse. -/
-theorem isTrivial_iff {X X' : RingedSpace.{u}} (i : X ⟶ X') [IsFirstOrderThickening i] :
-    IsTrivial i ↔ ∃ π : X' ⟶ X, i ≫ π = 𝟙 X := sorry
-
 /-- A split monomorphism that is a first-order thickening is trivial. -/
 instance instIsTrivial_of_isSplitMono {X X' : RingedSpace.{u}} (i : X ⟶ X')
     [IsFirstOrderThickening i] [IsSplitMono i] : IsTrivial i where
@@ -50,11 +46,6 @@ abbrev Trivialization.ofRetraction {X X' : RingedSpace.{u}} {i : X ⟶ X'}
     [IsFirstOrderThickening i] (π : X' ⟶ X) (hπ : i ≫ π = 𝟙 X) :
     Trivialization i :=
   ⟨π, hπ⟩
-
-/-- The underlying continuous map of a trivialization is a homeomorphism. -/
-instance instIsIso_retraction_base {X X' : RingedSpace.{u}} {i : X ⟶ X'}
-    [IsFirstOrderThickening i] (τ : Trivialization i) :
-    IsIso τ.retraction.hom.base := sorry
 
 /-- A splitting of the transported structure-sheaf map. -/
 def IsAlgebraSplitting {X X' : RingedSpace.{u}} (i : X ⟶ X') [IsFirstOrderThickening i]
@@ -73,19 +64,6 @@ def ofSplitting {X X' : RingedSpace.{u}} (i : X ⟶ X') [IsFirstOrderThickening 
   InducedCategory.homMk
     { base := CategoryTheory.inv i.hom.base
       c := σ }
-
-/-- The structure-sheaf component of `ofSplitting` is the given splitting. -/
-theorem ofSplitting_hom_c {X X' : RingedSpace.{u}} (i : X ⟶ X')
-    [IsFirstOrderThickening i]
-    (σ : X.presheaf ⟶ (CategoryTheory.inv i.hom.base) _* X'.presheaf) :
-    (ofSplitting i σ).hom.c = σ := sorry
-
-/-- A splitting of the transported structure-sheaf map gives a left inverse. -/
-theorem ofSplitting_leftInv {X X' : RingedSpace.{u}} (i : X ⟶ X')
-    [IsFirstOrderThickening i]
-    (σ : X.presheaf ⟶ (CategoryTheory.inv i.hom.base) _* X'.presheaf)
-    (hσ : IsAlgebraSplitting i σ) :
-    i ≫ ofSplitting i σ = 𝟙 X := sorry
 
 /-- The type of trivialized first-order thickenings of `X`. -/
 def Trivialized (X : RingedSpace.{u}) :=
@@ -135,62 +113,5 @@ def Trivialized.Hom.hom {X : RingedSpace.{u}} {T₁ T₂ : Trivialized X}
     @AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom
       X T₁.ambient T₂.ambient T₁.inclusion T₂.inclusion
       T₁.isFirstOrder T₂.isFirstOrder := f.1
-
-/-- The identity morphism of a trivialized first-order thickening. -/
-def Trivialized.Hom.id {X : RingedSpace.{u}} (T : Trivialized X) :
-    Trivialized.Hom T T :=
-  Trivialized.Hom.mk
-    (@AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.id
-      X T.ambient T.inclusion T.isFirstOrder)
-    (by
-      change (@AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.id
-        X T.ambient T.inclusion T.isFirstOrder).hom ≫
-          T.trivialization.retraction = T.trivialization.retraction
-      rw [AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.id_hom]
-      simp)
-
-/-- Composition of retraction-preserving morphisms. -/
-def Trivialized.Hom.comp {X : RingedSpace.{u}} {T₁ T₂ T₃ : Trivialized X}
-    (f : Trivialized.Hom T₁ T₂) (g : Trivialized.Hom T₂ T₃) :
-    Trivialized.Hom T₁ T₃ :=
-  Trivialized.Hom.mk
-    (AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.comp f.hom g.hom)
-    (by
-      change (AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.comp f.1 g.1).hom ≫
-        T₃.trivialization.retraction = T₁.trivialization.retraction
-      rw [AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.comp_hom,
-        Category.assoc, g.2, f.2])
-
-/-- The category of trivialized first-order thickenings. -/
-instance instCategoryTrivialized {X : RingedSpace.{u}} : Category (Trivialized X) where
-  Hom := Trivialized.Hom
-  id := Trivialized.Hom.id
-  comp := @Trivialized.Hom.comp X
-  id_comp := by
-    intro T₁ T₂ f
-    change Trivialized.Hom.comp (Trivialized.Hom.id T₁) f = f
-    apply Subtype.ext
-    change AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.comp
-      (AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.id T₁.inclusion) f.1 = f.1
-    simp [AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.comp,
-      AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.id]
-  comp_id := by
-    intro T₁ T₂ f
-    change Trivialized.Hom.comp f (Trivialized.Hom.id T₂) = f
-    apply Subtype.ext
-    change AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.comp f.1
-      (AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.id T₂.inclusion) = f.1
-    simp [AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.comp,
-      AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.id]
-  assoc := by
-    intro T₁ T₂ T₃ T₄ f g h
-    change Trivialized.Hom.comp (Trivialized.Hom.comp f g) h =
-      Trivialized.Hom.comp f (Trivialized.Hom.comp g h)
-    apply Subtype.ext
-    change AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.comp
-        (AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.comp f.1 g.1) h.1 =
-      AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.comp f.1
-        (AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.comp g.1 h.1)
-    simp [AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.comp, Category.assoc]
 
 end AlgebraicGeometry.RingedSpace.IsFirstOrderThickening

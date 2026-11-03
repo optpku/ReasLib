@@ -120,61 +120,6 @@ comparison. -/
 theorem id.rightIso (F : X₁ ⥤ᵇ S₁) (G : Y₁ ⥤ᵇ S₁) :
     (id F G).rightIso = BasedNatIso.id G := rfl
 
-/-- Vertical composition of universe-polymorphic based cospan transformations. -/
-def comp
-    (psi : BasedCospanTransform F₁ G₁ F₂ G₂)
-    (phi : BasedCospanTransform F₂ G₂ F₃ G₃) :
-    BasedCospanTransform F₁ G₁ F₃ G₃ :=
-  mk (psi.left ⋙ phi.left) (psi.right ⋙ phi.right) (psi.base ⋙ phi.base)
-    (BasedNatIso.whiskerLeft psi.left phi.leftIso ≪≫
-      BasedNatIso.whiskerRight psi.leftIso phi.base)
-    (BasedNatIso.whiskerLeft psi.right phi.rightIso ≪≫
-      BasedNatIso.whiskerRight psi.rightIso phi.base)
-
-/-- The left component of a composite based cospan transformation is the composite of the left
-components. -/
-@[simp]
-theorem comp.left
-    (psi : BasedCospanTransform F₁ G₁ F₂ G₂)
-    (phi : BasedCospanTransform F₂ G₂ F₃ G₃) :
-    (comp psi phi).left = psi.left ⋙ phi.left := rfl
-
-/-- The right component of a composite based cospan transformation is the composite of the
-right components. -/
-@[simp]
-theorem comp.right
-    (psi : BasedCospanTransform F₁ G₁ F₂ G₂)
-    (phi : BasedCospanTransform F₂ G₂ F₃ G₃) :
-    (comp psi phi).right = psi.right ⋙ phi.right := rfl
-
-/-- The common-target component of a composite based cospan transformation is the composite of
-the common-target components. -/
-@[simp]
-theorem comp.base
-    (psi : BasedCospanTransform F₁ G₁ F₂ G₂)
-    (phi : BasedCospanTransform F₂ G₂ F₃ G₃) :
-    (comp psi phi).base = psi.base ⋙ phi.base := rfl
-
-/-- The left comparison of a composite based cospan transformation is obtained by whiskering
-and composing the two left comparisons. -/
-@[simp]
-theorem comp.leftIso
-    (psi : BasedCospanTransform F₁ G₁ F₂ G₂)
-    (phi : BasedCospanTransform F₂ G₂ F₃ G₃) :
-    (comp psi phi).leftIso =
-      BasedNatIso.whiskerLeft psi.left phi.leftIso ≪≫
-        BasedNatIso.whiskerRight psi.leftIso phi.base := rfl
-
-/-- The right comparison of a composite based cospan transformation is obtained by whiskering
-and composing the two right comparisons. -/
-@[simp]
-theorem comp.rightIso
-    (psi : BasedCospanTransform F₁ G₁ F₂ G₂)
-    (phi : BasedCospanTransform F₂ G₂ F₃ G₃) :
-    (comp psi phi).rightIso =
-      BasedNatIso.whiskerLeft psi.right phi.rightIso ≪≫
-        BasedNatIso.whiskerRight psi.rightIso phi.base := rfl
-
 end BasedCospanTransform
 
 end CategoryTheory

@@ -21,5 +21,4 @@ ReasLib.  This chapter entry records the source label and exact reusable type.
 -/
 
 /- Lemma 15.126.7: the multiplicity of a parameter ideal is bounded by its colength. -/
-@[stacks 0BWW "Lemma 15.126.7, parameter-ideal multiplicity bound"]
-#check @Ideal.HilbertSamuel.multiplicity_le_quotient_length_of_parameters
+

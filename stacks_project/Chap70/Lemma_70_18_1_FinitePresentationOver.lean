@@ -25,29 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.finitePresentationOverProperty :
-  (T : Scheme.{u}) → ObjectProperty (AlgebraicSpace T))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePresentationOver :
-  Scheme.{u} → Type (u + 1))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePresentationOver.inclusion :
-  (T : Scheme.{u}) → FinitePresentationOver T ⥤ AlgebraicSpace T)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePresentationOver.of :
-  ∀ {T : Scheme.{u}} (X : AlgebraicSpace T),
-    FinitePresentation (toBase X) → FinitePresentationOver T)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePresentationOver.of_obj :
-  ∀ {T : Scheme.{u}} (X : AlgebraicSpace T) (h : FinitePresentation (toBase X)),
-    (FinitePresentationOver.of X h).obj = X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePresentationOver.condition :
-  ∀ {T : Scheme.{u}} (X : FinitePresentationOver T),
-    FinitePresentation (toBase X.obj))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePresentationOver.mem_iff :
-  ∀ {T : Scheme.{u}} (X : AlgebraicSpace T),
-    FinitePresentation (toBase X) ↔ ∃ Y : FinitePresentationOver T, Y.obj = X)
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -21,5 +21,4 @@ public import ReasLib.Algebra.Homology.CochainComplex.BerthelotOgus.Eta.Int.Quas
 
 /- Lemma 15.96.3, tag `0F7Q`: a quasi-isomorphism between integer-indexed complexes of
 termwise `f`-torsion-free modules induces a quasi-isomorphism after applying `η_f`. -/
-@[stacks 0F7Q "Berthelot-Ogus eta preserves quasi-isomorphisms"]
-#check @CochainComplex.BerthelotOgus.Int.functor_map_quasiIso
+

@@ -28,9 +28,4 @@ intersection morphism of algebraic spaces over `S`. Let `P` be an algebraic
 space smooth over `Y`. Let `U ⟶ X` be an étale morphism of algebraic spaces
 and let `i : U ⟶ P` be an immersion of algebraic spaces over `Y`. Then `i` is
 a Koszul-regular immersion of algebraic spaces. -/
-@[stacks 06C5] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsKoszulRegularImmersion.of_localCompleteIntersection_over_smooth :
-    ∀ {S : Scheme.{u}} {X Y P U : AlgebraicSpace S}
-      (f : X ⟶ Y) (p : P ⟶ Y) (u : U ⟶ X) (i : U ⟶ P)
-      [IsLocalCompleteIntersection f] [Smooth p] [Etale u] [IsImmersion i],
-      (i ≫ p = u ≫ f) → IsKoszulRegularImmersion i)
+

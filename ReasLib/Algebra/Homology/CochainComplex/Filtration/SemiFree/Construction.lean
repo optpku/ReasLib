@@ -37,20 +37,6 @@ def IsDirectSumOfShiftedFree (P : CochainComplex (ModuleCat.{u, u} A) ℤ) : Pro
 
 namespace IsDirectSumOfShiftedFree
 
-/-- A direct sum of shifted free cochain complexes admits a semi-free filtration. -/
-theorem hasSemiFreeFiltration {P : CochainComplex (ModuleCat.{u, u} A) ℤ}
-    (hP : IsDirectSumOfShiftedFree P) :
-    HasSemiFreeFiltration P := sorry
-
 end IsDirectSumOfShiftedFree
-
-/-- An admissible short exact sequence with shifted-free end terms gives a semi-free filtration of
-its middle term. -/
-theorem hasSemiFreeFiltration_of_admissibleShortExact_of_shiftedFree
-    (S : ShortComplex (ModuleCat.DGMod A))
-    (hS : IsAdmissibleShortExact (dgModuleUnderlyingGradedHomSystem (A := A)) S)
-    (hX₁ : IsDirectSumOfShiftedFree S.X₁)
-    (hX₃ : IsDirectSumOfShiftedFree S.X₃) :
-    HasSemiFreeFiltration S.X₂ := sorry
 
 end CochainComplex

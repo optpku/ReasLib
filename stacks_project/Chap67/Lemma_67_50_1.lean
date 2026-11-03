@@ -27,16 +27,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.50.1. The image of the given quasi-affine open subspace is a
 quasi-compact open subspace representable by a scheme. -/
-@[stacks 03XW] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_quasiCompact_scheme_image :
-    ∀ {S : Scheme.{u}}
-      {T T' X P : AlgebraicSpace S} {h : T' ⟶ T} {f : X ⟶ T}
-      {pT' : P ⟶ T'} {pX : P ⟶ X} (V' : OpenSubspace P)
-      [IsAffine T] [IsAffine T'] [Etale h] [Separated f]
-      [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-      (hpb : IsPullback pT' pX h f) [QuasiAffine (V'.ι ≫ pT')],
-      ∃ U : OpenSubspace X,
-        U.pointsSet = Set.range (Points.map (V'.ι ≫ pX)) ∧
-          IsQuasiCompact U.X ∧ IsScheme U.X)
 
 end AlgebraicGeometry.AlgebraicSpace

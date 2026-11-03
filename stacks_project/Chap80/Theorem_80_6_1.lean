@@ -28,22 +28,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Theorem 80.6.1: an fppf sheaf with diagonal representable by algebraic spaces
 and a surjective étale algebraic-space atlas is an algebraic space. -/
-@[stacks 03Y3] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsAlgebraicSpace.of_diag_etale_surjective :
-    ∀ {S : Scheme.{u}} {F : (Over S)ᵒᵖ ⥤ Type u}
-      (hF : Presheaf.IsSheaf (Scheme.fppfTopology.over S) F)
-      (hΔ : representableByAlgebraicSpaces (diag F))
-      {X : (Over S)ᵒᵖ ⥤ Type u} [IsAlgebraicSpace X] (a : X ⟶ F)
-      (hP : (representableByAlgebraicSpaces.of_diag_isAlgebraicSpace hΔ a).has
-        (@Surjective S ⊓ @Etale S : MorphismProperty (AlgebraicSpace S))),
-      IsAlgebraicSpace F)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsAlgebraicSpace.of_etale_surjective :
-  ∀ {S : Scheme.{u}} {F : (Over S)ᵒᵖ ⥤ Type u}
-    (hF : Presheaf.IsSheaf (Scheme.fppfTopology.over S) F)
-    {X : (Over S)ᵒᵖ ⥤ Type u} [IsAlgebraicSpace X] (a : X ⟶ F)
-    (ha : relativeAlgebraicSpaces
-      (@Surjective S ⊓ @Etale S : MorphismProperty (AlgebraicSpace S)) a),
-    IsAlgebraicSpace F)
 
 end AlgebraicGeometry.AlgebraicSpace

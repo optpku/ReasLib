@@ -20,5 +20,4 @@ The free-complement statement is recalled from its canonical ReasLib owner.
 @[expose] public section
 
 -- Lemma 15.129.2: every projective module has a free complement.
-@[stacks 0GVG]
-#check @Module.Projective.exists_free_prod_free
+

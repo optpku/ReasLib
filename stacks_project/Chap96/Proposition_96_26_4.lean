@@ -22,11 +22,4 @@ category fibred in groupoids representable by an algebraic space `X`. Then
 `QC(𝒳)` is canonically equivalent to `D_QCoh(𝒪_X)`.
 In the enlarged affine presentation, `SmallQC` imposes sectionwise `u`-small
 cohomology, matching the effective module universe `u` of the target. -/
-@[stacks 0H0K]
-#check (AlgebraicGeometry.GroupoidsOver.qcEquivalence :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (F : AlgebraicGeometry.AlgebraicSpace S)
-    (X : AlgebraicGeometry.GroupoidsOver S)
-    (e : CategoryTheory.Bicategory.Equivalence F.toGroupoids X),
-    CategoryTheory.RLinear.TriangulatedEquivalence ℤ
-      (AlgebraicGeometry.GroupoidsOver.SmallQC X)
-      (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh F))
+

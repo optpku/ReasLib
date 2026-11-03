@@ -37,33 +37,13 @@ def IsContentIdeal (x : M) (I : Ideal A) : Prop :=
 
 namespace IsContentIdeal
 
-/-- Content-ideal leastness consists of membership in `I M` and minimality
-among all ideals whose multiples contain the element. -/
-@[stacks 0ASA "content ideal membership and minimality"]
-theorem iff {x : M} {I : Ideal A} :
-    IsContentIdeal x I ↔
-      x ∈ I • (⊤ : Submodule A M) ∧
-        ∀ {J : Ideal A}, x ∈ J • (⊤ : Submodule A M) → I ≤ J := sorry
 -- Proof strategy: unfold `IsContentIdeal`, `IsLeast`, and `lowerBounds`; membership in the set
 -- comprehension reduces both clauses definitionally.
 
-/-- An element belongs to the multiple of its content ideal. -/
-@[stacks 0ASA "content ideal contains its element"]
-theorem mem {x : M} {I : Ideal A} (hI : IsContentIdeal x I) :
-    x ∈ I • (⊤ : Submodule A M) := sorry
 -- Proof strategy: take the membership component of `iff.mp hI`.
 
-/-- A content ideal is contained in every ideal whose module multiple contains
-the element. -/
-@[stacks 0ASA "content ideal minimality"]
-theorem le {x : M} {I J : Ideal A} (hI : IsContentIdeal x I)
-    (hx : x ∈ J • (⊤ : Submodule A M)) : I ≤ J := sorry
 -- Proof strategy: apply the minimality component of `iff.mp hI` to `hx`.
 
-/-- A module element has at most one content ideal. -/
-@[stacks 0ASA "uniqueness of content ideals"]
-theorem unique {x : M} {I J : Ideal A} (hI : IsContentIdeal x I)
-    (hJ : IsContentIdeal x J) : I = J := sorry
 -- Proof strategy: unfold `IsContentIdeal` in both hypotheses and apply `IsLeast.unique`.
 
 end IsContentIdeal

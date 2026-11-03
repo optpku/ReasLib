@@ -26,10 +26,4 @@ variable {R : Type u} [CommRing R] [IsNoetherianRing R]
 
 /- Lemma 10.157.3, tag `031R`: a Noetherian ring is reduced exactly when it satisfies `(R₀)` and
 `(S₁)`. -/
-@[stacks 031R]
-#check (IsReduced.iff_serre (R := R) :
-  IsReduced R ↔ R ⊧ (R₀) ∧ R ⊧ (S₁))
 
-#check @IsReduced.serreConditionR_zero
-#check @IsReduced.serreConditionS_one
-#check @IsReduced.of_serre

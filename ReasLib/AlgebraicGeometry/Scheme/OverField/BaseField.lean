@@ -69,15 +69,6 @@ def intersection_eq_base (X : SchemeOverField k) : Prop :=
       Nonempty (K →ₐ[k] X.left.residueField x.1)) →
     Function.Surjective (algebraMap k K)
 
-/-- The closed-point residue-field intersection condition is equivalently the assertion that
-every common field subextension of the closed-point residue fields is the base field. -/
-theorem intersection_eq_base_iff (X : SchemeOverField k) :
-    intersection_eq_base X ↔
-      ∀ (K : CommAlgOverField k) (_ : IsField K),
-        (∀ x : closedPoints X.left,
-          Nonempty (K →ₐ[k] X.left.residueField x.1)) →
-        Function.Surjective (algebraMap k K) := sorry
-
 end ClosedPointResidues
 
 end AlgebraicGeometry.SchemeOverField.BaseField

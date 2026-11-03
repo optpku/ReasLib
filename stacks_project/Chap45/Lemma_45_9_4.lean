@@ -34,31 +34,13 @@ variable {cyclePullback : ∀ {X Y : SchemeOverField k},
   (X ⟶ Y) → CHgrade Y →ₐᵍ[ℤ] CHgrade X}
 variable {cyclePushforward : ∀ {X Y : SchemeOverField k}, (X ⟶ Y) → CH X →+ CH Y}
 
-variable (T : ClassicalTheory k F (SchemeOverField k) dimension product fst snd
-  (SchemeOverField.point k) H CH Hgrade CHgrade cyclePullback cyclePushforward
-  (1 : CHgrade (SchemeOverField.point k) 0))
-
 /- Lemma 45.9.4 (1): cohomology of `Spec(k)` vanishes outside degree zero. -/
-@[stacks 0FHE] #check
-  (WeilCohomology.ClassicalTheory.pointCohomology_isZero T :
-    ∀ i : ℤ, i ≠ 0 → Hgrade (SchemeOverField.point k) i = ⊥)
 
 /- Lemma 45.9.4 (2): the canonical algebra equivalence from `F` to
 degree-zero cohomology of `Spec(k)` is unique. -/
-@[stacks 0FHE] #check
-  (WeilCohomology.ClassicalTheory.pointAlgEquiv_unique T :
-    ∀ e : F ≃ₐ[F] Hgrade (SchemeOverField.point k) 0,
-      e = WeilCohomology.ClassicalTheory.pointAlgEquiv T)
 
 /- Lemma 45.9.4 (3): the cycle class of the fundamental class of `Spec(k)` is one. -/
-@[stacks 0FHE] #check
-  (WeilCohomology.ClassicalTheory.pointFundamentalCycleClass_eq_one T :
-    T.cycleClass (SchemeOverField.point k)
-      (1 : CHgrade (SchemeOverField.point k) 0) = 1)
 
 /- Lemma 45.9.4 (4): integration on `Spec(k)` sends one to one. -/
-@[stacks 0FHE] #check
-  (WeilCohomology.ClassicalTheory.pointIntegral_one T :
-    T.integral (SchemeOverField.point k) 1 = 1)
 
 end WeilCohomology

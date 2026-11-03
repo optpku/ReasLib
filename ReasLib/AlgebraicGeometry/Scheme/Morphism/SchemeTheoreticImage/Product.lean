@@ -54,15 +54,4 @@ instance imageιOver_isClosedImmersion (f : A ⟶ X) :
     IsClosedImmersion (imageιOver f).left :=
   inferInstanceAs (IsClosedImmersion f.left.imageι)
 
-/-- Over a field, the product of the canonical scheme-theoretic image factorizations of two
-quasi-compact morphisms is a scheme-theoretic image factorization of their product. -/
-theorem isSchemeTheoreticImageFactorization_tensor_overField
-    {k : Type u} [Field k]
-    {A X B Y : Over (Spec (CommRingCat.of k))}
-    (f : A ⟶ X) (g : B ⟶ Y)
-    [QuasiCompact f.left] [QuasiCompact g.left] :
-    IsSchemeTheoreticImageFactorization ((f ⊗ₘ g).left)
-      ((toImageOver f ⊗ₘ toImageOver g).left)
-      ((imageιOver f ⊗ₘ imageιOver g).left) := sorry
-
 end AlgebraicGeometry.Scheme.Hom

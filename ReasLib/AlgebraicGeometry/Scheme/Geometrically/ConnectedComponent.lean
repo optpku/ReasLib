@@ -42,29 +42,6 @@ def isConnected
       Flat I.subschemeι ∧ (I.support : Set X) = C.set →
         GeometricallyConnected (I.subschemeι ≫ f)
 
-/-- Geometric connectedness of a component is equivalent to unique existence of its flat
-ideal-sheaf presentation together with geometric connectedness of every such presentation. -/
-theorem isConnected_iff
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) (C : _root_.ConnectedComponents X) :
-    isConnected f C ↔
-      (∃! I : X.IdealSheafData,
-          Flat I.subschemeι ∧ (I.support : Set X) = C.set) ∧
-        ∀ I : X.IdealSheafData,
-          Flat I.subschemeι ∧ (I.support : Set X) = C.set →
-            GeometricallyConnected (I.subschemeι ≫ f) := sorry
-
-/-- If a scheme has finitely many irreducible components and all canonical reduced components are
-geometrically irreducible, then every connected component is geometrically connected. -/
-@[stacks 054S]
-theorem of_geometricallyIrreducible
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k))
-    [Finite (irreducibleComponents X)]
-    (hgeom : GeometricallyIrreducible.Components.all f)
-    (C : _root_.ConnectedComponents X) :
-    isConnected f C := sorry
-
 end GeometricallyConnected.Components
 
 end AlgebraicGeometry

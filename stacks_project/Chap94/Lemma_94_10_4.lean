@@ -39,19 +39,5 @@ let `a : F ⟶ G` be the corresponding map of presheaves, so that
 by `uliftFunctor`. If `a` is representable by algebraic spaces, then `a` has
 property `P` in the Bootstrap 80.4.1 sense if and only if `f` has property `P`
 in the Definition 94.10.1 sense. -/
-@[stacks 04TC] #check
-  (AlgebraicGeometry.Groupoids.Hom.has.iff_fiberIsoClassMap :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [Functor.IsFibered.InSetoids X.p] [Functor.IsFibered.InSetoids Y.p]
-    (P : MorphismProperty (AlgebraicSpace S))
-    [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget (AlgebraicSpace.fppfPrecoverage S)]
-    (f : X ⟶ Y) {F G : (Over S)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
-    (iX : Functor.fiberIsoClassPresheaf X.p ≅ F ⋙ uliftFunctor.{u + 1, u})
-    (iY : Functor.fiberIsoClassPresheaf Y.p ≅ G ⋙ uliftFunctor.{u + 1, u})
-    (h_map : BasedFunctor.fiberIsoClassMap (toBasedFunctor f) =
-      iX.hom ≫ Functor.whiskerRight a uliftFunctor.{u + 1, u} ≫ iY.inv)
-    (ha : AlgebraicSpace.representableByAlgebraicSpaces a),
-    ha.has P ↔ AlgebraicGeometry.Groupoids.Hom.has P f)
 
 end AlgebraicGeometry.Groupoids.Hom

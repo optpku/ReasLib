@@ -27,19 +27,4 @@ open CategoryTheory.Cech.Refinement
 @[stacks 08BM "row Cech refinement"]
 #check @CategoryTheory.Cech.Refinement.row
 
-@[stacks 08BM "double Cech refinement"]
-#check @CategoryTheory.Cech.Refinement.double
-
-@[stacks 08BM "total Cech refinement"]
-#check @CategoryTheory.Cech.Refinement.total
-
-@[stacks 08BM "total Cech refinement map"]
-#check @CategoryTheory.Cech.Refinement.map
-
-@[stacks 08BM "total Cech refinement map as a totalized double map"]
-#check @CategoryTheory.Cech.Refinement.map_eq_total_map
-
-@[stacks 08BM "naturality of the total Cech refinement map"]
-#check @CategoryTheory.Cech.Refinement.map_naturality
-
 end

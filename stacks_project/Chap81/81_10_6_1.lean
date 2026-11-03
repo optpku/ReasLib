@@ -21,8 +21,4 @@ The standing source situation assumes f quasi-compact and quasi-separated, i a
 closed immersion of finite presentation, f⁻¹Z → Z an isomorphism, and f flat at
 every point of f⁻¹Z. This canonical construction already exists for any f and
 closed immersion i. -/
-@[stacks 0AEW] #check
-  (AlgebraicGeometry.AlgebraicSpace.QCoh.FormalGlueing.functor :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : Y ⟶ X) (i : Z ⟶ X),
-      [IsClosedImmersion i] → QCoh X ⥤
-        AlgebraicGeometry.AlgebraicSpace.QCoh.FormalGlueing.category f i)
+

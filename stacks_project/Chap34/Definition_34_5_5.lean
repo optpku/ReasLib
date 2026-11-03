@@ -26,4 +26,4 @@ is exposed by `StandardSmoothCovering.smoothCovering`. -/
 @[stacks 0223] #check
   (AlgebraicGeometry.StandardSmoothCovering.{u} :
     ∀ (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T], Type (u + 1))
-#check AlgebraicGeometry.StandardSmoothCovering.smoothCovering
+

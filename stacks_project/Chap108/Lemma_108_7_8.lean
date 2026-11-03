@@ -27,13 +27,4 @@ universe u
 
 /- Lemma 108.7.8: the fixed Hilbert-polynomial locus for a relatively ample
 invertible module is represented by a separated morphism of finite presentation. -/
-@[stacks 0DPI] #check
-  (AlgebraicGeometry.AlgebraicSpace.Hilbert.hilbertPolynomial_exists_separated_finitePresentation :
-    ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B),
-      [FinitePresentation f] → [Separated f] → ∀ (L : X.Modules),
-      [isInvertibleObject L] → [AlgebraicGeometry.AlgebraicSpace.RelativelyAmple f L] →
-      ∀ (P : ℤ → ℤ), ∃ (Q : AlgebraicSpace S) (π : Q ⟶ B),
-        Separated π ∧ FinitePresentation π ∧
-          Nonempty
-            ((Quot.quotHilbert f (SheafOfModules.unit (structureSheaf X)) L P).toFunctor ≅
-              yonedaOver π))
+

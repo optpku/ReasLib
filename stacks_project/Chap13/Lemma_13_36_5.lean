@@ -16,4 +16,4 @@ open CategoryTheory.ObjectProperty
 
 -- Lemma 13.36.5: weak generation is the reusable consequence of the canonical classical
 -- triangulated-generator predicate.
-@[stacks 09SL] #check @CategoryTheory.ObjectProperty.IsClassicalTriangulatedGenerator.isWeak
+

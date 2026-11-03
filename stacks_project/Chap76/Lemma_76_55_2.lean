@@ -18,8 +18,4 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace Limits
 
 /- Lemma 76.55.2: The property of being at-worst-nodal of relative dimension 1
 is preserved under base change. -/
-@[stacks 0DSF] #check
-  (AlgebraicGeometry.AlgebraicSpace.AtWorstNodal.instIsStableUnderBaseChange :
-    ∀ {S : Scheme.{u}},
-      (etaleLocal (@AlgebraicGeometry.AtWorstNodal : MorphismProperty Scheme.{u}) :
-        MorphismProperty (AlgebraicSpace S)).IsStableUnderBaseChange)
+

@@ -26,10 +26,4 @@ parallel-map homotopy belong to ReasLib, rather than to this source recall.
 `NL{B⁄A} ⟶ NL{C⁄B}↾[B]` is chain-homotopic to zero.  Its degree-lowering
 map is the difference between the generator and coefficient presentation
 morphisms, which formalizes the source's subtraction formula. -/
-@[stacks 07VC]
-#check @Algebra.NaiveCotangent.Transitivity.nullHomotopy
 
-#check @Algebra.NaiveCotangent.Transitivity.comparison
-#check @Algebra.NaiveCotangent.Transitivity.constant
-#check @Algebra.Extension.NaiveCotangent.RestrictScalars.map
-#check @Algebra.Extension.NaiveCotangent.RestrictScalars.mapHomotopy

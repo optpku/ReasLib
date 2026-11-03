@@ -38,58 +38,6 @@ variable {J : Type uJ} [Bicategory.{wJ, vJ} J]
 variable {B : Type uB} [Bicategory.{wB, vB} B]
 variable {E : Pseudofunctor J B}
 
-/-- The identity apex map presents the pseudocone obtained by postcomposing with the
-identity diagram transformation.
-
-This specializes the generic `lift.id.comparisonIso` and then applies the inverse right
-unitor in the strong-transformation bicategory. -/
-noncomputable def mapDiagram.id.comparisonIso (S : PseudoCone E) :
-    (S.comparison S.pt).obj (𝟙 S.pt) ≅
-      (postcomposeObj (𝟙 E) S).π :=
-  PseudoCone.lift.id.comparisonIso S ≪≫ (ρ_ S.π).symm
-
-/-- The forward cell of the identity-diagram presentation is the generic identity
-presentation followed by the inverse right unitor. -/
-@[simp]
-theorem mapDiagram.id.comparisonIso.hom (S : PseudoCone E) :
-    (mapDiagram.id.comparisonIso S).hom =
-      (PseudoCone.lift.id.comparisonIso S).hom ≫
-        (ρ_ S.π).inv := sorry
-
-/-- The inverse cell of the identity-diagram presentation is the right unitor followed by
-the inverse generic identity presentation. -/
-@[simp]
-theorem mapDiagram.id.comparisonIso.inv (S : PseudoCone E) :
-    (mapDiagram.id.comparisonIso S).inv =
-      (ρ_ S.π).hom ≫
-        (PseudoCone.lift.id.comparisonIso S).inv := sorry
-
-/-- The universal map induced by the identity diagram transformation is canonically
-isomorphic to the identity map of the bilimit apex. -/
-noncomputable abbrev mapDiagram.id.iso
-    (S : PseudoCone E) [S.IsBilimit] :
-    𝟙 S.pt ≅ mapDiagram S S (𝟙 E) :=
-  PseudoCone.lift.uniqueIso (postcomposeObj (𝟙 E) S) S
-    (𝟙 S.pt) (mapDiagram.id.comparisonIso S)
-
-/-- Under the represented comparison, the forward identity coherence is the explicit
-identity-diagram presentation followed by the inverse universal comparison. -/
-@[simp]
-theorem mapDiagram.id.iso.map_hom
-    (S : PseudoCone E) [S.IsBilimit] :
-    (S.comparison S.pt).map (mapDiagram.id.iso S).hom =
-      (mapDiagram.id.comparisonIso S ≪≫
-        (mapDiagram.comparisonIso S S (𝟙 E)).symm).hom := sorry
-
-/-- Under the represented comparison, the inverse identity coherence is the inverse of
-the explicit identity-diagram presentation composite. -/
-@[simp]
-theorem mapDiagram.id.iso.map_inv
-    (S : PseudoCone E) [S.IsBilimit] :
-    (S.comparison S.pt).map (mapDiagram.id.iso S).inv =
-      (mapDiagram.id.comparisonIso S ≪≫
-        (mapDiagram.comparisonIso S S (𝟙 E)).symm).inv := sorry
-
 /- Data and axiom audit (mathlib 4.32):
 
 `mapDiagram.id.comparisonIso` reuses `PseudoCone.lift.id.comparisonIso` and only appends a

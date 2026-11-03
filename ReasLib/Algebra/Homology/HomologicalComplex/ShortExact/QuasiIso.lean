@@ -25,10 +25,4 @@ namespace HomologicalComplex.HomologySequence
 variable {C ι : Type*} [Category* C] [Abelian C] {c : ComplexShape ι}
   {S₁ S₂ : ShortComplex (HomologicalComplex C c)}
 
-/-- In a morphism between short exact rows of homological complexes, quasi-isomorphisms on
-the two outer components force the middle component to be a quasi-isomorphism. -/
-theorem quasiIso_τ₂ (φ : S₁ ⟶ S₂) (hS₁ : S₁.ShortExact) (hS₂ : S₂.ShortExact)
-    (h₁ : QuasiIso φ.τ₁) (h₃ : QuasiIso φ.τ₃) : QuasiIso φ.τ₂ := sorry
-
-
 end HomologicalComplex.HomologySequence

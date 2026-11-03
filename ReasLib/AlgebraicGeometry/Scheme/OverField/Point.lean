@@ -25,9 +25,6 @@ namespace AlgebraicGeometry.SchemeOverField
 def point (k : Type u) [Field k] : SchemeOverField k :=
   ⊤_ (SchemeOverField k)
 
-/-- The structure morphism of `point k` is an isomorphism to `Spec k`. -/
-instance pointHomIsIso (k : Type u) [Field k] : IsIso (point k).hom := sorry
-
 /-- The chosen spectrum of a field is terminal among schemes over that field. -/
 def pointIsTerminal (k : Type u) [Field k] : IsTerminal (point k) :=
   terminalIsTerminal

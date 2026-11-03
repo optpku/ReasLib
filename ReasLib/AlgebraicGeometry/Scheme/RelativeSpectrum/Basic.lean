@@ -62,27 +62,6 @@ def relativeSpectrumPairPullbackMap
     relativeSpectrumPair A T → relativeSpectrumPair A T' :=
   relativeSpectrumFunctorMap A (op a)
 
-/-- The action on relative-spectrum points preserves identity morphisms. -/
-theorem relativeSpectrumFunctor_map_id (A : S.QcAlgebraUnder) (X : Schemeᵒᵖ) :
-    relativeSpectrumFunctorMap A (𝟙 X) = id := sorry
-
-/-- The action on relative-spectrum points preserves composition in `Schemeᵒᵖ`. -/
-theorem relativeSpectrumFunctor_map_comp (A : S.QcAlgebraUnder) {X Y Z : Schemeᵒᵖ}
-    (a : X ⟶ Y) (b : Y ⟶ Z) :
-    relativeSpectrumFunctorMap A (a ≫ b) =
-      relativeSpectrumFunctorMap A b ∘ relativeSpectrumFunctorMap A a := sorry
-
-/-- The contravariant functor of points associated to a quasi-coherent algebra sheaf. -/
-def relativeSpectrumFunctor (A : S.QcAlgebraUnder) : Schemeᵒᵖ ⥤ Type u where
-  obj T := relativeSpectrumPair A (unop T)
-  map a := TypeCat.ofHom (relativeSpectrumFunctorMap A a)
-  map_id X := congrArg TypeCat.ofHom (relativeSpectrumFunctor_map_id A X)
-  map_comp a b := congrArg TypeCat.ofHom (relativeSpectrumFunctor_map_comp A a b)
-
-/-- Evaluating the relative-spectrum functor on a scheme recovers its explicit pair type. -/
-theorem relativeSpectrumFunctor_obj (A : S.QcAlgebraUnder) (T : Scheme.{u}) :
-    (relativeSpectrumFunctor A).obj (op T) = relativeSpectrumPair A T := sorry
-
 /-- The algebra map carried by a relative-spectrum point. -/
 def relativeSpectrumUniversalMap
     (A : S.QcAlgebraUnder) {X : Scheme.{u}}

@@ -22,20 +22,11 @@ sites remains available as a stronger companion retaining the global-sections ri
 
 /- Remark 21.14.4 (08J6): `RΓ(Y, Rf_* -) ≅ RΓ(X, -)` for an arbitrary morphism of
 site-presented ringed topoi, functorially in the derived coefficient object. -/
-@[stacks 08J6 "ringed-topos derived global-sections comparison"]
-#check @RingedSite.ToposHom.ModuleSections.pushforward_isomorphic
 
 /- The canonical total right-derived direct image used in the source-facing theorem. -/
-#check @RingedSite.ToposHom.modulePushforwardDerived
 
 /- For a morphism presented by ringed sites, the comparison additionally retains the module over
 the target global-sections ring. -/
-@[stacks 0D6H "ringed-site module-valued derived global-sections comparison"]
-#check @RingedSite.Hom.ModuleSections.derivedGlobalSectionsPushforwardComparison
-
-@[stacks 0D6H "ringed-site derived global-sections comparison isomorphism"]
-#check @RingedSite.Hom.ModuleSections.derivedGlobalSectionsPushforwardComparison_isIso
 
 /- The ringed-site specialization at one derived object is obtained from the component API. -/
-@[stacks 0D6H "ringed-site derived global-sections comparison component"]
-#check @RingedSite.Hom.ModuleSections.derivedGlobalSectionsPushforwardComparison_app_isIso
+

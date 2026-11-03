@@ -55,38 +55,10 @@ def FiniteLocalArtinianCoproduct.toSpec {X : SchemeOverField k}
       Spec (CommRingCat.of k) :=
   (sigmaSpec D.ι D.algebra).hom
 
-/-- A finite local-Artinian coproduct presentation exposes the local, Artinian,
-finite-dimensional, and over-base isomorphism conditions on all its components. -/
-theorem FiniteLocalArtinianCoproduct.spec {X : SchemeOverField k}
-    (D : FiniteLocalArtinianCoproduct X) :
-    (∀ i : D.ι, IsLocalRing (D.algebra i)) ∧
-      (∀ i : D.ι, IsArtinianRing (D.algebra i)) ∧
-      (∀ i : D.ι, FiniteDimensional k (D.algebra i)) ∧
-      Nonempty (X ≅ Over.mk D.toSpec) := sorry
-
-/-- A locally algebraic scheme of topological Krull dimension zero over a field
-admits a coproduct presentation by spectra of finite-dimensional local Artinian
-algebras over that field. -/
-theorem FiniteLocalArtinianCoproduct.exists_of_locallyAlgebraic_of_dimZero
-    (X : SchemeOverField k) [LocallyAlgebraic X]
-    (hX : topologicalKrullDim X.left = 0) :
-    Nonempty (FiniteLocalArtinianCoproduct X) := sorry
-
 end AlgebraicGeometry.SchemeOverField
 
 namespace AlgebraicGeometry.Algebraic
 
 variable {k : Type u} [Field k]
-
-/-- A zero-dimensional algebraic scheme over a field is affine. -/
-theorem isAffine_of_dimZero (X : SchemeOverField k) [Algebraic X]
-    (hX : topologicalKrullDim X.left = 0) :
-    IsAffine X.left := sorry
-
-/-- The structure morphism of a zero-dimensional algebraic scheme over a field is
-finite. -/
-theorem isFinite_of_dimZero (X : SchemeOverField k) [Algebraic X]
-    (hX : topologicalKrullDim X.left = 0) :
-    IsFinite X.hom := sorry
 
 end AlgebraicGeometry.Algebraic

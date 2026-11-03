@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.ValuativeCriterion
 
-/-- A separated morphism of algebraic stacks satisfies the uniqueness part of
-the valuative criterion. -/
-@[stacks 0CLU]
-instance Uniqueness.of_separated {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [Separated f] :
-    Uniqueness f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.ValuativeCriterion

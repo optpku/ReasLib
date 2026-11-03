@@ -27,28 +27,3 @@ open TopologicalRing
       [CommRing B] [TopologicalSpace B] [IsAdicRing B] [IsNoetherianRing B],
       (B →+* A) → Prop) → Prop)
 
-#check (TopologicalRing.Noetherian.isStableUnderComposition_iff :
-  ∀ (P : ∀ {A B : Type u}
-      [CommRing A] [TopologicalSpace A] [IsAdicRing A] [IsNoetherianRing A]
-      [CommRing B] [TopologicalSpace B] [IsAdicRing B] [IsNoetherianRing B],
-      (B →+* A) → Prop),
-    Noetherian.IsStableUnderComposition P ↔
-      ∀ {A B C : Type u}
-        [CommRing A] [TopologicalSpace A] [IsAdicRing A] [IsNoetherianRing A]
-        [CommRing B] [TopologicalSpace B] [IsAdicRing B] [IsNoetherianRing B]
-        [CommRing C] [TopologicalSpace C] [IsAdicRing C] [IsNoetherianRing C]
-        (φ : B →+* A) (ψ : C →+* B),
-        Continuous φ → Continuous ψ → P φ → P ψ → P (φ.comp ψ))
-
-#check (TopologicalRing.Noetherian.IsStableUnderComposition.comp :
-  ∀ (P : ∀ {A B : Type u}
-      [CommRing A] [TopologicalSpace A] [IsAdicRing A] [IsNoetherianRing A]
-      [CommRing B] [TopologicalSpace B] [IsAdicRing B] [IsNoetherianRing B],
-      (B →+* A) → Prop)
-    {A B C : Type u}
-    [CommRing A] [TopologicalSpace A] [IsAdicRing A] [IsNoetherianRing A]
-    [CommRing B] [TopologicalSpace B] [IsAdicRing B] [IsNoetherianRing B]
-    [CommRing C] [TopologicalSpace C] [IsAdicRing C] [IsNoetherianRing C],
-    Noetherian.IsStableUnderComposition P →
-    ∀ (φ : B →+* A) (ψ : C →+* B),
-      Continuous φ → Continuous ψ → P φ → P ψ → P (φ.comp ψ))

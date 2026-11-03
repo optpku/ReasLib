@@ -27,9 +27,4 @@ universe u
 The typed checks below preserve this source-facing module as an importable bridge. -/
 #check (AlgebraicGeometry.Scheme.GeometricPoint.ProetaleNeighborhood :
     ∀ {S : Scheme.{u}} (s : Scheme.GeometricPoint S), Type (u + 1))
-#check (AlgebraicGeometry.Scheme.GeometricPoint.toSmallProetalePoint :
-    ∀ {S : Scheme.{u}} (s : Scheme.GeometricPoint S),
-      (AlgebraicGeometry.Scheme.ProEt.topology S).Point)
-#check (AlgebraicGeometry.Scheme.ProEt.stalk :
-    ∀ {S : Scheme.{u}} (s : Scheme.GeometricPoint S)
-      (F : S.ProEtᵒᵖ ⥤ Type u), Type u)
+

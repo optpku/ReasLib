@@ -28,21 +28,6 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
-/-- A quasicoherent derived object on a proper scheme over a field is bounded coherent exactly when
-its total Ext from every perfect object is finite-dimensional over the base field. -/
-theorem boundedCoherent_iff_finiteTotalExt
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f]
-    (K : Scheme.DerivedQCoh X) :
-    (DerivedCategory.cohomologyIn
-      (SheafOfModules.isCoherent X.toRingedSpace.ringCatSheaf) K.obj ∧
-      (t.bounded : ObjectProperty
-        (RingedSpace.ModuleDerived X.toRingedSpace)) K.obj) ↔
-      ∀ E : RingedSpace.ModuleDerived X.toRingedSpace,
-        RingedSpace.ModuleDerived.IsPerfect E →
-          GradedObject.FiniteTotalDimension
-            (fun i : ℤ ↦ DerivedExt.value f E K.obj i) := sorry
-
 end AlgebraicGeometry.Scheme.DerivedQCoh
 
 end

@@ -39,27 +39,6 @@ variable {𝒪 : Sheaf J CommRingCat.{w}}
 
 namespace DifferentialGradedModule
 
-/-- Natural families of coefficient-sized module maps form small Hom types when the
-site object type is small in the coefficient universe. -/
-instance instLocallySmall [Small.{w} C] (𝒜 : DGA(𝒪)) :
-    LocallySmall.{w} (Mod(𝒜, d)) := sorry
-
-/-- Lemma 24.22.6 (0FS9): differential graded modules over `𝒜` on a site small in the coefficient
-universe have a separator. -/
-@[stacks 0FS9 "separator"]
-theorem hasSeparator [Small.{w} C] [LocallySmall.{w} C] (𝒜 : DGA(𝒪)) :
-    HasSeparator (Mod(𝒜, d)) := sorry
-
-/-- Lemma 24.22.6 (0FS9): differential graded modules over `𝒜` form a Grothendieck abelian
-category at the coefficient universe on a site small in that universe. -/
-@[stacks 0FS9 "Grothendieck abelian category"]
-instance instIsGrothendieckAbelian [Small.{w} C] [LocallySmall.{w} C]
-    (𝒜 : DGA(𝒪)) : IsGrothendieckAbelian.{w} (Mod(𝒜, d)) where
-  locallySmall := instLocallySmall 𝒜
-  hasFilteredColimitsOfSize := inferInstance
-  ab5OfSize := instAB5 𝒜
-  hasSeparator := hasSeparator 𝒜
-
 end DifferentialGradedModule
 
 end

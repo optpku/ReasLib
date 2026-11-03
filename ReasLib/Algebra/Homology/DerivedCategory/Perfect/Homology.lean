@@ -31,12 +31,4 @@ namespace DerivedCategory.IsPerfect
 
 variable {R : Type u} [Ring R]
 
-/-- Lemma 15.75.7 (066U): a bounded derived object with perfect cohomology modules is perfect. -/
-@[stacks 066U "bounded object with perfect cohomology"]
-theorem of_bounded_of_homology
-    (K : DerivedCategory.Bounded (ModuleCat R))
-    (hH : ∀ i : ℤ,
-      ((DerivedCategory.Bounded.homologyFunctor (ModuleCat R) i).obj K).IsPerfect) :
-    K.obj.IsPerfect := sorry
-
 end DerivedCategory.IsPerfect

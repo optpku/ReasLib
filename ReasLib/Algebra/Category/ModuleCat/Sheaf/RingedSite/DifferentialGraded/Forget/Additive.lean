@@ -38,10 +38,6 @@ variable {𝒪 : Sheaf J CommRingCat.{w}}
 
 namespace DifferentialGradedModule
 
-/-- Forgetting the differential of a differential graded module is additive. -/
-instance forgetToGraded_additive (𝒜 : DGA(𝒪)) :
-    (forgetToGraded 𝒜).Additive := sorry
-
 end DifferentialGradedModule
 
 end

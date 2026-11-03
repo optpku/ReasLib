@@ -40,11 +40,4 @@ def HasQuasicoherentSectionDescent (X : AffineScheme.{u})
       (fun i ↦ Over.mkIdTerminal.from
         ((Over.post AffineScheme.forgetToScheme).obj (K.obj i)))
 
-/-- A family of morphisms of affine schemes has quasicoherent section descent if and only if
-it is universally effective epimorphic. -/
-theorem hasQuasicoherentSectionDescent_iff_universalEffectiveEpi
-    (X : AffineScheme.{u}) (K : SemiRepresentableFamily.Over.{v} X) :
-    HasQuasicoherentSectionDescent X K ↔
-      SemiRepresentableFamily.Over.IsUniversalEffectiveEpiFamily K := sorry
-
 end AlgebraicGeometry.AffineScheme

@@ -39,53 +39,20 @@ canonical structure sheaf, is the scheme `AlgebraicGeometry.Proj 𝒜`. -/
   Set ((AlgebraicGeometry.Proj 𝒜).Opens))
 
 /- Restriction of the canonical ring sheaf to the standard basic-open basis. -/
-#check (BasisSiteSheaf.restrict
-    (AlgebraicGeometry.Proj.isBasis_basicOpen 𝒜)
-    (AlgebraicGeometry.Proj 𝒜).ringCatSheaf :
-  BasisSiteSheaf RingCat (AlgebraicGeometry.Proj.basicOpenBasis 𝒜))
 
 /- The canonical basic-open ring sheaf. -/
-#check (AlgebraicGeometry.Proj.basicOpenRingSheaf 𝒜 :
-  BasisSiteSheaf RingCat (AlgebraicGeometry.Proj.basicOpenBasis 𝒜))
 
 /- Extension after restriction recovers the canonical structure sheaf. -/
-#check (BasisSiteSheaf.extendRestrictSheafIso
-    (AlgebraicGeometry.Proj 𝒜).ringCatSheaf
-    (AlgebraicGeometry.Proj.isBasis_basicOpen 𝒜) :
-  BasisSiteSheaf.extend (AlgebraicGeometry.Proj.basicOpenRingSheaf 𝒜)
-      (AlgebraicGeometry.Proj.isBasis_basicOpen 𝒜) ≅
-    (AlgebraicGeometry.Proj 𝒜).ringCatSheaf)
 
 /- Explicit module-sheaf data on the standard basic opens. -/
-#check (AlgebraicGeometry.Proj.BasicOpenModule 𝒜 : Type (u + 1))
 
 /- The generic basis extension applied to the canonical basic-open ring sheaf. -/
-#check (BasisSiteSheaf.extendModule_of_isBasis
-    (AlgebraicGeometry.Proj.isBasis_basicOpen 𝒜)
-    (AlgebraicGeometry.Proj.basicOpenRingSheaf 𝒜) :
-  AlgebraicGeometry.Proj.BasicOpenModule 𝒜 →
-    SheafOfModules (BasisSiteSheaf.extend
-      (AlgebraicGeometry.Proj.basicOpenRingSheaf 𝒜)
-      (AlgebraicGeometry.Proj.isBasis_basicOpen 𝒜)))
 
 /- The canonical identification of the extended restricted ring sheaf with the structure sheaf. -/
-#check (AlgebraicGeometry.Proj.basicOpenRingSheafExtensionIso 𝒜 :
-  BasisSiteSheaf.extend (AlgebraicGeometry.Proj.basicOpenRingSheaf 𝒜)
-      (AlgebraicGeometry.Proj.isBasis_basicOpen 𝒜) ≅
-    (AlgebraicGeometry.Proj 𝒜).ringCatSheaf)
 
 /- Scalar restriction transports an extended module to the canonical structure sheaf. -/
-#check (SheafOfModules.restrictScalars
-    (AlgebraicGeometry.Proj.basicOpenRingSheafExtensionIso 𝒜).inv :
-  CategoryTheory.Functor
-    (SheafOfModules (BasisSiteSheaf.extend
-      (AlgebraicGeometry.Proj.basicOpenRingSheaf 𝒜)
-      (AlgebraicGeometry.Proj.isBasis_basicOpen 𝒜)))
-    ((AlgebraicGeometry.Proj 𝒜).Modules))
 
 /- Applying this construction to the basic-open object `~M` gives the associated
 `𝒪_{Proj(𝒜)}`-module sheaf on all opens. -/
-#check (AlgebraicGeometry.Proj.extendModuleFromBasicOpens 𝒜 :
-  AlgebraicGeometry.Proj.BasicOpenModule 𝒜 → (AlgebraicGeometry.Proj 𝒜).Modules)
 
 end

@@ -24,10 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DerivedQCoh.pushforwardCohomologyIn
 
-/-- Derived pushforward along a quasi-compact and quasi-separated morphism preserves
-coproducts indexed by types in the scheme universe. -/
-instance preservesCoproducts {X S : Scheme.{u}} (f : X ⟶ S)
-    [QuasiCompact f] [QuasiSeparated f] (I : Type u) :
-    PreservesColimitsOfShape (Discrete I) (pushforwardCohomologyIn f) := sorry
-
 end AlgebraicGeometry.Scheme.DerivedQCoh.pushforwardCohomologyIn

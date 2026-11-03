@@ -30,13 +30,4 @@ universe u v
 
 namespace AlgebraicGeometry.Proj
 
-/-- The truncated graded group `⨁_{d ≥ k} H^0(Proj 𝒜, twist d)` for an arbitrary chosen family
-of module-sheaf twists on `Proj 𝒜`. -/
-abbrev truncatedTwistGlobalSections
-    {A : Type u} {σ : Type v} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
-    (𝒜 : ℕ → σ) [GradedRing 𝒜]
-    (twist : ℤ → (Proj 𝒜).Modules) (k : ℤ) : Type u :=
-  DirectSum {d : ℤ // k ≤ d} fun d ↦
-    (RingedSpace.moduleCohomology (X := (Proj 𝒜).toRingedSpace) (twist d.1) 0 : Type u)
-
 end AlgebraicGeometry.Proj

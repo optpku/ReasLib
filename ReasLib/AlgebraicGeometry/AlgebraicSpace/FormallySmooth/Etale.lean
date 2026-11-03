@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.FormallySmooth
 
-/-- In a commutative square of algebraic spaces over a scheme, if the vertical
-arrows are étale and the bottom arrow is formally smooth, then the top arrow
-is formally smooth. -/
-theorem of_etale_commSq {S : Scheme.{u}} {U V X Y : AlgebraicSpace S}
-    {ψ : U ⟶ V} {a : U ⟶ X} {b : V ⟶ Y} {f : X ⟶ Y}
-    [AlgebraicSpace.Etale a] [AlgebraicSpace.Etale b] [FormallySmooth f]
-    (sq : CommSq ψ a b f) : FormallySmooth ψ := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.FormallySmooth

@@ -33,55 +33,9 @@ variable {S : Scheme.{u}}
 
 namespace lisseEtaleQCoh
 
-/-- Quasi-coherent lisse-étale modules on an algebraic stack form a weak Serre
-subcategory of all lisse-étale modules. -/
-@[stacks 07B4]
-instance isWeakSerreClass (X : GroupoidsOver S) [AlgebraicStack X] :
-    (lisseEtaleQuasiCoherent X).IsWeakSerreClass :=
-  sorry
-
-/-- The kernel of a morphism of quasi-coherent lisse-étale modules is
-quasi-coherent. -/
-instance isQuasicoherent_kernel {X : GroupoidsOver S} [AlgebraicStack X]
-    {F G : SheafOfModules.{u} (lisseEtaleStructureSheaf X)}
-    [F.IsQuasicoherent] [G.IsQuasicoherent] (f : F ⟶ G) :
-    (kernel f).IsQuasicoherent :=
-  (lisseEtaleQuasiCoherent X).prop_kernel f inferInstance inferInstance
-
-/-- The cokernel of a morphism of quasi-coherent lisse-étale modules is
-quasi-coherent. -/
-instance isQuasicoherent_cokernel {X : GroupoidsOver S} [AlgebraicStack X]
-    {F G : SheafOfModules.{u} (lisseEtaleStructureSheaf X)}
-    [F.IsQuasicoherent] [G.IsQuasicoherent] (f : F ⟶ G) :
-    (cokernel f).IsQuasicoherent :=
-  (lisseEtaleQuasiCoherent X).prop_cokernel f inferInstance inferInstance
-
 end lisseEtaleQCoh
 
 namespace flatFppfQCoh
-
-/-- Quasi-coherent flat-fppf modules on an algebraic stack form a weak Serre
-subcategory of all flat-fppf modules. -/
-@[stacks 07B4]
-instance isWeakSerreClass (X : GroupoidsOver S) [AlgebraicStack X] :
-    (flatFppfQuasiCoherent X).IsWeakSerreClass :=
-  sorry
-
-/-- The kernel of a morphism of quasi-coherent flat-fppf modules is
-quasi-coherent. -/
-instance isQuasicoherent_kernel {X : GroupoidsOver S} [AlgebraicStack X]
-    {F G : SheafOfModules.{u} (flatFppfStructureSheaf X)}
-    [F.IsQuasicoherent] [G.IsQuasicoherent] (f : F ⟶ G) :
-    (kernel f).IsQuasicoherent :=
-  (flatFppfQuasiCoherent X).prop_kernel f inferInstance inferInstance
-
-/-- The cokernel of a morphism of quasi-coherent flat-fppf modules is
-quasi-coherent. -/
-instance isQuasicoherent_cokernel {X : GroupoidsOver S} [AlgebraicStack X]
-    {F G : SheafOfModules.{u} (flatFppfStructureSheaf X)}
-    [F.IsQuasicoherent] [G.IsQuasicoherent] (f : F ⟶ G) :
-    (cokernel f).IsQuasicoherent :=
-  (flatFppfQuasiCoherent X).prop_cokernel f inferInstance inferInstance
 
 end flatFppfQCoh
 

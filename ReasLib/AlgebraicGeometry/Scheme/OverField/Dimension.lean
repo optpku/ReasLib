@@ -30,20 +30,4 @@ namespace AlgebraicGeometry.SchemeOverField
 
 variable {k : Type u} [Field k]
 
-/-- The local Krull dimension of a product of locally algebraic schemes over a field is the sum of
-the local dimensions at the two projected points. -/
-theorem topologicalKrullDimAt_pullback_eq_add
-    (X Y : SchemeOverField k) [LocallyAlgebraic X] [LocallyAlgebraic Y]
-    (z : (pullback X.hom Y.hom : Scheme)) :
-    topologicalKrullDimAt z =
-      topologicalKrullDimAt (pullback.fst X.hom Y.hom z) +
-        topologicalKrullDimAt (pullback.snd X.hom Y.hom z) := sorry
-
-/-- The Krull dimension of a product of locally algebraic schemes over a field is the sum of their
-Krull dimensions. -/
-theorem topologicalKrullDim_pullback_eq_add
-    (X Y : SchemeOverField k) [LocallyAlgebraic X] [LocallyAlgebraic Y] :
-    topologicalKrullDim (pullback X.hom Y.hom : Scheme) =
-      topologicalKrullDim X.left + topologicalKrullDim Y.left := sorry
-
 end AlgebraicGeometry.SchemeOverField

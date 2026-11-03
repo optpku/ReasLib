@@ -28,30 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-#check (AlgebraicGeometry.AlgebraicStack.isHomeomorphOnPoints :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y],
-    TopologicalSpace (Points X) → TopologicalSpace (Points Y) → (X ⟶ Y) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.isHomeomorphOnPoints_iff :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y]
-    (τX : TopologicalSpace (Points X)) (τY : TopologicalSpace (Points Y))
-    (f : X ⟶ Y),
-    isHomeomorphOnPoints τX τY f ↔
-      @Continuous (Points X) (Points Y) τX τY (Points.map f) ∧
-        @IsOpenMap (Points X) (Points Y) τX τY (Points.map f) ∧
-          Function.Bijective (Points.map f))
-
-#check (AlgebraicGeometry.AlgebraicStack.pointsIsHomeomorph :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y],
-    (X ⟶ Y) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.pointsIsHomeomorph_iff :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y),
-    pointsIsHomeomorph f ↔
-      ∀ (τX : TopologicalSpace (Points X)) (τY : TopologicalSpace (Points Y)),
-        IsPointsTopology X τX → IsPointsTopology Y τY →
-          isHomeomorphOnPoints τX τY f)
-
 end AlgebraicGeometry.AlgebraicStack

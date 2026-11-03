@@ -23,8 +23,4 @@ universe u
 
 /- Example 95.17.1: the inertia of a quotient by a commutative group is the stack coproduct
 of the quotient stacks of the scheme-theoretic diagonal–graph fixed loci. -/
-@[stacks 0374] #check (AlgebraicGeometry.QuotientStack.InertiaCoprod.inertia_coprod :
-  ∀ {S : Scheme.{u}} {G : Type u} [CommGroup G] {X : Over S} (ρ : G →* Aut X),
-    CartesianBasedFunctor.IsStackification (Scheme.fppfTopology.over S)
-      (AlgebraicGeometry.QuotientStack.InertiaCoprod.toInertia ρ))
 

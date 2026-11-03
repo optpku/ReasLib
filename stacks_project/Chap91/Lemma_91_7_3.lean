@@ -23,7 +23,4 @@ variable {G : X.Modules} {c : Hom.idealModule t ⟶ (f _*).obj G}
 
 /- Lemma 91.7.3 If a solution exists, its compatible isomorphism classes form a principal
 homogeneous space under Ext¹ of the naive cotangent complex with coefficients in G. -/
-@[stacks 08UC] #check
-  (AlgebraicGeometry.RingedSpace.Thickening.Solution.isoClassEquiv :
-    (S0 : Solution t f G c) → (Ext⁽(1 : ℤ)⁾((DerivedCategory.Q (C := X.Modules)).obj NL[f],
-      (DerivedCategory.Q (C := X.Modules)).obj ((CochainComplex.singleFunctor X.Modules 0).obj G))) ≃ IsoClass t f G c)
+

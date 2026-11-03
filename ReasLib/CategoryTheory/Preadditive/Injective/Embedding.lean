@@ -28,10 +28,4 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Stacks 013K: whenever a category has enough injectives, every object embeds
-monomorphically into an injective object. -/
-@[stacks 013K]
-instance isInjective_hasMonoEmbedding [EnoughInjectives C] :
-    HasMonoEmbedding (isInjective C) := sorry
-
 end CategoryTheory

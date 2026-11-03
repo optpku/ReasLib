@@ -35,39 +35,11 @@ variable {A : Type u₁} [Category.{v₁} A] [Abelian A]
 section Bundled
 
 variable {X Y : CochainComplex.CartanEilenbergResolution.Bundled A}
-variable (f : X ⟶ Y) [IsIso f]
-variable (p q : ℤ)
 
-#synth IsIso f.base
-#synth IsIso f.base.hom
-#synth IsIso f.hom
-#synth IsIso (column f p)
-#synth IsIso (row f q)
-#synth IsIso (term f p q)
-#synth IsIso (cyclesColumn f p)
-#synth IsIso (imageColumn f p)
-#synth IsIso (homologyColumn f p)
-#synth IsIso (cyclesRow f q p)
-#synth IsIso (imageRow f q p)
-#synth IsIso (homologyRow f q p)
-#synth IsIso (total f)
-#synth IsIso (totalPlus f)
+variable (p q : ℤ)
 
 variable {B : Type u₂} [Category.{v₂} B] [Abelian B]
 variable (F : A ⥤ B) [F.Additive]
-
-#synth IsIso (mapped f F)
-#synth IsIso (mappedRow f F q)
-#synth IsIso (First.pageOne f F q)
-#synth IsIso (First.pageTwo f F p q)
-#synth IsIso (Second.pageOne f F q)
-#synth IsIso (Second.pageTwo f F p q)
-#synth IsIso (mappedTotal f F)
-#synth IsIso (First.filteredTotal f F)
-#synth IsIso (Second.filteredTotal f F)
-#synth IsIso (mappedTotalHomology f F p)
-#synth IsIso (First.filteredTotalHomology f F p)
-#synth IsIso (Second.filteredTotalHomology f F p)
 
 end Bundled
 

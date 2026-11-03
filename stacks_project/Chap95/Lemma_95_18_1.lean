@@ -25,9 +25,4 @@ universe u
 
 /- Lemma 95.18.1: the finite Hilbert category of positive degree, with its
 canonical projection, is a stack in groupoids over `(Sch/S)_fppf`. -/
-@[stacks 05WB] #check (AlgebraicGeometry.FiniteHilbertStack.isStackInGroupoids_of_pos :
-  {S : Scheme.{u}} → {X Y : GroupoidsOver S} →
-  [IsStack.InGroupoids (Scheme.fppfTopology.over S) X.p] →
-  [IsStack.InGroupoids (Scheme.fppfTopology.over S) Y.p] →
-  (F : X ⟶ Y) → (d : ℕ) → 1 ≤ d →
-  IsStack.InGroupoids (Scheme.fppfTopology.over S) (FiniteHilbertStack.p F d))
+

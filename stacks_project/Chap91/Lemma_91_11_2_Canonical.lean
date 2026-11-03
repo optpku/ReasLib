@@ -41,59 +41,9 @@ variable {O' O : Sheaf J CommRingCat.{max u v}} (π : O' ⟶ O)
 variable [hπ : IsFirstOrderThickening π]
 variable [(restrictScalars (ringSheafMap π)).IsRightAdjoint]
 
-#check (SheafOfModules.RingedSite.FirstOrderThickening.instIsIso_extendRestrictUnit_idealMulO' π :
-  ∀ {F' : ringedSiteModuleCategory.{u, v, max u v, max u v} J O'},
-    IsIso (extendRestrictUnit π (idealMulO' π F')))
-
-#check (SheafOfModules.RingedSite.FirstOrderThickening.ofPullback π :
-  (F' : ringedSiteModuleCategory.{u, v, max u v, max u v} J O') → Extension π)
-
-#check (SheafOfModules.RingedSite.FirstOrderThickening.ofPullback_kernel π :
-  ∀ F' : ringedSiteModuleCategory.{u, v, max u v, max u v} J O',
-    (ofPullback π F').kernel = idealMul π F')
-
-#check (SheafOfModules.RingedSite.FirstOrderThickening.ofPullback_middle π :
-  ∀ F' : ringedSiteModuleCategory.{u, v, max u v, max u v} J O',
-    (ofPullback π F').middle = F')
-
-#check (SheafOfModules.RingedSite.FirstOrderThickening.ofPullback_quot π :
-  ∀ F' : ringedSiteModuleCategory.{u, v, max u v, max u v} J O',
-    (ofPullback π F').quot = (extendScalars (ringSheafMap π)).obj F')
-
-#check (SheafOfModules.RingedSite.FirstOrderThickening.idealMulInfMap π :
-  ∀ F' : ringedSiteModuleCategory.{u, v, max u v, max u v} J O',
-    moduleTensor (ideal π) ((extendScalars (ringSheafMap π)).obj F') ⟶
-      idealMul π F')
-
-#check (SheafOfModules.RingedSite.FirstOrderThickening.idealMulInfMap_eq π :
-  ∀ F' : ringedSiteModuleCategory.{u, v, max u v, max u v} J O',
-    idealMulInfMap π F' = infMap hπ.isSquareZero (ofPullback π F'))
-
 variable {OB' OB : Sheaf J CommRingCat.{max u v}} {τ : OB' ⟶ OB}
 variable [IsFirstOrderThickening τ]
 variable (f : OB ⟶ O) [(restrictScalars (ringSheafMap f)).IsRightAdjoint]
 variable (f' : OB' ⟶ O') (hcomm : f' ≫ π = τ ≫ f)
-
-#check (SheafOfModules.RingedSite.FirstOrderThickening.sourceIdealTensorMap π f f' hcomm :
-  ∀ F' : ringedSiteModuleCategory.{u, v, max u v, max u v} J O',
-    moduleTensor ((extendScalars (ringSheafMap f)).obj (ideal τ))
-        ((extendScalars (ringSheafMap π)).obj F') ⟶
-      moduleTensor (ideal π) ((extendScalars (ringSheafMap π)).obj F'))
-
-#check (SheafOfModules.RingedSite.FirstOrderThickening.sourceIdealTensorMap_eq π f f' hcomm :
-  ∀ F' : ringedSiteModuleCategory.{u, v, max u v, max u v} J O',
-    sourceIdealTensorMap π f f' hcomm F' =
-      moduleTensorMap (kernelPullbackMap f f' hcomm) (𝟙 _))
-
-#check (SheafOfModules.RingedSite.FirstOrderThickening.canonicalMap π f f' hcomm :
-  ∀ F' : ringedSiteModuleCategory.{u, v, max u v, max u v} J O',
-    moduleTensor ((extendScalars (ringSheafMap f)).obj (ideal τ))
-        ((extendScalars (ringSheafMap π)).obj F') ⟶
-      idealMul π F')
-
-#check (SheafOfModules.RingedSite.FirstOrderThickening.canonicalMap_eq π f f' hcomm :
-  ∀ F' : ringedSiteModuleCategory.{u, v, max u v, max u v} J O',
-    canonicalMap π f f' hcomm F' =
-      sourceIdealTensorMap π f f' hcomm F' ≫ idealMulInfMap π F')
 
 end SheafOfModules.RingedSite.FirstOrderThickening

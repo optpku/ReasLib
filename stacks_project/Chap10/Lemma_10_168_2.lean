@@ -21,5 +21,4 @@ import StacksCheckRecall
 `RingHom.FaithfullyFlat.exists_model` gives the model through the canonical
 `Algebra.IsPushout` comparison rather than a chosen tensor-product
 equivalence. -/
-@[stacks 034Y]
-#check @RingHom.FaithfullyFlat.exists_model
+

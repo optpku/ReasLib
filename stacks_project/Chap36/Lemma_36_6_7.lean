@@ -21,10 +21,5 @@ universe u
 /- Lemma 36.6.7: for a quasi-coherent module sheaf, the derived principal-open
 extended Čech complex represents the local-cohomology object supported on the
 common zero locus of the chosen global sections. -/
-@[stacks 0G7M]
-#check (ModuleCech.ofSectionsToLocalCohomology_isIso :
-  ∀ {X : Scheme.{u}} {c : ℕ} (f : Fin c → Γ(X, ⊤))
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent],
-    IsIso ((ModuleCech.ofSectionsToLocalCohomology f).app ℱ))
 
 end

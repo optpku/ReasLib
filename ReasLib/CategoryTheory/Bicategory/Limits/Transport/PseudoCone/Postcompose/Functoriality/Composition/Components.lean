@@ -40,34 +40,6 @@ variable {J : Type uJ} [Bicategory.{wJ, vJ} J]
 variable {B : Type uB} [Bicategory.{wB, vB} B]
 variable {E F G : Pseudofunctor J B}
 
-/-- At a diagram vertex, the forward composition coherence is conjugated by the
-composite presentation and the final universal comparison. -/
-@[simp]
-theorem mapDiagram.comp.iso.map_hom_app
-    (S : PseudoCone E) (T : PseudoCone F) (U : PseudoCone G)
-    [T.IsBilimit] [U.IsBilimit]
-    (α : E ⟶ F) (β : F ⟶ G) (j : J) :
-    ((U.comparison S.pt).map
-        (mapDiagram.comp.iso S T U α β).hom).as.app j =
-      (Pseudofunctor.StrongTrans.isoApp
-        (mapDiagram.comp.comparisonIso S T U α β) j).hom ≫
-        (Pseudofunctor.StrongTrans.isoApp
-          (mapDiagram.comparisonIso S U (α ≫ β)) j).inv := sorry
-
-/-- At a diagram vertex, the inverse composition coherence is conjugated by the final
-universal comparison and the inverse composite presentation. -/
-@[simp]
-theorem mapDiagram.comp.iso.map_inv_app
-    (S : PseudoCone E) (T : PseudoCone F) (U : PseudoCone G)
-    [T.IsBilimit] [U.IsBilimit]
-    (α : E ⟶ F) (β : F ⟶ G) (j : J) :
-    ((U.comparison S.pt).map
-        (mapDiagram.comp.iso S T U α β).inv).as.app j =
-      (Pseudofunctor.StrongTrans.isoApp
-        (mapDiagram.comparisonIso S U (α ≫ β)) j).hom ≫
-        (Pseudofunctor.StrongTrans.isoApp
-          (mapDiagram.comp.comparisonIso S T U α β) j).inv := sorry
-
 /- Data and axiom audit (mathlib 4.32):
 
 The formulas evaluate the existing complete composite and universal presentations with

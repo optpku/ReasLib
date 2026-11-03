@@ -36,33 +36,6 @@ namespace AlgebraicGeometry.AlgebraicSpace.CohStack.Hom
 
 namespace Surjective
 
-/-- On algebraic stacks, surjectivity is surjectivity of the induced map `|X| → |Y|` of
-points (Stacks Definition 101.5.1). -/
-@[stacks 04ZS]
-theorem iff_points_map_surjective {S : Scheme.{u}}
-    {X Y : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) :
-    Surjective f ↔ Function.Surjective (Points.map f) :=
-  sorry
-
-/-- A surjective 1-morphism of algebraic stacks induces a surjective map on points. -/
-theorem points_map_surjective {S : Scheme.{u}}
-    {X Y : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [Surjective f] :
-    Function.Surjective (Points.map f) :=
-  sorry
-
-/-- For a 1-morphism of algebraic stacks representable by algebraic spaces, surjectivity on
-points agrees with surjectivity of every representing morphism of algebraic spaces
-(Stacks Lemma 100.4.4, tag 04XI). -/
-@[stacks 04XI]
-theorem iff_classifying {S : Scheme.{u}}
-    {X Y : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    (hf : Classifying.relativelyRepresentableByAlgebraicSpaces f) :
-    Surjective f ↔ Classifying.Surjective f :=
-  sorry
-
 end Surjective
 
 end AlgebraicGeometry.AlgebraicSpace.CohStack.Hom

@@ -20,12 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- For a flat proper morphism of algebraic spaces of finite presentation, the locus in
-the target where the fibres are geometrically reduced is open. -/
-@[stacks 0E0C]
-theorem isOpen_geometricallyReducedFiberLocus {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [Flat f] [Proper f] [FinitePresentation f] :
-    IsOpen (geometricallyReducedFiberLocus f) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -76,44 +76,11 @@ noncomputable def homotopyObj
     (I : CochainComplex.FilteredInjectivePlus C) : Homotopy.Category C :=
   (homotopy C).obj I
 
-/-- A bounded-below finite filtered-injective complex is right-orthogonal to finite filtered
-acyclic complexes in the canonical finite filtered homotopy category. -/
-@[stacks 05TX "finite filtered injective orthogonality"]
-theorem rightOrthogonal
-    (I : CochainComplex.FilteredInjectivePlus C) :
-    (FilteredObject.Finite.Homotopy.acyclic C).rightOrthogonal (homotopyObj I) := sorry
-
-/-- The normalized filtered-injective homotopy object is local for finite filtered
-quasi-isomorphisms. -/
-@[stacks 05TY "finite filtered injective locality"]
-theorem isLocal
-    (I : CochainComplex.FilteredInjectivePlus C) :
-    (FilteredObject.Finite.Homotopy.quasiIso C).isLocal (homotopyObj I) := sorry
-
 end FilteredInjective
 
 namespace Locality
 
 variable {C}
-
-/-- Precomposition with a finite filtered quasi-isomorphism is bijective on morphisms into a
-normalized bounded-below filtered-injective homotopy object. -/
-@[stacks 05TY "finite filtered injective locality"]
-theorem precompBijective
-    {K L : Homotopy.Category C} (I : CochainComplex.FilteredInjectivePlus C)
-    (f : K ⟶ L) (hf : FilteredObject.Finite.Homotopy.quasiIso C f) :
-    Function.Bijective
-      (fun g : L ⟶ FilteredInjective.homotopyObj I => f ≫ g) := sorry
-
-/-- The finite filtered derived quotient induces a bijection on maps into a normalized
-bounded-below filtered-injective homotopy object.  The statement uses only the canonical
-localization data, so it does not impose a false abelian structure on finite filtered objects. -/
-@[stacks 05TY "finite filtered injective locality"]
-theorem mapBijective
-    (K : Homotopy.Category C) (I : CochainComplex.FilteredInjectivePlus C) :
-    Function.Bijective
-      ((Quotient.functor C).map :
-        (K ⟶ FilteredInjective.homotopyObj I) → _) := sorry
 
 end Locality
 

@@ -25,8 +25,4 @@ universe u v w
 variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
 variable {F : Type v} [Category.{w} F]
-variable (p : F ⥤ ArtinianLocalAlgCat Λ k)
 
-#check (CategoryTheory.Functor.HasSchlessingerS1 p : Prop)
-
-#check (CategoryTheory.Functor.HasSchlessingerS2 p : Prop)

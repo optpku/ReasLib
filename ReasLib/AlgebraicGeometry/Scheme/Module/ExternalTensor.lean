@@ -29,13 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- The external tensor product `p₁^*ℱ ⊗ p₂^*𝒢` on the fiber product of two schemes over `S`. -/
-abbrev externalTensorProduct
-    {X S Y : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
-    (F : X.Modules) (G : Y.Modules) :
-    (Limits.pullback a b).Modules :=
-  tensorObj
-    ((Scheme.Modules.pullback (Limits.pullback.fst a b)).obj F)
-    ((Scheme.Modules.pullback (Limits.pullback.snd a b)).obj G)
-
 end AlgebraicGeometry.Scheme.Modules

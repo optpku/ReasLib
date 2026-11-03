@@ -29,11 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- The geometrically reduced fibre locus of a quasi-compact scheme morphism locally of finite
-presentation is locally constructible in the target. -/
-@[stacks 0579]
-theorem isLocallyConstructible_geometricallyReducedFiberLocus
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [LocallyOfFinitePresentation f] :
-    Topology.IsLocallyConstructible f.geometricallyReducedFiberLocus := sorry
-
 end AlgebraicGeometry.Scheme.Hom

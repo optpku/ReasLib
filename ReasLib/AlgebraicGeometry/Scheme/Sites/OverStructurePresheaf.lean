@@ -33,15 +33,4 @@ abbrev overStructurePresheaf (S : Scheme.{u}) :
     (Over S)ᵒᵖ ⥤ CommRingCat.{u} :=
   (Over.forget S).op ⋙ Scheme.Γ
 
-/-- The value of the structure presheaf over `S` at `U` is the ring of global
-sections of the underlying scheme of `U`. -/
-theorem overStructurePresheaf_obj (S : Scheme.{u}) (U : Over S) :
-    S.overStructurePresheaf.obj (op U) = Γ(U.left, ⊤) := sorry
-
-/-- For every scheme `S`, the global-sections presheaf on schemes over `S`,
-viewed as a `RingCat`-valued presheaf, is a sheaf for the fpqc topology. -/
-theorem overStructurePresheaf_isSheaf_fpqc (S : Scheme.{u}) :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.over S)
-      (S.overStructurePresheaf ⋙ forget₂ CommRingCat RingCat) := sorry
-
 end AlgebraicGeometry.Scheme

@@ -26,10 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.Groupoids.Hom.LimitPreserving
 
-/-- The base change of a limit-preserving 1-morphism of categories fibred in
-groupoids along any 1-morphism is limit preserving. -/
-instance pullback_snd {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    (p : X ⟶ Y) (q : Z ⟶ Y) [LimitPreserving p] :
-    LimitPreserving (TwoFibreProduct.snd.{u + 1, u, u + 1, u} p q) := sorry
-
 end AlgebraicGeometry.Groupoids.Hom.LimitPreserving

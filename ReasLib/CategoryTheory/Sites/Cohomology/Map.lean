@@ -40,21 +40,4 @@ noncomputable abbrev cohomologyMap
     F.H' i U ⟶ G.H' i U :=
   ((cohomologyPresheafFunctor J i).map φ).app (op U)
 
-/-- The defining cohomology-presheaf component for `cohomologyMap`. -/
-theorem cohomologyMap_def
-    {F G : Sheaf J AddCommGrpCat.{w}} (φ : F ⟶ G) (i : ℕ) (U : C) :
-    cohomologyMap φ i U = ((cohomologyPresheafFunctor J i).map φ).app (op U) := sorry
-
-/-- The cohomology map induced by an identity morphism is the identity at every site object. -/
-@[simp]
-theorem cohomologyMap_id
-    (F : Sheaf J AddCommGrpCat.{w}) (i : ℕ) (U : C) :
-    cohomologyMap (𝟙 F) i U = 𝟙 _ := sorry
-
-/-- Cohomology maps respect composition of sheaf morphisms. -/
-theorem cohomologyMap_comp
-    {F G K : Sheaf J AddCommGrpCat.{w}}
-    (φ : F ⟶ G) (ψ : G ⟶ K) (i : ℕ) (U : C) :
-    cohomologyMap (φ ≫ ψ) i U = cohomologyMap φ i U ≫ cohomologyMap ψ i U := sorry
-
 end CategoryTheory.Sheaf

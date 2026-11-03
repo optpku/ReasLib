@@ -38,35 +38,3 @@ universe u
     Hom.HasReducedGeometricFibres f ↔
       ∀ ybar : GeometricPoint Y, IsReduced (fieldFiber f ybar.toFieldValuedPoint))
 
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.HasReducedGeometricFibres.spec :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Hom.HasReducedGeometricFibres f] (ybar : GeometricPoint Y),
-    IsReduced (fieldFiber f ybar.toFieldValuedPoint))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.HasReducedGeometricFibres.of :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y},
-    (∀ ybar : GeometricPoint Y, IsReduced (fieldFiber f ybar.toFieldValuedPoint)) →
-      Hom.HasReducedGeometricFibres f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.instHasReducedGeometricFibres_id :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}, Hom.HasReducedGeometricFibres (𝟙 X))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.fiberGlobalSectionsBijective_of_reducedConnectedGeometricFibres :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [Proper f] [Hom.HasReducedGeometricFibres f] [AlgebraicSpace.HasConnectedGeometricFibres f],
-      fiberGlobalSectionsBijective f)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.structureSheafMap_isIso_of_reducedConnectedGeometricFibres :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [Proper f] [Flat f] [FinitePresentation f]
-      [Hom.HasReducedGeometricFibres f] [AlgebraicSpace.HasConnectedGeometricFibres f],
-      IsIso (structureSheafMap f))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.baseChange_structureSheafMap_isIso_of_reducedConnectedGeometricFibres :
-    ∀ {S : Scheme.{u}} {X Y Y' : AlgebraicSpace S} (f : X ⟶ Y)
-      [Proper f] [Flat f] [FinitePresentation f]
-      [Hom.HasReducedGeometricFibres f] [AlgebraicSpace.HasConnectedGeometricFibres f],
-      ∀ g : Y' ⟶ Y, IsIso (structureSheafMap (pullback.snd f g)))

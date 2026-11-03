@@ -32,12 +32,4 @@ variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
 variable {S : ShortComplex X.Modules}
 variable [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
 
-/-- In an exact complex of coherent module sheaves on an integral locally Noetherian scheme,
-monicity of the first map, reflexivity of the middle term, and torsion-freeness of the target
-imply reflexivity of the source. -/
-@[stacks 0EBG "reflexivity of the source in an exact complex"]
-theorem left_of_exact
-    (hS : S.Exact) [Mono S.f] [IsReflexive S.X₂] [IsTorsionFree S.X₃] :
-    IsReflexive S.X₁ := sorry
-
 end AlgebraicGeometry.Scheme.Modules.IsReflexive

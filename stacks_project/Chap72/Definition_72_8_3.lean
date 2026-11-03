@@ -20,13 +20,4 @@ universe u
 over `S`. An alteration of `X` is a proper dominant morphism `f : Y ⟶ X` of
 algebraic spaces over `S` with `Y` integral such that `f⁻¹(U) ⟶ U` is finite
 for some nonempty open `U ⊂ X`. -/
-@[stacks 0ADA] #check (AlgebraicGeometry.AlgebraicSpace.IsAlteration :
-  ∀ {S : Scheme.{u}} {Y X : AlgebraicSpace S} [IsIntegral Y] [IsIntegral X],
-    (Y ⟶ X) → Prop)
-#check (AlgebraicGeometry.AlgebraicSpace.isAlteration_iff :
-  ∀ {S : Scheme.{u}} {Y X : AlgebraicSpace S}
-    [IsIntegral Y] [IsIntegral X] (f : Y ⟶ X),
-    IsAlteration f ↔
-      Proper f ∧ Dominant f ∧
-        ∃ U : OpenSubspace X, U.pointsSet.Nonempty ∧
-          IsFinite (pullback.snd f U.ι))
+

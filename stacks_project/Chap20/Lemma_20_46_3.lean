@@ -21,11 +21,5 @@ retract module sheaves.
 
 /- Lemma 20.46.3 (09J2): the total tensor product of two strictly perfect complexes is strictly
 perfect. -/
-@[stacks 09J2] #check @SheafOfModules.CochainComplex.IsStrictlyPerfect.tensorObj
-
-#check @CochainComplex.tensorObj_isStrictlyGE
-#check @CochainComplex.tensorObj_isStrictlyLE
-#check @CochainComplex.boundedTermsIn_tensorObj
-#check @SheafOfModules.CochainComplex.IsTermwiseFiniteFreeRetract.tensorObj
 
 end

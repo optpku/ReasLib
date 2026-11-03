@@ -34,12 +34,6 @@ noncomputable def finiteBaseChangeHom :
 
 /- Lemma 59.55.3: direct image along a finite morphism commutes with inverse
 image for every set-valued small étale sheaf in a cartesian square of schemes. -/
-@[stacks 0959] #check (AlgebraicGeometry.Scheme.Etale.BaseChange.setMap_isIso :
-  ∀ {X Y X' Y' : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
-    (h_cart : IsPullback g' f' f g)
-    (F : Sheaf X.smallEtaleTopology (Type (u + 1))) [IsFinite f],
-    IsIso (finiteBaseChangeHom f g f' g' h_cart F))
 
 end AlgebraicGeometry.Scheme.Etale
 

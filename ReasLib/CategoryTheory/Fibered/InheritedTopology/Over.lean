@@ -27,12 +27,6 @@ variable {C : Type u} [Category.{v} C]
 
 namespace Functor.inheritedTopology
 
-/-- The topology inherited from `(C, J)` by the slice projection `C/U ⟶ C` is `J.over U`. -/
-@[stacks 06NV "inherited topology of a slice projection", simp]
-theorem overForget
-    (J : GrothendieckTopology C) (U : C) :
-    (Over.forget U).inheritedTopology J = J.over U := sorry
-
 end Functor.inheritedTopology
 
 end CategoryTheory

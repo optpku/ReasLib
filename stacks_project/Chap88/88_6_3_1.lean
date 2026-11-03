@@ -19,9 +19,4 @@ syzygy module of those generators, the composition-zero identity is
 `∑ j, k i j * g j = 0` in `P` for each relation index `i`. This is the
 linear-relation law of a module presentation: each relation coefficient vector
 evaluates to zero on the generator family. -/
-@[stacks 0AKB] #check
-  (@Module.Relations.Solution.sum_var_relation :
-    ∀ {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
-      {relations : Module.Relations.{w₀, w₁} R} [Fintype relations.G]
-      (solution : relations.Solution M) (r : relations.R),
-      ∑ g, (relations.relation r) g • solution.var g = 0)
+

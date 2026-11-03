@@ -35,44 +35,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.ModuleDerived
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
-/-- Along a locally of finite type morphism of algebraic spaces with Noetherian
-target, the derived pushforward of a bounded complex with coherent cohomology
-and degreewise support proper over the target is bounded with coherent cohomology. -/
-@[stacks 08GK]
-theorem pushforwardDerived_boundedCoherent_of_properSupport
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [IsNoetherian Y]
-    (E : ModuleDerived X)
-    (hE_coherent : DerivedCategory.cohomologyIn
-      (SheafOfModules.isCoherent (structureSheaf X)) E)
-    (hE_bounded : (t.bounded : ObjectProperty (ModuleDerived X)) E)
-    (hE_support : ∀ i : ℤ, ClosedSubset.ProperOver f
-      (Modules.closedSupport
-        ((DerivedCategory.homologyFunctor (Modules X) i).obj E))) :
-    DerivedCategory.cohomologyIn
-        (SheafOfModules.isCoherent (structureSheaf Y))
-        ((Modules.moduleDerivedPushforward f).obj E) ∧
-      (t.bounded : ObjectProperty (ModuleDerived Y))
-        ((Modules.moduleDerivedPushforward f).obj E) := sorry
-
-/-- Along a locally of finite type morphism of algebraic spaces over a scheme `S`
-with Noetherian target, the derived pushforward of a bounded-below complex with
-coherent cohomology and degreewise support proper over `S` is bounded below with
-coherent cohomology. -/
-@[stacks 0D0R]
-theorem pushforwardDerived_boundedBelowCoherent_of_properSupport
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [IsNoetherian Y]
-    [LocallyOfFiniteType (SchemeRealization.toBase X)]
-    (E : ModuleDerived X)
-    (hE_coherent : DerivedCategory.cohomologyIn
-      (SheafOfModules.isCoherent (structureSheaf X)) E)
-    (hE_plus : (t.plus : ObjectProperty (ModuleDerived X)) E)
-    (hE_support : ∀ i : ℤ, ClosedSubset.ProperOver (SchemeRealization.toBase X)
-      (Modules.closedSupport
-        ((DerivedCategory.homologyFunctor (Modules X) i).obj E))) :
-    DerivedCategory.cohomologyIn
-        (SheafOfModules.isCoherent (structureSheaf Y))
-        ((Modules.moduleDerivedPushforward f).obj E) ∧
-      (t.plus : ObjectProperty (ModuleDerived Y))
-        ((Modules.moduleDerivedPushforward f).obj E) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived

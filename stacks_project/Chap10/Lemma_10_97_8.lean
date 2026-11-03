@@ -33,11 +33,5 @@ variable {R : Type u} {S : Type v}
 variable [CommRing R] [CommRing S] [Algebra R S]
 
 /- Lemma 10.97.8 (tag `07N9`): the canonical owner and its reusable coordinate API. -/
-@[stacks 07N9]
-#check @AdicCompletion.AtPrime.TensorProduct.Pi.map
-@[stacks 07N9]
-#check @AdicCompletion.AtPrime.TensorProduct.Pi.map_bijective
-@[stacks 07N9]
-#check @AdicCompletion.AtPrime.TensorProduct.Pi.map_one_tmul
 
 end AdicCompletion.AtPrime.TensorProduct

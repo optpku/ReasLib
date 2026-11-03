@@ -106,57 +106,19 @@ def morphismProperty (τ : StandardTopology) : MorphismProperty Scheme :=
   | .syntomic => @Syntomic
   | .fppf => @Flat ⊓ @LocallyOfFinitePresentation
 
-/-- The small-site morphism property is the expected one for each standard
-topology. -/
-theorem morphismProperty_def (τ : StandardTopology) :
-    morphismProperty τ = match τ with
-      | .zariski => @IsOpenImmersion
-      | .etale => @Etale
-      | .smooth => @Smooth
-      | .syntomic => @Syntomic
-      | .fppf => @Flat ⊓ @LocallyOfFinitePresentation := sorry
-
-/-- The morphism property defining a small standard site is stable under base
-change. -/
-instance morphismPropertyIsStableUnderBaseChange (τ : StandardTopology) :
-    (morphismProperty τ).IsStableUnderBaseChange := sorry
-
-/-- The morphism property defining a small standard site is multiplicative. -/
-instance morphismPropertyIsMultiplicative (τ : StandardTopology) :
-    (morphismProperty τ).IsMultiplicative := sorry
-
-/-- The morphism property defining a small standard site respects
-isomorphisms. -/
-instance morphismPropertyRespectsIso (τ : StandardTopology) :
-    (morphismProperty τ).RespectsIso := sorry
-
 /-- The category underlying the small site for `τ` over `S`. -/
 abbrev site (τ : StandardTopology) (S : Scheme.{u}) : Cat.{u, u + 1} :=
   Cat.of ((morphismProperty τ).Over ⊤ S)
-
-/-- The small standard site is the category of morphisms to `S` satisfying
-`morphismProperty τ`. -/
-theorem site_def (τ : StandardTopology) (S : Scheme.{u}) :
-    site τ S = Cat.of ((morphismProperty τ).Over ⊤ S) := sorry
 
 /-- The Grothendieck topology on the small standard `τ`-site of `S`. -/
 abbrev topology (τ : StandardTopology) (S : Scheme.{u}) :
     GrothendieckTopology (site τ S) :=
   S.smallGrothendieckTopology (morphismProperty τ)
 
-/-- The small standard topology is induced from the corresponding topology on
-schemes. -/
-theorem topology_def (τ : StandardTopology) (S : Scheme.{u}) :
-    topology τ S = S.smallGrothendieckTopology (morphismProperty τ) := sorry
-
 /-- The canonical functor from the small standard `τ`-site to schemes over
 `S`. -/
 abbrev toOver (τ : StandardTopology) (S : Scheme.{u}) : site τ S ⥤ Over S :=
   MorphismProperty.Over.forget (morphismProperty τ) ⊤ S
-
-/-- The small-site functor remembers the underlying scheme over `S`. -/
-theorem toOver_def (τ : StandardTopology) (S : Scheme.{u}) :
-    toOver τ S = MorphismProperty.Over.forget (morphismProperty τ) ⊤ S := sorry
 
 end StandardTopology.Small
 

@@ -33,25 +33,4 @@ variable {S : Scheme.{u}} {X : AlgebraicSpace S}
   ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {U : (Over S)ᵒᵖ},
     X.functorOfPoints.obj U → (ofOver U.unop ⟶ X))
 
-/-- The subfunctor of maps into `X` whose image of points lands in `W`. -/
-abbrev ofOpensSubfunctor (W : Opens (Points X)) : Subfunctor X.functorOfPoints :=
-  Construction.subfunctor X W
-
-/-- The algebraic space underlying the open subspace cut out by `W`. -/
-abbrev ofOpensSpace (W : Opens (Points X)) : AlgebraicSpace S :=
-  Construction.space X W
-
-/-- The inclusion of the open subspace cut out by `W` into `X`. -/
-abbrev ofOpensι (W : Opens (Points X)) : ofOpensSpace W ⟶ X :=
-  Construction.ι X W
-
-/-- The inclusion of the open subspace cut out by `W` is an open immersion. -/
-instance instIsOpenImmersion_ofOpensι (W : Opens (Points X)) :
-    IsOpenImmersion (ofOpensι W) :=
-  Construction.inclusion_isOpenImmersion X W
-
-#check (AlgebraicGeometry.AlgebraicSpace.OpenSubspace.fromOpens :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S},
-    Opens (Points X) → OpenSubspace X)
-
 end AlgebraicGeometry.AlgebraicSpace.OpenSubspace

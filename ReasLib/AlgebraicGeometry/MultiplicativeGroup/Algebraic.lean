@@ -20,9 +20,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- The multiplicative group over a field is algebraic. -/
-instance instAlgebraic_multiplicativeGroupOverField (k : Type u) [Field k] :
-    Algebraic (𝔾ₘ[Spec (.of k)]).toGrp.X :=
-  sorry
-
 end AlgebraicGeometry

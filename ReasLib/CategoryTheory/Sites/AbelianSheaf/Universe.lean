@@ -43,11 +43,4 @@ instance wEqualsLocallyBijective_of_univLE
         AddCommGrpCat.{z} := fun _ => HasLimitsOfShape.of_small _ _
   exact GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall J
 
-/-- Additive sheaves on a site bounded by the coefficient universe form a
-Grothendieck abelian category in that universe. -/
-instance isGrothendieckAbelian_of_univLE
-    {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
-    [UnivLE.{max u v, z}] [HasSheafify J AddCommGrpCat.{z}] :
-    IsGrothendieckAbelian.{z} (Sheaf J AddCommGrpCat.{z}) := sorry
-
 end CategoryTheory.AbelianSheaf

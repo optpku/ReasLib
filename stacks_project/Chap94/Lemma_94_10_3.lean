@@ -35,15 +35,5 @@ be a property of morphisms of algebraic spaces that is stable under base change
 and fppf local on the target, as in Definition 94.10.1. Then `a` has property `P`
 in the sense of Bootstrap Definition 80.4.1 if and only if the corresponding
 morphism `𝒮_F ⟶ 𝒮_G` of categories fibred in groupoids has property `P`. -/
-@[stacks 045A] #check
-  (AlgebraicGeometry.Groupoids.Hom.has_iff_ofPresheaf :
-    ∀ {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type u}
-    (P : MorphismProperty (AlgebraicSpace S))
-    [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget (AlgebraicSpace.fppfPrecoverage S)]
-    {a : F ⟶ G} (ha : AlgebraicSpace.representableByAlgebraicSpaces a),
-    ha.has P ↔
-      AlgebraicGeometry.Groupoids.Hom.has P
-        ((Sets.toGroupoids (Over S)).map ((Sets.ofPresheaf (Over S)).map a)))
 
 end AlgebraicGeometry.Groupoids.Hom

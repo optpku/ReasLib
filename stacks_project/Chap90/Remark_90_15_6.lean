@@ -28,34 +28,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
   [Module.Finite Λ k]
 
 /- Remark 90.15.6: in the classical case, the Schlessinger hypotheses give a hull. -/
-@[stacks 06IY] #check (CategoryTheory.Functor.exists_isHull :
-  ∀ (F : ArtinianLocalAlgCat Λ k ⥤ Type u)
-    [CategoryTheory.Functor.IsPredeformationCategory
-      (FormalObject.elementsProjectionULift F)]
-    [CategoryTheory.Functor.HasSchlessingerS1
-      (FormalObject.elementsProjectionULift F)]
-    [CategoryTheory.Functor.HasSchlessingerS2
-      (FormalObject.elementsProjectionULift F)]
-    [FiniteDimensional k
-      ((CategoryTheory.Functor.fiberIsoClassFunctor
-        (FormalObject.elementsProjectionULift F)).obj
-        (ArtinianLocalAlgCat.dualNumber Λ k))]
-    [ArtinianLocalAlgCat.IsClassical Λ k],
-    ∃ ξ : FormalObject (FormalObject.elementsProjectionULift F),
-      FormalObject.IsHull ξ)
 
-#check (CategoryTheory.Functor.exists_isHull_of_isSeparable :
-  ∀ (F : ArtinianLocalAlgCat Λ k ⥤ Type u)
-    [CategoryTheory.Functor.IsPredeformationCategory
-      (FormalObject.elementsProjectionULift F)]
-    [CategoryTheory.Functor.HasSchlessingerS1
-      (FormalObject.elementsProjectionULift F)]
-    [CategoryTheory.Functor.HasSchlessingerS2
-      (FormalObject.elementsProjectionULift F)]
-    [FiniteDimensional k
-      ((CategoryTheory.Functor.fiberIsoClassFunctor
-        (FormalObject.elementsProjectionULift F)).obj
-        (ArtinianLocalAlgCat.dualNumber Λ k))]
-    [Algebra.IsSeparable (Algebra.residueImage Λ k) k],
-    ∃ ξ : FormalObject (FormalObject.elementsProjectionULift F),
-      FormalObject.IsHull ξ)

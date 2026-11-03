@@ -38,7 +38,5 @@ variable (𝒜 : Type u) [Category.{v} 𝒜] [Abelian 𝒜] [HasDerivedCategory.
 #check (Ext A B n)
 #check @Ext.homEquiv
 #check @Ext.homAddEquiv
-#check @Ext.homAddEquiv_comp_mk₀
-#check @Ext.homAddEquiv_mk₀_comp
 
 end

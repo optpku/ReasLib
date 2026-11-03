@@ -28,10 +28,5 @@ ideal, with `(P^h, J^h)` the henselization of the pair `(P, J)` given by
 `henselizationRing (pairOfIdeal J)` and `henselizationIdeal (pairOfIdeal J)`,
 there is a natural functor `Def_P ⟶ Def_{P^h}` of deformation categories,
 sending a deformation `(A, Q) ⟶ (k, P)` to `(A, Q^h) ⟶ (k, P^h)`. -/
-@[stacks 0DYT]
-#check (FlatAlgebraCat.henselizationFunctor Λ k P J :
-  FlatAlgebraCat.deformationCategory Λ k P ⥤
-    FlatAlgebraCat.deformationCategory Λ k
-      (RingPairCat.henselizationRing (RingPairCat.pairOfIdeal J) : Type u))
 
 end

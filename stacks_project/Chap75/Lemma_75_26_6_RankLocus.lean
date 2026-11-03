@@ -39,13 +39,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.restrictToSchemeDerived :
-  ∀ {S : Scheme.{u}} (U : Over S),
-    [(Functor.Homotopy.toDerived (Modules.restrictToScheme U)).HasLeftDerivedFunctor
-      (HomotopyCategory.quasiIso (Modules (ofOver U)) (ComplexShape.up ℤ))] →
-    ModuleDerived (ofOver U) ⥤ DerivedCategory U.left.Modules)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.HasTorAmplitudeIn :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S},
-    [DerivedCategory.DerivedTensor.Right.Has (C := X.Modules)] →
-    ModuleDerived X → ℤ → ℤ → Prop)

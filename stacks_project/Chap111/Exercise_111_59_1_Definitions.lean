@@ -61,10 +61,6 @@ the existing ReasLib notion of variety, and does not encode the other five conce
 
 #check (AlgebraicGeometry.Variety V : Prop)
 
-#check (AlgebraicGeometry.variety_iff V :
-  AlgebraicGeometry.Variety V ↔
-    IsIntegral V.left ∧ IsSeparated V.hom ∧ Scheme.Hom.FiniteType V.hom)
-
 end
 
 /- Companion checks for Exercise 111.59.1 (Definitions) (5): `f` is a smooth

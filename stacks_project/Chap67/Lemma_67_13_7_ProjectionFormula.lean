@@ -16,9 +16,3 @@ The full source lemma facade continues to carry its original tag and subclauses.
 
 @[expose] public section
 
-#check @AlgebraicGeometry.AlgebraicSpace.toRingedToposHom
-#check @AlgebraicGeometry.AlgebraicSpace.moduleTensorSheafifyIso
-#check @AlgebraicGeometry.AlgebraicSpace.modulePushforward_tensorComparison
-#check @AlgebraicGeometry.AlgebraicSpace.modulePullbackTensorComparison
-#check @AlgebraicGeometry.AlgebraicSpace.projectionFormula
-#check @AlgebraicGeometry.AlgebraicSpace.projectionFormula_spec

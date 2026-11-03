@@ -21,13 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- For every natural number `n`, there is an abelian sheaf on the big étale site
-whose sections are zero exactly on schemes of topological Krull dimension less
-than `n`, and whose restriction maps along thickenings are isomorphisms. -/
-theorem exists_etaleSheaf_dimensionCutoff (n : ℕ) :
-    ∃ G : Sheaf Scheme.etaleTopology AddCommGrpCat.{u},
-      (∀ X : Scheme.{u}, IsZero (G.obj.obj (op X)) ↔ topologicalKrullDim X < n) ∧
-        (∀ {X Y : Scheme.{u}} (i : X ⟶ Y) [IsThickening i],
-          IsIso (G.obj.map i.op)) := sorry
-
 end AlgebraicGeometry.Scheme

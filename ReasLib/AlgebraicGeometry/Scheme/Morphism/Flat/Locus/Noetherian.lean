@@ -21,11 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- The flat locus of a locally finite type morphism to a locally Noetherian
-scheme is open. -/
-theorem isOpen_flatAt_of_locallyNoetherian
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian Y]
-    [LocallyOfFiniteType f] :
-    IsOpen {x : X | flatAt f x} := sorry
-
 end AlgebraicGeometry.Scheme.Hom

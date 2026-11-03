@@ -36,21 +36,4 @@ namespace AlgebraicGeometry.AlgebraicSpace
 -- Local instance justification (defeq pin): `HasInjectiveResolutions` and `higherDirectImage` pin the Abelian-induced `Preadditive`/`HasZeroMorphisms` instances for defeq of `higherDirectImage`.
 attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHasZeroMorphisms
 
-/-- The Euler characteristic of integral multi-twists of a coherent module by a finite
-family of invertible modules on an algebraic space proper over a field is a numerical
-polynomial of total degree at most the dimension of its scheme-theoretic support. -/
-theorem eulerCharacteristic_multiTwist_isMvNumericalPolynomialOfTotalDegreeLE
-    {k : Type u} [Field k] {X : AlgebraicSpace (Spec (CommRingCat.of k))}
-    [Proper (SchemeRealization.toBase X)] [IsLocallyNoetherian X]
-    [Abelian X.Modules]
-    [Abelian (ofOver (Over.mk (𝟙 (Spec (CommRingCat.of k))))).Modules]
-    [HasInjectiveResolutions X.Modules]
-    (F : X.Modules) [F.IsCoherent] {r : ℕ} (L : Fin r → X.Modules)
-    [∀ j : Fin r, isInvertibleObject (L j)] :
-    IsMvNumericalPolynomialOfTotalDegreeLE
-      (fun n ↦ eulerCharacteristic (𝟙 (Spec (CommRingCat.of k))) (SchemeRealization.toBase X)
-        (multiTwist F L n))
-      (dimension (schemeTheoreticSupport F).X) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

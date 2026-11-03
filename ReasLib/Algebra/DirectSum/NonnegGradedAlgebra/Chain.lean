@@ -178,41 +178,6 @@ def toChainGradedHom (f : Hom A B) :
   map_one := f.chainMap_one
   map_mul := f.chainMap_mul
 
-/-- Extension by zero preserves identity homomorphisms. -/
-@[simp]
-theorem toChainGradedHom_id (A : NonnegGradedAlgebra.{u, v} R) :
-    toChainGradedHom (Hom.id A) = 𝟙 A.toChainGradedAlgebra := by
-  apply ChainGradedAlgebra.Hom.ext_map
-  intro i
-  cases i with
-  | ofNat n => rfl
-  | negSucc n =>
-    apply LinearMap.ext
-    intro x
-    exact Subsingleton.elim (α := PUnit) _ _
-
-/-- Extension by zero preserves composition of homomorphisms. -/
-@[simp]
-theorem toChainGradedHom_comp (f : Hom A B) (g : Hom B C) :
-    toChainGradedHom (Hom.comp g f) = toChainGradedHom f ≫ toChainGradedHom g := by
-  apply ChainGradedAlgebra.Hom.ext_map
-  intro i
-  cases i with
-  | ofNat n => rfl
-  | negSucc n =>
-    apply LinearMap.ext
-    intro x
-    rfl
-
 end Hom
-
-/-- Extension by zero from nonnegative graded algebras to chain-graded algebras. -/
-@[stacks 09PS "extension-by-zero functor for nonnegative graded algebras"]
-def toChainGraded (R : Type u) [CommRing R] :
-    NonnegGradedAlgebra.{u, v} R ⥤ ChainGradedAlgebra.{u, v} R where
-  obj A := A.toChainGradedAlgebra
-  map f := Hom.toChainGradedHom f
-  map_id A := Hom.toChainGradedHom_id A
-  map_comp f g := Hom.toChainGradedHom_comp f g
 
 end NonnegGradedAlgebra

@@ -29,10 +29,6 @@ variable
 
 /- Lemma 59.70.7 (1): for a finite étale morphism `j`, the comparison
 `abelianExtensionByZeroToDirectImage j` is an isomorphism on every abelian sheaf. -/
-@[stacks 03S7] #check
-  (AlgebraicGeometry.Scheme.abelianExtensionByZeroToDirectImage_app_isIso j :
-    ∀ F : Sheaf U.smallEtaleTopology AddCommGrpCat.{w},
-      IsIso ((abelianExtensionByZeroToDirectImage j).app F))
 
 variable {Λ : Type w} [Ring Λ]
 
@@ -44,9 +40,5 @@ variable
 /- Lemma 59.70.7 (2): for a finite étale morphism `j`, the comparison
 `moduleExtensionByZeroToDirectImage j` is an isomorphism on every sheaf of
 `Λ`-modules. -/
-@[stacks 03S7] #check
-  (AlgebraicGeometry.Scheme.moduleExtensionByZeroToDirectImage_app_isIso j :
-    ∀ F : Sheaf U.smallEtaleTopology (ModuleCat.{w} Λ),
-      IsIso ((moduleExtensionByZeroToDirectImage j).app F))
 
 end AlgebraicGeometry.Scheme

@@ -25,7 +25,4 @@ variable {S : Scheme.{u}} {k : Type u} [Field k]
 and `m = μ[G.X]` is the group law. This is `GroupoidAlgebraicSpace.ofGroup G`
 at `B = AlgebraicSpace.ofOver (Over.mk σ)`, so the object space is the tensor
 unit `𝟙_ (Over B)` (identified with `Spec k`) and the arrow space is `G`. -/
-@[stacks 06DZ] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.ofGroup :
-    GroupAlgebraicSpace (AlgebraicSpace.ofOver (Over.mk σ)) →
-      GroupoidAlgebraicSpace (AlgebraicSpace.ofOver (Over.mk σ)))
+

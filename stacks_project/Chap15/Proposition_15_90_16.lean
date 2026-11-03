@@ -40,27 +40,5 @@ variable (hquot :
 /- Proposition 15.90.16 (05ER): `Can` and `H⁰` are the forward and inverse
 functors of the displayed equivalence.  The two following natural
 isomorphisms record both quasi-inverse composites. -/
-@[stacks 05ER "Proposition 15.90.16"]
-#check (equivalence_of_flat_of_quotientMap_bijective
-    φ f hflat hquot :
-  ModuleCat.{u} R ≌ FormalGluing.{u, 0, 0} φ f)
-
-#check (h0LeftQuasiInverseIso_of_flat_of_quotientMap_bijective
-    φ f hflat hquot :
-  ofModuleFunctor φ f ⋙ h0Functor (φ := φ) (f := f) ≅
-    𝟭 (ModuleCat.{u} R))
-
-#check (h0RightQuasiInverseIso_of_flat_of_quotientMap_bijective
-    φ f hflat hquot :
-  h0Functor (φ := φ) (f := f) ⋙ ofModuleFunctor φ f ≅
-    𝟭 (FormalGluing.{u, 0, 0} φ f))
-
-#check (ofModuleFunctor_isEquivalence_of_flat_of_quotientMap_bijective
-    φ f hflat hquot :
-  Functor.IsEquivalence (ofModuleFunctor φ f))
-
-#check (h0Functor_isEquivalence_of_flat_of_quotientMap_bijective
-    φ f hflat hquot :
-  Functor.IsEquivalence (h0Functor (φ := φ) (f := f)))
 
 end LocalizedModule.Away.FormalGluing

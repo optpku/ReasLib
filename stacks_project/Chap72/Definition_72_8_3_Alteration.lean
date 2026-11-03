@@ -31,27 +31,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.IsAlteration :
-  ∀ {S : Scheme.{u}} {Y X : AlgebraicSpace S} [IsIntegral Y] [IsIntegral X],
-    (Y ⟶ X) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.isAlteration_iff :
-  ∀ {S : Scheme.{u}} {Y X : AlgebraicSpace S}
-    [IsIntegral Y] [IsIntegral X] (f : Y ⟶ X),
-    IsAlteration f ↔
-      Proper f ∧ Dominant f ∧
-        ∃ U : OpenSubspace X, U.pointsSet.Nonempty ∧
-          IsFinite (pullback.snd f U.ι))
-
-#check (AlgebraicGeometry.AlgebraicSpace.instIsAlteration_id :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsIntegral X],
-    IsAlteration (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.instIsAlteration_ofOverMap :
-  ∀ {S : Scheme.{u}} {U V : Over S}
-    (f : U ⟶ V) [AlgebraicGeometry.IsIntegral U.left]
-    [AlgebraicGeometry.IsIntegral V.left]
-    [AlgebraicGeometry.IsAlteration f.left],
-    IsAlteration (ofOverMap f))
-
 end AlgebraicGeometry.AlgebraicSpace

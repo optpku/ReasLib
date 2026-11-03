@@ -29,10 +29,4 @@ be categories fibred in groupoids over `(Sch/S)_fppf` for `i = 1, 2`. If
 `fᵢ : Xᵢ ⟶ Yᵢ` are 1-morphisms representable by algebraic spaces, then the
 product 1-morphism `prodMap f₁ f₂ : prod X₁ X₂ ⟶ prod Y₁ Y₂` is a 1-morphism
 representable by algebraic spaces. -/
-@[stacks 0303]
-#check (AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces.prod_map :
-    ∀ {S : Scheme.{u}} {X₁ X₂ Y₁ Y₂ : GroupoidsOver S}
-      {f₁ : X₁ ⟶ Y₁} {f₂ : X₂ ⟶ Y₂},
-      relativelyRepresentableByAlgebraicSpaces f₁ →
-      relativelyRepresentableByAlgebraicSpaces f₂ →
-      relativelyRepresentableByAlgebraicSpaces (prodMap f₁ f₂))
+

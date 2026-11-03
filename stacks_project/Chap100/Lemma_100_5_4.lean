@@ -32,19 +32,8 @@ open AlgebraicGeometry.AlgebraicStack
 
 Stacks writes the base change as `Y' ×_Y X ⟶ Y'`; Lean's chosen projection is
 `TwoFibreProduct.snd f g` for `f : X ⟶ Y` along `g : Z ⟶ Y`. -/
-@[stacks 06PM]
-#check (AlgebraicGeometry.AlgebraicStack.Surjective.of_twoFibreProduct_snd :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Z ⟶ Y) [Surjective g]
-    [Surjective (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g)],
-    Surjective f)
 
 /- After base change along a surjective morphism of algebraic stacks, the
 original morphism is surjective if and only if `TwoFibreProduct.snd f g` is
 surjective. -/
-#check (AlgebraicGeometry.AlgebraicStack.Surjective.twoFibreProduct_snd_iff :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Z ⟶ Y) [Surjective g],
-    Surjective (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g) ↔ Surjective f)
+

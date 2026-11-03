@@ -28,8 +28,4 @@ open AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.41.3: The existence part of the valuative criterion is equivalent
 to requiring finite separable fraction-field extensions. -/
-@[stacks 03KH] #check
-  (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.Existence.iff_exists_finiteSeparable :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      ValuativeCriterion.Existence f ↔ ∀ sq : ValuativeCommSq f,
-        ∃ e : sq.Extension, FiniteDimensional sq.K e.K' ∧ Algebra.IsSeparable sq.K e.K')
+

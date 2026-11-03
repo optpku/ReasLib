@@ -27,14 +27,5 @@ namespace WeilCohomology.PreWeilTheory
     [∀ X, AddCommGroup (Picard X)] [∀ X, Ring (Cycle X)]
     (T : PreWeilTheory F TateLine V H Picard Cycle) {X Y : V}
     (f : X ⟶ Y) (p : ℤ), T.Hgrade Y p →ₗ[F] T.Hgrade X p)
-#check (pullbackGrade_apply :
-  ∀ {F : Type u} [Field F] [CharZero F]
-    {TateLine : Type w} [AddCommGroup TateLine] [Module F TateLine]
-    {V : Type v} [Category.{v} V] {H Picard Cycle : V → Type w}
-    [∀ X, Ring (H X)] [∀ X, Algebra F (H X)]
-    [∀ X, AddCommGroup (Picard X)] [∀ X, Ring (Cycle X)]
-    (T : PreWeilTheory F TateLine V H Picard Cycle) {X Y : V}
-    (f : X ⟶ Y) (p : ℤ) (a : T.Hgrade Y p),
-    T.pullback f a = T.pullbackGrade f p a)
 
 end WeilCohomology.PreWeilTheory

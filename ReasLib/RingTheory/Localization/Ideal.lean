@@ -68,16 +68,6 @@ noncomputable def quotientAlgEquivOfUnder (K : Ideal S) :
       (p := J) (P := Kmap) (Q := K) (σ := (AlgEquiv.refl : S ≃ₐ[R] S)) hKmap'
   exact eLoc.trans eQuot
 
-/-- Tag `0AUG`: on a source-ring generator, `quotientAlgEquivOfUnder` sends the localized
-quotient class to the corresponding class in `S ⧸ K`. -/
-@[simp, stacks 0AUG "contraction-normalized quotient-localization generator"]
-theorem quotientAlgEquivOfUnder_apply_mk (K : Ideal S) (x : R) :
-    quotientAlgEquivOfUnder M K
-        (algebraMap (R ⧸ K.under R)
-          (Localization (Algebra.algebraMapSubmonoid (R ⧸ K.under R) M))
-          (Ideal.Quotient.mk (K.under R) x)) =
-      Ideal.Quotient.mk K (algebraMap R S x) := sorry
-
 end IsLocalization
 
 namespace Ideal
@@ -94,13 +84,6 @@ noncomputable def localizationMapEquiv (T : Submonoid R) (I : Ideal R) :
   IsLocalizedModule.linearEquiv T
     (LocalizedModule.mkLinearMap T I)
     (Algebra.idealMap I (S := Localization T))
-
-/-- The canonical ideal-localization comparison sends a localized source generator to its mapped
-ideal generator. -/
-@[simp, stacks 0523 "localized ideal comparison on generators"]
-theorem localizationMapEquiv_apply_mk (T : Submonoid R) (I : Ideal R) (x : I) :
-    localizationMapEquiv T I (LocalizedModule.mkLinearMap T I x) =
-      Algebra.idealMap I (S := Localization T) x := sorry
 
 end Ideal
 
@@ -133,53 +116,6 @@ noncomputable def ringEquiv :
       rw [Ideal.map_map]
       congr 1
       simpa only [IsScalarTower.algebraMap_eq R A Aₘ]))
-
-/-- Tag `087P`: the base-ideal quotient-localization comparison sends a quotient algebra
-generator to the corresponding localized quotient class. -/
-@[simp, stacks 087P "base-ideal quotient-localization on generators"]
-theorem ringEquiv_apply_algebraMap (a : A) :
-    ringEquiv M I Aₘ
-        (algebraMap (A ⧸ Ideal.map (algebraMap R A) I)
-          (Localization
-            (Algebra.algebraMapSubmonoid
-              (A ⧸ Ideal.map (algebraMap R A) I) M))
-          (Ideal.Quotient.mk (Ideal.map (algebraMap R A) I) a)) =
-      Ideal.Quotient.mk (Ideal.map (algebraMap R Aₘ) I)
-        (algebraMap A Aₘ a) := sorry
-
-/-- Tag `087P`: the inverse base-ideal quotient-localization comparison sends a localized
-quotient generator back to its quotient-localization class. -/
-@[simp, stacks 087P "inverse base-ideal quotient-localization on generators"]
-theorem ringEquiv_symm_apply_algebraMap (a : A) :
-    (ringEquiv M I Aₘ).symm
-        (Ideal.Quotient.mk (Ideal.map (algebraMap R Aₘ) I)
-          (algebraMap A Aₘ a)) =
-      algebraMap (A ⧸ Ideal.map (algebraMap R A) I)
-        (Localization
-          (Algebra.algebraMapSubmonoid
-            (A ⧸ Ideal.map (algebraMap R A) I) M))
-        (Ideal.Quotient.mk (Ideal.map (algebraMap R A) I) a) := sorry
-
-noncomputable local instance baseIdealQuotientAlgebra :
-    Algebra (A ⧸ Ideal.map (algebraMap R A) I)
-      (Aₘ ⧸ Ideal.map (algebraMap R Aₘ) I) :=
-  (AlgHom.BaseIdeal.quotientMap (IsScalarTower.toAlgHom R A Aₘ) I).toRingHom.toAlgebra
-
-/-- The base-ideal quotient-localization comparison as an algebra equivalence over the original
-quotient algebra. -/
-@[stacks 087P "base-ideal quotient-localization algebra equivalence"]
-noncomputable def algEquiv :
-    Localization
-        (Algebra.algebraMapSubmonoid
-          (A ⧸ Ideal.map (algebraMap R A) I) M) ≃ₐ[A ⧸ Ideal.map (algebraMap R A) I]
-      Aₘ ⧸ Ideal.map (algebraMap R Aₘ) I := by
-  refine AlgEquiv.ofRingEquiv (f := ringEquiv M I Aₘ) ?_
-  intro x
-  obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
-  rw [ringEquiv_apply_algebraMap]
-  exact
-    (AlgHom.BaseIdeal.quotientMap_apply_mk
-      (IsScalarTower.toAlgHom R A Aₘ) I a).symm
 
 end
 

@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.76.9: bounded-above finite-projective representatives lift across a henselian
 quotient, preserving termwise freeness. -/
-@[stacks 0BCE "Lemma 15.76.9"]
-#check @CategoryTheory.DerivedCategory.QuotientLifting.exists_finiteProjective
+

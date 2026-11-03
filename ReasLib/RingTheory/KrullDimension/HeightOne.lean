@@ -48,27 +48,10 @@ theorem asIdeal_height (p : HeightOne R) : p.asIdeal.height = 1 :=
 theorem ext {p q : HeightOne R} (h : p.asIdeal = q.asIdeal) : p = q :=
   Subtype.ext (PrimeSpectrum.ext h)
 
-/-- The quotient by a height-one prime of a two-dimensional Noetherian local ring has
-Krull dimension one. -/
-theorem quotientKrullDim_eq_one {A : Type u} [CommRing A]
-    [IsLocalRing A] [IsNoetherianRing A] (p : PrimeSpectrum.HeightOne A)
-    (hdim : ringKrullDim A = 2) : ringKrullDim (A ⧸ p.asIdeal) = 1 := sorry
-
 end HeightOne
 
 end PrimeSpectrum
 
 namespace IsLocalRing
-
-/-- For every Noetherian local ring of positive Krull dimension and every
-element of its maximal ideal, some prime containing that element has
-one-dimensional localization. -/
-@[stacks 0BJG]
-theorem exists_prime_mem_zeroLocus_singleton_dim_one
-    {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    (hdim : 1 ≤ ringKrullDim A) (f : A) (hf : f ∈ IsLocalRing.maximalIdeal A) :
-    ∃ p : PrimeSpectrum A,
-      p ∈ PrimeSpectrum.zeroLocus ({f} : Set A) ∧
-        ringKrullDim (Localization.AtPrime p.asIdeal) = 1 := sorry
 
 end IsLocalRing

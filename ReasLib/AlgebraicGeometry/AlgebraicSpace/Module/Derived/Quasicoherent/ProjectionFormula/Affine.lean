@@ -32,13 +32,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
-/-- For an affine morphism `f : X ⟶ Y` of algebraic spaces over `S`, derived
-pushforward after derived pullback of `E` is isomorphic to `E` derived-tensored
-with the underived direct image `f_* 𝒪_X`. -/
-theorem affinePushforwardPullback_isomorphic (f : X ⟶ Y) [Affine f]
-    (E : DerivedQCoh Y) :
-    IsIsomorphic ((pushforwardCohomologyIn f).obj ((pullback f).obj E))
-      (tensorObj E (pushforwardStructureSheaf f)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

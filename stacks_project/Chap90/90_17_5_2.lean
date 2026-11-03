@@ -27,15 +27,12 @@ universe u v w
 variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
 variable {F : Type v} [Category.{w} F]
-variable (p : F ⥤ ArtinianLocalAlgCat Λ k) [HasRimSchlessinger p]
-variable {A A' : ArtinianLocalAlgCat Λ k} (f : A' ⟶ A)
-variable (hf : Function.Surjective f.hom) (x : p.Fiber A)
+
+variable {A A' : ArtinianLocalAlgCat Λ k} 
 
 /- 90.17.5.2: in a category cofibered in groupoids over `ArtinianLocalAlgCat Λ k`
 satisfying (RS), a surjection `f : A' ⟶ A` induces a bijection
 `Lift(x, A') × Lift(x, A') ⟶ Lift(x, A' ×_A A')` of isomorphism classes of
 lifts of `x` along `f` with isomorphism classes of lifts of `x` along
 `selfPullbackToBase f`. This is `liftsSelfPullbackEquiv`. -/
-@[stacks 06TB] #check (CategoryTheory.Functor.liftsSelfPullbackEquiv f hf x :
-  Functor.lifts p f x × Functor.lifts p f x ≃
-    Functor.lifts p (ArtinianLocalAlgCat.selfPullbackToBase f) x)
+

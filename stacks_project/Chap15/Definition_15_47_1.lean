@@ -30,6 +30,4 @@ import StacksCheckRecall
 #check @IsJ2Ring
 
 #check @PrimeSpectrum.regularLocus
-#check @isJ0Ring_iff_exists_nonempty_open_subset_regularLocus
-#check @isJ1Ring_iff_regularLocus_isOpen
-#check @isJ2Ring_iff_forall_finiteType_isJ1
+

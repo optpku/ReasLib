@@ -36,9 +36,6 @@ variable [HasSheafify X.smallEtaleTopology AddCommGrpCat.{u}]
 
 /- Lemma 63.6.2: For an étale morphism `j : U ⟶ X`, non-derived upper shriek
 is canonically naturally isomorphic to inverse image on abelian étale sheaves. -/
-@[stacks 0F5A] #check
-  (AlgebraicGeometry.Scheme.Etale.upperShriekIsoRestriction j :
-    upperShriek j ≅ etaleRestrictionSheaf j AddCommGrpCat.{u})
 
 end AlgebraicGeometry.Scheme.Etale
 

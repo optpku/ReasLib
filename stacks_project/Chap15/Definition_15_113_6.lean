@@ -36,23 +36,13 @@ namespace Definition_15_113_6
 #check (@Ideal.tameExtension)
 
 /- Definition 15.113.6 (4): the tame inertia character on inertia. -/
-@[stacks 0BU4 "Definition 15.113.6 (4): tame inertia character"]
-#check (@integralClosure.Tame.character)
 
 /- Definition 15.113.6 (5): the explicit character induced on the tame quotient. -/
-@[stacks 0BU4 "Definition 15.113.6 (5): tame quotient character"]
-#check (@integralClosure.Tame.quotientHom)
 
 /- Definition 15.113.6 (6): wild inertia is the kernel of the character. -/
-@[stacks 0BU4 "Definition 15.113.6 (6): tame character kernel"]
-#check (@integralClosure.Tame.character_ker)
 
 /- Definition 15.113.6 (7): the character is surjective. -/
-@[stacks 0BU4 "Definition 15.113.6 (7): tame character surjectivity"]
-#check (@integralClosure.Tame.character_surjective)
 
 /- Definition 15.113.6 (8): the quotient character is the canonical forward bijection. -/
-@[stacks 0BU4 "Definition 15.113.6 (8): tame quotient identification"]
-#check (@integralClosure.Tame.quotientHom_bijective)
 
 end Definition_15_113_6

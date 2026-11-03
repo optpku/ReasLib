@@ -37,18 +37,5 @@ open CategoryTheory.Functor.Fiber
 satisfying (RS). Let `x` be an object of `F(A)`. Then `T_id Aut(x)` has a natural
 `k`-vector space structure such that addition agrees with composition in
 `T_id Aut(x)`. In particular, composition in `T_id Aut(x)` is commutative. -/
-@[stacks 06JV] #check (CategoryTheory.Functor.idTangentSpace_add_eq_mul :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [HasRimSchlessinger p] {x : F}
-    (α β : idTangentSpace p x), α + β = α * β)
-
-#check (CategoryTheory.Functor.idTangentSpace_mul_comm :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [HasRimSchlessinger p] {x : F}
-    (α β : idTangentSpace p x), α * β = β * α)
-
 /- Lemma 90.19.7 (2): Every specified pushforward `x0` of `x` to the residue fibre
 induces a canonical `k`-linear isomorphism of identity-tangent spaces. -/
-@[stacks 06JV] #check (CategoryTheory.Functor.idTangentSpaceLinearEquivOfPushforward :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [HasRimSchlessinger p]
-    (x : F) (x0 : p.Fiber (residue Λ k)) (φ : x ⟶ fiberInclusion.obj x0)
-    [p.IsStronglyCocartesian (toResidue (p.obj x)) φ],
-    idTangentSpace p x ≃ₗ[k] idTangentSpace p (fiberInclusion.obj x0))

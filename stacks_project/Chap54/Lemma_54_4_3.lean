@@ -43,19 +43,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.PartialMap
 
-/-- Lemma 54.4.3: For an `S`-rational map from a quasi-compact regular two-dimensional scheme `X`
-to a proper `S`-scheme `Y`, a finite sequence of closed-point blowups away from the map's domain
-admits an `S`-morphism extending the partial map. -/
-@[stacks 0C5H]
-theorem exists_pointBlowupSequence_lift_of_compact
-  : ∀
-    {S X Y : Scheme.{u}} [X.Over S] [Y.Over S]
-    [CompactSpace X] [Scheme.Regular X] [IsProper (Y ↘ S)]
-    (f : X.PartialMap Y) [f.IsOver S] (h_dim : topologicalKrullDim X = 2),
-    ∃ (Xn : Scheme.{u}) (s : Scheme.PointBlowupSequence X Xn) (g : Xn ⟶ Y),
-      s.EveryCenterOver (f.domain : Set X)ᶜ ∧
-        (g ≫ (Y ↘ S) = s.toSource ≫ (X ↘ S) ∧
-          (s.toSource ⁻¹ᵁ f.domain).ι ≫ g =
-            (s.toSource ∣_ f.domain) ≫ f.hom) := sorry
-
 end AlgebraicGeometry.Scheme.PartialMap

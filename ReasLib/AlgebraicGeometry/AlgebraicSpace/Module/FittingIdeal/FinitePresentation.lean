@@ -26,11 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The Fitting ideal of a finitely presented `𝒪_X`-module is of finite type as
-an `𝒪_X`-module. -/
-instance instIsFiniteType_fittingIdealSheaf {S : Scheme.{u}}
-    {X : AlgebraicSpace S} (F : X.Modules) [F.IsFinitePresentation] (r : ℕ) :
-    (fittingIdealSheaf F r : X.Modules).IsFiniteType :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

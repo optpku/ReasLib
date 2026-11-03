@@ -61,12 +61,6 @@ abbrev fac {U X S : Scheme.{u}} {h : U ⟶ X} {f : X ⟶ S}
     (sq : DvrValuativeCommSqFactorsThrough h f) :=
   sq.val.fac
 
-/-- The valuation ring of a factored DVR-valuative square is canonically a discrete valuation
-ring. -/
-instance instIsDiscreteValuationRing {U X S : Scheme.{u}} {h : U ⟶ X} {f : X ⟶ S}
-    (sq : DvrValuativeCommSqFactorsThrough h f) :
-    IsDiscreteValuationRing sq.toValuativeCommSq.R := sorry
-
 end DvrValuativeCommSqFactorsThrough
 
 /- DVR-valuative criteria restricted to squares with a chosen generic factorization. -/
@@ -87,22 +81,6 @@ def Uniqueness {U X S : Scheme.{u}} (h : U ⟶ X) (f : X ⟶ S) : Prop :=
 def ExistsUnique {U X S : Scheme.{u}} (h : U ⟶ X) (f : X ⟶ S) : Prop :=
   ∀ sq : DvrValuativeCommSqFactorsThrough h f,
     sq.commSq.HasLift ∧ Subsingleton sq.commSq.LiftStruct
-
-/-- Factored DVR existence-and-uniqueness is equivalent to its separate existence and uniqueness
-conditions. -/
-@[stacks 0CM5 "factored DVR valuative criterion decomposition"]
-theorem existsUnique_iff {U X S : Scheme.{u}} {h : U ⟶ X} {f : X ⟶ S} :
-    ExistsUnique h f ↔ Existence h f ∧ Uniqueness h f := sorry
-
-/-- Factored DVR existence-and-uniqueness implies factored DVR existence. -/
-@[stacks 0CM3 "factored DVR valuative existence projection"]
-theorem existence {U X S : Scheme.{u}} {h : U ⟶ X} {f : X ⟶ S}
-    (h_criterion : ExistsUnique h f) : Existence h f := sorry
-
-/-- Factored DVR existence-and-uniqueness implies factored DVR uniqueness. -/
-@[stacks 0CM4 "factored DVR valuative uniqueness projection"]
-theorem uniqueness {U X S : Scheme.{u}} {h : U ⟶ X} {f : X ⟶ S}
-    (h_criterion : ExistsUnique h f) : Uniqueness h f := sorry
 
 end ValuativeCriterion.DVR.Along
 

@@ -22,5 +22,3 @@ square and its field-theoretic API are owned by
 `FieldExtension.PurelyInseparable.Lift`.
 -/
 
-@[stacks 04KM]
-#check @FieldExtension.PurelyInseparable.Lift.existsOfEssFiniteType

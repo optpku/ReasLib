@@ -28,24 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- A proper scheme over a discrete valuation ring is reduced if all of its irreducible
-components dominate the base and its special fiber is reduced. -/
-theorem isReduced_of_isReduced_specialFiber
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [IsProper f]
-    (hdominant : ∀ Z : irreducibleComponents X,
-      IsDominant (X.irreducibleComponentSubschemeι Z ≫ f))
-    [IsReduced (f.fiber (IsLocalRing.closedPoint R))] :
-    IsReduced X := sorry
-
-/-- The generic fiber of a proper scheme over a discrete valuation ring is reduced if all
-irreducible components dominate the base and the special fiber is reduced. -/
-theorem isReduced_genericFiber_of_isReduced_specialFiber
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [IsProper f]
-    (hdominant : ∀ Z : irreducibleComponents X,
-      IsDominant (X.irreducibleComponentSubschemeι Z ≫ f))
-    [IsReduced (f.fiber (IsLocalRing.closedPoint R))] :
-    IsReduced (f.fiber (genericPoint (Spec (CommRingCat.of R)))) := sorry
-
 end AlgebraicGeometry.Scheme.Hom

@@ -23,9 +23,7 @@ small owners.  Their source-specific conjunction is owned by
 
 /- Lemma 10.46.9 (Tag 0BRC): integral maps with injective prime-spectrum maps and purely
 inseparable residue fields are closed embeddings, stably under tensor-product base change. -/
-@[stacks 0BRC]
-#check @RingHom.ResidueField.MapsPurelyInseparable.isClosedEmbedding_comap_baseChange
 
 #check @PrimeSpectrum.isClosedMap_comap_of_isIntegral
 #check @RingHom.isIntegral_isStableUnderBaseChange
-#check @RingHom.ResidueField.MapsPurelyInseparable.BaseChange.injective_comap
+

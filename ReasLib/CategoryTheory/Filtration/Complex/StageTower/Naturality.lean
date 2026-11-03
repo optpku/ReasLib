@@ -30,23 +30,4 @@ namespace CategoryTheory.FilteredComplex.StageTower
 variable {C : Type u} [CategoryTheory.Category.{v} C]
   [CategoryTheory.Limits.HasZeroMorphisms C]
 
-/-- The integer stage-tower inclusions, natural in the filtered complex. -/
-@[stacks 012L "natural transformation from the integer stage tower to the underlying complex"]
-noncomputable def toUnderlyingNatTrans :
-    functor (C := C) ⟶ underlyingFunctor ⋙ (Functor.const ℤᵒᵖ) where
-  app K := toUnderlying K
-  naturality _ _ f := map_comp_toUnderlying f
-
-/-- A component of `toUnderlyingNatTrans` is the canonical transformation from the integer
-stage tower to the constant underlying complex. -/
-@[simp, stacks 012L "component of the integer stage-tower inclusion natural transformation"]
-theorem toUnderlyingNatTrans_app (K : FilteredComplex C) :
-    (toUnderlyingNatTrans (C := C)).app K = toUnderlying K := sorry
-
-/-- Evaluating `toUnderlyingNatTrans` at a filtered complex and an integer stage gives the
-corresponding filtration-stage inclusion. -/
-@[simp, stacks 012L "component at an index of the integer stage-tower inclusion natural transformation"]
-theorem toUnderlyingNatTrans_app_app (K : FilteredComplex C) (i : ℤᵒᵖ) :
-    ((toUnderlyingNatTrans (C := C)).app K).app i = K.stageInclusion i.unop := sorry
-
 end CategoryTheory.FilteredComplex.StageTower

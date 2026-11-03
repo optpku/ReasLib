@@ -24,18 +24,7 @@ the intrinsic `RingHom.Syntomic` predicate.
 
 namespace RingHom
 
-/-- Lemma 10.136.4: local-complete-intersection fibers are local on the
-target for finite principal-open covers. -/
-@[stacks 00SO "locality of local-complete-intersection fibers"]
-theorem HasLocalCompleteIntersectionFibers.ofLocalizationSpanTarget :
-    OfLocalizationSpanTarget HasLocalCompleteIntersectionFibers := sorry
-
 namespace Syntomic
-
-/-- Lemma 10.136.4: syntomicity is local on the target for finite
-principal-open covers. -/
-@[stacks 00SO "syntomic locality on the target"]
-theorem ofLocalizationSpanTarget : OfLocalizationSpanTarget Syntomic := sorry
 
 end Syntomic
 

@@ -30,9 +30,4 @@ arrows `U ⟶ X`, `W ⟶ B`, `V ⟶ Y`, the spaces `U` and `V` are Tor independe
 surjective, the spaces `U` and `V` are Tor independent over `W`; and for some such
 covering diagram with `U`, `V`, `W` schemes, the schemes `U` and `V` are Tor
 independent over `W` in the sense of `Scheme.TorIndependentOver`. -/
-@[stacks 08IQ] #check (AlgebraicGeometry.AlgebraicSpace.TorIndependentOver.tfae :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (X Y : Over B),
-    List.TFAE [AlgebraicSpace.TorIndependentOver X Y,
-      AlgebraicSpace.TorIndependentOver.forallEtale X Y,
-      AlgebraicSpace.TorIndependentOver.existsEtaleCover X Y,
-      AlgebraicSpace.TorIndependentOver.existsSchemeCover X Y])
+

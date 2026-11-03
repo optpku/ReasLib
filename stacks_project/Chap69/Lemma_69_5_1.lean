@@ -28,14 +28,4 @@ universe u
 If `X` is quasi-compact and quasi-separated, then for every filtered diagram
 `ℱ` of abelian sheaves on `X_étale` and every `p : ℕ`, the canonical map
 `colimit.post ℱ (Sheaf.functorH (smallEtaleTopology X) p)` is an isomorphism. -/
-@[stacks 073E] #check
-  (AlgebraicGeometry.AlgebraicSpace.functorH_colimitComparison_isIso :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    [HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u + 1}]
-    [HasExt.{u + 1} (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})]
-    {I : Type (u + 1)} [Category.{u + 1} I] [IsFiltered I]
-    (ℱ : I ⥤ Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})
-    [HasColimit ℱ] (p : ℕ)
-    [HasColimit (ℱ ⋙ Sheaf.functorH (smallEtaleTopology X) p)],
-    IsIso (colimit.post ℱ (Sheaf.functorH (smallEtaleTopology X) p)))
+

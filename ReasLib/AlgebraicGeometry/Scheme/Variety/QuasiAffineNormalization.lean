@@ -20,16 +20,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- Over every field there exists a variety whose absolute normalization is
-quasi-affine, although the variety itself is not quasi-affine. -/
-@[stacks 0272]
-theorem exists_variety_normalization_isQuasiAffine_not_isQuasiAffine
-    (k : Type u) [Field k] :
-    ∃ (X : SchemeOverField k),
-      Variety X ∧
-        (∀ [QuasiCompact (genericPointSpectrumCoproductTo X.left)]
-          [QuasiSeparated (genericPointSpectrumCoproductTo X.left)],
-          X.left.normalization.IsQuasiAffine) ∧
-          ¬ X.left.IsQuasiAffine := sorry
-
 end AlgebraicGeometry

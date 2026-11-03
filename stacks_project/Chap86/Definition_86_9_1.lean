@@ -21,8 +21,4 @@ for `X / Y` is a pair `(ω, τ)` consisting of a `Y`-perfect object `ω` of `D(�
 map `τ : Rf_* ω ⟶ 𝒪_Y` such that for any cartesian square with `Y'` an affine scheme the
 pair `(L(g')^* ω, Lg^* τ)` is isomorphic to the twisted-inverse pair
 `(a'(𝒪_{Y'}), Tr_{f', 𝒪_{Y'}})`. -/
-@[stacks 0E5X] #check (AlgebraicGeometry.AlgebraicSpace.RelativeDualizingComplex :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S}
-    (f : X ⟶ Y), [AlgebraicGeometry.AlgebraicSpace.Proper f] →
-    [AlgebraicGeometry.AlgebraicSpace.Flat f] →
-    [AlgebraicGeometry.AlgebraicSpace.FinitePresentation f] → Type (u + 1))
+

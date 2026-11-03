@@ -36,23 +36,4 @@ intersection morphism. Then the canonical conormal transitivity sequence
 `projection`, namely `0 ⟶ i^* C_{Y/X} ⟶ C_{Z/X} ⟶ C_{Z/Y} ⟶ 0`, is short
 exact. The source citation of Lemma 76.5.6 is the immersion special case of
 this formally unramified sequence. -/
-@[stacks 06CC]
-#check (AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder.Transitivity.shortExact_of_isLocalCompleteIntersection :
-  ∀ {S : Scheme.{u}} {X Y Z Z' Y' : AlgebraicSpace S}
-    (iZ : Z ⟶ Z') (fZ : Z' ⟶ X) (iY : Y ⟶ Y') (fY : Y' ⟶ X)
-    (i : Z ⟶ Y)
-    [IsUniversalFirstOrder iZ fZ] [IsUniversalFirstOrder iY fY]
-    [FormallyUnramified (iZ ≫ fZ)] [FormallyUnramified (iY ≫ fY)]
-    [FormallyUnramified i] [IsLocalCompleteIntersection i]
-    (sq : CommSq i (iZ ≫ fZ) (iY ≫ fY) (𝟙 X)),
-    (IsUniversalFirstOrder.Transitivity.complex iZ fZ iY fY i sq).ShortExact)
 
-#check (AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder.Transitivity.mono_baseChange :
-  ∀ {S : Scheme.{u}} {X Y Z Z' Y' : AlgebraicSpace S}
-    (iZ : Z ⟶ Z') (fZ : Z' ⟶ X) (iY : Y ⟶ Y') (fY : Y' ⟶ X)
-    (i : Z ⟶ Y)
-    [IsUniversalFirstOrder iZ fZ] [IsUniversalFirstOrder iY fY]
-    [FormallyUnramified (iZ ≫ fZ)] [FormallyUnramified (iY ≫ fY)]
-    [FormallyUnramified i] [IsLocalCompleteIntersection i]
-    (sq : CommSq i (iZ ≫ fZ) (iY ≫ fY) (𝟙 X)),
-    Mono (IsUniversalFirstOrder.Transitivity.baseChange iZ fZ iY fY i sq))

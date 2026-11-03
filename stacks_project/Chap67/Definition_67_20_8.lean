@@ -20,19 +20,4 @@ quasi-coherent sheaf of `𝒪_X`-algebras `A`, the relative spectrum of `A` over
 or simply the spectrum of `A` over `X`, is the affine morphism
 `relativeSpecπ A : relativeSpec A ⟶ X` corresponding to `A` under the
 equivalence of categories of Lemma 67.20.7. -/
-@[stacks 081W] #check (AlgebraicGeometry.AlgebraicSpace.relativeSpecπ :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X : AlgebraicGeometry.AlgebraicSpace S}
-    (A : AlgebraicGeometry.AlgebraicSpace.QcAlgebraUnder X),
-    AlgebraicGeometry.AlgebraicSpace.relativeSpec A ⟶ X)
 
-#check (AlgebraicGeometry.AlgebraicSpace.instAffine_relativeSpecπ :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (A : X.QcAlgebraUnder),
-    Affine (relativeSpecπ A))
-
-#check (AlgebraicGeometry.AlgebraicSpace.AffineMorphismOver.ofQcAlgebra :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (A : X.QcAlgebraUnder),
-    AffineMorphismOver X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.relativeSpecUniversalAlgebraIso :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (A : X.QcAlgebraUnder),
-    A.obj ≅ Under.mk (commStructureSheafMap (relativeSpecπ A)))

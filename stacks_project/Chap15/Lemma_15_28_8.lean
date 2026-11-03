@@ -19,8 +19,6 @@ import StacksCheckRecall
 
 /- Lemma 15.28.8: a finite-family Koszul complex is the homotopy cofiber of multiplication by
 its final member on the complex of the truncated family. -/
-@[stacks 0629 "Lemma 15.28.8"]
-#check @KoszulComplex.Family.truncateLastIsoCofiber
 
 #check @KoszulComplex.Family.snocLinearEquiv
-#check @KoszulComplex.Family.snocCoprodIso
+

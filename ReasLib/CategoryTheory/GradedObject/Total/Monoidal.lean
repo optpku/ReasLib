@@ -53,21 +53,6 @@ noncomputable def unitInv :
     else
       (Monoidal.isInitialTensorUnitApply i h).to (𝟙_ C)
 
-/-- The total object of the graded tensor unit is canonically the tensor unit. -/
-@[stacks 01CF "total functor unit isomorphism"]
-noncomputable def unitIso :
-    𝟙_ C ≅ (functor (I := I) (C := C)).obj
-      (Monoidal.tensorUnit : GradedObject I C) where
-  hom := unitHom
-  inv := unitInv
-  hom_inv_id := sorry
-  inv_hom_id := sorry
-
-/-- The forward unit comparison is the inclusion of degree zero. -/
-theorem unitIso_hom :
-    (unitIso (I := I) (C := C)).hom =
-      Monoidal.tensorUnit₀.inv ≫ Sigma.ι _ 0 := sorry
-
 end Unit
 
 section Tensor
@@ -100,32 +85,6 @@ noncomputable def tensorInv (X Y : GradedObject I C) [HasTensor X Y] :
   Sigma.desc fun _ ↦
     Monoidal.tensorObjDesc fun i j _ ↦ Sigma.ι X i ⊗ₘ Sigma.ι Y j
 
-/-- Totalization carries the graded tensor product to the tensor product of total objects. -/
-@[stacks 01CF "total functor tensor isomorphism"]
-noncomputable def tensorIso (X Y : GradedObject I C) [HasTensor X Y] :
-    (functor (I := I) (C := C)).obj X ⊗
-        (functor (I := I) (C := C)).obj Y ≅
-      (functor (I := I) (C := C)).obj (Monoidal.tensorObj X Y) where
-  hom := tensorHom X Y
-  inv := tensorInv X Y
-  hom_inv_id := sorry
-  inv_hom_id := sorry
-
-/-- On a pair of homogeneous summands, the forward tensor comparison is inclusion into total
-degree `i + j`. -/
-@[reassoc]
-theorem ι_tensorIso_hom (X Y : GradedObject I C) [HasTensor X Y] (i j : I) :
-    (Sigma.ι X i ⊗ₘ Sigma.ι Y j) ≫ (tensorIso X Y).hom =
-      Monoidal.ιTensorObj X Y i j (i + j) rfl ≫ Sigma.ι _ (i + j) := sorry
-
-/-- The inverse tensor comparison sends every homogeneous tensor summand to the tensor of the
-two coproduct inclusions. -/
-@[reassoc]
-theorem ι_tensorIso_inv (X Y : GradedObject I C) [HasTensor X Y]
-    (i j n : I) (h : i + j = n) :
-    Monoidal.ιTensorObj X Y i j n h ≫ Sigma.ι _ n ≫ (tensorIso X Y).inv =
-      Sigma.ι X i ⊗ₘ Sigma.ι Y j := sorry
-
 end Tensor
 
 section NatMonoidal
@@ -138,31 +97,6 @@ variable [HasCoproductsOfShape ℕ C]
 variable [∀ Z : C, PreservesColimitsOfShape (Discrete ℕ) ((curriedTensor C).obj Z)]
 variable [∀ Z : C, PreservesColimitsOfShape (Discrete ℕ) ((curriedTensor C).flip.obj Z)]
 
-/-- The canonical coherence data making totalization of naturally graded objects monoidal. -/
-@[stacks 01CF "total functor monoidal structure"]
-noncomputable def coreMonoidal :
-    (functor (I := ℕ) (C := C)).CoreMonoidal where
-  εIso := unitIso (I := ℕ) (C := C)
-  μIso := fun X Y ↦ tensorIso X Y
-  μIso_hom_natural_left := sorry
-  μIso_hom_natural_right := sorry
-  associativity := sorry
-  left_unitality := sorry
-  right_unitality := sorry
-
-/-- Totalization of naturally graded objects is a monoidal functor. -/
-@[stacks 01CF "total functor is monoidal", implicit_reducible]
-noncomputable instance monoidal :
-    (functor (I := ℕ) (C := C)).Monoidal :=
-  coreMonoidal.toMonoidal
-
-/-- Mapping graded monoids through totalization and then forgetting multiplication is the same as
-forgetting first and totalizing the underlying graded object. -/
-@[stacks 01CF "underlying object of a total graded monoid"]
-theorem mapMon_comp_forget :
-    (functor (I := ℕ) (C := C)).mapMon ⋙ Mon.forget C =
-      Mon.forget (GradedObject ℕ C) ⋙ functor (I := ℕ) (C := C) := sorry
-
 end NatMonoidal
 
 section NatBraided
@@ -174,20 +108,6 @@ variable [∀ Z : C, PreservesFiniteCoproducts ((curriedTensor C).flip.obj Z)]
 variable [HasCoproductsOfShape ℕ C]
 variable [∀ Z : C, PreservesColimitsOfShape (Discrete ℕ) ((curriedTensor C).obj Z)]
 variable [∀ Z : C, PreservesColimitsOfShape (Discrete ℕ) ((curriedTensor C).flip.obj Z)]
-
-/-- For the unsigned braiding, totalization preserves the braiding and hence transports
-commutative graded monoid objects to commutative monoid objects. -/
-@[stacks 01CF "total functor preserves the unsigned braiding", implicit_reducible]
-noncomputable instance braided :
-    (functor (I := ℕ) (C := C)).Braided where
-  braided := sorry
-
-/-- Mapping graded commutative monoids through totalization and forgetting is totalization of the
-underlying graded object. -/
-@[stacks 01CF "underlying object of a total graded commutative monoid"]
-theorem mapCommMon_comp_forget :
-    (functor (I := ℕ) (C := C)).mapCommMon ⋙ CommMon.forget C =
-      CommMon.forget (GradedObject ℕ C) ⋙ functor (I := ℕ) (C := C) := sorry
 
 end NatBraided
 

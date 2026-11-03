@@ -37,13 +37,6 @@ variable (hiA : ∀ n,
   i n ≫ q (n + 1) = q n ≫ Spec.map (A.stepMap n))
 
 variable (K : ∀ n, RingedSpace.ModuleDerived (Xn n).toRingedSpace)
-variable (hK : ∀ n, RingedSpace.ModuleDerived.IsPseudoCoherent (K n))
-variable [∀ n, HasPair (RingedSpace.opensRingedSiteHom (i n).toShHom)]
-variable (φ : ∀ n, K (n + 1) ⟶
-  (RingedSpace.moduleDerivedPushforward (i n).toShHom).obj (K n))
-variable (hφ : ∀ n, IsIso
-  (((RingedSpace.modulePullbackDerivedPushforwardAdjunction (i n).toShHom).homEquiv
-    (K (n + 1)) (K n)).symm (φ n)))
 
 /- Situation 38.29.1: `A_lim` realizes `A = lim Aₙ`, the transition maps of `A`
 are surjective with locally nilpotent kernels, and `f : X ⟶ Spec A` is proper,
@@ -51,10 +44,4 @@ flat, and of finite presentation. Each square defining `Xn n` is cartesian and
 `p n : Xn n ⟶ X` is a closed immersion. The pseudo-coherent objects `K n` are
 linked by `φ n : K (n + 1) ⟶ R(i n)_* K n`; its adjoint derived pullback map is
 an isomorphism. -/
-@[stacks 0DIB] #check
-  (AlgebraicGeometry.Scheme.ModuleDerived.FormalCompletion.System.of
-    (A := A) (A_lim := A_lim) (X := X) (f := f)
-    (Xn := Xn) (p := p) (q := q) (i := i)
-    h_surjective h_kernel h_pullback h_closed hiX hiA K hK φ hφ :
-    AlgebraicGeometry.Scheme.ModuleDerived.FormalCompletion.System
-      A A_lim X f Xn p q i)
+

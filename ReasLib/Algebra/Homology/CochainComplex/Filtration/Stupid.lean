@@ -128,19 +128,6 @@ noncomputable def stageActiveIso
   rw [stupidFiltrationSubobject, if_pos hpn, Subobject.top_eq_id]
   exact Subobject.underlyingIso (𝟙 (K.X n))
 
-/-- The forward map of `stageActiveIso` is the canonical inclusion of the filtration stage. -/
-theorem stageActiveIso_hom
-    (K : CochainComplex 𝒜 ℤ) (p n : ℤ) (hpn : p ≤ n) :
-    (stageActiveIso K p n hpn).hom =
-      ((K.stupidFiltration).stageInclusion p).f n := sorry
-
-/-- The inverse active-stage identification is a left inverse to the stage inclusion. -/
-theorem stageActiveIso_inv_comp_inclusion
-    (K : CochainComplex 𝒜 ℤ) (p n : ℤ) (hpn : p ≤ n) :
-    (stageActiveIso K p n hpn).inv ≫
-      ((K.stupidFiltration).stageInclusion p).f n =
-        𝟙 (K.X n) := sorry
-
 /-- A stupid-filtration stage vanishes below its cutoff. -/
 theorem termIsZero_of_lt
     (K : CochainComplex 𝒜 ℤ) (p n : ℤ) (hnp : n < p) :
@@ -213,77 +200,6 @@ theorem d_comp_inclusion
     (FilteredObject.Stage.toForget p).app ((K.stupidFiltration).X i) ≫
       ((K.stupidFiltration).d i j).hom
   exact (FilteredObject.Stage.toForget p).naturality ((K.stupidFiltration).d i j)
-
-/-- On active degrees, the differential of a stupid-filtration stage is the original
-differential under `stageActiveIso`. -/
-theorem d_viaActiveIso
-    (K : CochainComplex 𝒜 ℤ) (p : ℤ) {i j : ℤ}
-    (hpi : p ≤ i) (hpj : p ≤ j) (_ : (ComplexShape.up ℤ).Rel i j) :
-    (StupidFiltration.stageActiveIso K p i hpi).inv ≫
-      ((K.stupidFiltration).stage p).d i j ≫
-      (StupidFiltration.stageActiveIso K p j hpj).hom =
-        K.d i j := by
-  rw [StupidFiltration.stageActiveIso_hom K p j hpj]
-  change (StupidFiltration.stageActiveIso K p i hpi).inv ≫
-      (((K.stupidFiltration).stage p).d i j ≫ ((K.stupidFiltration).stageInclusion p).f j) =
-    K.d i j
-  rw [d_comp_inclusion K p i j]
-  change (StupidFiltration.stageActiveIso K p i hpi).inv ≫
-      (((K.stupidFiltration).stageInclusion p).f i ≫ K.d i j) =
-    K.d i j
-  rw [← Category.assoc]
-  erw [StupidFiltration.stageActiveIso_inv_comp_inclusion K p i hpi]
-  erw [Category.id_comp]
-
-/-- The `p`-th stage of the stupid filtration is the brutal truncation `σ≥p(K^•)`. -/
-noncomputable def stageIso
-    (K : CochainComplex 𝒜 ℤ) (p : ℤ) :
-    (K.stupidFiltration).stage p ≅ K.stupidTrunc (embeddingUpIntGE p) :=
-  let e :
-      ∀ n : ℤ, ((K.stupidFiltration).stage p).X n ≅
-        (K.stupidTrunc (embeddingUpIntGE p)).X n := fun n ↦
-    if hpn : p ≤ n then
-      stageActiveIso K p n hpn ≪≫
-        (StupidTrunc.activeIso K p n hpn).symm
-    else
-      let hnp : n < p := lt_of_not_ge hpn
-      (termIsZero_of_lt K p n hnp).isoZero ≪≫
-        (StupidTrunc.termIsZero_of_lt K p n hnp).isoZero.symm
-  HomologicalComplex.Hom.isoOfComponents e (by
-    intro i j hij
-    by_cases hpi : p ≤ i
-    · have hpj : p ≤ j := by
-        have hij' : j = i + 1 := by
-          simpa [ComplexShape.up, eq_comm] using hij
-        omega
-      let eStageI : ((K.stupidFiltration).stage p).X i ≅ K.X i :=
-        stageActiveIso K p i hpi
-      let eStageJ : ((K.stupidFiltration).stage p).X j ≅ K.X j :=
-        stageActiveIso K p j hpj
-      let eTruncI : (K.stupidTrunc (embeddingUpIntGE p)).X i ≅ K.X i :=
-        StupidTrunc.activeIso K p i hpi
-      let eTruncJ : (K.stupidTrunc (embeddingUpIntGE p)).X j ≅ K.X j :=
-        StupidTrunc.activeIso K p j hpj
-      have he_i : (e i).hom = eStageI.hom ≫ eTruncI.inv := by
-        simp [e, hpi, eStageI, eTruncI]
-      have he_j : (e j).hom = eStageJ.hom ≫ eTruncJ.inv := by
-        simp [e, hpj, eStageJ, eTruncJ]
-      apply (cancel_mono eTruncJ.hom).1
-      rw [he_i, he_j]
-      simp_rw [Category.assoc]
-      calc
-        eStageI.hom ≫ eTruncI.inv ≫
-            (K.stupidTrunc (embeddingUpIntGE p)).d i j ≫ eTruncJ.hom
-          = eStageI.hom ≫ K.d i j := by
-              rw [StupidTrunc.d_viaActiveIso K p hpi hpj]
-        _ = eStageI.hom ≫
-            (eStageI.inv ≫ ((K.stupidFiltration).stage p).d i j ≫ eStageJ.hom) := by
-              rw [d_viaActiveIso K p hpi hpj hij]
-        _ = ((K.stupidFiltration).stage p).d i j ≫ eStageJ.hom := by
-              simp
-        _ = ((K.stupidFiltration).stage p).d i j ≫ eStageJ.hom ≫ eTruncJ.inv ≫ eTruncJ.hom := by
-              simp
-    · exact (termIsZero_of_lt K p i (lt_of_not_ge hpi)).eq_of_src _ _)
 
 end StupidFiltration
 

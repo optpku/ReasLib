@@ -18,4 +18,3 @@ the concrete weak-sheafification map is exposed as its source-facing invertibili
 
 @[stacks 00XM "(1)"] #check @CategoryTheory.Functor.CocontinuousPullback.sheafificationCompatibility
 
-@[stacks 00XM "(2)"] #check @CategoryTheory.Functor.CocontinuousPullback.sheafifyMap_isIso

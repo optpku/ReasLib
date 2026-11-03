@@ -23,15 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- For a quasi-compact, absolutely quasi-separated algebraic space with vanishing
-first cohomology on quasi-coherent modules, the canonical map from any base-change
-ring to global sections of the spectrum base change is an isomorphism. -/
-instance globalSectionsRing_baseChangeSpec {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    [HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u})]
-    [HasVanishingH1 X] {A' : CommRingCat.{u}} (φ : globalSectionsRing X ⟶ A') :
-    IsIso (baseChangeSpecGlobalSectionsMap X φ) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -19,8 +19,4 @@ with proper pushforward, flat pullback of fixed relative dimension, and
 effective-Cartier Gysin pullback. The collection denoted `A^p(X ⟶ Y)` is
 represented by `AlgebraicGeometry.BivariantClass`.
 -/
-@[stacks 0B76] #check
-  (AlgebraicGeometry.BivariantClass :
-    ∀ {S : Scheme.{u}} [UniversallyCatenary S] (delta : S → ℤ) [IsDimensionFunction delta]
-      {X Y : Over S} [LocallyOfFiniteType X.hom] [LocallyOfFiniteType Y.hom]
-      (f : X ⟶ Y) (p : ℤ), Type (u + 1))
+

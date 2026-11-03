@@ -25,8 +25,4 @@ namespace Topology
 
 variable {X : Type u} [TopologicalSpace X] {E : Set X}
 
-/-- The complement of a locally constructible subset is locally constructible. -/
-theorem IsLocallyConstructible.compl (hE : IsLocallyConstructible E) :
-    IsLocallyConstructible Eᶜ := sorry
-
 end Topology

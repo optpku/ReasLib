@@ -28,14 +28,6 @@ noncomputable section
 universe u
 
 /- Lemma 64.3.7 -/
-@[stacks 03ST] #check
-  (AlgebraicGeometry.Scheme.Etale.higherDirectImageStalk_isog_geometricEtaleCohomology :
-    ∀ {k : Type u} [Field k] (X : SchemeOverField k)
-      (F : Sheaf X.left.smallEtaleTopology AddCommGrpCat.{u}) (j : ℕ)
-      [Finite k] [QuasiCompact X.hom] [QuasiSeparated X.hom],
-      ∃ comparison : higherDirectImageStalkGaloisModule X F j ≅
-          geometricEtaleCohomologyGaloisModule X F j,
-        comparison.hom.hom = higherDirectImageStalkComparison X F j)
 
 end
 

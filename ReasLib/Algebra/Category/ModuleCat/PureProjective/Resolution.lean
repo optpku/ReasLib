@@ -49,29 +49,11 @@ def of (complex : ChainComplex (ModuleCat.{v} A) ℕ) (π : complex.X 0 ⟶ M)
         predecessorExact
     pureProjective }
 
-/-- Termwise pure projectivity and tensor-stable surjectivity and exactness characterize a
-pure projective resolution. -/
-theorem spec (P : PureProjectiveResolution M) :
-    (∀ n, (P.complex.X n).PureProjective) ∧
-    (∀ (Q : Type (max u v)) [AddCommGroup Q] [Module A Q],
-      Function.Surjective (P.π.hom.rTensor Q)) ∧
-    (∀ (Q : Type (max u v)) [AddCommGroup Q] [Module A Q],
-      LinearMap.range ((P.complex.d 1 0).hom.rTensor Q) =
-        LinearMap.ker (P.π.hom.rTensor Q)) ∧
-    ∀ n (Q : Type (max u v)) [AddCommGroup Q] [Module A Q],
-      LinearMap.range ((P.complex.d (n + 2) (n + 1)).hom.rTensor Q) =
-        LinearMap.ker ((P.complex.d (n + 1) n).hom.rTensor Q) := sorry
-
 /-- Forget the termwise pure-projectivity condition on a pure projective resolution. -/
 def toUniversallyExact (P : PureProjectiveResolution M) :
     UniversallyExactResolution M :=
   P.toUniversallyExactResolution
 
 end PureProjectiveResolution
-
-/-- Every module over a commutative ring admits a pure projective resolution. -/
-@[stacks 0703]
-theorem existsPureProjectiveResolution (M : ModuleCat.{u} A) :
-    Nonempty (PureProjectiveResolution M) := sorry
 
 end ModuleCat

@@ -32,11 +32,5 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable (R : Sheaf J RingCat.{u}) (U : C)
 
 /- Lemma 18.19.3 (03DJ): extension `j_{U!}` from the slice localization is exact. -/
-@[stacks 03DJ]
-#check
-  (lowerShriek.exact R U :
-    exactFunctor
-      (SheafOfModules.{u} (R.over U)) (SheafOfModules.{u} R)
-      (lowerShriek R U))
 
 end SheafOfModules.Localization

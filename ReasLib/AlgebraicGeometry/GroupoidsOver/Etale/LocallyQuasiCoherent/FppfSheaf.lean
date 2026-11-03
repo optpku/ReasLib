@@ -20,15 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidsOver
 
-/-- A locally quasi-coherent étale module on an algebraic stack is an fppf sheaf
-if its canonical small-étale comparison maps are isomorphisms along morphisms
-lying over flat, locally finitely presented morphisms of schemes. -/
-theorem isSheaf_fppf_of_isLocallyQuasiCoherent
-    {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    (F : etaleModules X) [IsLocallyQuasiCoherent F]
-    (h_comparison : ∀ {x y : X.total} (φ : x ⟶ y),
-      Flat (X.p.map φ).left → LocallyOfFinitePresentation (X.p.map φ).left →
-        IsIso (moduleComparison φ F)) :
-    Presheaf.IsSheaf X.fppfTopology F.val.presheaf := sorry
-
 end AlgebraicGeometry.GroupoidsOver

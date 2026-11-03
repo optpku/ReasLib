@@ -26,10 +26,3 @@ variable {L₁ : A ⥤ B} {R₁ : B ⥤ A} {L₂ : C ⥤ D} {R₂ : D ⥤ C}
 whose indicated morphisms are Tor independent, the maps of 48.5.0.1 compose to the map for the
 outer rectangle. After identifying the outer dual square with the vertical composite of the two
 dual squares, this is compatibility of inverse mates with composition. -/
-@[stacks 0ATQ] #check
-  (CategoryTheory.DerivedBaseChange.mapOfRight_vcomp :
-    (adj₁ : L₁ ⊣ R₁) → (adj₂ : L₂ ⊣ R₂) → (adj₃ : L₃ ⊣ R₃) →
-      (alpha : TwoSquare R₁ H₁ G₁ R₂) → (beta : TwoSquare R₂ H₂ G₂ R₃) →
-        CategoryTheory.DerivedBaseChange.mapOfRight adj₁ adj₃ (alpha ≫ᵥ beta) =
-          CategoryTheory.DerivedBaseChange.mapOfRight adj₁ adj₂ alpha ≫ₕ
-            CategoryTheory.DerivedBaseChange.mapOfRight adj₂ adj₃ beta)

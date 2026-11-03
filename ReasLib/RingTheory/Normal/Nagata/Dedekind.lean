@@ -23,9 +23,4 @@ universe u
 
 namespace NagataRing
 
-/-- A Dedekind domain whose fraction field has characteristic zero is Nagata. -/
-@[stacks 0335 "Dedekind-domain case"]
-instance instOfDedekindDomainCharZero (R : Type u) [CommRing R]
-    [IsDedekindDomain R] [CharZero (FractionRing R)] : NagataRing R := sorry
-
 end NagataRing

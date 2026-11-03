@@ -21,8 +21,6 @@ source-facing recall of the Stacks statement.
 @[expose] public section
 
 /- Lemma 15.122.2: a regular local ring is a unique-factorization monoid. -/
-@[stacks 0AG0 "Lemma 15.122.2: regular local rings are UFDs"]
-#check @IsRegularLocalRing.uniqueFactorizationMonoid
 
 #check @UniqueFactorizationMonoid
 

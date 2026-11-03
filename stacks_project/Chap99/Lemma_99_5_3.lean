@@ -20,8 +20,4 @@ universe u
 this is the 94.10.11(1) condition that for every scheme `T` over `S` and
 objects `x, y` of the fibre `𝒳_T`, the presheaf `Isom_𝒳(x, y)` is an algebraic
 space over `T`. -/
-@[stacks 08W6] #check
-  (AlgebraicGeometry.AlgebraicSpace.CohStack.isom_isAlgebraicSpace :
-    ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B),
-      [AlgebraicSpace.FinitePresentation f] →
-        AlgebraicGeometry.AlgebraicSpace.CohStack.isAlgebraicSpace f)
+

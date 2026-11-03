@@ -25,11 +25,7 @@ variable (W : MorphismProperty C) [W.HasLeftCalculusOfFractions]
 
 /- Lemma 12.8.3: a localized object is zero iff an outgoing zero morphism is inverted, iff an
 incoming zero morphism is inverted. -/
-@[stacks 05QF]
-#check MorphismProperty.Localization.objectIsZero_tfae W X
 
 /- The two directions are also exposed independently for direct downstream rewriting. -/
-#check MorphismProperty.Localization.objectIsZero_iff_exists_zero_out W X
-#check MorphismProperty.Localization.objectIsZero_iff_exists_zero_in W X
 
 end CategoryTheory

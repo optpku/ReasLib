@@ -34,7 +34,5 @@ variable [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
 /- Lemma 92.7.1. With notation as in (92.7.0.2), the canonical sequence
 0 → g₁⁻¹Ω₁ ⊗_B C → g₂⁻¹Ω₂ → g₃⁻¹Ω₃ → 0
 of sheaves of C-modules on the polynomial-square site is short exact. -/
-@[stacks 08QU] #check (Algebra.PolynomialTower.omegaSheafSequence_shortExact A B C :
-  (Algebra.PolynomialTower.omegaSheafSequence A B C).ShortExact)
 
 end RingedSite.Cotangent.PolynomialTriple

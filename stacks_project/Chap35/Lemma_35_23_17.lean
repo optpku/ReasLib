@@ -15,9 +15,4 @@ universe u
 
 /- Lemma 35.23.17: flatness of scheme morphisms is local on the target for the
 fpqc precoverage. -/
-@[stacks 02L2] #check
-  (AlgebraicGeometry.Flat.isLocalAtTargetFpqc :
-    CategoryTheory.MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.Flat :
-        CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage)
+

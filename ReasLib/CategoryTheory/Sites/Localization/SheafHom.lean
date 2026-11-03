@@ -35,11 +35,4 @@ variable [HasSheafify (J.over U) (Type (max u v))]
 variable [∀ P : (Over U)ᵒᵖ ⥤ Type (max u v),
   (Over.forget U).op.HasPointwiseRightKanExtension P]
 
-/-- The sheaf-Hom from the sheafified representable of `U` to `F` is isomorphic to the direct
-image of the restriction of `F` along localization at `U`. -/
-theorem isomorphic_pushforwardRestriction (F : Sheaf J (Type (max u v))) :
-    IsIsomorphic
-      (sheafHom (J.sheafifiedRepresentable U) F)
-      ((J.localizationMorphism U).pushforward.obj (F.over U)) := sorry
-
 end CategoryTheory.Sheaf.HomRepresentable

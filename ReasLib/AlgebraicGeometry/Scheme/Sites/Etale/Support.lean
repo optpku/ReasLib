@@ -29,23 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Etale
 
-/-- A sheaf on the small étale site restricts to the small Zariski site and hence
-corresponds to a presheaf on the underlying topological space of the scheme. -/
-noncomputable def etaleRingSheafOnSpace
-    (S : Scheme.{u}) (F : Sheaf S.smallEtaleTopology RingCat.{u}) :
-    TopCat.Sheaf RingCat.{u} (S.toPresheafedSpace : TopCat) :=
-  ⟨((Scheme.smallZariskiOpenFunctor S ⋙
-      Scheme.SiteRestriction.smallZariskiToSmallEtale S).op ⋙ F.1), sorry⟩
-
-/-- The support of a sheaf of rings on the small étale site, transported to the
-underlying topological space of the scheme. -/
-noncomputable abbrev etaleRingSheafSupport
-    (S : Scheme.{u}) (F : Sheaf S.smallEtaleTopology RingCat.{u}) : Set S :=
-  TopCat.Sheaf.ringSheafSupport (etaleRingSheafOnSpace S F)
-
-/-- The support of a sheaf of rings on the small étale site is closed. -/
-theorem isClosed_etaleRingSheafSupport
-    (S : Scheme.{u}) (F : Sheaf S.smallEtaleTopology RingCat.{u}) :
-    IsClosed (etaleRingSheafSupport S F) := sorry
-
 end AlgebraicGeometry.Scheme.Etale

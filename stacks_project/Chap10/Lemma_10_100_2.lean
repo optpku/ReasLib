@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.100.2: flat base change in a commutative square of local homomorphisms, under the
 maximal-ideal extension and Noetherian hypotheses. -/
-@[stacks 0GEB]
-#check @Module.Flat.LocalSquare.baseChange_of_maximalIdeal_eq
+

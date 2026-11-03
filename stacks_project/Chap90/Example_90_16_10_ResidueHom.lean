@@ -27,19 +27,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace CompleteLocalAlgCat
 
-#check (CompleteLocalAlgCat.residueHom : ∀ R : CompleteLocalAlgCat Λ k,
-  R ⟶ ArtinianLocalAlgCat.inclusion.obj (ArtinianLocalAlgCat.residue Λ k))
-
-#check (CompleteLocalAlgCat.residueHom_hom : ∀ R : CompleteLocalAlgCat Λ k,
-  (residueHom R).hom =
-      R.residueFieldIso.toAlgHom.comp
-        (IsScalarTower.toAlgHom Λ R.carrier (ResidueField R.carrier)))
-
-#check (CompleteLocalAlgCat.eq_residueHom : ∀ (R : CompleteLocalAlgCat Λ k)
-  (f : R ⟶ ArtinianLocalAlgCat.inclusion.obj (ArtinianLocalAlgCat.residue Λ k)),
-  f = residueHom R)
-
-#check (CompleteLocalAlgCat.instUnique_hom_residue : ∀ R : CompleteLocalAlgCat Λ k,
-  Unique (R ⟶ ArtinianLocalAlgCat.inclusion.obj (ArtinianLocalAlgCat.residue Λ k)))
-
 end CompleteLocalAlgCat

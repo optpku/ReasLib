@@ -33,19 +33,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- On a quasi-compact and quasi-separated algebraic stack, affine objects form
-a basis with a finite terminal cover, finite refinements of covers, and finite
-covers of products of sheafified representables. -/
-instance affineObjects.instRefiningBasis {S : Scheme.{u}} (X : GroupoidsOver S)
-    [AlgebraicStack X] [IsQuasiCompact X] [IsQuasiSeparated X] :
-    RefiningBasis X.fppfTopology (affineObjects X) :=
-  sorry
-
-/-- A quasi-compact and quasi-separated algebraic stack has a quasi-compact test
-set on its associated fppf topology. -/
-instance fppfTopology.instHasTestSet {S : Scheme.{u}} (X : GroupoidsOver S)
-    [AlgebraicStack X] [IsQuasiCompact X] [IsQuasiSeparated X] :
-    HasTestSet X.fppfTopology :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

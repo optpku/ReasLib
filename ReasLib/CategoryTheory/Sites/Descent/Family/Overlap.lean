@@ -80,18 +80,6 @@ abbrev snd (i j : 𝒰.index) : P.overlap i j ⟶ (𝒰.obj j).left :=
 abbrev overlapMap (i j : 𝒰.index) : P.overlap i j ⟶ U :=
   (P.pairwise i j).p
 
-/-- The two projections of a presented overlap have the same composite to the family target. -/
-theorem fst_hom_eq_snd_hom (i j : 𝒰.index) :
-    P.fst i j ≫ (𝒰.obj i).hom = P.snd i j ≫ (𝒰.obj j).hom := sorry
-
-/-- The first projection of a presented overlap factors through its common target map. -/
-theorem fst_hom (i j : 𝒰.index) :
-    P.fst i j ≫ (𝒰.obj i).hom = P.overlapMap i j := sorry
-
-/-- The second projection of a presented overlap factors through its common target map. -/
-theorem snd_hom (i j : 𝒰.index) :
-    P.snd i j ≫ (𝒰.obj j).hom = P.overlapMap i j := sorry
-
 end OverlapPresentation
 
 /-- The pairwise member of the overlap presentation selected from ambient pullbacks.  This is a
@@ -100,16 +88,6 @@ source-facing bridge, not a second pairwise-pullback owner. -/
 noncomputable def OverlapPresentation.pairwiseOfPullbacks [HasPullbacks C]
     (i j : 𝒰.index) : ChosenPullback (𝒰.obj i).hom (𝒰.obj j).hom :=
   ChosenPullback.ofHasPullback (𝒰.obj i).hom (𝒰.obj j).hom
-
-/-- Ambient pullbacks ensure that the threefold overlap extending the selected pairwise pullbacks
-exists. The statement deliberately does not choose its outer lift. -/
-@[stacks 026B "triple overlap existence from ambient pullbacks"]
-theorem OverlapPresentation.tripleNonemptyOfPullbacks [HasPullbacks C]
-    (i j k : 𝒰.index) :
-    Nonempty
-      (ChosenPullback₃ (OverlapPresentation.pairwiseOfPullbacks 𝒰 i j)
-        (OverlapPresentation.pairwiseOfPullbacks 𝒰 j k)
-        (OverlapPresentation.pairwiseOfPullbacks 𝒰 i k)) := sorry
 
 section Pairwise
 
@@ -125,14 +103,6 @@ class HasTripleOverlaps : Prop where
   /-- The pullback completing the threefold overlap of `i`, `j`, and `k`. -/
   triple (i j k : 𝒰.index) : HasPullback (𝒰.snd i j) (𝒰.fst j k)
 
-/-- The middle pullback supplied by a triple-overlap assumption. -/
-instance triple_hasPullback [𝒰.HasTripleOverlaps] (i j k : 𝒰.index) :
-    HasPullback (𝒰.snd i j) (𝒰.fst j k) := sorry
-
-/-- A category with all pullbacks supplies the triple overlaps of every fixed-target family. -/
-instance hasTripleOverlaps_of_hasPullbacks [HasPullbacks C] :
-    𝒰.HasTripleOverlaps := sorry
-
 /-- Build an overlap presentation from the canonical selected pairwise overlaps and explicit
 threefold-overlap data. The outer lift morphisms remain supplied by the caller. -/
 @[stacks 026B "overlap presentation from chosen triples"]
@@ -144,19 +114,7 @@ def OverlapPresentation.ofChosenTriples
   pairwise := 𝒰.chosenOverlap
   triple := triple
 
-/-- Family-local pairwise and triple pullback assumptions imply that an explicit overlap
-presentation exists. This proposition leaves the choice of outer lift morphisms to a later proof
-or to explicit caller data. -/
-@[stacks 026B "overlap presentation existence from local pullbacks"]
-theorem OverlapPresentation.nonemptyOfHasOverlaps [𝒰.HasTripleOverlaps] :
-    Nonempty 𝒰.OverlapPresentation := sorry
-
 end Pairwise
-
-/-- A category with pullbacks admits an overlap presentation for every fixed-target family. -/
-@[stacks 026B "overlap presentation existence from ambient pullbacks"]
-theorem OverlapPresentation.nonemptyOfPullbacks [HasPullbacks C] :
-    Nonempty 𝒰.OverlapPresentation := sorry
 
 end SemiRepresentableFamily.Over
 

@@ -28,29 +28,4 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}} (X : GroupoidsOver S)
 
-/-- Enlargement of fppf coefficients and section carriers is additive. -/
-instance fppfModuleUniverseLift.instAdditive :
-    (fppfModuleUniverseLift X).Additive := sorry
-
-/-- Enlargement of fppf coefficients and section carriers preserves finite limits. -/
-instance fppfModuleUniverseLift.preservesFiniteLimits :
-    PreservesFiniteLimits (fppfModuleUniverseLift X) := sorry
-
-/-- Enlargement of fppf coefficients and section carriers preserves finite colimits. -/
-instance fppfModuleUniverseLift.preservesFiniteColimits :
-    PreservesFiniteColimits (fppfModuleUniverseLift X) := sorry
-
-/-- Exact coefficient enlargement on the unbounded derived category of fppf modules. -/
-def fppfModuleUniverseLiftDerived :
-    @DerivedCategory (fppfModules X) inferInstance (fppfModulesAbelian X)
-      (@HasDerivedCategory.standard (fppfModules X) inferInstance (fppfModulesAbelian X)) ⥤
-      RingedSite.Hom.ModuleDerived.{u + 1} (liftedFppfRingedSite X) :=
-  @Functor.mapDerivedCategory
-    (fppfModules X) inferInstance (fppfModulesAbelian X)
-      (@HasDerivedCategory.standard (fppfModules X) inferInstance (fppfModulesAbelian X))
-    (RingedSite.ModuleCat.{u + 1} (liftedFppfRingedSite X)) inferInstance
-    (RingedSite.moduleCatAbelian.{u + 1, u + 1, u, u + 1} (liftedFppfRingedSite X))
-    (RingedSite.Hom.moduleCat_hasDerivedCategory.{u + 1, u + 1, u, u + 1} (liftedFppfRingedSite X))
-    (fppfModuleUniverseLift X) _ _ _
-
 end AlgebraicGeometry.GroupoidsOver

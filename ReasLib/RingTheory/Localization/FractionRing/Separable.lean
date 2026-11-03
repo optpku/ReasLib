@@ -36,15 +36,6 @@ class IsSeparableExtension (R : Type u) (S : Type v)
     @Algebra.IsSeparableOver (FractionRing R) (FractionRing S) _ _
       (FractionRing.liftAlgebra R (FractionRing S))
 
-/-- Unfold `FractionRing.IsSeparableExtension` to the underlying canonical
-fraction-field algebra structure. -/
-theorem isSeparableExtension_iff (R : Type u) (S : Type v)
-    [CommRing R] [CommRing S] [IsDomain R] [IsDomain S]
-    [Algebra R S] [FaithfulSMul R S] :
-    IsSeparableExtension R S ↔
-      @Algebra.IsSeparableOver (FractionRing R) (FractionRing S) _ _
-        (FractionRing.liftAlgebra R (FractionRing S)) := sorry
-
 section
 
 variable {R : Type u} {S : Type v}
@@ -58,14 +49,6 @@ noncomputable def isSeparableOf
     (hinj : Function.Injective (algebraMap R S)) : Prop :=
   @Algebra.IsSeparableOver (FractionRing R) (FractionRing S) _ _
     (algebraOfInjective (R := R) (S := S) hinj)
-
-/-- Unfold separability of the fraction-field extension induced by an
-injective map to the fixed induced algebra structure. -/
-theorem isSeparableOf_iff
-    (hinj : Function.Injective (algebraMap R S)) :
-    isSeparableOf (R := R) (S := S) hinj ↔
-      @Algebra.IsSeparableOver (FractionRing R) (FractionRing S) _ _
-        (algebraOfInjective (R := R) (S := S) hinj) := sorry
 
 end
 

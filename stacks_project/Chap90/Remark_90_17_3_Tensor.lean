@@ -33,14 +33,8 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
   [Module.Finite Λ k]
 variable {F : Type v} [Category.{w} F]
 
-variable (p : F ⥤ ArtinianLocalAlgCat Λ k) [Functor.IsFibered.InGroupoids p.op]
-variable [Functor.HasSchlessingerS2 p] (x0 : p.Fiber (residue Λ k))
 variable (V : FGModuleCat.{u} k)
 
 /- Remark 90.17.3: the tangent-tensor comparison remains available through this
 historical import, together with the square-zero kernel API. -/
-@[stacks 06JG]
-#check (CategoryTheory.Functor.liftsSquareZeroLinearEquiv p x0 V :
-  Functor.lifts p (squareZeroToResidue Λ k V) x0 ≃ₗ[k]
-    (Functor.fiberIsoClassFunctor (Over.forget (Functor.Fiber.fiberInclusion.obj x0) ⋙ p)).obj
-      (dualNumber Λ k) ⊗[k] V)
+

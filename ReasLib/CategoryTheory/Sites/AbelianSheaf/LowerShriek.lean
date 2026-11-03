@@ -38,49 +38,6 @@ variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]
 variable {J : GrothendieckTopology C} {K : GrothendieckTopology D}
 
-/-- Lower shriek on abelian sheaves is exact when the source site has finite connected limits
-and the continuous functor of sites preserves them. -/
-@[stacks 04BH "finite-connected-limit form"]
-theorem exact_of_preservesFiniteConnectedLimits
-    (u : C ⥤ D) [u.IsContinuous J K]
-    [HasFiniteConnectedLimits C] [PreservesFiniteConnectedLimits u]
-    [∀ P : Cᵒᵖ ⥤ AddCommGrpCat.{w}, u.op.HasPointwiseLeftKanExtension P]
-    [HasSheafify K AddCommGrpCat.{w}] :
-    exactFunctor (Sheaf J AddCommGrpCat.{w}) (Sheaf K AddCommGrpCat.{w})
-      (u.sheafPullback AddCommGrpCat.{w} J K) := sorry
-
-/-- Lower shriek on abelian sheaves is exact when the source site has pullbacks and equalizers
-and the continuous functor of sites preserves them. -/
-@[stacks 04BH "pullback and equalizer criterion"]
-theorem exact_of_preservesPullbacksAndEqualizers
-    (u : C ⥤ D) [u.IsContinuous J K]
-    [HasPullbacks C] [HasEqualizers C]
-    [PreservesLimitsOfShape WalkingCospan u]
-    [PreservesLimitsOfShape WalkingParallelPair u]
-    [∀ P : Cᵒᵖ ⥤ AddCommGrpCat.{w}, u.op.HasPointwiseLeftKanExtension P]
-    [HasSheafify K AddCommGrpCat.{w}] :
-    exactFunctor (Sheaf J AddCommGrpCat.{w}) (Sheaf K AddCommGrpCat.{w})
-      (u.sheafPullback AddCommGrpCat.{w} J K) := sorry
-
-/-- Lower shriek on abelian sheaves is exact when the continuous functor of sites is a
-right adjoint. -/
-@[stacks 08P3 "exactness"]
-theorem exact_of_isRightAdjoint
-    (u : C ⥤ D) [u.IsContinuous J K] [u.IsRightAdjoint]
-    [HasSheafify K AddCommGrpCat.{w}] :
-    exactFunctor (Sheaf J AddCommGrpCat.{w}) (Sheaf K AddCommGrpCat.{w})
-      (u.sheafPullback AddCommGrpCat.{w} J K) := sorry
-
-/-- Lower shriek on abelian sheaves is exact when the continuous functor of sites has a
-specified left adjoint. -/
-@[stacks 08P3 "left-adjoint exactness"]
-theorem exact_of_leftAdjoint
-    (u : C ⥤ D) (l : D ⥤ C) (adj : l ⊣ u) [u.IsContinuous J K]
-    [∀ P : Cᵒᵖ ⥤ AddCommGrpCat.{w}, u.op.HasLeftKanExtension P]
-    [HasSheafify K AddCommGrpCat.{w}] :
-    exactFunctor (Sheaf J AddCommGrpCat.{w}) (Sheaf K AddCommGrpCat.{w})
-      (u.sheafPullback AddCommGrpCat.{w} J K) := sorry
-
 /-- When the continuous functor of sites is a right adjoint, forgetting the abelian group
 structure commutes canonically with lower shriek under the stated compatibility assumptions
 for Kan extensions and sheafification. -/

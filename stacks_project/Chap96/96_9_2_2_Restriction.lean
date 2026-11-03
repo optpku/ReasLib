@@ -30,10 +30,4 @@ variable {S : Scheme.{u}} {X : GroupoidsOver S}
 
 variable (F : Sheaf X.etaleTopology (Type (u + 1))) (x : X.total)
 
-#check (AlgebraicGeometry.GroupoidsOver.restrictSmallEtaleSheaf F x :
-    Sheaf (X.p.obj x).left.smallEtaleTopology (Type (u + 1)))
-
-#check (AlgebraicGeometry.GroupoidsOver.restrictSmallEtaleSheaf_obj F x :
-    (restrictSmallEtaleSheaf F x).obj = restrictSmallEtale x F.obj)
-
 end AlgebraicGeometry.GroupoidsOver

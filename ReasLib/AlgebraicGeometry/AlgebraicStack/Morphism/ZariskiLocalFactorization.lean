@@ -28,28 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- A morphism `φ : Y ⟶ Z` of algebraic spaces Zariski-locally factors through
-a 1-morphism `f : X ⟶ Z.toGroupoids` if every point of `Y` has an open
-neighbourhood `W` on which `W.ι ≫ φ` is 2-isomorphic to a composite through
-`f`. -/
-def zariskiLocallyFactorsThrough {S : Scheme.{u}} {Y Z : AlgebraicSpace S}
-    {X : GroupoidsOver S} (φ : Y ⟶ Z) (f : X ⟶ Z.toGroupoids) : Prop :=
-  ∀ y : AlgebraicSpace.Points Y, ∃ W : AlgebraicSpace.OpenSubspace Y,
-    y ∈ W.pointsSet ∧
-      ∃ x : W.X.toGroupoids ⟶ X,
-        Nonempty (x ≫ f ≅ AlgebraicSpace.toGroupoids.map (W.ι ≫ φ))
-
-/-- A morphism factors Zariski locally through a stack morphism if and only if
-every source point has an open neighbourhood admitting a lift whose composite
-is 2-isomorphic to the restricted morphism. -/
-theorem zariskiLocallyFactorsThrough_iff {S : Scheme.{u}}
-    {Y Z : AlgebraicSpace S} {X : GroupoidsOver S} (φ : Y ⟶ Z)
-    (f : X ⟶ Z.toGroupoids) :
-    zariskiLocallyFactorsThrough φ f ↔
-      ∀ y : AlgebraicSpace.Points Y, ∃ W : AlgebraicSpace.OpenSubspace Y,
-        y ∈ W.pointsSet ∧
-          ∃ x : W.X.toGroupoids ⟶ X,
-            Nonempty (x ≫ f ≅ AlgebraicSpace.toGroupoids.map (W.ι ≫ φ)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

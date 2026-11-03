@@ -39,15 +39,6 @@ class IsModification (f : X' ⟶ X) : Prop extends IsProper f where
 
 attribute [instance] IsModification.isIntegralSource IsModification.isIntegralTarget
 
-/-- A modification supplies birationality to typeclass search. -/
-instance instIsBirationalOfIsModification (f : X' ⟶ X) [h : IsModification f] :
-    IsBirational f := sorry
-
-/-- Over integral source and target schemes, modifications are exactly proper
-birational morphisms. -/
-theorem isModification_iff (f : X' ⟶ X) [IsIntegral X'] [IsIntegral X] :
-    IsModification f ↔ IsBirational f ∧ IsProper f := sorry
-
 end
 
 end AlgebraicGeometry

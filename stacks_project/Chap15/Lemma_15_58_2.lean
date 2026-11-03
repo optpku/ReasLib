@@ -30,7 +30,4 @@ right factor gives a homotopy after totalization. -/
 #check @HomologicalComplex.mapBifunctorMapHomotopy₁
 
 /- The induced endofunctor on the homotopy category is the reusable fixed-right owner. -/
-@[stacks 064I "fixed-right totalization on the homotopy category"]
-#check @Functor.Homotopy.BifunctorTotal.rightFixed
 
-#check @Functor.Homotopy.BifunctorTotal.rightPreservesHomotopy

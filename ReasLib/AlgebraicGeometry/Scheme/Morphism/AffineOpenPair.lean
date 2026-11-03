@@ -52,18 +52,6 @@ def Scheme.Hom.HasCommonAffineTarget
     (f : X ⟶ S) (U V : X.affineOpens) : Prop :=
   ∃ W : S.affineOpens, U ≤ f ⁻¹ᵁ W ∧ V ≤ f ⁻¹ᵁ W
 
-/-- Existence of a common affine target is equivalent to inhabitation of the bundled data. -/
-@[stacks 01KO "common affine target as bundled data"]
-theorem Scheme.Hom.hasCommonAffineTarget_iff_nonempty
-    (f : X ⟶ S) (U V : X.affineOpens) :
-    f.HasCommonAffineTarget U V ↔ Nonempty (f.CommonAffineTarget U V) := sorry
-
-/-- Having a common affine target is symmetric in the two source opens. -/
-@[stacks 01KO "symmetry of common affine targets"]
-theorem Scheme.Hom.hasCommonAffineTarget_comm
-    (f : X ⟶ S) (U V : X.affineOpens) :
-    f.HasCommonAffineTarget U V ↔ f.HasCommonAffineTarget V U := sorry
-
 namespace Scheme.Hom.CommonAffineTarget
 
 variable {f : X ⟶ S} {U V : X.affineOpens}
@@ -75,21 +63,6 @@ def swap (W : f.CommonAffineTarget U V) : f.CommonAffineTarget V U where
   left_le := W.right_le
   right_le := W.left_le
 
-/-- Swapping common-affine-target data twice recovers the original data. -/
-@[stacks 01KO "involutivity of common affine target swap"]
-theorem swap_swap (W : f.CommonAffineTarget U V) : W.swap.swap = W := sorry
-
-/-- Explicit common-affine-target data supplies the corresponding existence property. -/
-@[stacks 01KO "common affine target data gives existence"]
-theorem has (W : f.CommonAffineTarget U V) :
-    f.HasCommonAffineTarget U V := sorry
-
 end Scheme.Hom.CommonAffineTarget
-
-/-- The common-target existence property can be used in the opposite order. -/
-@[stacks 01KO "common affine target symmetry"]
-theorem Scheme.Hom.HasCommonAffineTarget.symm
-    {f : X ⟶ S} {U V : X.affineOpens}
-    (h : f.HasCommonAffineTarget U V) : f.HasCommonAffineTarget V U := sorry
 
 end AlgebraicGeometry

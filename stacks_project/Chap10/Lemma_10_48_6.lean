@@ -22,11 +22,7 @@ elements and the map on connected components.
 -/
 
 /- Lemma 10.48.6 (Tag 037W) (1): the idempotent-map clause. -/
-@[stacks 037W "(1)"]
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyConnected.TensorProduct.idempotentMap_bijective
 
 /- Lemma 10.48.6 (Tag 037W) (2): the connected-components clause. -/
-@[stacks 037W "(2)"]
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyConnected.TensorProduct.connectedComponentsMap_bijective
 
 end

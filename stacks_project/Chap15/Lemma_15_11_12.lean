@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.11.12, Stacks `0EM6`: a compatible inverse system of henselian pairs is henselian
 after taking its inverse limit. -/
-@[stacks 0EM6 "Lemma 15.11.12, inverse limit of henselian pairs"]
-#check @HenselianRing.inverseLimit
+

@@ -31,25 +31,4 @@ attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHas
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-/-- For a proper algebraic space over a Noetherian scheme, an invertible module ample
-on a scheme fibre makes every coherent twist eventually have vanishing positive
-higher-direct-image stalks at that point and a surjective canonical degree-zero
-stalk-to-fibre map, with a common bound for both conclusions. -/
-theorem exists_twist_stalk_isZero_and_surjective_of_isAmple_fiber
-    {Y : Scheme.{u}} [IsNoetherian Y] {X : AlgebraicSpace Y}
-    (f : X ⟶ ofOver (Over.mk (𝟙 Y))) [Proper f]
-    [Abelian X.Modules] [Abelian (ofOver (Over.mk (𝟙 Y))).Modules]
-    [HasInjectiveResolutions X.Modules]
-    (L : X.Modules) [isInvertibleObject L] (F : X.Modules) [F.IsCoherent] (y : Y)
-    {T : Over Y} (e : fiber f y ≅ ofOver T)
-    [Scheme.Modules.IsAmple (moduleOnScheme f y e L)] :
-    ∃ d0 : ℕ, ∀ d, d0 ≤ d →
-      (∀ p, 0 < p →
-          IsZero (RingedSpace.stalkModuleCat
-            (higherDirectImageOnScheme f (F ⊗ tensorPower L d) p) y)) ∧
-        Function.Surjective
-          (ConcreteCategory.hom
-            (pushforwardStalkToFiberCohomology f (F ⊗ tensorPower L d) y e)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

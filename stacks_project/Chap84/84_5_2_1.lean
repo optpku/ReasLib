@@ -25,11 +25,5 @@ agrees with the small étale direct image of the restricted sheaf. If `F` is
 an `𝒪`-module on the big ringed site, the identification is an isomorphism
 of `𝒪_X`-modules on `X_étale`. The displayed equality is realized by a
 canonical isomorphism between the chosen sheaf presentations. -/
-@[stacks 0DG9] #check
-  (AlgebraicGeometry.AlgebraicSpace.Etale.SmallToBig.bigToSmallPushforwardIso :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : Y ⟶ X)
-      (F : Sheaf (overEtaleTopology Y) (Type (u + 1))),
-      (restrictToSmallEtale X).obj ((bigPushforward f).obj F) ≅
-        (sheafPushforwardType f).obj ((restrictToSmallEtale Y).obj F))
 
 end

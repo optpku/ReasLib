@@ -16,11 +16,4 @@ open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace CategoryTheory Topologic
 universe u
 
 /- Lemma 75.16.3 -/
-@[stacks 0AED] #check
-  (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.SupportedOn.isCompactObject_iff_isPerfect :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-      (T : Closeds (Points X)),
-      IsCompact (T.compl : Set (Points X)) →
-        ∀ (E : AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.SupportedOn X (T : Set (Points X))),
-          IsCompactObject E ↔ ModuleDerived.IsPerfect E.obj)
+

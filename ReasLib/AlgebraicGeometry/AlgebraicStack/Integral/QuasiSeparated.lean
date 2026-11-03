@@ -26,22 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- A reduced algebraic stack with irreducible space of points and
-quasi-compact absolute diagonal is integral. -/
-theorem IsIntegral.of_quasiCompact_diagonal {S : Scheme.{u}} {X : GroupoidsOver S}
-    [AlgebraicStack X] [IsReduced X] [IsIrreducible X]
-    (h_quasiCompact :
-      Groupoids.Hom.has (@AlgebraicSpace.QuasiCompact (Spec (.of (ULift.{u} ℤ))))
-        (diagonal.{u + 1, u, u + 1} (viewedOverSpecZ X))) :
-    IsIntegral X :=
-  sorry
-
-/-- A reduced quasi-separated algebraic stack with irreducible space of points
-is integral. -/
-@[stacks 0GWD]
-instance instIsIntegral_of_isQuasiSeparated {S : Scheme.{u}} (X : GroupoidsOver S)
-    [AlgebraicStack X] [IsReduced X] [IsQuasiSeparated X] [IsIrreducible X] :
-    IsIntegral X :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

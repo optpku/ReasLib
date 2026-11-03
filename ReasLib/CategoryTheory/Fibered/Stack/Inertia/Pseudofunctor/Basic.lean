@@ -33,32 +33,6 @@ namespace StackOver.Inertia
 
 variable (J : GrothendieckTopology C)
 
-/-- Fibred inertia preserves the object property selecting stacks on the site. -/
-@[stacks 04Z4 "stack inertia object-property closure"]
-theorem map_mem
-    (X : FiberedCategoryOver.{u, v, w, vS} C)
-    (hX : IsStack.OnSite.objectProperty J X) :
-    IsStack.OnSite.objectProperty J
-      ((FiberedCategoryOver.Inertia.strictPseudofunctor C).obj X) := sorry
-
-/-- Absolute inertia as the canonical strict pseudofunctor on stacks over a fixed site. -/
-@[stacks 04Z4 "strict stack absolute-inertia pseudofunctor"]
-def strictPseudofunctor :
-    StrictPseudofunctor
-      (StackOver.{u, v, w, vS} J)
-      (StackOver.{u, v, max w vS, vS} J) :=
-  ObjectProperty.FullSubbicategory.map
-    (FiberedCategoryOver.Inertia.strictPseudofunctor C)
-    (map_mem J)
-
-/-- The ordinary pseudofunctor view of absolute inertia on stacks. -/
-@[stacks 04Z4 "stack absolute-inertia pseudofunctor"]
-def pseudofunctor :
-    Pseudofunctor
-      (StackOver.{u, v, w, vS} J)
-      (StackOver.{u, v, max w vS, vS} J) :=
-  (strictPseudofunctor J).toPseudofunctor
-
 end StackOver.Inertia
 
 end CategoryTheory

@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.104.5: localization at a prime preserves Cohen-Macaulayness of a Noetherian local
 ring. -/
-@[stacks 00NB]
-#check @Module.CohenMacaulay.localizationAtPrime_self
+

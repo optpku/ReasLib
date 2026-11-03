@@ -35,15 +35,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.henselization_open_le :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsDecent X]
-    {x : Points X} (hx : x ∈ closedPoints (Points X)) (N : EtaleNeighborhood X x)
-    (hN : IsAffine N.scheme ∧ Points.mapOfOver N.hom ⁻¹' {x} = {N.point} ∧ N.IsElementary)
-    (R : Type u) [CommRing R] [Algebra (N.scheme.presheaf.stalk N.point) R]
-    [IsHenselizationOf (N.scheme.presheaf.stalk N.point) R],
-    ∃ φ : henselizationPunctured X x N hN R ⟶
-        openInverseImage (fromHenselization X x N hN R) (closedPointComplementι X hx),
-      φ ≫ openInverseImageι (fromHenselization X x N hN R) (closedPointComplementι X hx) =
-        henselizationPuncturedι X x N hN R)
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -32,17 +32,6 @@ namespace AlgebraicGeometry.Scheme.Modules.Determinant
 
 variable {X : Scheme.{u}}
 
-/-- The determinant of a finite locally free scheme module is tensor-invertible. -/
-@[stacks 0FJN "finite locally free scheme module", instance]
-theorem isInvertible (F : X.Modules) [SheafOfModules.IsFiniteLocallyFree F] :
-    isInvertibleObject (RingedSpace.Determinant.sheaf F) := sorry
-
-/-- The determinant of a finite locally free scheme module is finite locally free of rank one. -/
-@[stacks 0FJN "rank-one determinant on a scheme", instance]
-theorem rankOne (F : X.Modules) [SheafOfModules.IsFiniteLocallyFree F] :
-    SheafOfModules.IsFiniteLocallyFreeOfRank 1
-      (RingedSpace.Determinant.sheaf F) := sorry
-
 section
 
 variable (F : X.Modules) (n : ℕ)

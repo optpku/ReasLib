@@ -57,18 +57,4 @@ theorem isClosedImmersionApproximation_iff
         ∀ i, FinitePresentation (σ.app i) :=
   Iff.rfl
 
-/-- A closed immersion of algebraic spaces over a scheme, with quasi-compact and
-absolutely quasi-separated target, admits a nonempty directed inverse-limit
-presentation over that target with closed-immersion transitions and closed
-stage maps of finite presentation. -/
-theorem exists_closedImmersionApproximation
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [IsClosedImmersion f] [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y] :
-    ∃ (I : Type u) (preorderI : Preorder I) (nonemptyI : Nonempty I)
-      (directedI : IsDirected I (· ≤ ·)) (D : OrderDual I ⥤ AlgebraicSpace S)
-      (π : (Functor.const (OrderDual I)).obj X ⟶ D)
-      (σ : D ⟶ (Functor.const (OrderDual I)).obj Y),
-      IsClosedImmersionApproximation f D π σ :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

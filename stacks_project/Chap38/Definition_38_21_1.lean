@@ -21,11 +21,7 @@ variable (ℱ : X.Modules) [ℱ.IsQuasicoherent]
 
 /- Definition 38.21.1 (1): the universal flattening of `ℱ` exists when its flattening
 functor on schemes over `S` is representable. -/
-@[stacks 05P6] #check (AlgebraicGeometry.Scheme.Modules.HasUniversalFlattening :
-  ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent], Prop)
 
 /- Definition 38.21.1 (2): the universal flattening of `X` is the universal flattening
 of its structure module `SheafOfModules.unit X.ringCatSheaf`. -/
-@[stacks 05P6] #check (AlgebraicGeometry.Scheme.HasUniversalFlattening :
-  ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S), Prop)
+

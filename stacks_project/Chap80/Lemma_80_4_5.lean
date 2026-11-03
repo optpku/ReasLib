@@ -32,9 +32,5 @@ and suppose `P f → P' f` for every morphism `f` of algebraic spaces over
 `S`. If `a` has property `P`, then `a` has property `P'`. Equivalently, the
 transfer `relativeAlgebraicSpaces` is monotone along `P ≤ P'`, so the
 Yoneda pullbacks `pullbackHom : U ×_G F ⟶ U` inherit `P'` from `P`. -/
-@[stacks 0AM1] #check
-  (AlgebraicGeometry.AlgebraicSpace.relativeAlgebraicSpaces.monotone :
-    ∀ {S : Scheme.{u}} {P P' : MorphismProperty (AlgebraicSpace S)},
-      P ≤ P' → relativeAlgebraicSpaces P ≤ relativeAlgebraicSpaces P')
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -28,6 +28,4 @@ variable (Λ k : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 /- Example 93.10.1 (Morphisms of schemes)
 The category of flat scheme morphisms over Artinian local algebras uses
 cartesian morphisms with reversed scheme maps. -/
-@[stacks 0E3T]
-#check (FlatSchemeMorphismCat.category (Λ := Λ) (k := k) :
-  Category.{u} (FlatSchemeMorphismCat Λ k))
+

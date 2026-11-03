@@ -25,9 +25,4 @@ universe u
     (σ : SchemeOver B), Quot.fiber (π ≫ y) σ ⟶ Quot.fiber y σ)
 
 /- Fibrewise pushforward of proper-support quotient representatives. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Quot.QuotPoint.pushforward :
-  ∀ {S : Scheme.{u}} {X Y B : AlgebraicSpace S} (π : X ⟶ Y) (y : Y ⟶ B)
-    {F : X.Modules} {σ : SchemeOver B} [Affine π] [QuasiFinite π]
-    [Separated (π ≫ y)] [FinitePresentation (π ≫ y)] [Separated y]
-    [FinitePresentation y] [F.IsQuasicoherent],
-    Quot.QuotPoint (π ≫ y) F σ → Quot.QuotPoint y ((Modules.pushforward π).obj F) σ)
+

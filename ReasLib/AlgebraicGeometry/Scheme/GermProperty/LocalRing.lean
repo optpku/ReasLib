@@ -44,13 +44,6 @@ theorem ofLocalRing_iff (P : ∀ (R : Type u) [CommRing R] [IsLocalRing R], Prop
 
 namespace ofLocalRing
 
-/-- An isomorphism-invariant property of local rings that is étale-local at corresponding
-primes induces an étale-local property of scheme germs by stalk evaluation. -/
-theorem isEtaleLocal {P : ∀ (R : Type u) [CommRing R] [IsLocalRing R], Prop}
-    (hIso : LocalRingProperty.RespectsIso P)
-    (hP : LocalRingProperty.IsEtaleLocalAtPrimes P) : (ofLocalRing P).IsEtaleLocal :=
-  sorry
-
 end ofLocalRing
 
 end GermProperty

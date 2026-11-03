@@ -20,5 +20,4 @@ import StacksCheckRecall
 /- Lemma 15.39.3, tag `07NN`: a local map of Noetherian complete local rings has compatible
 surjective power series presentations, with regular parameters, a flat comparison map, and
 regular closed fiber. -/
-@[stacks 07NN]
-#check @exists_powerSeries_presentation_of_localHom_completeLocal
+

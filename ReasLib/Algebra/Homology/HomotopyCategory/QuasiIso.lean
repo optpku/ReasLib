@@ -36,20 +36,4 @@ namespace HomotopyCategory
 
 variable (C : Type u) [Category.{v} C] [Abelian C]
 
-/-- quasi-isomorphisms in `K(C)` satisfy the intrinsic saturation axiom. -/
-@[stacks 05Q8 "quasi-isomorphism saturation"]
-instance quasiIso_hasSaturationAxiom :
-    (quasiIso C (up ℤ)).HasSaturationAxiom := sorry
-
-/-- quasi-isomorphisms in `K(C)` form a saturated multiplicative system. -/
-@[stacks 05Q8 "quasi-isomorphism saturated multiplicative system"]
-instance quasiIso_isSaturatedMultiplicativeSystem :
-    (quasiIso C (up ℤ)).IsSaturatedMultiplicativeSystem := sorry
-
-/-- Quasi-isomorphisms in `K(C)` are compatible with its triangulated structure. -/
-@[stacks 05Q8 "quasi-isomorphism triangulated localization"]
-instance quasiIso_isCompatibleWithTriangulation :
-    (quasiIso C (up ℤ)).IsCompatibleWithTriangulation := sorry
-
-
 end HomotopyCategory

@@ -21,8 +21,6 @@ is recorded by the universe of `Scheme` and `AlgebraicSpace S`; the underlying
 category is `AlgebraicSpace S`; the coverings are a set of étale covering
 families chosen by a cardinal truncation of
 `etalePrecoverage`, i.e. a value of `ChosenBigEtaleSite S`. -/
-@[stacks 0DBX] #check (AlgebraicGeometry.AlgebraicSpace.ChosenBigEtaleSite :
-  Scheme.{u} → Type (u + 2))
 
 #check (AlgebraicGeometry.AlgebraicSpace.ChosenBigSite.ofBound :
   ∀ {S : Scheme.{u}} {P : Precoverage (AlgebraicSpace S)} (κ : Cardinal.{u + 1}),
@@ -30,12 +28,3 @@ families chosen by a cardinal truncation of
     P.coversUpToCombinatorialEquivalence (P.restrictCardinalLE κ) →
     AlgebraicSpace.ChosenBigSite P)
 
-#check (AlgebraicGeometry.AlgebraicSpace.ChosenBigSite.spec :
-  ∀ {S : Scheme.{u}} {P : Precoverage (AlgebraicSpace S)}
-    (X : AlgebraicSpace.ChosenBigSite P),
-    X.precoverage = P.restrictCardinalLE X.bound ∧
-      (P.restrictCardinalLE X.bound).IsSite ∧
-      P.coversUpToCombinatorialEquivalence (P.restrictCardinalLE X.bound))
-
-#check (AlgebraicGeometry.AlgebraicSpace.ChosenBigEtaleSite.exists :
-  ∀ (S : Scheme.{u}), Nonempty (AlgebraicSpace.ChosenBigEtaleSite S))

@@ -58,13 +58,6 @@ def positiveQuotientSystem (I : Ideal R) (M : Type v) [AddCommGroup M] [Module R
     ext x
     rfl
 
-/-- The stage facade for `positiveQuotientSystem` agrees with the explicit
-positive quotient object. -/
-@[stacks 0318 "positive quotient system stage", simp]
-theorem positiveQuotientSystem_stage
-    (I : Ideal R) (M : Type v) [AddCommGroup M] [Module R M] (n : ℕ+) :
-    (positiveQuotientSystem I M).stage n = positiveQuotientStage I M n := sorry
-
 /-- The successor transition in the positive adic quotient system. -/
 @[stacks 0318 "positive adic quotient transition"]
 abbrev positiveQuotientStepMap

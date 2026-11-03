@@ -20,10 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.SchemeOverField
 
-/-- A morphism from a projective scheme over a field to a separated scheme over that
-field is proper. -/
-instance hom_isProper {k : Type u} [Field k]
-    {X Y : SchemeOverField k} [IsSeparated X.hom] [Projective Y.hom]
-    (f : Y ⟶ X) : IsProper f.left := sorry
-
 end AlgebraicGeometry.SchemeOverField

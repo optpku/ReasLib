@@ -28,11 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.HQuasiProjective
 
-/-- Every separated finite-type scheme over a field whose topological Krull dimension is at most
-one is H-quasi-projective over that field. -/
-theorem of_dimension_le_one
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    [Scheme.Hom.FiniteType f] [IsSeparated f] (hdim : topologicalKrullDim X ≤ 1) :
-    HQuasiProjective f := sorry
-
 end AlgebraicGeometry.HQuasiProjective

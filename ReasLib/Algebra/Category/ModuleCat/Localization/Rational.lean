@@ -48,17 +48,4 @@ def quotientRestrictScalarsRat :
       ((FractionRing.algEquiv ℤ ℚ : FractionRing ℤ ≃ₐ[ℤ] ℚ).toRingEquiv.toRingHom) ⋙
     quotientRestrictScalars (nonZeroDivisors ℤ)
 
-/-- Rationalization is an equivalence from the Serre quotient of integer modules by
-torsion modules to the category of rational vector spaces. -/
-@[stacks 0B0M]
-theorem inducedLocalizedFunctorRat_isEquivalence :
-    inducedLocalizedFunctorRat.IsEquivalence :=
-  sorry
-
-/-- Rationalization of the Serre quotient of integer modules by torsion is canonically
-an equivalence. -/
-instance instIsEquivalenceInducedLocalizedFunctorRat :
-    inducedLocalizedFunctorRat.IsEquivalence :=
-  inducedLocalizedFunctorRat_isEquivalence
-
 end ModuleCat

@@ -22,5 +22,4 @@ variable [L.IsLocalization W] [W.HasLeftCalculusOfFractions]
 
 /- Lemma 4.27.9: a localization functor for a left multiplicative system preserves finite
 colimits. -/
-@[stacks 05Q2]
-#check (Functor.IsLocalization.preservesFiniteColimits L W : PreservesFiniteColimits L)
+

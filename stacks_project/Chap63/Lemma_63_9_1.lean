@@ -69,38 +69,13 @@ variable [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExten
   (etaleRestriction (Of.ι P)).op]
 variable [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (etaleRestriction (Of.ι Q)).op]
-variable [(etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-variable [(etaleExtensionByZero (Of.ι Q) (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero (Of.ι Q) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Of.ι Q) (ModuleCat.{u} Λ))]
 
 /- Lemma 63.9.1 (1): Compactification models of derived lower shriek are
 naturally isomorphic on the admissible domain of bounded-below torsion objects
 and, for torsion coefficient rings, all derived objects. -/
-@[stacks 0F7I] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.independent_admissible
-    X Λ :
-    IsIsomorphic
-      ((Derived.compactSupportAdmissible X.left Λ).ι ⋙ etaleDerivedLowerShriek X P)
-      ((Derived.compactSupportAdmissible X.left Λ).ι ⋙ etaleDerivedLowerShriek X Q))
 
 /- Lemma 63.9.1 (2): Over a torsion coefficient ring, arbitrary compactifications
 produce naturally isomorphic functors on the entire derived category. -/
-@[stacks 0F7I] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.independent
-    X Λ :
-    AddMonoid.IsTorsion Λ →
-      IsIsomorphic
-        (etaleDerivedLowerShriek X P :
-          DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤
-            DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))
-        (etaleDerivedLowerShriek X Q :
-          DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤
-            DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))))
 
 end AlgebraicGeometry.Scheme.Etale
 

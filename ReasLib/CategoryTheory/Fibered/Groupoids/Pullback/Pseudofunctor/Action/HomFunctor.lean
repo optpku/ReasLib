@@ -28,18 +28,5 @@ variable {C : Type uC} {D : Type uD}
 variable [Category.{vC} C] [Category.{vD} D]
 variable (u : C ⥤ D)
 
-/-- The object action of the groupoid-fibred pullback hom functor is `map`. -/
-@[simp]
-theorem mapFunctor.obj
-    {X Y : FiberedCategoryOver.Groupoids.{uD, vD, uS, vS} D} (F : X ⟶ Y) :
-    (mapFunctor u X Y).obj F = map u F := sorry
-
-/-- The morphism action of the groupoid-fibred pullback hom functor is `map₂`. -/
-@[simp]
-theorem mapFunctor.map
-    {X Y : FiberedCategoryOver.Groupoids.{uD, vD, uS, vS} D}
-    {F G : X ⟶ Y} (eta : F ⟶ G) :
-    (mapFunctor u X Y).map eta = map₂ u eta := sorry
-
 end CategoryTheory.FiberedCategoryOver.Groupoids.Pullback
 

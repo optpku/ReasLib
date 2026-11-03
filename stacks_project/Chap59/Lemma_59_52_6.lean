@@ -48,17 +48,6 @@ schemes and `K_i ∈ D(X_étale)` is a family uniformly bounded below, then deri
 pushforward `Rf_*` (`etaleAbelianPushforwardDerived f`) commutes with coproducts.
 If `H^n(K_i) = 0` for all `n < a` (equivalently `(K i).IsGE a`), then the comparison
 `⊕_i Rf_* K_i ⟶ Rf_* (⊕_i K_i)` is an isomorphism in `D(Y_étale)`. -/
-@[stacks 0GIW] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedPushforward_preservesCoproduct f K :
-    ∀ (a : ℤ), (∀ i : I, DerivedCategory.IsGE (K i) a) →
-      IsIso (CategoryTheory.Limits.sigmaComparison (etaleAbelianPushforwardDerived f) K))
-
-#check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedPushforward_preservesCoproduct_homology f K :
-    ∀ (a : ℤ), (∀ i : I, DerivedCategory.IsGE (K i) a) → ∀ (p : ℤ),
-      IsIso ((DerivedCategory.homologyFunctor
-        (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u}) p).map
-          (CategoryTheory.Limits.sigmaComparison (etaleAbelianPushforwardDerived f) K)))
 
 #check (CategoryTheory.Limits.sigmaComparison (etaleAbelianPushforwardDerived f) K :
   (∐ fun i : I ↦ (etaleAbelianPushforwardDerived f).obj (K i)) ⟶

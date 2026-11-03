@@ -57,28 +57,15 @@ def ι {S : Scheme.{u}} {X : Over S} (P : Of S X) : X.left ⟶ P.obj.right.left 
 instance instIsOpenImmersion (S : Scheme.{u}) (X : Over S) (P : Of S X) :
     IsOpenImmersion (ι P) := P.property.isOpenImmersion
 
-/-- The constructed compactification has the specified interior immersion. -/
-theorem mk_ι (S : Scheme.{u}) {X : Over S} (Xbar : Over S) (j : X ⟶ Xbar)
-    [IsOpenImmersion j.left] [QuasiCompact j.left] [IsProper Xbar.hom] :
-    ι (mk S Xbar j) = j.left := sorry
-
 /-- Regard a fixed-interior compactification as a general compactification over `S`. -/
 def toCompactification {S : Scheme.{u}} {X : Over S} (P : Of S X) :
     Compactification S :=
   ⟨Arrow.mk P.obj.hom, P.property⟩
 
-/-- The general compactification underlying `P` has the expected arrow. -/
-theorem toCompactification_obj {S : Scheme.{u}} {X : Over S} (P : Of S X) :
-    (toCompactification P).obj = Arrow.mk P.obj.hom := sorry
-
 /-- The map of ambient schemes underlying a morphism of fixed-interior compactifications. -/
 def ambientMap {S : Scheme.{u}} {X : Over S} {P Q : Of S X} (f : P ⟶ Q) :
     P.obj.right.left ⟶ Q.obj.right.left :=
   f.hom.right.left
-
-/-- A morphism of fixed-interior compactifications commutes with the interior immersions. -/
-theorem ι_comp_ambientMap {S : Scheme.{u}} {X : Over S} {P Q : Of S X} (f : P ⟶ Q) :
-    ι P ≫ ambientMap f = ι Q := sorry
 
 end Of
 
@@ -91,13 +78,6 @@ class IsDense (S : Scheme.{u}) (X : Over S) (P : Of S X) : Prop where
   schemeTheoreticallyDense : schemeTheoreticallyDense (Of.ι P).opensRange
 
 namespace IsDense
-
-/-- Density of a fixed-interior compactification exposes its topological and
-scheme-theoretic conditions together. -/
-theorem isDense_iff (S : Scheme.{u}) (X : Over S) (P : Of S X) :
-    IsDense S X P ↔
-      DenseRange (Of.ι P) ∧
-        AlgebraicGeometry.schemeTheoreticallyDense (Of.ι P).opensRange := sorry
 
 /-- A dense fixed-interior compactification has a dominant interior immersion. -/
 instance instIsDominant (S : Scheme.{u}) (X : Over S) (P : Of S X)
@@ -119,10 +99,6 @@ instance instIsDense (S : Scheme.{u}) (X : Over S) (P : DenseOf S X) :
 /-- The inclusion of dense fixed-interior compactifications into all compactifications. -/
 def inclusion (S : Scheme.{u}) (X : Over S) : DenseOf S X ⥤ Of S X :=
   ObjectProperty.ι (IsDense S X)
-
-/-- The dense-compactification inclusion forgets only the density property. -/
-theorem inclusion_obj (S : Scheme.{u}) (X : Over S) (P : DenseOf S X) :
-    (inclusion S X).obj P = P.obj := sorry
 
 end DenseOf
 
@@ -299,15 +275,7 @@ end DenseOf
 
 namespace Of
 
-/-- A morphism of fixed-interior compactifications with dense source interior pulls the open
-image of the target interior back to the open image of the source interior. -/
-theorem preimage_opensRange (S : Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace S]
-    (X : Over S) [Nonempty (Of S X)] {P' P : Of S X} (f : P' ⟶ P)
-    [IsDominant (ι P')] :
-    ambientMap f ⁻¹ᵁ (ι P).opensRange = (ι P').opensRange := sorry
-
 end Of
-
 
 namespace Of
 
@@ -541,7 +509,6 @@ theorem commonRefinementOnOpen_restrict {S : Scheme.{u}} {X : Over S}
     (P Q : Of S X) {U W : X.left.Opens} (h : W ≤ U) :
     X.left.homOfLE h ≫ commonRefinementOnOpen P Q U = commonRefinementOnOpen P Q W := by
   simp [commonRefinementOnOpen, ← Category.assoc]
-
 
 /-- A commuting map of the original ambient schemes induces the corresponding map of
 scheme-theoretic images. The actual map is the native map of closed subschemes. -/

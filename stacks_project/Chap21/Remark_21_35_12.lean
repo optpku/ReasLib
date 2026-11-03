@@ -25,12 +25,7 @@ comparison. -/
 @[stacks 08JG "internal-Hom base-change map"] #check
   @CategoryTheory.Adjunction.InternalHomBaseChange.map
 
-@[stacks 08JG "internal-Hom base-change specification"] #check
-  @CategoryTheory.Adjunction.InternalHomBaseChange.map_spec
-
 /- The same construction with the tensor comparison inferred from a strong monoidal functor. -/
 @[stacks 08JG "strong-monoidal internal-Hom base-change map"] #check
   @CategoryTheory.Adjunction.InternalHomBaseChange.map_monoidal
 
-@[stacks 08JG "strong-monoidal internal-Hom base-change specification"] #check
-  @CategoryTheory.Adjunction.InternalHomBaseChange.map_monoidal_spec

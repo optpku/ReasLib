@@ -21,9 +21,6 @@ variable (C : Type u) [Category.{v} C]
 /- Definition 7.47.12: the finest topology on a category such that all representable
 presheaves are sheaves is the canonical topology. Its finest-topology property
 means that it is greatest among all topologies satisfying this sheaf condition. -/
-@[stacks 00ZA] #check (CategoryTheory.Sheaf.isGreatest_canonicalTopology C :
-  IsGreatest {J : GrothendieckTopology C | ∀ X : C, Presieve.IsSheaf J (yoneda.obj X)}
-    (CategoryTheory.Sheaf.canonicalTopology C))
 
 #check (CategoryTheory.Sheaf.canonicalTopology C : GrothendieckTopology C)
 

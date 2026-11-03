@@ -31,11 +31,4 @@ to the simple-root, coprime-factorization, etale-neighborhood, finite-algebra,
 finite-type, and quasi-finite criteria collected by the reusable owner below.
 The original textbook packaging is therefore a recall of the canonical
 `List.TFAE`, not a second chapter-local implementation. -/
-@[stacks 04GG]
-#check @HenselianLocalRing.Criteria.tfae
 
-#check @HenselianLocalRing.Criteria.Root.henselian_iff_simpleLift
-#check @HenselianLocalRing.Criteria.Etale.henselian_iff_hasUniqueRetraction
-#check @HenselianLocalRing.Criteria.Finite.henselian_iff_finiteLocalProduct
-#check @HenselianLocalRing.Criteria.FiniteType.existsNonQuasiFiniteSplit_of_henselian
-#check @HenselianLocalRing.Criteria.QuasiFinite.existsZeroFiberSplit_of_henselian

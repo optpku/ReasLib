@@ -20,5 +20,3 @@ Interpolation of visible classes at finitely many pairwise distinct closed point
 
 @[expose] public section
 
-@[stacks 0GVA "interpolation of visible fiber classes"]
-#check @Module.ClosedFiber.existsSectionWithPrescribedVisibleClasses

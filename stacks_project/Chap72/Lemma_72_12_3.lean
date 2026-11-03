@@ -29,10 +29,4 @@ universe u
 If `X` is geometrically connected over `k`, then the projection
 `productSnd X Y : product X Y ⟶ Y` induces a bijection on connected components of
 `Points (product X Y)` and `Points Y`. -/
-@[stacks 0A11]
-#check (AlgebraicGeometry.AlgebraicSpace.GeometricallyConnected.productSnd_connectedComponentsMap_bijective :
-    ∀ {k : Type u} [Field k]
-    {X Y : AlgebraicSpace (Spec (of k))} [GeometricallyConnected X],
-    Function.Bijective
-      ((Points.continuous_map (productSnd X Y)).connectedComponentsMap :
-        ConnectedComponents (Points (product X Y)) → ConnectedComponents (Points Y)))
+

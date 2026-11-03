@@ -44,42 +44,11 @@ def comparisonIso (e : QuasiInverse F) (P : K ⥤ (E ⥤ B)) :
     Functor.isoWhiskerLeft P (comparisonNatIso e E) ≪≫
     P.rightUnitor
 
-/-- The component of the diagram comparison is the pointwise quasi-inverse lift comparison. -/
-@[simp]
-theorem comparisonIso.app (e : QuasiInverse F) (P : K ⥤ (E ⥤ B)) (k : K) :
-    (comparisonIso e P).app k = liftFunctor.comparisonIso e (P.obj k) := sorry
-
 /-- Changing the explicit quasi-inverse gives a canonical isomorphism between the lifted
 diagrams. -/
 def choiceIso (e e' : QuasiInverse F) (P : K ⥤ (E ⥤ B)) :
     diagram e P ≅ diagram e' P :=
   Functor.isoWhiskerLeft P (choiceNatIso e e' E)
-
-/-- The component of diagram-level choice independence is pointwise choice independence. -/
-@[simp]
-theorem choiceIso.app (e e' : QuasiInverse F) (P : K ⥤ (E ⥤ B)) (k : K) :
-    (choiceIso e e' P).app k = liftFunctor.choiceIso e e' (P.obj k) := sorry
-
-/-- Choice independence preserves the comparison with the original diagram. -/
-theorem choiceIso.comparison (e e' : QuasiInverse F) (P : K ⥤ (E ⥤ B)) :
-    Functor.isoWhiskerRight (choiceIso e e' P)
-          ((Functor.whiskeringRight E A B).obj F) ≪≫
-        comparisonIso e' P =
-      comparisonIso e P := sorry
-
-/-- The choice comparison from a diagram lift to itself is the identity. -/
-@[simp]
-theorem choiceIso.refl (e : QuasiInverse F) (P : K ⥤ (E ⥤ B)) :
-    choiceIso e e P = Iso.refl (diagram e P) := sorry
-
-/-- Reversing a diagram choice comparison exchanges the two quasi-inverses. -/
-@[simp]
-theorem choiceIso.symm (e e' : QuasiInverse F) (P : K ⥤ (E ⥤ B)) :
-    (choiceIso e e' P).symm = choiceIso e' e P := sorry
-
-/-- Diagram choice comparisons compose transitively. -/
-theorem choiceIso.trans (e e' e'' : QuasiInverse F) (P : K ⥤ (E ⥤ B)) :
-    choiceIso e e' P ≪≫ choiceIso e' e'' P = choiceIso e e'' P := sorry
 
 /- Axiom audit: the lifted diagram and both isomorphisms are composites and whiskerings of
 explicit functorial data. The statement-stage debt is confined to computation and coherence

@@ -33,30 +33,4 @@ namespace CategoryTheory.Functor
 variable {C : Type uC} {D : Type uD}
 variable [Category.{vC} C] [Category.{vD} D]
 
-/-- If `W` has a left calculus of fractions, a functor which inverts `W` has a source-defined
-right derived value at every object. -/
-theorem RightDerived.EverywhereDefined.of_isInvertedBy
-    (F : C ⥤ D) (W : MorphismProperty C) [W.HasLeftCalculusOfFractions] (hF : W.IsInvertedBy F) :
-    RightDerived.EverywhereDefined F W := sorry
-
-/-- If `W` has a right calculus of fractions, a functor which inverts `W` has a source-defined
-left derived value at every object. -/
-theorem LeftDerived.EverywhereDefined.of_isInvertedBy
-    (F : C ⥤ D) (W : MorphismProperty C) [W.HasRightCalculusOfFractions] (hF : W.IsInvertedBy F) :
-    LeftDerived.EverywhereDefined F W := sorry
-
-/-- If `W` has a left calculus of fractions and `F` inverts `W`, every object already computes
-the right derived value of `F`. -/
-theorem RightDerived.ComputesAt.of_isInvertedBy
-    (F : C ⥤ D) (W : MorphismProperty C) [W.HasLeftCalculusOfFractions]
-    (hF : W.IsInvertedBy F) (X : C) :
-    RightDerived.ComputesAt F W X := sorry
-
-/-- If `W` has a right calculus of fractions and `F` inverts `W`, every object already computes
-the left derived value of `F`. -/
-theorem LeftDerived.ComputesAt.of_isInvertedBy
-    (F : C ⥤ D) (W : MorphismProperty C) [W.HasRightCalculusOfFractions]
-    (hF : W.IsInvertedBy F) (X : C) :
-    LeftDerived.ComputesAt F W X := sorry
-
 end CategoryTheory.Functor

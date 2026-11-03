@@ -20,10 +20,8 @@ neutral ringed-site owner specializes directly to modules on a ringed space.
 
 /- Lemma 17.22.7 (0GMV): the canonical filtered-colimit comparison for `ihom F` is an
 isomorphism. -/
-@[stacks 0GMV]
-#check @SheafOfModules.IsFinitePresentation.FilteredColimit.ihom_isIso
 
 #check @SheafOfModules.IsFinitePresentation.FilteredColimit.ihomComparison
-#check @SheafOfModules.IsFinitePresentation.FilteredColimit.ihomComparison_ι
+
 #check @SheafOfModules.IsFinitePresentation.FilteredColimit.ihomComparisonInv
-#check @SheafOfModules.IsFinitePresentation.FilteredColimit.ihomComparisonIso
+

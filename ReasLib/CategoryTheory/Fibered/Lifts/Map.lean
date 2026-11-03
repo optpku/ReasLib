@@ -32,33 +32,6 @@ namespace CategoryTheory.Functor
 
 namespace ObjectLift
 
-/-- The image of a lift object under a based functor, obtained by applying the
-underlying functor to the total arrow. -/
-def map (Φ : X ⥤ᵇ Y) {R S : C} (f : R ⟶ S) {x : X.p.Fiber S}
-    (a : ObjectLift X.p f x) :
-    ObjectLift Y.p f ((Φ.fiberFunctor S).obj x) :=
-  ⟨Over.mk (Φ.map a.hom), BasedFunctor.preserves_isHomLift Φ f a.hom⟩
-
-/-- The underlying total morphism of a mapped lift is the image of the original
-total morphism. -/
-theorem map_hom (Φ : X ⥤ᵇ Y) {R S : C} (f : R ⟶ S) {x : X.p.Fiber S}
-    (a : ObjectLift X.p f x) : (map Φ f a).hom = Φ.map a.hom := rfl
-
-/-- Isomorphic lift objects have isomorphic images under a based functor. -/
-theorem map_preserves_iso (Φ : X ⥤ᵇ Y) {R S : C} (f : R ⟶ S) {x : X.p.Fiber S}
-    {a b : ObjectLift X.p f x} (h : IsIsomorphic a b) :
-    IsIsomorphic (map Φ f a) (map Φ f b) := sorry
-
 end ObjectLift
-
-/-- The map on isomorphism classes of lifts induced by a based functor. -/
-def liftsMap (Φ : X ⥤ᵇ Y) {R S : C} (f : R ⟶ S) (x : X.p.Fiber S) :
-    lifts X.p f x → lifts Y.p f ((Φ.fiberFunctor S).obj x) :=
-  Quotient.map (ObjectLift.map Φ f) (fun _ _ h ↦ ObjectLift.map_preserves_iso Φ f h)
-
-/-- `liftsMap` sends the class of a lift to the class of its image. -/
-theorem liftsMap_mk (Φ : X ⥤ᵇ Y) {R S : C} (f : R ⟶ S) (x : X.p.Fiber S)
-    (a : ObjectLift X.p f x) :
-    liftsMap Φ f x (Quotient.mk'' a) = Quotient.mk'' (ObjectLift.map Φ f a) := rfl
 
 end CategoryTheory.Functor

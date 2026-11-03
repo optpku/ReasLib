@@ -23,8 +23,3 @@ commutative base ring rather than only over a field.
 @stack 04KN
 -/
 
-@[stacks 04KN]
-#check @Algebra.IsGeometricallyReduced.of_isLocalization
-
-@[stacks 04KN]
-#check @Algebra.IsGeometricallyReduced.polynomial

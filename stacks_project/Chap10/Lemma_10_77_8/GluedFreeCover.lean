@@ -31,8 +31,5 @@ criterion. This file is only a tagged recall surface.
 @[stacks 0H7M "identity on ideal multiples"]
 #check @LinearMap.eq_on_smul_top_of_inf_eq_bot
 
-@[stacks 0H7M "endomorphism criterion"]
-#check @LinearMap.bijective_of_id_on_submodule_quotient
-
 @[stacks 0H7M "split free cover gives projectivity"]
 #check @Module.Projective.of_split

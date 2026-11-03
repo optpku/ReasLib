@@ -63,32 +63,6 @@ theorem ofIdeals_fg (I : Ideal A) (J : Ideal C) (hI : I.FG) (hJ : J.FG) :
   rw [Finset.coe_union, Ideal.span_union, hs, ht]
   exact Ideal.add_eq_sup.symm
 
-/-- If `I` and `J` are finitely generated ideals of definition of pre-adic
-rings `A` and `C`, then `ofIdeals I J` is an ideal of definition of
-`Completed B A C`. -/
-theorem isIdealOfDefinition_ofIdeals [IsTopologicalRing B] [IsLinearTopology B B]
-    [TopologicalRing.IsPreadicRing A] [TopologicalRing.IsPreadicRing C]
-    [IsLinearTopology A A] [IsLinearTopology C C]
-    (hA : Continuous (algebraMap B A)) (hC : Continuous (algebraMap B C))
-    (I : Ideal A) (J : Ideal C) (hIfg : I.FG) (hJfg : J.FG)
-    (hI : TopologicalRing.Ideal.IsIdealOfDefinition I)
-    (hJ : TopologicalRing.Ideal.IsIdealOfDefinition J) :
-    TopologicalRing.Ideal.IsIdealOfDefinition (ofIdeals B A C I J) := sorry
-
-/-- If `A` and `C` are weakly pre-admissible, then `Completed B A C` is weakly
-admissible. -/
-theorem isWeaklyAdmissibleRing [IsTopologicalRing B] [IsLinearTopology B B]
-    [TopologicalRing.IsWeaklyPreadmissibleRing A]
-    [TopologicalRing.IsWeaklyPreadmissibleRing C]
-    (hA : Continuous (algebraMap B A)) (hC : Continuous (algebraMap B C)) :
-    TopologicalRing.IsWeaklyAdmissibleRing (Completed B A C) := sorry
-
-/-- If `A` and `C` are pre-admissible, then `Completed B A C` is admissible. -/
-theorem isAdmissibleRing [IsTopologicalRing B] [IsLinearTopology B B]
-    [TopologicalRing.IsPreadmissibleRing A] [TopologicalRing.IsPreadmissibleRing C]
-    (hA : Continuous (algebraMap B A)) (hC : Continuous (algebraMap B C)) :
-    TopologicalRing.IsAdmissibleRing (Completed B A C) := sorry
-
 /-- If `A` and `C` have countable fundamental systems of open ideals, then so
 does `Completed B A C`. -/
 theorem isCountablyGenerated_nhds [IsTopologicalRing B] [IsLinearTopology B B]
@@ -138,76 +112,5 @@ theorem isCountablyGenerated_nhds [IsTopologicalRing B] [IsLinearTopology B B]
         _ = 0 := by rw [hx, map_zero]
   rw [heq]
   infer_instance
-
-/-- If `A` and `C` are pre-adic with finitely generated ideals of definition,
-then `Completed B A C` is adic. -/
-theorem isAdicRing [IsTopologicalRing B] [IsLinearTopology B B]
-    [TopologicalRing.IsPreadicRing A] [TopologicalRing.IsPreadicRing C]
-    [IsLinearTopology A A] [IsLinearTopology C C]
-    (hA : Continuous (algebraMap B A)) (hC : Continuous (algebraMap B C))
-    (hAfg : ∃ I : Ideal A, I.FG ∧ TopologicalRing.Ideal.IsIdealOfDefinition I)
-    (hCfg : ∃ J : Ideal C, J.FG ∧ TopologicalRing.Ideal.IsIdealOfDefinition J) :
-    TopologicalRing.IsAdicRing (Completed B A C) := sorry
-
-/-- If `A` and `C` are pre-adic with finitely generated ideals of definition,
-then `Completed B A C` has a finitely generated ideal of definition. -/
-theorem exists_fg_isIdealOfDefinition [IsTopologicalRing B] [IsLinearTopology B B]
-    [TopologicalRing.IsPreadicRing A] [TopologicalRing.IsPreadicRing C]
-    [IsLinearTopology A A] [IsLinearTopology C C]
-    (hA : Continuous (algebraMap B A)) (hC : Continuous (algebraMap B C))
-    (hAfg : ∃ I : Ideal A, I.FG ∧ TopologicalRing.Ideal.IsIdealOfDefinition I)
-    (hCfg : ∃ J : Ideal C, J.FG ∧ TopologicalRing.Ideal.IsIdealOfDefinition J) :
-    ∃ K : Ideal (Completed B A C),
-      K.FG ∧ TopologicalRing.Ideal.IsIdealOfDefinition K := by
-  obtain ⟨I, hIfg, hI⟩ := hAfg
-  obtain ⟨J, hJfg, hJ⟩ := hCfg
-  exact ⟨ofIdeals B A C I J, ofIdeals_fg I J hIfg hJfg,
-    isIdealOfDefinition_ofIdeals hA hC I J hIfg hJfg hI hJ⟩
-
-/-- If `A` and `C` are pre-adic with finitely generated ideals of definition,
-then `Completed B A C` is adic and has a finitely generated ideal of
-definition. -/
-theorem isAdicWithFGIdealOfDefinition [IsTopologicalRing B] [IsLinearTopology B B]
-    [TopologicalRing.IsPreadicRing A] [TopologicalRing.IsPreadicRing C]
-    [IsLinearTopology A A] [IsLinearTopology C C]
-    (hA : Continuous (algebraMap B A)) (hC : Continuous (algebraMap B C))
-    (hAfg : ∃ I : Ideal A, I.FG ∧ TopologicalRing.Ideal.IsIdealOfDefinition I)
-    (hCfg : ∃ J : Ideal C, J.FG ∧ TopologicalRing.Ideal.IsIdealOfDefinition J) :
-    TopologicalRing.IsAdicRing (Completed B A C) ∧
-      ∃ K : Ideal (Completed B A C),
-        K.FG ∧ TopologicalRing.Ideal.IsIdealOfDefinition K := by
-  exact ⟨isAdicRing hA hC hAfg hCfg,
-    exists_fg_isIdealOfDefinition hA hC hAfg hCfg⟩
-
-/-- If `A` and `C` are pre-adic Noetherian and
-`B ⧸ topologicalNilradical B →+* A ⧸ topologicalNilradical A` is of finite
-type, then `Completed B A C` is Noetherian. -/
-theorem isNoetherianRing [IsTopologicalRing B] [IsLinearTopology B B]
-    [TopologicalRing.IsPreadicRing A] [TopologicalRing.IsPreadicRing C]
-    [IsLinearTopology A A] [IsLinearTopology C C]
-    [IsNoetherianRing A] [IsNoetherianRing C]
-    (hA : Continuous (algebraMap B A)) (hC : Continuous (algebraMap B C))
-    (hfin : (topologicalNilradical.quotientMap (algebraMap B A) hA).FiniteType) :
-    IsNoetherianRing (Completed B A C) := sorry
-
-/-- If `A` and `C` are pre-adic Noetherian and
-`B ⧸ topologicalNilradical B →+* A ⧸ topologicalNilradical A` is of finite
-type, then `Completed B A C` is adic Noetherian. -/
-theorem isAdicNoetherianRing [IsTopologicalRing B] [IsLinearTopology B B]
-    [TopologicalRing.IsPreadicRing A] [TopologicalRing.IsPreadicRing C]
-    [IsLinearTopology A A] [IsLinearTopology C C]
-    [IsNoetherianRing A] [IsNoetherianRing C]
-    (hA : Continuous (algebraMap B A)) (hC : Continuous (algebraMap B C))
-    (hfin : (topologicalNilradical.quotientMap (algebraMap B A) hA).FiniteType) :
-    TopologicalRing.IsAdicRing (Completed B A C) ∧
-      IsNoetherianRing (Completed B A C) := by
-  have hfg (R : Type u) [CommRing R] [TopologicalSpace R]
-      [TopologicalRing.IsPreadicRing R] [IsNoetherianRing R] :
-      ∃ I : Ideal R, I.FG ∧ TopologicalRing.Ideal.IsIdealOfDefinition I := by
-    obtain ⟨I, hI⟩ := TopologicalRing.IsPreadicRing.exists_ideal_isAdic (R := R)
-    have hpow := isAdic_iff.mp hI
-    exact ⟨I, IsNoetherian.noetherian I,
-      by simpa only [pow_one] using hpow.1 1, hpow.2⟩
-  exact ⟨isAdicRing hA hC (hfg A) (hfg C), isNoetherianRing hA hC hfin⟩
 
 end Algebra.TensorProduct.Completed

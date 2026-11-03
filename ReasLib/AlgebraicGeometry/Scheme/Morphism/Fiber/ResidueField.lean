@@ -46,8 +46,4 @@ end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The spectrum of the residue field of any scheme point is `T₁`. -/
-instance instT1Space_specResidueField {X : Scheme.{u}} (x : X) :
-    T1Space (Spec (X.residueField x)) := sorry
-
 end AlgebraicGeometry.Scheme

@@ -22,6 +22,4 @@ A smooth morphism is syntomic.
 universe u
 
 /- Lemma 29.34.7: a smooth morphism is syntomic. -/
-@[stacks 01VD] #check (AlgebraicGeometry.Smooth.syntomic :
-  ∀ {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y},
-    AlgebraicGeometry.Smooth f → AlgebraicGeometry.Syntomic f)
+

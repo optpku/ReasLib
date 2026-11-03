@@ -51,27 +51,6 @@ variable [IsScalarTower A K M] [IsScalarTower B C M] [IsScalarTower B L M]
 variable [IsScalarTower K L M]
 variable {p : ℕ} [Fact p.Prime] [CharP K p]
 
-/-- Lemma 15.116.9: a degree-`p` purely inseparable step can be eliminated by a weakly
-unramified composite, a `p`th-root extension of a uniformizer, or a separable totally ramified
-extension carrying the source tensor-field view.  The composite DVR extension is derived from the
-two adjacent extension instances; the companion with an explicit composite instance is provided
-below for consumers that already have it.
--/
-@[stacks 09EY "purely inseparable ramification elimination"]
-theorem ramificationElimination
-    [FiniteDimensional L M] [IsPurelyInseparable L M]
-    (π : A) (hπ : maximalIdeal A = Ideal.span ({π} : Set A))
-    (hAB : WeaklyUnramified A B) (hLM : Module.finrank L M = p) :
-    -- Local instance justification (proof-local temporary data): derive the composite DVR
-    -- extension from the adjacent tower only for this source-facing statement.
-    let _ : IsExtensionOfDiscreteValuationRings A C := of_tower A B C
-    WeaklyUnramified A C ∨
-      (∃ x : C, x ^ p = algebraMap A C π ∧ Algebra.adjoin B ({x} : Set C) = ⊤) ∨
-      ∃ (K1 : Type (max u v w x y z)) (_ : Field K1) (_ : Algebra A K1)
-        (_ : Algebra K K1) (_ : IsScalarTower A K K1) (_ : FiniteDimensional K K1)
-        (_ : Algebra.IsSeparable K K1),
-        IsTotallyRamified A K K1 ∧ Module.finrank K K1 = p ∧
-          DVR.BaseChange.SourceTower A B C K L M K1 := sorry
 -- Proof strategy: compare the chosen fraction fields `L ⊆ M` with the canonical fraction rings
 -- of `B ⊆ C` and use pure inseparability plus `hLM` to show that the ramification index of
 -- `B ⊆ C` is `1` or `p`.  In the first case, multiply ramification indices in the tower and use
@@ -81,20 +60,6 @@ theorem ramificationElimination
 -- the Kummer normalization from 09EX, and the weakly-unramified base-change API to construct the
 -- stated `SourceTower`.
 
-/-- Lemma 15.116.9 with an explicit composite DVR extension. -/
-@[stacks 09EY "purely inseparable ramification elimination with composite extension"]
-theorem ramificationElimination_of_extension
-    [IsExtensionOfDiscreteValuationRings A C]
-    [FiniteDimensional L M] [IsPurelyInseparable L M]
-    (π : A) (hπ : maximalIdeal A = Ideal.span ({π} : Set A))
-    (hAB : WeaklyUnramified A B) (hLM : Module.finrank L M = p) :
-    WeaklyUnramified A C ∨
-      (∃ x : C, x ^ p = algebraMap A C π ∧ Algebra.adjoin B ({x} : Set C) = ⊤) ∨
-      ∃ (K1 : Type (max u v w x y z)) (_ : Field K1) (_ : Algebra A K1)
-        (_ : Algebra K K1) (_ : IsScalarTower A K K1) (_ : FiniteDimensional K K1)
-        (_ : Algebra.IsSeparable K K1),
-        IsTotallyRamified A K K1 ∧ Module.finrank K K1 = p ∧
-          DVR.BaseChange.SourceTower A B C K L M K1 := sorry
 -- Proof strategy: apply `ramificationElimination` and identify the existing composite
 -- `IsExtensionOfDiscreteValuationRings A C` instance with `of_tower A B C` by proof irrelevance;
 -- all three alternatives and the `SourceTower` data are otherwise unchanged.

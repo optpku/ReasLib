@@ -39,24 +39,7 @@ variable [J.HasSheafCompose
   (forget₂ RingCat.{w} AddCommGrpCat.{w})]
 variable {O : Sheaf J CommRingCat.{w}}
 
-/-- Finite-free retract module sheaves are closed under the canonical tensor product. -/
-@[stacks 09J2 "finite-free retract tensor closure"]
-instance finiteFreeRetractModuleProperty_tensorLE :
-    ObjectProperty.TensorLE
-      (SheafOfModules.finiteFreeRetractModuleProperty (ringSheaf J O))
-      (SheafOfModules.finiteFreeRetractModuleProperty (ringSheaf J O))
-      (SheafOfModules.finiteFreeRetractModuleProperty (ringSheaf J O)) := sorry
-
 namespace finiteFreeRetractModuleProperty
-
-/-- The tensor product of two finite-free retract module sheaves is a finite-free retract. -/
-theorem tensor
-    {M N : ringedSiteModuleCategory.{u, v, w, w} J O}
-    (hM : SheafOfModules.finiteFreeRetractModuleProperty (ringSheaf J O) M)
-    (hN : SheafOfModules.finiteFreeRetractModuleProperty (ringSheaf J O) N) :
-    SheafOfModules.finiteFreeRetractModuleProperty (ringSheaf J O)
-      (((CategoryTheory.MonoidalCategory.curriedTensor
-        (ringedSiteModuleCategory.{u, v, w, w} J O)).obj M).obj N) := sorry
 
 end finiteFreeRetractModuleProperty
 

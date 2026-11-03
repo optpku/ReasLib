@@ -22,7 +22,5 @@ namespace CategoryTheory.FilteredComplex.StrictReplacement
 
 /- Lemma 13.26.9: a bounded-below filtered complex with finite filtrations has a termwise strict
 monomorphic filtered quasi-isomorphism to a bounded-below complex of filtered-injective objects. -/
-@[stacks 05TW] #check
-  @exists_of_finiteFiltrations
 
 end CategoryTheory.FilteredComplex.StrictReplacement

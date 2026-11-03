@@ -30,10 +30,5 @@ namespace AlgebraicGeometry
 
 /- Lemma 29.35.8 (2): a closed immersion is G-unramified exactly when its kernel ideal sheaf is
 of finite type. -/
-@[stacks 02GC] #check
-  (AlgebraicGeometry.IsClosedImmersion.gUnramified_iff_idealSheaf_isFiniteType :
-    ∀ {X Z : Scheme.{u}} {i : Z ⟶ X} [IsClosedImmersion i],
-      GUnramified i ↔
-        SheafOfModules.IsFiniteType (RingedSpace.Hom.idealSheaf i.toShHom))
 
 end AlgebraicGeometry

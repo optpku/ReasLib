@@ -32,11 +32,4 @@ def HasIrreducibleFactorizations (R : Type u) [CommSemiring R] [IsDomain R] : Pr
   ∀ a : R, a ≠ 0 → ¬ IsUnit a →
     ∃ f : Multiset R, (∀ b ∈ f, Irreducible b) ∧ f.prod = a
 
-/-- Lemma 10.120.5 (Stacks `034T`): in a domain with irreducible factorizations, unique
-factorization is equivalent to every irreducible element being prime. -/
-@[stacks 034T]
-theorem iff_forall_irreducible_prime
-    (hfactor : HasIrreducibleFactorizations R) :
-    UniqueFactorizationMonoid R ↔ ∀ a : R, Irreducible a → Prime a := sorry
-
 end UniqueFactorizationMonoid

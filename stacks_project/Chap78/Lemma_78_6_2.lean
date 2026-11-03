@@ -30,25 +30,10 @@ universe u
 and let `G` be a group algebraic space over `B`. Assume `G.X.hom` is locally of
 finite type. Then `G.X.hom` is unramified if and only if it is unramified at
 `AlgebraicSpace.Points.map η[G.X].left b` for every `b : AlgebraicSpace.Points B`. -/
-@[stacks 0DSI] #check
-  (AlgebraicGeometry.GroupAlgebraicSpace.unramified_iff_unramifiedAt_one :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupAlgebraicSpace B)
-      [AlgebraicSpace.LocallyOfFiniteType G.X.hom],
-    AlgebraicSpace.Unramified G.X.hom ↔
-      ∀ b : AlgebraicSpace.Points B,
-        AlgebraicSpace.UnramifiedAt G.X.hom
-          (AlgebraicSpace.Points.map η[G.X].left b))
 
 /- Lemma 78.6.2 (2): let `S` be a scheme, let `B` be an algebraic space over `S`,
 and let `G` be a group algebraic space over `B`. Assume `G.X.hom` is locally of
 finite type. Then `G.X.hom` is locally quasi-finite if and only if it is
 quasi-finite at `AlgebraicSpace.Points.map η[G.X].left b` for every
 `b : AlgebraicSpace.Points B`. -/
-@[stacks 0DSI] #check
-  (AlgebraicGeometry.GroupAlgebraicSpace.locallyQuasiFinite_iff_quasiFiniteAt_one :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupAlgebraicSpace B)
-      [AlgebraicSpace.LocallyOfFiniteType G.X.hom],
-    AlgebraicSpace.LocallyQuasiFinite G.X.hom ↔
-      ∀ b : AlgebraicSpace.Points B,
-        AlgebraicSpace.QuasiFiniteAt G.X.hom
-          (AlgebraicSpace.Points.map η[G.X].left b))
+

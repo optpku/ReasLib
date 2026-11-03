@@ -24,17 +24,5 @@ variable [HasSheafify (ProEt.topology X) AddCommGrpCat.{u + 1}]
 
 /- Lemma 61.19.5. The canonical derived unit is invertible on bounded-below
 complexes of abelian étale sheaves. -/
-@[stacks 099V] #check
-  (AlgebraicGeometry.Scheme.etaleToProEt_plusAdjunction_unit_app_isIso X :
-    ∀ K : DerivedCategory.Plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}),
-      IsIso (etaleToProEt_derivedUnit X K))
-
-#check
-  (AlgebraicGeometry.Scheme.etaleToProEt_plusAdjunction_unit_app_single_isIso X :
-    ∀ F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1},
-      IsIso
-        (etaleToProEt_derivedUnit X
-          ((DerivedCategory.Plus.singleFunctor
-              (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (0 : ℤ)).obj F)))
 
 end

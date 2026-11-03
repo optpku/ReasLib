@@ -28,9 +28,4 @@ variable (X : Scheme.{u})
 `ReasLib.AlgebraicGeometry.FormalDeformation.Restriction`.
 -/
 
-#check (FlatSchemeCat.restrictFunctor Λ k
-  X hX U :
-  FlatSchemeCat.deformationCategory Λ k X hX ⥤
-    FlatSchemeCat.deformationCategory Λ k U.toScheme (U.ι ≫ hX))
-
 end

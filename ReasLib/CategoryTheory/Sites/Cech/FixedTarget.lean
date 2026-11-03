@@ -24,11 +24,6 @@ variable (family : I → Over U) [HasIteratedFiberProducts family]
 variable [HasProducts.{w} AddCommGrpCat.{max u v}]
 variable (F : Cᵒᵖ ⥤ AddCommGrpCat.{max u v})
 
-/-- The object-level Čech cochain complex of a fixed-target family and an additive presheaf. -/
-abbrev cechComplex : CochainComplex AddCommGrpCat.{max u v} ℕ :=
-  (FormalCoproduct.cochainComplexFunctor (familyCech family)).obj
-    ((restrictPresheafToOver U).obj F)
-
 end CategoryTheory.Cech.FixedTarget
 
 end

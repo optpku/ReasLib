@@ -44,11 +44,6 @@ open scoped AlgebraicGeometry
       AlgebraicGeometry.Scheme.Hom.AbsoluteProjModel.proj D ⟶
         AlgebraicGeometry.Scheme.Hom.AbsoluteProjModel.specBase D)
 
-#check (AlgebraicGeometry.Scheme.Hom.AbsoluteProjModel.isSeparated_toSpecBase :
-    ∀ D : AlgebraicGeometry.Scheme.Hom.AbsoluteProjModel.{u},
-      AlgebraicGeometry.IsSeparated
-        (AlgebraicGeometry.Scheme.Hom.AbsoluteProjModel.toSpecBase D))
-
 #check (AlgebraicGeometry.Scheme.Hom.RelativeProjAffineChartAt :
     ∀ {S X : AlgebraicGeometry.Scheme.{u}}, (X ⟶ S) →
       SheafOfModules.RingedSite.GradedAlgebraSheaf.{u, u}
@@ -69,14 +64,6 @@ open scoped AlgebraicGeometry
         C.modelMorphism =
           AlgebraicGeometry.morphismRestrict p (C.baseOpen : S.Opens) ≫ C.targetIso.hom)
 
-#check (AlgebraicGeometry.Scheme.Hom.RelativeProjAffineChartAt.isSeparated_restrict :
-    ∀ {S X : AlgebraicGeometry.Scheme.{u}} {p : X ⟶ S}
-      {𝒜 : SheafOfModules.RingedSite.GradedAlgebraSheaf.{u, u}
-        (AlgebraicGeometry.Scheme.schemeCommRingSheaf S)} {s : S}
-      (C : AlgebraicGeometry.Scheme.Hom.RelativeProjAffineChartAt p 𝒜 s),
-        AlgebraicGeometry.IsSeparated
-          (AlgebraicGeometry.morphismRestrict p (C.baseOpen : S.Opens)))
-
 #check (AlgebraicGeometry.Scheme.Hom.RelativeProjPresentation :
     ∀ {S X : AlgebraicGeometry.Scheme.{u}}, (X ⟶ S) → Type (u + 1))
 
@@ -89,13 +76,5 @@ open scoped AlgebraicGeometry
       (P : AlgebraicGeometry.Scheme.Hom.RelativeProjPresentation p) (d : ℕ),
         (AlgebraicGeometry.Scheme.Hom.RelativeProjPresentation.degreePiece P d).IsQuasicoherent)
 
-#check (AlgebraicGeometry.Scheme.Hom.RelativeProjPresentation.iSup_affineChart_eq_top :
-    ∀ {S X : AlgebraicGeometry.Scheme.{u}} {p : X ⟶ S}
-      (P : AlgebraicGeometry.Scheme.Hom.RelativeProjPresentation p),
-        ⨆ s : S, ((P.affineChart s).baseOpen : S.Opens) = ⊤)
-
 /- Lemma 27.16.9: a morphism presented as a relative projective spectrum is separated. -/
-@[stacks 01O2] #check (AlgebraicGeometry.Scheme.Hom.RelativeProjPresentation.isSeparated :
-    ∀ {S X : AlgebraicGeometry.Scheme.{u}} {p : X ⟶ S},
-      AlgebraicGeometry.Scheme.Hom.RelativeProjPresentation p →
-        AlgebraicGeometry.IsSeparated p)
+

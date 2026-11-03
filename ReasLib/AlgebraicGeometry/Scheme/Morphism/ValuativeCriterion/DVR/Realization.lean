@@ -38,30 +38,6 @@ noncomputable def toDvrValuativeCommSq
 
 namespace WithFieldMap
 
-/-- Adapt an identity-residue-map realization in `X` to the pointwise DVR square over `f`.
-
-The identity index makes the generic map the canonical residue-field map of `x'`; the
-commutative-square field is proposition-valued and is left as the proof obligation of this
-statement-stage owner.
--/
-@[stacks 0CM2 "DVR realization adapter for a residue-field valuative square"]
-noncomputable def toDvrValuativeCommSqAt
-    {X S : Scheme.{u}} (f : X ⟶ S) {points : Set X} {x' x : X}
-    (hx' : x' ∈ points)
-    (D : WithFieldMap (K := (X.residueField x' : Type u)) x' x
-      (𝟙 (X.residueField x'))) :
-    AlgebraicGeometry.DvrValuativeCommSqAt f points where
-  sourcePoint := x'
-  sourcePoint_mem := hx'
-  R := D.V
-  commRing := ValuationSubring.instCommRingSubtypeMem D.V
-  domain := ValuationSubring.instIsDomainSubtypeMem D.V
-  dvr := D.dvr
-  algebra := ValuationSubring.instAlgebraSubtypeMem D.V
-  isFractionRing := ValuationSubring.instIsFractionRingSubtypeMem D.V
-  toTarget := D.hom ≫ f
-  commSq := sorry
-
 end WithFieldMap
 
 end _root_.Specializes.DvrRealization

@@ -98,48 +98,17 @@ theorem quasiCompactFiniteness_iff (P : RelativeProjPresentation p) :
           P.FinitePositiveSubmoduleLocallyNilpotentQuotient :=
   Iff.rfl
 
-/-- A relative projective-spectrum morphism is quasi-compact when the projective spectrum in
-every canonical affine chart is compact. -/
-theorem quasiCompact_of_isCompact_affineCharts (P : RelativeProjPresentation p)
-    (h : ∀ s : S,
-      IsCompact (Set.univ : Set (P.affineChart s).affineAlgebra.proj)) :
-    QuasiCompact p := sorry
-
 namespace FiniteTypeAsDegreeZeroAlgebra
-
-/-- Affine-local finite type over degree zero makes a relative projective-spectrum morphism
-quasi-compact. -/
-theorem quasiCompact {P : RelativeProjPresentation p}
-    (h : P.FiniteTypeAsDegreeZeroAlgebra) :
-    QuasiCompact p := sorry
 
 end FiniteTypeAsDegreeZeroAlgebra
 
 namespace GeneratedByDegreeOneFinite
 
-/-- Affine-local generation by finite degree-one modules makes a relative projective-spectrum
-morphism quasi-compact. -/
-theorem quasiCompact {P : RelativeProjPresentation p}
-    (h : P.GeneratedByDegreeOneFinite) :
-    QuasiCompact p := sorry
-
 end GeneratedByDegreeOneFinite
 
 namespace FinitePositiveSubmoduleLocallyNilpotentQuotient
 
-/-- Affine-local finite positive submodules with locally nilpotent quotients make a relative
-projective-spectrum morphism quasi-compact. -/
-theorem quasiCompact {P : RelativeProjPresentation p}
-    (h : P.FinitePositiveSubmoduleLocallyNilpotentQuotient) :
-    QuasiCompact p := sorry
-
 end FinitePositiveSubmoduleLocallyNilpotentQuotient
-
-/-- Any of the three global finiteness alternatives on a relative projective-spectrum
-presentation makes its structural morphism quasi-compact. -/
-theorem quasiCompact_of_finiteness (P : RelativeProjPresentation p)
-    (h : P.QuasiCompactFiniteness) :
-    QuasiCompact p := sorry
 
 end RelativeProjPresentation
 

@@ -38,38 +38,7 @@ noncomputable abbrev liftedFunctor (P : ObjectProperty C) :
     TermsIn P ⥤ CochainComplex P.FullSubcategory ℤ :=
   HomologicalComplex.liftFunctorObjectProperty P (ι P) (fun K n ↦ K.property n)
 
-/-- The degreewise lift of a bounded-below termwise-`P` complex is still bounded below in the
-full subcategory. -/
-@[stacks 05TW "termwise-property full-subcategory complex"]
-theorem liftedFunctor_obj_plus (P : ObjectProperty C) (K : TermsIn P) :
-    CochainComplex.plus P.FullSubcategory ((liftedFunctor P).obj K) := sorry
-
-/-- Regard a bounded-below complex whose terms satisfy `P` as a bounded-below complex in the
-full subcategory `P.FullSubcategory`. -/
-@[stacks 05TW "bounded-below termwise-property full-subcategory view"]
-noncomputable def toFullSubcategory (P : ObjectProperty C) :
-    TermsIn P ⥤ CochainComplex.Plus P.FullSubcategory :=
-  ObjectProperty.lift _ (liftedFunctor P) (liftedFunctor_obj_plus P)
-
 namespace toFullSubcategory
-
-/-- The object in degree `n` of the full-subcategory view has the original term as its
-underlying object. -/
-@[simp, stacks 05TW "bounded-below termwise-property full-subcategory view"]
-theorem obj_obj_X (P : ObjectProperty C) (K : TermsIn P) (n : ℤ) :
-    (((toFullSubcategory P).obj K).obj.X n).obj = K.obj.obj.X n := sorry
-
-/-- The differential of the full-subcategory view has the original differential as its
-underlying morphism. -/
-@[simp, stacks 05TW "bounded-below termwise-property full-subcategory view"]
-theorem obj_obj_d (P : ObjectProperty C) (K : TermsIn P) (i j : ℤ) :
-    (((toFullSubcategory P).obj K).obj.d i j).hom = K.obj.obj.d i j := sorry
-
-/-- A morphism in the full-subcategory view has the original cochain map component as its
-underlying morphism. -/
-@[simp, stacks 05TW "bounded-below termwise-property full-subcategory view"]
-theorem map_hom_f (P : ObjectProperty C) {K L : TermsIn P} (f : K ⟶ L) (n : ℤ) :
-    (((toFullSubcategory P).map f).hom.f n).hom = f.hom.hom.f n := sorry
 
 end toFullSubcategory
 

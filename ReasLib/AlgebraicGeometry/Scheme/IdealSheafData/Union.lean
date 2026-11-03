@@ -65,34 +65,4 @@ noncomputable abbrev schemeTheoreticProductToIntersection (I J : S.IdealSheafDat
   Limits.prod.fst ≫ closedSubschemeStructureSheafMap (le_sup_left : I ≤ I ⊔ J) -
     Limits.prod.snd ≫ closedSubschemeStructureSheafMap (le_sup_right : J ≤ I ⊔ J)
 
-/-- The two maps in the structure-sheaf Mayer–Vietoris sequence compose to zero. -/
-theorem schemeTheoreticUnionToProduct_comp_schemeTheoreticProductToIntersection
-    (I J : S.IdealSheafData) :
-    schemeTheoreticUnionToProduct I J ≫ schemeTheoreticProductToIntersection I J = 0 := sorry
-
-/-- The Mayer–Vietoris sequence of structure sheaves associated to two closed subschemes. -/
-noncomputable def schemeTheoreticUnionShortComplex (I J : S.IdealSheafData) :
-    ShortComplex S.Modules :=
-  ShortComplex.mk (schemeTheoreticUnionToProduct I J)
-    (schemeTheoreticProductToIntersection I J)
-    (schemeTheoreticUnionToProduct_comp_schemeTheoreticProductToIntersection I J)
-
-/-- The Mayer–Vietoris sequence of structure sheaves associated to two closed subschemes is
-short exact. -/
-theorem schemeTheoreticUnion_structureSheaf_shortExact (I J : S.IdealSheafData) :
-    (schemeTheoreticUnionShortComplex I J).ShortExact := sorry
-
-/-- The scheme-theoretic union of two closed subschemes is their pushout over their
-scheme-theoretic intersection. -/
-theorem schemeTheoreticUnion_isPushout (I J : S.IdealSheafData) :
-    IsPushout
-      (Scheme.IdealSheafData.inclusion (le_sup_left : I ≤ I ⊔ J) :
-        Scheme.schemeTheoreticIntersection I J ⟶ I.subscheme)
-      (Scheme.IdealSheafData.inclusion (le_sup_right : J ≤ I ⊔ J) :
-        Scheme.schemeTheoreticIntersection I J ⟶ J.subscheme)
-      (Scheme.IdealSheafData.inclusion (inf_le_left : I ⊓ J ≤ I) :
-        I.subscheme ⟶ Scheme.schemeTheoreticUnion I J)
-      (Scheme.IdealSheafData.inclusion (inf_le_right : I ⊓ J ≤ J) :
-        J.subscheme ⟶ Scheme.schemeTheoreticUnion I J) := sorry
-
 end AlgebraicGeometry

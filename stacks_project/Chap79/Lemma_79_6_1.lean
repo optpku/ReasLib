@@ -26,13 +26,4 @@ target. Assume `{s : R ⟶ U}` and `{t : R ⟶ U}` are coverings for the `τ`-to
 Let `W ⊂ U` be the maximal open subspace such that `s⁻¹(W) ⟶ W` has property `P`,
 namely `W = AlgebraicSpace.targetLocus P G.s.left`. Then `W` is `R`-invariant
 in the sense that `t(s⁻¹(W)) ⊂ W`. -/
-@[stacks 044Z]
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.isOpenInvariant_targetLocus_source :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (P : MorphismProperty (AlgebraicSpace S))
-    {K : Precoverage (AlgebraicSpace S)} [P.IsLocalAtTarget K],
-    AlgebraicSpace.isFppfToEtalePrecoverage K →
-    Presieve.singleton G.s.left ∈ K.coverings G.U.left →
-    Presieve.singleton G.t.left ∈ K.coverings G.U.left →
-    CategoryTheory.Morphism.IsForwardInvariant G.s.left G.t.left
-      (AlgebraicSpace.targetLocus P G.s.left).ι)
+

@@ -20,9 +20,4 @@ namespace AlgebraicGeometry
 def integralImageComplement {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] : Y.Opens :=
   ⟨(Set.range f.base)ᶜ, isOpen_compl_iff.2 (Scheme.Hom.isClosedMap f).isClosed_range⟩
 
-/-- The carrier of the integral image complement is the complement of the image. -/
-theorem integralImageComplement_carrier {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegralHom f] :
-    (integralImageComplement f : Set Y) = (Set.range f.base)ᶜ := sorry
-
 end AlgebraicGeometry

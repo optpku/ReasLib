@@ -192,39 +192,6 @@ def of (context : IsInverseImageContext J fInv compIso)
   map := map
   map_comp := map_comp
 
-/-- The transitions of a simplicial derived system satisfy composition compatibility. -/
-theorem spec (K : DerivedSystem J fInv compIso) :
-    ∀ {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n),
-      K.map (ψ ≫ φ) =
-        (derivedInverseImageCompIso J fInv ψ φ (compIso ψ φ)).hom.app (K.obj l) ≫
-          (fInv φ).mapDerivedCategory.map (K.map ψ) ≫ K.map φ := sorry
-
-/-- The objects of a system constructed from explicit data are the supplied objects. -/
-theorem of_obj
-    (context : IsInverseImageContext J fInv compIso)
-    (obj : ∀ n : SimplexCategory, DerivedCategory (Sheaf (J n) AddCommGrpCat.{w}))
-    (map : ∀ {m n : SimplexCategory} (φ : m ⟶ n),
-      (fInv φ).mapDerivedCategory.obj (obj m) ⟶ obj n)
-    (map_comp : ∀ {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n),
-      map (ψ ≫ φ) =
-        (derivedInverseImageCompIso J fInv ψ φ (compIso ψ φ)).hom.app (obj l) ≫
-          (fInv φ).mapDerivedCategory.map (map ψ) ≫ map φ)
-    (n : SimplexCategory) :
-    (of context obj map map_comp).obj n = obj n := sorry
-
-/-- The transitions of a system constructed from explicit data are the supplied maps. -/
-theorem of_map
-    (context : IsInverseImageContext J fInv compIso)
-    (obj : ∀ n : SimplexCategory, DerivedCategory (Sheaf (J n) AddCommGrpCat.{w}))
-    (map : ∀ {m n : SimplexCategory} (φ : m ⟶ n),
-      (fInv φ).mapDerivedCategory.obj (obj m) ⟶ obj n)
-    (map_comp : ∀ {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n),
-      map (ψ ≫ φ) =
-        (derivedInverseImageCompIso J fInv ψ φ (compIso ψ φ)).hom.app (obj l) ≫
-          (fInv φ).mapDerivedCategory.map (map ψ) ≫ map φ)
-    {m n : SimplexCategory} (φ : m ⟶ n) :
-    (of context obj map map_comp).map φ = map φ := sorry
-
 /-- A morphism of simplicial derived systems is a stagewise family commuting with transitions. -/
 structure Hom (K L : DerivedSystem J fInv compIso) where
   /-- The component map in each degree. -/
@@ -242,43 +209,9 @@ def homMk {K L : DerivedSystem J fInv compIso}
   app := app
   naturality := naturality
 
-/-- Components of a morphism constructed from explicit data are the supplied components. -/
-theorem homMk_app {K L : DerivedSystem J fInv compIso}
-    (app : ∀ n : SimplexCategory, K.obj n ⟶ L.obj n)
-    (naturality : ∀ {m n : SimplexCategory} (φ : m ⟶ n),
-      K.map φ ≫ app n = (fInv φ).mapDerivedCategory.map (app m) ≫ L.map φ)
-    (n : SimplexCategory) :
-    (homMk app naturality).app n = app n := sorry
-
-/-- Identity components commute with all transitions of a derived system. -/
-theorem Hom.id_naturality (K : DerivedSystem J fInv compIso) :
-    ∀ {m n : SimplexCategory} (φ : m ⟶ n),
-      K.map φ ≫ 𝟙 (K.obj n) =
-        (fInv φ).mapDerivedCategory.map (𝟙 (K.obj m)) ≫ K.map φ := sorry
-
-/-- The identity morphism of a derived system has identity components. -/
-def Hom.id (K : DerivedSystem J fInv compIso) : Hom K K :=
-  homMk (fun n ↦ 𝟙 (K.obj n)) (Hom.id_naturality K)
-
-/-- Composites of transition-compatible families remain transition-compatible. -/
-theorem Hom.comp_naturality {K L M : DerivedSystem J fInv compIso}
-    (α : Hom K L) (β : Hom L M) :
-    ∀ {m n : SimplexCategory} (φ : m ⟶ n),
-      K.map φ ≫ (α.app n ≫ β.app n) =
-        (fInv φ).mapDerivedCategory.map (α.app m ≫ β.app m) ≫ M.map φ := sorry
-
-/-- Composition of derived-system morphisms is stagewise composition. -/
-def Hom.comp {K L M : DerivedSystem J fInv compIso}
-    (α : Hom K L) (β : Hom L M) : Hom K M :=
-  homMk (fun n ↦ α.app n ≫ β.app n) (Hom.comp_naturality α β)
-
 /-- A derived system is cartesian when every transition is an isomorphism. -/
 def IsCartesian (K : DerivedSystem J fInv compIso) : Prop :=
   ∀ {m n : SimplexCategory} (φ : m ⟶ n), IsIso (K.map φ)
-
-/-- Cartesianness is equivalent to invertibility of every transition. -/
-theorem isCartesian_iff (K : DerivedSystem J fInv compIso) :
-    IsCartesian K ↔ ∀ {m n : SimplexCategory} (φ : m ⟶ n), IsIso (K.map φ) := sorry
 
 end DerivedSystem
 

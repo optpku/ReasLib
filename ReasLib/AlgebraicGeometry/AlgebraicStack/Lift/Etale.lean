@@ -25,14 +25,9 @@ namespace Object
 namespace Hom
 
 variable {S : Scheme.{u}} {X X' : GroupoidsOver S}
-variable [AlgebraicStack X] [AlgebraicStack X']
-variable {iX : X ⟶ X'} [IsThickening iX]
-variable {W : AlgebraicSpace S} {x : W.toGroupoids ⟶ X}
-variable [Groupoids.Hom.Smooth x]
 
-/-- The map between the thickened algebraic spaces of a compatible morphism
-of smooth cartesian lifts along a thickening of algebraic stacks is étale. -/
-instance etale {ξ η : Object iX x} (φ : Hom ξ η) : AlgebraicSpace.Etale φ.f' := sorry
+variable {iX : X ⟶ X'} 
+variable {W : AlgebraicSpace S} 
 
 end Hom
 end Object

@@ -34,10 +34,5 @@ variable (hquot : Function.Bijective ((algebraMap R S).quotientByIdeal I))
 
 /- Lemma 15.90.8: under formal-glueing hypotheses, every degree-one extension after base
 change descends from an extension over the source ring. -/
-@[stacks 05EG]
-#check (ModuleCat.Ext.IdealPower.BaseChange.map_surjective
-    (algebraMap R S) I hI M N hflat hM hquot :
-  Function.Surjective
-    (ModuleCat.Ext.FlatBaseChange.map (algebraMap R S) M N hflat 1))
 
 end

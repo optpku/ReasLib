@@ -32,19 +32,6 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 variable [MonoidalCategory C]
 variable {A B : Mon C}
 
-/-- The zero bimodule morphism is induced by the zero carrier map. -/
-@[stacks 0FSC "zero morphism of bimodule objects"]
-instance homZero [MonoidalPreadditive C] {M N : Bimod A B} : Zero (M ⟶ N) where
-  zero :=
-    { hom := 0
-      left_act_hom := sorry
-      right_act_hom := sorry }
-
-/-- The carrier map of the zero bimodule morphism is the ambient zero morphism. -/
-@[simp]
-theorem zero_hom [MonoidalPreadditive C] (M N : Bimod A B) :
-    (0 : M ⟶ N).hom = 0 := sorry
-
 end CategoryTheory.Bimod
 
 end

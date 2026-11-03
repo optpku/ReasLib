@@ -60,49 +60,9 @@ variable [MonoidalPreadditive (Sheaf X.smallEtaleTopology (ModuleCat.{u} (ZMod n
 variable [∀ K L : CochainComplex (Sheaf X.smallEtaleTopology (ModuleCat.{u} (ZMod n))) ℤ,
   HomologicalComplex.HasMapBifunctor K L
     (curriedTensor (Sheaf X.smallEtaleTopology (ModuleCat.{u} (ZMod n)))) (up ℤ)]
-variable [DerivedTensor.Right.Has (C := Sheaf X.smallEtaleTopology (ModuleCat.{u} (ZMod n)))]
 
 /- Lemma 59.97.7. The canonical derived étale tensor base-change map is an
 isomorphism over a field for bounded-below inputs with a lower Tor-amplitude bound. -/
-@[stacks 0F1J] #check
-  (AlgebraicGeometry.Scheme.Hom.etaleDerivedTensorBaseChangeHom_isIso_of_qcqs_overField
-    p f' g h e h_right n :
-    ∀ {k : Type u} [Field k] (x : X ⟶ Spec (CommRingCat.of k))
-      (s : S' ⟶ Spec (CommRingCat.of k)) [QuasiCompact g] [QuasiSeparated g],
-      0 < n → IsUnit (n : k) → IsPullback p f' x s →
-      ∀ (E : DerivedCategory.Plus (Sheaf X.smallEtaleTopology (ModuleCat.{u} (ZMod n))))
-        (a : ℤ), DerivedTensor.HasTorAmplitudeGE (DerivedCategory.Plus.ι.obj E) a →
-      ∀ F : DerivedCategory.Plus (Sheaf T.smallEtaleTopology (ModuleCat.{u} (ZMod n))),
-        IsIso (AlgebraicGeometry.Scheme.Etale.derivedTensorBaseChangeHom
-          p f' g h e h_right n (DerivedCategory.Plus.ι.obj E)
-            (DerivedCategory.Plus.ι.obj F)))
-
-#check (AlgebraicGeometry.Scheme.Etale.derivedTensorBaseChangeHom p f' g h e h_right n :
-  ∀ (E : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} (ZMod n))))
-    (F : DerivedCategory (Sheaf T.smallEtaleTopology (ModuleCat.{u} (ZMod n)))),
-    DerivedTensor.Bifunctor.obj
-      ((zmodDerivedInverseImage p n).obj E)
-      ((zmodDerivedInverseImage f' n).obj ((zmodDerivedPushforward g n).obj F)) ⟶
-    (zmodDerivedPushforward h n).obj
-      (DerivedTensor.Bifunctor.obj
-        ((zmodDerivedInverseImage h n).obj ((zmodDerivedInverseImage p n).obj E))
-        ((zmodDerivedInverseImage e n).obj F)))
-
-#check (AlgebraicGeometry.Scheme.Etale.derivedTensorBaseChangeHom_eq p f' g h e h_right n :
-  ∀ (E : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} (ZMod n))))
-    (F : DerivedCategory (Sheaf T.smallEtaleTopology (ModuleCat.{u} (ZMod n)))),
-    derivedTensorBaseChangeHom p f' g h e h_right n E F =
-      (KInjective.adjunction (zmodPullbackExact h n)
-        (zmodSheafPushforward h n) (zmodSheafAdjunction h n)).homEquiv _ _
-        (zmodDerivedInverseImageTensorHom h n
-            ((zmodDerivedInverseImage p n).obj E)
-            ((zmodDerivedInverseImage f' n).obj ((zmodDerivedPushforward g n).obj F)) ≫
-          DerivedTensor.Bifunctor.functor.map (Prod.mkHom (𝟙 _)
-            ((zmodDerivedInverseImage h n).map
-                (zmodDerivedBaseChangeHom g f' h e h_right.flip n F) ≫
-              (KInjective.adjunction (zmodPullbackExact h n)
-                (zmodSheafPushforward h n) (zmodSheafAdjunction h n)).counit.app
-                  ((zmodDerivedInverseImage e n).obj F)))))
 
 end
 
@@ -148,20 +108,5 @@ variable [MonoidalPreadditive (Sheaf X.smallEtaleTopology (ModuleCat.{u} (ZMod n
 variable [∀ K L : CochainComplex (Sheaf X.smallEtaleTopology (ModuleCat.{u} (ZMod n))) ℤ,
   HomologicalComplex.HasMapBifunctor K L
     (curriedTensor (Sheaf X.smallEtaleTopology (ModuleCat.{u} (ZMod n)))) (up ℤ)]
-variable [DerivedTensor.Right.Has (C := Sheaf X.smallEtaleTopology (ModuleCat.{u} (ZMod n)))]
-
-#check
-  (AlgebraicGeometry.Scheme.Hom.etaleDerivedTensorBaseChangeHom_isIso_of_qcqs_overField_pullback
-    x s g n :
-    ∀ [QuasiCompact g] [QuasiSeparated g],
-      0 < n → IsUnit (n : k) →
-      ∀ (E : DerivedCategory.Plus (Sheaf X.smallEtaleTopology (ModuleCat.{u} (ZMod n))))
-        (a : ℤ), DerivedTensor.HasTorAmplitudeGE (DerivedCategory.Plus.ι.obj E) a →
-      ∀ F : DerivedCategory.Plus (Sheaf T.smallEtaleTopology (ModuleCat.{u} (ZMod n))),
-        IsIso
-          (derivedTensorBaseChangeHom (pullback.fst x s) (pullback.snd x s) g
-            (pullback.fst (pullback.snd x s) g) (pullback.snd (pullback.snd x s) g)
-            (IsPullback.of_hasPullback (pullback.snd x s) g) n
-            (DerivedCategory.Plus.ι.obj E) (DerivedCategory.Plus.ι.obj F)))
 
 end

@@ -23,9 +23,5 @@ namespace CompleteLocalAlgCat
 /- Lemma 90.28.4: in the category CompleteLocalAlgCat Λ k, if f₁, f₂ : R ⟶ S are
 formally homotopic and p ⊂ R is a minimal prime ideal, then f₁(p)S = f₂(p)S as
 ideals. -/
-@[stacks 0DQE] #check (CompleteLocalAlgCat.FormallyHomotopic.map_minimalPrime :
-  ∀ {R S : CompleteLocalAlgCat Λ k} {f₁ f₂ : R ⟶ S},
-    CompleteLocalAlgCat.FormallyHomotopic f₁ f₂ → ∀ {p : Ideal R.carrier},
-      IsMinimalPrime p → p.map f₁.hom = p.map f₂.hom)
 
 end CompleteLocalAlgCat

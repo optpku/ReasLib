@@ -34,19 +34,6 @@ variable {X : Scheme.{u}}
 
 namespace Invertible
 
-/-- An explicit invertibility witness for `L` yields one for every canonical nonnegative tensor
-power, without requiring a local instance installation at the call site. -/
-@[stacks 01PS "explicit invertibility of tensor powers"]
-theorem tensorPower_isInvertible {L : X.Modules} (hL : Invertible L) (n : ℕ) :
-    Invertible (RingedSpace.TensorPower.sheaf L n) := sorry
-
-/-- Canonical invertibility instance for nonnegative tensor powers of an invertible scheme
-module. -/
-@[stacks 01PS "canonical invertibility of tensor powers"]
-instance instTensorPowerIsInvertible {L : X.Modules} [Invertible L] (n : ℕ) :
-    Invertible (RingedSpace.TensorPower.sheaf L n) :=
-  tensorPower_isInvertible (inferInstance : Invertible L) n
-
 end Invertible
 
 end AlgebraicGeometry.Scheme.Modules

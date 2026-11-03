@@ -24,13 +24,4 @@ universe u v
 
 namespace AlgebraicGeometry.ChosenBigProetaleSite
 
-/-- The chosen small pro-étale precoverage satisfies the site axioms. -/
-theorem smallPrecoverage.isSite (X : ChosenBigProetaleSite.{u, v})
-    (S : X.carrier) : (smallPrecoverage X S).IsSite := sorry
-
-/-- The chosen big affine standard pro-étale precoverage satisfies the site axioms. -/
-theorem bigAffineStandardPrecoverage.isSite
-    (X : ChosenBigProetaleSite.{u, v}) (S : X.carrier) :
-    (bigAffineStandardPrecoverage X S).IsSite := sorry
-
 end AlgebraicGeometry.ChosenBigProetaleSite

@@ -24,18 +24,4 @@ universe u u' v
 
 namespace HomogeneousLocalization.Model
 
-/-- Lemma 10.57.10 (052N): a finite module over a finite-type algebra admits
-an `N`-graded homogeneous-localization model generated in degree one and
-carrying the full finite specification. -/
-@[stacks 052N]
-theorem exists_of_finiteModule
-    {R : Type u} {R' : Type u'} {M : Type v}
-    [CommRing R] [CommRing R'] [Algebra R R']
-    [AddCommGroup M] [Module R' M]
-    [Algebra.FiniteType R R'] [Module.Finite R' M] :
-    ∃ model : HomogeneousLocalization.Model.{u, u', v, max u (max u' v), 0,
-        max u (max u' v)} (R := R) (R' := R') (M := M)
-      (ι := ℕ) (d := 1),
-      model.Spec := sorry
-
 end HomogeneousLocalization.Model

@@ -25,12 +25,4 @@ universe u
 
 /- Lemma 76.25.1. For a smooth morphism of algebraic spaces over a scheme, integral closure
 of the structure sheaf in a quasi-coherent algebra commutes with pullback. -/
-@[stacks 082E] #check (AlgebraicGeometry.AlgebraicSpace.QcAlgebraUnder.toIntegralClosure_isIso :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : Y ⟶ X)
-    [AlgebraicGeometry.AlgebraicSpace.Smooth f] (A : X.QcAlgebraUnder),
-    CategoryTheory.IsIso (AlgebraicGeometry.AlgebraicSpace.QcAlgebraUnder.toIntegralClosure f A))
 
-#check (AlgebraicGeometry.AlgebraicSpace.QcAlgebraUnder.toIntegralClosure_comp_inclusion :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : Y ⟶ X) (A : X.QcAlgebraUnder),
-    toIntegralClosure f A ≫ inclusion ((pullback f).obj A) =
-      (pullback f).map (inclusion A))

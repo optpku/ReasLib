@@ -31,5 +31,4 @@ presentation is provided by `ReasLib.Topology.ConnectedComponents.Basic`.
 #check @connectedComponent
 
 /- Definition 5.7.1 (2): the equivalent maximal connected-subset presentation. -/
-@[stacks 004S "connected components as maximal connected subsets"]
-#check @maximal_isConnected_iff_eq_connectedComponent
+

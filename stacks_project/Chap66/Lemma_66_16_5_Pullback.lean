@@ -24,15 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Etale
 
-/-- Étale morphisms of algebraic spaces over `S` are stable under arbitrary
-base change. -/
-abbrev instIsStableUnderBaseChange {S : Scheme.{u}} :
-    IsStableUnderBaseChange (@Etale S : MorphismProperty (AlgebraicSpace S)) :=
-  AlgebraicGeometry.AlgebraicSpace.instIsStableUnderBaseChange_etale
-
-#check (AlgebraicGeometry.AlgebraicSpace.Etale.instIsStableUnderBaseChange :
-  ∀ {S : Scheme.{u}}, IsStableUnderBaseChange
-    (@AlgebraicGeometry.AlgebraicSpace.Etale S :
-      MorphismProperty (AlgebraicGeometry.AlgebraicSpace S)))
-
 end AlgebraicGeometry.AlgebraicSpace.Etale

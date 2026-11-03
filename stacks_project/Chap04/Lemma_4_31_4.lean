@@ -23,7 +23,4 @@ variable (F : A ⥤ C) (G : B ⥤ C)
 
 /- Lemma 4.31.4: the explicit categorical pullback square, regarded in `Pith Cat`, is a
 biterminal `2`-commutative square. -/
-@[stacks 02X9]
-#check (CategoryTheory.Limits.CategoricalPullback.catCommSqOver.toPith.isBiterminal F G :
-  Bicategory.IsBiterminal
-    (CategoricalPullback.catCommSqOver F G).toPith)
+

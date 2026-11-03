@@ -31,25 +31,7 @@ namespace AlgebraicGeometry.AlgebraicStack
 namespace ValuativeCommSq
 
 variable {S : Scheme.{u}} {X Y : GroupoidsOver S}
-variable [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y}
-
-/-- The closed point of the valuation-ring spectrum in a valuative square. -/
-def closedPoint (sq : ValuativeCommSq f) : sq.specR.left :=
-  IsLocalRing.closedPoint sq.R
-
-/-- The image in the target stack of the closed point of the valuation-ring spectrum. -/
-noncomputable def closedPointImage (sq : ValuativeCommSq f) : Points Y :=
-  Points.mapOfSlice sq.i₂ sq.closedPoint
-
-/-- The closed-point image is obtained by applying the bottom arrow's map on points. -/
-theorem closedPointImage_spec (sq : ValuativeCommSq f) :
-    closedPointImage sq = Points.mapOfSlice sq.i₂ sq.closedPoint :=
-  rfl
-
-/-- The closed point of a valuative square is the closed point of its valuation ring. -/
-theorem closedPoint_eq (sq : ValuativeCommSq f) :
-    closedPoint sq = IsLocalRing.closedPoint sq.R :=
-  rfl
+variable   {f : X ⟶ Y}
 
 end ValuativeCommSq
 

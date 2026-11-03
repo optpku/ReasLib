@@ -161,14 +161,6 @@ end Pro
 
 namespace IsCofiltered
 
-/-- A cofiltered diagram is essentially constant exactly when
-its pro-object is isomorphic to a constant pro-object. -/
-@[stacks 05PX "essentially constant diagrams as constant pro-objects"]
-theorem isEssentiallyConstant.iff_exists_limIsoYoneda
-    {I : Type uI} [Category.{vI} I] [Small.{vC} I] [LocallySmall.{vC} I]
-    [IsCofiltered I] (F : I ⥤ C) :
-    IsEssentiallyConstant F ↔
-      ∃ X : C, Nonempty ((Pro.lim I).obj F ≅ Pro.yoneda.obj X) := sorry
 /- Proof strategy: reindex `F` along the object-and-Hom smallification equivalence used in
 `Pro.lim`, and use invariance of essential constancy under equivalence of index categories. Apply
 `IsFiltered.isEssentiallyConstant.iff_exists_yonedaIsoLim` to the opposite of the smallified

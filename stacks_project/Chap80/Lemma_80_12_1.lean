@@ -22,28 +22,4 @@ scheme. Let `F : (Over S)ᵒᵖ ⥤ Type` be a presheaf that is a sheaf for the 
 topology, whose diagonal `Δ : F ⟶ F ⨯ F` is representable, and that admits `U`
 over `S` with a map `U ⟶ F` which is surjective and étale. Then `F` is an
 algebraic space in the sense of Algebraic Spaces, Definition 65.6.1. -/
-@[stacks 076M] #check (AlgebraicGeometry.AlgebraicSpace.ofEtaleSheaf :
-  ∀ {S : Scheme.{u}} {F : (Over S)ᵒᵖ ⥤ Type u},
-    Presheaf.IsSheaf (Scheme.etaleTopology.over S) F →
-    yoneda.relativelyRepresentable (Limits.diag F) →
-    ∀ {U : Over S} (p : yoneda.obj U ⟶ F),
-      (over (@Etale ⊓ @Surjective)).presheaf p → AlgebraicSpace S)
 
-#check (AlgebraicGeometry.AlgebraicSpace.ofEtaleSheaf_functorOfPoints :
-  ∀ {S : Scheme.{u}} {F : (Over S)ᵒᵖ ⥤ Type u}
-    (hF : Presheaf.IsSheaf (Scheme.etaleTopology.over S) F)
-    (hΔ : yoneda.relativelyRepresentable (Limits.diag F)) {U : Over S}
-    (p : yoneda.obj U ⟶ F) (hp : (over (@Etale ⊓ @Surjective)).presheaf p),
-    (AlgebraicGeometry.AlgebraicSpace.ofEtaleSheaf hF hΔ p hp).functorOfPoints = F)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ofEtaleSheaf_spec :
-  ∀ {S : Scheme.{u}} {F : (Over S)ᵒᵖ ⥤ Type u}
-    (hF : Presheaf.IsSheaf (Scheme.etaleTopology.over S) F)
-    (hΔ : yoneda.relativelyRepresentable (Limits.diag F)) {U : Over S}
-    (p : yoneda.obj U ⟶ F) (hp : (over (@Etale ⊓ @Surjective)).presheaf p),
-    let X := AlgebraicGeometry.AlgebraicSpace.ofEtaleSheaf hF hΔ p hp
-    Presheaf.IsSheaf (Scheme.fppfTopology.over S) X.functorOfPoints ∧
-      yoneda.relativelyRepresentable (Limits.diag X.functorOfPoints) ∧
-        ∃ (U : Over S) (p : yoneda.obj U ⟶ X.functorOfPoints),
-          (over (@Etale)).presheaf p ∧
-            Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) p)

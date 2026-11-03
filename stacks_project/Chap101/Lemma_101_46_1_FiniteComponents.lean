@@ -30,5 +30,3 @@ open scoped Bicategory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicStack.HasFiniteIrreducibleComponentsOnCompactOpens :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X], Prop)

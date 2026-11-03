@@ -28,13 +28,4 @@ namespace AlgebraicGeometry.UniversalHomeomorphism.SquareCube
 
 variable {B : Type u} [CommRing B]
 
-/-- For a subring `A` of `B`, the induced map `Spec(B) ⟶ Spec(A)` is a universal
-homeomorphism inducing isomorphisms on residue fields exactly when finite subsets of `B` are
-contained in finite successive square-cube adjunctions over `A`. -/
-theorem specMap_subtype_iff (A : Subring B) :
-    (UniversalHomeomorphism (Spec.map (CommRingCat.ofHom A.subtype)) ∧
-      ∀ x : Spec (CommRingCat.of B),
-        IsIso ((Spec.map (CommRingCat.ofHom A.subtype)).residueFieldMap x)) ↔
-      A.IsFilteredBySquareCubeAdjunctions := sorry
-
 end AlgebraicGeometry.UniversalHomeomorphism.SquareCube

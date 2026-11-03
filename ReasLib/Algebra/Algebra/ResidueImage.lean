@@ -54,9 +54,4 @@ instance residueImage.instFinite [Module.Finite Λ k] :
     Module.Finite (residueImage Λ k) k :=
   Module.Finite.of_restrictScalars_finite Λ (residueImage Λ k) k
 
-/-- The vector-space degree over the image subalgebra equals the degree over the residue image. -/
-theorem finrank_range_eq_finrank_residueImage :
-    Module.finrank (Algebra.ofId Λ k).range k =
-      Module.finrank (residueImage Λ k) k := sorry
-
 end Algebra

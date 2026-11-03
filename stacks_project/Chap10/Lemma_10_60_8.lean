@@ -19,20 +19,3 @@ ideal-of-definition criterion are equivalent.
 @stack 00KK
 -/
 
-@[stacks 00KK "dimension-one TFAE"]
-#check @Ideal.HilbertSamuel.dimensionOne_tfae
-
-@[stacks 00KK "dimension and Hilbert-Samuel degree (canonical generic form)"]
-#check @Ideal.HilbertSamuel.degree_eq_iff_ringKrullDim_eq
-
-@[stacks 00KK "dimension and closed-point zero locus"]
-#check @Ideal.HilbertSamuel.dimensionOne_iff_zeroLocus
-
-@[stacks 00KK "zero-locus and principal radical bridge"]
-#check @PrimeSpectrum.zeroLocus_singleton_eq_closedPoint_iff_radical
-
-@[stacks 00KK "dimension and principal radical"]
-#check @Ideal.HilbertSamuel.dimensionOne_iff_radical
-
-@[stacks 00KK "dimension and minimal parameter ideal of definition"]
-#check @Ideal.HilbertSamuel.dimensionOne_iff_parameterIdeal

@@ -23,14 +23,4 @@ universe u
 
 namespace CategoryTheory.DerivedCategory.IsDualizingComplex
 
-/-- A dualizing complex over a Noetherian local commutative ring forces all formal fibers of
-the ring to be Gorenstein. -/
-theorem formalFibersGorenstein
-    {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    [MonoidalCategory (DerivedCategory (ModuleCat.{u} A))]
-    (H : MonoidalClosed (DerivedCategory (ModuleCat.{u} A)))
-    (ω : DerivedCategory (ModuleCat.{u} A)) (hω : ω.IsDualizingComplex H) :
-    FieldAlgebraProperty.HoldsOnFormalFibers
-      (fun _ R ↦ IsGorensteinRing R) A := sorry
-
 end CategoryTheory.DerivedCategory.IsDualizingComplex

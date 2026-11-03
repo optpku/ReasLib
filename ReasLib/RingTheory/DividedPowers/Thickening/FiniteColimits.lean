@@ -26,34 +26,4 @@ variable {C : Type v} [CommRing C] (f : A →+* C)
 variable (hIC : Ideal.map f I = (⊥ : Ideal C))
 variable (h_pC : IsNilpotent (p : C))
 
-/-- The quotient-ring assignment from affine divided-power thickenings to the
-under-category of commutative `C`-algebras. -/
-noncomputable def crystallineCAlgebraFunctor :
-    CRIS γ f hIC h_pC ⥤ Under (CommRingCat.of C) where
-  obj T := Under.mk (CommRingCat.ofHom T.quotient)
-  map φ := Under.homMk
-    (CommRingCat.ofHom (DividedPowerRing.quotientMap φ.map)) (sorry : _)
-  map_id := sorry
-  map_comp := sorry
-
-/-- The category of affine divided-power thickenings has finite products. -/
-instance cris_hasFiniteProducts :
-    HasFiniteProducts (CRIS γ f hIC h_pC) := sorry
-
-/-- The category of affine divided-power thickenings has finite nonempty colimits. -/
-instance cris_hasFiniteNonemptyColimits :
-    HasFiniteNonemptyColimits (CRIS γ f hIC h_pC) := sorry
-
-/-- The quotient-ring assignment preserves finite nonempty colimits. -/
-instance crystallineCAlgebraFunctor_preservesFiniteNonemptyColimits :
-    PreservesFiniteNonemptyColimits (crystallineCAlgebraFunctor γ f hIC h_pC) := sorry
-
-/-- The full subcategory of crystalline thickenings has finite nonempty colimits. -/
-instance cris_hasFiniteNonemptyColimits_subcategory :
-    HasFiniteNonemptyColimits (Cris γ f hIC h_pC) := sorry
-
-/-- The inclusion of crystalline thickenings preserves finite nonempty colimits. -/
-instance cris_inclusion_preservesFiniteNonemptyColimits :
-    PreservesFiniteNonemptyColimits (isCrisObject γ f hIC h_pC).ι := sorry
-
 end DividedPowerThickening

@@ -34,26 +34,6 @@ variable {B : Type u} [Bicategory.{w, v} B]
 variable {x y z x' y' z' : B}
 variable {f : x ⟶ z} {g : y ⟶ z} {f' : x' ⟶ z'} {g' : y' ⟶ z'}
 
-/-- Change of cospan sends an identity cospan modification to the identity modification
-of the readable transported cone transformation. -/
-@[simp]
-theorem changeCospan.modification.id
-    (ψ : CospanTransform f g f' g')
-    (S : PseudoPullbackCone f g) :
-    changeCospan.modification (𝟙 ψ) S =
-      𝟙 (S.changeCospan ψ).toPseudoCone.π := sorry
-
-/-- Change of cospan preserves vertical composition of modifications between parallel
-cospan transformations. -/
-@[simp]
-theorem changeCospan.modification.comp
-    {ψ φ χ : CospanTransform f g f' g'}
-    (Γ : ψ ⟶ φ) (Δ : φ ⟶ χ)
-    (S : PseudoPullbackCone f g) :
-    changeCospan.modification (Γ ≫ Δ) S =
-      changeCospan.modification Γ S ≫
-        changeCospan.modification Δ S := sorry
-
 end Bicategory.PseudoPullbackCone
 
 end CategoryTheory

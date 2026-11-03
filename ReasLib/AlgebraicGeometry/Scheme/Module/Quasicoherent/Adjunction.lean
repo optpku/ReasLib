@@ -29,20 +29,6 @@ namespace AlgebraicGeometry.Scheme.QCoh
 
 namespace pullback
 
-/-- Pullback of module sheaves carries quasi-coherent modules to quasi-coherent modules. -/
-theorem mapsTo {X Y : Scheme.{u}} (f : Y ⟶ X) :
-    Scheme.quasiCoherentModuleProperty X ≤
-      (Scheme.quasiCoherentModuleProperty Y).inverseImage (Scheme.Modules.pullback f) := sorry
-
 end pullback
-
-/-- Pullback is left adjoint to qcqs pushforward on quasi-coherent modules. -/
-noncomputable def pullbackPushforwardAdjunction {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [QuasiCompact f] [QuasiSeparated f] :
-    pullback f ⊣ pushforward f :=
-  ObjectProperty.FullSubcategory.adjunction
-    (Scheme.Modules.pullback f) (Scheme.Modules.pushforward f)
-    (Scheme.Modules.pullbackPushforwardAdjunction f)
-    (pullback.mapsTo f) (pushforward.mapsTo f)
 
 end AlgebraicGeometry.Scheme.QCoh

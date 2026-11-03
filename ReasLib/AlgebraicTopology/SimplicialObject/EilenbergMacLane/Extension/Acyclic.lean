@@ -31,9 +31,4 @@ namespace CategoryTheory.SimplicialObject.eilenbergMacLane.extension
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Preadditive 𝒜]
   [HasZeroObject 𝒜] [HasFiniteCoproducts 𝒜]
 
-/-- The alternating face map complex of the Eilenberg-MacLane extension object is acyclic. -/
-@[stacks 0196 "acyclic Eilenberg-MacLane extension"]
-theorem object.acyclic (A : 𝒜) (k : ℕ) :
-    K[object A k].Acyclic := sorry
-
 end CategoryTheory.SimplicialObject.eilenbergMacLane.extension

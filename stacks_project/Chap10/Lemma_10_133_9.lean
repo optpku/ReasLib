@@ -23,12 +23,3 @@ which reuses the scoped right-factor tensor-module construction rather than
 rebuilding a chapter-local action.
 -/
 
-@[stacks 0H90 "diagonal-ideal presentation of principal parts"]
-#check @PrincipalParts.Diagonal.powerSubmodule
-
-#check @PrincipalParts.Diagonal.relation
-#check @PrincipalParts.Diagonal.quotient
-#check @PrincipalParts.Diagonal.toQuotient
-#check @PrincipalParts.Diagonal.fromQuotient
-#check @PrincipalParts.Diagonal.equiv
-#check @PrincipalParts.Diagonal.equiv.apply_universalDifferential

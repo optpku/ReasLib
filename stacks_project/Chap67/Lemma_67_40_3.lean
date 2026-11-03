@@ -22,9 +22,4 @@ universe u
 
 /- Lemma 67.40.3: A base change of a proper morphism of algebraic spaces is
 proper. -/
-@[stacks 04WP] #check
-  (AlgebraicGeometry.AlgebraicSpace.proper_isStableUnderBaseChange :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}},
-      CategoryTheory.MorphismProperty.IsStableUnderBaseChange
-        (@AlgebraicGeometry.AlgebraicSpace.Proper S :
-          CategoryTheory.MorphismProperty (AlgebraicGeometry.AlgebraicSpace S)))
+

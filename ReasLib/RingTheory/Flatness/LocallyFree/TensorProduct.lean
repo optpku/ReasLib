@@ -20,16 +20,8 @@ variable [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Modu
 
 namespace Module.FiniteLocallyFree
 
-/-- The tensor product of finite locally free modules is finite locally free. -/
-instance tensorProduct [FiniteLocallyFree R M] [FiniteLocallyFree R N] :
-    FiniteLocallyFree R (M ⊗[R] N) := sorry
-
 end Module.FiniteLocallyFree
 
 namespace Module.FiniteLocallyFreeOfRank
-
-/-- The tensor product of finite locally free modules of rank one is finite locally free of rank one. -/
-instance tensorProduct [FiniteLocallyFreeOfRank R M 1] [FiniteLocallyFreeOfRank R N 1] :
-    FiniteLocallyFreeOfRank R (M ⊗[R] N) 1 := sorry
 
 end Module.FiniteLocallyFreeOfRank

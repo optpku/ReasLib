@@ -27,15 +27,6 @@ namespace ShortExact
 variable {S : ShortComplex (ModuleCat.{v} R)}
 
 /- The shared Hilbert--Samuel multiplicity additivity theorem for short exact sequences. -/
-#check (Ideal.HilbertSamuel.ShortExact.multiplicity_eq_add :
-    ∀ {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-      {S : ShortComplex (ModuleCat.{v} R)}
-      [Module.Finite R S.X₁] [Module.Finite R S.X₂] [Module.Finite R S.X₃]
-      (I : Ideal R) (hI : I.IsIdealOfDefinition) (hS : S.ShortExact)
-      (d : ℕ) (hd : Module.supportDim R S.X₂ ≤ d),
-      Ideal.HilbertSamuel.multiplicityInDegree I S.X₂ d =
-        Ideal.HilbertSamuel.multiplicityInDegree I S.X₁ d +
-          Ideal.HilbertSamuel.multiplicityInDegree I S.X₃ d)
 
 end ShortExact
 

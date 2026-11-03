@@ -286,9 +286,4 @@ theorem localizedPowerMap_finite (n m : ℕ+)
   exact RingHom.finite_localizationPreserves.away
     (powerMap k n m).toRingHom (coordinate k 0 + coordinate k 1) _ _ (powerMap_finite k n m)
 
-/-- The localization of the nodal power map is étale when both exponents are units. -/
-theorem localizedPowerMap_etale (n m : ℕ+)
-    (hn : IsUnit (((n : ℕ) : k))) (hm : IsUnit (((m : ℕ) : k))) :
-    RingHom.Etale (localizedPowerMap k n m) := sorry
-
 end NodeCoordinateRing

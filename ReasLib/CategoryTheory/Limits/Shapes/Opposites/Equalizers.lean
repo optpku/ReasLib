@@ -30,12 +30,4 @@ def mapOp {X Y : C} {f g : X ⟶ Y} (s : Fork f g) (F : Cᵒᵖ ⥤ D) :
     Cofork (F.map f.op) (F.map g.op) :=
   Cofork.ofCocone (F.mapCocone s.op)
 
-/-- The point of the contravariant image of a fork is the image of its opposite point. -/
-theorem mapOp_pt {X Y : C} {f g : X ⟶ Y} (s : Fork f g) (F : Cᵒᵖ ⥤ D) :
-    (s.mapOp F).pt = F.obj (Opposite.op s.pt) := sorry
-
-/-- The projection of the contravariant image is the image of the opposite fork inclusion. -/
-theorem mapOp_π {X Y : C} {f g : X ⟶ Y} (s : Fork f g) (F : Cᵒᵖ ⥤ D) :
-    (s.mapOp F).π = F.map s.ι.op := sorry
-
 end CategoryTheory.Limits.Fork

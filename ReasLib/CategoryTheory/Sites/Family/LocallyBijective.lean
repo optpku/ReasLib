@@ -42,34 +42,6 @@ namespace HasCoverByBijective
 
 variable {J η}
 
-/-- A coverwise-bijective presheaf map gives enough objects for the object property on which
-its components are bijective. -/
-theorem hasEnoughObjects (hη : HasCoverByBijective J η) :
-    J.HasEnoughObjectsWithProperty
-      (fun U => Function.Bijective (η.app (op U))) := sorry
-
-/-- Coverwise componentwise bijectivity is precisely the existing enough-objects predicate for
-the object property on which the components of `η` are bijective. -/
-theorem iff_hasEnoughObjects :
-    HasCoverByBijective J η ↔
-      J.HasEnoughObjectsWithProperty
-        (fun U => Function.Bijective (η.app (op U))) := sorry
-
-/-- A coverwise-bijective presheaf map is locally injective. -/
-theorem isLocallyInjective (hη : HasCoverByBijective J η) :
-    IsLocallyInjective J η := sorry
-
-/-- A coverwise-bijective presheaf map is locally surjective. -/
-theorem isLocallySurjective (hη : HasCoverByBijective J η) :
-    IsLocallySurjective J η := sorry
-
-/-- A coverwise-bijective presheaf map is locally bijective in the canonical pair of senses. -/
-theorem isLocallyBijective (hη : HasCoverByBijective J η) :
-    IsLocallyInjective J η ∧ IsLocallySurjective J η := sorry
-
-/-- A coverwise-bijective presheaf map belongs to the sheafification equivalence class `J.W`. -/
-theorem w (hη : HasCoverByBijective J η) : J.W η := sorry
-
 end HasCoverByBijective
 
 end CategoryTheory.Presheaf

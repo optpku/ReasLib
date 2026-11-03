@@ -28,11 +28,6 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace ArtinianLocalAlgCat
 
-/-- The kernel of a morphism of Artinian local algebras lies in the source maximal ideal. -/
-theorem ker_le_maximal {B A : ArtinianLocalAlgCat Λ k} (f : B ⟶ A) :
-    RingHom.ker f.hom.toRingHom ≤ maximalIdeal B.carrier :=
-  le_maximalIdeal (RingHom.ker_ne_top f.hom.toRingHom)
-
 /-- The quotient by an ideal contained in the maximal ideal is nontrivial. -/
 theorem nontrivial_quotient (B : ArtinianLocalAlgCat Λ k) (J : Ideal B.carrier)
     (hJ : J ≤ maximalIdeal B.carrier) : Nontrivial (B.carrier ⧸ J) :=
@@ -100,66 +95,5 @@ theorem quotientMk_residue_compat (B : ArtinianLocalAlgCat Λ k) (J : Ideal B.ca
   intro x
   obtain ⟨x, rfl⟩ := residue_surjective x
   rfl
-
-/-- The canonical projection to the residue-identified categorical quotient. -/
-noncomputable def quotientMk (B : ArtinianLocalAlgCat Λ k) (J : Ideal B.carrier)
-    (hJ : J ≤ maximalIdeal B.carrier) : B ⟶ B.quotient J hJ :=
-  Hom.of (Ideal.Quotient.mkₐ Λ J)
-    (quotientMk_isLocalHom B J hJ) (quotientMk_residue_compat B J hJ)
-
-/-- The underlying algebra map of the categorical projection is the quotient map. -/
-theorem quotientMk_hom (B : ArtinianLocalAlgCat Λ k) (J : Ideal B.carrier)
-    (hJ : J ≤ maximalIdeal B.carrier) :
-    (quotientMk B J hJ).hom = Ideal.Quotient.mkₐ Λ J := rfl
-
-/-- The induced algebra map through an ideal contained in the kernel is local. -/
-theorem quotientFactor_isLocalHom {B A : ArtinianLocalAlgCat Λ k} (f : B ⟶ A)
-    (J : Ideal B.carrier) (hJ : J ≤ RingHom.ker f.hom.toRingHom) :
-    IsLocalHom (Ideal.Quotient.liftₐ J f.hom
-      fun element hElement ↦ RingHom.mem_ker.mp (hJ hElement) :
-        algebraHom (B.quotient J (hJ.trans (ker_le_maximal f))) A) := by
-  refine ⟨fun x hx ↦ ?_⟩
-  obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
-  exact (isUnit_of_map_unit f.hom x hx).map (Ideal.Quotient.mk J)
-
-/-- The induced quotient factor map respects the chosen residue identifications. -/
-theorem quotientFactor_residue_compat {B A : ArtinianLocalAlgCat Λ k} (f : B ⟶ A)
-    (J : Ideal B.carrier) (hJ : J ≤ RingHom.ker f.hom.toRingHom) :
-    residueCompat (A := B.quotient J (hJ.trans (ker_le_maximal f))) (B := A)
-      (Ideal.Quotient.liftₐ J f.hom fun element hElement ↦ RingHom.mem_ker.mp (hJ hElement))
-      (quotientFactor_isLocalHom f J hJ) =
-        residueIsoHom (B.quotient J (hJ.trans (ker_le_maximal f))) := by
-  apply AlgHom.ext
-  intro x
-  obtain ⟨x, rfl⟩ := residue_surjective x
-  obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
-  exact DFunLike.congr_fun (Hom.residue_compat f) (residue B.carrier x)
-
-/-- Factor a morphism through the quotient by an ideal contained in its kernel. -/
-noncomputable def quotientFactor {B A : ArtinianLocalAlgCat Λ k} (f : B ⟶ A)
-    (J : Ideal B.carrier) (hJ : J ≤ RingHom.ker f.hom.toRingHom) :
-    B.quotient J (hJ.trans (ker_le_maximal f)) ⟶ A :=
-  Hom.of (Ideal.Quotient.liftₐ J f.hom
-      fun element hElement ↦ RingHom.mem_ker.mp (hJ hElement))
-    (quotientFactor_isLocalHom f J hJ) (quotientFactor_residue_compat f J hJ)
-
-/-- The underlying algebra map of the categorical factor is the induced quotient map. -/
-theorem quotientFactor_hom {B A : ArtinianLocalAlgCat Λ k} (f : B ⟶ A)
-    (J : Ideal B.carrier) (hJ : J ≤ RingHom.ker f.hom.toRingHom) :
-    (quotientFactor f J hJ).hom =
-      Ideal.Quotient.liftₐ J f.hom fun element hElement ↦ RingHom.mem_ker.mp (hJ hElement) := rfl
-
-/-- The canonical projection followed by the quotient factor recovers the original morphism. -/
-theorem quotientFactor_comp_mk {B A : ArtinianLocalAlgCat Λ k} (f : B ⟶ A)
-    (J : Ideal B.carrier) (hJ : J ≤ RingHom.ker f.hom.toRingHom) :
-    quotientMk B J (hJ.trans (ker_le_maximal f)) ≫ quotientFactor f J hJ = f := by
-  have hom_ext {g h : Hom B A} (heq : g.hom = h.hom) : g = h := by
-    rcases g with ⟨g, hg, hresg⟩
-    rcases h with ⟨h, hh, hresh⟩
-    change g = h at heq
-    cases heq
-    rfl
-  apply hom_ext
-  exact Ideal.Quotient.liftₐ_comp J f.hom _
 
 end ArtinianLocalAlgCat

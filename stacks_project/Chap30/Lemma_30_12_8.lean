@@ -17,16 +17,4 @@ universe u
 extension-closed property of coherent `𝒪_X`-modules which descends from nonempty finite
 self-coproducts. If `P` admits a generic model on every irreducible closed support, then `P`
 holds for every coherent module on `X`. -/
-@[stacks 01YM] #check
-  (AlgebraicGeometry.Scheme.Modules.devissagePropertyHoldsOfIntegralClosedGenericModels :
-    ∀ {X : Scheme.{u}} [Nonempty X] [IsNoetherian X]
-      (P : X.Modules → Prop)
-      (h_shortExact : AlgebraicGeometry.Scheme.Modules.DevissageShortExactClosed P)
-      (h_coproduct :
-        AlgebraicGeometry.Scheme.Modules.DevissageDescendsFromFiniteCoproducts P)
-      (h_generic :
-        ∀ (Z₀ : TopologicalSpace.IrreducibleCloseds X) (ξ : X),
-          IsGenericPoint ξ (Z₀ : Set X) →
-            AlgebraicGeometry.Scheme.Modules.DevissageGenericModel Z₀ ξ P)
-      (ℱ : X.Modules) [ℱ.IsCoherent],
-      P ℱ)
+

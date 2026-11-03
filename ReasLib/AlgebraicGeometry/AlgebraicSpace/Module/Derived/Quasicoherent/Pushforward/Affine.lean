@@ -30,13 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
-/-- For an affine morphism of algebraic spaces, the K-injective right-derived
-quasi-coherent pushforward and restricted ambient derived pushforward agree after
-applying the canonical comparisons `DerivedCategory (QCoh _) ⥤ DerivedQCoh _`. -/
-theorem pushforwardComparison_isomorphic_of_affine {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Affine f] :
-    IsIsomorphic (QCoh.Derived.pushforward f ⋙ comparison Y)
-      (comparison X ⋙ pushforwardCohomologyIn f) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

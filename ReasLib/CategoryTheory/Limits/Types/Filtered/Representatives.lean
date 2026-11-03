@@ -27,16 +27,4 @@ namespace CategoryTheory.Limits.Types.FilteredColimit
 variable {J : Type v} [Category.{w} J] [IsFiltered J]
 variable {F : J ⥤ Type u} [HasColimit F]
 
-/-- Two stage representatives determine different colimit elements exactly when their images
-are different at every common successor. -/
-theorem colimit_ι_ne_iff {i j : J} (x : F.obj i) (y : F.obj j) :
-    colimit.ι F i x ≠ colimit.ι F j y ↔
-      ∀ (k : J) (f : i ⟶ k) (g : j ⟶ k), F.map f x ≠ F.map g y := sorry
-
-/-- For representatives from one stage, it suffices to test their images under each single
-outgoing morphism. -/
-theorem colimit_ι_ne_iff' {i : J} (x y : F.obj i) :
-    colimit.ι F i x ≠ colimit.ι F i y ↔
-      ∀ (j : J) (f : i ⟶ j), F.map f x ≠ F.map f y := sorry
-
 end CategoryTheory.Limits.Types.FilteredColimit

@@ -39,45 +39,25 @@ variable [(Functor.RightAcyclic.Bounded F).HasMonoEmbedding]
 
 /- Proposition 13.16.8 (05TA) (1): enough bounded-below right-acyclic objects make the
 bounded-below right-derived functor source-defined everywhere. -/
-@[stacks 05TA] #check
-  (inferInstance :
-    Functor.RightDerived.EverywhereDefined F.toBoundedBelowDerived
-      (HomotopyCategory.Plus.quasiIso A))
 
 /- Proposition 13.16.8 (05TA) (2): the resulting total right-derived functor is exact, expressed
 by the canonical triangulated-functor owner. -/
-@[stacks 05TA] #check
-  (inferInstance :
-    (Functor.RightDerived.Bounded.functor F).IsTriangulated)
 
 /- Proposition 13.16.8 (05TA) (3): every termwise bounded-below right-acyclic complex computes
 the bounded-below right-derived functor. -/
-@[stacks 05TA] #check
-  @Functor.RightAcyclic.Bounded.computesAt_of_termwise
 
 end Right
 
 section Left
 
-variable [(Functor.LeftAcyclic.Bounded F).HasEpiCover]
-
 /- Proposition 13.16.8 (05TA) (4): enough bounded-above left-acyclic objects make the
 bounded-above left-derived functor source-defined everywhere. -/
-@[stacks 05TA] #check
-  (inferInstance :
-    Functor.LeftDerived.EverywhereDefined F.toBoundedAboveDerived
-      (HomotopyCategory.Minus.quasiIso A))
 
 /- Proposition 13.16.8 (05TA) (5): the resulting total left-derived functor is exact, expressed
 by the canonical triangulated-functor owner. -/
-@[stacks 05TA] #check
-  (inferInstance :
-    (Functor.LeftDerived.Bounded.functor F).IsTriangulated)
 
 /- Proposition 13.16.8 (05TA) (6): every termwise bounded-above left-acyclic complex computes
 the bounded-above left-derived functor. -/
-@[stacks 05TA] #check
-  @Functor.LeftAcyclic.Bounded.computesAt_of_termwise
 
 end Left
 

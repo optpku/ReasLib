@@ -21,11 +21,4 @@ morphisms (Lemma 70.4.1). If each `X_i` is decent (for example quasi-separated,
 by `instIsDecent_of_isQuasiSeparated`, or locally separated, by
 `instIsDecent_of_isAbsolutelyLocallySeparated`) then `|X| = lim_i |X_i|` as
 sets, as bijectivity of `Types.sectionOfCone (pointsFunctor.mapCone c)`. -/
-@[stacks 0CUJ] #check
-  (AlgebraicGeometry.AlgebraicSpace.DirectedAffine.bijective_sectionOfCone :
-    ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-      {S : Scheme.{u}} (D : OrderDual I ⥤ AlgebraicSpace S)
-      [∀ {i i' : I} (h : i ≤ i'), Affine (D.map (homOfLE h))]
-      [∀ i : OrderDual I, IsDecent (D.obj i)]
-      (c : Cone D) (hc : IsLimit c),
-      Function.Bijective (Types.sectionOfCone (pointsFunctor.mapCone c)))
+

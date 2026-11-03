@@ -22,8 +22,4 @@ identities as the adjunction between canonical formal gluing and degree-zero sec
 
 /- Lemma 15.90.11 (Stacks 0H77): canonical formal gluing is left adjoint to degree-zero
 sections. -/
-@[stacks 0H77] #check
-  @LocalizedModule.Away.FormalGluing.h0Adjunction
 
-#check @LocalizedModule.Away.FormalGluing.h0AdjunctionUnit
-#check @LocalizedModule.Away.FormalGluing.h0CounitNatTrans

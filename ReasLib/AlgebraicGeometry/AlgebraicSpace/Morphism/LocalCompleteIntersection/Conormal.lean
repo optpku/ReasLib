@@ -27,13 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder
 
-/-- The conormal sheaf of any universal first-order thickening of a formally
-unramified local complete intersection morphism of algebraic spaces is finite
-locally free. -/
-theorem conormalSheaf_isFiniteLocallyFree {S : Scheme.{u}}
-    {X Y X' : AlgebraicSpace S} (i : X ⟶ X') (f : X' ⟶ Y)
-    [FormallyUnramified (i ≫ f)] [IsLocalCompleteIntersection (i ≫ f)]
-    [IsUniversalFirstOrder i f] : (Hom.conormalSheaf i).IsFiniteLocallyFree :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder

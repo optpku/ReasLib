@@ -21,11 +21,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Complexes
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- For a proper, flat morphism of finite presentation, the projection from relatively
-perfect complexes on scheme-valued fibres with vanishing negative fibre self-Ext is a
-stack in groupoids for the fppf topology. -/
-@[stacks 0DLH]
-instance instIsStackInGroupoids (f : X ⟶ B) [Proper f] [Flat f] [FinitePresentation f] :
-    IsStack.InGroupoids (Scheme.fppfTopology.over S) (p f) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Complexes

@@ -26,8 +26,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 variable (openImmersion : Spec (CommRingCat.of Λ) ⟶ S) [AlgebraicGeometry.IsOpenImmersion openImmersion]
 variable (kToS : Spec (CommRingCat.of k) ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType kToS]
 variable (h_factor : Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ openImmersion = kToS)
-variable (x0 : (p f).Fiber (Over.mk kToS))
 
-#check (AlgebraicGeometry.AlgebraicSpace.CohStack.predeformation f openImmersion kToS h_factor x0 :
-  AlgebraicGeometry.AlgebraicSpace.CohStack.Predeformation.Obj f openImmersion kToS h_factor x0 ⥤
-    ArtinianLocalAlgCat Λ k)

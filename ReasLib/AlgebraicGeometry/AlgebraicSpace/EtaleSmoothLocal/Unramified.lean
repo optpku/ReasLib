@@ -20,10 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Unramified morphisms of algebraic spaces are étale-smooth local on the
-source-and-target. -/
-instance Unramified.isEtaleSmoothLocalAtSourceAndTarget {S : Scheme.{u}} :
-    IsEtaleSmoothLocalAtSourceAndTarget (@Unramified S) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

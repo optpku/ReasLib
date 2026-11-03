@@ -37,17 +37,11 @@ variable (f : X ⟶ Y) (g : Y ⟶ B)
 scheme `S`, the canonical sequence
 `(Modules.pullback f).obj (relativeDifferentials g) ⟶ relativeDifferentials (f ≫ g) ⟶
 relativeDifferentials f ⟶ 0` is exact. -/
-@[stacks 05Z8] #check (AlgebraicGeometry.AlgebraicSpace.Hom.Differentials.Transitivity.exact_and_epi f g :
-  (complex f g).Exact ∧ Epi (projection f g))
 
 /- The reusable owner supplies the canonical short complex as concrete data. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.Differentials.Transitivity.complex f g : ShortComplex X.Modules)
 
 /- The left map is the comparison of the identity square on `B`. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.Differentials.Transitivity.baseChange f g :
-  (Modules.pullback f).obj (relativeDifferentials g) ⟶ relativeDifferentials (f ≫ g))
 
 /- The right map is identity-pullback transport of the comparison of the identity square
 on `X`. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.Differentials.Transitivity.projection f g :
-  relativeDifferentials (f ≫ g) ⟶ relativeDifferentials f)
+

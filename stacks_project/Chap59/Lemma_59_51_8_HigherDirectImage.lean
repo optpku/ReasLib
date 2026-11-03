@@ -56,30 +56,7 @@ variable [HasWeakSheafify cS.pt.smallEtaleTopology AddCommGrpCat.{u}]
 variable [HasSheafify cX.pt.smallEtaleTopology AddCommGrpCat.{u}]
 variable [HasWeakSheafify cX.pt.smallEtaleTopology AddCommGrpCat.{u}]
 variable [HasInjectiveResolutions (Sheaf cX.pt.smallEtaleTopology AddCommGrpCat.{u})]
-variable (F : AbelianSheafSystem DX) (p : ℕ)
-
-#check (AlgebraicGeometry.Scheme.Etale.higherDirectImage_pullbackDiagram DX DS g hg cS F p :
-  I ⥤ Sheaf cS.pt.smallEtaleTopology AddCommGrpCat.{u})
-
-variable [HasColimit (inverseImageDiagram DX cX F)]
-variable [HasColimit (higherDirectImage_pullbackDiagram DX DS g hg cS F p)]
-
-#check (AlgebraicGeometry.Scheme.Etale.higherDirectImage_pullbackStageMap
-  DX DS g cX cS gX hgX F p : ∀ i : I,
-    equalizer (HigherDirectImage.InverseSystem.diagonal DX DS g cS F p i)
-      (𝟙 (pullbackStageHigherDirectImage DX DS g cS F p i)) ⟶
-        schemeHigherDirectImage gX (colimitInverseImage DX cX F) p)
-
-#check (AlgebraicGeometry.Scheme.Etale.higherDirectImage_pullbackComparison
-  DX DS g hg cX cS gX hgX F p :
-    colimit (higherDirectImage_pullbackDiagram DX DS g hg cS F p) ⟶
-      schemeHigherDirectImage gX (colimitInverseImage DX cX F) p)
-
-#check (AlgebraicGeometry.Scheme.Etale.higherDirectImage_pullbackComparison_ι
-  DX DS g hg cX cS gX hgX F p : ∀ i : I,
-    colimit.ι (higherDirectImage_pullbackDiagram DX DS g hg cS F p) i ≫
-        higherDirectImage_pullbackComparison DX DS g hg cX cS gX hgX F p =
-      higherDirectImage_pullbackStageMap DX DS g cX cS gX hgX F p i)
+variable  (p : ℕ)
 
 end AlgebraicGeometry.Scheme.Etale
 

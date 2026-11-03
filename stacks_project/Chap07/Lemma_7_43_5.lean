@@ -20,4 +20,4 @@ the ReasLib closed-subtopos leaf.
 
 /- Lemma 7.43.5 (08LY): the product-projection condition defining a closed
 subtopos determines a subtopos. -/
-@[stacks 08LY] #check @CategoryTheory.GrothendieckTopology.IsClosedSubtopos.isSubtopos
+

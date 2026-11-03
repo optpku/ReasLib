@@ -39,37 +39,6 @@ variable {O : Sheaf J CommRingCat.{max u v}}
 
 namespace FullyFaithful
 
-/-- Computing self-Ext makes derived tensor fully faithful on all shifts of the canonical
-regular generator. -/
-@[stacks 09LZ "full faithfulness on regular shifts"]
-theorem regularShifts
-    (K : Complex (J := J) (O := O))
-    (h_ext : CochainComplex.Enriched.ComputesSelfExt K) :
-    @Functor.IsFullyFaithfulOnSelfShifts _ _ _ _ _ _
-      (tensorFunctor K) (tensorFunctor_commShift K)
-      (DifferentialGradedModule.Derived.regularObject (endDGA K)) := sorry
-
 end FullyFaithful
-
-/-- Lemma 22.35.6 (09LZ): if `K` is compact and its endomorphism Hom complex computes its
-self-Ext groups, then `- ⊗^L_(endDGA K) K` is fully faithful. -/
-@[stacks 09LZ "fully faithful derived tensor with a compact complex"]
-noncomputable def fullyFaithful
-    (K : Complex (J := J) (O := O))
-    (h_compact : IsCompactObject (DerivedCategory.Q.obj K))
-    (h_ext : CochainComplex.Enriched.ComputesSelfExt K) :
-    (tensorFunctor K).FullyFaithful :=
-  @Functor.FullyFaithful.ofCompactGenerator_of_bounds
-    (DifferentialGradedModule.Derived.Category (endDGA K))
-    (RingedSiteDerived.max J O) _ _ _ _ _ _ _ _ _ _ _ _
-    (tensorFunctor K) (representableFunctor K)
-    (tensorFunctor_commShift K) (tensorFunctor_isTriangulated K) _
-    (adjunction K)
-    (DifferentialGradedModule.Derived.regularObject (endDGA K))
-    (DifferentialGradedModule.Derived.regularObject_isLocalizingGenerator (endDGA K))
-    (DifferentialGradedModule.Derived.regularObject_shifts_isDetecting (endDGA K))
-    (DifferentialGradedModule.Derived.regularObject_isCompact (endDGA K))
-    (regularImage_isCompact K h_compact)
-    (FullyFaithful.regularShifts K h_ext)
 
 end SheafOfModules.RingedSite.TensorWithObject.Derived

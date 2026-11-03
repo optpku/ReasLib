@@ -20,6 +20,5 @@ on `X_étale`, the rule sending `V` in `Y_étale` to the subgroup of
 `(etaleDirectImage f).obj F` on `V`, identified with `F(X_V)`, consisting of
 sections whose étale support in `X_V` is proper over `V`, is an abelian subsheaf
 of `f_* F`. -/
-@[stacks 0F4X] #check (AlgebraicGeometry.Scheme.Etale.isSheaf_properSupportSubfunctor : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}), Presieve.IsSheaf Y.smallEtaleTopology (AlgebraicGeometry.Scheme.Etale.properSupportSubfunctor f F).toFunctor)
 
 end

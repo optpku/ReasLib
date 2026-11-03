@@ -35,25 +35,6 @@ variable [IsStrictHenselizationOf R S] [Field K]
 
 namespace ResidueField
 
-/-- Tag 04GP: the residue-field map of a strict henselization has separable
-closure target.  This is stated in the map-oriented language used by
-`RingHom.SeparableClosure.Realization`. -/
-@[stacks 04GP "strict-henselization residue field is a separable closure"]
-theorem map_isSepClosure :
-    RingHom.IsSepClosure (IsLocalRing.ResidueField.map (algebraMap R S)) := sorry
-
-/-- The residue field of a strict henselization realizes the relative
-separable closure of every map from the base residue field into a separably
-closed field.  The realization is asserted only existentially, because it is
-not canonical.  The tensor-product construction of Stacks Lemma 10.156.6 is
-one downstream use. -/
-@[stacks 04GP "residue-field model of a strict henselization"]
-theorem existsModel
-    [IsSepClosed K]
-    (baseMap : IsLocalRing.ResidueField R →+* K) :
-    ∃ model : IsLocalRing.ResidueField.LocalModel (K := K) (algebraMap R S),
-      model.residueMap = baseMap := sorry
-
 end ResidueField
 
 end

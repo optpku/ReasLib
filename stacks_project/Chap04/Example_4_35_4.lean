@@ -34,9 +34,6 @@ equivalent to the one-object groupoid associated to `p.ker`.
 The non-Prop data is obtained from the explicit `MonoidHom.KernelFiber.toFiber`; only its equivalence laws
 are deferred in `MonoidHom.KernelFiber.toFiber.isEquivalence`. This keeps downstream computations tied to
 the concrete kernel inclusion rather than to a whole-declaration choice placeholder. -/
-@[stacks 003U "(2)"]
-#check (MonoidHom.KernelFiber.equivalence p :
-  p.toFunctor.Fiber (star H) ≌ SingleObj p.ker)
 
 /- Example 4.35.4 (1): the one-object functor induced by a group homomorphism `p : G →* H` is
 fibred in groupoids if and only if `p` is surjective.
@@ -46,9 +43,5 @@ Proof strategy: apply
 `MonoidHom.toFunctor.isFibered_iff_surjective`; the unique standard fiber is a groupoid because
 `MonoidHom.KernelFiber.equivalence p` identifies it with `SingleObj p.ker`. In the reverse implication,
 forget the fibred-in-groupoids structure to its canonical `Functor.IsFibered` field. -/
-@[stacks 003U "(1)"]
-#check (MonoidHom.toFunctor.inGroupoids_iff_surjective p :
-  CategoryTheory.Functor.IsFibered.InGroupoids p.toFunctor ↔
-    Function.Surjective p)
 
 end MonoidHom

@@ -20,12 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- For an affine morphism of schemes, pushforward of a quasicoherent module commutes with
-tensoring by a quasicoherent module on the target. -/
-theorem affineProjectionFormula
-    {T S : Scheme.{u}} (h : T ⟶ S) [IsAffineHom h]
-    (G : T.Modules) (H : S.Modules) [G.IsQuasicoherent] [H.IsQuasicoherent] :
-    IsIsomorphic (((Scheme.Modules.pushforward h).obj G) ⊗ H)
-      ((Scheme.Modules.pushforward h).obj (G ⊗ (Scheme.Modules.pullback h).obj H)) := sorry
-
 end AlgebraicGeometry.Scheme.Modules

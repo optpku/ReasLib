@@ -16,14 +16,4 @@ public import Mathlib.RingTheory.Jacobson.Ring
 
 namespace MvPolynomial
 
-/-- A maximal ideal of a finite-variable polynomial ring over the integers contracts to a maximal ideal of the integers. -/
-@[instance]
-theorem isMaximal_under_int_of_isMaximal {n : ℕ} (p : Ideal (MvPolynomial (Fin n) ℤ)) [p.IsMaximal] :
-    (p.under ℤ).IsMaximal := sorry
-
-/-- The residue field of a maximal ideal of a finite-variable polynomial ring over the integers is finite. -/
-@[instance]
-theorem finite_residueField_of_isMaximal_int {n : ℕ} (p : Ideal (MvPolynomial (Fin n) ℤ)) [p.IsMaximal] :
-    Finite p.ResidueField := sorry
-
 end MvPolynomial

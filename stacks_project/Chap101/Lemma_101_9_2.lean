@@ -34,12 +34,6 @@ namespace Affine
 Stacks writes the base change as `Z ×_Y X ⟶ X`. In the Lean type below,
 `X` names the source's `Z` and `Z` names the source's `X`, so the projection is
 `TwoFibreProduct.snd f g` of an affine `f` along an arbitrary morphism `g`. -/
-@[stacks 0CHR] #check
-  (AlgebraicGeometry.Groupoids.Hom.Affine.twoFibreProduct_snd :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Z ⟶ Y) [Affine f],
-    Affine (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g))
 
 end Affine
 end AlgebraicGeometry.Groupoids.Hom

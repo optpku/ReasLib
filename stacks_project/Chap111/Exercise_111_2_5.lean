@@ -23,10 +23,5 @@ variable (f : ∀ i j, i ≤ j → A i →+* A j) [DirectedSystem A (f · · ·)
 commutative rings with colimit `Ring.DirectLimit A (f · · ·)`, and if
 `PrimeSpectrum.comap (f i j hij)` is surjective for all `i ≤ j`, then
 `PrimeSpectrum.comap (of A (f · · ·) i)` is surjective for every stage `i`. -/
-@[stacks 078M] #check (Ring.DirectLimit.comap_surjective :
-  ∀ (A : ι → Type v) [∀ i, CommRing (A i)]
-    (f : ∀ i j, i ≤ j → A i →+* A j) [DirectedSystem A (f · · ·)],
-    (∀ ⦃i j⦄ (hij : i ≤ j), Function.Surjective (PrimeSpectrum.comap (f i j hij))) →
-    ∀ i : ι, Function.Surjective (PrimeSpectrum.comap (of A (f · · ·) i)))
 
 end Ring.DirectLimit

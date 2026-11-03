@@ -31,12 +31,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 /- Lemma 70.13.3: Let `S` be a scheme. Let `f : Y ⟶ X` be a morphism of algebraic spaces
 over `S`. Assume `X` is Noetherian and `f` is of finite presentation. Then there exists a
 dense open `V ⊂ Y` and an immersion `V.X ⟶ AffineSpace (ULift (Fin n)) X` over `X`. -/
-@[stacks 088N] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_dense_open_immersion_to_affineSpace :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : Y ⟶ X)
-      [IsNoetherian X] [FinitePresentation f],
-    ∃ (V : OpenSubspace Y) (n : ℕ) (i : V.X ⟶ AffineSpace (ULift.{u} (Fin n)) X),
-      Dense (V.pointsSet : Set (Points Y)) ∧ IsImmersion i ∧
-        i ≫ AffineSpace.toBase (ULift.{u} (Fin n)) X = V.ι ≫ f)
 
 end AlgebraicGeometry.AlgebraicSpace

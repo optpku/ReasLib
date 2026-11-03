@@ -30,19 +30,6 @@ namespace BaseChange
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
-/-- Prime-power/scalar-image generation is preserved by tensor-product base change along an
-arbitrary ring homomorphism. -/
-theorem isGenerated
-    {p : ℕ} {R' : Type w} [CommRing R']
-    (f : R →+* S) (g : R →+* R') (hgen : IsGenerated f p) :
-    IsGenerated (f.baseChange g) p := sorry
-
-/-- Ambient-algebra specialization of `BaseChange.isGenerated`. -/
-theorem isGenerated_algebraMap
-    {p : ℕ} {R' : Type w} [CommRing R'] [Algebra R R']
-    (f : R →+* S) (hgen : IsGenerated f p) :
-    IsGenerated (f.baseChangeAlgebraMap (R' := R')) p := sorry
-
 end BaseChange
 
 end PowerGeneration

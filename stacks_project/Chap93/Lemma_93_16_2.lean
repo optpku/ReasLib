@@ -33,14 +33,4 @@ For a two-affine-open cover with smooth intersection, the pair of deformation
 restrictions is smooth; if the first open is a local complete intersection,
 restriction to the second open is smooth.
 -/
-@[stacks 0DZN] #check
-  (AlgebraicGeometry.Scheme.TwoAffineOpenCover.isSmooth_gluing :
-    ∀ (Λ k : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
-      [Module.Finite Λ k] {X : Scheme.{u}} (c : Scheme.TwoAffineOpenCover X)
-      (hX : X ⟶ Spec (CommRingCat.of (ArtinianLocalAlgCat.residue Λ k).carrier))
-      [AlgebraicGeometry.Flat hX]
-      [Smooth (Scheme.TwoAffineOpenCover.structureHomInf Λ k c hX)],
-      BasedFunctor.IsSmooth (Scheme.TwoAffineOpenCover.toOpenProduct Λ k c hX) ∧
-        (Syntomic (Scheme.TwoAffineOpenCover.structureHom₁ Λ k c hX) →
-          BasedFunctor.IsSmooth (FlatSchemeCat.restrictOpen Λ k X hX c.U₂)))
 

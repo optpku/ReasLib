@@ -62,36 +62,10 @@ abbrev quotientMap {K L : FilteredComplex A} (f : K ⟶ L) (p : ℤ) :
 theorem quotientFunctor_map {K L : FilteredComplex A} (f : K ⟶ L) (p : ℤ) :
     (quotientFunctor p).map f = K.quotientMap f p := rfl
 
-/-- The degreewise quotient projections commute with the differentials. -/
-@[reassoc, stacks 0BKI "naturality of the filtered-complex quotient projection"]
-theorem underlyingToQuotient_comm (K : FilteredComplex A) (p i j : ℤ)
-    (_ : (ComplexShape.up ℤ).Rel i j) :
-    cokernel.π ((K.X i).filtration.stage p).arrow ≫ (K.quotient p).d i j =
-      K.underlying.d i j ≫ cokernel.π ((K.X j).filtration.stage p).arrow := sorry
-
-/-- The canonical morphism from the underlying complex to the quotient `K / F^p K`. -/
-@[stacks 0BKI "underlying complex to filtration quotient"]
-noncomputable def underlyingToQuotient (K : FilteredComplex A) (p : ℤ) :
-    K.underlying ⟶ K.quotient p where
-  f n := cokernel.π ((K.X n).filtration.stage p).arrow
-  comm' := underlyingToQuotient_comm K p
-
 /-- The filtration subquotient complex `F^p K / F^q K` for `p ≤ q`. -/
 @[stacks 0BKI "filtered cochain-complex subquotient"]
 abbrev subquotient (K : FilteredComplex A) {p q : ℤ} (hpq : p ≤ q) :
     CochainComplex A ℤ :=
   HomologicalComplex.Filtered.Subquotient.complex K hpq
-
-/-- The map on filtration subquotient complexes induced by a filtered-complex morphism. -/
-@[stacks 0BKI "map of filtered cochain-complex subquotients"]
-abbrev subquotientMap {K L : FilteredComplex A} (f : K ⟶ L)
-    {p q : ℤ} (hpq : p ≤ q) : K.subquotient hpq ⟶ L.subquotient hpq :=
-  HomologicalComplex.Filtered.Subquotient.map f hpq
-
-/-- The functor taking a filtered cochain complex to a fixed filtration subquotient. -/
-@[stacks 0BKI "filtered cochain-complex subquotient functor"]
-abbrev subquotientFunctor {p q : ℤ} (hpq : p ≤ q) :
-    FilteredComplex A ⥤ CochainComplex A ℤ :=
-  HomologicalComplex.Filtered.Subquotient.functor hpq
 
 end CategoryTheory.FilteredComplex

@@ -28,9 +28,4 @@ namespace CategoryTheory.CohomologicalDeltaFunctor
 variable {A : Type uA} [Category.{vA} A] [Abelian A]
 variable {B : Type uB} [Category.{vB} B] [Abelian B]
 
-/-- The degree-zero branch of a cohomological delta functor preserves finite limits. -/
-@[stacks 010Q "degree-zero left exactness of a cohomological delta functor"]
-instance degreeZeroPreservesFiniteLimits (F : CohomologicalDeltaFunctor A B) :
-    PreservesFiniteLimits (F.F 0).obj := sorry
-
 end CategoryTheory.CohomologicalDeltaFunctor

@@ -55,19 +55,6 @@ noncomputable def compιIso (i : ℤ) :
 
 namespace functor
 
-/-- The underlying lifted bounded-above cohomology object is ordinary cohomology. -/
-@[simp, stacks 06UQ "bounded-above lifted cohomology object computation"]
-theorem obj_obj (i : ℤ) (X : DerivedCategory.Minus.CohomologyIn P) :
-    ((functor P i).obj X).obj =
-      (DerivedCategory.Minus.homologyFunctor A i).obj X.obj := sorry
-
-/-- The underlying lifted bounded-above cohomology map is the ordinary cohomology map. -/
-@[simp, stacks 06UQ "bounded-above lifted cohomology map computation"]
-theorem map_hom (i : ℤ) {X Y : DerivedCategory.Minus.CohomologyIn P}
-    (f : X ⟶ Y) :
-    ((functor P i).map f).hom =
-      (DerivedCategory.Minus.homologyFunctor A i).map f.hom := sorry
-
 end functor
 
 /-- The canonical shift sequence on lifted degree-zero bounded-above cohomology. -/
@@ -79,8 +66,6 @@ noncomputable instance shiftSequence [P.IsClosedUnderIsomorphisms] :
 section
 
 variable [IsWeakSerreClass P] (i : ℤ)
-
-#synth (functor P i).IsHomological
 
 end
 

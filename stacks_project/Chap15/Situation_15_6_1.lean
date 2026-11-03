@@ -31,8 +31,3 @@ fiber-product ring. -/
 @[stacks 08KH "second projection"]
 #check @SurjectiveRingPullbackSituation.bprimeToAprime
 
-@[stacks 08KH "commutativity"]
-#check @SurjectiveRingPullbackSituation.comm
-
-@[stacks 08KH "pullback square"]
-#check @SurjectiveRingPullbackSituation.isPullback

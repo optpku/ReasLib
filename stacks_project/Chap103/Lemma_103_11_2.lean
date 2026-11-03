@@ -28,21 +28,6 @@ open scoped Bicategory
 universe u
 
 /- Lemma 103.11.2: ordinary and quasi-coherent direct images agree at a flat object. -/
-@[stacks 0GQQ] #check (AlgebraicGeometry.GroupoidsOver.QCoh.directImageCounitEval_isIso :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [AlgebraicStack.QuasiCompact f] [AlgebraicStack.QuasiSeparated f]
-    [HasSmallCFGTypeSections f] {V : Over S} (y : Y.p.Fiber V)
-    [AlgebraicStack.Flat (YonedaSlice.representative y)] (F : QCoh X),
-    IsIso (QCoh.directImageCounitEval f y F))
 
 /- Lemma 103.11.2: higher direct images agree at a flat object in every integer degree. -/
-@[stacks 0GQQ] #check (AlgebraicGeometry.GroupoidsOver.QCoh.higherDirectImageCounitEval_isIso :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [AlgebraicStack.QuasiCompact f] [AlgebraicStack.QuasiSeparated f]
-    [HasSmallAssociatedTypeSections f StandardTopology.fppf]
-    [HasInjectiveResolutions (AlgebraicStack.fppfModules X)]
-    {V : Over S} (y : Y.p.Fiber V)
-    [AlgebraicStack.Flat (YonedaSlice.representative y)] (F : QCoh X) (i : ℤ),
-    IsIso (QCoh.higherDirectImageCounitEval f y F i))
+

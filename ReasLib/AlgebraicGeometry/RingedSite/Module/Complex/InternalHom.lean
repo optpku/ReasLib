@@ -170,7 +170,6 @@ private lemma homComplexPrecomp_quasiIso {F G : CochainComplex A ℤ} (f : F ⟶
 
 end FlatTests
 
-
 section CochainTests
 
 variable {A : Type*} [Category* A] [Abelian A]
@@ -350,99 +349,5 @@ variable [J.HasSheafCompose (forget₂ CommRingCat.{max u v} RingCat.{max u v})]
 variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {O : Sheaf J CommRingCat.{max u v}}
-
-/-- The actual product-valued cochain internal-Hom bifunctor on module sheaves. -/
-def strictInternalHom :
-    (CochainComplex (ringedSiteModuleCategory J O) ℤ)ᵒᵖ ⥤
-      CochainComplex (ringedSiteModuleCategory J O) ℤ ⥤
-        CochainComplex (ringedSiteModuleCategory J O) ℤ := by
-  let tensorExists : ∀ X Y : GradedObject ℤ (ringedSiteModuleCategory J O),
-      GradedObject.HasTensor X Y :=
-    fun _ _ _ ↦ HasColimitsOfShape.has_colimit _
-  let goodLeft : ∀ X Y Z : GradedObject ℤ (ringedSiteModuleCategory J O),
-      GradedObject.HasGoodTensor₁₂Tensor X Y Z :=
-    fun _ _ _ _ _ ↦ PreservesColimitsOfShape.preservesColimit
-  let goodRight : ∀ X Y Z : GradedObject ℤ (ringedSiteModuleCategory J O),
-      GradedObject.HasGoodTensorTensor₂₃ X Y Z :=
-    fun _ _ _ _ _ ↦ PreservesColimitsOfShape.preservesColimit
-  let tensorExt : ∀ X Y Z W : GradedObject ℤ (ringedSiteModuleCategory J O),
-      GradedObject.HasTensor₄ObjExt X Y Z W :=
-    fun _ _ _ _ _ _ ↦ PreservesColimitsOfShape.preservesColimit
-  let preservesLeft : ∀ X, PreservesColimit (Functor.empty.{0} (ringedSiteModuleCategory J O))
-      ((curriedTensor (ringedSiteModuleCategory J O)).obj X) :=
-    fun _ ↦ PreservesColimitsOfShape.preservesColimit
-  let preservesRight : ∀ X, PreservesColimit (Functor.empty.{0} (ringedSiteModuleCategory J O))
-      ((curriedTensor (ringedSiteModuleCategory J O)).flip.obj X) :=
-    fun _ ↦ PreservesColimitsOfShape.preservesColimit
-  let closed := @CochainComplex.InternalHom.monoidalClosed
-    (ringedSiteModuleCategory J O)
-    inferInstance inferInstance inferInstance inferInstance inferInstance
-    inferInstance inferInstance tensorExists goodLeft goodRight tensorExt
-    preservesLeft preservesRight
-  exact @MonoidalClosed.internalHom _ inferInstance _ closed
-
-set_option maxHeartbeats 2000000 in
-/-- Precomposition by a quasi-isomorphism induces a quasi-isomorphism of strict
-internal-Hom complexes when the target is K-injective. -/
-theorem strictInternalHom_quasiIso_precomp
-    {F G : CochainComplex (ringedSiteModuleCategory.{u, v, max u v, max u v} J O) ℤ}
-    (f : F ⟶ G) (hf : QuasiIso f)
-    (I : CochainComplex (ringedSiteModuleCategory.{u, v, max u v, max u v} J O) ℤ) [I.IsKInjective] :
-    QuasiIso ((strictInternalHom.map f.op).app I) := by
-  -- Local instance justification (defeq pin): Select the identical tensor-colimit certificate used in strictInternalHom so that its adjunction computes definitionally.
-  letI tensorExists : ∀ X Y : GradedObject ℤ (ringedSiteModuleCategory J O),
-      GradedObject.HasTensor X Y :=
-    fun _ _ _ ↦ HasColimitsOfShape.has_colimit _
-  -- Local instance justification (defeq pin): Select the same left iterated-tensor certificate as strictInternalHom for its explicit closed structure.
-  letI goodLeft : ∀ X Y Z : GradedObject ℤ (ringedSiteModuleCategory J O),
-      GradedObject.HasGoodTensor₁₂Tensor X Y Z :=
-    fun _ _ _ _ _ ↦ PreservesColimitsOfShape.preservesColimit
-  -- Local instance justification (defeq pin): Select the same right iterated-tensor certificate as strictInternalHom for its explicit closed structure.
-  letI goodRight : ∀ X Y Z : GradedObject ℤ (ringedSiteModuleCategory J O),
-      GradedObject.HasGoodTensorTensor₂₃ X Y Z :=
-    fun _ _ _ _ _ ↦ PreservesColimitsOfShape.preservesColimit
-  -- Local instance justification (defeq pin): Select the same fourfold tensor-extensionality certificate as strictInternalHom for its explicit closed structure.
-  letI tensorExt : ∀ X Y Z W : GradedObject ℤ (ringedSiteModuleCategory J O),
-      GradedObject.HasTensor₄ObjExt X Y Z W :=
-    fun _ _ _ _ _ _ ↦ PreservesColimitsOfShape.preservesColimit
-  -- Local instance justification (defeq pin): Select the same left-tensor empty-colimit certificate as strictInternalHom for its explicit closed structure.
-  letI preservesLeft : ∀ X, PreservesColimit (Functor.empty.{0} (ringedSiteModuleCategory J O))
-      ((curriedTensor (ringedSiteModuleCategory J O)).obj X) :=
-    fun _ ↦ PreservesColimitsOfShape.preservesColimit
-  -- Local instance justification (defeq pin): Select the same right-tensor empty-colimit certificate as strictInternalHom for its explicit closed structure.
-  letI preservesRight : ∀ X, PreservesColimit (Functor.empty.{0} (ringedSiteModuleCategory J O))
-      ((curriedTensor (ringedSiteModuleCategory J O)).flip.obj X) :=
-    fun _ ↦ PreservesColimitsOfShape.preservesColimit
-  -- Local instance justification (defeq pin): Native precomposition and uncurrying must compute with exactly the explicit signed closed structure defining strictInternalHom.
-  letI closed := @CochainComplex.InternalHom.monoidalClosed
-    (ringedSiteModuleCategory J O)
-    inferInstance inferInstance inferInstance inferInstance inferInstance
-    inferInstance inferInstance tensorExists goodLeft goodRight tensorExt
-    preservesLeft preservesRight
-  -- Local instance justification (proof-local temporary data): The canonical direct-sum slice adjunctions are supplied only to invoke the flat-presentation construction.
-  haveI : SheafOfModules.Localization.HasLowerShriek.{max u v} (ringSheaf J O) :=
-    { isRightAdjoint U :=
-        (SheafOfModules.Localization.lowerShriekDirectSumAdjunction (ringSheaf J O) U).isRightAdjoint }
-  change QuasiIso ((MonoidalClosed.pre f).app I)
-  have hu (X Z Y : CochainComplex (ringedSiteModuleCategory J O) ℤ)
-      (g : Z ⟶ CochainComplex.InternalHom.obj X Y) :
-      MonoidalClosed.uncurry g = CochainComplex.InternalHom.uncurry g := by
-    change ((Adjunction.mkOfHomEquiv
-      (CochainComplex.InternalHom.coreHomEquiv X)).homEquiv Z Y).symm g = _
-    rw [Adjunction.mkOfHomEquiv_homEquiv]
-    rfl
-  have he : (MonoidalClosed.pre f).app I = canonicalPrecomp f I := by
-    apply MonoidalClosed.uncurry_injective
-    rw [MonoidalClosed.uncurry_pre]
-    rw [hu, ← MonoidalClosed.uncurry_id_eq_ev, hu]
-    change _ = CochainComplex.InternalHom.uncurry
-      (CochainComplex.InternalHom.curry
-        (HomologicalComplex.tensorHom f (𝟙 (CochainComplex.InternalHom.obj G I)) ≫
-          CochainComplex.InternalHom.uncurry (𝟙 (CochainComplex.InternalHom.obj G I))))
-    exact ((CochainComplex.InternalHom.homEquiv F
-      (CochainComplex.InternalHom.obj G I) I).left_inv _).symm
-  rw [he]
-  exact canonicalPrecomp_quasiIso
-    (fun M ↦ SheafOfModules.RingedSite.FreeFlatCover.presentation M) f hf I
 
 end RingedSite.Hom.ModuleDerived.InternalHom

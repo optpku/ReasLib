@@ -20,9 +20,6 @@ categorical colimit are owned by ReasLib/Mathlib.
 @stack 00D6
 -/
 
-@[stacks 00D6 "direct-limit eventual equality"]
-#check @DirectLimit.Module.of_eq_iff
-
 @[stacks 00D6 "direct-limit quotient comparison"]
 #check @Module.DirectLimit.linearEquiv
 
@@ -38,5 +35,3 @@ categorical colimit are owned by ReasLib/Mathlib.
 @[stacks 00D6 "direct-limit colimit comparison"]
 #check @ModuleCat.directLimitColimitIso
 
-@[stacks 00D6 "direct-limit colimit comparison leg"]
-#check @ModuleCat.directLimitColimitIso_ι

@@ -21,8 +21,6 @@ weakly etale maps under composition.
 @[expose] public section
 
 /- Lemma 15.105.9 (1): flat tensor-square multiplication maps compose in an algebra tower. -/
-@[stacks 092J "Lemma 15.105.9 (1)"]
-#check @Algebra.TensorSquare.flat_comp
 
 /- Lemma 15.105.9 (2): weakly etale maps are stable under composition. -/
 @[stacks 092J "Lemma 15.105.9 (2)"]

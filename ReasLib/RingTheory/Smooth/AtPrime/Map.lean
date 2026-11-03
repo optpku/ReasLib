@@ -32,10 +32,4 @@ principal-open neighbourhood of that prime. -/
 def SmoothAtPrime (f : R →+* S) (q : PrimeSpectrum S) : Prop :=
   AtPrime (fun g ↦ g.Smooth) f q
 
-/-- The map-level pointwise predicate agrees with the algebra-level predicate
-for the algebra structure induced by an algebra map. -/
-@[stacks 00TB "smoothness at a prime for an algebra map"]
-theorem smoothAtPrime_algebraMap [Algebra R S] (q : PrimeSpectrum S) :
-    SmoothAtPrime (algebraMap R S) q ↔ Algebra.SmoothAtPrime R S q := sorry
-
 end RingHom

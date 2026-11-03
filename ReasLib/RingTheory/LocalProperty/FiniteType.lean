@@ -23,9 +23,4 @@ universe u
 
 namespace Algebra.FiniteType
 
-/-- Being of finite type over `ℤ` is local for finite principal-open covers. -/
-@[instance]
-theorem int_ringPropertyIsLocal :
-    RingPropertyIsLocal (fun A : CommRingCat.{u} ↦ Algebra.FiniteType ℤ A) := sorry
-
 end Algebra.FiniteType

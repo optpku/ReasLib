@@ -31,13 +31,6 @@ namespace AlgebraicGeometry.RingedSpace.CochainComplex.IsKFlat
 
 variable {X : RingedSpace.{u}}
 
-/-- Lemma 20.26.10 (06YE): sequential colimits of K-flat complexes of `𝒪_X`-modules are K-flat. -/
-@[stacks 06YE "sequential colimits preserve K-flatness"]
-theorem sequentialColimit
-    (F : ℕ ⥤ CochainComplex (Modules X) ℤ)
-    (hF : ∀ i, (F.obj i).IsKFlat) :
-    (colimit F).IsKFlat := sorry
-
 end AlgebraicGeometry.RingedSpace.CochainComplex.IsKFlat
 
 end

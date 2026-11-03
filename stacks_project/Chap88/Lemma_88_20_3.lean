@@ -17,8 +17,4 @@ universe u
 
 /- Lemma 88.20.3: A rig-étale morphism of locally Noetherian formal algebraic
 spaces is locally of finite type. -/
-@[stacks 0AQN] #check (AlgebraicGeometry.FormalAlgebraicSpace.RigEtale.toLocallyOfFiniteType :
-    ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    (f : X ⟶ Y) [RigEtale f], LocallyOfFiniteType f)
+

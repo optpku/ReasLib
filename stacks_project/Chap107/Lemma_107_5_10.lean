@@ -32,12 +32,5 @@ namespace AlgebraicGeometry.AlgebraicStack
 algebraic stacks, and if `u ∈ |U|` has image `x ∈ |X|`, then
 `dimensionAt u = dimensionAt x + relativeDimensionAt f u`, where
 `relativeDimensionAt` is the relative dimension of Definition 107.5.7. -/
-@[stacks 0DRP] #check
-  (AlgebraicGeometry.AlgebraicStack.dimensionAt_eq_image_add_relativeDimensionAt :
-    ∀ {S : Scheme.{u}} {U X : GroupoidsOver S}
-      [AlgebraicStack U] [AlgebraicStack X]
-      [IsLocallyNoetherian U] [IsLocallyNoetherian X]
-      (f : U ⟶ X) [Smooth f] (u : Points U),
-      dimensionAt u = dimensionAt (Points.map f u) + relativeDimensionAt f u)
 
 end AlgebraicGeometry.AlgebraicStack

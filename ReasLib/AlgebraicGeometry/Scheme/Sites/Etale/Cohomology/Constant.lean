@@ -36,19 +36,6 @@ abbrev constantZModCohomology (X : Scheme.{u}) (n q : ℕ)
   (Sheaf.functorH X.smallEtaleTopology q).obj
     (constantZModSheaf.{u + 1, u, u + 1} X.smallEtaleTopology n)
 
-/-- A scheme morphism induces canonical pullback on small étale cohomology
-with constant cyclic coefficients. -/
-def constantZModCohomologyPullback {S T : Scheme.{u}} (f : T ⟶ S) (n q : ℕ)
-    [HasSheafify S.smallEtaleTopology AddCommGrpCat.{u + 1}]
-    [HasSheafify T.smallEtaleTopology AddCommGrpCat.{u + 1}]
-    [HasExt.{u + 1} (Sheaf S.smallEtaleTopology AddCommGrpCat.{u + 1})]
-    [HasExt.{u + 1} (Sheaf T.smallEtaleTopology AddCommGrpCat.{u + 1})] :
-    constantZModCohomology S n q ⟶ constantZModCohomology T n q :=
-  (smallEtalePullback f).constantCohomologyPullback.{u + 1, u, u + 1, u + 1}
-    S.smallEtaleTopology T.smallEtaleTopology terminalIsTerminal
-    (terminalIsTerminal.isTerminalObj (smallEtalePullback f) (⊤_ S.Etale))
-    (AddCommGrpCat.of (ULift.{u + 1} (ZMod n))) q
-
 end Etale.Small
 
 end AlgebraicGeometry.Scheme

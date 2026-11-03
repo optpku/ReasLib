@@ -50,43 +50,6 @@ def IsOpenCover
     ∀ i j : 𝒰.I₀,
       (((𝒰.f i).opensRange ⊓ (𝒰.f j).opensRange : X.Opens) : Set X).Nonempty
 
-/-- Geometric irreducibility is equivalent to geometric irreducibility of every nonempty affine
-open's section ring. -/
-@[stacks 038G]
-theorem iff_forall_nonempty_affineOpen_sections
-    :
-    GeometricallyIrreducible f ↔
-      ∀ U : X.affineOpens,
-        (U : Set X).Nonempty →
-          sections f (U : X.Opens) := sorry
-
-/-- Geometric irreducibility is equivalent to irreducibility together with an affine open cover
-whose section rings are geometrically irreducible. -/
-@[stacks 038G]
-theorem iff_irreducibleSpace_and_exists_affineOpenCover
-    :
-    GeometricallyIrreducible f ↔
-      IrreducibleSpace X ∧
-        ∃ 𝒰 : X.AffineOpenCover,
-          ∀ i : 𝒰.I₀,
-            sections f (𝒰.f i).opensRange := sorry
-
-/-- Geometric irreducibility is equivalent to a nonempty open cover by geometrically irreducible
-open subschemes with nonempty pairwise intersections. -/
-@[stacks 038G]
-theorem iff_exists_openCover
-    :
-    GeometricallyIrreducible f ↔
-      ∃ 𝒰 : Scheme.OpenCover.{u} X,
-        Nonempty 𝒰.I₀ ∧ IsOpenCover f 𝒰 := sorry
-
-/-- A nonempty open subscheme of a geometrically irreducible scheme over a field is geometrically
-irreducible over the same field. -/
-@[stacks 038G]
-theorem of_nonempty_open
-    (hf : GeometricallyIrreducible f) (U : X.Opens) (hU : (U : Set X).Nonempty) :
-    GeometricallyIrreducible (U.ι ≫ f) := sorry
-
 end
 
 end GeometricallyIrreducible

@@ -48,18 +48,4 @@ namespace AlgebraicGeometry.AlgebraicSpace
             SemiRepresentableFamily.Over.Refines (ofStandardFpqcCover 𝒰)
               { index := ι, obj := pullbackFamily family h })
 
-#check (AlgebraicGeometry.AlgebraicSpace.FpqcCovering.exists_indices :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {ι : Type v}
-    {family : ι → Over X} (hfam : FpqcCovering family) {Z : Over S}
-    (hZ : IsAffine Z.left) (h : ofOver Z ⟶ X),
-    ∃ (𝒰 : StandardFpqcCover Z.left) (α : Fin 𝒰.n → ι)
-      (φ : ∀ j, ofOver (Over.mk (𝒰.map j ≫ Z.hom)) ⟶ (family (α j)).left),
-      ∀ j, φ j ≫ (family (α j)).hom = ofStandardFpqcCoverMap 𝒰 j ≫ h)
-
-#check (AlgebraicGeometry.AlgebraicSpace.fpqcCovering_ofOver_iff :
-  ∀ {S : Scheme.{u}} {T : Over S} {ι : Type v}
-    (U : ι → Over S) (f : ∀ i, U i ⟶ T),
-    FpqcCovering (fun i ↦ Over.mk (ofOverMap (f i))) ↔
-      Scheme.FpqcCovering (fun i ↦ Over.mk (f i).left))
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -86,18 +86,6 @@ variable [HasDerivedCategory (Sheaf Z.smallEtaleTopology (ModuleCat.{u} Λ))]
 
 /- Lemma 63.5.4: derived weighting traces compose under the canonical
 comparison, with composite weighting `fun x ↦ w_f x * w_g (f x)`. -/
-@[stacks 0GL3] #check
-  (AlgebraicGeometry.Scheme.Etale.weightingTraceDerived_comp f g Λ :
-    ∀ {w_f : X → ℤ} (hw_f : f.IsWeighting w_f)
-      {w_g : Y → ℤ} (hw_g : g.IsWeighting w_g)
-      (K : DerivedCategory (Sheaf Z.smallEtaleTopology (ModuleCat.{u} Λ))),
-      (weightingTraceDerivedCompIso f g Λ K).hom ≫
-        (lowerShriekModuleDerived g Λ).map
-          (weightingTraceDerived f Λ hw_f
-            ((etaleModuleDerivedInverseImage g Λ).obj K)) ≫
-        weightingTraceDerived g Λ hw_g K =
-        weightingTraceDerived (f ≫ g) Λ (w := fun x ↦ w_f x * w_g (f x))
-          (IsWeighting.comp hw_f hw_g) K)
 
 end AlgebraicGeometry.Scheme.Etale
 

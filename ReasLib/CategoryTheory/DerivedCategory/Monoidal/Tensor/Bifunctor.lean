@@ -43,14 +43,6 @@ abbrev qis : MorphismProperty
   (HomotopyCategory.quasiIso C (up ℤ)).prod
     (HomotopyCategory.quasiIso C (up ℤ))
 
-/-- Membership in the product denominator property is componentwise quasi-isomorphism. -/
-@[simp, stacks 064M "componentwise two-variable derived-tensor denominator"]
-theorem qis_iff {X Y : HomotopyCategory C (up ℤ) × HomotopyCategory C (up ℤ)}
-    (f : X ⟶ Y) :
-    qis f ↔
-      HomotopyCategory.quasiIso C (up ℤ) f.1 ∧
-        HomotopyCategory.quasiIso C (up ℤ) f.2 := sorry
-
 variable [HasDerivedCategory.{w} C]
 
 /-- The product localization is kept separate from the derived bifunctor so model comparisons can
@@ -103,21 +95,6 @@ noncomputable def sourceFunctorIsoApp
     (X : HomotopyCategory C (up ℤ) × HomotopyCategory C (up ℤ)) :
     tensorSource.obj X ≅ (sourceFunctor (C := C)).obj X :=
   eqToIso (by rfl)
-
-/-- `064M:` Naturality of the identity comparison between the two localized tensor source presentations. -/
-@[stacks 064M "localized tensor source comparison naturality"]
-theorem sourceFunctorIso_naturality
-    {X Y : HomotopyCategory C (up ℤ) × HomotopyCategory C (up ℤ)}
-    (f : X ⟶ Y) :
-    tensorSource.map f ≫ (sourceFunctorIsoApp Y).hom =
-      (sourceFunctorIsoApp X).hom ≫ (sourceFunctor (C := C)).map f := sorry
-
-/-- `064M:` The canonical natural isomorphism from the localized tensor source presentation to the
-uncurried source owner used by the two-variable derived tensor. -/
-@[stacks 064M "localized tensor source comparison"]
-noncomputable def sourceFunctorIso :
-    tensorSource ≅ sourceFunctor (C := C) :=
-  NatIso.ofComponents sourceFunctorIsoApp sourceFunctorIso_naturality
 
 /-- The existence gate is the canonical Mathlib left-derived-functor class for the product
 localization.  The short name keeps tensor statements readable without introducing a parallel
@@ -207,43 +184,6 @@ noncomputable def counitAppOfQ (K L : CochainComplex C ℤ) [Has (C := C)] :
         ((DerivedCategory.quotientCompQhIso C).inv.app L)) ≫
     counitAppOfComplex K L
 
-/-- The `Q`-presented counit is the homotopy-presented counit transported along the canonical
-comparison `Qh (quotient K) ≅ Q K` in each input. -/
-@[simp, reassoc (attr := simp), stacks 064M "localized complex counit factorization"]
-theorem counitAppOfQ_fac (K L : CochainComplex C ℤ) [Has (C := C)] :
-    counitAppOfQ K L =
-      (functor (C := C)).map
-          (Prod.mkHom
-            ((DerivedCategory.quotientCompQhIso C).inv.app K)
-            ((DerivedCategory.quotientCompQhIso C).inv.app L)) ≫
-        counitAppOfComplex K L := sorry
-
-/-- Transporting the inputs from `Q` to `Qh ∘ quotient` does not change whether the
-complex-level derived-tensor counit is invertible. -/
-@[simp, stacks 064M "localized complex counit invertibility transport"]
-theorem counitAppOfQ_isIso_iff (K L : CochainComplex C ℤ) [Has (C := C)] :
-    IsIso (counitAppOfQ K L) ↔ IsIso (counitAppOfComplex K L) := sorry
-
-/-- The complex-level counit is the homotopy-level counit followed by the canonical
-identification of its source-functor value with the ordinary tensor complex. -/
-@[simp, reassoc (attr := simp), stacks 064M "complex-level counit factorization"]
-theorem counitAppOfComplex_fac (K L : CochainComplex C ℤ) [Has (C := C)] :
-    counitAppOfComplex K L =
-      counitApp
-          ((HomotopyCategory.quotient C (up ℤ)).obj K)
-          ((HomotopyCategory.quotient C (up ℤ)).obj L) ≫
-        (sourceFunctorObjIso K L).hom := sorry
-
-/-- Invertibility of the complex-level counit is equivalent to invertibility of the
-underlying homotopy-level counit component. -/
-@[simp, stacks 064M "complex-level counit invertibility transport"]
-theorem counitAppOfComplex_isIso_iff (K L : CochainComplex C ℤ) [Has (C := C)] :
-    IsIso (counitAppOfComplex K L) ↔
-      IsIso
-        (counitApp
-          ((HomotopyCategory.quotient C (up ℤ)).obj K)
-          ((HomotopyCategory.quotient C (up ℤ)).obj L)) := sorry
-
 /-- Transport the canonical derived-tensor counit to an isomorphic two-variable model. -/
 noncomputable def counitOfIso [Has (C := C)]
     (T : DerivedCategory C × DerivedCategory C ⥤ DerivedCategory C)
@@ -260,13 +200,5 @@ noncomputable abbrev modelIso [Has (C := C)]
     functor (C := C) ≅ T :=
   T.leftDerivedUnique (functor (C := C))
     (counit (C := C)) ε (qis (C := C))
-
-/-- The counit transported along the canonical model isomorphism is the supplied model
-counit. -/
-theorem counitOfIso_modelIso [Has (C := C)]
-    (T : DerivedCategory C × DerivedCategory C ⥤ DerivedCategory C)
-    (ε : localization (C := C) ⋙ T ⟶ sourceFunctor (C := C))
-    [T.IsLeftDerivedFunctor ε (qis (C := C))] :
-    counitOfIso T (modelIso T ε) = ε := sorry
 
 end CategoryTheory.DerivedCategory.DerivedTensor.Bifunctor

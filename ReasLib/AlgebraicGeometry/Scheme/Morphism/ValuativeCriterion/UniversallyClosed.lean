@@ -26,10 +26,4 @@ namespace AlgebraicGeometry
 
 variable {X Y : Scheme.{u}}
 
-/-- A universally closed morphism satisfies the existence part of the valuative criterion. -/
-@[stacks 01KF "universally closed implies valuative existence"]
-theorem UniversallyClosed.valuativeCriterion
-    (f : X ⟶ Y) [UniversallyClosed f] :
-    ValuativeCriterion.Existence f := sorry
-
 end AlgebraicGeometry

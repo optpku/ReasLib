@@ -25,10 +25,8 @@ open SheafOfModules.RingedSite.DifferentialGradedModule
 
 /- Remark 24.25.3 (0FSQ): an arbitrary short exact sequence of DG modules becomes a short exact
 sequence of enriched Hom complexes after precomposition into a graded-injective target. -/
-@[stacks 0FSQ] #check @HomComplex.precomp_shortExact
 
 /- The reusable owner exposes the actual contravariant Hom-complex short complex. -/
-#check @HomComplex.precompShortComplex
 
 /- Its connecting morphism and exactness clauses are the standard Mathlib homology-sequence
 operations; no chapter-owned long-exact package is introduced. -/

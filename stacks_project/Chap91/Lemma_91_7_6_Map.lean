@@ -33,20 +33,4 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace.Thickening
 
-#check (AlgebraicGeometry.RingedSpace.Thickening.extOne_map :
-  ∀ {S X Y : RingedSpace.{u}} {f : X ⟶ S} {g : Y ⟶ X}
-    {F : X.Modules} {G : Y.Modules},
-    ((g^*).obj F ⟶ G) →
-    Ext⁽(1 : ℤ)⁾((moduleQ X).obj NL[f],
-      (moduleQ X).obj ((CochainComplex.singleFunctor X.Modules 0).obj F)) →
-    Ext⁽(1 : ℤ)⁾((modulePullbackDerived g).obj ((moduleQ X).obj NL[f]),
-      (moduleQ Y).obj ((CochainComplex.singleFunctor Y.Modules 0).obj G)))
-
-#check (AlgebraicGeometry.RingedSpace.Thickening.extOne_comap :
-  ∀ {S X Y : RingedSpace.{u}} {G : Y.Modules} (f : X ⟶ S) (g : Y ⟶ X),
-    Ext⁽(1 : ℤ)⁾((moduleQ Y).obj NL[g ≫ f],
-      (moduleQ Y).obj ((CochainComplex.singleFunctor Y.Modules 0).obj G)) →
-    Ext⁽(1 : ℤ)⁾((modulePullbackDerived g).obj ((moduleQ X).obj NL[f]),
-      (moduleQ Y).obj ((CochainComplex.singleFunctor Y.Modules 0).obj G)))
-
 end AlgebraicGeometry.RingedSpace.Thickening

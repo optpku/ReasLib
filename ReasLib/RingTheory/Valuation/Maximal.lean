@@ -29,10 +29,5 @@ namespace ValuationRing
 
 /- Definition 10.50.1 (Tag 00I9): a local domain is a valuation ring exactly
 when its image in its fraction field is maximal for the domination order. -/
-@[stacks 00I9]
-theorem iff_isMax_range_fractionRing
-    {A : Type u} [CommRing A] [IsDomain A] [IsLocalRing A] :
-    ValuationRing A ↔
-      IsMax (LocalSubring.range (algebraMap A (FractionRing A))) := sorry
 
 end ValuationRing

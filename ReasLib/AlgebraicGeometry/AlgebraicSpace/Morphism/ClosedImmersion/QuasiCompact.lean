@@ -21,14 +21,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-/-- A closed immersion of algebraic spaces is quasi-compact. -/
-@[instance]
-theorem AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion.quasiCompact {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsClosedImmersion f] : QuasiCompact f :=
-  sorry
-
-/-- Closed immersions of algebraic spaces are quasi-compact as a morphism property. -/
-theorem AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion.le_quasiCompact {S : Scheme.{u}} :
-    (@IsClosedImmersion S : MorphismProperty (AlgebraicSpace S)) ≤
-      (@QuasiCompact S : MorphismProperty (AlgebraicSpace S)) :=
-  sorry

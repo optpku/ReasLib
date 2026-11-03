@@ -41,12 +41,4 @@ variable (F : C ⥤ D) [F.IsContinuous JX JY]
 variable (φ : OX ⟶ (F.sheafPushforwardContinuous CommRingCat.{w} JX JY).obj OY)
 variable [(SheafOfModules.pushforward.{w} (moduleStructureMap F φ)).IsRightAdjoint]
 
-/-- Lemma 21.18.7, continuous-presentation form: when the output site has enough points,
-module pullback preserves K-flat cochain complexes. -/
-@[stacks 0DEP "continuous presentation"]
-theorem isKFlat_of_hasEnoughPoints
-    {K : CochainComplex (ringedSiteModuleCategory.{uX, vX, w, w} JX OX) ℤ}
-    (hK : K.IsKFlat) :
-    ((modulePullbackComplex F φ).obj K).IsKFlat := sorry
-
 end SheafOfModules.RingedSite.modulePullbackComplex

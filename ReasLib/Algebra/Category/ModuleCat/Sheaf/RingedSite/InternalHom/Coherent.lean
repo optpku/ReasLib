@@ -40,27 +40,6 @@ variable [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{max u v}]
 variable [∀ U : C,
   (J.over U).WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
-/-- Internal Hom from a finitely presented module sheaf is locally a kernel between finite
-biproducts of copies of the target when the canonical restriction comparisons are invertible. -/
-@[stacks 01CQ "local kernel"]
-theorem finiteKernelIsLocalOfOverComparison
-    (F G : ringedSiteModuleCategory J O)
-    [F.IsFinitePresentation]
-    [∀ U : C, (SheafOfModules.overFunctor (ringSheaf J O) U).LaxMonoidal]
-    [∀ U : C, IsIso (overComparison O U F G)] :
-    FiniteKernel.IsLocal G ((ihom F).obj G) := sorry
-
-/-- If every slice restriction preserves internal Hom, the local finite-kernel conclusion follows
-without exposing its individual comparison components. -/
-@[stacks 01CQ "restriction preserves internal Hom"]
-theorem finiteKernelIsLocalOfPreservesOver
-    (F G : ringedSiteModuleCategory J O)
-    [F.IsFinitePresentation]
-    [∀ U : C, (SheafOfModules.overFunctor (ringSheaf J O) U).LaxMonoidal]
-    [∀ U : C, CategoryTheory.Functor.LaxMonoidal.PreservesInternalHom
-      (SheafOfModules.overFunctor (ringSheaf J O) U)] :
-    FiniteKernel.IsLocal G ((ihom F).obj G) := sorry
-
 section Coherent
 
 variable [∀ U : C, ∀ V : Over U,
@@ -72,27 +51,6 @@ variable [∀ U : C, ∀ V : Over U, ∀ W : Over V,
 variable [∀ U : C, ∀ V : Over U, ∀ W : Over V,
   (((J.over U).over V).over W).WEqualsLocallyBijective
     AddCommGrpCat.{max u v}]
-
-/-- Internal Hom from a finitely presented source to a coherent target is coherent when the
-canonical restriction comparisons are invertible. -/
-@[stacks 01CQ "coherence"]
-theorem isCoherentOfOverComparison
-    (F G : ringedSiteModuleCategory J O)
-    [F.IsFinitePresentation] [G.IsCoherent]
-    [∀ U : C, (SheafOfModules.overFunctor (ringSheaf J O) U).LaxMonoidal]
-    [∀ U : C, IsIso (overComparison O U F G)] :
-    ((ihom F).obj G).IsCoherent := sorry
-
-/-- Internal Hom from a finitely presented source to a coherent target is coherent when every
-slice restriction preserves internal Hom. -/
-@[stacks 01CQ "coherence from preservation"]
-theorem isCoherentOfPreservesOver
-    (F G : ringedSiteModuleCategory J O)
-    [F.IsFinitePresentation] [G.IsCoherent]
-    [∀ U : C, (SheafOfModules.overFunctor (ringSheaf J O) U).LaxMonoidal]
-    [∀ U : C, CategoryTheory.Functor.LaxMonoidal.PreservesInternalHom
-      (SheafOfModules.overFunctor (ringSheaf J O) U)] :
-    ((ihom F).obj G).IsCoherent := sorry
 
 end Coherent
 

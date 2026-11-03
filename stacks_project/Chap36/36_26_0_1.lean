@@ -23,15 +23,10 @@ variable
     [Algebra R A] [Algebra R R'] (σ : (A ⊗[R] R') →+* A')
     (KBase : DerivedCategory (ModuleCat (A ⊗[R] R')))
     (K' : DerivedCategory (ModuleCat A'))
-    (α : (ModuleCat.derivedExtensionOfScalars σ).obj KBase ⟶ K') (i : ℤ)
+     (i : ℤ)
 
 /- 36.26.0.1: For the local tensor-product ring
 `B = 𝒪_{X,x} ⊗[𝒪_{S,s}] 𝒪_{S',s'}`, the canonical morphism is
 `H^i(K_x ⊗^L_{𝒪_{S,s}} 𝒪_{S',s'}) ⊗[B] 𝒪_{X',x'} ⟶ H^i(K'_{x'})`. -/
-@[stacks 0DJ7] #check
-  (CategoryTheory.ModuleCat.cohomologyBaseChangeMap σ KBase K' α i :
-    (ModuleCat.extendScalars σ).obj
-        ((DerivedCategory.homologyFunctor (ModuleCat (A ⊗[R] R')) i).obj KBase) ⟶
-      (DerivedCategory.homologyFunctor (ModuleCat A') i).obj K')
 
 end

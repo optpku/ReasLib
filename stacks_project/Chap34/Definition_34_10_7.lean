@@ -25,5 +25,5 @@ refining the family obtained by base change to `U`. -/
 @[stacks 0ETH] #check (@AlgebraicGeometry.IsVCovering :
   ∀ (ι : Type v) (T : AlgebraicGeometry.Scheme.{u}) (family : ι → AlgebraicGeometry.Scheme.{u})
     (map : ∀ i, family i ⟶ T), Prop)
-#check AlgebraicGeometry.IsVCovering.exists_affineOpen_refinement
+
 #check AlgebraicGeometry.Scheme.VCovering

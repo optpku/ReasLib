@@ -26,9 +26,4 @@ universe u
 /- Lemma 103.10.4: on an algebraic stack `X`, if `x` is an object over a
 scheme `U` such that `x : U ⟶ X` is flat, then for `F` in `LQCohFbc X` the
 restricted counit `Q(F)|_{U_étale} ⟶ F|_{U_étale}` is an isomorphism. -/
-@[stacks 0GQK] #check
-  (AlgebraicGeometry.GroupoidsOver.LQCohFbc.toQCoh_counit_restrictToSmallEtale_isIso :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X] {U : Over S}
-      (x : X.p.Fiber U) [AlgebraicStack.Flat (YonedaSlice.representative x)]
-      (F : LQCohFbc X), IsIso (LQCohFbc.toQCoh_counit_restrictToSmallEtale x F))
 

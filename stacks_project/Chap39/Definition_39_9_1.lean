@@ -24,9 +24,3 @@ integral; this is the canonical class `AlgebraicGeometry.AbelianVariety`. -/
   ∀ {k : Type u} [Field k] (G : AlgebraicGeometry.SchemeOverField k)
     [CategoryTheory.GrpObj G], Prop)
 
-#check (AlgebraicGeometry.abelianVariety_iff :
-  ∀ {k : Type u} [Field k] (G : AlgebraicGeometry.SchemeOverField k)
-    [CategoryTheory.GrpObj G],
-    AlgebraicGeometry.AbelianVariety G ↔
-      AlgebraicGeometry.ProperVariety G ∧
-        AlgebraicGeometry.GeometricallyIntegral G.hom)

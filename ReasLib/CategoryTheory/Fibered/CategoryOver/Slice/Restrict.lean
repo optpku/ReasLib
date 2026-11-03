@@ -34,47 +34,11 @@ variable {B : Type uB} {C : Type uC}
 variable [Category.{vB} B] [Category.{vC} C]
 variable {G : B ⥤ C} [G.IsDiscreteFibration]
 
-/-- The projection to `B` carried by an object over the discrete fibration `G`. -/
-def projection
-    (X : StrictSlice (FiberedCategoryOver.ofFunctor G)) :
-    X.obj.total ⥤ B :=
-  FiberedCategoryOver.toFunctor X.hom
-
 namespace projection
-
-/-- The restricted projection followed by `G` is the ambient projection to `C`. -/
-theorem comp
-    (X : StrictSlice (FiberedCategoryOver.ofFunctor G)) :
-    projection X ⋙ G = X.obj.p := sorry
-
-/-- The structural projection of a strict-slice object is fibred over `B`. -/
-instance isFibered
-    (X : StrictSlice (FiberedCategoryOver.ofFunctor G)) :
-    (projection X).IsFibered := sorry
 
 end projection
 
-/-- Regard the structural projection of a strict-slice object as a fibred
-category over `B`. -/
-def obj
-    (X : StrictSlice (FiberedCategoryOver.ofFunctor G)) :
-    FiberedCategoryOver.{uB, vB, uB, vB} B :=
-  FiberedCategoryOver.ofFunctor (projection X)
-
 namespace obj
-
-/-- The projection of the restricted fibred category is its structural total
-functor to `B`. -/
-@[simp]
-theorem p
-    (X : StrictSlice (FiberedCategoryOver.ofFunctor G)) :
-    (obj X).p = projection X := sorry
-
-/-- Restriction keeps the ambient total category unchanged. -/
-@[simp]
-theorem total
-    (X : StrictSlice (FiberedCategoryOver.ofFunctor G)) :
-    (obj X).total = X.obj.total := sorry
 
 end obj
 

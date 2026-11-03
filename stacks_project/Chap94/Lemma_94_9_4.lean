@@ -31,17 +31,8 @@ namespace AlgebraicGeometry
 1-morphism of categories fibred in groupoids over `S`. If `X` and `Y` are
 representable by algebraic spaces over `S`, then `f` is representable by
 algebraic spaces. -/
-@[stacks 02ZZ] #check
-  (AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces.of_isRepresentableByAlgebraicSpace :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y)
-      (hX : IsRepresentableByAlgebraicSpace X)
-      (hY : IsRepresentableByAlgebraicSpace Y),
-      relativelyRepresentableByAlgebraicSpaces f)
 
 /- The 1-morphism of groupoid fibrations associated to a morphism of algebraic
 spaces over `S` is representable by algebraic spaces. -/
-#check (AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces.of_toGroupoids_map :
-    ∀ {S : Scheme.{u}} {F G : AlgebraicSpace S} (φ : F ⟶ G),
-      relativelyRepresentableByAlgebraicSpaces (AlgebraicSpace.toGroupoids.map φ))
 
 end AlgebraicGeometry

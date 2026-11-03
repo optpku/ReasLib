@@ -65,10 +65,6 @@ instance homProperty.isMultiplicative (C : Type u) [Category.{v} C] :
   comp_mem := fun {_ _ _} {F G} hF hG {_ _} φ hφ ↦
     hG (F.map φ) (hF φ hφ)
 
-/-- The strongly-cartesian-preserving hom property is invariant under isomorphisms of based
-functors, uniformly in its selected fibred source and target. -/
-instance homProperty.isClosedUnderIsomorphisms (C : Type u) [Category.{v} C] :
-    (homProperty C).IsClosedUnderIsomorphisms := sorry
 /- Proof strategy: unfold `homProperty` and apply
 `BasedFunctor.PreservesStronglyCartesian.isClosedUnderIsomorphisms` pointwise. -/
 
@@ -106,23 +102,6 @@ abbrev p (X : FiberedCategoryOver C) :=
 instance coeBasedCategory : CoeOut (FiberedCategoryOver C) (BasedCategory.{vS, w} C) where
   coe X := X.toBasedCategory
 
-variable (C) in
-/-- Forget only the cartesian-preservation witness on `1`-morphisms, retaining the selected
-fibred objects. -/
-abbrev toObject : StrictPseudofunctor (FiberedCategoryOver C)
-    (BasedCategory.isFibered.{u, v, w, vS} C).FullSubbicategory :=
-  Bicategory.LocallyInducedBicategory.ι (BasedCategory.{vS, w} C)
-    (fun X : (BasedCategory.isFibered.{u, v, w, vS} C).FullSubbicategory ↦ X.1)
-    (FiberedCategoryOver.homProperty.{u, v, w, vS} C)
-
-variable (C) in
-/-- The canonical inclusion of fibred categories over `C` into based categories over `C`.
-It remains reducible so the canonical local-fullness and object-property instances stay visible. -/
-abbrev toBased : StrictPseudofunctor (FiberedCategoryOver C) (BasedCategory.{vS, w} C) :=
-  Bicategory.LocallyInducedBicategory.forget (BasedCategory.{vS, w} C)
-    (fun X : (BasedCategory.isFibered.{u, v, w, vS} C).FullSubbicategory ↦ X.1)
-    (FiberedCategoryOver.homProperty.{u, v, w, vS} C)
-
 /-- The projection of an object of `FiberedCategoryOver C` is fibred. -/
 instance projectionIsFibered (X : FiberedCategoryOver C) : X.p.IsFibered := X.property
 
@@ -137,10 +116,6 @@ def ofFunctor {S : Type w} [Category.{vS} S] (p : S ⥤ C) [h : p.IsFibered] :
     FiberedCategoryOver C :=
   ⟨({ obj := S, category := inferInstance, p := p } : BasedCategory C), h⟩
 
-/-- The canonical projection of `ofFunctor p` is the supplied functor `p`. -/
-@[simp]
-theorem ofFunctor.p {S : Type w} [Category.{vS} S] (p : S ⥤ C) [p.IsFibered] :
-    (ofFunctor p).p = p := sorry
 /- Proof strategy: unfold `ofFunctor`, `FiberedCategoryOver.p`, and `toBasedCategory`; the
 stored projection field is definitionally `p`. -/
 

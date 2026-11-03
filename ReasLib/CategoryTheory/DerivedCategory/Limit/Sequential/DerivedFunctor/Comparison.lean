@@ -59,18 +59,4 @@ noncomputable abbrev cochainUnit :
   Functor.RightDerived.Homotopy.cochainUnit
     (lim : SequentialInverseSystem A ⥤ A)
 
-/-- The homotopy-level unit exhibits `functor A` as the total right derived
-functor of sequential inverse limit. -/
-@[stacks 0CQD]
-theorem isRightDerived :
-    (functor A).IsRightDerivedFunctor (unit A)
-      (HomotopyCategory.quasiIso (SequentialInverseSystem A) (up ℤ)) := sorry
-
-/-- The cochain-level unit exhibits `functor A` as a right derived functor at
-quasi-isomorphisms. -/
-@[stacks 0CQD]
-theorem cochainIsRightDerived :
-    (functor A).IsRightDerivedFunctor (cochainUnit A)
-      (HomologicalComplex.quasiIso (SequentialInverseSystem A) (up ℤ)) := sorry
-
 end CategoryTheory.DerivedLimit

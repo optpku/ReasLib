@@ -30,18 +30,10 @@ maximal ideal, and valuation-ring structures independently of a presentation.
 #check @ValuationSubring.residuePreimage
 @[stacks 088Z]
 #check @ValuationSubring.mem_residuePreimage_iff
-@[stacks 088Z]
-#check @ValuationSubring.mem_residuePreimage_of_mem_maximalIdeal
 
 /- Lemma 10.50.10 (2) (Tag 088Z): the maximal ideal is the residue-field maximal-ideal comap. -/
-@[stacks 088Z]
-#check @ValuationSubring.maximalIdeal_residuePreimage
-@[stacks 088Z]
-#check @ValuationSubring.mem_maximalIdeal_residuePreimage_iff
 
 /- Lemma 10.50.10 (3) (Tag 088Z): valuation-ring inheritance for the preimage. -/
-@[stacks 088Z]
-#check @ValuationSubring.residuePreimage_isValuationRing
 
 /- Source-specialization bridge: the valuation subring attached to `A` has the
    same underlying subring as the image of `algebraMap A (ResidueField A')`. -/

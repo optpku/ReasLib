@@ -15,9 +15,4 @@ universe u
 
 /- Lemma 35.23.31: étaleness of scheme morphisms is local on the target for the
 fpqc precoverage. -/
-@[stacks 02VN] #check
-  (AlgebraicGeometry.Etale.isLocalAtTargetFpqc :
-    CategoryTheory.MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.Etale :
-        CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage)
+

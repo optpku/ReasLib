@@ -38,34 +38,4 @@ theorems are public so downstream code never unfolds the quotient lift or instal
 `FGModuleCat` object by hand.
 -/
 
-/-- The finite-module Grothendieck relations lie in the kernel of composition length over an
-Artinian ring. -/
-@[stacks 00JD "length kills finite-module Grothendieck relations"]
-theorem finiteLength_relations [IsArtinianRing R] :
-    ObjectProperty.GrothendieckGroup.relations (ModuleCat.isFG.{v} R) ≤
-      (FreeAbelianGroup.lift
-        fun M : FGModuleCat.{v} R ↦ ((Module.length R M.obj).toNat : ℤ)).ker := sorry
-
-/-- Composition length defines an additive map `K'_0(R) → ℤ` for an Artinian ring. -/
-@[stacks 00JD "length on the finite-module Grothendieck group"]
-def finiteLength [IsArtinianRing R] : finite.{u, v} R →+ ℤ :=
-  ObjectProperty.GrothendieckGroup.lift
-    (fun M : FGModuleCat.{v} R ↦ ((Module.length R M.obj).toNat : ℤ))
-    (finiteLength_relations.{u, v} R)
-
-/-- The length homomorphism evaluates on a bundled finite module by its ordinary composition
-length. -/
-@[stacks 00JD "length on a bundled finite-module class", simp]
-theorem finiteLength_finiteOf [IsArtinianRing R] (M : FGModuleCat.{v} R) :
-    finiteLength.{u, v} R (finiteOf R M) =
-      ((Module.length R M.obj).toNat : ℤ) := sorry
-
-/-- The length homomorphism evaluates on an unbundled finite module by its ordinary composition
-length. -/
-@[stacks 00JD "length on an unbundled finite-module class", simp]
-theorem finiteLength_finiteClass [IsArtinianRing R]
-    (M : Type v) [AddCommGroup M] [Module R M] [Module.Finite R M] :
-    finiteLength.{u, v} R (finiteClass R M) =
-      ((Module.length R M).toNat : ℤ) := sorry
-
 end CategoryTheory.ModuleCat.K0

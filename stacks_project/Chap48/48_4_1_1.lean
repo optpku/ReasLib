@@ -32,4 +32,3 @@ variable
   (CategoryTheory.DerivedBaseChange.mapOfRight jAdj jPrimeAdj ξ.inv :
     a ⋙ jPrimePull ⟶ jPull ⋙ aPrime)
 
-#check CategoryTheory.DerivedBaseChange.mapOfRight_mate

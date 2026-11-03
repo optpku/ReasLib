@@ -28,6 +28,4 @@ variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
 
 /- Lemma 29.4.3: for a closed immersion, pushforward on quasicoherent modules admits
 an exceptional inverse image as a right adjoint. -/
-@[stacks 01R0] #check
-  (AlgebraicGeometry.Scheme.QCoh.pushforwardShriekAdjunction i :
-    AlgebraicGeometry.Scheme.QCoh.pushforward i ⊣ AlgebraicGeometry.Scheme.QCoh.shriek i)
+

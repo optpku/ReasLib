@@ -32,8 +32,4 @@ groups `Hⁱ(Čech•(𝒰, F))` of that complex, i.e. `cechCohomology 𝒰 F i`
     X.Presheaf AddCommGrpCat.{max u uι} → ℕ → AddCommGrpCat.{max u uι})
 
 /- Identification `Hⁱ(Čech•(𝒰, F)) = Čech Hⁱ(𝒰, F)`. -/
-@[stacks 01EF]
-#check (TopCat.Presheaf.cechComplex_homology :
-  ∀ {X : TopCat.{u}} {ι : Type uι} (U : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u uι}) (i : ℕ),
-    (cechComplex U F).homology i = cechCohomology U F i)
+

@@ -32,9 +32,5 @@ pullback/pushforward pair only supplies the adjunction and tensor isomorphism.
 @[stacks 0B6D "derived pushforward internal-Hom comparison"] #check
   @CategoryTheory.Adjunction.derivedPushforwardInternalHomComparison
 
-@[stacks 0B6D "derived pushforward internal-Hom comparison specification"] #check
-  @CategoryTheory.Adjunction.derivedPushforwardInternalHomComparison_spec
-
 /- The evaluation-compatible square is the compositional downstream interface. -/
-@[stacks 0B6D "derived pushforward internal-Hom evaluation square"] #check
-  @CategoryTheory.Adjunction.derivedPushforwardInternalHomComparison_evaluation_commSq
+

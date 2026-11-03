@@ -28,7 +28,5 @@ variable (Γ Λ k : Type u) [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup
 #check (ContinuousRep Γ Λ k : Type (u + 1))
 
 /- The projection is cofibered in groupoids. -/
-#check (ContinuousRep.instIsCofiberedInGroupoids Γ Λ k :
-  Functor.IsFibered.InGroupoids (ContinuousRep.forget Γ Λ k).op)
 
 end

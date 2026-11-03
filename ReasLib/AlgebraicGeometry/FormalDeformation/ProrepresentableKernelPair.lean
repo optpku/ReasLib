@@ -31,19 +31,7 @@ universe u
 
 variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
-variable {U : ArtinianLocalAlgCat Λ k ⥤ Type u}
-variable {F : CofiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u}
-    (ArtinianLocalAlgCat Λ k)}
 
 namespace CategoryTheory.GroupoidInFunctors
-
-/-- The object and relation functors of the kernel-pair groupoid of a morphism
-from a prorepresentable functor to a deformation category are prorepresentable
-when the target's infinitesimal automorphism space is finite-dimensional. -/
-theorem isProrepresentable_ofMorphism
-    (f : Functor.ofTypeValued.{u + 1, u, u} U ⟶ F)
-    [IsDeformationCategory F.p] [Functor.IsProrepresentable U]
-    [FiniteDimensional k (infinitesimalAutomorphisms F.p)] :
-    IsProrepresentable (ofMorphism.{u + 1, u, u} f) := sorry
 
 end CategoryTheory.GroupoidInFunctors

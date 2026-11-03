@@ -37,34 +37,4 @@ namespace CategoryTheory.SimplicialSites
 
 variable (C : SimplexCategory ⥤ Cat.{v, u}) (J : ∀ n, Precoverage (C.obj n))
 
-#check (CategoryTheory.SimplicialSites.stageRestrict C J :
-  ∀ (A : Type (w + 1)) [Category.{w} A] (n : SimplexCategory)
-    [(ofStage C n).IsContinuous (J n).toGrothendieck (topology C J)],
-    Sheaf (topology C J) A ⥤ Sheaf ((J n).toGrothendieck) A)
-
-#check (CategoryTheory.SimplicialSites.inverseImageIso C J :
-  ∀ (n : SimplexCategory)
-    [(ofStage C n).IsContinuous (J n).toGrothendieck (topology C J)]
-    [(ofStage C n).IsCocontinuous (J n).toGrothendieck (topology C J)]
-    [HasWeakSheafify (J n).toGrothendieck (Type w)]
-    [HasWeakSheafify (topology C J) (Type w)]
-    [∀ F : (C.obj n)ᵒᵖ ⥤ Type w, (ofStage C n).op.HasPointwiseRightKanExtension F],
-    (ofStage C n).sheafPullbackCocontinuous (Type w)
-        (J n).toGrothendieck (topology C J) ≅
-      stageRestrict C J (Type w) n)
-
-#check (CategoryTheory.SimplicialSites.sheafLowerShriek_adjunction C J :
-  ∀ (n : SimplexCategory)
-    [(ofStage C n).IsContinuous (J n).toGrothendieck (topology C J)]
-    [HasWeakSheafify (topology C J) (Type w)]
-    [∀ P : (C.obj n)ᵒᵖ ⥤ Type w, (ofStage C n).op.HasLeftKanExtension P],
-    sheafLowerShriek C J n ⊣ stageRestrict C J (Type w) n)
-
-#check (CategoryTheory.SimplicialSites.abelianLowerShriek_adjunction C J :
-  ∀ (n : SimplexCategory)
-    [(ofStage C n).IsContinuous (J n).toGrothendieck (topology C J)]
-    [HasWeakSheafify (topology C J) AddCommGrpCat.{w}]
-    [∀ P : (C.obj n)ᵒᵖ ⥤ AddCommGrpCat.{w}, (ofStage C n).op.HasLeftKanExtension P],
-    abelianLowerShriek C J n ⊣ stageRestrict C J AddCommGrpCat.{w} n)
-
 end CategoryTheory.SimplicialSites

@@ -24,29 +24,4 @@ namespace ComplexShape.downInt
 def signCharacter : Multiplicative ℤ →* ℤˣ :=
   MonoidHom.mk' Int.negOnePow Int.negOnePow_add
 
-/-- Downward adjacency is preserved by addition on the right. -/
-theorem rel_add (p q r : ℤ) (hpq : (ComplexShape.down ℤ).Rel p q) :
-    (ComplexShape.down ℤ).Rel (p + r) (q + r) := sorry
-
-/-- Downward adjacency is preserved by addition on the left. -/
-theorem add_rel (p q r : ℤ) (hpq : (ComplexShape.down ℤ).Rel p q) :
-    (ComplexShape.down ℤ).Rel (r + p) (r + q) := sorry
-
-/-- The integer chain sign changes across one downward differential. -/
-theorem signCharacter_succ (p q : ℤ) (hpq : (ComplexShape.down ℤ).Rel p q) :
-    signCharacter q = -signCharacter p := sorry
-
-/-- Integer-indexed chain complexes carry the standard Koszul tensor signs. -/
-@[stacks 0GZ4 "integer chain tensor signs"]
-instance tensorSigns : (ComplexShape.down ℤ).TensorSigns where
-  ε' := signCharacter
-  rel_add := rel_add
-  add_rel := add_rel
-  ε'_succ := signCharacter_succ
-
-/-- The tensor sign in integer chain degree `n` is `n.negOnePow`. -/
-@[simp]
-theorem epsilon_apply (n : ℤ) :
-    (ComplexShape.down ℤ).ε n = n.negOnePow := sorry
-
 end ComplexShape.downInt

@@ -59,47 +59,13 @@ def puncturedOpen (k : Type u) [Field k] : (affineLine k).Opens :=
   (affineLine k).basicOpen (affineCoordinate k) ⊔
     (affineLine k).basicOpen (formalParameter k)
 
-/-- The punctured open `D(x) ∪ D(t)` is not closed in `Spec(A[x])`. -/
-theorem not_isClosed_puncturedOpen (k : Type u) [Field k] :
-    ¬ IsClosed (puncturedOpen k : Set (affineLine k)) := sorry
-
-/-- The scheme `X` obtained by doubling `Spec(A[x])` along `D(x) ∪ D(t)`. -/
-def scheme (k : Type u) [Field k] : Scheme.{u} :=
-  doubleAlong (puncturedOpen k)
-
-/-- The doubled scheme `scheme k` is Noetherian. -/
-instance instIsNoetherian_scheme (k : Type u) [Field k] : IsNoetherian (scheme k) := sorry
-
 /-- The structure morphism of each affine chart, induced by `A → A[x]`. -/
 def affineLineToSpec (k : Type u) [Field k] :
     affineLine k ⟶ Spec (.of (PowerSeries k)) :=
   Spec.map (CommRingCat.ofHom Polynomial.C)
 
-/-- The structure morphism `X ⟶ Spec(A)` obtained by descending the two chart maps. -/
-def toSpec (k : Type u) [Field k] : scheme k ⟶ Spec (.of (PowerSeries k)) :=
-  DoubleAlong.desc (puncturedOpen k) (fun _ ↦ affineLineToSpec k) rfl
-
-/-- The structure morphism `toSpec k` is of finite type. -/
-instance instFiniteType_toSpec (k : Type u) [Field k] :
-    Scheme.Hom.FiniteType (toSpec k) := sorry
-
-/-- The structure morphism `X ⟶ Spec(A)` is not separated. -/
-theorem not_isSeparated (k : Type u) [Field k] : ¬ IsSeparated (toSpec k) := sorry
-
-/-- The algebraic space over `Spec(A)` presented by `scheme k`. -/
-def spaceX (k : Type u) [Field k] : AlgebraicSpace (Spec (.of (PowerSeries k))) :=
-  ofOver (Over.mk (toSpec k))
-
 /-- The algebraic space over `Spec(A)` presented by `Spec(A)` itself. -/
 def spaceB (k : Type u) [Field k] : AlgebraicSpace (Spec (.of (PowerSeries k))) :=
   ofOver (Over.mk (𝟙 (Spec (.of (PowerSeries k)))))
-
-/-- The morphism of algebraic spaces over `Spec(A)` presented by `toSpec k`. -/
-def spaceHom (k : Type u) [Field k] : spaceX k ⟶ spaceB k :=
-  ofOverHomMk (toSpec k) (Category.comp_id (toSpec k))
-
-/-- The algebraic-space morphism `spaceHom k` is of finite presentation. -/
-instance instFinitePresentation_spaceHom (k : Type u) [Field k] :
-    FinitePresentation (spaceHom k) := sorry
 
 end AlgebraicGeometry.NonseparatedAlgebraization

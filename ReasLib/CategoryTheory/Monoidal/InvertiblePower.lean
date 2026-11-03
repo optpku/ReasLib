@@ -98,21 +98,6 @@ noncomputable def evalAddIso
     eval L A (m + n) ≅ eval L (eval L A m) n :=
   Equivalence.powObjAddIso (tensorRight L).asEquivalence A m n
 
-/-- Associativity of successive integral tensor-action steps. -/
-theorem evalAddIso_assoc_hom
-    (L A : C) [isInvertibleObject L] (m n k : ℤ) :
-    (evalAddIso L A (m + n) k).hom ≫
-        ((tensorRight L).asEquivalence ^ k).functor.map
-          (evalAddIso L A m n).hom =
-      (evalIndexIso L A (Int.add_assoc m n k)).hom ≫
-        (evalAddIso L A m (n + k)).hom ≫
-        (evalAddIso L (eval L A m) n k).hom := by
-  dsimp [eval, evalAddIso, evalIndexIso, Equivalence.powObjAddIso,
-    Equivalence.powObjIndexIso, Equivalence.powIndexIso, Functor.comp]
-  simpa only [Iso.app_hom, eqToIso.hom, eqToHom_app, Functor.comp] using
-    Equivalence.powAddIso_assoc_hom_app
-      (tensorRight L).asEquivalence m n k A
-
 /-- Left-unit law for the addition comparison of the integral tensor action. -/
 theorem evalAddIso_zero_add_hom
     (L A : C) [isInvertibleObject L] (n : ℤ) :
@@ -486,14 +471,6 @@ noncomputable def negSuccIso
       obj L (-1) ⊗ obj L (Int.negSucc n) :=
   indexIso L (Aux.negSuccEq n) ≪≫
     (addIso L (-1) (Int.negSucc n)).symm
-
-/-- The integral tensor-power addition comparison is associative. -/
-theorem addIso_assoc
-    (L : C) [isInvertibleObject L] (m n k : ℤ) :
-    (addIso L m n ▷ᵢ obj L k) ≪≫ addIso L (m + n) k =
-      α_ (obj L m) (obj L n) (obj L k) ≪≫
-        (Iso.refl (obj L m) ⊗ᵢ addIso L n k) ≪≫
-        addIso L m (n + k) ≪≫ indexIso L (Int.add_assoc m n k).symm := sorry
 
 end CategoryTheory.MonoidalCategory.InvertiblePower
 

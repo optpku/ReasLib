@@ -81,17 +81,6 @@ variable {I : Type i} [Category.{vi} I] [IsFiltered I]
 variable [HasSheafify J AddCommGrpCat.{v}]
 variable [HasExt.{z} (Sheaf J AddCommGrpCat.{v})]
 
-/-- Filtered colimits commute with cohomology on the objects controlled by a finite cofinal system. -/
-@[stacks 0739 "cohomology commutes with filtered colimits on finite cofinal systems"]
-theorem cohomologyOverColimitComparison_isIso
-    (B : Set C)
-    (Cov : ∀ U : C, Set (FormalCoproduct.{w} (Over U)))
-    (hCov : FiniteCoverings J B Cov)
-    (ℱ : I ⥤ Sheaf J AddCommGrpCat.{v}) [HasColimit ℱ] (p : ℕ)
-    [HasColimit (ℱ ⋙ Sheaf.cohomologyPresheafFunctor.{z, v, u} J p)]
-    {U : C} (hU : U ∈ B) :
-    IsIso ((colimit.post ℱ (Sheaf.cohomologyPresheafFunctor.{z, v, u} J p)).app (op U)) := sorry
-
 end Cohomology
 
 end CategoryTheory.Sheaf.Cech.CofinalSystem

@@ -71,91 +71,6 @@ structure Hom {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}} (ξ ξ' : O
   /-- The isomorphism `f⁻¹ℋ ≅ ℱ` of `𝒢|_U`-torsors. -/
   iso : Sheaf.Torsor.Iso (inverseImageTorsor f ξ'.P) ξ.P
 
-/-- Assemble a morphism of `𝒢`-Torsors from a scheme map and an equivariant
-carrier isomorphism. -/
-def ofIso {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}} {ξ ξ' : Obj 𝒢}
-    (f : ξ.U ⟶ ξ'.U) (g : (inverseImage f).obj ξ'.P.carrier ≅ ξ.P.carrier)
-    (h : IsEquivariant f g) : Hom ξ ξ' where
-  f := f
-  iso := Sheaf.Torsor.Iso.ofCarrierIso g h
-
-/-- The constructor of `Hom` stores the supplied scheme map. -/
-theorem ofIso_f {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}} {ξ ξ' : Obj 𝒢}
-    (f : ξ.U ⟶ ξ'.U) (g : (inverseImage f).obj ξ'.P.carrier ≅ ξ.P.carrier)
-    (h : IsEquivariant f g) : (ofIso f g h).f = f := rfl
-
-/-- The constructor of `Hom` stores the promoted torsor isomorphism. -/
-theorem ofIso_iso {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}} {ξ ξ' : Obj 𝒢}
-    (f : ξ.U ⟶ ξ'.U) (g : (inverseImage f).obj ξ'.P.carrier ≅ ξ.P.carrier)
-    (h : IsEquivariant f g) : (ofIso f g h).iso =
-      (Sheaf.Torsor.Iso.ofCarrierIso g h :
-        Sheaf.Torsor.Iso (inverseImageTorsor f ξ'.P) ξ.P) := rfl
-
-/-- Identity morphisms of `𝒢`-Torsors. -/
-def idHom {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}} (ξ : Obj 𝒢) : Hom ξ ξ where
-  f := 𝟙 ξ.U
-  iso := inverseImageTorsorId ξ.P
-
-/-- Composition of morphisms of `𝒢`-Torsors. -/
-def compHom {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}} {ξ ξ' ξ'' : Obj 𝒢}
-    (α : Hom ξ ξ') (β : Hom ξ' ξ'') : Hom ξ ξ'' where
-  f := α.f ≫ β.f
-  iso := @Iso.trans _ Sheaf.Torsor.category _ _ _
-    (inverseImageTorsorComp α.f β.f ξ''.P)
-    (@Iso.trans _ Sheaf.Torsor.category _ _ _ (inverseImageTorsorMap α.f β.iso) α.iso)
-
-/-- Left identity law for morphisms of `𝒢`-Torsors. -/
-theorem idHom_comp {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}} {ξ ξ' : Obj 𝒢}
-    (α : Hom ξ ξ') : compHom (idHom ξ) α = α := sorry
-
-/-- Right identity law for morphisms of `𝒢`-Torsors. -/
-theorem compHom_id {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}} {ξ ξ' : Obj 𝒢}
-    (α : Hom ξ ξ') : compHom α (idHom ξ') = α := sorry
-
-/-- Associativity of composition of morphisms of `𝒢`-Torsors. -/
-theorem assocHom {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}}
-    {ξ₁ ξ₂ ξ₃ ξ₄ : Obj 𝒢} (α : Hom ξ₁ ξ₂) (β : Hom ξ₂ ξ₃) (γ : Hom ξ₃ ξ₄) :
-    compHom (compHom α β) γ = compHom α (compHom β γ) := sorry
-
-/-- The category of objects of `𝒢`-Torsors. -/
-@[reducible]
-def category (𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}) :
-    Category (Obj 𝒢) where
-  Hom ξ ξ' := Hom ξ ξ'
-  id ξ := idHom ξ
-  comp α β := compHom α β
-  id_comp := idHom_comp
-  comp_id := compHom_id
-  assoc := assocHom
-
-/-- The bundled category of schemes over the base equipped with restricted torsors. -/
-def cat (𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}) : Cat :=
-  ⟨Obj 𝒢, category 𝒢⟩
-
-/-- The forgetful functor sends identity morphisms to identity morphisms. -/
-theorem forget_map_id {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}} (ξ : Obj 𝒢) :
-    (idHom ξ).f = 𝟙 ξ.U := rfl
-
-/-- The forgetful functor preserves composition. -/
-theorem forget_map_comp {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}}
-    {ξ ξ' ξ'' : Obj 𝒢} (α : Hom ξ ξ') (β : Hom ξ' ξ'') :
-    (compHom α β).f = α.f ≫ β.f := rfl
-
-/-- The forgetful functor `𝒢`-Torsors `⟶` `(Sch/S)_fppf`. -/
-def forget (𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}) : cat 𝒢 ⥤ Over S where
-  obj ξ := ξ.U
-  map α := α.f
-  map_id := forget_map_id
-  map_comp := forget_map_comp
-
-/-- The forgetful functor sends `(U, ℱ)` to `U`. -/
-theorem forget_obj {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}} (ξ : Obj 𝒢) :
-    (forget 𝒢).obj ξ = ξ.U := rfl
-
-/-- The forgetful functor sends a morphism `(f, α)` to `f`. -/
-theorem forget_map {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}}
-    {ξ ξ' : Obj 𝒢} (α : Hom ξ ξ') : (forget 𝒢).map α = α.f := rfl
-
 /-- The underlying carrier isomorphism of a morphism of restricted torsors. -/
 def Hom.carrierIso {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}} {ξ ξ' : Obj 𝒢}
     (α : Hom ξ ξ') : (inverseImage α.f).obj ξ'.P.carrier ≅ ξ.P.carrier :=
@@ -165,9 +80,5 @@ def Hom.carrierIso {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}} {ξ ξ
 theorem Hom.carrierIso_isEquivariant {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}}
     {ξ ξ' : Obj 𝒢} (α : Hom ξ ξ') : IsEquivariant α.f (Hom.carrierIso α) :=
   (@Iso.hom _ Sheaf.Torsor.category _ _ α.iso).comm
-
-/-- The forgetful functor `𝒢`-Torsors `⟶` `(Sch/S)_fppf` is fibered in groupoids. -/
-instance instIsFiberedInGroupoids (𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}) :
-    Functor.IsFibered.InGroupoids (forget 𝒢) := sorry
 
 end AlgebraicGeometry.SheafTorsors

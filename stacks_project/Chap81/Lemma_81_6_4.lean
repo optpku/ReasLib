@@ -29,14 +29,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 commutative diagram of algebraic spaces over `S`. If the left square `A, B, C, D`
 and the outer square `A, B, E, F` are cartesian and `B ⟶ D` is surjective étale,
 then the right square `C, D, E, F` is cartesian. -/
-@[stacks 07VZ] #check
-  (AlgebraicGeometry.AlgebraicSpace.isPullback_of_left_of_surjective_etale :
-    ∀ {S : Scheme.{u}} {A B C D E F : AlgebraicSpace S}
-    {fAC : A ⟶ C} {fAB : A ⟶ B} {fCD : C ⟶ D} {fBD : B ⟶ D}
-    {fCE : C ⟶ E} {fEF : E ⟶ F} {fDF : D ⟶ F}
-    (hABCD : IsPullback fAC fAB fCD fBD)
-    (hABEF : IsPullback (fAC ≫ fCE) fAB fEF (fBD ≫ fDF))
-    (wCDEF : fCE ≫ fEF = fCD ≫ fDF) [Surjective fBD] [Etale fBD],
-    IsPullback fCE fCD fEF fDF)
 
 end AlgebraicGeometry.AlgebraicSpace

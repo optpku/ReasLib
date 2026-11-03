@@ -18,11 +18,3 @@ This bridge retains the point-prestack presentation used by existing consumers.
 
 universe u
 
-#check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.Hom.quotientStackMap :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {B : AlgebraicGeometry.AlgebraicSpace S}
-      {G H : AlgebraicGeometry.GroupoidAlgebraicSpace B},
-      AlgebraicGeometry.GroupoidAlgebraicSpace.Hom G H →
-        CategoryTheory.CartesianBasedFunctor
-          (AlgebraicGeometry.GroupoidAlgebraicSpace.fppfQuotientStack G).p
-          (AlgebraicGeometry.GroupoidAlgebraicSpace.fppfQuotientStack H).p)

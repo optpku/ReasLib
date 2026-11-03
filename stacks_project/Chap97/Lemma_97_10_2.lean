@@ -20,8 +20,4 @@ universe u
 /- Lemma 97.10.2: for morphisms `Z ⟶ B`, `X ⟶ B`, and `B' ⟶ B` of algebraic spaces
 over a scheme `S`, with `Z' = B' ×_B Z` and `X' = B' ×_B X`, the fppf sheaves on
 `Sch/S` satisfy `Mor_{B'}(Z', X') ≅ B' ×_B Mor_B(Z, X)`. -/
-@[stacks 05Y4]
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeHom.pullbackIso :
-    ∀ {S : Scheme.{u}} {B B' : AlgebraicSpace S} (Z X : Over B) (h : B' ⟶ B),
-      sheaf (pullbackObj Z h).hom (pullbackObj X h).hom ≅
-        pullback (toSheaf.map h) (baseMap Z X))
+

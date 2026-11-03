@@ -23,9 +23,4 @@ def FiniteLocallyFreeOfRank (f : A →+* B) (r : ℕ) : Prop :=
   let _ : Algebra A B := f.toAlgebra
   Module.FiniteLocallyFreeOfRank A B r
 
-/-- Finite local freeness of rank `r` for `algebraMap A B` is equivalent to
-`Module.FiniteLocallyFreeOfRank A B r`. -/
-theorem finiteLocallyFreeOfRank_algebraMap [Algebra A B] {r : ℕ} :
-    (algebraMap A B).FiniteLocallyFreeOfRank r ↔ Module.FiniteLocallyFreeOfRank A B r := sorry
-
 end RingHom

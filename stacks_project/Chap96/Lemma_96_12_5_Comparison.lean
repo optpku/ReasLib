@@ -24,26 +24,3 @@ open scoped SheafOfModules.RingedSite
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.toAssociatedModules :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) (τ : StandardTopology),
-    QCoh X ⥤ associatedModules X τ)
-
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.toEtaleModules :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S), QCoh X ⥤ etaleModules X)
-
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.toLQCoh :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S), QCoh X ⥤ LQCoh X)
-
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.tensorComparison :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} (τ : StandardTopology) (F G : QCoh X),
-    moduleTensorAssociated ((QCoh.toCommAssociatedModules X τ).obj F)
-      ((QCoh.toCommAssociatedModules X τ).obj G) ⟶
-        (QCoh.toCommAssociatedModules X τ).obj (QCoh.quasicoherentTensor F G))
-
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.internalHomComparison :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} (τ : StandardTopology)
-    (F G H : QCoh X) (ev : QCoh.quasicoherentTensor F H ⟶ G),
-    (commAssociatedModulesLiftFunctor X τ).obj ((QCoh.toCommAssociatedModules X τ).obj H) ⟶
-      QCoh.associatedInternalHomLift
-        ((QCoh.toCommAssociatedModules X τ).obj F)
-        ((QCoh.toCommAssociatedModules X τ).obj G))

@@ -26,24 +26,4 @@ namespace CategoryTheory.PostnikovSystem.Tower.Finite
 def index {n : ℕ} (i : Fin n) : ℕ :=
   i.rev.1
 
-/-- The first position of a reversed row represents its largest tower index. -/
-@[simp, stacks 0D8Z]
-theorem index_zero (n : ℕ) :
-    index (0 : Fin (n + 1)) = n := sorry
-
-/-- The last position of a reversed row represents tower index zero. -/
-@[simp, stacks 0D8Z]
-theorem index_last (n : ℕ) :
-    index (Fin.last n) = 0 := sorry
-
-/-- Viewing a position in the larger type moves its reversed index up by one. -/
-@[simp, stacks 0D8Z]
-theorem index_castSucc {n : ℕ} (i : Fin n) :
-    index i.castSucc = index i + 1 := sorry
-
-/-- Moving a position one place to the right preserves its represented tower stage. -/
-@[simp, stacks 0D8Z]
-theorem index_succ {n : ℕ} (i : Fin n) :
-    index i.succ = index i := sorry
-
 end CategoryTheory.PostnikovSystem.Tower.Finite

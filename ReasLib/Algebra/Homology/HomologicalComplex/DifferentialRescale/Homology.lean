@@ -62,46 +62,11 @@ noncomputable def gradedNatIso (s a : ι → (CatCenter C)ˣ)
       (HomologicalComplex.gradedHomologyFunctor C c) ≪≫
     Functor.leftUnitor (HomologicalComplex.gradedHomologyFunctor C c)
 
-/-- The object component of the source-degree rescaling homology comparison. -/
-@[simp, stacks 0194 "source-degree rescaling homology comparison component"]
-theorem natIso_app (s a : ι → (CatCenter C)ˣ)
-    (ha : IsPotential (c := c) s a) (i : ι) (K : HomologicalComplex C c) :
-    (natIso (C := C) (c := c) s a ha i).app K =
-      HomologicalComplex.homologyMapIso (Rescale.iso K s a ha) i := sorry
-
 namespace natIso
-
-/-- The forward homology map of the source-degree rescaling comparison. -/
-@[simp, stacks 0194 "source-degree rescaling homology comparison forward map"]
-theorem hom_app (s a : ι → (CatCenter C)ˣ)
-    (ha : IsPotential (c := c) s a) (i : ι) (K : HomologicalComplex C c) :
-    ((natIso (C := C) (c := c) s a ha i).app K).hom =
-      HomologicalComplex.homologyMap (Rescale.iso K s a ha).hom i := sorry
-
-/-- The inverse homology map of the source-degree rescaling comparison. -/
-@[simp, stacks 0194 "source-degree rescaling homology comparison inverse map"]
-theorem inv_app (s a : ι → (CatCenter C)ˣ)
-    (ha : IsPotential (c := c) s a) (i : ι) (K : HomologicalComplex C c) :
-    ((natIso (C := C) (c := c) s a ha i).app K).inv =
-      HomologicalComplex.homologyMap (Rescale.iso K s a ha).inv i := sorry
 
 end natIso
 
 namespace gradedNatIso
-
-/-- The forward graded homology comparison in degree `i`. -/
-@[simp, stacks 0194 "source-degree graded homology comparison forward component"]
-theorem hom_app (s a : ι → (CatCenter C)ˣ)
-    (ha : IsPotential (c := c) s a) (K : HomologicalComplex C c) (i : ι) :
-    ((gradedNatIso (C := C) (c := c) s a ha).hom.app K) i =
-      HomologicalComplex.homologyMap (Rescale.iso K s a ha).hom i := sorry
-
-/-- The inverse graded homology comparison in degree `i`. -/
-@[simp, stacks 0194 "source-degree graded homology comparison inverse component"]
-theorem inv_app (s a : ι → (CatCenter C)ˣ)
-    (ha : IsPotential (c := c) s a) (K : HomologicalComplex C c) (i : ι) :
-    ((gradedNatIso (C := C) (c := c) s a ha).inv.app K) i =
-      HomologicalComplex.homologyMap (Rescale.iso K s a ha).inv i := sorry
 
 end gradedNatIso
 

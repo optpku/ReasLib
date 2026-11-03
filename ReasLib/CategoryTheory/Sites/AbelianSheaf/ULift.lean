@@ -24,10 +24,4 @@ universe u v w w'
 
 namespace CategoryTheory.GrothendieckTopology
 
-/-- Composition with the canonical universe-lift functor on additive commutative groups
-preserves the sheaf condition. -/
-noncomputable instance uliftFunctor_hasSheafCompose_addCommGrp
-    {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) :
-    J.HasSheafCompose AddCommGrpCat.uliftFunctor.{w', w} := sorry
-
 end CategoryTheory.GrothendieckTopology

@@ -24,12 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder
 
-/-- A universal first-order thickening of `Z` over `Y` via `g : Z' ⟶ Y`
-is a universal first-order thickening of `Z` over `X` via `g ≫ f` whenever
-`f : Y ⟶ X` is formally étale. -/
-instance of_formallyEtale {S : Scheme.{u}} {X Y Z Z' : AlgebraicSpace S}
-    (i : Z ⟶ Z') (g : Z' ⟶ Y) (f : Y ⟶ X) [IsUniversalFirstOrder i g]
-    [FormallyEtale f] : IsUniversalFirstOrder i (g ≫ f) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder

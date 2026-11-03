@@ -69,14 +69,6 @@ theorem pointVector_eq_sum
           (x.toPoint.appTop.hom (AffineSpace.coord (Spec (CommRingCat.of k)) i)) :=
   rfl
 
-/-- Field-valued affine parameter points correspond bijectively to vectors after scalar
-extension, once a basis has been chosen. -/
-theorem pointVector_bijective
-    (K : Type) [Field K] [Algebra k K]
-    (b : Module.Basis (Fin r) k V) :
-    Function.Bijective
-      (pointVector b : AffineParameterPoint k K r → V ⊗[k] K) := sorry
-
 /-- A field-valued point of an open subset of affine parameter space, compatible with the fixed
 field extension. -/
 structure AffineParameterOpenPoint
@@ -118,69 +110,6 @@ noncomputable abbrev parameterCoordinate
   (parameterSpaceAffineProjection X).appTop.hom
     (AffineSpace.coord (Spec (CommRingCat.of k)) i)
 
-/-- The pullback to `𝔸^r_k ×_k X` of the section obtained by applying a bundled linear
-system to a basis vector. -/
-noncomputable abbrev pullbackBasisSection
-    (ℒ : X.left.Modules) [Scheme.Modules.Invertible ℒ]
-    (ψ : ModuleCat.of k V ⟶ Scheme.Hom.globalSectionsMod X.hom ℒ)
-    (b : Module.Basis (Fin r) k V) (i : Fin r) :
-    Γ(((Scheme.Modules.pullback (@parameterSpaceProjection k _ r X)).obj ℒ), ⊤) :=
-  (Scheme.Modules.sectionsPullback (@parameterSpaceProjection k _ r X) ℒ
-      (RingedSpace.sectionFromTop ℒ (ψ (b i)))).1
-    (Opposite.op (⊤ : (@parameterSpace k _ r X).Opens))
-
-/-- The universal section `∑ i, x_i ψ(b_i)` on `𝔸^r_k ×_k X`. -/
-noncomputable def universalSection
-    (ℒ : X.left.Modules) [Scheme.Modules.Invertible ℒ]
-    (ψ : ModuleCat.of k V ⟶ Scheme.Hom.globalSectionsMod X.hom ℒ)
-    (b : Module.Basis (Fin r) k V) :
-    ((Scheme.Modules.pullback (@parameterSpaceProjection k _ r X)).obj ℒ).sections :=
-  RingedSpace.sectionFromTop
-    ((Scheme.Modules.pullback (@parameterSpaceProjection k _ r X)).obj ℒ)
-    (∑ i, parameterCoordinate X i • pullbackBasisSection X ℒ ψ b i)
-
-/-- The universal section is definitionally the sum of coordinate-weighted basis sections. -/
-theorem universalSection_eq_sum
-    (ℒ : X.left.Modules) [Scheme.Modules.Invertible ℒ]
-    (ψ : ModuleCat.of k V ⟶ Scheme.Hom.globalSectionsMod X.hom ℒ)
-    (b : Module.Basis (Fin r) k V) :
-    universalSection X ℒ ψ b =
-      RingedSpace.sectionFromTop
-        ((Scheme.Modules.pullback (@parameterSpaceProjection k _ r X)).obj ℒ)
-        (∑ i, parameterCoordinate X i • pullbackBasisSection X ℒ ψ b i) :=
-  rfl
-
-/-- The universal divisor is the zero scheme of the universal section on `𝔸^r_k ×_k X`. -/
-noncomputable def universalDivisor
-    (ℒ : X.left.Modules) [Scheme.Modules.Invertible ℒ]
-    (ψ : ModuleCat.of k V ⟶ Scheme.Hom.globalSectionsMod X.hom ℒ)
-    (b : Module.Basis (Fin r) k V) : Scheme :=
-  Scheme.zeroScheme
-    ((Scheme.Modules.pullback (@parameterSpaceProjection k _ r X)).obj ℒ)
-    (universalSection X ℒ ψ b)
-
-/-- The universal divisor is definitionally the zero scheme of the universal section. -/
-theorem universalDivisor_eq_zeroScheme
-    (ℒ : X.left.Modules) [Scheme.Modules.Invertible ℒ]
-    (ψ : ModuleCat.of k V ⟶ Scheme.Hom.globalSectionsMod X.hom ℒ)
-    (b : Module.Basis (Fin r) k V) :
-    universalDivisor X ℒ ψ b =
-      Scheme.zeroScheme
-        ((Scheme.Modules.pullback (@parameterSpaceProjection k _ r X)).obj ℒ)
-        (universalSection X ℒ ψ b) :=
-  rfl
-
-/-- The structural morphism from the universal divisor to affine parameter space. -/
-noncomputable def universalDivisorProjection
-    (ℒ : X.left.Modules) [Scheme.Modules.Invertible ℒ]
-    (ψ : ModuleCat.of k V ⟶ Scheme.Hom.globalSectionsMod X.hom ℒ)
-    (b : Module.Basis (Fin r) k V) :
-    universalDivisor X ℒ ψ b ⟶ 𝔸(Fin r; Spec (CommRingCat.of k)) :=
-  Scheme.zeroSchemeι
-      ((Scheme.Modules.pullback (@parameterSpaceProjection k _ r X)).obj ℒ)
-      (universalSection X ℒ ψ b) ≫
-    parameterSpaceAffineProjection X
-
 end Universal
 
 section BaseChange
@@ -195,71 +124,6 @@ noncomputable abbrev baseChangeCoefficient
   (FieldExtension.toBase k K X.hom).appTop.hom
     ((Scheme.ΓSpecIso (CommRingCat.of K)).inv
       (((Algebra.TensorProduct.basis K b).repr ((TensorProduct.comm k V K) v)) i))
-
-/-- The pullback to `X_K` of the section obtained by applying a bundled linear system to a basis
-vector. -/
-noncomputable abbrev baseChangeBasisSection
-    (ℒ : X.left.Modules) [Scheme.Modules.Invertible ℒ]
-    (ψ : ModuleCat.of k V ⟶ Scheme.Hom.globalSectionsMod X.hom ℒ)
-    (b : Module.Basis (Fin r) k V) (i : Fin r) :
-    Γ(((Scheme.Modules.pullback (FieldExtension.toSource k K X.hom)).obj ℒ), ⊤) :=
-  (Scheme.Modules.sectionsPullback (FieldExtension.toSource k K X.hom) ℒ
-      (RingedSpace.sectionFromTop ℒ (ψ (b i)))).1
-    (Opposite.op (⊤ : (FieldExtension.baseChange k K X.hom).Opens))
-
-/-- The section on `X_K` obtained by applying a bundled linear system to a scalar-extended
-vector. -/
-noncomputable def baseChangeSectionOfHom
-    (ℒ : X.left.Modules) [Scheme.Modules.Invertible ℒ]
-    (ψ : ModuleCat.of k V ⟶ Scheme.Hom.globalSectionsMod X.hom ℒ)
-    (b : Module.Basis (Fin r) k V) (v : V ⊗[k] K) :
-    ((Scheme.Modules.pullback (FieldExtension.toSource k K X.hom)).obj ℒ).sections :=
-  RingedSpace.sectionFromTop
-    ((Scheme.Modules.pullback (FieldExtension.toSource k K X.hom)).obj ℒ)
-    (∑ i, baseChangeCoefficient X K b v i • baseChangeBasisSection X K ℒ ψ b i)
-
-/-- The base-changed section is definitionally the sum of its coefficient-weighted basis
-sections. -/
-theorem baseChangeSection_eq_sum
-    (ℒ : X.left.Modules) [Scheme.Modules.Invertible ℒ]
-    (ψ : ModuleCat.of k V ⟶ Scheme.Hom.globalSectionsMod X.hom ℒ)
-    (b : Module.Basis (Fin r) k V) (v : V ⊗[k] K) :
-    baseChangeSectionOfHom X K ℒ ψ b v =
-      RingedSpace.sectionFromTop
-        ((Scheme.Modules.pullback (FieldExtension.toSource k K X.hom)).obj ℒ)
-        (∑ i, baseChangeCoefficient X K b v i • baseChangeBasisSection X K ℒ ψ b i) :=
-  rfl
-
-/-- The divisor on `X_K` cut out by the section associated to a scalar-extended vector. -/
-noncomputable def fiberDivisorOfHom
-    (ℒ : X.left.Modules) [Scheme.Modules.Invertible ℒ]
-    (ψ : ModuleCat.of k V ⟶ Scheme.Hom.globalSectionsMod X.hom ℒ)
-    (b : Module.Basis (Fin r) k V) (v : V ⊗[k] K) : Scheme :=
-  Scheme.zeroScheme
-    ((Scheme.Modules.pullback (FieldExtension.toSource k K X.hom)).obj ℒ)
-    (baseChangeSectionOfHom X K ℒ ψ b v)
-
-/-- The divisor of a scalar-extended vector is definitionally the zero scheme of its associated
-section. -/
-theorem fiberDivisor_eq_zeroScheme
-    (ℒ : X.left.Modules) [Scheme.Modules.Invertible ℒ]
-    (ψ : ModuleCat.of k V ⟶ Scheme.Hom.globalSectionsMod X.hom ℒ)
-    (b : Module.Basis (Fin r) k V) (v : V ⊗[k] K) :
-    fiberDivisorOfHom X K ℒ ψ b v =
-      Scheme.zeroScheme
-        ((Scheme.Modules.pullback (FieldExtension.toSource k K X.hom)).obj ℒ)
-        (baseChangeSectionOfHom X K ℒ ψ b v) :=
-  rfl
-
-/-- The fibre of the universal divisor over a field-valued parameter point is isomorphic to the
-zero scheme of the section associated to the corresponding scalar-extended vector. -/
-theorem pullback_universalDivisorProjection_isIsomorphic_fiberDivisor
-    (ℒ : X.left.Modules) [Scheme.Modules.Invertible ℒ]
-    (ψ : ModuleCat.of k V ⟶ Scheme.Hom.globalSectionsMod X.hom ℒ)
-    (b : Module.Basis (Fin r) k V) (x : AffineParameterPoint k K r) :
-    IsIsomorphic
-      (Limits.pullback (universalDivisorProjection X ℒ ψ b) x.toPoint)
-      (fiberDivisorOfHom X K ℒ ψ b (pointVector b x)) := sorry
 
 end BaseChange
 

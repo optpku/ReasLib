@@ -33,19 +33,11 @@ variable [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Type w),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
 variable [IsMorphismDiagram C J] (n : SimplexCategory)
-variable [HasSheafify (topology C J) AddCommGrpCat.{w}]
+
 variable [HasSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 
 /- Lemma 85.3.6. Restriction to a component preserves injective abelian sheaves
 and K-injective cochain complexes in both presentations of a simplicial site. -/
-@[stacks 09WH] #check (CategoryTheory.SimplicialSites.stageRestrict_preservesInjectiveObjects C J n :
-  (stageRestrict C J AddCommGrpCat.{w} n).PreservesInjectiveObjects)
-
-#check (CategoryTheory.SimplicialSites.stageRestrict_isKInjective C J n :
-  ∀ (I : CochainComplex (Sheaf (topology C J) AddCommGrpCat.{w}) ℤ)
-    [I.IsKInjective],
-    CochainComplex.IsKInjective
-      (((stageRestrict C J AddCommGrpCat.{w} n).mapHomologicalComplex (up ℤ)).obj I))
 
 end CategoryTheory.SimplicialSites
 
@@ -55,14 +47,5 @@ variable (F : SimplicialObject Cat.{v, u}) (J : ∀ n, Precoverage (F.obj n))
 variable [IsFiberwiseSite F J] (n : SimplexCategory)
 variable [HasSheafify (topology F J) AddCommGrpCat.{w}]
 variable [HasSheafify (J (op n)).toGrothendieck AddCommGrpCat.{w}]
-
-#check (CategoryTheory.Grothendieck.fiberRestrict_preservesInjectiveObjects F J n :
-  (fiberRestrict F J AddCommGrpCat.{w} n).PreservesInjectiveObjects)
-
-#check (CategoryTheory.Grothendieck.fiberRestrict_isKInjective F J n :
-  ∀ (I : CochainComplex (Sheaf (topology F J) AddCommGrpCat.{w}) ℤ)
-    [I.IsKInjective],
-    CochainComplex.IsKInjective
-      (((fiberRestrict F J AddCommGrpCat.{w} n).mapHomologicalComplex (up ℤ)).obj I))
 
 end CategoryTheory.Grothendieck

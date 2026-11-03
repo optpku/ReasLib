@@ -51,12 +51,7 @@ variable [HasDerivedCategory
   (Sheaf (Spec (CommRingCat.of k)).smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) (Spec (CommRingCat.of k)).smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -89,67 +84,6 @@ variable [X.left.smallEtaleTopology.HasSheafCompose
   (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})]
 
 include h_noeth h_sep h_ft
-
-/-- Over an algebraically closed field, compactly supported cohomology of a
-bounded-below complex with torsion constructible cohomology on a separated
-finite-type scheme is finite over the Noetherian coefficient ring in every
-integer degree. -/
-@[stacks 0GLH]
-theorem etaleDerivedCohomologyCompactSupport_finite_of_plusTorsionConstructible
-    [IsAlgClosed k]
-    (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))
-    (h_cons :
-      DerivedCategory.cohomologyIn
-        (Sheaf.IsConstructibleEtaleModule
-          (fun {Z} g ↦
-            ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-              X.left.smallEtaleTopology Z.smallEtaleTopology).obj)
-          (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G)) K)
-    (h_tors : etaleDerivedIsTorsion K) (h_bdd : ∃ n : ℤ, DerivedCategory.IsGE K n)
-    (i : ℤ) :
-    Module.Finite Λ (etaleDerivedCohomologyCompactSupport P i K) :=
-  sorry
-
-/-- Over an algebraically closed field, compactly supported cohomology of a
-complex with constructible cohomology on a separated finite-type scheme is finite
-in every integer degree when the Noetherian coefficient ring is torsion. -/
-@[stacks 0GLH]
-theorem etaleDerivedCohomologyCompactSupport_finite_of_isTorsion
-    [IsAlgClosed k]
-    (hΛ : AddMonoid.IsTorsion Λ)
-    (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))
-    (h_cons :
-      DerivedCategory.cohomologyIn
-        (Sheaf.IsConstructibleEtaleModule
-          (fun {Z} g ↦
-            ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-              X.left.smallEtaleTopology Z.smallEtaleTopology).obj)
-          (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G)) K)
-    (i : ℤ) :
-    Module.Finite Λ (etaleDerivedCohomologyCompactSupport P i K) :=
-  sorry
-
-/-- Compactly supported cohomology of a constructible admissible complex on a
-separated finite-type scheme over an algebraically closed field is finite over
-the Noetherian coefficient ring in every integer degree. -/
-instance instModuleFiniteEtaleDerivedCohomologyCompactSupport [IsAlgClosed k]
-    (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))
-    [h_cons : Fact (
-      DerivedCategory.cohomologyIn
-        (Sheaf.IsConstructibleEtaleModule
-          (fun {Z} g ↦
-            ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-              X.left.smallEtaleTopology Z.smallEtaleTopology).obj)
-          (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G)) K)]
-    [h_adm : Fact (Derived.compactSupportAdmissible X.left Λ K)] (i : ℤ) :
-    Module.Finite Λ (etaleDerivedCohomologyCompactSupport P i K) := by
-  have h_admissible := h_adm.out
-  unfold Derived.compactSupportAdmissible at h_admissible
-  rcases h_admissible with ⟨h_tors, h_bdd⟩ | hΛ
-  · exact etaleDerivedCohomologyCompactSupport_finite_of_plusTorsionConstructible
-      X P K h_cons.out h_tors h_bdd i
-  · exact etaleDerivedCohomologyCompactSupport_finite_of_isTorsion
-      X P hΛ K h_cons.out i
 
 end AlgebraicGeometry.Scheme.Etale
 

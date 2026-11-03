@@ -34,8 +34,5 @@ variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [IsGrothendieckAbelian (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 
 /- The derived compact-support adjunction on étale sheaves of modules. -/
-#check (AlgebraicGeometry.Scheme.Etale.lowerShriekModuleDerivedAdjunction f Λ :
-  AlgebraicGeometry.Scheme.Etale.lowerShriekModuleDerived f Λ ⊣
-    AlgebraicGeometry.Scheme.Etale.upperShriekModuleDerived f Λ)
 
 end

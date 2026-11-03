@@ -167,44 +167,6 @@ variable {A : Type u} {B : Type v} [CommRing A] [CommRing B]
 variable [IsCompleteLocalRing A] [IsCompleteLocalRing B]
 variable {f : A →+* B}
 
-/-- For complete Noetherian local endpoints, the regular-sequence kernel
-condition is independent of the chosen good factorization. -/
-@[stacks 09QA "independence of good factorization"]
-theorem isCompleteIntersection_iff_of_complete
-    (P : GoodFactorization.{u, v, w} f) (Q : GoodFactorization.{u, v, x} f)
-    [IsNoetherianRing A] [IsNoetherianRing B]
-    : P.IsCompleteIntersection ↔ Q.IsCompleteIntersection := sorry
-
-/-- Every local homomorphism between complete Noetherian local rings admits a
-good factorization. -/
-theorem nonempty (f : A →+* B) [IsLocalHom f]
-    [IsNoetherianRing A] [IsNoetherianRing B] :
-    Nonempty (GoodFactorization.{u, v, max u v} f) := sorry
-
-/-- The factorization criterion for `RingHom.IsCompleteIntersection` is independent of the
-chosen good factorization, even when its intermediate ring lives in a different universe. -/
-@[stacks 09QA "complete-intersection homomorphism criterion"]
-theorem isCompleteIntersection_iff (P : GoodFactorization.{u, v, w} f)
-    [IsNoetherianRing A] [IsNoetherianRing B] :
-    f.IsCompleteIntersection ↔ P.IsCompleteIntersection := by
-  constructor
-  · rintro ⟨Q, hQ⟩
-    exact (isCompleteIntersection_iff_of_complete Q P).mp hQ
-  · intro hP
-    letI : IsLocalHom f := P.isLocalHom
-    obtain ⟨Q⟩ := nonempty f
-    exact ⟨Q, (isCompleteIntersection_iff_of_complete P Q).mp hP⟩
-
-/-- Lemma 23.9.1 (Tag 09QA): for a local homomorphism between complete
-Noetherian local rings, one good factorization has regular-sequence kernel if
-and only if every good factorization does. -/
-@[stacks 09QA]
-theorem exists_isCompleteIntersection_iff_forall
-    (f : A →+* B) [IsLocalHom f]
-    [IsNoetherianRing A] [IsNoetherianRing B] :
-    (∃ P : GoodFactorization.{u, v, max u v} f, P.IsCompleteIntersection) ↔
-      ∀ P : GoodFactorization.{u, v, max u v} f, P.IsCompleteIntersection := sorry
-
 end CompleteEndpoints
 
 end GoodFactorization

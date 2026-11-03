@@ -21,8 +21,4 @@ universe u
 limit of morphisms `f_i : X_i ⟶ Y_i` that are proper and of finite
 presentation, with affine transitions on both systems, and with each `Y_i` of
 finite presentation over `ℤ`. -/
-@[stacks 0A0X] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_properNoetherianApproximation :
-    ∀ {X Y : AlgebraicSpace (Spec (CommRingCat.of (ULift.{u} ℤ)))} (f : X ⟶ Y)
-      [Proper f] [IsQuasiCompact Y] [IsQuasiSeparated Y],
-      Nonempty (ProperNoetherianApproximation f))
+

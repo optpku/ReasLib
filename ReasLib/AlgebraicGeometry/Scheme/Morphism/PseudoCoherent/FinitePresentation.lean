@@ -24,8 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.PseudoCoherent
 
-/-- A pseudo-coherent morphism of schemes is locally of finite presentation. -/
-instance locallyOfFinitePresentation {X Y : Scheme.{u}} (f : X ⟶ Y) [PseudoCoherent f] :
-    LocallyOfFinitePresentation f := sorry
-
 end AlgebraicGeometry.PseudoCoherent

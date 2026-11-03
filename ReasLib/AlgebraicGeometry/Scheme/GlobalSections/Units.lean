@@ -37,13 +37,6 @@ noncomputable abbrev unitsQuotient
   ((Scheme.globalSectionsRing X)ˣ) ⧸
     (Units.map (globalSectionsMap f).toMonoidHom).range
 
-/-- The carrier of `unitsQuotient` is the explicit quotient of global units by scalar units. -/
-theorem unitsQuotient_def
-    (f : X ⟶ Spec (CommRingCat.of R)) :
-    unitsQuotient f =
-      (((Scheme.globalSectionsRing X)ˣ) ⧸
-        (Units.map (globalSectionsMap f).toMonoidHom).range) := sorry
-
 /-- The scalar-unit quotient is canonically a commutative group. -/
 noncomputable instance instCommGroupUnitsQuotient
     (f : X ⟶ Spec (CommRingCat.of R)) : CommGroup (unitsQuotient f) :=

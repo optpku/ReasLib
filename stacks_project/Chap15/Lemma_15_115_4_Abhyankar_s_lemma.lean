@@ -21,5 +21,3 @@ Lemma 15.116.4.
 @stack 0BRM
 -/
 
-@[stacks 0BRM "Lemma 15.115.4: Abhyankar formal smoothness after tame base change"]
-#check @DVR.Field.BaseChange.formallySmoothAtOfTameAndDvd

@@ -29,5 +29,4 @@ change. The statement retains the source's finite-type hypothesis and conclusion
 diagram, with `R → S` of finite type and the canonical map `R' ⊗[R] S → S'` surjective. If
 `R → S` is quasi-finite at the prime below `q'`, then `R' → S'` is finite type and quasi-finite
 at `q'`. -/
-@[stacks 00PN]
-#check @Algebra.FiniteType.quasiFiniteAt_baseChange_of_surjective
+

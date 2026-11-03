@@ -32,19 +32,4 @@ variable [IsFiberwiseSite F J] (n : SimplexCategory)
 variable [HasSheafify (topology F J) AddCommGrpCat.{w}]
 variable [HasSheafify (J (op n)).toGrothendieck AddCommGrpCat.{w}]
 
-/-- Restriction to any component of a fiberwise simplicial site preserves injective
-abelian sheaves. -/
-instance fiberRestrict_preservesInjectiveObjects :
-    (fiberRestrict F J AddCommGrpCat.{w} n).PreservesInjectiveObjects :=
-  sorry
-
-/-- Termwise restriction to any component of a fiberwise simplicial site preserves
-K-injective cochain complexes of abelian sheaves. -/
-instance fiberRestrict_isKInjective
-    (I : CochainComplex (Sheaf (topology F J) AddCommGrpCat.{w}) ℤ)
-    [I.IsKInjective] :
-    CochainComplex.IsKInjective
-      (((fiberRestrict F J AddCommGrpCat.{w} n).mapHomologicalComplex (up ℤ)).obj I) :=
-  sorry
-
 end CategoryTheory.Grothendieck

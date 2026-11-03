@@ -19,8 +19,6 @@ import StacksCheckRecall
 
 /- Lemma 10.161.10: a derivation which does not kill the defining element forces the
 normalization in the associated degree-`p` extension to be finite. -/
-@[stacks 0AE0]
-#check @IsIntegrallyClosed.integralClosure_adjoinRoot_pthSub_finite_of_derivation
 
 /- The nonvanishing derivative also gives the canonical irreducibility input for the extension. -/
 @[stacks 0AE0 "irreducible p-th-root polynomial companion"]

@@ -20,29 +20,6 @@ namespace Algebra
 
 universe w
 
-/-- An essentially finite type extension of fields has finite transcendence degree. -/
-theorem trdeg_lt_aleph0_of_essFiniteType
-    {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
-    [Algebra.EssFiniteType K L] :
-    trdeg K L < Cardinal.aleph0 := sorry
-
-/-- The natural-number transcendence degrees in a tower add whenever both relative degrees are
-finite. This is the `Cardinal.toNat` form of the cardinal-valued tower formula. -/
-theorem trdeg_toNat_add_eq_of_lt_aleph0
-    {K : Type u} {L : Type v} {M : Type w}
-    [Field K] [Field L] [Field M]
-    [Algebra K L] [Algebra L M] [Algebra K M] [IsScalarTower K L M]
-    [FaithfulSMul K L] [FaithfulSMul L M] [FaithfulSMul K M]
-    (hKL : trdeg K L < Cardinal.aleph0) (hLM : trdeg L M < Cardinal.aleph0) :
-    Cardinal.toNat (trdeg K L) + Cardinal.toNat (trdeg L M) = Cardinal.toNat (trdeg K M) := sorry
-
-/-- In an essentially finite type extension of fields, zero natural-number transcendence degree
-is equivalent to algebraicity. -/
-theorem trdeg_toNat_eq_zero_iff_isAlgebraic_of_essFiniteType
-    {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
-    [Algebra.EssFiniteType K L] :
-    Cardinal.toNat (trdeg K L) = 0 ↔ Algebra.IsAlgebraic K L := sorry
-
 end Algebra
 
 namespace FieldExtension

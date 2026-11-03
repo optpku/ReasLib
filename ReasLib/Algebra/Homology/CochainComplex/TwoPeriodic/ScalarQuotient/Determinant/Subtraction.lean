@@ -20,16 +20,4 @@ universe u v
 
 namespace CategoryTheory.TwoPeriodicEndomorphism
 
-/-- For regular scalars `a`, `b`, and `b - a` on a finite dimension-one module, the
-associated scalar quotient determinants satisfy the subtraction cross-product relation. -/
-theorem scalarQuotientDeterminant_sub_mul_same
-    {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    (M : Type v) [AddCommGroup M] [Module A M] [Module.Finite A M]
-    (a b : A) (ha : IsSMulRegular M a) (hb : IsSMulRegular M b)
-    (hba : IsSMulRegular M (b - a)) (hdim : Module.supportDim A M = 1) :
-    scalarQuotientDeterminant M a (b - a) ha hba hdim *
-        scalarQuotientDeterminant M b b hb hb hdim =
-      scalarQuotientDeterminant M b (b - a) hb hba hdim *
-        scalarQuotientDeterminant M a b ha hb hdim := sorry
-
 end CategoryTheory.TwoPeriodicEndomorphism

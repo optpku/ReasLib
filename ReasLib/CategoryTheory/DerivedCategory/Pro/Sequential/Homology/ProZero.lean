@@ -37,14 +37,5 @@ def IsProZero (K : SequentialInverseSystem (DerivedCategory A)) : Prop :=
     _root_.CategoryTheory.Pro.HasValue
       (K ⋙ DerivedCategory.homologyFunctor A (-(p : ℤ))) (0 : A)
 
-/-- Pro-zero negative homology is equivalent to eventual vanishing of every negative-degree
-homology transition system. -/
-theorem isProZero_iff_eventuallyZeroTransitions
-    (K : SequentialInverseSystem (DerivedCategory A)) :
-    IsProZero K ↔
-      ∀ p : ℕ, 0 < p →
-        PreorderInverseSystem.Transition.EventuallyZero
-          (K ⋙ DerivedCategory.homologyFunctor A (-(p : ℤ))) := sorry
-
 end Negative
 end CategoryTheory.DerivedCategory.Pro.Sequential.Homology

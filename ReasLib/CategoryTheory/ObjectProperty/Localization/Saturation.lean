@@ -31,13 +31,6 @@ variable {D : Type u} [Category.{v} D]
 
 namespace fullSubcategoryLocalizationSystem
 
-/-- Stacks 0GSL: the restriction of a saturated system to a full subcategory consists exactly
-of the arrows whose image under the localized inclusion is an isomorphism. -/
-@[stacks 0GSL "saturation of a restricted localization system"]
-theorem eq_inverseImage_isomorphisms [IsSaturatedMultiplicativeSystem S] :
-    fullSubcategoryLocalizationSystem P S =
-      (isomorphisms S.Localization).inverseImage (P.ι ⋙ S.Q) := sorry
-
 end fullSubcategoryLocalizationSystem
 
 end CategoryTheory

@@ -23,11 +23,4 @@ universe u
         ((Limits.prod.snd : X ⨯ Y ⟶ Y).left) (terminal.from X).left g.left)
 
 /- The field comparison identifies all integer degrees with their negative Chow degree. -/
-#check (AlgebraicGeometry.BivariantClass.chowEquiv :
-  {k : Type u} → [Field k] → (X : SchemeOverField k) →
-    [LocallyOfFiniteType X.hom] → (p : ℤ) →
-      @AddEquiv (BivariantClass (fun _ ↦ 0) (terminal.from X) p)
-        (RelativeChow (fun _ ↦ 0) X (-p))
-        (@AddSemigroup.toAdd _
-          (BivariantClass.pointwiseAddCommGroup (fun _ ↦ 0) (terminal.from X) p).toAddCommMonoid.toAddMonoid.toAddSemigroup)
-        inferInstance)
+

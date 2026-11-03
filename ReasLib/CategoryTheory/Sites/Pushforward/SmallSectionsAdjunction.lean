@@ -37,34 +37,6 @@ variable [G.IsCocontinuous J K] [G.IsContinuous J K]
 variable [∀ F : Sheaf J (Type w), ∀ Y : Dᵒᵖ,
   Small.{w} (StructuredArrow.proj Y G.op ⋙ F.obj).sections]
 
-/-- Transpose the specified sheaf morphism using the actual pointwise universal lift. -/
-def sheafPushforwardOfSmallSectionsHomEquiv
-    (F : Sheaf J (Type w)) (N : Sheaf K (Type w)) :
-    (N ⟶ (sheafPushforwardOfSmallSections G J K).obj F) ≃
-      ((G.sheafPushforwardContinuous (Type w) J K).obj N ⟶ F) where
-  toFun η := ObjectProperty.homMk
-    (whiskerLeft G.op η.hom ≫ pointwiseRightKanExtensionCounit G.op F.obj)
-  invFun η := ObjectProperty.homMk
-    ((pointwiseRightKanExtension G.op F.obj).liftOfIsRightKanExtension
-      (pointwiseRightKanExtensionCounit G.op F.obj) N.obj η.hom)
-  left_inv := sorry
-  right_inv := sorry
-
-/-- The Hom equivalence supplies actual unit and counit maps for sheaf direct image. -/
-def sheafPushforwardOfSmallSectionsAdjunction :
-    G.sheafPushforwardContinuous (Type w) J K ⊣ sheafPushforwardOfSmallSections G J K :=
-  Adjunction.mkOfHomEquiv
-    { homEquiv := fun N F ↦ (sheafPushforwardOfSmallSectionsHomEquiv G J K F N).symm
-      homEquiv_naturality_left_symm := sorry
-      homEquiv_naturality_right := sorry }
-
-/-- Continuous inverse image with the actual small-section right adjoint.
-Its finite-limit preservation is a law of continuous sheaf precomposition. -/
-def morphismOfTopoiOfSmallSheafSections : MorphismOfTopoiIn K J where
-  inverseImageFunctor := ⟨G.sheafPushforwardContinuous (Type w) J K, by sorry⟩
-  pushforward := sheafPushforwardOfSmallSections G J K
-  adjunction := sheafPushforwardOfSmallSectionsAdjunction G J K
-
 end Types
 
 end CategoryTheory.Functor

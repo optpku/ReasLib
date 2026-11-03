@@ -20,11 +20,3 @@ spectra.  The chapter records both source clauses and the reusable closed-point 
 
 @[expose] public section
 
-@[stacks 00GD "(1), closed points of a constructible image"]
-#check @PrimeSpectrum.closedPoints_comap_image
-
-@[stacks 00GD "closed-point trace of a constructible image"]
-#check @PrimeSpectrum.closedPointsTrace_comap_image
-
-@[stacks 00GD "(2), dense closed-point trace"]
-#check @PrimeSpectrum.mem_comap_image_iff_dense_closedPoints

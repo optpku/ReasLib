@@ -26,30 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Fpqc.AffineLineStalkSpectrum
 
-/-- The stalk-spectrum coproduct morphism for the affine line over a field is
-flat. -/
-theorem flat (k : Type u) [Field k] :
-    Flat (AlgebraicGeometry.stalkSpectrumCoproductTo
-      (PuncturedAffineSpace.coordinateSpectrum (Fin 1) k)) := sorry
-
-/-- The stalk-spectrum coproduct morphism for the affine line over a field is
-surjective. -/
-theorem surjective (k : Type u) [Field k] :
-    Surjective (AlgebraicGeometry.stalkSpectrumCoproductTo
-      (PuncturedAffineSpace.coordinateSpectrum (Fin 1) k)) := sorry
-
-/-- The stalk-spectrum coproduct morphism for the affine line over a field is
-not quasi-compact. -/
-theorem not_quasiCompact (k : Type u) [Field k] :
-    ¬ QuasiCompact (AlgebraicGeometry.stalkSpectrumCoproductTo
-      (PuncturedAffineSpace.coordinateSpectrum (Fin 1) k)) := sorry
-
-/-- The singleton family of the affine-line stalk-spectrum coproduct morphism
-is not fpqc-covering. -/
-theorem not_covering (k : Type u) [Field k] :
-    ¬ Scheme.FpqcCovering
-      (fun _ : PUnit ↦ CategoryTheory.Over.mk
-        (AlgebraicGeometry.stalkSpectrumCoproductTo
-          (PuncturedAffineSpace.coordinateSpectrum (Fin 1) k))) := sorry
-
 end AlgebraicGeometry.Scheme.Fpqc.AffineLineStalkSpectrum

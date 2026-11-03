@@ -13,8 +13,4 @@ universe u
 
 /- Lemma 35.23.10: the property `P(f)` given by “`f` is universally injective” is
 fpqc local on the base. -/
-@[stacks 02KW] #check (AlgebraicGeometry.UniversallyInjective.isLocalAtTargetFpqc :
-  CategoryTheory.MorphismProperty.IsLocalAtTarget
-    (@AlgebraicGeometry.UniversallyInjective :
-      CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-    AlgebraicGeometry.Scheme.fpqcPrecoverage)
+

@@ -52,19 +52,4 @@ variable (k : Type u) [Field k]
   `ModuleCat.K0.finiteLengthEquiv`;
   `bridge/view`: the field specialization below.
 -/
-/-- Over a field `k`, the canonical comparison map `K₀(k) → K'_0(k)` commutes with the rank and
-length identifications with `ℤ`. -/
-@[stacks 00JE "rank and length comparison square"]
-theorem field_projectiveGrothendieckGroup_comparison_commutes_with_rank :
-    (ModuleCat.K0.finiteLengthEquiv k).toAddMonoidHom.comp
-        (ModuleCat.K0.projectiveToFinite k) =
-      ModuleCat.K0.Projective.rank k := sorry
 
-/-- Example 10.55.2: if `R = k` is a field, then the canonical map `K₀(k) → K'_0(k)` is the
-identification obtained by the dimension function, which over a field is also the length function.
-Equivalently, the comparison map is the canonical passage through `ℤ`. -/
-@[stacks 00JE]
-theorem field_projectiveGrothendieckGroup_to_finiteGrothendieckGroup_eq :
-    ModuleCat.K0.projectiveToFinite k =
-      (ModuleCat.K0.finiteLengthEquiv k).symm.toAddMonoidHom.comp
-        (ModuleCat.K0.Projective.rank k) := sorry

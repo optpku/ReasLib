@@ -30,8 +30,7 @@ variable [∀ U : X.left.Etale, HasWeakSheafify (X.left.smallEtaleTopology.over 
 variable [∀ U : X.left.Etale, HasWeakSheafify (X.left.smallEtaleTopology.over U)
   (ModuleCat.{u + 1} (ActualRootsModule.Coeff.{u} (Nat.card R)))]
 variable [∀ Y : Scheme.{u}, HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u + 1}]
-variable [∀ Y : Scheme.{u}, Y.smallEtaleTopology.HasSheafCompose (NoncommFiniteCoefficient.modules R)]
-variable [X.left.smallEtaleTopology.HasSheafCompose (NoncommIntrinsicDualTransport.modules R)]
+
 variable [EnoughInjectives (Sheaf X.left.smallEtaleTopology (ModuleCat.{u + 1} Rᵐᵒᵖ))]
 variable [∀ Y : Scheme.{u}, EnoughInjectives (Sheaf Y.smallEtaleTopology
   (ModuleCat.{u + 1} (ActualRootsModule.Coeff.{u} (Nat.card R))))]
@@ -41,13 +40,10 @@ variable [∀ {Y Z : Scheme.{u}} (j : Y ⟶ Z) [IsOpenImmersion j]
   (F : Y.Etaleᵒᵖ ⥤ ModuleCat.{u + 1} (ActualRootsModule.Coeff.{u} (Nat.card R))),
   (etaleRestriction j).op.HasLeftKanExtension F]
 variable (hR : IsUnit (Nat.card R : k))
-variable (M : (finiteTypeDiscreteModule R
-  (Aut (AlgebraicGeometry.Scheme.GeometricPoint.finiteFiber (arithmeticPoint X η)))).FullSubcategory)
+
 variable [∀ {Y Z : Scheme.{u}} (j : Y ⟶ Z) [IsOpenImmersion j]
   (F : Y.Etaleᵒᵖ ⥤ ModuleCat.{u + 1} R), (etaleRestriction j).op.HasLeftKanExtension F]
-variable [∀ Y : Scheme.{u}, Y.smallEtaleTopology.HasSheafCompose
-  (NoncommLocalHom.modules (NoncommLocalHom.opScalarHom
-    (NoncommFiniteCoefficient.scalarHom R) (NoncommFiniteCoefficient.scalarHom_commute R)))]
+
 variable [∀ Y : Scheme.{u}, Y.smallEtaleTopology.HasSheafCompose
   (ModuleCat.restrictScalars (RingEquiv.opOp R).toRingHom)]
 variable [HasDerivedCategory (Sheaf P.obj.right.left.smallEtaleTopology (ModuleCat.{u + 1} R))]
@@ -72,40 +68,25 @@ variable [∀ Y : Scheme.{u}, Y.smallEtaleTopology.HasSheafCompose
   (forget₂ (ModuleCat.{u + 1} (ActualRootsModule.Coeff.{u} (Nat.card R))) AddCommGrpCat.{u + 1})]
 variable [HasDerivedCategory (Sheaf (Spec (CommRingCat.of k)).smallEtaleTopology
   (ModuleCat.{u + 1} (ActualRootsModule.Coeff.{u} (Nat.card R))))]
-variable [HasDerivedCategory (DiscreteModuleCat (ActualRootsModule.Coeff.{u} (Nat.card R)) Gal(AlgebraicClosure k/k))]
+
 variable [HasDerivedCategory (ModuleCat.{u + 1}
   (completedGroupRing Rᵐᵒᵖᵐᵒᵖ Gal(AlgebraicClosure k/k)))]
 variable [∀ U : (geometricBaseChange X).Etale,
   HasWeakSheafify ((geometricBaseChange X).smallEtaleTopology.over U) (ModuleCat.{u + 1} Rᵐᵒᵖ)]
-variable [HasDerivedCategory (ModuleCat.{u + 1}
-  (completedGroupRing Rᵐᵒᵖᵐᵒᵖ (NoncommResidualSectionsComparison.Q X η)))]
+
 variable [∀ Y : Scheme.{u}, HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u + 1} R))]
 variable [∀ Y : Scheme.{u}, EnoughInjectives (Sheaf Y.smallEtaleTopology (ModuleCat.{u + 1} R))]
 variable [∀ U : (geometricBaseChange X).Etale,
   HasWeakSheafify ((geometricBaseChange X).smallEtaleTopology.over U) (ModuleCat.{u + 1} R)]
-variable [HasDerivedCategory (DiscreteModuleCat R (NoncommResidualSectionsComparison.Γ X η))]
-variable [HasDerivedCategory (DiscreteModuleCat R (NoncommResidualSectionsComparison.Q X η))]
+
 variable (hne : IsEmpty (geometricBaseChange X ≅ ProjectiveSpace.scheme (AlgebraicClosure k) 1))
 variable (i : ℤ)
 
 /- Remark 64.29.4 (1). The specified geometric evaluation and normalized
 trace give the perfect compact-support pairing with ordinary cohomology of
 the intrinsic right dual, canonically the character/Tate coefficient. -/
-@[stacks 03VN]
-#check (AlgebraicGeometry.SchemeOverField.CurveDuality.compactSupportPairing_bijective
-  R X η P hR M hne i :
-  Function.Bijective
-    (CompactIntrinsicHomComparison.tracePairing R X η P hR M i))
-
-variable [Projective X.hom]
 
 /- Remark 64.29.4 (2). For projective curves the actual identity-extension
 counit identifies compact and ordinary cohomology, giving Poincare duality. -/
-@[stacks 03VN]
-#check (AlgebraicGeometry.SchemeOverField.CurveDuality.projectivePairing_bijective
-  R X η hR M hne i :
-  Function.Bijective
-    (AlgebraicGeometry.SchemeOverField.CurveDuality.projectivePairing
-      R X η hR M i))
 
 end

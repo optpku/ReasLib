@@ -32,9 +32,5 @@ variable (α : R ⟶ R') [Epi α]
 
 /- Lemma 18.11.4 (0930): an epimorphism of sheaves of rings induces a fully faithful
 restriction-of-scalars functor on sheaves of modules. -/
-@[stacks 0930]
-#check
-  (restrictScalarsFullyFaithfulOfEpi (α := α) :
-    (restrictScalars.{z} α).FullyFaithful)
 
 end SheafOfModules

@@ -22,13 +22,6 @@ open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 universe u
 
 /- Lemma 109.5.1 (1): the diagonal of the stack of curves is separated. -/
-@[stacks 0DSQ] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.has_separated_diagonal :
-    ∀ S : Scheme.{u}, CohStack.Hom.has (@AlgebraicSpace.Separated S)
-      (CohStack.diagonal (Spaces.Curves.toGroupoids S)))
 
 /- Lemma 109.5.1 (2): the diagonal of the stack of curves is of finite presentation. -/
-@[stacks 0DSQ] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instFinitePresentation_diagonal :
-    ∀ S : Scheme.{u},
-      CohStack.Hom.FinitePresentation (CohStack.diagonal (Spaces.Curves.toGroupoids S)))
+

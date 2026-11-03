@@ -35,24 +35,9 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Ty
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
 variable [IsMorphismDiagram C J]
 variable [UnivLE.{max u v, w}]
-variable (O : Sheaf (topology C J) RingCat.{w})
-variable [(topology C J).HasSheafCompose (forget RingCat.{w})]
+
 variable [∀ n, ((J n).toGrothendieck).HasSheafCompose (forget RingCat.{w})]
 variable [∀ n, HasSheafify ((J n).toGrothendieck) (Type w)]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w,
-    (ofStage C n).op.HasPointwiseRightKanExtension P]
-variable [HasWeakSheafify (topology C J) (Type w)]
-
-/-- Module lower shriek from a fixed degree of a simplicial diagram of sites is
-exact if every outgoing simplex operator induces a flat morphism of ringed topoi. -/
-theorem moduleLowerShriek_exact (n : SimplexCategory)
-    (h_flat : ∀ {m : SimplexCategory} (φ : n ⟶ m),
-      ToposHom.IsFlat (ringedToposMap C J O φ)) :
-    exactFunctor
-      (SheafOfModules.{w} (componentRingSheaf C J O n))
-      (SheafOfModules.{w} O)
-      (moduleLowerShriek C J O n) :=
-  sorry
 
 end CategoryTheory.SimplicialSites
 
@@ -70,16 +55,5 @@ variable [∀ n, ∀ P : (F.obj (op n))ᵒᵖ ⥤ Type w,
     (ι F (op n)).op.HasPointwiseRightKanExtension P]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ ⥤ Type w),
     ((F.map φ.op).toFunctor).op.HasPointwiseRightKanExtension P]
-
-/-- Module lower shriek from a fixed fiber of a simplicial object of sites is
-exact if every outgoing simplex operator induces a flat morphism of ringed topoi. -/
-theorem fiberModuleLowerShriek_exact (n : SimplexCategory)
-    (h_flat : ∀ {m : SimplexCategory} (φ : n ⟶ m),
-      ToposHom.IsFlat (fiberRingedToposMap F J O φ)) :
-    exactFunctor
-      (SheafOfModules.{w} (fiberComponentRingSheaf F J O n))
-      (SheafOfModules.{w} O)
-      (fiberModuleLowerShriek F J O n) :=
-  sorry
 
 end CategoryTheory.Grothendieck

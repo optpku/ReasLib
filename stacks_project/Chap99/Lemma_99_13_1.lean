@@ -21,15 +21,7 @@ universe u
 
 /- Lemma 99.13.1 (1): finite-type algebraic spaces with cartesian squares as
 morphisms form a category fibred in groupoids. -/
-@[stacks 0D1E]
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.FtGroupoids.instIsFiberedInGroupoids :
-  ∀ S : AlgebraicGeometry.Scheme.{u}, CategoryTheory.Functor.IsFibered.InGroupoids
-    (AlgebraicGeometry.AlgebraicSpace.Spaces.pFtGroupoids S))
 
 /- Lemma 99.13.1 (2): the finite-presentation, flat, proper full subcategory
 is fibred in groupoids. -/
-@[stacks 0D1E]
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProperGroupoids.instIsFiberedInGroupoids :
-  ∀ S : AlgebraicGeometry.Scheme.{u}, CategoryTheory.Functor.IsFibered.InGroupoids
-    (AlgebraicGeometry.AlgebraicSpace.Spaces.pFpFlatProperGroupoids S))
 

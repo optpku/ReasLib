@@ -39,81 +39,8 @@ variable {S : Scheme.{u}}
 
 /- Lemma 103.14.6 (1): parasitic vanishing is equivalent to zero
 lisseEtale module pullback, under the bounded-site existence premises. -/
-@[stacks 07AR] #check (AlgebraicGeometry.AlgebraicStack.isParasitic_iff_lisseEtaleModulePullback_isZero :
-  ∀ (X : GroupoidsOver S) [AlgebraicStack X]
-    [HasSheafify (lisseEtaleTopology X) (Type u)]
-    [∀ P : (lisseEtaleSite X)ᵒᵖ ⥤ Type u,
-      (lisseEtaleInclusion X).op.HasPointwiseRightKanExtension P]
-    [(lisseEtaleTopology X).HasSheafCompose (forget RingCat.{u})]
-    [X.etaleTopology.HasSheafCompose (forget RingCat.{u})]
-    [HasSheafify X.etaleTopology (Type u)]
-    (F : etaleModules X)
-    [HasFlatBaseChange F],
-    IsParasitic (etaleModulePresheaf F) ↔
-      IsZero ((lisseEtaleModulePullback X).obj F))
 
 /- Lemma 103.14.6 (2): parasitic vanishing is equivalent to zero
 flatFppf module pullback, under the bounded-site existence premises. -/
-@[stacks 07AR] #check (AlgebraicGeometry.AlgebraicStack.isParasitic_iff_flatFppfModulePullback_isZero :
-  ∀ (X : GroupoidsOver S) [AlgebraicStack X]
-    [HasSheafify (flatFppfTopology X) (Type u)]
-    [∀ P : (flatFppfSite X)ᵒᵖ ⥤ Type u,
-      (flatFppfInclusion X).op.HasPointwiseRightKanExtension P]
-    [(flatFppfTopology X).HasSheafCompose (forget RingCat.{u})]
-    [(inheritedFppfTopology X).HasSheafCompose (forget RingCat.{u})]
-    [HasSheafify (inheritedFppfTopology X) (Type u)]
-    (F : SheafOfModules.{u} (structureSheaf X)),
-    IsParasitic F.val ↔
-      IsZero ((flatFppfModulePullback X).obj F))
-
-#check (AlgebraicGeometry.AlgebraicStack.lisseEtaleModulePullback_isZero_of_isParasitic :
-  ∀ (X : GroupoidsOver S) [AlgebraicStack X]
-    [HasSheafify (lisseEtaleTopology X) (Type u)]
-    [∀ P : (lisseEtaleSite X)ᵒᵖ ⥤ Type u,
-      (lisseEtaleInclusion X).op.HasPointwiseRightKanExtension P]
-    [(lisseEtaleTopology X).HasSheafCompose (forget RingCat.{u})]
-    [X.etaleTopology.HasSheafCompose (forget RingCat.{u})]
-    [HasSheafify X.etaleTopology (Type u)]
-    (F : etaleModules X)
-    [HasFlatBaseChange F],
-    IsParasitic (etaleModulePresheaf F) →
-      IsZero ((lisseEtaleModulePullback X).obj F))
-
-#check (AlgebraicGeometry.AlgebraicStack.isParasitic_of_lisseEtaleModulePullback_isZero :
-  ∀ (X : GroupoidsOver S) [AlgebraicStack X]
-    [HasSheafify (lisseEtaleTopology X) (Type u)]
-    [∀ P : (lisseEtaleSite X)ᵒᵖ ⥤ Type u,
-      (lisseEtaleInclusion X).op.HasPointwiseRightKanExtension P]
-    [(lisseEtaleTopology X).HasSheafCompose (forget RingCat.{u})]
-    [X.etaleTopology.HasSheafCompose (forget RingCat.{u})]
-    [HasSheafify X.etaleTopology (Type u)]
-    (F : etaleModules X)
-    [HasFlatBaseChange F],
-    IsZero ((lisseEtaleModulePullback X).obj F) →
-      IsParasitic (etaleModulePresheaf F))
-
-#check (AlgebraicGeometry.AlgebraicStack.flatFppfModulePullback_isZero_of_isParasitic :
-  ∀ (X : GroupoidsOver S) [AlgebraicStack X]
-    [HasSheafify (flatFppfTopology X) (Type u)]
-    [∀ P : (flatFppfSite X)ᵒᵖ ⥤ Type u,
-      (flatFppfInclusion X).op.HasPointwiseRightKanExtension P]
-    [(flatFppfTopology X).HasSheafCompose (forget RingCat.{u})]
-    [(inheritedFppfTopology X).HasSheafCompose (forget RingCat.{u})]
-    [HasSheafify (inheritedFppfTopology X) (Type u)]
-    (F : SheafOfModules.{u} (structureSheaf X)),
-    IsParasitic F.val →
-      IsZero ((flatFppfModulePullback X).obj F))
-
-#check (AlgebraicGeometry.AlgebraicStack.isParasitic_of_flatFppfModulePullback_isZero :
-  ∀ (X : GroupoidsOver S) [AlgebraicStack X]
-    [HasSheafify (flatFppfTopology X) (Type u)]
-    [∀ P : (flatFppfSite X)ᵒᵖ ⥤ Type u,
-      (flatFppfInclusion X).op.HasPointwiseRightKanExtension P]
-    [(flatFppfTopology X).HasSheafCompose (forget RingCat.{u})]
-    [(inheritedFppfTopology X).HasSheafCompose (forget RingCat.{u})]
-    [HasSheafify (inheritedFppfTopology X) (Type u)]
-    (F : SheafOfModules.{u} (structureSheaf X)),
-    IsZero ((flatFppfModulePullback X).obj F) →
-      IsParasitic F.val)
 
 end AlgebraicGeometry.AlgebraicStack

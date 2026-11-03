@@ -16,4 +16,3 @@ The slice-site morphism construction is owned by ReasLib's morphism-of-sites API
 
 @[expose] public section
 
-#check @CategoryTheory.IsMorphismOfSites.overPost

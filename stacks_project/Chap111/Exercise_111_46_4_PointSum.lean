@@ -17,8 +17,3 @@ universe u
     (x : Fin r → X.left) (hx : ∀ i, x i ∈ closedPoints X.left),
     X.left.IdealSheafData)
 
-#check (AlgebraicGeometry.Curve.instIsEffectiveCartierDivisor_pointSumDivisor :
-  ∀ {k : Type u} [Field k] [IsAlgClosed k]
-    (X : SchemeOverField k) [Curve X] [Smooth X.hom] {r : ℕ}
-    (x : Fin r → X.left) (hx : ∀ i, x i ∈ closedPoints X.left),
-    IsEffectiveCartierDivisor (Curve.pointSumDivisor X x hx).subschemeι)

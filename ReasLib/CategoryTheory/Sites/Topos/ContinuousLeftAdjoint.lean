@@ -74,16 +74,6 @@ noncomputable def pullbackIsoCocontinuous
   Functor.sheafPullbackConstruction.sheafPullbackIso u A J K ≪≫
     (Functor.LeftAdjoint.pullbackCocontinuousIsoConstruction u w adj A).symm
 
-/-- The lower-shriek functor attached to a continuous functor with
-a left adjoint is exact. -/
-@[stacks 08NH "(2)"]
-theorem pullbackExact
-    (u : C ⥤ D) (w : D ⥤ C) (adj : w ⊣ u)
-    [u.IsContinuous J K]
-    [∀ P : Cᵒᵖ ⥤ Type t, u.op.HasLeftKanExtension P]
-    [HasSheafify K (Type t)] :
-    exactFunctor (Sheaf J (Type t)) (Sheaf K (Type t)) (u.sheafPullback (Type t) J K) := sorry
-
 end LeftKanExtension
 
 end Functor.LeftAdjoint
@@ -102,36 +92,9 @@ noncomputable def pullbackIsoPushforward
     (u.sheafAdjunctionContinuous (Type t) J K)
     (Adjunction.sheafPushforwardContinuous adj K J)
 
-/-- A lower-shriek functor is a right adjoint whenever the
-identified continuous direct-image functor is a right adjoint. -/
-@[stacks 08NH "(3)"]
-theorem pullbackIsRightAdjoint
-    (u : C ⥤ D) (w : D ⥤ C) (adj : w ⊣ u)
-    [u.IsContinuous J K]
-    [(u.sheafPushforwardContinuous (Type t) J K).IsRightAdjoint]
-    [w.IsContinuous K J]
-    [(w.sheafPushforwardContinuous (Type t) K J).IsRightAdjoint] :
-    (u.sheafPullback (Type t) J K).IsRightAdjoint := sorry
-
 end Functor.ContinuousLeftAdjoint
 
 namespace Functor.CocontinuousLeftAdjoint
-
-/-- When the left adjoint `w` is cocontinuous, the lower-shriek
-functor attached to `u` is canonically the inverse-image functor of the induced morphism of
-topoi. -/
-@[stacks 08NH "(4)"]
-noncomputable def pullbackIsoInverseImage
-    (u : C ⥤ D) (w : D ⥤ C) (adj : w ⊣ u)
-    [u.IsContinuous J K]
-    [w.IsCocontinuous K J]
-    [∀ P : Cᵒᵖ ⥤ Type t, u.op.HasLeftKanExtension P]
-    [HasSheafify K (Type t)]
-    [∀ P : Dᵒᵖ ⥤ Type t, w.op.HasPointwiseRightKanExtension P] :
-    u.sheafPullback (Type t) J K ≅
-      (w.morphismOfTopoiInOfCocontinuous K J).inverseImage := by
-  simpa only [Functor.morphismOfTopoiInOfCocontinuous_inverseImage] using
-    Functor.LeftAdjoint.pullbackIsoCocontinuous u w adj (Type t)
 
 end Functor.CocontinuousLeftAdjoint
 

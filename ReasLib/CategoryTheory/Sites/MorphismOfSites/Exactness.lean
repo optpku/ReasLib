@@ -35,16 +35,4 @@ variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]
 variable {J : GrothendieckTopology C} {K : GrothendieckTopology D}
 
-/-- The inverse image along a morphism of sites is exact on sheaves of abelian groups. -/
-@[stacks 04JC "(1)"]
-theorem abelianPullback_exact
-    (u : C ⥤ D) [IsMorphismOfSites J K u]
-    [∀ P : Cᵒᵖ ⥤ AddCommGrpCat.{w}, u.op.HasLeftKanExtension P]
-    [HasSheafify J AddCommGrpCat.{w}]
-    [HasSheafify K AddCommGrpCat.{w}]
-    [PreservesFiniteLimits
-      (u.op.lan : (Cᵒᵖ ⥤ AddCommGrpCat.{w}) ⥤ Dᵒᵖ ⥤ AddCommGrpCat.{w})] :
-    exactFunctor (Sheaf J AddCommGrpCat.{w}) (Sheaf K AddCommGrpCat.{w})
-      (u.sheafPullback AddCommGrpCat.{w} J K) := sorry
-
 end CategoryTheory.Functor.IsMorphismOfSites

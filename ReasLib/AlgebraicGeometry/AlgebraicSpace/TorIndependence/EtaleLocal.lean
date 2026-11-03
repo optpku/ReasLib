@@ -109,86 +109,13 @@ theorem liftY_eq (D : EtaleDiagram X Y) :
     D.liftY = pullback.lift D.toY D.snd D.sqY.w :=
   rfl
 
-/-- The maps `W ⟶ B`, `U ⟶ X ×_B W`, and `V ⟶ Y ×_B W` are étale surjective. -/
-structure IsCover (D : EtaleDiagram X Y) : Prop where
-  /-- The morphism `W ⟶ B` is surjective. -/
-  surjective_toB : Surjective D.toB
-  /-- The morphism `U ⟶ X ×_B W` is étale. -/
-  etale_liftX : Etale D.liftX
-  /-- The morphism `U ⟶ X ×_B W` is surjective. -/
-  surjective_liftX : Surjective D.liftX
-  /-- The morphism `V ⟶ Y ×_B W` is étale. -/
-  etale_liftY : Etale D.liftY
-  /-- The morphism `V ⟶ Y ×_B W` is surjective. -/
-  surjective_liftY : Surjective D.liftY
-
-/-- Package the étale-surjective covering conditions of a diagram. -/
-def IsCover.of (D : EtaleDiagram X Y) (hB : Surjective D.toB) (hEtaleX : Etale D.liftX)
-    (hSurjX : Surjective D.liftX) (hEtaleY : Etale D.liftY)
-    (hSurjY : Surjective D.liftY) : D.IsCover where
-  surjective_toB := hB
-  etale_liftX := hEtaleX
-  surjective_liftX := hSurjX
-  etale_liftY := hEtaleY
-  surjective_liftY := hSurjY
-
-/-- A diagram is a cover iff `W ⟶ B`, `U ⟶ X ×_B W`, and `V ⟶ Y ×_B W` are étale
-surjective. -/
-theorem isCover_iff (D : EtaleDiagram X Y) :
-    D.IsCover ↔
-      Surjective D.toB ∧ Etale D.liftX ∧ Surjective D.liftX ∧ Etale D.liftY ∧
-        Surjective D.liftY := by
-  constructor
-  · intro h
-    exact ⟨h.surjective_toB, h.etale_liftX, h.surjective_liftX,
-      h.etale_liftY, h.surjective_liftY⟩
-  · rintro ⟨hB, hEtaleX, hSurjX, hEtaleY, hSurjY⟩
-    exact IsCover.of D hB hEtaleX hSurjX hEtaleY hSurjY
-
-/-- The spaces `U` and `V` are Tor independent over `W`. -/
-def torIndependent (D : EtaleDiagram X Y) : Prop :=
-  AlgebraicSpace.TorIndependentOver (Over.mk D.fst) (Over.mk D.snd)
-
-/-- `torIndependent` is Tor independence of `Over.mk D.fst` and `Over.mk D.snd`. -/
-theorem torIndependent_iff (D : EtaleDiagram X Y) :
-    D.torIndependent ↔
-      AlgebraicSpace.TorIndependentOver (Over.mk D.fst) (Over.mk D.snd) :=
-  Iff.rfl
-
 end EtaleDiagram
 
 variable {S : Scheme.{u}} {B : AlgebraicSpace S}
 
-/-- For every commutative diagram with étale vertical arrows, `U` and `V` are Tor
-independent over `W`. -/
-def forallEtale (X Y : Over B) : Prop :=
-  ∀ D : EtaleDiagram X Y, D.torIndependent
-
-/-- `forallEtale` is the universal étale-vertical Tor-independence condition. -/
-theorem forallEtale_iff (X Y : Over B) :
-    forallEtale X Y ↔ ∀ D : EtaleDiagram X Y, D.torIndependent :=
-  Iff.rfl
-
 namespace forallEtale
 
-/-- Tor independence of `U` and `V` over `W` on a given étale vertical diagram. -/
-theorem apply {X Y : Over B} (h : forallEtale X Y) (D : EtaleDiagram X Y) :
-    D.torIndependent :=
-  h D
-
 end forallEtale
-
-/-- There is a commutative étale-vertical diagram with étale-surjective maps
-`W ⟶ B`, `U ⟶ X ×_B W`, and `V ⟶ Y ×_B W` such that `U` and `V` are Tor independent
-over `W`. -/
-def existsEtaleCover (X Y : Over B) : Prop :=
-  ∃ D : EtaleDiagram X Y, D.IsCover ∧ D.torIndependent
-
-/-- `existsEtaleCover` is the existence of an étale-surjective covering diagram on
-which `U` and `V` are Tor independent over `W`. -/
-theorem existsEtaleCover_iff (X Y : Over B) :
-    existsEtaleCover X Y ↔ ∃ D : EtaleDiagram X Y, D.IsCover ∧ D.torIndependent :=
-  Iff.rfl
 
 /-- A commutative diagram as in `EtaleDiagram`, with `U`, `V`, and `W` schemes over
 `S`. -/
@@ -258,57 +185,6 @@ theorem schemeTorIndependent_iff (D : SchemeEtaleDiagram X Y) :
   Iff.rfl
 
 end SchemeEtaleDiagram
-
-/-- There is a covering diagram as in `existsEtaleCover` with `U`, `V`, `W` schemes
-such that `U` and `V` are Tor independent over `W` as schemes. -/
-def existsSchemeCover (X Y : Over B) : Prop :=
-  ∃ D : SchemeEtaleDiagram X Y, D.toEtaleDiagram.IsCover ∧ D.schemeTorIndependent
-
-/-- `existsSchemeCover` is the existence of a representable étale-surjective covering
-diagram on which `U` and `V` are Tor independent as schemes over `W`. -/
-theorem existsSchemeCover_iff (X Y : Over B) :
-    existsSchemeCover X Y ↔
-      ∃ D : SchemeEtaleDiagram X Y, D.toEtaleDiagram.IsCover ∧ D.schemeTorIndependent :=
-  Iff.rfl
-
-/-- Algebraic-space Tor independence agrees with scheme-level Tor independence when
-`X`, `Y`, and `B` are schemes over `S`. -/
-theorem ofOver_iff {B X Y : Over S} (f : X ⟶ B) (g : Y ⟶ B) :
-    AlgebraicSpace.TorIndependentOver (Over.mk (ofOverMap f)) (Over.mk (ofOverMap g)) ↔
-      Scheme.TorIndependentOver (Over.mk f.left) (Over.mk g.left) :=
-  sorry
-
-/-- Let `S` be a scheme. Let `B` be an algebraic space over `S`. Let
-`X`, `Y` be algebraic spaces over `B`. The following are equivalent: `X` and `Y`
-are Tor independent over `B`; for every commutative diagram with étale vertical
-arrows `U ⟶ X`, `W ⟶ B`, `V ⟶ Y`, the spaces `U` and `V` are Tor independent over
-`W`; for some such diagram with `W ⟶ B`, `U ⟶ X ×_B W`, and `V ⟶ Y ×_B W` étale
-surjective, the spaces `U` and `V` are Tor independent over `W`; and for some such
-covering diagram with `U`, `V`, `W` schemes, the schemes `U` and `V` are Tor
-independent over `W` in the sense of `Scheme.TorIndependentOver`. -/
-theorem tfae (X Y : Over B) :
-    List.TFAE [AlgebraicSpace.TorIndependentOver X Y, forallEtale X Y,
-      existsEtaleCover X Y, existsSchemeCover X Y] :=
-  sorry
-
-/-- Tor independence over `B` is equivalent to Tor independence of `U` and `V` over
-`W` for every étale vertical diagram. -/
-theorem iff_forallEtale (X Y : Over B) :
-    AlgebraicSpace.TorIndependentOver X Y ↔ forallEtale X Y :=
-  sorry
-
-/-- Tor independence over `B` is equivalent to the existence of an étale-surjective
-covering diagram on which `U` and `V` are Tor independent over `W`. -/
-theorem iff_existsEtaleCover (X Y : Over B) :
-    AlgebraicSpace.TorIndependentOver X Y ↔ existsEtaleCover X Y :=
-  sorry
-
-/-- Tor independence over `B` is equivalent to the existence of a representable
-étale-surjective covering diagram on which `U` and `V` are Tor independent as
-schemes over `W`. -/
-theorem iff_existsSchemeCover (X Y : Over B) :
-    AlgebraicSpace.TorIndependentOver X Y ↔ existsSchemeCover X Y :=
-  sorry
 
 end TorIndependentOver
 

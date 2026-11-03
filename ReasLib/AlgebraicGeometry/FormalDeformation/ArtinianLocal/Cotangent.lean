@@ -41,10 +41,6 @@ theorem relativeDenom_spec (A : ArtinianLocalAlgCat Λ k) :
         maximalIdeal A.carrier ^ 2 :=
   rfl
 
-/-- The relative denominator `m_Λ A + m_A²` is contained in the maximal ideal. -/
-theorem relativeDenom_le_maximalIdeal (A : ArtinianLocalAlgCat Λ k) :
-    relativeDenom A ≤ maximalIdeal A.carrier := sorry
-
 /-- The `Λ`-submodule of `maximalIdeal A.carrier` cut out by `relativeDenom A`. -/
 def relativeSubmodule (A : ArtinianLocalAlgCat Λ k) :
     Submodule Λ (maximalIdeal A.carrier) :=
@@ -75,45 +71,6 @@ theorem mapMaximalIdeal_apply {A B : ArtinianLocalAlgCat Λ k} (f : Hom A B)
       ⟨f.hom (x : A.carrier),
         (maximalIdeal_comap (f.hom : A.carrier →+* B.carrier)).symm.le x.2⟩ :=
   rfl
-
-/-- A morphism in `ArtinianLocalAlgCat` sends `relativeSubmodule` into the target
-`relativeSubmodule`. -/
-theorem relativeSubmodule_map_le {A B : ArtinianLocalAlgCat Λ k} (f : Hom A B) :
-    relativeSubmodule A ≤ (relativeSubmodule B).comap (mapMaximalIdeal f) := sorry
-
-/-- The `Λ`-linear map of relative quotients `maximalIdeal ⧸ relativeSubmodule` induced by a
-morphism in `ArtinianLocalAlgCat`. -/
-def mapRelative {A B : ArtinianLocalAlgCat Λ k} (f : Hom A B) :
-    (maximalIdeal A.carrier ⧸ relativeSubmodule A) →ₗ[Λ]
-      (maximalIdeal B.carrier ⧸ relativeSubmodule B) :=
-  Submodule.mapQ (relativeSubmodule A) (relativeSubmodule B) (mapMaximalIdeal f)
-    (relativeSubmodule_map_le f)
-
-/-- The relative quotient map sends the class of an element of the maximal ideal to the class
-of its image. -/
-theorem mapRelative_mk {A B : ArtinianLocalAlgCat Λ k} (f : Hom A B)
-    (x : maximalIdeal A.carrier) :
-    mapRelative f (Submodule.Quotient.mk x) =
-      Submodule.Quotient.mk
-        ⟨f.hom (x : A.carrier),
-          (maximalIdeal_comap (f.hom : A.carrier →+* B.carrier)).symm.le x.2⟩ :=
-  rfl
-
-/-- A residue-compatible Artinian local algebra morphism is surjective if and only if its
-induced map on cotangent spaces is surjective. -/
-theorem surjective_iff_mapAlgHom {A B : ArtinianLocalAlgCat Λ k} (f : A ⟶ B) :
-    Function.Surjective f.hom ↔ Function.Surjective (CotangentSpace.mapAlgHom f.hom) := sorry
-
-/-- The induced ordinary cotangent map of a residue-compatible Artinian local algebra morphism
-is surjective if and only if its induced relative cotangent map is surjective. -/
-theorem mapAlgHom_surjective_iff_mapRelative {A B : ArtinianLocalAlgCat Λ k} (f : A ⟶ B) :
-    Function.Surjective (CotangentSpace.mapAlgHom f.hom) ↔
-      Function.Surjective (mapRelative f) := sorry
-
-/-- A residue-compatible Artinian local algebra morphism is surjective if and only if its
-induced map on relative cotangent quotients is surjective. -/
-theorem surjective_iff_mapRelative {A B : ArtinianLocalAlgCat Λ k} (f : A ⟶ B) :
-    Function.Surjective f.hom ↔ Function.Surjective (mapRelative f) := sorry
 
 end Hom
 

@@ -23,11 +23,3 @@ open scoped Bicategory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicStack.twoFibreProduct :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y]
-    [IsStack.InGroupoids (Scheme.fppfTopology.over S) Z.p]
-    (f : X ⟶ Z) (g : Y ⟶ Z)
-    (h_diag : relativelyRepresentableByAlgebraicSpaces
-      (FiberedCategoryOver.Groupoids.diagonal.{u + 1, u, u + 1} Z)),
-    AlgebraicStack (TwoFibreProduct.apex.{u + 1, u, u + 1, u} f g))

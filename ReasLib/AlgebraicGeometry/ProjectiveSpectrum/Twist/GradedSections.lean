@@ -62,14 +62,6 @@ def sectionMapOfIso (P : Proj.AssociatedModule.Presentation 𝒜 Mpiece)
     Mpiece n →+ Γ(F, ⊤) :=
   (Scheme.Modules.globalSectionsMap e.inv).hom.comp (P.sectionMap n)
 
-/-- The transported section map applies the original section map and then the map on global
-sections induced by the inverse isomorphism. -/
-@[simp]
-theorem sectionMapOfIso_apply (P : Proj.AssociatedModule.Presentation 𝒜 Mpiece)
-    {n : ℤ} {F : (Proj 𝒜).Modules} (e : F ≅ P.associatedTwist n) (m : Mpiece n) :
-    sectionMapOfIso P e m =
-      (Scheme.Modules.globalSectionsMap e.inv).hom (P.sectionMap n m) := sorry
-
 /-- The degreewise section maps commute with multiplication by homogeneous scalars. -/
 def IsGraded (P : Proj.AssociatedModule.Presentation 𝒜 Mpiece)
     [DirectSum.Gmodule (fun d : ℕ ↦ 𝒜 d) Mpiece]
@@ -80,42 +72,6 @@ def IsGraded (P : Proj.AssociatedModule.Presentation 𝒜 Mpiece)
         (GradedMonoid.GSMul.smul (A := fun e : ℕ ↦ 𝒜 e) (M := Mpiece) a m) =
       GradedMonoid.GSMul.smul (A := fun e : ℕ ↦ 𝒜 e)
         (M := fun i : ℤ ↦ Γ(P.associatedTwist i, ⊤)) a (P.sectionMap n m)
-
-
-/-- Compatible degreewise additive maps commute with the direct-sum scalar action. -/
-theorem gradedMap_smul (Mpiece : ℤ → Type u) [∀ n : ℤ, AddCommGroup (Mpiece n)]
-    (P : Proj.AssociatedModule.Presentation 𝒜 Mpiece)
-    [DirectSum.Gmodule (fun d : ℕ ↦ 𝒜 d) Mpiece]
-    [DirectSum.Gmodule (fun d : ℕ ↦ 𝒜 d)
-      (fun n : ℤ ↦ Γ(P.associatedTwist n, ⊤))]
-    (hP : P.IsGraded) (a : ⨁ d : ℕ, 𝒜 d) (m : ⨁ n : ℤ, Mpiece n) :
-    DirectSum.map (fun n ↦ P.sectionMap n) (a • m) =
-      a • DirectSum.map (fun n ↦ P.sectionMap n) m := sorry
-
-/-- Assemble compatible degreewise additive maps into a linear map of direct sums. -/
-def gradedMap (Mpiece : ℤ → Type u) [∀ n : ℤ, AddCommGroup (Mpiece n)]
-    (P : Proj.AssociatedModule.Presentation 𝒜 Mpiece)
-    [DirectSum.Gmodule (fun d : ℕ ↦ 𝒜 d) Mpiece]
-    [DirectSum.Gmodule (fun d : ℕ ↦ 𝒜 d)
-      (fun n : ℤ ↦ Γ(P.associatedTwist n, ⊤))]
-    (hP : P.IsGraded) :
-    (⨁ n : ℤ, Mpiece n) →ₗ[(⨁ d : ℕ, 𝒜 d)]
-      (⨁ n : ℤ, Γ(P.associatedTwist n, ⊤)) :=
-  { DirectSum.map (fun n ↦ P.sectionMap n) with
-    map_smul' := gradedMap_smul Mpiece P hP }
-
-/-- On a homogeneous generator, `gradedMap` applies the map in that degree and includes
-the result in the same direct-sum component. -/
-@[simp]
-theorem gradedMap_of (Mpiece : ℤ → Type u) [∀ n : ℤ, AddCommGroup (Mpiece n)]
-    (P : Proj.AssociatedModule.Presentation 𝒜 Mpiece)
-    [DirectSum.Gmodule (fun d : ℕ ↦ 𝒜 d) Mpiece]
-    [DirectSum.Gmodule (fun d : ℕ ↦ 𝒜 d)
-      (fun n : ℤ ↦ Γ(P.associatedTwist n, ⊤))]
-    (hP : P.IsGraded)
-    (n : ℤ) (m : Mpiece n) :
-    gradedMap Mpiece P hP (DirectSum.of Mpiece n m) =
-      DirectSum.of (fun i : ℤ ↦ Γ(P.associatedTwist i, ⊤)) n (P.sectionMap n m) := sorry
 
 end Proj.AssociatedModule.Presentation
 

@@ -20,7 +20,4 @@ universe u
 which is smooth local on the source-and-target. We say a morphism `f : X ⟶ Y`
 of algebraic stacks has property `P` if the equivalent conditions of Lemma
 101.16.1 hold. -/
-@[stacks 06FN] #check (AlgebraicGeometry.AlgebraicStack.hasSmoothLocalAtSourceAndTarget :
-    ∀ {S : Scheme.{u}} (P : MorphismProperty (AlgebraicSpace S))
-    [AlgebraicSpace.IsSmoothLocalAtSourceAndTarget P] {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y), Prop)
+

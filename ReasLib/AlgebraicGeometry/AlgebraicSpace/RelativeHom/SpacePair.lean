@@ -45,11 +45,6 @@ def of {T : AlgebraicSpace S} (base : T ⟶ B)
   base := base
   hom := hom
 
-/-- The underlying arrow of `p.hom` commutes with the projections to `T`. -/
-theorem spec {T : AlgebraicSpace S} (p : SpacePair Z X T) :
-    p.hom.left ≫ pullback.fst p.base X.hom = pullback.fst p.base Z.hom :=
-  sorry
-
 /-- The comparison `T' ×_{a ∘ h, B} Z ⟶ T ×_{a, B} Z` induced by `h : T' ⟶ T`. -/
 def fiberMap {T T' : AlgebraicSpace S} (h : T' ⟶ T) (p : SpacePair Z X T) :
     pullback (h ≫ p.base) Z.hom ⟶ pullback p.base Z.hom :=
@@ -57,34 +52,10 @@ def fiberMap {T T' : AlgebraicSpace S} (h : T' ⟶ T) (p : SpacePair Z X T) :
     (Category.comp_id (h ≫ p.base))
     ((Category.comp_id Z.hom).trans (Category.id_comp Z.hom).symm)
 
-/-- The maps `pr₀` and `fiberMap h p ≫ p.hom.left ≫ pr₁` agree over `B`. -/
-private theorem pullback_lift_condition {T T' : AlgebraicSpace S} (h : T' ⟶ T)
-    (p : SpacePair Z X T) :
-    pullback.fst (h ≫ p.base) Z.hom ≫ (h ≫ p.base) =
-      (fiberMap h p ≫ p.hom.left ≫ pullback.snd p.base X.hom) ≫ X.hom :=
-  sorry
-
-/-- Restriction of a pair `(a, b)` along `h : T' ⟶ T`, sending `a` to `h ≫ a`
-and `b` to the induced morphism over `T'`. -/
-def map {T T' : AlgebraicSpace S} (h : T' ⟶ T) (p : SpacePair Z X T) :
-    SpacePair Z X T' where
-  base := h ≫ p.base
-  hom :=
-    Over.homMk
-      (pullback.lift (pullback.fst (h ≫ p.base) Z.hom)
-        (fiberMap h p ≫ p.hom.left ≫ pullback.snd p.base X.hom)
-        (by exact pullback_lift_condition h p))
-      (pullback.lift_fst _ _ _)
-
 /-- View a pair as a morphism `T ×_{a, B} Z ⟶ X`. -/
 def toOverMorph {T : AlgebraicSpace S} (p : SpacePair Z X T) :
     pullback p.base Z.hom ⟶ X.left :=
   p.hom.left ≫ pullback.snd p.base X.hom
-
-/-- The morphism `toOverMorph p` makes the triangle over `B` commute. -/
-theorem toOverMorph_over_base {T : AlgebraicSpace S} (p : SpacePair Z X T) :
-    toOverMorph p ≫ X.hom = pullback.fst p.base Z.hom ≫ p.base :=
-  sorry
 
 /-- Reconstruct a pair from a test morphism `a` and a morphism
 `b : T ×_{a, B} Z ⟶ X` making the triangle over `B` commute. -/

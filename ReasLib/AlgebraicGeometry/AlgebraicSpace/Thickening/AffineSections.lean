@@ -25,14 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Thickening
 
-/-- For a thickening of algebraic spaces, the canonical map from the inverse-image
-structure sheaf to the structure sheaf is surjective on sections over every affine
-object of the spaces-étale site. -/
-@[stacks 05ZQ]
-theorem closedStructureSheaf_structureMap_app_surjective
-    {S : Scheme.{u}} {X X' : AlgebraicSpace S} (i : X ⟶ X') [IsThickening i]
-    (U : spacesEtaleSite X) [IsAffine U.left] :
-    Function.Surjective ((closedStructureSheaf_structureMap i).hom.app (op U)).hom :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Thickening

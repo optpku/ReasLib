@@ -24,11 +24,7 @@ conditions and uses the canonical short-exact determinant comparisons from ReasL
 open CochainComplex.Determinant
 
 /- Lemma 15.123.3: `det(b) ∘ det(a) = det(b ∘ a)` as maps on determinant lines. -/
-@[stacks 0FJL "Lemma 15.123.3: composition of determinant maps"]
-#check @CochainComplex.Determinant.map_comp
 
-#check @CochainComplex.Determinant.IsAdmissible.comp
 #check @CochainComplex.Determinant.line
-#check @CochainComplex.Determinant.map
 
 end

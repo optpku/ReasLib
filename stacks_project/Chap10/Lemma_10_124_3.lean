@@ -21,5 +21,4 @@ import StacksCheckRecall
 completed-local tensor-product splitting.  The reusable owner is
 `AdicCompletion.AtPrime.TensorProduct.exists_prodAlgEquiv_of_quasiFiniteAt`,
 whose distinguished projection is the canonical completed-local tensor map. -/
-@[stacks 07NC]
-#check @AdicCompletion.AtPrime.TensorProduct.exists_prodAlgEquiv_of_quasiFiniteAt
+

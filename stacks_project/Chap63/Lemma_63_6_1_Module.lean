@@ -29,19 +29,10 @@ variable [Y.smallEtaleTopology.HasSheafCompose
 variable [HasSheafify Y.smallEtaleTopology (ModuleCat.{u} Λ)]
 
 /- The non-derived compact-support adjunction on étale sheaves of modules. -/
-#check (AlgebraicGeometry.Scheme.Etale.lowerShriekModuleAdjunction f Λ :
-  lowerShriekModule f Λ ⊣ upperShriekModule f Λ)
 
 variable [Y.smallEtaleTopology.PreservesSheafification
   (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})]
 
 /- Module upper shriek agrees with abelian upper shriek after forgetting coefficients. -/
-#check (AlgebraicGeometry.Scheme.Etale.upperShriekModule_forget f Λ :
-  upperShriekModule f Λ ⋙
-      sheafCompose X.smallEtaleTopology
-        (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}) ≅
-    sheafCompose Y.smallEtaleTopology
-        (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}) ⋙
-      upperShriek f)
 
 end

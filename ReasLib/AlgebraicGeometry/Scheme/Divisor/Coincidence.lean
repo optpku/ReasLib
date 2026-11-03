@@ -165,40 +165,4 @@ theorem mem_support_coincidenceDivisor_closedPoints_iff
     congr 1
     exact pointOfClosedPoint_apply _ _ _ _
 
-/-- The diagonal of a smooth curve over an algebraically closed field is an effective
-Cartier divisor. -/
-instance instIsEffectiveCartierDivisor_diagonal
-    [IsAlgClosed k] (X : SchemeOverField k) [Curve X] [Smooth X.hom] :
-    IsEffectiveCartierDivisor (pullback.diagonal X.hom) :=
-  sorry
-
-/-- Each partial diagonal of a smooth curve over an algebraically closed field is an
-effective Cartier divisor. -/
-instance instIsEffectiveCartierDivisor_partialDiagonal
-    [IsAlgClosed k] (X : SchemeOverField k) [Curve X] [Smooth X.hom] (r : ℕ) (i : Fin r) :
-    IsEffectiveCartierDivisor (partialDiagonal X r i).subschemeι :=
-  sorry
-
-/-- The coincidence divisor on every tensor power of a smooth curve over an algebraically
-closed field is an effective Cartier divisor. -/
-instance instIsEffectiveCartierDivisor_coincidenceDivisor
-    [IsAlgClosed k] (X : SchemeOverField k) [Curve X] [Smooth X.hom] (r : ℕ) :
-    IsEffectiveCartierDivisor (coincidenceDivisor X r).subschemeι :=
-  sorry
-
-/-- For a positive tensor-power degree, the coincidence locus of a smooth curve over an
-algebraically closed field defines an effective Cartier divisor. -/
-theorem isEffectiveCartierDivisor_coincidenceDivisor
-    {k : Type u} [Field k] [IsAlgClosed k] (X : SchemeOverField k)
-    [Curve X] [Smooth X.hom] (r : ℕ) (hr : 1 ≤ r) :
-    IsEffectiveCartierDivisor (coincidenceDivisor X r).subschemeι := by
-  infer_instance
-
-/-- The ideal sheaf of the coincidence divisor is invertible. -/
-theorem coincidenceDivisor_invertibleIdealSheaf
-    [IsAlgClosed k] (X : SchemeOverField k) [Curve X] [Smooth X.hom] (r : ℕ) :
-    Scheme.Modules.Invertible
-      (RingedSpace.Hom.idealSheaf (coincidenceDivisor X r).subschemeι.toShHom) :=
-  IsEffectiveCartierDivisor.invertibleIdealSheaf
-
 end AlgebraicGeometry.SchemeOverField

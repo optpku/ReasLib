@@ -23,15 +23,5 @@ variable [IsFiltered I] (M : I ⥤ C)
 
 /- Lemma 4.22.9: the four standard representability formulations of essential constancy for a
 filtered diagram are equivalent. -/
-@[stacks 05PY]
-#check (IsFiltered.IsEssentiallyConstant.tfae M :
-  List.TFAE [
-    IsFiltered.IsEssentiallyConstant M,
-    ∃ c : Cocone M, IsIso c.comparison,
-    ∃ c : ColimitCocone M, IsIso c.cocone.comparison,
-    ∃ (X : C) (p : StructuredArrow X M),
-      (colimit (M ⋙ uliftYoneda.{uI})).IsRepresentedBy
-        ((colimit.ι (M ⋙ uliftYoneda.{uI}) p.right).app
-          (Opposite.op X) (ULift.up p.hom))])
 
 end CategoryTheory

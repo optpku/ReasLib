@@ -39,8 +39,6 @@ constant sheaf with value `A` is the sheafification unit.
 
 /- Example 6.11.3 (2): for every `x : X`, the canonical germ map identifies `A` with the stalk
 of the constant presheaf `(Functor.const (Opens X)ᵒᵖ).obj A` at `x`. -/
-@[stacks 007B "value of the constant presheaf stalk"]
-#check TopCat.Presheaf.Constant.stalk_bijective X A
 
 /- Example 6.11.3 (3): functoriality of stalks sends the sheafification unit to an isomorphism
 from the constant-presheaf stalk to the constant-sheaf stalk.
@@ -52,5 +50,4 @@ from the constant-presheaf stalk to the constant-sheaf stalk.
 
 /- Example 6.11.3 (4): the canonical composite identifies `A` with the stalk at `x` of the
 constant sheaf with value `A`. -/
-@[stacks 007B "value of the constant sheaf stalk"]
-#check TopCat.Sheaf.Constant.toStalk_isIso X A
+

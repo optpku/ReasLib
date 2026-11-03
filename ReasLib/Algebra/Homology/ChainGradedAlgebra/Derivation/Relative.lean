@@ -67,15 +67,6 @@ instance instCoeFun : CoeFun (DerivationAlong q k)
     (fun _ ↦ ∀ i : ℤ, A.X i → B.X (i + k)) where
   coe D := fun i x ↦ toHomogeneousMap D i x
 
-/-- Evaluation of a relative derivation is evaluation of its underlying homogeneous map. -/
-@[simp]
-theorem coe_apply (D : DerivationAlong q k) (i : ℤ) (x : A.X i) :
-    D i x = toHomogeneousMap D i x := sorry
-
-/-- A relative graded derivation satisfies the relative graded Leibniz rule. -/
-theorem satisfiesLeibniz (D : DerivationAlong q k) :
-    SatisfiesLeibnizAlong q k (toHomogeneousMap D) := sorry
-
 /-- The homogeneous endomorphism obtained by descending a relative derivation degreewise through
 a surjective graded-algebra homomorphism. -/
 @[stacks 09PS "infrastructure: descent of relative graded derivations"]
@@ -86,71 +77,11 @@ def descendMap (D : DerivationAlong q k)
   fun i ↦ LinearMap.descendOfSurjective (q.map i) (hq i)
     (toHomogeneousMap D i) (hker i)
 
-/-- The descended homogeneous family factors the relative derivation through the given
-surjection. -/
-@[simp]
-theorem descendMap_comp (D : DerivationAlong q k)
-    (hq : ∀ i, Function.Surjective (q.map i))
-    (hker : ∀ i, LinearMap.ker (q.map i) ≤ LinearMap.ker (toHomogeneousMap D i))
-    (i : ℤ) :
-    (descendMap D hq hker i).comp (q.map i) = toHomogeneousMap D i := sorry
-
-/-- The descended homogeneous family satisfies the endomorphism graded Leibniz rule. -/
-theorem descendMap_leibniz (D : DerivationAlong q k)
-    (hq : ∀ i, Function.Surjective (q.map i))
-    (hker : ∀ i, LinearMap.ker (q.map i) ≤ LinearMap.ker (toHomogeneousMap D i)) :
-    SatisfiesLeibniz B k (descendMap D hq hker) := sorry
-
-/-- A relative graded derivation that kills the kernel of a degreewise-surjective homomorphism
-descends canonically to the target. -/
-@[stacks 09PS "infrastructure: descended graded derivation"]
-def descend (D : DerivationAlong q k)
-    (hq : ∀ i, Function.Surjective (q.map i))
-    (hker : ∀ i, LinearMap.ker (q.map i) ≤ LinearMap.ker (toHomogeneousMap D i)) :
-    Derivation B k :=
-  ⟨descendMap D hq hker, descendMap_leibniz D hq hker⟩
-
-/-- The descended derivation sends the image of a representative to the value of the relative
-derivation on that representative. -/
-@[simp]
-theorem descend_apply (D : DerivationAlong q k)
-    (hq : ∀ i, Function.Surjective (q.map i))
-    (hker : ∀ i, LinearMap.ker (q.map i) ≤ LinearMap.ker (toHomogeneousMap D i))
-    (i : ℤ) (x : A.X i) :
-    descend D hq hker i (q i x) = D i x := sorry
-
-/-- The descended derivation is uniquely determined by its values on representatives. -/
-theorem eq_descend (D : DerivationAlong q k)
-    (hq : ∀ i, Function.Surjective (q.map i))
-    (hker : ∀ i, LinearMap.ker (q.map i) ≤ LinearMap.ker (toHomogeneousMap D i))
-    (E : Derivation B k) (hE : ∀ i x, E i (q i x) = D i x) :
-    E = descend D hq hker := sorry
-
 end DerivationAlong
 
 namespace Derivation
 
 variable {A B : ChainGradedAlgebra.{u, v} R} {k : ℤ}
-
-/-- Precomposition of an endoderivation with a graded-algebra homomorphism, as a relative
-homogeneous map. -/
-def alongMap (q : Hom A B) (D : Derivation B k) : HomogeneousMapTo A B k :=
-  fun i ↦ (toHomogeneousMap D i).comp (q.map i)
-
-/-- Precomposition of an endoderivation with a graded-algebra homomorphism satisfies the relative
-graded Leibniz rule. -/
-theorem alongMap_leibniz (q : Hom A B) (D : Derivation B k) :
-    SatisfiesLeibnizAlong q k (alongMap q D) := sorry
-
-/-- An endoderivation of the target, regarded as a derivation along a graded-algebra
-homomorphism. -/
-def along (q : Hom A B) (D : Derivation B k) : DerivationAlong q k :=
-  ⟨alongMap q D, alongMap_leibniz q D⟩
-
-/-- A derivation regarded along a homomorphism acts by first applying the homomorphism. -/
-@[simp]
-theorem along_apply (q : Hom A B) (D : Derivation B k) (i : ℤ) (x : A.X i) :
-    along q D i x = D i (q i x) := sorry
 
 end Derivation
 

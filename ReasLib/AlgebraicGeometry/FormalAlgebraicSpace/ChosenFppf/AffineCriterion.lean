@@ -28,15 +28,4 @@ universe u v
 
 namespace AlgebraicGeometry.IsFormalAlgebraicSpace
 
-/-- A formal algebraic space on a size-closed chosen big fppf site is affine
-formal if and only if its canonical reduction is an affine algebraic space. -/
-theorem isAffineFormalAlgebraicSpace_iff_isAffine_reduction
-    {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-    [Fact (ChosenBigSite.IsSizeClosed 𝒮)]
-    (X : Sheaf (𝒮.bigTopology S) (Type (max u v)))
-    [IsFormalAlgebraicSpace X] :
-    IsAffineFormalAlgebraicSpace X ↔ ChosenBigFppfSite.IsAffine (reduction X) := sorry
-
 end AlgebraicGeometry.IsFormalAlgebraicSpace

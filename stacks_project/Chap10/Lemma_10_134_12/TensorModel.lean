@@ -29,7 +29,4 @@ explicit two-term tensor model are provided by the shared base-change API. -/
 #check @Algebra.Extension.NaiveCotangent.BaseChange.scalarExtension
 @[stacks 08JZ "two-term tensor model"]
 #check @Algebra.Extension.NaiveCotangent.BaseChange.tensorModel
-@[stacks 08JZ "scalar-extension tensor normalization"]
-#check @Algebra.Extension.NaiveCotangent.BaseChange.scalarExtensionIsoTensorModel
-@[stacks 08JZ "scalar-extension comparison map"]
-#check @Algebra.Extension.NaiveCotangent.BaseChange.toComp
+

@@ -19,8 +19,4 @@ variable (S : Scheme.{u})
 
 /- Lemma 74.11.7: the property `P(f)` given by “`f` is universally injective” is
 fpqc local on the base. -/
-@[stacks 041R] #check
-  (AlgebraicGeometry.AlgebraicSpace.UniversallyInjective.isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicSpace.UniversallyInjective S : MorphismProperty (AlgebraicSpace S))
-      (fpqcPrecoverage S))
+

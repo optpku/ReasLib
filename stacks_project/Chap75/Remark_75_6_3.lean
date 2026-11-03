@@ -44,27 +44,10 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
-
 /- Remark 75.6.3 (1): the canonical étale-to-Zariski equivalences commute naturally
 with derived pullback along every morphism represented by schemes. -/
-@[stacks 08GH] #check
-  (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.SchemeRestriction.epsilonPullbackQCohIso :
-    ∀ {S : Scheme.{u}} {Y0 X0 : Over S} (f0 : X0 ⟶ Y0),
-      (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.schemeToSpaceDerived Y0 ⋙
-        AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.pullback (ofOverMap f0)) ≅
-      (AlgebraicGeometry.Scheme.DerivedQCoh.pullback f0.left ⋙
-        AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.schemeToSpaceDerived X0))
 
 /- Remark 75.6.3 (2): the canonical étale-to-Zariski equivalences commute naturally
 with derived pushforward for quasi-compact, quasi-separated morphisms. -/
-@[stacks 08GH] #check
-  (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.ofOver_pushforward_comm :
-    ∀ {S : Scheme.{u}} {X0 Y0 : Over S} (f0 : X0 ⟶ Y0)
-      [QuasiCompact (ofOverMap f0)] [QuasiSeparated (ofOverMap f0)],
-      IsIsomorphic
-        (AlgebraicGeometry.Scheme.DerivedQCoh.pushforwardCohomologyIn f0.left ⋙
-          AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.schemeToSpaceDerived Y0)
-        (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.schemeToSpaceDerived X0 ⋙
-          AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.pushforwardCohomologyIn (ofOverMap f0)))
 
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

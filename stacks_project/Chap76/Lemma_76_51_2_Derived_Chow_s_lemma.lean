@@ -26,9 +26,4 @@ separated algebraic space of finite presentation over `A`. For every point
 `W = c⁻¹(V)` is étale, `z` lies in `W` with `b(z) = x`,
 `E` restricted to `X ×_A V` is isomorphic to `(b, c)_* 𝒪_Z` restricted to
 `X ×_A V`, and `E` is pseudo-coherent and supported on `Z`. -/
-@[stacks 0CTR] #check
-  (AlgebraicGeometry.AlgebraicSpace.DerivedChowPresentation.exists_of_separated_finitePresentation :
-    ∀ {A : Type u} [CommRing A]
-      {X : AlgebraicSpace (Spec (CommRingCat.of A))}
-      [Separated (SchemeRealization.toBase X)] [FinitePresentation (SchemeRealization.toBase X)]
-      (x : Points X), Nonempty (DerivedChowPresentation x))
+

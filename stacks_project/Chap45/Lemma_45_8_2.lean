@@ -22,9 +22,4 @@ universe u
 `CH_i(X_K) = colim CH_i(X_{k'})` over the subextensions `K / k' / k` with `k' / k` finite.
 This is the special case of Stacks 0FVQ (`ChowLimit.chowCocone_isColimit`) for the inverse
 system of spectra of finite intermediate fields. -/
-@[stacks 0FH6]
-#check (AlgebraicGeometry.ChowGroup.FieldExtension.finiteIntermediateChowCocone_isColimit :
-  ∀ (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Over (Spec (CommRingCat.of k))) [Scheme.Hom.FiniteType X.hom] (i : ℤ)
-    [Algebra.IsAlgebraic k K],
-    Nonempty (IsColimit (finiteIntermediateChowCocone k K X i)))
+

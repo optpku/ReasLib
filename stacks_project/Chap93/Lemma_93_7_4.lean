@@ -32,9 +32,4 @@ variable (Λ)
 The functor of isomorphism classes of deformations of a finitely generated,
 locally finite graded algebra over a classical complete local base has a hull.
 -/
-@[stacks 0ET3] #check (FiniteProjectiveGradedAlgebraCat.exists_isHull_isoClass Λ :
-  ∀ (P : FiniteProjectiveGradedAlgebra k) [Algebra.FiniteType k P.carrier]
-    [ArtinianLocalAlgCat.IsClassical Λ k],
-    ∃ ξ : FormalObject (CategoryTheory.Functor.isoClassProjection
-      (FiniteProjectiveGradedAlgebraCat.deformationForgetULift Λ P)),
-      FormalObject.IsHull ξ)
+

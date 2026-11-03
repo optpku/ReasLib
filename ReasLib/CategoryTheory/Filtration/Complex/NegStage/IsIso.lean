@@ -30,20 +30,6 @@ namespace CategoryTheory.FilteredComplex.NegStage
 variable {A : Type u} [Category.{v} A] [HasZeroMorphisms A]
 variable {K L : FilteredComplex A}
 
-/-- Every component of a negative-stage diagram map is an isomorphism when the
-filtered-complex map is. -/
-@[stacks 0D8Z]
-noncomputable instance map_app_isIso (f : K ⟶ L) (n : ℕ) [IsIso f] :
-    IsIso ((map f).app n) := sorry
-
-/-- A map of filtered complexes induces an isomorphism of negative-stage diagrams
-when the original map is an isomorphism. -/
-@[stacks 0D8Z]
-noncomputable instance map_isIso (f : K ⟶ L) [IsIso f] :
-    IsIso (map f) := sorry
-
 variable (f : K ⟶ L) [IsIso f]
-#synth IsIso ((map f).app 0)
-#synth IsIso (map f)
 
 end CategoryTheory.FilteredComplex.NegStage

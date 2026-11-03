@@ -25,9 +25,6 @@ kernel. The ReasLib companion records the explicit tensor representative used by
 @[stacks 00RW "cotangent presentation"]
 #check @KaehlerDifferential
 
-@[stacks 00RW "explicit tensor representative"]
-#check @KaehlerDifferential.smul_D_apply
-
 #check @KaehlerDifferential.ideal
 #check @KaehlerDifferential.D_apply
-#check @KaehlerDifferential.tensor_sub_mul_tmul_one_mem_ideal
+

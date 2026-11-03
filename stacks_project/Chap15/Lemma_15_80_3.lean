@@ -21,5 +21,4 @@ open CategoryTheory
 
 /- Lemma 15.80.3 (0FXJ): a sufficiently wide cohomology gap over a finite-dimensional regular
 ring forces morphism vanishing. -/
-@[stacks 0FXJ "Lemma 15.80.3"]
-#check @hom_eq_zero_of_boundedAbove_of_homology_gap_over_regularRing
+

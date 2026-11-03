@@ -27,25 +27,8 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- A closed immersion of schemes is of finite type. -/
-@[stacks 01T5]
-theorem finiteType_of_isClosedImmersion
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsClosedImmersion f] :
-    FiniteType f := sorry
-
-/-- A closed immersion of schemes is canonically a finite-type morphism. -/
-@[stacks 01T5, instance]
-instance instFiniteTypeOfIsClosedImmersion
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsClosedImmersion f] :
-    FiniteType f := sorry
-
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry
-
-/-- An immersion of schemes is locally of finite type. -/
-theorem LocallyOfFiniteType.of_isImmersion
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsImmersion f] :
-    LocallyOfFiniteType f := sorry
 
 end AlgebraicGeometry

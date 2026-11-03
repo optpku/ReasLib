@@ -31,24 +31,12 @@ in the associated primes after restricting scalars. -/
 
 /- Remark 10.66.12: weakly associated primes after restriction lie in the
 contraction image from S. -/
-@[stacks 05C7 "weak restriction inclusion"]
-#check @weaklyAssociatedPrimes.Restriction.subset_comap_image
 
 /- The source-facing bundled chain, with the four atomic inclusions above. -/
-@[stacks 05C7 "source restriction chain"]
-#check @associatedPrimesOfModule.Restriction.weaklyAssociatedPrimes_chain
 
 /- If S is Noetherian, the first adjacent inclusion is an equality. -/
-@[stacks 05C7 "Noetherian exact restriction equality"]
-#check @associatedPrimesOfModule.Restriction.eq_image_comap
 
 /- If S is Noetherian, the middle adjacent inclusion is an equality. -/
-@[stacks 05C7 "Noetherian exact/weak equality"]
-#check @associatedPrimesOfModule.Restriction.eq_weaklyAssociatedPrimes_of_isNoetherianRing
 
 /- If S is Noetherian, the last adjacent inclusion is an equality. -/
-@[stacks 05C7 "Noetherian weak restriction equality"]
-#check @weaklyAssociatedPrimes.Restriction.eq_image_comap_of_isNoetherianRing
 
-@[stacks 05C7 "Noetherian source restriction equality chain"]
-#check @associatedPrimesOfModule.Restriction.weaklyAssociatedPrimes_eq_chain_of_isNoetherianRing

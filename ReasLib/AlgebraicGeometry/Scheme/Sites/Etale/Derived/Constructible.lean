@@ -50,20 +50,4 @@ variable (j : U ⟶ X) [AlgebraicGeometry.Etale j]
 variable [∀ F : U.Etaleᵒᵖ ⥤ ModuleCat.{v} Λ,
   (etaleRestriction j).op.HasLeftKanExtension F]
 
-/-- Étale restriction preserves constructible cohomology of derived module sheaves. -/
-theorem constructibleCohomology_restriction
-    (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)))
-    (hK : constructibleCohomology X Λ K) :
-    constructibleCohomology U Λ
-      ((etaleRestrictionSheaf j (ModuleCat.{v} Λ)).mapDerivedCategory.obj K) := sorry
-
-/-- Extension by zero along a quasi-compact and quasi-separated étale morphism
-preserves constructible cohomology of derived module sheaves. -/
-theorem constructibleCohomology_extensionByZero
-    [QuasiCompact j] [QuasiSeparated j]
-    (M : DerivedCategory (Sheaf U.smallEtaleTopology (ModuleCat.{v} Λ)))
-    (hM : constructibleCohomology U Λ M) :
-    constructibleCohomology X Λ
-      ((moduleExtensionByZero (Λ := Λ) j).mapDerivedCategory.obj M) := sorry
-
 end AlgebraicGeometry.Scheme.Etale.Derived

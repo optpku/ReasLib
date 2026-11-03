@@ -21,21 +21,4 @@ namespace CategoryTheory.ModuleCat.UpperShriek.Presentation
 
 variable {R A : Type u} [CommRing R] [CommRing A]
 
-/-- For a finite homomorphism of Noetherian rings, the upper-shriek functor associated
-to a presentation is naturally isomorphic to derived coextension of scalars. -/
-theorem isomorphicDerivedCoextensionOfFinite
-    [IsNoetherianRing R] [IsNoetherianRing A]
-    (φ : R →+* A) (hφ : φ.Finite)
-    (p : CategoryTheory.ModuleCat.UpperShriek.Presentation φ) :
-    IsIsomorphic p.functor (ModuleCat.derivedCoextensionOfScalars φ) := sorry
-
-/-- Evaluating the upper-shriek comparison for a finite homomorphism at a derived
-module gives isomorphic objects. -/
-theorem objIsomorphicDerivedCoextensionOfFinite
-    [IsNoetherianRing R] [IsNoetherianRing A]
-    (φ : R →+* A) (hφ : φ.Finite)
-    (p : CategoryTheory.ModuleCat.UpperShriek.Presentation φ)
-    (K : DerivedCategory (ModuleCat R)) :
-    IsIsomorphic (p.functor.obj K) ((ModuleCat.derivedCoextensionOfScalars φ).obj K) := sorry
-
 end CategoryTheory.ModuleCat.UpperShriek.Presentation

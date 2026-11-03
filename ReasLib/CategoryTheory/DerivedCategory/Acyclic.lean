@@ -28,12 +28,4 @@ namespace DerivedCategory
 
 variable (A : Type u) [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 
-/-- The kernel of the homotopy-to-derived localization consists exactly of the acyclic
-complexes. -/
-@[stacks 05RT "acyclic objects as the kernel of derived localization"]
-theorem Qh_kernel_eq_subcategoryAcyclic :
-    Functor.kernel
-        (Qh : HomotopyCategory A (up ℤ) ⥤ DerivedCategory A) =
-      HomotopyCategory.subcategoryAcyclic A := sorry
-
 end DerivedCategory

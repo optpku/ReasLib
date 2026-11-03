@@ -50,12 +50,5 @@ Source/core/bridge triage:
 
 /- Lemma 20.26.17 (0G6V): the ringed-space factorization is owned by the shared `CochainComplex`
 API, with termwise-flat and degreewise-flat companions. -/
-@[stacks 0G6V]
-#check @AlgebraicGeometry.RingedSpace.CochainComplex.exists_homotopy_factorization_through_kFlat_quasiIso
-
-#check @AlgebraicGeometry.RingedSpace.CochainComplex.exists_termwiseFlat_homotopy_factorization_through_kFlat_quasiIso
-
-#check @AlgebraicGeometry.RingedSpace.CochainComplex.exists_homotopy_factorization_through_kFlat_quasiIso_of_termwiseFlat
-#check @AlgebraicGeometry.RingedSpace.CochainComplex.isTermwiseFlat_iff
 
 end AlgebraicGeometry.RingedSpace

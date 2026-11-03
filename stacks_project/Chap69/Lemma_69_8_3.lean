@@ -30,14 +30,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 /- Lemma 69.8.3: let `S` be a scheme. Let `f : X ⟶ Y` be an affine morphism of algebraic
 spaces over `S`. Let `F` be a quasi-coherent `𝒪_X`-module. Then `H^i(X, F)` is isomorphic
 to `H^i(Y, f_* F)` for all `i ≥ 0`. -/
-@[stacks 0D2U] #check
-  (AlgebraicGeometry.AlgebraicSpace.cohomology_iso_pushforward_of_affine :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Affine f]
-    [HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u})]
-    [HasSheafify (smallEtaleTopology Y) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (smallEtaleTopology Y) AddCommGrpCat.{u})]
-    (F : X.Modules) [F.IsQuasicoherent] (i : ℕ),
-    IsIsomorphic (cohomology X F i) (cohomology Y ((Modules.pushforward f).obj F) i))
 
 end AlgebraicGeometry.AlgebraicSpace

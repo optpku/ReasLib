@@ -29,11 +29,6 @@ counterexample leaf.
 #check @Algebra.EtaleFactorization.ModFour.factor
 
 /- The displayed factorization and the failed leading-coefficient hypothesis. -/
-@[stacks 07M2 "Example 15.9.7, factorization"]
-#check @Algebra.EtaleFactorization.ModFour.factor_sq
-#check @Algebra.EtaleFactorization.ModFour.factor_isCoprime
-#check @Algebra.EtaleFactorization.ModFour.factor_leadingCoeff_not_isUnit
 
 /- Example 15.9.7: no etale lift preserves this quotient factorization. -/
-@[stacks 07M2 "Example 15.9.7, no lift"]
-#check @Algebra.EtaleFactorization.ModFour.no_etale_factorization_lift
+

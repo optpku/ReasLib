@@ -108,27 +108,6 @@ private theorem ring_isSheaf (R : Sheaf J RingCat.{u}) :
 def ring (R : Sheaf J RingCat.{u}) : Sheaf J RingCat.{u + 1} :=
   ⟨R.obj ⋙ UniverseLift.ringFunctor, ring_isSheaf R⟩
 
-/-- Lifting commutative coefficient rings preserves the sheaf condition. -/
-private theorem commRing_isSheaf (O : Sheaf J CommRingCat.{u}) :
-    Presheaf.IsSheaf J (O.obj ⋙ CommRingCat.universeLift.{u, u + 1}) := by
-  apply Presheaf.isSheaf_of_isSheaf_comp J _ (CategoryTheory.forget CommRingCat.{u + 1})
-  change Presheaf.IsSheaf J ((O.obj ⋙ CategoryTheory.forget CommRingCat.{u}) ⋙ uliftFunctor.{u + 1})
-  rw [isSheaf_iff_isSheaf_of_type]
-  exact Presieve.isSheaf_comp_uliftFunctor J
-    ((isSheaf_iff_isSheaf_of_type _ _).mp
-      (Presheaf.isSheaf_comp_of_isSheaf J O.obj (CategoryTheory.forget CommRingCat.{u}) O.property))
-
-/-- The commutative coefficient sheaf with section rings lifted by `ULift`. -/
-def commRing (O : Sheaf J CommRingCat.{u}) : Sheaf J CommRingCat.{u + 1} :=
-  ⟨O.obj ⋙ CommRingCat.universeLift.{u, u + 1}, commRing_isSheaf O⟩
-
-/-- Forgetting commutativity before or after lifting gives the same coefficient sheaf. -/
-def commRingForgetIso (O : Sheaf J CommRingCat.{u}) :
-    (sheafCompose J (forget₂ CommRingCat.{u + 1} RingCat.{u + 1})).obj (commRing O) ≅
-      ring ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) :=
-  ObjectProperty.isoMk _ (NatIso.ofComponents (fun _ ↦ Iso.refl _)
-    (fun _ ↦ by ext x; rfl))
-
 /-- A module's original additive presheaf with scalars acting through `ULift.down`. -/
 private def forwardPresheaf (R : Sheaf J RingCat.{u}) (M : SheafOfModules.{u + 1} R) :
     PresheafOfModules.{u + 1} (ring R).obj where

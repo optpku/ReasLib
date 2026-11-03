@@ -29,13 +29,4 @@ universe u v
 variable {R : Type u} [CommRing R]
 variable {A : Type v} [DifferentialGradedCategory R A]
 
-/-- Build explicit binary-biproduct data in `Comp R A` from a binary bicone satisfying the
-standard total identity.  The bicone itself carries the closed degree-zero structure maps. -/
-@[stacks 09P4]
-def binaryBiproductDataOfTotal {x y : Comp R A} (c : BinaryBicone x y)
-    (total : c.fst ≫ c.inl + c.snd ≫ c.inr = 𝟙 c.pt) :
-    BinaryBiproductData x y where
-  bicone := c
-  isBilimit := isBinaryBilimitOfTotal c total
-
 end DifferentialGradedCategory

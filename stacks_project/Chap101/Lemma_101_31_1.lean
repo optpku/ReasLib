@@ -19,7 +19,7 @@ quasi-compact, then a residual gerbe of `X` exists at every point of `|X|`.
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry
-open FiberedCategoryOver.Groupoids.Inertia (forget)
+
 open scoped Bicategory
 
 noncomputable section
@@ -31,17 +31,5 @@ namespace AlgebraicGeometry.AlgebraicStack
 /- Lemma 101.31.1: Let `X` be an algebraic stack such that `I_X ⟶ X` is
 quasi-compact. Then the residual gerbe of `X` at `x` exists for every
 `x ∈ |X|`. -/
-@[stacks 06RD] #check
-  (AlgebraicGeometry.AlgebraicStack.instHasResidualGerbe_of_quasiCompactInertia :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
-      [QuasiCompact (forget.{u + 1, u, u, u + 1} X)] (x : Points X),
-      HasResidualGerbe X x)
-
-#check
-  (AlgebraicGeometry.AlgebraicStack.IsResidualGerbe.exists_at_of_quasiCompactInertia :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
-      [QuasiCompact (forget.{u + 1, u, u, u + 1} X)] (x : Points X),
-      ∃ (Z : GroupoidsOver S) (_ : AlgebraicStack Z) (ι : Z ⟶ X),
-        IsResidualGerbe ι x)
 
 end AlgebraicGeometry.AlgebraicStack

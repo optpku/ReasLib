@@ -31,7 +31,5 @@ integral. -/
 #check (inferInstance : IsIntegralHom f.fromNormalization)
 
 /- Lemma 37.43.2: a quasi-finite separated morphism of schemes is quasi-affine. -/
-@[stacks 02LR] #check
-  (AlgebraicGeometry.Scheme.Hom.QuasiFinite.quasiAffine (f := f) : QuasiAffineHom f)
 
 end AlgebraicGeometry.Scheme.Hom

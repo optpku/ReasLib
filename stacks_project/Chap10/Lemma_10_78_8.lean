@@ -34,11 +34,5 @@ variable [Module.Free S M] [Module.Finite S M]
 
 /- Lemma 10.78.8, tag `03C1`: if `N` generates `M` over `S`, then `N` contains an `S`-basis of
 `M`, under the local, infinite-residue-field, and Jacobson-radical hypotheses. -/
-@[stacks 03C1]
-#check (Submodule.exists_basis_mem_of_span_eq_top :
-  ∀ (N : Submodule R M),
-    Ideal.map (algebraMap R S) (maximalIdeal R) ≤ Ring.jacobson S →
-    Submodule.span S (N : Set M) = ⊤ →
-    ∃ b : Module.Basis (Fin (Module.finrank S M)) S M, ∀ i, b i ∈ N)
 
 end

@@ -23,7 +23,4 @@ the reusable `Ideal.ofList_le_iff` and
 -/
 @[stacks 00LF "regular sequences"]
 #check @RingTheory.Sequence.IsRegular
-@[stacks 00LF "list-generated ideal"]
-#check @Ideal.ofList_le_iff
-@[stacks 00LF "regular sequence in an ideal"]
-#check @RingTheory.Sequence.isRegular_in_ideal_iff
+

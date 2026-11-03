@@ -51,34 +51,6 @@ abbrev GeneratedByDegreeOne
       𝒜 A σ sectionGrading P model p) : Prop :=
   ∀ U : S.affineOpens, GradedAlgebra.GeneratedBy (sectionGrading U) 1
 
-/-- Generation in the chosen affine models implies intrinsic generation over the structure
-sheaf when the additive models preserve unit and multiplication and their degree-zero structure
-maps are surjective. Bare degreewise equivalences in a twist presentation do not supply these
-compatibilities. -/
-theorem generatedByDegreeOne_intrinsic
-    {S : Scheme.{u}} {𝒜 : GradedAlgebraSheaf.{u, u} S.sheaf}
-    {A σ : S.affineOpens → Type u}
-    [∀ U, CommRing (A U)] [∀ U, SetLike (σ U) (A U)]
-    [∀ U, AddSubgroupClass (σ U) (A U)]
-    {sectionGrading : ∀ U : S.affineOpens, ℕ → σ U}
-    [∀ U, GradedRing (sectionGrading U)]
-    {P : ∀ U : S.affineOpens, ProjTwistPresentation (sectionGrading U)}
-    (model : ∀ (U : S.affineOpens) (d : ℕ),
-      (𝒜 (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃+ sectionGrading U d)
-    (hModel : ∀ U : S.affineOpens,
-      AffineOpenSectionProj.IsAffineOpenSectionModel (sectionGrading U) 𝒜 U (model U))
-    {X : Scheme.{u}} {p : X ⟶ S}
-    (presentation : RelativeProjTwist.Presentation
-      𝒜 A σ sectionGrading P (fun U d ↦ (model U d).toEquiv) p)
-    (hgenerated : presentation.GeneratedByDegreeOne)
-    (hzero : ∀ U : S.affineOpens,
-      Function.Surjective
-        (AffineOpenSectionProj.degreeZeroStructureMap
-          (sectionGrading U) 𝒜 U (model U) (hModel U))) :
-    GradedAlgebraSheaf.GeneratedByDegreeOne 𝒜 :=
-  GradedAlgebraSheaf.generatedByDegreeOne_of_affineOpenSectionModels
-    𝒜 A σ sectionGrading model hModel hzero hgenerated
-
 end AlgebraicGeometry.Scheme.RelativeProjTwist.Presentation
 
 namespace AlgebraicGeometry.Scheme.Hom.RelativeProjPresentation
@@ -296,73 +268,6 @@ abbrev GeneratedByDegreeOne {P : RelativeProjPresentation p} (D : DegreeOneTwist
 theorem spec {P : RelativeProjPresentation p} (D : DegreeOneTwist P) :
     D.GeneratedByDegreeOne :=
   D.generatedByDegreeOne
-
-/-- The stored affine generation law yields intrinsic generation when the stored rings admit
-compatible additive section models and the structure maps onto degree zero are surjective.
-The raw set equivalences in `D.sectionModel` alone do not imply this conclusion. -/
-theorem generatedByDegreeOne_intrinsic {P : RelativeProjPresentation p} (D : DegreeOneTwist P) :
-    letI : ∀ U, CommRing (D.affineRing U) := D.affineRingComm
-    letI : ∀ U, SetLike (D.homogeneousCarrier U) (D.affineRing U) :=
-      D.homogeneousCarrierSetLike
-    letI : ∀ U, AddSubgroupClass (D.homogeneousCarrier U) (D.affineRing U) :=
-      D.homogeneousCarrierAddSubgroup
-    letI : ∀ U, GradedRing (D.sectionGrading U) := D.sectionGradingRing
-    ∀ (model : ∀ (U : S.affineOpens) (d : ℕ),
-        (P.algebra (Int.ofNat d)).val.obj (Opposite.op (U : S.Opens)) ≃+
-          D.sectionGrading U d)
-      (hModel : ∀ U : S.affineOpens,
-        AffineOpenSectionProj.IsAffineOpenSectionModel
-          (D.sectionGrading U) P.algebra U (model U))
-      (hzero : ∀ U : S.affineOpens,
-        Function.Surjective
-          (AffineOpenSectionProj.degreeZeroStructureMap
-            (D.sectionGrading U) P.algebra U (model U) (hModel U))),
-      GradedAlgebraSheaf.GeneratedByDegreeOne P.algebra :=
-  letI : ∀ U, CommRing (D.affineRing U) := D.affineRingComm
-  letI : ∀ U, SetLike (D.homogeneousCarrier U) (D.affineRing U) :=
-    D.homogeneousCarrierSetLike
-  letI : ∀ U, AddSubgroupClass (D.homogeneousCarrier U) (D.affineRing U) :=
-    D.homogeneousCarrierAddSubgroup
-  letI : ∀ U, GradedRing (D.sectionGrading U) := D.sectionGradingRing
-  fun model hModel hzero ↦
-    GradedAlgebraSheaf.generatedByDegreeOne_of_affineOpenSectionModels
-      P.algebra D.affineRing D.homogeneousCarrier D.sectionGrading model hModel hzero
-      D.generatedByDegreeOne
-
-/-- The canonical degree-one map is an epimorphism. -/
-theorem degreeOneMap_epi {P : RelativeProjPresentation p} (D : DegreeOneTwist P) :
-    Epi D.degreeOneMap := sorry
-
-/-- The first twist is invertible under affine-local degree-one generation. -/
-theorem twistOne_isInvertible {P : RelativeProjPresentation p} (D : DegreeOneTwist P) :
-    Scheme.Modules.Invertible D.twistOne := by
-  -- Local instance justification (defeq pin): unpack the explicit ring data stored in `D`.
-  letI : ∀ U, CommRing (D.affineRing U) := D.affineRingComm
-  -- Local instance justification (defeq pin): unpack the explicit grading carrier stored in `D`.
-  letI : ∀ U, SetLike (D.homogeneousCarrier U) (D.affineRing U) :=
-    D.homogeneousCarrierSetLike
-  -- Local instance justification (defeq pin): unpack the explicit additive grading data in `D`.
-  letI : ∀ U, AddSubgroupClass (D.homogeneousCarrier U) (D.affineRing U) :=
-    D.homogeneousCarrierAddSubgroup
-  -- Local instance justification (defeq pin): unpack the explicit graded-ring laws stored in `D`.
-  letI : ∀ U, GradedRing (D.sectionGrading U) := D.sectionGradingRing
-  exact RelativeProjTwist.Presentation.twist_invertible_of_generatedByDegreeOne
-    P.algebra D.affineRing D.homogeneousCarrier D.sectionGrading D.absoluteTwist
-      D.sectionModel D.twistPresentation D.generatedByDegreeOne 1
-
-/-- The canonical epimorphism from the pulled-back degree-one piece onto the first twist. -/
-noncomputable def quotient {P : RelativeProjPresentation p} (D : DegreeOneTwist P) :
-    CategoryTheory.InvertibleQuotient
-      ((Scheme.Modules.pullback p).obj (P.degreePiece 1)) where
-  object := D.twistOne
-  isInvertible := D.twistOne_isInvertible
-  hom := D.degreeOneMap
-  hom_epi := D.degreeOneMap_epi
-
-/-- The canonical quotient has the first twist as target and the adjoint degree-one map as its
-quotient morphism. -/
-theorem quotient_spec {P : RelativeProjPresentation p} (D : DegreeOneTwist P) :
-    D.quotient.object = D.twistOne ∧ D.quotient.hom = D.degreeOneMap := sorry
 
 end DegreeOneTwist
 

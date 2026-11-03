@@ -29,11 +29,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 Given a commutative diagram `Spec(k) ⟶ X` over `S`, if the image `s` of
 `Spec(k) ⟶ S` is a closed point and `κ(s) ⊂ k` is algebraic, then the image
 `x` of `Spec(k) ⟶ X` is a closed point of `|X|`. -/
-@[stacks 07U5] #check
-  (AlgebraicGeometry.AlgebraicSpace.mem_closedPoints_of_isAlgebraic_residueField :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X] (p : FieldValuedPoint X),
-      closedPointImage p.structureHom ∈ closedPoints S →
-      Algebra.IsAlgebraic (S.residueField (closedPointImage p.structureHom)) p.K →
-      Points.mk p ∈ closedPoints (Points X))
 
 end AlgebraicGeometry.AlgebraicSpace

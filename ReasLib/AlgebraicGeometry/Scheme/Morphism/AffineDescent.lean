@@ -28,16 +28,6 @@ namespace AffineDescendsAlong
 
 variable (P Q : MorphismProperty Scheme.{u})
 
-/-- Unrestricted descent along surjective `Q`-morphisms implies affine descent. -/
-instance ofDescendsAlong
-    [P.DescendsAlong ((@Surjective : MorphismProperty Scheme.{u}) ⊓ Q)] :
-    AffineDescendsAlong P Q := sorry
-
-/-- Apply affine descent to the first projection of a pullback. -/
-lemma of_pullback_fst {S' X S : Scheme.{u}} [IsAffine S'] [IsAffine S]
-    (p : S' ⟶ S) (f : X ⟶ S) [HasPullback p f]
-    (hp : Surjective p) (hQ : Q p) (hfst : P (pullback.fst p f)) : P f := sorry
-
 end AffineDescendsAlong
 
 end AlgebraicGeometry

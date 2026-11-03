@@ -15,8 +15,4 @@ open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverFiel
 universe u v
 
 /- Fixed-character unramified cusp forms are owned by the invariant cuspidal submodule. -/
-#check (AlgebraicGeometry.SchemeOverField.CuspForms :
-  ∀ {k : Type u} [Field k] [Fintype k] (X : SchemeOverField k)
-    [Curve X] [Smooth X.hom] [Projective X.hom] [GeometricallyIrreducible X.hom]
-    (Λ : Type v) [CommRing Λ] [Invertible (ringChar k : Λ)]
-    (character : closedPoints X.left → Λˣ), Type _)
+

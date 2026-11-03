@@ -34,18 +34,7 @@ variable {X Y : Scheme.{u}}
 def pointsOver (f : X ⟶ Y) (y : Y) : Set X :=
   {x | f x = y}
 
-/-- Membership in the point fiber is the equation saying that the point maps
-to the chosen target point. -/
-@[simp]
-theorem mem_pointsOver (f : X ⟶ Y) (y : Y) (x : X) :
-    x ∈ f.pointsOver y ↔ f x = y := sorry
-
 namespace PointsOver
-
-/-- A point in `f.pointsOver y` maps to `y`. -/
-@[simp]
-theorem map_eq (f : X ⟶ Y) (y : Y) (x : f.pointsOver y) :
-    f x = y := sorry
 
 /-- The residue-field morphism induced by a point of `f` over `y`. -/
 noncomputable def residueFieldMap

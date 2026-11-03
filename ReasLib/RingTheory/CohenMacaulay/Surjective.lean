@@ -33,25 +33,6 @@ variable [IsLocalRing R] [IsLocalRing S]
 variable [IsNoetherianRing R] [IsNoetherianRing S]
 variable [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
 
-/-- Lemma 10.103.6, tag `0AAD`: Cohen-Macaulayness is unchanged by
-restricting scalars along a surjective map of Noetherian local rings. -/
-@[stacks 0AAD]
-theorem iff_restrictScalars_of_surjective
-    (hsurj : Function.Surjective (algebraMap R S)) :
-    CohenMacaulay S N ↔ CohenMacaulay R N := sorry
-
-/-- A Cohen-Macaulay module remains Cohen-Macaulay after restricting scalars
-along a surjective map of Noetherian local rings. -/
-theorem restrictScalars_of_surjective
-    (hsurj : Function.Surjective (algebraMap R S)) [CohenMacaulay S N] :
-    CohenMacaulay R N := sorry
-
-/-- Cohen-Macaulayness over the source descends to the target of a surjective
-map of Noetherian local rings. -/
-theorem of_restrictScalars_of_surjective
-    (hsurj : Function.Surjective (algebraMap R S)) [CohenMacaulay R N] :
-    CohenMacaulay S N := sorry
-
 end CohenMacaulay
 
 end Module

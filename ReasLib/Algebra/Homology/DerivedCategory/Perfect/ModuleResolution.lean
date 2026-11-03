@@ -30,11 +30,4 @@ namespace CategoryTheory.ModuleCat
 
 variable {R : Type u} [Ring R]
 
-/-- Lemma 15.75.3: an `R`-module is perfect if and only if it admits a finite resolution by
-finite projective `R`-modules. -/
-@[stacks 066Q "Lemma 15.75.3"]
-theorem isPerfect_iff_exists_finiteProjectiveResolution
-    (M : ModuleCat R) :
-    M.IsPerfect ↔ ∃ d : ℕ, FiniteProjective.HasResolutionLE M d := sorry
-
 end CategoryTheory.ModuleCat

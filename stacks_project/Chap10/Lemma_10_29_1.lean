@@ -19,8 +19,6 @@ Lemma 10.29.1 (Tag 00F6): compact-open descriptions in a prime spectrum.
 
 /- Lemma 10.29.1, tag 00F6: the four standard descriptions of a retrocompact
 open subset of a prime spectrum. -/
-@[stacks 00F6]
-#check @PrimeSpectrum.retrocompact_open_tfae
 
 @[stacks 00F6 "retrocompact-open owner"]
 #check @QuasiSeparatedSpace.isRetrocompact_iff_isCompact

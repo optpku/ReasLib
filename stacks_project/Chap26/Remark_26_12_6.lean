@@ -24,15 +24,13 @@ complement of its boundary. -/
 #check Scheme.LocallyClosedReduction.ideal
 @[stacks 0F2L] #check Scheme.LocallyClosedReduction.scheme
 @[stacks 0F2L] #check Scheme.LocallyClosedReduction.ιToAmbientOpen
-@[stacks 0F2L] #check Scheme.LocallyClosedReduction.range_ιToAmbientOpen
+
 @[stacks 0F2L] #check Scheme.LocallyClosedReduction.ι
-@[stacks 0F2L] #check Scheme.LocallyClosedReduction.range_ι
 
 section
 
 variable {X : Scheme.{u}} (T : LocallyCloseds X)
 
-#check (inferInstance : IsReduced (Scheme.LocallyClosedReduction.scheme T))
 #check (inferInstance : IsImmersion (Scheme.LocallyClosedReduction.ι T))
 
 end

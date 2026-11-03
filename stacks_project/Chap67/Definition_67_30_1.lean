@@ -25,6 +25,4 @@ is flat if the equivalent conditions of Lemma 67.22.1 hold with `P` = flat. -/
 is flat at a point `x` of `|X|` (`Points X`) if the equivalent conditions of
 Lemma 67.22.5 hold with `Q` = induced map of local rings is flat. This is
 well-defined by Lemma 35.33.4. -/
-@[stacks 03ML] #check (AlgebraicGeometry.AlgebraicSpace.FlatAt :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S}
-    (f : X ⟶ Y) (x : AlgebraicGeometry.AlgebraicSpace.Points X), Prop)
+

@@ -66,16 +66,4 @@ theorem openImmersionEtalePullbackIso_hom_left
       pullback.fst ((U.hom : U.left ⟶ X) ≫ f) f :=
   rfl
 
-/-- There exists an open immersion whose small étale direct image does not
-preserve both finite limits and finite colimits. -/
-theorem openImmersionSmallDirectImage_not_exact :
-    ∃ (X Y : Scheme.{u}) (f : X ⟶ Y),
-      IsOpenImmersion f ∧
-        ¬ (PreservesFiniteLimits
-            ((Scheme.smallEtalePullback f).sheafPushforwardContinuous
-              (Type (u + 1)) Y.smallEtaleTopology X.smallEtaleTopology) ∧
-          PreservesFiniteColimits
-            ((Scheme.smallEtalePullback f).sheafPushforwardContinuous
-              (Type (u + 1)) Y.smallEtaleTopology X.smallEtaleTopology)) := sorry
-
 end AlgebraicGeometry.Scheme.Etale.SmallToBig

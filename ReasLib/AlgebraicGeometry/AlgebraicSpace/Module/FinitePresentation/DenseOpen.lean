@@ -21,20 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.SmallEtale.Modules
 
-/-- A finite-type quasicoherent module flat over a locally finitely presented morphism of
-algebraic spaces is finitely presented if its restriction above a quasi-compact,
-scheme-theoretically dense open subspace of the target is finitely presented. -/
-theorem finitePresentation_of_restrict_of_flatOver
-    {S : Scheme.{u}} {X Y V : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFinitePresentation f] (F : Modules X)
-    (h_quasicoherent : SheafOfModules.IsQuasicoherent F) (h_finiteType : SheafOfModules.IsFiniteType F)
-    (h_flat : FlatOver F f) (ι : V ⟶ Y)
-    (h_open : Representable.IsOpenImmersion ι) (h_quasiCompact : Representable.QuasiCompact ι)
-    (h_dense : Open.IsSchemeTheoreticallyDense ι)
-    (h_restrict : SheafOfModules.IsFinitePresentation
-      ((restrict (Open.inverseImageι f ι h_open)
-        (Representable.isOpenImmersion_etale (Open.inverseImageι f ι h_open)
-          (Open.inverseImage_isOpenImmersion f ι h_open))).obj F)) :
-    SheafOfModules.IsFinitePresentation F := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.SmallEtale.Modules

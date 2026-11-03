@@ -42,18 +42,5 @@ def forgetBound (P : ObjectProperty C) (a : ℤ) :
   ObjectProperty.lift (fun K : Minus C ↦ ∀ n : ℤ, P (K.obj.X n))
     (toMinus P a) (fun K n ↦ K.property.2 n)
 
-/-- Forgetting the cutoff retains the underlying cochain complex. -/
-@[simp]
-theorem forgetBound_obj (P : ObjectProperty C) (a : ℤ)
-    (K : StrictlyLE.TermsIn P a) :
-    ((forgetBound P a).obj K : CochainComplex C ℤ) = K.obj := sorry
-
-/-- Forgetting the cutoff retains the underlying cochain map. -/
-@[simp]
-theorem forgetBound_map (P : ObjectProperty C) (a : ℤ)
-    {K L : StrictlyLE.TermsIn P a} (f : K ⟶ L) :
-    (Minus.TermsIn.ι P).map ((forgetBound P a).map f) = f.hom := sorry
-
 end CochainComplex.StrictlyLE.TermsIn
-
 

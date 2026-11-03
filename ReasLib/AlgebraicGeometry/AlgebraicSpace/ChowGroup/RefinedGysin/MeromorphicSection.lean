@@ -34,33 +34,8 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.Hom
 
 variable {S : Scheme.{u}} {B X : AlgebraicSpace S}
-  [UniversallyCatenary B] [IsQuasiSeparated B]
+   [IsQuasiSeparated B]
 variable (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-variable (δ : Points B → ℤ) [IsDimensionFunction δ]
-variable [IsIntegral X]
-
-/-- On a good integral algebraic space of relative dimension `(k + 1) + 1`,
-refined Gysin pullback of the divisor cycle of a nonzero meromorphic section
-along an effective Cartier divisor equals the first Chern class of the
-restricted invertible module capped with the divisor's degree-`k + 1`
-fundamental cycle, in the degree-`k` Chow group of its canonical zero scheme. -/
-theorem gysin_meromorphicSectionDivisorCycle_eq_firstChernClassCap
-    (k : ℤ) (hX : deltaDimension f δ (univIrreducibleClosed X) = (k + 1) + 1)
-    (D : ClosedSubspace X) [IsEffectiveCartierDivisor D.ι]
-    (N : X.Modules) [isInvertibleObject N]
-    (t : meromorphicSections X N) (ht : IsRegularMeromorphicSection X N t) :
-    gysin f δ k D.associatedSheaf D.canonicalSection
-        ⟨meromorphicSectionDivisorCycle f δ t ht,
-          by simpa only [hX, add_sub_cancel_right] using
-            meromorphicSectionDivisorCycle_mem f δ t ht⟩ =
-      firstChernClassCap
-          (zeroSchemeι D.associatedSheaf D.canonicalSection ≫ f) δ
-          ((Modules.pullback
-              (zeroSchemeι D.associatedSheaf D.canonicalSection)).obj N) k
-        (closedSubspaceCycleInDegree
-          (zeroSchemeι D.associatedSheaf D.canonicalSection ≫ f) δ
-          (ClosedSubspace.id (zeroScheme D.associatedSheaf D.canonicalSection).X)
-          (k + 1)) :=
-  sorry
+variable (δ : Points B → ℤ) 
 
 end AlgebraicGeometry.AlgebraicSpace.Hom

@@ -36,24 +36,4 @@ the kernel vectors of `π`. -/
 def presentationFittingIdeal (k : ℕ) {n : ℕ} (π : (Fin n → R) →ₗ[R] M) : Ideal R :=
   Matrix.minorIdeal (n - k) (fun i x ↦ x.1 i : Matrix (Fin n) (LinearMap.ker π) R)
 
-/-- If the Fitting index is at least the rank of the presentation source, its
-presentation Fitting ideal is the unit ideal. -/
-theorem presentationFittingIdeal_eq_top_of_le {n k : ℕ} (hk : n ≤ k)
-    (π : (Fin n → R) →ₗ[R] M) :
-    presentationFittingIdeal R M k π = ⊤ := sorry
-
-/-- Surjective finite free presentations determine the same presentation Fitting ideal. -/
-@[stacks 07Z8 "presentation independence"]
-theorem presentationFittingIdeal_eq_of_surjective {n n' k : ℕ}
-    (π : (Fin n → R) →ₗ[R] M) (π' : (Fin n' → R) →ₗ[R] M)
-    (hπ : Function.Surjective π) (hπ' : Function.Surjective π') :
-    presentationFittingIdeal R M k π = presentationFittingIdeal R M k π' := sorry
-
-/-- Postcomposing a presentation with a linear equivalence preserves its presentation
-Fitting ideal. -/
-theorem presentationFittingIdeal_comp_linearEquiv {M' : Type*} [AddCommGroup M'] [Module R M']
-    (k : ℕ) {n : ℕ} (e : M ≃ₗ[R] M') (π : (Fin n → R) →ₗ[R] M) :
-    presentationFittingIdeal R M' k ((e : M →ₗ[R] M').comp π) =
-      presentationFittingIdeal R M k π := sorry
-
 end

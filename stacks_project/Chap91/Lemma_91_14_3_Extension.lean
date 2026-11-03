@@ -16,6 +16,3 @@ open AlgebraicGeometry.AlgebraicSpace.Hom
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.SquareZeroAlgebraExtension.trivial :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B) (ℱ : X.Modules),
-    SquareZeroAlgebraExtension f ℱ)

@@ -23,11 +23,5 @@ namespace IdealComplement
 
 variable {A : Type u} [CommRing A]
 
-/-- The ordered localization Čech complex computes cohomology on an affine ideal complement. -/
-theorem orderedCechHomology_iso {t : ℕ} (f : Fin t → A) (M : ModuleCat A) (n : ℕ) :
-    IsIsomorphic ((Ordered.complex f M).homology n)
-      (cohomology (Ideal.span (Set.range f))
-        ((tilde M).restrict (idealComplementOpens (Ideal.span (Set.range f))).ι) n) := sorry
-
 end IdealComplement
 end AlgebraicGeometry.Scheme.Modules

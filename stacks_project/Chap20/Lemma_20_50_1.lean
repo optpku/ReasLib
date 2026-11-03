@@ -28,9 +28,5 @@ variable (X : RingedSpace.{u})
 
 /- Lemma 20.50.1: cochain complexes of `𝒪_X`-modules, with the total-complex tensor product,
 form a symmetric monoidal category with the Koszul symmetry. -/
-@[stacks 0FP8]
-#check
-  (CochainComplex.Koszul.symmetricCategory (C := Modules X) :
-    SymmetricCategory (CochainComplex (Modules X) ℤ))
 
 end AlgebraicGeometry.RingedSpace

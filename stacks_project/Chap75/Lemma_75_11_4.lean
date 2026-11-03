@@ -38,13 +38,5 @@ comparisons `comparison V` and `comparison W.X` against the restricted
 ambient derived pushforward `pushforwardCohomologyIn j`. Then the functor
 `comparison X` of 75.5.1.1 is an equivalence `D(QCoh(𝒪_X)) ⥤ D_QCoh(𝒪_X)`
 with quasi-inverse `inclusion X ⋙ QCoh.Derived.coherator X`. -/
-@[stacks 09TG] #check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.comparison_isQuasiInverse :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    (h_etalePushforward : ∀ {W : OpenSubspace X} {V : AlgebraicSpace S} (j : V ⟶ W.X)
-      [Etale j] [IsQuasiCompact W.X] [IsAffine V] [QuasiCompact j] [QuasiSeparated j],
-      IsIsomorphic (QCoh.Derived.pushforward j ⋙ comparison W.X)
-        (comparison V ⋙ pushforwardCohomologyIn j)),
-    (comparison X).IsQuasiInverse (inclusion X ⋙ QCoh.Derived.coherator X))
 
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

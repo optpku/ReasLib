@@ -57,12 +57,4 @@ end
         (Module.compHom (Additive Fˣ) ((RingHom.id ℤ).fromOpposite mul_comm)).toSMul
         (fun _ _ ↦ rfl))).comp (degree 1 F).subtype.toAddMonoidHom
 
-/-- Taking the degree-one component recovers the unit defining a Milnor K-class. -/
-theorem degreeOneInverse_degreeOneMap (F : Type u) [Field F] (a : Additive Fˣ) :
-    degreeOneInverse F (degreeOneMap F a) = a := sorry
-
-/-- Every degree-one Milnor K-class is represented by its degree-one component. -/
-theorem degreeOneMap_degreeOneInverse (F : Type u) [Field F] (a : Group 1 F) :
-    degreeOneMap F (degreeOneInverse F a) = a := sorry
-
 end MilnorK

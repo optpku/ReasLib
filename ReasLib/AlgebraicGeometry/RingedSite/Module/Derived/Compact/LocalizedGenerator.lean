@@ -32,39 +32,14 @@ noncomputable section
 
 -- Local instance justification (defeq pin): use the standard derived-category model
 -- already fixed explicitly by ModuleDerived and moduleLocalization.
-attribute [local instance] RingedSite.Hom.moduleCat_hasDerivedCategory
 
 universe u v w
 
 namespace RingedSite.Hom.ModuleDerived
 
-/-- The localized structure module represented by `U`, placed in cohomological degree zero. -/
-@[stacks 0G21 "localized generator in degree zero"]
-noncomputable abbrev localizedGenerator
-    (X : RingedSite.{u, v, w}) [UnivLE.{max u v, w}] (U : X)
-    [(SheafOfModules.Localization.restriction X.structureSheaf U :
-      RingedSite.ModuleCat.{w} X ⥤
-        SheafOfModules.{w} (X.structureSheaf.over U)).IsRightAdjoint] :
-    ModuleDerived.{w} X :=
-  (DerivedCategory.singleFunctor (RingedSite.ModuleCat.{w} X) (0 : ℤ)).obj
-    (SheafOfModules.Localization.structureModule X.structureSheaf U)
-
 namespace LocalizedGenerator
 
-variable {X : RingedSite.{u, v, w}} [UnivLE.{max u v, w}]
-variable [IsGrothendieckAbelian.{w} (RingedSite.ModuleCat.{w} X)]
-
-/-- Lemma 21.52.3 (0G21): if cohomology over `U` commutes with coproducts, then
-`j_!𝒪_U[0]` is compact relative to derived coproducts whose coproduct object is bounded below. -/
-@[stacks 0G21]
-theorem isCompactOnBoundedBelow (U : X)
-    [(SheafOfModules.Localization.restriction X.structureSheaf U :
-      RingedSite.ModuleCat.{w} X ⥤
-        SheafOfModules.{w} (X.structureSheaf.over U)).IsRightAdjoint]
-    (hU : ModuleCohomology.PreservesCoproducts X U) :
-    IsCompactObjectOn
-      (t.plus : ObjectProperty (ModuleDerived.{w} X))
-      (localizedGenerator X U) := sorry
+variable  [UnivLE.{max u v, w}]
 
 end LocalizedGenerator
 

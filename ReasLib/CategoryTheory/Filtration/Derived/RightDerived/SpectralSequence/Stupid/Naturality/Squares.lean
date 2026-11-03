@@ -33,22 +33,6 @@ variable (F : A ⥤ B) [F.Additive] [F.PreservesMonomorphisms]
 
 namespace Realization.Map
 
-/-- The first-page naturality equation as a bundled square for a stupid filtration. -/
-@[stacks 0FLK "first-page naturality square for a stupid filtration"]
-theorem pageOneSq {K L : CochainComplex A ℤ} {f : K ⟶ L}
-    {S : Realization F K} {T : Realization F L} (m : Map F f S T) (p : ℤ) (q : ℕ) :
-    CommSq ((m.sequenceMap.hom 1 zero_le_one).f (p, Int.ofNat q))
-      (S.pageOneIso p q).hom (T.pageOneIso p q).hom
-      ((F.rightDerived q).map (f.f p)) := sorry
-
-/-- The abutment naturality equation as a bundled square for a stupid filtration. -/
-@[stacks 0FLK "abutment naturality square for a stupid filtration"]
-theorem targetSq {K L : CochainComplex A ℤ} {f : K ⟶ L}
-    {S : Realization F K} {T : Realization F L} (m : Map F f S T) (n : ℤ) :
-    CommSq (HomologicalComplex.homologyMap (FilteredComplex.underlyingMap m.filteredMap) n)
-      (S.targetIso n).hom (T.targetIso n).hom
-      (Functor.RightDerived.Homotopy.cochainCohomologyMap F f n) := sorry
-
 end Realization.Map
 
 end CategoryTheory.FilteredComplex.RightDerived.SpectralSequence.Stupid

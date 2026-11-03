@@ -30,18 +30,6 @@ namespace AlgebraicGeometry
 
 namespace GeometricallyIrreducible.Components
 
-/-- A scheme locally of finite type over a field and with finitely many irreducible components
-has geometrically irreducible canonical components after a finite separable field extension. -/
-@[stacks 054R]
-theorem existsFiniteSeparable
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType f]
-    [Finite (irreducibleComponents X)] :
-    ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k')
-      (_ : FiniteDimensional k k') (_ : Algebra.IsSeparable k k'),
-      all
-        (FieldExtension.toBase k k' f) := sorry
-
 end GeometricallyIrreducible.Components
 
 end AlgebraicGeometry

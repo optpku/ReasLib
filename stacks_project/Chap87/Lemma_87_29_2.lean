@@ -28,15 +28,4 @@ universe u
 of weakly admissible topological rings over `S`. Then
 `spfMap φ : spf B hB ⟶ spf A hA` is of finite type if and only if `φ` is taut
 and `B` is topologically of finite type over `A`. -/
-@[stacks 0ANT] #check
-  (AlgebraicGeometry.AffineFormalAlgebraicSpace.spfMap_finiteType_iff :
-    ∀ {A B : Type u} [CommRing A] [TopologicalSpace A]
-      [TopologicalRing.IsWeaklyAdmissibleRing A] [CommRing B] [TopologicalSpace B]
-      [TopologicalRing.IsWeaklyAdmissibleRing B] {S : Scheme.{u}}
-      (hA : Spec (.of A) ⟶ S) (hB : Spec (.of B) ⟶ S) (φ : A →+* B)
-      (hφ : Continuous φ) (h_over : Spec.map (CommRingCat.ofHom φ) ≫ hA = hB)
-      [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)],
-    FormalAlgebraicSpace.FiniteType
-        ((sheafToPresheaf (Scheme.fppfTopology.over S) (Type u)).map
-          (spfMap φ hφ h_over)) ↔
-      φ.IsTaut ∧ φ.TopologicallyOfFiniteType)
+

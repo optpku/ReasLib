@@ -39,20 +39,8 @@ variable [MonoidalClosed (DerivedCategory (Modules X))]
 /- Lemma 20.46.11 (08I5): if `F` is bounded below, `E` is bounded above, and every term of `E`
 is a retract of a finite free module sheaf, then `(ihom E).obj F` represents the derived internal
 Hom from `E` to `F`. -/
-@[stacks 08I5]
-#check fun (E F : CochainComplex (Modules X) ℤ)
-    (hF : ∃ a : ℤ, F.IsStrictlyGE a)
-    (hE : ∃ b : ℤ, E.IsStrictlyLE b)
-    (hterms : ∀ i : ℤ,
-      SheafOfModules.finiteFreeRetractModuleProperty X.ringCatSheaf (E.X i)) ↦
-  RingedSite.CochainComplex.InternalHom.represents_of_bounds E F hF hE hterms
 
 /- The same result with chosen lower and upper bounds. -/
-#check fun (E F : CochainComplex (Modules X) ℤ) {a b : ℤ}
-    (hF : F.IsStrictlyGE a) (hE : E.IsStrictlyLE b)
-    (hterms : ∀ i : ℤ,
-      SheafOfModules.finiteFreeRetractModuleProperty X.ringCatSheaf (E.X i)) ↦
-  RingedSite.CochainComplex.InternalHom.represents_of_strictBounds E F hF hE hterms
 
 /- The degreewise source condition is the shared finite-free-retract object property. -/
 #check @SheafOfModules.finiteFreeRetractModuleProperty

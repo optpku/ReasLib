@@ -31,12 +31,4 @@ namespace ModuleCat.KFlat
 
 variable {R : Type u} [CommRing R]
 
-/-- Tensoring an arbitrary complex of `R`-modules with a quasi-isomorphism between K-flat
-complexes preserves quasi-isomorphisms. -/
-@[stacks 064L "module complexes"]
-theorem quasiIso_tensorHom_right
-    (F : CochainComplex (ModuleCat R) ℤ) {P Q : CochainComplex (ModuleCat R) ℤ}
-    (hP : P.IsKFlat) (hQ : Q.IsKFlat) (f : P ⟶ Q) [QuasiIso f] :
-    QuasiIso (HomologicalComplex.tensorHom (𝟙 F) f) := sorry
-
 end ModuleCat.KFlat

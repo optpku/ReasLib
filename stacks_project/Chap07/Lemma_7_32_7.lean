@@ -35,14 +35,7 @@ namespace CategoryTheory
 /- Lemma 7.32.7 (2): evaluating a topos point on sheafified representables defines a site point,
 whose sheaf fiber recovers the original inverse-image functor. -/
 #check @MorphismOfTopoiIn.sitePointFiber
-#check @MorphismOfTopoiIn.toSitePoint
-#check @MorphismOfTopoiIn.ToSitePoint.sectionEquiv
-#check @MorphismOfTopoiIn.ToSitePoint.typePushforwardIso
-@[stacks 00YA "(2)"] #check @MorphismOfTopoiIn.ToSitePoint.sheafFiberIso
 
 /- The strict canonical point of the jointly-surjective site on `Type` and its comparison API. -/
-#check @GrothendieckTopology.Point.typesPoint
-#check @GrothendieckTopology.Point.TypesPoint.sheafFiberIso
-#check @GrothendieckTopology.Point.TypesPoint.skyscraperSheafFunctorIso
 
 end CategoryTheory

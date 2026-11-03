@@ -21,7 +21,6 @@ An exact module-stalk functor acts on unbounded derived categories through the c
 @[expose] public section
 
 -- Local instance justification (defeq pin): moduleStalkFunctor has the commutative-ring-sheaf source presentation, and mapDerivedCategory must use the same named standard quotient as the displayed ModuleDerived source.
-attribute [local instance] RingedSite.Hom.CommRingPresentation.moduleHasDerivedCategory
 
 open CategoryTheory
 
@@ -35,14 +34,5 @@ variable {C : Type u} [Category.{v} C] [LocallySmall.{w} C]
 variable {J : GrothendieckTopology C}
 variable [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 variable [UnivLE.{max u v, w}]
-
-/-- The exact point-stalk functor on module sheaves, lifted canonically to unbounded derived
-categories. -/
-@[stacks 0DJJ "derived module stalk"]
-noncomputable abbrev moduleStalkDerived
-    (p : Point.{w} J) (O : Sheaf J CommRingCat.{w}) :
-    RingedSite.Hom.ModuleDerived.{w} (RingedSite.ofCommRingSheaf J O) ⥤
-      DerivedCategory (ModuleCat.{w} (p.stalkCommRing O)) :=
-  (p.moduleStalkFunctor O).mapDerivedCategory
 
 end CategoryTheory.GrothendieckTopology.Point

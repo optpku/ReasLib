@@ -24,7 +24,4 @@ form are both exposed by the normal principal-quotient leaf.
 
 /- Lemma 15.126.6: a nonzero maximal-ideal element divides a power of an element defining a
 reduced principal quotient. -/
-@[stacks 0AXI "Lemma 15.126.6, reduced principal quotient power bound"]
-#check @exists_dvd_pow_of_mem_maximalIdeal
 
-#check @exists_dvd_pow

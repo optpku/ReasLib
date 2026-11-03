@@ -37,13 +37,4 @@ noncomputable abbrev restrictGlobalSection {S T : Scheme.{u}} (f : T ⟶ S)
   AlgebraicGeometry.Scheme.Etale.restrictGlobalSection f F σ
 
 /- Lemma 59.39.1 -/
-@[stacks 09XM] #check
-  (AlgebraicGeometry.Scheme.Etale.existsUnique_open_of_eq_sections :
-    ∀ {S : Scheme.{u}}
-      (F : Sheaf S.smallEtaleTopology (Type (u + 1)))
-      (s t : F.obj.obj (op (AlgebraicGeometry.Scheme.Etale.globalEtale S))),
-      ∃! W : S.Opens,
-        ∀ {T : Scheme.{u}} (f : T ⟶ S),
-          (∃ g : T ⟶ W, g ≫ W.ι = f) ↔
-            AlgebraicGeometry.Scheme.Etale.restrictGlobalSection f F s =
-              AlgebraicGeometry.Scheme.Etale.restrictGlobalSection f F t)
+

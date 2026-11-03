@@ -26,8 +26,3 @@ owned by `ReasLib.RingTheory.RingHom.Perfect.Flat`.
 -/
 
 /- Lemma 15.83.4, tag `067J`: flat finitely presented maps are perfect. -/
-@[stacks 067J "flat finitely presented map"]
-#check fun (A : Type u) (B : Type v) [CommRing A] [CommRing B] [Algebra A B]
-    [Module.Flat A B] [Algebra.FinitePresentation A B] =>
-  (Algebra.instIsPerfectRingMapOfFlatOfFinitePresentation A B :
-    (algebraMap A B).IsPerfectRingMap)

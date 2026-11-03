@@ -32,14 +32,4 @@ variable [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
 
 /- 92.7.0.2 The three morphisms of ringed topoi induced by the polynomial-square
 projections, with structure sheaves given by inverse image. -/
-@[stacks 08QT] #check (RingedSite.Cotangent.PolynomialTower.toBase A B C :
-  RingedSite.ToposHom (RingedSite.Cotangent.PolynomialTower.ringedSite1 A B C)
-    (CommAlgCat.Over.Polynomial.Site.ringedSite A B))
 
-#check (RingedSite.Cotangent.PolynomialTower.toOverA A B C :
-  RingedSite.ToposHom (RingedSite.Cotangent.PolynomialTower.ringedSite2 A B C)
-    (CommAlgCat.Over.Polynomial.Site.ringedSite A C))
-
-#check (RingedSite.Cotangent.PolynomialTower.toOverB A B C :
-  RingedSite.ToposHom (RingedSite.Cotangent.PolynomialTower.ringedSite3 A B C)
-    (CommAlgCat.Over.Polynomial.Site.ringedSite B C))

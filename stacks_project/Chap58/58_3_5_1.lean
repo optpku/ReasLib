@@ -23,6 +23,5 @@ induced Aut(F)-action; that action is continuous. -/
   {C : Type u} → [Category.{v} C] → (F : C ⥤ FintypeCat.{w}) →
     C ⥤ Action FintypeCat.{w} (Aut F))
 
-#check PreGaloisCategory.finiteActionFunctor_comp_forget₂_eq
 #check PreGaloisCategory.functorToAction_comp_forget₂_eq
 #check PreGaloisCategory.continuousSMul_aut_fiber

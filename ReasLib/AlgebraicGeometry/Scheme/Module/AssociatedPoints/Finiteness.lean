@@ -32,11 +32,4 @@ namespace AlgebraicGeometry.Scheme.Modules
 variable {X : Scheme.{u}} [IsLocallyNoetherian X]
 variable (ℱ : X.Modules) [ℱ.IsCoherent]
 
-/-- The associated points of a coherent module that lie in a quasi-compact open subset form a
-finite set. -/
-@[stacks 05AF]
-theorem associatedPoints_inter_quasiCompactOpen_finite
-    (U : X.Opens) (hU : IsCompact (U : Set X)) :
-    (associatedPoints ℱ ∩ (U : Set X)).Finite := sorry
-
 end AlgebraicGeometry.Scheme.Modules

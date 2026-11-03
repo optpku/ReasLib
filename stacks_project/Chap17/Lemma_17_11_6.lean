@@ -32,10 +32,5 @@ variable (M : ModuleCat.{u} X.globalSectionsRing)
 
 /- Lemma 17.11.6 (01BR): the module sheaf associated to `M` is a filtered colimit of finitely
 presented `𝒪_X`-modules. -/
-@[stacks 01BR]
-#check
-  (ind_obj (RingHom.id X.globalSectionsRing) M :
-    (SheafOfModules.isFinitePresentation X.ringCatSheaf).ind.{u}
-      (Associated.obj (RingHom.id X.globalSectionsRing) M))
 
 end AlgebraicGeometry.RingedSpace.Module.Associated

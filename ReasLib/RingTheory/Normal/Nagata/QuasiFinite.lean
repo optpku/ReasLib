@@ -25,14 +25,4 @@ namespace IsN2Ring
 
 variable {R : Type u} {S : Type v}
 
-/-- Lemma 10.161.5, tag `032I`: an injective quasi-finite finite-type extension of a
-Noetherian `N-2` domain is `N-2`. -/
-@[stacks 032I]
-theorem of_quasiFinite
-    [CommRing R] [IsDomain R] [IsNoetherianRing R]
-    [CommRing S] [IsDomain S] [Algebra R S]
-    (hRSqf : Algebra.FiniteType.QuasiFinite R S)
-    (hRS : Function.Injective (algebraMap R S)) [IsN2Ring R] :
-    IsN2Ring S := sorry
-
 end IsN2Ring

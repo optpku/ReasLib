@@ -33,9 +33,4 @@ end AlgebraicGeometry.Scheme.Pullback
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The comparison from the points of a self-pullback of schemes to the pullback of the
-underlying maps is surjective. -/
-theorem pullbackComparison_forget_self_surjective {X S : Scheme.{u}} (f : X ⟶ S) :
-    Function.Surjective (pullbackComparison Scheme.forget f f) := sorry
-
 end AlgebraicGeometry.Scheme

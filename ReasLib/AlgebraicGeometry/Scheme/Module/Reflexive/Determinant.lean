@@ -31,19 +31,4 @@ namespace AlgebraicGeometry.Scheme.Modules.ReflexiveDeterminant
 
 variable {X : Scheme.{u}}
 
-/-- The reflexive determinant of rank `r` of a module sheaf is the double dual of its
-`r`-th exterior power. -/
-noncomputable abbrev sheaf (r : ℕ) (ℱ : X.Modules) : X.Modules :=
-  reflexiveHull (Λ[r] ℱ)
-
-/-- The reflexive determinant of a coherent module that has rank `r` on a nonempty open
-subscheme of a regular integral scheme of dimension at most two is invertible. -/
-theorem isInvertible_of_nonempty_open_isFiniteLocallyFreeOfRank
-    [IsIntegral X] [Scheme.Regular X]
-    (r : ℕ) (ℱ : X.Modules) [ℱ.IsCoherent]
-    (hdim : topologicalKrullDim X ≤ 2)
-    (U : X.Opens) (hU : Set.Nonempty (U : Set X))
-    [SheafOfModules.IsFiniteLocallyFreeOfRank r (ℱ.over U)] :
-    Scheme.Modules.Invertible (sheaf r ℱ) := sorry
-
 end AlgebraicGeometry.Scheme.Modules.ReflexiveDeterminant

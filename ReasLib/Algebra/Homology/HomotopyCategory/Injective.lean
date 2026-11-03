@@ -56,11 +56,6 @@ injective terms. -/
 abbrev Injective :=
   TermsIn 𝒜 (isInjective 𝒜)
 
-/-- Bounded-below homotopy objects with injective terms form a triangulated
-full subcategory. -/
-@[stacks 014W]
-instance : (injective 𝒜).IsTriangulated := sorry
-
 namespace Injective
 
 /-- The canonical inclusion of bounded-below injective homotopy objects into
@@ -72,28 +67,6 @@ abbrev ι : Injective 𝒜 ⥤ HomotopyCategory.Plus 𝒜 :=
 fully faithful. -/
 abbrev fullyFaithfulι : (ι 𝒜).FullyFaithful :=
   TermsIn.fullyFaithfulι 𝒜
-
-/-- The underlying cochain complex of a bounded-below injective homotopy
-object is bounded below. -/
-theorem plus (I : Injective 𝒜) :
-    CochainComplex.plus 𝒜 I.obj.obj.as := sorry
-
-/-- Every term of the underlying cochain complex of a bounded-below injective
-homotopy object is injective. -/
-theorem term_injective (I : Injective 𝒜) (n : ℤ) :
-    _root_.CategoryTheory.Injective (I.obj.obj.as.X n) := sorry
-
-/-- The underlying cochain complex of a bounded-below injective homotopy
-object is K-injective. -/
-theorem isKInjective (I : Injective 𝒜) :
-    CochainComplex.IsKInjective I.obj.obj.as := sorry
-
-/-- A bounded-below injective homotopy object, viewed as a bounded-below
-cochain complex with injective terms. -/
-@[stacks 013W]
-noncomputable abbrev toInjectivePlus (I : Injective 𝒜) :
-    CochainComplex.InjectivePlus 𝒜 :=
-  TermsIn.toCochain 𝒜 I
 
 end Injective
 
@@ -111,13 +84,6 @@ namespace CochainComplex
 variable (𝒜 : Type u) [Category.{v} 𝒜] [Abelian 𝒜]
 
 namespace InjectivePlus
-
-/-- The termwise-injective specialization of the generic homotopy quotient
-bridge. -/
-@[stacks 013W]
-noncomputable abbrev toHomotopy :
-    InjectivePlus 𝒜 ⥤ HomotopyCategory.Plus.Injective 𝒜 :=
-  CochainComplex.Plus.TermsIn.toHomotopy 𝒜 (isInjective 𝒜)
 
 end InjectivePlus
 

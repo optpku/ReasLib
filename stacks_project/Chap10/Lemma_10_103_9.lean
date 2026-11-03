@@ -24,5 +24,4 @@ prime-chain dimension formula. The canonical owner is
 the former chapter-level theorem would create a second public owner for the
 same statement.
 -/
-@[stacks 0AAE]
-#check @Module.CohenMacaulay.ringKrullDim_eq_length_of_maximal_chain
+

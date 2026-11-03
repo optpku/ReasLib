@@ -29,16 +29,6 @@ namespace IndexedFiltration
 variable {C : Type u} [Category.{v} C] [HasZeroObject C]
 variable {I : Type*} [Preorder I] {A : C}
 
-/-- A finite indexed filtration is separated: a subobject contained in every stage is contained
-in its zero stage. -/
-theorem isSeparated_of_isFinite (F : IndexedFiltration I A) (hfinite : IsFinite F) :
-    IsSeparated F := sorry
-
-/-- A finite indexed filtration is exhaustive: any subobject containing every stage contains its
-top stage. -/
-theorem isExhaustive_of_isFinite (F : IndexedFiltration I A) (hfinite : IsFinite F) :
-    IsExhaustive F := sorry
-
 end IndexedFiltration
 
 namespace FilteredObject
@@ -80,16 +70,6 @@ abbrev functor (C : Type u) [Category.{v} C] [HasZeroObject C] :
 
 /-! The restricted forgetful functor sends each finite filtered object to its underlying ambient
 object and each filtration-preserving morphism to its underlying ambient morphism. -/
-
-/-- The finite filtered forgetful functor returns the underlying ambient object. -/
-@[stacks 05RZ "finite filtered forgetful functor", simp]
-theorem obj {C : Type u} [Category.{v} C] [HasZeroObject C]
-    (X : category C) : (functor C).obj X = X.obj.obj := sorry
-
-/-- The finite filtered forgetful functor returns the underlying ambient morphism. -/
-@[stacks 05RZ "finite filtered forgetful functor", simp]
-theorem map {C : Type u} [Category.{v} C] [HasZeroObject C]
-    {X Y : category C} (f : X ⟶ Y) : (functor C).map f = f.hom.hom := sorry
 
 end Forget
 

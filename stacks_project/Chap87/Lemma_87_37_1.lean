@@ -29,9 +29,4 @@ universe u
  representable coequalizer size condition. For any closed subset `T` of its
  reduction, the completion subfunctor of sections `f` with `f(|U|) ⊆ T` is
  again an affine formal algebraic space. -/
-@[stacks 0GVQ] #check (AlgebraicGeometry.FormalAlgebraicSpace.Recompletion.isAffine :
-    ∀ {S : Scheme.{u}} {X : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X]
-    [AffineFormalAlgebraicSpace.IsAffine X]
-    (R : ReductionData X) (T : Closeds (Points R.space)),
-    AffineFormalAlgebraicSpace.IsAffine (Recompletion.functor R T))
+

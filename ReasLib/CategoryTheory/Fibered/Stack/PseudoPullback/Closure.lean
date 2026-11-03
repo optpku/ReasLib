@@ -33,17 +33,6 @@ variable {S : BasedCategory.{vS, uS} C}
 
 namespace BasedCategory.PseudoPullback
 
-/-- The explicit pseudo-pullback of two stacks over a common prestack is a stack, without a
-common-universe restriction on the total categories. -/
-@[stacks 026G "heterogeneous cartesian closure"]
-theorem isStackOnSite
-    (F : CartesianBasedFunctor X.p S.p)
-    (G : CartesianBasedFunctor Y.p S.p)
-    [IsStack.OnSite J X.p] [IsStack.OnSite J Y.p]
-    [IsPrestack.OnSite J S.p] :
-    IsStack.OnSite J
-      (BasedCategory.PseudoPullback F.toBasedFunctor G.toBasedFunctor).p := sorry
-
 end BasedCategory.PseudoPullback
 
 end CategoryTheory

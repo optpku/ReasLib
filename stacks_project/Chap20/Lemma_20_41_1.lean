@@ -62,11 +62,6 @@ complex category `CpxX` coming from the canonical site of opens of `X`. -/
 #check @CategoryTheory.MonoidalClosed.internalHomTensorIso
 
 /- Specialized check for Lemma 20.41.1 on cochain complexes of `𝒪_X`-modules. -/
-@[stacks 0A8M "internal-Hom tensor currying"]
-#check
-  (internalHomTensorIso :
-    ∀ K L M : CochainComplex (X.Modules) ℤ,
-      (ihom K).obj ((ihom L).obj M) ≅ (ihom (K ⊗ L)).obj M)
 
 end
 

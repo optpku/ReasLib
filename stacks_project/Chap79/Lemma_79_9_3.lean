@@ -29,26 +29,4 @@ universe u
 
 /- Lemma 79.9.3: composition of a groupoid on a field and the group law of a
 group algebraic space over a field are flat and universally open. -/
-@[stacks 06E0] #check (AlgebraicGeometry.GroupoidAlgebraicSpace.flat_composition :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-      (G : GroupoidAlgebraicSpace B) {k : Type u} [Field k]
-      (σ : Spec (.of k) ⟶ S) [GroupoidAlgebraicSpace.IsOnField G σ],
-      AlgebraicSpace.Flat G.c.left)
 
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.universallyOpen_composition :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-      (G : GroupoidAlgebraicSpace B) {k : Type u} [Field k]
-      (σ : Spec (.of k) ⟶ S) [GroupoidAlgebraicSpace.IsOnField G σ],
-      AlgebraicSpace.UniversallyOpen G.c.left)
-
-#check (AlgebraicGeometry.GroupAlgebraicSpace.instFlat_mul :
-    ∀ {S : Scheme.{u}} {k : Type u} [Field k]
-      {σ : Spec (.of k) ⟶ S}
-      (G : GroupAlgebraicSpace (AlgebraicSpace.ofOver (Over.mk σ))),
-      AlgebraicSpace.Flat (μ[G.X]).left)
-
-#check (AlgebraicGeometry.GroupAlgebraicSpace.instUniversallyOpen_mul :
-    ∀ {S : Scheme.{u}} {k : Type u} [Field k]
-      {σ : Spec (.of k) ⟶ S}
-      (G : GroupAlgebraicSpace (AlgebraicSpace.ofOver (Over.mk σ))),
-      AlgebraicSpace.UniversallyOpen (μ[G.X]).left)

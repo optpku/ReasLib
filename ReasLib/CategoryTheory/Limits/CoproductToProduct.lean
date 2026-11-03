@@ -40,20 +40,4 @@ local instance indexDecidableEq : DecidableEq I := Classical.decEq I
 def coproductToProduct : (∐ X) ⟶ ∏ᶜ X :=
   Pi.lift fun i ↦ Sigma.π X i
 
-/-- The `i`-th product component of `coproductToProduct X` is the canonical projection from the
-coproduct to `X i`. -/
-@[stacks 02FT "components of the coproduct-to-product comparison", reassoc (attr := simp)]
-theorem coproductToProduct_π (i : I) :
-    coproductToProduct X ≫ Pi.π X i = Sigma.π X i := sorry
-
-/-- The diagonal summand-factor component of `coproductToProduct X` is the identity. -/
-@[stacks 02FT "diagonal component of the coproduct-to-product comparison", reassoc (attr := simp)]
-theorem ι_coproductToProduct_π (i : I) :
-    Sigma.ι X i ≫ coproductToProduct X ≫ Pi.π X i = 𝟙 (X i) := sorry
-
-/-- An off-diagonal summand-factor component of `coproductToProduct X` is zero. -/
-@[stacks 02FT "off-diagonal component of the coproduct-to-product comparison", reassoc (attr := simp)]
-theorem ι_coproductToProduct_π_of_ne {i j : I} (h : i ≠ j) :
-    Sigma.ι X i ≫ coproductToProduct X ≫ Pi.π X j = 0 := sorry
-
 end CategoryTheory.Limits

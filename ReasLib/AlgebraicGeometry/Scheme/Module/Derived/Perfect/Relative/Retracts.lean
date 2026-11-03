@@ -25,20 +25,8 @@ open CategoryTheory
 
 universe u
 
-attribute [local instance] SheafOfModules.RingedSite.moduleCategoryHasMapBifunctor
-
 namespace AlgebraicGeometry.Scheme.ModuleDerived
 
 variable {X S : Scheme.{u}}
-
-/-- The objects perfect relative to a flat, locally finitely presented scheme morphism are
-stable under retracts. -/
-instance perfectRelativeTo_isStableUnderRetracts (f : X ⟶ S)
-    [Flat f] [LocallyOfFinitePresentation f]
-    [∀ U : TopologicalSpace.Opens (RingedSpace.Hom.inverseImageBase f.toShHom).carrier,
-      DerivedCategory.DerivedTensor.Right.Has
-        (C := RingedSpace.Modules
-          ((RingedSpace.Hom.inverseImageBase f.toShHom).restrict U.isOpenEmbedding))] :
-    ObjectProperty.IsStableUnderRetracts (perfectRelativeTo f) := sorry
 
 end AlgebraicGeometry.Scheme.ModuleDerived

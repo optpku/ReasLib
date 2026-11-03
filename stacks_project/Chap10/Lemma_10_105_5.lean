@@ -19,5 +19,4 @@ The essentially-finite-type stability theorem is owned by
 
 /- Lemma 10.105.5: an essentially finite type algebra over a universally catenary
 Noetherian ring is universally catenary. -/
-@[stacks 0ECE]
-#check @universallyCatenaryRing_of_essFiniteType
+

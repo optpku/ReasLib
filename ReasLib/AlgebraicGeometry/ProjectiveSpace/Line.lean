@@ -497,23 +497,6 @@ theorem IsZeroPoint.ne_infinity {z p : scheme k}
 theorem zeroPoint_ne_infinityPoint : zeroPoint k ≠ infinityPoint k :=
   (zeroPoint_isZeroPoint k).ne_infinity k (infinityPoint_isInfinityPoint k)
 
-/-- The projective line over a field is not affine. -/
-@[stacks 01JE "not affine"]
-theorem not_isAffine : ¬ IsAffine (scheme k) := by
-  intro h
-  letI := h
-  haveI : IsIso ((toSpec k).appTop) := by
-    apply (isIso_comp_left_iff (Scheme.ΓSpecIso (CommRingCat.of k)).inv _).mp
-    exact ProjectiveSpace.globalSectionsComparison.isIso k 1
-  haveI : IsIso (toSpec k ≫ (Spec (CommRingCat.of k)).isoSpec.hom) := by
-    rw [← Scheme.isoSpec_hom_naturality]
-    infer_instance
-  haveI : IsIso (toSpec k) := IsIso.of_isIso_comp_right
-    (toSpec k) (Spec (CommRingCat.of k)).isoSpec.hom
-  apply zeroPoint_ne_infinityPoint k
-  apply (toSpec k).isOpenEmbedding.injective
-  exact Subsingleton.elim _ _
-
 /-- The projective line over a field has infinitely many points. -/
 @[stacks 01JE "projective-line points are infinite"]
 instance infinite : Infinite (scheme k) := by

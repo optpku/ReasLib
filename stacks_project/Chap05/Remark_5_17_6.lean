@@ -17,5 +17,4 @@ import StacksCheckRecall
 Theorem 5.17.5 and concludes that all four are equivalent. The preceding theorem is therefore the
 exact mathematical owner; this file adds the remark's source metadata without introducing a
 second predicate or a weaker three-clause projection. -/
-@[stacks 005S "literature references for the equivalent characterizations of proper maps"]
-#check @Continuous.isProperMap_tfae
+

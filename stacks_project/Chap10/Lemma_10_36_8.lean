@@ -31,5 +31,4 @@ criterion is derived API. -/
 /- Lemma 10.36.8 is a canonical recall: the reusable declaration is owned by
 `ReasLib.RingTheory.IntegralClosure.Pi`, so this chapter does not create a second
 `IsIntegral.pi_iff` with the same name. -/
-@[stacks 0CY8]
-#check @IsIntegral.pi_iff
+

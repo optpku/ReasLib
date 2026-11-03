@@ -14,7 +14,3 @@ open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace CategoryTheory
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.pushforwardStructureAlgebra :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      Sheaf (smallEtaleTopology Y) RingCat.{u})

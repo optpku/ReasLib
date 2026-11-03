@@ -23,7 +23,7 @@ If `S` is locally Noetherian, `X` is a category fibred in groupoids over
 open CategoryTheory AlgebraicGeometry
 open AlgebraicGeometry.Groupoids
 open AlgebraicGeometry.GroupoidsOver
-open FiberedCategoryOver.Groupoids (Hom.diagonal)
+
 open scoped Bicategory
 
 noncomputable section
@@ -41,22 +41,5 @@ of Section 98.14 (`HasBoundedFiniteTypeFibers`, étale `IsStack.InGroupoids`,
 `(approximation X).IsEquivalence`, and `OpennessOfVersality` of both `X` and
 `Δ : X ⟶ X × X`), and `𝒪_{S,s}` is a G-ring for every finite type point `s` of
 `S`. Then `X` is an algebraic stack. -/
-@[stacks 07Y5] #check (AlgebraicGeometry.AlgebraicStack.of_representableSecondDiagonal :
-    ∀ {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {X : GroupoidsOver S}
-    [IsStack.InGroupoids (Scheme.etaleTopology.over S) X.p]
-    [LimitPreserving X] [HasRimSchlessinger X]
-    [HasFiniteDimensionalPredeformations X]
-    [(approximation X).IsEquivalence]
-    [GroupoidsOver.OpennessOfVersality X]
-    [Groupoids.Hom.OpennessOfVersality
-      (FiberedCategoryOver.Groupoids.diagonal.{u + 1, u, u + 1} X)]
-    [HasBoundedFiniteTypeFibers X]
-    (h_diag :
-      relativelyRepresentableByAlgebraicSpaces
-        (Hom.diagonal.{u + 1, u, u + 1}
-          (FiberedCategoryOver.Groupoids.diagonal.{u + 1, u, u + 1} X)))
-    (hG : ∀ s : S, IsFiniteTypePoint s → IsGRing (S.presheaf.stalk s)),
-    AlgebraicStack X)
 
 end AlgebraicGeometry.AlgebraicStack

@@ -28,22 +28,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace completionAlong
 
-/-- A locally finite-type morphism `f : X' ⟶ X` into a locally Noetherian
-algebraic space, étale outside a closed subset `T`, factors as `g ≫ h = f`,
-where `h` is locally of finite type and an isomorphism over the complement of
-`T`, and `g` induces an isomorphism on completions along the inverse images of
-`T`. The induced morphism of completions is the canonical `mapOverHom T h f g w`.
--/
-@[stacks 0AR9]
-theorem exists_smashAwayFactor {S : Scheme.{u}} {X X' : AlgebraicSpace S}
-    [IsLocallyNoetherian X] (T : Closeds (Points X)) (f : X' ⟶ X)
-    [LocallyOfFiniteType f]
-    (hf : Etale (openInverseImageTo f (openComplementι X T))) :
-    ∃ (X'' : AlgebraicSpace S) (g : X' ⟶ X'') (h : X'' ⟶ X) (w : g ≫ h = f)
-      (_ : LocallyOfFiniteType h) (_ : IsIsoOverOpen h (openComplementι X T)),
-      IsIso (mapOverHom T h f g w) :=
-  sorry
-
 end completionAlong
 
 end AlgebraicGeometry.AlgebraicSpace

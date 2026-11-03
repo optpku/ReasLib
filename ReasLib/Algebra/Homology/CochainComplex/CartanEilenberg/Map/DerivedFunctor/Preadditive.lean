@@ -32,24 +32,9 @@ variable {B : Type u₂} [Category.{v₂} B] [Abelian B]
 
 namespace First.Derived
 
-/-- The termwise right-derived source-complex functor is additive. -/
-@[stacks 015J "additivity of the first derived source-complex functor"]
-noncomputable instance complex_additive (F : A ⥤ B) [F.Additive] (q : ℕ) :
-    (complex F q).Additive := sorry
-
-/-- The first derived page-two target functor is additive. -/
-@[stacks 015J "additivity of the first derived page-two functor"]
-noncomputable instance homology_additive (F : A ⥤ B) [F.Additive] (p : ℤ) (q : ℕ) :
-    (homology F p q).Additive := sorry
-
 end First.Derived
 
 namespace Second.Derived
-
-/-- The second derived page-two target functor is additive. -/
-@[stacks 015J "additivity of the second derived page-two functor"]
-noncomputable instance homology_additive (F : A ⥤ B) [F.Additive] (p : ℕ) (q : ℤ) :
-    (homology F p q).Additive := sorry
 
 end Second.Derived
 

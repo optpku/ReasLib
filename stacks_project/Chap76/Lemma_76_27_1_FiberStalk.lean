@@ -24,34 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Germ.MorphismProperty
 
-#check (fiberStalkGorenstein : CategoryTheory.MorphismProperty Germ.{u})
-
-#check (fiberStalkGorenstein_iff : ∀ {X Y : Germ.{u}} (f : X ⟶ Y),
-    fiberStalkGorenstein f ↔
-      ∃ r : Hom.Representative X Y,
-        Hom.mk r = f ∧
-          IsGorensteinLocalRing
-            (Scheme.Hom.fiberStalkAt r.hom
-              (X.pointIn r.neighborhood r.mem_neighborhood)))
-
-#check (fiberStalkGorenstein_mk_iff :
-    ∀ {X Y : Germ.{u}} (r : Hom.Representative X Y),
-    fiberStalkGorenstein (Hom.mk r) ↔
-      IsGorensteinLocalRing
-        (Scheme.Hom.fiberStalkAt r.hom
-          (X.pointIn r.neighborhood r.mem_neighborhood)))
-
-#check (fiberStalkGorenstein_spec :
-    ∀ {X Y : Germ.{u}} (r : Hom.Representative X Y),
-    fiberStalkGorenstein (Hom.mk r) ↔
-      IsNoetherianRing
-          (Scheme.Hom.fiberStalkAt r.hom
-            (X.pointIn r.neighborhood r.mem_neighborhood)) ∧
-        IsGorensteinLocalRing
-          (Scheme.Hom.fiberStalkAt r.hom
-            (X.pointIn r.neighborhood r.mem_neighborhood)))
-
-#check (fiberStalkGorenstein_isEtaleLocal :
-    IsEtaleLocal (fiberStalkGorenstein : CategoryTheory.MorphismProperty Germ.{u}))
-
 end AlgebraicGeometry.Scheme.Germ.MorphismProperty

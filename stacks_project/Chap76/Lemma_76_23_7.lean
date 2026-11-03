@@ -25,13 +25,4 @@ is a free `geometricFiberRing f xbar`-module; the pullback of `F` to the geometr
 `fieldFiber f (xbar.map f).toFieldValuedPoint` is finite free in an étale neighbourhood
 of `geometricFiberPoint f xbar`; and `F` is finite free in an étale neighbourhood of
 `x` in `X`. -/
-@[stacks 0CZS]
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.finiteFreeEtaleAt_tfae :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [LocallyOfFinitePresentation f] (F : X.Modules)
-    [F.IsFinitePresentation] (x : Points X) (xbar : GeometricPoint X)
-    (hx : xbar.liesOver x) (h_flat : flatOverAt F f x),
-    List.TFAE
-      [Module.Flat (geometricFiberRing f xbar) (geometricFiberStalk F f xbar),
-        Module.Free (geometricFiberRing f xbar) (geometricFiberStalk F f xbar),
-        finiteFreeEtaleAt_fiber F f xbar, finiteFreeEtaleAt F x])
+

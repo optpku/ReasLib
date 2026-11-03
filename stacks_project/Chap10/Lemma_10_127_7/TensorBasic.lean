@@ -28,7 +28,4 @@ Mathlib and `ReasLib.RingTheory.Algebra.TensorProduct.Map`.
 #check @Algebra.TensorProduct.map_comp
 #check @Algebra.TensorProduct.map_comp_includeLeft
 #check @Algebra.TensorProduct.map_comp_includeRight
-#check @Algebra.TensorProduct.rTensor_comp_productMap_eq_id
-#check @Algebra.TensorProduct.productMap_comp_rTensor_eq_id
-#check @Algebra.TensorProduct.rTensorEquivOfInverse
-#check @Algebra.TensorProduct.rTensor_surjective_of_generator_preimages
+

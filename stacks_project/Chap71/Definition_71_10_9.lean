@@ -22,7 +22,4 @@ Let `S` be a scheme. Let `X` be an algebraic space over `S`. Let `ℒ` be an inv
 `𝒪_X`-module. A meromorphic section `s` of `ℒ` is said to be regular if the induced map
 `𝒦_X ⟶ 𝒦_X(ℒ)` is injective. The checked predicate is the canonical generalization to an
 arbitrary module sheaf. -/
-@[stacks 0ENB] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsRegularMeromorphicSection :
-    {S : Scheme.{u}} → (X : AlgebraicSpace S) →
-      (F : X.Modules) → meromorphicSections X F → Prop)
+

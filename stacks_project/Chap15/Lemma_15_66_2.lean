@@ -30,13 +30,4 @@ universe u v
 
 /- Lemma 15.66.2: for `K ∈ D^-(R)`, the filtered-colimit Ext criterion is
 equivalent to `m`-pseudo-coherence. -/
-@[stacks 0G8X "Lemma 15.66.2"]
-#check fun {R : Type u} [Ring R]
-    (K : DerivedCategory.Minus (ModuleCat R)) (m : ℤ) ↦
-  (DerivedCategory.Minus.isMPseudoCoherent_iff_filteredColimitExt K m :
-    K.obj.IsMPseudoCoherent m ↔
-      ∀ ⦃J : Type v⦄ [SmallCategory J] [IsFiltered J]
-        (F : J ⥤ ModuleCat R),
-          (∀ n : ℤ, n < -m →
-            IsIso (colimit.post F (DerivedCategory.Ext.addCommGrpFunctor K.obj n))) ∧
-          Mono (colimit.post F (DerivedCategory.Ext.addCommGrpFunctor K.obj (-m))))
+

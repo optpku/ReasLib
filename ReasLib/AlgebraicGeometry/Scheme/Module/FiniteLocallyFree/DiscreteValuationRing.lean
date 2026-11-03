@@ -29,17 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- For a proper morphism with geometrically connected fibres over the spectrum of a discrete
-valuation ring, freeness on the generic fibre and on one uniformizer-power thickening detects
-global freeness of every finite locally free module. -/
-theorem exists_uniformizerPower_isFree_criterion
-    {R : CommRingCat.{u}} [IsDomain R] [IsDiscreteValuationRing R]
-    (π : R) (hπ : Irreducible π) {X : Scheme.{u}} (f : X ⟶ Spec R)
-    [IsProper f] [GeometricallyConnected f] :
-    ∃ n : ℕ, ∀ (E : X.Modules) [E.IsFiniteLocallyFree],
-      ((Scheme.Modules.pullback (f.fiberι (⊥ : PrimeSpectrum R))).obj E).IsFree →
-        ((Scheme.Modules.pullback
-          (pullback.fst f (Spec.quotientMap (Ideal.span {π ^ n})))).obj E).IsFree →
-          E.IsFree := sorry
-
 end AlgebraicGeometry.Scheme.Modules

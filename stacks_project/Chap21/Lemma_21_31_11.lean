@@ -24,8 +24,6 @@ noncomputable section
 namespace LCCat.SmallToSlice
 
 /- Lemma 21.31.11, source tag `0D91`. -/
-@[stacks 0D91]
-#check @LCCat.SmallToSlice.qcDerivedUnit_isIso
 
 end LCCat.SmallToSlice
 

@@ -39,9 +39,5 @@ variable (x0 : X.p.Fiber (Over.mk kToS))
 `ℱ_{𝒳, k, x₀}` is the type of isomorphism classes of morphisms `x₀ ⟶ x` over
 `Spec(k) ⟶ Spec(k[ε])`, recovered as the fibre of `ℱ_{𝒳, k, x₀}` over
 `ArtinianLocalAlgCat.dualNumber Λ k` via `specOver_toResidue`. -/
-@[stacks 07WZ] #check (CategoryTheory.Functor.tangentSpace_def
-    (predeformationFunctor X openImmersion kToS h_factor x0) :
-    tangentSpace openImmersion kToS h_factor X x0 =
-      isomorphismClasses.obj (Cat.of (dualNumberFiber openImmersion kToS h_factor X x0)))
 
 end AlgebraicGeometry.GroupoidsOver.Predeformation

@@ -25,5 +25,4 @@ for formal power series over a Noetherian normal domain.
 #check @PowerSeries.instIsNoetherianRing
 
 -- Lemma 10.37.9 (normal part), tag `0BI0`: normality is `IsIntegrallyClosed R⟦X⟧`.
-@[stacks 0BI0 "formal power series over a normal domain are integrally closed"]
-#check @PowerSeries.instIsIntegrallyClosed
+

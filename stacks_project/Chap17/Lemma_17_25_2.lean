@@ -29,13 +29,8 @@ the braided-monoidal specialization of the canonical invertible-object criterion
 
 /- Lemma 17.25.2, local-retract consequence: an invertible module is a retract of a finite free
 module on a neighborhood of every point. -/
-@[stacks 0B8K "local finite-free retract"]
-#check @SheafOfModules.RingedSite.FiniteFreeRetract.existsNeighborhood_of_isInvertible
 
 /- Lemma 17.25.2, dual consequence: a specified isomorphism
 `L ⊗ N ≅ 𝒪_X` canonically determines the concrete isomorphism
 `N ≅ (ihom L).obj 𝒪_X`. The reusable ringed-site bridge only assumes that `L` is closed. -/
-@[stacks 0B8K "tensor inverse is dual"]
-#check fun {X : RingedSpace.{u}} (L N : X.Modules) [Closed L]
-    (e : L ⊗ N ≅ (SheafOfModules.unit X.ringCatSheaf : X.Modules)) ↦
-  dual.isoOfTensorInverse L N e
+

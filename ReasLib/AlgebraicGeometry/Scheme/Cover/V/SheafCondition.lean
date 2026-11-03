@@ -31,20 +31,4 @@ abbrev satisfiesVSheafProperty (F : Scheme.{u}ᵒᵖ ⥤ Type v) : Prop :=
     (map : ∀ i, family i ⟶ T),
       IsVCovering T family map → satisfiesSheafPropertyForFamily F family map
 
-/-- A `V` sheaf satisfies the fixed-family sheaf condition for every
-`V`-covering family. -/
-theorem satisfiesVSheafProperty.isSheafFor
-    (hF : satisfiesVSheafProperty.{u, v, w} F)
-    {ι : Type w} {T : Scheme.{u}} (family : ι → Scheme.{u})
-    (map : ∀ i, family i ⟶ T) (hcover : IsVCovering T family map) :
-    satisfiesSheafPropertyForFamily F family map := sorry
-
-/-- The `V`-sheaf condition unfolds to sheafness for each `V`-covering
-family. -/
-theorem satisfiesVSheafProperty_iff (F : Scheme.{u}ᵒᵖ ⥤ Type v) :
-    satisfiesVSheafProperty.{u, v, w} F ↔
-      ∀ {ι : Type w} {T : Scheme.{u}} (family : ι → Scheme.{u})
-        (map : ∀ i, family i ⟶ T),
-          IsVCovering T family map → satisfiesSheafPropertyForFamily F family map := sorry
-
 end AlgebraicGeometry

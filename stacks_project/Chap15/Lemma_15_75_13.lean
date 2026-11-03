@@ -22,7 +22,3 @@ explicit.
 
 open CategoryTheory
 
-@[stacks 068T "Lemma 15.75.13"]
-#check @DerivedCategory.IsPerfect.of_faithfullyFlat
-
-#check @DerivedCategory.IsPerfect.extension_iff_of_faithfullyFlat

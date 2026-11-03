@@ -19,15 +19,4 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.Modules.RestrictToScheme
 variable {S : Scheme.{u}} {T Z : Over S}
 
-/-- Inverse images commute with extension, by uniqueness of their actual adjunctions. -/
-def extensionPullbackIso (t : T ⟶ Z) :
-    Scheme.Modules.pullback t.left ⋙ extension T ≅
-      extension Z ⋙ Modules.pullback (ofOverMap t) :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction t.left).comp
-      (extensionAdjunction T)).leftAdjointUniq
-    (((extensionAdjunction Z).comp
-      (Modules.pullbackPushforwardAdjunction (ofOverMap t))).ofNatIsoRight
-        (pushforwardComparisonIso t))
-
-
 end AlgebraicGeometry.AlgebraicSpace.Modules.RestrictToScheme

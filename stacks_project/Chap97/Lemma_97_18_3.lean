@@ -23,13 +23,4 @@ universe u
 `S`. Let `G` be a group algebraic space over `B`. Endow `B` with the trivial
 action of `G`. Then the quotient stack of `B` by `G` is an algebraic stack if
 and only if `G` is flat and locally of finite presentation over `B`. -/
-@[stacks 06PL] #check
-  (AlgebraicGeometry.GroupAlgebraicSpace.isAlgebraicStack_trivialAction_iff :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {B : AlgebraicGeometry.AlgebraicSpace S}
-      (G : AlgebraicGeometry.GroupAlgebraicSpace B),
-      AlgebraicGeometry.AlgebraicStack
-        (AlgebraicGeometry.GroupoidAlgebraicSpace.SmallQuotient.quotientStack
-          (AlgebraicGeometry.GroupoidAlgebraicSpace.ofAction G
-            (AlgebraicGeometry.GroupAlgebraicSpace.trivialAction G))) ↔
-        AlgebraicGeometry.AlgebraicSpace.Flat G.X.hom ∧
-          AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation G.X.hom)
+

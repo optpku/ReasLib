@@ -23,10 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidsOver
 
-/-- An algebraic stack over a scheme satisfies the strong Rim-Schlessinger condition. -/
-instance instHasStrongRimSchlessinger_algebraicStack
-    {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X] :
-    HasStrongRimSchlessinger X :=
-  sorry
-
 end AlgebraicGeometry.GroupoidsOver

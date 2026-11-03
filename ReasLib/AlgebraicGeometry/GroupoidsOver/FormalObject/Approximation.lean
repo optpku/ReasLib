@@ -90,12 +90,6 @@ theorem restriction_family (x : CompleteLocalObject X) (n : ℕ) :
 theorem restriction_step (x : CompleteLocalObject X) (n : ℕ) :
     (restriction x).step n = restrictionStep x n := rfl
 
-/-- Restriction followed by a local arrow factors through the induced truncated base map. -/
-theorem approximation_factor {x y : CompleteLocalObject X} (f : CompleteLocalObject.Hom x y)
-    (n : ℕ) :
-    x.base.truncationOverHom n ≫ CompleteLocalObject.overHom f.hom =
-      (CompleteLocalObject.baseHom f).stageMap n ≫ y.base.truncationOverHom n := sorry
-
 /-- The restricted composite lifts the corresponding composite of base maps. -/
 theorem approximationApp_isHomLift {x y : CompleteLocalObject X}
     (f : CompleteLocalObject.Hom x y) (n : ℕ) :
@@ -106,74 +100,11 @@ theorem approximationApp_isHomLift {x y : CompleteLocalObject X}
     (restrictionHom_isCartesian x n).toIsHomLift
     (CompleteLocalObject.overHom_isHomLift f.hom)
 
-/-- Restrict a local morphism at a positive maximal-adic stage by cartesian factorization. -/
-def approximationApp {x y : CompleteLocalObject X} (f : CompleteLocalObject.Hom x y)
-    (n : ℕ) : restrictionObj x n ⟶ restrictionObj y n :=
-  @IsStronglyCartesian.map _ _ _ _ X.p _ _ _ _
-    (y.base.truncationOverHom n) (restrictionHom y n)
-    (restrictionHom_isStronglyCartesian y n) _ _ _ _ (approximation_factor f n)
-    (restrictionHom x n ≫ f.hom) (approximationApp_isHomLift f n)
-
-/-- The restricted arrow lifts the truncation of its local base morphism. -/
-theorem approximationApp_over {x y : CompleteLocalObject X}
-    (f : CompleteLocalObject.Hom x y) (n : ℕ) :
-    X.p.IsHomLift ((CompleteLocalObject.baseHom f).stageMap n) (approximationApp f n) :=
-  @IsStronglyCartesian.map_isHomLift _ _ _ _ X.p _ _ _ _
-    (y.base.truncationOverHom n) (restrictionHom y n)
-    (restrictionHom_isStronglyCartesian y n) _ _ _ _ (approximation_factor f n)
-    (restrictionHom x n ≫ f.hom) (approximationApp_isHomLift f n)
-
-/-- Restricted arrows commute with successor comparisons. -/
-theorem approximation_naturality {x y : CompleteLocalObject X}
-    (f : CompleteLocalObject.Hom x y) (n : ℕ) :
-    restrictionStep x n ≫ approximationApp f (n + 1) =
-      approximationApp f n ≫ restrictionStep y n := sorry
-
-/-- The natural stage family induced by a local morphism. -/
-def approximationMap {x y : CompleteLocalObject X} (f : CompleteLocalObject.Hom x y) :
-    Hom (restriction x) (restriction y) :=
-  Hom.of (approximationApp f) (CompleteLocalObject.baseHom f)
-    (approximationApp_over f) (approximation_naturality f)
-
-/-- Restricting an identity arrow gives the identity natural stage family. -/
-theorem approximation_map_id (x : CompleteLocalObject X) :
-    approximationMap (𝟙 x) = 𝟙 (restriction x) := sorry
-
-/-- Restriction preserves composition of local morphisms. -/
-theorem approximation_map_comp {x y z : CompleteLocalObject X} (f : x ⟶ y) (g : y ⟶ z) :
-    approximationMap (f ≫ g) = approximationMap f ≫ approximationMap g := sorry
-
 end FormalObject
-
-/-- The functor taking complete local objects and local morphisms to their
-positive maximal-adic restriction systems. -/
-def approximation (X : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, v} (Over S)) :
-    CompleteLocalObject X ⥤ FormalObject X where
-  obj := FormalObject.restriction
-  map := FormalObject.approximationMap
-  map_id := FormalObject.approximation_map_id
-  map_comp := FormalObject.approximation_map_comp
-
-/-- The object map of approximation is the chosen maximal-adic restriction system. -/
-theorem approximation_obj {X : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, v} (Over S)}
-    (x : CompleteLocalObject X) :
-    (approximation X).obj x = FormalObject.restriction x := rfl
 
 namespace FormalObject
 
 variable {X : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, v} (Over S)}
-
-/-- Stages of approximation are chosen cartesian restrictions to quotient spectra. -/
-theorem approximation_family (x : CompleteLocalObject X) (n : ℕ) :
-    ((GroupoidsOver.approximation X).obj x).objects n = restrictionObj x n := rfl
-
-/-- Successor maps of approximation are the cartesian transitivity comparisons. -/
-theorem approximation_step (x : CompleteLocalObject X) (n : ℕ) :
-    ((GroupoidsOver.approximation X).obj x).step n = restrictionStep x n := rfl
-
-/-- Components of the approximated arrow are the stagewise cartesian factorizations. -/
-theorem approximation_map_app {x y : CompleteLocalObject X} (f : x ⟶ y) (n : ℕ) :
-    ((GroupoidsOver.approximation X).map f).app n = approximationApp f n := rfl
 
 end FormalObject
 

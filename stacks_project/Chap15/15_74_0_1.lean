@@ -22,9 +22,6 @@ or installing a chosen closed structure locally.
 @[expose] public section
 
 /- Equation 15.74.0.1: the fixed-right derived tensor functor is left adjoint to internal Hom. -/
-@[stacks 0A63 "derived tensor/internal-Hom adjunction"]
-#check @CategoryTheory.DerivedCategory.DerivedTensor.Right.Closed.adjunction
 
 /- The two orientations of the induced Hom equivalence. -/
-#check @CategoryTheory.DerivedCategory.DerivedTensor.Right.Closed.homEquiv
-#check @CategoryTheory.DerivedCategory.DerivedTensor.Right.Closed.uncurryEquiv
+

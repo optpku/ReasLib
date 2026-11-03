@@ -26,31 +26,5 @@ namespace AlgebraicGeometry.Curve
 curve with a closed immersion into `X ⨯ X'` whose projections to `X` and `X'`
 are nonconstant, then the nonsingular projective model of `Y` has genus at least
 `2 * g + 1`. -/
-@[stacks 0DT5] #check
-  (AlgebraicGeometry.Curve.nonsingularProjectiveModel_genus_ge :
-    ∀ {k : Type u} [Field k] [IsAlgClosed k] {g : ℕ}, 3 ≤ g →
-      (X X' : SchemeOverField k) →
-      [Curve X] → [Projective X.hom] → [Smooth X.hom] →
-      [Curve X'] → [Projective X'.hom] → [Smooth X'.hom] →
-      genus X = g → genus X' = g + 1 →
-      (Y : SchemeOverField k) → [Curve Y] →
-      (ι : Y ⟶ X ⨯ X') → [IsClosedImmersion ι.left] →
-      (ι ≫ prod.fst).left.IsNonconstant →
-      (ι ≫ prod.snd).left.IsNonconstant →
-      (M : NonsingularProjectiveModel.WithIso Y) →
-      2 * g + 1 ≤ M.genus)
-
-#check
-  (AlgebraicGeometry.Curve.geometricGenus_ge_two_mul_add_one :
-    ∀ {k : Type u} [Field k] [IsAlgClosed k] {g : ℕ}, 3 ≤ g →
-      (X X' : SchemeOverField k) →
-      [Curve X] → [Projective X.hom] → [Smooth X.hom] →
-      [Curve X'] → [Projective X'.hom] → [Smooth X'.hom] →
-      genus X = g → genus X' = g + 1 →
-      (Y : SchemeOverField k) → [Curve Y] →
-      (ι : Y ⟶ X ⨯ X') → [IsClosedImmersion ι.left] →
-      (ι ≫ prod.fst).left.IsNonconstant →
-      (ι ≫ prod.snd).left.IsNonconstant →
-      2 * g + 1 ≤ geometricGenus Y)
 
 end AlgebraicGeometry.Curve

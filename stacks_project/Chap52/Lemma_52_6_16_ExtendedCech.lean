@@ -28,8 +28,5 @@ variable [J.WEqualsLocallyBijective CommRingCat.{u}]
 variable {O O' : Sheaf J CommRingCat.{u}} {r : ℕ}
 
 /- The canonical comparison of extended alternating Čech complexes. -/
-#check (SheafOfModules.RingedSite.ExtendedCech.map :
-  ∀ (alpha : O ⟶ O') (f : Fin r → (unitModule J O).sections),
-    complex f ⟶ targetComplex alpha f)
 
 end SheafOfModules.RingedSite.ExtendedCech

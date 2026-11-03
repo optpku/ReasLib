@@ -28,11 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DeRham
 
-/-- For a proper morphism to the spectrum of a Noetherian ring, every integer-degree relative de
-Rham cohomology module is finite over the base ring. -/
-@[instance]
-theorem cohomologyFinite {A : CommRingCat.{u}} [IsNoetherianRing A]
-    {X : Scheme.{u}} (p : X ⟶ Spec A) [IsProper p] (i : ℤ) :
-    Module.Finite A (cohomologyOverAffineBase p i) := sorry
-
 end AlgebraicGeometry.Scheme.DeRham

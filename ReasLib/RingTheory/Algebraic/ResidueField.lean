@@ -55,31 +55,6 @@ theorem apply (h : IsAlgebraicOnResidueFields R S) (q : PrimeSpectrum S)
             x = 0 :=
   h q x
 
-/-- Algebraicity of residue-field extensions at an arbitrary lying-over pair. -/
-theorem spec (h : IsAlgebraicOnResidueFields R S)
-    (p : Ideal R) [p.IsPrime] (P : Ideal S) [P.IsPrime] [P.LiesOver p]
-    (x : P.ResidueField) :
-    ∃ f : (p.ResidueField)[X],
-      f ≠ 0 ∧ f.eval₂ (Ideal.ResidueField.map p P (algebraMap R S) (Ideal.over_def P p)) x = 0 :=
-  sorry
-
-/-- `IsAlgebraicOnResidueFields` is equivalent to algebraicity of `Ideal.ResidueField.map`
-at every lying-over pair. -/
-theorem iff :
-    IsAlgebraicOnResidueFields R S ↔
-      ∀ (p : Ideal R) [p.IsPrime] (P : Ideal S) [P.IsPrime] [P.LiesOver p]
-        (x : P.ResidueField),
-        ∃ f : (p.ResidueField)[X],
-          f ≠ 0 ∧
-            f.eval₂ (Ideal.ResidueField.map p P (algebraMap R S) (Ideal.over_def P p)) x = 0 :=
-  sorry
-
-/-- Weakly étale algebras induce algebraic residue-field extensions. -/
-theorem of_weaklyEtale [WeaklyEtale R S] : IsAlgebraicOnResidueFields R S := sorry
-
-/-- Local isomorphisms induce algebraic residue-field extensions. -/
-theorem of_isLocalIso [IsLocalIso R S] : IsAlgebraicOnResidueFields R S := sorry
-
 end IsAlgebraicOnResidueFields
 
 end Algebra
@@ -87,9 +62,5 @@ end Algebra
 namespace Algebra.IsAlgebraicOnResidueFields
 
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
-
-/-- A map that identifies local rings induces algebraic residue-field extensions. -/
-theorem of_isIsoOnLocalRings (h : (algebraMap R S).IsIsoOnLocalRings) :
-    IsAlgebraicOnResidueFields R S := sorry
 
 end Algebra.IsAlgebraicOnResidueFields

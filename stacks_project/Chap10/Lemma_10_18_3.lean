@@ -20,9 +20,6 @@ ideals, and units.
 
 @[expose] public section
 
-@[stacks 00E9 "source four-clause form"]
-#check @IsLocalRing.tfae
-
 @[stacks 00E9 "closed-point criterion"]
 #check @PrimeSpectrum.isClosed_singleton_iff_isMaximal
 

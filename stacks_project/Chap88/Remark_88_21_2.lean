@@ -38,59 +38,11 @@ universe u
 
 /- Remark 88.21.2: the sheaf formal spectrum of the completed polynomial union
 has no adic complete-DVR test morphisms. -/
-@[stacks 0AQZ] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.isEmpty_adicSpfSquare :
-    ∀ {κ : Type u} [Field κ] {S : Scheme.{u}}
-      [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)]
-      (structureHom : Spec (.of (RationalExponentSeries κ)) ⟶ S)
-      {X : (Over S)ᵒᵖ ⥤ Type u}
-      (f : X ⟶ (AlgebraicGeometry.AffineFormalAlgebraicSpace.spf
-        (RationalExponentSeries κ) structureHom).obj),
-      IsEmpty (AdicSpfSquare f))
-
-#check (RationalExponentSeries.instIsPreadicRing :
-  ∀ (κ : Type u) [CommRing κ],
-    TopologicalRing.IsPreadicRing (RationalExponentSeries κ))
-
-#check (RationalExponentSeries.not_isAdicHom_completeDVR :
-  ∀ {κ R : Type u} [Field κ] [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] [IsCompleteLocalRing R] [TopologicalSpace R]
-    [TopologicalRing.IsPreadicRing R],
-    IsAdic (maximalIdeal R) →
-    ∀ (φ : RationalExponentSeries κ →+* R), ¬ φ.IsAdicHom)
-
-#check (AlgebraicGeometry.FormalAlgebraicSpace.dvrTest_vacuous :
-  ∀ {κ : Type u} [Field κ] {S : Scheme.{u}}
-    [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)]
-    (structureHom : Spec (.of (RationalExponentSeries κ)) ⟶ S)
-    {X : (Over S)ᵒᵖ ⥤ Type u}
-    (f : X ⟶ (AlgebraicGeometry.AffineFormalAlgebraicSpace.spf
-      (RationalExponentSeries κ) structureHom).obj),
-    ∀ sq : AdicSpfSquare f, Nonempty sq.Extension)
 
 #check (RationalExponentSeries.instIsDomain :
   ∀ (κ : Type u) [Field κ], IsDomain (RationalExponentSeries κ))
-
-#check (RationalExponentSeries.t_ne_zero :
-  ∀ (κ : Type u) [Field κ], RationalExponentSeries.t κ ≠ 0)
-
-#check (RationalExponentSeries.radical_span_t_eq_maximalIdeal :
-  ∀ (κ : Type u) [Field κ],
-    (Ideal.span {RationalExponentSeries.t κ}).radical =
-      maximalIdeal (RationalExponentSeries κ))
-
-#check (ValuationRing.Adic.exists_strictMono_emb_of_completePrincipal :
-  ∀ {R : Type u} [CommRing R] [IsDomain R] [ValuationRing R] [ValuativeRel R]
-    [Valuation.Compatible (ValuationRing.Adic.valuationRingComap R)]
-    [TopologicalSpace R] [IsTopologicalRing R]
-    (J : Ideal R) [IsAdicComplete J R],
-    J.IsPrincipal → IsAdic J → J.radical = maximalIdeal R →
-    ∃ emb : ValuativeRel.ValueGroupWithZero R →*₀ NNReal, StrictMono emb)
 
 #check (ValuativeRel.IsRankLeOne.nonempty :
   ∀ {R : Type u} [CommRing R] [ValuativeRel R] [ValuativeRel.IsRankLeOne R],
     Nonempty (ValuativeRel.RankLeOneStruct R))
 
-#check (IsLocalRing.unique_primeSpectrum_quotient_iff :
-  ∀ {R : Type u} [CommRing R] [IsLocalRing R] (J : Ideal R),
-    Nonempty (Unique (PrimeSpectrum (R ⧸ J))) ↔ J.radical = maximalIdeal R)

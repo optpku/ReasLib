@@ -32,16 +32,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidAlgebraicSpace
 
-/-- The selected stackification presentation of `[U/_p R]` on `(Sch/S)_fppf`. -/
-def fppfQuotientStackPresentation {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) :
-    Presentation (Scheme.fppfTopology.over S) (groupoidPresheafProjection G.points) :=
-  presentation (Scheme.fppfTopology.over S) (groupoidPresheafProjection G.points)
-
-/-- The quotient stack `[U/R]` of a groupoid in algebraic spaces over `B`, as the selected
-stackification of `[U/_p R]` on `(Sch/S)_fppf`. -/
-def fppfQuotientStack {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B) :
-    StackOver.Groupoids (Scheme.fppfTopology.over S) :=
-  (fppfQuotientStackPresentation G).target
-
 end AlgebraicGeometry.GroupoidAlgebraicSpace

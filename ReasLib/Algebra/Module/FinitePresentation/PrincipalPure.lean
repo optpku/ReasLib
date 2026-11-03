@@ -49,21 +49,6 @@ end LinearMap
 
 variable {P : Type v} [AddCommGroup P] [Module R P]
 
-/-- Lemma 15.125.1 (0ASM): a module is a direct summand of a direct sum of
-principal quotients `R ⧸ (f)` exactly when it lifts across every principal-pure
-short exact sequence. -/
-@[stacks 0ASM "principal-pure lifting criterion for cyclic quotient summands"]
-theorem directSummand_iff_surjective_compRight_of_principalPure_shortExact :
-    (∃ (ι : Type (max u v w)) (r : ι → R)
-      (i : P →ₗ[R] (⨁ j : ι, R ⧸ principalIdeal (r j)))
-      (s : (⨁ j : ι, R ⧸ principalIdeal (r j)) →ₗ[R] P),
-      s.comp i = LinearMap.id) ↔
-      ∀ ⦃S : ShortComplex (ModuleCat.{max u v} R)⦄
-        (hS : S.ShortExact)
-        (hi : LinearMap.IsPrincipalPure S.f.hom),
-        Function.Surjective
-          (LinearMap.compRight R S.g.hom :
-            (P →ₗ[R] S.X₂) →ₗ[R] (P →ₗ[R] S.X₃)) := sorry
 -- Proof strategy: for the forward implication, lift maps from each principal
 -- quotient across `S.g` using principal purity, assemble the coordinate lifts
 -- with `DirectSum.lift`, and pass to the retract.  Conversely, use the direct

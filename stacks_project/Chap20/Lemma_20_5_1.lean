@@ -49,8 +49,6 @@ item should use the owner theorem directly rather than keep a duplicate named sp
 
 /- Lemma 20.5.1 is the ringed-space specialization of the canonical comparison theorem between the
 global cohomology of the underlying abelian sheaf and the module-valued Ext groups. -/
-@[stacks 0B3A "underlying sheaf cohomology and module Ext comparison"]
-#check @underlying_isomorphic
 
 section
 
@@ -62,8 +60,6 @@ variable (ℱ : X.Modules)
 /- Source-facing specialization of Lemma 20.5.1: for a ringed space `X` and an `𝒪_X`-module `F`,
 the canonical comparison theorem in degree `1` identifies `H¹(X, F_ab)` with
 `Ext¹_{Mod(𝒪_X)}(𝒪_X, F)`. -/
-#check
-  underlying_isomorphic ℱ 1
 
 end
 

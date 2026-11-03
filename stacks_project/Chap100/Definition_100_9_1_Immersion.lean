@@ -17,11 +17,3 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.Groupoids.Hom.OpenImmersion :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}, (X ⟶ Y) → Prop)
-
-#check (AlgebraicGeometry.Groupoids.Hom.ClosedImmersion :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}, (X ⟶ Y) → Prop)
-
-#check (AlgebraicGeometry.Groupoids.Hom.Immersion :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}, (X ⟶ Y) → Prop)

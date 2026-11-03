@@ -22,11 +22,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.QCoh.coherator :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S), X.Modules ⥤ QCoh X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.QCoh.coheratorAdjunction :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S), QCoh.inclusion X ⊣ QCoh.coherator X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.QCoh.coherator.additive :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S), (QCoh.coherator X).Additive)

@@ -54,17 +54,6 @@ def of
     HasCancellationProperty P where
   of_comp := of_comp
 
-/-- A property of morphisms of Noetherian adic rings has the cancellation
-property if and only if `P ψ` and `P (φ.comp ψ)` imply `P φ` for continuous maps. -/
-theorem iff :
-    HasCancellationProperty P ↔
-      ∀ {A B C : Type u}
-        [CommRing A] [TopologicalSpace A] [IsAdicRing A] [IsNoetherianRing A]
-        [CommRing B] [TopologicalSpace B] [IsAdicRing B] [IsNoetherianRing B]
-        [CommRing C] [TopologicalSpace C] [IsAdicRing C] [IsNoetherianRing C]
-        (φ : B →+* A) (ψ : C →+* B),
-        Continuous φ → Continuous ψ → P ψ → P (φ.comp ψ) → P φ := sorry
-
 end HasCancellationProperty
 
 end TopologicalRing.Noetherian

@@ -30,6 +30,3 @@ noncomputable section
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.RegularAt :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S),
-    AlgebraicGeometry.AlgebraicSpace.Points X → Prop)

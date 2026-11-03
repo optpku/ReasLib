@@ -19,9 +19,4 @@ representable by algebraic spaces. Then `f` is quasi-compact as in Properties
 of Stacks, Section 100.3 if and only if for every quasi-compact algebraic
 stack `Z` and morphism `Z ⟶ Y` the algebraic stack `Z ×_Y X` is
 quasi-compact. -/
-@[stacks 050T] #check (AlgebraicGeometry.Groupoids.Hom.has_quasiCompact_iff :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y}
-    (hf : AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces f),
-    AlgebraicGeometry.Groupoids.Hom.has (@AlgebraicSpace.QuasiCompact S) f ↔
-      AlgebraicStack.QuasiCompact f)
+

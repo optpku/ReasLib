@@ -42,20 +42,7 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 /- Pointwise relative flatness unpacks as the existence of an étale scheme presentation whose
 restricted module is relatively flat at a germ mapping to the given point. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.flatOverAt_iff :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (F : X.Modules) (f : X ⟶ Y)
-    (x : Points X),
-    flatOverAt F f x ↔
-      ∃ (U V : Over S) (a : ofOver U ⟶ X) (b : ofOver V ⟶ Y) (h : U ⟶ V) (u : U.left)
-        (ha : Etale a) (hb : Etale b),
-        a ≫ f = ofOverMap h ≫ b ∧
-          Points.map a (ofOver.pointsEquiv U u) = x ∧
-            Scheme.Modules.flatOverAt
-              ((@restrictFunctor S (ofOver U) X a ha ⋙ restrictToScheme U).obj F) h.left u)
 
 /- Global relative flatness is the pointwise condition at every point of the source. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.flatOver_iff_forall_flatOverAt :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (F : X.Modules) (f : X ⟶ Y),
-    flatOver F f ↔ ∀ x : Points X, flatOverAt F f x)
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

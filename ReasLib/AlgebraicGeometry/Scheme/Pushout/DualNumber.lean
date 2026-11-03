@@ -37,12 +37,6 @@ def inr :
     Spec (CommRingCat.of (DualNumber R)) ⟶ Spec (CommRingCat.of (DualNumberPair R)) :=
   Spec.map (CommRingCat.ofHom (projSnd R).toRingHom)
 
-/-- For a field `K`, the spectra of the two dual-number directions form a
-pushout square over `Spec K`. -/
-theorem spec_isPushout (K : Type u) [Field K] :
-    IsPushout (fromClosedPoint K) (fromClosedPoint K) (inl K) (inr K) :=
-  sorry
-
 end
 
 end DualNumberPair

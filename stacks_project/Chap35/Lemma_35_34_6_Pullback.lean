@@ -18,8 +18,3 @@ universe u
 
 variable {X X' S S' : Scheme.{u}}
 
-#check (Scheme.DescentData.Pullback.functor :
-  (a : X ⟶ S) → (a' : X' ⟶ S') → (h : S' ⟶ S) →
-    (f : X' ⟶ X) → CommSq f a' a h →
-      Scheme.DescentData (fun _ : PUnit.{1} ↦ X) (fun _ : PUnit.{1} ↦ a) ⥤
-        Scheme.DescentData (fun _ : PUnit.{1} ↦ X') (fun _ : PUnit.{1} ↦ a'))

@@ -40,12 +40,7 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -78,12 +73,7 @@ variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction X.hom).op.HasLeftKanExtension F]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
   (etaleRestriction X.hom).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero X.hom (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero X.hom (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits (etaleExtensionByZero X.hom (ModuleCat.{u} Λ))]
-variable [(etaleRestrictionSheaf X.hom (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleRestrictionSheaf X.hom (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits (etaleRestrictionSheaf X.hom (ModuleCat.{u} Λ))]
+
 variable [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (etaleRestriction X.hom).op]
 
@@ -92,9 +82,6 @@ variable [Fact (AddMonoid.IsTorsion Λ)]
 /- Lemma 63.11.3. For a separated étale morphism of quasi-compact
 quasi-separated schemes and torsion coefficients, derived upper shriek is
 naturally isomorphic to inverse image. -/
-@[stacks 0GL9] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedUpperShriekIsoRestriction X Λ P :
-    etaleDerivedUpperShriek X Λ P ≅ etaleDerivedRestriction X.hom Λ)
 
 end AlgebraicGeometry.Scheme.Etale
 

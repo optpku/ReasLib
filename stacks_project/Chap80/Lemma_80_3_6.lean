@@ -21,9 +21,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 `F, G : (Over S)ᵒᵖ ⥤ Type u` be functors on `(Sch/S)_fppf`, and let
 `a : F ⟶ G` be representable by algebraic spaces. If `G` is an algebraic space,
 then so is `F`. -/
-@[stacks 02YS] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsAlgebraicSpace.of_representableByAlgebraicSpaces :
-    ∀ {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
-      [IsAlgebraicSpace G], representableByAlgebraicSpaces a → IsAlgebraicSpace F)
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -25,20 +25,9 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace IsFinite
 
-/-- A closed immersion of algebraic spaces is finite. -/
-instance of_isClosedImmersion {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsClosedImmersion f] : IsFinite f :=
-  sorry
-
 end IsFinite
 
 namespace IsIntegralHom
-
-/-- A closed immersion of algebraic spaces is integral. -/
-instance of_isClosedImmersion {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsClosedImmersion f] :
-    IsIntegralHom f :=
-  sorry
 
 end IsIntegralHom
 

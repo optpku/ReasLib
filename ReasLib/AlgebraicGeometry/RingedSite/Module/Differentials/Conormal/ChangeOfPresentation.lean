@@ -67,46 +67,4 @@ theorem square (alpha : P ⟶ B) (alpha' : P' ⟶ B) (e : P ≅ P')
   simp only [Category.assoc, toIdentityPushforward_naturality]
   rw [← Category.assoc, h]
 
-/-- The explicit conormal comparison in the direction of an isomorphism of presentations. -/
-noncomputable def comparisonHom (alpha : P ⟶ B) (alpha' : P' ⟶ B)
-    (e : P ≅ P') (h : e.hom ≫ alpha' = alpha) :
-    conormalSource alpha ⟶ conormalSource alpha' :=
-  (SheafOfModules.RingedSite.extendIdIso B).inv.app (conormalSource alpha) ≫
-    (SheafOfModules.RingedSite.pullbackExtendIso (𝟙 B)).inv.app
-      (conormalSource alpha) ≫
-    SheafOfModules.RingedSite.Conormal.InverseImage.comparison
-      (J := J) (K := J) (Functor.id C)
-      (e.hom ≫ toIdentityPushforward P')
-      (identityMap B) (square alpha alpha' e h)
-
-/-- The reverse conormal comparison is obtained by applying the same sectionwise construction
-to the inverse presentation isomorphism. -/
-noncomputable def comparisonInv (alpha : P ⟶ B) (alpha' : P' ⟶ B)
-    (e : P ≅ P') (h : e.hom ≫ alpha' = alpha) :
-    conormalSource alpha' ⟶ conormalSource alpha :=
-  comparisonHom alpha' alpha e.symm (by
-    change e.inv ≫ alpha = alpha'
-    rw [← h]
-    exact e.inv_hom_id_assoc alpha')
-
-/-- The forward and reverse sectionwise change-of-presentation maps compose to the identity. -/
-theorem comparison_hom_inv_id (alpha : P ⟶ B) (alpha' : P' ⟶ B)
-    (e : P ≅ P') (h : e.hom ≫ alpha' = alpha) :
-    comparisonHom alpha alpha' e h ≫ comparisonInv alpha alpha' e h = 𝟙 _ := sorry
-
-/-- The reverse and forward sectionwise change-of-presentation maps compose to the identity. -/
-theorem comparison_inv_hom_id (alpha : P ⟶ B) (alpha' : P' ⟶ B)
-    (e : P ≅ P') (h : e.hom ≫ alpha' = alpha) :
-    comparisonInv alpha alpha' e h ≫ comparisonHom alpha alpha' e h = 𝟙 _ := sorry
-
-/-- Isomorphic presentations of the same quotient ring sheaf have canonically isomorphic
-conormal sheaves. -/
-noncomputable def comparisonIso (alpha : P ⟶ B) (alpha' : P' ⟶ B)
-    (e : P ≅ P') (h : e.hom ≫ alpha' = alpha) :
-    conormalSource alpha ≅ conormalSource alpha' where
-  hom := comparisonHom alpha alpha' e h
-  inv := comparisonInv alpha alpha' e h
-  hom_inv_id := comparison_hom_inv_id alpha alpha' e h
-  inv_hom_id := comparison_inv_hom_id alpha alpha' e h
-
 end SheafOfModules.RingedSite.Conormal.ChangeOfPresentation

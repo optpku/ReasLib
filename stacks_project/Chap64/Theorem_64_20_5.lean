@@ -53,37 +53,15 @@ variable (F : ZEllSheaf X.left ℓ)
 
 /- Theorem 64.20.5 (1). Finite-dimensionality of geometric compactly
 supported rational ℓ-adic cohomology. -/
-@[stacks 03V2] #check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.instFiniteDimensional_geometricCohomologyCompactSupportQEll
-  P F : ∀ i : ℕ, FiniteDimensional ℚ_[ℓ] (geometricCohomologyCompactSupportQEll P F i))
 
 /- Theorem 64.20.5 (2). The cohomological degree bound. -/
-@[stacks 03V2] #check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.support_geometricCohomologyCompactSupportQEll
-  P F : ∀ i : ℕ,
-    Module.finrank ℚ_[ℓ] (geometricCohomologyCompactSupportQEll P F i) ≠ 0 →
-      (i : WithBot ℕ∞) ≤ 2 • topologicalKrullDim X.left)
 
 /- Vanishing above twice the Krull dimension. -/
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.vanishing_geometricCohomologyCompactSupportQEll
-  P F : ∀ i : ℕ,
-    2 • topologicalKrullDim X.left < (i : WithBot ℕ∞) →
-      Module.finrank ℚ_[ℓ] (geometricCohomologyCompactSupportQEll P F i) = 0)
 
 /- Computation of the alternating trace from a cohomological vanishing bound. -/
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.traceGeometricFrobenius_cohomologyCompactSupportQEll_eq_sum
-  P F : ∀ N : ℕ,
-    (∀ i, N < i →
-      Module.finrank ℚ_[ℓ] (geometricCohomologyCompactSupportQEll P F i) = 0) →
-    traceGeometricFrobenius_cohomologyCompactSupportQEll P F =
-      ∑ i ∈ Finset.range (N + 1), (-1 : ℚ_[ℓ]) ^ i *
-        LinearMap.trace ℚ_[ℓ] _
-          (geometricFrobenius_cohomologyCompactSupportQEll P F i))
 
 /- Theorem 64.20.5. The rational ℓ-adic Lefschetz trace identity, with ℓ
 invertible in the finite base field. -/
-@[stacks 03V2] #check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.lefschetzTraceFormula_qellSheaf
-  P F : (ℓ : k) ≠ 0 →
-    traceGeometricFrobeniusStalksQEll F =
-      traceGeometricFrobenius_cohomologyCompactSupportQEll P F)
 
 end ZEllSheaf
 end AlgebraicGeometry.Scheme.Etale

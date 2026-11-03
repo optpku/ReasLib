@@ -31,15 +31,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Picard
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- For a flat, proper morphism `f : X ⟶ B` of finite presentation, the relative
-diagonal of the Picard stack over `B` is affine. -/
-instance instAffine_diagonal (f : X ⟶ B) [Flat f] [FinitePresentation f]
-    [Proper f] : CohStack.Hom.Affine (CohStack.Hom.diagonal (toBase f)) := sorry
-
-/-- For a flat, proper morphism `f : X ⟶ B` of finite presentation, the relative
-diagonal of the Picard stack over `B` is of finite presentation. -/
-instance instFinitePresentation_diagonal (f : X ⟶ B) [Flat f]
-    [FinitePresentation f] [Proper f] :
-    CohStack.Hom.FinitePresentation (CohStack.Hom.diagonal (toBase f)) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Picard

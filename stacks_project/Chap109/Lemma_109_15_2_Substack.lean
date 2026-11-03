@@ -26,31 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.lciPlus :
-  ∀ (S : Scheme.{u}), ObjectProperty (Obj S))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.lciPlus_iff :
-  ∀ {S : Scheme.{u}} (P : Obj S),
-    lciPlus S P ↔
-      AlgebraicSpace.IsLocalCompleteIntersection (hom P) ∧
-        IsolatedSingularities (hom P))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instIsClosedUnderIsomorphisms_lciPlus :
-  ∀ (S : Scheme.{u}), (lciPlus S).IsClosedUnderIsomorphisms)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.lciPlus_isLocalCompleteIntersection :
-  ∀ {S : Scheme.{u}} {P : Obj S},
-    lciPlus S P → AlgebraicSpace.IsLocalCompleteIntersection (hom P))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.lciPlus_isolatedSingularities :
-  ∀ {S : Scheme.{u}} {P : Obj S},
-    lciPlus S P → IsolatedSingularities (hom P))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instIsFiberedInGroupoids_lciPlus :
-  ∀ (S : Scheme.{u}),
-    Functor.IsFibered.InGroupoids ((lciPlus S).ι ⋙ p S))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instOpenImmersion_inclusionOf_lciPlus :
-  ∀ (S : Scheme.{u}), CohStack.OpenImmersion (inclusionOf (lciPlus S)))
-
 end AlgebraicGeometry.AlgebraicSpace.Spaces.Curves

@@ -22,5 +22,3 @@ quotient.  The reusable owner is
 @stack 0470
 -/
 
-@[stacks 0470 "regular sequences lift from an essentially finitely presented closed fiber"]
-#check @RingTheory.Sequence.ClosedFiber.isRegular_flat_prefixes_of_essFinitePresentation

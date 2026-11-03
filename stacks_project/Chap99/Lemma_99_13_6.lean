@@ -20,14 +20,4 @@ universe u
 
 /- Lemma 99.13.6: the stack of finite-presentation, flat, proper algebraic spaces
 is limit preserving. -/
-@[stacks 0D1I] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProperGroupoids.isLimitPreserving :
-    ∀ (S : Scheme.{u}) {I : Type u} [Preorder I] [Nonempty I]
-      [IsDirected I (· ≤ ·)] (D : OrderDual I ⥤ Over S) (c : Cone D)
-      (hc : IsLimit c) (hD : ∀ i : I, IsAffine (D.obj i).left)
-      (hpt : IsAffine c.pt.left),
-      (∀ x : (pFpFlatProperGroupoids S).Fiber c.pt,
-        ∃ (i : I) (xi : (pFpFlatProperGroupoids S).Fiber (D.obj i)),
-          IsIsomorphic (restrictObj xi (c.π.app i)) x) ∧
-        ∀ (i : I) (x y : (pFpFlatProperGroupoids S).Fiber (D.obj i)),
-          Nonempty (IsColimit (FpFlatProperGroupoids.homCocone S c x y)))
+

@@ -19,10 +19,8 @@ import StacksCheckRecall
 
 /- Lemma 15.56.1 (0915): a K-injective cochain complex remains K-injective after restriction of
 scalars along a flat ring map. -/
-@[stacks 0915] #check @ModuleCat.RestrictScalars.isKInjective_of_flat
 
 /- Generic owner: right adjoints of exact functors preserve K-injective cochain complexes. -/
-#check @CochainComplex.IsKInjective.mapHomologicalComplex_of_exactLeftAdjoint
 
 /- Change-of-rings ingredients used by the reusable specialization. -/
 #check @ModuleCat.extendRestrictScalarsAdj

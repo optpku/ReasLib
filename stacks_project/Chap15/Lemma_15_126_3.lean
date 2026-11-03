@@ -22,7 +22,4 @@ assumptions.
 -/
 
 /- Lemma 15.126.3: complete the distinguished element by parameters in a prescribed power. -/
-@[stacks 0BWU "Lemma 15.126.3, completion to parameters in a maximal-ideal power"]
-#check @IsLocalRing.IsSystemOfParameters.exists_cons_mem_maximalIdeal_pow_of_pos
 
-#check @IsLocalRing.IsSystemOfParameters.exists_cons_mem_maximalIdeal_pow

@@ -29,11 +29,4 @@ variable [AddCommGroup K] [Module R K] [Module A K] [Module Bᵐᵒᵖ K]
 variable [IsScalarTower R A K] [IsScalarTower R Bᵐᵒᵖ K]
 variable [SMulCommClass A Bᵐᵒᵖ K]
 
-/-- Tensoring right `A`-modules over `A` with a fixed `(A, B)`-bimodule `K`.
--/
-noncomputable abbrev tensorModuleFunctor :
-    ModuleCat.{u} Aᵐᵒᵖ ⥤ ModuleCat.{u} Bᵐᵒᵖ :=
-  Ordinary.functor K ⋙
-    (@rightModuleEquivalence R B _ _ _).inverse
-
 end Module.Bimodule.RelativeTensor

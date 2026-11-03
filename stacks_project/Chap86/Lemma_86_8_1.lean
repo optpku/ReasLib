@@ -21,10 +21,4 @@ universe u
 scheme `S` and `f : X ⟶ Y` is proper, flat, and of finite presentation, then any right
 adjoint `a` of `Rf_*` on `DerivedQCoh` (Lemma 86.3.1) commutes with arbitrary direct
 sums. -/
-@[stacks 0E5T] #check
-  (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.rightAdjoint_preservesCoproducts_of_proper_flat :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-      [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y]
-      (f : X ⟶ Y) [Proper f] [Flat f] [FinitePresentation f]
-      (a : DerivedQCoh Y ⥤ DerivedQCoh X), (pushforwardCohomologyIn f ⊣ a) →
-      (I : Type u) → PreservesColimitsOfShape (Discrete I) a)
+

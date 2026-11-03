@@ -23,33 +23,4 @@ variable [Y.smallEtaleTopology.HasSheafCompose
 variable (F : Sheaf Y.smallEtaleTopology (ModuleCat.{u + 1} R))
 variable (J : Sheaf Y.smallEtaleTopology (ModuleCat.{u + 1} A))
 
-/-- Identity on the local natural transformations, with the required scalar law explicit. -/
-def sectionIso (U : Y.Etaleᵒᵖ) :
-    (ModuleCat.restrictScalars (NoncommLocalHom.opScalarHom h hc)).obj
-      ((NoncommLocalHom.obj h hc Y F J).obj.obj U) ≅
-        (NoncommLocalHom.underlying h Y F J).obj.obj U :=
-  ActualModuleRestriction.restrictionIso (NoncommLocalHom.opScalarHom h hc)
-    ((NoncommLocalHom.obj h hc Y F J).obj.obj U)
-    ((NoncommLocalHom.underlying h Y F J).obj.obj U) (AddEquiv.refl _)
-    (NoncommLocalHom.coefficient_smul h hc Y F J U)
-
-/-- Forgetting the right action recovers the same A-linear internal Hom by identity maps. -/
-def underlyingIso :
-    (sheafCompose Y.smallEtaleTopology
-      (ModuleCat.restrictScalars (NoncommLocalHom.opScalarHom h hc))).obj
-        (NoncommLocalHom.obj h hc Y F J) ≅ NoncommLocalHom.underlying h Y F J where
-  hom := ObjectProperty.homMk
-    { app := fun U ↦ (sectionIso h hc Y F J U).hom
-      naturality := sorry }
-  inv := ObjectProperty.homMk
-    { app := fun U ↦ (sectionIso h hc Y F J U).inv
-      naturality := sorry }
-  hom_inv_id := sorry
-  inv_hom_id := sorry
-
-/-- No choice of a comparison map is hidden in scalar rebundling. -/
-theorem sectionIso_hom_apply (U : Y.Etaleᵒᵖ)
-    (α : NoncommLocalHom.Carrier h Y F J hc U) :
-    (sectionIso h hc Y F J U).hom.hom α = α := rfl
-
 end NoncommLocalHomCoefficient

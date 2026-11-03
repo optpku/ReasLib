@@ -26,12 +26,8 @@ category. -/
 #check (inferInstance : Abelian (ChainComplex A ℤ))
 
 /- Lemma 12.13.3 (2) [010Y]: monomorphisms of chain complexes are detected degreewise. -/
-@[stacks 010Y]
-#check (HomologicalComplex.mono_iff_mono_f f : Mono f ↔ ∀ i : ℤ, Mono (f.f i))
 
 /- Lemma 12.13.3 (3) [010Y]: epimorphisms of chain complexes are detected degreewise. -/
-@[stacks 010Y]
-#check (HomologicalComplex.epi_iff_epi_f f : Epi f ↔ ∀ i : ℤ, Epi (f.f i))
 
 /- Lemma 12.13.3 (4) [010Y]: exactness of chain-complex rows is detected degreewise. -/
 @[stacks 010Y]

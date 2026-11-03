@@ -27,8 +27,6 @@ coefficient sheaf. -/
 #check @SheafOfModules.RingedSite.SectionLocalization.adjunction
 
 /- Lemma 18.44.2 (0EMD) (1): the resulting universal factorization property. -/
-@[stacks 0EMD "(1), universal property"]
-#check @SheafOfModules.RingedSite.SectionLocalization.existsUnique_lift
 
 /- Lemma 18.44.2 (0EMD) (2): the localized module is extension of scalars, i.e. the categorical
 form of the localized coefficient sheaf tensored with the original module. -/

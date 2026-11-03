@@ -21,12 +21,4 @@ namespace AlgebraicGeometry.GroupoidsOver.FormalObject
 
 variable {S : Scheme.{u}} [IsLocallyNoetherian S] {X : GroupoidsOver S}
 
-/-- Approximation by positive maximal-adic restriction systems. -/
-noncomputable abbrev approximation : CompleteLocalObject X ⥤ FormalObject X :=
-  GroupoidsOver.approximation X
-
-#check (AlgebraicGeometry.GroupoidsOver.approximation :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S] (X : GroupoidsOver S),
-    CompleteLocalObject X ⥤ FormalObject X)
-
 end AlgebraicGeometry.GroupoidsOver.FormalObject

@@ -24,11 +24,6 @@ The sum of effective Cartier divisors.
 The sum of two effective Cartier divisors is the ideal-sheaf datum cut out by the product of
 their ideal sheaves.
 -/
-@[stacks 01WT] #check (AlgebraicGeometry.effectiveCartierDivisorSum_spec :
-  ∀ {X : AlgebraicGeometry.Scheme} (D₁ D₂ : X.IdealSheafData)
-    [AlgebraicGeometry.IsEffectiveCartierDivisor D₁.subschemeι]
-    [AlgebraicGeometry.IsEffectiveCartierDivisor D₂.subschemeι],
-    AlgebraicGeometry.effectiveCartierDivisorSum D₁ D₂ = D₁ * D₂)
 
 #check (AlgebraicGeometry.effectiveCartierDivisorSum :
   ∀ {X : AlgebraicGeometry.Scheme},

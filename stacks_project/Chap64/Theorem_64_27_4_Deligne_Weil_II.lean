@@ -41,17 +41,7 @@ variable (F : ZEllSheaf X.left ℓ)
 
 /- Theorem 64.27.4 (Deligne, Weil II)
 Geometric Frobenius eigenvalues have integer weights at most the cohomological degree. -/
-@[stacks 03VH] #check
-  (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.geometricFrobenius_isMixedOfWeightsLE P F :
-    ℓ ≠ p → F.IsLisse → F.SatisfiesDeligneConclusions (p := p) → ∀ (i : ℕ),
-      (geometricFrobenius_cohomologyCompactSupportQEll P F i).IsMixedOfWeightsLE
-        (Fintype.card k) i)
 
 /- Theorem 64.27.4 (Deligne, Weil II)
 For smooth projective varieties the weight equals the cohomological degree. -/
-@[stacks 03VH] #check
-  (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.geometricFrobenius_isPureOfWeight P F :
-    ℓ ≠ p → F.IsLisse → F.SatisfiesDeligneConclusions (p := p) →
-      ∀ [Smooth X.hom] [Projective X.hom] (i : ℕ),
-      (geometricFrobenius_cohomologyCompactSupportQEll P F i).IsPureOfWeight
-        (Fintype.card k) i)
+

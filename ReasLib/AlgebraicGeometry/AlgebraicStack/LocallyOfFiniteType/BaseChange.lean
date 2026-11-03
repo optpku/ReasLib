@@ -28,30 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.LocallyOfFiniteType
 
-/-- Locally of finite type morphisms of algebraic stacks remain locally of
-finite type along the second projection of any bilimit `PseudoPullbackCone`. -/
-theorem of_isBilimit {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    {f : X ⟶ Y} {g : Z ⟶ Y} [LocallyOfFiniteType f]
-    (c : PseudoPullbackCone f g) [AlgebraicStack c.pt] (hc : c.IsBilimit) :
-    LocallyOfFiniteType c.snd := sorry
-
-/-- The first projection of a chosen 2-fibre product is locally of finite type
-whenever the second leg is a locally of finite type morphism of algebraic
-stacks. -/
-instance twoFibreProduct_fst {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Z ⟶ Y) [LocallyOfFiniteType g]
-    [AlgebraicStack (TwoFibreProduct.apex.{u + 1, u, u + 1, u} f g)] :
-    LocallyOfFiniteType (TwoFibreProduct.fst.{u + 1, u, u + 1, u} f g) := sorry
-
-/-- The second projection of a chosen 2-fibre product is locally of finite type whenever
-the first leg is a locally of finite type morphism of algebraic stacks. -/
-instance twoFibreProduct_snd {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Z ⟶ Y) [LocallyOfFiniteType f]
-    [AlgebraicStack (TwoFibreProduct.apex.{u + 1, u, u + 1, u} f g)] :
-    LocallyOfFiniteType (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.LocallyOfFiniteType

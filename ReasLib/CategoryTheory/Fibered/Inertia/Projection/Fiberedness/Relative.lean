@@ -37,19 +37,10 @@ variable {S : Type uX} [Category.{vX} S]
 variable {S' : Type uY} [Category.{vY} S']
 variable {p : S ⥤ C} {p' : S' ⥤ C}
 
-/-- The relative-inertia projection of a cartesian functor between fibred categories is fibred. -/
-@[stacks 034H "relative-inertia projection fibredness from a cartesian functor"]
-theorem ofCartesian
-    [p.IsFibered] (F : CartesianBasedFunctor p p') :
-    (RelativeInertia.projection F.toFunctor p).IsFibered := sorry
 /- Proof strategy: compare relative inertia with the self-pseudo-pullback of the relative
 diagonal, use fibredness of the explicit pseudo-pullback projection, and transport it across
 `BasedFunctor.RelativeInertia.diagonalComparison.isEquivalence`. -/
 
-/-- The self-relative-inertia projection of a fibred functor is fibred. -/
-@[stacks 034H "self-relative-inertia projection fibredness"]
-theorem self (p : S ⥤ C) [p.IsFibered] :
-    (RelativeInertia.projection p p).IsFibered := sorry
 /- Proof strategy: pull a vertical automorphism back along a strongly cartesian lift in `p`;
 strong-cartesian uniqueness constructs its inverse and proves the required universal property. -/
 

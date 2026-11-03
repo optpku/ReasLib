@@ -25,14 +25,4 @@ namespace Algebra.FiniteType
 
 universe u v
 
-/-- A finite-type domain over a field has Krull dimension equal to the natural-number
-transcendence degree over the base field.
-
-The finite-type hypothesis is essential: this equality does not extend to arbitrary essentially
-finite type algebras, whose localizations can have a different Krull dimension. -/
-theorem ringKrullDim_eq_trdeg
-    {k : Type u} {A : Type v} [Field k] [CommRing A] [IsDomain A] [Algebra k A]
-    [Algebra.FiniteType k A] :
-    ringKrullDim A = (Cardinal.toNat (Algebra.trdeg k A) : WithBot ℕ∞) := sorry
-
 end Algebra.FiniteType

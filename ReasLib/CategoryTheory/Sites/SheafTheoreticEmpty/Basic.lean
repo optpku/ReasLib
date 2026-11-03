@@ -35,20 +35,6 @@ def IsSheafTheoreticallyEmpty (J : GrothendieckTopology C) (U : C) : Prop :=
 
 namespace IsSheafTheoreticallyEmpty
 
-/-- A pullback of a sheaf-theoretically empty object is sheaf-theoretically
-empty. -/
-theorem of_arrow
-    {J : GrothendieckTopology C} {U U' : C}
-    (hU : J.IsSheafTheoreticallyEmpty U) (f : U' ⟶ U) :
-    J.IsSheafTheoreticallyEmpty U' := sorry
-
 end IsSheafTheoreticallyEmpty
-
-/-- The intrinsic bottom-sieve characterization of sheaf-theoretic
-emptiness. -/
-@[simp]
-theorem isSheafTheoreticallyEmpty_iff_bot_mem
-    (J : GrothendieckTopology C) (U : C) :
-    J.IsSheafTheoreticallyEmpty U ↔ (⊥ : Sieve U) ∈ J U := sorry
 
 end CategoryTheory.GrothendieckTopology

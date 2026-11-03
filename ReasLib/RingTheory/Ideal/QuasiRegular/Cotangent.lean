@@ -30,13 +30,6 @@ variable {R : Type u} [CommRing R] {I : Ideal R}
 
 namespace IsQuasiRegularIdeal
 
-/-- Lemma 15.32.3 (Stacks tag `08RK`): the cotangent module `I / I²` of a
-quasi-regular ideal is finite projective over `R ⧸ I`. -/
-@[stacks 08RK "quasi-regular ideal cotangent module"]
-theorem cotangent_finiteProjective
-    (hI : I.IsQuasiRegularIdeal) :
-    Module.FiniteProjective (R ⧸ I) I.Cotangent := sorry
-
 end IsQuasiRegularIdeal
 
 end Ideal

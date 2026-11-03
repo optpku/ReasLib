@@ -38,11 +38,4 @@ noncomputable def stageAlgebra
     Algebra (F.obj j) c.pt :=
   (c.ι.app j).hom.toAlgebra
 
-/-- The scalar map of `stageAlgebra` is the selected cocone leg. -/
-@[stacks 00U2 "filtered-colimit stage algebra"]
-theorem stageAlgebra_algebraMap
-    (F : J ⥤ CommRingCat.{u}) (c : Cocone F) (j : J) :
-    letI : Algebra (F.obj j) c.pt := stageAlgebra F c j
-    algebraMap (F.obj j) c.pt = (c.ι.app j).hom := sorry
-
 end CommRingCat.FilteredColimit

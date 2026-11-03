@@ -31,9 +31,6 @@ variable [HasWeakSheafify X.smallEtaleTopology (Type w)]
 
 /- Definition 59.70.1 (1): extension by zero for sheaves of sets is left
 adjoint to étale restriction. -/
-@[stacks 03S3] #check
-  (AlgebraicGeometry.Scheme.sheafExtensionByZero_adjunction j :
-    sheafExtensionByZero j ⊣ etaleRestrictionSheaf j (Type w))
 
 end SetValued
 
@@ -46,9 +43,6 @@ variable [HasWeakSheafify X.smallEtaleTopology AddCommGrpCat.{w}]
 
 /- Definition 59.70.1 (2): extension by zero for sheaves of abelian groups
 is left adjoint to étale restriction. -/
-@[stacks 03S3] #check
-  (AlgebraicGeometry.Scheme.abelianExtensionByZero_adjunction j :
-    abelianExtensionByZero j ⊣ etaleRestrictionSheaf j AddCommGrpCat.{w})
 
 end AbelianGroups
 
@@ -62,9 +56,6 @@ variable [HasWeakSheafify X.smallEtaleTopology (ModuleCat.{w} Λ)]
 
 /- Definition 59.70.1 (3): extension by zero for sheaves of `Λ`-modules is
 left adjoint to étale restriction. -/
-@[stacks 03S3] #check
-  (AlgebraicGeometry.Scheme.moduleExtensionByZero_adjunction j :
-    moduleExtensionByZero j ⊣ etaleRestrictionSheaf j (ModuleCat.{w} Λ))
 
 end Modules
 

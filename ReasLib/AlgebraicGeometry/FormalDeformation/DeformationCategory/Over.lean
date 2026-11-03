@@ -28,18 +28,4 @@ variable {F : Type v} [Category.{w} F]
 
 namespace CategoryTheory.Functor
 
-/-- Slicing a functor satisfying the Rim-Schlessinger condition at a residue-fibre
-object preserves the Rim-Schlessinger condition under the forgetful projection. -/
-instance instHasRimSchlessinger_overForget
-    (p : F ⥤ ArtinianLocalAlgCat Λ k) [HasRimSchlessinger p]
-    (x : p.Fiber (ArtinianLocalAlgCat.residue Λ k)) :
-    HasRimSchlessinger (Over.forget (Fiber.fiberInclusion.obj x) ⋙ p) := sorry
-
-/-- The slice at a residue-fibre object of a functor satisfying the Rim-Schlessinger
-condition is a deformation category under its forgetful projection. -/
-instance instIsDeformationCategory_overForget
-    (p : F ⥤ ArtinianLocalAlgCat Λ k) [HasRimSchlessinger p]
-    (x : p.Fiber (ArtinianLocalAlgCat.residue Λ k)) :
-    IsDeformationCategory (Over.forget (Fiber.fiberInclusion.obj x) ⋙ p) := sorry
-
 end CategoryTheory.Functor

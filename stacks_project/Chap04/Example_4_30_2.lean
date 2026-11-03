@@ -37,7 +37,6 @@ Import decision: `CategoryTheory.Bicategory.PithStrict` is public because the la
 elaborates the source annotation.
 -/
 
-
 /- Example 4.30.2: the strict `2`-category `Cat` becomes the canonical `(2,1)`-category
 `Pith Cat`, with the same categories and functors and only invertible natural transformations as
 `2`-morphisms. -/
@@ -54,7 +53,6 @@ source, rather than merely an arbitrary natural transformation. -/
   Cat.Hom.toNatIso η.iso
 
 /- The generic infrastructure above preserves the strict `2`-category structure of `Cat`. -/
-#check (inferInstance : Strict (Pith Cat.{v, u}))
 
 /- Every hom-category of a pith is a groupoid by mathlib's canonical `Pith.homGroupoid`
 instance. -/

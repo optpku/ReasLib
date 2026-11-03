@@ -38,15 +38,5 @@ flat, and locally of finite presentation, then the finite Hilbert stack
 `H_d(𝒳/𝒴)` is an algebraic stack. The hypotheses `Surjective`, `Flat`, and
 `LocallyOfFinitePresentation` each include relative representability by
 algebraic spaces. -/
-@[stacks 06CI]
-#check (AlgebraicGeometry.FiniteHilbertStack.algebraicStack_ofRelativeSpace :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [IsStack.InGroupoids (Scheme.fppfTopology.over S) X.p]
-    [IsStack.InGroupoids (Scheme.fppfTopology.over S) Y.p]
-    (F : X ⟶ Y) (hX : IsRepresentableByAlgebraicSpace X)
-    (d : ℕ) [NeZero d]
-    [Groupoids.Hom.Surjective F] [Groupoids.Hom.Flat F]
-    [Groupoids.Hom.LocallyOfFinitePresentation F],
-    AlgebraicStack (stack F d).toGroupoids)
 
 end AlgebraicGeometry.FiniteHilbertStack

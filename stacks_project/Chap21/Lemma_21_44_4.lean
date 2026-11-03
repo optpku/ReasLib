@@ -13,5 +13,3 @@ import StacksCheckRecall
 
 /-! Lemma 21.44.4 is the intrinsic ringed-site pullback theorem. -/
 
-@[stacks 08H3]
-#check @RingedSite.Hom.modulePullbackComplex.isStrictlyPerfect

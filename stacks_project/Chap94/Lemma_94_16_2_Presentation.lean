@@ -32,23 +32,5 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-#check (AlgebraicGeometry.AlgebraicStack.groupoid_smooth :
-  ∀ {S : Scheme.{u}} {X U : GroupoidsOver S} (f : U ⟶ X)
-    [AlgebraicStack X] (hU : IsRepresentableByAlgebraicSpace U)
-    [Groupoids.Hom.Smooth f] [Groupoids.Hom.Surjective f],
-    GroupoidAlgebraicSpace.Smooth (AlgebraicGeometry.AlgebraicStack.groupoid f hU))
-
-#check (AlgebraicGeometry.AlgebraicStack.fCan_isEquivalence :
-  ∀ {S : Scheme.{u}} {X U : GroupoidsOver S} (f : U ⟶ X)
-    [AlgebraicStack X] (hU : IsRepresentableByAlgebraicSpace U)
-    [Groupoids.Hom.Smooth f] [Groupoids.Hom.Surjective f],
-    (toBasedFunctor (AlgebraicGeometry.AlgebraicStack.fCan f hU)).IsEquivalence)
-
-#check (AlgebraicGeometry.AlgebraicStack.Presentation.ofSmoothSurjective :
-  ∀ {S : Scheme.{u}} {X U : GroupoidsOver S}
-    (f : U ⟶ X) [AlgebraicStack X] (hU : IsRepresentableByAlgebraicSpace U)
-    [Groupoids.Hom.Smooth f] [Groupoids.Hom.Surjective f],
-    Presentation X)
-
 end AlgebraicGeometry.AlgebraicStack
 

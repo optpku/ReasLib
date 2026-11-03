@@ -28,15 +28,4 @@ namespace CochainComplex.IsKInjective
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
-/-- A cochain complex is K-injective exactly when precomposition by every quasi-isomorphism in the
-homotopy category is bijective on morphisms into it. -/
-@[stacks 070I]
-theorem iff_precomp_bijective_of_quasiIso (I : CochainComplex A ℤ) :
-    I.IsKInjective ↔
-      ∀ ⦃K L : HomotopyCategory A (up ℤ)⦄ (f : K ⟶ L),
-        HomotopyCategory.quasiIso A (up ℤ) f →
-          Function.Bijective
-            (fun g : L ⟶ (HomotopyCategory.quotient A (up ℤ)).obj I ↦ f ≫ g) := sorry
-
-
 end CochainComplex.IsKInjective

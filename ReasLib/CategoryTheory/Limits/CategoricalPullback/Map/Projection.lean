@@ -73,26 +73,6 @@ def mapSndIso (ψ : CatCospanTransform H I F G) :
     map ψ ⋙ π₂ F G ≅ π₂ H I ⋙ ψ.right :=
   Iso.refl _
 
-/-- The forward component of the left-projection comparison is the identity. -/
-@[simp]
-theorem mapFstIso.hom.app (ψ : CatCospanTransform H I F G) (P : H ⊡ I) :
-    (mapFstIso ψ).hom.app P = 𝟙 _ := sorry
-
-/-- The inverse component of the left-projection comparison is the identity. -/
-@[simp]
-theorem mapFstIso.inv.app (ψ : CatCospanTransform H I F G) (P : H ⊡ I) :
-    (mapFstIso ψ).inv.app P = 𝟙 _ := sorry
-
-/-- The forward component of the right-projection comparison is the identity. -/
-@[simp]
-theorem mapSndIso.hom.app (ψ : CatCospanTransform H I F G) (P : H ⊡ I) :
-    (mapSndIso ψ).hom.app P = 𝟙 _ := sorry
-
-/-- The inverse component of the right-projection comparison is the identity. -/
-@[simp]
-theorem mapSndIso.inv.app (ψ : CatCospanTransform H I F G) (P : H ⊡ I) :
-    (mapSndIso ψ).inv.app P = 𝟙 _ := sorry
-
 end Limits.CategoricalPullback
 
 end CategoryTheory

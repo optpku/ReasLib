@@ -107,17 +107,6 @@ abbrev tensor_base_change_left_natTrans
     naturality := fun {_ _} f ↦
       (tensor_base_change_left_natTrans_naturality (A := A) (F := F) S f).symm }
 
-/-- Helper for Lemma 10.127.7: the scalar maps `A → S ⊗[A] F.obj j` form a natural
-transformation. -/
-abbrev tensor_base_change_scalar_natTrans
-    (S : Type u) [CommRing S] [Algebra A S] :
-    (Functor.const J).obj (CommRingCat.of A) ⟶ tensor_base_change_diagram (A := A) (J := J) F S :=
-  { app := fun j ↦
-      CommRingCat.ofHom (algebraMap A S) ≫
-        CommRingCat.ofHom
-          (Algebra.TensorProduct.includeLeftRingHom : S →+* S ⊗[A] ↑(F.obj j))
-    naturality := fun {_ _} f ↦ sorry }
-
 /-- Helper for Lemma 10.127.7: the colimit tensor maps form a cocone on the literal tensor-stage
 diagram. -/
 lemma tensor_base_change_cocone_naturality
@@ -134,18 +123,6 @@ lemma tensor_base_change_cocone_naturality
   · simp
   · simp [tensor_base_change_diagram, Algebra.TensorProduct.map_comp]
 
-/-- Helper for Lemma 10.127.7: the canonical cocone on the literal tensor-stage diagram with point
-`S ⊗[A] colimit F`. -/
-abbrev tensor_base_change_cocone
-    (S : Type u) [CommRing S] [Algebra A S] :
-  Cocone (tensor_base_change_diagram (A := A) (J := J) F S) where
-  pt := CommRingCat.of (S ⊗[A] ↑(colimit F))
-  ι :=
-    { app := fun j ↦
-        CommRingCat.ofHom
-          (Algebra.TensorProduct.map (AlgHom.id A S) (colimit.ι F j).hom).toRingHom
-      naturality := fun {_ _} f ↦ sorry }
-
 /-- Helper for Lemma 10.127.7: the literal tensor-stage diagram lifted to the under category via
 its common left tensor-factor maps. -/
 abbrev tensor_base_change_lifted_under_diagram
@@ -154,55 +131,5 @@ abbrev tensor_base_change_lifted_under_diagram
   Under.lift
     (tensor_base_change_diagram (A := A) (J := J) F S)
     (tensor_base_change_left_natTrans (A := A) (F := F) S)
-
-/-- Helper for Lemma 10.127.7: the colimit tensor cocone lifts to the under category using the
-left tensor inclusion into `S ⊗[A] colimit F`. -/
-lemma tensor_base_change_lifted_under_cocone_factor
-    (S : Type u) [CommRing S] [Algebra A S] (j : J) :
-    (tensor_base_change_left_natTrans (A := A) (F := F) S).app j ≫
-        (tensor_base_change_cocone (A := A) (J := J) F S).ι.app j =
-      CommRingCat.ofHom
-        (Algebra.TensorProduct.includeLeftRingHom : S →+* S ⊗[A] ↑(colimit F)) := by
-  -- Route correction: previous attempts compared the backend `Under` cocone too early.
-  -- Here we first normalize the literal tensor leg to the common left inclusion.
-  -- Proof comment: after passing to underlying ring homs, the goal is exactly the previously
-  -- proved `AlgHom` identity rewritten via `AlgHom.toRingHom`.
-  apply CommRingCat.hom_ext
-  change
-    ((Algebra.TensorProduct.map (AlgHom.id A S) (colimit.ι F j).hom).toRingHom.comp
-        (Algebra.TensorProduct.includeLeftRingHom : S →+* S ⊗[A] ↑(F.obj j))) =
-      (Algebra.TensorProduct.includeLeftRingHom : S →+* S ⊗[A] ↑(colimit F))
-  change
-    ((Algebra.TensorProduct.map (AlgHom.id A S) (colimit.ι F j).hom).comp
-      Algebra.TensorProduct.includeLeft).toRingHom =
-        (Algebra.TensorProduct.includeLeft :
-          S →ₐ[A] S ⊗[A] ↑(colimit F)).toRingHom
-  rw [Algebra.TensorProduct.map_comp_includeLeft
-    (R := A) (S := A) (A := S) (B := ↑(F.obj j))
-    (C := S) (D := ↑(colimit F))]
-  simp
-
-/-- Helper for Lemma 10.127.7: the literal tensor cocone lifted to the under category. -/
-abbrev tensor_base_change_lifted_under_cocone
-    (S : Type u) [CommRing S] [Algebra A S] :
-    Cocone (tensor_base_change_lifted_under_diagram (A := A) (J := J) F S) :=
-  Under.liftCocone
-    (tensor_base_change_diagram (A := A) (J := J) F S)
-    (tensor_base_change_left_natTrans (A := A) (F := F) S)
-    (tensor_base_change_cocone (A := A) (J := J) F S)
-    (CommRingCat.ofHom
-      (Algebra.TensorProduct.includeLeftRingHom : S →+* S ⊗[A] ↑(colimit F)))
-    (tensor_base_change_lifted_under_cocone_factor (A := A) (F := F) S)
-
-/-- Helper for Lemma 10.127.7: forgetting the lifted `Under` cocone recovers the literal tensor
-cocone. -/
-lemma tensor_base_change_forget_lifted_under_cocone_eq
-    (S : Type u) [CommRing S] [Algebra A S] :
-    (Under.forget (CommRingCat.of S)).mapCocone
-        (tensor_base_change_lifted_under_cocone (A := A) (J := J) F S) =
-      tensor_base_change_cocone (A := A) (J := J) F S := by
-  -- Proof comment: `Under.forget` drops exactly the extra left-structure and leaves the ring-level
-  -- cocone untouched.
-  rfl
 
 end

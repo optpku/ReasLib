@@ -31,36 +31,6 @@ variable {J : GrothendieckTopology C}
 
 namespace StackOver.Groupoids.TwoFibreProduct
 
-/-- The first-projection component is the canonical direct first projection. -/
-@[simp, stacks 02ZL "first projection component of stack two-fibre products"]
-theorem pseudofunctor.fst.app (S : Bicategory.Cospan
-    (StackOver.Groupoids.{u, v, max w (max u (max v vB)), max v vB} J)) :
-    (pseudofunctor.fst J).app S =
-      _root_.CategoryTheory.StackOver.Groupoids.TwoFibreProduct.fst
-        S.fst S.snd := sorry
-
-/-- Forgetting the first-projection component recovers its ambient component. -/
-@[simp, stacks 02ZL "ambient first projection component readout"]
-theorem pseudofunctor.fst.app.toAmbient (S : Bicategory.Cospan
-    (StackOver.Groupoids.{u, v, max w (max u (max v vB)), max v vB} J)) :
-    ((pseudofunctor.fst J).app S).hom =
-      (pseudofunctor.fst.ambient J).app S := sorry
-
-/-- The second-projection component is the canonical direct second projection. -/
-@[simp, stacks 02ZL "second projection component of stack two-fibre products"]
-theorem pseudofunctor.snd.app (S : Bicategory.Cospan
-    (StackOver.Groupoids.{u, v, max w (max u (max v vB)), max v vB} J)) :
-    (pseudofunctor.snd J).app S =
-      _root_.CategoryTheory.StackOver.Groupoids.TwoFibreProduct.snd
-        S.fst S.snd := sorry
-
-/-- Forgetting the second-projection component recovers its ambient component. -/
-@[simp, stacks 02ZL "ambient second projection component readout"]
-theorem pseudofunctor.snd.app.toAmbient (S : Bicategory.Cospan
-    (StackOver.Groupoids.{u, v, max w (max u (max v vB)), max v vB} J)) :
-    ((pseudofunctor.snd J).app S).hom =
-      (pseudofunctor.snd.ambient J).app S := sorry
-
 end StackOver.Groupoids.TwoFibreProduct
 
 end CategoryTheory

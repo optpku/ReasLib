@@ -18,8 +18,4 @@ import StacksCheckRecall
 @[expose] public section
 
 /- Chap10 Lemma 10 93 1: a countably generated flat Mittag-Leffler module is projective. -/
-@[stacks 059X]
-#check @Module.Projective.of_flat_mittagLeffler
 
-@[stacks 059X "finite-generation companion"]
-#check @Module.CountablyGenerated.of_finite

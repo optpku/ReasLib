@@ -43,23 +43,4 @@ noncomputable abbrev homEquiv (K : P.FullSubcategory) (M : B) :
     ((sectionsAdj.homEquiv_of_counitIsoOn P hP K (G.obj M)).trans
       (Iso.homCongr (Iso.refl (R.obj K.obj)) (leray.app M).symm))
 
-/-- The forward local Hom equivalence applies the two adjunction bijections and then the
-inverse Leray comparison. -/
-@[simp, stacks 0H0T "forward local Hom comparison"]
-theorem homEquiv_apply (K : P.FullSubcategory) (M : B) (f : F.obj K.obj ⟶ M) :
-    homEquiv sectionsAdj P hP changeAdj Rtau leray K M f =
-      sectionsAdj.homEquiv (R.obj K.obj) (G.obj M)
-          (sectionsAdj.counit.app K.obj ≫ changeAdj.homEquiv K.obj M f) ≫
-        (leray.app M).inv := sorry
-
-/-- The inverse local Hom equivalence first transports across Leray and then applies the
-inverse sections and topology-change adjunction bijections. -/
-@[simp, stacks 0H0T "inverse local Hom comparison"]
-theorem homEquiv_symm_apply (K : P.FullSubcategory) (M : B)
-    (g : R.obj K.obj ⟶ Rtau.obj M) :
-    (homEquiv sectionsAdj P hP changeAdj Rtau leray K M).symm g =
-      (changeAdj.homEquiv K.obj M).symm
-        ((sectionsAdj.homEquiv_of_counitIsoOn P hP K (G.obj M)).symm
-          (g ≫ (leray.app M).hom)) := sorry
-
 end CategoryTheory.Adjunction.CounitLeray

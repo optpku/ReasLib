@@ -14,9 +14,4 @@ import StacksCheckRecall
 universe u
 
 /- Lemma 35.18.2: normality of schemes is local for the smooth precoverage. -/
-@[stacks 034F] #check
-  (AlgebraicGeometry.Scheme.isNormal.smoothLocal :
-    CategoryTheory.ObjectProperty.IsLocal
-      (AlgebraicGeometry.Scheme.isNormal :
-        CategoryTheory.ObjectProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.bigSmoothPrecoverage)
+

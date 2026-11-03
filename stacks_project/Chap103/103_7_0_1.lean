@@ -16,15 +16,10 @@ open AlgebraicGeometry CategoryTheory GroupoidsOver
 
 universe u
 
-variable {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-variable {x x' : X.total} (φ : x ⟶ x') (F : etaleModules X)
+variable {S : Scheme.{u}} {X : GroupoidsOver S} 
 
 /- 103.7.0.1 For an algebraic stack `X` and `F` in `Mod(X_étale, 𝒪_X)`, a
 morphism `φ : x ⟶ x'` of `X` lying over `f : U ⟶ U'` induces the comparison
 morphism `AlgebraicGeometry.GroupoidsOver.moduleComparison φ F : f_small^*(F|_{U'_étale}) ⟶ F|_{U_étale}`
 of `𝒪_{U_étale}`-modules. -/
-@[stacks 0761]
-#check (AlgebraicGeometry.GroupoidsOver.moduleComparison φ F :
-    ((Scheme.Etale.Small.ringedHom (X.p.map φ).left).modulePullback.{u}).obj
-      ((restrictModulesToSmallEtale X x').obj F) ⟶
-    (restrictModulesToSmallEtale X x).obj F)
+

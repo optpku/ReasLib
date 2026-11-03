@@ -31,15 +31,5 @@ namespace AlgebraicGeometry.RelativeCycle
 Noetherian and `f` locally of finite type. Let `r ≥ 0` be an integer. Let `α`
 be a relative `r`-cycle on `X / S`. Then to check that `α` is effective we may
 work Zariski locally on `X` and `S`. -/
-@[stacks 0H5T]
-#check (AlgebraicGeometry.RelativeCycle.isEffective_iff_of_iSup_eq_top :
-  ∀
-    {X S : Scheme.{u}} [IsLocallyNoetherian S] {f : X ⟶ S} [LocallyOfFiniteType f]
-    {r : ℕ} (α : f.FiberCycleFamily r) (hα : IsRelative α) {ι κ : Type u}
-    (U : ι → X.Opens) (hU : iSup U = ⊤) (V : κ → S.Opens) (hV : iSup V = ⊤),
-    IsEffective α ↔
-      ∀ i j, IsEffective
-        (AlgebraicGeometry.Scheme.Hom.FiberCycleFamily.restrict
-          (U i ⊓ f ⁻¹ᵁ V j) (V j) inf_le_right α))
 
 end AlgebraicGeometry.RelativeCycle

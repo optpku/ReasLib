@@ -17,12 +17,4 @@ universe u
 
 /- Remark 39.7.14: a group scheme with finitely many geometric connected components has a
 quasi-compact open and closed subgroup scheme. -/
-@[stacks 047V] #check
-  (AlgebraicGeometry.GroupScheme.existsCompactClopenSubgroup_of_finiteGeometricComponents :
-    ∀ {k : Type u} [Field k] (G : SchemeOverField k) [GrpObj G]
-      [Finite (ConnectedComponents
-        (FieldExtension.baseChange k (AlgebraicClosure k) G.hom))],
-      ∃ H : Scheme.ClosedSubgroup G,
-        IsOpenImmersion H.inclusion.left ∧
-          let X := H.left.X
-          CompactSpace X.left)
+

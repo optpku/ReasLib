@@ -28,51 +28,6 @@ open AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (ℱ : X.Modules)
-variable [LocallyOfFiniteType f] [ℱ.IsQuasicoherent] [ℱ.IsFiniteType] (n : ℕ)
+variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) 
+variable [LocallyOfFiniteType f]   (n : ℕ)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Flattening.flatInDimensionsGE_pullback f ℱ n :
-  ∀ {T T' : SchemeOver Y} (g : T' ⟶ T),
-    Modules.flatOverInDimensionsGE
-      (Modules.baseChangeModule f T.hom ℱ) (pullback.snd f T.hom) n →
-    Modules.flatOverInDimensionsGE
-      (Modules.baseChangeModule f T'.hom ℱ) (pullback.snd f T'.hom) n)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Flattening.flatInDimensionsSubfunctor f ℱ n :
-  CategoryTheory.Subfunctor ((Functor.const (SchemeOver Y)ᵒᵖ).obj (PUnit : Type u)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Flattening.mem_flatInDimensionsSubfunctor f ℱ n :
-  ∀ T : SchemeOver Y,
-    PUnit.unit ∈ (Flattening.flatInDimensionsSubfunctor f ℱ n).obj (op T) ↔
-      Modules.flatOverInDimensionsGE
-        (Modules.baseChangeModule f T.hom ℱ) (pullback.snd f T.hom) n)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Flattening.flatInDimensionsFunctor f ℱ n :
-  (SchemeOver Y)ᵒᵖ ⥤ Type u)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Flattening.flatInDimensionsFunctor_nonempty_iff f ℱ n :
-  ∀ T : SchemeOver Y,
-    Nonempty ((Flattening.flatInDimensionsFunctor f ℱ n).obj (op T)) ↔
-      Modules.flatOverInDimensionsGE
-        (Modules.baseChangeModule f T.hom ℱ) (pullback.snd f T.hom) n)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Flattening.flatInDimensionsFunctor_isEmpty_iff f ℱ n :
-  ∀ T : SchemeOver Y,
-    IsEmpty ((Flattening.flatInDimensionsFunctor f ℱ n).obj (op T)) ↔
-      ¬ Modules.flatOverInDimensionsGE
-        (Modules.baseChangeModule f T.hom ℱ) (pullback.snd f T.hom) n)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Flattening.flatInDimensionsFunctorObjSubsingleton f ℱ n :
-  ∀ T : SchemeOver Y, Subsingleton ((Flattening.flatInDimensionsFunctor f ℱ n).obj (op T)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Flattening.flatInDimensionsFunctor_nonempty_iff_mk f ℱ n :
-  ∀ {T : Over S} (a : ofOver T ⟶ Y),
-    Nonempty ((Flattening.flatInDimensionsFunctor f ℱ n).obj (op (SchemeOver.mk a))) ↔
-      Modules.flatOverInDimensionsGE
-        (Modules.baseChangeModule f a ℱ) (pullback.snd f a) n)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Flattening.flatInDimensionsFunctor_isEmpty_iff_mk f ℱ n :
-  ∀ {T : Over S} (a : ofOver T ⟶ Y),
-    IsEmpty ((Flattening.flatInDimensionsFunctor f ℱ n).obj (op (SchemeOver.mk a))) ↔
-      ¬ Modules.flatOverInDimensionsGE
-        (Modules.baseChangeModule f a ℱ) (pullback.snd f a) n)

@@ -21,7 +21,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType.of_comp :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (g : Y ⟶ Z)
-      [LocallyOfFiniteType (f ≫ g)], LocallyOfFiniteType f)

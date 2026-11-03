@@ -27,11 +27,5 @@ namespace AlgebraicGeometry.AlgebraicStack.Lift
 `f' : V' ⟶ U'` is étale. Identifying the source lift `ξ` with the `V`-lift and
 the target lift `η` with the `U`-lift, Lean `Hom` matches the displayed diagram
 (`φ.f' : ξ.U' ⟶ η.U'`) rather than the remark's swapped prose labels. -/
-@[stacks 0CJS]
-#check (AlgebraicGeometry.AlgebraicStack.Lift.Object.Hom.etale :
-  ∀ {S : Scheme.{u}} {X X' : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack X']
-    {iX : X ⟶ X'} [IsThickening iX] {W : AlgebraicSpace S}
-    {x : W.toGroupoids ⟶ X} [Groupoids.Hom.Smooth x]
-    {ξ η : Object iX x} (φ : Object.Hom ξ η), AlgebraicSpace.Etale φ.f')
 
 end AlgebraicGeometry.AlgebraicStack.Lift

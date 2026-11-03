@@ -20,5 +20,4 @@ This chapter entry recalls the reusable ideal-extension theorem.
 
 /- Lemma 10.38.4 (Tag 00H5): every element of an extended ideal is integral
 over the source ideal along an integral ring homomorphism. -/
-@[stacks 00H5]
-#check @RingHom.isIntegralOverIdeal_of_mem_map
+

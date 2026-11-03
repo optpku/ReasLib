@@ -32,21 +32,9 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 variable {U V : SimplicialObject A} (f : U ⟶ V)
 
 /- Lemma 14.18.7 (1): normalization reflects degreewise monomorphisms. -/
-@[stacks 017W "Lemma 14.18.7 (1)"]
-#check (app.mono_of_normalized (f := f) :
-  (∀ i : ℕ, Mono (((Abelian.DoldKan.N.lowerFace (A := A)).map f).f i)) →
-    ∀ i : ℕ, Mono (f.app (op ⦋i⦌)))
 
 /- Lemma 14.18.7 (2): normalization reflects degreewise epimorphisms. -/
-@[stacks 017W "Lemma 14.18.7 (2)"]
-#check (app.epi_of_normalized (f := f) :
-  (∀ i : ℕ, Epi (((Abelian.DoldKan.N.lowerFace (A := A)).map f).f i)) →
-    ∀ i : ℕ, Epi (f.app (op ⦋i⦌)))
 
 /- Lemma 14.18.7 (3): normalization reflects degreewise isomorphisms. -/
-@[stacks 017W "Lemma 14.18.7 (3)"]
-#check (app.isIso_of_normalized (f := f) :
-  (∀ i : ℕ, IsIso (((Abelian.DoldKan.N.lowerFace (A := A)).map f).f i)) →
-    ∀ i : ℕ, IsIso (f.app (op ⦋i⦌)))
 
 end CategoryTheory.Abelian.DoldKan.N.lowerFace

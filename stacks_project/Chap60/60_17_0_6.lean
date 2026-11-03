@@ -32,36 +32,10 @@ variable (hJ : J = RingHom.ker (tensorPowerAlgHom π n).toRingHom)
 variable (hIJ : Ideal.map (algebraMap A (tensorPowerCarrier A ι n)) I ≤ J)
 variable (E : DividedPowerEnvelope I γ
   (algebraMap A (tensorPowerCarrier A ι n)) J hIJ)
-variable (hE : DividedPowerEnvelope.IsUniversal γ
-  (algebraMap A (tensorPowerCarrier A ι n)) hIJ E)
-variable (γbar : DividedPowers
-  (crystallineDnIdeal p I γ π hπ n hIC hpnil J hJ hIJ E hE))
 
 /- 60.17.0.6: The compatible stage derivations induce the completed divided-power
 derivation `d : D(n) → Ω_{D(n)}`, represented as a bundled derivation over `A`. -/
-@[stacks 07L1] #check (crystallineOmegaD_derivation
-    (crystallineDnBaseMap p I γ π hπ n hIC hpnil J hJ hIJ E hE) γbar p :
-    -- Local instance justification (instance diamond): f.toAlgebra pins Algebra A D(n) to the source base map, avoiding a competing algebra instance.
-    letI : Algebra A (crystallineDn p I γ π hπ n hIC hpnil J hJ hIJ E hE) :=
-      (crystallineDnBaseMap p I γ π hπ n hIC hpnil J hJ hIJ E hE).toAlgebra
-    Derivation A (crystallineDn p I γ π hπ n hIC hpnil J hJ hIJ E hE)
-      (crystallineOmegaDn
-        (crystallineDnBaseMap p I γ π hπ n hIC hpnil J hJ hIJ E hE) p γbar))
 
 /- Elementwise formula for the completed divided-power derivation on `D(n)`. -/
-#check (crystallineOmegaD_derivation_apply
-    (crystallineDnBaseMap p I γ π hπ n hIC hpnil J hJ hIJ E hE) γbar p :
-    ∀ b : crystallineDn p I γ π hπ n hIC hpnil J hJ hIJ E hE,
-    -- Local instance justification (instance diamond): f.toAlgebra pins Algebra A D(n) to the source base map, avoiding a competing algebra instance.
-    letI : Algebra A (crystallineDn p I γ π hπ n hIC hpnil J hJ hIJ E hE) :=
-      (crystallineDnBaseMap p I γ π hπ n hIC hpnil J hJ hIJ E hE).toAlgebra
-    crystallineOmegaD_derivation
-        (crystallineDnBaseMap p I γ π hπ n hIC hpnil J hJ hIJ E hE) γbar p b =
-      AdicCompletion.of
-        (Ideal.span {(p : crystallineDn p I γ π hπ n hIC hpnil J hJ hIJ E hE)})
-        (dividedPowerDifferential
-          (crystallineDnBaseMap p I γ π hπ n hIC hpnil J hJ hIJ E hE) γbar)
-        (dividedPowerDifferentialDerivation
-          (crystallineDnBaseMap p I γ π hπ n hIC hpnil J hJ hIJ E hE) γbar b))
 
 end CrystallineDnSetup

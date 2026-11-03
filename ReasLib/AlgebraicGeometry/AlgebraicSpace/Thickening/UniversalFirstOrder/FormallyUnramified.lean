@@ -24,12 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder
 
-/-- If `i : Z ⟶ Z'` is a universal first-order thickening over `X` via
-`f : Z' ⟶ X` and `i ≫ f` is formally unramified, then `f` is formally
-unramified. -/
-theorem formallyUnramified {S : Scheme.{u}} {X Z Z' : AlgebraicSpace S}
-    (i : Z ⟶ Z') (f : Z' ⟶ X) [IsUniversalFirstOrder i f]
-    [FormallyUnramified (i ≫ f)] : FormallyUnramified f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder

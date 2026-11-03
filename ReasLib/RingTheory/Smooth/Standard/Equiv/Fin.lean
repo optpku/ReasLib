@@ -31,43 +31,11 @@ namespace Presentation.IsElementaryStandard
 
 variable {n m : ℕ}
 
-/-- A `Fin`-indexed elementary-standard presentation transports along an
-algebra equivalence. -/
-@[stacks 07C7 "elementary standard presentations under algebra equivalence"]
-theorem of_algEquiv
-    {P : Presentation R A (Fin n) (Fin m)} {a : A}
-    (h : P.IsElementaryStandard a) (e : A ≃ₐ[R] B) :
-    (P.ofAlgEquiv e).IsElementaryStandard (e a) := sorry
-
-/-- The `Fin`-indexed elementary-standard predicate is invariant under
-transport along an algebra equivalence. -/
-theorem iff_of_algEquiv
-    {P : Presentation R A (Fin n) (Fin m)} {a : A}
-    (e : A ≃ₐ[R] B) :
-    P.IsElementaryStandard a ↔
-      (P.ofAlgEquiv e).IsElementaryStandard (e a) := sorry
-
 end Presentation.IsElementaryStandard
 
 namespace Presentation.IsStrictlyStandard
 
 variable {n m : ℕ}
-
-/-- A `Fin`-indexed strictly-standard presentation transports along an
-algebra equivalence. -/
-@[stacks 07C7 "strictly standard presentations under algebra equivalence"]
-theorem of_algEquiv
-    {P : Presentation R A (Fin n) (Fin m)} {a : A}
-    (h : P.IsStrictlyStandard a) (e : A ≃ₐ[R] B) :
-    (P.ofAlgEquiv e).IsStrictlyStandard (e a) := sorry
-
-/-- The `Fin`-indexed strictly-standard predicate is invariant under
-transport along an algebra equivalence. -/
-theorem iff_of_algEquiv
-    {P : Presentation R A (Fin n) (Fin m)} {a : A}
-    (e : A ≃ₐ[R] B) :
-    P.IsStrictlyStandard a ↔
-      (P.ofAlgEquiv e).IsStrictlyStandard (e a) := sorry
 
 end Presentation.IsStrictlyStandard
 

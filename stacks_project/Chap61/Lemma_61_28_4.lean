@@ -36,11 +36,9 @@ variable [∀ {Y : Scheme.{u}} (U : Y.ProEt),
   HasWeakSheafify ((topology Y).over U) (ModuleCat.{w} Λ)]
 
 variable (I : Ideal Λ) (F : Sheaf (topology X) (ModuleCat.{w} Λ))
-variable [ConnectedSpace X] [IsLisse I F]
+variable [ConnectedSpace X] 
 
 /- Lemma 61.28.4: if `X` is a connected scheme, `Λ` is Noetherian, and `I ⊆ Λ` is an
 ideal, then every lisse constructible `Λ`-sheaf on `X_proétale` is adic lisse. -/
-@[stacks 09BW] #check (AlgebraicGeometry.Scheme.ProEt.instIsAdicLisse_of_isLisse I F :
-  IsAdicLisse I F)
 
 end AlgebraicGeometry.Scheme.ProEt

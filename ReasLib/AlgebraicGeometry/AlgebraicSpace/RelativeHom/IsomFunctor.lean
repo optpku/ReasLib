@@ -29,33 +29,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.RelativeHom
 
 variable {S : Scheme.{u}} {Y B X : AlgebraicSpace S}
 
-/-- Restriction of an isomorphism `Y_T ⟶ X_T` over `T` along a morphism of
-schemes over `B` remains an isomorphism. -/
-theorem restrict_isIso (y : Y ⟶ B) (x : X ⟶ B) {σ τ : SchemeOver B}
-    (h : τ ⟶ σ) {b : BaseChangeMorphism y x σ.hom} (hb : IsIso b) :
-    IsIso (restrict y x h b) := sorry
-
-/-- The subfunctor of `Mor_B(Y, X)` whose value on a scheme `T` over `B` is the
-set of isomorphisms `Y_T ⟶ X_T` over `T`. -/
-def isomSubfunctor (y : Y ⟶ B) (x : X ⟶ B) : Subfunctor (mor y x) where
-  obj _ := {b | IsIso b}
-  map h _ hb := restrict_isIso y x h.unop hb
-
-/-- The Type-valued functor `Isom_B(Y, X)` associated to the isomorphism
-subfunctor of `Mor_B(Y, X)`. -/
-def isom (y : Y ⟶ B) (x : X ⟶ B) : (SchemeOver B)ᵒᵖ ⥤ Type (u + 1) :=
-  (isomSubfunctor y x).toFunctor
-
-/-- Membership in the Isom subfunctor is invertibility of the corresponding
-relative morphism over the test scheme. -/
-theorem mem_isomSubfunctor (y : Y ⟶ B) (x : X ⟶ B) {σ : SchemeOver B}
-    (b : (mor y x).obj (op σ)) :
-    b ∈ (isomSubfunctor y x).obj (op σ) ↔ IsIso b := sorry
-
-/-- An invertible relative morphism determines a section of `Isom_B(Y, X)`. -/
-def isomMk (y : Y ⟶ B) (x : X ⟶ B) {σ : SchemeOver B}
-    (b : BaseChangeMorphism y x σ.hom) [IsIso b] :
-    (isom y x).obj (op σ) :=
-  ⟨b, ‹IsIso b›⟩
-
 end AlgebraicGeometry.AlgebraicSpace.RelativeHom

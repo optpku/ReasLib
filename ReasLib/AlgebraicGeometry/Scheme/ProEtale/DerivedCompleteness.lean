@@ -30,25 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.ProEt
 
-/-- Every derived abelian sheaf on the small pro-étale site is a homotopy limit
-of its lower-truncation tower `n ↦ τ≥(-n) K`. -/
-theorem isHomotopyLimit_lowerTruncationTower
-    (X : Scheme.{u}) [HasSheafify (topology X) AddCommGrpCat.{u}]
-    (K : DerivedCategory (Sheaf (topology X) AddCommGrpCat.{u})) :
-    HomotopyLimit.IsOf (tower K) K := sorry
-
-/-- Derived global sections of an abelian sheaf complex on the small pro-étale
-site are a homotopy limit of the derived global sections of its lower truncations. -/
-theorem globalSectionsDerived_isHomotopyLimit_lowerTruncationTower
-    (X : Scheme.{u})
-    [HasSheafify (topology X) AddCommGrpCat.{u}]
-    [IsGrothendieckAbelian (Sheaf (topology X) AddCommGrpCat.{u})]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (siteAbelianSectionsFunctor (topology X) (globalProEt X)))
-      (HomologicalComplex.quasiIso (Sheaf (topology X) AddCommGrpCat.{u}) (up ℤ))]
-    (K : DerivedCategory (Sheaf (topology X) AddCommGrpCat.{u})) :
-    HomotopyLimit.IsOf (tower K ⋙ globalSectionsDerived X)
-      ((globalSectionsDerived X).obj K) := sorry
-
 end AlgebraicGeometry.Scheme.ProEt

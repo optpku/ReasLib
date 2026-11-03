@@ -27,10 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Etale.SmallToBig
 
-/-- Relocalization of the identity morphism sends a scheme étale over `X` to the
-same object of `Over X`. -/
-theorem relocalizationFunctor_obj {S : Scheme.{u}} (X : AlgebraicSpace S)
-    (U : smallEtaleSite X) :
-    (relocalizationFunctor (𝟙 X)).obj U = Over.mk U.hom := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Etale.SmallToBig

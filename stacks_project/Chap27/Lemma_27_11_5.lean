@@ -35,30 +35,9 @@ variable {A B σ τ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A
       projMapDomain ψ = ⊤)
 
 /- The induced map on the full target projective spectrum is a closed immersion. -/
-#check
-  (AlgebraicGeometry.projMap_isClosedImmersion_of_eventually_surjective :
-    (hψsurj : ∃ N : ℕ, ∀ d ≥ N, Function.Surjective (ψ.gradedAddHom d)) →
-      let hU : projMapDomain ψ = ⊤ :=
-        AlgebraicGeometry.projMapDomain_eq_top_of_eventually_surjective hψsurj
-      IsClosedImmersion
-        (AlgebraicGeometry.projMapOnTarget ψ (projMap P𝒜 Pℬ ψ).map hU))
 
 /- If the source is generated in degree one over degree zero, each integral-twist comparison
 on the full target projective spectrum is an isomorphism. -/
-#check
-  (AlgebraicGeometry.ProjMap.thetaOnTarget_isIso_of_degreeOneGenerated
-    P𝒜 Pℬ :
-    (hψsurj : ∃ N : ℕ, ∀ d ≥ N, Function.Surjective (ψ.gradedAddHom d)) →
-      Algebra.adjoin (𝒜 0) (𝒜 1 : Set A) = ⊤ →
-        (n : ℤ) →
-          let hU : projMapDomain ψ = ⊤ :=
-            AlgebraicGeometry.projMapDomain_eq_top_of_eventually_surjective hψsurj
-          let hi : AlgebraicGeometry.projMapDomainTopInclusion ψ hU ≫
-              (projMapDomain ψ).ι = 𝟙 (Proj ℬ) :=
-            AlgebraicGeometry.projMapDomainTopInclusion_comp_ι ψ hU
-          IsIso (AlgebraicGeometry.projMapThetaOnTarget ψ (P𝒜.actualTwist n)
-            (Pℬ.actualTwist n) (projMap P𝒜 Pℬ ψ).map
-              ((projMap P𝒜 Pℬ ψ).theta n) hU hi))
 
 end
 

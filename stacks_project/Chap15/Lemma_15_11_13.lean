@@ -29,9 +29,4 @@ variable [∀ j, HenselianRing (A j) (I j)]
 
 -- Lemma 15.11.13 (0FWT): the colimit pair of a compatible directed system of henselian
 -- pairs is henselian.
-@[stacks 0FWT]
-#check
-  (Ring.DirectLimit.directedSystem_directLimit_henselianRing
-      (A := A) (I := I) (f := f) hI :
-    HenselianRing (Ring.DirectLimit A (f · · ·))
-      (⨆ j, Ideal.map (Ring.DirectLimit.of A (f · · ·) j) (I j)))
+

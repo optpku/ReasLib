@@ -30,15 +30,4 @@ universe u
 along the associated vector bundle `Spec(Sym E) → X` of a finite locally free
 module of rank `r` is an isomorphism from `CH_k(X)` to `CH_{k+r}(Spec(Sym E))`
 for every integer `k`. -/
-@[stacks 0ERW]
-#check (AlgebraicGeometry.AlgebraicSpace.ChowGroup.flatPullback_linearSpace_bijective :
-  ∀ {S : Scheme.{u}}
-    {B X : AlgebraicSpace S} [UniversallyCatenary B] [IsQuasiSeparated B]
-    (pX : X ⟶ B) [QuasiSeparated pX] [LocallyOfFiniteType pX]
-    (δ : Points B → ℤ) [IsDimensionFunction δ]
-    (E : X.Modules) (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank r E]
-    (k : ℤ),
-    Function.Bijective
-      (AlgebraicGeometry.AlgebraicSpace.ChowGroup.flatPullback pX
-        (Modules.linearSpaceπ E ≫ pX) δ (Modules.linearSpaceπ E) r rfl k))
 

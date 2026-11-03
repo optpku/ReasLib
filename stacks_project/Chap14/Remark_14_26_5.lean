@@ -51,11 +51,6 @@ category and its canonical functor. -/
   SimplicialObject C ⥤ SimplicialObject.HomotopyCategory C)
 
 /- Equality in the quotient is exactly simplicial homotopy. -/
-@[stacks 08RJ "Remark 14.26.5: quotient equality"]
-#check (SimplicialObject.HomotopyCategory.quotient.map_eq_iff a a' :
-  (SimplicialObject.HomotopyCategory.quotient C).map a =
-      (SimplicialObject.HomotopyCategory.quotient C).map a' ↔
-    SimplicialObject.Homotopic a a')
 
 /- The canonical quotient is surjective on morphisms and essentially surjective on objects. -/
 @[stacks 08RJ "Remark 14.26.5: quotient surjectivity"]

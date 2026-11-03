@@ -16,19 +16,9 @@ namespace AlgebraicGeometry
 
 namespace GoldenIntegerQuasiSection
 
-/-- The localized affine line over `ℤ` admits a quasi-section given by the golden-integer
-finite surjective cover. -/
-theorem hasQuasiSection_ambientToSpecInt :
-    HasQuasiSection GoldenIntegerQuasiSection.ambientToSpecInt := sorry
-
 end GoldenIntegerQuasiSection
 
 namespace FpTAwayAffineLine
-
-/-- The specified principal open of the affine line over `Polynomial (ZMod p)` admits a
-quasi-section. -/
-theorem hasQuasiSection_toBase (p : ℕ) [Fact p.Prime] :
-    HasQuasiSection (FpTAwayAffineLine.toBase p) := sorry
 
 end FpTAwayAffineLine
 

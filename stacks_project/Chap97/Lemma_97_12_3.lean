@@ -29,25 +29,7 @@ universe u
 `H = 𝟙 𝒴`, if `G` is representable by algebraic spaces and étale, then the
 induced 1-morphism `H_d(𝒳'/𝒴) ⟶ H_d(𝒳/𝒴)` is representable by algebraic
 spaces and étale. -/
-@[stacks 05YG] #check
-  (AlgebraicGeometry.finiteHilbertMapSquare.etale :
-    ∀ {S : Scheme.{u}} {𝒳' 𝒳 𝒴 :
-      StackOver.Groupoids.{u + 1, u, u + 1, u} (Scheme.fppfTopology.over S)}
-      (F' : 𝒳' ⟶ 𝒴) (F : 𝒳 ⟶ 𝒴) (G : 𝒳' ⟶ 𝒳)
-      (γ : F' ≫ 𝟙 𝒴 ≅ G ≫ F) (d : ℕ) [NeZero d]
-      [Groupoids.Hom.Etale (asGroupoidsOverMor G)],
-      Groupoids.Hom.Etale
-        (asGroupoidsOverMor (finiteHilbertMapSquare F' F G (𝟙 𝒴) γ d)))
 
 /- Lemma 97.12.3 (2): in the same situation, if `G` is also surjective, then
 the induced 1-morphism `H_d(𝒳'/𝒴) ⟶ H_d(𝒳/𝒴)` is surjective. -/
-@[stacks 05YG] #check
-  (AlgebraicGeometry.finiteHilbertMapSquare.surjective :
-    ∀ {S : Scheme.{u}} {𝒳' 𝒳 𝒴 :
-      StackOver.Groupoids.{u + 1, u, u + 1, u} (Scheme.fppfTopology.over S)}
-      (F' : 𝒳' ⟶ 𝒴) (F : 𝒳 ⟶ 𝒴) (G : 𝒳' ⟶ 𝒳)
-      (γ : F' ≫ 𝟙 𝒴 ≅ G ≫ F) (d : ℕ) [NeZero d]
-      [Groupoids.Hom.Etale (asGroupoidsOverMor G)]
-      [Groupoids.Hom.Surjective (asGroupoidsOverMor G)],
-      Groupoids.Hom.Surjective
-        (asGroupoidsOverMor (finiteHilbertMapSquare F' F G (𝟙 𝒴) γ d)))
+

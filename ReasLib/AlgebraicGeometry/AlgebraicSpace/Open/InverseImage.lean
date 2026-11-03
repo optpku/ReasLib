@@ -186,13 +186,6 @@ theorem openInverseImageMap_to {S : Scheme.{u}} {X Y Z V : AlgebraicSpace S}
       rw [Category.assoc, w]
       exact openInverseImage_condition f ι)
 
-/-- A morphism into `Y` that realises a fibre product with an open immersion into
-`X` is an open immersion. -/
-theorem IsOpenImmersion.of_isPullback {S : Scheme.{u}} {X Y U P : AlgebraicSpace S}
-    {f : Y ⟶ X} {ι : U ⟶ X} {pY : P ⟶ Y} {pU : P ⟶ U} [IsOpenImmersion ι]
-    (h : IsPullback pY pU f ι) : IsOpenImmersion pY :=
-  sorry
-
 /-- The inverse-image projection `openInverseImageι φ ι` is an open immersion. -/
 instance instIsOpenImmersion_openInverseImageι {S : Scheme.{u}}
     {X Y U : AlgebraicSpace S} (φ : Y ⟶ X) (ι : U ⟶ X) [IsOpenImmersion ι] :

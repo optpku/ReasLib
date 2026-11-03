@@ -32,10 +32,4 @@ namespace AlgebraicGeometry.SchemeOverField.Normalization
 
 variable {k : Type u} [Field k]
 
-/-- The normalization of a locally algebraic scheme over a field is locally
-Noetherian. -/
-instance instIsLocallyNoetherian
-    (X : SchemeOverField k) [LocallyAlgebraic X] :
-    IsLocallyNoetherian X.left.normalization := sorry
-
 end AlgebraicGeometry.SchemeOverField.Normalization

@@ -22,8 +22,3 @@ import StacksCheckRecall
 @[stacks 05GM "Definition 15.15.1"]
 #check @IsAutoAssociatedRing
 
-@[stacks 05GM "auto-associated ring criterion"]
-#check @isAutoAssociatedRing_iff
-
-@[stacks 05GM "torsion ideal of definition"]
-#check @IsAutoAssociatedRing.exists_torsionOf_isIdealOfDefinition

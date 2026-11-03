@@ -33,14 +33,6 @@ universe u
         AlgebraicGeometry.Scheme.Hom.DottedTangentArrow f x)
 
 /- Exercise 111.35.5 -/
-@[stacks 029H] #check (AlgebraicGeometry.Scheme.Hom.tangentAdd_eq_add :
-  ∀ {X S : Scheme.{u}} {f : X ⟶ S} {x : X}
-    (θ₁ θ₂ : AlgebraicGeometry.Scheme.Hom.DottedTangentArrow f x),
-    AlgebraicGeometry.Scheme.Hom.tangentAdd θ₁ θ₂ = θ₁ + θ₂)
 
 /- Exercise 111.35.5 -/
-@[stacks 029H] #check (AlgebraicGeometry.Scheme.Hom.tangentSmul_eq_smul :
-  ∀ {X S : Scheme.{u}} {f : X ⟶ S} {x : X}
-    (c : X.residueField x)
-    (θ : AlgebraicGeometry.Scheme.Hom.DottedTangentArrow f x),
-    AlgebraicGeometry.Scheme.Hom.tangentSmul c θ = c • θ)
+

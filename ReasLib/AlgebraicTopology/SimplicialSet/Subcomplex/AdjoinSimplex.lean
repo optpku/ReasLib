@@ -35,20 +35,6 @@ variable {V : SSet.{u}} {U : V.Subcomplex} (x : U.N)
 def boundaryMap (hboundary : x.boundaryRangeLE) : ∂Δ[x.dim].toSSet ⟶ U.toSSet :=
   U.lift (∂Δ[x.dim].ι ≫ yonedaEquiv.symm x.simplex) hboundary
 
-/-- Composing the boundary map with the subcomplex inclusion recovers the classified boundary. -/
-@[reassoc, stacks 018R, stacks 018S "boundary-map compatibility for a simplex attachment"]
-theorem boundaryMap.comp (hboundary : x.boundaryRangeLE) :
-    x.boundaryMap hboundary ≫ U.ι =
-      ∂Δ[x.dim].ι ≫ yonedaEquiv.symm x.simplex := sorry
-
-/-- Lemma 14.21.7 (018R): adjoining one missing nondegenerate simplex whose boundary lies in the
-old subcomplex gives the canonical simplex-boundary pushout square. -/
-@[stacks 018R "single-simplex attachment pushout"]
-theorem boundaryMap.isPushout (hboundary : x.boundaryRangeLE)
-    (hgen : U ⊔ Subcomplex.ofSimplex x.simplex = ⊤) :
-    IsPushout ∂Δ[x.dim].ι (x.boundaryMap hboundary)
-      (yonedaEquiv.symm x.simplex) U.ι := sorry
-
 end SSet.Subcomplex.N
 
 namespace SSet.Subcomplex.singleSimplex
@@ -70,40 +56,6 @@ structure Degreewise (U : V.Subcomplex) (n : ℕ) (x : V _⦋n⦌) : Prop where
     z ∉ U.obj _ → z ∈ V.degenerate j
 
 namespace Degreewise
-
-/-- The four defining conditions of a degreewise single-simplex extension. -/
-@[stacks 018R "specification of the degreewise single-simplex conditions"]
-theorem spec {n : ℕ} {x : V _⦋n⦌} (h : Degreewise U n x) :
-    x ∉ U.obj _ ∧
-      (∀ i, i < n → U.obj (op ⦋i⦌) = Set.univ) ∧
-      U.obj (op ⦋n⦌) ∪ {x} = Set.univ ∧
-      ∀ {j}, n < j → ∀ z : V _⦋j⦌,
-        z ∉ U.obj _ → z ∈ V.degenerate j := sorry
-
-/-- The distinguished simplex in a degreewise single-simplex extension is nondegenerate. -/
-@[stacks 018R "the adjoined simplex is nondegenerate"]
-theorem nonDegenerate {n : ℕ} {x : V _⦋n⦌} (h : Degreewise U n x) :
-    x ∈ V.nonDegenerate n := sorry
-
-/-- The explicit missing nondegenerate simplex determined by the degreewise conditions. -/
-@[stacks 018R "missing nondegenerate simplex from degreewise conditions"]
-def simplex {n : ℕ} {x : V _⦋n⦌} (h : Degreewise U n x) : U.N :=
-  N.mk x h.nonDegenerate h.notMem
-
-/-- The simplex underlying the explicit missing-simplex datum is the specified simplex `x`. -/
-@[simp, stacks 018R "underlying simplex of the degreewise missing-simplex datum"]
-theorem simplex_eq {n : ℕ} {x : V _⦋n⦌} (h : Degreewise U n x) :
-    h.simplex.simplex = x := sorry
-
-/-- The boundary of the distinguished simplex is contained in the old subcomplex. -/
-@[stacks 018R "boundary condition from degreewise single-simplex data"]
-theorem boundary {n : ℕ} {x : V _⦋n⦌} (h : Degreewise U n x) :
-    h.simplex.boundaryRangeLE := sorry
-
-/-- Adjoining the distinguished simplex to the old subcomplex gives the whole simplicial set. -/
-@[stacks 018R "generation by the degreewise distinguished simplex"]
-theorem adjoin_eq_top {n : ℕ} {x : V _⦋n⦌} (h : Degreewise U n x) :
-    U ⊔ Subcomplex.ofSimplex h.simplex.simplex = ⊤ := sorry
 
 end Degreewise
 
@@ -135,21 +87,6 @@ def adjoin (x : U.N) (boundary : x.boundaryRangeLE) :
     Attachment U (U ⊔ Subcomplex.ofSimplex x.simplex) :=
   ofSimplex x boundary rfl
 
-/-- The defining boundary and join conditions of a single-simplex attachment. -/
-@[stacks 018S "specification of a single-simplex attachment"]
-theorem spec (A : Attachment U W) :
-    A.simplex.boundaryRangeLE ∧
-      U ⊔ Subcomplex.ofSimplex A.simplex.simplex = W := sorry
-
-/-- The source subcomplex of an attachment is contained in its target. -/
-@[stacks 018S "source inclusion of a single-simplex attachment"]
-theorem sourceLE (A : Attachment U W) : U ≤ W := sorry
-
-/-- The simplex subcomplex of an attachment is contained in its target. -/
-@[stacks 018S "attached simplex inclusion"]
-theorem simplexLE (A : Attachment U W) :
-    Subcomplex.ofSimplex A.simplex.simplex ≤ W := sorry
-
 /-- The canonical boundary map of a single-simplex attachment. -/
 @[stacks 018S "boundary map of a single-simplex attachment"]
 def boundaryMap (A : Attachment U W) :
@@ -167,36 +104,9 @@ def simplexMap (A : Attachment U W) : Δ[A.simplex.dim] ⟶ W.toSSet :=
   Subcomplex.toOfSimplex A.simplex.simplex ≫
     Subcomplex.homOfLE (le_sup_right.trans A.adjoin_eq.le)
 
-/-- The boundary square associated to an attachment commutes. -/
-@[reassoc, stacks 018R, stacks 018S "boundary square of a single-simplex attachment"]
-theorem boundaryMap_comp (A : Attachment U W) :
-    ∂Δ[A.simplex.dim].ι ≫ A.simplexMap =
-      A.boundaryMap ≫ A.sourceMap := sorry
-
-/-- A single-simplex attachment is the pushout of its boundary inclusion. -/
-@[stacks 018R "single-simplex attachment pushout with specified target"]
-theorem isPushout (A : Attachment U W) :
-    IsPushout ∂Δ[A.simplex.dim].ι A.boundaryMap
-      A.simplexMap A.sourceMap := sorry
-
 end Attachment
 
 namespace Degreewise
-
-/-- The explicit canonical attachment to the full subcomplex determined by the degreewise
-single-simplex conditions. -/
-@[stacks 018R "attachment from degreewise single-simplex conditions"]
-def attachment {n : ℕ} {x : V _⦋n⦌} (h : Degreewise U n x) : Attachment U ⊤ where
-  simplex := h.simplex
-  boundary := h.boundary
-  adjoin_eq := h.adjoin_eq_top
-
-/-- Lemma 14.21.7 (018R): the degreewise single-simplex conditions exhibit `V` as the pushout of
-the boundary inclusion along the map classifying `x`. -/
-@[stacks 018R]
-theorem isPushout {n : ℕ} {x : V _⦋n⦌} (h : Degreewise U n x) :
-    IsPushout ∂Δ[n].ι (h.simplex.boundaryMap h.boundary)
-      (yonedaEquiv.symm x) U.ι := sorry
 
 end Degreewise
 

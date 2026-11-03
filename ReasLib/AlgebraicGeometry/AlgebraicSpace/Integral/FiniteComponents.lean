@@ -23,9 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An integral algebraic space has finitely many irreducible components. -/
-instance instHasFiniteIrreducibleComponents_of_isIntegral {S : Scheme.{u}}
-    (X : AlgebraicSpace S) [IsIntegral X] : HasFiniteIrreducibleComponents X :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

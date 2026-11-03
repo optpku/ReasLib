@@ -42,11 +42,5 @@ transformations induce injective maps on colimits. -/
 /- Lemma 4.19.7 (2): the analogous assertion is false for diagrams of abelian groups: there is
 an index category with commuting span cocones and an objectwise injective natural transformation
 whose induced map on colimits is not injective. -/
-@[stacks 09WT "counterexample for abelian-group-valued colimits"]
-#check (AddCommGrpCat.colim.exists_map_not_injective :
-  ∃ (J : Type) (_ : Category J) (_ : HasSpanCocones J)
-    (M N : J ⥤ AddCommGrpCat) (alpha : M ⟶ N),
-      (∀ j : J, Function.Injective (alpha.app j)) ∧
-        ¬ Function.Injective (colim.map alpha))
 
 end CategoryTheory.Limits

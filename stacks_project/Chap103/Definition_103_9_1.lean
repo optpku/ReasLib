@@ -19,8 +19,4 @@ universe u
 `𝒪_X`-modules `F` is parasitic if `F(x) = 0` for any object `x` of `X`
 which lies over a scheme `U` such that the corresponding morphism
 `x : U ⟶ X` is flat. -/
-@[stacks 0773] #check (AlgebraicGeometry.GroupoidsOver.IsParasitic :
-  {S : AlgebraicGeometry.Scheme.{u}} →
-  {X : AlgebraicGeometry.GroupoidsOver S} →
-  [AlgebraicGeometry.AlgebraicStack X] →
-  PresheafOfModules.{u} (AlgebraicGeometry.GroupoidsOver.structureSheaf X).obj → Prop)
+

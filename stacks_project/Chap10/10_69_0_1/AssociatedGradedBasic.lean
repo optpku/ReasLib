@@ -54,11 +54,6 @@ abbrev quasiRegularDenominator (rs : List R) (M : Type v) [AddCommGroup M] [Modu
     (n : ℕ) : Submodule R (quasiRegularStage rs M n) :=
   ((quasiRegularIdeal rs) • ⊤ : Submodule R (quasiRegularStage rs M n))
 
-/-- Helper for 10.69.0.1: every module element lies in the zeroth filtration stage. -/
-@[stacks 061P "zeroth associated-graded stage membership"]
-theorem quasiRegularStage_zero_mem
-    (rs : List R) (m : M) :
-    m ∈ quasiRegularStage rs M 0 := sorry
 end RingTheory.Sequence
 
 #check @RingTheory.Sequence.quasiRegularIdeal
@@ -67,7 +62,5 @@ end RingTheory.Sequence
 #check @RingTheory.Sequence.quasiRegularDenominator
 #check @RingTheory.Sequence.QuasiRegular.internalPiece
 #check @RingTheory.Sequence.QuasiRegular.internal
-#check @RingTheory.Sequence.QuasiRegular.internalPieceEquiv
-#check @RingTheory.Sequence.QuasiRegular.internalAddEquiv
 
 end

@@ -22,7 +22,4 @@ over `B`. Let `f : X ⟶ Y` be a `G`-equivariant morphism between algebraic spac
 `(F, α) ↦ (f* F, (1_G × f)* α)` defines a functor from the category of quasi-coherent
 `G`-equivariant sheaves on `Y` to the category of quasi-coherent `G`-equivariant sheaves
 on `X`. -/
-@[stacks 043U] #check
-  (AlgebraicGeometry.AlgebraicSpace.QCoh.Equivariant.pullback G f :
-    AlgebraicGeometry.AlgebraicSpace.QCoh.Equivariant G Y ⥤
-      AlgebraicGeometry.AlgebraicSpace.QCoh.Equivariant G X)
+

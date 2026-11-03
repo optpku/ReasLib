@@ -32,27 +32,6 @@ variable [∀ {A B : Scheme.{u}} (h : A ⟶ B),
 variable [∀ Z : Scheme.{u},
     HasDerivedCategory.{w} (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u})]
 
-/-- The unit of the bounded-below derived adjunction `p⁻¹ ⊣ Rp_*` on `D⁺` of abelian
-small-étale sheaves. -/
-noncomputable def etaleDerivedAdjunctionUnit {Z X : Scheme.{u}} (p : Z ⟶ X)
-    [(abelianPushforwardAlong p).toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u}))]
-    (E : DerivedCategory.Plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})) :
-    E ⟶ (etaleDerivedPushforward p).obj ((etaleDerivedInverseImage p).obj E) :=
-  (adjunction (etalePullbackExact p) (abelianPushforwardAlong p)
-      ((smallEtalePullback p).sheafAdjunctionContinuous AddCommGrpCat.{u}
-        X.smallEtaleTopology Z.smallEtaleTopology)).unit.app E
-
-/-- `etaleDerivedAdjunctionUnit` is the component of the bounded-below derived adjunction unit. -/
-theorem etaleDerivedAdjunctionUnit_eq {Z X : Scheme.{u}} (p : Z ⟶ X)
-    [(abelianPushforwardAlong p).toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u}))]
-    (E : DerivedCategory.Plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})) :
-    etaleDerivedAdjunctionUnit p E =
-      (adjunction (etalePullbackExact p) (abelianPushforwardAlong p)
-          ((smallEtalePullback p).sheafAdjunctionContinuous AddCommGrpCat.{u}
-            X.smallEtaleTopology Z.smallEtaleTopology)).unit.app E := rfl
-
 end AlgebraicGeometry.Scheme.Etale
 
 end

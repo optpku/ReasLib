@@ -33,16 +33,4 @@ variable {C : Type uC} [Category.{vC} C] [MonoidalCategory C]
 variable {D : Type uD} [Category.{vD} D] [MonoidalCategory D]
 variable {F G : C ⥤ D} [F.LaxMonoidal] [G.LaxMonoidal]
 
-/-- The tensor component of a monoidal natural transformation, written as a
-commuting square.  This is the reusable form of the equality
-`μ F X Y ≫ τ.app (X ⊗ Y) = (τ.app X ⊗ₘ τ.app Y) ≫ μ G X Y`.
--/
-@[stacks 0FKV "tensor square of a monoidal natural transformation"]
-theorem tensorCommSq (τ : F ⟶ G) [IsMonoidal τ] (X Y : C) :
-    CommSq
-      (Functor.LaxMonoidal.μ F X Y)
-      (τ.app X ⊗ₘ τ.app Y)
-      (τ.app (X ⊗ Y))
-      (Functor.LaxMonoidal.μ G X Y) := sorry
-
 end CategoryTheory.NatTrans.IsMonoidal

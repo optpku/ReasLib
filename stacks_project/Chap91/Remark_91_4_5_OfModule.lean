@@ -25,13 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace.IsFirstOrderThickening
 
-#check (ofModuleSpace : ∀ {X : RingedSpace.{u}}, X.Modules → RingedSpace.{u})
-#check (inclusion : ∀ {X : RingedSpace.{u}} (M : X.Modules),
-  X ⟶ ofModuleSpace M)
-#check (retraction : ∀ {X : RingedSpace.{u}} (M : X.Modules),
-  ofModuleSpace M ⟶ X)
-#check (ofModule : ∀ {X : RingedSpace.{u}} (M : X.Modules), Trivialized X)
-#check (ofModuleMap : ∀ {X : RingedSpace.{u}} {M N : X.Modules},
-  (N ⟶ M) → Trivialized.Hom (ofModule M) (ofModule N))
-
 end AlgebraicGeometry.RingedSpace.IsFirstOrderThickening

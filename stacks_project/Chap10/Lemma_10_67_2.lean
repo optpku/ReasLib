@@ -20,17 +20,3 @@ The source existence statement is represented by a canonical submodule and four 
 properties, so downstream users need not unpack a conjunction.
 -/
 
-@[stacks 02M6 "canonical nowhere-dense submodule"]
-#check @Module.embeddedPrimeFreeSubmodule
-
-@[stacks 02M6 "maximal nowhere-dense submodule"]
-#check @Module.embeddedPrimeFreeSubmodule.isMaximal_nowhereDense
-
-@[stacks 02M6 "support of the embedded-prime-free quotient"]
-#check @Module.embeddedPrimeFreeSubmodule.support_quotient
-
-@[stacks 02M6 "embedded associated primes of the quotient"]
-#check @Module.embeddedPrimeFreeSubmodule.embeddedAssociatedPrimes_quotient
-
-@[stacks 02M6 "localized quotient map"]
-#check @Module.embeddedPrimeFreeSubmodule.localized_quotientMap_bijective

@@ -27,11 +27,4 @@ namespace IsCompleteLocalRing
 
 variable {R : Type u} [CommRing R] [IsCompleteLocalRing R]
 
-/-- A complete local ring is henselian for its canonical local-ring structure.
-
-This is the `maximalIdeal` specialization of Mathlib's
-`IsAdicComplete.henselianRing` instance. -/
-@[stacks 04GM "complete local rings are henselian"]
-instance henselianLocalRing : HenselianLocalRing R := sorry
-
 end IsCompleteLocalRing

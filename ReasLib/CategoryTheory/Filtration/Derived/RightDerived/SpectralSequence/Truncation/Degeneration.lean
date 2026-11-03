@@ -38,33 +38,7 @@ variable (F : A ⥤ B) [F.Additive] [F.PreservesMonomorphisms]
 
 namespace Realization
 
-/-- A bounded truncation realization with acyclic cohomology objects identifies its abutment
-cohomology with the degree-zero right-derived functor of the corresponding cohomology object. -/
-@[stacks 012U "single-column degeneration of a truncation realization"]
-theorem cohomology_isomorphic_rightDerived_zero_of_vanishes
-    {K : DerivedCategory A} (S : Realization F K)
-    (hK : DerivedCategory.IsBoundedBelow K)
-    (hvanish : ∀ j : ℤ,
-      Functor.RightDerived.Vanishes.aboveZero F
-        ((DerivedCategory.homologyFunctor A j).obj K)) (q : ℤ) :
-    IsIsomorphic
-      ((Functor.RightDerived.Homotopy.cohomologyFunctor F q).obj K)
-      ((F.rightDerived 0).obj ((DerivedCategory.homologyFunctor A q).obj K)) := sorry
-
 end Realization
-
-/-- A bounded-below derived object whose cohomology objects are right-acyclic has hypercohomology
-given by the degree-zero right-derived functor of each cohomology object. -/
-@[stacks 012U "bounded-below right-derived single-column degeneration"]
-theorem cohomology_isomorphic_rightDerived_zero_of_vanishes
-    [IsGrothendieckAbelian.{wA} A]
-    {K : DerivedCategory A} (hK : DerivedCategory.IsBoundedBelow K)
-    (hvanish : ∀ j : ℤ,
-      Functor.RightDerived.Vanishes.aboveZero F
-        ((DerivedCategory.homologyFunctor A j).obj K)) (q : ℤ) :
-    IsIsomorphic
-      ((Functor.RightDerived.Homotopy.cohomologyFunctor F q).obj K)
-      ((F.rightDerived 0).obj ((DerivedCategory.homologyFunctor A q).obj K)) := sorry
 
 end CategoryTheory.FilteredComplex.RightDerived.SpectralSequence.Truncation
 

@@ -21,8 +21,6 @@ variable [K.HasTotal (up ℤ)]
 
 /- Remark 12.18.5 [0FLG]: the total complex of a bidegree shift is the total complex shifted by
 the sum, with the second-direction Koszul sign on each antidiagonal summand. -/
-@[stacks 0FLG]
-#check HomologicalComplex₂.BidegreeShift.ι_totalIso_symm_hom_f K a b
 
 /- The construction exposes both the canonical and inverse-facing comparison directions. -/
 #check HomologicalComplex₂.BidegreeShift.totalIso K a b

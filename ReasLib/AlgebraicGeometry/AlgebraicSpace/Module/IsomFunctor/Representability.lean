@@ -21,18 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-/-- For a finite-presentation morphism of algebraic spaces, the Isom functor
-between finitely presented quasi-coherent modules that are flat over the base
-and have proper support is represented by an algebraic space affine of finite
-presentation over the base. -/
-@[stacks 08K9]
-theorem isomFunctor_isAffineFinitePresentationOver
-    {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B) [FinitePresentation f]
-    (F G : X.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent]
-    [F.IsFinitePresentation] [G.IsFinitePresentation]
-    (hF_flat : flatOver F f) (hG_flat : flatOver G f)
-    (hF_support : ClosedSubset.ProperOver f (closedSupport F))
-    (hG_support : ClosedSubset.ProperOver f (closedSupport G)) :
-    IsAffineFinitePresentationOver (isomFunctor f F G) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

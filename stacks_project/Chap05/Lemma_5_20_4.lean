@@ -20,5 +20,4 @@ The reusable local-existence API is owned by
 
 /- Lemma 5.20.4: every point of a locally Noetherian sober catenary space has an open
 neighbourhood whose induced topology admits a dimension function. -/
-@[stacks 02IC]
-#check @TopologicalSpace.CatenarySpace.exists_open_dimensionFunction
+

@@ -21,18 +21,3 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicStack.IsLocallyNoetherian.locallyNoetherianSpace :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
-      [AlgebraicStack.IsLocallyNoetherian X]
-      (τ : TopologicalSpace (AlgebraicStack.Points X))
-      (_ : AlgebraicStack.IsPointsTopology X τ),
-      @TopologicalSpace.LocallyNoetherianSpace (AlgebraicStack.Points X) τ)
-
-#check
-  (AlgebraicGeometry.AlgebraicStack.IsLocallyNoetherian.noetherianSpace :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
-      [AlgebraicStack.IsQuasiCompact X] [AlgebraicStack.IsLocallyNoetherian X]
-      (τ : TopologicalSpace (AlgebraicStack.Points X))
-      (_ : AlgebraicStack.IsPointsTopology X τ),
-      @TopologicalSpace.NoetherianSpace (AlgebraicStack.Points X) τ)

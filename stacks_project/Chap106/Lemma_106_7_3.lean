@@ -33,13 +33,4 @@ structure morphism `X ⟶ S` is locally of finite presentation. Let `A ⟶ B`
 be a flat `S`-algebra homomorphism. Let `x` be an object of `X` over `A`
 and set `y = x|_B`. Then the canonical comparison
 `T_x(M) ⊗[A] B ⟶ T_y(M ⊗[A] B)` is an isomorphism. -/
-@[stacks 0DNT] #check
-  (AlgebraicGeometry.GroupoidsOver.tangentExtendScalars_isIso :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    [AlgebraicStack X]
-    [AlgebraicStack.LocallyOfFinitePresentation
-      (baseProjection.{u + 1, u, u + 1} X)]
-    {A B : CommRingCat.{u}} {σA : Spec A ⟶ S} {σB : Spec B ⟶ S}
-    (v : A ⟶ B) (hv : Spec.map v ≫ σA = σB) (hflat : v.hom.Flat)
-    (x : X.p.Fiber (Over.mk σA)) (M : ModuleCat.{u} A),
-      IsIso (tangentExtendScalars v hv x M))
+

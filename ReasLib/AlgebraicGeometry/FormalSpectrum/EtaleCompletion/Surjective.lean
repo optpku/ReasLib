@@ -33,39 +33,4 @@ variable {S : Scheme.{u}} {B : Type u} [CommRing B] [TopologicalSpace B]
   [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)]
   (A : Type u) [CommRing A] [Algebra B A]
 
-/-- For an étale algebra over a weakly admissible ring, the canonical morphism
-of completed formal spectra is representable with surjective scheme Yoneda
-pullbacks if and only if the algebra map is faithfully flat. -/
-theorem spfMap_weakIdealCompletion_surjective_iff_faithfullyFlat [Algebra.Etale B A] :
-    let f := (sheafToPresheaf (Scheme.fppfTopology.over S) (Type u)).map
-      (spfMap_weakIdealCompletion hB A)
-    (AlgebraicSpace.representableByAlgebraicSpaces f ∧
-      ∀ (ha : AlgebraicSpace.representableByAlgebraicSpaces f) ⦃U : Over S⦄
-        (ξ : yoneda.obj U ⟶
-          (sheafToPresheaf (Scheme.fppfTopology.over S) (Type u)).obj (spf B hB)),
-        AlgebraicSpace.Surjective (ha.pullbackHom ξ)) ↔
-      (algebraMap B A).FaithfullyFlat :=
-  sorry
-
-/-- For an étale algebra over a weakly admissible ring, surjectivity of the
-canonical completed formal-spectrum morphism, faithful flatness of the algebra
-map, and faithful flatness modulo every or some weak ideal of definition are
-equivalent. Surjectivity includes representability and is tested on all scheme
-Yoneda pullbacks. -/
-theorem spfMap_weakIdealCompletion_surjective_tfae [Algebra.Etale B A] :
-    let f := (sheafToPresheaf (Scheme.fppfTopology.over S) (Type u)).map
-      (spfMap_weakIdealCompletion hB A)
-    List.TFAE
-      [AlgebraicSpace.representableByAlgebraicSpaces f ∧
-        ∀ (ha : AlgebraicSpace.representableByAlgebraicSpaces f) ⦃U : Over S⦄
-          (ξ : yoneda.obj U ⟶
-            (sheafToPresheaf (Scheme.fppfTopology.over S) (Type u)).obj (spf B hB)),
-          AlgebraicSpace.Surjective (ha.pullbackHom ξ),
-        (algebraMap B A).FaithfullyFlat,
-        ∀ (J : Ideal B), Ideal.IsWeakIdealOfDefinition J →
-          (algebraMap (B ⧸ J) (A ⧸ J.map (algebraMap B A))).FaithfullyFlat,
-        ∃ (J : Ideal B), Ideal.IsWeakIdealOfDefinition J ∧
-          (algebraMap (B ⧸ J) (A ⧸ J.map (algebraMap B A))).FaithfullyFlat] :=
-  sorry
-
 end AlgebraicGeometry.AffineFormalAlgebraicSpace

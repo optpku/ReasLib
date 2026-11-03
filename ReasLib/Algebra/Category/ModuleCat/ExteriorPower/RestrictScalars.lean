@@ -47,40 +47,4 @@ noncomputable def mapRestrictScalars (φ : R →+* S)
     (_root_.exteriorPower.RestrictScalars.map (R := R) (S := S) n
       (show M →ₗ[R] _root_.RestrictScalars R S N from f.hom))
 
-/-- `mapRestrictScalars` sends an exterior generator to the generator of its entrywise image. -/
-@[simp, stacks 0H1C "exterior scalar restriction on generators"]
-theorem mapRestrictScalars_mk (φ : R →+* S)
-    {M : ModuleCat.{v} R} {N : ModuleCat.{v} S}
-    (f : M ⟶ (ModuleCat.restrictScalars φ).obj N) (n : ℕ) (m : Fin n → M) :
-    mapRestrictScalars φ f n (mk m) =
-      ModuleCat.exteriorPower.mk (R := S) (M := N) (fun i ↦ f (m i)) := sorry
-
-/-- Exterior powers carry the identity scalar-restriction morphism to the corresponding identity
-scalar-restriction morphism. -/
-theorem mapRestrictScalars_id (φ : R →+* R) (hφ : φ = RingHom.id R)
-    (M : ModuleCat.{v} R) (n : ℕ) :
-    mapRestrictScalars φ (ModuleCat.restrictScalarsId'App φ hφ M).inv n =
-      (ModuleCat.restrictScalarsId'App φ hφ (M.exteriorPower n)).inv := sorry
-
-/-- Exterior powers preserve composition of morphisms over composable scalar maps, including the
-canonical comparison between iterated and composite scalar restriction. -/
-theorem mapRestrictScalars_comp (φ : R →+* S) (ψ : S →+* T) (χ : R →+* T)
-    (hχ : χ = ψ.comp φ) {M : ModuleCat.{v} R} {N : ModuleCat.{v} S}
-    {P : ModuleCat.{v} T}
-    (f : M ⟶ (ModuleCat.restrictScalars φ).obj N)
-    (g : N ⟶ (ModuleCat.restrictScalars ψ).obj P) (n : ℕ) :
-    mapRestrictScalars χ
-        (f ≫ (ModuleCat.restrictScalars φ).map g ≫
-          (ModuleCat.restrictScalarsComp' φ ψ χ hχ).inv.app P) n =
-      mapRestrictScalars φ f n ≫
-        (ModuleCat.restrictScalars φ).map (mapRestrictScalars ψ g n) ≫
-        (ModuleCat.restrictScalarsComp' φ ψ χ hχ).inv.app (P.exteriorPower n) := sorry
-
-/-- The first-exterior-power isomorphism commutes with maps into a scalar restriction. -/
-theorem degreeOne_mapRestrictScalars (φ : R →+* S)
-    {M : ModuleCat.{max u v} R} {N : ModuleCat.{max u v} S}
-    (f : M ⟶ (ModuleCat.restrictScalars φ).obj N) :
-    f ≫ (ModuleCat.restrictScalars φ).map (degreeOne N) =
-      degreeOne M ≫ mapRestrictScalars φ f 1 := sorry
-
 end ModuleCat.exteriorPower

@@ -21,14 +21,4 @@ universe u
 containing `x`, then
 `dim (𝒪_{X, x}) + trdeg_{κ(s)} κ(x) ≤ dim (𝒪_{S, s}) + E`, equivalently
 `dim (𝒪_{X, x}) ≤ dim (𝒪_{S, s}) + E - trdeg_{κ(s)} κ(x)`. -/
-@[stacks 0BAE] #check
-  (AlgebraicGeometry.Scheme.Hom.DimensionFormula.stalk_add_trdeg_le_genericMax :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [IsLocallyNoetherian S]
-      (x : X) (E : ℕ),
-      IsGreatest
-          {n : ℕ |
-            ∃ Z : irreducibleComponents X,
-              x ∈ (Z : Set X) ∧
-                n = f.residueFieldTrdegAt (genericPoints.ofComponent Z)} E →
-        ringKrullDim (X.presheaf.stalk x) + f.residueFieldTrdegAt x ≤
-          ringKrullDim (S.presheaf.stalk (f x)) + E)
+

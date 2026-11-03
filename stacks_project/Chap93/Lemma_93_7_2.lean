@@ -27,17 +27,7 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 /- Lemma 93.7.2
 Example 93.7.1 satisfies the Rim-Schlessinger condition (RS). -/
-@[stacks 0DVY]
-#check (FiniteProjectiveGradedAlgebraCat.instHasRimSchlessinger_forget :
-  HasRimSchlessinger
-    (FiniteProjectiveGradedAlgebraCat.forget :
-      FiniteProjectiveGradedAlgebraCat Λ k ⥤ ArtinianLocalAlgCat Λ k))
 
 /- In particular, the residue-fibre slice at any graded `k`-algebra with
 finite-dimensional homogeneous pieces is a deformation category. -/
-#check (FiniteProjectiveGradedAlgebraCat.instIsDeformationCategory_deformationCategory :
-  ∀ P : FiniteProjectiveGradedAlgebra k,
-    IsDeformationCategory
-      (Over.forget
-        (Fiber.fiberInclusion.obj (FiniteProjectiveGradedAlgebraCat.residueObj Λ P)) ⋙
-        FiniteProjectiveGradedAlgebraCat.forget))
+

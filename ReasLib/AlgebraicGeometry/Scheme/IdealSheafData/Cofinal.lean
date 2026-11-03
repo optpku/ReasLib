@@ -22,10 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 
-/-- On a Noetherian scheme, containment of the support of `I` in that of `J` implies that a
-positive power of `J` is contained in `I`. -/
-theorem exists_pow_le_of_support_le {X : Scheme.{u}} [IsNoetherian X]
-    (I J : X.IdealSheafData) (h : I.support ≤ J.support) :
-    ∃ n : ℕ, 0 < n ∧ J ^ n ≤ I := sorry
-
 end AlgebraicGeometry.Scheme.IdealSheafData

@@ -39,14 +39,6 @@ variable (R : Type u) [CommRing R]
 def standardOpens : Fin 2 → (scheme R).Opens :=
   fun i ↦ (ProjectiveSpace.coordinateBasicOpen (R := R) 1 i : (scheme R).Opens)
 
-/-- The zeroth member of the standard two-chart family is `D₊(X)`. -/
-@[simp, stacks 01JE "standard projective-line X chart"]
-theorem standardOpens_zero : standardOpens R 0 = chartX R := sorry
-
-/-- The first member of the standard two-chart family is `D₊(Y)`. -/
-@[simp, stacks 01JE "standard projective-line Y chart"]
-theorem standardOpens_one : standardOpens R 1 = chartY R := sorry
-
 /-- The standard two-chart family is an open cover of the projective line. -/
 @[stacks 01JE "standard projective-line cover"]
 theorem standardOpens_isOpenCover :
@@ -100,20 +92,6 @@ noncomputable abbrev fromGlued (R : Type u) [CommRing R] : (glueData R).glued �
 noncomputable abbrev gluedIso (R : Type u) [CommRing R] : (glueData R).glued ≅ scheme R :=
   asIso (fromGlued R)
 
-/-- On each chart, the gluing comparison is the corresponding open immersion into the projective
-line. -/
-@[reassoc, stacks 01JE "standard projective-line gluing chart"]
-theorem ι_fromGlued (i : ULift.{u} (Fin 2)) :
-    (glueData R).ι i ≫ fromGlued R = (standardCover R).f i := sorry
-
-/-- The common overlap lies in the `X`-chart. -/
-@[stacks 01JE "projective-line overlap in the X chart"]
-theorem overlap_le_chartX : overlap R ≤ chartX R := sorry
-
-/-- The common overlap lies in the `Y`-chart. -/
-@[stacks 01JE "projective-line overlap in the Y chart"]
-theorem overlap_le_chartY : overlap R ≤ chartY R := sorry
-
 namespace XChart
 
 /-- The restriction from the `X`-chart to the common overlap, retaining its natural algebra
@@ -131,16 +109,6 @@ overlap. -/
 noncomputable abbrev toOverlap : ring R →+* Overlap.ring R :=
   (toOverlapAlgHom R).toRingHom
 
-/-- The ring-hom presentation of the `X`-chart restriction is induced by its algebra-hom owner. -/
-@[simp, stacks 01JE "projective-line X-chart restriction algebra-map bridge"]
-theorem toOverlapAlgHom_toRingHom :
-    (toOverlapAlgHom R).toRingHom = toOverlap R := sorry
-
-/-- Restriction sends `Y / X` to the corresponding coordinate on the common overlap. -/
-@[simp, stacks 01JE "X-chart coordinate on the overlap"]
-theorem toOverlap_coordinate :
-    toOverlap R (coordinate R) = Overlap.xChartCoordinate R := sorry
-
 /-- The actual restriction of functions from the `X`-chart to the common overlap, expressed from
 the canonical homogeneous-localization presentation of the chart ring. -/
 @[stacks 01JE "X-chart sections restriction to the overlap"]
@@ -150,19 +118,6 @@ noncomputable def sectionsRestriction :
     (scheme R).presheaf.map
       (homOfLE (ProjectiveSpectrum.basicOpen_mul_le_left
         (grading R) (x R) (y R))).op
-
-/-- The sheaf-theoretic restriction from the `X`-chart agrees with homogeneous localization
-followed by the common-overlap sections comparison. -/
-@[stacks 01JE "X-chart overlap restriction comparison"]
-theorem sectionsRestriction_eq :
-    sectionsRestriction R =
-      CommRingCat.ofHom (toOverlap R) ≫ Overlap.sectionsComparison R := sorry
-
-/-- The restricted `X`-chart coordinate is the common-overlap coordinate `Y / X`. -/
-@[simp, stacks 01JE "X-chart restricted coordinate"]
-theorem sectionsRestriction_coordinate :
-    (sectionsRestriction R).hom (coordinate R) =
-      (Overlap.sectionsComparison R).hom (Overlap.xChartCoordinate R) := sorry
 
 end XChart
 
@@ -183,16 +138,6 @@ overlap. -/
 noncomputable abbrev toOverlap : ring R →+* Overlap.ring R :=
   (toOverlapAlgHom R).toRingHom
 
-/-- The ring-hom presentation of the `Y`-chart restriction is induced by its algebra-hom owner. -/
-@[simp, stacks 01JE "projective-line Y-chart restriction algebra-map bridge"]
-theorem toOverlapAlgHom_toRingHom :
-    (toOverlapAlgHom R).toRingHom = toOverlap R := sorry
-
-/-- Restriction sends `X / Y` to the corresponding coordinate on the common overlap. -/
-@[simp, stacks 01JE "Y-chart coordinate on the overlap"]
-theorem toOverlap_coordinate :
-    toOverlap R (coordinate R) = Overlap.yChartCoordinate R := sorry
-
 /-- The actual restriction of functions from the `Y`-chart to the common overlap, expressed from
 the canonical homogeneous-localization presentation of the chart ring. -/
 @[stacks 01JE "Y-chart sections restriction to the overlap"]
@@ -203,26 +148,6 @@ noncomputable def sectionsRestriction :
       (homOfLE (ProjectiveSpectrum.basicOpen_mul_le_right
         (grading R) (x R) (y R))).op
 
-/-- The sheaf-theoretic restriction from the `Y`-chart agrees with homogeneous localization
-followed by the common-overlap sections comparison. -/
-@[stacks 01JE "Y-chart overlap restriction comparison"]
-theorem sectionsRestriction_eq :
-    sectionsRestriction R =
-      CommRingCat.ofHom (toOverlap R) ≫ Overlap.sectionsComparison R := sorry
-
-/-- The restricted `Y`-chart coordinate is the common-overlap coordinate `X / Y`. -/
-@[simp, stacks 01JE "Y-chart restricted coordinate"]
-theorem sectionsRestriction_coordinate :
-    (sectionsRestriction R).hom (coordinate R) =
-      (Overlap.sectionsComparison R).hom (Overlap.yChartCoordinate R) := sorry
-
 end YChart
-
-/-- On the common overlap, the restrictions of the two affine chart coordinates multiply to one.
-This is the coordinate-ring form of the transition law `x = y⁻¹`. -/
-@[simp, stacks 01JE "projective-line chart transition by inversion"]
-theorem restrictedCoordinates_mul :
-    (XChart.sectionsRestriction R).hom (XChart.coordinate R) *
-        (YChart.sectionsRestriction R).hom (YChart.coordinate R) = 1 := sorry
 
 end AlgebraicGeometry.ProjectiveLine

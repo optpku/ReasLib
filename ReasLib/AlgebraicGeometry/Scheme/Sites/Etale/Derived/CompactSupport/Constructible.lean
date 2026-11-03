@@ -69,12 +69,7 @@ variable [∀ U : S.Etale,
 variable [HasDerivedCategory (Sheaf S.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) S.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -91,44 +86,6 @@ variable [∀ (Z : Scheme.{u}) (V : Z.Etale),
   HasWeakSheafify (Z.smallEtaleTopology.over V) (ModuleCat.{u} Λ)]
 variable [∀ (Z : Scheme.{u}) (g : Z ⟶ S) (G : S.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ),
   (smallEtalePullback g).op.HasLeftKanExtension G]
-
-/-- If `S` is a Noetherian affine scheme of finite dimension,
-`f = X.hom : X.left ⟶ S` is separated, affine, and smooth of relative
-dimension `1`, `Λ` is a Noetherian torsion ring, and `M` is a finite
-`Λ`-module, then `Rf_!` of the constant étale sheaf of `M` has constructible
-cohomology sheaves. -/
-theorem etaleDerivedLowerShriek_constantModule_cohomology_isConstructible
-    (hΛ : AddMonoid.IsTorsion Λ) (hdim : topologicalKrullDim S < ⊤) :
-    DerivedCategory.cohomologyIn
-      (Sheaf.IsConstructibleEtaleModule
-        (fun {Z} g ↦
-          ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-            S.smallEtaleTopology Z.smallEtaleTopology).obj)
-        (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G))
-      ((etaleDerivedLowerShriek X P).obj
-        ((DerivedCategory.singleFunctor
-            (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) (0 : ℤ)).obj
-          ((constantSheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)).obj
-            (.of Λ M)))) :=
-  sorry
-
-/-- Each homology sheaf of `Rf_!` of the constant étale sheaf of `M` is a
-constructible étale sheaf of `Λ`-modules on `S`. -/
-theorem etaleDerivedLowerShriek.constantModule_homology_isConstructible
-    (hΛ : AddMonoid.IsTorsion Λ) (hdim : topologicalKrullDim S < ⊤) (n : ℤ) :
-    Sheaf.IsConstructibleEtaleModule
-      (fun {Z} g ↦
-        ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-          S.smallEtaleTopology Z.smallEtaleTopology).obj)
-      (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G)
-      ((DerivedCategory.homologyFunctor
-          (Sheaf S.smallEtaleTopology (ModuleCat.{u} Λ)) n).obj
-        ((etaleDerivedLowerShriek X P).obj
-          ((DerivedCategory.singleFunctor
-              (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) (0 : ℤ)).obj
-            ((constantSheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)).obj
-              (.of Λ M))))) :=
-  etaleDerivedLowerShriek_constantModule_cohomology_isConstructible X P hΛ hdim n
 
 end ConstantModule
 
@@ -159,12 +116,7 @@ variable [∀ V : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ G : (Over.mk (i ≫ 𝔸(ULift.{u} (Fin 1); Y) ↘ Y)).left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension G]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -183,45 +135,6 @@ variable [∀ (Z : Scheme.{u}) (g : Z ⟶ Y) (G : Y.Etaleᵒᵖ ⥤ ModuleCat.{u
   (smallEtalePullback g).op.HasLeftKanExtension G]
 
 namespace etaleDerivedLowerShriek.OpenAffineLine
-
-/-- If `Y` is a Noetherian affine scheme of finite dimension,
-`Λ` is a Noetherian torsion ring, `i : U ⟶ 𝔸(ULift (Fin 1); Y)` is an open
-immersion, and `F` is a finite-type locally constant étale sheaf of `Λ`-modules
-on `U`, then `Rf_! F` has constructible cohomology sheaves, where `f` is the
-structure morphism `i ≫ 𝔸(ULift (Fin 1); Y) ↘ Y`. -/
-theorem cohomology_isConstructible
-    [Sheaf.IsFiniteTypeLocallyConstantModule F]
-    (hΛ : AddMonoid.IsTorsion Λ) (hdim : topologicalKrullDim Y < ⊤) :
-    DerivedCategory.cohomologyIn
-      (Sheaf.IsConstructibleEtaleModule
-        (fun {Z} g ↦
-          ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-            Y.smallEtaleTopology Z.smallEtaleTopology).obj)
-        (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G))
-      ((etaleDerivedLowerShriek (Over.mk (i ≫ 𝔸(ULift.{u} (Fin 1); Y) ↘ Y)) (Λ := Λ) P).obj
-        ((DerivedCategory.singleFunctor
-            (Sheaf (Over.mk (i ≫ 𝔸(ULift.{u} (Fin 1); Y) ↘ Y)).left.smallEtaleTopology
-              (ModuleCat.{u} Λ)) (0 : ℤ)).obj F)) :=
-  sorry
-
-/-- Each homology sheaf of `Rf_! F` is a constructible étale sheaf of
-`Λ`-modules on `Y`. -/
-theorem homology_isConstructible
-    [Sheaf.IsFiniteTypeLocallyConstantModule F]
-    (hΛ : AddMonoid.IsTorsion Λ) (hdim : topologicalKrullDim Y < ⊤) (n : ℤ) :
-    Sheaf.IsConstructibleEtaleModule
-      (fun {Z} g ↦
-        ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-          Y.smallEtaleTopology Z.smallEtaleTopology).obj)
-      (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G)
-      ((DerivedCategory.homologyFunctor
-          (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)) n).obj
-        ((etaleDerivedLowerShriek (Over.mk (i ≫ 𝔸(ULift.{u} (Fin 1); Y) ↘ Y)) (Λ := Λ) P).obj
-          ((DerivedCategory.singleFunctor
-              (Sheaf (Over.mk (i ≫ 𝔸(ULift.{u} (Fin 1); Y) ↘ Y)).left.smallEtaleTopology
-                (ModuleCat.{u} Λ)) (0 : ℤ)).obj F))) :=
-  cohomology_isConstructible
-    i F P hΛ hdim n
 
 end etaleDerivedLowerShriek.OpenAffineLine
 

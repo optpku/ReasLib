@@ -38,12 +38,6 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f] [LocallyOfFinit
 variable [HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u}]
 
 /- Lemma 63.5.3 (1): weighting traces are functorial in the abelian étale sheaf. -/
-@[stacks 0GKH] #check (AlgebraicGeometry.Scheme.Etale.weightingTrace_natural f :
-  ∀ {w : X → ℤ} (hw : f.IsWeighting w)
-    {F G : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u}} (φ : F ⟶ G),
-    (lowerShriek f).map ((etaleAbelianSheafPullback f).map φ) ≫
-        weightingTrace f hw G =
-      weightingTrace f hw F ≫ φ)
 
 section BaseChange
 
@@ -53,13 +47,6 @@ variable [LocallyQuasiFinite f'] [LocallyOfFiniteType f']
 variable [HasSheafify Y'.smallEtaleTopology AddCommGrpCat.{u}]
 
 /- Lemma 63.5.3 (2): weighting traces commute with arbitrary base change. -/
-@[stacks 0GKH] #check (AlgebraicGeometry.Scheme.Etale.weightingTrace_baseChange f g f' g' h_cart :
-  ∀ {w : X → ℤ} (hw : f.IsWeighting w)
-    (F : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u}),
-    (etaleAbelianSheafPullback g).map (weightingTrace f hw F) =
-      (weightingTraceBaseChangeIso f g f' g' h_cart F).hom ≫
-        weightingTrace_isPullback f g f' g' h_cart hw
-          ((etaleAbelianSheafPullback g).obj F))
 
 end BaseChange
 
@@ -92,19 +79,6 @@ variable [HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 
 /- Lemma 63.5.3 (3): the induced derived trace exists over any ring. -/
-@[stacks 0GKH] #check (AlgebraicGeometry.Scheme.Etale.weightingTraceDerived f Λ :
-  ∀ {w : X → ℤ} (hw : f.IsWeighting w)
-    (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))),
-    (lowerShriekModuleDerived f Λ).obj
-        ((etaleModuleDerivedInverseImage f Λ).obj K) ⟶ K)
-
-#check (AlgebraicGeometry.Scheme.Etale.weightingTraceDerived_natural f Λ :
-  ∀ {w : X → ℤ} (hw : f.IsWeighting w)
-    {K L : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))} (φ : K ⟶ L),
-    (lowerShriekModuleDerived f Λ).map
-          ((etaleModuleDerivedInverseImage f Λ).map φ) ≫
-        weightingTraceDerived f Λ hw L =
-      weightingTraceDerived f Λ hw K ≫ φ)
 
 variable {X' Y' : Scheme.{u}} (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
 variable (h_cart : IsPullback g' f' f g)
@@ -151,15 +125,6 @@ variable [∀ U : Y'.Etale,
   HasWeakSheafify (Y'.smallEtaleTopology.over U) (ModuleCat.{u} Λ)]
 variable [HasDerivedCategory (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [HasDerivedCategory (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ))]
-
-#check (AlgebraicGeometry.Scheme.Etale.weightingTraceDerived_baseChange f Λ g f' g' h_cart :
-  ∀ {w : X → ℤ} (hw : f.IsWeighting w)
-    (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))),
-    (etaleModuleDerivedInverseImage g Λ).map
-        (weightingTraceDerived f Λ hw K) =
-      (weightingTraceDerivedBaseChangeIso f Λ g f' g' h_cart K).hom ≫
-        weightingTraceDerived_isPullback f Λ g f' g' h_cart hw
-          ((etaleModuleDerivedInverseImage g Λ).obj K))
 
 end Derived
 

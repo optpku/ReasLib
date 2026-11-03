@@ -52,14 +52,6 @@ noncomputable def row :
     (0 : ModuleCat.of (ResidueField B) Ω[ResidueField B⁄A] ⟶
       (0 : ModuleCat (ResidueField B)))
 
-/-- The packaged residue-field row is exact precisely when its first nonzero arrow is injective.
-The other exactness points are supplied by `toCotangent_exact`,
-`IsLocalRing.ResidueField.conormal_exact`, and
-`IsLocalRing.ResidueField.mapBaseChange_surjective`. -/
-@[simp, stacks 0DYH "residue-field row exactness criterion"]
-theorem row_exact_iff :
-    (row A B).Exact ↔ Function.Injective (toCotangent A B) := sorry
-
 end
 
 end Algebra.H1Cotangent.ResidueField

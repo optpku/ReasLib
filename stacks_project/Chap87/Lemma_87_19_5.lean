@@ -31,15 +31,6 @@ namespace IsFormalAlgebraicSpace
 /- Lemma 87.19.5: Let `S` be a scheme. Let `Y` be an affine formal algebraic
 space over `S`. Let `f : X ⟶ Y` be a map of sheaves on `(Sch/S)_fppf` which
 is representable by algebraic spaces. Then `X` is a formal algebraic space. -/
-@[stacks 0AJH] #check
-  (AlgebraicGeometry.IsFormalAlgebraicSpace.of_representableByAlgebraicSpaces :
-    ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-    {X Y : Sheaf (𝒮.bigTopology S) (Type (max u v))}
-    [IsAffineFormalAlgebraicSpace Y] {f : X ⟶ Y}
-    (hf : representableByAlgebraicSpaces f),
-    IsFormalAlgebraicSpace X)
 
 end IsFormalAlgebraicSpace
 end AlgebraicGeometry

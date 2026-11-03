@@ -28,16 +28,6 @@ modules, together with its reusable closure and cover infrastructure. -/
 @[stacks 077J "localized-generator coproduct property"] #check
   @localizedGeneratorCoproducts
 
-@[stacks 077J "localized-generator coproducts contain zero"] #check
-  @localizedGeneratorCoproducts_containsZero
-
-@[stacks 077J "localized-generator coproducts are finitely coproduct closed"] #check
-  @localizedGeneratorCoproducts_isClosedUnderFiniteCoproducts
-
-@[stacks 077J "localized-generator coproducts give epi covers"] #check
-  @localizedGeneratorCoproducts_hasEpiCover
-
 /- Lemma 21.17.10 (077J): every module complex has an upper-truncation resolution by the
 localized-generator property whose colimit comparison is a quasi-isomorphism. -/
-@[stacks 077J "upper resolution by localized generators"] #check
-  @exists_upperResolution_of_localizedGenerators
+

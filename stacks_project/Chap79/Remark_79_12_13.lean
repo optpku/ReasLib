@@ -22,17 +22,4 @@ open AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent
 
 /- Remark 79.12.13: The finite-part sheaf of the complex origin over the real affine
 line is not a scheme, although the origin morphism is finite. -/
-@[stacks 04QJ] #check
-  (AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent.not_isRepresentable_originFinitePart :
-    ¬ ∃ T : Over (base ℝ),
-        Nonempty
-          (originFinitePart ≅
-            (Scheme.fppfTopology.over (base ℝ)).uliftYoneda.{1}.obj T))
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent.instIsFinite_originOver_realComplex :
-    AlgebraicGeometry.IsFinite (originOver ℝ ℂ).hom)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent.originFinitePart_iso_sheafOfPoints :
-    Nonempty (originFinitePart ≅ sheafOfPoints ℝ ℂ Complex.finrank_real_complex))

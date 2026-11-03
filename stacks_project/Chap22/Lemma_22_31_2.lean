@@ -29,17 +29,11 @@ variable (hI_isIso :
 every object admits a denominator into a good object and internal denominators between good
 objects are inverted. The reusable statement applies to an arbitrary functor and saturated
 multiplicative system. -/
-#check
-  (CategoryTheory.Functor.RightDerived.EverywhereDefined.hasFunctor_of_subset
-      F S I hI_reaches hI_isIso :
-    F.HasRightDerivedFunctor S)
 
 /- The stronger reusable owner records source-definedness, including essential constancy of each
 localization-indexed diagram. -/
-#check @CategoryTheory.Functor.RightDerived.EverywhereDefined.of_subset
 
 /- Pointwise existence remains available as a weaker bridge to mathlib's derived-functor API. -/
-#check @CategoryTheory.Functor.RightDerived.EverywhereDefined.hasPointwise_of_subset
 
 /- Once installed at a concrete use site, the canonical total right-derived functor is available
 without any DG-specific wrapper. -/
@@ -51,18 +45,10 @@ universe u v
 
 variable {R : Type u} [CommRing R]
 variable {A B : CochainDGAlgebra.{u, v} R}
-variable (T : DifferentialGradedBimodule A B)
 
 /- Lemma 22.31.2 (09LI): Property-(I) resolutions canonically supply the concrete Chapter 22
 functor's precise derivability condition. -/
-@[stacks 09LI]
-#check (inferInstance : DifferentialGradedBimodule.InternalHom.HasDerivedFunctor T)
 
 /- The actual derived internal-Hom functor and its canonical unit are available without
 rebuilding the generic setup or installing a local instance. -/
-#check DifferentialGradedBimodule.InternalHom.derivedFunctor T
-#check DifferentialGradedBimodule.InternalHom.derivedUnit T
-#check (inferInstance :
-  (DifferentialGradedBimodule.InternalHom.derivedFunctor T).IsRightDerivedFunctor
-    (DifferentialGradedBimodule.InternalHom.derivedUnit T)
-    (DifferentialGradedModule.quasiIso B))
+

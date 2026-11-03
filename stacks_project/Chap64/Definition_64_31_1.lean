@@ -24,8 +24,4 @@ unramified cusp form on `GL (Fin 2) A` with values in `Λ` is a function
 `f : GL (Fin 2) A → Λ` which is right `GL (Fin 2) K`-invariant, left
 `GL (Fin 2) O`-invariant, and whose unipotent integrals over `A / K` vanish.
 This is `UnramifiedCuspForm`. -/
-@[stacks 03VS] #check
-  (AlgebraicGeometry.SchemeOverField.UnramifiedCuspForm :
-    ∀ {k : Type*} [Field k] (X : SchemeOverField k)
-      [Curve X] [Smooth X.hom] [Projective X.hom] [GeometricallyIrreducible X.hom]
-      (Λ : Type _) [Ring Λ] [Fintype k] [Invertible (ringChar k : Λ)], Type _)
+

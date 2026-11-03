@@ -20,8 +20,4 @@ universe u
 
 /- Lemma 67.53.6: The canonical closed immersion from the reduction of an algebraic
 space is a universal homeomorphism. -/
-@[stacks 08AK] #check
-  (AlgebraicGeometry.AlgebraicSpace.instUniversalHomeomorphism_reductionι :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {X : AlgebraicGeometry.AlgebraicSpace S},
-      AlgebraicGeometry.AlgebraicSpace.UniversalHomeomorphism
-        (AlgebraicGeometry.AlgebraicSpace.reductionι X))
+

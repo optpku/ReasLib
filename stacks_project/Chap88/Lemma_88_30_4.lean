@@ -27,13 +27,4 @@ exists a `U`-admissible blowup `S' ⟶ S` which dominates `X`. Here `S` is
 Domination means there is a factorization `S' ⟶ X ⟶ S` of the blowup morphism,
 i.e. `g ≫ Y.obj.hom = b`. This is the special case of Lemma 76.39.5 for a
 Noetherian local affine base. -/
-@[stacks 0AE6] #check
-  (AlgebraicGeometry.AlgebraicSpace.completionAlong.exists_isAdmissibleBlowup_dominating :
-    ∀ {A : Type u} [CommRing A]
-    [IsLocalRing A] [IsNoetherianRing A] {S : Scheme.{u}}
-    (hA : Spec (.of A) ⟶ S)
-    (Y : Source (specOver hA) (zeroLocusPoints hA (maximalIdeal A)))
-    [Proper Y.obj.hom],
-    ∃ (S' : AlgebraicSpace S) (b : S' ⟶ specOver hA) (g : S' ⟶ Y.obj.left),
-      AlgebraicGeometry.AlgebraicSpace.IsAdmissibleBlowup (maximalIdealComplement hA) b ∧
-        g ≫ Y.obj.hom = b)
+

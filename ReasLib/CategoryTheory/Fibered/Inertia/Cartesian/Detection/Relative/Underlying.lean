@@ -32,65 +32,9 @@ variable {T : Type uT} [Category.{vT} T]
 
 namespace HomLift
 
-/-- A relative-inertia morphism is a lift for the induced projection exactly when its underlying
-arrow is a lift for the source projection. -/
-@[stacks 04Z4 "relative inertia underlying lift detection"]
-theorem iffProjection
-    (F : S ⥤ T) (p : S ⥤ C)
-    {X Y : RelativeInertia F} {R Q : C} {f : R ⟶ Q} {φ : X ⟶ Y} :
-    (RelativeInertia.projection F p).IsHomLift f φ ↔
-      p.IsHomLift f (RelativeInertia.hom φ) := sorry
-
 end HomLift
 
 namespace StronglyCartesian
-
-/-- An underlying strongly cartesian arrow induces a strongly cartesian relative-inertia
-morphism over the same displayed base arrow. -/
-@[stacks 04Z4 "relative inertia lift from underlying arrow"]
-theorem ofUnderlying
-    (F : S ⥤ T) (p : S ⥤ C)
-    {X Y : RelativeInertia F} {R Q : C} {f : R ⟶ Q} {φ : X ⟶ Y}
-    (hφ : p.IsStronglyCartesian f (RelativeInertia.hom φ)) :
-    (RelativeInertia.projection F p).IsStronglyCartesian f φ := sorry
-
-/-- For the relative inertia of a cartesian functor with fibred source, strong cartesianness of
-an inertia morphism reflects to its underlying source arrow. -/
-@[stacks 04Z4 "relative inertia strong-cartesian reflection"]
-theorem underlyingOfCartesian
-    {p : S ⥤ C} {q : T ⥤ C} [p.IsFibered]
-    (F : CartesianBasedFunctor p q)
-    {X Y : RelativeInertia F.toFunctor} {R Q : C} {f : R ⟶ Q} {φ : X ⟶ Y}
-    (hφ : (RelativeInertia.projection F.toFunctor p).IsStronglyCartesian f φ) :
-    p.IsStronglyCartesian f (RelativeInertia.hom φ) := sorry
-
-/-- For the relative inertia of a cartesian functor with fibred source, strong cartesianness is
-detected exactly by the underlying source arrow. -/
-@[stacks 04Z4 "relative inertia strong-cartesian criterion"]
-theorem iffProjection
-    {p : S ⥤ C} {q : T ⥤ C} [p.IsFibered]
-    (F : CartesianBasedFunctor p q)
-    {X Y : RelativeInertia F.toFunctor} {R Q : C} {f : R ⟶ Q} {φ : X ⟶ Y} :
-    (RelativeInertia.projection F.toFunctor p).IsStronglyCartesian f φ ↔
-      p.IsStronglyCartesian f (RelativeInertia.hom φ) := sorry
-
-/-- For self-inertia over a fibred projection, strong cartesianness reflects to its underlying
-arrow. -/
-@[stacks 04Z4 "self-inertia strong-cartesian reflection"]
-theorem projectionSelf.underlying
-    (p : S ⥤ C) [p.IsFibered]
-    {X Y : RelativeInertia p} {R Q : C} {f : R ⟶ Q} {φ : X ⟶ Y}
-    (hφ : (RelativeInertia.projection p p).IsStronglyCartesian f φ) :
-    p.IsStronglyCartesian f (RelativeInertia.hom φ) := sorry
-
-/-- For self-inertia over a fibred projection, a morphism is strongly cartesian exactly when its
-underlying arrow is strongly cartesian over the same displayed base arrow. -/
-@[stacks 04Z4 "self-inertia strong-cartesian criterion"]
-theorem projectionSelf.iff
-    (p : S ⥤ C) [p.IsFibered]
-    {X Y : RelativeInertia p} {R Q : C} {f : R ⟶ Q} {φ : X ⟶ Y} :
-    (RelativeInertia.projection p p).IsStronglyCartesian f φ ↔
-      p.IsStronglyCartesian f (RelativeInertia.hom φ) := sorry
 
 end StronglyCartesian
 

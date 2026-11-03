@@ -23,8 +23,4 @@ tensor-product base-change package directly.
 
 /- Lemma 10.46.10 (Tag 0BRD): an integral algebra map with bijective prime-spectrum map and
 purely inseparable residue fields is a homeomorphism on spectra, stably under base change. -/
-@[stacks 0BRD]
-#check @RingHom.ResidueField.MapsPurelyInseparable.isHomeomorph_comap_baseChange
 
-#check @PrimeSpectrum.comap_surjective_baseChange
-#check @RingHom.ResidueField.MapsPurelyInseparable.isClosedEmbedding_comap_baseChange

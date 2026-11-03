@@ -21,13 +21,3 @@ Its objectwise mate equation and its compatibility with the two adjunction couni
 `ClosedSubset.DerivedBaseChange.app_spec` and
 `ClosedSubset.DerivedBaseChange.counitCommSq`. -/
 
-@[stacks 0G78]
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.DerivedBaseChange.map
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.DerivedBaseChange.app
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.DerivedBaseChange.IsMapAt
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.DerivedBaseChange.app_isMapAt
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.DerivedBaseChange.app_spec
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.DerivedBaseChange.IsMapAt.eq_app
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.DerivedBaseChange.IsMap.eq_map
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.DerivedBaseChange.counitCommSq
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.DerivedBaseChange.app_comp_counit

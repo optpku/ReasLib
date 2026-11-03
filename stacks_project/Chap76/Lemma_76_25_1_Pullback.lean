@@ -29,13 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.QcAlgebraUnder
 
-/-- The inverse-image structure map of a morphism of algebraic spaces. -/
-abbrev inverseImageStructure {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : Y ⟶ X) :
-    (pullbackSheafFunctor f).obj (commStructureSheaf X) ⟶ commStructureSheaf Y :=
-  AlgebraicSpace.commInverseImageStructureSheafMap f
-
-#check (AlgebraicGeometry.AlgebraicSpace.QcAlgebraUnder.pullback :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : Y ⟶ X),
-    X.QcAlgebraUnder ⥤ Y.QcAlgebraUnder)
-
 end AlgebraicGeometry.AlgebraicSpace.QcAlgebraUnder

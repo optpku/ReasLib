@@ -26,11 +26,4 @@ open PrimeSpectrum
 `PrimeSpectrum B` are w-local, `comap f` is w-local, and
 `(continuous_comap f).connectedComponentsMap` is bijective, then `f` is
 bijective. -/
-@[stacks 097E] #check
-  (RingHom.IsIsoOnLocalRings.bijective_of_bijective_connectedComponents :
-    ∀ {A B : Type u} [CommRing A] [CommRing B] {f : A →+* B}
-    [WLocalSpace (PrimeSpectrum A)] [WLocalSpace (PrimeSpectrum B)]
-    [IsWLocalMap (comap f)] (hf : f.IsIsoOnLocalRings)
-    (h_connectedComponents :
-      Function.Bijective (continuous_comap f).connectedComponentsMap),
-    Function.Bijective f)
+

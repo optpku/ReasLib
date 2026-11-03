@@ -36,26 +36,3 @@ noncomputable section
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.ProperFlatFormalSystem.pushforwardModule : ∀ (S : ProperFlatFormalSystem) (n : ℕ),
-    S.space.Modules)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.ProperFlatFormalSystem.pushforwardModule_spec : ∀ (S : ProperFlatFormalSystem) (n : ℕ),
-    S.pushforwardModule n = (Modules.pushforward (S.stageToSpace n)).obj (S.moduleSheaf n))
-
-#check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.rightAdjoint_homotopyLimit_isBounded : ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    (F : SequentialInverseSystem (QCoh X)) (K : ModuleDerived X)
-    (hK : HomotopyLimit.IsOf
-      (F ⋙ QCoh.inclusion X ⋙ DerivedCategory.singleFunctor (Modules X) (0 : ℤ)) K),
-    ((DerivedQCoh.inclusion X).rightAdjoint.obj K).obj.IsGE 0 ∧
-      DerivedCategory.IsBoundedAbove ((DerivedQCoh.inclusion X).rightAdjoint.obj K).obj)
-
-#check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.rightAdjoint_isHomotopyLimit : ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    (F : SequentialInverseSystem (QCoh X)) (K : ModuleDerived X)
-    (hK : HomotopyLimit.IsOf
-      (F ⋙ QCoh.inclusion X ⋙ DerivedCategory.singleFunctor (Modules X) (0 : ℤ)) K),
-    HomotopyLimit.IsOf
-      (F ⋙ QCoh.inclusion X ⋙ DerivedCategory.singleFunctor (Modules X) (0 : ℤ) ⋙
-        (DerivedQCoh.inclusion X).rightAdjoint)
-      ((DerivedQCoh.inclusion X).rightAdjoint.obj K))

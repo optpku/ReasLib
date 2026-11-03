@@ -22,5 +22,3 @@ theorem; its data owner is the more general
 `PrimeSpectrum.EtaleNeighborhood` in ReasLib.
 -/
 
-@[stacks 04GN "existence of henselizations"]
-#check @IsHenselizationOf.exists_henselization

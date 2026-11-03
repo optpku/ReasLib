@@ -27,10 +27,3 @@ open IsLocalRing
 
 universe u
 
-/-- Lemma 15.43.4 (07NY): a Noetherian local ring is regular if and only if its
-maximal-ideal adic completion is regular. -/
-@[stacks 07NY "regularity and maximal-ideal completion"]
-theorem isRegularLocalRing_iff_isRegularLocalRing_maximalIdeal_adicCompletion
-    (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] :
-    IsRegularLocalRing A ↔
-      IsRegularLocalRing (AdicCompletion (maximalIdeal A) A) := sorry

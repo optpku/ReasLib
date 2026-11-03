@@ -27,16 +27,4 @@ namespace CategoryTheory.IsGrothendieckAbelian.Representable
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [IsGrothendieckAbelian.{v} A]
 
-/-- A limit-preserving `Type`-valued presheaf on a Grothendieck abelian category is a
-right adjoint. -/
-@[stacks 07D7 "right adjoint criterion"]
-theorem rightAdjoint_of_preservesLimits (F : Aᵒᵖ ⥤ Type v)
-    [PreservesLimits F] : F.IsRightAdjoint := sorry
-
-/-- Lemma 19.13.1: a `Type`-valued presheaf on a Grothendieck abelian category is
-representable if and only if it preserves limits. -/
-@[stacks 07D7]
-theorem iff_preservesLimits (F : Aᵒᵖ ⥤ Type v) :
-    F.IsRepresentable ↔ PreservesLimits F := sorry
-
 end CategoryTheory.IsGrothendieckAbelian.Representable

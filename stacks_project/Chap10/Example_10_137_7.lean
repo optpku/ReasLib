@@ -75,14 +75,6 @@ noncomputable abbrev smoothExampleQuotient (c m : ℕ)
   MvPolynomial (SmoothExampleVars c m) R ⧸
     Ideal.span (Set.range (smoothExampleRelation R c m f))
 
-/-- Example 10.137.7: adjoining the inverse-Jacobian relation gives a standard smooth algebra. -/
-@[stacks 00T8]
-theorem jacobian_inverted_quotient_isStandardSmooth (c m : ℕ)
-    (f : Fin c → MvPolynomial (SmoothExampleBaseVars c m) R) :
-    IsStandardSmooth R
-      (MvPolynomial (SmoothExampleVars c m) R ⧸
-        Ideal.span (Set.range (smoothExampleRelation R c m f))) := sorry
-
 @[stacks 00T8 "canonical naive presentation"]
 #check @PreSubmersivePresentation.naive
 

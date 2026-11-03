@@ -34,12 +34,5 @@ variable [HasColimitsOfShape J (ModuleCat.{u} R)]
 variable (F : J ⥤ ModuleCat.{u} R) (N : ModuleCat.{u} R) (n : ℕ)
 
 /- Lemma 10.76.2: filtered colimits commute with `Torₙ(-, N)` for a fixed module `N`. -/
-@[stacks 0BNF]
-#check (inferInstance :
-  IsIso (colimit.post F ((Tor (ModuleCat.{u} R) n).flip.obj N)))
-
-#check (inferInstance :
-  PreservesFilteredColimitsOfSize.{v, v}
-    ((Tor (ModuleCat.{u} R) n).flip.obj N))
 
 end

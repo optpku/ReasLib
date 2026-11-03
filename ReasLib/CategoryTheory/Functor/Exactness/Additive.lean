@@ -28,11 +28,6 @@ variable {A : Type u₁} [Category.{v₁} A] [Abelian A]
 variable {B : Type u₂} [Category.{v₂} B] [Abelian B]
 variable (F : A ⥤ B)
 
-/-- A left exact or right exact functor between abelian categories is additive. -/
-@[stacks 010N]
-theorem additive_of_leftExact_or_rightExact
-    (hF : leftExactFunctor A B F ∨ rightExactFunctor A B F) : F.Additive := sorry
-
 end CategoryTheory.Functor
 
 namespace CategoryTheory.ExactFunctor

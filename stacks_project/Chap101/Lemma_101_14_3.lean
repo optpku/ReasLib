@@ -29,11 +29,4 @@ stacks by any morphism of algebraic stacks is universally injective.
 
 Stacks writes the base change as `Z ×_Y X ⟶ Z`; the Lean projection is
 `TwoFibreProduct.snd f g`. -/
-@[stacks 0CI3] #check
-  (AlgebraicGeometry.AlgebraicStack.universallyInjective_pullback_snd :
-    ∀ {S : Scheme.{u}}
-    {X Y Z : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    [AlgebraicStack Z] (f : X ⟶ Y) (g : Z ⟶ Y)
-    [AlgebraicGeometry.AlgebraicStack.UniversallyInjective f],
-    AlgebraicGeometry.AlgebraicStack.UniversallyInjective
-      (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g))
+

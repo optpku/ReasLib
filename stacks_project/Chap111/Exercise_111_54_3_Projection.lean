@@ -28,12 +28,6 @@ namespace AlgebraicGeometry.ProjectiveSpace.PlaneCurve
 variable {k : Type u} [Field k] (d : ℕ) (F : MvPolynomial (Fin 3) k)
   (hF : F ∈ ProjectiveSpace.grading k 2 d)
 
-#check (AlgebraicGeometry.ProjectiveSpace.PlaneCurve.projection :
-  ∀ {k : Type u} [Field k] (d : ℕ) (F : MvPolynomial (Fin 3) k)
-    (hF : F ∈ ProjectiveSpace.grading k 2 d),
-    centerPoint k ∉ Set.range (Hypersurface.closedImmersion 2 d F hF).base →
-      (Hypersurface.scheme 2 d F hF ⟶ ProjectiveSpace.scheme k 1))
-
 #check (MvPolynomial.IsHomogeneous.pderiv (i := (2 : Fin 3)) hF :
   ramificationEquation F ∈ ProjectiveSpace.grading k 2 (d - 1))
 

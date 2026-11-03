@@ -53,16 +53,6 @@ abbrev degreeTransition (F : PNatInverseSystem C) (d n : ℕ) :
   OrderDualInverseSystem.transitionMap F
     (Nat.succPNat_mono (Nat.le_add_left n d))
 
-/-- Degree-shifting transitions commute with the successor maps of a positive inverse system. -/
-theorem degreeTransition_step (F : PNatInverseSystem C) (d n : ℕ) :
-    F.degreeTransition d (n + 1) ≫ F.stepMap (Nat.succPNat n) =
-      F.stepMap (Nat.succPNat (d + n)) ≫ F.degreeTransition d n := sorry
-
-/-- A transition ending at stage `j + 1` factors through the final successor transition. -/
-theorem transitionMap_succ_factor (F : PNatInverseSystem C) {i j : ℕ+} (hij : i ≤ j) :
-    OrderDualInverseSystem.transitionMap F (hij.trans (PNat.lt_succ_self j).le) =
-      F.stepMap j ≫ OrderDualInverseSystem.transitionMap F hij := sorry
-
 end PNatInverseSystem
 
 end CategoryTheory

@@ -84,10 +84,6 @@ private theorem universallyOpen_of_surjective_closedImmersion {X Y : Scheme.{u}}
   haveI : Surjective i' := MorphismProperty.of_isPullback H.flip inferInstance
   exact (i'.isClosedEmbedding.isEmbedding.isOpenEmbedding_of_surjective i'.surjective).isOpenMap
 
-/-- The closed and ambient maps of a morphism of thickenings are simultaneously affine. -/
-theorem isAffineHom_iff {T U : Thickening.{u}} (g : T ⟶ U) :
-    IsAffineHom g.left ↔ IsAffineHom g.right := sorry
-
 /-- The closed and ambient maps of a morphism of thickenings are simultaneously surjective. -/
 theorem surjective_iff {T U : Thickening.{u}} (g : T ⟶ U) :
     Surjective g.left ↔ Surjective g.right := by
@@ -154,13 +150,6 @@ theorem universallyClosed_iff {T U : Thickening.{u}} (g : T ⟶ U) :
     exact MorphismProperty.of_postcomp (W := @UniversallyClosed)
       (W' := MorphismProperty.monomorphisms Scheme) g.left U.hom
       (inferInstance : Mono U.hom) hc
-
-/-- The closed and ambient maps of a morphism of thickenings are simultaneously integral. -/
-theorem isIntegralHom_iff {T U : Thickening.{u}} (g : T ⟶ U) :
-    IsIntegralHom g.left ↔ IsIntegralHom g.right := by
-  rw [IsIntegralHom.iff_universallyClosed_and_isAffineHom,
-    IsIntegralHom.iff_universallyClosed_and_isAffineHom]
-  exact and_congr (universallyClosed_iff g) (isAffineHom_iff g)
 
 /-- The closed and ambient maps of a morphism of thickenings are simultaneously separated. -/
 theorem isSeparated_iff {T U : Thickening.{u}} (g : T ⟶ U) :
@@ -258,9 +247,5 @@ theorem universallyOpen_iff {T U : Thickening.{u}} (g : T ⟶ U) :
     exact MorphismProperty.of_postcomp (W := @UniversallyOpen)
       (W' := MorphismProperty.monomorphisms Scheme) g.left U.hom
       (inferInstance : Mono U.hom) hc
-
-/-- The closed and ambient maps of a morphism of thickenings are simultaneously quasi-affine. -/
-theorem quasiAffineHom_iff {T U : Thickening.{u}} (g : T ⟶ U) :
-    QuasiAffineHom g.left ↔ QuasiAffineHom g.right := sorry
 
 end AlgebraicGeometry.Thickening.Hom

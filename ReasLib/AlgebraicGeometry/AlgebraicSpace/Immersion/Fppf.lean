@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsImmersion
 
-/-- Immersions of algebraic spaces are local on the target for the fppf
-precoverage. -/
-instance isLocalAtTargetFppf {S : Scheme.{u}} :
-    MorphismProperty.IsLocalAtTarget
-      (@IsImmersion S : MorphismProperty (AlgebraicSpace S))
-      (fppfPrecoverage S) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.IsImmersion

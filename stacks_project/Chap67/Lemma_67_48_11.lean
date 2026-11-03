@@ -21,14 +21,4 @@ universe u
 algebraic spaces over `S`. If `Y` is Nagata, `f` is quasi-separated of finite type,
 and `X` is reduced, then the relative normalization `ν : Y' ⟶ Y` of `Y` in `X`,
 namely `Hom.fromNormalization f : Hom.normalization f ⟶ Y`, is finite. -/
-@[stacks 0BB0] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsFinite.fromNormalization_of_isNagata_of_finiteType :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [FiniteType f] [QuasiSeparated f] [IsNagata Y] [IsReduced X],
-      IsFinite (Hom.fromNormalization f))
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.isFinite_fromNormalization_of_isNagata_of_finiteType :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [FiniteType f] [QuasiSeparated f] [IsNagata Y] [IsReduced X],
-      IsFinite (Hom.fromNormalization f))

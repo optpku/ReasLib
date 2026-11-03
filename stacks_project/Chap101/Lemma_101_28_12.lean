@@ -31,26 +31,5 @@ namespace AlgebraicGeometry.AlgebraicStack
 /- Lemma 101.28.12: Let `Z` be a reduced, locally Noetherian algebraic stack
 such that `|Z|` is a singleton. Then `Z` is a gerbe over a reduced, locally
 Noetherian algebraic space `A` with `|A|` a singleton. -/
-@[stacks 06QK] #check
-  (AlgebraicGeometry.AlgebraicStack.exists_gerbeOver_reduced_locallyNoetherian_singleton :
-    ∀ {S : Scheme.{u}} (Z : GroupoidsOver S) [AlgebraicStack Z] [IsReduced Z]
-      [IsLocallyNoetherian Z] [Nonempty (Points Z)] [Subsingleton (Points Z)],
-    ∃ (A : AlgebraicSpace S) (π : Z ⟶ A.toGroupoids),
-      Gerbe π ∧ IsReduced A.toGroupoids ∧ IsLocallyNoetherian A.toGroupoids ∧
-        Nonempty (Points A.toGroupoids) ∧ Subsingleton (Points A.toGroupoids))
-
-#check
-  (AlgebraicGeometry.AlgebraicStack.instIsGerbe_of_isReduced_isLocallyNoetherian_singleton :
-    ∀ {S : Scheme.{u}} (Z : GroupoidsOver S) [AlgebraicStack Z] [IsReduced Z]
-      [IsLocallyNoetherian Z] [Nonempty (Points Z)] [Subsingleton (Points Z)],
-    IsGerbe Z)
-
-#check
-  (AlgebraicGeometry.AlgebraicStack.isReduced_isLocallyNoetherian_singleton_points_of_gerbeOver :
-    ∀ {S : Scheme.{u}} {Z : GroupoidsOver S} [AlgebraicStack Z] [IsReduced Z]
-      [IsLocallyNoetherian Z] [Nonempty (Points Z)] [Subsingleton (Points Z)]
-      {A : AlgebraicSpace S} (π : Z ⟶ A.toGroupoids) [Gerbe π],
-    IsReduced A.toGroupoids ∧ IsLocallyNoetherian A.toGroupoids ∧
-      Nonempty (Points A.toGroupoids) ∧ Subsingleton (Points A.toGroupoids))
 
 end AlgebraicGeometry.AlgebraicStack

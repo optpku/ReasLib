@@ -58,14 +58,6 @@ noncomputable instance topExtendScalarsMonoidal :
       (RingedPoint.topRingIso R).ringCatIsoToRingEquiv.symm.toRingHom).Monoidal :=
   ModuleCat.instMonoidalExtendScalars _
 
-/-- Generation of module sheaves from the top open of a ringed point is canonically strong
-monoidal. -/
-@[stacks 01BH "monoidal generation from the top open", implicit_reducible]
-noncomputable instance topGenerationMonoidal :
-    (SheafOfModules.Indiscrete.ofTopFunctor
-      (RingedPoint.ringCatSheaf R)).Monoidal :=
-  SheafOfModules.Indiscrete.ofTopFunctorMonoidal (RingedPoint.structureSheaf R)
-
 /-- Restriction of scalars along the top-open ring isomorphism is naturally isomorphic to
 extension of scalars along its inverse. -/
 @[stacks 01BH "top-open scalar transport"]
@@ -88,34 +80,5 @@ noncomputable instance topEquivalenceMonoidal :
     (ModuleCat.{u} ((RingedPoint.ringCatSheaf R).obj.obj
       (op (⊤ : Opens RingedPoint.carrier)))) _ (topModulesMonoidal R)
     _ _ (topExtendScalarsMonoidal R) (topEquivalenceFunctorIso R)
-
-/-- Forming the module sheaf on `RingedPoint.of R` is canonically strong monoidal. -/
-@[stacks 01BH "strong-monoidal point-module functor", implicit_reducible]
-noncomputable instance functorMonoidal : (functor R).Monoidal :=
-  inferInstanceAs
-    (((topEquivalence R).functor ⋙
-      SheafOfModules.Indiscrete.ofTopFunctor (RingedPoint.ringCatSheaf R)).Monoidal)
-
-/-- The tensorator of the point-module functor, bundled as a natural isomorphism. -/
-@[stacks 01BH "point-module tensor natural isomorphism"]
-noncomputable abbrev tensorNatIso :
-    Functor.prod (functor R) (functor R) ⋙
-        MonoidalCategory.tensor (RingedPoint.of R).Modules ≅
-      MonoidalCategory.tensor (ModuleCat.{u} R) ⋙ functor R :=
-  Functor.Monoidal.μNatIso (functor R)
-
-/-- The canonical tensor-product isomorphism for module sheaves on a ringed point. -/
-@[stacks 01BH "point-module tensor product"]
-noncomputable abbrev tensorIso (M N : ModuleCat.{u} R) :
-    sheaf R M ⊗ sheaf R N ≅ sheaf R (M ⊗ N) :=
-  (tensorNatIso R).app (M, N)
-
-/-- The canonical tensor-unit isomorphism for module sheaves on a ringed point. -/
-@[stacks 01BH "point-module tensor unit"]
-noncomputable abbrev unitIso :
-    𝟙_ (RingedPoint.of R).Modules ≅ sheaf R (𝟙_ (ModuleCat.{u} R)) :=
-  Functor.Monoidal.εIso (functor R)
-
-#synth (functor R).Monoidal
 
 end AlgebraicGeometry.RingedPoint.Module

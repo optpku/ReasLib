@@ -33,12 +33,4 @@ variable {R : Type u} [Ring R]
 variable {I J : Ideal R} [I.IsTwoSided] [J.IsTwoSided]
 variable {P : Type v} [AddCommGroup P] [Module R P]
 
-/-- A module is projective if its reductions modulo two two-sided ideals with zero intersection
-are projective over the corresponding quotient rings. -/
-@[stacks 0H7M]
-theorem of_quotients_of_inf_eq_bot (hIJ : I ⊓ J = ⊥)
-    (hPI : Module.Projective (R ⧸ I) (P ⧸ (I • ⊤ : Submodule R P)))
-    (hPJ : Module.Projective (R ⧸ J) (P ⧸ (J • ⊤ : Submodule R P))) :
-    Module.Projective R P := sorry
-
 end Module.Projective

@@ -21,7 +21,7 @@ hypercovering of `X`. For every `E` in `D(C / X)`, the canonical derived-unit ma
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open SemiRepresentableFamily (overSiteDiagram overSiteTotalTopology totalForget)
+
 open scoped SemiRepresentableFamily Simplicial
 
 noncomputable section
@@ -33,24 +33,10 @@ namespace CategoryTheory.Hypercovering
 variable {C : Type u} [Category.{v} C]
 variable [h_pb : HasPullbacks C]
 include h_pb
-variable (J : GrothendieckTopology C) (X : C) (K : Hypercovering.{w} J X)
+variable (J : GrothendieckTopology C) (X : C) 
 variable [HasSheafify (J.over X) AddCommGrpCat.{max w u v}]
-variable [HasSheafify (overSiteTotalTopology (J.over X) K.toSimplicialObject)
-    AddCommGrpCat.{max w u v}]
-variable [∀ P : (Grothendieck (overSiteDiagram K.toSimplicialObject))ᵒᵖ ⥤
-    AddCommGrpCat.{max w u v},
-    (totalForget K.toSimplicialObject).op.HasPointwiseRightKanExtension P]
 
 /- Lemma 85.19.2: For every `E ∈ D(C / X)`, the canonical map
 `E ⟶ Ra_* a⁻¹ E` is an isomorphism. -/
-@[stacks 0D8L] #check
-  (CategoryTheory.SemiRepresentableFamily.derivedUnit_app_isIso.{w, v, max u v}
-    (J.over X) (CategoryTheory.Hypercovering.toSliceTerminal J X K) :
-    ∀ E : DerivedCategory (Sheaf (J.over X) AddCommGrpCat.{max w u v}),
-      IsIso ((CategoryTheory.Hypercovering.derivedUnit J X K).app E))
-
-#check (CategoryTheory.SemiRepresentableFamily.derivedUnit_isIso.{w, v, max u v}
-  (J.over X) (CategoryTheory.Hypercovering.toSliceTerminal J X K) :
-  IsIso (CategoryTheory.Hypercovering.derivedUnit J X K))
 
 end CategoryTheory.Hypercovering

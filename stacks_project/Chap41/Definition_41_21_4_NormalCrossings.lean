@@ -10,6 +10,3 @@ public import ReasLib.AlgebraicGeometry.Scheme.Divisor.NormalCrossings.EtaleLoca
 
 universe u
 
-#check (@AlgebraicGeometry.IsNormalCrossingsDivisor :
-  ∀ {X : AlgebraicGeometry.Scheme.{u}}, AlgebraicGeometry.IsLocallyNoetherian X →
-    X.IdealSheafData → Prop)

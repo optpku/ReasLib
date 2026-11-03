@@ -26,8 +26,5 @@ variable (F : 𝒞ᵒᵖ ⥤ Grpd.{v₂, w})
 is fibred in groupoids. This is the strict-presheaf specialization of
 `CoGrothendieck.forgetInGroupoids`.
 The result is registered as an instance in the neutral co-Grothendieck module. -/
-@[stacks 0049]
-#check (groupoidPresheafProjection.inGroupoids F :
-  Functor.IsFibered.InGroupoids (groupoidPresheafProjection F))
 
 end CategoryTheory.Pseudofunctor.CoGrothendieck

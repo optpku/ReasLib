@@ -45,21 +45,12 @@ abbrev complex :
   SheafOfModules.forget X.ringCatSheaf ⋙
     Presheaf.complex U cover
 
-/-- The module-valued Cech complex is zero-morphism preserving after forgetting scalars. -/
-instance complex_preservesZeroMorphisms :
-    (complex U cover).PreservesZeroMorphisms := sorry
-
 /-- The extended integer-indexed Cech row functor on module sheaves over a ringed space. -/
 abbrev extended (X : RingedSpace.{u}) (𝒰 : ι → Opens X.carrier) :
     X.Modules ⥤ CochainComplex (ModuleCat (RingedSpace.globalSectionsRing X)) ℤ :=
   complex (⊤ : Opens X.carrier)
       (fun i ↦ Over.mk (Opens.leTop (𝒰 i))) ⋙
     ComplexShape.embeddingUpNat.extendFunctor (ModuleCat (RingedSpace.globalSectionsRing X))
-
-/-- The extended Cech row functor preserves zero morphisms. -/
-instance extended_preservesZeroMorphisms
-    (X : RingedSpace.{u}) (𝒰 : ι → Opens X.carrier) :
-    (extended X 𝒰).PreservesZeroMorphisms := sorry
 
 /-- Degree-`p` module-valued Cech cohomology, functorial in the module sheaf. -/
 @[stacks 01EQ "module Cech cohomology functor"]
@@ -80,30 +71,5 @@ abbrev presheafCohomology (F : X.PresheafModules) (p : ℕ) :
 abbrev cohomology (F : X.Modules) (p : ℕ) :
     ModuleCat (sectionsRingOnOpen X U) :=
   (cohomologyFunctor U cover p).obj F
-
-/-- The Cech complex, extended by zero and localized in the bounded-below derived category. -/
-@[stacks 01EQ "derived module Cech source"]
-abbrev derivedSource :
-    X.Modules ⥤ DerivedCategory.Plus (ModuleCat (sectionsRingOnOpen X U)) :=
-  complex U cover ⋙
-    CochainComplex.Plus.extendNat (ModuleCat (sectionsRingOnOpen X U)) ⋙
-    DerivedCategory.Plus.Q
-
-/-- Bounded-below derived sections on `U`, restricted to module sheaves placed in degree zero. -/
-@[stacks 01EQ "derived module cohomology target"]
-abbrev derivedTarget :
-    X.Modules ⥤ DerivedCategory.Plus (ModuleCat (sectionsRingOnOpen X U)) :=
-  DerivedCategory.Plus.singleFunctor X.Modules 0 ⋙
-    Functor.RightDerived.Bounded.functor (moduleSectionsEvaluationFunctor X U)
-
-/-- The degree-`p` cohomology functor of canonical bounded-below derived sections on `U`. The
-integer grading is shared directly with the derived category; Cech delta functors specialize it
-to `(p : ℤ)` for `p : ℕ`. -/
-@[stacks 01EQ "bounded-derived module cohomology"]
-abbrev derivedCohomologyFunctor (p : ℤ) :
-    X.Modules ⥤ ModuleCat (sectionsRingOnOpen X U) :=
-  Functor.RightDerived.Bounded.degree (moduleSectionsEvaluationFunctor X U) p
-
-
 
 end AlgebraicGeometry.RingedSpace.ModuleCech

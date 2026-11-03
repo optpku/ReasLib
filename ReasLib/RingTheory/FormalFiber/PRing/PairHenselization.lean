@@ -26,14 +26,4 @@ universe u
 
 namespace IsPairHenselization
 
-/-- A henselization of a pair over a `P`-ring is again a `P`-ring when `P` has the locality,
-regular-ascent, faithfully-flat-descent, and separable-extension laws. -/
-@[stacks 0BKA "pair henselizations of P-rings"]
-theorem isPRing
-    (P : FieldAlgebraProperty.{u, u}) [P.IsLocal] [P.RegularFiberAscent]
-    [P.FaithfullyFlatDescent] [P.SeparableExtension]
-    {B A : Type u} [CommRing B] [CommRing A] {J : Ideal B}
-    [Algebra B A] {I : Ideal A} [IsPairHenselization B J A I]
-    (hB : IsPRing P B) : IsPRing P A := sorry
-
 end IsPairHenselization

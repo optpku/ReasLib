@@ -44,16 +44,6 @@ def HasAcyclicCechIntersections
       IsZero (F.H' q.1 (cechCoverIntersectionObject
         (FormalCoproduct.mk ι family) n i))
 
-/-- Project the acyclic-intersection condition to a positive degree and a chosen intersection. -/
-theorem HasAcyclicCechIntersections.isZero
-    {family : ι → Over U} {F : Sheaf J AddCommGrpCat.{v}}
-    (hacyclic : HasAcyclicCechIntersections family F)
-    {q : ℕ} (hq : 0 < q) (n : ℕ)
-    (i : cechCoverIntersectionIndex (FormalCoproduct.mk ι family) n) :
-    IsZero (F.H' q (cechCoverIntersectionObject
-      (FormalCoproduct.mk ι family) n i)) :=
-  sorry
-
 variable [HasProducts AddCommGrpCat.{v}]
 variable [HasWeakSheafify J AddCommGrpCat.{v}]
 variable
@@ -61,27 +51,5 @@ variable
     ((siteAbelianSectionsFunctor J U).mapHomotopyCategoryPlus ⋙
       DerivedCategory.Plus.Qh)
     (HomotopyCategory.Plus.quasiIso (Sheaf J AddCommGrpCat.{v}))]
-
-/-- Lemma 21.10.7 (03F7): acyclic iterated intersections make every normalized positive-degree
-Čech-to-site comparison an isomorphism. -/
-@[stacks 03F7 "Cech comparison isomorphism from acyclic intersections"]
-theorem cechCohomology_iso_siteCohomology_of_acyclic_intersections
-    (family : ι → Over U) (hfamily : (J.over U).CoversTop family)
-    (p : ℕ) (F : Sheaf J AddCommGrpCat.{v})
-    (hacyclic : HasAcyclicCechIntersections family F)
-    (f : (cechCohomologyOnSheaves J family (p + 1)).obj F ⟶ F.H' (p + 1) U)
-    (hf : Cech.IsComparison family (p + 1) F f) :
-    IsIso f :=
-  sorry
-
-/-- Companion projection of the acyclic-intersection comparison theorem. -/
-theorem Cech.IsComparison.isIso_of_acyclic_intersections
-    {family : ι → Over U} {p : ℕ} {F : Sheaf J AddCommGrpCat.{v}}
-    {f : (cechCohomologyOnSheaves J family (p + 1)).obj F ⟶ F.H' (p + 1) U}
-    (hf : Cech.IsComparison family (p + 1) F f)
-    (hfamily : (J.over U).CoversTop family)
-    (hacyclic : HasAcyclicCechIntersections family F) :
-    IsIso f :=
-  sorry
 
 end CategoryTheory

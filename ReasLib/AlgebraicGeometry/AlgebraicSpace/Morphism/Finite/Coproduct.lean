@@ -24,11 +24,4 @@ universe u v
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The morphism from the coproduct induced by a finite family of finite
-morphisms of algebraic spaces over a scheme with a common target is finite. -/
-instance isFinite_coproductDesc {S : Scheme.{u}} {ι : Type v} [Finite ι] [Small.{u} ι]
-    {X : ι → AlgebraicSpace S} {Y : AlgebraicSpace S} (f : ∀ i, X i ⟶ Y)
-    [∀ i, IsFinite (f i)] : IsFinite (coproductDesc f) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -25,9 +25,4 @@ variable (K : Complex (J := J) (O := O))
 
 /- Lemma 22.35.5 (09LY): for a complex `K` on a ringed site, derived tensoring with `K` over
 `endDGA K` is left adjoint to the concrete derived representable functor `RHom(K, -)`. -/
-@[stacks 09LY] #check
-  (Derived.adjunction K : Derived.tensorFunctor K ⊣ Derived.representableFunctor K)
 
-#check @Derived.representableFunctor
-#check @Derived.representableUnit
-#check @Derived.homEquiv

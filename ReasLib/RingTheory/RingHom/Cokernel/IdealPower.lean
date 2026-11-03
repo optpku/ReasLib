@@ -52,12 +52,6 @@ theorem isAnnihilatedByPower_iff (I : Ideal R) (f : R →+* S) :
 
 variable [Algebra R S]
 
-/-- For an algebra map, ideal-power annihilation of its additive cokernel agrees with
-ideal-power annihilation of the quotient by the range of its underlying linear map. -/
-theorem isAnnihilatedByPower_algebraMap_iff (I : Ideal R) :
-    IsAnnihilatedByPower I (algebraMap R S) ↔
-      Module.IsAnnihilatedByPower I (S ⧸ (Algebra.linearMap R S).range) := sorry
-
 end RingHom.Cokernel
 
 end

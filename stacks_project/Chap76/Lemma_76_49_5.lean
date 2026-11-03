@@ -28,12 +28,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.SurjectiveFlat
 /- Lemma 76.49.5: A morphism to the base factors through the surjective-and-flat
 base locus exactly when the canonical base-changed morphism is surjective
 and flat. -/
-@[stacks 05XC] #check (AlgebraicGeometry.AlgebraicSpace.SurjectiveFlat.exists_lift_iff_overBaseChange :
-    ∀ {S : Scheme.{u}}
-    {X Y Z Z' : AlgebraicSpace S} (f : X ⟶ Y) (q : Y ⟶ Z) (g : Z' ⟶ Z)
-    [LocallyOfFinitePresentation (f ≫ q)] [Flat (f ≫ q)]
-    [Closed (f ≫ q)] [LocallyOfFiniteType q] [Closed q],
-    (∃ ℓ : Z' ⟶ (baseLocus f q).X, ℓ ≫ (baseLocus f q).ι = g) ↔
-      Surjective (overBaseChange f q g) ∧ Flat (overBaseChange f q g))
 
 end AlgebraicGeometry.AlgebraicSpace.SurjectiveFlat

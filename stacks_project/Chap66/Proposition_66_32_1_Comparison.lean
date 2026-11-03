@@ -14,5 +14,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.QCoh.restrictToScheme :
-  ∀ {S : Scheme.{u}} (U : Over S), QCoh (ofOver U) ⥤ Scheme.QCoh U.left)

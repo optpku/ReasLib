@@ -21,14 +21,4 @@ space over `S`. The following are equivalent: there exists a sequential system
 of thickenings of affine schemes over `S` whose sheaf colimit is isomorphic to
 `X`, and there exists a directed affine thickening colimit presentation of `X`
 as in Definition 87.9.1 whose index type `Λ` is countable. -/
-@[stacks 0AII] #check
-  (AlgebraicGeometry.IsAffineFormalAlgebraicSpace.exists_natDirectedAffineThickeningColimit_iff :
-    ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-    (X : Sheaf (𝒮.bigTopology S) (Type (max u v)))
-    [IsAffineFormalAlgebraicSpace X],
-    (∃ D : ℕ ⥤ 𝒮.bigAffineSite S, IsNatDirectedAffineThickeningColimit D X) ↔
-      (∃ (Λ : Type (max u v)) (_ : Preorder Λ) (_ : IsDirected Λ (· ≤ ·))
-          (_ : Countable Λ) (D : Λ ⥤ 𝒮.bigAffineSite S),
-        IsDirectedAffineThickeningColimit D X))
+

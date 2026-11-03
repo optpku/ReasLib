@@ -32,21 +32,9 @@ namespace IndexedFiltration
 
 variable {I : Type*} [Preorder I] {A : C}
 
-/-- An indexed filtration is exhaustive exactly when the top subobject is the least upper
-bound of its stages. -/
-theorem isExhaustive_iff_isLUB
-    (F : IndexedFiltration I A) :
-    IsExhaustive F ↔ IsLUB (Set.range F.stage) ⊤ := sorry
-
 section ZeroObject
 
 variable [HasZeroObject C]
-
-/-- An indexed filtration is separated exactly when the bottom subobject is the greatest lower
-bound of its stages. -/
-theorem isSeparated_iff_isGLB
-    (F : IndexedFiltration I A) :
-    IsSeparated F ↔ IsGLB (Set.range F.stage) ⊥ := sorry
 
 end ZeroObject
 

@@ -32,13 +32,5 @@ variable {F : C ⥤ C} [F.PreservesZeroMorphisms]
 variable {S : ShortComplex C} [HasHomology S] [HasHomology (S.map F)]
 variable [F.PreservesLeftHomologyOf S]
 
-/-- Mapping a homology descent through `mapHomologyIso` agrees with descending the mapped cycles
-representative. -/
-theorem mapHomologyIso_hom_comp_descHomology {A : C}
-    (k : S.cycles ⟶ A) (hk : S.toCycles ≫ k = 0)
-    (hk_map : (S.map F).toCycles ≫ ((S.mapCyclesIso F).hom ≫ F.map k) = 0) :
-    (S.mapHomologyIso F).hom ≫ F.map (S.descHomology k hk) =
-      (S.map F).descHomology ((S.mapCyclesIso F).hom ≫ F.map k) hk_map := sorry
-
 end ShortComplex
 end CategoryTheory

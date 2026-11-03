@@ -21,10 +21,6 @@ the ambient groupoid two-fibre-product construction in its conclusion.
 
 namespace CategoryTheory
 
-#check @BasedFunctor.faithfulOfSource
-
 /- Lemma 8.6.8: the ambient two-fibre product of setoid sources is a stack in setoids. -/
-@[stacks 05UJ]
-#check @StackOver.Groupoids.TwoFibreProduct.isStackInSetoids_of_sources
 
 end CategoryTheory

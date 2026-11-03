@@ -27,11 +27,4 @@ namespace RingHom.Flat
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
-/-- Lemma 15.90.2 (Tag 05E9): a flat ring map inducing a bijection modulo `I` induces a
-bijection modulo every positive power of `I`. -/
-@[stacks 05E9]
-theorem quotientByIdeal_pow_bijective (f : R →+* S) (hf : f.Flat)
-    (I : Ideal R) (hquot : Function.Bijective (f.quotientByIdeal I)) (n : ℕ+) :
-    Function.Bijective (f.quotientByIdeal (I ^ (n : ℕ))) := sorry
-
 end RingHom.Flat

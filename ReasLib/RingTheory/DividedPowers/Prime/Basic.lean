@@ -31,11 +31,6 @@ ideal. -/
 abbrev dpowPrime (γ : DividedPowers I) (p : ℕ) [Fact p.Prime] : I → I :=
   fun x ↦ ⟨γ.dpow p x, γ.dpow_mem (Fact.out : p.Prime).ne_zero x.2⟩
 
-/-- Coercing the ideal-valued prime divided-power map recovers the ambient divided power. -/
-@[simp]
-theorem coe_dpowPrime_apply (γ : DividedPowers I) (p : ℕ) [Fact p.Prime] (x : I) :
-    (γ.dpowPrime p x : A) = γ.dpow p x := sorry
-
 /-- The correction term in the additivity identity for a candidate prime divided-power map. -/
 noncomputable def dpowPrimeAddCorrection (p : ℕ) (x y : I) : A :=
   Finset.sum (Finset.antidiagonal p) fun ij ↦
@@ -65,14 +60,6 @@ structure IsDpowPrime (δ : I → I) (p : ℕ) : Prop where
   add : ∀ x y : I,
     (δ (x + y) : A) = (δ x : A) + dpowPrimeAddCorrection p x y + δ y
 
-/-- The expansion of Function.IsDpowPrime into its three defining identities. -/
-theorem isDpowPrime_iff (δ : I → I) (p : ℕ) :
-    δ.IsDpowPrime p ↔
-      (∀ x : I, ((p ! : A) * (δ x : A)) = (x : A) ^ p) ∧
-        (∀ (a : A) (x : I), δ (a • x) = a ^ p • δ x) ∧
-          ∀ x y : I,
-            (δ (x + y) : A) = (δ x : A) + dpowPrimeAddCorrection p x y + δ y := sorry
-
 end Function
 
 namespace DividedPowers
@@ -80,11 +67,5 @@ namespace DividedPowers
 open Function
 
 variable {A : Type*} [CommRing A] {I : Ideal A}
-
-/-- The prime divided-power map of a divided power structure satisfies the three prime
-divided-power identities under the prime-to-p unit hypothesis. -/
-theorem isDpowPrime_dpowPrime (γ : DividedPowers I) (p : ℕ) [Fact p.Prime]
-    (hunit : ∀ n : ℕ, ¬p ∣ n → IsUnit (n : A)) :
-    (γ.dpowPrime p).IsDpowPrime p := sorry
 
 end DividedPowers

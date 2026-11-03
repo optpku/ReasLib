@@ -36,24 +36,9 @@ instance smallEtaleIdentity_isEquivalence (S : Scheme.{u}) :
 variable (S : Scheme.{u}) (Λ : Type u) [CommRing Λ]
   [HasWeakSheafify S.smallEtaleTopology (ModuleCat.{u} Λ)]
 
-/-- The canonical identity comparison for module inverse image, from uniqueness of adjoints. -/
-def moduleInverseImageIdentityIso :
-    (Sheaf.smallEtaleInverseImage (𝟙 S) (ModuleCat.{u} Λ)) ≅ 𝟭 (Sheaf S.smallEtaleTopology (ModuleCat.{u} Λ)) :=
-  Adjunction.leftAdjointIdIso
-    ((smallEtalePullback (𝟙 S)).sheafAdjunctionContinuous (ModuleCat.{u} Λ)
-      S.smallEtaleTopology S.smallEtaleTopology)
-    (Functor.sheafPushforwardContinuousId' (smallEtaleIdentityIso S)
-      (ModuleCat.{u} Λ) S.smallEtaleTopology)
-
 variable [∀ U : S.Etale,
     HasWeakSheafify (S.smallEtaleTopology.over U) (ModuleCat.{u} Λ)]
   [HasDerivedCategory (Sheaf S.smallEtaleTopology (ModuleCat.{u} Λ))]
-
-/-- Derived identity comparison, induced by the actual module-sheaf identity comparison. -/
-def derivedInverseImageIdentityIso :
-    etaleModuleDerivedInverseImage (𝟙 S) Λ ≅ 𝟭 ((DerivedCategory (Sheaf S.smallEtaleTopology (ModuleCat.{u} Λ)))) :=
-  Functor.MapDerivedCategory.functorIso (moduleInverseImageIdentityIso S Λ) ≪≫
-    ExactFunctor.MapDerivedCategory.idFunctorIso (Sheaf S.smallEtaleTopology (ModuleCat.{u} Λ))
 
 end AlgebraicGeometry.Scheme.Etale
 
@@ -98,16 +83,5 @@ end AlgebraicGeometry.Scheme.Etale
 end
 
 namespace AlgebraicGeometry.Scheme.Etale
-/-- Kan extension along an isomorphism of small étale sites exists:
-the inverse equivalence supplies its fixed universal-property model. -/
-instance smallEtaleIso_hasLeftKanExtension {S T : Scheme.{u}} (f : S ⟶ T) [IsIso f]
-    (A : Type v) [Category.{w} A] (F : T.Etaleᵒᵖ ⥤ A) :
-    (smallEtalePullback f).op.HasLeftKanExtension F := sorry
-
-/-- Every coefficient functor preserves Kan extension along a site equivalence. -/
-instance smallEtaleIso_preservesLeftKanExtensions {S T : Scheme.{u}} (f : S ⟶ T) [IsIso f]
-    (Λ : Type u) [CommRing Λ] :
-    (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
-      (smallEtalePullback f).op := sorry
 
 end AlgebraicGeometry.Scheme.Etale

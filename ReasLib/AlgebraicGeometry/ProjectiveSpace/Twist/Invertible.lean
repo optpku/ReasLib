@@ -24,9 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.ProjectiveSpace.twistingSheaf
 
-/-- Every canonical integral twisting sheaf on standard projective space is invertible. -/
-instance instInvertible
-    (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) :
-    Scheme.Modules.Invertible (ProjectiveSpace.twistingSheaf R n d) := sorry
-
 end AlgebraicGeometry.ProjectiveSpace.twistingSheaf

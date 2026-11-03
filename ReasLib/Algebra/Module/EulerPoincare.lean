@@ -37,15 +37,6 @@ def eval {A : Type u} [CommRing A] (φ : EulerPoincareFunction A)
     (M : Type v) [AddCommGroup M] [Module A M] [Module.Finite A M] : ℤ :=
   φ (K0.finiteClass A M)
 
-/-- An Euler-Poincaré function is additive on short exact sequences of finite modules. -/
-theorem eval_shortExact {A : Type u} [CommRing A]
-    {M' M M'' : Type v} [AddCommGroup M'] [AddCommGroup M] [AddCommGroup M'']
-    [Module A M'] [Module A M] [Module A M'']
-    [Module.Finite A M'] [Module.Finite A M] [Module.Finite A M'']
-    (φ : EulerPoincareFunction A) (f : M' →ₗ[A] M) (g : M →ₗ[A] M'')
-    (hf : Function.Injective f) (hg : Function.Surjective g) (hfg : Function.Exact f g) :
-    eval φ M = eval φ M' + eval φ M'' := sorry
-
 end EulerPoincareFunction
 
 end Module

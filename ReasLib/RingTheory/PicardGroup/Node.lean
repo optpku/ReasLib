@@ -27,8 +27,3 @@ theorem CommRing.Pic.subsingletonInt : Subsingleton (CommRing.Pic ℤ) := inferI
 theorem CommRing.Pic.subsingletonMvPolynomial {k : Type u} [Field k] :
     Subsingleton (CommRing.Pic (MvPolynomial (Fin 2) k)) := inferInstance
 
-/-- The Picard group of the nodal quotient of a two-variable polynomial ring over a field is subsingleton. -/
-instance CommRing.Pic.instSubsingletonQuotientSpanMul {k : Type u} [Field k] :
-    Subsingleton (CommRing.Pic (MvPolynomial (Fin 2) k ⧸
-      Ideal.span {(MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) k)})) :=
-  sorry

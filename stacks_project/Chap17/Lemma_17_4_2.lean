@@ -25,9 +25,6 @@ variable (s : I → ℱ.sections)
 
 /- Lemma 17.4.2: a family of global sections generates a module sheaf exactly when its germs
 span the stalk at every point. -/
-@[stacks 01AN]
-#check (CommRing.epi_iff_stalkSpan_eq_top s :
-  Epi (ℱ.freeHomEquiv.symm s) ↔ ∀ x : X, CommRing.stalkSpan s x = ⊤)
 
 /- A chosen generating family therefore spans every stalk. -/
-#check @CommRing.stalkSpan_eq_top
+

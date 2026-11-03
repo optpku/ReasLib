@@ -80,79 +80,7 @@ theorem agreesAwayFromCodimensionTwo_iff (D Z : X.IdealSheafData) :
         D.comap U.ι = Z.comap U.ι ∧
           irreducibleComponentsCodimAtLeast 2 (((Z.support : Set X) \ (U : Set X)) : Set X) := Iff.rfl
 
-/-- `D` is an effective Cartier divisor approximation to `Z` if it is an effective Cartier
-divisor contained in `Z` and agreeing with `Z` away from codimension `2`. -/
-def EffectiveCartierDivisorApproximation (D Z : X.IdealSheafData) : Prop :=
-  AlgebraicGeometry.IsEffectiveCartierDivisor D.subschemeι ∧
-    Z ≤ D ∧ D.agreesAwayFromCodimensionTwo Z
-
-/-- An effective Cartier divisor approximates a closed subscheme exactly when it is contained in
-that subscheme and agrees with it away from codimension `2`. -/
-theorem effectiveCartierDivisorApproximation_iff (D Z : X.IdealSheafData) :
-    EffectiveCartierDivisorApproximation D Z ↔
-      AlgebraicGeometry.IsEffectiveCartierDivisor D.subschemeι ∧
-        Z ≤ D ∧ D.agreesAwayFromCodimensionTwo Z := Iff.rfl
-
 namespace EffectiveCartierDivisorApproximation
-
-/-- A closed subscheme of a Noetherian scheme that is covered by integral effective Cartier
-divisors away from codimension `2` admits a finite weighted effective-Cartier approximation. -/
-theorem exists_weightedSum
-    [IsNoetherian X] (Z : X.IdealSheafData) (D : ι → X.IdealSheafData)
-    (hCartier : ∀ i, AlgebraicGeometry.IsEffectiveCartierDivisor (D i).subschemeι)
-    (hIntegral : ∀ i, IsIntegral (D i).subscheme)
-    (Z' : Set X) (hZ'closed : IsClosed Z')
-    (hZ'codim : irreducibleComponentsCodimAtLeast 2 Z')
-    (hcover : (Z.support : Set X) ⊆ Z' ∪ ⋃ i, ((D i).support : Set X)) :
-    ∃ a : ι →₀ ℕ,
-      EffectiveCartierDivisorApproximation (effectiveCartierDivisorWeightedSum a D) Z := sorry
-
-/-- A nowhere-dense closed subscheme of a Noetherian scheme whose ambient stalks along its
-support are unique factorization monoids is covered by integral effective Cartier divisors away
-from a closed subset of codimension at least `2`. -/
-theorem exists_cover_of_stalks_uniqueFactorizationMonoid
-    [IsNoetherian X] (Z : X.IdealSheafData)
-    (hnowhere : IsNowhereDense (Z.support : Set X))
-    (hUFD : ∀ x : X, x ∈ Z.support → UniqueFactorizationMonoid (X.presheaf.stalk x)) :
-    ∃ (ι : Type u) (D : ι → X.IdealSheafData) (Z' : Set X),
-      (∀ i, AlgebraicGeometry.IsEffectiveCartierDivisor (D i).subschemeι) ∧
-        (∀ i, IsIntegral (D i).subscheme) ∧
-          IsClosed Z' ∧ irreducibleComponentsCodimAtLeast 2 Z' ∧
-            (Z.support : Set X) ⊆ Z' ∪ ⋃ i, ((D i).support : Set X) := sorry
-
-/-- A nowhere-dense closed subscheme of a regular Noetherian scheme is covered by integral
-effective Cartier divisors away from a closed subset of codimension at least `2`. -/
-theorem exists_cover_of_regular
-    [IsNoetherian X] [Scheme.Regular X] (Z : X.IdealSheafData)
-    (hnowhere : IsNowhereDense (Z.support : Set X)) :
-    ∃ (ι : Type u) (D : ι → X.IdealSheafData) (Z' : Set X),
-      (∀ i, AlgebraicGeometry.IsEffectiveCartierDivisor (D i).subschemeι) ∧
-        (∀ i, IsIntegral (D i).subscheme) ∧
-          IsClosed Z' ∧ irreducibleComponentsCodimAtLeast 2 Z' ∧
-            (Z.support : Set X) ⊆ Z' ∪ ⋃ i, ((D i).support : Set X) := sorry
-
-/-- A nowhere-dense closed subscheme of a Noetherian scheme has an effective Cartier divisor
-approximation when its ambient stalks along the support are unique factorization monoids. -/
-theorem exists_of_stalks_uniqueFactorizationMonoid
-    [IsNoetherian X] (Z : X.IdealSheafData)
-    (hnowhere : IsNowhereDense (Z.support : Set X))
-    (hUFD : ∀ x : X, x ∈ Z.support → UniqueFactorizationMonoid (X.presheaf.stalk x)) :
-    ∃ D : X.IdealSheafData, EffectiveCartierDivisorApproximation D Z := by
-  obtain ⟨ι, D, Z', hCartier, hIntegral, hZ'closed, hZ'codim, hcover⟩ :=
-    exists_cover_of_stalks_uniqueFactorizationMonoid Z hnowhere hUFD
-  obtain ⟨a, ha⟩ := exists_weightedSum Z D hCartier hIntegral Z' hZ'closed hZ'codim hcover
-  exact ⟨effectiveCartierDivisorWeightedSum a D, ha⟩
-
-/-- A nowhere-dense closed subscheme of a regular Noetherian scheme has an effective Cartier
-divisor approximation. -/
-theorem exists_of_regular
-    [IsNoetherian X] [Scheme.Regular X] (Z : X.IdealSheafData)
-    (hnowhere : IsNowhereDense (Z.support : Set X)) :
-    ∃ D : X.IdealSheafData, EffectiveCartierDivisorApproximation D Z := by
-  obtain ⟨ι, D, Z', hCartier, hIntegral, hZ'closed, hZ'codim, hcover⟩ :=
-    exists_cover_of_regular Z hnowhere
-  obtain ⟨a, ha⟩ := exists_weightedSum Z D hCartier hIntegral Z' hZ'closed hZ'codim hcover
-  exact ⟨effectiveCartierDivisorWeightedSum a D, ha⟩
 
 end EffectiveCartierDivisorApproximation
 

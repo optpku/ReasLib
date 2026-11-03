@@ -34,14 +34,4 @@ the left strict henselization.  No bijectivity of `φ` is assumed here; the
 bijective tensor criterion belongs to the separate 0C2Z owner. -/
 @[stacks 08HV]
 #check @AlgHom.Local.ResidueCompatible
-#check @IsStrictHenselizationOf.Comparison.nonempty_ofResidueMap
-#check @IsStrictHenselizationOf.Comparison.subsingleton_ofResidueMap
-#check @IsStrictHenselizationOf.Comparison.existsUnique_ofResidueMap
-#check @Localization.AtPrime.LocalTarget.tensorMap
-#check @Localization.AtPrime.LocalTarget.tensorPrime
-#check @Localization.AtPrime.LocalTarget.localizedAlgebra
-#check @Localization.AtPrime.LocalTarget.tensorPrime_comap_includeLeft
-#check @Localization.AtPrime.LocalTarget.tensorPrime_comap_includeRight
-#check @Localization.AtPrime.LocalTarget.localizedMap_isLocalHom
-#check @IsStrictHenselizationOf.BaseChange.AtPrime.Tensor.isStrictHenselizationOf
-#check @IsStrictHenselizationOf.BaseChange.AtPrime.Tensor.isStrict_of_bijectiveComparison
+

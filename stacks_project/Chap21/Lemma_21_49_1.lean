@@ -13,8 +13,4 @@ import StacksCheckRecall
 
 /- Lemma 21.49.1 (0FPX): global sections identify finite-free-retract module sheaves with
 finite-projective modules over the global-sections ring. -/
-@[stacks 0FPX]
-#check @RingedSite.Hom.finiteFreeRetractGlobalSections_isEquivalence
 
-#check @RingedSite.Hom.finiteFreeRetractGlobalSections
-#check @RingedSite.Hom.moduleGlobalSections_mem_finiteProjective

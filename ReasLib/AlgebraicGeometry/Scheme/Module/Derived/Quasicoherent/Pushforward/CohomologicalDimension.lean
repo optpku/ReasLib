@@ -28,26 +28,6 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DerivedQCoh.pushforwardCohomologyIn
 
-/-- Over a quasi-compact base, derived pushforward along a quasi-compact and quasi-separated
-morphism has a uniform upper cohomological bound on complexes whose positive cohomology
-vanishes. -/
-theorem uniformUpperBound {X S : Scheme.{u}} (f : X ⟶ S)
-    [QuasiCompact f] [QuasiSeparated f] [CompactSpace S] :
-    ∃ N : ℤ, ∀ E : DerivedCategory.CohomologyIn
-      (RingedSpace.quasiCoherentModuleProperty X.toRingedSpace),
-      E.obj.IsLE 0 →
-        ((pushforwardCohomologyIn f).obj E).obj.IsLE (N - 1) := sorry
-
-/-- The upper cohomological bound for derived pushforward along a quasi-compact and
-quasi-separated morphism can be chosen uniformly after every base change. -/
-theorem baseChangeUpperBound {X S : Scheme.{u}} (f : X ⟶ S)
-    [QuasiCompact f] [QuasiSeparated f] [CompactSpace S] :
-    ∃ N : ℤ, ∀ ⦃S' : Scheme.{u}⦄ (g : S' ⟶ S)
-      (E : DerivedCategory.CohomologyIn
-        (RingedSpace.quasiCoherentModuleProperty (pullback f g).toRingedSpace)),
-      E.obj.IsLE 0 →
-        ((pushforwardCohomologyIn (pullback.snd f g)).obj E).obj.IsLE (N - 1) := sorry
-
 end AlgebraicGeometry.Scheme.DerivedQCoh.pushforwardCohomologyIn
 
 end

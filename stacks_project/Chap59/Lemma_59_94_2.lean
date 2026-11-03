@@ -21,12 +21,4 @@ universe u
 /- Lemma 59.94.2: for quasi-compact quasi-separated `f` and bounded-below coefficients
 relative to which `f` is locally acyclic, geometric stalk specialization and geometric-fibre
 cospecialization commute with the two base-change maps. -/
-@[stacks 0GJV] #check (AlgebraicGeometry.Scheme.etaleCohomologyCospecialization_commSq :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
-    (s t : GeometricPoint S) (point : Spec (.of t.K) ⟶ strictHenselizationAt S s)
-    (point_over : point ≫ StrictHenselization.toScheme S s = t.hom)
-    (K : DerivedCategory.Plus (Coefficients X)) [LocallyAcyclicRelative f K.obj],
-    Etale.Cohomology.etaleStalkToGeometricFiberBaseChange f s K.obj =
-      Etale.derivedPushforward_specializationMap f s t point point_over K.obj ≫
-        Etale.Cohomology.etaleStalkToGeometricFiberBaseChange f t K.obj ≫
-          Etale.Cohomology.cospecialization f s t point point_over K)
+

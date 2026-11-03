@@ -28,11 +28,4 @@ namespace LocalizedModule.Away
 variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommMonoid M] [Module R M]
 
-/-- Stacks 0H7N: if localizing `M` away from `f` is subsingleton and `f` acts
-injectively on `M`, then `M` is subsingleton. -/
-@[stacks 0H7N "vanishing detected by principal localization"]
-theorem subsingleton_of_isSMulRegular {f : R}
-    (hf : IsSMulRegular M f) (hAway : Subsingleton (LocalizedModule.Away f M)) :
-    Subsingleton M := sorry
-
 end LocalizedModule.Away

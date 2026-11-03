@@ -22,13 +22,11 @@ namespace Functor
 
 variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]
-variable (J : GrothendieckTopology D) (p : C ⥤ D) [IsStack.OnSite J p]
+variable (J : GrothendieckTopology D) (p : C ⥤ D) 
 
 /- Remark 60.11.4: in the small crystalline site and in the big crystalline site,
 a crystal in objects of `C` is a section functor whose composite with `p` is the
 identity and whose image morphisms are strongly cartesian. -/
-@[stacks 07IV] #check
-  (CategoryTheory.Functor.IsCartesianSection p : (D ⥤ C) → Prop)
 
 end Functor
 end CategoryTheory

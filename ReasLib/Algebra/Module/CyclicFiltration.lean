@@ -38,10 +38,6 @@ def IsQuotientEquivQuotient (N₁ N₂ : Submodule R M) : Prop :=
     ∃ I : Ideal R,
       Nonempty ((N₂ ⧸ N₁.submoduleOf N₂) ≃ₗ[R] R ⧸ I)
 
-/-- Adjoining one element to a submodule gives a cyclic quotient step. -/
-@[stacks 00KZ "adjoining one element gives a cyclic quotient"]
-theorem isQuotientEquivQuotient_sup_span (N : Submodule R M) (x : M) :
-    IsQuotientEquivQuotient N (N ⊔ span R ({x} : Set M)) := sorry
 /- Proof strategy: identify the quotient by `N` with the cyclic span of the
 class of `x`, then identify that cyclic module with `R ⧸ Ideal.torsionOf`. -/
 
@@ -74,11 +70,6 @@ namespace Module
 variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M]
 
-/-- Lemma 10.5.4 (Tag 00KZ): every finite module has a finite cyclic
-filtration from `⊥` to `⊤`. -/
-@[stacks 00KZ "finite cyclic filtration of a finite module"]
-theorem exists_finite_cyclic_filtration :
-    ∃ s : CyclicFiltration R M, s.head = ⊥ ∧ s.last = ⊤ := sorry
 /- Proof strategy: choose a finite generating family and append one
 `isQuotientEquivQuotient_sup_span` step for each generator. -/
 

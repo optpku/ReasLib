@@ -29,14 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.AffineDescendsAlong
 
-/-- A morphism property of algebraic spaces over a scheme that is stable under
-binary and nullary coproducts, detected by all affine-scheme base changes, and
-descending along surjective flat morphisms of affine schemes is fpqc local on
-the target. -/
-instance isLocalAtTargetFpqc {S : Scheme.{u}} {P : MorphismProperty (AlgebraicSpace S)}
-    [P.IsStableUnderCoproductsOfShape WalkingPair] [AffineLocalAtTarget P]
-    [P.IsStableUnderCoproductsOfShape Empty]
-    [AffineDescendsAlong P (@Flat S : MorphismProperty (AlgebraicSpace S))] :
-    P.IsLocalAtTarget (fpqcPrecoverage S) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.AffineDescendsAlong

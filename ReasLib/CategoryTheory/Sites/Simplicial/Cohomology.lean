@@ -29,20 +29,4 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Ty
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
 variable [IsMorphismDiagram C J]
 
-/-- Objectwise cohomology over a stage object agrees with cohomology on that stage
-after restricting the coefficient sheaf from the total site. -/
-@[stacks 0DBZ]
-theorem cohomologyOverObject_ofStage_iso
-    [HasSheafify (topology C J) AddCommGrpCat.{max w v}]
-    [HasExt.{w} (Sheaf (topology C J) AddCommGrpCat.{max w v})]
-    (n : SimplexCategory)
-    [HasSheafify ((J n).toGrothendieck) AddCommGrpCat.{max w v}]
-    [HasExt.{w} (Sheaf ((J n).toGrothendieck) AddCommGrpCat.{max w v})]
-    (U : C.obj n) (F : Sheaf (topology C J) AddCommGrpCat.{max w v}) (p : ℕ) :
-    IsIsomorphic
-      (Sheaf.cohomologyOverObject F ((ofStage C n).obj U) p)
-      (Sheaf.cohomologyOverObject
-        ((stageRestrict C J AddCommGrpCat.{max w v} n).obj F) U p) :=
-  sorry
-
 end CategoryTheory.SimplicialSites

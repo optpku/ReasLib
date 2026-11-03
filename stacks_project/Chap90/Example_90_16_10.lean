@@ -28,10 +28,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 /- Example 90.16.10: a prorepresentable functor `F : ArtinianLocalAlgCat Λ k ⥤ Type u`
 is a deformation functor, in the sense that the associated cofibered set
 `CategoryOfElements.π F` is a deformation category. -/
-@[stacks 06JB] #check (CategoryTheory.Functor.instIsDeformationCategory_π :
-  ∀ {F : ArtinianLocalAlgCat Λ k ⥤ Type u} [Functor.IsProrepresentable F],
-    Functor.IsDeformationCategory (CategoryOfElements.π F))
 
-#check (CategoryTheory.Functor.instIsPredeformationFunctor_of_isProrepresentable :
-  ∀ {F : ArtinianLocalAlgCat Λ k ⥤ Type u} [Functor.IsProrepresentable F],
-    Functor.IsPredeformationFunctor F)

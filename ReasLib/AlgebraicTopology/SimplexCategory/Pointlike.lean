@@ -23,9 +23,4 @@ open CategoryTheory
 
 namespace SimplexCategory
 
-/-- The identity cosimplicial object on the simplex category has pointlike Hom spaces. -/
-@[stacks 08QD "identity simplex-category Hom spaces"]
-theorem identity_hasHomSpaces :
-    CosimplicialObject.Pointlike.HasHomSpaces (𝟭 SimplexCategory) := sorry
-
 end SimplexCategory

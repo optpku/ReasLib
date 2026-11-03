@@ -34,19 +34,4 @@ namespace CategoryTheory.DerivedCategory.HasFiniteInjectiveDimension
 
 variable {R : Type u} [CommRing R] [IsNoetherianRing R]
 
-/-- Lemma 15.70.6, Stacks `0DW2`: a bounded-below complex with finite cohomology has finite
-injective dimension exactly when high derived extensions from all `R ⧸ J`, for `J` above a
-fixed ideal in the Jacobson radical, vanish. -/
-@[stacks 0DW2 "Noetherian ideal-quotient criterion"]
-theorem iff_eventually_idealQuotient_ext
-    (K : DerivedCategory.Plus (ModuleCat R))
-    (I : Ideal R) (hI : I ≤ Ring.jacobson R)
-    (hKfinite : ∀ i : ℤ,
-      Module.Finite R ((DerivedCategory.homologyFunctor (ModuleCat R) i).obj K.obj)) :
-    HasFiniteInjectiveDimension K.obj ↔
-      ∃ b : ℤ, ∀ J : Ideal R, I ≤ J → ∀ i : ℤ, b < i →
-        Subsingleton
-          (Ext⁽i⁾((DerivedCategory.singleFunctor (ModuleCat R) 0).obj
-            (ModuleCat.of R (R ⧸ J)), K.obj)) := sorry
-
 end CategoryTheory.DerivedCategory.HasFiniteInjectiveDimension

@@ -34,10 +34,6 @@ variable (G₁ G₂ : C ⥤ S)
 
 namespace CategoricalPullback.DiagonalModel.comparison
 
-/-- The canonical comparison between the two concrete models is an equivalence. -/
-instance isEquivalence :
-    (CategoricalPullback.DiagonalModel.comparison G₁ G₂).IsEquivalence := sorry
-
 end CategoricalPullback.DiagonalModel.comparison
 
 end

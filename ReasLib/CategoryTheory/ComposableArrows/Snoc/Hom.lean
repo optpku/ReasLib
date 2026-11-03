@@ -89,54 +89,5 @@ def snocComponents {n : ℕ} {F : ComposableArrows C n}
   Fin.lastCases (snocLastComponent (f := f) g)
     (fun i ↦ snocCastComponent (f := f) φ i)
 
-/-- On the initial segment, `snocComponents` is the transported old component. -/
-@[simp, stacks 014M "initial-component computation for snocComponents"]
-theorem snocComponents_castSucc {n : ℕ} {F : ComposableArrows C n}
-    {G : ComposableArrows C (n + 1)} {Y : C} {f : F.right ⟶ Y}
-    (φ : F ⟶ G.δlast) (g : Y ⟶ G.right) (i : Fin (n + 1)) :
-    snocComponents (f := f) φ g i.castSucc = snocCastComponent (f := f) φ i := sorry
-
-/-- The final member of `snocComponents` is the chosen final component. -/
-@[simp, stacks 014M "final-component computation for snocComponents"]
-theorem snocComponents_last {n : ℕ} {F : ComposableArrows C n}
-    {G : ComposableArrows C (n + 1)} {Y : C} {f : F.right ⟶ Y}
-    (φ : F ⟶ G.δlast) (g : Y ⟶ G.right) :
-    snocComponents (f := f) φ g (Fin.last (n + 1)) = snocLastComponent (f := f) g := sorry
-
-/-- The component family for a snoc extension is natural once the final square commutes. -/
-@[stacks 014M "naturality of the snoc component family"]
-theorem snocComponents_naturality {n : ℕ} {F : ComposableArrows C n}
-    {G : ComposableArrows C (n + 1)} {Y : C} {f : F.right ⟶ Y}
-    (φ : F ⟶ G.δlast) (g : Y ⟶ G.right)
-    (h : f ≫ g = φ.app (Fin.last n) ≫ G.map' n (n + 1)) (i : Fin (n + 1)) :
-    (snoc F Y f).map' i.1 (i.1 + 1) ≫ snocComponents (f := f) φ g i.succ =
-      snocComponents (f := f) φ g i.castSucc ≫ G.map' i.1 (i.1 + 1) := sorry
-
-/-- Extend a morphism on the initial segment across one final commuting square. -/
-@[stacks 014M "morphism out of a snoc extension"]
-def snocHom {n : ℕ} {F : ComposableArrows C n}
-    {G : ComposableArrows C (n + 1)} {Y : C} {f : F.right ⟶ Y}
-    (φ : F ⟶ G.δlast) (g : Y ⟶ G.right)
-    (h : f ≫ g = φ.app (Fin.last n) ≫ G.map' n (n + 1)) :
-    snoc F Y f ⟶ G :=
-  ComposableArrows.homMk (snocComponents (f := f) φ g)
-    (fun i hi ↦ snocComponents_naturality φ g h ⟨i, hi⟩)
-
-/-- The extended morphism has the transported old component on the initial segment. -/
-@[simp, stacks 014M "initial-component computation for snocHom"]
-theorem snocHom_app_castSucc {n : ℕ} {F : ComposableArrows C n}
-    {G : ComposableArrows C (n + 1)} {Y : C} {f : F.right ⟶ Y}
-    (φ : F ⟶ G.δlast) (g : Y ⟶ G.right)
-    (h : f ≫ g = φ.app (Fin.last n) ≫ G.map' n (n + 1)) (i : Fin (n + 1)) :
-    (snocHom φ g h).app i.castSucc = snocCastComponent (f := f) φ i := sorry
-
-/-- The final component of the extended morphism is the transported chosen map. -/
-@[simp, stacks 014M "final-component computation for snocHom"]
-theorem snocHom_app_last {n : ℕ} {F : ComposableArrows C n}
-    {G : ComposableArrows C (n + 1)} {Y : C} {f : F.right ⟶ Y}
-    (φ : F ⟶ G.δlast) (g : Y ⟶ G.right)
-    (h : f ≫ g = φ.app (Fin.last n) ≫ G.map' n (n + 1)) :
-    (snocHom φ g h).app (Fin.last (n + 1)) = snocLastComponent (f := f) g := sorry
-
 end ComposableArrows
 end CategoryTheory

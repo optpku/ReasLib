@@ -26,6 +26,4 @@ variable (F : A ⥤ B) (G : C ⥤ B) (H : D ⥤ C)
 /- Lemma 4.31.10 (Stacks 02XD): contracting the redundant middle object gives a canonical
 equivalence `((π₂ F G) ⊡ H) ≌ F ⊡ (H ⋙ G)`. The reusable owner is
 `CategoricalPullback.ForgetMiddle.equivalence`. -/
-@[stacks 02XD]
-#check (CategoryTheory.Limits.CategoricalPullback.ForgetMiddle.equivalence F G H :
-  ((CategoricalPullback.π₂ F G) ⊡ H) ≌ (F ⊡ (H ⋙ G)))
+

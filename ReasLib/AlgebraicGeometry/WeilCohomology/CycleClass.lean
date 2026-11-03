@@ -53,12 +53,6 @@ def ofLaws
   app := app
   naturality := naturality
 
-/-- Two cycle-class rules are equal when their objectwise graded ring
-homomorphisms agree. -/
-theorem ext
-    (gamma gamma' : CycleClass CH₀ CHgrade cyclePullback H Hdiag)
-    (h : ∀ X, gamma.app X = gamma'.app X) : gamma = gamma' := sorry
-
 end CycleClass
 
 end WeilCohomology

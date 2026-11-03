@@ -29,17 +29,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.ModuleDerived
 /- Lemma 76.52.14. Let `A` be a ring. Let `X` be an algebraic space separated, of
 finite presentation, and flat over `A`. Let `K` in `D_QCoh(𝒪_X)`. If `RΓ(X, E ⊗ᴸ K)`
 is perfect in `D(A)` for every perfect `E` in `D(𝒪_X)`, then `K` is `Spec(A)`-perfect. -/
-@[stacks 0GFL] #check
-  (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.isPerfectRelativeTo_of_globalSectionsTensor :
-    ∀ {A : Type u} [CommRing A]
-    {X : AlgebraicSpace (Spec (CommRingCat.of A))}
-    [Separated (SchemeRealization.toBase X)]
-    [FinitePresentation (SchemeRealization.toBase X)]
-    [Flat (SchemeRealization.toBase X)]
-    {K : ModuleDerived X} (hK : derivedQuasiCoherentModuleProperty X K)
-    (h : ∀ E : ModuleDerived X, IsPerfect E →
-      DerivedCategory.IsPerfect
-        ((Modules.globalSectionsOver (SchemeRealization.toBase X)).obj (E ⊗ᴸ K))),
-    IsPerfectRelativeTo (SchemeRealization.toBase X) K)
 
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived

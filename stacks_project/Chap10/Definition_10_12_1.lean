@@ -19,8 +19,4 @@ the reusable characterization API. -/
 @[stacks 00CW]
 #check @IsBilinearMap
 
-@[stacks 00CW]
-#check @IsBilinearMap.iff_isLinearMap
-@[stacks 00CW]
-#check @IsBilinearMap.iff_isLinearMap_curry
 #check @IsBilinearMap.toLinearMap

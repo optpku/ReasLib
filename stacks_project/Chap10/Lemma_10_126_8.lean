@@ -20,9 +20,6 @@ import StacksCheckRecall
 `S ⧸ I.map (algebraMap R S)` is of finite type over `R ⧸ I`, then `S` is of
 finite type over `R`.  The algebra-specialized reusable owner has exactly this
 typeclass interface. -/
-@[stacks 0G8U]
-#check @Algebra.FiniteType.of_quotient_nilpotent
 
 /- Map-first companion for consumers that do not install an ambient algebra. -/
-@[stacks 0G8U]
-#check @RingHom.FiniteType.of_quotient_nilpotent
+

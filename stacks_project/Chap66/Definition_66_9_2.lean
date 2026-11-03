@@ -20,4 +20,4 @@ variable {S : Scheme.{u}} (X : AlgebraicSpace S)
 /- Definition 66.9.2: for a scheme `S` and an algebraic space `X` over `S`, the dimension
 `dimension X` is the supremum of the étale-local dimensions `dimensionAt x` as `x` runs over
 `Points X`. This is not the topological Krull dimension of `|X|`. -/
-@[stacks 04N6] #check (AlgebraicGeometry.AlgebraicSpace.dimension X : WithBot ℕ∞)
+

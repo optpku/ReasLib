@@ -38,19 +38,5 @@ category of affine schemes as in Lemma 106.13.4, then there exist a scheme
 `M'` over the base, a morphism `f' : X' ⟶ (AlgebraicSpace.ofOver M').toGroupoids`,
 a separated étale morphism `g : AlgebraicSpace.ofOver M' ⟶ M`, and a 2-cell
 making the displayed square cartesian. -/
-@[stacks 0DUS]
-#check (AlgebraicGeometry.AlgebraicStack.IsWellNighAffine.exists_cartesian_separated_etale_scheme :
-    ∀ {S : Scheme.{u}} {X X' : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack X'] [IsWellNighAffine X]
-    (h : X' ⟶ X) [Etale h] [Separated h]
-    (h_isoAt : ∀ x : |X'|, automorphismGroup.IsIsoAt h x)
-    {M : AlgebraicSpace S} (f : X ⟶ M.toGroupoids)
-    [IsUniformCategoricalModuliSpaceIn (@AlgebraicSpace.IsAffine S) f],
-    ∃ (M' : Over S) (f' : X' ⟶ (AlgebraicSpace.ofOver M').toGroupoids)
-      (g : AlgebraicSpace.ofOver M' ⟶ M)
-      (α : h ≫ f ≅ f' ≫ AlgebraicSpace.toGroupoids.map g),
-      AlgebraicSpace.Etale g ∧ AlgebraicSpace.Separated g ∧
-        (PseudoPullbackCone.mk f (AlgebraicSpace.toGroupoids.map g)
-          X' h f' α).IsBilimit)
 
 end AlgebraicGeometry.AlgebraicStack.IsWellNighAffine

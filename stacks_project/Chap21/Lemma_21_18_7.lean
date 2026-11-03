@@ -21,9 +21,7 @@ global K-flatness assertion.
 
 /- Lemma 21.18.7: pullback along a continuous presentation of a morphism of ringed topoi
 preserves K-flat cochain complexes when the output site has enough points. -/
-@[stacks 0DEP]
-#check @SheafOfModules.RingedSite.modulePullbackComplex.isKFlat_of_hasEnoughPoints
 
 #check @SheafOfModules.RingedSite.moduleStructureMap
 #check @SheafOfModules.RingedSite.modulePullback
-#check @SheafOfModules.RingedSite.modulePullbackComplex
+

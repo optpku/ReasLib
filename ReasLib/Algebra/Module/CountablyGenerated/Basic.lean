@@ -34,15 +34,6 @@ namespace Submodule
 def CountablyGenerated (P : Submodule R M) : Prop :=
   ∃ s : Set M, s.Countable ∧ Submodule.span R s = P
 
-/-- `Submodule.CountablyGenerated` means precisely that the submodule is spanned by a countable
-subset. -/
-theorem countablyGenerated_iff {P : Submodule R M} :
-    P.CountablyGenerated ↔ ∃ s : Set M, s.Countable ∧ Submodule.span R s = P := sorry
-
-/-- The span of a countable subset is countably generated. -/
-theorem countablyGenerated_span {s : Set M} (hs : s.Countable) :
-    (Submodule.span R s).CountablyGenerated := sorry
-
 end Submodule
 
 namespace Module
@@ -54,11 +45,6 @@ variable (R M)
 def CountablyGenerated : Prop :=
   (⊤ : Submodule R M).CountablyGenerated
 
-/-- `Module.CountablyGenerated` means precisely that the module is spanned by a countable subset. -/
-theorem countablyGenerated_iff :
-    Module.CountablyGenerated R M ↔
-      ∃ s : Set M, s.Countable ∧ Submodule.span R s = (⊤ : Submodule R M) := sorry
-
 namespace CountablyGenerated
 
 /-- An `R`-module is the supremum of an independent family of countably generated submodules.
@@ -68,14 +54,6 @@ a chosen `DecidableEq` instance on the index type. -/
 def IsDirectSum : Prop :=
   ∃ (ι : Type x) (summand : ι → Submodule R M),
     iSupIndep summand ∧ iSup summand = ⊤ ∧ ∀ i, (summand i).CountablyGenerated
-
-/-- Characterization of `Module.CountablyGenerated.IsDirectSum` by its independent summands,
-spanning condition, and countable-generation condition. -/
-theorem isDirectSum_iff :
-    IsDirectSum.{u, v, x} R M ↔
-      ∃ (ι : Type x) (summand : ι → Submodule R M),
-        iSupIndep summand ∧ iSup summand = ⊤ ∧
-          ∀ i, (summand i).CountablyGenerated := sorry
 
 end CountablyGenerated
 
@@ -96,19 +74,6 @@ variable {R : Type u} [Ring R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
 namespace Module
-
-/-- `Module.IsDirectSumOfCountablyGenerated` records an internal direct-sum decomposition by
-countably generated submodules. -/
-theorem isDirectSumOfCountablyGenerated_iff :
-    Module.IsDirectSumOfCountablyGenerated.{u, v, x} R M ↔
-      ∃ (ι : Type x) (summand : ι → Submodule R M),
-        iSupIndep summand ∧ iSup summand = ⊤ ∧ ∀ i, (summand i).CountablyGenerated := sorry
-
-/-- The `DirectSum.IsInternal` compatibility predicate is equivalent to the canonical
-proposition-facing direct-sum predicate. -/
-theorem isDirectSumOfCountablyGenerated_iff_isDirectSum :
-    Module.IsDirectSumOfCountablyGenerated.{u, v, x} R M ↔
-      Module.CountablyGenerated.IsDirectSum.{u, v, x} R M := sorry
 
 end Module
 

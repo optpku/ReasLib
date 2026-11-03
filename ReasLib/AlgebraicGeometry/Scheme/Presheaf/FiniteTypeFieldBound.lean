@@ -35,14 +35,4 @@ def boundedOnFiniteTypeFields {S : Scheme.{u}} (F : (Over S)ᵒᵖ ⥤ Type u) :
     [LocallyOfFiniteType f],
       Cardinal.mk (F.obj (op (Over.mk f))) ≤ U.left.size
 
-/-- Boundedness on finite-type fields is equivalent to a uniform comparison
-of their value cardinalities with the size of a scheme over the base. -/
-theorem boundedOnFiniteTypeFields_iff {S : Scheme.{u}}
-    (F : (Over S)ᵒᵖ ⥤ Type u) :
-    boundedOnFiniteTypeFields F ↔
-      ∃ U : Over S, ∀ (k : Type u) [Field k]
-        (f : Spec (CommRingCat.of k) ⟶ S) [LocallyOfFiniteType f],
-          Cardinal.mk (F.obj (op (Over.mk f))) ≤ U.left.size :=
-  sorry
-
 end AlgebraicGeometry.Scheme.Over

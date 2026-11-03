@@ -36,25 +36,5 @@ universe u
     {S : Scheme.{u}} (hA : Spec (.of A) ⟶ S),
     specOver (Spec.map (CommRingCat.ofHom (algebraMap A B)) ≫ hA) ⟶ specOver hA)
 
-#check (AlgebraicGeometry.AffineFormalAlgebraicSpace.spfAdicCompletionMap :
-  ∀ {A : Type u} (B : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    {S : Scheme.{u}} (hA : Spec (.of A) ⟶ S) (I : Ideal A),
-    completionAlongSubspace
-        (closedImmersion (Spec.map (CommRingCat.ofHom (algebraMap A B)) ≫ hA)
-          (I.map (algebraMap A B))) ⟶
-      completionAlongSubspace (closedImmersion hA I))
-
-#check (AlgebraicGeometry.AffineFormalAlgebraicSpace.powerStageMap :
-  ∀ {A : Type u} (B : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    (I : Ideal A) (n : ℕ) {S : Scheme.{u}} (hA : Spec (.of A) ⟶ S),
-    powerStage (Spec.map (CommRingCat.ofHom (algebraMap A B)) ≫ hA)
-      (I.map (algebraMap A B)) n ⟶ powerStage hA I n)
-
-#check (AlgebraicGeometry.AffineFormalAlgebraicSpace.powerThickeningsMap :
-  ∀ {A : Type u} (B : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    (I : Ideal A) {S : Scheme.{u}} (hA : Spec (.of A) ⟶ S),
-    powerThickenings (Spec.map (CommRingCat.ofHom (algebraMap A B)) ≫ hA)
-      (I.map (algebraMap A B)) ⟶ powerThickenings hA I)
-
 #check (AlgebraicGeometry.AlgebraicSpace.Points :
   ∀ {S : Scheme.{u}}, AlgebraicSpace S → Type (u + 1))

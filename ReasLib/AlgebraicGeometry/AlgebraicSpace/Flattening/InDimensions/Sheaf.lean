@@ -26,13 +26,7 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Flattening
 
-variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (ℱ : X.Modules)
-variable [LocallyOfFiniteType f] [ℱ.IsQuasicoherent] [ℱ.IsFiniteType] (n : ℕ)
-
-/-- The functor detecting flatness in dimensions at least `n` is an fpqc sheaf on
-schemes over `Y`. -/
-theorem flatInDimensionsFunctor_isSheaf_fpqc :
-    Presheaf.IsSheaf (SchemeOver.fpqcTopology Y) (flatInDimensionsFunctor f ℱ n) :=
-  sorry
+variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) 
+variable [LocallyOfFiniteType f]   (n : ℕ)
 
 end AlgebraicGeometry.AlgebraicSpace.Flattening

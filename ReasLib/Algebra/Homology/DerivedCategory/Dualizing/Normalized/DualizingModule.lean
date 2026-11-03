@@ -31,16 +31,6 @@ noncomputable def dualizingModule
   (DerivedCategory.homologyFunctor (ModuleCat.{u} A)
     (-(((ringKrullDim A).unbotD 0).toNat : ℤ))).obj ω
 
-/-- If the Krull dimension is the natural number `d`, the dualizing module is the
-degree-`-d` cohomology module. -/
-theorem dualizingModule_eq_of_krullDim
-    (H : MonoidalClosed (DerivedCategory (ModuleCat.{u} A)))
-    (ω : DerivedCategory (ModuleCat.{u} A))
-    (hω : ω.IsNormalizedDualizingComplex H)
-    (d : ℕ) (hd : ringKrullDim A = d) :
-    dualizingModule H ω hω =
-      (DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-(d : ℤ))).obj ω := sorry
-
 end CategoryTheory.DerivedCategory.IsNormalizedDualizingComplex
 
 end

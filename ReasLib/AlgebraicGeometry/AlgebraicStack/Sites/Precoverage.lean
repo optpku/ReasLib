@@ -24,34 +24,4 @@ namespace AlgebraicGeometry.AlgebraicStack
 
 variable {S : Scheme.{u}}
 
-/-- The lisse-étale inclusion preserves selected covering families of the
-lisse-étale precoverage. -/
-instance lisseEtaleInclusion.instPrecoverageIsContinuous
-    (X : GroupoidsOver S) [AlgebraicStack X] :
-    Functor.Precoverage.IsContinuous (lisseEtaleInclusion X)
-      (lisseEtalePrecoverage X) X.etaleTopology.toPrecoverage :=
-  sorry
-
-/-- The lisse-étale inclusion is cocontinuous for selected covering families. -/
-instance lisseEtaleInclusion.instPrecoverageIsCocontinuous
-    (X : GroupoidsOver S) [AlgebraicStack X] :
-    Functor.Precoverage.IsCocontinuous (lisseEtaleInclusion X)
-      (lisseEtalePrecoverage X) X.etaleTopology.toPrecoverage :=
-  sorry
-
-/-- The flat-fppf inclusion preserves selected covering families of the
-flat-fppf precoverage. -/
-instance flatFppfInclusion.instPrecoverageIsContinuous
-    (X : GroupoidsOver S) [AlgebraicStack X] :
-    Functor.Precoverage.IsContinuous (flatFppfInclusion X)
-      (flatFppfPrecoverage X) (inheritedFppfTopology X).toPrecoverage :=
-  sorry
-
-/-- The flat-fppf inclusion is cocontinuous for selected covering families. -/
-instance flatFppfInclusion.instPrecoverageIsCocontinuous
-    (X : GroupoidsOver S) [AlgebraicStack X] :
-    Functor.Precoverage.IsCocontinuous (flatFppfInclusion X)
-      (flatFppfPrecoverage X) (inheritedFppfTopology X).toPrecoverage :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

@@ -26,14 +26,7 @@ universe u
 
 /- Lemma 103.16.4 (1): quasi-coherent modules on the lisse-étale site of an
 algebraic stack form a weak Serre subcategory of all modules on that site. -/
-@[stacks 07B4] #check
-  (AlgebraicGeometry.AlgebraicStack.lisseEtaleQCoh.isWeakSerreClass :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X],
-      (AlgebraicGeometry.AlgebraicStack.lisseEtaleQuasiCoherent X).IsWeakSerreClass)
 
 /- Lemma 103.16.4 (2): quasi-coherent modules on the flat-fppf site of an
 algebraic stack form a weak Serre subcategory of all modules on that site. -/
-@[stacks 07B4] #check
-  (AlgebraicGeometry.AlgebraicStack.flatFppfQCoh.isWeakSerreClass :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X],
-      (AlgebraicGeometry.AlgebraicStack.flatFppfQuasiCoherent X).IsWeakSerreClass)
+

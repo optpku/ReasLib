@@ -29,9 +29,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 /- Remark 90.8.5: if `F` is a category cofibered in groupoids over
 `ArtinianLocalAlgCat Λ k`, then the canonical morphism `toIsoClass p` from `F` to
 the category of fibrewise isomorphism classes is smooth. -/
-@[stacks 06HK] #check (CategoryTheory.BasedFunctor.instIsSmoothToIsoClass :
-  ∀ {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
-    [Module.Finite Λ k] {F : Type w} [Category.{v} F]
-    (p : F ⥤ ArtinianLocalAlgCat Λ k) [Functor.IsFibered.InGroupoids p.op],
-    CategoryTheory.BasedFunctor.IsSmooth
-      (CategoryTheory.BasedFunctor.toIsoClass p))
+

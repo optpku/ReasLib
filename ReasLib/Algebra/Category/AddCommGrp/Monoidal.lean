@@ -32,10 +32,6 @@ def integerModuleEquivalence : ModuleCat.{w} (ULift.{w} ℤ) ≌ AddCommGrpCat.{
 instance tensorMonoidalCategory : MonoidalCategory AddCommGrpCat.{w} :=
   CategoryTheory.Monoidal.transport integerModuleEquivalence
 
-/-- Integer tensor product is additive in each variable. -/
-instance tensorMonoidalPreadditive : MonoidalPreadditive AddCommGrpCat.{w} :=
-  sorry
-
 /-- The tensor product of additive groups is the underlying additive group of module tensor. -/
 def tensorObjIso (A B : AddCommGrpCat.{w}) :
     A ⊗ B ≅ integerModuleEquivalence.functor.obj

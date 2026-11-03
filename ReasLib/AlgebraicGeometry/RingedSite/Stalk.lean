@@ -34,32 +34,7 @@ variable [JC.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 variable [JD.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 variable {O : Sheaf JC CommRingCat.{w}}
 variable {O' : Sheaf JD CommRingCat.{w}}
-variable (f : RingedSite.Hom (RingedSite.ofCommRingSheaf JC O)
-  (RingedSite.ofCommRingSheaf JD O'))
+
 variable (p : GrothendieckTopology.Point.{w} JC)
-variable [InitiallySmall (f.base ⋙ p.fiber).Elements]
-
-/-- The image `f(p)` of a point under a morphism of commutative ringed sites, obtained by the
-canonical comap along the contravariant base functor. -/
-@[stacks 05V5 "image point"]
-abbrev pointMap : GrothendieckTopology.Point.{w} JD :=
-  p.comapOfMorphismOfSites (J := JD) f.base (hF := f.isMorphismOfSites)
-
-variable [(f.base.sheafPushforwardContinuous CommRingCat.{w} JD JC).IsRightAdjoint]
-
-/-- The coefficient-generic point-comap comparison specialized to commutative-ring-valued
-sheaves. -/
-noncomputable abbrev commRingFiberIso :
-    (pointMap f p).sheafFiber ≅
-      f.base.sheafPullback CommRingCat.{w} JD JC ⋙ p.sheafFiber :=
-  p.sheafFiberComapIsoOfMorphismOfSites (J := JD) f.base CommRingCat
-    (hF := f.isMorphismOfSites)
-
-/-- The canonical map `O'_{f(p)} ⟶ O_p` on commutative stalk rings. -/
-@[stacks 05V5 "stalk ring map"]
-noncomputable abbrev stalkMap :
-    (pointMap f p).stalkCommRing O' ⟶ p.stalkCommRing O :=
-  (commRingFiberIso f p).hom.app O' ≫
-    p.stalkCommRingMap (inverseImageStructureSheafMap f)
 
 end RingedSite.Hom

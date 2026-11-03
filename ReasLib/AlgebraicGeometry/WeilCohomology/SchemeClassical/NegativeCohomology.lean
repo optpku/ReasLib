@@ -33,14 +33,4 @@ variable {cyclePullback : ∀ {X Y : V},
   (X ⟶ Y) → CHgrade Y →ₐᵍ[ℤ] CHgrade X}
 variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 
-/-- If some represented object has nonzero cohomology in a negative cohomological
-degree for some Tate weight, then some nonempty equidimensional represented
-object fails to have separable closed points detecting degree-zero cohomology. -/
-theorem exists_not_hasSeparatingClosedPoints_of_negativeCohomology
-    (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward)
-    (hneg : ∃ (Y : V) (i j : ℤ), i < 0 ∧ Hgrade Y (i) ≠ ⊥) :
-    ∃ (X : V) (d : ℕ),
-      T.IsNonemptyEquidimensional X d ∧ ¬ T.HasSeparatingClosedPoints X := sorry
-
 end WeilCohomology.SchemeClassicalTheory

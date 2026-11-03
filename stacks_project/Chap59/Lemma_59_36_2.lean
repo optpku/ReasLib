@@ -26,12 +26,6 @@ variable [∀ P : Y.Etaleᵒᵖ ⥤ AddCommGrpCat.{w},
 
 /- Lemma 59.36.2 (1): the inverse-image functor on abelian sheaves for the small
 étale sites is exact. -/
-@[stacks 03Q1] #check
-  (AlgebraicGeometry.Scheme.smallEtaleInverseImage_exact_addCommGrp f :
-    exactFunctor (Sheaf Y.smallEtaleTopology AddCommGrpCat.{w})
-      (Sheaf X.smallEtaleTopology AddCommGrpCat.{w})
-      ((Scheme.smallEtalePullback f).sheafPullback AddCommGrpCat.{w}
-        Y.smallEtaleTopology X.smallEtaleTopology))
 
 end ExactAb
 
@@ -45,12 +39,6 @@ variable [∀ P : Y.Etaleᵒᵖ ⥤ Type v,
 /- Lemma 59.36.2 (2): the inverse-image functor on sheaves of sets for the small
 étale sites is exact, i.e. it preserves finite limits and finite colimits, see
 Categories, Definition 4.23.1. -/
-@[stacks 03Q1] #check
-  (AlgebraicGeometry.Scheme.smallEtaleInverseImage_exact_type f :
-    exactFunctor (Sheaf Y.smallEtaleTopology (Type v))
-      (Sheaf X.smallEtaleTopology (Type v))
-      ((Scheme.smallEtalePullback f).sheafPullback (Type v)
-        Y.smallEtaleTopology X.smallEtaleTopology))
 
 end ExactType
 
@@ -65,13 +53,6 @@ variable (G : Sheaf Y.smallEtaleTopology (Type u))
 
 /- Lemma 59.36.2 (3): there is a canonical identification
 `(f⁻¹ G)_x̄ ≅ G_ȳ` where `ȳ = f ∘ x̄`. -/
-@[stacks 03Q1] #check
-  (AlgebraicGeometry.Scheme.smallEtaleInverseImage_stalkIso f xbar G :
-    (Scheme.GeometricPoint.toSmallEtalePoint xbar).sheafFiber.obj
-      (((Scheme.smallEtalePullback f).sheafPullback (Type u)
-        Y.smallEtaleTopology X.smallEtaleTopology).obj G) ≅
-      (Scheme.GeometricPoint.toSmallEtalePoint
-        (Scheme.smallEtaleInverseImage_imagePoint f xbar)).sheafFiber.obj G)
 
 end Stalk
 

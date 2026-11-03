@@ -49,20 +49,6 @@ noncomputable abbrev restrictScalars
     ChainComplex (ModuleCat.{max v w} R) ℕ :=
   restrictScalarsAlong P (algebraMap R B)
 
-/-- The differentials above degree one vanish after restricting scalars along any ring
-homomorphism on a naive cotangent complex. -/
-@[simp, stacks 07BN]
-theorem restrictScalarsAlong_d_succ_succ
-    (P : Extension.{w} A B) {R : Type x} [CommRing R] (f : R →+* B) (n : ℕ) :
-    (restrictScalarsAlong P f).d (n + 2) (n + 1) = 0 := sorry
-
-/-- The differentials above degree one vanish after restricting scalars on a
-naive cotangent complex. -/
-@[simp, stacks 07BN]
-theorem restrictScalars_d_succ_succ
-    (P : Extension.{w} A B) (R : Type x) [CommRing R] [Algebra R B] (n : ℕ) :
-    (restrictScalars P R).d (n + 2) (n + 1) = 0 := sorry
-
 end Algebra.Extension.NaiveCotangent
 
 namespace NaiveCotangent

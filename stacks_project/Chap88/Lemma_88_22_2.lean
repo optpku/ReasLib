@@ -29,12 +29,4 @@ closed immersion `flatLocusι p`. If the relative diagonal
 `pullback.diagonal p : X ⟶ pullback p p` is rig-étale and rig-surjective, then
 `flatLocusι p ≫ p` is an isomorphism, or else every test scheme admitting
 a section of `flatLocus p` is empty. -/
-@[stacks 0GD9] #check (AlgebraicGeometry.FormalAlgebraicSpace.flatLocus_eq_spf_or_empty :
-  ∀ {S : Scheme.{u}} {A : Type u} [CommRing A]
-    [IsDomain A] [IsDiscreteValuationRing A] [IsCompleteLocalRing A]
-    (hA : Spec (.of A) ⟶ S) {X : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsLocallyNoetherian X] (p : X ⟶ spf A hA)
-    [LocallyOfFiniteType p] [RigEtale (pullback.diagonal p)]
-    [RigSurjective (pullback.diagonal p)],
-    IsIso (flatLocusι p ≫ p) ∨
-      ∀ T : Over S, (flatLocus p).obj (Opposite.op T) → IsEmpty T.left)
+

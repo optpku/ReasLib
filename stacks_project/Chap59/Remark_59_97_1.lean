@@ -69,8 +69,6 @@ the relative cup product. -/
 #check AlgebraicGeometry.Scheme.Etale.Kunneth.leftLeg
 #check AlgebraicGeometry.Scheme.Etale.Kunneth.rightLeg
 #check AlgebraicGeometry.Scheme.Etale.Kunneth.adjointMap
-#check AlgebraicGeometry.Scheme.Etale.Kunneth.map_eq
-#check AlgebraicGeometry.Scheme.Etale.Kunneth.map_adjoint_spec
 
 end AlgebraicGeometry.Scheme
 

@@ -34,18 +34,4 @@ variable (K L M : CochainComplex (ModuleCat R) ℤ)
 
 /- Lemma 15.72.6: the canonical map
 `Hom^•(L, M) ⊗ K ⟶ Hom^•(Hom^•(K, L), M)`. -/
-@[stacks 0A60 "tensor-to-iterated module-valued Hom comparison"]
-#check CategoryTheory.CochainComplex.InternalHom.Module.iterated K L M
 
-#check @CategoryTheory.CochainComplex.InternalHom.Module.iterated_natural_source
-#check @CategoryTheory.CochainComplex.InternalHom.Module.iterated_natural_middle
-#check @CategoryTheory.CochainComplex.InternalHom.Module.iterated_natural_target
-#check @CategoryTheory.CochainComplex.InternalHom.Module.Iterated.coordinate
-#check @CategoryTheory.CochainComplex.InternalHom.Module.Iterated.component_tmul_apply
-#check @CategoryTheory.CochainComplex.InternalHom.Module.Iterated.componentBlock
-#check @CategoryTheory.CochainComplex.InternalHom.Module.Iterated.componentBlock_π
-#check @CategoryTheory.CochainComplex.InternalHom.Module.Iterated.block
-#check @CategoryTheory.CochainComplex.InternalHom.Module.Iterated.block_isIso
-
-#print axioms CategoryTheory.CochainComplex.InternalHom.Module.iterated
-#print axioms CategoryTheory.CochainComplex.InternalHom.Module.Iterated.component

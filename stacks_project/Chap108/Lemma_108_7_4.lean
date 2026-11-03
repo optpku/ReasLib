@@ -26,9 +26,4 @@ universe u
 
 /- Lemma 108.7.4: An open immersion of algebraic spaces separated and of finite
 presentation over `B` induces an open immersion of their Hilbert functors. -/
-@[stacks 0DPE] #check (AlgebraicGeometry.AlgebraicSpace.Hilbert.isOpenImmersion_map :
-  ∀ {S : Scheme.{u}} {X Y B : AlgebraicSpace S}
-    (π : X ⟶ Y) (y : Y ⟶ B) [IsOpenImmersion π]
-    [Separated (π ≫ y)] [FinitePresentation (π ≫ y)]
-    [Separated y] [FinitePresentation y],
-    Hilbert.IsOpenImmersionOnSchemesOver (Hilbert.map π y))
+

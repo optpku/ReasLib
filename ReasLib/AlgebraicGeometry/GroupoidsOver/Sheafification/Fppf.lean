@@ -33,10 +33,4 @@ instance inheritedFppfTopology_hasWeakSheafify :
     HasWeakSheafify (inheritedFppfTopology X) AddCommGrpCat.{u} :=
   Sheafification.stackHasWeakSheafify X
 
-/-- On the inherited fppf topology of a category fibred in groupoids, sheafification
-equivalences are the locally bijective morphisms. -/
-instance inheritedFppfTopology_wEqualsLocallyBijective :
-    (inheritedFppfTopology X).WEqualsLocallyBijective AddCommGrpCat.{u} :=
-  sorry
-
 end AlgebraicGeometry.GroupoidsOver

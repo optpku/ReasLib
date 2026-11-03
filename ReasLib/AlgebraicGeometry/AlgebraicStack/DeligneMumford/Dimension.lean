@@ -24,12 +24,4 @@ namespace AlgebraicGeometry.DeligneMumfordStack
 
 open AlgebraicStack
 
-/-- The dimension at a point of a quasi-separated locally Noetherian Deligne–Mumford
-stack equals the local topological Krull dimension of its space of points. -/
-theorem dimensionAt_eq_topologicalKrullDimAt {S : Scheme.{u}} {X : GroupoidsOver S}
-    [DeligneMumfordStack X] [AlgebraicStack.IsLocallyNoetherian X]
-    [IsQuasiSeparated X] (x : Points X) :
-    dimensionAt x = dimensionToEInt (topologicalKrullDimAt x) :=
-  sorry
-
 end AlgebraicGeometry.DeligneMumfordStack

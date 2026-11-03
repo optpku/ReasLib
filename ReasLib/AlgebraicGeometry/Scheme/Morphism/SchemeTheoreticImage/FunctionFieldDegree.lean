@@ -28,22 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- The canonical map from a closed subscheme of a proper scheme to its image under a
-morphism between schemes proper over the same base is surjective. -/
-instance instSurjectiveToImageOfClosedSubschemeProperOver
-    {S : Scheme.{u}} {X Y : Over S} [IsProper X.hom] [IsProper Y.hom]
-    (f : Y ⟶ X) (Z : Y.left.IdealSheafData) :
-    Surjective (toImage (Z.subschemeι ≫ f.left)) := sorry
-
-/-- If an integral closed subscheme and its scheme-theoretic image under a morphism of
-proper schemes over a field have the same dimension, the canonical map to the image induces
-a finite extension of function fields. -/
-theorem finiteFunctionFieldExtension_toImage_of_image_topologicalKrullDim_eq
-    {k : Type u} [Field k]
-    {X Y : Over (Spec (CommRingCat.of k))} [IsProper X.hom] [IsProper Y.hom]
-    (f : Y ⟶ X) (Z : Y.left.IdealSheafData) [IsIntegral Z.subscheme]
-    {d : ℕ} (hZdim : topologicalKrullDim Z.subscheme = d)
-    (hImageDim : topologicalKrullDim (image (Z.subschemeι ≫ f.left)) = d) :
-    (toImage (Z.subschemeι ≫ f.left)).FiniteFunctionFieldExtension := sorry
-
 end AlgebraicGeometry.Scheme.Hom

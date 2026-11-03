@@ -24,7 +24,6 @@ is a functor C ⟶ Finite-G-Sets whose action is continuous for that topology. -
   {C : Type u} → [Category.{v} C] → (F : C ⥤ FintypeCat.{w}) →
     C ⥤ Action FintypeCat.{w} (Aut F))
 
-#check PreGaloisCategory.finiteActionFunctor_comp_forget₂_eq
 #check PreGaloisCategory.continuousSMul_aut_fiber
 #check
   (fun {C : Type u} [Category.{v} C] (F : C ⥤ FintypeCat.{w}) ↦

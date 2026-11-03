@@ -28,14 +28,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace CategoryTheory.GroupoidInFunctors
 
-/-- The quotient of a smooth groupoid in functors on `ArtinianLocalAlgCat Λ k`
-satisfies the Rim-Schlessinger condition if its object and arrow functors satisfy
-Schlessinger's (H4). -/
-@[stacks 06KT]
-theorem hasRimSchlessinger_quotient
-    (G : GroupoidInFunctors.{u + 1, u, w} (ArtinianLocalAlgCat Λ k))
-    [IsSmooth G.s G.t] (hU : Functor.HasSchlessingerH4 G.U)
-    (hR : Functor.HasSchlessingerH4 G.R) :
-    Functor.HasRimSchlessinger G.quotient.p := sorry
-
 end CategoryTheory.GroupoidInFunctors

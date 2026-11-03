@@ -20,18 +20,3 @@ universe u
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.pushforward :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → X.Modules ⥤ Y.Modules)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.pushforward_eq :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      AlgebraicGeometry.AlgebraicSpace.Modules.pushforward f =
-        (AlgebraicGeometry.AlgebraicSpace.ringedToposHom f).modulePushforward)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.pullbackPushforwardAdjunction :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      AlgebraicGeometry.AlgebraicSpace.Modules.pullback f ⊣
-        AlgebraicGeometry.AlgebraicSpace.Modules.pushforward f)

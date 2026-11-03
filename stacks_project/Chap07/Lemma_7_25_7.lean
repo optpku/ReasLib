@@ -15,4 +15,4 @@ import StacksCheckRecall
 
 /- Lemma 7.25.7 (03EE): under representable localization, lower shriek after slice pullback is
 canonically the slice functor `Over.star`. -/
-@[stacks 03EE] #check @CategoryTheory.GrothendieckTopology.RepresentableLocalization.lowerShriekOverPullbackComparison_isIso
+

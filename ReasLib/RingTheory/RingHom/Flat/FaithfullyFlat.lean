@@ -26,11 +26,4 @@ namespace RingHom.Flat
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Stacks `039V`: if an `S`-module is flat over `R` and faithfully flat over
-`S`, then the algebra map from `R` to `S` is flat. -/
-@[stacks 039V]
-theorem of_flat_of_faithfullyFlat (M : Type w) [AddCommGroup M] [Module S M]
-    [Module.Flat R (RestrictScalars R S M)] [Module.FaithfullyFlat S M] :
-    (algebraMap R S).Flat := sorry
-
 end RingHom.Flat

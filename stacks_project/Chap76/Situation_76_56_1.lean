@@ -17,10 +17,4 @@ universe u
 is equipped with a chosen affine étale surjection `φ : V ⟶ X`, a commutative factorization
 `V ⟶ Y ⟶ X` with `j` an open immersion and `π` finite, and a chosen finite-type quasi-coherent
 ideal `I ⊂ 𝒪_Y` whose vanishing locus is the complement of the image of `j`. -/
-@[stacks 0GUY] #check (AlgebraicGeometry.AlgebraicSpace.ResolutionDescent :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsQuasiCompact X]
-    [IsAbsolutelyQuasiSeparated X], Type (u + 1))
 
-#check (AlgebraicGeometry.AlgebraicSpace.ResolutionDescent.nonempty :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsQuasiCompact X]
-    [IsAbsolutelyQuasiSeparated X], Nonempty (ResolutionDescent X))

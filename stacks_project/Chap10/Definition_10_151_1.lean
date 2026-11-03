@@ -23,13 +23,9 @@ import StacksCheckRecall
 @[stacks 00UT]
 #check @Algebra.GUnramified
 #check @RingHom.GUnramified
-#check @RingHom.unramified_algebraMap
-#check @RingHom.gUnramified_algebraMap
+
 @[stacks 00UT]
 #check @Algebra.UnramifiedAt
 @[stacks 00UT]
 #check @Algebra.GUnramifiedAt
-#check @Algebra.UnramifiedAt.iff_exists_away
-#check @Algebra.GUnramifiedAt.iff_exists_away
-#check @Algebra.UnramifiedAt.iff_isUnramifiedAt
-#check @Algebra.GUnramifiedAt.iff_isUnramifiedAt
+

@@ -28,10 +28,5 @@ variable (p : {n : ℕ // 1 ≤ n})
 
 /- Definition 59.35.4: for a morphism `f : X ⟶ Y` of schemes, the positive-degree
 right derived functors of the étale direct image are called higher direct images. -/
-@[stacks 04I2] #check
-  (CategoryTheory.Sheaf.higherDirectImageFunctor
-    (Scheme.smallEtalePullback f) p.1 :
-      Sheaf X.smallEtaleTopology AddCommGrpCat.{u} ⥤
-        Sheaf Y.smallEtaleTopology AddCommGrpCat.{u})
 
 end

@@ -30,23 +30,6 @@ universe u v
 variable {k : Type u} {K : Type v}
 variable [Field k] [Field K] [Algebra k K]
 
-/-- A field extension separable over its base is geometrically reduced over that base. -/
-@[stacks 030U]
-theorem isGeometricallyReduced [IsSeparableOver k K] :
-    Algebra.IsGeometricallyReduced k K := sorry
-
-/-- Explicit-hypothesis form of `isGeometricallyReduced`; use this bridge when separability is
-available as a proposition value rather than an installed instance. -/
-@[stacks 030U "explicit hypothesis bridge"]
-theorem isGeometricallyReduced_of (hsep : IsSeparableOver k K) :
-    Algebra.IsGeometricallyReduced k K := sorry
-
-/-- For any field extension, separability over the base is equivalent to geometric reducedness
-of the target field over its base. -/
-@[stacks 030U "field-target equivalence"]
-theorem iff_isGeometricallyReduced :
-    IsSeparableOver k K ↔ Algebra.IsGeometricallyReduced k K := sorry
-
 end Algebra.IsSeparableOver
 
 namespace Algebra.IsSeparableOver.CharP
@@ -55,11 +38,5 @@ universe u v
 
 variable {k : Type u} {K : Type v} [Field k] [Field K] [Algebra k K]
 variable {p : ℕ} [Fact p.Prime] [CharP k p]
-
-/-- In characteristic `p`, separability over the base is equivalent to
-geometric reducedness of the target field over its base. -/
-@[stacks 030W]
-theorem iff_isGeometricallyReduced :
-    Algebra.IsSeparableOver k K ↔ Algebra.IsGeometricallyReduced k K := sorry
 
 end Algebra.IsSeparableOver.CharP

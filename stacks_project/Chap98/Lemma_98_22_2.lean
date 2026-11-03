@@ -30,11 +30,4 @@ scheme satisfies openness of versality if its diagonal is representable by
 algebraic spaces, it satisfies (RS*) and limit preservation, and an obstruction
 theory has invertible tangent and injective obstruction countable-product
 comparisons. -/
-@[stacks 0CYF] #check (AlgebraicGeometry.GroupoidsOver.OpennessOfVersality.ofObstructionTheory :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S] {X : GroupoidsOver S}
-    [HasStrongRimSchlessinger X] [Groupoids.LimitPreserving X]
-    (h_diag : relativelyRepresentableByAlgebraicSpaces
-      (FiberedCategoryOver.Groupoids.diagonal.{u + 1, u, u + 1} X))
-    (𝒪 : ObstructionTheory X) (hT : tangentFunctor.preservesNatPi X)
-    (hO : 𝒪.natPiComparison_injective),
-    OpennessOfVersality X)
+

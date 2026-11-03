@@ -26,16 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.Thickening.IsUniversalFirstOrder
 
-/-- Pulling the canonical relative-differentials comparison for a universal first-order
-thickening of a formally unramified morphism back to its closed subscheme is an isomorphism. -/
-theorem pullbackDifferentialsComparison_isIso {X S : Scheme.{u}}
-    (T : Thickening.Over X) (f : X ⟶ S)
-    [FormallyUnramified T.left.hom] [IsUniversalFirstOrder T] :
-    IsIso
-      ((pullbackCongr T.hom.w).inv.app Ω[f.toShHom] ≫
-        (pullbackComp T.hom.left T.right.hom).inv.app Ω[f.toShHom] ≫
-          (pullback T.hom.left).map
-            (AlgebraicGeometry.Scheme.Hom.Conormal.Differentials.comparison
-              T.right.hom f)) := sorry
-
 end AlgebraicGeometry.Thickening.IsUniversalFirstOrder

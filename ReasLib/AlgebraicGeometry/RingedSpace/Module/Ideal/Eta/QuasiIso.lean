@@ -29,18 +29,5 @@ namespace AlgebraicGeometry.RingedSpace.IdealSheaf.Eta
 
 variable {X : RingedSpace.{u}}
 variable (I : Subobject (SheafOfModules.unit X.ringCatSheaf : X.Modules))
-variable [isInvertibleObject (I : X.Modules)]
-
-/-- The eta map induced by a quasi-isomorphism between complexes with degreewise monic
-`I`-action is a quasi-isomorphism. -/
-theorem map_quasiIso {K L : CochainComplex X.Modules ℤ} (φ : K ⟶ L)
-    [IsActionMono.Complex I K] [IsActionMono.Complex I L] [QuasiIso φ] :
-    QuasiIso (map I φ) := sorry
-
-/-- Lemma 20.55.6 (0F8P): the eta functor preserves quasi-isomorphisms between complexes in its
-canonical degreewise action-monic domain. -/
-@[stacks 0F8P, instance]
-theorem functor_map_quasiIso {K L : Domain I} (φ : K ⟶ L) [QuasiIso φ.hom] :
-    QuasiIso ((functor I).map φ) := sorry
 
 end AlgebraicGeometry.RingedSpace.IdealSheaf.Eta

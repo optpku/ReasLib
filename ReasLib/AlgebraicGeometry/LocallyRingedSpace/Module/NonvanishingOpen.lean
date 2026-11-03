@@ -45,22 +45,6 @@ end Hom
 
 namespace SectionNonvanishing
 
-/-- The nonvanishing locus of a module section pulls back along every morphism of locally ringed
-spaces. No invertibility hypothesis is needed at the level of underlying loci. -/
-theorem preimage_locus (f : Y ⟶ X) (L : X.Modules) (s : L.sections) :
-    f.base ⁻¹' RingedSpace.sectionNonvanishingLocus X.toRingedSpace L s =
-      RingedSpace.sectionNonvanishingLocus Y.toRingedSpace
-        ((RingedSpace.Hom.pullback f.toShHom).obj L) (Hom.pullbackSections f s) := sorry
-
-/-- Remark 17.25.11 (0H78): the inverse image of the nonvanishing open of a section of an
-invertible module sheaf is the nonvanishing open of its pulled-back section. -/
-@[stacks 0H78]
-theorem comap_open (f : Y ⟶ X) (L : X.Modules)
-    [MonoidalCategory.isInvertibleObject L] (s : L.sections) :
-    Opens.comap f.base.hom (RingedSpace.sectionNonvanishingOpen X.toRingedSpace L s) =
-      RingedSpace.sectionNonvanishingOpen Y.toRingedSpace
-        ((RingedSpace.Hom.pullback f.toShHom).obj L) (Hom.pullbackSections f s) := sorry
-
 end SectionNonvanishing
 
 end AlgebraicGeometry.LocallyRingedSpace

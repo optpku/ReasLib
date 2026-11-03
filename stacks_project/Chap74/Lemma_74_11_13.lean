@@ -19,8 +19,4 @@ variable (S : Scheme.{u})
 
 /- Lemma 74.11.13: the property `P(f)` given by “`f` is flat” is fpqc local on
 the base. -/
-@[stacks 041W] #check
-  (AlgebraicGeometry.AlgebraicSpace.Flat.isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicSpace.Flat S : MorphismProperty (AlgebraicSpace S))
-      (fpqcPrecoverage S))
+

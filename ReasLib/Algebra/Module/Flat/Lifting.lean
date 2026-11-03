@@ -27,15 +27,4 @@ namespace Module.Flat
 variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- Lemma 10.81.3: `M` is flat exactly when maps from finitely presented
-modules to `M` lift along every surjective linear map onto `M`. -/
-@[stacks 058F]
-theorem iff_postcomp_surjective_finitePresentation :
-    Module.Flat R M ↔
-      ∀ {P : Type w} [AddCommGroup P] [Module R P]
-        [Module.FinitePresentation R P]
-        {N : Type x} [AddCommGroup N] [Module R N]
-        (π : N →ₗ[R] M), Function.Surjective π →
-          Function.Surjective (fun f : P →ₗ[R] N ↦ π.comp f) := sorry
-
 end Module.Flat

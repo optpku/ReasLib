@@ -31,30 +31,9 @@ variable [instLeftKan : ∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
 variable [instMorphismDiagram : IsMorphismDiagram.{u, v, w} C J]
 include instMorphismDiagram instWeakSheafify instLeftKan
-variable (O : Sheaf (topology C J) RingCat.{w})
-variable [(topology C J).HasSheafCompose (forget RingCat.{w})]
+
 variable [∀ n, ((J n).toGrothendieck).HasSheafCompose (forget RingCat.{w})]
 variable [UnivLE.{max u v, w}]
 variable [∀ n, HasSheafify ((J n).toGrothendieck) (Type w)]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w,
-    (ofStage C n).op.HasPointwiseRightKanExtension P]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (stageMorphism C J O n).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w}
-      (ringedToposMap C J O φ).structureMap).IsRightAdjoint]
-variable [∀ n, ToposHom.HasModulePullbackDerived (stageMorphism C J O n)]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    ToposHom.HasModulePullbackDerived (ringedToposMap C J O φ)]
-
-#check (CategoryTheory.SimplicialSites.toDerivedModuleSystem C J O :
-  ∀ K : Hom.ModuleDerived.{w} (totalRingedSite C J O),
-    CategoryTheory.SimplicialSites.DerivedModuleSystemOnComponents C J O)
-
-#check (CategoryTheory.SimplicialSites.toDerivedModuleSystemMap C J O :
-  ∀ {K L : Hom.ModuleDerived.{w} (totalRingedSite C J O)}, (K ⟶ L) →
-    CategoryTheory.SimplicialSites.DerivedModuleSystem.Hom
-      (CategoryTheory.SimplicialSites.toDerivedModuleSystem C J O K)
-      (CategoryTheory.SimplicialSites.toDerivedModuleSystem C J O L))
 
 end CategoryTheory.SimplicialSites

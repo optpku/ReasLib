@@ -42,19 +42,6 @@ def compatible
     residueFieldEquivToLast i (residue (As i.castSucc) (a i.castSucc)) =
       residue (As (Fin.last m)) (a (Fin.last m))
 
-/-- Unfold residue compatibility into equality of all earlier residues with the last residue. -/
-@[simp]
-theorem compatible_iff
-    (residueFieldEquivToLast :
-      ∀ i : Fin m,
-        IsLocalRing.ResidueField (As i.castSucc) ≃+*
-          IsLocalRing.ResidueField (As (Fin.last m)))
-    (a : ∀ i : Fin (m + 1), As i) :
-    compatible As residueFieldEquivToLast a ↔
-      ∀ i : Fin m,
-        residueFieldEquivToLast i (residue (As i.castSucc) (a i.castSucc)) =
-          residue (As (Fin.last m)) (a (Fin.last m)) := sorry
-
 end
 
 end LocalRing.Wedge

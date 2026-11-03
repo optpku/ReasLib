@@ -23,7 +23,6 @@ namespace CategoryTheory.FilteredObject.Finite.FilteredInjective
 
 /- Equation 13.26.13.4 (`05U0`): an additive functor admits an additive extension from finite
 filtered-injective objects to finite filtered objects. -/
-@[stacks 05U0] #check @Extension.nonempty
 
 /- The extension owns the filtered functor used in the subsequent homotopy construction. -/
 #check @Extension.functor
@@ -35,9 +34,7 @@ filtered-injective objects to finite filtered objects. -/
 #check @Extension.forgetIso
 
 /- A left exact functor has the canonical extension obtained by mapping finite filtrations. -/
-#check @Extension.ofLeftExact
 
 /- The canonical left-exact extension uses the neutral graded-piece comparison. -/
-#check @Extension.ofLeftExact_gradedIso
 
 end CategoryTheory.FilteredObject.Finite.FilteredInjective

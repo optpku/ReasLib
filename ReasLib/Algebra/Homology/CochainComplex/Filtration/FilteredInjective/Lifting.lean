@@ -150,68 +150,6 @@ def strictLiftAtBoundHom (I : FilteredInjectivePlus C)
   StrictLift.component I (terms K) (terms L) (differential K) (differential L)
     (components α) (components γ) a n
 
-/-- Filtration preservation is a law of the specified ambient recursion. -/
-theorem strictLiftAtBound_preserves (I : FilteredInjectivePlus C)
-    {K L : CochainComplex (FilteredObject.Finite.category C) ℤ}
-    (hK : CochainComplex.plus (FilteredObject.Finite.category C) K)
-    (hL : CochainComplex.plus (FilteredObject.Finite.category C) L)
-    (α : K ⟶ L) (hα : FilteredObject.Finite.CochainComplex.quasiIso C α)
-    (γ : K ⟶ target I) (hmono : ∀ n : ℤ, Mono (α.f n))
-    (hstrict : ∀ n : ℤ, FilteredObject.Hom.Strict (α.f n).hom)
-    (a : ℤ) (ha : (target I).IsStrictlyGE a) (n p : ℤ) :
-    (((target I).X n).obj.filtration.stage p).Factors
-      (((L.X n).obj.filtration.stage p).arrow ≫ strictLiftAtBoundHom I α γ a n) := sorry
-
-/-- Bundle the actual ambient recursion as a strict cochain lift. Its laws are attached only
-after all data have been constructed, so they cannot become certificates for data selection. -/
-def strictLiftAtBound (I : FilteredInjectivePlus C)
-    {K L : CochainComplex (FilteredObject.Finite.category C) ℤ}
-    (hK : CochainComplex.plus (FilteredObject.Finite.category C) K)
-    (hL : CochainComplex.plus (FilteredObject.Finite.category C) L)
-    (α : K ⟶ L) (hα : FilteredObject.Finite.CochainComplex.quasiIso C α)
-    (γ : K ⟶ target I) (hmono : ∀ n : ℤ, Mono (α.f n))
-    (hstrict : ∀ n : ℤ, FilteredObject.Hom.Strict (α.f n).hom)
-    (a : ℤ) (ha : (target I).IsStrictlyGE a) : L ⟶ target I where
-  f n := ObjectProperty.homMk (FilteredObject.Hom.mk (strictLiftAtBoundHom I α γ a n)
-    (strictLiftAtBound_preserves I hK hL α hα γ hmono hstrict a ha n))
-  comm' := by sorry
-
-/-- Computation of the actual ambient component of the strict lift. -/
-@[simp]
-theorem strictLiftAtBound_f (I : FilteredInjectivePlus C)
-    {K L : CochainComplex (FilteredObject.Finite.category C) ℤ}
-    (hK : CochainComplex.plus (FilteredObject.Finite.category C) K)
-    (hL : CochainComplex.plus (FilteredObject.Finite.category C) L)
-    (α : K ⟶ L) (hα : FilteredObject.Finite.CochainComplex.quasiIso C α)
-    (γ : K ⟶ target I) (hmono : ∀ n : ℤ, Mono (α.f n))
-    (hstrict : ∀ n : ℤ, FilteredObject.Hom.Strict (α.f n).hom)
-    (a : ℤ) (ha : (target I).IsStrictlyGE a) (n : ℤ) :
-    ((strictLiftAtBound I hK hL α hα γ hmono hstrict a ha).f n).hom.hom =
-      strictLiftAtBoundHom I α γ a n := rfl
-
-/-- The actual strict lift, using the lower bound in the input target's certificate. -/
-@[stacks 028I "explicit strict cochain lift"]
-def strictLift (I : FilteredInjectivePlus C)
-    {K L : CochainComplex (FilteredObject.Finite.category C) ℤ}
-    (hK : CochainComplex.plus (FilteredObject.Finite.category C) K)
-    (hL : CochainComplex.plus (FilteredObject.Finite.category C) L)
-    (α : K ⟶ L) (hα : FilteredObject.Finite.CochainComplex.quasiIso C α)
-    (γ : K ⟶ target I) (hmono : ∀ n : ℤ, Mono (α.f n))
-    (hstrict : ∀ n : ℤ, FilteredObject.Hom.Strict (α.f n).hom) : L ⟶ target I :=
-  strictLiftAtBound I hK hL α hα γ hmono hstrict
-    (Classical.choose I.obj.property) (Classical.choose_spec I.obj.property)
-
-/-- The specified strict lift restricts to the original map. -/
-@[stacks 028I "strict lift restriction"]
-theorem strictLift_fac (I : FilteredInjectivePlus C)
-    {K L : CochainComplex (FilteredObject.Finite.category C) ℤ}
-    (hK : CochainComplex.plus (FilteredObject.Finite.category C) K)
-    (hL : CochainComplex.plus (FilteredObject.Finite.category C) L)
-    (α : K ⟶ L) (hα : FilteredObject.Finite.CochainComplex.quasiIso C α)
-    (γ : K ⟶ target I) (hmono : ∀ n : ℤ, Mono (α.f n))
-    (hstrict : ∀ n : ℤ, FilteredObject.Hom.Strict (α.f n).hom) :
-    α ≫ strictLift I hK hL α hα γ hmono hstrict = γ := sorry
-
 namespace Cylinder
 
 /-- The explicit cylinder term `L^n ⊕ (K^n ⊕ K^(n+1))`, with the stagewise filtration.
@@ -251,28 +189,6 @@ def homotopyLiftHom (I : FilteredInjectivePlus C)
     (L.X n).obj.obj ⟶ ((target I).X n).obj.obj :=
   biprod.inl ≫ cylinderLiftHom I α γ n
 
-/-- Filtration preservation is a separate law of the ambient homotopy-lift formula. -/
-theorem homotopyLiftHom_preserves (I : FilteredInjectivePlus C)
-    {K L : CochainComplex (FilteredObject.Finite.category C) ℤ}
-    (hK : CochainComplex.plus (FilteredObject.Finite.category C) K)
-    (hL : CochainComplex.plus (FilteredObject.Finite.category C) L)
-    (α : K ⟶ L) (hα : FilteredObject.Finite.CochainComplex.quasiIso C α)
-    (γ : K ⟶ target I) (n p : ℤ) :
-    (((target I).X n).obj.filtration.stage p).Factors
-      (((L.X n).obj.filtration.stage p).arrow ≫ homotopyLiftHom I α γ n) := sorry
-
-/-- The actual homotopy lift, with all data computed before its filtered/cochain laws. -/
-@[stacks 028I "explicit homotopy cochain lift"]
-def homotopyLift (I : FilteredInjectivePlus C)
-    {K L : CochainComplex (FilteredObject.Finite.category C) ℤ}
-    (hK : CochainComplex.plus (FilteredObject.Finite.category C) K)
-    (hL : CochainComplex.plus (FilteredObject.Finite.category C) L)
-    (α : K ⟶ L) (hα : FilteredObject.Finite.CochainComplex.quasiIso C α)
-    (γ : K ⟶ target I) : L ⟶ target I where
-  f n := ObjectProperty.homMk (FilteredObject.Hom.mk (homotopyLiftHom I α γ n)
-    (homotopyLiftHom_preserves I hK hL α hα γ n))
-  comm' := by sorry
-
 /-- The homotopy's ambient component is minus the cylinder lift on the second disk summand.
 The integer equality transports its source; all other components are literal zeros. -/
 def homotopyLiftHomotopyHom (I : FilteredInjectivePlus C)
@@ -283,78 +199,6 @@ def homotopyLiftHomotopyHom (I : FilteredInjectivePlus C)
     -(eqToHom (congrArg (fun n ↦ (K.X n).obj.obj) h) ≫ biprod.inr ≫ biprod.inr ≫
       cylinderLiftHom I α γ q)
   else 0
-
-/-- Filtration preservation of the specified homotopy components. -/
-theorem homotopyLiftHomotopyHom_preserves (I : FilteredInjectivePlus C)
-    {K L : CochainComplex (FilteredObject.Finite.category C) ℤ}
-    (hK : CochainComplex.plus (FilteredObject.Finite.category C) K)
-    (hL : CochainComplex.plus (FilteredObject.Finite.category C) L)
-    (α : K ⟶ L) (hα : FilteredObject.Finite.CochainComplex.quasiIso C α)
-    (γ : K ⟶ target I) (p q r : ℤ) :
-    (((target I).X q).obj.filtration.stage r).Factors
-      (((K.X p).obj.filtration.stage r).arrow ≫ homotopyLiftHomotopyHom I α γ p q) := sorry
-
-/-- The actual homotopy uses the explicit disk-contraction components. Its laws are attached
-after the ambient construction, and are not inputs to any choice. -/
-@[stacks 028I "explicit homotopy for the cochain lift"]
-def homotopyLiftHomotopy (I : FilteredInjectivePlus C)
-    {K L : CochainComplex (FilteredObject.Finite.category C) ℤ}
-    (hK : CochainComplex.plus (FilteredObject.Finite.category C) K)
-    (hL : CochainComplex.plus (FilteredObject.Finite.category C) L)
-    (α : K ⟶ L) (hα : FilteredObject.Finite.CochainComplex.quasiIso C α)
-    (γ : K ⟶ target I) : Homotopy (α ≫ homotopyLift I hK hL α hα γ) γ where
-  hom p q := ObjectProperty.homMk (FilteredObject.Hom.mk (homotopyLiftHomotopyHom I α γ p q)
-    (homotopyLiftHomotopyHom_preserves I hK hL α hα γ p q))
-  zero := by sorry
-  comm := by sorry
-
-/-- Computation of the actual ambient homotopy components. -/
-@[simp]
-theorem homotopyLiftHomotopy_hom (I : FilteredInjectivePlus C)
-    {K L : CochainComplex (FilteredObject.Finite.category C) ℤ}
-    (hK : CochainComplex.plus (FilteredObject.Finite.category C) K)
-    (hL : CochainComplex.plus (FilteredObject.Finite.category C) L)
-    (α : K ⟶ L) (hα : FilteredObject.Finite.CochainComplex.quasiIso C α)
-    (γ : K ⟶ target I) (p q : ℤ) :
-    ((homotopyLiftHomotopy I hK hL α hα γ).hom p q).hom.hom =
-      homotopyLiftHomotopyHom I α γ p q := rfl
-
-/-- The actual ambient components of the lift are the previously constructed raw data. -/
-@[simp]
-theorem homotopyLift_f (I : FilteredInjectivePlus C)
-    {K L : CochainComplex (FilteredObject.Finite.category C) ℤ}
-    (hK : CochainComplex.plus (FilteredObject.Finite.category C) K)
-    (hL : CochainComplex.plus (FilteredObject.Finite.category C) L)
-    (α : K ⟶ L) (hα : FilteredObject.Finite.CochainComplex.quasiIso C α)
-    (γ : K ⟶ target I) (n : ℤ) :
-    ((homotopyLift I hK hL α hα γ).f n).hom.hom = homotopyLiftHom I α γ n := rfl
-
-/-- A cochain map into a bounded-below complex of filtered injectives lifts along a filtered
-quasi-isomorphism up to homotopy, with the specified recursive witness. -/
-@[stacks 028I]
-theorem exists_homotopy_lift (I : FilteredInjectivePlus C)
-    {K L : CochainComplex (FilteredObject.Finite.category C) ℤ}
-    (hK : CochainComplex.plus (FilteredObject.Finite.category C) K)
-    (hL : CochainComplex.plus (FilteredObject.Finite.category C) L)
-    (α : K ⟶ L) (hα : FilteredObject.Finite.CochainComplex.quasiIso C α)
-    (γ : K ⟶ (FilteredInjectivePlus.ι C).obj I) :
-    ∃ β : L ⟶ (FilteredInjectivePlus.ι C).obj I, Nonempty (Homotopy (α ≫ β) γ) :=
-  ⟨homotopyLift I hK hL α hα γ, ⟨homotopyLiftHomotopy I hK hL α hα γ⟩⟩
-
-/-- If the filtered quasi-isomorphism is a strict monomorphism in every degree, the specified
-recursive cochain lift makes the diagram commute. -/
-@[stacks 028I]
-theorem exists_lift_of_termwiseStrictMono (I : FilteredInjectivePlus C)
-    {K L : CochainComplex (FilteredObject.Finite.category C) ℤ}
-    (hK : CochainComplex.plus (FilteredObject.Finite.category C) K)
-    (hL : CochainComplex.plus (FilteredObject.Finite.category C) L)
-    (α : K ⟶ L) (hα : FilteredObject.Finite.CochainComplex.quasiIso C α)
-    (γ : K ⟶ (FilteredInjectivePlus.ι C).obj I)
-    (hmono : ∀ n : ℤ, Mono (α.f n))
-    (hstrict : ∀ n : ℤ,
-      FilteredObject.Hom.Strict ((FilteredObject.Finite.inclusion C).map (α.f n))) :
-    ∃ β : L ⟶ (FilteredInjectivePlus.ι C).obj I, α ≫ β = γ :=
-  ⟨strictLift I hK hL α hα γ hmono hstrict, strictLift_fac I hK hL α hα γ hmono hstrict⟩
 
 end FilteredInjectivePlus
 

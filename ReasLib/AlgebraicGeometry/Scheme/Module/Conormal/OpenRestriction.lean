@@ -27,13 +27,5 @@ namespace AlgebraicGeometry.Scheme.Hom.Conormal
 
 variable {Z U X : Scheme.{u}}
 
-/-- Restricting the ambient scheme of a closed immersion to an open subscheme gives an
-explicit equivalence of conormal sheaves. -/
-noncomputable def openRestrictionEquiv
-    (i : Z ⟶ X) (j : Z ⟶ U) (k : U ⟶ X) (h : j ≫ k = i)
-    [IsImmersion i] [IsClosedImmersion j] [IsOpenImmersion k] :
-    Scheme.Hom.conormalSheaf i ≅ Scheme.Hom.conormalSheaf j :=
-  factorizationConormalComparisonIso i j k h
-
 end AlgebraicGeometry.Scheme.Hom.Conormal
 

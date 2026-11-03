@@ -28,15 +28,6 @@ def scalarUnitsToAut
 
 namespace IsNormalizedDualizingComplex
 
-/-- Scalar units act bijectively on a normalized dualizing complex. -/
-theorem scalarUnitsToAut_bijective
-    (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    [MonoidalCategory (DerivedCategory (ModuleCat.{u} A))]
-    (H : MonoidalClosed (DerivedCategory (ModuleCat.{u} A)))
-    (ω : DerivedCategory (ModuleCat.{u} A))
-    (hω : ω.IsNormalizedDualizingComplex H) :
-    Function.Bijective (DerivedCategory.scalarUnitsToAut A ω) := sorry
-
 end IsNormalizedDualizingComplex
 
 end CategoryTheory.DerivedCategory

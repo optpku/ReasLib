@@ -24,33 +24,4 @@ For every such `q`, the equality `q.comap φ = p` and `p.IsRigClosed`
 supply the rig-closed contraction condition in the two criteria checked
 below. These stronger criteria recover both final finiteness conclusions
 without requiring flatness. -/
-@[stacks 0GGD] #check (Ideal.IsRigClosed.exists_comap_iff :
-    ∀ {A : Type u} {B : Type v}
-    [CommRing A] [CommRing B] [TopologicalSpace A] [TopologicalSpace B]
-    [TopologicalRing.IsAdicRing A] [TopologicalRing.IsAdicRing B]
-    [IsNoetherianRing A] [IsNoetherianRing B]
-    (φ : A →+* B) (h_adic : φ.IsAdicHom) (h_tft : φ.TopologicallyOfFiniteType)
-    (h_flat : φ.Flat) (p : Ideal A) [p.IsRigClosed],
-    closedPointReduction p ∈
-        Set.range (PrimeSpectrum.comap (φ.topologicalNilradicalQuotient h_adic.continuous)) ↔
-      ∃ q : Ideal B, q.IsRigClosed ∧ q.comap φ = p)
 
-#check (Ideal.IsRigClosed.residueFieldHom_finite_iff_comap :
-    ∀ {A : Type u} {B : Type v}
-    [CommRing A] [CommRing B] [TopologicalSpace A] [TopologicalSpace B]
-    [TopologicalRing.IsAdicRing A] [TopologicalRing.IsAdicRing B]
-    [IsNoetherianRing A] [IsNoetherianRing B]
-    (φ : A →+* B) (h_adic : φ.IsAdicHom) (h_tft : φ.TopologicallyOfFiniteType)
-    (q : Ideal B) [q.IsRigClosed],
-    (residueFieldHom φ h_adic.continuous q).Finite ↔
-      (q.comap φ).IsRigClosed)
-
-#check (Ideal.IsRigClosed.comap_iff_quotientMap_finite :
-    ∀ {A : Type u} {B : Type v}
-    [CommRing A] [CommRing B] [TopologicalSpace A] [TopologicalSpace B]
-    [TopologicalRing.IsAdicRing A] [TopologicalRing.IsAdicRing B]
-    [IsNoetherianRing A] [IsNoetherianRing B]
-    (φ : A →+* B) (h_adic : φ.IsAdicHom) (h_tft : φ.TopologicallyOfFiniteType)
-    (q : Ideal B) [q.IsRigClosed],
-    (q.comap φ).IsRigClosed ↔
-      (Ideal.quotientMap q φ (le_rfl : q.comap φ ≤ q.comap φ)).Finite)

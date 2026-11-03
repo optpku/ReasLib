@@ -47,20 +47,4 @@ instance instLocallyOfFiniteTypeOverMapComp {S S' X Y : Scheme.{u}}
   rw [overMap_comp_snd]
   infer_instance
 
-/-- The square formed by a morphism, its base change, and the projections to
-the original schemes is cartesian. -/
-theorem isPullback_overMap {S S' X Y : Scheme.{u}}
-    (g : S' ⟶ S) (p : Y ⟶ S) (f : X ⟶ Y) :
-    IsPullback (pullback.fst (f ≫ p) g) (overMap g p f) f
-      (pullback.fst p g) :=
-  sorry
-
-/-- The induced morphism between base changes is locally of finite type if the
-original morphism is locally of finite type. -/
-instance instLocallyOfFiniteTypeOverMap {S S' X Y : Scheme.{u}}
-    (g : S' ⟶ S) (p : Y ⟶ S) (f : X ⟶ Y) [LocallyOfFiniteType f] :
-    LocallyOfFiniteType (overMap g p f) :=
-  MorphismProperty.of_isPullback (P := @LocallyOfFiniteType)
-    (isPullback_overMap g p f) inferInstance
-
 end AlgebraicGeometry.Scheme.Pullback

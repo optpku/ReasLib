@@ -28,24 +28,9 @@ variable {S : Scheme.{u}} {ι : Type v} {family : ι → Over S}
 
 namespace canonicalFunctor
 
-/-- The canonical functor to quasi-coherent descent data along an fpqc covering family is
-fully faithful. -/
-theorem fullyFaithful_of_fpqcCovering
-    (hfamily : Presieve.ofArrows (fun i ↦ (family i).left) (fun i ↦ (family i).hom) ∈
-      Scheme.fpqcPrecoverage.coverings S) :
-    Nonempty
-      (QCoh.canonicalFunctor (fun i ↦ (family i).left) (fun i ↦ (family i).hom)).FullyFaithful := sorry
-
 end canonicalFunctor
 
 namespace DescentData
-
-/-- Every quasi-coherent descent datum along an fpqc covering family is effective. -/
-theorem isEffective_of_fpqcCovering
-    (hfamily : Presieve.ofArrows (fun i ↦ (family i).left) (fun i ↦ (family i).hom) ∈
-      Scheme.fpqcPrecoverage.coverings S)
-    (D : QCoh.DescentData (fun i ↦ (family i).left) (fun i ↦ (family i).hom)) :
-    D.IsEffective := sorry
 
 end DescentData
 

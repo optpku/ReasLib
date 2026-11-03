@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.Points
 
-/-- The range of the map on points induced by a closed immersion of algebraic
-stacks is closed. -/
-theorem isClosed_range_of_closedImmersion {S : Scheme.{u}} {Y X : GroupoidsOver S}
-    [AlgebraicStack Y] [AlgebraicStack X] (i : Y ⟶ X)
-    [Groupoids.Hom.ClosedImmersion i] : IsClosed (Set.range (map i)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.Points

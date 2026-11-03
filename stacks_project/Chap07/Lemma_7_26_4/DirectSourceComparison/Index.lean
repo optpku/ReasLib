@@ -23,6 +23,6 @@ pullback, localized Hom, and effective descent interfaces imported here.
 @[expose] public section
 
 #check @CategoryTheory.GrothendieckTopology.Cover.Arrow.mapOver
-#check @CategoryTheory.DescentDatum.Pullback.canonicalIso
+
 #check @CategoryTheory.GrothendieckTopology.LocalizedHom.restrict
-#check @CategoryTheory.GrothendieckTopology.PseudofunctorOver.toDescentData_essSurj
+

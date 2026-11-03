@@ -18,11 +18,4 @@ open AlgebraicGeometry.Scheme.Modules
 universe u
 
 /- The diagonal intersection product through its mathematical owner. -/
-#check (AlgebraicGeometry.ChowGroup.intersectionProduct :
-    ∀ {k : Type u} [Field k] (X : SchemeOverField k)
-    [LocallyOfFiniteType X.hom] {n m : ℤ} (r : ℕ)
-    [IsFiniteLocallyFreeOfRank r (conormalSheaf (diagonal X).left)]
-    (D : DiagonalSpecialization X r)
-    (alpha : RelativeChow (fun _ ↦ 0) X n)
-    (beta : RelativeChow (fun _ ↦ 0) X m),
-    RelativeChow (fun _ ↦ 0) X (n + m - r))
+

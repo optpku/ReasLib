@@ -29,20 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-/-- The residue-field fiber `κ(xbar) ⊗[𝒪_{X, xbar}] F_xbar` of an `𝒪_X`-module at a geometric
-point. -/
-abbrev fiber {S : Scheme.{u}} {X : AlgebraicSpace S} (xbar : GeometricPoint X)
-    (F : X.Modules) : Type u :=
-  IsLocalRing.ResidueField (etaleLocalRing X xbar) ⊗[etaleLocalRing X xbar]
-    (stalkModuleCat xbar F)
-
-/-- The residue-field fiber is the tensor product of the residue field of the étale local ring
-with the étale module stalk. -/
-theorem fiber_def {S : Scheme.{u}} {X : AlgebraicSpace S} (xbar : GeometricPoint X)
-    (F : X.Modules) :
-    fiber xbar F =
-      IsLocalRing.ResidueField (etaleLocalRing X xbar) ⊗[etaleLocalRing X xbar]
-        (stalkModuleCat xbar F) :=
-  rfl
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

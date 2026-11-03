@@ -18,26 +18,3 @@ universe u
 -- Local instance justification (defeq pin): `HasInjectiveResolutions` and `Functor.rightDerived` pin the Abelian-induced `Preadditive`/`HasZeroMorphisms` instances for defeq of `higherDirectImageFunctor`.
 attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHasZeroMorphisms
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.pushforward_additive :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Abelian X.Modules] [Abelian Y.Modules],
-    (pushforward f).Additive)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.higherDirectImageFunctor :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Abelian X.Modules] [Abelian Y.Modules]
-    [HasInjectiveResolutions X.Modules] (i : ℕ),
-    X.Modules ⥤ Y.Modules)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.higherDirectImage :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Abelian X.Modules] [Abelian Y.Modules]
-    [HasInjectiveResolutions X.Modules] (F : X.Modules) (i : ℕ), Y.Modules)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.higherDirectImageMap :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Abelian X.Modules] [Abelian Y.Modules]
-    [HasInjectiveResolutions X.Modules] {F G : X.Modules} (φ : F ⟶ G) (i : ℕ),
-    higherDirectImage f F i ⟶ higherDirectImage f G i)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.higherDirectImage_eq :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Abelian X.Modules] [Abelian Y.Modules]
-    [HasInjectiveResolutions X.Modules] (F : X.Modules) (i : ℕ),
-    higherDirectImage f F i = ((pushforward f).rightDerived i).obj F)

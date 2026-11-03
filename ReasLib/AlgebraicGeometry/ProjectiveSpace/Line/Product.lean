@@ -50,11 +50,6 @@ abbrev snd : scheme R ⟶ ProjectiveLine.scheme R :=
 abbrev toSpec : scheme R ⟶ Spec (.of R) :=
   fst R ≫ ProjectiveLine.toSpec R
 
-/-- The external tensor product of the degree-`a` and degree-`b` twists on the two factors. -/
-abbrev twistingSheaf (a b : ℤ) : (scheme R).Modules :=
-  externalTensorProduct (ProjectiveLine.toSpec R) (ProjectiveLine.toSpec R)
-    (ProjectiveSpace.twistingSheaf R 1 a) (ProjectiveSpace.twistingSheaf R 1 b)
-
 end CommRing
 
 end AlgebraicGeometry.ProjectiveLine.Product

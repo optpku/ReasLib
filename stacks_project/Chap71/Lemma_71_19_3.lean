@@ -20,12 +20,4 @@ universe u
 space. Let `U, V ⊂ X` be quasi-compact open subspaces. Let `b : V' ⟶ V` be a
 `(U ∩ V)`-admissible blowup. Then there exists a `U`-admissible blowup `X' ⟶ X` whose
 restriction to `V` is `V'`. -/
-@[stacks 086D] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_isAdmissibleBlowup_restrict_iso_of_isAdmissibleBlowup_inter :
-    ∀ {S : Scheme.{u}} {X V' : AlgebraicSpace S} [IsQuasiCompact X]
-      [IsAbsolutelyQuasiSeparated X] (U V : OpenSubspace X)
-      [QuasiCompact U.ι] [QuasiCompact V.ι] (b : V' ⟶ V.X),
-      IsAdmissibleBlowup (U.intersectionPreimage V) b →
-        ∃ (X' : AlgebraicSpace S) (π : X' ⟶ X),
-          IsAdmissibleBlowup U π ∧
-            Nonempty (Over.mk (pullback.snd π V.ι) ≅ Over.mk b))
+

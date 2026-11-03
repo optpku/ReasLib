@@ -22,4 +22,4 @@ lifting theorem independently of a chosen free cover, lifted projector, or idemp
 
 /- Lemma 10.77.5 (07LV): a projective `R ⧸ I`-module lifts across a nilpotent two-sided ideal
 `I` to a projective `R`-module with a quotient-ring-linear comparison. -/
-@[stacks 07LV] #check @Module.Projective.exists_lift_of_isNilpotent
+

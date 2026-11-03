@@ -89,44 +89,6 @@ abbrev formalCoproductCechComplexMapOfRefinement {ι κ : Type w} (refinement : 
       (cechComplexFunctor refinement).obj F :=
   (formalCoproductCechComplexNatTransOfRefinement refinement family σ).app F
 
-/-- In degree `n`, a Čech refinement map is the corresponding component of its underlying
-cosimplicial refinement map. -/
-@[simp] theorem formalCoproductCechComplexMapOfRefinement_f {ι κ : Type w}
-    (refinement : ι → C) (family : κ → C)
-    (σ : (FormalCoproduct.mk ι refinement : FormalCoproduct C) ⟶
-      (FormalCoproduct.mk κ family : FormalCoproduct C))
-    (F : Cᵒᵖ ⥤ A) (n : ℕ) :
-    (formalCoproductCechComplexMapOfRefinement refinement family σ F).f n =
-      (formalCoproductCechCosimplicialMapOfRefinement refinement family σ F).app
-        (SimplexCategory.mk n) := sorry
-
-/-- The Čech cochain maps induced by two parallel morphisms of formal coproducts are chain
-homotopic.  Thus the map depends on the selected refinement only before passing to homotopy or
-cohomology. -/
-theorem formalCoproductCechComplexMapOfRefinement_homotopic {ι κ : Type w}
-    (refinement : ι → C) (family : κ → C)
-    (σ τ : (FormalCoproduct.mk ι refinement : FormalCoproduct C) ⟶
-      (FormalCoproduct.mk κ family : FormalCoproduct C))
-    (F : Cᵒᵖ ⥤ A) :
-    _root_.homotopic A (ComplexShape.up ℕ)
-      (formalCoproductCechComplexMapOfRefinement refinement family σ F)
-      (formalCoproductCechComplexMapOfRefinement refinement family τ F) := sorry
-
-/-- Parallel selected refinements induce the same map on every Čech cohomology object for which
-the relevant homology objects exist. -/
-theorem formalCoproductCechComplexMapOfRefinement_homologyMap_eq {ι κ : Type w}
-    (refinement : ι → C) (family : κ → C)
-    (σ τ : (FormalCoproduct.mk ι refinement : FormalCoproduct C) ⟶
-      (FormalCoproduct.mk κ family : FormalCoproduct C))
-    (F : Cᵒᵖ ⥤ A) (p : ℕ)
-    [((cechComplexFunctor family).obj F).HasHomology p]
-    [((cechComplexFunctor refinement).obj F).HasHomology p] :
-    HomologicalComplex.homologyMap
-        (formalCoproductCechComplexMapOfRefinement refinement family σ F) p =
-      HomologicalComplex.homologyMap
-        (formalCoproductCechComplexMapOfRefinement refinement family τ F) p := sorry
-
-
 end Bridge
 
 section
@@ -156,19 +118,7 @@ abbrev cechComplexMapOfRefinement (family : κ → Over U) (refinement : ι → 
     cechComplex U family F ⟶ cechComplex U refinement F :=
   (cechComplexMapOfRefinementNatTrans U family refinement σ).app F
 
-/-- In degree `n`, the Čech refinement map in a slice is induced by the corresponding
-formal-coproduct Čech cosimplicial map on the restricted presheaf. -/
-@[simp] theorem cechComplexMapOfRefinement_f (family : κ → Over U) (refinement : ι → Over U)
-    (σ : (FormalCoproduct.mk ι refinement : FormalCoproduct (Over U)) ⟶
-      (FormalCoproduct.mk κ family : FormalCoproduct (Over U)))
-    (F : Cᵒᵖ ⥤ A) (n : ℕ) :
-    (cechComplexMapOfRefinement U family refinement σ F).f n =
-      (formalCoproductCechCosimplicialMapOfRefinement refinement family σ
-        ((restrictPresheafToOver (A := A) U).obj F)).app
-        (SimplexCategory.mk n) := sorry
-
 end
-
 
 end CategoryTheory
 
@@ -200,6 +150,5 @@ noncomputable abbrev cechRefinementNatTrans (𝒰 : I → Opens X) (𝒱 : J →
       (cechComplexFunctor 𝒱 :
         X.Presheaf AddCommGrpCat ⥤ CochainComplex AddCommGrpCat ℕ) :=
   cechComplexRefinementNatTrans 𝒱 𝒰 (refinementHom 𝒰 𝒱 t ht)
-
 
 end CategoryTheory

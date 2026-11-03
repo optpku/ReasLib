@@ -21,11 +21,4 @@ universe u v
 
 namespace AlgebraicGeometry.Scheme.QCoh
 
-/-- Cardinal-bounded local generation descends along fpqc covering families. -/
-theorem of_fpqcCovering {X : Scheme.{u}} {ι : Type v} {κ : Cardinal.{u}}
-    (F : X.Modules) [F.IsQuasicoherent] (family : ι → Over X)
-    (hfamily : Scheme.FpqcCovering family)
-    (hpullback : ∀ i, ((Modules.pullback (family i).hom).obj F).IsKappaGenerated κ) :
-    F.IsKappaGenerated κ := sorry
-
 end AlgebraicGeometry.Scheme.QCoh

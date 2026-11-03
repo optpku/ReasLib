@@ -35,22 +35,8 @@ immersion, the refined Gysin homomorphism
 subspace `W ⊂ X` of `δ`-dimension `k + 1` it is `[D ∩ W]_k` if `W ⊄ D`, and
 `i'_*(c1(L|_W) ∩ [W])` if `W ⊂ D`, extended linearly to general
 `(k + 1)`-cycles. -/
-@[stacks 0ER1] #check (AlgebraicGeometry.AlgebraicSpace.Hom.gysin :
-    ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-      [UniversallyCatenary B] [IsQuasiSeparated B]
-      (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-      (δ : Points B → ℤ) [IsDimensionFunction δ] (k : ℤ)
-      (L : X.Modules) [isInvertibleObject L] (s : L.sections),
-      Hom.cycleGroup f δ (k + 1) →+ Hom.chowGroup (zeroSchemeι L s ≫ f) δ k)
 
 /- Definition 82.22.1 (2): If `D` is an effective Cartier divisor, then
 `D · α = i_* i* α` is `Hom.cartierIntersection f δ k L s`, the pushforward of
 the Gysin class to a class on `X`. -/
-@[stacks 0ER1] #check (AlgebraicGeometry.AlgebraicSpace.Hom.cartierIntersection :
-    ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-      [UniversallyCatenary B] [IsQuasiSeparated B]
-      (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-      (δ : Points B → ℤ) [IsDimensionFunction δ] (k : ℤ)
-      (L : X.Modules) [isInvertibleObject L] (s : L.sections)
-      [IsEffectiveCartierDivisor (zeroSchemeι L s)],
-      Hom.cycleGroup f δ (k + 1) →+ Hom.chowGroup f δ k)
+

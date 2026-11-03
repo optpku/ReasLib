@@ -22,7 +22,4 @@ variable (x y : DifferentialGradedCategory.Comp R C)
 /- Definition 22.26.4 (09P4): a differential graded direct sum is canonical biproduct data in
 the category whose arrows are closed homogeneous maps of degree zero.  Thus all four structure
 maps have exactly the degree and closedness required in the source definition. -/
-@[stacks 09P4] #check
-  (Limits.BinaryBiproductData x y : Type _)
 
-#check @DifferentialGradedCategory.binaryBiproductDataOfTotal

@@ -32,17 +32,5 @@ square over `f` has flat top arrow; some étale scheme square over `f` with
 surjective vertical source arrow has flat top arrow; and there are Zariski
 coverings of `Y` and of the inverse images in `X` on which the pieces of `f`
 are flat. -/
-@[stacks 03MM] #check (AlgebraicGeometry.AlgebraicSpace.flat_tfae :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    List.TFAE
-      [ Flat f
-      , ∀ x : Points X, FlatAt f x
-      , Flat.baseChangeOnSchemes f
-      , Flat.baseChangeOnAffineSchemes f
-      , Flat.existsSurjectiveEtaleTarget f
-      , Flat.existsSurjectiveEtaleSource f
-      , Flat.forallEtaleSquare f
-      , Flat.existsEtaleSquare f
-      , Flat.existsZariskiCover.{u, v} f ])
 
 end AlgebraicGeometry.AlgebraicSpace

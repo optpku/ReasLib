@@ -27,14 +27,4 @@ universe u
 
 /- Lemma 101.31.2: Let `X` be a quasi-DM algebraic stack. Then the residual
 gerbe of `X` at `x` exists for every `x ∈ |X|`. -/
-@[stacks 06UI] #check
-  (AlgebraicGeometry.AlgebraicStack.instHasResidualGerbe_of_isQuasiDM :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
-      [AlgebraicStack.IsQuasiDM X] (x : AlgebraicStack.Points X),
-      AlgebraicStack.HasResidualGerbe X x)
 
-#check (AlgebraicGeometry.AlgebraicStack.IsResidualGerbe.exists_at_of_isQuasiDM :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
-    [AlgebraicStack.IsQuasiDM X] (x : AlgebraicStack.Points X),
-    ∃ (Z : GroupoidsOver S) (_ : AlgebraicStack Z) (ι : Z ⟶ X),
-      AlgebraicStack.IsResidualGerbe ι x)

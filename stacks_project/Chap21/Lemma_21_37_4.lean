@@ -24,8 +24,6 @@ open CategoryTheory CategoryTheory.Limits
 
 /- Lemma 21.37.4 (0D6Y): preservation of fibre products by sheaf lower shriek upgrades the
 inverse image of an injective module to a totally acyclic sheaf. -/
-@[stacks 0D6Y]
-#check @RingedSite.Cocontinuous.moduleInverseImage.isTotallyAcyclic_of_injective
 
 /- Mathlib's chosen sheaf lower-shriek functor for a continuous site functor. -/
 #check @CategoryTheory.Functor.sheafPullback

@@ -42,20 +42,6 @@ def homotopy {T : A ⥤+ B} (E : Extension T) :
 
 namespace Homotopy
 
-/-- Objectwise computation for the homotopy functor of a filtered extension. -/
-@[simp, stacks 05U1 "bounded-below homotopy object computation"]
-theorem obj_obj {T : A ⥤+ B} (E : Extension T)
-    (K : HomotopyCategory.Plus (category A)) :
-    (E.homotopy.obj K).obj =
-      (E.functor.obj.mapHomotopyCategory (ComplexShape.up ℤ)).obj K.obj := sorry
-
-/-- Morphismwise computation for the homotopy functor of a filtered extension. -/
-@[simp, stacks 05U1 "bounded-below homotopy map computation"]
-theorem map_hom {T : A ⥤+ B} (E : Extension T)
-    {K L : HomotopyCategory.Plus (category A)} (f : K ⟶ L) :
-    (E.homotopy.map f).hom =
-      (E.functor.obj.mapHomotopyCategory (ComplexShape.up ℤ)).map f.hom := sorry
-
 /-- Mapping bounded-below complexes by an extension commutes with passage to the homotopy
 category. -/
 @[stacks 05U1 "bounded-below cochain-to-homotopy comparison"]

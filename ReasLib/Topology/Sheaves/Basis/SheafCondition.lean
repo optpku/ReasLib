@@ -26,10 +26,4 @@ variable {B : Set (Opens X)}
 
 namespace CategoryTheory.Presheaf
 
-/-- The explicit basis-cover condition for a topological basis is equivalent to the canonical
-sheaf condition for the induced Grothendieck topology. -/
-theorem isBasisSheaf_iff_isSheaf (hB : Opens.IsBasis B)
-    (F : (BasisOpen B)ᵒᵖ ⥤ Type v) :
-    IsBasisSheaf F ↔ IsSheaf (basisGrothendieckTopology B) F := sorry
-
 end CategoryTheory.Presheaf

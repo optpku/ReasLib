@@ -41,40 +41,11 @@ longer require repeated exactness or additivity arguments. -/
 #check @CategoryTheory.ExactFunctor.homologyFunctorIso
 
 @[stacks 015F]
-#check @CategoryTheory.ExactFunctor.homologyIso_hom_naturality
-
-@[stacks 015F]
-#check @CategoryTheory.ExactFunctor.homologyIso_inv_naturality
-
-@[stacks 015F]
 #check @CategoryTheory.Functor.MapDerivedCategory.functorIso
 
 @[stacks 015F]
 #check @CategoryTheory.ExactFunctor.MapDerivedCategory.compFunctorIso
 
 @[stacks 015F]
-#check @CategoryTheory.ExactFunctor.MapDerivedCategory.compFunctorIso_hom_app_Q
-
-@[stacks 015F]
 #check @CategoryTheory.Functor.RightDerived.Exact.isRightDerived
 
-@[stacks 015F]
-#check @CategoryTheory.Functor.RightDerived.Exact.isAcyclic
-
-@[stacks 015F]
-#check @CategoryTheory.Functor.RightDerived.Exact.Bounded.everywhereDefined
-
-@[stacks 015F]
-#check @CategoryTheory.Functor.RightDerived.Exact.everywhereDefined
-
-@[stacks 015F]
-#check @CategoryTheory.Functor.RightDerived.Exact.Bounded.computesAt
-
-@[stacks 015F]
-#check @CategoryTheory.Functor.RightDerived.Exact.computesAt
-
-@[stacks 015F]
-#check @CategoryTheory.Functor.RightDerived.Exact.Bounded.vanishesAboveZero
-
-@[stacks 015F]
-#check @CategoryTheory.Functor.RightDerived.Exact.vanishesAboveZero

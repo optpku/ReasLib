@@ -107,22 +107,7 @@ noncomputable def componentIso (P : Extension.{w} R S) :
             (fun {_ _} _ ↦ ⟨ModuleCat.of T PUnit, 0, zero_comp⟩) n)
       exact hsrc ≪≫ htrg.symm
 
-/-- The componentwise normalization commutes with the differentials. -/
-theorem componentIso_comm (P : Extension.{w} R S) :
-    ∀ i j (_ : (ComplexShape.down ℕ).Rel i j),
-      (componentIso (T := T) P i).hom ≫ (tensorModel (T := T) P).d i j =
-        (scalarExtension (T := T) P).d i j ≫ (componentIso (T := T) P j).hom := sorry
-
 end ScalarExtension
-
-/-- The literal scalar extension of a naive cotangent complex is canonically isomorphic to its
-explicit two-term tensor model. -/
-@[stacks 08JZ "scalar-extension tensor normalization"]
-noncomputable def scalarExtensionIsoTensorModel (P : Extension.{w} R S) :
-    scalarExtension (T := T) P ≅ tensorModel (T := T) P :=
-  HomologicalComplex.Hom.isoOfComponents
-    (ScalarExtension.componentIso (T := T) P)
-    (ScalarExtension.componentIso_comm (T := T) P)
 
 section Composition
 
@@ -148,54 +133,7 @@ noncomputable def one
     ((liftEquiv (Q.comp P).toExtension).symm.toLinearMap ∘ₗ
       LinearMap.liftBaseChange T (Cotangent.map (Q.toComp P).toExtensionHom))
 
-/-- The degree-one and degree-zero components of `toComp` commute with their differentials. -/
-theorem oneZeroComm
-    (P : Algebra.Generators R S ι) (Q : Algebra.Generators S T κ) :
-    one P Q ≫ (complex (Q.comp P).toExtension).d 1 0 =
-      (tensorModel P.toExtension).d 1 0 ≫ zero P Q := sorry
-
-/-- The zero higher component satisfies the chain-map compatibility condition for `toComp`. -/
-theorem succComm
-    (P : Algebra.Generators R S ι) (Q : Algebra.Generators S T κ) (n : ℕ)
-    (p :
-      Σ' (zero : (tensorModel P.toExtension).X n ⟶ (complex (Q.comp P).toExtension).X n)
-          (one : (tensorModel P.toExtension).X (n + 1) ⟶
-            (complex (Q.comp P).toExtension).X (n + 1)),
-        one ≫ (complex (Q.comp P).toExtension).d (n + 1) n =
-          (tensorModel P.toExtension).d (n + 1) n ≫ zero) :
-    (0 : (tensorModel P.toExtension).X (n + 2) ⟶
-        (complex (Q.comp P).toExtension).X (n + 2)) ≫
-        (complex (Q.comp P).toExtension).d (n + 2) (n + 1) =
-      (tensorModel P.toExtension).d (n + 2) (n + 1) ≫ p.2.1 := sorry
-
-/-- The higher components of the natural map from the tensor model to a composed presentation. -/
-noncomputable def succ
-    (P : Algebra.Generators R S ι) (Q : Algebra.Generators S T κ) (n : ℕ)
-    (p :
-      Σ' (zero : (tensorModel P.toExtension).X n ⟶ (complex (Q.comp P).toExtension).X n)
-          (one : (tensorModel P.toExtension).X (n + 1) ⟶
-            (complex (Q.comp P).toExtension).X (n + 1)),
-        one ≫ (complex (Q.comp P).toExtension).d (n + 1) n =
-          (tensorModel P.toExtension).d (n + 1) n ≫ zero) :
-    Σ' two : (tensorModel P.toExtension).X (n + 2) ⟶
-        (complex (Q.comp P).toExtension).X (n + 2),
-      two ≫ (complex (Q.comp P).toExtension).d (n + 2) (n + 1) =
-        (tensorModel P.toExtension).d (n + 2) (n + 1) ≫ p.2.1 :=
-  ⟨0, succComm P Q n p⟩
-
 end ToComp
-
-/-- The natural chain map from the tensor model of `P` to the naive cotangent complex of the
-composed presentation `Q.comp P`. -/
-@[stacks 08JZ "base-change map to a composed presentation"]
-noncomputable def toComp
-    (P : Algebra.Generators R S ι) (Q : Algebra.Generators S T κ) :
-    tensorModel P.toExtension ⟶ complex (Q.comp P).toExtension :=
-  ChainComplex.mkHom _ _
-    (ToComp.zero P Q)
-    (ToComp.one P Q)
-    (ToComp.oneZeroComm P Q)
-    (ToComp.succ P Q)
 
 end Composition
 

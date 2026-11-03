@@ -34,7 +34,4 @@ abbrev base (k : Type u) [Field k] [CharZero k] : Scheme.{u} :=
 abbrev cover (k : Type u) [Field k] [CharZero k] : Over (base k) :=
   AlgebraicGeometry.AlgebraicSpace.AffineLineQuotient.cover k
 
-#check (action : ∀ (k : Type u) [Field k] [CharZero k],
-  group →* Aut (cover k))
-
 end AlgebraicGeometry.AlgebraicSpace.AffineLineTranslation

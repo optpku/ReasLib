@@ -28,15 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.FormalAlgebraicSpace
 
-/-- The opposite affine étale site of a reduction of a weakly admissible formal
-spectrum is equivalent to the category of completed étale algebras, whose
-morphisms are all continuous algebra homomorphisms. -/
-theorem spfAffineEtaleOppEquiv {S : Scheme.{u}} {B : Type u} [CommRing B]
-    [TopologicalSpace B] [TopologicalRing.IsWeaklyAdmissibleRing B]
-    (hB : Spec (.of B) ⟶ S)
-    [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)]
-    (R : ReductionData (spf B hB).obj) :
-    Nonempty ((AlgebraicSpace.affineEtaleSite R.space)ᵒᵖ ≌ CommAlgCat.EtaleCompletion B) :=
-  sorry
-
 end AlgebraicGeometry.FormalAlgebraicSpace

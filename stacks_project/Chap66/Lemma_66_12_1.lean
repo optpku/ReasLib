@@ -27,15 +27,7 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 66.12.1 (1): an immersion induces a homeomorphism onto its image. -/
-@[stacks 0ABJ] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsImmersion.isEmbedding_points :
-    ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (f : Z ⟶ X) [IsImmersion f],
-      Topology.IsEmbedding (Points.map f))
 
 /- Lemma 66.12.1 (2): the image of an immersion on points is locally closed. -/
-@[stacks 0ABJ] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsImmersion.isLocallyClosed_range_points :
-    ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (f : Z ⟶ X) [IsImmersion f],
-      IsLocallyClosed (Set.range (Points.map f)))
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -27,11 +27,4 @@ namespace Ideal.IsKoszulRegularIdeal
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B]
 
-/-- Lemma 15.32.4 (1), tag `068N`: Koszul-regularity of an extended ideal
-descends along a faithfully flat ring map. -/
-@[stacks 068N "faithfully flat descent of Koszul-regular ideals"]
-theorem of_faithfullyFlat {f : A →+* B} {I : Ideal A}
-    (hff : f.FaithfullyFlat) (hIB : (I.map f).IsKoszulRegularIdeal) :
-    I.IsKoszulRegularIdeal := sorry
-
 end Ideal.IsKoszulRegularIdeal

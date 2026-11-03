@@ -66,20 +66,6 @@ def HasBoundedFiniteTypeLocallyConstantModelOn
     ∃ _ : DerivedCategory.Q.obj P.obj ≅ obj K U,
       ∀ n : ℤ, IsFiniteTypeLocallyConstantModule (P.obj.X n)
 
-/-- Witness form of `HasBoundedFiniteTypeLocallyConstantModelOn`. -/
-theorem hasBoundedFiniteTypeLocallyConstantModelOn_iff
-    (K : DerivedCategory (Sheaf J (ModuleCat.{w} Λ))) (U : C)
-    [∀ V : Over U, HasWeakSheafify ((J.over U).over V) (ModuleCat.{w} Λ)]
-    [Abelian (Sheaf (J.over U) (ModuleCat.{w} Λ))]
-    [HasDerivedCategory (Sheaf (J.over U) (ModuleCat.{w} Λ))]
-    [(J.overPullback (ModuleCat.{w} Λ) U).Additive]
-    [PreservesFiniteLimits (J.overPullback (ModuleCat.{w} Λ) U)]
-    [PreservesFiniteColimits (J.overPullback (ModuleCat.{w} Λ) U)] :
-    HasBoundedFiniteTypeLocallyConstantModelOn K U ↔
-      ∃ P : CochainComplex.Bounded (Sheaf (J.over U) (ModuleCat.{w} Λ)),
-        ∃ _ : DerivedCategory.Q.obj P.obj ≅ obj K U,
-          ∀ n : ℤ, IsFiniteTypeLocallyConstantModule (P.obj.X n) := sorry
-
 variable [∀ U : C, Abelian (Sheaf (J.over U) (ModuleCat.{w} Λ))]
 variable [∀ U : C, HasDerivedCategory (Sheaf (J.over U) (ModuleCat.{w} Λ))]
 variable [∀ U : C, ∀ V : Over U,
@@ -88,27 +74,5 @@ variable [∀ U : C, (J.overPullback (ModuleCat.{w} Λ) U).Additive]
 variable [∀ U : C, PreservesFiniteLimits (J.overPullback (ModuleCat.{w} Λ) U)]
 variable [∀ U : C, PreservesFiniteColimits (J.overPullback (ModuleCat.{w} Λ) U)]
 variable [IsNoetherianRing Λ]
-
-/-- A bounded derived object with finite-type locally constant cohomology acquires a bounded
-finite-type locally constant model after passing to a cover of any object. -/
-@[stacks 094G "over an arbitrary object"]
-theorem exists_cover_model
-    (X : C) (K : DerivedCategory (Sheaf J (ModuleCat.{w} Λ)))
-    (hKbounded : (t.bounded : ObjectProperty
-      (DerivedCategory (Sheaf J (ModuleCat.{w} Λ)))) K)
-    (hK : DerivedCategory.cohomologyIn (finiteTypeLocallyConstantModule J Λ) K) :
-    ∃ T : J.Cover X, ∀ I : T.Arrow,
-      HasBoundedFiniteTypeLocallyConstantModelOn K I.Y := sorry
-
-/-- Lemma 21.53.1 (094G): a bounded derived object with finite-type locally constant cohomology
-has bounded finite-type locally constant models over a cover of the terminal object. -/
-@[stacks 094G]
-theorem exists_cover_model_terminal
-    [HasTerminal C] (K : DerivedCategory (Sheaf J (ModuleCat.{w} Λ)))
-    (hKbounded : (t.bounded : ObjectProperty
-      (DerivedCategory (Sheaf J (ModuleCat.{w} Λ)))) K)
-    (hK : DerivedCategory.cohomologyIn (finiteTypeLocallyConstantModule J Λ) K) :
-    ∃ T : J.Cover (⊤_ C), ∀ I : T.Arrow,
-      HasBoundedFiniteTypeLocallyConstantModelOn K I.Y := sorry
 
 end CategoryTheory.Sheaf.DerivedRestriction

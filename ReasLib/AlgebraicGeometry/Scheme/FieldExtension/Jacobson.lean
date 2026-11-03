@@ -30,19 +30,4 @@ namespace AlgebraicGeometry.FieldExtension
 variable {k : Type u} [Field k]
 variable {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
 
-/-- After extending the base field beyond a cardinal bound, every closed point of the base change
-has residue field algebraic over the extended base field. -/
-theorem exists_cardinal_residueField_isAlgebraic_of_closedPoint :
-    ∃ κ : Cardinal.{u}, ∀ {K : Type u} [Field K] [Algebra k K],
-      κ < #K →
-        ∀ x : FieldExtension.baseChange k K f,
-          x ∈ closedPoints (FieldExtension.baseChange k K f) →
-            Scheme.Hom.ResidueField.IsAlgebraicOverSpec (FieldExtension.toBase k K f) x := sorry
-
-/-- After extending the base field beyond a cardinal bound, the base change of a scheme is a
-Jacobson space. -/
-theorem exists_cardinal_jacobsonSpace :
-    ∃ κ : Cardinal.{u}, ∀ {K : Type u} [Field K] [Algebra k K],
-      κ < #K → JacobsonSpace (FieldExtension.baseChange k K f) := sorry
-
 end AlgebraicGeometry.FieldExtension

@@ -16,10 +16,4 @@ subset `T` of `Points X`, an object `E` of `DerivedQCoh X`, and `m : ℤ`, appro
 holds for the triple `(T, E, m)` when a perfect object `P` of `D(𝒪_X)` supported on `T`
 maps to `E`, inducing cohomology isomorphisms in every degree `i` with `m < i` and an
 epimorphism in degree `m`. -/
-@[stacks 08HI] #check
-  (AlgebraicGeometry.AlgebraicSpace.HasPerfectApproximation :
-    {S : AlgebraicGeometry.Scheme.{u}} →
-      {X : AlgebraicGeometry.AlgebraicSpace S} →
-      (T : TopologicalSpace.Closeds (AlgebraicGeometry.AlgebraicSpace.Points X)) →
-      (E : AlgebraicGeometry.AlgebraicSpace.DerivedQCoh X) →
-      (m : ℤ) → Prop)
+

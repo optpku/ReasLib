@@ -41,11 +41,6 @@ variable {𝒪 : Sheaf J CommRingCat.{max u v}}
 variable [HasBinaryBiproducts (ringedSiteModuleCategory J 𝒪)]
 variable [HasZeroObject (ringedSiteModuleCategory J 𝒪)]
 
-/-- Forgetting the DG algebra action defines a triangulated functor from the DG homotopy
-category to the ordinary homotopy category of underlying cochain complexes. -/
-instance forgetIsTriangulated (𝒜 : DGA(𝒪)) :
-    (forget 𝒜).IsTriangulated := sorry
-
 end
 
 end SheafOfModules.RingedSite.DifferentialGradedModule.Homotopy

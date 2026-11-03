@@ -42,24 +42,6 @@ def AtMaximals (f : R →+* S) : Prop :=
 
 variable {f : R →+* S}
 
-/-- Regularity is preserved after localizing at a target prime. -/
-@[stacks 07C0 "regularity after localization at a target prime"]
-theorem localizeAtPrime (h : f.Regular) (q : PrimeSpectrum S) :
-    (Localization.localRingHom (q.asIdeal.comap f) q.asIdeal f rfl).Regular := sorry
-
 variable [IsNoetherianRing S]
-
-/-- For a Noetherian target, regularity is detected at target primes. -/
-@[stacks 07C0 "regularity is local at target primes"]
-theorem iff_atPrimes : f.Regular ↔ AtPrimes f := sorry
-
-/-- For a Noetherian target, regularity is detected at all target maximal ideals. -/
-@[stacks 07C0 "regularity is local at target maximal ideals"]
-theorem iff_atMaximals : f.Regular ↔ AtMaximals f := sorry
-
-/-- Lemma 15.41.2: the global, prime-local, and maximal-local regularity conditions agree. -/
-@[stacks 07C0 "regular ring maps are local"]
-theorem local_tfae :
-    ([f.Regular, AtPrimes f, AtMaximals f] : List Prop).TFAE := sorry
 
 end RingHom.Regular

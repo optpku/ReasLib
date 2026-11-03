@@ -21,7 +21,5 @@ The reusable statement is kept in the `SchemeOverField.GeometricallyConnected` n
 -/
 
 /- Lemma 10.48.4 (Tag 037U). -/
-@[stacks 037U "separably closed affine criterion"]
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyConnected.Spectrum.iff_connectedSpace_of_isSepClosed
 
 end

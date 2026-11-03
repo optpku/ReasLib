@@ -49,19 +49,6 @@ class IsMorphism (α : C' ⟶ C) : Prop where
     [∀ P : (C'.obj n)ᵒᵖ ⥤ Type w, ((α.app n).toFunctor).op.HasLeftKanExtension P],
     IsExactMorphismOfSites (J' n).toGrothendieck (J n).toGrothendieck (α.app n).toFunctor
 
-/-- A natural transformation of covariant simplex diagrams is a morphism of simplicial sites
-iff every component functor is an exact morphism of sites. -/
-theorem IsMorphism.iff (α : C' ⟶ C)
-    [∀ n (P : (C'.obj n)ᵒᵖ ⥤ Type w), ((α.app n).toFunctor).op.HasLeftKanExtension P] :
-    IsMorphism J J' α ↔
-      ∀ (n : SimplexCategory),
-        IsExactMorphismOfSites (J' n).toGrothendieck (J n).toGrothendieck (α.app n).toFunctor :=
-  sorry
-
-/-- The identity transformation of a morphism diagram is a morphism of simplicial sites. -/
-instance IsMorphism.id : IsMorphism J J (𝟙 C) :=
-  sorry
-
 variable (α : C' ⟶ C)
 variable [∀ n (P : (C'.obj n)ᵒᵖ ⥤ Type w), ((α.app n).toFunctor).op.HasLeftKanExtension P]
 variable [hα : IsMorphism J J' α]
@@ -83,23 +70,11 @@ instance IsMorphism.instSheafPullbackPreservesFiniteLimits (n : SimplexCategory)
       ((α.app n).toFunctor.sheafPullback (Type w) (J' n).toGrothendieck (J n).toGrothendieck) :=
   (hα.isExact n).preservesFiniteLimits_sheafPullback
 
-/-- Naturality of `α` as functors of stage categories: `u'_φ ⋙ v_n = v_m ⋙ u_φ`. -/
-theorem IsMorphism.naturality_toFunctor {m n : SimplexCategory} (φ : m ⟶ n) :
-    (C'.map φ).toFunctor ⋙ (α.app n).toFunctor =
-      (α.app m).toFunctor ⋙ (C.map φ).toFunctor :=
-  sorry
-
 /-- The morphism of topoi `h_n : Sh(C.obj n) ⟶ Sh(C'.obj n)` presented by the component
 `(α.app n).toFunctor : C'.obj n ⥤ C.obj n`. -/
 def IsMorphism.topos (n : SimplexCategory) :
     MorphismOfTopoiIn (J' n).toGrothendieck (J n).toGrothendieck :=
   (α.app n).toFunctor.morphismOfTopoiInOfContinuous (J' n).toGrothendieck (J n).toGrothendieck
-
-/-- Inverse image of `IsMorphism.topos` is sheaf pullback along the component functor. -/
-theorem IsMorphism.topos_inverseImage (n : SimplexCategory) :
-    (IsMorphism.topos J J' α n).inverseImage =
-      (α.app n).toFunctor.sheafPullback (Type w) (J' n).toGrothendieck (J n).toGrothendieck :=
-  sorry
 
 /-- Inverse images of `f'_φ ∘ h_n` and `h_m ∘ f_φ` are canonically isomorphic, as morphisms of
 topoi, by the continuous-square comparison. -/

@@ -89,20 +89,6 @@ instance LeftDerived.EverywhereDefined.toDefinedAt
     [LeftDerived.EverywhereDefined F S] :
     LeftDerived.DefinedAt F S X := LeftDerived.EverywhereDefined.definedAt X
 
-/-- An everywhere-defined right derived functor is equivalently source-defined at every
-object. -/
-@[stacks 05S9 "everywhere-defined right derived functor criterion"]
-theorem RightDerived.EverywhereDefined.iff (F : D ⥤ D') (S : MorphismProperty D) :
-    RightDerived.EverywhereDefined F S ↔
-      ∀ X : D, RightDerived.DefinedAt F S X := sorry
-
-/-- An everywhere-defined left derived functor is equivalently source-defined at every
-object. -/
-@[stacks 05S9 "everywhere-defined left derived functor criterion"]
-theorem LeftDerived.EverywhereDefined.iff (F : D ⥤ D') (S : MorphismProperty D) :
-    LeftDerived.EverywhereDefined F S ↔
-      ∀ X : D, LeftDerived.DefinedAt F S X := sorry
-
 /-- Forgetting the essentially constant presentation of a source-defined right-derived value
 yields Mathlib's pointwise right-derived existence property. The converse is not asserted. -/
 @[stacks 05S9 "source-defined right-derived value implies pointwise existence"]
@@ -140,6 +126,5 @@ noncomputable instance LeftDerived.EverywhereDefined.hasPointwise
     F.HasPointwiseLeftDerivedFunctor S :=
   fun X ↦ @LeftDerived.DefinedAt.hasPointwise _ _ _ _ F S X
     (LeftDerived.EverywhereDefined.definedAt X)
-
 
 end CategoryTheory.Functor

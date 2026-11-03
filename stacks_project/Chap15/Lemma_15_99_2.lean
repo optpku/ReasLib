@@ -21,6 +21,3 @@ comparison.  ReasLib owns the comparison and states the finite-injective, finite
 pseudo-coherent truncation hypotheses against the explicit fixed-right tensor model.
 -/
 
-#check @CategoryTheory.DerivedCategory.InternalHom.TensorRight.comparisonOf
-@[stacks 0A69 "Lemma 15.99.2"]
-#check @CategoryTheory.DerivedCategory.InternalHom.TensorRight.comparisonOf_isIso_of_finiteInjectiveDimension_of_finiteTorDimension_of_truncLE_isPseudoCoherent

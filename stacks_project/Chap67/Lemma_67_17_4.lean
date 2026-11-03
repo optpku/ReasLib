@@ -30,27 +30,12 @@ Let `ι : U ⟶ X` be an open immersion of algebraic spaces over `S`. If `ι` is
 quasi-compact, then `U` is scheme-theoretically dense in `X` if and only if the
 scheme-theoretic closure of `U` in `X` is `X`, equivalently if and only if `ι`
 is scheme-theoretically dominant. -/
-@[stacks 0835] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticallyDense.iff_isSchemeTheoreticallyDominant :
-    ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} (ι : U ⟶ X)
-      [IsOpenImmersion ι] [QuasiCompact ι],
-      IsSchemeTheoreticallyDense ι ↔ IsSchemeTheoreticallyDominant ι)
 
 /- Scheme-theoretic dominance of a quasi-compact open immersion implies
 scheme-theoretic density. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticallyDense.of_isSchemeTheoreticallyDominant :
-    ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} {ι : U ⟶ X}
-      [IsOpenImmersion ι] [QuasiCompact ι],
-      IsSchemeTheoreticallyDominant ι → IsSchemeTheoreticallyDense ι)
 
 /- A scheme-theoretically dense quasi-compact open immersion is
 scheme-theoretically dominant, i.e. its scheme-theoretic closure is the
 target. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticallyDense.instIsSchemeTheoreticallyDominant :
-    ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} (ι : U ⟶ X)
-      [IsOpenImmersion ι] [QuasiCompact ι] [IsSchemeTheoreticallyDense ι],
-      IsSchemeTheoreticallyDominant ι)
 
 end AlgebraicGeometry.AlgebraicSpace

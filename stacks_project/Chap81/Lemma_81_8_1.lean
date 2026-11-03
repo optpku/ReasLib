@@ -31,23 +31,4 @@ over `S` as in Lemma 81.6.2, and assume `i` is a thickening. Then the essential 
 of the derived-pullback functor `D(𝒪_{Y'}) ⥤ D(𝒪_Y) ×_{D(𝒪_X)} D(𝒪_{X'})` contains
 every triple `(M, K', α)` where `M : ModuleDerived Y` and `K' : ModuleDerived X'` are
 pseudo-coherent and `α : Lf^* M ≅ Li^* K'`. -/
-@[stacks 0DL7] #check
-  (AlgebraicGeometry.AlgebraicSpace.modulePullbackDerived.pushoutSquareFunctor_essImage_of_pseudoCoherent :
-    ∀ {S : Scheme.{u}} {X X' Y Y' : AlgebraicSpace S}
-    {i : X ⟶ X'} {f : X ⟶ Y} {f' : X' ⟶ Y'} {j : Y ⟶ Y'}
-    [IsThickening i] [Affine f]
-    (h : IsPushout i f f' j) (M : ModuleDerived Y) (K' : ModuleDerived X')
-    (hM : IsPseudoCoherent Y M) (hK' : IsPseudoCoherent X' K')
-    (α : (modulePullbackDerived f).obj M ≅ (modulePullbackDerived i).obj K'),
-    (modulePullbackDerived.pushoutSquareFunctor h.toCommSq).essImage
-      (CategoricalPullback.mk M K' α))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.modulePullbackDerived.pushoutSquareFunctor_essImage_of_pseudoCoherent_obj :
-    ∀ {S : Scheme.{u}} {X X' Y Y' : AlgebraicSpace S}
-    {i : X ⟶ X'} {f : X ⟶ Y} {f' : X' ⟶ Y'} {j : Y ⟶ Y'}
-    [IsThickening i] [Affine f]
-    (h : IsPushout i f f' j) (T : (modulePullbackDerived f) ⊡ (modulePullbackDerived i))
-    (hM : IsPseudoCoherent Y T.fst) (hK' : IsPseudoCoherent X' T.snd),
-    (modulePullbackDerived.pushoutSquareFunctor h.toCommSq).essImage T)
 

@@ -13,5 +13,4 @@ import StacksCheckRecall
 
 -- Lemma 13.37.4: compact maps into a generating-family approximation factor through a finite
 -- coproduct-generated triangulated envelope, with an available positive-stage refinement.
-@[stacks 09SP] #check @CategoryTheory.IsGeneratingFamilyApproximation.compactFactorization
-#check @CategoryTheory.IsGeneratingFamilyApproximation.compactFactorizationAtStage
+

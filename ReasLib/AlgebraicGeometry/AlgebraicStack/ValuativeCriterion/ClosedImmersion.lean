@@ -27,18 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.ValuativeCriterion
 
-/-- A closed immersion of algebraic stacks satisfies the existence part of the
-valuative criterion. -/
-instance Existence.of_closedImmersion {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [ClosedImmersion f] :
-    Existence f :=
-  sorry
-
-/-- A closed immersion of algebraic stacks satisfies the uniqueness part of the
-valuative criterion. -/
-instance Uniqueness.of_closedImmersion {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [ClosedImmersion f] :
-    Uniqueness f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.ValuativeCriterion

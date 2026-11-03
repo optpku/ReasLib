@@ -14,11 +14,3 @@ import StacksCheckRecall
 /- Lemma 21.9.2 (Tag 03AR): the fixed-target Cech cohomology functors and their connecting
 morphisms form a cohomological delta functor. -/
 
-@[stacks 03AR "fixed-target Cech cohomology functor"]
-#check @CategoryTheory.Cech.FixedTarget.cohomologyFunctor
-
-@[stacks 03AR "fixed-target Cech delta functor"]
-#check @CategoryTheory.Cech.FixedTarget.deltaFunctor
-
-@[stacks 03AR "fixed-target Cech connecting morphism"]
-#check @CategoryTheory.Cech.FixedTarget.connecting

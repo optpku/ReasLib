@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.UniversalHomeomorphism
 
-/-- Universal homeomorphisms of morphisms of algebraic spaces are local on the
-target for the fpqc precoverage. -/
-instance isLocalAtTargetFpqc {S : Scheme.{u}} :
-    MorphismProperty.IsLocalAtTarget
-      (@UniversalHomeomorphism S : MorphismProperty (AlgebraicSpace S))
-      (fpqcPrecoverage S) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.UniversalHomeomorphism

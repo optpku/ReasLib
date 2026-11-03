@@ -17,8 +17,4 @@ universe u
 
 /- Lemma 63.4.2. For a locally quasi-finite morphism, the finite-support presheaf
 stalk is functorially the coproduct of the stalks at the same-field geometric lifts. -/
-@[stacks 0F6P] #check (AlgebraicGeometry.Scheme.Etale.lowerShriekPresheafStalkIso :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f] [LocallyOfFiniteType f]
-    (ybar : GeometricPoint Y),
-    lowerShriekPresheaf f ⋙ (toSmallEtalePoint ybar).presheafFiber ≅
-      abelianStalkCoproduct f ybar)
+

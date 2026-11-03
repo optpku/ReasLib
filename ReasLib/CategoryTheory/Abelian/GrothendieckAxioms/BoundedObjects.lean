@@ -29,11 +29,4 @@ namespace CategoryTheory.ObjectProperty.SubobjectCardinal
 
 variable (C : Type u) [Category.{v} C] [Abelian C] [IsGrothendieckAbelian.{w} C]
 
-/-- Objects with subobject cardinality at most `kappa` form an essentially small property in a
-Grothendieck abelian category. -/
-@[stacks 079E "bounded objects are essentially small"]
-instance essentiallySmall_le (kappa : Cardinal.{max u v}) [Small.{w} kappa.out] :
-    ObjectProperty.EssentiallySmall.{w}
-      (ObjectProperty.subobjectCardinalLE (C := C) kappa) := sorry
-
 end CategoryTheory.ObjectProperty.SubobjectCardinal

@@ -23,5 +23,4 @@ hypotheses.
 
 /- Lemma 15.3.3: if `I ≤ Ring.jacobson R`, every finite stably free `R ⧸ I`-module is the
 reduction of a finite stably free `R`-module. -/
-@[stacks 0BC5 "Lemma 15.3.3"]
-#check @Module.StablyFree.exists_lift_of_le_jacobson
+

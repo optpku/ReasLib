@@ -25,11 +25,4 @@ namespace Algebra.Smooth
 
 universe u v
 
-/-- Lemma 10.163.10, tag `07NF`: a smooth algebra over a regular ring is a regular ring. -/
-@[stacks 07NF "regularity ascends along smooth algebras"]
-theorem isRegularRing_of_regular
-    {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
-    [Algebra.Smooth R S] [IsRegularRing R] :
-    IsRegularRing S := sorry
-
 end Algebra.Smooth

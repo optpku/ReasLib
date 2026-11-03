@@ -66,27 +66,4 @@ theorem localInverseSection_restrict (U : Cᵒᵖ) (s : G.obj.obj U)
     (Presheaf.imageSieve_mem J φ.hom s)).valid_glue
       (localPreimage_compatible φ U s) g hg
 
-/-- The reverse map has the explicit local-preimage-and-gluing section functions. -/
-def localInverse : G ⟶ F where
-  hom :=
-    { app := fun U ↦ TypeCat.ofHom (localInverseSection φ U)
-      naturality := sorry }
-
-@[simp]
-theorem localInverse_app (U : Cᵒᵖ) (s : G.obj.obj U) :
-    (localInverse φ).hom.app U s = localInverseSection φ U s := rfl
-
-/-- Local uniqueness makes descent independent of the local representative choices. -/
-theorem hom_localInverse : φ ≫ localInverse φ = 𝟙 F := sorry
-
-/-- The local image-sieve specification recovers the given section after descent. -/
-theorem localInverse_hom : localInverse φ ≫ φ = 𝟙 G := sorry
-
-/-- A locally bijective map with its explicitly constructed reverse by descent. -/
-def isoOfLocallyBijective : F ≅ G where
-  hom := φ
-  inv := localInverse φ
-  hom_inv_id := hom_localInverse φ
-  inv_hom_id := localInverse_hom φ
-
 end CategoryTheory.Sheaf

@@ -33,16 +33,4 @@ variable {cyclePullback : ∀ {X Y : V},
   (X ⟶ Y) → CHgrade Y →ₐᵍ[ℤ] CHgrade X}
 variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 
-#check
-  (WeilCohomology.SchemeClassicalTheory.smooth :
-    ∀ (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward) (X : V),
-      Smooth (T.scheme.obj X).hom)
-
-#check
-  (WeilCohomology.SchemeClassicalTheory.projective :
-    ∀ (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward) (X : V),
-      Projective (T.scheme.obj X).hom)
-
 end WeilCohomology.SchemeClassicalTheory

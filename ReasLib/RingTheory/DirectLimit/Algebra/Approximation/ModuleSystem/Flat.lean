@@ -30,28 +30,4 @@ namespace Ring.DirectLimit.Algebra.Approximation.ModuleSystem
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 variable {f : R →+* S} {M : Type x} [AddCommGroup M] [_root_.Module S M]
 
-/-- Flatness of the limiting module is visible at one stage of a generic
-directed module system with finitely presented stage maps and modules. -/
-@[stacks 02JO "flatness at a directed module stage"]
-theorem exists_flat_stage (A : ModuleSystem f M)
-    (hfinitePresentation : A.hasFinitePresentation)
-    (hflat : _root_.Module.FlatAlong f M) :
-    ∃ i : A.index, _root_.Module.FlatAlong (A.map i) (A.moduleStage i) := sorry
-
-/-- Flatness at one stage persists across a later module-system transition. -/
-@[stacks 02JO "flatness at a directed module stage"]
-theorem flat_later (A : ModuleSystem f M) {i j : A.index} (hij : i ≤ j)
-    (hflat : _root_.Module.FlatAlong (A.map i) (A.moduleStage i)) :
-    _root_.Module.FlatAlong (A.map j) (A.moduleStage j) := sorry
-
-/-- Lemma 10.168.1 (3), tag `02JO`: in an arbitrary directed system of
-finitely presented stage maps and modules with the stated base-change
-isomorphisms, flatness is eventually visible at every stage. -/
-@[stacks 02JO "eventual flatness in a directed module system"]
-theorem eventually_flat (A : ModuleSystem f M)
-    (hfinitePresentation : A.hasFinitePresentation)
-    (hflat : _root_.Module.FlatAlong f M) :
-    ∃ i₀ : A.index, ∀ j, i₀ ≤ j →
-      _root_.Module.FlatAlong (A.map j) (A.moduleStage j) := sorry
-
 end Ring.DirectLimit.Algebra.Approximation.ModuleSystem

@@ -25,10 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
 
-/-- The arrow scheme of a groupoid scheme is separated when its object scheme is isomorphic to
-the spectrum of a field. -/
-theorem isSeparatedArrowOfField {S : Scheme.{u}} (G : GroupoidScheme S)
-    {k : Type u} [Field k] (eU : Spec (CommRingCat.of k) ≅ G.U.left) :
-    Scheme.IsSeparated G.R.left := sorry
-
 end AlgebraicGeometry.GroupoidScheme

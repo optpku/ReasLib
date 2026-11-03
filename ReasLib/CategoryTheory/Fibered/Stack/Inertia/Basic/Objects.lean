@@ -33,27 +33,12 @@ variable {J : GrothendieckTopology C}
 
 namespace BasedCategory.Inertia
 
-/-- Absolute inertia preserves the stack-on-site condition for an arbitrary based category
-with fibred projection. -/
-@[stacks 036Y "absolute inertia stack closure for based categories"]
-theorem isStackOnSite
-    (X : BasedCategory.{vS, w} C) [IsStack.OnSite J X.p] :
-    IsStack.OnSite J (BasedCategory.inertia X).p := sorry
-
 end BasedCategory.Inertia
 
 namespace BasedCategory.RelativeInertia
 
 variable {X : BasedCategory.{vX, uX} C}
 variable {Y : BasedCategory.{vY, uY} C}
-
-/-- Lemma 8.7.1 (1), relative part, tag 036Y, in the heterogeneous cartesian layer: relative
-inertia is a stack when its source is a stack and its target is a prestack. -/
-@[stacks 036Y "heterogeneous relative-inertia stack closure"]
-theorem isStackOnSite
-    [IsStack.OnSite J X.p] [IsPrestack.OnSite J Y.p]
-    (F : CartesianBasedFunctor X.p Y.p) :
-    IsStack.OnSite J (BasedCategory.relativeInertia F.toBasedFunctor).p := sorry
 
 /-- Cartesian factorization in the source lifts to relative inertia: uniqueness forces the
 factor to intertwine the vertical automorphisms. -/
@@ -129,135 +114,19 @@ theorem isCartesian [Functor.IsFibered.InGroupoids X.p]
     exact ⟨(lift_iff _ _).mp hδ.1,
       congrArg (fun τ : Z ⟶ B => CategoryTheory.RelativeInertia.hom τ) hδ.2⟩
 
-/-- Lemma 8.7.1 (2), relative part, tag 036Y, in the heterogeneous cartesian layer: relative
-inertia is a stack in groupoids when its source is one and its target is a prestack. -/
-@[stacks 036Y "heterogeneous relative-inertia groupoid closure"]
-theorem isStackInGroupoids
-    [IsStack.InGroupoids J X.p] [IsPrestack.OnSite J Y.p]
-    (F : CartesianBasedFunctor X.p Y.p) :
-    IsStack.InGroupoids J (BasedCategory.relativeInertia F.toBasedFunctor).p := by
-  have h := isStackOnSite (J := J) F
-  exact
-    { toInGroupoids :=
-        { toIsFibered := h.toIsFibered
-          all_isCartesian := fun φ => isCartesian (X := X) (Y := Y) F.toBasedFunctor φ }
-      toIsStack := h.toIsStack }
-
-/-- Lemma 8.7.1 (3), relative part, tag 036Y, in the heterogeneous cartesian layer: relative
-inertia is a stack in setoids when its source is one and its target is a prestack. -/
-@[stacks 036Y "heterogeneous relative-inertia setoid closure"]
-theorem isStackInSetoids
-    [IsStack.InSetoids J X.p] [IsPrestack.OnSite J Y.p]
-    (F : CartesianBasedFunctor X.p Y.p) :
-    IsStack.InSetoids J (BasedCategory.relativeInertia F.toBasedFunctor).p := by
-  letI : IsStack.InGroupoids J X.p :=
-    { toInGroupoids := inferInstance
-      toIsStack := inferInstance }
-  have h := isStackInGroupoids (J := J) F
-  exact
-    { toInSetoids :=
-        { toInGroupoids := h.toInGroupoids
-          toFaithful := ⟨by
-            intro A B φ ψ hφψ
-            apply InducedCategory.hom_ext
-            apply Subtype.ext
-            exact X.p.map_injective hφψ⟩ }
-      toIsStack := h.toIsStack }
-
 end BasedCategory.RelativeInertia
 
 namespace FiberedCategoryOver.RelativeInertia
 
 variable {X Y : FiberedCategoryOver.{u, v, w, vS} C}
 
-/-- Fixed-universe specialization of heterogeneous relative-inertia stack closure. -/
-@[stacks 036Y "fixed-universe relative-inertia stack closure"]
-theorem isStackOnSite
-    [IsStack.OnSite J X.p] [IsPrestack.OnSite J Y.p] (F : X ⟶ Y) :
-    IsStack.OnSite J (FiberedCategoryOver.relativeInertia F).p := by
-  exact BasedCategory.RelativeInertia.isStackOnSite (J := J)
-    (FiberedCategoryOver.toCartesianBasedFunctor F)
-
-/-- Fixed-universe specialization of heterogeneous relative-inertia groupoid-stack closure. -/
-@[stacks 036Y "fixed-universe relative-inertia groupoid closure"]
-theorem isStackInGroupoids
-    [IsStack.InGroupoids J X.p] [IsPrestack.OnSite J Y.p] (F : X ⟶ Y) :
-    IsStack.InGroupoids J (FiberedCategoryOver.relativeInertia F).p := by
-  exact BasedCategory.RelativeInertia.isStackInGroupoids (J := J)
-    (FiberedCategoryOver.toCartesianBasedFunctor F)
-
-/-- Fixed-universe specialization of heterogeneous relative-inertia setoid-stack closure. -/
-@[stacks 036Y "fixed-universe relative-inertia setoid closure"]
-theorem isStackInSetoids
-    [IsStack.InSetoids J X.p] [IsPrestack.OnSite J Y.p] (F : X ⟶ Y) :
-    IsStack.InSetoids J (FiberedCategoryOver.relativeInertia F).p := by
-  exact BasedCategory.RelativeInertia.isStackInSetoids (J := J)
-    (FiberedCategoryOver.toCartesianBasedFunctor F)
-
 end FiberedCategoryOver.RelativeInertia
 
 namespace FiberedCategoryOver.Inertia
 
-/-- Absolute inertia preserves the stack-on-site condition. -/
-@[stacks 036Y "fixed-universe absolute inertia stack closure"]
-theorem isStackOnSite
-    (X : FiberedCategoryOver.{u, v, w, vS} C) [IsStack.OnSite J X.p] :
-    IsStack.OnSite J (FiberedCategoryOver.inertia X).p := by
-  exact BasedCategory.Inertia.isStackOnSite (J := J) X.toBasedCategory
-
-/-- Absolute inertia preserves stacks in groupoids. -/
-@[stacks 036Y "fixed-universe absolute inertia groupoid closure"]
-theorem isStackInGroupoids
-    (X : FiberedCategoryOver.{u, v, w, vS} C) [IsStack.InGroupoids J X.p] :
-    IsStack.InGroupoids J (FiberedCategoryOver.inertia X).p := by
-  have h := isStackOnSite (J := J) X
-  exact
-    { toInGroupoids :=
-        { toIsFibered := h.toIsFibered
-          all_isCartesian := fun φ =>
-            BasedCategory.RelativeInertia.isCartesian (X := X.toBasedCategory)
-              X.toBasedCategory.toBase φ }
-      toIsStack := h.toIsStack }
-
-/-- Absolute inertia preserves stacks in setoids. -/
-@[stacks 036Y "fixed-universe absolute inertia setoid closure"]
-theorem isStackInSetoids
-    (X : FiberedCategoryOver.{u, v, w, vS} C) [IsStack.InSetoids J X.p] :
-    IsStack.InSetoids J (FiberedCategoryOver.inertia X).p := by
-  letI : IsStack.InGroupoids J X.p :=
-    { toInGroupoids := inferInstance
-      toIsStack := inferInstance }
-  have h := isStackInGroupoids (J := J) X
-  exact
-    { toInSetoids :=
-        { toInGroupoids := h.toInGroupoids
-          toFaithful := ⟨by
-            intro A B φ ψ hφψ
-            apply InducedCategory.hom_ext
-            apply Subtype.ext
-            exact X.p.map_injective hφψ⟩ }
-      toIsStack := h.toIsStack }
-
 end FiberedCategoryOver.Inertia
 
 namespace StackOver
-
-variable {X Y : StackOver.{u, v, w, vS} J}
-
-/-- The relative inertia of a morphism of stacks, bundled again as a stack over the same site. -/
-@[stacks 036Y "relative inertia stack"]
-def relativeInertia (F : X ⟶ Y) : StackOver.{u, v, max w vS, vS} J :=
-  StackOver.mk
-    (FiberedCategoryOver.relativeInertia (StackOver.Hom.toMor F))
-    (FiberedCategoryOver.RelativeInertia.isStackOnSite
-      (J := J) (StackOver.Hom.toMor F))
-
-/-- The absolute inertia of a stack, bundled again as a stack over the same site. -/
-@[stacks 036Y "absolute inertia stack"]
-def inertia (X : StackOver.{u, v, w, vS} J) : StackOver.{u, v, max w vS, vS} J :=
-  StackOver.mk
-    (FiberedCategoryOver.inertia X.toFiberedCategoryOver)
-    (FiberedCategoryOver.Inertia.isStackOnSite (J := J) X.toFiberedCategoryOver)
 
 end StackOver
 

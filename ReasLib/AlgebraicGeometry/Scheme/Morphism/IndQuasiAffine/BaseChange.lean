@@ -17,9 +17,4 @@ universe u
 
 namespace AlgebraicGeometry.IndQuasiAffineHom
 
-/-- Ind-quasi-affine scheme morphisms are stable under arbitrary base change. -/
-instance stableUnderBaseChange :
-    MorphismProperty.IsStableUnderBaseChange
-      (@IndQuasiAffineHom : MorphismProperty Scheme.{u}) := sorry
-
 end AlgebraicGeometry.IndQuasiAffineHom

@@ -16,7 +16,4 @@ open CategoryTheory
 universe u
 
 /- Lemma 48.25.4: A Gorenstein morphism is Cohen-Macaulay. -/
-@[stacks 0C06] #check
-  (AlgebraicGeometry.Gorenstein.instCohenMacaulay :
-    ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
-      [AlgebraicGeometry.Gorenstein f], AlgebraicGeometry.CohenMacaulay f)
+

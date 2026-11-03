@@ -31,11 +31,4 @@ variable {C : Type u} [Category.{v} C]
 variable {X Y Z :
   FiberedCategoryOver.Groupoids.{u, v, max w (max u (max v vB)), max v vB} C}
 
-/-- The total category of the two-fibre product of faithful morphisms of categories
-fibred in groupoids has equalizers if both source total categories have equalizers. -/
-instance hasEqualizers (f : X ⟶ Y) (g : Z ⟶ Y)
-    [Functor.Faithful (toFunctor f)] [Functor.Faithful (toFunctor g)]
-    [HasEqualizers X.total] [HasEqualizers Z.total] :
-    HasEqualizers (total (CategoryTheory.TwoFibreProduct.apex.{u, v, w, vB} f g)) := sorry
-
 end CategoryTheory.FiberedCategoryOver.Groupoids.TwoFibreProduct

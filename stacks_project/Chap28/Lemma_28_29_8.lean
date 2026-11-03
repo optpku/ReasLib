@@ -25,7 +25,4 @@ universe u
 
 /- Lemma 28.29.8 (3): a reduced scheme with finitely many irreducible components is
 germ-injective. -/
-@[stacks 0BX3] #check
-  (AlgebraicGeometry.Scheme.isGermInjective_of_isReduced_of_finite_irreducibleComponents :
-    ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X]
-      [Finite (irreducibleComponents X)], X.IsGermInjective)
+

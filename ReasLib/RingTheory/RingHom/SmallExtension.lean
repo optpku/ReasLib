@@ -53,59 +53,6 @@ attribute [instance] IsSmallExtension.instNontrivialTarget
 
 namespace IsSmallExtension
 
-/-- Every small extension is canonically a square-zero extension. -/
-instance instIsSquareZeroExtension {B' : Type u} {B : Type v}
-    [CommRing B'] [CommRing B] (phi : B' →+* B) [phi.IsSmallExtension] :
-    phi.IsSquareZeroExtension := sorry
-
-/-- The source of a small extension is a local ring. -/
-theorem isLocalRingSource {B' : Type u} {B : Type v} [CommRing B'] [CommRing B]
-    {φ : B' →+* B} [hφ : φ.IsSmallExtension] : IsLocalRing B' := sorry
-
-/-- The source of a small extension is an Artinian ring. -/
-theorem isArtinianRingSource {B' : Type u} {B : Type v} [CommRing B'] [CommRing B]
-    {φ : B' →+* B} [hφ : φ.IsSmallExtension] : IsArtinianRing B' := sorry
-
-/-- The target of a small extension is a local ring. -/
-theorem isLocalRingTarget {B' : Type u} {B : Type v} [CommRing B'] [CommRing B]
-    {φ : B' →+* B} [hφ : φ.IsSmallExtension] : IsLocalRing B := sorry
-
-/-- The target of a small extension is an Artinian ring. -/
-theorem isArtinianRingTarget {B' : Type u} {B : Type v} [CommRing B'] [CommRing B]
-    {φ : B' →+* B} [hφ : φ.IsSmallExtension] : IsArtinianRing B := sorry
-
-/-- A small extension is a local ring homomorphism. -/
-instance instIsLocalHom {B' : Type u} {B : Type v} [CommRing B'] [CommRing B]
-    (φ : B' →+* B) [φ.IsSmallExtension] : IsLocalHom φ := sorry
-
-/-- The kernel of a small extension is a simple module over the source. -/
-instance instKerIsSimpleModule {B' : Type u} {B : Type v} [CommRing B'] [CommRing B]
-    (φ : B' →+* B) [φ.IsSmallExtension] : IsSimpleModule B' (RingHom.ker φ) := sorry
-
-/-- The kernel of a small extension lies in the source maximal ideal. -/
-theorem ker_le_maximalIdeal {B' : Type u} {B : Type v} [CommRing B'] [CommRing B]
-    {φ : B' →+* B} [hφ : φ.IsSmallExtension] :
-    RingHom.ker φ ≤ IsLocalRing.maximalIdeal B' := sorry
-
-/-- The square of the kernel of a small extension vanishes. -/
-theorem ker_sq_eq_bot {B' : Type u} {B : Type v} [CommRing B'] [CommRing B]
-    {φ : B' →+* B} [hφ : φ.IsSmallExtension] : RingHom.ker φ ^ 2 = ⊥ := sorry
-
-/-- The maximal ideal of the source of a small extension is nilpotent. -/
-@[stacks 0DYG "small-extension source maximal ideal is nilpotent"]
-theorem sourceMaximalIdeal_isNilpotent
-    {B' : Type u} {B : Type v} [CommRing B'] [CommRing B]
-    (φ : B' →+* B) [φ.IsSmallExtension] :
-    IsNilpotent (IsLocalRing.maximalIdeal B') := sorry
-
 end IsSmallExtension
-
-/-- A surjective map from a local Artinian ring to a nontrivial ring whose kernel has length one
-is a small extension. -/
-theorem IsSmallExtension.of_surjective_of_ker_length
-    {B' : Type u} {B : Type v} [CommRing B'] [CommRing B] (φ : B' →+* B)
-    [IsLocalRing B'] [IsArtinianRing B'] [Nontrivial B]
-    (h_surjective : Function.Surjective φ)
-    (h_ker_length : Module.length B' (RingHom.ker φ) = 1) : φ.IsSmallExtension := sorry
 
 end RingHom

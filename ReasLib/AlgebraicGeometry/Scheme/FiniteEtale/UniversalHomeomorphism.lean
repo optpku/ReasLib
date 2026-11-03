@@ -18,10 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- Base change along a universal homeomorphism induces an equivalence of
-categories of finite étale schemes. -/
-instance finiteEtaleBaseChangeIsEquivalenceOfUniversalHomeomorphism
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [UniversalHomeomorphism f] :
-    Functor.IsEquivalence (Scheme.finiteEtaleBaseChange f) := sorry
-
 end AlgebraicGeometry.Scheme

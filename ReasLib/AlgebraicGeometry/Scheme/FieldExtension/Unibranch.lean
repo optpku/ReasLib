@@ -29,13 +29,4 @@ namespace AlgebraicGeometry.FieldExtension.Over.Unibranch
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 variable (X : Over (Spec (CommRingCat.of k)))
 
-/-- Geometric unibranchness is invariant at a base-change point
-and its canonical image in a locally algebraic source scheme. -/
-@[stacks 0C55]
-theorem isGeometricallyUnibranchAt_iff
-    [LocallyAlgebraic X]
-    (y : (FieldExtension.Over.baseChange k K X).left) :
-    X.left.isGeometricallyUnibranchAt (FieldExtension.Over.toSource k K X y) ↔
-      (FieldExtension.Over.baseChange k K X).left.isGeometricallyUnibranchAt y := sorry
-
 end AlgebraicGeometry.FieldExtension.Over.Unibranch

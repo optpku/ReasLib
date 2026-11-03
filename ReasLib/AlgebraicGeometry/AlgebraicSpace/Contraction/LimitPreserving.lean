@@ -20,10 +20,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.ContractionSituation
 
 variable {S : Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
 
-/-- The compatible-triple functor of a contraction situation preserves directed
-inverse limits of affine schemes whose stages and limit are locally Noetherian. -/
-theorem preservesDirectedAffineLimits (σ : ContractionSituation S) :
-    Extension.PreservesDirectedAffineLimits (locallyNoetherian S) σ.functor :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.ContractionSituation

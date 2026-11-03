@@ -36,28 +36,8 @@ structure IsMinimalSurjective {X : Type u} {Y : Type v} [TopologicalSpace X]
   image_ne_univ_of_proper_isClosed (Z : Set X) (hZ : Z ≠ univ) (hZclosed : IsClosed Z) :
     f '' Z ≠ univ
 
-/-- The explicit surjectivity and proper-closed-image characterization of a minimal surjection. -/
-@[stacks 08YL "characterization of minimal surjections"]
-theorem isMinimalSurjective_iff {X : Type u} {Y : Type v} [TopologicalSpace X]
-    {f : X → Y} :
-    IsMinimalSurjective f ↔
-      Surjective f ∧
-        ∀ Z : Set X, Z ≠ univ → IsClosed Z → f '' Z ≠ univ := sorry
-
 namespace IsMinimalSurjective
 
 variable {X : Type u} {Y : Type v} [TopologicalSpace X] {f : X → Y}
-
-/-- The canonical right inverse of a minimal surjection has dense range. -/
-@[stacks 08YL "dense canonical section of a minimal surjection"]
-theorem denseRange_surjInv (h : IsMinimalSurjective f) :
-    DenseRange (surjInv h.surjective) := sorry
-
-/-- A minimal surjection from a Hausdorff space satisfies the double-power cardinal bound induced
-by the dense range of its canonical section. -/
-@[stacks 0909 "cardinal bound for a minimal surjection"]
-theorem cardinalMk_le_doublePower [T2Space X] (h : IsMinimalSurjective f)
-    (κ : Cardinal.{max u v}) (hκY : Cardinal.lift (Cardinal.mk Y) ≤ κ) :
-    Cardinal.lift (Cardinal.mk X) ≤ (2 : Cardinal) ^ ((2 : Cardinal) ^ κ) := sorry
 
 end IsMinimalSurjective

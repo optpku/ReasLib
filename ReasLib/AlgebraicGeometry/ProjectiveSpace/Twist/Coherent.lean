@@ -22,10 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.ProjectiveSpace
 
-/-- The canonical twist of a coherent module on projective space over a field is coherent. -/
-instance instIsCoherentTwist
-    (k : Type u) [Field k] (n : ℕ)
-    (ℱ : (scheme k n).Modules) [ℱ.IsCoherent] (d : ℤ) :
-    (twist k n ℱ d).IsCoherent := sorry
-
 end AlgebraicGeometry.ProjectiveSpace

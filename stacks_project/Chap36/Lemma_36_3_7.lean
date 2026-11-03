@@ -25,12 +25,5 @@ namespace AlgebraicGeometry.Scheme.DerivedQCoh
 derived pushforward, and the inverse affine derived-global-sections equivalences
 `D(B) ≃ D_QCoh(𝒪_(Spec B))` and `D(A) ≃ D_QCoh(𝒪_(Spec A))` commutes up to
 natural isomorphism. -/
-@[stacks 0DJK] #check
-  (AlgebraicGeometry.Scheme.DerivedQCoh.affinePushforwardSquare_isomorphic :
-    ∀ {A B : CommRingCat.{u}} (φ : A ⟶ B),
-      IsIsomorphic
-        ((affineGlobalSections B).inv ⋙ pushforward (Spec.map φ))
-        (ModuleCat.derivedRestrictionOfScalars φ.hom ⋙
-          (affineGlobalSections A).inv))
 
 end AlgebraicGeometry.Scheme.DerivedQCoh

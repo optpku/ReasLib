@@ -16,6 +16,3 @@ K-injective cochain complexes of ambient modules to K-injective complexes on the
 The bundled ReasLib owner exposes both the mapped complex and its canonical K-injective
 instance. -/
 
-@[stacks 0G6Z]
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.SectionsWithSupport.mapComplex
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.SectionsWithSupport.mapIsKInjective

@@ -43,12 +43,4 @@ abbrev IsKFlatFor (K : HomotopyCategory C₂ c₂) (F : C₁ ⥤ C₂ ⥤ D)
     [F.PreservesZeroMorphisms] [∀ X : C₁, (F.obj X).PreservesZeroMorphisms] : Prop :=
   HomologicalComplex.IsKFlatFor K.as F c₁ c
 
-/-- Relative K-flatness of a homotopy-category object is relative K-flatness of its
-representative complex. -/
-theorem isKFlatFor_iff (K : HomotopyCategory C₂ c₂) (F : C₁ ⥤ C₂ ⥤ D)
-    (c₁ : ComplexShape I₁) (c : ComplexShape J)
-    [TotalComplexShape c₁ c₂ c] [DecidableEq J]
-    [F.PreservesZeroMorphisms] [∀ X : C₁, (F.obj X).PreservesZeroMorphisms] :
-    K.IsKFlatFor F c₁ c ↔ HomologicalComplex.IsKFlatFor K.as F c₁ c := sorry
-
 end CategoryTheory.HomotopyCategory

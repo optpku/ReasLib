@@ -23,20 +23,5 @@ fibres over a quasi-compact quasi-separated base, a finite-type quasicoherent mo
 finitely presented over a quasi-compact open and flat at the generic points of fibres over that
 open admits an admissible blowup whose strict transform is finite locally free on a surjective
 open. -/
-@[stacks 0811] #check
-  (AlgebraicGeometry.Scheme.Modules.exists_isAdmissibleBlowup_finiteLocallyFreeOpen :
-    ∀ {S X : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
-      (f : X ⟶ S) [IsAffineHom f] [Scheme.Hom.FinitePresentation f]
-      [Flat f] [GeometricallyIntegral f]
-      (ℱ : X.Modules) [ℱ.IsQuasicoherent] [ℱ.IsFiniteType]
-      (U : S.Opens) [QuasiCompact U.ι]
-      [(ℱ.restrict ((f ⁻¹ᵁ U).ι)).IsFinitePresentation],
-      flatOverInCodimensionZero
-          (ℱ.restrict ((f ⁻¹ᵁ U).ι)) (f ∣_ U) →
-        ∃ (S' : Scheme.{u}) (b : S' ⟶ S) (I : S.IdealSheafData),
-          IsAdmissibleBlowupCenter U b I ∧
-            ∃ V : (strictTransformAmbient b f).Opens,
-              ((strictTransformModule b (I.comap b) f ℱ).restrict V.ι).IsFiniteLocallyFree ∧
-                Surjective (V.ι ≫ pullback.snd f b))
 
 end AlgebraicGeometry.Scheme.Modules

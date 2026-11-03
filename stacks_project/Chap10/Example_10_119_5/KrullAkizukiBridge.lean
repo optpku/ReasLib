@@ -22,12 +22,4 @@ variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime] [ExpChar k p]
 
 open scoped PthPowerSubfield
 
-/-- Helper for Chap10 Example 10 119 5: finite generic rank makes `k[[X]]` finite over the
-coefficient DVR. -/
-lemma moduleFinite_powerSeries_of_fractionRing_finiteDimensional_nonCircular
-    (hfd : FiniteDimensional
-      (FractionRing (finitePthPowerCoefficientSubring k p))
-      (FractionRing (PowerSeries k))) :
-    Module.Finite (finitePthPowerCoefficientSubring k p) (PowerSeries k) := sorry
-
 end

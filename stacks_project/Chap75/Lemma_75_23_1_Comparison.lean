@@ -33,7 +33,3 @@ open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace CategoryTheory ComplexSh
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.complexTensorPullback :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    (G : CochainComplex (Modules X) ℤ) (F : Modules B),
-    CochainComplex (Modules X) ℤ)

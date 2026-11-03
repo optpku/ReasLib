@@ -31,21 +31,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A proper morphism to a quasi-compact quasi-separated algebraic space that is
-finite locally free over a quasi-compact open has a finite locally free strict
-transform after a blowup in a finitely presented closed center disjoint from
-that open. -/
-theorem exists_isAdmissibleBlowup_finiteLocallyFree
-    {S : Scheme.{u}} {B X : AlgebraicSpace S}
-    [IsQuasiCompact B] [IsAbsolutelyQuasiSeparated B]
-    (f : X ⟶ B) [Proper f]
-    (U : OpenSubspace B) [IsQuasiCompact U.X]
-    [FiniteLocallyFree (pullback.snd f U.ι)] :
-    ∃ (B' : AlgebraicSpace S) (b : B' ⟶ B) (Z : ClosedSubspace B)
-      (h_quasiCompact :
-        QuasiCompact (strictTransformOpenComplement b (Z.inverseImageSubspace b) f).ι),
-      IsBlowup b Z ∧ FinitePresentation Z.ι ∧ Disjoint Z.pointsSet U.pointsSet ∧
-        FiniteLocallyFree (strictTransformSnd b (Z.inverseImageSubspace b) f) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

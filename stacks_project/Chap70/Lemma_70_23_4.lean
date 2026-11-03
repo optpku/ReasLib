@@ -28,58 +28,7 @@ universe u
 spaces quasi-separated and of finite type over B, together with good diagrams as
 in 70.23.2.1 and the corresponding Lemma 70.23.3 limit descriptions, descends to
 a morphism of inverse systems over (B_i) on a common tail with f = lim f_i. -/
-@[stacks 0CPA] #check
-  (AlgebraicGeometry.AlgebraicSpace.FiniteTypeApproximationLimitSystem.exists_morphism :
-    ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-      {S : Scheme.{u}} (D : OrderDual I ⥤ AlgebraicSpace S) (c : Cone D) (hc : IsLimit c)
-      [∀ j : I, IsNoetherian (D.obj j)]
-      [∀ {j j' : I} (hjj' : j ≤ j'), Affine (D.map (homOfLE hjj'))]
-      {i₁ i₂ : I}
-      {Xsys : Over (OrderDual.toDual i₁) ⥤ AlgebraicSpace S}
-      {Ysys : Over (OrderDual.toDual i₂) ⥤ AlgebraicSpace S}
-      (xCone : Cone Xsys) (yCone : Cone Ysys)
-      (xToS : xCone.pt ⟶ c.pt) (yToS : yCone.pt ⟶ c.pt)
-      [QuasiSeparated xToS] [FiniteType xToS]
-      [QuasiSeparated yToS] [FiniteType yToS]
-      (Xapprox : FiniteTypeApproximationLimitSystem D c i₁ Xsys xCone xToS)
-      (Yapprox : FiniteTypeApproximationLimitSystem D c i₂ Ysys yCone yToS)
-      (f : xCone.pt ⟶ yCone.pt) (hf_overS : f ≫ yToS = xToS),
-      ∃ (i₀ : I) (hi₁ : i₁ ≤ i₀) (hi₂ : i₂ ≤ i₀),
-        ∃ φ : InverseSystemMorphismOverBase D i₀
-          (restrictTail hi₁ Xsys) (restrictTail hi₂ Ysys)
-          (restrictTailToBase D hi₁ Xapprox.toBase) (restrictTailToBase D hi₂ Yapprox.toBase),
-          φ.IsLimitMorphism
-            (Cone.whisker (Over.map (homOfLE hi₁ : OrderDual.toDual i₀ ⟶ OrderDual.toDual i₁)) xCone)
-            (Cone.whisker (Over.map (homOfLE hi₂ : OrderDual.toDual i₀ ⟶ OrderDual.toDual i₂)) yCone) f)
 
 /- Lemma 70.23.4 (2): any two morphisms of inverse systems over (B_i) on a common
 tail that both induce f agree for all sufficiently late stages. -/
-@[stacks 0CPA] #check
-  (AlgebraicGeometry.AlgebraicSpace.InverseSystemMorphismOverBase.eventually_eq_of_isLimitMorphism :
-    ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-      {S : Scheme.{u}} (D : OrderDual I ⥤ AlgebraicSpace S) (c : Cone D) (hc : IsLimit c)
-      [∀ j : I, IsNoetherian (D.obj j)]
-      [∀ {j j' : I} (hjj' : j ≤ j'), Affine (D.map (homOfLE hjj'))]
-      {i₁ i₂ : I}
-      {Xsys : Over (OrderDual.toDual i₁) ⥤ AlgebraicSpace S}
-      {Ysys : Over (OrderDual.toDual i₂) ⥤ AlgebraicSpace S}
-      (xCone : Cone Xsys) (yCone : Cone Ysys)
-      (xToS : xCone.pt ⟶ c.pt) (yToS : yCone.pt ⟶ c.pt)
-      [QuasiSeparated xToS] [FiniteType xToS]
-      [QuasiSeparated yToS] [FiniteType yToS]
-      (Xapprox : FiniteTypeApproximationLimitSystem D c i₁ Xsys xCone xToS)
-      (Yapprox : FiniteTypeApproximationLimitSystem D c i₂ Ysys yCone yToS)
-      (f : xCone.pt ⟶ yCone.pt) (hf_overS : f ≫ yToS = xToS)
-      {i₀ : I} (hi₁ : i₁ ≤ i₀) (hi₂ : i₂ ≤ i₀)
-      (φ ψ : InverseSystemMorphismOverBase D i₀
-        (restrictTail hi₁ Xsys) (restrictTail hi₂ Ysys)
-        (restrictTailToBase D hi₁ Xapprox.toBase) (restrictTailToBase D hi₂ Yapprox.toBase)),
-      φ.IsLimitMorphism
-          (Cone.whisker (Over.map (homOfLE hi₁ : OrderDual.toDual i₀ ⟶ OrderDual.toDual i₁)) xCone)
-          (Cone.whisker (Over.map (homOfLE hi₂ : OrderDual.toDual i₀ ⟶ OrderDual.toDual i₂)) yCone) f →
-        ψ.IsLimitMorphism
-          (Cone.whisker (Over.map (homOfLE hi₁ : OrderDual.toDual i₀ ⟶ OrderDual.toDual i₁)) xCone)
-          (Cone.whisker (Over.map (homOfLE hi₂ : OrderDual.toDual i₀ ⟶ OrderDual.toDual i₂)) yCone) f →
-        ∃ (i : I) (hi₀i : i₀ ≤ i), ∀ ⦃j : I⦄ (hij : i ≤ j),
-          φ.hom.app (tailObject j (le_trans hi₀i hij)) =
-            ψ.hom.app (tailObject j (le_trans hi₀i hij)))
+

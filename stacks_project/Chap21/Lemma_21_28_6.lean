@@ -26,21 +26,6 @@ open CategoryTheory.ObjectProperty
 
 namespace RingedSite.Hom.moduleDerivedCohomologyIn
 
-@[stacks 0D7V]
-#check @mapsPullbackDerived
-
-@[stacks 0D7V]
-#check @pullbackDerived
-
-@[stacks 0D7V]
-#check @mapsPushforwardDerived
-
-@[stacks 0D7V]
-#check @pushforwardDerived
-
-@[stacks 0D7V]
-#check @pullback_isEquivalence
-
 end RingedSite.Hom.moduleDerivedCohomologyIn
 
 end

@@ -41,37 +41,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- A morphism of Zariski stacks in groupoids is representable by algebraic
-spaces if its target is limit preserving on objects and every fibre-object test
-over an affine scheme locally of finite presentation over the base is represented
-by an algebraic space of size at most the size of a fixed scheme over the base. -/
-theorem relativelyRepresentableByAlgebraicSpaces.of_limitPreservingOnObjects
-    {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y) (T : Over S)
-    [LimitPreservingOnObjects (baseProjection.{u + 1, u, u + 1} Y)]
-    [IsStack.InGroupoids (Scheme.zariskiTopology.over S) X.p]
-    [IsStack.InGroupoids (Scheme.zariskiTopology.over S) Y.p]
-    (h : ∀ (V : Over S) [IsAffine V.left] [LocallyOfFinitePresentation V.hom]
-      (y : Y.p.Fiber V),
-      ∃ (Fy : AlgebraicSpace S) (fy : Fy ⟶ ofOver V),
-        RepresentsBaseChange f (YonedaSlice.representative y) Fy fy ∧
-          sizeLE T.left.size Fy) :
-    relativelyRepresentableByAlgebraicSpaces f :=
-  sorry
-
-/-- A morphism of Zariski stacks in groupoids is representable by algebraic
-spaces if its target is limit preserving on objects and every slice test over an
-affine scheme locally of finite presentation over the base is represented by an
-algebraic space of size at most the size of a fixed scheme over the base. -/
-theorem relativelyRepresentableByAlgebraicSpaces.of_limitPreservingOnObjects_slice
-    {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y) (T : Over S)
-    [LimitPreservingOnObjects (baseProjection.{u + 1, u, u + 1} Y)]
-    [IsStack.InGroupoids (Scheme.zariskiTopology.over S) X.p]
-    [IsStack.InGroupoids (Scheme.zariskiTopology.over S) Y.p]
-    (h : ∀ (V : Over S) [IsAffine V.left] [LocallyOfFinitePresentation V.hom]
-      (y : GroupoidsOver.slice V ⟶ Y),
-      ∃ (Fy : AlgebraicSpace S) (fy : Fy ⟶ ofOver V),
-        RepresentsBaseChange f y Fy fy ∧ sizeLE T.left.size Fy) :
-    relativelyRepresentableByAlgebraicSpaces f :=
-  sorry
-
 end AlgebraicGeometry

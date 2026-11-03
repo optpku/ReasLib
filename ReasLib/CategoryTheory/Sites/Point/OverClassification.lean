@@ -36,19 +36,4 @@ comparison isomorphism. -/
 def LiesOver (p : Point.{w} J) {U : C} (q : Point.{w} (J.over U)) : Prop :=
   IsIsomorphic (q.map (Over.forget U) J) p
 
-/-- Every localized point constructed from an element of `p.fiber.obj U` lies over `p`. -/
-theorem over_liesOver (p : Point.{w} J) (U : C) (x : p.fiber.obj U) :
-    LiesOver p (p.over x) := sorry
-
-/-- A point of the slice site that lies over `p` is isomorphic to one obtained by localizing `p`
-at an element of `p.fiber.obj U`. -/
-theorem exists_isomorphic_over_of_liesOver
-    (p : Point.{w} J) {U : C} (q : Point.{w} (J.over U)) (hq : LiesOver p q) :
-    ∃ x : p.fiber.obj U, IsIsomorphic q (p.over x) := sorry
-
-/-- Isomorphism-class classification of points of the slice site lying over `p`. -/
-theorem liesOver_iff_exists_isomorphic_over
-    (p : Point.{w} J) (U : C) (q : Point.{w} (J.over U)) :
-    LiesOver p q ↔ ∃ x : p.fiber.obj U, IsIsomorphic q (p.over x) := sorry
-
 end CategoryTheory.GrothendieckTopology.Point.Over

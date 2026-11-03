@@ -38,8 +38,6 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Preadditive 𝒜]
 #check @HomotopyCategory.Bounded
 
 #check @HomotopyCategory.Plus.quotient
-#check @HomotopyCategory.Minus.quotient
-#check @HomotopyCategory.Bounded.quotient
 
 #check (Comp(𝒜))
 #check (Comp⁺(𝒜))

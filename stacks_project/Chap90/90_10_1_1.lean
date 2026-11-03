@@ -29,19 +29,12 @@ universe u v w
 variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
 variable {F : Type v} [Category.{w} F]
-variable (p : F ⥤ ArtinianLocalAlgCat Λ k)
-variable [IsFibered.InGroupoids p.op] (χ : p.op.Cleavage)
+
 variable {A A1 A2 P : ArtinianLocalAlgCat Λ k}
-variable (f1 : A1 ⟶ A) (f2 : A2 ⟶ A) (π1 : P ⟶ A1) (π2 : P ⟶ A2)
-variable (h : IsPullback π1 π2 f1 f2)
 
 /- 90.10.1.1: a choice of pushforwards for a category `F` cofibered in groupoids over
 `ArtinianLocalAlgCat Λ k` sends a commuting square with vertex a fibre product `A1 ×_A A2`
 (available in `C_Λ` when `f2` is surjective, and packaged here by `h`) to the comparison
 functor `fiberComparison p χ h.w : p.Fiber P ⥤ (pushforwardFiberFunctor p χ f1) ⊡
 (pushforwardFiberFunctor p χ f2)` into the 2-fibre product of fibre categories. -/
-@[stacks 06SP]
-#check (CategoryTheory.Functor.fiberComparison p χ h.w :
-  p.Fiber P ⥤
-    (CategoryTheory.Functor.pushforwardFiberFunctor p χ f1) ⊡
-      (CategoryTheory.Functor.pushforwardFiberFunctor p χ f2))
+

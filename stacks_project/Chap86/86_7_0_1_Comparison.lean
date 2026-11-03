@@ -24,24 +24,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
 variable {S : Scheme.{u}}
 
-/-- The cochain-level counit `Lf^*(Q K) ⟶ Q(f^* K)` of derived module pullback. -/
-noncomputable def modulePullbackDerived_cochainCounit
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) (K : CochainComplex (Modules Y) ℤ) :
-    (modulePullbackDerived f).obj (DerivedCategory.Q.obj K) ⟶
-      DerivedCategory.Q.obj
-        (((Modules.pullback f).mapHomologicalComplex (up ℤ)).obj K) :=
-  (modulePullbackDerived f).map
-      ((DerivedCategory.quotientCompQhIso (Modules Y)).inv.app K) ≫
-    ((modulePullbackToDerived f).totalLeftDerivedCounit
-        (DerivedCategory.Qh : HomotopyCategory (Modules Y) (up ℤ) ⥤ ModuleDerived Y)
-        (ModuleQis Y)).app
-      ((HomotopyCategory.quotient (Modules Y) (up ℤ)).obj K) ≫
-    (Homotopy.cochainIso (Modules.pullback f)).hom.app K
-
-#check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.pullbackTensorComparison :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (K L : DerivedQCoh Y),
-    (pullback f).obj (tensorObj K L) ⟶
-      tensorObj ((pullback f).obj K) ((pullback f).obj L))
-
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

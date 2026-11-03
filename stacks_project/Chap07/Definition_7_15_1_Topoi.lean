@@ -23,5 +23,4 @@ category of set-valued sheaves, and a morphism of such topoi is a left-exact
 adjunction. -/
 @[stacks 00XA] #check @CategoryTheory.MorphismOfTopoiIn
 
-#check @CategoryTheory.MorphismOfTopoiIn.inverseImage_preservesFiniteLimits
 #check @CategoryTheory.Functor.morphismOfTopoiInOfContinuous

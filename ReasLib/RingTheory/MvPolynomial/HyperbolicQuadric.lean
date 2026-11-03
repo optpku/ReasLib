@@ -61,20 +61,4 @@ def coord (k : Type u) [Field k] (i : Fin 6) : CoordinateRing k :=
 theorem coord_eq_mk (k : Type u) [Field k] (i : Fin 6) :
     coord k i = Ideal.Quotient.mk (ideal k) (X i) := rfl
 
-/-- The defining equation maps to zero in the coordinate ring. -/
-theorem mk_equation_eq_zero (k : Type u) [Field k] :
-    Ideal.Quotient.mk (ideal k) (equation k) = 0 := sorry
-
-/-- The coordinate classes satisfy the defining quadratic relation. -/
-theorem sum_coord_mul_eq_zero (k : Type u) [Field k] :
-    coord k 0 * coord k 1 + coord k 2 * coord k 3 + coord k 4 * coord k 5 = 0 := sorry
-
-/-- The hyperbolic quadric coordinate ring is not the polynomial algebra on five variables. -/
-theorem not_algEquiv_mvPolynomial_five (k : Type u) [Field k] :
-    ¬ Nonempty (CoordinateRing k ≃ₐ[k] MvPolynomial (Fin 5) k) := sorry
-
-/-- The hyperbolic quadric coordinate ring is not the polynomial algebra on six variables. -/
-theorem not_algEquiv_mvPolynomial_six (k : Type u) [Field k] :
-    ¬ Nonempty (CoordinateRing k ≃ₐ[k] MvPolynomial (Fin 6) k) := sorry
-
 end HyperbolicQuadric

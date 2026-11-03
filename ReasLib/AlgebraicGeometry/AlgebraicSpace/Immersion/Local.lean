@@ -101,42 +101,7 @@ theorem spec (h : forallAffine f) {Z : Over S} [IsAffine Z.left]
 
 end forallAffine
 
-/-- There is a surjective étale morphism from a scheme to `Y` along which every
-pullback of `f` is a closed immersion. -/
-def existsEtaleOnTarget : Prop :=
-  ∃ (V : Over S) (ψ : ofOver V ⟶ Y),
-    Etale ψ ∧ Surjective ψ ∧
-      ∀ {P : AlgebraicSpace S} {pV : P ⟶ ofOver V} {pX : P ⟶ X},
-        IsPullback pV pX ψ f → IsClosedImmersion pV
-
-/-- `existsEtaleOnTarget f` is the existence of a surjective étale scheme atlas
-of `Y` along which pullbacks of `f` are closed immersions. -/
-theorem existsEtaleOnTarget_iff : existsEtaleOnTarget f ↔
-    ∃ (V : Over S) (ψ : ofOver V ⟶ Y),
-      Etale ψ ∧ Surjective ψ ∧
-        ∀ (P : AlgebraicSpace S) (pV : P ⟶ ofOver V) (pX : P ⟶ X),
-          IsPullback pV pX ψ f → IsClosedImmersion pV := by
-  constructor
-  · rintro ⟨V, ψ, hE, hS, h⟩
-    exact ⟨V, ψ, hE, hS, fun P pV pX sq => h sq⟩
-  · rintro ⟨V, ψ, hE, hS, h⟩
-    exact ⟨V, ψ, hE, hS, fun {P} {pV} {pX} sq => h P pV pX sq⟩
-
 namespace existsEtaleOnTarget
-
-/-- A surjective étale scheme atlas of `Y` with closed-immersion pullbacks of
-`f` witnesses `existsEtaleOnTarget f`. -/
-theorem of {V : Over S} (ψ : ofOver V ⟶ Y) [Etale ψ] [Surjective ψ]
-    (h : ∀ {P : AlgebraicSpace S} {pV : P ⟶ ofOver V} {pX : P ⟶ X},
-      IsPullback pV pX ψ f → IsClosedImmersion pV) : existsEtaleOnTarget f := ⟨V, ψ, inferInstance, inferInstance, h⟩
-
-/-- `existsEtaleOnTarget f` supplies a surjective étale scheme atlas of `Y`
-along which pullbacks of `f` are closed immersions. -/
-theorem spec (h : existsEtaleOnTarget f) :
-    ∃ (V : Over S) (ψ : ofOver V ⟶ Y),
-      Etale ψ ∧ Surjective ψ ∧
-        ∀ {P : AlgebraicSpace S} {pV : P ⟶ ofOver V} {pX : P ⟶ X},
-          IsPullback pV pX ψ f → IsClosedImmersion pV := h
 
 end existsEtaleOnTarget
 
@@ -176,35 +141,6 @@ theorem spec (h : existsZariskiCover f) :
         IsPullback pYi pX (𝒰.f i) f → IsClosedImmersion pYi := h
 
 end existsZariskiCover
-
-/-- For a morphism `f : X ⟶ Y` of algebraic spaces over a
-scheme `S`, the following are equivalent: `IsClosedImmersion f`; every
-scheme-valued base change of `f` is a closed immersion; every
-affine-scheme-valued base change of `f` is a closed immersion; some surjective
-étale scheme atlas of `Y` has closed-immersion pullback of `f`; and some
-Zariski covering of `Y` has each inverse-image projection `f⁻¹(Yᵢ) ⟶ Yᵢ` a
-closed immersion. -/
-theorem tfae :
-    List.TFAE [IsClosedImmersion f, forallScheme f, forallAffine f, existsEtaleOnTarget f,
-      existsZariskiCover f] := by
-  sorry
-
-/-- A morphism of algebraic spaces is a closed immersion iff every
-scheme-valued base change is a closed immersion. -/
-theorem iff_forallScheme : IsClosedImmersion f ↔ forallScheme f := (tfae f).out 0 1
-
-/-- A morphism of algebraic spaces is a closed immersion iff every
-affine-scheme-valued base change is a closed immersion. -/
-theorem iff_forallAffine : IsClosedImmersion f ↔ forallAffine f := (tfae f).out 0 2
-
-/-- A morphism of algebraic spaces is a closed immersion iff some surjective
-étale scheme atlas of the target has closed-immersion pullback. -/
-theorem iff_existsEtaleOnTarget : IsClosedImmersion f ↔ existsEtaleOnTarget f := (tfae f).out 0 3
-
-/-- A morphism of algebraic spaces is a closed immersion iff some Zariski
-covering of the target has closed-immersion inverse images under `f`. -/
-theorem iff_existsZariskiCover : IsClosedImmersion f ↔ existsZariskiCover f := (tfae f).out 0 4
-
 
 end IsClosedImmersion
 
@@ -280,42 +216,7 @@ theorem spec (h : forallAffine f) {Z : Over S} [IsAffine Z.left]
 
 end forallAffine
 
-/-- There is a surjective étale morphism from a scheme to `Y` along which every
-pullback of `f` is an open immersion. -/
-def existsEtaleOnTarget : Prop :=
-  ∃ (V : Over S) (ψ : ofOver V ⟶ Y),
-    Etale ψ ∧ Surjective ψ ∧
-      ∀ {P : AlgebraicSpace S} {pV : P ⟶ ofOver V} {pX : P ⟶ X},
-        IsPullback pV pX ψ f → IsOpenImmersion pV
-
-/-- `existsEtaleOnTarget f` is the existence of a surjective étale scheme atlas
-of `Y` along which pullbacks of `f` are open immersions. -/
-theorem existsEtaleOnTarget_iff : existsEtaleOnTarget f ↔
-    ∃ (V : Over S) (ψ : ofOver V ⟶ Y),
-      Etale ψ ∧ Surjective ψ ∧
-        ∀ (P : AlgebraicSpace S) (pV : P ⟶ ofOver V) (pX : P ⟶ X),
-          IsPullback pV pX ψ f → IsOpenImmersion pV := by
-  constructor
-  · rintro ⟨V, ψ, hE, hS, h⟩
-    exact ⟨V, ψ, hE, hS, fun P pV pX sq => h sq⟩
-  · rintro ⟨V, ψ, hE, hS, h⟩
-    exact ⟨V, ψ, hE, hS, fun {P} {pV} {pX} sq => h P pV pX sq⟩
-
 namespace existsEtaleOnTarget
-
-/-- A surjective étale scheme atlas of `Y` with open-immersion pullbacks of `f`
-witnesses `existsEtaleOnTarget f`. -/
-theorem of {V : Over S} (ψ : ofOver V ⟶ Y) [Etale ψ] [Surjective ψ]
-    (h : ∀ {P : AlgebraicSpace S} {pV : P ⟶ ofOver V} {pX : P ⟶ X},
-      IsPullback pV pX ψ f → IsOpenImmersion pV) : existsEtaleOnTarget f := ⟨V, ψ, inferInstance, inferInstance, h⟩
-
-/-- `existsEtaleOnTarget f` supplies a surjective étale scheme atlas of `Y`
-along which pullbacks of `f` are open immersions. -/
-theorem spec (h : existsEtaleOnTarget f) :
-    ∃ (V : Over S) (ψ : ofOver V ⟶ Y),
-      Etale ψ ∧ Surjective ψ ∧
-        ∀ {P : AlgebraicSpace S} {pV : P ⟶ ofOver V} {pX : P ⟶ X},
-          IsPullback pV pX ψ f → IsOpenImmersion pV := h
 
 end existsEtaleOnTarget
 
@@ -355,35 +256,6 @@ theorem spec (h : existsZariskiCover f) :
         IsPullback pYi pX (𝒰.f i) f → IsOpenImmersion pYi := h
 
 end existsZariskiCover
-
-/-- For a morphism `f : X ⟶ Y` of algebraic spaces over a
-scheme `S`, the following are equivalent: `IsOpenImmersion f`; every
-scheme-valued base change of `f` is an open immersion; every
-affine-scheme-valued base change of `f` is an open immersion; some surjective
-étale scheme atlas of `Y` has open-immersion pullback of `f`; and some Zariski
-covering of `Y` has each inverse-image projection `f⁻¹(Yᵢ) ⟶ Yᵢ` an open
-immersion. -/
-theorem tfae :
-    List.TFAE [IsOpenImmersion f, forallScheme f, forallAffine f, existsEtaleOnTarget f,
-      existsZariskiCover f] := by
-  sorry
-
-/-- A morphism of algebraic spaces is an open immersion iff every scheme-valued
-base change is an open immersion. -/
-theorem iff_forallScheme : IsOpenImmersion f ↔ forallScheme f := (tfae f).out 0 1
-
-/-- A morphism of algebraic spaces is an open immersion iff every
-affine-scheme-valued base change is an open immersion. -/
-theorem iff_forallAffine : IsOpenImmersion f ↔ forallAffine f := (tfae f).out 0 2
-
-/-- A morphism of algebraic spaces is an open immersion iff some surjective
-étale scheme atlas of the target has open-immersion pullback. -/
-theorem iff_existsEtaleOnTarget : IsOpenImmersion f ↔ existsEtaleOnTarget f := (tfae f).out 0 3
-
-/-- A morphism of algebraic spaces is an open immersion iff some Zariski
-covering of the target has open-immersion inverse images under `f`. -/
-theorem iff_existsZariskiCover : IsOpenImmersion f ↔ existsZariskiCover f := (tfae f).out 0 4
-
 
 end IsOpenImmersion
 
@@ -459,42 +331,7 @@ theorem spec (h : forallAffine f) {Z : Over S} [IsAffine Z.left]
 
 end forallAffine
 
-/-- There is a surjective étale morphism from a scheme to `Y` along which every
-pullback of `f` is an immersion. -/
-def existsEtaleOnTarget : Prop :=
-  ∃ (V : Over S) (ψ : ofOver V ⟶ Y),
-    Etale ψ ∧ Surjective ψ ∧
-      ∀ {P : AlgebraicSpace S} {pV : P ⟶ ofOver V} {pX : P ⟶ X},
-        IsPullback pV pX ψ f → IsImmersion pV
-
-/-- `existsEtaleOnTarget f` is the existence of a surjective étale scheme atlas
-of `Y` along which pullbacks of `f` are immersions. -/
-theorem existsEtaleOnTarget_iff : existsEtaleOnTarget f ↔
-    ∃ (V : Over S) (ψ : ofOver V ⟶ Y),
-      Etale ψ ∧ Surjective ψ ∧
-        ∀ (P : AlgebraicSpace S) (pV : P ⟶ ofOver V) (pX : P ⟶ X),
-          IsPullback pV pX ψ f → IsImmersion pV := by
-  constructor
-  · rintro ⟨V, ψ, hE, hS, h⟩
-    exact ⟨V, ψ, hE, hS, fun P pV pX sq => h sq⟩
-  · rintro ⟨V, ψ, hE, hS, h⟩
-    exact ⟨V, ψ, hE, hS, fun {P} {pV} {pX} sq => h P pV pX sq⟩
-
 namespace existsEtaleOnTarget
-
-/-- A surjective étale scheme atlas of `Y` with immersion pullbacks of `f`
-witnesses `existsEtaleOnTarget f`. -/
-theorem of {V : Over S} (ψ : ofOver V ⟶ Y) [Etale ψ] [Surjective ψ]
-    (h : ∀ {P : AlgebraicSpace S} {pV : P ⟶ ofOver V} {pX : P ⟶ X},
-      IsPullback pV pX ψ f → IsImmersion pV) : existsEtaleOnTarget f := ⟨V, ψ, inferInstance, inferInstance, h⟩
-
-/-- `existsEtaleOnTarget f` supplies a surjective étale scheme atlas of `Y`
-along which pullbacks of `f` are immersions. -/
-theorem spec (h : existsEtaleOnTarget f) :
-    ∃ (V : Over S) (ψ : ofOver V ⟶ Y),
-      Etale ψ ∧ Surjective ψ ∧
-        ∀ {P : AlgebraicSpace S} {pV : P ⟶ ofOver V} {pX : P ⟶ X},
-          IsPullback pV pX ψ f → IsImmersion pV := h
 
 end existsEtaleOnTarget
 
@@ -534,34 +371,6 @@ theorem spec (h : existsZariskiCover f) :
         IsPullback pYi pX (𝒰.f i) f → IsImmersion pYi := h
 
 end existsZariskiCover
-
-/-- For a morphism `f : X ⟶ Y` of algebraic spaces over a
-scheme `S`, the following are equivalent: `IsImmersion f`; every scheme-valued
-base change of `f` is an immersion; every affine-scheme-valued base change of
-`f` is an immersion; some surjective étale scheme atlas of `Y` has immersion
-pullback of `f`; and some Zariski covering of `Y` has each inverse-image
-projection `f⁻¹(Yᵢ) ⟶ Yᵢ` an immersion. -/
-theorem tfae :
-    List.TFAE [IsImmersion f, forallScheme f, forallAffine f, existsEtaleOnTarget f,
-      existsZariskiCover f] := by
-  sorry
-
-/-- A morphism of algebraic spaces is an immersion iff every scheme-valued base
-change is an immersion. -/
-theorem iff_forallScheme : IsImmersion f ↔ forallScheme f := (tfae f).out 0 1
-
-/-- A morphism of algebraic spaces is an immersion iff every
-affine-scheme-valued base change is an immersion. -/
-theorem iff_forallAffine : IsImmersion f ↔ forallAffine f := (tfae f).out 0 2
-
-/-- A morphism of algebraic spaces is an immersion iff some surjective étale
-scheme atlas of the target has immersion pullback. -/
-theorem iff_existsEtaleOnTarget : IsImmersion f ↔ existsEtaleOnTarget f := (tfae f).out 0 3
-
-/-- A morphism of algebraic spaces is an immersion iff some Zariski covering of
-the target has immersion inverse images under `f`. -/
-theorem iff_existsZariskiCover : IsImmersion f ↔ existsZariskiCover f := (tfae f).out 0 4
-
 
 end IsImmersion
 

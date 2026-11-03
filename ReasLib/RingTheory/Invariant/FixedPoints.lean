@@ -36,10 +36,6 @@ variable {A : Type v} [CommRing A] [MulSemiringAction G A]
 instance subring_isInvariant : Algebra.IsInvariant (FixedPoints.subring A G) A G where
   isInvariant a ha := ⟨⟨a, ha⟩, rfl⟩
 
-/-- A finite action makes the ambient ring integral over its fixed-point subring. -/
-@[stacks 0BU6 "integrality over a finite fixed-point subring"]
-instance subring_isIntegral [Finite G] :
-    Algebra.IsIntegral (FixedPoints.subring A G) A := sorry
 -- Proof strategy: for each `a : A`, use its finite orbit polynomial
 -- `MulSemiringAction.charpoly G a`; its coefficients are fixed, it is monic, and it
 -- evaluates to zero at `a`.
@@ -70,13 +66,6 @@ theorem subtype_comp_fixedPoints (φ : A →+*[G] B) :
 
 variable [Finite G]
 
-/-- a surjective equivariant map lifts the orbit polynomial of a fixed target element. -/
-@[stacks 0BRF "monic orbit polynomial over fixed-point subrings"]
-theorem exists_monic_map_eq_orbit (φ : A →+*[G] B) (hφ : Function.Surjective φ)
-    (b : FixedPoints.subring B G) :
-    ∃ P : Polynomial (FixedPoints.subring A G), P.Monic ∧
-      P.map φ.fixedPoints = (X - C b) ^ Nat.card G :=
-  sorry
 -- Proof strategy: choose a preimage of `b`, form its monic orbit polynomial, and use
 -- equivariance plus surjectivity to identify its fixed coefficients and mapped polynomial with
 -- the orbit polynomial of the fixed target element.

@@ -35,23 +35,10 @@ variable [AlgebraicGeometry.RingedSpace.IsFirstOrderThickening i₃]
   (hom : X₁ ⟶ X₂) → i₁ ≫ hom = i₂ → Hom i₁ i₂)
 #check (AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.hom :
   Hom i₁ i₂ → (X₁ ⟶ X₂))
-#check (AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.w :
-  ∀ f : Hom i₁ i₂, i₁ ≫ f.hom = i₂)
+
 #check (AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.id i₁ : Hom i₁ i₁)
-#check (AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.id_hom i₁ :
-  (Hom.id i₁).hom = 𝟙 X₁)
+
 #check (AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.comp :
   Hom i₁ i₂ → Hom i₂ i₃ → Hom i₁ i₃)
-#check (AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.comp_hom :
-  ∀ (f : Hom i₁ i₂) (g : Hom i₂ i₃), (f.comp g).hom = f.hom ≫ g.hom)
-#check (AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.idealMap :
-  Hom i₁ i₂ →
-    (AlgebraicGeometry.RingedSpace.Hom.idealModule i₂ ⟶
-      AlgebraicGeometry.RingedSpace.Hom.idealModule i₁))
-#check (AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.idealMap_id i₁ :
-  (Hom.id i₁).idealMap = 𝟙 (AlgebraicGeometry.RingedSpace.Hom.idealModule i₁))
-#check (AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Hom.idealMap_comp :
-  ∀ (f : Hom i₁ i₂) (g : Hom i₂ i₃),
-    (f.comp g).idealMap = g.idealMap ≫ f.idealMap)
 
 end

@@ -23,5 +23,4 @@ union of connected components. -/
 
 /- Lemma 5.12.12: in a quasi-compact prespectral quasi-separated space, the two source
 descriptions are equivalent exactly when the subset is closed. -/
-@[stacks 04PL "clopen intersections characterize closed unions of connected components"]
-#check @Set.isIntersectionOfClopens_iff
+

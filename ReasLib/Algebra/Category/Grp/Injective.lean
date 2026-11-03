@@ -28,11 +28,4 @@ namespace AddCommGrpCat
 
 variable (J : Type u) [AddCommGroup J]
 
-/-- Lemma 15.54.1 (01D7): an abelian group is injective in `AddCommGrpCat` if and only if
-multiplication by every nonzero integer is surjective. -/
-@[stacks 01D7 "injective abelian groups are exactly the divisible groups"]
-theorem injective_iff_divisible :
-    Injective (AddCommGrpCat.of J) ↔
-      ∀ n : ℤ, n ≠ 0 → Function.Surjective (n • · : J → J) := sorry
-
 end AddCommGrpCat

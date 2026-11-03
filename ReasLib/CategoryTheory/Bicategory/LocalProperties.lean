@@ -53,31 +53,18 @@ class IsLocallyEquivalence (F : B ⥤ᵖ C) : Prop where
 
 attribute [instance] IsLocallyEquivalence.mapFunctor_isEquivalence
 
-/-- A pseudofunctor which is locally an equivalence is locally fully faithful. -/
-instance IsLocallyEquivalence.toIsLocallyFullyFaithful (F : B ⥤ᵖ C) [F.IsLocallyEquivalence] :
-    F.IsLocallyFullyFaithful := sorry
 /- Proof strategy: for each hom functor, obtain `Full` and `Faithful` from its
 `IsEquivalence` instance. -/
 
-/-- The identity pseudofunctor is locally an equivalence. -/
-instance id.isLocallyEquivalence : (Pseudofunctor.id B).IsLocallyEquivalence := sorry
 /- Proof strategy: every induced Hom functor is the identity functor, hence an equivalence. -/
 
 universe w₃ v₃ u₃
 
 variable {D : Type u₃} [Bicategory.{w₃, v₃} D]
 
-/-- A composite of locally fully faithful pseudofunctors is locally fully faithful. -/
-instance comp.isLocallyFullyFaithful (F : B ⥤ᵖ C) (G : C ⥤ᵖ D)
-    [F.IsLocallyFullyFaithful] [G.IsLocallyFullyFaithful] :
-    (F.comp G).IsLocallyFullyFaithful := sorry
 /- Proof strategy: each induced Hom functor is the composite of the two induced Hom functors;
 fullness and faithfulness are closed under composition. -/
 
-/-- A composite of locally equivalent pseudofunctors is locally an equivalence. -/
-instance comp.isLocallyEquivalence (F : B ⥤ᵖ C) (G : C ⥤ᵖ D)
-    [F.IsLocallyEquivalence] [G.IsLocallyEquivalence] :
-    (F.comp G).IsLocallyEquivalence := sorry
 /- Proof strategy: each induced Hom functor is the composite of two equivalences of
 categories, hence is an equivalence. -/
 

@@ -21,7 +21,4 @@ only the labeled recall.
 
 /- Lemma 7.21.6 (00XS): the lower shriek along a continuous functor that preserves pullbacks and
 equalizers preserves finite connected limits of `Type`-valued sheaves. -/
-@[stacks 00XS] #check @CategoryTheory.Functor.SheafPullback.Pullbacks.ofEqualizers
 
-#check @CategoryTheory.Functor.SheafPullback.Pullbacks.preservesPullbacks
-#check @CategoryTheory.Functor.SheafPullback.Pullbacks.preservesEqualizers

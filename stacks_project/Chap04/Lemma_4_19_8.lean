@@ -22,12 +22,8 @@ variable (j : ConnectedComponents I)
 
 /- Lemma 4.19.8: span cocones and postcomposition equalizers make every canonical connected
 component filtered. -/
-@[stacks 002X]
-#check (ConnectedComponents.component.isFiltered_of_postcomposition hMap j :
-  IsFiltered j.Component)
 
 /- The neutral class-based form makes the component result directly available to typeclass
 search. -/
-#check CategoryTheory.ConnectedComponents.component.isFiltered
 
 end CategoryTheory

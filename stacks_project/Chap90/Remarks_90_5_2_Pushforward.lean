@@ -25,11 +25,7 @@ variable (p : F ⥤ C) [Functor.IsFibered.InGroupoids p.op]
 variable {x : F} {V : C} (f : p.obj x ⟶ V)
 
 #check (CategoryTheory.Functor.StronglyCocartesianLift p f : Type max w vS)
-#check (CategoryTheory.Functor.pushforward_unique :
-  {F : Type w} → [Category.{vS} F] → {q : F ⥤ C} → [Functor.IsFibered.InGroupoids q.op] →
-    {U V : C} → {x y y' : F} → (f : U ⟶ V) →
-      (φ : x ⟶ y) → (ψ : x ⟶ y') → [q.IsHomLift f φ] → [q.IsHomLift f ψ] →
-        ∃! τ : y ⟶ y', q.IsHomLift (𝟙 V) τ ∧ φ ≫ τ = ψ ∧ IsIso τ)
+
 #check (CategoryTheory.Functor.cleavageOp p : p.op.Cleavage)
 
 end CategoryTheory

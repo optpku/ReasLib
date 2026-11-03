@@ -50,12 +50,4 @@ abbrev totalSpace : Scheme := Spec (CommRingCat.of coordinateRing)
 def π : totalSpace ⟶ base :=
   Spec.map (CommRingCat.ofHom (algebraMap (Polynomial ℂ) coordinateRing))
 
-/-- The image of `definingPolynomial` in `coordinateRing` is zero. -/
-theorem mk_definingPolynomial :
-    Ideal.Quotient.mk coordinateIdeal definingPolynomial = 0 := sorry
-
-/-- No nonempty open of `base` admits a section of `π : totalSpace ⟶ base`. -/
-theorem not_exists_nonempty_open_section :
-    ¬ ∃ (U : base.Opens), Nonempty U ∧ ∃ σ : U.toScheme ⟶ totalSpace, σ ≫ π = U.ι := sorry
-
 end AlgebraicGeometry.CubicNoSection

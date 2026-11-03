@@ -20,4 +20,4 @@ bridge and is owned by ReasLib.
 
 /- Lemma 7.43.3 (08LW): a sheaf is a subobject of the terminal sheaf exactly
 when its category-of-elements localization is an embedding of topoi. -/
-@[stacks 08LW] #check @CategoryTheory.Sheaf.Localization.mono_terminal_from_iff_isEmbedding
+

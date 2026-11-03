@@ -54,38 +54,6 @@ noncomputable abbrev localizationAlgebra
   letI : U.point.asIdeal.LiesOver p.asIdeal := ⟨U.over⟩
   exact Localization.AtPrime.algebraOfLiesOver p.asIdeal U.point.asIdeal
 
-/-- The localization map sends a base generator to its image in the selected
-localization. -/
-@[simp, stacks 04GV "prime-localization map on base generators"]
-theorem localizationMap_apply_algebraMap
-    {R : Type u} [CommRing R] {p : PrimeSpectrum R}
-    (U : EtaleNeighborhood.{u, v} p) (x : R) :
-    U.localizationMap (algebraMap R (Localization.AtPrime p.asIdeal) x) =
-      algebraMap U.carrier (Localization.AtPrime U.point.asIdeal)
-        (algebraMap R U.carrier x) := sorry
-
-/-- The maximal ideal of the selected localization contracts to the maximal
-ideal of the base localization along the canonical localization map. -/
-@[simp, stacks 04GV "locality of an etale-neighborhood localization map"]
-theorem localizationMap_comap_maximalIdeal
-    {R : Type u} [CommRing R] {p : PrimeSpectrum R}
-    (U : EtaleNeighborhood.{u, v} p) :
-    Ideal.comap U.localizationMap
-        (IsLocalRing.maximalIdeal (Localization.AtPrime U.point.asIdeal)) =
-      IsLocalRing.maximalIdeal (Localization.AtPrime p.asIdeal) := sorry
-
-/-- The residue-field map induced by the canonical localization map of an
-etale neighborhood is bijective. -/
-@[stacks 04GV "bijective residue-field map of an etale-neighborhood localization"]
-theorem localizationMap_residueField_bijective
-    {R : Type u} [CommRing R] {p : PrimeSpectrum R}
-    (U : EtaleNeighborhood.{u, v} p) :
-    Function.Bijective
-      (Ideal.ResidueField.map
-        (IsLocalRing.maximalIdeal (Localization.AtPrime p.asIdeal))
-        (IsLocalRing.maximalIdeal (Localization.AtPrime U.point.asIdeal))
-        U.localizationMap (localizationMap_comap_maximalIdeal U).symm) := sorry
-
 /-- The residue-field equivalence induced by localizing an etale neighborhood
 at its selected point. -/
 @[stacks 04GV "residue-field equivalence after neighborhood localization"]
@@ -97,28 +65,5 @@ noncomputable def localizationResidueFieldEquiv
   (Localization.AtPrime.residueFieldEquiv p.asIdeal).trans
     (U.residueFieldEquiv.trans
       (Localization.AtPrime.residueFieldEquiv U.point.asIdeal).symm)
-
-/-- The underlying map of the localized residue-field equivalence is the
-canonical residue-field map induced by `U.localizationMap`. -/
-@[stacks 04GV "canonical map of a localized etale-neighborhood residue-field equivalence"]
-theorem localizationResidueFieldEquiv_toRingHom
-    {R : Type u} [CommRing R] {p : PrimeSpectrum R}
-    (U : EtaleNeighborhood.{u, v} p) :
-    U.localizationResidueFieldEquiv.toRingHom =
-      Ideal.ResidueField.map
-        (IsLocalRing.maximalIdeal (Localization.AtPrime p.asIdeal))
-        (IsLocalRing.maximalIdeal (Localization.AtPrime U.point.asIdeal))
-        U.localizationMap (localizationMap_comap_maximalIdeal U).symm := sorry
-
-/-- Pointwise formula for the residue-field equivalence induced by the
-localized neighborhood. -/
-@[simp, stacks 04GV "pointwise localized residue-field equivalence"]
-theorem localizationResidueFieldEquiv_apply
-    {R : Type u} [CommRing R] {p : PrimeSpectrum R}
-    (U : EtaleNeighborhood.{u, v} p) (x : (IsLocalRing.maximalIdeal
-      (Localization.AtPrime p.asIdeal)).ResidueField) :
-    U.localizationResidueFieldEquiv x =
-      (Localization.AtPrime.residueFieldEquiv U.point.asIdeal).symm
-        (U.residueFieldEquiv (Localization.AtPrime.residueFieldEquiv p.asIdeal x)) := sorry
 
 end PrimeSpectrum.EtaleNeighborhood

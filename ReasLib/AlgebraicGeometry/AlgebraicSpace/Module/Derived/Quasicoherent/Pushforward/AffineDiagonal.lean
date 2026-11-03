@@ -33,16 +33,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
-/-- For a morphism of quasi-compact algebraic spaces with affine diagonal over the
-terminal scheme, the K-injective right-derived quasi-coherent pushforward and
-restricted ambient derived pushforward agree after applying the canonical
-comparisons `DerivedCategory (QCoh _) ⥤ DerivedQCoh _`. -/
-theorem pushforwardComparison_isomorphic_of_compact_affineDiagonal {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [IsQuasiCompact X] [IsQuasiCompact Y]
-    [IsAbsolutelyAffineDiagonal X] [IsAbsolutelyAffineDiagonal Y] :
-    IsIsomorphic (QCoh.Derived.pushforward f ⋙ comparison Y)
-      (comparison X ⋙ pushforwardCohomologyIn f) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

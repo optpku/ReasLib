@@ -29,11 +29,4 @@ namespace CategoryTheory.Projective
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 
-/-- A morphism factors through a projective object iff it annihilates every `Ext¹` class by
-precomposition. -/
-@[stacks 0G92 "projective factorisation detected by Ext-one"]
-theorem factorThru_iff_ext_one [EnoughProjectives C] {X Y : C} (f : X ⟶ Y) :
-    (isProjective C).factorThru f ↔
-      ∀ (Z : C) (e : Ext Y Z 1), (mk₀ f).comp e (zero_add 1) = 0 := sorry
-
 end CategoryTheory.Projective

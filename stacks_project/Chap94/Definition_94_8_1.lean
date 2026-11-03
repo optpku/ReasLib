@@ -21,5 +21,4 @@ variable (S : Scheme.{u})
 representable by an algebraic space over `S` if there exists an algebraic space
 `F : AlgebraicSpace S` and an equivalence `X ≌ F.toGroupoids` of categories over
 `(Sch/S)_fppf`. -/
-@[stacks 04SV] #check (AlgebraicGeometry.IsRepresentableByAlgebraicSpace :
-  CategoryTheory.ObjectProperty (AlgebraicGeometry.GroupoidsOver S))
+

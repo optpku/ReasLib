@@ -27,21 +27,5 @@ equivalence. Here
 `U = PuncturedSpectrum.scheme A`,
 and `U0 = PuncturedSpectrum.scheme (A ⧸ Ideal.span {(f : A)})` are the punctured
 spectra of `A` and `A/(f)`, respectively. -/
-@[stacks 0BLV] #check
-  (AlgebraicGeometry.PuncturedSpectrum.principalNeighborhoodRestriction_isEquivalence :
-  ∀
-    {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    (f : maximalIdeal A)
-    [IsAdicComplete (Ideal.span {(f : A)}) A]
-    [Fact (IsRegular (f : A))]
-    [Module.Finite A
-      ((localCohomology (maximalIdeal A) 1).obj
-        (ModuleCat.of A (A ⧸ Ideal.span {(f : A)})))]
-    [Module.Finite A
-      ((localCohomology (maximalIdeal A) 2).obj
-        (ModuleCat.of A (A ⧸ Ideal.span {(f : A)})))]
-    (t : ColimitCocone
-      (Scheme.finiteEtaleNeighborhoodDiagram (principalQuotientMap f).ker)),
-    Functor.IsEquivalence (principalNeighborhoodRestriction f t))
 
 end AlgebraicGeometry.PuncturedSpectrum

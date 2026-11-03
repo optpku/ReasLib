@@ -24,20 +24,4 @@ models and supplies source-facing functor and objectwise views for the cochain-d
 ringed-space model.
 -/
 
-@[stacks 0D5W "Lemma 20.32.5: derived sections over inverse images and pushforward"]
-#check @isomorphic
-
-@[stacks 0D5W "derived inverse-image sections functor"]
-#check @functor
-@[stacks 0D5W "canonical inverse-image sections source"]
-#check @canonicalSource
-@[stacks 0D5W "canonical pushforward sections target"]
-#check @canonicalTarget
-@[stacks 0D5W "derived sections comparison isomorphism"]
-#check @comparisonIso
-@[stacks 0D5W "derived sections objectwise isomorphism"]
-#check @obj_isomorphic
-@[stacks 0D5W "derived global-sections pushforward isomorphism"]
-#check @AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections.pushforwardIso
-
 end

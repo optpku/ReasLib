@@ -35,11 +35,3 @@ universe u v w
           (Scheme.Modules.pullback (thickeningMap f)).map (comparison g) ≫ comparison f),
     ModuleSheaf C thickening thickeningMap)
 
-#check (CrystallineModuleSheaf.CrisModuleSheaf : ∀ (S : Scheme.{u}) (I : S.IdealSheafData)
-    (γ : ∀ V : S.affineOpens, DividedPowers (I.ideal V))
-    (h_compatible : ∀ (V : S.affineOpens) (f : Γ(S, V)),
-      (γ V).IsDPMorphism (γ (S.affineBasicOpen f))
-        (S.presheaf.map (homOfLE (S.basicOpen_le f)).op).hom)
-    (X : Scheme.{u}) (x₀ : X ⟶ I.subscheme),
-    Cat.{u + 1, u + 1})
-

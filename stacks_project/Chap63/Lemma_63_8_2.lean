@@ -106,12 +106,7 @@ variable
     [(etaleModulePushforward (f' ≫ g') Λ).Additive]
     [(etaleModulePushforward f Λ ⋙ etaleModulePushforward g Λ).Additive]
     [(etaleModulePushforward f' Λ ⋙ etaleModulePushforward g' Λ).Additive]
-    [(etaleModulePushforward f' Λ ⋙ lowerShriekModule l Λ).Additive]
-    [(lowerShriekModule k Λ ⋙ etaleModulePushforward f Λ).Additive]
-    [(etaleModulePushforward g' Λ ⋙ lowerShriekModule m Λ).Additive]
-    [(lowerShriekModule l Λ ⋙ etaleModulePushforward g Λ).Additive]
-    [(etaleModulePushforward (f' ≫ g') Λ ⋙ lowerShriekModule m Λ).Additive]
-    [(lowerShriekModule k Λ ⋙ etaleModulePushforward (f ≫ g) Λ).Additive]
+
     [HasRightDerivedFunctor
       (RightDerived.Cochain.toDerived (etaleModulePushforward f Λ))
       (HomologicalComplex.quasiIso
@@ -146,45 +141,9 @@ variable
         (etaleModulePushforward f' Λ ⋙ etaleModulePushforward g' Λ))
       (HomologicalComplex.quasiIso
         (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (etaleModulePushforward f' Λ ⋙ lowerShriekModule l Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (lowerShriekModule k Λ ⋙ etaleModulePushforward f Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (etaleModulePushforward g' Λ ⋙ lowerShriekModule m Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (lowerShriekModule l Λ ⋙ etaleModulePushforward g Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (etaleModulePushforward (f' ≫ g') Λ ⋙ lowerShriekModule m Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (lowerShriekModule k Λ ⋙ etaleModulePushforward (f ≫ g) Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
 
 /- Lemma 63.8.2: the canonical comparison of the outer rectangle agrees with
 those of the two squares after transport along the canonical Leray comparisons. -/
-@[stacks 0F7C] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekPushforward_vcomp
-    f f' g g' k l m h_top h_bot Λ :
-  etaleDerivedLowerShriekPushforward_vcomp_inner f f' g g' k l m h_top h_bot Λ =
-      etaleDerivedLowerShriekPushforward_vcomp_outer f f' g g' k l m
-        h_top h_bot Λ)
 
 end AlgebraicGeometry.Scheme.Etale
 

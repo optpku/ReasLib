@@ -28,26 +28,5 @@ namespace HasGlobalDimensionLE
 
 variable {R : Type u} [Ring R] {n : ℕ}
 
-/-- A global-dimension bound gives every module the same injective-dimension bound. -/
-@[stacks 00O6 "uniform injective-dimension bound"]
-theorem hasInjectiveDimensionLE [HasGlobalDimensionLE R n]
-    (M : ModuleCat.{v} R) : HasInjectiveDimensionLE M n := sorry
-
-/-- The numerical injective dimension of a module is bounded by the global dimension bound. -/
-@[stacks 00O6 "numerical injective-dimension bound"]
-theorem injectiveDimension_le [HasGlobalDimensionLE R n]
-    (M : ModuleCat.{v} R) : injectiveDimension M ≤ n := sorry
-
-/-- All extension groups above a global-dimension bound are subsingletons. -/
-@[stacks 00O6 "higher Ext vanishing"]
-theorem ext_subsingleton [Small.{v} R] [HasGlobalDimensionLE R n]
-    (X Y : ModuleCat.{v} R) (i : ℕ) (hi : n < i) :
-    Subsingleton (Abelian.Ext X Y i) := sorry
-
 end HasGlobalDimensionLE
 
-/-- The injective-dimension consequence of a ring-level global bound is canonical and available
-to typeclass search. -/
-instance instHasInjectiveDimensionLE
-    {R : Type u} [Ring R] (n : ℕ) [HasGlobalDimensionLE R n]
-    (M : ModuleCat.{v} R) : HasInjectiveDimensionLE M n := sorry

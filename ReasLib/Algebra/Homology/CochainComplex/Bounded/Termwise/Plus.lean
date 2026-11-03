@@ -32,15 +32,6 @@ variable {A : Type u} [Category.{v} A] [HasZeroMorphisms A]
 def termsIn (P : ObjectProperty A) : ObjectProperty (Plus A) :=
   fun K ↦ ∀ n : ℤ, P (K.obj.X n)
 
-/-- Membership in `Plus.termsIn P` means that every term satisfies `P`. -/
-@[simp]
-theorem mem_termsIn_iff (P : ObjectProperty A) (K : Plus A) :
-    termsIn P K ↔ ∀ n : ℤ, P (K.obj.X n) := sorry
-
-/-- A pointwise implication of object properties induces the corresponding implication on
-bounded-below complexes. -/
-theorem termsIn_mono {P Q : ObjectProperty A} (h : P ≤ Q) : termsIn P ≤ termsIn Q := sorry
-
 /-- The bounded-below cochain complexes whose terms satisfy the object property `P`. -/
 @[stacks 05T6 "bounded-below termwise-property complexes"]
 abbrev TermsIn (P : ObjectProperty A) :=
@@ -60,20 +51,7 @@ instance (P : ObjectProperty A) : CoeOut (TermsIn P) (CochainComplex A ℤ) wher
 abbrev ι (P : ObjectProperty A) : TermsIn P ⥤ CochainComplex A ℤ :=
   (termsIn P).ι ⋙ CochainComplex.Plus.ι A
 
-/-- A bounded-below termwise-`P` complex is bounded below. -/
-theorem plus {P : ObjectProperty A} (K : TermsIn P) :
-    CochainComplex.plus A (K : CochainComplex A ℤ) := sorry
-
-/-- Each term of a bounded-below termwise-`P` complex satisfies `P`. -/
-theorem term_mem {P : ObjectProperty A} (K : TermsIn P) (n : ℤ) :
-    P ((K : CochainComplex A ℤ).X n) := sorry
-
-/-- A bounded-below termwise-`P` complex is zero in all sufficiently negative degrees. -/
-theorem exists_bound {P : ObjectProperty A} (K : TermsIn P) :
-    ∃ a : ℤ, (K : CochainComplex A ℤ).IsStrictlyGE a := sorry
-
 end TermsIn
 
 end CochainComplex.Plus
-
 

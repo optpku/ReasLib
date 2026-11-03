@@ -37,15 +37,6 @@ variable [HasLimitsOfShape ℕᵒᵖ A]
 
 namespace HasDerivedFunctor
 
-/-- Grothendieck-abelian sequential inverse systems admit the canonical total
-right derived inverse-limit functor. -/
-@[stacks 0CQD]
-instance ofGrothendieck
-    [HasDerivedCategory.{wA} A]
-    [(lim : SequentialInverseSystem A ⥤ A).Additive]
-    [IsGrothendieckAbelian.{w} (SequentialInverseSystem A)] :
-    HasDerivedFunctor A := sorry
-
 end HasDerivedFunctor
 
 end CategoryTheory.DerivedLimit

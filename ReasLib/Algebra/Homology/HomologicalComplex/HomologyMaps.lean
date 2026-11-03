@@ -36,11 +36,6 @@ variable {ι : Type*} {c : ComplexShape ι}
 variable {K L : HomologicalComplex C c}
 variable [∀ i, K.HasHomology i] [∀ i, L.HasHomology i]
 
-/-- Taking homology commutes with scalar multiplication of a morphism of homological complexes. -/
-@[simp, stacks 0GSQ "homology maps preserve scalar multiplication"]
-theorem homologyMap_smul (r : R) (φ : K ⟶ L) (i : ι) :
-    homologyMap (r • φ) i = r • homologyMap φ i := sorry
-
 end HomologicalComplex
 
 namespace HomologicalComplex.Hom
@@ -56,15 +51,7 @@ in every degree. -/
 def EpiOnCycles (f : K ⟶ L) : Prop :=
   ∀ i : ι, Epi (HomologicalComplex.cyclesMap f i)
 
-/-- Being epic on cycles is the degreewise epimorphism condition on the induced cycles maps. -/
-theorem epiOnCycles_iff (f : K ⟶ L) :
-    f.EpiOnCycles ↔ ∀ i : ι, Epi (HomologicalComplex.cyclesMap f i) := sorry
-
 namespace EpiOnCycles
-
-/-- An epic-on-cycles morphism has an epic induced map in each specified degree. -/
-theorem epi {f : K ⟶ L} (hf : f.EpiOnCycles) (i : ι) :
-    Epi (HomologicalComplex.cyclesMap f i) := sorry
 
 end EpiOnCycles
 

@@ -18,10 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.FormalAlgebraicSpace.RigEtale
 
-/-- A rig-étale morphism of locally Noetherian formal algebraic spaces is rig-smooth. -/
-instance toRigSmooth {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    (f : X ⟶ Y) [RigEtale f] : RigSmooth f := sorry
-
 end AlgebraicGeometry.FormalAlgebraicSpace.RigEtale

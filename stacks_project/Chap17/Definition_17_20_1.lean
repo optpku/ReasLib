@@ -26,4 +26,4 @@ Flatness of a ringed-space morphism is the stalkwise flatness of its local-ring 
 #check @RingedSpace.Hom.IsFlat
 
 /- Point inclusions are a reusable special case of flat ringed-space morphisms. -/
-#check @AlgebraicGeometry.pointInclusion_isFlat
+

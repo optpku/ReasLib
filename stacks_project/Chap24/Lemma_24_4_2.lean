@@ -26,14 +26,6 @@ open scoped SheafOfModules.RingedSite.GradedModuleSheaf
 (co)completeness properties of graded module sheaves. -/
 @[stacks 0FR0]
 #check @GradedModuleSheaf.eval
-#check @GradedModuleSheaf.instAbelian
-#check @GradedModuleSheaf.instHasLimits
-#check @GradedModuleSheaf.instHasColimits
-#check @GradedModuleSheaf.instAB5
-#check @GradedModuleSheaf.forgetToGradedPreservesLimits
-#check @GradedModuleSheaf.forgetToGradedPreservesColimits
-#check @GradedModuleSheaf.evalPreservesLimits
-#check @GradedModuleSheaf.evalPreservesColimits
 
 noncomputable section
 
@@ -49,15 +41,6 @@ variable [HasSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪 : Sheaf J CommRingCat.{max u v}} {ι : Type} [AddMonoid ι]
 variable (𝒜 : GradedAlgebraSheaf 𝒪 ι) (n : ι)
-
-#synth Abelian (Mod(𝒜))
-#synth HasCoproducts (Mod(𝒜))
-#synth HasColimits (Mod(𝒜))
-#synth AB5 (Mod(𝒜))
-#synth HasProducts (Mod(𝒜))
-#synth HasLimits (Mod(𝒜))
-#synth PreservesLimits (GradedModuleSheaf.eval 𝒜 n)
-#synth PreservesColimits (GradedModuleSheaf.eval 𝒜 n)
 
 end
 

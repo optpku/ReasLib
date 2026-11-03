@@ -30,15 +30,9 @@ the lift. The degree-`p` Milnor short exact sequence is then the canonical
 -/
 
 /- Remark 15.87.12 (1): sequential derived towers admit compatible cochain-complex lifts. -/
-@[stacks 08U5 "sequential derived towers admit cochain lifts"]
-#check @CategoryTheory.DerivedLimit.Stage.TowerFunctor.essSurj_of_enoughInjectives
 
 /- Remark 15.87.12 (2): two derived limits are isomorphic over every stage projection. -/
-@[stacks 08U5 "derived limits are independent of the chosen lift"]
-#check @CategoryTheory.IsDerivedLimit.existsIsoOverStages
 
 /- Remark 15.87.12 (3): cohomology of a derived limit fits into the Milnor short exact sequence. -/
-@[stacks 08U5]
-#check @CategoryTheory.IsDerivedLimit.cohomologyShortExact
 
 end

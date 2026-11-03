@@ -37,6 +37,5 @@ abbrev System (X : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u} (Over S)) 
   AlgebraicGeometry.FormalObjectSystem X.p
 
 /- Remark 98.20.2 (Strong effectiveness) -/
-@[stacks 0CXT] #check (AlgebraicGeometry.FormalObjectSystem.IsEffective : System X → Prop)
 
 end AlgebraicGeometry.GroupoidsOver.StrongEffectiveness

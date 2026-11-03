@@ -32,8 +32,4 @@ two-term complex `J/J² ⟶ Ω` at `U` and using
 The implemented conormal term is the extension of scalars `(J/J²) ⊗_P B` of the kernel
 cotangent module. For an arbitrary nonsurjective arrow, this does not assert an
 identification with the raw `P`-module `J/J²`. -/
-@[stacks 08R9] #check (Algebra.NaiveCotangent.naiveCotangentToTruncGE :
-  ∀ (A : CommRingCat.{u}) (B : Under A) (E : Type u)
-    (φ : (functor A).obj E ⟶ B),
-    DerivedCategory.Q.obj (naiveComplex A B E φ) ⟶
-      (t.truncGE (-1)).obj (DerivedCategory.Q.obj (obj A B)))
+

@@ -69,55 +69,6 @@ noncomputable def Presentation.pullback
     ((SheafOfModules.pullback f).obj ℱ).Presentation :=
   P.map (SheafOfModules.pullback f) (asIso (pullbackObjUnitToUnit f)).symm
 
-/-- Pullback preserves finiteness of the concrete transported global presentation. -/
-@[stacks 03DF "finite transported presentation"]
-instance Presentation.pullback_isFinite
-    [IsIso (pullbackObjUnitToUnit f)] {ℱ : SheafOfModules S}
-    (P : ℱ.Presentation) [P.IsFinite] :
-    (P.pullback f).IsFinite := sorry
-
 end Presentation
-
-/-- Lemma 18.17.2 (1): pullback preserves free module sheaves. -/
-@[stacks 03DF "(1)"]
-instance pullback_isFree [IsIso (pullbackObjUnitToUnit f)]
-    (ℱ : SheafOfModules S) [IsFree ℱ] :
-    IsFree ((pullback f).obj ℱ) := sorry
-
-/-- Lemma 18.17.2 (2): pullback preserves finite free module sheaves. -/
-@[stacks 03DF "(2)"]
-instance pullback_isFiniteFree [IsIso (pullbackObjUnitToUnit f)]
-    (ℱ : SheafOfModules S) [IsFiniteFree ℱ] :
-    IsFiniteFree ((pullback f).obj ℱ) := sorry
-
-/-- Lemma 18.17.2 (3): pullback preserves global generation. -/
-@[stacks 03DF "(3)"]
-instance pullback_isGloballyGenerated [IsIso (pullbackObjUnitToUnit f)]
-    (ℱ : SheafOfModules S) [IsGloballyGenerated ℱ] :
-    IsGloballyGenerated ((pullback f).obj ℱ) := sorry
-
-/-- Lemma 18.17.2 (4): pullback preserves generation by a fixed number of global sections. -/
-@[stacks 03DF "(4)"]
-instance pullback_isGeneratedBy [IsIso (pullbackObjUnitToUnit f)]
-    (ℱ : SheafOfModules S) (r : ℕ) [IsGeneratedBy ℱ r] :
-    IsGeneratedBy ((pullback f).obj ℱ) r := sorry
-
-/-- Lemma 18.17.2 (5): pullback preserves finite global generation. -/
-@[stacks 03DF "(5)"]
-instance pullback_isFiniteGloballyGenerated [IsIso (pullbackObjUnitToUnit f)]
-    (ℱ : SheafOfModules S) [IsFiniteGloballyGenerated ℱ] :
-    IsFiniteGloballyGenerated ((pullback f).obj ℱ) := sorry
-
-/-- Lemma 18.17.2 (6): pullback preserves the existence of a global presentation. -/
-@[stacks 03DF "(6)"]
-instance pullback_hasGlobalPresentation [IsIso (pullbackObjUnitToUnit f)]
-    (ℱ : SheafOfModules S) [HasGlobalPresentation ℱ] :
-    HasGlobalPresentation ((pullback f).obj ℱ) := sorry
-
-/-- Lemma 18.17.2 (7): pullback preserves the existence of a finite global presentation. -/
-@[stacks 03DF "(7)"]
-instance pullback_hasFiniteGlobalPresentation [IsIso (pullbackObjUnitToUnit f)]
-    (ℱ : SheafOfModules S) [HasFiniteGlobalPresentation ℱ] :
-    HasFiniteGlobalPresentation ((pullback f).obj ℱ) := sorry
 
 end SheafOfModules

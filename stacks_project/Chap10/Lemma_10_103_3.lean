@@ -25,13 +25,8 @@ the singleton zero locus. -/
 
 /- Lemma 10.103.3 (1): a one-step support-dimension drop makes the parameter
 regular on a Cohen--Macaulay module. -/
-@[stacks 00N5 "(1)"]
-#check @Module.CohenMacaulay.QuotSMulTop.isSMulRegular_of_dim_drop
 
 /- Lemma 10.103.3 (2): the quotient remains Cohen--Macaulay. -/
-@[stacks 00N5 "(2)"]
-#check @Module.CohenMacaulay.QuotSMulTop.cohenMacaulay_of_dim_drop
 
 /- Lemma 10.103.3 (3): quotient depth drops by one. -/
-@[stacks 00N5 "(3)"]
-#check @Module.CohenMacaulay.QuotSMulTop.moduleDepth_eq_sub_one_of_dim_drop
+

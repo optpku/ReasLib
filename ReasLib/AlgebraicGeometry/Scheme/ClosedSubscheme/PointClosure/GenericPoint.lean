@@ -25,8 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.PointClosure
 
-/-- The generic point of the reduced closure of `x` maps to `x`. -/
-theorem ι_map_genericPoint {X : Scheme.{u}} (x : X) :
-    (ι x).base (genericPoint (scheme x)) = x := sorry
-
 end AlgebraicGeometry.Scheme.PointClosure

@@ -96,7 +96,6 @@ theorem etale_hom_ext [Algebra.Etale R A] (f g : A →ₐ[R] T)
   have hh := AlgHom.congr_fun he' (algebraMap A (Localization.Away s) a)
   simpa [fs, gs, IsLocalization.Away.liftAlgHom_apply, IsLocalization.Away.lift_eq] using hh
 
-
 end ResidueUniqueness
 
 /- The implementation records exactly the presentation supplied by `IndEtale`.
@@ -835,28 +834,6 @@ variable [CommRing Sh] [Algebra S Sh] [Algebra R Sh]
 variable [hTower : IsScalarTower R S Sh] [hSh : IsHenselizationOf S Sh]
 
 include hRSLocal hRh hSh hTower
-
-/-- Tag 04GS: the residue-field map of a local comparison between chosen
-henselizations is forced by the base residue-field map.  The displayed
-formula is the neutral replacement for a construction-dependent choice of
-separable-closure embeddings. -/
-@[stacks 04GS "residue-field map of a henselization comparison"]
-theorem residueFieldMap_eq_base
-    (f : AlgHom.Local (R := R) (A := Rh) (B := Sh)) :
-    f.residueFieldMap =
-      (IsHenselizationOf.residueFieldEquiv (R := S) (S := Sh)).toRingHom.comp
-        ((IsLocalRing.ResidueField.map (algebraMap R S)).comp
-          (IsHenselizationOf.residueFieldEquiv (R := R) (S := Rh)).symm.toRingHom) := sorry
-
-/-- Tag 04GS: if the base local map induces a bijection on residue fields,
-then every local comparison between the corresponding henselizations does so
-as well. -/
-@[stacks 04GS "bijective residue-field map of a henselization comparison"]
-theorem residueFieldMap_bijective_of_base
-    (f : AlgHom.Local (R := R) (A := Rh) (B := Sh))
-    (hκ : Function.Bijective
-      (IsLocalRing.ResidueField.map (algebraMap R S))) :
-    Function.Bijective f.residueFieldMap := sorry
 
 end ResidueMap
 

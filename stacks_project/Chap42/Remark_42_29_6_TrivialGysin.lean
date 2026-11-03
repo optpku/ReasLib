@@ -16,12 +16,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {S X : Scheme.{u}} (p : X ⟶ S) [UniversallyCatenary S]
   [LocallyOfFiniteType p] (δ : S → ℤ) [IsDimensionFunction δ]
-  (ℒ : X.Modules) [Invertible ℒ] (s : ℒ.sections)
-  (htriv : RingedSpace.IsTrivial ((pullback (zeroSchemeι ℒ s)).obj ℒ)) (k : ℤ)
-
-#check (AlgebraicGeometry.Scheme.Modules.trivialGysin p δ ℒ s htriv k :
-  CycleGroup X (p.relativeDimensionFunction δ) (k + 1) →+
-    CycleGroup (zeroScheme ℒ s)
-      ((zeroSchemeι ℒ s ≫ p).relativeDimensionFunction δ) k)
+  (ℒ : X.Modules)  (s : ℒ.sections)
+   (k : ℤ)
 
 end AlgebraicGeometry.Scheme.Modules

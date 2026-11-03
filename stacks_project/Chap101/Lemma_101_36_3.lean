@@ -30,11 +30,5 @@ namespace AlgebraicGeometry.AlgebraicStack.Unramified
 Stacks writes the base change as `Y' ×_Y X ⟶ Y'`; the Lean projection is
 `TwoFibreProduct.snd f g` of an unramified morphism `f : X ⟶ Y` along a test
 morphism `g : Z ⟶ Y`. -/
-@[stacks 0CIV] #check (AlgebraicGeometry.AlgebraicStack.Unramified.twoFibreProduct_snd :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Z ⟶ Y) [Unramified f]
-    [AlgebraicStack (TwoFibreProduct.apex.{u + 1, u, u + 1, u} f g)],
-    Unramified (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g))
 
 end AlgebraicGeometry.AlgebraicStack.Unramified

@@ -36,26 +36,11 @@ variable {k S : Type u} [Field k] [CommRing S] [Algebra k S]
 
 namespace GeometricallyIntegral
 
-/-- An affine `k`-scheme is geometrically integral exactly when it is geometrically irreducible
-and its coordinate algebra is geometrically reduced over `k`. -/
-@[stacks 05DY]
-theorem spec_iff :
-    GeometricallyIntegral (Spec.map (ofHom (algebraMap k S))) ↔
-      GeometricallyIrreducible (Spec.map (ofHom (algebraMap k S))) ∧
-        Algebra.IsGeometricallyReduced k S := sorry
-
 end GeometricallyIntegral
 
 section
 
 variable {R : Type u} [CommRing R] [Algebra k R]
-
-/-- Tensoring an integral-domain `k`-algebra with a geometrically integral affine `k`-algebra
-produces an integral domain. -/
-@[stacks 09P9]
-theorem isDomain_tensorProduct_of_geometricallyIntegral_right
-    (hS : GeometricallyIntegral (Spec.map (ofHom (algebraMap k S)))) [IsDomain R] :
-    IsDomain (R ⊗[k] S) := sorry
 
 end
 

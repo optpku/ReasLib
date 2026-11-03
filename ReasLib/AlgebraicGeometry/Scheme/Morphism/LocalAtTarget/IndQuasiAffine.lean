@@ -24,10 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.IndQuasiAffineHom
 
-/-- Ind-quasi-affineness of scheme morphisms is local on the target for the fpqc precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@IndQuasiAffineHom : MorphismProperty Scheme.{u})
-      Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.IndQuasiAffineHom

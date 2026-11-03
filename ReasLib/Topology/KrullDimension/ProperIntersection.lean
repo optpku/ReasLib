@@ -28,15 +28,4 @@ def IntersectProperly (W V : Closeds X) : Prop :=
   topologicalKrullDim (W ⊓ V : Closeds X) + topologicalKrullDim X ≤
     topologicalKrullDim W + topologicalKrullDim V
 
-/-- Proper intersection of closed subsets is characterized by the expected-dimension
-inequality. -/
-theorem intersectProperly_iff (W V : Closeds X) :
-    IntersectProperly W V ↔
-      topologicalKrullDim (W ⊓ V : Closeds X) + topologicalKrullDim X ≤
-        topologicalKrullDim W + topologicalKrullDim V := sorry
-
-/-- Proper intersection of closed subsets is symmetric. -/
-theorem intersectProperly_comm (W V : Closeds X) :
-    IntersectProperly W V ↔ IntersectProperly V W := sorry
-
 end TopologicalSpace.Closeds

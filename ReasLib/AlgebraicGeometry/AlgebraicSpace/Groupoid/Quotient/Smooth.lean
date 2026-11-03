@@ -25,11 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidAlgebraicSpace.SmallQuotient
 
-/-- The canonical morphism from the object-space fibration of a smooth groupoid
-in algebraic spaces to its quotient stack is smooth and surjective. -/
-theorem smooth_surjective_atlas {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (hG : GroupoidAlgebraicSpace.Smooth G) :
-    Groupoids.Hom.Smooth (atlas G) ∧ Groupoids.Hom.Surjective (atlas G) :=
-  sorry
-
 end AlgebraicGeometry.GroupoidAlgebraicSpace.SmallQuotient

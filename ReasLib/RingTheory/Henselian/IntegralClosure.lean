@@ -29,19 +29,9 @@ namespace integralClosure
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 variable [Algebra R S]
 
-/-- The integral closure of a henselian local ring in a domain is henselian
-local. -/
-@[stacks 092X "integral closures of henselian local rings"]
-instance instHenselianLocalRing [IsDomain S] [HenselianLocalRing R] :
-    HenselianLocalRing (integralClosure R S) := sorry
 -- Proof strategy: use `IsIntegralClosure.isIntegral_algebra R S` and specialize
 -- `HenselianLocalRing.of_isIntegral` to `integralClosure R S`.
 
-/-- The integral closure of a strictly henselian local ring in a domain is
-strictly henselian local. -/
-@[stacks 092X "integral closures of strictly henselian local rings"]
-instance instStrictHenselianLocalRing [IsDomain S] [StrictHenselianLocalRing R] :
-    StrictHenselianLocalRing (integralClosure R S) := sorry
 -- Proof strategy: use `IsIntegralClosure.isIntegral_algebra R S` and specialize
 -- `StrictHenselianLocalRing.of_isIntegral` to `integralClosure R S`.
 

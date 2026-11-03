@@ -40,14 +40,6 @@ algebraically closed. -/
 @[stacks 04GK]
 class StrictHenselianLocalRing : Prop extends HenselianLocalRing R, IsSepClosed (ResidueField R)
 
-/-- Strict henselianity supplies both henselianity and a separably closed residue field. -/
-@[stacks 04GK "strict henselian conditions"]
-theorem StrictHenselianLocalRing.spec [StrictHenselianLocalRing R] :
-    HenselianLocalRing R ∧ IsSepClosed (ResidueField R) := sorry
-
 variable (K : Type u) [Field K] [IsSepClosed K]
-
-/-- A separably closed field is strictly henselian. -/
-instance instStrictHenselianLocalRing : StrictHenselianLocalRing K := sorry
 
 end

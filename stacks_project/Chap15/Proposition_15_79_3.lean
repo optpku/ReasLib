@@ -24,5 +24,4 @@ open CategoryTheory
 
 /- Proposition 15.79.3 (07LT): for a ring `R` and `K : DerivedCategory (ModuleCat R)`, the
 object `K` is perfect if and only if it is compact. -/
-@[stacks 07LT "perfect complexes are compact"]
-#check @DerivedCategory.isPerfect_iff_isCompactObject
+

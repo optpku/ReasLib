@@ -40,27 +40,17 @@ variable (α : C' ⟶ C)
 variable [∀ n (P : (C'.obj n)ᵒᵖ ⥤ Type w), ((α.app n).toFunctor).op.HasLeftKanExtension P]
 variable [hα : IsMorphism J J' α]
 
-variable [HasWeakSheafify (topology C J) (Type w)]
-variable [HasWeakSheafify (topology C' J') (Type w)]
-variable [HasSheafify (topology C J) (Type w)]
-variable [HasSheafify (topology C' J') (Type w)]
 variable [∀ n, HasSheafify (J n).toGrothendieck (Type w)]
 variable [∀ n, HasSheafify (J' n).toGrothendieck (Type w)]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w, (ofStage C n).op.HasLeftKanExtension P]
-variable [∀ n, ∀ P : (C'.obj n)ᵒᵖ ⥤ Type w, (ofStage C' n).op.HasLeftKanExtension P]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w, (ofStage C n).op.HasPointwiseRightKanExtension P]
-variable [∀ n, ∀ P : (C'.obj n)ᵒᵖ ⥤ Type w, (ofStage C' n).op.HasPointwiseRightKanExtension P]
+
 variable [∀ P : (totalSite C')ᵒᵖ ⥤ Type w, ((IsMorphism.totalFunctor α).op).HasLeftKanExtension P]
 
-variable [HasSheafify (topology C J) AddCommGrpCat.{w}]
-variable [HasSheafify (topology C' J') AddCommGrpCat.{w}]
 variable [∀ n, HasSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ n, HasSheafify (J' n).toGrothendieck AddCommGrpCat.{w}]
-variable [HasDerivedCategory (Sheaf (topology C J) AddCommGrpCat.{w})]
-variable [HasDerivedCategory (Sheaf (topology C' J') AddCommGrpCat.{w})]
+
 variable [∀ n, HasDerivedCategory (Sheaf ((J n).toGrothendieck) AddCommGrpCat.{w})]
 variable [∀ n, HasDerivedCategory (Sheaf ((J' n).toGrothendieck) AddCommGrpCat.{w})]
-variable [IsGrothendieckAbelian.{max u v} (Sheaf (topology C J) AddCommGrpCat.{w})]
+
 variable [∀ n, IsGrothendieckAbelian.{max u v}
     (Sheaf ((J n).toGrothendieck) AddCommGrpCat.{w})]
 
@@ -70,11 +60,6 @@ variable (n : SimplexCategory)
 In Situation 85.3.3 case A, with notation as in Lemma 85.5.2, for
 `K : DerivedCategory (Sheaf (topology C J) AddCommGrpCat)` one has
 `(g'_n)⁻¹ (R h_total,* K) = R h_n,* (g_n⁻¹ K)` in `D(Ab(C'_n))`. -/
-@[stacks 0D97] #check (CategoryTheory.SimplicialSites.IsMorphism.restrict_derivedPushforward J J' α n :
-    CategoryTheory.SimplicialSites.IsMorphism.derivedTotal J J' α ⋙
-        CategoryTheory.SimplicialSites.derivedRestrict C' J' n ≅
-      CategoryTheory.SimplicialSites.derivedRestrict C J n ⋙
-        CategoryTheory.SimplicialSites.IsMorphism.derivedPushforward J J' α n)
 
 end CategoryTheory.SimplicialSites
 
@@ -137,11 +122,6 @@ variable (n : SimplexCategory)
 In Situation 85.3.3 case B, with notation as in Lemma 85.5.2, for
 `K : DerivedCategory (Sheaf (topology F J) AddCommGrpCat)` one has
 `(g'_n)⁻¹ (R h_total,* K) = R h_n,* (g_n⁻¹ K)` in `D(Ab(C'_n))`. -/
-@[stacks 0D97] #check (CategoryTheory.Grothendieck.IsFiberwiseMorphism.restrict_derivedPushforward J J' α n :
-    CategoryTheory.Grothendieck.IsFiberwiseMorphism.derivedTotal J J' α ⋙
-        CategoryTheory.Grothendieck.derivedRestrict F' J' n ≅
-      CategoryTheory.Grothendieck.derivedRestrict F J n ⋙
-        CategoryTheory.Grothendieck.IsFiberwiseMorphism.derivedPushforward J J' α n)
 
 end CategoryTheory.Grothendieck
 

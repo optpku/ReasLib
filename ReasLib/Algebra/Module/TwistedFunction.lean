@@ -79,41 +79,10 @@ vanish at the identity. -/
 def augmentation : Submodule R (TwistedFunction G R M) :=
   LinearMap.ker (evalOne (G := G) (R := R) (M := M))
 
-/-- Evaluation of the additive constant-function map returns its input. -/
-@[simp]
-theorem const_apply (m : M) (σ : G) :
-    const (G := G) (R := R) (M := M) m σ = m := sorry
-
-/-- The scalar action on twisted functions is given by the action of the coordinate on the
-scalar. -/
-@[simp]
-theorem smul_apply (r : R) (f : TwistedFunction G R M) (σ : G) :
-    (r • f) σ = (σ • r) • f σ := sorry
-
-/-- Evaluation at the identity is ordinary evaluation. -/
-@[simp]
-theorem evalOne_apply (f : TwistedFunction G R M) :
-    evalOne (G := G) (R := R) (M := M) f = f 1 := sorry
-
-/-- Example 18.37.3 (05V9) (3): membership in the augmentation submodule is vanishing at the
-identity. -/
-@[stacks 05V9 "(3)"]
-theorem mem_augmentation_iff (f : TwistedFunction G R M) :
-    f ∈ augmentation (G := G) (R := R) (M := M) ↔ f 1 = 0 := sorry
-
 section Group
 
 variable {G' : Type u} {R' : Type v}
 variable [Group G'] [Semiring R'] [MulSemiringAction G' R']
-
-/-- Lemma 18.37.2 (05V8) (3): if the action on the coefficient semiring is nontrivial, the
-additive constant-function map into `TwistedFunction G R R` is not induced by an `R`-linear
-map. -/
-@[stacks 05V8 "(3)"]
-theorem not_exists_linearMap_eq_const
-    (h : ∃ σ : G', ∃ r : R', σ • r ≠ r) :
-    ¬ ∃ s : R' →ₗ[R'] TwistedFunction G' R' R',
-        ∀ r : R', s r = const (G := G') (R := R') (M := R') r := sorry
 
 end Group
 

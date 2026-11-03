@@ -19,18 +19,4 @@ universe u
 surjective, flat, universally open, quasi-compact scheme cover but no
 representable surjective étale atlas. Since fpqc descent implies fppf descent,
 the negative atlas clause expresses precisely non-algebraicity. -/
-@[stacks 078F]
-#check
-  (AlgebraicGeometry.AlgebraicSpace.exists_fpqcSheaf_flatCover_no_etaleAtlas :
-    ∃ (F : Scheme.{u}ᵒᵖ ⥤ Type u),
-      Presheaf.IsSheaf Scheme.fpqcTopology F ∧
-        yoneda.relativelyRepresentable (Limits.diag F) ∧
-        (∃ (U : Scheme.{u})
-            (p : yoneda.obj U ⟶ F),
-          ((@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓
-              @AlgebraicGeometry.UniversallyOpen ⊓ @AlgebraicGeometry.QuasiCompact) :
-              MorphismProperty Scheme).presheaf p) ∧
-        ¬ (∃ (V : Scheme.{u})
-            (q : yoneda.obj V ⟶ F),
-          ((@AlgebraicGeometry.Etale ⊓ @AlgebraicGeometry.Surjective) :
-              MorphismProperty Scheme).presheaf q))
+

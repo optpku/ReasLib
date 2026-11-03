@@ -43,12 +43,5 @@ noncomputable abbrev moduleStalkComplex
 
 namespace moduleStalkComplex
 
-/-- In each degree, the module-stalk complex is the stalk of the corresponding term. -/
-@[simp]
-theorem obj_X
-    (p : Point.{w} J) (O : Sheaf J CommRingCat.{w})
-    (K : CochainComplex (ringedSiteModuleCategory.{u, v, w, w} J O) ℤ) (n : ℤ) :
-    ((p.moduleStalkComplex O).obj K).X n = p.moduleStalk O (K.X n) := sorry
-
 end moduleStalkComplex
 end CategoryTheory.GrothendieckTopology.Point

@@ -33,10 +33,6 @@ def ratFuncHom (p : ℕ) [Fact p.Prime] : RatFunc (ZMod p) →+* RatFunc (ZMod p
     (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _
       (Polynomial.expand_injective (Nat.Prime.pos Fact.out)))
 
-/-- The p-power homomorphism sends `RatFunc.X` to `RatFunc.X ^ p`. -/
-theorem ratFuncHom_X (p : ℕ) [Fact p.Prime] :
-    ratFuncHom p RatFunc.X = RatFunc.X ^ p := sorry
-
 /-- The spectrum of the rational function field `𝔽_p(t)`, used as both source
 and target after identifying `Spec (𝔽_p(t^p))` via `u ↦ t ^ p`. -/
 abbrev scheme (p : ℕ) [Fact p.Prime] : Scheme :=

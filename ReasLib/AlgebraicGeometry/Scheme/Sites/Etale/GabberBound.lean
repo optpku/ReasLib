@@ -37,11 +37,6 @@ namespace AlgebraicGeometry.Scheme.Etale
 def orderInvertible (S : Scheme.{u}) (Λ : Type u) [Ring Λ] [Finite Λ] : Prop :=
   IsUnit (Nat.card Λ : Γ(S, ⊤))
 
-/-- Invertibility of the coefficient-ring order is the defining global-sections condition. -/
-theorem orderInvertible_iff (S : Scheme.{u}) (Λ : Type u) [Ring Λ] [Finite Λ] :
-    orderInvertible S Λ ↔ IsUnit (Nat.card Λ : Γ(S, ⊤)) :=
-  sorry
-
 /-- Allowed bases for the finite-coefficient étale cohomological bound. -/
 inductive IsFiniteEtaleCoefficientBase (S : Scheme.{u}) : Prop where
   /-- A spectrum of a finite field. -/
@@ -58,11 +53,6 @@ inductive IsFiniteEtaleCoefficientBase (S : Scheme.{u}) : Prop where
       [HenselianLocalRing R] [Finite (IsLocalRing.ResidueField R)]
       (e : S ≅ Scheme.Spec.obj (op (CommRingCat.of R)))
 
-/-- Every finite-coefficient étale base in the four spectral families is affine. -/
-theorem IsFiniteEtaleCoefficientBase.isAffine {S : Scheme.{u}}
-    (hS : IsFiniteEtaleCoefficientBase S) : IsAffine S :=
-  sorry
-
 /-- The transcendence degree of the residue-field extension at a point of `V`. -/
 def residueExtensionTrdeg {S : Scheme.{u}} (V : locallyOfFiniteTypeOver S) (v : V.left) :
     WithBot ℕ∞ :=
@@ -77,35 +67,5 @@ def cohomologyBoundFormula {S : Scheme.{u}} (V : locallyOfFiniteTypeOver S) : Wi
 /-- The natural-valued bound obtained by truncating the extended-valued Gabber formula. -/
 def cohomologyBound {S : Scheme.{u}} (V : locallyOfFiniteTypeOver S) : ℕ :=
   ((cohomologyBoundFormula V).unbotD 0).toNat
-
-/-- When the formula has finite natural value `n`, the truncated bound is `n`. -/
-theorem cohomologyBound_spec {S : Scheme.{u}} (V : locallyOfFiniteTypeOver S) {n : ℕ}
-    (hn : cohomologyBoundFormula V = n) :
-    cohomologyBound V = n :=
-  sorry
-
-/-- Under the allowed-base hypotheses, the formula agrees with the natural bound on a nonempty
-quasi-compact object. -/
-theorem cohomologyBoundFormula_eq_cohomologyBound {S : Scheme.{u}}
-    (hS : IsFiniteEtaleCoefficientBase S) {V : locallyOfFiniteTypeOver S}
-    (hV : quasiCompact S V) (hVne : Nonempty V.left) :
-    cohomologyBoundFormula V = cohomologyBound V :=
-  sorry
-
-/-- Above the Gabber bound, objectwise cohomology vanishes for every module sheaf on the slice. -/
-theorem higherCohomology_isZero {S : Scheme.{u}} {Λ : Type u} [Ring Λ] [Finite Λ]
-    [HasWeakSheafify (etaleTopology S) RingCat.{u}]
-    (hS : IsFiniteEtaleCoefficientBase S) (hΛ : orderInvertible S Λ)
-    {V : locallyOfFiniteTypeOver S} (hV : quasiCompact S V)
-    [HasSheafify ((etaleTopology S).over V) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf ((etaleTopology S).over V) AddCommGrpCat.{u})]
-    {cover : FormalCoproduct.{u} (Over V)} (hcover : cover ∈ coveringSystem S V)
-    (i : cover.I) (p : ℕ) (hp : cohomologyBound V < p)
-    (ℱ : SheafOfModules.{u} ((constantRingSheaf S Λ).over V)) :
-    IsZero
-      (Sheaf.cohomologyOverObject
-        ((SheafOfModules.toSheaf ((constantRingSheaf S Λ).over V)).obj ℱ)
-        (cover.obj i) p) :=
-  sorry
 
 end AlgebraicGeometry.Scheme.Etale

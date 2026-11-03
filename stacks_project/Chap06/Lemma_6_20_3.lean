@@ -24,7 +24,5 @@ variable (ℱ : SheafOfModules (TopCat.Sheaf.ringSheafOfComm 𝒪)) (x : X)
 
 /- Lemma 6.20.3: the canonical comparison
 `ℱ_x ⊗[𝒪_x] 𝒪'_x ⟶ (ℱ ⊗_𝒪 𝒪')_x` is an isomorphism of `𝒪'_x`-modules. -/
-@[stacks 008B]
-#check sheafModuleBaseChangeComparisonIso p ℱ x
 
 end TopCat.Sheaf

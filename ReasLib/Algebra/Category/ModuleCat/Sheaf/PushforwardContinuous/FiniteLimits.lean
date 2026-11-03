@@ -32,14 +32,4 @@ variable {J : GrothendieckTopology C} {K : GrothendieckTopology D}
 variable {F : C ⥤ D} {S : Sheaf J RingCat.{w}} {R : Sheaf K RingCat.{w}}
 variable [F.IsContinuous J K]
 
-/-- Direct image of module sheaves along a continuous functor preserves finite limits. -/
-noncomputable instance pushforward_preservesFiniteLimits
-    (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{w} J K).obj R) :
-    PreservesFiniteLimits (pushforward.{z} φ) := sorry
-
-/-- Direct image of module sheaves along a continuous functor preserves monomorphisms. -/
-noncomputable instance pushforward_preservesMonomorphisms
-    (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{w} J K).obj R) :
-    (pushforward.{z} φ).PreservesMonomorphisms := sorry
-
 end SheafOfModules

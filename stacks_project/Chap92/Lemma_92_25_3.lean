@@ -41,36 +41,7 @@ singleFunctor.obj omegaPullback` in `D(underline{O}_X)`. `O` is polynomial
 `lowerShriekOmega` is the sheafification of `U ↦ L_{O_X(U) / Λ}`, which is
 `L_{O_X / underline{Λ}}` by Remark 92.18.5 and equals `L_{X / Λ}` by
 Lemma 92.24.3. -/
-@[stacks 08T9] #check (AlgebraicGeometry.Scheme.CotangentSite.cotangentLowerShriekIso :
-  ∀ (Λ : CommRingCat.{u}) (X : Scheme.{u}) [X.Over (Spec Λ)],
-    DerivedCategory.Q.obj (Hom.cotangentComplex (X ↘ Spec Λ)) ≅
-      AlgebraicGeometry.Scheme.CotangentSite.lowerShriekOmega Λ X)
 
 /- The forward map of `cotangentLowerShriekIso` is `overRingIso` followed by the inverse
 of the derived evaluation comparison. -/
-#check (AlgebraicGeometry.Scheme.CotangentSite.cotangentLowerShriekIso_hom :
-  ∀ (Λ : CommRingCat.{u}) (X : Scheme.{u}) [X.Over (Spec Λ)],
-    (AlgebraicGeometry.Scheme.CotangentSite.cotangentLowerShriekIso Λ X).hom =
-      (Cotangent.overRingIso Λ X).hom ≫
-        inv (AlgebraicGeometry.Scheme.CotangentSite.omegaEvalToConstCotangentDerived Λ X))
 
-#check (AlgebraicGeometry.Scheme.CotangentSite.derivedPullbackIso :
-  ∀ (Λ : CommRingCat.{u}) (X : Scheme.{u}) [X.Over (Spec Λ)],
-    (AlgebraicGeometry.Scheme.CotangentSite.derivedInverseImage Λ X).obj
-      ((DerivedCategory.singleFunctor
-          (SheafOfModules.{u + 1}
-            (AlgebraicGeometry.Scheme.CotangentSite.structureSheaf Λ X)) (0 : ℤ)).obj
-        (AlgebraicGeometry.Scheme.CotangentSite.omegaSheaf Λ X)) ≅
-    (DerivedCategory.singleFunctor
-        (SheafOfModules.{u + 1}
-          (AlgebraicGeometry.Scheme.CotangentSite.inverseImageStructureSheaf Λ X)) (0 : ℤ)).obj
-      (AlgebraicGeometry.Scheme.CotangentSite.omegaPullback Λ X))
-
-#check (AlgebraicGeometry.Scheme.CotangentSite.omegaSheaf :
-  ∀ (Λ : CommRingCat.{u}) (X : Scheme.{u}) [X.Over (Spec Λ)],
-    SheafOfModules.{u + 1} (AlgebraicGeometry.Scheme.CotangentSite.structureSheaf Λ X))
-
-#check (AlgebraicGeometry.Scheme.CotangentSite.omegaPullback :
-  ∀ (Λ : CommRingCat.{u}) (X : Scheme.{u}) [X.Over (Spec Λ)],
-    SheafOfModules.{u + 1}
-      (AlgebraicGeometry.Scheme.CotangentSite.inverseImageStructureSheaf Λ X))

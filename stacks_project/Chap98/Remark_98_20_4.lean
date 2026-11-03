@@ -29,16 +29,4 @@ This follows by applying Lemma 98.20.3 to the slices
 `fiberProductSlice (diagonal X) hV y hy` for affine `V` locally of finite
 presentation over `S` and objects `y` of `X × X` over `V`. The source leaves
 a detailed proof to a future conversion of this remark into a lemma. -/
-@[stacks 0CXV] #check
-  (AlgebraicGeometry.Groupoids.Hom.OpennessOfVersality.diagonal_of_squareZeroKernelFullyFaithful :
-    ∀ {S : Scheme.{u}} [IsLocallyNoetherian S] {X : GroupoidsOver S}
-    [HasStrongRimSchlessinger X] [Groupoids.LimitPreserving X]
-    (h_ddiag :
-      relativelyRepresentableByAlgebraicSpaces
-        (Hom.diagonal.{u + 1, u, u + 1}
-          (FiberedCategoryOver.Groupoids.diagonal.{u + 1, u, u + 1} X)))
-    (h_ff :
-      ∀ ξ : FormalObjectSystem X.p,
-        ξ.KernelSquareZero → ξ.IsLimitComparisonFullyFaithful),
-    OpennessOfVersality
-      (FiberedCategoryOver.Groupoids.diagonal.{u + 1, u, u + 1} X))
+

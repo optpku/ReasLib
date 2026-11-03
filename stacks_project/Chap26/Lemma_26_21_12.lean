@@ -28,7 +28,5 @@ namespace AlgebraicGeometry
 
 /- Lemma 26.21.12 (5) and (6): the corresponding binary product maps are available as
 instances. -/
-@[stacks 01KU] #check isSeparated_overProdMap
-@[stacks 01KU] #check quasiSeparated_overProdMap
 
 end AlgebraicGeometry

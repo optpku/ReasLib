@@ -23,12 +23,6 @@ open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
 @[stacks 00YP "stable saturation API"] #check @OrderedRefinement.Saturation.Target
-#check @OrderedRefinement.Saturation.Target.Hom.realizesAll
-#check @OrderedRefinement.Saturation.Target.Diagram.TelescopeTarget
+
 #check @OrderedRefinement.Saturation.RefinementStage
-#check @OrderedRefinement.Saturation.RefinementStage.Advance
-#check @OrderedRefinement.Saturation.Stage
-#check @OrderedRefinement.Saturation.Stage.Diagram.telescopeStage
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Terminal
-#check @OrderedRefinement.Saturation.Advance
-#check @OrderedRefinement.Saturation.Tower
+

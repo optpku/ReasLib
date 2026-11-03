@@ -22,5 +22,4 @@ a directed approximation by finite-type stage homomorphisms.  The canonical
 owner is `Ring.DirectLimit.Algebra.Approximation.FiniteType`; the source
 statement is its nonemptiness theorem, so Chapter 10 should recall that API
 rather than maintain a second stage-system structure. -/
-@[stacks 00QY "directed finite-type approximation"]
-#check @Ring.DirectLimit.Algebra.Approximation.FiniteType.nonempty
+

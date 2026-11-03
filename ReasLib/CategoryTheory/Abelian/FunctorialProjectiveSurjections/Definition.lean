@@ -56,41 +56,6 @@ abbrev π (A : C) : over A ⟶ A := πNatTrans.app A
 /-- The map between chosen projective sources induced by a morphism. -/
 abbrev overMap {A B : C} (f : A ⟶ B) : over A ⟶ over B := overFunctor.map f
 
-/-- The components of the chosen surjections, regarded as a functor to the arrow category. -/
-@[stacks 013F "functor of chosen projective surjections"]
-noncomputable def arrowFunctor : C ⥤ Arrow C := πNatTrans.arrowFunctor
-
-/-- The target functor of the derived arrow functor is the identity. -/
-@[simp, stacks 013F "target of the projective-surjection arrow functor"]
-theorem arrowFunctor.comp.right : arrowFunctor ⋙ Arrow.rightFunc = 𝟭 C := by
-  refine Functor.ext (fun A => rfl) ?_
-  intro A B f
-  change f = 𝟙 _ ≫ f ≫ 𝟙 _
-  simp
-
-/-- The target of the chosen arrow `arrowFunctor.obj A` is `A`. -/
-@[simp, stacks 013F "target of a chosen projective-surjection arrow"]
-theorem arrowFunctor.obj.right (A : C) : (arrowFunctor.obj A).right = A := by
-  rfl
-
-/-- The source of the chosen arrow `arrowFunctor.obj A` is the chosen projective object over
-`A`. -/
-@[simp, stacks 013F "source of a chosen projective-surjection arrow"]
-theorem arrowFunctor.obj.left (A : C) : (arrowFunctor.obj A).left = over A := by
-  rfl
-
-/-- The morphism of `arrowFunctor.obj A` is the chosen surjection onto `A`. -/
-@[simp, stacks 013F "morphism of a chosen projective-surjection arrow"]
-theorem arrowFunctor.obj.hom (A : C) : (arrowFunctor.obj A).hom = π A := by
-  rfl
-
-/-- The left-hand map of the square `arrowFunctor.map f` is the functorially induced source
-map. -/
-@[simp, stacks 013F "source map of the projective-surjection arrow functor"]
-theorem arrowFunctor.map.left {A B : C} (f : A ⟶ B) :
-    (arrowFunctor.map f).left = overMap f := by
-  rfl
-
 /-- The canonical projective presentation determined by the chosen functorial surjection onto
 `A`. -/
 @[stacks 013F "canonical functorial projective presentation"]

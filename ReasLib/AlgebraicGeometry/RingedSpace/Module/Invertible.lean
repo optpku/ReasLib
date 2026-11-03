@@ -34,15 +34,4 @@ namespace AlgebraicGeometry.RingedSpace
 
 variable {X : RingedSpace}
 
-/-- A module sheaf `ℒ` on a ringed space `X` is *trivial* if it is isomorphic to the structure
-sheaf `𝒪_X` as an `𝒪_X`-module. -/
-@[stacks 01CS "trivial module"]
-abbrev IsTrivial (ℒ : RingedSpace.Modules X) : Prop :=
-  MonoidalCategory.isUnitObject ℒ
-
-/-- The structure sheaf is trivial as an `𝒪_X`-module. -/
-theorem unit_isTrivial :
-    IsTrivial (X := X)
-      (SheafOfModules.unit (RingedSpace.ringCatSheaf X) : RingedSpace.Modules X) := sorry
-
 end AlgebraicGeometry.RingedSpace

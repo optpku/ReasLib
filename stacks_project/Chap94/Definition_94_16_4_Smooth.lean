@@ -34,20 +34,4 @@ namespace AlgebraicGeometry.GroupoidAlgebraicSpace
   ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {G : GroupoidAlgebraicSpace B},
     Smooth G → AlgebraicSpace.Smooth G.s.left)
 
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.Smooth.target :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {G : GroupoidAlgebraicSpace B},
-    Smooth G → AlgebraicSpace.Smooth G.t.left)
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.Smooth.discrete :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (U : Over B),
-    Smooth (GroupoidAlgebraicSpace.discrete U))
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.Smooth.iff :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B),
-    Smooth G ↔ AlgebraicSpace.Smooth G.s.left ∧ AlgebraicSpace.Smooth G.t.left)
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.Smooth.source_iff_target :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B),
-    AlgebraicSpace.Smooth G.s.left ↔ AlgebraicSpace.Smooth G.t.left)
-
 end AlgebraicGeometry.GroupoidAlgebraicSpace

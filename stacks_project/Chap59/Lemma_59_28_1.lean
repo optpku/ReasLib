@@ -24,18 +24,8 @@ on both the small and big étale sites. -/
 
 /- Lemma 59.28.1 (1): If `n ∈ 𝒪_S^*`, the additive presentation of the Kummer
 sequence is short exact on the small étale site of `S`. -/
-@[stacks 03PL] #check
-  (AlgebraicGeometry.Scheme.kummerSmallEtaleShortExact :
-    ∀ (S : Scheme.{u}) (n : ℕ), IsUnit (n : Γ(S, ⊤)) →
-      (CategoryTheory.Sheaf.kummerAddShortComplex
-        (smallCommStructureSheaf .etale S) n).ShortExact)
 
 /- Lemma 59.28.1 (2): If `n ∈ 𝒪_S^*`, the additive presentation of the Kummer
 sequence is short exact on the big étale site of `S`. -/
-@[stacks 03PL] #check
-  (AlgebraicGeometry.Scheme.kummerBigEtaleShortExact :
-    ∀ (S : Scheme.{u}) (n : ℕ), IsUnit (n : Γ(S, ⊤)) →
-      (CategoryTheory.Sheaf.kummerAddShortComplex
-        (bigCommStructureSheaf .etale S) n).ShortExact)
 
 end

@@ -43,20 +43,10 @@ noncomputable instance instFinite [Finite ι] (p : ℕ) : Finite (OrderedCechInd
   Finite.of_injective (fun σ : OrderedCechIndex ι p ↦ (σ : Fin (p + 1) → ι))
     DFunLike.coe_injective
 
-/-- Deleting an entry from a strictly increasing tuple remains strictly increasing. -/
-@[stacks 01FK "strictness of ordered Cech deletion"]
-theorem delete_strictMono {p : ℕ} (σ : OrderedCechIndex ι (p + 1)) (j : Fin (p + 2)) :
-    StrictMono (σ ∘ j.succAboveEmb) := sorry
-
 /-- Delete the `j`th entry of a strictly increasing Čech tuple. -/
 @[stacks 01FK "ordered Cech tuple deletion"]
 def delete {p : ℕ} (σ : OrderedCechIndex ι (p + 1)) (j : Fin (p + 2)) :
     OrderedCechIndex ι p :=
   (Fin.succAboveOrderEmb j).comp σ
-
-/-- The underlying function of a deleted tuple is composition with `Fin.succAboveEmb`. -/
-@[simp, stacks 01FK "ordered Cech deletion computation"]
-theorem coe_delete {p : ℕ} (σ : OrderedCechIndex ι (p + 1)) (j : Fin (p + 2)) :
-    ⇑(σ.delete j) = σ ∘ j.succAboveEmb := sorry
 
 end OrderedCechIndex

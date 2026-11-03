@@ -19,8 +19,4 @@ Let `r ≥ 0` be an integer. Let `F` be a quasi-coherent `O_X`-module of finite 
 `s ∈ S`. Then we associate to `F` the family `[F/X/S]_r` of `r`-cycles on fibres of
 `X/S` defined by `[F/X/S]_r = ([F_s]_r)_{s ∈ S}`, where `[F_s]_r` is given by Chow
 Homology, Definition 42.10.2. -/
-@[stacks 0H4Q]
-#check (AlgebraicGeometry.Scheme.Hom.moduleFiberCycleFamily :
-  {X S : Scheme.{u}} → (f : X ⟶ S) → [LocallyOfFiniteType f] →
-    (F : X.Modules) → [F.IsQuasicoherent] → [F.IsFiniteType] →
-    (r : ℕ) → f.fiberModuleSupportDimensionLE F r → f.FiberCycleFamily (r : ℤ))
+

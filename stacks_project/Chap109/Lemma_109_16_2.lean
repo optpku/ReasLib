@@ -29,14 +29,8 @@ namespace AlgebraicGeometry.AlgebraicSpace
 namespace Spaces
 namespace Curves
 
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instIsFiberedInGroupoids_smooth :
-  ∀ (S : Scheme.{u}), Functor.IsFibered.InGroupoids ((smooth S).ι ⋙ p S))
-
 /- Lemma 109.16.2: the morphism `𝒞urves^{smooth} ⟶ Spec(Z)` is smooth;
 after base change, the smooth-curve stack over `S` is smooth over `S`. -/
-@[stacks 0E1N] #check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instSmooth_smooth :
-  ∀ (S : Scheme.{u}), CohStack.Hom.Smooth
-    (inclusionOf (smooth S) ≫ CohStack.toIdentitySlice (toGroupoids S)))
 
 end Curves
 end Spaces

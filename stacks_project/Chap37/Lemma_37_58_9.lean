@@ -19,10 +19,4 @@ universe u
 /- Lemma 37.58.9: for a locally finite type morphism, relative finite presentation of the
 binary biproduct of two quasicoherent modules implies relative finite presentation of both
 summands. -/
-@[stacks 09TE] #check
-  (AlgebraicGeometry.Scheme.Modules.IsFinitePresentationOver.summands_of_biprod :
-    ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
-      [AlgebraicGeometry.LocallyOfFiniteType f]
-      (F F' : X.Modules) [F.IsQuasicoherent] [F'.IsQuasicoherent],
-      (F ⊞ F').IsFinitePresentationOver f →
-        F.IsFinitePresentationOver f ∧ F'.IsFinitePresentationOver f)
+

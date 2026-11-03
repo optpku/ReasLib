@@ -18,10 +18,4 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 open.  The canonical instance API and the source-facing explicit-hypothesis bridge are owned by
 `ReasLib.Topology.Sheaf.Cohomology.Bridge`; the module-valued specialization is in the companion
 ReasLib leaf. -/
-@[stacks 09SY]
-#check @CategoryTheory.Sheaf.IsFlasque.isZero_cohomology
-
-#check @CategoryTheory.Sheaf.higherCohomology_isZero_of_isFlasque
-#check @AlgebraicGeometry.RingedSpace.ModuleCohomology.isZero_module_of_flasque
-#check @AlgebraicGeometry.RingedSpace.ModuleCohomology.isZero_module_of_flasque'
 

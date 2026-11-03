@@ -31,11 +31,4 @@ namespace CochainDGAlgebra.InverseSystem
 
 variable {R : Type u} [CommRing R]
 
-/-- The pro-object represented by a sequential inverse system of cochain DGAs. -/
-@[stacks 0GZG "inverse systems of differential graded algebras as pro-objects"]
-noncomputable abbrev proObject
-    (A : SequentialInverseSystem (CochainDGAlgebra.{u, v} R)) :
-    CategoryTheory.Pro (CochainDGAlgebra.{u, v} R) :=
-  (CategoryTheory.Pro.lim (C := CochainDGAlgebra.{u, v} R) ℕᵒᵖ).obj A
-
 end CochainDGAlgebra.InverseSystem

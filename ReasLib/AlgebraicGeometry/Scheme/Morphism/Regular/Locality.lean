@@ -27,20 +27,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.LocallyNoetherianRegular
 
-/-- Having locally Noetherian fibres and being regular is local on the target for the fppf
-precoverage. -/
-instance isLocalAtTargetFppf :
-    MorphismProperty.IsLocalAtTarget
-      ((AlgebraicGeometry.LocallyNoetherianFibers ⊓ @AlgebraicGeometry.Regular) :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fppfPrecoverage := sorry
-
-/-- Having locally Noetherian fibres and being regular is local on the source for the smooth
-precoverage. -/
-instance isLocalAtSourceSmooth :
-    MorphismProperty.IsLocalAtSource
-      ((AlgebraicGeometry.LocallyNoetherianFibers ⊓ @AlgebraicGeometry.Regular) :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.bigSmoothPrecoverage := sorry
-
 end AlgebraicGeometry.LocallyNoetherianRegular

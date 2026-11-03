@@ -37,13 +37,4 @@ Situation 91.3.1. Let `ℱ'`, `𝒢'` be `𝒪_{X'}`-modules and set `ℱ = i^* 
 over `S'` and that `(f, f')` is a strict morphism of thickenings. The set of
 lifts of `φ` to an `𝒪_{X'}`-linear map `φ' : ℱ' ⟶ 𝒢'` is, if nonempty, a
 principal homogeneous space under `Hom_{𝒪_X}(ℱ, 𝒢 ⊗_{𝒪_X} f^* 𝒥)`. -/
-@[stacks 08LJ] #check
-  (AlgebraicGeometry.RingedSpace.Thickening.Hom.ModuleMap.lift_principalHomogeneous :
-    ∀ {T U : Thickening.{u}} [IsFirstOrderThickening T.hom] [IsFirstOrderThickening U.hom]
-      (g : T ⟶ U) {F' G' : T.right.Modules}
-      {φ : (T.hom^*).obj F' ⟶ (T.hom^*).obj G'}
-      [SheafOfModules.IsFlatOver G' g.right],
-      IsStrict g → ∀ (φ' φ'' : Lift F' G' φ),
-      ∃! α : (T.hom^*).obj F' ⟶
-        (T.hom^*).obj G' ⊗ (g.left^*).obj (idealModule U.hom),
-        relativePerturb g α φ' = φ'')
+

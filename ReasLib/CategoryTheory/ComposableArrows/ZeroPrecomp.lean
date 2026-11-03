@@ -48,18 +48,7 @@ theorem zeroPrecomp_succ {n : ℕ} (X : ComposableArrows D n) (m : ℕ) :
     X.zeroPrecomp (m + 1) =
       (X.zeroPrecomp m).precomp (0 : (0 : D) ⟶ (X.zeroPrecomp m).left) := rfl
 
-/-- Removing the newly adjoined leftmost arrow from a successor zero precomposition recovers
-the preceding zero precomposition. -/
-@[stacks 0D81, simp]
-theorem zeroPrecomp_succ_δ₀ {n : ℕ} (X : ComposableArrows D n) (m : ℕ) :
-    (X.zeroPrecomp (m + 1)).δ₀ = X.zeroPrecomp m := sorry
-
 namespace IsComplex
-
-/-- Zero precomposition of a complex finite row remains complex. -/
-@[stacks 0D81]
-theorem zeroPrecomp {n : ℕ} {X : ComposableArrows D n} (hX : X.IsComplex) (m : ℕ) :
-    (X.zeroPrecomp m).IsComplex := sorry
 
 end IsComplex
 

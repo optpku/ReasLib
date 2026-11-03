@@ -45,21 +45,6 @@ def PreservesHomotopy
 
 namespace PreservesHomotopy
 
-/-- Preservation of homotopy is closed under composition. -/
-theorem comp
-    {U : Type*} [Category* U] [Preadditive U]
-    {K : Type w₃} {e : ComplexShape K}
-    {F : HomologicalComplex V c ⥤ HomologicalComplex W d}
-    {G : HomologicalComplex W d ⥤ HomologicalComplex U e}
-    (hF : F.PreservesHomotopy) (hG : G.PreservesHomotopy) :
-    (F ⋙ G).PreservesHomotopy := sorry
-
-/-- A naturally isomorphic functor preserves homotopy whenever the other functor does. -/
-theorem ofIso
-    {F G : HomologicalComplex V c ⥤ HomologicalComplex W d}
-    (e : F ≅ G) (hG : G.PreservesHomotopy) :
-    F.PreservesHomotopy := sorry
-
 end PreservesHomotopy
 
 namespace Homotopy
@@ -105,38 +90,6 @@ noncomputable def liftIso
     (liftFactors F hF ≪≫ Functor.isoWhiskerRight e (HomotopyCategory.quotient W d) ≪≫
       (liftFactors G hG).symm)
 
-/-- On a quotient object, the descended comparison is the target quotient of the original
-comparison component. -/
-@[simp]
-theorem liftIso_hom_app
-    {F G : HomologicalComplex V c ⥤ HomologicalComplex W d}
-    (hF : F.PreservesHomotopy) (hG : G.PreservesHomotopy) (e : F ≅ G)
-    (K : HomologicalComplex V c) :
-    (liftIso hF hG e).hom.app ((HomotopyCategory.quotient V c).obj K) =
-      (HomotopyCategory.quotient W d).map (e.hom.app K) := sorry
-
-/-- The descended functor acts on a quotient object by applying the raw functor. -/
-@[simp]
-theorem lift_obj
-    (F : HomologicalComplex V c ⥤ HomologicalComplex W d)
-    (hF : F.PreservesHomotopy) (K : HomologicalComplex V c) :
-    (lift F hF).obj ((HomotopyCategory.quotient V c).obj K) =
-      (HomotopyCategory.quotient W d).obj (F.obj K) := sorry
-
-/-- The descended functor acts on the class of a map by applying the raw functor. -/
-@[simp]
-theorem lift_map
-    (F : HomologicalComplex V c ⥤ HomologicalComplex W d)
-    (hF : F.PreservesHomotopy) {K L : HomologicalComplex V c} (f : K ⟶ L) :
-    (lift F hF).map ((HomotopyCategory.quotient V c).map f) =
-      (HomotopyCategory.quotient W d).map (F.map f) := sorry
-
-/-- Additivity descends along the homotopy quotient. -/
-instance liftAdditive
-    (F : HomologicalComplex V c ⥤ HomologicalComplex W d)
-    (hF : F.PreservesHomotopy) [F.Additive] :
-    (lift F hF).Additive := sorry
-
 section Shift
 
 variable (F : CochainComplex V ℤ ⥤ CochainComplex W ℤ)
@@ -153,37 +106,9 @@ noncomputable instance liftCommShift [F.CommShift ℤ] :
 
 namespace lift
 
-/-- On a quotient object, the shift comparison of a descended functor is induced by the raw
-shift comparison, together with the canonical comparison between shifting before and after the
-source quotient. -/
-@[simp]
-theorem commShiftIso_hom_app [F.CommShift ℤ]
-    (K : CochainComplex V ℤ) (n : ℤ) :
-    ((lift F hF).commShiftIso n).hom.app
-        ((HomotopyCategory.quotient V (ComplexShape.up ℤ)).obj K) =
-      (lift F hF).map
-          (((HomotopyCategory.quotient V (ComplexShape.up ℤ)).commShiftIso n).inv.app K) ≫
-        (((F ⋙ HomotopyCategory.quotient W (ComplexShape.up ℤ)).commShiftIso n).hom.app K) := sorry
-
-/-- On a quotient object, the inverse shift comparison of a descended functor is induced by the
-inverse raw shift comparison, together with the canonical comparison between shifting before and
-after the source quotient. -/
-@[simp]
-theorem commShiftIso_inv_app [F.CommShift ℤ]
-    (K : CochainComplex V ℤ) (n : ℤ) :
-    ((lift F hF).commShiftIso n).inv.app
-        ((HomotopyCategory.quotient V (ComplexShape.up ℤ)).obj K) =
-      (((F ⋙ HomotopyCategory.quotient W (ComplexShape.up ℤ)).commShiftIso n).inv.app K) ≫
-        (lift F hF).map
-          (((HomotopyCategory.quotient V (ComplexShape.up ℤ)).commShiftIso n).hom.app K) := sorry
-
 end lift
 
 namespace liftFactors
-
-/-- The canonical factorization of a descended functor is compatible with shifts. -/
-noncomputable instance homCommShift [F.CommShift ℤ] :
-    NatTrans.CommShift (liftFactors F hF).hom ℤ := sorry
 
 end liftFactors
 
@@ -192,16 +117,9 @@ namespace liftIso
 variable {G : CochainComplex V ℤ ⥤ CochainComplex W ℤ}
   (hG : G.PreservesHomotopy) (e : F ≅ G)
 
-/-- Descent preserves shift-compatible natural isomorphisms. -/
-noncomputable instance homCommShift
-    [F.CommShift ℤ] [G.CommShift ℤ] [NatTrans.CommShift e.hom ℤ] :
-    NatTrans.CommShift (liftIso hF hG e).hom ℤ := sorry
-
 end liftIso
 
 end Shift
-
-
 
 end Homotopy
 

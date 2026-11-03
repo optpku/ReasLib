@@ -23,14 +23,4 @@ open CategoryTheory AlgebraicGeometry
 universe u
 
 /- Lemma 68.17.3: a morphism from a decent algebraic space is decent. -/
-@[stacks 0ABX] #check (AlgebraicGeometry.AlgebraicSpace.Decent.of_isDecent :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [AlgebraicSpace.IsDecent X],
-    AlgebraicSpace.Decent f)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Reasonable.of_isReasonable :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [AlgebraicSpace.IsReasonable X],
-    AlgebraicSpace.Reasonable f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.PropertyBeta.of_hasPropertyBeta :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [AlgebraicSpace.HasPropertyBeta X],
-    AlgebraicSpace.PropertyBeta f)

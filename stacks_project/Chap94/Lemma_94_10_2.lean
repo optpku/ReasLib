@@ -36,14 +36,5 @@ equivalences `eX : X' ≌ X` and `eY : Y' ≌ Y` and vertical arrows `f : X ⟶ 
 and `f' : X' ⟶ Y'`. Assume `f` is representable by algebraic spaces
 (equivalently `f'`, by Lemma 94.9.3). Then `has P f` if and only if
 `has P f'`. -/
-@[stacks 0459] #check (AlgebraicGeometry.Groupoids.Hom.has.iff_of_equivalence :
-    ∀ {S : Scheme.{u}} {X' X Y' Y : GroupoidsOver S}
-    (P : MorphismProperty (AlgebraicSpace S))
-    [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget (AlgebraicSpace.fppfPrecoverage S)]
-    (eX : X' ≌ X) (eY : Y' ≌ Y) (f : X ⟶ Y) (f' : X' ⟶ Y')
-    (sq : eX.hom ≫ f ≅ f' ≫ eY.hom)
-    (hf : relativelyRepresentableByAlgebraicSpaces f),
-    has P f ↔ has P f')
 
 end AlgebraicGeometry.Groupoids.Hom

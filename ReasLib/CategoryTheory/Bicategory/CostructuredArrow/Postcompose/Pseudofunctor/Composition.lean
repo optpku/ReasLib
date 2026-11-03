@@ -46,66 +46,7 @@ namespace postcompose
 
 namespace Implementation
 
-/-- The source-map isomorphism underlying the composition comparison for
-postcomposition. -/
-private def mapComp.sourceIso
-    (f : X ⟶ Y) {R S T : ColaxCostructuredArrow K X}
-    (u : R ⟶ S) (v : S ⟶ T) :
-    ColaxCostructuredArrow.map (K := K) (X := Y)
-          (map f (u ≫ v)) ≅
-      ColaxCostructuredArrow.map (K := K) (X := Y)
-        (map f u ≫ map f v) :=
-  Iso.refl
-    (ColaxCostructuredArrow.map (K := K) (X := X) u ≫
-      ColaxCostructuredArrow.map (K := K) (X := X) v)
-
-/-- Compatibility of the source-map identity isomorphism with the normalized
-comparisons of the mapped composite and the composite of mapped morphisms. -/
-private theorem mapComp.comm
-    (f : X ⟶ Y) {R S T : ColaxCostructuredArrow K X}
-    (u : R ⟶ S) (v : S ⟶ T) :
-    ((obj f T).comparison R.left).map
-          (mapComp.sourceIso f u v).hom ≫
-        ColaxCostructuredArrow.fac (K := K) (X := Y)
-          (map f u ≫ map f v) =
-      ColaxCostructuredArrow.fac (K := K) (X := Y)
-        (map f (u ≫ v)) := sorry
-
 end Implementation
-
-/-- The composition comparison for postcomposition of colax costructured
-arrows.
-
-Its forward and inverse source cells are both the identity `2`-morphism of the
-unchanged composite source map. -/
-def mapComp
-    (f : X ⟶ Y) {R S T : ColaxCostructuredArrow K X}
-    (u : R ⟶ S) (v : S ⟶ T) :
-    map f (u ≫ v) ≅
-      map f u ≫ map f v :=
-  ColaxCostructuredArrow.iso₂Mk
-    (Implementation.mapComp.sourceIso f u v)
-    (Implementation.mapComp.comm f u v)
-
-/-- The source cell of the forward composition comparison is the identity. -/
-@[simp]
-theorem mapComp.hom.map₂
-    (f : X ⟶ Y) {R S T : ColaxCostructuredArrow K X}
-    (u : R ⟶ S) (v : S ⟶ T) :
-    ColaxCostructuredArrow.map₂ (K := K) (X := Y)
-        (mapComp f u v).hom =
-      𝟙 (ColaxCostructuredArrow.map (K := K) (X := X) u ≫
-        ColaxCostructuredArrow.map (K := K) (X := X) v) := sorry
-
-/-- The source cell of the inverse composition comparison is the identity. -/
-@[simp]
-theorem mapComp.inv.map₂
-    (f : X ⟶ Y) {R S T : ColaxCostructuredArrow K X}
-    (u : R ⟶ S) (v : S ⟶ T) :
-    ColaxCostructuredArrow.map₂ (K := K) (X := Y)
-        (mapComp f u v).inv =
-      𝟙 (ColaxCostructuredArrow.map (K := K) (X := X) u ≫
-        ColaxCostructuredArrow.map (K := K) (X := X) v) := sorry
 
 /- Data and axiom audit (mathlib 4.32):
 

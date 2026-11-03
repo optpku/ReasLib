@@ -25,8 +25,5 @@ variable (hcomm : CommSq a (L.map f) (L.map f') b)
 
 /- Lemma 4.27.10: a commutative square in a localization with a left calculus of fractions lifts
 to a diagram of left fractions in the original category. -/
-@[stacks 05Q3]
-#check (existsCommSqLift L W f f' a b hcomm :
-  Nonempty (CommSqLift L W f f' a b))
 
 end CategoryTheory.MorphismProperty.LeftFraction

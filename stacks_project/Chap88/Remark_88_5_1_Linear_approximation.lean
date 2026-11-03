@@ -29,22 +29,7 @@ Remark 87.28.1) and a tuple `δ : ι → C`, the shifted map `aevalShift ψ δ` 
 `X I i` to `ψ (X I i) + δ i` satisfies
 `aevalShift ψ δ g = ψ g + ∑ i, ψ (pderiv I i g) * δ i + ξ`
 with remainder `ξ ∈ (Ideal.span (Set.range δ)) ^ 2`. -/
-@[stacks 0AK3] #check (Algebra.NaiveCotangent.Adic.linearApproximation :
-  ∀ {A C ι : Type u} [CommRing A] [CommRing C] [Algebra A C]
-    [Fintype ι] {I : Ideal A} (hI : I.FG)
-    [IsAdicComplete (I.map (algebraMap A C)) C]
-    (ψ : polynomialCompletion A I ι →ₐ[A] C) (δ : ι → C)
-    (g : polynomialCompletion A I ι),
-    aevalShift ψ δ g - ψ g - ∑ i, ψ (pderiv I i g) * δ i ∈
-      (Ideal.span (Set.range δ)) ^ 2)
 
 /- The first-order expansion of `aevalShift` as an equality in
 `C ⧸ (Ideal.span (Set.range δ)) ^ 2`. -/
-#check (Algebra.NaiveCotangent.Adic.linearApproximation_mk :
-  ∀ {A C ι : Type u} [CommRing A] [CommRing C] [Algebra A C]
-    [Fintype ι] {I : Ideal A} (hI : I.FG)
-    [IsAdicComplete (I.map (algebraMap A C)) C]
-    (ψ : polynomialCompletion A I ι →ₐ[A] C) (δ : ι → C)
-    (g : polynomialCompletion A I ι),
-    Ideal.Quotient.mk ((Ideal.span (Set.range δ)) ^ 2) (aevalShift ψ δ g) =
-      Ideal.Quotient.mk _ (ψ g + ∑ i, ψ (pderiv I i g) * δ i))
+

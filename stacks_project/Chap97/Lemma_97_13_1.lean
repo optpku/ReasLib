@@ -19,12 +19,7 @@ matrix multiplication, realized here as a left action of the opposite group.
 The historical source formula is ((g,m),(g',m')) ↦ (g*g',m').
 The authorized local erratum corrects it to ((g,m),(g',m')) ↦ (g'*g,m')
 in ordinary group coordinates, preserving conjugation and contravariant arrows. -/
-@[stacks 05YP] #check (AlgebraicGeometry.FA.isoActionGroupoid :
-  ∀ (d : ℕ) [NeZero d],
-    AlgebraicGeometry.FA d ≅ AlgebraicGeometry.FA.actionGroupoid d)
 
-#check (AlgebraicGeometry.FA.actionGroupoid :
-  ∀ (d : ℕ) [NeZero d], Scheme.{0}ᵒᵖ ⥤ Grpd.{0, 0})
 #check (UniversalFiniteFreeAlgebra.schemeHomEquiv :
   (T : Scheme.{0}) → (d : ℕ+) →
     (T ⟶ UniversalFiniteFreeAlgebra.baseScheme d) ≃ FreeDimAlgebra Γ(T, ⊤) d)

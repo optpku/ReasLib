@@ -33,9 +33,4 @@ variable [Algebra K L] [Algebra R L] [Algebra (FractionRing R) L]
 variable [IsScalarTower R K L] [IsScalarTower R (FractionRing R) L]
 variable [Algebra.EssFiniteType K L]
 
-/-- The essentially finite-type property descends from a chosen fraction-field model
-to the canonical `FractionRing` model by localization composition. -/
-@[stacks 00PH "essential finite type after fraction-ring base change"]
-theorem of_fractionRing : Algebra.EssFiniteType (FractionRing R) L := sorry
-
 end Algebra.EssFiniteType

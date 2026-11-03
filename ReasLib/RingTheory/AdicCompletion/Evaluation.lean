@@ -24,15 +24,4 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-/-- The quotient transition after stage-`n` evaluation is stage-`m` evaluation. -/
-@[simp]
-theorem factorPow_comp_evalₐ (I : Ideal R) {m n : ℕ} (h : m ≤ n) :
-    (Ideal.Quotient.factorPow I h).comp (evalₐ I n).toRingHom =
-      (evalₐ I m).toRingHom := sorry
-
-/-- The pointwise form of `factorPow_comp_evalₐ`. -/
-@[simp]
-theorem factorPow_evalₐ (I : Ideal R) {m n : ℕ} (h : m ≤ n) (x : AdicCompletion I R) :
-    Ideal.Quotient.factorPow I h (evalₐ I n x) = evalₐ I m x := sorry
-
 end AdicCompletion

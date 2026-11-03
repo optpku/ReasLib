@@ -29,29 +29,7 @@ def MapsMaximalIdeal {R S : Type*} [CommRing R] [CommRing S]
     [IsLocalRing R] [IsLocalRing S] (f : R →+* S) : Prop :=
   Ideal.map f (IsLocalRing.maximalIdeal R) = IsLocalRing.maximalIdeal S
 
-/-- A maximal-ideal-preserving homomorphism of local rings is local. -/
-theorem MapsMaximalIdeal.isLocalHom
-    {R S : Type*} [CommRing R] [CommRing S]
-    [IsLocalRing R] [IsLocalRing S] {f : R →+* S}
-    (hf : f.MapsMaximalIdeal) : IsLocalHom f := sorry
-
-/-- Every homomorphism from an Artinian local ring to a nontrivial ring is
-local. The result is named rather than registered globally, to avoid
-polluting typeclass search. -/
-theorem isLocalHom_of_artinian
-    {R S : Type*} [CommRing R] [CommRing S]
-    [IsArtinianRing R] [IsLocalRing R] [Nontrivial S]
-    (f : R →+* S) : IsLocalHom f := sorry
-
 namespace IsLocalHom
-
-/-- A local homomorphism carries every power of the source maximal ideal into
-the corresponding power of the target maximal ideal. -/
-theorem pow_maximalIdeal_le_comap
-    {R S : Type*} [CommRing R] [CommRing S]
-    [IsLocalRing R] [IsLocalRing S] (f : R →+* S) [IsLocalHom f] (n : ℕ) :
-    IsLocalRing.maximalIdeal R ^ n ≤
-      Ideal.comap f (IsLocalRing.maximalIdeal S ^ n) := sorry
 
 end IsLocalHom
 

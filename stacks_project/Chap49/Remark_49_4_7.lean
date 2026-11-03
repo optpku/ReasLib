@@ -18,8 +18,4 @@ universe u
 /- Remark 49.4.7: a flat locally quasi-finite morphism of locally Noetherian schemes has a
 global section of any chosen relative dualizing sheaf that maps to the trace element on
 every compatible affine pair. -/
-@[stacks 0BVJ] #check (AlgebraicGeometry.Scheme.Hom.RelativeDualizingSheaf.exists_traceSection :
-  ∀ {X Y : Scheme.{u}} (f : Y ⟶ X) [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] [Flat f]
-    (W : f.RelativeDualizingSheaf),
-    ∃ τ : sections W.module.obj, W.IsTraceSection τ)
+

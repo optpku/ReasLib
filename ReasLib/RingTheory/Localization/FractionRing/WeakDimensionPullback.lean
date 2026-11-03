@@ -32,12 +32,4 @@ namespace FractionRing
 variable {A K : Type u} [CommRing A] [IsDomain A] [Field K] [Algebra A K]
 variable [IsFractionRing A K] [IsIntegrallyClosed A]
 
-/-- Lemma 15.105.20: a normal domain and its fraction field fit into a cartesian square whose
-lower-left ring has weak dimension at most one and whose lower map is flat, injective, and epic. -/
-@[stacks 092U "Lemma 15.105.20"]
-theorem exists_pullback_with_weakDimensionLE_one :
-    ∃ (V L : CommRingCat.{u}) (i : of A ⟶ V) (k : V ⟶ L) (j : of K ⟶ L),
-      IsPullback i (ofHom (algebraMap A K)) k j ∧
-        HasWeakDimensionLE V 1 ∧ k.hom.Flat ∧ Function.Injective k.hom ∧ Epi k := sorry
-
 end FractionRing

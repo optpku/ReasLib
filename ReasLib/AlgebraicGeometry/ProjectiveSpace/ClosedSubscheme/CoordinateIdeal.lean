@@ -39,27 +39,4 @@ def coordinateIdeal (n : ℕ) (Z : (ProjectiveSpace.scheme R n).IdealSheafData) 
         (Ideal.comap (ProjectiveSpace.coordinateBasicOpenIsoAway (R := R) n i).hom.hom
           (Z.ideal (ProjectiveSpace.coordinateBasicOpen (R := R) n i))))
 
-/-- A polynomial belongs to the coordinate ideal exactly when its image in every ordinary
-coordinate localization belongs to the extended ideal of the corresponding affine chart. -/
-theorem mem_coordinateIdeal_iff (n : ℕ) (Z : (ProjectiveSpace.scheme R n).IdealSheafData)
-    (f : MvPolynomial (Fin (n + 1)) R) :
-    f ∈ coordinateIdeal n Z ↔
-      ∀ i : Fin (n + 1),
-        algebraMap (MvPolynomial (Fin (n + 1)) R)
-            (ProjectiveSpace.coordinateLocalizationAway (R := R) n i) f ∈
-          Ideal.map (ProjectiveSpace.coordinateAwayToLocalization (R := R) n i)
-            (Ideal.comap (ProjectiveSpace.coordinateBasicOpenIsoAway (R := R) n i).hom.hom
-              (Z.ideal (ProjectiveSpace.coordinateBasicOpen (R := R) n i))) := sorry
-
-/-- Extending the reconstructed coordinate ideal to an ordinary coordinate localization
-recovers the extended ideal of the corresponding affine chart. -/
-theorem map_coordinateIdeal (n : ℕ) (Z : (ProjectiveSpace.scheme R n).IdealSheafData)
-    (i : Fin (n + 1)) :
-    Ideal.map (algebraMap (MvPolynomial (Fin (n + 1)) R)
-        (ProjectiveSpace.coordinateLocalizationAway (R := R) n i))
-        (coordinateIdeal n Z) =
-      Ideal.map (ProjectiveSpace.coordinateAwayToLocalization (R := R) n i)
-        (Ideal.comap (ProjectiveSpace.coordinateBasicOpenIsoAway (R := R) n i).hom.hom
-          (Z.ideal (ProjectiveSpace.coordinateBasicOpen (R := R) n i))) := sorry
-
 end AlgebraicGeometry.ProjectiveSpace.ClosedSubscheme

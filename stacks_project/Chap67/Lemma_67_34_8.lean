@@ -31,13 +31,5 @@ the morphism `Spec(k) ⟶ Y` from the spectrum of a field over `S`. If
 `z : Points F` satisfies `dimensionAt z = 0`, then after replacing `X` by
 an open subspace containing `Points.map p z` the morphism `X ⟶ Y` is
 locally quasi-finite, i.e. `QuasiFiniteAt f (Points.map p z)`. -/
-@[stacks 06LS] #check
-  (AlgebraicGeometry.AlgebraicSpace.quasiFiniteAt_of_dimensionAt_eq_zero :
-    ∀ {S : Scheme.{u}} {X Y F : AlgebraicSpace S}
-      (f : X ⟶ Y) [LocallyOfFiniteType f]
-      (g : FieldValuedPoint Y) (p : F ⟶ X) (q : F ⟶ ofOver g.overObj)
-      (hpb : IsPullback p q f g.hom) (z : Points F)
-      (hz : dimensionAt z = (0 : WithBot ℕ∞)),
-      QuasiFiniteAt f (Points.map p z))
 
 end AlgebraicGeometry.AlgebraicSpace

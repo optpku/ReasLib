@@ -52,35 +52,6 @@ abbrev comm (D : FiniteTypeApproximationDiagram f π) :
     CommSq D.toW f D.toBi π :=
   CommSq.mk D.hom.w
 
-/-- The intermediate algebraic space of a diagram constructed by `mk` is the supplied space. -/
-theorem mk_W (W : AlgebraicSpace S) (toW : X ⟶ W) (toBi : W ⟶ Bi)
-    (comm : CommSq toW f toBi π) :
-    (mk W toW toBi comm).W = W :=
-  sorry
-
-/-- The top morphism of a diagram constructed by `mk` is the supplied morphism. -/
-theorem mk_toW (W : AlgebraicSpace S) (toW : X ⟶ W) (toBi : W ⟶ Bi)
-    (comm : CommSq toW f toBi π) :
-    (mk W toW toBi comm).toW = toW :=
-  sorry
-
-/-- The right morphism of a diagram constructed by `mk` is the supplied morphism. -/
-theorem mk_toBi (W : AlgebraicSpace S) (toW : X ⟶ W) (toBi : W ⟶ Bi)
-    (comm : CommSq toW f toBi π) :
-    (mk W toW toBi comm).toBi = toBi :=
-  sorry
-
-/-- The commuting square of a diagram constructed by `mk` is the supplied square. -/
-theorem mk_comm (W : AlgebraicSpace S) (toW : X ⟶ W) (toBi : W ⟶ Bi)
-    (comm : CommSq toW f toBi π) :
-    (mk W toW toBi comm).comm = comm :=
-  sorry
-
-/-- The composite through the intermediate algebraic space equals the prescribed composite. -/
-theorem w (D : FiniteTypeApproximationDiagram f π) :
-    D.toW ≫ D.toBi = f ≫ π :=
-  sorry
-
 end FiniteTypeApproximationDiagram
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -27,10 +27,3 @@ neutral algebraic namespace rather than exposing Chapter 10 implementation
 names to later chapters.
 -/
 
-@[stacks 09CN]
-#check @PrincipalParts.FirstOrder.projection
-
-#check @PrincipalParts.FirstOrder.cotangentTo
-#check @PrincipalParts.FirstOrder.sequence
-#check @PrincipalParts.FirstOrder.sequenceMap
-#check @PrincipalParts.FirstOrder.shortExact

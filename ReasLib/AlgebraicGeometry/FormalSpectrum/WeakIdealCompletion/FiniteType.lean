@@ -34,14 +34,4 @@ variable {S : Scheme.{u}} {A : Type u} [CommRing A] [TopologicalSpace A]
 
 variable (A' : Type u) [CommRing A'] [Algebra A A']
 
-/-- If `A → A'` is of finite type, then so is each stage map `A ⧸ I → A' ⧸ I A'`. -/
-instance finiteType_quotientStage [Algebra.FiniteType A A']
-    (I : WeakIdealOfDefinition A) :
-    Algebra.FiniteType (A ⧸ I.ideal) (A' ⧸ I.ideal.map (algebraMap A A')) := sorry
-
-/-- If `A → A'` is of finite type, then
-`Spf((A')^∧) ⟶ Spf(A)` is of finite type. -/
-instance instFiniteType_spfMap_weakIdealCompletion [Algebra.FiniteType A A'] :
-    FiniteType (spfMap_weakIdealCompletion hA A').hom := sorry
-
 end AlgebraicGeometry.AffineFormalAlgebraicSpace

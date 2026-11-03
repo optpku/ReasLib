@@ -35,12 +35,4 @@ namespace IsHenselizationOf
 variable {R Rh : Type u} [CommRing R] [IsLocalRing R]
 variable [CommRing Rh] [Algebra R Rh] [IsHenselizationOf R Rh]
 
-/-- Tag `05WQ`: quotienting a chosen henselization by the image of a proper
-base ideal yields a henselization of the base quotient. -/
-@[stacks 05WQ "henselization proper quotient"]
-theorem quotient
-    (I : Ideal R) (hI : I ≠ ⊤) :
-    let _ : IsLocalRing (R ⧸ I) := IsLocalRing.quotient I hI
-    IsHenselizationOf (R ⧸ I) (Rh ⧸ Ideal.map (algebraMap R Rh) I) := sorry
-
 end IsHenselizationOf

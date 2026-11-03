@@ -38,9 +38,5 @@ variable [HasSheafify K AddCommGrpCat.{w}]
 
 /- Lemma 18.16.3 (04BH): a continuous and cocontinuous functor preserving pullbacks and
 equalizers induces an exact lower-shriek functor on abelian sheaves. -/
-@[stacks 04BH]
-#check (Functor.AbelianLowerShriek.exact_of_preservesPullbacksAndEqualizers u :
-    exactFunctor (Sheaf J AddCommGrpCat.{w}) (Sheaf K AddCommGrpCat.{w})
-      (u.sheafPullback AddCommGrpCat.{w} J K))
 
 end CategoryTheory

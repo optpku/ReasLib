@@ -15,6 +15,3 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.GroupAlgebraicSpace.Torsors.forget :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupAlgebraicSpace B),
-    AlgebraicGeometry.GroupAlgebraicSpace.Torsors.Obj G ⥤ Over S)

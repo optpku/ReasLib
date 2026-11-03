@@ -30,38 +30,8 @@ variable {C : Type u} [Category.{v} C]
 namespace StackOver.Sets.Hom
 
 variable {J : GrothendieckTopology C}
-variable {X Y : StackOver.Sets J}
-
-/-- Forget an isomorphism of morphisms of stacks in sets to the corresponding isomorphism of
-underlying based functors. -/
-@[stacks 02ZK "set-stack morphism isomorphism based-functor owner"]
-noncomputable def toBasedFunctorIso {F G : X ⟶ Y} (e : F ≅ G) :
-    toBasedFunctor F ≅ toBasedFunctor G :=
-  FiberedCategoryOver.Setoids.toBasedFunctorIso
-    (StackOver.Setoids.Hom.toSetoidsMorIso
-      (Bicategory.InducedBicategory.Iso.toAmbient e))
-
-/-- Forget an isomorphism of morphisms of stacks in sets to the corresponding isomorphism of
-set-fibred morphisms. -/
-@[stacks 02ZK "set-stack morphism isomorphism set-fibred owner"]
-noncomputable def toSetsMorIso {F G : X ⟶ Y} (e : F ≅ G) :
-    toSetsMor F ≅ toSetsMor G :=
-  Bicategory.InducedBicategory.isoMk
-    (toBasedFunctorIso e)
 
 namespace toSetsMorIso
-
-/-- The ambient forward cell of the forgotten set-fibred isomorphism is the forward cell of
-the explicitly constructed based-functor isomorphism. -/
-@[simp, stacks 02ZK "set-stack morphism isomorphism forward readout"]
-theorem hom {F G : X ⟶ Y} (e : F ≅ G) :
-    (toSetsMorIso e).hom.hom = (toBasedFunctorIso e).hom := sorry
-
-/-- The ambient inverse cell of the forgotten set-fibred isomorphism is the inverse cell of
-the explicitly constructed based-functor isomorphism. -/
-@[simp, stacks 02ZK "set-stack morphism isomorphism inverse readout"]
-theorem inv {F G : X ⟶ Y} (e : F ≅ G) :
-    (toSetsMorIso e).inv.hom = (toBasedFunctorIso e).inv := sorry
 
 end toSetsMorIso
 

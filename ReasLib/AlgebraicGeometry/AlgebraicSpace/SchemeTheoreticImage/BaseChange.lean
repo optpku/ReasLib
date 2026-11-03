@@ -38,24 +38,6 @@ def pullbackToImage {S : Scheme.{u}} {X Y Z V : AlgebraicSpace S}
       IsSchemeTheoreticImage.fac (f := f) (toImage := toImage) (ι := ι)]
     exact pullback.condition)
 
-/-- `pullbackToImage f toImage ι φ` projects to `toImage` on the first factor. -/
-theorem pullbackToImage_fst {S : Scheme.{u}} {X Y Z V : AlgebraicSpace S}
-    (f : X ⟶ Y) (toImage : X ⟶ Z) (ι : Z ⟶ Y)
-    [IsSchemeTheoreticImage f toImage ι] (φ : V ⟶ Y) [HasPullback f φ]
-    [HasPullback ι φ] :
-    pullbackToImage f toImage ι φ ≫ pullback.fst ι φ =
-      pullback.fst f φ ≫ toImage :=
-  sorry
-
-/-- `pullbackToImage f toImage ι φ` projects to `pullback.snd f φ` on the second
-factor. -/
-theorem pullbackToImage_snd {S : Scheme.{u}} {X Y Z V : AlgebraicSpace S}
-    (f : X ⟶ Y) (toImage : X ⟶ Z) (ι : Z ⟶ Y)
-    [IsSchemeTheoreticImage f toImage ι] (φ : V ⟶ Y) [HasPullback f φ]
-    [HasPullback ι φ] :
-    pullbackToImage f toImage ι φ ≫ pullback.snd ι φ = pullback.snd f φ :=
-  sorry
-
 /-- The comparison `X ×_Y V ⟶ Z ×_Y V` into the closed inverse image of `ι`
 along a morphism `φ : V ⟶ Y`. -/
 def pullbackToInverseImage {S : Scheme.{u}} {X Y Z V : AlgebraicSpace S}
@@ -68,25 +50,5 @@ def pullbackToInverseImage {S : Scheme.{u}} {X Y Z V : AlgebraicSpace S}
       rw [Category.assoc,
         IsSchemeTheoreticImage.fac (f := f) (toImage := toImage) (ι := ι)]
       exact pullback.condition)
-
-/-- `pullbackToInverseImage f toImage ι φ` composes to `pullback.snd f φ` along
-the closed inclusion of `inverseImage φ ι`. -/
-theorem pullbackToInverseImage_ι {S : Scheme.{u}} {X Y Z V : AlgebraicSpace S}
-    (f : X ⟶ Y) (toImage : X ⟶ Z) (ι : Z ⟶ Y)
-    [IsSchemeTheoreticImage f toImage ι] [IsClosedImmersion ι] (φ : V ⟶ Y)
-    [HasPullback f φ] :
-    pullbackToInverseImage f toImage ι φ ≫ inverseImageι φ ι =
-      pullback.snd f φ :=
-  sorry
-
-/-- `pullbackToInverseImage f toImage ι φ` composes to
-`pullback.fst f φ ≫ toImage` along the comparison into `Z`. -/
-theorem pullbackToInverseImage_to {S : Scheme.{u}} {X Y Z V : AlgebraicSpace S}
-    (f : X ⟶ Y) (toImage : X ⟶ Z) (ι : Z ⟶ Y)
-    [IsSchemeTheoreticImage f toImage ι] [IsClosedImmersion ι] (φ : V ⟶ Y)
-    [HasPullback f φ] :
-    pullbackToInverseImage f toImage ι φ ≫ inverseImageTo φ ι =
-      pullback.fst f φ ≫ toImage :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticImage

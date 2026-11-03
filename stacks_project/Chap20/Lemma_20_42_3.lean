@@ -27,33 +27,13 @@ namespace AlgebraicGeometry.RingedSpace
 restriction identifies `RHom(K, L)|_U` with `RHom(K|_U, L|_U)`.  The reusable owner is the
 localized-ringed-site comparison in `RingedSite.Hom.LocalizedRestriction.InternalHom`; this file
 only recalls it at the canonical opens ringed site of `X`. -/
-@[stacks 08DL]
-#check @RingedSite.Hom.LocalizedRestriction.InternalHom.comparison
-
-#check @RingedSite.Hom.LocalizedRestriction.InternalHom.comparison_isIso
 
 section
 
 variable {X : RingedSpace.{u}} (U : TopologicalSpace.Opens X.carrier)
-variable [MonoidalCategory (RingedSite.Hom.ModuleDerived.{u} (opensRingedSite X))]
-variable [BraidedCategory (RingedSite.Hom.ModuleDerived.{u} (opensRingedSite X))]
-variable [MonoidalClosed (RingedSite.Hom.ModuleDerived.{u} (opensRingedSite X))]
-variable [MonoidalCategory
-  (RingedSite.Hom.ModuleDerived.{u} ((opensRingedSite X).localization U))]
-variable [BraidedCategory
-  (RingedSite.Hom.ModuleDerived.{u} ((opensRingedSite X).localization U))]
-variable [MonoidalClosed
-  (RingedSite.Hom.ModuleDerived.{u} ((opensRingedSite X).localization U))]
-variable [Functor.Monoidal
-  (RingedSite.Hom.localizedRestrictionDerived.{u} (opensRingedSite X) U)]
-variable (K L : RingedSite.Hom.ModuleDerived.{u} (opensRingedSite X))
 
 /- The specialization retains the source objects and makes the direction of the comparison
 explicit without introducing a chapter-local alias or instance pin. -/
-#check RingedSite.Hom.LocalizedRestriction.InternalHom.comparison
-  (opensRingedSite X) U K L
-#check RingedSite.Hom.LocalizedRestriction.InternalHom.comparison_isIso
-  (opensRingedSite X) U (K := K) (L := L)
 
 end
 

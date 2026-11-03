@@ -19,5 +19,4 @@ This is a general descent criterion for a ring map, so its reusable owner is
 `RingHom.Flat.of_flat_of_faithfullyFlat` rather than a Chapter 10 declaration.
 @stack 039V
 -/
-@[stacks 039V]
-#check @RingHom.Flat.of_flat_of_faithfullyFlat
+

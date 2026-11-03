@@ -24,8 +24,4 @@ so applications can use only the part of the statement that they need.
 /- Lemma 10.136.2, tag 00SM: for a faithfully flat base change `R → R'`, the
 map `R → S` is syntomic if and only if the induced map
 `R' → R' ⊗[R] S` is syntomic. -/
-@[stacks 00SM "syntomic faithfully flat base change"]
-#check @RingHom.Syntomic.iff_baseChange_of_faithfullyFlat
 
-#check @RingHom.HasLocalCompleteIntersectionFibers.baseChange
-#check @RingHom.HasLocalCompleteIntersectionFibers.iff_baseChange_of_faithfullyFlat

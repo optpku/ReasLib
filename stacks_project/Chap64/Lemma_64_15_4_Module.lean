@@ -32,7 +32,5 @@ namespace Ring.CommutatorQuotient
 variable {A : Type u} {Λ : Type v} [CommRing A] [Ring Λ] [Algebra A Λ]
 
 /- The canonical `A`-linear projection `Λ →ₗ[A] Λ♮`. -/
-#check (mkLinearMap : ∀ (A : Type u) (Λ : Type v) [CommRing A] [Ring Λ]
-  [Algebra A Λ], Λ →ₗ[A] CommutatorQuotient Λ)
 
 end Ring.CommutatorQuotient

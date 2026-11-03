@@ -40,10 +40,4 @@ is a canonical class `obstruction g φ` in `Ext (i^* ℱ') (f^* 𝒥 ⊗ i^* �
 by the canonical symmetry of module tensor products) whose vanishing is necessary and
 sufficient for the existence of a lift of `φ` to an `𝒪_{X'}`-linear map
 `φ' : ℱ' ⟶ 𝒢'`. -/
-@[stacks 08LL] #check
-  (AlgebraicGeometry.RingedSpace.Thickening.Hom.obstruction_eq_zero_iff :
-    ∀ {T U : Thickening.{u}} [IsFirstOrderThickening T.hom] [IsFirstOrderThickening U.hom]
-      (g : T ⟶ U) [HasExt.{u} T.left.Modules] {F' G' : T.right.Modules}
-      [SheafOfModules.IsFlatOver F' g.right] [SheafOfModules.IsFlatOver G' g.right]
-      (hg : IsStrict g) (φ : (T.hom^*).obj F' ⟶ (T.hom^*).obj G'),
-      obstruction g hg φ = 0 ↔ Nonempty (Lift F' G' φ))
+

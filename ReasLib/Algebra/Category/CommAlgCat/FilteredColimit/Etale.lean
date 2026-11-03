@@ -38,12 +38,4 @@ variable (F : J ⥤ CommAlgCat.{u} A) [HasColimit F]
 variable {B C : Type u} [CommRing B] [CommRing C]
 variable [Algebra A B] [Algebra A C]
 
-/-- Stacks tag `07RI`: étaleness of the base change of a finitely presented
-algebra map to a filtered colimit is witnessed at one diagram object. -/
-@[stacks 07RI "etale filtered-colimit descent"]
-theorem exists_stage
-    (φ : B →ₐ[A] C) (hfinitePresentation : φ.FinitePresentation)
-    (hetale : (Algebra.TensorProduct.map φ (AlgHom.id A (colimit F : CommAlgCat.{u} A))).Etale) :
-    ∃ j : J, (Algebra.TensorProduct.map φ (AlgHom.id A (F.obj j))).Etale := sorry
-
 end CommAlgCat.FilteredColimit.Etale

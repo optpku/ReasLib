@@ -47,11 +47,6 @@ theorem existsUnique_of_cube_eq_sq [SeminormalRing A] {x y : A} (h : x ^ 3 = y ^
     ∃! a : A, x = a ^ 2 ∧ y = a ^ 3 :=
   SeminormalRing.existsUnique_sq_cube_of_cube_eq_sq h
 
-/-- Seminormality is local for principal-open finite covers of commutative rings. -/
-@[stacks 0EUM, instance]
-theorem ringPropertyIsLocal :
-    RingPropertyIsLocal (fun A : CommRingCat.{u} ↦ SeminormalRing A) := sorry
-
 /-- Seminormality of commutative rings is preserved under ring isomorphisms. -/
 instance isClosedUnderIsomorphisms :
     CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms
@@ -98,11 +93,6 @@ theorem existsUnique_of_prime_pow_mul_eq_pow [AbsolutelyWeaklyNormalRing A]
     {p : ℕ} (hp : Nat.Prime p) {x y : A} (h : ((p : A) ^ p) * x = y ^ p) :
     ∃! a : A, x = a ^ p ∧ y = (p : A) * a :=
   AbsolutelyWeaklyNormalRing.existsUnique_pow_of_prime_pow_mul_eq_pow hp h
-
-/-- Absolute weak normality is local for principal-open finite covers of commutative rings. -/
-@[stacks 0EUM, instance]
-theorem ringPropertyIsLocal :
-    RingPropertyIsLocal (fun A : CommRingCat.{u} ↦ AbsolutelyWeaklyNormalRing A) := sorry
 
 /-- Absolute weak normality of commutative rings is preserved under ring isomorphisms. -/
 instance isClosedUnderIsomorphisms :

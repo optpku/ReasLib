@@ -25,18 +25,4 @@ universe u v
 
 namespace StrictHenselianLocalRing
 
-/-- Lemma 10.153.12: base change along a local map of strictly henselian local
-rings bijects the coordinate zero loci of an etale polynomial presentation. -/
-@[stacks 04GX "etale coordinate zero-locus bijection"]
-theorem bijOn_zeroLocus_of_etale
-    {R : Type u} {S : Type v} [CommRing R] [CommRing S]
-    [StrictHenselianLocalRing R] [StrictHenselianLocalRing S]
-    (φ : R →+* S) [IsLocalHom φ] {n : ℕ}
-    (P : Fin n → MvPolynomial (Fin n) R)
-    [Algebra.Etale R (MvPolynomial (Fin n) R ⧸ Ideal.span (Set.range P))] :
-    Set.BijOn
-      (fun r ↦ φ ∘ r)
-      {r : Fin n → R | ∀ i, MvPolynomial.eval r (P i) = 0}
-      {s : Fin n → S | ∀ i, MvPolynomial.eval s (MvPolynomial.map φ (P i)) = 0} := sorry
-
 end StrictHenselianLocalRing

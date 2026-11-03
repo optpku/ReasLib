@@ -36,18 +36,4 @@ def HasResolutionProperty (R : Sheaf J RingCat.{w}) : Prop :=
   ∀ (F : SheafOfModules.{w} R) [F.IsQuasicoherent] [F.IsFiniteType],
     ∃ (E : SheafOfModules.{w} R) (_ : E.IsFiniteLocallyFree) (q : E ⟶ F), Epi q
 
-/-- The resolution property is characterized by finite locally free epimorphic presentations
-of finite-type quasi-coherent sheaves of modules. -/
-theorem hasResolutionProperty_iff (R : Sheaf J RingCat.{w}) :
-    HasResolutionProperty R ↔
-      ∀ (F : SheafOfModules.{w} R) [F.IsQuasicoherent] [F.IsFiniteType],
-        ∃ (E : SheafOfModules.{w} R) (_ : E.IsFiniteLocallyFree) (q : E ⟶ F), Epi q := sorry
-
-/-- A sheaf with the resolution property supplies a finite locally free epimorphic presentation
-of every finite-type quasi-coherent sheaf of modules. -/
-theorem HasResolutionProperty.existsQuotient {R : Sheaf J RingCat.{w}}
-    (hR : HasResolutionProperty R) (F : SheafOfModules.{w} R)
-    [F.IsQuasicoherent] [F.IsFiniteType] :
-    ∃ (E : SheafOfModules.{w} R) (_ : E.IsFiniteLocallyFree) (q : E ⟶ F), Epi q := sorry
-
 end SheafOfModules

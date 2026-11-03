@@ -35,10 +35,4 @@ variable (ℳ : ℤ → Submodule R M) [DirectSum.Decomposition ℳ]
 /- API design: the conclusion is stated on `gradedPieceClass_of_isNoetherian`, so finite type is
 derived inside the concrete data owner and is not repeated as a theorem hypothesis. -/
 
-/-- The K0-valued class function of a finite module over a Noetherian graded algebra is eventually
-quasi-polynomial. -/
-@[stacks 02CD "eventually quasi-polynomial Noetherian graded-piece class"]
-theorem gradedPieceClass_eventuallyQuasiPolynomial :
-    EventuallyQuasiPolynomial (gradedPieceClass_of_isNoetherian 𝒜 ℳ) := sorry
-
 end CategoryTheory.ModuleCat.K0

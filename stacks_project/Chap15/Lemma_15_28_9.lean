@@ -23,5 +23,4 @@ coordinates.
 
 /- Lemma 15.28.9: the cone of multiplication by `f * g` is homotopy equivalent to the cone of a
 map from the shifted `f`-cone to the `g`-cone. -/
-@[stacks 062A]
-#check @ChainComplex.homotopyCofiber.exists_homotopyEquiv_smul_mul
+

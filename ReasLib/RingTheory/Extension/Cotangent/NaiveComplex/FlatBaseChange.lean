@@ -53,12 +53,6 @@ noncomputable abbrev baseChanged (P : Extension.{max u (max v w)} R S) :
     ChainComplex (ModuleCat.{max u (max v w)} T) ℕ :=
   restrictScalars (P.baseChange (T := T)) T
 
-/-- Flat base change identifies the literal scalar extension of a presentation's naive
-cotangent complex with the naive cotangent complex of its base-changed presentation. -/
-@[stacks 00S4 "flat source base change"]
-theorem homotopyEquiv [Module.Flat R T] (P : Extension.{max u (max v w)} R S) :
-    Nonempty <| HomotopyEquiv (scalarExtension (T := T) P) (baseChanged (T := T) P) := sorry
-
 end Algebra.Extension.NaiveCotangent.FlatBaseChange
 
 namespace Algebra.NaiveCotangent.FlatBaseChange
@@ -78,13 +72,5 @@ noncomputable abbrev scalarExtension : ChainComplex (ModuleCat T) ℕ :=
 noncomputable abbrev canonical : ChainComplex (ModuleCat T) ℕ :=
   Extension.NaiveCotangent.restrictScalars
     (Algebra.Generators.self T (T ⊗[R] S)).toExtension T
-
-/-- Flat source base change identifies the canonical naive cotangent complex after extension
-from `R` to `T` with the canonical complex of `T ⊗[R] S`. -/
-@[stacks 00S4 "flat base change"]
-theorem homotopyEquiv [Module.Flat R T] :
-    Nonempty <| HomotopyEquiv
-      (scalarExtension (R := R) (S := S) (T := T))
-      (canonical (R := R) (S := S) (T := T)) := sorry
 
 end Algebra.NaiveCotangent.FlatBaseChange

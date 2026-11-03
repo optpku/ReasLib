@@ -30,13 +30,4 @@ variable [Module.Finite (Λ[G]) P] [Module.Projective (Λ[G]) P]
 variable [Module.Finite Λ P] [Module.Projective Λ P]
 variable [IsRestrictionAlongInl Λ S P]
 
-/-- For a monoid-algebra module finite projective over the kernel-group algebra,
-the coefficient-ring trace of a monoid element is the cardinality of its
-kernel-group centralizer times the trace over that centralizer algebra. -/
-theorem traceNatural_smulEnd_eq_card_centralizer_smul_traceG (γ : Γ) :
-    (traceNatural (smulEnd γ : Module.End Λ P) : Λ♮) =
-      Nat.card (S.centralizer γ) •
-        traceG (smulEndZ S γ : Module.End (Λ[S.centralizer γ]) P) :=
-  sorry
-
 end LinearMap.FiniteProjective

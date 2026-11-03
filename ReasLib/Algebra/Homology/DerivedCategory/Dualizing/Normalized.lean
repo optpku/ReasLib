@@ -39,30 +39,6 @@ structure IsNormalizedDualizingComplex
 
 namespace IsNormalizedDualizingComplex
 
-/-- Construct a normalized dualizing complex from duality and residue-field normalization. -/
-def of
-    {K : DerivedCategory (ModuleCat.{u} A)}
-    {H : MonoidalClosed (DerivedCategory (ModuleCat.{u} A))}
-    (hdualizing : K.IsDualizingComplex H)
-    (hnormalized :
-      Nonempty
-        (((MonoidalClosed.ihomOf H
-          (ModuleCat.single0 (ModuleCat.of A (IsLocalRing.ResidueField A)))).obj K) ≅
-            ModuleCat.single0 (ModuleCat.of A (IsLocalRing.ResidueField A)))) :
-    K.IsNormalizedDualizingComplex H := sorry
-
 end IsNormalizedDualizingComplex
-
-/-- A complex is normalized dualizing exactly when it is dualizing and its derived internal Hom
-from the residue field is the residue field concentrated in degree zero. -/
-theorem isNormalizedDualizingComplex_iff
-    (K : DerivedCategory (ModuleCat.{u} A))
-    (H : MonoidalClosed (DerivedCategory (ModuleCat.{u} A))) :
-    K.IsNormalizedDualizingComplex H ↔
-      K.IsDualizingComplex H ∧
-        Nonempty
-          (((MonoidalClosed.ihomOf H
-            (ModuleCat.single0 (ModuleCat.of A (IsLocalRing.ResidueField A)))).obj K) ≅
-              ModuleCat.single0 (ModuleCat.of A (IsLocalRing.ResidueField A))) := sorry
 
 end CategoryTheory.DerivedCategory

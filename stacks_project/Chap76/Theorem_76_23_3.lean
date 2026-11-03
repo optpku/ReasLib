@@ -27,17 +27,4 @@ fibre of Y over z;
 Moreover, the set of points where (1) and (2) hold is open in Supp(F).
 Finite presentation supplies quasi-coherence, and membership in moduleSupport expresses
 nonvanishing of the geometric stalk. -/
-@[stacks 05X0] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.flatOverAt_and_fiber_iff_of_finitePresentation :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (h : Y ⟶ Z),
-      [LocallyOfFinitePresentation (f ≫ h)] → [LocallyOfFiniteType h] →
-      ∀ (F : X.Modules), [F.IsFinitePresentation] → ∀ (x : Points X),
-      x ∈ moduleSupport F →
-      ((flatOverAt F (f ≫ h) x ∧ flatOnFiberAt_field F f h x) ↔
-        (FlatAt h (Points.map f x) ∧ flatOverAt F f x)))
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.isOpen_flatnessByFibersLocus :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (h : Y ⟶ Z),
-    [LocallyOfFinitePresentation (f ≫ h)] → [LocallyOfFiniteType h] →
-    ∀ (F : X.Modules), [F.IsFinitePresentation] →
-    IsOpen ((Subtype.val : moduleSupport F → Points X) ⁻¹' flatnessByFibersLocus F f h))

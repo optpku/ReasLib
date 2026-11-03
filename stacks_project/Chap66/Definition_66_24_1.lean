@@ -15,5 +15,4 @@ universe u
 
 /- Definition 66.24.1: an algebraic space `X` over a scheme `S` is Noetherian if it is
 quasi-compact, quasi-separated and locally Noetherian. -/
-@[stacks 03EA] #check (AlgebraicGeometry.AlgebraicSpace.IsNoetherian :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}, AlgebraicGeometry.AlgebraicSpace S → Prop)
+

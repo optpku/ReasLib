@@ -18,8 +18,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- Every syntomic morphism of schemes is a Gorenstein morphism. -/
-instance instGorensteinOfSyntomic {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Syntomic f] : Gorenstein f := sorry
-
 end AlgebraicGeometry

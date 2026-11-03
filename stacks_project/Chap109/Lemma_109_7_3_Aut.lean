@@ -20,14 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.asFiber :
-  ∀ {S : Scheme.{u}} (P : Obj S), (p S).Fiber (base P))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.autFunctor :
-  ∀ {S : Scheme.{u}} (P : Obj S), (Over (base P).left)ᵒᵖ ⥤ Type (u + 1))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.autFunctor_isRepresentable :
-  ∀ {S : Scheme.{u}} (P : Obj S),
-    ∃ G : AlgebraicSpace (base P).left, IsRepresentedBy P G)
-
 end AlgebraicGeometry.AlgebraicSpace.Spaces.Curves

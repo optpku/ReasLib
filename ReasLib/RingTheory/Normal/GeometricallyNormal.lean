@@ -39,19 +39,6 @@ attribute [instance] IsGeometricallyNormal.isNormalRing_baseChange
 
 namespace IsGeometricallyNormal
 
-/-- Geometric normality is equivalent to normality after every field-extension tensor base
-change. -/
-@[stacks 0380]
-theorem iff_forall_isNormalRing_tensorProduct
-    {k : Type u} {R : Type v} [Field k] [CommRing R] [Algebra k R] :
-    IsGeometricallyNormal k R ↔
-      ∀ (K : Type (max u v)) [Field K] [Algebra k K], IsNormalRing (K ⊗[k] R) := sorry
-
 end IsGeometricallyNormal
-
-/-- The ground field is geometrically normal over itself. -/
-@[stacks 0380]
-instance instIsGeometricallyNormalSelf (k : Type u) [Field k] :
-    IsGeometricallyNormal k k := sorry
 
 end Algebra

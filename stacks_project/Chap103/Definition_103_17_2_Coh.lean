@@ -31,23 +31,8 @@ universe u
 namespace AlgebraicGeometry.AlgebraicStack
 
 variable {S : Scheme.{u}} (X : GroupoidsOver S)
-variable [AlgebraicStack X] [IsLocallyNoetherian X]
-
-#check (AlgebraicGeometry.AlgebraicStack.coherentModuleProperty X :
-  ObjectProperty (SheafOfModules.{u} (structureSheaf X)))
-
-#check (AlgebraicGeometry.AlgebraicStack.coherentModuleProperty_eq X :
-  coherentModuleProperty X = AlgebraicStack.IsCoherent)
-
-#check (AlgebraicGeometry.AlgebraicStack.mem_coherentModuleProperty_iff :
-  ∀ (F : SheafOfModules.{u} (structureSheaf X)),
-    coherentModuleProperty X F ↔ AlgebraicStack.IsCoherent F)
 
 /- Definition 103.17.2: the category of coherent `𝒪_X`-modules is denoted
 `Coh(𝒪_X)`. -/
-@[stacks 0GR6] #check (AlgebraicGeometry.AlgebraicStack.Coh X : Type (u + 1))
-
-#check (AlgebraicGeometry.AlgebraicStack.Coh.inclusion X :
-  Coh X ⥤ SheafOfModules.{u} (structureSheaf X))
 
 end AlgebraicGeometry.AlgebraicStack

@@ -39,10 +39,6 @@ projection-specific wrapper and lets downstream arguments reuse it for other fin
 
 /- Lemma 4.22.12 (2): a diagram `M : J ⥤ C` is essentially constant if and only if its
 pullback along the projection `Prod.snd I J : I × J ⥤ J` is essentially constant. -/
-@[stacks 0A2C "essential constancy under the second projection"] #check
-  (IsFiltered.IsEssentiallyConstant.iff_comp_final (Prod.snd I J) M :
-    IsFiltered.IsEssentiallyConstant M ↔
-      IsFiltered.IsEssentiallyConstant (Prod.snd I J ⋙ M))
 
 end
 

@@ -28,10 +28,4 @@ namespace IsN2Ring
 
 variable {R : Type u}
 
-/-- Lemma 10.161.17, tag `032Q`: a one-variable formal power-series ring over a
-Noetherian `N-2` domain is `N-2`. -/
-@[stacks 032Q]
-theorem powerSeries [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsN2Ring R] :
-    IsN2Ring R⟦X⟧ := sorry
-
 end IsN2Ring

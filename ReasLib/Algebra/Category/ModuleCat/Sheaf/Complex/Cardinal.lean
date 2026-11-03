@@ -67,13 +67,6 @@ def derivedObjectCardinal (K : DerivedCategory (SheafOfModules.{z} R)) :
     ∃ (F : _root_.CochainComplex (SheafOfModules.{z} R) ℤ)
       (_ : DerivedCategory.Q.obj F ≅ K), representativeSectionsCardinal R F ≤ kappa}
 
-/-- Every chosen representative bounds the least section-cardinality from above. -/
-theorem derivedObjectCardinal_le_of_representation
-    {K : DerivedCategory (SheafOfModules.{z} R)}
-    (F : _root_.CochainComplex (SheafOfModules.{z} R) ℤ)
-    (e : DerivedCategory.Q.obj F ≅ K) :
-    derivedObjectCardinal R K ≤ representativeSectionsCardinal R F := sorry
-
 end Derived
 
 end SheafOfModules.CochainComplex

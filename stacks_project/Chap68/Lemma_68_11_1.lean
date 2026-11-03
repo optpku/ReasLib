@@ -22,12 +22,6 @@ open AlgebraicGeometry.AlgebraicSpace
 The assignment sending a monomorphism `Spec(k) ⟶ X`, with `k` a field, to its
 class in `|X|` is always injective on isomorphism classes: monomorphic
 representatives of the same point are uniquely isomorphic. -/
-@[stacks 03K4] #check
-  (AlgebraicGeometry.AlgebraicSpace.FieldValuedPoint.unique_iso_of_mono :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {p q : FieldValuedPoint X}
-      [Mono p.hom] [Mono q.hom],
-      Points.mk p = Points.mk q →
-        Nonempty (p ≅ q) ∧ Subsingleton (p ≅ q))
 
 /- Lemma 68.11.1 (2): let `S` be a scheme. Let `X` be a decent algebraic space
 over `S`. Every point of `|X|` arises from a monomorphism `Spec(k) ⟶ X` with

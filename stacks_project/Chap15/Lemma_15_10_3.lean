@@ -21,5 +21,4 @@ The Zariski-pair bijectivity theorem is owned by ReasLib.
 
 /- Lemma 15.10.3: a flat integral finitely presented algebra over a Zariski pair is determined by
 its reduction modulo the distinguished ideal. -/
-@[stacks 0ELZ "Lemma 15.10.3"]
-#check @Algebra.bijective_algebraMap_of_zariskiPair
+

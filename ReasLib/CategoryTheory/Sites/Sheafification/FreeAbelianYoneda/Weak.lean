@@ -55,26 +55,4 @@ noncomputable def homEquiv
   ((sheafificationAdjunction J AddCommGrpCat.{v}).homEquiv _ F).trans
     (CategoryTheory.FreeAbelianYoneda.homEquiv U F.1)
 
-/-- The weak-sheafification free-abelian-representable Hom/evaluation equivalence commutes with
-postcomposition in the target sheaf. -/
-theorem homEquiv_comp
-    (U : C) {F G : Sheaf J AddCommGrpCat.{v}}
-    (α : obj J U ⟶ F) (f : F ⟶ G) :
-    homEquiv J U G (α ≫ f) = f.hom.app (op U) (homEquiv J U F α) := sorry
-
-/-- The weak-sheafification free-abelian-representable Hom/evaluation equivalence commutes with
-restriction along a morphism of representing objects. -/
-theorem homEquiv_naturality
-    {U V : C} (f : U ⟶ V) (F : Sheaf J AddCommGrpCat.{v})
-    (α : obj J V ⟶ F) :
-    homEquiv J U F (map J f ≫ α) = F.obj.map f.op (homEquiv J V F α) := sorry
-
-/-- The inverse weak-sheafification free-abelian-representable Hom/evaluation equivalence is
-natural in the target sheaf. -/
-theorem homEquiv_symm_naturality
-    (U : C) {F G : Sheaf J AddCommGrpCat.{v}} (f : F ⟶ G)
-    (s : F.obj.obj (op U)) :
-    (homEquiv J U G).symm (f.hom.app (op U) s) =
-      (homEquiv J U F).symm s ≫ f := sorry
-
 end CategoryTheory.GrothendieckTopology.FreeAbelianYoneda

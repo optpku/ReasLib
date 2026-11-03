@@ -29,26 +29,4 @@ namespace CategoryTheory.GradedObject
 
 variable (β : Type) (C : Type u) [Category.{v} C] [Abelian C]
 
-/-- The total functor is left exact exactly when coproducts indexed by the grading type are exact. -/
-theorem leftExact_total_iff [HasCoproductsOfShape β C] :
-    leftExactFunctor (GradedObject β C) C (Sigma.functor β) ↔
-      HasExactColimitsOfShape (Discrete β) C := sorry
-
-/-- For a countably infinite grading type, left exactness of the total functor is equivalent to
-countable `AB4`. -/
-theorem leftExact_total_iff_countableAB4 [HasCountableCoproducts C] [Countable β] [Infinite β] :
-    leftExactFunctor (GradedObject β C) C (Sigma.functor β) ↔ CountableAB4 C := sorry
-
-/-- For a countably infinite grading type, exactness of the total functor is equivalent to
-countable `AB4`. -/
-@[stacks 0AMH]
-theorem exact_total_iff_countableAB4 [HasCountableCoproducts C] [Countable β] [Infinite β] :
-    exactFunctor (GradedObject β C) C (Sigma.functor β) ↔ CountableAB4 C := sorry
-
-/-- If countable coproducts are not exact, neither is the total functor for any countably infinite
-grading type. -/
-theorem not_exact_total_of_not_countableAB4 [HasCountableCoproducts C] [Countable β] [Infinite β]
-    (h : ¬ CountableAB4 C) :
-    ¬ exactFunctor (GradedObject β C) C (Sigma.functor β) := sorry
-
 end CategoryTheory.GradedObject

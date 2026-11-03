@@ -27,5 +27,4 @@ natural-to-integer action, and leaves K0/dimension comparison maps in ReasLib. -
 /- Example 10.58.9 (Tag 00K2): a finite graded module over the standard graded polynomial ring
 `MvPolynomial (Fin d) k` has a numerical-polynomial Hilbert function `n ↦ Module.finrank k (ℳ n)`.
 The recalled owner is generic in a finite variable type, with `Fin d` as this source instance. -/
-@[stacks 00K2]
-#check @MvPolynomial.finrank_isNumericalPolynomial
+

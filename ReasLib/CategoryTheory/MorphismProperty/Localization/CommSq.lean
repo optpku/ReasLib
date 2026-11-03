@@ -63,15 +63,6 @@ def fractionPair
 
 end CommSqLift
 
-/-- Every commutative square in a localization with a left calculus of fractions admits a
-left-fraction lift in the original category. -/
-@[stacks 05Q3]
-theorem existsCommSqLift
-    (f : X ⟶ Y) (f' : X' ⟶ Y')
-    (a : L.obj X ⟶ L.obj X') (b : L.obj Y ⟶ L.obj Y')
-    (hcomm : CommSq a (L.map f) (L.map f') b) :
-    Nonempty (CommSqLift L W f f' a b) := sorry
-
 end LeftFraction
 
 namespace RightFraction
@@ -112,15 +103,6 @@ def fractionPair
   (e.aFraction, e.bFraction)
 
 end CommSqLift
-
-/-- Every commutative square in a localization with a right calculus of fractions admits a
-right-fraction lift in the original category. -/
-@[stacks 05Q7]
-theorem existsCommSqLift
-    (f : X ⟶ Y) (f' : X' ⟶ Y')
-    (a : L.obj X ⟶ L.obj X') (b : L.obj Y ⟶ L.obj Y')
-    (hcomm : CommSq a (L.map f) (L.map f') b) :
-    Nonempty (CommSqLift L W f f' a b) := sorry
 
 end RightFraction
 

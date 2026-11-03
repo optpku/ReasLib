@@ -21,25 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The open complement `X \ {x}` of a closed point of a decent algebraic space. -/
-def closedPointComplement {S : Scheme.{u}} (X : AlgebraicSpace S) [IsDecent X]
-    {x : Points X} (hx : x ∈ closedPoints (Points X)) : AlgebraicSpace S :=
-  @closedImmersionComplement _ _ _ (X.fromSpecResidueField x)
-    (isClosedImmersion_fromSpecResidueField hx)
-
-/-- The open immersion `X \ {x} ⟶ X` of a closed point of a decent algebraic space. -/
-def closedPointComplementι {S : Scheme.{u}} (X : AlgebraicSpace S) [IsDecent X]
-    {x : Points X} (hx : x ∈ closedPoints (Points X)) :
-    closedPointComplement X hx ⟶ X :=
-  @closedImmersionComplementι _ _ _ (X.fromSpecResidueField x)
-    (isClosedImmersion_fromSpecResidueField hx)
-
-/-- The complement of a closed point is an open immersion into `X`. -/
-instance instIsOpenImmersion_closedPointComplementι {S : Scheme.{u}}
-    (X : AlgebraicSpace S) [IsDecent X] {x : Points X}
-    (hx : x ∈ closedPoints (Points X)) :
-    IsOpenImmersion (closedPointComplementι X hx) :=
-  @instIsOpenImmersion_closedImmersionComplementι _ _ _
-    (X.fromSpecResidueField x) (isClosedImmersion_fromSpecResidueField hx)
-
 end AlgebraicGeometry.AlgebraicSpace

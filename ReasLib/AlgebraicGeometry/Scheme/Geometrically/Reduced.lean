@@ -32,14 +32,6 @@ noncomputable section
 
 variable {k : Type u} [Field k]
 
-/-- For an affine scheme over a field, morphism-level geometric reducedness agrees
-with geometric reducedness of its coordinate ring over the field. -/
-@[stacks 030S]
-theorem geometricallyReduced_spec_iff_isGeometricallyReduced
-    {S : Type u} [CommRing S] [Algebra k S] :
-    GeometricallyReduced (Spec.map (CommRingCat.ofHom (algebraMap k S))) ↔
-      Algebra.IsGeometricallyReduced k S := sorry
-
 variable (X : Over (Spec (CommRingCat.of k)))
 
 /-- A scheme `X` over `k` is geometrically reduced at `x` when the local ring at
@@ -120,31 +112,7 @@ theorem geometricallyReduced_iff_forall_isReduced_fieldExtensionBaseChange :
     AlgebraicGeometry.geometricallyReduced_iff,
     geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms]
 
-/-- Geometric reducedness at `x` agrees with geometric reducedness of the local
-ring `𝒪_{X,x}` over the base field. -/
-@[stacks 035W]
-theorem geometricallyReducedAt_iff_isGeometricallyReduced
-    (x : X.left) :
-    geometricallyReducedAt X x ↔
-      Algebra.IsGeometricallyReduced k (X.left.presheaf.stalk x) := sorry
-
 variable [PerfectField k]
-
-/-- Over a perfect field, a reduced local ring gives geometric reducedness at the
-corresponding point. -/
-@[stacks 020I]
-theorem geometricallyReducedAt_of_isReduced_stalk_of_perfectField
-    (x : X.left) [_root_.IsReduced (X.left.presheaf.stalk x)] :
-    geometricallyReducedAt X x := sorry
-
-/-- Over a perfect field, a reduced scheme is geometrically reduced over the base
-field. -/
-@[stacks 020I]
-theorem geometricallyReduced_of_isReduced_of_perfectField
-    (X : Over (Spec (CommRingCat.of k))) [IsReduced X.left] :
-    geometricallyReduced X := by
-  intro x
-  exact geometricallyReducedAt_of_isReduced_stalk_of_perfectField X x
 
 end
 

@@ -33,23 +33,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Hom
 
-/-- Flat pullback of relative dimension `r` commutes with first Chern intersection
-by an invertible module, sending a cycle of degree `k + 1` to a Chow class of
-degree `k + r`. -/
-theorem flatPullback_firstChernClassCap {S : Scheme.{u}}
-    {B X Y : AlgebraicSpace S}
-    [UniversallyCatenary B] [IsAbsolutelyQuasiSeparated B]
-    (pY : Y ⟶ B) [QuasiSeparated pY] [LocallyOfFiniteType pY]
-    (pX : X ⟶ B) [QuasiSeparated pX] [LocallyOfFiniteType pX]
-    (δ : Points B → ℤ) [IsDimensionFunction δ]
-    (f : X ⟶ Y) (r : ℕ) [Flat f] [RelativeDimension f r]
-    (hf : f ≫ pY = pX) (L : Y.Modules) [isInvertibleObject L]
-    (k : ℤ) (α : cycleGroup pY δ (k + 1)) :
-    AlgebraicGeometry.AlgebraicSpace.ChowGroup.flatPullback pY pX δ f r hf k
-        (firstChernClassCap pY δ L k α) =
-      firstChernClassCap pX δ ((Modules.pullback f).obj L) (k + (r : ℤ))
-        (add_right_comm k 1 (r : ℤ) ▸
-          flatPullbackHom pY pX δ f r hf (k + 1) α) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Hom

@@ -20,11 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.Isom
 
-/-- The structure morphism of the isomorphism algebraic space of two fibre
-objects of an algebraic stack is locally of finite type. -/
-instance locallyOfFiniteType_isomOverHom {S : Scheme.{u}} {X : GroupoidsOver S}
-    [AlgebraicStack X] {T : Over S} (x y : X.p.Fiber T) :
-    AlgebraicSpace.LocallyOfFiniteType (isomOverHom x y) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.Isom

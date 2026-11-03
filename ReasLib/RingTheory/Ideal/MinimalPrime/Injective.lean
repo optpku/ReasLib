@@ -15,11 +15,4 @@ universe u
 
 namespace minimalPrimes
 
-/-- The localization of a reduced commutative ring at a bundled minimal prime is
-injective as a module over the original ring. -/
-@[stacks 08XT]
-instance injective_localizationAtPrime
-    {R : Type u} [CommRing R] [IsReduced R] (p : minimalPrimes R) :
-    Module.Injective R (Localization.AtPrime p.1) := sorry
-
 end minimalPrimes

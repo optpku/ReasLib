@@ -38,7 +38,4 @@ abbrev functor (hZ : IsClosed Z) : X.Sheaf AddCommGrpCat.{u} ⥤ AddCommGrpCat.{
     Sheaf.pushforward AddCommGrpCat.{u} (TopCat.subsetInclusion Z) ⋙
     CategoryTheory.Sheaf.Γ (Opens.grothendieckTopology X) AddCommGrpCat.{u}
 
-/-- Global sections with support form an additive functor for the canonical abelian structures. -/
-instance functor_additive (hZ : IsClosed Z) : (functor hZ).Additive := sorry
-
 end TopCat.Sheaf.ClosedSubset.GlobalSectionsWithSupport

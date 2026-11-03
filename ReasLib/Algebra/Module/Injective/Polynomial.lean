@@ -17,18 +17,3 @@ open CategoryTheory
 
 universe u v
 
-/-- The polynomial extension of an injective module over a Noetherian commutative ring has
-injective dimension at most one. -/
-theorem Module.Injective.polynomialExtension_injectiveDimension_le_one
-    (A : Type u) [CommRing A] [IsNoetherianRing A]
-    (E : Type v) [AddCommGroup E] [Module A E] [Module.Injective A E] :
-    CategoryTheory.injectiveDimension
-      (ModuleCat.of (Polynomial A) (PolynomialModule A E)) ≤ 1 := sorry
-
-/-- The polynomial extension of an injective module over a Noetherian commutative ring has
-finite injective dimension. -/
-theorem Module.Injective.polynomialExtension_hasFiniteInjectiveDimension
-    (A : Type u) [CommRing A] [IsNoetherianRing A]
-    (E : Type v) [AddCommGroup E] [Module A E] [Module.Injective A E] :
-    CategoryTheory.injectiveDimension
-      (ModuleCat.of (Polynomial A) (PolynomialModule A E)) ≠ ⊤ := sorry

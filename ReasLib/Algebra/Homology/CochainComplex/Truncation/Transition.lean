@@ -40,12 +40,6 @@ noncomputable def truncLEMapOfLE (K : CochainComplex 𝒜 ℤ) {a b : ℤ} (hab 
     (K.truncLE a).isStrictlyLE_of_le a b hab
   inv ((K.truncLE a).ιTruncLE b) ≫ CochainComplex.truncLEMap (K.ιTruncLE a) b
 
-/-- The canonical upper-truncation transition followed by the target inclusion is the source
-inclusion. -/
-@[stacks 06XX]
-theorem truncLEMapOfLE_comp_ιTruncLE (K : CochainComplex 𝒜 ℤ) {a b : ℤ} (hab : a ≤ b) :
-    truncLEMapOfLE K hab ≫ K.ιTruncLE b = K.ιTruncLE a := sorry
-
 /-- Stacks 070F: the canonical map from `K.truncGE a` to `K.truncGE b` induced by
 an inequality `a ≤ b`. -/
 @[stacks 070F]
@@ -55,11 +49,5 @@ noncomputable def truncGEMapOfLE (K : CochainComplex 𝒜 ℤ) {a b : ℤ} (hab 
   letI : (K.truncGE b).IsStrictlyGE a :=
     (K.truncGE b).isStrictlyGE_of_ge a b hab
   CochainComplex.truncGEMap (K.πTruncGE b) a ≫ inv ((K.truncGE b).πTruncGE a)
-
-/-- Precomposing the lower-truncation transition with the source projection gives the target
-projection. -/
-@[stacks 070F]
-theorem πTruncGE_comp_truncGEMapOfLE (K : CochainComplex 𝒜 ℤ) {a b : ℤ} (hab : a ≤ b) :
-    K.πTruncGE a ≫ truncGEMapOfLE K hab = K.πTruncGE b := sorry
 
 end CochainComplex

@@ -39,14 +39,6 @@ spaces. Given mixed-scalar extensions `0 ⟶ 𝒦 ⟶ ℱ' ⟶ ℱ ⟶ 0` and `0
 91.4.0.1 and maps `φ : ℱ ⟶ 𝒢` and `ψ : 𝒦 ⟶ ℒ`, any compatible `φ' : ℱ' ⟶ 𝒢'` makes the
 infinitesimal comparison square commute.
 -/
-@[stacks 08L5] #check
-  (AlgebraicGeometry.RingedSpace.Hom.ModuleExtension.infinitesimalMap_commSq :
-    ∀ {X X' : RingedSpace.{u}} {i : X ⟶ X'} [IsFirstOrderThickening i]
-      (E E' : ModuleExtension i)
-      (ψ : E.kernel ⟶ E'.kernel) (φ : E.cokernel ⟶ E'.cokernel)
-      (φ' : CompatibleMap E E' ψ φ),
-      CommSq E.infinitesimalMap_restrict (tensorHom (𝟙 (idealModule i)) φ) ψ
-        E'.infinitesimalMap_restrict)
 
 /-
 Lemma 91.4.1 (2) Let `i : (X, 𝒪_X) ⟶ (X', 𝒪_{X'})` be a first-order thickening of ringed
@@ -54,13 +46,6 @@ spaces. Given mixed-scalar extensions as in 91.4.0.1 and maps `φ : ℱ ⟶ 𝒢
 the compatible middle maps form, when nonempty, a principal homogeneous space under
 `Hom_{𝒪_X}(ℱ, ℒ)`.
 -/
-@[stacks 08L5] #check
-  (AlgebraicGeometry.RingedSpace.Hom.ModuleExtension.compatibleMap_principalHomogeneous :
-    ∀ {X X' : RingedSpace.{u}} {i : X ⟶ X'} [IsFirstOrderThickening i]
-      (E E' : ModuleExtension i)
-      (ψ : E.kernel ⟶ E'.kernel) (φ : E.cokernel ⟶ E'.cokernel)
-      (φ' φ'' : CompatibleMap E E' ψ φ),
-      ∃! α : E.cokernel ⟶ E'.kernel, perturb α φ' = φ'')
 
 end ModuleExtension
 end AlgebraicGeometry.RingedSpace.Hom

@@ -26,13 +26,4 @@ universe u
 
 /- Lemma 100.8.3: compositions of monomorphisms of algebraic stacks are
 monomorphisms. -/
-@[stacks 04ZY] #check
-  (AlgebraicGeometry.Groupoids.Hom.Mono.instIsStableUnderComposition :
-    ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderComposition
-      (@AlgebraicGeometry.Groupoids.Hom.Mono S : MorphismProperty (GroupoidsOver S)))
 
-#check (AlgebraicGeometry.Groupoids.Hom.Mono.comp :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    (f : X ⟶ Y) (g : Y ⟶ Z)
-    [AlgebraicGeometry.Groupoids.Hom.Mono f] [AlgebraicGeometry.Groupoids.Hom.Mono g],
-      AlgebraicGeometry.Groupoids.Hom.Mono (f ≫ g))

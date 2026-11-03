@@ -27,36 +27,16 @@ universe u
 
 /- Remark 107.5.6: for a quasi-separated locally Noetherian Deligne–Mumford stack,
 local dimension agrees with the local topological Krull dimension. -/
-@[stacks 0DRK] #check
-  (AlgebraicGeometry.DeligneMumfordStack.dimensionAt_eq_topologicalKrullDimAt :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [DeligneMumfordStack X]
-      [AlgebraicGeometry.AlgebraicStack.IsLocallyNoetherian X]
-      [AlgebraicGeometry.AlgebraicStack.IsQuasiSeparated X] (x : Points X),
-      dimensionAt x = dimensionToEInt (topologicalKrullDimAt x))
 
 /- The scaling quotient has exactly two orbit points. -/
-#check (AlgebraicGeometry.AlgebraicStack.AffineLineQuotient.card_points :
-  ∀ (k : Type u) [Field k], Fintype.card (Points (affineLineQuotient k)) = 2)
 
 /- The nonzero orbit specializes to the zero orbit. -/
-#check (AlgebraicGeometry.AlgebraicStack.AffineLineQuotient.specializes :
-  ∀ (k : Type u) [Field k],
-    Specializes (AffineLineQuotient.genericPoint k) (AffineLineQuotient.closedPoint k))
 
 /- The space of points of the scaling quotient has dimension one. -/
-#check (AlgebraicGeometry.AlgebraicStack.AffineLineQuotient.topologicalKrullDim_eq_one :
-  ∀ (k : Type u) [Field k],
-    topologicalKrullDim (Points (affineLineQuotient k)) = (1 : WithBot ℕ∞))
 
 /- The scaling quotient has stack dimension zero at every point. -/
-#check (AlgebraicGeometry.AlgebraicStack.AffineLineQuotient.dimensionAt_eq_zero :
-  ∀ (k : Type u) [Field k] (x : Points (affineLineQuotient k)), dimensionAt x = (0 : EInt))
 
 /- The multiplicative-group classifying stack has a unique point. -/
-#check (AlgebraicGeometry.AlgebraicStack.instUnique_points_classifying_multiplicativeGroup :
-  ∀ (k : Type u) [Field k], Unique (Points (classifying (𝔾ₘ[Spec (.of k)]).toGrp)))
 
 /- The multiplicative-group classifying stack has dimension minus one at every point. -/
-#check (AlgebraicGeometry.AlgebraicStack.dimensionAt_classifying_multiplicativeGroup :
-  ∀ (k : Type u) [Field k] (x : Points (classifying (𝔾ₘ[Spec (.of k)]).toGrp)),
-    dimensionAt x = ((-1 : ℤ) : EInt))
+

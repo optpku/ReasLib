@@ -24,10 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- A locally finite-type, locally quasi-finite scheme morphism with an everywhere
-strictly positive integer-valued weighting is universally open. -/
-theorem IsWeighting.universallyOpen {X Y : Scheme.{u}} {f : X ⟶ Y}
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] {w : X → ℤ}
-    (hw : f.IsWeighting w) (h_pos : ∀ x : X, 0 < w x) : UniversallyOpen f := sorry
-
 end AlgebraicGeometry.Scheme.Hom

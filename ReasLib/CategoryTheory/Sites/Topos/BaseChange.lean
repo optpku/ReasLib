@@ -55,36 +55,4 @@ noncomputable def baseChange
     f.pushforward ⋙ l⁻¹ ⟶ k⁻¹ ⋙ f'.pushforward :=
   (mateEquiv f.adjunction f'.adjunction square).natTrans
 
-/-- The base-change map of two vertically pasted squares is the appropriately associated
-composite of their base-change maps. -/
-@[stacks 0F6X]
-theorem baseChange_vcomp
-    (k : MorphismOfTopoiIn JB JB') (l : MorphismOfTopoiIn JC JC')
-    (m : MorphismOfTopoiIn JD JD')
-    (g' : MorphismOfTopoiIn JD' JC') (g : MorphismOfTopoiIn JD JC)
-    (f' : MorphismOfTopoiIn JC' JB') (f : MorphismOfTopoiIn JC JB)
-    (upper : TwoSquare (l⁻¹) (f⁻¹) (f'⁻¹) (k⁻¹))
-    (lower : TwoSquare (m⁻¹) (g⁻¹) (g'⁻¹) (l⁻¹)) :
-    (Functor.associator (f.pushforward) (g.pushforward) (m⁻¹)).hom ≫
-        Functor.whiskerLeft (f.pushforward) (baseChange l g' g m lower) ≫
-          (Functor.associator (f.pushforward) (l⁻¹) (g'.pushforward)).inv ≫
-            Functor.whiskerRight (baseChange k f' f l upper) (g'.pushforward) ≫
-              (Functor.associator (k⁻¹) (f'.pushforward) (g'.pushforward)).hom =
-      baseChange k (g'.comp f') (g.comp f) m (lower ≫ᵥ upper) := sorry
-
-/-- Base-change maps are compatible with horizontal pasting of squares. -/
-theorem baseChange_hcomp
-    (g' : MorphismOfTopoiIn JC' JC'') (g : MorphismOfTopoiIn JC JC')
-    (f'' : MorphismOfTopoiIn JD'' JC'')
-    (f' : MorphismOfTopoiIn JD' JC') (f : MorphismOfTopoiIn JD JC)
-    (h' : MorphismOfTopoiIn JD' JD'') (h : MorphismOfTopoiIn JD JD')
-    (left : TwoSquare (h'⁻¹) (f'⁻¹) (f''⁻¹) (g'⁻¹))
-    (right : TwoSquare (h⁻¹) (f⁻¹) (f'⁻¹) (g⁻¹)) :
-    (Functor.associator (f.pushforward) (h⁻¹) (h'⁻¹)).inv ≫
-        Functor.whiskerRight (baseChange g f' f h right) (h'⁻¹) ≫
-          (Functor.associator (g⁻¹) (f'.pushforward) (h'⁻¹)).hom ≫
-            Functor.whiskerLeft (g⁻¹) (baseChange g' f'' f' h' left) ≫
-              (Functor.associator (g⁻¹) (g'⁻¹) (f''.pushforward)).inv =
-      baseChange (g.comp g') f'' f (h.comp h') (right ≫ₕ left) := sorry
-
 end CategoryTheory.MorphismOfTopoiIn

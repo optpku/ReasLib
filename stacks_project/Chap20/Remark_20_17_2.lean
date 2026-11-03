@@ -19,16 +19,4 @@ boundedness assumptions, the derived base-change map has source `R(f)_* ⋙ L(g)
 
 namespace AlgebraicGeometry.RingedSpace.Hom.DerivedBaseChange
 
-#check @source
-#check @target
-#check @pullbackIsoOfCompIso
-#check @map
-#check @app
-#check @IsMapAt
-#check @map_isMapAt
-#check @IsMapAt.eq_app
-#check @IsMap
-#check @map_isMap
-#check @IsMap.eq_map
-
 end AlgebraicGeometry.RingedSpace.Hom.DerivedBaseChange

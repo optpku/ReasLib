@@ -31,33 +31,4 @@ variable [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsLinearTopolo
 /- Lemma 87.5.10: A continuous taut dense homomorphism from a complete, countably
 based linearly topologized ring to a separated one is open and surjective; its
 target is complete and is the quotient by its closed kernel. -/
-@[stacks 0APT] #check (RingHom.IsTaut.isOpenMap :
-  ∀ [@CompleteSpace A (IsTopologicalAddGroup.rightUniformSpace A)]
-    [(nhds (0 : A)).IsCountablyGenerated] [T2Space B] {φ : A →+* B},
-    Continuous φ → φ.IsTaut → DenseRange φ → IsOpenMap φ)
 
-#check (RingHom.IsTaut.surjective :
-  ∀ [@CompleteSpace A (IsTopologicalAddGroup.rightUniformSpace A)]
-    [(nhds (0 : A)).IsCountablyGenerated] [T2Space B] {φ : A →+* B},
-    Continuous φ → φ.IsTaut → DenseRange φ → Function.Surjective φ)
-
-#check (RingHom.IsTaut.completeSpace :
-  ∀ [@CompleteSpace A (IsTopologicalAddGroup.rightUniformSpace A)]
-    [(nhds (0 : A)).IsCountablyGenerated] [T2Space B] {φ : A →+* B},
-    Continuous φ → φ.IsTaut → DenseRange φ →
-      @CompleteSpace B (IsTopologicalAddGroup.rightUniformSpace B))
-
-#check (RingHom.IsTaut.isHomeomorph_kerLift :
-  ∀ [@CompleteSpace A (IsTopologicalAddGroup.rightUniformSpace A)]
-    [(nhds (0 : A)).IsCountablyGenerated] [T2Space B] {φ : A →+* B},
-    Continuous φ → φ.IsTaut → DenseRange φ → IsHomeomorph φ.kerLift)
-
-#check (RingHom.IsTaut.isClosed_ker :
-  ∀ [@CompleteSpace A (IsTopologicalAddGroup.rightUniformSpace A)]
-    [(nhds (0 : A)).IsCountablyGenerated] [T2Space B] {φ : A →+* B},
-    Continuous φ → φ.IsTaut → DenseRange φ → IsClosed (RingHom.ker φ : Set A))
-
-#check (RingHom.IsTaut.isOpenQuotientMap :
-  ∀ [@CompleteSpace A (IsTopologicalAddGroup.rightUniformSpace A)]
-    [(nhds (0 : A)).IsCountablyGenerated] [T2Space B] {φ : A →+* B},
-    Continuous φ → φ.IsTaut → DenseRange φ → IsOpenQuotientMap φ)

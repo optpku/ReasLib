@@ -21,9 +21,6 @@ predicate are owned by the parameter-system leaf.
 -/
 
 /- Lemma 15.126.9: complete the head to a parameter system stable under high-order perturbations. -/
-@[stacks 0BWY "Lemma 15.126.9, stable parameter completion"]
-#check @IsLocalRing.IsSystemOfParameters.exists_cons_stable
 
 #check @IsLocalRing.IsSystemOfParameters.StableUnderHeadPerturbation
-#check @IsLocalRing.IsSystemOfParameters.StableUnderHeadPerturbation.isSystemOfParameters
-#check @IsLocalRing.IsSystemOfParameters.StableUnderHeadPerturbation.length_eq
+

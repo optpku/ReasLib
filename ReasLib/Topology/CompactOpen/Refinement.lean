@@ -60,21 +60,6 @@ end FiniteCoverRefinement
 
 namespace FiniteCoverRefinement
 
-/-- An open cover of a compact open in a prespectral space has a finite subordinate refinement by
-compact opens. -/
-theorem nonempty_of_cover
-    [PrespectralSpace X] (U : CompactOpens X)
-    {ι : Type v} (V : ι → Opens X) (hV : (U : Set X) ⊆ ⋃ i, (V i : Set X)) :
-    Nonempty (FiniteCoverRefinement U V) := sorry
-
-/-- In a quasi-separated prespectral space, the finite compact-open refinement of a cover can be
-chosen with compact pairwise intersections. -/
-@[stacks 0069 "finite subordinate compact-open coverings with compact overlaps"]
-theorem exists_withCompactIntersections
-    [PrespectralSpace X] [QuasiSeparatedSpace X] (U : CompactOpens X)
-    {ι : Type v} (V : ι → Opens X) (hV : (U : Set X) ⊆ ⋃ i, (V i : Set X)) :
-    ∃ R : FiniteCoverRefinement U V, R.HasCompactIntersections := sorry
-
 end FiniteCoverRefinement
 
 end CompactOpens

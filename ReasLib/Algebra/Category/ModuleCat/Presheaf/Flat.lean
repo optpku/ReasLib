@@ -52,17 +52,4 @@ theorem isFlatHom_iff {𝒪 𝒪' : Cᵒᵖ ⥤ CommRingCat.{max u v}} (α : �
       IsFlat ((PresheafOfModules.restrictScalars (presheafStructureMap α)).obj
         (PresheafOfModules.unit (ringPresheaf 𝒪'))) := Iff.rfl
 
-/-- The structure presheaf, regarded as a module over itself, is flat. -/
-@[instance]
-theorem unit_isFlat (𝒪 : Cᵒᵖ ⥤ CommRingCat.{max u v}) :
-    IsFlat (PresheafOfModules.unit (ringPresheaf 𝒪)) := sorry
-
-/-- Objectwise flat sections make a module presheaf flat. -/
-@[stacks 03ES]
-theorem isFlat_of_flat_obj
-    {𝒪 : Cᵒᵖ ⥤ CommRingCat.{max u v}}
-    (ℱ : PresheafOfModules (ringPresheaf 𝒪))
-    (hflat : ∀ U : C, Module.Flat (𝒪.obj (op U)) (ℱ.obj (op U))) :
-    IsFlat ℱ := sorry
-
 end PresheafOfModules

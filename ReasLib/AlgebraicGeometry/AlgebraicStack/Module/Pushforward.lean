@@ -22,14 +22,4 @@ namespace AlgebraicGeometry.AlgebraicStack
 
 variable {S : Scheme.{u}} {X Y : GroupoidsOver S}
 
-/-- Compatible sections of actual fppf type-valued sheaves along a morphism of
-algebraic stacks are small in the coefficient universe. -/
-instance hasSmallFppfTypeSections [AlgebraicStack X] [AlgebraicStack Y]
-    (f : X ⟶ Y) : HasSmallAssociatedTypeSections f StandardTopology.fppf := sorry
-
-/-- Direct image of fppf modules along a morphism of algebraic stacks is additive. -/
-instance instFppfModulePushforwardAdditive [AlgebraicStack X] [AlgebraicStack Y]
-    (f : X ⟶ Y) : (fppfModulePushforward f).Additive :=
-  fppfModulePushforward_additive f
-
 end AlgebraicGeometry.AlgebraicStack

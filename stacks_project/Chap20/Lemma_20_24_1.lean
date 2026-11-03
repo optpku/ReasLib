@@ -57,17 +57,5 @@ variable (𝒰 : ι → Opens X.carrier) (ℱ : ModX)
 -- degree-`p` term is the product over the pushed-forward restrictions from the tuple
 -- intersections. The displayed augmentation is the usual degree-zero Čech augmentation. The usual
 -- Čech-resolution argument for an open cover shows that this augmentation is a quasi-isomorphism.
-/-- Lemma 20.24.1: for a ringed space `X`, an open cover `𝒰`, and an `𝒪_X`-module `ℱ`, the
-canonical augmentation from `ℱ[0]` to the module-valued Čech complex with degree-`p` term
-`∏_{i₀,…,iₚ}(j_{i₀ … iₚ})_* ℱ_{i₀ … iₚ}` is a
-quasi-isomorphism. -/
-@[stacks 02FU]
-instance openCoverModuleCechAugmentation_quasiIso
-    [Fact (IsOpenCover 𝒰)] :
-    QuasiIso (openCoverModuleCechAugmentation 𝒰 ℱ) := sorry
-
-theorem openCoverModuleCechAugmentation_quasiIso_of_isOpenCover
-    (h𝒰 : IsOpenCover 𝒰) :
-    QuasiIso (openCoverModuleCechAugmentation 𝒰 ℱ) := sorry
 
 end AlgebraicGeometry.RingedSpace

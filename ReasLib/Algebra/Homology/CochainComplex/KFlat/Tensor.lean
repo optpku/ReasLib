@@ -41,14 +41,6 @@ variable [∀ X Y Z : GradedObject ℤ C,
 variable [∀ X Y Z : GradedObject ℤ C,
   GradedObject.HasGoodTensorTensor₂₃ X Y Z]
 
-/-- The totalized tensor product of two K-flat cochain complexes is K-flat. -/
-@[stacks 0795 "K-flat complexes are closed under tensor products",
-  stacks 079R "K-flat complexes are closed under tensor products",
-  stacks 07A2 "ringed-site K-flat complexes are closed under tensor products"]
-theorem tensor {K L : CochainComplex C ℤ}
-    (hK : K.IsKFlat) (hL : L.IsKFlat) :
-    (HomologicalComplex.tensorObj K L).IsKFlat := sorry
-
 end CochainComplex.IsKFlat
 
 end

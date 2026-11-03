@@ -27,37 +27,9 @@ namespace AlgebraicGeometry.AlgebraicStack
 
 namespace Separated
 
-/-- A monomorphism of algebraic stacks is separated. -/
-instance of_mono {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [Groupoids.Hom.Mono f] :
-    Separated f :=
-  sorry
-
-/-- An immersion of algebraic stacks is separated. -/
-instance of_immersion {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [Groupoids.Hom.Immersion f] :
-    Separated f :=
-  sorry
-
 end Separated
 
 namespace DM
-
-/-- A monomorphism of algebraic stacks is DM. -/
-instance of_mono {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [Groupoids.Hom.Mono f] :
-    DM f :=
-  sorry
-
-/-- An immersion of algebraic stacks is DM. -/
-instance of_immersion {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [Groupoids.Hom.Immersion f] :
-    DM f :=
-  sorry
 
 end DM
 

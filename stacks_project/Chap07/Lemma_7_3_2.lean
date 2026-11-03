@@ -19,6 +19,3 @@ Lemma 7.3.2 is the objectwise injective/surjective characterization of isomorphi
 set-valued presheaves.
 -/
 
-#check CategoryTheory.Presheaf.mono_iff_injective
-#check CategoryTheory.Presheaf.epi_iff_surjective
-@[stacks 00V7] #check CategoryTheory.Presheaf.isIso_iff_injective_and_surjective

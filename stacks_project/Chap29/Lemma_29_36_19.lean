@@ -18,7 +18,4 @@ universe u
 The composite formulation below is equivalent to the source's commutative-triangle
 formulation by rewriting `p` with `f ≫ q = p`.
 -/
-@[stacks 02K6] #check
-  (AlgebraicGeometry.Etale.of_comp_surjective :
-    ∀ {X Y S : Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S) [Surjective f],
-      Etale f → Etale (f ≫ q) → LocallyOfFinitePresentation q → Etale q)
+

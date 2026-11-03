@@ -72,14 +72,6 @@ def inverseImageIdIso (S : Scheme.{u}) :
     (Functor.sheafPushforwardContinuousId' (siteIdentityIso S) AddCommGrpCat.{u}
       S.smallEtaleTopology)
 
-/-- Termwise identity inverse image of a cochain complex has its canonical identity comparison. -/
-def inverseImageComplexIdIso (S : Scheme.{u}) :
-    ((smallEtalePullback (𝟙 S)).sheafPullback AddCommGrpCat.{u}
-      S.smallEtaleTopology S.smallEtaleTopology).mapHomologicalComplex (ComplexShape.up ℤ) ≅
-        𝟭 _ :=
-  NatIso.mapHomologicalComplex (inverseImageIdIso S) (ComplexShape.up ℤ) ≪≫
-    Functor.mapHomologicalComplexIdIso _ (ComplexShape.up ℤ)
-
 section IdentityLaw
 
 variable {S X : Scheme.{u}} (f : X ⟶ S)
@@ -102,15 +94,7 @@ variable [Functor.HasRightDerivedFunctor
   (HomologicalComplex.quasiIso (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})
     (ComplexShape.up ℤ))]
 
-/-- Base change for the identity square agrees with the canonical identity pullback maps. -/
-theorem baseChange_id
-    (K : CochainComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) ℤ) (p : ℤ) :
-    baseChange f f (𝟙 X) (𝟙 S) (by simp) K p ≫
-      map f ((inverseImageComplexIdIso X).hom.app K) p =
-        (inverseImageIdIso S).hom.app (value f K p) := sorry
-
 end IdentityLaw
-
 
 section Squares
 
@@ -157,19 +141,6 @@ variable [Functor.HasRightDerivedFunctor
         S'.smallEtaleTopology X'.smallEtaleTopology))
     (HomologicalComplex.quasiIso
       (Sheaf X'.smallEtaleTopology AddCommGrpCat.{u}) (up ℤ))]
-
-/-- Canonical complex base change is natural in the cochain complex. -/
-theorem baseChange_naturality
-    {K L : CochainComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) ℤ}
-    (φ : K ⟶ L) (p : ℤ) :
-    ((smallEtalePullback bottom).sheafPullback AddCommGrpCat.{u}
-      S.smallEtaleTopology S'.smallEtaleTopology).map (map vertical φ p) ≫
-        baseChange vertical vertical' top bottom comm L p =
-      baseChange vertical vertical' top bottom comm K p ≫
-        map vertical'
-          (((smallEtalePullback top).sheafPullback AddCommGrpCat.{u}
-            X.smallEtaleTopology X'.smallEtaleTopology).mapHomologicalComplex
-              (ComplexShape.up ℤ) |>.map φ) p := sorry
 
 end Squares
 
@@ -229,22 +200,6 @@ variable [Functor.HasRightDerivedFunctor
       S₂.smallEtaleTopology X₂.smallEtaleTopology))
   (HomologicalComplex.quasiIso (Sheaf X₂.smallEtaleTopology AddCommGrpCat.{u})
     (ComplexShape.up ℤ))]
-
-/-- Successive canonical base changes agree with base change for the pasted square. -/
-theorem baseChange_comp
-    (K : CochainComplex (Sheaf X₀.smallEtaleTopology AddCommGrpCat.{u}) ℤ) (p : ℤ) :
-    ((smallEtalePullback t).sheafPullback AddCommGrpCat.{u}
-      S₁.smallEtaleTopology S₂.smallEtaleTopology).map
-        (baseChange f₀ f₁ a s h₁ K p) ≫
-      baseChange f₁ f₂ b t h₂
-        (((smallEtalePullback a).sheafPullback AddCommGrpCat.{u}
-          X₀.smallEtaleTopology X₁.smallEtaleTopology).mapHomologicalComplex
-            (ComplexShape.up ℤ) |>.obj K) p ≫
-      map f₂ ((NatIso.mapHomologicalComplex (HigherDirectImage.inverseImageCompIso b a)
-        (ComplexShape.up ℤ)).hom.app K) p =
-    (HigherDirectImage.inverseImageCompIso t s).hom.app (value f₀ K p) ≫
-      baseChange f₀ f₂ (b ≫ a) (t ≫ s)
-        (by rw [Category.assoc, h₁, ← Category.assoc, h₂, Category.assoc]) K p := sorry
 
 end Squares
 

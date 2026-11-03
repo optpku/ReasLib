@@ -43,22 +43,6 @@ namespace FinitePresentationOver
 abbrev inclusion (T : Scheme.{u}) : FinitePresentationOver T ⥤ Over T :=
   (finitePresentationOverProperty T).ι
 
-/-- The structure morphism of an object of `FinitePresentationOver T` is of finite
-presentation. -/
-instance instFinitePresentationHom {T : Scheme.{u}} (X : FinitePresentationOver T) :
-    Scheme.Hom.FinitePresentation X.obj.hom := sorry
-
-/-- Base change preserves the finite-presentation-over property. -/
-theorem baseChange_mem {T T' : Scheme.{u}} (f : T' ⟶ T)
-    (X : FinitePresentationOver T) :
-    finitePresentationOverProperty T' ((Over.pullback f).obj X.obj) := sorry
-
-/-- The base-change functor on finite-presentation over-categories. -/
-abbrev baseChange {T T' : Scheme.{u}} (f : T' ⟶ T) :
-    FinitePresentationOver T ⥤ FinitePresentationOver T' :=
-  ObjectProperty.lift (finitePresentationOverProperty T')
-    ((inclusion T) ⋙ Over.pullback f) (fun X ↦ baseChange_mem f X)
-
 end FinitePresentationOver
 
 end AlgebraicGeometry

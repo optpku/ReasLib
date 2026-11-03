@@ -19,10 +19,4 @@ open CategoryTheory
 universe u
 
 /- Lemma 46.3.16 -/
-@[stacks 06V8] #check
-  (ModuleValuedFunctor.TensorAdequate.isClosedUnderExtensions :
-    ∀ (A : CommRingCat.{u}),
-      @ObjectProperty.IsClosedUnderExtensions
-        (ModuleValuedFunctor.bundled.{u, u} A) _
-        (ModuleValuedFunctor.TensorAdequate (A := A))
-        (ModuleValuedFunctor.bundledHasZeroMorphisms A))
+

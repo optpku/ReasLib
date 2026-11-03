@@ -71,112 +71,15 @@ variable {X Y T T' : Scheme.{u}} (j : X ⟶ T) (p : T ⟶ Y)
   [∀ F : X.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ, (etaleRestriction j).op.HasLeftKanExtension F]
   [∀ F : X.Etaleᵒᵖ ⥤ AddCommGrpCat.{u}, (etaleRestriction j).op.HasLeftKanExtension F]
   [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions (etaleRestriction j).op]
-  [(etaleExtensionByZero j (ModuleCat.{u} Λ)).Additive]
-  [PreservesFiniteLimits (etaleExtensionByZero j (ModuleCat.{u} Λ))]
-  [PreservesFiniteColimits (etaleExtensionByZero j (ModuleCat.{u} Λ))]
+
   [targetRestrictionKanModule : ∀ F : X.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ, (etaleRestriction j').op.HasLeftKanExtension F]
   [targetRestrictionKanAdd : ∀ F : X.Etaleᵒᵖ ⥤ AddCommGrpCat.{u}, (etaleRestriction j').op.HasLeftKanExtension F]
   [targetRestrictionPreservesKan : (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions (etaleRestriction j').op]
-  [targetExtensionAdditive : (etaleExtensionByZero j' (ModuleCat.{u} Λ)).Additive]
-  [targetExtensionLimits : PreservesFiniteLimits (etaleExtensionByZero j' (ModuleCat.{u} Λ))]
-  [targetExtensionColimits : PreservesFiniteColimits (etaleExtensionByZero j' (ModuleCat.{u} Λ))]
+
   [∀ F : T.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ, (smallEtalePullback j).op.HasLeftKanExtension F]
   [targetInverseImageKan : ∀ F : T'.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ, (smallEtalePullback j').op.HasLeftKanExtension F]
   [∀ F : Y.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ, (smallEtalePullback p).op.HasLeftKanExtension F]
   [targetPushforwardKan : ∀ F : Y.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ, (smallEtalePullback p').op.HasLeftKanExtension F]
-
-/-- Proper direct-image mate for the specified ambient isomorphism over the same base. -/
-def ambientMate :
-    (etaleDerivedPushforward p : (DerivedCategory (Sheaf T.smallEtaleTopology (ModuleCat.{u} Λ))) ⥤ (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))) ⋙
-        etaleModuleDerivedInverseImage (𝟙 Y) Λ ⟶
-      etaleModuleDerivedInverseImage e.hom Λ ⋙ etaleDerivedPushforward p' := by
-  -- Local instance justification (proof-local temporary data): Transfer the given Kan extensions using this ambient isomorphism's structure or interior triangle and the identity laws.
-  letI : ∀ F : Y.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (smallEtalePullback (p' ≫ 𝟙 Y)).op.HasLeftKanExtension F :=
-    fun F => by simpa only [Category.comp_id] using
-      (inferInstance : (smallEtalePullback p').op.HasLeftKanExtension F)
-  -- Local instance justification (proof-local temporary data): Transfer the given Kan extensions using this ambient isomorphism's structure or interior triangle and the identity laws.
-  letI : ∀ F : Y.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (smallEtalePullback (e.hom ≫ p)).op.HasLeftKanExtension F :=
-    fun F => by rw [hp]; infer_instance
-  exact etaleDerivedPushforwardBaseChange p (𝟙 Y) p' e.hom
-    (IsPullback.of_horiz_isIso ⟨hp.trans (Category.comp_id p').symm⟩) Λ
-
-/-- Interior mate transported through the existing exact extension-by-zero identifications. -/
-def interiorMate :
-    (etaleExtensionByZero j (ModuleCat.{u} Λ)).mapDerivedCategory ⋙
-        etaleModuleDerivedInverseImage e.hom Λ ⟶
-      etaleModuleDerivedInverseImage (𝟙 X) Λ ⋙
-        (etaleExtensionByZero j' (ModuleCat.{u} Λ)).mapDerivedCategory := by
-  -- Local instance justification (proof-local temporary data): Transfer the given Kan extensions using this ambient isomorphism's structure or interior triangle and the identity laws.
-  letI : ∀ F : T.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (smallEtalePullback (𝟙 X ≫ j)).op.HasLeftKanExtension F :=
-    fun F => by simpa only [Category.id_comp] using
-      (inferInstance : (smallEtalePullback j).op.HasLeftKanExtension F)
-  -- Local instance justification (proof-local temporary data): Transfer the given Kan extensions using this ambient isomorphism's structure or interior triangle and the identity laws.
-  letI : ∀ F : T.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (smallEtalePullback (j' ≫ e.hom)).op.HasLeftKanExtension F :=
-    fun F => by rw [hj]; infer_instance
-  exact whiskerRight (extensionByZeroDerivedIsoLowerShriekModule j Λ).hom
-      (etaleModuleDerivedInverseImage e.hom Λ) ≫
-    lowerShriekModuleDerivedBaseChange j e.hom j' (𝟙 X)
-      (IsPullback.of_horiz_isIso ⟨(Category.id_comp j).trans hj.symm⟩) Λ ≫
-    whiskerLeft (etaleModuleDerivedInverseImage (𝟙 X) Λ)
-      (extensionByZeroDerivedIsoLowerShriekModule j' Λ).inv
-
-/-- Change the ambient of a compactification using the specified ambient and interior mates. -/
-def modelComparison :
-    (etaleExtensionByZero j (ModuleCat.{u} Λ)).mapDerivedCategory ⋙
-        (etaleDerivedPushforward p : (DerivedCategory (Sheaf T.smallEtaleTopology (ModuleCat.{u} Λ))) ⥤ (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))) ⟶
-      (etaleExtensionByZero j' (ModuleCat.{u} Λ)).mapDerivedCategory ⋙
-        (etaleDerivedPushforward p' : (DerivedCategory (Sheaf T'.smallEtaleTopology (ModuleCat.{u} Λ))) ⥤ (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))) :=
-  let J := (etaleExtensionByZero j (ModuleCat.{u} Λ)).mapDerivedCategory
-  let J' := (etaleExtensionByZero j' (ModuleCat.{u} Λ)).mapDerivedCategory
-  let R : (DerivedCategory (Sheaf T.smallEtaleTopology (ModuleCat.{u} Λ))) ⥤ (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) := etaleDerivedPushforward p
-  let R' : (DerivedCategory (Sheaf T'.smallEtaleTopology (ModuleCat.{u} Λ))) ⥤ (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) := etaleDerivedPushforward p'
-  let E := etaleModuleDerivedInverseImage e.hom Λ
-  let IY := etaleModuleDerivedInverseImage (𝟙 Y) Λ
-  let IX := etaleModuleDerivedInverseImage (𝟙 X) Λ
-  (Functor.rightUnitor (J ⋙ R)).inv ≫
-    whiskerLeft (J ⋙ R) (derivedInverseImageIdentityIso Y Λ).inv ≫
-    (Functor.associator J R IY).hom ≫
-    whiskerLeft J (ambientMate p p' e hp Λ) ≫
-    (Functor.associator J E R').inv ≫
-    whiskerRight (interiorMate j j' e hj Λ) R' ≫
-    (Functor.associator IX J' R').hom ≫
-    whiskerRight (derivedInverseImageIdentityIso X Λ).hom (J' ⋙ R') ≫
-    (Functor.leftUnitor (J' ⋙ R')).hom
-
-/-- Forward and reverse ambient transport compose to the identity. -/
-theorem modelComparison_hom_inv_id :
-    modelComparison j p j' p' e hj hp Λ ≫ modelComparison j' p' j p e.symm
-    (inverseInteriorTriangle j j' e hj) (inverseStructureTriangle p p' e hp) Λ = 𝟙 _ := sorry
-
-/-- Reverse and forward ambient transport compose to the identity. -/
-theorem modelComparison_inv_hom_id :
-    modelComparison j' p' j p e.symm
-    (inverseInteriorTriangle j j' e hj) (inverseStructureTriangle p p' e hp) Λ ≫ modelComparison j p j' p' e hj hp Λ = 𝟙 _ := sorry
-
-/-- The model comparison has its actual reverse mate as inverse. -/
-def modelIso :
-    (etaleExtensionByZero j (ModuleCat.{u} Λ)).mapDerivedCategory ⋙
-        (etaleDerivedPushforward p : (DerivedCategory (Sheaf T.smallEtaleTopology (ModuleCat.{u} Λ))) ⥤ (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))) ≅
-      (etaleExtensionByZero j' (ModuleCat.{u} Λ)).mapDerivedCategory ⋙
-        (etaleDerivedPushforward p' : (DerivedCategory (Sheaf T'.smallEtaleTopology (ModuleCat.{u} Λ))) ⥤ (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))) where
-  hom := modelComparison j p j' p' e hj hp Λ
-  inv := modelComparison j' p' j p e.symm
-    (inverseInteriorTriangle j j' e hj) (inverseStructureTriangle p p' e hp) Λ
-  hom_inv_id := modelComparison_hom_inv_id j p j' p' e hj hp Λ
-  inv_hom_id := modelComparison_inv_hom_id j p j' p' e hj hp Λ
-
-/-- The forward map of the model isomorphism is the specified mate composite. -/
-theorem modelIso_hom : (modelIso j p j' p' e hj hp Λ).hom =
-    modelComparison j p j' p' e hj hp Λ := rfl
-
-/-- The reverse map is built by the inverse ambient isomorphism and its two triangles. -/
-theorem modelIso_inv : (modelIso j p j' p' e hj hp Λ).inv =
-    modelComparison j' p' j p e.symm
-      (inverseInteriorTriangle j j' e hj) (inverseStructureTriangle p p' e hp) Λ := rfl
 
 end CompactificationTransport
 end AlgebraicGeometry.Scheme.Etale

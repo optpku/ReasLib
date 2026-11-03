@@ -74,35 +74,6 @@ lemma residual_cotangent_kernel_eq_bot_of_inf_eq_bot
   rw [hInf]
   simp
 
-/-- Helper for Lemma 10.143.11: after identifying the source and target quotient kernels with the
-textbook ideals, the cotangent comparison induced by `φ` is surjective and its kernel is exactly
-the cotangent image of the residual kernel `ker φ ⊆ f(I)`. -/
-lemma mapCotangent_surjective_and_ker_eq_residual_of_comp_eq_of_ker_eq
-    {R : Type*} [CommRing R] {C : Type*} [CommRing C]
-    {B₀ : Type*} [CommRing B₀] {B₁ : Type*} [CommRing B₁]
-    [Algebra R C] [Algebra R B₁]
-    {I : Ideal R} {qC : C →+* B₀} {qB : B₁ →+* B₀} {φ : C →+* B₁}
-    (hSurj : Function.Surjective φ)
-    (hq : qB.comp φ = qC)
-    (hcomp : φ.comp (algebraMap R C) = algebraMap R B₁)
-    (hSrc : RingHom.ker qC = Ideal.map (algebraMap R C) I)
-    (hTgt : RingHom.ker qB = Ideal.map (algebraMap R B₁) I) :
-    let φAlg : C →ₐ[R] B₁ :=
-      { toRingHom := φ
-        commutes' := fun r ↦ by
-          -- The cotangent comparison uses the same `R`-algebra structure encoded by `hcomp`.
-          exact congrArg (fun h : R →+* B₁ ↦ h r) hcomp }
-    let hle : Ideal.map (algebraMap R C) I ≤ Ideal.comap φAlg (Ideal.map (algebraMap R B₁) I) :=
-      Ideal.map_le_comap_of_comp_eq I φ hcomp
-    Function.Surjective
-        (Ideal.mapCotangent (Ideal.map (algebraMap R C) I) (Ideal.map (algebraMap R B₁) I)
-          φAlg hle) ∧
-      LinearMap.ker
-          (Ideal.mapCotangent (Ideal.map (algebraMap R C) I) (Ideal.map (algebraMap R B₁) I)
-            φAlg hle) =
-        ((Submodule.comap (Ideal.map (algebraMap R C) I).subtype (RingHom.ker φ)).map
-          (Ideal.toCotangent (Ideal.map (algebraMap R C) I))).restrictScalars R := sorry
-
 /-- Helper for Lemma 10.143.11: a cotangent comparison map is injective once conjugating it by
 source and target linear equivalences gives the identity. -/
 lemma mapCotangent_injective_of_conjugation_eq_id
@@ -142,80 +113,6 @@ lemma mapCotangent_injective_of_conjugation_eq_id
           (eSrc y) := by
           simp [LinearMap.comp_apply]
     _ = eSrc y := hyid
-
-/-- Helper for Lemma 10.143.11: if the cotangent comparison for the textbook ideal map becomes
-the identity after transport to a common model, then the textbook ideal map itself is injective. -/
-lemma mapMap_injective_of_conjugation_eq_id
-    {R : Type*} [CommRing R] {S : Type*} [CommRing S] {T : Type*} [CommRing T]
-    [Algebra R S] [Algebra R T]
-    {I : Ideal R} {φ : S →+* T}
-    (hcomp : φ.comp (algebraMap R S) = algebraMap R T)
-    (hSrcSq : (Ideal.map (algebraMap R S) I) ^ 2 = ⊥)
-    {M : Type*} [AddCommGroup M] [Module R M]
-    (eSrc : (Ideal.map (algebraMap R S) I).Cotangent ≃ₗ[R] M)
-    (eTgt : (Ideal.map (algebraMap R T) I).Cotangent ≃ₗ[R] M)
-    (hconj :
-      (eTgt.toLinearMap.comp
-          (Ideal.mapCotangent (Ideal.map (algebraMap R S) I) (Ideal.map (algebraMap R T) I)
-            { toRingHom := φ
-              commutes' := fun x ↦ by
-                -- The cotangent comparison uses the same algebra structure as `Ideal.mapMap`.
-                exact congrArg (fun h : R →+* T ↦ h x) hcomp }
-            (Ideal.map_le_comap_of_comp_eq I φ hcomp))).comp
-        eSrc.symm.toLinearMap =
-        (LinearMap.id : M →ₗ[R] M)) :
-    Function.Injective (Ideal.mapMap I φ hcomp) := by
-  -- First upgrade the transported-identity statement to cotangent injectivity.
-  have hCotInj :
-      Function.Injective
-        (Ideal.mapCotangent (Ideal.map (algebraMap R S) I) (Ideal.map (algebraMap R T) I)
-          { toRingHom := φ
-            commutes' := fun x ↦ by
-              -- This is the same `R`-algebra structure encoded by `hcomp`.
-              exact congrArg (fun h : R →+* T ↦ h x) hcomp }
-          (Ideal.map_le_comap_of_comp_eq I φ hcomp)) :=
-    mapCotangent_injective_of_conjugation_eq_id
-      (I₁ := Ideal.map (algebraMap R S) I) (I₂ := Ideal.map (algebraMap R T) I)
-      (f := { toRingHom := φ
-              commutes' := fun x ↦ by
-                exact congrArg (fun h : R →+* T ↦ h x) hcomp })
-      (h := Ideal.map_le_comap_of_comp_eq I φ hcomp)
-      eSrc eTgt hconj
-  -- Then reuse the existing square-zero bridge from cotangent injectivity to ideal injectivity.
-  exact mapMap_injective_of_mapCotangent_injective
-    (R := R) (S := S) (T := T) (I := I) (φ := φ) hcomp hSrcSq hCotInj
-
-/-- Helper for Lemma 10.143.11: once the common model is built at cotangent level, the existing
-square-zero identifications convert it into the ideal-level transport identity used for kernels. -/
-lemma common_model_ideal_transport_identity_of_cotangent_conjugation_eq_id
-    {R : Type*} [CommRing R] {C : Type*} [CommRing C]
-    {B₀ : Type*} [CommRing B₀] {B₁ : Type*} [CommRing B₁]
-    [Algebra R C] [Algebra R B₁]
-    {I : Ideal R} {qC : C →+* B₀} {qB : B₁ →+* B₀} {φAlg : C →ₐ[R] B₁}
-    (hq : qB.comp φAlg.toRingHom = qC)
-    (hcomp : φAlg.toRingHom.comp (algebraMap R C) = algebraMap R B₁)
-    (hSrc : RingHom.ker qC = Ideal.map (algebraMap R C) I)
-    (hTgt : RingHom.ker qB = Ideal.map (algebraMap R B₁) I)
-    (hSrcSq : (Ideal.map (algebraMap R C) I) ^ 2 = ⊥)
-    (hTgtSq : (Ideal.map (algebraMap R B₁) I) ^ 2 = ⊥)
-    {M : Type*} [AddCommGroup M] [Module R M]
-    (eCotSrc : M ≃ₗ[R] (Ideal.map (algebraMap R C) I).Cotangent)
-    (eCotTgt : M ≃ₗ[R] (Ideal.map (algebraMap R B₁) I).Cotangent)
-    (hconj :
-      (eCotTgt.symm.toLinearMap.comp
-          (Ideal.mapCotangent (Ideal.map (algebraMap R C) I) (Ideal.map (algebraMap R B₁) I)
-            φAlg
-            (Ideal.map_le_comap_of_comp_eq I φAlg.toRingHom hcomp))).comp
-        eCotSrc.toLinearMap =
-        (LinearMap.id : M →ₗ[R] M)) :
-    ∃ (eIdealSrc : M ≃ Ideal.map (algebraMap R C) I)
-      (eIdealTgt : M ≃ Ideal.map (algebraMap R B₁) I),
-      ∀ x : M,
-        eIdealTgt.symm
-          ((ideal_equiv_ker qB (Ideal.map (algebraMap R B₁) I) hTgt).symm
-            (RingHom.kerMap φAlg.toRingHom hq
-              ((eIdealSrc.trans
-                (ideal_equiv_ker qC (Ideal.map (algebraMap R C) I) hSrc)) x))) = x := sorry
 
 end
 

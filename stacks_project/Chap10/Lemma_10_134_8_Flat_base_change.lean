@@ -23,8 +23,5 @@ shared flat source-base-change API.
 /- Lemma 10.134.8 (Flat base change) [stacks 00S4]: if `T` is flat over `R`, then the literal
 scalar extension of the canonical naive cotangent complex of `S` over `R` is homotopy equivalent
 to the canonical naive cotangent complex of `T ⊗[R] S` over `T`. -/
-@[stacks 00S4]
-#check @Algebra.NaiveCotangent.FlatBaseChange.homotopyEquiv
 
-#check @Algebra.Extension.NaiveCotangent.FlatBaseChange.homotopyEquiv
 #check @Algebra.tensorH1CotangentOfFlat

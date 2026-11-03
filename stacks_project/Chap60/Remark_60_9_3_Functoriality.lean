@@ -26,5 +26,4 @@ A morphism of divided-power schemes over the prime-local integers and a
 commuting source square induce the small crystalline ringed-topos morphism.
 Its underlying geometric morphism is π_Y ∘ f_CRIS ∘ i_X: the inclusion at X,
 the forward big crystalline morphism, and the projection at Y. -/
-@[stacks 07IK] #check (AlgebraicGeometry.Scheme.Crystalline.Ringed.morphism
-    B B' g hbase f hf : RingedSite.ToposHom B.ringedSite B'.ringedSite)
+

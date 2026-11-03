@@ -38,22 +38,5 @@ variable [∀ U : C, ∀ V : Over U,
   HasWeakSheafify ((J.over U).over V) AddCommGrpCat.{max u v}]
 variable [∀ U : C, ∀ V : Over U,
   ((J.over U).over V).WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-/-- Left tensoring by a locally finite-free retract preserves injective module sheaves. -/
-instance tensorLeft_preservesInjectiveObjects
-    (M : ringedSiteModuleCategory J O) [FiniteFreeRetract.IsLocal M] :
-    (tensorLeft M).PreservesInjectiveObjects := sorry
-
-/-- Right tensoring by a locally finite-free retract preserves injective module sheaves. -/
-instance tensorRight_preservesInjectiveObjects
-    (M : ringedSiteModuleCategory J O) [FiniteFreeRetract.IsLocal M] :
-    (tensorRight M).PreservesInjectiveObjects := sorry
-
-/-- Tensoring a locally finite-free retract with an injective module sheaf gives an injective
-module sheaf. -/
-@[stacks 01E7 "ringed-site form"]
-theorem tensor_injective
-    (M I : ringedSiteModuleCategory J O) [FiniteFreeRetract.IsLocal M]
-    (hI : Injective I) :
-    Injective (M ⊗ I) := sorry
 
 end SheafOfModules.RingedSite.FiniteFreeRetract.IsLocal

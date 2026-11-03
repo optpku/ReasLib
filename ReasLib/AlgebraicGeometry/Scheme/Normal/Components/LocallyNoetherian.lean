@@ -24,10 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.IsLocallyNoetherian
 
-/-- A locally Noetherian scheme is normal if and only if it admits a pairwise disjoint open cover
-by normal integral open subschemes. -/
-theorem isNormal_iff_hasPairwiseDisjointOpenCoverByNormalIntegral
-    (X : Scheme.{u}) [IsLocallyNoetherian X] :
-    X.isNormal ↔ X.HasPairwiseDisjointOpenCoverByNormalIntegral := sorry
-
 end AlgebraicGeometry.IsLocallyNoetherian

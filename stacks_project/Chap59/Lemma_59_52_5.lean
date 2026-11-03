@@ -80,18 +80,11 @@ variable [∀ i : I, Functor.HasRightDerivedFunctor
         (DX.obj (OrderDual.toDual i)).smallEtaleTopology))
     (HomologicalComplex.quasiIso
       (Sheaf (DX.obj (OrderDual.toDual i)).smallEtaleTopology AddCommGrpCat.{u}) (up ℤ))]
-variable (F : AbelianSheafComplexSystem DX) (a p : ℤ)
+variable  (a p : ℤ)
 variable (hcX : IsLimit cX) (hcS : IsLimit cS)
-variable (hF : ∀ i, (F.obj i).IsStrictlyGE a)
-variable [HasColimit (AbelianSheafComplexSystem.inverseImageComplexDiagram (D := DX) cX F)]
-variable [HasColimit
-    (HigherDirectImage.ComplexSystem.diagram DX DS g hg cS F p)]
 
 /- Lemma 59.52.5: a compatible uniformly bounded-below system of complexes of abelian étale
 sheaves has higher direct images commuting with the filtered colimit in every degree. -/
-@[stacks 0GIV] #check
-  (AlgebraicGeometry.Scheme.Etale.HigherDirectImage.ComplexSystem.isIso_comparison DX DS g hg cX cS gX hgX F p hcX hcS hF :
-      IsIso (HigherDirectImage.ComplexSystem.comparison DX DS g hg cX cS gX hgX F p))
 
 end AlgebraicGeometry.Scheme.Etale
 

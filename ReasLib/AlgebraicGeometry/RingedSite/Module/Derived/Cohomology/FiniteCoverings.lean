@@ -30,21 +30,7 @@ universe u v w
 
 namespace RingedSite.Hom.ModuleCohomology
 
-variable (X : RingedSite.{u, v, w}) [UnivLE.{max u v, w}]
-variable [∀ U : X, HasFiniteProducts (Over U)]
-variable [HasSheafify X.siteTopology AddCommGrpCat.{w}]
-variable [HasExt (Sheaf X.siteTopology AddCommGrpCat.{w})]
-variable [IsGrothendieckAbelian.{w} (RingedSite.ModuleCat.{w} X)]
-
-/-- Lemma 21.52.4 (0G22): a finite cofinal covering system makes every module-cohomology
-functor over an object in the controlled family preserve coproducts. -/
-@[stacks 0G22 "cohomology coproducts from finite cofinal coverings"]
-theorem preservesCoproducts_of_finiteCoverings
-    (B : Set X)
-    (Cov : ∀ U : X, Set (FormalCoproduct (Over U)))
-    (hCov : FiniteCoverings X.siteTopology B Cov)
-    {U : X} (hU : U ∈ B) :
-    PreservesCoproducts X U := sorry
+variable  [UnivLE.{max u v, w}]
 
 end RingedSite.Hom.ModuleCohomology
 

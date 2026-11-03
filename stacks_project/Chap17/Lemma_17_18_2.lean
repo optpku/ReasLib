@@ -21,8 +21,6 @@ Hom is the general closed-monoidal uniqueness-of-duals API.
 
 /- Lemma 17.18.2: a module sheaf admitting a specified left dual is locally a retract of a
 finite free module sheaf. -/
-@[stacks 0FNW "(1)"]
-#check @SheafOfModules.RingedSite.FiniteFreeRetract.IsLocal.ofExactPairing
 
 /- Lemma 17.18.2: a specified left dual is canonically isomorphic to the internal Hom into the
 tensor unit. -/
@@ -35,4 +33,4 @@ tensor unit. -/
 
 /- The ringed-site predicate has the expected point-neighborhood interpretation on ringed
 spaces. -/
-#check @SheafOfModules.RingedSite.FiniteFreeRetract.IsLocal.existsNeighborhood
+

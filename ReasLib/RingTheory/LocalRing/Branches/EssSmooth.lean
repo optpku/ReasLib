@@ -33,24 +33,4 @@ variable {A : Type u} {B : Type v}
 variable [CommRing A] [IsLocalRing A] [CommRing B] [IsLocalRing B]
 variable [Algebra A B] [IsLocalHom (algebraMap A B)]
 
-/-- Geometric branch number is invariant under an essentially smooth local map. -/
-@[stacks 0DQ1 "geometric branches under an essentially smooth local map"]
-theorem geometricBranchNumber_eq
-    {Ash : Type w} {Bsh : Type x}
-    [CommRing Ash] [Algebra A Ash] [IsStrictHenselizationOf A Ash]
-    [CommRing Bsh] [Algebra B Bsh] [IsStrictHenselizationOf B Bsh]
-    (h : (algebraMap A B).EssSmooth) :
-    geometricBranchNumber A Ash = geometricBranchNumber B Bsh := sorry
-
-/-- Branch number is invariant under an essentially smooth local map whose residue-field map is
-purely inseparable. -/
-@[stacks 0DQ1 "branches under an essentially smooth local map"]
-theorem branchNumber_eq_of_residuePurelyInseparable
-    {Ah : Type w} {Bh : Type x}
-    [CommRing Ah] [Algebra A Ah] [IsHenselizationOf A Ah]
-    [CommRing Bh] [Algebra B Bh] [IsHenselizationOf B Bh]
-    (h : (algebraMap A B).EssSmooth)
-    (hκ : (ResidueField.map (algebraMap A B)).IsPurelyInseparable) :
-    branchNumber A Ah = branchNumber B Bh := sorry
-
 end RingHom.EssSmooth

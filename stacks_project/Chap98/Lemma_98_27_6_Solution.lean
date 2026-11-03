@@ -31,10 +31,6 @@ open AlgebraicGeometry.AlgebraicSpace.SchemeRealization
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.ContractionSituation.SolutionFor :
-  ∀ {S : Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
-    (σ : ContractionSituation S) (X : AlgebraicSpace S), Type (u + 1))
-
 #check (AlgebraicGeometry.AlgebraicSpace.homOnLocallyNoetherian :
   ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
     (locallyNoetherian S).FullSubcategoryᵒᵖ ⥤ Type (u + 1))

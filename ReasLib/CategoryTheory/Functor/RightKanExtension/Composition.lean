@@ -48,14 +48,6 @@ def ranCompIso :
       (L.ran ⋙ K.ran : (C ⥤ H) ⥤ (E ⥤ H)) :=
   ((L ⋙ K).ranAdjunction H).rightAdjointUniq (L.ranCompAdjunction K)
 
-/-- Compatibility of `ranCompIso` with the hom-equivalences of
-`(L ⋙ K).ranAdjunction` and `ranCompAdjunction`. -/
-theorem ranCompIso_homEquiv {F : E ⥤ H} {G : C ⥤ H}
-    (α : ((whiskeringLeft C E H).obj (L ⋙ K)).obj F ⟶ G) :
-    ((L ⋙ K).ranAdjunction H).homEquiv F G α ≫ (L.ranCompIso K).hom.app G =
-      (L.ranCompAdjunction K).homEquiv F G α :=
-  sorry
-
 end CategoryTheory.Functor
 
 end

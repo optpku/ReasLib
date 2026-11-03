@@ -29,12 +29,4 @@ def IsUnitAt {A : Type u} [CommRing A] [IsDomain A]
   ∃ a : (p.localizationSubalgebra K)ˣ,
     Units.map (p.localizationSubalgebra K).val.toMonoidHom a = f
 
-/-- Membership in the local unit group is witnessed by a unit of the localization subalgebra
-whose image is the given fraction-field unit. -/
-theorem isUnitAt_iff {A : Type u} [CommRing A] [IsDomain A]
-    (p : PrimeSpectrum.HeightOne A) (K : Type v)
-    [Field K] [Algebra A K] [IsFractionRing A K] (f : Kˣ) :
-    p.IsUnitAt K f ↔ ∃ a : (p.localizationSubalgebra K)ˣ,
-      Units.map (p.localizationSubalgebra K).val.toMonoidHom a = f := sorry
-
 end PrimeSpectrum.HeightOne

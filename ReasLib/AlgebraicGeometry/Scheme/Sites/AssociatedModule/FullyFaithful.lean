@@ -23,16 +23,8 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.AssociatedModule.bigFunctor
 
-/-- The associated-module functor to any of the five big standard sites is fully faithful. -/
-theorem fullyFaithful (τ : StandardTopology) (S : Scheme.{u}) :
-    Nonempty (bigFunctor τ S).FullyFaithful := sorry
-
 end AlgebraicGeometry.Scheme.AssociatedModule.bigFunctor
 
 namespace AlgebraicGeometry.Scheme.AssociatedModule.smallFunctor
-
-/-- The associated-module functor to a small Zariski or small étale site is fully faithful. -/
-theorem fullyFaithful (σ : SmallStandardTopology) (S : Scheme.{u}) :
-    Nonempty (smallFunctor σ S).FullyFaithful := sorry
 
 end AlgebraicGeometry.Scheme.AssociatedModule.smallFunctor

@@ -49,29 +49,6 @@ open CategoryTheory
 
 variable {C : Type u₁} {S : Type u₂} [Category.{v₁} C] [Category.{v₂} S]
 
-/-- The identity functor is canonically fibred in groupoids. -/
-instance id : Functor.IsFibered.InGroupoids (Functor.id C) := sorry
-
-/-- The opposite of an identity functor is canonically fibred in groupoids. -/
-instance idOp : Functor.IsFibered.InGroupoids (Functor.id C).op :=
-  inferInstanceAs (Functor.IsFibered.InGroupoids (Functor.id (Cᵒᵖ)))
-
-/-- A functor is fibred in groupoids exactly when it is fibered and every total-category
-morphism is strongly Cartesian over its image. This recognizes the canonical projection-level
-owner rather than introducing a second representation of the property. -/
-@[stacks 003V "(1)"]
-theorem iff_isFibered_allStronglyCartesian (p : S ⥤ C) :
-    Functor.IsFibered.InGroupoids p ↔
-      p.IsFibered ∧ ∀ {x y : S} (φ : x ⟶ y),
-        p.IsStronglyCartesian (p.map φ) φ := sorry
-
 variable {p : S ⥤ C} [Functor.IsFibered.InGroupoids p]
-
-/-- Every total-category morphism of a category fibred in groupoids is strongly Cartesian over
-its image in the base. This is an elimination theorem rather than an instance depending on the
-chosen morphism. -/
-@[stacks 003V "(2)"]
-theorem all_isStronglyCartesian {x y : S} (φ : x ⟶ y) :
-    p.IsStronglyCartesian (p.map φ) φ := sorry
 
 end CategoryTheory.Functor.IsFibered.InGroupoids

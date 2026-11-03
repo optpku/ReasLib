@@ -30,6 +30,4 @@ noncomputable section
 universe u
 
 /- The shared affine API remains available through this typed compatibility check. -/
-#check (AlgebraicGeometry.Groupoids.Hom.Affine :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.GroupoidsOver S},
-    (X ⟶ Y) → Prop)
+

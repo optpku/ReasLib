@@ -40,18 +40,6 @@ namespace CategoricalPullback
 
 namespace DiagonalComparison
 
-/-- The diagonal comparison commutes with the upper pullback projection. -/
-noncomputable def fstIso (F : A ⥤ C) (G : B ⥤ C) (H : C ⥤ D) :
-    diagonalComparison F G H ⋙ π₁ (toDiagonal F G H) (Δₚ H) ≅
-      postcompose F G H :=
-  Iso.refl _
-
-/-- The diagonal comparison commutes with the lower pullback projection. -/
-noncomputable def sndIso (F : A ⥤ C) (G : B ⥤ C) (H : C ⥤ D) :
-    diagonalComparison F G H ⋙ π₂ (toDiagonal F G H) (Δₚ H) ≅
-      toBase F G :=
-  Iso.refl _
-
 end DiagonalComparison
 
 end CategoricalPullback

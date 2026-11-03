@@ -23,19 +23,6 @@ universe u v
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-variable {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-
-/-- A family of objects `x i : U i ⟶ X` is jointly surjective when
-`∐ x i : ∐ U i ⟶ X` is surjective on points of algebraic stacks. -/
-def jointlySurjective {I : Type v} {U : I → Over S}
-    (x : ∀ i, GroupoidsOver.slice (U i) ⟶ X) : Prop :=
-  Function.Surjective
-    (fun p : (i : I) × Points (GroupoidsOver.slice (U i)) ↦ Points.map (x p.1) p.2)
-
-/-- Joint surjectivity of a family of objects is equivalent to every point of
-`X` lying in the image of some `Points.map (x i)`. -/
-theorem jointlySurjective_iff {I : Type v} {U : I → Over S}
-    (x : ∀ i, GroupoidsOver.slice (U i) ⟶ X) :
-    jointlySurjective x ↔ ∀ y : Points X, ∃ i, y ∈ Set.range (Points.map (x i)) := sorry
+variable {S : Scheme.{u}} {X : GroupoidsOver S} 
 
 end AlgebraicGeometry.AlgebraicStack

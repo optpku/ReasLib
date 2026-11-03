@@ -29,23 +29,5 @@ universe u
 namespace AlgebraicGeometry.FormalAlgebraicSpace
 
 variable {S : Scheme.{u}} {X : (Over S)ᵒᵖ ⥤ Type u}
-variable [IsFormalAlgebraicSpace X] [RX : Reduction X]
-
-/-- Reduction pullback on affine formal étale domains, specialized to the active reduction. -/
-def toAffineEtale : AffineEtaleOver X ⥤ AlgebraicSpace.affineEtaleSite (reduction X) :=
-  ReductionData.toAffineEtale RX.toReductionData
-
-/-- Extension of affine étale charts, specialized to the active reduction. -/
-def ofAffineEtale : AlgebraicSpace.affineEtaleSite (reduction X) ⥤ AffineEtaleOver X :=
-  ReductionData.ofAffineEtale RX.toReductionData
-
-/-- The affine étale unit, specialized to the active reduction. -/
-def affineEtaleUnitIso : 𝟭 (AffineEtaleOver X) ≅ toAffineEtale ⋙ ofAffineEtale :=
-  ReductionData.affineEtaleUnitIso RX.toReductionData
-
-/-- The affine étale counit, specialized to the active reduction. -/
-def affineEtaleCounitIso :
-    ofAffineEtale ⋙ toAffineEtale ≅ 𝟭 (AlgebraicSpace.affineEtaleSite (reduction X)) :=
-  ReductionData.affineEtaleCounitIso RX.toReductionData
 
 end AlgebraicGeometry.FormalAlgebraicSpace

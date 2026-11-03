@@ -80,14 +80,6 @@ abbrev IsLocalization : Prop :=
   (localizationFunctor (C := C)).IsLocalization
     (HomotopyCategory.KFlat.TermwiseFlat.quasiIso C)
 
-/-- A denominator cover by K-flat complexes with flat terms makes their canonical functor to the
-derived category a localization. This remains a theorem rather than an instance while its proof
-is deferred, because localization structures select downstream data. -/
-@[stacks 06YS "good flat models present the derived category"]
-theorem localizationIsLocalization
-    [HomotopyCategory.KFlat.TermwiseFlat.HasResolutions C] :
-    IsLocalization (C := C) := sorry
-
 end Localization
 
 section Monoidal
@@ -103,9 +95,7 @@ variable [∀ G₁ G₂ G₃ G₄ : GradedObject ℤ C,
   GradedObject.HasTensor₄ObjExt G₁ G₂ G₃ G₄]
 variable [MonoidalCategory.IsFlat.Coproducts C]
 variable [HomotopyCategory.Koszul.TensorDescends (C := C)]
-variable [HomotopyCategory.KFlat.TensorDescends (C := C)]
 variable [DerivedCategory.KFlat.IsLocalization (C := C)]
-
 
 end Monoidal
 

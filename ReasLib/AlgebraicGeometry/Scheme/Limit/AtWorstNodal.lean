@@ -27,12 +27,4 @@ variable [CompactSpace X0] [QuasiSeparatedSpace X0]
 variable [CompactSpace Y0] [QuasiSeparatedSpace Y0]
 variable [∀ {i i' : I} (h : i ≤ i'), IsAffineHom (D.map (homOfLE h))]
 
-/-- At-worst-nodality of a locally finitely presented morphism descends from the
-limit of a directed inverse system with affine transition morphisms to some stage. -/
-theorem exists_atWorstNodal_stage_of_limitHom
-    (s : QcqsMorphismBaseChange D i0 X0 Y0)
-    (h_limit : AtWorstNodal s.limitHom)
-    (h_finitePresentation : LocallyOfFinitePresentation s.hom) :
-    ∃ (i : I) (hi0i : i0 ≤ i), AtWorstNodal (s.stageHom i hi0i) := sorry
-
 end AlgebraicGeometry.Scheme.Limit.QcqsMorphismBaseChange

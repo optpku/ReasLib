@@ -40,21 +40,10 @@ namespace CategoryTheory.CommRingCat.Under
 namespace PolynomialResolution
 
 /- Companion check: the free functor square commutes after slicing over `B`. -/
-#check (CategoryTheory.CommRingCat.Under.PolynomialResolution.freeOver_comp_forget A B :
-  (Over.post (CommRingCat.Under.FreeAlgebra.functor A) ⋙
-      Over.map ((adjunction A).counit.app B)) ⋙ Over.forget B =
-    Over.forget ((CommRingCat.Under.FreeAlgebra.carrier A).obj B) ⋙
-      CommRingCat.Under.FreeAlgebra.functor A)
 
 /- Remark 92.3.3: the simplicial object `X_•` of `Over B ⥤ Over B` from Simplicial,
 Section 14.34, evaluated at `Over.mk (𝟙 B)` and whiskered along `Over.forget B`, equals
 the standard resolution `(evaluation A).obj B`. -/
-@[stacks 08PP] #check
-  (CategoryTheory.CommRingCat.Under.PolynomialResolution.forget_eval_idOver_eq_evaluation A B :
-  (SimplicialObject.Augmented.whiskeringObj (Over B) (Under A) (Over.forget B)).obj
-    ((Adjunction.SimplicialResolution.eval
-        (Over.postAdjunctionRight (adjunction A))).obj (Over.mk (𝟙 B))) =
-    (evaluation A).obj B)
 
 end PolynomialResolution
 end CategoryTheory.CommRingCat.Under

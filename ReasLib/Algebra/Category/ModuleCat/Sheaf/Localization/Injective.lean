@@ -31,20 +31,4 @@ namespace SheafOfModules.Localization
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 variable (R : Sheaf J RingCat.{w}) (U : C)
 
-/-- Restriction of module sheaves to a slice site preserves injective objects. -/
-@[stacks 03F3 "localized restriction preserves injectives", instance]
-instance restriction_preservesInjectiveObjects
-    [restrictionIsRightAdjoint : (restriction R U : SheafOfModules.{z} R ⥤
-      SheafOfModules.{z} (R.over U)).IsRightAdjoint] :
-    (restriction R U : SheafOfModules.{z} R ⥤
-      SheafOfModules.{z} (R.over U)).PreservesInjectiveObjects := sorry
-
-/-- An injective module sheaf remains injective after restriction to a slice site. -/
-@[stacks 03F3 "restriction of an injective module sheaf"]
-theorem injective_restriction
-    [restrictionIsRightAdjoint : (restriction R U : SheafOfModules.{z} R ⥤
-      SheafOfModules.{z} (R.over U)).IsRightAdjoint]
-    (I : SheafOfModules.{z} R) (hI : Injective I) :
-    Injective ((restriction R U).obj I) := sorry
-
 end SheafOfModules.Localization

@@ -24,10 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A syntomic morphism of algebraic spaces is locally of finite presentation. -/
-instance locallyOfFinitePresentation_of_syntomic {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Syntomic f] :
-    LocallyOfFinitePresentation f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

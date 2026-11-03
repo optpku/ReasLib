@@ -24,10 +24,4 @@ universe u v
 
 namespace IsExcellentRing
 
-/-- Every Noetherian complete local ring is excellent. -/
-@[stacks 07QW "complete local rings are excellent"]
-instance completeLocal
-    (R : Type u) [CommRing R] [IsNoetherianRing R] [IsCompleteLocalRing R] :
-    IsExcellentRing.{u, v} R := sorry
-
 end IsExcellentRing

@@ -44,12 +44,4 @@ variable [hAdd : @CategoryTheory.Functor.Additive
 variable [PreservesFiniteLimits (Sheaf.smallEtaleInverseImage f (ModuleCat.{v} Λ))]
 variable [PreservesFiniteColimits (Sheaf.smallEtaleInverseImage f (ModuleCat.{v} Λ))]
 
-/-- Over a Noetherian coefficient ring, derived inverse image along any scheme morphism
-preserves constructible cohomology and locally finite Tor dimension. -/
-theorem inverseImage_mem_constructibleTorFinite
-    (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{v} Λ)))
-    (hK : constructibleTorFinite Y Λ K) :
-    constructibleTorFinite X Λ
-      ((AlgebraicGeometry.Scheme.smallEtaleInverseImageDerived f).obj K) := sorry
-
 end AlgebraicGeometry.Scheme.Etale.Derived

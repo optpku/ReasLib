@@ -36,18 +36,4 @@ def coveringArrows (J : GrothendieckTopology C) : MorphismProperty C :=
   fun {_ Y} f ↦
     (SemiRepresentableFamily.OverFamily.singleton.{v, u, 0} f).toSieve ∈ J Y
 
-/-- Membership in `J.coveringArrows` is the covering condition on the corresponding singleton
-family. -/
-@[simp] theorem mem_coveringArrows_iff (J : GrothendieckTopology C) {X Y : C} (f : X ⟶ Y) :
-    J.coveringArrows f ↔
-      (SemiRepresentableFamily.OverFamily.singleton.{v, u, 0} f).toSieve ∈ J Y := sorry
-
-/-- Covering arrows contain identities and are stable under composition. -/
-instance instCoveringArrowsIsMultiplicative (J : GrothendieckTopology C) :
-    J.coveringArrows.IsMultiplicative := sorry
-
-/-- Covering arrows are stable under base change. -/
-instance instCoveringArrowsIsStableUnderBaseChange (J : GrothendieckTopology C) :
-    J.coveringArrows.IsStableUnderBaseChange := sorry
-
 end CategoryTheory.GrothendieckTopology

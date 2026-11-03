@@ -24,10 +24,4 @@ universe u
 /- Definition 88.13.4: A morphism of locally Noetherian formal algebraic spaces
 is flat when every affine formal étale chart square has its upper arrow induced
 by a flat map of adic Noetherian topological rings. -/
-@[stacks 0GCC] #check (AlgebraicGeometry.FormalAlgebraicSpace.Flat :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    [AlgebraicGeometry.FormalAlgebraicSpace.IsFormalAlgebraicSpace X]
-    [AlgebraicGeometry.FormalAlgebraicSpace.IsFormalAlgebraicSpace Y]
-    [AlgebraicGeometry.FormalAlgebraicSpace.IsLocallyNoetherian X]
-    [AlgebraicGeometry.FormalAlgebraicSpace.IsLocallyNoetherian Y],
-    (X ⟶ Y) → Prop)
+

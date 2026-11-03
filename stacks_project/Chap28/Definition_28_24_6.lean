@@ -32,11 +32,5 @@ supported on the closed subset `T`. -/
 
 /- If the open complement of `T` is retrocompact and `ℱ` is quasicoherent, then the subsheaf of
 sections supported on `T` is quasicoherent. -/
-#check (AlgebraicGeometry.Scheme.Modules.sectionsWithSupportIn_isQuasicoherent :
-  ∀ {X : Scheme.{u}} (T : TopologicalSpace.Closeds X),
-    IsRetrocompact
-        (SheafOfModules.ClosedSubset.SectionsWithSupport.openComplement T : Set X) →
-      ∀ (ℱ : X.Modules) [ℱ.IsQuasicoherent],
-        (AlgebraicGeometry.Scheme.Modules.sectionsWithSupportIn T ℱ).IsQuasicoherent)
 
 end AlgebraicGeometry.Scheme.Modules

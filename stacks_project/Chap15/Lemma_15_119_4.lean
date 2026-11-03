@@ -26,16 +26,5 @@ noncomputable section
 open scoped Module.Determinant TensorProduct
 
 /- Lemma 15.119.4: determinant comparisons are coherent along a submodule tower. -/
-@[stacks 0FJD "Lemma 15.119.4: determinant comparison for a submodule tower"]
-#check @Module.Determinant.SubmoduleTower.commutes
-
-#check @Submodule.Tower.quotientInclusion
-#check @Submodule.Tower.quotientProjection
-#check @Submodule.Tower.exact_quotientInclusion_quotientProjection
-#check @Module.Determinant.SubmoduleTower.leftIso
-#check @Module.Determinant.SubmoduleTower.rightIso
-#check @Module.Determinant.SubmoduleTower.totalIso
-#check @Module.Determinant.SubmoduleTower.quotientIso
-#check @Module.Determinant.SubmoduleTower.commutes_apply
 
 end

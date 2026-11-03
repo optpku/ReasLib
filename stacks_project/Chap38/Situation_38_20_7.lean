@@ -20,9 +20,6 @@ variable (T : Over S)
 
 /- Situation 38.20.7: the rank-p freeness condition at every fibre generic point
 defines a subterminal contravariant functor on schemes over S. -/
-@[stacks 05MP] #check
-  (AlgebraicGeometry.Scheme.Flattening.freeAtGenericPointsFunctor f ℱ p :
-    (Over S)ᵒᵖ ⥤ Type u)
 
 #check Scheme.Modules.baseChangeModule f T.hom ℱ
 
@@ -32,6 +29,3 @@ defines a subterminal contravariant functor on schemes over S. -/
 
 #check Scheme.Flattening.IsFreeAtGenericPoints f ℱ p T
 
-#check Scheme.Flattening.IsFreeAtGenericPoints.pullback
-
-#check Scheme.Flattening.freeAtGenericPointsFunctor_nonempty_iff f ℱ p T

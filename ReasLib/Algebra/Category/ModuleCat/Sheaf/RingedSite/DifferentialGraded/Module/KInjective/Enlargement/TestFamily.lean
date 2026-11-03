@@ -39,11 +39,6 @@ variable [HasSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪 : Sheaf J CommRingCat.{max u v}}
 
-/-- A bundled combined test family admits a functorial acyclic enlargement. -/
-theorem nonempty_enlargement {𝒜 : DGA(𝒪)}
-    (T : TestFamily.{u, v, w} 𝒜) :
-    Nonempty (AcyclicEnlargement 𝒜 T.source T.target T.ι) := sorry
-
 end
 
 end SheafOfModules.RingedSite.DifferentialGradedModule.Module.KInjective.TestFamily

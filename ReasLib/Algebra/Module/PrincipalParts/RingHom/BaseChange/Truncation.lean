@@ -32,16 +32,6 @@ namespace PrincipalParts.RingHom.BaseChange
 variable {A B A' B' : Type u}
 variable [CommRing A] [CommRing B] [CommRing A'] [CommRing B']
 
-/-- Explicit base change of principal parts commutes with truncation of the order bound. -/
-@[stacks 09CP "base change commutes with truncation"]
-theorem map_truncate (σ : A →+* B) (σ' : A' →+* B') (a : A →+* A') (b : B →+* B')
-    (sq : b.comp σ = σ'.comp a) {k l : ℕ} (h : k ≤ l)
-    {M : ModuleCat.{u} B} {M' : ModuleCat.{u} B'}
-    (f : M ⟶ (ModuleCat.restrictScalars b).obj M') :
-    map σ σ' a b sq l f ≫
-        (ModuleCat.restrictScalars b).map (PrincipalParts.RingHom.truncate σ' M' h) =
-      PrincipalParts.RingHom.truncate σ M h ≫ map σ σ' a b sq k f := sorry
-
 end PrincipalParts.RingHom.BaseChange
 
 end

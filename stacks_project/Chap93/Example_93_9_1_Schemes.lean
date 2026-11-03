@@ -35,28 +35,12 @@ forgetful functor `p = FlatSchemeCat.forget` sends `(A, X)` to `A` and
 @[stacks 0DY7]
 #check (FlatSchemeCat Λ k : Type (u + 1))
 
-#check (FlatSchemeCat.forget_obj Λ k :
-  ∀ (P : FlatSchemeCat Λ k), (FlatSchemeCat.forget Λ k).obj P = P.base)
-#check (FlatSchemeCat.forget_map Λ k :
-  ∀ {src tgt : FlatSchemeCat Λ k} (f : src ⟶ tgt),
-    (FlatSchemeCat.forget Λ k).map f = f.baseHom)
-
 /- Example 93.9.1 (Schemes) (2)
 The functor `p : F ⥤ C_Λ` sending `(A, X)` to `A` and `(f, g)` to `f` is
 cofibered in groupoids. -/
-@[stacks 0DY7]
-#check (FlatSchemeCat.instIsFiberedInGroupoids_forget Λ k :
-  IsFibered.InGroupoids (FlatSchemeCat.forget Λ k).op)
 
 /- Example 93.9.1 (Schemes) (3)
 Given a scheme `X` over `k`, let `x0 = (k, X)` be the corresponding object of
 `F(k)`. The deformation category is the residue-fibre slice
 `Def_X = F_{x0} = Over (Fiber.fiberInclusion.obj (FlatSchemeCat.residueObj Λ k X hX))`. -/
-@[stacks 0DY7]
-#check (FlatSchemeCat.deformationCategory Λ k :
-  ∀ (X : Scheme.{u}), (X ⟶ Spec (CommRingCat.of k)) → Type (u + 1))
 
-#check (FlatSchemeCat.deformationCategory_spec Λ k :
-  ∀ (X : Scheme.{u}) (hX : X ⟶ Spec (CommRingCat.of k)),
-    FlatSchemeCat.deformationCategory Λ k X hX =
-      Over (Fiber.fiberInclusion.obj (FlatSchemeCat.residueObj Λ k X hX)))

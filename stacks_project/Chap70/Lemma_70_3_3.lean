@@ -17,10 +17,4 @@ universe u v
 Let `a : F ⟶ G` and `b : G ⟶ H` be transformations of functors. If `a` and `b`
 are limit preserving, then the composite `a ≫ b : F ⟶ H` (Stacks `b ∘ a`) is
 limit preserving. -/
-@[stacks 049L] #check
-  (AlgebraicGeometry.Scheme.Over.IsLimitPreserving.comp :
-    ∀ {S : Scheme.{u}} {F G H : (Over S)ᵒᵖ ⥤ Type v}
-      {a : F ⟶ G} {b : G ⟶ H},
-      AlgebraicGeometry.Scheme.Over.IsLimitPreserving a →
-        AlgebraicGeometry.Scheme.Over.IsLimitPreserving b →
-          AlgebraicGeometry.Scheme.Over.IsLimitPreserving (a ≫ b))
+

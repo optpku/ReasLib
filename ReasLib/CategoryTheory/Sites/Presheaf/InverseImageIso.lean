@@ -33,26 +33,4 @@ def presheafInverseImageIso {F G : C ⥤ D} (e : F ≅ G) (A : Type w) [Category
     presheafInverseImage G A ≅ presheafInverseImage F A :=
   (whiskeringLeft Cᵒᵖ Dᵒᵖ A).mapIso (NatIso.op e)
 
-/-- The component of `presheafInverseImageIso e A` at a presheaf `𝒢` and an
-object `x` is `𝒢.map (e.hom.app x).op`. -/
-theorem presheafInverseImageIso_hom_app {F G : C ⥤ D} (e : F ≅ G)
-    (A : Type w) [Category A] (𝒢 : Dᵒᵖ ⥤ A) (x : C) :
-    ((presheafInverseImageIso e A).hom.app 𝒢).app (op x) =
-      𝒢.map (e.hom.app x).op :=
-  sorry
-
-/-- The inverse-image isomorphism assigned to an identity natural isomorphism is
-the identity. -/
-theorem presheafInverseImageIso_refl (F : C ⥤ D) (A : Type w) [Category A] :
-    presheafInverseImageIso (Iso.refl F) A = Iso.refl (presheafInverseImage F A) :=
-  sorry
-
-/-- Opposite whiskering reverses the order of composition of natural
-isomorphisms. -/
-theorem presheafInverseImageIso_trans {F G H : C ⥤ D} (e : F ≅ G) (d : G ≅ H)
-    (A : Type w) [Category A] :
-    presheafInverseImageIso (e ≪≫ d) A =
-      presheafInverseImageIso d A ≪≫ presheafInverseImageIso e A :=
-  sorry
-
 end CategoryTheory.Functor

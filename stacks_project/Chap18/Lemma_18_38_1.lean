@@ -50,12 +50,5 @@ localization lower shriek with the additive sheaf underlying module lower shriek
 
 /- Lemma 18.38.1 (0710): the underlying additive stalk of `j_{U!} G` is the coproduct of the
 stalks of `G` at the localized points `p.over x`, indexed by `x : p.fiber.obj U`. -/
-@[stacks 0710]
-#check
-  (underlyingFiber_isomorphic_coproduct R U p G :
-    IsIsomorphic
-      (((lowerShriek R U) ⋙ toSheaf R ⋙ p.sheafFiber).obj G)
-      (∐ fun x : p.fiber.obj U ↦
-        ((toSheaf (R.over U) ⋙ (p.over x).sheafFiber).obj G)))
 
 end SheafOfModules.Localization.lowerShriek

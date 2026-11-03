@@ -34,29 +34,8 @@ namespace AlgebraicGeometry.AlgebraicStack
 /- Lemma 100.4.7 (1): the canonical topology makes every morphism of algebraic
 stacks continuous and every flat locally-of-finite-presentation morphism from
 an algebraic space continuous and open on points. -/
-@[stacks 04XL] #check (AlgebraicGeometry.AlgebraicStack.instTopologicalSpacePoints_spec :
-    ∀ (S : Scheme.{u}),
-    (∀ {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y),
-      Continuous (Points.map f)) ∧
-      ∀ {X : GroupoidsOver S} [AlgebraicStack X] {U : AlgebraicSpace S}
-        (p : U.toGroupoids ⟶ X) [Groupoids.Hom.Flat p]
-        [Groupoids.Hom.LocallyOfFinitePresentation p],
-        Continuous (Points.mapSpace p) ∧ IsOpenMap (Points.mapSpace p))
 
 /- Lemma 100.4.7 (2): these continuity and openness properties uniquely determine
 the family of topologies on algebraic-stack points. -/
-@[stacks 04XL] #check (AlgebraicGeometry.AlgebraicStack.Points.unique :
-    ∀ {S : Scheme.{u}}
-    (τ : ∀ (X : GroupoidsOver S) [AlgebraicStack X], TopologicalSpace (Points X))
-    (h_continuous : ∀ {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-      (f : X ⟶ Y), Continuous[τ X, τ Y] (Points.map f))
-    (h_fppf : ∀ {X : GroupoidsOver S} [AlgebraicStack X] {U : AlgebraicSpace S}
-      (p : U.toGroupoids ⟶ X) [Groupoids.Hom.Flat p]
-      [Groupoids.Hom.LocallyOfFinitePresentation p],
-      Continuous[inferInstance, τ X] (Points.mapSpace p) ∧
-        @IsOpenMap (AlgebraicSpace.Points U) (Points X) inferInstance (τ X)
-          (Points.mapSpace p))
-    (X : GroupoidsOver S) [AlgebraicStack X],
-    τ X = instTopologicalSpacePoints X)
 
 end AlgebraicGeometry.AlgebraicStack

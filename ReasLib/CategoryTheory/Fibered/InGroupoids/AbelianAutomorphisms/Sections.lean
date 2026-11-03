@@ -31,16 +31,6 @@ namespace Functor.IsFibered.InGroupoids
 variable {C : Type uC} [Category.{vC} C]
 variable {S : Type uS} [Category.{vS} S]
 
-/-- A category fibred in groupoids has abelian automorphism groups exactly when sections of every
-canonical local endomorphism presheaf commute under composition. -/
-@[stacks 0CJY "abelianity criterion on local sections"]
-theorem Automorphism.IsAbelian.iff_sections
-    (p : S ⥤ C) [Functor.IsFibered.InGroupoids p] :
-    Automorphism.IsAbelian p ↔
-      ∀ {U : C} (x : p.Fiber U) {T : Over U}
-        (α β : ((Functor.fiberPseudofunctor p).presheafHom x x).obj (op T)),
-        α ≫ β = β ≫ α := sorry
-
 end Functor.IsFibered.InGroupoids
 
 end CategoryTheory

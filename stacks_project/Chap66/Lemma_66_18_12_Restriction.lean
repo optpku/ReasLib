@@ -15,6 +15,3 @@ open AlgebraicGeometry.AlgebraicSpace
 universe u
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (g : X ⟶ Y) [Etale g]
 
-#check (AlgebraicGeometry.AlgebraicSpace.etaleRestrictionSheaf g (Type (u + 1)) :
-  Sheaf (smallEtaleTopology Y) (Type (u + 1)) ⥤
-    Sheaf (smallEtaleTopology X) (Type (u + 1)))

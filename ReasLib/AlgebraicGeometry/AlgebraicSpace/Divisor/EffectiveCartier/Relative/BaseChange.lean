@@ -27,37 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsRelativeEffectiveCartierDivisor
 
-/-- The inverse image of a relative effective Cartier divisor along the first
-leg of a pullback square whose new base is a scheme is an effective Cartier
-divisor. -/
-theorem of_isPullback {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) {D : AlgebraicSpace S} (i : D ⟶ X)
-    [IsRelativeEffectiveCartierDivisor f i]
-    {Y' : Over S} {X' : AlgebraicSpace S}
-    {g : ofOver Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ ofOver Y'}
-    (sq : IsPullback g' f' f g) :
-    IsEffectiveCartierDivisor (inverseImageι g' i) :=
-  sorry
-
-/-- The inverse image of a relative effective Cartier divisor along
-`pullback.fst f g`, for a morphism `g` from a scheme, is an effective Cartier
-divisor. -/
-theorem isEffectiveCartierDivisor_inverseImage_pullback_fst
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    {D : AlgebraicSpace S} (i : D ⟶ X)
-    [IsRelativeEffectiveCartierDivisor f i] {Y' : Over S}
-    (g : ofOver Y' ⟶ Y) :
-    IsEffectiveCartierDivisor (inverseImageι (pullback.fst f g) i) :=
-  sorry
-
-/-- After base change from a scheme, the inverse image of a relative effective
-Cartier divisor remains relative effective Cartier over the new base. -/
-instance inverseImage_pullback_fst {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) {D : AlgebraicSpace S} (i : D ⟶ X)
-    [IsRelativeEffectiveCartierDivisor f i] {Y' : Over S}
-    (g : ofOver Y' ⟶ Y) :
-    IsRelativeEffectiveCartierDivisor (pullback.snd f g)
-      (inverseImageι (pullback.fst f g) i) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.IsRelativeEffectiveCartierDivisor

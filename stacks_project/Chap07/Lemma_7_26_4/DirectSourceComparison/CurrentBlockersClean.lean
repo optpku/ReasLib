@@ -17,4 +17,3 @@ through the reusable localized `Type`-sheaf stack interface.
 
 @[expose] public section
 
-#check @CategoryTheory.GrothendieckTopology.PseudofunctorOver.isStackFor_cover

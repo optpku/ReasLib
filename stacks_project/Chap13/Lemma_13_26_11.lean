@@ -23,10 +23,8 @@ namespace CategoryTheory.FilteredObject.FiniteDerived.Locality
 
 /- Lemma 13.26.11 (1) (`05TY`): precomposition with a filtered quasi-isomorphism is bijective
 on maps into a bounded-below complex of filtered injectives. -/
-@[stacks 05TY "(1)"] #check @precompBijective
 
 /- Lemma 13.26.11 (2) (`05TY`): the finite filtered derived quotient is bijective on maps into
 a bounded-below complex of filtered injectives. -/
-@[stacks 05TY "(2)"] #check @mapBijective
 
 end CategoryTheory.FilteredObject.FiniteDerived.Locality

@@ -92,50 +92,7 @@ private def insertMiddleObj (X : RightAssoc) : LeftAssoc where
   snd := X.snd
   iso := Iso.refl _
 
-/-- Compatibility of the two visible components of the inserted inner pullback morphism. -/
-private theorem insertMiddleFstMap_w {X Y : RightAssoc} (f : X ⟶ Y) :
-    F.map f.fst ≫ (insertMiddleObj F G H Y).fst.iso.hom =
-      (insertMiddleObj F G H X).fst.iso.hom ≫ G.map (H.map f.snd) := sorry
-
-/-- The inner pullback component of a morphism after inserting the middle object. -/
-private def insertMiddleFstMap {X Y : RightAssoc} (f : X ⟶ Y) :
-    (insertMiddleObj F G H X).fst ⟶ (insertMiddleObj F G H Y).fst where
-  fst := f.fst
-  snd := H.map f.snd
-  w := insertMiddleFstMap_w F G H f
-
-/-- Compatibility of the inserted inner morphism with the outer identity structural
-isomorphisms. -/
-private theorem insertMiddleMap_w {X Y : RightAssoc} (f : X ⟶ Y) :
-    (π₂ F G).map (insertMiddleFstMap F G H f) ≫
-        (insertMiddleObj F G H Y).iso.hom =
-      (insertMiddleObj F G H X).iso.hom ≫ H.map f.snd := sorry
-
-/-- Insert the middle component of a morphism by applying `H` to its right component. -/
-private def insertMiddleMap {X Y : RightAssoc} (f : X ⟶ Y) :
-    insertMiddleObj F G H X ⟶ insertMiddleObj F G H Y where
-  fst := insertMiddleFstMap F G H f
-  snd := f.snd
-  w := insertMiddleMap_w F G H f
-
-/-- Inserting the middle object preserves identity morphisms. -/
-private theorem insertMiddleMapId (X : RightAssoc) :
-    insertMiddleMap F G H (𝟙 X) = 𝟙 (insertMiddleObj F G H X) := sorry
-
-/-- Inserting the middle object preserves composition of morphisms. -/
-private theorem insertMiddleMapComp {X Y Z : RightAssoc} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    insertMiddleMap F G H (f ≫ g) =
-      insertMiddleMap F G H f ≫ insertMiddleMap F G H g := sorry
-
 end inverse.Implementation
-
-/-- The explicit inverse functor to `functor`, obtained by inserting `H.obj d` as the middle
-object. -/
-def inverse : RightAssoc ⥤ LeftAssoc where
-  obj := inverse.Implementation.insertMiddleObj F G H
-  map := inverse.Implementation.insertMiddleMap F G H
-  map_id := inverse.Implementation.insertMiddleMapId F G H
-  map_comp := inverse.Implementation.insertMiddleMapComp F G H
 
 end Implementation
 

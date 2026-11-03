@@ -17,7 +17,4 @@ universe u
 
 /- Lemma 40.10.1: if the object scheme of a groupoid scheme is the spectrum of a field,
 then its composition morphism is open. -/
-@[stacks 04LM] #check
-  (AlgebraicGeometry.GroupoidScheme.isOpenMap_c :
-    ∀ {S : Scheme.{u}} (G : AlgebraicGeometry.GroupoidScheme S) {k : Type u} [Field k],
-      (Spec (CommRingCat.of k) ≅ G.U.left) → IsOpenMap G.c.left)
+

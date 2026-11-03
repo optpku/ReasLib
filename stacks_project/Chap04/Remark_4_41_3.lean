@@ -24,8 +24,5 @@ variable (p : S ⥤ C) [Functor.IsFibered.InGroupoids p]
 
 /- Remark 4.41.3: the split `2`-Yoneda co-Grothendieck model is equivalent over the base to the
 original category fibred in groupoids. -/
-@[stacks 076J]
-#check (TwoYoneda.splitToOriginal.equivalence.{v, u, vAux, uAux} p :
-  TwoYoneda.splitModel p ≌ BasedCategory.ofFunctor p)
 
 end CategoryTheory

@@ -20,8 +20,3 @@ open AlgebraicGeometry.AlgebraicStack
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicStack.Lift.p :
-  ∀ {S : Scheme.{u}} {X X' : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack X']
-    (iX : X ⟶ X') [IsThickening iX] {W : AlgebraicSpace S}
-    (x : W.toGroupoids ⟶ X) [Groupoids.Hom.Smooth x],
-    AlgebraicGeometry.AlgebraicStack.Lift.Object iX x ⥤ AlgebraicSpace.spacesEtaleSite W)

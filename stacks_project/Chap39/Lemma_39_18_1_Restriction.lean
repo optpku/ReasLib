@@ -20,9 +20,3 @@ open CategoryTheory
 
 universe u
 
-#check
-  (AlgebraicGeometry.GroupoidScheme.pullback :
-    {S : AlgebraicGeometry.Scheme.{u}} →
-      (G : AlgebraicGeometry.GroupoidScheme S) →
-      {U' : Over S} → (g : U' ⟶ G.U) →
-        AlgebraicGeometry.GroupoidScheme S)

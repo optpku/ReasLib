@@ -27,13 +27,4 @@ The second arrow, from Lemma 76.15.13, is
 `IsUniversalFirstOrder.Differentials.conormalMap iX fX (iX ≫ fX) f rfl`.
 Exactness at the middle term and epimorphy of the second arrow express the
 terminal zero. -/
-@[stacks 06BE] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder.Differentials.Transitivity.exact_and_epi :
-    ∀ {S : Scheme.{u}} {X Y Z ZX ZY : AlgebraicSpace S}
-      (iX : Z ⟶ ZX) (fX : ZX ⟶ X) (iY : Z ⟶ ZY) (fY : ZY ⟶ Y) (f : X ⟶ Y)
-      [IsUniversalFirstOrder iX fX] [IsUniversalFirstOrder iY fY]
-      [FormallyUnramified (iX ≫ fX)] [FormallyUnramified (iY ≫ fY)]
-      (sq : CommSq (𝟙 Z) (iX ≫ fX) (iY ≫ fY) f),
-      (IsUniversalFirstOrder.Differentials.Transitivity.complex iX fX iY fY f sq).Exact ∧
-        Epi (IsUniversalFirstOrder.Differentials.conormalMap iX fX (iX ≫ fX) f rfl))
 

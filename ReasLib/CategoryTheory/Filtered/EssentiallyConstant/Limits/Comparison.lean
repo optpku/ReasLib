@@ -38,20 +38,6 @@ noncomputable def colimitIso {M : I ⥤ C} (hM : IsFiltered.IsEssentiallyConstan
 
 namespace colimitIso
 
-/-- The forward selected-to-chosen colimit comparison carries each selected cocone leg to the
-chosen colimit leg. -/
-@[reassoc (attr := simp)]
-theorem hom_ι {M : I ⥤ C} (hM : IsFiltered.IsEssentiallyConstant M)
-    [HasColimit M] (i : I) :
-    hM.colimitCocone.cocone.ι.app i ≫ hM.colimitIso.hom = colimit.ι M i := sorry
-
-/-- The inverse chosen-to-selected colimit comparison carries each chosen colimit leg to the
-selected cocone leg. -/
-@[reassoc (attr := simp)]
-theorem ι_inv {M : I ⥤ C} (hM : IsFiltered.IsEssentiallyConstant M)
-    [HasColimit M] (i : I) :
-    colimit.ι M i ≫ hM.colimitIso.inv = hM.colimitCocone.cocone.ι.app i := sorry
-
 end colimitIso
 
 end IsFiltered.IsEssentiallyConstant
@@ -67,24 +53,9 @@ noncomputable def limitIso {M : I ⥤ C} (hM : IsCofiltered.IsEssentiallyConstan
 
 namespace limitIso
 
-/-- The forward chosen-to-selected limit comparison carries each selected projection to the
-chosen limit projection. -/
-@[reassoc (attr := simp)]
-theorem hom_π {M : I ⥤ C} (hM : IsCofiltered.IsEssentiallyConstant M)
-    [HasLimit M] (i : I) :
-    hM.limitIso.hom ≫ hM.limitCone.cone.π.app i = limit.π M i := sorry
-
-/-- The inverse selected-to-chosen limit comparison carries each chosen projection to the
-selected cone projection. -/
-@[reassoc (attr := simp)]
-theorem inv_π {M : I ⥤ C} (hM : IsCofiltered.IsEssentiallyConstant M)
-    [HasLimit M] (i : I) :
-    hM.limitIso.inv ≫ limit.π M i = hM.limitCone.cone.π.app i := sorry
-
 end limitIso
 
 end IsCofiltered.IsEssentiallyConstant
 
 end CategoryTheory
-
 

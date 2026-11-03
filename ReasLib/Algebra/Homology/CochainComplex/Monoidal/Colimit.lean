@@ -37,18 +37,6 @@ variable {J : Type w} [Category.{w'} J] [HasColimitsOfShape J C]
 variable [∀ X : C, PreservesColimitsOfShape J (tensorLeft X)]
 variable [∀ X : C, PreservesColimitsOfShape J (tensorRight X)]
 
-/-- Tensoring integer cochain complexes on the left preserves colimits of a fixed shape when
-ambient tensoring does. -/
-@[stacks 0FPB "left cochain tensor preserves shaped colimits", instance]
-theorem tensorLeftPreservesColimitsOfShape (K : CochainComplex C ℤ) :
-    PreservesColimitsOfShape J (tensorLeft K) := sorry
-
-/-- Tensoring integer cochain complexes on the right preserves colimits of a fixed shape when
-ambient tensoring does. -/
-@[stacks 0FPB "right cochain tensor preserves shaped colimits", instance]
-theorem tensorRightPreservesColimitsOfShape (K : CochainComplex C ℤ) :
-    PreservesColimitsOfShape J (tensorRight K) := sorry
-
 end Shape
 
 section Size
@@ -57,18 +45,6 @@ variable [HasColimitsOfSize.{w', w} C]
 variable [∀ X : C, PreservesColimitsOfSize.{w', w} (tensorLeft X)]
 variable [∀ X : C, PreservesColimitsOfSize.{w', w} (tensorRight X)]
 
-/-- Tensoring integer cochain complexes on the left preserves all colimits in a fixed universe
-range when ambient tensoring does. -/
-@[stacks 0FPB "left cochain tensor preserves sized colimits", instance]
-theorem tensorLeftPreservesColimitsOfSize (K : CochainComplex C ℤ) :
-    PreservesColimitsOfSize.{w', w} (tensorLeft K) := sorry
-
-/-- Tensoring integer cochain complexes on the right preserves all colimits in a fixed universe
-range when ambient tensoring does. -/
-@[stacks 0FPB "right cochain tensor preserves sized colimits", instance]
-theorem tensorRightPreservesColimitsOfSize (K : CochainComplex C ℤ) :
-    PreservesColimitsOfSize.{w', w} (tensorRight K) := sorry
-
 end Size
 
 section All
@@ -76,18 +52,6 @@ section All
 variable [HasColimits C]
 variable [∀ X : C, PreservesColimits (tensorLeft X)]
 variable [∀ X : C, PreservesColimits (tensorRight X)]
-
-/-- Tensoring integer cochain complexes on the left preserves all colimits when ambient
-tensoring does. -/
-@[stacks 0FPB "left cochain tensor preserves colimits"]
-theorem tensorLeftPreservesColimits (K : CochainComplex C ℤ) :
-    PreservesColimits (tensorLeft K) := sorry
-
-/-- Tensoring integer cochain complexes on the right preserves all colimits when ambient
-tensoring does. -/
-@[stacks 0FPB "right cochain tensor preserves colimits"]
-theorem tensorRightPreservesColimits (K : CochainComplex C ℤ) :
-    PreservesColimits (tensorRight K) := sorry
 
 end All
 

@@ -19,8 +19,4 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 `X' ⊂ X` be an open subspace. Let `f : Y ⟶ X` be a morphism of algebraic spaces over `S`.
 Then `f` factors through `X'` if and only if `|f| : |Y| ⟶ |X|` factors through
 `|X'| ⊂ |X|`. -/
-@[stacks 03IE] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsOpenImmersion.exists_lift_iff_range_subset :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (i : Z ⟶ X) [IsOpenImmersion i] (f : Y ⟶ X),
-      (∃ g : Y ⟶ Z, g ≫ i = f) ↔
-        Set.range (Points.map f) ⊆ Set.range (Points.map i))
+

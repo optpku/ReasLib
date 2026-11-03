@@ -24,4 +24,3 @@ variable (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
 and `Y'` and `X` are Tor independent over `Y`. -/
 @[stacks 0E5B] #check (CategoryTheory.IsPullback g' f' f g : Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.TorIndependentOver (Over.mk f) (Over.mk g) : Prop)

@@ -23,13 +23,4 @@ universe u
 
 namespace IsGRing
 
-/-- The G-ring property of commutative rings is invariant under isomorphisms. -/
-instance isClosedUnderIsomorphisms :
-    CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms
-      (fun A : CommRingCat.{u} ↦ IsGRing A) := sorry
-
-/-- The G-ring property is local for finite principal-open covers. -/
-instance ringPropertyIsLocal :
-    RingPropertyIsLocal (fun A : CommRingCat.{u} ↦ IsGRing A) := sorry
-
 end IsGRing

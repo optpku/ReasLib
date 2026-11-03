@@ -36,7 +36,3 @@ open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace CategoryTheory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.pullback.inclusionIso :
-  ∀ {S : Scheme.{u}} {Y X : AlgebraicSpace S} (f : Y ⟶ X),
-    DerivedQCoh.pullback f ⋙ DerivedQCoh.inclusion Y ≅
-      DerivedQCoh.inclusion X ⋙ modulePullbackDerived f)

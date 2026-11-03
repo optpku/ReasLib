@@ -48,51 +48,11 @@ def forallAffine {S : Scheme.{u}} (P : MorphismProperty (AlgebraicSpace S))
   ∀ {Z : Over S} (g : ofOver Z ⟶ Y),
     AlgebraicGeometry.IsAffine Z.left → P (pullbackAlongScheme.snd f g)
 
-/-- Some surjective étale scheme atlas of the target gives a base change with `P`.
-Stacks, Tags 040Y (5), 03MM (5), `tex/spaces-morphisms.tex:4409–4410,5845–5846`. -/
-def existsSurjectiveEtaleTarget {S : Scheme.{u}}
-    (P : MorphismProperty (AlgebraicSpace S)) {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) : Prop :=
-  ∃ (V : Over S) (b : ofOver V ⟶ Y),
-    (over (@AlgebraicGeometry.Etale)).presheaf b ∧
-      Surjective b ∧ P (pullbackAlongScheme.snd f b)
-
-/-- Some surjective étale scheme atlas of the source gives a composite with `P`.
-Stacks, Tags 040Y (6), 03MM (6), `tex/spaces-morphisms.tex:4411–4413,5847–5849`. -/
-def existsSurjectiveEtaleSource {S : Scheme.{u}}
-    (P : MorphismProperty (AlgebraicSpace S)) {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) : Prop :=
-  ∃ (U : Over S) (φ : ofOver U ⟶ X),
-    (over (@AlgebraicGeometry.Etale)).presheaf φ ∧ Surjective φ ∧ P (φ ≫ f)
-
 /-- The universal étale scheme-square criterion is the existing canonical lift.
 Stacks, Tag 03MJ (1), `tex/spaces-morphisms.tex:4097–4116`. -/
 abbrev forallEtaleSquare {S : Scheme.{u}} (Q : MorphismProperty Scheme.{u})
     {X Y : AlgebraicSpace S} (f : X ⟶ Y) : Prop :=
   etaleLocal Q f
-
-/-- Some étale scheme square has surjective source leg and top arrow with `Q`.
-Surjectivity of the target leg is not required.
-Stacks, Tag 03MJ (2), `tex/spaces-morphisms.tex:4097–4118`. -/
-def existsEtaleSquare {S : Scheme.{u}} (Q : MorphismProperty Scheme.{u})
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) : Prop :=
-  ∃ (U V : Over S) (a : ofOver U ⟶ X) (b : ofOver V ⟶ Y) (h : U ⟶ V),
-    (over (@AlgebraicGeometry.Etale)).presheaf a ∧
-      (over (@AlgebraicGeometry.Etale)).presheaf b ∧
-        a ≫ f = ofOverMap h ≫ b ∧ Surjective a ∧ Q h.left
-
-/-- Zariski coverings of the target and its full inverse images have pieces with `P`.
-The range equality specifies the entire inverse image, including empty ones.
-Stacks, Tags 040Y (9), 03MM (9), `tex/spaces-morphisms.tex:4432–4434,5868–5870`. -/
-def existsZariskiCover {S : Scheme.{u}} (P : MorphismProperty (AlgebraicSpace S))
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) : Prop :=
-  ∃ 𝒱 : ZariskiCover.{u, v} Y, ∀ i : 𝒱.I₀,
-    ∃ (Xi : AlgebraicSpace S) (ι : Xi ⟶ X) (_ : IsOpenImmersion ι)
-      (𝒰 : ZariskiCover.{u, v} Xi) (h : ∀ j, 𝒰.X j ⟶ 𝒱.X i),
-      (∀ j, 𝒰.f j ≫ ι ≫ f = h j ≫ 𝒱.f i) ∧
-        (∀ j, P (h j)) ∧
-          Set.range (Points.map ι) =
-            (Points.map f) ⁻¹' Set.range (Points.map (𝒱.f i))
 
 /-- Some target cover for `K` has base-change projections with `P`.
 Stacks, Tag 0CG1 (e), `additional-sources-1.md:194072–194073`, for smooth `K`;
@@ -109,64 +69,5 @@ def existsCoverOnSource {S : Scheme.{u}} (P : MorphismProperty (AlgebraicSpace S
     (K : Precoverage (AlgebraicSpace S)) {X Y : AlgebraicSpace S}
     (f : X ⟶ Y) : Prop :=
   ∃ 𝒰 : K.ZeroHypercover.{u} X, ∀ i : 𝒰.I₀, P (𝒰.f i ≫ f)
-
-/-- A surjective étale scheme atlas of the target has `P` on every pullback
-projection. This is the presentation-independent version of
-`existsSurjectiveEtaleTarget`.
-Stacks, Tag 03MM (5), `tex/spaces-morphisms.tex:5845–5846`. -/
-def existsEtaleOnTarget {S : Scheme.{u}} (P : MorphismProperty (AlgebraicSpace S))
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) : Prop :=
-  ∃ (V : Over S) (b : ofOver V ⟶ Y), Etale b ∧ Surjective b ∧
-    ∀ {W : AlgebraicSpace S} {pV : W ⟶ ofOver V} {pX : W ⟶ X},
-      IsPullback pV pX b f → P pV
-
-/-- The chosen and arbitrary pullback formulations agree for an
-isomorphism-invariant property.
-Stacks, Tags 040Y (3), 03MM (3), `tex/spaces-morphisms.tex:4405–4406,5841–5842`. -/
-theorem forallScheme_iff_isPullback {S : Scheme.{u}}
-    (P : MorphismProperty (AlgebraicSpace S)) [P.RespectsIso]
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    forallScheme P f ↔
-      ∀ {Z : Over S} {W : AlgebraicSpace S} {g : ofOver Z ⟶ Y}
-        {pZ : W ⟶ ofOver Z} {pX : W ⟶ X},
-        IsPullback pZ pX g f → P pZ :=
-  sorry
-
-/-- Étale locality on the source and target, together with arbitrary base-change
-stability, gives the base-change, atlas, cover, and Zariski criteria.
-Stacks, Tags 040Y and 03MM, `tex/spaces-morphisms.tex:4398–4461,5834–5876`;
-the covering argument is Tag 0CG1 (e),(f),
-`additional-sources-1.md:194072–194075`, restricted to étale coverings. -/
-theorem tfae {S : Scheme.{u}} (P : MorphismProperty (AlgebraicSpace S))
-    [P.IsLocalAtSource (@etalePrecoverage S)]
-    [P.IsLocalAtTarget (@etalePrecoverage S)] [P.IsStableUnderBaseChange]
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    List.TFAE
-      [ P f, forallScheme P f, forallAffine P f
-      , existsSurjectiveEtaleTarget P f, existsSurjectiveEtaleSource P f
-      , existsZariskiCover.{u, v} P f, existsEtaleOnTarget P f
-      , existsCoverOnTarget P (@etalePrecoverage S) f
-      , existsCoverOnSource P (@etalePrecoverage S) f ] :=
-  sorry
-
-/-- The lift of an étale-local scheme property has the eight generic criteria.
-Arbitrary base-change stability is required only for the arbitrary scheme and
-affine base-change tests. There is no smooth locality hypothesis.
-Stacks, Tag 03MJ and Remark 67.22.4,
-`tex/spaces-morphisms.tex:4097–4118,4213–4218`, and the generic argument of
-Tags 040Y, 03MM, `tex/spaces-morphisms.tex:4398–4461,5834–5876`. -/
-theorem etaleLocal_tfae {S : Scheme.{u}} (Q : MorphismProperty Scheme.{u})
-    [IsEtaleLocalAtSourceAndTarget Q] [Q.IsStableUnderBaseChange]
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    List.TFAE
-      [ etaleLocal Q f
-      , forallScheme (etaleLocal Q) f
-      , forallAffine (etaleLocal Q) f
-      , existsSurjectiveEtaleTarget (etaleLocal Q) f
-      , existsSurjectiveEtaleSource (etaleLocal Q) f
-      , forallEtaleSquare Q f
-      , existsEtaleSquare Q f
-      , existsZariskiCover.{u, v} (etaleLocal Q) f ] :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace.Locality.Criteria

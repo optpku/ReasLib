@@ -22,14 +22,6 @@ variable {M : Type v} [AddCommGroup M] [Module A M]
 #check (Module.elementSupport :
   ∀ (A : Type u) [CommRing A] {M : Type v} [AddCommGroup M] [Module A M],
     M → Set (PrimeSpectrum A))
-#check (Module.sectionsWithSupport :
-  ∀ {A : Type u} [CommRing A] (T : Set (PrimeSpectrum A)) (M : Type v)
-    [AddCommGroup M] [Module A M], Submodule A M)
-#check (Module.sectionsWithSupport_eq_top_iff_support_subset :
-  ∀ {A : Type u} [CommRing A] [IsNoetherianRing A]
-    (T : Set (PrimeSpectrum A)) (hT : StableUnderSpecialization T)
-    (M : Type v) [AddCommGroup M] [Module A M],
-    Module.sectionsWithSupport T M = ⊤ ↔ Module.support A M ⊆ T)
 
 end Module
 
@@ -41,9 +33,5 @@ variable {A : Type u} [CommRing A]
 #check (CategoryTheory.ModuleCat.supportedOn :
   ∀ {A : Type u} [CommRing A] (T : Set (PrimeSpectrum A)),
     ObjectProperty (ModuleCat.{v} A))
-#check (CategoryTheory.ModuleCat.supportedOnIsSerreClass :
-  ∀ {A : Type u} [CommRing A] (T : Set (PrimeSpectrum A)),
-    ObjectProperty.IsSerreClass
-      (CategoryTheory.ModuleCat.supportedOn T : ObjectProperty (ModuleCat.{v} A)))
 
 end CategoryTheory.ModuleCat

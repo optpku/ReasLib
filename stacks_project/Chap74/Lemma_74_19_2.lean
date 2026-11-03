@@ -19,9 +19,4 @@ variable (S : Scheme.{u})
 
 /- Lemma 74.19.2: the property `P(f)` given by “`f` is locally quasi-finite” is
 étale local on the source. -/
-@[stacks 06F5] #check
-  (AlgebraicGeometry.AlgebraicSpace.FiniteType.locallyQuasiFiniteIsLocalAtSourceEtale :
-    MorphismProperty.IsLocalAtSource
-      (@LocallyOfFiniteType S ⊓ @LocallyQuasiFinite S :
-        MorphismProperty (AlgebraicSpace S))
-      (@etalePrecoverage S))
+

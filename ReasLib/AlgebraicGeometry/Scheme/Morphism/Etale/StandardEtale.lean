@@ -46,13 +46,5 @@ theorem isStandardEtaleOver_iff
           (f.appLE (V : S.Opens) (U : X.Opens) e).hom.toAlgebra :=
   Iff.rfl
 
-/-- A scheme morphism is etale at a point exactly when the point has an affine neighborhood
-whose coordinate-ring map over a fixed affine target neighborhood is standard etale. -/
-theorem etaleAt_iff_exists_affineOpen_over_isStandardEtale
-    (x : X) (V : S.affineOpens) (hxV : f x ∈ (V : S.Opens)) :
-    f.EtaleAt x ↔
-      ∃ U : X.affineOpens, x ∈ (U : X.Opens) ∧
-        f.IsStandardEtaleOver V U := sorry
-
 end Scheme.Hom
 end AlgebraicGeometry

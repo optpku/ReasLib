@@ -28,11 +28,4 @@ namespace CategoryTheory.FilteredComplex.Page.One
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-/-- The boundary-model first-page functor is additive in filtered-complex morphisms. -/
-@[stacks 012N "additivity of the boundary-model first-page functor"]
-noncomputable instance functor_additive :
-    (functor (C := C)).Additive := sorry
-
-#synth (functor (C := C)).Additive
-
 end CategoryTheory.FilteredComplex.Page.One

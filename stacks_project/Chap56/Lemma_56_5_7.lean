@@ -25,11 +25,4 @@ universe u
 Fourier--Mukai assignment is an equivalence between kernels flat over the source
 with vanishing positive higher direct images for every quasicoherent input, and
 exact relatively R-linear functors commuting with arbitrary direct sums. -/
-@[stacks 0FZH] #check
-  (AlgebraicGeometry.Scheme.QCoh.exactFourierMukai_isEquivalence :
-    ∀ {R : Type u} [CommRing R] {X Y : Scheme.{u}}
-      (x : X ⟶ Spec (CommRingCat.of R))
-      (y : Y ⟶ Spec (CommRingCat.of R))
-      [CompactSpace X] [IsAffineHom (prod.lift (𝟙 X) (𝟙 X))]
-      [HasInjectiveResolutions (Limits.pullback x y).Modules],
-      (AlgebraicGeometry.Scheme.QCoh.exactFourierMukai x y).IsEquivalence)
+

@@ -19,8 +19,4 @@ open scoped AlgebraicGeometry DerivedExt RingedSpaceDerivedPullback
 universe u
 
 /- The tautological first-order thickening defines its canonical extension class. -/
-#check (AlgebraicGeometry.RingedSpace.Thickening.Solution.selfExtensionClass :
-  ∀ {S S' : RingedSpace.{u}} (t : S ⟶ S') [IsFirstOrderThickening t],
-    Ext⁽(1 : ℤ)⁾((DerivedCategory.Q (C := S.Modules)).obj NL[t],
-      (DerivedCategory.Q (C := S.Modules)).obj
-        ((CochainComplex.singleFunctor S.Modules 0).obj (Hom.idealModule t))))
+

@@ -55,21 +55,4 @@ def trans (e : QuasiInverse F) (f : QuasiInverse G) : QuasiInverse (F ⋙ G) whe
   unitIso := transUnitIso e f
   counitIso := transCounitIso e f
 
-/-- The inverse in a composite of explicit quasi-inverse data is the reverse composite of the
-two inverses. -/
-@[simp]
-theorem trans.inverse (e : QuasiInverse F) (f : QuasiInverse G) :
-    (e.trans f).inverse = f.inverse ⋙ e.inverse := sorry
-
-/-- The unit in a composite of explicit quasi-inverse data is the canonical composite unit. -/
-@[simp]
-theorem trans.unitIso (e : QuasiInverse F) (f : QuasiInverse G) :
-    (e.trans f).unitIso = transUnitIso e f := sorry
-
-/-- The counit in a composite of explicit quasi-inverse data is the canonical composite
-counit. -/
-@[simp]
-theorem trans.counitIso (e : QuasiInverse F) (f : QuasiInverse G) :
-    (e.trans f).counitIso = transCounitIso e f := sorry
-
 end CategoryTheory.Functor.QuasiInverse

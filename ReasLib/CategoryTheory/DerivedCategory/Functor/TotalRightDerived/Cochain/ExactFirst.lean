@@ -63,32 +63,6 @@ noncomputable def unit
     RightDerived.Composition.iteratedUnit
       F.obj.mapDerivedCategoryFactors.inv (RightDerived.Cochain.unit G)
 
-/-- If the exact first functor preserves injectives, its iterated model is a right-derived
-functor of the underived composite. -/
-@[stacks 05T2 "exact-first iterated right-derived model"]
-noncomputable instance isRightDerived
-    (F : A ⥤ₑ B) (G : B ⥤ C) [G.Additive] [F.obj.PreservesInjectiveObjects]
-    [(RightDerived.Cochain.toDerived G).HasRightDerivedFunctor
-      (HomologicalComplex.quasiIso B (up ℤ))] :
-    (F.mapDerivedCategory ⋙ RightDerived.Cochain.functor G).IsRightDerivedFunctor
-      (unit F G) (HomologicalComplex.quasiIso A (up ℤ)) := sorry
-
-/-- Total right derivation commutes with precomposition by an exact functor which preserves
-injective objects. Both maps are the canonical right-derived uniqueness transformations. -/
-@[stacks 05T2 "total right derivation after an exact functor"]
-noncomputable def iso
-    (F : A ⥤ₑ B) (G : B ⥤ C) [G.Additive] [F.obj.PreservesInjectiveObjects]
-    [(RightDerived.Cochain.toDerived G).HasRightDerivedFunctor
-      (HomologicalComplex.quasiIso B (up ℤ))]
-    [(RightDerived.Cochain.toDerived (F.obj ⋙ G)).HasRightDerivedFunctor
-      (HomologicalComplex.quasiIso A (up ℤ))] :
-    F.mapDerivedCategory ⋙ RightDerived.Cochain.functor G ≅
-      RightDerived.Cochain.functor (F.obj ⋙ G) :=
-  RightDerived.natIsoOfIso
-    (DerivedCategory.Q : CochainComplex A ℤ ⥤ DerivedCategory A)
-    (HomologicalComplex.quasiIso A (up ℤ))
-    (unit F G) (RightDerived.Cochain.unit (F.obj ⋙ G)) (Iso.refl _)
-
 /- The only deferred fact is the proposition that the iterated model has the universal
 right-derived property. The comparison functors, units, and both maps of `iso` are explicit. -/
 

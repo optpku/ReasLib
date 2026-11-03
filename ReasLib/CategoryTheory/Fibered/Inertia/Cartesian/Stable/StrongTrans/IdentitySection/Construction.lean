@@ -30,24 +30,6 @@ namespace FiberedCategoryOver.Inertia
 
 variable {C : Type u} [Category.{v} C]
 
-variable (C) in
-/-- The identity-automorphism section is a strong transformation from the identity
-pseudofunctor to the fibred-inertia pseudofunctor. -/
-@[stacks 04Z3 "cartesian inertia identity-section strong transformation"]
-def identitySection.strongTrans :
-    Pseudofunctor.StrongTrans
-      (Pseudofunctor.id
-        (FiberedCategoryOver.{u, v, max w vS, vS} C))
-      ((pseudofunctor C) :
-        Pseudofunctor
-          (FiberedCategoryOver.{u, v, max w vS, vS} C)
-          (FiberedCategoryOver.{u, v, max w vS, vS} C)) :=
-  Bicategory.LocallyInducedBicategory.StrongTrans.fromId
-    (objectLift.{u, v, vS, max w vS} C)
-    objectLift.map_mem
-    (objectLift.identitySection.strongTrans.{u, v, vS, w} C)
-    (objectLift.identitySection.strongTrans.app_mem.{u, v, vS, w})
-
 end FiberedCategoryOver.Inertia
 
 end CategoryTheory

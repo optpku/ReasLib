@@ -24,12 +24,8 @@ open CategoryTheory.End.Power
 
 /- Lemma 20.39.2 (0H3D): if the kernels of the positive powers of an endomorphism stabilize, the
 canonical cokernel augmentation of the quotient tower and the two-term tower is a pro-isomorphism. -/
-@[stacks 0H3D]
-#check @CategoryTheory.End.Power.augmentation_isIso
 
 /- The fixed-shift inverse data underlying the pro-isomorphism. -/
-@[stacks 0H3D]
-#check @CategoryTheory.End.Power.existsShiftInverse
 
 /- The source objects and transitions are exposed through the reusable system API. -/
 @[stacks 0H3D]

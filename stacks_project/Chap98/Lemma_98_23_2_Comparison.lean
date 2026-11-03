@@ -15,11 +15,6 @@ universe u
 
 /- Lemma 98.23.2: The canonical derived cotangent comparison along an algebra
 homomorphism is available through the mathematical comparison owner. -/
-#check (Algebra.NaiveCotangent.naiveCotangentMap :
-  ∀ {Λ A' A : Type u} [CommRing Λ] [CommRing A'] [CommRing A]
-    [Algebra Λ A'] [Algebra Λ A] (π : A' →ₐ[Λ] A),
-    Algebra.naiveCotangentObject Λ A ⟶
-      @Algebra.naiveCotangentObject A' A _ _ π.toRingHom.toAlgebra)
 
 #check (Algebra.NaiveCotangent.squareZeroKernelModule :
   ∀ {Λ A' A : Type u} [CommRing Λ] [CommRing A'] [CommRing A]

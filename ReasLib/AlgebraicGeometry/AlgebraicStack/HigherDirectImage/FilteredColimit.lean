@@ -31,40 +31,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- Let `f : X ⟶ Y` be a quasi-compact and quasi-separated
-morphism of algebraic stacks. If `ℱ` is a filtered diagram of abelian sheaves
-on `X` in the fppf topology, then for every `p : ℕ` the canonical map
-`colimit.post ℱ (higherDirectImageFunctor f StandardTopology.fppf p)` is an
-isomorphism. -/
-@[stacks 0GQW]
-instance higherDirectImageFunctor_fppf_colimitComparison_isIso
-    {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y)
-    [AlgebraicStack X] [AlgebraicStack Y] [QuasiCompact f] [QuasiSeparated f]
-    [HasSheafify X.fppfTopology AddCommGrpCat.{u + 1}]
-    [HasSheafify Y.fppfTopology AddCommGrpCat.{u + 1}]
-    [HasInjectiveResolutions (Sheaf X.fppfTopology AddCommGrpCat.{u + 1})]
-    {I : Type (u + 1)} [Category.{u + 1} I] [IsFiltered I]
-    (ℱ : I ⥤ Sheaf X.fppfTopology AddCommGrpCat.{u + 1})
-    [HasColimit ℱ] (p : ℕ)
-    [HasColimit (ℱ ⋙ higherDirectImageFunctor f StandardTopology.fppf p)] :
-    IsIso (colimit.post ℱ (higherDirectImageFunctor f StandardTopology.fppf p)) := sorry
-
-/-- Let `f : X ⟶ Y` be a quasi-compact and quasi-separated
-morphism of algebraic stacks. If `ℱ` is a filtered diagram of abelian sheaves
-on `X_étale`, then for every `p : ℕ` the canonical map
-`colimit.post ℱ (higherDirectImageFunctor f StandardTopology.etale p)` is an
-isomorphism. -/
-@[stacks 0GQW]
-instance higherDirectImageFunctor_etale_colimitComparison_isIso
-    {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y)
-    [AlgebraicStack X] [AlgebraicStack Y] [QuasiCompact f] [QuasiSeparated f]
-    [HasSheafify X.etaleTopology AddCommGrpCat.{u + 1}]
-    [HasSheafify Y.etaleTopology AddCommGrpCat.{u + 1}]
-    [HasInjectiveResolutions (Sheaf X.etaleTopology AddCommGrpCat.{u + 1})]
-    {I : Type (u + 1)} [Category.{u + 1} I] [IsFiltered I]
-    (ℱ : I ⥤ Sheaf X.etaleTopology AddCommGrpCat.{u + 1})
-    [HasColimit ℱ] (p : ℕ)
-    [HasColimit (ℱ ⋙ higherDirectImageFunctor f StandardTopology.etale p)] :
-    IsIso (colimit.post ℱ (higherDirectImageFunctor f StandardTopology.etale p)) := sorry
-
 end AlgebraicGeometry.AlgebraicStack

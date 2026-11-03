@@ -36,17 +36,5 @@ The `unbotD`/`toNat` conversion is centralized here because
 noncomputable def quotientKrullDim {A : Type u} [CommRing A] (p : PrimeSpectrum A) : ℤ :=
   (((ringKrullDim (A ⧸ p.asIdeal)).unbotD 0).toNat : ℤ)
 
-/-- Unfolding the prime-quotient Krull dimension exposes its canonical model. -/
-@[simp, stacks 0ECF "prime-quotient Krull dimension formula"]
-theorem quotientKrullDim_apply {A : Type u} [CommRing A] (p : PrimeSpectrum A) :
-    quotientKrullDim p = (((ringKrullDim (A ⧸ p.asIdeal)).unbotD 0).toNat : ℤ) := sorry
-
 end PrimeSpectrum
 
-/-- Lemma 10.105.10: a Noetherian local ring is catenary exactly when the function sending a
-prime `p` to `dim (A ⧸ p)` is a dimension function on `Spec A`. -/
-@[stacks 0ECF]
-theorem isCatenaryRing_iff_primeQuotientKrullDimension_isDimensionFunction
-    (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] :
-    IsCatenaryRing A ↔
-      IsDimensionFunction (PrimeSpectrum.quotientKrullDim (A := A)) := sorry

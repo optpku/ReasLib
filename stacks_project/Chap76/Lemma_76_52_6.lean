@@ -21,12 +21,4 @@ universe u
 preserves `Y`-perfectness: if `K` in `D(𝒪_X)` is `Y`-perfect, then
 `L(g')* K` is `Y'`-perfect, where `X' = Y' ×_Y X` and `g' : X' ⟶ X` is the
 projection. -/
-@[stacks 0DKT] #check
-  (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.IsPerfectRelativeTo.baseChange :
-    ∀ {S : Scheme.{u}} {X Y Y' : AlgebraicSpace S}
-      (f : X ⟶ Y) [Flat f] [LocallyOfFinitePresentation f] (g : Y' ⟶ Y)
-      (K : ModuleDerived X),
-      AlgebraicGeometry.AlgebraicSpace.ModuleDerived.IsPerfectRelativeTo f K →
-        AlgebraicGeometry.AlgebraicSpace.ModuleDerived.IsPerfectRelativeTo
-          (pullback.snd f g)
-          ((AlgebraicGeometry.AlgebraicSpace.ModuleDerived.pullback (pullback.fst f g)).obj K))
+

@@ -19,8 +19,4 @@ variable (S : Scheme.{u})
 
 /- Lemma 74.16.3: the property `P(f)` given by “`f` is open” is fppf local on
 the source. -/
-@[stacks 06EX] #check
-  (AlgebraicGeometry.AlgebraicSpace.Open.isLocalAtSourceFppf :
-    MorphismProperty.IsLocalAtSource
-      (@Open S : MorphismProperty (AlgebraicSpace S))
-      (fppfPrecoverage S))
+

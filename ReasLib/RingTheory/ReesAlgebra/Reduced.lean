@@ -28,8 +28,4 @@ namespace ReesAlgebra
 
 variable {R : Type u} [CommRing R]
 
-/-- The Rees algebra of an ideal in a reduced commutative ring is reduced. -/
-@[stacks 052S "reduced Rees algebra"]
-instance instIsReduced (I : Ideal R) [IsReduced R] : IsReduced (reesAlgebra I) := sorry
-
 end ReesAlgebra

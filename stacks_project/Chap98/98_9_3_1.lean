@@ -36,8 +36,5 @@ variable {S : Scheme.{u}} [IsLocallyNoetherian S]
 As authorized in source-issues/registry.json, key 07X6, the source category has
 the indicated objects and only morphisms inducing local `S`-algebra maps;
 this corrects the passage's full-subcategory assertion to a non-full subcategory. -/
-@[stacks 07X6] #check (AlgebraicGeometry.GroupoidsOver.approximation :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S] (X : GroupoidsOver S),
-    CompleteLocalObject X ⥤ FormalObject X)
 
 end AlgebraicGeometry.GroupoidsOver

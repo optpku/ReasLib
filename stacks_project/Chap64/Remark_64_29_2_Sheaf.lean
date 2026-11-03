@@ -25,20 +25,4 @@ variable (Λ : Type (u + 1)) [Ring Λ] [Finite Λ]
 variable [HasWeakSheafify X.smallEtaleTopology (ModuleCat.{u + 1} Λ)]
 variable [∀ U : X.Etale, HasWeakSheafify (X.smallEtaleTopology.over U) (ModuleCat.{u + 1} Λ)]
 
-/-- The locally constant sheaf associated to a finite discrete fundamental-group module. -/
-abbrev sheafOfPi1Module
-    (M : (finiteTypeDiscreteModule Λ
-      (Aut (GeometricPoint.finiteFiber xbar))).FullSubcategory) :
-    Sheaf X.smallEtaleTopology (ModuleCat.{u + 1} Λ) :=
-  associatedSheaf Λ xbar M
-
-/-- The sheaf associated to a finite discrete fundamental-group module is locally constant
-of finite type. -/
-instance sheafOfPi1Module_isFiniteTypeLocallyConstant
-    (M : (finiteTypeDiscreteModule Λ
-      (Aut (GeometricPoint.finiteFiber xbar))).FullSubcategory) :
-    Sheaf.IsFiniteTypeLocallyConstantModule (sheafOfPi1Module xbar Λ M) :=
-  ((finiteTypeLocallyConstantModule_equivalence_finitePi1LambdaModules Λ xbar).inverse.obj
-    M).property
-
 end AlgebraicGeometry.Scheme

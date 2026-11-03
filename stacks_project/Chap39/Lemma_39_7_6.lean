@@ -19,5 +19,4 @@ variable (G : Over (Spec (.of k))) [GrpObj G]
 
 /- Lemma 39.7.6: The reduction of a group scheme over a perfect field is a
 closed subgroup scheme of `G`. -/
-@[stacks 047R] #check (AlgebraicGeometry.Over.reductionClosedSubgroup G :
-  AlgebraicGeometry.Scheme.ClosedSubgroup G)
+

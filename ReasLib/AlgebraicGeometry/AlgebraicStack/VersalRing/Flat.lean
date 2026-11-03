@@ -21,15 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- The spectrum morphism of a complete local object with formally versal
-maximal-adic restriction is flat when the algebraic stack is locally of finite
-type over a locally Noetherian scheme. -/
-instance isFlat_yonedaOfObject {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {X : GroupoidsOver S} [AlgebraicStack X]
-    [AlgebraicStack.LocallyOfFiniteType (baseProjection.{u + 1, u, u + 1} X)]
-    (x : CompleteLocalObject X)
-    [hversal : GroupoidsOver.FormalObject.IsVersal (FormalObject.restriction x)] :
-    Flat (yonedaOfObject x.base.toS x.object x.over_obj) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

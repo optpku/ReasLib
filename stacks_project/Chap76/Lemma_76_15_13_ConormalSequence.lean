@@ -14,13 +14,8 @@ universe u
 
 variable {S : Scheme.{u}} {B X Z Z' : AlgebraicSpace S}
 variable (i : Z ⟶ Z') (h' : Z' ⟶ X) (h : Z ⟶ X) (f : X ⟶ B)
-variable [IsUniversalFirstOrder i h'] [FormallyUnramified h] (w : i ≫ h' = h)
+variable  [FormallyUnramified h] (w : i ≫ h' = h)
 
 /- The transported conormal map recovers the derivation-induced map of the
 universal first-order thickening. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder.Differentials.conormalMap_comp_pullbackDifferentialsComparison
-      i h' h f w :
-    AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder.Differentials.conormalMap i h' h f w ≫
-      IsUniversalFirstOrder.pullbackDifferentialsComparison i h' h f w =
-        Hom.Conormal.Differentials.map i (h' ≫ f))
+

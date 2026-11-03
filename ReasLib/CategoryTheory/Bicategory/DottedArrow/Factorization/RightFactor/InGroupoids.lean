@@ -29,12 +29,6 @@ variable (sq : Bicategory.PseudoPullbackCone z (f ≫ g))
 
 namespace Factorization
 
-/-- The canonical projection from the mapping-path factorization of dotted arrows is fibred in
-groupoids whenever the ambient bicategory is locally groupoidal. -/
-@[stacks 0H1B "(2) fibred projection"]
-instance projectionInGroupoids :
-    Functor.IsFibered.InGroupoids (projection sq) := sorry
-
 end Factorization
 
 end DottedArrow

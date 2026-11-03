@@ -64,10 +64,6 @@ tensor-to-iterated-internal-Hom comparison, specialized to the canonical site of
 #check @CategoryTheory.MonoidalClosed.Source.Iterated.map
 
 /- Specialized check for Lemma 20.41.5 on complexes of `𝒪_X`-modules. -/
-@[stacks 0A8P]
-#check
-  (CategoryTheory.MonoidalClosed.Source.Iterated.map :
-    ∀ K L M : CochainComplex X.Modules ℤ, (L ⟹ M) ⊗ K ⟶ ((K ⟹ L) ⟹ M))
 
 /- Companion recall: uncurrying the canonical tensor-to-iterated-internal-Hom comparison
 recovers the tensor-side composition/evaluation composite exposed by the generic owner theorem

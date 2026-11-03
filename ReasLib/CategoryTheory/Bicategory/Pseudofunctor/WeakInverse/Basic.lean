@@ -46,14 +46,6 @@ def symm (h : WeakInverse F G) : WeakInverse G F where
   left := h.right
   right := h.left
 
-/-- The left pseudofunctor in a weak-inverse pair is a biequivalence. -/
-theorem leftIsBiequivalence (h : WeakInverse F G) :
-    F.IsBiequivalence := sorry
-
-/-- The right pseudofunctor in a weak-inverse pair is a biequivalence. -/
-theorem rightIsBiequivalence (h : WeakInverse F G) :
-    G.IsBiequivalence := sorry
-
 end WeakInverse
 
 end CategoryTheory.Pseudofunctor

@@ -35,23 +35,7 @@ def RegularAt (f : X ⟶ Y) (x : X) : Prop :=
   f.flatAt x ∧
     IsGeometricallyRegularAt (f.fiberToSpecResidueField (f x)) (f.asFiber x)
 
-/-- Pointwise regularity is equivalent to pointwise flatness together with geometric
-regularity of the residue-field fibre at its distinguished point. -/
-theorem regularAt_iff (f : X ⟶ Y) (x : X) :
-    f.RegularAt x ↔ f.flatAt x ∧
-      IsGeometricallyRegularAt (f.fiberToSpecResidueField (f x)) (f.asFiber x) := sorry
-
 namespace RegularAt
-
-/-- A scheme morphism that is regular at a point is flat there. -/
-theorem flatAt {f : X ⟶ Y} {x : X} (h : f.RegularAt x) :
-    f.flatAt x := sorry
-
-/-- At a point where a scheme morphism is regular, its residue-field fibre is
-geometrically regular at the distinguished point. -/
-theorem isGeometricallyRegularAt {f : X ⟶ Y} {x : X} (h : f.RegularAt x) :
-    IsGeometricallyRegularAt
-      (f.fiberToSpecResidueField (f x)) (f.asFiber x) := sorry
 
 end RegularAt
 end Scheme.Hom
@@ -69,24 +53,6 @@ namespace Regular
 
 variable {X Y : Scheme.{u}}
 
-/-- Regularity is equivalent to flatness together with geometrically regular fibres. -/
-theorem iff (f : X ⟶ Y) :
-    Regular f ↔ Flat f ∧
-      (∀ y : Y, Scheme.Hom.IsGeometricallyRegular (f.fiberToSpecResidueField y)) := sorry
-
-/-- A regular scheme morphism is canonically flat. -/
-instance instFlat (f : X ⟶ Y) [Regular f] : Flat f := sorry
-
-/-- A regular scheme morphism is regular at every source point. -/
-theorem regularAt (f : X ⟶ Y) [Regular f] (x : X) :
-    f.RegularAt x := sorry
-
 end Regular
-
-/-- A scheme morphism with locally Noetherian fibres is regular exactly when it is
-regular at every source point. -/
-theorem regular_iff_forall_regularAt {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [∀ y : Y, IsLocallyNoetherian (f.fiber y)] :
-    Regular f ↔ ∀ x : X, f.RegularAt x := sorry
 
 end AlgebraicGeometry

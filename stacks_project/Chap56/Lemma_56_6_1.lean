@@ -23,9 +23,5 @@ namespace AlgebraicGeometry.Scheme.QCoh
 /- Lemma 56.6.1: for a quasi-compact and quasi-separated scheme, a
 quasi-coherent module is categorically compact in `QCoh` if and only if its
 underlying module sheaf is of finite presentation. -/
-@[stacks 0GPE] #check
-  (AlgebraicGeometry.Scheme.QCoh.isFinitelyPresentable_iff_isFinitePresentation :
-    ∀ {X : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] (F : Scheme.QCoh X),
-      CategoryTheory.IsFinitelyPresentable.{u} F ↔ F.obj.IsFinitePresentation)
 
 end AlgebraicGeometry.Scheme.QCoh

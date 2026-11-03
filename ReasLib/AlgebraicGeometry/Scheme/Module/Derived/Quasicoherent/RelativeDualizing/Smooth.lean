@@ -19,15 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
-/-- For a smooth proper morphism of relative dimension `d` over a Noetherian scheme,
-the shifted top exterior power of relative differentials is isomorphic to its relative
-dualizing complex. -/
-theorem differentialExteriorShift_isomorphic_relativeDualizingComplex
-    {X S : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S) (d : ℕ)
-    [SmoothOfRelativeDimension d f] [IsProper f]
-    (a : DerivedQCoh S ⥤ DerivedQCoh X)
-    (aAdjunction : pushforwardCohomologyIn f ⊣ a) :
-    IsIsomorphic (Scheme.Hom.differentialExteriorShift f d)
-      (relativeDualizingComplex f a aAdjunction) := sorry
-
 end AlgebraicGeometry.Scheme.DerivedQCoh

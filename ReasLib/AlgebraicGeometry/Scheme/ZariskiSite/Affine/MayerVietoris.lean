@@ -34,18 +34,6 @@ def IsStandardOpenSquare {X : Scheme.{u}}
       (U : X.Opens) =
         (X.affineBasicOpen f : X.Opens) ⊔ (X.affineBasicOpen g : X.Opens)
 
-/-- The explicit geometric specification of a standard-open Mayer--Vietoris square. -/
-theorem isStandardOpenSquare_iff {X : Scheme.{u}}
-    (S : Square X.smallAffineZariskiSite) :
-    IsStandardOpenSquare S ↔
-      ∃ (U : X.affineOpens) (f g : Γ(X, U)),
-        S.X.obj = (U : X.Opens) ∧
-          S.Y.obj = (X.affineBasicOpen f : X.Opens) ∧
-          S.Z.obj = (X.affineBasicOpen g : X.Opens) ∧
-          S.E.obj = (X.affineBasicOpen (f * g) : X.Opens) ∧
-          (U : X.Opens) =
-            (X.affineBasicOpen f : X.Opens) ⊔ (X.affineBasicOpen g : X.Opens) := sorry
-
 /-- The standard-open Mayer--Vietoris square attached to an affine open and two sections. -/
 def standardOpenSquare (X : Scheme.{u}) (U : X.affineOpens) (f g : Γ(X, U)) :
     Square X.smallAffineZariskiSite :=
@@ -77,14 +65,6 @@ def standardOpenSquare (X : Scheme.{u}) (U : X.affineOpens) (f g : Γ(X, U)) :
     comm := by
       apply ObjectProperty.hom_ext
       rfl }
-
-/-- The standard-open square satisfies the standard-open square predicate exactly when its two
-basic opens cover the chosen affine target. -/
-theorem isStandardOpenSquare_standardOpenSquare_iff (X : Scheme.{u}) (U : X.affineOpens)
-    (f g : Γ(X, U)) :
-    IsStandardOpenSquare (standardOpenSquare X U f g) ↔
-      (U : X.Opens) =
-        (X.affineBasicOpen f : X.Opens) ⊔ (X.affineBasicOpen g : X.Opens) := sorry
 
 end AlgebraicGeometry.Scheme.AffineZariski
 

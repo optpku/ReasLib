@@ -24,14 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- The composition of morphisms of algebraic stacks which are locally of finite
-presentation is locally of finite presentation. -/
-instance locallyOfFinitePresentation_comp {S : Scheme.{u}}
-    {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z)
-    [LocallyOfFinitePresentation f] [LocallyOfFinitePresentation g] :
-    LocallyOfFinitePresentation (f ≫ g) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

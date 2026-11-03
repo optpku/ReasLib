@@ -40,11 +40,6 @@ namespace DerivedCategory.Minus
 abbrev homologyFunctor (i : ℤ) : DerivedCategory.Minus C ⥤ C :=
   DerivedCategory.Minus.ι ⋙ DerivedCategory.homologyFunctor C i
 
-/-- Restricted cohomology on `D⁻(C)` is homological. -/
-@[stacks 05RU "homological bounded-above cohomology"]
-instance homologyFunctor.isHomological (i : ℤ) :
-    (homologyFunctor C i).IsHomological := sorry
-
 /-- Degree-zero cohomology on `D⁻(C)` carries its canonical shift sequence. -/
 @[stacks 05RU "bounded-above cohomology shift sequence"]
 noncomputable instance homologyFunctor.shiftSequence :
@@ -59,11 +54,6 @@ namespace DerivedCategory.Bounded
 @[stacks 05RU "cohomology on the bounded derived category"]
 abbrev homologyFunctor (i : ℤ) : DerivedCategory.Bounded C ⥤ C :=
   DerivedCategory.Bounded.ι ⋙ DerivedCategory.homologyFunctor C i
-
-/-- Restricted cohomology on `Dᵇ(C)` is homological. -/
-@[stacks 05RU "homological bounded cohomology"]
-instance homologyFunctor.isHomological (i : ℤ) :
-    (homologyFunctor C i).IsHomological := sorry
 
 /-- Degree-zero cohomology on `Dᵇ(C)` carries its canonical shift sequence. -/
 @[stacks 05RU "bounded cohomology shift sequence"]

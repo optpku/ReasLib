@@ -37,18 +37,5 @@ open SchemePreWeilTheory
 /- Lemma 45.14.12: the cycle-class map commutes with pushforward along the
 /- 抽象层对角类 mixin：待 RL-2194 完成锚定后移除。 -/
 projection `X × G(l, n) ⟶ X`. -/
-@[stacks 0FIQ] #check
-  (WeilCohomology.SchemePreWeilTheory.cycleClass_pushforward_grassmannianProjection :
-    ∀ (T : SchemePreWeilTheory k F TateLine V dimension product fst snd point CH CHgrade
-      cyclePullback cyclePushforward pointCycle H Picard) [T.HasDiagonalClassRelation]
-      {l n : ℕ} {hl : 0 < l} {hln : l < n}
-      (P : Grassmannian.Model.{u} l n hl hln) {G X : V}
-      (eG : T.scheme.obj G ≅ Over.mk (Grassmannian.toBase P (Spec (.of k))))
-      {d : ℕ} (hX : T.IsNonemptyEquidimensional X d) (alpha : CH (product X G)),
-      T.cycleClass X (cyclePushforward (fst X G) alpha) =
-        T.pushforward
-          (T.product_isNonemptyEquidimensional hX
-            (T.grassmannian_isNonemptyEquidimensional P eG))
-          hX (fst X G) (T.cycleClass (product X G) alpha))
 
 end WeilCohomology

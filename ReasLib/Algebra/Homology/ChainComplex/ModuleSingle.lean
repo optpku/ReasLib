@@ -30,12 +30,4 @@ noncomputable abbrev moduleSingle (R : Type u) [Ring R] (M : Type v)
     [AddCommGroup M] [Module R M] : ChainComplex (ModuleCat.{v} R) ℕ :=
   (single₀ (ModuleCat R)).obj (ModuleCat.of R M)
 
-/-- A morphism to a module concentrated in degree zero vanishes in every positive degree. -/
-@[stacks 00LQ "positive-degree component vanishing"]
-theorem toModuleSingle_f_succ
-    {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
-    {C : ChainComplex (ModuleCat.{v} R) ℕ}
-    (f : C ⟶ moduleSingle R M) (n : ℕ) :
-    f.f (n + 1) = 0 := sorry
-
 end ChainComplex

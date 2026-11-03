@@ -40,22 +40,9 @@ variable [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 variable [HasSheafify J AddCommGrpCat.{w}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [UnivLE.{max u v, w}]
-variable {𝒪 : Sheaf J CommRingCat.{w}} {A : DGA(𝒪)}
+variable {𝒪 : Sheaf J CommRingCat.{w}} 
 
 namespace IsGoodAtBase
-
-/-- Lemma 24.23.4 (0FSE), fixed-base form: every right DG `A`-module admits a map from a
-fixed-base-good module which is epimorphic degreewise and on cycles in every degree. -/
-@[stacks 0FSE "fixed-base-good cover"]
-theorem exists_cover (M : Mod(A, d)) :
-    ∃ (P : Mod(A, d)) (π : P ⟶ M),
-      Epi π.toCochainMap ∧ π.toCochainMap.EpiOnCycles ∧ IsGoodAtBase P := sorry
-
-/-- Lemma 24.23.7 (0FSH), fixed-base form: every right DG `A`-module admits a DG-module
-quasi-isomorphism from a fixed-base-good module. -/
-@[stacks 0FSH "fixed-base-good quasi-isomorphic resolution"]
-theorem exists_quasiIso (M : Mod(A, d)) :
-    ∃ (P : Mod(A, d)) (π : P ⟶ M), Module.quasiIso A π ∧ IsGoodAtBase P := sorry
 
 end IsGoodAtBase
 

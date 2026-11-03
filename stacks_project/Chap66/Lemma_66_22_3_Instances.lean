@@ -21,8 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.commStructureSheafLift_isLocallyRinged :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    (AlgebraicGeometry.AlgebraicSpace.commStructureSheafLift X).IsLocallyRinged)
-
 end AlgebraicGeometry.AlgebraicSpace

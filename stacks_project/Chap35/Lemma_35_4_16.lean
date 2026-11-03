@@ -19,11 +19,4 @@ open CategoryTheory
 
 /- Lemma 35.4.16: for a module descent datum `(M, θ)` over `S/R`, the diagram
 `M ⟶ M ⊗_S S₂ ⇉ M ⊗_S S₃` is a split equalizer. -/
-@[stacks 08WZ] #check (@ModuleCat.DescentData.SplitEqualizer.splitting :
-  {R S : Type u} →
-    [CommRing R] → [CommRing S] → [Algebra R S] →
-      (D : ModuleCat.DescentData (algebraMap R S)) →
-        CategoryTheory.IsSplitEqualizer
-          (ModuleCat.DescentData.SplitEqualizer.upper D)
-          (ModuleCat.DescentData.SplitEqualizer.lower D)
-          (ModuleCat.DescentData.SplitEqualizer.source D))
+

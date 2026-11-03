@@ -26,9 +26,4 @@ namespace AlgebraicGeometry
 
 variable {X S : Scheme.{u}} {f : X ⟶ S} {L : X.Modules}
 
-/-- A quasi-compact morphism carrying a relatively very ample module is of finite type. -/
-theorem RelativelyVeryAmple.finiteType_of_quasiCompact
-    [QuasiCompact f] (h : RelativelyVeryAmple f L) :
-    Scheme.Hom.FiniteType f := sorry
-
 end AlgebraicGeometry

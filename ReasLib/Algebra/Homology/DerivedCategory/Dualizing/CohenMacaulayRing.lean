@@ -20,16 +20,6 @@ universe u
 
 namespace CategoryTheory.DerivedCategory.IsDualizingComplex
 
-/-- A finite module concentrated in degree zero that is dualizing forces its
-commutative Noetherian ring to be Cohen--Macaulay. -/
-theorem cohenMacaulayRingOfSingle
-    (A : Type u) [CommRing A] [IsNoetherianRing A]
-    [MonoidalCategory (DerivedCategory (ModuleCat.{u} A))]
-    (H : MonoidalClosed (DerivedCategory (ModuleCat.{u} A)))
-    (ω : ModuleCat.{u} A) [Module.Finite A ω]
-    (hω : (ModuleCat.single0 ω).IsDualizingComplex H) :
-    CohenMacaulayRing A := sorry
-
 end CategoryTheory.DerivedCategory.IsDualizingComplex
 
 end

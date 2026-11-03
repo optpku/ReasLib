@@ -32,24 +32,6 @@ namespace CategoryTheory.DerivedCategory
 
 variable {R : Type u} [Ring R]
 
-/-- Lemma 15.65.10 (1): degreewise `(m - i)`-pseudo-coherence of the cohomology of a bounded-above
-derived object implies `m`-pseudo-coherence of that object. -/
-@[stacks 066B "(1), bounded-above m-pseudo-coherence from cohomology"]
-theorem IsMPseudoCoherent.of_boundedAbove_homology
-    (K : DerivedCategory.Minus (ModuleCat R)) (m : ℤ)
-    (hH : ∀ i : ℤ,
-      ((DerivedCategory.homologyFunctor (ModuleCat R) i).obj K.obj).IsMPseudoCoherent (m - i)) :
-    K.obj.IsMPseudoCoherent m := sorry
-
-/-- Lemma 15.65.10 (2): pseudo-coherence of every cohomology module of a bounded-above derived
-object implies pseudo-coherence of that object. -/
-@[stacks 066B "(2), bounded-above pseudo-coherence from cohomology"]
-theorem IsPseudoCoherent.of_boundedAbove_homology
-    (K : DerivedCategory.Minus (ModuleCat R))
-    (hH : ∀ i : ℤ,
-      ((DerivedCategory.homologyFunctor (ModuleCat R) i).obj K.obj).IsPseudoCoherent) :
-    K.obj.IsPseudoCoherent := sorry
-
 end CategoryTheory.DerivedCategory
 
 end

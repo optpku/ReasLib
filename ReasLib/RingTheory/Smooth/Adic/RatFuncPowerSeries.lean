@@ -82,48 +82,6 @@ def localSubmonoid (k : Type u) [Field k] (a : k) :
 abbrev Ring (k : Type u) [Field k] (a : k) :=
   Localization (localSubmonoid (p := p) k a)
 
-/-- Example 15.40.2 (1): the explicit hypersurface localization is a local ring when `a` is not
-a `p`-th power. -/
-@[stacks 07EM "Example 15.40.2 (1): local hypersurface"]
-theorem isLocalRing (k : Type u) [Field k] [CharP k p] (a : k)
-    (ha : a ∉ Set.range (fun b : k ↦ b ^ p)) :
-    IsLocalRing (Ring (p := p) k a) := sorry
-
-/-- Example 15.40.2 (2): the map from `k` to the explicit hypersurface localization is
-formally smooth, since it is a localization of a smooth `k`-algebra. -/
-@[stacks 07EM "Example 15.40.2 (2): formally smooth hypersurface localization"]
-theorem formallySmooth (k : Type u) [Field k] [CharP k p] (a : k)
-    (ha : a ∉ Set.range (fun b : k ↦ b ^ p)) :
-    Algebra.FormallySmooth k (Ring (p := p) k a) := sorry
-
-/-- Example 15.40.2 (3): the explicit local hypersurface is geometrically regular over `k`. -/
-@[stacks 07EM "Example 15.40.2 (3): geometrically regular local hypersurface"]
-theorem isGeometricallyRegular (k : Type u) [Field k] [CharP k p] (a : k)
-    (ha : a ∉ Set.range (fun b : k ↦ b ^ p)) :
-    Algebra.IsGeometricallyRegular k (Ring (p := p) k a) := sorry
-
-/-- Example 15.40.2 (4): the residue field of the explicit local hypersurface is purely
-inseparable over `k`. -/
-@[stacks 07EM "Example 15.40.2 (4): purely inseparable residue field"]
-theorem residueField_isPurelyInseparable (k : Type u) [Field k] [CharP k p] (a : k)
-    (ha : a ∉ Set.range (fun b : k ↦ b ^ p)) :
-    letI : IsLocalRing (Ring (p := p) k a) := isLocalRing (p := p) k a ha
-    IsPurelyInseparable k (ResidueField (Ring (p := p) k a)) := sorry
-
-/-- Example 15.40.2 (5): the map to the explicit local hypersurface is formally smooth for its
-maximal-ideal-adic topology. -/
-@[stacks 07EM "Example 15.40.2 (5): adic formal smoothness of the local hypersurface"]
-theorem formallySmoothForAdic (k : Type u) [Field k] [CharP k p] (a : k)
-    (ha : a ∉ Set.range (fun b : k ↦ b ^ p)) :
-    -- Local instance justification (defeq pin): use the commutative-ring structure underlying the
-    -- Ore localization so the maximal ideal and the algebra map use the same semiring model.
-    letI : CommRing (Ring (p := p) k a) := OreLocalization.instCommRing
-    -- Local instance justification (proof-local temporary data): the preceding source clause
-    -- supplies the local-ring structure needed to name the maximal ideal.
-    letI : IsLocalRing (Ring (p := p) k a) := isLocalRing (p := p) k a ha
-    (algebraMap k (Ring (p := p) k a)).formally_smooth_for_adic
-      (maximalIdeal (Ring (p := p) k a)) := sorry
-
 end PurelyInseparableSmoothLocal
 
 namespace RatFunc.PowerSeriesShift
@@ -207,15 +165,5 @@ theorem map_div (K : Type u) [Field K] [Algebra (RatFunc (ZMod p)) K]
       polynomialMap (p := p) K r * (polynomialMap (p := p) K q)⁻¹ := by
   simpa only [IsFractionRing.mk'_eq_div] using
     map_mk' (p := p) K r ⟨q, mem_nonZeroDivisors_iff_ne_zero.mpr hq⟩
-
-/-- Example 15.40.2 (6): if `K` is a perfect closure of `RatFunc (ZMod p)`, the shifted map
-`RatFunc (ZMod p) →+* PowerSeries K` sending `s` to `t + x` is formally smooth for the
-maximal-ideal-adic topology. -/
-@[stacks 07EM "Example 15.40.2 (6): rational-function shift"]
-theorem formallySmoothForAdic (K : Type u) [Field K] [ExpChar K p] [PerfectRing K p]
-    [Algebra (RatFunc (ZMod p)) K]
-    [IsPerfectClosure (algebraMap (RatFunc (ZMod p)) K) p] :
-    (map (p := p) K).formally_smooth_for_adic
-      (maximalIdeal (PowerSeries K)) := sorry
 
 end RatFunc.PowerSeriesShift

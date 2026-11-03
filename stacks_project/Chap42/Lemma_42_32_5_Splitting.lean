@@ -22,14 +22,5 @@ namespace AlgebraicGeometry.Scheme
 
 /- The tensor-section splitting API is owned by its reusable mathematical
 module; this typed check preserves the source-side compatibility surface. -/
-#check (AlgebraicGeometry.Scheme.existsTensorSectionSplitting :
-  ∀ (Y : Scheme.{u}) (L₁ L₂ : Y.Modules)
-      [Modules.Invertible L₁] [Modules.Invertible L₂]
-      (s : (L₁ ⊗ L₂).sections),
-    ∃ C : TensorSectionSplitting L₁ L₂ s,
-      ∀ {Y' : Scheme.{u}} (g : Y' ⟶ Y),
-        ∃ C' : TensorSectionSplitting ((Modules.pullback g).obj L₁)
-          ((Modules.pullback g).obj L₂) (Modules.pullbackTensorSection g s),
-          Nonempty (C.BaseChange g C'))
 
 end AlgebraicGeometry.Scheme

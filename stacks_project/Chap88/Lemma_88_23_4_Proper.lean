@@ -26,18 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.FormalAlgebraicSpace
 
-#check (Proper :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u} (f : X ⟶ Y), Prop)
-
-#check (Proper.id :
-  ∀ {S : Scheme.{u}} {X : (Over S)ᵒᵖ ⥤ Type u}, Proper (𝟙 X))
-
-#check (Proper.of_isIso :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
-    [IsIso f], Proper f)
-
-#check (Proper.iff_relativeAlgebraicSpaces :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u} (f : X ⟶ Y),
-    Proper f ↔ AlgebraicSpace.relativeAlgebraicSpaces (@AlgebraicSpace.Proper S) f)
-
 end AlgebraicGeometry.FormalAlgebraicSpace

@@ -36,14 +36,6 @@ namespace FiberedCategoryOver.Setoids
 
 namespace componentsPresheaf
 
-/-- Applying the fibrewise-component presheaf to a bicategorical pseudo-pullback cone in
-categories fibred in setoids gives a pullback square of presheaves. -/
-@[stacks 04SD]
-theorem isPullback_of_isBilimit
-    (P : Bicategory.PseudoPullbackCone F G) (hP : P.IsBilimit) :
-    IsPullback
-      (componentsMap P.fst) (componentsMap P.snd)
-      (componentsMap F) (componentsMap G) := sorry
 /- Proof strategy: evaluate at each base object.  An object in the explicit fibre is a compatible
 pair together with an isomorphism of images; thinness of the target fibre makes its isomorphism
 class unique and independent of representatives.  Naturality is inherited by `componentsMap`

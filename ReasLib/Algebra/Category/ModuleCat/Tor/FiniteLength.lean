@@ -32,11 +32,4 @@ namespace CategoryTheory.ModuleCat.Tor
 variable {R : Type u} [CommRing R] [IsLocalRing R]
 variable {M N : Type u} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- Lemma 10.99.6: if `Tor₁[R](ResidueField R, M)` vanishes, then `Tor₁[R](N, M)`
-vanishes for every finite-length module `N`. -/
-@[stacks 00MJ "Tor-one vanishing for finite-length modules"]
-theorem isZero_one_of_finiteLength_of_residueField
-    (hκ : IsZero (Tor₁[R](ResidueField R, M))) (hN : IsFiniteLength R N) :
-    IsZero (Tor₁[R](N, M)) := sorry
-
 end CategoryTheory.ModuleCat.Tor

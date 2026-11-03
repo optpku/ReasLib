@@ -53,18 +53,6 @@ variable [Preadditive A]
 
 namespace HasLimit
 
-/-- The eventual split-limit criterion is equivalent to an explicit sequential
-tail decomposition with a constant limit summand and eventually vanishing complement. -/
-theorem iff_split [IsIdempotentComplete A] (F : SequentialInverseSystem A) :
-    EssentiallyConstant.Split.Eventual.HasLimit F ↔ HasLimit F := sorry
-
-/-- A sequential inverse system is essentially constant exactly when it has an
-explicit limit tail decomposition. -/
-@[stacks 070C]
-theorem iff_essentiallyConstant [IsIdempotentComplete A]
-    (F : SequentialInverseSystem A) :
-    IsCofiltered.IsEssentiallyConstant F ↔ HasLimit F := sorry
-
 end HasLimit
 
 end

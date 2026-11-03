@@ -87,38 +87,6 @@ def liftMapTo {K : FilteredComplex C} (hK : K.HasFiniteFiltrations)
 
 namespace Lift
 
-/-- Forgetting the finite presentation of a termwise finite filtered complex recovers the original
-filtered complex. -/
-@[simp, stacks 05TW "termwise finite filtered complex"]
-theorem inclusion_obj (K : FilteredComplex C) (hK : K.HasFiniteFiltrations) :
-    (FilteredObject.Finite.CochainComplex.inclusion C).obj (lift K hK) = K := sorry
-
-/-- Forgetting a lifted map between termwise finite filtered complexes recovers the original map. -/
-@[simp, stacks 05TW "termwise finite filtered complex map"]
-theorem inclusion_map {K L : FilteredComplex C} (hK : K.HasFiniteFiltrations)
-    (hL : L.HasFiniteFiltrations) (f : K ⟶ L) :
-    (FilteredObject.Finite.CochainComplex.inclusion C).map (liftMap hK hL f) = f := sorry
-
-/-- Forgetting a lift into an already finite filtered complex recovers its original comparison
-map. -/
-@[simp, stacks 05TW "termwise finite filtered complex lift"]
-theorem inclusion_mapTo {K : FilteredComplex C} (hK : K.HasFiniteFiltrations)
-    {L : FilteredObject.Finite.CochainComplex C}
-    (f : K ⟶ (FilteredObject.Finite.CochainComplex.inclusion C).obj L) :
-    (FilteredObject.Finite.CochainComplex.inclusion C).map (liftMapTo hK f) = f := sorry
-
-/-- The lift of an identity map between termwise finite filtered complexes is the identity. -/
-@[simp]
-theorem map_id (K : FilteredComplex C) (hK : K.HasFiniteFiltrations) :
-    liftMap hK hK (𝟙 K) = 𝟙 (lift K hK) := sorry
-
-/-- Lifting maps between termwise finite filtered complexes respects composition. -/
-@[simp]
-theorem map_comp {K L M : FilteredComplex C} (hK : K.HasFiniteFiltrations)
-    (hL : L.HasFiniteFiltrations) (hM : M.HasFiniteFiltrations)
-    (f : K ⟶ L) (g : L ⟶ M) :
-    liftMap hK hM (f ≫ g) = liftMap hK hL f ≫ liftMap hL hM g := sorry
-
 end Lift
 
 end FilteredComplex.Finite

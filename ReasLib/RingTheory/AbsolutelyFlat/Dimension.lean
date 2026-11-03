@@ -31,35 +31,4 @@ namespace IsAbsolutelyFlatRing
 
 variable (R : Type u) [CommRing R]
 
-/-- Absolute flatness is equivalent to weak dimension at most zero. -/
-@[stacks 092F "weak dimension zero"]
-theorem iff_hasWeakDimensionLE_zero :
-    IsAbsolutelyFlatRing R ↔ HasWeakDimensionLE R 0 := sorry
-
-/-- Absolute flatness is equivalent to being reduced of Krull dimension at most zero. -/
-@[stacks 092F "reduced and zero-dimensional"]
-theorem iff_isReduced_and_krullDimLE_zero :
-    IsAbsolutelyFlatRing R ↔ IsReduced R ∧ Ring.KrullDimLE 0 R := sorry
-
-/-- Absolute flatness is equivalent to all prime localizations being fields. -/
-@[stacks 092F "local rings are fields"]
-theorem iff_forall_isField_localizationAtPrime :
-    IsAbsolutelyFlatRing R ↔
-      ∀ p : PrimeSpectrum R, IsField (Localization.AtPrime p.asIdeal) := sorry
-
-/-- An absolutely flat ring is reduced. -/
-theorem isReduced [IsAbsolutelyFlatRing R] : IsReduced R := sorry
-
-/-- An absolutely flat ring has Krull dimension at most zero. -/
-theorem krullDimLE_zero [IsAbsolutelyFlatRing R] : Ring.KrullDimLE 0 R := sorry
-
-/-- The four standard characterizations of an absolutely flat ring. -/
-@[stacks 092F]
-theorem tfae :
-    List.TFAE
-      [ HasWeakDimensionLE R 0,
-        IsAbsolutelyFlatRing R,
-        IsReduced R ∧ Ring.KrullDimLE 0 R,
-        ∀ p : PrimeSpectrum R, IsField (Localization.AtPrime p.asIdeal) ] := sorry
-
 end IsAbsolutelyFlatRing

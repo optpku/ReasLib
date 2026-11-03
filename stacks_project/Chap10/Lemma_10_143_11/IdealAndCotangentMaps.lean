@@ -35,24 +35,6 @@ variable {Aprime : Type u} {A : Type v} {Bprime : Type w} {B : Type x}
 variable [CommRing Aprime] [CommRing A] [CommRing Bprime] [CommRing B]
 variable (g : Aprime →+* Bprime) (qA : Aprime →+* A) (qB : Bprime →+* B) (f : A →+* B)
 
-/-- Helper for Lemma 10.143.11: injectivity of the cotangent map for the square-zero source ideal
-forces injectivity of the textbook ideal comparison `f(I) → g(I)`. -/
-lemma mapMap_injective_of_mapCotangent_injective
-    {R : Type*} [CommRing R] {S : Type*} [CommRing S] {T : Type*} [CommRing T]
-    [Algebra R S] [Algebra R T]
-    {I : Ideal R} {φ : S →+* T}
-    (hcomp : φ.comp (algebraMap R S) = algebraMap R T)
-    (hSrcSq : (Ideal.map (algebraMap R S) I) ^ 2 = ⊥)
-    (hCotInj :
-        Function.Injective
-          (Ideal.mapCotangent (Ideal.map (algebraMap R S) I) (Ideal.map (algebraMap R T) I)
-            ({ toRingHom := φ
-               commutes' := fun x ↦ by
-                 -- The cotangent comparison is built from the same commuting square `φ ∘ f = g`.
-                 exact congrArg (fun h : R →+* T ↦ h x) hcomp } : S →ₐ[R] T)
-            (Ideal.map_le_comap_of_comp_eq I φ hcomp))) :
-    Function.Injective (Ideal.mapMap I φ hcomp) := sorry
-
 /-- Helper for Lemma 10.143.11: if `ker qB` is the image of the square-zero ideal `ker qA`, then
 `ker qB` is square-zero as well. -/
 lemma ker_square_zero_of_ker_eq_map
@@ -232,26 +214,6 @@ lemma mapCotangent_restrictScalars_eq_of_toRingHom_eq
     apply Subtype.ext
     exact congrArg (fun g : A →+* B ↦ g x) hf
   simpa [Ideal.mapCotangent_toCotangent, hx]
-
-/-- Helper for Lemma 10.143.11: after identifying the square-zero target ideal with its cotangent
-space, `Ideal.mapCotangent` on a source generator is the textbook ideal comparison `IC → J`. -/
-lemma square_zero_symm_mapCotangent_toCotangent_eq_mapMap
-    {R : Type*} [CommRing R] {S : Type*} [CommRing S] {T : Type*} [CommRing T]
-    [Algebra R S] [Algebra R T]
-    {I : Ideal R} {φ : S →+* T}
-    (hcomp : φ.comp (algebraMap R S) = algebraMap R T)
-    (hTgtSq : (Ideal.map (algebraMap R T) I) ^ 2 = ⊥)
-    (x : Ideal.map (algebraMap R S) I) :
-    (ideal_equiv_cotangent_of_square_zero (Ideal.map (algebraMap R T) I) hTgtSq).symm
-      (Ideal.mapCotangent (Ideal.map (algebraMap R S) I) (Ideal.map (algebraMap R T) I)
-        ({ toRingHom := φ
-           commutes' := fun r ↦ by
-             -- The cotangent comparison uses the same algebra structure as the ideal comparison.
-             exact congrArg (fun h : R →+* T ↦ h r) hcomp } : S →ₐ[R] T)
-        (Ideal.map_le_comap_of_comp_eq I φ hcomp)
-        (Ideal.toCotangent (Ideal.map (algebraMap R S) I) x)) =
-      Ideal.mapMap I φ hcomp x := sorry
-
 
 end
 

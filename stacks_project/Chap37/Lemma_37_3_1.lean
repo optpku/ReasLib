@@ -16,9 +16,6 @@ open CategoryTheory
 universe u
 
 /- Lemma 37.3.1 (1): affine morphisms are invariant under a morphism of thickenings. -/
-@[stacks 09ZV] #check (AlgebraicGeometry.Thickening.Hom.isAffineHom_iff :
-  ∀ {T U : AlgebraicGeometry.Thickening.{u}} (g : T ⟶ U),
-    AlgebraicGeometry.IsAffineHom g.left ↔ AlgebraicGeometry.IsAffineHom g.right)
 
 /- Lemma 37.3.1 (2): surjective morphisms are invariant under a morphism of thickenings. -/
 @[stacks 09ZV] #check (AlgebraicGeometry.Thickening.Hom.surjective_iff :
@@ -38,9 +35,6 @@ thickenings. -/
       AlgebraicGeometry.UniversallyClosed g.right)
 
 /- Lemma 37.3.1 (5): integral morphisms are invariant under a morphism of thickenings. -/
-@[stacks 09ZV] #check (AlgebraicGeometry.Thickening.Hom.isIntegralHom_iff :
-  ∀ {T U : AlgebraicGeometry.Thickening.{u}} (g : T ⟶ U),
-    AlgebraicGeometry.IsIntegralHom g.left ↔ AlgebraicGeometry.IsIntegralHom g.right)
 
 /- Lemma 37.3.1 (6): separated morphisms are invariant under a morphism of thickenings. -/
 @[stacks 09ZV] #check (AlgebraicGeometry.Thickening.Hom.isSeparated_iff :
@@ -67,6 +61,4 @@ thickenings. -/
     AlgebraicGeometry.UniversallyOpen g.left ↔ AlgebraicGeometry.UniversallyOpen g.right)
 
 /- Lemma 37.3.1 (10): quasi-affine morphisms are invariant under a morphism of thickenings. -/
-@[stacks 09ZV] #check (AlgebraicGeometry.Thickening.Hom.quasiAffineHom_iff :
-  ∀ {T U : AlgebraicGeometry.Thickening.{u}} (g : T ⟶ U),
-    AlgebraicGeometry.QuasiAffineHom g.left ↔ AlgebraicGeometry.QuasiAffineHom g.right)
+

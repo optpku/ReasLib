@@ -34,24 +34,6 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Etale
 
-/-- Convert an `OrderDual`-indexed inverse system of schemes to the
-`PreorderInverseSystem` presentation used by `SheafSystem`. -/
-def orderDualToPreorderInverseSystem {I : Type u} [Preorder I]
-    (D : OrderDual I ⥤ Scheme.{u}) :
-    PreorderInverseSystem I Scheme.{u} where
-  obj (iop : Iᵒᵖ) := D.obj (OrderDual.toDual iop.unop)
-  map {i j : Iᵒᵖ} (f : i ⟶ j) :=
-    D.map (homOfLE (OrderDual.toDual_le_toDual.mpr (leOfHom f.unop)))
-  map_id := sorry
-  map_comp := sorry
-
-/-- The underlying scheme at `i` is unchanged by `orderDualToPreorderInverseSystem`. -/
-theorem orderDualToPreorderInverseSystem_obj {I : Type u} [Preorder I]
-    (D : OrderDual I ⥤ Scheme.{u}) (i : I) :
-    (orderDualToPreorderInverseSystem D).obj (Opposite.op i) =
-      D.obj (OrderDual.toDual i) := sorry
-
-
 section SetInverseImage
 
 variable {I : Type u} [Preorder I]
@@ -105,69 +87,6 @@ def setConeLegSheafAdjunction (i : I) :
     (D.obj (OrderDual.toDual i)).smallEtaleTopology c.pt.smallEtaleTopology
     (smallEtalePullback_isContinuous (c.π.app (OrderDual.toDual i)))
     (hAdjType (c.π.app (OrderDual.toDual i)))
-
-/-- Composite cone pullbacks identify with pullback along the composite projection. -/
-def setConePullbackCompIso {i j : I} (hij : i ≤ j) :
-    SheafSystem.pullback (orderDualToPreorderInverseSystem D) hij ⋙
-        setConePullback D c j ≅
-      setConePullback D c i :=
-  let mapEq :
-      c.π.app (OrderDual.toDual j) ≫
-          OrderDualInverseSystem.transitionMap D hij =
-        c.π.app (OrderDual.toDual i) :=
-    c.w (homOfLE (OrderDual.toDual_le_toDual.mpr hij))
-  let siteIso :
-      smallEtalePullback (OrderDualInverseSystem.transitionMap D hij) ⋙
-          smallEtalePullback (c.π.app (OrderDual.toDual j)) ≅
-        smallEtalePullback (c.π.app (OrderDual.toDual i)) :=
-    (MorphismProperty.Over.pullbackComp (P := @Etale) (Q := ⊤)
-        (c.π.app (OrderDual.toDual j)) (OrderDualInverseSystem.transitionMap D hij)).symm ≪≫
-      eqToIso (congrArg smallEtalePullback mapEq)
-  Adjunction.leftAdjointCompIso
-    ((smallEtalePullback (OrderDualInverseSystem.transitionMap D hij)).sheafAdjunctionContinuous
-      (Type (u + 1)) (D.obj (OrderDual.toDual i)).smallEtaleTopology (D.obj (OrderDual.toDual j)).smallEtaleTopology)
-    (setConeLegSheafAdjunction D c j) (setConeLegSheafAdjunction D c i)
-    (@Functor.sheafPushforwardContinuousComp'
-      (D.obj (OrderDual.toDual i)).Etale inferInstance
-      (D.obj (OrderDual.toDual j)).Etale inferInstance
-      c.pt.Etale inferInstance
-      (smallEtalePullback (OrderDualInverseSystem.transitionMap D hij))
-      (smallEtalePullback (c.π.app (OrderDual.toDual j)))
-      (smallEtalePullback (c.π.app (OrderDual.toDual i))) siteIso
-      (Type (u + 1)) inferInstance
-      (D.obj (OrderDual.toDual i)).smallEtaleTopology (D.obj (OrderDual.toDual j)).smallEtaleTopology
-      c.pt.smallEtaleTopology
-      inferInstance
-      (smallEtalePullback_isContinuous (c.π.app (OrderDual.toDual j)))
-      (smallEtalePullback_isContinuous (c.π.app (OrderDual.toDual i))))
-
-variable (Fsys : SheafSystem (orderDualToPreorderInverseSystem D))
-
-/-- The diagram of inverse images `p_i⁻¹ F_i`, retaining every original transition
-and adjoining genuine categorical identities. -/
-def setInverseImageDiagram :
-    PreorderWithAdjoinedIdentities I ⥤ Sheaf c.pt.smallEtaleTopology (Type (u + 1)) :=
-  PreorderWithAdjoinedIdentities.lift
-    (fun i => (setConePullback D c i).obj (Fsys.obj i))
-    (fun {i j} hij => (setConePullbackCompIso D c hij).inv.app (Fsys.obj i) ≫
-      (setConePullback D c j).map (Fsys.transition hij)) sorry
-
-/-- The colimit sheaf `F = colim p_i⁻¹ F_i` on the small étale site of the limit. -/
-def setColimitInverseImage
-    [HasColimit (setInverseImageDiagram D c Fsys)] :
-    Sheaf c.pt.smallEtaleTopology (Type (u + 1)) :=
-  colimit (setInverseImageDiagram D c Fsys)
-
-/-- `setColimitInverseImage` is the colimit of `setInverseImageDiagram`. -/
-theorem setColimitInverseImage_eq
-    [HasColimit (setInverseImageDiagram D c Fsys)] :
-    setColimitInverseImage D c Fsys = colimit (setInverseImageDiagram D c Fsys) := sorry
-
-/-- The object of `setInverseImageDiagram` at `i` is the inverse image of the
-stage sheaf along the cone projection. -/
-theorem setInverseImageDiagram_obj (i : I) :
-    (setInverseImageDiagram D c Fsys).obj i =
-      (setConePullback D c i).obj (Fsys.obj i) := sorry
 
 end SetInverseImage
 

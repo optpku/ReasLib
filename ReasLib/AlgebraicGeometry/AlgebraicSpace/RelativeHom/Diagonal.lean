@@ -36,18 +36,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.RelativeHom
 
 variable {S : Scheme.{u}} {Y B X : AlgebraicSpace S}
 
-/-- The diagonal of `mor y x` over `B` is a closed immersion when `y` is flat,
-proper, and of finite presentation and `x` is separated and of finite presentation. -/
-theorem isClosedImmersion_diagonal (y : Y ⟶ B) (x : X ⟶ B)
-    [Flat y] [Proper y] [FinitePresentation y]
-    [Separated x] [FinitePresentation x] :
-    SchemeOver.IsClosedImmersion (Limits.diag (mor y x)) := sorry
-
-/-- The diagonal of `mor y x` over `B` is of finite presentation when `y` is
-flat, proper, and of finite presentation and `x` is separated and of finite presentation. -/
-theorem finitePresentation_diagonal (y : Y ⟶ B) (x : X ⟶ B)
-    [Flat y] [Proper y] [FinitePresentation y]
-    [Separated x] [FinitePresentation x] :
-    SchemeOver.IsFinitePresentation (Limits.diag (mor y x)) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.RelativeHom

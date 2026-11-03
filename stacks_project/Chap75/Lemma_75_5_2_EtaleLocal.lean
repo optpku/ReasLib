@@ -21,6 +21,3 @@ open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.iff_forallAffine :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (E : ModuleDerived X),
-    derivedQuasiCoherentModuleProperty X E ↔ DerivedQCoh.forallAffine E)

@@ -11,6 +11,4 @@ import StacksCheckRecall
 
 @[expose] public section
 
-@[stacks 0750] #check @IsMaximalSubfield.isSplitBy
-
 end

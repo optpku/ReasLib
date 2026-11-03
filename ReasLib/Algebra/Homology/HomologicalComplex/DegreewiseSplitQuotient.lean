@@ -56,18 +56,6 @@ abbrev shortComplex (D : DegreewiseSplitQuotient f) :
     ShortComplex (HomologicalComplex C c) :=
   ShortComplex.mk f D.projection D.zero
 
-/-- The underlying short complex is degreewise split, without retaining a chosen family. -/
-theorem shortComplex_isDegreewiseSplit (D : DegreewiseSplitQuotient f) :
-    D.shortComplex.IsDegreewiseSplit := sorry
-
-/-- The first map in a degreewise-split quotient is termwise split monic. -/
-theorem termwiseSplitMono (D : DegreewiseSplitQuotient f) :
-    HomologicalComplex.termwiseSplitMono C c f := sorry
-
-/-- The projection in a degreewise-split quotient is termwise split epic. -/
-theorem termwiseSplitEpi (D : DegreewiseSplitQuotient f) :
-    HomologicalComplex.termwiseSplitEpi C c D.projection := sorry
-
 end DegreewiseSplitQuotient
 
 end Preadditive
@@ -110,18 +98,6 @@ canonical; only its degreewise splitting uses the choice contained in `IsSplitMo
 noncomputable def ofTermwiseSplitMono (f : K ⟶ L)
     (hf : HomologicalComplex.termwiseSplitMono C c f) : DegreewiseSplitQuotient f :=
   ofSplitMono f (chosenSplitMono f hf)
-
-/-- The quotient object of `ofTermwiseSplitMono` is the categorical cokernel. -/
-@[simp]
-theorem ofTermwiseSplitMono_quotient (f : K ⟶ L)
-    (hf : HomologicalComplex.termwiseSplitMono C c f) :
-    (ofTermwiseSplitMono f hf).quotient = cokernel f := sorry
-
-/-- The projection of `ofTermwiseSplitMono` is the canonical cokernel projection. -/
-@[simp]
-theorem ofTermwiseSplitMono_projection (f : K ⟶ L)
-    (hf : HomologicalComplex.termwiseSplitMono C c f) :
-    (ofTermwiseSplitMono f hf).projection = cokernel.π f := sorry
 
 end Abelian
 

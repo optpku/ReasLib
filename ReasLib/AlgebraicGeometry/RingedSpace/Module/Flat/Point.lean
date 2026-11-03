@@ -25,9 +25,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- The canonical inclusion of a point with its stalk ring is flat. -/
-@[stacks 02N3 "point inclusion", instance]
-theorem pointInclusion_isFlat {X : RingedSpace.{u}} (x : X) :
-    RingedSpace.Hom.IsFlat (pointInclusion x) := sorry
-
 end AlgebraicGeometry

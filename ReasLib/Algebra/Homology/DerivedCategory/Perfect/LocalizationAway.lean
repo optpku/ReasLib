@@ -34,16 +34,4 @@ namespace CategoryTheory.DerivedCategory.IsPerfect
 
 variable {R : Type uR} [CommRing R]
 
-/-- Lemma 15.75.12 (Stacks `066Y`): perfectness descends from a finite principal localization
-cover generating the unit ideal. -/
-@[stacks 066Y "perfectness on a finite principal localization cover"]
-theorem of_localizationAway_unitIdeal
-    {ι : Type uI} [Finite ι] (f : ι → R)
-    (hunit : Ideal.span (Set.range f) = ⊤)
-    (K : DerivedCategory (ModuleCat.{v, uR} R))
-    (hloc : ∀ i,
-      ((ModuleCat.derivedExtensionOfScalars.{uR, uR, v}
-          (algebraMap R (Localization.Away (f i)))).obj K).IsPerfect) :
-    K.IsPerfect := sorry
-
 end CategoryTheory.DerivedCategory.IsPerfect

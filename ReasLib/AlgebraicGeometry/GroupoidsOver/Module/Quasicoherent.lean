@@ -33,71 +33,13 @@ variable [∀ y : Y.total, HasWeakSheafify
 variable [∀ y : Y.total,
     ((fppfTopology Y).over y).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-/-- Pullback along a morphism of categories fibred in groupoids over the big fppf site
-preserves quasi-coherent sheaves of modules. -/
-instance pullback_isQuasicoherent
-    (F : SheafOfModules.{u} (structureSheaf Y))
-    [F.IsQuasicoherent] :
-    ((modulePullback f).obj F).IsQuasicoherent :=
-  sorry
-
 end Pullback
 
 section Quasicoherent
 
 variable {S : Scheme.{u}} (X : GroupoidsOver S)
 
-/-- Abelian-group-valued sheaf composition exists on every slice of the fppf
-ringed site of a category fibred in groupoids. -/
-instance hasSheafCompose_fppfRingedSite_over :
-    ∀ x, ((ringedSite X).siteTopology.over x).HasSheafCompose
-      (forget₂ RingCat.{u} AddCommGrpCat.{u}) :=
-  sorry
-
-/-- Weak sheafification of abelian groups exists on every slice of the fppf
-ringed site of a category fibred in groupoids. -/
-instance hasWeakSheafify_fppfRingedSite_over :
-    ∀ x, HasWeakSheafify ((ringedSite X).siteTopology.over x)
-      AddCommGrpCat.{u} :=
-  sorry
-
-/-- Sheafification equivalences on slices of the fppf ringed site of a category
-fibred in groupoids are exactly the locally bijective morphisms. -/
-instance wEqualsLocallyBijective_fppfRingedSite_over :
-    ∀ x, ((ringedSite X).siteTopology.over x).WEqualsLocallyBijective
-      AddCommGrpCat.{u} :=
-  sorry
-
-/-- The object property of quasi-coherent module sheaves on the fppf site of a
-category fibred in groupoids. -/
-abbrev quasiCoherentModuleProperty :
-    ObjectProperty (SheafOfModules.{u} (structureSheaf X)) :=
-  SheafOfModules.isQuasicoherent (structureSheaf X)
-
-/-- Quasi-coherence is the site-level quasi-coherence predicate for the fppf
-structure sheaf. -/
-theorem quasiCoherentModuleProperty_eq :
-    quasiCoherentModuleProperty X =
-      SheafOfModules.isQuasicoherent (structureSheaf X) :=
-  rfl
-
-/-- A module sheaf on the fppf site satisfies the quasi-coherent object property
-if and only if it is quasi-coherent. -/
-theorem mem_QCoh_iff {M : SheafOfModules.{u} (structureSheaf X)} :
-    quasiCoherentModuleProperty X M ↔ M.IsQuasicoherent :=
-  Iff.rfl
-
-/-- The category of quasi-coherent modules on the fppf ringed site of a
-category fibred in groupoids. -/
-abbrev QCoh :=
-  (quasiCoherentModuleProperty X).FullSubcategory
-
 namespace QCoh
-
-/-- The inclusion of quasi-coherent modules into all module sheaves on the fppf
-ringed site. -/
-abbrev inclusion : QCoh X ⥤ SheafOfModules.{u} (structureSheaf X) :=
-  (quasiCoherentModuleProperty X).ι
 
 end QCoh
 

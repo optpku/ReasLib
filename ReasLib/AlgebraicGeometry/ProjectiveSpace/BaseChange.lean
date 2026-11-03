@@ -60,11 +60,6 @@ noncomputable def coefficientProjMap (φ : R →+* R') (n : ℕ) :
     (projMapDomain (coefficientGradedRingHom φ n)).toScheme ⟶ scheme R n :=
   projMapMap (coefficientGradedRingHom φ n)
 
-/-- The natural domain of the projective-spectrum morphism induced by a coefficient
-homomorphism is all of the target projective space. -/
-theorem coefficientProjMapDomain_eq_top (φ : R →+* R') (n : ℕ) :
-    projMapDomain (coefficientGradedRingHom φ n) = ⊤ := sorry
-
 end Coefficients
 
 end ProjectiveSpace

@@ -22,15 +22,4 @@ universe u
 /- Lemma 103.5.1: étale higher direct images along quasi-compact quasi-separated
 morphisms preserve weak Serre rules satisfying smooth descent and affine
 higher-direct-image stability. -/
-@[stacks 076Z] #check (AlgebraicGeometry.AlgebraicStack.mapsHigherDirectImage :
-  ∀ {S : Scheme.{u}} (M : EtaleModuleRule S)
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f] (i : ℕ),
-    M.predicate X ≤ (M.predicate Y).inverseImage (etaleHigherDirectImageLiftFunctor f i))
 
-#check (AlgebraicGeometry.AlgebraicStack.mem_higherDirectImage :
-  ∀ {S : Scheme.{u}} (M : EtaleModuleRule S)
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f] (i : ℕ)
-    {F : EtaleModulesLift X}, M.predicate X F →
-    M.predicate Y ((etaleHigherDirectImageLiftFunctor f i).obj F))

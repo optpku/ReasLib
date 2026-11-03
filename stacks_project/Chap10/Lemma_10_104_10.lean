@@ -24,5 +24,4 @@ records its Stacks source contract.
 is Noetherian and Cohen--Macaulay and its maximal ideal is the radical of the extension of
 the maximal ideal of `A`, then a sequence of `dim(B)` elements of `A` maps to a regular
 sequence in `B`. -/
-@[stacks 06LC]
-#check @Module.CohenMacaulay.exists_regularSequence_map_of_radical_maximalIdeal
+

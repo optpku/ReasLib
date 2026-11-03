@@ -30,11 +30,6 @@ noncomputable section
 
 namespace RingedSite
 
-/-- The abelian category of sheaves of modules on a ringed site. -/
-@[stacks 03CW "intrinsic ringed-site module category"]
-abbrev ModuleCat.{z, u, v, w} (X : RingedSite.{u, v, w}) :=
-  SheafOfModules.{z} X.structureSheaf
-
 universe u v w z
 
 namespace RingPresentation
@@ -120,20 +115,6 @@ noncomputable instance moduleIsGrothendieckAbelian :
   SheafOfModules.isGrothendieckAbelian (CategoryTheory.Sheaf.ringSheafOfComm O)
 
 end CommRingPresentation
-
-/-- The module category of a ringed site is abelian. -/
-abbrev moduleCatAbelian.{zM, uC, vC, wR}
-    (X : RingedSite.{uC, vC, wR}) [UnivLE.{max uC vC, zM}] :
-    Abelian (ModuleCat.{zM} X) :=
-  RingPresentation.moduleAbelian X.siteTopology X.structureSheaf
-
-/-- Finite biproducts for bundled ringed-site module categories are derived from the canonical
-abelian owner and are shared by homological-complex and derived-category APIs. -/
-@[stacks 03CW "finite biproducts of ringed-site modules"]
-noncomputable abbrev moduleCatHasFiniteBiproducts.{zM, uC, vC, wR}
-    (X : RingedSite.{uC, vC, wR}) [UnivLE.{max uC vC, zM}] :
-    Limits.HasFiniteBiproducts (ModuleCat.{zM} X) :=
-  Abelian.hasFiniteBiproducts
 
 end RingedSite
 -- Products, kernels and cokernels above use the native module-sheaf constructions.

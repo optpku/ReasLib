@@ -91,41 +91,4 @@ noncomputable def leftBaseChangeMap :
     (IsScalarTower.toAlgHom R A A')
     (IsScalarTower.toAlgHom R R' A')
 
-/-- Flatness of the direct tensor-product map follows from the two source flatness hypotheses. -/
-@[stacks 0DJD "flatness of the tensor-product base-change map"]
-theorem productMap_flat_of_baseChange
-    (bMap : rightBaseRing (R := R) (R' := R') (B := B) →ₐ[R'] B')
-    (haFlat :
-      letI : Algebra (leftBaseRing (R := R) (R' := R') (A := A)) A' :=
-        (leftBaseChangeMap (R := R) (R' := R') (A := A) (A' := A')).toAlgebra
-      Module.Flat (leftBaseRing (R := R) (R' := R') (A := A)) A')
-    (hbFlat :
-      letI : Algebra (rightBaseRing (R := R) (R' := R') (B := B)) B' := bMap.toAlgebra
-      Module.Flat (rightBaseRing (R := R) (R' := R') (B := B)) B') :
-    letI : Algebra (sourceRing (R := R) (A := A) (B := B))
-        (targetRing (R' := R') (A' := A') (B' := B')) :=
-      (_root_.CategoryTheory.ModuleCat.DerivedExtension.FlatBaseChange.productMap
-        (R := R) (R' := R') (A := A) (B := B) (A' := A') (B' := B') bMap).toAlgebra
-    Module.Flat (sourceRing (R := R) (A := A) (B := B))
-      (targetRing (R' := R') (A' := A') (B' := B')) := sorry
-
-/-- The flat base-change comparison on homology for the derived tensor extension. -/
-@[stacks 0DJD "Lemma 15.61.5"]
-theorem homologyComparison_isIso
-    (bMap : rightBaseRing (R := R) (R' := R') (B := B) →ₐ[R'] B')
-    (haFlat :
-      letI : Algebra (leftBaseRing (R := R) (R' := R') (A := A)) A' :=
-        (leftBaseChangeMap (R := R) (R' := R') (A := A) (A' := A')).toAlgebra
-      Module.Flat (leftBaseRing (R := R) (R' := R') (A := A)) A')
-    (hbFlat :
-      letI : Algebra (rightBaseRing (R := R) (R' := R') (B := B)) B' := bMap.toAlgebra
-      Module.Flat (rightBaseRing (R := R) (R' := R') (B := B)) B')
-    (M : DerivedCategory (ModuleCat A)) (i : ℤ) :
-    let f :=
-      (_root_.CategoryTheory.ModuleCat.DerivedExtension.FlatBaseChange.productMap
-        (R := R) (R' := R') (A := A) (B := B) (A' := A') (B' := B') bMap)
-    IsIso (_root_.CategoryTheory.ModuleCat.derivedExtensionHomologyComparison f
-      ((_root_.CategoryTheory.ModuleCat.derivedExtensionOfScalars (algebraMap A
-        (sourceRing (R := R) (A := A) (B := B)))).obj M) i) := sorry
-
 end CategoryTheory.ModuleCat.DerivedExtension.FlatBaseChange

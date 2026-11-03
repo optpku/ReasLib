@@ -20,21 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
-#check
-  (pullbackTensorDualityMap :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y)
-      [QuasiCompact f] [QuasiSeparated f]
-      [HomotopyTensorDescends X.toRingedSpace]
-      [TensorDescends X.toRingedSpace]
-      [IsLocalization X.toRingedSpace]
-      [HomotopyTensorDescends Y.toRingedSpace]
-      [TensorDescends Y.toRingedSpace]
-      [IsLocalization Y.toRingedSpace]
-      [RingedSite.Hom.DerivedAdjunction.HasPair
-        (RingedSpace.opensRingedSiteHom f.toShHom)]
-      [Functor.Monoidal (RingedSpace.modulePullbackDerived f.toShHom)]
-      (a : DerivedQCoh Y ⥤ DerivedQCoh X)
-      (aAdjunction : pushforwardCohomologyIn f ⊣ a) (K : DerivedQCoh Y),
-      tensorObj ((pullback f).obj K) (a.obj (structureSheaf Y)) ⟶ a.obj K)
-
 end AlgebraicGeometry.Scheme.DerivedQCoh

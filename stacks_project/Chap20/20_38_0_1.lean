@@ -22,12 +22,8 @@ namespace AlgebraicGeometry.RingedSpace
 
 /- 20.38.0.1 (070F): the canonical map from a complex into the inverse limit of a
 lower-truncation resolution is owned by the generic resolution tower API. -/
-@[stacks 071A "20.38.0.1: canonical map into a lower-truncation resolution limit"]
-#check @CochainComplex.LowerTruncation.Resolution.intoLimit
 
 /- The map is characterized by its composites with the tower projections. -/
-@[stacks 071A "20.38.0.1: projection formula for the lower-truncation limit map"]
-#check @CochainComplex.LowerTruncation.Resolution.intoLimit_comp_π
 
 section
 
@@ -38,8 +34,6 @@ variable (S : CochainComplex.LowerTruncation.Resolution
 variable [HasLimit S.tower]
 
 /- Ringed-space specialization of the canonical map; no second chapter-level owner is introduced. -/
-@[stacks 071A "20.38.0.1: ringed-space specialization"]
-#check (S.intoLimit : F ⟶ limit S.tower)
 
 end
 

@@ -43,64 +43,9 @@ def Point.le : Point → Point → Prop
   | .v, .v => True
   | _, _ => False
 
-/-- The explicit case description of the five-point order. -/
-theorem Point.le_def {a b : Point} :
-    a.le b ↔
-      a = b ∨ a = .z ∧ b = .y ∨ a = .z ∧ b = .x ∨ a = .z ∧ b = .v ∨
-        a = .y ∧ b = .x ∨ a = .u ∧ b = .x ∨ a = .u ∧ b = .v := sorry
-
-/-- The canonical partial order on the five diagram vertices. -/
-instance pointPartialOrder : PartialOrder Point where
-  le := Point.le
-  le_refl := sorry
-  le_trans := sorry
-  le_antisymm := sorry
-
-/-- The canonical order agrees with the explicit diagram relation. -/
-theorem Point.le_iff {a b : Point} : a ≤ b ↔ a.le b := Iff.rfl
-
-/-- The comparison `z ≤ y` in the five-point order. -/
-theorem Point.z_le_y : Point.z ≤ Point.y := sorry
-
-/-- The comparison `y ≤ x` in the five-point order. -/
-theorem Point.y_le_x : Point.y ≤ Point.x := sorry
-
-/-- The comparison `z ≤ x` in the five-point order. -/
-theorem Point.z_le_x : Point.z ≤ Point.x := sorry
-
-/-- The comparison `u ≤ x` in the five-point order. -/
-theorem Point.u_le_x : Point.u ≤ Point.x := sorry
-
-/-- The comparison `u ≤ v` in the five-point order. -/
-theorem Point.u_le_v : Point.u ≤ Point.v := sorry
-
-/-- The comparison `z ≤ v` in the five-point order. -/
-theorem Point.z_le_v : Point.z ≤ Point.v := sorry
-
-/-- The points `y` and `u` are incomparable in the five-point order. -/
-theorem Point.not_y_le_u : ¬ Point.y ≤ Point.u := sorry
-
-/-- The points `u` and `y` are incomparable in the five-point order. -/
-theorem Point.not_u_le_y : ¬ Point.u ≤ Point.y := sorry
-
-/-- The points `x` and `v` are incomparable in the five-point order. -/
-theorem Point.not_x_le_v : ¬ Point.x ≤ Point.v := sorry
-
-/-- The points `v` and `x` are incomparable in the five-point order. -/
-theorem Point.not_v_le_x : ¬ Point.v ≤ Point.x := sorry
-
-/-- The points `u` and `z` are incomparable in the five-point order. -/
-theorem Point.not_u_le_z : ¬ Point.u ≤ Point.z := sorry
-
-/-- The points `z` and `u` are incomparable in the five-point order. -/
-theorem Point.not_z_le_u : ¬ Point.z ≤ Point.u := sorry
-
 /-- The upper-set topology on the five-point order has a finite carrier. -/
 instance upperSetFintype : Fintype (WithUpperSet Point) :=
   Fintype.ofEquiv Point WithUpperSet.toUpperSet
-
-/-- The upper-set topology on the five-point order is `T₀`. -/
-instance upperSetT0Space : T0Space (WithUpperSet Point) := sorry
 
 end FivePointSpecialization
 
@@ -139,41 +84,5 @@ abbrev u (D : FivePointSpecialization X) : X := D.point .u
 
 /-- The point labeled `v` in a five-point configuration. -/
 abbrev v (D : FivePointSpecialization X) : X := D.point .v
-
-/-- The canonical five-point configuration in the upper-set topology. -/
-def standard : FivePointSpecialization (WithUpperSet Point) where
-  point := WithUpperSet.toUpperSet
-  injective := WithUpperSet.toUpperSet.injective
-  specializes_x_u := sorry
-  specializes_x_y := sorry
-  specializes_y_z := sorry
-  specializes_v_u := sorry
-  specializes_v_z := sorry
-
-/-- The canonical configuration uses the upper-set embedding as its labeling. -/
-@[simp]
-theorem standard_point (p : Point) : standard.point p = WithUpperSet.toUpperSet p := rfl
-
-/-- The five-point specialization configuration forces dimension at least `2`. -/
-theorem two_le_topologicalKrullDim [QuasiSober X] [T0Space X]
-    (D : FivePointSpecialization X) : 2 ≤ topologicalKrullDim X := sorry
-
-/-- The canonical upper-set realization has topological Krull dimension `2`. -/
-theorem standard_topologicalKrullDim_eq_two :
-    topologicalKrullDim (WithUpperSet Point) = 2 := sorry
-
-/-- In a finite-type spectrum, the two displayed specializations cannot both be immediate. -/
-theorem not_isImmediateSpecialization {k A : Type u} [Field k] [CommRing A]
-    [Algebra k A] [Algebra.FiniteType k A]
-    (D : FivePointSpecialization (PrimeSpectrum A))
-    (h_immediate : IsImmediateSpecialization D.x D.u) :
-    ¬ IsImmediateSpecialization D.v D.z := sorry
-
-/-- The specialization from `v` to `z` has an intermediate point under the algebraic hypotheses. -/
-theorem exists_mem_specialization_interval {k A : Type u} [Field k] [CommRing A]
-    [Algebra k A] [Algebra.FiniteType k A]
-    (D : FivePointSpecialization (PrimeSpectrum A))
-    (h_immediate : IsImmediateSpecialization D.x D.u) :
-    ∃ w, D.v ⤳ w ∧ w ⤳ D.z ∧ w ≠ D.v ∧ w ≠ D.z := sorry
 
 end FivePointSpecialization

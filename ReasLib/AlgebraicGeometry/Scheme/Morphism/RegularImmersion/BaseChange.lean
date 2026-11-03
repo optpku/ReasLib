@@ -25,24 +25,4 @@ namespace AlgebraicGeometry
 
 variable {X X' Z : Scheme.{u}} (i : Z ⟶ X) (f : X' ⟶ X)
 
-/-- Flat base change of a regular immersion is a regular immersion. -/
-@[stacks 067P, instance]
-theorem isRegularImmersion_pullback_snd [IsRegularImmersion i] [Flat f] :
-    IsRegularImmersion (pullback.snd i f) := sorry
-
-/-- Flat base change of a Koszul-regular immersion is a Koszul-regular immersion. -/
-@[stacks 067P, instance]
-theorem isKoszulRegularImmersion_pullback_snd [IsKoszulRegularImmersion i] [Flat f] :
-    IsKoszulRegularImmersion (pullback.snd i f) := sorry
-
-/-- Flat base change of an `H_1`-regular immersion is an `H_1`-regular immersion. -/
-@[stacks 067P, instance]
-theorem isH1RegularImmersion_pullback_snd [IsH1RegularImmersion i] [Flat f] :
-    IsH1RegularImmersion (pullback.snd i f) := sorry
-
-/-- Flat base change of a quasi-regular immersion is a quasi-regular immersion. -/
-@[stacks 067P, instance]
-theorem isQuasiRegularImmersion_pullback_snd [IsQuasiRegularImmersion i] [Flat f] :
-    IsQuasiRegularImmersion (pullback.snd i f) := sorry
-
 end AlgebraicGeometry

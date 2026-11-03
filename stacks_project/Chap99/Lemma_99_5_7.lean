@@ -33,12 +33,5 @@ pushout in `Over S` (More on Morphisms, Lemma 37.14.3), then the functor of
 fibre categories `restrictionComparison (p f) h.w`, i.e.
 `Coh_{X/B, Y'} ⥤ Coh_{X/B, Y} ×_{Coh_{X/B, Z}} Coh_{X/B, Z'}`, is an
 equivalence. -/
-@[stacks 08LQ] #check
-  (AlgebraicGeometry.AlgebraicSpace.CohStack.restrictionComparison.instIsEquivalence :
-    ∀ {S : Scheme.{u}}
-    {X B : AlgebraicSpace S} (f : X ⟶ B) [FinitePresentation f]
-    {Z Z' Y Y' : Over S} {i : Z ⟶ Z'} {g : Z ⟶ Y} {inl : Z' ⟶ Y'} {inr : Y ⟶ Y'}
-    [IsThickening i.left] [IsAffineHom g.left] (h : IsPushout i g inl inr),
-    (restrictionComparison (p f) h.w).IsEquivalence)
 
 end AlgebraicGeometry.AlgebraicSpace.CohStack

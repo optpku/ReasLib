@@ -32,24 +32,9 @@ type, then `dimension G.R.left = dimension G.stabilizer.X.left.left`. Here
 `G.stabilizer` is the stabilizer group algebraic space given by the diagonal
 pullback of `j = prod.lift G.t G.s`, i.e. the fibre product
 `Spec (.of k) ×_{Δ, Spec (.of k) ×_B Spec (.of k), t × s} R`. -/
-@[stacks 06FF] #check (AlgebraicGeometry.GroupoidAlgebraicSpace.dimension_eq_stabilizer :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) {k : Type u} [Field k]
-    (σ : Spec (.of k) ⟶ S) [IsOnField G σ]
-    [AlgebraicSpace.LocallyOfFiniteType G.s.left]
-    [AlgebraicSpace.LocallyOfFiniteType G.t.left],
-    dimension G.R.left = dimension G.stabilizer.X.left.left)
 
 /- In Situation 79.9.2, if `G.s` and `G.t` are locally of finite type, then the
 dimension of `G.R` at any point equals the dimension of the stabilizer group
 algebraic space. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.dimensionAt_eq_dimension_stabilizer :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) {k : Type u} [Field k]
-    (σ : Spec (.of k) ⟶ S) [IsOnField G σ]
-    [AlgebraicSpace.LocallyOfFiniteType G.s.left]
-    [AlgebraicSpace.LocallyOfFiniteType G.t.left]
-    (r : Points G.R.left),
-    dimensionAt r = dimension G.stabilizer.X.left.left)
 
 end AlgebraicGeometry.GroupoidAlgebraicSpace

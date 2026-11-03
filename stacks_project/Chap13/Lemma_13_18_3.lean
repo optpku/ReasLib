@@ -28,9 +28,4 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [EnoughInjectives �
 
 end
 
-@[stacks 013K] #check
-  @CochainComplex.InjectiveResolution.nonempty_of_eventually_isZero_homology
-@[stacks 013K] #check
-  @CochainComplex.InjectiveResolution.exists_strictlyGE_with_termwise_mono
-
 end

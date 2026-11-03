@@ -28,14 +28,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 Let α = ∑ n_i [Z_i] be in Z_0(X). Then deg(α) = ∑ n_i deg(Z_i), where
 deg(Z_i) is the degree of Z_i ⟶ Spec k, i.e.
 deg(Z_i) = dim_k Γ(Z_i, 𝒪_{Z_i}). -/
-@[stacks 0ESH]
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.zeroCycleDegree_eq_finsum :
-  ∀ {k : Type u} [Field k] {X : AlgebraicSpace (Spec (CommRingCat.of k))}
-    [Proper (SchemeRealization.toBase X)]
-    (α : Hom.cycleGroup (SchemeRealization.toBase X) (fun _ ↦ (0 : ℤ)) 0),
-    Hom.zeroCycleDegree α =
-      ∑ᶠ x : Points X,
-        (α : Function.locallyFinsupp (Points X) ℤ) x *
-          (Module.finrank k (globalSectionsAlg (PointClosure.space x)) : ℤ))
 
 end AlgebraicGeometry.AlgebraicSpace

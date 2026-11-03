@@ -27,11 +27,4 @@ variable {σ : Type v} {k : Type u} [Field k]
 
 #check (MvPolynomial.IsAlgebraicSet : Set (σ → k) → Prop)
 
-#check (MvPolynomial.isAlgebraicSet_iff : ∀ Z : Set (σ → k),
-  IsAlgebraicSet Z ↔
-    ∃ S : Set (MvPolynomial σ k), Z = {x | ∀ p ∈ S, aeval x p = 0})
-
-#check (MvPolynomial.isAlgebraicSet_zeroLocus : ∀ I : Ideal (MvPolynomial σ k),
-  IsAlgebraicSet (zeroLocus k I))
-
 end MvPolynomial

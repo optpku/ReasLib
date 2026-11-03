@@ -80,9 +80,6 @@ def natCastUnit (q : ℕ) [NeZero q] : (PrimeTo q)ˣ :=
       (PadicInt.norm_natCast_eq_one_iff.mpr
         (p.1.property.coprime_iff_not_dvd.mpr p.property))).unit
 
-/-- The underlying ring element of `natCastUnit q` is `q`. -/
-theorem natCastUnit_val (q : ℕ) [NeZero q] : (natCastUnit q).val = q := sorry
-
 /-- The trivial-coefficient congruence `q ^ n - (q * u) ^ n ≡ ∑_{d ∣ n} d * Nat.card (S d)`
 in `ZMod m`, for `m` coprime to `q`. -/
 def trivialModuleCongruence (q n m : ℕ) [NeZero m] (hm : m.Coprime q)

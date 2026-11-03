@@ -27,13 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.LocallyOfFiniteType
 
-/-- The source of a locally-of-finite-type morphism of algebraic stacks with
-locally Noetherian target is locally Noetherian. -/
-@[stacks 06R6]
-theorem isLocallyNoetherian {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [IsLocallyNoetherian Y] :
-    IsLocallyNoetherian X :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.LocallyOfFiniteType

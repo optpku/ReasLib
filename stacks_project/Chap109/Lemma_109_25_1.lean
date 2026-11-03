@@ -14,8 +14,4 @@ open AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 
 /- Lemma 109.25.1: For `2 ≤ g`, the algebraic stack of stable genus-`g`
 curves is separated over `Spec ℤ`. -/
-@[stacks 0E9A] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instSeparated_stableOfGenus :
-    ∀ (g : ℕ) [Nat.AtLeastTwo g],
-      CohStack.Hom.Separated
-        (CohStack.toIdentitySlice (ofObjectProperty (stableOfGenus g specZ))))
+

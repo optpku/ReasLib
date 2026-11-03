@@ -22,11 +22,7 @@ variable (hL : Nonempty (L ⋙ R).FullyFaithful)
 variable (hR : Nonempty (R ⋙ L).FullyFaithful)
 
 /- Lemma 4.24.3 (1): if `L ⋙ R` is fully faithful and `L ⊣ R`, then `L` is fully faithful. -/
-@[stacks 0FWV "left adjoint from a fully faithful composite"]
-#check (Adjunction.FullyFaithful.left_of_comp adj hL : Nonempty L.FullyFaithful)
 
 /- Lemma 4.24.3 (2): if `R ⋙ L` is fully faithful and `L ⊣ R`, then `R` is fully faithful. -/
-@[stacks 0FWV "right adjoint from a fully faithful composite"]
-#check (Adjunction.FullyFaithful.right_of_comp adj hR : Nonempty R.FullyFaithful)
 
 end CategoryTheory.Adjunction

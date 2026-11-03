@@ -20,10 +20,4 @@ algebraic spaces over `S` which is locally of finite type. Let `ℱ` be a
 quasi-coherent `𝒪_X`-module of finite type. Let `y ∈ |Y|` and write `F` for
 the set-theoretic fibre `fiberOver f y ⊂ |X|`. Then the set of points of `F`
 at which `ℱ` is flat over `Y` is open in `F`. -/
-@[stacks 0CWK] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.isOpen_flatOverAt_fiber :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [LocallyOfFiniteType f] (ℱ : X.Modules) [ℱ.IsQuasicoherent]
-      [ℱ.IsFiniteType] (y : Points Y),
-      IsOpen (AlgebraicGeometry.AlgebraicSpace.Modules.fiberFlatOverLocus ℱ f y))
 

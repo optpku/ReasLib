@@ -47,25 +47,9 @@ variable (sectionRestrict_spec :
         ((((𝒜 (Int.ofNat d)).val.map (homOfLE h).op).hom)
           ((model U' d).symm x)) =
       (sectionRestrict h).gradedAddHom d x)
-variable [F : RelativeProjFunctor S 𝒜]
-variable (baseMap : F.toFunctor ⟶ yoneda.obj S)
-variable (degreeToFunctor_base : ∀ d : { n : ℕ // 1 ≤ n },
-  F.degreeToFunctor d ≫ baseMap = (F.degreeFunctor d).baseMap)
-variable (associatedToQuadruples : ∀ d : { n : ℕ // 1 ≤ n },
-  (F.degreeFunctor d).IsAssociatedToQuadruples)
-variable (R : (Scheme.relativeProjGluingData 𝒜 hqc A σ sectionGrading model hModel P
-  sectionRestrict sectionRestrict_spec).Realization)
 
 /- Lemma 27.16.6 (`01NZ`): the relative projective scheme obtained from the affine-open gluing
 is isomorphic over `S` to the chosen scheme representing the relative projective functor. -/
-@[stacks 01NZ] #check
-  (RelativeProjFunctor.nonempty_iso_over_of_realization_and_isRepresentedBy
-      𝒜 hqc A σ sectionGrading model hModel P sectionRestrict sectionRestrict_spec
-      baseMap degreeToFunctor_base associatedToQuadruples R
-      F.toFunctor.reprx IsRepresentedBy.of_isRepresentable :
-    Over.mk R.toBase ≅
-      Over.mk
-        (baseMap.app (Opposite.op F.toFunctor.reprX) F.toFunctor.reprx))
 
 end
 

@@ -41,17 +41,7 @@ variable [SheafOfModules.Localization.HasLowerShriek.{max u v} (ringSheaf J 𝒪
 
 variable [HasExt.{w} (ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪)]
 
-/-- The canonical existence obstruction for a prescribed infinitesimal map. -/
-noncomputable abbrev obstruction
-    (F K : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪)
-    (c : moduleTensor (ideal π) F ⟶ K) : Ext F K 2 :=
-  existenceObstruction π F K c
-
 /- The existence obstruction o(ℱ, 𝒦, c) ∈ Ext²_𝒪(ℱ, 𝒦). -/
-#check (SheafOfModules.RingedSite.FirstOrderThickening.ModuleExtension.existenceObstruction π :
-    ∀ (F K : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪)
-    (c : moduleTensor (ideal π) F ⟶ K),
-    Ext F K 2)
 
 end ModuleExtension
 end SheafOfModules.RingedSite.FirstOrderThickening

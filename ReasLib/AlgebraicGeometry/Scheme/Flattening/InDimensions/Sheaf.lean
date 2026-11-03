@@ -27,9 +27,4 @@ namespace AlgebraicGeometry.Scheme.Flattening
 variable {X S : Scheme.{u}} (f : X ⟶ S) (ℱ : X.Modules) (n : ℕ)
 variable [LocallyOfFiniteType f] [ℱ.IsQuasicoherent] [ℱ.IsFiniteType]
 
-/-- The functor detecting flatness in dimensions at least `n` is an fpqc sheaf. -/
-theorem flatInDimensionsFunctor_isSheaf_fpqc :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.over S)
-      (flatInDimensionsFunctor f ℱ n) := sorry
-
 end AlgebraicGeometry.Scheme.Flattening

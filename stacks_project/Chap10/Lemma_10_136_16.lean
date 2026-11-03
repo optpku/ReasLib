@@ -26,8 +26,4 @@ over `R`, then the localized conormal module is finite projective.
 
 The Stacks statement assumes the presentation ideal is finitely generated.  The canonical
 Syntomic formulation below does not need that redundant hypothesis in its public interface. -/
-@[stacks 07BT "finite localized conormal module"]
-#check @RingHom.Syntomic.idealCotangent_localizedAway_finite
 
-@[stacks 07BT "projective localized conormal module"]
-#check @RingHom.Syntomic.idealCotangent_localizedAway_projective

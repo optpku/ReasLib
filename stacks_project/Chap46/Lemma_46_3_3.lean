@@ -18,12 +18,4 @@ universe u
 /- Lemma 46.3.3: an adequate module-valued functor preserves filtered colimits after
 forgetting to additive groups. Here `underline` abstracts the functors `B ↦ M ⊗[A] B`
 appearing in an adequate presentation. -/
-@[stacks 06UU]
-#check
-  (Adequate.preservesFilteredColimits :
-    ∀ {A : CommRingCat.{u}}
-      {underline : ModuleCat.{u} A ⥤ (Under A ⥤ AddCommGrpCat.{u})}
-      {F : Under A ⥤ AddCommGrpCat.{u}}
-      (hF : Adequate A underline F)
-      [∀ M, PreservesFilteredColimits (underline.obj M)],
-      PreservesFilteredColimits F)
+

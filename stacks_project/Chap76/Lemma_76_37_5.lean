@@ -30,15 +30,4 @@ subspace of `Y`). Assume `f` is separated, locally of finite type, and flat,
 `ι` is quasi-compact and scheme-theoretically dense, and the restriction
 `openInverseImageTo f ι : openInverseImage f ι ⟶ V` is an isomorphism. Then
 `f` is an open immersion. -/
-@[stacks 0879] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsOpenImmersion.of_isIso_restrict_of_flat :
-    ∀ {S : Scheme.{u}} {X Y V : AlgebraicSpace S} (f : X ⟶ Y),
-      [AlgebraicSpace.Separated f] →
-      [AlgebraicSpace.LocallyOfFiniteType f] →
-      [AlgebraicSpace.Flat f] →
-      (ι : V ⟶ Y) →
-      [AlgebraicSpace.IsOpenImmersion ι] →
-      [AlgebraicSpace.QuasiCompact ι] →
-      [AlgebraicSpace.IsSchemeTheoreticallyDense ι] →
-      [IsIso (AlgebraicSpace.openInverseImageTo f ι)] →
-      AlgebraicSpace.IsOpenImmersion f)
+

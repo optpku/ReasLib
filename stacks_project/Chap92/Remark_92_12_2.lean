@@ -40,33 +40,9 @@ cosimplicial object and `F` is a flat `underline{B}`-module with
 `S_k`-action is the usual tensor permutation action multiplied by
 `Equiv.Perm.sign`; the sign conventions of the total complex of a
 multicomplex are omitted. -/
-@[stacks 08SG] #check
-  (CategoryTheory.CategoryHomology.symmetricPower_isIsomorphic_exteriorPower :
-    ∀ {C : Type u} [Category.{v} C]
-    {B : Type w} [CommRing B]
-    [HasColimitsOfShape Cᵒᵖ (ModuleCat.{w} B)]
-    [HasProjectiveResolutions (Cᵒᵖ ⥤ ModuleCat.{w} B)]
-    (Ubullet : CosimplicialObject C)
-    (hUbullet : CosimplicialObject.Pointlike.HasHomSpaces Ubullet)
-    (F : Cᵒᵖ ⥤ ModuleCat.{w} B) (h_flat : ∀ X : Cᵒᵖ, Module.Flat B (F.obj X))
-    (h0 : IsZero (moduleHomology F 0)) (k : ℕ),
-    IsIsomorphic (moduleHomology (F ⋙ ModuleCat.symmetricPower.functor B k) k)
-      ((moduleHomology F 1).exteriorPower k))
 
 /- If a pointlike cosimplicial object exists, the same identification holds
 between diagonal homology of symmetric powers and the exterior power of first
 homology. -/
-#check
-  (CategoryTheory.CategoryHomology.symmetricPower_isIsomorphic_exteriorPower_of_exists_pointlike :
-    ∀ {C : Type u} [Category.{v} C]
-    {B : Type w} [CommRing B]
-    [HasColimitsOfShape Cᵒᵖ (ModuleCat.{w} B)]
-    [HasProjectiveResolutions (Cᵒᵖ ⥤ ModuleCat.{w} B)]
-    (hUbullet : ∃ Ubullet : CosimplicialObject C,
-      CosimplicialObject.Pointlike.HasHomSpaces Ubullet)
-    (F : Cᵒᵖ ⥤ ModuleCat.{w} B) (h_flat : ∀ X : Cᵒᵖ, Module.Flat B (F.obj X))
-    (h0 : IsZero (moduleHomology F 0)) (k : ℕ),
-    IsIsomorphic (moduleHomology (F ⋙ ModuleCat.symmetricPower.functor B k) k)
-      ((moduleHomology F 1).exteriorPower k))
 
 end CategoryTheory.CategoryHomology

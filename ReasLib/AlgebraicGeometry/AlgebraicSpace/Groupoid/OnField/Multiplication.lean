@@ -27,18 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidAlgebraicSpace
 
-/-- The canonical composition morphism of a groupoid in algebraic spaces whose
-object space is a field spectrum is flat. -/
-theorem flat_composition {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) {k : Type u} [Field k]
-    (σ : Spec (.of k) ⟶ S) [IsOnField G σ] :
-    AlgebraicSpace.Flat G.c.left := sorry
-
-/-- The canonical composition morphism of a groupoid in algebraic spaces whose
-object space is a field spectrum is universally open. -/
-theorem universallyOpen_composition {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) {k : Type u} [Field k]
-    (σ : Spec (.of k) ⟶ S) [IsOnField G σ] :
-    AlgebraicSpace.UniversallyOpen G.c.left := sorry
-
 end AlgebraicGeometry.GroupoidAlgebraicSpace

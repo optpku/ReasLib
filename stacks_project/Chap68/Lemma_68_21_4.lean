@@ -37,13 +37,5 @@ Here `|X|` and `|Y|` are `Points X` and `Points Y`, `|f|` is `Points.map f`,
 `X⁰` and `Y⁰` are `codimZeroPoints X` and `codimZeroPoints Y`, `V ⊂ Y` is an
 `OpenSubspace Y`, dense means `Dense V.pointsSet`, and `f⁻¹(V) ⟶ V` is
 `pullback.snd f V.ι`. -/
-@[stacks 0BBC]
-#check (AlgebraicGeometry.AlgebraicSpace.exists_dense_open_isFinite_restrict_of_preimage_codimZeroPoints_eq :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [IsDecent Y]
-    (hX : (codimZeroPoints X).Finite) (hY : (codimZeroPoints Y).Finite)
-    (hpreimage : Points.map f ⁻¹' codimZeroPoints Y = codimZeroPoints X)
-    (hqc_or_sep : QuasiCompact f ∨ Separated f),
-    ∃ V : OpenSubspace Y, Dense V.pointsSet ∧ IsFinite (pullback.snd f V.ι))
 
 end AlgebraicGeometry.AlgebraicSpace

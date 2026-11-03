@@ -27,16 +27,8 @@ namespace AlgebraicGeometry.AlgebraicSpace
 /- Lemma 72.8.2: Let `f : X' ⟶ X` be a modification as in Definition 72.8.1.
 There exists a nonempty open `U ⊂ X` such that `f⁻¹(U) ⟶ U` is an
 isomorphism. -/
-@[stacks 0AD9] #check (AlgebraicGeometry.AlgebraicSpace.exists_nonempty_open_isIso_of_isModification :
-  ∀ {S : Scheme.{u}} {X' X : AlgebraicSpace S}
-    [IsIntegral X'] [IsIntegral X] (f : X' ⟶ X) [IsModification f],
-    ∃ U : OpenSubspace X, U.pointsSet.Nonempty ∧ IsIso (restrictTo f U))
 
 /- The isomorphism locus of a modification of integral algebraic spaces is
 nonempty. -/
-#check (AlgebraicGeometry.AlgebraicSpace.isomorphismLocus_nonempty_of_isModification :
-  ∀ {S : Scheme.{u}} {X' X : AlgebraicSpace S}
-    [IsIntegral X'] [IsIntegral X] (f : X' ⟶ X) [IsModification f],
-    (isomorphismLocus f).Nonempty)
 
 end AlgebraicGeometry.AlgebraicSpace

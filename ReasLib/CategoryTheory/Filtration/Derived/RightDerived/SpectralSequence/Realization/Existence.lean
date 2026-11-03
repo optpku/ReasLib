@@ -33,18 +33,6 @@ variable (F : A ⥤ B) [F.Additive] [F.PreservesMonomorphisms]
 
 namespace SpectralSequence.Realization
 
-/-- Every filtered complex in a Grothendieck abelian source admits a right-derived
-spectral-sequence realization. -/
-@[stacks 0BKK]
-theorem nonempty [IsGrothendieckAbelian.{w} A] (K : FilteredComplex A) :
-    Nonempty (Realization F K) := sorry
-
-/-- A map of filtered complexes admits compatible choices of right-derived realizations. -/
-@[stacks 0BKK "functoriality"]
-theorem existsMap [IsGrothendieckAbelian.{w} A]
-    {K L : FilteredComplex A} (f : K ⟶ L) :
-    ∃ (S : Realization F K) (T : Realization F L), Nonempty (Map F f S T) := sorry
-
 end SpectralSequence.Realization
 
 end CategoryTheory.FilteredComplex.RightDerived

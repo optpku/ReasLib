@@ -57,16 +57,6 @@ namespace FiniteCoverings
 -- Preserve the existing facade name without declaring over the inherited `members_mem` field.
 export Compatibility (members_mem)
 
-/-- A finite fixed-target cofinal system refines every `w`-universe covering family over a
-controlled object. -/
-theorem exists_refinement
-    {J : GrothendieckTopology C} {B : Set C}
-    {Cov : ∀ U : C, Set (Cover.{w} U)}
-    (hCov : FiniteCoverings J B Cov) {U : C} (hU : U ∈ B)
-    (family : FormalCoproduct.{w} (Over U)) (hfamily : (J.over U).CoversTop family.obj) :
-    ∃ cover : Cover.{w} U,
-      cover ∈ Cov U ∧ Nonempty (cover.toFormalCoproduct ⟶ family) := sorry
-
 end FiniteCoverings
 
 section Cohomology
@@ -75,18 +65,6 @@ variable {J : GrothendieckTopology C}
 variable {I : Type i} [Category.{vi} I] [IsFiltered I]
 variable [HasSheafify J AddCommGrpCat.{max w v}]
 variable [HasExt.{z} (Sheaf J AddCommGrpCat.{max w v})]
-
-/-- Lemma 21.16.1 (0739): on a finite fixed-target cofinal system, filtered colimits commute with
-objectwise sheaf cohomology. -/
-@[stacks 0739 "filtered-colimit comparison on a finite fixed-target Cech system"]
-theorem cohomologyOverObject_colimitComparison_isIso
-    (B : Set C) (Cov : ∀ U : C, Set (Cover.{w} U))
-    (hCov : FiniteCoverings J B Cov)
-    (ℱ : I ⥤ Sheaf J AddCommGrpCat.{max w v}) [HasColimit ℱ] (p : ℕ)
-    {U : C}
-    [HasColimit (ℱ ⋙ Sheaf.cohomologyOverObjectFunctor.{z, w, v, u} J U p)]
-    (hU : U ∈ B) :
-    IsIso (colimit.post ℱ (Sheaf.cohomologyOverObjectFunctor.{z, w, v, u} J U p)) := sorry
 
 end Cohomology
 

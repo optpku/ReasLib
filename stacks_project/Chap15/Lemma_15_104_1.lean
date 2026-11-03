@@ -30,8 +30,4 @@ open scoped HomologicalComplex₂
 zero homology in degree `-p`, then the associated product total has zero homology in degree `0`.
 The owner is stated for an abelian category with exact countable products and this check records the
 source specialization `C := AddCommGrpCat`. -/
-@[stacks 0H0Q "diagonal acyclicity for a product total"]
-#check @HomologicalComplex₂.CoaugmentedResolution.ProductTotal.isZero_homology_zero_of_diagonal
-@[stacks 0H0Q "abelian-group specialization of diagonal acyclicity"]
-#check @HomologicalComplex₂.CoaugmentedResolution.ProductTotal.isZero_homology_zero_of_diagonal
-  (C := AddCommGrpCat)
+

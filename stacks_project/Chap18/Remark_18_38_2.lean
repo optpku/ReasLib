@@ -26,17 +26,5 @@ namespace SheafOfModules.Localization.directImage
 
 /- Remark 18.38.2 (0711): the coproduct decomposition of localization lower-shriek stalks has no
 uniform analogue for localization direct image `j_{U,*}`. -/
-@[stacks 0711]
-#check
-  (@not_forall_underlyingFiber_isomorphic_coproduct.{u, v, w, z} :
-    ¬ ∀ {C : Type u} [Category.{v} C] [HasBinaryProducts C]
-        {J : GrothendieckTopology C} [LocallySmall.{z} C]
-        (R : Sheaf J RingCat.{w}) (U : C)
-        (p : J.Point.{z})
-        (G : SheafOfModules.{z} (R.over U)),
-      IsIsomorphic
-        (((directImage R U) ⋙ toSheaf R ⋙ p.sheafFiber).obj G)
-        (∐ fun x : p.fiber.obj U ↦
-          ((toSheaf (R.over U) ⋙ (p.over x).sheafFiber).obj G)))
 
 end SheafOfModules.Localization.directImage

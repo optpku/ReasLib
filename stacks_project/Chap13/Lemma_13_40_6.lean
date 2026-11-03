@@ -19,4 +19,3 @@ of `extensionProduct A.leftOrthogonal A`; its clausewise source formulation is
 recovered through the standard `ObjectProperty.IsTriangulated` consequences.
 -/
 
-@[stacks 0H0N] #check @CategoryTheory.ObjectProperty.leftOrthogonal_extensionProduct_isTriangulated

@@ -22,11 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.Smooth
 
-/-- Smoothness of scheme morphisms is local on the source for the smooth precoverage. -/
-instance isLocalAtSourceSmooth :
-    CategoryTheory.MorphismProperty.IsLocalAtSource
-      (@AlgebraicGeometry.Smooth :
-        CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.bigSmoothPrecoverage := sorry
-
 end AlgebraicGeometry.Smooth

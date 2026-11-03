@@ -45,34 +45,15 @@ abbrev transitionMap (F : SequentialInverseSystem A) {i j : ℕ} (hij : i ≤ j)
     F.obj (op j) ⟶ F.obj (op i) :=
   F.map (homOfLE hij).op
 
-/-- Transition morphisms compose through every intermediate stage. -/
-theorem transitionMap_comp (F : SequentialInverseSystem A) {i j k : ℕ}
-    (hij : i ≤ j) (hjk : j ≤ k) :
-    F.transitionMap (Nat.le_trans hij hjk) = F.transitionMap hjk ≫ F.transitionMap hij := sorry
-
-/-- The transition map attached to a reflexive inequality is the identity. -/
-@[simp]
-theorem transitionMap_refl (F : SequentialInverseSystem A) (i : ℕ) :
-    F.transitionMap (le_refl i) = 𝟙 (F.obj (op i)) := sorry
-
 /-- The successor transition morphism `F(n+1) ⟶ F(n)`. -/
 abbrev stepMap (F : SequentialInverseSystem A) (n : ℕ) :
     F.obj (op (n + 1)) ⟶ F.obj (op n) :=
   F.transitionMap (Nat.le_add_right n 1)
 
-/-- A transition map factors through its final successor transition. -/
-theorem transitionMap_succ_factor (F : SequentialInverseSystem A) {i k : ℕ} (hik : i ≤ k) :
-    F.transitionMap (Nat.le_succ_of_le hik) = F.stepMap k ≫ F.transitionMap hik := sorry
-
 /-- The functor which reindexes a sequential inverse system by the tail beginning at `n`. -/
 def tailFunctor (n : ℕ) : ℕᵒᵖ ⥤ ℕᵒᵖ :=
   ({ toFun := fun i ↦ n + i
      monotone' := fun _ _ hij ↦ Nat.add_le_add_left hij n } : ℕ →o ℕ).toFunctor.op
-
-/-- The `i`th object of the tail reindexing functor is the original index `n + i`. -/
-@[simp]
-theorem tailFunctor_obj (n : ℕ) (i : ℕᵒᵖ) :
-    (tailFunctor n).obj i = op (n + i.unop) := sorry
 
 /-- The tail of a sequential inverse system, shifted by `n`. -/
 abbrev shift (F : SequentialInverseSystem A) (n : ℕ) : SequentialInverseSystem A :=
@@ -91,15 +72,6 @@ transition map from `n + j` to `n + i`. -/
     (F.shift n).transitionMap hij = F.transitionMap (Nat.add_le_add_left hij n) :=
   rfl
 
-/-- Shifting by zero leaves a sequential inverse system unchanged. -/
-@[simp]
-theorem shift_zero (F : SequentialInverseSystem A) :
-    F.shift 0 = F := sorry
-
-/-- Two successive shifts compose by adding their offsets. -/
-theorem shift_shift (F : SequentialInverseSystem A) (m n : ℕ) :
-    (F.shift m).shift n = F.shift (m + n) := sorry
-
 end SequentialInverseSystem
 
 variable {A : Type u} [Category.{v} A]
@@ -109,12 +81,5 @@ reindexing functor. -/
 def NatTrans.shift {F G : SequentialInverseSystem A} (α : F ⟶ G) (n : ℕ) :
     F.shift n ⟶ G.shift n :=
   Functor.whiskerLeft (SequentialInverseSystem.tailFunctor n) α
-
-/-- The component of a shifted natural transformation of sequential inverse systems is its
-component at the corresponding original tail stage. -/
-@[simp]
-theorem SequentialInverseSystem.shiftNatTrans_app {F G : SequentialInverseSystem A}
-    (α : F ⟶ G) (n : ℕ) (i : ℕᵒᵖ) :
-    (α.shift n).app i = α.app (op (n + i.unop)) := sorry
 
 end CategoryTheory

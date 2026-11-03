@@ -116,12 +116,4 @@ theorem baseChangeMap_injective [Module.Flat R S] :
   rw [← baseChangeEquiv_toLinearMap]
   exact (baseChangeEquiv I S).injective
 
-/-- A finitely presented ideal remains finitely presented after mapping along a flat ring
-homomorphism. -/
-@[stacks 01BX "flat extension of finitely presented ideals"]
-theorem finitePresentation_map_of_flat
-    {T : Type v} [CommRing T] (I : Ideal R) (f : R →+* T) (hf : f.Flat)
-    [Module.FinitePresentation R I] :
-    Module.FinitePresentation T (I.map f) := sorry
-
 end Ideal

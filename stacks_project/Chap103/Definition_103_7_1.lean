@@ -20,7 +20,4 @@ universe u
 if the comparison `c_φ : f_small^*(F|_{U'_étale}) ⟶ F|_{U_étale}` is an
 isomorphism whenever `φ : x ⟶ x'` lies over a flat morphism of schemes
 `f : U ⟶ U'`. -/
-@[stacks 0762] #check (AlgebraicGeometry.GroupoidsOver.HasFlatBaseChange :
-  ∀ {S : Scheme.{u}} {X : AlgebraicGeometry.GroupoidsOver S}
-    [AlgebraicGeometry.AlgebraicStack X],
-    AlgebraicGeometry.GroupoidsOver.etaleModules X → Prop)
+

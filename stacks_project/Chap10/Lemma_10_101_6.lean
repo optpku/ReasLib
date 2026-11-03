@@ -30,11 +30,5 @@ variable {M : Type u} [AddCommGroup M] [Module R M]
 flatness of `M` is equivalent to flatness of `M / IM` over `R / I` together with vanishing of
 `Tor₁[R](R ⧸ I, M)`.  The reusable owner is
 `Module.Flat.ArtinianLocal.iff_quotient_flat_and_tor_one`. -/
-@[stacks 051K]
-#check (Module.Flat.ArtinianLocal.iff_quotient_flat_and_tor_one (R := R) (M := M) :
-  ∀ (I : Ideal R), I ≠ ⊤ →
-    (Module.Flat R M ↔
-      Module.Flat (R ⧸ I) (M ⧸ (I • (⊤ : Submodule R M))) ∧
-        IsZero (Tor₁[R](R ⧸ I, M))))
 
 end

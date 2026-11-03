@@ -20,10 +20,4 @@ def IsStandardEtale {R : Type u} {S : Type v} [CommRing R] [CommRing S]
     (hom : R →+* S) : Prop :=
   @Algebra.IsStandardEtale R S _ _ hom.toAlgebra
 
-/-- An algebra map is standard étale exactly when its target is a standard
-étale algebra over its source. -/
-theorem isStandardEtale_algebraMap {R : Type u} {S : Type v}
-    [CommRing R] [CommRing S] [Algebra R S] :
-    RingHom.IsStandardEtale (algebraMap R S) ↔ Algebra.IsStandardEtale R S := sorry
-
 end RingHom

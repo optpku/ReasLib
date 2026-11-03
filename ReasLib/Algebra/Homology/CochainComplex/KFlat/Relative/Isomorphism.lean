@@ -34,15 +34,6 @@ variable {F : C₁ ⥤ C₂ ⥤ D} [F.PreservesZeroMorphisms]
 
 namespace IsKFlatFor
 
-/-- Relative K-flatness transports from the source to the target of an isomorphism of cochain
-complexes. -/
-theorem of_iso {K L : CochainComplex C₂ ℤ} (hK : K.IsKFlatFor F) (e : K ≅ L) :
-    L.IsKFlatFor F := sorry
-
-/-- Isomorphic cochain complexes are simultaneously K-flat for a fixed bifunctor. -/
-theorem iff_of_iso {K L : CochainComplex C₂ ℤ} (e : K ≅ L) :
-    K.IsKFlatFor F ↔ L.IsKFlatFor F := sorry
-
 end IsKFlatFor
 
 end CochainComplex

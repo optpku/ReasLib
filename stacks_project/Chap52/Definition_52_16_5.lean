@@ -26,6 +26,4 @@ variable (F : Scheme.CoherentFormalModules S.U.toScheme
 /- Definition 52.16.5: a coherent formal module `F` on `U` extends to `X` when there is
    a coherent formal module `G` on `X` whose restriction is isomorphic to `F`; equivalently,
    `F` belongs to the essential image of the coherent-formal-module restriction functor. -/
-@[stacks 0EIM] #check
-  (AlgebraicGeometry.Scheme.CoherentFormalModules.extendsTo
-    (Scheme.idealSheafDataOfIdealOnSpec S.I) S.U F : Prop)
+

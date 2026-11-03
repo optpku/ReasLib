@@ -33,21 +33,10 @@ namespace CochainComplex.IsTermwiseFinitePresentation
 variable {R : Type u} [Ring R]
 variable {K : CochainComplex (ModuleCat R) ℤ}
 
-/-- Stacks `0E1U`: the cokernel of every incoming differential of a termwise finitely presented complex is
-finitely presented. -/
-@[stacks 0G8Y "finite-presentation differential cokernels"]
-theorem differentialCokernel
-    (hK : K.IsTermwiseFinitePresentation) (n : ℤ) :
-    Module.FinitePresentation R (K.differentialCokernel n) := sorry
 /- Proof strategy: apply `ModuleCat.isFinitePresentation.cokernel_of_isFG` to the incoming
 differential.  The two adjacent terms are finitely presented by `hK`, hence the source is finitely
 generated and the target is finitely presented. -/
 
-/-- Stacks `0E1U`: the canonical opcycles object of a termwise finitely presented complex is finitely presented. -/
-@[stacks 0E1U "finite-presentation opcycles bridge"]
-theorem opcycles
-    (hK : K.IsTermwiseFinitePresentation) (n : ℤ) :
-    Module.FinitePresentation R (K.opcycles n) := sorry
 /- Proof strategy: transport `differentialCokernel` across `K.opcyclesIsoCokernel n`. -/
 
 end CochainComplex.IsTermwiseFinitePresentation

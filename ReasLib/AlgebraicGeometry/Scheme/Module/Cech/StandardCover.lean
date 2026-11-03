@@ -28,13 +28,4 @@ namespace AlgebraicGeometry.Scheme.StandardZariskiCover.OnAffineOpen
 
 variable {X : Scheme.{u}} {U : X.affineOpens}
 
-/-- A quasi-coherent module is Čech-acyclic on a standard distinguished-open
-cover of an affine open. -/
-theorem isCechAcyclicFamily
-    (𝒰 : StandardZariskiCover.OnAffineOpen.{u, u} X U)
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent] :
-    ∀ p : ℕ, 0 < p →
-      CategoryTheory.Limits.IsZero
-        (RingedSpace.moduleCechCohomology 𝒰.opens ℱ p) := sorry
-
 end AlgebraicGeometry.Scheme.StandardZariskiCover.OnAffineOpen

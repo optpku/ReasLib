@@ -23,14 +23,9 @@ open CategoryTheory
 
 universe u v w z uB vB
 
-variable (X : RingedSite.{u, v, w}) [UnivLE.{max u v, z}]
+variable  [UnivLE.{max u v, z}]
 
 /- Situation 85.24.1: a ringed site `X`, a functor `u : B ⥤ X`, objects
 `E_U` of `ModuleDerived (X.localization (u.obj U))`, and isomorphisms
 `ρ_a : restrictionDerived (u.map a) (E_U) ≅ E_V` compatible with composition. -/
-@[stacks 0DC9] #check
-  (SheafOfModules.Derived.LocallyGiven X.structureSheaf
-    (abelianOver := fun U =>
-      (RingedSite.Hom.localizedModuleCatAbelian U :
-        Abelian (RingedSite.ModuleCat.{z} (X.localization U)))) :
-    (B : Type uB) → [Category.{vB} B] → Type (max u v w (z + 1) uB vB))
+

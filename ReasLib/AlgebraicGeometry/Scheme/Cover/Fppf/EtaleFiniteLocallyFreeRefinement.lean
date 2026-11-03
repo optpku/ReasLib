@@ -27,19 +27,4 @@ universe u v
 
 namespace AlgebraicGeometry.FppfCover
 
-/-- Every fppf cover of a scheme has a refining fppf family whose morphisms factor through an
-étale covering family by surjective finite locally free morphisms. -/
-@[stacks 0DET]
-theorem exists_etale_finiteLocallyFreeRefinement
-    {S : Scheme.{u}} (𝒰 : FppfCover.{u, v} S) :
-    ∃ (𝒱 : S.Cover.{max u v} Scheme.etalePrecoverage)
-      (V : 𝒱.I₀ → Scheme.{u})
-      (π : ∀ a, V a ⟶ 𝒱.X a)
-      (_ : ∀ a, Surjective (π a))
-      (_ : ∀ a, IsFiniteLocallyFree (π a)),
-      let 𝒲 := 𝒱.toPreZeroHypercover.bind
-        (fun a ↦ PreZeroHypercover.singleton (π a))
-      𝒲.presieve₀ ∈ Scheme.fppfPrecoverage.coverings S ∧
-        Nonempty (PreZeroHypercover.Hom 𝒲 𝒰.toPreZeroHypercover) := sorry
-
 end AlgebraicGeometry.FppfCover

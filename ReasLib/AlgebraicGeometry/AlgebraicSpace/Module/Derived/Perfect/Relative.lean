@@ -31,22 +31,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.ModuleDerived
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
-/-- The object property of being perfect relative to a flat, locally finitely presented
-morphism of algebraic spaces. -/
-def perfectRelativeTo (f : X ⟶ Y) [Flat f] [LocallyOfFinitePresentation f] :
-    ObjectProperty (ModuleDerived X) :=
-  (fun E ↦ IsPseudoCoherent X E) ⊓ locallyFiniteTorDimensionOver f
-
-/-- A derived `𝒪_X`-module is `Y`-perfect when it belongs to `perfectRelativeTo f`. -/
-abbrev IsPerfectRelativeTo (f : X ⟶ Y) [Flat f] [LocallyOfFinitePresentation f]
-    (E : ModuleDerived X) : Prop :=
-  perfectRelativeTo f E
-
-/-- Relative perfectness over a flat, locally finitely presented morphism `f : X ⟶ Y`
-is equivalent to pseudo-coherence over `𝒪_X` and local finite Tor dimension over `f⁻¹𝒪_Y`. -/
-theorem isPerfectRelativeTo_iff (f : X ⟶ Y) [Flat f] [LocallyOfFinitePresentation f]
-    (E : ModuleDerived X) :
-    IsPerfectRelativeTo f E ↔
-      IsPseudoCoherent X E ∧ locallyFiniteTorDimensionOver f E := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived

@@ -21,9 +21,6 @@ are owned by ReasLib. This file retains the source label as a thin recall.
 
 /- 0BWQ (Lemma 7.26.2): for Type-valued sheaves on a site, morphisms
 `F ⨯ G ⟶ H` are canonically in bijection with morphisms `F ⟶ sheafHom G H`. -/
-@[stacks 0BWQ] #check @CategoryTheory.Sheaf.Hom.curryEquiv
 
 /- Companion APIs expose the underlying internal-Hom comparison and evaluation map. -/
-#check @CategoryTheory.Presheaf.Hom.functorHomIso
-#check @CategoryTheory.Sheaf.Hom.Functor.ihomIso
-#check @CategoryTheory.Sheaf.Hom.eval
+

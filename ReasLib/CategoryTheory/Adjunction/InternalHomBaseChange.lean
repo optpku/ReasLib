@@ -60,23 +60,6 @@ noncomputable def mapOf
       ((ihomOf H K).obj L) ≫
     Rf'.map (Functor.PullbackInternalHom.comparisonOf H H' h tensorIso K L)
 
-/-- The adjunction transpose of the explicit-owner base-change map is the square comparison,
-the first counit, and the explicit pullback/internal-Hom comparison. -/
-@[stacks 08I4 "explicit internal-Hom base-change specification"]
-theorem mapOf_spec
-    (H : MonoidalClosed C) (H' : MonoidalClosed C')
-    (adj_f : f ⊣ Rf) (adj_f' : f' ⊣ Rf')
-    (tensorIso : ∀ A B : C, h.obj (A ⊗ B) ≅ h.obj A ⊗ h.obj B)
-    (squareIso : g ⋙ f' ≅ f ⋙ h)
-    (K L : C) :
-    (adj_f'.homEquiv
-        (g.obj (Rf.obj ((ihomOf H K).obj L)))
-        ((ihomOf H' (h.obj K)).obj (h.obj L))).symm
-        (mapOf H H' adj_f adj_f' tensorIso squareIso K L) =
-      squareIso.hom.app (Rf.obj ((ihomOf H K).obj L)) ≫
-        h.map (adj_f.counit.app ((ihomOf H K).obj L)) ≫
-        Functor.PullbackInternalHom.comparisonOf H H' h tensorIso K L := sorry
-
 section Typeclass
 
 variable [MonoidalClosed C] [MonoidalClosed C']
@@ -94,22 +77,6 @@ noncomputable def map
   mapOf (inferInstance : MonoidalClosed C) (inferInstance : MonoidalClosed C')
     adj_f adj_f' tensorIso squareIso K L
 
-/-- The adjunction transpose of `map` is the square comparison, the first counit, and the
-pullback/internal-Hom comparison in that order. -/
-@[stacks 08I4 "internal-Hom base-change specification"]
-theorem map_spec
-    (adj_f : f ⊣ Rf) (adj_f' : f' ⊣ Rf')
-    (tensorIso : ∀ A B : C, h.obj (A ⊗ B) ≅ h.obj A ⊗ h.obj B)
-    (squareIso : g ⋙ f' ≅ f ⋙ h)
-    (K L : C) :
-    (adj_f'.homEquiv
-        (g.obj (Rf.obj ((ihom K).obj L)))
-        ((ihom (h.obj K)).obj (h.obj L))).symm
-        (map adj_f adj_f' tensorIso squareIso K L) =
-      squareIso.hom.app (Rf.obj ((ihom K).obj L)) ≫
-        h.map (adj_f.counit.app ((ihom K).obj L)) ≫
-        Functor.PullbackInternalHom.comparison h tensorIso K L := sorry
-
 /-- The same base-change map when the horizontal pullback is strong monoidal.  The tensor
 comparison is then supplied by the canonical oplax structure and is not a user-level argument. -/
 @[stacks 08I4 "strong-monoidal internal-Hom base-change map"]
@@ -121,20 +88,6 @@ noncomputable def map_monoidal
       Rf'.obj ((ihom (h.obj K)).obj (h.obj L)) :=
   map adj_f adj_f'
     (fun A B ↦ asIso (Functor.OplaxMonoidal.δ h A B)) squareIso K L
-
-/-- The adjunction-transpose specification of `map_monoidal`. -/
-@[stacks 08I4 "strong-monoidal internal-Hom base-change specification"]
-theorem map_monoidal_spec
-    [h.Monoidal]
-    (adj_f : f ⊣ Rf) (adj_f' : f' ⊣ Rf')
-    (squareIso : g ⋙ f' ≅ f ⋙ h) (K L : C) :
-    (adj_f'.homEquiv
-        (g.obj (Rf.obj ((ihom K).obj L)))
-        ((ihom (h.obj K)).obj (h.obj L))).symm
-        (map_monoidal adj_f adj_f' squareIso K L) =
-      squareIso.hom.app (Rf.obj ((ihom K).obj L)) ≫
-        h.map (adj_f.counit.app ((ihom K).obj L)) ≫
-        Functor.OplaxMonoidal.InternalHom.comparison h K L := sorry
 
 end Typeclass
 

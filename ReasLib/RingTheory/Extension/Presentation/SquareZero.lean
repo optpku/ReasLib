@@ -72,12 +72,6 @@ namespace LiftedRelation
 
 variable {P : Presentation R S ι σ}
 
-/-- The coefficientwise annihilator condition places each presentation coefficient in the
-extension of the intrinsic kernel annihilator to the polynomial presentation ring. -/
-theorem coefficient_mem_annihilatorIdeal (L : LiftedRelation g P) (j : σ) :
-    L.coefficient j ∈
-      RingHom.SquareZeroExtension.kernelAnnihilatorIdeal f P.Ring := sorry
-
 /-- The polynomial factor of the lifted relation, reduced coefficientwise to the intrinsic
 kernel-annihilator quotient. -/
 @[stacks 09PT "polynomial square-zero obstruction factor"]
@@ -95,14 +89,6 @@ def obstruction (L : LiftedRelation g P) :
     RingHom.SquareZeroExtension.kernelAnnihilatorQuotient f S :=
   Ideal.Quotient.mk (RingHom.SquareZeroExtension.kernelAnnihilatorIdeal f S)
     (MvPolynomial.aeval P.val (MvPolynomial.map f L.factor))
-
-/-- Evaluating `factorClass` in the quotient presentation algebra gives the obstruction class. -/
-theorem obstruction_eq_aeval_factorClass (L : LiftedRelation g P) :
-    L.obstruction =
-      MvPolynomial.aeval
-        (fun i ↦ Ideal.Quotient.mk
-          (RingHom.SquareZeroExtension.kernelAnnihilatorIdeal f S) (P.val i))
-        L.factorClass := sorry
 
 end LiftedRelation
 

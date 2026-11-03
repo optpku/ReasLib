@@ -45,16 +45,6 @@ noncomputable def subring
     (RingHom.pi fun _ : Fin m ↦
       (residue (As (Fin.last m))).comp (Pi.evalRingHom As (Fin.last m)))
 
-/-- Membership in `subring` is exactly compatibility of the coordinate residues. -/
-theorem mem_subring_iff
-    (residueFieldEquivToLast :
-      ∀ i : Fin m,
-        IsLocalRing.ResidueField (As i.castSucc) ≃+*
-          IsLocalRing.ResidueField (As (Fin.last m)))
-    (a : ∀ i : Fin (m + 1), As i) :
-    a ∈ subring As residueFieldEquivToLast ↔
-      compatible As residueFieldEquivToLast a := sorry
-
 /-- A local ring is a wedge of a finite family when it is isomorphic to the subring of tuples
 with compatible residues for some identifications of the residue fields. -/
 def IsWedgeOf
@@ -65,26 +55,6 @@ def IsWedgeOf
         IsLocalRing.ResidueField (As i.castSucc) ≃+*
           IsLocalRing.ResidueField (As (Fin.last m)),
     Nonempty (A ≃+* subring As residueFieldEquivToLast)
-
-/-- A local ring is a wedge precisely when suitable residue-field identifications and a ring
-equivalence with the compatible-residue subring exist. -/
-theorem isWedgeOf_iff :
-    IsWedgeOf A As ↔
-      ∃ residueFieldEquivToLast :
-          ∀ i : Fin m,
-            IsLocalRing.ResidueField (As i.castSucc) ≃+*
-              IsLocalRing.ResidueField (As (Fin.last m)),
-        Nonempty (A ≃+* subring As residueFieldEquivToLast) := sorry
-
-/-- A wedge condition yields residue-field identifications and a ring equivalence
-with the compatible-residue subring. -/
-theorem IsWedgeOf.spec
-    (h : IsWedgeOf A As) :
-    ∃ residueFieldEquivToLast :
-        ∀ i : Fin m,
-          IsLocalRing.ResidueField (As i.castSucc) ≃+*
-            IsLocalRing.ResidueField (As (Fin.last m)),
-      Nonempty (A ≃+* subring As residueFieldEquivToLast) := sorry
 
 end
 

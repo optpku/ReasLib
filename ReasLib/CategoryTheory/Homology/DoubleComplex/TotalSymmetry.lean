@@ -45,44 +45,6 @@ variable [DecidableEq J]
 variable [∀ K : HomologicalComplex₂ C c₁ c₂, K.HasTotal c]
 variable [∀ K : HomologicalComplex₂ C c₂ c₁, K.HasTotal c]
 
-/-- The total-flip comparison is natural in maps of double complexes. -/
-theorem totalFlipIso_naturality
-    {K L : HomologicalComplex₂ C c₁ c₂} (f : K ⟶ L) :
-    total.map ((flipFunctor C c₁ c₂).map f) c ≫ (L.totalFlipIso c).hom =
-      (K.totalFlipIso c).hom ≫ total.map f c := sorry
-
-/-- The inverse total-flip comparison is natural in maps of double complexes. -/
-@[reassoc, stacks 0130 "inverse naturality of totalization symmetry"]
-theorem totalFlipIso_inv_naturality
-    {K L : HomologicalComplex₂ C c₁ c₂} (f : K ⟶ L) :
-    total.map f c ≫ (L.totalFlipIso c).inv =
-      (K.totalFlipIso c).inv ≫ total.map ((flipFunctor C c₁ c₂).map f) c := sorry
-
-/-- Conjugating the direct total map by the total-flip comparisons recovers the flipped total
-map. -/
-@[reassoc, stacks 0130 "source-map computation for totalization symmetry"]
-theorem totalFlipIso_source_map
-    {K L : HomologicalComplex₂ C c₁ c₂} (f : K ⟶ L) :
-    (K.totalFlipIso c).hom ≫ total.map f c ≫ (L.totalFlipIso c).inv =
-      total.map ((flipFunctor C c₁ c₂).map f) c := sorry
-
-/-- Conjugating the flipped total map by the inverse total-flip comparisons recovers the direct
-total map. -/
-@[reassoc, stacks 0130 "target-map computation for totalization symmetry"]
-theorem totalFlipIso_target_map
-    {K L : HomologicalComplex₂ C c₁ c₂} (f : K ⟶ L) :
-    (K.totalFlipIso c).inv ≫
-        total.map ((flipFunctor C c₁ c₂).map f) c ≫ (L.totalFlipIso c).hom =
-      total.map f c := sorry
-
-/-- Flipping a double complex before totalization is naturally isomorphic to totalizing it
-directly. -/
-@[stacks 0130 "symmetry of totalization as a natural isomorphism"]
-noncomputable def totalFlipNatIso :
-    flipFunctor C c₁ c₂ ⋙ totalFunctor C c₂ c₁ c ≅ totalFunctor C c₁ c₂ c :=
-  NatIso.ofComponents (fun K ↦ K.totalFlipIso c)
-    (fun f ↦ totalFlipIso_naturality f)
-
 end Functor
 
 end HomologicalComplex₂

@@ -27,10 +27,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 /- Lemma 90.18.1: A smooth morphism between deformation functors with bijective
 tangent map is an isomorphism. -/
-@[stacks 06JL] #check
-  (CategoryTheory.Functor.isIso_of_isSmooth_of_bijective_tangentSpace :
-    ∀ {F G : ArtinianLocalAlgCat Λ k ⥤ Type v}
-      [CategoryTheory.Functor.IsDeformationFunctor F]
-      [CategoryTheory.Functor.IsDeformationFunctor G] (φ : F ⟶ G)
-      [CategoryTheory.NatTrans.IsSmooth φ],
-      Function.Bijective (φ.app (ArtinianLocalAlgCat.dualNumber Λ k)) → IsIso φ)
+

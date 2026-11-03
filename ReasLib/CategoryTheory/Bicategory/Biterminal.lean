@@ -43,19 +43,7 @@ class Bicategory.IsBiterminal (x : B) : Prop where
 abbrev Bicategory.isBiterminal : ObjectProperty B :=
   fun x ↦ Bicategory.IsBiterminal x
 
-/-- Biterminality is invariant under bicategorical equivalence. -/
-instance Bicategory.isBiterminal.isClosedUnderEquivalences :
-    (Bicategory.isBiterminal (B := B)).IsClosedUnderEquivalences := sorry
-
 namespace Bicategory.IsBiterminal
-
-/-- Transport biterminality across a bicategorical equivalence. -/
-theorem of_equivalence {x y : B} (e : x ≌ y) (hx : IsBiterminal x) :
-    IsBiterminal y := sorry
-
-/-- Equivalent objects are biterminal simultaneously. -/
-theorem iff_of_equivalence {x y : B} (e : x ≌ y) :
-    IsBiterminal x ↔ IsBiterminal y := sorry
 
 /-- There exists a `1`-morphism from every object to a biterminal object. -/
 instance nonemptyHom {x y : B} [IsBiterminal x] : Nonempty (y ⟶ x) :=
@@ -67,21 +55,10 @@ noncomputable instance homUnique {x y : B} [IsBiterminal x] (f g : y ⟶ x) : Un
   Classical.choice (((equiv_punit_iff_unique (C := y ⟶ x)).mp
     (IsBiterminal.homEquiv y)).2 f g)
 
-/-- Any two biterminal objects are equivalent. The equivalence remains noncanonical, so the API
-exposes only its nonemptiness. -/
-theorem nonemptyEquivalence (x y : B) [IsBiterminal x] [IsBiterminal y] :
-    Nonempty (x ≌ y) := sorry
-
 end Bicategory.IsBiterminal
 
 namespace Bicategory
 
-/-- An object `x` is biterminal precisely when every object has a `1`-morphism to `x` and every
-pair of such morphisms admits a unique `2`-morphism. -/
-theorem isBiterminal_iff_existsUnique_hom₂ (x : B) :
-    IsBiterminal x ↔
-      ∀ y : B, Nonempty (y ⟶ x) ∧
-        ∀ f g : y ⟶ x, Nonempty (f ⟶ g) ∧ Subsingleton (f ⟶ g) := sorry
 /- Proof strategy: apply `CategoryTheory.equiv_punit_iff_unique` pointwise, then use
 `unique_iff_subsingleton_and_nonempty` to express each unique `2`-morphism as the source
 existence-and-uniqueness pair. -/

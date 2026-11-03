@@ -37,22 +37,6 @@ noncomputable abbrev map
     Scheme.AffineBaseChange.baseChange A B f ⟶ Scheme.AffineBaseChange.baseChange A A' f :=
   Scheme.AffineBaseChange.mapAlg f A'.val
 
-/-- The subalgebra base-change map commutes with projection to the source scheme. -/
-theorem map_toSource
-    {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
-    (A' : Subalgebra A B) :
-    map f A' ≫ Scheme.AffineBaseChange.toSource A A' f =
-      Scheme.AffineBaseChange.toSource A B f := sorry
-
-/-- The subalgebra base-change map commutes with projection to the subalgebra spectrum. -/
-theorem map_toBase
-    {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
-    (A' : Subalgebra A B) :
-    map f A' ≫ Scheme.AffineBaseChange.toBase A A' f =
-      Scheme.AffineBaseChange.toBase A B f ≫ Spec.map (CommRingCat.ofHom (A'.val : A' →+* B)) := sorry
-
 end Scheme.AffineBaseChange.Subalgebra
 
 end AlgebraicGeometry

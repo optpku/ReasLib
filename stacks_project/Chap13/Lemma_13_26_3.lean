@@ -23,6 +23,5 @@ namespace CategoryTheory.FilteredObject.Finite.FilteredInjective
 
 /- Lemma 13.26.3 (`05TQ`): every strict monomorphism from a finite filtered-injective object
 splits. -/
-@[stacks 05TQ] #check @splitMono
 
 end CategoryTheory.FilteredObject.Finite.FilteredInjective

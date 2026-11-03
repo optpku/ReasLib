@@ -39,13 +39,6 @@ def IsSerre (k : Type w) [Field k] [CategoryTheory.Linear k C] (F : C ⥤ C) : P
 def IsSerreWith {k : Type w} [Field k] (linear : CategoryTheory.Linear k C) (F : C ⥤ C) : Prop :=
   @IsSerre C _ _ k _ linear F
 
-/-- A fixed endofunctor has the Serre property exactly when it is the underlying functor of a
-Serre functor and the category is Hom-finite. -/
-theorem isSerre_iff {k : Type w} [Field k] [CategoryTheory.Linear k C] (F : C ⥤ C) :
-    IsSerre k F ↔
-      (∀ X Y : C, FiniteDimensional k (X ⟶ Y)) ∧
-        ∃ S : SerreFunctor k C, S.toEquivalence.functor = F := sorry
-
 end CategoryTheory.Functor
 
 end

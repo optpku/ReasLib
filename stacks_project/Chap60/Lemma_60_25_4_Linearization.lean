@@ -24,6 +24,4 @@ variable {X : Scheme.{u}} (x₀ : X ⟶ I.subscheme)
 variable (h_p : ∀ U : X.affineOpens, IsNilpotent (p : Γ(X, U)))
 
 /- The structure sheaf on the generated small crystalline topology. -/
-#check (AlgebraicGeometry.Scheme.Crystalline.smallCrystallineStructureSheaf
-  I γ h_compatible s x₀ h_p :
-  Sheaf (smallCrystallineTopology p S I γ h_compatible s X x₀ h_p) RingCat.{u})
+

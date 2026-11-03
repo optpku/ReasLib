@@ -71,33 +71,7 @@ noncomputable def constantIntegerSheaf_hom_equiv_top_section
         AddCommGrpCat.{u}
         (topOpenIsTerminal Y)).app G)).toEquiv
 
-/-- Morphisms from the constant integer sheaf on a space `Y` are additively equivalent to
-sections over the top open. -/
-noncomputable def constantIntegerSheaf_hom_addEquiv_top_section
-    (Y : TopCat.{u})
-    [HasWeakSheafify (Opens.grothendieckTopology Y) AddCommGrpCat.{u}]
-    (G : Y.Sheaf AddCommGrpCat.{u}) :
-    (constantIntegerSheaf Y ⟶ G) ≃+ G.obj.obj (Opposite.op (⊤ : Opens Y)) :=
-  (CategoryTheory.Sheaf.globalSectionsAddEquivConstantIntegerSheafHomOnSite
-      (Opens.grothendieckTopology Y) G).symm.trans
-    (CategoryTheory.Iso.addCommGroupIsoToAddEquiv
-      ((CategoryTheory.Sheaf.ΓNatIsoSheafSections
-        (Opens.grothendieckTopology Y)
-        AddCommGrpCat.{u}
-        (topOpenIsTerminal Y)).app G))
-
 namespace CategoryTheory.Sheaf
-
-/-- Global sections of an additive sheaf on a topological space identify additively with
-morphisms from the constant integer sheaf. -/
-noncomputable def globalSectionsAddEquivConstantIntegerSheafHom
-    (Y : TopCat.{u})
-    [HasWeakSheafify (Opens.grothendieckTopology Y) AddCommGrpCat.{u}]
-    (G : Y.Sheaf AddCommGrpCat.{u}) :
-    ((Γ (Opens.grothendieckTopology Y) AddCommGrpCat.{u}).obj G) ≃+
-      (_root_.constantIntegerSheaf Y ⟶ G) :=
-  globalSectionsAddEquivConstantIntegerSheafHomOnSite
-    (Opens.grothendieckTopology Y) G
 
 end CategoryTheory.Sheaf
 

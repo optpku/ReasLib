@@ -257,13 +257,6 @@ theorem inverseImageTorsorId_hom_comm
       simp
     _ = γ := by simp
 
-/-- Inverse image along an identity is canonically isomorphic to the original torsor. -/
-def inverseImageTorsorId {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}}
-    {U : Over S} (P : Sheaf.Torsor ((restrictGrp U).obj 𝒢)) :
-    Sheaf.Torsor.Iso (inverseImageTorsor (𝟙 U) P) P :=
-  Sheaf.Torsor.Iso.ofCarrierIso ((inverseImageId U).app P.carrier)
-    (inverseImageTorsorId_hom_comm P)
-
 /-- The composite comparison of inverse-image torsors is equivariant. -/
 theorem inverseImageTorsorComp_hom_comm
     {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}} {U U' U'' : Over S}
@@ -290,15 +283,6 @@ theorem inverseImageTorsorComp_hom_comm
     ((𝟙 V.left ≫ 𝟙 V.left) ≫ (𝟙 V.left ≫ 𝟙 V.left))
   simp
 
-/-- Inverse image of torsors is contravariant for composition of scheme maps. -/
-def inverseImageTorsorComp {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}}
-    {U U' U'' : Over S} (f : U ⟶ U') (g : U' ⟶ U'')
-    (P : Sheaf.Torsor ((restrictGrp U'').obj 𝒢)) :
-    Sheaf.Torsor.Iso (inverseImageTorsor (f ≫ g) P)
-      (inverseImageTorsor f (inverseImageTorsor g P)) :=
-  Sheaf.Torsor.Iso.ofCarrierIso ((inverseImageComp f g).app P.carrier).symm
-    (inverseImageTorsorComp_hom_comm f g P)
-
 /-- Inverse image of an equivariant morphism of torsors is equivariant. -/
 theorem inverseImageTorsorMap_hom_comm
     {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}} {U U' : Over S}
@@ -312,15 +296,6 @@ theorem inverseImageTorsorMap_hom_comm
         (((inverseImage f).map (Sheaf.Torsor.Iso.toCarrierIso α).hom).hom.app (op V) x) := by
   exact (@Iso.hom _ Sheaf.Torsor.category _ _ α).comm
     ((Over.map f.left).obj V) _ x
-
-/-- Inverse image transports torsor isomorphisms using their actual carrier maps. -/
-def inverseImageTorsorMap {𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}}
-    {U U' : Over S} (f : U ⟶ U') {P Q : Sheaf.Torsor ((restrictGrp U').obj 𝒢)}
-    (α : Sheaf.Torsor.Iso P Q) :
-    Sheaf.Torsor.Iso (inverseImageTorsor f P) (inverseImageTorsor f Q) :=
-  Sheaf.Torsor.Iso.ofCarrierIso
-    ((inverseImage f).mapIso (Sheaf.Torsor.Iso.toCarrierIso α))
-    (inverseImageTorsorMap_hom_comm f α)
 
 /-- Restriction of a sheaf of groups to `U` is `𝒢|_U`. -/
 theorem restrictGrp_obj (U : Over S)

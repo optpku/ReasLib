@@ -27,13 +27,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace CategoryTheory.Functor
 
-/-- A predeformation functor satisfying Schlessinger's first two conditions with
-finite-dimensional canonical tangent space admits a versal formal object of its
-lifted category-of-elements projection. -/
-theorem exists_isVersal_pi (F : ArtinianLocalAlgCat Λ k ⥤ Type u)
-    [IsPredeformationFunctor F] [HasSchlessingerH1 F] [HasSchlessingerH2 F]
-    [FiniteDimensional k (IsPredeformationFunctor.tangentSpace F)] :
-    ∃ ξ : FormalObject (FormalObject.elementsProjectionULift F),
-      FormalObject.IsVersal ξ := sorry
-
 end CategoryTheory.Functor

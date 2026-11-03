@@ -25,9 +25,4 @@ namespace RingHom.IndSmooth
 variable {A : Type u} {B : Type v} {C : Type w}
 variable [CommRing A] [CommRing B] [CommRing C]
 
-/-- A composite of ind-smooth ring maps is ind-smooth. -/
-theorem comp (f : A →+* B) (g : B →+* C)
-    (hf : f.IndSmooth) (hg : g.IndSmooth) :
-    (g.comp f).IndSmooth := sorry
-
 end RingHom.IndSmooth

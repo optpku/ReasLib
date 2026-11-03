@@ -19,4 +19,4 @@ in the Stacks Project sense. The reusable owner is `RingHom.Regular.algebraMap_i
 
 /- Lemma 15.41.6: a field extension is a regular ring map if and only if it is
 separable in the Stacks Project sense. -/
-@[stacks 07EQ] #check @RingHom.Regular.algebraMap_iff_isSeparableOver
+

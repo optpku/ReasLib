@@ -29,17 +29,6 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace.moduleDerivedPushforward
 
-/-- Derived direct image on a ringed space preserves sequential derived limits.  Since
-`IsDerivedLimit` contains presentation data, the canonical statement records existence rather
-than choosing a presentation in the public API. -/
-@[stacks 0BKP "derived pushforward preserves sequential derived limits"]
-theorem preservesDerivedLimit {X Y : RingedSpace.{u}} (f : X ⟶ Y)
-    {Ksys : SequentialInverseSystem (ModuleDerived X)} {K : ModuleDerived X}
-    (hK : IsDerivedLimit Ksys K) :
-    Nonempty (IsDerivedLimit
-      (Ksys ⋙ moduleDerivedPushforward f)
-      ((moduleDerivedPushforward f).obj K)) := sorry
-
 end AlgebraicGeometry.RingedSpace.moduleDerivedPushforward
 
 end

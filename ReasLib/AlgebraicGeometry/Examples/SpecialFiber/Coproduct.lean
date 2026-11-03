@@ -55,43 +55,4 @@ def hom : total ⟶ base :=
 abbrev specialFiber : Scheme :=
   hom.fiber origin
 
-/-- The fibre of `hom` over a closed point other than the origin is the projective line. -/
-theorem fiber_iso_projectiveLine (t : base) (ht : t ∈ closedPoints base) (ht0 : t ≠ origin) :
-    Nonempty (hom.fiber t ≅ ProjectiveLine.scheme ℂ) :=
-  sorry
-
-/-- The special fibre of `hom` is not the projective line. -/
-theorem specialFiber_not_iso_projectiveLine :
-    ¬ Nonempty (specialFiber ≅ ProjectiveLine.scheme ℂ) :=
-  sorry
-
-/-- The special fibre of `hom` is an integral scheme. -/
-instance specialFiber_isIntegral : IsIntegral specialFiber :=
-  sorry
-
-/-- The special fibre of `hom` is irreducible. -/
-instance specialFiber_irreducibleSpace : IrreducibleSpace specialFiber :=
-  sorry
-
-/-- The special fibre of `hom` is projective over the residue field of the origin. -/
-instance specialFiber_projective :
-    Projective (hom.fiberToSpecResidueField origin) :=
-  sorry
-
-/-- The special fibre of `hom` is integral and projective. -/
-theorem specialFiber_integral_projective :
-    IsIntegral specialFiber ∧ Projective (hom.fiberToSpecResidueField origin) :=
-  sorry
-
-/-- The special fibre of `hom` is smooth over the residue field of the origin. -/
-instance specialFiber_smooth :
-    Smooth (hom.fiberToSpecResidueField origin) :=
-  sorry
-
-/-- The special fibre of `hom` is smooth and projective. -/
-theorem specialFiber_smooth_projective :
-    Smooth (hom.fiberToSpecResidueField origin) ∧
-      Projective (hom.fiberToSpecResidueField origin) :=
-  sorry
-
 end AlgebraicGeometry.NonflatProjectiveFiber

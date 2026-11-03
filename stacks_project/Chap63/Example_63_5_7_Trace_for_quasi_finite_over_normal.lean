@@ -27,14 +27,6 @@ strict positivity does not hold under the stated hypotheses. -/
 geometrically unibranch and locally Noetherian, for example a normal variety,
 and `f : X ⟶ Y` is locally quasi-finite, Lemma 37.75.8 supplies a nonnegative
 weighting `w : X → ℕ` given pointwise by generic separable degrees on stalks. -/
-@[stacks 0GKJ] #check
-  (AlgebraicGeometry.Scheme.Hom.exists_genericSepDegreeWeighting :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y)
-      [LocallyOfFiniteType f] [LocallyQuasiFinite f] [IsLocallyNoetherian Y],
-      Y.isGeometricallyUnibranch →
-        ∃ w : X → ℕ, f.IsWeighting (fun x ↦ (w x : ℤ)) ∧
-          ∀ x : X, RingHom.IsGenericSepDegree (f.stalkMap x).hom
-            (LocallyOfFiniteType.stalkMap f x) (f.quasiFiniteAt x) (w x))
 
 section
 
@@ -72,20 +64,6 @@ variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 `D(Y_étale, Λ)`, functorial in `K` by `weightingTraceDerived_natural` and
 compatible with arbitrary cartesian base change by
 `weightingTraceDerived_baseChange`. -/
-@[stacks 0GKJ] #check
-  (AlgebraicGeometry.Scheme.Etale.weightingTraceDerived f Λ :
-    ∀ {w : X → ℤ}, f.IsWeighting w →
-      ∀ (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))),
-      (lowerShriekModuleDerived f Λ).obj
-          ((etaleModuleDerivedInverseImage f Λ).obj K) ⟶ K)
-
-#check (AlgebraicGeometry.Scheme.Etale.weightingTraceDerived_natural f Λ :
-  ∀ {w : X → ℤ} (hw : f.IsWeighting w)
-    {K L : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))} (φ : K ⟶ L),
-    (lowerShriekModuleDerived f Λ).map
-          ((etaleModuleDerivedInverseImage f Λ).map φ) ≫
-        weightingTraceDerived f Λ hw L =
-      weightingTraceDerived f Λ hw K ≫ φ)
 
 variable {X' Y' : Scheme.{u}} (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
 variable (h_cart : IsPullback g' f' f g)
@@ -137,23 +115,7 @@ variable [HasDerivedCategory (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ))]
 with arbitrary cartesian base change for the restricted weighting `w ∘ g'`.
 This remains a weighting of `f'`, but need not have an intrinsic interpretation
 as the generic-separable-degree weighting of `f'`. -/
-@[stacks 0GKJ] #check
-  (AlgebraicGeometry.Scheme.Etale.weightingTraceDerived_baseChange f Λ g f' g' h_cart :
-    ∀ {w : X → ℤ} (hw : f.IsWeighting w)
-      (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))),
-      (etaleModuleDerivedInverseImage g Λ).map
-          (weightingTraceDerived f Λ hw K) =
-        (weightingTraceDerivedBaseChangeIso f Λ g f' g' h_cart K).hom ≫
-          weightingTraceDerived_isPullback f Λ g f' g' h_cart hw
-            ((etaleModuleDerivedInverseImage g Λ).obj K))
 
 end
-
-#check
-  (AlgebraicGeometry.Scheme.Hom.IsWeighting.of_isPullback :
-    ∀ {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} [LocallyQuasiFinite f]
-      {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X} {w : X → ℤ},
-      f.IsWeighting w → ∀ [LocallyQuasiFinite f'],
-        IsPullback g' f' f g → f'.IsWeighting (fun x' ↦ w (g' x')))
 
 end

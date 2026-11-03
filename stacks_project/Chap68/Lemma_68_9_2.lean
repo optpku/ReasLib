@@ -30,18 +30,7 @@ quasi-separated algebraic space over `S`. Given a surjective étale morphism
 `U ⟶ X` we may choose a surjective integral morphism `Y ⟶ X` with `Y` a scheme
 such that for every `y ∈ Y` there is an open neighbourhood `V ⊂ Y` such that
 `V ⟶ X` factors through `U`. -/
-@[stacks 09YB] #check (AlgebraicGeometry.AlgebraicSpace.exists_surjective_isIntegralHom_isScheme_locallyFactorsThrough :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    {U : AlgebraicSpace S} (u : U ⟶ X) [Surjective u] [Etale u],
-    ∃ (Y : AlgebraicSpace S) (f : Y ⟶ X),
-      IsScheme Y ∧ IsIntegralHom f ∧ Surjective f ∧
-        zariskiLocallyFactorsThrough f u)
 
 /- Lemma 68.9.2 (1): A quasi-compact, absolutely quasi-separated algebraic
 space over a scheme admits a surjective integral morphism from a scheme. -/
-@[stacks 09YB] #check (AlgebraicGeometry.AlgebraicSpace.exists_surjective_isIntegralHom_isScheme :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X],
-    ∃ (Y : AlgebraicSpace S) (f : Y ⟶ X),
-      IsScheme Y ∧ IsIntegralHom f ∧ Surjective f)
+

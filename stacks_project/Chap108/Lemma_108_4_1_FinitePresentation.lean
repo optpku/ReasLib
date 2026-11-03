@@ -29,41 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.CohStack.Hom
 
-#check (AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.FinitePresentation :
-  ∀ {S : Scheme.{u}}
-    {X Y : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)}
-    (f : X ⟶ Y),
-    Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.FinitePresentation.id :
-  ∀ {S : Scheme.{u}}
-    {X : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)},
-    FinitePresentation (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.FinitePresentation.spec :
-  ∀ {S : Scheme.{u}}
-    {X Y : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)}
-    (f : X ⟶ Y) [FinitePresentation f] {U : Over S}
-    (y : Classifying.slice U ⟶ Y) {Fy : AlgebraicSpace S}
-    {fy : Fy ⟶ AlgebraicSpace.ofOver U}
-    (h : Classifying.RepresentsBaseChange f y Fy fy),
-    AlgebraicSpace.FinitePresentation fy)
-
-#check (AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.FinitePresentation.relativelyRepresentable :
-  ∀ {S : Scheme.{u}}
-    {X Y : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)}
-    (f : X ⟶ Y) [FinitePresentation f],
-    Classifying.relativelyRepresentableByAlgebraicSpaces f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.FinitePresentation.iff :
-  ∀ {S : Scheme.{u}}
-    {X Y : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)}
-    (f : X ⟶ Y),
-    FinitePresentation f ↔
-      Classifying.relativelyRepresentableByAlgebraicSpaces f ∧
-        ∀ ⦃U : Over S⦄ (y : Classifying.slice U ⟶ Y) (Fy : AlgebraicSpace S)
-          (fy : Fy ⟶ AlgebraicSpace.ofOver U),
-          Classifying.RepresentsBaseChange f y Fy fy →
-            AlgebraicSpace.FinitePresentation fy)
-
 end AlgebraicGeometry.AlgebraicSpace.CohStack.Hom

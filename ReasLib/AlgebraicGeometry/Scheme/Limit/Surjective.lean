@@ -24,12 +24,4 @@ variable [CompactSpace X0] [QuasiSeparatedSpace X0]
 variable [CompactSpace Y0] [QuasiSeparatedSpace Y0]
 variable [∀ {i i' : I} (h : i ≤ i'), IsAffineHom (D.map (homOfLE h))]
 
-/-- If a locally finitely presented morphism becomes surjective after base change to the limit
-of a directed inverse system, then it becomes surjective after base change to some stage above
-the distinguished stage. -/
-theorem exists_surjective_stage_of_limitHom
-    (s : QcqsMorphismBaseChange D i0 X0 Y0) (h_limit : Surjective s.limitHom)
-    (h_finitePresentation : LocallyOfFinitePresentation s.hom) :
-    ∃ (i : I) (hi0i : i0 ≤ i), Surjective (s.stageHom i hi0i) := sorry
-
 end AlgebraicGeometry.Scheme.Limit.QcqsMorphismBaseChange

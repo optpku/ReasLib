@@ -30,16 +30,7 @@ variable {k : Type w} [Semiring k]
 variable {C : Type u} [Category.{v} C] [Preadditive C] [CategoryTheory.Linear k C]
 variable [MonoidalCategory C]
 
-/-- The target-variable functor of a chosen right internal Hom is `k`-linear. -/
-@[stacks 0GWJ "linear right internal-Hom functor"]
-instance homObjLinear [MonoidalPreadditive C] [MonoidalLinear k C]
-    (H : RightInternalHom C) (X : C) :
-    Functor.Linear k (H.hom.obj (op X)) :=
-  (H.adj₂.adj X).right_adjoint_linear
-
 variable [MonoidalPreadditive C] [MonoidalLinear k C]
 variable (H : RightInternalHom C) (X : C)
-
-#synth Functor.Linear k (H.hom.obj (op X))
 
 end CategoryTheory.RightInternalHom

@@ -37,31 +37,18 @@ variable [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Type w),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
 variable [IsMorphismDiagram C J]
-variable (O : Sheaf (topology C J) RingCat.{w})
 
 variable
-    [HasSheafify (topology C J) AddCommGrpCat.{max w v}]
-    [HasExt.{w} (Sheaf (topology C J) AddCommGrpCat.{max w v})]
+
     (n : SimplexCategory)
     [HasSheafify ((J n).toGrothendieck) AddCommGrpCat.{max w v}]
     [HasExt.{w} (Sheaf ((J n).toGrothendieck) AddCommGrpCat.{max w v})]
-    (U : C.obj n) (F : SheafOfModules.{max w v} O) (p : ℕ)
+    (U : C.obj n)  (p : ℕ)
 
 /- Lemma 85.10.4 (1): in Situation 85.3.3 case A, for a sheaf of rings `O` on
 `C_total`, `U` in `C_n`, and `F` in `Mod(O)`, the objectwise cohomology
 `H^p((ofStage C n).obj U, F)` on `C_total` is isomorphic to `H^p(U, g_n^* F)`
 on `C_n`. -/
-@[stacks 0DH2]
-#check (CategoryTheory.SimplicialSites.cohomologyOverObject_ofStage_iso
-    C J n U ((SheafOfModules.toSheaf O).obj F) p :
-    IsIsomorphic
-      (Sheaf.cohomologyOverObject
-        ((SheafOfModules.toSheaf O).obj F) ((ofStage C n).obj U) p)
-      (Sheaf.cohomologyOverObject
-        ((SheafOfModules.toSheaf
-            (inverseImageRingSheaf (ofStage C n) O :
-              Sheaf ((J n).toGrothendieck) RingCat.{w})).obj
-          ((moduleInverseImage (ofStage C n) O).obj F)) U p))
 
 end CategoryTheory.SimplicialSites
 
@@ -83,16 +70,5 @@ variable
 `C_total`, `U` in `C_n`, and `M` in `Mod(O)`, the objectwise cohomology
 `H^p((ι F (op n)).obj U, M)` on `C_total` is isomorphic to `H^p(U, g_n^* M)`
 on `C_n`. -/
-@[stacks 0DH2]
-#check (CategoryTheory.Grothendieck.cohomologyOverObject_fiber_iso
-    F J n U ((SheafOfModules.toSheaf O).obj M) p :
-    IsIsomorphic
-      (Sheaf.cohomologyOverObject
-        ((SheafOfModules.toSheaf O).obj M) ((ι F (op n)).obj U) p)
-      (Sheaf.cohomologyOverObject
-        ((SheafOfModules.toSheaf
-            (inverseImageRingSheaf (ι F (op n)) O :
-              Sheaf ((J (op n)).toGrothendieck) RingCat.{w})).obj
-          ((moduleInverseImage (ι F (op n)) O).obj M)) U p))
 
 end CategoryTheory.Grothendieck

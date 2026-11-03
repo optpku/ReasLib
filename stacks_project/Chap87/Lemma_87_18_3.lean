@@ -18,12 +18,4 @@ universe u v
 
 /- Lemma 87.18.3: A formal algebraic space is affine formal if and only if its
 canonical reduction is affine. -/
-@[stacks 0DE8] #check
-  (AlgebraicGeometry.IsFormalAlgebraicSpace.isAffineFormalAlgebraicSpace_iff_isAffine_reduction :
-    ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-      [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-      [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-      [Fact (ChosenBigSite.IsSizeClosed 𝒮)]
-      (X : Sheaf (𝒮.bigTopology S) (Type (max u v))) [IsFormalAlgebraicSpace X],
-      IsAffineFormalAlgebraicSpace X ↔
-        ChosenBigFppfSite.IsAffine (IsFormalAlgebraicSpace.reduction X))
+

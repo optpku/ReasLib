@@ -24,8 +24,4 @@ variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 
 namespace SpectralSpace
 
-/-- The product of two spectral spaces is spectral. -/
-@[stacks 0907]
-instance prod [SpectralSpace X] [SpectralSpace Y] : SpectralSpace (X × Y) := sorry
-
 end SpectralSpace

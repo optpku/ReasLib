@@ -45,19 +45,6 @@ end Sequential
 
 namespace DerivedLimit
 
-/-- Lemma 21.23.1 (0941): the derived inverse limit of an inverse-system object of abelian
-sheaves is a derived limit of its stagewise evaluation tower. -/
-@[stacks 0941 "stagewise derived limit of abelian sheaves"]
-theorem isDerivedLimit_of_tower (J : GrothendieckTopology C)
-    [HasSheafify J AddCommGrpCat.{max u v}]
-    (K : DerivedCategory
-      (SequentialInverseSystem (Sheaf J AddCommGrpCat.{max u v}))) :
-    Nonempty
-      (IsDerivedLimit
-        (CategoryTheory.DerivedLimit.Stage.tower K)
-        ((CategoryTheory.DerivedLimit.functor
-          (Sheaf J AddCommGrpCat.{max u v})).obj K)) := sorry
-
 end DerivedLimit
 
 end CategoryTheory.AbelianSheaf

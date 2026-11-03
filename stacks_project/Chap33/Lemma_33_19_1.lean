@@ -21,11 +21,4 @@ universe u
 point `η` of an irreducible component of `X` containing `x`, the fiber dimension at `η` satisfies
 `f.fiberDimensionAt η = d`, then `f.fiberDimensionAt x = d`. This formalizes the source quantity
 `dim_x(X_y)` by the canonical owner `Scheme.Hom.fiberDimensionAt`, with `y = f x`. -/
-@[stacks 0B2I] #check
-  (AlgebraicGeometry.Scheme.Hom.fiberDimensionAt_eq_of_eq_at_genericPoints_specializingTo :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] (x : X) (d : ℕ),
-      IsNoetherianRing (Y.presheaf.stalk (f x)) →
-      ringKrullDim (Y.presheaf.stalk (f x)) ≤ 1 →
-      (∀ η : X, η ∈ genericPoints X → Specializes η x →
-        f.fiberDimensionAt η = d) →
-      f.fiberDimensionAt x = d)
+

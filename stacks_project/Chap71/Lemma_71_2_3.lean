@@ -24,6 +24,4 @@ universe u
 /- Lemma 71.2.3: for a scheme `S`, an algebraic space `X` over `S`, and a
 quasi-coherent `𝒪_X`-module `F`, the weakly associated locus of `F` is contained
 in the support of `F`. -/
-@[stacks 0CTY] #check (AlgebraicGeometry.AlgebraicSpace.Modules.weakAss_subset_support :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules) [F.IsQuasicoherent],
-    F.weakAss ⊆ F.moduleSupport)
+

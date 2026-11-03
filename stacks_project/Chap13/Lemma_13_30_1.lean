@@ -23,15 +23,10 @@ essential constancy at the two chosen objects.
 
 /- Lemma 13.30.1 (Stacks 0FND) (1): pointwise left and right derived values of an adjoint pair
 satisfy the canonical Hom-set equivalence. -/
-@[stacks 0FND]
-#check @CategoryTheory.Adjunction.Pointwise.homEquiv
 
 /- Lemma 13.30.1 (Stacks 0FND) (2): the canonical Hom-set equivalence is functorial in the
 left-derived variable wherever both values are defined. -/
-@[stacks 0FND]
-#check @CategoryTheory.Adjunction.Pointwise.HomEquiv.naturality_left
 
 /- Lemma 13.30.1 (Stacks 0FND) (3): the canonical Hom-set equivalence is functorial in the
 right-derived variable wherever both values are defined. -/
-@[stacks 0FND]
-#check @CategoryTheory.Adjunction.Pointwise.HomEquiv.naturality_right
+

@@ -17,11 +17,4 @@ universe u
 
 namespace AlgebraicGeometry.IsImmersion
 
-/-- A scheme morphism is an immersion if its restriction over a suitable target-open
-neighborhood of every source point is an immersion. -/
-theorem of_forall_source_exists_morphismRestrict
-    {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (hf : ∀ y : Y, ∃ U : X.Opens, f y ∈ U ∧ IsImmersion (f ∣_ U)) :
-    IsImmersion f := sorry
-
 end AlgebraicGeometry.IsImmersion

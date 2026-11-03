@@ -26,8 +26,4 @@ namespace RingHom.IndEtale
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
-/-- An ind-etale ring homomorphism is formally etale. -/
-@[stacks 07QN "ind-etale maps are formally etale"]
-theorem formallyEtale (f : R →+* S) (hf : f.IndEtale) : f.FormallyEtale := sorry
-
 end RingHom.IndEtale

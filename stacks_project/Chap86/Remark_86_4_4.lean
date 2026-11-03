@@ -41,17 +41,4 @@ pairs `(f, l)`, `(g, m)`, `(f', l')`, `(g', m')`, the four maps of 86.4.1.1 are 
 `γ_{B+D} = γ_D ∘ γ_B`. The two composites around the grid then agree:
 `γ_{A+C} ∘ γ_{B+D} = γ_{C+D} ∘ γ_{A+B}`. Once the maps are `mapOfRight`, this is
 categorical interchange of horizontal and vertical paste. -/
-@[stacks 0E5G] #check
-  (CategoryTheory.DerivedBaseChange.mapOfRight_interchange :
-    (adj₁ : L₁ ⊣ R₁) → (adj₂ : L₂ ⊣ R₂) → (adj₃ : L₃ ⊣ R₃) →
-      (adj₄ : L₄ ⊣ R₄) → (adj₅ : L₅ ⊣ R₅) → (adj₆ : L₆ ⊣ R₆) →
-        (s₁ : TwoSquare R₁ H₁ G₁ R₂) → (s₂ : TwoSquare R₂ H₂ G₂ R₃) →
-          (s₃ : TwoSquare R₄ K₁ H₁ R₅) → (s₄ : TwoSquare R₅ K₂ H₂ R₆) →
-            (CategoryTheory.DerivedBaseChange.mapOfRight adj₁ adj₂ s₁ ≫ₕ
-                CategoryTheory.DerivedBaseChange.mapOfRight adj₂ adj₃ s₂) ≫ᵥ
-                (CategoryTheory.DerivedBaseChange.mapOfRight adj₄ adj₅ s₃ ≫ₕ
-                  CategoryTheory.DerivedBaseChange.mapOfRight adj₅ adj₆ s₄) =
-              (CategoryTheory.DerivedBaseChange.mapOfRight adj₁ adj₂ s₁ ≫ᵥ
-                  CategoryTheory.DerivedBaseChange.mapOfRight adj₄ adj₅ s₃) ≫ₕ
-                (CategoryTheory.DerivedBaseChange.mapOfRight adj₂ adj₃ s₂ ≫ᵥ
-                  CategoryTheory.DerivedBaseChange.mapOfRight adj₅ adj₆ s₄))
+

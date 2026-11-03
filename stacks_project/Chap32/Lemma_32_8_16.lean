@@ -31,14 +31,6 @@ variable [CompactSpace ↥Y0] [QuasiSeparatedSpace ↥Y0]
 /- Lemma 32.8.16: in the notation and assumptions of Situation 32.8.1, if the limit base change
 of `f_0` is syntomic and `f_0` is locally of finite presentation, then some stagewise base
 change `f_i` is syntomic for a stage `i ≥ i0`. -/
-@[stacks 0C3L] #check
-  (AlgebraicGeometry.Scheme.Limit.QcqsMorphismBaseChange.exists_syntomic_stage_of_limitHom
-    (AlgebraicGeometry.Scheme.Limit.QcqsMorphismBaseChange.ofCone
-      D i0 X0 Y0 c hc x0 y0 f0 hf0) :
-    Syntomic (pullback.snd f0 (pullback.fst y0 (c.π.app i0))) →
-      LocallyOfFinitePresentation f0 →
-        ∃ (i : I) (hi0i : i0 ≤ i),
-          Syntomic (pullback.snd f0 (pullback.fst y0 (D.map (homOfLE hi0i)))))
 
 end
 

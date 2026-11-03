@@ -19,5 +19,3 @@ of the space viewed over that scheme is a representable affine morphism.
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.IsAbsolutelyAffineDiagonal :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}, AlgebraicGeometry.AlgebraicSpace S → Prop)

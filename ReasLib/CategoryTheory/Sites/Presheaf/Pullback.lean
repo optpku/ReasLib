@@ -65,19 +65,6 @@ def presheafPullbackMap
     whiskerLeft (presheafInverseImage h A)
       (presheafPushforwardCompIso h f e).inv
 
-/-- The component of `presheafPullbackMap` at a presheaf `G` is the direct
-image of the adjunction unit followed by the inverse pushforward comparison. -/
-theorem presheafPullbackMap_app
-    (h : V ⥤ U) (f : U ⥤ X) {g : V ⥤ X} (e : h ⋙ f ≅ g)
-    [∀ F : Vᵒᵖ ⥤ A, HasRightKanExtension h.op F]
-    [∀ F : Uᵒᵖ ⥤ A, HasRightKanExtension f.op F]
-    [∀ F : Vᵒᵖ ⥤ A, HasRightKanExtension g.op F]
-    (G : Uᵒᵖ ⥤ A) :
-    (presheafPullbackMap h f e).app G =
-      f.op.ran.map ((h.op.ranAdjunction A).unit.app G) ≫
-        (presheafPushforwardCompIso h f e).inv.app
-          ((presheafInverseImage h A).obj G) := sorry
-
 end CategoryTheory.Functor
 
 end

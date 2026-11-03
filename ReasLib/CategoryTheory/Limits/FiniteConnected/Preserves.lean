@@ -96,27 +96,6 @@ theorem iff_preservesLimitsOfShape (F : C ⥤ D) :
 
 namespace Pullbacks
 
-/-- A functor preserving pullbacks and equalizers preserves every finite connected limit. -/
-theorem ofEqualizers
-    (F : C ⥤ D) [HasPullbacks C] [HasEqualizers C]
-    [PreservesLimitsOfShape WalkingCospan F]
-    [PreservesLimitsOfShape WalkingParallelPair F] :
-    PreservesFiniteConnectedLimits F := sorry
-
-/-- For a functor whose source has finite connected limits, preservation of those limits is
-equivalent to preservation of pullbacks and equalizers. -/
-@[stacks 04AT "finite connected limit preservation criteria"]
-theorem iff_equalizers
-    (F : C ⥤ D) [HasFiniteConnectedLimits C] :
-    PreservesFiniteConnectedLimits F ↔
-      PreservesLimitsOfShape WalkingCospan F ∧
-        PreservesLimitsOfShape WalkingParallelPair F := by
-  constructor
-  · intro h
-    exact ⟨inferInstance, inferInstance⟩
-  · rintro ⟨h₁, h₂⟩
-    exact ofEqualizers F
-
 end Pullbacks
 
 end PreservesFiniteConnectedLimits
@@ -210,36 +189,6 @@ theorem unop (F : Cᵒᵖ ⥤ Dᵒᵖ) [PreservesFiniteConnectedColimits F] :
   ⟨fun J _ _ _ ↦ preservesLimitsOfShape_unop J F⟩
 
 namespace Pushouts
-
-/-- A functor preserving pushouts and coequalizers preserves every finite connected colimit. -/
-theorem ofCoequalizers
-    (F : C ⥤ D) [HasPushouts C] [HasCoequalizers C]
-    [PreservesColimitsOfShape WalkingSpan F]
-    [PreservesColimitsOfShape WalkingParallelPair F] :
-    PreservesFiniteConnectedColimits F := by
-  letI : PreservesColimitsOfShape WalkingCospanᵒᵖ F :=
-    preservesColimitsOfShape_of_equiv walkingCospanOpEquiv.symm F
-  letI : PreservesLimitsOfShape WalkingCospan F.op :=
-    preservesLimitsOfShape_op WalkingCospan F
-  letI : PreservesColimitsOfShape WalkingParallelPairᵒᵖ F :=
-    preservesColimitsOfShape_of_equiv walkingParallelPairOpEquiv F
-  letI : PreservesLimitsOfShape WalkingParallelPair F.op :=
-    preservesLimitsOfShape_op WalkingParallelPair F
-  exact (iff_limits_op F).mpr (PreservesFiniteConnectedLimits.Pullbacks.ofEqualizers F.op)
-
-/-- For a functor whose source has finite connected colimits, preservation of those colimits is
-equivalent to preservation of pushouts and coequalizers. -/
-@[stacks 04AV "finite connected colimit preservation criteria"]
-theorem iff_coequalizers
-    (F : C ⥤ D) [HasFiniteConnectedColimits C] :
-    PreservesFiniteConnectedColimits F ↔
-      PreservesColimitsOfShape WalkingSpan F ∧
-        PreservesColimitsOfShape WalkingParallelPair F := by
-  constructor
-  · intro h
-    exact ⟨inferInstance, inferInstance⟩
-  · rintro ⟨h₁, h₂⟩
-    exact ofCoequalizers F
 
 end Pushouts
 

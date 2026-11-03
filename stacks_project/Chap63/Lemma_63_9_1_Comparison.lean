@@ -77,23 +77,8 @@ variable [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExten
   (etaleRestriction (Of.ι P)).op]
 variable [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (etaleRestriction (Of.ι Q)).op]
-variable [(etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-variable [(etaleExtensionByZero (Of.ι Q) (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero (Of.ι Q) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Of.ι Q) (ModuleCat.{u} Λ))]
 
 /- The canonical compactification transition retains its historical import surface. -/
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.isoOfHom X Λ φ :
-  (etaleDerivedLowerShriek X Q :
-    DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤
-      DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) ⟶
-  (etaleDerivedLowerShriek X P :
-    DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤
-      DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))))
 
 end AlgebraicGeometry.Scheme.Etale
 

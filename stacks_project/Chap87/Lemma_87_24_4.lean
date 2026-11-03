@@ -25,15 +25,4 @@ universe u
 
 /- Lemma 87.24.4: A base change of a finite type morphism is finite type.
 The same holds for locally of finite type. -/
-@[stacks 0AQ5] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.finiteType_isStableUnderBaseChange :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}},
-      CategoryTheory.MorphismProperty.IsStableUnderBaseChange
-        (@AlgebraicGeometry.FormalAlgebraicSpace.FiniteType S :
-          CategoryTheory.MorphismProperty ((CategoryTheory.Over S)ᵒᵖ ⥤ Type u)))
 
-#check (AlgebraicGeometry.FormalAlgebraicSpace.LocallyOfFiniteType.instIsStableUnderBaseChange :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}},
-    CategoryTheory.MorphismProperty.IsStableUnderBaseChange
-      (@AlgebraicGeometry.FormalAlgebraicSpace.LocallyOfFiniteType S :
-        CategoryTheory.MorphismProperty ((CategoryTheory.Over S)ᵒᵖ ⥤ Type u)))

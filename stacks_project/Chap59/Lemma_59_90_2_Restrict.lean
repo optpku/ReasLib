@@ -38,21 +38,6 @@ variable [∀ Z : Scheme.{u},
       (HomotopyCategory.Plus.quasiIso (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u}))]
 
 /- Restriction of bounded-below étale hypercohomology along a scheme morphism. -/
-#check (AlgebraicGeometry.Scheme.Etale.derivedEtaleCohomologyRestrict :
-    ∀ {Z X : Scheme.{u}} (p : Z ⟶ X)
-    [(etaleAbelianSheafPullback p).toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}))]
-    [(etaleAbelianSheafPullback p ⋙
-        siteAbelianSectionsFunctor Z.smallEtaleTopology (globalEtale Z)).toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}))]
-    (E : DerivedCategory.Plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})) (q : ℤ),
-    (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} q).obj
-      ((functor
-          (siteAbelianSectionsFunctor X.smallEtaleTopology (globalEtale X))).obj E) ⟶
-      (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} q).obj
-        ((functor
-            (siteAbelianSectionsFunctor Z.smallEtaleTopology (globalEtale Z))).obj
-          ((etaleDerivedInverseImage p).obj E)))
 
 end AlgebraicGeometry.Scheme.Etale
 

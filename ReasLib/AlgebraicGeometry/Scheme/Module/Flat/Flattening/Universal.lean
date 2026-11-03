@@ -28,17 +28,8 @@ namespace Modules
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) (ℱ : X.Modules) [ℱ.IsQuasicoherent]
 
-/-- A quasicoherent module has a universal flattening when its flattening functor is
-representable by a scheme over the base. -/
-abbrev HasUniversalFlattening : Prop :=
-  (Flattening.functor f ℱ).IsRepresentable
-
 end Modules
 
 variable {X S : Scheme.{u}} (f : X ⟶ S)
-
-/-- A scheme has a universal flattening when its structure module has a universal flattening. -/
-abbrev HasUniversalFlattening : Prop :=
-  Modules.HasUniversalFlattening f (SheafOfModules.unit X.ringCatSheaf : X.Modules)
 
 end AlgebraicGeometry.Scheme

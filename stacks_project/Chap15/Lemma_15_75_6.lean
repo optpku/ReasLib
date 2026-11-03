@@ -21,5 +21,4 @@ category.  The reusable statement is owned by ReasLib.
 @[expose] public section
 
 -- Lemma 15.75.6 (066T): a bounded complex of perfect modules is a perfect complex.
-@[stacks 066T "Lemma 15.75.6"]
-#check @CochainComplex.Bounded.isPerfect
+

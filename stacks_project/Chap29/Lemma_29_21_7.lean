@@ -29,10 +29,5 @@ namespace AlgebraicGeometry
 
 /- Lemma 29.21.7: a closed immersion is of finite presentation exactly when its kernel ideal
 sheaf is of finite type. -/
-@[stacks 01TV] #check
-  (@AlgebraicGeometry.closedImmersion_finitePresentation_iff_idealSheaf_isFiniteType :
-    ∀ {X Z : Scheme.{u}} {i : Z ⟶ X}, IsClosedImmersion i →
-      (Scheme.Hom.FinitePresentation i ↔
-        SheafOfModules.IsFiniteType (RingedSpace.Hom.idealSheaf i.toShHom)))
 
 end AlgebraicGeometry

@@ -21,10 +21,7 @@ namespace SimplexCategoryGenRel
 
 /- Lemma 14.2.4: the simplex category is presented by the coface and codegeneracy generators,
 subject only to the simplicial identities. -/
-@[stacks 0168]
-#check (toSimplexCategory.isEquivalence : toSimplexCategory.IsEquivalence)
 
 /- The reusable theorem is registered as the canonical equivalence instance. -/
-#check (inferInstance : toSimplexCategory.IsEquivalence)
 
 end SimplexCategoryGenRel

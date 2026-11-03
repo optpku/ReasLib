@@ -33,23 +33,4 @@ variable {N : FGModuleCat.{u} S.obj} [Module R N] [IsScalarTower R S.obj N]
   [Module.FinitePresentation S.obj N] [Module.Flat R N]
 variable {r : PrimeSpectrum R}
 
-/-- After one principal localization away from the given prime, a finitely presented module
-flat over the base and equipped with a complete dévissage decomposes into the localized stage
-algebras with their dévissage multiplicities. Each localized stage algebra is smooth with
-geometrically irreducible fibres, and the localized module is projective over the localized
-base. -/
-theorem existsAwayDecomposition (D : Complete R S N r) :
-    ∃ f : R, f ∉ r.asIdeal ∧
-      Nonempty
-        (LocalizedModule.Away f N ≃ₗ[R]
-          ⨁ i : Fin (D.last + 1),
-            (Fin (D.stage i).rank →
-              Localization.Away (algebraMap R (D.stage i).B f))) ∧
-      (∀ i : Fin (D.last + 1),
-        (Localization.awayMap (algebraMap R (D.stage i).B) f).Smooth ∧
-          GeometricallyIrreducible
-            (Spec.map
-              (ofHom (Localization.awayMap (algebraMap R (D.stage i).B) f)))) ∧
-      Module.Projective (Localization.Away f) (LocalizedModule.Away f N) := sorry
-
 end Module.Devissage.Complete

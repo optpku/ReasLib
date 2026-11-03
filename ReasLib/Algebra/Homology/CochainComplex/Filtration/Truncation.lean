@@ -167,10 +167,6 @@ def truncationFiltration (K : CochainComplex 𝒜 ℤ) : FilteredComplex 𝒜 wh
   d_comp_d' := fun i j k hij hjk ↦
     FilteredObject.forget.map_injective (K.d_comp_d' i j k hij hjk)
 
-/-- The truncation filtration has finite filtrations in every degree. -/
-theorem truncationFiltration_hasFiniteFiltrations (K : CochainComplex 𝒜 ℤ) :
-    (truncationFiltration K).HasFiniteFiltrations := sorry
-
 namespace TruncationFiltration
 
 /-- Below the cutoff, the stage term has the explicit identity-subobject identification with the
@@ -181,12 +177,6 @@ noncomputable def stageTermIsoOfLT
   change (truncationFiltrationSubobject K p n : 𝒜) ≅ K.X n
   rw [truncationFiltrationSubobject, if_pos hn, Subobject.top_eq_id]
   exact Subobject.underlyingIso (𝟙 (K.X n))
-
-/-- The forward map of `stageTermIsoOfLT` is the corresponding stage inclusion component. -/
-theorem stageTermIsoOfLT_hom
-    (K : CochainComplex 𝒜 ℤ) (p n : ℤ) (hn : n < -p) :
-    (stageTermIsoOfLT K p n hn).hom =
-      ((K.truncationFiltration).stageInclusion p).f n := sorry
 
 /-- At the cutoff degree, the stage term has the explicit kernel-to-cycles identification. -/
 noncomputable def stageTermIsoCycles
@@ -203,13 +193,6 @@ noncomputable def stageTermIsoCycles
     simpa [ComplexShape.up, ComplexShape.up'] using (show (-p : ℤ) + 1 = -p + 1 by omega)
   exact kernelSubobjectIso (K.d (-p) (-p + 1)) ≪≫ S.cyclesIsoKernel.symm ≪≫
     (K.cyclesIsoSc' (-p - 1) (-p) (-p + 1) hprev hnext).symm
-
-/-- The forward map of `stageTermIsoCycles` followed by the cycles inclusion is the stage
-inclusion component at the cutoff. -/
-theorem stageTermIsoCycles_hom_comp_inclusion
-    (K : CochainComplex 𝒜 ℤ) (p : ℤ) :
-    (stageTermIsoCycles K p).hom ≫ K.iCycles (-p) =
-      ((K.truncationFiltration).stageInclusion p).f (-p) := sorry
 
 /-- Above the cutoff, the truncation-filtration stage vanishes. -/
 theorem termIsZero_of_gt
@@ -271,54 +254,6 @@ noncomputable def componentIso
     · have hn_gt : -p < n := by omega
       exact (termIsZero_of_gt K p n hn_gt).isoZero ≪≫
         (truncTermIsZero_of_gt K p n hn_gt).isoZero.symm
-
-/-- Degreewise, the chosen comparison factors the stage inclusion through
-`K.ιTruncLE (-p)`. -/
-theorem componentIso_hom_comp_inclusion
-    (K : CochainComplex 𝒜 ℤ) (p n : ℤ) :
-    (componentIso K p n).hom ≫ (K.ιTruncLE (-p)).f n =
-      ((K.truncationFiltration).stageInclusion p).f n := sorry
-
-/-- The degreewise comparison commutes with the differentials of the filtration stage and the
-canonical upper truncation. -/
-theorem componentIso_hom_comm_d
-    (K : CochainComplex 𝒜 ℤ) (p : ℤ) {i j : ℤ}
-    (_ : (ComplexShape.up ℤ).Rel i j) :
-    (componentIso K p i).hom ≫ (K.truncLE (-p)).d i j =
-      ((K.truncationFiltration).stage p).d i j ≫ (componentIso K p j).hom := sorry
-
-/-- The `p`-th truncation-filtration stage is identified with the canonical upper truncation
-`K.truncLE (-p)`. This is the reusable owner of the stage comparison; consumers should use its
-factorization specification rather than choose a comparison map. -/
-@[stacks 015X "truncation-filtration stage comparison"]
-noncomputable def stageIso
-    (K : CochainComplex 𝒜 ℤ) (p : ℤ) :
-    (K.truncationFiltration).stage p ≅ K.truncLE (-p) :=
-  HomologicalComplex.Hom.isoOfComponents
-    (componentIso K p)
-    (fun i j hij ↦ componentIso_hom_comm_d K p hij)
-
-/-- The forward map of `stageIso` factors the stage inclusion through the canonical upper
-truncation inclusion. -/
-theorem stageIso_hom_comp_inclusion
-    (K : CochainComplex 𝒜 ℤ) (p : ℤ) :
-    (stageIso K p).hom ≫ K.ιTruncLE (-p) =
-      (K.truncationFiltration).stageInclusion p := sorry
-
-/-- Stage comparison for the truncation filtration agrees with the canonical transition between
-the corresponding upper truncations. -/
-theorem stageComparison_hom
-    (K : CochainComplex 𝒜 ℤ) {p q : ℤ} (hpq : p ≤ q) :
-    (K.truncationFiltration).stageComparison hpq ≫ (stageIso K p).hom =
-      (stageIso K q).hom ≫ K.truncLEMapOfLE (neg_le_neg hpq) := sorry
-
-/-- A map to the canonical upper truncation is the forward map of `stageIso` when it has the
-same composite with the truncation inclusion. -/
-theorem hom_eq_of_comp_inclusion
-    (K : CochainComplex 𝒜 ℤ) (p : ℤ)
-    (φ : (K.truncationFiltration).stage p ⟶ K.truncLE (-p))
-    (hφ : φ ≫ K.ιTruncLE (-p) = (K.truncationFiltration).stageInclusion p) :
-    φ = (stageIso K p).hom := sorry
 
 end TruncationFiltration
 

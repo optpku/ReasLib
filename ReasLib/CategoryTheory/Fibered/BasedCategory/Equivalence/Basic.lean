@@ -61,11 +61,6 @@ namespace IsEquivalence
 
 variable {F : X ⥤ᵇ Y}
 
-/-- To prove that a based functor is an equivalence over the base, it suffices to provide a based
-quasi-inverse together with based unit and counit isomorphisms. This mirrors
-`Functor.IsEquivalence.mk'`. -/
-protected theorem mk' (G : Y ⥤ᵇ X) (eta : 𝟭 X ≅ F ⋙ G) (eps : G ⋙ F ≅ 𝟭 Y) :
-    F.IsEquivalence := sorry
 /- Proof strategy: package `G`, `eta`, and `eps` as `QuasiInverse F`, introduce its
 `Nonempty` witness, and then use the sole field of `BasedFunctor.IsEquivalence`. -/
 
@@ -103,26 +98,6 @@ noncomputable def counitIso (F : X ⥤ᵇ Y) [F.IsEquivalence] :
     F.inv ⋙ F ≅ 𝟭 Y :=
   F.asQuasiInverse.counitIso
 
-/-- The inverse projection of the chosen quasi-inverse data is the named chosen inverse. -/
-@[simp]
-theorem asQuasiInverse.inverse (F : X ⥤ᵇ Y) [F.IsEquivalence] :
-    F.asQuasiInverse.inverse = F.inv := sorry
-
-/-- The unit projection of the chosen quasi-inverse data is the named chosen unit. -/
-@[simp]
-theorem asQuasiInverse.unitIso (F : X ⥤ᵇ Y) [F.IsEquivalence] :
-    F.asQuasiInverse.unitIso = F.unitIso := sorry
-
-/-- The counit projection of the chosen quasi-inverse data is the named chosen counit. -/
-@[simp]
-theorem asQuasiInverse.counitIso (F : X ⥤ᵇ Y) [F.IsEquivalence] :
-    F.asQuasiInverse.counitIso = F.counitIso := sorry
-
-/-- A based functor is an equivalence over the base exactly when explicit based quasi-inverse
-data merely exist. -/
-theorem isEquivalence_iff_nonempty_quasiInverse (F : X ⥤ᵇ Y) :
-    F.IsEquivalence ↔ Nonempty (QuasiInverse F) := sorry
-
 namespace QuasiInverse
 
 variable {F : X ⥤ᵇ Y}
@@ -134,37 +109,8 @@ def symm (e : QuasiInverse F) : QuasiInverse e.inverse where
   unitIso := e.counitIso.symm
   counitIso := e.unitIso.symm
 
-/-- Reversing explicit based quasi-inverse data selects the original forward functor as its
-inverse. -/
-@[simp]
-theorem symm.inverse (e : QuasiInverse F) :
-    e.symm.inverse = F := sorry
-
-/-- Reversing explicit based quasi-inverse data uses the inverse counit as its unit. -/
-@[simp]
-theorem symm.unitIso (e : QuasiInverse F) :
-    e.symm.unitIso = e.counitIso.symm := sorry
-
-/-- Reversing explicit based quasi-inverse data uses the inverse unit as its counit. -/
-@[simp]
-theorem symm.counitIso (e : QuasiInverse F) :
-    e.symm.counitIso = e.unitIso.symm := sorry
-
-/-- Explicit quasi-inverse data exhibit the forward based functor as an equivalence over the
-base. -/
-theorem isEquivalence (e : QuasiInverse F) : F.IsEquivalence := sorry
 /- Proof strategy: use `e` as the explicit witness of `Nonempty (QuasiInverse F)` in the
 `IsEquivalence` constructor. -/
-
-/-- The inverse based functors carried by two explicit quasi-inverses of the same based functor
-are canonically isomorphic over the base. This is the choice-independence owner for constructions
-that accept explicit based quasi-inverse data. -/
-def inverseIso (e e' : QuasiInverse F) : e.inverse ≅ e'.inverse :=
-  (eqToIso (BasedFunctor.comp_id e.inverse)).symm ≪≫
-    BasedNatIso.whiskerLeft e.inverse e'.unitIso ≪≫
-      (eqToIso (BasedFunctor.comp_assoc e.inverse F e'.inverse)).symm ≪≫
-        BasedNatIso.whiskerRight e.counitIso e'.inverse ≪≫
-          eqToIso (BasedFunctor.id_comp e'.inverse)
 
 variable {Z : BasedCategory.{vS, uS} C} {G : Y ⥤ᵇ Z}
 
@@ -215,103 +161,35 @@ def trans (e : QuasiInverse F) (f : QuasiInverse G) :
   unitIso := transUnitIso e f
   counitIso := transCounitIso e f
 
-/-- The inverse in a composite of explicit based quasi-inverse data is the reverse composite of
-the two inverses. -/
-@[simp]
-theorem trans.inverse (e : QuasiInverse F) (f : QuasiInverse G) :
-    (e.trans f).inverse = f.inverse ⋙ e.inverse := sorry
-
-/-- The unit in a composite of explicit based quasi-inverse data is the canonical composite
-unit. -/
-@[simp]
-theorem trans.unitIso (e : QuasiInverse F) (f : QuasiInverse G) :
-    (e.trans f).unitIso = transUnitIso e f := sorry
-
-/-- The counit in a composite of explicit based quasi-inverse data is the canonical composite
-counit. -/
-@[simp]
-theorem trans.counitIso (e : QuasiInverse F) (f : QuasiInverse G) :
-    (e.trans f).counitIso = transCounitIso e f := sorry
-
 end QuasiInverse
 
 namespace IsEquivalence
 
 variable {Z : BasedCategory.{vS, uS} C} {F : X ⥤ᵇ Y} {G : Y ⥤ᵇ Z}
 
-/-- Equivalences over the base are closed under composition, including across heterogeneous
-total-category universes. -/
-theorem comp (hF : F.IsEquivalence) (hG : G.IsEquivalence) :
-    (F ⋙ G).IsEquivalence := sorry
 /- Proof strategy: choose the two encapsulated quasi-inverses, compose their explicit data with
 `QuasiInverse.trans`, and package the result through `IsEquivalence.mk'` (or directly
 through the class constructor). -/
 
 end IsEquivalence
 
-/-- The identity based functor is an equivalence over the base. -/
-instance isEquivalence_refl (X : BasedCategory.{vX, uX} C) :
-    (𝟭 X : X ⥤ᵇ X).IsEquivalence := sorry
-
-/-- A composite of equivalences over the base is an equivalence over the base. -/
-instance isEquivalence_trans
-    {Z : BasedCategory.{vS, uS} C} (F : X ⥤ᵇ Y) (G : Y ⥤ᵇ Z)
-    [F.IsEquivalence] [G.IsEquivalence] :
-    (F ⋙ G).IsEquivalence := sorry
-
-/-- The chosen inverse of an equivalence over the base is again an equivalence over the base. -/
-instance isEquivalence_inv (F : X ⥤ᵇ Y) [F.IsEquivalence] :
-    F.inv.IsEquivalence := sorry
 /- Proof strategy: reverse `F.asQuasiInverse` with `QuasiInverse.symm` and package the resulting
 data with `QuasiInverse.isEquivalence`. -/
 
-/-- Equivalence over the base is invariant under isomorphism of based functors. -/
-theorem isEquivalence_of_iso
-    {F G : X ⥤ᵇ Y} (e : F ≅ G) [F.IsEquivalence] :
-    G.IsEquivalence := sorry
 /- Proof strategy: keep `F.inv` and whisker the unit and counit selected for `F` by `e` and
 `e.symm`, then apply `IsEquivalence.mk'`. -/
 
-/-- Isomorphic based functors are simultaneously equivalences over the base. -/
-theorem isEquivalence_iff_of_iso
-    {F G : X ⥤ᵇ Y} (e : F ≅ G) :
-    F.IsEquivalence ↔ G.IsEquivalence := sorry
 /- Proof strategy: apply `isEquivalence_of_iso` to `e` and `e.symm`. -/
 
 end BasedFunctor
 
 variable {X : BasedCategory.{vX, uX} C} {Y : BasedCategory.{vY, uY} C}
 
-/-- The equality-induced unit of a strict isomorphism is vertical over the base. -/
-theorem BasedCategory.StrictIso.unitIsHomLift (e : BasedCategory.StrictIso X Y) (x : X.obj) :
-    X.p.IsHomLift (𝟙 (X.p.obj x)) ((eqToIso e.toIsoCat.unit_eq).hom.app x) := sorry
 /- Proof strategy: eliminate the strict functor equality `e.toIsoCat.unit_eq`; its component is
 then an identity, and `Functor.IsHomLift.id` applies using the defining projection equality. -/
 
-/-- The equality-induced counit of a strict isomorphism is vertical over the base. -/
-theorem BasedCategory.StrictIso.counitIsHomLift (e : BasedCategory.StrictIso X Y) (y : Y.obj) :
-    Y.p.IsHomLift (𝟙 (Y.p.obj y)) ((eqToIso e.toIsoCat.counit_eq).hom.app y) := sorry
 /- Proof strategy: eliminate the strict functor equality `e.toIsoCat.counit_eq`; its component is
 then an identity, and `Functor.IsHomLift.id` supplies the required verticality witness. -/
-
-/-- A heterogeneous strict isomorphism over the base supplies explicit based quasi-inverse data.
-The inverse is explicit, while the unit and counit are induced by the strict equations of the
-underlying `IsoCat`. -/
-def BasedCategory.StrictIso.toQuasiInverse (e : BasedCategory.StrictIso X Y) :
-    BasedFunctor.QuasiInverse e.hom where
-  inverse := e.inv
-  unitIso := BasedNatIso.mkNatIso (eqToIso e.toIsoCat.unit_eq) e.unitIsHomLift
-  counitIso := BasedNatIso.mkNatIso (eqToIso e.toIsoCat.counit_eq) e.counitIsHomLift
-
-/-- The forward based functor of a strict isomorphism is automatically an equivalence. -/
-def BasedCategory.StrictIso.homIsEquivalence (e : BasedCategory.StrictIso X Y) :
-    e.hom.IsEquivalence :=
-  e.toQuasiInverse.isEquivalence
-
-/-- The inverse based functor of a strict isomorphism is automatically an equivalence. -/
-def BasedCategory.StrictIso.invIsEquivalence (e : BasedCategory.StrictIso X Y) :
-    e.inv.IsEquivalence :=
-  e.toQuasiInverse.symm.isEquivalence
 
 /- Axiom audit: the inverse and the underlying unit/counit natural isomorphisms come explicitly
 from `e`. Any `sorryAx` is confined to the `IsHomLift` proof fields supplied by

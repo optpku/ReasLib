@@ -20,10 +20,4 @@ universe u
 
 /- Lemma 37.19.1: Smooth base change preserves the integral closure of a
 quasi-coherent algebra, expressed through the canonical normalization comparison. -/
-@[stacks 081K] #check
-  (AlgebraicGeometry.Scheme.Hom.isIso_normalizationPullback_of_realizesRelativeSpectrum :
-    ∀ {X Y Z : Scheme.{u}} (A : X.QcAlgebraUnder) (π : Z ⟶ X)
-      (hπ : Scheme.realizesRelativeSpectrum A π) (f : Y ⟶ X) [Smooth f],
-      -- Local instance justification (proof-local temporary data): derived affineness is used only to elaborate the canonical normalization comparison.
-      letI : IsAffineHom π := Scheme.isAffineHom_of_realizesRelativeSpectrum A hπ
-      IsIso (π.normalizationPullback f))
+

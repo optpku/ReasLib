@@ -55,13 +55,6 @@ instance smallEtaleTopology_hasWeakSheafify_integerModuleCat (X : AlgebraicSpace
     HasWeakSheafify (smallEtaleTopology X) IntegerModuleCat.{u, u} := by
   infer_instance
 
-/-- Locally bijective morphisms of integer-module presheaves on the small étale site of an
-algebraic space form a monoidal morphism property. -/
-instance smallEtaleTopology_w_isMonoidal_integerModuleCat (X : AlgebraicSpace S) :
-    ((smallEtaleTopology X).W :
-        MorphismProperty ((smallEtaleSite X)ᵒᵖ ⥤ IntegerModuleCat)).IsMonoidal :=
-  sorry
-
 /-- Integer-module sheaves on the small étale site of an algebraic space admit binary
 biproducts. -/
 instance smallEtaleTopology_hasBinaryBiproducts_integerModuleCat (X : AlgebraicSpace S) :
@@ -181,18 +174,6 @@ theorem moduleExtensionByZeroInteger_toAbelian_hom {U X : AlgebraicSpace S}
           (constantIntegerModuleSheaf_toAbelian U)).hom :=
   rfl
 
-/-- The two integer-module realizations of extension by zero have canonically
-isomorphic underlying abelian sheaves. -/
-noncomputable def moduleExtensionByZeroInteger_toSheafIso {U X : AlgebraicSpace S}
-    (f : U ⟶ X) [Etale f] :
-    (sheafCompose (smallEtaleTopology X)
-        (forget₂ IntegerModuleCat AddCommGrpCat.{u + 1})).obj
-      (moduleExtensionByZeroInteger f) ≅
-      (SheafOfModules.toSheaf
-        (CategoryTheory.Sheaf.ringSheafOfComm.{u + 1, u + 1, u}
-          (constantIntegerRingSheaf X))).obj (extensionByZeroInteger f) :=
-  moduleExtensionByZeroInteger_toAbelian f ≪≫ (extensionByZeroInteger_toSheafIso f).symm
-
 /-- Integer-module presheaves admit pointwise right Kan extensions along the opposite
 of étale restriction. -/
 instance etaleRestriction_op_hasPointwiseRightKanExtension_integerModuleCat
@@ -200,42 +181,5 @@ instance etaleRestriction_op_hasPointwiseRightKanExtension_integerModuleCat
     (F : (smallEtaleSite U)ᵒᵖ ⥤ IntegerModuleCat.{u, u}) :
     (etaleRestriction f).op.HasPointwiseRightKanExtension F :=
   fun _ ↦ inferInstance
-
-/-- The comparison isomorphism `ℤ̲_U ≅ f⁻¹ ℤ̲_X` of constant `integerModule`-module sheaves,
-obtained by sheafifying the identification of constant presheaves along étale restriction. -/
-noncomputable def constantIntegerModulePullbackIso {U X : AlgebraicSpace S}
-    (f : U ⟶ X) [Etale f] :
-    constantIntegerModuleSheaf U ≅
-      (etaleRestrictionSheaf f IntegerModuleCat).obj (constantIntegerModuleSheaf X) :=
-  let M := ModuleCat.of integerModule integerModule
-  let h :
-      (etaleRestriction f).op ⋙ (Functor.const (smallEtaleSite X)ᵒᵖ).obj M ≅
-        (Functor.const (smallEtaleSite U)ᵒᵖ).obj M :=
-    (Functor.constCompWhiskeringLeftIso (smallEtaleSite U)ᵒᵖ (etaleRestriction f).op).app M
-  (presheafToSheaf (smallEtaleTopology U) IntegerModuleCat).mapIso h.symm ≪≫
-    ((etaleRestriction f).pushforwardContinuousSheafificationCompatibility
-        IntegerModuleCat (smallEtaleTopology U) (smallEtaleTopology X)).app
-      ((Functor.const _).obj M)
-
-/-- The forward comparison `ℤ̲_U ⟶ f⁻¹ ℤ̲_X` of constant `integerModule`-module sheaves. -/
-noncomputable def constantIntegerModulePullbackHom {U X : AlgebraicSpace S}
-    (f : U ⟶ X) [Etale f] :
-    constantIntegerModuleSheaf U ⟶
-      (etaleRestrictionSheaf f IntegerModuleCat).obj (constantIntegerModuleSheaf X) :=
-  (constantIntegerModulePullbackIso f).hom
-
-/-- The reverse comparison `f⁻¹ ℤ̲_X ⟶ ℤ̲_U` of constant `integerModule`-module sheaves. -/
-noncomputable def constantIntegerModulePullbackInv {U X : AlgebraicSpace S}
-    (f : U ⟶ X) [Etale f] :
-    (etaleRestrictionSheaf f IntegerModuleCat).obj (constantIntegerModuleSheaf X) ⟶
-      constantIntegerModuleSheaf U :=
-  (constantIntegerModulePullbackIso f).inv
-
-/-- The constant integer module comparison is the sheafification of the constant-presheaf
-identification along étale restriction. -/
-theorem constantIntegerModulePullbackIso_hom {U X : AlgebraicSpace S}
-    (f : U ⟶ X) [Etale f] :
-    (constantIntegerModulePullbackIso f).hom = constantIntegerModulePullbackHom f :=
-  rfl
 
 end AlgebraicGeometry.AlgebraicSpace

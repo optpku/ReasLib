@@ -22,5 +22,4 @@ of the topological Krull-dimension comparison.
 
 /- Lemma 10.112.1 (Stacks tag `00OH`): a spectrally surjective ring map
 satisfying going up or going down cannot decrease Krull dimension. -/
-@[stacks 00OH]
-#check @RingHom.ringKrullDim_le_of_comap_surjective_of_specializing_or_generalizing
+

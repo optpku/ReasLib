@@ -24,12 +24,3 @@ universe u
 
 open AlgebraicGeometry.AffineFormalAlgebraicSpace
 
-#check (AlgebraicGeometry.AffineFormalAlgebraicSpace.specHomToSpfHom :
-  ∀ {A : Type u} [CommRing A] [TopologicalSpace A]
-    [TopologicalRing.IsWeaklyAdmissibleRing A] {S : Scheme.{u}}
-    (structureHom : Spec (.of A) ⟶ S) (X : Over S)
-    [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)],
-    (Over.mk structureHom ⟶ X) →
-      (spf A structureHom ⟶
-        (presheafToSheaf (Scheme.fppfTopology.over S) (Type u)).obj
-          (yoneda.obj X)))

@@ -59,10 +59,6 @@ def fromInverseImage (g : Y ⟶ X) : Y ⟶ inverseImageSpace g :=
 theorem fromInverseImage_base (g : Y ⟶ X) :
     (fromInverseImage g).hom.base = 𝟙 Y.carrier := rfl
 
-/-- The two canonical morphisms recover g. -/
-theorem fromInverseImage_comp (g : Y ⟶ X) :
-    fromInverseImage g ≫ inverseImageTo g = g := sorry
-
 /-- Restriction of scalars of an 𝒪_Y-module along g^♯, as a module on
 (Y, g⁻¹ 𝒪_X). -/
 def restrictToInverseImage (g : Y ⟶ X) (G : Y.Modules) :
@@ -72,13 +68,5 @@ def restrictToInverseImage (g : Y ⟶ X) (G : Y.Modules) :
 /-- `restrictToInverseImage` is pushforward of modules along `fromInverseImage`. -/
 theorem restrictToInverseImage_spec (g : Y ⟶ X) (G : Y.Modules) :
     restrictToInverseImage g G = ((fromInverseImage g) _*).obj G := rfl
-
-/-- Restriction of scalars along `fromInverseImage` preserves finite limits. -/
-instance instPreservesFiniteLimits_fromInverseImage_pushforward (g : Y ⟶ X) :
-    PreservesFiniteLimits ((fromInverseImage g)_*) := sorry
-
-/-- Restriction of scalars along `fromInverseImage` preserves finite colimits. -/
-instance instPreservesFiniteColimits_fromInverseImage_pushforward (g : Y ⟶ X) :
-    PreservesFiniteColimits ((fromInverseImage g)_*) := sorry
 
 end AlgebraicGeometry.RingedSpace

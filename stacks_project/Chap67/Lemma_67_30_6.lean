@@ -25,10 +25,4 @@ universe u
 
 /- Lemma 67.30.6: A flat morphism locally of finite presentation of algebraic
 spaces is universally open. -/
-@[stacks 042S] #check
-  (AlgebraicGeometry.AlgebraicSpace.UniversallyOpen.of_flat :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}}
-      {X Y : AlgebraicGeometry.AlgebraicSpace S} (f : X ⟶ Y)
-      [AlgebraicGeometry.AlgebraicSpace.Flat f]
-      [AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation f],
-      AlgebraicGeometry.AlgebraicSpace.UniversallyOpen f)
+

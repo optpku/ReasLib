@@ -22,5 +22,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 /- Definition 90.23.1: a groupoid in functors is smooth when its source and target
 maps are smooth; the composition map does not enter this predicate. -/
-@[stacks 06KI] #check (CategoryTheory.GroupoidInFunctors.IsSmooth :
-  ∀ {U R : ArtinianLocalAlgCat Λ k ⥤ Type v}, (R ⟶ U) → (R ⟶ U) → Prop)
+

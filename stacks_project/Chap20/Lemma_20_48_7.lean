@@ -22,8 +22,6 @@ namespace AlgebraicGeometry.RingedSpace
 
 /- The stalkwise proof route is an implementation bridge; the public statement is the intrinsic
   Tor-amplitude theorem below. -/
-@[stacks 09J4 "Tor-amplitude tensor closure"]
-#check @HasTorAmplitudeIn.tensor
 
 end AlgebraicGeometry.RingedSpace
 

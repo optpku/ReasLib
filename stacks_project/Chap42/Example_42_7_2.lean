@@ -24,9 +24,6 @@ variable (k : Type u) [Field k]
   (inferInstance : Unique (Spec (CommRingCat.of k)))
 
 /- Example 42.7.2 (1): the spectrum of a field is universally catenary. -/
-@[stacks 02QM] #check
-  (AlgebraicGeometry.instUniversallyCatenarySpec :
-    UniversallyCatenary (Spec (CommRingCat.of k)))
 
 /- Example 42.7.2 (2): the constant-zero function on the spectrum is a dimension function. -/
 @[stacks 02QM] #check

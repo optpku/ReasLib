@@ -25,17 +25,11 @@ import StacksCheckRecall
 #check Module.Flat.baseChange
 
 /- Chap10 Lemma 10 94 1 (2): the Mittag-Leffler property is preserved by extension of scalars. -/
-@[stacks 05A3 "(2)"]
-#check Module.MittagLeffler.baseChange
 
 /- Chap10 Lemma 10 94 1 (3): extension of scalars preserves decompositions into countably
 generated submodules. -/
-@[stacks 05A3 "(3)"]
-#check Module.CountablyGenerated.IsDirectSum.baseChange
 
 /- Chap10 Lemma 10 94 1 (4): projectivity is preserved by extension of scalars. -/
 @[stacks 05A3 "(4)"]
 #check Module.Projective.tensorProduct
 
-#check @Module.CountablyGenerated.baseChange
-#check @Module.IsDirectSumOfCountablyGenerated.baseChange

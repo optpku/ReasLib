@@ -26,12 +26,4 @@ universe u
 /- Lemma 92.10.3. Let `p` be a prime number. Let `A ⟶ B` be a ring homomorphism and
 assume that `p = 0` in `A`. If `A` and `B` are perfect, then `L_{B/A}` is zero in
 `D(B)`. -/
-@[stacks 0G60] #check (Algebra.CotangentComplex.Frobenius.cotangentComplex_isZero :
-  ∀ (p : ℕ) [Fact p.Prime] {A B : Type u} [CommRing A] [CommRing B]
-    (f : A →+* B) (hp : (p : A) = 0) [PerfectRing A p] [PerfectRing B p],
-    IsZero (DerivedCategory.Q.obj (RingHom.cotangentComplex f)))
 
-#check (Algebra.CotangentComplex.Frobenius.derived_isZero :
-  ∀ (p : ℕ) [Fact p.Prime] (A B : Type u) [CommRing A] [CommRing B]
-    [Algebra A B] (hp : (p : A) = 0) [PerfectRing A p] [PerfectRing B p],
-    IsZero (DerivedCategory.Q.obj (Algebra.cotangentComplex A B)))

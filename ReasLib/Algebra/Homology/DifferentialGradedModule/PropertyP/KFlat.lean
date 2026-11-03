@@ -29,10 +29,4 @@ namespace DifferentialGradedModule.HasPropertyP
 variable {R : Type u} [CommRing R]
 variable {A : CochainDGAlgebra.{u, v} R}
 
-/-- A property P module over a K-flat DGA is K-flat over the ground ring.  This is the reusable
-K-flatness step in Lemma 22.33.8 (0BYZ), independent of any chosen scalar extension. -/
-@[stacks 0BYZ "property P modules over a K-flat differential graded algebra are K-flat"]
-theorem isKFlat {P : DifferentialGradedModule.{u, v} A} (hA : A.IsKFlat)
-    (hP : HasPropertyP A P) : P.IsKFlat := sorry
-
 end DifferentialGradedModule.HasPropertyP

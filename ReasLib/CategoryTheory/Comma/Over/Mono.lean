@@ -27,24 +27,4 @@ namespace CategoryTheory.Over
 
 variable {C : Type u} [Category.{v} C] {S : C}
 
-/-- Morphisms in a slice category into an object represented by a monomorphism form a
-subsingleton. -/
-@[stacks 03DP "uniqueness of morphisms over a monomorphism"]
-instance homSubsingletonOfMono {X Y : Over S} [Mono Y.hom] :
-    Subsingleton (X ⟶ Y) := sorry
-
-/-- Isomorphisms in a slice category into an object represented by a monomorphism form a
-subsingleton. -/
-@[stacks 03DP "uniqueness of isomorphisms over a monomorphism"]
-instance isoSubsingletonOfMono {X Y : Over S} [Mono Y.hom] :
-    Subsingleton (X ≅ Y) := sorry
-
-/-- Postcomposition with a monomorphism is full on slice categories. -/
-instance map_full_of_mono {X Y : C} (f : X ⟶ Y) [Mono f] :
-    (Over.map f).Full := sorry
-
-/-- Postcomposition with a monomorphism is faithful on slice categories. -/
-instance map_faithful_of_mono {X Y : C} (f : X ⟶ Y) [Mono f] :
-    (Over.map f).Faithful := sorry
-
 end CategoryTheory.Over

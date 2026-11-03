@@ -29,13 +29,4 @@ variable {R : Type u} {S : Type v} {A : Type w}
 variable [CommRing R] [CommRing S] [CommRing A]
 variable [Algebra R S] [Algebra R A] [Smooth R S]
 
-/-- Lemma 10.138.17: a smooth algebra lifts every map across a locally nilpotent quotient.
-
-The ideal and its local-nilpotence proof stay explicit because they are the concrete extension
-being lifted, rather than ambient canonical instances. -/
-@[stacks 07K4 "AlgHom lifting across a locally nilpotent ideal"]
-theorem exists_lift_of_quotient_by_isLocallyNilpotent
-    (I : Ideal A) (hI : I.IsLocallyNilpotent) (f : S →ₐ[R] A ⧸ I) :
-    ∃ f' : S →ₐ[R] A, (Ideal.Quotient.mkₐ R I).comp f' = f := sorry
-
 end Algebra.Smooth

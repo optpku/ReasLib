@@ -22,13 +22,3 @@ the stalk. -/
     ∀ {k : Type u} [Field k] (X : AlgebraicGeometry.SchemeOverField k)
       (x : X.left), ℕ∞)
 
-#check (AlgebraicGeometry.SchemeOverField.deltaInvariantAt_def :
-  ∀ {k : Type u} [Field k] (X : AlgebraicGeometry.SchemeOverField k)
-    (x : X.left),
-    AlgebraicGeometry.SchemeOverField.deltaInvariantAt X x =
-      Normalization.deltaInvariant (AlgebraicGeometry.SchemeOverField.stalkRing X x))
-
-#check (AlgebraicGeometry.SchemeOverField.instNagataRingStalkOfLocallyAlgebraic :
-  ∀ {k : Type u} [Field k] (X : AlgebraicGeometry.SchemeOverField k)
-    [AlgebraicGeometry.LocallyAlgebraic X] (x : X.left),
-    NagataRing (AlgebraicGeometry.SchemeOverField.stalkRing X x))

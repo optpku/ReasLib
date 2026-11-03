@@ -45,21 +45,4 @@ variable [∀ Z : Scheme.{u},
     HasInjectiveResolutions (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u})]
 variable (F : ZEllSheaf X.left ℓ)
 
-/-- Geometric Frobenius on compactly supported rational adic cohomology of a
-finite-field variety with a lisse sheaf satisfying Deligne's conclusions has
-algebraic eigenvalues of integer weights at most the cohomological degree. -/
-theorem geometricFrobenius_isMixedOfWeightsLE (hℓp : ℓ ≠ p) (hF_lisse : F.IsLisse)
-    (hF_deligne : F.SatisfiesDeligneConclusions (p := p)) (i : ℕ) :
-    (geometricFrobenius_cohomologyCompactSupportQEll P F i).IsMixedOfWeightsLE
-      (Fintype.card k) i := sorry
-
-/-- Geometric Frobenius on compactly supported rational adic cohomology of a
-smooth projective finite-field variety with a lisse sheaf satisfying Deligne's
-conclusions has algebraic eigenvalues pure of the cohomological degree. -/
-theorem geometricFrobenius_isPureOfWeight (hℓp : ℓ ≠ p) (hF_lisse : F.IsLisse)
-    (hF_deligne : F.SatisfiesDeligneConclusions (p := p)) [Smooth X.hom] [Projective X.hom]
-    (i : ℕ) :
-    (geometricFrobenius_cohomologyCompactSupportQEll P F i).IsPureOfWeight
-      (Fintype.card k) i := sorry
-
 end AlgebraicGeometry.Scheme.Etale.ZEllSheaf

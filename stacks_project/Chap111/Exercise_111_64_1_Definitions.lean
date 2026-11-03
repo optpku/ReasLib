@@ -30,9 +30,6 @@ variable {A : Type u} [CommRing A]
 
 /- Exercise 111.64.1 (Definitions): the descending-chain characterization of
 Artinian rings, accompanied by the six canonical definitions requested below. -/
-@[stacks 0GRT] #check (IsArtinianRing.iff_ideal_antitone_chain_condition :
-  IsArtinianRing A ↔ ∀ (chain : ℕ →o (Ideal A)ᵒᵈ),
-    ∃ index : ℕ, ∀ later : ℕ, index ≤ later → chain index = chain later)
 
 /- Companion definition (1): a multiplicative subset of a ring `A`. -/
 #check (Submonoid A : Type u)

@@ -26,12 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The irreducible components of a closed subset of the point space of a
-locally Noetherian algebraic space form a locally finite family. -/
-theorem locallyFinite_irreducibleComponents {S : Scheme.{u}}
-    {X : AlgebraicSpace S} [IsLocallyNoetherian X] {T : Set (Points X)}
-    (hT : IsClosed T) :
-    LocallyFinite fun W : irreducibleComponents T ↦ Subtype.val '' (W : Set T) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

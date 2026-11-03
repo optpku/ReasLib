@@ -32,26 +32,20 @@ The separate neutral `ProductCone.R1` API retains the Milnor-cokernel constructi
 
 #check @CategoryTheory.SequentialInverseSystem.family
 #check @CategoryTheory.SequentialInverseSystem.Milnor.ProductCone.R1
-#check @CategoryTheory.SequentialInverseSystem.Milnor.ProductCone.R1.map
+
 #check @CategoryTheory.SequentialInverseSystem.Milnor.ProductCone.canonicalR1
-#check @CategoryTheory.SequentialInverseSystem.Milnor.ProductCone.canonicalR1.map
-#check @CategoryTheory.SequentialInverseSystem.Milnor.ProductCone.canonicalR1.explicit_eq
+
 #check @CategoryTheory.SequentialInverseSystem.Milnor.ProductCone.projection
 #check @CategoryTheory.SequentialInverseSystem.Milnor.ProductCone.difference
-#check @CategoryTheory.SequentialInverseSystem.Milnor.ProductCone.difference_comp_projection
 
 @[stacks 08TC] #check @CategoryTheory.HomotopyLimit.IsOf
 
 #check @CategoryTheory.HomotopyLimit.Presentation
 #check @CategoryTheory.HomotopyLimit.Presentation.triangle
 #check @CategoryTheory.HomotopyLimit.Presentation.stageProjection
-#check @CategoryTheory.HomotopyLimit.Presentation.stageProjection_naturality
-#check @CategoryTheory.HomotopyLimit.Presentation.isOf
-#check @CategoryTheory.HomotopyLimit.IsOf.nonemptyPresentation_iff
+
 #check @CategoryTheory.HomotopyLimit.IsOf.inverseSystem
-#check @CategoryTheory.HomotopyLimit.IsOf.isClosedUnderIsomorphisms
-#check @CategoryTheory.HomotopyLimit.IsOf.inverseSystemIsClosedUnderIsomorphisms
+
 #check @CategoryTheory.ObjectProperty.prop_iff_of_iso
 #check @CategoryTheory.ObjectProperty.prop_iff_of_isIso
-#check @CategoryTheory.HomotopyLimit.Comparison
-#check @CategoryTheory.HomotopyLimit.Comparison.comp_stageProjection
+

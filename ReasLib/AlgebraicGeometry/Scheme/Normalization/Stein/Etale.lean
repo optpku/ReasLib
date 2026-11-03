@@ -21,18 +21,4 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X S : Scheme.{u}}
 
-/-- Under finite-presentation, flatness, and geometric reducedness hypotheses, the
-structural morphism from the Stein factorization is finite. -/
-instance instIsFiniteFromNormalizationOfFlatGeometricallyReduced
-    (f : X ⟶ S) [IsProper f] [Scheme.Hom.FinitePresentation f] [Flat f]
-    [GeometricallyReduced f] :
-    IsFinite f.fromNormalization := sorry
-
-/-- Under finite-presentation, flatness, and geometric reducedness hypotheses, the
-structural morphism from the Stein factorization is étale. -/
-instance instEtaleFromNormalizationOfFlatGeometricallyReduced
-    (f : X ⟶ S) [IsProper f] [Scheme.Hom.FinitePresentation f] [Flat f]
-    [GeometricallyReduced f] :
-    Etale f.fromNormalization := sorry
-
 end AlgebraicGeometry.Scheme.Hom

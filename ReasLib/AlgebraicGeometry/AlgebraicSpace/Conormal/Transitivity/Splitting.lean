@@ -31,32 +31,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.Transitivity
 
 variable {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
 
-/-- The canonical conormal transitivity complex is short exact and étale-locally split. -/
-def IsShortExactLocallySplit (i : Z ⟶ Y) (j : Y ⟶ X)
-    [IsImmersion i] [IsImmersion j] : Prop :=
-  (complex i j).ShortExact ∧
-    ∃ (I : Type u) (U : I → smallEtaleSite Z),
-      (smallEtaleTopology Z).CoversTop U ∧
-        ∀ k : I, Nonempty (((complex i j).map (Modules.pullback (U k).hom)).Splitting)
-
-/-- The defining characterization of étale-local splitting. -/
-theorem isShortExactLocallySplit_iff (i : Z ⟶ Y) (j : Y ⟶ X)
-    [IsImmersion i] [IsImmersion j] :
-    IsShortExactLocallySplit i j ↔
-      (complex i j).ShortExact ∧
-        ∃ (I : Type u) (U : I → smallEtaleSite Z),
-          (smallEtaleTopology Z).CoversTop U ∧
-            ∀ k : I,
-              Nonempty (((complex i j).map (Modules.pullback (U k).hom)).Splitting) :=
-  Iff.rfl
-
-/-- The short exactness and covering-family data provided by local splitting. -/
-theorem IsShortExactLocallySplit.spec (i : Z ⟶ Y) (j : Y ⟶ X)
-    [IsImmersion i] [IsImmersion j] (h : IsShortExactLocallySplit i j) :
-    (complex i j).ShortExact ∧
-      ∃ (I : Type u) (U : I → smallEtaleSite Z),
-        (smallEtaleTopology Z).CoversTop U ∧
-          ∀ k : I, Nonempty (((complex i j).map (Modules.pullback (U k).hom)).Splitting) :=
-  h
-
 end AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.Transitivity

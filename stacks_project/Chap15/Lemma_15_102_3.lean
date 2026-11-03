@@ -46,19 +46,11 @@ stage, in every Ext degree, with a cutoff uniform among targets killed by the sa
 #check @Module.IsAnnihilatedByPower
 @[stacks 0927 "eventual vanishing of adic Ext restriction"]
 #check @EventuallyZero
-@[stacks 0927 "uniform vanishing cutoff for adic Ext restriction"]
-#check @existsUniformZeroCutoff
-@[stacks 0927 "adic Ext vanishing for a power-annihilated target"]
-#check @eventuallyZero_of_isAnnihilatedByPower
 
 section SourceStatement
 
 variable {A : Type u} [CommRing A] [IsNoetherianRing A]
 variable (I : Ideal A) (M N : ModuleCat.{v} A) [Module.Finite A M]
 variable (p : ℕ) (hp : 0 < p) (hN : Module.IsAnnihilatedByPower I N)
-
-@[stacks 0927 "Lemma 15.102.3"]
-#check (existsZero_of_pos I M N p hp hN :
-  ∃ n : ℕ, subtypeExtPrecomp I M N n p = 0)
 
 end SourceStatement

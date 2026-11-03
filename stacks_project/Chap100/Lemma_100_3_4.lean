@@ -36,15 +36,5 @@ morphism of algebraic stacks representable by algebraic spaces. Let
 algebraic spaces, surjective, flat, and locally of finite presentation. Set
 `W = Z ×_Y X`. Then `f` has `P` if and only if the projection
 `TwoFibreProduct.fst g f : W ⟶ Z` has `P`. -/
-@[stacks 06TY]
-#check (AlgebraicGeometry.Groupoids.Hom.has_iff_of_weak_covering :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (P : MorphismProperty (AlgebraicSpace S))
-    [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget (AlgebraicSpace.fppfPrecoverage S)]
-    {f : X ⟶ Y} (hf : relativelyRepresentableByAlgebraicSpaces f)
-    (g : Z ⟶ Y) [Surjective g] [Flat g] [LocallyOfFinitePresentation g],
-    has P f ↔ has P (TwoFibreProduct.fst.{u + 1, u, u + 1, u} g f))
 
 end AlgebraicGeometry.Groupoids.Hom

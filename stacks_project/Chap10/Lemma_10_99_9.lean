@@ -21,14 +21,3 @@ to the associated graded pieces.
 
 @[expose] public section
 
-@[stacks 0AS8 "canonical tensor map"]
-#check @Ideal.AssociatedGraded.tensorToPiece
-
-@[stacks 0AS8 "canonical tensor map on pure tensors"]
-#check @Ideal.AssociatedGraded.tensorToPiece_tmul_mk
-
-@[stacks 0AS8 "(1)"]
-#check @Module.Flat.AssociatedGraded.modIdealSq_of_tensorToPiece_injective
-
-@[stacks 0AS8 "(2)"]
-#check @Module.Flat.AssociatedGraded.modIdealPowSucc_of_tensorToPiece_injective

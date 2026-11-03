@@ -46,26 +46,6 @@ abbrev finiteProjectiveTerms : ObjectProperty (ModuleCat R) :=
 
 namespace IsPseudoCoherent
 
-/-- Lemma 15.65.5 (1)--(3): pseudo-coherence, all `m`-bounds, and a bounded-above
-finite-projective model are equivalent. -/
-@[stacks 064U "pseudo-coherence TFAE"]
-theorem tfae (K : CochainComplex (ModuleCat R) ℤ) :
-    [K.IsPseudoCoherent,
-      ∀ m : ℤ, K.IsMPseudoCoherent m,
-      ∃ P : CochainComplex.Minus.TermsIn (finiteProjectiveTerms (R := R)),
-        ∃ α : (P : CochainComplex (ModuleCat R) ℤ) ⟶ K, QuasiIso α].TFAE := sorry
-
-/-- Lemma 15.65.5: a pseudo-coherent complex with no homology above `b` has a bounded-above
-finite-free model with the same upper bound. -/
-@[stacks 064U "bounded-above finite-free model with prescribed bound"]
-theorem exists_boundedAbove_finiteFree
-    {K : CochainComplex (ModuleCat R) ℤ} {b : ℤ}
-    (hK : K.IsPseudoCoherent)
-    (hvanish : ∀ i : ℤ, b < i → IsZero (K.homology i)) :
-    ∃ F : CochainComplex.Minus.TermsIn (finiteFreeTerms (R := R)),
-      (F : CochainComplex (ModuleCat R) ℤ).IsStrictlyLE b ∧
-        ∃ α : (F : CochainComplex (ModuleCat R) ℤ) ⟶ K, QuasiIso α := sorry
-
 end IsPseudoCoherent
 
 end CategoryTheory.CochainComplex

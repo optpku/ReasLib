@@ -37,37 +37,4 @@ variable (U : X.Opens) (V : S.Opens) (hU : U ≤ f ⁻¹ᵁ V)
 abbrev restrictedMap : U.toScheme ⟶ V.toScheme :=
   X.homOfLE hU ≫ f ∣_ V
 
-/-- The open immersions and `restrictedMap` form the canonical commutative square over `f`. -/
-theorem commSq :
-    CommSq
-      (X.ofRestrict U.isOpenEmbedding).toShHom
-      (restrictedMap f U V hU).toShHom
-      f.toShHom
-      (S.ofRestrict V.isOpenEmbedding).toShHom := sorry
-
-/-- The canonical comparison from the restriction of `Ω_{X/S}` to `Ω_{U/V}`. -/
-noncomputable abbrev comparison :
-    (RingedSpace.Hom.pullback (X.ofRestrict U.isOpenEmbedding).toShHom).obj
-        Ω[f.toShHom] ⟶
-      Ω[(restrictedMap f U V hU).toShHom] :=
-  RingedSpace.Hom.Differentials.comparison (commSq f U V hU)
-
-/-- The open-restriction comparison for relative differentials is an isomorphism. -/
-instance comparison_isIso : IsIso (comparison f U V hU) := sorry
-
-/-- The open-restriction comparison carries universal differentials to the corresponding
-restricted universal differentials. -/
-theorem comparison_spec :
-    RingedSpace.Hom.Differentials.IsComparison (comparison f U V hU) := sorry
-
-/-- A morphism compatible with universal differentials is the canonical open-restriction
-comparison. -/
-theorem eq_comparison
-    {τ :
-      (RingedSpace.Hom.pullback (X.ofRestrict U.isOpenEmbedding).toShHom).obj
-          Ω[f.toShHom] ⟶
-        Ω[(restrictedMap f U V hU).toShHom]}
-    (hτ : RingedSpace.Hom.Differentials.IsComparison τ) :
-    τ = comparison f U V hU := sorry
-
 end AlgebraicGeometry.Scheme.RelativeDifferentials.OpenSubset

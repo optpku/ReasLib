@@ -36,16 +36,6 @@ variable {X Y : FiberedCategoryOver.Groupoids C}
 abbrev toBasedFunctor (F : X ⟶ Y) : X.toBasedCategory ⥤ᵇ Y.toBasedCategory :=
   F.hom
 
-/-- The canonical cartesian based functor underlying a morphism of categories fibred in
-groupoids. Cartesian preservation is supplied by the groupoid-fibred target. -/
-def toCartesianBasedFunctor (F : X ⟶ Y) : CartesianBasedFunctor X.p Y.p :=
-  CartesianBasedFunctor.ofTargetInGroupoids (toBasedFunctor F)
-
-/-- Forgetting cartesian preservation recovers the underlying based functor. -/
-@[simp]
-theorem toCartesianBasedFunctor.toBasedFunctor (F : X ⟶ Y) :
-    (toCartesianBasedFunctor F).toBasedFunctor = toBasedFunctor F := rfl
-
 /-- The underlying functor between the total categories. -/
 abbrev toFunctor (F : X ⟶ Y) : X.total ⥤ Y.total :=
   toBasedFunctor F |>.toFunctor

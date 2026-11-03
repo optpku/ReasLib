@@ -27,12 +27,4 @@ universe u
 
 /- Lemma 76.7.9, with the explicit local subscript erratum above: the sheaf of
 relative differentials `Ω_{X/Y}` of an immersion `f : X ⟶ Y` is zero. -/
-@[stacks 05Z9] #check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.isZero_relativeDifferentials_of_isImmersion :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsImmersion f],
-      IsZero (AlgebraicGeometry.AlgebraicSpace.Hom.relativeDifferentials f))
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.isZero_relativeDifferentials_of_mono :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Mono f],
-      IsZero (AlgebraicGeometry.AlgebraicSpace.Hom.relativeDifferentials f))

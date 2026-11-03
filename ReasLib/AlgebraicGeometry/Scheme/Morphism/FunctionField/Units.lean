@@ -32,12 +32,4 @@ noncomputable def functionFieldUnitsMap {X Y : Scheme.{u}} (f : X ⟶ Y)
     Y.functionFieldˣ →* X.functionFieldˣ :=
   Units.map (f.functionFieldMap h_generic)
 
-/-- The underlying value of the induced map on function-field units is obtained by applying
-the function-field ring homomorphism. -/
-theorem functionFieldUnitsMap_apply {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y]
-    (h_generic : f (genericPoint X) = genericPoint Y) (g : Y.functionFieldˣ) :
-    (f.functionFieldUnitsMap h_generic g : X.functionField) =
-      f.functionFieldMap h_generic (g : Y.functionField) := sorry
-
 end AlgebraicGeometry.Scheme.Hom

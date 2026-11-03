@@ -28,13 +28,6 @@ variable [IsScalarTower R (R ⧸ I) M]
 
 namespace associatedPrimesOfModule.Quotient
 
-/-- Exact associated primes of a quotient-ring module, contracted to the base ring, are exactly
-its exact associated primes after restriction of scalars. -/
-@[stacks 05BY]
-theorem image_comap_eq :
-    Ideal.comap (Ideal.Quotient.mk I) '' associatedPrimesOfModule (R ⧸ I) M =
-      associatedPrimesOfModule R M := sorry
-
 end associatedPrimesOfModule.Quotient
 
 end
@@ -87,13 +80,5 @@ namespace associatedPrimes
 
 variable {R : Type u} [CommRing R] [IsNoetherianRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M]
-
-/-- If `p` is associated to `M` and `q` is minimal over `p ⊔ Ideal.span {x}`, then `q` is
-associated to `M / x ^ n M` for some positive `n`. -/
-@[stacks 0CN5]
-theorem exists_quotSMulTop_pow_of_mem_minimalPrimes_sup
-    (x : R) (p q : Ideal R) (hp : p ∈ associatedPrimes R M)
-    (hq : q ∈ (p ⊔ Ideal.span {x}).minimalPrimes) :
-    ∃ n : ℕ, 0 < n ∧ q ∈ associatedPrimes R (QuotSMulTop (x ^ n) M) := sorry
 
 end associatedPrimes

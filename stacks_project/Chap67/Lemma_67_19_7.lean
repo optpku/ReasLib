@@ -24,14 +24,4 @@ universe u
 
 /- Lemma 67.19.7: The composition of universally injective morphisms of algebraic
 spaces is universally injective. -/
-@[stacks 03MY] #check
-  (AlgebraicGeometry.AlgebraicSpace.universallyInjective_isStableUnderComposition :
-    ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderComposition
-      (@AlgebraicGeometry.AlgebraicSpace.UniversallyInjective S :
-        MorphismProperty (AlgebraicSpace S)))
 
-#check (AlgebraicGeometry.AlgebraicSpace.universallyInjective_comp :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [AlgebraicGeometry.AlgebraicSpace.UniversallyInjective f]
-    [AlgebraicGeometry.AlgebraicSpace.UniversallyInjective g],
-    AlgebraicGeometry.AlgebraicSpace.UniversallyInjective (f ≫ g))

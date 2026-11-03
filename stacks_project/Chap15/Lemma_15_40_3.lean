@@ -18,4 +18,4 @@ import StacksCheckRecall
 @[expose] public section
 
 /- Lemma 15.40.3 (07NP), recalled from the canonical adic-smoothness owner. -/
-@[stacks 07NP] #check @RingHom.flat_of_formallySmooth_for_maximalIdeal_adic
+

@@ -26,17 +26,4 @@ open Filter
 
 namespace IsNumericalPolynomial
 
-/-- A function whose unit forward difference is a numerical polynomial is itself a numerical
-polynomial. -/
-theorem of_fwdDiff_one {A : Type u} [AddCommGroup A] {f : ℤ → A}
-    (h : IsNumericalPolynomial (fwdDiff (1 : ℤ) f)) :
-    IsNumericalPolynomial f := sorry
-
-/-- Lemma 10.58.5 (Tag 00JZ): an eventual predecessor difference that is a numerical polynomial
-has a numerical-polynomial antiderivative. -/
-@[stacks 00JZ]
-theorem of_sub_pred {A : Type u} [AddCommGroup A] {f : ℤ → A}
-    (h : IsNumericalPolynomial (fun n ↦ f n - f (n - 1))) :
-    IsNumericalPolynomial f := sorry
-
 end IsNumericalPolynomial

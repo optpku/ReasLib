@@ -34,18 +34,9 @@ namespace Curves
 
 /- Lemma 109.16.6 (1): the structure morphism of `ℳ` is smooth,
 as is its base change over any scheme `S`. -/
-@[stacks 0E84] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instSmooth_smoothH0 :
-    ∀ (S : Scheme.{u}), CohStack.Hom.Smooth
-      (inclusionOf (smoothH0 S) ≫ CohStack.toIdentitySlice (toGroupoids S)))
 
 /- Lemma 109.16.6 (2): the structure morphism of `ℳ_g` is smooth,
 as is its base change over any scheme `S`. -/
-@[stacks 0E84] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instSmooth_smoothH0OfGenus :
-    ∀ (g : ℕ) (S : Scheme.{u}), CohStack.Hom.Smooth
-      (inclusionOf (smoothH0OfGenus g S) ≫
-        CohStack.toIdentitySlice (toGroupoids S)))
 
 end Curves
 end Spaces

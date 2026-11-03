@@ -44,25 +44,4 @@ def sheafPullbackSliceIso (P : Sheaf J A) :
     (presheafToSheaf (K.over (F.obj V)) A).mapIso e.symm ≪≫
     ((sheafPullbackConstruction.sheafPullbackIso (Over.post F) A (J.over V) (K.over (F.obj V))).app (P.over V)).symm
 
-/-- Inverse image on the slice retains the same constant coefficient object. -/
-def constantSheafPullbackSliceIso (E : A) :
-    ((Over.post F).sheafPullback A (J.over V) (K.over (F.obj V))).obj
-      ((constantSheaf (J.over V) A).obj E) ≅
-        (constantSheaf (K.over (F.obj V)) A).obj E := by
-  let ht : IsTerminal (Over.mk (𝟙 V)) := Over.mkIdTerminal
-  let ht' : IsTerminal ((Over.post F).obj (Over.mk (𝟙 V))) :=
-    IsTerminal.ofIso Over.mkIdTerminal (Over.isoMk (Iso.refl _) (by sorry))
-  exact (((constantSheafAdj (J.over V) A ht).comp
-      ((Over.post F).sheafAdjunctionContinuous A (J.over V) (K.over (F.obj V)))).leftAdjointUniq
-        (constantSheafAdj (K.over (F.obj V)) A ht')).app E
-
-/-- A supplied constant chart pulls back by the specified slice comparison. -/
-def pulledConstantChartIso (P : Sheaf J A) (E : A)
-    (e : P.over V ≅ (constantSheaf (J.over V) A).obj E) :
-    ((F.sheafPullback A J K).obj P).over (F.obj V) ≅
-      (constantSheaf (K.over (F.obj V)) A).obj E :=
-  sheafPullbackSliceIso F J K A V P ≪≫
-    ((Over.post F).sheafPullback A (J.over V) (K.over (F.obj V))).mapIso e ≪≫
-    constantSheafPullbackSliceIso F J K A V E
-
 end CategoryTheory.Functor

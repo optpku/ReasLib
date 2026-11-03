@@ -22,16 +22,10 @@ vertical transformations. The canonical full-subbicategory owner is
 
 namespace CategoryTheory
 
-@[stacks 02ZK]
-#check @StackOver.Groupoids
-
 -- Objects are read in the ambient `2`-category of groupoid-fibred categories.
-#check @StackOver.Groupoids.toGroupoids
 
 -- `1`-morphisms are the ambient morphisms over `C`.
-#check @StackOver.Groupoids.Hom.toGroupoidsMor
 
 -- `2`-morphisms are the ambient vertical transformations.
-#check @StackOver.Groupoids.Hom₂.toGroupoidsNatTrans
 
 end CategoryTheory

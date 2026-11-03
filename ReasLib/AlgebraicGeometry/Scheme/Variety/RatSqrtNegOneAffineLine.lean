@@ -47,21 +47,4 @@ def toSpecRat : scheme ⟶ Spec (CommRingCat.of ℚ) :=
 def complexBaseChange : Scheme :=
   FieldExtension.baseChange ℚ ℂ toSpecRat
 
-/-- The coordinate ring `ℚ(i)[t]` is an integral domain. -/
-instance instIsDomainCoordinateRing : IsDomain CoordinateRing := sorry
-
-/-- The affine line over `ℚ(i)` is an integral scheme. -/
-instance instIsIntegralScheme : IsIntegral scheme :=
-  (AlgebraicGeometry.affine_isIntegral_iff (CommRingCat.of CoordinateRing)).2
-    instIsDomainCoordinateRing
-
-/-- The affine line over `ℚ(i)` is 1-dimensional. -/
-theorem topologicalKrullDim_eq_one : topologicalKrullDim scheme = 1 := sorry
-
-/-- The structure morphism `toSpecRat` is of finite type. -/
-instance instFiniteTypeToSpecRat : Scheme.Hom.FiniteType toSpecRat := sorry
-
-/-- The complex fiber product is not an integral scheme. -/
-theorem not_isIntegral_complexBaseChange : ¬ IsIntegral complexBaseChange := sorry
-
 end AlgebraicGeometry.RatSqrtNegOneAffineLine

@@ -63,38 +63,8 @@ def toRat : sum →ₗ[ℤ] ℚ :=
 abbrev ker : Submodule ℤ sum :=
   LinearMap.ker toRat
 
-/-- Every `ℤ`-linear map from `ℚ` to the localization of `ℤ` at a natural prime is zero. -/
-theorem ratLinearMap_eq_zero (p : Nat.Primes) (f : ℚ →ₗ[ℤ] atPrime p) : f = 0 := sorry
-
 /-- The short complex `ker ⟶ sum ⟶ ℚ` with kernel inclusion and coproduct map. -/
 def shortComplex : ShortComplex (ModuleCat ℤ) :=
   ModuleCat.shortComplexOfCompEqZero ker.subtype toRat (LinearMap.comp_ker_subtype toRat)
-
-/-- The kernel sequence of the coproduct map from prime localizations to `ℚ` is short exact. -/
-theorem shortComplex_shortExact : shortComplex.ShortExact := sorry
-
-/-- The kernel sequence of the coproduct map from prime localizations to `ℚ` does not split. -/
-theorem shortComplex_not_splitting : ¬ Nonempty shortComplex.Splitting := sorry
-
-/-- The kernel sequence of the coproduct map to `ℚ` splits after localization at any prime
-ideal of `ℤ`. -/
-theorem shortComplex_splitting_atPrime (q : Ideal ℤ) [q.IsPrime] :
-    Nonempty ((shortComplex.map (ModuleCat.localizedModuleFunctor q.primeCompl)).Splitting) := sorry
-
-/-- The kernel sequence of the coproduct map to `ℚ` splits on a principal-open cover of
-`Spec ℤ`. -/
-theorem shortComplex_splitting_awayCover :
-    ∃ s : Set ℤ, Ideal.span s = ⊤ ∧
-      ∀ f : s, Nonempty
-        ((shortComplex.map (ModuleCat.localizedModuleFunctor (Submonoid.powers f.1))).Splitting) := sorry
-
-/-- There exists a commutative ring with a short exact module sequence that does not split
-globally but splits on a principal-open Zariski cover. -/
-theorem exists_nonsplit_zariskiLocallySplit :
-    ∃ (R : Type u) (_ : CommRing R) (S : ShortComplex (ModuleCat.{u} R)),
-      S.ShortExact ∧ ¬ Nonempty S.Splitting ∧
-        ∃ s : Set R, Ideal.span s = ⊤ ∧
-          ∀ f : s, Nonempty
-            ((S.map (ModuleCat.localizedModuleFunctor (Submonoid.powers f.1))).Splitting) := sorry
 
 end Int.PrimeDirectSum

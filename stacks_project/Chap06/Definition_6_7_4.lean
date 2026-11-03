@@ -30,8 +30,6 @@ constant presheaf. -/
 
 /- Definition 6.7.4 (2): the canonical constant sheaf is isomorphic to the source-facing
 sheaf of continuous, equivalently locally constant, maps into the discrete space on `A`. -/
-@[stacks 006W "constant sheaf identified with locally constant functions"]
-#check TopCat.Sheaf.Constant.toDiscrete_isIso X A
 
 /- Definition 6.7.4 (3): the source-facing model assigns to an open `U ⊆ X` the continuous
 maps from `U` to the discrete space on `A`. -/
@@ -46,7 +44,5 @@ maps. -/
 
 /- Definition 6.7.4 (5): restriction along an inclusion of opens is precomposition with the
 inclusion map. -/
-@[stacks 006W "restriction maps are restrictions of functions"]
-#check TopCat.Presheaf.Constant.discreteContinuous_restrict_apply (A := A) hUV
 
 end TopCat

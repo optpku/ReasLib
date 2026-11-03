@@ -21,5 +21,3 @@ commutators only with a family of algebra generators.  The reusable statement
 is the generator criterion for `LinearMap.IsDifferentialOperatorOfOrder`.
 -/
 
-@[stacks 0G35 "differential operators checked on generators"]
-#check @LinearMap.IsDifferentialOperatorOfOrder.of_generators

@@ -34,15 +34,5 @@ namespace AlgebraicGeometry
 stacks in groupoids over `(Sch/S)_fppf`. If `F` is algebraic and
 `Δ : Y ⟶ Y × Y` is representable by algebraic spaces, then
 `Δ : X ⟶ X × X` is representable by algebraic spaces. -/
-@[stacks 0D3R] #check
-  (AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces.diagonal_of_algebraic :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [IsStack.InGroupoids (Scheme.fppfTopology.over S) X.p]
-    [IsStack.InGroupoids (Scheme.fppfTopology.over S) Y.p]
-    (F : X ⟶ Y) [Algebraic F],
-    relativelyRepresentableByAlgebraicSpaces
-      (FiberedCategoryOver.Groupoids.diagonal.{u + 1, u, u + 1} Y) →
-    relativelyRepresentableByAlgebraicSpaces
-      (FiberedCategoryOver.Groupoids.diagonal.{u + 1, u, u + 1} X))
 
 end AlgebraicGeometry

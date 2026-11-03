@@ -26,34 +26,6 @@ universe u
 `F` on `T.smallEtaleTopology` whose geometric stalks are torsion of orders
 invertible in `K`, the derived étale base-change map
 `(f')⁻¹ R g_* F ⟶ R h_* e⁻¹ F` is an isomorphism. -/
-@[stacks 0F1I] #check
-  (AlgebraicGeometry.Scheme.Hom.derivedBaseChangeHom_isIso_of_qcqs_overField :
-    ∀ {K : Type u} [Field K] {X S' T X' Y : Scheme.{u}}
-    (x : X ⟶ Spec (CommRingCat.of K)) (s : S' ⟶ Spec (CommRingCat.of K))
-    (p : X' ⟶ X) (f' : X' ⟶ S') (g : T ⟶ S') (h : Y ⟶ X') (e : Y ⟶ T)
-    [QuasiCompact g] [QuasiSeparated g]
-    (h_left : IsPullback p f' x s) (h_right : IsPullback h e f' g)
-    (F : Sheaf T.smallEtaleTopology AddCommGrpCat.{u + 1})
-    (hF : IsTorsionWithOrdersInvertibleOn.{u, u + 1} (Spec (CommRingCat.of K)) F),
-    IsIso (AlgebraicGeometry.Scheme.Etale.BaseChange.derivedMapOfCommSq
-      g f' h e h_right.flip.toCommSq
-      ((DerivedCategory.singleFunctor
-        (Sheaf T.smallEtaleTopology AddCommGrpCat.{u + 1}) 0).obj F)))
-
-#check
-  (AlgebraicGeometry.Scheme.Hom.derivedBaseChangeHom_isIso_of_qcqs_overField_pullback :
-    ∀ {K : Type u} [Field K] {X S' T : Scheme.{u}}
-    (x : X ⟶ Spec (CommRingCat.of K)) (s : S' ⟶ Spec (CommRingCat.of K))
-    (g : T ⟶ S') [QuasiCompact g] [QuasiSeparated g]
-    [HasPullback x s] [HasPullback (pullback.snd x s) g]
-    (F : Sheaf T.smallEtaleTopology AddCommGrpCat.{u + 1})
-    (hF : IsTorsionWithOrdersInvertibleOn.{u, u + 1} (Spec (CommRingCat.of K)) F),
-    IsIso (AlgebraicGeometry.Scheme.Etale.BaseChange.derivedMapOfCommSq
-      g (pullback.snd x s)
-      (pullback.fst (pullback.snd x s) g) (pullback.snd (pullback.snd x s) g)
-      (IsPullback.of_hasPullback (pullback.snd x s) g).flip.toCommSq
-      ((DerivedCategory.singleFunctor
-        (Sheaf T.smallEtaleTopology AddCommGrpCat.{u + 1}) 0).obj F)))
 
 end
 

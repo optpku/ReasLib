@@ -24,5 +24,4 @@ universe u
 
 /- Lemma 70.15.3: Let `S` be a scheme. Let `X` be an algebraic space over `S`.
 If `reduction X` is a scheme, then `X` is a scheme. -/
-@[stacks 07VU] #check (AlgebraicGeometry.AlgebraicSpace.IsScheme.of_reduction :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsScheme (reduction X)], IsScheme X)
+

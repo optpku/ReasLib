@@ -32,23 +32,3 @@ open CategoryTheory Limits AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.restrictEtale :
-  ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsImmersion i]
-    {U : Over S} (φ : ofOver U ⟶ X) [Etale φ],
-    (Modules.pullback (Hom.Conormal.toZ i φ)).obj (Hom.conormalSheaf i) ≅
-      Hom.conormalSheaf (Hom.Conormal.ι i φ))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.coborderHom_range_subset :
-  ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsImmersion i]
-    {U : Over S} (φ : ofOver U ⟶ X) [Etale φ],
-    Set.range (Points.map ((IsImmersion.coborderRange (Hom.Conormal.ι i φ)).ι ≫ φ)) ⊆
-      Set.range (Points.map (IsImmersion.coborderRange i).ι))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.chartCoborderHom_range_subset :
-  ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsImmersion i]
-    {U : Over S} (φ : ofOver U ⟶ X) [Etale φ]
-    {V : Over S} (ψ : ofOver V ⟶ X) [Etale ψ] (f : ofOver U ⟶ ofOver V)
-    (hf : f ≫ ψ = φ),
-    Set.range (Points.map ((IsImmersion.coborderRange (Hom.Conormal.ι i φ)).ι ≫ f)) ⊆
-      Set.range (Points.map (IsImmersion.coborderRange (Hom.Conormal.ι i ψ)).ι))
-

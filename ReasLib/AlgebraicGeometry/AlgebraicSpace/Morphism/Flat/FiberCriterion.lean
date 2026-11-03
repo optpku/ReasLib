@@ -26,24 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- For a triangle of locally Noetherian algebraic spaces over a scheme, flatness of the
-composite and of every induced fibre morphism imply flatness of the first morphism. -/
-@[stacks 0APS]
-theorem Flat.of_fiberFlatOver_of_isLocallyNoetherian {S : Scheme.{u}}
-    {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (h : Y ⟶ Z)
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsLocallyNoetherian Z]
-    [Flat (f ≫ h)] (h_fiber : ∀ z : Points Z, fiberFlatOver f h z) : Flat f :=
-  sorry
-
-/-- For a triangle of locally Noetherian algebraic spaces over a scheme, if the composite
-and every induced fibre morphism are flat and the first morphism is surjective, then the
-second morphism is flat. -/
-@[stacks 0APS]
-theorem Flat.base_of_fiberFlatOver_of_surjective_of_isLocallyNoetherian
-    {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (h : Y ⟶ Z)
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsLocallyNoetherian Z]
-    [Flat (f ≫ h)] [Surjective f]
-    (h_fiber : ∀ z : Points Z, fiberFlatOver f h z) : Flat h :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

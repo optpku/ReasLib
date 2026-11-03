@@ -14,7 +14,4 @@ import StacksCheckRecall
 universe u
 
 /- Lemma 28.15.2: a normal scheme is geometrically unibranch. -/
-@[stacks 0BQ3] #check
-  (AlgebraicGeometry.Scheme.isGeometricallyUnibranch_of_isNormal :
-    ∀ {X : AlgebraicGeometry.Scheme.{u}},
-      X.isNormal → X.isGeometricallyUnibranch)
+

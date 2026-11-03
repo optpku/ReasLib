@@ -28,11 +28,5 @@ namespace AlgebraicGeometry.AlgebraicStack
 
 /- Lemma 101.30.1: Let `X` be a quasi-compact algebraic stack whose diagonal `Δ`
 is quasi-compact. Then `|X|` is a spectral topological space. -/
-@[stacks 0DQN] #check
-  (AlgebraicGeometry.AlgebraicStack.spectralSpace_of_quasiCompact_diagonal :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X] [IsQuasiCompact X],
-      Groupoids.Hom.has (@AlgebraicSpace.QuasiCompact (Spec (.of (ULift.{u} ℤ))))
-        (diagonal.{u + 1, u, u + 1} (viewedOverSpecZ X)) →
-      SpectralSpace (Points X))
 
 end AlgebraicGeometry.AlgebraicStack

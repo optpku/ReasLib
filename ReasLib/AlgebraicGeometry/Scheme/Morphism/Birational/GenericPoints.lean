@@ -43,13 +43,6 @@ def mapGenericPoint {X Y : Scheme.{u}} {f : X ⟶ Y} (hf : IsBirational f)
     (η : genericPoints X) : genericPoints Y :=
   ⟨f η.1, hf.bijOn_genericPoints.mapsTo η.2⟩
 
-/-- The underlying point of the induced map on generic points is obtained by
-applying the original morphism. -/
-@[simp]
-theorem coe_mapGenericPoint {X Y : Scheme.{u}} {f : X ⟶ Y} (hf : IsBirational f)
-    (η : genericPoints X) :
-    (hf.mapGenericPoint η : Y) = f η.1 := sorry
-
 /-- The stalk map of a birational morphism at a bundled generic point is an
 isomorphism. -/
 instance instIsIsoStalkMapAtGenericPoint {X Y : Scheme.{u}} {f : X ⟶ Y}
@@ -57,30 +50,6 @@ instance instIsIsoStalkMapAtGenericPoint {X Y : Scheme.{u}} {f : X ⟶ Y}
   hf.isIso_stalkMap η.2
 
 end IsBirational
-
-/-- The identity morphism of a scheme is birational. -/
-instance instIsBirationalIdentity (X : Scheme.{u}) : IsBirational (𝟙 X) := sorry
-
-/-- The composite of birational scheme morphisms is birational. -/
-instance instIsBirationalComp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [IsBirational f] [IsBirational g] : IsBirational (f ≫ g) := sorry
-
-/-- A scheme morphism is birational exactly when it bijects generic points and
-induces an isomorphism on the stalk at every source generic point. -/
-theorem isBirational_iff {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    IsBirational f ↔
-      Set.BijOn f.base (genericPoints X) (genericPoints Y) ∧
-        ∀ {η : X}, η ∈ genericPoints X → IsIso (f.stalkMap η) := sorry
-
-/-- For schemes with finitely many irreducible components, a morphism is
-birational exactly when it bijects their generic points and induces an
-isomorphism on the stalk at every source generic point. -/
-theorem isBirational_iff_of_finiteIrreducibleComponents
-    {X Y : Scheme.{u}} [Finite (irreducibleComponents X)]
-    [Finite (irreducibleComponents Y)] (f : X ⟶ Y) :
-    IsBirational f ↔
-      Set.BijOn f.base X⁰ Y⁰ ∧
-        ∀ {η : X}, η ∈ X⁰ → IsIso (f.stalkMap η) := sorry
 
 end
 

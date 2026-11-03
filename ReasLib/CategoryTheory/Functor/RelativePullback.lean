@@ -32,9 +32,4 @@ def IsRelativePullback (u : C ⥤ D) {Z U : C} {W V : D}
     ∀ (T : C) (a : T ⟶ U) (b : u.obj T ⟶ W), u.map a ≫ g = b ≫ f →
       ∃! l : T ⟶ Z, l ≫ p = a ∧ u.map l ≫ q = b
 
-/-- Relative pullbacks along the identity functor are ordinary pullback squares. -/
-theorem isRelativePullback_id_iff {Z U W V : C}
-    (p : Z ⟶ U) (q : Z ⟶ W) (g : U ⟶ V) (f : W ⟶ V) :
-    (𝟭 C).IsRelativePullback p q g f ↔ IsPullback p q g f := sorry
-
 end CategoryTheory.Functor

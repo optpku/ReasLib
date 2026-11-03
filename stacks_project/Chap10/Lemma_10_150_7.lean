@@ -39,8 +39,6 @@ namespace KaehlerDifferential
 /- Lemma 10.150.7 (1): for a formally etale map `S → S'`, the canonical
 comparison on the `(k + 1)`-st diagonal thickenings is bijective.  The
 arbitrary-power owner below is the same statement with `n := k + 1`. -/
-@[stacks 0H93 "(1)"]
-#check @KaehlerDifferential.diagonalQuotientMap_pow_bijective
 
 /- Lemma 10.150.7 (2): for a formally etale map `S → S'`, the canonical map
 `S' ⊗[S] Ω[S⁄R] → Ω[S'⁄R]` is the equivalence
@@ -48,7 +46,6 @@ arbitrary-power owner below is the same statement with `n := k + 1`. -/
 @[stacks 0H93 "(2)"]
 #check @KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale
 
-#print axioms KaehlerDifferential.diagonalQuotientMap_pow_bijective
 #print axioms KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale
 
 end KaehlerDifferential

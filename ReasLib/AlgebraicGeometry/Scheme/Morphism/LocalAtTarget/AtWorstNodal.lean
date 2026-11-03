@@ -16,11 +16,4 @@ universe u
 
 namespace AlgebraicGeometry.AtWorstNodal
 
-/-- At-worst-nodality of relative dimension one is local on the target for fpqc coverings. -/
-instance isLocalAtTargetFpqc :
-    CategoryTheory.MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.AtWorstNodal :
-        CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.AtWorstNodal

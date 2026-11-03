@@ -25,19 +25,6 @@ def LocallyNoetherianFibers : MorphismProperty Scheme.{u} :=
 
 namespace LocallyNoetherianFibers
 
-/-- A scheme morphism has locally Noetherian fibres exactly when each of its
-scheme-theoretic fibres is locally Noetherian. -/
-theorem iff {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    LocallyNoetherianFibers f ↔ ∀ y : Y, IsLocallyNoetherian (f.fiber y) := sorry
-
-/-- Having locally Noetherian fibres is local at the source for the fppf precoverage. -/
-instance isLocalAtSourceFppf :
-    LocallyNoetherianFibers.IsLocalAtSource Scheme.fppfPrecoverage := sorry
-
-/-- Having locally Noetherian fibres is local at the target for the fppf precoverage. -/
-instance isLocalAtTargetFppf :
-    LocallyNoetherianFibers.IsLocalAtTarget Scheme.fppfPrecoverage := sorry
-
 end LocallyNoetherianFibers
 
 end AlgebraicGeometry

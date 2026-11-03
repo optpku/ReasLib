@@ -33,28 +33,4 @@ namespace DifferentialGradedModule.Homotopy
 variable {R : Type u} [CommRing R]
 variable (A : CochainDGAlgebra.{u, x} R)
 
-/-- Lemma 22.5.4 (1) (09JR): the homotopy category of right DG `A`-modules has
-arbitrary coproducts. -/
-@[stacks 09JR "coproducts in the homotopy category of differential graded modules"]
-instance hasCoproducts :
-    HasCoproducts.{v} (K R (DifferentialGradedModule.{u, max v w} A)) := sorry
-
-/-- Lemma 22.5.4 (2) (09JR): the homotopy category of right DG `A`-modules has
-arbitrary products. -/
-@[stacks 09JR "products in the homotopy category of differential graded modules"]
-instance hasProducts :
-    HasProducts.{v} (K R (DifferentialGradedModule.{u, max v w} A)) := sorry
-
-/-- Passage from right DG `A`-modules to their homotopy category preserves coproducts. -/
-@[stacks 09JR "passage to the homotopy category preserves coproducts"]
-instance toKPreservesCoproducts (ι : Type v) :
-    PreservesColimitsOfShape (Discrete ι)
-      (DifferentialGradedModule.toK.{u, max v w} A) := sorry
-
-/-- Passage from right DG `A`-modules to their homotopy category preserves products. -/
-@[stacks 09JR "passage to the homotopy category preserves products"]
-instance toKPreservesProducts (ι : Type v) :
-    PreservesLimitsOfShape (Discrete ι)
-      (DifferentialGradedModule.toK.{u, max v w} A) := sorry
-
 end DifferentialGradedModule.Homotopy

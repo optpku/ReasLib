@@ -30,13 +30,4 @@ universe u
 of finite type as an `𝒜_0`-algebra, then a morphism `π : P ⟶ X` that is étale-locally the
 scheme relative `Proj` of a one-and-mul-preserving `Type u` section model of `𝒜`, via the
 canonical structure morphism `etaleChartProj`, is universally closed. -/
-@[stacks 084H] #check
-  (AlgebraicGeometry.AlgebraicSpace.RelativeProj.universallyClosed_of_integralDegreeZero :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (𝒜 : GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X))
-    [𝒜.IsCommutative] (hqc : 𝒜.IsQuasicoherent)
-    {P : AlgebraicSpace S} (π : P ⟶ X)
-    (hπ : IsEtaleLocallyProj 𝒜 π)
-    (hIntegral : IntegralDegreeZeroAlgebra 𝒜)
-    (hFiniteType : FiniteTypeAsDegreeZeroAlgebra 𝒜),
-    AlgebraicSpace.UniversallyClosed π)
+

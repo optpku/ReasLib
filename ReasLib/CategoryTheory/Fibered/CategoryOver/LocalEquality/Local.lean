@@ -30,13 +30,6 @@ variable {C : Type u} [Category.{v} C]
 
 namespace FiberedCategoryOver.LocalEquality.QuotientTotal
 
-/-- The canonical morphism to the local-equality quotient is locally essentially surjective on
-objects because the quotient does not introduce new total-category objects. -/
-theorem toFiberedCategory.locallyEssentiallySurjective
-    (J : GrothendieckTopology C) (X : FiberedCategoryOver.{u, v, w, vS} C) :
-    FiberedCategoryOver.Hom.LocallyEssentiallySurjective J
-      (toFiberedCategory J X) := sorry
-
 end FiberedCategoryOver.LocalEquality.QuotientTotal
 
 end CategoryTheory

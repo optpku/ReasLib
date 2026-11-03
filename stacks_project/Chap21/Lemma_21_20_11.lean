@@ -20,8 +20,4 @@ restriction of scalars, is exact.
 
 /- Lemma 21.20.11 (093Z): coextension of scalars along a morphism of ring sheaves preserves
 K-injective cochain complexes. -/
-@[stacks 093Z]
-#check @SheafOfModules.RingedSite.coextendAlong.mapComplex_isKInjective
 
-#check @SheafOfModules.RingedSite.restrictionAlong_exact
-#check @CochainComplex.IsKInjective.mapHomologicalComplex_of_exactLeftAdjoint

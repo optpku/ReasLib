@@ -80,23 +80,4 @@ abbrev ofHom {V W : Type v} [AddCommGroup V] [Module R V] [Module.Finite R V]
     [Module.IsTorsionFree R W] (f : V →ₗ[R] W) : of R V ⟶ of R W :=
   ObjectProperty.homMk (ModuleCat.ofHom f)
 
-variable (R) in
-/-- The zero module is finitely generated and torsion-free. -/
-instance instContainsZero [IsDomain R] :
-    (ModuleCat.isFGTorsionFree.{v} R).ContainsZero :=
-  sorry
-
-variable (R) in
-/-- Finite products of finitely generated torsion-free modules remain finitely generated and
-torsion-free. -/
-instance instIsClosedUnderFiniteProducts [IsDomain R] :
-    (ModuleCat.isFGTorsionFree.{v} R).IsClosedUnderFiniteProducts :=
-  sorry
-
-variable (R) in
-/-- Over a domain, the category of finitely generated torsion-free modules has finite biproducts. -/
-instance instHasFiniteBiproducts [IsDomain R] :
-    HasFiniteBiproducts (FGTorsionFreeModuleCat.{v} R) :=
-  HasFiniteBiproducts.of_hasFiniteProducts
-
 end FGTorsionFreeModuleCat

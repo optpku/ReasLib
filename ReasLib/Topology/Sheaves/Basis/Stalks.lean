@@ -69,13 +69,7 @@ families. `Set.BijOn` expresses that identification directly, without introducin
 wrapper or a duplicate `Function.Bijective` theorem. The topological-basis hypothesis is retained
 precisely at this theorem, where it supplies common refinements and basis covers for gluing.
 -/
-/-- For a sheaf of sets `F` on a topological basis `B` and `U ∈ B`, taking germs
-identifies sections on `U` with the families of stalk elements that are locally represented by a
-section on some basis neighborhood inside `U` at every point. -/
-theorem sections_bijOn_locallyRepresentableFamilies
-    (F : BasisSheaf.{u, max u v} B) (hB : Opens.IsBasis B) (U : BasisOpen B) :
-    Set.BijOn (F.sectionToStalkFamily U) Set.univ
-      { t : ∀ x : U.1, F.stalk x.1 | F.IsLocallyRepresentable U t } := sorry
+
 /- Proof strategy: prove injectivity by representing equality of two colimit germs on a common
 basis neighborhood, using `Types.FilteredColimit.colimit_eq_iff` after showing the opposite basis-
 neighborhood category is filtered from `hB`; the basis-sheaf uniqueness axiom then identifies the

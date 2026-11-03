@@ -21,9 +21,4 @@ variable {S : Scheme.{u}}
 The projection from torsors under an fppf sheaf of groups is a stack in groupoids,
 with essentially small fibers permitting replacement by a small model.
 -/
-@[stacks 04UK] #check (AlgebraicGeometry.SheafTorsors.isStackWithSmallFibers :
-  ∀ (𝒢 : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u}),
-    IsStack.InGroupoids (Scheme.fppfTopology.over S)
-      (AlgebraicGeometry.SheafTorsors.forget 𝒢) ∧
-    ∀ U : Over S, ObjectProperty.EssentiallySmall.{u}
-      (⊤ : ObjectProperty ((AlgebraicGeometry.SheafTorsors.forget 𝒢).Fiber U)))
+

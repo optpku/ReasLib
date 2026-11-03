@@ -19,14 +19,4 @@ universe u
 
 namespace CategoryTheory.DerivedCategory.IsNormalizedDualizingComplex
 
-/-- Any two normalized dualizing complexes over a Noetherian local ring are isomorphic. -/
-theorem nonempty_iso
-    {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    [MonoidalCategory (DerivedCategory (ModuleCat.{u} A))]
-    (H : MonoidalClosed (DerivedCategory (ModuleCat.{u} A)))
-    {ω ω' : DerivedCategory (ModuleCat.{u} A)}
-    (hω : ω.IsNormalizedDualizingComplex H)
-    (hω' : ω'.IsNormalizedDualizingComplex H) :
-    Nonempty (ω ≅ ω') := sorry
-
 end CategoryTheory.DerivedCategory.IsNormalizedDualizingComplex

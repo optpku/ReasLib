@@ -25,7 +25,3 @@ open CategoryTheory CategoryTheory.Limits
 
 universe u
 
-#check (AlgebraicGeometry.Polarized.toFpFlatProper :
-  AlgebraicGeometry.Polarized.Obj.{u} ⥤
-    AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProperGroupoids
-      (⊤_ AlgebraicGeometry.Scheme.{u}))

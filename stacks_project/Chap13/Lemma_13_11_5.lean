@@ -22,13 +22,6 @@ recall surface.
 namespace CochainComplex
 
 @[stacks 05RV]
-#check @Truncation.GE.exists_of_eventually_isZero
-@[stacks 05RV]
-#check @Truncation.LE.exists_of_eventually_isZero
-@[stacks 05RV]
-#check @Truncation.Bounded.exists_of_eventually_isZero
-
-@[stacks 05RV]
 #check @Truncation.Bounded.IsReplacement
 
 end CochainComplex

@@ -20,6 +20,3 @@ theorem.  The recall retains the source Noetherian, local, and local-homomorphis
 
 @[expose] public section
 
-@[stacks 07PL "Lemma 15.49.1"]
-#check @RingHom.exists_derivationExtension_of_completeLocal
-#check @RingHom.exists_derivationExtension

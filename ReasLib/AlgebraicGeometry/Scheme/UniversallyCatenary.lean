@@ -25,27 +25,6 @@ class UniversallyCatenary (S : Scheme.{u}) : Prop extends IsLocallyNoetherian S 
   catenarySpace_of_locallyOfFiniteType {X : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] :
     CatenarySpace X
 
-/-- A scheme is universally catenary exactly when it is locally Noetherian and every scheme
-locally of finite type over it is catenary. -/
-theorem universallyCatenary_iff (S : Scheme.{u}) :
-    UniversallyCatenary S ↔ IsLocallyNoetherian S ∧
-      ∀ {X : Scheme.{u}} (f : X ⟶ S), LocallyOfFiniteType f → CatenarySpace X := sorry
-
-/-- A scheme locally of finite type over a universally catenary scheme is universally
-catenary. -/
-theorem universallyCatenary_of_locallyOfFiniteType {S X : Scheme.{u}} (f : X ⟶ S)
-    [UniversallyCatenary S] [LocallyOfFiniteType f] : UniversallyCatenary X := sorry
-
-/-- Every open subscheme of a universally catenary scheme is universally catenary. -/
-instance instUniversallyCatenaryToScheme {S : Scheme.{u}} [UniversallyCatenary S]
-    (U : S.Opens) : UniversallyCatenary U.toScheme := by
-  simpa using universallyCatenary_of_locallyOfFiniteType U.ι
-
-/-- Universal catenarity restricts to every open subscheme. -/
-theorem UniversallyCatenary.toScheme {S : Scheme.{u}} [hS : UniversallyCatenary S]
-    (U : S.Opens) : UniversallyCatenary U.toScheme :=
-  inferInstance
-
 /-- The underlying topological space of a universally catenary scheme is catenary. -/
 instance instCatenarySpaceOfUniversallyCatenary (S : Scheme.{u}) [h : UniversallyCatenary S] :
     CatenarySpace S :=

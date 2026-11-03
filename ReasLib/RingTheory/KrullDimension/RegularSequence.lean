@@ -28,11 +28,4 @@ namespace RingTheory.Sequence.IsRegular
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 
-/-- The quotient by any prefix of a regular sequence has the expected Krull
-dimension drop. -/
-@[stacks 02JN "regular-sequence prefix dimension"]
-theorem ringKrullDim_quotient_take_add_eq
-    {xs : List R} (hreg : IsRegular R xs) {i : ℕ} (hi : i ≤ xs.length) :
-    ringKrullDim (R ⧸ Ideal.ofList (xs.take i)) + i = ringKrullDim R := sorry
-
 end RingTheory.Sequence.IsRegular

@@ -26,16 +26,4 @@ universe u
 
 namespace MvPolynomial
 
-/-- Every nonempty open subset of the spectrum of a finite-variable polynomial ring over a
-field contains a closed point whose residue field is finite-dimensional and separable over
-the coefficient field. -/
-theorem exists_closedPoint_mem_open_finiteSeparableResidueField
-    {k : Type u} [Field k]
-    (d : ℕ)
-    (W : TopologicalSpace.Opens (PrimeSpectrum (MvPolynomial (Fin d) k)))
-    (hW : W ≠ ⊥) :
-    ∃ (w : W) (_ : w.1 ∈ closedPoints (PrimeSpectrum (MvPolynomial (Fin d) k))),
-      FiniteDimensional k w.1.asIdeal.ResidueField ∧
-        Algebra.IsSeparable k w.1.asIdeal.ResidueField := sorry
-
 end MvPolynomial

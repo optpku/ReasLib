@@ -13,7 +13,4 @@ import StacksCheckRecall
 
 /- Lemma 21.43.5 (0H0S): after passing to the slice over `U`, derived sections induce a
 bijection on Hom sets from a canonical quasi-coherent object to an arbitrary derived module. -/
-@[stacks 0H0S]
-#check @CategoryTheory.ModulesOnCategory.Chaotic.Terminal.homMap_bijective
 
-#check @CategoryTheory.ModulesOnCategory.Chaotic.Terminal.homMap

@@ -22,5 +22,4 @@ The finitely-presented-module criterion is owned by
 
 /- Lemma 15.59.9 (0E8F): tensor-acyclicity against finitely presented modules detects
 K-flatness. -/
-@[stacks 0E8F "detecting K-flatness on finitely presented modules"]
-#check @CochainComplex.isKFlat_of_tensor_finitelyPresented_acyclic
+

@@ -45,16 +45,6 @@ noncomputable def pullbackSndComponentsEquiv_of
     irreducibleComponents ((pullback f g : Scheme.{u})) ≃ irreducibleComponents Y :=
   @pullbackSndComponentsEquiv k _ X Y f g h
 
-/-- The pullback component equivalence is the canonical equivalence induced by the second
-projection. -/
-@[stacks 038F]
-theorem pullbackSndComponentsEquiv_def
-    {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) (g : Y ⟶ Spec (CommRingCat.of k))
-    [GeometricallyIrreducible f] :
-    pullbackSndComponentsEquiv f g =
-      (pullback.snd f g).irreducibleComponentsEquiv (pullback.snd f g).isOpenMap := sorry
-
 /-- The first projection of a pullback along a geometrically irreducible morphism induces an
 equivalence on irreducible components. -/
 noncomputable def pullbackFstComponentsEquiv
@@ -72,15 +62,6 @@ noncomputable def pullbackFstComponentsEquiv_of
     (h : GeometricallyIrreducible g) :
     irreducibleComponents ((pullback f g : Scheme.{u})) ≃ irreducibleComponents X :=
   @pullbackFstComponentsEquiv k _ X Y f g h
-
-/-- The first-projection pullback component equivalence is induced by the canonical first
-projection. -/
-theorem pullbackFstComponentsEquiv_def
-    {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) (g : Y ⟶ Spec (CommRingCat.of k))
-    [GeometricallyIrreducible g] :
-    pullbackFstComponentsEquiv f g =
-      (pullback.fst f g).irreducibleComponentsEquiv (pullback.fst f g).isOpenMap := sorry
 
 end GeometricallyIrreducible
 

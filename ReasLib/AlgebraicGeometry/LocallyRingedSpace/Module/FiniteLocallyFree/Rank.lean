@@ -23,11 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.LocallyRingedSpace.Modules
 
-/-- Pullback along a morphism of locally ringed spaces preserves finite local freeness of rank one. -/
-instance pullback_isFiniteLocallyFreeOfRank_one
-    {X Y : LocallyRingedSpace.{u}} (f : X ⟶ Y) (L : Y.Modules)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u} 1 L] :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u} 1
-      ((RingedSpace.Hom.pullback f.toShHom).obj L) := sorry
-
 end AlgebraicGeometry.LocallyRingedSpace.Modules

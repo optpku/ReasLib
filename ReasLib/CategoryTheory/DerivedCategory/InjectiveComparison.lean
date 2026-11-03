@@ -39,36 +39,7 @@ def toDerived : HomotopyCategory.Plus.Injective 𝒜 ⥤ DerivedCategory.Plus �
 
 namespace toDerived
 
-/-- The canonical comparison from bounded-below injective homotopy objects commutes
-with shifts through the shift comparisons of the inclusion and localization. -/
-instance commShift : (Injective.toDerived 𝒜).CommShift ℤ :=
-  Functor.CommShift.comp (Injective.ι 𝒜) DerivedCategory.Plus.Qh
-
-/-- The canonical comparison from bounded-below injective homotopy objects to the
-bounded-below derived category preserves distinguished triangles. -/
-instance isTriangulated : (Injective.toDerived 𝒜).IsTriangulated := sorry
-
-/-- Morphisms between bounded-below injective homotopy objects are detected
-bijectively after passage to the bounded-below derived category. -/
-@[stacks 013V]
-theorem map_bijective (X Y : HomotopyCategory.Plus.Injective 𝒜) :
-    Function.Bijective ((Injective.toDerived 𝒜).map : (X ⟶ Y) → _) := sorry
-
-/-- The canonical functor from bounded-below injective homotopy objects is full. -/
-@[stacks 013V]
-instance full : (Injective.toDerived 𝒜).Full := sorry
-
-/-- The canonical functor from bounded-below injective homotopy objects is faithful. -/
-@[stacks 013V]
-instance faithful : (Injective.toDerived 𝒜).Faithful := sorry
-
 variable {𝒜}
-
-/-- If an abelian category has enough injectives, bounded-below injective homotopy
-objects compute its bounded-below derived category. -/
-@[stacks 013V]
-instance isEquivalence [EnoughInjectives 𝒜] :
-    Functor.IsEquivalence (Injective.toDerived 𝒜) := sorry
 
 end toDerived
 

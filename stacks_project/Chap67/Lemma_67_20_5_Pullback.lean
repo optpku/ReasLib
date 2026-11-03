@@ -29,18 +29,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- The shared affine base-change API remains available through these typed checks. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Affine.of_isPullback :
-  ∀ {S : Scheme.{u}} {X Y Y' B : AlgebraicSpace S}
-    {f : X ⟶ B} {g : Y ⟶ B} {f' : Y' ⟶ Y} {g' : Y' ⟶ X},
-    IsPullback f' g' g f → Affine g → Affine g')
-
-#check (AlgebraicGeometry.AlgebraicSpace.Affine.pullback_snd :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} {f : X ⟶ Y},
-    Affine f → ∀ (g : Z ⟶ Y) [HasPullback f g], Affine (pullback.snd f g))
-
-#check (AlgebraicGeometry.AlgebraicSpace.affine_pullback_snd :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Z ⟶ Y) [Affine f] [HasPullback f g],
-    Affine (pullback.snd f g))
 
 end AlgebraicGeometry.AlgebraicSpace

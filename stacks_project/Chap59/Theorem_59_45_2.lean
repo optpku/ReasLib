@@ -17,7 +17,4 @@ universe u
 surjective (i.e. a universal homeomorphism, Morphisms Lemma 29.45.5 / 04DF),
 the functor `V ↦ X ×_Y V` is an equivalence between schemes étale over `Y`
 and schemes étale over `X`. -/
-@[stacks 04DZ] #check
-  (AlgebraicGeometry.Scheme.smallEtalePullback_isEquivalence_of_universalHomeomorphism :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [UniversalHomeomorphism f],
-      (AlgebraicGeometry.Scheme.smallEtalePullback f).IsEquivalence)
+

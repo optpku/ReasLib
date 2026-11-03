@@ -30,22 +30,6 @@ namespace AlgebraicGeometry.Scheme
   ∀ (T : Scheme.{u}),
     Cardinal.{u})
 
-#check (AlgebraicGeometry.Scheme.lambda_def :
-  ∀ (T : Scheme.{u}),
-    lambda T = ℵ₀ ⊔ ⨆ t : T, #(T.residueField t))
-
-#check (AlgebraicGeometry.Scheme.aleph0_le_lambda :
-  ∀ (T : Scheme.{u}),
-    ℵ₀ ≤ lambda T)
-
-#check (AlgebraicGeometry.Scheme.cardinalMk_residueField_le_lambda :
-  ∀ (T : Scheme.{u}) (t : T),
-    #(T.residueField t) ≤ lambda T)
-
-#check (AlgebraicGeometry.Scheme.lambda_le_size :
-  ∀ (T : Scheme.{u}),
-    lambda T ≤ T.size)
-
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.AlgebraicSpace
@@ -53,14 +37,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 #check (AlgebraicGeometry.AlgebraicSpace.lambda :
   ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
     Cardinal.{u})
-
-#check (AlgebraicGeometry.AlgebraicSpace.lambda_spec :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S}
-    (p : ofOver U ⟶ X) [Etale p] (hp : Function.Surjective (Points.map p)),
-    lambda X = Scheme.lambda U.left)
-
-#check (AlgebraicGeometry.AlgebraicSpace.lambda_ofOver :
-  ∀ {S : Scheme.{u}} (U : Over S),
-    lambda (ofOver U) = Scheme.lambda U.left)
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -33,13 +33,5 @@ def basicOpen (G : I.FiniteGeneratingFamily) (i : G.Index) :
     (Spec (.of A)).Opens :=
   PrimeSpectrum.basicOpen (G.generator i)
 
-/-- Each basic open from a finite generating family lies in `Spec A ∖ V(I)`. -/
-theorem basicOpen_le_idealComplementOpens (G : I.FiniteGeneratingFamily) (i : G.Index) :
-    G.basicOpen i ≤ AlgebraicGeometry.Scheme.Modules.idealComplementOpens I := sorry
-
-/-- The basic opens attached to a finite generating family cover `Spec A ∖ V(I)`. -/
-theorem idealComplementOpens_le_iSup_basicOpen (G : I.FiniteGeneratingFamily) :
-    AlgebraicGeometry.Scheme.Modules.idealComplementOpens I ≤ iSup G.basicOpen := sorry
-
 end Ideal.FiniteGeneratingFamily
 

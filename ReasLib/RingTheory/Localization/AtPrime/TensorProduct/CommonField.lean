@@ -89,23 +89,6 @@ structure Model where
 
 namespace Model
 
-/-- The four base-residue coherence conditions defining a common-field model. -/
-@[stacks 0GIP "specification of a common-field residue model"]
-theorem spec
-    (model : Model
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh) (K := K)) :
-    model.left.residueMap.comp (ResidueField.sourceLeft (pA := pA) (pB := pB)) =
-        model.source.residueMap ∧
-      model.right.residueMap.comp
-          (ResidueField.sourceRight (pA := pA) (pB := pB) (pC := pC) (pD := pD)) =
-        model.source.residueMap ∧
-        model.target.residueMap.comp (ResidueField.leftTarget (pB := pB) (pD := pD)) =
-          model.left.residueMap ∧
-          model.target.residueMap.comp
-              (ResidueField.rightTarget (pC := pC) (pD := pD)) =
-            model.right.residueMap := sorry
-
 /-- A prescribed tensor-prime residue square is induced by a common-field
 model when each boundary map commutes with the corresponding realization map
 into the common field. -/
@@ -121,33 +104,6 @@ noncomputable def induces
     model.right.residueLift.comp square.sourceRight = model.source.residueLift ∧
       model.target.residueLift.comp square.leftTarget = model.left.residueLift ∧
         model.target.residueLift.comp square.rightTarget = model.right.residueLift
-
-/-- Unfold the four realization equations in `Model.induces`. -/
-@[stacks 0GIP "common-field residue-square realization iff"]
-theorem induces_iff
-    (model : Model
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh) (K := K))
-    (square : ResidueSquare
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh)) :
-    Model.induces pA pB pC pD model square ↔
-      model.left.residueLift.comp square.sourceLeft = model.source.residueLift ∧
-        model.right.residueLift.comp square.sourceRight = model.source.residueLift ∧
-          model.target.residueLift.comp square.leftTarget = model.left.residueLift ∧
-            model.target.residueLift.comp square.rightTarget = model.right.residueLift := sorry
-
-/-- The four local residue-field models in a common field induce a unique
-coherent tensor-prime residue square. -/
-@[stacks 0GIP "unique residue square from a common-field model"]
-theorem existsUniqueSquare
-    (model : Model
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh) (K := K)) :
-    ∃! square : ResidueSquare
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh),
-      Model.induces pA pB pC pD model square := sorry
 
 end Model
 

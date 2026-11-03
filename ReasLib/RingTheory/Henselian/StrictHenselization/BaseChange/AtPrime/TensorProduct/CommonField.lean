@@ -56,61 +56,6 @@ variable [hDsh : IsStrictHenselizationOf (Localization.AtPrime pD) Dsh]
 
 namespace Model
 
-include hAsh hBsh hCsh hDsh in
-/-- Tag 0GIP: a map from a tensor product to a separably closed field whose
-kernel is the selected tensor prime admits compatible relative
-separable-closure realizations for the four chosen strict henselizations.
-The conclusion is existential so no noncanonical common-field model is made
-public data. -/
-@[stacks 0GIP "common-field model from a raw tensor map"]
-theorem exists_of_tensorMap
-    [IsSepClosed K]
-    (map : B ⊗[A] C →+* K)
-    (hker : RingHom.ker map = pD) :
-    ∃ model : Localization.AtPrime.TensorProduct.CommonField.Model
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh) (K := K),
-      Localization.AtPrime.TensorProduct.CommonField.Model.realizesTensorMap
-        pA pB pC pD model map := sorry
-
-include hAsh hBsh hCsh hDsh in
-/-- A common-field model determines a propositionally unique comparison of
-the four chosen strict henselizations. -/
-@[stacks 0GIP "strict-henselization comparison from a common-field model"]
-theorem existsUniqueComparison
-    (model : Localization.AtPrime.TensorProduct.CommonField.Model
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh) (K := K)) :
-    ∃! comparison : Localization.AtPrime.TensorProduct.Comparison
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh),
-      Localization.AtPrime.TensorProduct.CommonField.Model.induces
-        pA pB pC pD model (Localization.AtPrime.TensorProduct.Comparison.toResidueSquare
-        (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-        (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh) comparison) := sorry
-
-include hAsh hBsh hCsh hDsh in
-/-- Tag 0GIP: a common-field residue model produces a strict-henselization
-comparison whose tensor-product map is bijective under any of the source
-admissibility alternatives.  The source's separably closed field is used to
-provide the model; the conclusion consumes only the supplied model. -/
-@[stacks 0GIP "strict-henselization tensor comparison from a common field model"]
-theorem existsBijectiveComparison
-    (model : Localization.AtPrime.TensorProduct.CommonField.Model
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh) (K := K))
-    (hB : IsStrictHenselizationOf.BaseChange.AtPrime.IsAdmissible pA pB) :
-    ∃ comparison : Localization.AtPrime.TensorProduct.Comparison
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh),
-      Localization.AtPrime.TensorProduct.CommonField.Model.induces
-        pA pB pC pD model (Localization.AtPrime.TensorProduct.Comparison.toResidueSquare
-        (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-        (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh) comparison) ∧
-        Function.Bijective (Localization.AtPrime.TensorProduct.Comparison.tensorMap
-          (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-          (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh) comparison) := sorry
-
 end Model
 
 end

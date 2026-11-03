@@ -32,10 +32,3 @@ open scoped FintypeCatDiscrete
 
 universe u
 
-#check (AlgebraicGeometry.Scheme.finiteLocallyConstant_equivalence_finitePi1Sets :
-  {X : Scheme.{u}} →
-  [HasWeakSheafify X.smallEtaleTopology (Type (u + 1))] →
-  [∀ U : X.Etale, HasWeakSheafify (X.smallEtaleTopology.over U) (Type (u + 1))] →
-  [ConnectedSpace X] → (xbar : GeometricPoint X) →
-  (Sheaf.finiteLocallyConstant X.smallEtaleTopology).FullSubcategory ≌
-    ContAction FintypeCat.{u} (Aut (GeometricPoint.finiteFiber xbar)))

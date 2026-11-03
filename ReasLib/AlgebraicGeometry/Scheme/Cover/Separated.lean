@@ -18,12 +18,6 @@ universe u v
 
 namespace AlgebraicGeometry.Scheme.OpenCover
 
-/-- Restricting a scheme morphism to the range of an affine member of an open
-cover gives a separated morphism. -/
-instance isSeparated_opensRange_comp {X Y : Scheme.{u}} (𝒰 : X.OpenCover.{v})
-    (f : X ⟶ Y) [∀ i, IsAffine (𝒰.X i)] (i : 𝒰.I₀) :
-    IsSeparated ((𝒰.f i).opensRange.ι ≫ f) := sorry
-
 end AlgebraicGeometry.Scheme.OpenCover
 
 end

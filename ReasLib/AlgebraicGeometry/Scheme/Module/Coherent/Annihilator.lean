@@ -27,8 +27,4 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} [IsLocallyNoetherian X]
 
-/-- The annihilator sheaf of a coherent module on a locally Noetherian scheme is coherent. -/
-instance instIsCoherentAnnihilator (ℱ : X.Modules) [ℱ.IsCoherent] :
-    (SheafOfModules.annihilator (X := X.toRingedSpace) ℱ).IsCoherent := sorry
-
 end AlgebraicGeometry.Scheme.Modules

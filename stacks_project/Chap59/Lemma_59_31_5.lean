@@ -19,8 +19,4 @@ noncomputable section
 universe u
 
 /- Lemma 59.31.5: The support of a sheaf of rings on `Sₑₜₐₗₑ` is closed. -/
-@[stacks 04FU]
-#check (AlgebraicGeometry.Scheme.Etale.isClosed_etaleRingSheafSupport :
-  ∀ (S : AlgebraicGeometry.Scheme.{u})
-    (F : Sheaf S.smallEtaleTopology RingCat.{u}),
-    IsClosed (AlgebraicGeometry.Scheme.Etale.etaleRingSheafSupport S F))
+

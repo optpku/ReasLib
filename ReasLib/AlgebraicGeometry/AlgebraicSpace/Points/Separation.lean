@@ -22,9 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The canonical point space of a decent algebraic space over a scheme is Kolmogorov. -/
-instance instT0SpacePoints {S : Scheme.{u}} (X : AlgebraicSpace S) [IsDecent X] :
-    T0Space (Points X) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

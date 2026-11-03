@@ -36,40 +36,8 @@ universe u
   ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
     (P : OpenSubspace G.R.left), G.openOver P ⟶ G.U)
 
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.sourceTargetFiber :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-    (u : Points G.U.left), Set (Points G.R.left))
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.stabilizerFiberPoints :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-    (u : Points G.U.left), Set (Points G.R.left))
-
 #check (AlgebraicGeometry.GroupoidAlgebraicSpace.FiniteOpenSubgroupoid :
   ∀ {S : Scheme.{u}} {B : AlgebraicSpace S},
     GroupoidAlgebraicSpace B → Type (u + 1))
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.StrongSplitting :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (u : Points G.U.left), Type (u + 1))
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.Splitting :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (u : Points G.U.left), Type (u + 1))
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.QuasiSplitting :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (u : Points G.U.left), Type (u + 1))
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.IsStronglySplitOver :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (u : Points G.U.left), Prop)
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.IsSplitOver :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (u : Points G.U.left), Prop)
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.IsQuasiSplitOver :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (u : Points G.U.left), Prop)
 
 end

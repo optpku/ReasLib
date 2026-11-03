@@ -30,14 +30,4 @@ variable {S : Scheme.{u}}
 #check (AlgebraicGeometry.GroupoidAlgebraicSpace :
   (B : AlgebraicSpace S) → Type (u + 1))
 
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.j :
-  {B : AlgebraicSpace S} →
-    (G : AlgebraicGeometry.GroupoidAlgebraicSpace B) →
-      G.R ⟶ G.U ⨯ G.U)
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.toPreRelation :
-  {B : AlgebraicSpace S} →
-    (G : AlgebraicGeometry.GroupoidAlgebraicSpace B) →
-      AlgebraicGeometry.AlgebraicSpace.PreRelation G.U)
-
 end AlgebraicGeometry

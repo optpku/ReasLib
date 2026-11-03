@@ -54,21 +54,4 @@ abbrev cohomology (F : X.Modules) (p : ℕ) (U : Opens X.carrier) :
 abbrev globalCohomology (F : X.Modules) (p : ℕ) : AddCommGrpCat.{u} :=
   cohomology F p ⊤
 
-/-- The canonical bounded right-derived degree of additive sections represents Ext-based
-cohomology of the underlying additive sheaf. -/
-@[stacks 0D6J "bounded additive sections compute underlying sheaf cohomology"]
-theorem boundedAb_isIsomorphic (U : Opens X.carrier) (p : ℕ) :
-    IsIsomorphic
-      (boundedAbCohomologyFunctor X U (p : ℤ))
-      (cohomologyFunctor U p) := sorry
-
-/-- Forgetting module structure on module-valued bounded cohomology represents Ext-based
-cohomology of the underlying additive sheaf. -/
-@[stacks 0D6J "forgotten bounded module cohomology computes underlying sheaf cohomology"]
-theorem boundedModule_isIsomorphic (U : Opens X.carrier) (p : ℕ) :
-    IsIsomorphic
-      (Functor.RightDerived.Bounded.degree (moduleSectionsEvaluationFunctor X U) (p : ℤ) ⋙
-        forgetFunctor X U)
-      (cohomologyFunctor U p) := sorry
-
 end AlgebraicGeometry.RingedSpace.Module.Derived.Sections.Underlying

@@ -23,16 +23,8 @@ open CategoryTheory AlgebraicGeometry
 universe u
 
 /- Lemma 68.17.4 (1): Having property (β) is preserved under arbitrary base change. -/
-@[stacks 03L0] #check (AlgebraicGeometry.AlgebraicSpace.propertyBeta_isStableUnderBaseChange :
-  ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderBaseChange
-    (@AlgebraicGeometry.AlgebraicSpace.PropertyBeta _ : MorphismProperty (AlgebraicSpace S)))
 
 /- Lemma 68.17.4 (2): Being decent is preserved under arbitrary base change. -/
-@[stacks 03L0] #check (AlgebraicGeometry.AlgebraicSpace.decent_isStableUnderBaseChange :
-  ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderBaseChange
-    (@AlgebraicGeometry.AlgebraicSpace.Decent _ : MorphismProperty (AlgebraicSpace S)))
 
 /- Lemma 68.17.4 (3): Being reasonable is preserved under arbitrary base change. -/
-@[stacks 03L0] #check (AlgebraicGeometry.AlgebraicSpace.reasonable_isStableUnderBaseChange :
-  ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderBaseChange
-    (@AlgebraicGeometry.AlgebraicSpace.Reasonable _ : MorphismProperty (AlgebraicSpace S)))
+

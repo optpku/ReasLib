@@ -19,9 +19,6 @@ Constructible specialization/generalization API is owned by
 -/
 
 /- Lemma 5.19.10: the reusable quasi-sober specialization-stability criterion. -/
-@[stacks 0542 "constructible and specialization-stable implies closed"]
-#check @Topology.IsConstructible.isClosed_of_stableUnderSpecialization
 
 /- Lemma 5.19.10: the reusable quasi-sober generalization-stability criterion. -/
-@[stacks 0542 "constructible and generalization-stable implies open"]
-#check @Topology.IsConstructible.isOpen_of_stableUnderGeneralization
+

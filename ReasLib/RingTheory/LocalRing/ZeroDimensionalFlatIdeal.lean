@@ -244,9 +244,6 @@ instance instKrullDimLE : _root_.Ring.KrullDimLE 0 (Ring k) := by
     (maximalIdeal_le_of_isPrime k hp)
   exact heq ▸ maximalIdeal_isMaximal k
 
-/-- The ideal `(x i)` is flat as a module over the presented quotient. -/
-instance instFlat_xIdeal : Module.Flat (Ring k) (xIdeal k) := sorry
-
 /-- The ideal `I = (x i)` is nonzero. -/
 theorem xIdeal_ne_bot : xIdeal k ≠ ⊥ := by
   intro h
@@ -279,12 +276,3 @@ end
 
 end ZeroDimFlatIdeal
 
-/-- There exists a commutative local ring with a unique prime ideal and a nonzero
-proper ideal that is flat as a module over the ring. -/
-theorem exists_isLocalRing_uniquePrime_nonzero_flat_ideal :
-    ∃ (R : Type u) (_ : CommRing R) (_ : IsLocalRing R) (I : Ideal R),
-      (∃! p : Ideal R, p.IsPrime) ∧ I ≠ ⊥ ∧ I ≠ ⊤ ∧ Module.Flat R I := by
-  refine ⟨ZeroDimFlatIdeal.Ring (ULift.{u} ℚ), inferInstance, inferInstance,
-    ZeroDimFlatIdeal.xIdeal (ULift.{u} ℚ), ?_⟩
-  exact ⟨ZeroDimFlatIdeal.existsUnique_isPrime _, ZeroDimFlatIdeal.xIdeal_ne_bot _,
-    ZeroDimFlatIdeal.xIdeal_ne_top _, inferInstance⟩

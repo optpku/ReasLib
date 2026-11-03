@@ -27,25 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-#check (AlgebraicGeometry.AlgebraicStack.ValuativeCommSq.closedPoint :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y}
-    (sq : ValuativeCommSq f), sq.specR.left)
-
-#check (AlgebraicGeometry.AlgebraicStack.ValuativeCommSq.closedPointImage :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y},
-    ValuativeCommSq f → Points Y)
-
-#check (AlgebraicGeometry.AlgebraicStack.ValuativeCommSq.closedPointImage_spec :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y}
-    (sq : ValuativeCommSq f),
-    sq.closedPointImage = Points.mapOfSlice sq.i₂ sq.closedPoint)
-
-#check (AlgebraicGeometry.AlgebraicStack.ValuativeCommSq.closedPoint_eq :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y}
-    (sq : ValuativeCommSq f), sq.closedPoint = IsLocalRing.closedPoint sq.R)
-
 end AlgebraicGeometry.AlgebraicStack

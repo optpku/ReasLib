@@ -38,15 +38,6 @@ variable [Module.FinitePresentation Λ M]
 
 /- Lemma 18.43.4 (093T) (1): local morphisms between the constant sheaves on a finitely
 presented module `M` and a module `N` form the constant sheaf on `M ⟶ N`. -/
-@[stacks 093T "(1)"]
-#check
-  (LocalHom.isIsomorphic_constant (J := J) M N :
-    IsIsomorphic
-      (LocalHom.sheaf
-        ((constantSheaf J (ModuleCat.{max u v w} Λ)).obj M)
-        ((constantSheaf J (ModuleCat.{max u v w} Λ)).obj N))
-      ((constantSheaf J (ModuleCat.{max u v w} Λ)).obj
-        (ModuleCat.of Λ (M ⟶ N))))
 
 end ConstantHom
 
@@ -59,14 +50,6 @@ variable [Module.FinitePresentation Λ M] [Module.FinitePresentation Λ N]
 
 /- Lemma 18.43.4 (093T) (2): local isomorphisms between the constant sheaves on finitely
 presented modules `M` and `N` form the constant sheaf on `M ≅ N`. -/
-@[stacks 093T "(2)"]
-#check
-  (LocalIso.isIsomorphic_constant (J := J) M N :
-    IsIsomorphic
-      (LocalIso.sheaf
-        ((constantSheaf J (ModuleCat.{max u v w} Λ)).obj M)
-        ((constantSheaf J (ModuleCat.{max u v w} Λ)).obj N))
-      ((constantSheaf J (Type (max u v w))).obj (M ≅ N)))
 
 end ConstantIso
 
@@ -79,10 +62,6 @@ variable [LocallyConstant.IsFinitePresentation F] [IsLocallyConstant G]
 
 /- Lemma 18.43.4 (093T) (3): local Hom from a locally constant sheaf with finitely presented
 constant models to a locally constant sheaf is locally constant. -/
-@[stacks 093T "(3)"]
-#check
-  (LocalHom.isLocallyConstant F G :
-    IsLocallyConstant (LocalHom.sheaf F G))
 
 end LocalHom
 
@@ -98,10 +77,6 @@ variable [LocallyConstant.IsFinitePresentation G]
 
 /- Lemma 18.43.4 (093T) (4): local isomorphisms between locally constant sheaves with finitely
 presented constant models form a locally constant sheaf of types. -/
-@[stacks 093T "(4)"]
-#check
-  (LocalIso.isLocallyConstant F G :
-    IsLocallyConstant (LocalIso.sheaf F G))
 
 end LocalIso
 

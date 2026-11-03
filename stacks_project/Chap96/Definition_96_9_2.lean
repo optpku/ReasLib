@@ -22,12 +22,7 @@ groupoids, let `x` lie over `U = p(x)`, and let `F` be a presheaf on `X`.
 The pullback `x⁻¹ F` is the restriction of `F` to `X/x`, viewed as a
 presheaf on `(Sch/U)_fppf` via the equivalence `X/x ⟶ (Sch/U)_fppf` of
 Lemma 96.9.1. The 2-Yoneda 1-morphism of `x` is the chosen quasi-inverse. -/
-@[stacks 06W1]
-#check (AlgebraicGeometry.GroupoidsOver.pullbackPresheaf :
-  (x : X.total) → (X.totalᵒᵖ ⥤ A) → (Over (X.p.obj x).left)ᵒᵖ ⥤ A)
 
 /- Definition 96.9.2 (2): the restriction of `F` to `U_étale` is
 `(x⁻¹ F)|_{U_étale}`, abusively written `F|_{U_étale}`. -/
-@[stacks 06W1]
-#check (AlgebraicGeometry.GroupoidsOver.restrictSmallEtale :
-  (x : X.total) → (X.totalᵒᵖ ⥤ A) → (X.p.obj x).left.Etaleᵒᵖ ⥤ A)
+

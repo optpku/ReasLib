@@ -65,24 +65,6 @@ noncomputable def factors :
 
 namespace Quotient
 
-/-- Computation of the finite filtered forgetful homotopy functor on a quotient object. -/
-@[stacks 05RZ "finite filtered homotopy forgetful computation", simp]
-theorem obj
-    (K : CochainComplex (FilteredObject.Finite.category C) ℤ) :
-    (homotopy C).obj
-        ((HomotopyCategory.quotient (FilteredObject.Finite.category C) (up ℤ)).obj K) =
-      (HomotopyCategory.quotient C (up ℤ)).obj
-        ((cochain C).obj K) := sorry
-
-/-- Computation of the finite filtered forgetful homotopy functor on a quotient morphism. -/
-@[stacks 05RZ "finite filtered homotopy forgetful computation", simp]
-theorem map
-    {K L : CochainComplex (FilteredObject.Finite.category C) ℤ} (f : K ⟶ L) :
-    (homotopy C).map
-        ((HomotopyCategory.quotient (FilteredObject.Finite.category C) (up ℤ)).map f) =
-      (HomotopyCategory.quotient C (up ℤ)).map
-        ((cochain C).map f) := sorry
-
 end Quotient
 
 end Homotopy

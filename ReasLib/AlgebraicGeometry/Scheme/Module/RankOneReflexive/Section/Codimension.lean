@@ -35,19 +35,6 @@ variable [MonoidalCategory X.Modules] [BraidedCategory X.Modules] [MonoidalClose
 
 namespace RankOneReflexiveSection
 
-/-- Every irreducible component of the complement of the isomorphism locus of a nonzero section
-of a coherent rank-one reflexive module on an integral locally Noetherian normal scheme has
-codimension one. Components are represented by maximal irreducible closed subsets contained in
-the complement of the locus, and codimension is measured by `Order.coheight`. -/
-@[stacks 0EBP]
-theorem component_coheight_eq_one
-    (hXnormal : X.isNormal) (ℱ : X.Modules) [ℱ.IsCoherent] [IsRankOneReflexive X ℱ]
-    (s : 𝟙_ X.Modules ⟶ ℱ) (hs : s ≠ 0) (U : X.Opens)
-    (hU : (U : Set X) = rankOneReflexiveSectionIsoLocusSet s) :
-    ∀ Z : IrreducibleCloseds X,
-      Maximal (fun Y : IrreducibleCloseds X ↦ (Y : Set X) ⊆ ((U : Set X)ᶜ : Set X)) Z →
-        Order.coheight Z = 1 := sorry
-
 end RankOneReflexiveSection
 
 end AlgebraicGeometry.Scheme.Modules

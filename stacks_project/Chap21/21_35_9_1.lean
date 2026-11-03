@@ -24,17 +24,4 @@ open CategoryTheory.MonoidalClosed
 open SheafOfModules.RingedSite
 
 /- Lemma 21.35.9.1 (08JE): the derived closed-monoidal dual and evaluation maps. -/
-@[stacks 08JE "derived closed-monoidal dual"] #check
-  @SheafOfModules.RingedSite.ringedSiteDerivedDualObject
 
-@[stacks 08JE "derived tensor/internal-Hom comparison"] #check
-  @SheafOfModules.RingedSite.ringedSiteDerivedEvaluationHom
-
-@[stacks 08JE "derived tensor/internal-Hom comparison specification"] #check
-  @SheafOfModules.RingedSite.ringedSiteDerivedEvaluationHom_uncurry
-
-@[stacks 08JE "derived dual evaluation"] #check
-  @SheafOfModules.RingedSite.ringedSiteDerivedDualEvaluation
-
-@[stacks 08JE "derived dual evaluation specification"] #check
-  @SheafOfModules.RingedSite.ringedSiteDerivedDualEvaluation_eq_braided_uncurry

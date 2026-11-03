@@ -16,11 +16,5 @@ cohomology vanishes on every indexed family of opens.  The module-level owner is
 `ModuleCech` theorem in ReasLib; this chapter file is the source-facing labeled check surface.
 -/
 
-@[stacks 09SZ "flasque module vanishing predicate"]
-#check @AlgebraicGeometry.RingedSpace.ModuleCech.isAcyclic_of_flasque
-
-@[stacks 09SZ "degreewise flasque module Cech vanishing"]
-#check @AlgebraicGeometry.RingedSpace.ModuleCech.isZero_of_flasque
-
 @[stacks 01EV "Cech-acyclic module sheaves"]
 #check @AlgebraicGeometry.RingedSpace.ModuleCech.IsAcyclic

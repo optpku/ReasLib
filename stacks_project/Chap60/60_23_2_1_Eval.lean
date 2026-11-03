@@ -23,6 +23,3 @@ variable {S : Scheme.{u}} {I : S.IdealSheafData}
       (S.presheaf.map (homOfLE (S.basicOpen_le f)).op).hom}
   {X : Scheme.{u}} {x₀ : X ⟶ I.subscheme}
 
-#check (crystallineEvalFunctor : ∀ (T : smallCrystallineSite S I γ h_compatible X x₀),
-    CrisModuleSheaf S I γ h_compatible X x₀ ⥤ (T.obj.1.thickening).Modules)
-

@@ -17,27 +17,4 @@ open AlgebraicGeometry.AlgebraicSpace
 universe u
 
 /- Lemma 92.27.3 -/
-@[stacks 08VM] #check
-  (AlgebraicGeometry.AlgebraicSpace.Cotangent.lowerShriek_omega :
-    ∀ (Λ : CommRingCat.{u}) (X : AlgebraicSpace (Spec Λ)),
-      IsIsomorphic (AlgebraicGeometry.AlgebraicSpace.Cotangent.cotangent
-        (AlgebraicGeometry.AlgebraicSpace.SchemeRealization.toBase X))
-        ((AlgebraicGeometry.AlgebraicSpace.Cotangent.lowerShriek Λ X).obj
-          (AlgebraicGeometry.AlgebraicSpace.Cotangent.singleOmegaTensorInverseImage Λ X)))
 
-#check (AlgebraicGeometry.AlgebraicSpace.Cotangent.derivedInverseImage_omega :
-  ∀ (Λ : CommRingCat.{u}) (X : AlgebraicSpace (Spec Λ)),
-    IsIsomorphic
-      ((AlgebraicGeometry.AlgebraicSpace.Cotangent.derivedInverseImage Λ X).obj
-        (AlgebraicGeometry.AlgebraicSpace.Cotangent.singleOmega Λ X))
-      (AlgebraicGeometry.AlgebraicSpace.Cotangent.singleOmegaTensor Λ X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Cotangent.lowerShriek_derivedInverseImage :
-  ∀ (Λ : CommRingCat.{u}) (X : AlgebraicSpace (Spec Λ)),
-    IsIsomorphic
-      ((AlgebraicGeometry.AlgebraicSpace.Cotangent.lowerShriek Λ X).obj
-        ((AlgebraicGeometry.AlgebraicSpace.Cotangent.transportDerived Λ X).obj
-          ((AlgebraicGeometry.AlgebraicSpace.Cotangent.derivedInverseImage Λ X).obj
-            (AlgebraicGeometry.AlgebraicSpace.Cotangent.singleOmega Λ X))))
-      ((AlgebraicGeometry.AlgebraicSpace.Cotangent.lowerShriek Λ X).obj
-        (AlgebraicGeometry.AlgebraicSpace.Cotangent.singleOmegaTensorInverseImage Λ X)))

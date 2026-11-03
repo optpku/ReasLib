@@ -18,12 +18,6 @@ adjointness instances and the positive-homology vanishing for a degree-zero push
 
 @[stacks 0A3B]
 #check @AlgebraicGeometry.RingedSpace.ClosedSubset.ModuleDerived
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.Pushforward.derived
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.SectionsWithSupport.derived
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.Derived.adjunction
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.Derived.pushforwardIsLeftAdjoint
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.Derived.sectionsWithSupportIsRightAdjoint
+
 #check @AlgebraicGeometry.RingedSpace.ClosedSubset.Derived.Pushforward.single
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.Derived.Pushforward.localCohomology
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.Derived.Pushforward.higherHomology_isZero
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.Derived.Pushforward.underivedSingle_higherHomology_isZero
+

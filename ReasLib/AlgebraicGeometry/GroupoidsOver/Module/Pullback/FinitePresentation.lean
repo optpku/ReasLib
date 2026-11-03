@@ -24,16 +24,5 @@ universe u
 namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}} {X Y : GroupoidsOver S}
-  [AlgebraicStack X] [AlgebraicStack Y]
-
-/-- Finite presentation is preserved by pullback of fppf modules. -/
-instance modulePullback_isFinitePresentation (f : X ⟶ Y) (F : fppfModules Y)
-    [F.IsFinitePresentation] :
-    ((modulePullback f).obj F).IsFinitePresentation := sorry
-
-/-- Finite presentation is preserved by étale inverse image. -/
-instance etaleModuleInverseImage_isFinitePresentation (f : X ⟶ Y)
-    (F : etaleModules Y) [F.IsFinitePresentation] :
-    ((etaleModuleInverseImage f).obj F).IsFinitePresentation := sorry
 
 end AlgebraicGeometry.GroupoidsOver

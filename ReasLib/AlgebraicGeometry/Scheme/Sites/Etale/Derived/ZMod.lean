@@ -106,16 +106,6 @@ theorem zmodDerivedInverseImage_eq :
 
 variable [IsGrothendieckAbelian (Sheaf A.smallEtaleTopology (ModuleCat.{u} (ZMod n)))]
 
-/-- Derived pushforward `Rp_*` on `D(-_étale, ZMod n)`. -/
-noncomputable abbrev zmodDerivedPushforward :
-    DerivedCategory (Sheaf A.smallEtaleTopology (ModuleCat.{u} (ZMod n))) ⥤
-      DerivedCategory (Sheaf B.smallEtaleTopology (ModuleCat.{u} (ZMod n))) :=
-  KInjective.right (zmodSheafPushforward p n)
-
-/-- `zmodDerivedPushforward` is the K-injective total right-derived functor of pushforward. -/
-theorem zmodDerivedPushforward_eq :
-    zmodDerivedPushforward p n = KInjective.right (zmodSheafPushforward p n) := rfl
-
 end
 
 /-- Small étale sites of schemes have sheafification of `ZMod n`-modules. -/
@@ -156,35 +146,6 @@ instance instIsGrothendieckAbelian_smallEtaleZMod {X : Scheme.{u}} {n : ℕ} :
       (CategoryTheory.forget AddCommGrpCat.{u})
   AlgebraicGeometry.Scheme.isGrothendieckAbelian_sheaf_smallEtaleTopology
     X (ModuleCat.{u} (ZMod n))
-
-/-- Continuous sheaf pushforward of `ZMod n`-modules along small-étale pullback is a right adjoint. -/
-instance isRightAdjoint_zmodSheafPushforward {A B : Scheme.{u}} {p : A ⟶ B} {n : ℕ} :
-    ((smallEtalePullback p).sheafPushforwardContinuous (ModuleCat.{u} (ZMod n))
-        B.smallEtaleTopology A.smallEtaleTopology).IsRightAdjoint := sorry
-
-/-- Continuous direct image of small-étale `ZMod n`-module sheaves is additive. -/
-instance additive_zmodSheafPushforward {A B : Scheme.{u}} {p : A ⟶ B} {n : ℕ}
-    [HasSheafify A.smallEtaleTopology (ModuleCat.{u} (ZMod n))]
-    [HasSheafify B.smallEtaleTopology (ModuleCat.{u} (ZMod n))]
-    [((smallEtalePullback p).sheafPushforwardContinuous (ModuleCat.{u} (ZMod n))
-        B.smallEtaleTopology A.smallEtaleTopology).IsRightAdjoint] :
-    (zmodSheafPushforward p n).Additive := sorry
-
-/-- Inverse image of small-étale `ZMod n`-module sheaves is additive. -/
-instance additive_zmodSheafPullback {A B : Scheme.{u}} {p : A ⟶ B} {n : ℕ}
-    [HasSheafify A.smallEtaleTopology (ModuleCat.{u} (ZMod n))]
-    [HasSheafify B.smallEtaleTopology (ModuleCat.{u} (ZMod n))]
-    [((smallEtalePullback p).sheafPushforwardContinuous (ModuleCat.{u} (ZMod n))
-        B.smallEtaleTopology A.smallEtaleTopology).IsRightAdjoint] :
-    (zmodSheafPullback p n).Additive := sorry
-
-/-- Inverse image of small-étale `ZMod n`-module sheaves preserves finite limits. -/
-instance preservesFiniteLimits_zmodSheafPullback {A B : Scheme.{u}} {p : A ⟶ B} {n : ℕ}
-    [HasSheafify A.smallEtaleTopology (ModuleCat.{u} (ZMod n))]
-    [HasSheafify B.smallEtaleTopology (ModuleCat.{u} (ZMod n))]
-    [((smallEtalePullback p).sheafPushforwardContinuous (ModuleCat.{u} (ZMod n))
-        B.smallEtaleTopology A.smallEtaleTopology).IsRightAdjoint] :
-    PreservesFiniteLimits (zmodSheafPullback p n) := sorry
 
 end AlgebraicGeometry.Scheme.Etale
 

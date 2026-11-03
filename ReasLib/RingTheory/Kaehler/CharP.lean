@@ -41,21 +41,4 @@ theorem D_X_pow_eq_zero {R : Type u} [CommRing R] {p : ℕ} [CharP R p] :
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Nontrivial S] [Algebra R S]
 variable {p : ℕ} [Fact p.Prime] [CharP R p]
 
-/-- Tag `031X`: the Kähler base-change map along the canonical prime-field
-tower `ZMod p → R → S`. The `ZMod` algebra structures are canonical under the
-given characteristic hypothesis but deliberately remain internal to this data
-owner, since they are not globally registered instances. -/
-@[stacks 031X "prime-field Kähler base-change map"]
-noncomputable def primeFieldMapBaseChange :
-    letI : Algebra (ZMod p) R := ZMod.algebra R p
-    letI : CharP S p := CharP.of_ringHom_of_prime (algebraMap R S) p Fact.out
-    letI : Algebra (ZMod p) S := ZMod.algebra S p
-    letI : IsScalarTower (ZMod p) R S := inferInstance
-    S ⊗[R] Ω[R⁄ZMod p] →ₗ[S] Ω[S⁄ZMod p] :=
-  letI : Algebra (ZMod p) R := ZMod.algebra R p
-  letI : CharP S p := CharP.of_ringHom_of_prime (algebraMap R S) p Fact.out
-  letI : Algebra (ZMod p) S := ZMod.algebra S p
-  letI : IsScalarTower (ZMod p) R S := inferInstance
-  KaehlerDifferential.mapBaseChange (ZMod p) R S
-
 end KaehlerDifferential.CharP

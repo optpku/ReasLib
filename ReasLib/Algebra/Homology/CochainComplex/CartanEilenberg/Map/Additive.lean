@@ -39,10 +39,4 @@ namespace CochainComplex.CartanEilenbergResolution
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
-#synth Preadditive (Bundled A)
-#synth (Bundled.source A).Additive
-#synth (Bundled.bicomplex A).Additive
-#synth (Bundled.total : Bundled A ⥤ CochainComplex A ℤ).Additive
-#synth (Bundled.totalPlus : Bundled A ⥤ CochainComplex.Plus A).Additive
-
 end CochainComplex.CartanEilenbergResolution

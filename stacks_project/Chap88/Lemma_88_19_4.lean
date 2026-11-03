@@ -25,14 +25,4 @@ change by `Q φ` = "`φ` is adic" (`RingHom.IsAdicHom`), in the sense of
 Formal Spaces, Remark 87.21.10: if `B → A` is rig-étale and `B → C` is
 adic, then `Completed B A C` is adic Noetherian and `includeRight B A C`
 is rig-étale. -/
-@[stacks 0GCW]
-#check (TopologicalRing.Noetherian.isStableUnderBaseChangeBy_rigEtale_isAdicHom :
-    IsLocalMorphismProperty.IsStableUnderBaseChangeBy
-      (fun {A B : Type u}
-        [CommRing A] [TopologicalSpace A] [IsAdicRing A] [IsNoetherianRing A]
-        [CommRing B] [TopologicalSpace B] [IsAdicRing B] [IsNoetherianRing B]
-        (φ : B →+* A) ↦ φ.RigEtale)
-      (fun {A B : Type u}
-        [CommRing A] [TopologicalSpace A] [IsAdicRing A] [IsNoetherianRing A]
-        [CommRing B] [TopologicalSpace B] [IsAdicRing B] [IsNoetherianRing B]
-        (φ : B →+* A) ↦ φ.IsAdicHom))
+

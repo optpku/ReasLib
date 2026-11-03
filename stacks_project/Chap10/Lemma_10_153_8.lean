@@ -17,5 +17,3 @@ import StacksCheckRecall
 
 @[expose] public section
 
-@[stacks 04GL "unramified finite-part decomposition"]
-#check @StrictHenselianLocalRing.Unramified.existsFinitePartDecomposition

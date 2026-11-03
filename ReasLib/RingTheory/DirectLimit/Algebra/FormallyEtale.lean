@@ -32,18 +32,4 @@ variable (φ : ∀ i j, i ≤ j → S i →ₐ[R] S j)
 
 local notation "ρ" => fun i j h ↦ (φ i j h : S i →+* S j)
 
-/-- A directed direct limit of formally etale commutative `R`-algebras is
-formally etale over `R`. -/
-@[stacks 031N "formally etale direct limit"]
-theorem formallyEtale
-    (hEt : ∀ i, Algebra.FormallyEtale R (S i)) :
-    Algebra.FormallyEtale R (Ring.DirectLimit S ρ) := sorry
-
-/-- The ring map from the fixed base ring to a directed direct limit is
-formally etale when every stage structure map is formally etale. -/
-@[stacks 031N "formally etale direct limit"]
-theorem formallyEtale_algebraMap
-    (hEt : ∀ i, (_root_.Algebra.algebraMap R (S i)).FormallyEtale) :
-    (_root_.Algebra.algebraMap R (Ring.DirectLimit S ρ)).FormallyEtale := sorry
-
 end Ring.DirectLimit

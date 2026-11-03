@@ -32,12 +32,4 @@ immersion; `f` is universally closed, unramified, and a monomorphism; `f` is
 universally closed, unramified, and universally injective; `f` is universally
 closed, locally of finite type, and a monomorphism; `f` is universally closed,
 universally injective, locally of finite type, and formally unramified. -/
-@[stacks 05W8] #check (AlgebraicGeometry.AlgebraicSpace.tfae_isClosedImmersion :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    List.TFAE [
-      IsClosedImmersion f,
-      UniversallyClosed f ∧ Unramified f ∧ Mono f,
-      UniversallyClosed f ∧ Unramified f ∧ UniversallyInjective f,
-      UniversallyClosed f ∧ LocallyOfFiniteType f ∧ Mono f,
-      UniversallyClosed f ∧ UniversallyInjective f ∧ LocallyOfFiniteType f ∧
-        FormallyUnramified f])
+

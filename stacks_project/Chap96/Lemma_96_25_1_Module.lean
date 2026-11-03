@@ -22,11 +22,3 @@ open AlgebraicGeometry CategoryTheory
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidsOver.AffineModule :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S), Type (u + 2))
-
-#check (AlgebraicGeometry.GroupoidsOver.universeLiftForget₂Iso :
-  CommRingCat.universeLift.{u, u + 1} ⋙
-      forget₂ CommRingCat.{u + 1} RingCat.{u + 1} ≅
-    forget₂ CommRingCat.{u} RingCat.{u} ⋙
-      Scheme.Site.ringUniverseLift.{u, u + 1})

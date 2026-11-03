@@ -30,8 +30,4 @@ abbrev familyScheme (d : ℕ+) : AlgebraicGeometry.Scheme :=
 def projection (d : ℕ+) : familyScheme d ⟶ baseScheme d :=
   AlgebraicGeometry.Spec.map (structureMap d)
 
-/-- The universal projection is finite locally free of rank `d`. -/
-instance projectionIsFiniteLocallyFreeOfRank (d : ℕ+) :
-    AlgebraicGeometry.IsFiniteLocallyFreeOfRank (projection d) d := sorry
-
 end UniversalFiniteFreeAlgebra

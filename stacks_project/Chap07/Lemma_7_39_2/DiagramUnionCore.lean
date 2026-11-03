@@ -23,9 +23,3 @@ fields.
 open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
-@[stacks 00YP "coherent saturation-stage diagram"] #check @OrderedRefinement.Saturation.Stage.Diagram
-#check @OrderedRefinement.Saturation.Stage.Diagram.stage
-#check @OrderedRefinement.Saturation.Stage.Diagram.hom
-#check @OrderedRefinement.Saturation.Stage.Diagram.fromBase
-#check @OrderedRefinement.Saturation.Stage.Diagram.toTargetDiagram
-#check @OrderedRefinement.Saturation.Stage.Diagram.toRefinementDiagram

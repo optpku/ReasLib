@@ -21,11 +21,3 @@ diagrams, their telescope anchors, and the resulting compatible extension.
 open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
-@[stacks 00YP "transfinite saturation transport"] #check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.restrictionFunctor
-#check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.restrictionFunctor.sections_restrict
-
-@[stacks 00YP "strict-below refinement diagram"] #check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.Section.topDiagram
-#check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.Section.telescopeExtension
-
-@[stacks 00YP "strict-below refinement anchor"] #check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.Section.telescopePrefix
-#check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.CutExtension

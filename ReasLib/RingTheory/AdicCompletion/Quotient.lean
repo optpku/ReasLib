@@ -36,27 +36,7 @@ noncomputable def toQuotient (J I : Ideal R) (n : ℕ) (h : J ^ n ≤ I) :
     AdicCompletion J R →+* R ⧸ I :=
   (Ideal.Quotient.factor h).comp (AdicCompletion.evalₐ J n).toRingHom
 
-/-- The map `toQuotient` extends the quotient map on `R`. -/
-theorem toQuotient_comp_algebraMap (J I : Ideal R) (n : ℕ) (h : J ^ n ≤ I) :
-    (toQuotient J I n h).comp (algebraMap R (AdicCompletion J R)) =
-      Ideal.Quotient.mk I := sorry
-
-/-- A quotient killed by a power of the defining ideal is also a
-quotient of the adic completion. -/
-@[stacks 07KD "adic completion maps onto a quotient killed by an ideal power"]
-theorem toQuotient_surjective (J I : Ideal R) (n : ℕ) (h : J ^ n ≤ I) :
-    Function.Surjective (toQuotient J I n h) := sorry
-
 namespace Principal
-
-/-- For a principal adic topology, the kernel of the map to
-`R ⧸ I` is the image of the completion of `I` inside the completion of `R`. -/
-@[stacks 07KD "kernel of a principal-adic completion quotient map"]
-theorem mem_ker_toQuotient_iff (r : R) (I : Ideal R) (n : ℕ)
-    (h : Ideal.span {r} ^ n ≤ I) {x : AdicCompletion (Ideal.span {r}) R} :
-    x ∈ RingHom.ker (toQuotient (Ideal.span {r}) I n h) ↔
-      ∃ y : AdicCompletion (Ideal.span {r}) I,
-        AdicCompletion.map (Ideal.span {r}) I.subtype y = x := sorry
 
 end Principal
 

@@ -29,13 +29,4 @@ namespace CategoryTheory.Action.ModuleCat.DiscreteModuleCat
 variable (R : Type u) [Ring R]
 variable (G : Type v) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- The category of discrete `R`-modules with continuous `G`-action has functorial injective
-embeddings. -/
-@[stacks 04JF]
-noncomputable instance hasFunctorialInjectives :
-    HasFunctorialInjectives
-      (Action.ModuleCat.DiscreteModuleCat R G) :=
-  HasFunctorialInjectives.of_rightAdjoint
-    (OpenStabilizer.adjunction R G) (OpenStabilizer.isZero_of_inclusion_obj_isZero R G)
-
 end CategoryTheory.Action.ModuleCat.DiscreteModuleCat

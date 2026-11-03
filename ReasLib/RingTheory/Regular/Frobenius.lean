@@ -14,9 +14,3 @@ public import ReasLib.Algebra.CharP.Frobenius
 
 universe u
 
-/-- In a Noetherian commutative ring of prime characteristic, regularity is
-equivalent to flatness of the prime-power Frobenius endomorphism. -/
-theorem isRegularRing_iff_frobenius_flat
-    (p : ℕ) [Fact p.Prime] (A : Type u) [CommRing A] [IsNoetherianRing A]
-    (hp : (p : A) = 0) :
-    IsRegularRing A ↔ (RingHom.frobeniusOfPrime p hp).Flat := sorry

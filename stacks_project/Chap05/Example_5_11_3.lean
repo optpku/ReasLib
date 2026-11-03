@@ -28,25 +28,14 @@ topology data, Noetherian instance, and endpoint codimension API are owned by
 #check @TailTopologyUnitInterval.openTail
 
 /- Example 5.11.3 (2): open sets are empty, whole, or tails. -/
-@[stacks 02I5 "classification of the open sets"]
-#check @TailTopologyUnitInterval.isOpen_iff
 
 /- Example 5.11.3 (3): closed sets have the stated initial-interval classification. -/
-@[stacks 02I5 "classification of the closed sets"]
-#check @TailTopologyUnitInterval.isClosed_iff
 
 /- Example 5.11.3 (4): the tail-topology interval is Noetherian. -/
-@[stacks 02I5 "Noetherianity of the tail topology"]
-#check (inferInstance : TopologicalSpace.NoetherianSpace TailTopologyUnitInterval)
 
 /- Example 5.11.3 (5): the displayed proper closed initial intervals are irreducible. -/
-@[stacks 02I5 "irreducibility of the proper closed initial intervals"]
-#check @TailTopologyUnitInterval.closedInitial_isIrreducible
 
 /- Example 5.11.3 (6): the endpoint `{0}` is an irreducible closed subset. -/
-@[stacks 02I5 "the irreducible closed subset Y = {0}"]
-#check @TailTopologyUnitInterval.zeroIrreducibleClosed
 
 /- Example 5.11.3 (7): that endpoint has infinite codimension. -/
-@[stacks 02I5 "infinite codimension of Y = {0}"]
-#check @TailTopologyUnitInterval.zero_codimension_eq_top
+

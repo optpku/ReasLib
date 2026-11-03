@@ -42,12 +42,6 @@ namespace FinitePresentationModules
 abbrev inclusion (X : Scheme.{u}) : FinitePresentationModules X ⥤ X.Modules :=
   (finitePresentationModuleProperty X).ι
 
-/-- The underlying module of an object of `FinitePresentationModules X` is finitely
-presented. -/
-instance instIsFinitePresentation
-    (X : Scheme.{u}) (ℱ : FinitePresentationModules X) :
-    ℱ.obj.IsFinitePresentation := sorry
-
 end FinitePresentationModules
 
 end AlgebraicGeometry

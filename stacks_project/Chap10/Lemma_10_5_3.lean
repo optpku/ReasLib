@@ -27,8 +27,6 @@ finite middle term. -/
 
 /- Lemma 10.5.3 (2): finite presentation of the two outer terms implies finite
 presentation of the middle term. -/
-@[stacks 0519 "(2) finite presentation of the middle term"]
-#check @Module.finitePresentation_of_exact
 
 /- Lemma 10.5.3 (3): a finite middle term gives a finite quotient in a
 surjective sequence. -/
@@ -37,10 +35,7 @@ surjective sequence. -/
 
 /- Lemma 10.5.3 (4): finite presentation of the middle term and finiteness of
 the kernel source imply finite presentation of the quotient. -/
-@[stacks 0519 "(4) finite presentation of the quotient"]
-#check @Module.finitePresentation_of_surjective_of_exact
 
 /- Lemma 10.5.3 (5): a finitely presented quotient and finite middle term give
 a finite kernel. -/
-@[stacks 0519 "(5) finite kernel term"]
-#check @Module.Finite.of_exact_of_finitePresentation
+

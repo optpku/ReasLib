@@ -22,9 +22,4 @@ open TopologicalRing RingHom
 /- Lemma 88.12.2: Consider the property `P` on arrows of `WAdm^count` defined
 in Lemma 88.12.1. Then `P` is stable under base change in the sense of
 Situation 87.21.6. -/
-@[stacks 0GC3] #check (TopologicalRing.isStableUnderBaseChange_isFiniteTypeOnReduction :
-    TopologicalRing.IsLocalMorphismProperty.IsStableUnderBaseChange
-      fun {A B : Type u}
-        [CommRing A] [TopologicalSpace A] [IsWeaklyAdmissibleRing A] [IsCountablyIndexed A]
-        [CommRing B] [TopologicalSpace B] [IsWeaklyAdmissibleRing B] [IsCountablyIndexed B]
-        (φ : B →+* A) ↦ φ.IsFiniteTypeOnReduction)
+

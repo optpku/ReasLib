@@ -26,6 +26,4 @@ variable (hcover : Proj.degreeOpen 𝒜 1 = ⊤) (n : ℤ)
 
 /- 27.10.3.1: under the degree-one standard-open cover, the canonical section lands in
 `M̃ ⊗ 𝒪(n)`, using the local formula `(m/f^n) ⊗ f^n`. -/
-@[stacks 0AG3] #check
-  (Proj.AssociatedModule.ShiftedSections.tensorSectionMap 𝒜 ℳ hcover n :
-    ℳ n →+ Γ(Proj.AssociatedModule.ShiftedSections.tensorTwistSheaf 𝒜 ℳ n, ⊤))
+

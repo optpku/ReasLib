@@ -210,30 +210,6 @@ section ZeroMembership
 
 variable [Preadditive C] [HasZeroObject C]
 
-/-- The zero cochain complex is bounded below. -/
-@[stacks 0159 "zero complex is bounded below"]
-theorem zero_mem_plus :
-    CochainComplex.plus C (HomologicalComplex.zero : CochainComplex C ℤ) := sorry
-
-/-- The zero cochain complex is bounded above. -/
-@[stacks 0159 "zero complex is bounded above"]
-theorem zero_mem_minus :
-    CochainComplex.minus C (HomologicalComplex.zero : CochainComplex C ℤ) := sorry
-
-/-- The zero cochain complex is bounded. -/
-@[stacks 0159 "zero complex is bounded"]
-theorem zero_mem_bounded :
-    CochainComplex.bounded C (HomologicalComplex.zero : CochainComplex C ℤ) := sorry
-
-/-- The bounded-below object property contains a zero complex. -/
-instance plusContainsZero : (CochainComplex.plus C).ContainsZero := sorry
-
-/-- The bounded-above object property contains a zero complex. -/
-instance minusContainsZero : (CochainComplex.minus C).ContainsZero := sorry
-
-/-- The bounded object property contains a zero complex. -/
-instance boundedContainsZero : (CochainComplex.bounded C).ContainsZero := sorry
-
 end ZeroMembership
 
 section
@@ -315,6 +291,5 @@ instance [HasFiniteColimits C] : HasBinaryBiproducts (CochainComplex.Plus C) :=
 end Plus
 
 end
-
 
 end CochainComplex

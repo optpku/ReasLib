@@ -60,17 +60,6 @@ theorem eq_of_specializes {T : Set S} {t₁ t₂ : S}
 
 end minimalSpecializationPoints
 
-/-- Every point of a subset of a Noetherian scheme is a specialization of a minimal
-specialization point of that subset. -/
-theorem exists_mem_minimalSpecializationPoints_specializingTo
-    [AlgebraicGeometry.IsNoetherian S] {T : Set S} {t : S} (ht : t ∈ T) :
-    ∃ t₀ ∈ S.minimalSpecializationPoints T, t₀ ⤳ t := sorry
-
-/-- A subset of a Noetherian scheme and its minimal specialization points have the same closure. -/
-theorem closure_eq_closure_minimalSpecializationPoints
-    [AlgebraicGeometry.IsNoetherian S] {T : Set S} :
-    closure T = closure (S.minimalSpecializationPoints T) := sorry
-
 end
 
 end AlgebraicGeometry.Scheme

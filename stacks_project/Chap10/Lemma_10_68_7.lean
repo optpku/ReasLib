@@ -23,5 +23,3 @@ Lemma 10.68.7 (Stacks tag `065K`) is a chapter-facing recall of
 the textbook ring statement is its specialization to the self-module.
 -/
 
-@[stacks 065K]
-#check @RingTheory.Sequence.IsRegular.append

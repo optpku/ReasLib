@@ -24,8 +24,4 @@ schemes `U i` and étale morphisms `φ i : ofOver (U i) ⟶ X` such that
 `∐ φ i : ∐ U i ⟶ X` is surjective, and such that for each `i` the fibre of
 `|U i| → |X|` over `x` is finite; and for every affine scheme `U` and étale
 morphism `φ : ofOver U ⟶ X` the fibre of `|U| → |X|` over `x` is finite. -/
-@[stacks 03JS] #check (AlgebraicGeometry.AlgebraicSpace.existsEtaleCoverFiniteFibre_iff :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S)
-    (x : AlgebraicGeometry.AlgebraicSpace.Points X),
-    AlgebraicGeometry.AlgebraicSpace.existsEtaleCoverFiniteFibre X x ↔
-      AlgebraicGeometry.AlgebraicSpace.forallAffineEtaleFiniteFibre X x)
+

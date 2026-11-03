@@ -49,14 +49,6 @@ abbrev isFiberedInSets (C : Type u) [Category.{v} C] :
     ObjectProperty (BasedCategory.{vS, w} C) :=
   fun X ↦ Functor.IsDiscreteFibration X.p
 
-/-- Being fibred in sets implies being fibred in groupoids, as an inequality of the canonical
-object properties on `BasedCategory C`. This is the object-level map underlying the forgetful
-strict pseudofunctor below. -/
-theorem isFiberedInSets.le_isFiberedInGroupoids :
-    (isFiberedInSets C : ObjectProperty (BasedCategory.{vS, w} C)) ≤
-      (isFiberedInGroupoids C : ObjectProperty (BasedCategory.{vS, w} C)) := by
-  intro X h
-  exact Functor.IsDiscreteFibration.toInGroupoids h
 /- The implication delegates to the canonical discrete-fibration owner. Its supplied
 `homLiftNonempty` and `homLiftSubsingleton` fields provide the actual lift and uniqueness data;
 `toInGroupoids` packages those into the groupoid-fibred projection without introducing a new
@@ -92,18 +84,6 @@ abbrev toBased : StrictPseudofunctor
     (FiberedCategoryOver.Sets C) (BasedCategory.{vS, w} C) :=
   ObjectProperty.FullSubbicategory.ι _
 
-variable (C) in
-/-- Forget discreteness from categories fibred in sets. Since both owners are full
-subbicategories of the same `BasedCategory C`, this strict pseudofunctor canonically acts on
-objects, `1`-morphisms, and `2`-morphisms.
-
-The source and target in the result type determine both object properties and all universe
-parameters; `BasedCategory.isFiberedInSets.le_isFiberedInGroupoids` is the canonical object-level
-forgetful map. -/
-def toGroupoids : StrictPseudofunctor
-    (FiberedCategoryOver.Sets C) (FiberedCategoryOver.Groupoids C) :=
-  FullSubbicategory.ιOfLE BasedCategory.isFiberedInSets.le_isFiberedInGroupoids
-
 /-- Build a bundled category fibred in sets over `C` from a functor to `C`. -/
 def ofFunctor
     {S : Type w} [Category.{vS} S] (p : S ⥤ C) [h : Functor.IsDiscreteFibration p] :
@@ -126,21 +106,6 @@ abbrev total (X : FiberedCategoryOver.Sets C) :=
 abbrev p (X : FiberedCategoryOver.Sets C) :=
   X.toBasedCategory.p
 
-/-- The underlying based category of `ofFunctor p` is the direct based-category owner for `p`. -/
-@[simp]
-theorem ofFunctor.toBasedCategory {S : Type w} [Category.{vS} S] (p : S ⥤ C)
-    [Functor.IsDiscreteFibration p] :
-    (ofFunctor p).toBasedCategory = BasedCategory.ofFunctor p := sorry
-
-/-- The total category of `ofFunctor p` is the source category of `p`. -/
-@[simp]
-theorem ofFunctor.total {S : Type w} [Category.{vS} S] (p : S ⥤ C)
-    [Functor.IsDiscreteFibration p] : (ofFunctor p).total = S := sorry
-
-/-- The canonical projection of `ofFunctor p` is the supplied functor `p`. -/
-@[simp]
-theorem ofFunctor.p {S : Type w} [Category.{vS} S] (p : S ⥤ C)
-    [Functor.IsDiscreteFibration p] : (ofFunctor p).p = p := sorry
 /- Proof strategy: unfold `ofFunctor`, `FiberedCategoryOver.Sets.p`, and
 `BasedCategory.ofFunctor`; the stored projection is definitionally `p`. -/
 
@@ -153,11 +118,6 @@ instance exposes the owner property to downstream fiber and cartesian-lift infer
 instance projectionInSets (X : FiberedCategoryOver.Sets C) :
     Functor.IsDiscreteFibration X.p := X.property
 
-/-- Categories fibred in sets form a `(2,1)`-category. This owner-level instance is available
-before the stronger local discreteness result `homIsDiscrete` in
-`Fibered.InSets.LocalDiscreteness` and records the immediate consequence of forgetting to
-categories fibred in groupoids. -/
-instance locallyGroupoid : IsLocallyGroupoid (FiberedCategoryOver.Sets C) := sorry
 /- Proof strategy: for each pair `X Y`, obtain groupoidality of the ambient based-functor hom
 from `BasedFunctor.homGroupoid` and the groupoid-fibred structure of `Y.p`, then transport it
 through `Bicategory.InducedBicategory.homGroupoid`. -/

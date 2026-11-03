@@ -63,19 +63,6 @@ abbrev torOneQuotientTargetRestrict (I : Ideal R) : ModuleCat R :=
   (ModuleCat.restrictScalars (algebraMap R S)).obj
     ((@torOneQuotientTarget R S M _ _ _ _ _ I) : ModuleCat S)
 
-/-- The natural change-of-rings map
-`Tor_1^R(S / IS, M) -> Tor_1^S(S / IS, S ⊗[R] M)`, with the target restricted to `R`. -/
-@[stacks 00MN "natural comparison"]
-noncomputable def comparison (I : Ideal R) :
-    ((@torOneQuotientSource R S M _ _ _ _ _ I) : ModuleCat R) ⟶
-      ((@torOneQuotientTargetRestrict R S M _ _ _ _ _ I) : ModuleCat R) := sorry
-
-/-- **Lemma 10.99.13** ([Stacks tag 00MN](https://stacks.math.columbia.edu/tag/00MN)):
-the natural change-of-rings map on first Tor is surjective. -/
-@[stacks 00MN]
-theorem comparison_surjective (I : Ideal R) :
-    Function.Surjective (comparison (R := R) (S := S) (M := M) I) := sorry
-
 end CategoryTheory.ModuleCat.Tor.QuotientBaseChange
 
 @[stacks 00MN "Tor owner"]

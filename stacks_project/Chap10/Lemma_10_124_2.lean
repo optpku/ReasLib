@@ -39,7 +39,6 @@ variable [Algebra.EssFiniteType R S]
 
 local notation "ClosedFiber" => Ideal.Fiber (maximalIdeal R) S
 
-
 /-
 Domain-style sampling:
 - primary domain: local quasi-finite algebra maps and Zariski-main finiteness over local rings;
@@ -64,36 +63,5 @@ Domain-style sampling:
 - derived API: quasi-finiteness at `maximalIdeal S` and the resulting finite-subalgebra
   localization witness.
 -/
-
-/-- The local source hypotheses, including the finite residue-field extension
-`ResidueField R → ResidueField S`, make `R → S` quasi-finite at the maximal ideal of `S`. -/
--- Proof sketch: write `S` as a localization of the canonical finite-type subalgebra supplied by
--- `Algebra.EssFiniteType`. Because `ClosedFiber` is a finite-type `ResidueField R`-algebra,
--- the hypothesis `hκ` and `ringKrullDim ClosedFiber = 0` match clause `(6)` of the isolated-point
--- criterion from Lemmas `10.122.1` and `10.122.4` for the unique point of the local closed fiber,
--- which is exactly the owner predicate `Algebra.QuasiFiniteAt R (maximalIdeal S)`.
-theorem quasiFiniteAt_maximalIdeal_of_closedFiber_dimZero
-    (hκ : Module.Finite (ResidueField R) (ResidueField S))
-    (hdim : ringKrullDim ClosedFiber = 0) :
-    Algebra.QuasiFiniteAt R (maximalIdeal S) := sorry
-
-
-/-- Stacks Lemma 10.124.2, tag `052V`: if `R → S` is a local homomorphism of local rings,
-`S` is essentially of finite type over `R`, and the canonical closed fiber
-`ClosedFiber = κ(R) ⊗[R] S`, equivalently `S ⧸ maximalIdeal R • S`, has Krull dimension zero,
-and the induced residue-field extension `ResidueField R → ResidueField S` is finite, then `S`
-is the localization of a finite
-`R`-subalgebra of `S`. -/
--- Proof sketch: first apply the previous theorem to obtain the canonical owner
--- `Algebra.QuasiFiniteAt R (maximalIdeal S)`. Present `S` by the canonical finite-type
--- subalgebra coming from `Algebra.EssFiniteType`, use Lemma `10.123.13` to shrink to a basic open
--- neighborhood on which the map is quasi-finite, and then apply Lemma `10.123.14` to replace
--- that neighborhood by the localization of a finite `R`-subalgebra of `S`.
-@[stacks 052V]
-theorem exists_finite_algebra_localization_of_essFiniteType_of_closedFiber_dimZero
-    (hκ : Module.Finite (ResidueField R) (ResidueField S))
-    (hdim : ringKrullDim ClosedFiber = 0) :
-    ∃ (A : Subalgebra R S) (M : Submonoid A),
-      Module.Finite R A ∧ IsLocalization M S := sorry
 
 end

@@ -34,12 +34,6 @@ variable {S : Scheme.{u}}
 def affineObjects (X : GroupoidsOver S) : ObjectProperty X.total :=
   (Scheme.affineOverProperty S).inverseImage X.p
 
-/-- An object of `X` lies in `affineObjects X` if and only if the scheme it
-lies over is affine. -/
-theorem mem_affineObjects_iff (X : GroupoidsOver S) (x : X.total) :
-    affineObjects X x ↔ IsAffine (X.p.obj x).left :=
-  sorry
-
 /-- The full subcategory `𝒳_affine` of objects of `X` lying over an affine
 scheme. -/
 abbrev Affine (X : GroupoidsOver S) :=
@@ -61,19 +55,9 @@ def Affine.mk {X : GroupoidsOver S} (x : X.total)
     (hx : IsAffine (X.p.obj x).left) : Affine X :=
   ⟨x, hx⟩
 
-/-- The underlying object of `Affine.mk x hx` is `x`. -/
-theorem Affine.mk_obj {X : GroupoidsOver S} (x : X.total)
-    (hx : IsAffine (X.p.obj x).left) : (Affine.mk x hx).obj = x :=
-  sorry
-
 /-- The chaotic topology on the associated affine site of `X`. -/
 abbrev affineTopology (X : GroupoidsOver S) : GrothendieckTopology (Affine X) :=
   ⊥
-
-/-- The topology of the associated affine site is the chaotic topology. -/
-theorem affineTopology_eq_bot (X : GroupoidsOver S) :
-    affineTopology X = ⊥ :=
-  sorry
 
 noncomputable section
 
@@ -95,32 +79,6 @@ def affineProjection (X : GroupoidsOver S) : Affine X ⥤ S.AffineOver where
       (X.p.map f.hom).left ≫ (X.p.map g.hom).left
     rw [X.p.map_comp]
     rfl
-
-/-- The object map of `affineProjection X` is `Scheme.AffineOver.mk` of the
-underlying affine scheme and structure morphism. -/
-theorem affineProjection_obj (X : GroupoidsOver S) (x : Affine X) :
-    (affineProjection X).obj x =
-      Scheme.AffineOver.mk (X.p.obj x.obj).left x.property (X.p.obj x.obj).hom :=
-  sorry
-
-/-- The scheme morphism underlying `affineProjection X` applied to `f` is the
-scheme morphism underlying `X.p.map f.hom`. -/
-theorem affineProjection_map (X : GroupoidsOver S) {x y : Affine X} (f : x ⟶ y) :
-    (Scheme.AffineOver.toScheme S).map ((affineProjection X).map f) =
-      (X.p.map f.hom).left :=
-  sorry
-
-/-- Forgetting from affine schemes over `S` after `affineProjection X` recovers
-the composite of the affine inclusion with the original projection of `X`. -/
-theorem affineProjection_comp_forget (X : GroupoidsOver S) :
-    affineProjection X ⋙ Scheme.AffineOver.forget S =
-      affineInclusion X ⋙ X.p :=
-  sorry
-
-/-- The restricted projection `𝒳_affine ⟶ (Aff/S)` is fibred in groupoids. -/
-instance affineProjection_isFiberedInGroupoids (X : GroupoidsOver S) :
-    Functor.IsFibered.InGroupoids (affineProjection X) :=
-  sorry
 
 end
 

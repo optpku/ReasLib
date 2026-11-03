@@ -111,31 +111,4 @@ local instance quasiRegularCounterexampleXQuotientSelfModule :
       (quasiRegularCounterexampleRing k ⧸ quasiRegularCounterexampleXIdeal k) :=
   Semiring.toModule
 
-/-- In the counterexample ring, the distinguished element `x` is a nonzerodivisor. -/
-theorem quasiRegularCounterexample_x_mem_nonZeroDivisors :
-    quasiRegularCounterexampleX k ∈ nonZeroDivisors (quasiRegularCounterexampleRing k) := sorry
-
-/-- In the quotient by `(x)`, the image of `y` is a quasi-regular singleton sequence. -/
-theorem quasiRegularCounterexample_y_mod_x_isQuasiRegular :
-    IsQuasiRegularSequence [quasiRegularCounterexampleYModX k] := sorry
-
-/-- The pair formed by the images of `x` and `y` is not quasi-regular. -/
-theorem quasiRegularCounterexample_pair_not_isQuasiRegular :
-    ¬ IsQuasiRegularSequence
-      [quasiRegularCounterexampleX k, quasiRegularCounterexampleY k] := sorry
-
-/-- Chap10 Remark 10 69 8: in the counterexample ring, having `x` as a nonzerodivisor and having
-the image of `y` in `A/(x)` quasi-regular does not force the pair `(x, y)` to be
-quasi-regular. -/
-@[stacks 065M]
-theorem quasiRegularCounterexample_shows_quasiRegular_append_criterion_fails :
-    ¬ (quasiRegularCounterexampleX k ∈ nonZeroDivisors (quasiRegularCounterexampleRing k) →
-        IsQuasiRegularSequence [quasiRegularCounterexampleYModX k] →
-        IsQuasiRegularSequence
-          [quasiRegularCounterexampleX k, quasiRegularCounterexampleY k]) := sorry
-
-#check @RingTheory.Sequence.QuasiRegular.comparisonMap
-#check @RingTheory.Sequence.isQuasiRegular_iff_injective
-#check @quasiRegularCounterexample_shows_quasiRegular_append_criterion_fails
-
 end Counterexample

@@ -30,15 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.Inertia
 
-/-- The canonical inertia comparison of an unramified morphism of algebraic
-stacks is an equivalence over the base if and only if the morphism induces an
-isomorphism of automorphism groups at every point of the source. -/
-@[stacks 0DU9]
-theorem comparison_isEquivalence_iff_forall_isIsoAt {S : Scheme.{u}}
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    (f : X ⟶ Y) [Unramified f] :
-    (toBasedFunctor (comparison f)).IsEquivalence ↔
-      ∀ x : |X|, automorphismGroup.IsIsoAt f x :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.Inertia

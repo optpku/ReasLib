@@ -28,11 +28,4 @@ universe u v
 `S`. If `𝒰 = {f_i : X_i ⟶ X}` is an fpqc covering of `X`, then there exists a
 refinement `𝒱 = {g_j : ofOver (T j) ⟶ X}` of `𝒰` which is an fpqc covering
 and such that each `T j` is a scheme over `S`. -/
-@[stacks 0419] #check
-  (AlgebraicGeometry.AlgebraicSpace.FpqcCovering.exists_schemeRefinement :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {ι : Type v}
-      (family : ι → Over X) (hfamily : FpqcCovering family),
-      ∃ (J : Type v) (T : J → Over S) (g : ∀ j, ofOver (T j) ⟶ X),
-        FpqcCovering (fun j ↦ Over.mk (g j)) ∧
-          Refines (ofArrows (fun j ↦ ofOver (T j)) g)
-            (ofArrows (fun i ↦ (family i).left) (fun i ↦ (family i).hom)))
+

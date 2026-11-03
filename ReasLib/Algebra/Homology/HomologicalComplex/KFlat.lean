@@ -40,16 +40,4 @@ variable {I : Type w} [AddMonoid I] [DecidableEq I]
 def IsKFlat (K : HomologicalComplex C c) : Prop :=
   K.IsKFlatFor (curriedTensor C) c c
 
-/-- Tensoring an acyclic complex with a K-flat complex gives an acyclic complex. -/
-lemma IsKFlat.acyclic_tensorObj {K : HomologicalComplex C c} (hK : K.IsKFlat)
-    {M : HomologicalComplex C c} [HasTensor M K] (hM : M.Acyclic) :
-    (tensorObj M K).Acyclic := sorry
-
-/-- A homological complex is K-flat exactly when totalized tensoring with it preserves acyclic
-complexes. -/
-theorem isKFlat_iff (K : HomologicalComplex C c) :
-    K.IsKFlat ↔
-      ∀ ⦃M : HomologicalComplex C c⦄ [HasTensor M K],
-        M.Acyclic → (tensorObj M K).Acyclic := sorry
-
 end HomologicalComplex

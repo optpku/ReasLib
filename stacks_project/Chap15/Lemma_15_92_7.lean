@@ -22,7 +22,5 @@ the source-facing recall while avoiding a second list-of-generators implementati
 
 /- Lemma 15.92.7 (Stacks `09B9`): if `M / I M = 0` for a finitely generated `I` and `M` is derived
 complete, then `M = 0`. -/
-@[stacks 09B9 "derived-complete Nakayama vanishing"]
-#check @ModuleCat.DerivedComplete.quotient_isZero
 
 end

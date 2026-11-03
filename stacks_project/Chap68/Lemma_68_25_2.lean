@@ -38,11 +38,4 @@ universal catenarity of `B` through `instUniversallyCatenary_ofOver`.
 hypothesis without an additional assumption. By the definition of `Points.base`,
 the resulting relative function is exactly
 `x ↦ δ (Points.base x) + (residueFieldTrdegAt (SchemeRealization.toBase X) x : ℤ)`. -/
-@[stacks 0ED5] #check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.instIsDimensionFunction_relativeDimensionFunction :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {B X : AlgebraicGeometry.AlgebraicSpace S}
-      [AlgebraicGeometry.AlgebraicSpace.UniversallyCatenary B] (f : X ⟶ B)
-      [AlgebraicGeometry.AlgebraicSpace.IsDecent X]
-      [AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType f]
-      (δ : AlgebraicGeometry.AlgebraicSpace.Points B → ℤ) [IsDimensionFunction δ],
-      IsDimensionFunction (AlgebraicGeometry.AlgebraicSpace.Hom.relativeDimensionFunction f δ))
+

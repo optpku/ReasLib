@@ -20,5 +20,4 @@ Lemma 15.91.15 states that `Tor₁^R(R', Coker(M → M_f))` vanishes for every `
 -/
 
 -- Lemma 15.91.15: first Tor vanishes on the cokernel of localization.
-@[stacks 0BP1 "Lemma 15.91.15"]
-#check @CategoryTheory.ModuleCat.Tor.isZero_one_extension_cokernel_toLocalizationAway_of_glueingPair
+

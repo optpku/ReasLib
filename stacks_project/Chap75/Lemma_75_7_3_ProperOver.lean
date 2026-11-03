@@ -21,13 +21,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.ClosedSubset
 
-/-- Properness over a base for a legacy algebraic-space closed subset. -/
-abbrev IsProperOver {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (T : Closeds (Points X)) : Prop :=
-  Proper ((ClosedSubspaceStructure.reduced T).ι ≫ f)
-
 /- A legacy typed view of the properness predicate. -/
-#check (IsProperOver : ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-  (T : Closeds (Points X)), Prop)
 
 end AlgebraicGeometry.AlgebraicSpace.ClosedSubset

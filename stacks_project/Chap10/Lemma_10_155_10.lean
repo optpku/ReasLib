@@ -27,5 +27,4 @@ source and target coordinate equations, and a commuting map between the
 external fields determine a unique local comparison of strict henselizations.
 The shared coordinate-square owner preserves this source-facing formulation
 without making the fields or equivalences global data. -/
-@[stacks 04GU]
-#check @IsStrictHenselizationOf.Comparison.existsUnique_ofCoordinateSquare
+

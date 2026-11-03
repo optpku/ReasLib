@@ -31,19 +31,4 @@ universe u
 
 namespace AlgebraicGeometry.Groupoids.Hom
 
-/-- If a property of algebraic-space morphisms is stable under base change and
-composition and fppf local on the target, the composite of two 1-morphisms of
-groupoid fibrations representable by algebraic spaces having that property
-also has that property. -/
-theorem has.comp {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    (P : MorphismProperty (AlgebraicSpace S))
-    [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget (AlgebraicSpace.fppfPrecoverage S)]
-    [P.IsStableUnderComposition]
-    (f : X ⟶ Y) (g : Y ⟶ Z)
-    (hf : relativelyRepresentableByAlgebraicSpaces f)
-    (hg : relativelyRepresentableByAlgebraicSpaces g)
-    (hfP : has P f) (hgP : has P g) : has P (f ≫ g) :=
-  sorry
-
 end AlgebraicGeometry.Groupoids.Hom

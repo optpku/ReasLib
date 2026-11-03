@@ -43,42 +43,6 @@ def IsAnnihilatedByKernel
 
 namespace IsAnnihilatedByKernel
 
-/-- Kernel annihilation can equivalently be tested on the sections of the kernel submodule of
-the source structure sheaf. -/
-theorem iff_kernel_smul_eq_zero
-    (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R)
-    (M : SheafOfModules.{v} S) :
-    IsAnnihilatedByKernel φ M ↔
-      ∀ U : Cᵒᵖ,
-        ∀ r : (kernel (unitToPushforwardObjUnit φ)).val.obj U,
-          ∀ m : M.val.obj U,
-            ((kernel.ι (unitToPushforwardObjUnit φ)).val.app U r) • m = 0 := sorry
-
-/-- Kernel annihilation is invariant under isomorphism of module sheaves. -/
-theorem iff_of_iso
-    (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R)
-    {M N : SheafOfModules.{v} S} (e : M ≅ N) :
-    IsAnnihilatedByKernel φ M ↔ IsAnnihilatedByKernel φ N := sorry
-
-/-- The kernel-annihilation object property is closed under isomorphisms. -/
-instance isClosedUnderIsomorphisms
-    (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R) :
-    ObjectProperty.IsClosedUnderIsomorphisms
-      (IsAnnihilatedByKernel φ : ObjectProperty (SheafOfModules.{v} S)) := sorry
-
-/-- Every pushed-forward module sheaf is annihilated by the kernel of the structure map. -/
-theorem of_pushforward
-    (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R)
-    (N : SheafOfModules.{v} R) :
-    IsAnnihilatedByKernel φ ((pushforward φ).obj N) := sorry
-
-/-- Every object in the essential image of module pushforward is annihilated by the kernel of
-the structure map. -/
-theorem of_mem_essImage
-    (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R)
-    {M : SheafOfModules.{v} S} (hM : (pushforward φ).essImage M) :
-    IsAnnihilatedByKernel φ M := sorry
-
 end IsAnnihilatedByKernel
 
 end SheafOfModules

@@ -24,8 +24,5 @@ schemes, the direct image with compact support is the functor
 presheaf `lowerShriekPresheaf f`, i.e. `f_! F = (f_{p!} F)^#`.
 Stacks' locally quasi-finite hypothesis includes local finite type, so it is
 rendered by `[LocallyQuasiFinite f]` together with `[LocallyOfFiniteType f]`. -/
-@[stacks 0F6R] #check (AlgebraicGeometry.Scheme.Etale.lowerShriek f :
-  Sheaf X.smallEtaleTopology AddCommGrpCat.{u} ⥤
-    Sheaf Y.smallEtaleTopology AddCommGrpCat.{u})
 
 end

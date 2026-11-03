@@ -31,22 +31,4 @@ variable {𝒜 : Type u₁} {𝒟' : Type u₂}
   [Category.{v₁} 𝒜] [Category.{v₂} 𝒟']
   [Abelian 𝒜]
 
-/-- Stacks 070K: if every cochain complex has a K-injective resolution, the right-derived
-indexing diagrams are essentially constant everywhere. -/
-@[stacks 070K]
-theorem RightDerived.EverywhereDefined.of_kInjective_resolutions
-    (F : HomotopyCategory 𝒜 (up ℤ) ⥤ 𝒟')
-    (h_resolution :
-      ∀ K : CochainComplex 𝒜 ℤ, Nonempty (CochainComplex.KInjectiveResolution K)) :
-    RightDerived.EverywhereDefined F (HomotopyCategory.quasiIso 𝒜 (up ℤ)) := sorry
-
-/-- Stacks 070K: the everywhere-definedness criterion produces a total right derived functor
-at quasi-isomorphisms. -/
-@[stacks 070K]
-theorem RightDerived.hasFunctor_of_kInjective_resolutions
-    (F : HomotopyCategory 𝒜 (up ℤ) ⥤ 𝒟')
-    (h_resolution :
-      ∀ K : CochainComplex 𝒜 ℤ, Nonempty (CochainComplex.KInjectiveResolution K)) :
-    F.HasRightDerivedFunctor (HomotopyCategory.quasiIso 𝒜 (up ℤ)) := sorry
-
 end CategoryTheory.Functor.KInjective

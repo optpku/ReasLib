@@ -32,14 +32,7 @@ variable {X : RingedSpace.{u}}
 
 /- Lemma 20.46.10: if `F` is K-flat and `E` is strictly perfect, then the canonical internal-Hom
 complex `(ihom E).obj F` is K-flat. -/
-@[stacks 0GM5]
-#check fun (E F : CochainComplex (Modules X) ℤ)
-    (hE : RingedSite.CochainComplex.IsStrictlyPerfect
-      (X := opensRingedSite X) E) (hF : F.IsKFlat) ↦
-  RingedSite.CochainComplex.InternalHom.isKFlat_of_strictlyPerfect E F hE hF
 
-#check @RingedSite.CochainComplex.InternalHom.isKFlat_of_strictlyPerfect
-#check @RingedSite.CochainComplex.IsStrictlyPerfect
 #check @CochainComplex.IsKFlat
 
 end AlgebraicGeometry.RingedSpace

@@ -21,9 +21,6 @@ idempotent. The corresponding factors are simultaneously complementary principal
 localizations away from the two idempotents.
 -/
 
-@[stacks 00EM "complementary open partition"]
-#check @PrimeSpectrum.exists_idempotent_basicOpen_eq_of_isCompl_open
-
 /- For the idempotent supplied above, these canonical owners give the product decomposition,
 identify both factors as localizations, and identify their spectra with the corresponding basic
 opens. Thus the factors are exposed concretely as quotients rather than hidden behind existential

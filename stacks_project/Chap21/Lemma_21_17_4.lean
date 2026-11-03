@@ -20,7 +20,4 @@ localization-complex API in ReasLib.
 
 /- Lemma 21.17.4 (0E8K): restriction to a localized ringed site preserves K-flat cochain
 complexes. -/
-@[stacks 0E8K]
-#check @SheafOfModules.RingedSite.CochainComplex.IsKFlat.localizedRestriction
 
-#check @RingedSite.Hom.localizedRestrictionComplex

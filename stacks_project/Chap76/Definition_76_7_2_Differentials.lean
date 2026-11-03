@@ -16,4 +16,3 @@ universe u
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.relativeDifferentials f : X.Modules)

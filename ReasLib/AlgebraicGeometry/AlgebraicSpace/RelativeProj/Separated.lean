@@ -26,14 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.RelativeProj
 
-/-- A morphism that is étale-locally the scheme relative `Proj` of a one-and-mul-preserving
-`Type u` section model of a quasicoherent commutative graded algebra sheaf, via the canonical
-structure morphism `etaleChartProj`, is separated. -/
-theorem separated
-    {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (𝒜 : GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X))
-    [𝒜.IsCommutative] (hqc : 𝒜.IsQuasicoherent)
-    {P : AlgebraicSpace S} (π : P ⟶ X)
-    (hπ : IsEtaleLocallyProj 𝒜 π) : Separated π := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.RelativeProj

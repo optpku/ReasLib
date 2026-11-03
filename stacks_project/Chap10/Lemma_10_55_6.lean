@@ -21,9 +21,6 @@ generated projective modules and one for finitely generated modules.
 -/
 
 /- Lemma 10.55.6 (1): `K₀(R₁ × R₂)` is the product of `K₀(R₁)` and `K₀(R₂)`. -/
-@[stacks 00JH "finite-projective K0 product decomposition"]
-#check @CategoryTheory.ModuleCat.K0.Product.Projective.equiv
 
 /- Lemma 10.55.6 (2): `K₀'(R₁ × R₂)` is the product of `K₀'(R₁)` and `K₀'(R₂)`. -/
-@[stacks 00JH "finite-module K0 product decomposition"]
-#check @CategoryTheory.ModuleCat.K0.Product.Finite.equiv
+

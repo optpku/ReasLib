@@ -44,17 +44,4 @@ abbrev subobjectSectionsSubmodule
     Submodule (sectionsRingOnOpen X U) (ℱ.val.obj (op U)) :=
   SheafOfModules.Subobject.sections 𝒢 (op U)
 
-/-- The section submodule of a subobject is the range of its section map. -/
-theorem subobjectSectionsSubmodule_def
-    {ℱ : X.Modules} (𝒢 : Subobject ℱ) (U : Opens X.carrier) :
-    subobjectSectionsSubmodule 𝒢 U = LinearMap.range (subobjectSectionsMap 𝒢 U) := sorry
-
-/-- Membership in the section submodule of a subobject is represented by a section of the
-subobject. -/
-theorem mem_subobjectSectionsSubmodule
-    {ℱ : X.Modules} (𝒢 : Subobject ℱ) (U : Opens X.carrier)
-    {x : ℱ.val.obj (op U)} :
-    x ∈ subobjectSectionsSubmodule 𝒢 U ↔
-      ∃ y : (𝒢 : X.Modules).val.obj (op U), subobjectSectionsMap 𝒢 U y = x := sorry
-
 end AlgebraicGeometry.RingedSpace.Modules

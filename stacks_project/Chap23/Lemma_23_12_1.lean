@@ -36,28 +36,10 @@ variable {R : Type u} [CommRing R] [IsNoetherianRing R]
 variable {ι : Type u} [Finite ι]
 variable (f : ι → R) (n : ℕ+)
 
-@[stacks 0GZ4 "powered Koszul--Tate approximation"]
-#check (KoszulComplex.Tate.Approximation.nonempty_canonical (R := R) f n :
-  Nonempty (KoszulComplex.Tate.Approximation.{u, x}
-    (KoszulComplex.DP.system f) n))
-
 end
 
-#check @KoszulComplex.DP.system
-#check @KoszulComplex.DP.stage
-#check @KoszulComplex.DP.transition
-#check @KoszulComplex.DP.tower
 #check @KoszulComplex.PowerQuotient.presentation
-#check @KoszulComplex.PowerQuotient.presentation_surjective
-#check @KoszulComplex.Tate.Resolution
-#check @KoszulComplex.Tate.Approximation
-#check @KoszulComplex.Tate.FromKoszul.IsCanonical
-#check @KoszulComplex.Tate.Comparison.FactorsTransition
-#check @KoszulComplex.Tate.ToKoszul.InducesQuotient
-#check @KoszulComplex.Tate.Approximation.degreeZeroIsBase
-#check @KoszulComplex.Tate.Approximation.augmentation_quasiIso
-#check @KoszulComplex.ChainDGA.augmentation
-#check @KoszulComplex.ChainDGA.homologyZeroMap_bijective
+
 #check @Ideal.powerSpan
 #check @Ideal.powerQuotientMap
-#check @TateResolution.HasFinitePositiveGenerators
+

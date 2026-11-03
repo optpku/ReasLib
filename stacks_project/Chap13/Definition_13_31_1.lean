@@ -17,4 +17,4 @@ import StacksCheckRecall
 
 /- Definition 13.31.1: equivalently, every morphism from an acyclic complex to the given complex
 is zero in the homotopy category. -/
-#check @CochainComplex.IsKInjective.iff_homotopy_zero
+

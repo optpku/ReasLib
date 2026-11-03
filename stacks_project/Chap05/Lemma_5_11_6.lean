@@ -19,5 +19,4 @@ The reusable finite-and-additive codimension characterization is owned by
 -/
 
 /- Lemma 5.11.6: catenarity is equivalent to finite, additive relative codimension. -/
-@[stacks 02I6]
-#check @TopologicalSpace.catenarySpace_iff_finite_codimBetween_and_codimBetween_additive
+

@@ -42,12 +42,4 @@ noncomputable def diagonalTransition (I : Ideal A) (n r : ℕ) (h : r ≤ n) :
       ((mk I A r r).comp
         (Submodule.inclusion (Ideal.PowerSubmodule.stage_antitone I h))))
 
-/-- The diagonal transition sends a representative in `I ^ n` to its class in
-`I ^ r / I ^ (2 * r)`. -/
-theorem diagonalTransition_mk (I : Ideal A) (n r : ℕ) (h : r ≤ n)
-    (x : Ideal.PowerSubmodule.stage I A n) :
-    (diagonalTransition I n r h).hom (mk I A n n x) =
-      mk I A r r
-        (Submodule.inclusion (Ideal.PowerSubmodule.stage_antitone I h) x) := sorry
-
 end Ideal.PowerSlice

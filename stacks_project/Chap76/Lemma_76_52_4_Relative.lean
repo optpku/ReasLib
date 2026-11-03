@@ -31,15 +31,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.locallyFiniteTorDimensionOver :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      ObjectProperty (ModuleDerived X))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.isPerfectRelativeTo_iff :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-      (f : X ⟶ Y) [Flat f] [LocallyOfFinitePresentation f] (E : ModuleDerived X),
-      AlgebraicGeometry.AlgebraicSpace.ModuleDerived.IsPerfectRelativeTo f E ↔
-        IsPseudoCoherent X E ∧
-          AlgebraicGeometry.AlgebraicSpace.ModuleDerived.locallyFiniteTorDimensionOver f E)

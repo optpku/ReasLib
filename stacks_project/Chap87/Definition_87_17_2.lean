@@ -26,8 +26,4 @@ universe u v
 /- Definition 87.17.2: Let `S` be a scheme. Let `X` be a formal algebraic space
 over `S`. We say `X` is quasi-compact if the equivalent conditions of
 Lemma 87.17.1 are satisfied. -/
-@[stacks 0AJA] #check (AlgebraicGeometry.IsFormalAlgebraicSpace.IsQuasiCompact :
-  ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-    (X : Sheaf (𝒮.bigTopology S) (Type (max u v))) [IsFormalAlgebraicSpace X], Prop)
+

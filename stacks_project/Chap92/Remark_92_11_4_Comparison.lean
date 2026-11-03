@@ -23,15 +23,3 @@ universe u
 
 noncomputable section
 
-#check (CategoryTheory.CommRingCat.Under.CotangentComplex.standardFace :
-  ∀ (A : CommRingCat.{u}) (B : Under A) {n : ℕ} (i : Fin (n + 2)),
-    standardTerm A B (op ⦋n + 1⦌) ⟶ standardTerm A B (op ⦋n⦌))
-
-#check (CategoryTheory.CommRingCat.Under.CotangentComplex.faceSub :
-  ∀ (A : CommRingCat.{u}) (B : Under A)
-    (x : (standardTerm A B (op ⦋1⦌)).right),
-    (standardTerm A B (op ⦋0⦌)).right)
-
-#check (CategoryTheory.CommRingCat.Under.CotangentComplex.toNaive :
-  ∀ (A : CommRingCat.{u}) (B : Under A),
-    obj A B ⟶ selfNaiveComplex A B)

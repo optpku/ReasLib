@@ -23,12 +23,4 @@ universe u v
 
 namespace Algebra.IsGeometricallyReduced
 
-/-- Over a perfect field, every reduced commutative algebra is geometrically
-reduced. -/
-@[stacks 00I4]
-theorem of_perfectField
-    {k : Type u} {R : Type v}
-    [Field k] [PerfectField k] [CommRing R] [Algebra k R] [IsReduced R] :
-    Algebra.IsGeometricallyReduced k R := sorry
-
 end Algebra.IsGeometricallyReduced

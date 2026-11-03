@@ -29,126 +29,11 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The fibre of `|R| → |U| × |U|` over the pair of scheme points `(u, u')`. -/
-def relationFibre {S : Scheme.{u}} {U : Over S} {R : AlgebraicSpace S}
-    (fst snd : R ⟶ ofOver U) (u u' : U.left) : Set (Points R) :=
-  {w | Points.map fst w = ofOver.pointsEquiv U u ∧
-      Points.map snd w = ofOver.pointsEquiv U u'}
-
-/-- Membership in `relationFibre fst snd u u'` is the pair of point-mapping equations. -/
-theorem relationFibre_iff {S : Scheme.{u}} {U : Over S} {R : AlgebraicSpace S}
-    (fst snd : R ⟶ ofOver U) (u u' : U.left) (w : Points R) :
-    w ∈ relationFibre fst snd u u' ↔
-      Points.map fst w = ofOver.pointsEquiv U u ∧
-        Points.map snd w = ofOver.pointsEquiv U u' :=
-  Iff.rfl
-
-/-- The fibre of `|U ×_X U| → |U| ×_{|X|} |U|` over `(u, u')` for the chosen
-self-pullback of `φ`. -/
-def selfRelationFibre {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S}
-    (φ : ofOver U ⟶ X) (u u' : U.left) : Set (Points (pullback φ φ)) :=
-  relationFibre (pullback.fst φ φ) (pullback.snd φ φ) u u'
-
-/-- `selfRelationFibre φ u u'` is `relationFibre` of the chosen self-pullback legs. -/
-theorem selfRelationFibre_eq {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S}
-    (φ : ofOver U ⟶ X) (u u' : U.left) :
-    selfRelationFibre φ u u' =
-      relationFibre (pullback.fst φ φ) (pullback.snd φ φ) u u' :=
-  rfl
-
-/-- Membership in the chosen self-relation fibre is the pair of point-mapping equations
-along `pullback.fst` and `pullback.snd`. -/
-theorem mem_selfRelationFibre_iff {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S}
-    (φ : ofOver U ⟶ X) (u u' : U.left) (w : Points (pullback φ φ)) :
-    w ∈ selfRelationFibre φ u u' ↔
-      Points.map (pullback.fst φ φ) w = ofOver.pointsEquiv U u ∧
-        Points.map (pullback.snd φ φ) w = ofOver.pointsEquiv U u' :=
-  Iff.rfl
-
-/-- The chosen self-relation fibre of `φ` over `(u, u')` is finite. -/
-def selfRelationFibreFinite {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S}
-    (φ : ofOver U ⟶ X) (u u' : U.left) : Prop :=
-  (selfRelationFibre φ u u').Finite
-
-/-- `selfRelationFibreFinite φ u u'` is finiteness of `selfRelationFibre φ u u'`. -/
-theorem selfRelationFibreFinite_iff {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {U : Over S} (φ : ofOver U ⟶ X) (u u' : U.left) :
-    selfRelationFibreFinite φ u u' ↔ (selfRelationFibre φ u u').Finite :=
-  Iff.rfl
-
-/-- Finiteness of the chosen self-relation fibre is equivalent to finiteness of the fibre
-of any `IsPullback` presentation of `U ×_X U`. -/
-theorem selfRelationFibreFinite_iff_isPullback {S : Scheme.{u}}
-    {X : AlgebraicSpace S} {U : Over S} (φ : ofOver U ⟶ X) {R : AlgebraicSpace S}
-    (fst snd : R ⟶ ofOver U) (h : IsPullback fst snd φ φ) (u u' : U.left) :
-    selfRelationFibreFinite φ u u' ↔ (relationFibre fst snd u u').Finite :=
-  sorry
-
-/-- There exist an étale morphism from a scheme to `X` and points over `x` with finite
-self-relation fibre. -/
-def existsEtaleRelationFiniteFibre {S : Scheme.{u}} (X : AlgebraicSpace S)
-    (x : Points X) : Prop :=
-  ∃ (U : Over S) (φ : ofOver U ⟶ X), Etale φ ∧
-    ∃ u u' : U.left, Points.mapOfOver φ u = x ∧ Points.mapOfOver φ u' = x ∧
-      selfRelationFibreFinite φ u u'
-
 namespace existsEtaleRelationFiniteFibre
-
-/-- An étale morphism from a scheme with a pair of points over `x` whose self-relation
-fibre is finite witnesses `existsEtaleRelationFiniteFibre`. -/
-theorem of {S : Scheme.{u}} {X : AlgebraicSpace S} {x : Points X} {U : Over S}
-    (φ : ofOver U ⟶ X) [Etale φ] (u u' : U.left) (hu : Points.mapOfOver φ u = x)
-    (hu' : Points.mapOfOver φ u' = x) (hfin : selfRelationFibreFinite φ u u') :
-    existsEtaleRelationFiniteFibre X x :=
-  ⟨U, φ, inferInstance, u, u', hu, hu', hfin⟩
-
-/-- `existsEtaleRelationFiniteFibre X x` supplies an étale morphism from a scheme and
-points over `x` with finite self-relation fibre. -/
-theorem spec {S : Scheme.{u}} {X : AlgebraicSpace S} {x : Points X}
-    (h : existsEtaleRelationFiniteFibre X x) :
-    ∃ (U : Over S) (φ : ofOver U ⟶ X), Etale φ ∧
-      ∃ u u' : U.left, Points.mapOfOver φ u = x ∧ Points.mapOfOver φ u' = x ∧
-        selfRelationFibreFinite φ u u' :=
-  h
 
 end existsEtaleRelationFiniteFibre
 
-/-- Every étale morphism from a scheme to `X` has finite self-relation fibre over every
-pair of points mapping to `x`. -/
-def forallEtaleRelationFiniteFibre {S : Scheme.{u}} (X : AlgebraicSpace S)
-    (x : Points X) : Prop :=
-  ∀ (U : Over S) (φ : ofOver U ⟶ X) [Etale φ] (u u' : U.left),
-    Points.mapOfOver φ u = x → Points.mapOfOver φ u' = x →
-      selfRelationFibreFinite φ u u'
-
-/-- `forallEtaleRelationFiniteFibre X x` means every étale morphism from a scheme to `X`
-has finite self-relation fibre over every pair of points mapping to `x`. -/
-theorem forallEtaleRelationFiniteFibre_iff {S : Scheme.{u}} (X : AlgebraicSpace S)
-    (x : Points X) :
-    forallEtaleRelationFiniteFibre X x ↔
-      ∀ (U : Over S) (φ : ofOver U ⟶ X) [Etale φ] (u u' : U.left),
-        Points.mapOfOver φ u = x → Points.mapOfOver φ u' = x →
-          selfRelationFibreFinite φ u u' :=
-  Iff.rfl
-
 namespace forallEtaleRelationFiniteFibre
-
-/-- A universal finite self-relation-fibre condition on étale morphisms from schemes to
-`X` witnesses `forallEtaleRelationFiniteFibre`. -/
-theorem of {S : Scheme.{u}} {X : AlgebraicSpace S} {x : Points X}
-    (h : ∀ (U : Over S) (φ : ofOver U ⟶ X) [Etale φ] (u u' : U.left),
-      Points.mapOfOver φ u = x → Points.mapOfOver φ u' = x →
-        selfRelationFibreFinite φ u u') :
-    forallEtaleRelationFiniteFibre X x :=
-  h
-
-/-- Under `forallEtaleRelationFiniteFibre X x`, every étale morphism from a scheme to `X`
-has finite self-relation fibre over every pair of points mapping to `x`. -/
-theorem spec {S : Scheme.{u}} {X : AlgebraicSpace S} {x : Points X}
-    (h : forallEtaleRelationFiniteFibre X x) (U : Over S) (φ : ofOver U ⟶ X)
-    [Etale φ] (u u' : U.left) (hu : Points.mapOfOver φ u = x)
-    (hu' : Points.mapOfOver φ u' = x) : selfRelationFibreFinite φ u u' :=
-  h U φ u u' hu hu'
 
 end forallEtaleRelationFiniteFibre
 
@@ -207,45 +92,5 @@ theorem spec {S : Scheme.{u}} {X : AlgebraicSpace S} {x : Points X}
   h
 
 end existsMonoFieldValuedPoint
-
-/-- For a point of an algebraic space, finite self-relation fibres on one étale
-scheme chart, finite self-relation fibres on every étale scheme chart, a field-valued
-representative with étale quasi-compact self-relation projections, and a monomorphic
-field-valued representative are equivalent. -/
-theorem finiteRelationFibre_tfae {S : Scheme.{u}} (X : AlgebraicSpace S)
-    (x : Points X) :
-    List.TFAE [existsEtaleRelationFiniteFibre X x, forallEtaleRelationFiniteFibre X x,
-      existsEtaleQuasiCompactFieldSelfRelation X x, existsMonoFieldValuedPoint X x] :=
-  sorry
-
-/-- Existence of an étale chart with finite self-relation fibre over `x` is equivalent to
-existence of a monomorphism from the spectrum of a field in the class of `x`. -/
-theorem existsEtaleRelationFiniteFibre_iff_existsMonoFieldValuedPoint
-    {S : Scheme.{u}} (X : AlgebraicSpace S) (x : Points X) :
-    existsEtaleRelationFiniteFibre X x ↔ existsMonoFieldValuedPoint X x :=
-  (finiteRelationFibre_tfae X x).out 0 3
-
-/-- Existence of an étale scheme chart with finite self-relation fibre above a point
-is equivalent to finiteness for every étale scheme chart and pair above that point. -/
-theorem existsEtaleRelationFiniteFibre_iff_forall {S : Scheme.{u}}
-    (X : AlgebraicSpace S) (x : Points X) :
-    existsEtaleRelationFiniteFibre X x ↔ forallEtaleRelationFiniteFibre X x :=
-  (finiteRelationFibre_tfae X x).out 0 1
-
-/-- Universal finiteness of étale-chart self-relation fibres above a point is equivalent
-to a field-valued representative with both self-relation projections étale and quasi-compact. -/
-theorem forallEtaleRelationFiniteFibre.iff_exists_fieldRelation
-    {S : Scheme.{u}} (X : AlgebraicSpace S) (x : Points X) :
-    forallEtaleRelationFiniteFibre X x ↔
-      existsEtaleQuasiCompactFieldSelfRelation X x :=
-  (finiteRelationFibre_tfae X x).out 1 2
-
-/-- Existence of a field-valued representative with étale quasi-compact self-relation
-projections is equivalent to existence of a monomorphic field-valued representative. -/
-theorem existsEtaleQuasiCompactFieldSelfRelation_iff_existsMonoFieldValuedPoint
-    {S : Scheme.{u}} (X : AlgebraicSpace S) (x : Points X) :
-    existsEtaleQuasiCompactFieldSelfRelation X x ↔
-      existsMonoFieldValuedPoint X x :=
-  (finiteRelationFibre_tfae X x).out 2 3
 
 end AlgebraicGeometry.AlgebraicSpace

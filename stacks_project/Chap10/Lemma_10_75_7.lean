@@ -20,5 +20,4 @@ textbook entry point and its Stacks tag.
 -/
 
 -- Lemma 10.75.7, tag `0AZ4`: every `Tor` degree of finite modules over a Noetherian ring is finite.
-@[stacks 0AZ4]
-#check @CategoryTheory.ModuleCat.Tor.finite
+

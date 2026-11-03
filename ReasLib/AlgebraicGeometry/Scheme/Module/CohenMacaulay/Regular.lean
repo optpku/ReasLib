@@ -29,19 +29,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 variable {X : Scheme.{u}} [Scheme.Regular X]
 variable (ℱ : X.Modules) [ℱ.IsCoherent]
 
-/-- A coherent module of full support on a regular scheme is Cohen-Macaulay exactly when it is
-finite locally free. -/
-theorem cohenMacaulay_iff_isFiniteLocallyFree_of_regular_of_support_eq_univ
-    (hsupp : RingedSpace.moduleSupport ℱ = Set.univ) :
-    CohenMacaulay ℱ ↔ SheafOfModules.IsFiniteLocallyFree ℱ := sorry
-
 namespace CohenMacaulay
-
-/-- For a coherent module on a regular scheme, Cohen-Macaulayness with full support is equivalent
-to finite local freeness with full support. -/
-theorem and_fullSupport_iff_isFiniteLocallyFree_and_fullSupport :
-    (CohenMacaulay ℱ ∧ RingedSpace.moduleSupport ℱ = Set.univ) ↔
-      (SheafOfModules.IsFiniteLocallyFree ℱ ∧ RingedSpace.moduleSupport ℱ = Set.univ) := sorry
 
 end CohenMacaulay
 

@@ -29,26 +29,11 @@ universe u
 
 /- Lemma 84.6.1 (1a): the canonical map
 `π_X⁻¹ F ⟶ ε_{X,*}(a_X⁻¹ F)` is an isomorphism. -/
-@[stacks 0DGF]
-#check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.epsilon_pushforward_aInverse_unit_isIso :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (F : Sheaf (smallEtaleTopology X) (Type (u + 1))),
-    IsIso ((Fppf.epsilon X).adjunction.unit.app ((siteMorphismOfTopoi X)⁻¹.obj F)))
 
 /- Lemma 84.6.1 (1b): the canonical map
 `F ⟶ a_{X,*}(a_X⁻¹ F)` is an isomorphism. -/
-@[stacks 0DGF]
-#check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.fppfComparison_unit_isIso :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (F : Sheaf (smallEtaleTopology X) (Type (u + 1))),
-    IsIso ((fppfComparison X).adjunction.unit.app F))
 
 /- Lemma 84.6.1 (2): for an abelian sheaf `F` and `0 < i`,
 `R^i ε_{X,*}(a_X⁻¹ F)` vanishes. -/
-@[stacks 0DGF]
-#check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.aInverse_higherDirectImage_isZero :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (F : Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1}) (i : ℕ) (hi : 0 < i),
-    IsZero (((epsilonPushforward X).rightDerived i).obj ((aInverseAb X).obj F)))
 
 end

@@ -39,28 +39,9 @@ namespace AlgebraicGeometry.AlgebraicStack
 that left vertical arrow by `Δ_U`, as in Lemma 101.6.6.
 The condition `DM f` is precisely that the relative diagonal is unramified;
 the generic implication below also retains the explicit diagonal hypothesis. -/
-@[stacks 0DU8] #check (AlgebraicGeometry.AlgebraicStack.inertiaComparison_has :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) {U : AlgebraicSpace S}
-    (x : U.toGroupoids ⟶ X) (P : MorphismProperty (AlgebraicSpace S))
-    (hP : Groupoids.Hom.has P (Hom.diagonal.{u + 1, u, u + 1} f)),
-    Groupoids.Hom.has P (isomComparison f x x))
 
 -- The canonical unramified theorem applies to any pair of maps.
-#check (AlgebraicGeometry.AlgebraicStack.isomComparison_unramified :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [DM f]
-    {T : AlgebraicSpace S} (x1 x2 : T.toGroupoids ⟶ X),
-    Groupoids.Hom.has (@AlgebraicSpace.Unramified S)
-      (isomComparison f x1 x2))
 
 -- The étale specialization retains its explicit diagonal hypothesis.
-#check (AlgebraicGeometry.AlgebraicStack.inertiaComparison_etale :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) {U : AlgebraicSpace S}
-    (x : U.toGroupoids ⟶ X)
-    (hP : Groupoids.Hom.has (@AlgebraicSpace.Etale S)
-      (Hom.diagonal.{u + 1, u, u + 1} f)),
-    Groupoids.Hom.has (@AlgebraicSpace.Etale S) (isomComparison f x x))
 
 end AlgebraicGeometry.AlgebraicStack

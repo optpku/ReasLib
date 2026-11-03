@@ -62,10 +62,6 @@ noncomputable def ι (I : Ideal R) :
     tilde (ModuleCat.of R I) ⟶ SheafOfModules.unit (Spec R).ringCatSheaf :=
   tilde.map (ModuleCat.ofHom I.subtype) ≫ (tildeSelf (R := R)).hom
 
-/-- The canonical inclusion `Ĩ ⟶ 𝒪` is a monomorphism in the scheme-module category. -/
-@[stacks 01IG "tilde ideal is a subobject", instance]
-theorem ι_mono (I : Ideal R) : Mono (ι I) := sorry
-
 /-- The inclusion `Ĩ ⟶ 𝒪`, transported to the underlying ringed-space module category. -/
 @[stacks 01IG "tilde ideal inclusion on the underlying ringed space"]
 noncomputable def toRingedSpaceι (I : Ideal R) :
@@ -73,55 +69,7 @@ noncomputable def toRingedSpaceι (I : Ideal R) :
       SheafOfModules.unit (Spec R).toRingedSpace.ringCatSheaf :=
   (Scheme.Modules.toRingedSpace (Spec R)).map (ι I)
 
-/-- The transported inclusion `Ĩ ⟶ 𝒪` is a monomorphism. -/
-@[stacks 01IG "underlying tilde ideal is a subobject", instance]
-theorem toRingedSpaceι_mono (I : Ideal R) : Mono (toRingedSpaceι I) := sorry
-
-/-- The ideal subobject of `Spec R` represented explicitly by `Ĩ ⟶ 𝒪`. -/
-@[stacks 01IG "affine tilde ideal subobject"]
-noncomputable def subobject (I : Ideal R) : Scheme.IdealSubobject (Spec R) :=
-  Subobject.mk (toRingedSpaceι I)
-
-/-- The module represented by the affine ideal subobject is concretely the tilde sheaf `Ĩ`. -/
-@[stacks 01IG "affine ideal subobject is tilde"]
-noncomputable def moduleIso (I : Ideal R) :
-    (subobject I).toModule ≅
-      (Scheme.Modules.toRingedSpace (Spec R)).obj (tilde (ModuleCat.of R I)) :=
-  Subobject.underlyingIso (toRingedSpaceι I)
-
-/-- The concrete tilde comparison identifies the represented subobject arrow with `Ĩ ⟶ 𝒪`. -/
-@[reassoc (attr := simp), stacks 01IG "tilde ideal arrow comparison"]
-theorem moduleIso_hom_arrow (I : Ideal R) :
-    (moduleIso I).hom ≫ toRingedSpaceι I = (subobject I).arrow := sorry
-
 end tildeIdeal
-
-/-- The quotient-map kernel datum is the affine ideal-sheaf datum induced from `I` on global
-sections. -/
-@[simp, stacks 01IG "affine quotient kernel datum"]
-theorem quotientMap_ker (I : Ideal R) :
-    (quotientMap I).ker = Scheme.IdealSheafData.ofIdealTop
-      (I.map (Scheme.ΓSpecIso R).inv.hom) := sorry
-
-/-- The ideal subobject represented by the quotient-map kernel datum is the explicit tilde ideal
-subobject. -/
-@[simp, stacks 01IG "affine quotient kernel subobject"]
-theorem quotientMap_ker_toSubobject (I : Ideal R) :
-    (quotientMap I).ker.toSubobject = tildeIdeal.subobject I := sorry
-
-/-- The kernel ideal subobject of the quotient closed immersion is the explicit tilde ideal
-subobject. -/
-@[simp, stacks 01IG "affine quotient kernel ideal subobject"]
-theorem quotientMap_kernelIdealSubobject (I : Ideal R) :
-    LocallyRingedSpace.Hom.kernelIdealSubobject (quotientMap I).toLRSHom =
-      tildeIdeal.subobject I := sorry
-
-/-- The map `Spec (R ⧸ I) ⟶ Spec R` is the closed subspace associated to the
-quasi-coherent ideal subobject represented by `Ĩ`. -/
-@[stacks 01IG "affine quotient associated to tilde ideal"]
-theorem quotientMap_isAssociated (I : Ideal R) :
-    LocallyRingedSpace.ClosedSubspace.IsAssociated
-      (quotientMap I).toLRSHom (tildeIdeal.subobject I) := sorry
 
 /-- The affine quotient map is a closed immersion, so its scheme-theoretic image map is an
 isomorphism. -/

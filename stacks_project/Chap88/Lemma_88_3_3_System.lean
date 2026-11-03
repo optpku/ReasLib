@@ -19,8 +19,4 @@ The stage complex is owned by the adic naive cotangent inverse-system API.
 universe u
 
 /- Lemma 88.3.3: the polynomial Jacobian complex at each positive adic stage. -/
-#check (Algebra.NaiveCotangent.Adic.stageComplex :
-  ∀ {A B ι : Type u} [CommRing A] [CommRing B] [Algebra A B],
-    (I : Ideal A) → Algebra.NaiveCotangent.Adic.Presentation A B I ι →
-      [Fintype ι] → (n : ℕ) →
-        ChainComplex (ModuleCat (B ⧸ Algebra.NaiveCotangent.Adic.stageIdeal I n)) ℕ)
+

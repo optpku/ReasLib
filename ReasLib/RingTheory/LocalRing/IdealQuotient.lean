@@ -35,11 +35,6 @@ namespace idealSmulQuot
 def mk {I : Ideal R} : I → idealSmulQuot I :=
   Submodule.Quotient.mk
 
-/-- The class of `x` vanishes if and only if the underlying element of `R` lies in `m_R * I`. -/
-theorem mk_eq_zero_iff {I : Ideal R} (x : I) :
-    mk x = 0 ↔ (x : R) ∈ maximalIdeal R * I :=
-  sorry
-
 /-- `I ⧸ m_R I` is a vector space over the residue field. -/
 instance moduleResidueField {I : Ideal R} : Module (ResidueField R) (idealSmulQuot I) :=
   inferInstanceAs <| Module (R ⧸ maximalIdeal R) (I ⧸ (maximalIdeal R • ⊤ : Submodule R I))

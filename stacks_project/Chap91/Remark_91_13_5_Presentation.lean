@@ -36,8 +36,4 @@ variable {G : SheafOfModules (ringSheaf J O)}
 variable [HasSheafify J AddCommGrpCat.{w}]
 
 /- The lifted generators induce a map from the presentation conormal module to the kernel. -/
-#check (SheafOfModules.RingedSite.FirstOrderThickening.Solution.conormalHom :
-  (S : Solution (𝟙 O_B) (isSquareZero_id O_B) fSharp G (zeroKernelMap fSharp G)) →
-  (E : Sheaf J (Type w)) → (α' : E ⟶ (sheafForget J).obj S.middle) →
-  (α : E ⟶ FreeAlgebra.Presentation.generators (Under.mk fSharp)) →
-  assignOf S E α' = α → ((Presentation.ofGenerators E α).X (-1) ⟶ G))
+

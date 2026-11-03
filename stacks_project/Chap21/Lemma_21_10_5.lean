@@ -31,14 +31,3 @@ variable [HasSheafify J AddCommGrpCat.{max u v}]
 
 end LeftExact
 
-@[stacks 03AY "derived sheaf inclusion as a cohomology presheaf"]
-#check @cohomologyPresheafIso
-
-@[stacks 03AY "derived sheaf inclusion comparison"]
-#check @cohomologyPresheafComparison
-
-@[stacks 03AY "objectwise derived sheaf inclusion comparison"]
-#check @CohomologyPresheaf.objIso
-
-@[stacks 03AY "evaluated derived sheaf inclusion comparison"]
-#check @CohomologyPresheaf.appIso

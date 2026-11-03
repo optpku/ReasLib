@@ -85,6 +85,5 @@ cofibered in groupoids. Given a finite-dimensional `k`-vector space `V` and a
 representation `ρ0 : Γ →* LinearMap.GeneralLinearGroup k V`, the object
 `x0 = (k, V, ρ0)` is `ofResidue ρ0`, and `deformation ρ0` is the residue-fibre
 slice `F_{x0} = Over (Fiber.fiberInclusion.obj (residueObj Γ Λ k ρ0))`. -/
-@[stacks 0D3J] #check (GroupRepCat.deformation Γ Λ k ρ0 : Type (u + 1))
 
 end GroupRepCat

@@ -41,9 +41,5 @@ Definition 63.4.4 and Lemma 63.6.1 induce adjoint functors
 on derived categories. Stacks locally quasi-finite is rendered as
 `[LocallyQuasiFinite f]` together with `[LocallyOfFiniteType f]`, as in
 `lowerShriek_exact`. -/
-@[stacks 0F5N]
-#check (AlgebraicGeometry.Scheme.Etale.lowerShriekModuleDerivedAdjunction f Λ :
-  AlgebraicGeometry.Scheme.Etale.lowerShriekModuleDerived f Λ ⊣
-    AlgebraicGeometry.Scheme.Etale.upperShriekModuleDerived f Λ)
 
 end

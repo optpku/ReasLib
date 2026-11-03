@@ -35,23 +35,4 @@ attribute [local reducible] Scheme.Opens.toScheme
 variable {X U : Scheme.{v}} {j : U ⟶ X}
 variable [IsNoetherian X] [IsNoetherian U] [IsOpenImmersion j]
 
-/-- A positive inverse system of bounded coherent complexes is presented by a Deligne system
-if and only if each of its restrictions to a member of a finite open cover is presented by a
-Deligne system for the restricted open immersion. -/
-theorem exists_proIso_deligne_iff_restrict
-    (K : PNatInverseSystem Dᵇ[SheafOfModules.isCoherent X.ringCatSheaf])
-    {r : ℕ} (W : Fin r → X.Opens) (hW : TopologicalSpace.IsOpenCover W) :
-    (∃ S : DeligneSystem j,
-      Nonempty (boundedProObject K ≅ S.proObject)) ↔
-      ∀ i : Fin r,
-        ∃ S : DeligneSystem
-          (j ∣_ W i : U.restrict (j ⁻¹ᵁ W i).isOpenEmbedding ⟶
-            X.restrict (W i).isOpenEmbedding),
-        Nonempty
-          ((@Pro.lim (DerivedCategory (X.restrict (W i).isOpenEmbedding).Modules) _
-              (OrderDual ℕ+) _ _ _ _).obj
-                (K ⋙ ambient (SheafOfModules.isCoherent X.ringCatSheaf) ⋙
-                  RingedSpace.modulePullbackDerived (W i).ι.toShHom) ≅
-            S.proObject) := sorry
-
 end AlgebraicGeometry.Scheme.ModuleDerived

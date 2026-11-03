@@ -28,26 +28,5 @@ attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHas
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Abelian X.Modules] [Abelian Y.Modules] [HasInjectiveResolutions X.Modules]
-    (F : X.Modules)
-
-/-- The integer-degree higher direct image of a module sheaf, zero in negative degrees. -/
-def higherDirectImageInt (q : ℤ) : Y.Modules :=
-  match q with
-  | .ofNat n => higherDirectImage f F n
-  | .negSucc _ => (HasZeroObject.zero' Y.Modules).zero
-
-/-- Integer-degree higher direct images agree with ordinary higher direct images in
-nonnegative degrees. -/
-@[simp]
-theorem higherDirectImageInt_ofNat (n : ℕ) :
-    higherDirectImageInt f F (Int.ofNat n) = higherDirectImage f F n :=
-  rfl
-
-/-- Integer-degree higher direct images are the zero module sheaf in negative degrees. -/
-@[simp]
-theorem higherDirectImageInt_negSucc (n : ℕ) :
-    higherDirectImageInt f F (Int.negSucc n) = (HasZeroObject.zero' Y.Modules).zero :=
-  rfl
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

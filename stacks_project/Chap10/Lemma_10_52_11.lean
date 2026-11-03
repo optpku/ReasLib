@@ -57,12 +57,5 @@ annihilator. -/
 
 /- Lemma 10.52.11 (4) (00J3): the multiplicity of a maximal ideal among the factors equals the
 length of the localized module. -/
-@[stacks 00J3 "(4)"]
-#check (Module.CompositionSeries.multiplicity_eq_length_localized (R := R) (M := M) :
-  ∀ (s : CompositionSeries (Submodule R M)),
-    s.head = ⊥ → s.last = ⊤ → ∀ (m : MaximalSpectrum R),
-      (Module.CompositionSeries.multiplicity s m : ℕ∞) =
-        Module.length (Localization.AtPrime m.asIdeal)
-          (LocalizedModule.AtPrime m.asIdeal M))
 
 end

@@ -26,9 +26,4 @@ variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {f 
 
 namespace IsSpectralMap
 
-/-- Lemma 5.12.7 (2): the range of a spectral map is retrocompact. -/
-@[stacks 04Z9 "ranges of quasi-compact maps are retrocompact"]
-theorem isRetrocompact_range (hf : IsSpectralMap f) :
-    IsRetrocompact (range f) := sorry
-
 end IsSpectralMap

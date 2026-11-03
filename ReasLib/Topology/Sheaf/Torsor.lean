@@ -32,34 +32,4 @@ namespace CategoryTheory.Sheaf.Torsor
 variable {X : TopCat.{u}}
 variable {G : X.Sheaf GrpCat.{u}}
 
-/-- Definition 20.4.1 [02FO]: the trivial torsor has a section over every open subset. -/
-@[stacks 02FO]
-theorem nonempty_sections_trivial (U : Opens X) :
-    Nonempty ((trivial G).Sections U) := sorry
-
-/-- A torsor section exists after restricting to a sufficiently small open neighborhood of a
-point already lying in the given open subset. -/
-theorem exists_open_nhdsWithin_nonempty_sections (P : Torsor G) (U : Opens X) {x : X}
-    (hx : x ∈ U) :
-    ∃ V : Opens X, V ≤ U ∧ x ∈ V ∧ Nonempty (P.Sections V) := sorry
-
-/-- Definition 20.4.1 [02FO]: every point has an open neighborhood on which a torsor has a
-section. -/
-@[stacks 02FO]
-theorem locally_nonempty (P : Torsor G) (x : X) :
-    ∃ U : Opens X, x ∈ U ∧ Nonempty (P.Sections U) := sorry
-
-/-- Site-theoretic global sections of a torsor on a topological space are nonempty exactly when
-its sections over the top open are nonempty. -/
-@[simp, stacks 02FP "topological torsor global sections at the top open"]
-theorem nonempty_globalSections_iff_nonempty_sections_top (P : Torsor G) :
-    Nonempty ((Sheaf.Γ (Opens.grothendieckTopology X) (Type u)).obj P.carrier) ↔
-      Nonempty (P.Sections (⊤ : Opens X)) := sorry
-
-/-- Lemma 20.4.2 (02FP): a torsor on a topological space is trivial if and only if it has a
-section over the top open. -/
-@[stacks 02FP "topological torsor triviality criterion"]
-theorem isTrivial_iff_nonempty_sections_top (P : Torsor G) :
-    P.IsTrivial ↔ Nonempty (P.Sections (⊤ : Opens X)) := sorry
-
 end CategoryTheory.Sheaf.Torsor

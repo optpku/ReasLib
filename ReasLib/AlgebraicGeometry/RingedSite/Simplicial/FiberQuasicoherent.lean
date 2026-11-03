@@ -52,37 +52,4 @@ variable [∀ (n : SimplexCategory) (U : F.obj (op n)),
 variable [∀ (n : SimplexCategory) (U : F.obj (op n)),
     (((J (op n)).toGrothendieck).over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-/-- A module over a sheaf of rings on a fiberwise total simplicial site is quasi-coherent
-if and only if it is cartesian and every fiber restriction is quasi-coherent. -/
-@[stacks 0D7M]
-theorem module_isQuasicoherent_iff
-    (M : SheafOfModules.{w} (fiberTotalRingedSite F J O).structureSheaf) :
-    M.IsQuasicoherent ↔
-      Module.IsCartesian F J O M ∧
-        ∀ n : SimplexCategory, ((moduleComponent F J O n).obj M).IsQuasicoherent :=
-  sorry
-
-/-- A quasi-coherent module on a fiberwise total simplicial site is cartesian. -/
-instance instModuleIsCartesian_of_isQuasicoherent
-    (M : SheafOfModules.{w} (fiberTotalRingedSite F J O).structureSheaf)
-    [M.IsQuasicoherent] :
-    Module.IsCartesian F J O M :=
-  sorry
-
-/-- Every fiber restriction of a quasi-coherent module on the total site is quasi-coherent. -/
-instance instModuleComponent_isQuasicoherent
-    (M : SheafOfModules.{w} (fiberTotalRingedSite F J O).structureSheaf)
-    [M.IsQuasicoherent] (n : SimplexCategory) :
-    ((moduleComponent F J O n).obj M).IsQuasicoherent :=
-  sorry
-
-/-- A cartesian module on a fiberwise total simplicial site with quasi-coherent fiber
-restrictions is quasi-coherent. -/
-instance instIsQuasicoherent_of_isCartesian
-    (M : SheafOfModules.{w} (fiberTotalRingedSite F J O).structureSheaf)
-    [Module.IsCartesian F J O M]
-    [∀ n : SimplexCategory, ((moduleComponent F J O n).obj M).IsQuasicoherent] :
-    M.IsQuasicoherent :=
-  sorry
-
 end CategoryTheory.Grothendieck

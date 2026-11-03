@@ -33,13 +33,5 @@ variable {X Y : SSet.{u}} (f : X ⟶ Y)
 
 /- Definition 14.30.1: a trivial Kan fibration is surjective on vertices and has every
 positive-dimensional boundary filler. -/
-@[stacks 08NL "Definition 14.30.1 (vertex and boundary characterization)"]
-#check (I.rlp.boundary.iff_zero_surjective f :
-  I.rlp f ↔
-    Function.Surjective (f.app (op ⦋0⦌)) ∧
-      ∀ n : ℕ, HasLiftingProperty (∂Δ[n + 1].ι) f)
 
-#check I.rlp.boundary.hasLiftingProperty f
-#check I.rlp.zero.surjective f
-#check I.rlp.boundary.of_zero_surjective f
 #check @MorphismProperty.rlp_of_isIso

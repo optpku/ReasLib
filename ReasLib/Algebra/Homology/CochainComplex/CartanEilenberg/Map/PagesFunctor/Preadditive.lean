@@ -32,29 +32,9 @@ variable {B : Type u₂} [Category.{v₂} B] [Preadditive B] [CategoryWithHomolo
 
 namespace First
 
-/-- The first page-one functor is additive in the resolution. -/
-@[stacks 015J "additivity of the first page-one functor"]
-noncomputable instance pageOne_additive (F : A ⥤ B) [F.Additive] (q : ℤ) :
-    (pageOne F q).Additive := sorry
-
-/-- The first page-two functor is additive in the resolution. -/
-@[stacks 015J "additivity of the first page-two functor"]
-noncomputable instance pageTwo_additive (F : A ⥤ B) [F.Additive] (p q : ℤ) :
-    (pageTwo F p q).Additive := sorry
-
 end First
 
 namespace Second
-
-/-- The second page-one functor is additive in the resolution. -/
-@[stacks 015J "additivity of the second page-one functor"]
-noncomputable instance pageOne_additive (F : A ⥤ B) [F.Additive] (q : ℤ) :
-    (pageOne F q).Additive := sorry
-
-/-- The second page-two functor is additive in the resolution. -/
-@[stacks 015J "additivity of the second page-two functor"]
-noncomputable instance pageTwo_additive (F : A ⥤ B) [F.Additive] (p q : ℤ) :
-    (pageTwo F p q).Additive := sorry
 
 end Second
 

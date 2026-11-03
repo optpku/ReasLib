@@ -28,24 +28,8 @@ universe u
 
 namespace IsHenselizationOf
 
-/-- A henselization of a local `P`-ring is a `P`-ring. -/
-@[stacks 0C36 "henselizations of P-rings"]
-theorem isPRing
-    (P : FieldAlgebraProperty.{u, u}) [P.IsLocal] [P.RegularFiberAscent]
-    [P.FaithfullyFlatDescent] [P.SeparableExtension]
-    {R Rh : Type u} [CommRing R] [IsLocalRing R] [CommRing Rh] [Algebra R Rh]
-    [IsHenselizationOf R Rh] (hR : IsPRing P R) : IsPRing P Rh := sorry
-
 end IsHenselizationOf
 
 namespace IsStrictHenselizationOf
-
-/-- A strict henselization of a local `P`-ring is a `P`-ring. -/
-@[stacks 0C36 "strict henselizations of P-rings"]
-theorem isPRing
-    (P : FieldAlgebraProperty.{u, u}) [P.IsLocal] [P.RegularFiberAscent]
-    [P.FaithfullyFlatDescent] [P.SeparableExtension]
-    {R Rsh : Type u} [CommRing R] [IsLocalRing R] [CommRing Rsh] [Algebra R Rsh]
-    [IsStrictHenselizationOf R Rsh] (hR : IsPRing P R) : IsPRing P Rsh := sorry
 
 end IsStrictHenselizationOf

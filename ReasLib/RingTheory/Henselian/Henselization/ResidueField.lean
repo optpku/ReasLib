@@ -44,45 +44,4 @@ noncomputable def transportAlgebra
     Algebra (ResidueField Rh) K :=
   Algebra.compHom K (IsHenselizationOf.residueFieldEquiv (R := R) (S := Rh)).symm.toRingHom
 
-/-- Tag 04GN: the scalar map of `transportAlgebra` is the original scalar map
-precomposed with the inverse henselization residue-field equivalence. -/
-@[stacks 04GN "henselization transported residue-field scalar map"]
-theorem algebraMap_transportAlgebra
-    {K : Type w} [CommRing K] [Algebra (ResidueField R) K] :
-    letI : Algebra (ResidueField Rh) K :=
-      transportAlgebra (R := R) (Rh := Rh)
-    algebraMap (ResidueField Rh) K =
-      (algebraMap (ResidueField R) K).comp
-        (IsHenselizationOf.residueFieldEquiv (R := R) (S := Rh)).symm.toRingHom := sorry
-
-/-- Tag 04GN: a separable residue-field extension remains separable after
-transporting its scalar structure along a henselization. -/
-@[stacks 04GN "henselization transported residue-field separability"]
-theorem isSeparable_transportAlgebra
-    {K : Type w} [Field K] [Algebra (ResidueField R) K]
-    [Algebra.IsSeparable (ResidueField R) K] :
-    letI : Algebra (ResidueField Rh) K :=
-      transportAlgebra (R := R) (Rh := Rh)
-    Algebra.IsSeparable (ResidueField Rh) K := sorry
-
-/-- Tag 04GN: an algebraic residue-field extension remains algebraic after
-transporting its scalar structure along a henselization. -/
-@[stacks 04GN "henselization transported residue-field algebraicity"]
-theorem isAlgebraic_transportAlgebra
-    {K : Type w} [Field K] [Algebra (ResidueField R) K]
-    [Algebra.IsAlgebraic (ResidueField R) K] :
-    letI : Algebra (ResidueField Rh) K :=
-      transportAlgebra (R := R) (Rh := Rh)
-    Algebra.IsAlgebraic (ResidueField Rh) K := sorry
-
-/-- Tag 04GN: a separable closure of the original residue field is a separable
-closure after transporting scalars along a henselization. -/
-@[stacks 04GN "henselization transported residue-field separable closure"]
-theorem isSepClosure_transportAlgebra
-    {K : Type w} [Field K] [Algebra (ResidueField R) K]
-    [IsSepClosure (ResidueField R) K] :
-    letI : Algebra (ResidueField Rh) K :=
-      transportAlgebra (R := R) (Rh := Rh)
-    IsSepClosure (ResidueField Rh) K := sorry
-
 end IsHenselizationOf.ResidueField

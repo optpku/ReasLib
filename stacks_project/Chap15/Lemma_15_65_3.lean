@@ -21,12 +21,6 @@ derived-object statements remain available as companions.
 @[expose] public section
 
 /- Lemma 15.65.3 (1): the top surviving homology is finite. -/
-@[stacks 064S "(1)"]
-#check @CategoryTheory.CochainComplex.IsMPseudoCoherent.topHomology_finite
 
 /- Lemma 15.65.3 (2): the next homology is finitely presented. -/
-@[stacks 064S "(2)"]
-#check @CategoryTheory.CochainComplex.IsMPseudoCoherent.nextHomology_finitePresentation
 
-#check @CategoryTheory.DerivedCategory.IsMPseudoCoherent.topHomology_finite
-#check @CategoryTheory.DerivedCategory.IsMPseudoCoherent.nextHomology_finitePresentation

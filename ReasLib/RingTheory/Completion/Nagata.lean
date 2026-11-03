@@ -23,15 +23,4 @@ universe u
 
 namespace IsCompleteLocalRing
 
-/-- A Noetherian complete local domain is an `N-2` ring. -/
-theorem isN2Ring_of_domain
-    {R : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R]
-    [IsCompleteLocalRing R] : IsN2Ring R := sorry
-
-/-- A Noetherian complete local ring is Nagata. -/
-@[stacks 032W]
-instance nagataRing
-    {R : Type u} [CommRing R] [IsNoetherianRing R]
-    [IsCompleteLocalRing R] : NagataRing R := sorry
-
 end IsCompleteLocalRing

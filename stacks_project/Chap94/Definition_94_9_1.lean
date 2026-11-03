@@ -21,6 +21,4 @@ variable (S : Scheme.{u})
 `(Sch/S)_fppf` is representable by algebraic spaces if for any `U` in `Ob((Sch/S)_fppf)`
 and any `y : (Sch/U)_fppf ⟶ Y` the 2-fibre product `(Sch/U)_fppf ×_{y, Y} X` over
 `(Sch/U)_fppf` is representable by an algebraic space over `U`. -/
-@[stacks 02ZW]
-#check (AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces :
-  MorphismProperty (AlgebraicGeometry.GroupoidsOver S))
+

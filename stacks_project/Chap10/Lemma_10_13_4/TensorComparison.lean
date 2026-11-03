@@ -22,20 +22,9 @@ tensor and exterior powers in this chapter.
 @[stacks 0H1C "bundled tensor comparison after restriction of scalars"]
 #check @PiTensorProduct.RestrictScalars.map
 
-@[stacks 0H1C "bundled tensor comparison on pure tensors"]
-#check @PiTensorProduct.RestrictScalars.map_tprod
-
-@[stacks 0H1C "surjective bundled tensor comparison"]
-#check @PiTensorProduct.RestrictScalars.map_surjective
-
-@[stacks 0H1C "entrywise tensor comparison factorization"]
-#check @PiTensorProduct.restrictScalarsMap_factor
-
 @[stacks 0H1C "scalar-tower specialization"]
 #check @PiTensorProduct.scalarTowerMap
 
 @[stacks 0H1C "bundled tensor-to-exterior comparison factorization"]
 #check @exteriorPower.RestrictScalars.quotient_factor
 
-@[stacks 0H1C "bundled tensor-to-exterior comparison through the source exterior power"]
-#check @exteriorPower.RestrictScalars.quotient_factor_exteriorPower

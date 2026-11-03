@@ -43,14 +43,4 @@ variable [∀ G₁ G₂ G₃ G₄ : GradedObject ℤ C,
 variable [CategoryWithHomology C]
 variable [Koszul.TensorDescends (C := C)]
 
-/-- The proposition that restricted quasi-isomorphisms of K-flat objects are stable under the
-tensor product. -/
-@[stacks 0FPB "tensor-descends condition"]
-abbrev TensorDescends : Prop := (quasiIso (C := C)).IsMonoidal
-
-/-- Restricted quasi-isomorphisms of K-flat objects are stable under tensor products. This is not
-installed as an instance while its placeholder proof could affect localized functor data. -/
-@[stacks 0FPB "K-flat quasi-isomorphisms are monoidal"]
-theorem quasiIsoIsMonoidal : TensorDescends (C := C) := sorry
-
 end CategoryTheory.HomotopyCategory.KFlat

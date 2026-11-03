@@ -19,9 +19,4 @@ variable [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat]
 
 /- 50.4.0.1: The exterior products on relative differential forms assemble into the canonical
 morphism `Tot(Ωᵈᴿ[X/S] ⊗ Ωᵈᴿ[X/S]) ⟶ Ωᵈᴿ[X/S]`. -/
-@[stacks 0FM2] #check (AlgebraicGeometry.RingedSpace.DeRham.wedge :
-  (f : X ⟶ S) →
-    HomologicalComplex.tensorObj
-      (AlgebraicGeometry.RingedSpace.DeRham.complex f)
-      (AlgebraicGeometry.RingedSpace.DeRham.complex f) ⟶
-    AlgebraicGeometry.RingedSpace.DeRham.complex f)
+

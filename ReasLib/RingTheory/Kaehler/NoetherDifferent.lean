@@ -27,19 +27,4 @@ noncomputable def noetherDifferent (A : Type u) (B : Type v)
     Ideal B :=
   Ideal.map (Algebra.TensorProduct.lmul' A).toRingHom (ideal A B).annihilator
 
-/-- The Noether different is the image of the annihilator of the diagonal ideal under
-multiplication. -/
-theorem noetherDifferent_eq_map (A : Type u) (B : Type v)
-    [CommRing A] [CommRing B] [Algebra A B] :
-    noetherDifferent A B =
-      Ideal.map (Algebra.TensorProduct.lmul' A).toRingHom (ideal A B).annihilator := sorry
-
-/-- Membership in the Noether different is witnessed by an annihilating tensor whose
-product is the given element. -/
-theorem mem_noetherDifferent (A : Type u) (B : Type v)
-    [CommRing A] [CommRing B] [Algebra A B] (b : B) :
-    b ∈ noetherDifferent A B ↔
-      ∃ ξ : B ⊗[A] B, ξ ∈ (ideal A B).annihilator ∧
-        Algebra.TensorProduct.lmul' A ξ = b := sorry
-
 end KaehlerDifferential

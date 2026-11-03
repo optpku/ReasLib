@@ -17,6 +17,3 @@ universe w v u
 
 variable {C : Type u} [Category.{v} C]
 
-#check (CategoryTheory.GrothendieckTopology.SemiRepresentableLocalization.overMap_forget :
-  ∀ {K L : FormalCoproduct.{w} C} (φ : K ⟶ L),
-    overMap φ ⋙ SemiRepresentableFamily.forget L ≅ SemiRepresentableFamily.forget K)

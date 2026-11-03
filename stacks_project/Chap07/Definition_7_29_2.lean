@@ -22,4 +22,3 @@ equivalence of topoi is the comparison theorem, not a definition field. -/
       CategoryTheory.GrothendieckTopology C →
         CategoryTheory.GrothendieckTopology D → Prop)
 
-#check @CategoryTheory.Functor.isSpecialCocontinuous_iff

@@ -20,9 +20,7 @@ ReasLib; this Chapter 7 file preserves the source-facing recall.
 
 /- Lemma 7.17.6 (0GMQ): quasi-compact sheaf objects are closed under finite
 coproducts. -/
-@[stacks 0GMQ] #check @CategoryTheory.Sheaf.IsQuasiCompactObject.isClosedUnderFiniteCoproducts
 
-#check @CategoryTheory.Sheaf.IsQuasiCompactObject.finiteCoproduct
 #check @CategoryTheory.Sheaf.LocalSurjectivity.sigmaDesc_of_componentwise
 #check @CategoryTheory.Sheaf.LocalSurjectivity.sigmaDesc_iff_presheaf
 #check @CategoryTheory.Sheaf.LocalSurjectivity.sigmaDesc_pullbackSnd

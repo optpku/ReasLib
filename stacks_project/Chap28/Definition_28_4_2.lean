@@ -30,12 +30,3 @@ universe u
 #check (AlgebraicGeometry.Scheme.instMembershipAffineOpens :
   ∀ X : AlgebraicGeometry.Scheme.{u}, Membership X X.affineOpens)
 
-#check (AlgebraicGeometry.Scheme.HasRingPropertyLocally.exists_affineOpen :
-  ∀ (X : AlgebraicGeometry.Scheme.{u}) (P : CommRingCat.{u} → Prop)
-    [X.HasRingPropertyLocally P] (x : X),
-    ∃ U : X.affineOpens, x ∈ U ∧ P (Γ(X, U)))
-
-#check (AlgebraicGeometry.Scheme.hasRingPropertyLocally_iff :
-  ∀ (X : AlgebraicGeometry.Scheme.{u}) (P : CommRingCat.{u} → Prop),
-    X.HasRingPropertyLocally P ↔
-      ∀ x : X, ∃ U : X.affineOpens, x ∈ U ∧ P (Γ(X, U)))

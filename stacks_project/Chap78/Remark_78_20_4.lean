@@ -22,32 +22,4 @@ Lemma 78.20.3 is the familiar square with legs
 `π := fppfAtlas G : stackInSets G.U.left ⟶ fppfQuotientStack G`, together with the canonical
 `2`-cell `sourceTarget : atlasSource G ⟶ atlasTarget G`. Sections 78.22 and 78.23 later
 show that this square is a `2`-fibre product and close to a `2`-coequalizer of `s` and `t`. -/
-@[stacks 04M7] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.sourceTarget :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B),
-      AlgebraicGeometry.GroupoidAlgebraicSpace.atlasSource G ⟶
-        AlgebraicGeometry.GroupoidAlgebraicSpace.atlasTarget G)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.stackInSets :
-    ∀ {S : Scheme.{u}}, AlgebraicSpace S → StackOver.Sets (Scheme.fppfTopology.over S))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.stackInSets.map :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S},
-      (X ⟶ Y) → CartesianBasedFunctor (stackInSets X).p (stackInSets Y).p)
-
-#check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.fppfAtlas :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B),
-      CartesianBasedFunctor (stackInSets G.U.left).p (fppfQuotientStack G).p)
-
-#check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.atlasSource :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B),
-      CartesianBasedFunctor (stackInSets G.R.left).p (fppfQuotientStack G).p)
-
-#check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.atlasTarget :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B),
-      CartesianBasedFunctor (stackInSets G.R.left).p (fppfQuotientStack G).p)

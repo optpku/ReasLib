@@ -24,10 +24,4 @@ variable (hpd : CategoryTheory.projectiveDimension (ModuleCat.of R I) ≠ ⊤)
 variable (hFcompl : IsComplemented F)
 variable (hF : Nonempty (F ≃ₗ[R ⧸ I] (R ⧸ I)))
 
-@[stacks 0FJQ]
-#check (Ideal.Cotangent.exists_nonzerodivisor_lifting hpd hFcompl hF :
-  ∃ x : I,
-    (x : R) ∈ nonZeroDivisors R ∧
-      Submodule.span (R ⧸ I) {I.toCotangent x} = F)
-
 end

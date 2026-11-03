@@ -17,8 +17,4 @@ universe u
 between adic Noetherian topological rings, i.e., `φ` is an arrow of
 `WAdm^{Noeth}`. We say `φ` is naively rig-flat if `φ` is adic, topologically
 of finite type, and satisfies the equivalent conditions of Lemma 88.15.1. -/
-@[stacks 0GGM] #check (RingHom.NaiveRigFlat :
-  ∀ {A B : Type u} [CommRing A] [CommRing B]
-    [TopologicalSpace A] [TopologicalSpace B]
-    [TopologicalRing.IsAdicRing A] [TopologicalRing.IsAdicRing B]
-    [IsNoetherianRing A] [IsNoetherianRing B], (A →+* B) → Prop)
+

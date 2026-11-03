@@ -27,12 +27,3 @@ open CategoryTheory Opposite AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.fittingIdealSheaf :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules) (i : ℕ),
-    IdealSubobject X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.fittingIdealSheaf_affineEtale :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules)
-    [F.IsFiniteType] [F.IsQuasicoherent] (i : ℕ) (U : affineEtaleSite X),
-    SheafOfModules.Subobject.sections (fittingIdealSheaf F i) (op U.obj) =
-      (affineChartFittingIdeal F i U).comap (affineEtaleRestrict U (𝟙 U.obj)))

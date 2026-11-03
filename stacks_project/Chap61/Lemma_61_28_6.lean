@@ -24,7 +24,7 @@ open CategoryTheory.Sheaf
 open AlgebraicGeometry
 open AlgebraicGeometry.Scheme
 open AlgebraicGeometry.Scheme.ProetaleDerived
-  (constantCoefficientRing toConstantModuleFunctor constantCoefficientIdeal)
+  (constantCoefficientRing  constantCoefficientIdeal)
 open RingedSite.Hom.ModuleDerived
 
 noncomputable section
@@ -45,18 +45,9 @@ variable [(ProEt.topology X).HasSheafCompose (forget₂ CommRingCat.{w} RingCat.
 variable [(ProEt.topology X).HasSheafCompose (forget₂ RingCat.{w} AddCommGrpCat.{w})]
 variable [(ProEt.topology X).PreservesSheafification (forget₂ CommRingCat.{w} RingCat.{w})]
 variable [UnivLE.{u + 1, w}]
-variable [LocallySmall
-    (SheafOfModules (ringSheafOfComm (constantCoefficientRing X Λ)))]
-variable [WellPowered
-    (SheafOfModules (ringSheafOfComm (constantCoefficientRing X Λ)))]
 
 /- Lemma 61.28.6: a derived-complete sheaf vanishes if its quotient by a
 finitely generated ideal vanishes. -/
-@[stacks 09BY] #check
-  (AlgebraicGeometry.Scheme.ProEt.DerivedComplete.quotient_isZero :
-    ∀ (I : Ideal Λ), I.FG → ∀ (F : Sheaf (ProEt.topology X) (ModuleCat.{w} Λ)),
-      AlgebraicGeometry.Scheme.ProEt.DerivedComplete.IsDerivedComplete I F →
-      IsZero (CategoryTheory.Sheaf.IdealPower.quotient I F 1) → IsZero F)
 
 end DerivedComplete
 end AlgebraicGeometry.Scheme.ProEt

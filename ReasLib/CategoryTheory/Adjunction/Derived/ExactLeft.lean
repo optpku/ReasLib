@@ -50,30 +50,4 @@ abbrev rightLeftUnit :
   Functor.whiskerRight (Functor.RightDerived.Homotopy.cochainUnit R)
       L.obj.mapDerivedCategory ≫ (Functor.associator _ _ _).hom
 
-/-- An exact localization comparison remains a left-derived comparison after
-postcomposition with a total right derived functor. -/
-instance leftRight_isLeftDerived :
-    (L.obj.mapDerivedCategory ⋙ Functor.RightDerived.Homotopy.functor R).IsLeftDerivedFunctor
-      (leftRightFactor L R) (HomologicalComplex.quasiIso C (up ℤ)) := sorry
-
-/-- An exact left adjoint and a right-derived functor form a derived adjunction
-when exact postcomposition preserves the specified right-derived universal property. -/
-def adjunction (adj : L.obj ⊣ R)
-    (h_rightLeft :
-      (Functor.RightDerived.Homotopy.functor R ⋙ L.obj.mapDerivedCategory).IsRightDerivedFunctor
-        (rightLeftUnit L R) (HomologicalComplex.quasiIso D (up ℤ))) :
-    L.obj.mapDerivedCategory ⊣ Functor.RightDerived.Homotopy.functor R :=
-  @CategoryTheory.Adjunction.derived
-    _ _ _ _ _ _ _ _ _ _
-    (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (up ℤ))
-    (DerivedCategory.Q : CochainComplex C ℤ ⥤ DerivedCategory C)
-    (DerivedCategory.Q : CochainComplex D ℤ ⥤ DerivedCategory D)
-    (HomologicalComplex.quasiIso C (up ℤ)) (HomologicalComplex.quasiIso D (up ℤ))
-    inferInstance inferInstance L.obj.mapDerivedCategory
-    (Functor.RightDerived.Homotopy.functor R) L.obj.mapDerivedCategoryFactors.hom
-    (Functor.RightDerived.Homotopy.cochainUnit R)
-    (Functor.LeftDerived.Exact.Cochain.isLeftDerived L.obj)
-    (Functor.RightDerived.Homotopy.cochainIsRightDerived R)
-    (leftRight_isLeftDerived L R) h_rightLeft
-
 end CategoryTheory.Adjunction.Derived.ExactLeft

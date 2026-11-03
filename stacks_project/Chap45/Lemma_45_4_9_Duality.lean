@@ -15,8 +15,3 @@ open CategoryTheory AlgebraicGeometry TopologicalSpace
 
 universe u
 
-#check (ChowMotive.exactPairing :
-  ∀ {k : Type u} [Field k] (X : SchemeOverField k)
-    [Smooth X.hom] [Projective X.hom] [EquidimensionalSpace X.left]
-    (d : ℕ), topologicalKrullDim X.left = (d : WithBot ℕ∞) →
-      ExactPairing (ChowMotive.h X) (ChowMotive.tateTwist X d))

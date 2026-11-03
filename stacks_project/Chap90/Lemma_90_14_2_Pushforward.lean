@@ -20,7 +20,4 @@ universe u v
 variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
 variable {F : Type v} [Category.{v} F]
-variable {p : F ⥤ ArtinianLocalAlgCat Λ k}
 
-#check (FormalObject.Hom.IsSmallestDescent :
-  ∀ [IsFibered.InGroupoids p.op] {ξ' ξ : FormalObject p}, (ξ' ⟶ ξ) → Prop)

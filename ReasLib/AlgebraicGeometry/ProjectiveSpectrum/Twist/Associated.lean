@@ -37,33 +37,6 @@ variable (𝒜 : ℕ → Submodule ℤ A) [GradedAlgebra 𝒜]
 variable (ℳ : ℤ → Submodule ℤ M) [SetLike.GradedSMul 𝒜 ℳ]
 variable [DirectSum.Decomposition ℳ]
 
-/-- The tensor right-unit map preserves total degree when its regular-grading input is shifted
-by `k` and its output grading is shifted by the same amount. -/
-@[stacks 01MQ "degree preservation for the tensor right-unit shift map"]
-theorem tensorRid_mapsTo (k i : ℤ) :
-    Set.MapsTo (TensorProduct.rid A M).toLinearMap
-      (grading A ℳ
-        (GradedModule.shiftGrading
-          (DirectSum.Decomposition.natToIntGrading 𝒜) k) i)
-      (GradedModule.shiftGrading ℳ k i) := sorry
-
-/-- Stacks `01MQ`: the canonical morphism from the tensor twist of an associated module sheaf
-to the associated sheaf of the shifted module grading. -/
-@[stacks 01MQ "canonical associated-module tensor-twist morphism"]
-noncomputable def canonicalHom (k : ℤ) :
-    (tensorObj (sheaf 𝒜 ℳ) (twistingSheaf (R := ℤ) (A := A) 𝒜 k) :
-      (Proj 𝒜).Modules) ⟶ sheaf 𝒜 (GradedModule.shiftGrading ℳ k) :=
-  Tensor.hom 𝒜 ℳ
-      (GradedModule.shiftGrading
-        (DirectSum.Decomposition.natToIntGrading 𝒜) k) ≫
-    map 𝒜
-      (gradingFor A 𝒜 ℳ
-        (GradedModule.shiftGrading
-          (DirectSum.Decomposition.natToIntGrading 𝒜) k))
-      (GradedModule.shiftGrading ℳ k)
-      (TensorProduct.rid A M).toLinearMap
-      (tensorRid_mapsTo 𝒜 ℳ k)
-
 end AlgebraicGeometry.Proj.AssociatedModule.ShiftComparison
 
 end

@@ -122,27 +122,6 @@ pro-étale site. -/
 def toGrothendieck (site : BigProetaleSite.{u}) : GrothendieckTopology site.carrier :=
   @Pretopology.toGrothendieck site.carrier (Cat.str site.carrier) site.hasPullbacks site.pretopology
 
-
-/-- The bounded pro-étale conditions imply the ordinary chosen-site laws.
-The pro-étale object bound dominates the ordinary countable-successor bound;
-no closure under all ambient covering sources is used. -/
-theorem chosen_specification (X : BigProetaleSite.{u}) :
-    IsChosenBigSite Scheme.proetalePrecoverage X.carrier X.hasPullbacks
-      X.toScheme X.seedSchemes X.seedCoverings X.pretopology := sorry
-
-/-- Keep the carrier, scheme functor, seeds, and pretopology of the bounded
-pro-étale construction as a chosen presentation. -/
-def toChosenBigSite (X : BigProetaleSite.{u}) :
-    ChosenBigSite.{u, u} Scheme.proetalePrecoverage where
-  carrier := X.carrier
-  hasPullbacks := X.hasPullbacks
-  toScheme := X.toScheme
-  fullyFaithful := X.fullyFaithful
-  seedSchemes := X.seedSchemes
-  seedCoverings := X.seedCoverings
-  pretopology := X.pretopology
-  specification := X.chosen_specification
-
 /-- The empty diagram has a limit by the countable-limit clause of Tag 000J.
 This proof uses the supplied bounded-site specification, not an admitted
 existence theorem from which an object would then be chosen. -/
@@ -179,14 +158,6 @@ noncomputable def specZIso (X : BigProetaleSite.{u}) :
       (limit.isLimit (Functor.empty.{0} X.carrier ⋙ X.toScheme))).uniqueUpToIso
         specULiftZIsTerminal
   exact e₁ ≪≫ e₂
-
-/-- Apply the generic represented-terminal interface to any bounded small
-pro-étale site, retaining its carrier in the same universe. -/
-noncomputable def withSpecZ (X : BigProetaleSite.{u}) :
-    ChosenBigSite.WithSpecZ.{u, u} Scheme.proetalePrecoverage where
-  toChosenBigSite := X.toChosenBigSite
-  specZ := X.specZ
-  specZIso := X.specZIso
 
 /-- Integer-spectrum representation is a consequence of bounded-site
 construction, not an extra hypothesis of the source-facing facade. -/

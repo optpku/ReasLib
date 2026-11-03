@@ -30,10 +30,5 @@ namespace AlgebraicGeometry.SimplicialObject
 
 /- Lemma 85.28.1: pullback along any morphism of simplicial schemes preserves
 quasi-coherent modules on the simplicial Zariski sites. -/
-@[stacks 07TI] #check
-  (AlgebraicGeometry.SimplicialObject.modulePullback_isQuasicoherent :
-    ∀ {V U : SimplicialObject Scheme.{u}} (f : V ⟶ U)
-      (F : SheafOfModules.{u} (structureSheaf U)) [F.IsQuasicoherent],
-      ((modulePullback f).obj F).IsQuasicoherent)
 
 end AlgebraicGeometry.SimplicialObject

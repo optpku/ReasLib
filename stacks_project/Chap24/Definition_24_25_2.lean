@@ -22,4 +22,3 @@ Graded injectivity is the canonical inverse-image object property
 under the forgetful functor to graded modules is injective. -/
 @[stacks 0FSP] #check @CategoryTheory.Functor.IsInjectiveObj
 
-#check @CategoryTheory.Functor.isInjectiveObj_iff

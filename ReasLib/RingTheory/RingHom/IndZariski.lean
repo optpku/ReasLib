@@ -91,11 +91,6 @@ section
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A]
 
-/-- An arbitrary-size categorical presentation induces the canonical
-ind-Zariski predicate. -/
-theorem ofRaw (f : R →+* A) (h : IndZariski.Raw.{u, v, w} f) :
-    f.IndZariski := sorry
-
 end
 
 section
@@ -179,29 +174,12 @@ section
 variable {R : Type u} [CommRing R]
 variable {J : Type v} [Category.{v} J] [IsFiltered J]
 
-/-- A filtered colimit in the under-category of a commutative ring preserves
-the ind-Zariski condition on its structure maps. -/
-theorem of_isColimit
-    (F : J ⥤ Under (CommRingCat.of R)) (c : Cocone F) (hc : IsColimit c)
-    (hF : ∀ j, ind.{v, u, u + 1} CommRingCat.localIso (F.obj j).hom) :
-    ind.{v, u, u + 1} CommRingCat.localIso c.pt.hom := sorry
-
 end
 
 section
 
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
 variable {J : Type v} [Category.{v} J] [IsFiltered J]
-
-/-- The filtered-colimit condition on an algebra map is obtained from a
-colimit vertex identified with the target algebra. -/
-theorem algebraMap_of_isColimit
-    (F : J ⥤ Under (CommRingCat.of R)) (c : Cocone F) (hc : IsColimit c)
-    (e : c.pt ≅ Under.mk (CommRingCat.ofHom (algebraMap R A)))
-    (hF : ∀ j, ind.{v, u, u + 1} CommRingCat.localIso (F.obj j).hom) :
-    RingHom.IndZariski.Raw.{u, u, v} (algebraMap R A) :=
-  of_ind (((ind.{v} CommRingCat.localIso).under_iso_iff e).mp
-    (of_isColimit F c hc hF))
 
 end
 
@@ -220,23 +198,6 @@ section
 
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
 variable {J : Type v} [Category.{v} J] [IsFiltered J]
-
-/-- A filtered colimit of ind-Zariski algebras over a fixed commutative ring
-is ind-Zariski over that ring. -/
-@[stacks 096S "filtered colimits of ind-Zariski maps"]
-theorem of_isColimit
-    (F : J ⥤ Under (CommRingCat.of R)) (c : Cocone F) (hc : IsColimit c)
-    (e : c.pt ≅ Under.mk (CommRingCat.ofHom (algebraMap R A)))
-    (hF : ∀ j, (hom (F.obj j).hom).IndZariski) :
-    (algebraMap R A).IndZariski := by
-  let d : AsSmall.{u} J ≌ J := AsSmall.equiv.symm
-  haveI : IsFiltered (AsSmall.{u} J) := .of_equivalence d.symm
-  apply ofRaw.{u, u, max u v} (algebraMap R A)
-  apply Raw.algebraMap_of_isColimit (d.functor ⋙ F) (c.whisker d.functor)
-    (hc.whiskerEquivalence d) e
-  intro j
-  letI := (F.obj (d.functor.obj j)).hom.hom.toAlgebra
-  exact ind_universeLift _ (Raw.algebraMap_iff.mpr (hF (d.functor.obj j)))
 
 end
 

@@ -32,24 +32,4 @@ open AlgebraicGeometry.Groupoids.Hom
 groupoids over `(Sch/S)_fppf`. If `p` is representable by algebraic spaces,
 then `p` is limit preserving on objects if and only if `p` is locally of finite
 presentation in the sense of Algebraic Stacks, Definition 94.10.1. -/
-@[stacks 06CX] #check
-  (AlgebraicGeometry.Groupoids.Hom.LimitPreservingOnObjects.iff_locallyOfFinitePresentation :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      (p : X ⟶ Y) (hp : relativelyRepresentableByAlgebraicSpaces p),
-      LimitPreservingOnObjects p ↔ LocallyOfFinitePresentation p)
 
-#check
-  (AlgebraicGeometry.Groupoids.Hom.LimitPreservingOnObjects.of_locallyOfFinitePresentation :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      (p : X ⟶ Y) [LocallyOfFinitePresentation p], LimitPreservingOnObjects p)
-
-#check (AlgebraicGeometry.Groupoids.Hom.LimitPreservingOnObjects.iff_has :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    (p : X ⟶ Y) (hp : relativelyRepresentableByAlgebraicSpaces p),
-    LimitPreservingOnObjects p ↔ has (@AlgebraicSpace.LocallyOfFinitePresentation S) p)
-
-#check
-  (AlgebraicGeometry.Groupoids.Hom.LocallyOfFinitePresentation.of_limitPreservingOnObjects :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      (p : X ⟶ Y) (hp : relativelyRepresentableByAlgebraicSpaces p)
-      [LimitPreservingOnObjects p], LocallyOfFinitePresentation p)

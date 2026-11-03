@@ -22,23 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
-/-- Derived global sections restricted to derived `𝒪_X`-modules whose homology is
-quasi-coherent in every degree. -/
-noncomputable abbrev globalSections (X : Scheme.{u}) :
-    DerivedCategory.CohomologyIn
-        (RingedSpace.quasiCoherentModuleProperty X.toRingedSpace) ⥤
-      DerivedCategory (ModuleCat (Scheme.globalSectionsRing X)) :=
-  (DerivedCategory.cohomologyIn
-      (RingedSpace.quasiCoherentModuleProperty X.toRingedSpace)).ι ⋙
-    RingedSpace.moduleDerivedGlobalSections X.toRingedSpace
-
-/-- For an affine scheme `Spec A`, derived global sections of complexes with
-quasi-coherent homology, regarded as complexes of `A`-modules. -/
-noncomputable abbrev affineGlobalSections (A : CommRingCat.{u}) :
-    DerivedCategory.CohomologyIn
-        (RingedSpace.quasiCoherentModuleProperty (Spec A).toRingedSpace) ⥤
-      DerivedCategory (ModuleCat A) :=
-  globalSections (Spec A) ⋙
-    ModuleCat.derivedRestrictionOfScalars (Scheme.ΓSpecIso A).inv.hom
-
 end AlgebraicGeometry.Scheme.DerivedQCoh

@@ -27,11 +27,4 @@ namespace RingHom.IndSmooth
 variable {R : Type u} {A : Type v}
 variable [CommRing R] [CommRing A]
 
-/-- Ind-smoothness of a flat ring homomorphism lifts across a nilpotent quotient of
-the source and the corresponding quotient of the target. -/
-@[stacks 07CM]
-theorem of_quotient_nilpotent
-    (f : R →+* A) (hf : f.Flat) (I : Ideal R) (hI : IsNilpotent I)
-    (hquot : (f.quotientByIdeal I).IndSmooth) : f.IndSmooth := sorry
-
 end RingHom.IndSmooth

@@ -20,13 +20,3 @@ open AlgebraicGeometry.AlgebraicSpace.Modules
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.weakAss :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules), Set (Points X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mem_weakAss_iff :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules) (x : Points X),
-    x ∈ F.weakAss ↔ etaleStalkWeakAss F x)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mem_weakAss_iff_existsEtaleWeakAss :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules) [F.IsQuasicoherent]
-    (x : Points X), x ∈ F.weakAss ↔ existsEtaleWeakAss F x)

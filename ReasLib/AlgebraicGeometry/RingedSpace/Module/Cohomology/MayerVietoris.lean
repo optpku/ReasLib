@@ -338,10 +338,4 @@ theorem augmented_exact (U V : Opens X.carrier) (hUV : U ⊔ V = ⊤)
     infer_instance
   · simpa only [augmented, zeroPrecomp, precomp_δ₀] using sequence_exact U V hUV F 0
 
-/-- The degree-zero augmented Mayer--Vietoris segment as a functor of the coefficient module. -/
-@[stacks 01EB "functorial augmented Mayer--Vietoris segment"]
-noncomputable abbrev augmentedFunctor (U V : Opens X.carrier) (hUV : U ⊔ V = ⊤)
-    : X.Modules ⥤ ComposableArrows AddCommGrpCat.{u} 6 :=
-  functor U V hUV 0 ⋙ ComposableArrows.zeroPrecomp.functor 1
-
 end AlgebraicGeometry.RingedSpace.Module.Cohomology.MayerVietoris

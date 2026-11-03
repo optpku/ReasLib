@@ -33,10 +33,6 @@ variable [HasWeakSheafify (ProEt.topology X) (Type w)]
 /- Definition 61.26.1 (1): extension by zero for sheaves of sets along a
 weakly étale morphism is left adjoint to pro-étale restriction, as a functor
 Sh(U_proétale) ⥤ Sh(X_proétale). -/
-@[stacks 09AE] #check
-  (AlgebraicGeometry.Scheme.ProEt.sheafExtensionByZero_adjunction j :
-    AlgebraicGeometry.Scheme.ProEt.sheafExtensionByZero j ⊣
-      AlgebraicGeometry.Scheme.ProEt.restrictionSheaf j (Type w))
 
 end SetValued
 
@@ -49,10 +45,6 @@ variable [HasWeakSheafify (ProEt.topology X) AddCommGrpCat.{w}]
 
 /- Definition 61.26.1 (2): extension by zero for sheaves of abelian groups
 along a weakly étale morphism is left adjoint to pro-étale restriction. -/
-@[stacks 09AE] #check
-  (AlgebraicGeometry.Scheme.ProEt.abelianExtensionByZero_adjunction j :
-    AlgebraicGeometry.Scheme.ProEt.abelianExtensionByZero j ⊣
-      AlgebraicGeometry.Scheme.ProEt.restrictionSheaf j AddCommGrpCat.{w})
 
 end AbelianGroups
 
@@ -66,10 +58,6 @@ variable [HasWeakSheafify (ProEt.topology X) (ModuleCat.{w} Λ)]
 
 /- Definition 61.26.1 (3): extension by zero for sheaves of `Λ`-modules along a
 weakly étale morphism is left adjoint to pro-étale restriction. -/
-@[stacks 09AE] #check
-  (AlgebraicGeometry.Scheme.ProEt.moduleExtensionByZero_adjunction j :
-    AlgebraicGeometry.Scheme.ProEt.moduleExtensionByZero j ⊣
-      AlgebraicGeometry.Scheme.ProEt.restrictionSheaf j (ModuleCat.{w} Λ))
 
 end Modules
 

@@ -21,5 +21,4 @@ records the source label without rebuilding the opens-ringed-site presentation.
 /- Lemma 20.54.3: for a morphism of ringed spaces `f : X ⟶ Y`, a perfect object
 `K ∈ D(𝒪_Y)`, and `E ∈ D(𝒪_X)`, the canonical projection-formula morphism
 `R(f)_* E ⊗ᴸ K ⟶ R(f)_* (E ⊗ᴸ L(f)^* K)` is an isomorphism. -/
-@[stacks 0B54]
-#check @AlgebraicGeometry.RingedSpace.ModuleDerived.IsPerfect.isIso_leftMate
+

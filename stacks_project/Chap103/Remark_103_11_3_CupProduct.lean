@@ -22,15 +22,3 @@ open scoped Bicategory
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.directImage_tensorComparison :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [AlgebraicStack.QuasiCompact f] [AlgebraicStack.QuasiSeparated f]
-    [HasSmallCFGTypeSections f],
-    (QCoh.toLQCohFbc Y ⊣ LQCohFbc.toQCoh Y) → ∀ (F G : QCoh X),
-    QCoh.Fppf.tensor ((QCoh.directImage f).obj F) ((QCoh.directImage f).obj G) ⟶
-      (QCoh.directImage f).obj (QCoh.Fppf.tensor F G))
-
-#check (CategoryTheory.MonoidalCategory.tensorHom :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    {F F' G G' : QCoh X}, (F ⟶ F') → (G ⟶ G') → (F ⊗ G ⟶ F' ⊗ G'))

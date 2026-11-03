@@ -26,9 +26,4 @@ namespace AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
-/-- The product over a field of two projective schemes is projective. -/
-instance instProjectiveProd
-    {X Y : SchemeOverField k} [Projective X.hom] [Projective Y.hom] :
-    Projective (X ⨯ Y).hom := sorry
-
 end AlgebraicGeometry

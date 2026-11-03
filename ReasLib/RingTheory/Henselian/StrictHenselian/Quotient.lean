@@ -28,9 +28,4 @@ universe u
 
 namespace StrictHenselianLocalRing
 
-/-- Tag `05WS`: a proper quotient of a strictly henselian local ring is strictly henselian. -/
-@[stacks 05WS "strict henselian proper quotient"]
-theorem quotient {R : Type u} [CommRing R] [StrictHenselianLocalRing R]
-    (I : Ideal R) (hI : I ≠ ⊤) : StrictHenselianLocalRing (R ⧸ I) := sorry
-
 end StrictHenselianLocalRing

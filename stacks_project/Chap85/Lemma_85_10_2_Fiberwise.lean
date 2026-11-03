@@ -43,11 +43,7 @@ variable [∀ n, ∀ P : (F.obj (op n))ᵒᵖ ⥤ Type w,
     (ι F (op n)).op.HasPointwiseRightKanExtension P]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ ⥤ Type w),
     ((F.map φ.op).toFunctor).op.HasPointwiseRightKanExtension P]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (fiberStageMorphism F J O n).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w}
-      (fiberRingedToposMap F J O φ).structureMap).IsRightAdjoint]
+
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [HasWeakSheafify (topology F J) AddCommGrpCat.{w}]
 variable [∀ n, HasSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
@@ -56,7 +52,5 @@ variable [∀ n, ((J n).toGrothendieck).WEqualsLocallyBijective AddCommGrpCat.{w
 variable [(topology F J).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
 /- Lemma 85.10.2: the canonical augmented Čech cochain of a sheaf of modules. -/
-#check (CategoryTheory.Grothendieck.fiberModuleCechCochain F J O :
-  SheafOfModules.{w} O → CochainComplex AddCommGrpCat.{max u w} ℤ)
 
 end CategoryTheory.Grothendieck

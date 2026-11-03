@@ -33,40 +33,8 @@ namespace StackOver.Setoids.Hom
 
 variable {C : Type u} [Category.{v} C]
 variable {J : GrothendieckTopology C}
-variable {X Y : StackOver.Setoids J}
-
-/-- Package equivalence of the underlying based functor as a bicategorical equivalence of
-stacks in setoids. -/
-@[stacks 02ZK "setoid-stack lifted equivalence data"]
-noncomputable def asEquivalenceOf {F : X ⟶ Y} (hF : IsEquivalence F) : X ≌ Y :=
-  ObjectProperty.FullSubbicategory.equivalenceOfAmbient
-    (StackOver.Groupoids.Hom.asEquivalenceOf
-      ((isEquivalence_iff_toGroupoidsMor F).mp hF))
-
-/-- The forward morphism of `asEquivalenceOf hF` is the original morphism of stacks in
-setoids. -/
-@[simp, stacks 02ZK "setoid-stack lifted equivalence forward readout"]
-theorem asEquivalenceOf.hom {F : X ⟶ Y} (hF : IsEquivalence F) :
-    (asEquivalenceOf hF).hom = F := sorry
 
 namespace IsEquivalence
-
-/-- Fixed-forward-morphism equivalence data for a morphism of stacks in setoids. -/
-@[stacks 02ZK "setoid-stack fixed-morphism equivalence data"]
-noncomputable def toOnHom {F : X ⟶ Y} (hF : IsEquivalence F) :
-    Bicategory.Equivalence.OnHom F :=
-  Bicategory.Equivalence.OnHom.ofEquivalence (asEquivalenceOf hF)
-
-/-- Reassembling the fixed-forward-morphism data gives the canonical lifted equivalence. -/
-@[simp, stacks 02ZK "setoid-stack equivalence reconstruction"]
-theorem toOnHom.toEquivalence {F : X ⟶ Y} (hF : IsEquivalence F) :
-    hF.toOnHom.toEquivalence = asEquivalenceOf hF := sorry
-
-/-- Bicategorical equivalence data on a morphism of stacks in setoids imply equivalence of its
-underlying based functor. -/
-@[stacks 02ZK "setoid-stack equivalence predicate readout"]
-theorem ofOnHom {F : X ⟶ Y} (hF : Bicategory.Equivalence.OnHom F) :
-    IsEquivalence F := sorry
 
 end IsEquivalence
 

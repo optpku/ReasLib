@@ -18,12 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.Smooth
 
-/-- A smooth morphism admits a lift over an étale neighbourhood of every point in its
-image. -/
-theorem exists_etaleNeighborhood_lift
-    {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f]
-    (s : S) (hs : s ∈ Set.range f) :
-    ∃ (U : Scheme.EtaleNeighborhood S s) (g : U.toEtale.left ⟶ X),
-      g ≫ f = U.toEtale.hom := sorry
-
 end AlgebraicGeometry.Smooth

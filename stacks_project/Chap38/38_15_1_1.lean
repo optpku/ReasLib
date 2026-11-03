@@ -28,9 +28,6 @@ variable (ξ : (pullback f g : Scheme)) (map_point : pullback.snd f g ξ = t')
 
 /- 38.15.1.1: the configuration consists of `ξ` mapping to `t'`, a specialization
 `t' ⤳ t` with `g t = s`, and the canonical pullback square `X ×_S T ⟶ X` over `T ⟶ S`. -/
-@[stacks 05IX] #check
-  (AlgebraicGeometry.Scheme.Pullback.isPullback f g :
-    CategoryTheory.IsPullback (pullback.fst f g) (pullback.snd f g) f g)
 
 #check (h_specializes : t' ⤳ t)
 #check (map_specialPoint : g t = s)

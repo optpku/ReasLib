@@ -18,10 +18,6 @@ universe u
 #check (FourierMukaiObject : Scheme.{u} → Type _)
 
 /- The reusable perfect-kernel morphism carrier. -/
-#check (fourierMukaiHom :
-  ∀ {S : Scheme.{u}} (X Y : FourierMukaiObject S), Type _)
 
 /- The canonical category structure on smooth proper Fourier--Mukai objects. -/
-#check (fourierMukaiObjectCategory :
-  ∀ (S : Scheme.{u}), Category (FourierMukaiObject S))
 

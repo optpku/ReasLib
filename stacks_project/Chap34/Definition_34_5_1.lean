@@ -20,11 +20,3 @@ morphisms to `T` that are smooth and whose images jointly cover `T`. -/
     {T : AlgebraicGeometry.Scheme.{u}} → {ι : Type v} →
       (ι → CategoryTheory.Over T) → Prop)
 
-#check
-  (AlgebraicGeometry.Scheme.smoothCovering_iff :
-    {T : AlgebraicGeometry.Scheme.{u}} → {ι : Type v} →
-      (family : ι → CategoryTheory.Over T) →
-        AlgebraicGeometry.Scheme.SmoothCovering family ↔
-          (∀ i : ι, AlgebraicGeometry.Smooth (family i).hom) ∧
-            Function.Surjective
-              (AlgebraicGeometry.Scheme.smoothCoveringPointMap family))

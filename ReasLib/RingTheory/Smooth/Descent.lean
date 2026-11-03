@@ -31,17 +31,4 @@ variable {R : Type u} {S : Type v} {T : Type w}
 variable [CommRing R] [CommRing S] [CommRing T]
 variable [Algebra R S] [Algebra R T]
 
-/-- Tag `06CM`: formal smoothness descends from a faithfully flat scalar extension. -/
-@[stacks 06CM "faithfully flat descent of formal smoothness"]
-theorem of_tensorProduct
-    (hff : Module.FaithfullyFlat R T)
-    (hSmooth : Algebra.FormallySmooth T (T ⊗[R] S)) :
-    Algebra.FormallySmooth R S := sorry
-
-/-- Tag `06CM`: formal smoothness is invariant under faithfully flat scalar extension. -/
-@[stacks 06CM "faithfully flat base change of formal smoothness"]
-theorem iff_tensorProduct_of_faithfullyFlat
-    (hff : Module.FaithfullyFlat R T) :
-    Algebra.FormallySmooth R S ↔ Algebra.FormallySmooth T (T ⊗[R] S) := sorry
-
 end Algebra.FormallySmooth

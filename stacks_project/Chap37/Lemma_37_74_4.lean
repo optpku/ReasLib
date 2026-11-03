@@ -30,13 +30,6 @@ variable [∀ {i i' : I} (h : i ≤ i'), IsAffineHom (D.map (homOfLE h))]
 /- Lemma 37.74.4: if the limit base change of a locally finitely presented morphism is
 locally quasi-finite and universally open, then both properties hold at one common stage
 above the distinguished stage. -/
-@[stacks 0F34] #check
-  (AlgebraicGeometry.Scheme.Limit.QcqsMorphismBaseChange.exists_locallyQuasiFinite_universallyOpen_stage_of_limitHom :
-    ∀ (s : QcqsMorphismBaseChange D i0 X0 Y0),
-      LocallyQuasiFinite s.limitHom → UniversallyOpen s.limitHom →
-        LocallyOfFinitePresentation s.hom →
-          ∃ (i : I) (hi0i : i0 ≤ i),
-            LocallyQuasiFinite (s.stageHom i hi0i) ∧ UniversallyOpen (s.stageHom i hi0i))
 
 end QcqsMorphismBaseChange
 end Limit

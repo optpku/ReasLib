@@ -35,15 +35,5 @@ def SchemeOver.mk {S : Scheme.{u}} {B : AlgebraicSpace S} {T : Over S} (a : ofOv
     SchemeOver B :=
   CostructuredArrow.mk a
 
-/-- The underlying scheme over `S` of `SchemeOver.mk a` is the domain of `a`. -/
-theorem SchemeOver.mk_left {S : Scheme.{u}} {B : AlgebraicSpace S} {T : Over S}
-    (a : ofOver T ⟶ B) : (SchemeOver.mk a).left = T :=
-  sorry
-
-/-- The structural morphism of `SchemeOver.mk a` is `a`. -/
-theorem SchemeOver.mk_hom {S : Scheme.{u}} {B : AlgebraicSpace S} {T : Over S}
-    (a : ofOver T ⟶ B) : (SchemeOver.mk a).hom = a :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace
 

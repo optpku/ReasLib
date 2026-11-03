@@ -48,39 +48,6 @@ namespace IsContinuous
 variable {J : _root_.CategoryTheory.Precoverage C}
 variable {K : _root_.CategoryTheory.Precoverage D} {u : C ⥤ D}
 
-/-- A functor continuous for Grothendieck topologies and preserving pullbacks determines the
-corresponding selected-precoverage continuity datum.  This is deliberately not an instance, so
-it cannot form a search loop with passage from precoverages to generated topologies. -/
-@[stacks 00WV "Grothendieck-to-precoverage continuity bridge"]
-theorem ofGrothendieck
-    (u : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-    [u.IsContinuous J K] [PreservesLimitsOfShape WalkingCospan u] :
-    IsContinuous u J.toPrecoverage K.toPrecoverage := sorry
-
-/-- Under the ambient pullback hypothesis, source-facing continuity supplies Mathlib's
-`Precoverage.PullbacksPreservedBy` owner. -/
-theorem pullbacksPreservedBy [J.HasPullbacks] (h : IsContinuous u J K) :
-    J.PullbacksPreservedBy u := sorry
-
-/-- A continuous functor of precoverage-presented sites preserves covers after passage to the
-associated Grothendieck topologies. -/
-theorem coverPreserving
-    [J.HasIsos] [J.IsStableUnderBaseChange] [J.IsStableUnderComposition] [J.HasPullbacks]
-    (h : IsContinuous u J K) :
-    CoverPreserving J.toGrothendieck K.toGrothendieck u := sorry
-
-/-- The induced functor is continuous for the Grothendieck topologies associated to sufficiently
-stable precoverages. -/
-instance toGrothendieck
-    [J.IsStableUnderBaseChange] [J.HasPullbacks]
-    [K.IsStableUnderBaseChange] [K.HasPullbacks]
-    [IsContinuous u J K] :
-    u.IsContinuous J.toGrothendieck K.toGrothendieck := sorry
-
-/-- The identity functor is continuous for every precoverage. -/
-instance id (J : _root_.CategoryTheory.Precoverage C) :
-    IsContinuous (𝟭 C) J J := sorry
-
 end IsContinuous
 
 end CategoryTheory.Functor.Precoverage

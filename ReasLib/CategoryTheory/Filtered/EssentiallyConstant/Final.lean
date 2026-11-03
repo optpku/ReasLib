@@ -26,28 +26,9 @@ namespace CategoryTheory
 
 namespace IsFiltered.IsEssentiallyConstant
 
-/-- Essential constancy of a filtered diagram is invariant under restriction along a final
-functor.  Filteredness of the target indexing category follows from finality and is not an
-additional input. -/
-@[stacks 0A1S "essential constancy under a final functor"]
-theorem iff_comp_final {I : Type uI} {J : Type uJ} {C : Type uC}
-    [Category.{vI} I] [Category.{vJ} J] [Category.{vC} C]
-    [IsFiltered I] (H : I ⥤ J) [H.Final] (M : J ⥤ C) :
-    IsFiltered.IsEssentiallyConstant M ↔
-      IsFiltered.IsEssentiallyConstant (H ⋙ M) := sorry
-
 end IsFiltered.IsEssentiallyConstant
 
 namespace IsCofiltered.IsEssentiallyConstant
-
-/-- Essential constancy of a cofiltered diagram is invariant under restriction along an initial
-functor.  Cofilteredness of the target indexing category follows from initiality. -/
-@[stacks 0A1T "essential constancy under an initial functor"]
-theorem iff_comp_initial {I : Type uI} {J : Type uJ} {C : Type uC}
-    [Category.{vI} I] [Category.{vJ} J] [Category.{vC} C]
-    [IsCofiltered I] (H : I ⥤ J) [H.Initial] (M : J ⥤ C) :
-    IsCofiltered.IsEssentiallyConstant M ↔
-      IsCofiltered.IsEssentiallyConstant (H ⋙ M) := sorry
 
 end IsCofiltered.IsEssentiallyConstant
 

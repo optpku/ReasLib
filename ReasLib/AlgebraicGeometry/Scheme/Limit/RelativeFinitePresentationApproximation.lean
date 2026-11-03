@@ -52,15 +52,4 @@ theorem isRelativeFinitePresentationApproximation_iff {I : Type u} [Preorder I]
         ∀ j : I, Scheme.Hom.FinitePresentation (σ j) :=
   Iff.rfl
 
-/-- Every morphism from a quasi-compact, quasi-separated scheme to a quasi-separated scheme
-admits a directed relative finite-presentation approximation with affine transition morphisms. -/
-theorem exists_relativeFinitePresentationApproximation
-    {X S : Scheme.{u}} (f : X ⟶ S) [CompactSpace X] [QuasiSeparatedSpace X]
-    [QuasiSeparatedSpace S] :
-    ∃ (I : Type u), ∃ (_ : Preorder I), ∃ (_ : Nonempty I),
-      ∃ (_ : IsDirected I (· ≤ ·)), ∃ (D : OrderDual I ⥤ Scheme.{u}),
-        ∃ (π : (Functor.const (OrderDual I)).obj X ⟶ D),
-          ∃ (σ : ∀ j : I, D.obj j ⟶ S),
-            IsRelativeFinitePresentationApproximation f D π σ := sorry
-
 end AlgebraicGeometry.Scheme.Limit

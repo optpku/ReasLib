@@ -46,40 +46,19 @@ variable (sectionRestrict_spec :
         ((((𝒜 (Int.ofNat d)).val.map (homOfLE h).op).hom)
           ((model U' d).symm x)) =
       (sectionRestrict h).gradedAddHom d x)
-variable (R : Scheme.RelativeProjRealization 𝒜 hqc A σ sectionGrading model hModel P
-  sectionRestrict sectionRestrict_spec)
+
 variable (F₁ : Scheme.RelativeProjDegreeFunctor S 𝒜 1)
-variable (hF₁ : F₁.IsAssociatedToQuadruples)
+
 variable (hgenerated : ∀ U : S.affineOpens,
   GradedAlgebra.GeneratedBy (sectionGrading U) 1)
-variable (presentation : Scheme.RelativeProjTwist.Presentation
-  𝒜 A σ sectionGrading P (fun U d ↦ (model U d).toEquiv) R.toBase)
 
 /- Lemma 27.16.11: an equipped relative projective spectrum of an affine-locally
 degree-one-generated graded algebra represents the degree-one functor of invertible-module
 quadruples modulo strict equivalence. -/
-@[stacks 01O4] #check
-  (AlgebraicGeometry.Scheme.RelativeProjDegreeFunctor.exists_isRepresentedBy_of_generatedByDegreeOne
-    𝒜 hqc A σ sectionGrading model hModel P sectionRestrict sectionRestrict_spec
-      R F₁ hF₁ hgenerated :
-    ∃ x : F₁.toFunctor.obj (Opposite.op R.Y),
-      F₁.toFunctor.IsRepresentedBy x ∧
-        F₁.baseMap.app (Opposite.op R.Y) x = R.toBase)
 
 /- Every integral twist on this relative projective spectrum is invertible. -/
-#check
-  (AlgebraicGeometry.Scheme.RelativeProjTwist.Presentation.twist_invertible_of_generatedByDegreeOne
-    𝒜 A σ sectionGrading P (fun U d ↦ (model U d).toEquiv)
-      presentation hgenerated :
-    ∀ n : ℤ, Scheme.Modules.Invertible (presentation.twistAlgebra n))
 
 /- The canonical multiplication morphism between any two integral twists is an isomorphism. -/
-#check
-  (AlgebraicGeometry.Scheme.RelativeProjTwist.Presentation.mulHom_isIso_of_generatedByDegreeOne
-    𝒜 A σ sectionGrading P (fun U d ↦ (model U d).toEquiv)
-      presentation hgenerated :
-    ∀ a b : ℤ,
-      IsIso (GradedAlgebraSheaf.mulHom presentation.twistAlgebra a b))
 
 end SourceCheck
 

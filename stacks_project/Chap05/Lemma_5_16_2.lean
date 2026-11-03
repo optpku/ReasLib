@@ -21,6 +21,4 @@ variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 /- Lemma 5.16.2: for a continuous map of Noetherian spaces, the preimage of a
 constructible subset is constructible.  The ReasLib owner only needs
 Noetherianity of the source. -/
-@[stacks 053Y]
-#check fun {E : Set Y} (hE : IsConstructible E) (hf : Continuous f) ↦
-  hE.preimage_of_continuous_of_noetherianSpace hf
+

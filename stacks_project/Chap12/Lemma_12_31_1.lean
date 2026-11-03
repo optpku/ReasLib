@@ -29,12 +29,7 @@ variable {i : ℕ} (hS : S.ShortExact)
 namespace CategoryTheory
 
 /- Lemma 12.31.1: exactness of a short complex of inverse systems is detected stagewise. -/
-@[stacks 02MZ]
-#check (SequentialInverseSystem.ShortComplex.exact_iff_exact_app S :
-  S.Exact ↔ ∀ i : ℕ, (SequentialInverseSystem.ShortComplex.app S i).Exact)
 
 #check (SequentialInverseSystem.ShortComplex.app S i : ShortComplex C)
-#check (SequentialInverseSystem.ShortComplex.ShortExact.app hS :
-  (SequentialInverseSystem.ShortComplex.app S i).ShortExact)
 
 end CategoryTheory

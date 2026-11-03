@@ -33,15 +33,4 @@ be a closed subspace of finite presentation, and let `b' : X'' ⟶ X'` be a
 blowup of `X'` in `Z'`. There exists a closed subspace `Y ⊂ X` of finite
 presentation such that `Y.pointsSet = Z.pointsSet ∪ Points.map b '' Z'.pointsSet`
 and `b' ≫ b` is a blowup of `X` in `Y`. -/
-@[stacks 0860] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsBlowup.exists_center_comp :
-    ∀ {S : Scheme.{u}} {X X' X'' : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    (Z : ClosedSubspace X) [FinitePresentation Z.ι]
-    (b : X' ⟶ X) [IsBlowup b Z]
-    (Z' : ClosedSubspace X') [FinitePresentation Z'.ι]
-    (b' : X'' ⟶ X') [IsBlowup b' Z'],
-    ∃ Y : ClosedSubspace X,
-      FinitePresentation Y.ι ∧
-        Y.pointsSet = Z.pointsSet ∪ Points.map b '' Z'.pointsSet ∧
-          IsBlowup (b' ≫ b) Y)
+

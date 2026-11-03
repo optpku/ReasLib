@@ -13,5 +13,4 @@ import StacksCheckRecall
 
 /- Lemma 16.8.4: reduction of ind-smoothness to field sources is owned by
 `RingHom.IndSmooth.of_field_cases`. -/
-@[stacks 07F5]
-#check @RingHom.IndSmooth.of_field_cases
+

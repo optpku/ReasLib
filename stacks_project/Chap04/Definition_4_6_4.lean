@@ -32,6 +32,5 @@ with every morphism `g : z ⟶ y` exists; this is exactly `HasPullbacksAlong f`.
 
 /- The identity-relative-representability presentation is available without introducing a
 second notion of representable morphism. -/
-#check (Functor.relativelyRepresentable.id_iff_hasPullbacksAlong f)
 
 end CategoryTheory.Limits

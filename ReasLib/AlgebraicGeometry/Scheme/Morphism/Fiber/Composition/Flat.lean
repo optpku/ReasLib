@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- If the first of two scheme morphisms is flat at a point, then the canonical
-morphism from the composite fibre to the base-changed intermediate fibre is
-flat at the corresponding point. -/
-theorem flatAt_compFiberToBaseFiber_of_flatAt {X Y S : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y ⟶ S) (x : X) (hflat : flatAt f x) :
-    flatAt (compFiberToBaseFiber f g (g (f x))) ((f ≫ g).asFiber x) := sorry
-
 end AlgebraicGeometry.Scheme.Hom

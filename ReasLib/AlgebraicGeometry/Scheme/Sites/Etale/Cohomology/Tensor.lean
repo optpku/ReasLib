@@ -25,7 +25,7 @@ open AlgebraicGeometry
 open AlgebraicGeometry.Scheme
 open CategoryTheory.Sheaf
 open CategoryTheory.DerivedCategory
-open scoped GrothendieckTopologyDerivedSections
+
 open scoped CategoryTheory.DerivedCategory.DerivedTensor
 
 noncomputable section
@@ -48,9 +48,7 @@ variable [MonoidalPreadditive AddCommGrpCat.{u}]
 variable [∀ (K L : CochainComplex AddCommGrpCat.{u} ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (curriedTensor AddCommGrpCat.{u}) (ComplexShape.up ℤ)]
-variable [hSheafTensor :
-    @DerivedTensor.Right.Has (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) _ _ _ _ _ _]
-variable [hAbTensor : @DerivedTensor.Right.Has AddCommGrpCat.{u} _ _ _ _ _ _]
+
 variable [(constantSheaf X.smallEtaleTopology AddCommGrpCat.{u}).Additive]
 variable [PreservesFiniteLimits (constantSheaf X.smallEtaleTopology AddCommGrpCat.{u})]
 variable [PreservesFiniteColimits (constantSheaf X.smallEtaleTopology AddCommGrpCat.{u})]
@@ -74,20 +72,6 @@ noncomputable def underlineDerived
     DerivedCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) :=
   (constantSheaf X.smallEtaleTopology AddCommGrpCat.{u}).mapDerivedCategory.obj
     (DerivedCategory.Plus.ι.obj K)
-
-/-- Derived étale global sections commute with tensoring by the derived constant
-sheaf of a bounded-below complex of abelian groups. -/
-theorem rGamma_tensor_constant
-    (E : DerivedCategory.Plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}))
-    (K : DerivedCategory.Plus AddCommGrpCat.{u}) :
-    Nonempty
-      ((siteAbelianSectionsDerived X.smallEtaleTopology (globalEtale X)).obj
-          (DerivedTensor.Right.obj (DerivedCategory.Plus.ι.obj E)
-            (underlineDerived X K)) ≅
-        DerivedTensor.Right.obj
-          ((siteAbelianSectionsDerived X.smallEtaleTopology (globalEtale X)).obj
-            (DerivedCategory.Plus.ι.obj E))
-          (DerivedCategory.Plus.ι.obj K)) := sorry
 
 end AlgebraicGeometry.Scheme.Etale
 

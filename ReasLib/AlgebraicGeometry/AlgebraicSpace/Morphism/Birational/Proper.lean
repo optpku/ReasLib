@@ -32,43 +32,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A proper birational morphism from a reduced algebraic space to a Noetherian
-algebraic space is an isomorphism over every codimension-zero point. -/
-@[stacks 0BBQ]
-theorem mem_isomorphismLocus_of_localRingDimAt_eq_zero
-    {S : Scheme.{u}} {Y X : AlgebraicSpace S}
-    [IsDecent Y] [IsDecent X]
-    [HasFiniteIrreducibleComponents Y] [HasFiniteIrreducibleComponents X]
-    [IsNoetherian X] [IsReduced Y] (f : Y ⟶ X) [IsBirational f] [Proper f]
-    {x : Points X} (hx : localRingDimAt x = 0) :
-    x ∈ isomorphismLocus f :=
-  sorry
-
-/-- A proper birational morphism from a reduced algebraic space to a Noetherian
-algebraic space is an isomorphism over every normal codimension-one point. -/
-@[stacks 0BBQ]
-theorem mem_isomorphismLocus_of_localRingDimAt_eq_one_of_normal
-    {S : Scheme.{u}} {Y X : AlgebraicSpace S}
-    [IsDecent Y] [IsDecent X]
-    [HasFiniteIrreducibleComponents Y] [HasFiniteIrreducibleComponents X]
-    [IsNoetherian X] [IsReduced Y] (f : Y ⟶ X) [IsBirational f] [Proper f]
-    {x : Points X} (hx : localRingDimAt x = 1)
-    (hN : localRingHas (fun R ↦ IsNormalRing R) X x) :
-    x ∈ isomorphismLocus f :=
-  sorry
-
-/-- A proper birational morphism from a reduced algebraic space to a Noetherian
-algebraic space is an isomorphism over every point with finite set-theoretic
-fibre and normal local ring. -/
-@[stacks 0BBQ]
-theorem mem_isomorphismLocus_of_finite_fiberOver_of_normal
-    {S : Scheme.{u}} {Y X : AlgebraicSpace S}
-    [IsDecent Y] [IsDecent X]
-    [HasFiniteIrreducibleComponents Y] [HasFiniteIrreducibleComponents X]
-    [IsNoetherian X] [IsReduced Y] (f : Y ⟶ X) [IsBirational f] [Proper f]
-    {x : Points X} (hfin : (fiberOver f x).Finite)
-    (hN : localRingHas (fun R ↦ IsNormalRing R) X x) :
-    x ∈ isomorphismLocus f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

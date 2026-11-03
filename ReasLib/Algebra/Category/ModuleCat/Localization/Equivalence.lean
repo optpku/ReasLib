@@ -93,18 +93,6 @@ noncomputable abbrev restrict :
 
 namespace restrict
 
-/-- Fullness is inherited from the algebra-epimorphism property of a localization. -/
-@[stacks 07JY "fullness of localization restriction"]
-instance full : (restrict.{u, v, w} S A).Full where
-  map_surjective := by
-    intro M N f
-    obtain ⟨g, hg⟩ :=
-      (Algebra.IsEpi.restrictScalars_full
-        (Algebra.IsEpi.of_isLocalization S A)).map_surjective f.hom
-    refine ⟨g, ?_⟩
-    apply ObjectProperty.hom_ext
-    exact hg
-
 /-- Forgetting the invertibility witness recovers ordinary restriction of scalars. -/
 @[simp, stacks 07JY "restriction followed by inclusion"]
 theorem comp_ι :
@@ -149,10 +137,6 @@ instance essSurj : (restrict.{u, v, w} S A).EssSurj where
               change r • x = (algebraMap R A r) • x
               exact (IsScalarTower.algebraMap_smul A r x).symm } }
 
-/-- Restriction from a localization is an equivalence. -/
-@[stacks 07JY "localization restriction is an equivalence"]
-instance isEquivalence : (restrict.{u, v, w} S A).IsEquivalence := {}
-
 /-- Denominators act invertibly on every restricted module. -/
 @[stacks 07JY "denominators act invertibly after restriction"]
 theorem obj_isUnit (M : ModuleCat.{v} A) (s : S) :
@@ -163,20 +147,6 @@ theorem obj_isUnit (M : ModuleCat.{v} A) (s : S) :
 
 end restrict
 
-/-- Modules over any model of `S⁻¹R` are equivalent to modules inverting `S`. -/
-@[stacks 07JY "module category of a localization"]
-noncomputable def equivalence :
-    ModuleCat.{v} A ≌ Inverting.{u, v} S :=
-  (restrict S A).asEquivalence
-
-/-- The forward functor is restriction of scalars with narrowed codomain. -/
-@[simp, stacks 07JY "localization equivalence forward functor"]
-theorem equivalence_functor :
-    (equivalence.{u, v, w} S A).functor = restrict S A :=
-  rfl
-
 #synth (ModuleCat.Localization.restrict.{u, v, w} S A).Faithful
-#synth (ModuleCat.Localization.restrict.{u, v, w} S A).Full
-#synth (ModuleCat.Localization.restrict.{u, v, w} S A).IsEquivalence
 
 end ModuleCat.Localization

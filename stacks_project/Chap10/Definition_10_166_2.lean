@@ -29,8 +29,3 @@ when `Algebra.IsGeometricallyRegular` holds, i.e. when condition (2) of Lemma 10
 @[stacks 0382]
 #check (Algebra.IsGeometricallyRegular k R : Prop)
 
-#check (Algebra.IsGeometricallyRegular.iff_tensorRegular :
-  Algebra.IsGeometricallyRegular k R ↔
-    ∀ (K : Type (max u v)) [Field K] [Algebra k K]
-      [FiniteDimensional k K] [IsPurelyInseparable k K],
-      IsRegularRing (K ⊗[k] R))

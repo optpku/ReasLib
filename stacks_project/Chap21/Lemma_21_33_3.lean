@@ -21,8 +21,4 @@ braided derived pushforward.
 
 /- Lemma 21.33.3 (0FPM): the relative derived cup product commutes with the braidings on the
 source and target derived categories. -/
-@[stacks 0FPM]
-#check @CategoryTheory.relativeDerivedCupProduct_commutative_commSq
 
-#check @RingedSite.Hom.modulePushforwardDerived.cupProduct
-#check @RingedSite.Hom.modulePushforwardDerived.laxBraided

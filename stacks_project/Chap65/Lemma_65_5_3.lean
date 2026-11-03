@@ -22,8 +22,4 @@ target. Then the Yoneda
 transformation `yoneda.map f : yoneda.obj X ⟶ yoneda.obj Y` has property `P`
 in the sense of Definition 65.5.1 if and only if the underlying scheme morphism
 `f.left` has property `P`. -/
-@[stacks 02WJ] #check
-  (AlgebraicGeometry.Scheme.representableMorphismProperty_yoneda_map_iff :
-    ∀ {S : Scheme.{u}} {X Y : Over S} (P : MorphismProperty Scheme.{u})
-      [P.IsStableUnderBaseChange] [P.IsLocalAtTarget Scheme.fppfPrecoverage] (f : X ⟶ Y),
-      Scheme.representableMorphismProperty S P (yoneda.map f) ↔ P f.left)
+

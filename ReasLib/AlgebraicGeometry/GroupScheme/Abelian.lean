@@ -44,18 +44,4 @@ instance instAbelianScheme {S : Scheme.{u}} (G : GroupScheme S)
     [AlgebraicGeometry.LocallyOfFinitePresentation G.X.hom]
     [GeometricallyIntegral G.X.hom] : AbelianScheme G where
 
-/-- A group scheme is abelian exactly when it is flat, proper, locally of finite
-presentation, and has geometrically integral fibres. -/
-theorem abelianScheme_iff {S : Scheme.{u}} (G : GroupScheme S) :
-    AbelianScheme G ↔
-      AlgebraicGeometry.Flat G.X.hom ∧ AlgebraicGeometry.IsProper G.X.hom ∧
-        AlgebraicGeometry.LocallyOfFinitePresentation G.X.hom ∧
-          ∀ s : S, GeometricallyIntegral (G.X.hom.fiberToSpecResidueField s) :=
-  sorry
-
-/-- The group object underlying an abelian scheme is commutative. -/
-instance instIsCommMonObj {S : Scheme.{u}} (G : GroupScheme S) [AbelianScheme G] :
-    IsCommMonObj G.X where
-  mul_comm := sorry
-
 end AlgebraicGeometry.GroupScheme

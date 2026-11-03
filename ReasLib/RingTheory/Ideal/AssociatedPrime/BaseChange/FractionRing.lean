@@ -87,32 +87,6 @@ theorem localizedModule_eq_image_comap :
     (associatedPrimesOfModule_localizedModule_eq_image_comap
       (Algebra.algebraMapSubmonoid S (nonZeroDivisors R)) (M := N)).symm
 
-/-- Associated primes after fraction-ring base change, viewed over the original algebra, are the
-contractions of associated primes over the base-changed algebra. -/
-@[stacks 05C1 "associated primes after fraction-ring base change by contraction"]
-theorem baseChange_eq_image_comap :
-    associatedPrimesOfModule S (N ⊗[R] K) =
-      Ideal.comap
-          (Algebra.TensorProduct.includeLeftRingHom : S →+* S ⊗[R] K) ''
-        associatedPrimesOfModule (S ⊗[R] K) (N ⊗[R] K) := by
-  change associatedPrimesOfModule S (N ⊗[R] K) =
-    Ideal.comap (algebraMap S (S ⊗[R] K)) ''
-      associatedPrimesOfModule (S ⊗[R] K) (N ⊗[R] K)
-  exact
-    (associatedPrimesOfModule_image_comap_eq_of_isLocalization
-      (R := S) (A := S ⊗[R] K) (M := N ⊗[R] K)
-      (Algebra.algebraMapSubmonoid S (nonZeroDivisors R))).symm
-
-/-- Combined fraction-ring base-change formula for exact associated primes. -/
-@[stacks 05C1 "associated primes as contractions after fraction-ring base change"]
-theorem eq_image_comap [Module.Flat R N] :
-    associatedPrimesOfModule S N =
-      Ideal.comap
-          (Algebra.TensorProduct.includeLeftRingHom : S →+* S ⊗[R] K) ''
-        associatedPrimesOfModule (S ⊗[R] K) (N ⊗[R] K) := by
-  exact (eq (R := R) (S := S) (N := N) (K := K)).trans
-    (baseChange_eq_image_comap (R := R) (S := S) (N := N) (K := K))
-
 /-- Noetherian specialization of `eq_localizedModule` in Mathlib's associated-prime API. -/
 @[stacks 05C1 "Noetherian associated primes in the canonical fraction-ring base change"]
 theorem associatedPrimes_eq_localizedModule [Module.Flat R N] [IsNoetherianRing S] :
@@ -158,31 +132,5 @@ theorem associatedPrimes_localizedModule_eq_image_comap [IsNoetherianRing S] :
       (Algebra.algebraMapSubmonoid S (nonZeroDivisors R)) _ inferInstance
   simpa only [← associatedPrimesOfModule_eq_associatedPrimes] using
     (localizedModule_eq_image_comap (R := R) (S := S) (N := N))
-
-/-- Noetherian specialization of `baseChange_eq_image_comap` in Mathlib's associated-prime API. -/
-@[stacks 05C1 "Noetherian associated primes after fraction-ring base change by contraction"]
-theorem associatedPrimes_baseChange_eq_image_comap [IsNoetherianRing S] :
-    associatedPrimes S (N ⊗[R] K) =
-      Ideal.comap
-          (Algebra.TensorProduct.includeLeftRingHom : S →+* S ⊗[R] K) ''
-        associatedPrimes (S ⊗[R] K) (N ⊗[R] K) := by
-  letI : IsNoetherianRing (S ⊗[R] K) :=
-    IsLocalization.isNoetherianRing
-      (Algebra.algebraMapSubmonoid S (nonZeroDivisors R)) _ inferInstance
-  simpa only [← associatedPrimesOfModule_eq_associatedPrimes] using
-    (baseChange_eq_image_comap (R := R) (S := S) (N := N) (K := K))
-
-/-- Noetherian specialization of `eq_image_comap` in Mathlib's associated-prime API. -/
-@[stacks 05C1 "Noetherian associated primes as contractions after fraction-ring base change"]
-theorem associatedPrimes_eq_image_comap [Module.Flat R N] [IsNoetherianRing S] :
-    associatedPrimes S N =
-      Ideal.comap
-          (Algebra.TensorProduct.includeLeftRingHom : S →+* S ⊗[R] K) ''
-        associatedPrimes (S ⊗[R] K) (N ⊗[R] K) := by
-  letI : IsNoetherianRing (S ⊗[R] K) :=
-    IsLocalization.isNoetherianRing
-      (Algebra.algebraMapSubmonoid S (nonZeroDivisors R)) _ inferInstance
-  simpa only [← associatedPrimesOfModule_eq_associatedPrimes] using
-    (eq_image_comap (R := R) (S := S) (N := N) (K := K))
 
 end associatedPrimesOfModule.BaseChange.FractionRing

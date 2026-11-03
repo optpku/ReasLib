@@ -21,16 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.SchemeOverField
 
-/-- For a special invertible module on a smooth projective geometrically irreducible curve,
-twice the zeroth cohomology finrank is at most the degree plus two. -/
-theorem clifford
-    {k : Type u} [Field k] (X : SchemeOverField k)
-    [Curve X] [Projective X.hom] [Smooth X.hom] [GeometricallyIrreducible X.hom]
-    (L : X.left.Modules) [Invertible L]
-    (h0 : 0 < cohomologyFinrank X.hom L 0)
-    (h1 : 0 < cohomologyFinrank X.hom L 1) :
-    2 * (cohomologyFinrank X.hom L 0 : ℤ) ≤
-      curveDegreeOfInvertible X.hom
-        (topologicalKrullDim_eq_one X).le L + 2 := sorry
-
 end AlgebraicGeometry.SchemeOverField

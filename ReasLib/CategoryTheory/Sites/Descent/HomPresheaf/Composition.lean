@@ -30,17 +30,6 @@ namespace Pseudofunctor
 
 variable {C : Type uC} [Category.{vC} C]
 
-/-- Restriction in a canonical Hom-presheaf preserves the composition of two
-compatible local morphisms. -/
-theorem presheafHom_map_comp
-    (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{vP, uP})
-    {U : C} {x y z : F.obj (.mk (op U))}
-    {W₁ W₂ : (Over U)ᵒᵖ} (f : W₁ ⟶ W₂)
-    (α : (F.presheafHom x y).obj W₁)
-    (β : (F.presheafHom y z).obj W₁) :
-    (F.presheafHom x z).map f (α ≫ β) =
-      (F.presheafHom x y).map f α ≫ (F.presheafHom y z).map f β := sorry
-
 end Pseudofunctor
 
 end CategoryTheory

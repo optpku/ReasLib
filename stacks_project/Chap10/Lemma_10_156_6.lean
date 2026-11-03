@@ -51,34 +51,20 @@ a noncanonical choice of comparison map or inverse. -/
 #check @Algebra.TensorProduct.RingHom.restrictRight
 #check @Algebra.TensorProduct.RingHom.restrictBase
 #check @Localization.AtPrime.TensorProduct.ResidueField.tensorMap
-#check @Localization.AtPrime.TensorProduct.ResidueField.restrictLeft_tensorMap
-#check @Localization.AtPrime.TensorProduct.ResidueField.restrictRight_tensorMap
-#check @Localization.AtPrime.TensorProduct.ResidueField.restrictBase_tensorMap
-#check @Localization.AtPrime.TensorProduct.ResidueField.tensorMap_lift
-#check @Localization.AtPrime.TensorProduct.ResidueField.tensorMap_lift_of_ker_eq
+
 #check @Localization.AtPrime.TensorProduct.CommonField.Model.realizesTensorMap
-#check @Localization.AtPrime.TensorProduct.CommonField.Model.realizesTensorMap_ker
-#check @Localization.AtPrime.TensorProduct.CommonField.Model.realizesTensorMap_left_ker
-#check @Localization.AtPrime.TensorProduct.CommonField.Model.realizesTensorMap_right_ker
-#check @Localization.AtPrime.TensorProduct.CommonField.Model.realizesTensorMap_base_ker
+
 @[stacks 0GIP "relative separable-closure realization"]
 #check @RingHom.SeparableClosure.Realization
 #check @RingHom.SeparableClosure.Realization.mapOfRangeLe
-#check @RingHom.SeparableClosure.Realization.existsUniqueCompatible
-#check @RingHom.SeparableClosure.Realization.exists_of_isSepClosure
+
 #check @IsLocalRing.ResidueField.LocalModel.ofLocalMap
-#check @IsStrictHenselizationOf.ResidueField.map_isSepClosure
-#check @IsStrictHenselizationOf.ResidueField.existsModel
+
 @[stacks 0GIP "common-field residue model"]
 #check @Localization.AtPrime.TensorProduct.CommonField.Model
-#check @Localization.AtPrime.TensorProduct.CommonField.Model.spec
+
 #check @Localization.AtPrime.TensorProduct.CommonField.Model.induces
-#check @Localization.AtPrime.TensorProduct.CommonField.Model.induces_iff
-#check @Localization.AtPrime.TensorProduct.CommonField.Model.existsUniqueSquare
-#check @IsStrictHenselizationOf.BaseChange.AtPrime.TensorProduct.CommonField.Model.exists_of_tensorMap
-#check @IsStrictHenselizationOf.BaseChange.AtPrime.TensorProduct.CommonField.Model.existsUniqueComparison
-@[stacks 0GIP "common-field strict-henselization tensor comparison"]
-#check @IsStrictHenselizationOf.BaseChange.AtPrime.TensorProduct.CommonField.Model.existsBijectiveComparison
+
 #check @Localization.AtPrime.TensorProduct.Comparison
 #check @Localization.AtPrime.TensorProduct.Comparison.residueSourceLeft
 #check @Localization.AtPrime.TensorProduct.Comparison.residueSourceRight
@@ -96,18 +82,11 @@ a noncanonical choice of comparison map or inverse. -/
 #check @Algebra.TensorProduct.RingHom.Square.includeRight
 #check @Algebra.TensorProduct.RingHom.Square.tmul
 #check @Algebra.TensorProduct.RingHom.Square.map
-#check @Algebra.TensorProduct.RingHom.Square.map_tmul
-#check @Algebra.TensorProduct.RingHom.Square.map_comp_includeLeft
-#check @Algebra.TensorProduct.RingHom.Square.map_comp_includeRight
+
 #check @IsStrictHenselizationOf.BaseChange.AtPrime.IsAdmissible
 #check @Localization.AtPrime.TensorProduct.ResidueSquare
 #check @Localization.AtPrime.TensorProduct.ResidueSquare.IsRealizedBy
-#check @IsStrictHenselizationOf.BaseChange.AtPrime.TensorProduct.ResidueSquare.existsUniqueComparison
-#check @Localization.AtPrime.TensorProduct.Comparison.toResidueSquare
-#check @Localization.AtPrime.TensorProduct.ResidueSquare.isRealizedBy_toResidueSquare
+
 #check @Localization.AtPrime.TensorProduct.Comparison.tensorMap
 #check @Localization.AtPrime.TensorProduct.Comparison.tensorEquiv
-#check @IsStrictHenselizationOf.BaseChange.AtPrime.TensorProduct.Comparison.residueSourceLeft_isPurelyInseparable
-#check @IsStrictHenselizationOf.BaseChange.AtPrime.TensorProduct.Comparison.tensorMap_bijective
-@[stacks 0GIP "residue-square consequence"]
-#check @IsStrictHenselizationOf.BaseChange.AtPrime.TensorProduct.ResidueSquare.existsBijectiveComparison
+

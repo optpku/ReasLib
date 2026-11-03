@@ -43,24 +43,4 @@ noncomputable def one (M : ModuleCat.{u} R) :
     𝟙_ (ModuleCat.{u} R) ⟶ M.symmetricAlgebra :=
   ModuleCat.ofHom (Algebra.linearMap R (_root_.SymmetricAlgebra R M))
 
-/-- The symmetric-algebra unit sends the scalar-ring unit to the algebra unit. -/
-@[simp]
-theorem one_apply_one (M : ModuleCat.{u} R) :
-    one M (1 : R) = (1 : _root_.SymmetricAlgebra R M) := sorry
-
-/-- The symmetric-algebra unit is natural in the underlying module. -/
-@[reassoc]
-theorem one_naturality {M N : ModuleCat.{u} R} (f : M ⟶ N) :
-    one M ≫ map f = one N := sorry
-
-/-- Symmetric-algebra multiplication evaluates on a pure tensor by algebra multiplication. -/
-@[simp]
-theorem mul_tmul (M : ModuleCat.{u} R) (a b : _root_.SymmetricAlgebra R M) :
-    mul M (a ⊗ₜ b) = a * b := sorry
-
-/-- Symmetric-algebra multiplication is natural in the underlying module. -/
-@[reassoc]
-theorem mul_naturality {M N : ModuleCat.{u} R} (f : M ⟶ N) :
-    tensorHom (map f) (map f) ≫ mul N = mul M ≫ map f := sorry
-
 end ModuleCat.symmetricAlgebra

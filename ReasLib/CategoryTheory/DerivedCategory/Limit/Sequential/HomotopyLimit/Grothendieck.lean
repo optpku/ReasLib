@@ -35,16 +35,4 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 variable [HasDerivedCategory.{wA} A]
 variable [HasDerivedCategory.{wSys} (SequentialInverseSystem A)]
 
-/-- The total right derived inverse limit is a sequential homotopy limit of the stagewise
-evaluation tower. -/
-@[stacks 08U1 "stagewise homotopy-limit model"]
-theorem isHomotopyLimit
-    [IsGrothendieckAbelian.{w} A]
-    [IsGrothendieckAbelian.{w} (SequentialInverseSystem A)]
-    [HasLimitsOfShape ℕᵒᵖ A]
-    [HasCountableProducts A] [CountableAB4Star A]
-    [PreservesLimitsOfShape (Discrete ℕ) (lim : SequentialInverseSystem A ⥤ A)]
-    (K : DerivedCategory (SequentialInverseSystem A)) :
-    HomotopyLimit.IsOf (tower K) ((DerivedLimit.functor A).obj K) := sorry
-
 end CategoryTheory.DerivedLimit.Stage

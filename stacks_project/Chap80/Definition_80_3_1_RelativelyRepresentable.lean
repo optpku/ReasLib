@@ -28,24 +28,4 @@ namespace AlgebraicGeometry.AlgebraicSpace
 #check (@representableByAlgebraicSpaces :
   ∀ {S : Scheme.{u}}, MorphismProperty ((Over S)ᵒᵖ ⥤ Type u))
 
-#check (representableByAlgebraicSpaces_iff :
-  ∀ {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type u} (a : F ⟶ G),
-    representableByAlgebraicSpaces a ↔
-      ∀ ⦃U : Over S⦄ (ξ : yoneda.obj U ⟶ G), IsAlgebraicSpace (pullback ξ a))
-
-#check (representableByAlgebraicSpaces.isAlgebraicSpace_pullback :
-  ∀ {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type u} {a : F ⟶ G}
-    (ha : representableByAlgebraicSpaces a) {U : Over S} (ξ : yoneda.obj U ⟶ G),
-    IsAlgebraicSpace (pullback ξ a))
-
-#check (representableByAlgebraicSpaces.of_isAlgebraicSpace_pullback :
-  ∀ {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type u} {a : F ⟶ G},
-    (∀ ⦃U : Over S⦄ (ξ : yoneda.obj U ⟶ G), IsAlgebraicSpace (pullback ξ a)) →
-      representableByAlgebraicSpaces a)
-
-#check (representableByAlgebraicSpaces.exists_algebraicSpace :
-  ∀ {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type u} {a : F ⟶ G}
-    (ha : representableByAlgebraicSpaces a) {U : Over S} (ξ : yoneda.obj U ⟶ G),
-    ∃ X : AlgebraicSpace S, X.functorOfPoints = pullback ξ a)
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -33,13 +33,5 @@ algebraic spaces over `S`. Assume `f` is separated of finite type, and `Y` is
 separated and quasi-compact. Then there exists a commutative diagram in which
 `X' ⟶ X` is proper surjective and the morphism `X' ⟶ ProjectiveSpace n Y`
 is an immersion. -/
-@[stacks 089M] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_proper_surjective_isImmersion :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [FiniteType f] [Separated f] [IsAbsolutelySeparated Y] [IsQuasiCompact Y],
-    ∃ (n : ℕ) (X' : AlgebraicSpace S) (g : X' ⟶ X)
-      (i : X' ⟶ ProjectiveSpace n Y),
-      Proper g ∧ Surjective g ∧ IsImmersion i ∧
-        g ≫ f = i ≫ ProjectiveSpace.toBase n Y)
 
 end AlgebraicGeometry.AlgebraicSpace

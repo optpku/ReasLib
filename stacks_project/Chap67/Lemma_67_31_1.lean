@@ -33,20 +33,9 @@ morphisms `a`, `b`, and some `u ∈ U` mapping to `x`, the restricted module
 (2) For any geometric point `xbar` lying over `x`, with `ybar = xbar.map f`, the étale stalk
 `stalkModuleCat xbar F` is flat over `etaleLocalRing Y ybar` along
 `etaleLocalRingMap f xbar`. -/
-@[stacks 05VU] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.flatOverAt_iff_stalk_flatAlong :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (F : X.Modules) [F.IsQuasicoherent]
-      (f : X ⟶ Y) (xbar : GeometricPoint X) (x : Points X) (hx : xbar.liesOver x),
-    flatOverAt F f x ↔
-      Module.FlatAlong (etaleLocalRingMap f xbar) (stalkModuleCat xbar F))
 
 /- Relative flatness at the image of a geometric point is equivalent to flatness of the étale
 stalk along the induced étale local ring map. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.flatOverAt_iff_stalk_flatAlong_image :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (F : X.Modules) [F.IsQuasicoherent]
-      (f : X ⟶ Y) (xbar : GeometricPoint X),
-    flatOverAt F f xbar.image ↔
-      Module.FlatAlong (etaleLocalRingMap f xbar) (stalkModuleCat xbar F))
 
 end AlgebraicGeometry.AlgebraicSpace.Modules
 

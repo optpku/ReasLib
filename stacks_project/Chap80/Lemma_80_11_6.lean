@@ -28,15 +28,4 @@ the form `F = U / R` where `(U, R, s, t, c)` is a groupoid in algebraic spaces
 over `S` such that `s, t` are flat and locally of finite presentation, and
 `j = (t, s) : R ⟶ U ⨯ U` is an equivalence relation. Then a morphism `q : U ⟶ F`
 representing the quotient is surjective, flat, and locally of finite presentation. -/
-@[stacks 06PG]
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.quotientHom_surjective_flat_locallyOfFinitePresentation :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-    {F : AlgebraicSpace S} (q : G.U.left ⟶ F)
-    (h_equalizes : G.toPreRelation.t.left ≫ q = G.toPreRelation.s.left ≫ q)
-    [IsEquivalenceRelation G.t G.s]
-    [AlgebraicSpace.Flat G.s.left] [AlgebraicSpace.Flat G.t.left]
-    [AlgebraicSpace.LocallyOfFinitePresentation G.s.left]
-    [AlgebraicSpace.LocallyOfFinitePresentation G.t.left]
-    [IsIso (G.toPreRelation.quotientSheafDesc q h_equalizes)],
-    AlgebraicSpace.Surjective q ∧ AlgebraicSpace.Flat q ∧
-      AlgebraicSpace.LocallyOfFinitePresentation q)
+

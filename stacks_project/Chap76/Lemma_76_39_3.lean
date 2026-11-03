@@ -35,17 +35,5 @@ quasi-compact and quasi-separated, `U` is quasi-compact, `f : X ⟶ B` is proper
 and `f⁻¹(U) ⟶ U` is an isomorphism. Then there exists a `U`-admissible blowup
 `B' ⟶ B` such that the strict transform `X'` of `X` maps isomorphically to
 `B'`. -/
-@[stacks 0GUW] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_isAdmissibleBlowup_strictTransform_isIso :
-    ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-    [IsQuasiCompact B] [IsAbsolutelyQuasiSeparated B]
-    (f : X ⟶ B) [Proper f]
-    (U : OpenSubspace B) [IsQuasiCompact U.X]
-    [IsIso (pullback.snd f U.ι)],
-    ∃ (B' : AlgebraicSpace S) (b : B' ⟶ B) (Z : ClosedSubspace B)
-      (h_quasiCompact :
-        QuasiCompact (strictTransformOpenComplement b (Z.inverseImageSubspace b) f).ι),
-      IsBlowup b Z ∧ FinitePresentation Z.ι ∧ Disjoint Z.pointsSet U.pointsSet ∧
-        IsIso (strictTransformSnd b (Z.inverseImageSubspace b) f))
 
 end AlgebraicGeometry.AlgebraicSpace

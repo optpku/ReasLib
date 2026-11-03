@@ -39,39 +39,6 @@ variable [Algebra.FiniteType k S] [CohenMacaulayRing S]
 -- hypotheses are part of the source theorem.
 include k
 
-/-- Lemma 10.114.7 (1), tag `00OV`: the nonempty local-dimension strata form
-a finite clopen cover of the prime spectrum. -/
-@[stacks 00OV "(1), finite clopen dimension-stratum cover"]
-theorem existsFiniteClopenDimensionStrataCover :
-    ∃ D : Finset ℕ,
-      (⋃ d : D, topologicalKrullDimStratum (PrimeSpectrum S) (d : ℕ)) = Set.univ ∧
-        ∀ d : D,
-          (topologicalKrullDimStratum (PrimeSpectrum S) (d : ℕ)).Nonempty ∧
-            IsClopen (topologicalKrullDimStratum (PrimeSpectrum S) (d : ℕ)) := sorry
-
-/-- Lemma 10.114.7 (3), tag `00OV`: every nonempty dimension-`d` stratum is
-equidimensional of dimension `d`. -/
-@[stacks 00OV "(3), equidimensional dimension strata"]
-theorem dimensionStratum_equidimensional_and_dimension_eq (d : ℕ)
-    (hd : (topologicalKrullDimStratum (PrimeSpectrum S) d).Nonempty) :
-    TopologicalSpace.EquidimensionalSpace (topologicalKrullDimStratum (PrimeSpectrum S) d) ∧
-      topologicalKrullDim (topologicalKrullDimStratum (PrimeSpectrum S) d) = d := sorry
-
-/-- Lemma 10.114.7, tag 00OV: a finite-type Cohen--Macaulay algebra over a
-field admits a finite product decomposition indexed by its nonempty local
-dimension strata; each factor cuts out its stratum and has the corresponding
-maximal-ideal height. -/
-@[stacks 00OV "product decomposition by dimension strata"]
-theorem existsDimensionStrataProduct :
-    ∃ (D : Finset ℕ)
-      (_ : ∀ d : ℕ, d ∈ D ↔ (topologicalKrullDimStratum (PrimeSpectrum S) d).Nonempty)
-      (I : D → Ideal S)
-      (_e : S ≃ₐ[k] ((d : D) → S ⧸ I d)),
-      (∀ d : D,
-        topologicalKrullDimStratum (PrimeSpectrum S) (d : ℕ) =
-          PrimeSpectrum.zeroLocus (I d : Set S)) ∧
-        ∀ d : D,
-          ∀ m : MaximalSpectrum (S ⧸ I d), m.asIdeal.height = (d : ℕ) := sorry
 /- Proof strategy: use the finite clopen stratification supplied by the
 Cohen--Macaulay dimension theorem, obtain complete orthogonal idempotents,
 and apply the canonical product equivalence for their quotient ideals. -/

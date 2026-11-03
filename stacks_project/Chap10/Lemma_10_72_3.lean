@@ -20,5 +20,4 @@ The local depth bound is recalled directly from the reusable support-dimension A
 -/
 
 /- Lemma 10.72.3: local module depth is bounded by support dimension. -/
-@[stacks 00LK]
-#check @Module.depth_le_supportDim
+

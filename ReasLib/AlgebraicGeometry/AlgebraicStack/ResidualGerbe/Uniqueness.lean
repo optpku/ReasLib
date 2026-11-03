@@ -28,35 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.IsResidualGerbe
 
-/-- Any two residual gerbes of an algebraic stack at the same point are
-equivalent over that stack. -/
-theorem unique {S : Scheme.{u}} {X Z Zx : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Z] [AlgebraicStack Zx] {x : Points X}
-    (f : Z ⟶ X) (ι : Zx ⟶ X) [IsResidualGerbe f x] [IsResidualGerbe ι x] :
-    ∃ g : Z ⟶ Zx, (toBasedFunctor g).IsEquivalence ∧ Nonempty (g ≫ ι ≅ f) :=
-  sorry
-
-/-- Comparison 1-morphisms between residual gerbes at the same point are unique
-up to 2-isomorphism. -/
-theorem unique_lift {S : Scheme.{u}} {X Z Zx : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Z] [AlgebraicStack Zx] {x : Points X}
-    (f : Z ⟶ X) (ι : Zx ⟶ X) [IsResidualGerbe f x] [IsResidualGerbe ι x]
-    (g g' : Z ⟶ Zx) (hg : Nonempty (g ≫ ι ≅ f))
-    (hg' : Nonempty (g' ≫ ι ≅ f)) :
-    Nonempty (g ≅ g') :=
-  sorry
-
-/-- A monomorphism from a reduced, locally Noetherian singleton algebraic stack
-with point-image `{x}` factors through the canonical residual gerbe at `x` by an
-equivalence, with the factorization commuting up to 2-isomorphism. -/
-theorem factors_of_mono {S : Scheme.{u}} {X Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Z] [IsReduced Z] [IsLocallyNoetherian Z]
-    [Nonempty (Points Z)] [Subsingleton (Points Z)] (f : Z ⟶ X)
-    [Groupoids.Hom.Mono f] {x : Points X}
-    (hx : Set.range (Points.map f) = {x}) [HasResidualGerbe X x] :
-    ∃ g : Z ⟶ residualGerbe X x,
-      (toBasedFunctor g).IsEquivalence ∧
-        Nonempty (g ≫ residualGerbeι X x ≅ f) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.IsResidualGerbe

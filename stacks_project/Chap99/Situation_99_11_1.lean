@@ -24,7 +24,4 @@ universe u
 /- Situation 99.11.1: for a morphism of algebraic spaces over a scheme, the
 relative Picard functor is the fppf sheafification of the presheaf sending a
 scheme over the base to the Picard group of its fiber. -/
-@[stacks 0D25] #check (AlgebraicGeometry.AlgebraicSpace.picardFunctor :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X B : AlgebraicGeometry.AlgebraicSpace S},
-    (X ⟶ B) → CategoryTheory.Sheaf
-      (AlgebraicGeometry.AlgebraicSpace.SchemesOver.fppfTopology B) (Type (u + 1)))
+

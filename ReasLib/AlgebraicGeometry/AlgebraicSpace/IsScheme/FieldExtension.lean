@@ -33,25 +33,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsScheme
 
-/-- If the base change of a quasi-separated algebraic space along a field extension
-is a scheme, then the base change along the algebraic closure is a scheme. -/
-theorem of_baseChange_algebraicClosure {k K : Type u} [Field k] [Field K]
-    [Algebra k K] (X : AlgebraicSpace (Spec (CommRingCat.of k)))
-    [IsAbsolutelyQuasiSeparated X]
-    (hX : IsScheme (baseChange (FieldExtension.specMap k K) X)) :
-    IsScheme (baseChange (FieldExtension.specMap k (AlgebraicClosure k)) X) :=
-  sorry
-
-/-- If a quasi-compact quasi-separated algebraic space becomes a scheme after base
-change along a field extension, then it becomes a scheme after base change along
-some finite separable extension. -/
-theorem exists_finiteSeparable_of_baseChange {k K : Type u} [Field k] [Field K]
-    [Algebra k K] (X : AlgebraicSpace (Spec (CommRingCat.of k)))
-    [IsAbsolutelyQuasiSeparated X] [IsQuasiCompact X]
-    (hX : IsScheme (baseChange (FieldExtension.specMap k K) X)) :
-    ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k')
-      (_ : FiniteDimensional k k') (_ : Algebra.IsSeparable k k'),
-      IsScheme (baseChange (FieldExtension.specMap k k') X) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.IsScheme

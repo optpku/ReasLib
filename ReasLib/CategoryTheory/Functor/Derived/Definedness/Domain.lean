@@ -40,11 +40,6 @@ namespace Functor.RightDerived.Definedness
 abbrev property : ObjectProperty D :=
   fun X ↦ F.HasPointwiseRightDerivedFunctorAt S X
 
-/-- pointwise right-derived definedness is invariant under isomorphisms of source
-objects. -/
-@[stacks 05SU]
-instance property.isClosedUnderIsomorphisms : IsClosedUnderIsomorphisms (property F S) := sorry
-
 /-- the full subcategory on which the pointwise right-derived value of `F` is
 defined. -/
 @[stacks 05SE]
@@ -63,14 +58,6 @@ instance Domain.hasPointwise (X : Domain F S) :
     F.HasPointwiseRightDerivedFunctorAt S X.obj :=
   X.property
 
-/-- Right-derived definedness is inherited from the source of every denominator. -/
-@[stacks 05SE]
-instance property.inheritedFromSource : (property F S).InheritedFromSource S := sorry
-
-/-- Right-derived definedness is inherited from the target of every denominator. -/
-@[stacks 05SE]
-instance property.inheritedFromTarget : (property F S).InheritedFromTarget S := sorry
-
 end Functor.RightDerived.Definedness
 
 namespace Functor.LeftDerived.Definedness
@@ -80,11 +67,6 @@ namespace Functor.LeftDerived.Definedness
 @[stacks 05SU]
 abbrev property : ObjectProperty D :=
   fun X ↦ F.HasPointwiseLeftDerivedFunctorAt S X
-
-/-- pointwise left-derived definedness is invariant under isomorphisms of source
-objects. -/
-@[stacks 05SU]
-instance property.isClosedUnderIsomorphisms : IsClosedUnderIsomorphisms (property F S) := sorry
 
 /-- the full subcategory on which the pointwise left-derived value of `F` is
 defined. -/
@@ -104,15 +86,6 @@ instance Domain.hasPointwise (X : Domain F S) :
     F.HasPointwiseLeftDerivedFunctorAt S X.obj :=
   X.property
 
-/-- Left-derived definedness is inherited from the source of every denominator. -/
-@[stacks 05SE]
-instance property.inheritedFromSource : (property F S).InheritedFromSource S := sorry
-
-/-- Left-derived definedness is inherited from the target of every denominator. -/
-@[stacks 05SE]
-instance property.inheritedFromTarget : (property F S).InheritedFromTarget S := sorry
-
 end Functor.LeftDerived.Definedness
-
 
 end CategoryTheory

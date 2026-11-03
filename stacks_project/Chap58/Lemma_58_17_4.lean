@@ -25,9 +25,4 @@ universe u
 `colim_V Coh(O_V) ⟶ Coh(X, I)`, `F ↦ F^∧`, is an equivalence on finite locally
 free objects, then the restriction functor `colim_V FÉt_V ⟶ FÉt_Y` identified
 with `finiteEtaleNeighborhoodRestriction I t` is an equivalence. -/
-@[stacks 0EK1] #check
-  (AlgebraicGeometry.Scheme.finiteEtaleNeighborhoodRestriction_isEquivalence_of_completion :
-    ∀ {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData)
-      (h_completion : AlgebraicGeometry.Scheme.CoherentCompletion.NeighborhoodCompletionIsEquivalence I)
-      (t : ColimitCocone (AlgebraicGeometry.Scheme.finiteEtaleNeighborhoodDiagram I)),
-      Functor.IsEquivalence (AlgebraicGeometry.Scheme.finiteEtaleNeighborhoodRestriction I t))
+

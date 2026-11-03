@@ -30,16 +30,6 @@ abbrev HasProperSupportOver {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteTyp
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) (V : Y.Etale)
     (_ : ((etaleDirectImage f).obj F).1.obj (op V)), Prop)
 
-#check (properSupportSections :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) (V : Y.Etale),
-    AddSubgroup (((etaleDirectImage f).obj F).1.obj (op V)))
-
-#check (properSupportSubfunctor :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}),
-    Subfunctor (((etaleDirectImage f).obj F).obj ⋙ CategoryTheory.forget AddCommGrpCat))
-
 end AlgebraicGeometry.Scheme.Etale
 
 end

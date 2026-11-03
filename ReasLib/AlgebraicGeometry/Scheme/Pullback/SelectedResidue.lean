@@ -34,19 +34,6 @@ def fieldSpecResidueEquiv (K : Type u) [Field K] :
     (Ideal.algEquivResidueFieldOfField
       ((default : Spec (CommRingCat.of K)).asIdeal)).toRingEquiv.symm
 
-/-- The canonical residue-point morphism induces the inverse of the native
-field-Spec residue equivalence, after its point transport. -/
-theorem fromSpecResidueField_forward_apply {X : Scheme.{u}} (x : X)
-    (a : X.residueField x) :
-    fieldSpecResidueEquiv (X.residueField x)
-      ((X.fromSpecResidueField x).residueFieldMap default
-        ((X.residueFieldCongr (X.fromSpecResidueField_apply x default)).inv a)) = a := by
-  -- Concrete equality debt: the canonical morphism `Spec κ(x) ⟶ X`
-  -- corresponds to `(x, id)` under native `Scheme.SpecToEquivOfField`.
-  -- `Spec.residueFieldIso` and `Ideal.algEquivResidueFieldOfField` identify
-  -- its induced residue map with that identity, including point transport.
-  sorry
-
 /-- Residue-map composition with explicit transport to a common endpoint. -/
 theorem residueFieldMap_of_comp_eq {A B C : Scheme.{u}}
     (r : A ⟶ B) (q : B ⟶ C) (t : A ⟶ C) (e : r ≫ q = t)
@@ -123,60 +110,11 @@ def residueInverse : X.residueField x →+*
   ((X.residueFieldCongr (point_fst f g x n η h)).inv ≫
     (pullback.fst f g).residueFieldMap (point f g x n η h)).hom
 
-/-- Residue-map naturality for `lift ≫ fst = fromSpecResidueField` identifies
-the forward map after the explicit inverse with the identity. -/
-theorem forward_comp_inverse :
-    (residueForward f g x n η h).comp (residueInverse f g x n η h) =
-      RingHom.id (X.residueField x) := by
-  ext a
-  have hn := residueFieldMap_of_comp_eq (lift f g x n η h) (pullback.fst f g)
-    (X.fromSpecResidueField x) (lift_fst f g x n η h) default x
-    (point_fst f g x n η h) (X.fromSpecResidueField_apply x default)
-  exact (congrArg (fun k : X.residueField x ⟶
-      (Spec (X.residueField x)).residueField default ↦
-        fieldSpecResidueEquiv (X.residueField x) (k a)) hn).trans
-    (fromSpecResidueField_forward_apply x a)
-
-/-- The other inverse law follows from injectivity of the forward field hom. -/
-theorem inverse_comp_forward :
-    (residueInverse f g x n η h).comp (residueForward f g x n η h) =
-      RingHom.id ((pullback f g).residueField (point f g x n η h)) := by
-  ext a
-  apply (residueForward f g x n η h).injective
-  exact DFunLike.congr_fun (forward_comp_inverse f g x n η h)
-    (residueForward f g x n η h a)
-
-/-- The residue equivalence at the selected pullback point, packaged from its
-two explicit ring homomorphisms. -/
-def residueEquiv : (pullback f g).residueField (point f g x n η h) ≃+*
-    X.residueField x :=
-  RingEquiv.ofRingHom (residueForward f g x n η h) (residueInverse f g x n η h)
-    (forward_comp_inverse f g x n η h) (inverse_comp_forward f g x n η h)
-
-/-- The forward function of `residueEquiv` is the induced residue map of the lift. -/
-@[simp]
-theorem residueEquiv_toRingHom : (residueEquiv f g x n η h).toRingHom =
-    residueForward f g x n η h := rfl
-
-/-- The inverse function of `residueEquiv` is the induced residue map of `fst`. -/
-@[simp]
-theorem residueEquiv_symm_toRingHom : (residueEquiv f g x n η h).symm.toRingHom =
-    residueInverse f g x n η h := rfl
-
 /-- The canonical residue map from `κ(n)` comes from the second projection,
 with transport along its proved point equation. -/
 def canonicalMap : U.residueField n →+*
     (pullback f g).residueField (point f g x n η h) :=
   ((U.residueFieldCongr (point_snd f g x n η h)).inv ≫
     (pullback.snd f g).residueFieldMap (point f g x n η h)).hom
-
-/-- The selected residue equivalence carries the canonical second-projection
-residue map to the given homomorphism `η`. -/
-theorem canonical_map_commutes :
-    (residueEquiv f g x n η h).toRingHom.comp (canonicalMap f g x n η h) = η := by
-  -- Concrete equality debt: apply residue-map naturality to `lift_snd`.
-  -- The induced map of `Spec.map η` is `η` after the two native field-Spec
-  -- residue equivalences; the point congruences are exactly `point_snd`.
-  sorry
 
 end AlgebraicGeometry.Scheme.SelectedResidue

@@ -30,13 +30,4 @@ open scoped TensorProduct
 
 namespace Algebra.TensorProduct
 
-/-- Lemma 10.45.6, tag `00I4`: tensoring two reduced commutative algebras over
-a perfect field yields a reduced algebra. -/
-@[stacks 00I4]
-theorem isReduced_of_perfectField
-    {k : Type u} {R : Type v} {S : Type w}
-    [Field k] [PerfectField k] [CommRing R] [CommRing S]
-    [Algebra k R] [Algebra k S] [IsReduced R] [IsReduced S] :
-    IsReduced (R ⊗[k] S) := sorry
-
 end Algebra.TensorProduct

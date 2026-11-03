@@ -29,11 +29,4 @@ namespace Module
 
 variable (R : Type u) [Ring R] (J : Type v) [AddCommGroup J] [Module R J]
 
-/-- Definition 15.55.1 (0AVD): an `R`-module is injective exactly when its represented
-contravariant Hom functor is exact. -/
-@[stacks 0AVD "module injectivity as exactness of represented Hom"]
-theorem injective_iff_exact_preadditiveYonedaObj :
-    Module.Injective R J ↔
-      exactFunctor (ModuleCat R)ᵒᵖ _ (preadditiveYonedaObj (of R J)) := sorry
-
 end Module

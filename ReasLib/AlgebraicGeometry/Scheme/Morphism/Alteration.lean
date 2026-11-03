@@ -34,13 +34,6 @@ class IsAlteration (f : Y ⟶ X) : Prop extends IsProper f, IsDominant f where
   exists_nonempty_open_isFinite :
     ∃ U : X.Opens, Nonempty U ∧ IsFinite (f ∣_ U)
 
-/-- Unfold an alteration into properness, dominance, and generic finiteness. -/
-theorem isAlteration_iff (f : Y ⟶ X) :
-    IsAlteration f ↔
-      IsProper f ∧
-        IsDominant f ∧
-        ∃ U : X.Opens, Nonempty U ∧ IsFinite (f ∣_ U) := sorry
-
 end
 
 end AlgebraicGeometry

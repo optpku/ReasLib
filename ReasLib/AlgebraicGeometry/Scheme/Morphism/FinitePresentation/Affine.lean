@@ -24,10 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- The spectrum morphism induced by a finitely presented algebra is of finite presentation. -/
-theorem finitePresentation_specMap
-    {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    [Algebra.FinitePresentation A B] :
-    FinitePresentation (Spec.map (CommRingCat.ofHom (algebraMap A B))) := sorry
-
 end AlgebraicGeometry.Scheme.Hom

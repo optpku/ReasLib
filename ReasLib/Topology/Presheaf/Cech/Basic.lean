@@ -42,25 +42,9 @@ abbrev cechCohomology (U : ι → Opens X) (F : X.Presheaf AddCommGrpCat.{max u 
     AddCommGrpCat.{max u uι} :=
   (cechComplex U F).homology i
 
-/-- Čech cohomology is the degree-`i` homology object of the associated Čech complex. -/
-@[simp] theorem cechComplex_homology
-    (U : ι → Opens X) (F : X.Presheaf AddCommGrpCat.{max u uι}) (i : ℕ) :
-    (cechComplex U F).homology i = cechCohomology U F i := sorry
-
 /-- The Čech-complex functor on abelian presheaves for an indexed family of opens. -/
 abbrev cechComplexOnPresheaves (U : ι → Opens X) :
     X.Presheaf AddCommGrpCat.{max u uι} ⥤ CochainComplex AddCommGrpCat.{max u uι} ℕ :=
   cechComplexFunctor U
-
-/-- Evaluating the Čech-complex functor gives the Čech complex of the presheaf. -/
-@[simp] theorem cechComplexOnPresheaves_obj
-    (U : ι → Opens X) (F : X.Presheaf AddCommGrpCat.{max u uι}) :
-    (cechComplexOnPresheaves U).obj F = cechComplex U F := sorry
-
-/-- The morphism part of the topological Čech-complex functor is the morphism induced by
-`cechComplexFunctor U`. -/
-@[simp] theorem cechComplexOnPresheaves_map
-    (U : ι → Opens X) {F G : X.Presheaf AddCommGrpCat.{max u uι}} (α : F ⟶ G) :
-    (cechComplexOnPresheaves U).map α = (cechComplexFunctor U).map α := sorry
 
 end TopCat.Presheaf

@@ -34,9 +34,4 @@ ring over `R0` along both inducing maps. Equivalently,
 `IsSmooth (restrictedCoyonedaMap s) (restrictedCoyonedaMap t)` if and only
 if `IsPowerSeriesOver s` and `IsPowerSeriesOver t`. This follows from
 Lemma 90.8.6. -/
-@[stacks 06KK] #check (CategoryTheory.GroupoidInFunctors.isSmooth_iff_isPowerSeriesOver :
-  ∀ {R0 R1 : CompleteLocalAlgCat Λ k} (s t : R0 ⟶ R1),
-    CategoryTheory.GroupoidInFunctors.IsSmooth
-        (CompleteLocalAlgCat.restrictedCoyonedaMap s)
-        (CompleteLocalAlgCat.restrictedCoyonedaMap t) ↔
-      CompleteLocalAlgCat.IsPowerSeriesOver s ∧ CompleteLocalAlgCat.IsPowerSeriesOver t)
+

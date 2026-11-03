@@ -22,8 +22,3 @@ instead of exposing separate Chapter-only List and Finset existence wrappers.
 open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
-@[stacks 00YP "finite scheduled frontier"] #check @OrderedRefinement.Saturation.Stage.Scheduled.Prefix
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Prefix.bottom
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Prefix.bottomRealizes
-#check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.toTerminal
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Terminal

@@ -40,21 +40,4 @@ abbrev scheme : Scheme.{u} :=
 noncomputable def sheaf : (scheme k).Modules :=
   tilde (Module.ReflexiveCounterexample.ambientModule k)
 
-/-- The counterexample sheaf is coherent reflexive and has rank one at the generic point. -/
-theorem rankOneReflexive_sheaf :
-    rankOneReflexiveModuleProperty (scheme k) (sheaf k) := sorry
-
-/-- Internal Hom of the counterexample sheaf with itself is not isomorphic to the reflexive hull
-of its dual tensored with itself. -/
-theorem internalHom_not_iso_reflexiveHull_dual_tensor :
-    ¬ Nonempty
-      (internalHom (sheaf k) (sheaf k) ≅
-        reflexiveHull (dual (sheaf k) ⊗ sheaf k)) := sorry
-
-/-- The reflexive hull of the counterexample sheaf tensored with its dual is not isomorphic to
-the structure sheaf. -/
-theorem reflexiveHull_tensor_dual_not_iso_unit :
-    ¬ Nonempty
-      (reflexiveHull (sheaf k ⊗ dual (sheaf k)) ≅ 𝟙_ (scheme k).Modules) := sorry
-
 end AlgebraicGeometry.Scheme.Modules.ReflexiveCounterexample

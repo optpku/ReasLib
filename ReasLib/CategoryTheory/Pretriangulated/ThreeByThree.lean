@@ -142,52 +142,10 @@ def bottomRow (E : ThreeByThree sq) : Triangle C :=
 def rightColumn (E : ThreeByThree sq) : Triangle C :=
   Triangle.mk E.right₁ E.right₂ E.right₃
 
-/-- The top row of a three-by-three diagram is distinguished. -/
-@[simp]
-theorem topRow_mem_distTriang (E : ThreeByThree sq) :
-    E.topRow ∈ distTriang C := sorry
-
-/-- The middle row of a three-by-three diagram is distinguished. -/
-@[simp]
-theorem middleRow_mem_distTriang (E : ThreeByThree sq) :
-    E.middleRow ∈ distTriang C := sorry
-
-/-- The left column of a three-by-three diagram is distinguished. -/
-@[simp]
-theorem leftColumn_mem_distTriang (E : ThreeByThree sq) :
-    E.leftColumn ∈ distTriang C := sorry
-
-/-- The middle column of a three-by-three diagram is distinguished. -/
-@[simp]
-theorem middleColumn_mem_distTriang (E : ThreeByThree sq) :
-    E.middleColumn ∈ distTriang C := sorry
-
-/-- The bottom row of a three-by-three diagram is distinguished. -/
-@[simp]
-theorem bottomRow_mem_distTriang (E : ThreeByThree sq) :
-    E.bottomRow ∈ distTriang C := sorry
-
-/-- The right column of a three-by-three diagram is distinguished. -/
-@[simp]
-theorem rightColumn_mem_distTriang (E : ThreeByThree sq) :
-    E.rightColumn ∈ distTriang C := sorry
-
 /-- Stacks 05R0: the vertical comparison from the top row to the middle row. -/
 @[stacks 05R0]
 def topToMiddle (E : ThreeByThree sq) : E.topRow ⟶ E.middleRow :=
   Triangle.homMk _ _ u v E.right₁ sq.w E.topToMiddle₂ E.topToMiddle₃
-
-/-- The first component of `topToMiddle` is the left edge of the input square. -/
-@[simp]
-theorem topToMiddle_hom₁ (E : ThreeByThree sq) : (E.topToMiddle).hom₁ = u := sorry
-
-/-- The second component of `topToMiddle` is the right edge of the input square. -/
-@[simp]
-theorem topToMiddle_hom₂ (E : ThreeByThree sq) : (E.topToMiddle).hom₂ = v := sorry
-
-/-- The third component of `topToMiddle` is the first edge of the right column. -/
-@[simp]
-theorem topToMiddle_hom₃ (E : ThreeByThree sq) : (E.topToMiddle).hom₃ = E.right₁ := sorry
 
 /-- Stacks 05R0: the vertical comparison from the middle row to the bottom row. -/
 @[stacks 05R0]
@@ -195,70 +153,16 @@ def middleToBottom (E : ThreeByThree sq) : E.middleRow ⟶ E.bottomRow :=
   Triangle.homMk _ _ E.left₂ E.center₂ E.right₂ E.leftToMiddle₂.symm E.centerSq.w
     E.middleRightSq.w
 
-/-- The first component of `middleToBottom` is the second edge of the left column. -/
-@[simp]
-theorem middleToBottom_hom₁ (E : ThreeByThree sq) :
-    (E.middleToBottom).hom₁ = E.left₂ := sorry
-
-/-- The second component of `middleToBottom` is the second edge of the middle column. -/
-@[simp]
-theorem middleToBottom_hom₂ (E : ThreeByThree sq) :
-    (E.middleToBottom).hom₂ = E.center₂ := sorry
-
-/-- The third component of `middleToBottom` is the second edge of the right column. -/
-@[simp]
-theorem middleToBottom_hom₃ (E : ThreeByThree sq) :
-    (E.middleToBottom).hom₃ = E.right₂ := sorry
-
 /-- Stacks 05R0: the horizontal comparison from the left column to the middle column. -/
 @[stacks 05R0]
 def leftToMiddle (E : ThreeByThree sq) : E.leftColumn ⟶ E.middleColumn :=
   Triangle.homMk _ _ f f' E.bottom₁ sq.w.symm E.leftToMiddle₂ E.leftToMiddle₃
-
-/-- The first component of `leftToMiddle` is the top edge of the input square. -/
-@[simp]
-theorem leftToMiddle_hom₁ (E : ThreeByThree sq) : (E.leftToMiddle).hom₁ = f := sorry
-
-/-- The second component of `leftToMiddle` is the bottom edge of the input square. -/
-@[simp]
-theorem leftToMiddle_hom₂ (E : ThreeByThree sq) : (E.leftToMiddle).hom₂ = f' := sorry
-
-/-- The third component of `leftToMiddle` is the first edge of the bottom row. -/
-@[simp]
-theorem leftToMiddle_hom₃ (E : ThreeByThree sq) :
-    (E.leftToMiddle).hom₃ = E.bottom₁ := sorry
 
 /-- Stacks 05R0: the horizontal comparison from the middle column to the right column. -/
 @[stacks 05R0]
 def middleToRight (E : ThreeByThree sq) : E.middleColumn ⟶ E.rightColumn :=
   Triangle.homMk _ _ E.top₂ E.middle₂ E.bottom₂ E.topToMiddle₂.symm E.centerSq.w.symm
     E.lowerMiddleSq.w.symm
-
-/-- The first component of `middleToRight` is the second edge of the top row. -/
-@[simp]
-theorem middleToRight_hom₁ (E : ThreeByThree sq) :
-    (E.middleToRight).hom₁ = E.top₂ := sorry
-
-/-- The second component of `middleToRight` is the second edge of the middle row. -/
-@[simp]
-theorem middleToRight_hom₂ (E : ThreeByThree sq) :
-    (E.middleToRight).hom₂ = E.middle₂ := sorry
-
-/-- The third component of `middleToRight` is the second edge of the bottom row. -/
-@[simp]
-theorem middleToRight_hom₃ (E : ThreeByThree sq) :
-    (E.middleToRight).hom₃ = E.bottom₂ := sorry
-
-/-- Stacks 05R0: every commutative square in a triangulated category admits a distinguished
-three-by-three extension. -/
-@[stacks 05R0]
-theorem nonempty_of_commSq [IsTriangulated C] (sq : CommSq f u v f') :
-    Nonempty (ThreeByThree sq) := sorry
-
-/-- Stacks 05R0: equation form of `nonempty_of_commSq`. -/
-@[stacks 05R0]
-theorem nonempty_of_comm [IsTriangulated C] (comm : f ≫ v = u ≫ f') :
-    Nonempty (ThreeByThree (CommSq.mk comm)) := sorry
 
 end ThreeByThree
 

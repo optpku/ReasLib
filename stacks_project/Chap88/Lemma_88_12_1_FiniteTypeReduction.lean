@@ -26,13 +26,3 @@ variable {A B : Type u} [CommRing A] [TopologicalSpace A] [IsWeaklyAdmissibleRin
 
 #check (RingHom.IsFiniteTypeOnReduction : (A →+* B) → Prop)
 
-#check (RingHom.isFiniteTypeOnReduction_iff :
-  ∀ (φ : A →+* B) (hφ : Continuous φ),
-    φ.IsFiniteTypeOnReduction ↔
-      (Ideal.quotientMap (topologicalNilradical B) φ
-        (topologicalNilradical.map_le φ hφ)).FiniteType)
-
-#check (RingHom.IsFiniteTypeOnReduction.finiteType :
-  ∀ {φ : A →+* B}, φ.IsFiniteTypeOnReduction →
-    ∀ (h_le : topologicalNilradical A ≤ (topologicalNilradical B).comap φ),
-      (Ideal.quotientMap (topologicalNilradical B) φ h_le).FiniteType)

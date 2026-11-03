@@ -29,15 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 
-/-- The canonical structure morphism of the stack of curves over a scheme is
-quasi-separated. -/
-instance instQuasiSeparated_toIdentitySlice (S : Scheme.{u}) :
-    CohStack.Hom.QuasiSeparated (CohStack.toIdentitySlice (toGroupoids S)) := sorry
-
-/-- The canonical structure morphism of the stack of curves over a scheme is
-locally of finite presentation. -/
-instance instLocallyOfFinitePresentation_toIdentitySlice (S : Scheme.{u}) :
-    CohStack.Hom.LocallyOfFinitePresentation
-      (CohStack.toIdentitySlice (toGroupoids S)) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Spaces.Curves

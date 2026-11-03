@@ -17,10 +17,3 @@ open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace CategoryTheory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Cotangent.constCotangent :
-  ∀ (Λ : CommRingCat.{u}) (X : AlgebraicSpace (Spec Λ)),
-    DerivedCategory (Cotangent.CommModules X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Cotangent.spaceOverRingCompare :
-  ∀ (Λ : CommRingCat.{u}) (X : AlgebraicSpace (Spec Λ)),
-    Cotangent.constCotangent Λ X ⟶ Cotangent.cotangent (SchemeRealization.toBase X))

@@ -18,7 +18,4 @@ variable {f : X → Y} [CompactSpace X] [T2Space Y]
 
 /- Lemma 5.17.7: a continuous map from a compact space to a Hausdorff space
 has closed pullback second projections. -/
-@[stacks 08YD]
-#check fun (hf : Continuous f) (Z : Type (max u v)) [TopologicalSpace Z]
-    (g : Z → Y) (hg : Continuous g) ↦
-  hf.isProperMap.isClosedMap_pullback_snd g hg
+

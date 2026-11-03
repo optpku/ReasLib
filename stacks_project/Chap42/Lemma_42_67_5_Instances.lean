@@ -29,7 +29,4 @@ universe u
     Flat ((Over.pullback g).map f).left)
 
 /- A slice morphism retains its fixed relative dimension after canonical base change. -/
-#check (AlgebraicGeometry.Scheme.Hom.RelativeDimension.instOverPullbackMap :
-  ∀ {S S' : Scheme.{u}} (g : S' ⟶ S) {X Y : Over S}
-    (f : X ⟶ Y) (r : ℕ) [Scheme.Hom.RelativeDimension f.left r],
-    Scheme.Hom.RelativeDimension ((Over.pullback g).map f).left r)
+

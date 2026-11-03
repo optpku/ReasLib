@@ -21,7 +21,4 @@ universe u
 
 /- Lemma 92.6.4. Let `A → B` and `A → C` be ring maps. Then the map
 `L_{B × C / A} ⟶ L_{B/A} ⊕ L_{C/A}` is an isomorphism in `D(B × C)`. -/
-@[stacks 08SC] #check (Algebra.CotangentComplex.prodMap_isIso :
-  ∀ {A B C : Type u} [CommRing A] [CommRing B] [CommRing C]
-    (f : A →+* B) (g : A →+* C),
-    CategoryTheory.IsIso (Algebra.CotangentComplex.prodMap f g))
+

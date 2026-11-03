@@ -34,17 +34,9 @@ namespace AlgebraicGeometry.AlgebraicSpace
 /- Lemma 67.46.6 (1): Let `S` be a scheme. Let `f : X ⟶ Y` be a morphism of
 algebraic spaces over `S`. Then `f` is finite locally free if and only if `f`
 is finite, flat, and locally of finite presentation. -/
-@[stacks 0416] #check
-  (AlgebraicGeometry.AlgebraicSpace.FiniteLocallyFree.iff_isFinite_and_flat_and_locallyOfFinitePresentation :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      FiniteLocallyFree f ↔ IsFinite f ∧ Flat f ∧ LocallyOfFinitePresentation f)
 
 /- Lemma 67.46.6 (2): Let `S` be a scheme. Let `f : X ⟶ Y` be a morphism of
 algebraic spaces over `S`. If `Y` is locally Noetherian, then `f` is finite
 locally free if and only if `f` is finite and flat. -/
-@[stacks 0416] #check
-  (AlgebraicGeometry.AlgebraicSpace.FiniteLocallyFree.iff_isFinite_and_flat :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsLocallyNoetherian Y],
-      FiniteLocallyFree f ↔ IsFinite f ∧ Flat f)
 
 end AlgebraicGeometry.AlgebraicSpace

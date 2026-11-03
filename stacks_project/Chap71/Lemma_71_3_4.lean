@@ -31,9 +31,4 @@ over `S`, a quasi-coherent `𝒪_Y`-module `𝒢`, and a point `x` of `X`, if
 `Points.map f x` is weakly associated to `𝒢`, `f` is flat at `x`, and the
 dimension of the local ring of the fibre of `f` at `x` is zero, then `x` is
 weakly associated to `(pullback f).obj 𝒢`. -/
-@[stacks 0CUA]
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mem_weakAss_pullback_of_flatAt_of_fiberStalkDimEqAt_zero :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (𝒢 : Y.Modules)
-      [𝒢.IsQuasicoherent] (x : Points X),
-      FlatAt f x → FiberStalkDimEqAt f 0 x → Points.map f x ∈ 𝒢.weakAss →
-        x ∈ ((AlgebraicGeometry.AlgebraicSpace.Modules.pullback f).obj 𝒢).weakAss)
+

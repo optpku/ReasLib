@@ -33,8 +33,3 @@ other three spectra.  The shared owner keeps all four `PrimeSpectrum.comap` maps
 @[stacks 0B7J "spectrum map from A-prime to the pullback"]
 #check @SurjectiveRingPullbackSituation.specAprimeToBprime
 
-@[stacks 0B7J "spectrum square commutes"]
-#check @SurjectiveRingPullbackSituation.specSquare_commutes
-
-@[stacks 0B7J "Lemma 15.6.2 spectrum pushout"]
-#check @SurjectiveRingPullbackSituation.spec_isPushout

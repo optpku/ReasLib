@@ -24,10 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.IsEffectiveCartierDivisor
 
-/-- The generic points of the irreducible components of a scheme lie outside the support of
-every effective Cartier divisor. -/
-theorem genericPoints_subset_compl_support {X : Scheme.{u}} (D : X.IdealSheafData)
-    [IsEffectiveCartierDivisor D.subschemeι] :
-    genericPoints X ⊆ (D.support : Set X)ᶜ := sorry
-
 end AlgebraicGeometry.IsEffectiveCartierDivisor

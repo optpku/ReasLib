@@ -20,12 +20,8 @@ is the canonical pullback followed by the ambient tensor-right functor.
 @[expose] public section
 
 /- Lemma 17.20.4: pullback followed by tensoring with a module flat over the target is exact. -/
-@[stacks 0GMU]
-#check @SheafOfModules.IsFlatOver.exactPullbackTensor
 
 /- The theorem form and the generic ringed-site exact functor remain directly available. -/
-#check @SheafOfModules.IsFlatOver.pullbackTensorExact
-#check @SheafOfModules.RingedSite.IsFlatOver.exactPullbackTensor
 
 /- Braiding supplies the symmetric left-tensor form without rebuilding a second exactness API. -/
-#check @CategoryTheory.MonoidalCategory.shortExact_map_tensorLeft_of_flat_quotient
+

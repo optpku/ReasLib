@@ -31,27 +31,6 @@ variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 
 namespace IsRegularSystemOfParameters
 
-/-- The tail of a regular system of parameters is a regular system after
-quotienting by the head parameter. -/
-@[stacks 00NQ "regular system after head quotient"]
-theorem headQuotientTail {d : ℕ} {x : Fin (d + 1) → maximalIdeal R}
-    (hx : IsRegularSystemOfParameters x) :
-    IsRegularSystemOfParameters (IsLocalRing.HeadQuotient.tail x) := sorry
-
-/-- Quotienting a regular system of parameters by its head gives a regular
-local ring. -/
-@[stacks 00NQ "regular local head quotient"]
-theorem headQuotient_isRegularLocalRing {d : ℕ} {x : Fin (d + 1) → maximalIdeal R}
-    (hx : IsRegularSystemOfParameters x) :
-    IsRegularLocalRing (R ⧸ Ideal.headIdeal (fun i ↦ (x i : R))) := sorry
-
-/-- The head quotient of a regular system with `d + 1` entries has Krull
-dimension `d`. -/
-@[stacks 00NQ "head quotient Krull dimension"]
-theorem ringKrullDim_headQuotient {d : ℕ} {x : Fin (d + 1) → maximalIdeal R}
-    (hx : IsRegularSystemOfParameters x) :
-    ringKrullDim (R ⧸ Ideal.headIdeal (fun i ↦ (x i : R))) = d := sorry
-
 end IsRegularSystemOfParameters
 
 end IsLocalRing

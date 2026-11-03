@@ -168,15 +168,6 @@ theorem spec (D : Decomposition R S) :
 
 end
 
-/-- A flat finitely presented algebra with Cohen--Macaulay fibers admits a
-decomposition by its occurring fiber dimensions. -/
-@[stacks 00RL "existence of the fiber-dimension decomposition"]
-theorem nonempty_of_finitePresentation_flat
-    {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
-    [Algebra.FinitePresentation R S] [Module.Flat R S]
-    (hCM : ∀ p : PrimeSpectrum R, CohenMacaulayRing (p.asIdeal.Fiber S)) :
-    Nonempty (Decomposition R S) := sorry
-
 end Decomposition
 
 section

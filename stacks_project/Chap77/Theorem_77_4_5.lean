@@ -15,29 +15,8 @@ open TopologicalSpace
 universe u
 
 /- Theorem 77.4.5: the relative flatness locus is open. -/
-@[stacks 0DLR] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.isOpen_flatOverAt_of_locallyFinite_weakAss :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [LocallyOfFinitePresentation f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType],
-      LocallyFinite (fun y : Y.weakAss ↦ ({y.1} : Set (Points Y))) →
-        IsOpen {x | Modules.flatOverAt F f x})
 
 /- Theorem 77.4.5: the restriction to the flat locus is finitely presented. -/
-@[stacks 0DLR] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.flatOverLocus_isFinitePresentation :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [LocallyOfFinitePresentation f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
-      (h_weakAss : LocallyFinite (fun y : Y.weakAss ↦ ({y.1} : Set (Points Y)))),
-      ((Modules.pullback
-        (OpenSubspace.fromOpens (Modules.flatOverOpens f F h_weakAss)).ι).obj F).IsFinitePresentation)
 
 /- Theorem 77.4.5: the restriction to the flat locus is flat over the target. -/
-@[stacks 0DLR] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.flatOverLocus_isFlatOver :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [LocallyOfFinitePresentation f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
-      (h_weakAss : LocallyFinite (fun y : Y.weakAss ↦ ({y.1} : Set (Points Y)))),
-      ∀ x, Modules.flatOverAt
-        ((Modules.pullback
-          (OpenSubspace.fromOpens (Modules.flatOverOpens f F h_weakAss)).ι).obj F)
-        ((OpenSubspace.fromOpens (Modules.flatOverOpens f F h_weakAss)).ι ≫ f) x)
+

@@ -72,19 +72,6 @@ noncomputable def coproductToLowerShriek
       ((lowerShriek R U).obj G).obj (op V) :=
   Sigma.desc (summandToLowerShriek R U G V)
 
-/-- The canonical coproduct map computes presheaf lower shriek objectwise. -/
-@[stacks 03EJ "presheaf lower-shriek coproduct formula"]
-theorem coproductToLowerShriek_isIso
-    (G : PresheafOfModules ((Over.forget U).op ⋙ R)) (V : C) :
-    IsIso (coproductToLowerShriek R U G V) := sorry
-
-/-- Restriction of module presheaves to the slice has a right adjoint.  This is a
-named instance so downstream code can use the canonical `Functor.rightAdjoint` without rebuilding
-local adjunction state. -/
-@[stacks 03EJ "presheaf direct image exists"]
-noncomputable instance restrictionIsLeftAdjoint :
-    Functor.IsLeftAdjoint (restriction R U) := sorry
-
 section DirectImage
 
 variable [(restriction R U).IsLeftAdjoint]
@@ -112,10 +99,5 @@ noncomputable def restrictionDirectImageHomEquiv
   (restrictionDirectImageAdj R U).homEquiv F G
 
 end DirectImage
-
-/-- Presheaf lower shriek along slice localization is exact. -/
-@[stacks 03EJ "presheaf lower shriek is exact"]
-theorem lowerShriek_exact :
-    exactFunctor _ _ (lowerShriek R U) := sorry
 
 end PresheafOfModules.Localization

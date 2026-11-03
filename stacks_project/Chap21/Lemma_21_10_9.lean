@@ -19,8 +19,4 @@ positive-degree sheaf-cohomology vanishing, without global finite products in ev
 #check @CategoryTheory.Sheaf.Cech.FixedTarget.CofinalSystem.coversTop
 #check @CategoryTheory.Sheaf.Cech.FixedTarget.CofinalSystem.target_mem
 #check @CategoryTheory.Sheaf.Cech.FixedTarget.CofinalSystem.intersections_mem
-#check @CategoryTheory.Sheaf.Cech.FixedTarget.CofinalSystem.exists_refinement
-#check @CategoryTheory.Sheaf.Cech.FixedTarget.IsAcyclic
 
-@[stacks 03F9 "fixed-target cofinal Cech cohomology vanishing"]
-#check @CategoryTheory.Sheaf.Cech.FixedTarget.IsAcyclic.isZero_cohomology

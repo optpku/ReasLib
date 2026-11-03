@@ -29,26 +29,6 @@ universe z u v w
 
 namespace RingedSite.Hom.ModuleSections.Underlying
 
-variable (X : RingedSite.{u, v, w})
-
-/-- Lemma 21.23.2 (0D6K): the objectwise cohomology of a sequential derived limit fits into the
-Milnor short exact sequence.  The left term is the canonical `firstDerivedLimit` of the
-degree-`m - 1` cohomology tower. -/
-@[stacks 0D6K "Milnor short exact sequence for objectwise derived sections"]
-theorem cohomologyShortExact
-    [UnivLE.{max u v, z}]
-    [IsGrothendieckAbelian (RingedSite.ModuleCat.{z} X)]
-    (U : X)
-    (Ksys : SequentialInverseSystem (ModuleDerived.{z} X))
-    (K : ModuleDerived.{z} X)
-    (hK : IsDerivedLimit Ksys K) (m : ℤ) :
-    ∃ (ι : (cohomologyTower X U Ksys (m - 1)).firstDerivedLimit ⟶
-        RingedSite.Hom.ModuleDerived.cohomologyOverObject.{z} X U K m)
-      (π : RingedSite.Hom.ModuleDerived.cohomologyOverObject.{z} X U K m ⟶
-        limit (cohomologyTower X U Ksys m))
-      (h : ι ≫ π = 0),
-      (ShortComplex.mk ι π h).ShortExact := sorry
-
 end RingedSite.Hom.ModuleSections.Underlying
 
 end

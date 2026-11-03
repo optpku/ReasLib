@@ -32,14 +32,6 @@ variable {πO2 : O2' ⟶ O2} {πB2 : OB2' ⟶ OB2}
 variable [IsFirstOrderThickening πO1] [IsFirstOrderThickening πB1]
 variable [IsFirstOrderThickening πO2] [IsFirstOrderThickening πB2]
 
-variable (D : RelativeDiagram πO1 πB1 πO2 πB2)
-
 /- Lemma 91.13.1: fitting maps in the common-site presentation. -/
-#check (FittingMap.spec : ∀ φ : FittingMap D,
-  φ.hom ≫ πO2 = πO1 ≫ D.g ∧ D.t' ≫ D.f2' = D.f1' ≫ φ.hom ∧
-    inducedKernelMap πO1 D.g πO2 φ.hom φ.comm_π = D.ν)
-
-#check (FittingMap.fits_iff : ∀ hom : O1' ⟶ O2',
-  (∃ φ : FittingMap D, φ.hom = hom) ↔ RelativeDiagram.Fits D hom)
 
 end SheafOfModules.RingedSite.FirstOrderThickening

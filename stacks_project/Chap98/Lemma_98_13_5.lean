@@ -30,11 +30,5 @@ namespace AlgebraicGeometry.Groupoids.Hom
 are 1-morphisms of categories fibred in groupoids over `(Sch/S)_fppf`, and `f`
 is smooth on predeformations, then so is the projection
 `TwoFibreProduct.snd f g`. -/
-@[stacks 07XV] #check
-  (AlgebraicGeometry.Groupoids.Hom.IsSmoothOnPredeformations.twoFibreProduct_snd :
-    ∀ {S : Scheme.{u}} [IsLocallyNoetherian S]
-      {X Y Z : GroupoidsOver S} (f : X ⟶ Y) (g : Z ⟶ Y)
-      [IsSmoothOnPredeformations f],
-      IsSmoothOnPredeformations (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g))
 
 end AlgebraicGeometry.Groupoids.Hom

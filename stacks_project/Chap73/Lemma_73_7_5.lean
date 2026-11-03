@@ -32,9 +32,4 @@ surjective in the sense of Sites Definition 7.11.1, i.e.
 `Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S) (sheafCoproductDesc X_i f)`.
 See Remark 65.5.2 for the distinction from representable-morphism and objectwise
 surjectivity. -/
-@[stacks 0469]
-#check (AlgebraicGeometry.AlgebraicSpace.FppfCovering.instIsLocallySurjective_sheafCoproductDesc :
-    ∀ {S : Scheme.{u}} {ι : Type v}
-    {X : AlgebraicSpace S} [Small.{u} ι] {X_i : ι → AlgebraicSpace S}
-    {f : ∀ i, X_i i ⟶ X} [FppfCovering X_i f],
-    Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S) (sheafCoproductDesc X_i f))
+

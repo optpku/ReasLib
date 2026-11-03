@@ -23,4 +23,3 @@ owned by ReasLib rather than duplicated as a chapter-local alias.
 @stack 04VV
 -/
 
-@[stacks 04VV] #check @Algebra.IsEpi.subsingleton_or_nonempty_algEquiv

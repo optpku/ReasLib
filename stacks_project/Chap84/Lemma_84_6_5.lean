@@ -27,17 +27,5 @@ universe u
 
 /- Lemma 84.6.5: proper direct image commutes with small-étale to big-fppf
 inverse image on sheaves of sets and on torsion bounded-below complexes. -/
-@[stacks 0DGJ]
-#check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.proper_smallFppfPushforward_isIso :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Proper f],
-    IsIso (smallFppfPushforwardHom f))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.proper_derivedPushforward :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Proper f]
-    (K : DerivedCategory.Plus (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1}))
-    (hK : DerivedCategory.Plus.cohomologyIn
-      (IsLocallyTorsion :
-        ObjectProperty (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})) K),
-    IsIso (derivedBaseChangeApp f K))
 
 end

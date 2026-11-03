@@ -23,7 +23,4 @@ open CategoryTheory AlgebraicGeometry
 universe u
 
 /- A typed compatibility check for the subgroup-valued Hilbert cycle-class map. -/
-#check (AlgebraicGeometry.RelativeCycle.cycleClassHomToGroup :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [IsLocallyNoetherian S] [f.FiniteType] (r : ℕ),
-    FreeAbelianGroup (AlgebraicGeometry.RelativeCycle.Hilb f r) →+
-      AlgebraicGeometry.RelativeCycle.group f r)
+

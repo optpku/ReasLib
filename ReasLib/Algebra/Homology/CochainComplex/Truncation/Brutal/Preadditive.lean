@@ -33,23 +33,9 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 
 namespace Tower
 
-/-- The filtration-stage brutal tower is additive in the cochain complex. -/
-@[stacks 0D8Z]
-noncomputable instance functor_additive :
-    (functor (A := A)).Additive := sorry
-
-#synth (functor (A := A)).Additive
-
 end Tower
 
 namespace Trunc
-
-/-- The transported `stupidTrunc` brutal tower is additive in the cochain complex. -/
-@[stacks 0D8Z]
-noncomputable instance functor_additive :
-    (functor (A := A)).Additive := sorry
-
-#synth (functor (A := A)).Additive
 
 end Trunc
 

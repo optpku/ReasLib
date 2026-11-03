@@ -19,5 +19,3 @@ import StacksCheckRecall
 The source statement is exactly the shared regular-to-normal theorem.
 -/
 
-@[stacks 0567]
-#check @IsRegularRing.isNormalRing

@@ -22,9 +22,4 @@ namespace CategoryTheory.ModuleCat
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
-/-- Derived coextension of scalars canonically commutes with integer shifts. -/
-noncomputable instance derivedCoextensionOfScalars_commShift (f : R →+* S) :
-    (derivedCoextensionOfScalars f).CommShift ℤ :=
-  (derivedRestrictionCoextensionAdjunction f).rightAdjointCommShift ℤ
-
 end CategoryTheory.ModuleCat

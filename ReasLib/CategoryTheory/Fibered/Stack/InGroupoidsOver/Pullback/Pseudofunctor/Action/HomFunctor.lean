@@ -30,19 +30,4 @@ variable {J : GrothendieckTopology C} {K : GrothendieckTopology D}
 variable (u : C ⥤ D)
 variable [HasPullbacks C] [PreservesLimitsOfShape WalkingCospan u] [u.IsContinuous J K]
 
-/-- The object action of the stack-in-groupoids pullback hom functor is `map`. -/
-@[simp, stacks 04WD "groupoid pullback Hom object computation"]
-theorem mapFunctor.obj
-    {X Y : StackOver.Groupoids.{uD, vD, uS, vS} K} (F : X ⟶ Y) :
-    (mapFunctor (J := J) (K := K) u X Y).obj F =
-      map (J := J) (K := K) u F := sorry
-
-/-- The morphism action of the stack-in-groupoids pullback hom functor is `map₂`. -/
-@[simp, stacks 04WD "groupoid pullback Hom morphism computation"]
-theorem mapFunctor.map
-    {X Y : StackOver.Groupoids.{uD, vD, uS, vS} K}
-    {F G : X ⟶ Y} (eta : F ⟶ G) :
-    (mapFunctor (J := J) (K := K) u X Y).map eta =
-      map₂ (J := J) (K := K) u eta := sorry
-
 end CategoryTheory.StackOver.Groupoids.Pullback

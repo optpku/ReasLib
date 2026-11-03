@@ -28,21 +28,6 @@ theorem ambientMap_comp_structure {S : Scheme.{u}} {X : Over S}
     ambientMap φ ≫ Q.obj.right.hom = P.obj.right.hom :=
   Over.w φ.hom.right
 
-/-- The interior immersion of a compactification is separated. -/
-instance instIsSeparated (S : Scheme.{u}) (X : Over S) (P : Of S X) :
-    IsSeparated (ι P) :=
-  sorry
-
-/-- The interior immersion of a compactification is locally quasi-finite. -/
-instance instLocallyQuasiFinite (S : Scheme.{u}) (X : Over S) (P : Of S X) :
-    LocallyQuasiFinite (ι P) :=
-  sorry
-
-/-- The interior immersion of a compactification is locally of finite type. -/
-instance instLocallyOfFiniteType (S : Scheme.{u}) (X : Over S) (P : Of S X) :
-    LocallyOfFiniteType (ι P) :=
-  sorry
-
 end AlgebraicGeometry.Scheme.Compactification.Of
 
 end

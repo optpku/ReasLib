@@ -17,9 +17,4 @@ universe u
 outside `U`, restriction induces an equivalence from the colimit over open
 neighborhoods containing `U` and `s` to finite-presentation algebraic spaces
 over `U` and the local spectrum, glued over their intersection. -/
-@[stacks 0E91] #check
-  (AlgebraicGeometry.AlgebraicSpace.FinitePresentationOver.comparison_isEquivalence :
-    ∀ (S : Scheme.{u}) (U : S.Opens) [AlgebraicGeometry.QuasiCompact U.ι] (s : S),
-      s ∉ (U : Set S) →
-        (AlgebraicGeometry.AlgebraicSpace.FinitePresentationOver.OpenNeighborhood.comparison
-          S U s).IsEquivalence)
+

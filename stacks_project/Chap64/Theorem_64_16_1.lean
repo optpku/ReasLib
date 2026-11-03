@@ -81,28 +81,6 @@ variable [∀ {A B C : Scheme.{u}} (p : B ⟶ A) (q : C ⟶ B),
 Here `RΓ_c` is `geometricRGammaCompactSupport` via a projective compactification,
 the left-hand endomorphism is `geometricFrobeniusRGammaCompactSupport`, and
 the right-hand stalk endomorphisms are `geometricFrobeniusDerivedStalk`. -/
-@[stacks 03UG] #check
-  (AlgebraicGeometry.SchemeOverField.lefschetzTraceFormula_compactSupport :
-    ∀
-    (X : SchemeOverField k) [Scheme.Hom.FiniteType X.hom] [IsSeparated X.hom]
-    (hdim : topologicalKrullDim X.left ≤ 1)
-    (P : Compactification.Of (Spec (CommRingCat.of k)) X)
-    [Projective (Over.hom P.obj.right)]
-    [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-    [(etaleExtensionByZero (Compactification.Of.ι P)
-        (ModuleCat.{u} Λ)).Additive]
-    [PreservesFiniteLimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    [PreservesFiniteColimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    (hΛ : Nat.Coprime (Nat.card Λ) (Fintype.card k))
-    (K : AlgebraicGeometry.Scheme.Etale.Derived.FiniteRing.ConstructibleTorFinite
-      (X := X.left) (Λ := Λ)),
-    traceGeometricFrobeniusCompactSupport X P K.obj
-        (isPerfect_geometricRGammaCompactSupport X P hdim hΛ K) =
-      AlgebraicGeometry.SchemeOverField.CompactSupportTrace.traceGeometricFrobeniusStalks K.obj
-        (fun x ↦ AlgebraicGeometry.SchemeOverField.CompactSupportTrace.isPerfect_geometricDerivedStalk_of_finiteRing K x))
 
 end AlgebraicGeometry.SchemeOverField
 

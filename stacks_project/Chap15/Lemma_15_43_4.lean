@@ -25,8 +25,4 @@ open IsLocalRing
 variable (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
 
 /- Lemma 15.43.4 (07NY), using the canonical maximal-ideal completion owner. -/
-@[stacks 07NY]
-#check
-  (isRegularLocalRing_iff_isRegularLocalRing_maximalIdeal_adicCompletion A :
-    IsRegularLocalRing A ↔
-      IsRegularLocalRing (AdicCompletion (maximalIdeal A) A))
+

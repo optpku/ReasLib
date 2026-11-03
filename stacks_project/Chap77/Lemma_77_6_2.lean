@@ -37,26 +37,9 @@ Here `Ass_{X/Y}(F)` is `relativeAssassin f F` with structure map `f : X ⟶ Y`,
 `F_Z` is `(pullback (Limits.pullback.fst f h)).obj F`, `X'_Z` is identified
 with `X_Z ×_X X'`, and `g_Z` is
 `Limits.pullback.fst (Limits.pullback.fst f h) g`. -/
-@[stacks 0CW2] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.relativeAssassin.subset_range_afterBaseChange :
-    ∀ {S : Scheme.{u}} {Y X X' : AlgebraicSpace S}
-      (f : X ⟶ Y) (g : X' ⟶ X) [LocallyOfFiniteType f] (F : X.Modules)
-      [F.IsQuasicoherent] (hAss : relativeAssassin f F ⊆ Set.range (Points.map g))
-      {Z : AlgebraicSpace S} (h : Z ⟶ Y),
-      relativeAssassin (Limits.pullback.snd f h) ((pullback (Limits.pullback.fst f h)).obj F) ⊆
-        Set.range (Points.map (Limits.pullback.fst (Limits.pullback.fst f h) g)))
 
 /- If a point of `|X_Z|` is relatively associated after base change along
 `h : Z ⟶ Y`, then it lies in the image of `|g_Z|`. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.relativeAssassin.mem_range_afterBaseChange :
-    ∀ {S : Scheme.{u}} {Y X X' : AlgebraicSpace S}
-      (f : X ⟶ Y) (g : X' ⟶ X) [LocallyOfFiniteType f] (F : X.Modules)
-      [F.IsQuasicoherent] (hAss : relativeAssassin f F ⊆ Set.range (Points.map g))
-      {Z : AlgebraicSpace S} (h : Z ⟶ Y) {x : Points (Limits.pullback f h)}
-      (hx : x ∈ relativeAssassin (Limits.pullback.snd f h)
-        ((pullback (Limits.pullback.fst f h)).obj F)),
-      x ∈ Set.range (Points.map (Limits.pullback.fst (Limits.pullback.fst f h) g)))
 
 end relativeAssassin
 

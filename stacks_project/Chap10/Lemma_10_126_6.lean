@@ -22,7 +22,5 @@ principal open neighbourhood.
 -/
 
 /- Lemma 10.126.6 (Tag 00QR). -/
-@[stacks 00QR]
-#check @Algebra.FinitePresentation.exists_away_product_of_localRingHom_bijective
 
 end

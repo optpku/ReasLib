@@ -27,6 +27,5 @@ Cartesian formulation. -/
 
 /- The source formulation using strongly Cartesian morphisms is equivalent to the canonical
 owner. -/
-#check Functor.IsFibered.InGroupoids.iff_isFibered_allStronglyCartesian
 
 end CategoryTheory

@@ -20,7 +20,4 @@ universe u
 /- Proposition 97.10.4: Let `S` be a scheme. Let `Z ⟶ B` and `X ⟶ B` be morphisms
 of algebraic spaces over `S`. If `Z ⟶ B` is finite locally free then
 `Mor_B(Z, X)` is an algebraic space. -/
-@[stacks 05Y7]
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeHom.instIsAlgebraicSpace :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {Z X : Over B} [FiniteLocallyFree Z.hom],
-      IsAlgebraicSpace (smallFunctor Z X))
+

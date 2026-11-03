@@ -24,11 +24,4 @@ namespace CategoryTheory.Presheaf
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 variable (F : Cᵒᵖ ⥤ Type v)
 
-/-- A type-valued presheaf is a sheaf precisely when every covering sieve satisfies its Yoneda
-sheaf condition. -/
-theorem isSheaf_iff_forall_yonedaSheafCondition :
-    CategoryTheory.Presheaf.IsSheaf J F ↔
-      ∀ ⦃U : C⦄ (S : Sieve U), S ∈ J U →
-        CategoryTheory.Presieve.YonedaSheafCondition F S := sorry
-
 end CategoryTheory.Presheaf

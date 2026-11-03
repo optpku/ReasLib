@@ -41,26 +41,6 @@ variable {B : Type u} [Bicategory.{w, v} B]
 variable {J : Type uJ} [Bicategory.{wJ, vJ} J]
 variable {F : J ⥤ᵖ B}
 
-/-- At a diagram vertex, the represented forward identity coherence is the canonical
-identity presentation followed by the inverse chosen-lift comparison. -/
-@[simp]
-theorem lift.id.iso.map_hom_app
-    (S : PseudoCone F) [S.IsBilimit] (j : J) :
-    ((S.comparison S.pt).map
-        (lift.id.iso S).hom).as.app j =
-      (Pseudofunctor.StrongTrans.isoApp (lift.id.comparisonIso S) j).hom ≫
-        (Pseudofunctor.StrongTrans.isoApp (lift.comparisonIso S S) j).inv := sorry
-
-/-- At a diagram vertex, the represented inverse identity coherence is the chosen-lift
-comparison followed by the inverse canonical identity presentation. -/
-@[simp]
-theorem lift.id.iso.map_inv_app
-    (S : PseudoCone F) [S.IsBilimit] (j : J) :
-    ((S.comparison S.pt).map
-        (lift.id.iso S).inv).as.app j =
-      (Pseudofunctor.StrongTrans.isoApp (lift.comparisonIso S S) j).hom ≫
-        (Pseudofunctor.StrongTrans.isoApp (lift.id.comparisonIso S) j).inv := sorry
-
 /- Data and axiom audit (mathlib 4.32):
 
 This module introduces no data. Its two theorems expose the vertexwise forward and inverse

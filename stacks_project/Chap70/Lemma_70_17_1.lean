@@ -31,9 +31,5 @@ quasi-separated algebraic space over `S`. Quasi-separatedness is absolute
 a scheme, then there exists a closed subspace `Z ⊂ X` such that `Z` is not a
 scheme, but every proper closed subspace `Z' ⊂ Z` is a scheme. A closed
 subspace of `Z` is proper when its inclusion is not an isomorphism. -/
-@[stacks 0B7Y] #check (AlgebraicGeometry.AlgebraicSpace.exists_closedSubspace_isMinimalNonscheme :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsQuasiCompact X]
-    [IsAbsolutelyQuasiSeparated X],
-    (¬ IsScheme X) → ∃ Z : ClosedSubspace X, IsMinimalNonscheme Z.X)
 
 end AlgebraicGeometry.AlgebraicSpace

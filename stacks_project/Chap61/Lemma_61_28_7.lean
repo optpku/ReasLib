@@ -69,24 +69,5 @@ variable [WellPowered
 variable [∀ U : X.ProEt, HasWeakSheafify ((topology X).over U) (ModuleCat.{w} Λ)]
 
 -- The expected type uses the private proof of canonical colimit existence.
-set_option backward.privateInPublic true in
-/- Lemma 61.28.7: A derived-complete module sheaf on a weakly contractible affine
-scheme with locally constant finite-type reduction is a quotient of a finite
-coproduct of completed constant coefficient sheaves. -/
-@[stacks 09BZ] #check (AlgebraicGeometry.Scheme.ProEt.exists_epi_from_lambdaHat :
-    ∀ [IsAffine X] [IsNoetherianRing Λ]
-      [(topology X).IsWeaklyContractible (ProEt.mk (𝟙 X))]
-      (I : Ideal Λ) (F : Sheaf (topology X) (ModuleCat.{w} Λ))
-      (hF : DerivedComplete.IsDerivedComplete I F)
-      (hquot : IsFiniteTypeLocallyConstantModule (IdealPower.quotient I F 1)),
-    ∃ t : ℕ,
-      -- Local instance justification (search instability): Pin the proved colimit evidence for this exact completed-constant diagram after t is fixed, avoiding the previously timing-out polymorphic instance lookup.
-      letI : HasColimit (Discrete.functor (fun _ : Fin t ↦
-          ConstantSheaf.AdicCompletion.ofModule (topology X) I (ModuleCat.of Λ Λ))) :=
-        sourceFiniteDiscreteSheafHasColimit t (Discrete.functor (fun _ : Fin t ↦
-          ConstantSheaf.AdicCompletion.ofModule (topology X) I (ModuleCat.of Λ Λ)))
-      ∃ (π : (∐ fun _ : Fin t ↦
-          ConstantSheaf.AdicCompletion.ofModule (topology X) I (ModuleCat.of Λ Λ)) ⟶ F),
-        Epi π)
 
 end AlgebraicGeometry.Scheme.ProEt

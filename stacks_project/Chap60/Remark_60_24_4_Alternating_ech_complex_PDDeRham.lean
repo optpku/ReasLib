@@ -19,6 +19,4 @@ variable {J : Ideal B} (δ : DividedPowers J)
 #check (CrystallinePDDeRham.derivation A B δ :
   Derivation A B (Ω[B⁄A] ⧸ CrystallinePDDeRham.relations A B δ))
 
-#check (CrystallinePDDeRham.algebraicFamily A B : DifferentialOperator.DeRham.Family A B Ω[B⁄A])
-
 end CrystallinePDDeRham

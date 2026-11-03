@@ -42,6 +42,3 @@ noncomputable abbrev geometricPointOver {S : Scheme.{u}} {X : AlgebraicSpace S}
 
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived
 
-#check (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.fiberEulerChar_isLocallyConstant :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (E : ModuleDerived X),
-    ModuleDerived.IsPerfect E → IsLocallyConstant (ModuleDerived.fiberEulerChar E))

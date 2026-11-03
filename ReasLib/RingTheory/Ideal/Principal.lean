@@ -37,22 +37,7 @@ scoped[PrincipalIdeal] notation:max "(" f:max ")" => principalIdeal f
 
 open scoped PrincipalIdeal
 
-/-- The principal ideal `(f)` is finitely generated. -/
-theorem principalIdeal_fg (f : R) : ((f) : Ideal R).FG := sorry
-
-/-- A principal ideal is contained in an ideal exactly when its generator belongs to that
-ideal. -/
-theorem principalIdeal_le_iff_mem {f : R} {I : Ideal R} :
-    principalIdeal f ≤ I ↔ f ∈ I := sorry
-
 namespace Ideal
-
-/-- The image of an ideal is contained in a principal ideal exactly when every image of an
-element of the ideal is divisible by the principal generator. -/
-@[stacks 052Q "ideal image containment in a principal ideal"]
-theorem map_le_span_singleton_iff
-    {S : Type v} [CommRing S] (f : R →+* S) (I : Ideal R) (s : S) :
-    Ideal.map f I ≤ Ideal.span {s} ↔ ∀ x, x ∈ I → s ∣ f x := sorry
 
 end Ideal
 
@@ -119,23 +104,14 @@ abbrev principalPowerIdealReductionMap
     R ⧸ principalPowerIdeal x n →+* S ⧸ principalIdeal (σ x) :=
   Ideal.quotientMap _ σ (principalPowerIdeal_le_comap_principalIdeal σ x hn)
 
-
 section Prime
 
 variable {R : Type u} [CommSemiring R]
 
 namespace Ideal
 
-/-- If every prime ideal is principal, then every ideal is principal. The hypothesis is explicit
-so callers need not install a
-temporary `IsPrincipalIdealRing` instance. -/
-@[stacks 05KH "all ideals are principal when all prime ideals are principal"]
-theorem isPrincipal_of_prime
-    (I : Ideal R) (hprime : ∀ P : Ideal R, P.IsPrime → P.IsPrincipal) : I.IsPrincipal := sorry
-
 end Ideal
 
 end Prime
-
 
 end

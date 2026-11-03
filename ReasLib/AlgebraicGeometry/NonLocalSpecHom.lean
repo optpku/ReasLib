@@ -55,30 +55,4 @@ def stalkHom : intScheme.presheaf.stalk twoPoint ⟶ CommRingCat.of ℚ :=
               (ne_of_mem_of_not_mem twoPoint.asIdeal.zero_mem y.2).symm))).comp
       (StructureSheaf.stalkIso ℤ twoPoint).symm.toRingHom)
 
-/-- The morphism of ringed spaces from `Spec ℚ` to `Spec ℤ` induced by the
-localization inclusion at `(2)`. -/
-def hom : ratSpec.toSheafedSpace ⟶ intScheme.toSheafedSpace :=
-  Scheme.ringedSpaceHomOfStalkHom twoPoint stalkHom
-
-/-- The unique point of `Spec ℚ` is sent to `(2)` by the induced morphism. -/
-theorem hom_apply (p : ratSpec) : hom.hom p = twoPoint :=
-  sorry
-
-/-- The homomorphism from the stalk of `Spec ℤ` at `(2)` to `ℚ` is not local. -/
-theorem not_isLocalHom_stalkHom : ¬ IsLocalHom stalkHom.hom :=
-  sorry
-
-/-- The stalk map of the induced ringed-space morphism at the unique point of
-`Spec ℚ` is not a local ring homomorphism. -/
-theorem not_isLocalHom_stalkMap :
-    ¬ IsLocalHom (hom.hom.stalkMap (closedPoint ℚ)).hom :=
-  sorry
-
-/-- The ringed-space morphism from `Spec ℚ` to `Spec ℤ` induced by the
-localization inclusion at `(2)` does not underlie a morphism of schemes. -/
-theorem not_isSchemeHom :
-    ¬ ∃ f : ratSpec ⟶ intScheme,
-      LocallyRingedSpace.forgetToSheafedSpace.map f.toLRSHom = hom :=
-  sorry
-
 end AlgebraicGeometry.NonLocalSpecHom

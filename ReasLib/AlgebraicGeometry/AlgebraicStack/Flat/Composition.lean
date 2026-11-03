@@ -25,13 +25,6 @@ namespace AlgebraicGeometry.AlgebraicStack
 
 namespace Flat
 
-/-- The composition of flat morphisms of algebraic stacks is flat. -/
-instance comp {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [Flat f] [Flat g] :
-    Flat (f ≫ g) :=
-  sorry
-
 end Flat
 
 end AlgebraicGeometry.AlgebraicStack

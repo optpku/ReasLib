@@ -32,10 +32,4 @@ variable {X : Scheme.{u}}
 variable {F G : X.Modules}
 variable [IsLocallyNoetherian X]
 
-/-- Internal Hom of coherent modules on a locally Noetherian scheme is coherent. -/
-@[stacks 01Y2, instance]
-theorem isCoherent_internalHom
-    [F.IsCoherent] [G.IsCoherent] :
-    ((ihom F).obj G).IsCoherent := sorry
-
 end AlgebraicGeometry.Scheme.Modules

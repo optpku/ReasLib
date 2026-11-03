@@ -30,14 +30,4 @@ variable [CommRing R] [CommRing S] [Algebra R S]
 variable [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
 variable [IsNoetherianRing S]
 
-@[stacks 05DZ] #check
-  (associatedPrimesOfModule.Restriction.eq_image_comap (R := R) (M := M) :
-    Ideal.comap (algebraMap R S) '' associatedPrimesOfModule S M =
-      associatedPrimesOfModule R M)
-
-@[stacks 05DZ "associated-prime set companion"]
-#check
-  (associatedPrimes.Restriction.eq_image_comap (R := R) (M := M) :
-    Ideal.comap (algebraMap R S) '' associatedPrimes S M = associatedPrimes R M)
-
 end

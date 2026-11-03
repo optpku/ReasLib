@@ -30,15 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.CohStack
 
-/-- For a finite-presentation morphism `f : X ⟶ B` of algebraic spaces,
-restriction of finitely presented quasi-coherent modules, flat over the test
-scheme with proper support, along a pushout of schemes in `Over S` is an
-equivalence of fibre categories when `i : Z ⟶ Z'` is a thickening and
-`g : Z ⟶ Y` is affine. -/
-instance restrictionComparison.instIsEquivalence {S : Scheme.{u}}
-    {X B : AlgebraicSpace S} (f : X ⟶ B) [FinitePresentation f]
-    {Z Z' Y Y' : Over S} {i : Z ⟶ Z'} {g : Z ⟶ Y} {inl : Z' ⟶ Y'} {inr : Y ⟶ Y'}
-    [IsThickening i.left] [IsAffineHom g.left] (h : IsPushout i g inl inr) :
-    (restrictionComparison (p f) h.w).IsEquivalence := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.CohStack

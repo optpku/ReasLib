@@ -49,40 +49,4 @@ def IsInverse (G : GroupoidInFunctors C) (i' : G.R ⟶ G.R) : Prop :=
           (h : (a ≫ i') ≫ G.s = a ≫ G.t),
           G.compose (a ≫ i') a h = (a ≫ G.s) ≫ G.e
 
-/-- The packaged identity map is an identity morphism of functors. -/
-theorem isIdentity_e (G : GroupoidInFunctors C) : IsIdentity G G.e := sorry
-
-/-- The packaged inverse map is an inverse morphism of functors. -/
-theorem isInverse_i (G : GroupoidInFunctors C) : IsInverse G G.i := sorry
-
-/-- An identity morphism of functors sends `x ∈ G.U.obj T` to an arrow with source `x`. -/
-theorem isIdentity_app_source (G : GroupoidInFunctors.{u, v, w} C) {e' : G.U ⟶ G.R}
-    (h : IsIdentity G e') (T : C) (x : G.U.obj T) :
-    G.s.app T (e'.app T x) = x := sorry
-
-/-- An identity morphism of functors sends `x ∈ G.U.obj T` to an arrow with target `x`. -/
-theorem isIdentity_app_target (G : GroupoidInFunctors.{u, v, w} C) {e' : G.U ⟶ G.R}
-    (h : IsIdentity G e') (T : C) (x : G.U.obj T) :
-    G.t.app T (e'.app T x) = x := sorry
-
-/-- An inverse morphism of functors sends `a ∈ G.R.obj T` to an arrow whose source is
-the target of `a`. -/
-theorem isInverse_app_source (G : GroupoidInFunctors.{u, v, w} C) {i' : G.R ⟶ G.R}
-    (h : IsInverse G i') (T : C) (a : G.R.obj T) :
-    G.s.app T (i'.app T a) = G.t.app T a := sorry
-
-/-- An inverse morphism of functors sends `a ∈ G.R.obj T` to an arrow whose target is
-the source of `a`. -/
-theorem isInverse_app_target (G : GroupoidInFunctors.{u, v, w} C) {i' : G.R ⟶ G.R}
-    (h : IsInverse G i') (T : C) (a : G.R.obj T) :
-    G.t.app T (i'.app T a) = G.s.app T a := sorry
-
-/-- An identity natural transformation is precisely the specified identity map. -/
-theorem isIdentity_iff (G : GroupoidInFunctors C) (e' : G.U ⟶ G.R) :
-    IsIdentity G e' ↔ e' = G.e := sorry
-
-/-- An inverse natural transformation is precisely the specified inverse map. -/
-theorem isInverse_iff (G : GroupoidInFunctors C) (i' : G.R ⟶ G.R) :
-    IsInverse G i' ↔ i' = G.i := sorry
-
 end CategoryTheory.GroupoidInFunctors

@@ -135,51 +135,6 @@ noncomputable def henselizedDerivedGlobalSections :
     (siteAbelianSectionsFunctor (henselizedFiber f s Rsh).smallEtaleTopology
       (globalEtale (henselizedFiber f s Rsh)))
 
-/-- For a quasi-compact quasi-separated scheme morphism, the geometric stalk of a
-higher direct image of an abelian étale sheaf is isomorphic to étale cohomology
-of its inverse image on the strict-henselized fibre. -/
-theorem higherDirectImage_stalk_eq_etaleCohomology
-    [QuasiCompact f] [QuasiSeparated f]
-    (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) (n : ℕ) :
-    IsIsomorphic
-      (s.toSmallEtalePoint.sheafFiber.obj
-        (Sheaf.higherDirectImage (smallEtalePullback f) F n))
-      ((henselizedSheafPullback f s Rsh F).H'
-        n (globalEtale (henselizedFiber f s Rsh))) := sorry
-
-/-- For a quasi-compact quasi-separated scheme morphism and a bounded-below
-derived étale sheaf, the geometric stalk of the degree-`n` derived direct image
-is isomorphic to degree-`n` étale cohomology of its inverse image on the
-strict-henselized fibre. -/
-theorem derivedHigherDirectImage_stalk_eq_etaleCohomology
-    [QuasiCompact f] [QuasiSeparated f]
-    (K : DerivedCategory.Plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}))
-    (n : ℤ) :
-    IsIsomorphic
-      (s.toSmallEtalePoint.sheafFiber.obj
-        ((DerivedCategory.homologyFunctor
-            (Sheaf S.smallEtaleTopology AddCommGrpCat.{u}) n).obj
-          (DerivedCategory.Plus.ι.obj
-            ((etaleAbelianPushforward f).rightDerivedFunctorPlus.obj K))))
-      ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} n).obj
-        ((henselizedDerivedGlobalSections f s Rsh).obj
-          (henselizedDerivedPullback f s Rsh (DerivedCategory.Plus.ι.obj K)))) := sorry
-
-/-- For a quasi-compact quasi-separated scheme morphism and a bounded-below
-derived étale sheaf, the derived geometric stalk of its derived direct image is
-isomorphic to derived étale global sections of its inverse image on the
-strict-henselized fibre, viewed in the ambient derived category. -/
-theorem derivedPushforward_stalk_eq_derivedGlobalSections
-    [QuasiCompact f] [QuasiSeparated f]
-    (K : DerivedCategory.Plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})) :
-    IsIsomorphic
-      ((sheafToPresheaf S.smallEtaleTopology AddCommGrpCat.{u} ⋙
-          s.toSmallEtalePoint.presheafFiber).mapDerivedCategory.obj
-        (DerivedCategory.Plus.ι.obj
-          ((etaleAbelianPushforward f).rightDerivedFunctorPlus.obj K)))
-      ((henselizedDerivedGlobalSections f s Rsh).obj
-        (henselizedDerivedPullback f s Rsh (DerivedCategory.Plus.ι.obj K))) := sorry
-
 end AlgebraicGeometry.Scheme.Etale
 
 end

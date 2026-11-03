@@ -34,25 +34,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Let `X` be a quasi-compact and quasi-separated algebraic space over a scheme `S`,
-and let `φ : W ⟶ X` be a quasi-compact separated étale morphism. If a finite type
-quasi-coherent ideal `I` on `W` has vanishing locus disjoint from the preimage of a
-quasi-compact open subspace `U` of `X`, then there is a finite type quasi-coherent
-ideal `J` on `X` whose vanishing locus avoids `U` and whose pullback is `I * I'`
-for some finite type quasi-coherent ideal `I'` on `W`. -/
-theorem exists_finiteTypeIdeal_mul_of_etale {S : Scheme.{u}}
-    {W X : AlgebraicSpace S} [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    (φ : W ⟶ X) [QuasiCompact φ] [Separated φ] [Etale φ]
-    (U : OpenSubspace X) [IsQuasiCompact U.X] (I : IdealSubobject W)
-    [IsQuasiCoherent I] [(I : W.Modules).IsFiniteType]
-    (hI : Disjoint (ClosedSubspace.ofQuasiCoherentIdeal I).pointsSet
-      (Points.map φ ⁻¹' U.pointsSet)) :
-    ∃ (J : IdealSubobject X) (_ : IsQuasiCoherent J),
-      (J : X.Modules).IsFiniteType ∧
-        Disjoint (ClosedSubspace.ofQuasiCoherentIdeal J).pointsSet U.pointsSet ∧
-          ∃ (I' : IdealSubobject W) (_ : IsQuasiCoherent I'),
-            (I' : W.Modules).IsFiniteType ∧
-              J.pullback φ = IdealSubobject.mul I I' :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

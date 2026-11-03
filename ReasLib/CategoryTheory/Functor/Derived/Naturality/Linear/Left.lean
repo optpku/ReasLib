@@ -29,12 +29,4 @@ variable {C : Type u₁} {D : Type u₂} {E : Type u₃}
   [Category.{v₁} C] [Category.{v₂} D] [Category.{v₃} E]
 variable {R : Type w} [Semiring R] [Preadditive E] [CategoryTheory.Linear R E]
 
-/-- Total left-derived maps preserve scalar multiplication of source natural transformations. -/
-@[simp]
-theorem mapNatTrans.smul
-    (L : C ⥤ D) (S : MorphismProperty C) {F G : C ⥤ E}
-    (r : R) (τ : F ⟶ G) [L.IsLocalization S]
-    [F.HasLeftDerivedFunctor S] [G.HasLeftDerivedFunctor S] :
-    mapNatTrans L S (r • τ) = r • mapNatTrans L S τ := sorry
-
 end CategoryTheory.Functor.LeftDerived

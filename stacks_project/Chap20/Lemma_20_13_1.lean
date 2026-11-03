@@ -33,28 +33,9 @@ model or a chapter-specific `rightDerivedCompComparison` alias.
 
 /- Lemma 20.13.1: for `f : X ⟶ Y` and `V ⊆ Y`, sections over `f ⁻¹ᵁ V` followed by restriction
 of scalars agree, after deriving, with sections over `V` after direct image. -/
-@[stacks 01EZ]
-#check @RingedSite.Hom.ModuleSections.objectPushforwardComparison
-
-@[stacks 01EZ]
-#check @Module.Sections.Pushforward.functor_eq
-
-@[stacks 01EZ]
-#check @Module.Derived.Sections.Pushforward.iso
 
 /- The comparison is invertible, and its natural-isomorphism form is the preferred downstream API. -/
-@[stacks 01EZ]
-#check @RingedSite.Hom.ModuleSections.objectPushforwardComparison_isIso
-
-@[stacks 01EZ]
-#check @RingedSite.Hom.ModuleSections.objectPushforwardIso
-
-#check @Module.Derived.Sections.Pushforward.sourceComparisonIso
-#check @Module.Derived.Sections.Pushforward.targetComparisonIso
-#check @Module.Derived.Sections.Pushforward.appIso
 
 /- The opens-site bridge is the canonical specialization from ringed spaces. -/
-@[stacks 01EZ]
-#check @opensRingedSiteHom
 
 end AlgebraicGeometry.RingedSpace

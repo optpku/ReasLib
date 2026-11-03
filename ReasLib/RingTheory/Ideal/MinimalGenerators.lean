@@ -30,15 +30,4 @@ namespace Ideal
 variable {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
 variable {I J : Ideal A}
 
-/-- If `I ≤ J` are ideals in a Noetherian local ring, `J` is proper, and
-`A / J` has finite Tor dimension over `A / I`, then the inclusion induces an
-injection `I / 𝔪 I → J / 𝔪 J`. -/
-@[stacks 09PV]
-theorem quotientMapByMaximalIdeal_injective_of_finiteTorDimension
-    (hJ : J ≠ ⊤) (hIJ : I ≤ J)
-    (hTor : (Ideal.Quotient.factor hIJ).HasFiniteTorDimension) :
-    Function.Injective
-      ((Submodule.inclusion hIJ).quotientMapByIdeal
-        (IsLocalRing.maximalIdeal A)) := sorry
-
 end Ideal

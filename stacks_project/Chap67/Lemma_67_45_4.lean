@@ -25,33 +25,7 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.45.4 (1) -/
-@[stacks 03ZR] #check
-  (AlgebraicGeometry.AlgebraicSpace.isIntegralHom_isStableUnderComposition :
-    ∀ {S : Scheme.{u}},
-      MorphismProperty.IsStableUnderComposition
-        (@AlgebraicGeometry.AlgebraicSpace.IsIntegralHom S :
-          MorphismProperty (AlgebraicGeometry.AlgebraicSpace S)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.isIntegralHom_comp :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicGeometry.AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Y ⟶ Z)
-    [AlgebraicGeometry.AlgebraicSpace.IsIntegralHom f]
-    [AlgebraicGeometry.AlgebraicSpace.IsIntegralHom g],
-    AlgebraicGeometry.AlgebraicSpace.IsIntegralHom (f ≫ g))
 
 /- Lemma 67.45.4 (2) -/
-@[stacks 03ZR] #check
-  (AlgebraicGeometry.AlgebraicSpace.isFinite_isStableUnderComposition :
-    ∀ {S : Scheme.{u}},
-      MorphismProperty.IsStableUnderComposition
-        (@AlgebraicGeometry.AlgebraicSpace.IsFinite S :
-          MorphismProperty (AlgebraicGeometry.AlgebraicSpace S)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.isFinite_comp :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicGeometry.AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Y ⟶ Z)
-    [AlgebraicGeometry.AlgebraicSpace.IsFinite f]
-    [AlgebraicGeometry.AlgebraicSpace.IsFinite g],
-    AlgebraicGeometry.AlgebraicSpace.IsFinite (f ≫ g))
 
 end AlgebraicGeometry.AlgebraicSpace

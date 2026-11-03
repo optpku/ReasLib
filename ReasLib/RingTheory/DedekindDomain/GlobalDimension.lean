@@ -32,32 +32,9 @@ namespace IsDedekindDomain
 
 variable {R : Type u} [CommRing R] [IsDedekindDomain R]
 
-/-- Ideals in a Dedekind domain are projective modules. -/
-@[stacks 0EX0 "projective ideals"]
-instance idealProjective [IsDedekindDomain R] (I : Ideal R) : Module.Projective R I := sorry
-
-/-- Stacks 0EX0: a Dedekind domain has global dimension at most one. -/
-@[stacks 0EX0 "global dimension at most one"]
-instance globalDimensionLEOne (R : Type u) [CommRing R] [IsDedekindDomain R] :
-    HasGlobalDimensionLE R 1 := sorry
-
-/-- Stacks 0EX0: every module over a Dedekind domain has injective dimension at most one. -/
-@[stacks 0EX0 "injective dimension at most one"]
-theorem injectiveDimension_le_one (M : ModuleCat.{u} R) :
-    injectiveDimension M ≤ 1 := sorry
-
-/-- Stacks 0EX0: all extension groups in degrees at least two over a Dedekind domain are
-subsingletons. -/
-@[stacks 0EX0 "higher Ext vanishing"]
-theorem ext_subsingleton (X Y : ModuleCat.{u} R) (i : ℕ) (hi : 2 ≤ i) :
-    Subsingleton (Abelian.Ext X Y i) := sorry
-
 section
 
 variable (M : ModuleCat.{u} R)
-
-#synth HasProjectiveDimensionLE M 1
-#synth HasInjectiveDimensionLE M 1
 
 end
 

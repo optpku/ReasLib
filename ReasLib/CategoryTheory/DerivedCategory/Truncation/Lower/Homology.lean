@@ -29,11 +29,4 @@ namespace CategoryTheory.DerivedCategory.Truncation.Lower
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [HasDerivedCategory.{w} 𝒜]
 
-/-- Stacks 0H72: at every degree at least the stage index, the canonical map
-from `K` to that lower truncation stage induces an isomorphism on cohomology. -/
-@[stacks 0H72]
-theorem homologyMap_isIso
-    (K : DerivedCategory 𝒜) (i : ℤ) (n : ℕ) (h : index n ≤ i) :
-    IsIso ((DerivedCategory.homologyFunctor 𝒜 i).map (toStage K n)) := sorry
-
 end CategoryTheory.DerivedCategory.Truncation.Lower

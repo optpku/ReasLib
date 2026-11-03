@@ -65,11 +65,6 @@ abbrev derivedInverseImage {m n : SimplexCategory} (φ : m ⟶ n) :
       DerivedCategory (Sheaf (J n) AddCommGrpCat.{w}) :=
   (fInv φ).mapDerivedCategory
 
-/-- `derivedInverseImage φ` is `mapDerivedCategory` of the underived inverse image. -/
-theorem derivedInverseImage_eq {m n : SimplexCategory} (φ : m ⟶ n) :
-    derivedInverseImage J fInv φ = (fInv φ).mapDerivedCategory :=
-  sorry
-
 /-- The localization-lifting isomorphism presenting the composite of derived inverse images as a
 lift of the cochain functor of `f_ψ⁻¹ ⋙ f_φ⁻¹`. -/
 def derivedInverseImageCompLiftingIso {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n) :
@@ -111,22 +106,6 @@ def derivedInverseImageCompFunctorIso {l m n : SimplexCategory} (ψ : l ⟶ m) (
     (derivedInverseImage J fInv ψ ⋙ derivedInverseImage J fInv φ)
     (Iso.refl _)
 
-/-- Component of `derivedInverseImageCompFunctorIso` on an object of `D(C_l)`. -/
-theorem derivedInverseImageCompFunctorIso_app {l m n : SimplexCategory}
-    (ψ : l ⟶ m) (φ : m ⟶ n)
-    (K : DerivedCategory (Sheaf (J l) AddCommGrpCat.{w})) :
-    (derivedInverseImageCompFunctorIso J fInv ψ φ).app K =
-      (Localization.liftNatIso
-        (DerivedCategory.Q : CochainComplex (Sheaf (J l) AddCommGrpCat.{w}) ℤ ⥤
-          DerivedCategory (Sheaf (J l) AddCommGrpCat.{w}))
-        (HomologicalComplex.quasiIso (Sheaf (J l) AddCommGrpCat.{w}) (up ℤ))
-        ((fInv ψ ⋙ fInv φ).mapHomologicalComplex (up ℤ) ⋙ DerivedCategory.Q)
-        ((fInv ψ ⋙ fInv φ).mapHomologicalComplex (up ℤ) ⋙ DerivedCategory.Q)
-        (fInv ψ ⋙ fInv φ).mapDerivedCategory
-        (derivedInverseImage J fInv ψ ⋙ derivedInverseImage J fInv φ)
-        (Iso.refl _)).app K :=
-  sorry
-
 /-- Canonical comparison `f_φ⁻¹ ∘ f_ψ⁻¹ ⟶ f_{ψ ≫ φ}⁻¹` of derived inverse images, for an
 underived identification `f_{ψ ≫ φ}⁻¹ ≅ f_ψ⁻¹ ⋙ f_φ⁻¹`. -/
 def derivedInverseImageCompComparisonOf {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n)
@@ -135,23 +114,6 @@ def derivedInverseImageCompComparisonOf {l m n : SimplexCategory} (ψ : l ⟶ m)
       derivedInverseImage J fInv (ψ ≫ φ) :=
   (derivedInverseImageCompFunctorIso J fInv ψ φ).inv ≫
     (Functor.MapDerivedCategory.functorIso hcomp.symm).hom
-
-/-- Component of `derivedInverseImageCompComparisonOf` on an object of `D(C_l)`. -/
-theorem derivedInverseImageCompComparisonOf_app {l m n : SimplexCategory}
-    (ψ : l ⟶ m) (φ : m ⟶ n)
-    (hcomp : fInv (ψ ≫ φ) ≅ fInv ψ ⋙ fInv φ)
-    (K : DerivedCategory (Sheaf (J l) AddCommGrpCat.{w})) :
-    (derivedInverseImageCompComparisonOf J fInv ψ φ hcomp).app K =
-      (derivedInverseImageCompFunctorIso J fInv ψ φ).inv.app K ≫
-        (Functor.MapDerivedCategory.functorIso hcomp.symm).hom.app K :=
-  sorry
-
-/-- The composition comparison of derived inverse images is an isomorphism. -/
-instance derivedInverseImageCompComparisonOf_isIso {l m n : SimplexCategory}
-    (ψ : l ⟶ m) (φ : m ⟶ n)
-    (hcomp : fInv (ψ ≫ φ) ≅ fInv ψ ⋙ fInv φ) :
-    IsIso (derivedInverseImageCompComparisonOf J fInv ψ φ hcomp) :=
-  sorry
 
 /-- Canonical comparison `id ⟶ f_id⁻¹` of derived inverse images, for an underived identification
 `f_id⁻¹ ≅ 𝟭`. -/
@@ -163,22 +125,6 @@ def derivedInverseImageIdComparisonOf {n : SimplexCategory}
       (Sheaf (J n) AddCommGrpCat.{w})).inv ≫
     (Functor.MapDerivedCategory.functorIso hid).inv
 
-/-- Component of `derivedInverseImageIdComparisonOf` on an object of `D(C_n)`. -/
-theorem derivedInverseImageIdComparisonOf_app {n : SimplexCategory}
-    (hid : fInv (𝟙 n) ≅ 𝟭 (Sheaf (J n) AddCommGrpCat.{w}))
-    (K : DerivedCategory (Sheaf (J n) AddCommGrpCat.{w})) :
-    (derivedInverseImageIdComparisonOf J fInv hid).app K =
-      (ExactFunctor.MapDerivedCategory.idFunctorIso
-          (Sheaf (J n) AddCommGrpCat.{w})).inv.app K ≫
-        (Functor.MapDerivedCategory.functorIso hid).inv.app K :=
-  sorry
-
-/-- The identity comparison of derived inverse images is an isomorphism. -/
-instance derivedInverseImageIdComparisonOf_isIso {n : SimplexCategory}
-    (hid : fInv (𝟙 n) ≅ 𝟭 (Sheaf (J n) AddCommGrpCat.{w})) :
-    IsIso (derivedInverseImageIdComparisonOf J fInv hid) :=
-  sorry
-
 variable (C : SimplexCategory ⥤ Cat.{v, u}) (J : ∀ n, Precoverage (C.obj n))
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Type w),
@@ -189,54 +135,5 @@ variable [∀ n, HasSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ AddCommGrpCat.{w}),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
-
-/-- Underived inverse images of abelian sheaves along simplex operators compose as
-`f_{ψ ≫ φ}⁻¹ ≅ f_ψ⁻¹ ⋙ f_φ⁻¹`. -/
-def abelianInverseImageCompIso {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n) :
-    abelianInverseImage C J (ψ ≫ φ) ≅
-      abelianInverseImage C J ψ ⋙ abelianInverseImage C J φ :=
-  (Functor.sheafPullbackComp'
-      (J l).toGrothendieck (J m).toGrothendieck (J n).toGrothendieck
-      (C.map ψ).toFunctor (C.map φ).toFunctor
-      (map_comp_toFunctor C ψ φ)).symm
-
-/-- `abelianInverseImageCompIso` is the inverse of `sheafPullbackComp'` along `u_ψ` then `u_φ`. -/
-theorem abelianInverseImageCompIso_eq {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n) :
-    abelianInverseImageCompIso C J ψ φ =
-      (Functor.sheafPullbackComp'
-          (J l).toGrothendieck (J m).toGrothendieck (J n).toGrothendieck
-          (C.map ψ).toFunctor (C.map φ).toFunctor
-          (map_comp_toFunctor C ψ φ)).symm :=
-  sorry
-
-/-- Underived inverse image of abelian sheaves along an identity operator is the identity. -/
-def abelianInverseImageIdIso (n : SimplexCategory) :
-    abelianInverseImage C J (𝟙 n) ≅
-      𝟭 (Sheaf (J n).toGrothendieck AddCommGrpCat.{w}) :=
-  Adjunction.leftAdjointIdIso
-    ((C.map (𝟙 n)).toFunctor.sheafAdjunctionContinuous AddCommGrpCat.{w}
-      (J n).toGrothendieck (J n).toGrothendieck)
-    (Functor.sheafPushforwardContinuousId'
-      (Cat.Hom.toNatIso (eqToIso (C.map_id n)))
-      AddCommGrpCat.{w} (J n).toGrothendieck)
-
-/-- `abelianInverseImageIdIso` is left-adjoint uniqueness for the identity operator. -/
-theorem abelianInverseImageIdIso_eq (n : SimplexCategory) :
-    abelianInverseImageIdIso C J n =
-      Adjunction.leftAdjointIdIso
-        ((C.map (𝟙 n)).toFunctor.sheafAdjunctionContinuous AddCommGrpCat.{w}
-          (J n).toGrothendieck (J n).toGrothendieck)
-        (Functor.sheafPushforwardContinuousId'
-          (Cat.Hom.toNatIso (eqToIso (C.map_id n)))
-          AddCommGrpCat.{w} (J n).toGrothendieck) :=
-  sorry
-
-/-- Case A of Situation 85.3.3: inverse images `f_φ⁻¹` of abelian sheaves along simplex operators
-are functorial via the canonical underived identifications. -/
-instance instHasAbelianInverseImageFunctoriality_abelianInverseImage :
-    HasAbelianInverseImageFunctoriality
-      (fun n ↦ (J n).toGrothendieck) (fun φ ↦ abelianInverseImage C J φ) where
-  pullbackCompIso := abelianInverseImageCompIso C J
-  pullbackIdIso := abelianInverseImageIdIso C J
 
 end CategoryTheory.SimplicialSites

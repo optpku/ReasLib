@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 -- Lemma 10.66.13: for a finite ring map `R → S`, weakly associated primes commute with
 -- restriction of scalars.
-@[stacks 05E1]
-#check @weaklyAssociatedPrimes.Restriction.eq_image_comap_of_finite
+

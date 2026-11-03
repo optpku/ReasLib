@@ -25,7 +25,7 @@ universe u v
 #check (@RingHom.IndZariski :
   ∀ {R : Type u} {A : Type v} [CommRing R] [CommRing A], (R →+* A) → Prop)
 #check RingHom.IndZariski.Raw
-#check RingHom.IndZariski.ofRaw
+
 #check RingHom.IndZariski.ofIsLocalIso
 #check RingHom.IndZariski.Raw.ofIsLocalIso
 #check RingHom.IndZariski.Raw.algebraMap_iff

@@ -24,12 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Nagata
 
-/-- The Nagata property for schemes is local for the smooth precoverage. -/
-@[stacks 036E]
-instance smoothLocal :
-    CategoryTheory.ObjectProperty.IsLocal
-      (AlgebraicGeometry.Scheme.Nagata :
-        CategoryTheory.ObjectProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.bigSmoothPrecoverage := sorry
-
 end AlgebraicGeometry.Scheme.Nagata

@@ -22,18 +22,10 @@ universe u
 attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHasZeroMorphisms
 
 variable {S : Scheme.{u}} {X Z : AlgebraicSpace S} (i : Z ⟶ X) [IsClosedImmersion i]
-variable [Etale (closedImmersionComplementι i)]
+
 variable [Abelian (EtaleSheaf X)] [Abelian (EtaleSheaf Z)]
-variable [Abelian (EtaleSheaf (closedImmersionComplement i))]
+
 variable [HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u + 1}]
 variable [HasSheafify (smallEtaleTopology Z) AddCommGrpCat.{u + 1}]
 variable [HasDerivedCategory (EtaleSheaf X)] [HasDerivedCategory (EtaleSheaf Z)]
 
-variable [(sheafPushforward AddCommGrpCat.{u + 1} i).Additive]
-variable [(sheafInverseImage AddCommGrpCat.{u + 1} i).Additive]
-
-#check (AlgebraicGeometry.AlgebraicSpace.etaleDerivedDirectImage.toSupported i :
-  EtaleDerived Z ⥤ EtaleDerivedSupported i)
-
-#check (AlgebraicGeometry.AlgebraicSpace.etaleDerivedDirectImage_rightDerivedModel i :
-  EtaleRightDerivedModel (sheafPushforward AddCommGrpCat.{u + 1} i))

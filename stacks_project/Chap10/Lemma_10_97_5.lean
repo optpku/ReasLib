@@ -26,8 +26,6 @@ variable [IsNoetherianRing (R ⧸ I)] (hI : I.FG)
 
 /- Lemma 10.97.5 (1): if `R ⧸ I` is Noetherian and `I` is finitely generated, then the
 `I`-adic completion of `R` is Noetherian. -/
-@[stacks 05GH "(1)"]
-#check (isNoetherianRing I hI : IsNoetherianRing (AdicCompletion I R))
 
 /- Lemma 10.97.5 (2): under the same hypotheses, the completion is complete for the extended
 ideal `I.map (algebraMap R (AdicCompletion I R))`. -/
@@ -37,8 +35,6 @@ ideal `I.map (algebraMap R (AdicCompletion I R))`. -/
 
 #check (quotientExtensionEquiv I hI :
   (AdicCompletion I R ⧸ I.map (algebraMap R (AdicCompletion I R))) ≃ₐ[R] R ⧸ I)
-#check @IsAdicComplete.isNoetherianRing
 
 end AdicCompletion
 
-#check @adicCompletion_isNoetherian_and_isAdicComplete

@@ -61,21 +61,6 @@ noncomputable def moduleGlobalSectionsFreeIsoFinsupp
     CategoryTheory.Equivalence.refl
     (Discrete.natIso fun _ ↦ moduleGlobalSectionsUnitIso X).symm
 
-/-- Under `moduleGlobalSectionsFreeIsoFinsupp`, the global section associated to the `i`th free
-generator is the `i`th finitely supported basis vector. -/
-@[simp]
-theorem moduleGlobalSectionsFreeIsoFinsupp_hom_freeSection
-    (X : RingedSpace.{u}) (I : Type u)
-    [PreservesColimit
-      (Discrete.functor fun _ : I ↦ (SheafOfModules.unit X.ringCatSheaf : X.Modules))
-      (moduleGlobalSectionsFunctor X)]
-    (i : I) :
-    (moduleGlobalSectionsFreeIsoFinsupp X I).hom
-        (sectionsEquivTop
-          (SheafOfModules.free.{u} (R := X.ringCatSheaf) I : X.Modules)
-          (SheafOfModules.freeSection (R := X.ringCatSheaf) i)) =
-      Finsupp.single i 1 := sorry
-
 /-- If module-valued global sections are additive, then on a finite basis they identify the free
 `𝒪_X`-module on `I` with the ordinary function-model free `Γ(X, 𝒪_X)`-module
 `I → Γ(X, 𝒪_X)`. -/
@@ -87,18 +72,5 @@ noncomputable def moduleGlobalSectionsFreeIsoPi
       ModuleCat.of (globalSectionsRing X) (I → globalSectionsRing X) :=
   moduleGlobalSectionsFreeIsoFinsupp X I ≪≫
     ModuleCat.finsuppToFunIso (R := globalSectionsRing X) (I := I)
-
-/-- Under `moduleGlobalSectionsFreeIsoPi`, the global section associated to the `i`th free
-generator has Kronecker-delta coordinate `j`. -/
-@[simp]
-theorem moduleGlobalSectionsFreeIsoPi_hom_freeSection_apply
-    (X : RingedSpace.{u}) (I : Type u) [Finite I]
-    [(moduleGlobalSectionsFunctor X).Additive]
-    (i j : I) :
-    ((moduleGlobalSectionsFreeIsoPi X I).hom
-        (sectionsEquivTop
-          (SheafOfModules.free.{u} (R := X.ringCatSheaf) I : X.Modules)
-          (SheafOfModules.freeSection (R := X.ringCatSheaf) i))) j =
-      (Finsupp.single i 1 : I →₀ globalSectionsRing X) j := sorry
 
 end AlgebraicGeometry.RingedSpace

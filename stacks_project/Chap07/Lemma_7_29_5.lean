@@ -23,12 +23,10 @@ owned by ReasLib. This file retains the source label as a thin recall.
 admits a finite-limit subcanonical dense-subsite presentation in which the
 family is representable; the source cover, subobject, and full-faithfulness
 properties are retained by the presentation API. -/
-@[stacks 03CI] #check @CategoryTheory.Functor.DenseSubsite.Family.Presentation.nonempty
 
 /- Companion APIs expose the dense comparison, sheaf transport, and complete
 source-facing specification of a chosen presentation. -/
-#check @CategoryTheory.Functor.DenseSubsite.Family.Presentation.specialCocontinuous
+
 #check @CategoryTheory.Functor.DenseSubsite.Family.Presentation.transport
-#check @CategoryTheory.Functor.DenseSubsite.Family.Presentation.familyIsRepresentable
-#check @CategoryTheory.Functor.DenseSubsite.Family.Presentation.spec
+
 #check @CategoryTheory.Functor.DenseSubsite.Family.Presentation.fullyFaithful

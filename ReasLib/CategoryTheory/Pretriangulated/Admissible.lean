@@ -49,33 +49,7 @@ class IsLeftAdmissible (A : ObjectProperty D) : Prop extends
 class IsAdmissible (A : ObjectProperty D) : Prop extends
     A.IsTriangulated, A.IsClosedUnderIsomorphisms, A.ι.IsLeftAdjoint, A.ι.IsRightAdjoint
 
-/-- Right admissibility is exactly triangulatedity and strict fullness together with a right
-adjoint to the inclusion. -/
-theorem isRightAdmissible_iff (A : ObjectProperty D) :
-    IsRightAdmissible A ↔
-      A.IsTriangulated ∧ A.IsClosedUnderIsomorphisms ∧ A.ι.IsLeftAdjoint := sorry
-
-/-- Left admissibility is exactly triangulatedity and strict fullness together with a left
-adjoint to the inclusion. -/
-theorem isLeftAdmissible_iff (A : ObjectProperty D) :
-    IsLeftAdmissible A ↔
-      A.IsTriangulated ∧ A.IsClosedUnderIsomorphisms ∧ A.ι.IsRightAdjoint := sorry
-
-/-- Two-sided admissibility is exactly triangulatedity and strict fullness together with both
-adjoints to the inclusion. -/
-theorem isAdmissible_iff (A : ObjectProperty D) :
-    IsAdmissible A ↔
-      A.IsTriangulated ∧ A.IsClosedUnderIsomorphisms ∧ A.ι.IsLeftAdjoint ∧ A.ι.IsRightAdjoint := sorry
-
 namespace IsAdmissible
-
-/-- Two-sided admissibility supplies right admissibility. -/
-instance isRight (A : ObjectProperty D) [IsAdmissible A] :
-    IsRightAdmissible A := sorry
-
-/-- Two-sided admissibility supplies left admissibility. -/
-instance isLeft (A : ObjectProperty D) [IsAdmissible A] :
-    IsLeftAdmissible A := sorry
 
 end IsAdmissible
 

@@ -35,25 +35,4 @@ variable [HasInjectiveResolutions (Sheaf X.left.smallEtaleTopology AddCommGrpCat
 variable [HasTerminal X.left.Etale]
 variable [(siteAbelianSectionsFunctor X.left.smallEtaleTopology (terminal X.left.Etale)).Additive]
 
-/-- Étale cohomology of a locally torsion abelian sheaf on a finite-type scheme of
-dimension at most one over an algebraically closed field vanishes in degrees at least three. -/
-public theorem etaleCohomology_isZero_of_ge_three
-    (hF : IsLocallyTorsion F) (h_dim : topologicalKrullDim X.left ≤ 1)
-    {q : ℕ} (hq : 2 < q) :
-    IsZero (etaleCohomology X.left F q) := sorry
-
-/-- Degree-two étale cohomology of a locally torsion abelian sheaf on an affine finite-type
-scheme of dimension at most one over an algebraically closed field vanishes. -/
-public theorem etaleCohomology_h2_isZero_of_isAffine
-    (hF : IsLocallyTorsion F) (h_dim : topologicalKrullDim X.left ≤ 1)
-    (h_affine : IsAffine X.left) :
-    IsZero (etaleCohomology X.left F 2) := sorry
-
-/-- Étale cohomology of a locally torsion abelian sheaf on an affine finite-type scheme
-of dimension at most one over an algebraically closed field vanishes in degrees greater than one. -/
-public theorem etaleCohomology_isZero_of_isAffine_gt_one
-    (hF : IsLocallyTorsion F) (h_dim : topologicalKrullDim X.left ≤ 1)
-    (h_affine : IsAffine X.left) {q : ℕ} (hq : 1 < q) :
-    IsZero (etaleCohomology X.left F q) := sorry
-
 end AlgebraicGeometry.Etale.TorsionOnCurve

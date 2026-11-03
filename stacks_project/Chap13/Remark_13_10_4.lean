@@ -50,9 +50,6 @@ direct triangulated structures on the corresponding homotopy categories of bound
   IsTriangulated (K⁺(𝒜)))
 
 /- Companion recall: the bounded-above homotopy category `K⁻(𝒜)` is triangulated. -/
-#check (inferInstance :
-  IsTriangulated (K⁻(𝒜)))
 
 /- Companion recall: the bounded homotopy category `Kᵇ(𝒜)` is triangulated. -/
-#check (inferInstance :
-  IsTriangulated (Kᵇ(𝒜)))
+

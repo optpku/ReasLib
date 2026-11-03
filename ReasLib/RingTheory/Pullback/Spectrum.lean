@@ -60,14 +60,4 @@ abbrev specAprimeToBprime : TopCat.of (PrimeSpectrum A') ⟶ S.specBprime :=
   TopCat.ofHom ⟨PrimeSpectrum.comap S.bprimeToAprime,
     PrimeSpectrum.continuous_comap S.bprimeToAprime⟩
 
-/-- The four spectrum maps of a surjective ring-pullback situation form a commutative square. -/
-@[stacks 0B7J "spectrum square commutes"]
-theorem specSquare_commutes :
-    S.specToB ≫ S.specBToBprime = S.specToAprime ≫ S.specAprimeToBprime := sorry
-
-/-- The spectrum of a surjective ring pullback is the pushout of the other three spectra. -/
-@[stacks 0B7J "spectrum pushout"]
-theorem spec_isPushout :
-    IsPushout S.specToB S.specToAprime S.specBToBprime S.specAprimeToBprime := sorry
-
 end SurjectiveRingPullbackSituation

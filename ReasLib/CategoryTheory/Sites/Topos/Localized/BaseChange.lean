@@ -39,18 +39,9 @@ variable [∀ P : (Over V)ᵒᵖ ⥤ Type w, (Over.forget V).op.HasLeftKanExtens
 variable [HasWeakSheafify (JC.over (u.obj V)) (Type w)]
 variable [∀ P : (Over V)ᵒᵖ ⥤ Type w, (Over.post u).op.HasLeftKanExtension P]
 
-variable [PreservesFiniteLimits
-  ((Over.post u).sheafPullback (Type w) (JD.over V) (JC.over (u.obj V)))]
 variable [HasSheafify (JC.over U) (Type w)]
 variable [∀ P : (Over U)ᵒᵖ ⥤ Type w, (Over.forget U).op.HasLeftKanExtension P]
 variable [∀ P : (Over U)ᵒᵖ ⥤ Type w, (Over.map c).op.HasPointwiseRightKanExtension P]
-
-/-- Localizing a continuous inverse image at `c : U ⟶ u.obj V` commutes with the two slice
-lower-shriek functors. -/
-theorem inverseImageOverPullback :
-    IsIsomorphic
-      (u.sheafPullback (Type w) JD JC ⋙ JC.overPullback (Type w) U)
-      (JD.overPullback (Type w) V ⋙ (u.localizedMorphismOfTopoi c).inverseImage) := sorry
 
 end Pullback
 
@@ -79,13 +70,6 @@ variable [∀ P : (Over U)ᵒᵖ ⥤ Type w, (Over.map c).op.HasPointwiseRightKa
 variable [∀ P : (Over U')ᵒᵖ ⥤ Type w, (Over.map c').op.HasPointwiseRightKanExtension P]
 
 include hcomm
-
-/-- A commutative square in the base sites induces the corresponding natural square between
-localized inverse-image functors. -/
-theorem inverseImageOverMapPullback :
-    IsIsomorphic
-      ((u.localizedMorphismOfTopoi c).inverseImage ⋙ JC.overMapPullback (Type w) a)
-      (JD.overMapPullback (Type w) b ⋙ (u.localizedMorphismOfTopoi c').inverseImage) := sorry
 
 end Naturality
 

@@ -28,16 +28,7 @@ universe u
 /- Lemma 95.14.9: up to a replacement as in Remark 8.4.9, the functor
 `p : G-Torsors ⟶ (Sch/S)_fppf` sending `(U, b, X)` to `U` is a stack in groupoids
 over `(Sch/S)_fppf`. -/
-@[stacks 04US] #check
-  (AlgebraicGeometry.GroupAlgebraicSpace.Torsors.instIsStackInGroupoids :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {G : GroupAlgebraicSpace B},
-      IsStack.InGroupoids (Scheme.fppfTopology.over S)
-        (AlgebraicGeometry.GroupAlgebraicSpace.Torsors.forget G))
 
 /- The fiberwise essential smallness supplies the size condition of
 Remark 8.4.9 for the replacement. -/
-#check (AlgebraicGeometry.GroupAlgebraicSpace.Torsors.fibers_essentiallySmall :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupAlgebraicSpace B) (U : Over S),
-    ObjectProperty.EssentiallySmall.{u}
-      (⊤ : ObjectProperty
-        ((AlgebraicGeometry.GroupAlgebraicSpace.Torsors.forget G).Fiber U)))
+

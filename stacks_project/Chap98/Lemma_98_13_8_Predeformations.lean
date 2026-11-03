@@ -16,5 +16,3 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidsOver.HasFiniteDimensionalPredeformations :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S], GroupoidsOver S → Prop)

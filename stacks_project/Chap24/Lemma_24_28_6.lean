@@ -22,8 +22,4 @@ ordinary tensoring inverts quasi-isomorphisms, every object computes the derived
 derived-to-underived comparison is an isomorphism.  The sheaf-DG analogue remains a model
 boundary.
 -/
-@[stacks 0FTK "left-good bimodules compute derived tensor products"]
-#check @DifferentialGradedBimodule.Tensor.derivedCounit_isIso_of_hasLeftPropertyP
-#check @DifferentialGradedBimodule.Tensor.computesAt_of_hasLeftPropertyP
-#check @DifferentialGradedBimodule.Tensor.derivedCounit_app_isIso_of_hasLeftPropertyP
-#check @DifferentialGradedBimodule.Tensor.derivedSourceFunctor_isInvertedBy_of_hasLeftPropertyP
+

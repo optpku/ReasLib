@@ -122,23 +122,6 @@ noncomputable def mapCompIso (F : B ⥤ᵖ C) [F.IsBiequivalence]
 
 end ChosenInverse
 
-/-- A chosen pseudoinverse of a biequivalence.
-
-Its object action is `F.objPreimage`; its local action is
-`ChosenInverse.homFunctor`. All non-propositional comparison data are built
-from the selected object equivalences and the chosen inverses of the local
-equivalences. -/
-noncomputable def chosenInverse (F : B ⥤ᵖ C) [F.IsBiequivalence] : C ⥤ᵖ B where
-  toPrelaxFunctor := PrelaxFunctor.mkOfHomFunctors F.objPreimage
-    (ChosenInverse.homFunctor F)
-  mapId := ChosenInverse.mapIdIso F
-  mapComp := ChosenInverse.mapCompIso F
-  map₂_whisker_left := sorry
-  map₂_whisker_right := sorry
-  map₂_associator := sorry
-  map₂_left_unitor := sorry
-  map₂_right_unitor := sorry
-
 namespace ChosenInverse
 
 /-- Mapping the chosen local inverse and then applying `F` is naturally
@@ -150,15 +133,6 @@ noncomputable def mapImage.natIso (F : B ⥤ᵖ C) [F.IsBiequivalence]
       mapImage.transport F X Y :=
   let E := (F.mapFunctor (F.objPreimage X) (F.objPreimage Y)).asEquivalence
   E.congrRight.counitIso.app (mapImage.transport F X Y)
-
-/-- Mapping a chosen inverse image through `F` recovers the morphism obtained
-by transporting across the selected object equivalences. -/
-noncomputable def mapImage.iso (F : B ⥤ᵖ C) [F.IsBiequivalence]
-    {X Y : C} (f : X ⟶ Y) :
-    F.map (F.chosenInverse.map f) ≅
-      ((objPreimage.equivalence F X).hom ≫ f) ≫
-        (objPreimage.equivalence F Y).inv :=
-  (mapImage.natIso F X Y).app f
 
 end ChosenInverse
 

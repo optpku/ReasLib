@@ -62,8 +62,6 @@ recall TopCat.Sheaf.isLocallySurjective_iff_epi
 /- Lemma 6.16.3 (4): for set-valued sheaves on `X`,
 epimorphisms are exactly the morphisms that are surjective on all stalks. This is the exact
 canonical theorem already recorded in Lemma 6.16.1. -/
-@[stacks 0H7H "sheaf epimorphisms are stalkwise surjective"]
-recall TopCat.Sheaf.epi_iff_stalk_surjective
 
 /- Lemma 6.16.3 (5): for set-valued sheaves on `X`,
 monomorphisms are exactly the morphisms that are injective on sections over every open set. This
@@ -74,5 +72,4 @@ recall CategoryTheory.Sheaf.Hom.mono_iff_presheaf_mono
 /- Lemma 6.16.3 (6): for set-valued sheaves on `X`,
 monomorphisms are exactly the morphisms that are injective on all stalks. This is the exact
 canonical theorem already recorded in Lemma 6.16.1. -/
-@[stacks 0H7H "sheaf monomorphisms are stalkwise injective"]
-recall TopCat.Sheaf.mono_iff_stalk_injective
+

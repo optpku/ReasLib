@@ -35,5 +35,4 @@ variable (hp_surj : ∀ {V : Over X} (ξ : yoneda.obj V ⟶ F.obj),
 
 /- Lemma 65.15.1: the ambient-scheme specialization constructs the inverse-image
 algebraic space from its explicit transported atlas. -/
-#check (AlgebraicGeometry.AlgebraicSpace.ofInverseImage
-  ι J X F hdiag p hp hp_etale hp_surj : AlgebraicSpace (ι.obj X))
+

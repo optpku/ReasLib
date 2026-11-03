@@ -26,17 +26,3 @@ sheaves is an isomorphism, and `P.pullbackHom g` maps `R'` into `R`. The object
 `U'` may be taken of Stacks size at most `bound (size U)`, hence isomorphic to an
 object of `Sch_fppf` whenever `U` is. -/
 
-@[stacks 0489] #check (AlgebraicGeometry.Scheme.PreRelation.existsLocallyQuasiFiniteSlice :
-  ∀ {S : Scheme.{u}} {U : Over S} (P : Scheme.PreRelation U)
-    [IsEquivalenceRelation P.t P.s]
-    [Flat P.s.left] [LocallyOfFinitePresentation P.s.left]
-    [Flat P.t.left] [LocallyOfFinitePresentation P.t.left],
-    ∃ (U' : Over S) (g : U' ⟶ U),
-      Flat (P.pullback g).s.left ∧
-        LocallyOfFinitePresentation (P.pullback g).s.left ∧
-        LocallyQuasiFinite (P.pullback g).s.left ∧
-        Flat (P.pullback g).t.left ∧
-        LocallyOfFinitePresentation (P.pullback g).t.left ∧
-        LocallyQuasiFinite (P.pullback g).t.left ∧
-        IsIso (P.pullbackQuotientMap (StandardTopology.fppf.overTopology S) g) ∧
-        U'.left.size ≤ Cardinal.countableSuccBound U.left.size)

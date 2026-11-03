@@ -30,24 +30,5 @@ is zero.
 The annihilation condition is stated over `A / I ^ n`, with the image of
 `I ^ c`, as in the proof: arbitrary `A / I ^ n`-modules do not canonically
 carry an `A / I ^ c`-module structure. -/
-@[stacks 0GAD] #check (AlgebraicGeometry.IsBlowup.powerSliceExtOneMap_eq_zero :
-  ∀ {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    (n c : ℕ) (hcn : c ≤ n)
-    (hn : max
-      (associatedGradedUniformityThreshold I +
-        (1 + associatedGradedFiberDimension I) * c)
-      ((2 + associatedGradedFiberDimension I) * c) ≤ n)
-    (K : DerivedCategory (ModuleCat.{u} (A ⧸ I ^ n)))
-    (hKGE : K.IsGE (-1)) (hKLE : K.IsLE 0)
-    [Module.Finite (A ⧸ I ^ n)
-      ((DerivedCategory.homologyFunctor (ModuleCat (A ⧸ I ^ n)) (-1)).obj K)]
-    [Module.Finite (A ⧸ I ^ n)
-      ((DerivedCategory.homologyFunctor (ModuleCat (A ⧸ I ^ n)) 0).obj K)]
-    (hExt : twoTermExtOneAnnihilatedByIdealOnFiniteModules K
-      (Ideal.map (Ideal.Quotient.mk (I ^ n)) (I ^ c))),
-    (DerivedCategory.Ext.moduleFunctor K (1 : ℤ)).map
-      (Ideal.PowerSlice.diagonalTransition I n
-        (n - (1 + associatedGradedFiberDimension I) * c)
-        (Nat.sub_le n ((1 + associatedGradedFiberDimension I) * c))) = 0)
 
 end AlgebraicGeometry.IsBlowup

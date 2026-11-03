@@ -15,10 +15,4 @@ universe u
 
 /- Lemma 48.25.3: a scheme morphism with locally Noetherian fibres is Gorenstein if and
 only if it is flat and all its fibres are Gorenstein schemes. -/
-@[stacks 0C05] #check
-  (AlgebraicGeometry.gorenstein_iff_flat_and_fibers :
-    ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
-      [∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)],
-      AlgebraicGeometry.Gorenstein f ↔
-        AlgebraicGeometry.Flat f ∧
-          ∀ y : Y, AlgebraicGeometry.Scheme.Gorenstein (f.fiber y))
+

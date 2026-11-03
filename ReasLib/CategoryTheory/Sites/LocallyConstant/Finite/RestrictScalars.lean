@@ -46,17 +46,6 @@ abbrev finiteTypeLocallyConstantRestrictedModule (J : GrothendieckTopology C)
 
 namespace IsFiniteTypeLocallyConstantRestrictedModule
 
-/-- The finite constant `S`-module charts supplied by a sheaf that is finite-type locally
-constant after restriction of scalars along `f`. -/
-theorem existsFiniteConstantCover (f : R →+* S)
-    (F : Sheaf J (ModuleCat.{max w w'} R))
-    [IsFiniteTypeLocallyConstantRestrictedModule (J := J) f F] (U : C) :
-    ∃ (I : Type (max u v)) (X : I → Over U), (J.over U).CoversTop X ∧
-      ∀ i : I, ∃ N : ModuleCat.{max w w'} S, Module.Finite S N ∧
-        Nonempty (F.over (X i).left ≅
-          (constantSheaf (J.over (X i).left) (ModuleCat.{max w w'} R)).obj
-            ((ModuleCat.restrictScalars f).obj N)) := sorry
-
 end IsFiniteTypeLocallyConstantRestrictedModule
 
 end CategoryTheory.Sheaf

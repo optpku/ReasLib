@@ -53,14 +53,4 @@ def toLiftingSquare {R : Type u} {S : Type v} {B' : Type w} {B : Type x}
     lower := f.toRingHom
     comm := (π.comp_algebraMap).trans f.comp_algebraMap.symm }
 
-/-- An algebra lift gives a lift of the associated underlying ring square.
-The converse is intentionally not asserted: a ring-hom lift need not respect
-the fixed base algebra. -/
-theorem HasLift.toRingSquare {R : Type u} {S : Type v} {B' : Type w} {B : Type x}
-    [CommSemiring R] [Semiring S] [Semiring B'] [Semiring B]
-    [Algebra R S] [Algebra R B'] [Algebra R B]
-    (π : B' →ₐ[R] B) (f : S →ₐ[R] B)
-    (h : HasLift π f) :
-    (toLiftingSquare π f).HasLift := sorry
-
 end AlgHom

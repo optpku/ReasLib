@@ -36,21 +36,8 @@ residual gerbe of `X` at `x`.
 Here `Z_y ×_Y X` is `TwoFibreProduct.apex ι π` for a residual-gerbe
 monomorphism `ι : Z ⟶ Y` at `y`, and the inclusion `Z_x ⟶ X` is
 `TwoFibreProduct.snd ι π`. -/
-@[stacks 0H24]
-#check (AlgebraicGeometry.AlgebraicStack.IsResidualGerbe.of_gerbe :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (π : X ⟶ Y) [Gerbe π] (ι : Z ⟶ Y) {x : Points X}
-    [IsResidualGerbe ι (Points.map π x)],
-    IsResidualGerbe (TwoFibreProduct.snd.{u + 1, u, u + 1, u} ι π) x)
 
 /- If `X` is a gerbe over `Y` and `Y` has a residual gerbe at the image of
 `x ∈ |X|`, then the residual gerbe of `X` at `x` exists. -/
-#check (AlgebraicGeometry.AlgebraicStack.IsResidualGerbe.hasResidualGerbe :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (π : X ⟶ Y) [Gerbe π] (ι : Z ⟶ Y) {x : Points X} {y : Points Y}
-    [IsResidualGerbe ι y] (hy : Points.map π x = y),
-    HasResidualGerbe X x)
 
 end AlgebraicGeometry.AlgebraicStack

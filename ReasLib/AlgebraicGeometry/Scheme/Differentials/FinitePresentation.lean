@@ -27,10 +27,4 @@ namespace AlgebraicGeometry
 
 variable {X S : Scheme.{u}}
 
-/-- The relative differential sheaf of a locally finitely presented morphism of schemes is
-finitely presented. -/
-instance instIsFinitePresentationDifferentialsOfLocallyOfFinitePresentation
-    (f : X ⟶ S) [LocallyOfFinitePresentation f] :
-    (Ω[f.toShHom]).IsFinitePresentation := sorry
-
 end AlgebraicGeometry

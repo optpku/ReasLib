@@ -19,11 +19,4 @@ open IsLocalRing
 `m`-adic completion `AdicCompletion m R` is local, its maximal ideal is not
 `m.map (algebraMap R (AdicCompletion m R))`, it is not a complete local ring, and it is
 not `m`-adically complete as an `R`-module. -/
-@[stacks 05JC]
-#check (AdicCompletion.Counterexample.exists_local_not_completeLocalRing :
-    ∃ (R : Type u) (_ : CommRing R) (_ : IsLocalRing R) (m : Ideal R)
-      (_ : m.IsMaximal) (_ : IsLocalRing (AdicCompletion m R)),
-      maximalIdeal (AdicCompletion m R) ≠
-          m.map (algebraMap R (AdicCompletion m R)) ∧
-        ¬ IsCompleteLocalRing (AdicCompletion m R) ∧
-        ¬ IsAdicComplete m (AdicCompletion m R))
+

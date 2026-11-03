@@ -25,8 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Syntomic
 
-/-- The local fibre dimension of a syntomic morphism is locally constant on its source. -/
-theorem isLocallyConstant_fiberDimensionAt {X S : Scheme.{u}} {f : X ⟶ S}
-    (hf : Syntomic f) : IsLocallyConstant (fun x : X ↦ f.fiberDimensionAt x) := sorry
-
 end AlgebraicGeometry.Syntomic

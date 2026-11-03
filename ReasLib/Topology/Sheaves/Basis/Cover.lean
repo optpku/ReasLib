@@ -27,10 +27,6 @@ universe u v w
 
 variable {X : Type u} [TopologicalSpace X]
 
-/-- The inclusion of basis opens is cover-dense when `B` is a topological basis. -/
-theorem basisOpenInclusion_isCoverDense {B : Set (Opens X)} (hB : Opens.IsBasis B) :
-    (basisOpenInclusion B).IsCoverDense (Opens.grothendieckTopology X) := sorry
-
 /-- The Grothendieck topology on basis opens induced by the topology on all opens. -/
 noncomputable abbrev basisGrothendieckTopology (B : Set (Opens X)) :
     GrothendieckTopology (BasisOpen B) :=
@@ -110,48 +106,6 @@ abbrev actualIntersectionRight
     (i j : 𝒰.ι) :
     actualIntersection 𝒰 h_inter i j ⟶ 𝒰.obj j :=
   ⟨homOfLE inf_le_right⟩
-
-/-- Compatibility of a family on a basis cover is equivalent to compatibility on the actual
-pairwise intersections, when those intersections belong to the basis. -/
-theorem isCompatible_iff_actualIntersections
-    (𝒰 : BasisCover B U)
-    (h_inter : ∀ i j : 𝒰.ι, ((𝒰.obj i).obj ⊓ (𝒰.obj j).obj) ∈ B)
-    (F : (BasisOpen B)ᵒᵖ ⥤ Type v)
-    (s : Presheaf.FamilyOfElementsOnObjects F 𝒰.obj) :
-    s.IsCompatible ↔
-      ∀ i j : 𝒰.ι,
-        F.map ((actualIntersectionLeft 𝒰 h_inter i j).op) (s i) =
-          F.map ((actualIntersectionRight 𝒰 h_inter i j).op) (s j) := sorry
-
-/-- The singleton family consisting of the actual pairwise intersection covers that
-intersection. -/
-theorem singletonActualIntersectionCover_iUnion_eq
-    (𝒰 : BasisCover B U)
-    (h_inter : ∀ i j : 𝒰.ι, ((𝒰.obj i).obj ⊓ (𝒰.obj j).obj) ∈ B)
-    (i j : 𝒰.ι) :
-    ((((𝒰.obj i).obj ⊓ (𝒰.obj j).obj : Opens X) : Set X)) =
-      ⋃ _ : PUnit, ((actualIntersection 𝒰 h_inter i j).obj : Set X) := sorry
-
-/-- A basis-intersection cover obtained by using each actual pairwise intersection as a singleton
-cover. -/
-def singletonActualIntersectionCover
-    (𝒰 : BasisCover B U)
-    (h_inter : ∀ i j : 𝒰.ι, ((𝒰.obj i).obj ⊓ (𝒰.obj j).obj) ∈ B) :
-    BasisIntersectionCover B 𝒰 where
-  κ _ _ := PUnit
-  obj i j _ := actualIntersection 𝒰 h_inter i j
-  left i j _ := actualIntersectionLeft 𝒰 h_inter i j
-  right i j _ := actualIntersectionRight 𝒰 h_inter i j
-  iUnion_eq i j := singletonActualIntersectionCover_iUnion_eq 𝒰 h_inter i j
-
-/-- For singleton actual-intersection covers, the basis-cover sheaf condition is equivalent to
-existence and uniqueness of an amalgamation for every compatible family. -/
-theorem hasSheafCondition_iff_uniqueGluing_actualIntersections
-    (𝒰 : BasisCover B U)
-    (h_inter : ∀ i j : 𝒰.ι, ((𝒰.obj i).obj ⊓ (𝒰.obj j).obj) ∈ B)
-    (F : (BasisOpen B)ᵒᵖ ⥤ Type v) :
-    𝒰.HasSheafCondition F (singletonActualIntersectionCover 𝒰 h_inter) ↔
-      𝒰.HasUniqueGluing F := sorry
 
 end BasisCover
 

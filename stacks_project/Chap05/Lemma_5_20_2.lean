@@ -21,9 +21,6 @@ Dimension-function catenarity and codimension APIs are owned by
 -/
 
 /- Lemma 5.20.2 (1): a sober space with a dimension function is catenary. -/
-@[stacks 02IA "catenarity from a dimension function"]
-#check @IsDimensionFunction.catenarySpace
 
 /- Lemma 5.20.2 (2): for `x ⤳ y`, `δ x - δ y` is the codimension of the point closures. -/
-@[stacks 02IA "codimension formula for specialized point closures"]
-#check @IsDimensionFunction.sub_eq_codimBetween_pointClosure
+

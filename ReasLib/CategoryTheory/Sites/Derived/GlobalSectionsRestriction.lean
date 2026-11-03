@@ -63,47 +63,4 @@ variable [HasLimitsOfShape Dᵒᵖ AddCommGrpCat.{w}]
 variable [IsGrothendieckAbelian (Sheaf J AddCommGrpCat.{w})]
 variable [IsGrothendieckAbelian (Sheaf K AddCommGrpCat.{w})]
 
-/-- The cochain-level restriction comparison followed by the canonical derived
-global-sections unit and the exact inverse-image localization isomorphism. -/
-def derivedGlobalSectionsRestrictionUnit :
-    Functor.RightDerived.Cochain.toDerived (Γ K AddCommGrpCat.{w}) ⟶
-      DerivedCategory.Q ⋙ siteAbelianInverseImageDerived J K f ⋙
-        siteAbelianGlobalSectionsDerived J :=
-  Functor.whiskerRight
-      (NatTrans.mapHomologicalComplex (globalSectionsPushforwardNat f J K)
-        (ComplexShape.up ℤ)) DerivedCategory.Q ≫
-    (Functor.isoWhiskerRight
-      (Functor.mapHomologicalComplexCompIso
-        (Iso.refl (f.sheafPushforwardContinuous AddCommGrpCat.{w} J K ⋙
-          Γ J AddCommGrpCat.{w})) (ComplexShape.up ℤ)).symm
-      DerivedCategory.Q).hom ≫
-    (Functor.associator _ _ _).hom ≫
-    Functor.whiskerLeft
-      ((siteAbelianInverseImageExact J K f).obj.mapHomologicalComplex (ComplexShape.up ℤ))
-      (Functor.RightDerived.Cochain.unit (Γ J AddCommGrpCat.{w})) ≫
-    (Functor.associator _ _ _).inv ≫
-    Functor.whiskerRight
-      (siteAbelianInverseImageExact J K f).obj.mapDerivedCategoryFactors.inv
-      (siteAbelianGlobalSectionsDerived J) ≫
-    (Functor.associator _ _ _).hom
-
-/-- Canonical restriction of derived global sections to the inverse image along
-a continuous and cocontinuous functor of sites. -/
-def derivedGlobalSectionsRestriction :
-    siteAbelianGlobalSectionsDerived K ⟶
-      siteAbelianInverseImageDerived J K f ⋙ siteAbelianGlobalSectionsDerived J :=
-  (siteAbelianGlobalSectionsDerived K).rightDerivedDesc
-    (Functor.RightDerived.Cochain.unit (Γ K AddCommGrpCat.{w}))
-    (HomologicalComplex.quasiIso (Sheaf K AddCommGrpCat.{w}) (ComplexShape.up ℤ))
-    (siteAbelianInverseImageDerived J K f ⋙ siteAbelianGlobalSectionsDerived J)
-    (derivedGlobalSectionsRestrictionUnit f J K)
-
-/-- Restriction of derived global sections factors the underived restriction
-through the canonical right-derived comparison units. -/
-theorem derivedGlobalSectionsRestriction_fac :
-    Functor.RightDerived.Cochain.unit (Γ K AddCommGrpCat.{w}) ≫
-      Functor.whiskerLeft DerivedCategory.Q (derivedGlobalSectionsRestriction f J K) =
-        derivedGlobalSectionsRestrictionUnit f J K := by
-  apply Functor.rightDerived_fac
-
 end CategoryTheory.Sheaf

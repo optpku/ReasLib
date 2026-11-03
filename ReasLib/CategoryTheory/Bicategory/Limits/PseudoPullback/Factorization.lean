@@ -41,40 +41,6 @@ def factorRight (sq : Bicategory.PseudoPullbackCone z (f ≫ g)) :
   snd := sq.snd ≫ f
   iso := sq.iso ≪≫ (α_ sq.snd f g).symm
 
-/-- Factoring the right edge of a pseudopullback cone leaves its apex unchanged. -/
-@[simp]
-theorem factorRight.pt (sq : Bicategory.PseudoPullbackCone z (f ≫ g)) :
-    (factorRight sq).pt = sq.pt := sorry
-
-/-- Factoring the right edge of a pseudopullback cone leaves its first projection unchanged. -/
-@[simp]
-theorem factorRight.fst (sq : Bicategory.PseudoPullbackCone z (f ≫ g)) :
-    (factorRight sq).fst = sq.fst := sorry
-
-/-- Factoring the right edge of a pseudopullback cone composes its second projection with the
-first factor. -/
-@[simp]
-theorem factorRight.snd (sq : Bicategory.PseudoPullbackCone z (f ≫ g)) :
-    (factorRight sq).snd = sq.snd ≫ f := sorry
-
-/-- The comparison of a right-factorized pseudopullback cone is the original comparison
-followed by the inverse associator. -/
-@[simp]
-theorem factorRight.iso (sq : Bicategory.PseudoPullbackCone z (f ≫ g)) :
-    (factorRight sq).iso = sq.iso ≪≫ (α_ sq.snd f g).symm := sorry
-
-/-- The forward comparison cell of a right-factorized pseudopullback cone is the original
-forward cell followed by the inverse associator cell. -/
-@[simp]
-theorem factorRight.iso.hom (sq : Bicategory.PseudoPullbackCone z (f ≫ g)) :
-    (factorRight sq).iso.hom = sq.iso.hom ≫ (α_ sq.snd f g).inv := sorry
-
-/-- The inverse comparison cell of a right-factorized pseudopullback cone is the associator
-cell followed by the original inverse comparison cell. -/
-@[simp]
-theorem factorRight.iso.inv (sq : Bicategory.PseudoPullbackCone z (f ≫ g)) :
-    (factorRight sq).iso.inv = (α_ sq.snd f g).hom ≫ sq.iso.inv := sorry
-
 end Bicategory.PseudoPullbackCone
 
 end CategoryTheory

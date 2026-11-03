@@ -42,27 +42,4 @@ noncomputable def traceNatural {M : Type v} [AddCommGroup M] [Module R M]
     ((LinearMap.lcomp ℤ (Fin h.choose → R) pi).toAddMonoidHom.comp
       (LinearMap.compRight ℤ iota).toAddMonoidHom)
 
-/-- The finite-projective trace equals the free-module trace of `iota ∘ₗ f ∘ₗ pi`
-for any splitting `pi ∘ₗ iota = LinearMap.id`. -/
-theorem traceNatural_eq_split {M : Type v} [AddCommGroup M] [Module R M]
-    [Module.Finite R M] [Module.Projective R M] {n : ℕ}
-    (pi : (Fin n → R) →ₗ[R] M) (iota : M →ₗ[R] Fin n → R)
-    (h_split : pi ∘ₗ iota = LinearMap.id) (f : Module.End R M) :
-    traceNatural f = _root_.LinearMap.traceNatural (iota ∘ₗ f ∘ₗ pi) := sorry
-
-/-- On a standard finite free left module, the finite-projective trace agrees with
-`LinearMap.traceNatural`. -/
-theorem traceNatural_free {n : Type v} [Fintype n] [DecidableEq n]
-    [Module.Finite R (n → R)] [Module.Projective R (n → R)]
-    (f : Module.End R (n → R)) :
-    traceNatural f = _root_.LinearMap.traceNatural f := sorry
-
-/-- Cyclicity of the finite-projective trace: `Tr(a ∘ₗ b) = Tr(b ∘ₗ a)` in `R♮`. -/
-theorem traceNatural_comp_comm {M : Type v} {N : Type w}
-    [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
-    [Module.Finite R M] [Module.Projective R M]
-    [Module.Finite R N] [Module.Projective R N]
-    (a : M →ₗ[R] N) (b : N →ₗ[R] M) :
-    traceNatural (a ∘ₗ b) = traceNatural (b ∘ₗ a) := sorry
-
 end LinearMap.FiniteProjective

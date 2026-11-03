@@ -59,24 +59,6 @@ def y (k : Type u) [CommRing k] (i : ℕ+) : Target k :=
 
 namespace Target
 
-/-- The quotient map from `Source k` to `Target k` is finitely presented. -/
-@[stacks 07CB "finite presentation of the target quotient"]
-instance instFinitePresentation (k : Type u) [CommRing k] :
-    FinitePresentation (Source k) (Target k) := sorry
-
 end Target
-
-/-- Example 16.2.6 (1): the smooth locus of `Source k → Target k` is the union of the basic
-opens `D(yᵢ)`. -/
-@[stacks 07CB]
-theorem smoothLocus_eq_iUnion_basicOpen (k : Type u) [CommRing k] :
-    smoothLocus (Source k) (Target k) =
-      ⋃ i : ℕ+, (PrimeSpectrum.basicOpen (y k i) : Set (PrimeSpectrum (Target k))) := sorry
-
-/-- Example 16.2.6 (2): over a nontrivial coefficient ring, this smooth locus is not
-quasi-compact. -/
-@[stacks 07CB]
-theorem smoothLocus_not_isCompact (k : Type u) [CommRing k] [Nontrivial k] :
-    ¬ IsCompact (smoothLocus (Source k) (Target k)) := sorry
 
 end Algebra.SmoothCounterexample

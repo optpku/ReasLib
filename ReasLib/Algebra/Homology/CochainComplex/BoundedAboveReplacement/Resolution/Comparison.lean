@@ -41,15 +41,6 @@ abbrev toBoundedQuasiIso (R : QuasiIsoFrom P a K) :
 
 namespace Epi
 
-/-- Expose a canonical epimorphic fixed-upper-bound left resolution as the source-facing
-termwise-epimorphic bounded quasi-isomorphism predicate. -/
-@[stacks 05T7 "canonical epimorphic upper resolution as source predicate"]
-abbrev toBoundedQuasiIso [HasPushouts A] (R : QuasiIsoFrom.Epi P a K) :
-    CochainComplex.Minus.TermsIn.Bounded.QuasiIso.Epi
-      P a K R.complex R.comparison where
-  toQuasiIso := R.toQuasiIsoFrom.toBoundedQuasiIso
-  term_epi := R.comparison_epi_f
-
 end Epi
 
 end CochainComplex.StrictlyLE.TermsIn.QuasiIsoFrom
@@ -68,28 +59,6 @@ def toResolution (h : Bounded.QuasiIso P a K Q α) :
     CochainComplex.StrictlyLE.TermsIn.QuasiIsoFrom P a K :=
   CochainComplex.StrictlyLE.TermsIn.QuasiIsoFrom.mk h.toStrictlyLE α h.quasiIso
 
-/-- The canonical resolution associated to source-facing data retains its bundled fixed-bound
-model. -/
-@[simp]
-theorem toResolution_model (h : Bounded.QuasiIso P a K Q α) :
-    h.toResolution.model = h.toStrictlyLE := sorry
-
-/-- The canonical resolution associated to source-facing data retains its source complex. -/
-@[simp]
-theorem toResolution_complex (h : Bounded.QuasiIso P a K Q α) :
-    h.toResolution.complex = Q := sorry
-
-/-- The canonical resolution associated to source-facing data retains its comparison. -/
-@[simp]
-theorem toResolution_comparison (h : Bounded.QuasiIso P a K Q α) :
-    h.toResolution.comparison = α := sorry
-
-/-- Converting source-facing bounded quasi-isomorphism data to a resolution and back recovers
-the original predicate. -/
-@[simp]
-theorem toResolution_toBoundedQuasiIso (h : Bounded.QuasiIso P a K Q α) :
-    h.toResolution.toBoundedQuasiIso = h := sorry
-
 end Bounded.QuasiIso
 
 namespace Bounded.QuasiIso.Epi
@@ -103,43 +72,9 @@ def toResolution (h : Bounded.QuasiIso.Epi P a K Q α) :
     h.toStrictlyLE α h.quasiIso
       (HomologicalComplex.epi_of_epi_f α h.term_epi)
 
-/-- The canonical epimorphic resolution retains its bundled fixed-bound model. -/
-@[simp]
-theorem toResolution_model (h : Bounded.QuasiIso.Epi P a K Q α) :
-    h.toResolution.model = h.toStrictlyLE := sorry
-
-/-- The canonical epimorphic resolution retains the source complex. -/
-@[simp]
-theorem toResolution_complex (h : Bounded.QuasiIso.Epi P a K Q α) :
-    h.toResolution.complex = Q := sorry
-
-/-- The canonical epimorphic resolution retains the comparison. -/
-@[simp]
-theorem toResolution_comparison (h : Bounded.QuasiIso.Epi P a K Q α) :
-    h.toResolution.comparison = α := sorry
-
-/-- Converting source-facing epimorphic replacement data to a resolution and back recovers the
-original predicate. -/
-@[simp]
-theorem toResolution_toBoundedQuasiIso [HasPushouts A]
-    (h : Bounded.QuasiIso.Epi P a K Q α) :
-    h.toResolution.toBoundedQuasiIso = h := sorry
-
 end Bounded.QuasiIso.Epi
 
 namespace Resolution
-
-/-- Canonical fixed-upper-bound left resolutions are equivalent to the source-facing bounded
-quasi-isomorphism data. -/
-theorem nonempty_iff :
-    Nonempty (CochainComplex.StrictlyLE.TermsIn.QuasiIsoFrom P a K) ↔
-      ∃ (Q : CochainComplex A ℤ) (α : Q ⟶ K), Bounded.QuasiIso P a K Q α := sorry
-
-/-- With pushouts, canonical epimorphic fixed-upper-bound left resolutions are equivalent to
-the source-facing termwise-epimorphic data. -/
-theorem nonempty_epi_iff [HasPushouts A] :
-    Nonempty (CochainComplex.StrictlyLE.TermsIn.QuasiIsoFrom.Epi P a K) ↔
-      ∃ (Q : CochainComplex A ℤ) (α : Q ⟶ K), Bounded.QuasiIso.Epi P a K Q α := sorry
 
 end Resolution
 
@@ -150,22 +85,9 @@ namespace CochainComplex.StrictlyLE.TermsIn.QuasiIsoFrom
 variable {A : Type u} [Category.{v} A] [HasZeroMorphisms A] [CategoryWithHomology A]
 variable {P : ObjectProperty A} {a : ℤ} {K : CochainComplex A ℤ}
 
-/-- Converting a fixed-bound left resolution to source-facing data and back recovers the
-original resolution. -/
-@[simp]
-theorem toBoundedQuasiIso_toResolution (R : QuasiIsoFrom P a K) :
-    R.toBoundedQuasiIso.toResolution = R := sorry
-
 namespace Epi
-
-/-- Converting an epimorphic fixed-bound left resolution to source-facing data and back
-recovers the original resolution. -/
-@[simp]
-theorem toBoundedQuasiIso_toResolution [HasPushouts A] (R : QuasiIsoFrom.Epi P a K) :
-    R.toBoundedQuasiIso.toResolution = R := sorry
 
 end Epi
 
 end CochainComplex.StrictlyLE.TermsIn.QuasiIsoFrom
-
 

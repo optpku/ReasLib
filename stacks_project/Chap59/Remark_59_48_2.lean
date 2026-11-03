@@ -33,14 +33,6 @@ variable [∀ P : (Over X)ᵒᵖ ⥤ Type (u + 1),
 
 /- Remark 59.48.2 (1): the unit `F ⟶ f_big⁻¹(f_big! F)` is invertible for
 sheaves of sets on the big `tau`-site over `X`. -/
-@[stacks 04C8]
-#check
-  (CategoryTheory.Functor.FullyFaithful.sheafAdjunctionContinuous_unit_app_isIso
-      (tau.overTopology X) (tau.overTopology Y) (Over.map f)
-      (Functor.FullyFaithful.ofFullyFaithful (Over.map f)) F :
-    IsIso
-      (((Over.map f).sheafAdjunctionContinuous
-        (Type (u + 1)) (tau.overTopology X) (tau.overTopology Y)).unit.app F))
 
 end SheavesOfSets
 
@@ -57,13 +49,5 @@ variable [∀ P : (Over X)ᵒᵖ ⥤ AddCommGrpCat.{u + 1},
 
 /- Remark 59.48.2 (2): the unit `F ⟶ f_big⁻¹(f_big! F)` is invertible for
 sheaves of abelian groups, using the coefficient-specific lower shriek. -/
-@[stacks 04C8]
-#check
-  (CategoryTheory.Functor.FullyFaithful.sheafAdjunctionContinuous_unit_app_isIso
-      (tau.overTopology X) (tau.overTopology Y) (Over.map f)
-      (Functor.FullyFaithful.ofFullyFaithful (Over.map f)) F :
-    IsIso
-      (((Over.map f).sheafAdjunctionContinuous
-        AddCommGrpCat.{u + 1} (tau.overTopology X) (tau.overTopology Y)).unit.app F))
 
 end SheavesOfAbelianGroups

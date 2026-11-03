@@ -30,24 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace
 
-/-- Degree-`p` module cohomology on the whole ringed space, functorial in the module sheaf. -/
-@[stacks 0EHA "module-valued global cohomology functor"]
-noncomputable abbrev moduleCohomologyFunctor
-    (X : RingedSpace.{u}) (p : ℕ) :
-    X.Modules ⥤ ModuleCat.{u} (globalSectionsRing X) :=
-  moduleCohomologyAtOpenFunctor X (⊤ : Opens X.carrier) p
-
-/-- Degreewise global module cohomology is linear over the global-sections ring. -/
-@[stacks 0EHA "linearity of module cohomology"]
-noncomputable instance moduleCohomologyFunctor_linear
-    (X : RingedSpace.{u}) (p : ℕ) :
-    Functor.Linear (globalSectionsRing X) (moduleCohomologyFunctor X p) := sorry
-
-/-- The module-valued degree-`p` cohomology tower of a sequential system of module sheaves. -/
-@[stacks 0EHA "module-valued cohomology inverse system on a ringed space"]
-noncomputable abbrev moduleCohomologyTower
-    {X : RingedSpace.{u}} (F : SequentialInverseSystem X.Modules) (p : ℕ) :
-    SequentialInverseSystem (ModuleCat.{u} (globalSectionsRing X)) :=
-  F ⋙ moduleCohomologyFunctor X p
-
 end AlgebraicGeometry.RingedSpace

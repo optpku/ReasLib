@@ -22,7 +22,3 @@ Zorn-style stage-under-a-base wrapper from the reusable surface.
 open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
-@[stacks 00YP "per-stage saturation"] #check @OrderedRefinement.Saturation.Advance
-#check @OrderedRefinement.Saturation.Advance.ofExists
-#check @OrderedRefinement.Saturation.Advance.ofExists.realizes
-#check @OrderedRefinement.Saturation.Advance.toExists

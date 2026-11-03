@@ -42,11 +42,6 @@ variable [K.IsSite] [(J (op ⦋0⦌)).IsSite]
 variable [HasSheafify (J (op ⦋0⦌)).toGrothendieck (Type w)]
 variable [∀ P : (F.obj (op ⦋0⦌))ᵒᵖ ⥤ Type w, u0.op.HasPointwiseRightKanExtension P]
 
-/-- The morphism of topoi `a0 : Sh(F.obj (op ⦋0⦌)) ⟶ Sh(D)` presented by `u0`. -/
-noncomputable def IsAugmentation.toposMap :
-    MorphismOfTopoiIn K.toGrothendieck (J (op ⦋0⦌)).toGrothendieck :=
-  u0.morphismOfTopoiInOfCocontinuous (J (op ⦋0⦌)).toGrothendieck K.toGrothendieck
-
 end
 
 end CategoryTheory.Grothendieck

@@ -218,14 +218,6 @@ variable {N : Type w} [AddCommGroup N] [Module R N] [Module.Flat R N]
 
 open IsLocalRing
 
-/-- Over a commutative local ring, a linear map from a projective module to a flat module is
-universally injective if its reduction modulo the maximal ideal is injective. -/
-@[stacks 05FQ]
-theorem universallyInjective_of_projective_of_injective_mod_maximalIdeal
-    (f : M →ₗ[R] N)
-    (hbar : Function.Injective (f.quotientMapByIdeal (maximalIdeal R))) :
-    UniversallyInjective.{u, v, w, z} f := sorry
-
 end
 
 end LinearMap

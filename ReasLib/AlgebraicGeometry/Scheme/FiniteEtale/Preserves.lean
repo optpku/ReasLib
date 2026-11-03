@@ -28,20 +28,4 @@ abbrev toOver (X : Scheme.{u}) : FiniteEtale X ⥤ CategoryTheory.Over X :=
 abbrev toScheme (X : Scheme.{u}) : FiniteEtale X ⥤ Scheme :=
   toOver X ⋙ CategoryTheory.Over.forget X
 
-/-- The functor `toScheme X` preserves finite colimits. -/
-instance toScheme_preservesFiniteColimits (X : Scheme.{u}) :
-    PreservesFiniteColimits (toScheme X) := sorry
-
-/-- The functor `toOver X` preserves finite colimits. -/
-instance toOver_preservesFiniteColimits (X : Scheme.{u}) :
-    PreservesFiniteColimits (toOver X) := sorry
-
-/-- The functor `toOver X` preserves finite limits. -/
-instance toOver_preservesFiniteLimits (X : Scheme.{u}) :
-    PreservesFiniteLimits (toOver X) := sorry
-
-/-- The functor `toScheme X` preserves finite connected limits. -/
-instance toScheme_preservesFiniteConnectedLimits (X : Scheme.{u}) :
-    PreservesFiniteConnectedLimits (toScheme X) := sorry
-
 end AlgebraicGeometry.Scheme.FiniteEtale

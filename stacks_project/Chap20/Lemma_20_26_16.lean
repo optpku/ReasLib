@@ -22,18 +22,8 @@ universe u
 namespace AlgebraicGeometry.RingedSpace
 
 variable {X : RingedSpace.{u}}
-variable [ModuleDerived.Tensor.Has X]
+
 variable (F : Modules X)
-
-@[stacks 08BQ "flatness detected by first Tor"]
-#check @ModuleDerived.Tor.isFlat_iff_isZero_tor_one
-
-#check
-  (ModuleDerived.Tor.isFlat_iff_isZero_tor_one F :
-    F.IsFlat ↔ ∀ G : Modules X, IsZero (Tor[1](F, G)))
-
-#check @ModuleDerived.Tor.isZero_tor_one_of_isFlat
-#check @ModuleDerived.Tor.isFlat_of_isZero_tor_one
 
 end AlgebraicGeometry.RingedSpace
 

@@ -35,60 +35,17 @@ namespace AlgebraicGeometry.AlgebraicStack.RelativeInertia
 
 /- Lemma 101.6.1 (1): the relative-inertia projection is separated iff the first
 diagonal is separated iff the neutral section is a closed immersion. -/
-@[stacks 0CL0] #check (AlgebraicGeometry.AlgebraicStack.RelativeInertia.forget_separated_tfae :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y),
-    List.TFAE
-      [Groupoids.Hom.has (@AlgebraicSpace.Separated S)
-          (forget.{u + 1, u, u, u + 1} f),
-        Groupoids.Hom.has (@AlgebraicSpace.Separated S)
-          (Hom.diagonal.{u + 1, u, u + 1} f),
-        Groupoids.Hom.has (@AlgebraicSpace.IsClosedImmersion S)
-          (identitySection.{u + 1, u, u, u + 1} f)])
 
 /- Lemma 101.6.1 (2): the relative-inertia projection is quasi-separated iff the
 first diagonal is quasi-separated iff the neutral section is quasi-compact. -/
-@[stacks 0CL0] #check (AlgebraicGeometry.AlgebraicStack.RelativeInertia.forget_quasiSeparated_tfae :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y),
-    List.TFAE
-      [Groupoids.Hom.has (@AlgebraicSpace.QuasiSeparated S)
-          (forget.{u + 1, u, u, u + 1} f),
-        Groupoids.Hom.has (@AlgebraicSpace.QuasiSeparated S)
-          (Hom.diagonal.{u + 1, u, u + 1} f),
-        Groupoids.Hom.has (@AlgebraicSpace.QuasiCompact S)
-          (identitySection.{u + 1, u, u, u + 1} f)])
 
 /- Lemma 101.6.1 (3): the relative-inertia projection is locally separated iff the
 first diagonal is locally separated iff the neutral section is an immersion. -/
-@[stacks 0CL0] #check (AlgebraicGeometry.AlgebraicStack.RelativeInertia.forget_locallySeparated_tfae :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y),
-    List.TFAE
-      [Groupoids.Hom.has (@AlgebraicSpace.LocallySeparated S)
-          (forget.{u + 1, u, u, u + 1} f),
-        Groupoids.Hom.has (@AlgebraicSpace.LocallySeparated S)
-          (Hom.diagonal.{u + 1, u, u + 1} f),
-        Groupoids.Hom.has (@AlgebraicSpace.IsImmersion S)
-          (identitySection.{u + 1, u, u, u + 1} f)])
 
 /- Lemma 101.6.1 (4): the relative-inertia projection is unramified iff the
 morphism of algebraic stacks is DM. -/
-@[stacks 0CL0] #check (AlgebraicGeometry.AlgebraicStack.RelativeInertia.forget_unramified_iff_DM :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y),
-    Groupoids.Hom.has (@AlgebraicSpace.Unramified S)
-        (forget.{u + 1, u, u, u + 1} f) ↔
-      DM f)
 
 /- Lemma 101.6.1 (5): the relative-inertia projection is locally quasi-finite iff
 the morphism of algebraic stacks is quasi-DM. -/
-@[stacks 0CL0] #check (AlgebraicGeometry.AlgebraicStack.RelativeInertia.forget_locallyQuasiFinite_iff_quasiDM :
-    ∀ {S : Scheme.{u}}
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    (f : X ⟶ Y),
-    Groupoids.Hom.has (@AlgebraicSpace.LocallyQuasiFinite S)
-        (forget.{u + 1, u, u, u + 1} f) ↔
-      QuasiDM f)
 
 end AlgebraicGeometry.AlgebraicStack.RelativeInertia

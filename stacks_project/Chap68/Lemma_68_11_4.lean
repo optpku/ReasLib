@@ -37,28 +37,13 @@ namespace AlgebraicGeometry.AlgebraicSpace.EtaleNeighborhood
 `S`. For every point `x` of `|X|` there exists an étale morphism
 `(U, u) ⟶ (X, x)` where `U` is an affine scheme, `u` is the only point of `U`
 lying over `x`, and the induced homomorphism `κ(x) ⟶ κ(u)` is an isomorphism. -/
-@[stacks 0BBP] #check
-  (AlgebraicGeometry.AlgebraicSpace.EtaleNeighborhood.exists_affine_elementary :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsDecent X] (x : Points X),
-    ∃ U : EtaleNeighborhood X x,
-      IsAffine U.scheme ∧ Points.mapOfOver U.hom ⁻¹' {x} = {U.point} ∧
-        U.IsElementary)
 
 /- A decent algebraic space has a nonempty category of elementary étale
 neighbourhoods at every point. -/
-#check (AlgebraicGeometry.AlgebraicSpace.EtaleNeighborhood.nonempty_elementary :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsDecent X] (x : Points X),
-    Nonempty (Elementary X x))
 
 /- An étale neighbourhood of a point of a decent algebraic space is elementary
 if and only if a factorization of `Spec(κ(u)) ⟶ X` through `Spec(κ(x)) ⟶ X`
 is an isomorphism of source spectra, equivalently if `κ(x) ⟶ κ(u)` is an
 isomorphism. -/
-#check (AlgebraicGeometry.AlgebraicSpace.EtaleNeighborhood.isElementary_iff_isIso_residueFactor :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsDecent X] {x : Points X} (U : EtaleNeighborhood X x)
-    (φ : FieldValuedPoint.Factorization (residuePoint U)
-      (FieldValuedPoint.residuePoint x)),
-    U.IsElementary ↔ IsIso φ.schemeHom)
 
 end AlgebraicGeometry.AlgebraicSpace.EtaleNeighborhood

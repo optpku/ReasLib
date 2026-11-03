@@ -24,8 +24,4 @@ namespace AlgebraicGeometry.Scheme.Hom.Section
 
 variable {X S : Scheme.{u}} {f : X ⟶ S} {σ : S ⟶ X}
 
-/-- A section of a smooth morphism of schemes is a regular immersion. -/
-theorem isRegularImmersion [Smooth f] (fac : σ ≫ f = 𝟙 S) :
-    IsRegularImmersion σ := sorry
-
 end AlgebraicGeometry.Scheme.Hom.Section

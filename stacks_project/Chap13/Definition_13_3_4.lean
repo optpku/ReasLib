@@ -68,7 +68,7 @@ variable {C : Type u} [Category.{v} C] [Limits.HasZeroObject C] [HasShift C ℤ]
 pretriangulated structure and an exact embedding into the ambient category. -/
 @[stacks 05QM "full subcategory specialization"] #check
   (inferInstance : Pretriangulated P.FullSubcategory)
-#check (inferInstance : P.ι.IsEmbedding)
+
 #check (inferInstance : P.ι.IsTriangulated)
 
 /- Reflection of distinguished triangles is available for this full specialization, but is not

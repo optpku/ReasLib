@@ -29,8 +29,4 @@ namespace CategoryTheory.MonoidalCategory
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasZeroObject C]
 variable [MonoidalCategory C] [MonoidalPreadditive C]
 
-/-- The zero object of an abelian monoidal category is flat. -/
-@[stacks 03ER "zero object", instance]
-theorem zero_isFlat : IsFlat (0 : C) := sorry
-
 end CategoryTheory.MonoidalCategory

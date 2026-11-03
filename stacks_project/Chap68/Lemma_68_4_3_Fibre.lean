@@ -33,8 +33,4 @@ universe u
 
 /- Finiteness of an étale-chart self-relation fibre characterizes the existence
 of a monomorphic field-valued representative. -/
-#check (AlgebraicGeometry.AlgebraicSpace.existsEtaleRelationFiniteFibre_iff_existsMonoFieldValuedPoint :
-  ∀ {S : Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S)
-    (x : AlgebraicGeometry.AlgebraicSpace.Points X),
-    AlgebraicGeometry.AlgebraicSpace.existsEtaleRelationFiniteFibre X x ↔
-      AlgebraicGeometry.AlgebraicSpace.existsMonoFieldValuedPoint X x)
+

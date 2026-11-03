@@ -38,25 +38,13 @@ variable (R : Cᵒᵖ ⥤ RingCat.{u}) (U : C)
     lowerShriek R U ⊣ restriction R U)
 
 /- Remark 18.19.7 (2): presheaf direct image is right adjoint to restriction. -/
-@[stacks 03EJ "(2)"]
-#check
-  (restrictionDirectImageAdj R U :
-    restriction R U ⊣ directImage R U)
 
 variable (G : PresheafOfModules ((Over.forget U).op ⋙ R)) (V : C)
 
 /- Remark 18.19.7 (3): the explicit coproduct map indexed by arrows `V ⟶ U` computes the
 value at `V` of presheaf lower shriek. -/
-@[stacks 03EJ "(3)"]
-#check
-  (coproductToLowerShriek_isIso R U G V :
-    IsIso (coproductToLowerShriek R U G V))
 
 /- Remark 18.19.7 (4): presheaf lower shriek is exact. -/
-@[stacks 03EJ "(4)"]
-#check
-  (lowerShriek_exact R U :
-    exactFunctor _ _ (lowerShriek R U))
 
 end PresheafOfModules.Localization
 

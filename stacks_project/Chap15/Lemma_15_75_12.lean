@@ -22,5 +22,3 @@ explicit, and uses the derived `derivedExtensionOfScalars` object for each `Loca
 
 open CategoryTheory
 
-@[stacks 066Y "Lemma 15.75.12"]
-#check @DerivedCategory.IsPerfect.of_localizationAway_unitIdeal

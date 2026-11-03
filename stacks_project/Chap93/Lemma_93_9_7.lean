@@ -25,5 +25,4 @@ variable (Λ k P : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebr
 
 /- Lemma 93.9.7: Global sections give the natural equivalence between deformations
 of `Spec(P)` and flat algebra deformations of `P`, over the same Artinian local base. -/
-@[stacks 0DYX] #check (FlatSchemeCat.instIsEquivalence_globalSectionsBasedFunctor Λ k P :
-  CategoryTheory.BasedFunctor.IsEquivalence (FlatSchemeCat.globalSectionsBasedFunctor Λ k P))
+

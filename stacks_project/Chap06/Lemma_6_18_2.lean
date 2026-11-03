@@ -28,8 +28,6 @@ variable (ℱ : PAb(X)) (𝒢 : Ab(X))
 /- Lemma 6.18.2 (1): the set-valued sheafification of an abelian presheaf has a unique
 compatible abelian-group structure for which the sheafification map is a morphism of abelian
 presheaves, and the resulting abelian presheaf is a sheaf. -/
-@[stacks 0085 "unique abelian sheaf structure on the fixed set-valued sheafification"]
-#check CategoryTheory.GrothendieckTopology.existsUniqueCompatibleAddCommGroupStructure_sheafify J ℱ
 
 /- Lemma 6.18.2 (2): sheafification of abelian presheaves is left adjoint to the inclusion of
 abelian sheaves into abelian presheaves. -/

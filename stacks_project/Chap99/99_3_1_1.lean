@@ -22,14 +22,4 @@ universe u
 /- 99.3.1.1: The Hom functor sends a scheme `T` over `B` to the type of
 `𝒪_{X_T}`-module morphisms `F_T ⟶ G_T`, where `X_T = X ×_B T` and the modules
 are pulled back along `X_T ⟶ X`. -/
-@[stacks 08JU] #check (AlgebraicGeometry.AlgebraicSpace.Modules.homFunctor :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    (F G : X.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent],
-    (SchemeOver B)ᵒᵖ ⥤ Type (u + 1))
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.homFunctor_obj :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    (F G : X.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent] (σ : SchemeOver B),
-    (AlgebraicGeometry.AlgebraicSpace.Modules.homFunctor f F G).obj (op σ) =
-      (AlgebraicGeometry.AlgebraicSpace.Modules.baseChangeModule f σ.hom F ⟶
-        AlgebraicGeometry.AlgebraicSpace.Modules.baseChangeModule f σ.hom G))

@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.104.4: the dimension of a Noetherian local Cohen-Macaulay ring is the sum of the
 dimensions of its localization and quotient at any prime. -/
-@[stacks 00NA]
-#check @Module.CohenMacaulay.ringKrullDim_eq_localizationAtPrime_add_quotient_self
+

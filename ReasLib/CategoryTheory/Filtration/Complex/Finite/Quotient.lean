@@ -36,17 +36,6 @@ noncomputable abbrev functor (p : ℤ) :
 
 namespace functor
 
-/-- The finite filtered quotient functor sends an object to its filtration quotient. -/
-@[simp]
-theorem obj (p : ℤ) (X : FilteredObject.Finite.category C) :
-    (functor C p).obj X = X.obj.quotient p := sorry
-
-/-- The finite filtered quotient functor sends a morphism to its induced quotient map. -/
-@[simp]
-theorem map (p : ℤ) {X Y : FilteredObject.Finite.category C} (f : X ⟶ Y) :
-    (functor C p).map f =
-      ((FilteredObject.Finite.inclusion C).map f).quotientMap p := sorry
-
 end functor
 
 /-- Evaluate the `p`-th filtration quotient degreewise on bounded-below complexes of finite
@@ -56,20 +45,6 @@ noncomputable abbrev cochain (p : ℤ) :
   (functor C p).mapCochainComplexPlus
 
 namespace cochain
-
-/-- The quotient cochain functor acts on objects by the bounded-below lift of quotient
-evaluation. -/
-@[simp]
-theorem obj (p : ℤ)
-    (K : CochainComplex.Plus (FilteredObject.Finite.category C)) :
-    (cochain C p).obj K = (functor C p).mapCochainComplexPlus.obj K := sorry
-
-/-- The quotient cochain functor acts on morphisms by the bounded-below lift of quotient
-evaluation. -/
-@[simp]
-theorem map (p : ℤ)
-    {K L : CochainComplex.Plus (FilteredObject.Finite.category C)} (f : K ⟶ L) :
-    (cochain C p).map f = (functor C p).mapCochainComplexPlus.map f := sorry
 
 end cochain
 

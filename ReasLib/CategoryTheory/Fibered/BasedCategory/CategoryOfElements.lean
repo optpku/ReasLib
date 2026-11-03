@@ -35,12 +35,6 @@ def basedFunctor (X : BasedCategory.{vD, uD} C) (F : Cᵒᵖ ⥤ Type w)
   toFunctor := functor X.p F σ
   w := functor_comp_projection X.p F σ
 
-/-- Forgetting the based structure from `basedFunctor` recovers the section functor. -/
-@[simp]
-theorem basedFunctor_toFunctor (X : BasedCategory.{vD, uD} C)
-    (F : Cᵒᵖ ⥤ Type w) (σ : (X.p.op ⋙ F).sections) :
-    (basedFunctor X F σ).toFunctor = functor X.p F σ := sorry
-
 end CategoryOfElements.Section
 
 end CategoryTheory

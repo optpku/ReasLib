@@ -24,4 +24,3 @@ universe u v
 variable {I : Type v} {S : Scheme.{u}} {X : AlgebraicSpace S}
   (Xᵢ : I → AlgebraicSpace S) (f : ∀ i, Xᵢ i ⟶ X)
 
-#check (AlgebraicGeometry.AlgebraicSpace.QCoh.DescentData Xᵢ f : Type (max (u + 1) v))

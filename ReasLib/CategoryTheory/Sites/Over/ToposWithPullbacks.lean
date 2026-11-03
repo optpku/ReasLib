@@ -81,66 +81,13 @@ noncomputable def pullbackPresentation
   letI := h
   Site.DirectImage.pullbackPresentation J f
 
-/-- Direct image evaluates at the pullback slice object selected by explicit ambient pullbacks. -/
-theorem obj_eq
-    (J : GrothendieckTopology C) (h : HasPullbacks C) (f : T ⟶ S)
-    [Functor.IsCocontinuous (Site.mapFunctor f) (J.over T) (J.over S)]
-    [∀ P : (Over T)ᵒᵖ ⥤ Type w,
-      (Site.mapFunctor f).op.HasPointwiseRightKanExtension P]
-    (ℱ : Sheaf (J.over T) (Type w)) (U : Over S) :
-    ((Site.directImage J f).obj ℱ).obj.obj (op U) =
-      ℱ.obj.obj (op ((pullbackFunctor h f).obj U)) := by
-  -- Local instance justification (defeq pin): the explicit HasPullbacks argument selects the upstream pullback construction for this bridge.
-  letI := h
-  exact Site.DirectImage.obj_eq J f ℱ U
-
 end DirectImage
 
 namespace Morphism
 
-/-- The direct image of the bundled slice morphism agrees with the continuous presentation
-selected by explicit ambient pullbacks. -/
-noncomputable def pushforwardPresentation
-    (J : GrothendieckTopology C) (h : HasPullbacks C) (f : T ⟶ S)
-    [Functor.IsContinuous (Site.mapFunctor f) (J.over T) (J.over S)]
-    [Functor.IsCocontinuous (Site.mapFunctor f) (J.over T) (J.over S)]
-    [HasWeakSheafify (J.over S) (Type w)]
-    [∀ P : (Over T)ᵒᵖ ⥤ Type w, (Site.mapFunctor f).op.HasLeftKanExtension P]
-    [∀ P : (Over T)ᵒᵖ ⥤ Type w,
-      (Site.mapFunctor f).op.HasPointwiseRightKanExtension P] :
-    (Site.morphismOfTopoi J f).pushforward ≅
-      (
-       -- Local instance justification (proof-local temporary data): `sheafPushforwardContinuous` accepts continuity only as a typeclass argument.
-       letI := pullbackFunctor_isContinuous J h f
-       (pullbackFunctor h f).sheafPushforwardContinuous
-        (Type w) (J.over S) (J.over T)) :=
-  eqToIso (Site.Morphism.pushforward J f) ≪≫ DirectImage.pullbackPresentation J h f
-
 end Morphism
 
 namespace LowerShriek
-
-/-- Lower shriek preserves pullbacks when the ambient pullbacks are supplied explicitly. -/
-theorem preservesPullbacks
-    (J : GrothendieckTopology C) (h : HasPullbacks C) (f : T ⟶ S)
-    [Functor.IsContinuous (Site.mapFunctor f) (J.over T) (J.over S)]
-    [HasWeakSheafify (J.over S) (Type w)]
-    [∀ P : (Over T)ᵒᵖ ⥤ Type w, (Site.mapFunctor f).op.HasLeftKanExtension P] :
-    PreservesLimitsOfShape WalkingCospan (Site.lowerShriek J f) := by
-  -- Local instance justification (defeq pin): the explicit HasPullbacks argument selects the upstream pullback construction for this bridge.
-  letI := h
-  exact Site.LowerShriek.Pullbacks.preservesPullbacks J f
-
-/-- Lower shriek preserves equalizers when the ambient pullbacks are supplied explicitly. -/
-theorem preservesEqualizers
-    (J : GrothendieckTopology C) (h : HasPullbacks C) (f : T ⟶ S)
-    [Functor.IsContinuous (Site.mapFunctor f) (J.over T) (J.over S)]
-    [HasWeakSheafify (J.over S) (Type w)]
-    [∀ P : (Over T)ᵒᵖ ⥤ Type w, (Site.mapFunctor f).op.HasLeftKanExtension P] :
-    PreservesLimitsOfShape WalkingParallelPair (Site.lowerShriek J f) := by
-  -- Local instance justification (defeq pin): the explicit HasPullbacks argument selects the upstream pullback construction for this bridge.
-  letI := h
-  exact Site.LowerShriek.Pullbacks.preservesEqualizers J f
 
 end LowerShriek
 

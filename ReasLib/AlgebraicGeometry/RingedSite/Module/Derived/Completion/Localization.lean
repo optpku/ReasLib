@@ -29,14 +29,4 @@ variable [HasWeakSheafify J CommRingCat.{u}]
 variable [J.WEqualsLocallyBijective CommRingCat.{u}]
 variable {O : Sheaf J CommRingCat.{u}}
 
-/-- Restriction to a slice carries a derived completion map for a finite-type ideal sheaf
-to a derived completion map for the restricted ideal sheaf. -/
-theorem derivedCompletion_restrict
-    (I : Subobject (unitModule J O))
-    [(I : ringedSiteModuleCategory J O).IsFiniteType]
-    (U : C) {K Khat : RingedSiteDerived J O} (η : K ⟶ Khat)
-    (hη : IsDerivedCompletion.{u, u, u, u} I η) :
-    IsDerivedCompletion.{u, u, u, u} (imageSubobject (I.arrow.over U) : Subobject (unitModule (J.over U) (O.over U)))
-      ((localizedRestrictionDerived.{u} (RingedSite.ofCommRingSheaf J O) U).map η) := sorry
-
 end RingedSite.Hom.ModuleDerived

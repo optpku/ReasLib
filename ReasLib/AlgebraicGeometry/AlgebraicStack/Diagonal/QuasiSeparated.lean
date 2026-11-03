@@ -33,40 +33,4 @@ universe u
 
 namespace AlgebraicGeometry.Groupoids.Hom
 
-/-- For a morphism of algebraic stacks representable by algebraic spaces,
-quasi-separatedness, quasi-compactness of its relative 2-diagonal, and finite
-type of its relative 2-diagonal are equivalent. -/
-theorem quasiSeparated_tfae {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y}
-    (hf : relativelyRepresentableByAlgebraicSpaces f) :
-    List.TFAE
-      [has (@AlgebraicSpace.QuasiSeparated S) f,
-        has (@AlgebraicSpace.QuasiCompact S)
-          (Hom.diagonal.{u + 1, u, u + 1} f),
-        has (@AlgebraicSpace.FiniteType S)
-          (Hom.diagonal.{u + 1, u, u + 1} f)] :=
-  sorry
-
-/-- A morphism of algebraic stacks representable by algebraic spaces is
-quasi-separated on scheme-slice tests if and only if its relative 2-diagonal is
-quasi-compact. -/
-theorem has_quasiSeparated_iff_quasiCompact_diagonal {S : Scheme.{u}}
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y}
-    (hf : relativelyRepresentableByAlgebraicSpaces f) :
-    has (@AlgebraicSpace.QuasiSeparated S) f ↔
-      has (@AlgebraicSpace.QuasiCompact S)
-        (Hom.diagonal.{u + 1, u, u + 1} f) :=
-  (quasiSeparated_tfae hf).out 0 1
-
-/-- A morphism of algebraic stacks representable by algebraic spaces is
-quasi-separated on scheme-slice tests if and only if its relative 2-diagonal is
-of finite type. -/
-theorem has_quasiSeparated_iff_finiteType_diagonal {S : Scheme.{u}}
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y}
-    (hf : relativelyRepresentableByAlgebraicSpaces f) :
-    has (@AlgebraicSpace.QuasiSeparated S) f ↔
-      has (@AlgebraicSpace.FiniteType S)
-        (Hom.diagonal.{u + 1, u, u + 1} f) :=
-  (quasiSeparated_tfae hf).out 0 2
-
 end AlgebraicGeometry.Groupoids.Hom

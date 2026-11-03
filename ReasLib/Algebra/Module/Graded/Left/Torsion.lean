@@ -37,15 +37,4 @@ sufficiently large degrees. -/
 def IsTorsion (M : Left 𝒜 ℤ) : Prop :=
   ∀ᶠ n : ℤ in Filter.atTop, M.grading n = ⊥
 
-/-- 0BXD: The torsion object property on finitely generated integer-graded modules. -/
-@[stacks 0BXD]
-def torsion (𝒜 : ℕ → Submodule ℤ A) [GradedAlgebra 𝒜] :
-    ObjectProperty (FG 𝒜 ℤ) :=
-  fun M ↦ IsTorsion M.obj
-
-/-- 0BXD: Under Noetherianity, eventual high-degree vanishing is a Serre class of finite graded
-modules. -/
-@[stacks 0BXD]
-instance instTorsionIsSerreClass [IsNoetherianRing A] : (torsion 𝒜).IsSerreClass := sorry
-
 end GradedModule.Left

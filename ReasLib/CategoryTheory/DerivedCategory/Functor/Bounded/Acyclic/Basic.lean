@@ -86,23 +86,6 @@ end UnboundedRight
 
 section Left
 
-/-- An object of `𝒜` is left acyclic for the bounded-above derived functor
-of `F` when its degree-zero complex computes that functor. -/
-@[stacks 0157]
-abbrev LeftAcyclic.Bounded : ObjectProperty 𝒜 :=
-  fun A =>
-    LeftDerived.ComputesAt
-      F.toBoundedAboveDerived
-      (HomotopyCategory.Minus.quasiIso 𝒜)
-      ((HomotopyCategory.Minus.singleFunctor 𝒜 0).obj A)
-
-/-- A bounded-above homotopy object is termwise left acyclic for the
-bounded-above derived functor of `F` when each of its cochain terms is left
-acyclic. -/
-@[stacks 0157]
-abbrev LeftAcyclic.Bounded.Termwise (K : HomotopyCategory.Minus 𝒜) : Prop :=
-  HomotopyCategory.Minus.termsIn 𝒜 (LeftAcyclic.Bounded F) K
-
 end Left
 
 section UnboundedLeft
@@ -129,6 +112,5 @@ abbrev LeftAcyclic.Termwise (K : HomotopyCategory.Minus 𝒜) : Prop :=
 end UnboundedLeft
 
 end
-
 
 end CategoryTheory.Functor

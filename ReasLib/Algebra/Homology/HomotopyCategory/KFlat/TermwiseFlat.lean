@@ -43,19 +43,5 @@ abbrev TermwiseFlat := (termwiseFlat C).FullSubcategory
 
 namespace TermwiseFlat
 
-/-- Membership means exactly K-flatness together with termwise flatness of the representative. -/
-theorem mem_iff (K : HomotopyCategory C (up ℤ)) :
-    termwiseFlat C K ↔
-      K.IsKFlat ∧ HomologicalComplex.IsTermwiseFlat K.as := sorry
-
-/-- A good flat model is K-flat. -/
-theorem isKFlat {K : HomotopyCategory C (up ℤ)}
-    (hK : termwiseFlat C K) : K.IsKFlat := sorry
-
-/-- The representative of a good flat model is termwise flat. -/
-theorem isTermwiseFlat {K : HomotopyCategory C (up ℤ)}
-    (hK : termwiseFlat C K) :
-    HomologicalComplex.IsTermwiseFlat K.as := sorry
-
 end TermwiseFlat
 end CategoryTheory.HomotopyCategory.KFlat

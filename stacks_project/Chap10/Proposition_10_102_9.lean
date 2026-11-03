@@ -21,8 +21,3 @@ the source-facing regular-sequence formulation.
 
 #check @FiniteFreeComplex.ExactInPositiveDegrees
 
-@[stacks 00N1 "depth formulation"]
-#check @FiniteFreeComplex.exactInPositiveDegrees_iff_rankMinorIdeal_depth
-
-@[stacks 00N1 "source regular-sequence formulation"]
-#check @FiniteFreeComplex.exactInPositiveDegrees_iff_buchsbaumEisenbud

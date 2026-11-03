@@ -20,5 +20,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 /- Definition 90.6.1: a functor `F : ArtinianLocalAlgCat Λ k ⥤ Type u` is prorepresentable
 if there exists `R : CompleteLocalAlgCat Λ k` with `F ≅ restrictedCoyoneda R`. -/
-@[stacks 06GX]
-#check (CategoryTheory.Functor.IsProrepresentable : (ArtinianLocalAlgCat Λ k ⥤ Type u) → Prop)
+

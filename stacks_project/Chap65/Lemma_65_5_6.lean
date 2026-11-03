@@ -23,24 +23,4 @@ fibre product square, write `a' = pullback.fst b a`. If `b` is locally
 surjective for `Scheme.fppfTopology.over S` (equivalently, the sheafified map
 `H# ⟶ G#` is an epimorphism of fppf sheaves), and if `a'` has property `P` in
 the sense of `(over P).presheaf`, then `a` has property `P`. -/
-@[stacks 03KD] #check
-  (AlgebraicGeometry.Scheme.representableMorphismProperty.of_pullback_fst :
-    ∀ {S : Scheme.{u}} {F G H : (Over S)ᵒᵖ ⥤ Type u}
-      (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
-      [P.IsLocalAtTarget Scheme.fppfPrecoverage] {a : F ⟶ G} {b : H ⟶ G}
-      [HasPullback b a] (ha : yoneda.relativelyRepresentable a)
-      (h_surj : Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S) b)
-      (ha' : AlgebraicGeometry.Scheme.representableMorphismProperty S P
-        (pullback.fst b a)),
-      AlgebraicGeometry.Scheme.representableMorphismProperty S P a)
 
-#check
-  (AlgebraicGeometry.Scheme.representableMorphismProperty.pullback_fst_iff :
-    ∀ {S : Scheme.{u}} {F G H : (Over S)ᵒᵖ ⥤ Type u}
-      (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
-      [P.IsLocalAtTarget Scheme.fppfPrecoverage] {a : F ⟶ G} {b : H ⟶ G}
-      [HasPullback b a] (ha : yoneda.relativelyRepresentable a)
-      (h_surj : Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S) b),
-      AlgebraicGeometry.Scheme.representableMorphismProperty S P
-          (pullback.fst b a) ↔
-        AlgebraicGeometry.Scheme.representableMorphismProperty S P a)

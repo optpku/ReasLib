@@ -31,14 +31,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.CohStack.Hom
 
 open AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 
-/-- For `2 ≤ g`, the algebraic stack `ℳ̄_g` of stable
-genus-`g` curves is separated, i.e. the structure morphism
-`ℳ̄_g ⟶ Spec(Z)` is separated. -/
-@[stacks 0E9A]
-instance _root_.AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instSeparated_stableOfGenus
-    (g : ℕ) [Nat.AtLeastTwo g] :
-    Separated
-      (CohStack.toIdentitySlice (ofObjectProperty (stableOfGenus g specZ))) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.CohStack.Hom

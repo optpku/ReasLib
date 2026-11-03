@@ -25,6 +25,3 @@ return type Sieve V records that this is indeed a sieve. -/
 @[stacks 00Z2] #check
   (CategoryTheory.Sieve.pullbackOrderHom : (V ⟶ U) → (Sieve U →o Sieve V))
 
-#check (CategoryTheory.Sieve.pullbackOrderHom_apply :
-  ∀ (morphism : V ⟶ U) (sieve : Sieve U) (arrow : T ⟶ V),
-    CategoryTheory.Sieve.pullbackOrderHom morphism sieve arrow ↔ sieve (arrow ≫ morphism))

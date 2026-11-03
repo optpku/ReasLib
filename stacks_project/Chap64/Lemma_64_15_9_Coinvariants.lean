@@ -22,9 +22,3 @@ open scoped MonoidAlgebra
     ∀ (Λ : Type u) (G : Type v) (P : Type w) [Ring Λ] [Monoid G] [AddCommGroup P]
     [Module (Λ[G]) P] [Module Λ P], Type w)
 
-#check (MonoidAlgebra.Coinvariants.lift :
-    ∀ (Λ : Type u) (G : Type v) (P : Type w) [Ring Λ] [Monoid G] [AddCommGroup P]
-    [Module (Λ[G]) P] [Module Λ P] {M : Type x} [AddCommGroup M] [Module Λ M]
-    (f : P →ₗ[Λ] M)
-    (_ : ∀ g : G, ∀ p : P, f ((MonoidAlgebra.single g (1 : Λ) : Λ[G]) • p) = f p),
-    MonoidAlgebra.Coinvariants Λ G P →ₗ[Λ] M)

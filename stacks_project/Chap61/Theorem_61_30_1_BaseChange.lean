@@ -17,15 +17,3 @@ open AlgebraicGeometry.Scheme.ProEt AlgebraicGeometry.Scheme.ProetaleDerived Rin
 
 universe u v
 
-#check (AlgebraicGeometry.Scheme.ProEt.constantCoefficientUnderlyingIso :
-  ∀ (Z : Scheme.{u}) (Λ : Type v) [CommRing Λ]
-    [HasWeakSheafify (topology Z) CommRingCat.{v}]
-    [HasWeakSheafify (topology Z) RingCat.{v}]
-    [HasWeakSheafify (topology Z) (Type v)]
-    [(topology Z).HasSheafCompose (forget₂ CommRingCat.{v} RingCat.{v})]
-    [(topology Z).HasSheafCompose (CategoryTheory.forget RingCat.{v})]
-    [(topology Z).PreservesSheafification (forget₂ CommRingCat.{v} RingCat.{v})]
-    [(topology Z).PreservesSheafification (CategoryTheory.forget RingCat.{v})],
-    Hom.underlyingStructureSheaf
-        (ofCommRingSheaf (topology Z) (constantCoefficientRing Z Λ)) ≅
-      (constantSheaf (topology Z) (Type v)).obj Λ)

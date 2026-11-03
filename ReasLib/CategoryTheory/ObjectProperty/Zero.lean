@@ -26,23 +26,4 @@ namespace CategoryTheory.ObjectProperty
 
 open Limits Pretriangulated
 
-/-- The property of being a zero object is invariant under isomorphisms. -/
-@[stacks 05RC "zero objects are invariant under isomorphisms"]
-instance isZero_isClosedUnderIsomorphisms
-    {C : Type u} [Category.{v} C] :
-    IsClosedUnderIsomorphisms (IsZero : ObjectProperty C) := sorry
-
-/-- In a category with zero morphisms, a retract of a zero object is zero. -/
-@[stacks 05RC "zero objects are stable under retracts"]
-instance isZero_isStableUnderRetracts
-    {C : Type u} [Category.{v} C] [HasZeroMorphisms C] :
-    IsStableUnderRetracts (IsZero : ObjectProperty C) := sorry
-
-/-- In a pretriangulated category, zero objects form a triangulated object property. -/
-@[stacks 05RC "zero objects form a triangulated object property"]
-instance isZero_isTriangulated
-    {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-    [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] :
-    ObjectProperty.IsTriangulated (IsZero : ObjectProperty C) := sorry
-
 end CategoryTheory.ObjectProperty

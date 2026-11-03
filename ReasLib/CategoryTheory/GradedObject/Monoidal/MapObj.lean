@@ -58,16 +58,6 @@ noncomputable def mapObjBifunctorDesc (a : P') (b : Q') {Z : D}
     Limits.Sigma.desc (fun j : q' ⁻¹' {b} ↦
       Limits.Sigma.desc (fun i : p' ⁻¹' {a} ↦ f i.1 i.2 j.1 j.2))
 
-/-- A regraded bifunctor descent restricts to its supplied homogeneous component. -/
-@[reassoc, stacks 07MB "homogeneous component of regraded bifunctor descent"]
-theorem ιMapObj_mapObjBifunctorDesc (a : P') (b : Q') {Z : D}
-    (f : ∀ i (_ : p' i = a) j (_ : q' j = b),
-      (T.obj (X' i)).obj (Y' j) ⟶ Z)
-    (i : I') (hi : p' i = a) (j : J') (hj : q' j = b) :
-    (T.map (X'.ιMapObj p' i a hi)).app (Y' j) ≫
-        (T.obj (X'.mapObj p' a)).map (Y'.ιMapObj q' j b hj) ≫
-      mapObjBifunctorDesc X' Y' p' q' (T := T) a b f = f i hi j hj := sorry
-
 end Bifunctor
 
 variable {I : Type wI} {J : Type wJ} {P : Type wP} {Q : Type wQ}
@@ -90,14 +80,6 @@ noncomputable def mapObjTensorDesc (a : P) (b : Q) {Z : C}
         (Y.mapObjFun q b)).hom) ≫
     Limits.Sigma.desc (fun i : p ⁻¹' {a} ↦
       Limits.Sigma.desc (fun j : q ⁻¹' {b} ↦ f i.1 i.2 j.1 j.2))
-
-/-- On two homogeneous summands, `mapObjTensorDesc` is the supplied component map. -/
-@[reassoc, stacks 07MB "homogeneous component of regraded tensor descent"]
-theorem ιMapObj_tensor_mapObjTensorDesc (a : P) (b : Q) {Z : C}
-    (f : ∀ i (_ : p i = a) j (_ : q j = b), X i ⊗ Y j ⟶ Z)
-    (i : I) (hi : p i = a) (j : J) (hj : q j = b) :
-    (X.ιMapObj p i a hi ⊗ₘ Y.ιMapObj q j b hj) ≫
-      mapObjTensorDesc X Y p q a b f = f i hi j hj := sorry
 
 end CategoryTheory.GradedObject
 

@@ -38,15 +38,4 @@ def HasLengthFiniteFreeResolution
           ∃ f : F →ₗ[R] M, Function.Surjective f ∧
             HasLengthFiniteFreeResolution R (LinearMap.ker f) n
 
-/-- A successor-length finite free resolution consists of one finite free cover followed by a
-resolution of its kernel of the preceding length. -/
-@[stacks 064P "successor finite free resolution"]
-theorem hasLengthFiniteFreeResolution_succ_iff
-    (R : Type u) [Ring R] (M : Type v) [AddCommGroup M] [Module R M] (n : ℕ) :
-    HasLengthFiniteFreeResolution R M (n + 1) ↔
-      ∃ (F : Type v) (_ : AddCommGroup F) (_ : Module R F),
-        Module.Free R F ∧ Module.Finite R F ∧
-          ∃ f : F →ₗ[R] M, Function.Surjective f ∧
-            HasLengthFiniteFreeResolution R (LinearMap.ker f) n := sorry
-
 end Module

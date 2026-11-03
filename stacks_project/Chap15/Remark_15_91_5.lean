@@ -40,7 +40,5 @@ variable [IsNoetherianRing R]
 
 /- Without the Noetherian hypothesis, explicit principal-adic completion maps
 can fail to be flat. -/
-@[stacks 0BNP "principal-adic completion need not be flat"]
-#check @firstBeauvilleLaszloCounterexample_completion_not_flat
 
 end Remark_15_91_5

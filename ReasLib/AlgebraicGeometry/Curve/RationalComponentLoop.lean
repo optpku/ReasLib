@@ -36,36 +36,4 @@ theorem irreducibleComponentOver_hom {k : Type u} [Field k] (X : SchemeOverField
     (irreducibleComponentOver X Z).hom =
       X.left.irreducibleComponentSubschemeι Z ≫ X.hom := rfl
 
-/-- An at-worst-nodal curve over `k` with smooth irreducible components whose dual
-graph contains a cycle of at least two distinct rational curves. The cycle need not include every
-irreducible component, and components off the cycle need not be rational. -/
-def IsNodalWithRationalComponentLoop {k : Type u} [Field k]
-    (X : SchemeOverField k) : Prop :=
-  SchemeOverField.atWorstNodal X ∧
-    (∀ Z : irreducibleComponents X.left, Smooth (irreducibleComponentOver X Z).hom) ∧
-    ∃ (n : ℕ) (hn : 2 ≤ n) (C : Fin n → irreducibleComponents X.left)
-      (node : Fin n → X.left),
-      Function.Injective C ∧ Function.Injective node ∧
-        (∀ i, Nonempty (RationalCurve k (irreducibleComponentOver X (C i)))) ∧
-        (∀ i, node i ∈ (C i : Set X.left)) ∧
-        (∀ i, node i ∈ (C (finRotate n i) : Set X.left)) ∧
-        (∀ i, SchemeOverField.isNode X (node i))
-
-/-- A curve has a rational-component loop exactly when it is at worst nodal, all its
-components are smooth, and distinct rational components and nodes form a cycle
-of length at least two. -/
-theorem IsNodalWithRationalComponentLoop_iff {k : Type u} [Field k]
-    (X : SchemeOverField k) :
-    IsNodalWithRationalComponentLoop X ↔
-      SchemeOverField.atWorstNodal X ∧
-        (∀ Z : irreducibleComponents X.left,
-          Smooth (irreducibleComponentOver X Z).hom) ∧
-        ∃ (n : ℕ) (hn : 2 ≤ n) (C : Fin n → irreducibleComponents X.left)
-          (node : Fin n → X.left),
-          Function.Injective C ∧ Function.Injective node ∧
-            (∀ i, Nonempty (RationalCurve k (irreducibleComponentOver X (C i)))) ∧
-            (∀ i, node i ∈ (C i : Set X.left)) ∧
-            (∀ i, node i ∈ (C (finRotate n i) : Set X.left)) ∧
-            (∀ i, SchemeOverField.isNode X (node i)) := Iff.rfl
-
 end AlgebraicGeometry.Scheme.Hom

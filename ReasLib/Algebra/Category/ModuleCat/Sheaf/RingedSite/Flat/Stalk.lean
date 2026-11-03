@@ -44,26 +44,9 @@ variable (M : ringedSiteModuleCategory J 𝒪)
 abbrev IsFlatAt : Prop :=
   Module.Flat (p.stalkCommRing 𝒪) (p.moduleStalk 𝒪 M)
 
-/-- Lemma 18.39.2 (05VB): a flat module sheaf has a flat module-valued stalk at every point. -/
-@[stacks 05VB]
-instance IsFlat.atPoint [IsFlat 𝒪 M] : IsFlatAt 𝒪 p M := sorry
-
 section ConservativeFamily
 
 variable {I : Type w} (points : I → GrothendieckTopology.Point.{max u v} J)
-
-/-- Lemma 18.39.3 (05VC): flatness of a module sheaf is detected by any conservative family of
-module-valued stalk functors. -/
-@[stacks 05VC]
-theorem isFlat_iff_forall_isFlatAt
-    (hpoints : (ofObj points).IsConservativeFamilyOfPoints) :
-    IsFlat 𝒪 M ↔ ∀ i : I, IsFlatAt 𝒪 (points i) M := sorry
-
-/-- Construct flatness of a module sheaf from flatness at every point of a conservative family. -/
-theorem IsFlat.of_forall_isFlatAt
-    (hpoints : (ofObj points).IsConservativeFamilyOfPoints)
-    (hM : ∀ i : I, IsFlatAt 𝒪 (points i) M) :
-    IsFlat 𝒪 M := sorry
 
 end ConservativeFamily
 

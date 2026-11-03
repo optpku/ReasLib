@@ -16,20 +16,4 @@ universe u
 
 namespace AlgebraicGeometry.ChernClass.Derived
 
-#check (AlgebraicGeometry.ChernClass.Derived.rankClass :
-    ∀
-    {S X : Scheme.{u}} [UniversallyCatenary S]
-    (δ : S → ℤ) [IsDimensionFunction δ] (π : X ⟶ S) [LocallyOfFiniteType π]
-    (E : RingedSpace.ModuleDerived X.toRingedSpace)
-    (hPerfect : RingedSpace.ModuleDerived.IsPerfect E),
-    ChowCohomology.Nonnegative.degree δ π 0)
-
-#check (AlgebraicGeometry.ChernClass.Derived.rankChoose :
-    ∀
-    {S X : Scheme.{u}} [UniversallyCatenary S]
-    (δ : S → ℤ) [IsDimensionFunction δ] (π : X ⟶ S) [LocallyOfFiniteType π]
-    (E : RingedSpace.ModuleDerived X.toRingedSpace)
-    (hPerfect : RingedSpace.ModuleDerived.IsPerfect E) (n : ℕ),
-    ChowCohomology.Nonnegative.degree δ π 0)
-
 end AlgebraicGeometry.ChernClass.Derived

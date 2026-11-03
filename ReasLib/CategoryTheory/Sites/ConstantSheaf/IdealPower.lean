@@ -106,44 +106,7 @@ zero module. -/
 abbrev subquotient (I : Ideal R) (n : ℕ) : ModuleCat.{w} R :=
   ModuleCat.of R (I ⧸ Submodule.comap I.subtype (I ^ n))
 
-/-- The containment needed to descend the identity of `I` to the transition
-map `I / I ^ (n + 1) ⟶ I / I ^ n`. -/
-theorem subquotientTransition_le (I : Ideal R) (n : ℕ) :
-    Submodule.comap I.subtype (I ^ (n + 1)) ≤
-      Submodule.comap LinearMap.id (Submodule.comap I.subtype (I ^ n)) := sorry
-
-/-- The transition map `I / I ^ (n + 1) ⟶ I / I ^ n`. -/
-abbrev subquotientTransition (I : Ideal R) (n : ℕ) :
-    subquotient I (n + 1) ⟶ subquotient I n :=
-  ModuleCat.ofHom <| Submodule.mapQ _ _ LinearMap.id
-    (subquotientTransition_le I n)
-
-/-- The inverse system `n ↦ I / I ^ n` of `R`-modules. -/
-abbrev subquotientSystem (I : Ideal R) : ℕᵒᵖ ⥤ ModuleCat.{w} R :=
-  Functor.ofOpSequence (subquotientTransition I)
-
-/-- The natural inclusion of the ideal subquotient system
-`I / I ^ n` into the ring quotient system `R / I ^ n`. -/
-noncomputable def subquotientToQuotient (I : Ideal R) :
-    subquotientSystem I ⟶ idealPowerQuotientSystem I where
-  app n := ModuleCat.ofHom <| Submodule.mapQ
-    (Submodule.comap I.subtype (I ^ n.unop)) (I ^ n.unop) I.subtype le_rfl
-  naturality := sorry
-
 variable (J : GrothendieckTopology C) [HasWeakSheafify J (ModuleCat.{w} R)]
-
-/-- The inverse system of constant module sheaves with values `I / I ^ n`. -/
-@[stacks 093M "completed ideal system"]
-abbrev constantSubquotientSystem (I : Ideal R) :
-    ℕᵒᵖ ⥤ Sheaf J (ModuleCat.{w} R) :=
-  subquotientSystem I ⋙ constantSheaf J (ModuleCat.{w} R)
-
-/-- The natural inclusion of constant ideal-subquotient sheaves into the
-constant ring-quotient sheaves. -/
-noncomputable def constantSubquotientToQuotient (I : Ideal R) :
-    constantSubquotientSystem J I ⟶ constantIdealPowerQuotientSheafSystem J I :=
-  Functor.whiskerRight (subquotientToQuotient I)
-    (constantSheaf J (ModuleCat.{w} R))
 
 end ConstantSheaf.IdealPower
 

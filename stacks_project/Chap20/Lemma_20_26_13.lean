@@ -25,8 +25,4 @@ opens-ringed-site presentation. -/
 
 variable (X : RingedSpace.{u})
 
-@[stacks 06YG "tensoring a quasi-isomorphism between K-flat complexes"]
-#check
-  CochainComplex.IsKFlat.quasiIso_tensorHom_right (C := Modules X)
-
 end AlgebraicGeometry.RingedSpace

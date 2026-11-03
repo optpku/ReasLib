@@ -28,25 +28,8 @@ universe u
 /- Lemma 91.8.1 (1). For a first-order thickening and a flat morphism admitting a flat
 lift with specified closed fibre, its lift classes form a principal homogeneous space
 under Ext¹ of the naive cotangent complex against the pulled conormal module. -/
-@[stacks 0D14] #check (AlgebraicGeometry.Scheme.Thickening.FlatLift.addTorsor :
-  ∀ {S S' X : Scheme.{u}} {t : S ⟶ S'} [IsFirstOrderThickening t]
-    {f : X ⟶ S} [Flat f],
-    AlgebraicGeometry.Scheme.Thickening.FlatLift t f →
-      AddTorsor (AlgebraicGeometry.Scheme.Thickening.extOneNL t f)
-        (AlgebraicGeometry.Scheme.Thickening.FlatLift.IsoClass t f))
-
-#check (AlgebraicGeometry.Scheme.Thickening.FlatLift.isoClassEquiv :
-  ∀ {S S' X : Scheme.{u}} {t : S ⟶ S'} [IsFirstOrderThickening t]
-    {f : X ⟶ S} [Flat f],
-    AlgebraicGeometry.Scheme.Thickening.FlatLift t f →
-      (AlgebraicGeometry.Scheme.Thickening.extOneNL t f ≃
-        AlgebraicGeometry.Scheme.Thickening.FlatLift.IsoClass t f))
 
 /- Lemma 91.8.1 (2). Automorphisms of a flat lift over the thickened base that induce
 the identity on the specified closed fibre are classified by Ext⁰ of the naive
 cotangent complex against the pulled conormal module. -/
-@[stacks 0D14] #check (AlgebraicGeometry.Scheme.Thickening.FlatLift.reduceIdAutoEquiv :
-  ∀ {S S' X : Scheme.{u}} {t : S ⟶ S'} [IsFirstOrderThickening t]
-    {f : X ⟶ S} [Flat f] (L : AlgebraicGeometry.Scheme.Thickening.FlatLift t f),
-    AlgebraicGeometry.Scheme.Thickening.FlatLift.ReduceIdAuto L ≃
-      AlgebraicGeometry.Scheme.Thickening.extZeroNL t f)
+

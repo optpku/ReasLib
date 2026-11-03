@@ -68,40 +68,6 @@ theorem isAffineHom_of_isAffine_of_isSeparated
 
 namespace Scheme
 
-/-- The absolute diagonal of a scheme is affine exactly when intersections of affine opens are
-affine. -/
-theorem affineDiagonal_iff_affineOpenIntersections
-    (X : Scheme.{u}) :
-    IsAffineHom (prod.lift (𝟙 X) (𝟙 X)) ↔
-      ∀ U V : X.affineOpens, IsAffineOpen (U.1 ⊓ V.1) := sorry
-
-/-- If every pairwise intersection of affine opens is affine, there is an open cover whose every
-nonempty finite intersection is affine. -/
-theorem exists_affineIntersectionOpenCover_of_affineOpenIntersections
-    (X : Scheme.{u})
-    (hX : ∀ U V : X.affineOpens, IsAffineOpen (U.1 ⊓ V.1)) :
-    ∃ (I : Type u) (U : I → X.Opens), TopologicalSpace.IsOpenCover U ∧
-      ∀ p : ℕ, ∀ σ : Fin (p + 1) → I, IsAffineOpen (⨅ a, U (σ a)) := sorry
-
-/-- An open cover whose every nonempty finite intersection is affine gives an affine absolute
-diagonal. -/
-theorem affineDiagonal_of_exists_affineIntersectionOpenCover
-    (X : Scheme.{u})
-    (hX :
-      ∃ (I : Type u) (U : I → X.Opens), TopologicalSpace.IsOpenCover U ∧
-        ∀ p : ℕ, ∀ σ : Fin (p + 1) → I, IsAffineOpen (⨅ a, U (σ a))) :
-    IsAffineHom (prod.lift (𝟙 X) (𝟙 X)) := sorry
-
-/-- The absolute diagonal of a separated scheme is affine. -/
-theorem affineDiagonal_of_isSeparated
-    (X : Scheme.{u}) [X.IsSeparated] :
-    IsAffineHom (prod.lift (𝟙 X) (𝟙 X)) := sorry
-
-/-- A scheme with affine absolute diagonal is quasi-separated. -/
-instance quasiSeparatedSpace_of_affineDiagonal
-    (X : Scheme.{u}) [IsAffineHom (prod.lift (𝟙 X) (𝟙 X))] :
-    QuasiSeparatedSpace X := sorry
-
 end Scheme
 
 end AlgebraicGeometry

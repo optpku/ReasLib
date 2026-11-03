@@ -59,34 +59,6 @@ noncomputable def map
   ((ModuleCat.extendRestrictScalarsAdj.{max w z, w, w}
     ((O.map f).hom)).homEquiv _ _).symm (M.map f)
 
-/-- The base-change map is the adjoint transpose of the restriction map. -/
-theorem map_def
-    (M : PresheafOfModules.{max w z} (ringPresheafOfComm O))
-    {X Y : Cᵒᵖ} (f : X ⟶ Y) :
-    map O M f =
-      ((ModuleCat.extendRestrictScalarsAdj.{max w z, w, w}
-        ((O.map f).hom)).homEquiv _ _).symm (M.map f) := sorry
-
-/-- Base change on sections is natural in the module presheaf. -/
-theorem map_naturality
-    {M N : PresheafOfModules.{max w z} (ringPresheafOfComm O)} (a : M ⟶ N)
-    {X Y : Cᵒᵖ} (f : X ⟶ Y) :
-    (functor O f).map a ≫ map O N f =
-      map O M f ≫ (evaluation O Y).map a := sorry
-
-/-- The natural base-change comparison associated to `f`. -/
-@[stacks 0GZN "natural presheaf base-change comparison"]
-noncomputable def natTrans {X Y : Cᵒᵖ} (f : X ⟶ Y) :
-    functor O f ⟶ evaluation O Y where
-  app M := map O M f
-  naturality _ _ a := map_naturality O a f
-
-/-- The component of `natTrans O f` is the base-change map. -/
-theorem natTrans_app
-    (M : PresheafOfModules.{max w z} (ringPresheafOfComm O))
-    {X Y : Cᵒᵖ} (f : X ⟶ Y) :
-    (natTrans O f).app M = map O M f := sorry
-
 /-- The canonical identification of base change along an identity with evaluation. -/
 noncomputable def idSourceIso
     (M : PresheafOfModules.{max w z} (ringPresheafOfComm O)) (X : Cᵒᵖ) :
@@ -96,11 +68,6 @@ noncomputable def idSourceIso
         (ModuleCat.extendScalars.{w, w, max w z} h).obj (M.obj X))
       (congrArg CommRingCat.Hom.hom (O.map_id X))) ≪≫
     (ModuleCat.extendScalarsId.{w, max w z} (O.obj X)).app (M.obj X)
-
-/-- Base change sends an identity restriction to the canonical identity comparison. -/
-theorem map_id
-    (M : PresheafOfModules.{max w z} (ringPresheafOfComm O)) (X : Cᵒᵖ) :
-    map O M (𝟙 X) = (idSourceIso O M X).hom := sorry
 
 /-- The canonical identification of base change along a composite with iterated base change. -/
 noncomputable def compSourceIso
@@ -116,16 +83,6 @@ noncomputable def compSourceIso
     (ModuleCat.extendScalarsComp.{w, max w z}
       ((O.map f).hom) ((O.map g).hom)).app (M.obj X)
 
-/-- Base change along a composite is the composite of the two base-change maps after the
-canonical source identification. -/
-theorem map_comp
-    (M : PresheafOfModules.{max w z} (ringPresheafOfComm O))
-    {X Y Z : Cᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    map O M (f ≫ g) =
-      (compSourceIso O M f g).hom ≫
-        (ModuleCat.extendScalars.{w, w, max w z} ((O.map g).hom)).map (map O M f) ≫
-          map O M g := sorry
-
 /-- Compatibility with base change along one specified restriction map. -/
 def compatibleAt {X Y : Cᵒᵖ} (f : X ⟶ Y) :
     ObjectProperty (PresheafOfModules.{max w z} (ringPresheafOfComm O)) :=
@@ -136,11 +93,5 @@ def compatibleAt {X Y : Cᵒᵖ} (f : X ⟶ Y) :
 def compatible :
     ObjectProperty (PresheafOfModules.{max w z} (ringPresheafOfComm O)) :=
   fun M ↦ ∀ ⦃X Y : Cᵒᵖ⦄ (f : X ⟶ Y), compatibleAt O f M
-
-/-- Base-change compatibility is the pointwise isomorphism condition on the canonical maps. -/
-theorem compatible_iff
-    (M : PresheafOfModules.{max w z} (ringPresheafOfComm O)) :
-    compatible O M ↔
-      ∀ ⦃X Y : Cᵒᵖ⦄ (f : X ⟶ Y), IsIso (map O M f) := sorry
 
 end PresheafOfModules.BaseChange

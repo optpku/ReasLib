@@ -76,44 +76,4 @@ def restrictHom {p : 𝒳 ⥤ Over S} [p.IsFibered] {U Z : Over S}
   Fiber.Hom.mk (cartesianMap f φY (IsPreFibered.pullbackMap.IsCartesian ξ'.property f) φ' hφ')
     (cartesianMap_isHomLift f φY (IsPreFibered.pullbackMap.IsCartesian ξ'.property f) φ' hφ')
 
-/-- Restriction of a fibre isomorphism along a morphism of `S`-schemes. -/
-def restrictIso {p : 𝒳 ⥤ Over S} [p.IsFibered] {U Z : Over S}
-    {ξ ξ' : p.Fiber U} (e : ξ ≅ ξ') (f : Z ⟶ U) :
-    restrictObj ξ f ≅ restrictObj ξ' f where
-  hom := restrictHom e.hom f
-  inv := restrictHom e.inv f
-  hom_inv_id := sorry
-  inv_hom_id := sorry
-
-/-- Restriction along the identity recovers the original fibre object. -/
-@[no_expose]
-def restrictObj_id {p : 𝒳 ⥤ Over S} [p.IsFibered] {U : Over S}
-    (ξ : p.Fiber U) : restrictObj ξ (𝟙 U) ≅ ξ :=
-  let φ := IsPreFibered.pullbackMap ξ.property (𝟙 U)
-  let hφ := IsPreFibered.pullbackMap.IsCartesian ξ.property (𝟙 U)
-  let hid : p.IsHomLift (𝟙 U) (𝟙 ξ.1) := IsHomLift.id ξ.property
-  { hom := Fiber.Hom.mk φ hφ.toIsHomLift
-    inv := Fiber.Hom.mk (cartesianMap (𝟙 U) φ hφ (𝟙 ξ.1) hid)
-      (cartesianMap_isHomLift (𝟙 U) φ hφ (𝟙 ξ.1) hid)
-    hom_inv_id := sorry
-    inv_hom_id := sorry }
-
-/-- Successive restrictions along `f` then `g` agree with restriction along `g ≫ f`. -/
-def restrictObj_comp {p : 𝒳 ⥤ Over S} [p.IsFibered]
-    {U V W : Over S} (ξ : p.Fiber U) (f : V ⟶ U) (g : W ⟶ V) :
-    restrictObj (restrictObj ξ f) g ≅ restrictObj ξ (g ≫ f) :=
-  let i := (IsFibered.pullbackPullbackIso ξ.property f g).symm
-  { hom := Fiber.Hom.mk i.hom
-      (IsCartesian.domainUniqueUpToIso_hom_isHomLift p (g ≫ f)
-        (IsPreFibered.pullbackMap (IsPreFibered.pullbackObj_proj ξ.property f) g ≫
-          IsPreFibered.pullbackMap ξ.property f)
-        (IsPreFibered.pullbackMap ξ.property (g ≫ f)))
-    inv := Fiber.Hom.mk i.inv
-      (IsCartesian.domainUniqueUpToIso_inv_isHomLift p (g ≫ f)
-        (IsPreFibered.pullbackMap (IsPreFibered.pullbackObj_proj ξ.property f) g ≫
-          IsPreFibered.pullbackMap ξ.property f)
-        (IsPreFibered.pullbackMap ξ.property (g ≫ f)))
-    hom_inv_id := sorry
-    inv_hom_id := sorry }
-
 end AlgebraicGeometry.FiniteHilbertStack

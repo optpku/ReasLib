@@ -28,29 +28,6 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- Every invertible sheaf on two-dimensional affine space over a field is trivial. -/
-theorem affineSpaceTwo_invertible_isTrivial (k : Type u) [Field k]
-    (L : (AffineSpaceOverField k 2).Modules) [IsFiniteLocallyFreeOfRank 1 L] :
-    Nonempty (L ≅ 𝟙_ (AffineSpaceOverField k 2).Modules) :=
-  sorry
-
-/-- Every invertible sheaf on any open subscheme of two-dimensional affine space over a field
-is trivial. -/
-theorem affineSpaceTwo_opens_invertible_isTrivial (k : Type u) [Field k]
-    (U : (AffineSpaceOverField k 2).Opens) (L : U.toScheme.Modules)
-    [IsFiniteLocallyFreeOfRank 1 L] :
-    Nonempty (L ≅ 𝟙_ U.toScheme.Modules) :=
-  sorry
-
-/-- Every invertible sheaf on an open subscheme of two-dimensional affine space over a field
-extends to an invertible sheaf on the whole affine plane. -/
-theorem affineSpaceTwo_opens_exists_invertible_extension (k : Type u) [Field k]
-    (U : (AffineSpaceOverField k 2).Opens) (L : U.toScheme.Modules)
-    [IsFiniteLocallyFreeOfRank 1 L] :
-    ∃ M : (AffineSpaceOverField k 2).Modules,
-      IsFiniteLocallyFreeOfRank 1 M ∧ Nonempty (M.restrict U.ι ≅ L) :=
-  sorry
-
 /-- Two-dimensional affine space over `k` is isomorphic to `Spec (k[x, y])`. -/
 def affineSpaceTwo_specIso (k : Type u) [Field k] :
     AffineSpaceOverField k 2 ≅ Spec (CommRingCat.of (MvPolynomial (Fin 2) k)) :=

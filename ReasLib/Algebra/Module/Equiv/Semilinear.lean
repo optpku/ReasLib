@@ -50,13 +50,4 @@ by
   letI := RingHomInvPair.of_ringEquiv_symm e
   exact f.toAddEquiv.toLinearEquiv (fun r x ↦ f.map_smulₛₗ r x)
 
-/-- The linear view has the same underlying function as the original semilinear equivalence. -/
-@[simp, stacks 052N "semilinear equivalence linear view application"]
-theorem ofSemilinear_apply
-    (e : R ≃+* S)
-    (f : @LinearEquiv R S _ _ (e : R →+* S) (e.symm : S →+* R)
-      (RingHomInvPair.of_ringEquiv e)
-      (RingHomInvPair.of_ringEquiv_symm e) M N _ _ _ _) (x : M) :
-    ofSemilinear e f x = f x := sorry
-
 end LinearEquiv

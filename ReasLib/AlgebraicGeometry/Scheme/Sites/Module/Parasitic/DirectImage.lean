@@ -30,23 +30,4 @@ universe u
 
 namespace SheafOfModules.IsParasiticOne
 
-/-- The direct image of a parasitic module sheaf along a scheme morphism is
-parasitic on the corresponding standard big site. -/
-theorem modulePushforward
-    {S T : Scheme.{u}} (τ : StandardTopology) (f : T ⟶ S)
-    {ℱ : RingedSite.ModuleCat.{u + 1}
-      (StandardTopology.Big.ringedSite τ T)} (hℱ : IsParasiticOne ℱ) :
-    IsParasiticOne
-      ((StandardTopology.Big.pullbackRingedHom τ f).modulePushforward.obj ℱ) := sorry
-
-/-- Every higher direct image of a parasitic module sheaf along a scheme
-morphism is parasitic on the corresponding standard big site. -/
-theorem higherDirectImageModule
-    {S T : Scheme.{u}} (τ : StandardTopology) (f : T ⟶ S)
-    {ℱ : RingedSite.ModuleCat.{u + 1}
-      (StandardTopology.Big.ringedSite τ T)} (hℱ : IsParasiticOne ℱ)
-    (i : ℕ) :
-    IsParasiticOne
-      (StandardTopology.Big.higherDirectImageModule τ f ℱ i) := sorry
-
 end SheafOfModules.IsParasiticOne

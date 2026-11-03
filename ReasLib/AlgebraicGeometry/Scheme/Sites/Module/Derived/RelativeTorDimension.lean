@@ -26,20 +26,4 @@ namespace AlgebraicGeometry.Scheme.SiteRestriction
 
 variable {X Y : Scheme.{u}}
 
-/-- Relative Tor-amplitude in any fixed integer interval is preserved and reflected
-by canonical inverse image from the small Zariski site to the small étale site. -/
-theorem hasTorAmplitudeInOver_iff (f : X ⟶ Y)
-    (E : ModuleDerived.{u + 1} (smallCommRingedSite .zariski X)) (a b : ℤ) :
-    HasTorAmplitudeInOver (zariskiCommRingedHom f) E a b ↔
-      HasTorAmplitudeInOver (Scheme.Etale.Small.commRingedHom f)
-        ((commSmallEtaleToZariskiDerived X).obj E) a b := sorry
-
-/-- Covering-local finite relative Tor dimension is preserved and reflected
-by canonical inverse image from the small Zariski site to the small étale site. -/
-theorem locallyHasFiniteTorDimensionOver_iff (f : X ⟶ Y)
-    (E : ModuleDerived.{u + 1} (smallCommRingedSite .zariski X)) :
-    LocallyHasFiniteTorDimensionOver (zariskiCommRingedHom f) E ↔
-      LocallyHasFiniteTorDimensionOver (Scheme.Etale.Small.commRingedHom f)
-        ((commSmallEtaleToZariskiDerived X).obj E) := sorry
-
 end AlgebraicGeometry.Scheme.SiteRestriction

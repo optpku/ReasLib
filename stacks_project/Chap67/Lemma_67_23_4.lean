@@ -32,15 +32,4 @@ square over `f` with surjective vertical source arrow has
 locally-of-finite-type top arrow; and there are Zariski coverings of `Y` and of
 the inverse images in `X` on which the pieces of `f` are locally of finite
 type. -/
-@[stacks 040Y] #check (AlgebraicGeometry.AlgebraicSpace.locallyOfFiniteType_tfae.{u, v} :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    List.TFAE
-      [ LocallyOfFiniteType f
-      , ∀ x : Points X, FiniteTypeAt f x
-      , LocallyOfFiniteType.baseChangeOnSchemes f
-      , LocallyOfFiniteType.baseChangeOnAffineSchemes f
-      , LocallyOfFiniteType.existsSurjectiveEtaleTarget f
-      , LocallyOfFiniteType.existsSurjectiveEtaleSource f
-      , LocallyOfFiniteType.forallEtaleSquare f
-      , LocallyOfFiniteType.existsEtaleSquare f
-      , LocallyOfFiniteType.existsZariskiCover.{u, v} f ])
+

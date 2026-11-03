@@ -22,11 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- A scheme covered by two complementary affine opens is affine. -/
-@[stacks 01I5]
-theorem isAffine_of_isCompl_of_isAffineOpen
-    {X : Scheme.{u}} {U V : X.Opens}
-    (hcompl : IsCompl U V) (hU : IsAffineOpen U) (hV : IsAffineOpen V) :
-    IsAffine X := sorry
-
 end AlgebraicGeometry.Scheme

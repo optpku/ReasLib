@@ -22,9 +22,6 @@ complete-ring specialization.
 
 /- Lemma 10.96.12: if `R` is `I`-adically complete, the reduction of `M`
 modulo `I` is finite, and the adic intersection vanishes, then `M` is finite. -/
-@[stacks 031D]
-#check @Module.Finite.of_quotient_of_ringComplete_of_iInf_pow_smul_eq_bot
 
 /- Weaker ring-side precompleteness companions. -/
-#check @Module.Finite.of_quotient_of_iInf_pow_smul_eq_bot
-#check @Module.Finite.of_quotient_of_isHausdorff
+

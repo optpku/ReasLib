@@ -157,10 +157,5 @@ def comul (n : ℕ) :
       rcases (Ideal.mem_span_singleton.mp (by simpa [relationIdeal] using hp)) with ⟨q, rfl⟩
       simp [hx])
 
-/-- Comultiplication sends the universal coordinate to its tensor square. -/
-theorem comul_generator (n : ℕ) :
-    comul.{u} n (generator.{u} n) =
-      generator.{u} n ⊗ₜ[ULift.{u} ℤ] generator.{u} n := sorry
-
 end CoordinateRing
 end AlgebraicGeometry.RootsOfUnity

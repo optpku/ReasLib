@@ -19,19 +19,6 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 
 universe u v w
 
-/-- A power-torsion module over a local ring embeds into a finite product of copies of
-an injective hull of the residue field when its maximal-ideal socle has finite dimension. -/
-theorem Module.exists_injective_to_pi_of_isIdealPowerTorsion
-    (R : Type u) (E : Type v) (M : Type w) [CommRing R] [IsLocalRing R]
-    [AddCommGroup E] [Module R E] [Module.Injective R E]
-    [AddCommGroup M] [Module R M]
-    (ι : IsLocalRing.ResidueField R →ₗ[R] E) (hι : ι.IsInjectiveHull)
-    (hM : Module.IsIdealPowerTorsion (IsLocalRing.maximalIdeal R) M) (n : ℕ)
-    (hsocle : Nonempty
-      ((IsLocalRing.maximalIdeal R).powerAnnihilatedSubmodule M 1 ≃ₗ[R]
-        (Fin n → IsLocalRing.ResidueField R))) :
-    ∃ f : M →ₗ[R] (Fin n → E), Function.Injective f := sorry
-
 /-- The maximal-ideal torsion submodule of a module over a local ring is a module over
 the residue field. -/
 instance Submodule.instModuleResidueFieldTorsionByMaximalIdeal

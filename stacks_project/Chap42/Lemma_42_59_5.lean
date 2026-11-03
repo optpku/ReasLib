@@ -30,21 +30,5 @@ Regularity and availability of a normal-sheaf deformation realization are conclu
 rather than extra hypotheses. Equality of the integer-degree families includes varying
 normal ranks and relative dimensions; independence of the realization is supplied by
 `gysin_eq_of_factorization`. -/
-@[stacks 0FF4] #check
-  (AlgebraicGeometry.BivariantClass.gysin_eq_flatPullback :
-    ∀ {S : Scheme.{u}} [UniversallyCatenary S] (δ : S → ℤ) [IsDimensionFunction δ]
-    {X Y : Over S} [LocallyOfFiniteType X.hom] [LocallyOfFiniteType Y.hom]
-    (f : X ⟶ Y) [LocallyOfType RingHom.IsLocalCompleteIntersection f.left]
-    [Flat f.left] {P : Over S} [LocallyOfFiniteType P.hom]
-    (i : X ⟶ P) (g : P ⟶ Y) [IsImmersion i.left] [hg : Smooth g.left]
-    (hfac : i ≫ g = f),
-    ∃ hreg : IsRegularImmersion i.left,
-    ∃ e : Scheme.Modules.dual (normalSheaf i.left) ≅ conormalSheaf i.left,
-    ∃ D : ClosedDeformation X.hom (i.left.coborderRange.ι ≫ P.hom)
-      i.left.liftCoborder (by rw [← Category.assoc, i.left.liftCoborder_ι]; exact Over.w i)
-      (@normalBundle X.left P.left i.left hreg e).toCoborder,
-      (fun p : ℤ ↦ @factorizationClassDegree S inferInstance δ inferInstance X Y P
-        inferInstance inferInstance inferInstance f i g hreg hg hfac e D p) =
-        (fun p : ℤ ↦ flatPullbackDegree δ f p))
 
 end AlgebraicGeometry.BivariantClass

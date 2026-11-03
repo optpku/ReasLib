@@ -16,11 +16,4 @@ universe u
 
 namespace AlgebraicGeometry.RelativePicard
 
-/-- Over a separably closed field, the relative Picard functor of a smooth projective curve is
-representable. -/
-@[instance]
-theorem functor_isRepresentable_of_smoothProjectiveCurve
-    {k : Type u} [Field k] [IsSepClosed k] (X : SchemeOverField k) [Curve X]
-    [Smooth X.hom] [Projective X.hom] : (functor X).obj.IsRepresentable := sorry
-
 end AlgebraicGeometry.RelativePicard

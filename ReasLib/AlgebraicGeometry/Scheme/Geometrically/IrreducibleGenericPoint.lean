@@ -35,25 +35,7 @@ section
 variable {k : Type u} [Field k]
 variable {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
 
-/-- For an irreducible scheme, geometric irreducibility is equivalent to geometric irreducibility
-of the residue-field spectrum at any chosen generic point. -/
-theorem iff_residueField
-    [IrreducibleSpace X] (ξ : X) (hξ : ξ ∈ genericPoints X) :
-    GeometricallyIrreducible f ↔
-      GeometricallyIrreducible
-        (Spec.map (CommRingCat.ofHom
-          (Scheme.Hom.ResidueField.mapOfSpec f ξ))) := sorry
-
 namespace ResidueField
-
-/-- At a generic point of an irreducible scheme, geometric irreducibility of the residue-field
-spectrum is equivalent to triviality of the separable closure of the base field. -/
-theorem iff_separableClosure_eq_bot
-    [IrreducibleSpace X] (ξ : X) (hξ : ξ ∈ genericPoints X) :
-      GeometricallyIrreducible
-        (Spec.map (CommRingCat.ofHom
-          (Scheme.Hom.ResidueField.mapOfSpec f ξ))) ↔
-      Scheme.Hom.ResidueField.separableClosureOfSpec f ξ = ⊥ := sorry
 
 end ResidueField
 

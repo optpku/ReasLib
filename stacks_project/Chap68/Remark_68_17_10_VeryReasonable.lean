@@ -20,8 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (IsVeryReasonable : {S : Scheme.{u}} → AlgebraicSpace S → Prop)
-
-#check (VeryReasonable : {S : Scheme.{u}} → {X Y : AlgebraicSpace S} → (X ⟶ Y) → Prop)
-
 end AlgebraicGeometry.AlgebraicSpace

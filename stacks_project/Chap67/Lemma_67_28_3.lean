@@ -28,13 +28,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.28.3: A base change of a morphism of finite presentation is of
 finite presentation. The same holds for locally of finite presentation. -/
-@[stacks 03XR] #check
-  (AlgebraicGeometry.AlgebraicSpace.finitePresentation_isStableUnderBaseChange :
-    ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderBaseChange
-      (@FinitePresentation S : MorphismProperty (AlgebraicSpace S)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.locallyOfFinitePresentation_isStableUnderBaseChange :
-  ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderBaseChange
-    (@LocallyOfFinitePresentation S : MorphismProperty (AlgebraicSpace S)))
 
 end AlgebraicGeometry.AlgebraicSpace

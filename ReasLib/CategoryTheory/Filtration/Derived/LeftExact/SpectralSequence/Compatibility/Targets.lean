@@ -21,16 +21,13 @@ namespace CategoryTheory.FilteredComplex.RightDerived.Finite
 
 export CategoryTheory.FilteredObject.Finite.RightDerived.SpectralSequence
   (gradedPieceComplex underlyingComplex gradedPieceComplexMap underlyingComplexMap
-    gradedPieceSource underlyingSource gradedPieceSourceMap underlyingSourceMap gradedPiece
-    underlying gradedPieceMap underlyingMap gradedPieceMap_id gradedPieceMap_comp underlyingMap_id
-    underlyingMap_comp)
+    gradedPieceSource underlyingSource gradedPieceSourceMap underlyingSourceMap 
+         
+    )
 
 namespace GradedPiece
 
 export CategoryTheory.FilteredObject.Finite.Plus.GradedPiece (cochain homotopy)
-
-export CategoryTheory.FilteredObject.Finite.RightDerived.SpectralSequence.GradedPiece
-  (functor functor_obj functor_map)
 
 end GradedPiece
 
@@ -38,22 +35,13 @@ namespace Underlying
 
 export CategoryTheory.FilteredObject.Finite.Plus.Forget (cochain homotopy)
 
-export CategoryTheory.FilteredObject.Finite.RightDerived.SpectralSequence.Underlying
-  (functor functor_obj functor_map)
-
 end Underlying
 
 namespace PageOne
 
-export CategoryTheory.FilteredObject.Finite.RightDerived.SpectralSequence.PageOne
-  (functor obj map functor_obj functor_map)
-
 end PageOne
 
 namespace Abutment
-
-export CategoryTheory.FilteredObject.Finite.RightDerived.SpectralSequence.Abutment
-  (functor obj map functor_obj functor_map)
 
 end Abutment
 

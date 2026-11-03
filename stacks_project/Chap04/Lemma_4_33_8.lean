@@ -24,8 +24,6 @@ variable (e : CategoryTheory.Bicategory.Equivalence X Y)
 fibred over `C`. The statement retains the canonical bicategorical equivalence object `X ≌ Y`;
 `BasedFunctor.IsEquivalence` and `BasedFunctor.asEquivalence` provide the corresponding
 property/choice API when a particular based functor is fixed. -/
-@[stacks 042G]
-#check (Equivalence.isFibered_iff e : X.p.IsFibered ↔ Y.p.IsFibered)
 
 end BasedCategory
 end CategoryTheory

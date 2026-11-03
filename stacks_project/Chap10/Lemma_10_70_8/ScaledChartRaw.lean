@@ -20,6 +20,4 @@ meaning.  The named ReasLib scaling map is the stable owner.
 
 /- Lemma 10.70.8 (0BBI): recall the underlying ring map and its canonical
 `R`-algebra refinement. -/
-@[stacks 0BBI] #check @AffineBlowupChart.Scaling.toRingHom
-#check @AffineBlowupChart.Scaling.toRingHom_algebraMap
-#check @AffineBlowupChart.Scaling.map
+

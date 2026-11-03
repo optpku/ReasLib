@@ -71,11 +71,8 @@ Chapter 7 theorem
 
 /- Companion recall: the owner-scoped open-map specialization already packages the direct-image
 comparison in the source-facing form used here. -/
-#check @IsOpenMap.cocontinuousPushforwardIso
 
 /- Example 7.21.3, direct-image side: the cocontinuous pushforward attached to the open-subspace
 functor agrees with the usual direct image `j_*`. -/
-@[stacks 00XP] #check
-  (Opens.isOpenEmbedding U).isOpenMap.cocontinuousPushforwardIso
 
 end

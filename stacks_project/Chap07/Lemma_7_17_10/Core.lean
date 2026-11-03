@@ -24,8 +24,5 @@ not a public Chapter 7 API.
 
 @[stacks 0GS0] #check @CategoryTheory.Sheaf.sheafifyColimitIso
 
-#check @CategoryTheory.Sheaf.sheafifyColimitIso_ι_hom
-#check @CategoryTheory.Sheaf.sheafifyColimitIso_ι_inv
 #check @CategoryTheory.Presieve.ofArrows_uncurry_eq
-#check @Ordinal.ToType.exists_upperBound_of_lift_mk_lt_cof
-#check @CategoryTheory.Precoverage.FilteredColimitSections.isIso_of_ordinal
+

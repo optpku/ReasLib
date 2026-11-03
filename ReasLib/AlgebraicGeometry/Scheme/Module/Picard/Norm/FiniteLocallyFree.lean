@@ -32,12 +32,6 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X Y : Scheme.{u}} (π : X ⟶ Y) (d : ℕ)
 
-/-- The section rings over affine opens of a finite locally free morphism of constant rank `d`
-are finite locally free of rank `d`. -/
-theorem finiteLocallyFreeOfRank_on_affineOpens [IsFiniteLocallyFreeOfRank π d]
-    (U : Y.Opens) (hU : IsAffineOpen U) :
-    Module.FiniteLocallyFreeOfRank (Γ(Y, U)) (Γ(X, π ⁻¹ᵁ U)) d := sorry
-
 namespace FiniteMorphismNorm
 
 variable {π : X ⟶ Y}
@@ -53,11 +47,5 @@ def IsDeterminant (N : FiniteMorphismNorm π) : Prop :=
     N.baseChange U hU S x = Algebra.norm S x
 
 end FiniteMorphismNorm
-
-/-- A finite locally free morphism of constant positive rank admits a norm satisfying the power
-and zero-locus conditions, universally characterized by determinants after scalar extension. -/
-@[stacks 0BD2]
-theorem exists_norm_of_finiteLocallyFreeOfRank [IsFiniteLocallyFreeOfRank π d] (hd : 1 ≤ d) :
-    ∃ N : FiniteMorphismNorm π, IsFiniteMorphismNorm π d N ∧ N.IsDeterminant := sorry
 
 end AlgebraicGeometry.Scheme

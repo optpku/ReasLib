@@ -22,9 +22,6 @@ file retains the Stacks-facing recall entry.
 
 /- Lemma 10.110.9 (Stacks tag `00OF`): if `R → S` is a flat local homomorphism of local
 Noetherian rings and `S` is regular local, then `R` is regular local. -/
-@[stacks 00OF]
-#check @IsRegularLocalRing.of_flat_localHom_of_regularTarget
 
 /- The map-first owner underlying the algebra-map specialization. -/
-@[stacks 00OF "map-first regularity descent"]
-#check @RingHom.Flat.isRegularLocalRing_of_isLocalHom
+

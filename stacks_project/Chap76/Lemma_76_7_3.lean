@@ -33,23 +33,9 @@ namespace Hom
 /- Lemma 76.7.3 (1): For a morphism `f : X ⟶ Y` of algebraic spaces over a scheme `S` and a
 commutative square with étale vertical arrows `a : U ⟶ X` and `b : V ⟶ Y`,
 `Modules.restrict (relativeDifferentials f) a` is isomorphic to `relativeDifferentials ψ`. -/
-@[stacks 04CU] #check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.restrict_relativeDifferentials :
-    ∀ {S : Scheme.{u}} {X Y U V : AlgebraicSpace S}
-    (f : X ⟶ Y) (ψ : U ⟶ V) (a : U ⟶ X) (b : V ⟶ Y)
-    [Etale a] [Etale b] (sq : CommSq a ψ f b),
-    IsIsomorphic (Modules.restrict (relativeDifferentials f) a) (relativeDifferentials ψ))
 
 /- Lemma 76.7.3 (2): If `U` and `V` are schemes, the restricted sheaf of differentials agrees
 with `RingedSpace.Hom.differentials` of the morphism of schemes `U ⟶ V`. -/
-@[stacks 04CU] #check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.restrict_relativeDifferentials_ofOver :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {U V : Over S}
-    (f : X ⟶ Y) (ψ : U ⟶ V) (a : ofOver U ⟶ X) (b : ofOver V ⟶ Y)
-    [Etale a] [Etale b] (sq : CommSq a (ofOverMap ψ) f b),
-    IsIsomorphic
-      ((Modules.restrictToScheme U).obj (Modules.restrict (relativeDifferentials f) a))
-      (RingedSpace.Hom.differentials ψ.left.toShHom))
 
 end Hom
 

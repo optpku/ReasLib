@@ -25,15 +25,6 @@ namespace Of
 namespace UpperShriek
 
 /- Lemma 48.18.4 -/
-@[stacks 0BZZ] #check
-  (AlgebraicGeometry.Scheme.Compactification.Of.UpperShriek.fiberPullback_isDualizingComplex :
-    ∀ {S : Scheme.{u}} [IsNoetherian S]
-      {X Y : FiniteTypeSeparatedOver S} (f : X ⟶ Y) [Flat f.hom.left]
-      (P : Of Y.obj.left (Over.mk f.hom.left))
-      (A : DerivedQCoh.PlusRightAdjoint (ambientMorphism P)) (y : Y.obj.left),
-      IsDualizingComplex
-        ((DerivedQCoh.pullback (fiberι f.hom.left y)).obj
-          (dualizingObject f P A)).obj)
 
 end UpperShriek
 end Of

@@ -23,9 +23,3 @@ universe u
 
 variable {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
 
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.System G : Type (u + 1))
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.System.of :
-  (F : AlgebraicSpace.QCoh G.U.left) →
-  (action : (AlgebraicSpace.QCoh.pullback G.t.left).obj F ⟶
-    (AlgebraicSpace.QCoh.pullback G.s.left).obj F) →
-  Cocycle G F action → Unit G F action → System G)

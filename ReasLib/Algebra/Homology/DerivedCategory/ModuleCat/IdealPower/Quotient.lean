@@ -57,32 +57,4 @@ abbrev system (I : Ideal A) :
   Ideal.PowerQuotient.positiveSystem I (ModuleCat.of A A) ⋙
     ModuleCat.single0Functor
 
-/-- The fixed-right derived-tensor tower
-`((A ⧸ I ^ (n + 1))[0] ⊗ᴸ K)_n`. -/
-@[stacks 0922 "positive ideal-power quotient derived tensor system"]
-abbrev tensorSystem (I : Ideal A) (K : DerivedCategory (ModuleCat A)) :
-    SequentialInverseSystem (DerivedCategory (ModuleCat A)) :=
-  system I ⋙ derivedTensorProduct K
-
-/-- The object formula for the positive ideal-power derived system. -/
-@[simp, stacks 0922 "positive ideal-power derived system object"]
-theorem system_obj (I : Ideal A) (n : ℕ) :
-    (system I).obj (op n) = stage I n := sorry
-
-/-- The successor map formula for the positive ideal-power derived system. -/
-@[simp, stacks 0922 "positive ideal-power derived system transition"]
-theorem system_stepMap (I : Ideal A) (n : ℕ) :
-    (system I).stepMap n = step I n := sorry
-
-/-- The object formula after tensoring the ideal-power system with `K`. -/
-@[simp, stacks 0922 "positive ideal-power derived tensor system object"]
-theorem tensorSystem_obj (I : Ideal A) (K : DerivedCategory (ModuleCat A)) (n : ℕ) :
-    (tensorSystem I K).obj (op n) = (derivedTensorProduct K).obj (stage I n) := sorry
-
-/-- The successor map formula after tensoring the ideal-power system with `K`. -/
-@[simp, stacks 0922 "positive ideal-power derived tensor system transition"]
-theorem tensorSystem_stepMap
-    (I : Ideal A) (K : DerivedCategory (ModuleCat A)) (n : ℕ) :
-    (tensorSystem I K).stepMap n = (derivedTensorProduct K).map (step I n) := sorry
-
 end CategoryTheory.DerivedCategory.IdealPower

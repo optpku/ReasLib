@@ -22,10 +22,7 @@ finite-presentation API.  Both clauses retain the source assumption that `A → 
 
 /- Lemma 15.25.7 (1): a flat local algebra essentially of finite type over a valuation ring is
 essentially of finite presentation. -/
-@[stacks 0GSE "Lemma 15.25.7 (1)"]
-#check @Algebra.EssFinitePresentation.ofFlatEssFiniteTypeLocalValuationRing
 
 /- Lemma 15.25.7 (2): a finite module over a local algebra essentially of finite type over a
 valuation ring is finitely presented when it is flat over the valuation ring. -/
-@[stacks 0GSE "Lemma 15.25.7 (2)"]
-#check @Module.FinitePresentation.ofFiniteFlatEssFiniteTypeLocalValuationRing
+

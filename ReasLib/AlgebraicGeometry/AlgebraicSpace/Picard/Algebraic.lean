@@ -34,24 +34,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Picard
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- The natural 1-morphism from the Picard groupoid fibration to the coherent-sheaf
-groupoid fibration sends each invertible module to its underlying coherent sheaf. -/
-def toCohHom (f : X ⟶ B) [Flat f] [FinitePresentation f] [Proper f] :
-    toGroupoids f ⟶ CohStack.toGroupoids f :=
-  ofBasedFunctor (BasedFunctor.ofFunctor (toCoh f) (toCoh_p f))
-
-/-- The underlying functor of the Picard-to-coherent-sheaf 1-morphism is `toCoh f`. -/
-theorem toCohHom_toFunctor (f : X ⟶ B) [Flat f] [FinitePresentation f] [Proper f] :
-    FiberedCategoryOver.Groupoids.toFunctor (toCohHom f) = toCoh f := sorry
-
-/-- The Picard-to-coherent-sheaf 1-morphism commutes strictly with the projections
-to schemes over the base. -/
-theorem toCohHom_p (f : X ⟶ B) [Flat f] [FinitePresentation f] [Proper f] :
-    FiberedCategoryOver.Groupoids.toFunctor (toCohHom f) ⋙ CohStack.p f = p f := sorry
-
-/-- The Picard stack of a flat, finitely presented, proper morphism of algebraic
-spaces over a scheme is an algebraic stack in Hom-universe `u + 1`. -/
-instance instAlgebraicStack (f : X ⟶ B) [Flat f] [FinitePresentation f] [Proper f] :
-    CohStack.AlgebraicStack (toGroupoids f) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Picard

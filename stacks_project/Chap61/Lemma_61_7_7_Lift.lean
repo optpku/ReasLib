@@ -26,13 +26,6 @@ quotient comparison are owned by `ReasLib.Algebra.Category.CommAlgCat.IndEtale.L
   ∀ (A T : Type u) [CommRing A] [CommRing T] [Algebra A T], Type u)
 
 /- The lift functor is the right-adjoint candidate for reduction. -/
-#check (CommAlgCat.IndEtale.lift :
-  ∀ {A : Type u} [CommRing A] (I : Ideal A),
-    CommAlgCat.IndEtale.{u} (A ⧸ I) ⥤ CommAlgCat.IndEtale.{u} A)
 
 /- The counit comparison is the quotient descent map. -/
-#check (CommAlgCat.IndEtale.counitApp :
-  ∀ {A : Type u} [CommRing A] (I : Ideal A)
-    (Cbar : CommAlgCat.IndEtale.{u} (A ⧸ I)),
-    (CommAlgCat.IndEtale.reduction I).obj
-        ((CommAlgCat.IndEtale.lift I).obj Cbar) ⟶ Cbar)
+

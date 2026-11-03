@@ -26,18 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.GenericPointCoproduct.FiniteComponents
 
-/-- Finite irreducible components on compact opens make the generic-point
-residue-field coproduct map quasi-compact. -/
-@[stacks 035P]
-instance genericPointsQuasiCompact (X : Scheme.{u})
-    [Scheme.HasFiniteIrreducibleComponentsOnCompactOpens X] :
-    QuasiCompact (genericPointSpectrumCoproductTo X) := sorry
-
-/-- Finite irreducible components on compact opens make the generic-point
-residue-field coproduct map quasi-separated. -/
-@[stacks 035P]
-instance genericPointsQuasiSeparated (X : Scheme.{u})
-    [Scheme.HasFiniteIrreducibleComponentsOnCompactOpens X] :
-    QuasiSeparated (genericPointSpectrumCoproductTo X) := sorry
-
 end AlgebraicGeometry.GenericPointCoproduct.FiniteComponents

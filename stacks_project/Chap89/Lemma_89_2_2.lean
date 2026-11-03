@@ -30,14 +30,5 @@ a morphism in the category `ProperIsoOverPuncturedSpectrum A` (89.2.0.1). If
 the induced morphism of special fibres
 `overBaseChange g q (residueFieldHom (Spec (.of A)) (IsLocalRing.closedPoint A))`
 is a closed immersion, then `g` is a closed immersion. -/
-@[stacks 0AGM]
-#check (AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion.of_specialFiber :
-    ∀ (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    {X Y : AlgebraicSpace (Spec (.of A))} (g : X ⟶ Y) (q : Y ⟶ specSpace A)
-    (hX : IsProperIsoOverOpen (g ≫ q) (puncturedι A))
-    (hY : IsProperIsoOverOpen q (puncturedι A))
-    [IsClosedImmersion
-      (overBaseChange g q (residueFieldHom (Spec (.of A)) (IsLocalRing.closedPoint A)))],
-    IsClosedImmersion g)
 
 end AlgebraicGeometry.AlgebraicSpace

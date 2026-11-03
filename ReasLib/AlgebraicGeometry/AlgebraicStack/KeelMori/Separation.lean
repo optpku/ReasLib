@@ -29,22 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- The uniform categorical moduli algebraic space of a quasi-separated
-algebraic stack with finite inertia is absolutely quasi-separated. -/
-theorem isAbsolutelyQuasiSeparated_of_isUniformCategoricalModuliSpace
-    {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    [IsFinite (forget.{u + 1, u, u, u + 1} X)] {M : AlgebraicSpace S}
-    (f : X ⟶ M.toGroupoids) [IsUniformCategoricalModuliSpace f]
-    [IsQuasiSeparated X] : AlgebraicSpace.IsAbsolutelyQuasiSeparated M :=
-  sorry
-
-/-- The uniform categorical moduli algebraic space of a separated algebraic
-stack with finite inertia is absolutely separated. -/
-theorem isAbsolutelySeparated_of_isUniformCategoricalModuliSpace
-    {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    [IsFinite (forget.{u + 1, u, u, u + 1} X)] {M : AlgebraicSpace S}
-    (f : X ⟶ M.toGroupoids) [IsUniformCategoricalModuliSpace f]
-    [IsSeparated X] : AlgebraicSpace.IsAbsolutelySeparated M :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

@@ -25,18 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (ofRelativelyRepresentable :
-  {S : Scheme.{u}} → {F : AlgebraicSpace S} → {G : (Over S)ᵒᵖ ⥤ Type u} →
-    (a : G ⟶ F.functorOfPoints) → yoneda.relativelyRepresentable a → AlgebraicSpace S)
-
-#check (ofRelativelyRepresentable_functorOfPoints :
-  {S : Scheme.{u}} → {F : AlgebraicSpace S} → {G : (Over S)ᵒᵖ ⥤ Type u} →
-    (a : G ⟶ F.functorOfPoints) → (ha : yoneda.relativelyRepresentable a) →
-      (ofRelativelyRepresentable a ha).functorOfPoints = G)
-
-#check (ofRelativelyRepresentable_hom :
-  {S : Scheme.{u}} → {F : AlgebraicSpace S} → {G : (Over S)ᵒᵖ ⥤ Type u} →
-    (a : G ⟶ F.functorOfPoints) → (ha : yoneda.relativelyRepresentable a) →
-      ofRelativelyRepresentable a ha ⟶ F)
-
 end AlgebraicGeometry.AlgebraicSpace

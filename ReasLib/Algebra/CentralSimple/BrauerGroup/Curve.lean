@@ -16,12 +16,6 @@ universe u
 
 namespace BrauerGroup
 
-/-- Every Brauer class of the function field of a curve over an algebraically closed
-field is the neutral class. -/
-theorem eq_one_of_curve {k : Type u} [Field k] [IsAlgClosed k]
-    (X : AlgebraicGeometry.SchemeOverField k) [AlgebraicGeometry.Curve X]
-    (A : Br(X.left.functionField)) : A = 1 := sorry
-
 end BrauerGroup
 
 end

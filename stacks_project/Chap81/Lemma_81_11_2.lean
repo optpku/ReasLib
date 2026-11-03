@@ -17,9 +17,4 @@ universe u
 
 /- Lemma 81.11.2: In Situation 81.10.6 the functor (81.11.0.1) reflects
 isomorphisms. -/
-@[stacks 0AF5] #check
-  (AlgebraicGeometry.AlgebraicSpace.FormalGlueing.functor_reflectsIsomorphisms :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : Y ⟶ X) (i : Z ⟶ X)
-      [QuasiCompact f] [QuasiSeparated f] [IsClosedImmersion i] [FinitePresentation i]
-      [IsFormalGlueing f i],
-      (functor f i).ReflectsIsomorphisms)
+

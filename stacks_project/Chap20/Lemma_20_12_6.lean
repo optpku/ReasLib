@@ -21,8 +21,3 @@ and the short sheaf-level vanishing theorem in `ReasLib`; this file is only the 
 @[stacks 0A36 "unions of finite Cech intersections"]
 #check @TopCat.Presheaf.Cech.IsUnionOfFiniteIntersections
 
-@[stacks 0A36 "finite-intersection union inclusion"]
-#check @TopCat.Presheaf.Cech.IsUnionOfFiniteIntersections.le_iSup
-
-@[stacks 0A36 "positive-degree Cech vanishing from surjective restrictions"]
-#check @TopCat.Sheaf.Cohomology.Cech.isZero_of_surjective_restrictions

@@ -18,16 +18,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.RelativeProj
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
-variable {𝒜 : GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X)}
-variable {deg : DegreePieces 𝒜} (F : ProjFunctor X 𝒜)
-variable (hF : F.IsAssociatedToQuadruples deg)
-
-/-- Every integer-degree canonical twist on relative Proj is quasi-coherent. -/
-theorem CanonicalTwists.obj_isQuasicoherent (n : ℤ) :
-    (CanonicalTwists.obj F hF n).IsQuasicoherent := sorry
-
-/-- The canonical integer-graded algebra of twists on relative Proj is quasi-coherent. -/
-theorem algebra_isQuasicoherent :
-    (CanonicalTwists.algebra F hF).IsQuasicoherent := sorry
 
 end AlgebraicGeometry.AlgebraicSpace.RelativeProj

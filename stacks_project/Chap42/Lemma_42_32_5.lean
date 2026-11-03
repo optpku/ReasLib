@@ -25,14 +25,5 @@ namespace AlgebraicGeometry.Scheme
 invertible modules admits a finite-type flat relative-dimension-one splitting
 into two line bundles, with scheme-theoretic union and intersection properties,
 and the construction is compatible with arbitrary same-universe base change. -/
-@[stacks 0F97] #check (AlgebraicGeometry.Scheme.existsTensorSectionSplitting :
-  ∀ (Y : Scheme.{u}) (L₁ L₂ : Y.Modules)
-      [Modules.Invertible L₁] [Modules.Invertible L₂]
-      (s : (L₁ ⊗ L₂).sections),
-    ∃ C : TensorSectionSplitting L₁ L₂ s,
-      ∀ {Y' : Scheme.{u}} (g : Y' ⟶ Y),
-        ∃ C' : TensorSectionSplitting ((Modules.pullback g).obj L₁)
-          ((Modules.pullback g).obj L₂) (Modules.pullbackTensorSection g s),
-          Nonempty (C.BaseChange g C'))
 
 end AlgebraicGeometry.Scheme

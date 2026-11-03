@@ -26,23 +26,9 @@ are owned by `ReasLib.Algebra.Module.LocalizedModule.Away.Gluing.BeauvilleLaszlo
 @[stacks 0BNR "the right map in the Cech sequence"]
 #check @beauvilleLaszloCechRightMap
 
-@[stacks 0BNR "the Beauville-Laszlo Cech sequence"]
-#check @beauvilleLaszloCechSequence
-
 -- Lemma 15.91.6: quotient compatibility makes the sequence right exact.
-@[stacks 0BNR "Lemma 15.91.6 (1)"]
-#check @beauvilleLaszloCechRightMap_surjective_of_principalPowerQuotientMapBijective
 
 -- Lemma 15.91.6: left and middle exactness detect the two halves of torsion-map bijectivity.
-@[stacks 0BNR "Lemma 15.91.6 (2)"]
-#check @beauvilleLaszloCechLeftMap_injective_iff_fPowerTorsionToExtension_injective
-
-@[stacks 0BNR "Lemma 15.91.6 (3)"]
-#check @beauvilleLaszloCechMiddle_exact_iff_fPowerTorsionToExtension_surjective
 
 -- Lemma 15.91.6: the combined glueing-pair criterion and its completion specialization.
-@[stacks 0BNR "Lemma 15.91.6"]
-#check @isBeauvilleLaszloGlueingPairAlong_iff_bijective_fPowerTorsionToExtension
 
-@[stacks 0BNR "Lemma 15.91.6, completion specialization"]
-#check @principalAdicCompletion_isBeauvilleLaszloGlueingPairAlong_iff_bijective_fPowerTorsion

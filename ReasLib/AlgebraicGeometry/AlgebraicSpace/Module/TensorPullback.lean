@@ -28,19 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-/-- The tensor product of an `𝒪_X`-module with the pullback of an `𝒪_Y`-module. -/
-noncomputable def tensorPullback {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (F : X.Modules) (f : X ⟶ Y) (G : Y.Modules) : X.Modules :=
-  tensorObj F ((pullback f).obj G)
-
-/-- `tensorPullback F f G` is the commutative presentation tensor of `F` with
-`f^* G`, transported along `toCommModules` / `ofCommModules`. -/
-theorem tensorPullback_eq {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (F : X.Modules) (f : X ⟶ Y) (G : Y.Modules) :
-    tensorPullback F f G =
-      (ofCommModules X).obj
-        (tensorObj ((toCommModules X).obj F)
-          ((toCommModules X).obj ((pullback f).obj G))) :=
-  rfl
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

@@ -25,14 +25,7 @@ universe u
 
 /- Lemma 68.6.6 (1): Let `S` be a scheme. If `f : X ⟶ Y` is an étale morphism of
 algebraic spaces over `S` and `Y` is decent, then `X` is decent. -/
-@[stacks 0ABU] #check (AlgebraicGeometry.AlgebraicSpace.IsDecent.of_etale :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [AlgebraicGeometry.AlgebraicSpace.Etale f] [AlgebraicGeometry.AlgebraicSpace.IsDecent Y],
-    AlgebraicGeometry.AlgebraicSpace.IsDecent X)
 
 /- Lemma 68.6.6 (2): Let `S` be a scheme. If `f : X ⟶ Y` is an étale morphism of
 algebraic spaces over `S` and `Y` is reasonable, then `X` is reasonable. -/
-@[stacks 0ABU] #check (AlgebraicGeometry.AlgebraicSpace.IsReasonable.of_etale :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [AlgebraicGeometry.AlgebraicSpace.Etale f] [AlgebraicGeometry.AlgebraicSpace.IsReasonable Y],
-    AlgebraicGeometry.AlgebraicSpace.IsReasonable X)
+

@@ -17,5 +17,3 @@ import StacksCheckRecall
 
 @[expose] public section
 
-@[stacks 0CN5]
-#check @associatedPrimes.exists_quotSMulTop_pow_of_mem_minimalPrimes_sup

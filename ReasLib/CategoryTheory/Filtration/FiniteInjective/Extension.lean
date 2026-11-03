@@ -56,44 +56,6 @@ structure Extension (T : A ⥤+ B) where
 
 namespace Extension
 
-/-- The canonical filtered extension attached to a left exact functor.
-
-Applying `T.obj` to every finite filtration gives a functor on finite filtered objects; restricting
-it along the inclusion of finite filtered-injective objects supplies the required source.  The
-underlying additive functor is obtained from Mathlib's `AdditiveFunctor.ofLeftExact`, so this
-construction does not choose an element of `nonempty`. -/
-@[stacks 05U0 "canonical left-exact filtered extension"]
-noncomputable def ofLeftExact (T : A ⥤ₗ B) :
-    Extension ((AdditiveFunctor.ofLeftExact A B).obj T) where
-  functor :=
-    AdditiveFunctor.of
-      ((inclusion A : category A ⥤ FilteredObject.Finite.category A) ⋙
-        FilteredObject.Finite.mapFunctor T.obj)
-  gradedIso := FilteredInjective.GradedPiece.natIso T.obj
-  forgetIso := Iso.refl _
-
-/-- Objectwise computation for the canonical left-exact filtered extension. -/
-@[stacks 05U0 "canonical left-exact extension on objects", simp]
-theorem ofLeftExact_obj (T : A ⥤ₗ B) (I : category A) :
-    ((ofLeftExact T).functor.obj).obj I =
-      (FilteredObject.Finite.mapFunctor T.obj).obj I.obj := sorry
-
-/-- Morphismwise computation for the canonical left-exact filtered extension. -/
-@[stacks 05U0 "canonical left-exact extension on morphisms", simp]
-theorem ofLeftExact_map {I J : category A} (T : A ⥤ₗ B) (f : I ⟶ J) :
-    ((ofLeftExact T).functor.obj).map f =
-      (FilteredObject.Finite.mapFunctor T.obj).map f.hom := sorry
-
-/-- Associated-graded computation for the canonical left-exact filtered extension. -/
-@[stacks 05U0 "canonical left-exact extension on graded pieces", simp]
-theorem ofLeftExact_gradedIso (T : A ⥤ₗ B) (p : ℤ) :
-    (ofLeftExact T).gradedIso p = FilteredInjective.GradedPiece.natIso T.obj p := sorry
-
-/-- Every additive functor admits an additive filtered extension on finite filtered-injective
-objects. -/
-@[stacks 05U0]
-theorem nonempty (T : A ⥤+ B) : Nonempty (Extension T) := sorry
-
 end Extension
 
 end CategoryTheory.FilteredObject.Finite.FilteredInjective

@@ -22,11 +22,4 @@ relative to `V`; for some such square with `U ⟶ X` surjective, `E|_U` is
 `m`-pseudo-coherent relative to `V`; and for every such square with `U` and `V`
 affine, `RΓ(U, E)` is `m`-pseudo-coherent relative to `𝒪_Y(V)` as a complex of
 `𝒪_X(U)`-modules. -/
-@[stacks 0CSX] #check (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.IsMPseudoCoherentOver.tfae :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y)
-    [LocallyOfFiniteType f] {E : ModuleDerived X}
-    (hE : derivedQuasiCoherentModuleProperty X E) (m : ℤ),
-    List.TFAE [IsMPseudoCoherentOver.everyEtaleSquare f E m,
-      IsMPseudoCoherentOver.existsSurjectiveEtaleSquare f E m,
-      IsMPseudoCoherentOver.everyAffineSections f E m])
+

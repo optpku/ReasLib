@@ -15,4 +15,4 @@ public import ReasLib.CategoryTheory.Sites.Localization.Representable.BaseChange
 inverse image agrees with pullback along the canonical representable
 base-change map. This is exactly the reusable functor-level comparison owned
 by ReasLib. -/
-@[stacks 04IW] #check @CategoryTheory.GrothendieckTopology.RepresentableLocalization.sheafPullbackOverPullback
+

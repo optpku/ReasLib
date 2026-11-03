@@ -29,14 +29,6 @@ is right exact and commutes with direct sums, then F(M) = M ⊗[A, φ] B by Lemm
 maps A →+* B are in bijection with isomorphism classes of monoidal functors
 ModuleCat Aᵐᵒᵖ ⥤ ModuleCat Bᵐᵒᵖ that commute with all colimits; the reusable classification is
 recorded below. -/
-@[stacks 0GP2]
-#check (ModuleCat.monoidalFunctor_isomorphic_extendScalars :
-  ∀ {A B : Type u} [CommRing A] [CommRing B]
-    (F : ModuleCat Aᵐᵒᵖ ⥤ ModuleCat Bᵐᵒᵖ) [F.Monoidal],
-    rightExactFunctor (ModuleCat Aᵐᵒᵖ) (ModuleCat Bᵐᵒᵖ) F →
-      (∀ J : Type u, PreservesColimitsOfShape (Discrete J) F) →
-        ∃! φ : A →+* B, ∃ e : F ≅ ModuleCat.extendScalars φ.op,
-          CategoryTheory.NatTrans.IsMonoidal e.hom)
 
 section CanonicalChecks
 

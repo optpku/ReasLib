@@ -44,10 +44,5 @@ variable [HasBinaryCoproducts
 /- Lemma 37.62.23: for formally unramified morphisms `i : Z ⟶ Y` and `j : Y ⟶ X`,
 if `i` is a local complete intersection morphism, then the canonical conormal transitivity
 complex is short exact. -/
-@[stacks 06BA] #check
-  (AlgebraicGeometry.FormallyUnramified.conormalTransitivity_shortExact_of_localCompleteIntersection :
-    ∀ (i : Z ⟶ Y) (j : Y ⟶ X) [FormallyUnramified i] [FormallyUnramified j]
-      [LocallyOfType RingHom.IsLocalCompleteIntersection i],
-      (complex i j).ShortExact)
 
 end AlgebraicGeometry.FormallyUnramified

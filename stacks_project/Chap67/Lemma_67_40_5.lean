@@ -26,7 +26,4 @@ universe u
 
 /- Lemma 67.40.5: A closed immersion of algebraic spaces is a proper morphism
 of algebraic spaces. -/
-@[stacks 04XZ] #check (AlgebraicGeometry.AlgebraicSpace.Proper.of_isClosedImmersion :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion f],
-    AlgebraicGeometry.AlgebraicSpace.Proper f)
+

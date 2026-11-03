@@ -28,9 +28,6 @@ variable [Functor.IsDiscreteFibration S.p]
 
 /- Lemma 4.38.4 (1): the explicit pseudo-pullback projection of categories fibred in sets is
 again fibred in sets. -/
-@[stacks 0047 "(1)"]
-#check (BasedCategory.PseudoPullback.Projection.inSets F G :
-  Functor.IsDiscreteFibration (BasedCategory.PseudoPullback F G).p)
 
 end BasedCategory.PseudoPullback
 
@@ -41,9 +38,6 @@ variable (F : X ⟶ S) (G : Y ⟶ S)
 
 /- Lemma 4.38.4 (2): the common cone on the explicit two-fibre product is a bicategorical
 two-fibre product in categories fibred in sets. -/
-@[stacks 0047 "(2)"]
-#check (CategoryTheory.TwoFibreProduct.cone.isBilimit F G :
-  (CategoryTheory.TwoFibreProduct.cone F G).IsBilimit)
 
 end FiberedCategoryOver.Sets
 

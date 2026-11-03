@@ -23,21 +23,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.IsLocallyNoetherian.of_isClosedImmersion :
-  ∀ {S : Scheme.{u}} {X Z : AlgebraicSpace S} [IsLocallyNoetherian X]
-    (i : Z ⟶ X) [IsClosedImmersion i], IsLocallyNoetherian Z)
-
-#check (AlgebraicGeometry.AlgebraicSpace.instIsLocallyNoetherian_of_isClosedImmersion :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsLocallyNoetherian X]
-    (Z : ClosedSubspace X), IsLocallyNoetherian Z.X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.isCoherent_of_pushforward_iso :
-  ∀ {S : Scheme.{u}} {X Z : AlgebraicSpace S} [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (i : Z ⟶ X) [Modules.IsSchemeTheoreticSupport F i]
-    (G : Z.Modules) [G.IsQuasicoherent] (e : (Modules.pushforward i).obj G ≅ F),
-    G.IsCoherent)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.IsSchemeTheoreticSupport.exists_coherent_module :
-  ∀ {S : Scheme.{u}} {X Z : AlgebraicSpace S} [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (i : Z ⟶ X) [Modules.IsSchemeTheoreticSupport F i],
-    ∃ G : Z.Modules, G.IsCoherent ∧ Nonempty ((Modules.pushforward i).obj G ≅ F))

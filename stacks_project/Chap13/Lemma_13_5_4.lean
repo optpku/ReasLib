@@ -19,9 +19,3 @@ canonical owner is the cone-defined system of the functor kernel, rather than a 
 fraction-calculus construction.
 -/
 
-@[stacks 05R4] #check @CategoryTheory.Functor.kernel_trW_eq_inverseImage_isomorphisms
-
-@[stacks 05R4] #check @CategoryTheory.Functor.kernel_trW_isSaturatedMultiplicativeSystem
-
-@[stacks 05R4] #check
-  @CategoryTheory.Functor.inverseImage_isomorphisms_isSaturatedMultiplicativeSystem

@@ -28,29 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-/-- Finite presentation of a module is equivalent to finite presentation of its
-pullback in a cartesian first-order thickening square, when the module is flat
-over the thickened base. -/
-theorem isFinitePresentation_iff_pullback {S : Scheme.{u}}
-    {X X' T T' : AlgebraicSpace S} (i : X ⟶ X') (f : X ⟶ T) (f' : X' ⟶ T')
-    (t : T ⟶ T') [IsFirstOrderThickening t] (hcart : IsPullback i f f' t)
-    (F' : X'.Modules) (hflat : flatOver F' f') :
-    F'.IsFinitePresentation ↔ ((pullback i).obj F').IsFinitePresentation :=
-  sorry
-
-/-- In a cartesian square over a first-order thickening, a module flat over the
-thickened base is finitely presented exactly when its pullback is finitely
-presented. On either space this is also equivalent to being quasi-coherent and
-finitely presented. -/
-@[stacks 08W7]
-theorem isFinitePresentation_tfae {S : Scheme.{u}} {X X' T T' : AlgebraicSpace S}
-    (i : X ⟶ X') (f : X ⟶ T) (f' : X' ⟶ T') (t : T ⟶ T')
-    [IsFirstOrderThickening t] (hcart : IsPullback i f f' t)
-    (F' : X'.Modules) (hflat : flatOver F' f') :
-    List.TFAE
-      [F'.IsQuasicoherent ∧ F'.IsFinitePresentation, F'.IsFinitePresentation,
-        ((pullback i).obj F').IsQuasicoherent ∧ ((pullback i).obj F').IsFinitePresentation,
-        ((pullback i).obj F').IsFinitePresentation] :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

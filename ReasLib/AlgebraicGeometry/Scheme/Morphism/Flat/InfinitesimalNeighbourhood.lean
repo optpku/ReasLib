@@ -19,14 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.InfinitesimalNeighbourhood
 
-/-- A morphism between locally Noetherian schemes is flat at every point above a closed
-subscheme if all its pullbacks to the infinitesimal neighbourhoods are flat. -/
-@[stacks 0D4G]
-theorem flatAt_of_flat_pullbacks {X S Z : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsLocallyNoetherian S]
-    (f : X ⟶ S) (i : Z ⟶ S) [IsClosedImmersion i]
-    [hflat : ∀ n : ℕ, Flat (pullback.snd f (toAmbient i n))]
-    (x : X) (hx : f x ∈ Set.range i) :
-    f.flatAt x := sorry
-
 end AlgebraicGeometry.Scheme.Hom.InfinitesimalNeighbourhood

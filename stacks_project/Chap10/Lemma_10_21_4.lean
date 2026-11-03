@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.21.4 (Tag 00EF): for a nonzero commutative ring, connectedness of
 the prime spectrum is equivalent to triviality of all idempotents. -/
-@[stacks 00EF]
-#check @PrimeSpectrum.connectedSpace_iff_idempotents_trivial
+

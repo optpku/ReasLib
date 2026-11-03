@@ -31,14 +31,4 @@ universe v u
 
 namespace CochainComplex
 
-/-- A well-order-indexed inverse limit of acyclic cochain complexes of abelian groups is acyclic
-when every predecessor-limit comparison is an epimorphism. -/
-@[stacks 0AAT "acyclic inverse limits over well-orders"]
-theorem limitAcyclic_of_predecessorComparison_epi
-    {J : Type u} [LinearOrder J] [WellFoundedLT J] [UnivLE.{u, v}]
-    (K : Jᵒᵖ ⥤ CochainComplex AddCommGrpCat.{v} ℤ)
-    (hacyclic : ∀ β : J, (K.obj (op β)).Acyclic)
-    (hcomparison : ∀ β : J, Epi (K.predecessorLimitComparison β)) :
-    (limit K).Acyclic := sorry
-
 end CochainComplex

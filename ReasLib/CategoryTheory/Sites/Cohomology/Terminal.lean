@@ -80,19 +80,6 @@ noncomputable def isoExt
   (Abelian.extFunctor n).mapIso
     (Iso.op (J.freeAbelianTerminalIsoInteger).symm)
 
-/-- Evaluation of cohomology over the terminal presheaf is isomorphic to ordinary global
-sheaf cohomology. -/
-@[stacks 09VY "global cohomology"]
-theorem isomorphicGlobal
-    (J : GrothendieckTopology C)
-    [HasSheafify J AddCommGrpCat.{max w v}]
-    [HasExt.{z} (Sheaf J AddCommGrpCat.{max w v})]
-    (I : Sheaf J AddCommGrpCat.{max w v}) (n : ℕ) :
-    IsIsomorphic
-      ((Sheaf.cohomologyOverPresheafFunctor.{z, w, v, u} J
-        (Presheaf.terminal C) n).obj I)
-      ((Sheaf.functorH.{z, max w v, v, u} J n).obj I) := sorry
-
 end Sheaf.TerminalCohomology
 
 end CategoryTheory

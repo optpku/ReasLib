@@ -30,16 +30,6 @@ noncomputable def system (I : Ideal A) (M : ModuleCat.{u} A) :
     (fun n ↦ ModuleCat.ofHom
       (AdicCompletion.transitionMap I (M : Type u) (Nat.le_succ n)))
 
-/-- The object at index `n` of the exact ideal-power quotient system. -/
-@[simp]
-theorem system_obj (I : Ideal A) (M : ModuleCat.{u} A) (n : ℕ) :
-    (system I M).obj (op n) = stage I M n := sorry
-
-/-- The successor map of the exact ideal-power quotient system. -/
-theorem system_stepMap (I : Ideal A) (M : ModuleCat.{u} A) (n : ℕ) :
-    (system I M).stepMap n =
-      ModuleCat.ofHom (AdicCompletion.transitionMap I (M : Type u) (Nat.le_succ n)) := sorry
-
 end Ideal.PowerQuotient
 
 namespace Ideal.PowerSubmodule
@@ -73,10 +63,5 @@ noncomputable def quotientMap
     stageObj I M m ⟶ quotientStage I M m (m + n) :=
   ModuleCat.ofHom
     ((stage I (M : Type u) (m + n)).comap (subtype I (M : Type u) m)).mkQ
-
-/-- The object formula for the fixed-numerator quotient system. -/
-theorem quotientSystem_obj
-    (I : Ideal A) (M : ModuleCat.{u} A) (m n : ℕ) :
-    (quotientSystem I M m).obj (op n) = quotientStage I M m (m + n) := sorry
 
 end Ideal.PowerSubmodule

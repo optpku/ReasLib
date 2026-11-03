@@ -22,15 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.CoherentCompletion
 
-/-- For a proper morphism to the spectrum of an `I`-adically complete Noetherian ring,
-coherent completion along `I 𝒪_X` is an equivalence of categories. -/
-@[stacks 088C, instance]
-instance functor_isEquivalence_of_isProper
-    {A : Type u} [CommRing A] [IsNoetherianRing A]
-    {X : Scheme.{u}} [IsNoetherian X]
-    (I : Ideal A) [IsAdicComplete I A]
-    (f : X ⟶ Spec (CommRingCat.of A)) [IsProper f] :
-    (functor ((idealSheafDataOfIdealOnSpec I).comap f)).IsEquivalence :=
-  sorry
-
 end AlgebraicGeometry.Scheme.CoherentCompletion

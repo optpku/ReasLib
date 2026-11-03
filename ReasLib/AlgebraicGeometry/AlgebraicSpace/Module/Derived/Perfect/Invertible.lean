@@ -22,8 +22,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.ModuleDerived
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
 
-/-- The degree-zero single complex of an invertible module is perfect. -/
-theorem isPerfect_single_of_isInvertible (L : X.Modules) [isInvertibleObject L] :
-    IsPerfect ((DerivedCategory.singleFunctor X.Modules (0 : ℤ)).obj L) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived

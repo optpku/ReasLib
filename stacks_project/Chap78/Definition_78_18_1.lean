@@ -32,8 +32,3 @@ if `T ×_U R` along `t` equals `R ×_U T` along `s` as algebraic spaces over `R`
 @[stacks 044F] #check
   (CategoryTheory.Subobject.IsInvariant P.s.left P.t.left (Subobject.mk i) : Prop)
 
-#check
-  (CategoryTheory.Subobject.isInvariant_mk_iff P.s.left P.t.left i :
-    CategoryTheory.Subobject.IsInvariant P.s.left P.t.left (Subobject.mk i) ↔
-      ∃ e : Limits.pullback i P.t.left ≅ Limits.pullback i P.s.left,
-        e.hom ≫ Limits.pullback.snd i P.s.left = Limits.pullback.snd i P.t.left)

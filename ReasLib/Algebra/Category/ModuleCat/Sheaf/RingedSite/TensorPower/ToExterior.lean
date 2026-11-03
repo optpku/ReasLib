@@ -37,42 +37,4 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable (O : Sheaf J CommRingCat.{max u v})
 
-/-- Section 17.21 (01CF): the canonical degreewise projection from tensor powers to
-exterior powers. -/
-@[stacks 01CF "tensor powers project to exterior powers"]
-noncomputable def toExterior
-    (F : ringedSiteModuleCategory J O) :
-    (n : ℕ) → sheaf O F n ⟶ ExteriorPower.sheaf O F n
-  | 0 => ExteriorPower.one O F
-  | n + 1 =>
-      tensorHom (𝟙 F) (toExterior F n) ≫
-        ExteriorPower.leftTensorMap O (𝟙 F) n
-
-/-- In degree zero, the tensor-to-exterior projection is the exterior unit. -/
-@[simp]
-theorem toExterior_zero
-    (F : ringedSiteModuleCategory J O) :
-    toExterior O F 0 = ExteriorPower.one O F := sorry
-
-/-- The successor tensor-to-exterior projection is obtained by projecting the shorter tensor
-power and adjoining its leading factor. -/
-theorem toExterior_succ
-    (F : ringedSiteModuleCategory J O) (n : ℕ) :
-    toExterior O F (n + 1) =
-      tensorHom (𝟙 F) (toExterior O F n) ≫
-        ExteriorPower.leftTensorMap O (𝟙 F) n := sorry
-
-/-- The degreewise tensor-to-exterior projections are natural in the module sheaf. -/
-theorem toExterior_naturality
-    {F G : ringedSiteModuleCategory J O}
-    (f : F ⟶ G) (n : ℕ) :
-    toExterior O F n ≫ ExteriorPower.map O f n =
-      map O f n ≫ toExterior O G n := sorry
-
-/-- Every degreewise tensor-to-exterior projection is an epimorphism. -/
-@[stacks 01CF "exterior powers are degreewise quotients of tensor powers"]
-instance toExterior_epi
-    (F : ringedSiteModuleCategory J O) (n : ℕ) :
-    Epi (toExterior O F n) := sorry
-
 end SheafOfModules.RingedSite.TensorPower

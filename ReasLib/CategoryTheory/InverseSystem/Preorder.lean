@@ -48,11 +48,6 @@ abbrev transitionMap (F : PreorderInverseSystem I A) {i j : I} (hij : i ≤ j) :
     F.obj (Opposite.op j) ⟶ F.obj (Opposite.op i) :=
   F.map (homOfLE hij).op
 
-/-- Transition maps compose through every intermediate stage. -/
-theorem transitionMap_comp (F : PreorderInverseSystem I A) {i j k : I}
-    (hij : i ≤ j) (hjk : j ≤ k) :
-    F.transitionMap (le_trans hij hjk) = F.transitionMap hjk ≫ F.transitionMap hij := sorry
-
 /-- Restrict a preorder-indexed inverse system to the upper tail starting at `i`. -/
 abbrev tail (F : PreorderInverseSystem I A) (i : I) :
     PreorderInverseSystem (Set.Ici i) A :=
@@ -74,17 +69,6 @@ for an ordinary inequality `i ≤ j`. -/
 abbrev transitionMap (F : OrderDualInverseSystem I A) {i j : I} (hij : i ≤ j) :
     F.obj (OrderDual.toDual j) ⟶ F.obj (OrderDual.toDual i) :=
   F.map (homOfLE (OrderDual.toDual_le_toDual.mpr hij))
-
-/-- Transition maps of an `OrderDual`-indexed inverse system compose through every intermediate
-stage. -/
-theorem transitionMap_comp (F : OrderDualInverseSystem I A) {i j k : I}
-    (hij : i ≤ j) (hjk : j ≤ k) :
-    F.transitionMap (le_trans hij hjk) = F.transitionMap hjk ≫ F.transitionMap hij := sorry
-
-/-- The reflexive transition map of an `OrderDual`-indexed inverse system is the identity. -/
-@[simp]
-theorem transitionMap_refl (F : OrderDualInverseSystem I A) (i : I) :
-    F.transitionMap (le_refl i) = 𝟙 (F.obj (OrderDual.toDual i)) := sorry
 
 end
 

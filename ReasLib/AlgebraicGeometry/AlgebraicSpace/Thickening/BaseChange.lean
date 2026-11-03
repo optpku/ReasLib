@@ -29,59 +29,17 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace IsThickening
 
-/-- The base-change projection `pullback.snd i f'` of a thickening
-`i : Y ⟶ Y'` is a thickening. -/
-instance pullbackSnd {S : Scheme.{u}} {Y Y' X' : AlgebraicSpace S}
-    (i : Y ⟶ Y') (f' : X' ⟶ Y') [IsThickening i] :
-    IsThickening (pullback.snd i f') :=
-  sorry
-
 end IsThickening
 
 namespace Thickening
-
-/-- A pullback square of a thickening of algebraic spaces induces a morphism
-from the pullback thickening to the original thickening. -/
-noncomputable def pullbackHom {S : Scheme.{u}} {Y Y' X' : AlgebraicSpace S}
-    (i : Y ⟶ Y') (f' : X' ⟶ Y') [IsThickening i] :
-    Thickening.of (pullback.snd i f') ⟶ Thickening.of i :=
-  Thickening.homMk (pullback.fst i f') f' pullback.condition
-
-/-- The closed-subspace leg of `pullbackHom i f'` is the first projection of
-the fibre product. -/
-theorem pullbackHom_left {S : Scheme.{u}} {Y Y' X' : AlgebraicSpace S}
-    (i : Y ⟶ Y') (f' : X' ⟶ Y') [IsThickening i] :
-    (pullbackHom i f').left = pullback.fst i f' :=
-  sorry
-
-/-- The ambient-space leg of `pullbackHom i f'` is the morphism
-`f' : X' ⟶ Y'`. -/
-theorem pullbackHom_right {S : Scheme.{u}} {Y Y' X' : AlgebraicSpace S}
-    (i : Y ⟶ Y') (f' : X' ⟶ Y') [IsThickening i] :
-    (pullbackHom i f').right = f' :=
-  sorry
 
 end Thickening
 
 namespace IsFirstOrderThickening
 
-/-- The pullback of a first-order thickening of algebraic spaces is a
-first-order thickening. -/
-instance pullbackSnd {S : Scheme.{u}} {Y Y' X' : AlgebraicSpace S}
-    (i : Y ⟶ Y') (f' : X' ⟶ Y') [IsFirstOrderThickening i] :
-    IsFirstOrderThickening (pullback.snd i f') :=
-  sorry
-
 end IsFirstOrderThickening
 
 namespace IsFiniteOrderThickening
-
-/-- The pullback of a finite-order thickening of algebraic spaces is a
-finite-order thickening. -/
-instance pullbackSnd {S : Scheme.{u}} {Y Y' X' : AlgebraicSpace S}
-    (i : Y ⟶ Y') (f' : X' ⟶ Y') [IsFiniteOrderThickening i] :
-    IsFiniteOrderThickening (pullback.snd i f') :=
-  sorry
 
 end IsFiniteOrderThickening
 

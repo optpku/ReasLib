@@ -31,23 +31,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.quasiFiniteLocus :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFiniteType f], OpenSubspace X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.mem_quasiFiniteLocus :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (x : Points X),
-    x ∈ Set.range (Points.map (quasiFiniteLocus f).ι) ↔ x ∈ fiberDimensionLELocus f 0)
-
-#check (AlgebraicGeometry.AlgebraicSpace.mem_quasiFiniteLocus_iff_relativeDimensionLEAt :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (x : Points X),
-    x ∈ Set.range (Points.map (quasiFiniteLocus f).ι) ↔ RelativeDimensionLEAt f 0 x)
-
-#check (AlgebraicGeometry.AlgebraicSpace.mem_quasiFiniteLocus_iff_quasiFiniteAt :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (x : Points X),
-    x ∈ Set.range (Points.map (quasiFiniteLocus f).ι) ↔ QuasiFiniteAt f x)
-
 end AlgebraicGeometry.AlgebraicSpace

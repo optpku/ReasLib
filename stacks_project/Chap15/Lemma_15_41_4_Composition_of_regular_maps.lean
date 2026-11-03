@@ -19,7 +19,6 @@ import StacksCheckRecall
 
 /- Lemma 15.41.4 (Composition of regular maps): regular maps compose when the
 fibers of the composite are Noetherian. -/
-@[stacks 07QI] #check @RingHom.Regular.comp_of_noetherianFibers
 
 #check @RingHom.Regular.comp
-#check @RingHom.Regular.isRegularRing
+

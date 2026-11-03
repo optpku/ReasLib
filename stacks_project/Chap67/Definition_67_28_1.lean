@@ -26,9 +26,6 @@ locally of finite presentation if the equivalent conditions of Lemma 67.22.1 hol
 /- Definition 67.28.1 (2): a morphism `f : X ⟶ Y` of algebraic spaces over a scheme `S` is
 of finite presentation at a point `x` of `|X|` if some open neighbourhood `X' ⊂ X` of `x`
 has locally of finite presentation restriction `f|_{X'} : X' ⟶ Y`. -/
-@[stacks 03XP] #check (AlgebraicGeometry.AlgebraicSpace.FinitePresentationAt :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    (x : Points X) → Prop)
 
 /- Definition 67.28.1 (3): a morphism `f : X ⟶ Y` of algebraic spaces over a scheme `S` is
 of finite presentation if it is locally of finite presentation, quasi-compact, and

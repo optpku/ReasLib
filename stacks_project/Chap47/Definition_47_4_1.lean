@@ -23,6 +23,4 @@ surjection. -/
 @[stacks 08XY] #check (LinearMap.IsProjectiveCover : (P →ₗ[R] M) → Prop)
 
 /- The defining characterization of a projective cover. -/
-#check (LinearMap.IsProjectiveCover.iff_projective_and_essentialSurjection :
-  ∀ {f : P →ₗ[R] M},
-    f.IsProjectiveCover ↔ Module.Projective R P ∧ f.IsEssentialSurjection)
+

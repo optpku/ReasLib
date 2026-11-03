@@ -40,16 +40,4 @@ def IsImmersionOnSchemesOver {F G : (SchemeOver B)ᵒᵖ ⥤ Type (u + 1)}
     fun _ _ h ↦ AlgebraicGeometry.IsImmersion h.left.left
   P.relative uliftYoneda.{u + 1} φ
 
-/-- Immersions of `Type (u + 1)` functors on schemes over `B` are relatively
-representable `uliftYoneda` morphisms whose represented scheme maps are
-immersions. -/
-theorem isImmersionOnSchemesOver_iff {F G : (SchemeOver B)ᵒᵖ ⥤ Type (u + 1)}
-    (φ : F ⟶ G) :
-    IsImmersionOnSchemesOver φ ↔
-      uliftYoneda.{u + 1}.relativelyRepresentable φ ∧
-        ∀ ⦃σ τ : SchemeOver B⦄ (ξ : uliftYoneda.{u + 1}.obj σ ⟶ G)
-          (fst : uliftYoneda.{u + 1}.obj τ ⟶ F) (snd : τ ⟶ σ),
-          IsPullback fst (uliftYoneda.{u + 1}.map snd) φ ξ →
-            AlgebraicGeometry.IsImmersion snd.left.left := sorry
-
 end AlgebraicGeometry.AlgebraicSpace

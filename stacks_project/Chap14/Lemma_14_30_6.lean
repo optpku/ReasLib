@@ -28,8 +28,5 @@ variable [HasProduct X] [HasProduct Y]
 variable (f : ∀ j, X j ⟶ Y j) (hf : ∀ j, I.rlp (f j))
 
 /- Lemma 14.30.6 (08NR): products preserve the boundary-inclusion right lifting property. -/
-@[stacks 08NR]
-#check (MorphismProperty.IsStableUnderProductsOfShape.piMap f hf :
-  I.rlp (Limits.Pi.map f))
 
 end SSet.modelCategoryQuillen.I

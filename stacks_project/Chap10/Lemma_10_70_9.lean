@@ -21,4 +21,4 @@ Reducedness of affine blowup charts is a reusable instance owned by ReasLib.
 
 /- Lemma 10.70.9 (052S): every affine chart of a blowup of a reduced ring is
 reduced. -/
-@[stacks 052S] #check @AffineBlowupChart.instIsReduced
+

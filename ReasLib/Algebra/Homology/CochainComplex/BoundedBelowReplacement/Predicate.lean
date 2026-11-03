@@ -64,9 +64,6 @@ structure Mono
 
 namespace Mono
 
-/-- A termwise-monomorphic morphism of cochain complexes is monomorphic. -/
-theorem mono (h : Bounded.Mono P a K I α) : _root_.CategoryTheory.Mono α := sorry
-
 /-- Package the target of a bounded-below termwise-monomorphic replacement. -/
 abbrev toStrictlyGE (h : Bounded.Mono P a K I α) :
     CochainComplex.StrictlyGE.TermsIn P a :=
@@ -116,10 +113,6 @@ abbrev toMono (h : Bounded.QuasiIso.Mono P a K I α) : Bounded.Mono P a K I α w
   toBounded := h.toQuasiIso.toBounded
   term_mono := h.term_mono
 
-/-- A termwise-monomorphic quasi-isomorphic replacement map is monomorphic. -/
-theorem mono (h : Bounded.QuasiIso.Mono P a K I α) :
-    _root_.CategoryTheory.Mono α := sorry
-
 /-- Package the target of a termwise-monomorphic replacement in `Plus.TermsIn P`. -/
 abbrev toStrictlyGE (h : Bounded.QuasiIso.Mono P a K I α) :
     CochainComplex.StrictlyGE.TermsIn P a :=
@@ -140,7 +133,6 @@ end Bounded
 end Plus.TermsIn
 
 end
-
 
 end CochainComplex
 

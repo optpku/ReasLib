@@ -22,7 +22,3 @@ old explicit representative preorder and its local instance reconstruction.
 open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
-@[stacks 00YP "directed refinement-stage limit"] #check @OrderedRefinement.Saturation.RefinementStage.Diagram.toTargetDiagram
-#check @OrderedRefinement.Saturation.RefinementStage.Diagram.telescopeRefinement
-#check @OrderedRefinement.Saturation.RefinementStage.Diagram.telescopeStage
-#check @OrderedRefinement.Saturation.RefinementStage.Diagram.telescopeInclusion

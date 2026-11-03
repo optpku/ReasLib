@@ -37,16 +37,6 @@ def IsEffaceable (F : A ⥤ B) : Prop :=
 
 namespace IsEffaceable
 
-/-- A functor is effaceable if it vanishes on an object property into which every object admits
-a monomorphic embedding. -/
-theorem of_vanishesOn {F : A ⥤ B} {P : ObjectProperty A} [P.HasMonoEmbedding]
-    (hP : ∀ ⦃Y : A⦄, P Y → IsZero (F.obj Y)) :
-    F.IsEffaceable := sorry
-
-/-- Naturally isomorphic functors are simultaneously effaceable. -/
-theorem iff_of_iso {F G : A ⥤ B} (e : F ≅ G) :
-    F.IsEffaceable ↔ G.IsEffaceable := sorry
-
 end IsEffaceable
 
 end Functor
@@ -55,13 +45,6 @@ namespace CohomologicalDeltaFunctor
 
 variable {A : Type uA} [Category.{vA} A] [Abelian A]
 variable {B : Type uB} [Category.{vB} B] [Abelian B]
-
-/-- A cohomological delta functor is universal when each of its positive-degree functors is
-effaceable. -/
-@[stacks 010T]
-theorem isUniversal_of_effaceable (F : CohomologicalDeltaFunctor A B)
-    (hF : ∀ n : ℕ, n > 0 → (F.F n).obj.IsEffaceable) :
-    F.IsUniversal := sorry
 
 end CohomologicalDeltaFunctor
 

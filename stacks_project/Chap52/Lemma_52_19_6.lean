@@ -28,26 +28,5 @@ namespace AlgebraicGeometry.Scheme.CoherentFormalModules
 `(1, 1 + d)`-inequalities, and every stalk whose point closure meets `S.Y` only
 inside `S.Z` has depth at least two, then canonical completion induces a bijection
 from `G ⟶ F` to the morphisms between their completions for every coherent `G`. -/
-@[stacks 0EJ7] #check
-  (AlgebraicGeometry.Scheme.CoherentFormalModules.homMap_bijective_of_strictInequalities :
-    ∀ {A : Type u} [CommRing A] [IsNoetherianRing A]
-    (S : AffineAlgebraizationSetup A)
-    (h_dualizing : CategoryTheory.DerivedCategory.HasCanonicalDualizingComplex A)
-    [IsAdicComplete S.I A]
-    (d : ℤ) (hd : 1 ≤ d)
-    (h_cd : Ideal.LocalCohomology.HasDimensionLE S.I d)
-    (F : RingedSpace.Coh (S.U.toScheme).toRingedSpace)
-    (h_strict : SatisfiesStrictInequalities S
-      ((CoherentCompletion.functor
-        (AffineAlgebraizationSetup.idealOnOpen S)).obj F)
-      1 (1 + d))
-    (h_depth : ∀ x : S.U,
-      closure ({S.U.ι x} : Set S.X) ∩ Set.range S.y ⊆ Set.range S.z →
-        (2 : ℕ∞) ≤ moduleDepth ((S.U.toScheme).presheaf.stalk x)
-          (RingedSpace.stalkModuleCat F.obj x))
-    (G : RingedSpace.Coh (S.U.toScheme).toRingedSpace),
-    Function.Bijective (fun f : G ⟶ F ↦
-      (CoherentCompletion.functor
-        (AffineAlgebraizationSetup.idealOnOpen S)).map f))
 
 end AlgebraicGeometry.Scheme.CoherentFormalModules

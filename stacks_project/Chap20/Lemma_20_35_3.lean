@@ -27,16 +27,7 @@ positive indexing of the cohomology tower. -/
 #check @CategoryTheory.PNatInverseSystem.IsIdealPowerQuotient
 #check @Ideal.IsSMulSubobject
 #check @Ideal.smulSubobject
-#check @CategoryTheory.SiteModuleCohomology.piece
-#check @CategoryTheory.SiteModuleCohomology.directSum
-#check @CategoryTheory.SiteModuleCohomology.grade
-#check @CategoryTheory.SiteModuleCohomology.IdealPower.IsCanonicalAction
-#check @CategoryTheory.SiteModuleCohomology.IdealPower.Action
-
-@[stacks 0GYM]
-#check @CategoryTheory.SiteModuleCohomology.IdealPower.limitTopology_eq_adic_of_isNoetherian
 
 /- The site-level companion and its pure algebraic filtration criterion are reusable independently
 of the topological-space presentation. -/
-#check @CategoryTheory.SiteModuleCohomology.IdealPower.Site.limitTopology_eq_adic_of_isNoetherian
-#check @CategoryTheory.SequentialInverseSystem.limitTopology_eq_adic_of_isNoetherian
+

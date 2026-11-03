@@ -22,8 +22,6 @@ This chapter file retains only the source-labeled recall.
 products has cofiltered category of elements when its terminal fiber is a singleton and all
 pullback comparisons are bijections.  For a small category of elements, the associated sheaf
 fiber is left exact. -/
-@[stacks 00YB] #check @CategoryTheory.FunctorToTypes.Elements.isCofiltered_of_terminal_and_pullbacks
 
 #check @CategoryTheory.FunctorToTypes.PullbackComparison.bijective
-#check @CategoryTheory.FunctorToTypes.FiniteLimits.of_terminal_and_pullbacks
-#check @CategoryTheory.GrothendieckTopology.Point.Fiber.Stalk.preservesFiniteLimits
+

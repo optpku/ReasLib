@@ -29,13 +29,6 @@ variable {S : Type uS} [Category.{vS} S]
 
 namespace BasedCategory.Yoneda
 
-/-- Stacks 004B: for a category fibred in groupoids, evaluation at the identity slice object is
-an equivalence from based functors `C/U ⥤ S` to the fiber `S_U`. -/
-@[stacks 004B]
-noncomputable instance evaluation.isEquivalence
-    (p : S ⥤ C) [Functor.IsFibered.InGroupoids p] (U : C) :
-    (evaluation p U).IsEquivalence := sorry
-
 end BasedCategory.Yoneda
 
 end CategoryTheory

@@ -19,10 +19,4 @@ universe u
 at a point with finite automorphism group, a representable étale chart
 inducing an isomorphism on automorphism groups and presented by an affine
 groupoid scheme with finite, flat, locally finitely presented source and target. -/
-@[stacks 0DU4] #check
-  (AlgebraicGeometry.AlgebraicStack.existsEtaleLocalAffineFiniteGroupoidIsoAutAt_of_isQuasiDM :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X] [IsQuasiDM X],
-      Groupoids.Hom.has (@AlgebraicSpace.Separated S)
-        (diagonal.{u + 1, u, u + 1} X) →
-      ∀ {x : Points X}, automorphismGroup.IsFinite x →
-        existsEtaleLocalAffineFiniteGroupoidIsoAutAt X x)
+

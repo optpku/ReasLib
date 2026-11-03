@@ -23,9 +23,4 @@ so this entry recalls the canonical instances directly.
 
 /- Lemma 15.58.1: integer cochain complexes carry the canonical Koszul
 symmetric monoidal structure. -/
-@[stacks 0FNI "symmetric monoidal structure on cochain complexes"]
-#check @CochainComplex.Koszul.symmetricCategory
 
-#check @CochainComplex.Koszul.braidedCategory
-#check @ComplexShape.upIntBraidingSigns
-#check @ComplexShape.upIntSymmetrySymmetry

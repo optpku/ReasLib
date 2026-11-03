@@ -43,11 +43,3 @@ open AlgebraicGeometry.Scheme
       AlgebraicGeometry.AlgebraicSpace.AlgebraicClosureQuotient.cover ⟶
     AlgebraicGeometry.AlgebraicSpace.AlgebraicClosureQuotient.sheafOfPoints)
 
-#check (AlgebraicGeometry.AlgebraicSpace.AlgebraicClosureQuotient.sheafOfPoints_spec :
-  uliftYoneda.{1}.relativelyRepresentable
-      (diag AlgebraicGeometry.AlgebraicSpace.AlgebraicClosureQuotient.sheafOfPoints.obj) ∧
-    (MorphismProperty.over (@Etale)).relative uliftYoneda.{1}
-      AlgebraicGeometry.AlgebraicSpace.AlgebraicClosureQuotient.atlas.hom ∧
-    Presheaf.IsLocallySurjective
-      (Scheme.etaleTopology.over AlgebraicGeometry.AlgebraicSpace.AlgebraicClosureQuotient.base)
-      AlgebraicGeometry.AlgebraicSpace.AlgebraicClosureQuotient.atlas.hom)

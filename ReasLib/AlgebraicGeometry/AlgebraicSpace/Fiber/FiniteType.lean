@@ -24,10 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.LocallyNoetherianFibers
 
-/-- A morphism of algebraic spaces that is locally of finite type has locally
-Noetherian fibres. -/
-instance ofLocallyOfFiniteType {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] : LocallyNoetherianFibers f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.LocallyNoetherianFibers

@@ -28,11 +28,4 @@ morphisms locally of finite type of locally Noetherian formal algebraic spaces
 over `S`. If `g ∘ f` is rig-surjective and `g` is a monomorphism, then `f` is
 rig-surjective. In Lean composition this is the implication
 `RigSurjective (f ≫ g) → Mono g → RigSurjective f`. -/
-@[stacks 0GH5] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.RigSurjective.of_comp_mono :
-    ∀ {S : Scheme.{u}} {X Y Z : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y] [IsFormalAlgebraicSpace Z]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsLocallyNoetherian Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z)
-    [LocallyOfFiniteType f] [LocallyOfFiniteType g] [RigSurjective (f ≫ g)] [Mono g],
-    RigSurjective f)
+

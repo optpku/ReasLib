@@ -24,18 +24,7 @@ universe u
 
 /- Lemma 67.41.7 (existence): The existence part of the valuative criterion is
 stable under arbitrary base change of algebraic spaces. -/
-@[stacks 03IY] #check
-  (AlgebraicGeometry.AlgebraicSpace.valuativeCriterionExistence_isStableUnderBaseChange :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}},
-      CategoryTheory.MorphismProperty.IsStableUnderBaseChange
-        (@AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.Existence S :
-          CategoryTheory.MorphismProperty (AlgebraicGeometry.AlgebraicSpace S)))
 
 /- Lemma 67.41.7 (uniqueness): The uniqueness part of the valuative criterion is
 stable under arbitrary base change of algebraic spaces. -/
-@[stacks 03IY] #check
-  (AlgebraicGeometry.AlgebraicSpace.valuativeCriterionUniqueness_isStableUnderBaseChange :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}},
-      CategoryTheory.MorphismProperty.IsStableUnderBaseChange
-        (@AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.Uniqueness S :
-          CategoryTheory.MorphismProperty (AlgebraicGeometry.AlgebraicSpace S)))
+

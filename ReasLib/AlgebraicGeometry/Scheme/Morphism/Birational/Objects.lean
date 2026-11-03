@@ -30,14 +30,6 @@ isomorphic as commutative rings. -/
 def Birational (X Y : Scheme) [IrreducibleSpace X] [IrreducibleSpace Y] : Prop :=
   CategoryTheory.IsIsomorphic X.functionField Y.functionField
 
-/-- Birationality of irreducible schemes is symmetric. -/
-theorem Birational.symm {X Y : Scheme} [IrreducibleSpace X] [IrreducibleSpace Y] :
-    Birational X Y → Birational Y X := sorry
-
-/-- Birationality of irreducible schemes is a symmetric relation. -/
-theorem birational_comm (X Y : Scheme) [IrreducibleSpace X] [IrreducibleSpace Y] :
-    Birational X Y ↔ Birational Y X := sorry
-
 /-- The generic-point scheme of an irreducible scheme over `S`, regarded as an
 object of the over category of `S`. -/
 noncomputable abbrev genericPointOver
@@ -49,15 +41,5 @@ generic-point schemes are isomorphic in `Over S`. -/
 def BirationalOver (S X Y : Scheme) [X.Over S] [Y.Over S]
     [IrreducibleSpace X] [IrreducibleSpace Y] : Prop :=
   CategoryTheory.IsIsomorphic (genericPointOver S X) (genericPointOver S Y)
-
-/-- Birationality over a base is symmetric. -/
-theorem BirationalOver.symm {S X Y : Scheme} [X.Over S] [Y.Over S]
-    [IrreducibleSpace X] [IrreducibleSpace Y] :
-    BirationalOver S X Y → BirationalOver S Y X := sorry
-
-/-- Birationality over a base is a symmetric relation. -/
-theorem birationalOver_comm (S X Y : Scheme) [X.Over S] [Y.Over S]
-    [IrreducibleSpace X] [IrreducibleSpace Y] :
-    BirationalOver S X Y ↔ BirationalOver S Y X := sorry
 
 end AlgebraicGeometry

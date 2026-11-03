@@ -49,26 +49,4 @@ noncomputable def homEquiv
     apply ModuleCat.hom_ext
     exact TensorAlgebra.ι_comp_lift (show M →ₗ[R] A from f.hom)
 
-/-- The tensor-algebra/underlying-module adjunction in a universe containing
-the scalar ring. -/
-@[stacks 00DQ "universe-general tensor algebra adjunction"]
-noncomputable def adj :
-    AlgCat.tensorAlgebra.{max u v} R ⊣
-      forget₂ (AlgCat.{max u v} R) (ModuleCat.{max u v} R) :=
-  Adjunction.mkOfHomEquiv
-    { homEquiv := homEquiv R
-      homEquiv_naturality_left_symm := by
-        intro
-        sorry
-      homEquiv_naturality_right := by
-        intro
-        sorry }
-
-/-- Mathlib's tensor-algebra functor is a left adjoint in a universe
-containing the scalar ring. -/
-@[stacks 00DQ "tensor algebra is a left adjoint"]
-noncomputable instance isLeftAdjoint :
-    (AlgCat.tensorAlgebra.{max u v} R).IsLeftAdjoint :=
-  (adj.{u, v} R).isLeftAdjoint
-
 end AlgCat.tensorAlgebra

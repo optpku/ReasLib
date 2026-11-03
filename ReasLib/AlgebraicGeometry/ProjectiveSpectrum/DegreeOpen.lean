@@ -37,14 +37,4 @@ def degreeOpen (d : ℕ) : (Proj 𝒜).Opens :=
 theorem degreeOpen_eq_iSup (d : ℕ) :
     degreeOpen 𝒜 d = ⨆ (f : A) (_ : f ∈ 𝒜 d), basicOpen 𝒜 f := rfl
 
-/-- A basic open defined by an element of degree `d` is contained in the fixed-degree open. -/
-theorem basicOpen_le_degreeOpen {d : ℕ} {f : A} (hf : f ∈ 𝒜 d) :
-    basicOpen 𝒜 f ≤ degreeOpen 𝒜 d := sorry
-
-/-- If a graded ring is generated over its degree-zero piece by its degree-one piece, then the
-degree-one open is the whole projective spectrum. -/
-theorem degreeOpen_one_eq_top_of_generatedBy
-    (hgenerated : GradedAlgebra.GeneratedBy 𝒜 1) :
-    degreeOpen 𝒜 1 = ⊤ := sorry
-
 end AlgebraicGeometry.Proj

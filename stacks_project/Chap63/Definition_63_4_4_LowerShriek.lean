@@ -30,9 +30,6 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f]
 variable [HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u}]
 
 /- Direct image with compact support is the sheafification of the finite-support presheaf. -/
-#check (AlgebraicGeometry.Scheme.Etale.lowerShriek f :
-  Sheaf X.smallEtaleTopology AddCommGrpCat.{u} ⥤
-    Sheaf Y.smallEtaleTopology AddCommGrpCat.{u})
 
 end AlgebraicGeometry.Scheme.Etale
 

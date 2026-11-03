@@ -30,9 +30,4 @@ namespace CategoryTheory.Pro.HasValue
 
 variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasZeroMorphisms C]
 
-/-- A sequential pro-presentation has value zero exactly when each stage is eventually killed by a
-later transition map. -/
-theorem zero_iff_eventuallyZeroTransitions (F : SequentialInverseSystem C) :
-    Pro.HasValue F (0 : C) ↔ PreorderInverseSystem.Transition.EventuallyZero F := sorry
-
 end CategoryTheory.Pro.HasValue

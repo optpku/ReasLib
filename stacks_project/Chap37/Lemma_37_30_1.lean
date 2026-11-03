@@ -21,12 +21,6 @@ namespace Scheme
 namespace Hom
 /- Lemma 37.30.1: if the generic fibre of a finite-type morphism to an irreducible
 scheme has dimension `n`, then every fibre over some nonempty open has dimension `n`. -/
-@[stacks 05F7] #check
-  (AlgebraicGeometry.Scheme.Hom.FiniteType.exists_open_topologicalKrullDim_fiber_eq :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [FiniteType f] [IrreducibleSpace Y] {n : ℕ},
-      topologicalKrullDim (f.fiber (genericPoint Y)) = (n : WithBot ℕ∞) →
-        ∃ V : Y.Opens, Nonempty V ∧ ∀ y : Y, y ∈ V →
-          topologicalKrullDim (f.fiber y) = (n : WithBot ℕ∞))
 
 end Hom
 end Scheme

@@ -28,19 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules.Limit.FiniteLocallyFree
 
-/-- A finite locally free module on a directed inverse limit of quasi-compact,
-absolutely quasi-separated algebraic spaces with affine transition maps descends to a finite
-locally free module at some stage. -/
-theorem exists_stage
-    {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    {S : Scheme.{u}} (D : OrderDual I ⥤ AlgebraicSpace S)
-    (c : Cone D) (hc : IsLimit c)
-    [∀ j, IsQuasiCompact (D.obj j)]
-    [∀ j, IsAbsolutelyQuasiSeparated (D.obj j)]
-    [∀ {j j' : I} (hjj' : j ≤ j'), Affine (D.map (homOfLE hjj'))]
-    (ℱ : c.pt.Modules) [ℱ.IsFiniteLocallyFree] :
-    ∃ (i : I) (ℱi : (D.obj i).Modules),
-      ℱi.IsFiniteLocallyFree ∧
-        Nonempty ((Modules.pullback (c.π.app i)).obj ℱi ≅ ℱ) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules.Limit.FiniteLocallyFree

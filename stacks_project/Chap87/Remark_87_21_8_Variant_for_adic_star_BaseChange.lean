@@ -16,8 +16,3 @@ open TopologicalRing
 
 universe u
 
-#check (TopologicalRing.IsAdicStarRing.IsLocalMorphismProperty.IsStableUnderBaseChange :
-  (∀ {A B : Type u}
-    [CommRing A] [TopologicalSpace A] [IsAdicStarRing A]
-    [CommRing B] [TopologicalSpace B] [IsAdicStarRing B],
-    (B →+* A) → Prop) → Prop)

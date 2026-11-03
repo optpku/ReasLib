@@ -37,12 +37,7 @@ pullback-pushforward adjunction, functorially in both sheaves. -/
 
 /- Lemma 6.21.8 (3)-(4): maps `𝒢 ⟶ f_*ℱ`, hence the `f`-maps of Definition 6.21.7, are canonically
 equivalent to compatible collections of maps `𝒢(V) ⟶ ℱ(U)` for all opens `U ⊆ f⁻¹(V)`. -/
-@[stacks 008K "compatible two-open-set families"]
-#check ContinuousMapSheafMapFamily.homEquiv (f := f) (𝒢 := 𝒢) (ℱ := ℱ)
 
 /- The two canonical equivalences compose to the source-facing equivalence between maps from
 `f⁻¹𝒢` and compatible two-open-set families. -/
-@[stacks 008K "pullback maps and compatible families"]
-#check
-  ((TopCat.Sheaf.pullbackPushforwardAdjunction (Type u) f).homEquiv 𝒢₀ ℱ₀).trans
-    (ContinuousMapSheafMapFamily.homEquiv (f := f) (𝒢 := 𝒢₀) (ℱ := ℱ₀))
+

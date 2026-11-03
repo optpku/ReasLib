@@ -28,7 +28,6 @@ variable {J : Ideal (MvPolynomial ι A)} (hJ : J = RingHom.ker π.toRingHom)
 variable (hIC : Ideal.map (algebraMap A C) I = ⊥) (hpnil : IsNilpotent (p : C))
 variable {hIJ : Ideal.map (algebraMap A (MvPolynomial ι A)) I ≤ J}
 variable (E : DividedPowerEnvelope I γ (algebraMap A (MvPolynomial ι A)) J hIJ)
-variable (hE : DividedPowerEnvelope.IsUniversal γ (algebraMap A (MvPolynomial ι A)) hIJ E)
 
 variable {X : Scheme.{u}} (IS : (Spec (.of A)).IdealSheafData)
 variable (γS : ∀ V : (Spec (.of A)).affineOpens, DividedPowers (IS.ideal V))
@@ -44,8 +43,4 @@ variable (hγ : DividedPowers.IsDPMorphism γ
 /- Proposition 60.17.4: the functor of Lemma 60.17.3 from quasi-coherent crystals
 to complete integrable topologically quasi-nilpotent connections is an equivalence
 of categories. -/
-@[stacks 07JH] #check
-  (CrystallineModuleSheaf.CrisModuleSheaf.Completed.toConnectionPairs_isEquivalence
-    p γ π hπ hJ hIC hpnil E hE IS γS hc x₀ eX heX hI hγ :
-    (CrystallineModuleSheaf.CrisModuleSheaf.Completed.toConnectionPairs
-      p γ π hπ hJ hIC hpnil E hE IS γS hc x₀ eX heX hI hγ).IsEquivalence)
+

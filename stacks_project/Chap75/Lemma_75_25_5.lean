@@ -26,23 +26,9 @@ universe u
 morphism of finite presentation of algebraic spaces over `S`. If `E` in `D(𝒪_X)` is
 pseudo-coherent, then `(Modules.moduleDerivedPushforward f).obj E` is a pseudo-coherent
 object of `D(𝒪_Y)`. -/
-@[stacks 0CTN] #check
-  (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.PseudoCoherent.pushforward :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-      (f : X ⟶ Y) [Proper f] [Flat f] [FinitePresentation f]
-      (E : ModuleDerived X) (hE : IsPseudoCoherent X E),
-      IsPseudoCoherent Y ((Modules.moduleDerivedPushforward f).obj E))
 
 /- Lemma 75.25.5 (2): let `S` be a scheme and let `f : X ⟶ Y` be a flat, proper
 morphism of finite presentation of algebraic spaces over `S`. If `E` in `D(𝒪_X)` is
 pseudo-coherent, then for every cartesian square of algebraic spaces over `S` the
 component of `DerivedBaseChange.map` at `E` is an isomorphism. -/
-@[stacks 0CTN] #check
-  (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.PseudoCoherent.baseChange_isIso :
-    ∀ {S : Scheme.{u}} {X Y X' Y' : AlgebraicSpace S}
-      (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
-      [Proper f] [Flat f] [FinitePresentation f]
-      (sq : IsPullback g' f' f g) (E : ModuleDerived X) (hE : IsPseudoCoherent X E),
-      IsIso ((DerivedBaseChange.map (derivedPullbackPushforwardAdjunction f)
-          (derivedPullbackPushforwardAdjunction f')
-          (DerivedQCoh.cohomologyBaseChangeCartesianIso sq)).app E))
+

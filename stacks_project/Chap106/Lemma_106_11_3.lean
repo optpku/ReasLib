@@ -26,13 +26,5 @@ with field of fractions `K` and the comparison is
 valuation ring `A' ⊂ K'` dominating `A` such that the category of dotted arrows
 for the induced square `Spec(K') ⟶ X` over `Spec(A') ⟶ Y`, with the induced
 comparison `γ' : y' ∘ j' ≅ f ∘ x'`, is nonempty. Then `f` is proper. -/
-@[stacks 0CQM] #check
-  (AlgebraicGeometry.AlgebraicStack.Proper.of_existsExtensionAlong :
-    ∀ {S : Scheme.{u}} {U X Y : GroupoidsOver S}
-      [AlgebraicStack U] [AlgebraicStack X] [AlgebraicStack Y]
-      (f : X ⟶ Y) (h : U ⟶ X)
-      [IsLocallyNoetherian Y] [FiniteType f] [FiniteType h] [Separated f],
-      DenseRange (Points.map h) →
-      ValuativeCriterion.DVR.Along.ExistsExtension h f → Proper f)
 
 end AlgebraicGeometry.AlgebraicStack

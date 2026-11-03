@@ -21,18 +21,6 @@ universe u v w
 
 namespace AlgebraicGeometry.AlgebraicSpace.AssociatedModule
 
-/-- The carrier lift of a module sheaf with its coefficient sheaf unchanged. -/
-abbrev moduleCarrierLift (site : RingedSite.{v, w, u})
-    (moduleSheaf : RingedSite.ModuleCat.{u} site) :
-    RingedSite.ModuleCat.{u + 1} site :=
-  RingedSite.Module.carrierLift site moduleSheaf
-
-#check (RingedSite.Module.carrierLift_obj :
-  ∀ (site : RingedSite.{v, w, u}) (moduleSheaf : RingedSite.ModuleCat.{u} site)
-    (siteObject : site.carrierᵒᵖ),
-    (RingedSite.Module.carrierLift site moduleSheaf).val.obj siteObject =
-      (ModuleCat.uliftFunctor.{u + 1} _).obj (moduleSheaf.val.obj siteObject))
-
 end AlgebraicGeometry.AlgebraicSpace.AssociatedModule
 
 end

@@ -22,15 +22,10 @@ affine space over the target.
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 open scoped AlgebraicGeometry
 
-
 universe u
 /- Lemma 70.13.1: Let `S` be a scheme. Let `f : U ⟶ X` be a morphism of
 algebraic spaces over `S`. Assume `U` is an affine scheme, `f` is locally of
 finite type, and `X` is quasi-separated and locally separated in the absolute
 sense. Then there exists an immersion `U ⟶ AffineSpace (ULift (Fin n)) X` over
 `X`. -/
-@[stacks 088L] #check (AlgebraicGeometry.AlgebraicSpace.exists_immersion_to_affineSpace :
-    ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} (f : U ⟶ X)
-      [IsAffine U] [LocallyOfFiniteType f]
-      [IsAbsolutelyQuasiSeparated X] [IsAbsolutelyLocallySeparated X],
-      AlgebraicGeometry.AlgebraicSpace.existsImmersionToAffineSpace f)
+

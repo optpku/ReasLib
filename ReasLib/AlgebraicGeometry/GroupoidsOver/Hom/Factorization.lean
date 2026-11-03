@@ -25,8 +25,4 @@ composite through that morphism. -/
 def FactorsThrough {X Y Z : GroupoidsOver S} (f : Y ⟶ X) (ι : Z ⟶ X) : Prop :=
   ∃ g : Y ⟶ Z, Nonempty (g ≫ ι ≅ f)
 
-/-- Factoring through a morphism is equivalent to a 2-isomorphic factorization. -/
-theorem factorsThrough_iff {X Y Z : GroupoidsOver S} (f : Y ⟶ X) (ι : Z ⟶ X) :
-    FactorsThrough f ι ↔ ∃ g : Y ⟶ Z, Nonempty (g ≫ ι ≅ f) := sorry
-
 end AlgebraicGeometry.Groupoids.Hom

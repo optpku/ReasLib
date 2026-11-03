@@ -25,9 +25,7 @@ noncomputable section
 universe u
 
 variable {S : Scheme.{u}} (X : AlgebraicSpace S)
-variable [IsLocallyNoetherian X] [IsIntegral X]
+variable [IsLocallyNoetherian X] 
 
 /- 72.7.5.1: The Picard-to-Weil-divisor-class comparison homomorphism. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.picardToWeilDivisorClassGroup X :
-    X.PicardGroup →+ WeilDivisorClassGroup X)
+

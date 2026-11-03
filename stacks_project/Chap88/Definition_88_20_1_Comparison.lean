@@ -37,15 +37,3 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.AffineFormalAlgebraicSpace.IsInducedBy :
-  ∀ {S : Scheme.{u}} {U V : (Over S)ᵒᵖ ⥤ Type u} (g : U ⟶ V)
-    {A B : Type u} [CommRing A] [CommRing B]
-    [TopologicalSpace A] [TopologicalSpace B]
-    [TopologicalRing.IsAdicRing A] [TopologicalRing.IsAdicRing B]
-    [IsNoetherianRing A] [IsNoetherianRing B], (A →+* B) → Prop)
-
-#check (AlgebraicGeometry.AffineFormalAlgebraicSpace.RigEtale :
-  ∀ {S : Scheme.{u}} {U V : (Over S)ᵒᵖ ⥤ Type u}
-    [FormalAlgebraicSpace.IsFormalAlgebraicSpace U] [FormalAlgebraicSpace.IsAffine U]
-    [FormalAlgebraicSpace.IsFormalAlgebraicSpace V] [FormalAlgebraicSpace.IsAffine V],
-    (U ⟶ V) → Prop)

@@ -42,12 +42,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
     (t : T ⟶ D.obj (OrderDual.toDual i0)),
     baseChangeOverDiagram D (OrderDual.toDual i0) t ⟶ tailBaseDiagram D i0)
 
-#check (AlgebraicGeometry.AlgebraicSpace.baseChangeOverToTail_app :
-  ∀ {I : Type u} [Preorder I] {S : Scheme.{u}}
-    (D : OrderDual I ⥤ AlgebraicSpace S) (i0 : I) {T : AlgebraicSpace S}
-    (t : T ⟶ D.obj (OrderDual.toDual i0)) (j : Over (OrderDual.toDual i0)),
-    (baseChangeOverToTail D i0 t).app j = pullback.fst (D.map j.hom) t)
-
 #check (AlgebraicGeometry.AlgebraicSpace.InverseSystemMorphismOverBase :
   ∀ {I : Type u} [Preorder I] {S : Scheme.{u}}
     (D : OrderDual I ⥤ AlgebraicSpace S) (i0 : I)
@@ -66,15 +60,6 @@ namespace InverseSystemMorphismOverBase
     {yToBase : Ysys ⟶ tailBaseDiagram D i0}
     (φ : InverseSystemMorphismOverBase D i0 Xsys Ysys xToBase yToBase),
     Xsys ⟶ Ysys)
-
-#check (AlgebraicGeometry.AlgebraicSpace.InverseSystemMorphismOverBase.over_base :
-  ∀ {I : Type u} [Preorder I] {S : Scheme.{u}}
-    {D : OrderDual I ⥤ AlgebraicSpace S} {i0 : I}
-    {Xsys Ysys : Over (OrderDual.toDual i0) ⥤ AlgebraicSpace S}
-    {xToBase : Xsys ⟶ tailBaseDiagram D i0}
-    {yToBase : Ysys ⟶ tailBaseDiagram D i0}
-    (φ : InverseSystemMorphismOverBase D i0 Xsys Ysys xToBase yToBase),
-    φ.hom ≫ yToBase = xToBase)
 
 #check (AlgebraicGeometry.AlgebraicSpace.InverseSystemMorphismOverBase.id :
   ∀ {I : Type u} [Preorder I] {S : Scheme.{u}}

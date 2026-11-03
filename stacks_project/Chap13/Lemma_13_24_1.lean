@@ -17,7 +17,6 @@ open CategoryTheory
 bounded-below cochain complexes to injective-resolution arrows, whose source projection is the
 identity. This is represented by `CochainComplex.FunctorialInjectiveResolution`, rather than by
 the obsolete chapter-local `ResolutionFunctorOne` alias. -/
-@[stacks 0141] #check @CochainComplex.FunctorialInjectiveResolution.nonempty
 
 #check @CochainComplex.InjRes
 #check @CochainComplex.InjRes.source

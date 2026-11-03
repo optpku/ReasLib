@@ -119,18 +119,4 @@ public theorem conditions_iff {T : NumericalType} {v : Fin 6 ↪ Fin T.n} :
 
 end IsForkedSixConfiguration
 
-/-- Six distinct `(-2)`-indices forming the specified forked chain in a numerical
-type with more than six indices have a common weight, the weighted forked
-intersection matrix, and the six vertex multiplicity inequalities. -/
-public theorem forkedSixClassification (T : NumericalType) (hn : 6 < T.n)
-    (v : Fin 6 ↪ Fin T.n)
-    (hminusTwo : ∀ r,
-      IsMinusTwoIndex T.componentGenus T.weight T.intersection (v r))
-    (h₁₂ : T.intersection (v 0) (v 1) ≠ 0)
-    (h₂₃ : T.intersection (v 1) (v 2) ≠ 0)
-    (h₃₄ : T.intersection (v 2) (v 3) ≠ 0)
-    (h₄₅ : T.intersection (v 3) (v 4) ≠ 0)
-    (h₃₆ : T.intersection (v 2) (v 5) ≠ 0) :
-    IsForkedSixConfiguration T v := sorry
-
 end NumericalType

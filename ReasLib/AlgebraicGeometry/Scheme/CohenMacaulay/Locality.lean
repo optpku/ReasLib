@@ -28,10 +28,4 @@ namespace AlgebraicGeometry.Scheme
 
 variable (X : Scheme.{u})
 
-/-- A scheme is Cohen-Macaulay exactly when every affine open has a Cohen-Macaulay
-ring of sections. -/
-theorem cohenMacaulay_iff_forall_affineOpen_sectionsRing_cohenMacaulayRing :
-    CohenMacaulay X ↔
-      ∀ U : X.affineOpens, CohenMacaulayRing (Γ(X, U)) := sorry
-
 end AlgebraicGeometry.Scheme

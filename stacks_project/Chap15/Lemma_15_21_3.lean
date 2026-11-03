@@ -19,5 +19,3 @@ explicit split relation family and the surjective map to the canonical base chan
 @stack 0531
 -/
 
-@[stacks 0531 "Lemma 15.21.3"]
-#check @Algebra.exists_finiteFree_baseChange_surjective_splitPolynomialQuotient

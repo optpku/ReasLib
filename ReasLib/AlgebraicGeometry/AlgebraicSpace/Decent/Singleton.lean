@@ -27,18 +27,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace IsScheme
 
-/-- A decent algebraic space with exactly one point is a scheme. -/
-instance of_singleton_points {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsDecent X] [Nonempty (Points X)] [Subsingleton (Points X)] :
-    IsScheme X := sorry
-
 end IsScheme
-
-/-- A reduced decent algebraic space with exactly one point is isomorphic over
-its base scheme to the spectrum of a field. -/
-theorem exists_iso_spec_of_singleton {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsDecent X] [IsReduced X] [Nonempty (Points X)] [Subsingleton (Points X)] :
-    ∃ (k : Type u) (_ : Field k) (σ : Spec (.of k) ⟶ S),
-      Nonempty (X ≅ ofOver (Over.mk σ)) := sorry
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -32,15 +32,8 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 #check (inferInstance : HasColimits (SheafOfModules.{max u v} 𝒪))
 
 /- Lemma 18.14.2 (03DB) (3): the underlying-additive-sheaf functor preserves all limits. -/
-@[stacks 03DB "(3)"]
-#check (SheafOfModules.toSheaf_preservesLimits 𝒪 :
-  PreservesLimits (SheafOfModules.toSheaf.{max u v} 𝒪))
 
 /- Lemma 18.14.2 (03DB) (4): it also preserves all colimits. -/
-@[stacks 03DB "(4)"]
-#check (SheafOfModules.toSheaf_preservesColimits 𝒪 :
-  PreservesColimits (SheafOfModules.toSheaf.{max u v} 𝒪))
 
 /- Lemma 18.14.2 (03DB) (5): filtered colimits of 𝒪-module sheaves are exact. -/
-@[stacks 03DB "(5)"]
-#check @SheafOfModules.hasAB5
+

@@ -22,7 +22,5 @@ contains no witness selection or quotient rewriting.
 -/
 
 /- Lemma 15.125.9: finite modules over a PID decompose into free and cyclic parts. -/
-@[stacks 0ASV "Lemma 15.125.9, finite module decomposition over a PID"]
-#check @Module.exists_equiv_free_prod_directSum_principalQuotients
 
 #check @Module.equiv_free_prod_directSum

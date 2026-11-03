@@ -32,23 +32,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.ModuleDerived.InternalHom
 
-/-- The right adjoint to canonical fixed-right derived tensoring by a pseudo-coherent
-object sends bounded-below quasi-coherent objects to objects with quasi-coherent cohomology,
-assuming this right adjoint exists. -/
-theorem derivedQCoh_of_pseudoCoherent {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (K : ModuleDerived X) [(DerivedTensor.Right.functor K).IsLeftAdjoint]
-    (L : DerivedQCoh X) (hK : IsPseudoCoherent X K)
-    (hL : (t.plus : ObjectProperty (ModuleDerived X)) L.obj) :
-    derivedQuasiCoherentModuleProperty X
-      ((DerivedTensor.Right.functor K).rightAdjoint.obj L.obj) := sorry
-
-/-- The right adjoint to canonical fixed-right derived tensoring by a perfect object sends
-quasi-coherent objects to objects with quasi-coherent cohomology, assuming this right adjoint
-exists. -/
-theorem derivedQCoh_of_perfect {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (K : ModuleDerived X) [(DerivedTensor.Right.functor K).IsLeftAdjoint]
-    (L : DerivedQCoh X) (hK : ModuleDerived.IsPerfect K) :
-    derivedQuasiCoherentModuleProperty X
-      ((DerivedTensor.Right.functor K).rightAdjoint.obj L.obj) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived.InternalHom

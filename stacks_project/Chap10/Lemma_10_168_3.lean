@@ -18,5 +18,4 @@ import StacksCheckRecall
 /- Lemma 10.168.3 [stacks 07RG]: canonical recall.  The reusable owner is
 `Ring.DirectLimit.Algebra.Tail.BaseChange.FiniteType.exists_finite`, the
 cofinal-tail adapter over the fixed-base core API. -/
-@[stacks 07RG]
-#check @Ring.DirectLimit.Algebra.Tail.BaseChange.FiniteType.exists_finite
+

@@ -24,12 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.ChowLemmaModification
 
-/-- A separated finite-type morphism from a scheme with finitely many irreducible components to
-a quasi-compact, quasi-separated scheme admits a Chow modification that is an isomorphism over a
-dense open of its target. -/
-theorem exists_of_separated_finiteType_of_finite_irreducibleComponents
-    {X S : Scheme.{u}} (f : X ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S]
-    [IsSeparated f] [Scheme.Hom.FiniteType f] [Finite (irreducibleComponents X)] :
-    Nonempty (ChowLemmaModification f) := sorry
-
 end AlgebraicGeometry.ChowLemmaModification

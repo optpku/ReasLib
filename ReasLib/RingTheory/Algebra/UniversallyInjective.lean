@@ -28,45 +28,20 @@ variable [Algebra R S] [Algebra R A]
 
 namespace Algebra.FiniteType
 
-/-- Finite type is preserved and reflected by universally injective base change. -/
-theorem iff_tensorProduct_of_universallyInjective
-    (hRS : LinearMap.UniversallyInjective.{u, u, v, max u v w} (Algebra.linearMap R S)) :
-    Algebra.FiniteType R A ↔ Algebra.FiniteType S (S ⊗[R] A) := sorry
-
 end Algebra.FiniteType
 
 namespace Algebra.FinitePresentation
-
-/-- Finite presentation is preserved and reflected by universally injective base change. -/
-theorem iff_tensorProduct_of_universallyInjective
-    (hRS : LinearMap.UniversallyInjective.{u, u, v, max u v w} (Algebra.linearMap R S)) :
-    Algebra.FinitePresentation R A ↔ Algebra.FinitePresentation S (S ⊗[R] A) := sorry
 
 end Algebra.FinitePresentation
 
 namespace Algebra.FormallyUnramified
 
-/-- Formal unramifiedness is preserved and reflected by universally injective base change. -/
-theorem iff_tensorProduct_of_universallyInjective
-    (hRS : LinearMap.UniversallyInjective.{u, u, v, max u v w} (Algebra.linearMap R S)) :
-    Algebra.FormallyUnramified R A ↔ Algebra.FormallyUnramified S (S ⊗[R] A) := sorry
-
 end Algebra.FormallyUnramified
 
 namespace Algebra.Unramified
 
-/-- Unramifiedness is preserved and reflected by universally injective base change. -/
-theorem iff_tensorProduct_of_universallyInjective
-    (hRS : LinearMap.UniversallyInjective.{u, u, v, max u v w} (Algebra.linearMap R S)) :
-    Algebra.Unramified R A ↔ Algebra.Unramified S (S ⊗[R] A) := sorry
-
 end Algebra.Unramified
 
 namespace Algebra.Etale
-
-/-- Étaleness is preserved and reflected by universally injective base change. -/
-theorem iff_tensorProduct_of_universallyInjective
-    (hRS : LinearMap.UniversallyInjective.{u, u, v, max u v w} (Algebra.linearMap R S)) :
-    Algebra.Etale R A ↔ Algebra.Etale S (S ⊗[R] A) := sorry
 
 end Algebra.Etale

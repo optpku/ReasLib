@@ -37,15 +37,6 @@ class PseudoCoherent (f : X ⟶ Y) : Prop where
 
 namespace PseudoCoherent
 
-/-- Scheme-level pseudo-coherence is associated with pseudo-coherence of ring maps. -/
-instance instHasRingHomProperty :
-    HasRingHomProperty (@PseudoCoherent.{u}) RingHom.IsPseudoCoherentRingMap := sorry
-
-/-- A morphism between affine spectra is pseudo-coherent exactly when its defining ring map is
-pseudo-coherent. -/
-lemma SpecMap_iff {R S : CommRingCat.{u}} (f : R ⟶ S) :
-    PseudoCoherent (Spec.map f) ↔ f.hom.IsPseudoCoherentRingMap := sorry
-
 end PseudoCoherent
 
 end AlgebraicGeometry

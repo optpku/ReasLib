@@ -19,9 +19,6 @@ modules are a specialization, so this chapter file contains no local instance re
 @[expose] public section
 
 /- Lemma 18.27.5 (1) (0GMY): internal Hom is left exact in its contravariant source. -/
-@[stacks 0GMY "(1)"]
-#check @CategoryTheory.MonoidalClosed.InternalHom.mapOp_exact_of_exact_epi
 
 /- Lemma 18.27.5 (2) (0GMY): internal Hom is left exact in its target. -/
-@[stacks 0GMY "(2)"]
-#check @CategoryTheory.MonoidalClosed.InternalHom.map_exact_of_exact_mono
+

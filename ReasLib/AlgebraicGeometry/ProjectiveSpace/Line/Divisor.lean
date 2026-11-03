@@ -53,26 +53,10 @@ noncomputable def zeroDivisor (S : Scheme.{u}) :
     (ProjectiveSpace 1 S).IdealSheafData :=
   (Scheme.IdealSheafData.vanishingIdeal zeroCoordinateLocus).comap (toIntegerModel S)
 
-/-- The support of `zeroDivisor S` is the inverse image of the homogeneous zero locus
-`V(T₁)`. -/
-theorem zeroDivisor_support (S : Scheme.{u}) :
-    ((zeroDivisor S).support : Set (ProjectiveSpace 1 S)) =
-      (toIntegerModel S).base ⁻¹'
-        ProjectiveSpectrum.zeroLocus (ProjectiveLine.grading (ULift.{u} ℤ))
-          {ProjectiveLine.y (ULift.{u} ℤ)} := sorry
-
 /-- The divisor `D∞ = V(T₀)` on the relative projective line over `S`, with its scheme
 structure obtained by pulling back the integral vanishing ideal. -/
 noncomputable def infinityDivisor (S : Scheme.{u}) :
     (ProjectiveSpace 1 S).IdealSheafData :=
   (Scheme.IdealSheafData.vanishingIdeal infinityCoordinateLocus).comap (toIntegerModel S)
-
-/-- The support of `infinityDivisor S` is the inverse image of the homogeneous zero locus
-`V(T₀)`. -/
-theorem infinityDivisor_support (S : Scheme.{u}) :
-    ((infinityDivisor S).support : Set (ProjectiveSpace 1 S)) =
-      (toIntegerModel S).base ⁻¹'
-        ProjectiveSpectrum.zeroLocus (ProjectiveLine.grading (ULift.{u} ℤ))
-          {ProjectiveLine.x (ULift.{u} ℤ)} := sorry
 
 end AlgebraicGeometry.ProjectiveLine.Relative

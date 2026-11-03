@@ -25,9 +25,4 @@ def finiteActionFunctor : C ⥤ Action FintypeCat.{w} (Aut F) where
     comm := fun automorphism ↦ (automorphism.hom.naturality morphism).symm
   }
 
-/-- Forgetting the automorphism action on a finite-valued functor recovers the
-original functor. -/
-theorem finiteActionFunctor_comp_forget₂_eq :
-    finiteActionFunctor F ⋙ forget₂ _ FintypeCat = F := sorry
-
 end CategoryTheory.PreGaloisCategory

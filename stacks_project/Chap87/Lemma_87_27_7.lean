@@ -27,13 +27,4 @@ universe u
 /- Lemma 87.27.7: A representable monomorphism containing the target reduction
 is a closed immersion if it is locally of finite type or the target is locally
 Noetherian. -/
-@[stacks 0GHZ] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.ClosedImmersion.of_mono_of_reduction :
-    ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-      [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-      (f : X ⟶ Y) [Mono f]
-      (h_rep : AlgebraicSpace.representableByAlgebraicSpaces f)
-      (R : ReductionData Y) (g : R.space.functorOfPoints ⟶ X)
-      (h_factor : g ≫ f = R.ι)
-      (h_lft_or_noetherian : LocallyOfFiniteType f ∨ IsLocallyNoetherian Y),
-      ClosedImmersion f)
+

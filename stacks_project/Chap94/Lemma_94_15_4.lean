@@ -28,9 +28,4 @@ i.e. `[IsStack.InGroupoids (Scheme.fppfTopology.over S) X.p]` and
 `[AlgebraicStack Y]`. If `f` is representable by algebraic spaces
 (`hf : relativelyRepresentableByAlgebraicSpaces f`), then `X` is an
 algebraic stack over `S`. -/
-@[stacks 05UM]
-#check (AlgebraicGeometry.AlgebraicStack.of_relativelyRepresentable :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [IsStack.InGroupoids (Scheme.fppfTopology.over S) X.p] [AlgebraicStack Y]
-    (f : X ⟶ Y) (hf : relativelyRepresentableByAlgebraicSpaces f),
-    AlgebraicStack X)
+

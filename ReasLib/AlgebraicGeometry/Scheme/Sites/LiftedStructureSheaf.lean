@@ -117,77 +117,16 @@ namespace AlgebraicGeometry.StandardTopology.Big
 
 universe u
 
-/-- The standard big-site structure sheaf with section rings lifted to the site universe. -/
-noncomputable def liftedStructureSheaf (τ : StandardTopology) (S : Scheme.{u}) :
-    Sheaf (τ.overTopology S) RingCat.{u + 1} :=
-  (sheafCompose (τ.overTopology S) (Scheme.Site.ringUniverseLift.{u, u + 1})).obj
-    (structureSheaf τ S)
-
-/-- The lifted big-site structure sheaf is obtained by universe-lifting every section ring. -/
-theorem liftedStructureSheaf_def (τ : StandardTopology) (S : Scheme.{u}) :
-    liftedStructureSheaf τ S =
-      (sheafCompose (τ.overTopology S)
-        (Scheme.Site.ringUniverseLift.{u, u + 1})).obj (structureSheaf τ S) := rfl
-
-/-- The standard big site equipped with its universe-lifted structure sheaf. -/
-abbrev liftedRingedSite (τ : StandardTopology) (S : Scheme.{u}) :
-    RingedSite.{u + 1, u, u + 1} :=
-  RingedSite.ofRingSheaf (τ.overTopology S) (liftedStructureSheaf τ S)
-
-/-- The lifted big ringed site's structure sheaf is the lifted global-sections sheaf. -/
-theorem liftedRingedSite_structureSheaf (τ : StandardTopology) (S : Scheme.{u}) :
-    (liftedRingedSite τ S).structureSheaf = liftedStructureSheaf τ S := rfl
-
 end AlgebraicGeometry.StandardTopology.Big
 
 namespace AlgebraicGeometry.Scheme.Etale.Small
 
 universe u
 
-/-- The small étale structure sheaf with section rings lifted to the site universe. -/
-noncomputable def liftedStructureSheaf (T : Scheme.{u}) :
-    Sheaf T.smallEtaleTopology RingCat.{u + 1} :=
-  (sheafCompose T.smallEtaleTopology
-    (Scheme.Site.ringUniverseLift.{u, u + 1})).obj (structureSheaf T)
-
-/-- The lifted small-étale structure sheaf universe-lifts every section ring. -/
-theorem liftedStructureSheaf_def (T : Scheme.{u}) :
-    liftedStructureSheaf T =
-      (sheafCompose T.smallEtaleTopology
-        (Scheme.Site.ringUniverseLift.{u, u + 1})).obj (structureSheaf T) := rfl
-
-/-- The small étale site equipped with its universe-lifted structure sheaf. -/
-abbrev liftedRingedSite (T : Scheme.{u}) : RingedSite.{u + 1, u, u + 1} :=
-  RingedSite.ofRingSheaf T.smallEtaleTopology (liftedStructureSheaf T)
-
-/-- The lifted small-étale ringed site's structure sheaf is the lifted global-sections sheaf. -/
-theorem liftedRingedSite_structureSheaf (T : Scheme.{u}) :
-    (liftedRingedSite T).structureSheaf = liftedStructureSheaf T := rfl
-
 end AlgebraicGeometry.Scheme.Etale.Small
 
 namespace AlgebraicGeometry.Scheme.Zariski.Small
 
 universe u
-
-/-- The small Zariski structure sheaf with section rings lifted to the site universe. -/
-noncomputable def liftedStructureSheaf (T : Scheme.{u}) :
-    Sheaf T.smallZariskiTopology RingCat.{u + 1} :=
-  (sheafCompose T.smallZariskiTopology
-    (Scheme.Site.ringUniverseLift.{u, u + 1})).obj (structureSheaf T)
-
-/-- The lifted small-Zariski structure sheaf universe-lifts every section ring. -/
-theorem liftedStructureSheaf_def (T : Scheme.{u}) :
-    liftedStructureSheaf T =
-      (sheafCompose T.smallZariskiTopology
-        (Scheme.Site.ringUniverseLift.{u, u + 1})).obj (structureSheaf T) := rfl
-
-/-- The small Zariski site equipped with its universe-lifted structure sheaf. -/
-abbrev liftedRingedSite (T : Scheme.{u}) : RingedSite.{u + 1, u, u + 1} :=
-  RingedSite.ofRingSheaf T.smallZariskiTopology (liftedStructureSheaf T)
-
-/-- The lifted small-Zariski ringed site's structure sheaf is the lifted global-sections sheaf. -/
-theorem liftedRingedSite_structureSheaf (T : Scheme.{u}) :
-    (liftedRingedSite T).structureSheaf = liftedStructureSheaf T := rfl
 
 end AlgebraicGeometry.Scheme.Zariski.Small

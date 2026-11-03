@@ -43,47 +43,6 @@ variable {J : Type uJ} [Bicategory.{wJ, vJ} J]
 variable {B : Type uB} [Bicategory.{wB, vB} B]
 variable {E F : Pseudofunctor J B}
 
-/-- Postcomposition by a pointwise-equivalence strong transformation is a
-biequivalence of bicategories of conical pseudocones. -/
-theorem postcompose_isBiequivalence
-    (α : Pseudofunctor.StrongTrans E F)
-    (h : Pseudofunctor.StrongTrans.PointwiseEquivalence α) :
-    Pseudofunctor.IsBiequivalence (postcompose α) := sorry
-
-/-- Postcomposition by the forward transformation of a functor-bicategory equivalence is
-a biequivalence of bicategories of conical pseudocones. -/
-instance postcomposeIsBiequivalence
-    (e : E ≌ F) :
-    Pseudofunctor.IsBiequivalence (postcompose e.hom) := sorry
-
-/-- Postcomposition by a pointwise equivalence preserves the bilimit property. -/
-theorem postcomposeObj_isBilimit
-    (α : Pseudofunctor.StrongTrans E F)
-    (h : Pseudofunctor.StrongTrans.PointwiseEquivalence α)
-    (S : PseudoCone E) [S.IsBilimit] :
-    (postcomposeObj α S).IsBilimit := sorry
-
-/-- Postcomposition by a pointwise equivalence reflects the bilimit property. -/
-theorem isBilimit_of_postcomposeObj
-    (α : Pseudofunctor.StrongTrans E F)
-    (h : Pseudofunctor.StrongTrans.PointwiseEquivalence α)
-    (S : PseudoCone E) [(postcomposeObj α S).IsBilimit] :
-    S.IsBilimit := sorry
-
-/-- Postcomposition by a pointwise equivalence preserves and reflects the bilimit
-property. -/
-theorem postcomposeObj_isBilimit_iff
-    (α : Pseudofunctor.StrongTrans E F)
-    (h : Pseudofunctor.StrongTrans.PointwiseEquivalence α)
-    (S : PseudoCone E) :
-    (postcomposeObj α S).IsBilimit ↔ S.IsBilimit := sorry
-
-/-- Postcomposition by the forward transformation of a functor-bicategory equivalence
-preserves and reflects the bilimit property. -/
-theorem postcomposeObj_isBilimit_iff_of_equivalence
-    (e : E ≌ F) (S : PseudoCone E) :
-    (postcomposeObj e.hom S).IsBilimit ↔ S.IsBilimit := sorry
-
 /- Data and axiom audit (mathlib 4.32):
 
 This module introduces only `Prop`-valued consequences. The supplied

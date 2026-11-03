@@ -31,17 +31,6 @@ namespace AlgebraicGeometry.WLocal.Construction
 
 variable (A : Type u) [CommRing A]
 
-/-- The inverse system `E ↦ X_E` on `OrderDual (Finset A)`, obtained by
-transporting `spectrumFunctor` along the equivalence
-`OrderDual (Finset A) ≌ (Finset A)ᵒᵖ`. -/
-def schemeFunctor : OrderDual (Finset A) ⥤ Scheme.{u} :=
-  (orderDualEquivalence (Finset A)).functor ⋙ spectrumFunctor A
-
-/-- Finite-stage spectra are affine. -/
-instance isAffine_schemeFunctor_obj (E : OrderDual (Finset A)) :
-    IsAffine ((schemeFunctor A).obj E) :=
-  isAffine_Spec _
-
 /-- The vanishing ideal of a restricted pattern is contained in that of the
 finer pattern. -/
 theorem span_le_of_restrict {E F : Finset A} (h : E ⊆ F) (q : Pattern A F) :
@@ -88,40 +77,5 @@ def closedMap {E F : Finset A} (h : E ⊆ F) :
     closedStage A E →+* closedStage A F :=
   RingHom.pi fun q =>
     (closedComponentMap A h q).comp (closedStage.eval A (Pattern.restrict A E q))
-
-/-- The directed system of closed-stage algebras `E ↦ Γ(Z_E)`. -/
-def closedStageRingFunctor : Finset A ⥤ CommRingCat.{u} where
-  obj E := of (closedStage A E)
-  map f := ofHom (closedMap A (leOfHom f))
-  map_id _ := sorry
-  map_comp _ _ := sorry
-
-/-- The inverse system `E ↦ Z_E` on `(Finset A)ᵒᵖ`. -/
-def closedSpectrumFunctor : (Finset A)ᵒᵖ ⥤ Scheme.{u} :=
-  (closedStageRingFunctor A).op ⋙ Scheme.Spec
-
-/-- The inverse system `E ↦ Z_E` on `OrderDual (Finset A)`. -/
-def closedFunctor : OrderDual (Finset A) ⥤ Scheme.{u} :=
-  (orderDualEquivalence (Finset A)).functor ⋙ closedSpectrumFunctor A
-
-/-- Finite-stage closed subschemes are affine. -/
-instance isAffine_closedFunctor_obj (E : OrderDual (Finset A)) :
-    IsAffine ((closedFunctor A).obj E) :=
-  isAffine_Spec _
-
-/-- The product of the canonical surjections `A_Z^~ → (A ⧸ I)_f` is surjective. -/
-theorem closedStageMap_surjective (E : Finset A) :
-    Function.Surjective (closedStageMap A E) := sorry
-
-/-- Finite-stage inclusions `Z_E ⟶ X_E` are closed immersions. -/
-instance isClosedImmersion_closedHom (E : Finset A) :
-    IsClosedImmersion (closedHom A E) :=
-  IsClosedImmersion.spec_of_surjective (ofHom (closedStageMap A E))
-    (closedStageMap_surjective A E)
-
-/-- The natural transformation of inverse systems sending each `Z_E` into `X_E`. -/
-def closedιNatTrans : closedFunctor A ⟶ schemeFunctor A where
-  app E := closedHom A (OrderDual.ofDual E)
-  naturality := sorry
 
 end AlgebraicGeometry.WLocal.Construction

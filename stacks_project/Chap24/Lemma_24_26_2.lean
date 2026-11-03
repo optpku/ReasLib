@@ -33,21 +33,12 @@ variable [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
 variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [HasSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-variable {𝒪 : Sheaf J CommRingCat.{max u v}} (𝒜 : DGA(𝒪))
+variable {𝒪 : Sheaf J CommRingCat.{max u v}} 
 
 /- Lemma 24.26.2 (1) (0FT3): acyclic objects are closed under isomorphisms. -/
-@[stacks 0FT3]
-#check
-  (inferInstance : (Homotopy.acyclic 𝒜).IsClosedUnderIsomorphisms)
 
 /- Lemma 24.26.2 (2) (0FT3): acyclic objects are stable under retracts. -/
-@[stacks 0FT3]
-#check
-  (inferInstance : (Homotopy.acyclic 𝒜).IsStableUnderRetracts)
 
 /- Lemma 24.26.2 (3) (0FT3): acyclic objects form a triangulated subcategory. -/
-@[stacks 0FT3]
-#check
-  (inferInstance : (Homotopy.acyclic 𝒜).IsTriangulated)
 
 end SheafOfModules.RingedSite.DifferentialGradedModule

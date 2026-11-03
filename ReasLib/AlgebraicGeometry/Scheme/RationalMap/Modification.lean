@@ -27,16 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.PartialMap
 
-/-- A partial map from a Noetherian scheme to a proper scheme over a common base extends after
-a proper replacement of its source that is an isomorphism over the map's domain. -/
-theorem exists_properModification
-    {S X Y : Scheme.{u}} [X.Over S] [Y.Over S]
-    [IsNoetherian X] [IsProper (Y ↘ S)]
-    (f : X.PartialMap Y) [f.IsOver S] :
-    ∃ (X' : Scheme.{u}) (p : X' ⟶ X) (f' : X' ⟶ Y),
-      IsProper p ∧
-        IsIso (p ∣_ f.domain) ∧
-          f' ≫ (Y ↘ S) = p ≫ (X ↘ S) ∧
-            (p ⁻¹ᵁ f.domain).ι ≫ f' = (p ∣_ f.domain) ≫ f.hom := sorry
-
 end AlgebraicGeometry.Scheme.PartialMap

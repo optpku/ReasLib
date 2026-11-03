@@ -18,9 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.Syntomic
 
-/-- Syntomicity of scheme morphisms is étale local on the source and target. -/
-instance isEtaleLocalAtSourceAndTarget :
-    AlgebraicGeometry.IsEtaleLocalAtSourceAndTarget
-      (@AlgebraicGeometry.Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u}) := sorry
-
 end AlgebraicGeometry.Syntomic

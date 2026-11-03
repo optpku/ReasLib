@@ -19,8 +19,6 @@ monoidal category. -/
 @[stacks 08DJ]
 #check @CategoryTheory.MonoidalClosed.internalHomTensorIso
 
-#check @CategoryTheory.MonoidalClosed.internalHomTensorIso_natural_left
-#check @CategoryTheory.MonoidalClosed.internalHomTensorIso_natural_middle
 #check @CategoryTheory.MonoidalClosed.internalHomTensorIso_natural_right
 #check @CategoryTheory.MonoidalClosed.braidedHomEquiv
 #check @CategoryTheory.MonoidalClosed.braidedHomEquiv_symm_apply

@@ -364,10 +364,6 @@ instance instFinite [Module.Finite (A[G]) P] [Module.Finite Λ M] :
   rw [Submodule.fg_def]
   exact ⟨_, Set.finite_range _, hS⟩
 
-/-- The diagonal tensor is projective when `P` and `M` have the stated projectivity. -/
-instance instProjective [Module.Projective (A[G]) P] [Module.Projective Λ M] :
-    Module.Projective (Λ[G]) (Diagonal A Λ G P M) := sorry
-
 end Diagonal
 
 end TensorProduct

@@ -49,11 +49,7 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ �
 variable [∀ (n : SimplexCategory) (P : (F.obj (op n))ᵒᵖ ⥤ Type w),
     (IsAugmentation.stageFunctor F u0 n).op.HasPointwiseRightKanExtension P]
 variable [HasEqualizers (Sheaf K.toGrothendieck (Type w))]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (fiberStageMorphism F J O n).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w}
-      (fiberRingedToposMap F J O φ).structureMap).IsRightAdjoint]
+
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [HasWeakSheafify (topology F J) AddCommGrpCat.{w}]
 variable [HasWeakSheafify K.toGrothendieck AddCommGrpCat.{w}]
@@ -63,37 +59,10 @@ variable [HasSheafify K.toGrothendieck AddCommGrpCat.{w}]
 variable [∀ n, ((J n).toGrothendieck).WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [(topology F J).WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [K.toGrothendieck.WEqualsLocallyBijective AddCommGrpCat.{w}]
-variable (aSharp : O_D ⟶
-    (IsAugmentation.totalTopos F J K u0).ringDirectImage.obj O)
+
 include h_fiberwise
 include h_aug
 
-/-- The ringed morphism induced by the augmentation and its structure-sheaf map. -/
-abbrev fiberModuleAugmentationHom :
-    ToposHom (fiberTotalRingedSite F J O)
-      (ofRingSheaf K.toGrothendieck O_D) :=
-  IsAugmentation.ringedHom F J K u0 O O_D aSharp
-
-omit [UnivLE.{max u v, w}] in
-theorem fiberModuleAugmentationHom_toTopos :
-    (fiberModuleAugmentationHom F J K u0 O O_D aSharp).toTopos =
-      IsAugmentation.totalTopos F J K u0 :=
-  IsAugmentation.ringedHom_toTopos F J K u0 O O_D aSharp
-
-variable [(SheafOfModules.restrictScalars.{w}
-    (IsAugmentation.ringedHom F J K u0 O O_D aSharp).structureMap).IsRightAdjoint]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    ((fiberStageMorphism F J O n).comp
-      (IsAugmentation.ringedHom F J K u0 O O_D aSharp)).structureMap).IsRightAdjoint]
 variable (M : SheafOfModules.{w} O)
-
-#check (CategoryTheory.Grothendieck.fiberModulePushforwardCosimplicial F J K u0 O O_D aSharp M :
-  CosimplicialObject (SheafOfModules.{w} O_D))
-
-#check (CategoryTheory.Grothendieck.fiberModuleAugmentationCechCochain F J K u0 O O_D aSharp M :
-  CochainComplex (SheafOfModules.{w} O_D) ℤ)
-
-#check (CategoryTheory.Grothendieck.fiberHomModuleAugmentationCechCochain F J K u0 O O_D aSharp M :
-  SheafOfModules.{w} O_D → CochainComplex AddCommGrpCat ℤ)
 
 end CategoryTheory.Grothendieck

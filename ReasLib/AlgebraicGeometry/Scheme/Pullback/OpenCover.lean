@@ -46,39 +46,5 @@ def openCover
       (𝒰.openCover.pullbackHom f i)
       (𝒰.openCover.pullbackHom g i)
 
-/-- Every member of `openCover f g 𝒰 𝒱 𝒲` is affine. -/
-@[stacks 01JS]
-instance openCover_isAffine
-    (f : X ⟶ S) (g : Y ⟶ S) (𝒰 : S.AffineOpenCover)
-    (𝒱 : ∀ i : 𝒰.I₀, ((𝒰.openCover.pullback₁ f).X i).AffineOpenCover)
-    (𝒲 : ∀ i : 𝒰.I₀, ((𝒰.openCover.pullback₁ g).X i).AffineOpenCover)
-    (I : (openCover f g 𝒰 𝒱 𝒲).I₀) :
-    IsAffine ((openCover f g 𝒰 𝒱 𝒲).X I) := sorry
-
-/-- Lemma 26.17.4: the affine open cover of `X ×_S Y` represented by the explicit fibre-product
-charts in `openCover f g 𝒰 𝒱 𝒲`. -/
-@[stacks 01JS "affine open cover of a fibre product"]
-noncomputable def affineOpenCover
-    (f : X ⟶ S) (g : Y ⟶ S) (𝒰 : S.AffineOpenCover)
-    (𝒱 : ∀ i : 𝒰.I₀, ((𝒰.openCover.pullback₁ f).X i).AffineOpenCover)
-    (𝒲 : ∀ i : 𝒰.I₀, ((𝒰.openCover.pullback₁ g).X i).AffineOpenCover) :
-    (pullback f g).AffineOpenCover :=
-  Scheme.AffineOpenCover.ofIsOpenCover
-    (fun I : (openCover f g 𝒰 𝒱 𝒲).I₀ ↦
-      ((openCover f g 𝒰 𝒱 𝒲).f I).opensRange)
-    (openCover f g 𝒰 𝒱 𝒲).isOpenCover_opensRange
-    (fun I ↦ isAffineOpen_opensRange ((openCover f g 𝒰 𝒱 𝒲).f I))
-
-/-- The affine cover and the explicit chart cover determine the same open subset at every
-index. -/
-@[simp, stacks 01JS "affine chart range agrees with the explicit fibre-product cover"]
-theorem affineOpenCover_opensRange
-    (f : X ⟶ S) (g : Y ⟶ S) (𝒰 : S.AffineOpenCover)
-    (𝒱 : ∀ i : 𝒰.I₀, ((𝒰.openCover.pullback₁ f).X i).AffineOpenCover)
-    (𝒲 : ∀ i : 𝒰.I₀, ((𝒰.openCover.pullback₁ g).X i).AffineOpenCover)
-    (I : (affineOpenCover f g 𝒰 𝒱 𝒲).I₀) :
-    (((affineOpenCover f g 𝒰 𝒱 𝒲).openCover.f I).opensRange) =
-      ((openCover f g 𝒰 𝒱 𝒲).f I).opensRange := sorry
-
 end Scheme.Pullback
 end AlgebraicGeometry

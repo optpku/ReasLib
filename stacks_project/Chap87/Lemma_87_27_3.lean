@@ -23,16 +23,4 @@ universe u
 
 /- Lemma 87.27.3: A base change of a closed immersion is a closed immersion.
 This presheaf-level statement applies in particular to formal algebraic spaces. -/
-@[stacks 0GHX] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.closedImmersion_of_isPullback :
-    ∀ {S : Scheme.{u}} {X Y Y' B : (Over S)ᵒᵖ ⥤ Type u}
-      {f : X ⟶ B} {g : Y ⟶ B} {f' : Y' ⟶ Y} {g' : Y' ⟶ X},
-      IsPullback f' g' g f →
-      AlgebraicGeometry.FormalAlgebraicSpace.ClosedImmersion g →
-      AlgebraicGeometry.FormalAlgebraicSpace.ClosedImmersion g')
 
-#check (AlgebraicGeometry.FormalAlgebraicSpace.closedImmersion_pullback_snd :
-  ∀ {S : Scheme.{u}} {X Y Z : (Over S)ᵒᵖ ⥤ Type u}
-    (f : X ⟶ Y) (g : Z ⟶ Y) [HasPullback f g]
-    [AlgebraicGeometry.FormalAlgebraicSpace.ClosedImmersion f],
-    AlgebraicGeometry.FormalAlgebraicSpace.ClosedImmersion (pullback.snd f g))

@@ -21,10 +21,5 @@ by `IsSolutionFor.of_finite_extension` in ReasLib.
 -/
 
 /- Lemma 15.117.1: finite extension stability of the solution predicate. -/
-@[stacks 0GLR "Lemma 15.117.1: finite extension stability of solutions"]
-#check @IsSolutionFor.of_finite_extension
-
-#check @IsSolutionFor
-#print axioms IsSolutionFor.of_finite_extension
 
 end

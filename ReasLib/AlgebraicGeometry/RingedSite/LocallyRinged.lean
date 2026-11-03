@@ -40,13 +40,4 @@ variable [JD.HasSheafCompose (forget CommRingCat.{max u v})]
 variable {𝒪C : Sheaf JC CommRingCat.{max u v}}
 variable {𝒪D : Sheaf JD CommRingCat.{max u v}}
 
-/-- Lemma 18.40.5 (04H7), bundled form: a ringed equivalence preserves and reflects locally
-ringedness of the commutative structure sheaves. -/
-@[stacks 04H7 "ringed equivalence"]
-theorem isLocallyRinged_iff_of_equivalence
-    (f : RingedSite.Hom (RingedSite.ofCommRingSheaf JC 𝒪C)
-      (RingedSite.ofCommRingSheaf JD 𝒪D))
-    [f.IsRingedEquivalence] :
-    𝒪C.IsLocallyRinged ↔ 𝒪D.IsLocallyRinged := sorry
-
 end RingedSite.Hom

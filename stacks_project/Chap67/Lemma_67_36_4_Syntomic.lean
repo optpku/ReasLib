@@ -28,56 +28,13 @@ namespace AlgebraicGeometry.AlgebraicSpace
 #check (AlgebraicGeometry.AlgebraicSpace.Syntomic :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y), Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.syntomic_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    Syntomic f ↔
-      ∀ {U V : Over S} (a : yoneda.obj U ⟶ X.functorOfPoints)
-        (b : yoneda.obj V ⟶ Y.functorOfPoints) (h : U ⟶ V),
-        (over (@AlgebraicGeometry.Etale)).presheaf a →
-          (over (@AlgebraicGeometry.Etale)).presheaf b →
-            a ≫ f = yoneda.map h ≫ b → AlgebraicGeometry.Syntomic h.left)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Syntomic.spec :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Syntomic f]
-    {U V : Over S} (a : yoneda.obj U ⟶ X.functorOfPoints)
-    (b : yoneda.obj V ⟶ Y.functorOfPoints) (h : U ⟶ V)
-    (ha : (over (@AlgebraicGeometry.Etale)).presheaf a)
-    (hb : (over (@AlgebraicGeometry.Etale)).presheaf b)
-    (w : a ≫ f = yoneda.map h ≫ b), AlgebraicGeometry.Syntomic h.left)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Syntomic.id :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}, Syntomic (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.SyntomicAt :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (x : Points X), Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.syntomicAt_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (x : Points X),
-    SyntomicAt f x ↔
-      ∃ (X' : AlgebraicSpace S) (i : X' ⟶ X),
-        IsOpenImmersion i ∧ x ∈ Set.range (Points.map i) ∧ Syntomic (i ≫ f))
-
 #check (AlgebraicGeometry.AlgebraicSpace.Syntomic.baseChangeOnSchemes :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y), Prop)
 
 #check (AlgebraicGeometry.AlgebraicSpace.Syntomic.baseChangeOnAffineSchemes :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y), Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Syntomic.existsSurjectiveEtaleTarget :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y), Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Syntomic.existsSurjectiveEtaleSource :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y), Prop)
-
 #check (AlgebraicGeometry.AlgebraicSpace.Syntomic.forallEtaleSquare :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y), Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Syntomic.existsEtaleSquare :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y), Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Syntomic.existsZariskiCover :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y), Prop)
 
 end AlgebraicGeometry.AlgebraicSpace

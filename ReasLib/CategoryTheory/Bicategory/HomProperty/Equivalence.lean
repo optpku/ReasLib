@@ -53,14 +53,6 @@ def mk (e : F X ≌ F Y) (hom_mem : Q X Y e.hom) (inv_mem : Q Y X e.inv) :
 abbrev toEquivalence (e : Q.AdmissibleEquivalence X Y) : F X ≌ F Y :=
   e.1
 
-/-- The forward `1`-morphism of an admissible equivalence satisfies the hom property. -/
-theorem hom_mem (e : Q.AdmissibleEquivalence X Y) :
-    Q X Y e.toEquivalence.hom := sorry
-
-/-- The inverse `1`-morphism of an admissible equivalence satisfies the hom property. -/
-theorem inv_mem (e : Q.AdmissibleEquivalence X Y) :
-    Q Y X e.toEquivalence.inv := sorry
-
 /-- The identity equivalence is admissible for a multiplicative hom property. -/
 @[stacks 0040 "identity equivalence admitted by a hom property"]
 def id (Q : HomProperty F) [Q.IsMultiplicative] (X : B) :
@@ -68,20 +60,7 @@ def id (Q : HomProperty F) [Q.IsMultiplicative] (X : B) :
   mk (Bicategory.Equivalence.id (F X))
     (IsMultiplicative.id_mem X) (IsMultiplicative.id_mem X)
 
-/-- Reversing an admissible equivalence preserves admissibility. -/
-@[stacks 0040 "reverse an equivalence admitted by a hom property"]
-def symm (e : Q.AdmissibleEquivalence X Y) : Q.AdmissibleEquivalence Y X :=
-  mk e.toEquivalence.symm e.property.2 e.property.1
-
 variable [Q.IsMultiplicative]
-
-/-- The composite of two admissible equivalences is admissible. -/
-@[stacks 0040 "compose equivalences admitted by a hom property"]
-def trans (e : Q.AdmissibleEquivalence X Y) (e' : Q.AdmissibleEquivalence Y Z) :
-    Q.AdmissibleEquivalence X Z :=
-  mk (e.toEquivalence.trans e'.toEquivalence)
-    (IsMultiplicative.comp_mem e.property.1 e'.property.1)
-    (IsMultiplicative.comp_mem e'.property.2 e.property.2)
 
 /- Data and axiom audit (mathlib 4.32): `id` constructs all non-Prop equivalence data
 explicitly and is free of `sorryAx`. The data of `symm` and `trans` is inherited from the

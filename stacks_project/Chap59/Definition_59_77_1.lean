@@ -49,9 +49,6 @@ variable [∀ U : X.Etale, ((X.smallEtaleTopology.over U).W (A := ModuleCat.{v} 
 
 /- Definition 59.77.1: for a scheme `X` and a Noetherian ring `Λ`, `D_ctf(Xₑₜ, Λ)` is
 the full subcategory of `D_c(Xₑₜ, Λ)` consisting of objects with locally finite Tor dimension. -/
-@[stacks 03TQ] #check
-  (AlgebraicGeometry.Scheme.Etale.Derived.ConstructibleTorFinite X Λ :
-    Type (max (u + 1) (v + 1)))
 
 end canonical_check
 

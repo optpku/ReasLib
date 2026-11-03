@@ -27,9 +27,4 @@ variable {X : Type u} [TopologicalSpace X]
 def irreducibleComponentsAt (x : X) : Set (irreducibleComponents X) :=
   {Z | x ∈ (Z : Set X)}
 
-/-- Membership in `irreducibleComponentsAt x` means that the component contains `x`. -/
-@[simp]
-theorem mem_irreducibleComponentsAt {x : X} {Z : irreducibleComponents X} :
-    Z ∈ irreducibleComponentsAt x ↔ x ∈ (Z : Set X) := sorry
-
 end TopologicalSpace

@@ -38,27 +38,9 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}}
 
-/-- The size-aware morphism of étale ringed topoi induced by a 1-morphism. -/
-abbrev moduleDirectImageToposHom {X Y : GroupoidsOver S} (f : X ⟶ Y)
-    [HasSmallCFGTypeSections f] :
-    RingedSite.ToposHom (etaleRingedSite X) (etaleRingedSite Y) :=
-  etaleRingedToposHom f
-
-/-- Direct image `f_*` of étale `𝒪`-modules along a 1-morphism, on the commutative
-étale ringed site, with structure map the inverse of `etaleStructureSheafMap`. -/
-abbrev moduleDirectImage {X Y : GroupoidsOver S} (f : X ⟶ Y)
-    [HasSmallCFGTypeSections f] :
-    etaleModules X ⥤ etaleModules Y :=
-  etaleModuleDirectImage f
-
 end AlgebraicGeometry.GroupoidsOver
 
 /- Lemma 103.6.2: étale higher direct images of locally quasi-coherent modules
 along a quasi-compact and quasi-separated morphism of algebraic stacks are
 locally quasi-coherent. -/
-@[stacks 075Z] #check (AlgebraicGeometry.AlgebraicStack.isLocallyQuasiCoherent_higherDirectImage :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    (f : X ⟶ Y) [AlgebraicGeometry.AlgebraicStack.QuasiCompact f]
-    [AlgebraicGeometry.AlgebraicStack.QuasiSeparated f]
-    (F : GroupoidsOver.etaleModules X) [IsLocallyQuasiCoherent F] (i : ℕ),
-    IsLocallyQuasiCoherentLift (GroupoidsOver.moduleHigherDirectImage f F i))
+

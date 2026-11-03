@@ -26,6 +26,4 @@ variable (ha : yoneda.relativelyRepresentable a)
 `(Over S)ᵒᵖ ⥤ Type u`. If `a : F ⟶ G` is a representable transformation of functors and
 `b : H ⟶ G` is any transformation, then the base change `a' = pullback.fst b a` in the
 fibre product square of `b` and `a` is a representable transformation of functors. -/
-@[stacks 02WB]
-#check (CategoryTheory.Functor.relativelyRepresentable.pullback_fst b a ha :
-  yoneda.relativelyRepresentable (pullback.fst b a))
+

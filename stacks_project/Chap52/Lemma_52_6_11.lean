@@ -35,20 +35,5 @@ variable {O : Sheaf J CommRingCat.{u}}
 structure sheaf. On every slice where a finite family generates the restricted ideal sheaf,
 this object restricts to the corresponding extended alternating Čech complex, compatibly with
 the projections to the local structure sheaf. -/
-@[stacks 099E] #check (RingedSite.Hom.ModuleDerived.existsCechModelOfFiniteType :
-  ∀ (I : Subobject (unitModule J O))
-    [(I : ringedSiteModuleCategory J O).IsFiniteType],
-    ∃ (K : RingedSiteDerived J O)
-      (η : K ⟶
-        (@DerivedCategory.singleFunctor _ _
-          (moduleCategoryAbelian (J := J) (𝒪 := O))
-          (moduleCategoryHasDerivedCategory (J := J) (𝒪 := O)) (0 : ℤ)).obj
-          (unitModule J O)),
-      ∀ (U : C) (r : ℕ)
-        (f : Fin r → (unitModule (J.over U) (O.over U)).sections),
-        generatedIdeal f = imageSubobject (I.arrow.over U) →
-          ∃ e : derived f ≅
-              (localizedRestrictionDerived.{u} (RingedSite.ofCommRingSheaf J O) U).obj K,
-            e.hom ≫ localizedMapToUnit U η = projection f)
 
 end RingedSite.Hom.ModuleDerived

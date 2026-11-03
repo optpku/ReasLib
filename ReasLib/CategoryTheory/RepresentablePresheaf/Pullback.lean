@@ -38,42 +38,4 @@ noncomputable def presheafPullbackObjIso
   pullbackObjIso a b (Opposite.op X) ≪≫
     Types.pullbackIsoPullback (a.app (Opposite.op X)) (b.app (Opposite.op X))
 
-/-- The forward objectwise pullback comparison reads its first coordinate as the evaluated first
-pullback projection. -/
-@[simp]
-theorem presheafPullbackObjIso.hom_fst
-    (a : F ⟶ G) (b : H ⟶ G) (X : C)
-    (p : (pullback a b).obj (Opposite.op X)) :
-    ((presheafPullbackObjIso a b X).hom p :
-        F.obj (Opposite.op X) × H.obj (Opposite.op X)).fst =
-      (pullback.fst a b).app (Opposite.op X) p := sorry
-
-/-- The forward objectwise pullback comparison reads its second coordinate as the evaluated
-second pullback projection. -/
-@[simp]
-theorem presheafPullbackObjIso.hom_snd
-    (a : F ⟶ G) (b : H ⟶ G) (X : C)
-    (p : (pullback a b).obj (Opposite.op X)) :
-    ((presheafPullbackObjIso a b X).hom p :
-        F.obj (Opposite.op X) × H.obj (Opposite.op X)).snd =
-      (pullback.snd a b).app (Opposite.op X) p := sorry
-
-/-- The inverse objectwise pullback comparison has evaluated first projection equal to the
-first coordinate of the explicit pullback pair. -/
-@[simp]
-theorem presheafPullbackObjIso.inv_fst
-    (a : F ⟶ G) (b : H ⟶ G) (X : C)
-    (p : Types.PullbackObj (a.app (Opposite.op X)) (b.app (Opposite.op X))) :
-    (pullback.fst a b).app (Opposite.op X) ((presheafPullbackObjIso a b X).inv p) =
-      p.1.1 := sorry
-
-/-- The inverse objectwise pullback comparison has evaluated second projection equal to the
-second coordinate of the explicit pullback pair. -/
-@[simp]
-theorem presheafPullbackObjIso.inv_snd
-    (a : F ⟶ G) (b : H ⟶ G) (X : C)
-    (p : Types.PullbackObj (a.app (Opposite.op X)) (b.app (Opposite.op X))) :
-    (pullback.snd a b).app (Opposite.op X) ((presheafPullbackObjIso a b X).inv p) =
-      p.1.2 := sorry
-
 end CategoryTheory.Limits

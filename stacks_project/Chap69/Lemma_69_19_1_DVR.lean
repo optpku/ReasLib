@@ -28,17 +28,3 @@ universe u
 #check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Uniqueness :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Uniqueness.id :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S},
-    AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Uniqueness (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Uniqueness.of_uniqueness :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.Uniqueness f],
-    AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Uniqueness f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Uniqueness.spec :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Uniqueness f ↔
-      ∀ sq : AlgebraicGeometry.AlgebraicSpace.ValuativeCommSq f,
-        IsDiscreteValuationRing sq.R → Subsingleton sq.commSq.LiftStruct)

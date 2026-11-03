@@ -26,10 +26,7 @@ by `ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.ChangeOfBas
 
 /- Lemma 15.82.15 (1), tag `067D`: intermediate-base comparison for relative
 `m`-pseudo-coherence. -/
-@[stacks 067D "(1), intermediate-base relative m-pseudo-coherence"]
-#check @CategoryTheory.DerivedCategory.isMPseudoCoherentRelativeTo_iff_of_intermediate_isPseudoCoherentRelativeTo
 
 /- Lemma 15.82.15 (2), tag `067D`: intermediate-base comparison for relative
 pseudo-coherence. -/
-@[stacks 067D "(2), intermediate-base relative pseudo-coherence"]
-#check @CategoryTheory.DerivedCategory.isPseudoCoherentRelativeTo_iff_of_intermediate_isPseudoCoherentRelativeTo
+

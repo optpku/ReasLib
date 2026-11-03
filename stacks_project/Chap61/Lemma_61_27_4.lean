@@ -53,9 +53,6 @@ variable [∀ {Y : Scheme.{u}} (f : Y ⟶ X) (P : X.ProEtᵒᵖ ⥤ ModuleCat.{u
 `Plus.CohomologyIn (constructibleProEtaleModule X Λ)`, derived inverse
 image `ε⁻¹ = etaleToProEt_modulePlusPullback_constructibleModule` is an
 equivalence `D_c⁺(X.Etale, Λ) ≌ D_c⁺(X.ProEt, Λ)`. -/
-@[stacks 09AL] #check
-  (AlgebraicGeometry.Scheme.etaleToProEt_modulePlusPullback_constructibleModule_isEquivalence X Λ :
-    (AlgebraicGeometry.Scheme.etaleToProEt_modulePlusPullback_constructibleModule X Λ).IsEquivalence)
 
 end AlgebraicGeometry.Scheme
 

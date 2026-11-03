@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Projective
 
-/-- Projectivity over a field descends along an arbitrary extension of the ground field. -/
-theorem of_baseChangeToFieldExtension
-    {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    (hXK : Projective (FieldExtension.toBase k K f)) :
-    Projective f := sorry
-
 end AlgebraicGeometry.Projective

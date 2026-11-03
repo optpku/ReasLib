@@ -49,36 +49,6 @@ variable {J : Type uJ} [Bicategory.{wJ, vJ} J]
 variable {B : Type uB} [Bicategory.{wB, vB} B]
 variable {E F : Pseudofunctor J B}
 
-/-- The strong naturality isomorphism for the contravariant pseudocone
-components induced by a diagram modification. -/
-abbrev postcomposeModificationNaturality
-    {α β : Pseudofunctor.StrongTrans E F}
-    (Γ : α ⟶ β) {S T : PseudoCone E} (u : S ⟶ T) :
-    postcomposeMap β u ≫ postcomposeModificationMap Γ T ≅
-      postcomposeModificationMap Γ S ≫ postcomposeMap α u :=
-  ColaxCostructuredArrow.postcompose.cellNaturality
-    (K := Pseudofunctor.constDiagram J B) (X := E) (Y := F) Γ u
-
-/-- The apex cell of the forward modification-naturality isomorphism is the
-standard right-to-left unitor comparison. -/
-@[simp]
-theorem postcomposeModificationNaturality_hom_map₂
-    {α β : Pseudofunctor.StrongTrans E F}
-    (Γ : α ⟶ β) {S T : PseudoCone E} (u : S ⟶ T) :
-    PseudoCone.map₂ (postcomposeModificationNaturality Γ u).hom =
-      (ρ_ (PseudoCone.map u) ≪≫
-        (λ_ (PseudoCone.map u)).symm).hom := sorry
-
-/-- The apex cell of the inverse modification-naturality isomorphism is the
-inverse standard unitor comparison. -/
-@[simp]
-theorem postcomposeModificationNaturality_inv_map₂
-    {α β : Pseudofunctor.StrongTrans E F}
-    (Γ : α ⟶ β) {S T : PseudoCone E} (u : S ⟶ T) :
-    PseudoCone.map₂ (postcomposeModificationNaturality Γ u).inv =
-      (ρ_ (PseudoCone.map u) ≪≫
-        (λ_ (PseudoCone.map u)).symm).inv := sorry
-
 /- Data and axiom audit (mathlib 4.32):
 
 `postcomposeModificationNaturality` is the transparent pseudocone specialization of

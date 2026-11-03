@@ -29,10 +29,4 @@ groupoid scheme `(U, R, s, t, c)` with `IsAffine G.U.left`,
 `IsAffine G.R.left`, and with `IsFinite`, `AlgebraicGeometry.Flat`, and
 `AlgebraicGeometry.LocallyOfFinitePresentation` of both `G.s.left` and
 `G.t.left`. -/
-@[stacks 0DU5] #check
-  (AlgebraicGeometry.AlgebraicStack.existsEtaleLocalAffineFiniteGroupoidIsoResidualGerbeAt_of_isQuasiDM :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X] [IsQuasiDM X],
-      Groupoids.Hom.has (@AlgebraicSpace.Separated S)
-        (diagonal.{u + 1, u, u + 1} X) →
-      ∀ {x : Points X}, existsQuasiCompactFieldValuedPoint X x →
-        existsEtaleLocalAffineFiniteGroupoidIsoResidualGerbeAt X x)
+

@@ -34,9 +34,4 @@ variable {calA : Nat -> sigma} [GradedRing calA]
 variable [IsLocallyNoetherian (Proj calA)]
 variable [MonoidalCategory (Proj calA).Modules] [MonoidalClosed (Proj calA).Modules]
 
-/-- Tensoring a coherent module by an actual twist from a presentation is coherent. -/
-theorem tensorTwist_isCoherent
-    (P : ProjTwistPresentation calA) (F : (Proj calA).Modules) [F.IsCoherent] (d : Int) :
-    (P.tensorTwist F d).IsCoherent := sorry
-
 end AlgebraicGeometry.ProjTwistPresentation

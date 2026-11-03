@@ -26,8 +26,4 @@ noncomputable section
 
 namespace Algebra.NaiveCotangent
 
-/-- The canonical self-presentation comparison is an isomorphism in the derived category. -/
-instance toTruncGE_self_isIso (A : CommRingCat.{u}) (B : Under A) :
-    IsIso (toTruncGE_self A B) := sorry
-
 end Algebra.NaiveCotangent

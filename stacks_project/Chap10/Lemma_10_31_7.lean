@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.31.7: finite-type base change of a Noetherian algebra is
 Noetherian, in the tensor order used by the source. -/
-@[stacks 0CY6]
-#check @Algebra.FiniteType.isNoetherianRing_tensor_left
+

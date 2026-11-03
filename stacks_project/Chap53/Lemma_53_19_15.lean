@@ -20,10 +20,4 @@ universe u
 at-worst-nodal singularities exactly when it is a local complete intersection over `k` and
 the closed subscheme cut out by the first Fitting ideal of `Ω[X.hom.toShHom]` is unramified
 over `k`. -/
-@[stacks 0C4E] #check
-  (AlgebraicGeometry.SchemeOverField.atWorstNodal_iff_localCompleteIntersection_and_unramified_firstFitting :
-    ∀ {k : Type u} [Field k] (X : SchemeOverField k) [LocallyAlgebraic X]
-      [EquidimensionalSpace X.left] (h_dimension : topologicalKrullDim X.left = 1),
-    SchemeOverField.atWorstNodal X ↔
-      IsLocalCompleteIntersectionOver k X.hom ∧
-        Unramified ((Scheme.fittingIdealSheaf (Ω[X.hom.toShHom]) 1).subschemeι ≫ X.hom))
+

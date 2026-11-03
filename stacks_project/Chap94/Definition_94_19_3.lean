@@ -21,6 +21,4 @@ change of base of `X'` is the algebraic stack `X'_S` over `S` given by
 `AlgebraicStack.baseChange g X'`. Its underlying category is the 2-fibre
 product `(Sch/S)_fppf ×_{(Sch/S')_fppf} X'`, with structure morphism the first
 projection to `(Sch/S)_fppf`. -/
-@[stacks 04X7] #check (AlgebraicGeometry.AlgebraicStack.baseChange :
-  ∀ {S S' : Scheme.{u}} (g : S ⟶ S') (X' : GroupoidsOver S') [AlgebraicStack X'],
-    GroupoidsOver S)
+

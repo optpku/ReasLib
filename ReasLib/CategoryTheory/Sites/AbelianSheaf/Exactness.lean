@@ -42,12 +42,6 @@ namespace Sheaf
 
 variable {F G : Sheaf J AddCommGrpCat.{w}} (φ : F ⟶ G)
 
-/-- Lemma 18.3.1 (03CN) (3): a morphism of abelian sheaves is monic exactly when
-all of its maps on sections are injective. -/
-@[stacks 03CN "sectionwise injectivity"]
-theorem mono_iff_app_injective :
-    Mono φ ↔ ∀ U : C, Function.Injective (φ.hom.app (op U)) := sorry
-
 variable [HasSheafify J AddCommGrpCat.{w}]
 
 /-- Lemma 18.3.1 (03CN) (4): the cokernel sheaf is the sheafification of the
@@ -83,19 +77,6 @@ def IsSectionwiseLocallyExact
 variable [HasSheafify J AddCommGrpCat.{w}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [J.HasSheafCompose (forget AddCommGrpCat.{w})]
-
-/-- Exactness is equivalent to local surjectivity of the canonical morphism to the kernel. -/
-@[stacks 03CN "kernel-lift criterion"]
-theorem exact_iff_isLocallySurjective_kernel_lift
-    (S : ShortComplex (Sheaf J AddCommGrpCat.{w})) :
-    S.Exact ↔ Sheaf.IsLocallySurjective (kernel.lift S.g S.f S.zero) := sorry
-
-/-- Lemma 18.3.1 (03CN) (6): a short complex of abelian sheaves is exact exactly when it satisfies
-the sectionwise local lifting condition. -/
-@[stacks 03CN "local exactness"]
-theorem exact_iff_locally_surjective_sections
-    (S : ShortComplex (Sheaf J AddCommGrpCat.{w})) :
-    S.Exact ↔ S.IsSectionwiseLocallyExact := sorry
 
 end ShortComplex
 

@@ -28,35 +28,4 @@ variable {F : Type v} [Category.{w} F]
 
 namespace CategoryTheory.Functor
 
-#check (CategoryTheory.Functor.isHomLift_op_comp_fiberHom :
-  ∀ {p : F ⥤ ArtinianLocalAlgCat Λ k} {xε x0 : F}
-      (φ : xε ⟶ x0) [p.IsHomLift (dualNumberToResidue Λ k) φ]
-      (α : xε ⟶ xε) [p.IsHomLift (𝟙 (dualNumber Λ k)) α],
-    p.op.IsHomLift (p.op.map φ.op) (φ.op ≫ α.op))
-
-#check (CategoryTheory.Functor.autPushforwardHom :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [IsFibered.InGroupoids p.op]
-      {xε x0 : F} (φ : xε ⟶ x0) [p.IsHomLift (dualNumberToResidue Λ k) φ]
-      (α : xε ⟶ xε) [p.IsHomLift (𝟙 (dualNumber Λ k)) α],
-    x0 ⟶ x0)
-
-#check (CategoryTheory.Functor.autPushforwardHom_isHomLift :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [IsFibered.InGroupoids p.op]
-      {xε x0 : F} (φ : xε ⟶ x0) [p.IsHomLift (dualNumberToResidue Λ k) φ]
-      (α : xε ⟶ xε) [p.IsHomLift (𝟙 (dualNumber Λ k)) α],
-    p.IsHomLift (𝟙 (residue Λ k)) (autPushforwardHom p φ α))
-
-#check (CategoryTheory.Functor.autPushforward :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [IsFibered.InGroupoids p.op]
-      {xε x0 : F} (φ : xε ⟶ x0) [p.IsHomLift (dualNumberToResidue Λ k) φ]
-      (α : Aut (Fiber.mk (domain_eq p (dualNumberToResidue Λ k) φ))),
-    Aut (Fiber.mk (codomain_eq p (dualNumberToResidue Λ k) φ)))
-
-#check (CategoryTheory.Functor.autPushforward_spec :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [IsFibered.InGroupoids p.op]
-      {xε x0 : F} (φ : xε ⟶ x0) [p.IsHomLift (dualNumberToResidue Λ k) φ]
-      (α : Aut (Fiber.mk (domain_eq p (dualNumberToResidue Λ k) φ))),
-    φ ≫ Fiber.fiberInclusion.map (autPushforward p φ α).hom =
-      Fiber.fiberInclusion.map α.hom ≫ φ)
-
 end CategoryTheory.Functor

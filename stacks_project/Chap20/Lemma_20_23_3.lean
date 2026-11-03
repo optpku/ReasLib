@@ -42,20 +42,3 @@ Source/core/bridge triage:
 
 variable {X : TopCat.{u}} {ι : Type v} [LinearOrder ι]
 
-/-- Lemma 20.23.3: for a linearly ordered index set, the canonical comparison from the ordered
-Čech complex of a cover to the alternating Čech complex is an isomorphism of cochain complexes. -/
-@[stacks 01FJ]
-instance orderedCechComparison_isIso (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) :
-    IsIso (orderedCechComparison 𝒰 F) := by
-  exact ⟨⟨alternatingCechProjection 𝒰 F,
-    orderedCechComparison_comp_alternatingCechProjection 𝒰 F,
-    alternatingCechProjection_comp_orderedCechComparison 𝒰 F⟩⟩
-
-/-- The inverse of the canonical isomorphism attached to `orderedCechComparison 𝒰 F` is the
-projection back to the ordered Čech complex. -/
-@[simp] theorem asIso_orderedCechComparison_inv (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) :
-    (asIso (orderedCechComparison 𝒰 F)).inv = alternatingCechProjection 𝒰 F := by
-  apply IsIso.inv_eq_of_hom_inv_id
-  simpa using orderedCechComparison_comp_alternatingCechProjection 𝒰 F

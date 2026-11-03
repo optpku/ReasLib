@@ -60,12 +60,6 @@ def mk (hback : i2 ≫ f'2 = f2 ≫ t2) (hfront : i1 ≫ f'1 = f1 ≫ t1)
     CommDiagram i2 f2 f'2 t2 i1 f1 f'1 t1 g s s' :=
   ⟨⟨hback⟩, ⟨hfront⟩, ⟨hleft⟩, ⟨hbottom⟩⟩
 
-/-- The diagram commutes if and only if its four complete faces commute. -/
-theorem iff :
-    CommDiagram i2 f2 f'2 t2 i1 f1 f'1 t1 g s s' ↔
-      CommSq i2 f2 f'2 t2 ∧ CommSq i1 f1 f'1 t1 ∧
-        CommSq f2 g s f1 ∧ CommSq t2 s s' t1 := sorry
-
 /-- The morphism of thickenings occupying the back face. -/
 def backHom (h : CommDiagram i2 f2 f'2 t2 i1 f1 f'1 t1 g s s') :
     of i2 ⟶ of t2 :=

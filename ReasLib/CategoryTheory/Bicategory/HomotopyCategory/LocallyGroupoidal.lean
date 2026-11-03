@@ -29,12 +29,4 @@ open scoped Bicategory
 
 variable {B : Type u} [Bicategory.{w, v} B] [Bicategory.IsLocallyGroupoid B]
 
-/-- In a locally groupoidal bicategory, two represented homotopy-category morphisms are equal
-exactly when the representing `1`-morphisms are `2`-isomorphic. -/
-@[stacks 04SC "kernel of the locally groupoidal homotopy quotient"]
-theorem eq_iff_isomorphic {X Y : B} {f g : X ⟶ Y} :
-    Bicategory.HomotopyCategory.mkHom f =
-        Bicategory.HomotopyCategory.mkHom g ↔
-      IsIsomorphic f g := sorry
-
 end CategoryTheory.Bicategory.HomotopyCategory.mkHom

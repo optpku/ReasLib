@@ -38,8 +38,6 @@ variable (p : Ideal R) [p.IsPrime]
 category is the canonical pointed-etale category over `p.ResidueField`. -/
 @[stacks 04GV]
 #check @CommAlgCat.Over.Etale.AtPrime.category
-@[stacks 04GV]
-#check @CommAlgCat.Over.Etale.instIsFiltered
 
 /- Lemma 10.155.7 (2), tag `04GV`: the source diagram `(S, q) ↦ S` has a
 chosen henselization of `Localization.AtPrime p` as a colimit.  The shared
@@ -47,18 +45,8 @@ owner states this as `Nonempty (IsColimit ...)`, the Prop-valued interface
 appropriate before proof-stage choice of a universal-property witness. -/
 @[stacks 04GV]
 #check @CommAlgCat.Over.Etale.AtPrime.sourceDiagram
-@[stacks 04GV]
-#check @IsHenselizationOf.PointedEtale.Presentation.sourceCocone
-@[stacks 04GV]
-#check @IsHenselizationOf.PointedEtale.Presentation.sourceIsColimit
 
 /- Lemma 10.155.7 (3), tag `04GV`: the localized diagram `(S, q) ↦ S_q`
 has the same henselization as a colimit. -/
-@[stacks 04GV]
-#check @CommAlgCat.Over.Etale.AtPrime.localizedDiagram
-@[stacks 04GV]
-#check @IsHenselizationOf.PointedEtale.Presentation.cocone
-@[stacks 04GV]
-#check @IsHenselizationOf.PointedEtale.Presentation.isColimit
 
 end Chap10

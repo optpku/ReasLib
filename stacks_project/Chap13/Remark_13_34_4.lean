@@ -26,7 +26,4 @@ Milnor difference maps extends to a morphism of the chosen triangles. -/
 
 /- Milnor specialization: a tower morphism induces a compatible map between any two explicit
 homotopy-limit presentations without selecting that generally nonunique map publicly. -/
-@[stacks 0H9J] #check @CategoryTheory.HomotopyLimit.Presentation.nonemptyHom
 
-#check @CategoryTheory.HomotopyLimit.Presentation.Hom.triangleMorphism
-#check @CategoryTheory.HomotopyLimit.Presentation.Hom.stageProjection_naturality

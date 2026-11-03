@@ -37,39 +37,9 @@ variable {R : Type u} [CommRing R] [IsLocalRing R]
 def IsIdealOfDefinition (I : Ideal R) : Prop :=
   I.radical = IsLocalRing.maximalIdeal R
 
-/-- In a local ring, an ideal is of definition exactly when its radical is maximal. -/
-theorem isIdealOfDefinition_iff_isMaximal_radical {I : Ideal R} :
-    I.IsIdealOfDefinition ↔ I.radical.IsMaximal := sorry
-
 namespace IsIdealOfDefinition
 
-/-- The radical of an ideal of definition is maximal. -/
-theorem isMaximal_radical {I : Ideal R} (hI : I.IsIdealOfDefinition) :
-    I.radical.IsMaximal := sorry
-
-/-- An ideal of definition is primary. -/
-theorem isPrimary {I : Ideal R} (hI : I.IsIdealOfDefinition) : I.IsPrimary := sorry
-
-/-- In a Noetherian local ring, two ideals of definition become comparable after
-a positive power. -/
-@[stacks 00K7 "power comparison for ideals of definition"]
-theorem exists_pow_le [IsNoetherianRing R] {I J : Ideal R}
-    (hI : I.IsIdealOfDefinition) (hJ : J.IsIdealOfDefinition) :
-    ∃ n : ℕ+, J ^ (n : ℕ) ≤ I := sorry
-
-/-- In a Noetherian local ring, every ideal of definition contains a positive
-power of the maximal ideal. -/
-@[stacks 07FE "positive maximal-ideal power in an ideal of definition"]
-theorem exists_maximalIdeal_pow_le [IsNoetherianRing R] {I : Ideal R}
-    (hI : I.IsIdealOfDefinition) :
-    ∃ n : ℕ+, IsLocalRing.maximalIdeal R ^ (n : ℕ) ≤ I := sorry
-
 end IsIdealOfDefinition
-
-/-- The maximal ideal of a local ring is an ideal of definition. -/
-@[simp]
-theorem maximalIdeal_isIdealOfDefinition :
-    (IsLocalRing.maximalIdeal R).IsIdealOfDefinition := sorry
 
 end
 

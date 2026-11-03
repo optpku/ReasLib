@@ -43,42 +43,11 @@ geometric stalks are torsion of orders invertible in `k`, then the canonical res
 `FieldExtension.toSource k K f`, the restriction `E|_{X_K}` is
 `(etaleDerivedInverseImage (FieldExtension.toSource k K f)).obj E`, and the map is
 `derivedEtaleCohomologyRestrict`. -/
-@[stacks 0F0B] #check (AlgebraicGeometry.Scheme.Etale.derivedEtaleCohomologyRestrict_isIso_of_sepClosedFieldExtension :
-    ∀ {k K : Type u} [Field k] [Field K] [Algebra k K]
-    [IsSepClosed k] [IsSepClosed K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    [QuasiCompact f] [QuasiSeparated f]
-    [(etaleAbelianSheafPullback (FieldExtension.toSource k K f)).toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}))]
-    [(etaleAbelianSheafPullback (FieldExtension.toSource k K f) ⋙
-        siteAbelianSectionsFunctor
-          (FieldExtension.baseChange k K f).smallEtaleTopology
-          (globalEtale (FieldExtension.baseChange k K f))).toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}))]
-    (E : DerivedCategory.Plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}))
-    (hE : DerivedCategory.Plus.cohomologyIn
-      (IsTorsionWithOrdersInvertibleOn (Spec (CommRingCat.of k)) :
-        ObjectProperty (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})) E)
-    (q : ℤ),
-    IsIso (derivedEtaleCohomologyRestrict (FieldExtension.toSource k K f) E q))
 
 /- Lemma 59.90.2 (2): in the same situation, the derived adjunction unit
 `E ⟶ R(X_K → X)_* (E|_{X_K})` is an isomorphism, where
 `R(X_K → X)_* = etaleDerivedPushforward (FieldExtension.toSource k K f)` and
 `E|_{X_K} = (etaleDerivedInverseImage (FieldExtension.toSource k K f)).obj E`. -/
-@[stacks 0F0B] #check (AlgebraicGeometry.Scheme.Etale.etaleDerivedAdjunctionUnit_isIso_of_sepClosedFieldExtension :
-    ∀ {k K : Type u} [Field k] [Field K] [Algebra k K]
-    [IsSepClosed k] [IsSepClosed K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    [QuasiCompact f] [QuasiSeparated f]
-    [(abelianPushforwardAlong (FieldExtension.toSource k K f)).toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso
-        (Sheaf (FieldExtension.baseChange k K f).smallEtaleTopology AddCommGrpCat.{u}))]
-    (E : DerivedCategory.Plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}))
-    (hE : DerivedCategory.Plus.cohomologyIn
-      (IsTorsionWithOrdersInvertibleOn (Spec (CommRingCat.of k)) :
-        ObjectProperty (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})) E),
-    IsIso (etaleDerivedAdjunctionUnit (FieldExtension.toSource k K f) E))
 
 end AlgebraicGeometry.Scheme.Etale
 

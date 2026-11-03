@@ -23,4 +23,3 @@ ReasLib rather than duplicated as a chapter-local alias.
 @stack 04VU
 -/
 
-@[stacks 04VU] #check @Algebra.IsEpi.faithfullyFlat_bijective

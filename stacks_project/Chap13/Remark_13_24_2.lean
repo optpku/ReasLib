@@ -21,8 +21,4 @@ The reusable owner is the homotopy realization of a strict functorial injective 
 /- Remark 13.24.2 (Stacks 05TL): after passing to the bounded-below homotopy category, the
 resolution functor induced by a strict choice agrees, up to its canonical natural isomorphism,
 with the target functor of the chosen injective-resolution arrows. -/
-@[stacks 05TL] #check @CochainComplex.FunctorialInjectiveResolution.nonempty_homotopyRealization
 
-#check @CochainComplex.FunctorialInjectiveResolution.HomotopyRealization.targetIso
-#check @CochainComplex.FunctorialInjectiveResolution.HomotopyRealization.targetIso_fac
-#check @CochainComplex.FunctorialInjectiveResolution.HomotopyRealization.targetIso_unique

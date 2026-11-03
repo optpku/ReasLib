@@ -42,36 +42,11 @@ noncomputable def restrictedStructureSheaf (O : Sheaf K RingCat.{w}) :
     Sheaf J RingCat.{w} :=
   (G.sheafPushforwardContinuous RingCat.{w} J K).obj O
 
-/-- A dense subsite equipped with the restriction of a ring sheaf from the ambient site. -/
-noncomputable abbrev restrictedRingedSite (O : Sheaf K RingCat.{w}) :
-    RingedSite.{u₁, v₁, w} :=
-  RingedSite.ofRingSheaf J (restrictedStructureSheaf G J K O)
-
 /-- The counit map from an ambient ring sheaf to the dense-subsite transport of its
 restriction. -/
 noncomputable def structureMap (O : Sheaf K RingCat.{w}) :
     O ⟶ (Functor.IsDenseSubsite.ringTransport G J K).obj
       (restrictedStructureSheaf G J K O) :=
   (Functor.IsDenseSubsite.sheafEquiv J K G RingCat.{w}).counitIso.inv.app O
-
-/-- The counit presentation of the dense-subsite structure map preserves the ring
-operations after passage to underlying sheaves. -/
-theorem structureMap_isRingCompatible (O : Sheaf K RingCat.{w}) :
-    ToposHom.Direct.IsRingCompatible
-      (X := restrictedRingedSite G J K O) (Y := RingedSite.ofRingSheaf K O)
-      (Functor.IsDenseSubsite.morphismOfTopoiIn G)
-      (Functor.IsDenseSubsite.ringTransport G J K)
-      (Functor.IsDenseSubsite.ringTransportForgetIso G J K)
-      (structureMap G J K O) := sorry
-
-/-- The canonical morphism from a dense subsite with its restricted ring sheaf to the
-ambient ringed topos. -/
-noncomputable def comparison (O : Sheaf K RingCat.{w}) :
-    ToposHom (restrictedRingedSite G J K O) (RingedSite.ofRingSheaf K O) :=
-  ToposHom.ofDirectImage
-    (Functor.IsDenseSubsite.morphismOfTopoiIn G)
-    (Functor.IsDenseSubsite.ringTransport G J K)
-    (Functor.IsDenseSubsite.ringTransportForgetIso G J K)
-    (structureMap G J K O) (structureMap_isRingCompatible G J K O)
 
 end RingedSite.DenseSubsite

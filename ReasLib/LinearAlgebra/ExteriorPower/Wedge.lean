@@ -29,13 +29,6 @@ noncomputable def wedge {Ω : Type u} [AddCommGroup Ω] [Module B Ω]
       exteriorPower.form B Ω right →ₗ[B] exteriorPower.form B Ω (right + left) :=
   (Nat.add_comm left right) ▸ CrystallineFormWedge.wedge B Ω left right
 
-/-- Wedge multiplication on pure forms concatenates their entries. -/
-theorem wedge_pureForm {Ω : Type u} [AddCommGroup Ω] [Module B Ω]
-    (left right : ℕ) (first : Fin left → Ω) (second : Fin right → Ω) :
-    wedge B left right (pureForm B left first) (pureForm B right second) =
-      pureForm B (right + left)
-        (Fin.append first second ∘ Fin.cast (Nat.add_comm right left)) := sorry
-
 end exteriorPower.form
 
 end

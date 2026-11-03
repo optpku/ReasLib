@@ -19,5 +19,4 @@ Restriction of a flat module sheaf to a slice site is flat.  The statement uses 
 @[expose] public section
 
 /- Lemma 18.28.6 (0E8J): flatness is preserved by restriction to a slice. -/
-@[stacks 0E8J]
-#check @SheafOfModules.RingedSite.isFlat_over
+

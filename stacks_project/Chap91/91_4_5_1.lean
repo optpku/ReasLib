@@ -27,12 +27,5 @@ open scoped AlgebraicGeometry
 namespace AlgebraicGeometry.RingedSpace
 
 /- 91.4.5.1 -/
-@[stacks 08LA] #check (AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.splittingIso :
-  {X X' : RingedSpace.{u}} → {i : X ⟶ X'} → [IsFirstOrderThickening i] →
-    (π : X' ⟶ X) → i ≫ π = 𝟙 X →
-      CategoryTheory.Iso (pushforwardSheaf π) (squareZeroSheaf (idealModule i)))
-
-#check AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.splittingIso_fst
-#check AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.splittingIso_inl
 
 end AlgebraicGeometry.RingedSpace

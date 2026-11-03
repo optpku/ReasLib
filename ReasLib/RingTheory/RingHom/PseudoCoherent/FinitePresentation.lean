@@ -21,8 +21,4 @@ universe u v
 
 namespace RingHom.IsPseudoCoherentRingMap
 
-/-- A pseudo-coherent homomorphism of commutative rings is of finite presentation. -/
-theorem finitePresentation {A : Type u} {B : Type v} [CommRing A] [CommRing B]
-    {f : A →+* B} (h : f.IsPseudoCoherentRingMap) : f.FinitePresentation := sorry
-
 end RingHom.IsPseudoCoherentRingMap

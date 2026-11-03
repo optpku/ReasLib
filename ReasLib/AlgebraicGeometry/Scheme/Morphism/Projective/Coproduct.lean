@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- The morphism from a finite coproduct induced by projective morphisms is projective when the
-base admits an ample invertible module. -/
-theorem Projective.sigmaDesc_of_hasAmpleInvertibleModule
-    {ι : Type u} [Finite ι] {S : Scheme.{u}}
-    (hS : Scheme.Modules.HasAmpleInvertibleModule S)
-    (X : ι → Scheme.{u}) (f : ∀ i, X i ⟶ S) (hf : ∀ i, Projective (f i)) :
-    Projective (Sigma.desc f) := sorry
-
 end AlgebraicGeometry

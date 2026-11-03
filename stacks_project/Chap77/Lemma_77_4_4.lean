@@ -35,25 +35,9 @@ a quasi-coherent `𝒪_Y`-module. Then
 Under locally of finite type, `Ass_{X/Y}(F)` is `relativeAssassin f F`,
 `tensorPullback F f G` is `F ⊗ f^* G`, and `|f|⁻¹` is `Points.map f ⁻¹'`.
 `F` is flat over `Y` when it is flat over `Y` at every point of `|X|`. -/
-@[stacks 0CVL] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.weakAss_tensorPullback_eq_inter_preimage :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
-      (G : Y.Modules) [G.IsQuasicoherent]
-      (h_flat : ∀ x : Points X, flatOverAt F f x),
-    (tensorPullback F f G).weakAss =
-      relativeAssassin f F ∩ Points.map f ⁻¹' G.weakAss)
 
 /- A point of `|X|` lies in `(tensorPullback F f G).weakAss` if and only if
 it lies in `relativeAssassin f F` and its image lies in `G.weakAss`, when
 `F` is flat over `Y` at every point. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.mem_weakAss_tensorPullback_iff_of_flatOver :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
-      (G : Y.Modules) [G.IsQuasicoherent]
-      (h_flat : ∀ x : Points X, flatOverAt F f x) (x : Points X),
-    x ∈ (tensorPullback F f G).weakAss ↔
-      x ∈ relativeAssassin f F ∧ Points.map f x ∈ G.weakAss)
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

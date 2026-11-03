@@ -42,51 +42,7 @@ def mapHom
     mapObj (Q := Q) F X ⟶ mapObj (Q := Q) F Y :=
   ⟨F.map f.hom, hF _ f.property⟩
 
-/-- Mapping the identity morphism of a wide subcategory gives the target identity. -/
-theorem mapHom_id
-    (F : C ⥤ D) (hF : P ≤ Q.inverseImage F)
-    (X : CategoryTheory.WideSubcategory P) :
-    mapHom F hF (𝟙 X) = 𝟙 (mapObj (Q := Q) F X) := sorry
-
-/-- Mapping a composite in a wide subcategory gives the composite of the mapped morphisms. -/
-theorem mapHom_comp
-    (F : C ⥤ D) (hF : P ≤ Q.inverseImage F)
-    {X Y Z : CategoryTheory.WideSubcategory P} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    mapHom F hF (f ≫ g) = mapHom F hF f ≫ mapHom F hF g := sorry
-
-/-- Restrict a functor to wide subcategories selected by multiplicative morphism properties. -/
-@[stacks 03WQ "restriction of a functor to wide subcategories"]
-def restrict (F : C ⥤ D) (hF : P ≤ Q.inverseImage F) :
-    CategoryTheory.WideSubcategory P ⥤ CategoryTheory.WideSubcategory Q where
-  obj := mapObj (Q := Q) F
-  map := mapHom F hF
-  map_id := mapHom_id F hF
-  map_comp := mapHom_comp F hF
-
 namespace restrict
-
-/-- The underlying object of a restricted wide-subcategory functor is the image under the
-ambient functor. -/
-@[simp]
-theorem obj_obj
-    (F : C ⥤ D) (hF : P ≤ Q.inverseImage F)
-    (X : CategoryTheory.WideSubcategory P) :
-    ((restrict F hF).obj X).obj = F.obj X.obj := sorry
-
-/-- The underlying morphism of a restricted wide-subcategory functor is the image under the
-ambient functor. -/
-@[simp]
-theorem map_hom
-    (F : C ⥤ D) (hF : P ≤ Q.inverseImage F)
-    {X Y : CategoryTheory.WideSubcategory P} (f : X ⟶ Y) :
-    ((restrict F hF).map f).hom = F.map f.hom := sorry
-
-/-- Forgetting the target wide-subcategory condition recovers the ambient functor after the
-source inclusion. -/
-theorem comp_inclusion
-    (F : C ⥤ D) (hF : P ≤ Q.inverseImage F) :
-    restrict F hF ⋙ wideSubcategoryInclusion Q =
-      wideSubcategoryInclusion P ⋙ F := sorry
 
 end restrict
 

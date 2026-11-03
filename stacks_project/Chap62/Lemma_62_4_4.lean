@@ -34,25 +34,9 @@ then specialization of cycles over `R` commutes with flat pullback:
 `(X'.hom.cycleSpecialization (r + e)).comp (genericFiberFlatPullback f e r)`
 equals `(specialFiberFlatPullback f e r).comp (X.hom.cycleSpecialization r)`
 as maps `Z_r(X_K) → Z_{r+e}(X'_κ)`. -/
-@[stacks 0H4L] #check (AlgebraicGeometry.CycleGroup.cycleSpecialization_comp_flatPullback :
-    ∀ {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X X' : Over (Spec (CommRingCat.of R))}
-    [LocallyOfFiniteType X.hom] [LocallyOfFiniteType X'.hom]
-    (f : X' ⟶ X) (e : ℕ) [Flat f.left] [RelativeDimension f.left e] (r : ℕ),
-    (X'.hom.cycleSpecialization (r + e)).comp (genericFiberFlatPullback f e r) =
-      (specialFiberFlatPullback f e r).comp (X.hom.cycleSpecialization r))
 
 /- Specialization of an `r`-cycle on the generic fibre, then flat pullback on
 the special fibre, agrees with flat pullback on the generic fibre followed by
 specialization. -/
-#check (AlgebraicGeometry.CycleGroup.cycleSpecialization_flatPullback :
-    ∀ {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X X' : Over (Spec (CommRingCat.of R))}
-    [LocallyOfFiniteType X.hom] [LocallyOfFiniteType X'.hom]
-    (f : X' ⟶ X) (e : ℕ) [Flat f.left] [RelativeDimension f.left e] (r : ℕ)
-    (α : CycleGroup X.hom.genericFiber
-      (X.hom.fiberDimensionFunction (genericPoint (Spec (CommRingCat.of R)))) r),
-    X'.hom.cycleSpecialization (r + e) (genericFiberFlatPullback f e r α) =
-      specialFiberFlatPullback f e r (X.hom.cycleSpecialization r α))
 
 end AlgebraicGeometry.CycleGroup

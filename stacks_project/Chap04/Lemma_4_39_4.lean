@@ -30,15 +30,9 @@ variable (F : X ⟶ S) (G : Y ⟶ S)
 
 /- Lemma 4.39.4 (1): the projection from the explicit two-fibre product of categories fibred in
 setoids is again fibred in setoids. -/
-@[stacks 04SB "(1)"]
-#check (BasedCategory.PseudoPullback.Projection.InSetoids.ofGroupoidTarget F₀ G₀ :
-  Functor.IsFibered.InSetoids (BasedCategory.PseudoPullback F₀ G₀).p)
 
 /- Lemma 4.39.4 (2): the common cone on that explicit two-fibre product is a bicategorical
 two-fibre product in categories fibred in setoids. -/
-@[stacks 04SB "(2)"]
-#check (CategoryTheory.TwoFibreProduct.cone.isBilimit F G :
-  (CategoryTheory.TwoFibreProduct.cone F G).IsBilimit)
 
 end FiberedCategoryOver.Setoids
 

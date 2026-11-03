@@ -32,16 +32,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- If weakly associated points are codimension zero, compact opens have finitely many
-irreducible components, and codimension-zero points admit monomorphic field-valued points,
-then every tensor-invertible module has a regular meromorphic section. -/
-@[stacks 0EPQ]
-theorem exists_isRegularMeromorphicSection {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [HasFiniteIrreducibleComponentsOnCompactOpens X]
-    (hweak : X.weakAss ⊆ codimZeroPoints X)
-    (hmono : ∀ η ∈ codimZeroPoints X, existsMonoFieldValuedPoint X η)
-    (L : X.Modules) [isInvertibleObject L] :
-    ∃ s : meromorphicSections X L, IsRegularMeromorphicSection X L s :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

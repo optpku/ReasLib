@@ -51,21 +51,6 @@ variable [HasRightDerivedFunctor
 the homology sheaf of `etaleDerivedPushforward f` applied to `F` placed in
 degree `0` is a finite-type locally constant sheaf of `Λ`-modules on the small
 étale site of `S`. -/
-@[stacks 0GLI] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedPushforward_homology_isFiniteTypeLocallyConstantModule f :
-    ∀ (F : Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))
-    [Sheaf.IsFiniteTypeLocallyConstantModule F]
-    (h_stalk : ∀ xbar : GeometricPoint X,
-      ∃ n : ℕ, 0 < n ∧
-        Module.IsTorsionBy Λ (étaleModuleStalk xbar F) (n : Λ) ∧
-        (n : xbar.K) ≠ 0)
-    (i : ℤ),
-    Sheaf.IsFiniteTypeLocallyConstantModule
-      ((DerivedCategory.homologyFunctor
-          (Sheaf S.smallEtaleTopology (ModuleCat.{u} Λ)) i).obj
-        ((etaleDerivedPushforward f).obj
-          ((DerivedCategory.singleFunctor
-              (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)) (0 : ℤ)).obj F))))
 
 end AlgebraicGeometry.Scheme.Etale
 

@@ -25,13 +25,10 @@ and `b` agree. -/
 @[stacks 01KM] #check equalizer.ι a b
 #check equalizer.condition a b
 @[stacks 01KM] #check equalizerIsEqualizer a b
-@[stacks 01KM] #check (inferInstance : IsImmersion (equalizer.ι a b).left)
 
 section
 
 variable [QuasiSeparated Y.hom]
-
-@[stacks 01KM] #check equalizer_quasiCompact a b
 
 end
 

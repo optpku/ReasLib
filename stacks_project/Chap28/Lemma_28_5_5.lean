@@ -15,10 +15,6 @@ universe u
 
 /- Lemma 28.5.5 (1): a locally Noetherian scheme has a locally Noetherian underlying
 topological space. -/
-@[stacks 01OZ] #check
-  (AlgebraicGeometry.IsLocallyNoetherian.locallyNoetherianSpace :
-    ∀ {X : AlgebraicGeometry.Scheme.{u}}, [AlgebraicGeometry.IsLocallyNoetherian X] →
-      TopologicalSpace.LocallyNoetherianSpace X)
 
 /- Lemma 28.5.5 (2): a Noetherian scheme has a Noetherian underlying topological space. -/
 @[stacks 01OZ] #check (AlgebraicGeometry.IsNoetherian.noetherianSpace :

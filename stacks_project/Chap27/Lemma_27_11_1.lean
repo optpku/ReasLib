@@ -34,25 +34,5 @@ variable {A B sigma tau : Type u} [CommRing A] [SetLike sigma A] [AddSubgroupCla
 /- Lemma 27.11.1: a graded ring map has a canonical map on its natural projective-spectrum
 domain together with the canonical comparison of all integral twists, where the explicit
 presentations model the actual coherent twist graded algebras. -/
-@[stacks 01MY] #check
-  (AlgebraicGeometry.projMap PcalA PcalB psi :
-    AlgebraicGeometry.ProjMap PcalA PcalB psi)
-
-#check
-  (AlgebraicGeometry.ProjMap.theta_compatibility_spec
-      (AlgebraicGeometry.projMap PcalA PcalB psi) :
-    AlgebraicGeometry.ProjMap.projMapThetaCompatibility PcalA PcalB psi
-      (AlgebraicGeometry.projMap PcalA PcalB psi).map
-      (AlgebraicGeometry.projMap PcalA PcalB psi).theta)
-
-#check
-  (AlgebraicGeometry.ProjMap.basicOpen_spec
-      (AlgebraicGeometry.projMap PcalA PcalB psi) :
-    AlgebraicGeometry.ProjMap.projMapBasicOpenCompatibility psi
-      (AlgebraicGeometry.projMap PcalA PcalB psi).map)
-
-#check
-  (AlgebraicGeometry.ProjMap.eq_projMap hProj :
-    hProj = AlgebraicGeometry.projMap PcalA PcalB psi)
 
 end

@@ -58,12 +58,6 @@ def IsBasis (x : ι → K) : Prop :=
   IsIndependent p k x ∧
     IntermediateField.adjoin (compositum p k K) (Set.range x) = ⊤
 
-/-- The p-basis predicate is equivalently the linear-basis condition on the restricted monomials. -/
-@[stacks 07P1 "p-basis monomial span characterization"]
-theorem isBasis_iff_monomial_span (x : ι → K) :
-    IsBasis p k x ↔
-      LinearIndependent (compositum p k K) (monomial p x) ∧
-        Submodule.span (compositum p k K) (Set.range (monomial p x)) = ⊤ := sorry
 /- Proof strategy: compare field generation with module span of the restricted monomials using
 the standard p-power basis criterion for purely inseparable extensions. -/
 

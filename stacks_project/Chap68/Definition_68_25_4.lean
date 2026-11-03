@@ -19,15 +19,4 @@ universe u
 Noetherian algebraic space over `S`. We say `X` is universally catenary if for
 every morphism `Y ⟶ X` of algebraic spaces which is locally of finite type and
 with `Y` decent, the algebraic space `Y` is catenary. -/
-@[stacks 0ED7] #check (AlgebraicGeometry.AlgebraicSpace.UniversallyCatenary :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}, AlgebraicGeometry.AlgebraicSpace S → Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.universallyCatenary_iff :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S),
-    AlgebraicGeometry.AlgebraicSpace.UniversallyCatenary X ↔
-      AlgebraicGeometry.AlgebraicSpace.IsLocallyNoetherian X ∧
-        AlgebraicGeometry.AlgebraicSpace.IsDecent X ∧
-          ∀ {Y : AlgebraicGeometry.AlgebraicSpace S} (f : Y ⟶ X),
-            AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType f →
-              AlgebraicGeometry.AlgebraicSpace.IsDecent Y →
-                AlgebraicGeometry.AlgebraicSpace.IsCatenary Y)

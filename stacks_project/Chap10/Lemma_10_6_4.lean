@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Chap10 Lemma 10 6 4: a module finitely presented after restricting scalars to `R` remains
 finitely presented over a finite-type `R`-algebra. -/
-@[stacks 0561]
-#check @Module.FinitePresentation.of_restrictScalars
+

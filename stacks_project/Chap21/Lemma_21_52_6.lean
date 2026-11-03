@@ -19,11 +19,4 @@ of the degree-zero localized generator.  The vanishing and coproduct steps are r
 
 open CategoryTheory
 
-@[stacks 094E]
-#check @RingedSite.Hom.ModuleDerived.LocalizedGenerator.isCompactObject_of_quasiCompact_weaklyContractible
-
-#check @RingedSite.Hom.ModuleCohomology.hasDimensionLE_zero_of_weaklyContractible
-#check @RingedSite.Hom.ModuleCohomology.hasFiniteDimension_of_weaklyContractible
-#check @RingedSite.Hom.ModuleCohomology.preservesCoproducts_of_quasiCompact_weaklyContractible
-
 end

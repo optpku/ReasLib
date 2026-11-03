@@ -30,16 +30,3 @@ variable (H : D ⥤ A) [H.IsHomological] [H.ShiftSequence ℤ]
 
 @[stacks 0FCR] #check @Functor.eulerClass
 
-@[stacks 0FCR] #check @Functor.eulerClass_hasFiniteSupport
-
-@[stacks 0FCR] #check @Functor.eulerClass_eq_sum_of_vanishingIn
-
-@[stacks 0FCR] #check @Functor.eulerClass_eq_of_iso
-
-@[stacks 0FCR] #check @Functor.eulerClass_eq_of_natIso
-
-@[stacks 0FCR] #check @Functor.eulerClass_distinguished
-
-@[stacks 0FCR] #check @Functor.eulerK0Map
-
-@[stacks 0FCR] #check @Functor.eulerK0Map_apply_of

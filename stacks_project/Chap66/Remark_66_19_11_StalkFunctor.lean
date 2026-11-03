@@ -26,9 +26,3 @@ open AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.FieldValuedPoint.pullbackStalkFunctor :
-  {S : Scheme.{u}} → {X : AlgebraicSpace S} → (p : FieldValuedPoint X) →
-    [∀ F : (smallEtaleSite X)ᵒᵖ ⥤ Type (u + 1),
-      (etaleBaseChange p.hom).op.HasLeftKanExtension F] →
-    [HasWeakSheafify (spacesEtaleTopology (ofOver p.overObj)) (Type (u + 1))] →
-    Sheaf (smallEtaleTopology X) (Type (u + 1)) ⥤ Type (u + 1))

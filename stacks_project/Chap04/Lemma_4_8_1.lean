@@ -25,9 +25,5 @@ type-level pullback. -/
 #check (presheafPullbackObjIso a b X :
   (pullback a b).obj (Opposite.op X) ≅
     Types.PullbackObj (a.app (Opposite.op X)) (b.app (Opposite.op X)))
-#check presheafPullbackObjIso.hom_fst
-#check presheafPullbackObjIso.hom_snd
-#check presheafPullbackObjIso.inv_fst
-#check presheafPullbackObjIso.inv_snd
 
 end CategoryTheory.Limits

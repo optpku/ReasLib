@@ -33,14 +33,4 @@ its underlying spaces. -/
 noncomputable def topCatSize (F : Cᵒᵖ ⥤ TopCat.{max u v}) : Cardinal.{max u v} :=
   ⨆ U : C, #(F.obj (op U))
 
-/-- The size of `F` equals the supremum of the cardinalities of its values. -/
-theorem topCatSize_def (F : Cᵒᵖ ⥤ TopCat.{max u v}) :
-    topCatSize F = ⨆ U : C, #(F.obj (op U)) :=
-  sorry
-
-/-- Each value of a `TopCat`-valued presheaf is bounded in cardinality by `topCatSize`. -/
-theorem le_topCatSize (F : Cᵒᵖ ⥤ TopCat.{max u v}) (U : C) :
-    #(F.obj (op U)) ≤ topCatSize F :=
-  sorry
-
 end CategoryTheory.Presheaf

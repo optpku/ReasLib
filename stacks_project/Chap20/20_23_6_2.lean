@@ -96,23 +96,6 @@ def semiOrderedCechDifferentialToFun (𝒰 : ι → Opens X)
       (-1 : ℤ) ^ (j : ℕ) •
         cechRestriction 𝒰 F σ j (s (semiOrderedDeleteTuple σ j))
 
-/-- The semi-ordered Čech differential is additive on cochains. -/
-theorem semiOrderedCechDifferentialToFun_map_add (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ)
-    (s t : semiOrderedCechTerm 𝒰 F p) :
-    semiOrderedCechDifferentialToFun 𝒰 F p (s + t) =
-      semiOrderedCechDifferentialToFun 𝒰 F p s +
-        semiOrderedCechDifferentialToFun 𝒰 F p t := by
-  sorry
-
-/-- The degree-`p` differential in the semi-ordered Čech complex. -/
-abbrev semiOrderedCechDifferential (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) :
-    semiOrderedCechTerm 𝒰 F p ⟶ semiOrderedCechTerm 𝒰 F (p + 1) :=
-  AddCommGrpCat.ofHom
-    (AddMonoidHom.mk' (semiOrderedCechDifferentialToFun 𝒰 F p)
-      (semiOrderedCechDifferentialToFun_map_add 𝒰 F p))
-
 /-- Two successive semi-ordered Čech differentials compose to zero. -/
 def semiOrderedToCechCochain (𝒰 : ι → Opens X)
     (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) :
@@ -122,30 +105,6 @@ def semiOrderedToCechCochain (𝒰 : ι → Opens X)
       s ⟨τ, hτ⟩
     else
       0
-
-/-- On a weakly increasing tuple, the ordinary Čech differential of the zero extension agrees with
-the semi-ordered Čech differential. -/
-theorem cechDifferentialToFun_apply_semiOrderedToCechCochain (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ)
-    (s : semiOrderedCechTerm 𝒰 F p) (σ : SemiOrderedCechTuple (p + 1)) :
-    cechDifferentialToFun 𝒰 F p (semiOrderedToCechCochain 𝒰 F p s) σ =
-      semiOrderedCechDifferentialToFun 𝒰 F p s σ := by
-  sorry
-
-/-- Two successive semi-ordered Čech differentials compose to zero. -/
-theorem semiOrderedCechDifferential_comp (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) :
-    semiOrderedCechDifferential 𝒰 F p ≫ semiOrderedCechDifferential 𝒰 F (p + 1) = 0 := by
-  sorry
-
-/-- The semi-ordered Čech complex indexed by weakly increasing tuples. -/
-def semiOrderedCechComplex (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) :
-    CochainComplex AddCommGrpCat.{max u v} ℕ :=
-  CochainComplex.of
-    (semiOrderedCechTerm 𝒰 F)
-    (semiOrderedCechDifferential 𝒰 F)
-    (semiOrderedCechDifferential_comp 𝒰 F)
 
 -- Proof sketch: for an order hom on `Fin (p + 1)`, failure of strict monotonicity is equivalent to
 -- failure of injectivity, and mathlib's `Fin.orderHom_injective_iff` identifies that with an
@@ -270,31 +229,6 @@ theorem semiOrderedCechSecondHomotopyToFun_apply_of_adjacent_eq (𝒰 : ι → O
   have hindex : firstRepeatedIndex σ hσ = a := firstRepeatedIndex_eq σ hσ a ha hfirst
   rw [hindex]
 
-/-- The second semi-ordered Čech homotopy is additive on cochains. -/
-theorem semiOrderedCechSecondHomotopyToFun_map_add (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ)
-    (s t : (semiOrderedCechComplex 𝒰 F).X (p + 1)) :
-    semiOrderedCechSecondHomotopyToFun 𝒰 F p (s + t) =
-      semiOrderedCechSecondHomotopyToFun 𝒰 F p s +
-        semiOrderedCechSecondHomotopyToFun 𝒰 F p t := by
-  sorry
-
-/-- The degree-`p` component of the second semi-ordered Čech homotopy as a morphism of
-semi-ordered Čech terms. -/
-def semiOrderedCechSecondHomotopyComponent (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) :
-    (semiOrderedCechComplex 𝒰 F).X (p + 1) ⟶ (semiOrderedCechComplex 𝒰 F).X p :=
-  AddCommGrpCat.ofHom
-    (AddMonoidHom.mk'
-      (semiOrderedCechSecondHomotopyToFun 𝒰 F p)
-      (semiOrderedCechSecondHomotopyToFun_map_add 𝒰 F p))
-
-@[simp] theorem semiOrderedCechSecondHomotopyComponent_f_apply (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ)
-    (s : (semiOrderedCechComplex 𝒰 F).X (p + 1)) (σ : SemiOrderedCechTuple p) :
-    semiOrderedCechSecondHomotopyComponent 𝒰 F p s σ =
-      semiOrderedCechSecondHomotopyToFun 𝒰 F p s σ := rfl
-
 end SemiOrdered
 
 section OrderedBridge
@@ -321,69 +255,6 @@ theorem semiOrderedDeleteTuple_castSucc_eq_succ {p : ℕ} (σ : Fin (p + 2) →o
     · have hk2 : a.castSucc < a.succ := Fin.castSucc_lt_succ_iff.mpr le_rfl
       simp [Fin.succAbove, hk2, ha]
 
-/-- The degree-`p` projection from semi-ordered to ordered Čech cochains. -/
-abbrev semiOrderedCechProjectionComponent (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) :
-    (semiOrderedCechComplex 𝒰 F).X p ⟶ (orderedCechComplex 𝒰 F).X p :=
-  AddCommGrpCat.ofHom
-    (AddMonoidHom.mk'
-      (fun s σ ↦ s σ.toOrderHom)
-      (by
-        intro s t
-        rfl))
-
-/-- The semi-ordered-to-ordered projection commutes with the Čech differential. -/
-theorem semiOrderedCechProjectionComponent_comm (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) :
-    semiOrderedCechProjectionComponent 𝒰 F p ≫ (orderedCechComplex 𝒰 F).d p (p + 1) =
-      semiOrderedCechDifferential 𝒰 F p ≫
-        semiOrderedCechProjectionComponent 𝒰 F (p + 1) := by
-  sorry
-
-/-- Restrict a semi-ordered Čech cochain to the strictly increasing tuples. -/
-def semiOrderedCechProjection (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) :
-    semiOrderedCechComplex 𝒰 F ⟶ orderedCechComplex 𝒰 F :=
-  HomologicalComplex.Hom.mk
-    (semiOrderedCechProjectionComponent 𝒰 F)
-    (fun i j hij ↦ by
-      rcases hij with rfl
-      simpa [semiOrderedCechComplex] using semiOrderedCechProjectionComponent_comm 𝒰 F i)
-
-@[simp] theorem semiOrderedCechProjection_f_apply (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ)
-    (s : (semiOrderedCechComplex 𝒰 F).X p) (σ : StrictCechTuple p) :
-    (semiOrderedCechProjection 𝒰 F).f p s σ = s σ.toOrderHom := by
-  rfl
-
-/-- The degree-`p` inclusion of ordered Čech cochains into semi-ordered Čech cochains. -/
-def orderedToSemiOrderedCechToFun (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) :
-    (orderedCechComplex 𝒰 F).X p → (semiOrderedCechComplex 𝒰 F).X p :=
-  fun s σ ↦
-    if hσ : StrictMono σ then
-      s (OrderEmbedding.ofStrictMono σ hσ)
-    else
-      0
-
-/-- The ordered-to-semi-ordered extension is additive on cochains. -/
-theorem orderedToSemiOrderedCechToFun_map_add (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ)
-    (s t : (orderedCechComplex 𝒰 F).X p) :
-    orderedToSemiOrderedCechToFun 𝒰 F p (s + t) =
-      orderedToSemiOrderedCechToFun 𝒰 F p s +
-        orderedToSemiOrderedCechToFun 𝒰 F p t := by
-  sorry
-
-/-- The degree-`p` ordered-to-semi-ordered comparison component. -/
-abbrev orderedToSemiOrderedCechComponent (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) :
-    (orderedCechComplex 𝒰 F).X p ⟶ (semiOrderedCechComplex 𝒰 F).X p :=
-  AddCommGrpCat.ofHom
-    (AddMonoidHom.mk'
-      (orderedToSemiOrderedCechToFun 𝒰 F p)
-      (orderedToSemiOrderedCechToFun_map_add 𝒰 F p))
-
 /-- The ordered-to-semi-ordered comparison commutes with the Čech differential. -/
 theorem semiOrderedDeleteTuple_not_strictMono_of_lt {p : ℕ} (σ : Fin (p + 2) →o ι)
     (a : Fin (p + 1)) (ha : σ a.castSucc = σ a.succ) {j : Fin (p + 2)}
@@ -409,76 +280,5 @@ theorem semiOrderedDeleteTuple_not_strictMono_of_lt {p : ℕ} (σ : Fin (p + 2) 
     hstrict Fin.castSucc_lt_succ
   rw [hb] at hlt
   exact lt_irrefl _ hlt
-
-theorem semiOrderedDeleteTuple_not_strictMono_of_gt {p : ℕ} (σ : Fin (p + 2) →o ι)
-    (a : Fin (p + 1)) (ha : σ a.castSucc = σ a.succ) {j : Fin (p + 2)}
-    (hj : a.succ < j) :
-    ¬ StrictMono (semiOrderedDeleteTuple σ j) := by
-  sorry
-
-theorem orderedToSemiOrderedCechToFun_apply_delete_eq_zero (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ)
-    (s : (orderedCechComplex 𝒰 F).X p) (σ : SemiOrderedCechTuple (p + 1))
-    (hσ : ¬ StrictMono σ) {j : Fin (p + 2)}
-    (hj₁ : j ≠ (firstRepeatedIndex σ hσ).castSucc)
-    (hj₂ : j ≠ (firstRepeatedIndex σ hσ).succ) :
-    orderedToSemiOrderedCechToFun 𝒰 F p s (semiOrderedDeleteTuple σ j) = 0 := by
-  sorry
-
-theorem orderedToSemiOrderedCech_pair_eq (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ)
-    (s : (orderedCechComplex 𝒰 F).X p) (σ : SemiOrderedCechTuple (p + 1))
-    (a : Fin (p + 1)) (ha : σ a.castSucc = σ a.succ) :
-    cechRestriction 𝒰 F σ a.castSucc
-        (orderedToSemiOrderedCechToFun 𝒰 F p s (semiOrderedDeleteTuple σ a.castSucc)) =
-      cechRestriction 𝒰 F σ a.succ
-        (orderedToSemiOrderedCechToFun 𝒰 F p s (semiOrderedDeleteTuple σ a.succ)) := by
-  sorry
-
-theorem semiOrderedCechDifferential_apply_orderedToSemiOrdered_of_strictMono
-    (𝒰 : ι → Opens X) (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ)
-    (s : (orderedCechComplex 𝒰 F).X p) (σ : SemiOrderedCechTuple (p + 1))
-    (hσ : StrictMono σ) :
-    semiOrderedCechDifferentialToFun 𝒰 F p (orderedToSemiOrderedCechToFun 𝒰 F p s) σ =
-      (orderedCechComplex 𝒰 F).d p (p + 1) s (OrderEmbedding.ofStrictMono σ hσ) := by
-  sorry
-
-theorem semiOrderedCechDifferential_apply_orderedToSemiOrdered_of_not_strictMono
-    (𝒰 : ι → Opens X) (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ)
-    (s : (orderedCechComplex 𝒰 F).X p) (σ : SemiOrderedCechTuple (p + 1))
-    (hσ : ¬ StrictMono σ) :
-    semiOrderedCechDifferentialToFun 𝒰 F p (orderedToSemiOrderedCechToFun 𝒰 F p s) σ = 0 := by
-  sorry
-
-theorem orderedToSemiOrderedCechComponent_comm (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) :
-    orderedToSemiOrderedCechComponent 𝒰 F p ≫ semiOrderedCechDifferential 𝒰 F p =
-      (orderedCechComplex 𝒰 F).d p (p + 1) ≫
-        orderedToSemiOrderedCechComponent 𝒰 F (p + 1) := by
-  sorry
-
-/-- Extend an ordered Čech cochain by zero on the non-strict semi-ordered tuples. -/
-def orderedToSemiOrderedCech (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) :
-    orderedCechComplex 𝒰 F ⟶ semiOrderedCechComplex 𝒰 F :=
-  HomologicalComplex.Hom.mk
-    (orderedToSemiOrderedCechComponent 𝒰 F)
-    (fun i j hij ↦ by
-      rcases hij with rfl
-      simpa [semiOrderedCechComplex] using orderedToSemiOrderedCechComponent_comm 𝒰 F i)
-
-@[simp] theorem orderedToSemiOrderedCech_f_apply_of_strictMono (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ)
-    (s : (orderedCechComplex 𝒰 F).X p)
-    (σ : SemiOrderedCechTuple p) (hσ : StrictMono σ) :
-    (orderedToSemiOrderedCech 𝒰 F).f p s σ = s (OrderEmbedding.ofStrictMono σ hσ) := by
-  sorry
-
-@[simp] theorem orderedToSemiOrderedCech_f_apply_of_not_strictMono (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ)
-    (s : (orderedCechComplex 𝒰 F).X p)
-    (σ : SemiOrderedCechTuple p) (hσ : ¬ StrictMono σ) :
-    (orderedToSemiOrderedCech 𝒰 F).f p s σ = 0 := by
-  sorry
 
 end OrderedBridge

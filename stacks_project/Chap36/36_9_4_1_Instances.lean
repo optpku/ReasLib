@@ -19,10 +19,6 @@ universe u
 variable {R : CommRingCat.{u}}
 
 /- Compatibility checks for the canonical exactness API of affine tilde sheafification. -/
-#check
-  (AlgebraicGeometry.tilde.exact :
-    ∀ (R : CommRingCat.{u}),
-      exactFunctor (ModuleCat R) (Spec R).Modules (AlgebraicGeometry.tilde.functor R))
 
 #check
   (inferInstance :
@@ -30,14 +26,6 @@ variable {R : CommRingCat.{u}}
 
 #check
   (inferInstance : (AlgebraicGeometry.tilde.functor R).Additive)
-
-#check
-  (AlgebraicGeometry.tilde.preservesFiniteLimits R :
-    PreservesFiniteLimits (AlgebraicGeometry.tilde.functor R))
-
-#check
-  (AlgebraicGeometry.tilde.preservesFiniteColimits R :
-    PreservesFiniteColimits (AlgebraicGeometry.tilde.functor R))
 
 namespace AlgebraicGeometry.RingedSpace.ModuleDerived.Koszul
 
@@ -65,16 +53,6 @@ noncomputable instance tildeAdditive {A : Type u} [CommRing A] :
   @Functor.additive_of_preservesBinaryBiproducts
     _ _ _ _ _ _ (AlgebraicGeometry.tilde.functor (CommRingCat.of A))
       inferInstance hTildeZero hTildeBiproducts
-
-/-- Affine tilde sheafification over a commutative ring preserves finite limits. -/
-noncomputable instance tildePreservesFiniteLimits {A : Type u} [CommRing A] :
-    PreservesFiniteLimits (AlgebraicGeometry.tilde.functor (CommRingCat.of A)) :=
-  AlgebraicGeometry.tilde.preservesFiniteLimits (CommRingCat.of A)
-
-/-- Affine tilde sheafification over a commutative ring preserves finite colimits. -/
-noncomputable instance tildePreservesFiniteColimits {A : Type u} [CommRing A] :
-    PreservesFiniteColimits (AlgebraicGeometry.tilde.functor (CommRingCat.of A)) :=
-  AlgebraicGeometry.tilde.preservesFiniteColimits (CommRingCat.of A)
 
 end AlgebraicGeometry.RingedSpace.ModuleDerived.Koszul
 

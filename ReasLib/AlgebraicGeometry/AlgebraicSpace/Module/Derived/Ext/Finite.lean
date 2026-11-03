@@ -37,23 +37,4 @@ variable {X : AlgebraicSpace (Spec (CommRingCat.of A))}
 
 variable [IsNoetherianRing A]
 
-/-- If `X` is proper over a Noetherian affine scheme, then the `A`-module of degree-`n`
-derived extensions from a bounded-above complex with coherent cohomology to a bounded-below
-complex with coherent cohomology is finite. -/
-@[stacks 0D0T]
-theorem finite
-    (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A))))) [Proper f]
-    (K L : ModuleDerived X)
-    (hK_coherent : DerivedCategory.cohomologyIn
-      (SheafOfModules.isCoherent (structureSheaf X)) K)
-    (hK_boundedAbove :
-      (t.minus : ObjectProperty (ModuleDerived X)) K)
-    (hL_coherent : DerivedCategory.cohomologyIn
-      (SheafOfModules.isCoherent (structureSheaf X)) L)
-    (hL_boundedBelow :
-      (t.plus : ObjectProperty (ModuleDerived X)) L)
-    (n : ℤ) :
-    Module.Finite A (value f K L n) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Hom.DerivedExt

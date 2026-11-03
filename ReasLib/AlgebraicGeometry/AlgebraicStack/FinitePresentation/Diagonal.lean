@@ -32,23 +32,9 @@ namespace AlgebraicGeometry.AlgebraicStack
 
 namespace LocallyOfFinitePresentation
 
-/-- The relative 2-diagonal of a locally of finite type morphism of algebraic
-stacks is locally of finite presentation. -/
-instance diagonal {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [LocallyOfFiniteType f] :
-    LocallyOfFinitePresentation (Hom.diagonal.{u + 1, u, u + 1} f) := sorry
-
 end LocallyOfFinitePresentation
 
 namespace FinitePresentation
-
-/-- The relative 2-diagonal of a quasi-separated locally of finite type morphism
-of algebraic stacks is of finite presentation. -/
-instance diagonal {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [QuasiSeparated f] [LocallyOfFiniteType f] :
-    FinitePresentation (Hom.diagonal.{u + 1, u, u + 1} f) := sorry
 
 end FinitePresentation
 

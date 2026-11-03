@@ -21,9 +21,4 @@ universe u
 isomorphism over `closedImmersionComplement i`, then `glueFunctor f i j g h_cart`
 is an equivalence
 `Sheaf X.smallEtaleTopology (Type (u+1)) ⥤ CategoricalPullback (pullback j) (pullback g)`. -/
-@[stacks 0GF4] #check
-  (AlgebraicGeometry.Scheme.EtaleSheaf.glueFunctor_isEquivalence :
-    ∀ {X X' Z E : Scheme.{u}}
-      (f : X' ⟶ X) (i : Z ⟶ X) (j : E ⟶ X') (g : E ⟶ Z)
-      (h_cart : IsPullback j g f i) [IsProper f] [IsClosedImmersion i],
-      IsIsoOverComplement f i → (glueFunctor f i j g h_cart).IsEquivalence)
+

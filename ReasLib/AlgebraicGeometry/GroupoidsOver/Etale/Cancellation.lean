@@ -24,9 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Groupoids.Hom.Etale
 
-/-- If a composite 1-morphism of categories fibred in groupoids is étale and
-the second factor is étale, then the first factor is étale. -/
-theorem of_comp {S : Scheme.{u}} {X Y Z : GroupoidsOver S} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [Etale (f ≫ g)] [Etale g] : Etale f := sorry
-
 end AlgebraicGeometry.Groupoids.Hom.Etale

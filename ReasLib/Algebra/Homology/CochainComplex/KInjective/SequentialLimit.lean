@@ -31,16 +31,4 @@ namespace CategoryTheory.SequentialInverseSystem
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
-/-- Stacks 070L: the inverse limit of a sequential system of K-injective cochain complexes is
-K-injective when successor maps are termwise split epimorphisms and all degreewise limits exist.
--/
-@[stacks 070L]
-theorem isKInjective_limit_of_termwiseSplitEpi
-    (I : SequentialInverseSystem (CochainComplex 𝒜 ℤ))
-    [∀ n : ℕ, (I.obj (op n)).IsKInjective]
-    [∀ m : ℤ, HasLimit (I ⋙ HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) m)]
-    (h_termwise_split_epi : ∀ n : ℕ, ∀ m : ℤ,
-      IsSplitEpi ((I.transitionMap (Nat.le_succ n)).f m)) :
-    (limit I).IsKInjective := sorry
-
 end CategoryTheory.SequentialInverseSystem

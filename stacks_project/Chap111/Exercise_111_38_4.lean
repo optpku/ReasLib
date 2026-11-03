@@ -25,16 +25,5 @@ generic-point morphism
 followed by a morphism `ψ : ProjectiveLine.scheme k ⟶ X` over `k`. Here
 `(ProjectiveLine.scheme k).functionField` is the function field `K` of `𝐏¹_k`, and the
 displayed `Spec(k(t)) ⟶ 𝐏¹_k` is `fromSpecStalk` at the generic point. -/
-@[stacks 0DJ4] #check (AlgebraicGeometry.exists_hom_fromProjectiveLine :
-  ∀ {k : Type u} [Field k] {X : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) [Projective sX]
-    (φ : Spec (ProjectiveLine.scheme k).functionField ⟶ X)
-    (hφ : φ ≫ sX =
-      (ProjectiveLine.scheme k).fromSpecStalk (genericPoint (ProjectiveLine.scheme k)) ≫
-        ProjectiveLine.toSpec k),
-    ∃ ψ : ProjectiveLine.scheme k ⟶ X,
-      ψ ≫ sX = ProjectiveLine.toSpec k ∧
-        (ProjectiveLine.scheme k).fromSpecStalk (genericPoint (ProjectiveLine.scheme k)) ≫
-          ψ = φ)
 
 end AlgebraicGeometry

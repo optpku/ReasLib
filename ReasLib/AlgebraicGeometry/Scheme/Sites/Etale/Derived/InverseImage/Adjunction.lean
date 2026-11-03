@@ -47,63 +47,6 @@ variable [HasRightDerivedFunctor
     (Sheaf A.smallEtaleTopology (ModuleCat.{u} Λ)) (up ℤ))]
 variable [IsGrothendieckAbelian (Sheaf A.smallEtaleTopology (ModuleCat.{u} Λ))]
 
-/-- The unbounded derived adjunction `g⁻¹ ⊣ Rg_*` on étale sheaves of
-`Λ`-modules, obtained by deriving the sheaf-level adjunction
-between small-étale inverse image and continuous pushforward and identifying the
-K-injective right derived functor with `etaleDerivedPushforward`. -/
-def etaleModuleDerivedInverseImageAdjunction :
-    etaleModuleDerivedInverseImage h Λ ⊣ etaleDerivedPushforward h :=
-  (Adjunction.Derived.KInjective.adjunction
-      (ExactFunctor.of (Sheaf.smallEtaleInverseImage h (ModuleCat.{u} Λ)))
-      ((smallEtalePullback h).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) B.smallEtaleTopology A.smallEtaleTopology)
-      ((smallEtalePullback h).sheafAdjunctionContinuous (ModuleCat.{u} Λ)
-        B.smallEtaleTopology A.smallEtaleTopology)).ofNatIsoRight
-    ((Adjunction.Derived.KInjective.right ((smallEtalePullback h).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) B.smallEtaleTopology A.smallEtaleTopology)).rightDerivedUnique
-      (RightDerived.Cochain.functor
-        ((smallEtalePullback h).sheafPushforwardContinuous
-          (ModuleCat.{u} Λ) B.smallEtaleTopology A.smallEtaleTopology))
-      (Adjunction.Derived.KInjective.rightUnit ((smallEtalePullback h).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) B.smallEtaleTopology A.smallEtaleTopology))
-      (RightDerived.Cochain.unit ((smallEtalePullback h).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) B.smallEtaleTopology A.smallEtaleTopology))
-      (HomologicalComplex.quasiIso
-        (Sheaf A.smallEtaleTopology (ModuleCat.{u} Λ)) (up ℤ)))
-
-/-- The hom-equivalence of the derived inverse-image/pushforward adjunction. -/
-def etaleModuleDerivedInverseImageAdjunction_homEquiv
-    (K : DerivedCategory (Sheaf B.smallEtaleTopology (ModuleCat.{u} Λ)))
-    (L : DerivedCategory (Sheaf A.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    ((etaleModuleDerivedInverseImage h Λ).obj K ⟶ L) ≃
-      (K ⟶ (etaleDerivedPushforward h).obj L) :=
-  (etaleModuleDerivedInverseImageAdjunction h Λ).homEquiv K L
-
-/-- The derived inverse-image/pushforward adjunction is the K-injective derived
-adjunction of sheaf pullback, transported along uniqueness of right derived
-functors onto `etaleDerivedPushforward`. -/
-theorem etaleModuleDerivedInverseImageAdjunction_def :
-    etaleModuleDerivedInverseImageAdjunction h Λ =
-      (Adjunction.Derived.KInjective.adjunction
-          (ExactFunctor.of (Sheaf.smallEtaleInverseImage h (ModuleCat.{u} Λ)))
-          ((smallEtalePullback h).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) B.smallEtaleTopology A.smallEtaleTopology)
-          ((smallEtalePullback h).sheafAdjunctionContinuous (ModuleCat.{u} Λ)
-            B.smallEtaleTopology A.smallEtaleTopology)).ofNatIsoRight
-        ((Adjunction.Derived.KInjective.right
-            ((smallEtalePullback h).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) B.smallEtaleTopology A.smallEtaleTopology)).rightDerivedUnique
-          (RightDerived.Cochain.functor
-        ((smallEtalePullback h).sheafPushforwardContinuous
-          (ModuleCat.{u} Λ) B.smallEtaleTopology A.smallEtaleTopology))
-          (Adjunction.Derived.KInjective.rightUnit ((smallEtalePullback h).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) B.smallEtaleTopology A.smallEtaleTopology))
-          (RightDerived.Cochain.unit ((smallEtalePullback h).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) B.smallEtaleTopology A.smallEtaleTopology))
-          (HomologicalComplex.quasiIso
-            (Sheaf A.smallEtaleTopology (ModuleCat.{u} Λ)) (up ℤ))) :=
-  sorry
-
 end InverseImagePushforward
 
 end AlgebraicGeometry.Scheme.Etale

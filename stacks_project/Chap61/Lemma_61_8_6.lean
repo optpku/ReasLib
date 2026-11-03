@@ -20,9 +20,4 @@ retraction, and `Z ⊂ Spec(A)` is a closed subscheme, then the same retraction
 property holds for the specializing localization
 `Localization.specializing (1 : A) I` constructed in Lemma 61.5.1, where
 `Z = V(I)`. -/
-@[stacks 097W] #check
-  (Algebra.HasFaithfullyFlatEtaleRetraction.specializing :
-    ∀ {A : Type u} [CommRing A]
-      [Algebra.HasFaithfullyFlatEtaleRetraction A] (I : Ideal A),
-      Algebra.HasFaithfullyFlatEtaleRetraction
-        (Localization.specializing (1 : A) I))
+

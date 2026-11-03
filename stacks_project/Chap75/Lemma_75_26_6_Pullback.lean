@@ -33,10 +33,3 @@ open AlgebraicGeometry.AlgebraicSpace.ModuleDerived
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.cohomologyPullbackComparison :
-  ∀ {S : Scheme.{u}} {Y X : AlgebraicSpace S} (g : Y ⟶ X)
-    (E : ModuleDerived X) (a : ℤ) (hE : E.IsGE a)
-    (hSingle : IsIso (singlePullbackHomologyComparison g
-      ((DerivedCategory.homologyFunctor (Modules X) a).obj E) a)),
-    (Modules.pullback g).obj ((DerivedCategory.homologyFunctor (Modules X) a).obj E) ⟶
-      (DerivedCategory.homologyFunctor (Modules Y) a).obj ((pullback g).obj E))

@@ -50,20 +50,4 @@ noncomputable def fromCochainMap
       ((Functor.Homotopy.Plus.quotientIso F).hom.app K) ≫
     (unit F).app ((HomotopyCategory.Plus.quotient A).obj K)
 
-/-- The canonical bounded right-derived morphism induced by a cochain map is natural in its
-source and argument. -/
-@[stacks 01F8 "naturality of the bounded right-derived map from a cochain map"]
-theorem fromCochainMap_natural
-    {G₁ G₂ : CochainComplex.Plus B} {K₁ K₂ : CochainComplex.Plus A}
-    (φ₁ : G₁ ⟶ F.mapCochainComplexPlus.obj K₁)
-    (φ₂ : G₂ ⟶ F.mapCochainComplexPlus.obj K₂)
-    (α : G₁ ⟶ G₂) (β : K₁ ⟶ K₂)
-    (hcomm : φ₁ ≫ F.mapCochainComplexPlus.map β = α ≫ φ₂) :
-    CommSq
-      (DerivedCategory.Plus.Qh.map ((HomotopyCategory.Plus.quotient B).map α))
-      (fromCochainMap F φ₁)
-      (fromCochainMap F φ₂)
-      ((functor F).map
-        (DerivedCategory.Plus.Qh.map ((HomotopyCategory.Plus.quotient A).map β))) := sorry
-
 end CategoryTheory.Functor.RightDerived.Bounded

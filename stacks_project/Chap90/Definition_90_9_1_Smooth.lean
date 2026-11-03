@@ -27,14 +27,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 variable {F : Type w} [Category.{v} F]
 
 /- The lifting specification of a smooth category cofibered in groupoids. -/
-#check (CategoryTheory.Functor.IsSmooth.exists_lift :
-  ∀ {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
-    [Module.Finite Λ k] {F : Type w} [Category.{v} F]
-    (p : F ⥤ ArtinianLocalAlgCat Λ k) [Functor.IsFibered.InGroupoids p.op]
-    [CategoryTheory.Functor.IsSmooth p]
-    {B A : ArtinianLocalAlgCat Λ k} (f : B ⟶ A) (hf : Function.Surjective f.hom)
-    {y : ArtinianLocalAlgCat Λ k} {x : F} (α : y ⟶ p.obj x)
-    (hα : (𝟭 (ArtinianLocalAlgCat Λ k)).IsHomLift f α),
-    ∃ (x' : F) (β : x' ⟶ x) (γ : p.obj x' ⟶ y),
-      p.IsHomLift f β ∧ (𝟭 (ArtinianLocalAlgCat Λ k)).IsHomLift (𝟙 B) γ ∧
-        γ ≫ α = p.map β)
+

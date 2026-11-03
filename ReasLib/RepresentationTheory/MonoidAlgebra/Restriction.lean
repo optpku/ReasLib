@@ -204,42 +204,4 @@ theorem smulEndZ_map_add [MonoidAlgebra.IsRestrictionAlongInl Λ S P]
         (MonoidAlgebra.single γ (1 : Λ) : Λ[Γ]) • q := by
   exact smul_add _ p q
 
-/-- The action of a monoid element commutes with scalars from its kernel-group centralizer algebra. -/
-theorem smulEndZ_map_smul [MonoidAlgebra.IsRestrictionAlongInl Λ S P]
-    (γ : Γ) (a : Λ[S.centralizer γ]) (p : P) :
-    (MonoidAlgebra.single γ (1 : Λ) : Λ[Γ]) • (a • p) =
-      a • ((MonoidAlgebra.single γ (1 : Λ) : Λ[Γ]) • p) := by
-  have h (b : Λ[S.centralizer γ]) :
-      (MonoidAlgebra.single γ (1 : Λ) : Λ[Γ]) *
-          MonoidAlgebra.mapDomainRingHom Λ S.inl
-            (MonoidAlgebra.mapDomainRingHom Λ (S.centralizer γ).subtype b) =
-        MonoidAlgebra.mapDomainRingHom Λ S.inl
-            (MonoidAlgebra.mapDomainRingHom Λ (S.centralizer γ).subtype b) *
-          (MonoidAlgebra.single γ (1 : Λ) : Λ[Γ]) := by
-    induction b using MonoidAlgebra.induction_linear with
-    | zero => simp
-    | add b c hb hc => simp only [map_add, mul_add, add_mul, hb, hc]
-    | single g r =>
-      simpa [MonoidAlgebra.mapDomainRingHom_apply] using
-        congrArg (fun δ : Γ ↦ (MonoidAlgebra.single δ r : Λ[Γ])) g.property.symm
-  change (MonoidAlgebra.single γ (1 : Λ) : Λ[Γ]) •
-      ((MonoidAlgebra.mapDomainRingHom Λ (S.centralizer γ).subtype a : Λ[G]) • p) =
-    (MonoidAlgebra.mapDomainRingHom Λ (S.centralizer γ).subtype a : Λ[G]) •
-      ((MonoidAlgebra.single γ (1 : Λ) : Λ[Γ]) • p)
-  rw [MonoidAlgebra.IsRestrictionAlongInl.smul_eq (S := S),
-    MonoidAlgebra.IsRestrictionAlongInl.smul_eq (S := S), ← mul_smul, ← mul_smul, h]
-
-/-- The centralizer-algebra-linear action of a monoid element. -/
-def smulEndZ [MonoidAlgebra.IsRestrictionAlongInl Λ S P] (γ : Γ) :
-    Module.End (Λ[S.centralizer γ]) P where
-  toFun p := (MonoidAlgebra.single γ (1 : Λ) : Λ[Γ]) • p
-  map_add' := smulEndZ_map_add S γ
-  map_smul' := smulEndZ_map_smul S γ
-
-/-- The centralizer-linear action evaluates as multiplication by the corresponding basis element. -/
-theorem smulEndZ_apply [MonoidAlgebra.IsRestrictionAlongInl Λ S P] (γ : Γ) (p : P) :
-    (smulEndZ S γ : Module.End (Λ[S.centralizer γ]) P) p =
-      (MonoidAlgebra.single γ (1 : Λ) : Λ[Γ]) • p := by
-  rfl
-
 end LinearMap.FiniteProjective

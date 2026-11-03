@@ -32,14 +32,6 @@ variable {S₁ : Type uS₁} {S₂ : Type uS₂}
 variable [Category.{vS₁} S₁] [Category.{vS₂} S₂]
 variable {p₁ : S₁ ⥤ C} {p₂ : S₂ ⥤ C} [p₁.IsFibered] [p₂.IsFibered]
 
-/-- Absolute inertia preserves heterogeneous local equivalences. -/
-@[stacks 06NS "inertia preserves local equivalences"]
-theorem isLocalEquivalence
-    {J : GrothendieckTopology C} {F : CartesianBasedFunctor p₁ p₂}
-    (hF : CartesianBasedFunctor.IsLocalEquivalence J F) :
-    CartesianBasedFunctor.IsLocalEquivalence J
-      (CartesianBasedFunctor.Inertia.map F) := sorry
-
 end CartesianBasedFunctor.Inertia.map
 
 namespace FiberedCategoryOver.Inertia
@@ -47,14 +39,6 @@ namespace FiberedCategoryOver.Inertia
 variable {X Y : FiberedCategoryOver.{u, v, w, vS} C}
 
 namespace map
-
-/-- The map on absolute inertia induced by a local equivalence of fibered categories is again a
-local equivalence. -/
-@[stacks 06NS "fixed-universe inertia preserves local equivalences"]
-theorem isLocalEquivalence
-    {J : GrothendieckTopology C} {F : X ⟶ Y}
-    (hF : FiberedCategoryOver.Hom.IsLocalEquivalence J F) :
-    FiberedCategoryOver.Hom.IsLocalEquivalence J (map F) := sorry
 
 end map
 

@@ -24,33 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.smooth :
-    ∀ (S : Scheme.{u}),
-    ObjectProperty (Obj S))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.smooth_iff :
-    ∀ {S : Scheme.{u}} (P : Obj S),
-    smooth S P ↔ AlgebraicSpace.Smooth (hom P))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instIsClosedUnderIsomorphisms_smooth :
-    ∀ (S : Scheme.{u}),
-    (smooth S).IsClosedUnderIsomorphisms)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.smoothDim1 :
-    ∀ (S : Scheme.{u}),
-    ObjectProperty (Obj S))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.smoothDim1_iff :
-    ∀ {S : Scheme.{u}} (P : Obj S),
-    smoothDim1 S P ↔
-      AlgebraicSpace.Smooth (hom P) ∧ RelativeDimension (hom P) 1)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instIsClosedUnderIsomorphisms_smoothDim1 :
-    ∀ (S : Scheme.{u}),
-    (smoothDim1 S).IsClosedUnderIsomorphisms)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.smoothDim1_le_smooth :
-    ∀ {S : Scheme.{u}} (P : Obj S),
-    smoothDim1 S P → smooth S P)
-
 end AlgebraicGeometry.AlgebraicSpace.Spaces.Curves

@@ -34,8 +34,4 @@ noncomputable def zero (R : CompleteLocalAlgCat Λ k) [IsArtinianRing R.carrier]
       (fun k hk ↦
         ⟨k, (Ideal.pow_le_pow_right (Nat.le_succ k)).trans (le_of_eq hk)⟩)
 
-/-- Every stage of the zero filtration is the zero ideal. -/
-theorem zero_ideal (R : CompleteLocalAlgCat Λ k) [IsArtinianRing R.carrier] (n : ℕ) :
-    (zero R).ideal n = ⊥ := sorry
-
 end CompleteLocalAlgCat.AdicIdealFiltration

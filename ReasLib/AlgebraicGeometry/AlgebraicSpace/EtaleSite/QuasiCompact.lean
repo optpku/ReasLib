@@ -31,16 +31,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Affine objects of the small etale site form a refining basis under qcqs hypotheses. -/
-instance affineEtaleObjects.instRefiningBasis {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X] :
-    RefiningBasis (smallEtaleTopology X) (affineEtaleObjects X) :=
-  sorry
-
-/-- A qcqs algebraic space has a quasi-compact test set on its small etale topology. -/
-instance smallEtaleTopology.instHasTestSet {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X] :
-    HasTestSet (smallEtaleTopology X) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

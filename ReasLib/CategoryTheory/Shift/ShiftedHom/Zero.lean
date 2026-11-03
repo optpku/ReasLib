@@ -28,21 +28,11 @@ section AddMonoid
 
 variable {M : Type*} [AddMonoid M] [HasShift C M]
 
-/-- Shifted morphisms with a zero source form a subsingleton. -/
-@[stacks 0DW1]
-theorem subsingleton_of_isZero_src {X Y : C} (hX : Limits.IsZero X) (n : M) :
-    Subsingleton (ShiftedHom X Y n) := sorry
-
 end AddMonoid
 
 section AddGroup
 
 variable {M : Type*} [AddGroup M] [HasShift C M]
-
-/-- Shifted morphisms with a zero target form a subsingleton. -/
-@[stacks 0DW1]
-theorem subsingleton_of_isZero_tgt {X Y : C} (hY : Limits.IsZero Y) (n : M) :
-    Subsingleton (ShiftedHom X Y n) := sorry
 
 end AddGroup
 

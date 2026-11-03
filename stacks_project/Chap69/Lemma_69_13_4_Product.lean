@@ -22,7 +22,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
 
-#check (idealPowerProductHomStage :
-  IdealSubobject X → X.Modules → X.Modules → ℕ → AddCommGrpCat.{u + 1})
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

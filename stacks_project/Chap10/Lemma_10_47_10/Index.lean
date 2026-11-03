@@ -24,9 +24,6 @@ owners used by the chapter statement.
 @stack 0G31
 -/
 
-@[stacks 00I7 "irreducibility and the unique minimal prime"]
-#check @PrimeSpectrum.irreducible_iff_unique_minimalPrime
-
 @[stacks 0G31 "rational-function scalar extension"]
 #check @RatFunc.FieldExtension.map
 

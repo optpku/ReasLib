@@ -16,15 +16,8 @@ categories fibred in groupoids, a commutative base square and a connecting fibre
 -/
 
 open CategoryTheory CategoryTheory.Functor
-open FiberedCategoryOver.Groupoids (fiberFunctor)
+
 open scoped Bicategory
 
 universe u v
 
-#check (CategoryTheory.FiberedCategoryOver.Groupoids.liftFunctor :
-  ∀
-    {C : Type u} [Category.{v} C] {X Y : FiberedCategoryOver.Groupoids C} (F : X ⟶ Y) {U U' V V' : C}
-    (i : U ⟶ U') (j : V ⟶ V') (r : V ⟶ U) (r' : V' ⟶ U') (sq : CommSq j r r' i)
-    {x : X.p.Fiber U} {y : Y.p.Fiber V}
-    (φ : Chosen.reindexObj Y.p r ((fiberFunctor F U).obj x) ⟶ y),
-    UnderLift X.p i x ⥤ UnderLift Y.p j y)

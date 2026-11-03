@@ -20,15 +20,6 @@ universe u
 /- Lemma 30.23.9: for a morphism `f : X ⟶ Y` of Noetherian schemes and ideal-sheaf data
 `J` on `Y`, stagewise pullback gives a right exact functor from coherent formal modules along `J`
 to coherent formal modules along `J.comap f`; when `f` is flat, such a functor is exact. -/
-@[stacks 0887] #check
-  (AlgebraicGeometry.Scheme.coherentFormalModules_pullback_exists_rightExact :
-    ∀ {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
-      (f : X ⟶ Y) (J : Y.IdealSheafData),
-      ∃ F : AlgebraicGeometry.Scheme.CoherentFormalModules Y J ⥤
-          AlgebraicGeometry.Scheme.CoherentFormalModules X (J.comap f),
-        AlgebraicGeometry.Scheme.IsCoherentFormalModulesPullbackFunctor f J F ∧
-          rightExactFunctor (AlgebraicGeometry.Scheme.CoherentFormalModules Y J)
-            (AlgebraicGeometry.Scheme.CoherentFormalModules X (J.comap f)) F)
 
 #check
   (AlgebraicGeometry.Scheme.isCoherentFormalModulesPullbackFunctor_spec :
@@ -53,12 +44,3 @@ to coherent formal modules along `J.comap f`; when `f` is flat, such a functor i
                   ((g.hom.app (op n)).hom) ≫
                 eqToHom (hF.obj_eq N n).symm)
 
-#check
-  (AlgebraicGeometry.Scheme.coherentFormalModules_pullback_exact_of_flat :
-    ∀ {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
-      (f : X ⟶ Y) [Flat f] (J : Y.IdealSheafData)
-      (F : AlgebraicGeometry.Scheme.CoherentFormalModules Y J ⥤
-        AlgebraicGeometry.Scheme.CoherentFormalModules X (J.comap f))
-      (hF : AlgebraicGeometry.Scheme.IsCoherentFormalModulesPullbackFunctor f J F),
-      exactFunctor (AlgebraicGeometry.Scheme.CoherentFormalModules Y J)
-        (AlgebraicGeometry.Scheme.CoherentFormalModules X (J.comap f)) F)

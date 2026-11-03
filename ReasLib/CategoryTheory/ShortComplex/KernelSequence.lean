@@ -30,10 +30,4 @@ namespace CategoryTheory.ShortComplex
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasKernels C]
   [HasZeroObject C] [IsNormalEpiCategory C]
 
-/-- A kernel followed by an epimorphism is a short exact sequence in a preadditive category
-whose epimorphisms are normal. -/
-@[stacks 00O3 "kernel sequence of an epimorphism"]
-theorem kernelSequence_shortExact_of_epi {X Y : C} (q : X ⟶ Y) [Epi q] :
-    (ShortComplex.mk (kernel.ι q) q (kernel.condition q)).ShortExact := sorry
-
 end CategoryTheory.ShortComplex

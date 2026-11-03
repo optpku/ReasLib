@@ -37,14 +37,4 @@ noncomputable def globalSectionsKernelIdeal
     ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
       SheafedSpace.Γ.map i.op).hom
 
-/-- Membership in the global-sections kernel ideal means that the corresponding affine global
-section restricts to zero on the source. -/
-@[simp]
-theorem mem_globalSectionsKernelIdeal_iff
-    {R : Type u} [CommRing R] {Z : RingedSpace.{u}}
-    (i : Z ⟶ (Spec (CommRingCat.of R)).toLocallyRingedSpace.toRingedSpace) (r : R) :
-    r ∈ globalSectionsKernelIdeal i ↔
-      ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
-        SheafedSpace.Γ.map i.op).hom r = 0 := sorry
-
 end AlgebraicGeometry.RingedSpace.Hom

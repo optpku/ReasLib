@@ -79,12 +79,6 @@ noncomputable def restrictScalarsMap (f : M →ₗ[R] N) :
         change tensorLift (r • x) = r • tensorLift x
         exact tensorLift.map_smul r x }
 
-/-- `restrictScalarsMap` sends a pure symmetric tensor to the symmetric tensor of its
-entrywise image. -/
-@[simp] theorem restrictScalarsMap_tprod (f : M →ₗ[R] N) (m : ι → M) :
-    restrictScalarsMap (R := R) (S := S) f (SymmetricPower.tprod R m) =
-      (SymmetricPower.tprod S (f ∘ m) : RestrictScalars R S (Sym[S] ι N)) := sorry
-
 end
 
 end SymmetricPower

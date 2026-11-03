@@ -22,6 +22,3 @@ that is jointly surjective on points.
 
 universe u v
 
-#check (AlgebraicGeometry.AlgebraicSpace.SmoothCovering :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X : AlgebraicGeometry.AlgebraicSpace S}
-    {ι : Type v}, (ι → CategoryTheory.Over X) → Prop)

@@ -53,63 +53,6 @@ variable {S X : RingedSpace.{u}} {f : X ⟶ S} {G : X.Modules}
 
 /- Remark 91.7.5 The conormal map induced by a lifted polynomial presentation
 represents the square-zero extension under the canonical Ext¹ classification. -/
-@[stacks 0GQ0] #check (AlgebraicGeometry.RingedSpace.Thickening.Solution.extClass_eq_extensionEquiv_symm :
-    ∀ (sol : Solution (𝟙 S) f G (zeroKernelMap f G))
-    (E : Sheaf (Opens.grothendieckTopology X) (Type u))
-    (α' : E ⟶ (sheafForget (Opens.grothendieckTopology X)).obj (inverseImageX' sol))
-    (α : E ⟶ FreeAlgebra.Presentation.generators (inverseImageStructureSheafUnder f))
-    [Sheaf.IsLocallySurjective
-      (FreeAlgebra.evaluation (inverseImageStructureSheafUnder f) E α).right]
-    (hα : assignOf sol E α' = α),
-      extClass sol E α' α hα = (extensionEquiv f G).symm (isoClassMk sol))
-
-#check (AlgebraicGeometry.RingedSpace.Thickening.Solution.underlyingSets :
-    (sol : Solution (𝟙 S) f G (zeroKernelMap f G)) →
-      Sheaf (Opens.grothendieckTopology X) (Type u))
-
-#check (AlgebraicGeometry.RingedSpace.Thickening.Solution.underlyingAssign' :
-    (sol : Solution (𝟙 S) f G (zeroKernelMap f G)) →
-      underlyingSets sol ⟶
-        (sheafForget (Opens.grothendieckTopology X)).obj (inverseImageX' sol))
-
-#check (AlgebraicGeometry.RingedSpace.Thickening.Solution.underlying_eval_isLocallySurjective :
-    ∀ (sol : Solution (𝟙 S) f G (zeroKernelMap f G)),
-      Sheaf.IsLocallySurjective
-        (eval (underlyingSets sol)
-          (assignOf sol (underlyingSets sol) (underlyingAssign' sol))))
-
-#check (AlgebraicGeometry.RingedSpace.Thickening.Solution.eval_assignOf_isLocallySurjective :
-    ∀ (sol : Solution (𝟙 S) f G (zeroKernelMap f G))
-      (E : Sheaf (Opens.grothendieckTopology X) (Type u))
-      (α' : E ⟶ (sheafForget (Opens.grothendieckTopology X)).obj (inverseImageX' sol))
-      [Sheaf.IsLocallySurjective α'],
-      Sheaf.IsLocallySurjective (eval E (assignOf sol E α')))
-
-#check (SheafOfModules.RingedSite.NaiveCotangent.Presentation.derivedComparisonIso
-    (B := inverseImageStructureSheafUnder f) :
-    ∀ (E : Sheaf (Opens.grothendieckTopology X) (Type u))
-      (α : E ⟶ FreeAlgebra.Presentation.generators (inverseImageStructureSheafUnder f))
-      [Sheaf.IsLocallySurjective
-        (FreeAlgebra.evaluation (inverseImageStructureSheafUnder f) E α).right],
-      (DerivedCategory.Q (C := X.Modules)).obj (Presentation.ofGenerators (B := inverseImageStructureSheafUnder f) E α) ≅
-        (DerivedCategory.Q (C := X.Modules)).obj NL[f])
-
-#check (SheafOfModules.RingedSite.NaiveCotangent.Presentation.derivedComparisonIso_hom
-    (B := inverseImageStructureSheafUnder f) :
-    ∀ (E : Sheaf (Opens.grothendieckTopology X) (Type u))
-      (α : E ⟶ FreeAlgebra.Presentation.generators (inverseImageStructureSheafUnder f))
-      [Sheaf.IsLocallySurjective
-        (FreeAlgebra.evaluation (inverseImageStructureSheafUnder f) E α).right],
-      (Presentation.derivedComparisonIso (B := inverseImageStructureSheafUnder f) E α).hom =
-        Presentation.derivedComparison (B := inverseImageStructureSheafUnder f) E α)
-
-#check (AlgebraicGeometry.RingedSpace.Thickening.Solution.conormalHom :
-    ∀ (sol : Solution (𝟙 S) f G (zeroKernelMap f G))
-    (E : Sheaf (Opens.grothendieckTopology X) (Type u))
-    (α' : E ⟶ (sheafForget (Opens.grothendieckTopology X)).obj (inverseImageX' sol))
-    (α : E ⟶ FreeAlgebra.Presentation.generators (inverseImageStructureSheafUnder f))
-    (hα : assignOf sol E α' = α),
-      (Presentation.ofGenerators (B := inverseImageStructureSheafUnder f) E α).X (-1) ⟶ G)
 
 end Solution
 end AlgebraicGeometry.RingedSpace.Thickening

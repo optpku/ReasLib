@@ -28,9 +28,4 @@ namespace CochainComplex.SemiFreeResolution
 
 variable {A : Type u} [Ring A]
 
-/-- Lemma 22.20.4 (09KP): every differential graded `A`-module admits a semi-free
-resolution. -/
-@[stacks 09KP]
-theorem nonempty (M : ModuleCat.DGMod A) : Nonempty (SemiFreeResolution M) := sorry
-
 end CochainComplex.SemiFreeResolution

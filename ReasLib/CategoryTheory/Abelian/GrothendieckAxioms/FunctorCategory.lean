@@ -24,11 +24,4 @@ universe w vJ uJ vA uA
 
 namespace CategoryTheory
 
-/-- A functor category indexed by a category small relative to `w`, and valued in a
-Grothendieck abelian category relative to `w`, is Grothendieck abelian. -/
-instance functorCategory_isGrothendieckAbelian
-    {J : Type uJ} [Category.{vJ} J] [Small.{w} J] [LocallySmall.{w} J]
-    {A : Type uA} [Category.{vA} A] [Abelian A] [IsGrothendieckAbelian.{w} A] :
-    IsGrothendieckAbelian.{w} (J ⥤ A) := sorry
-
 end CategoryTheory

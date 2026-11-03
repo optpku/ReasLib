@@ -37,10 +37,4 @@ def algEquivOfCenterAlgEquiv
     (e : center R A ≃ₐ[R] center R B) : A ≃ₐ[R] B :=
   (centerEquiv R A).symm.trans (e.trans (centerEquiv R B))
 
-/-- For commutative algebras, existence of an algebra equivalence is equivalent to existence
-of an equivalence between their centers. -/
-theorem nonempty_algEquiv_iff_centerAlgEquiv
-    {A : Type v} {B : Type w} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B] :
-    Nonempty (A ≃ₐ[R] B) ↔ Nonempty (center R A ≃ₐ[R] center R B) := sorry
-
 end Subalgebra

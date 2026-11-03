@@ -34,25 +34,6 @@ variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
 
 namespace RankOneReflexiveSection
 
-/-- For a coherent rank-one reflexive module on an integral locally Noetherian normal scheme,
-the inclusion of the isomorphism locus of a section is affine if and only if every point outside
-the locus has a positive section power lying in the maximal ideal times the corresponding
-reflexive-power stalk. -/
-@[stacks 0EBR]
-theorem isAffineHom_iff
-    (hXnormal : X.isNormal) (ℱ : X.Modules) [ℱ.IsCoherent] [IsRankOneReflexive X ℱ]
-    (s : 𝟙_ X.Modules ⟶ ℱ) (U : X.Opens)
-    (hU : (U : Set X) = rankOneReflexiveSectionIsoLocusSet s) :
-    IsAffineHom U.ι ↔
-      ∀ x : X, x ∉ (U : Set X) →
-        ∃ n : ℕ, 0 < n ∧
-          rankOneReflexiveSectionPowerStalkElement s n x ∈
-            IsLocalRing.maximalIdeal (X.presheaf.stalk x) •
-              (⊤ : Submodule (X.presheaf.stalk x)
-                ((TopCat.Presheaf.stalk
-                  (rankOneReflexiveSectionPower ℱ n).val.presheaf x :
-                    AddCommGrpCat) : Type u)) := sorry
-
 end RankOneReflexiveSection
 
 end AlgebraicGeometry.Scheme.Modules

@@ -37,43 +37,4 @@ playing the role of `Spec(k) ⟶ Y`, `|X_k|` is `Points (fieldFiber f p)`,
 `localRingDimAt (Points.mk p) = 0`, `|Y'|` and `|X'|` are `Y'.pointsSet`
 and `X'.pointsSet`, and the restriction `X' ⟶ Y'` is a morphism
 `g : X'.X ⟶ Y'.X` satisfying `g ≫ Y'.ι = X'.ι ≫ f`. -/
-@[stacks 0AD0]
-#check (AlgebraicGeometry.AlgebraicSpace.tfae_finite_fiberOver_fieldFiber_exists_isFinite_restrict :
-    ∀ {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [QuasiSeparated f] [LocallyOfFiniteType f]
-    [IsAbsolutelyQuasiSeparated Y] (p : FieldValuedPoint Y)
-    (hy : localRingDimAt (Points.mk p) = 0),
-    List.TFAE
-      [ (fiberOver f (Points.mk p)).Finite
-      , Finite (Points (fieldFiber f p))
-      , ∃ (X' : OpenSubspace X) (Y' : OpenSubspace Y) (g : X'.X ⟶ Y'.X),
-          g ≫ Y'.ι = X'.ι ≫ f ∧ Points.mk p ∈ Y'.pointsSet ∧
-            fiberOver f (Points.mk p) ⊆ X'.pointsSet ∧ IsFinite g ])
-
-#check (AlgebraicGeometry.AlgebraicSpace.finite_fiberOver_iff_finite_fieldFiber :
-    ∀ {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [QuasiSeparated f] [LocallyOfFiniteType f]
-    [IsAbsolutelyQuasiSeparated Y] (p : FieldValuedPoint Y)
-    (hy : localRingDimAt (Points.mk p) = 0),
-    (fiberOver f (Points.mk p)).Finite ↔ Finite (Points (fieldFiber f p)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.finite_fieldFiber_iff_exists_isFinite_restrict :
-    ∀ {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [QuasiSeparated f] [LocallyOfFiniteType f]
-    [IsAbsolutelyQuasiSeparated Y] (p : FieldValuedPoint Y)
-    (hy : localRingDimAt (Points.mk p) = 0),
-    Finite (Points (fieldFiber f p)) ↔
-      ∃ (X' : OpenSubspace X) (Y' : OpenSubspace Y) (g : X'.X ⟶ Y'.X),
-        g ≫ Y'.ι = X'.ι ≫ f ∧ Points.mk p ∈ Y'.pointsSet ∧
-          fiberOver f (Points.mk p) ⊆ X'.pointsSet ∧ IsFinite g)
-
-#check (AlgebraicGeometry.AlgebraicSpace.finite_fiberOver_iff_exists_isFinite_restrict :
-    ∀ {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [QuasiSeparated f] [LocallyOfFiniteType f]
-    [IsAbsolutelyQuasiSeparated Y] (p : FieldValuedPoint Y)
-    (hy : localRingDimAt (Points.mk p) = 0),
-    (fiberOver f (Points.mk p)).Finite ↔
-      ∃ (X' : OpenSubspace X) (Y' : OpenSubspace Y) (g : X'.X ⟶ Y'.X),
-        g ≫ Y'.ι = X'.ι ≫ f ∧ Points.mk p ∈ Y'.pointsSet ∧
-          fiberOver f (Points.mk p) ⊆ X'.pointsSet ∧ IsFinite g)
 

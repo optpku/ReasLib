@@ -52,8 +52,6 @@ shift-comparison data on `W.Localization`, there is a unique pretriangulated str
 `W.Q` exact. The companion recalls below record the more general construction, the distinguished
 triangle characterization, and that `W.Localization` is triangulated whenever `D` is
 triangulated. -/
-@[stacks 05R6] #check
-  (MorphismProperty.Localization.existsUniquePretriangulated W)
 
 /- Canonical companion: construction of the target pretriangulated structure needs only the left
 calculus of fractions. -/
@@ -66,19 +64,15 @@ localization functor `W.Q` is triangulated, i.e. exact. -/
 /- Companion recall: with the canonical pretriangulated structure on `W.Localization`, a triangle
 is distinguished exactly when it lies in the essential image of distinguished triangles of `D`
 under `W.Q`. -/
-#check (MorphismProperty.Localization.distTriang_iff W)
 
 /- Model-independent companion: the same characterization applies to any localization model and
 does not expose essential surjectivity of the induced arrow functor as a caller-supplied instance. -/
-#check @Functor.IsLocalization.distTriang_iff
 
 /- Companion recall: exactness uniquely determines the target pretriangulated structure without
 requiring a caller to install that structure as a temporary local instance. -/
-#check @Triangulated.Localization.pretriangulated_eq_of_map_distinguished
 
 /- Companion recall: the existence-and-uniqueness theorem is also available for any localization
 model, under the weaker left-calculus hypothesis used by the canonical construction. -/
-#check @Triangulated.Localization.existsUniquePretriangulated
 
 variable [IsTriangulated D]
 

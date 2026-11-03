@@ -20,8 +20,3 @@ with bounded objects having finite homology. The reusable statements are owned b
 
 @[expose] public section
 
-@[stacks 066Z "Lemma 15.75.14 (1)"]
-#check @CategoryTheory.ModuleCat.isPerfect_iff_finite
-
-@[stacks 066Z "Lemma 15.75.14 (2)"]
-#check @CategoryTheory.DerivedCategory.isPerfect_iff_bounded_and_finite_homology

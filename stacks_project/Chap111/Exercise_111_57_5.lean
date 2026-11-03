@@ -28,10 +28,5 @@ namespace AlgebraicGeometry.ProjectiveVariety
 /- Exercise 111.57.5 (0AAR): let `k` be a field and let `X` be a projective variety
 over `k`. There exist an affine variety `U` over `k` and a surjective morphism
 of varieties `U ⟶ X`. -/
-@[stacks 0AAR] #check
-  (AlgebraicGeometry.ProjectiveVariety.exists_affine_surjective :
-    ∀ {k : Type u} [Field k] (X : SchemeOverField k) [ProjectiveVariety X],
-      ∃ (U : SchemeOverField k) (hU : AffineVariety U) (f : U ⟶ X),
-        Surjective f.left)
 
 end AlgebraicGeometry.ProjectiveVariety

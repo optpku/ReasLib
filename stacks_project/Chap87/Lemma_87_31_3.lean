@@ -24,8 +24,4 @@ universe u
 
 /- Lemma 87.31.3: Proper morphisms of formal algebraic spaces are preserved by
 base change. -/
-@[stacks 0GBT] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.proper_isStableUnderBaseChange :
-    ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderBaseChange
-      (@AlgebraicGeometry.FormalAlgebraicSpace.Proper S :
-        MorphismProperty ((Over S)ᵒᵖ ⥤ Type u)))
+

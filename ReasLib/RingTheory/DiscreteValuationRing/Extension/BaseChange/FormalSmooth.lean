@@ -45,19 +45,6 @@ local notation "A₁" => integralClosure A K1
 local notation "L₁" => FieldExtension.TensorProduct.reduced K L K1
 local notation "B₁" => integralClosure B L₁
 
-/-- Lemma 15.115.3 (09EQ): if `A → B` is formally smooth for the maximal-ideal-adic
-topology, then every localized branch `(A₁)ₘ → (B₁)ₙ` after finite base change is formally
-smooth for the maximal-ideal-adic topology on `(B₁)ₙ`. -/
-@[stacks 09EQ "formal smoothness after finite DVR base change"]
-theorem formallySmoothAt
-    (hfs : (algebraMap A B).formally_smooth_for_adic (maximalIdeal B))
-    (m : Ideal A₁) [m.IsMaximal]
-    (n : Ideal B₁) [n.IsMaximal] [n.LiesOver m] :
-    -- Local instance justification (defeq pin): use the `CommRing` model carried by the target
-    -- localization in both the local map and its maximal ideal.
-    letI : CommRing (Localization.AtPrime n) := OreLocalization.instCommRing
-    (Localization.localRingHom m n (algebraMap A₁ B₁) (n.over_def m)).formally_smooth_for_adic
-      (maximalIdeal (Localization.AtPrime n)) := sorry
 -- Proof strategy: base-change `hfs` along `A → A₁` with
 -- `RingHom.formally_smooth_for_adic_baseChange`, then compare `A₁ ⊗[A] B` with the integral
 -- closure `B₁` through `integralClosure.BaseChange.tensorMap`.  Formal smoothness makes the

@@ -60,42 +60,8 @@ def AllOrTail
     (F : SequentialInverseSystem CommRingCat.{u}) (P : ℕ → Prop) : Prop :=
   (∀ n : ℕ, P n) ∨ F.NilpotentTail P
 
-/-- Passing to a pointwise consequence preserves a nilpotent tail. -/
-theorem NilpotentTail.mono
-    {F : SequentialInverseSystem CommRingCat.{u}} {P Q : ℕ → Prop}
-    (h : F.NilpotentTail P) (hPQ : ∀ n : ℕ, P n → Q n) :
-    F.NilpotentTail Q := sorry
-
-/-- Passing to a pointwise consequence preserves the all-stages-or-tail alternative. -/
-theorem AllOrTail.mono
-    {F : SequentialInverseSystem CommRingCat.{u}} {P Q : ℕ → Prop}
-    (h : F.AllOrTail P) (hPQ : ∀ n : ℕ, P n → Q n) :
-    F.AllOrTail Q := sorry
-
-/-- A property that propagates across nilpotent successor kernels holds eventually whenever it
-holds at the start of a nilpotent tail. -/
-theorem NilpotentTail.eventually
-    {F : SequentialInverseSystem CommRingCat.{u}} {P : ℕ → Prop}
-    (h : F.NilpotentTail P)
-    (hstep : ∀ n : ℕ, IsNilpotent (RingHom.ker (F.stepMap n).hom) → P n → P (n + 1)) :
-    ∀ᶠ n in atTop, P n := sorry
-
-/-- A property that propagates across nilpotent successor kernels holds eventually under the
-all-stages-or-tail alternative. -/
-theorem AllOrTail.eventually
-    {F : SequentialInverseSystem CommRingCat.{u}} {P : ℕ → Prop}
-    (h : F.AllOrTail P)
-    (hstep : ∀ n : ℕ, IsNilpotent (RingHom.ker (F.stepMap n).hom) → P n → P (n + 1)) :
-    ∀ᶠ n in atTop, P n := sorry
-
 end CategoryTheory.SequentialInverseSystem
 
 namespace CategoryTheory.Limits.Cone
-
-/-- For a cone over a sequential inverse system of commutative rings, the ring homomorphism to
-stage `n` is the composite of the map to stage `n + 1` with the successor transition. -/
-theorem stageRingHom_step {F : SequentialInverseSystem CommRingCat.{u}}
-    (s : Cone F) (n : ℕ) :
-    (s.stageMap n).hom = (F.stepMap n).hom.comp (s.stageMap (n + 1)).hom := sorry
 
 end CategoryTheory.Limits.Cone

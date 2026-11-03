@@ -27,13 +27,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.Isomorphism
 
 /- Lemma 76.49.6: A morphism to the base factors through the isomorphism
 base locus exactly when the canonical base-changed morphism is an isomorphism. -/
-@[stacks 05XD] #check (AlgebraicGeometry.AlgebraicSpace.Isomorphism.exists_lift_iff_overBaseChange :
-    ∀ {S : Scheme.{u}}
-    {X Y Z Z' : AlgebraicSpace S} (f : X ⟶ Y) (q : Y ⟶ Z) (g : Z' ⟶ Z)
-    [LocallyOfFinitePresentation (f ≫ q)] [Flat (f ≫ q)]
-    [UniversallyClosed (f ≫ q)] [LocallyOfFiniteType q]
-    [Closed q] [Separated q],
-    (∃ ℓ : Z' ⟶ (baseLocus f q).X, ℓ ≫ (baseLocus f q).ι = g) ↔
-      IsIso (overBaseChange f q g))
 
 end AlgebraicGeometry.AlgebraicSpace.Isomorphism

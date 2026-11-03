@@ -20,7 +20,3 @@ comparison and finiteness owners.
 
 @[expose] public section
 
-@[stacks 0394] #check @AdicCompletion.LocalMap.comparisonEquiv
-@[stacks 0394] #check @AdicCompletion.LocalMap.comparisonEquiv_of
-@[stacks 0394] #check @AdicCompletion.LocalMap.comparisonEquiv_eval
-@[stacks 0394] #check @AdicCompletion.LocalMap.finite

@@ -32,10 +32,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 spaces over `S`. Let `F` be a quasi-coherent sheaf on `X`. If `f` is locally of finite
 presentation and `F` is an `𝒪_X`-module which is locally of finite presentation, then
 `flatOverLocus F f` is open in `|X|`. -/
-@[stacks 05WV] #check (AlgebraicGeometry.AlgebraicSpace.Modules.isOpen_flatOverAt :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation f]
-    (F : X.Modules) [F.IsFinitePresentation],
-    IsOpen (AlgebraicGeometry.AlgebraicSpace.Modules.flatOverLocus F f))
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

@@ -27,26 +27,4 @@ namespace AlgebraicGeometry.AlgebraicSpace
 #check (ValuativeCriterion.DVR.Along.Existence :
   ∀ {S : Scheme.{u}} {U X Y : AlgebraicSpace S} (h : U ⟶ X) (f : X ⟶ Y), Prop)
 
-#check (ValuativeCriterion.DVR.Along.existence_iff :
-  ∀ {S : Scheme.{u}} {U X Y : AlgebraicSpace S} (h : U ⟶ X) (f : X ⟶ Y),
-    ValuativeCriterion.DVR.Along.Existence h f ↔
-      ∀ sq : ValuativeCommSqFactorsThrough h f,
-        IsDiscreteValuationRing sq.sq.R → sq.commSq.HasLift)
-
-#check (ValuativeCriterion.DVR.Along.of :
-  ∀ {S : Scheme.{u}} {U X Y : AlgebraicSpace S} {h : U ⟶ X} {f : X ⟶ Y},
-    (∀ sq : ValuativeCommSqFactorsThrough h f,
-      IsDiscreteValuationRing sq.sq.R → sq.commSq.HasLift) →
-    ValuativeCriterion.DVR.Along.Existence h f)
-
-#check (ValuativeCriterion.DVR.Along.existence :
-  ∀ {S : Scheme.{u}} {U X Y : AlgebraicSpace S} {h : U ⟶ X} {f : X ⟶ Y},
-    ValuativeCriterion.DVR.Along.Existence h f →
-    ∀ sq : ValuativeCommSqFactorsThrough h f,
-      IsDiscreteValuationRing sq.sq.R → sq.commSq.HasLift)
-
-#check (ValuativeCriterion.DVR.Along.existence_of_dvrExistence :
-  ∀ {S : Scheme.{u}} {U X Y : AlgebraicSpace S} (h : U ⟶ X) (f : X ⟶ Y)
-    [ValuativeCriterion.DVR.Existence f], ValuativeCriterion.DVR.Along.Existence h f)
-
 end AlgebraicGeometry.AlgebraicSpace

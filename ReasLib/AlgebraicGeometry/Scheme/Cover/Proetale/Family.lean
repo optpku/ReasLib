@@ -28,19 +28,4 @@ abbrev IsCovering (family : ι → Over T) : Prop :=
   CategoryTheory.Presieve.ofArrows (fun index ↦ (family index).left)
       (fun index ↦ (family index).hom) ∈ Scheme.proetalePrecoverage.coverings T
 
-/-- The indexed pro-étale covering predicate is equivalent to weak étaleness
-of every arrow together with finite affine refinements over affine target opens. -/
-theorem isCovering_iff_finiteAffineRefinement (family : ι → Over T) :
-    IsCovering family ↔
-      (∀ index : ι, WeaklyEtale (family index).hom) ∧
-        ∀ U : T.Opens, IsAffineOpen U →
-          ∃ n : ℕ,
-            ∃ a : Fin n → ι,
-              ∃ V : (j : Fin n) → ((family (a j)).left).Opens,
-                (∀ j : Fin n, IsAffineOpen (V j)) ∧
-                  (⋃ j : Fin n,
-                    (family (a j)).hom.base ''
-                      (V j : Set (family (a j)).left.carrier)) =
-                    (U : Set T.carrier) := sorry
-
 end AlgebraicGeometry.Scheme.Proetale

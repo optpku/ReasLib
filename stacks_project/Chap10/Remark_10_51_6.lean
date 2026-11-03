@@ -28,5 +28,4 @@ mathlib theorem `Ideal.iInf_pow_eq_bot_of_isLocalRing`.
 
 /- Remark 10.51.6, general clause: an element in every power of `I` vanishes on a principal open
 neighborhood of every prime containing `I`. -/
-@[stacks 00IR]
-#check @Ideal.exists_notMem_and_algebraMap_eq_zero_of_mem_iInf_pow
+

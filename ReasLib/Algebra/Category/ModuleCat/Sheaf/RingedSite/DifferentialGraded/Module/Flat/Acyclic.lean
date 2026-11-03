@@ -35,16 +35,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 variable [J.HasSheafCompose (forget₂ CommRingCat.{max u v w} RingCat.{max u v w})]
 variable [HasWeakSheafify J AddCommGrpCat.{max u v w}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
-variable {O : Sheaf J CommRingCat.{max u v w}} {A : DGA(O)}
+variable {O : Sheaf J CommRingCat.{max u v w}} 
 
 -- Prevent universe inference from choosing zero before elaborating the module arguments.
-attribute [-instance] UnivLE.zero in
-/-- Lemma 24.23.8 (0FSI), fixed-base tensor clause: a fixed-base good acyclic right DG module
-has acyclic tensor product with every left DG module. -/
-@[stacks 0FSI "(1), fixed-base tensor clause"]
-theorem tensor_acyclic {P : Mod(A, d)} (hP : IsGoodAtBase P)
-    (hPacyclic : HomologicalComplex.Acyclic P.toComplex) (N : LMod(A, d)) :
-    HomologicalComplex.Acyclic (tensor P N) := sorry
 
 end SheafOfModules.RingedSite.DifferentialGradedModule.IsGoodAtBase
 

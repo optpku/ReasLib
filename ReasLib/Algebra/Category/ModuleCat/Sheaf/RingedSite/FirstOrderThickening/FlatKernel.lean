@@ -36,17 +36,4 @@ variable (f : OB ⟶ O) [(restrictScalars (ringSheafMap f)).IsRightAdjoint]
 variable (f' : OB' ⟶ O') (hcomm : f' ≫ π = τ ≫ f)
 variable (F : ringedSiteModuleCategory.{u, v, max u v, max u v} J O)
 
-/-- In a strict square of first-order thickenings with flat thickened structure map,
-the comparison from the pulled-back base ideal to the source ideal is invertible. -/
-instance kernelPullbackMap_isIso
-    [hstrict : Epi (kernelPullbackMap f f' hcomm)]
-    [hflat : IsFlat OB' ((restrictionAlong f').obj (unitModule J O'))] :
-    IsIso (kernelPullbackMap f f' hcomm) := sorry
-
-/-- Tensoring the ideal comparison of a strict flat square with a module is invertible. -/
-instance moduleTensor_kernelPullback_isIso
-    [hstrict : Epi (kernelPullbackMap f f' hcomm)]
-    [hflat : IsFlat OB' ((restrictionAlong f').obj (unitModule J O'))] :
-    IsIso (moduleTensorMap (kernelPullbackMap f f' hcomm) (𝟙 F)) := sorry
-
 end SheafOfModules.RingedSite.FirstOrderThickening

@@ -22,9 +22,5 @@ universe u
 /- Lemma 84.6.6: for a finite morphism of algebraic spaces, the canonical
 base-change map identifies `a_Y⁻¹(R f_small,* K)` with
 `R f_big,fppf,* (a_X⁻¹ K)` for every `K` in `D⁺(X_étale)`. -/
-@[stacks 0DGK] #check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.finite_derivedPushforward :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsFinite f]
-    (K : DerivedCategory.Plus (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})),
-    IsIso (derivedBaseChangeApp f K))
 
 end

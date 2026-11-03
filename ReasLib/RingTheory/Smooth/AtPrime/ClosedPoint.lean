@@ -25,9 +25,4 @@ namespace Algebra.Smooth
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- For a local target, global smoothness is equivalent to smoothness at its closed point. -/
-theorem iff_smoothAtPrime_closedPoint [IsLocalRing S] :
-    Algebra.Smooth R S ↔
-      Algebra.SmoothAtPrime R S (IsLocalRing.closedPoint S) := sorry
-
 end Algebra.Smooth

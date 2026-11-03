@@ -28,13 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- A quasi-compact scheme has an ample invertible module if every point has an affine
-nonvanishing neighborhood cut out by a section of a globally generated invertible module. -/
-theorem hasAmpleInvertibleModule_of_globallyGenerated_affineNonvanishingCover
-    {X : Scheme.{u}} [CompactSpace X]
-    (h : ∀ x : X, ∃ (L : X.Modules) (hL : Invertible L),
-      SheafOfModules.IsGloballyGenerated L ∧
-        ∃ s : Γ(L, ⊤), AffineOpenNeighborhood x (hL.sectionNonvanishingOpen s)) :
-    HasAmpleInvertibleModule X := sorry
-
 end AlgebraicGeometry.Scheme.Modules

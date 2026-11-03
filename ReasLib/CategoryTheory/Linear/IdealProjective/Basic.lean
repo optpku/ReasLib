@@ -35,17 +35,4 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear R C]
 def idealProjective (I : Ideal R) : ObjectProperty C :=
   fun X ↦ ∀ a : I, (isProjective C).factorThru ((a : R) • 𝟙 X)
 
-/-- Pointwise characterization of `idealProjective`. -/
-theorem idealProjective_iff (I : Ideal R) (X : C) :
-    idealProjective (C := C) I X ↔
-      ∀ a : I, (isProjective C).factorThru ((a : R) • 𝟙 X) := sorry
-
-/-- Ideal-projectivity is contravariantly monotone in the ideal. -/
-theorem idealProjective_mono {I J : Ideal R} (hJI : J ≤ I) :
-    idealProjective (C := C) I ≤ idealProjective (C := C) J := sorry
-
-/-- A projective object is ideal-projective for every ideal. -/
-theorem idealProjective_of_projective (I : Ideal R) (X : C) [Projective X] :
-    idealProjective (C := C) I X := sorry
-
 end CategoryTheory

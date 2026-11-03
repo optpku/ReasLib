@@ -30,20 +30,5 @@ variable (hJ : J = RingHom.ker π)
 #check (DividedPowers.PAdic.quotient p P : ℕ → Type u)
 #check (DividedPowers.PAdic.stageIdeal p P J : ∀ e : ℕ, Ideal (quotient p P e))
 #check (DividedPowers.PAdic.stageMap p A P : ∀ e : ℕ, A →+* quotient p P e)
-#check (DividedPowers.PAdic.envelopeStage p A P I γ J :
-  (hIJ : Ideal.map (algebraMap A P) I ≤ J) →
-    ∀ e : ℕ, Type (u + 1))
-#check (DividedPowers.PAdic.envelopeStageFromP p :
-  ∀ {hIJ : Ideal.map (algebraMap A P) I ≤ J} (e : ℕ)
-    (EStage : envelopeStage p A P I γ J hIJ e), P →+* EStage.D)
-#check (DividedPowers.PAdic.envelopeStageQuotientMap p :
-  ∀ {A P C : Type u} [CommRing A] [CommRing P] [CommRing C]
-    {I : Ideal A} {γ : DividedPowers I}
-    [Algebra (Localization.AtPrime (Ideal.span ({(p : ℤ)} : Set ℤ))) A]
-    [Algebra A P] (π : P →+* C) (hπ : Function.Surjective π)
-    {J : Ideal P} (hJ : J = RingHom.ker π)
-    {hIJ : Ideal.map (algebraMap A P) I ≤ J} (e : ℕ)
-    (EStage : envelopeStage p A P I γ J hIJ e),
-    C →+* (EStage.D ⧸ EStage.D.ideal))
 
 end DividedPowers.PAdic

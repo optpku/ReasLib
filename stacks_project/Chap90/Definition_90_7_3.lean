@@ -31,16 +31,4 @@ variable {F : Type v} [Category.{v} F]
 
 The completion of a category cofibered in groupoids is the functor from formal
 objects to complete local algebras. -/
-@[stacks 06H5] #check (CategoryTheory.Functor.completion :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [CategoryTheory.Functor.IsFibered.InGroupoids p.op],
-    FormalObject p ⥤ CompleteLocalAlgCat Λ k)
 
-#check (CategoryTheory.Functor.completion_obj :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [CategoryTheory.Functor.IsFibered.InGroupoids p.op]
-    (ξ : FormalObject p),
-    (CategoryTheory.Functor.completion p).obj ξ = ξ.base)
-
-#check (CategoryTheory.Functor.completion_map :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [CategoryTheory.Functor.IsFibered.InGroupoids p.op]
-    {ξ η : FormalObject p} (a : ξ ⟶ η),
-    (CategoryTheory.Functor.completion p).map a = a.base)

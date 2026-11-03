@@ -32,14 +32,6 @@ variable (I : Ideal R)
 namespace Ideal
 
 /- 15.18.0.1 (052W), specialized to the extension of `I` along `R → S`. -/
-@[stacks 052W]
-#check
-  (zeroLocus_subset_flatOverBaseLocus_iff
-      (R := R) (S := S) (M := M) (I.map (algebraMap R S)) :
-    zeroLocus (I.map (algebraMap R S) : Set S) ⊆ Module.flatOverBaseLocus R S M ↔
-      ∀ q : PrimeSpectrum S,
-        q ∈ zeroLocus (I.map (algebraMap R S) : Set S) →
-          Module.Flat R (LocalizedModule.AtPrime q.asIdeal M))
 
 end Ideal
 

@@ -43,10 +43,7 @@ variable [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
 variable [∀ n, HasWeakSheafify (J' n).toGrothendieck (Type w)]
 variable [HasWeakSheafify K.toGrothendieck (Type w)]
 variable [HasWeakSheafify K'.toGrothendieck (Type w)]
-variable [HasWeakSheafify (topology C J) (Type w)]
-variable [HasWeakSheafify (topology C' J') (Type w)]
-variable [HasSheafify (topology C J) (Type w)]
-variable [HasSheafify (topology C' J') (Type w)]
+
 variable [∀ n, HasSheafify (J n).toGrothendieck (Type w)]
 variable [∀ n, HasSheafify (J' n).toGrothendieck (Type w)]
 variable [HasEqualizers (Sheaf K.toGrothendieck (Type w))]
@@ -63,10 +60,7 @@ variable [∀ (n : SimplexCategory) (P : D'ᵒᵖ ⥤ Type w),
     (IsAugmentation.stageFunctor C' u0' n).op.HasLeftKanExtension P]
 variable [∀ n (P : (C'.obj n)ᵒᵖ ⥤ Type w), ((α.app n).toFunctor).op.HasLeftKanExtension P]
 variable [∀ P : D'ᵒᵖ ⥤ Type w, v.op.HasLeftKanExtension P]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w, (ofStage C n).op.HasLeftKanExtension P]
-variable [∀ n, ∀ P : (C'.obj n)ᵒᵖ ⥤ Type w, (ofStage C' n).op.HasLeftKanExtension P]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w, (ofStage C n).op.HasPointwiseRightKanExtension P]
-variable [∀ n, ∀ P : (C'.obj n)ᵒᵖ ⥤ Type w, (ofStage C' n).op.HasPointwiseRightKanExtension P]
+
 variable [∀ P : (totalSite C')ᵒᵖ ⥤ Type w, ((IsMorphism.totalFunctor α).op).HasLeftKanExtension P]
 variable [instC : IsMorphismDiagram C J] [instC' : IsMorphismDiagram C' J']
 variable [hα : IsMorphism J J' α]
@@ -74,19 +68,9 @@ variable [h_aug : IsAugmentation C J K u0] [h_aug' : IsAugmentation C' J' K' u0'
 variable [h : IsCompatible J J' K K' u0 u0' α v]
 include instC instC' hα h_aug h_aug' h
 
-variable [∀ n, (ofStage C n).IsCocontinuous (J n).toGrothendieck (topology C J)]
-variable [∀ n, (ofStage C' n).IsCocontinuous (J' n).toGrothendieck (topology C' J')]
-variable [∀ n, (ofStage C n).IsContinuous (J n).toGrothendieck (topology C J)]
-variable [∀ n, (ofStage C' n).IsContinuous (J' n).toGrothendieck (topology C' J')]
-
 /- Lemma 85.5.5 (1)
 The canonical total morphism of augmented simplicial sites commutes with the
 canonical augmentations and compatible base morphism on inverse images. -/
-@[stacks 0D99] #check
-  (CategoryTheory.SimplicialSites.IsCompatible.totalInverseImage_comp J J' K K' u0 u0' α v :
-    (IsAugmentation.totalTopos C' J' K' u0')⁻¹ ⋙ (IsMorphism.total J J' α)⁻¹ ≅
-      (IsCompatible.topos J J' K K' u0 u0' α v)⁻¹ ⋙
-        (IsAugmentation.totalTopos C J K u0)⁻¹)
 
 end
 
@@ -159,12 +143,6 @@ variable [∀ n, (ι F' (op n)).IsContinuous (J' (op n)).toGrothendieck (topolog
 /- Lemma 85.5.5 (2)
 The canonical total morphism of augmented simplicial sites commutes with the
 canonical augmentations and compatible base morphism on inverse images. -/
-@[stacks 0D99] #check
-  (CategoryTheory.Grothendieck.IsCompatible.totalInverseImage_comp J J' K K' u0 u0' α v :
-    (IsAugmentation.totalTopos F' J' K' u0')⁻¹ ⋙
-        (IsFiberwiseMorphism.total J J' α)⁻¹ ≅
-      (IsCompatible.topos J J' K K' u0 u0' α v)⁻¹ ⋙
-        (IsAugmentation.totalTopos F J K u0)⁻¹)
 
 end
 

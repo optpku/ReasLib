@@ -717,20 +717,6 @@ theorem linearMap_ext
 -- Proof sketch: both sides are induced by postcomposition with `f` on maps out of
 -- `module k`; the bridge from the free presentation to ordinary differential
 -- operators is compatible with that postcomposition.
-/-- The principal-parts representation of differential operators is functorial in the target
-`S`-module. -/
-@[stacks 09CK "naturality of the principal-parts representation"]
-theorem representingEquiv_natural
-    (k : ℕ) {N N' : Type u}
-    [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
-    [AddCommGroup N'] [Module S N'] [Module R N'] [IsScalarTower R S N']
-    (f : N →ₗ[S] N') :
-    (differentialOperatorsOrderLE.postcompose (R := R) (S := S) (M₁ := M) f) ∘ₗ
-        (representingEquiv
-          R S M k N).toLinearMap =
-      (representingEquiv
-        R S M k N').toLinearMap ∘ₗ
-        LinearMap.compRight S f := sorry
 
 end PrincipalParts
 

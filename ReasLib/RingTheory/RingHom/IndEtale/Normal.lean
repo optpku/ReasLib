@@ -29,9 +29,4 @@ namespace RingHom.IndEtale
 variable {R : Type u} {S : Type v}
 variable [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Normality ascends along an ind-etale algebra map. -/
-@[stacks 06DI "normality ascends along ind-etale maps"]
-theorem isNormalRing (h : (algebraMap R S).IndEtale) [IsNormalRing R] :
-    IsNormalRing S := sorry
-
 end RingHom.IndEtale

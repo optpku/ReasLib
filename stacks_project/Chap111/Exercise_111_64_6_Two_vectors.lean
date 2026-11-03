@@ -20,13 +20,7 @@ universe u
 
 /- Exercise 111.64.6 (Two vectors) (2): the residue-dependence locus over `ℤ` has
  topological Krull dimension `5`. -/
-@[stacks 0GRY] #check
-  (MvPolynomial.TwoVectors.topologicalKrullDim_dependentLocus :
-    topologicalKrullDim (MvPolynomial.TwoVectors.dependentLocus ℤ) = 5)
 
 /- Exercise 111.64.6 (Two vectors) (3): over every field the residue-dependence locus
 has topological Krull dimension `4`. -/
-@[stacks 0GRY] #check
-  (MvPolynomial.TwoVectors.topologicalKrullDim_dependentLocus_field :
-    ∀ {k : Type u} [Field k],
-      topologicalKrullDim (MvPolynomial.TwoVectors.dependentLocus k) = 4)
+

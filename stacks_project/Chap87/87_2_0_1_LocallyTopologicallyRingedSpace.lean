@@ -71,17 +71,6 @@ structure Hom (X Y : LocallyTopologicallyRingedSpace.{u}) where
   /-- The induced maps on underlying stalks are local homomorphisms. -/
   isLocalHom : ∀ x : X.carrier, IsLocalHom (SheafedSpace.underlyingStalkRingHom toSheafedHom x)
 
-/-- The identity morphism of a locally topologically ringed space. -/
-def id (X : LocallyTopologicallyRingedSpace.{u}) : Hom X X where
-  toSheafedHom := 𝟙 X.toSheafedSpace
-  isLocalHom := fun _ ↦ sorry
-
-/-- Composition of morphisms of locally topologically ringed spaces. -/
-def comp {X Y Z : LocallyTopologicallyRingedSpace.{u}} (f : Hom X Y) (g : Hom Y Z) :
-    Hom X Z where
-  toSheafedHom := f.toSheafedHom ≫ g.toSheafedHom
-  isLocalHom := fun _ ↦ sorry
-
 /-- The underlying stalk map of a morphism of locally topologically ringed spaces. -/
 noncomputable def Hom.stalkMap {X Y : LocallyTopologicallyRingedSpace.{u}} (f : Hom X Y)
     (x : X.carrier) :

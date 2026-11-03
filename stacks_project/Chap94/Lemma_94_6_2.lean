@@ -29,8 +29,5 @@ variable
 /- Lemma 94.6.2: in a 2-commutative square of categories fibred in groupoids over
 `Over S`, equivalences on the horizontal sides preserve and reflect representability
 of the vertical morphisms. -/
-@[stacks 0456] #check
-  (CategoryTheory.FiberedCategoryOver.Groupoids.relativelyRepresentable.iff_of_equivalence
-    eX eY η : relativelyRepresentable f ↔ relativelyRepresentable f')
 
 end CategoryTheory.FiberedCategoryOver.Groupoids

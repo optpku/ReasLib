@@ -20,7 +20,4 @@ open CategoryTheory
 
 /- Definition 25.3.3: a hypercovering has a covering degree-zero family and covering matching
 maps in every degree. -/
-@[stacks 01G5] #check @Hypercovering
 
-#check @IsHypercovering
-#check @Hypercovering.isHypercovering

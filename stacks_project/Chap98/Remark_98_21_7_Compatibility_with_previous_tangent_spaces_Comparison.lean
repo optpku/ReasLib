@@ -40,41 +40,5 @@ variable (kToS : Spec (CommRingCat.of k) ⟶ S) [LocallyOfFiniteType kToS]
 variable (h_factor : Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ openImmersion = kToS)
 variable (X : GroupoidsOver S) (x0 : X.p.Fiber (Over.mk kToS))
 
-/-- The tangent space of residue lifts has the canonical dual-number additive group structure. -/
-instance tangentSpace.instAddCommGroup [HasStrongRimSchlessinger X] :
-    AddCommGroup (tangentSpace openImmersion kToS h_factor X x0) :=
-  instAddCommGroup_tangentSpace openImmersion kToS h_factor X x0
-
-/-- The tangent space of residue lifts has the canonical dual-number module structure. -/
-instance tangentSpace.instModule [HasStrongRimSchlessinger X] :
-    Module k (tangentSpace openImmersion kToS h_factor X x0) :=
-  instModule_tangentSpace openImmersion kToS h_factor X x0
-
 end AlgebraicGeometry.GroupoidsOver.Predeformation
 
-#check (AlgebraicGeometry.GroupoidsOver.Predeformation.tangentSpaceEquiv :
-    ∀ {S : Scheme.{u}} [IsLocallyNoetherian S]
-      {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
-      [Module.Finite Λ k]
-      (openImmersion : Spec (CommRingCat.of Λ) ⟶ S) [IsOpenImmersion openImmersion]
-      (kToS : Spec (CommRingCat.of k) ⟶ S) [LocallyOfFiniteType kToS]
-      (h_factor : Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ openImmersion = kToS)
-      (X : GroupoidsOver S) (x0 : X.p.Fiber (Over.mk kToS))
-      [hRS : HasStrongRimSchlessinger X],
-    CategoryTheory.Functor.tangentSpace
-        (predeformationFunctor X openImmersion kToS h_factor x0) ≃ₗ[k]
-      ((tangentFunctor x0).obj (ModuleCat.of k k) : Type (u + 1)))
-
-#check (AlgebraicGeometry.GroupoidsOver.Predeformation.infinitesimalAutEquiv :
-    ∀ {S : Scheme.{u}} [IsLocallyNoetherian S]
-      {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
-      [Module.Finite Λ k]
-      (openImmersion : Spec (CommRingCat.of Λ) ⟶ S) [IsOpenImmersion openImmersion]
-      (kToS : Spec (CommRingCat.of k) ⟶ S) [LocallyOfFiniteType kToS]
-      (h_factor : Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ openImmersion = kToS)
-      (X : GroupoidsOver S) (x0 : X.p.Fiber (Over.mk kToS))
-      [hRS : HasStrongRimSchlessinger X],
-    (infinitesimalAutomorphisms openImmersion kToS h_factor X x0
-        (dualNumberPullback openImmersion kToS h_factor X x0)
-        (dualNumberPullbackHom openImmersion kToS h_factor X x0) : Type u) ≃ₗ[k]
-      ((infFunctor x0).obj (ModuleCat.of k k) : Type u))

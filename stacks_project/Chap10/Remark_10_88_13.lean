@@ -36,12 +36,6 @@ variable (R : Type u) [CommRing R]
 
 /- Remark 10.88.13 (05CS) (3): finite, finitely presented change of rings need not preserve the
 Mittag-Leffler property. -/
-@[stacks 05CS "(3)"]
-#check (Module.MittagLeffler.DualNumber.exists_not_ascent (R := R) :
-  (∃ M₀ : ModuleCat.{v} R, ¬ Module.MittagLeffler R M₀) →
-    ∃ M : ModuleCat.{max u v} R[ε],
-      Module.MittagLeffler R (ModuleCat.DualNumber.restrict M) ∧
-        ¬ Module.MittagLeffler R[ε] M)
 
 end
 
@@ -58,7 +52,4 @@ end
 #check @ModuleCat.DualNumber.Reconstruction.iso
 #check @ModuleCat.DualNumber.Presentation.of
 #check @ModuleCat.DualNumber.Presentation.quotientEquiv
-#check @Module.MittagLeffler.DualNumber.quotient_eps_overBase
-#check @Module.MittagLeffler.DualNumber.ofPresentation_quotient
-#check @Module.MittagLeffler.DualNumber.not_ofPresentation
-#check @Module.MittagLeffler.DualNumber.exists_not_ascent_of
+

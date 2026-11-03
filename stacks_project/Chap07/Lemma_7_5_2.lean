@@ -22,7 +22,6 @@ owned by ReasLib. This file retains the source label as a thin recall.
 /- Lemma 7.5.2 (00X3): if `u` preserves pullbacks and carries a specified
 terminal object to a terminal object, then `(StructuredArrow V u)ᵒᵖ` is
 filtered. -/
-@[stacks 00X3] #check @CategoryTheory.StructuredArrow.Op.isFilteredOfTerminalAndPullbacks
 
 /- The instance-level form is available whenever `u` is representably flat. -/
-#check @CategoryTheory.StructuredArrow.Op.isFiltered
+

@@ -31,14 +31,4 @@ variable {cyclePullback : ∀ {X Y : V}, (X ⟶ Y) → CHgrade Y →ₐᵍ[ℤ] 
 variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 variable {pointCycle : CHgrade point 0}
 
-/-- For a classical Weil cohomology theory, pushforward along the second projection
-of a product sends a Künneth pure tensor to the second factor scaled by the
-integral of the first factor. -/
-theorem pushforward_snd_kunnethMap_tmul
-    (T : ClassicalTheory k F V dimension product fst snd point H CH Hgrade CHgrade
-      cyclePullback cyclePushforward pointCycle)
-    (X Y : V) (a : H X) (b : H Y) :
-    T.pushforward (snd X Y) (T.kunnethMap X Y (a ⊗ₜ[F] b)) =
-      (T.integral X a) • b := sorry
-
 end WeilCohomology.ClassicalTheory

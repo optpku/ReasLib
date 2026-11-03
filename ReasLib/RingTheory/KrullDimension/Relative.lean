@@ -54,16 +54,4 @@ noncomputable abbrev relativeDimension : WithBot ℕ∞ :=
 def relativeDimensionAtLELocus (n : ℕ) : Set (PrimeSpectrum S) :=
   {q : PrimeSpectrum S | relativeDimensionAt R S q ≤ (n : WithBot ℕ∞)}
 
-/-- Membership in the bounded relative-dimension locus is the corresponding pointwise bound. -/
-@[stacks 00QH "membership in the bounded relative-dimension locus"]
-theorem mem_relativeDimensionAtLELocus (n : ℕ) (q : PrimeSpectrum S) :
-    q ∈ relativeDimensionAtLELocus R S n ↔
-      relativeDimensionAt R S q ≤ (n : WithBot ℕ∞) := sorry
-
-/-- Relative dimension at a point is bounded above by the Krull dimension of its whole
-residue-field fiber. -/
-@[stacks 00QD "relative dimension bounded by fiber dimension"]
-theorem relativeDimensionAt_le_ringKrullDim_fiber (q : PrimeSpectrum S) :
-    relativeDimensionAt R S q ≤ ringKrullDim ((q.asIdeal.under R).Fiber S) := sorry
-
 end

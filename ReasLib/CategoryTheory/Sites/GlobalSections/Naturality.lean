@@ -37,34 +37,6 @@ variable {A : Type uA} [Category.{vA} A]
 
 namespace Sheaf
 
-/-- Global sections on a site map naturally to global sections after direct image along a
-continuous functor of sites. -/
-noncomputable def globalSectionsPushforwardNat
-    (F : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-    [F.IsContinuous J K]
-    [HasWeakSheafify J A] [HasWeakSheafify K A]
-    [HasGlobalSectionsFunctor J A] [HasGlobalSectionsFunctor K A]
-    [HasLimitsOfShape Cᵒᵖ A] [HasLimitsOfShape Dᵒᵖ A] :
-    Γ K A ⟶ F.sheafPushforwardContinuous A J K ⋙ Γ J A :=
-  (ΓNatIsoLim K A).hom ≫
-    Functor.whiskerLeft
-      (sheafToPresheaf K A)
-      (limitPreNat F.op) ≫
-    (Functor.associator
-      (sheafToPresheaf K A)
-      ((Functor.whiskeringLeft Cᵒᵖ Dᵒᵖ A).obj F.op)
-      (lim : (Cᵒᵖ ⥤ A) ⥤ A)).inv ≫
-    Functor.whiskerRight
-      ((F.sheafPushforwardContinuousCompSheafToPresheafIso A J K).symm.hom)
-      (lim : (Cᵒᵖ ⥤ A) ⥤ A) ≫
-    (Functor.associator
-      (F.sheafPushforwardContinuous A J K)
-      (sheafToPresheaf J A)
-      (lim : (Cᵒᵖ ⥤ A) ⥤ A)).hom ≫
-    Functor.whiskerLeft
-      (F.sheafPushforwardContinuous A J K)
-      (ΓNatIsoLim J A).inv
-
 end Sheaf
 
 end

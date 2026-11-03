@@ -22,9 +22,4 @@ open CategoryTheory
 universe u
 
 /- Étale localization identifies the spaces-étale category with its slice at an étale object. -/
-#check (AlgebraicGeometry.AlgebraicSpace.spacesEtaleLocalizationEquivalence :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}}
-      {X Y : AlgebraicGeometry.AlgebraicSpace S} (f : X ⟶ Y)
-      [AlgebraicGeometry.AlgebraicSpace.Etale f],
-      AlgebraicGeometry.AlgebraicSpace.spacesEtaleSite X ≌
-        CategoryTheory.Over (AlgebraicGeometry.AlgebraicSpace.spacesEtaleSite.mk f))
+

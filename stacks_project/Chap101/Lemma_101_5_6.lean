@@ -30,8 +30,4 @@ universe u
 Then the diagram with vertices `I_X`, `X`, `I_Y`, and `Y`, horizontal legs
 `Inertia.forget X` and `Inertia.forget Y`, and vertical legs `Inertia.map f`
 and `f`, is a fibre product square. -/
-@[stacks 06R5] #check
-  (AlgebraicGeometry.AlgebraicStack.Inertia.mapForgetCone.isBilimit :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [Groupoids.Hom.Mono f],
-      (AlgebraicGeometry.AlgebraicStack.Inertia.mapForgetCone f).IsBilimit)
+

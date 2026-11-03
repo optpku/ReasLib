@@ -29,25 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.ProjectiveSpace.CompleteIntersection211
 
-/-- The canonical map from the field to the global sections of the structure
-sheaf of the explicit type (2, 11) complete intersection is bijective. -/
-theorem globalSectionsMap_bijective (k : Type u) [Field k] :
-    Function.Bijective (Scheme.Hom.globalSectionsMap (hom k)) := sorry
-
-/-- The degree-one cohomology of the structure sheaf has dimension 100 over the
-field of definition. -/
-theorem cohomologyFinrank_structureSheaf_one (k : Type u) [Field k] :
-    Scheme.Hom.cohomologyFinrank (hom k)
-        (SheafOfModules.unit (scheme k).ringCatSheaf : (scheme k).Modules) 1 =
-      100 :=
-  sorry
-
-/-- The degree-zero cohomology of the structure sheaf has dimension one over the
-field of definition. -/
-theorem cohomologyFinrank_structureSheaf_zero (k : Type u) [Field k] :
-    Scheme.Hom.cohomologyFinrank (hom k)
-        (SheafOfModules.unit (scheme k).ringCatSheaf : (scheme k).Modules) 0 =
-      1 :=
-  sorry
-
 end AlgebraicGeometry.ProjectiveSpace.CompleteIntersection211

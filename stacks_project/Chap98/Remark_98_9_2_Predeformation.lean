@@ -35,20 +35,9 @@ variable (openImmersion : Spec (CommRingCat.of Λ) ⟶ S) [IsOpenImmersion openI
 variable (h_toS : Spec.map (CommRingCat.ofHom (algebraMap Λ ξ.base.carrier)) ≫
   openImmersion = ξ.base.toS)
 
-#check (AlgebraicGeometry.GroupoidsOver.FormalObject.toPredeformation ξ openImmersion h_toS :
-  _root_.FormalObject (predeformationProjection ξ openImmersion h_toS))
-
 section
 
 variable [LocallyOfFiniteType (Predeformation.adicResidueToS ξ.base.toS)]
-
-#check (AlgebraicGeometry.GroupoidsOver.FormalObject.predeformationProjection
-    ξ openImmersion h_toS :
-  ULiftHom.{u + 1}
-    (Predeformation.Obj openImmersion (Predeformation.adicResidueToS ξ.base.toS)
-      (Predeformation.adicResidueFactor ξ.base.toS openImmersion h_toS)
-      X (Predeformation.adicResidueFiber ξ.base.toS ξ.objects ξ.over_obj)) ⥤
-    ArtinianLocalAlgCat Λ (ResidueField ξ.base.carrier))
 
 end
 

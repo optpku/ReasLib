@@ -37,21 +37,4 @@ def IsMiddleMapStrictifiable (F : C ⥤ D) (S T : ShortComplex C)
     (a : S.X₁ ⟶ T.X₁) (b : S.X₂ ⟶ T.X₂) (c : S.X₃ ⟶ T.X₃) : Prop :=
   ∃ φ : S ⟶ T, φ.τ₁ = a ∧ φ.τ₃ = c ∧ F.map φ.τ₂ = F.map b
 
-/-- Strictly commuting outer squares make the prescribed middle map strictifiable. -/
-@[stacks 014J "strict squares give middle-map strictifiability"]
-theorem isMiddleMapStrictifiable_of_commSq
-    (F : C ⥤ D) {S T : ShortComplex C}
-    {a : S.X₁ ⟶ T.X₁} {b : S.X₂ ⟶ T.X₂} {c : S.X₃ ⟶ T.X₃}
-    (h₁₂ : CommSq S.f a b T.f) (h₂₃ : CommSq S.g b c T.g) :
-    IsMiddleMapStrictifiable F S T a b c := sorry
-
-/-- The predicate unfolds to a strict short-complex morphism with fixed outer components and a
-functorial equality for the middle component. -/
-@[simp]
-theorem isMiddleMapStrictifiable_iff
-    (F : C ⥤ D) (S T : ShortComplex C)
-    (a : S.X₁ ⟶ T.X₁) (b : S.X₂ ⟶ T.X₂) (c : S.X₃ ⟶ T.X₃) :
-    IsMiddleMapStrictifiable F S T a b c ↔
-      ∃ φ : S ⟶ T, φ.τ₁ = a ∧ φ.τ₃ = c ∧ F.map φ.τ₂ = F.map b := sorry
-
 end CategoryTheory.ShortComplex

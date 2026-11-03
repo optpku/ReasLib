@@ -57,21 +57,6 @@ structure Realization : Prop extends Lift k K k' K' where
 
 namespace Realization
 
-/-- The defining lift and reduced tensor-presentation conditions of a
-realization. -/
-theorem spec (h : Realization (k := k) (K := K) (k' := k') (K' := K')) :
-    Lift k K k' K' ∧
-      RingHom.ker (tensorProductMap (k := k) (K := K) (k' := k') (K' := K')).toRingHom =
-        nilradical (k' ⊗[k] K) ∧
-        Function.Surjective (tensorProductMap (k := k) (K := K) (k' := k') (K' := K')) := sorry
-
-/-- The images of the lifted base and source fields generate the top field of
-a realization. -/
-theorem fieldRange_sup_eq_top
-    (h : Realization (k := k) (K := K) (k' := k') (K' := K')) :
-    (IsScalarTower.toAlgHom k k' K').fieldRange ⊔
-      (IsScalarTower.toAlgHom k K K').fieldRange = ⊤ := sorry
-
 /-- The canonical algebra equivalence from the reduced base-change tensor
 product to the top field of a realization. -/
 noncomputable def reducedTensorAlgEquiv
@@ -79,24 +64,6 @@ noncomputable def reducedTensorAlgEquiv
     ((k' ⊗[k] K) ⧸ nilradical (k' ⊗[k] K)) ≃ₐ[k'] K' :=
   (Ideal.quotientEquivAlgOfEq k' h.ker_eq_nilradical.symm).trans
     (Ideal.quotientKerAlgEquivOfSurjective h.surjective)
-
-/-- The reduced tensor-product equivalence sends the class of a tensor element
-to its canonical image in the top field. -/
-theorem reducedTensorAlgEquiv_mk
-    (h : Realization (k := k) (K := K) (k' := k') (K' := K'))
-    (x : k' ⊗[k] K) :
-    reducedTensorAlgEquiv h (Ideal.Quotient.mk _ x) =
-      tensorProductMap (k := k) (K := K) (k' := k') (K' := K') x := sorry
-
-/-- Lemma 10.45.3, tag `030R`: every essentially finite-type field extension
-admits one finite purely inseparable realization in arbitrary requested
-witness universes. -/
-@[stacks 030R]
-theorem existsOfEssFiniteType [Algebra.EssFiniteType k K] :
-    ∃ (k' : Type (max u w)) (_ : Field k') (_ : Algebra k k')
-      (K' : Type (max v (max u w))) (_ : Field K') (_ : Algebra k K') (_ : Algebra K K')
-      (_ : Algebra k' K') (_ : IsScalarTower k K K') (_ : IsScalarTower k k' K'),
-        Realization (k := k) (K := K) (k' := k') (K' := K') := sorry
 
 end Realization
 

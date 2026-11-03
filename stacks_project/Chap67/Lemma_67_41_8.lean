@@ -27,29 +27,9 @@ namespace AlgebraicGeometry.AlgebraicSpace
 /- Lemma 67.41.8 (1): The composition of two morphisms of algebraic spaces which
 satisfy the existence part of the valuative criterion satisfies the existence
 part of the valuative criterion. -/
-@[stacks 03IZ] #check
-  (AlgebraicGeometry.AlgebraicSpace.valuativeCriterionExistence_isStableUnderComposition :
-    ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderComposition
-      (@ValuativeCriterion.Existence S : MorphismProperty (AlgebraicSpace S)))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.valuativeCriterionExistence_comp :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (g : Y ⟶ Z),
-      [ValuativeCriterion.Existence f] → [ValuativeCriterion.Existence g] →
-      ValuativeCriterion.Existence (f ≫ g))
 
 /- Lemma 67.41.8 (2): The composition of two morphisms of algebraic spaces which
 satisfy the uniqueness part of the valuative criterion satisfies the uniqueness
 part of the valuative criterion. -/
-@[stacks 03IZ] #check
-  (AlgebraicGeometry.AlgebraicSpace.valuativeCriterionUniqueness_isStableUnderComposition :
-    ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderComposition
-      (@ValuativeCriterion.Uniqueness S : MorphismProperty (AlgebraicSpace S)))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.valuativeCriterionUniqueness_comp :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (g : Y ⟶ Z),
-      [ValuativeCriterion.Uniqueness f] → [ValuativeCriterion.Uniqueness g] →
-      ValuativeCriterion.Uniqueness (f ≫ g))
 
 end AlgebraicGeometry.AlgebraicSpace

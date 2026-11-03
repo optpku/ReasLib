@@ -40,7 +40,6 @@ Lean as a left module over `Aᵐᵒᵖ`; the canonical owner notion of simplicit
 
 /- Companion recall: Chapter 10 already provides the source-facing reformulation of module
 simplicity, and here it is reused for right `A`-modules by viewing them as left `Aᵐᵒᵖ`-modules. -/
-recall isSimpleModule_iff_nontrivial_and_submodule_eq_bot_or_eq_top
 
 end
 

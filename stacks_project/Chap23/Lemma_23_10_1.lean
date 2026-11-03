@@ -25,15 +25,8 @@ variable (f : A →+* B) [IsLocalHom f]
 variable (hfinite : f.EssFiniteType) (hflat : f.Flat)
 variable (hdiag : f.DiagonalHasFiniteTorDimension)
 
-@[stacks 0FCW]
-#check (RingHom.EssSmooth.of_diagonal_hasFiniteTorDimension f hfinite hflat hdiag :
-  f.EssSmooth)
-
 end
 
 #check @RingHom.DiagonalHasFiniteTorDimension
 #check @RingHom.DiagonalIsPerfect
-#check @RingHom.DiagonalIsPerfect.iff_hasFiniteTorDimension
-#check @RingHom.EssSmooth.of_diagonal_isPerfect
-#check @Algebra.EssSmooth.of_diagonal_isPerfect
-#check @Algebra.EssSmooth.of_diagonal_hasFiniteTorDimension
+

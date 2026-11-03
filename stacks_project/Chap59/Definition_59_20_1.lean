@@ -29,17 +29,5 @@ condition in the referenced fppf definition and canonical precoverage. -/
     (X : ι → Scheme.{u}) → (f : ∀ i, X i ⟶ T) → Prop)
 
 /- The pointwise characterization of a standard `τ`-covering family. -/
-#check (AlgebraicGeometry.Scheme.standardCovering_iff :
-  ∀ {T : Scheme.{u}} (τ : StandardTopology) {ι : Type v}
-    (X : ι → Scheme.{u}) (f : ∀ i, X i ⟶ T),
-    StandardCovering τ X f ↔
-      (∀ x : T, ∃ i, x ∈ Set.range (f i)) ∧
-        ∀ i,
-          match τ with
-          | .zariski => IsOpenImmersion (f i)
-          | .etale => Etale (f i)
-          | .smooth => Smooth (f i)
-          | .syntomic => Syntomic (f i)
-          | .fppf => Flat (f i) ∧ Scheme.Hom.FinitePresentation (f i))
 
 end AlgebraicGeometry.Scheme

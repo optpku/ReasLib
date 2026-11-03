@@ -29,13 +29,4 @@ namespace AlgebraicGeometry.Blowup
 
 variable {X : Scheme.{u}} {I : X.IdealSheafData}
 
-/-- The pullback of an effective Cartier divisor along a blowup morphism is defined. -/
-theorem pullbackDefined (π : Blowup X I) (D : X.IdealSheafData)
-    [IsEffectiveCartierDivisor D.subschemeι] :
-    Scheme.IdealSheafData.pullbackDefined D π.hom := sorry
-
-/-- A blowup morphism pulls regular meromorphic denominators back to regular denominators. -/
-theorem pullbacksRegularMeromorphicFunctionsDefined (π : Blowup X I) :
-    LocallyRingedSpace.Hom.pullbacksRegularMeromorphicFunctionsDefined π.hom.toLRSHom := sorry
-
 end AlgebraicGeometry.Blowup

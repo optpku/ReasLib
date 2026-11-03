@@ -23,9 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.QuasiProjective
 
-/-- A quasi-compact morphism is quasi-projective when its composite with another morphism is
-quasi-projective. -/
-theorem of_comp {X Y S : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ S} [QuasiCompact f]
-    (hfg : QuasiProjective (f ≫ g)) : QuasiProjective f := sorry
-
 end AlgebraicGeometry.QuasiProjective

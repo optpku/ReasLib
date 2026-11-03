@@ -23,8 +23,4 @@ coefficient-category owner is exposed through the method-style API `hK.tensor hL
 
 variable (X : RingedSpace.{u})
 
-@[stacks 079R "K-flat complexes of modules are closed under tensor products"]
-#check
-  CochainComplex.IsKFlat.tensor (C := Modules X)
-
 end AlgebraicGeometry.RingedSpace

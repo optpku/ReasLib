@@ -23,37 +23,4 @@ open CategoryTheory.GrothendieckTopology
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.epsilonPushforward :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    Sheaf ((fppfTopology S).over X) AddCommGrpCat.{u + 1} ⥤
-      Sheaf (overEtaleTopology X) AddCommGrpCat.{u + 1})
-
-#check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.epsilonPushforward_eq :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    epsilonPushforward X = comparisonTopologyPushforwardAb etale_le_fppf X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.aInverse_unit :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-    (F : Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1}),
-    (etalePiInverseImage X).obj F ⟶
-      (epsilonPushforward X).obj ((aInverseAb X).obj F))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.aInverse_unit_eq :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-    (F : Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1}),
-    aInverse_unit X F =
-      (comparisonTopologyAdjunction AddCommGrpCat.{u + 1} etale_le_fppf X).unit.app
-        ((etalePiInverseImage X).obj F))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.aInverse_unit_isIso :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (F : Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1}),
-    IsIso (aInverse_unit X F))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.epsilonPushforward_hasRightDerivedFunctor :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    (epsilonPushforward X).toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso
-        (Sheaf ((fppfTopology S).over X) AddCommGrpCat.{u + 1})))
-
 end

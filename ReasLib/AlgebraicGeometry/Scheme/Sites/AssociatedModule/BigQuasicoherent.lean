@@ -32,42 +32,4 @@ universe u v w
 
 namespace AlgebraicGeometry.Scheme.AssociatedModule.BigQuasicoherent
 
-/-- Quasicoherent modules on a big standard site are closed under colimits of
-every universe-compatible shape. -/
-@[instance]
-theorem closedUnderColimitsOfShape (S : Scheme.{u}) (τ : StandardTopology)
-    (J : Type v) [Category.{w} J] :
-    IsClosedUnderColimitsOfShape
-      (SheafOfModules.isQuasicoherent (bigStructureSheaf τ S)) J := sorry
-
-/-- A coproduct of quasicoherent modules on a big standard site is
-quasicoherent. -/
-@[instance]
-theorem coproduct (S : Scheme.{u}) (τ : StandardTopology) {ι : Type v}
-    (F : ι → SheafOfModules (bigStructureSheaf τ S))
-    [HasCoproduct F] [∀ i, (F i).IsQuasicoherent] :
-    (∐ F).IsQuasicoherent := sorry
-
-/-- Quasicoherent modules on a big standard site are closed under
-cokernels. -/
-@[instance]
-theorem closedUnderCokernels (S : Scheme.{u}) (τ : StandardTopology) :
-    (SheafOfModules.isQuasicoherent
-      (bigStructureSheaf τ S)).IsClosedUnderCokernels := sorry
-
-/-- Quasicoherent modules on a big standard site are closed under
-extensions. -/
-@[instance]
-theorem closedUnderExtensions (S : Scheme.{u}) (τ : StandardTopology) :
-    (SheafOfModules.isQuasicoherent
-      (bigStructureSheaf τ S)).IsClosedUnderExtensions := sorry
-
-/-- Internal Hom from a finite locally free module to a quasicoherent module
-on a big standard site is quasicoherent. -/
-@[instance]
-theorem internalHom (S : Scheme.{u}) (τ : StandardTopology)
-    (F G : RingedSite.ModuleCat.{u + 1} (bigCommRingedSite τ S))
-    [F.IsFiniteLocallyFree] [G.IsQuasicoherent] :
-    ((ihom F).obj G).IsQuasicoherent := sorry
-
 end AlgebraicGeometry.Scheme.AssociatedModule.BigQuasicoherent

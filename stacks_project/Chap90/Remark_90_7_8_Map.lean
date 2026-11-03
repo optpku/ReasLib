@@ -23,11 +23,8 @@ universe u v
 
 variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
-variable {X Y : BasedCategory.{v, v} (ArtinianLocalAlgCat Λ k)}
 
 /- A based functor acts on formal objects by preserving bases and mapping every stage. -/
-#check (FormalObject.map : (φ : X ⥤ᵇ Y) → FormalObject X.p ⥤ FormalObject Y.p)
 
 /- A vertical transformation acts on formal objects through its stage components. -/
-#check (FormalObject.map₂ : {φ ψ : X ⥤ᵇ Y} → (t : φ ⟶ ψ) →
-  FormalObject.map φ ⟶ FormalObject.map ψ)
+

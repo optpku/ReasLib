@@ -37,18 +37,4 @@ variable [HasInjectiveResolutions (Sheaf JC AddCommGrpCat.{v})]
 variable [HasColimitsOfShape I (Sheaf JC AddCommGrpCat.{v})]
 variable [HasColimitsOfShape I (Sheaf JD AddCommGrpCat.{v})]
 
-/-- Lemma 21.16.4 (0H7B): if every object of the target site has a covering on
-which the canonical cohomology-presheaf colimit comparison is invertible, then the canonical
-colimit comparison for the degree-`p` higher direct image is invertible. -/
-@[stacks 0H7B]
-theorem colimitComparison_isIso_of_cover
-    (F : I ⥤ Sheaf JC AddCommGrpCat.{v}) (p : ℕ)
-    (hcover : ∀ V : D,
-      ∃ S : JD.Cover V,
-        ∀ A : S.Arrow,
-          IsIso ((colimit.post F (cohomologyPresheafFunctor JC p)).app
-            (op (u.obj A.Y)))) :
-    IsIso (colimit.post F
-      (@higherDirectImageFunctor C _ D _ JC JD u _ _ _ _ p)) := sorry
-
 end CategoryTheory.Sheaf.HigherDirectImage

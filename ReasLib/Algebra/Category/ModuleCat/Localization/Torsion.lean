@@ -34,16 +34,6 @@ variable {R : Type u} [CommRing R] [Small.{v} R]
 abbrev isTorsion' (S : Submonoid R) : ObjectProperty (ModuleCat.{v} R) :=
   (localizedModuleFunctor.{v} S).kernel
 
-/-- A bundled module is `S`-torsion iff it is `S`-torsion in the module-theoretic sense. -/
-theorem isTorsion'_iff (S : Submonoid R) (M : ModuleCat.{v} R) :
-    isTorsion' S M ↔ Module.IsTorsion' M S :=
-  sorry
-
-/-- A bundled module is `S`-torsion iff every element is annihilated by some element of `S`. -/
-theorem isTorsion'_iff_exists_smul_eq_zero (S : Submonoid R) (M : ModuleCat.{v} R) :
-    isTorsion' S M ↔ ∀ m : M, ∃ s : S, (s : R) • m = 0 :=
-  sorry
-
 /-- The `S`-torsion modules form a Serre class, as the kernel of exact localization. -/
 instance instIsSerreClassIsTorsion' (S : Submonoid R) :
     (isTorsion' S).IsSerreClass :=

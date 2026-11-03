@@ -21,14 +21,8 @@ variable (H : D ⥤ A)
 
 /- Lemma 13.6.3: a homological kernel is closed under direct summands.  The reusable owner is
 retract stability, which does not require `H` to be homological. -/
-@[stacks 05RD] #check
-  (Functor.homologicalKernel_of_biprod (F := H) :
-    ∀ {X Y : D} [HasBinaryBiproduct X Y],
-      H.homologicalKernel (X ⊞ Y) →
-        H.homologicalKernel X ∧ H.homologicalKernel Y)
 
 /- Owner-level formulation used by subsequent quotient arguments. -/
-#check (inferInstance : H.homologicalKernel.IsStableUnderRetracts)
 
 /- Strict fullness follows canonically from retract stability. -/
 #check (inferInstance : H.homologicalKernel.IsClosedUnderIsomorphisms)

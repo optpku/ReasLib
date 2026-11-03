@@ -28,10 +28,4 @@ def Refines (source : PreZeroHypercover.{w₁} U)
     (target : PreZeroHypercover.{w₂} U) : Prop :=
   Nonempty (Hom source target)
 
-/-- Refinement is equivalent to the existence of a family morphism over the identity
-of the common target. -/
-theorem refines_iff_nonempty_homOver_id (source : PreZeroHypercover.{w₁} U)
-    (target : PreZeroHypercover.{w₂} U) :
-    Refines source target ↔ Nonempty (HomOver (𝟙 U) source target) := sorry
-
 end CategoryTheory.PreZeroHypercover

@@ -17,5 +17,4 @@ universe u
 limit preserving if for every affine scheme T over S which is a directed inverse
 limit T = lim T_i of affine schemes T_i over S, the comparison
 colim 𝒳_{T_i} ⟶ 𝒳_T of fibre categories is an equivalence. -/
-@[stacks 07XL] #check (AlgebraicGeometry.Groupoids.LimitPreserving :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}, AlgebraicGeometry.GroupoidsOver S → Prop)
+

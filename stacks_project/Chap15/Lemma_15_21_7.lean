@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.21.7, Stacks `0H7R`: projectivity descends from a finite injective scalar extension
 over a Noetherian ring. -/
-@[stacks 0H7R "Lemma 15.21.7, projectivity descent along a finite injective map"]
-#check @Module.Projective.of_finite_injective_baseChange
+

@@ -147,40 +147,6 @@ noncomputable abbrev Comparison.tensorMap
 /- The source-facing calculation rules keep consumers from unfolding the
 generic raw-square owner merely to evaluate a comparison map. -/
 
-/-- The tensor map of a tensor-prime comparison evaluates a pure tensor by the
-two boundary maps. -/
-@[simp, stacks 0GIP "tensor-prime comparison map on pure tensors"]
-theorem Comparison.tensorMap_tmul
-    (comparison : Comparison
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh))
-    (b : Bsh) (c : Csh) :
-    (Comparison.tensorMap pA pB pC pD comparison)
-        ((Comparison.toRingHomSquare pA pB pC pD comparison).tmul b c) =
-      comparison.leftTarget b * comparison.rightTarget c := sorry
-
-/-- The tensor map of a tensor-prime comparison restricts to its left boundary
-map. -/
-@[stacks 0GIP "tensor-prime comparison left inclusion"]
-theorem Comparison.tensorMap_comp_includeLeft
-    (comparison : Comparison
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh)) :
-    (Comparison.tensorMap pA pB pC pD comparison).comp
-        (Comparison.toRingHomSquare pA pB pC pD comparison).includeLeft =
-      comparison.leftTarget := sorry
-
-/-- The tensor map of a tensor-prime comparison restricts to its right boundary
-map. -/
-@[stacks 0GIP "tensor-prime comparison right inclusion"]
-theorem Comparison.tensorMap_comp_includeRight
-    (comparison : Comparison
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh)) :
-    (Comparison.tensorMap pA pB pC pD comparison).comp
-        (Comparison.toRingHomSquare pA pB pC pD comparison).includeRight =
-      comparison.rightTarget := sorry
-
 /-- The source-facing ring equivalence obtained from a bijective tensor map
 of a tensor-prime comparison. -/
 @[stacks 0GIP "tensor equivalence of a tensor-prime comparison"]
@@ -253,77 +219,6 @@ def ResidueSquare.IsRealizedBy
     comparison.residueSourceRight = square.sourceRight ∧
       comparison.residueLeftTarget = square.leftTarget ∧
         comparison.residueRightTarget = square.rightTarget
-
-/-- Extract the residue-field boundary data induced by a local tensor-prime
-comparison.  Its map fields are the comparison's prescribed residue maps;
-compatibility is supplied through the private scalar-aware bridge. -/
-@[stacks 0GIP "residue square of a tensor-prime comparison"]
-noncomputable def Comparison.toResidueSquare
-    (comparison : Comparison
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh)) :
-    ResidueSquare
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh) :=
-  { sourceLeft := comparison.residueSourceLeft
-    sourceRight := comparison.residueSourceRight
-    leftTarget := comparison.residueLeftTarget
-    rightTarget := comparison.residueRightTarget
-    sourceLeft_comm := sorry
-    sourceRight_comm := sorry
-    leftTarget_comm := sorry
-    rightTarget_comm := sorry
-    comm := sorry }
-
-/-- The source-left map of `Comparison.toResidueSquare` is the comparison's
-prescribed source-left residue-field map. -/
-@[simp, stacks 0GIP "source-left projection of a comparison residue square"]
-theorem Comparison.toResidueSquare_sourceLeft
-    (comparison : Comparison
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh)) :
-    (Comparison.toResidueSquare pA pB pC pD comparison).sourceLeft =
-      comparison.residueSourceLeft := sorry
-
-/-- The source-right map of `Comparison.toResidueSquare` is the comparison's
-prescribed source-right residue-field map. -/
-@[simp, stacks 0GIP "source-right projection of a comparison residue square"]
-theorem Comparison.toResidueSquare_sourceRight
-    (comparison : Comparison
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh)) :
-    (Comparison.toResidueSquare pA pB pC pD comparison).sourceRight =
-      comparison.residueSourceRight := sorry
-
-/-- The left-target map of `Comparison.toResidueSquare` is the comparison's
-prescribed left-target residue-field map. -/
-@[simp, stacks 0GIP "left-target projection of a comparison residue square"]
-theorem Comparison.toResidueSquare_leftTarget
-    (comparison : Comparison
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh)) :
-    (Comparison.toResidueSquare pA pB pC pD comparison).leftTarget =
-      comparison.residueLeftTarget := sorry
-
-/-- The right-target map of `Comparison.toResidueSquare` is the comparison's
-prescribed right-target residue-field map. -/
-@[simp, stacks 0GIP "right-target projection of a comparison residue square"]
-theorem Comparison.toResidueSquare_rightTarget
-    (comparison : Comparison
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh)) :
-    (Comparison.toResidueSquare pA pB pC pD comparison).rightTarget =
-      comparison.residueRightTarget := sorry
-
-/-- A comparison realizes the residue square extracted from its own four
-prescribed boundary maps. -/
-@[stacks 0GIP "self-realization of a tensor-prime residue square"]
-theorem ResidueSquare.isRealizedBy_toResidueSquare
-    (comparison : Comparison
-      (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-      (Ash := Ash) (Bsh := Bsh) (Csh := Csh) (Dsh := Dsh)) :
-    ResidueSquare.IsRealizedBy pA pB pC pD
-      (Comparison.toResidueSquare pA pB pC pD comparison) comparison := sorry
 
 end ResidueSquare
 

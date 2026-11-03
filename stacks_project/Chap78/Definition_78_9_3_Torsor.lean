@@ -52,36 +52,4 @@ variable {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupAlgebraicSpace B)
         ∃ U : B.Cover (AlgebraicSpace.fpqcPrecoverage S),
           ∀ i : U.I₀, Nonempty ((Over.mk (U.f i) : Over B) ⟶ X.X))
 
-#check (isStandardTorsor_iff G X :
-  ∀ (τ : StandardTopology),
-    IsStandardTorsor G X τ ↔
-      Mod.IsPseudoTorsor X ∧
-        ∃ U : B.Cover (AlgebraicSpace.standardPrecoverage S τ),
-          ∀ i : U.I₀, Nonempty ((Over.mk (U.f i) : Over B) ⟶ X.X))
-
-#check (isQuasiIsotrivial_iff G X :
-  IsQuasiIsotrivial G X ↔
-      Mod.IsPseudoTorsor X ∧
-        ∃ U : B.Cover (AlgebraicSpace.standardPrecoverage S .etale),
-          ∀ i : U.I₀, Nonempty ((Over.mk (U.f i) : Over B) ⟶ X.X))
-
-#check (isLocallyTrivial_iff G X :
-  IsLocallyTrivial G X ↔
-      Mod.IsPseudoTorsor X ∧
-        ∃ U : B.Cover (AlgebraicSpace.standardPrecoverage S .zariski),
-          ∀ i : U.I₀, Nonempty ((Over.mk (U.f i) : Over B) ⟶ X.X))
-
-#check (IsStandardTorsor.isTorsor G X :
-  ∀ {τ : StandardTopology}
-    (hX : IsStandardTorsor G X τ),
-    IsTorsor G X)
-
-#check (IsQuasiIsotrivial.isTorsor G X :
-  ∀ (hX : IsQuasiIsotrivial G X),
-    IsTorsor G X)
-
-#check (IsLocallyTrivial.isTorsor G X :
-  ∀ (hX : IsLocallyTrivial G X),
-    IsTorsor G X)
-
 end AlgebraicGeometry.GroupAlgebraicSpace

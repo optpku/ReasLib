@@ -37,22 +37,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
 
-variable [IsLocallyNoetherian X] [IsIntegral X]
-
-/-- The principal Weil divisor of a rational unit. -/
-abbrev WeilDivisor.ofRationalUnit (f : (RationalFunction X)ˣ) : WeilDivisor X :=
-  principalWeilDivisor X f
-
-#check (AlgebraicGeometry.AlgebraicSpace.principalWeilDivisor_coeff :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsLocallyNoetherian X] [IsIntegral X]
-    (f : (RationalFunction X)ˣ) (Z : PrimeDivisor X),
-    (principalWeilDivisor X f).coeff Z = Z.ord f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.meromorphicSectionQuotient_spec :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsLocallyNoetherian X] [IsIntegral X] {L : X.Modules} [isInvertibleObject L]
-    (s t : meromorphicSections X L) (hs : IsRegularMeromorphicSection X L s)
-    (ht : IsRegularMeromorphicSection X L t),
-    IsMeromorphicSectionQuotient s t (meromorphicSectionQuotient s t hs ht))
+variable [IsLocallyNoetherian X] 
 
 end AlgebraicGeometry.AlgebraicSpace

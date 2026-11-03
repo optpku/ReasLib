@@ -29,7 +29,4 @@ open AlgebraicGeometry.AlgebraicSpace.RelativeProj SheafOfModules.RingedSite
 universe u
 
 /- Lemma 71.11.11: twist presentation. -/
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeProj.Twist :
-    {S : Scheme.{u}} → {X : AlgebraicSpace S} →
-    (𝒜 : GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X)) →
-    DegreePieces 𝒜 → Type (u + 2))
+

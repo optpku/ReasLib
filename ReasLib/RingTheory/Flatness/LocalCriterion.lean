@@ -40,15 +40,6 @@ variable [Module.Finite S M]
 
 include S
 
-/-- Stacks 00ML: a proper quotient with flat induced module and injective ideal tensor
-multiplication detects flatness of a finite module over a local homomorphism. -/
-@[stacks 00ML "variant local flatness criterion"]
-theorem of_quotient_flat_of_ideal_tensorMul_injective
-    (I : Ideal R) (hI : I ≠ ⊤)
-    (hμ : Function.Injective (I.tensorMul M))
-    (hflat : Module.Flat (R ⧸ I) (M ⧸ (I • (⊤ : Submodule R M)))) :
-    Module.Flat R M := sorry
-
 omit S
 
 end Module.Flat

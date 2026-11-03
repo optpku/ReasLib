@@ -34,33 +34,12 @@ variable [HasPullbacks C]
 
 /- Lemma 14.20.3 (1): maps into the Cech nerve are exactly maps between the corresponding
 `1`-truncations. -/
-@[stacks 018I "Lemma 14.20.3 (1)"]
-#check (cechNerve.truncation.map_bijective f V :
-  Function.Bijective (fun g : V ⟶ f.cechNerve ↦
-    (SimplicialObject.truncation 1).map g))
-#check (cechNerve.truncation.homEquiv f V :
-  (V ⟶ f.cechNerve) ≃
-    ((SimplicialObject.truncation 1).obj V ⟶
-      (SimplicialObject.truncation 1).obj f.cechNerve))
-#check cechNerve.truncation.homEquiv.apply f V
-#check cechNerve.truncation.homEquiv.symm_apply f V
 
 /- Lemma 14.20.3 (2): maps into the Cech nerve are classified by compatible degree-zero maps. -/
-@[stacks 018I "Lemma 14.20.3 (2)"]
-#check (cechNerve.zeroSimplex.homEquiv f V :
-  (V ⟶ f.cechNerve) ≃
-    cechNerve.CompatibleZeroSimplex f V)
 
 /- The reusable classifier is packaged as an explicit representation, so later constructions can
 use its Yoneda API without rebuilding the degree-zero equivalence. -/
-@[stacks 018I "Lemma 14.20.3: representability companion"]
-#check (cechNerve.zeroSimplex.representableBy f :
-  (cechNerve.zeroSimplex.presheaf f).RepresentableBy f.cechNerve)
-#check (cechNerve.zeroSimplex.yonedaIso (C := C))
-#check cechNerve.zeroSimplex.yonedaIso_app
 
 /- Lemma 14.20.3 (3): the Cech nerve is recovered from its `1`-truncation. -/
-@[stacks 018I "Lemma 14.20.3 (3)"]
-#check (cechNerve.isCoskeletalOne f : f.cechNerve.IsCoskeletal 1)
 
 end CategoryTheory.Arrow

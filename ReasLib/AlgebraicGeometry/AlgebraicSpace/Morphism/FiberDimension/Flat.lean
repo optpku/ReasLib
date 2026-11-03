@@ -28,11 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The target-indexed fibre-dimension function of a flat morphism of finite
-presentation of algebraic spaces over a scheme is lower semicontinuous. -/
-theorem lowerSemicontinuous_fiberDimension {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Flat f] [FinitePresentation f] :
-    LowerSemicontinuous (fiberDimension f) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

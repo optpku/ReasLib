@@ -41,22 +41,6 @@ variable [Module.Finite S M]
 
 include S
 
-/-- Stacks 00MK: a finite module over a local homomorphism is flat over the source ring when
-its first `Tor` with the source residue field vanishes. -/
-@[stacks 00MK "local flatness criterion"]
-theorem of_isZero_tor_one_residueField
-    (hTor : IsZero (Tor₁[R](ResidueField R, M))) :
-    Module.Flat R M := sorry
-
-/-- Stacks 00ML: a proper quotient with flat induced module and vanishing first `Tor` detects
-flatness of a finite module over a local homomorphism. -/
-@[stacks 00ML "variant local flatness criterion"]
-theorem of_quotient_flat_of_isZero_tor_one
-    (I : Ideal R) (hI : I ≠ ⊤)
-    (hTor : IsZero (Tor₁[R](M, R ⧸ I)))
-    (hflat : Module.Flat (R ⧸ I) (M ⧸ (I • (⊤ : Submodule R M)))) :
-    Module.Flat R M := sorry
-
 omit S
 
 end Module.Flat

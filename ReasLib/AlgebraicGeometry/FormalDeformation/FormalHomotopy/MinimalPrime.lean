@@ -20,11 +20,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace CompleteLocalAlgCat
 
-/-- Formally homotopic morphisms of complete local algebras extend each minimal
-prime ideal of the source to the same ideal of the target. -/
-theorem FormallyHomotopic.map_minimalPrime {R S : CompleteLocalAlgCat Λ k}
-    {f₁ f₂ : R ⟶ S} (h : FormallyHomotopic f₁ f₂) {p : Ideal R.carrier}
-    (hp : IsMinimalPrime p) :
-    p.map f₁.hom = p.map f₂.hom := sorry
-
 end CompleteLocalAlgCat

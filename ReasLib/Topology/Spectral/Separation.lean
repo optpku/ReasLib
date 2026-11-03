@@ -26,10 +26,4 @@ variable {X : Type u} [TopologicalSpace X] [SpectralSpace X]
 
 namespace SpectralSpace
 
-/-- Lemma 5.23.7: two points of a spectral space have a common specialization
-or have disjoint open neighborhoods. -/
-@[stacks 0904]
-theorem exists_commonSpecialization_or_separatedNhds (x y : X) :
-    (∃ z : X, z ⤳ x ∧ z ⤳ y) ∨ SeparatedNhds ({x} : Set X) ({y} : Set X) := sorry
-
 end SpectralSpace

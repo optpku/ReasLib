@@ -43,18 +43,6 @@ abbrev comparisonNatTrans {p q : ℤ} (hpq : p ≤ q) :
 theorem comparisonNatTrans_app {p q : ℤ} (hpq : p ≤ q) (K : FilteredComplex A) :
     (comparisonNatTrans hpq).app K = K.stageComparison hpq := rfl
 
-/-- The cochain-complex stage comparison associated to reflexivity is the identity natural
-transformation. -/
-@[simp]
-theorem comparisonNatTrans_refl (p : ℤ) :
-    comparisonNatTrans (A := A) (le_refl p) = 𝟙 (functor p) := sorry
-
-/-- Successive cochain-complex stage comparisons compose to the direct comparison. -/
-@[simp]
-theorem comparisonNatTrans_comp {p q r : ℤ} (hpq : p ≤ q) (hqr : q ≤ r) :
-    comparisonNatTrans (A := A) hqr ≫ comparisonNatTrans hpq =
-      comparisonNatTrans (hpq.trans hqr) := sorry
-
 /-- The natural inclusion of the `p`-th filtration-stage complex into the underlying cochain
 complex. -/
 abbrev inclusionNatTrans (p : ℤ) :
@@ -66,11 +54,5 @@ abbrev inclusionNatTrans (p : ℤ) :
 @[simp]
 theorem inclusionNatTrans_app (p : ℤ) (K : FilteredComplex A) :
     (inclusionNatTrans p).app K = K.stageInclusion p := rfl
-
-/-- Comparing stages and then including into the underlying cochain complex gives the inclusion
-from the later stage. -/
-@[simp]
-theorem comparisonNatTrans_comp_inclusionNatTrans {p q : ℤ} (hpq : p ≤ q) :
-    comparisonNatTrans (A := A) hpq ≫ inclusionNatTrans p = inclusionNatTrans q := sorry
 
 end CategoryTheory.FilteredComplex.Stage

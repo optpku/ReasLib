@@ -28,13 +28,4 @@ namespace AlgebraicGeometry.RingedSpace.CochainComplex
 
 variable {X : RingedSpace.{u}}
 
-/-- The open-cover definition agrees with cover-wise local strict perfectness on the canonical
-opens ringed site. -/
-@[stacks 0FP9 "opens-ringed-site comparison"]
-theorem isLocallyStrictlyPerfect_iff_opensRingedSite
-    (E : _root_.CochainComplex (Modules X) ℤ) :
-    IsLocallyStrictlyPerfect E ↔
-      _root_.RingedSite.CochainComplex.IsLocallyStrictlyPerfect
-        (X := opensRingedSite X) E := sorry
-
 end AlgebraicGeometry.RingedSpace.CochainComplex

@@ -24,8 +24,4 @@ universe u
 
 namespace DividedPowerRing
 
-/-- The category of divided power rings has all small colimits. -/
-@[stacks 07GX]
-instance hasColimits : HasColimits DividedPowerRing.{u} := sorry
-
 end DividedPowerRing

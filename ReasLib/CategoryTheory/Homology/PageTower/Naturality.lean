@@ -34,29 +34,9 @@ variable {P Q R : HomologyPageTower C}
 
 namespace PageCycle
 
-/-- Restricting the identity tower morphism to page cycles gives the identity. -/
-@[simp, stacks 011O "identity on page-cycle maps"]
-theorem map_id (P : HomologyPageTower C) (r : ℕ+) :
-    map (𝟙 P) r = 𝟙 (P.pageCycle r : C) := sorry
-
-/-- Page-cycle restriction preserves composition of tower morphisms. -/
-@[simp, stacks 011O "composition of page-cycle maps"]
-theorem map_comp (f : P ⟶ Q) (g : Q ⟶ R) (r : ℕ+) :
-    map (f ≫ g) r = map f r ≫ map g r := sorry
-
 end PageCycle
 
 namespace PageBoundary
-
-/-- Restricting the identity tower morphism to page boundaries gives the identity. -/
-@[simp, stacks 011O "identity on page-boundary maps"]
-theorem map_id (P : HomologyPageTower C) (r : ℕ+) :
-    map (𝟙 P) r = 𝟙 (P.pageBoundary r : C) := sorry
-
-/-- Page-boundary restriction preserves composition of tower morphisms. -/
-@[simp, stacks 011O "composition of page-boundary maps"]
-theorem map_comp (f : P ⟶ Q) (g : Q ⟶ R) (r : ℕ+) :
-    map (f ≫ g) r = map f r ≫ map g r := sorry
 
 end PageBoundary
 

@@ -27,16 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- A surjective, flat, locally finitely presented morphism of algebraic stacks
-admits an fppf covering of every scheme over which a target object is defined,
-together with source objects whose images are isomorphic to the restrictions
-of that target object. -/
-@[stacks 06QA]
-theorem exists_fppfCovering_iso {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [Surjective f] [Flat f] [LocallyOfFinitePresentation f]
-    {U : Over S} (y : GroupoidsOver.slice U ⟶ Y) :
-    Groupoids.Hom.existsCoveringLift StandardTopology.fppf f y :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

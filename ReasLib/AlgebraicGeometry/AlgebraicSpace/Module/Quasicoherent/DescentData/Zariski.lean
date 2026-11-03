@@ -28,23 +28,9 @@ variable {I : Type v} {S : Scheme.{u}} {X : AlgebraicSpace S}
 
 namespace DescentData
 
-/-- Every quasi-coherent descent datum along a Zariski covering family of
-algebraic spaces is effective. -/
-theorem isEffective_of_zariskiCovering (Xᵢ : I → AlgebraicSpace S)
-    (f : ∀ i, Xᵢ i ⟶ X)
-    (h𝒰 : Presieve.ofArrows Xᵢ f ∈ zariskiPrecoverage S X)
-    (D : DescentData Xᵢ f) : D.IsEffective := sorry
-
 end DescentData
 
 namespace canonicalFunctor
-
-/-- The canonical functor from quasi-coherent modules to descent data along a
-Zariski covering family of algebraic spaces is fully faithful. -/
-theorem fullyFaithful_of_zariskiCovering (Xᵢ : I → AlgebraicSpace S)
-    (f : ∀ i, Xᵢ i ⟶ X)
-    (h𝒰 : Presieve.ofArrows Xᵢ f ∈ zariskiPrecoverage S X) :
-    Nonempty (canonicalFunctor Xᵢ f).FullyFaithful := sorry
 
 end canonicalFunctor
 

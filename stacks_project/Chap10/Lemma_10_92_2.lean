@@ -18,8 +18,3 @@ approximation API.
 @stack 05D2
 -/
 
-@[stacks 05D2]
-#check Module.MittagLeffler.exists_finitePresentation_factorization
-
-@[stacks 05D2 "directed-system factorization"]
-#check Module.IsMittagLefflerDirectedSystem.exists_factorization

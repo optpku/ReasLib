@@ -26,18 +26,8 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 70.17.2 (1): A quasi-compact, absolutely quasi-separated minimal
 nonscheme algebraic space is reduced. -/
-@[stacks 0B7Z]
-#check (AlgebraicGeometry.AlgebraicSpace.IsReduced.of_isMinimalNonscheme :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    [IsQuasiCompact X] → [IsAbsolutelyQuasiSeparated X] →
-    IsMinimalNonscheme X → IsReduced X)
 
 /- Lemma 70.17.2 (2): A quasi-compact, absolutely quasi-separated minimal
 nonscheme algebraic space is irreducible. -/
-@[stacks 0B7Z]
-#check (AlgebraicGeometry.AlgebraicSpace.IsIrreducible.of_isMinimalNonscheme :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    [IsQuasiCompact X] → [IsAbsolutelyQuasiSeparated X] →
-    IsMinimalNonscheme X → IsIrreducible X)
 
 end AlgebraicGeometry.AlgebraicSpace

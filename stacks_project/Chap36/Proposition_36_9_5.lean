@@ -26,11 +26,6 @@ namespace Koszul
 `U = Scheme.PrincipalOpenCech.openSubset f`, and every
 `E : Scheme.DerivedQCoh X`, the canonical map from the colimit of `Hom(Iₑ, E)`
 to `H⁰(U, E)` is an isomorphism. -/
-@[stacks 08DD] #check
-  (AlgebraicGeometry.RingedSpace.ModuleDerived.Koszul.homColimitToOpenH0_isIso :
-    ∀ {A : Type u} [CommRing A] {r : ℕ} (f : Fin r → A)
-      (E : Scheme.DerivedQCoh (Spec (CommRingCat.of A))),
-      IsIso (homColimitToOpenH0 f E.obj))
 
 end Koszul
 end ModuleDerived

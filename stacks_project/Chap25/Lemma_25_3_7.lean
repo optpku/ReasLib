@@ -31,10 +31,5 @@ variable [HasPullbacks C] (X : C)
 
 /- Lemma 25.3.7: all hypercoverings of a fixed object form a type in an explicit
 successor-universe bound. -/
-@[stacks 01G7] #check
-  (inferInstance :
-    Small.{max (u + 1) (v + 1) (w + 1)} (Hypercovering.{w} J X))
-
-#check @Hypercovering.equivSubtype
 
 end CategoryTheory

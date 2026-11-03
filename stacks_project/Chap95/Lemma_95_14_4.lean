@@ -21,9 +21,4 @@ variable {S : Scheme.{u}} {ℬ : Sheaf (Scheme.fppfTopology.over S) (Type u)}
 The relative torsor projection is a stack in groupoids with essentially small
 fibers, permitting the small replacement of Remark 8.4.9.
 -/
-@[stacks 04UM] #check (AlgebraicGeometry.SheafTorsorsOver.isStackWithSmallFibers :
-  ∀ (𝒢 : Grp (Over ℬ)),
-    IsStack.InGroupoids (Scheme.fppfTopology.over S)
-      (AlgebraicGeometry.SheafTorsorsOver.forget 𝒢) ∧
-    ∀ U : Over S, ObjectProperty.EssentiallySmall.{u}
-      (⊤ : ObjectProperty ((AlgebraicGeometry.SheafTorsorsOver.forget 𝒢).Fiber U)))
+

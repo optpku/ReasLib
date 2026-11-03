@@ -51,19 +51,6 @@ instance instAffine {S : Scheme.{u}} {X : AlgebraicSpace S}
     (Y : AffineMorphismOver X) : Affine Y.obj.hom :=
   Y.property
 
-/-- Base change preserves the property of having an affine structure morphism. -/
-theorem baseChange_mem {S : Scheme.{u}} {X X' : AlgebraicSpace S} (g : X' ⟶ X)
-    (Y : AffineMorphismOver X) :
-    affineMorphismOverProperty X' ((Over.pullback g).obj Y.obj) :=
-  Affine.pullback_snd Y.property g
-
-/-- The base-change functor between categories of algebraic spaces affine over a
-given algebraic space. -/
-abbrev baseChange {S : Scheme.{u}} {X X' : AlgebraicSpace S} (g : X' ⟶ X) :
-    AffineMorphismOver X ⥤ AffineMorphismOver X' :=
-  ObjectProperty.lift (affineMorphismOverProperty X')
-    (inclusion X ⋙ Over.pullback g) (fun Y ↦ baseChange_mem g Y)
-
 end AffineMorphismOver
 
 end AlgebraicGeometry.AlgebraicSpace

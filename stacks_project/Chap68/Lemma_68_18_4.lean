@@ -22,11 +22,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.Points
 legs `p : W ⟶ X`, `q : W ⟶ Z`, `f : X ⟶ Y`, and `g : Z ⟶ Y`, the pair-fibre
 `fibre p q x z` is finite if `f` is of finite type and `f` is quasi-finite at
 `x`, whenever `x` and `z` have the same image in `Points Y`. -/
-@[stacks 0AC6] #check
-  (AlgebraicGeometry.AlgebraicSpace.Points.fibre_finite_of_finiteType_quasiFiniteAt :
-    ∀ {S : Scheme.{u}} {W X Y Z : AlgebraicSpace S}
-      {p : W ⟶ X} {q : W ⟶ Z} {f : X ⟶ Y} {g : Z ⟶ Y},
-      IsPullback p q f g → [FiniteType f] → ∀ (x : Points X) (z : Points Z),
-      QuasiFiniteAt f x → map f x = map g z → (fibre p q x z).Finite)
 
 end AlgebraicGeometry.AlgebraicSpace.Points

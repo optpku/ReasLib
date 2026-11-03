@@ -53,41 +53,9 @@ class QuasiSeparated {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u} (f : X �
 
 namespace Separated
 
-/-- The identity morphism of presheaves over a scheme is separated. -/
-instance id {S : Scheme.{u}} {X : (Over S)ᵒᵖ ⥤ Type u} : Separated (𝟙 X) := sorry
-
-/-- An isomorphism of presheaves over a scheme is separated. -/
-instance of_isIso {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) [IsIso f] :
-    Separated f := sorry
-
-/-- A morphism of presheaves over a scheme is separated if and only if its relative
-pullback diagonal is a representable closed immersion. -/
-theorem spec {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) :
-    Separated f ↔
-      (over (@AlgebraicGeometry.IsClosedImmersion : MorphismProperty Scheme.{u})).presheaf
-        (pullback.diagonal f) := sorry
-
 end Separated
 
 namespace QuasiSeparated
-
-/-- The identity morphism of presheaves over a scheme is quasi-separated. -/
-instance id {S : Scheme.{u}} {X : (Over S)ᵒᵖ ⥤ Type u} : QuasiSeparated (𝟙 X) := sorry
-
-/-- An isomorphism of presheaves over a scheme is quasi-separated. -/
-instance of_isIso {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) [IsIso f] :
-    QuasiSeparated f := sorry
-
-/-- A separated morphism of presheaves over a scheme is quasi-separated. -/
-instance (priority := 900) of_separated {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    (f : X ⟶ Y) [Separated f] : QuasiSeparated f := sorry
-
-/-- A morphism of presheaves over a scheme is quasi-separated if and only if its relative
-pullback diagonal is a representable quasi-compact morphism. -/
-theorem spec {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) :
-    QuasiSeparated f ↔
-      (over (@AlgebraicGeometry.QuasiCompact : MorphismProperty Scheme.{u})).presheaf
-        (pullback.diagonal f) := sorry
 
 end QuasiSeparated
 

@@ -38,28 +38,6 @@ class IsDecent {S : Scheme.{u}} (X : AlgebraicSpace S) : Prop where
 
 namespace IsDecent
 
-/-- A decent algebraic space has, at every point, a quasi-compact monomorphism from
-the spectrum of a field representing that point. -/
-theorem spec {S : Scheme.{u}} (X : AlgebraicSpace S) [IsDecent X] :
-    ∀ x : Points X, ∃ p : FieldValuedPoint X,
-      QuasiCompact p.hom ∧ Mono p.hom ∧ Points.mk p = x := sorry
-
-/-- A choice of quasi-compact monomorphism `Spec(K) ⟶ X` at every point witnesses
-that the algebraic space is decent. -/
-theorem of {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (h : ∀ x : Points X, ∃ p : FieldValuedPoint X,
-      QuasiCompact p.hom ∧ Mono p.hom ∧ Points.mk p = x) :
-    IsDecent X := sorry
-
 end IsDecent
-
-/-- A scheme over `S`, viewed as an algebraic space, is decent. -/
-instance instIsDecent_ofOver {S : Scheme.{u}} (T : Over S) : IsDecent (ofOver T) :=
-  sorry
-
-/-- A quasi-separated algebraic space is decent. -/
-instance instIsDecent_of_isQuasiSeparated {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsQuasiSeparated X] : IsDecent X :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

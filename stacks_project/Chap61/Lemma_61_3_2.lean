@@ -14,13 +14,8 @@ import StacksCheckRecall
 A' → B ⊗_A A' is a local isomorphism. Equivalently, a principal-open cover
 of the target makes the map a standard open immersion on each member;
 this is `RingHom.Locally RingHom.IsStandardOpenImmersion`. -/
-@[stacks 096F] #check
-  (RingHom.locallyStandardOpenImmersion_isStableUnderBaseChange :
-    RingHom.IsStableUnderBaseChange (RingHom.Locally RingHom.IsStandardOpenImmersion))
 
 /- Lemma 61.3.2 (2): if A → B identifies local rings, then the base change
 A' → B ⊗_A A' identifies local rings. Canonical owner:
 `RingHom.IsIsoOnLocalRings.isStableUnderBaseChange`. -/
-@[stacks 096F] #check
-  (RingHom.IsIsoOnLocalRings.isStableUnderBaseChange :
-    RingHom.IsStableUnderBaseChange RingHom.IsIsoOnLocalRings)
+

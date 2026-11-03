@@ -41,13 +41,6 @@ abbrev differentialCokernelMap {K L : CochainComplex C ℤ} (f : K ⟶ L) (n : �
   cokernel.map (K.d (n - 1) n) (L.d (n - 1) n) (f.f (n - 1)) (f.f n)
     (f.comm (n - 1) n).symm
 
-/-- The quotient map into an incoming-differential cokernel commutes with the map induced by a
-cochain map. -/
-@[reassoc, stacks 0653 "naturality of incoming differential cokernels"]
-theorem π_differentialCokernelMap {K L : CochainComplex C ℤ} (f : K ⟶ L) (n : ℤ) :
-    cokernel.π (K.d (n - 1) n) ≫ differentialCokernelMap f n =
-      f.f n ≫ cokernel.π (L.d (n - 1) n) := sorry
-
 /-- A cochain map is monic on differential cokernels when the induced map is monic in every
 degree. -/
 @[stacks 0653 "monicity on incoming differential cokernels"]
@@ -55,13 +48,6 @@ def MonoOnDifferentialCokernels {K L : CochainComplex C ℤ} (f : K ⟶ L) : Pro
   ∀ n : ℤ, Mono (differentialCokernelMap f n)
 
 namespace MonoOnDifferentialCokernels
-
-/-- A cochain map which is monic on differential cokernels has a monic induced cokernel map in
-each specified degree. -/
-@[stacks 0653 "degreewise monicity on incoming differential cokernels"]
-theorem mono {K L : CochainComplex C ℤ} {f : K ⟶ L}
-    (hf : MonoOnDifferentialCokernels f) (n : ℤ) :
-    Mono (differentialCokernelMap f n) := sorry
 
 end MonoOnDifferentialCokernels
 

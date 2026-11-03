@@ -41,13 +41,4 @@ noncomputable def extensionByZeroCoproductMap
       ((Over.forget U).op.leftKanExtension F).obj (op V) :=
   Sigma.desc (extensionByZeroSummand U F V)
 
-/-- The coproduct morphism identifies the direct sum of the slice values indexed by arrows
-`V ⟶ U` with the value at `V` of the pointwise left Kan extension. -/
-@[instance]
-theorem extensionByZeroCoproductMap_isIso
-    (U : C) (F : (Over U)ᵒᵖ ⥤ AddCommGrpCat.{max u v w})
-    [((Over.forget U).op).HasPointwiseLeftKanExtension F]
-    (V : C) :
-    IsIso (extensionByZeroCoproductMap U F V) := sorry
-
 end CategoryTheory.Over.Forget.LeftKanExtension

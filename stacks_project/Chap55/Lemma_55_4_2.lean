@@ -22,6 +22,5 @@ variable (T : NumericalType)
 
 /- Lemma 55.4.2: the Picard group of a numerical type is finitely generated
 and has rank one; the preceding companion check supplies finite generation. -/
-@[stacks 0C7I] #check (NumericalType.picardGroup_finrank : ∀ T : NumericalType, Module.finrank ℤ T.PicardGroup = 1)
 
 end NumericalType

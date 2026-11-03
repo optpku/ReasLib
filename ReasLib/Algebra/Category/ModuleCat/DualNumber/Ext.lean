@@ -21,8 +21,4 @@ namespace DualNumber
 
 variable (k : Type u) [Field k]
 
-/-- The residue module over the dual numbers has nontrivial Ext with itself in every degree. -/
-theorem residueExt_nontrivial (i : ℕ) :
-    Nontrivial (Abelian.Ext (residueModule k) (residueModule k) i) := sorry
-
 end DualNumber

@@ -35,33 +35,13 @@ variable {𝒪' 𝒪 : Sheaf J CommRingCat.{max u v}}
 
 /- Restriction of scalars along a trivialization turns an 08MB mixed-scalar extension into
 an 𝒪-module extension of ℱ by 𝒦, after identifying the endpoints via σ ≫ π = 𝟙 𝒪. -/
-#check (SheafOfModules.RingedSite.FirstOrderThickening.ModuleExtension.restrictScalarsExtension :
-    ∀ (π : 𝒪' ⟶ 𝒪)
-    [hπ : IsFirstOrderThickening π] (σ : 𝒪 ⟶ 𝒪') (hσ : IsTrivialization σ π)
-    {F K : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪}
-    {c : moduleTensor (ideal π) F ⟶ K}
-    (E : ModuleExtension hπ.isSquareZero F K c),
-    CategoryTheory.Extension K F)
 
 /- The principal-homogeneous-space chart sending an 08MB isomorphism class to its 𝒪-module
 extension class along σ, with inverse the Baer translate of the trivial extension. -/
-#check (SheafOfModules.RingedSite.FirstOrderThickening.ModuleExtension.isoClassExtensionClassEquiv :
-    ∀ (π : 𝒪' ⟶ 𝒪)
-    [hπ : IsFirstOrderThickening π] (σ : 𝒪 ⟶ 𝒪') (hσ : IsTrivialization σ π)
-    {F K : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪}
-    (c : moduleTensor (ideal π) F ⟶ K),
-    IsoClass c ≃ ExtensionClass K F)
 
 variable [HasExt.{w} (ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪)]
 
 /- The Ext¹ class of an 08MB extension, as an 𝒪-module extension via the trivialization. -/
-#check (SheafOfModules.RingedSite.FirstOrderThickening.ModuleExtension.extClassOn :
-    ∀ (π : 𝒪' ⟶ 𝒪)
-    [hπ : IsFirstOrderThickening π] (σ : 𝒪 ⟶ 𝒪') (hσ : IsTrivialization σ π)
-    {F K : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪}
-    {c : moduleTensor (ideal π) F ⟶ K}
-    (E : ModuleExtension hπ.isSquareZero F K c),
-    Ext F K 1)
 
 end ModuleExtension
 end SheafOfModules.RingedSite.FirstOrderThickening

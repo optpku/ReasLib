@@ -50,12 +50,4 @@ theorem pointSumDivisor_eq (X : SchemeOverField k) [Curve X] {r : ℕ}
         vanishingIdeal ⟨({x i} : Set X.left), hx i⟩ :=
   rfl
 
-/-- The point-sum divisor of a tuple of closed points on a smooth curve over an
-algebraically closed field is an effective Cartier divisor. -/
-instance instIsEffectiveCartierDivisor_pointSumDivisor
-    [IsAlgClosed k] (X : SchemeOverField k) [Curve X] [Smooth X.hom]
-    {r : ℕ} (x : Fin r → X.left) (hx : ∀ i, x i ∈ closedPoints X.left) :
-    IsEffectiveCartierDivisor (pointSumDivisor X x hx).subschemeι :=
-  sorry
-
 end AlgebraicGeometry.Curve

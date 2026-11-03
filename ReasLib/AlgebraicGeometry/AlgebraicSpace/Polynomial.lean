@@ -73,26 +73,6 @@ def ofVector {U : Over (Spec R)} (toSpace : ofOver U ⟶ X) [Etale toSpace]
   toAffine := AffineSpace.homOfVector U.hom v
   w := AffineSpace.homOfVector_over U.hom v
 
-/-- The scheme of `ofVector toSpace ι v` is the domain of `toSpace`. -/
-theorem ofVector_U {U : Over (Spec R)} (toSpace : ofOver U ⟶ X) [Etale toSpace]
-    (ι : Type u) (v : ι → Γ(U.left, ⊤)) :
-    (ofVector toSpace ι v).U = U := sorry
-
-/-- The variable type of `ofVector toSpace ι v` is `ι`. -/
-theorem ofVector_vars {U : Over (Spec R)} (toSpace : ofOver U ⟶ X) [Etale toSpace]
-    (ι : Type u) (v : ι → Γ(U.left, ⊤)) :
-    (ofVector toSpace ι v).vars = ι := sorry
-
-/-- The affine-space morphism of `ofVector toSpace ι v` is `AffineSpace.homOfVector`. -/
-theorem ofVector_toAffine {U : Over (Spec R)} (toSpace : ofOver U ⟶ X) [Etale toSpace]
-    (ι : Type u) (v : ι → Γ(U.left, ⊤)) :
-    (ofVector toSpace ι v).toAffine = AffineSpace.homOfVector U.hom v := sorry
-
-/-- The morphism to `X` of `ofVector toSpace ι v` is `toSpace`. -/
-theorem ofVector_toSpace {U : Over (Spec R)} (toSpace : ofOver U ⟶ X) [Etale toSpace]
-    (ι : Type u) (v : ι → Γ(U.left, ⊤)) :
-    (ofVector toSpace ι v).toSpace = toSpace := sorry
-
 /-- The affine-space vertex of the object square. -/
 abbrev A (obj : Object R X) : Scheme.{u} := 𝔸(obj.vars; Spec R)
 
@@ -110,13 +90,6 @@ on `obj.vars`. -/
 def specIso (obj : Object R X) :
     𝔸(obj.vars; Spec R) ≅ Spec (.of (MvPolynomial obj.vars R)) :=
   AffineSpace.SpecIso obj.vars R
-
-/-- A polynomial affine-space object has an étale morphism to `X`, a commuting square over
-`Spec R`, and an affine-space vertex isomorphic to the spectrum of a polynomial `R`-algebra. -/
-theorem spec (obj : Object R X) :
-    Etale obj.toSpace ∧
-      (obj.toAffine ≫ obj.toBase = obj.U.hom) ∧
-      Nonempty (𝔸(obj.vars; Spec R) ≅ Spec (.of (MvPolynomial obj.vars R))) := sorry
 
 end Object
 

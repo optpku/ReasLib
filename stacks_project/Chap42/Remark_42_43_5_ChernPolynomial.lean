@@ -17,12 +17,4 @@ noncomputable section
 universe u
 
 /- The historical import path reexports the reusable Chern-polynomial API. -/
-#check
-  (AlgebraicGeometry.ChernPolynomial.homogeneousValue :
-    ∀ {S X : AlgebraicGeometry.Scheme.{u}} (δ : S → ℤ) (p : X ⟶ S)
-      [AlgebraicGeometry.UniversallyCatenary S] [IsDimensionFunction δ]
-      [AlgebraicGeometry.LocallyOfFiniteType p]
-      (classes : AlgebraicGeometry.ChernClass.Theory δ p) (E : X.Modules)
-      [E.IsFiniteLocallyFree] (P : MvPolynomial ℕ ℤ) (n : ℕ),
-      MvPolynomial.IsWeightedHomogeneous id P n →
-        AlgebraicGeometry.ChowCohomology.Nonnegative.degree δ p n)
+

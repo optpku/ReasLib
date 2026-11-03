@@ -22,10 +22,6 @@ instance smallEtale_hasSheafify_addCommGrp (X : Scheme.{u}) :
     CategoryTheory.HasSheafify X.smallEtaleTopology AddCommGrpCat.{u + 1} := by
   infer_instance
 
-/-- Inverse image on abelian sheaves from the small étale site of a scheme to its
-big étale slice, expressed through identity-base étale relocalization. -/
-abbrev piInverseImage (X : Scheme.{u}) := FppfEtale.piInverseImage X
-
 end AlgebraicGeometry.Scheme.HComparison
 
 end

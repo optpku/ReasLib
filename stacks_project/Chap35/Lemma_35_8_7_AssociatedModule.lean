@@ -19,14 +19,3 @@ universe u
 
 #check (AlgebraicGeometry.SmallStandardTopology : Type)
 
-#check
-  (AlgebraicGeometry.Scheme.AssociatedModule.big :
-    ∀ (τ : AlgebraicGeometry.StandardTopology) (S : AlgebraicGeometry.Scheme.{u})
-      (F : S.Modules) [F.IsQuasicoherent],
-      SheafOfModules (AlgebraicGeometry.Scheme.AssociatedModule.bigStructureSheaf τ S))
-
-#check
-  (AlgebraicGeometry.Scheme.AssociatedModule.small :
-    ∀ (σ : AlgebraicGeometry.SmallStandardTopology) (S : AlgebraicGeometry.Scheme.{u})
-      (F : S.Modules) [F.IsQuasicoherent],
-      SheafOfModules (AlgebraicGeometry.Scheme.AssociatedModule.smallStructureSheaf σ S))

@@ -30,8 +30,6 @@ variable (s : G₁ ⟶ G₂) (s' : G₂ ⟶ G₃) (r : H₁ ⟶ H₂)
 #check (Category.assoc t t' t'' : (t ≫ t') ≫ t'' = t ≫ t' ≫ t'')
 
 /- Lemma 4.28.2 (2): horizontal composition is strictly associative. -/
-@[stacks 003F "horizontal composition is strictly associative"]
-#check (NatTrans.hcomp_assoc t s r : (t ◫ s) ◫ r = t ◫ (s ◫ r))
 
 /- Lemma 4.28.2 (3): identity transformations are left units for vertical composition. -/
 @[stacks 003F "identity transformations are left units for vertical composition"]
@@ -42,12 +40,8 @@ variable (s : G₁ ⟶ G₂) (s' : G₂ ⟶ G₃) (r : H₁ ⟶ H₂)
 #check (Category.comp_id t : t ≫ 𝟙 F₂ = t)
 
 /- Lemma 4.28.2 (5): the identity of an identity functor is a left horizontal unit. -/
-@[stacks 003F "identity of the identity functor is a left horizontal unit"]
-#check (NatTrans.id_hcomp t : 𝟙 (𝟭 A) ◫ t = t)
 
 /- Lemma 4.28.2 (6): the identity of an identity functor is a right horizontal unit. -/
-@[stacks 003F "identity of the identity functor is a right horizontal unit"]
-#check (NatTrans.hcomp_id t : t ◫ 𝟙 (𝟭 B) = t)
 
 /- Lemma 4.28.2 (7): horizontal and vertical composition satisfy interchange. -/
 @[stacks 003F "horizontal and vertical composition satisfy interchange"]

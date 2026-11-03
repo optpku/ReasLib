@@ -20,4 +20,4 @@ localized `Type`-sheaf stack API.
 
 /- Lemma 7.26.5 (04TS): for a cover of `U`, sheaves on `C / U` and coverwise
 descent data are equivalent categories. -/
-@[stacks 04TS] #check @CategoryTheory.GrothendieckTopology.PseudofunctorOver.toDescentData_isEquivalence
+

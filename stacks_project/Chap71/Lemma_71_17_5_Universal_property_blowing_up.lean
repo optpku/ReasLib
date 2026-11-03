@@ -30,10 +30,4 @@ universe u
 space `X` over `S`, and a closed subspace `Z ⊂ X`, a chosen blowing up
 `π : along Z` is a final object of the full subcategory of `Over X` consisting
 of morphisms whose inverse image of `Z` is an effective Cartier divisor. -/
-@[stacks 085U] #check
-  (AlgebraicGeometry.AlgebraicSpace.effectiveCartierPullbackOverCategory.existsUnique_hom :
-    {S : Scheme.{u}} → {X : AlgebraicSpace S} → (Z : ClosedSubspace X) →
-      (π : along Z) → (Y : effectiveCartierPullbackOverCategory Z) →
-        ExistsUnique fun f : Y ⟶ effectiveCartierPullbackOverCategory.blowupObject Z π ↦
-          f.hom.left ≫ Blowup.alongHom Z π = Y.obj.hom)
 

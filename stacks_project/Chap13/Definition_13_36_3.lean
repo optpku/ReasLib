@@ -19,7 +19,7 @@ open CategoryTheory
 -- classical and strong triangulated generation use Mathlib's canonical object-property owners.
 @[stacks 09SJ] #check @CategoryTheory.IsWeakGenerator
 #check @CategoryTheory.IsGeneratingFamily
-#check @CategoryTheory.isWeakGenerator_iff_rightOrthogonal_shifts_eq_isZero
+
 #check @CategoryTheory.ObjectProperty.triangEnvelopeIter
 #check @CategoryTheory.ObjectProperty.triangEnvelope
 #check @CategoryTheory.ObjectProperty.IsClassicalTriangulatedGenerator

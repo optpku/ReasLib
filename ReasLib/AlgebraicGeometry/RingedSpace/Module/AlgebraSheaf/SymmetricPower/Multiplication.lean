@@ -28,17 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace.SymmetricPower
 
-/-- The degree-zero unit of the symmetric algebra sheaf on a ringed space. -/
-@[stacks 01CF "symmetric algebra sheaf unit"]
-noncomputable abbrev one {X : RingedSpace.{u}} (F : X.Modules) :
-    SheafOfModules.unit X.ringCatSheaf ⟶ sheaf F 0 :=
-  SheafOfModules.RingedSite.SymmetricPower.one X.sheaf F
-
-/-- Multiplication between two homogeneous symmetric powers on a ringed space. -/
-@[stacks 01CF "symmetric algebra sheaf multiplication"]
-noncomputable abbrev mul {X : RingedSpace.{u}} (F : X.Modules) (n m : ℕ) :
-    CategoryTheory.MonoidalCategory.tensorObj (sheaf F n) (sheaf F m) ⟶
-      sheaf F (n + m) :=
-  SheafOfModules.RingedSite.SymmetricPower.mul X.sheaf F n m
-
 end AlgebraicGeometry.RingedSpace.SymmetricPower

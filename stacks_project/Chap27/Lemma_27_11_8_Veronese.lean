@@ -24,9 +24,6 @@ variable {A σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
 explicit inclusion, and coordinate decomposition. -/
 #check (GradedRing.Veronese.grading 𝒜 :
   ∀ d : ℕ, ℕ → Submodule ℤ (GradedRing.Veronese 𝒜 d))
-#check (GradedRing.Veronese.inclusion 𝒜 : ∀ d : ℕ, GradedRing.Veronese 𝒜 d →+* A)
-#check (GradedRing.Veronese.decomposition 𝒜 :
-  ∀ d : ℕ, DirectSum.Decomposition (GradedRing.Veronese.grading 𝒜 d))
 
 end Ring
 
@@ -39,7 +36,5 @@ variable {M τ : Type u} [AddCommGroup M] [SetLike τ M] [AddSubgroupClass τ M]
 and explicit coordinate decomposition. -/
 #check (GradedModule.Veronese.grading ℳ :
   ∀ d : ℕ, ℤ → Submodule ℤ (GradedModule.Veronese ℳ d))
-#check (GradedModule.Veronese.decomposition ℳ :
-  ∀ d : ℕ, DirectSum.Decomposition (GradedModule.Veronese.grading ℳ d))
 
 end Module

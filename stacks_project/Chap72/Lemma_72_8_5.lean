@@ -28,11 +28,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 surjective morphism of algebraic spaces over `S`. Assume `Y` is integral.
 Then there exists an integral closed subspace `X' ⊂ X` such that
 `f' = X'.ι ≫ f : X'.X ⟶ Y` is an alteration. -/
-@[stacks 0DMN] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_integralClosedSubspace_isAlteration :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} [IsIntegral Y]
-      (f : X ⟶ Y) [Proper f] [Surjective f],
-    ∃ (X' : ClosedSubspace X) (hX' : IsIntegral X'.X),
-      IsAlteration (X'.ι ≫ f))
 
 end AlgebraicGeometry.AlgebraicSpace

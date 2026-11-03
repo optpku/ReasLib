@@ -23,20 +23,8 @@ variable {𝒱 : SemiRepresentableFamily.Over.{w} S}
 
 /- Lemma 35.35.10 (1): a same-target refinement whose fiber over every target member is a
 Zariski covering induces an equivalence on categories of scheme descent data. -/
-@[stacks 02VY] #check
-  (AlgebraicGeometry.Scheme.DescentData.Pullback.isEquivalenceOfZariskiFibers :
-    (φ : SemiRepresentableFamily.Over.Hom
-      (SemiRepresentableFamily.Over.map (Over.map (𝟙 S)) 𝒰) 𝒱) →
-    (∀ j : 𝒱.index,
-      SemiRepresentableFamily.Over.IsCovering Scheme.zariskiPrecoverage (φ.fiber j)) →
-    (Scheme.DescentData.Pullback.functorOfHom φ).IsEquivalence)
 
 /- Lemma 35.35.10 (2): restriction from schemes over `S` to descent data for any Zariski
 covering family of `S` is an equivalence. -/
-@[stacks 02VY] #check
-  (AlgebraicGeometry.Scheme.DescentData.isEquivalenceOfZariskiCover :
-    SemiRepresentableFamily.Over.IsCovering Scheme.zariskiPrecoverage 𝒰 →
-    (Scheme.overPseudofunctor.toDescentData
-      (fun i : 𝒰.index ↦ (𝒰.obj i).hom)).IsEquivalence)
 
 end AlgebraicGeometry

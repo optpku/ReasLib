@@ -19,7 +19,5 @@ essential constancy is equivalent to a tailwise biproduct decomposition into a
 fixed summand and an eventually-zero complementary inverse system.
 -/
 
-@[stacks 0G39] #check @CategoryTheory.IsCofiltered.IsEssentiallyConstant.iff_hasTailBiproductDecomposition
-
 #check @CategoryTheory.PreorderInverseSystem.tail
 #check @CategoryTheory.PreorderInverseSystem.HasTailBiproductDecomposition

@@ -21,7 +21,4 @@ locally Noetherian source. -/
       IsLocallyNoetherian X)
 
 /- Lemma 29.15.6 (2): a finite type morphism over a Noetherian scheme has Noetherian source. -/
-@[stacks 01T6] #check
-  (AlgebraicGeometry.Scheme.Hom.FiniteType.isNoetherian :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S) [Scheme.Hom.FiniteType f] [IsNoetherian S],
-      IsNoetherian X)
+

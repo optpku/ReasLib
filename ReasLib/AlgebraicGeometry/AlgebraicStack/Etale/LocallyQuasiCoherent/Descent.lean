@@ -30,27 +30,6 @@ universe u v
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-variable {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-
-/-- An étale module on an algebraic stack is locally quasi-coherent if its inverse
-images along a jointly point-covering family of smooth morphisms of algebraic
-stacks are locally quasi-coherent. -/
-@[stacks 075Y]
-theorem isLocallyQuasiCoherent_of_smoothCovering
-    {J : Type v} {Xj : J → GroupoidsOver S} [∀ j, AlgebraicStack (Xj j)]
-    (f : ∀ j, Xj j ⟶ X) [∀ j, Smooth (f j)]
-    (h_cover : ∀ x : Points X, ∃ j, x ∈ Set.range (Points.map (f j)))
-    (F : etaleModules X)
-    (h_lqc : ∀ j, IsLocallyQuasiCoherent ((etaleModuleInverseImage (f j)).obj F)) :
-    IsLocallyQuasiCoherent F := sorry
-
-/-- An étale module on an algebraic stack is locally quasi-coherent if its inverse
-image along a smooth morphism of algebraic stacks surjective on points is locally
-quasi-coherent. -/
-theorem isLocallyQuasiCoherent_of_smooth_pointsSurjective
-    {Y : GroupoidsOver S} [AlgebraicStack Y] (f : Y ⟶ X) [Smooth f]
-    (h_cover : Function.Surjective (Points.map f)) (F : etaleModules X)
-    (h_lqc : IsLocallyQuasiCoherent ((etaleModuleInverseImage f).obj F)) :
-    IsLocallyQuasiCoherent F := sorry
+variable {S : Scheme.{u}} {X : GroupoidsOver S} 
 
 end AlgebraicGeometry.AlgebraicStack

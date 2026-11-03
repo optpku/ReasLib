@@ -30,8 +30,4 @@ universe u
 /- Lemma 81.12.2: for a glueing pair, the canonical functor restricts to an
 equivalence between affine glueable algebraic spaces over the base and triples
 whose three components are affine. -/
-@[stacks 0F9Q] #check
-  (AlgebraicGeometry.AlgebraicSpace.BeauvilleLaszloGlueing.affineGlueableFunctor_isEquivalence :
-    {R R' : Type u} → [CommRing R] → [CommRing R'] → [Algebra R R'] → (f : R) →
-      [IsBeauvilleLaszloGlueingPairAlong (algebraMap R R') f] →
-      (AlgebraicGeometry.AlgebraicSpace.BeauvilleLaszloGlueing.affineGlueableFunctor R' f).IsEquivalence)
+

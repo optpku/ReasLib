@@ -33,10 +33,5 @@ variable [hSFiniteType : Algebra.FiniteType k S]
 variable {K : Type w} [Field K] [Algebra k K]
 
 include hSFiniteType
-/-- Lemma 10.116.5, tag 00P3: Krull dimension of a finite-type `k`-algebra is unchanged after
-base change to an arbitrary field extension `K / k`. -/
-@[stacks 00P3 "Krull dimension under field-extension base change"]
-theorem ringKrullDim_tensorProduct_eq_of_fieldExtension :
-    ringKrullDim S = ringKrullDim (K ⊗[k] S) := sorry
 
 end Algebra.FiniteType

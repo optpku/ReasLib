@@ -31,28 +31,4 @@ universe u v
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.jointlySurjectivePrecoverage :
-  (S : Scheme.{u}) → Precoverage (AlgebraicSpace S))
-
-#check (AlgebraicGeometry.AlgebraicSpace.zariskiPrecoverage :
-  (S : Scheme.{u}) → Precoverage (AlgebraicSpace S))
-
-#check (AlgebraicGeometry.AlgebraicSpace.ofArrows_mem_jointlySurjectivePrecoverage_iff :
-  ∀ {S : Scheme.{u}} {T : AlgebraicSpace S} {I : Type v}
-    (X : I → AlgebraicSpace S) (f : ∀ i, X i ⟶ T),
-    Presieve.ofArrows X f ∈ jointlySurjectivePrecoverage S T ↔
-      (⋃ i, Set.range (Points.map (f i))) = Set.univ)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ofArrows_mem_zariskiPrecoverage_iff :
-  ∀ {S : Scheme.{u}} {T : AlgebraicSpace S} {I : Type v}
-    (X : I → AlgebraicSpace S) (f : ∀ i, X i ⟶ T),
-    Presieve.ofArrows X f ∈ zariskiPrecoverage S T ↔
-      (∀ i, IsOpenImmersion (f i)) ∧
-        (⋃ i, Set.range (Points.map (f i))) = Set.univ)
-
-#check (AlgebraicGeometry.AlgebraicSpace.singleton_mem_zariskiPrecoverage_iff :
-  ∀ {S : Scheme.{u}} {X T : AlgebraicSpace S} (f : X ⟶ T),
-    Presieve.singleton f ∈ zariskiPrecoverage S T ↔
-      IsOpenImmersion f ∧ Function.Surjective (Points.map f))
-
 end AlgebraicGeometry.AlgebraicSpace

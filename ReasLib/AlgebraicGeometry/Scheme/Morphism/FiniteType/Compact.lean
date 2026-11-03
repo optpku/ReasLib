@@ -26,9 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- A finite-type scheme over a field has a compact underlying topological space. -/
-theorem compactSpace_of_finiteType_over_field
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) [FiniteType f] : CompactSpace X := sorry
-
 end AlgebraicGeometry.Scheme.Hom

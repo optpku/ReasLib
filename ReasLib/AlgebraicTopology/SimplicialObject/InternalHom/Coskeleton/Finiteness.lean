@@ -37,15 +37,4 @@ namespace CategoryTheory.SimplicialObject.internalHom.coskeleton.degree
 variable {C : Type u} [Category.{v} C]
 variable [HasBinaryCoproducts C] [HasFiniteLimits C]
 
-/-- Under finite-limit and binary-coproduct hypotheses, degree `q` of the `n`-coskeleton is
-canonically degree zero of every explicit representation of the internal-hom presheaf from
-`sk n Δ[q]`. -/
-@[stacks 018V "finite coskeleton-degree internal-hom comparison"]
-noncomputable def ofRepresentableBy.iso (n q : ℕ) (V : SimplicialObject C)
-    {M : SimplicialObject C}
-    (R : (internalHom.presheaf ((SSet.sk n).obj (Δ[q] : SSet.{w})) V).RepresentableBy M) :
-    ((truncation n).obj V).coskeleton.obj (op (SimplexCategory.mk q)) ≅
-      M.obj (op (SimplexCategory.mk 0)) :=
-  zero.ofRepresentableBy.iso n q V R
-
 end CategoryTheory.SimplicialObject.internalHom.coskeleton.degree

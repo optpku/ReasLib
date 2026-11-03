@@ -21,8 +21,3 @@ recalled separately so downstream code can use either conclusion without unpacki
 
 @[expose] public section
 
-@[stacks 00GE "constructible image"]
-#check @RingHom.FiniteType.isConstructible_comap_image
-
-@[stacks 00GE "closed-point trace commutes with the image"]
-#check @PrimeSpectrum.closedPointsTrace_comap_image

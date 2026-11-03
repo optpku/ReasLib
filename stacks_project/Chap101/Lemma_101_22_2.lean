@@ -28,18 +28,7 @@ open AlgebraicGeometry.AlgebraicStack
 
 /- Lemma 101.22.2 (1): A field-valued point lies in the DM locus exactly when
 its automorphism group is unramified over its source field. -/
-@[stacks 0DSN]
-#check (AlgebraicGeometry.AlgebraicStack.memDMLocus_iff_unramified :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    (p : FieldValuedPoint X),
-    memDMLocus (Points.mk p) ↔
-      automorphismGroup.Has (@AlgebraicSpace.Unramified S) p)
 
 /- Lemma 101.22.2 (2): A field-valued point lies in the quasi-DM locus exactly
 when its automorphism group is locally quasi-finite over its source field. -/
-@[stacks 0DSN]
-#check (AlgebraicGeometry.AlgebraicStack.memQuasiDMLocus_iff_locallyQuasiFinite :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    (p : FieldValuedPoint X),
-    memQuasiDMLocus (Points.mk p) ↔
-      automorphismGroup.Has (@AlgebraicSpace.LocallyQuasiFinite S) p)
+

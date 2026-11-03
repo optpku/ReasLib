@@ -21,19 +21,4 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 /- Lemma 46.3.14 -/
-@[stacks 06V6] #check (ModuleValuedFunctor.TensorAdequate.of_shortExact_tensorExtension :
-    ∀ {A : CommRingCat.{u}} {M : ModuleCat.{u} A}
-      {G L : ModuleValuedFunctor.bundled.{u, u} A}
-      (i : (ModuleValuedFunctor.tensorExtensionFunctor A).obj M ⟶ G)
-      (p : G ⟶ L)
-      (h_zero : i ≫ p =
-        (@HasZeroMorphisms.zero (ModuleValuedFunctor.bundled.{u, u} A)
-          _ (ModuleValuedFunctor.bundledHasZeroMorphisms A)
-          ((ModuleValuedFunctor.tensorExtensionFunctor A).obj M) L).zero)
-      (h_short :
-        @ShortComplex.ShortExact (ModuleValuedFunctor.bundled.{u, u} A) _
-          (ModuleValuedFunctor.bundledHasZeroMorphisms A)
-          (@ShortComplex.mk (ModuleValuedFunctor.bundled.{u, u} A) _
-            (ModuleValuedFunctor.bundledHasZeroMorphisms A) _ _ _ i p h_zero))
-      (hL : ModuleValuedFunctor.TensorLinearlyAdequate L),
-      ModuleValuedFunctor.TensorAdequate G)
+

@@ -29,11 +29,4 @@ namespace AlgebraicGeometry.Scheme.Modules.Invertible
 
 variable {X : Scheme.{u}}
 
-/-- The nonvanishing open of a global section of a tensor power of an invertible module on a
-quasi-compact scheme is compact. -/
-theorem isCompact_nonvanishingOpen [CompactSpace X] {L : X.Modules}
-    [hL : Invertible L] {n : ℕ}
-    (s : Γ(RingedSpace.TensorPower.sheaf L n, ⊤)) :
-    IsCompact (hL.nonvanishingOpen s : Set X) := sorry
-
 end AlgebraicGeometry.Scheme.Modules.Invertible

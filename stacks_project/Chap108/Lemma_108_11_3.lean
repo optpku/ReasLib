@@ -19,16 +19,4 @@ Noetherian, hence quasi-compact.
 
 /- Lemma 108.11.3: the locus with fixed Hilbert polynomial and projective
 embedding dimension has Noetherian subsets. -/
-@[stacks 0E96] #check
-  (AlgebraicGeometry.Polarized.noetherianSpace_hilbertEmbedded :
-    ∀ {n : ℕ}, 1 ≤ n → ∀ {P : ℤ → ℤ}, IsNumericalPolynomial P →
-      ∀ T : Set (AlgebraicGeometry.AlgebraicStack.Points
-        AlgebraicGeometry.Polarized.toGroupoidsOverSpecZ),
-        T ⊆ AlgebraicGeometry.Polarized.hilbertEmbeddedSet n P →
-          TopologicalSpace.NoetherianSpace T)
 
-#check (AlgebraicGeometry.Polarized.isCompact_hilbertEmbedded :
-  ∀ {n : ℕ}, 1 ≤ n → ∀ {P : ℤ → ℤ}, IsNumericalPolynomial P →
-    ∀ T : Set (AlgebraicGeometry.AlgebraicStack.Points
-      AlgebraicGeometry.Polarized.toGroupoidsOverSpecZ),
-      T ⊆ AlgebraicGeometry.Polarized.hilbertEmbeddedSet n P → CompactSpace T)

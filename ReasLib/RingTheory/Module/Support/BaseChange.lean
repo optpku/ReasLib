@@ -33,16 +33,4 @@ variable {R : Type u} {R' : Type v} {M : Type w}
 variable [CommRing R] [CommRing R'] [Algebra R R']
 variable [AddCommGroup M] [Module R M] [Module.Finite R M]
 
-/-- The support of a finite module after scalar extension is the inverse image
-of the original support along the induced map on prime spectra. -/
-@[stacks 0BUR "support under tensor-product scalar extension"]
-theorem support_tensorProduct_eq_preimage_comap :
-    support R' (R' ⊗[R] M) =
-      PrimeSpectrum.comap (algebraMap R R') ⁻¹' support R M := sorry
-
-/-- Full support is preserved by tensor-product scalar extension. -/
-theorem support_tensorProduct_eq_univ_of_support_eq_univ
-    (hsupp : support R M = Set.univ) :
-    support R' (R' ⊗[R] M) = Set.univ := sorry
-
 end Module

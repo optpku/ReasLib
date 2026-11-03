@@ -15,8 +15,3 @@ open CategoryTheory
 
 universe u
 
-#check
-  (@AlgebraicGeometry.RingedSpace.ModuleDerived.relativeRestriction :
-    {X S : RingedSpace.{u}} → (f : X ⟶ S) →
-      RingedSpace.ModuleDerived X ⥤
-        RingedSpace.ModuleDerived (RingedSpace.Hom.inverseImageBase f))

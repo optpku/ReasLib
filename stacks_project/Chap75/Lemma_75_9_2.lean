@@ -26,33 +26,11 @@ universe u
 /- Lemma 75.9.2 (1). If `V' ⊂ V` and `U ⊂ U' ⊂ W` are open subspaces and
 `W' = U' ∪ f(V')`, then `(U' ⊂ W', f' : V' ⟶ W')` is an elementary distinguished
 square. -/
-@[stacks 08GN] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsElementaryDistinguishedSquare.restrict :
-    ∀ {S : Scheme.{u}} {U V W U' V' W' : AlgebraicSpace S}
-    {j : U ⟶ W} {f : V ⟶ W} [IsElementaryDistinguishedSquare j f]
-    (jW' : U' ⟶ W) (iV' : V' ⟶ V) (iW' : W' ⟶ W) (j' : U' ⟶ W') (f' : V' ⟶ W')
-    [IsOpenImmersion jW'] [IsOpenImmersion iV'] [IsOpenImmersion iW']
-    (hU : ∃ k : U ⟶ U', k ≫ jW' = j)
-    (hW' : Set.range (Points.map iW') =
-      Set.range (Points.map jW') ∪ Set.range (Points.map (iV' ≫ f)))
-    (hj' : j' ≫ iW' = jW') (hf' : f' ≫ iW' = iV' ≫ f),
-    IsElementaryDistinguishedSquare j' f')
 
 /- Lemma 75.9.2 (2). If `p : W' ⟶ W` is a morphism of algebraic spaces, then
 `(p⁻¹(U) ⊂ W', V ×_W W' ⟶ W')` is an elementary distinguished square. -/
-@[stacks 08GN] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsElementaryDistinguishedSquare.pullback :
-    ∀ {S : Scheme.{u}} {U V W W' : AlgebraicSpace S}
-    (j : U ⟶ W) (f : V ⟶ W) (p : W' ⟶ W)
-    [IsElementaryDistinguishedSquare j f],
-    IsElementaryDistinguishedSquare (Limits.pullback.snd j p)
-      (Limits.pullback.snd f p))
 
 /- Lemma 75.9.2 (3). If `S' ⟶ S` is a morphism of schemes, then
 `(S' ×_S U ⊂ S' ×_S W, S' ×_S V ⟶ S' ×_S W)` is an elementary distinguished
 square. -/
-@[stacks 08GN] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsElementaryDistinguishedSquare.baseChange :
-    ∀ {S S' : Scheme.{u}} (g : S' ⟶ S) {U V W : AlgebraicSpace S}
-    (j : U ⟶ W) (f : V ⟶ W) [IsElementaryDistinguishedSquare j f],
-    IsElementaryDistinguishedSquare (baseChangeMap g j) (baseChangeMap g f))
+

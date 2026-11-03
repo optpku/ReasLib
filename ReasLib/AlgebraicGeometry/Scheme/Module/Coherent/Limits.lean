@@ -28,14 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- The binary biproduct of coherent module sheaves on a scheme is coherent. -/
-instance instIsCoherentBiprod {X : Scheme.{u}}
-    (F₁ F₂ : X.Modules) [F₁.IsCoherent] [F₂.IsCoherent] :
-    (F₁ ⊞ F₂).IsCoherent := sorry
-
-/-- The kernel of a morphism between coherent module sheaves on a scheme is coherent. -/
-instance instIsCoherentKernel {X : Scheme.{u}}
-    {F₁ F₂ : X.Modules} [F₁.IsCoherent] [F₂.IsCoherent] (φ : F₁ ⟶ F₂) :
-    (kernel φ).IsCoherent := sorry
-
 end AlgebraicGeometry.Scheme.Modules

@@ -32,12 +32,6 @@ namespace Module.Projective
 
 variable {R : Type u} [Ring R] [Small.{v} R]
 
-/-- An `R`-module is projective exactly when its represented Hom functor on
-`ModuleCat R` is exact. -/
-@[stacks 05CE "projective module and exact Hom functor"]
-theorem iff_exact_hom (P : Type v) [AddCommGroup P] [Module R P] :
-    Module.Projective R P ↔
-      exactFunctor (ModuleCat R) _ (preadditiveCoyonedaObj (of R P)) := sorry
 /- Proof strategy: compose
 `CategoryTheory.projective_iff_exact_preadditiveCoyonedaObj (of R P)` with
 `IsProjective.iff_projective P`; this keeps all instance construction in the

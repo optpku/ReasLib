@@ -31,36 +31,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
-/-- On a quasi-compact and quasi-separated algebraic space, a derived quasicoherent module
-whose cohomology sheaves have countable sections on affine étale charts has countable
-perfect-tensor hypercohomology after every quasi-compact and quasi-separated étale restriction,
-in every integer degree. -/
-theorem tensorEtaleHypercohomologyCountable {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X] (K : DerivedQCoh X)
-    (hK : ∀ (j : ℤ) (U : affineEtaleSite X),
-      Countable
-        (sectionModule ((DerivedCategory.homologyFunctor (Modules X) j).obj K.obj) U.obj))
-    {U : AlgebraicSpace S} (f : U ⟶ X) [Etale f] [QuasiCompact f] [QuasiSeparated f]
-    (E : ModuleDerived X) (hE : ModuleDerived.IsPerfect E) (i : ℤ) :
-    Countable
-      (cohomologyAb U
-        ((restrictFunctorDerived f).obj ((DerivedTensor.Right.functor E).obj K.obj)) i) :=
-  sorry
-
-/-- On a quasi-compact and quasi-separated algebraic space, every extension group from a
-perfect derived module to a derived quasicoherent module whose cohomology sheaves have
-countable sections on affine étale charts is countable after every quasi-compact and
-quasi-separated étale restriction, in every integer degree. -/
-theorem restrictedExtCountable {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X] (K : DerivedQCoh X)
-    (hK : ∀ (j : ℤ) (U : affineEtaleSite X),
-      Countable
-        (sectionModule ((DerivedCategory.homologyFunctor (Modules X) j).obj K.obj) U.obj))
-    {U : AlgebraicSpace S} (f : U ⟶ X) [Etale f] [QuasiCompact f] [QuasiSeparated f]
-    (E : ModuleDerived X) (hE : ModuleDerived.IsPerfect E) (i : ℤ) :
-    Countable
-      (Ext⁽i⁾((restrictFunctorDerived f).obj E,
-        (restrictFunctorDerived f).obj K.obj)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

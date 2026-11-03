@@ -51,19 +51,6 @@ variable {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X]
 
 namespace MeromorphicSection
 
-#check (AlgebraicGeometry.AlgebraicSpace.MeromorphicSection.ord_spec :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X]
-    [IsLocallyNoetherian X] [IsIntegral X] {L : X.Modules} [isInvertibleObject L]
-    (s : meromorphicSections X L) (hs : IsRegularMeromorphicSection X L s)
-    (Z : PrimeDivisor X) (a b : henselianLocalRing X Z.genericPoint)
-    (ha : a ∈ nonZeroDivisors (henselianLocalRing X Z.genericPoint))
-    (hb : b ∈ nonZeroDivisors (henselianLocalRing X Z.genericPoint))
-    (hrep : henselianFraction s hs Z =
-      IsLocalization.mk' (FractionRing (henselianLocalRing X Z.genericPoint)) a ⟨b, hb⟩),
-    ord s hs Z =
-      ((Ring.ord (henselianLocalRing X Z.genericPoint) a).toNat : ℤ) -
-        ((Ring.ord (henselianLocalRing X Z.genericPoint) b).toNat : ℤ))
-
 end MeromorphicSection
 
 end AlgebraicGeometry.AlgebraicSpace

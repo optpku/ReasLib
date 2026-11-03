@@ -18,22 +18,4 @@ public import Mathlib.Tactic.CrossRefAttribute
 
 namespace PerfectClosure
 
-/-- The canonical map from the polynomial ring over `ZMod p` to its perfect
-closure is flat. -/
-@[stacks 0G65]
-theorem of_polynomial_flat (p : ℕ) [Fact p.Prime] :
-    (of (Polynomial (ZMod p)) p).Flat := sorry
-
-/-- The canonical map from the polynomial ring over `ZMod p` to its perfect
-closure is formally unramified. -/
-@[stacks 0G65]
-theorem of_polynomial_formallyUnramified (p : ℕ) [Fact p.Prime] :
-    (of (Polynomial (ZMod p)) p).FormallyUnramified := sorry
-
-/-- The canonical map from the polynomial ring over `ZMod p` to its perfect
-closure is not formally étale. -/
-@[stacks 0G65]
-theorem of_polynomial_not_formallyEtale (p : ℕ) [Fact p.Prime] :
-    ¬ (of (Polynomial (ZMod p)) p).FormallyEtale := sorry
-
 end PerfectClosure

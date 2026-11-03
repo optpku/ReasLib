@@ -25,13 +25,4 @@ universe u v
 
 namespace AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree
 
-/-- A quasi-coherent scheme module whose pullbacks along an fpqc covering family are finite
-locally free is itself finite locally free. -/
-theorem of_fpqcCovering {X : Scheme.{u}} {ι : Type v}
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent]
-    (family : ι → Over X) (hfamily : Scheme.FpqcCovering family)
-    (hpullback : ∀ i : ι,
-      ((Scheme.Modules.pullback (family i).hom).obj ℱ).IsFiniteLocallyFree) :
-    ℱ.IsFiniteLocallyFree := sorry
-
 end AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree

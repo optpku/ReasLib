@@ -33,32 +33,9 @@ unpack the union-of-basic-opens definition when they already have a fixed locali
 
 namespace LocalizationCondition
 
-/-- Lemma 10.118.4 (1) (Tag 051W): in a short exact sequence of modules, generic-flatness
-localization conditions for the two outer terms imply the condition for the middle term at the
-same parameter. -/
-@[stacks 051W "(1), generic-flatness localization condition in a short exact sequence"]
-theorem ofShortExact
-    {R : Type u} [CommRing R]
-    {S : Type v} [CommRing S] [Algebra R S]
-    {T : CategoryTheory.ShortComplex (ModuleCat.{max u v} S)}
-    (f : R) (hT : T.ShortExact)
-    (h1 : LocalizationCondition R S T.X₁ f)
-    (h3 : LocalizationCondition R S T.X₃ f) :
-    LocalizationCondition R S T.X₂ f := sorry
-
 end LocalizationCondition
 
 namespace ShortExact
-
-/-- In a short exact sequence, the intersection of the good loci of the outer terms is contained
-in the good locus of the middle term. -/
-@[stacks 051W "(2), generic-flatness locus in a short exact sequence"]
-theorem goodLocus_inter_subset
-    {R : Type u} [CommRing R]
-    {S : Type v} [CommRing S] [Algebra R S]
-    {T : CategoryTheory.ShortComplex (ModuleCat.{max u v} S)}
-    (hT : T.ShortExact) :
-    goodLocus R S T.X₁ ∩ goodLocus R S T.X₃ ⊆ goodLocus R S T.X₂ := sorry
 
 end ShortExact
 end GenericFlatness

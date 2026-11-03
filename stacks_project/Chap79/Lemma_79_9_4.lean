@@ -30,14 +30,6 @@ universe u
 /- Lemma 79.9.4: in Situation 79.9.2, a decent arrow algebraic space is
 separated. In Situation 79.9.1, a decent group algebraic space over a field is
 separated. -/
-@[stacks 08BH] #check (AlgebraicGeometry.GroupoidAlgebraicSpace.isAbsolutelySeparated :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) {k : Type u} [Field k]
-    (σ : Spec (.of k) ⟶ S) [GroupoidAlgebraicSpace.IsOnField G σ]
-    [AlgebraicSpace.IsDecent G.R.left], AlgebraicSpace.IsAbsolutelySeparated G.R.left)
 
 /- Lemma 79.9.4 (2): a decent group algebraic space over a field is separated. -/
-@[stacks 08BH] #check (AlgebraicGeometry.GroupAlgebraicSpace.instIsAbsolutelySeparated :
-  ∀ {S : Scheme.{u}} {k : Type u} [Field k] {σ : Spec (.of k) ⟶ S}
-    (G : GroupAlgebraicSpace (AlgebraicSpace.ofOver (Over.mk σ)))
-    [AlgebraicSpace.IsDecent G.X.left], AlgebraicSpace.IsAbsolutelySeparated G.X.left)
+

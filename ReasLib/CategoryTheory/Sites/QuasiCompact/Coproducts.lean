@@ -27,25 +27,10 @@ namespace CategoryTheory.GrothendieckTopology.QuasiCompactObject
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {W : C}
 
-/-- Lemma 18.30.3 (1): sections of set-valued sheaves over a quasi-compact site object preserve
-arbitrary coproducts. -/
-@[stacks 0935 "(1)"]
-theorem sheafSections_preservesCoproducts (hW : J.QuasiCompactObject W) (I : Type w) :
-    PreservesColimitsOfShape (Discrete I)
-      ((sheafSections J (Type (max u v))).obj (op W)) := sorry
-
 end CategoryTheory.GrothendieckTopology.QuasiCompactObject
 
 namespace CategoryTheory.Coverage.QuasiCompactObject
 
 variable {C : Type u} [Category.{v} C] {K : Coverage C} {W : C}
-
-/-- Lemma 18.30.3 (0935) (1): sections over a quasi-compact object of a chosen-cover site
-preserve arbitrary coproducts of set-valued sheaves. -/
-@[stacks 0935 "(1)"]
-theorem sheafSectionsPreservesCoproducts
-    (hW : K.QuasiCompactObject W) (I : Type w) :
-    PreservesColimitsOfShape (Discrete I)
-      ((sheafSections K.toGrothendieck (Type s)).obj (op W)) := sorry
 
 end CategoryTheory.Coverage.QuasiCompactObject

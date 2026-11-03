@@ -45,44 +45,15 @@ variable {L : Type w} [Field L] [Algebra A L] [Algebra K L]
 variable [IsScalarTower A K L] [IsGalois K L] [FiniteDimensional K L]
 
 /- Lemma 15.113.4 (1): normality of the residue-field extension. -/
-@[stacks 09ED "Lemma 15.113.4 (1)"]
-#check fun (m : Ideal (integralClosure A L)) [m.IsMaximal] ↦
-  (integralClosure.ResidueField.normal (K := K) (maximalIdeal A) m :
-    letI : Algebra (maximalIdeal A).ResidueField m.ResidueField :=
-      integralClosure.ResidueField.algebraOfBase m
-    Normal (maximalIdeal A).ResidueField m.ResidueField)
 
 /- Lemma 15.113.4 (2) and (4): the decomposition-group map is onto the residue-field
 automorphism group.  Under the source's separability hypothesis this is the stated map onto the
 Galois group, so the same stronger canonical theorem covers both numbered clauses. -/
-@[stacks 09ED "Lemma 15.113.4 (2) and (4)"]
-#check fun (m : Ideal (integralClosure A L)) [m.IsMaximal] ↦
-  (integralClosure.ResidueField.stabilizerHom_surjective (K := K)
-    (maximalIdeal A) m :
-    Function.Surjective
-      (Ideal.ResidueField.Invariant.stabilizerHom
-        (G := Gal(L/K)) (maximalIdeal A) m))
 
 /- Lemma 15.113.4, separability hypothesis: separability for one maximal ideal is equivalent to
 separability for every maximal ideal.  The reusable owner only needs equality
 of the two contractions; maximality supplies that equality here. -/
-@[stacks 09ED "Lemma 15.113.4, separability hypothesis"]
-#check fun (m m' : Ideal (integralClosure A L)) [m.IsMaximal] [m'.IsMaximal] ↦
-  integralClosure.ResidueField.isSeparable_iff_of_under_eq (K := K) m m'
-    ((Ideal.LiesOver.over (P := m) (p := maximalIdeal A)).symm.trans
-      (Ideal.LiesOver.over (P := m') (p := maximalIdeal A)))
 
 /- Lemma 15.113.4 (3): a separable residue-field extension is Galois. -/
-@[stacks 09ED "Lemma 15.113.4 (3)"]
-#check fun (m : Ideal (integralClosure A L)) [m.IsMaximal]
-    (hsep :
-      letI : Algebra (maximalIdeal A).ResidueField m.ResidueField :=
-        integralClosure.ResidueField.algebraOfBase m
-      Algebra.IsSeparable (maximalIdeal A).ResidueField m.ResidueField) ↦
-  (integralClosure.ResidueField.isGalois_of_separable (K := K)
-    (maximalIdeal A) m hsep :
-    letI : Algebra (maximalIdeal A).ResidueField m.ResidueField :=
-      integralClosure.ResidueField.algebraOfBase m
-    IsGalois (maximalIdeal A).ResidueField m.ResidueField)
 
 end

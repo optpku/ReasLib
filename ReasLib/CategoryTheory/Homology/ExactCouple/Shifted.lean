@@ -88,10 +88,6 @@ abbrev d : X.E ⟶ S.functor.obj X.E :=
 abbrev α : X.A ⟶ T.inverse.obj X.A :=
   (T.toAdjunction.homEquiv X.A X.A) X.tAlpha
 
-/-- The page-one shifted differential squares to zero. -/
-@[stacks 0AMJ "shifted exact-couple page differential square"]
-theorem d_squared : X.d ≫ S.functor.map X.d = 0 := sorry
-
 /-- The explicit page differential object associated to a supplied square-zero witness. -/
 @[stacks 0AMJ "page differential object with square-zero witness"]
 abbrev pageOf (X : ShiftedExactCouple S T) (dSquared : X.d ≫ S.functor.map X.d = 0) :
@@ -100,17 +96,6 @@ abbrev pageOf (X : ShiftedExactCouple S T) (dSquared : X.d ≫ S.functor.map X.d
   d := X.d
   d_squared := dSquared
 
-/-- The underlying object of `pageOf` is the page object of the shifted exact couple. -/
-@[simp]
-theorem pageOf_obj (X : ShiftedExactCouple S T) (dSquared : X.d ≫ S.functor.map X.d = 0) :
-    (X.pageOf dSquared).obj = X.E := sorry
-
-/-- The shifted differential of `pageOf` is the page-one differential of the shifted exact
-couple. -/
-@[simp]
-theorem pageOf_d (X : ShiftedExactCouple S T) (dSquared : X.d ≫ S.functor.map X.d = 0) :
-    (X.pageOf dSquared).d = X.d := sorry
-
 /-- The explicit page short complex associated to a supplied zero-composite witness for the
 translated previous differential and the page differential. -/
 @[stacks 0AMJ "page short complex with zero-composite witness"]
@@ -118,11 +103,6 @@ noncomputable abbrev pageShortComplexOf (X : ShiftedExactCouple S T)
     (previousCompD : ShiftedDifferentialObject.Differential.previous S.functor X.d ≫ X.d = 0) :
     ShortComplex C :=
   ShiftedDifferentialObject.Differential.shortComplexOfZero S.functor X.d previousCompD
-
-/-- The canonical shifted differential object carried by the page-one differential. -/
-@[stacks 0AMJ "canonical page differential object"]
-def page (X : ShiftedExactCouple S T) : ShiftedDifferentialObject S.functor :=
-  X.pageOf X.d_squared
 
 /-- A morphism between shifted exact couples with fixed source and target shifts. -/
 @[ext, stacks 0AMJ "shifted exact-couple morphism"]
@@ -140,104 +120,13 @@ structure Hom (X Y : ShiftedExactCouple S T) where
 
 namespace Hom
 
-/-- The identity morphism of a shifted exact couple. -/
-def id (X : ShiftedExactCouple S T) : Hom X X where
-  a := 𝟙 X.A
-  e := 𝟙 X.E
-  comm_tAlpha := sorry
-  comm_f := sorry
-  comm_g := sorry
-
-/-- The composite of two shifted-exact-couple morphisms. -/
-def comp {X Y Z : ShiftedExactCouple S T} (φ : Hom X Y) (ψ : Hom Y Z) : Hom X Z where
-  a := φ.a ≫ ψ.a
-  e := φ.e ≫ ψ.e
-  comm_tAlpha := sorry
-  comm_f := sorry
-  comm_g := sorry
-
 end Hom
-
-/-- Shifted exact couples with fixed shifts form a category. -/
-instance : Category (ShiftedExactCouple S T) where
-  Hom X Y := Hom X Y
-  id := Hom.id
-  comp φ ψ := Hom.comp φ ψ
-  id_comp := sorry
-  comp_id := sorry
-  assoc := sorry
-
-/-- A shifted-exact-couple morphism commutes with the adjoint outer maps. -/
-@[stacks 0AMJ "adjoint outer-map compatibility"]
-theorem Hom.comm_α {X Y : ShiftedExactCouple S T} (φ : Hom X Y) :
-    φ.a ≫ Y.α = X.α ≫ T.inverse.map φ.a := sorry
-
-/-- The page component of a shifted-exact-couple morphism commutes with page differentials. -/
-@[reassoc]
-theorem Hom.e_comp_d {X Y : ShiftedExactCouple S T} (φ : Hom X Y) :
-    φ.e ≫ Y.d = X.d ≫ S.functor.map φ.e := sorry
-
-/-- A shifted-exact-couple morphism induces a morphism between page differential objects built
-from explicitly supplied square-zero witnesses. -/
-@[stacks 0AMJ "page map with square-zero witnesses"]
-def Hom.pageMapOf {X Y : ShiftedExactCouple S T} (φ : Hom X Y)
-    (dSquaredX : X.d ≫ S.functor.map X.d = 0) (dSquaredY : Y.d ≫ S.functor.map Y.d = 0) :
-    X.pageOf dSquaredX ⟶ Y.pageOf dSquaredY where
-  hom := φ.e
-  comm := φ.e_comp_d
-
-/-- The underlying map of `pageMapOf` is the page component of the shifted exact-couple
-morphism. -/
-@[simp]
-theorem Hom.pageMapOf_hom {X Y : ShiftedExactCouple S T} (φ : Hom X Y)
-    (dSquaredX : X.d ≫ S.functor.map X.d = 0) (dSquaredY : Y.d ≫ S.functor.map Y.d = 0) :
-    (φ.pageMapOf dSquaredX dSquaredY).hom = φ.e := sorry
-
-/-- A shifted-exact-couple morphism induces a morphism of its canonical page differential
-objects. -/
-@[stacks 0AMJ "canonical page map"]
-def Hom.pageMap {X Y : ShiftedExactCouple S T} (φ : Hom X Y) : X.page ⟶ Y.page :=
-  φ.pageMapOf X.d_squared Y.d_squared
-
-/-- The underlying map of the canonical page map is the page component. -/
-@[simp]
-theorem Hom.pageMap_hom {X Y : ShiftedExactCouple S T} (φ : Hom X Y) :
-    φ.pageMap.hom = φ.e := sorry
 
 namespace PageMap
 
-/-- Induced page maps preserve identity morphisms. -/
-@[simp]
-theorem id (X : ShiftedExactCouple S T) :
-    (𝟙 X : X ⟶ X).pageMap = 𝟙 X.page := sorry
-
-/-- Induced page maps preserve composition. -/
-@[simp]
-theorem comp {X Y Z : ShiftedExactCouple S T} (φ : X ⟶ Y) (ψ : Y ⟶ Z) :
-    (φ ≫ ψ).pageMap = φ.pageMap ≫ ψ.pageMap := sorry
-
 end PageMap
 
-/-- The functor sending a shifted exact couple to its page-one shifted differential object. -/
-@[stacks 0AMJ "page differential functor"]
-noncomputable def pageFunctor (S T : C ≌ C) :
-    ShiftedExactCouple S T ⥤ ShiftedDifferentialObject S.functor where
-  obj X := X.page
-  map φ := φ.pageMap
-  map_id := sorry
-  map_comp := sorry
-
 namespace PageFunctor
-
-/-- The shifted exact-couple page functor evaluates to the canonical page differential object. -/
-@[simp]
-theorem obj (X : ShiftedExactCouple S T) :
-    (pageFunctor S T).obj X = X.page := sorry
-
-/-- The shifted exact-couple page functor maps a morphism to its induced page map. -/
-@[simp]
-theorem map {X Y : ShiftedExactCouple S T} (φ : X ⟶ Y) :
-    (pageFunctor S T).map φ = φ.pageMap := sorry
 
 end PageFunctor
 
@@ -267,11 +156,6 @@ abbrev outer : C :=
 noncomputable def tAlpha : T.functor.obj (outer X) ⟶ outer X :=
   (PreservesImage.iso T.functor X.tAlpha).inv ≫
     image.map (Arrow.homMk' _ _)
-
-/-- The derived translated outer map commutes with the image inclusion. -/
-theorem tAlpha_comp_ι :
-    tAlpha X ≫ image.ι X.tAlpha =
-      T.functor.map (image.ι X.tAlpha) ≫ X.tAlpha := sorry
 
 /-- Concrete data needed to construct the maps of one derived shifted exact couple.
 
@@ -313,16 +197,6 @@ noncomputable abbrev shortComplex (D : Data X) : ShortComplex C :=
 @[stacks 0AMJ "derived shifted page object"]
 noncomputable abbrev homology (D : Data X) : C :=
   D.shortComplex.homology
-
-/-- The canonical short complex carried by the retained page object agrees with the explicitly
-retained short complex. -/
-@[simp, stacks 0AMJ "derived shifted page short-complex bridge"]
-theorem page_shortComplex (D : Data X) : D.page.shortComplex = D.shortComplex := sorry
-
-/-- The canonical homology of the retained page object agrees with the explicitly retained
-derived page object. -/
-@[simp, stacks 0AMJ "derived shifted page-object bridge"]
-theorem page_homology (D : Data X) : D.page.homology = D.homology := sorry
 
 /-- The mapped short complex whose homology receives the source-level connecting representative. -/
 noncomputable abbrev mappedShortComplex (D : Data X) : ShortComplex C :=
@@ -373,23 +247,6 @@ structure Laws (D : Data X) : Prop where
   exact_g_map_f :
     (ShortComplex.mk (g D) ((S.trans T).functor.map (f D)) g_comp_map_f).Exact
 
-/-- The derived `f` is represented on cycles by the original map `f`. -/
-@[stacks 0AMJ "derived shifted f representative"]
-theorem f_spec (D : Data X) (hD : Laws D) :
-    D.shortComplex.homologyπ ≫ f D = D.fCycles := sorry
-
-/-- The derived `g` descends from the selected source-level representative. -/
-@[stacks 0AMJ "derived shifted g representative"]
-theorem g_spec (D : Data X) (hD : Laws D) :
-    factorThruImage X.tAlpha ≫ g D = D.gFromOuter := sorry
-
-/-- The derived `g` is represented by the shifted homology class of the original map `g`. -/
-@[stacks 0AMJ "derived shifted g cycle representative"]
-theorem g_spec_lift (D : Data X) (hD : Laws D) :
-    factorThruImage X.tAlpha ≫ g D =
-      D.mappedShortComplex.liftToHomology (T.functor.map X.g) hD.map_g_cycles ≫
-        (D.shortComplex.mapHomologyIso (S.trans T).functor).hom := sorry
-
 /-- Assemble a derived shifted exact couple from explicit data and its certified laws. -/
 @[stacks 0AMJ]
 noncomputable def ofData (D : Data X) (hD : Laws D) :
@@ -432,25 +289,6 @@ noncomputable def iterate (K : Construction T) (X : ShiftedExactCouple S T) :
 
 namespace Iteration
 
-/-- The zeroth iteration is the input shifted exact couple. -/
-@[simp]
-theorem zero (K : Construction T) (X : ShiftedExactCouple S T) : K.iterate X 0 = X := sorry
-
-/-- The page object of the zeroth iteration is the input page object. -/
-@[simp]
-theorem zero_E (K : Construction T) (X : ShiftedExactCouple S T) :
-    (K.iterate X 0).E = X.E := sorry
-
-/-- The differential of the zeroth iteration is the input page differential. -/
-@[simp]
-theorem zero_d (K : Construction T) (X : ShiftedExactCouple S T) :
-    (K.iterate X 0).d = X.d := sorry
-
-/-- The successor iteration derives the preceding shifted exact couple. -/
-@[simp]
-theorem succ (K : Construction T) (X : ShiftedExactCouple S T) (n : ℕ) :
-    K.iterate X (n + 1) = K.derived (K.iterate X n) := sorry
-
 end Iteration
 
 /-- The shifted spectral sequence associated to a coherently iterable derived shifted-exact-couple
@@ -467,25 +305,6 @@ noncomputable def associatedSpectralSequence
 end Construction
 
 namespace Page
-
-/-- Page `r + 1` is the page-one shifted differential object of the `r`-fold iterate. -/
-@[stacks 0AMJ "associated shifted page complex"]
-theorem complex (K : Construction T) (X : ShiftedExactCouple S T) (r : ℕ) :
-    (K.associatedSpectralSequence X).page ⟨r + 1, Nat.succ_pos _⟩ =
-      (K.data (K.iterate X r)).page := sorry
-
-/-- The object on page `r + 1` is the page object of the `r`-fold iterate. -/
-@[stacks 0AMJ "associated shifted page object"]
-theorem obj (K : Construction T) (X : ShiftedExactCouple S T) (r : ℕ) :
-    ((K.associatedSpectralSequence X).page ⟨r + 1, Nat.succ_pos _⟩).obj =
-      (K.iterate X r).E := sorry
-
-/-- The differential on page `r + 1` is the page-one differential of the `r`-fold shifted
-derived couple. -/
-@[stacks 0AMJ "associated shifted page differential"]
-theorem differential (K : Construction T) (X : ShiftedExactCouple S T) (r : ℕ) :
-    ((K.associatedSpectralSequence X).page ⟨r + 1, Nat.succ_pos _⟩).d =
-      (K.iterate X r).d := sorry
 
 end Page
 

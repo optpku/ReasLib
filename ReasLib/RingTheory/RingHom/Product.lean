@@ -26,6 +26,3 @@ theorem Algebra.prod_algebraMap_injective (B C : Type u) [CommRing B] [CommRing 
   intro b b' h
   exact congrArg Prod.fst h
 
-/-- The second projection from a product of commutative rings is flat. -/
-theorem RingHom.flat_snd (B C : Type u) [CommRing B] [CommRing C] :
-    (RingHom.snd B C).Flat := sorry

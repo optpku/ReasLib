@@ -36,58 +36,23 @@ finite presentation. Then there exists a dense open `V ⊂ Y` such that
 
 Here `V ⊂ Y` is an `OpenSubspace Y`, dense means `Dense V.pointsSet`, and
 `f⁻¹(V) ⟶ V` is `pullback.snd f V.ι`. -/
-@[stacks 0BBF] #check (AlgebraicGeometry.AlgebraicSpace.IsBirational.exists_dense_open_isIso_restrict :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsDecent X] [IsDecent Y]
-    [HasFiniteIrreducibleComponents X] [HasFiniteIrreducibleComponents Y]
-    (f : X ⟶ Y) [IsBirational f]
-    (hqc_or_sep : QuasiCompact f ∨ Separated f)
-    (h : (LocallyOfFiniteType f ∧ IsReduced Y) ∨ LocallyOfFinitePresentation f),
-    ∃ V : OpenSubspace Y, Dense V.pointsSet ∧ IsIso (pullback.snd f V.ι))
 
 /- A quasi-compact birational morphism of decent algebraic spaces with finitely
 many irreducible components is an isomorphism over a dense open of the target
 when it is locally of finite type onto a reduced space, or locally of finite
 presentation. -/
-#check (AlgebraicGeometry.AlgebraicSpace.IsBirational.exists_dense_open_isIso_restrict_of_quasiCompact :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsDecent X] [IsDecent Y]
-    [HasFiniteIrreducibleComponents X] [HasFiniteIrreducibleComponents Y]
-    (f : X ⟶ Y) [IsBirational f] [QuasiCompact f]
-    (h : (LocallyOfFiniteType f ∧ IsReduced Y) ∨ LocallyOfFinitePresentation f),
-    ∃ V : OpenSubspace Y, Dense V.pointsSet ∧ IsIso (pullback.snd f V.ι))
 
 /- A separated birational morphism of decent algebraic spaces with finitely
 many irreducible components is an isomorphism over a dense open of the target
 when it is locally of finite type onto a reduced space, or locally of finite
 presentation. -/
-#check (AlgebraicGeometry.AlgebraicSpace.IsBirational.exists_dense_open_isIso_restrict_of_separated :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsDecent X] [IsDecent Y]
-    [HasFiniteIrreducibleComponents X] [HasFiniteIrreducibleComponents Y]
-    (f : X ⟶ Y) [IsBirational f] [Separated f]
-    (h : (LocallyOfFiniteType f ∧ IsReduced Y) ∨ LocallyOfFinitePresentation f),
-    ∃ V : OpenSubspace Y, Dense V.pointsSet ∧ IsIso (pullback.snd f V.ι))
 
 /- A birational morphism of decent algebraic spaces with finitely many
 irreducible components that is locally of finite type onto a reduced target is
 an isomorphism over a dense open of the target when it is quasi-compact or
 separated. -/
-#check (AlgebraicGeometry.AlgebraicSpace.IsBirational.exists_dense_open_isIso_restrict_of_locallyOfFiniteType :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsDecent X] [IsDecent Y]
-    [HasFiniteIrreducibleComponents X] [HasFiniteIrreducibleComponents Y]
-    (f : X ⟶ Y) [IsBirational f] [LocallyOfFiniteType f] [IsReduced Y]
-    (hqc_or_sep : QuasiCompact f ∨ Separated f),
-    ∃ V : OpenSubspace Y, Dense V.pointsSet ∧ IsIso (pullback.snd f V.ι))
 
 /- A birational morphism of decent algebraic spaces with finitely many
 irreducible components that is locally of finite presentation is an isomorphism
 over a dense open of the target when it is quasi-compact or separated. -/
-#check (AlgebraicGeometry.AlgebraicSpace.IsBirational.exists_dense_open_isIso_restrict_of_locallyOfFinitePresentation :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsDecent X] [IsDecent Y]
-    [HasFiniteIrreducibleComponents X] [HasFiniteIrreducibleComponents Y]
-    (f : X ⟶ Y) [IsBirational f] [LocallyOfFinitePresentation f]
-    (hqc_or_sep : QuasiCompact f ∨ Separated f),
-    ∃ V : OpenSubspace Y, Dense V.pointsSet ∧ IsIso (pullback.snd f V.ι))
+

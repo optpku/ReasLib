@@ -26,14 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.IsClosedImmersion
 
-/-- A morphism is a closed immersion if its pullback along a point-bijective closed immersion is
-a closed immersion and the requisite finite type or finite presentation condition holds. -/
-theorem of_pullback_snd_of_bijective
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
-    (hg : IsClosedImmersion g)
-    (hg_bij : Function.Bijective ⇑(ConcreteCategory.hom g.base))
-    (hpullback : IsClosedImmersion (pullback.snd f g))
-    (hfinite : Scheme.Hom.FiniteType f ∨ Scheme.Hom.FinitePresentation g) :
-    IsClosedImmersion f := sorry
-
 end AlgebraicGeometry.IsClosedImmersion

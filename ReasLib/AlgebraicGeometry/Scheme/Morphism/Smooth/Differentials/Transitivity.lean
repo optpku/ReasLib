@@ -31,15 +31,4 @@ namespace AlgebraicGeometry
 
 variable {X Y S : Scheme.{u}}
 
-/-- If `f : X ⟶ Y` is smooth, then the canonical transitivity complex
-
-`f^* Ω[Y/S] ⟶ Ω[X/S] ⟶ Ω[X/Y]`
-
-is short exact. -/
-@[stacks 02K4]
-theorem Smooth.relativeDifferentialsTransitivity_shortExact
-    (f : X ⟶ Y) (g : Y ⟶ S) [Smooth f] :
-    (RingedSpace.Hom.Differentials.Transitivity.complex
-      f.toShHom g.toShHom).ShortExact := sorry
-
 end AlgebraicGeometry

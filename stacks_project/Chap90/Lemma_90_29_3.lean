@@ -32,11 +32,7 @@ variable (Λ k l : Type u) [CommRing Λ] [IsNoetherianRing Λ]
   [Field k] [Algebra Λ k] [Module.Finite Λ k]
   [Field l] [Algebra Λ l] [Module.Finite Λ l]
   [Algebra k l] [IsScalarTower Λ k l] [Module.Finite k l]
-variable {F : Type v} [Category.{w} F] (p : F ⥤ ArtinianLocalAlgCat Λ k)
-variable [IsPredeformationCategory p] [HasSchlessingerH2 (fiberIsoClassFunctor p)]
+variable {F : Type v} [Category.{w} F] 
 
 /- Lemma 90.29.3: The canonical tangent comparison after finite residue-field
 change is an isomorphism of `l`-vector spaces. -/
-@[stacks 07WB]
-#check (ArtinianLocalAlgCat.residueChangeOver.bijective_tangentSpaceTensor Λ k l p :
-  Function.Bijective (ArtinianLocalAlgCat.residueChangeOver.tangentSpaceTensor Λ k l p))

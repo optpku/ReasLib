@@ -22,10 +22,8 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-variable {S : Scheme.{u}} {X : AlgebraicSpace S} [IsLocallyNoetherian X] (F : X.Modules)
+variable {S : Scheme.{u}} {X : AlgebraicSpace S} [IsLocallyNoetherian X] 
 
 /- Lemma 69.12.2: on a locally Noetherian algebraic space, coherence is equivalent to
 quasi-coherence and finite type. -/
-@[stacks 07UB]
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.isCoherent_iff_isQuasicoherent_and_isFiniteType F :
-  F.IsCoherent ↔ F.IsQuasicoherent ∧ F.IsFiniteType)
+

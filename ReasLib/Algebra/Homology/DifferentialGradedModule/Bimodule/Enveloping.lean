@@ -27,14 +27,4 @@ namespace DifferentialGradedBimodule
 
 variable {R : Type u} [CommRing R]
 
-/-- Lemma 22.28.3 (0FQJ): differential graded `(A, B)`-bimodules are canonically equivalent
-to right differential graded modules over `A.opposite ⊗[R] B`, allowing independent carrier
-universes for the two DGAs. -/
-@[stacks 0FQJ "differential graded bimodules over the enveloping algebra"]
-def envelopingEquivalence
-    (A : CochainDGAlgebra.{u, w} R) (B : CochainDGAlgebra.{u, x} R) :
-    DifferentialGradedBimodule A B ≌
-      DifferentialGradedModule.{u, v} (CochainDGAlgebra.enveloping A B) :=
-  CategoryTheory.Equivalence.refl
-
 end DifferentialGradedBimodule

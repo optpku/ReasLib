@@ -22,8 +22,6 @@ of the corresponding principal quotient.
 -/
 
 /- Lemma 15.126.2: the number of minimal primes is bounded by the principal quotient length. -/
-@[stacks 0BWT "Lemma 15.126.2, minimal-prime count bounded by principal quotient length"]
-#check @IsLocalRing.DimensionOne.MinimalPrime.encard_le_ord
 
 #check @Ring.ord
-#check @Ring.ord_pow_le
+

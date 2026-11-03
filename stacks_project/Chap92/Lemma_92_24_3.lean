@@ -29,10 +29,4 @@ universe u
 /- Lemma 92.24.3. Let `Λ` be a ring. Let `X` be a scheme over `Λ`. Then
 `L_{X / Spec Λ} = L_{𝒪_X / underline{Λ}}` where `underline{Λ}` is the constant sheaf
 with value `Λ` on `X`. -/
-@[stacks 08V6] #check (AlgebraicGeometry.Scheme.Cotangent.overRingIso :
-  ∀ (Λ : CommRingCat.{u}) (X : AlgebraicGeometry.Scheme.{u})
-    [X.Over (AlgebraicGeometry.Spec Λ)],
-    DerivedCategory.Q.obj
-        (AlgebraicGeometry.Scheme.Hom.cotangentComplex
-          (X ↘ AlgebraicGeometry.Spec Λ)) ≅
-      AlgebraicGeometry.Scheme.Cotangent.constCotangent Λ X)
+

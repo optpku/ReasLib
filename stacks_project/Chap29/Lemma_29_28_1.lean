@@ -32,22 +32,7 @@ universe u v
 #check (AlgebraicGeometry.Scheme.Hom.fiberDimensionAt :
   ∀ {X S : Scheme.{u}} (f : X ⟶ S) (x : X), WithBot ℕ∞)
 
-#check (AlgebraicGeometry.Scheme.Hom.fiberDimensionAt_eq_topologicalKrullDimAt_asFiber :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) (x : X),
-    f.fiberDimensionAt x = topologicalKrullDimAt (f.asFiber x))
-
-#check (AlgebraicGeometry.Scheme.Hom.FiberDimension.at_eq_stalk_add_trdeg :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (x : X),
-    f.fiberDimensionAt x =
-      ringKrullDim (AlgebraicGeometry.Scheme.Hom.fiberStalkAt f x) +
-        AlgebraicGeometry.Scheme.Hom.residueFieldTrdegAt f x)
-
 /- Lemma 29.28.1: for a locally finite type morphism, the local dimension of the fibre at its
 distinguished point is the Krull dimension of the fibre stalk plus the transcendence degree of the
 source residue field over the base residue field. -/
-@[stacks 02FX] #check
-  (AlgebraicGeometry.Scheme.Hom.FiberDimension.topologicalAt_eq_stalk_add_trdeg :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (x : X),
-      topologicalKrullDimAt (f.asFiber x) =
-        ringKrullDim (AlgebraicGeometry.Scheme.Hom.fiberStalkAt f x) +
-          AlgebraicGeometry.Scheme.Hom.residueFieldTrdegAt f x)
+

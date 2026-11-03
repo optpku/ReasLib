@@ -88,20 +88,6 @@ variable (hc₁ : Function.Injective c₁) (h₁ : Function.Exact c₁ p₁)
 variable (hp₁ : Function.Surjective p₁) (hc₂ : Function.Injective c₂)
 variable (h₂ : Function.Exact c₂ p₂) (hp₂ : Function.Surjective p₂)
 
-/-- The second component of the exact-presentation comparison is the kernel-product comparison
-applied to the supplied inclusion of the first kernel. -/
-theorem ofExact_apply_snd (k : K) (y : P₂) :
-    (ofExact c₁ p₁ c₂ p₂ hc₁ h₁ hp₁ hc₂ h₂ hp₂ (k, y)).2 =
-      (kernelProdEquiv p₁ p₂ hp₁ hp₂
-        (⟨c₁ k, h₁.apply_apply_eq_zero k⟩, y)).2 := sorry
-
-/-- The supplied inclusion of the second kernel identifies the first component of the
-exact-presentation comparison with the first component of the kernel-product comparison. -/
-theorem ofExact_apply_fst (k : K) (y : P₂) :
-    c₂ (ofExact c₁ p₁ c₂ p₂ hc₁ h₁ hp₁ hc₂ h₂ hp₂ (k, y)).1 =
-      ((kernelProdEquiv p₁ p₂ hp₁ hp₂
-        (⟨c₁ k, h₁.apply_apply_eq_zero k⟩, y)).1 : P₂) := sorry
-
 end Computation
 
 /-- Existence-only form of the linear-map Schanuel equivalence. -/

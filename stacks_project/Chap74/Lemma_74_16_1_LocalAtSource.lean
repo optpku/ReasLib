@@ -23,9 +23,3 @@ universe u
 
 variable (S : Scheme.{u})
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation.isLocalAtSourceFppf :
-    MorphismProperty.IsLocalAtSource
-      (@AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation S :
-        MorphismProperty (AlgebraicSpace S))
-      (AlgebraicGeometry.AlgebraicSpace.fppfPrecoverage S))

@@ -47,15 +47,6 @@ class IsAugmentation : Prop where
   map_eq : ∀ {n : SimplexCategory} (φ ψ : ⦋0⦌ ⟶ n),
     u0 ⋙ (C.map φ).toFunctor = u0 ⋙ (C.map ψ).toFunctor
 
-/-- A functor is an augmentation precisely when it presents an exact morphism
-of sites and its composites along all zero-simplex operators agree. -/
-theorem IsAugmentation.iff :
-    IsAugmentation C J K u0 ↔
-      IsExactMorphismOfSites K.toGrothendieck (J ⦋0⦌).toGrothendieck u0 ∧
-        ∀ {n : SimplexCategory} (φ ψ : ⦋0⦌ ⟶ n),
-          u0 ⋙ (C.map φ).toFunctor = u0 ⋙ (C.map ψ).toFunctor :=
-  sorry
-
 variable [h_aug : IsAugmentation C J K u0]
 include h_aug
 
@@ -70,29 +61,11 @@ instance IsAugmentation.instSheafPullbackPreservesFiniteLimits :
       (u0.sheafPullback (Type w) K.toGrothendieck (J ⦋0⦌).toGrothendieck) :=
   h_aug.isExactMorphism.preservesFiniteLimits_sheafPullback
 
-/-- The two face operators `δ 0, δ 1 : ⦋0⦌ ⟶ ⦋1⦌` yield the same composite with `u0`. -/
-theorem IsAugmentation.face_eq :
-    u0 ⋙ (C.map (SimplexCategory.δ 0 : ⦋0⦌ ⟶ ⦋1⦌)).toFunctor =
-      u0 ⋙ (C.map (SimplexCategory.δ 1 : ⦋0⦌ ⟶ ⦋1⦌)).toFunctor :=
-  sorry
-
 /-- The composite `u_n = u_φ ∘ u0` along the constant operator `⦋0⦌ ⟶ n`. -/
 def IsAugmentation.stageFunctor (n : SimplexCategory) : D ⥤ C.obj n :=
   u0 ⋙ (C.map (SimplexCategory.const ⦋0⦌ n 0)).toFunctor
 
-/-- Every composite `u_φ ∘ u0` equals the stage functor at `n`. -/
-theorem IsAugmentation.stageFunctor_eq {n : SimplexCategory} (φ : ⦋0⦌ ⟶ n) :
-    u0 ⋙ (C.map φ).toFunctor = IsAugmentation.stageFunctor C u0 n :=
-  sorry
-
 end
-
-/-- The identity on a site is an augmentation of the constant simplex diagram. -/
-instance IsAugmentation.const {D : Type u} [Category.{v} D] (K : Precoverage D)
-    [HasWeakSheafify K.toGrothendieck (Type w)]
-    [∀ P : Dᵒᵖ ⥤ Type w, (𝟭 D).op.HasLeftKanExtension P] :
-    IsAugmentation ((Functor.const SimplexCategory).obj (Cat.of D)) (fun _ ↦ K) K (𝟭 D) :=
-  sorry
 
 end CategoryTheory.SimplicialSites
 
@@ -114,15 +87,6 @@ class IsAugmentation : Prop where
   map_eq : ∀ {n : SimplexCategory} (φ ψ : ⦋0⦌ ⟶ n),
     (F.map φ.op).toFunctor ⋙ u0 = (F.map ψ.op).toFunctor ⋙ u0
 
-/-- A functor is an augmentation precisely when it is cocontinuous and its
-composites after precomposition by all zero-simplex operators agree. -/
-theorem IsAugmentation.iff :
-    IsAugmentation F J K u0 ↔
-      Functor.Precoverage.IsCocontinuous u0 (J (op ⦋0⦌)) K ∧
-        ∀ {n : SimplexCategory} (φ ψ : ⦋0⦌ ⟶ n),
-          (F.map φ.op).toFunctor ⋙ u0 = (F.map ψ.op).toFunctor ⋙ u0 :=
-  sorry
-
 variable [h_aug : IsAugmentation F J K u0]
 include h_aug
 
@@ -131,26 +95,10 @@ instance IsAugmentation.instIsCocontinuous :
     Functor.Precoverage.IsCocontinuous u0 (J (op ⦋0⦌)) K :=
   h_aug.isCocontinuous
 
-/-- The two face operators `δ 0, δ 1 : ⦋0⦌ ⟶ ⦋1⦌` yield the same composite with `u0`. -/
-theorem IsAugmentation.face_eq :
-    (F.map (SimplexCategory.δ 0 : ⦋0⦌ ⟶ ⦋1⦌).op).toFunctor ⋙ u0 =
-      (F.map (SimplexCategory.δ 1 : ⦋0⦌ ⟶ ⦋1⦌).op).toFunctor ⋙ u0 :=
-  sorry
-
 /-- The composite `u_n = u0 ∘ u_φ` along the constant operator `⦋0⦌ ⟶ n`. -/
 def IsAugmentation.stageFunctor (n : SimplexCategory) : F.obj (op n) ⥤ D :=
   (F.map (SimplexCategory.const ⦋0⦌ n 0).op).toFunctor ⋙ u0
 
-/-- Every composite `u0 ∘ u_φ` equals the stage functor at `n`. -/
-theorem IsAugmentation.stageFunctor_eq {n : SimplexCategory} (φ : ⦋0⦌ ⟶ n) :
-    (F.map φ.op).toFunctor ⋙ u0 = IsAugmentation.stageFunctor F u0 n :=
-  sorry
-
 end
-
-/-- The identity on a site is an augmentation of the constant simplicial diagram. -/
-instance IsAugmentation.const {D : Type uD} [Category.{vD} D] (K : Precoverage D) :
-    IsAugmentation ((Functor.const SimplexCategoryᵒᵖ).obj (Cat.of D)) (fun _ ↦ K) K (𝟭 D) :=
-  sorry
 
 end CategoryTheory.Grothendieck

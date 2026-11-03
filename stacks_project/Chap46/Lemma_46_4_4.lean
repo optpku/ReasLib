@@ -35,12 +35,5 @@ or a formal proof of the original lemma. No Stacks certification attribute
 is attached. The conclusions of 06ZG, 06ZH and 06ZI are not refuted here;
 their source argument using 06ZA requires an independent repair.
 -/
-#check (ModuleValuedFunctor.exists_injective_tangent_not_exact.{u} :
-  ∃ (A : CommRingCat.{u}) (I : ModuleValuedFunctor.{u, u} A),
-    ModuleValuedFunctor.IsInjective I ∧
-      ∃ (B : Under A) (S : ShortComplex (ModuleCat.{u} B.right)),
-        S.ShortExact ∧
-          ¬ (ComposableArrows.mk₂ ((I.tangent.fixedBase B).map S.f)
-            ((I.tangent.fixedBase B).map S.g)).Exact)
 
 end ModuleValuedFunctor

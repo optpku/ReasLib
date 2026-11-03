@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A locally finite-type morphism of algebraic spaces is locally quasi-finite
-if and only if every scheme-theoretic field fiber has discrete space of points. -/
-theorem locallyQuasiFinite_iff_discreteFieldFibers
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] :
-    LocallyQuasiFinite f ↔ discreteFieldFibers f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

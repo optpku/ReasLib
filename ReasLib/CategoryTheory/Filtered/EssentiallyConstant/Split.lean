@@ -69,13 +69,6 @@ end EssentiallyConstant.Split
 
 namespace IsFiltered.IsEssentiallyConstant.Split
 
-/-- In a filtered idempotent-complete preadditive category, essential
-constancy is equivalent to the eventual split-colimit criterion. -/
-@[stacks 0A2E]
-theorem iff_eventualColimit
-    [IsFiltered I] [IsIdempotentComplete A] (M : I ⥤ A) :
-    IsFiltered.IsEssentiallyConstant M ↔ EssentiallyConstant.Split.Eventual.HasColimit M := sorry
-
 end IsFiltered.IsEssentiallyConstant.Split
 
 end Filtered
@@ -96,13 +89,6 @@ abbrev HasLimit (M : I ⥤ A) : Prop :=
 end EssentiallyConstant.Split.Eventual
 
 namespace IsCofiltered.IsEssentiallyConstant.Split
-
-/-- In a cofiltered idempotent-complete preadditive category, essential
-constancy is equivalent to the eventual split-limit criterion. -/
-@[stacks 0A2E]
-theorem iff_eventualLimit
-    [IsCofiltered I] [IsIdempotentComplete A] (M : I ⥤ A) :
-    IsCofiltered.IsEssentiallyConstant M ↔ EssentiallyConstant.Split.Eventual.HasLimit M := sorry
 
 end IsCofiltered.IsEssentiallyConstant.Split
 

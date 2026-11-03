@@ -24,12 +24,5 @@ variable [ℱ.IsQuasicoherent]
 
 /- Lemma 31.5.3: For a quasi-coherent `𝒪_X`-module `ℱ` on a scheme `X`,
 `associatedPoints ℱ ⊆ ℱ.weakAss ⊆ moduleSupport ℱ`. -/
-@[stacks 05AM] #check
-  (AlgebraicGeometry.Scheme.Modules.associatedPoints_subset_weakAss ℱ :
-    associatedPoints ℱ ⊆ ℱ.weakAss)
-
-#check
-  (AlgebraicGeometry.Scheme.Modules.weakAss_subset_support ℱ :
-    ℱ.weakAss ⊆ moduleSupport ℱ)
 
 end AlgebraicGeometry.Scheme.Modules

@@ -31,16 +31,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 `Points X`, then there exists `a : globalSectionsRing X` such that
 `(Z₀ : Set (Points X)) ⊆ X.zeroLocus {a}` and
 `(Z₁ : Set (Points X)) ⊆ X.zeroLocus {a - 1}`. -/
-@[stacks 07V1] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_zeroLocus_subset_of_disjoint :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsQuasiSeparated X]
-    [HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u})]
-    [HasVanishingH1 X] (Z₀ Z₁ : TopologicalSpace.Closeds (Points X))
-    (hdisj : Disjoint (Z₀ : Set (Points X)) (Z₁ : Set (Points X))),
-    ∃ a : globalSectionsRing X,
-      (Z₀ : Set (Points X)) ⊆ X.zeroLocus {a} ∧
-        (Z₁ : Set (Points X)) ⊆ X.zeroLocus {a - 1})
 
 end AlgebraicGeometry.AlgebraicSpace

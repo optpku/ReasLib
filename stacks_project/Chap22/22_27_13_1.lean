@@ -28,10 +28,6 @@ variable (hT' : Triangle.mk f g' h' ∈ distTriang C)
 /- Equation 22.27.13.1 [09QV]: two distinguished triangles with the same first morphism are
 isomorphic through the identities on their first two vertices. Applied to the standard
 mapping-cone triangle, the third component is the dotted comparison isomorphism in the source. -/
-@[stacks 09QV] #check
-  (Triangle.existsIsoOfSameMor₁ hT hT' :
-    ∃ e : Triangle.mk f g h ≅ Triangle.mk f g' h',
-      e.hom.hom₁ = 𝟙 X ∧ e.hom.hom₂ = 𝟙 Y)
 
 /- Standard mapping-cone triangles in a homotopy category are distinguished. -/
 #check @HomotopyCategory.mappingCone_triangleh_distinguished

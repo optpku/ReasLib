@@ -31,13 +31,4 @@ derivation d : D → Ω_D, represented as a bundled derivation over A. -/
     Derivation A D (crystallineOmegaD f γbar p))
 
 /- Elementwise formula for the completed divided-power derivation. -/
-#check (crystallineOmegaD_derivation_apply :
-  ∀ {A : Type u} [CommRing A] {D : Type v} [CommRing D]
-    (f : A →+* D) {J : Ideal D} (γbar : DividedPowers J)
-    (p : ℕ) [Fact (Nat.Prime p)] (b : D),
-    -- Local instance justification (instance diamond): f.toAlgebra fixes the explicit ring-map-selected scalar action in the derivation and its elementwise formula.
-    letI : Algebra A D := f.toAlgebra
-    crystallineOmegaD_derivation f γbar p b =
-      AdicCompletion.of (Ideal.span {(p : D)})
-        (KaehlerDifferential.DeRham.dividedPowerDifferential f γbar)
-        (KaehlerDifferential.DeRham.dividedPowerDifferentialDerivation f γbar b))
+

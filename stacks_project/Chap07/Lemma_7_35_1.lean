@@ -20,6 +20,4 @@ entry is the source-facing recall.
 
 /- Lemma 7.35.1 (04H2): if `x : p.fiber.obj U`, then the fiber at the localized point `p.over x`
 of a sheaf restricted to `C / U` is canonically the fiber at `p`. -/
-@[stacks 04H2] #check @CategoryTheory.GrothendieckTopology.Point.OverFiber.sheafIso
 
-@[stacks 04H2] #check @CategoryTheory.GrothendieckTopology.Point.OverFiber.sheafObjIso

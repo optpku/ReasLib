@@ -41,33 +41,4 @@ local instance underAlgebra {R : Type u} [CommRing R]
     (B : Under (CommRingCat.of R)) : Algebra R B.right :=
   B.hom.hom.toAlgebra
 
-/-- The structural map of a selected filtered colimit cocone of flat
-commutative `R`-algebras is flat. -/
-theorem of_isColimit_under
-    {R : Type u} [CommRing R]
-    {J : Type v} [SmallCategory J] [IsFiltered J]
-    (F : J ⥤ Under (CommRingCat.of R))
-    (c : Cocone F) (hc : IsColimit c)
-    (hF : ∀ j, (hom (F.obj j).hom).Flat) :
-    (hom c.pt.hom).Flat := sorry
-
-/-- The underlying module of a selected filtered colimit cocone of flat
-commutative `R`-algebras is flat. -/
-theorem moduleFlat_of_isColimit_under
-    {R : Type u} [CommRing R]
-    {J : Type v} [SmallCategory J] [IsFiltered J]
-    (F : J ⥤ Under (CommRingCat.of R))
-    (c : Cocone F) (hc : IsColimit c)
-    [∀ j, Module.Flat R (F.obj j)] :
-    Module.Flat R c.pt := sorry
-
-/-- The structural map of the canonical filtered colimit of flat commutative
-`R`-algebras is flat. -/
-theorem of_colimit_under
-    {R : Type u} [CommRing R]
-    {J : Type v} [SmallCategory J] [IsFiltered J]
-    (F : J ⥤ Under (CommRingCat.of R)) [HasColimit F]
-    (hF : ∀ j, (hom (F.obj j).hom).Flat) :
-    (hom (colimit F).hom).Flat := sorry
-
 end RingHom.Flat

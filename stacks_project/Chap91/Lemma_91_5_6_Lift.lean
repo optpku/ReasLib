@@ -24,10 +24,3 @@ open scoped AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.RingedSpace.Thickening.Hom.FlatLift :
-  {T U : Thickening.{u}} → [IsFirstOrderThickening T.hom] →
-    [IsFirstOrderThickening U.hom] → (g : T ⟶ U) → (F : T.left.Modules) → Type (u + 1))
-
-#check (AlgebraicGeometry.RingedSpace.Modules.infMapId :
-  ∀ {X X' : AlgebraicGeometry.RingedSpace.{u}} (i : X ⟶ X') [IsFirstOrderThickening i] (F : X.Modules),
-    kernelIdealSheaf i ⊗ (i _*).obj F ⟶ (i _*).obj (idealModule i ⊗ F))

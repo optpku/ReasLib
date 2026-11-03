@@ -31,7 +31,5 @@ cartesian universal property. -/
 #check Functor.StronglyCartesianLift
 
 /- Definition 4.33.6 (2): a cleavage induces a reindexing functor between the standard fibres. -/
-@[stacks 02XN "reindexing functor induced on standard fibers"]
-#check (Functor.Cleavage.reindex χ f : Functor.Fiber p U ⥤ Functor.Fiber p V)
 
 end CategoryTheory

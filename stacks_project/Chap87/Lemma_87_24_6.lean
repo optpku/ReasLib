@@ -27,13 +27,4 @@ locally of finite type; and `existsCoverOnSource f`, that some covering
 `{X_ i ⟶ X}` as in Definition 87.11.1 factors as `X_ i ⟶ Y_ i ⟶ Y` with
 each `Y_ i` an affine formal algebraic space, each `Y_ i ⟶ Y` representable and étale, and
 each `X_ i ⟶ Y_ i` locally of finite type. -/
-@[stacks 0ANL]
-#check (AlgebraicGeometry.FormalAlgebraicSpace.LocallyOfFiniteType.tfae :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    [AlgebraicGeometry.FormalAlgebraicSpace.IsFormalAlgebraicSpace X]
-    [AlgebraicGeometry.FormalAlgebraicSpace.IsFormalAlgebraicSpace Y] (f : X ⟶ Y),
-    List.TFAE [AlgebraicGeometry.FormalAlgebraicSpace.LocallyOfFiniteType f,
-      AlgebraicGeometry.FormalAlgebraicSpace.LocallyOfFiniteType.existsSurjectiveEtaleSquare f,
-      AlgebraicGeometry.FormalAlgebraicSpace.LocallyOfFiniteType.forallEtaleSquare f,
-      AlgebraicGeometry.FormalAlgebraicSpace.LocallyOfFiniteType.existsCoverOnTarget f,
-      AlgebraicGeometry.FormalAlgebraicSpace.LocallyOfFiniteType.existsCoverOnSource f])
+

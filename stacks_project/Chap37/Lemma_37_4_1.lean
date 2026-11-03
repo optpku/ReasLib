@@ -46,15 +46,11 @@ variable [hForgetCommRing :
   (CategoryTheory.forget CommRingCat.{u})]
 variable [hTypeSheafify : HasWeakSheafify
   (Opens.grothendieckTopology X.toTopCat) (Type u)]
-variable [hXLocallyRinged : Sheaf.IsLocallyRinged X.sheaf]
 
 /- Lemma 37.4.1: a first-order thickening `i : X ⟶ X'` has the canonical
 exact sequence
 `0 ⟶ H⁰(X, 𝓘) ⟶ H⁰(X', 𝒪_X'ˣ) ⟶ H⁰(X, 𝒪_Xˣ) ⟶ H¹(X, 𝓘) ⟶
   Pic(X') ⟶ Pic(X) ⟶ H²(X, 𝓘) ⟶ ⋯`,
 where `𝓘` is the square-zero ideal sheaf of the thickening. -/
-@[stacks 0C6R] #check
-  (AlgebraicGeometry.IsFirstOrderThickening.picardCohomologySequence_exact i :
-    (AlgebraicGeometry.IsFirstOrderThickening.picardCohomologySequence i).Exact)
 
 end AlgebraicGeometry.IsFirstOrderThickening

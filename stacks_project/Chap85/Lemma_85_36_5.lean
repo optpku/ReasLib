@@ -29,13 +29,4 @@ open scoped Simplicial
 
 /- Lemma 85.36.5. Proper hypercovering descent identifies bounded-below derived
 étale sheaves with objects having cartesian cohomology, by `a⁻¹` with quasi-inverse `Ra_*`. -/
-@[stacks 0DHN] #check
-  (AlgebraicGeometry.AlgebraicSpace.Simplicial.properPlusCartesianEquivalence :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      {U : SimplicialObject (AlgebraicSpace S)}
-      (a : U ⟶ (Functor.const SimplexCategoryᵒᵖ).obj X) (ha : IsProperHypercovering a),
-      DerivedCategory.Plus (Sheaf (spacesEtaleTopology X) AddCommGrpCat.{u + 1}) ≌
-        DerivedCategory.Plus.CohomologyIn (EtaleCartesian.IsCartesianAbelian U))
 
-#check AlgebraicGeometry.AlgebraicSpace.Simplicial.properPlusCartesianEquivalence_functor
-#check AlgebraicGeometry.AlgebraicSpace.Simplicial.properPlusCartesianEquivalence_inverse

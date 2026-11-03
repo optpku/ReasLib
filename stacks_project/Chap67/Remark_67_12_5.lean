@@ -19,12 +19,4 @@ universe u
 `X` over a scheme `S` has a reduced induced subspace structure, obtained as the
 reduced closed subspace of the open subspace `U` with
 `U.pointsSet = Points X \ ∂T`, where `∂T = closure T \ T`. -/
-@[stacks 06EC] #check (AlgebraicGeometry.AlgebraicSpace.LocallyClosedReduction.spec :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (T : LocallyCloseds (Points X)),
-    (LocallyClosedReduction.ambientOpen T).pointsSet = (LocallyClosedReduction.boundary T)ᶜ ∧
-      IsOpenImmersion (LocallyClosedReduction.ambientOpen T).ι ∧
-      IsClosedImmersion (LocallyClosedReduction.ιToAmbientOpen T) ∧
-      IsImmersion (LocallyClosedReduction.ι T) ∧
-      hasEtaleLocal (AlgebraicGeometry.IsReduced : ObjectProperty Scheme.{u})
-        (LocallyClosedReduction.space T) ∧
-      Set.range (Points.map (LocallyClosedReduction.ι T)) = (T : Set (Points X)))
+

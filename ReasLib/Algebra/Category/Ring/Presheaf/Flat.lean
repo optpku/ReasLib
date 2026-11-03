@@ -38,15 +38,6 @@ namespace Flat
 
 variable (O : Cᵒᵖ ⥤ CommRingCat.{w})
 
-/-- The ring-homomorphism form of flatness of a restriction map. -/
-theorem map_ringHom [Flat O] {X Y : Cᵒᵖ} (f : X ⟶ Y) :
-    RingHom.Flat ((O.map f).hom) := sorry
-
-/-- Construct flat restriction maps from the corresponding pointwise ring-homomorphism
-condition. -/
-theorem ofRingHom
-    (h : ∀ ⦃X Y : Cᵒᵖ⦄ (f : X ⟶ Y), RingHom.Flat ((O.map f).hom)) : Flat O := sorry
-
 end Flat
 
 end CategoryTheory.Presheaf.Restriction

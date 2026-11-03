@@ -23,9 +23,4 @@ universe u
 
 namespace IsRegularLocalRing
 
-/-- A complete regular local domain is an `N-2` ring. -/
-theorem isN2Ring_of_completeLocal
-    {R : Type u} [CommRing R] [IsDomain R] [IsCompleteLocalRing R]
-    [IsRegularLocalRing R] : IsN2Ring R := sorry
-
 end IsRegularLocalRing

@@ -31,14 +31,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-/-- A coherent module on a Noetherian algebraic space is annihilated by some natural-number
-power of a quasi-coherent ideal sheaf if and only if its support is contained set-theoretically
-in the closed subspace defined by that ideal. -/
-theorem exists_idealPowerProductSubobject_eq_bot_iff_moduleSupport_subset
-    {S : Scheme.{u}} {X : AlgebraicSpace S} [IsNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (I : IdealSubobject X) [IsQuasiCoherent I] :
-    (∃ n : ℕ, idealPowerProductSubobject I F n = ⊥) ↔
-      moduleSupport F ⊆ Set.range (Points.map (subschemeι I)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

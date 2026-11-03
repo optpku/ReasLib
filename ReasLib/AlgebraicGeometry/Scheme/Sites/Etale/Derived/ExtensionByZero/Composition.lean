@@ -39,25 +39,6 @@ variable [Abelian (Sheaf B.smallEtaleTopology (ModuleCat.{v} Λ))]
 variable [HasDerivedCategory (Sheaf B.smallEtaleTopology (ModuleCat.{v} Λ))]
 variable [Abelian (Sheaf C.smallEtaleTopology (ModuleCat.{v} Λ))]
 variable [HasDerivedCategory (Sheaf C.smallEtaleTopology (ModuleCat.{v} Λ))]
-variable [(etaleExtensionByZero j (ModuleCat.{v} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero j (ModuleCat.{v} Λ))]
-variable [PreservesFiniteColimits (etaleExtensionByZero j (ModuleCat.{v} Λ))]
-variable [(etaleExtensionByZero k (ModuleCat.{v} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero k (ModuleCat.{v} Λ))]
-variable [PreservesFiniteColimits (etaleExtensionByZero k (ModuleCat.{v} Λ))]
-variable [(etaleExtensionByZero (j ≫ k) (ModuleCat.{v} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero (j ≫ k) (ModuleCat.{v} Λ))]
-variable [PreservesFiniteColimits (etaleExtensionByZero (j ≫ k) (ModuleCat.{v} Λ))]
-
-/-- Derived extension by zero along a composite étale morphism is the
-composite of the derived extension-by-zero functors. -/
-def etaleDerivedExtensionByZeroCompIso :
-    etaleDerivedExtensionByZero j Λ ⋙ etaleDerivedExtensionByZero k Λ ≅
-      etaleDerivedExtensionByZero (j ≫ k) Λ :=
-  (ExactFunctor.MapDerivedCategory.compFunctorIso
-    (ExactFunctor.of (etaleExtensionByZero j (ModuleCat.{v} Λ)))
-    (ExactFunctor.of (etaleExtensionByZero k (ModuleCat.{v} Λ)))).symm ≪≫
-  Functor.MapDerivedCategory.functorIso (etaleExtensionByZeroCompIso j k Λ)
 
 end AlgebraicGeometry.Scheme.Etale
 

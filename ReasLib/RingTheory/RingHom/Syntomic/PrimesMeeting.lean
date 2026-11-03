@@ -26,14 +26,6 @@ def SyntomicAtPrimesMeeting {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
 namespace SyntomicAtPrimesMeeting
 
-/-- Syntomicity at primes meeting `M` is equivalent to: every non-syntomic prime
-of the target is disjoint from `M`. -/
-theorem iff {R : Type u} {S : Type v} [CommRing R] [CommRing S]
-    (f : R →+* S) (M : Submonoid S) :
-    f.SyntomicAtPrimesMeeting M ↔
-      ∀ q : PrimeSpectrum S, ¬ f.SyntomicAtPrime q → M ≤ q.asIdeal.primeCompl :=
-  sorry
-
 end SyntomicAtPrimesMeeting
 
 end RingHom

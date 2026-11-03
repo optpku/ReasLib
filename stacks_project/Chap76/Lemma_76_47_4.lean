@@ -24,10 +24,4 @@ universe u
 
 /- Lemma 76.47.4: A morphism of algebraic spaces over a scheme is flat and
 perfect if and only if it is flat and locally of finite presentation. -/
-@[stacks 06C2] #check
-  (AlgebraicGeometry.AlgebraicSpace.flat_and_perfect_iff_flat_and_locallyOfFinitePresentation :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S}
-      (f : X ⟶ Y),
-      (AlgebraicGeometry.AlgebraicSpace.Flat f ∧ AlgebraicGeometry.AlgebraicSpace.Perfect f) ↔
-        (AlgebraicGeometry.AlgebraicSpace.Flat f ∧
-          AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation f))
+

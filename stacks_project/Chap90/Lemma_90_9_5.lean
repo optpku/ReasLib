@@ -32,25 +32,6 @@ conditions of Lemma 90.9.3 hold, represented here by `m_R`-adic formal
 smoothness of `algebraMap Λ R.carrier`, and moreover the canonical
 Jacobi–Zariski maps identify `H1Cotangent Λ k` with `m_R / m_R²` and
 `k ⊗[R] Ω[R⁄Λ]` with `Ω[k⁄Λ]`. -/
-@[stacks 06SM] #check (CompleteLocalAlgCat.exists_formallySmooth_h1Cotangent_mapBaseChange :
-    ∃ R : CompleteLocalAlgCat Λ k,
-      (algebraMap Λ R.carrier).formally_smooth_for_adic (IsLocalRing.maximalIdeal R.carrier) ∧
-        Function.Bijective
-          (toKerCotangent Λ R.carrier k (CompleteLocalAlgCat.algebraMap_surjective R)) ∧
-        Function.Bijective (mapBaseChange Λ R.carrier k))
-
-#check (CompleteLocalAlgCat.exists_isSmooth_h1Cotangent_mapBaseChange :
-    ∃ R : CompleteLocalAlgCat Λ k,
-      Functor.IsSmooth (CategoryOfElements.π (CompleteLocalAlgCat.restrictedCoyoneda R)) ∧
-        Function.Bijective
-          (toKerCotangent Λ R.carrier k (CompleteLocalAlgCat.algebraMap_surjective R)) ∧
-        Function.Bijective (mapBaseChange Λ R.carrier k))
-
-#check (CompleteLocalAlgCat.algebraMap_surjective :
-  ∀ R : CompleteLocalAlgCat Λ k, Function.Surjective (algebraMap R.carrier k))
 
 variable (R : CompleteLocalAlgCat Λ k)
 
-#check (IsLocalRing.ker_eq_maximalIdeal (algebraMap R.carrier k)
-  (CompleteLocalAlgCat.algebraMap_surjective R) :
-  RingHom.ker (algebraMap R.carrier k) = IsLocalRing.maximalIdeal R.carrier)

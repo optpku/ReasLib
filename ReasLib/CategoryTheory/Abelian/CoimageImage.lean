@@ -27,11 +27,4 @@ variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
 variable {X Y : C} (f : X ⟶ Y)
 variable [HasKernel f] [HasCokernel f] [HasCokernel (kernel.ι f)] [HasKernel (cokernel.π f)]
 
-/-- Lemma 12.3.12: the coimage-image comparison is the unique morphism whose composite with
-the canonical epimorphism and monomorphism recovers `f`. -/
-@[stacks 0107]
-theorem coimageImageComparison_unique :
-    ∃! g : CategoryTheory.Abelian.coimage f ⟶ CategoryTheory.Abelian.image f,
-      CategoryTheory.Abelian.coimage.π f ≫ g ≫ CategoryTheory.Abelian.image.ι f = f := sorry
-
 end CategoryTheory.Abelian

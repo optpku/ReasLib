@@ -30,13 +30,6 @@ variable [CompactSpace Y0] [QuasiSeparatedSpace Y0]
 
 /- Lemma 32.8.6: in the notation and assumptions of Situation 32.8.1, if the limit base change
 of `f0` is separated, then some stagewise base change is separated at a stage `i ≥ i0`. -/
-@[stacks 01ZQ] #check
-  (AlgebraicGeometry.Scheme.Limit.QcqsMorphismBaseChange.exists_isSeparated_stage_of_limitHom
-    (AlgebraicGeometry.Scheme.Limit.QcqsMorphismBaseChange.ofCone
-      D i0 X0 Y0 c hc x0 y0 f0 hf0) :
-    IsSeparated (pullback.snd f0 (pullback.fst y0 (c.π.app i0))) →
-      ∃ (i : I) (hi0i : i0 ≤ i),
-        IsSeparated (pullback.snd f0 (pullback.fst y0 (D.map (homOfLE hi0i)))))
 
 end
 

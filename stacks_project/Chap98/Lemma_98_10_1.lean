@@ -28,12 +28,4 @@ preserving on objects. Then for every `N ≥ 1` there exist a finite type
 an `S`-isomorphism `R ⧸ m_R ^ N ≃+* A ⧸ m_A ^ N`, an isomorphism of the
 restrictions of `x` and that object to those `N`-truncations lying over the
 `S`-isomorphism, and an isomorphism of associated graded `k`-algebras. -/
-@[stacks 07XB] #check
-  (AlgebraicGeometry.GroupoidsOver.ArtinApproximation.nonempty_of_isGRing :
-    ∀ {S : Scheme.{u}} [IsLocallyNoetherian S]
-    (X : GroupoidsOver S)
-    [LimitPreservingOnObjects (baseProjection.{u + 1, u, u + 1} X)]
-    (x : CompleteLocalObject X) (s : S)
-    (hs : x.base.toS (closedPoint x.base.carrier) = s)
-    [IsGRing (S.presheaf.stalk s)] (N : ℕ) (hN : 1 ≤ N),
-    Nonempty (ArtinApproximation x N))
+

@@ -31,17 +31,4 @@ namespace AlgebraicGeometry.Scheme.HigherDirectImage
 
 variable {X S : Scheme.{u}}
 
-/-- For a quasi-compact, quasi-separated morphism with affine target, global cohomology is
-isomorphic to the degree-zero global cohomology of the corresponding higher direct image. -/
-@[stacks 01XK]
-theorem globalCohomology_iso_degreeZero
-    (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f] [IsAffine S]
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent]
-    (q : ℕ) :
-    IsIsomorphic
-      (((SheafOfModules.toSheaf X.ringCatSheaf).obj ℱ).H' q (⊤ : Opens X))
-      (((SheafOfModules.toSheaf S.ringCatSheaf).obj
-        (AlgebraicGeometry.RingedSpace.Hom.higherDirectImageModule f.toShHom ℱ q)).H'
-          0 (⊤ : Opens S)) := sorry
-
 end AlgebraicGeometry.Scheme.HigherDirectImage

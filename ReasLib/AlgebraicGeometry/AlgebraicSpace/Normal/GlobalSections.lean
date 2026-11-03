@@ -24,17 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The ring of global sections of a normal integral algebraic space is a domain and a
-normal ring. -/
-@[stacks 0BH3]
-theorem isNormalDomain_globalSectionsRing {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsNormal X] [IsIntegral X] :
-    IsDomain (globalSectionsRing X) ∧ IsNormalRing (globalSectionsRing X) :=
-  sorry
-
-/-- The ring of global sections of a normal integral algebraic space is normal. -/
-instance instIsNormalRing_globalSectionsRing {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsNormal X] [IsIntegral X] : IsNormalRing (globalSectionsRing X) :=
-  (isNormalDomain_globalSectionsRing (X := X)).2
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -58,20 +58,4 @@ abbrev moduleCechCohomology
     (ℱ : X.Modules) (p : ℕ) : AddCommGrpCat.{u} :=
   (moduleCechCohomologyFunctor 𝒰 p).obj ℱ
 
-/-- The Čech-complex functor evaluated at a module is the corresponding
-objectwise Čech complex. -/
-@[simp]
-theorem moduleCechComplexFunctor_obj
-    {X : RingedSpace.{u}} {ι : Type u} (𝒰 : ι → Opens X.carrier)
-    (ℱ : X.Modules) :
-    (moduleCechComplexFunctor 𝒰).obj ℱ = moduleCechComplex 𝒰 ℱ := sorry
-
-/-- The degree-`p` Čech-cohomology functor evaluated at a module is the
-corresponding objectwise Čech cohomology group. -/
-@[simp]
-theorem moduleCechCohomologyFunctor_obj
-    {X : RingedSpace.{u}} {ι : Type u} (𝒰 : ι → Opens X.carrier)
-    (ℱ : X.Modules) (p : ℕ) :
-    (moduleCechCohomologyFunctor 𝒰 p).obj ℱ = moduleCechCohomology 𝒰 ℱ p := sorry
-
 end AlgebraicGeometry.RingedSpace

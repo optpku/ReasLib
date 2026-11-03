@@ -77,21 +77,6 @@ noncomputable def sectionsPullback (f : X ⟶ Y) (F : Y.Modules) :
   fun s ↦ RingedSpace.sectionFromTop ((pullback f).obj F)
     ((globalSectionsPullback f F).hom (s.1 (Opposite.op ⊤)))
 
-/-- Evaluating a pulled-back compatible section is restriction of its pulled-back top value. -/
-@[simp, stacks 01BH "pulled-back section evaluation"]
-theorem sectionsPullback_apply
-    (f : X ⟶ Y) (F : Y.Modules) (s : F.sections) (U : (X.Opens)ᵒᵖ) :
-    (sectionsPullback f F s).1 U =
-      ((pullback f).obj F).val.map (RingedSpace.topOpenRestriction U)
-        ((globalSectionsPullback f F).hom (s.1 (Opposite.op ⊤))) := sorry
-
-/-- Evaluation at the top open recovers the pullback map on top-open module values. -/
-@[simp, stacks 01BH "pulled-back section top evaluation"]
-theorem sectionsPullback_apply_top
-    (f : X ⟶ Y) (F : Y.Modules) (s : F.sections) :
-    (sectionsPullback f F s).1 (Opposite.op (⊤ : X.Opens)) =
-      (globalSectionsPullback f F).hom (s.1 (Opposite.op ⊤)) := sorry
-
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry.Scheme.Hom
@@ -137,13 +122,6 @@ noncomputable def sectionsMod
     (F : X.Modules) : ModuleCat Γ(Y, V) :=
   @ModuleCat.of Γ(Y, V) _ Γ(F, U) _ (sectionsModule f V U hU F)
 
-/-- The bundled section module is independent of the proof of the open containment. -/
-@[stacks 01BH "bundled section module proof independence"]
-theorem sectionsMod_proof_irrel
-    (f : X ⟶ Y) (V : Y.Opens) (U : X.Opens) (hU hU' : U ≤ f ⁻¹ᵁ V)
-    (F : X.Modules) :
-    sectionsMod f V U hU F = sectionsMod f V U hU' F := sorry
-
 /-- Sections of `F` on `U`, bundled as an `R`-module through `f : X ⟶ Spec R`. -/
 @[stacks 01BH "bundled scheme section module over an affine base"]
 noncomputable def sectionsModOverSpec
@@ -151,15 +129,5 @@ noncomputable def sectionsModOverSpec
     (F : X.Modules) : ModuleCat R :=
   @ModuleCat.of R _ Γ(F, U) _
     (Module.compHom Γ(F, U) (sectionsMap f U))
-
-/-- The scalar actions on `Γ(F, U)` induced by `Γ(Y, V) → Γ(X, U)` form a scalar tower. -/
-@[stacks 01BH "scheme section scalar tower"]
-theorem sectionsModule_isScalarTower
-    (f : X ⟶ Y) (V : Y.Opens) (U : X.Opens) (hU : U ≤ f ⁻¹ᵁ V)
-    (F : X.Modules) :
-    @IsScalarTower Γ(Y, V) Γ(X, U) Γ(F, U)
-      (sectionsAlgebra f V U hU).toSMul
-      (inferInstance : SMul Γ(X, U) Γ(F, U))
-      (sectionsModule f V U hU F).toSMul := sorry
 
 end AlgebraicGeometry.Scheme.Hom

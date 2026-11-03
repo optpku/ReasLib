@@ -48,25 +48,11 @@ abbrev isFiberedInSetoids (C : Type u) [Category.{v} C] :
     ObjectProperty (BasedCategory.{vS, w} C) :=
   fun X ↦ Functor.IsFibered.InSetoids X.p
 
-/-- Being fibred in setoids implies being fibred in groupoids as an inequality of the canonical
-object properties on `BasedCategory C`. -/
-theorem isFiberedInSetoids.le_isFiberedInGroupoids :
-    (isFiberedInSetoids C : ObjectProperty (BasedCategory.{vS, w} C)) ≤
-      (isFiberedInGroupoids C : ObjectProperty (BasedCategory.{vS, w} C)) := sorry
 /- Proof strategy: apply `Functor.IsFibered.InSetoids.toInGroupoids` to each projection. -/
 
-/-- Being fibred in setoids is invariant under equivalence in the fixed bicategory
-`BasedCategory C`. -/
-theorem inSetoids_iff_of_equivalence
-    {X Y : BasedCategory.{vS, w} C} (e : X ≌ Y) :
-    Functor.IsFibered.InSetoids X.p ↔ Functor.IsFibered.InSetoids Y.p := sorry
 /- Proof strategy: transport the groupoid-fibration component along the based equivalence and
 transport faithfulness in both directions through its quasi-inverse. -/
 
-/-- Being fibred in setoids is invariant under equivalence over the fixed base, so the selected
-full subbicategory is replete. -/
-instance isFiberedInSetoids.isClosedUnderEquivalences (C : Type u) [Category.{v} C] :
-    (isFiberedInSetoids C).IsClosedUnderEquivalences := sorry
 /- Proof strategy: apply `inSetoids_iff_of_equivalence` in the forward direction. -/
 
 end BasedCategory
@@ -88,23 +74,6 @@ based-category representations. -/
 abbrev toBased : StrictPseudofunctor
     (FiberedCategoryOver.Setoids C) (BasedCategory.{vS, w} C) :=
   ObjectProperty.FullSubbicategory.ι _
-
-variable (C) in
-/-- Forget thinness from categories fibred in setoids. Since both owners are full
-subbicategories of the same `BasedCategory C`, this strict pseudofunctor canonically acts on
-objects, `1`-morphisms, and `2`-morphisms. -/
-def toGroupoids : StrictPseudofunctor
-    (FiberedCategoryOver.Setoids C) (FiberedCategoryOver.Groupoids C) :=
-  FullSubbicategory.ιOfLE BasedCategory.isFiberedInSetoids.le_isFiberedInGroupoids
-
-variable (C) in
-/-- Forget the setoid-fibre refinement while retaining the underlying fibred category. This is
-the canonical composite of forgetting thinness and then forgetting the groupoid-fibre
-refinement. -/
-@[stacks 02Y1 "forget setoid fibres to a fibred category"]
-def toFibered : StrictPseudofunctor
-    (FiberedCategoryOver.Setoids C) (FiberedCategoryOver C) :=
-  (toGroupoids C).comp (FiberedCategoryOver.Groupoids.toFibered C)
 
 /- Axiom audit: `toFibered` introduces no new data choice. Its non-Prop object, morphism, and
 `2`-morphism actions are inherited from the two canonical forgetful strict pseudofunctors;
@@ -133,10 +102,6 @@ abbrev total (X : FiberedCategoryOver.Setoids C) :=
 abbrev p (X : FiberedCategoryOver.Setoids C) :=
   X.toBasedCategory.p
 
-/-- The canonical projection of `ofFunctor p` is the supplied functor `p`. -/
-@[simp]
-theorem ofFunctor.p {S : Type w} [Category.{vS} S] (p : S ⥤ C)
-    [Functor.IsFibered.InSetoids p] : (ofFunctor p).p = p := sorry
 /- Proof strategy: unfold `ofFunctor`, `FiberedCategoryOver.Setoids.p`, and
 `BasedCategory.ofFunctor`; the stored projection is definitionally `p`. -/
 
@@ -148,15 +113,9 @@ instance coeBasedCategory : CoeOut (FiberedCategoryOver.Setoids C) (BasedCategor
 instance projectionInSetoids (X : FiberedCategoryOver.Setoids C) :
     Functor.IsFibered.InSetoids X.p := X.property
 
-/-- Every hom-category of categories fibred in setoids is thin. -/
-@[stacks 02Y1 "setoid-fibred Hom categories are thin"]
-instance homIsThin (X Y : FiberedCategoryOver.Setoids C) : Quiver.IsThin (X ⟶ Y) := sorry
 /- Proof strategy: each vertical based natural-transformation component is identified by
 faithfulness of the target projection. -/
 
-/-- Categories fibred in setoids form a `(2,1)`-category. -/
-@[stacks 02Y1 "categories fibred in setoids are locally groupoidal"]
-instance locallyGroupoid : IsLocallyGroupoid (FiberedCategoryOver.Setoids C) := sorry
 /- Proof strategy: use the groupoid-fibred structure of the target projection in each ambient
 based-functor hom category. -/
 

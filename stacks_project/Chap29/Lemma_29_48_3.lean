@@ -24,6 +24,4 @@ The reusable composition API is maintained in
 -/
 
 /- Lemma 29.48.3: finite locally free scheme morphisms are closed under composition. -/
-@[stacks 02KC] #check (AlgebraicGeometry.IsFiniteLocallyFree.comp :
-  ∀ {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z},
-    IsFiniteLocallyFree f → IsFiniteLocallyFree g → IsFiniteLocallyFree (f ≫ g))
+

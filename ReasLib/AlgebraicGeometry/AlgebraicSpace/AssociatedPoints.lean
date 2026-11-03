@@ -27,21 +27,4 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}} (X : AlgebraicSpace S)
 
-/-- On a locally Noetherian algebraic space, the associated points of `X` are its
-weakly associated points. -/
-def associatedPoints [IsLocallyNoetherian X] : Set (Points X) :=
-  X.weakAss
-
-/-- On a locally Noetherian algebraic space, the associated points of `X` equal
-`WeakAss(X)`. -/
-theorem associatedPoints_eq_weakAss [IsLocallyNoetherian X] :
-    associatedPoints X = X.weakAss :=
-  rfl
-
-/-- Membership in the associated locus of a locally Noetherian algebraic space is
-membership in its weakly associated locus. -/
-theorem mem_associatedPoints_iff [IsLocallyNoetherian X] (x : Points X) :
-    x ∈ associatedPoints X ↔ x ∈ X.weakAss :=
-  Iff.rfl
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -25,37 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.tensorOXMap :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-    {M N : ModuleCat.{u} (globalSectionsRing X)} (f : M ⟶ N),
-    AlgebraicGeometry.AlgebraicSpace.tensorOX X M ⟶
-      AlgebraicGeometry.AlgebraicSpace.tensorOX X N)
-
-#check (AlgebraicGeometry.AlgebraicSpace.tensorOXFunctor :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    ModuleCat.{u} (globalSectionsRing X) ⥤ X.Modules)
-
-#check (AlgebraicGeometry.AlgebraicSpace.tensorOXFunctor_obj :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) (M : ModuleCat.{u} (globalSectionsRing X)),
-    (tensorOXFunctor X).obj M = AlgebraicGeometry.AlgebraicSpace.tensorOX X M)
-
-#check (AlgebraicGeometry.AlgebraicSpace.QCoh.tensorOX :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    ModuleCat.{u} (globalSectionsRing X) ⥤ QCoh X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.QCoh.tensorOX_obj :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) (M : ModuleCat.{u} (globalSectionsRing X)),
-    ((QCoh.tensorOX X).obj M).obj = (tensorOXFunctor X).obj M)
-
-#check (AlgebraicGeometry.AlgebraicSpace.QCoh.tensorOX.additive :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsAffine X], (QCoh.tensorOX X).Additive)
-
-#check (AlgebraicGeometry.AlgebraicSpace.QCoh.tensorOX.preservesFiniteLimits :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsAffine X],
-    PreservesFiniteLimits (QCoh.tensorOX X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.QCoh.tensorOX.preservesFiniteColimits :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsAffine X],
-    PreservesFiniteColimits (QCoh.tensorOX X))
-
 end AlgebraicGeometry.AlgebraicSpace

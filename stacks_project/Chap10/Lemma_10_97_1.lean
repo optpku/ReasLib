@@ -25,9 +25,6 @@ Noetherian ring. -/
 
 /- Lemma 10.97.1 (2) [stacks 00MA]: the short complex obtained by applying `AdicCompletion I`
 to a short exact sequence with finite middle term is short exact. -/
-@[stacks 00MA]
-#check @AdicCompletion.mapShortComplex
-#check @AdicCompletion.mapShortComplex_shortExact_of_finite
 
 /- Lemma 10.97.1 (3): the canonical tensor comparison identifies the completion of a finite
 module over a Noetherian ring. -/

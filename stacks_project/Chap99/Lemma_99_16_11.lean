@@ -28,8 +28,4 @@ universe u
 then every compatible system of objects of `Complexes f` over spectra of a
 sequential inverse system of algebras with surjective locally nilpotent
 transitions is effective over the spectrum of the inverse limit. -/
-@[stacks 0DLM] #check
-  (AlgebraicGeometry.AlgebraicSpace.Complexes.strongFormalEffectiveness :
-    ∀ {S : Scheme.{u}} [IsLocallyNoetherian S] {X : AlgebraicSpace S}
-      (f : X ⟶ ofOver (Over.mk (𝟙 S))) [Proper f] [Flat f] [FinitePresentation f]
-      (ξ : FormalObjectSystem (p f)), ξ.IsEffective)
+

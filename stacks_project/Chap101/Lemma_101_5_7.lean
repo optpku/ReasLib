@@ -17,7 +17,4 @@ universe u
 /- Lemma 101.5.7: For an algebraic stack with a presentation, the canonical square from
 its stabilizer algebraic space to the presentation object space and from its inertia
 stack to the stack is a fibre product. -/
-@[stacks 06PR] #check
-  (AlgebraicGeometry.AlgebraicStack.Inertia.presentationInertiaCone_isBilimit :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X] (P : Presentation X),
-      (AlgebraicGeometry.AlgebraicStack.Inertia.presentationInertiaCone P).IsBilimit)
+

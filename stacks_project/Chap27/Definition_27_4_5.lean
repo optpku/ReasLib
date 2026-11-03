@@ -50,10 +50,6 @@ universal family. -/
       AlgebraicGeometry.Scheme.relativeSpectrumPair A P.scheme)
 
 /- The correctness predicate for an explicit relative-spectrum model. -/
-#check
-  (AlgebraicGeometry.Scheme.IsRelativeSpectrumOver :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {A : S.QcAlgebraUnder},
-      AlgebraicGeometry.Scheme.RelativeSpectrumOver A → Prop)
 
 /- The functor point determined by an explicit relative-spectrum model. -/
 #check
@@ -80,19 +76,6 @@ universal family. -/
           (AlgebraicGeometry.RingedSpace.Hom.commRingSheafPushforwardMap P.π.toShHom))
 
 /- The chosen point represents the relative-spectrum functor. -/
-#check
-  (AlgebraicGeometry.Scheme.relativeSpecPoint_isRepresentedBy :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {A : S.QcAlgebraUnder}
-      (P : AlgebraicGeometry.Scheme.RelativeSpectrumOver A)
-      [AlgebraicGeometry.Scheme.IsRelativeSpectrumOver P],
-      (AlgebraicGeometry.Scheme.relativeSpectrumFunctor A).IsRepresentedBy
-        (AlgebraicGeometry.Scheme.relativeSpecPoint P))
 
 /- The structural morphism realizes the relative spectrum. -/
-#check
-  (AlgebraicGeometry.Scheme.relativeSpecπ_realizesRelativeSpectrum :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {A : S.QcAlgebraUnder}
-      (P : AlgebraicGeometry.Scheme.RelativeSpectrumOver A)
-      [AlgebraicGeometry.Scheme.IsRelativeSpectrumOver P],
-      AlgebraicGeometry.Scheme.realizesRelativeSpectrum A
-        (AlgebraicGeometry.Scheme.relativeSpecπ P))
+

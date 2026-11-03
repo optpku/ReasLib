@@ -26,14 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Spaces
 
-/-- The stack of flat, proper, finitely presented families of algebraic spaces
-of relative dimension at most one over schemes over `S` is algebraic. -/
-instance Curves.instAlgebraicStack (S : Scheme.{u}) :
-    CohStack.AlgebraicStack (Curves.toGroupoids S) := sorry
-
-/-- The stack of families of curves equipped with a map from their base scheme
-to an algebraic space `B` over `S` is algebraic. -/
-instance CurvesGroupoidsOver.instAlgebraicStack {S : Scheme.{u}} (B : AlgebraicSpace S) :
-    CohStack.AlgebraicStack (CurvesGroupoidsOver.toGroupoids B) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Spaces

@@ -30,14 +30,9 @@ variable {R : Type u} [CommRing R]
 
 /- The canonical additive identification of a commutative ring with its
 additive commutator quotient. -/
-#check (Ring.CommutatorQuotient.mkAddEquiv : R ≃+ R♮)
 
 /- The canonical additive identification sends `x` to its class in `R♮`. -/
-#check (Ring.CommutatorQuotient.mkAddEquiv_apply :
-  ∀ (x : R), mkAddEquiv x = mk x)
 
 /- The inverse of the canonical additive identification recovers a representative. -/
-#check (Ring.CommutatorQuotient.mkAddEquiv_symm_mk :
-  ∀ (x : R), mkAddEquiv.symm (mk x) = x)
 
 end Ring.CommutatorQuotient

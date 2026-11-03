@@ -24,7 +24,4 @@ universe u
 
 /- Lemma 70.15.1: if `f : X ⟶ Y` is a finite surjective morphism of algebraic
 spaces over a scheme `S` and `X` is affine, then `Y` is affine. -/
-@[stacks 07VS] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsAffine.of_isFinite_surjective :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [Surjective f] [IsFinite f] [IsAffine X], IsAffine Y)
+

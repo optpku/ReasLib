@@ -29,20 +29,6 @@ namespace CategoryTheory
 
 namespace FilteredObject
 
-/-- For a finite filtration, graded-piece injectivity is equivalent to the corresponding lifting
-property for filtered morphisms with monomorphic graded-piece maps. -/
-theorem injective_gradedPiece_iff_factors {C : Type u} [Category.{v} C] [Abelian C]
-    {I : FilteredObject C} (hI : IndexedFiltration.IsFinite I.filtration) :
-    (∀ p : ℤ, Injective (I.gradedPiece p)) ↔
-      ∀ {A B : FilteredObject C} (hA : IndexedFiltration.IsFinite A.filtration)
-        (hB : IndexedFiltration.IsFinite B.filtration) (α : FilteredObject.Hom A B)
-        (f : FilteredObject.Hom A I),
-        (∀ p : ℤ,
-          Mono (Limits.cokernel.map (A.filtration.succInclusion p)
-            (B.filtration.succInclusion p) (α.stageMap (p + 1)) (α.stageMap p)
-            (FilteredObject.Hom.succInclusion_naturality α p))) →
-          ∃ g : FilteredObject.Hom B I, FilteredObject.Hom.comp α g = f := sorry
-
 end FilteredObject
 
 end CategoryTheory

@@ -57,6 +57,5 @@ category. -/
 /- Companion bridge recall: replacing a coverage by the later canonical set of tautologically
 equivalent coverings does not change the associated Grothendieck topology. This matches the
 remark's cited route through the associated topology and the later covering-family modification. -/
-#check @Coverage.tautologicalClosure_toGrothendieck
 
 end CategoryTheory

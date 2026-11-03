@@ -49,13 +49,6 @@ This is the canonical mathlib owner theorem `GrothendieckTopology.intersection_c
 for the corresponding Stacks clause. -/
 @[stacks 00Z5] #check @intersection_covering
 
-/-- Lemma 7.47.7 (00Z5) (1): a finite intersection of covering sieves on `U` is covering. The empty
-intersection is the maximal sieve, as required by the topology axioms. -/
-@[stacks 00Z5 "(1) finite intersections"]
-theorem finite_iInf_covering {ι : Type w} [Finite ι]
-    (S : ι → Sieve U) (hS : ∀ i, S i ∈ J U) :
-    (⨅ i, S i) ∈ J U := sorry
-
 /- Lemma 7.47.7 (2): if a sieve `S` on `U` is covering for `J` and `S ≤ S'`, then the larger
 sieve `S'` is also covering. This is the canonical mathlib owner theorem
 `GrothendieckTopology.superset_covering`. -/

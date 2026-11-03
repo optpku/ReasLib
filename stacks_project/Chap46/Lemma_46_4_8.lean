@@ -21,12 +21,5 @@ universe u
 namespace ModuleValuedFunctor
 
 /- Lemma 46.4.8 -/
-@[stacks 06ZG] #check (ModuleValuedFunctor.ext_tensorExtension_subsingleton :
-  (A : CommRingCat.{u}) → (M P : ModuleCat.{u} A) →
-      [Module.FinitePresentation A P] → (i : ℕ) → 0 < i →
-      Subsingleton (@Abelian.Ext _ (ModuleValuedFunctor.bundled.{u, u} A).str
-        (ModuleValuedFunctor.bundledAbelian A) (ModuleValuedFunctor.bundledHasExt A)
-        ((ModuleValuedFunctor.tensorExtensionFunctor A).obj P)
-        ((ModuleValuedFunctor.tensorExtensionFunctor A).obj M) i))
 
 end ModuleValuedFunctor

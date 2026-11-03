@@ -29,19 +29,4 @@ namespace Derivation
 
 variable {R : Type u} [CommRing R] [IsRegularRing R] {f : R}
 
-/-- Primitive form of Lemma 15.48.2: a derivation taking `f` to a unit modulo `(f)` makes the
-principal quotient regular. -/
-@[stacks 07PF "regular principal quotient from a derivation"]
-theorem isRegularRing_quotient_principalIdeal_of_isUnit (D : Derivation ℤ R R)
-    (hDf : IsUnit (Ideal.Quotient.mk (principalIdeal f) (D f))) :
-    IsRegularRing (R ⧸ principalIdeal f) := sorry
-
-/-- Lemma 15.48.2: if some derivation takes `f` to a unit modulo `(f)`, then the principal
-quotient `R ⧸ (f)` is regular. -/
-@[stacks 07PF "Lemma 15.48.2"]
-theorem isRegularRing_quotient_principalIdeal_of_exists
-    (hD : ∃ D : Derivation ℤ R R,
-      IsUnit (Ideal.Quotient.mk (principalIdeal f) (D f))) :
-    IsRegularRing (R ⧸ principalIdeal f) := sorry
-
 end Derivation

@@ -18,9 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An unramified flat morphism of algebraic spaces is formally étale. -/
-instance Unramified.toFormallyEtale {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [Unramified f] [Flat f] : FormallyEtale f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

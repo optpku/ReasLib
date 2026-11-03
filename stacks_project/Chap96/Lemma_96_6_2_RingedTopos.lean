@@ -19,13 +19,5 @@ open scoped Bicategory
 universe u
 variable {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y) (τ : StandardTopology)
 
-#check (AlgebraicGeometry.GroupoidsOver.associatedStructureSheafInverseImageIso f τ :
-  ((toFunctor f).sheafPushforwardContinuous RingCat.{u}
-    (X.associatedTopology τ) (Y.associatedTopology τ)).obj
-    (AlgebraicGeometry.GroupoidsOver.associatedStructureSheaf Y τ) ≅
-    AlgebraicGeometry.GroupoidsOver.associatedStructureSheaf X τ)
-
 variable [AlgebraicGeometry.GroupoidsOver.HasSmallAssociatedTypeSections f τ]
-#check (AlgebraicGeometry.GroupoidsOver.associatedRingedToposHom f τ :
-  RingedSite.ToposHom (AlgebraicGeometry.GroupoidsOver.associatedRingedSite X τ)
-    (AlgebraicGeometry.GroupoidsOver.associatedRingedSite Y τ))
+

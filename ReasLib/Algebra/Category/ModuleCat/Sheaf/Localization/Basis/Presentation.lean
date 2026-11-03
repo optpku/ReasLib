@@ -39,31 +39,6 @@ variable (R : Sheaf J RingCat.{w}) (B : Set C)
 variable [∀ U : C, (restriction R U : SheafOfModules.{w} R ⥤
   SheafOfModules.{w} (R.over U)).IsRightAdjoint]
 
-/-- Equation 18.30.7.2: the property of admitting a cokernel presentation by a map between
-finite coproducts of localized structure modules associated to objects of `B`. -/
-@[stacks 093D]
-abbrev finitePresentation : ObjectProperty (SheafOfModules.{w} R) :=
-  (structureModuleFunctor R).finiteCokernelPresentation B
-
-private theorem finitePresentation_weakSerre_of_closure
-    [Abelian (SheafOfModules.{w} R)]
-    (hKernels : CategoryTheory.Functor.FiniteCokernelPresentation.HasKernels
-      (structureModuleFunctor R) B)
-    (hCokernels : (finitePresentation R B).IsClosedUnderCokernels)
-    (hExtensions : (finitePresentation R B).IsClosedUnderExtensions) :
-    ObjectProperty.IsWeakSerreClass (finitePresentation R B) := by
-  -- Identify the additive structure inherited from `Abelian` with the native module structure.
-  letI : HasBinaryBiproducts (SheafOfModules.{w} R) :=
-    HasBinaryBiproducts.of_hasBinaryCoproducts
-  have criterion :=
-    CategoryTheory.Functor.FiniteCokernelPresentation.HasKernels.isWeakSerreClass
-      (G := structureModuleFunctor R) (B := B)
-  convert! criterion
-    (by convert! hKernels using 1; subsingleton)
-    (by convert! hCokernels using 1 <;> congr! 1 <;> subsingleton)
-    (by convert! hExtensions using 1 <;> congr! 1 <;> subsingleton) using 1
-  congr! 1; subsingleton
-
 /-- Lemma 18.30.6 (093B) (2), sieve-saturated specialization: enough objects in `B` give an
 epimorphism from a coproduct of localized structure modules to every module sheaf. -/
 @[stacks 093B "(2), sieve-saturated specialization"]
@@ -111,47 +86,6 @@ theorem exists_epi_from_coproduct
     ← PresheafOfModules.naturality_apply g.val b.op,
     ← PresheafOfModules.naturality_apply h.val b.op, hB W (hSB b hb)]
 
-/-- Lemma 18.30.7 (093C) (2), sieve-saturated specialization: enough basis objects and
-Grothendieck-topology quasi-compactness generate every module sheaf by finite presentations. -/
-@[stacks 093C "(2), sieve-saturated specialization"]
-theorem finitePresentation_ind
-    (h_enough : J.HasEnoughObjectsWithProperty (fun U ↦ U ∈ B))
-    (h_compact : GrothendieckTopology.Basis.IsQuasiCompact J B)
-    (M : SheafOfModules.{w} R) :
-    (finitePresentation R B).ind M := sorry
-
-/-- Lemma 18.30.8 (093E), sieve-saturated specialization: finite basis presentations are closed
-under cokernels. -/
-@[stacks 093E "sieve-saturated specialization"]
-theorem finitePresentation_isClosedUnderCokernels
-    (h_enough : J.HasEnoughObjectsWithProperty (fun U ↦ U ∈ B))
-    (h_compact : GrothendieckTopology.Basis.IsQuasiCompact J B) :
-    (finitePresentation R B).IsClosedUnderCokernels := sorry
-
-/-- Lemma 18.30.10 (093G), sieve-saturated specialization: quasi-compact pairwise overlaps make
-finite basis presentations closed under extensions. -/
-@[stacks 093G "sieve-saturated specialization"]
-theorem finitePresentation_isClosedUnderExtensions
-    (h_enough : J.HasEnoughObjectsWithProperty (fun U ↦ U ∈ B))
-    (h_compact : GrothendieckTopology.Basis.IsQuasiCompact J B)
-    (h_overlaps : GrothendieckTopology.Basis.HasQuasiCompactOverlaps J B) :
-    (finitePresentation R B).IsClosedUnderExtensions := sorry
-
-/-- Lemma 18.30.11 (093H), sieve-saturated specialization: the generator-kernel condition makes
-finite basis presentations a weak Serre class. -/
-@[stacks 093H "sieve-saturated specialization"]
-theorem finitePresentation_isWeakSerreClass
-    [Abelian (SheafOfModules.{w} R)]
-    (h_enough : J.HasEnoughObjectsWithProperty (fun U ↦ U ∈ B))
-    (h_compact : GrothendieckTopology.Basis.IsQuasiCompact J B)
-    (h_overlaps : GrothendieckTopology.Basis.HasQuasiCompactOverlaps J B)
-    (h_kernels : CategoryTheory.Functor.FiniteCokernelPresentation.HasKernels
-      (structureModuleFunctor R) B) :
-    ObjectProperty.IsWeakSerreClass (finitePresentation R B) := by
-  exact finitePresentation_weakSerre_of_closure R B h_kernels
-    (finitePresentation_isClosedUnderCokernels R B h_enough h_compact)
-    (finitePresentation_isClosedUnderExtensions R B h_enough h_compact h_overlaps)
-
 end SheafOfModules.Localization.Basis
 
 namespace SheafOfModules.Localization.Basis
@@ -177,46 +111,5 @@ theorem existsEpiFromCoproduct
   intro U
   obtain ⟨S, hS, hSB⟩ := hEnough U
   exact ⟨S, CategoryTheory.Coverage.Saturate.of U S hS, hSB⟩
-
-/-- Lemma 18.30.7 (093C) (2): enough basis objects that are quasi-compact for a chosen coverage
-generate every module sheaf under filtered colimits of finite basis presentations. -/
-@[stacks 093C "(2)"]
-theorem finitePresentationInd
-    (hEnough : K.HasEnoughObjectsWithProperty (fun U ↦ U ∈ B))
-    (hCompact : CategoryTheory.Coverage.Basis.IsQuasiCompact K B)
-    (M : SheafOfModules.{w} R) :
-    (finitePresentation R B).ind M := sorry
-
-/-- Lemma 18.30.8 (093E): under chosen-cover basis covering and quasi-compactness, finite basis
-presentations are closed under cokernels. -/
-@[stacks 093E]
-theorem finitePresentationClosedUnderCokernels
-    (hEnough : K.HasEnoughObjectsWithProperty (fun U ↦ U ∈ B))
-    (hCompact : CategoryTheory.Coverage.Basis.IsQuasiCompact K B) :
-    (finitePresentation R B).IsClosedUnderCokernels := sorry
-
-/-- Lemma 18.30.10 (093G): quasi-compact pairwise overlaps for chosen basis covers make finite
-basis presentations closed under extensions. -/
-@[stacks 093G]
-theorem finitePresentationClosedUnderExtensions
-    (hEnough : K.HasEnoughObjectsWithProperty (fun U ↦ U ∈ B))
-    (hCompact : CategoryTheory.Coverage.Basis.IsQuasiCompact K B)
-    (hOverlaps : CategoryTheory.Coverage.Basis.HasQuasiCompactOverlaps K B) :
-    (finitePresentation R B).IsClosedUnderExtensions := sorry
-
-/-- Lemma 18.30.11 (093H): under the chosen-cover basis hypotheses, the generator-kernel
-condition makes finite basis presentations a weak Serre class. -/
-@[stacks 093H]
-theorem finitePresentationIsWeakSerreClass
-    [Abelian (SheafOfModules.{w} R)]
-    (hEnough : K.HasEnoughObjectsWithProperty (fun U ↦ U ∈ B))
-    (hCompact : CategoryTheory.Coverage.Basis.IsQuasiCompact K B)
-    (hOverlaps : CategoryTheory.Coverage.Basis.HasQuasiCompactOverlaps K B)
-    (hKernels : CategoryTheory.Functor.FiniteCokernelPresentation.HasKernels
-      (structureModuleFunctor R) B) :
-    ObjectProperty.IsWeakSerreClass (finitePresentation R B) := by
-  exact finitePresentation_weakSerre_of_closure R B hKernels
-    (finitePresentationClosedUnderCokernels R B hEnough hCompact)
-    (finitePresentationClosedUnderExtensions R B hEnough hCompact hOverlaps)
 
 end SheafOfModules.Localization.Basis

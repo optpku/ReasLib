@@ -18,9 +18,4 @@ variable {C : Type u} [CategoryTheory.Category.{v} C]
 /- Definition 7.12.2: the topology on a site C is weaker than the canonical
 topology, or subcanonical, when every covering is a universal effective
 epimorphism. -/
-@[stacks 00WQ] #check
-  (CategoryTheory.GrothendieckTopology.subcanonical_iff_forall_cover_isUniversallyEffectiveEpimorphic :
-    ∀ (J : CategoryTheory.GrothendieckTopology C),
-      J.Subcanonical ↔
-        ∀ {X : C} (S : CategoryTheory.Sieve X),
-          S ∈ J X → S.IsUniversallyEffectiveEpimorphic)
+

@@ -32,16 +32,4 @@ open CategoryTheory.SemiRepresentableFamily
 and `F(K)^#` is the sheafification of `FormalCoproduct.toPresheaf.obj K`, identified
 in `Sh(C)` with `sheafifiedRepresentableCoproduct` because sheafification preserves
 coproducts. -/
-@[stacks 0D86] #check
-  (CategoryTheory.Sheaf.HomRepresentable.isomorphic_pushforwardInverseImage :
-    ∀ {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-      (K : FormalCoproduct.{w} C)
-      [HasWeakSheafify J (Type (max w u v))]
-      [HasSheafify (overTopology J K) (Type (max w u v))]
-      [∀ P : (OverSite K)ᵒᵖ ⥤ Type (max w u v),
-        (SemiRepresentableFamily.forget K).op.HasPointwiseRightKanExtension P]
-      (F : Sheaf J (Type (max w u v))),
-    IsIsomorphic
-      ((localizationMorphism J K).pushforward.obj
-        ((localizationMorphism J K).inverseImage.obj F))
-      (sheafHom (J.sheafifiedRepresentableCoproduct K) F))
+

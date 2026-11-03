@@ -27,11 +27,6 @@ variable (𝒜 : ℕ → σ) [GradedRing 𝒜]
 The scheme `Proj(S)` has the canonical morphism `Proj(S) ⟶ Spec(S₀)`, and on points this
 morphism sends a homogeneous prime ideal to its contraction along the degree-zero inclusion.
 -/
-@[stacks 01ME] #check
-  (AlgebraicGeometry.Proj.toSpecZero_base_asIdeal (𝒜 := 𝒜) :
-    ∀ x : ProjectiveSpectrum 𝒜,
-      ((AlgebraicGeometry.Proj.toSpecZero 𝒜).base x).asIdeal =
-        Ideal.comap (algebraMap (𝒜 0) A) x.asHomogeneousIdeal.toIdeal)
 
 #check
   (AlgebraicGeometry.Proj.toSpecZero 𝒜 : Proj 𝒜 ⟶ Spec (CommRingCat.of (𝒜 0)))

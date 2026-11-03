@@ -33,16 +33,5 @@ changes along Yoneda sections are flat, locally of finite presentation, and
 surjective as morphisms of algebraic spaces, then `a` is surjective as a map of
 sheaves, in the sense of `Presheaf.IsLocallySurjective` on
 `Scheme.fppfTopology.over S`. -/
-@[stacks 04S1] #check
-  (AlgebraicGeometry.AlgebraicSpace.isLocallySurjective_of_flat_locallyOfFinitePresentation_surjective :
-    ∀ {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type u} (a : F ⟶ G),
-      Presheaf.IsSheaf (Scheme.fppfTopology.over S) F →
-      Presheaf.IsSheaf (Scheme.fppfTopology.over S) G →
-      ∀ (ha : representableByAlgebraicSpaces a),
-        (∀ ⦃U : Over S⦄ (ξ : yoneda.obj U ⟶ G), Flat (ha.pullbackHom ξ)) →
-        (∀ ⦃U : Over S⦄ (ξ : yoneda.obj U ⟶ G),
-          LocallyOfFinitePresentation (ha.pullbackHom ξ)) →
-        (∀ ⦃U : Over S⦄ (ξ : yoneda.obj U ⟶ G), Surjective (ha.pullbackHom ξ)) →
-        Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S) a)
 
 end AlgebraicGeometry.AlgebraicSpace

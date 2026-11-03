@@ -26,19 +26,9 @@ open AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 68.14.2 (1): If `X` is a decent algebraic space over a scheme `S` and
 `Points X` is a singleton, then `X` is a scheme. -/
-@[stacks 047Z] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsScheme.of_singleton_points :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-      [IsDecent X] [Nonempty (Points X)] [Subsingleton (Points X)],
-      IsScheme X)
 
 /- Lemma 68.14.2 (2): If `X` is a reduced decent algebraic space over a scheme `S`
 and `Points X` is a singleton, then there exist a field `k` and a morphism
 `σ : Spec (.of k) ⟶ S` such that `X` is isomorphic over `S` to
 `ofOver (Over.mk σ)`. -/
-@[stacks 047Z] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_iso_spec_of_singleton :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-      [IsDecent X] [IsReduced X] [Nonempty (Points X)] [Subsingleton (Points X)],
-      ∃ (k : Type u) (_ : Field k) (σ : Spec (.of k) ⟶ S),
-        Nonempty (X ≅ ofOver (Over.mk σ)))
+

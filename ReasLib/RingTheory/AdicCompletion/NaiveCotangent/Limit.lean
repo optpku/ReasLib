@@ -36,34 +36,4 @@ variable (P : Presentation A B I ι)
 
 include noetherian finiteType
 
-/-- There is a constant Artin–Rees shift making the complex-level comparison
-`modToStageNatTrans` inverse, up to transition maps, to a reverse family of
-maps of complexes. -/
-theorem exists_isShiftInverse :
-    ∃ (c : ℕ) (β : (stageSystem I P).shift c ⟶ modSystem I P),
-      Pro.SequentialHom.IsShiftInverse (modToStageNatTrans I P) c β :=
-  sorry
-
-/-- The completed naive cotangent object is a homotopy limit of the inverse
-system `{NL_{B/A}^∧ ⊗_B B / I^{n+1} B}` in `D(B)`. -/
-theorem naiveCotangentObject_isHomotopyLimit_mod :
-    HomotopyLimit.IsOf (modDerivedSystem I P) (naiveCotangentObject I P) :=
-  sorry
-
-/-- The canonical derived comparison admits an inverse after one constant shift. -/
-theorem modToStageDerivedNatTrans_hasShiftInverse :
-    ∃ (c : ℕ) (β : (stageDerivedSystem I P).shift c ⟶ modDerivedSystem I P),
-      Pro.SequentialHom.IsShiftInverse (modToStageDerivedNatTrans I P) c β :=
-  sorry
-
-/-- The derived comparison is invertible as a sequential pro-morphism. -/
-theorem modDerivedSystem_hasRepresentativeInverse :
-    (modToStageDerivedHom I P).HasRepresentativeInverse :=
-  sorry
-
-/-- The completed naive cotangent object is a homotopy limit of the stage-derived tower. -/
-theorem naiveCotangentObject_isHomotopyLimit :
-    HomotopyLimit.IsOf (stageDerivedSystem I P) (naiveCotangentObject I P) :=
-  sorry
-
 end Algebra.NaiveCotangent.Adic

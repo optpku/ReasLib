@@ -30,11 +30,4 @@ section
 variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M]
 
-/-- Fitting ideals commute with extension of scalars. -/
-@[stacks 07ZA "Fitting ideals commute with base change"]
-theorem fittingIdeal_baseChange
-    {R' : Type w} [CommRing R'] [Algebra R R'] (k : ℕ) :
-    Fit[R']_(k)(R' ⊗[R] M) =
-      Ideal.map (algebraMap R R') (Fit[R]_(k)(M)) := sorry
-
 end

@@ -109,22 +109,4 @@ def Matrix (M : ringedSiteModuleCategory J O) : Prop :=
     (s : FiniteFree (J.over U) (O.over U) n ⟶ M.over U),
     A ≫ s = 0 → FactorsLocally M A s
 
-/-- Flatness is equivalent to the rank-one local relation-factorization criterion. -/
-theorem isFlat_iff_singleRelation (M : ringedSiteModuleCategory J O) :
-    IsFlat O M ↔ SingleRelation M := sorry
-
-/-- The rank-one and arbitrary finite-matrix local factorization criteria are equivalent. -/
-theorem singleRelation_iff_matrix (M : ringedSiteModuleCategory J O) :
-    SingleRelation M ↔ Matrix M := sorry
-
-/-- Flatness is equivalent to the arbitrary finite-matrix local factorization criterion. -/
-theorem isFlat_iff_matrix (M : ringedSiteModuleCategory J O) :
-    IsFlat O M ↔ Matrix M := sorry
-
-/-- Lemma 18.28.14 (08FC): flatness, the rank-one criterion, and the finite-matrix criterion are
-equivalent. -/
-@[stacks 08FC]
-theorem isFlat_tfae (M : ringedSiteModuleCategory J O) :
-    List.TFAE [IsFlat O M, SingleRelation M, Matrix M] := sorry
-
 end SheafOfModules.RingedSite.FlatCriterion

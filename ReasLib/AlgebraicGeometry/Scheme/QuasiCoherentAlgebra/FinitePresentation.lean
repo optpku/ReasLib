@@ -22,13 +22,6 @@ abbrev finitelyPresentableProperty (S : Scheme.{u}) :
     ObjectProperty (Under (schemeCommRingSheaf S)) :=
   fun B ↦ qcAlgebraUnderProperty S B ∧ IsFinitelyPresentable.{u} B
 
-/-- Every quasi-coherent algebra sheaf on a quasi-compact quasi-separated scheme is a filtered
-colimit of quasi-coherent finitely presentable algebra sheaves. -/
-theorem finitelyPresentable_ind
-    {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
-    (A : S.QcAlgebraUnder) :
-    (finitelyPresentableProperty S).ind.{u} A.obj := sorry
-
 end AlgebraicGeometry.Scheme.QcAlgebraUnder
 
 end

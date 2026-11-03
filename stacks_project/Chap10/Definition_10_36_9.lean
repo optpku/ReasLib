@@ -24,5 +24,3 @@ is supplied by `Subring.isIntegrallyClosedIn_iff_eq_integralClosure`. -/
 #check @integralClosure
 #check @IsIntegrallyClosedIn
 
-@[stacks 00GP]
-#check @Subring.isIntegrallyClosedIn_iff_eq_integralClosure

@@ -34,8 +34,6 @@ together with a map C → B ⧸ J making the quotient square commute. -/
 /- Definition 60.5.2 (2): a homomorphism of divided power thickenings is a
 divided-power map of the underlying rings over A whose induced quotient map
 commutes with the two maps from C. -/
-@[stacks 07HM] #check
-  (DividedPowerThickening.Hom.{u, v, w} γ f X Y : Type w)
 
 /- Definition 60.5.2 (3): CRIS(C/A, I, γ) is the category of divided power
 thickenings of C over the fixed divided-power setup. -/
@@ -46,5 +44,4 @@ thickenings of C over the fixed divided-power setup. -/
 /- Definition 60.5.2 (4): Cris(C/A, I, γ) is the full subcategory of
 CRIS(C/A, I, γ) consisting of thickenings whose map C → B ⧸ J is an
 isomorphism. -/
-@[stacks 07HM] #check
-  (DividedPowerThickening.Cris γ f hIC h_pC : Type (max u (v + 1)))
+

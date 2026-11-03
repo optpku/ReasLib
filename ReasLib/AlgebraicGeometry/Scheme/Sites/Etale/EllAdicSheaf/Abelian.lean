@@ -31,13 +31,5 @@ variable [HasSheafify X.smallEtaleTopology AddCommGrpCat.{u}]
 variable [∀ (Y : Scheme.{u}) (V : Y.Etale),
     HasWeakSheafify (Y.smallEtaleTopology.over V) AddCommGrpCat.{u}]
 
-/-- The coimage-image comparison of a morphism of ℓ-adic sheaves is an isomorphism. -/
-instance instIsIso_coimageImageComparison {F G : ZEllSheaf X ℓ} (α : F ⟶ G) :
-    IsIso (Abelian.coimageImageComparison α) := sorry
-
-/-- The category of ℓ-adic sheaves on a Noetherian scheme is abelian. -/
-instance instAbelian : Abelian (ZEllSheaf X ℓ) :=
-  Abelian.ofCoimageImageComparisonIsIso
-
 end ZEllSheaf
 end AlgebraicGeometry.Scheme.Etale

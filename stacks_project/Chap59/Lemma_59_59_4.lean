@@ -21,10 +21,4 @@ universe u
 /- Lemma 59.59.4: Let `R` be a local ring of dimension `0` and
 `S = Spec (CommRingCat.of R)`. Every `𝒪_S`-module on the small étale site of `S`
 is quasi-coherent. -/
-@[stacks 0D1W]
-#check (AlgebraicGeometry.Scheme.AssociatedModule.SmallEtaleQuasicoherent.all_isQuasicoherent_of_isLocalRing_of_ringKrullDim_eq_zero :
-    ∀ (R : Type u) [CommRing R] [IsLocalRing R],
-      ringKrullDim R = 0 →
-        ∀ F : RingedSite.ModuleCat.{u}
-          (ringedSite (Spec (CommRingCat.of R))),
-          F.IsQuasicoherent)
+

@@ -33,11 +33,4 @@ namespace AdicCompletion
 
 variable {R : Type u} [CommRing R]
 
-/-- Tag `0315`: completing a short exact sequence remains short exact when its cokernel is flat. -/
-@[stacks 0315 "adic completion of a flat-cokernel short exact sequence"]
-theorem mapShortComplex_shortExact_of_flat
-    (I : Ideal R) {S : ShortComplex (ModuleCat.{u} R)}
-    (hS : S.ShortExact) [Module.Flat R S.X₃] :
-    (mapShortComplex I S).ShortExact := sorry
-
 end AdicCompletion

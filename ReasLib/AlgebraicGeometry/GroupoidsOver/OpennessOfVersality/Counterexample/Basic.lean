@@ -78,12 +78,6 @@ def ExistsQcOpen {k A : Type u} [Field k] [CommRing A] (φ : coordRing k →+* A
           (homOfLE (le_top : W ≤ ⊤)).op).hom
           ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (φ (s k)))) = 0
 
-/-- Geometrically, `HasF φ` means there is a quasi-compact open neighbourhood of
-`V(s, t) ⊆ Spec(A)` on which `s` vanishes. -/
-theorem exists_qcOpen_iff {k A : Type u} [Field k] [CommRing A] (φ : coordRing k →+* A) :
-    HasF φ ↔ ExistsQcOpen φ :=
-  sorry
-
 /-- The homomorphism `coordRing k → k` sending both `s` and `t` to `0`. -/
 def originEval (k : Type u) [Field k] : coordRing k →+* k :=
   MvPolynomial.eval fun _ : Fin 2 ↦ (0 : k)
@@ -91,17 +85,6 @@ def originEval (k : Type u) [Field k] : coordRing k →+* k :=
 /-- The coordinate ring of `U = Spec(k[s, t] / (s))`. -/
 abbrev testRing (k : Type u) [Field k] : Type u :=
   coordRing k ⧸ Ideal.span ({s k} : Set (coordRing k))
-
-/-- The kernel of `originEval` contains the principal ideal `(s)`. -/
-theorem originEval_eq_zero_of_mem_span_s {k : Type u} [Field k] {x : coordRing k}
-    (hx : x ∈ Ideal.span ({s k} : Set (coordRing k))) :
-    originEval k x = 0 :=
-  sorry
-
-/-- The residue map `k[s, t] / (s) → k` sending `t` to `0`. -/
-def originRingHom (k : Type u) [Field k] : testRing k →+* k :=
-  Ideal.Quotient.lift (Ideal.span ({s k} : Set (coordRing k))) (originEval k)
-    fun _ ha ↦ originEval_eq_zero_of_mem_span_s ha
 
 /-- The test scheme `U = Spec(k[s, t] / (s))`. -/
 def testScheme (k : Type u) [Field k] : Scheme.{u} :=
@@ -115,14 +98,6 @@ def testToBase (k : Type u) [Field k] : testScheme k ⟶ baseScheme k :=
 /-- `U` as an object of `Over (Spec(Λ))`. -/
 def testOver (k : Type u) [Field k] : Over (baseScheme k) :=
   Over.mk (testToBase k)
-
-/-- The morphism `Spec(k) ⟶ U` cutting out the origin `(s, t)`. -/
-def originHom (k : Type u) [Field k] : Spec (CommRingCat.of k) ⟶ testScheme k :=
-  Spec.map (CommRingCat.ofHom (originRingHom k))
-
-/-- The finite type point `u0 = (s, t)` of `U`. -/
-def origin (k : Type u) [Field k] : testScheme k :=
-  originHom k (IsLocalRing.closedPoint k)
 
 variable (k : Type u) [Field k]
 
@@ -139,26 +114,5 @@ theorem isCovered_iff (T : Over (baseScheme k)) :
       ∃ 𝒰 : T.left.AffineOpenCover.{u},
         ∀ j : 𝒰.I₀, HasF ((AlgebraicGeometry.Spec.preimage (𝒰.f j ≫ T.hom)).hom) :=
   Iff.rfl
-
-/-- The inclusion of schemes covered by `HasF` is fibred in groupoids over
-`Over (Spec(Λ))`. -/
-instance instIsFiberedInGroupoids_covered :
-    Functor.IsFibered.InGroupoids (ObjectProperty.ι (IsCovered k)) :=
-  sorry
-
-/-- The category fibred in groupoids `X` of schemes over `Spec(Λ)` that admit an
-affine open cover on which `HasF` holds. -/
-def groupoids : GroupoidsOver (baseScheme k) :=
-  FiberedCategoryOver.Groupoids.ofFunctor (ObjectProperty.ι (IsCovered k))
-
-/-- The projection of `groupoids k` is the full-subcategory inclusion of
-`IsCovered`. -/
-theorem groupoids_p :
-    (groupoids k).p = ObjectProperty.ι (IsCovered k) :=
-  rfl
-
-/-- The structure morphism `U ⟶ Spec(Λ)` is locally of finite type. -/
-instance instLocallyOfFiniteType_testToBase : LocallyOfFiniteType (testToBase k) :=
-  sorry
 
 end AlgebraicGeometry.ArtinVersalityCounterexample

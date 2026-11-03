@@ -72,11 +72,6 @@ def Refinement.ofMaps {refining refined : AffineFamilyOver T}
   lift := lift
   fac := fac
 
-/-- The factorization equation of a refinement. -/
-theorem Refinement.map_eq {refining refined : AffineFamilyOver T}
-    (refinement : Refinement refining refined) (k : Fin refining.n) :
-    refinement.lift k ≫ refined.map (refinement.toIndex k) = refining.map k := sorry
-
 /-- A componentwise identification of a finite affine family with the base
 change of another finite affine family. -/
 structure IsBaseChangeOf {S T : Scheme.{u}} (p : T ⟶ S)

@@ -29,31 +29,10 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Flattening
 
-variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (ℱ : X.Modules)
-variable [LocallyOfFiniteType f] [ℱ.IsQuasicoherent] [ℱ.IsFiniteType] (n : ℕ)
+variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) 
+variable [LocallyOfFiniteType f]   (n : ℕ)
 
 namespace flatInDimensionsOverSFunctor
-
-/-- If `f` and `ℱ` are of finite presentation and `ℱ` is pure relative to `Y`,
-then the flat-in-dimensions functor on schemes over `S` is an algebraic space. -/
-theorem isAlgebraicSpace [FinitePresentation f] [ℱ.IsFinitePresentation]
-    (h_pure : ℱ.IsPureOver f) :
-    IsAlgebraicSpace (flatInDimensionsOverSFunctor f ℱ n) :=
-  sorry
-
-/-- If the flat-in-dimensions functor is an algebraic space, then its structural
-morphism to `Y` is a monomorphism. -/
-instance instMono_toY [IsAlgebraicSpace (flatInDimensionsOverSFunctor f ℱ n)] :
-    Mono (toY f ℱ n) :=
-  sorry
-
-/-- If `f` and `ℱ` are of finite presentation and `ℱ` is pure relative to `Y`,
-then the structural morphism of the flat-in-dimensions space is of finite presentation. -/
-theorem finitePresentation_toY [FinitePresentation f] [ℱ.IsFinitePresentation]
-    (h_pure : ℱ.IsPureOver f)
-    [IsAlgebraicSpace (flatInDimensionsOverSFunctor f ℱ n)] :
-    FinitePresentation (toY f ℱ n) :=
-  sorry
 
 end flatInDimensionsOverSFunctor
 

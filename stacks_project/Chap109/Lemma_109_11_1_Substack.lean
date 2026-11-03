@@ -34,20 +34,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 namespace Spaces
 namespace Curves
 
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.geometricallyReducedConnectedDim1 :
-    ∀ (S : Scheme.{u}), ObjectProperty (Obj S))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.geometricallyReducedConnectedDim1_iff :
-    ∀ {S : Scheme.{u}} (P : Obj S),
-      geometricallyReducedConnectedDim1 S P ↔
-        Hom.HasReducedGeometricFibres (hom P) ∧
-          AlgebraicGeometry.AlgebraicSpace.HasConnectedGeometricFibres (hom P) ∧
-            ∀ ybar : GeometricPoint (ofOver (base P)),
-              dimension (fieldFiber (hom P) ybar.toFieldValuedPoint) = 1)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instIsClosedUnderIsomorphisms_geometricallyReducedConnectedDim1 :
-    ∀ (S : Scheme.{u}), (geometricallyReducedConnectedDim1 S).IsClosedUnderIsomorphisms)
-
 end Curves
 end Spaces
 end AlgebraicGeometry.AlgebraicSpace

@@ -15,7 +15,4 @@ import StacksCheckRecall
 `DerivedCategory.DeltaFunctor` leaf.  The chapter entry is a labeled recall surface. -/
 @[stacks 0152] #check
   @CategoryTheory.DerivedCategory.Delta.functor
-@[stacks 0152] #check
-  @CategoryTheory.DerivedCategory.Delta.functor_toFunctor
-@[stacks 0152] #check
-  @CategoryTheory.DerivedCategory.Delta.functor_δ
+

@@ -22,5 +22,3 @@ neighbourhood whose ring of sections is a G-ring. -/
 
 variable (X : Scheme.{u})
 
-#check (AlgebraicGeometry.Scheme.gScheme_iff X :
-  X.GScheme ↔ ∀ x : X, ∃ U : X.affineOpens, x ∈ U ∧ IsGRing Γ(X, U))

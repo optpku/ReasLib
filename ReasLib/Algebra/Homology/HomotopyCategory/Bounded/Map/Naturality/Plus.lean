@@ -45,65 +45,8 @@ noncomputable def natTrans (α : F ⟶ G) :
     (Functor.whiskerLeft (HomotopyCategory.Plus.ι C)
       (NatTrans.mapHomotopyCategory α (up ℤ)))
 
-/-- The underlying component of the bounded-below homotopy natural transformation is the
-ambient homotopy-category component. -/
-@[simp]
-theorem natTrans_app_hom (α : F ⟶ G) (K : HomotopyCategory.Plus C) :
-    ((natTrans α).app K).hom =
-      (NatTrans.mapHomotopyCategory α (up ℤ)).app K.obj := sorry
-
-/-- The bounded-below homotopy action preserves identity natural transformations. -/
-@[simp]
-theorem natTrans_id : natTrans (𝟙 F) = 𝟙 F.mapHomotopyCategoryPlus := sorry
-
-/-- The bounded-below homotopy action preserves composition of natural transformations. -/
-@[simp]
-theorem natTrans_comp (α : F ⟶ G) (β : G ⟶ H) :
-    natTrans (α ≫ β) = natTrans α ≫ natTrans β := sorry
-
 namespace natTrans
 
-/-- An invertible additive transformation induces an invertible transformation on bounded-below
-homotopy categories. -/
-@[stacks 014X "isomorphism preservation for bounded-below homotopy naturality"]
-noncomputable instance isIso (α : F ⟶ G) [IsIso α] : IsIso (natTrans α) := sorry
-
 end natTrans
-
-/-- An additive natural isomorphism induces a natural isomorphism on bounded-below
-homotopy categories. -/
-@[stacks 014X "bounded-below homotopy natural isomorphism"]
-noncomputable def natIso (e : F ≅ G) :
-    F.mapHomotopyCategoryPlus ≅ G.mapHomotopyCategoryPlus where
-  hom := natTrans e.hom
-  inv := natTrans e.inv
-  hom_inv_id := sorry
-  inv_hom_id := sorry
-
-/-- The forward map of the induced bounded-below natural isomorphism is the induced
-natural transformation. -/
-@[simp]
-theorem natIso_hom (e : F ≅ G) : (natIso e).hom = natTrans e.hom := sorry
-
-/-- The inverse map of the induced bounded-below natural isomorphism is the induced
-natural transformation in the reverse direction. -/
-@[simp]
-theorem natIso_inv (e : F ≅ G) : (natIso e).inv = natTrans e.inv := sorry
-
-/-- The underlying forward component of the bounded-below homotopy natural isomorphism is
-the ambient homotopy-category component. -/
-@[simp]
-theorem natIso_hom_app_hom (e : F ≅ G) (K : HomotopyCategory.Plus C) :
-    ((natIso e).hom.app K).hom =
-      (NatIso.mapHomotopyCategory e (up ℤ)).hom.app K.obj := sorry
-
-/-- The underlying inverse component of the bounded-below homotopy natural isomorphism is
-the ambient homotopy-category component. -/
-@[simp]
-theorem natIso_inv_app_hom (e : F ≅ G) (K : HomotopyCategory.Plus C) :
-    ((natIso e).inv.app K).hom =
-      (NatIso.mapHomotopyCategory e (up ℤ)).inv.app K.obj := sorry
-
-
 
 end CategoryTheory.Functor.Homotopy.Plus

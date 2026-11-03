@@ -33,13 +33,4 @@ class UniversallyCatenaryRing : Prop extends IsNoetherianRing R where
   catenary_of_finiteType {A : Type v} [CommRing A] [Algebra R A] [Algebra.FiniteType R A] :
     IsCatenaryRing A
 
-/-- A universally catenary ring is catenary by applying its defining property to itself. -/
-instance instIsCatenaryRingOfUniversallyCatenaryRing [UniversallyCatenaryRing.{u, u} R] :
-    IsCatenaryRing R := sorry
-
-/-- Universal catenarity transports across ring equivalences. -/
-theorem universallyCatenaryRing_of_ringEquiv {A : Type u} {B : Type v}
-    [CommRing A] [CommRing B] (e : A ≃+* B) [UniversallyCatenaryRing.{u, w} A] :
-    UniversallyCatenaryRing.{v, w} B := sorry
-
 end

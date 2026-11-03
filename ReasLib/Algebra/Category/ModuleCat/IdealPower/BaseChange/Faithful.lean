@@ -31,17 +31,4 @@ namespace ModuleCat.IdealPower.BaseChange
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
-/-- Lemma 15.90.1 (05E7): flatness together with faithful flatness of
-the quotient, surjectivity on quotient spectra, faithfulness on quotient
-modules, and faithfulness on ideal-power torsion modules are equivalent. -/
-@[stacks 05E7]
-theorem faithful_tfae (f : R →+* S) (I : Ideal R) :
-    List.TFAE
-      [ f.Flat ∧ (f.quotientByIdeal I).FaithfullyFlat
-      , f.Flat ∧ Function.Surjective
-          (PrimeSpectrum.comap (f.quotientByIdeal I))
-      , f.Flat ∧ (ModuleCat.extendScalars (f.quotientByIdeal I)).Faithful
-      , f.Flat ∧ (restricted f I).Faithful
-      ] := sorry
-
 end ModuleCat.IdealPower.BaseChange

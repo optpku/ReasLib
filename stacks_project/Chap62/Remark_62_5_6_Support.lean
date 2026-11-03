@@ -26,7 +26,5 @@ and a family `α` of nonnegative-dimensional cycles on its fibres, the support i
 `⋃ s : S, f.fiberι s '' AlgebraicCycle.geometricSupport (α.toAlgebraicCycle s)`.
 The fibrewise geometric supports are those of Definition 42.8.3. Their union
 in `X` need not be closed; no closedness assertion is made. -/
-@[stacks 0H4U] #check (AlgebraicGeometry.Scheme.Hom.CyclesOnFibers.support :
-  AlgebraicGeometry.Scheme.Hom.CyclesOnFibers f (r : ℤ) → Set X)
 
 end

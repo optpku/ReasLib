@@ -35,27 +35,11 @@ variable [HasSheafify J AddCommGrpCat.{z}]
 variable [HasGlobalSectionsFunctor J AddCommGrpCat.{z}]
 variable [HasExt.{z} (Sheaf J AddCommGrpCat.{z})]
 
-/-- Stacks 0731 (3): a totally acyclic abelian sheaf is bounded-below right acyclic for
-global sections. -/
-@[stacks 0731 "(3), abelian sheaves"]
-theorem rightAcyclicForGlobalSections
-    (F : Sheaf J AddCommGrpCat.{z}) [IsTotallyAcyclic F] :
-    Functor.RightAcyclic.Bounded (Sheaf.Γ J AddCommGrpCat.{z}) F := sorry
-
 section Presheaf
 
 variable {J : GrothendieckTopology C}
 variable [HasSheafify J AddCommGrpCat.{max z v}]
 variable [HasExt.{max z v} (Sheaf J AddCommGrpCat.{max z v})]
-
-/-- Stacks 0731 (2): a totally acyclic abelian sheaf is bounded-below right acyclic for
-sections over every type-valued presheaf. -/
-@[stacks 0731 "(2)"]
-theorem rightAcyclicForPresheaf
-    (G : Cᵒᵖ ⥤ Type (max z v))
-    (F : Sheaf J AddCommGrpCat.{max z v}) [IsTotallyAcyclic F] :
-    Functor.RightAcyclic.Bounded
-      (CohomologyOverPresheaf.homFunctor J G) F := sorry
 
 end Presheaf
 

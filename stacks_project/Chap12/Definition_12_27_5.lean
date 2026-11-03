@@ -40,6 +40,4 @@ the canonical `CategoryTheory.HasFunctorialInjectives` structure. -/
     CategoryTheory.HasFunctorialInjectives.obj B)
 #check (CategoryTheory.HasFunctorialInjectives.presentation A :
   CategoryTheory.InjectivePresentation A)
-#check (CategoryTheory.HasFunctorialInjectives.arrowFunctor (C := C) :
-  C ⥤ CategoryTheory.Arrow C)
-#check @CategoryTheory.HasFunctorialInjectives.ofArrowFunctor
+

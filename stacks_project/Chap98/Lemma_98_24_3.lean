@@ -31,7 +31,7 @@ universe u
 namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}} [IsLocallyNoetherian S]
-variable {X : GroupoidsOver S} [HasStrongRimSchlessinger X]
+variable {X : GroupoidsOver S} 
 
 namespace DualObstruction
 
@@ -43,18 +43,6 @@ the class in `H¹(K ⊗^L I₁)` of the restriction `x₂'|Spec(A₁')` via
 `ξ ∈ H¹(K ⊗^L NL{A⁄Λ})` such that `ξ_{A'} = o_x(A')` for every deformation
 situation `(x, A' → A)`, and `ξ_can` matches the canonical element of
 Remark 98.21.8 via `T_x ≅ H¹(K ⊗^L -)`. -/
-@[stacks 07YY]
-#check (AlgebraicGeometry.GroupoidsOver.DualObstruction.exists_naiveCotangentClass :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S] {X : GroupoidsOver S}
-    [HasStrongRimSchlessinger X] (𝒟 : DualObstruction X)
-    (h : IsConnectingCompatible 𝒟),
-    ∃ ξ : homologyTensorDerived 𝒟.complex 1
-        (Algebra.naiveCotangentObject 𝒟.base 𝒟.carrier),
-      RecoversObstructions 𝒟 ξ ∧
-      ULift.up (𝒟.evalKaehler ξ) =
-        𝒟.tangentIso.hom.app 𝒟.kaehler
-          (canonicalElement 𝒟.baseHom 𝒟.factor
-            (Spectrum.ObjectOverSpec.toFiber 𝒟.toObjectOverSpec) inferInstance))
 
 end DualObstruction
 

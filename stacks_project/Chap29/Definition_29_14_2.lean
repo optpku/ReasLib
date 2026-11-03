@@ -19,11 +19,4 @@ universe u
 /- Definition 29.14.2: A scheme morphism is locally of type `P` when every source point has
 an affine open neighborhood mapping into an affine open of the target such that the induced
 map on rings of sections satisfies `P`. -/
-@[stacks 01SS] #check (AlgebraicGeometry.locallyOfType_iff :
-  ∀ (P : {R S : Type u} → [CommRing R] → [CommRing S] → (R →+* S) → Prop)
-      {X Y : Scheme.{u}} (f : X ⟶ Y),
-    AlgebraicGeometry.LocallyOfType P f ↔
-      ∀ x : X, ∃ U : X.affineOpens, x ∈ (U : X.Opens) ∧
-        ∃ V : Y.affineOpens,
-          ∃ e : U ≤ f ⁻¹ᵁ V,
-            P (CommRingCat.Hom.hom (f.appLE V U e)))
+

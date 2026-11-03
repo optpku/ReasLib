@@ -32,11 +32,6 @@ variable (R : Type u) [Ring R]
 def finiteFree : ObjectProperty (ModuleCat.{v} R) :=
   fun M ↦ Module.Free R M ∧ Module.Finite R M
 
-/-- Finite-free bundled modules are closed under isomorphisms. -/
-instance finiteFree.isClosedUnderIsomorphisms :
-    (finiteFree.{u, v} R).IsClosedUnderIsomorphisms where
-  of_iso := sorry
-
 /-- The full subcategory of finite-free bundled `R`-modules. -/
 abbrev FiniteFree := (finiteFree.{u, v} R).FullSubcategory
 
@@ -47,9 +42,5 @@ instance (M : FiniteFree.{u, v} R) : Module.Free R M.obj :=
 /-- The underlying module of a bundled finite-free module is finite. -/
 instance (M : FiniteFree.{u, v} R) : Module.Finite R M.obj :=
   M.property.2
-
-/-- Finite-free modules are finite projective. -/
-theorem finiteFree_le_finiteProjective :
-    finiteFree.{u, v} R ≤ finiteProjective.{u, v} R := sorry
 
 end CategoryTheory.ModuleCat

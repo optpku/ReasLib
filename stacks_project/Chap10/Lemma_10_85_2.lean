@@ -25,5 +25,3 @@ universe u v
 @[stacks 0591 "finite-free complement property"]
 #check @Module.HasFiniteFreeComplementSummandProperty
 
-@[stacks 0591 "countably generated projective modules are free"]
-#check @Module.free_of_countablyGenerated_of_hasFiniteFreeComplementSummandProperty

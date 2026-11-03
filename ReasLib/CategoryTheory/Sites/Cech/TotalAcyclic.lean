@@ -36,18 +36,6 @@ variable [HasExt (Sheaf J AddCommGrpCat.{max u v})]
 
 namespace IsTotallyAcyclic
 
-/-- Lemma 21.13.5 (07A1): total acyclicity is equivalent to positive objectwise cohomology
-vanishing together with exactness of the extended Cech complex on represented degree-zero
-sections for every locally surjective arrow of sheaves of sets. -/
-@[stacks 07A1 "total acyclicity and extended Cech exactness"]
-theorem iff_objectwise_and_cech
-    (F : Sheaf J AddCommGrpCat.{max u v}) :
-    IsTotallyAcyclic F ↔
-      (∀ (U : C) {p : ℕ}, 0 < p → IsZero (F.H' p U)) ∧
-      ∀ ⦃K K' : Sheaf J (Type (max u v))⦄ (α : K' ⟶ K)
-        [Sheaf.IsLocallySurjective α],
-        (Sheaf.Cech.extended α F).Acyclic := sorry
-
 end IsTotallyAcyclic
 
 end CategoryTheory.Sheaf

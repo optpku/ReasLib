@@ -24,12 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.ProjectiveSpace
 
-/-- If a coherent sheaf on projective space over a field is `m`-regular, multiplication by
-global sections of the degree-one twisting sheaf is surjective from degree `m` to degree
-`m + 1`. -/
-theorem twistOneGlobalSectionsTensorMap_surjective_of_isMRegular
-    (k : Type u) [Field k] (n : ℕ) (ℱ : (scheme k n).Modules) [ℱ.IsCoherent]
-    (m : ℤ) (hℱ : IsMRegular k n ℱ m) :
-    Function.Surjective (twistOneGlobalSectionsTensorMap k n ℱ m) := sorry
-
 end AlgebraicGeometry.ProjectiveSpace

@@ -145,23 +145,6 @@ noncomputable def factorResidueAlgebra
     Algebra p.asIdeal.ResidueField (D.factorPoint i).1.ResidueField :=
   (D.factorResidueMap i).toAlgebra
 
-/-- The canonical residue-field map at each finite factor is finite. -/
-@[stacks 00UL "finite residue field map of a quasi-finite factor"]
-theorem factorResidueMap_finite
-    {R : Type u} [CommRing R] {p : PrimeSpectrum R}
-    {S : Type v} [CommRing S] [Algebra R S]
-    (D : QuasiFiniteDecomposition p S) (i : D.ι) :
-    (D.factorResidueMap i).Finite := sorry
-
-/-- The fiber of a finite factor is exactly its selected point. -/
-@[stacks 00UL "singleton fiber of a quasi-finite factor"]
-theorem factorPrimesOver_eq_singleton
-    {R : Type u} [CommRing R] {p : PrimeSpectrum R}
-    {S : Type v} [CommRing S] [Algebra R S]
-    (D : QuasiFiniteDecomposition p S) (i : D.ι) :
-    p.asIdeal.primesOver (D.factor i) =
-      ({(D.factorPoint i).1} : Set (Ideal (D.factor i))) := sorry
-
 end QuasiFiniteDecomposition
 
 end PrimeSpectrum

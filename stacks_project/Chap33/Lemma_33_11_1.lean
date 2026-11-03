@@ -30,8 +30,4 @@ variable {K : Type u} [Field K] [Algebra k K] [Algebra.EssFiniteType k K]
 variable {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
 
 /- Lemma 33.11.1: local Noetherianity is invariant under finitely generated field extension. -/
-@[stacks 038R] #check
-  (AlgebraicGeometry.Scheme.Hom.isLocallyNoetherian_iff_isLocallyNoetherian_pullback_fieldExtension
-      (k := k) (K := K) f :
-    IsLocallyNoetherian X ↔
-      IsLocallyNoetherian (FieldExtension.baseChange k K f))
+

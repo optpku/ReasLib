@@ -24,12 +24,7 @@ variable
     [Algebra R A] [Algebra R R'] (σ : (A ⊗[R] R') →+* A')
     (KBase : DerivedCategory (ModuleCat (A ⊗[R] R')))
     (K' : DerivedCategory (ModuleCat A'))
-    (α : (derivedExtensionOfScalars σ).obj KBase ⟶ K') (i : ℤ)
-
-#check (cohomologyBaseChangeMap σ KBase K' α i :
-    (ModuleCat.extendScalars σ).obj
-        ((DerivedCategory.homologyFunctor (ModuleCat (A ⊗[R] R')) i).obj KBase) ⟶
-      (DerivedCategory.homologyFunctor (ModuleCat A') i).obj K')
+     (i : ℤ)
 
 end CategoryTheory.ModuleCat
 

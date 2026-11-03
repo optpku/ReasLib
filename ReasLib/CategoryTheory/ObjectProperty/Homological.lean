@@ -33,9 +33,4 @@ variable {A : Type uA} [Category.{vA} A] [Abelian A]
 variable (P : ObjectProperty A) [Abelian P.FullSubcategory]
 variable (F : C ⥤ A) [F.IsHomological] (hF : ∀ X, P (F.obj X))
 
-/-- A homological functor landing in an abelian full subcategory remains homological after the
-canonical `ObjectProperty.lift`. -/
-@[stacks 0754 "homological lift to an abelian full subcategory"]
-instance liftIsHomological : (P.lift F hF).IsHomological := sorry
-
 end CategoryTheory.ObjectProperty.FullSubcategory

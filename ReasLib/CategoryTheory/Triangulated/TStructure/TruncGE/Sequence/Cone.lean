@@ -73,40 +73,6 @@ theorem πApp_comp_transitionMap (t : TStructure C) (X : C)
       (πApp t X p hp).app (op m) := by
   exact ((πApp t X p hp).naturality (homOfLE h).op).symm.trans (Category.id_comp _)
 
-/-- The canonical transformations to lower-truncation sequences are natural
-in the original object. -/
-@[reassoc, stacks 0H72]
-theorem π_naturality (t : TStructure C) {X Y : C} (f : X ⟶ Y)
-    (p : ℕ → ℤ) (hp : Antitone p) :
-    (Functor.const ℕᵒᵖ).map f ≫ πApp t Y p hp =
-      πApp t X p hp ≫ map t f p hp := by
-  ext n
-  change f ≫ (t.truncGEπ (p n.unop)).app Y =
-    (t.truncGEπ (p n.unop)).app X ≫ (t.truncGE (p n.unop)).map f
-  exact (t.truncGEπ (p n.unop)).naturality f
-
-/-- The canonical maps to all selected lower truncations, natural in the
-input object. -/
-@[stacks 0H72]
-def π (t : TStructure C) (p : ℕ → ℤ) (hp : Antitone p) :
-    Functor.const ℕᵒᵖ ⟶ functor t p hp where
-  app X := πApp t X p hp
-  naturality _ _ f := π_naturality t f p hp
-
-/-- Evaluating the global canonical transformation at an object gives its
-canonical transformation of inverse systems. -/
-@[simp, stacks 0H72]
-theorem π_app (t : TStructure C) (X : C) (p : ℕ → ℤ)
-    (hp : Antitone p) :
-    (π t p hp).app X = πApp t X p hp := rfl
-
-/-- A component of the global canonical transformation is the corresponding
-lower-truncation projection. -/
-@[simp, stacks 0H72]
-theorem π_app_app (t : TStructure C) (X : C) (p : ℕ → ℤ)
-    (hp : Antitone p) (n : ℕ) :
-    ((π t p hp).app X).app (op n) = (t.truncGEπ (p n)).app X := rfl
-
 /-- The canonical cone from an object to its selected lower-truncation
 inverse system. -/
 @[stacks 0H72]
@@ -126,33 +92,6 @@ projection. -/
 theorem cone_π_app (t : TStructure C) (X : C) (p : ℕ → ℤ)
     (hp : Antitone p) (n : ℕ) :
     (cone t X p hp).π.app (op n) = (t.truncGEπ (p n)).app X := rfl
-
-/-- The compatibility equation defining the canonical morphism between
-lower-truncation cones. -/
-@[reassoc, stacks 0H72]
-theorem coneMap_w (t : TStructure C) {X Y : C} (f : X ⟶ Y)
-    (p : ℕ → ℤ) (hp : Antitone p) (n : ℕ) :
-    f ≫ (cone t Y p hp).π.app (op n) =
-      (cone t X p hp).π.app (op n) ≫ (map t f p hp).app (op n) := by
-  change f ≫ (t.truncGEπ (p n)).app Y =
-    (t.truncGEπ (p n)).app X ≫ (t.truncGE (p n)).map f
-  exact (t.truncGEπ (p n)).naturality f
-
-/-- A morphism induces the canonical morphism from the postcomposed source
-cone to the target lower-truncation cone. -/
-@[stacks 0H72]
-def coneMap (t : TStructure C) {X Y : C} (f : X ⟶ Y)
-    (p : ℕ → ℤ) (hp : Antitone p) :
-    (Cone.postcompose (map t f p hp)).obj (cone t X p hp) ⟶
-      cone t Y p hp where
-  hom := f
-  w j := coneMap_w t f p hp j.unop
-
-/-- The apex map of the canonical cone morphism is the original morphism. -/
-@[simp, stacks 0H72]
-theorem coneMap_hom (t : TStructure C) {X Y : C} (f : X ⟶ Y)
-    (p : ℕ → ℤ) (hp : Antitone p) :
-    (coneMap t f p hp).hom = f := rfl
 
 end
 

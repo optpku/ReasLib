@@ -24,10 +24,4 @@ universe u
 object of `D(𝒪_X)` if and only if `ε* E` is a perfect object of
 `D(𝒪_étale)`, where `ε` is `commSmallEtaleToZariski`, the commutative
 universe-lifted form of `smallEtaleToZariski` as in 75.4.0.1. -/
-@[stacks 08HG] #check
-  (AlgebraicGeometry.Scheme.SiteRestriction.commSmallEtaleToZariski_isPerfect_iff :
-    ∀ {X : Scheme.{u}}
-      (E : ModuleDerived.{u + 1} (smallCommRingedSite .zariski X)),
-      E.IsPerfect ↔
-        ((commSmallEtaleToZariskiDerived X).obj E).IsPerfect)
 

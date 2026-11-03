@@ -32,8 +32,4 @@ topos when some site object is not sheaf-theoretically empty. -/
 def HasNonemptySheafTopos (J : GrothendieckTopology C) : Prop :=
   ∃ U : C, ¬ J.IsSheafTheoreticallyEmpty U
 
-/-- Unfolding the site-intrinsic nonempty-topos predicate. -/
-theorem hasNonemptySheafTopos_iff (J : GrothendieckTopology C) :
-    J.HasNonemptySheafTopos ↔ ∃ U : C, ¬ J.IsSheafTheoreticallyEmpty U := sorry
-
 end CategoryTheory.GrothendieckTopology

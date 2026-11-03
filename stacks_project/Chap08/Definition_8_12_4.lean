@@ -17,7 +17,5 @@ namespace CategoryTheory
 formally the pullback of the fibered category `X` along the functor on underlying sites.
 The topology and the site-morphism packaging play no role in this construction, so the reusable
 owner is the functorial `FiberedCategoryOver.pullback`. -/
-@[stacks 04WE]
-#check @FiberedCategoryOver.pullback
 
 end CategoryTheory

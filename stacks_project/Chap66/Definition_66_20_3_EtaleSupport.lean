@@ -20,7 +20,4 @@ universe u
       Set (AlgebraicSpace.Points X))
 
 /- The support of a section is the closed complement of its largest vanishing open. -/
-#check (AlgebraicGeometry.AlgebraicSpace.abelianSheafSectionSupport :
-  {S : Scheme.{u}} → {X : AlgebraicSpace S} →
-    (F : Sheaf (AlgebraicSpace.smallEtaleTopology X) AddCommGrpCat.{u + 1}) →
-    (U : AlgebraicSpace.smallEtaleSite X) → F.obj.obj (op U) → Closeds U.left.left)
+

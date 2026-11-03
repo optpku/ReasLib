@@ -26,18 +26,4 @@ namespace Algebra.IsRelativeGlobalCompleteIntersection
 
 variable {R : Type u} [CommRing R]
 
-/-- A quotient by finitely many displayed polynomial relations that is a
-relative global complete intersection descends, together with its relations,
-to a finite-type `ℤ`-subalgebra of the coefficient ring. -/
-@[stacks 00SU]
-theorem exists_finiteType_model
-    {n c : ℕ} {f : Fin c → MvPolynomial (Fin n) R}
-    (h : Algebra.IsRelativeGlobalCompleteIntersection R
-      (MvPolynomial (Fin n) R ⧸ Ideal.span (Set.range f))) :
-    ∃ (R₀ : Subalgebra ℤ R) (f₀ : Fin c → MvPolynomial (Fin n) R₀),
-      Algebra.FiniteType ℤ R₀ ∧
-        (∀ i, MvPolynomial.map R₀.val (f₀ i) = f i) ∧
-          Algebra.IsRelativeGlobalCompleteIntersection R₀
-            (MvPolynomial (Fin n) R₀ ⧸ Ideal.span (Set.range f₀)) := sorry
-
 end Algebra.IsRelativeGlobalCompleteIntersection

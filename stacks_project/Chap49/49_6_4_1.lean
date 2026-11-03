@@ -19,16 +19,4 @@ universe u v
 chosen finite model `A → B' → B` inducing an open immersion on spectra, there is
 a canonical `B`-bilinear pairing `ω_{B/A} × J → B`, where `J` is the annihilator
 of the diagonal ideal. -/
-@[stacks 0BVQ] #check
-  (Algebra.RelativeDualizingModule.noetherPairing :
-    (A : Type u) → (B' B : Type v) →
-    [CommRing A] → [CommRing B'] → [CommRing B] →
-    [IsNoetherianRing A] → [IsNoetherianRing B] →
-    [Algebra A B'] → [Algebra B' B] → [Algebra A B] →
-    [IsScalarTower A B' B] →
-    (h_quasiFinite : Algebra.FiniteType.QuasiFinite A B) →
-    [Module.Finite A B'] →
-    (h_open : IsOpenImmersion
-      (Spec.map (CommRingCat.ofHom (algebraMap B' B)))) →
-    Algebra.RelativeDualizingModule.of A B' B h_quasiFinite h_open →ₗ[B]
-      ((KaehlerDifferential.ideal A B).annihilator →ₗ[B] B))
+

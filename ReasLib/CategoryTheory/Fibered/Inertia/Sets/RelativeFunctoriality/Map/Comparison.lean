@@ -32,21 +32,6 @@ def map.squareNatIso
   FiberedCategoryOver.Sets.toFunctor.compIso F₁ G' ≪≫
     BasedNatIso.toNatIso (Bicategory.InducedBicategory.Iso.toAmbient comm) ≪≫
       (FiberedCategoryOver.Sets.toFunctor.compIso G F₂).symm
-/-- The forward component of the total-functor square comparison is the ambient forward
-component of the supplied invertible square. -/
-@[simp] theorem map.squareNatIso.hom.app
-    {X₁ X₁' X₂ X₂' : FiberedCategoryOver.Sets.{u, v, w, vS} C}
-    {F₁ : X₁ ⟶ X₁'} {F₂ : X₂ ⟶ X₂'}
-    (G : X₁ ⟶ X₂) (G' : X₁' ⟶ X₂') (comm : F₁ ≫ G' ≅ G ≫ F₂) (A : X₁.total) :
-    (map.squareNatIso G G' comm).hom.app A =
-      (Bicategory.InducedBicategory.Iso.toAmbient comm).hom.toNatTrans.app A := sorry
-/-- The inverse component of the total-functor square comparison is the ambient inverse
-component of the supplied invertible square. -/
-@[simp] theorem map.squareNatIso.inv.app
-    {X₁ X₁' X₂ X₂' : FiberedCategoryOver.Sets.{u, v, w, vS} C}
-    {F₁ : X₁ ⟶ X₁'} {F₂ : X₂ ⟶ X₂'}
-    (G : X₁ ⟶ X₂) (G' : X₁' ⟶ X₂') (comm : F₁ ≫ G' ≅ G ≫ F₂) (A : X₁.total) :
-    (map.squareNatIso G G' comm).inv.app A =
-      (Bicategory.InducedBicategory.Iso.toAmbient comm).inv.toNatTrans.app A := sorry
+
 end FiberedCategoryOver.Sets.RelativeInertia
 end CategoryTheory

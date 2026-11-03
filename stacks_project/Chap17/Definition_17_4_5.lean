@@ -16,7 +16,6 @@ import StacksCheckRecall
 #check @SheafOfModules.Subobject.generatedBySections
 
 /- The generated subobject contains the prescribed sections. -/
-#check @SheafOfModules.Subobject.generatedBySections_contains
 
 /- The generated subobject lies below every subobject containing the prescribed sections. -/
-#check @SheafOfModules.Subobject.generatedBySections_le
+

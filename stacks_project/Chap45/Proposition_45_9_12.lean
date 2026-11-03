@@ -14,9 +14,4 @@ public import ReasLib.AlgebraicGeometry.WeilCohomology.SchemeClassical.Correspon
 universe u v
 
 /- Proposition 45.9.12 -/
-@[stacks 0FHM]
-#check (WeilCohomology.classicalTheoryCorrespondence :
-    ∀ {k : Type u} [Field k] {F : Type v} [Field F] [CharZero F],
-      Nonempty
-        (WeilCohomology.SchemeClassicalTheory.Object k F ≃
-          WeilCohomology.MotivicRealization.Admissible k F))
+

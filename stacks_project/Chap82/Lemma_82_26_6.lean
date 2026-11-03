@@ -18,11 +18,4 @@ universe u
 
 /- Lemma 82.26.6. The refined Gysin maps associated to a section of an
 invertible module on a good algebraic space form a bivariant class of degree one. -/
-@[stacks 0ERP] #check (AlgebraicGeometry.AlgebraicSpace.BivariantClass.gysin :
-    {S : Scheme.{u}} → {B X : AlgebraicSpace S} →
-    [UniversallyCatenary B] → [IsQuasiSeparated B] →
-    (δ : Points B → ℤ) → [IsDimensionFunction δ] →
-    (pX : X ⟶ B) → [QuasiSeparated pX] → [LocallyOfFiniteType pX] →
-    (L : X.Modules) → [isInvertibleObject L] → (s : L.sections) →
-    BivariantClass δ pX (zeroSchemeι L s) 1)
 

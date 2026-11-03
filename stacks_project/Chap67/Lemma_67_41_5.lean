@@ -35,16 +35,9 @@ valuation ring with field of fractions `K`, there exists a dotted arrow
 `Spec(A) ⟶ X`, i.e., `f` satisfies the existence part of the valuative
 criterion as in Schemes, Definition 26.20.3
 (`AlgebraicGeometry.ValuativeCriterion.Existence`). -/
-@[stacks 0A3W]
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.Existence.iff_hasLift_of_separated :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y} [Separated f],
-    Existence f ↔ ∀ sq : ValuativeCommSq f, sq.commSq.HasLift)
 
 /- If a separated morphism of algebraic spaces satisfies the existence part of
 the valuative criterion, then every valuative square admits a dotted arrow. -/
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.Existence.hasLift_of_separated :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y} [Separated f] [Existence f]
-    (sq : ValuativeCommSq f), sq.commSq.HasLift)
 
 end ValuativeCriterion.Existence
 end AlgebraicGeometry.AlgebraicSpace

@@ -40,49 +40,9 @@ variable {κ : Type r'} [Preorder κ] [IsDirectedOrder κ]
 
 namespace telescopeCocone
 
-/-- Naturality of the standard cocone whose legs are the source-to-telescope
-inclusions. -/
-theorem naturality
-    (D : κ ⥤ RefinementStage.{u, v, q, r, r'} S)
-    {target : Target.Diagram.TelescopeTarget (toTargetDiagram D)}
-    (anchor : κ) {a b : κ} (f : a ⟶ b) :
-    D.map f ≫ telescopeInclusion D (target := target) anchor b =
-      telescopeInclusion D (target := target) anchor a ≫
-        ((Functor.const κ).obj (telescopeStage D (target := target) anchor)).map f := sorry
-
 end telescopeCocone
 
-/-- The standard categorical cocone from a directed refinement-stage diagram
-to its anchored telescope stage. -/
-noncomputable def telescopeCocone
-    (D : κ ⥤ RefinementStage.{u, v, q, r, r'} S)
-    {target : Target.Diagram.TelescopeTarget (toTargetDiagram D)}
-    (anchor : κ) : Cocone D :=
-  Cocone.mk (telescopeStage D (target := target) anchor) {
-    app := telescopeInclusion D (target := target) anchor
-    naturality := fun _ _ f => telescopeCocone.naturality D anchor f
-  }
-
 namespace telescopeCocone
-
-/-- The vertex of the telescope cocone is the anchored telescope stage. -/
-@[simp]
-theorem pt
-    (D : κ ⥤ RefinementStage.{u, v, q, r, r'} S)
-    {target : Target.Diagram.TelescopeTarget (toTargetDiagram D)}
-    (anchor : κ) :
-    (telescopeCocone D (target := target) anchor).pt =
-      telescopeStage D (target := target) anchor := sorry
-
-/-- A component of the telescope cocone is the canonical source-to-telescope
-inclusion. -/
-@[simp]
-theorem ιApp
-    (D : κ ⥤ RefinementStage.{u, v, q, r, r'} S)
-    {target : Target.Diagram.TelescopeTarget (toTargetDiagram D)}
-    (anchor a : κ) :
-    (telescopeCocone D (target := target) anchor).ι.app a =
-      telescopeInclusion D (target := target) anchor a := sorry
 
 end telescopeCocone
 

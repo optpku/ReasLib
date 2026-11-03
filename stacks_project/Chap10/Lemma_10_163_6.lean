@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.163.6 [stacks 0C21]: canonical recall of reducedness ascent along a
 flat algebra with reduced residue-field fibers. -/
-@[stacks 0C21]
-#check @Algebra.Fiber.isReduced_of_flat
+

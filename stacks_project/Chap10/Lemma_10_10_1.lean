@@ -22,10 +22,7 @@ keeps only the two source clauses as tagged canonical recalls.
 
 /- Lemma 10.10.1 (1): `M₁ → M₂ → M₃ → 0` is exact if and only if every
 contravariant Hom sequence is exact. -/
-@[stacks 0582 "(1), contravariant Hom criterion"]
-#check @LinearMap.exact_surjective_iff_forall_lcomp
 
 /- Lemma 10.10.1 (2): `0 → M₁ → M₂ → M₃` is exact if and only if every
 covariant Hom sequence is exact. -/
-@[stacks 0582 "(2), covariant Hom criterion"]
-#check @LinearMap.injective_exact_iff_forall_compRight
+

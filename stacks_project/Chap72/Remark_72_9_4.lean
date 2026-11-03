@@ -18,9 +18,4 @@ universe u
 
 /- Remark 72.9.4: this is a sketch of a proof of Lemma 72.9.3 which avoids
 More on Groupoids, Lemma 40.14.10. -/
-@[stacks 0ADE] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_open_isScheme_of_localRingDimAt_le_one :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsAbsolutelySeparated X]
-      [IsLocallyNoetherian X] (x : Points X),
-      localRingDimAt x ≤ 1 →
-        ∃ U : OpenSubspace X, IsScheme U.X ∧ x ∈ U.pointsSet)
+

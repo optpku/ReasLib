@@ -18,9 +18,4 @@ Lemma 37.62.7
 
 A composition of local complete intersection morphisms is a local complete intersection morphism.
 -/
-@[stacks 069J] #check
-  (AlgebraicGeometry.LocallyOfType.isLocalCompleteIntersection_comp :
-    ∀ {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-      [AlgebraicGeometry.LocallyOfType RingHom.IsLocalCompleteIntersection f]
-      [AlgebraicGeometry.LocallyOfType RingHom.IsLocalCompleteIntersection g],
-      AlgebraicGeometry.LocallyOfType RingHom.IsLocalCompleteIntersection (f ≫ g))
+

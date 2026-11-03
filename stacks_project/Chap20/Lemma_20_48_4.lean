@@ -18,7 +18,4 @@ open scoped RingedSpace.Hom RingedSpaceDerivedPullback
 spaces and `E` is an object of `D(𝒪_Y)` with tor-amplitude in `[a, b]`, then the derived
 pullback `L(f)^* E` has tor-amplitude in `[a, b]`.  The reusable owner has only the
 mathematical inputs `(f, E, [a, b])`; module-category instances are canonical. -/
-@[stacks 09U8]
-#check @AlgebraicGeometry.RingedSpace.ModuleDerived.Pullback.hasTorAmplitudeIn
 
-#check @AlgebraicGeometry.RingedSpace.ModuleDerived.Pullback.hasFiniteTorDimension

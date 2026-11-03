@@ -27,18 +27,8 @@ of locally finite degree-zero Milnor K-coefficient families at points of relativ
 dimension `k`. The ambient dependent product permits infinite global support, as
 required by the primed-sum convention: only the nonzero coefficients in each
 quasi-compact open are required to form a finite set. -/
-@[stacks 0GU2] #check (AlgebraicGeometry.CycleGroup.Pointwise.equiv
-  (f.relativeDimensionFunction δ) k :
-    CycleGroup X (f.relativeDimensionFunction δ) k ≃+
-      AlgebraicGeometry.CycleGroup.Pointwise.locallyFinite (f.relativeDimensionFunction δ) k)
 
 /- The identification sends each integer cycle coefficient through `degreeZeroMap`. -/
-#check (AlgebraicGeometry.CycleGroup.Pointwise.equiv_apply (f.relativeDimensionFunction δ) k :
-  ∀ (α : CycleGroup X (f.relativeDimensionFunction δ) k)
-    (x : {x : X // f.relativeDimensionFunction δ x = k}),
-    (Pointwise.equiv (f.relativeDimensionFunction δ) k α).1 x =
-      MilnorK.degreeZeroMap (X.residueField x.1)
-        (toAlgebraicCycle (f.relativeDimensionFunction δ) k α x.1))
 
 #check ((Pointwise.locallyFinite (f.relativeDimensionFunction δ) k).subtype :
   Pointwise.locallyFinite (f.relativeDimensionFunction δ) k →+

@@ -42,10 +42,4 @@ variable {K : Type v} [Field K] [Algebra A K] [IsFractionRing A K]
 variable {L : Type w} [Field L] [Algebra A L] [Algebra K L]
 variable [IsScalarTower A K L] [IsGalois K L] [FiniteDimensional K L]
 
-@[stacks 09EA "Lemma 15.113.1"]
-#check fun (m m' : Ideal (integralClosure A L)) [m.IsMaximal] [m'.IsMaximal] ↦
-  (integralClosure.exists_smul_eq_of_under_eq (K := K) m m'
-    ((m.over_def (maximalIdeal A)).symm.trans (m'.over_def (maximalIdeal A))) :
-    ∃ σ : Gal(L/K), σ • m = m')
-
 end

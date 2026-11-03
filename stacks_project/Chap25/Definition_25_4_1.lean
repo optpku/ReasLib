@@ -29,9 +29,5 @@ site-level free-abelian sheaf complex construction. -/
 /- The reusable construction includes its degreewise free-abelian sheaf, associated complex,
 and functorial homology-map APIs. -/
 #check SimplicialPresheaf.Homology.complexFunctor
-#check SimplicialPresheaf.Homology.complexFunctor_obj
-#check SimplicialPresheaf.Homology.complexFunctor_map
-#check SimplicialPresheaf.Homology.functor_obj
-#check SimplicialPresheaf.Homology.functor_map
 
 end CategoryTheory

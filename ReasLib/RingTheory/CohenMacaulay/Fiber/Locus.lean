@@ -52,13 +52,6 @@ lemma mem_cohenMacaulayFiberLocus (q : PrimeSpectrum S) :
 
 attribute [simp] mem_cohenMacaulayFiberLocus
 
-/-- The local-fiber-ring formulation of Cohen--Macaulayness is equivalent to membership in the
-Cohen--Macaulay locus of the ambient residue-field fiber at its canonical prime. -/
-@[stacks 00RH "fiber-ring description of the Cohen-Macaulay fiber locus"]
-lemma mem_cohenMacaulayFiberLocus_iff_mem_cohenMacaulayLocus (q : PrimeSpectrum S) :
-    q ∈ cohenMacaulayFiberLocus R S ↔
-      fiberPrimeAt R S q ∈ cohenMacaulayLocus ((q.asIdeal.under R).Fiber S) := sorry
-
 /-- The stratum where the local residue-field fiber is Cohen--Macaulay and has exact relative
 dimension `d`. -/
 @[stacks 00RH "Cohen-Macaulay fiber dimension stratum"]
@@ -86,12 +79,6 @@ variable [hfinitePresentation : Algebra.FinitePresentation R S] [hflat : Module.
 
 include hfinitePresentation hflat
 
-/-- For a flat finitely presented algebra, every Cohen--Macaulay fiber dimension
-stratum is open. -/
-@[stacks 00RH "openness of a Cohen-Macaulay fiber dimension stratum"]
-lemma isOpen_of_finitePresentation_flat (d : ℕ) :
-    IsOpen (cohenMacaulayFiberDimensionStratum R S d) := sorry
-
 end CohenMacaulayFiberDimensionStratum
 
 section
@@ -99,27 +86,12 @@ section
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 variable [Algebra.FinitePresentation R S] [Module.Flat R S]
 
-/-- The Cohen--Macaulay locus of residue-field local fibers of a flat finitely
-presented algebra is open. -/
-@[stacks 00RI "openness of the Cohen-Macaulay fiber locus"]
-theorem isOpen_cohenMacaulayFiberLocus_of_finitePresentation_flat :
-    IsOpen (cohenMacaulayFiberLocus R S) := sorry
-
 end
 
 section
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 variable [Algebra.FiniteType R S]
-
-/-- On a finite-type residue-field fiber, the induced Cohen--Macaulay fiber locus
-is dense in the corresponding set-theoretic fiber of `Spec(S) → Spec(R)`. -/
-@[stacks 00RI "fiberwise density of the Cohen-Macaulay fiber locus"]
-theorem dense_preimage_cohenMacaulayFiberLocus_of_fiberFiniteType
-    (p : PrimeSpectrum R) [Algebra.FiniteType p.asIdeal.ResidueField (p.asIdeal.Fiber S)] :
-    Dense
-      (((↑) : PrimeSpectrum.comap (algebraMap R S) ⁻¹' {p} → PrimeSpectrum S) ⁻¹'
-        cohenMacaulayFiberLocus R S) := sorry
 
 end
 

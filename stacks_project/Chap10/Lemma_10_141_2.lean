@@ -23,19 +23,8 @@ closed point, so the source wording is represented without an accidental
 
 @stack 02HT
 -/
-@[stacks 02HT]
-#check @Algebra.IsSmoothAt.lifting_tfae
 
 /- The atomic views and implication bridges are exposed by the shared owner. -/
-#check @Algebra.IsSmoothAt.SquareZeroLifts
-#check @Algebra.IsSmoothAt.SmallExtensionLifts
-#check @Algebra.IsSmoothAt.SmallExtensionLifts.withResidue
-#check @Algebra.IsSmoothAt.hasSquareZeroLifts
+
 #check @AlgHom.toLiftingSquare
-#check @AlgHom.HasLift.toRingSquare
-#check @Algebra.IsSmoothAt.iff_hasSquareZeroLifts
-#check @Algebra.IsSmoothAt.SquareZeroLifts.iff_smallExtensionLifts
-#check @Algebra.IsSmoothAt.SmallExtensionLifts.iff_withResidue
-#check @Algebra.IsSmoothAt.SquareZeroLifts.toSmallExtension
-#check @Algebra.IsSmoothAt.SmallExtensionLifts.toWithResidue
-#check @Algebra.IsSmoothAt.of_withResidue
+

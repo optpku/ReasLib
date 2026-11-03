@@ -85,25 +85,6 @@ variable [∀ {X Y : C} (f : X ⟶ Y),
 variable [∀ X : C,
   HasExt.{max u v} (Sheaf (τ'.over X) AddCommGrpCat.{max u v})]
 
-/-- Lemma 21.30.6 (0EZD): an equalizer class on a P-cover becomes zero after a
-τ'-cover of the base. -/
-@[stacks 0EZD]
-theorem equalizerVanishes
-    (h : Situation τ τ' P A')
-    {X Y : C} (f : X ⟶ Y) (hf : P f)
-    (hcover : (τ.over Y).CoversTop (fun _ : PUnit ↦ Over.mk f))
-    (F' : Sheaf (τ'.over Y) AddCommGrpCat.{max u v}) (hF' : A' Y F')
-    (n : ℕ)
-    (θ : Sheaf.cohomologyOverObject F' (Over.mk f) (n + 1))
-    (hθ :
-      (Sheaf.uliftCohomologyPresheaf (τ'.over Y) F' (n + 1)).map
-          (Situation.BaseChange.canonical h f hf (Over.mk f)).fst.op θ =
-        (Sheaf.uliftCohomologyPresheaf (τ'.over Y) F' (n + 1)).map
-          (Situation.BaseChange.canonical h f hf (Over.mk f)).snd.op θ) :
-    ∃ T : (τ'.over Y).Cover (Over.mk (𝟙 Y)), ∀ I : T.Arrow,
-      (Sheaf.uliftCohomologyPresheaf (τ'.over Y) F' (n + 1)).map
-          (Situation.BaseChange.canonical h f hf I.Y).fst.op θ = 0 := sorry
-
 end Cohomology
 
 end CategoryTheory.GrothendieckTopology.TopologyComparison

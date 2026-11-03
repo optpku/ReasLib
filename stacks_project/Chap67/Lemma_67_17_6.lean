@@ -28,15 +28,4 @@ open AlgebraicGeometry.AlgebraicSpace
 If `ιU` and `ιV` are scheme-theoretically dense open immersions into `X`, then
 so is the inclusion `openInverseImageι ιU ιV ≫ ιU` of the open subspace
 `U ∩ V` into `X`. -/
-@[stacks 0837] #check (AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticallyDense.inf :
-  ∀ {S : Scheme.{u}} {X U V : AlgebraicSpace S}
-    (ιU : U ⟶ X) (ιV : V ⟶ X) [IsOpenImmersion ιU] [IsOpenImmersion ιV]
-    [IsSchemeTheoreticallyDense ιU] [IsSchemeTheoreticallyDense ιV],
-    IsSchemeTheoreticallyDense (openInverseImageι ιU ιV ≫ ιU))
 
-#check (AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticallyDense.of_inf :
-  ∀ {S : Scheme.{u}} {X U V : AlgebraicSpace S}
-    {ιU : U ⟶ X} {ιV : V ⟶ X} [IsOpenImmersion ιU] [IsOpenImmersion ιV]
-    (hU : IsSchemeTheoreticallyDense ιU)
-    (hV : IsSchemeTheoreticallyDense ιV),
-    IsSchemeTheoreticallyDense (openInverseImageι ιU ιV ≫ ιU))

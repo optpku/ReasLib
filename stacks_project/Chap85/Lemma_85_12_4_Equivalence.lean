@@ -28,6 +28,3 @@ variable [instLeftKanA : ∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj 
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
 include instMorphismDiagram instWeakSheafify instLeftKan instWeakSheafifyA instLeftKanA
 
-#check (CategoryTheory.SimplicialSites.Sheaf.cartesianEquivalence C J A :
-  CategoryTheory.SimplicialSites.Sheaf.Cartesian C J A ≌
-    CategoryTheory.SimplicialSites.Sheaf.FaceDescent C J A)

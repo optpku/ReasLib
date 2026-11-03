@@ -25,10 +25,7 @@ The reusable statement is the principal-power-lattice membership theorem in
 namespace Equation_15_116_16_1
 
 /- Equation 15.116.16.1: the quotient-polynomial congruence. -/
-@[stacks 09F6 "Equation 15.116.16.1: quotient-polynomial power-lattice congruence"]
-#check @KummerArtinSchreier.PowerLattice.aeval_sub_mem
 
 #check @KummerArtinSchreier.PowerLattice.principal
-#check @KummerArtinSchreier.PowerLattice.mem_principal_iff
 
 end Equation_15_116_16_1

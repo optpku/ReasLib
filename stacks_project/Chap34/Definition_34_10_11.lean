@@ -22,22 +22,3 @@ property for every `V` covering. -/
   (AlgebraicGeometry.satisfiesVSheafProperty.{u, v, w} :
     (AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type v) → Prop)
 
-#check
-  (AlgebraicGeometry.satisfiesVSheafProperty.isSheafFor.{u, v, w} :
-    ∀ {F : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type v}
-      (hF : AlgebraicGeometry.satisfiesVSheafProperty.{u, v, w} F)
-      {ι : Type w} {T : AlgebraicGeometry.Scheme.{u}}
-      (family : ι → AlgebraicGeometry.Scheme.{u})
-      (map : ∀ i, family i ⟶ T),
-        AlgebraicGeometry.IsVCovering T family map →
-          AlgebraicGeometry.satisfiesSheafPropertyForFamily F family map)
-
-#check
-  (AlgebraicGeometry.satisfiesVSheafProperty_iff.{u, v, w} :
-    ∀ F : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type v,
-      AlgebraicGeometry.satisfiesVSheafProperty.{u, v, w} F ↔
-        ∀ {ι : Type w} {T : AlgebraicGeometry.Scheme.{u}}
-          (family : ι → AlgebraicGeometry.Scheme.{u})
-          (map : ∀ i, family i ⟶ T),
-            AlgebraicGeometry.IsVCovering T family map →
-              AlgebraicGeometry.satisfiesSheafPropertyForFamily F family map)

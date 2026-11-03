@@ -22,6 +22,4 @@ variable (T : Set Y) (hT_closed : IsClosed T) (hT_nowhere : IsNowhereDense T)
   (AlgebraicGeometry.Scheme.Hom.isClosedMap f T hT_closed : IsClosed (f '' T))
 
 /- Lemma 29.48.7 (2): the image of `T` under `f` is nowhere dense. -/
-@[stacks 03HX] #check
-  (AlgebraicGeometry.IsFinite.isNowhereDense_image_of_isClosed
-    f T hT_closed hT_nowhere : IsNowhereDense (f '' T))
+

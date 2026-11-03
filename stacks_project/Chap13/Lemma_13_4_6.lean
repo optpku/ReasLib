@@ -19,4 +19,3 @@ endomorphism API; its result retains the entire triangle endomorphism, not
 only the middle component.
 -/
 
-@[stacks 05QQ] #check @CategoryTheory.Pretriangulated.Triangle.Endomorphism.existsIdempotentOfOuter

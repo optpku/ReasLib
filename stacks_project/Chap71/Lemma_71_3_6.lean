@@ -28,11 +28,4 @@ universe u
 algebraic spaces over `S`, and a quasi-coherent `𝒪_Y`-module `𝒢`, a point `x`
 of `X` is weakly associated to `(pullback f).obj 𝒢` if and only if its image is
 weakly associated to `𝒢`. -/
-@[stacks 0CUT] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.mem_weakAss_pullback_iff_of_isFinite_of_flat :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [AlgebraicGeometry.AlgebraicSpace.IsFinite f]
-      [AlgebraicGeometry.AlgebraicSpace.Flat f]
-      (𝒢 : Y.Modules) [𝒢.IsQuasicoherent] (x : Points X),
-      x ∈ ((AlgebraicGeometry.AlgebraicSpace.Modules.pullback f).obj 𝒢).weakAss ↔
-        Points.map f x ∈ 𝒢.weakAss)
+

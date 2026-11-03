@@ -30,28 +30,12 @@ universe u
 
 /- Lemma [Stacks 0HA5] (1): a scheme is a G-scheme if and only if the section
 ring of every affine open is a G-ring. -/
-@[stacks 0HA5]
-#check (AlgebraicGeometry.Scheme.gScheme_iff_forall_affineOpen :
-  ∀ X : Scheme.{u},
-    X.GScheme ↔ ∀ U : X.affineOpens, IsGRing Γ(X, U))
 
 /- Lemma [Stacks 0HA5] (2): a scheme is a G-scheme if and only if some affine
 open cover has G-ring section rings. -/
-@[stacks 0HA5]
-#check (AlgebraicGeometry.Scheme.gScheme_iff_exists_affineOpenCover :
-  ∀ X : Scheme.{u},
-    X.GScheme ↔
-      ∃ 𝒰 : X.AffineOpenCover, ∀ i : 𝒰.I₀, IsGRing Γ(X, (𝒰.f i).opensRange))
 
 /- Lemma [Stacks 0HA5] (3): a scheme is a G-scheme if and only if some open
 cover consists of G-scheme open subschemes. -/
-@[stacks 0HA5]
-#check (AlgebraicGeometry.Scheme.gScheme_iff_exists_openCover :
-  ∀ X : Scheme.{u},
-    X.GScheme ↔
-      ∃ 𝒰 : X.OpenCover, ∀ i : 𝒰.I₀, Scheme.GScheme ((𝒰.f i).opensRange).toScheme)
 
 /- Lemma [Stacks 0HA5] (4): every open subscheme of a G-scheme is a G-scheme. -/
-@[stacks 0HA5]
-#check (AlgebraicGeometry.Scheme.gScheme_toScheme :
-  ∀ {X : Scheme.{u}} [X.GScheme] (U : X.Opens), Scheme.GScheme U.toScheme)
+

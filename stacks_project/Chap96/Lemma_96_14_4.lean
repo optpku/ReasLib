@@ -28,29 +28,8 @@ universe u
 
 /- Lemma 96.14.4 (1): Restriction along the quotient atlas is injective on
 morphisms from a quasi-coherent module to an arbitrary module. -/
-@[stacks 076S] #check
-  (AlgebraicGeometry.GroupoidsOver.atlasRestrictHom_injective :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-      (F : QCoh (SmallQuotient.quotientStack G))
-      (H : RingedSite.ModuleCat.{u} (ringedSite (SmallQuotient.quotientStack G)))
-      [AlgebraicSpace.Flat G.s.left]
-      [AlgebraicSpace.LocallyOfFinitePresentation G.s.left]
-      [AlgebraicSpace.Flat G.t.left]
-      [AlgebraicSpace.LocallyOfFinitePresentation G.t.left],
-      Function.Injective (atlasRestrictHom G F.obj H))
 
 /- Lemma 96.14.4 (2): The image consists exactly of the maps giving a commutative
 small-étale comparison diagram, with the middle modules identified by the
 canonical source–target isomorphism of the quotient atlas. -/
-@[stacks 076S] #check
-  (AlgebraicGeometry.GroupoidsOver.mem_range_atlasRestrictHom_iff :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-      (F : QCoh (SmallQuotient.quotientStack G))
-      (H : RingedSite.ModuleCat.{u} (ringedSite (SmallQuotient.quotientStack G)))
-      [AlgebraicSpace.Flat G.s.left]
-      [AlgebraicSpace.LocallyOfFinitePresentation G.s.left]
-      [AlgebraicSpace.Flat G.t.left]
-      [AlgebraicSpace.LocallyOfFinitePresentation G.t.left]
-      (φ : atlasRestrictModules G F.obj ⟶ atlasRestrictModules G H),
-      (∃ ψ : F.obj ⟶ H, atlasRestrictHom G F.obj H ψ = φ) ↔
-        RespectsComparisons G F.obj H φ)
+

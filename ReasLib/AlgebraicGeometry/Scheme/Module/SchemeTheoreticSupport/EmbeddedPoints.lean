@@ -31,26 +31,4 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} [IsLocallyNoetherian X]
 
-/-- The scheme-theoretic support of a coherent module without embedded associated points has no
-embedded points. -/
-theorem embeddedPoints_schemeTheoreticSupport_subscheme_eq_empty
-    (ℱ : X.Modules) [ℱ.IsCoherent]
-    (hℱ : ℱ.embeddedAssociatedPoints = (∅ : Set X)) :
-    (schemeTheoreticSupport ℱ).subscheme.embeddedPoints =
-      (∅ : Set (schemeTheoreticSupport ℱ).subscheme) := sorry
-
-/-- A coherent module without embedded associated points descends to a coherent module of full
-support and without embedded associated points on its scheme-theoretic support. -/
-theorem exists_coherent_module_on_schemeTheoreticSupport
-    (ℱ : X.Modules) [ℱ.IsCoherent]
-    (hℱ : ℱ.embeddedAssociatedPoints = (∅ : Set X)) :
-    ∃ 𝒢 : (schemeTheoreticSupport ℱ).subscheme.Modules,
-      ∃ _ : 𝒢.IsCoherent,
-        Nonempty
-            ((Scheme.Modules.pushforward (schemeTheoreticSupport ℱ).subschemeι).obj 𝒢 ≅ ℱ) ∧
-          𝒢.embeddedAssociatedPoints =
-            (∅ : Set (schemeTheoreticSupport ℱ).subscheme) ∧
-          RingedSpace.moduleSupport 𝒢 =
-            (Set.univ : Set (schemeTheoreticSupport ℱ).subscheme) := sorry
-
 end AlgebraicGeometry.Scheme.Modules

@@ -27,17 +27,4 @@ noncomputable section
 universe u
 
 #check @AlgebraicGeometry.RingedSpace.Thickening.Hom.IsStrict
-#check @AlgebraicGeometry.RingedSpace.Thickening.Hom.isStrict_iff
-#check @AlgebraicGeometry.RingedSpace.Thickening.Hom.isStrict_iff_sourceIdealMap
-#check @AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.SesFlatThickenings
-#check @AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.SesFlatThickenings.of
-#check @AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.SesFlatThickenings.spec
-#check @AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.SesFlatThickenings.restricts
-#check @AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.SesFlatThickenings.thickenedSq
-#check @AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.SesFlatThickenings.thickeningHom1
-#check @AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.SesFlatThickenings.thickeningHom2
-#check @AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.SesFlatThickenings.thickeningHom3
-#check @AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.SesFlatThickenings.moduleRestrict
-#check @AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.SesFlatThickenings.canonicalSplitting
-#check @AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.SesFlatThickenings.canonicalSplitting_leftInv
-#check @AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.SesFlatThickenings.top_isShortExact
+

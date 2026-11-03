@@ -27,10 +27,4 @@ namespace MvPowerSeries
 
 variable {R : Type u} [CommRing R]
 
-/-- A multivariate power series ring in finitely many variables over a Noetherian ring is
-Noetherian. -/
-@[stacks 0306]
-instance instIsNoetherianRing {σ : Type v} [Finite σ] [IsNoetherianRing R] :
-    IsNoetherianRing (MvPowerSeries σ R) := sorry
-
 end MvPowerSeries

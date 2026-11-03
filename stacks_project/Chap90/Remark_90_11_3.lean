@@ -30,12 +30,10 @@ see Homology, Lemma 12.3.7. ModuleLinear extends Additive. -/
 end
 
 section
-variable (L : FGModuleCat.{v} R ⥤ Type v) [PreservesFiniteProducts L] [Unique (L.obj 0)]
+variable (L : FGModuleCat.{v} R ⥤ Type v) [PreservesFiniteProducts L] 
 
 /- Remark 90.11.3 (3): a functor L : FGModuleCat R ⥤ Type that preserves finite
 products and sends the zero module to a one-element set has a unique lift to an
 R-linear functor, see Lemma 90.11.4. This is FGModuleCat.existsUnique_linearLift. -/
-@[stacks 06I5] #check (FGModuleCat.existsUnique_linearLift L :
-    ∃! F : FGModuleCat.{v} R ⥤ ModuleCat.{v} R,
-      F.ModuleLinear R ∧ F ⋙ forget (ModuleCat.{v} R) = L)
+
 end

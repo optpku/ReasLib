@@ -53,60 +53,6 @@ def limitSheaf :
   ((smallEtalePullback (limitProjection A B σ f)).sheafPullback AddCommGrpCat.{u}
       X.smallEtaleTopology (limit A B σ f).smallEtaleTopology).obj F
 
-/-- Pulling a stage sheaf back along a stage transition identifies it with the later stage sheaf. -/
-def transitionIso {i j : I} (hij : i ≤ j) :
-    ((smallEtalePullback (transition A B σ f hij)).sheafPullback AddCommGrpCat.{u}
-        (stage A B σ f i).smallEtaleTopology (stage A B σ f j).smallEtaleTopology).obj
-      (stageSheaf A B σ f F i) ≅ stageSheaf A B σ f F j :=
-  let siteIso :
-      smallEtalePullback (projection A B σ f i) ⋙
-          smallEtalePullback (transition A B σ f hij) ≅
-        smallEtalePullback (transition A B σ f hij ≫ projection A B σ f i) :=
-    (MorphismProperty.Over.pullbackComp (P := @Etale) (Q := ⊤)
-        (transition A B σ f hij) (projection A B σ f i)).symm
-  let siteIso' :
-      smallEtalePullback (transition A B σ f hij ≫ projection A B σ f i) ≅
-        smallEtalePullback (projection A B σ f j) :=
-    eqToIso (congrArg smallEtalePullback (transition_projection A B σ f hij))
-  (Adjunction.leftAdjointCompIso
-    (smallEtaleSheafAdjunction (projection A B σ f i))
-    (smallEtaleSheafAdjunction (transition A B σ f hij))
-    (smallEtaleSheafAdjunction (projection A B σ f j))
-    (Functor.sheafPushforwardContinuousComp' (siteIso ≪≫ siteIso') AddCommGrpCat
-      X.smallEtaleTopology
-      (stage A B σ f i).smallEtaleTopology
-      (stage A B σ f j).smallEtaleTopology)).app F
-
-/-- The stage inverse-image sheaf is the displayed étale pullback of `F`. -/
-theorem stageSheaf_eq (i : I) :
-    stageSheaf A B σ f F i =
-      ((smallEtalePullback (projection A B σ f i)).sheafPullback AddCommGrpCat.{u}
-          X.smallEtaleTopology (stage A B σ f i).smallEtaleTopology).obj F := sorry
-
-/-- Pulling a stage sheaf back from the colimit base change identifies it with the limit sheaf. -/
-def fromLimitIso (i : I) :
-    ((smallEtalePullback (fromLimit A B σ f i)).sheafPullback AddCommGrpCat.{u}
-        (stage A B σ f i).smallEtaleTopology (limit A B σ f).smallEtaleTopology).obj
-      (stageSheaf A B σ f F i) ≅ limitSheaf A B σ f F :=
-  let siteIso :
-      smallEtalePullback (projection A B σ f i) ⋙
-          smallEtalePullback (fromLimit A B σ f i) ≅
-        smallEtalePullback (fromLimit A B σ f i ≫ projection A B σ f i) :=
-    (MorphismProperty.Over.pullbackComp (P := @Etale) (Q := ⊤)
-        (fromLimit A B σ f i) (projection A B σ f i)).symm
-  let siteIso' :
-      smallEtalePullback (fromLimit A B σ f i ≫ projection A B σ f i) ≅
-        smallEtalePullback (limitProjection A B σ f) :=
-    eqToIso (congrArg smallEtalePullback (fromLimit_projection A B σ f i))
-  (Adjunction.leftAdjointCompIso
-    (smallEtaleSheafAdjunction (projection A B σ f i))
-    (smallEtaleSheafAdjunction (fromLimit A B σ f i))
-    (smallEtaleSheafAdjunction (limitProjection A B σ f))
-    (Functor.sheafPushforwardContinuousComp' (siteIso ≪≫ siteIso') AddCommGrpCat
-      X.smallEtaleTopology
-      (stage A B σ f i).smallEtaleTopology
-      (limit A B σ f).smallEtaleTopology)).app F
-
 end AlgebraicGeometry.Scheme.Etale.AlgebraBaseChange
 
 end

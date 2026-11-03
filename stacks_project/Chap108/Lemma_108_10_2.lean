@@ -29,18 +29,8 @@ namespace AlgebraicGeometry.AlgebraicSpace.RelativeHom
 
 /- Lemma 108.10.2 (1): the structure morphism of Mor_B(Y, X) ⟶ B is
 separated. -/
-@[stacks 0DPN] #check
-  (AlgebraicGeometry.AlgebraicSpace.RelativeHom.instIsSeparatedOver :
-    ∀ {S : Scheme.{u}} {Y B X : AlgebraicSpace S} (y : Y ⟶ B) (x : X ⟶ B)
-    [Flat y] [Proper y] [FinitePresentation y]
-    [Separated x] [FinitePresentation x], Quot.IsSeparatedOver (mor y x))
 
 /- Lemma 108.10.2 (2): the structure morphism of Mor_B(Y, X) ⟶ B is
 locally of finite presentation. -/
-@[stacks 0DPN] #check
-  (AlgebraicGeometry.AlgebraicSpace.RelativeHom.mor_isLocallyOfFinitePresentationOver :
-    ∀ {S : Scheme.{u}} {Y B X : AlgebraicSpace S} (y : Y ⟶ B) (x : X ⟶ B)
-    [FinitePresentation x] [Separated x] [FinitePresentation y] [Flat y]
-    [Proper y], IsLocallyOfFinitePresentationOver (mor y x))
 
 end AlgebraicGeometry.AlgebraicSpace.RelativeHom

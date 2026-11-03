@@ -27,31 +27,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 71.8.5 -/
-@[stacks 0DMC] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsEffectiveCartierDivisor.exists_of_genericFiber :
-    ∀ {R K : Type u} [CommRing R] [IsDomain R] [ValuationRing R]
-      [Field K] [Algebra R K] [IsFractionRing R K]
-      {X : AlgebraicSpace (Spec (CommRingCat.of R))}
-      (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of R))))) [Smooth f]
-      (D : ClosedSubspace (GenericFiber.baseChange R K X))
-      [IsEffectiveCartierDivisor D.ι],
-      ∃ D' : ClosedSubspace X,
-        IsEffectiveCartierDivisor D'.ι ∧
-          (D'.inverseImageSubspace (GenericFiber.toSource R K X)).idealSheaf =
-            D.idealSheaf)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsEffectiveCartierDivisor.exists_of_genericFiber_overIso :
-    ∀ {R K : Type u} [CommRing R] [IsDomain R] [ValuationRing R]
-      [Field K] [Algebra R K] [IsFractionRing R K]
-      {X : AlgebraicSpace (Spec (CommRingCat.of R))}
-      (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of R))))) [Smooth f]
-      (D : ClosedSubspace (GenericFiber.baseChange R K X))
-      [IsEffectiveCartierDivisor D.ι],
-      ∃ D' : ClosedSubspace X,
-        IsEffectiveCartierDivisor D'.ι ∧
-          Nonempty
-            (Over.mk (D'.inverseImageSubspace (GenericFiber.toSource R K X)).ι ≅
-              Over.mk D.ι))
 
 end AlgebraicGeometry.AlgebraicSpace

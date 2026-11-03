@@ -22,5 +22,4 @@ source case is its specialization to inverse sequences indexed by `ℕ`.
 
 /- Lemma 10.87.1 (Tag 03CA): a short exact inverse sequence of `R`-modules indexed by `ℕ` stays
 short exact on inverse limits when its left system is Mittag-Leffler. -/
-@[stacks 03CA]
-#check @ModuleCat.ShortExact.limit_of_countable_isMittagLeffler
+

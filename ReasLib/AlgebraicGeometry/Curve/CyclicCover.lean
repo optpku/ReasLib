@@ -32,11 +32,4 @@ def ramifiedCyclicCoverRoot (k A : Type u) [Field k] [CommRing A] [Algebra k A]
   AdjoinRoot.root (Polynomial.X ^ n - Polynomial.C
     (TensorProduct.tmul k (f : A) (PowerSeries.X : PowerSeries k)))
 
-/-- The distinguished root in the affine cyclic-cover algebra has `n`th power `π f`. -/
-theorem ramifiedCyclicCoverRoot_pow (k A : Type u) [Field k] [CommRing A] [Algebra k A]
-    (n : ℕ) (f : Aˣ) :
-    ramifiedCyclicCoverRoot k A n f ^ n =
-      algebraMap (TensorProduct k A (PowerSeries k)) (ramifiedCyclicCoverAlgebra k A n f)
-        (TensorProduct.tmul k (f : A) (PowerSeries.X : PowerSeries k)) := sorry
-
 end AlgebraicGeometry.Curve

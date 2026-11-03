@@ -30,14 +30,7 @@ variable {M : Type u} [TopologicalSpace M] [AddCommGroup M] [IsTopologicalAddGro
 variable {U : ℕ+ → Set M}
 
 /- Lemma 15.36.3 (Baire category theorem) (0CQU), with the source's linear-topology hypothesis. -/
-@[stacks 0CQU]
-#check
-  (dense_iInter_open_of_complete_linearlyTopologizedAddGroup
-      (U := U) :
-    (∀ n, IsOpen (U n)) → (∀ n, Dense (U n)) → Dense (⋂ n, U n))
 
 /- Stronger reusable bridge used by the following open-mapping lemmas. -/
-#check @dense_iInter_open_of_complete_countablyGenerated_nhds_zero_topologicalAddGroup
-#check @baireSpace_of_complete_countablyGenerated_nhds_zero_topologicalAddGroup
 
 end

@@ -49,19 +49,6 @@ def scheme : Scheme.{u} :=
 def hom : scheme ⟶ Spec (.of (ULift.{u} ℤ)) :=
   Sigma.desc fun _ ↦ 𝟙 (Spec (.of (ULift.{u} ℤ)))
 
-/-- The infinite coproduct fold is a separated morphism. -/
-@[instance]
-theorem hom_isSeparated : IsSeparated hom := sorry
-
-/-- The infinite coproduct fold is not quasi-compact. -/
-theorem not_quasiCompact_hom : ¬ QuasiCompact hom := sorry
-
-/-- The pushforward of the structure sheaf along the infinite coproduct fold is not
-quasi-coherent. -/
-theorem not_isQuasicoherent :
-    ¬ ((Scheme.Modules.pushforward hom).obj
-        (SheafOfModules.unit scheme.ringCatSheaf)).IsQuasicoherent := sorry
-
 end InfiniteCoproduct
 
 namespace GluedCopies
@@ -95,50 +82,7 @@ def xSection (n : ℕ) : Γ(affine k, ⊤) :=
 def overlap : (affine k).Opens :=
   ⨆ n : ℕ, (affine k).basicOpen (xSection k n)
 
-/-- The scheme obtained by gluing two copies of `affine` along `overlap`. -/
-def scheme : Scheme.{u} := doubleAlong (overlap k)
-
-/-- The fold morphism from the doubled scheme onto `affine`. -/
-def hom : scheme k ⟶ affine k := DoubleAlong.fold (overlap k)
-
-/-- The open immersion of `overlap` into `affine` is not quasi-compact. -/
-theorem not_quasiCompact_overlap_ι : ¬ QuasiCompact (overlap k).ι := sorry
-
-/-- The doubled-scheme fold is a quasi-compact morphism. -/
-@[instance]
-theorem hom_quasiCompact : QuasiCompact (hom k) := sorry
-
-/-- The pushforward of the structure sheaf along the doubled-scheme fold is not
-quasi-coherent. -/
-theorem not_isQuasicoherent :
-    ¬ ((Scheme.Modules.pushforward (hom k)).obj
-        (SheafOfModules.unit (scheme k).ringCatSheaf)).IsQuasicoherent := sorry
-
 end GluedCopies
-
-/-- The quasi-compactness and quasi-separatedness hypotheses for preserving
-quasi-coherence under pushforward are both necessary. -/
-@[stacks 078D]
-theorem qcqs_hypotheses_are_necessary (k : Type u) [Field k] :
-    (IsSeparated InfiniteCoproduct.hom ∧
-      ¬ QuasiCompact InfiniteCoproduct.hom ∧
-      (SheafOfModules.unit InfiniteCoproduct.scheme.ringCatSheaf).IsQuasicoherent ∧
-      ¬ ((Scheme.Modules.pushforward InfiniteCoproduct.hom).obj
-        (SheafOfModules.unit InfiniteCoproduct.scheme.ringCatSheaf)).IsQuasicoherent) ∧
-    (QuasiCompact (GluedCopies.hom k) ∧
-      ¬ QuasiSeparated (GluedCopies.hom k) ∧
-      (SheafOfModules.unit (GluedCopies.scheme k).ringCatSheaf).IsQuasicoherent ∧
-      ¬ ((Scheme.Modules.pushforward (GluedCopies.hom k)).obj
-        (SheafOfModules.unit (GluedCopies.scheme k).ringCatSheaf)).IsQuasicoherent) := by
-  constructor
-  · exact ⟨InfiniteCoproduct.hom_isSeparated,
-      InfiniteCoproduct.not_quasiCompact_hom,
-      inferInstance,
-      InfiniteCoproduct.not_isQuasicoherent⟩
-  · refine ⟨GluedCopies.hom_quasiCompact k, ?_, inferInstance,
-      GluedCopies.not_isQuasicoherent k⟩
-    exact Scheme.DoubleAlong.fold_not_quasiSeparated (GluedCopies.overlap k)
-      (GluedCopies.not_quasiCompact_overlap_ι k)
 
 end pushforward
 

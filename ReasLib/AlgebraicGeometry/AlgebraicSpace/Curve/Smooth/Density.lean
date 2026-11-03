@@ -27,14 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 
-/-- Smooth families of curves form an open subset of the point space of local
-complete intersection families with isolated singularities. -/
-theorem isOpen_smoothPointsSet (S : Scheme.{u}) : IsOpen (smoothPointsSet S) :=
-  sorry
-
-/-- Smooth families of curves are dense in the point space of local complete
-intersection families with isolated singularities. -/
-theorem dense_smoothPointsSet (S : Scheme.{u}) : Dense (smoothPointsSet S) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Spaces.Curves

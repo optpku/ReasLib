@@ -32,14 +32,4 @@ noncomputable abbrev globalSectionsKernelIdeal
     (i : Z ⟶ (Spec (CommRingCat.of R)).toLocallyRingedSpace) : Ideal R :=
   RingedSpace.Hom.globalSectionsKernelIdeal i.toShHom
 
-/-- Membership in the locally ringed-space global-sections kernel ideal is vanishing after
-pullback to the source. -/
-@[simp, stacks 01IH "global-sections kernel membership criterion"]
-theorem mem_globalSectionsKernelIdeal_iff
-    {R : Type u} [CommRing R] {Z : LocallyRingedSpace.{u}}
-    (i : Z ⟶ (Spec (CommRingCat.of R)).toLocallyRingedSpace) (r : R) :
-    r ∈ i.globalSectionsKernelIdeal ↔
-      ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫
-        LocallyRingedSpace.Γ.map i.op).hom r = 0 := sorry
-
 end AlgebraicGeometry.LocallyRingedSpace.Hom

@@ -58,44 +58,4 @@ noncomputable def extend (X : ι → C) (p : ι → Prop)
     (∏ᶜ Subtype.restrict p X) ⟶ ∏ᶜ X :=
   Pi.lift (extendComponent X p h)
 
-/-- Restriction followed by a subtype projection is the corresponding full-product
-projection. -/
-@[reassoc (attr := simp), stacks 016R "restriction projection formula"]
-theorem restrict_π (X : ι → C) (p : ι → Prop)
-    [HasProduct X] [HasProduct (Subtype.restrict p X)] (i : Subtype p) :
-    restrict X p ≫ Pi.π (Subtype.restrict p X) i = Pi.π X i.1 := sorry
-
-/-- Extension followed by a full-product projection is its prescribed supported component. -/
-@[reassoc (attr := simp), stacks 016R "extension projection formula"]
-theorem extend_π (X : ι → C) (p : ι → Prop)
-    [HasProduct X] [HasProduct (Subtype.restrict p X)]
-    (h : ∀ i, ¬ p i → IsZero (X i)) (i : ι) :
-    extend X p h ≫ Pi.π X i = extendComponent X p h i := sorry
-
-/-- Deleting zero factors outside `p` identifies the full product with the product over the
-subtype cut out by `p`. -/
-@[stacks 016R "product supported on a subtype"]
-noncomputable def isoSubtypeOfIsZero (X : ι → C) (p : ι → Prop)
-    [HasProduct X] [HasProduct (Subtype.restrict p X)]
-    (h : ∀ i, ¬ p i → IsZero (X i)) :
-    ∏ᶜ X ≅ ∏ᶜ Subtype.restrict p X where
-  hom := restrict X p
-  inv := extend X p h
-  hom_inv_id := sorry
-  inv_hom_id := sorry
-
-/-- The forward map of `isoSubtypeOfIsZero` is product restriction. -/
-@[simp]
-theorem isoSubtypeOfIsZero_hom (X : ι → C) (p : ι → Prop)
-    [HasProduct X] [HasProduct (Subtype.restrict p X)]
-    (h : ∀ i, ¬ p i → IsZero (X i)) :
-    (isoSubtypeOfIsZero X p h).hom = restrict X p := sorry
-
-/-- The inverse map of `isoSubtypeOfIsZero` is extension through the zero factors. -/
-@[simp]
-theorem isoSubtypeOfIsZero_inv (X : ι → C) (p : ι → Prop)
-    [HasProduct X] [HasProduct (Subtype.restrict p X)]
-    (h : ∀ i, ¬ p i → IsZero (X i)) :
-    (isoSubtypeOfIsZero X p h).inv = extend X p h := sorry
-
 end CategoryTheory.Limits.Pi

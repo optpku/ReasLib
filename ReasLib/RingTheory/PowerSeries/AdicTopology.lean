@@ -65,14 +65,4 @@ instance instIsLinearTopology (k : Type u) [CommRing k] :
 theorem isAdic_xIdeal (k : Type u) [CommRing k] : IsAdic (xIdeal k) :=
   rfl
 
-/-- `k[[t]]` with the `t`-adic topology is weakly admissible. -/
-instance instIsWeaklyAdmissibleRing (k : Type u) [Field k] :
-    TopologicalRing.IsWeaklyAdmissibleRing (AdicPowerSeries k) :=
-  sorry
-
-/-- The algebra map from a discrete field to `t`-adic `k[[t]]` is not taut. -/
-theorem not_isTaut_algebraMap {k : Type u} [Field k] [TopologicalSpace k]
-    [DiscreteTopology k] : ¬ (algebraMap k (AdicPowerSeries k)).IsTaut :=
-  sorry
-
 end AdicPowerSeries

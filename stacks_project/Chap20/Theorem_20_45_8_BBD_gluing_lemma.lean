@@ -19,12 +19,4 @@ Theorem 20.45.8 (BBD gluing lemma): coherent derived modules on a basis of opens
 negative self-Ext, admit an ambient realization unique up to a unique compatible isomorphism.
 -/
 
-@[stacks 0D6C "Theorem 20.45.8 (BBD gluing lemma)"]
-#check @OpenFamily.Basis.existsUnique
-
-@[stacks 0D6C "basiswise BBD gluing realization"]
-#check @OpenFamily.Basis.existsRealization
-@[stacks 0D6C "basiswise BBD gluing unique isomorphism"]
-#check @OpenFamily.Basis.existsUniqueIso
-
 end

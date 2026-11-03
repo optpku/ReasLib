@@ -15,5 +15,4 @@ import StacksCheckRecall
 #check @SheafOfModules.RingedSite.IsFlatAt
 
 /- Lemma 18.39.2: a flat module sheaf has a flat stalk at every point. -/
-@[stacks 05VB]
-#check @SheafOfModules.RingedSite.IsFlat.atPoint
+

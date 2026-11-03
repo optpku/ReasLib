@@ -17,10 +17,4 @@ universe u
 
 namespace AlgebraicGeometry.QCohStack
 
-/-- A morphism in `QCohStack` is strongly cartesian over its underlying scheme map
-if and only if its pullback map of quasi-coherent sheaves is an isomorphism. -/
-theorem isStronglyCartesian_iff_isIso_sheaf {S : Scheme.{u}} {x y : Obj S} (φ : x ⟶ y) :
-    (p S).IsStronglyCartesian ((p S).map φ) φ ↔ IsIso φ.sheaf :=
-  sorry
-
 end AlgebraicGeometry.QCohStack

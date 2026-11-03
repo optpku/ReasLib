@@ -19,8 +19,4 @@ universe u
 Lemma 76.48.7: Let `S` be a scheme. A Koszul-regular immersion of algebraic
 spaces over `S` is a local complete intersection morphism.
 -/
-@[stacks 0CHK] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsKoszulRegularImmersion.isLocalCompleteIntersection :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S} (i : X ⟶ Y),
-      [AlgebraicGeometry.AlgebraicSpace.IsKoszulRegularImmersion i] →
-        AlgebraicGeometry.AlgebraicSpace.IsLocalCompleteIntersection i)
+

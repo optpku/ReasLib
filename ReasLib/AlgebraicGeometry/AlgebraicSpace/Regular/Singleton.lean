@@ -28,12 +28,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace IsRegular
 
-/-- A reduced, locally Noetherian algebraic space whose space of points is a
-singleton is regular. -/
-instance of_singleton_points {S : Scheme.{u}} (Z : AlgebraicSpace S)
-    [IsReduced Z] [IsLocallyNoetherian Z] [Nonempty (Points Z)] [Subsingleton (Points Z)] :
-    IsRegular Z := sorry
-
 end IsRegular
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -32,17 +32,4 @@ namespace FittingIdeal
 variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M]
 
-/-- Noncontainment of `Fit_k(M)` in a prime, the fiber-dimension bound, generation of the
-localization by `k` elements, and generation on a standard open neighborhood are equivalent. -/
-@[stacks 07ZC "Fitting ideal criterion for local generators"]
-theorem not_le_prime_tfae_finrank_and_generators (k : ℕ) (p : Ideal R) [p.IsPrime] :
-    List.TFAE
-      [ ¬ Fit[R]_(k)(M) ≤ p
-      , Module.finrank p.ResidueField (p.ResidueField ⊗[R] M) ≤ k
-      , ∃ v : Fin k → LocalizedModule.AtPrime p M,
-          Submodule.span (Localization.AtPrime p) (Set.range v) = ⊤
-      , ∃ f : R, f ∉ p ∧ ∃ v : Fin k → LocalizedModule.Away f M,
-          Submodule.span (Localization.Away f) (Set.range v) = ⊤
-      ] := sorry
-
 end FittingIdeal

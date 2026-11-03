@@ -18,6 +18,3 @@ pullback isomorphism, while component transport is covered by `pullHom`.
 
 @[expose] public section
 
-#check @CategoryTheory.DescentDatum.Pullback.canonicalIso
-#check @CategoryTheory.DescentDatum.Pullback.iso
-#check @CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom_comp₃

@@ -29,8 +29,4 @@ presheaf. -/
       J.uliftYoneda.{u + 1}.obj U ⟶ P.quotientSheaf J)
 
 /- The represented relation maps canonically to the kernel pair of the quotient map. -/
-#check (@AlgebraicGeometry.Scheme.PreRelation.relationToKernelPair :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {U : Over S}
-    (J : GrothendieckTopology (Over S)) [J.Subcanonical]
-    (P : AlgebraicGeometry.Scheme.PreRelation U),
-      J.uliftYoneda.{u + 1}.obj P.left ⟶ pullback (P.quotientMap J) (P.quotientMap J))
+

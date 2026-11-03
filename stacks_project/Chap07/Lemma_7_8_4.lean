@@ -22,9 +22,7 @@ source-facing recall.
 
 /- Lemma 7.8.4 (00VW): tautologically equivalent indexed families of morphisms
 with the same target impose equivalent sheaf conditions on every presheaf. -/
-@[stacks 00VW] #check @CategoryTheory.SemiRepresentableFamily.Over.TautologicallyEquivalent.isSheafFor_iff
 
 /- Companion recall: the underlying canonical statement is that a presieve
 sheaf condition depends only on its generated sieve. -/
-#check @CategoryTheory.SemiRepresentableFamily.Over.TautologicallyEquivalent.ofArrows
-#check @CategoryTheory.Presieve.isSheafFor_iff_of_generate_eq
+

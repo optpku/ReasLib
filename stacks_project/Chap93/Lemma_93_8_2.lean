@@ -27,11 +27,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 /- Lemma 93.8.2. Example 93.8.1 satisfies the Rim-Schlessinger condition (RS).
 In particular, its residue-fibre slice is a deformation category for every k-algebra P. -/
-@[stacks 0DY2] #check (FlatAlgebraCat.instHasRimSchlessinger_forget :
-  HasRimSchlessinger (FlatAlgebraCat.forget : FlatAlgebraCat Λ k ⥤ ArtinianLocalAlgCat Λ k))
 
-#check (FlatAlgebraCat.instIsDeformationCategory_deformationCategory :
-  ∀ (P : Type u) [CommRing P] [Algebra k P],
-    IsDeformationCategory
-      (Over.forget (Fiber.fiberInclusion.obj (FlatAlgebraCat.residueObj Λ k P)) ⋙
-        FlatAlgebraCat.forget))

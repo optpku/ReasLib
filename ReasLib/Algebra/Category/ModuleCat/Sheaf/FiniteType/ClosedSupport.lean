@@ -27,11 +27,4 @@ namespace SheafOfModules.IsFiniteType
 
 variable {X : TopCat.{u}} {𝒪 : X.Sheaf CommRingCat.{u}}
 
-/-- Lemma 17.9.6 (01BA), module-sheaf owner: the support of a finite-type module sheaf over a
-commutative-ring sheaf is closed. -/
-@[stacks 01BA "module-sheaf owner"]
-theorem isClosed_support
-    (F : SheafOfModules (TopCat.Sheaf.ringSheafOfComm 𝒪)) [F.IsFiniteType] :
-    IsClosed (SheafOfModules.support F) := sorry
-
 end SheafOfModules.IsFiniteType

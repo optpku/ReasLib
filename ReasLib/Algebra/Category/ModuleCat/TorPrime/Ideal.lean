@@ -33,12 +33,4 @@ namespace CategoryTheory.ModuleCat.Tor'
 variable {R : Type u} [CommRing R]
 variable {M : Type u} [AddCommGroup M] [Module R M]
 
-/-- Stacks 00M6: the first `Tor'` of `M` with `R ⧸ I` vanishes exactly when ideal tensor
-multiplication by `I` on `M` is injective. -/
-@[stacks 00M6 "Tor of an ideal quotient"]
-theorem isZero_oneQuotient_iff (I : Ideal R) :
-    IsZero (((CategoryTheory.Tor' (ModuleCat R) 1).obj (ModuleCat.of R M)).obj
-      (ModuleCat.of R (R ⧸ I))) ↔
-      Function.Injective (I.tensorMul M) := sorry
-
 end CategoryTheory.ModuleCat.Tor'

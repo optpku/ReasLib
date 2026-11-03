@@ -18,16 +18,4 @@ universe u
 
 namespace ModuleValuedFunctor.TensorAdequate
 
-/-- A coproduct of tensor-adequate module-valued functors is tensor adequate. -/
-theorem coproduct (A : CommRingCat.{u}) {ι : Type u}
-    (F : ι → ModuleValuedFunctor.bundled.{u, u} A) (c : Cofan F)
-    (hc : IsColimit c) (hF : ∀ i, ModuleValuedFunctor.TensorAdequate (F i)) :
-    ModuleValuedFunctor.TensorAdequate c.pt := sorry
-
-/-- Tensor adequacy is closed under colimits indexed by any small category. -/
-theorem closedUnderColimitsOfShape (A : CommRingCat.{u})
-    (J : Type u) [SmallCategory J] :
-    ObjectProperty.IsClosedUnderColimitsOfShape
-      (ModuleValuedFunctor.TensorAdequate (A := A)) J := sorry
-
 end ModuleValuedFunctor.TensorAdequate

@@ -29,26 +29,4 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}} {X : GroupoidsOver S}
 
-/-- The selected cartesian lift of an object along a small-étale neighborhood. -/
-abbrev cartesianLift (x : X.total) (W : (X.p.obj x).left.Etale) : X.total :=
-  (smallEtaleEval x).obj W
-
-/-- A morphism of small-étale neighborhoods induces a morphism of cartesian lifts. -/
-abbrev cartesianLiftMap (x : X.total) {W' W : (X.p.obj x).left.Etale}
-    (g : W' ⟶ W) : cartesianLift x W' ⟶ cartesianLift x W :=
-  (smallEtaleEval x).map g
-
-/-- The cartesian fill-in of the small-étale pullback square over a total-category morphism. -/
-abbrev fillIn {x y : X.total} (φ : x ⟶ y) (V' : (X.p.obj y).left.Etale) :
-    cartesianLift x ((Scheme.smallEtalePullback (X.p.map φ).left).obj V') ⟶
-      cartesianLift y V' :=
-  comparisonPushHom φ V'
-
-#check (AlgebraicGeometry.GroupoidsOver.moduleComparison :
-  {S : Scheme.{u}} → {X : GroupoidsOver S} → {x y : X.total} →
-    (φ : x ⟶ y) → (F : SheafOfModules.{u} (etaleStructureSheaf X)) →
-      ((Scheme.Etale.Small.ringedHom (X.p.map φ).left).modulePullback.{u}).obj
-          ((restrictModulesToSmallEtale X y).obj F) ⟶
-        (restrictModulesToSmallEtale X x).obj F)
-
 end AlgebraicGeometry.GroupoidsOver

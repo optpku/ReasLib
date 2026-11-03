@@ -35,17 +35,4 @@ finite type and quasi-separated, and `f⁻¹(U) ⟶ U` is flat and locally of
 finite presentation. Then there exists a `U`-admissible blowup `B' ⟶ B` such
 that the strict transform `X'` of `X` is flat and of finite presentation over
 `B'`. -/
-@[stacks 087E] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_isAdmissibleBlowup_flat_finitePresentation :
-    ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-    [IsQuasiCompact B] [IsAbsolutelyQuasiSeparated B]
-    (f : X ⟶ B) [FiniteType f] [QuasiSeparated f]
-    (U : OpenSubspace B) [IsQuasiCompact U.X]
-    [Flat (pullback.snd f U.ι)]
-    [LocallyOfFinitePresentation (pullback.snd f U.ι)],
-    ∃ (B' : AlgebraicSpace S) (b : B' ⟶ B) (Z : ClosedSubspace B)
-      (h_quasiCompact :
-        QuasiCompact (strictTransformOpenComplement b (Z.inverseImageSubspace b) f).ι),
-      IsBlowup b Z ∧ FinitePresentation Z.ι ∧ Disjoint Z.pointsSet U.pointsSet ∧
-        let f' := strictTransformSnd b (Z.inverseImageSubspace b) f
-        Flat f' ∧ FinitePresentation f')
+

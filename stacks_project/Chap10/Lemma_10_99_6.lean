@@ -19,9 +19,6 @@ The finite-length propagation statement is kept at the module-level `Tor₁`
 interface. Composition-series and long-exact-sequence arguments are proof-stage infrastructure.
 -/
 
-@[stacks 00MJ "Tor-one vanishing for finite-length modules"]
-#check @CategoryTheory.ModuleCat.Tor.isZero_one_of_finiteLength_of_residueField
-
 @[stacks 00MJ "finite-length hypothesis"]
 #check @IsFiniteLength
 

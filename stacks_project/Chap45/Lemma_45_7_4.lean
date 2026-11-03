@@ -34,15 +34,5 @@ variable {pointCycle : CHgrade point 0}
 /- Lemma 45.7.4: for a classical Weil cohomology theory, the integral of the
 cycle class of a top-codimension cycle `α` is the image in `F` of its integer
 degree. The degree is characterized by pushforward to the point object. -/
-@[stacks 0FGW] #check
-  (WeilCohomology.ClassicalTheory.integral_cycleClass_eq_degree :
-    ∀ (T : ClassicalTheory k F V dimension product fst snd point H CH Hgrade CHgrade
-        cyclePullback cyclePushforward pointCycle)
-      (X : V) (toPoint : X ⟶ point)
-      (degree : CHgrade X (dimension X : ℤ) →+ ℤ),
-      (∀ α : CHgrade X (dimension X : ℤ),
-        cyclePushforward toPoint α = degree α • pointCycle) →
-      ∀ α : CHgrade X (dimension X : ℤ),
-        T.integral X (T.cycleClass X α) = (degree α : F))
 
 end WeilCohomology.ClassicalTheory

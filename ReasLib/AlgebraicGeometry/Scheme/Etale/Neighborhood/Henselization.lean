@@ -19,13 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.EtaleNeighborhood.Elementary
 
-/-- A henselization of the stalk at a point is isomorphic to the filtered colimit of the
-global-section rings of the elementary étale neighborhoods of that point. -/
-theorem nonempty_henselizationIsoColimit (S : Scheme.{u}) (s : S) (Rh : Type u)
-    [CommRing Rh] [Algebra (S.presheaf.stalk s) Rh]
-    [IsHenselizationOf (S.presheaf.stalk s) Rh] :
-    Nonempty
-      ((CommRingCat.universeLift.{u, u + 1}).obj (CommRingCat.of Rh) ≅
-        colimit (sections S s)) := sorry
-
 end AlgebraicGeometry.Scheme.EtaleNeighborhood.Elementary

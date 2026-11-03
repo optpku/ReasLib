@@ -19,9 +19,6 @@ API.  This compatibility file therefore has no dependency on Chapter 18.
 @[expose] public section
 
 /- Lemma 17.22.2 (1) (01CO): internal Hom is left exact in its contravariant source. -/
-@[stacks 01CO "(1)"]
-#check @CategoryTheory.MonoidalClosed.InternalHom.mapOp_exact_of_exact_epi
 
 /- Lemma 17.22.2 (2) (01CO): internal Hom is left exact in its target. -/
-@[stacks 01CO "(2)"]
-#check @CategoryTheory.MonoidalClosed.InternalHom.map_exact_of_exact_mono
+

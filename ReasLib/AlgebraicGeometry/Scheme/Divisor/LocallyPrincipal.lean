@@ -41,18 +41,4 @@ class IsLocallyPrincipalClosedSubscheme {S D : Scheme.{u}} (i : D ⟶ S) : Prop
             SheafOfModules (S.toRingedSpace.ringCatSheaf.over U)).freeHomEquiv).symm
             (fun _ : PUnit ↦ s))
 
-/-- Unfold local principality into the closed-immersion condition and the local one-generator
-condition on its ideal sheaf. -/
-theorem isLocallyPrincipalClosedSubscheme_iff {S D : Scheme.{u}} (i : D ⟶ S) :
-    IsLocallyPrincipalClosedSubscheme i ↔
-      IsClosedImmersion i ∧
-        ∀ x : S, ∃ U : S.Opens, x ∈ U ∧
-          ∃ s :
-            (((RingedSpace.Hom.idealSheaf i.toShHom).over U :
-              SheafOfModules (S.toRingedSpace.ringCatSheaf.over U)).sections),
-            Epi
-              ((((RingedSpace.Hom.idealSheaf i.toShHom).over U :
-                SheafOfModules (S.toRingedSpace.ringCatSheaf.over U)).freeHomEquiv).symm
-                (fun _ : PUnit ↦ s)) := sorry
-
 end AlgebraicGeometry

@@ -29,29 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.RelativeHom
 
-/-- For a finite locally free source, every scheme-test pullback of postcomposition along
-an étale morphism is represented by an algebraic space étale over the test scheme. -/
-theorem postcomp_etale {S : Scheme.{u}} {B : AlgebraicSpace S}
-    {Z X' X : Over B} (f : X' ⟶ X) [Etale f.left] [FiniteLocallyFree Z.hom]
-    (U : Over S) (ξ : Pair Z.hom X.hom U) :
-    ∃ (F : AlgebraicSpace S) (p : F ⟶ ofOver U)
-      (q : toSheaf.obj F ⟶ sheaf Z.hom X'.hom),
-      Etale p ∧
-        IsPullback q (toSheaf.map p) (postcompose f)
-          (SpacePair.toSheafHom ((SpacePair.schemeEquiv Z X U).symm ξ)) :=
-  sorry
-
-/-- For a finite locally free source, every scheme-test pullback of postcomposition along
-an étale surjective morphism is represented by an algebraic space étale and surjective
-over the test scheme. -/
-theorem postcomp_surjective {S : Scheme.{u}} {B : AlgebraicSpace S}
-    {Z X' X : Over B} (f : X' ⟶ X) [Etale f.left] [FiniteLocallyFree Z.hom]
-    [Surjective f.left] (U : Over S) (ξ : Pair Z.hom X.hom U) :
-    ∃ (F : AlgebraicSpace S) (p : F ⟶ ofOver U)
-      (q : toSheaf.obj F ⟶ sheaf Z.hom X'.hom),
-      Etale p ∧ Surjective p ∧
-        IsPullback q (toSheaf.map p) (postcompose f)
-          (SpacePair.toSheafHom ((SpacePair.schemeEquiv Z X U).symm ξ)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.RelativeHom

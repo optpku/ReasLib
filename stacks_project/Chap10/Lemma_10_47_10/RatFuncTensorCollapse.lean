@@ -28,8 +28,6 @@ this compatibility module only points users to the canonical map and ring-level 
 #check @RatFunc.FieldExtension.map
 
 /- Irreducibility after localization. -/
-@[stacks 0G31]
-#check @PrimeSpectrum.irreducible_of_isLocalization
 
 /- Standard tensor base-change equivalence. -/
 @[stacks 0G31 "tensor base-change equivalence"]

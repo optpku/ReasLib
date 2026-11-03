@@ -53,40 +53,6 @@ private instance : Subsingleton ↑(forkColimitExactnessSource.obj WalkingSpan.z
 def forkColimitExactnessHom : forkColimitExactnessSource ⟶ forkColimitExactnessTarget :=
   spanHomMk 0 (𝟙 _) (𝟙 _)
 
-/-- Every component of the counterexample map is a monomorphism. -/
-instance forkColimitExactnessHom_app_mono (i : WalkingSpan) :
-    Mono (forkColimitExactnessHom.app i) := sorry
-
-/-- The induced map on colimits is not injective. -/
-theorem forkColimitExactnessHom_colimit_not_injective :
-    ¬ Function.Injective (colim.map forkColimitExactnessHom).hom := sorry
-
-/-- The induced map on colimits is not a monomorphism. -/
-theorem forkColimitExactnessHom_colimit_not_mono :
-    ¬ Mono (colim.map forkColimitExactnessHom) := by
-  intro h
-  exact forkColimitExactnessHom_colimit_not_injective
-    ((ModuleCat.mono_iff_injective _).1 h)
-
-/-- The natural transformation itself is a monomorphism. -/
-theorem forkColimitExactnessHom_mono : Mono forkColimitExactnessHom := by
-  exact NatTrans.mono_of_mono_app forkColimitExactnessHom
-
-/-- Example 10.8.9: taking colimits need not preserve monomorphisms for a nondirected diagram. -/
-@[stacks 00DC "colimits are not exact for arbitrary diagrams"]
-theorem fork_colimit_counterexample_to_exactness :
-    Mono forkColimitExactnessHom ∧ ¬ Mono (colim.map forkColimitExactnessHom) :=
-  ⟨forkColimitExactnessHom_mono, forkColimitExactnessHom_colimit_not_mono⟩
-
-/-- Pointwise injectivity form of the same counterexample. -/
-theorem fork_colimit_counterexample_to_exactness_injective :
-    (∀ i : WalkingSpan, Function.Injective (forkColimitExactnessHom.app i).hom) ∧
-      ¬ Function.Injective (colim.map forkColimitExactnessHom).hom := by
-  refine ⟨fun i ↦ (ModuleCat.mono_iff_injective _).1
-    (forkColimitExactnessHom_app_mono i), ?_⟩
-  exact forkColimitExactnessHom_colimit_not_injective
-
-
 #check @span
 #check @spanHomMk
 #check @colim.map

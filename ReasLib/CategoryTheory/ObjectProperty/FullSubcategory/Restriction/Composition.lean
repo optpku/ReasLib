@@ -30,38 +30,4 @@ variable {E : Type u₃} [Category.{v₃} E]
 variable {P : ObjectProperty C} {Q : ObjectProperty D}
 variable {R : ObjectProperty E}
 
-/-- Two composable functors carrying `P` into `Q` and `Q` into `R` have a
-composite carrying `P` into `R`. -/
-theorem mapsToComp {F : C ⥤ D} {G : D ⥤ E}
-    (hF : P ≤ Q.inverseImage F) (hG : Q ≤ R.inverseImage G) :
-    P ≤ R.inverseImage (F ⋙ G) := sorry
-
-/-- Restriction of a composite is canonically isomorphic to the composite of
-the restricted functors. -/
-@[stacks 001D "composition comparison for full-subcategory restriction"]
-def compIso (F : C ⥤ D) (G : D ⥤ E)
-    (hF : P ≤ Q.inverseImage F) (hG : Q ≤ R.inverseImage G) :
-    restrict (F ⋙ G) (mapsToComp hF hG) ≅
-      restrict F hF ⋙ restrict G hG :=
-  (R.fullyFaithfulι.whiskeringRight P.FullSubcategory).preimageIso
-    (Iso.refl (P.ι ⋙ F ⋙ G))
-
-/-- The forward composition comparison is componentwise the identity on
-underlying objects. -/
-@[simp]
-theorem compIso_hom_app_hom (F : C ⥤ D) (G : D ⥤ E)
-    (hF : P ≤ Q.inverseImage F) (hG : Q ≤ R.inverseImage G)
-    (X : P.FullSubcategory) :
-    ((compIso F G hF hG).hom.app X).hom =
-      𝟙 (G.obj (F.obj X.obj)) := sorry
-
-/-- The inverse composition comparison is componentwise the identity on
-underlying objects. -/
-@[simp]
-theorem compIso_inv_app_hom (F : C ⥤ D) (G : D ⥤ E)
-    (hF : P ≤ Q.inverseImage F) (hG : Q ≤ R.inverseImage G)
-    (X : P.FullSubcategory) :
-    ((compIso F G hF hG).inv.app X).hom =
-      𝟙 (G.obj (F.obj X.obj)) := sorry
-
 end CategoryTheory.ObjectProperty.FullSubcategory.restrict

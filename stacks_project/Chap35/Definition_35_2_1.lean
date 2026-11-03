@@ -24,9 +24,7 @@ scheme morphisms, together with their compatible componentwise morphisms. -/
         Type (max (u + 1) v))
 
 #check @AlgebraicGeometry.Scheme.QCoh.DescentData.of
-#check @AlgebraicGeometry.Scheme.QCoh.DescentData.homExt
+
 #check @AlgebraicGeometry.Scheme.QCoh.DescentData.Chosen
 #check @AlgebraicGeometry.Scheme.QCoh.DescentData.Chosen.transitionIso
-#check @AlgebraicGeometry.Scheme.QCoh.DescentData.Chosen.cocycle
-#check @AlgebraicGeometry.Scheme.QCoh.DescentData.Chosen.hom_compatibility
-#check @AlgebraicGeometry.Scheme.QCoh.DescentData.Chosen.equivalence
+

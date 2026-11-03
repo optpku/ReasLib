@@ -33,21 +33,4 @@ namespace CategoryTheory.SimplicialObject.Truncated.matching.Extension
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The pointwise one-step coskeleton, transported to an arbitrary chosen representation of its
-matching-family presheaf. This is the canonical concrete producer when the relevant pointwise
-right Kan extension is available. -/
-@[stacks 0187 "matching extension from a pointwise coskeleton"]
-noncomputable def ofPointwiseCoskeleton {n : ℕ}
-    {U : SimplicialObject.Truncated C n} {T : C}
-    (R : (FaceFamily.presheaf U).RepresentableBy T)
-    [SimplicialObject.Truncated.Between.HasPointwiseCoskeleton U (n + 1)
-      (Nat.le_succ n)] : Extension R :=
-  (trunc.cosk.succ.extension n U).changeRepresentation R
-
-/-- Every representation of the matching-family presheaf admits a one-step extension. -/
-@[stacks 0187 "one-step extension existence from matching representability"]
-theorem nonempty {n : ℕ} {U : SimplicialObject.Truncated C n} {T : C}
-    (R : (FaceFamily.presheaf U).RepresentableBy T) :
-    Nonempty (Extension R) := sorry
-
 end CategoryTheory.SimplicialObject.Truncated.matching.Extension

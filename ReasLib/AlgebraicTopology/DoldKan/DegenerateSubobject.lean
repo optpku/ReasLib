@@ -50,20 +50,6 @@ def degenerateSubobject (U : SimplicialObject C) (n : ℕ) : Subobject (U _⦋n�
   | 0 => ⊥
   | n + 1 => Finset.univ.sup fun i : Fin (n + 1) ↦ imageSubobject (U.σ i)
 
-/-- In degree zero, the degenerate subobject is bottom. -/
-@[simp, stacks 019A "degree-zero degenerate subobject",
-  stacks 0FKI "degree-zero degenerate subobject"]
-theorem degenerateSubobject.zero (U : SimplicialObject C) :
-    degenerateSubobject U 0 = ⊥ := sorry
-
-/-- In positive degree, the degenerate subobject is the finite supremum of the images of the
-degeneracy maps. -/
-@[simp, stacks 019A "positive-degree degenerate subobject",
-  stacks 0FKI "positive-degree degenerate subobject"]
-theorem degenerateSubobject.add_one (U : SimplicialObject C) (n : ℕ) :
-    degenerateSubobject U (n + 1) =
-      Finset.univ.sup (fun i : Fin (n + 1) ↦ imageSubobject (U.σ i)) := sorry
-
 end Degreewise
 
 namespace degenerateSubobject
@@ -96,11 +82,6 @@ abbrev target {Δ : SimplexCategoryᵒᵖ} (a : Index Δ) : SimplexCategoryᵒ�
 @[stacks 0FKI "map of a proper-epimorphism summand"]
 abbrev hom {Δ : SimplexCategoryᵒᵖ} (a : Index Δ) : Δ.unop ⟶ a.target.unop := a.1.e
 
-/-- The target of a proper epimorphism has degree strictly below that of its source. -/
-@[stacks 0FKI "degree bound for a proper-epimorphism summand"]
-theorem degree_lt {Δ : SimplexCategoryᵒᵖ} (a : Index Δ) :
-    a.target.unop.len < Δ.unop.len := sorry
-
 end Index
 
 section Coproduct
@@ -118,12 +99,6 @@ noncomputable def desc (U : SimplicialObject C) (Δ : SimplexCategoryᵒᵖ) :
     source U Δ ⟶ U.obj Δ :=
   Limits.Sigma.desc fun a : Index Δ ↦ U.map a.hom.op
 
-/-- On a coproduct summand, `desc` is the simplicial structure map represented by its
-proper epimorphism. -/
-@[reassoc (attr := simp), stacks 0FKI "proper-epimorphism coproduct map on a summand"]
-theorem desc.ι (U : SimplicialObject C) (Δ : SimplexCategoryᵒᵖ) (a : Index Δ) :
-    Limits.Sigma.ι (summand U Δ) a ≫ desc U Δ = U.map a.hom.op := sorry
-
 namespace source
 
 /-- The map between proper-epimorphism source coproducts induced by a simplicial morphism. -/
@@ -138,38 +113,9 @@ noncomputable abbrev functor (Δ : SimplexCategoryᵒᵖ) : SimplicialObject C �
   Functor.pi' (fun a : Index Δ ↦ (evaluation _ _).obj a.target) ⋙
     Limits.Sigma.functor (Index Δ)
 
-/-- The source functor evaluates to the proper-epimorphism coproduct. -/
-@[simp, stacks 0FKI "proper-epimorphism source functor object formula"]
-theorem functor.obj (U : SimplicialObject C) (Δ : SimplexCategoryᵒᵖ) :
-    (source.functor (C := C) Δ).obj U = source U Δ := sorry
-
-/-- The source functor maps a simplicial morphism by its lower-dimensional components. -/
-@[simp, stacks 0FKI "proper-epimorphism source functor map formula"]
-theorem functor.map {U V : SimplicialObject C} (f : U ⟶ V)
-    (Δ : SimplexCategoryᵒᵖ) :
-    (source.functor (C := C) Δ).map f = source.map f Δ := sorry
-
 end source
 
-/-- The proper-epimorphism coproduct map is natural in the simplicial object. -/
-@[stacks 0FKI "proper-epimorphism coproduct naturality"]
-theorem desc.naturality {U V : SimplicialObject C} (f : U ⟶ V)
-    (Δ : SimplexCategoryᵒᵖ) :
-    source.map f Δ ≫ desc V Δ = desc U Δ ≫ f.app Δ := sorry
-
 namespace desc
-
-/-- The proper-epimorphism coproduct maps as a natural transformation to evaluation at `Δ`. -/
-@[stacks 0FKI "proper-epimorphism coproduct natural transformation"]
-noncomputable def natTrans (Δ : SimplexCategoryᵒᵖ) :
-    source.functor (C := C) Δ ⟶ (evaluation _ _).obj Δ where
-  app U := desc U Δ
-  naturality _ _ f := desc.naturality f Δ
-
-/-- The component of `desc.natTrans Δ` is the canonical proper-epimorphism coproduct map. -/
-@[simp, stacks 0FKI "proper-epimorphism coproduct natural transformation component"]
-theorem natTrans.app (U : SimplicialObject C) (Δ : SimplexCategoryᵒᵖ) :
-    (natTrans (C := C) Δ).app U = desc U Δ := sorry
 
 end desc
 
@@ -187,29 +133,13 @@ noncomputable def image (U : SimplicialObject C) (Δ : SimplexCategoryᵒᵖ) :
 
 namespace image
 
-/-- The canonical proper-epimorphism coproduct map factors through its image subobject. -/
-@[stacks 0FKI "proper-epimorphism image factorization"]
-theorem factors (U : SimplicialObject C) (Δ : SimplexCategoryᵒᵖ) :
-    (image U Δ).Factors (desc U Δ) := sorry
-
 /-- The map from the proper-epimorphism coproduct to its image subobject. -/
 @[stacks 0FKI "proper-epimorphism image factor"]
 noncomputable def factor (U : SimplicialObject C) (Δ : SimplexCategoryᵒᵖ) :
     source U Δ ⟶ (image U Δ : C) :=
   Limits.factorThruImageSubobject (desc U Δ)
 
-/-- The image factor followed by the image inclusion is the canonical coproduct map. -/
-@[reassoc (attr := simp), stacks 0FKI "proper-epimorphism image factor arrow"]
-theorem factor_arrow (U : SimplicialObject C) (Δ : SimplexCategoryᵒᵖ) :
-    factor U Δ ≫ (image U Δ).arrow = desc U Δ := sorry
-
 end image
-
-/-- The degenerate subobject is the image of the coproduct of all lower-dimensional terms indexed
-by proper epimorphisms. -/
-@[stacks 0FKI "degenerate subobject as a proper-epimorphism coproduct image"]
-theorem eq_image [HasZeroObject C] (U : SimplicialObject C) (n : ℕ) :
-    degenerateSubobject U n = image U (Opposite.op ⦋n⦌) := sorry
 
 end Image
 

@@ -25,13 +25,3 @@ open scoped Bicategory
 
 universe u
 
-#check (AlgebraicGeometry.Groupoids.Hom.LimitPreservingOnObjects.Problem.HasSolution :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} {p : X ⟶ Y} {I : Type u} [Preorder I]
-    {D : OrderDual I ⥤ Over S} {c : Cone D} {i : I}, Problem p D c i → Prop)
-
-#check (AlgebraicGeometry.Groupoids.Hom.LimitPreservingOnObjects.spec :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (p : X ⟶ Y)
-    [LimitPreservingOnObjects p] {I : Type u} [Preorder I] [Nonempty I]
-    [IsDirected I (· ≤ ·)] (D : OrderDual I ⥤ Over S) (c : Cone D), IsLimit c →
-    (∀ i : I, IsAffine (D.obj i).left) → IsAffine c.pt.left →
-    ∀ (i : I) (prob : Problem p D c i), ∃ cand : Candidate prob, IsSolution cand)

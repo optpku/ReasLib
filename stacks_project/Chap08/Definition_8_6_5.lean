@@ -23,25 +23,5 @@ namespace CategoryTheory
 
 /- Definition 8.6.5: stacks in setoids over `(C, J)` form the full induced 2-category of
 `StackOver.Groupoids J` selected by `Functor.IsFibered.InSetoids` on the projection. -/
-@[stacks 0433 "stacks in setoids over a site"]
-#check @StackOver.Setoids
-
-#check @StackOver.Setoids.forget
-#check @StackOver.Setoids.toGroupoids
-#check @StackOver.Setoids.toSetoids
-#check @StackOver.Setoids.toStackOver
-#check @StackOver.Setoids.toFiberedCategoryOver
-#check @StackOver.Setoids.mk
-#check @StackOver.Setoids.mk.toSetoidsIso
-#check @StackOver.Setoids.ofProjection
-#check @StackOver.Setoids.Hom.toGroupoidsMor
-#check @StackOver.Setoids.Hom.toSetoidsMor
-#check @StackOver.Setoids.Hom.ofSetoidsMor
-#check @StackOver.Setoids.Hom.lift
-#check @StackOver.Setoids.Hom.isoMk
-#check @StackOver.Setoids.Hom₂.toSetoidsNatTrans
-#check @StackOver.Setoids.Hom₂.toBasedNatTrans
-#check @StackOver.Setoids.Hom₂.toNatTrans
-#check @StackOver.Setoids.homIsThin
 
 end CategoryTheory

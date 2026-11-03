@@ -34,14 +34,4 @@ scheme `T` over `S` and objects `x, y` of `[U/R]` over `T`, the sheaf `Isom(x, y
 `(Sch/T)_fppf` is fppf-locally representable by an algebraic space: there exists an fppf covering
 `{T_i → T}` such that each restriction `Isom(x, y)|_{(Sch/T_i)_fppf}` is isomorphic to the
 universe-raised sheaf of points of an algebraic space over `T_i`. -/
-@[stacks 044W]
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.sheafHom_locally_representableByAlgebraicSpace :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-    {T : Over S} (x y : (fppfQuotientStack G).p.Fiber T),
-    ∃ (ι : Type u) (𝒯 : ι → Over T.left),
-      Scheme.FppfCovering 𝒯 ∧
-        ∀ i, ∃ (M : AlgebraicSpace (𝒯 i).left),
-          Nonempty
-            (AlgebraicSpace.toSheaf.obj M ≅
-              (Scheme.fppfTopology.overMapPullback (Type (u + 1)) (𝒯 i).hom).obj
-                (sheafHomOverLeft G x y)))
+

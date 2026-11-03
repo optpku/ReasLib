@@ -28,30 +28,6 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 namespace relativeAssassin
 
-/-- For a locally-of-finite-type morphism `f : X ⟶ Y` and a quasi-coherent
-module `F` on `X`, containment of `relativeAssassin f F` in the image of
-`g : X' ⟶ X` persists after every base change `h : Z ⟶ Y`.
-The base-changed source of `g` is represented by `X_Z ×_X X'`. -/
-@[stacks 0CW2]
-theorem subset_range_afterBaseChange {S : Scheme.{u}} {Y X X' : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : X' ⟶ X) [LocallyOfFiniteType f] (F : X.Modules)
-    [F.IsQuasicoherent] (hAss : relativeAssassin f F ⊆ Set.range (Points.map g))
-    {Z : AlgebraicSpace S} (h : Z ⟶ Y) :
-    relativeAssassin (Limits.pullback.snd f h) ((pullback (Limits.pullback.fst f h)).obj F) ⊆
-      Set.range (Points.map (Limits.pullback.fst (Limits.pullback.fst f h) g)) :=
-  sorry
-
-/-- If a point of `|X_Z|` is relatively associated after base change along
-`h : Z ⟶ Y`, then it lies in the image of `|g_Z|`. -/
-theorem mem_range_afterBaseChange {S : Scheme.{u}} {Y X X' : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : X' ⟶ X) [LocallyOfFiniteType f] (F : X.Modules)
-    [F.IsQuasicoherent] (hAss : relativeAssassin f F ⊆ Set.range (Points.map g))
-    {Z : AlgebraicSpace S} (h : Z ⟶ Y) {x : Points (Limits.pullback f h)}
-    (hx : x ∈ relativeAssassin (Limits.pullback.snd f h)
-      ((pullback (Limits.pullback.fst f h)).obj F)) :
-    x ∈ Set.range (Points.map (Limits.pullback.fst (Limits.pullback.fst f h) g)) :=
-  sorry
-
 end relativeAssassin
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

@@ -34,25 +34,7 @@ variable {X Y : FiberedCategoryOver.Groupoids C}
 /- The abbreviation is intentionally transparent: all closure theorems remain inherited from the
 ambient `FiberedCategoryOver.Hom` owner. -/
 
-/-- A groupoid-fibred morphism is a local equivalence when its ambient fibered-category map is. -/
-@[stacks 02ZP "groupoid-fibred local equivalence"]
-abbrev IsLocalEquivalence (J : GrothendieckTopology C) (F : X ⟶ Y) : Prop :=
-  FiberedCategoryOver.Hom.IsLocalEquivalence J
-    ((FiberedCategoryOver.Groupoids.toFibered C).map F)
-
-/-- A groupoid-fibred morphism is a stackification when its ambient map is. -/
-@[stacks 02ZP "groupoid-fibred stackification predicate"]
-abbrev IsStackification (J : GrothendieckTopology C) (F : X ⟶ Y) : Prop :=
-  FiberedCategoryOver.Hom.IsStackification J
-    ((FiberedCategoryOver.Groupoids.toFibered C).map F)
-
 namespace IsStackification
-
-/-- A stackification of groupoid-fibred categories is a local equivalence. -/
-theorem isLocalEquivalence
-    {J : GrothendieckTopology C} {F : X ⟶ Y}
-    (hF : IsStackification J F) :
-    IsLocalEquivalence J F := sorry
 
 end IsStackification
 

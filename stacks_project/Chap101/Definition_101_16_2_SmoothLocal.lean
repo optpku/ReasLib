@@ -25,9 +25,3 @@ noncomputable section
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicStack.hasSmoothLocalAtSourceAndTarget_def :
-    ∀ {S : Scheme.{u}} (P : MorphismProperty (AlgebraicSpace S))
-    [AlgebraicSpace.IsSmoothLocalAtSourceAndTarget P] {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y),
-    AlgebraicStack.hasSmoothLocalAtSourceAndTarget P f ↔
-      AlgebraicStack.existsSurjectiveSmoothSquare P f)

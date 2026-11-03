@@ -66,14 +66,4 @@ abbrev IsPseudoCoherentRelativeTo
     [Algebra.FiniteType R A] (K : DerivedCategory (ModuleCat A)) : Prop :=
   ∀ m : ℤ, K.IsMPseudoCoherentRelativeTo R m
 
-/-- Relative `m`-pseudo-coherence of a derived complex can be checked on one surjective finite
-polynomial presentation of its finite type algebra. -/
-@[stacks 065I "derived relative m-pseudo-coherence over some presentation"]
-theorem isMPseudoCoherentRelativeTo_iff_overSomePolynomialPresentation
-    {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
-    [Algebra.FiniteType R A] (K : DerivedCategory (ModuleCat A)) (m : ℤ) :
-    K.IsMPseudoCoherentRelativeTo R m ↔
-      ∃ (n : ℕ) (α : MvPolynomial (Fin n) R →ₐ[R] A), Function.Surjective α ∧
-        (K.polynomialPresentationRestriction α).IsMPseudoCoherent m := sorry
-
 end CategoryTheory.DerivedCategory

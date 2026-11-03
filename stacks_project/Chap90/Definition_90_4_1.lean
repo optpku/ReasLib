@@ -29,4 +29,3 @@ variable (R S : CompleteLocalAlgCat Λ k)
 
 #check (CompleteLocalAlgCat.Hom R S : Type u)
 
-#check (CompleteLocalAlgCat.category : Category.{u} (CompleteLocalAlgCat Λ k))

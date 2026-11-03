@@ -22,17 +22,8 @@ their finiteness assumptions explicit, so later proofs can reuse each clause ind
 @[expose] public section
 
 /- Lemma 15.65.7 (1). -/
-@[stacks 064W "(1), vanishing above and at m"]
-#check @CategoryTheory.CochainComplex.isMPseudoCoherent_of_homology_isZero_ge
 
 /- Lemma 15.65.7 (2). -/
-@[stacks 064W "(2), finite top homology"]
-#check @CategoryTheory.CochainComplex.isMPseudoCoherent_of_homology_isZero_gt_and_finite
 
 /- Lemma 15.65.7 (3). -/
-@[stacks 064W "(3), finite top and next homology"]
-#check @CategoryTheory.CochainComplex.isMPseudoCoherent_of_homology_isZero_gt_add_one_and_finite
 
-#print axioms CategoryTheory.CochainComplex.isMPseudoCoherent_of_homology_isZero_ge
-#print axioms CategoryTheory.CochainComplex.isMPseudoCoherent_of_homology_isZero_gt_and_finite
-#print axioms CategoryTheory.CochainComplex.isMPseudoCoherent_of_homology_isZero_gt_add_one_and_finite

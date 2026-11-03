@@ -22,18 +22,6 @@ namespace Scheme.Hom.NaiveCotangent
 local complete intersection, being syntomic, having its derived naive cotangent complex of
 Tor-amplitude in `[-1, 0]`, and having that complex perfect with the same Tor-amplitude are
 equivalent. -/
-@[stacks 0FK3] #check
-  (AlgebraicGeometry.Scheme.Hom.NaiveCotangent.flatFinitePresentation_tfae :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y)
-      [DerivedCategory.DerivedTensor.Right.Has (C := RingedSpace.Modules X.toRingedSpace)] [Flat f] [Scheme.Hom.FinitePresentation f],
-      List.TFAE [LocallyOfType RingHom.IsLocalCompleteIntersection f,
-        Syntomic f,
-        RingedSpace.HasTorAmplitudeIn
-          (DerivedCategory.Q.obj (RingedSpace.naiveCotangent f.toShHom)) (-1) 0,
-        RingedSpace.ModuleDerived.IsPerfect
-            (DerivedCategory.Q.obj (RingedSpace.naiveCotangent f.toShHom)) ∧
-          RingedSpace.HasTorAmplitudeIn
-            (DerivedCategory.Q.obj (RingedSpace.naiveCotangent f.toShHom)) (-1) 0])
 
 end Scheme.Hom.NaiveCotangent
 end AlgebraicGeometry

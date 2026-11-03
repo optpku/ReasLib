@@ -22,11 +22,7 @@ variable (k : Type u) [Field k]
 
 /- The chosen fibre product of the two affine-plane charts of affine 2-space
 with doubled origin. -/
-#check
-  (AlgebraicGeometry.DoubledOrigin.affinePlaneChartPullback k : Scheme.{u})
 
 /- Exercise 111.33.14: both sources are affine planes, while their indicated
 fibre product over the doubled-origin scheme is not affine. -/
-@[stacks 0290] #check
-  (AlgebraicGeometry.DoubledOrigin.not_isAffine_affinePlaneChartPullback k :
-    ¬ IsAffine (AlgebraicGeometry.DoubledOrigin.affinePlaneChartPullback k))
+

@@ -29,22 +29,4 @@ namespace Algebra.WeaklyEtale
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 
-/-- Lemma 15.105.17 (1): a weakly etale map induces algebraic residue-field
-extensions at lying-over prime ideals. -/
-@[stacks 092R "Lemma 15.105.17 (1)"]
-theorem residueField_isAlgebraic (h : Algebra.WeaklyEtale A B)
-    (p : Ideal A) [p.IsPrime] (q : p.primesOver B) :
-    letI : Algebra p.ResidueField q.1.ResidueField :=
-      Ideal.ResidueField.algebraOfLiesOver p q.1
-    Algebra.IsAlgebraic p.ResidueField q.1.ResidueField := sorry
-
-/-- Lemma 15.105.17 (2): a weakly etale map induces separable residue-field
-extensions at lying-over prime ideals. -/
-@[stacks 092R "Lemma 15.105.17 (2)"]
-theorem residueField_isSeparable (h : Algebra.WeaklyEtale A B)
-    (p : Ideal A) [p.IsPrime] (q : p.primesOver B) :
-    letI : Algebra p.ResidueField q.1.ResidueField :=
-      Ideal.ResidueField.algebraOfLiesOver p q.1
-    Algebra.IsSeparable p.ResidueField q.1.ResidueField := sorry
-
 end Algebra.WeaklyEtale

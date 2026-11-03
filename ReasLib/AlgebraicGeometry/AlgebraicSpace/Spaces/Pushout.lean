@@ -32,14 +32,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.Spaces
 namespace FpFlatProperGroupoids
 
-/-- Restriction of finite-presentation, flat, proper algebraic spaces with
-cartesian squares as morphisms along a pushout in `Over B` is an equivalence
-of fibre categories when `i : T ⟶ T'` is a thickening and `f : T ⟶ S` is affine. -/
-@[stacks 0D1J]
-instance restrictionComparison.instIsEquivalence {B : Scheme.{u}}
-    {T T' S S' : Over B} {i : T ⟶ T'} {f : T ⟶ S} {inl : T' ⟶ S'} {inr : S ⟶ S'}
-    [IsThickening i.left] [IsAffineHom f.left] (h : IsPushout i f inl inr) :
-    (restrictionComparison (pFpFlatProperGroupoids B) h.w).IsEquivalence := sorry
-
 end FpFlatProperGroupoids
 end AlgebraicGeometry.AlgebraicSpace.Spaces

@@ -17,5 +17,3 @@ open CategoryTheory
 source sheaf notation is represented there by the canonical chaotic-site module-presheaf model.
 -/
 
-@[stacks 08QB]
-#check @CategoryTheory.DerivedColimit.ExternalTensor.tensorProjectionInverseImages_isomorphic

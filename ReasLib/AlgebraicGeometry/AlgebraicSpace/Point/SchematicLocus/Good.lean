@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An algebraic space quasi-separated and locally of finite type over a
-quasi-separated algebraic space contains a dense open subspace representable by a scheme. -/
-theorem exists_dense_open_isScheme_of_good {S : Scheme.{u}} {B X : AlgebraicSpace S}
-    [IsQuasiSeparated B] (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f] :
-    ∃ U : OpenSubspace X, IsScheme U.X ∧ Dense U.pointsSet :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

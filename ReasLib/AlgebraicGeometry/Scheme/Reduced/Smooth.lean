@@ -24,12 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.IsReduced
 
-/-- Reducedness of schemes is local for the smooth precoverage. -/
-@[stacks 034E, instance]
-instance smoothLocal :
-    CategoryTheory.ObjectProperty.IsLocal
-      (AlgebraicGeometry.IsReduced :
-        CategoryTheory.ObjectProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.bigSmoothPrecoverage := sorry
-
 end AlgebraicGeometry.IsReduced

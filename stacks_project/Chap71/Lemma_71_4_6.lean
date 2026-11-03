@@ -34,21 +34,4 @@ algebraic spaces over `S`. Let `F` be a quasi-coherent `𝒪_X`-module and `G` a
 quasi-coherent `𝒪_Y`-module. Assume `F` is flat over `Y`, `X` and `Y` are
 locally Noetherian, and the fibres of `f` are locally Noetherian. Then
 `Ass_X(F ⊗_{𝒪_X} f^*G) = {x ∈ Ass_{X/Y}(F) | f(x) ∈ Ass_Y(G)}`. -/
-@[stacks 0CV1]
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.relativeAssassin.associatedPoints_tensor_pullback_eq_inter_preimage :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (F : X.Modules) (G : Y.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent]
-    (hflat : flatOver F f)
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    [LocallyNoetherianFibers f],
-    associatedPoints (tensorPullback F f G) =
-      relativeAssassin f F ∩ Points.map f ⁻¹' associatedPoints G)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.relativeAssassin.mem_associatedPoints_tensor_pullback_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (F : X.Modules) (G : Y.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent]
-    (hflat : flatOver F f)
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    [LocallyNoetherianFibers f] (x : Points X),
-    x ∈ associatedPoints (tensorPullback F f G) ↔
-      x ∈ relativeAssassin f F ∧ Points.map f x ∈ associatedPoints G)

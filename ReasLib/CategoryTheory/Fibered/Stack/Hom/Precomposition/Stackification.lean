@@ -31,15 +31,6 @@ namespace StackOver.Hom
 variable {C : Type u} [Category.{v} C]
 variable {J : GrothendieckTopology C}
 
-/-- Precomposition from a bundled stack Hom category to the ambient Hom category is an
-equivalence whenever `i` is a stackification. -/
-@[stacks 04W9 "fixed-universe Hom property of stackification"]
-theorem precomp_isEquivalence
-    (Z : StackOver.{u, v, w, vS} J) {X : FiberedCategoryOver.{u, v, w, vS} C}
-    {Y : StackOver.{u, v, w, vS} J} {i : X ⟶ Y.toFiberedCategoryOver}
-    (hi : FiberedCategoryOver.Hom.IsStackification J i) :
-    (precomp Z i).IsEquivalence := sorry
-
 end StackOver.Hom
 
 end CategoryTheory

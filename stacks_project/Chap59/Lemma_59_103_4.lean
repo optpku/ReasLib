@@ -17,12 +17,5 @@ universe u i
 with P the class of proper morphisms and A'_X the sheaves on (Sch/X)_étale
 isomorphic to π_X⁻¹ of a torsion abelian sheaf on X_étale, satisfies
 properties (1)–(5) of Situation 21.30.1. -/
-@[stacks 0F0J]
-#check (AlgebraicGeometry.Scheme.HComparison.comparisonSituation.{u, i} :
-  CategoryTheory.GrothendieckTopology.TopologyComparison.Situation.{u + 1, u, i,
-    max (u + 1) i, max (u + 1) i}
-    AlgebraicGeometry.Scheme.hPrecoverage.toGrothendieck
-    AlgebraicGeometry.Scheme.etaleTopology (@AlgebraicGeometry.IsProper)
-    (fun X => AlgebraicGeometry.Scheme.HComparison.torsionPullback X))
 
 end

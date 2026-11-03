@@ -35,10 +35,4 @@ variable {I : Type uI} [Category.{vI} I]
 variable [HasColimitsOfShape I C] [HasExactColimitsOfShape I C]
 variable [∀ X : C, PreservesColimitsOfShape I (tensorLeft X)]
 
-/-- An exact colimit of flat objects is flat when tensoring in the other variable preserves the
-colimit. -/
-@[stacks 06YR "flat-object exact-colimit companion"]
-theorem colimit_of_exact (F : I ⥤ C) (hF : ∀ i, IsFlat (F.obj i)) :
-    IsFlat (colimit F) := sorry
-
 end CategoryTheory.MonoidalCategory.IsFlat

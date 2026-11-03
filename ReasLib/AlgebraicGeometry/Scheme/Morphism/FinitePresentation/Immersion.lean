@@ -23,21 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- An open immersion with quasi-compact source over its target is of finite presentation. -/
-theorem FinitePresentation.of_isOpenImmersion
-    {X Y : Scheme.{u}} {f : X ⟶ Y} [IsOpenImmersion f]
-    (h_quasiCompact : QuasiCompact f) :
-    FinitePresentation f := sorry
-
-/-- A quasi-compact open immersion is canonically a finite-presentation morphism. -/
-instance instFinitePresentationOfIsOpenImmersion
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f] [QuasiCompact f] :
-    FinitePresentation f := sorry
-
-/-- An open immersion is of finite presentation if and only if it is quasi-compact. -/
-@[stacks 01TU]
-theorem finitePresentation_iff_quasiCompact_of_isOpenImmersion
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f] :
-    FinitePresentation f ↔ QuasiCompact f := sorry
-
 end AlgebraicGeometry.Scheme.Hom

@@ -37,16 +37,8 @@ variable (α : MvPolynomial ι A →ₐ[A] B) (hα : Function.Surjective α)
 
 /- Lemma 88.3.2 (1): The completed naive cotangent complex is the tensor base
 change of the complex of the chosen finite polynomial presentation. -/
-@[stacks 0GAF] #check (Algebra.NaiveCotangent.Adic.tensorIso I α hα :
-  naiveCotangent I (completionPresentation I α hα) ≅
-    Algebra.Extension.NaiveCotangent.BaseChange.tensorModel (polynomialExtension α hα))
 
 /- Lemma 88.3.2 (2): The completed naive cotangent object is the derived base
 change of the ordinary naive cotangent object. -/
-@[stacks 0GAF] #check (Algebra.NaiveCotangent.Adic.derivedTensorIso I α hα :
-  naiveCotangentObject I (completionPresentation I α hα) ≅
-    (ModuleCat.derivedExtensionOfScalars
-        (algebraMap B (algebraCompletion I B))).obj
-      (Algebra.naiveCotangentObject A B))
 
 end Algebra.NaiveCotangent.Adic

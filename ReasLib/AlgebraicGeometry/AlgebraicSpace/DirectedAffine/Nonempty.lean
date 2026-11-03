@@ -34,19 +34,4 @@ variable {S : Scheme.{u}} (D : OrderDual I ⥤ AlgebraicSpace S)
 variable [h_affine : ∀ {i i' : I} (h : i ≤ i'), Affine (D.map (homOfLE h))]
 include h_nonempty h_directed h_affine
 
-/-- The vertex of a limiting cone over a directed inverse system of quasi-compact
-nonempty algebraic spaces with affine transition morphisms has nonempty points. -/
-theorem nonempty_of_isLimit
-    [h_stage_nonempty : ∀ i : OrderDual I, Nonempty (Points (D.obj i))]
-    [h_quasiCompact : ∀ i : OrderDual I, IsQuasiCompact (D.obj i)]
-    (c : Cone D) (hc : IsLimit c) :
-    Nonempty (Points c.pt) := sorry
-
-/-- The chosen directed affine inverse limit of quasi-compact nonempty algebraic spaces
-has nonempty points. -/
-instance instNonempty_points_limit
-    [h_stage_nonempty : ∀ i : OrderDual I, Nonempty (Points (D.obj i))]
-    [h_quasiCompact : ∀ i : OrderDual I, IsQuasiCompact (D.obj i)] :
-    Nonempty (Points (Limits.limit D)) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.DirectedAffine

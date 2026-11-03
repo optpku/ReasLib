@@ -38,20 +38,6 @@ variable [HasExt.{u} (Sheaf c.pt.smallEtaleTopology AddCommGrpCat.{u})]
 
 include h_nonempty h_directed h_affine
 
-/-- The supremum of the étale cohomological dimensions of the stages of a nonempty
-directed inverse system of quasi-compact quasi-separated schemes with affine
-transition morphisms is a vanishing bound for its limit. -/
-theorem cohomologicalDimensionBound_of_iSup_of_isLimit (hc : IsLimit c) :
-    cohomologicalDimensionBound c.pt
-      (⨆ i : I, cohomologicalDimension (D.obj (OrderDual.toDual i))) := sorry
-
-/-- The étale cohomological dimension of a nonempty directed inverse limit of
-quasi-compact quasi-separated schemes with affine transition morphisms is at most
-the supremum of the étale cohomological dimensions of its stages. -/
-theorem cohomologicalDimension_le_iSup_of_isLimit (hc : IsLimit c) :
-    cohomologicalDimension c.pt ≤
-      ⨆ i : I, cohomologicalDimension (D.obj (OrderDual.toDual i)) := sorry
-
 end AlgebraicGeometry.Scheme
 
 end

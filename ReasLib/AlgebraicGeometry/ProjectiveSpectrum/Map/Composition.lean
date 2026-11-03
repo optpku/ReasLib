@@ -105,15 +105,6 @@ abbrev compPullbackThetaOnCompDomain
         (Scheme.Hom.resLE hpsi.map (projMapDomain phi) (hpsi.map ⁻¹ᵁ projMapDomain phi) le_rfl)).inv.app
       ((Scheme.Modules.pullback (projMapDomain phi).ι).obj (PcalB.actualTwist n)))
 
-/-- The image-open inclusion used in the composite-domain construction. -/
-theorem compDomain_isoImage_inv_ι
-    (phi : calA →+*ᵍ calB)
-    (hpsi : ProjMap PcalB PcalC psi) :
-    (((projMapDomain psi).ι.isoImage (hpsi.map ⁻¹ᵁ projMapDomain phi)).inv ≫
-        (hpsi.map ⁻¹ᵁ projMapDomain phi).ι) ≫
-      (projMapDomain psi).ι =
-    (compDomain phi hpsi).ι := sorry
-
 /-- The second twist comparison on the concrete composite domain. -/
 @[stacks 01MZ]
 abbrev compThetaPsiOnCompDomain
@@ -166,22 +157,7 @@ abbrev compThetaPsiOnCompDomain
 
 end ProjMap
 
-/-- The domain of a composite graded map is the pullback of the first domain along the map
-induced by the second graded map. -/
-@[stacks 01MZ]
-theorem projMapDomain_comp
-    (hpsi : ProjMap PcalB PcalC psi) :
-    projMapDomain (psi.comp phi) = ProjMap.compDomain phi hpsi := sorry
-
 namespace ProjMap
-
-/-- Transport of the image-open inclusion to the actual domain of the composite graded map. -/
-theorem compDomain_transport_ι
-    (hpsi : ProjMap PcalB PcalC psi)
-    (h_domain : projMapDomain (psi.comp phi) = compDomain phi hpsi) :
-    eqToHom (congrArg (fun U : (Proj calC).Opens => U.toScheme) h_domain) ≫
-        (compDomain phi hpsi).ι =
-      (projMapDomain (psi.comp phi)).ι := sorry
 
 /-- The second twist comparison transported to the actual domain of the composite map. -/
 @[stacks 01MZ]
@@ -257,98 +233,7 @@ abbrev compTheta
   compPullbackTheta hphi hpsi h_domain n ≫
     compThetaPsi phi hpsi h_domain h_image_inclusion h_domain_inclusion n
 
-/-- The composite comparison maps preserve graded sections, units, and multiplication. -/
-theorem comp_theta_compatibility
-    (hphi : ProjMap PcalA PcalB phi)
-    (hpsi : ProjMap PcalB PcalC psi)
-    (h_domain : projMapDomain (psi.comp phi) = compDomain phi hpsi)
-    (h_image_inclusion :
-      (((projMapDomain psi).ι.isoImage (hpsi.map ⁻¹ᵁ projMapDomain phi)).inv ≫
-          (hpsi.map ⁻¹ᵁ projMapDomain phi).ι) ≫
-        (projMapDomain psi).ι =
-      (compDomain phi hpsi).ι)
-    (h_domain_inclusion :
-      eqToHom (congrArg (fun U : (Proj calC).Opens => U.toScheme) h_domain) ≫
-          (compDomain phi hpsi).ι =
-        (projMapDomain (psi.comp phi)).ι) :
-    projMapThetaCompatibility PcalA PcalC (psi.comp phi)
-      (compMap hphi hpsi h_domain)
-      (compTheta hphi hpsi h_domain h_image_inclusion h_domain_inclusion) := sorry
-
-/-- The composite map has the expected inverse images and affine descriptions on basic opens. -/
-theorem comp_basicOpen_compatibility
-    (hphi : ProjMap PcalA PcalB phi)
-    (hpsi : ProjMap PcalB PcalC psi)
-    (h_domain : projMapDomain (psi.comp phi) = compDomain phi hpsi)
-    (h_image_inclusion :
-      (((projMapDomain psi).ι.isoImage (hpsi.map ⁻¹ᵁ projMapDomain phi)).inv ≫
-          (hpsi.map ⁻¹ᵁ projMapDomain phi).ι) ≫
-        (projMapDomain psi).ι =
-      (compDomain phi hpsi).ι) :
-    projMapBasicOpenCompatibility (psi.comp phi) (compMap hphi hpsi h_domain) := sorry
-
-/-- The composition of two twist-compatible maps of projective spectra. -/
-@[stacks 01MZ]
-def comp
-    (hphi : ProjMap PcalA PcalB phi)
-    (hpsi : ProjMap PcalB PcalC psi)
-    (h_domain : projMapDomain (psi.comp phi) = compDomain phi hpsi)
-    (h_image_inclusion :
-      (((projMapDomain psi).ι.isoImage (hpsi.map ⁻¹ᵁ projMapDomain phi)).inv ≫
-          (hpsi.map ⁻¹ᵁ projMapDomain phi).ι) ≫
-        (projMapDomain psi).ι =
-      (compDomain phi hpsi).ι)
-    (h_domain_inclusion :
-      eqToHom (congrArg (fun U : (Proj calC).Opens => U.toScheme) h_domain) ≫
-          (compDomain phi hpsi).ι =
-        (projMapDomain (psi.comp phi)).ι) :
-    ProjMap PcalA PcalC (psi.comp phi) where
-  map := compMap hphi hpsi h_domain
-  theta := compTheta hphi hpsi h_domain h_image_inclusion h_domain_inclusion
-  degree_commutes :=
-    (comp_theta_compatibility hphi hpsi h_domain h_image_inclusion h_domain_inclusion).1
-  theta_map_one :=
-    (comp_theta_compatibility hphi hpsi h_domain h_image_inclusion h_domain_inclusion).2.1
-  theta_map_mul :=
-    (comp_theta_compatibility hphi hpsi h_domain h_image_inclusion h_domain_inclusion).2.2
-  preimage_basicOpen :=
-    (comp_basicOpen_compatibility hphi hpsi h_domain h_image_inclusion).1
-  basicOpenIsoSpec_inv_comp :=
-    (comp_basicOpen_compatibility hphi hpsi h_domain h_image_inclusion).2
-
 end ProjMap
-
-/-- The canonical projective-spectrum map of a composite graded map is the restricted
-composition of the two canonical projective-spectrum maps. -/
-@[stacks 01MZ]
-theorem projMap_comp :
-    (h_domain : projMapDomain (psi.comp phi) =
-      ProjMap.compDomain phi (projMap PcalB PcalC psi)) →
-    (projMap PcalA PcalC (psi.comp phi)).map =
-      ProjMap.compMap (projMap PcalA PcalB phi) (projMap PcalB PcalC psi) h_domain := sorry
-
-/-- The canonical twist comparison of a composite graded map is the pullback of the first
-canonical comparison followed by the second canonical comparison. -/
-@[stacks 01MZ]
-theorem projMap_theta_comp :
-    (h_domain : projMapDomain (psi.comp phi) =
-      ProjMap.compDomain phi (projMap PcalB PcalC psi)) →
-    (h_image_inclusion :
-      (((projMapDomain psi).ι.isoImage
-          ((projMap PcalB PcalC psi).map ⁻¹ᵁ projMapDomain phi)).inv ≫
-          ((projMap PcalB PcalC psi).map ⁻¹ᵁ projMapDomain phi).ι) ≫
-        (projMapDomain psi).ι =
-      (ProjMap.compDomain phi (projMap PcalB PcalC psi)).ι) →
-    (h_domain_inclusion :
-      eqToHom (congrArg (fun U : (Proj calC).Opens => U.toScheme) h_domain) ≫
-          (ProjMap.compDomain phi (projMap PcalB PcalC psi)).ι =
-        (projMapDomain (psi.comp phi)).ι) →
-    forall n : Int,
-      (projMap PcalA PcalC (psi.comp phi)).theta n =
-        ((Scheme.Modules.pullbackCongr (projMap_comp h_domain)).hom.app
-          (PcalA.actualTwist n)) ≫
-          ProjMap.compTheta (projMap PcalA PcalB phi) (projMap PcalB PcalC psi)
-            h_domain h_image_inclusion h_domain_inclusion n := sorry
 
 end
 

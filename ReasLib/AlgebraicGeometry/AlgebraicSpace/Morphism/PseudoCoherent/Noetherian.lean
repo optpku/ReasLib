@@ -22,11 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.PseudoCoherent
 
-/-- A morphism of algebraic spaces to a locally Noetherian algebraic space is pseudo-coherent
-if and only if it is locally of finite type. -/
-theorem iff_locallyOfFiniteType {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [IsLocallyNoetherian Y] :
-    PseudoCoherent f ↔ LocallyOfFiniteType f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.PseudoCoherent

@@ -24,11 +24,4 @@ universe u
 sheaf. For `𝒪_X = 𝒪_Y / I`, composition on `RHom_{𝒪_Y}(𝒪_X, 𝒪_X)` induces an
 isomorphism from `ExteriorPower.sheaf (Ext¹_{𝒪_Y}(𝒪_X, 𝒪_X)) i` to
 `Extⁱ_{𝒪_Y}(𝒪_X, 𝒪_X)` for every `i : ℕ`. -/
-@[stacks 0BQY] #check
-  (AlgebraicGeometry.RingedSpace.IdealSubobject.compositionExteriorPowerMap_isIso :
-    ∀ {Y : RingedSpace.{u}} [KFlat.HomotopyTensorDescends Y]
-      [KFlat.TensorDescends Y] [KFlat.IsLocalization Y]
-      (H : MonoidalClosed (ModuleDerived Y)) (I : IdealSubobject Y)
-      [IsKoszulRegularIdealSheaf I] (i : ℕ),
-      IsIso
-        (AlgebraicGeometry.RingedSpace.IdealSubobject.compositionExteriorPowerMap H I i))
+

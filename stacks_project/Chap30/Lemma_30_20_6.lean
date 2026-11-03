@@ -26,11 +26,4 @@ universe u
 is a proper morphism, and `F` is a coherent sheaf on `X`, then the canonical
 comparison `H^p(X, F) ⟶ lim_n H^p(X, F / I^n F)` is an isomorphism of
 `A`-modules for every `p : ℕ`. -/
-@[stacks 087U] #check
-  (AlgebraicGeometry.Scheme.Hom.IdealPowerCohomology.Quotient.isIso_toLimit :
-  ∀ {A : Type u} [CommRing A] {X : Scheme.{u}}
-    [HasExt (Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u})]
-    [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    (f : X ⟶ Spec (CommRingCat.of A)) [IsProper f]
-    (F : X.Modules) [F.IsCoherent] (p : ℕ),
-    IsIso (AlgebraicGeometry.Scheme.Hom.IdealPowerCohomology.Quotient.toLimit I f F p))
+

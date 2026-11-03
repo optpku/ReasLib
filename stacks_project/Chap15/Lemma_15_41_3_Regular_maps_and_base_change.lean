@@ -19,4 +19,4 @@ The reusable owner is `RingHom.Regular.baseChange_of_essFiniteType`.
 
 /- Lemma 15.41.3 (Regular maps and base change): essentially finite type base
 change preserves regular ring maps. -/
-@[stacks 07C1] #check @RingHom.Regular.baseChange_of_essFiniteType
+

@@ -28,28 +28,10 @@ universe u
 
 namespace AlgebraicGeometry.Groupoids.Hom
 
-#check (AlgebraicGeometry.Groupoids.Hom.isHomeomorphAfterBaseChange :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y],
-    (X ⟶ Y) → Prop)
-
-#check (AlgebraicGeometry.Groupoids.Hom.isHomeomorphAfterBaseChange_iff :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y),
-    isHomeomorphAfterBaseChange f ↔
-      ∀ {Z : GroupoidsOver S} [AlgebraicStack Z] (g : Z ⟶ Y),
-        AlgebraicStack.pointsIsHomeomorph
-          (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g))
-
 /- Lemma 101.15.1: Let `f : X ⟶ Y` be a morphism of algebraic stacks which is
 representable by algebraic spaces. Then `f` is a universal homeomorphism as in
 Properties of Stacks, Section 100.3 if and only if for every morphism of
 algebraic stacks `Z ⟶ Y` the map of topological spaces `|Z ×_Y X| ⟶ |Z|` is a
 homeomorphism. Here `|Z ×_Y X| ⟶ |Z|` is `Points.map` of `TwoFibreProduct.snd`. -/
-@[stacks 0CI6] #check (AlgebraicGeometry.Groupoids.Hom.has_universalHomeomorphism_iff :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y}
-    (hf : relativelyRepresentableByAlgebraicSpaces f),
-    has (@AlgebraicSpace.UniversalHomeomorphism S) f ↔
-      isHomeomorphAfterBaseChange f)
 
 end AlgebraicGeometry.Groupoids.Hom

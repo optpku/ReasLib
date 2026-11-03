@@ -21,14 +21,4 @@ quasi-separated algebraic space `X` over `S`, and a closed subset `T ⊆ |X|`
 with quasi-compact complement, there is an integral cochain differential graded
 algebra whose homology is nonzero in only finitely many degrees and whose
 derived category is linearly triangulated equivalent to `D_QCoh,T(𝒪_X)`. -/
-@[stacks 0DK8] #check
-  (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.SupportedOn.exists_dgAlgebra_equivalence :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-      (T : Closeds (Points X)),
-      IsCompact (T.compl : Set (Points X)) →
-      ∃ E : CochainDGAlgebra.{0, u} ℤ,
-        Set.Finite {i | ¬ IsZero (E.homology i)} ∧
-          Nonempty (RLinear.TriangulatedEquivalence ℤ
-            (DifferentialGradedModule.Derived.Category.{0, u} E)
-            (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.SupportedOn X (T : Set (Points X)))))
+

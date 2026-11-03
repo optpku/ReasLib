@@ -153,21 +153,6 @@ theorem hilbertFunction_of_ge (d : ℕ) {n : ℤ} (hnd : (d : ℤ) ≤ n) :
       (Nat.multichoose 3 n.toNat : ℤ) - Nat.multichoose 3 (n - d).toNat := by
   simp [hilbertFunction, hnd, (Int.natCast_nonneg d).trans hnd]
 
-/-- Over a field, the Hilbert function of the standard-graded Fermat coordinate ring
-equals the closed-form sequence whenever its defining equation is nonzero. -/
-theorem hilbertFunction_eq (k : Type u) [Field k] (d : ℕ)
-    (hf : equation k d ≠ 0) (n : ℤ) :
-    GradedModule.hilbertFunction (ModuleCat.K0.finiteLength k) (intGrading k d) n =
-      hilbertFunction d n := sorry
-
-/-- Over a field, when the defining Fermat equation is zero, the Hilbert function of
-the coordinate ring is the ternary multichoose dimension in nonnegative degrees and
-zero in negative degrees. -/
-theorem hilbertFunction_eq_of_equation_eq_zero (k : Type u) [Field k] (d : ℕ)
-    (hf : equation k d = 0) (n : ℤ) :
-    GradedModule.hilbertFunction (ModuleCat.K0.finiteLength k) (intGrading k d) n =
-      if 0 ≤ n then (Nat.multichoose 3 n.toNat : ℤ) else 0 := sorry
-
 private theorem twice_multichoose_three (m : ℕ) :
     2 * (Nat.multichoose 3 m : ℤ) = (m + 1) * (m + 2) := by
   induction m with
@@ -176,37 +161,5 @@ private theorem twice_multichoose_three (m : ℕ) :
     rw [Nat.multichoose_succ_succ, Nat.multichoose_two]
     push_cast
     nlinarith [ih]
-
-/-- Over a field, the standard-graded Fermat coordinate ring has a Hilbert polynomial
-with respect to the finite-length Euler-Poincaré function. -/
-theorem hasHilbertPolynomial (k : Type u) [Field k] (d : ℕ) :
-    GradedModule.HasHilbertPolynomial (ModuleCat.K0.finiteLength k) (intGrading k d) := by
-  by_cases hf : equation k d = 0
-  · refine ⟨2, ⟨![1, 2, 1], ?_⟩⟩
-    filter_upwards [Filter.eventually_ge_atTop (0 : ℤ)] with n hn
-    rw [hilbertFunction_eq_of_equation_eq_zero k d hf n, if_pos hn]
-    simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Int.zsmul_eq_mul]
-    change (Nat.multichoose 3 n.toNat : ℤ) =
-      Ring.choose n 0 * 1 + (Ring.choose n 1 * 2 + (Ring.choose n 2 * 1 + 0))
-    rw [Ring.choose_zero_right, Ring.choose_one_right]
-    have hm := twice_multichoose_three n.toNat
-    rw [Int.toNat_of_nonneg hn] at hm
-    have hc := Ring.choose_smul_choose n (n := 2) (k := 1) (by decide)
-    norm_num [Ring.choose_one_right, nsmul_eq_mul] at hc
-    nlinarith [hm, hc]
-  · refine ⟨1, ⟨![(Nat.multichoose 3 d : ℤ) - 1 - (d : ℤ) * d, (d : ℤ)], ?_⟩⟩
-    filter_upwards [Filter.eventually_ge_atTop (d : ℤ)] with n hn
-    rw [hilbertFunction_eq k d hf n, hilbertFunction_of_ge d hn]
-    simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Int.zsmul_eq_mul]
-    change (Nat.multichoose 3 n.toNat : ℤ) - Nat.multichoose 3 (n - d).toNat =
-      Ring.choose n 0 * ((Nat.multichoose 3 d : ℤ) - 1 - (d : ℤ) * d) +
-        (Ring.choose n 1 * d + 0)
-    rw [Ring.choose_zero_right, Ring.choose_one_right]
-    have hm := twice_multichoose_three n.toNat
-    have hs := twice_multichoose_three (n - d).toNat
-    have hd := twice_multichoose_three d
-    rw [Int.toNat_of_nonneg ((Int.natCast_nonneg d).trans hn)] at hm
-    rw [Int.toNat_of_nonneg (sub_nonneg.mpr hn)] at hs
-    nlinarith [hm, hs, hd]
 
 end MvPolynomial.FermatHypersurface

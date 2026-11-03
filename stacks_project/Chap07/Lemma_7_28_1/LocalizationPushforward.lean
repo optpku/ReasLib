@@ -16,5 +16,3 @@ Slice-site pushforward comparisons are owned by ReasLib.
 
 @[expose] public section
 
-#check @CategoryTheory.Functor.sheafPushforwardOverPost
-#check @CategoryTheory.Functor.sheafPushforwardOverPostComp

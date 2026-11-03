@@ -24,11 +24,4 @@ universe u
 noncomputable section
 
 /- Galois pullback on geometric étale cohomology. -/
-#check (AlgebraicGeometry.SchemeOverField.galoisEtaleHq :
-  ∀ {k : Type u} [Field k]
-    [∀ Z : Scheme.{u},
-      HasInjectiveResolutions (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u})]
-    (X : SchemeOverField k)
-    (F : Sheaf X.left.smallEtaleTopology AddCommGrpCat.{u}) (j : ℕ)
-    (σ : Gal(AlgebraicClosure k / k)),
-    geometricEtaleHq X F j ⟶ geometricEtaleHq X F j)
+

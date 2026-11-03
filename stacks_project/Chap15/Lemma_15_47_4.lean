@@ -20,5 +20,4 @@ import StacksCheckRecall
 /-! # Lemma 15.47.4: descent of J-0 for finite type domains -/
 
 /- Lemma 15.47.4, tag `07PA`: `J-0` descends along an injective finite type map of domains. -/
-@[stacks 07PA "descent of J-0 along an injective finite type map"]
-#check @IsJ0Ring.FiniteTypeDomain.descend
+

@@ -39,23 +39,6 @@ variable [∀ (Z : Scheme.{u}) (g : Z ⟶ X) (G : X.Etaleᵒᵖ ⥤ ModuleCat.{u
   (smallEtalePullback g).op.HasLeftKanExtension G]
 variable [∀ (Z : Scheme.{u}) (g : Z ⟶ Y) (G : Y.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ),
   (smallEtalePullback g).op.HasLeftKanExtension G]
-/-- Compact-support direct image along a locally quasi-finite morphism of finite
-presentation sends constructible étale sheaves of modules over a Noetherian ring
-to constructible étale sheaves of modules. -/
-theorem lowerShriekModule_isConstructibleEtaleModule
-    (F : Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))
-    (hF : Sheaf.IsConstructibleEtaleModule
-      (fun {Z} g ↦
-        ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-          X.smallEtaleTopology Z.smallEtaleTopology).obj)
-      (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G) F) :
-    Sheaf.IsConstructibleEtaleModule
-      (fun {Z} g ↦
-        ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-          Y.smallEtaleTopology Z.smallEtaleTopology).obj)
-      (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G)
-      ((lowerShriekModule f Λ).obj F) :=
-  sorry
 
 end AlgebraicGeometry.Scheme.Etale
 

@@ -24,10 +24,6 @@ def empty (X : Scheme.{u}) : X.smallAffineZariskiSite where
   obj := ⊥
   property := isAffineOpen_bot X
 
-/-- The underlying open of the canonical empty affine object. -/
-theorem empty_obj (X : Scheme.{u}) :
-    (empty X).obj = (⊥ : X.Opens) := sorry
-
 end AlgebraicGeometry.Scheme.AffineZariski
 
 end

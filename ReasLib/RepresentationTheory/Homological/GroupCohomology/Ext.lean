@@ -30,11 +30,4 @@ end Rep
 
 namespace groupCohomology
 
-/-- Extensions of representations with finite-dimensional source are classified linearly
-by first cohomology with the linear-homomorphism coefficient representation. -/
-theorem nonempty_extIsoH1 {k Γ : Type u} [Field k] [Group Γ]
-    (X Y : Rep.{u} k Γ) [FiniteDimensional k X.V] :
-    Nonempty ((Abelian.Ext.{u + 1} X Y 1) ≃ₗ[k]
-      groupCohomology.H1 (Rep.of (Representation.linHom X.ρ Y.ρ))) := sorry
-
 end groupCohomology

@@ -28,9 +28,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 algebraic spaces over `S`. Assume `f` is locally of finite type. The following
 are equivalent: `f` is surjective, and for every algebraically closed field `k`
 over `S` the induced map `X(k) → Y(k)` is surjective. -/
-@[stacks 0487] #check
-  (AlgebraicGeometry.AlgebraicSpace.surjective_iff_surjectiveOnAlgClosedPoints :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyOfFiniteType f],
-      Surjective f ↔ surjectiveOnAlgClosedPoints f)
 
 end AlgebraicGeometry.AlgebraicSpace

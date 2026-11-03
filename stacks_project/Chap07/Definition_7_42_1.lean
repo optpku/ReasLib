@@ -22,4 +22,3 @@ are reusable site API, so this source file is a tagged recall.
 when its sheafified representable is initial. -/
 @[stacks 04B5] #check @CategoryTheory.GrothendieckTopology.IsSheafTheoreticallyEmpty
 
-#check @CategoryTheory.GrothendieckTopology.isSheafTheoreticallyEmpty_iff_nonempty_isInitial

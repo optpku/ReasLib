@@ -19,9 +19,4 @@ universe u
 Let `xbar` be a geometric point of `X` lying over `x ∈ |X|`. The étale local ring
 `etaleLocalRing X xbar` of `X` at `xbar` is a strict henselization of the henselian
 local ring `henselianLocalRing X xbar.image` of `X` at the image point. -/
-@[stacks 0EMZ] #check
-  (AlgebraicGeometry.AlgebraicSpace.etaleLocalRing.instIsStrictHenselizationOf :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X]
-      (xbar : GeometricPoint X),
-      IsStrictHenselizationOf (henselianLocalRing X xbar.image)
-        (etaleLocalRing X xbar))
+

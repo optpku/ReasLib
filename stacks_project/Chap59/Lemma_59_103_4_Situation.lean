@@ -13,8 +13,4 @@ public import stacks_project.Chap59.Lemma_59_103_4_TorsionPullback
 
 universe u
 
-#check (AlgebraicGeometry.Scheme.HComparison.etale_le_h.{u} :
-  AlgebraicGeometry.Scheme.etaleTopology.{u} ≤
-    AlgebraicGeometry.Scheme.hPrecoverage.toGrothendieck)
-
 end

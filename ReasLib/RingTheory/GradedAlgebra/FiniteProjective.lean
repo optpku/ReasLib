@@ -33,10 +33,6 @@ class IsFiniteProjective (𝒜 : ℕ → Submodule R A) : Prop where
   /-- Each homogeneous piece is a projective module. -/
   projective (d : ℕ) : Module.Projective R (𝒜 d)
 
-/-- Finite projectivity of a grading is finiteness and projectivity of every piece. -/
-theorem isFiniteProjective_iff (𝒜 : ℕ → Submodule R A) :
-    IsFiniteProjective 𝒜 ↔ ∀ d, Module.Finite R (𝒜 d) ∧ Module.Projective R (𝒜 d) := sorry
-
 namespace IsFiniteProjective
 
 variable (𝒜 : ℕ → Submodule R A)
@@ -96,22 +92,6 @@ def of (A : Type u) [CommRing A] [Algebra R A] (grading : ℕ → Submodule R A)
     [GradedAlgebra grading] [GradedAlgebra.IsFiniteProjective grading] :
     FiniteProjectiveGradedAlgebra R :=
   ⟨CommAlgCat.of R A, grading, inferInstance, inferInstance⟩
-
-/-- The bundled object recovers the supplied carrier. -/
-theorem of_carrier (A : Type u) [CommRing A] [Algebra R A] (grading : ℕ → Submodule R A)
-    [GradedAlgebra grading] [GradedAlgebra.IsFiniteProjective grading] :
-    (of A grading).carrier = A := sorry
-
-/-- The bundled object recovers the supplied grading. -/
-theorem of_grading (A : Type u) [CommRing A] [Algebra R A] (grading : ℕ → Submodule R A)
-    [GradedAlgebra grading] [GradedAlgebra.IsFiniteProjective grading] :
-    (of A grading).grading = grading := sorry
-
-/-- Every homogeneous piece of a finite projective graded algebra is finite and projective. -/
-theorem spec (P : FiniteProjectiveGradedAlgebra R) :
-    GradedAlgebra.IsFiniteProjective P.grading ∧
-      (∀ d, Module.Finite R (P.grading d)) ∧
-      ∀ d, Module.Projective R (P.grading d) := sorry
 
 /-- Each homogeneous piece of a bundled finite projective graded algebra is finite. -/
 instance instFinite (P : FiniteProjectiveGradedAlgebra R) (d : ℕ) :

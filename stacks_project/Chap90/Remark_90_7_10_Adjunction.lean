@@ -30,17 +30,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
   [Module.Finite Λ k]
 
 /- Remark 90.7.10: restriction is left adjoint to completion. -/
-#check (CategoryTheory.Functor.typesCompletionAdjunction :
-  (Functor.typesRestrictInclusion :
-    (CompleteLocalAlgCat Λ k ⥤ Type w) ⥤ (ArtinianLocalAlgCat Λ k ⥤ Type w)) ⊣
-  (Functor.typesCompletionFunctor :
-    (ArtinianLocalAlgCat Λ k ⥤ Type w) ⥤ (CompleteLocalAlgCat Λ k ⥤ Type w)))
 
-#check (CategoryTheory.Functor.typesCompletionHomEquiv :
-  ∀ (G : CompleteLocalAlgCat Λ k ⥤ Type w) (F : ArtinianLocalAlgCat Λ k ⥤ Type w),
-    (Functor.typesRestrictInclusion.obj G ⟶ F) ≃
-      (G ⟶ Functor.typesCompletionFunctor.obj F))
-
-#check (CategoryTheory.Functor.typesCompletionCounitIso :
-  Functor.typesCompletionFunctor ⋙ Functor.typesRestrictInclusion ≅
-    𝟭 (ArtinianLocalAlgCat Λ k ⥤ Type w))

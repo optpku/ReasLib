@@ -27,7 +27,3 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.IsJacobson.iff_forallEtale :
-  ∀ {S : Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S),
-    AlgebraicGeometry.AlgebraicSpace.IsJacobson X ↔
-      AlgebraicGeometry.AlgebraicSpace.forallEtale (fun U : Scheme.{u} ↦ JacobsonSpace U) X)

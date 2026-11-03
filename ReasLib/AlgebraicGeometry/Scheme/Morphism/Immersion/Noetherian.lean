@@ -27,9 +27,4 @@ theorem IsLocallyNoetherian.of_isImmersion
     IsLocallyNoetherian X :=
   LocallyOfFiniteType.isLocallyNoetherian f
 
-/-- The source of an immersion into a Noetherian scheme is Noetherian. -/
-theorem IsNoetherian.of_isImmersion
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsImmersion f] [IsNoetherian Y] :
-    IsNoetherian X := sorry
-
 end AlgebraicGeometry

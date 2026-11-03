@@ -14,7 +14,3 @@ public import ReasLib.RingTheory.RestrictedPowerSeries.NaiveCotangent
 
 universe u
 
-#check (Algebra.NaiveCotangent.Restricted.Presentation :
-  ∀ (A B : Type u) [CommRing A] [TopologicalSpace A]
-    [IsTopologicalRing A] [IsLinearTopology A A] [CommRing B] [Algebra A B]
-    (ι : Type u), Type u)

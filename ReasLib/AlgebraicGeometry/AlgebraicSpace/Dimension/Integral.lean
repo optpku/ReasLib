@@ -26,19 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The dimension of the source of an integral morphism of algebraic spaces is
-at most the dimension of its target. -/
-@[stacks 0EDB]
-theorem dimension_le_of_isIntegralHom {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [IsIntegralHom f] :
-    dimension X ≤ dimension Y :=
-  sorry
-
-/-- A surjective integral morphism of algebraic spaces preserves dimension. -/
-@[stacks 0EDB]
-theorem dimension_eq_of_surjective_isIntegralHom {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsIntegralHom f] [Surjective f] :
-    dimension X = dimension Y :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

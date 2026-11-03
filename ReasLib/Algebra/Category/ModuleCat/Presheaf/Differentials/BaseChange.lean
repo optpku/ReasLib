@@ -41,33 +41,4 @@ abbrev restriction (b : O₂ ⟶ O₂') :=
   PresheafOfModules.restrictScalars
     (PresheafOfModules.presheafStructureMap b)
 
-/-- A commutative presheaf square is commutative on every section ring. -/
-theorem squareApp (sq : CommSq a phi phi' b) (X : Cᵒᵖ) :
-    a.app X ≫ phi'.app X = phi.app X ≫ b.app X := sorry
-
-/-- The sectionwise Kähler-differential map induced by a commutative
-presheaf square. -/
-abbrev mapApp (sq : CommSq a phi phi' b) (X : Cᵒᵖ) :
-    (relativeDifferentials' phi).obj X ⟶
-      ((restriction b).obj (relativeDifferentials' phi')).obj X :=
-  CommRingCat.KaehlerDifferential.map (squareApp sq X)
-
-/-- The sectionwise maps on Kähler differentials commute with restriction
-morphisms of the indexing category. -/
-theorem mapApp_naturality (sq : CommSq a phi phi' b)
-    {X Y : Cᵒᵖ} (f : X ⟶ Y) :
-    (relativeDifferentials' phi).map f ≫
-        (ModuleCat.restrictScalars (((ringPresheaf O₂).map f).hom)).map
-          (mapApp sq Y) =
-      mapApp sq X ≫
-        ((restriction b).obj (relativeDifferentials' phi')).map f := sorry
-
-/-- The natural morphism on presheaves of relative differentials induced by a
-commutative square of commutative-ring presheaves. -/
-noncomputable def map (sq : CommSq a phi phi' b) :
-    relativeDifferentials' phi ⟶
-      (restriction b).obj (relativeDifferentials' phi') where
-  app X := mapApp sq X
-  naturality f := mapApp_naturality sq f
-
 end PresheafOfModules.RelativeDifferentials

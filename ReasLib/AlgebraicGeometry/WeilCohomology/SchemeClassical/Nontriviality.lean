@@ -35,28 +35,6 @@ variable [∀ X, GradedAlgebra (Hgrade X)] [∀ X, GradedAlgebra (CHgrade X)]
 variable {cyclePullback : ∀ {X Y : V}, (X ⟶ Y) → CHgrade Y →ₐᵍ[ℤ] CHgrade X}
 variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 
-/-- Total cohomology of an empty represented scheme is zero. -/
-theorem cohomology_eq_zero_of_isEmpty
-    (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward)
-    (X : V) [IsEmpty (T.scheme.obj X).left]
-    (a : H X) :
-    a = 0 := sorry
-
-/-- The fundamental codimension-zero cycle class of a nonempty represented scheme is one. -/
-theorem fundamentalCycleClass_eq_one
-    (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward)
-    (X : V) [Nonempty (T.scheme.obj X).left] :
-    T.cycleClass X (1 : CHgrade X 0) = 1 := sorry
-
-/-- The bidegree-zero cohomological unit of a nonempty represented scheme is nonzero. -/
-theorem degreeZero_one_ne_zero
-    (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward)
-    (X : V) [Nonempty (T.scheme.obj X).left] :
-    (1 : Hgrade X (0)) ≠ 0 := sorry
-
 end SchemeClassicalTheory
 
 end WeilCohomology

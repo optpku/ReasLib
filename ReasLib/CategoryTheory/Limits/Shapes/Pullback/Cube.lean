@@ -29,29 +29,4 @@ def cubeMap :
     (pullback.fst yZ z'Z) (pullback.fst f z'Z) z'Z
     pullback.condition.symm pullback.condition.symm
 
-/-- The first projection of the iterated-pullback comparison is the composite projection
-to `Y`. -/
-theorem cubeMap_fst :
-    cubeMap yZ z'Z f ≫ pullback.fst yZ f =
-      pullback.fst (pullback.snd yZ z'Z) (pullback.snd f z'Z) ≫ pullback.fst yZ z'Z := sorry
-
-/-- The second projection of the iterated-pullback comparison is the composite projection
-to `X`. -/
-theorem cubeMap_snd :
-    cubeMap yZ z'Z f ≫ pullback.snd yZ f =
-      pullback.snd (pullback.snd yZ z'Z) (pullback.snd f z'Z) ≫ pullback.fst f z'Z := sorry
-
-/-- The iterated-pullback comparison and the projection to `Y ×_Z Z'` form a cartesian
-square over `Y`. -/
-theorem cubeMap_fst_isPullback :
-    IsPullback (pullback.fst (pullback.snd yZ z'Z) (pullback.snd f z'Z))
-      (cubeMap yZ z'Z f) (pullback.fst yZ z'Z) (pullback.fst yZ f) := sorry
-
-/-- The iterated-pullback comparison and the projection to `X ×_Z Z'` form a cartesian
-square over `X`. -/
-theorem cubeMap_snd_isPullback :
-    IsPullback (cubeMap yZ z'Z f)
-      (pullback.snd (pullback.snd yZ z'Z) (pullback.snd f z'Z))
-      (pullback.snd yZ f) (pullback.fst f z'Z) := sorry
-
 end CategoryTheory.Limits.pullback

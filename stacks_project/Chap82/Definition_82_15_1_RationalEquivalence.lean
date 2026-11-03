@@ -41,17 +41,10 @@ namespace AlgebraicGeometry.AlgebraicSpace
 namespace RationalEquivalence
 
 variable {S : Scheme.{u}} {B X : AlgebraicSpace S}
-  [UniversallyCatenary B] [IsQuasiSeparated B]
+   [IsQuasiSeparated B]
 variable (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
 
-variable (δ : Points B → ℤ) [IsDimensionFunction δ] (k : ℤ)
-
-#check (AlgebraicGeometry.AlgebraicSpace.RationalEquivalence.rationallyEquivalent_iff_sub_mem :
-  ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-    [UniversallyCatenary B] [IsQuasiSeparated B] (f : X ⟶ B)
-    [QuasiSeparated f] [LocallyOfFiniteType f] (δ : Points B → ℤ)
-    [IsDimensionFunction δ] (k : ℤ) (α β : cycleGroup f δ k),
-    RationallyEquivalent f δ k α β ↔ α - β ∈ boundaries f δ k)
+variable (δ : Points B → ℤ)  (k : ℤ)
 
 end RationalEquivalence
 

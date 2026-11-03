@@ -30,24 +30,4 @@ def affineAtlasHom {a : Spec A ⟶ S} (f : X ⟶ ofOver (Over.mk a)) :
     ((chosenPresentation X).atlas ≫ f :
       yoneda.obj (chosenPresentation X).U ⟶ yoneda.obj (Over.mk a))
 
-/-- The affine coefficient map on the atlas equalizes the two relation projections. -/
-theorem affineGlobalSectionsMap_equalizes {a : Spec A ⟶ S}
-    (f : X ⟶ ofOver (Over.mk a)) :
-    ((Scheme.ΓSpecIso A).inv ≫ (affineAtlasHom f).left.appTop) ≫
-        (chosenPresentation X).tAppTop =
-      ((Scheme.ΓSpecIso A).inv ≫ (affineAtlasHom f).left.appTop) ≫
-        (chosenPresentation X).sAppTop := sorry
-
-/-- An affine-target morphism induces a coefficient homomorphism into global sections. -/
-def affineGlobalSectionsMap {a : Spec A ⟶ S}
-    (f : X ⟶ ofOver (Over.mk a)) : A ⟶ globalSectionsRing X :=
-  equalizer.lift ((Scheme.ΓSpecIso A).inv ≫ (affineAtlasHom f).left.appTop)
-    (affineGlobalSectionsMap_equalizes f)
-
-/-- The coefficient homomorphism restricts to the actual scheme-level map on the atlas. -/
-theorem affineGlobalSectionsMap_ι {a : Spec A ⟶ S}
-    (f : X ⟶ ofOver (Over.mk a)) :
-    affineGlobalSectionsMap f ≫ globalSectionsRing_ι X =
-      (Scheme.ΓSpecIso A).inv ≫ (affineAtlasHom f).left.appTop := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Hom

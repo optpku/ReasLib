@@ -25,24 +25,7 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.moduleDerivedPushforward :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y),
-    ModuleDerived X ⥤ ModuleDerived Y)
-
 namespace moduleDerivedPushforward
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.moduleDerivedPushforward.unit :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    (pushforward f).mapHomologicalComplex (up ℤ) ⋙
-        (DerivedCategory.Q : CochainComplex (Modules Y) ℤ ⥤ DerivedCategory (Modules Y)) ⟶
-      (DerivedCategory.Q : CochainComplex (Modules X) ℤ ⥤ DerivedCategory (Modules X)) ⋙
-        moduleDerivedPushforward f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.moduleDerivedPushforward.isRightDerived :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    (moduleDerivedPushforward f).IsRightDerivedFunctor (unit f)
-      (HomologicalComplex.quasiIso (Modules X) (up ℤ)))
 
 end moduleDerivedPushforward
 

@@ -31,11 +31,7 @@ variable {I : Type w}
 /- Lemma 19.12.4: a family of acyclic complexes in a Grothendieck abelian category has a
 functorial monomorphic quasi-isomorphic enlargement that kills maps from the family up to
 homotopy. -/
-@[stacks 079M] #check
-  fun (K : I → CochainComplex C ℤ) (hK : ∀ i, (K i).Acyclic) ↦
-    (FunctorialAcyclicKilling.nonempty K hK : Nonempty (FunctorialAcyclicKilling K))
 
 /- The source-facing existential view is also reusable without importing this chapter. -/
-#check @FunctorialAcyclicKilling.exists_approximation
 
 end CochainComplex

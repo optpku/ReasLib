@@ -16,8 +16,4 @@ open CategoryTheory
 
 /- Syntomicity of scheme morphisms is local on the target for the fpqc
 precoverage. -/
-#check
-  (AlgebraicGeometry.Syntomic.isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage)
+

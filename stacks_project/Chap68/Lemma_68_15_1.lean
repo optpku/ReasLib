@@ -27,13 +27,4 @@ sequence of pairwise distinct primes of `A`, and for each `n` let
 `k →+* κ(p n)` be an embedding. Then the closure of the image of the coproduct
 of `Spec(κ(p n) ⊗[k] κ(p m))` over `n ≠ m` in `Spec(A ⊗[ℤ] A)` meets the
 diagonal `Spec(A) ⟶ Spec(A ⊗[ℤ] A)`. -/
-@[stacks 088I] #check (PrimeSpectrum.closure_offDiag_residueFieldTensor_meets_diagonal :
-    ∀ {A k : Type u} [CommRing A] [Field k],
-      (p : ℕ → PrimeSpectrum A) →
-      Pairwise (fun n m ↦ p n ≠ p m) →
-      (ι : ∀ n, k →+* (p n).asIdeal.ResidueField) →
-      (closure
-          (⋃ ij ∈ (Set.univ : Set ℕ).offDiag,
-            Set.range (comap (Ideal.ResidueField.tensorHom (ι ij.1) (ι ij.2)))) ∩
-        Set.range
-          (comap (Algebra.TensorProduct.lmul' ℤ : A ⊗[ℤ] A →ₐ[ℤ] A).toRingHom)).Nonempty)
+

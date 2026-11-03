@@ -28,13 +28,6 @@ namespace Algebra.Etale
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 
-/-- For an étale algebra and a prime `q` of its target, localization at `q.asIdeal.under A` is
-Noetherian if and only if localization at `q` is Noetherian. -/
-@[stacks 0AGZ "Noetherianity at a prime of an etale algebra"]
-theorem localizationAtPrime_isNoetherianRing_iff [Algebra.Etale A B]
-    (q : PrimeSpectrum B) :
-    IsNoetherianRing (Localization.AtPrime (q.asIdeal.under A)) ↔
-      IsNoetherianRing (Localization.AtPrime q.asIdeal) := sorry
 -- Proof strategy: give the prime-localization map its canonical local algebra structure. For
 -- ascent, use `Algebra.EssFiniteType.of_comp` and
 -- `Algebra.EssFiniteType.isNoetherianRing`; for descent, combine

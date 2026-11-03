@@ -22,9 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An étale morphism of algebraic spaces is locally quasi-finite. -/
-instance locallyQuasiFinite_of_etale {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [Etale f] : LocallyQuasiFinite f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -36,14 +36,6 @@ variable [IsLocalHom (algebraMap R S)]
 
 include S
 
-/-- Stacks 00R4: a Cohen--Macaulay local algebra over a regular local ring is flat when its
-dimension is the sum of the base and closed-fiber dimensions. -/
-@[stacks 00R4 "miracle flatness"]
-theorem of_cohenMacaulay_of_fiber_dim
-    (hCM : Module.CohenMacaulay S S)
-    (hdim : ringKrullDim S = ringKrullDim R + ringKrullDim (Ideal.Fiber (maximalIdeal R) S)) :
-    (algebraMap R S).Flat := sorry
-
 omit S
 
 end RingHom.Flat

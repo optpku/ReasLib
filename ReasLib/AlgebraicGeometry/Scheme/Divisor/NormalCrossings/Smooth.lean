@@ -18,22 +18,8 @@ universe u
 
 namespace AlgebraicGeometry.IsStrictNormalCrossingsDivisor
 
-/-- Pullback along a smooth morphism preserves strict normal crossings divisors. -/
-instance comap_smooth {X Y : Scheme.{u}} [IsLocallyNoetherian X]
-    (D : X.IdealSheafData) [IsStrictNormalCrossingsDivisor D]
-    (f : Y ⟶ X) [Smooth f] :
-    @IsStrictNormalCrossingsDivisor Y
-      (LocallyOfFiniteType.isLocallyNoetherian f) (D.comap f) := sorry
-
 end AlgebraicGeometry.IsStrictNormalCrossingsDivisor
 
 namespace AlgebraicGeometry.IsNormalCrossingsDivisor
-
-/-- Pullback along a smooth morphism preserves normal crossings divisors. -/
-instance comap_smooth {X Y : Scheme.{u}} [IsLocallyNoetherian X]
-    (D : X.IdealSheafData) [IsNormalCrossingsDivisor D]
-    (f : Y ⟶ X) [Smooth f] :
-    @IsNormalCrossingsDivisor Y
-      (LocallyOfFiniteType.isLocallyNoetherian f) (D.comap f) := sorry
 
 end AlgebraicGeometry.IsNormalCrossingsDivisor

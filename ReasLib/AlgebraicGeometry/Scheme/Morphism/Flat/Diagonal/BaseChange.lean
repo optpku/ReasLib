@@ -24,9 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Flat
 
-/-- Flatness of the diagonal of a scheme morphism is preserved by canonical base change. -/
-theorem diagonal_baseChange {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y)
-    (hf : Flat (pullback.diagonal f)) :
-    Flat (pullback.diagonal (pullback.fst g f)) := sorry
-
 end AlgebraicGeometry.Flat

@@ -18,7 +18,3 @@ universe u
 
 variable (k : Type u) [Field k]
 
-#check
-  (ChowMotive.hFunctor k :
-    (AlgebraicGeometry.Correspondence.Graded.SchemeCategory k)ᵒᵖ ⥤
-      ChowMotive k (fun _ ↦ AlgebraicGeometry.Correspondence.GradedCategory k))

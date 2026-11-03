@@ -35,15 +35,6 @@ def residueBaseChange {R : Type u} [CommRing R] {r : PrimeSpectrum R} (D : Stage
       r.asIdeal.ResidueField inferInstance inferInstance inferInstance inferInstance inferInstance
       (ModuleCat.sMulCommClass_mk (algebraMap R D.B) MB))
 
-/-- The stage residue base change is the tensor product of the restricted stage module with
-`κ(r)` over `R`. -/
-theorem residueBaseChange_def {R : Type u} [CommRing R] {r : PrimeSpectrum R}
-    (D : Stage R r) :
-    (D.residueBaseChange : Type u) =
-      ((ModuleCat.restrictScalars (algebraMap R D.B)).obj
-          ((ModuleCat.restrictScalars D.toA.hom.toRingHom).obj D.M.obj)) ⊗[R]
-        r.asIdeal.ResidueField := sorry
-
 end Stage
 
 /-- A complete dévissage over `r` together with the lifted primes and compatibility laws
@@ -159,14 +150,6 @@ def supportPoint {R : Type u} [CommRing R] {S : FGAlgCat.{u} R}
       (D.toComplete.stage i).residueBaseChange :=
   ⟨D.stagePrime i, D.support_mem i⟩
 
-/-- The underlying prime of `supportPoint` is `qᵢ`. -/
-theorem supportPoint_coe {R : Type u} [CommRing R] {S : FGAlgCat.{u} R}
-    {N : FGModuleCat.{u} S.obj} {r : PrimeSpectrum R} {q : PrimeSpectrum S.obj}
-    {hq : r.asIdeal = q.asIdeal.comap (algebraMap R S.obj)}
-    (D : CompleteAt R S N r q hq) (i : Fin (D.toComplete.last + 1)) :
-    (D.supportPoint i : PrimeSpectrum (D.toComplete.stage i).B) =
-      D.stagePrime i := sorry
-
 /-- The canonical residue-field homomorphism from `κ(r)` to the residue field of the
 distinguished prime at a stage. -/
 def residueFieldMap {R : Type u} [CommRing R] {S : FGAlgCat.{u} R}
@@ -176,60 +159,6 @@ def residueFieldMap {R : Type u} [CommRing R] {S : FGAlgCat.{u} R}
     r.asIdeal.ResidueField →+* (D.stagePrime i).asIdeal.ResidueField :=
   Ideal.ResidueField.map r.asIdeal (D.stagePrime i).asIdeal
     (algebraMap R (D.toComplete.stage i).B) (D.stagePrime_comap i)
-
-/-- `residueFieldMap` is the canonical residue-field map induced by `R → Bᵢ`. -/
-theorem residueFieldMap_def {R : Type u} [CommRing R] {S : FGAlgCat.{u} R}
-    {N : FGModuleCat.{u} S.obj} {r : PrimeSpectrum R} {q : PrimeSpectrum S.obj}
-    {hq : r.asIdeal = q.asIdeal.comap (algebraMap R S.obj)}
-    (D : CompleteAt R S N r q hq) (i : Fin (D.toComplete.last + 1)) :
-    D.residueFieldMap i =
-      Ideal.ResidueField.map r.asIdeal (D.stagePrime i).asIdeal
-        (algebraMap R (D.toComplete.stage i).B) (D.stagePrime_comap i) := sorry
-
-/-- At every stage, the distinguished prime lies over `r`, and its lifted prime is the unique
-prime above it. -/
-theorem prime_spec {R : Type u} [CommRing R] {S : FGAlgCat.{u} R}
-    {N : FGModuleCat.{u} S.obj} {r : PrimeSpectrum R} {q : PrimeSpectrum S.obj}
-    {hq : r.asIdeal = q.asIdeal.comap (algebraMap R S.obj)}
-    (D : CompleteAt R S N r q hq) (i : Fin (D.toComplete.last + 1)) :
-    r.asIdeal =
-        (D.stagePrime i).asIdeal.comap
-          (algebraMap R (D.toComplete.stage i).B) ∧
-      ((D.stagePrime i).asIdeal =
-          (D.liftedPrime i).asIdeal.comap (D.toComplete.stage i).toA.hom.toRingHom ∧
-        ∀ q' : PrimeSpectrum (D.toComplete.stage i).A,
-          (D.stagePrime i).asIdeal =
-              q'.asIdeal.comap (D.toComplete.stage i).toA.hom.toRingHom →
-            q' = D.liftedPrime i) := sorry
-
-/-- The first lifted prime contracts to `q`, and every later lifted prime contracts to the
-distinguished prime of the preceding stage. -/
-theorem chain_spec {R : Type u} [CommRing R] {S : FGAlgCat.{u} R}
-    {N : FGModuleCat.{u} S.obj} {r : PrimeSpectrum R} {q : PrimeSpectrum S.obj}
-    {hq : r.asIdeal = q.asIdeal.comap (algebraMap R S.obj)}
-    (D : CompleteAt R S N r q hq) :
-    q.asIdeal =
-        (D.liftedPrime 0).asIdeal.comap D.toComplete.initial.hom.toRingHom ∧
-      ∀ i : Fin D.toComplete.last,
-        (D.stagePrime i.castSucc).asIdeal =
-          (D.liftedPrime i.succ).asIdeal.comap
-            (D.toComplete.transition i).hom.toRingHom := sorry
-
-/-- At every stage, the canonical extension `κ(r) →+* κ(qᵢ)` is purely transcendental. -/
-theorem residueField_spec {R : Type u} [CommRing R] {S : FGAlgCat.{u} R}
-    {N : FGModuleCat.{u} S.obj} {r : PrimeSpectrum R} {q : PrimeSpectrum S.obj}
-    {hq : r.asIdeal = q.asIdeal.comap (algebraMap R S.obj)}
-    (D : CompleteAt R S N r q hq) (i : Fin (D.toComplete.last + 1)) :
-    (D.residueFieldMap i).IsPurelyTranscendental := sorry
-
-/-- At every stage, the relative dimension of `R → Bᵢ` is the local dimension of the
-residue-base-change support at its distinguished point. -/
-theorem dimension_spec {R : Type u} [CommRing R] {S : FGAlgCat.{u} R}
-    {N : FGModuleCat.{u} S.obj} {r : PrimeSpectrum R} {q : PrimeSpectrum S.obj}
-    {hq : r.asIdeal = q.asIdeal.comap (algebraMap R S.obj)}
-    (D : CompleteAt R S N r q hq) (i : Fin (D.toComplete.last + 1)) :
-    relativeDimension R (D.toComplete.stage i).B =
-      topologicalKrullDimAt (D.supportPoint i) := sorry
 
 end CompleteAt
 

@@ -29,16 +29,3 @@ variable (Λ k : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 variable (X : AlgebraicSpace (Spec (CommRingCat.of k)))
 
-#check (FlatAlgebraicSpaceCat.deformationForget Λ k X :
-  FlatAlgebraicSpaceCat.deformation Λ k X ⥤ ArtinianLocalAlgCat Λ k)
-
-#check (FlatAlgebraicSpaceCat.deformationForget_eq Λ k X :
-  FlatAlgebraicSpaceCat.deformationForget Λ k X =
-    Over.forget (Fiber.fiberInclusion.obj (FlatAlgebraicSpaceCat.residueObj Λ k X)) ⋙
-      FlatAlgebraicSpaceCat.forget Λ k)
-
-#check (FlatAlgebraicSpaceCat.instHasRimSchlessinger_forget Λ k :
-  HasRimSchlessinger (FlatAlgebraicSpaceCat.forget Λ k))
-
-#check (FlatAlgebraicSpaceCat.instIsDeformationCategory_deformationForget Λ k X :
-  IsDeformationCategory (FlatAlgebraicSpaceCat.deformationForget Λ k X))

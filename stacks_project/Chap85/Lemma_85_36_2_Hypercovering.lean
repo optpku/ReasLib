@@ -17,7 +17,3 @@ universe u
 open CategoryTheory AlgebraicGeometry Functor
 open scoped Simplicial
 
-#check (AlgebraicGeometry.AlgebraicSpace.Simplicial.IsProperHypercovering :
-  {S : Scheme.{u}} → {X : AlgebraicSpace S} →
-    {U : SimplicialObject (AlgebraicSpace S)} →
-      (U ⟶ (const SimplexCategoryᵒᵖ).obj X) → Prop)

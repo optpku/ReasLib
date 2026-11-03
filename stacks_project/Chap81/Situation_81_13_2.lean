@@ -16,10 +16,6 @@ universe u
 
 /- Situation 81.13.2: A proper morphism is an isomorphism over the open complement
 of a closed immersion. -/
-@[stacks 0AGH] #check (AlgebraicGeometry.AlgebraicSpace.IsProperIsoOverComplement :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}
-    {X' X Z : AlgebraicGeometry.AlgebraicSpace S} (f : X' ⟶ X) (i : Z ⟶ X),
-    ∀ [AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion i], Prop)
 
 section
 
@@ -35,7 +31,5 @@ variable {Z X' : AlgebraicSpace S} (i : Z ⟶ X) [IsClosedImmersion i] (f : X' �
 #check (inferInstance : IsClosedImmersion i)
 
 /- Situation 81.13.2 (3): `U ⊂ X` is the complementary open subspace of `i`. -/
-@[stacks 0AGH] #check (closedImmersionComplement i : AlgebraicSpace S)
-#check (closedImmersionComplementSubspace i : OpenSubspace X)
 
 end

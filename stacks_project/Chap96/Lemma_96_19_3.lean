@@ -28,6 +28,4 @@ over `(Sch/S)_fppf` admits a 1-morphism `s : X ⟶ U` such that `s ≫ f` is
 2-isomorphic to `𝟙 X`, then the extended relative Čech complex of an abelian
 presheaf `F` on `X` is homotopic to zero. Lean degree 0 is the source term `F`
 in degree -1, and positive Lean degrees recover `RelativeCech.complex`. -/
-@[stacks 06XA] #check
-  (CategoryTheory.FiberedCategoryOver.Groupoids.RelativeCech.extended_contractible_of_section
-    f s t F : (RelativeCech.extended f F).Contractible)
+

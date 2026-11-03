@@ -30,49 +30,6 @@ variable
     {S₁ : BasedCategory.{v₁, u₁} C} {S₁' : BasedCategory.{v₁', u₁'} C}
     {S₂ : BasedCategory.{v₂, u₂} C} {S₂' : BasedCategory.{v₂', u₂'} C}
 
-/-- The underlying functor of a based relative-inertia map is the neutral map attached to its
-invertibly commuting square. -/
-@[simp, stacks 04Z4 "relative-inertia map total-functor computation"]
-theorem RelativeInertia.map.toFunctor
-    {F₁ : S₁ ⥤ᵇ S₁'} {F₂ : S₂ ⥤ᵇ S₂'}
-    (G : S₁ ⥤ᵇ S₂) (G' : S₁' ⥤ᵇ S₂')
-    (comm : F₁ ⋙ G' ≅ G ⋙ F₂) :
-    (RelativeInertia.map G G' comm).toFunctor =
-      CategoryTheory.RelativeInertia.map G.toFunctor G'.toFunctor
-        (BasedNatIso.toNatIso comm) := rfl
-
-/-- A based relative-inertia map applies the source-side based functor to the underlying
-object. -/
-@[simp, stacks 04Z4 "relative-inertia map object computation"]
-theorem RelativeInertia.map.obj
-    {F₁ : S₁ ⥤ᵇ S₁'} {F₂ : S₂ ⥤ᵇ S₂'}
-    (G : S₁ ⥤ᵇ S₂) (G' : S₁' ⥤ᵇ S₂')
-    (comm : F₁ ⋙ G' ≅ G ⋙ F₂) (A : (relativeInertia F₁).obj) :
-    ((RelativeInertia.map G G' comm).toFunctor.obj A).obj =
-      G.toFunctor.obj A.obj := rfl
-
-/-- A based relative-inertia map applies the source-side based functor to the chosen
-automorphism. -/
-@[simp, stacks 04Z4 "relative-inertia map automorphism computation"]
-theorem RelativeInertia.map.aut
-    {F₁ : S₁ ⥤ᵇ S₁'} {F₂ : S₂ ⥤ᵇ S₂'}
-    (G : S₁ ⥤ᵇ S₂) (G' : S₁' ⥤ᵇ S₂')
-    (comm : F₁ ⋙ G' ≅ G ⋙ F₂) (A : (relativeInertia F₁).obj) :
-    ((RelativeInertia.map G G' comm).toFunctor.obj A).aut =
-      G.toFunctor.mapIso A.aut := rfl
-
-/-- A based relative-inertia map applies the source-side based functor to the underlying
-arrow. -/
-@[simp, stacks 04Z4 "relative-inertia map underlying-arrow computation"]
-theorem RelativeInertia.map.hom
-    {F₁ : S₁ ⥤ᵇ S₁'} {F₂ : S₂ ⥤ᵇ S₂'}
-    (G : S₁ ⥤ᵇ S₂) (G' : S₁' ⥤ᵇ S₂')
-    (comm : F₁ ⋙ G' ≅ G ⋙ F₂)
-    {A B : (relativeInertia F₁).obj} (φ : A ⟶ B) :
-    CategoryTheory.RelativeInertia.hom
-        ((RelativeInertia.map G G' comm).toFunctor.map φ) =
-      G.toFunctor.map (CategoryTheory.RelativeInertia.hom φ) := rfl
-
 namespace Inertia.map.squareIso
 
 /-- The forward component of the square comparison is the right unitor followed by the
@@ -92,33 +49,6 @@ theorem inv.app (G : S₁ ⥤ᵇ S₂) (x : S₁.obj) :
 end Inertia.map.squareIso
 
 namespace Inertia.map
-
-/-- The underlying functor of the map on based absolute inertia is the corresponding neutral
-relative-inertia map. -/
-@[simp, stacks 04Z4 "absolute-inertia map total-functor computation"]
-theorem toFunctor (G : S₁ ⥤ᵇ S₂) :
-    (Inertia.map G).toFunctor =
-      CategoryTheory.RelativeInertia.map G.toFunctor (𝟭 C) (squareIso G) := rfl
-
-/-- A based absolute-inertia map applies the original based functor to the underlying
-object. -/
-@[simp, stacks 04Z4 "absolute-inertia map object computation"]
-theorem obj (G : S₁ ⥤ᵇ S₂) (A : (inertia S₁).obj) :
-    ((Inertia.map G).toFunctor.obj A).obj = G.toFunctor.obj A.obj := rfl
-
-/-- A based absolute-inertia map applies the original based functor to the chosen
-automorphism. -/
-@[simp, stacks 04Z4 "absolute-inertia map automorphism computation"]
-theorem aut (G : S₁ ⥤ᵇ S₂) (A : (inertia S₁).obj) :
-    ((Inertia.map G).toFunctor.obj A).aut = G.toFunctor.mapIso A.aut := rfl
-
-/-- A based absolute-inertia map applies the original based functor to the underlying
-arrow. -/
-@[simp, stacks 04Z4 "absolute-inertia map underlying-arrow computation"]
-theorem hom
-    (G : S₁ ⥤ᵇ S₂) {A B : (inertia S₁).obj} (φ : A ⟶ B) :
-    CategoryTheory.RelativeInertia.hom ((Inertia.map G).toFunctor.map φ) =
-      G.toFunctor.map (CategoryTheory.RelativeInertia.hom φ) := rfl
 
 end Inertia.map
 

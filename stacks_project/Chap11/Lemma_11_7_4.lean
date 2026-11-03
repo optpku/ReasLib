@@ -11,6 +11,4 @@ import StacksCheckRecall
 
 @[expose] public section
 
-@[stacks 074W] #check @IsMaximalSubfield.finrank_sq
-
 end

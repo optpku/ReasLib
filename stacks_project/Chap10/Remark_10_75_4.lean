@@ -23,5 +23,4 @@ This editorial remark therefore directly recalls that concrete comparison.
 /- Remark 10.75.4: the homology comparison isomorphism constructed in Lemma `10.75.3` is the
 chosen comparison to use in the chapter, even though the sign conventions in homological algebra
 mean that this is only the “correct” comparison up to signs. -/
-@[stacks 00M2]
-#check @resolved_double_complex_homology_comparison
+

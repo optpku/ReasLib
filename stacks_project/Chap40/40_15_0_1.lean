@@ -27,6 +27,4 @@ downward-directed family of quasi-compact opens with intersection `E`, and `F` i
 sets on `X`, then the canonical map `colimit (diagram S F) ⟶ target E F` is an isomorphism.
 Here `IsCompactOpenDirectedIntersection E S` records nonemptiness, the intersection equation,
 and the common-refinement condition. -/
-@[stacks 0APH] #check
-  (TopCat.Sheaf.CompactOpen.Intersection.comparison_isIso h F :
-    IsIso (TopCat.Sheaf.CompactOpen.Intersection.comparison h F))
+

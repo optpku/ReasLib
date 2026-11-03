@@ -24,10 +24,4 @@ universe u
 spaces over `S`. Given an étale morphism `V ⟶ Y`, set `U = V ×_Y X` and denote
 `g : U ⟶ V` the projection morphism. Then `(Rf_* E)|_V ≅ Rg_*(E|_U)` for `E` in
 `D(𝒪_X)`. -/
-@[stacks 08GE] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.derivedPushforwardEtaleBaseChangeIso_of_hasPullback :
-    ∀ {S : Scheme.{u}} {X Y V : AlgebraicSpace S} (f : X ⟶ Y) (g : V ⟶ Y)
-      [Etale g] [HasPullback f g] (E : ModuleDerived X),
-      (restrictFunctorDerived g).obj ((moduleDerivedPushforward f).obj E) ≅
-        (moduleDerivedPushforward (Limits.pullback.snd f g)).obj
-          ((restrictFunctorDerived (Limits.pullback.fst f g)).obj E))
+

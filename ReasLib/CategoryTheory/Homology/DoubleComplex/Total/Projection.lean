@@ -48,35 +48,6 @@ noncomputable def πTotal (i₁ : I₁) (i₂ : I₂) (n : I) :
       @dite _ (j₂ = i₂) (Classical.propDecidable _) (fun h₂ ↦
         (K.XXIsoOfEq _ _ _ h₁ h₂).hom) (fun _ ↦ 0)) (fun _ ↦ 0)
 
-/-- Composing a total-complex summand inclusion with `πTotal` selects the matching summand. -/
-@[stacks 0130 "total-complex summand projection computation", reassoc (attr := simp)]
-theorem ιTotal_πTotal (i₁ : I₁) (i₂ : I₂) (j₁ : I₁) (j₂ : I₂) (n : I)
-    (hj : ComplexShape.π c₁ c₂ c (j₁, j₂) = n) :
-    K.ιTotal c j₁ j₂ n hj ≫ Total.πTotal K i₁ i₂ n =
-      @dite _ (j₁ = i₁) (Classical.propDecidable _) (fun h₁ ↦
-        @dite _ (j₂ = i₂) (Classical.propDecidable _) (fun h₂ ↦
-          (K.XXIsoOfEq _ _ _ h₁ h₂).hom) (fun _ ↦ 0)) (fun _ ↦ 0) := sorry
-
-/-- A projection vanishes on a summand whose first index does not match. -/
-@[stacks 0130 "total-complex projection off the first index", reassoc (attr := simp)]
-theorem ιTotal_πTotal_of_ne_left
-    (i₁ : I₁) (i₂ : I₂) (j₁ : I₁) (j₂ : I₂) (n : I)
-    (hj : ComplexShape.π c₁ c₂ c (j₁, j₂) = n) (hij : j₁ ≠ i₁) :
-    K.ιTotal c j₁ j₂ n hj ≫ Total.πTotal K i₁ i₂ n = 0 := sorry
-
-/-- A projection vanishes on a summand whose second index does not match. -/
-@[stacks 0130 "total-complex projection off the second index", reassoc (attr := simp)]
-theorem ιTotal_πTotal_of_ne_right
-    (i₁ : I₁) (i₂ : I₂) (j₁ : I₁) (j₂ : I₂) (n : I)
-    (hj : ComplexShape.π c₁ c₂ c (j₁, j₂) = n) (hij : j₂ ≠ i₂) :
-    K.ιTotal c j₁ j₂ n hj ≫ Total.πTotal K i₁ i₂ n = 0 := sorry
-
-/-- The inclusion and projection of one total-complex summand compose to its identity. -/
-@[stacks 0130 "total-complex summand projection identity", reassoc (attr := simp)]
-theorem ιTotal_πTotal_self (i₁ : I₁) (i₂ : I₂) (n : I)
-    (h : ComplexShape.π c₁ c₂ c (i₁, i₂) = n) :
-    K.ιTotal c i₁ i₂ n h ≫ Total.πTotal K i₁ i₂ n = 𝟙 _ := sorry
-
 end Total
 
 end

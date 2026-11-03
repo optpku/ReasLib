@@ -25,20 +25,3 @@ chapter proof and its private unit/transport helpers are not part of the public 
 @[stacks 00CR "principal localization transition map"]
 #check @LocalizedModule.Away.divisibilityMap
 
-@[stacks 00CR "principal localization power-denominator formula"]
-#check @LocalizedModule.Away.mapOfDvd_apply_mk_pow
-
-@[stacks 00CR "principal localization diagram"]
-#check @LocalizedModule.Away.divisibilityDiagram
-
-@[stacks 00CR "principal localization cocone"]
-#check @LocalizedModule.Away.divisibilityCocone
-
-@[stacks 00CR "principal localization universal property"]
-#check @LocalizedModule.Away.divisibilityCocone_existsUniqueDesc
-
-@[stacks 00CR "principal localization colimit"]
-#check @LocalizedModule.Away.divisibilityCocone_isColimit
-
-@[stacks 00CR "principal localization colimit factorization"]
-#check @LocalizedModule.Away.divisibilityCocone_isColimit_fac

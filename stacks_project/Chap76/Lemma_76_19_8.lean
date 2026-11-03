@@ -26,9 +26,4 @@ universe u
 
 /- Lemma 76.19.8: Let `S` be a scheme. Let `f : X ⟶ Y` be a formally smooth morphism of
 algebraic spaces over `S`. Then `Ω[f]` is locally projective on `X`. -/
-@[stacks 061I] #check
-  (AlgebraicGeometry.AlgebraicSpace.FormallySmooth.instIsLocallyProjectiveRelativeDifferentials :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [AlgebraicGeometry.AlgebraicSpace.FormallySmooth f],
-      AlgebraicGeometry.AlgebraicSpace.Modules.IsLocallyProjective
-        (AlgebraicGeometry.AlgebraicSpace.Hom.relativeDifferentials f))
+

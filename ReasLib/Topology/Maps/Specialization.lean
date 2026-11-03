@@ -26,12 +26,4 @@ variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 
 namespace IsOpenMap
 
-/-- Lemma 5.19.7 (2): a continuous open map from a Noetherian quasi-sober
-space to a `T₀` space is generalizing. -/
-@[stacks 0066 "open maps under Noetherian generic-point hypotheses lift generalizations"]
-theorem generalizingMap_of_noetherianSpace_quasiSober_t0
-    [TopologicalSpace.NoetherianSpace X] [QuasiSober X] [T0Space Y] {f : X → Y}
-    (hopen : IsOpenMap f) (hf : Continuous f) :
-    GeneralizingMap f := sorry
-
 end IsOpenMap

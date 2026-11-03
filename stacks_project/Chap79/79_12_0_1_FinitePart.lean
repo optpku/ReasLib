@@ -49,18 +49,7 @@ open AlgebraicGeometry.AlgebraicSpace
   ∀ {S : Scheme.{u}} {X Y T : AlgebraicSpace S} {f : X ⟶ Y}
     (p : FinitePart f T), p.Z.X ⟶ T)
 
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.pr_eq :
-  ∀ {S : Scheme.{u}} {X Y T : AlgebraicSpace S} {f : X ⟶ Y}
-    (p : FinitePart f T), p.pr = p.Z.ι ≫ pullback.fst p.a f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.spec :
-  ∀ {S : Scheme.{u}} {X Y T : AlgebraicSpace S} {f : X ⟶ Y}
-    (p : FinitePart f T), IsOpenImmersion p.Z.ι ∧ IsFinite p.pr)
-
 #check (AlgebraicGeometry.AlgebraicSpace.FinitePart.over :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S},
     (X ⟶ Y) → Over S → Type (u + 1))
 
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.map :
-  ∀ {S : Scheme.{u}} {X Y T T' : AlgebraicSpace S} {f : X ⟶ Y},
-    FinitePart f T → (T' ⟶ T) → FinitePart f T')

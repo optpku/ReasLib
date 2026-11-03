@@ -40,74 +40,9 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}}
 
-#check (vanishes_of_le : ∀ {X Y : AlgebraicSpace S} {I J : IdealSubobject X},
-  I ≤ J → ∀ {f : Y ⟶ X}, vanishes f J → vanishes f I)
-
-/-- The closed-subspace inclusion induced by an inclusion of quasi-coherent
-ideal sheaves, using the canonical inclusion. -/
-abbrev subschemeInclusion {X : AlgebraicSpace S} {I J : IdealSubobject X}
-    [IsQuasiCoherent I] [IsQuasiCoherent J] (h : I ≤ J) :
-    subscheme J ⟶ subscheme I :=
-  inclusion h
-
-#check (inclusion_subschemeι : ∀ {X : AlgebraicSpace S} {I J : IdealSubobject X}
-  [IsQuasiCoherent I] [IsQuasiCoherent J] (h : I ≤ J),
-    inclusion h ≫ subschemeι I = subschemeι J)
-
 namespace Hom.InfinitesimalNeighbourhood
 
 variable {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsImmersion i]
-
-#check (ideal i : ∀ (n : ℕ),
-    IdealSubobject (IsImmersion.coborderRange i).X)
-
-#check (ideal_eq_pow i : ∀ (n : ℕ),
-    ideal i n = (idealSheafSubobject (IsImmersion.liftCoborder i)).pow (n + 1))
-
-#check (ideal_le_idealSheafSubobject i : ∀ (n : ℕ),
-    ideal i n ≤ idealSheafSubobject (IsImmersion.liftCoborder i))
-
-#check (sections_pow_le i : ∀ (n : ℕ) (U : (smallEtaleSite (IsImmersion.coborderRange i).X)ᵒᵖ),
-    IdealSheaf.sections
-          (Modules.toCommSubobject (idealSheafSubobject (IsImmersion.liftCoborder i)))
-          U ^ (n + 1) ≤
-      IdealSheaf.sections (Modules.toCommSubobject (ideal i n)) U)
-
-#check (ideal_apply i : ∀ (n : ℕ) (U : (smallEtaleSite (IsImmersion.coborderRange i).X)ᵒᵖ)
-    [AlgebraicGeometry.IsAffine ((smallEtaleToScheme (IsImmersion.coborderRange i).X).obj U.unop)],
-    IdealSheaf.sections (Modules.toCommSubobject (ideal i n)) U =
-      IdealSheaf.sections
-          (Modules.toCommSubobject (idealSheafSubobject (IsImmersion.liftCoborder i)))
-          U ^ (n + 1))
-
-#check (space i : ∀ (n : ℕ),
-    AlgebraicSpace S)
-
-#check (space_eq_subscheme i : ∀ (n : ℕ),
-    space i n = subscheme (ideal i n))
-
-#check (toAmbient i : ∀ (n : ℕ),
-    space i n ⟶ X)
-
-#check (fromSource i : ∀ (n : ℕ),
-    Z ⟶ space i n)
-
-#check (fromSource_subschemeι i : ∀ (n : ℕ),
-    fromSource i n ≫ subschemeι (ideal i n) = IsImmersion.liftCoborder i)
-
-#check (fromSource_toAmbient i : ∀ (n : ℕ),
-    fromSource i n ≫ toAmbient i n = i)
-
-#check (fromSource_isClosedImmersion i : ∀ (n : ℕ),
-    IsClosedImmersion (fromSource i n))
-
-#check (toAmbient_isImmersion i : ∀ (n : ℕ),
-    IsImmersion (toAmbient i n))
-
-#check (fromSource_isNthOrderThickening i : ∀ (n : ℕ),
-    IsNthOrderThickening n (fromSource i n))
-
-#check (fromSource_isFirstOrderThickening i : IsFirstOrderThickening (fromSource i 1))
 
 end Hom.InfinitesimalNeighbourhood
 

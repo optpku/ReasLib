@@ -52,32 +52,4 @@ def baseChangeOpenMap : (S.baseChangeOpen A').toScheme ⟶ S.U.toScheme :=
 noncomputable def baseChangeIdealSheaf : (S.baseChangeSpec A').IdealSheafData :=
   (Scheme.idealSheafDataOfIdealOnSpec S.I).comap (S.baseChangeMap A')
 
-/-- The affine base-change map is definitionally induced by `algebraMap A A'`. -/
-theorem baseChangeMap_def :
-    S.baseChangeMap A' = Spec.map (CommRingCat.ofHom (algebraMap A A')) := sorry
-
-/-- The base-changed open is the inverse image of `S.U`. -/
-theorem baseChangeOpen_def :
-    S.baseChangeOpen A' = S.baseChangeMap A' ⁻¹ᵁ S.U := sorry
-
-/-- The restricted base-change map commutes with the two open immersions. -/
-theorem baseChangeOpenMap_comp_ι :
-    S.baseChangeOpenMap A' ≫ S.U.ι =
-      (S.baseChangeOpen A').ι ≫ S.baseChangeMap A' := sorry
-
-/-- Pulling the base-changed ideal back to the inverse-image open agrees with pulling the
-original ideal on `S.U` back along the restricted base-change map. -/
-theorem baseChangeIdealOnOpen_eq :
-    (S.baseChangeIdealSheaf A').comap (S.baseChangeOpen A').ι =
-      ((Scheme.idealSheafDataOfIdealOnSpec S.I).comap S.U.ι).comap
-        (S.baseChangeOpenMap A') := sorry
-
-/-- A flat algebra structure makes the induced affine base-change map flat. -/
-theorem baseChangeMap_flat [Module.Flat A A'] :
-    Flat (S.baseChangeMap A') := sorry
-
-/-- The map on the inverse-image open induced by a flat algebra is flat. -/
-theorem baseChangeOpenMap_flat [Module.Flat A A'] :
-    Flat (S.baseChangeOpenMap A') := sorry
-
 end AlgebraicGeometry.AffineAlgebraizationSetup

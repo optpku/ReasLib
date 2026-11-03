@@ -35,25 +35,12 @@ class IsAdmissibleRing (R : Type u) [CommRing R] [TopologicalSpace R] : Prop
   /-- The ambient additive uniformity is complete. -/
   isComplete : @CompleteSpace R (IsTopologicalAddGroup.rightUniformSpace R)
 
-/-- An admissible topological ring is separated. -/
-@[stacks 07E8 "separatedness of an admissible ring"]
-instance instT2Space [IsAdmissibleRing R] : T2Space R := sorry
-
-/-- An admissible topological ring is complete for its additive uniformity. -/
-@[stacks 07E8 "completeness of an admissible ring"]
-instance instCompleteSpace [IsAdmissibleRing R] :
-    @CompleteSpace R (IsTopologicalAddGroup.rightUniformSpace R) := sorry
-
 /-- An adic topological ring has a complete and separated defining adic ideal. -/
 @[stacks 07E8 "(8), adic ring"]
 class IsAdicRing (R : Type u) [CommRing R] [TopologicalSpace R] : Prop
     extends IsTopologicalRing R where
   /-- An adic ring has a complete defining adic ideal. -/
   exists_ideal_isAdicComplete : ∃ I : Ideal R, IsAdic I ∧ IsAdicComplete I R
-
-/-- An adic ring is pre-adic after forgetting completeness. -/
-@[stacks 07E8 "an adic ring is pre-adic"]
-instance instIsPreadicRing [IsAdicRing R] : IsPreadicRing R := sorry
 
 /-- An adic ring is separated. -/
 @[stacks 07E8 "separatedness of an adic ring"]
@@ -69,18 +56,6 @@ instance instCompleteSpaceOfIsAdicRing [IsAdicRing R] :
   letI : UniformSpace R := IsTopologicalAddGroup.rightUniformSpace R
   letI : IsUniformAddGroup R := isUniformAddGroup_of_addCommGroup
   exact hI.isPrecomplete_iff.mp hcomplete.toIsPrecomplete
-
-/-- An adic ring is admissible after forgetting the chosen complete adic ideal. -/
-@[stacks 07E8 "an adic ring is admissible"]
-instance instIsAdmissibleRing [IsAdicRing R] : IsAdmissibleRing R := sorry
-
-/-- An ideal of definition in an adic ring is complete for the induced adic topology. -/
-theorem Ideal.IsIdealOfDefinition.isAdicComplete [IsAdicRing R] {I : Ideal R}
-    (hI : Ideal.IsIdealOfDefinition I) : IsAdicComplete I R := by
-  exact (@IsAdic.isAdicComplete_iff R _
-    (IsTopologicalAddGroup.rightUniformSpace R)
-    isUniformAddGroup_of_addCommGroup I hI.isAdic).mpr
-      ⟨instCompleteSpaceOfIsAdicRing, instT2SpaceOfIsAdicRing⟩
 
 end
 

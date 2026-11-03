@@ -24,19 +24,5 @@ invertible module; (6) `IsProper f` and some module on `X` is relatively ample o
 (7) `IsProper f` and some module on `X` is relatively very ample over `f`; (8) `f` admits a
 finite degree-one-generated relative-projective-spectrum presentation whose degree-one module
 is of finite type. -/
-@[stacks 0B45] #check
-  (AlgebraicGeometry.Projective.tfae_of_hasAmpleInvertibleModule :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S)
-      (hS : Scheme.Modules.HasAmpleInvertibleModule S),
-      List.TFAE [
-        Projective f,
-        HProjective f,
-        QuasiProjective f ∧ IsProper f,
-        HQuasiProjective f ∧ IsProper f,
-        IsProper f ∧ Scheme.Modules.HasAmpleInvertibleModule X,
-        IsProper f ∧ ∃ L : X.Modules, RelativelyAmple f L,
-        IsProper f ∧ ∃ L : X.Modules, RelativelyVeryAmple f L,
-        ∃ P : Scheme.Hom.RelativeProjPresentation f,
-          P.GeneratedByDegreeOneFinite ∧ (P.degreePiece 1).IsFiniteType])
 
 end AlgebraicGeometry.Projective

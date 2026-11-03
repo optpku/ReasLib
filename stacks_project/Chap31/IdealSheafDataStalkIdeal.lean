@@ -25,17 +25,6 @@ section StalkIdeal
 
 variable {X : Scheme.{u}}
 
-/-- The stalk ideal `𝓘ₓ ⊆ 𝒪_{X, x}` cut out by the ideal sheaf data `D`. -/
-abbrev stalkIdeal (D : X.IdealSheafData) (x : X) : Ideal (X.presheaf.stalk x) :=
-  RingedSpace.idealSheafStalkIdeal (RingedSpace.Hom.kernelIdealSubobject D.subschemeι.toShHom) x
-
-/-- Identify `stalkIdeal` with the canonical Chapter 20 stalk-ideal owner for the closed
-immersion ideal sheaf of `D`. -/
-@[simp] theorem stalkIdeal_def (D : X.IdealSheafData) (x : X) :
-    D.stalkIdeal x =
-      RingedSpace.idealSheafStalkIdeal (RingedSpace.Hom.kernelIdealSubobject D.subschemeι.toShHom) x :=
-  rfl
-
 end StalkIdeal
 
 end AlgebraicGeometry.Scheme.IdealSheafData

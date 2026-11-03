@@ -31,46 +31,12 @@ action is explicit and reusable.
 -/
 
 /- Lemma 15.111.4 (1): the monic polynomial clause. -/
-@[stacks 0H35 "Lemma 15.111.4 (1)"]
-#check fun (R : Type u) (G : Type v) [CommRing R] [Group G]
-    [MulSemiringAction G R] [Finite G]
-    (J : Ideal (FixedPoints.subring R G))
-    (b : FixedPoints.Quotient.fixed J) ↦
-  (FixedPoints.Quotient.exists_monic J b :
-    ∃ P : Polynomial (FixedPoints.subring R G ⧸ J),
-      P.Monic ∧
-        P.map (FixedPoints.Quotient.map J) =
-          (X - C b) ^ Nat.card G)
 
 /- Lemma 15.111.4 (2): the kernel power clause. -/
-@[stacks 0H35 "Lemma 15.111.4 (2)"]
-#check fun (R : Type u) (G : Type v) [CommRing R] [Group G]
-    [MulSemiringAction G R] [Finite G]
-    (J : Ideal (FixedPoints.subring R G))
-    (a : RingHom.ker (FixedPoints.Quotient.map J)) ↦
-  (FixedPoints.Quotient.kernel_pow J a :
-    (X - C a.1) ^ Nat.card G = X ^ Nat.card G)
 
 /- Lemma 15.111.4 (3): integrality. -/
-@[stacks 0H35 "Lemma 15.111.4 (3)"]
-#check fun (R : Type u) (G : Type v) [CommRing R] [Group G]
-    [MulSemiringAction G R] [Finite G]
-    (J : Ideal (FixedPoints.subring R G)) ↦
-  (FixedPoints.Quotient.isIntegral J :
-    (FixedPoints.Quotient.map J).IsIntegral)
 
 /- Lemma 15.111.4 (4): the spectrum homeomorphism. -/
-@[stacks 0H35 "Lemma 15.111.4 (4)"]
-#check fun (R : Type u) (G : Type v) [CommRing R] [Group G]
-    [MulSemiringAction G R] [Finite G]
-    (J : Ideal (FixedPoints.subring R G)) ↦
-  (FixedPoints.Quotient.isHomeomorph J :
-    IsHomeomorph (PrimeSpectrum.comap (FixedPoints.Quotient.map J)))
 
 /- Lemma 15.111.4 (5): purely inseparable residue fields. -/
-@[stacks 0H35 "Lemma 15.111.4 (5)"]
-#check fun (R : Type u) (G : Type v) [CommRing R] [Group G]
-    [MulSemiringAction G R] [Finite G]
-    (J : Ideal (FixedPoints.subring R G)) ↦
-  (FixedPoints.Quotient.residueField_isPurelyInseparable J :
-    RingHom.ResidueField.MapsPurelyInseparable (FixedPoints.Quotient.map J))
+

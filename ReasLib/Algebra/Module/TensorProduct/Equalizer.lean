@@ -46,25 +46,6 @@ def piIncludeRight :
     lTensor M (Algebra.TensorProduct.includeRight : A_ p.2 →ₐ[A] A_ p.1 ⊗[A] A_ p.2).toLinearMap ∘ₗ
       proj p.2
 
-/-- The `i`-component of `piUnit` is `m ⊗ₜ 1`. -/
-theorem piUnit_apply (m : M) (i : I) : piUnit A A_ M m i = m ⊗ₜ 1 := sorry
-
-/-- The `(i, j)`-component of `piIncludeLeft` is `lTensor M includeLeft` on the `i`-factor. -/
-theorem piIncludeLeft_apply (x : (i : I) → M ⊗[A] A_ i) (i j : I) :
-    piIncludeLeft A A_ M x (i, j) =
-      lTensor M (Algebra.TensorProduct.includeLeft : A_ i →ₐ[A] A_ i ⊗[A] A_ j).toLinearMap
-        (x i) := sorry
-
-/-- The `(i, j)`-component of `piIncludeRight` is `lTensor M includeRight` on the `j`-factor. -/
-theorem piIncludeRight_apply (x : (i : I) → M ⊗[A] A_ i) (i j : I) :
-    piIncludeRight A A_ M x (i, j) =
-      lTensor M (Algebra.TensorProduct.includeRight : A_ j →ₐ[A] A_ i ⊗[A] A_ j).toLinearMap
-        (x j) := sorry
-
-/-- The two Čech cofaces agree after composition with the canonical unit. -/
-theorem piIncludeLeft_comp_piUnit :
-    piIncludeLeft A A_ M ∘ₗ piUnit A A_ M = piIncludeRight A A_ M ∘ₗ piUnit A A_ M := sorry
-
 end TensorProduct
 
 namespace Module
@@ -81,13 +62,5 @@ def IsPiTensorEqualizer : Prop :=
   Function.Injective (piUnit A A_ M) ∧
     LinearMap.range (piUnit A A_ M) =
       LinearMap.eqLocus (piIncludeLeft A A_ M) (piIncludeRight A A_ M)
-
-/-- `IsPiTensorEqualizer` unfolds as injectivity of `piUnit` together with the range-equalizer
-identification. -/
-theorem isPiTensorEqualizer_iff :
-    IsPiTensorEqualizer A A_ M ↔
-      Function.Injective (piUnit A A_ M) ∧
-        LinearMap.range (piUnit A A_ M) =
-          LinearMap.eqLocus (piIncludeLeft A A_ M) (piIncludeRight A A_ M) := sorry
 
 end Module

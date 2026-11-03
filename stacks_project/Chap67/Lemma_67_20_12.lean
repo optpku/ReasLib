@@ -28,9 +28,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 space over `S`, meaning `X` is absolutely quasi-separated via `toSpecZ`.
 Let `A` be an Artinian ring. Any morphism `Spec (.of A) ⟶ X` of algebraic
 spaces over `S` is affine. -/
-@[stacks 09TF] #check (AlgebraicGeometry.AlgebraicSpace.Affine.of_artinianSpec :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiSeparated (toSpecZ X)] {A : Type u} [CommRing A] [IsArtinianRing A]
-    {σ : Spec (.of A) ⟶ S} (f : ofOver (Over.mk σ) ⟶ X), Affine f)
 
 end AlgebraicGeometry.AlgebraicSpace

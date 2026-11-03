@@ -28,14 +28,6 @@ namespace CategoryTheory
 
 namespace HasExactColimitsOfShape
 
-/-- Stacks 0A5L: exact countable coproducts give exact coproducts indexed by every
-countable type, independently of the universe of that type. -/
-@[stacks 0A5L]
-instance (priority := 100) of_countableAB4
-    {C : Type u} [Category.{v} C] [HasCountableCoproducts C] [CountableAB4 C]
-    (α : Type uI) [Countable α] :
-    HasExactColimitsOfShape (Discrete α) C := sorry
-
 end HasExactColimitsOfShape
 
 namespace Limits.CountableFromSequential

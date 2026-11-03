@@ -27,11 +27,4 @@ universe u
 
 /- Lemma 106.13.6. Let the algebraic stack `X` be well-nigh affine. The morphism
 `f : X ⟶ M.toGroupoids` of Lemma 106.13.4 is a uniform categorical moduli space. -/
-@[stacks 0DUR] #check
-  (AlgebraicGeometry.AlgebraicStack.IsWellNighAffine.instIsUniformCategoricalModuliSpace :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-      [AlgebraicGeometry.AlgebraicStack.IsWellNighAffine X] {M : AlgebraicSpace S}
-      (f : X ⟶ M.toGroupoids)
-      [AlgebraicGeometry.AlgebraicStack.IsUniformCategoricalModuliSpaceIn
-        AlgebraicSpace.IsAffine f],
-      AlgebraicGeometry.AlgebraicStack.IsUniformCategoricalModuliSpace f)
+

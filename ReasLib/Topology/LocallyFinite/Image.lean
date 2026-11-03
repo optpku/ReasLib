@@ -17,12 +17,4 @@ universe u v w
 
 namespace LocallyFinite
 
-/-- A spectral map into a prespectral space sends a locally finite family of sets to a
-locally finite family of direct images. -/
-theorem image_of_isSpectralMap
-    {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
-    [PrespectralSpace Y] {I : Type w} {f : X → Y} {s : I → Set X}
-    (hf : IsSpectralMap f) (hs : LocallyFinite s) :
-    LocallyFinite (fun i ↦ f '' s i) := sorry
-
 end LocallyFinite

@@ -39,24 +39,4 @@ noncomputable def factorIso (p n : ℤ) :
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (DerivedCategory.homologyFunctorFactorsh C n)
 
-/-- The forward component of `factorIso` is the standard derived-homology comparison evaluated
-after the direct `p`-th graded-piece homotopy functor. -/
-@[stacks 05S3 "finite filtered graded-piece homology comparison", simp]
-theorem factorIso_hom_app
-    (p n : ℤ) (K : HomotopyCategory (FilteredObject.Finite.category C) (ComplexShape.up ℤ)) :
-    (factorIso C p n).hom.app K =
-      (DerivedCategory.homologyFunctorFactorsh C n).hom.app
-        ((Functor.Homotopy.comp
-          (FilteredObject.Finite.AssociatedGraded.functor C) (GradedObject.eval p)).obj K) := sorry
-
-/-- The inverse component of `factorIso` is the inverse standard derived-homology comparison
-evaluated after the direct `p`-th graded-piece homotopy functor. -/
-@[stacks 05S3 "finite filtered graded-piece homology comparison", simp]
-theorem factorIso_inv_app
-    (p n : ℤ) (K : HomotopyCategory (FilteredObject.Finite.category C) (ComplexShape.up ℤ)) :
-    (factorIso C p n).inv.app K =
-      (DerivedCategory.homologyFunctorFactorsh C n).inv.app
-        ((Functor.Homotopy.comp
-          (FilteredObject.Finite.AssociatedGraded.functor C) (GradedObject.eval p)).obj K) := sorry
-
 end CategoryTheory.FilteredObject.FiniteDerived.GradedPiece.Homology

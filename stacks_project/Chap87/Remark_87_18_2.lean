@@ -25,7 +25,4 @@ noncomputable section
 /- Remark 87.18.2: every quasi-compact and quasi-separated formal scheme has a
 fundamental system of ideals of definition. This is the translation of
 Lemma 87.18.1 into the language of EGA formal schemes, using Remark 87.13.4. -/
-@[stacks 0AJF] #check (AlgebraicGeometry.FormalScheme.exists_fundamentalSystem :
-  ∀ (X : AlgebraicGeometry.FormalScheme.{u})
-    [CompactSpace X.carrier] [QuasiSeparatedSpace X.carrier],
-    Nonempty (AlgebraicGeometry.FormalScheme.FundamentalSystem X))
+

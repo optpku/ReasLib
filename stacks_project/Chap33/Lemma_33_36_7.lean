@@ -26,12 +26,5 @@ sectionwise specification, and the characteristic-`p` isomorphism instance are o
 `X` be a scheme over `S`. Then the canonical comparison map
 `Ω[f.toShHom] ⟶ Ω[(Scheme.Hom.relativeFrobenius f).toShHom]` attached to the relative
 Frobenius `X ⟶ X^(p) = pullback f (Scheme.absoluteFrobenius p S)` is an isomorphism. -/
-@[stacks 0CCC]
-#check (AlgebraicGeometry.Scheme.Hom.relativeFrobeniusDifferentialComparison_isIso :
-  ∀ {p : ℕ} [Fact p.Prime] {X S : Scheme.{u}}
-    [Scheme.IsCharP S p] (f : X ⟶ S),
-    IsIso (AlgebraicGeometry.Scheme.Hom.relativeFrobeniusDifferentialComparison (p := p) f))
-#check AlgebraicGeometry.Scheme.Hom.relativeFrobeniusDifferentialComparison
-#check AlgebraicGeometry.Scheme.Hom.relativeFrobeniusDifferentialComparisonSpec
 
 end

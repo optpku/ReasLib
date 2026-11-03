@@ -55,13 +55,6 @@ class HasSheafTransitions (F : SimplicialObject Cat.{v, u})
 
 attribute [instance] HasSheafTransitions.structure_cocontinuous
 
-/-- A diagram of selected-cover sites with property P has the continuity
-facts needed for its sheaf comparisons. -/
-instance (priority := 100) IsFiberwiseSite.hasSheafTransitions
-    (F : SimplicialObject Cat.{v, u}) (J : ∀ n, Precoverage (F.obj n))
-    [IsFiberwiseSite F J] : HasSheafTransitions F J :=
-  sorry
-
 section
 
 variable (F : SimplicialObject Cat.{v, u}) (J : ∀ n, Precoverage (F.obj n))
@@ -72,42 +65,6 @@ variable [∀ n, HasSheafify (J n).toGrothendieck (Type w)]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n)
     (P : (F.obj (op n))ᵒᵖ ⥤ Type w),
     ((F.map φ.op).toFunctor).op.HasPointwiseRightKanExtension P]
-
-/-- The morphism of topoi `f_φ : Sh(F.obj (op n)) ⟶ Sh(F.obj (op m))` attached to a
-simplex operator `φ : m ⟶ n`, presented by the cocontinuous functor
-`u_φ = (F.map φ.op).toFunctor : F.obj (op n) ⥤ F.obj (op m)`. -/
-noncomputable def toposMap {m n : SimplexCategory} (φ : m ⟶ n) :
-    MorphismOfTopoiIn (J (op m)).toGrothendieck (J (op n)).toGrothendieck :=
-  (F.map φ.op).toFunctor.morphismOfTopoiInOfCocontinuous
-    (J (op n)).toGrothendieck (J (op m)).toGrothendieck
-
-/-- Inverse images of `f_φ` compose as `Sh(C_l) ⥤ Sh(C_m) ⥤ Sh(C_n)`,
-canonically isomorphic to the inverse image of `f_{ψ ≫ φ}` by left-adjoint uniqueness
-along cocontinuous pushforward composition. -/
-noncomputable def toposMap_inverseImage_comp {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n) :
-    (toposMap F J ψ).inverseImage ⋙ (toposMap F J φ).inverseImage ≅
-      (toposMap F J (ψ ≫ φ)).inverseImage :=
-  Adjunction.leftAdjointUniq
-    ((Adjunction.comp
-        ((F.map ψ.op).toFunctor.sheafPullbackCocontinuousAdjunction
-          (J (op m)).toGrothendieck (J (op l)).toGrothendieck)
-        ((F.map φ.op).toFunctor.sheafPullbackCocontinuousAdjunction
-          (J (op n)).toGrothendieck (J (op m)).toGrothendieck)).ofNatIsoRight
-      (Functor.sheafPushforwardCocontinuousComp'
-        (J (op n)).toGrothendieck (J (op m)).toGrothendieck (J (op l)).toGrothendieck
-        (F.map φ.op).toFunctor (F.map ψ.op).toFunctor (map_comp_toFunctor F ψ φ)))
-    ((F.map (ψ ≫ φ).op).toFunctor.sheafPullbackCocontinuousAdjunction
-      (J (op n)).toGrothendieck (J (op l)).toGrothendieck)
-
-/-- Direct images of `f_φ` compose as `Sh(C_n) ⥤ Sh(C_m) ⥤ Sh(C_l)`,
-canonically isomorphic to the direct image of `f_{ψ ≫ φ}` by cocontinuous pushforward
-composition. -/
-noncomputable def toposMap_pushforward_comp {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n) :
-    (toposMap F J φ).pushforward ⋙ (toposMap F J ψ).pushforward ≅
-      (toposMap F J (ψ ≫ φ)).pushforward :=
-  Functor.sheafPushforwardCocontinuousComp'
-    (J (op n)).toGrothendieck (J (op m)).toGrothendieck (J (op l)).toGrothendieck
-    (F.map φ.op).toFunctor (F.map ψ.op).toFunctor (map_comp_toFunctor F ψ φ)
 
 end
 

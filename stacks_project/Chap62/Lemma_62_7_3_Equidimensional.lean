@@ -29,13 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.CyclesOnFibers
 
-#check (AlgebraicGeometry.Scheme.Hom.CyclesOnFibers.Equidimensional :
-  ∀ {X S : Scheme.{u}} {f : X ⟶ S} [LocallyOfFiniteType f] {r : ℕ}, CyclesOnFibers f r → Prop)
-
-#check (AlgebraicGeometry.Scheme.Hom.CyclesOnFibers.equidimensional_iff :
-  ∀ {X S : Scheme.{u}} {f : X ⟶ S} [LocallyOfFiniteType f] {r : ℕ} (α : CyclesOnFibers f r),
-    Equidimensional α ↔
-      ∃ W : X.IdealSheafData,
-        support α ⊆ W.support ∧ RelativeDimensionLE (W.subschemeι ≫ f) r)
-
 end AlgebraicGeometry.Scheme.Hom.CyclesOnFibers

@@ -37,12 +37,4 @@ end FieldAlgebraProperty
 
 namespace IsNormalRing
 
-/-- A normal Noetherian local ring with normal formal fibers has normal maximal-ideal
-completion. -/
-@[stacks 0C23 "normality of the completion"]
-theorem adicCompletion_of_formalFibers
-    (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalRing A]
-    (h_formal : FieldAlgebraProperty.normal.HoldsOnFormalFibers A) :
-    IsNormalRing (AdicCompletion (maximalIdeal A) A) := sorry
-
 end IsNormalRing

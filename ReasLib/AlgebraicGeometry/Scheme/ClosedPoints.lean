@@ -15,8 +15,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- Every nonempty quasi-compact scheme has a closed point. -/
-theorem exists_closedPoint_of_compactSpace (X : Scheme.{u}) [CompactSpace X] [Nonempty X] :
-    (closedPoints X).Nonempty := sorry
-
 end AlgebraicGeometry.Scheme

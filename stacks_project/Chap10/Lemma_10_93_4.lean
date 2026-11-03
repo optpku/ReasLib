@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Chap10 Lemma 10 93 4: a universally injective submodule of a flat Mittag-Leffler module is
 projective when it is a direct sum of countably generated submodules. -/
-@[stacks 05A0]
-#check @LinearMap.UniversallyInjective.projective
+

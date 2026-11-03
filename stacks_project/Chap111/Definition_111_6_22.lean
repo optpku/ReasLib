@@ -16,10 +16,6 @@ universe u
 
 /- Definition 111.6.22 (1): a point `x` of a topological space `X` is closed when
 `closure {x} = {x}`. -/
-@[stacks 027H]
-#check (Topology.mem_closedPoints_iff_closure_eq :
-  ∀ {X : Type u} [TopologicalSpace X] (x : X),
-    x ∈ closedPoints X ↔ closure ({x} : Set X) = {x})
 
 /- Definition 111.6.22 (2): for points `x`, `y` of `X`, `x` is a specialization of `y`, or
 `y` is a generalization of `x`, when `x ∈ closure {y}`. In mathlib argument order,

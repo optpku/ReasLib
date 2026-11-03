@@ -25,8 +25,4 @@ universe u
 /- Lemma 101.37.3: A composition of proper morphisms is proper.
 
 Stacks writes the composition as `g ∘ f`; the Lean composite is `f ≫ g`. -/
-@[stacks 0CL7] #check (AlgebraicGeometry.AlgebraicStack.Proper.comp :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [AlgebraicStack.Proper f] [AlgebraicStack.Proper g],
-    AlgebraicStack.Proper (f ≫ g))
+

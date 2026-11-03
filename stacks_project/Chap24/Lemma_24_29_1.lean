@@ -21,9 +21,3 @@ assumptions visible without rebuilding local instances in this chapter file.
 
 open SheafOfModules.RingedSite.DifferentialGradedModule
 
-@[stacks 0FTN] #check @Functor.RightDerived.exists_of_exact
-#check @Functor.RightDerived.hasRightDerivedFunctor
-#check @Functor.RightDerived.functor
-#check @Functor.RightDerived.unit
-#check @Functor.RightDerived.isRightDerived
-#check @Functor.RightDerived.computesAt_of_gradedInjective

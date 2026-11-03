@@ -17,11 +17,3 @@ open CategoryTheory
 derived colimit, both for abelian groups and for modules over a ring `B`. The reusable
 coefficient-general owner is `CategoryTheory.DerivedColimit`. -/
 
-@[stacks 08Q6 "coefficient-general section complex to derived colimit"]
-#check @CategoryTheory.DerivedColimit.sectionComplexToDerivedColimit
-
-@[stacks 08Q6 "abelian section complex to derived colimit"]
-#check @CategoryTheory.DerivedColimit.sectionComplexToLeftDerivedColimit
-
-@[stacks 08Q6 "module section complex to derived colimit"]
-#check @CategoryTheory.DerivedColimit.moduleSectionComplexToLeftDerivedColimit

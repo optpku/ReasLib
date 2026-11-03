@@ -25,13 +25,4 @@ namespace CategoryTheory.CohomologicalDeltaFunctor
 variable {A : Type uA} [Category.{vA} A] [Preadditive A]
 variable {B : Type uB} [Category.{vB} B] [Preadditive B]
 
-/-- The canonical category uses the given degreewise morphisms and their actual composition. -/
-instance category : Category (CohomologicalDeltaFunctor A B) where
-  Hom := Hom
-  id := Hom.id
-  comp := Hom.comp
-  id_comp := Hom.id_comp
-  comp_id := Hom.comp_id
-  assoc := Hom.assoc
-
 end CategoryTheory.CohomologicalDeltaFunctor

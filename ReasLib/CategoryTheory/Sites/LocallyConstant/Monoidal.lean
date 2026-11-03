@@ -44,11 +44,6 @@ variable [Functor.Monoidal (constantSheaf J D)]
 
 namespace IsConstant
 
-/-- Constant sheaves are closed under tensor products whenever the constant-sheaf functor is
-monoidal. -/
-theorem tensor {F G : Sheaf J D} [IsConstant J F] [IsConstant J G] :
-    IsConstant J (F ⊗ G) := sorry
-
 end IsConstant
 
 end Constant
@@ -71,11 +66,6 @@ abbrev locallyConstant (J : GrothendieckTopology C) (D : Type w)
 
 namespace IsLocallyConstant
 
-/-- Locally constant sheaves valued in a monoidal category are closed under tensor products when
-restriction to every slice and the constant-sheaf functors are monoidal. -/
-theorem tensor {F G : Sheaf J D} [IsLocallyConstant F] [IsLocallyConstant G] :
-    IsLocallyConstant (F ⊗ G) := sorry
-
 end IsLocallyConstant
 
 end General
@@ -87,14 +77,6 @@ variable [∀ U : C, HasWeakSheafify (J.over U) D]
 variable [MonoidalCategory (Sheaf J D)]
 
 namespace locallyConstant
-
-/-- Tensor product restricts to the object property of locally constant sheaves. -/
-instance tensorLE [MonoidalCategory D]
-    [∀ U : C, MonoidalCategory (Sheaf (J.over U) D)]
-    [∀ U : C, Functor.Monoidal (J.overPullback D U)]
-    [∀ U : C, Functor.Monoidal (constantSheaf (J.over U) D)] :
-    TensorLE (locallyConstant J D) (locallyConstant J D)
-    (locallyConstant J D) := sorry
 
 end locallyConstant
 
@@ -108,13 +90,6 @@ variable [∀ U : C, HasWeakSheafify (J.over U) (ModuleCat.{w} Λ)]
 variable [((J.W : MorphismProperty (Cᵒᵖ ⥤ ModuleCat.{w} Λ))).IsMonoidal]
 
 namespace IsLocallyConstant
-
-/-- Locally constant sheaves of modules over a commutative ring are closed under
-the canonical sheaf tensor product. -/
-@[stacks 093V]
-theorem tensorModule {F G : Sheaf J (ModuleCat.{w} Λ)}
-    [IsLocallyConstant F] [IsLocallyConstant G] :
-    IsLocallyConstant (F ⊗ G) := sorry
 
 end IsLocallyConstant
 

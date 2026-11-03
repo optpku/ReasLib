@@ -20,18 +20,3 @@ spectrum of `A_w` is a w-local space.
 
 universe u
 
-#check (Algebra.WLocalHull.algebraMap_indZariski :
-  ∀ (A : Type u) [CommRing A],
-    (algebraMap A (Algebra.WLocalHull.wLocalization A)).IndZariski)
-
-#check (Algebra.WLocalHull.instFaithfullyFlat :
-  ∀ (A : Type u) [CommRing A],
-    Module.FaithfullyFlat A (Algebra.WLocalHull.wLocalization A))
-
-#check (Algebra.WLocalHull.algebraMap_faithfullyFlat :
-  ∀ (A : Type u) [CommRing A],
-    (algebraMap A (Algebra.WLocalHull.wLocalization A)).FaithfullyFlat)
-
-#check (Algebra.WLocalHull.instWLocalSpace :
-  ∀ (A : Type u) [CommRing A],
-    WLocalSpace (PrimeSpectrum (Algebra.WLocalHull.wLocalization A)))

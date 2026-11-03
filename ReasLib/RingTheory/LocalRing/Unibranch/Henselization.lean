@@ -30,20 +30,4 @@ namespace IsUnibranch.Henselization
 variable {A : Type u} [CommRing A] [IsLocalRing A]
 variable {Ah : Type v} [CommRing Ah] [Algebra A Ah] [IsHenselizationOf A Ah]
 
-/-- A local ring is unibranch exactly when any Henselization has a unique minimal prime. -/
-@[stacks 0BQ0 "unibranch Henselization criterion"]
-theorem iff_uniqueMinimalPrime :
-    IsUnibranch A ↔ ∃! p : Ideal Ah, p ∈ minimalPrimes Ah := sorry
-
-/-- A Henselization of a unibranch local ring has a unique minimal prime. -/
-@[stacks 0BQ0 "unique minimal prime of a Henselization"]
-theorem uniqueMinimalPrime [IsUnibranch A] :
-    ∃! p : Ideal Ah, p ∈ minimalPrimes Ah := sorry
-
-/-- A local ring is unibranch if one of its Henselizations has a unique minimal prime. -/
-@[stacks 0BQ0 "unibranchness from a Henselization"]
-theorem of_uniqueMinimalPrime
-    (h : ∃! p : Ideal Ah, p ∈ minimalPrimes Ah) :
-    IsUnibranch A := sorry
-
 end IsUnibranch.Henselization

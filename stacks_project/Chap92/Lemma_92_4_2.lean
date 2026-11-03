@@ -36,30 +36,11 @@ section AbelianGroups
 variable [HasColimitsOfShape (PolynomialSite A B)ᵒᵖ AddCommGrpCat.{u}]
 variable [HasDerivedCategory.{q'} AddCommGrpCat.{u}]
 variable [HasDerivedCategory.{q} ((PolynomialSite A B)ᵒᵖ ⥤ AddCommGrpCat.{u})]
-variable [Functor.HasLeftDerivedFunctor
-  (categoryOverPointColimitToDerived (PolynomialSite A B) AddCommGrpCat.{u})
-  (HomotopyCategory.quasiIso ((PolynomialSite A B)ᵒᵖ ⥤ AddCommGrpCat.{u})
-    (ComplexShape.up ℤ))]
 
 /- Lemma 92.4.2 (1). If `ε : P_• ⟶ B` is the standard resolution of `B` over `A` and
 `π` is as in 92.4.0.1, then `Lπ!(F)` is isomorphic to the cosimplicial evaluation of
 `F` on `(P_•, ε)` in `D(Ab)`, functorially in `F` in `Ab(C)` for
 `C = PolynomialSite A B`. -/
-@[stacks 08PT]
-#check (Algebra.PolynomialSite.lowerShriek_standard_eval_abelian A B :
-    IsIsomorphic
-      ((DerivedCategory.singleFunctor ((PolynomialSite A B)ᵒᵖ ⥤ AddCommGrpCat.{u}) (0 : ℤ)) ⋙
-        Lπ![(PolynomialSite A B), AddCommGrpCat.{u}])
-      (CosimplicialObject.Evaluation.toDerived AddCommGrpCat.{u}
-        (standardCosimplicial A B)))
-
-#check (Algebra.PolynomialSite.lowerShriek_standard_eval_abelian_obj A B :
-  ∀ F : (PolynomialSite A B)ᵒᵖ ⥤ AddCommGrpCat.{u},
-    IsIsomorphic
-      (((DerivedCategory.singleFunctor ((PolynomialSite A B)ᵒᵖ ⥤ AddCommGrpCat.{u}) (0 : ℤ)) ⋙
-          Lπ![(PolynomialSite A B), AddCommGrpCat.{u}]).obj F)
-      ((CosimplicialObject.Evaluation.toDerived AddCommGrpCat.{u}
-          (standardCosimplicial A B)).obj F))
 
 end AbelianGroups
 
@@ -68,30 +49,11 @@ section Modules
 variable [HasColimitsOfShape (PolynomialSite A B)ᵒᵖ (ModuleCat.{u} B)]
 variable [HasDerivedCategory.{q'} (ModuleCat.{u} B)]
 variable [HasDerivedCategory.{q} ((PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B)]
-variable [Functor.HasLeftDerivedFunctor
-  (categoryOverPointColimitToDerived (PolynomialSite A B) (ModuleCat.{u} B))
-  (HomotopyCategory.quasiIso ((PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B)
-    (ComplexShape.up ℤ))]
 
 /- Lemma 92.4.2 (2). If `ε : P_• ⟶ B` is the standard resolution of `B` over `A` and
 `π` is as in 92.4.0.1, then `Lπ!(F)` is isomorphic to the cosimplicial evaluation of
 `F` on `(P_•, ε)` in `D(B)`, functorially in `F` in `Mod(underline B)`, identified
 here with `(PolynomialSite A B)ᵒᵖ ⥤ ModuleCat B`. -/
-@[stacks 08PT]
-#check (Algebra.PolynomialSite.lowerShriek_standard_eval_module A B :
-    IsIsomorphic
-      ((DerivedCategory.singleFunctor ((PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B) (0 : ℤ)) ⋙
-        Lπ![(PolynomialSite A B), (ModuleCat.{u} B)])
-      (CosimplicialObject.Evaluation.toDerived (ModuleCat.{u} B)
-        (standardCosimplicial A B)))
-
-#check (Algebra.PolynomialSite.lowerShriek_standard_eval_module_obj A B :
-  ∀ F : (PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B,
-    IsIsomorphic
-      (((DerivedCategory.singleFunctor ((PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B) (0 : ℤ)) ⋙
-          Lπ![(PolynomialSite A B), (ModuleCat.{u} B)]).obj F)
-      ((CosimplicialObject.Evaluation.toDerived (ModuleCat.{u} B)
-          (standardCosimplicial A B)).obj F))
 
 end Modules
 

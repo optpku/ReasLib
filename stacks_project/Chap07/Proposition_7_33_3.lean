@@ -22,4 +22,4 @@ by this Chapter 7 presentation file.
 /- Proposition 7.33.3 (00YC): a set-valued functor on a site with finite limits is the
 fiber of a site point exactly when it preserves finite limits and lifts elements through every
 covering sieve. -/
-@[stacks 00YC] #check @CategoryTheory.GrothendieckTopology.Point.Fiber.exists_iff
+

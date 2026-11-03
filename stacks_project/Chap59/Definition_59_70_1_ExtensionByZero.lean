@@ -21,20 +21,4 @@ namespace AlgebraicGeometry.Scheme
 
 variable {U X : Scheme.{u}}
 
-#check (etaleRestrictionSheaf)
-#check (etaleRestrictionSheaf_def)
-#check (etaleRestrictionSheaf_isRightAdjoint)
-#check (etaleExtensionByZero)
-#check (etaleExtensionByZero_def)
-#check (etaleExtensionByZero_adjunction)
-#check (sheafExtensionByZero)
-#check (sheafExtensionByZero_def)
-#check (sheafExtensionByZero_adjunction)
-#check (abelianExtensionByZero)
-#check (abelianExtensionByZero_def)
-#check (abelianExtensionByZero_adjunction)
-#check (moduleExtensionByZero)
-#check (moduleExtensionByZero_def)
-#check (moduleExtensionByZero_adjunction)
-
 end AlgebraicGeometry.Scheme

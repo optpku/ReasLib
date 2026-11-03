@@ -40,18 +40,4 @@ def alternatingRank (K : CochainComplex (ModuleCat.{v} A) ℤ) (i b : ℤ) : ℤ
   ((Int.range i (b + 1)).map fun j ↦
     (-1 : ℤ) ^ Int.toNat (j - i) * (Module.finrank A (K.X j) : ℤ)).sum
 
-/-- A strict isomorphism of termwise finite-free complexes preserves every truncated alternating
-rank. -/
-theorem alternatingRank_eq_of_iso
-    {K L : CochainComplex (ModuleCat.{v} A) ℤ}
-    [K.IsTermwiseFiniteFree] [L.IsTermwiseFiniteFree]
-    (e : K ≅ L) (i b : ℤ) :
-    alternatingRank K i b = alternatingRank L i b := sorry
-
-/-- Alternating rank is additive under biproducts of termwise finite-free complexes. -/
-theorem alternatingRank_biprod
-    (K L : CochainComplex (ModuleCat.{v} A) ℤ)
-    [K.IsTermwiseFiniteFree] [L.IsTermwiseFiniteFree] (i b : ℤ) :
-    alternatingRank (K ⊞ L) i b = alternatingRank K i b + alternatingRank L i b := sorry
-
 end CochainComplex.BerthelotOgus.Int.DeterminantalIdeal

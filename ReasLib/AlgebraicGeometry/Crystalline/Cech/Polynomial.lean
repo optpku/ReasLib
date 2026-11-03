@@ -100,59 +100,9 @@ public theorem CechCrisCover.simplexPolynomialMap_zero
     c.simplexPolynomialMap 0 m f σ = c.simplexPolynomialSlot m σ (f 0) :=
   rfl
 
-
-/-- Canonical algebra map `P_{idx_0…idx_n} → Γ(X, U_{idx_0…idx_n})` induced by the
-presentations and open restrictions. -/
-noncomputable def CechCrisCover.simplexSurjection
-    (c : CechCrisCover x₀) :
-    (n : ℕ) → (σ : Fin (n + 1) → c.Λ) →
-      c.simplexPolynomial n σ →ₐ[A] c.simplexRing n σ
-  | 0, σ =>
-      { toRingHom :=
-          (restriction (le_of_eq (c.simplexOpen_zero σ))).comp (c.π (σ 0))
-        commutes' := sorry }
-  | n + 1, σ =>
-      let previous := CechCrisCover.simplexPolynomialStage c n (fun i => σ i.succ)
-      Algebra.TensorProduct.productMap
-        { toRingHom :=
-            (restriction (c.simplexOpen_le_member (n + 1) σ 0)).comp (c.π (σ 0))
-          commutes' := sorry }
-        { toRingHom :=
-            (restriction (c.simplexOpen_succ_le n σ)).comp
-              (CechCrisCover.simplexSurjection c n (fun i => σ i.succ)).toRingHom
-          commutes' := sorry }
-
-/-- Kernel `J_{idx_0…idx_n}` of the canonical surjection from the tensor polynomial algebra. -/
-noncomputable def CechCrisCover.simplexKernel (n : ℕ) (σ : Fin (n + 1) → c.Λ) :
-    Ideal (c.simplexPolynomial n σ) :=
-  RingHom.ker (c.simplexSurjection n σ).toRingHom
-
 /-- The simplex polynomial algebra in degree `0` is `P_{σ 0}`. -/
 theorem CechCrisCover.simplexPolynomial_zero (σ : Fin 1 → c.Λ) :
     c.simplexPolynomial 0 σ = c.polynomial (σ 0) :=
   rfl
-
-/-- The canonical map in degree `0` is the chosen presentation, restricted to the
-simplex open. -/
-theorem CechCrisCover.simplexSurjection_zero (σ : Fin 1 → c.Λ) :
-    (c.simplexSurjection 0 σ).toRingHom =
-      (restriction (le_of_eq (c.simplexOpen_zero σ))).comp (c.π (σ 0)) :=
-  rfl
-
-/-- Each tensor presentation is surjective onto the simplex coordinate ring. -/
-theorem CechCrisCover.simplexPolynomial_surjective (n : ℕ) (σ : Fin (n + 1) → c.Λ) :
-    Function.Surjective (c.simplexSurjection n σ) :=
-  sorry
-
-/-- The kernel unfolds as the kernel of the tensor presentation. -/
-theorem CechCrisCover.simplexKernel_eq (n : ℕ) (σ : Fin (n + 1) → c.Λ) :
-    c.simplexKernel n σ = RingHom.ker (c.simplexSurjection n σ).toRingHom :=
-  rfl
-
-/-- Image of `I` in a simplex polynomial algebra is contained in the kernel. -/
-theorem CechCrisCover.simplexIdeal_le_kernel (hI : Affine.idealCompatible IA I) (n : ℕ) (σ : Fin (n + 1) → c.Λ) :
-    Ideal.map (algebraMap A (c.simplexPolynomial n σ)) IA ≤ c.simplexKernel n σ :=
-  sorry
-
 
 end

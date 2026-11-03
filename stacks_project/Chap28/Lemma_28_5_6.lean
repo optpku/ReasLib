@@ -27,8 +27,6 @@ Noetherian. Formally, a locally closed subscheme is represented by an immersion 
 Lemma 28.5.6 (2): any locally closed subscheme of a Noetherian scheme is Noetherian. Formally, a
 locally closed subscheme is represented by an immersion `f : X ⟶ Y`.
 -/
-@[stacks 02IK] #check (AlgebraicGeometry.IsNoetherian.of_isImmersion :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsImmersion f] [IsNoetherian Y], IsNoetherian X)
 
 -- The compactness input used in the Noetherian transfer is reusable on its own.
 #check (AlgebraicGeometry.quasiCompact_of_isImmersion_of_isLocallyNoetherian :

@@ -16,10 +16,6 @@ Mittag–Leffler owner.  The cohomology functors and module-valued tower are imp
 ReasLib; no dependency on the preceding chapter facade is needed. -/
 
 #check @CategoryTheory.siteModuleCohomologyFunctor
-#check @CategoryTheory.siteModuleCohomologyModuleFunctor
-#check @CategoryTheory.siteModuleCohomologyModuleTower
-#check @CategoryTheory.siteModuleCohomologyTransitionMapLinear
+
 #check @CategoryTheory.SequentialInverseSystem.PrincipalTorsion.IsPresented
 
-@[stacks 0BLC "Mittag-Leffler tail from stage-one finiteness"]
-#check @CategoryTheory.SequentialInverseSystem.PrincipalTorsion.Cohomology.isMittagLeffler_of_stageOneFinite

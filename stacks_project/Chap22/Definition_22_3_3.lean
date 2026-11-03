@@ -25,7 +25,4 @@ Koszul-sign API for the chain and cochain models of a differential graded algebr
 #check @CochainDGAlgebra.IsStrictlyCommutative
 
 /- Both models expose homogeneous computation lemmas for the Koszul sign and odd squares. -/
-#check @ChainDGAlgebra.mul_comm_apply
-#check @ChainDGAlgebra.mul_self_eq_zero_of_odd
-#check @CochainDGAlgebra.mul_comm_apply
-#check @CochainDGAlgebra.mul_self_eq_zero_of_odd
+

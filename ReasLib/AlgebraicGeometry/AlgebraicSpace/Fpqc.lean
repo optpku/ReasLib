@@ -22,11 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The functor of points of an algebraic space over `S` is a sheaf for the fpqc topology
-on the big site of schemes over `S`. -/
-@[stacks 0APL]
-theorem isSheaf_fpqc {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.over S) X.functorOfPoints :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

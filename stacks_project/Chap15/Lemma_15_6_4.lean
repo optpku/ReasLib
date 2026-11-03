@@ -31,10 +31,7 @@ variable (S : SurjectiveRingPullbackSituation B A A')
 
 /- Lemma 15.6.4 (1): the canonical module base-change functor has the fibre-product right
 adjoint. -/
-@[stacks 07RU "(1), fibre-product module adjunction"]
-#check (ModuleCat.Pullback.adjunction S.bprimeToB S.bprimeToAprime S.comm)
 
 /- Lemma 15.6.4 (2): for a surjective ring-pullback square, the counit of the fibre-product
 module adjunction is an isomorphism. -/
-@[stacks 07RU "(2), the adjunction counit is an isomorphism"]
-#check (ModuleCat.Pullback.counit_isIso S)
+

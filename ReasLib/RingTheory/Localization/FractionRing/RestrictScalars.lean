@@ -25,14 +25,4 @@ namespace IsFractionRing
 
 universe u v w
 
-/-- Restricting scalars of a subalgebra preserves its fraction-ring structure
-in the fixed ambient semifield. -/
-@[stacks 07ND "fraction rings under scalar restriction"]
-theorem restrictScalars
-    {k : Type u} {B : Type v} {K : Type w}
-    [CommSemiring k] [CommSemiring B] [Semifield K]
-    [Algebra k B] [Algebra B K] [Algebra k K] [IsScalarTower k B K]
-    (C : Subalgebra B K) [IsFractionRing C K] :
-    IsFractionRing (C.restrictScalars k) K := sorry
-
 end IsFractionRing

@@ -20,11 +20,4 @@ variable [IsLocalRing A] [IsLocalRing B]
 variable [IsNoetherianRing A] [IsNoetherianRing B]
 variable [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Flat A B]
 
-/-- For a flat local homomorphism of Noetherian local rings, the target is
-Gorenstein exactly when the source and canonical closed fiber are Gorenstein. -/
-theorem target_iff_source_and_closedFiber :
-    IsGorensteinLocalRing B ↔
-      IsGorensteinLocalRing A ∧
-        IsGorensteinLocalRing ((IsLocalRing.maximalIdeal A).Fiber B) := sorry
-
 end IsGorensteinLocalRing

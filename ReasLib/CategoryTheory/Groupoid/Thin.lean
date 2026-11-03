@@ -42,11 +42,6 @@ hide these two standard typeclass assumptions and reduce reuse, so the canonical
 used directly.
 -/
 
-/-- For a groupoid, thinness is equivalent to every object
-having a subsingleton automorphism type. -/
-@[stacks 02XZ "groupoids with only identity automorphisms"]
-theorem isThin_iff_subsingleton_aut [IsGroupoid C] :
-    Quiver.IsThin C ↔ ∀ X : C, Subsingleton (Aut X) := sorry
 /- Proof strategy: install `Groupoid.ofIsGroupoid`, apply `Groupoid.isThin_iff`, and transport
 `Subsingleton` between `X ⟶ X` and `Aut X` along `Groupoid.isoEquivHom X X`. -/
 

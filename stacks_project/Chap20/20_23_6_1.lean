@@ -135,27 +135,4 @@ def cechFirstHomotopyToFun (𝒰 : ι → Opens X)
       (((-1 : ℤ) ^ (a : ℕ)) * Equiv.Perm.sign (cechFirstHomotopyPerm I a)) •
         cechFirstHomotopyRestriction 𝒰 F I a (s (cechFirstHomotopyTuple I a))
 
-/-- The first Čech homotopy is additive on cochains. -/
-theorem cechFirstHomotopyToFun_map_add (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ)
-    (s t : cechTerm 𝒰 F (p + 1)) :
-    cechFirstHomotopyToFun 𝒰 F p (s + t) =
-      cechFirstHomotopyToFun 𝒰 F p s + cechFirstHomotopyToFun 𝒰 F p t := by
-  sorry
-
-/-- The degree-`p` component of the first Čech homotopy as a morphism of Čech terms. -/
-def cechFirstHomotopyComponent (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) :
-    cechTerm 𝒰 F (p + 1) ⟶ cechTerm 𝒰 F p :=
-  AddCommGrpCat.ofHom
-    (AddMonoidHom.mk'
-      (cechFirstHomotopyToFun 𝒰 F p)
-      (cechFirstHomotopyToFun_map_add 𝒰 F p))
-
-@[simp] theorem cechFirstHomotopyComponent_apply (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ)
-    (s : cechTerm 𝒰 F (p + 1)) (I : Fin (p + 1) → ι) :
-    cechFirstHomotopyComponent 𝒰 F p s I =
-      cechFirstHomotopyToFun 𝒰 F p s I := rfl
-
 end

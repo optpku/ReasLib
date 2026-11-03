@@ -18,5 +18,4 @@ the reusable owner is `Ideal.IsQuasiRegularIdeal.cotangent_finiteProjective`.
 @[expose] public section
 
 /- Lemma 15.32.3, tag 08RK: the cotangent module of a quasi-regular ideal is finite projective. -/
-@[stacks 08RK "quasi-regular ideal cotangent module"]
-#check @Ideal.IsQuasiRegularIdeal.cotangent_finiteProjective
+

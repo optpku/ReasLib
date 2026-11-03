@@ -44,16 +44,4 @@ def pullbackSectionMk {A B E : Sheaf J CommRingCat.{w}} (f : A ⟶ E) (g : B ⟶
         (CommRingCat.pullbackConeIsLimit (f.hom.app U) (g.hom.app U))).inv.hom
       ⟨(a, b), h⟩)
 
-/-- The first projection of a paired section is its first coordinate. -/
-theorem pullbackSectionMk_fst {A B E : Sheaf J CommRingCat.{w}}
-    (f : A ⟶ E) (g : B ⟶ E) (U : Cᵒᵖ)
-    (a : A.obj.obj U) (b : B.obj.obj U) (h : f.hom.app U a = g.hom.app U b) :
-    (Limits.pullback.fst f g).hom.app U (pullbackSectionMk f g U a b h) = a := sorry
-
-/-- The second projection of a paired section is its second coordinate. -/
-theorem pullbackSectionMk_snd {A B E : Sheaf J CommRingCat.{w}}
-    (f : A ⟶ E) (g : B ⟶ E) (U : Cᵒᵖ)
-    (a : A.obj.obj U) (b : B.obj.obj U) (h : f.hom.app U a = g.hom.app U b) :
-    (Limits.pullback.snd f g).hom.app U (pullbackSectionMk f g U a b h) = b := sorry
-
 end CategoryTheory.Sheaf.CommRing

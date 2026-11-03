@@ -29,7 +29,4 @@ variable {X : TopCat.{w}} [T0Space X] [QuasiSober X] [PrespectralSpace X]
 variable [QuasiSeparatedSpace X] {W : Set X} {S : Set (CompactOpens X)}
 variable (h : IsCompactOpenDirectedIntersection W S) (F : X.Sheaf C)
 
-#check (TopCat.Sheaf.CompactOpen.Intersection.comparison_isIso h F :
-  IsIso (TopCat.Sheaf.CompactOpen.Intersection.comparison h F))
-
 end TopCat.Sheaf.CompactOpen.Intersection

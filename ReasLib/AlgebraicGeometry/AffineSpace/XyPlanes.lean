@@ -45,9 +45,4 @@ def pointIdeal015 : Ideal CoordinateRing :=
 def pointIdeal107 : Ideal CoordinateRing :=
   Ideal.span {coordX - 1, coordY, coordZ - 7}
 
-/-- No prime ideal of `ℂ[x, y, z] ⧸ (x * y)` is contained in both the ideal
-`(x, y - 1, z - 5)` and the ideal `(x - 1, y, z - 7)`. -/
-theorem not_exists_prime_le_pointIdeals :
-    ¬ ∃ p : Ideal CoordinateRing, p.IsPrime ∧ p ≤ pointIdeal015 ∧ p ≤ pointIdeal107 := sorry
-
 end MvPolynomial.XyPlanes

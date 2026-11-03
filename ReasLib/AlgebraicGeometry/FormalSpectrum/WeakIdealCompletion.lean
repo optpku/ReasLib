@@ -33,20 +33,4 @@ variable {S : Scheme.{u}} {B : Type u} [CommRing B] [TopologicalSpace B]
   [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)]
   (A : Type u) [CommRing A] [Algebra B A]
 
-/-- The formal-spectrum morphism induced by the canonical weak-ideal completion
-map is representable by algebraic spaces. -/
-theorem representableByAlgebraicSpaces_spfMap_weakIdealCompletion :
-    AlgebraicSpace.representableByAlgebraicSpaces
-      ((sheafToPresheaf (Scheme.fppfTopology.over S) (Type u)).map
-        (spfMap_weakIdealCompletion hB A)) :=
-  sorry
-
-/-- The formal-spectrum morphism induced by the canonical weak-ideal completion
-map is representable by schemes. -/
-theorem relativelyRepresentable_spfMap_weakIdealCompletion :
-    yoneda.relativelyRepresentable
-      ((sheafToPresheaf (Scheme.fppfTopology.over S) (Type u)).map
-        (spfMap_weakIdealCompletion hB A)) :=
-  sorry
-
 end AlgebraicGeometry.AffineFormalAlgebraicSpace

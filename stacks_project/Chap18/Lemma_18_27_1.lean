@@ -24,14 +24,10 @@ open CategoryTheory
 
 /- Lemma 18.27.1 (03EM): a module presheaf source is sheafified before applying the
 canonical internal-Hom functor. -/
-@[stacks 03EM "presheaf source"]
-#check @SheafOfModules.RingedSite.InternalHom.fromPresheaf
 
 /- For a source which already is a module sheaf, this construction canonically agrees with
 `ihom`. -/
-@[stacks 03EM "sheaf source"]
-#check @SheafOfModules.RingedSite.InternalHom.fromPresheafValIso
 
 /- The objectwise scalar-action infrastructure used by the traditional slice-Hom description
 is independently reusable. -/
-#check @PresheafOfModules.SectionAction.action
+

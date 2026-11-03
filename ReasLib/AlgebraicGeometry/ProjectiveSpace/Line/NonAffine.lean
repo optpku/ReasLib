@@ -15,8 +15,4 @@ universe u
 
 namespace AlgebraicGeometry.ProjectiveLine
 
-/-- The structure morphism of the projective line over a field is not affine. -/
-theorem not_isAffineHom_toSpec (k : Type u) [Field k] :
-    ¬ IsAffineHom (ProjectiveLine.toSpec k) := sorry
-
 end AlgebraicGeometry.ProjectiveLine

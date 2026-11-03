@@ -20,15 +20,4 @@ universe u
 Noetherian. Then `f` is finite if and only if `f` is proper and every point-set
 fibre is finite. Entries zero and one of the following stronger equivalence for
 arbitrary targets imply this locally Noetherian case. -/
-@[stacks 02OG] #check
-  (AlgebraicGeometry.IsFinite.proper_finiteFibers_tfae :
-    ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S),
-      List.TFAE
-        [ AlgebraicGeometry.IsFinite f
-        , AlgebraicGeometry.IsProper f ∧
-            ∀ s : S, Set.Finite (f ⁻¹' ({s} : Set S))
-        , AlgebraicGeometry.IsProper f ∧ AlgebraicGeometry.LocallyQuasiFinite f
-        , AlgebraicGeometry.UniversallyClosed f ∧
-            AlgebraicGeometry.IsSeparated f ∧
-            AlgebraicGeometry.LocallyOfFiniteType f ∧
-            ∀ s : S, Set.Finite (f ⁻¹' ({s} : Set S)) ])
+

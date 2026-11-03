@@ -35,7 +35,7 @@ variable {D : Type u} [Category.{v} D] (K : Precoverage D)
 variable (u0 : D ⥤ C.obj ⦋0⦌)
 variable [HasWeakSheafify K.toGrothendieck (Type w)]
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
-variable [HasWeakSheafify (topology C J) (Type w)]
+
 variable [∀ P : Dᵒᵖ ⥤ Type w, u0.op.HasLeftKanExtension P]
 variable [∀ (n : SimplexCategory) (P : Dᵒᵖ ⥤ Type w),
     (IsAugmentation.stageFunctor C u0 n).op.HasLeftKanExtension P]
@@ -48,44 +48,16 @@ include h_morphism
 include h_aug
 
 /- Lemma 85.4.2: case A, stageTopos. -/
-@[stacks 0D70] #check (CategoryTheory.SimplicialSites.IsAugmentation.stageTopos C J K u0 :
-    ∀ (n : SimplexCategory),
-    MorphismOfTopoiIn K.toGrothendieck (J n).toGrothendieck)
-
-#check (CategoryTheory.SimplicialSites.IsAugmentation.stageTopos_inverseImage C J K u0 :
-    ∀ (n : SimplexCategory),
-    (IsAugmentation.stageTopos C J K u0 n)⁻¹ =
-      (IsAugmentation.stageFunctor C u0 n).sheafPullback (Type w)
-        K.toGrothendieck (J n).toGrothendieck)
 
 /- Lemma 85.4.2: case A, totalTopos. -/
-@[stacks 0D70] #check (CategoryTheory.SimplicialSites.IsAugmentation.totalTopos C J K u0 :
-    MorphismOfTopoiIn K.toGrothendieck (topology C J))
-
-#check (CategoryTheory.SimplicialSites.IsAugmentation.totalTopos_inverseImage C J K u0 :
-    (IsAugmentation.totalTopos C J K u0)⁻¹ = IsAugmentation.inverseImage C J K u0)
 
 /- Lemma 85.4.2: case A, stageTopos_comp. -/
-@[stacks 0D70] #check (CategoryTheory.SimplicialSites.IsAugmentation.stageTopos_comp C J K u0 :
-    ∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (IsAugmentation.stageTopos C J K u0 m)⁻¹ ⋙ (IsAugmentation.faceTopos C J φ)⁻¹ ≅
-      (IsAugmentation.stageTopos C J K u0 n)⁻¹)
 
 /- Lemma 85.4.2: case A, pushforwardFork_isLimit. -/
-@[stacks 0D70] #check (CategoryTheory.SimplicialSites.IsAugmentation.pushforwardFork_isLimit C J K u0 :
-    ∀ (F : Sheaf (topology C J) (Type w)),
-    IsLimit (IsAugmentation.pushforwardFork C J K u0 F))
 
-variable [∀ n, (ofStage C n).IsCocontinuous (J n).toGrothendieck (topology C J)]
 variable [∀ n, HasSheafify (J n).toGrothendieck (Type w)]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w,
-    (ofStage C n).op.HasPointwiseRightKanExtension P]
 
 /- Lemma 85.4.2: case A, totalTopos_comp_ofStage. -/
-@[stacks 0D70] #check (CategoryTheory.SimplicialSites.IsAugmentation.totalTopos_comp_ofStage C J K u0 :
-    ∀ (n : SimplexCategory),
-    (IsAugmentation.totalTopos C J K u0)⁻¹ ⋙ (ofStageMorphism C J n)⁻¹ ≅
-      (IsAugmentation.stageTopos C J K u0 n)⁻¹)
 
 end CategoryTheory.SimplicialSites
 
@@ -111,42 +83,17 @@ include h_fiberwise
 include h_augB
 
 /- Lemma 85.4.2: case B, stageTopos. -/
-@[stacks 0D70] #check (CategoryTheory.Grothendieck.IsAugmentation.stageTopos F J K u0 :
-    ∀ (n : SimplexCategory),
-    MorphismOfTopoiIn K.toGrothendieck (J (op n)).toGrothendieck)
-
-#check (CategoryTheory.Grothendieck.IsAugmentation.stageTopos_inverseImage F J K u0 :
-    ∀ (n : SimplexCategory),
-    (IsAugmentation.stageTopos F J K u0 n)⁻¹ =
-      (IsAugmentation.stageFunctor F u0 n).sheafPullbackCocontinuous (Type w)
-        (J (op n)).toGrothendieck K.toGrothendieck)
 
 /- Lemma 85.4.2: case B, totalTopos. -/
-@[stacks 0D70] #check (CategoryTheory.Grothendieck.IsAugmentation.totalTopos F J K u0 :
-    MorphismOfTopoiIn K.toGrothendieck (topology F J))
-
-#check (CategoryTheory.Grothendieck.IsAugmentation.totalTopos_inverseImage F J K u0 :
-    (IsAugmentation.totalTopos F J K u0)⁻¹ = IsAugmentation.inverseImage F J K u0)
 
 /- Lemma 85.4.2: case B, stageTopos_comp. -/
-@[stacks 0D70] #check (CategoryTheory.Grothendieck.IsAugmentation.stageTopos_comp F J K u0 :
-    ∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (IsAugmentation.stageTopos F J K u0 m)⁻¹ ⋙ (IsAugmentation.faceTopos F J φ)⁻¹ ≅
-      (IsAugmentation.stageTopos F J K u0 n)⁻¹)
 
 /- Lemma 85.4.2: case B, pushforwardFork_isLimit. -/
-@[stacks 0D70] #check (CategoryTheory.Grothendieck.IsAugmentation.pushforwardFork_isLimit F J K u0 :
-    ∀ (G : Sheaf (topology F J) (Type w)),
-    IsLimit (IsAugmentation.pushforwardFork F J K u0 G))
 
 variable [∀ n, (ι F (op n)).IsCocontinuous (J (op n)).toGrothendieck (topology F J)]
 variable [∀ n, ∀ P : (F.obj (op n))ᵒᵖ ⥤ Type w,
     (ι F (op n)).op.HasPointwiseRightKanExtension P]
 
 /- Lemma 85.4.2: case B, totalTopos_comp_fiberMorphism. -/
-@[stacks 0D70] #check (CategoryTheory.Grothendieck.IsAugmentation.totalTopos_comp_fiberMorphism F J K u0 :
-    ∀ (n : SimplexCategory),
-    (IsAugmentation.totalTopos F J K u0)⁻¹ ⋙ (fiberMorphism F J n)⁻¹ ≅
-      (IsAugmentation.stageTopos F J K u0 n)⁻¹)
 
 end CategoryTheory.Grothendieck

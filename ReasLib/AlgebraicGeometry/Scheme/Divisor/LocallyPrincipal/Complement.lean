@@ -25,9 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.IsLocallyPrincipalClosedSubscheme
 
-/-- The inclusion of the open complement of a locally principal closed subscheme is affine. -/
-instance isAffineHom_closedImmersionComplement {S Z : Scheme.{u}} (i : Z ⟶ S)
-    [IsLocallyPrincipalClosedSubscheme i] :
-    IsAffineHom (closedImmersionComplement i).ι := sorry
-
 end AlgebraicGeometry.IsLocallyPrincipalClosedSubscheme

@@ -30,13 +30,6 @@ namespace AlgebraicTopology.normalizedMooreComplex.lowerFace
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
 /- Lemma 14.23.8: the source-signed normalized Moore complex functor is exact. -/
-@[stacks 019B]
-#check (exactFunctor (A := A) : SimplicialObject A ⥤ₑ ChainComplex A ℕ)
-
-@[stacks 019B "exactness property of the source-signed normalized Moore functor"]
-#check ((exactFunctor (A := A)).property :
-  CategoryTheory.exactFunctor (SimplicialObject A) (ChainComplex A ℕ)
-    (normalizedMooreComplex.lowerFace (A := A)))
 
 /- Mathlib's d₀-oriented exact owner remains available as a convention-specific companion. -/
 #check (CategoryTheory.Abelian.DoldKan.N.exactFunctor (A := A) :

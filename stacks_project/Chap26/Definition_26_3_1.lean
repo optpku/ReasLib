@@ -17,4 +17,4 @@ open AlgebraicGeometry
 canonical predicate, characterized by an open embedding and stalkwise
 isomorphisms. -/
 @[stacks 01HE] #check LocallyRingedSpace.IsOpenImmersion
-#check LocallyRingedSpace.IsOpenImmersion.iff_isIso_stalkMap
+

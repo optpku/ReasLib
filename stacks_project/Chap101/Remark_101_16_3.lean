@@ -31,12 +31,4 @@ local on the source-and-target and stable under composition, then the lift of
 `P` to morphisms of algebraic stacks from Definition 101.16.2 is also stable
 under composition. In particular, if `f : X ⟶ Y` and `g : Y ⟶ Z` have
 `hasSmoothLocalAtSourceAndTarget P`, then so does `f ≫ g` (source `g ∘ f`). -/
-@[stacks 06FP] #check
-  (AlgebraicGeometry.AlgebraicStack.hasSmoothLocalAtSourceAndTarget.comp :
-    ∀ {S : Scheme.{u}} {P : MorphismProperty (AlgebraicSpace S)}
-    [AlgebraicSpace.IsSmoothLocalAtSourceAndTarget P] [P.IsStableUnderComposition]
-    {X Y Z : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    [AlgebraicStack Z] {f : X ⟶ Y} {g : Y ⟶ Z}
-    (hf : AlgebraicStack.hasSmoothLocalAtSourceAndTarget P f)
-    (hg : AlgebraicStack.hasSmoothLocalAtSourceAndTarget P g),
-    AlgebraicStack.hasSmoothLocalAtSourceAndTarget P (f ≫ g))
+

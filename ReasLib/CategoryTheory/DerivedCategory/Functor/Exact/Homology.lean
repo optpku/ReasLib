@@ -100,46 +100,7 @@ noncomputable abbrev homologyIso (K : DerivedCategory A) (q : ℤ) :
       F.obj ((DerivedCategory.homologyFunctor A q).obj K) :=
   (homologyFunctorIso F q).app K
 
-/-- The forward exact-functor homology comparisons are natural in the
-derived object. -/
-@[reassoc]
-theorem homologyIso_hom_naturality
-    {K L : DerivedCategory A} (f : K ⟶ L) (q : ℤ) :
-    (F.mapDerivedCategory ⋙ DerivedCategory.homologyFunctor B q).map f ≫
-        (homologyIso F L q).hom =
-      (homologyIso F K q).hom ≫
-        (DerivedCategory.homologyFunctor A q ⋙ F).map f := sorry
-
-/-- The inverse exact-functor homology comparisons are natural in the derived object. -/
-@[reassoc]
-theorem homologyIso_inv_naturality {K L : DerivedCategory A} (f : K ⟶ L) (q : ℤ) :
-    (DerivedCategory.homologyFunctor A q ⋙ F).map f ≫
-        (homologyIso F L q).inv =
-      (homologyIso F K q).inv ≫
-        (F.mapDerivedCategory ⋙ DerivedCategory.homologyFunctor B q).map f := sorry
-
-/-- Computation of the forward exact-functor homology comparison on a
-cochain complex viewed in the derived category. -/
-theorem homologyFunctorIso_hom_app_Q (K : CochainComplex A ℤ) (q : ℤ) :
-    (homologyFunctorIso F q).hom.app (DerivedCategory.Q.obj K) =
-      (homologySourceFactors F q).hom.app K ≫
-        (HomologicalComplex.mapHomologyFunctorIso F q).hom.app K ≫
-        (homologyTargetFactors F q).inv.app K := sorry
-
-/-- Computation of the inverse exact-functor homology comparison on a
-cochain complex viewed in the derived category. -/
-theorem homologyFunctorIso_inv_app_Q (K : CochainComplex A ℤ) (q : ℤ) :
-    (homologyFunctorIso F q).inv.app (DerivedCategory.Q.obj K) =
-      (homologyTargetFactors F q).hom.app K ≫
-        (HomologicalComplex.mapHomologyFunctorIso F q).inv.app K ≫
-        (homologySourceFactors F q).inv.app K := sorry
-
 namespace homologyFunctorIso
-
-/-- The component of the natural exact-functor homology comparison is `homologyIso`. -/
-@[simp]
-theorem app (K : DerivedCategory A) (q : ℤ) :
-    (homologyFunctorIso F q).app K = homologyIso F K q := sorry
 
 end homologyFunctorIso
 
@@ -165,31 +126,7 @@ noncomputable abbrev homologyIso (K : DerivedCategory A) (q : ℤ) :
       F.obj.obj ((DerivedCategory.homologyFunctor A q).obj K) :=
   (F.homologyFunctorIso q).app K
 
-/-- Forward naturality of the bundled exact-functor homology comparison. -/
-@[reassoc]
-theorem homologyIso_hom_naturality
-    {K L : DerivedCategory A} (f : K ⟶ L) (q : ℤ) :
-    (F.mapDerivedCategory ⋙ DerivedCategory.homologyFunctor B q).map f ≫
-        (F.homologyIso L q).hom =
-      (F.homologyIso K q).hom ≫
-        (DerivedCategory.homologyFunctor A q ⋙ F.obj).map f := sorry
-
-/-- Inverse naturality of the bundled exact-functor homology comparison. -/
-@[reassoc]
-theorem homologyIso_inv_naturality
-    {K L : DerivedCategory A} (f : K ⟶ L) (q : ℤ) :
-    (DerivedCategory.homologyFunctor A q ⋙ F.obj).map f ≫
-        (F.homologyIso L q).inv =
-      (F.homologyIso K q).inv ≫
-        (F.mapDerivedCategory ⋙ DerivedCategory.homologyFunctor B q).map f := sorry
-
 namespace homologyFunctorIso
-
-/-- The components of the bundled homology comparison are
-`ExactFunctor.homologyIso`. -/
-@[simp]
-theorem app (K : DerivedCategory A) (q : ℤ) :
-    (F.homologyFunctorIso q).app K = F.homologyIso K q := sorry
 
 end homologyFunctorIso
 

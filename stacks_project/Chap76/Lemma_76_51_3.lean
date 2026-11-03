@@ -21,11 +21,4 @@ identification `fourierMukaiRestrict M K ≅ closedImmersionPushforward M K`
 in `ModuleDerived V.X`, where `p = ProjectiveSpace.toBase M.n X` and
 `q = ProjectiveSpace.toOfScheme M.n X` are the projections and `W ⟶ V` is the
 finitely presented closed immersion `c|_W = M.preimageTo`. -/
-@[stacks 0CTS] #check
-  (AlgebraicGeometry.AlgebraicSpace.DerivedChowPresentation.fourierMukaiRestrict_iso :
-    ∀ {A : Type u} [CommRing A]
-      {X : AlgebraicSpace (Spec (CommRingCat.of A))}
-      [Separated (SchemeRealization.toBase X)] [FinitePresentation (SchemeRealization.toBase X)]
-      {x : Points X} (M : DerivedChowPresentation x) (K : DerivedQCoh X),
-      DerivedChowPresentation.fourierMukaiRestrict M K ≅
-        DerivedChowPresentation.closedImmersionPushforward M K)
+

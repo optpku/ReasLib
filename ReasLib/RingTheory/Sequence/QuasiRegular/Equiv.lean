@@ -24,9 +24,4 @@ variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 variable {N : Type w} [AddCommGroup N] [Module R N]
 
-/-- Linearly equivalent modules have the same quasi-regular sequences. -/
-@[stacks 065L "linear-equivalence invariance"]
-theorem linearEquiv_iff {rs : List R} (e : M ≃ₗ[R] N) :
-    IsQuasiRegular M rs ↔ IsQuasiRegular N rs := sorry
-
 end RingTheory.Sequence.IsQuasiRegular

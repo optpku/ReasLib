@@ -26,15 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.IsKoszulRegularImmersion
 
-/-- For two immersions of the same scheme into schemes smooth over a common base,
-membership in the Koszul-regular source locus is independent of the smooth ambient scheme. -/
-theorem mem_sourceLocus_iff_of_smooth_ambient
-    {S U P P' : Scheme.{u}} (p : P ⟶ S) (p' : P' ⟶ S)
-    (i : U ⟶ P) (i' : U ⟶ P') [Smooth p] [Smooth p']
-    [IsImmersion i] [IsImmersion i'] (u : U) (h_over : i ≫ p = i' ≫ p') :
-    u ∈ CategoryTheory.MorphismProperty.sourceLocus
-      (fun _ _ f ↦ AlgebraicGeometry.IsKoszulRegularImmersion f) i ↔
-      u ∈ CategoryTheory.MorphismProperty.sourceLocus
-        (fun _ _ f ↦ AlgebraicGeometry.IsKoszulRegularImmersion f) i' := sorry
-
 end AlgebraicGeometry.IsKoszulRegularImmersion

@@ -25,13 +25,4 @@ universe u v
 
 namespace AlgebraicGeometry
 
-/-- The coproduct morphism associated to a `V`-covering family is universally
-submersive. -/
-@[stacks 0ETP]
-theorem universallySubmersive_sigmaDesc_of_isVCovering
-    {ι : Type v} {X : Scheme.{u}} [Small.{u} ι]
-    (Xi : ι → Scheme.{u}) (f : ∀ i, Xi i ⟶ X)
-    (h : IsVCovering X Xi f) :
-    UniversallySubmersive (Limits.Sigma.desc f) := sorry
-
 end AlgebraicGeometry

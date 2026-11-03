@@ -435,25 +435,11 @@ def finiteProjectiveSectionNormHom : Γ(X, π ⁻¹ᵁ U) →* Γ(Y, U) :=
 theorem finiteProjectiveSectionNormHom_toFun :
     (finiteProjectiveSectionNormHom π U).toFun = finiteProjectiveSectionNorm π U := rfl
 
-/-- The polynomial law of the section-algebra norm is the canonical algebra norm law. -/
-def finiteProjectiveSectionNormPolynomialLaw :
-    Γ(X, π ⁻¹ᵁ U) →ₚₗ[Γ(Y, U)] Γ(Y, U) :=
-  Algebra.finiteProjectiveNormPolynomialLaw (Γ(Y, U)) (Γ(X, π ⁻¹ᵁ U))
-
 /-- After scalar extension, evaluate the determinant of multiplication in the extended algebra.
 The module-finiteness and projectivity instances here are the proved tensor-product instances.
 -/
 def finiteProjectiveSectionNormBaseChange (A : Type v) [CommRing A] [Algebra (Γ(Y, U)) A] :
     (A ⊗[Γ(Y, U)] Γ(X, π ⁻¹ᵁ U)) → A :=
   Algebra.finiteProjectiveNorm A
-
-/-- The polynomial law agrees with the explicit norm formula after extension of scalars. -/
-theorem finiteProjectiveSectionNormPolynomialLaw_toFun
-    (A : Type v) [CommRing A] [Algebra (Γ(Y, U)) A]
-    (b : A ⊗[Γ(Y, U)] Γ(X, π ⁻¹ᵁ U)) :
-    Algebra.TensorProduct.rid (Γ(Y, U)) A A
-        ((finiteProjectiveSectionNormPolynomialLaw π U).toFun A b) =
-      finiteProjectiveSectionNormBaseChange π U A b :=
-  Algebra.finiteProjectiveNormPolynomialLaw_toFun (Γ(Y, U)) (Γ(X, π ⁻¹ᵁ U)) A b
 
 end AlgebraicGeometry.Scheme

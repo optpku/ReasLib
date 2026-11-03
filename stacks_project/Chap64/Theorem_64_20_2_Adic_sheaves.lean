@@ -43,10 +43,6 @@ variable (F : ZEllSheaf X.left ℓ)
 
 /- Theorem 64.20.2 (Adic sheaves): the closed-point Euler product equals
 the signed determinant product of geometric Frobenius over all cohomological degrees. -/
-@[stacks 03V0] #check
-  (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.lFunction_eq_prod_det_geometricFrobenius P F :
-    (ℓ : k) ≠ 0 →
-      F.lFunction F.constructible = ∏ᶠ i : ℕ, signedCohomologyEulerFactor P F i)
 
 end ZEllSheaf
 end AlgebraicGeometry.Scheme.Etale

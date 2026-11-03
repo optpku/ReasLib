@@ -32,24 +32,4 @@ variable {A : Type u₁} [Category.{v₁} A] [Abelian A]
 variable {B : Type u₂} [Category.{v₂} B] [Abelian B]
   [HasDerivedCategory.{w₂} B]
 
-/-- The forward exact-derived homology comparison is natural in morphisms
-of bundled exact functors. -/
-@[reassoc, stacks 015F "naturality of exact-derived homology comparison"]
-theorem naturality {F G : A ⥤ₑ B} (α : F ⟶ G) (q : ℤ) :
-    Functor.whiskerRight (MapDerivedCategory.map α)
-          (DerivedCategory.homologyFunctor B q) ≫
-        (G.homologyFunctorIso q).hom =
-      (F.homologyFunctorIso q).hom ≫
-        Functor.whiskerLeft (DerivedCategory.homologyFunctor A q) α.hom := sorry
-
-/-- The inverse exact-derived homology comparison is natural in morphisms
-of bundled exact functors. -/
-@[reassoc, stacks 015F "inverse naturality of exact-derived homology comparison"]
-theorem inv_naturality {F G : A ⥤ₑ B} (α : F ⟶ G) (q : ℤ) :
-    Functor.whiskerLeft (DerivedCategory.homologyFunctor A q) α.hom ≫
-        (G.homologyFunctorIso q).inv =
-      (F.homologyFunctorIso q).inv ≫
-        Functor.whiskerRight (MapDerivedCategory.map α)
-          (DerivedCategory.homologyFunctor B q) := sorry
-
 end CategoryTheory.ExactFunctor.homologyFunctorIso

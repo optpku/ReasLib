@@ -326,19 +326,4 @@ public inductive IsGenusOneConfiguration (T : NumericalType) : Prop where
           ![0, 0, 0, 0, 0, 1, -2, 1, 0], ![0, 0, 0, 0, 0, 0, 1, -2, 0],
           ![0, 0, 0, 0, 0, 1, 0, 0, -2]])
 
-/-- The genus-one configuration predicate is invariant under a data-preserving relabeling. -/
-public theorem isGenusOneConfiguration_iff_of_isRelabeling
-    {T T' : NumericalType} {e : Fin T.n ≃ Fin T'.n} (h : IsRelabeling T T' e) :
-    T.IsGenusOneConfiguration ↔ T'.IsGenusOneConfiguration := sorry
-
-/-- The genus-one configuration predicate is invariant under a data-preserving equivalence. -/
-public theorem isGenusOneConfiguration_iff_of_equivalent
-    {T T' : NumericalType} (h : Equivalent T T') :
-    T.IsGenusOneConfiguration ↔ T'.IsGenusOneConfiguration := sorry
-
-/-- A numerical type is minimal of genus one if and only if it belongs, up to
-data-preserving relabeling, to one of the thirty-four genus-one configurations. -/
-public theorem genusOneClassification (T : NumericalType) :
-    T.IsMinimal ∧ T.genus = 1 ↔ T.IsGenusOneConfiguration := sorry
-
 end NumericalType

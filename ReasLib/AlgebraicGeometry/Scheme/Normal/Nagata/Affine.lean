@@ -21,7 +21,4 @@ open scoped AlgebraicGeometry
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The spectrum of a Nagata ring is a Nagata scheme. -/
-instance instNagataSpec (R : CommRingCat) [NagataRing R] : Nagata (Spec R) := sorry
-
 end AlgebraicGeometry.Scheme

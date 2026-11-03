@@ -24,10 +24,4 @@ noncomputable def map.{u} (S : Scheme.{u}) (s : S) (Rh : Type u) [CommRing Rh]
   Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk s) Rh)) ≫
     S.fromSpecStalk s
 
-/-- The canonical henselization morphism sends the closed point to the point of the
-original scheme whose stalk was henselized. -/
-theorem map_closedPoint (S : Scheme.{u}) (s : S) (Rh : Type u) [CommRing Rh]
-    [Algebra (S.presheaf.stalk s) Rh] [IsHenselizationOf (S.presheaf.stalk s) Rh] :
-    map S s Rh (IsLocalRing.closedPoint Rh) = s := sorry
-
 end AlgebraicGeometry.Scheme.Henselization

@@ -46,18 +46,4 @@ def ofAffineFamilyPresieve {S : Scheme.{u}} (U : S.AffineOver)
     (family : AffineFamilyOver U.obj.left) : Presieve U :=
   Presieve.ofArrows (ofAffineFamilyObj U family) (ofAffineFamilyMap U family)
 
-/-- The underlying object in `Over S` of an affine-family chart is the
-composite of its chart map with the structure map of `U`. -/
-@[simp]
-theorem ofAffineFamilyObj_obj {S : Scheme.{u}} (U : S.AffineOver)
-    (family : AffineFamilyOver U.obj.left) (j : Fin family.n) :
-    (ofAffineFamilyObj U family j).obj = Over.mk (family.map j ≫ U.obj.hom) := sorry
-
-/-- Applying the affine-slice inclusion to an affine-family chart arrow
-recovers the corresponding arrow in the over category. -/
-@[simp]
-theorem forget_ofAffineFamilyMap {S : Scheme.{u}} (U : S.AffineOver)
-    (family : AffineFamilyOver U.obj.left) (j : Fin family.n) :
-    (forget S).map (ofAffineFamilyMap U family j) = Over.homMk (family.map j) rfl := sorry
-
 end AlgebraicGeometry.Scheme.AffineOver

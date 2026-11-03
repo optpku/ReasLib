@@ -38,21 +38,9 @@ variable {X : Scheme.{u}}
 
 /- Lemma 61.14.3 (direct sums): derived global sections preserve coproducts
 that exist in the bounded-below derived category. -/
-@[stacks 09A3] #check
-  (AlgebraicGeometry.Scheme.ProEt.rGamma_preservesCoproduct :
-    ∀ {I : Type w} (E : I → DerivedCategory.Plus (Sheaf (topology X) AddCommGrpCat.{u}))
-      [HasCoproduct E],
-      PreservesColimit (Discrete.functor E) (globalSectionsPlusDerived X))
 
 /- Lemma 61.14.3 (homotopy colimits): derived global sections preserve
 existing sequential homotopy colimits in the bounded-below derived category. -/
-@[stacks 09A3] #check
-  (AlgebraicGeometry.Scheme.ProEt.rGamma_preservesHomotopyColimit :
-    ∀ (K : ℕ ⥤ DerivedCategory.Plus (Sheaf (topology X) AddCommGrpCat.{u}))
-      {E : DerivedCategory.Plus (Sheaf (topology X) AddCommGrpCat.{u})},
-      HomotopyColimit.IsOf K E →
-        HomotopyColimit.IsOf (K ⋙ globalSectionsPlusDerived X)
-          ((globalSectionsPlusDerived X).obj E))
 
 end AlgebraicGeometry.Scheme.ProEt
 

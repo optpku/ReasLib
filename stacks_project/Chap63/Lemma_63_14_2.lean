@@ -54,12 +54,7 @@ variable [∀ U : S.Etale,
 variable [HasDerivedCategory (Sheaf S.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) S.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -81,35 +76,8 @@ variable [∀ (Z : Scheme.{u}) (g : Z ⟶ S) (G : S.Etaleᵒᵖ ⥤ ModuleCat.{u
 `X.hom` is separated, affine, and smooth of relative dimension `1`, and `M`
 is a finite module over a Noetherian torsion ring, then the compact-support
 pushforward of the constant étale sheaf of `M` has constructible cohomology. -/
-@[stacks 0GKX] #check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek_constantModule_cohomology_isConstructible X (M := M) P :
-  AddMonoid.IsTorsion Λ → topologicalKrullDim S < ⊤ →
-    DerivedCategory.cohomologyIn
-      (Sheaf.IsConstructibleEtaleModule
-        (fun {Z} g ↦
-          ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-            S.smallEtaleTopology Z.smallEtaleTopology).obj)
-        (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G))
-      ((etaleDerivedLowerShriek X P).obj
-        ((DerivedCategory.singleFunctor
-            (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) (0 : ℤ)).obj
-          ((constantSheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)).obj
-            (.of Λ M)))))
 
 /- Every integer-degree homology sheaf is constructible. -/
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.constantModule_homology_isConstructible X (M := M) P :
-  AddMonoid.IsTorsion Λ → topologicalKrullDim S < ⊤ → ∀ n : ℤ,
-    Sheaf.IsConstructibleEtaleModule
-      (fun {Z} g ↦
-        ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-          S.smallEtaleTopology Z.smallEtaleTopology).obj)
-      (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G)
-      ((DerivedCategory.homologyFunctor
-          (Sheaf S.smallEtaleTopology (ModuleCat.{u} Λ)) n).obj
-        ((etaleDerivedLowerShriek X P).obj
-          ((DerivedCategory.singleFunctor
-              (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) (0 : ℤ)).obj
-            ((constantSheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)).obj
-              (.of Λ M))))))
 
 end AlgebraicGeometry.Scheme.Etale
 

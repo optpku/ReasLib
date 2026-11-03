@@ -21,8 +21,5 @@ variable [Functor.IsFibered.InGroupoids (p ⋙ Over.forget U)]
 
 /- Lemma 4.35.13: if `p : S ⥤ Over U` becomes fibred in groupoids after composing with
 `Over.forget U`, then `p` is fibred in groupoids over the slice. -/
-@[stacks 02XT]
-#check (IsFibered.InGroupoids.of_compOverForget p :
-  IsFibered.InGroupoids p)
 
 end CategoryTheory.Functor

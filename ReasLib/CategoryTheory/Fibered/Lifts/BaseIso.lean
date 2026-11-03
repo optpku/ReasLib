@@ -67,24 +67,4 @@ theorem ObjectLift.alongBaseIso_spec [IsFibered.InGroupoids p.op]
   ⟨(ObjectLift.alongBaseIso e he a).property,
     IsHomLift.domain_eq p f' (ObjectLift.alongBaseIso e he a).hom⟩
 
-/-- Transport of isomorphism classes of lifts along a base isomorphism over `A`. -/
-noncomputable def liftsCongr [IsFibered.InGroupoids p.op]
-    {B B' A : 𝒮} {f : B ⟶ A} {f' : B' ⟶ A} (e : B ≅ B')
-    (he : e.hom ≫ f' = f) (x : p.Fiber A) :
-    lifts p f x ≃ lifts p f' x where
-  toFun := fun q =>
-    Quotient.liftOn q (fun a => Quotient.mk'' (ObjectLift.alongBaseIso e he a)) sorry
-  invFun := fun q =>
-    Quotient.liftOn q
-      (fun a => Quotient.mk'' (ObjectLift.alongBaseIso e.symm ((e.inv_comp_eq).2 he.symm) a))
-      sorry
-  left_inv := sorry
-  right_inv := sorry
-
-/-- On a represented class, `liftsCongr` is `ObjectLift.alongBaseIso` of the representative. -/
-theorem liftsCongr_apply [IsFibered.InGroupoids p.op]
-    {B B' A : 𝒮} {f : B ⟶ A} {f' : B' ⟶ A} (e : B ≅ B')
-    (he : e.hom ≫ f' = f) {x : p.Fiber A} (a : ObjectLift p f x) :
-    liftsCongr e he x (Quotient.mk'' a) = Quotient.mk'' (ObjectLift.alongBaseIso e he a) := sorry
-
 end CategoryTheory.Functor

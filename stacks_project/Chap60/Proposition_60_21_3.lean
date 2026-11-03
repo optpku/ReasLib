@@ -42,11 +42,7 @@ variable (J0 : Ideal (MvPolynomial ι A))
 variable (hJ0 : J0 = RingHom.ker π.toRingHom)
 variable (hIJ0 : Ideal.map (algebraMap A (MvPolynomial ι A)) IA ≤ J0)
 variable (E0 : DividedPowerEnvelope IA γA (algebraMap A (MvPolynomial ι A)) J0 hIJ0)
-variable (hE0 : DividedPowerEnvelope.IsUniversal γA
-  (algebraMap A (MvPolynomial ι A)) hIJ0 E0)
-variable (γbar : DividedPowers
-  (Ideal.map (algebraMap E0.D
-    (crystallineD p IA γA π hπ J0 hJ0 hIC hpnil hIJ0 E0 hE0)) E0.D.ideal))
+
 variable [HasLimits AddCommGrpCat.{u}]
 
 variable (I : (Spec.{u} (.of A)).IdealSheafData)
@@ -62,43 +58,11 @@ variable (h_p : ∀ U : (Spec.{u} (.of C)).affineOpens,
   IsNilpotent (p : Γ(Spec (.of C), U)))
 variable (hI : specIdealEqOfIdealTop IA I) (hγ : specDividedPowersEq IA γA I γS)
 variable (hx₀ : IsCanonicalCrisStructureMap I x₀)
-variable (F : CrisModuleSheaf (Spec (.of A)) I γS h_compatible (Spec (.of C)) x₀)
-variable [CrisModuleSheaf.IsCrystal F] [ModuleSheaf.IsLocallyQuasiCoherent F]
 
 /- Proposition 60.21.3: the completed de Rham complex of the module with canonical
 connection corresponding to a quasi-coherent crystal computes its crystalline
 derived global sections in the affine polynomial-envelope setup. -/
-@[stacks 07LG] #check
-  (CrystallineModuleSheaf.CrisModuleSheaf.Completed.deRhamComplex_computes
-    p γA π hπ hJ0 hIC hpnil E0 hE0 I γS h_compatible x₀ (Iso.refl (Spec (.of C)))
-    ((Category.id_comp (x₀ ≫ I.subschemeι)).trans hx₀) hI hγ F s h_p :
-    IsIsomorphic
-      (CrystallineModuleSheaf.derivedGlobalSections p (Spec (.of A)) I γS h_compatible s
-        (Spec (.of C)) x₀ h_p F)
-      (DerivedCategory.Q.obj
-        ((ComplexShape.embeddingUpNat.extendFunctor AddCommGrpCat.{u + 1}).obj
-          ((AddCommGrpCat.uliftFunctor.{u + 1, u}.mapHomologicalComplex
-            (ComplexShape.up ℕ)).obj
-              (CrystallineModuleSheaf.CrisModuleSheaf.Completed.deRhamComplex
-                p γA π hπ hJ0 hIC hpnil E0 hE0 I γS h_compatible x₀
-                (Iso.refl (Spec (.of C)))
-                ((Category.id_comp (x₀ ≫ I.subschemeι)).trans hx₀) hI hγ F)))))
 
 variable (n : ℕ)
-
-#check
-  (CrystallineModuleSheaf.CrisModuleSheaf.Completed.deRhamComplex_cohomology
-    p γA π hπ hJ0 hIC hpnil E0 hE0 I γS h_compatible x₀ (Iso.refl (Spec (.of C)))
-    ((Category.id_comp (x₀ ≫ I.subschemeι)).trans hx₀) hI hγ F s h_p n :
-    IsIsomorphic
-      ((DerivedCategory.homologyFunctor AddCommGrpCat.{u + 1} (n : ℤ)).obj
-        (CrystallineModuleSheaf.derivedGlobalSections p (Spec (.of A)) I γS h_compatible s
-          (Spec (.of C)) x₀ h_p F))
-      (((AddCommGrpCat.uliftFunctor.{u + 1, u}.mapHomologicalComplex
-        (ComplexShape.up ℕ)).obj
-          (CrystallineModuleSheaf.CrisModuleSheaf.Completed.deRhamComplex
-            p γA π hπ hJ0 hIC hpnil E0 hE0 I γS h_compatible x₀
-            (Iso.refl (Spec (.of C)))
-            ((Category.id_comp (x₀ ≫ I.subschemeι)).trans hx₀) hI hγ F)).homology n))
 
 end

@@ -25,13 +25,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 80.3.2 -/
-@[stacks 03BN] #check (AlgebraicGeometry.AlgebraicSpace.representableByAlgebraicSpaces.of_hom :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    representableByAlgebraicSpaces f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.instIsAlgebraicSpace_pullback_hom :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    {U : Over S} (ξ : yoneda.obj U ⟶ Y.functorOfPoints),
-      IsAlgebraicSpace (pullback ξ f))
 
 end AlgebraicGeometry.AlgebraicSpace

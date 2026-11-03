@@ -22,5 +22,4 @@ owner.
 
 -- Lemma 15.105.22: if `A` is a normal domain with fraction field `K` and `A -> B` is weakly
 -- etale, then `B` is integrally closed in `B tensor[A] K`.
-@[stacks 092W "Lemma 15.105.22"]
-#check @Algebra.WeaklyEtale.isIntegrallyClosedIn_tensorProduct_fractionField
+

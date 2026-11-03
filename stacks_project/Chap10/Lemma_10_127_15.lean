@@ -21,8 +21,6 @@ import StacksCheckRecall
 `Ring.DirectLimit.Algebra.Approximation.Finite.nonempty_of_integral`; it gives
 a directed finite algebra approximation of an arbitrary integral commutative
 ring map. -/
-@[stacks 0BTG]
-#check @Ring.DirectLimit.Algebra.Approximation.Finite.nonempty_of_integral
 
 @[stacks 0BTG "explicit finite approximation constructor"]
 #check @Ring.DirectLimit.Algebra.Approximation.Finite.of

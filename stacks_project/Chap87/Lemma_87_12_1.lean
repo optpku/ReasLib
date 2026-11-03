@@ -19,15 +19,4 @@ open AlgebraicGeometry.IsFormalAlgebraicSpace
 noncomputable section
 universe u v
 /- Lemma 87.12.1 -/
-@[stacks 0AIN] #check (AlgebraicGeometry.IsFormalAlgebraicSpace.reduction_properties :
-  ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-    [Fact (ChosenBigSite.IsSizeClosed 𝒮)]
-    (X : Sheaf (𝒮.bigTopology S) (Type (max u v)))
-    [IsFormalAlgebraicSpace X],
-    ChosenBigFppfSite.IsReduced (reduction X) ∧ representableByAlgebraicSpaces (reductionι X) ∧
-      (MorphismProperty.inverseImage (@IsThickening) (𝒮.bigToScheme S)).relative
-        (𝒮.bigTopology S).sheafifiedRepresentableFunctor (reductionι X) ∧
-      ∀ (U : Sheaf (𝒮.bigTopology S) (Type (max u v))) [ChosenBigFppfSite.IsReduced U]
-        (g : U ⟶ X), ∃! h : U ⟶ reduction X, h ≫ reductionι X = g)
+

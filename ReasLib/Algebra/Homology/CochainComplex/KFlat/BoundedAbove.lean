@@ -34,19 +34,10 @@ namespace HomologicalComplex.IsTermwiseFlat
 
 section
 
-
 variable {C : Type u} [Category.{v} C] [Abelian C]
 variable [MonoidalCategory C] [MonoidalPreadditive C]
 variable [HasCountableCoproducts C] [CountableAB4 C]
 
-/-- A bounded-above termwise-flat cochain complex is K-flat when countable coproducts are exact. -/
-@[stacks 06YQ "categorical form"]
-theorem isKFlat_of_boundedAbove {K : CochainComplex C ℤ}
-    (hFlat : HomologicalComplex.IsTermwiseFlat K)
-    (hbounded : CochainComplex.minus C K) :
-    K.IsKFlat := sorry
-
 end
-
 
 end HomologicalComplex.IsTermwiseFlat

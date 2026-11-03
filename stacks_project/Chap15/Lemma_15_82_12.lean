@@ -22,8 +22,3 @@ make `A` and `R'` Tor independent over `R`.  With `A' = A ⊗[R] R'`, the derive
 @stack 067A
 -/
 
-@[stacks 067A "Lemma 15.82.12 (1)"]
-#check @CategoryTheory.DerivedCategory.isMPseudoCoherentRelativeTo_torIndependentBaseChange
-
-@[stacks 067A "Lemma 15.82.12 (2)"]
-#check @CategoryTheory.DerivedCategory.isPseudoCoherentRelativeTo_torIndependentBaseChange

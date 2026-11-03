@@ -31,23 +31,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A finite-type quasi-separated morphism of algebraic spaces over a quasi-compact
-quasi-separated base, flat and locally of finite presentation over a quasi-compact
-open, admits a blowup in a finitely presented closed center disjoint from that open
-whose strict transform is flat and of finite presentation. -/
-theorem exists_isAdmissibleBlowup_flat_finitePresentation
-    {S : Scheme.{u}} {B X : AlgebraicSpace S}
-    [IsQuasiCompact B] [IsAbsolutelyQuasiSeparated B]
-    (f : X ⟶ B) [FiniteType f] [QuasiSeparated f]
-    (U : OpenSubspace B) [IsQuasiCompact U.X]
-    [Flat (pullback.snd f U.ι)]
-    [LocallyOfFinitePresentation (pullback.snd f U.ι)] :
-    ∃ (B' : AlgebraicSpace S) (b : B' ⟶ B) (Z : ClosedSubspace B)
-      (h_quasiCompact :
-        QuasiCompact (strictTransformOpenComplement b (Z.inverseImageSubspace b) f).ι),
-      IsBlowup b Z ∧ FinitePresentation Z.ι ∧ Disjoint Z.pointsSet U.pointsSet ∧
-        let f' := strictTransformSnd b (Z.inverseImageSubspace b) f
-        Flat f' ∧ FinitePresentation f' :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

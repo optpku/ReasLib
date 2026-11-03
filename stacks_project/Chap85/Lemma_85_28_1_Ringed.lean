@@ -27,13 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.SimplicialObject
 
-/-- The Zariski ringed site `U_Zar` of a simplicial scheme. -/
-abbrev zariskiRingedSite (U : SimplicialObject Scheme.{u}) : RingedSite :=
-  RingedSite.ofRingSheaf (zariskiTopology (forgetToTop.obj U)) (structureSheaf U)
-
-/-- The structure sheaf of `zariskiRingedSite U` is `structureSheaf U`. -/
-theorem zariskiRingedSite_structureSheaf (U : SimplicialObject Scheme.{u}) :
-    (zariskiRingedSite U).structureSheaf = structureSheaf U :=
-  rfl
-
 end AlgebraicGeometry.SimplicialObject

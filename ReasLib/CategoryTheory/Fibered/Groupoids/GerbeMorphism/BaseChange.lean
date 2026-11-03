@@ -34,26 +34,6 @@ namespace FiberedCategoryOver.Groupoids.Hom.IsGerbeMorphism
 variable {J : GrothendieckTopology C}
 variable {X Y Y' : FiberedCategoryOver.Groupoids.{u, v, w, vS} C}
 
-/-- The second projection of a bilimit pseudopullback is a gerbe morphism when the left cospan
-leg is one.  This is the groupoid-fibred specialization of the neutral base-change theorem. -/
-@[stacks 06P3 "base change in groupoid-fibred categories"]
-theorem baseChange
-    {F : X ⟶ Y} {G : Y' ⟶ Y}
-    (S : Bicategory.PseudoPullbackCone F G) [S.IsBilimit]
-    (hF : IsGerbeMorphism J F) :
-    IsGerbeMorphism J S.snd := sorry
-
-/-- A morphism of groupoid-fibred categories is a gerbe morphism when this holds after a
-bilimit pseudopullback along a locally essentially surjective morphism.  This specializes
-`FiberedCategoryOver.Hom.IsGerbeMorphism.ofBaseChange`. -/
-@[stacks 06P4 "detecting gerbe morphisms after base change"]
-theorem ofBaseChange
-    {F : X ⟶ Y} {G : Y' ⟶ Y}
-    (S : Bicategory.PseudoPullbackCone F G) [S.IsBilimit]
-    (hG : FiberedCategoryOver.Groupoids.Hom.LocallyEssentiallySurjective J G)
-    (hSsnd : IsGerbeMorphism J S.snd) :
-    IsGerbeMorphism J F := sorry
-
 end FiberedCategoryOver.Groupoids.Hom.IsGerbeMorphism
 
 end CategoryTheory

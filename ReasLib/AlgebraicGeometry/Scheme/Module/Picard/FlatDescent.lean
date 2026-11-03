@@ -32,22 +32,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.FlatDescent
 
-/-- An invertible module on the source of a flat morphism descends from the
-target when the target is integral and normal, all fibers are integral, and
-the module is trivial on the generic fiber. -/
-@[stacks 0BD7]
-theorem existsInvertiblePullback
-    {X Y : Scheme.{u}} (φ : X ⟶ Y)
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsIntegral Y]
-    (hYnormal : Y.isNormal) [Flat φ]
-    (hfibers : ∀ y : Y, IsIntegral (Scheme.Hom.fiber φ y))
-    (hqc_or_lft : QuasiCompact φ ∨ LocallyOfFiniteType φ)
-    (L : X.Modules) [Scheme.Modules.Invertible L]
-    (hgeneric :
-      Nonempty (((Scheme.Modules.pullback (Scheme.Hom.fiberι φ (genericPoint Y))).obj L) ≅
-        (SheafOfModules.unit (Scheme.Hom.fiber φ (genericPoint Y)).ringCatSheaf :
-          (Scheme.Hom.fiber φ (genericPoint Y)).Modules))) :
-    ∃ (N : Y.Modules) (_ : Scheme.Modules.Invertible N),
-      Nonempty (L ≅ (Scheme.Modules.pullback φ).obj N) := sorry
-
 end AlgebraicGeometry.Scheme.Hom.FlatDescent

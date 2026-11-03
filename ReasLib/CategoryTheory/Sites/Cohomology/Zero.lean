@@ -37,11 +37,4 @@ noncomputable def cohomologyZeroEquivSections
   Abelian.Ext.addEquiv₀.trans
     (GrothendieckTopology.FreeAbelianYoneda.homAddEquiv J U F)
 
-/-- The degree-zero cohomology equivalence is natural in the coefficient sheaf. -/
-theorem cohomologyZeroEquivSections_naturality
-    {F G : Sheaf J AddCommGrpCat.{v}} (f : F ⟶ G) (U : C) (x : F.H' 0 U) :
-    cohomologyZeroEquivSections J G U
-        (((cohomologyPresheafFunctor J 0).map f).app (op U) x) =
-      f.hom.app (op U) (cohomologyZeroEquivSections J F U x) := sorry
-
 end CategoryTheory.Sheaf

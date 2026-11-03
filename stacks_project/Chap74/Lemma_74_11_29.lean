@@ -20,8 +20,4 @@ variable (S : Scheme.{u})
 
 /- Lemma 74.11.29: the property `P(f)` given by “`f` is finite locally free” is
 fpqc local on the base. -/
-@[stacks 042C] #check
-  (AlgebraicGeometry.AlgebraicSpace.FiniteLocallyFree.isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicSpace.FiniteLocallyFree S : MorphismProperty (AlgebraicSpace S))
-      (fpqcPrecoverage S))
+

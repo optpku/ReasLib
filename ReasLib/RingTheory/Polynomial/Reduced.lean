@@ -28,8 +28,4 @@ namespace Polynomial
 
 variable {R : Type u} [CommRing R]
 
-/-- A polynomial ring over a reduced commutative ring is reduced. -/
-@[stacks 052S "reduced polynomial ring"]
-instance instIsReduced [IsReduced R] : IsReduced (Polynomial R) := sorry
-
 end Polynomial

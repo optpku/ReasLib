@@ -25,9 +25,4 @@ The shared owner presents `R¹ lim` as `DerivedLimit.R1` and the connecting map 
 snake-lemma boundary of the canonical product/difference diagram.
 -/
 
-@[stacks 0H31] #check @CategoryTheory.ShortComplex.ShortExact.limitR1_exact
-#check @CategoryTheory.ShortComplex.ShortExact.limitR1Connecting
-#check @CategoryTheory.ShortComplex.ShortExact.limit_mono_map_f
-#check @CategoryTheory.ShortComplex.ShortExact.r1_epi_map_g
-#check @CategoryTheory.ShortComplex.ShortExact.limitR1SnakeInput
 #check @CategoryTheory.ShortComplex.ShortExact.productRow

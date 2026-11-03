@@ -23,7 +23,6 @@ construction. -/
 #check @CategoryTheory.Limits.FormalCoproduct.addSingleton
 
 /- Its source-membership condition separates into the old family and the adjoined source. -/
-#check @CategoryTheory.Limits.FormalCoproduct.addSingleton_objectsIn_iff
 
 /- A basis covering remains a basis covering after this extension once the enlarged family is
 covering and the new source lies in the basis. -/
@@ -31,5 +30,4 @@ covering and the new source lies in the basis. -/
 #check @CategoryTheory.Limits.FormalCoproduct.IsBasisCovering.addSingleton
 
 /- The resulting fixed-target hypercovering condition is recorded degreewise. -/
-@[stacks 0DAV "degreewise basis membership"]
-#check @CategoryTheory.Hypercovering.degreewiseObjectsIn
+

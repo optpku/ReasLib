@@ -20,10 +20,6 @@ the resulting short exact sequence for a Beauville--Laszlo glueing pair.
 
 /- 15.91.16.1: for a Beauville--Laszlo glueing datum, the sequence
 `0 → H⁰ → M' ⊕ M₁ → (M')_f → 0` is short exact. -/
-@[stacks 0BP3 "15.91.16.1"]
-#check @LocalizedModule.Away.FormalGluing.Single.h0Sequence_shortExact_of_glueingPair
 
 #check @LocalizedModule.Away.FormalGluing.Single.Pullback
-#check @LocalizedModule.Away.FormalGluing.Single.differential
-#check @LocalizedModule.Away.FormalGluing.Single.h0
-#check @LocalizedModule.Away.FormalGluing.Single.h0Sequence
+

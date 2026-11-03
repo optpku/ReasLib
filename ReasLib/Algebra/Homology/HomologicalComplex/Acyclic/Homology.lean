@@ -29,10 +29,4 @@ namespace HomologicalComplex
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 variable {ι : Type w} {c : ComplexShape ι} (K : HomologicalComplex C c)
 
-/-- A homological complex with homology objects in every degree is acyclic exactly when all of
-those homology objects are zero. -/
-@[stacks 07A1 "acyclicity characterized by vanishing homology"]
-theorem acyclic_iff_forall_isZero_homology [∀ i, K.HasHomology i] :
-    K.Acyclic ↔ ∀ i, IsZero (K.homology i) := sorry
-
 end HomologicalComplex

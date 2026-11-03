@@ -37,11 +37,4 @@ variable (O : Sheaf J CommRingCat.{max u v}) (U : C)
 variable [HasWeakSheafify (J.over U) AddCommGrpCat.{max u v}]
 variable [(J.over U).WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
-/-- Localization carries every homogeneous exterior-power inclusion to the corresponding
-homogeneous inclusion on the slice. -/
-@[stacks 01CF "localized homogeneous exterior-algebra inclusion"]
-theorem powerι_overIso_hom (F : ringedSiteModuleCategory J O) (n : ℕ) :
-    SheafOfModules.Hom.over (powerι O F n) U ≫ (overIso O U F).hom =
-      (ExteriorPower.overIso O U F n).hom ≫ powerι (O.over U) (F.over U) n := sorry
-
 end SheafOfModules.RingedSite.ExteriorAlgebra

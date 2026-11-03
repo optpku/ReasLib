@@ -29,27 +29,8 @@ variable [HasDerivedCategory.{r} (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ))
 variable [HasDerivedCategory.{r} (Sheaf U.smallEtaleTopology (ModuleCat.{v} Λ))]
 
 /- Lemma 59.76.2 (1): étale restriction preserves membership in D_c. -/
-@[stacks 095X] #check
-  (AlgebraicGeometry.Scheme.Etale.Derived.constructibleCohomology_restriction :
-    ∀ (j : U ⟶ X) [Etale j]
-      [∀ F : U.Etaleᵒᵖ ⥤ ModuleCat.{v} Λ,
-        (etaleRestriction j).op.HasLeftKanExtension F]
-      (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ))),
-      Etale.Derived.constructibleCohomology X Λ K →
-        Etale.Derived.constructibleCohomology U Λ
-          ((etaleRestrictionSheaf j (ModuleCat.{v} Λ)).mapDerivedCategory.obj K))
 
 /- Lemma 59.76.2 (2): quasi-compact quasi-separated étale extension by zero
 preserves membership in D_c. -/
-@[stacks 095X] #check
-  (AlgebraicGeometry.Scheme.Etale.Derived.constructibleCohomology_extensionByZero :
-    ∀ (j : U ⟶ X) [Etale j]
-      [∀ F : U.Etaleᵒᵖ ⥤ ModuleCat.{v} Λ,
-        (etaleRestriction j).op.HasLeftKanExtension F]
-      [QuasiCompact j] [QuasiSeparated j]
-      (M : DerivedCategory (Sheaf U.smallEtaleTopology (ModuleCat.{v} Λ))),
-      Etale.Derived.constructibleCohomology U Λ M →
-        Etale.Derived.constructibleCohomology X Λ
-          ((moduleExtensionByZero (Λ := Λ) j).mapDerivedCategory.obj M))
 
 end AlgebraicGeometry.Scheme

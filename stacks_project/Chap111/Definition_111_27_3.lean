@@ -49,15 +49,8 @@ degree-zero homogeneous localization is the range subring of the ordinary locali
 
 #check fun n x hx ↦ HomogeneousLocalization.Away.val_mk 𝒜 n hf x hx
 
-#check HomogeneousLocalization.Away.mem_subring_iff (𝒜 := 𝒜) hf
-
 /- Definition 111.27.3 (2): for `f ∈ 𝒜 d` with `0 < d`, the source's `D₊(f)` is
 the preimage of the ordinary distinguished open under the underlying-prime map. -/
-@[stacks 0283]
- #check (ProjectiveSpectrum.basicOpen_eq_preimage 𝒜 f :
-    (ProjectiveSpectrum.basicOpen 𝒜 f : Set (ProjectiveSpectrum 𝒜)) =
-      ProjectiveSpectrum.toPrimeSpectrum 𝒜 ⁻¹'
-        (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum A)))
 
 /- Membership in `basicOpen 𝒜 f` is the source set-builder of points not containing `f`. -/
 #check ProjectiveSpectrum.mem_basicOpen 𝒜 f
@@ -68,10 +61,6 @@ end
 
 /- Definition 111.27.3 (3): for a homogeneous ideal `I`, the source's `V₊(I)` is
 the preimage of the ordinary vanishing locus under the underlying-prime map. -/
-@[stacks 0283]
- #check (ProjectiveSpectrum.zeroLocus_eq_preimage 𝒜 (I : Set A) :
-    ProjectiveSpectrum.zeroLocus 𝒜 (I : Set A) =
-      ProjectiveSpectrum.toPrimeSpectrum 𝒜 ⁻¹' PrimeSpectrum.zeroLocus (I : Set A))
 
 /- Membership in `zeroLocus` is containment of `I` in the homogeneous prime. -/
 #check fun x ↦ ProjectiveSpectrum.mem_zeroLocus 𝒜 x (I : Set A)

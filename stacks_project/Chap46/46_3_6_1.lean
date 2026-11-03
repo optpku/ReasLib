@@ -21,8 +21,3 @@ weight-`k` part of `F(B)` is the set of `ξ` such that
     {G : Type u} → {M : Type v} → {N : Type w} → [Group G] → [MulAction G N] →
       G → ℤ → (M → N) → (M → N) → Set M)
 
-#check
-  (MulAction.mem_weightPiece :
-    {G : Type u} → {M : Type v} → {N : Type w} → [Group G] → [MulAction G N] →
-      (t : G) → (k : ℤ) → (mapP mapA : M → N) → (ξ : M) →
-        (ξ ∈ MulAction.weightPiece t k mapP mapA ↔ t ^ k • mapP ξ = mapA ξ))

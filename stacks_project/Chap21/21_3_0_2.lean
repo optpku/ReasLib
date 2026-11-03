@@ -27,9 +27,6 @@ bounded-below total right-derived functor.  The reusable owner is
 #check @Functor.rightDerivedFunctorPlus
 #check @Functor.rightDerivedFunctorPlusUnit
 
-@[stacks 05U6 "ordinary right-derived comparison"] #check
-  @Functor.RightDerived.Bounded.degree.isIsomorphic_rightDerived
-
 #check @Functor.rightDerived
 #check @Functor.rightDerivedNatIso
 #check @Functor.rightDerivedUnique

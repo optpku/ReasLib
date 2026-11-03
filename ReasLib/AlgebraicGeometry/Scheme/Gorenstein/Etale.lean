@@ -18,9 +18,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.Scheme.Gorenstein
 
-/-- Gorensteinness is local for the étale precoverage. -/
-instance isLocalEtale :
-    ObjectProperty.IsLocal (Scheme.Gorenstein : ObjectProperty Scheme.{u})
-      Scheme.etalePrecoverage := sorry
-
 end AlgebraicGeometry.Scheme.Gorenstein

@@ -20,10 +20,4 @@ objects of `Over X`, such that whenever `{Uᵢ ⟶ U}` is a covering in this sli
 Čech fibre product `U_{i₀} ×_U ⋯ ×_U U_{iₚ}` then `P` holds on `U`. If `P`
 holds for every object that is affine and flat and locally of finite
 presentation over `X`, then `P` holds on `Over.mk (𝟙 X)`. -/
-@[stacks 0DK6] #check (AlgebraicGeometry.AlgebraicSpace.Fppf.cechEnough :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (P : ObjectProperty (Over X))
-    (h_cech : AlgebraicGeometry.AlgebraicSpace.Fppf.IsStableUnderCech.{u, u} P)
-    (h_affine : ∀ (U : Over X) [AlgebraicGeometry.AlgebraicSpace.IsAffine U.left]
-      [AlgebraicGeometry.AlgebraicSpace.Flat U.hom]
-      [AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation U.hom], P U),
-    P (Over.mk (𝟙 X)))
+

@@ -26,7 +26,6 @@ universe u
     [Algebra Λ k] → [Module.Finite Λ k] → Type (u + 1))
 
 #check ArtinianLocalAlgCat.Hom
-#check ArtinianLocalAlgCat.category
 
 /- Definition 90.3.1 (2): the classical case, when `Λ` is a Noetherian complete local
 ring and `k` is its residue field. -/

@@ -20,8 +20,4 @@ section
 variable {A : Type u} [CommRing A] [IsCompleteIntersectionLocalRing A]
 variable (p : PrimeSpectrum A)
 
-@[stacks 09Q4]
-#check (IsCompleteIntersectionLocalRing.localizationAtPrime p :
-  IsCompleteIntersectionLocalRing (Localization.AtPrime p.asIdeal))
-
 end

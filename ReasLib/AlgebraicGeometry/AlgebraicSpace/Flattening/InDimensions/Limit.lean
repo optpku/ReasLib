@@ -27,16 +27,8 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Flattening
 
-variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (ℱ : X.Modules)
-variable [LocallyOfFiniteType f] [ℱ.IsQuasicoherent] [ℱ.IsFiniteType] (n : ℕ)
-variable [QuasiCompact f] [LocallyOfFinitePresentation f] [ℱ.IsFinitePresentation]
-
-/-- For a finitely presented module over a quasi-compact, locally finitely
-presented morphism of algebraic spaces, the functor detecting flatness in
-dimensions at least `n` preserves directed inverse limits of affine schemes
-over the base. -/
-theorem flatInDimensionsFunctor_preservesDirectedAffineLimits :
-    SchemeOver.PreservesDirectedAffineLimits Y (flatInDimensionsFunctor f ℱ n) :=
-  sorry
+variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) 
+variable [LocallyOfFiniteType f]   (n : ℕ)
+variable [QuasiCompact f] [LocallyOfFinitePresentation f] 
 
 end AlgebraicGeometry.AlgebraicSpace.Flattening

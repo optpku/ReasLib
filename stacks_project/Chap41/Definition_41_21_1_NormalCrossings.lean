@@ -18,7 +18,3 @@ This module provides the chapter-facing compatibility import for strict normal c
 
 universe u
 
-#check
-  (@AlgebraicGeometry.IsStrictNormalCrossingsDivisor :
-    {X : AlgebraicGeometry.Scheme.{u}} → [AlgebraicGeometry.IsLocallyNoetherian X] →
-      X.IdealSheafData → Prop)

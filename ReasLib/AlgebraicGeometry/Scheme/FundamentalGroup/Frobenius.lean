@@ -33,11 +33,6 @@ def residueCard [Finite k] [LocallyOfFiniteType X.hom] (v : closedPoints X.left)
 theorem residueCard_spec [Finite k] [LocallyOfFiniteType X.hom] (v : closedPoints X.left) :
     residueCard X v = Nat.card (X.left.residueField v.1) := rfl
 
-/-- The residue cardinality is the base cardinality to the residue degree. -/
-theorem residueCard_pow_residueDegree [Finite k] [LocallyOfFiniteType X.hom]
-    (v : closedPoints X.left) :
-    residueCard X v = Nat.card k ^ X.hom.residueDegree v.1 := sorry
-
 /-- The canonical geometric point over a closed point is the residue-field point postcomposed
 with the structural morphism. -/
 theorem geometricPointOverClosedPoint_spec (v : closedPoints X.left) :
@@ -46,48 +41,5 @@ theorem geometricPointOverClosedPoint_spec (v : closedPoints X.left) :
         (specFieldGeometricPoint (X.left.residueField v.1)
           (AlgebraicClosure (X.left.residueField v.1)))
         (X.left.fromSpecResidueField v.1) := rfl
-
-/-- The image in the local fundamental group of inverse arithmetic Frobenius. -/
-def localGeometricFrobenius [Finite k] [ConnectedSpace X.left]
-    [LocallyOfFiniteType X.hom] (v : closedPoints X.left) :
-    Aut (GeometricPoint.finiteFiber (geometricPointOverClosedPoint X v)) :=
-  GeometricPoint.fundamentalGroupMap (X.left.fromSpecResidueField v.1)
-    (specFieldGeometricPoint (X.left.residueField v.1)
-      (AlgebraicClosure (X.left.residueField v.1)))
-    (galoisToFundamentalGroup (X.left.residueField v.1)
-      (AlgebraicClosure (X.left.residueField v.1))
-      (AlgebraicClosure (X.left.residueField v.1))
-      (frobeniusAlgEquivOfAlgebraic (X.left.residueField v.1)
-        (AlgebraicClosure (X.left.residueField v.1))))⁻¹
-
-/-- The defining formula for local geometric Frobenius. -/
-theorem localGeometricFrobenius_spec [Finite k] [ConnectedSpace X.left]
-    [LocallyOfFiniteType X.hom] (v : closedPoints X.left) :
-    localGeometricFrobenius X v =
-      GeometricPoint.fundamentalGroupMap (X.left.fromSpecResidueField v.1)
-        (specFieldGeometricPoint (X.left.residueField v.1)
-          (AlgebraicClosure (X.left.residueField v.1)))
-        (galoisToFundamentalGroup (X.left.residueField v.1)
-          (AlgebraicClosure (X.left.residueField v.1))
-          (AlgebraicClosure (X.left.residueField v.1))
-          (frobeniusAlgEquivOfAlgebraic (X.left.residueField v.1)
-            (AlgebraicClosure (X.left.residueField v.1))))⁻¹ := rfl
-
-/-- Geometric Frobenius transported to a chosen geometric base point. -/
-def etaleGeometricFrobenius [Finite k] [ConnectedSpace X.left]
-    [LocallyOfFiniteType X.hom] (xbar : GeometricPoint X.left)
-    (v : closedPoints X.left)
-    (ι : GeometricPoint.finiteFiber (geometricPointOverClosedPoint X v) ≅
-      GeometricPoint.finiteFiber xbar) : Aut (GeometricPoint.finiteFiber xbar) :=
-  GeometricPoint.autEquiv ι (localGeometricFrobenius X v)
-
-/-- The defining transport formula for geometric Frobenius at a base point. -/
-theorem etaleGeometricFrobenius_spec [Finite k] [ConnectedSpace X.left]
-    [LocallyOfFiniteType X.hom] (xbar : GeometricPoint X.left)
-    (v : closedPoints X.left)
-    (ι : GeometricPoint.finiteFiber (geometricPointOverClosedPoint X v) ≅
-      GeometricPoint.finiteFiber xbar) :
-    etaleGeometricFrobenius X xbar v ι =
-      GeometricPoint.autEquiv ι (localGeometricFrobenius X v) := rfl
 
 end AlgebraicGeometry.SchemeOverField

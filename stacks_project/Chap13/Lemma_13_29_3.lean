@@ -26,8 +26,7 @@ source-facing data of the construction. -/
 
 /- The lower-truncation inverse system is functorial in the original complex,
 with components given by `CochainComplex.truncGEMap`. -/
-@[stacks 070F] #check @CochainComplex.LowerTruncation.diagramFunctor
 
 /- Lemma 13.29.3 (Stacks 070F): under the stated object-property hypotheses,
 every cochain complex admits such a resolution tower. -/
-@[stacks 070F] #check @CochainComplex.LowerTruncation.exists_resolution
+

@@ -71,52 +71,6 @@ abbrev map (i : ι₁) (j : ι₂) (K : C₁) (L : C₂) {M : C₃}
     tensorE.obj ((H₁ i).obj K, (H₂ j).obj L) ⟶ (H₃ (degree i j)).obj M :=
   P.app i j K L ≫ (H₃ (degree i j)).map f
 
-/-- Naturality of a graded pairing in both input variables. -/
-@[stacks 0G77 "graded pairing naturality", reassoc (attr := simp)]
-theorem naturality (i : ι₁) (j : ι₂) {K K' : C₁} {L L' : C₂}
-    (f : K ⟶ K') (g : L ⟶ L') :
-    tensorE.map (Prod.mkHom ((H₁ i).map f) ((H₂ j).map g)) ≫ P.app i j K' L' =
-      P.app i j K L ≫ (H₃ (degree i j)).map (tensorC.map (Prod.mkHom f g)) := sorry
-
-/-- Naturality transports a commuting square through a graded pairing. -/
-@[stacks 0G77 "graded pairing commuting square"]
-theorem map_commSq (i : ι₁) (j : ι₂)
-    {K K' : C₁} {L L' : C₂} {M M' : C₃}
-    (a : K ⟶ K') (b : L ⟶ L')
-    (f : tensorC.obj (K, L) ⟶ M) (g : tensorC.obj (K', L') ⟶ M') (c : M ⟶ M')
-    (h : CommSq f (tensorC.map (Prod.mkHom a b)) c g) :
-    CommSq
-      (P.map i j K L f)
-      (tensorE.map (Prod.mkHom ((H₁ i).map a) ((H₂ j).map b)))
-      ((H₃ (degree i j)).map c)
-      (P.map i j K' L' g) := sorry
-
-/-- The specialization of `map_commSq` with the left input fixed and the right input varying. -/
-@[stacks 0G77 "graded pairing fixed-left commuting square"]
-theorem map_commSq_right (i : ι₁) (j : ι₂)
-    {K : C₁} {L L' : C₂} {M M' : C₃}
-    (b : L ⟶ L')
-    (f : tensorC.obj (K, L) ⟶ M) (g : tensorC.obj (K, L') ⟶ M') (c : M ⟶ M')
-    (h : CommSq f (tensorC.map (Prod.mkHom (𝟙 K) b)) c g) :
-    CommSq
-      (P.map i j K L f)
-      (tensorE.map (Prod.mkHom (𝟙 ((H₁ i).obj K)) ((H₂ j).map b)))
-      ((H₃ (degree i j)).map c)
-      (P.map i j K L' g) := sorry
-
-/-- The specialization of `map_commSq` with the right input fixed and the left input varying. -/
-@[stacks 0G77 "graded pairing fixed-right commuting square"]
-theorem map_commSq_left (i : ι₁) (j : ι₂)
-    {K K' : C₁} {L : C₂} {M M' : C₃}
-    (a : K ⟶ K')
-    (f : tensorC.obj (K, L) ⟶ M) (g : tensorC.obj (K', L) ⟶ M') (c : M ⟶ M')
-    (h : CommSq f (tensorC.map (Prod.mkHom a (𝟙 L))) c g) :
-    CommSq
-      (P.map i j K L f)
-      (tensorE.map (Prod.mkHom ((H₁ i).map a) (𝟙 ((H₂ j).obj L))))
-      ((H₃ (degree i j)).map c)
-      (P.map i j K' L g) := sorry
-
 end GradedPairing
 
 /-- The self-pairing view for one graded family indexed by an additive type.
@@ -142,40 +96,6 @@ abbrev app (i j : ι) (K L : C) := GradedPairing.app P i j K L
 /-- Postcompose a self graded product with a morphism out of its source tensor. -/
 abbrev map (i j : ι) (K L : C) {M : C} (f : tensorC.obj (K, L) ⟶ M) :=
   GradedPairing.map P i j K L f
-
-/-- Naturality of a self graded product in both tensor factors. -/
-@[stacks 0G77 "self graded product naturality", reassoc (attr := simp)]
-theorem naturality (i j : ι) {K K' L L' : C} (f : K ⟶ K') (g : L ⟶ L') :
-    tensorE.map (Prod.mkHom ((H i).map f) ((H j).map g)) ≫ P.app i j K' L' =
-      P.app i j K L ≫ (H (i + j)).map (tensorC.map (Prod.mkHom f g)) := sorry
-
-/-- Transport a commuting square through a self graded product. -/
-@[stacks 0G77 "self graded product commuting square"]
-theorem map_commSq (i j : ι) {K K' L L' M M' : C}
-    (a : K ⟶ K') (b : L ⟶ L')
-    (f : tensorC.obj (K, L) ⟶ M) (g : tensorC.obj (K', L') ⟶ M') (c : M ⟶ M')
-    (h : CommSq f (tensorC.map (Prod.mkHom a b)) c g) :
-    CommSq (P.map i j K L f)
-      (tensorE.map (Prod.mkHom ((H i).map a) ((H j).map b)))
-      ((H (i + j)).map c) (P.map i j K' L' g) := sorry
-
-/-- The fixed-left specialization of `map_commSq`. -/
-@[stacks 0G77 "self graded product fixed-left commuting square"]
-theorem map_commSq_right (i j : ι) {K : C} {L L' M M' : C} (b : L ⟶ L')
-    (f : tensorC.obj (K, L) ⟶ M) (g : tensorC.obj (K, L') ⟶ M') (c : M ⟶ M')
-    (h : CommSq f (tensorC.map (Prod.mkHom (𝟙 K) b)) c g) :
-    CommSq (P.map i j K L f)
-      (tensorE.map (Prod.mkHom (𝟙 ((H i).obj K)) ((H j).map b)))
-      ((H (i + j)).map c) (P.map i j K L' g) := sorry
-
-/-- The fixed-right specialization of `map_commSq`. -/
-@[stacks 0G77 "self graded product fixed-right commuting square"]
-theorem map_commSq_left (i j : ι) {K K' L M M' : C} (a : K ⟶ K')
-    (f : tensorC.obj (K, L) ⟶ M) (g : tensorC.obj (K', L) ⟶ M') (c : M ⟶ M')
-    (h : CommSq f (tensorC.map (Prod.mkHom a (𝟙 L))) c g) :
-    CommSq (P.map i j K L f)
-      (tensorE.map (Prod.mkHom ((H i).map a) (𝟙 ((H j).obj L))))
-      ((H (i + j)).map c) (P.map i j K' L g) := sorry
 
 end CohomologyProduct
 

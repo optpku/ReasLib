@@ -28,11 +28,4 @@ namespace AlgebraicGeometry.RingedSpace.CochainComplex
 
 variable {X : RingedSpace.{u}}
 
-/-- Local strict perfectness makes the canonical tensor-to-endomorphism comparison invertible. -/
-@[stacks 0FP9 "closed comparison criterion"]
-theorem IsLocallyStrictlyPerfect.isIso_tensorIhomUnitToEnd
-    {F : _root_.CochainComplex (Modules X) ℤ}
-    (hF : IsLocallyStrictlyPerfect F) :
-    IsIso (MonoidalClosed.tensorIhomUnitToEnd F) := sorry
-
 end AlgebraicGeometry.RingedSpace.CochainComplex

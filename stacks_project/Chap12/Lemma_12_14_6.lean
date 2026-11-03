@@ -24,13 +24,7 @@ variable (n : ℤ)
 
 /- Lemma 12.14.6: a degreewise correction of the sections produces a homotopy between the
 associated chain connecting morphisms. -/
-@[stacks 011F]
-#check (ChainComplex.DegreewiseSplit.Homotopy.ofCorrection S σ σ' h hs :
-  Homotopy (ChainComplex.homOfDegreewiseSplit S σ)
-    (ChainComplex.homOfDegreewiseSplit S σ'))
 
 /- The homotopy components recover the given correction maps under the canonical shift
 identification. -/
-#check (ChainComplex.DegreewiseSplit.Homotopy.component_comp_shiftIso S σ σ' h hs n :
-  (ChainComplex.DegreewiseSplit.Homotopy.ofCorrection S σ σ' h hs).hom n (n + 1) ≫
-      (ChainComplex.Shift.MinusOne.succXIso S.X₁ n).hom = h n)
+

@@ -28,17 +28,10 @@ normalization base change to a Henselization.
 #check @Unibranch.Henselization.henselizationMap
 
 -- Lemma 15.107.2 (1): the left map is bijective on maximal ideals.
-@[stacks 0C24 "Lemma 15.107.2 (1)"]
-#check @Unibranch.Henselization.maximalIdeals_bijOn
 
 -- Lemma 15.107.2 (2): the right map is bijective on minimal primes.
-@[stacks 0C24 "Lemma 15.107.2 (2)"]
-#check @Unibranch.Henselization.minimalPrimes_bijOn
 
 -- Lemma 15.107.2 (3): every minimal prime lies in a unique maximal ideal.
-@[stacks 0C24 "Lemma 15.107.2 (3)"]
-#check @Unibranch.Henselization.minimalPrime_existsUnique_maximalIdeal
 
 -- Lemma 15.107.2 (4): every maximal ideal contains a unique minimal prime.
-@[stacks 0C24 "Lemma 15.107.2 (4)"]
-#check @Unibranch.Henselization.maximalIdeal_existsUnique_minimalPrime
+

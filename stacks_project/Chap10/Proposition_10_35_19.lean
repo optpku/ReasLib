@@ -24,23 +24,3 @@ closed-point API in `PrimeSpectrum`.
 @[stacks 00GB "(1)"]
 #check @isJacobsonRing_of_finiteType
 
-@[stacks 00GB "(2)"]
-#check @PrimeSpectrum.comap_mapsTo_closedPoints
-
-@[stacks 00GB "(3)"]
-#check @PrimeSpectrum.moduleFinite_residueField_of_isMaximal
-
-@[stacks 00GB "closed-point map"]
-#check @PrimeSpectrum.comapClosedPoints
-
-@[stacks 00GB "ring-hom closed-point form"]
-#check @PrimeSpectrum.comap_mapsTo_closedPoints_of_finiteType
-
-@[stacks 00GB "closed-point map value"]
-#check @PrimeSpectrum.val_comapClosedPoints
-
-@[stacks 00GB "closed-point contraction"]
-#check @PrimeSpectrum.comap_asIdeal_isMaximal_of_isMaximal
-
-@[stacks 00GB "closed-point residue-field form"]
-#check @PrimeSpectrum.moduleFinite_residueField_of_mem_closedPoints

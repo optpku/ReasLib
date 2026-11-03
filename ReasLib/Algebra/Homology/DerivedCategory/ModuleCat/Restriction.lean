@@ -49,13 +49,6 @@ noncomputable abbrev derivedRestrictionOfScalars (σ : R →+* S) :
 
 namespace DerivedRestriction
 
-/-- A scalar killed by `σ` acts by zero after derived restriction of scalars along `σ`. -/
-@[stacks 091W "scalar annihilation after derived restriction"]
-theorem smul_id_obj_eq_zero {A B : Type u} [CommRing A] [CommRing B]
-    (σ : A →+* B) (K : DerivedCategory (ModuleCat.{max u v, u} B))
-    {r : A} (hr : σ r = 0) :
-    r • 𝟙 ((derivedRestrictionOfScalars σ).obj K) = 0 := sorry
-
 end DerivedRestriction
 
 end CategoryTheory.ModuleCat

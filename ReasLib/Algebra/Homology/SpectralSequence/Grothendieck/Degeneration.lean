@@ -55,20 +55,6 @@ namespace SpectralSequence
 
 namespace Degeneration
 
-/-- A Grothendieck spectral sequence concentrated in one row identifies its abutment with the
-unique canonical page-two target in each total degree. -/
-@[stacks 015N "single-row Grothendieck degeneration"]
-theorem row (S : SpectralSequence G RF RGF X) {q : ℤ}
-    (h : PageTwo.IsConcentratedInRow G RF X q) (p : ℕ) :
-    IsIsomorphic (abutment RGF X (Int.ofNat p + q)) (pageTwo G RF X p q) := sorry
-
-/-- A Grothendieck spectral sequence concentrated in one column identifies its abutment with
-the unique canonical page-two target in each total degree. -/
-@[stacks 015N "single-column Grothendieck degeneration"]
-theorem column (S : SpectralSequence G RF RGF X) {p : ℕ}
-    (h : PageTwo.IsConcentratedInColumn G RF X p) (q : ℤ) :
-    IsIsomorphic (abutment RGF X (Int.ofNat p + q)) (pageTwo G RF X p q) := sorry
-
 end Degeneration
 
 end SpectralSequence

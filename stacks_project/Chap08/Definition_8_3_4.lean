@@ -18,13 +18,5 @@ namespace CategoryTheory
 8.3.3, the functor
 `(Y_j, φ_{jj'}) ↦ (g_i* Y_{α(i)}, (g_i × g_{i'})* φ_{α(i)α(i')})`
 constructed there is the pullback functor on descent data. -/
-@[stacks 02ZE "pullback of family descent data"]
-#check @DescentDatum.Pullback.functor
-
-#check @DescentDatum.Pullback.functor_obj_obj
-
-#check @DescentDatum.Pullback.functor_map_hom
-
-#check @DescentDatum.Pullback.functor_obj_hom
 
 end CategoryTheory

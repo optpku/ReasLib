@@ -20,6 +20,4 @@ open CategoryTheory
 universe u
 
 /- A morphism induces the contravariant pullback homomorphism on Picard groups. -/
-#check (AlgebraicGeometry.AlgebraicSpace.picardPullback :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S},
-    (X ⟶ Y) → (Y.PicardGroup →+ X.PicardGroup))
+

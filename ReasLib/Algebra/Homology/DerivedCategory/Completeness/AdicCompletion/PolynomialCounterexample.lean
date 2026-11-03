@@ -54,12 +54,6 @@ completed substitution `X ↦ p * X`. -/
 abbrev substitutionCokernel : ModuleCat Zp :=
   cokernel (ModuleCat.ofHom (substitution p))
 
-/-- Example 15.94.4 (2) (Stacks `0G3F`): the completed-substitution cokernel is derived complete
-with respect to `(p)`. -/
-@[stacks 0G3F "(2), derived completeness"]
-theorem substitutionCokernel_isDerivedComplete :
-    (substitutionCokernel p).IsDerivedCompleteWithRespectTo I := sorry
-
 /-- The `n`th polynomial truncation of `1 + p * X + p ^ 2 * X ^ 2 + ⋯`. -/
 @[stacks 0G3F "geometric-series polynomial truncation"]
 abbrev geometricTruncation (n : ℕ) : ZpPoly :=
@@ -71,43 +65,5 @@ abbrev geometricToQuotient (n : ℕ) :
     Zp →ₗ[Zp] (ZpPoly ⧸ ((I ^ n) • (⊤ : Submodule Zp ZpPoly))) :=
   (Submodule.mkQ ((I ^ n) • (⊤ : Submodule Zp ZpPoly))).comp <|
     LinearMap.smulRight (LinearMap.id : Zp →ₗ[Zp] Zp) (geometricTruncation p n)
-
-/-- The truncated geometric-series maps are compatible with all adic quotient transitions. -/
-theorem geometricToQuotient_compatible {m n : ℕ} (hmn : m ≤ n) :
-    AdicCompletion.transitionMap I ZpPoly hmn ∘ₗ geometricToQuotient p n =
-      geometricToQuotient p m := sorry
-
-/-- Example 15.94.4 (3) (Stacks `0G3F`): the completion element represented by the compatible
-truncations `∑ i < n, p ^ i * X ^ i`. -/
-@[stacks 0G3F "(3), geometric-series completion element"]
-noncomputable abbrev geometricSeries : ZpPolyHat :=
-  (AdicCompletion.lift I (geometricToQuotient p)
-    fun hmn ↦ geometricToQuotient_compatible p hmn) 1
-
-/-- Evaluation of the geometric-series completion element is its displayed truncation. -/
-theorem geometricSeries_eval (n : ℕ) :
-    AdicCompletion.eval I ZpPoly n (geometricSeries p) =
-      Submodule.mkQ ((I ^ n) • (⊤ : Submodule Zp ZpPoly)) (geometricTruncation p n) := sorry
-
-/-- The class of the explicit geometric series in the completed-substitution cokernel. -/
-@[stacks 0G3F "geometric-series cokernel class"]
-noncomputable abbrev geometricClass : substitutionCokernel p :=
-  (cokernel.π (ModuleCat.ofHom (substitution p))).hom (geometricSeries p)
-
-/-- Example 15.94.4 (4) (Stacks `0G3F`): the geometric-series class in the cokernel is nonzero. -/
-@[stacks 0G3F "(4), nonzero geometric-series class"]
-theorem geometricClass_ne_zero : geometricClass p ≠ 0 := sorry
-
-/-- Example 15.94.4 (5) (Stacks `0G3F`): the geometric-series class belongs to every
-`p ^ n`-multiple submodule of the cokernel. -/
-@[stacks 0G3F "(5), geometric-series class in every power"]
-theorem geometricClass_mem_pow (n : ℕ) :
-    geometricClass p ∈ (I ^ n) • (⊤ : Submodule Zp (substitutionCokernel p)) := sorry
-
-/-- Example 15.94.4 (6) (Stacks `0G3F`): the derived-complete cokernel is not ordinarily
-`(p)`-adically complete. -/
-@[stacks 0G3F "(6), failure of ordinary adic completeness"]
-theorem substitutionCokernel_not_isAdicComplete :
-    ¬ IsAdicComplete I (substitutionCokernel p) := sorry
 
 end PadicPolynomialCompletion

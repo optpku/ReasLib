@@ -20,10 +20,4 @@ variable (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
 variable (h_cart : IsPullback g' f' f g)
 variable (F : Sheaf (smallEtaleTopology X) (Type (u + 1)))
 
-#check (smallEtaleBaseChangeHom f g f' g' h_cart F :
-  (smallEtaleMorphismOfTopoi g).inverseImage.obj
-      ((smallEtaleMorphismOfTopoi f).pushforward.obj F) ⟶
-    (smallEtaleMorphismOfTopoi f').pushforward.obj
-      ((smallEtaleMorphismOfTopoi g').inverseImage.obj F))
-
 end AlgebraicGeometry.AlgebraicSpace

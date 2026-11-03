@@ -20,12 +20,4 @@ the weaker site-only basis from Lemma 21.25.4.
 
 open CategoryTheory
 
-@[stacks 0D6W]
-#check @RingedSite.Hom.modulePushforwardDerived.homologyMap_isIso_of_pullbackBasis
-
-#check @RingedSite.Hom.modulePushforwardDerived.lowerStageMap
-#check @RingedSite.Hom.BoundedCohomologyBasis
-#check @RingedSite.Hom.PullbackBasis
-#check @CategoryTheory.Functor.hasCohomologicalDimensionLEOn_iff
-
 end

@@ -54,7 +54,6 @@ ring, without exposing a choice of decidable membership on the one-point space. 
 /- Companion bridge: Lemma 6.26.4 identifies the pullback appearing above, at the unique point,
 with the scalar extension of the source-facing stalk module. This is an implementation boundary
 for the module clause, not an additional source assertion. -/
-#check RingedSpace.Hom.pullbackStalkIso (pointInclusion x) ℱ PUnit.unit
 
 end
 

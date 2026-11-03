@@ -19,11 +19,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- The spectrum of the integers is not a quasi-compact object for the canonical
-Grothendieck topology on schemes, despite being topologically quasi-compact. -/
-@[stacks 0EUG]
-theorem specInt_not_quasiCompactObject :
-    ¬ (Sheaf.canonicalTopology Scheme.{u}).QuasiCompactObject
-      (Spec (.of (ULift.{u} ℤ))) := sorry
-
 end AlgebraicGeometry

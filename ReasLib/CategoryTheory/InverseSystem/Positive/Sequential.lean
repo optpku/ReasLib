@@ -39,26 +39,9 @@ def indexEquivalence : ℕᵒᵖ ≌ OrderDual ℕ+ :=
 abbrev toSequential (F : PNatInverseSystem C) : SequentialInverseSystem C :=
   indexEquivalence.functor ⋙ F
 
-/-- The sequential object at `n` is the positive object at `n + 1`. -/
-@[simp]
-theorem toSequential_obj (F : PNatInverseSystem C) (n : ℕ) :
-    F.toSequential.obj (op n) = F.stage (Nat.succPNat n) := sorry
-
-/-- The sequential successor map is the positive successor map at `n + 1`. -/
-theorem toSequential_stepMap (F : PNatInverseSystem C) (n : ℕ) :
-    F.toSequential.stepMap n = F.stepMap (Nat.succPNat n) := sorry
-
 /-- Reindexing a positive inverse system by `n ↦ n + 1` does not change its limit. -/
 noncomputable def toSequentialLimitIso (F : PNatInverseSystem C) [HasLimit F] :
     limit F.toSequential ≅ limit F :=
   HasLimit.isoOfEquivalence indexEquivalence (Iso.refl _)
-
-/-- The limit comparison identifies the ordinary `n`th projection with the positive
-`(n + 1)`st projection. -/
-@[reassoc]
-theorem toSequentialLimitIso_hom_comp_π
-    (F : PNatInverseSystem C) [HasLimit F] (n : ℕ) :
-    F.toSequentialLimitIso.hom ≫ limit.π F (OrderDual.toDual (Nat.succPNat n)) =
-      limit.π F.toSequential (op n) := sorry
 
 end CategoryTheory.PNatInverseSystem

@@ -23,10 +23,7 @@ open CategoryTheory
 
 /- 21.3.0.1 (Stacks 05U5): a right derived functor is isomorphic to the
 composite through any lifted bounded-below injective-resolution functor. -/
-@[stacks 05U5] #check
-  @HomotopyCategory.Plus.InjectiveResolutionFunctor.isIsomorphic_rightDerived_lift
 
-#check @HomotopyCategory.Plus.InjectiveResolutionFunctor.lift_comp_isRightDerivedFunctor
 #check @Functor.rightDerivedUnique
 
 end

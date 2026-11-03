@@ -21,8 +21,5 @@ principal opens covering the whole spectrum. -/
 principal opens whose supremum is `D(f)`. -/
 @[stacks 01HT] #check StandardOpenCoverOf
 
-#check StandardOpenCoverOf.ofGenerator
-#check StandardOpenCoverOf.spec
-#check StandardOpenCoverOf.exists_refinement_of_open_cover
 #check StandardOpenCoverOf.restrictionRingHom
 #check StandardOpenCoverOf.restrictionModuleMap

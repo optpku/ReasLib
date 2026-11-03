@@ -80,45 +80,6 @@ variable [HasSheafify J AddCommGrpCat]
 variable [HasExt (Sheaf J AddCommGrpCat)]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
-/-- Forgetting the module structure on the derived module-inclusion functor recovers the
-cohomology-presheaf functor of the underlying additive sheaf. -/
-@[stacks 06YK "underlying additive cohomology presheaf"]
-theorem cohomologyPresheafFunctor_toPresheaf_isomorphic
-    (𝒪 : Sheaf J RingCat.{max u v}) (p : ℕ) :
-    IsIsomorphic
-      (((forget 𝒪).rightDerived p) ⋙ PresheafOfModules.toPresheaf 𝒪.obj)
-      (toSheaf 𝒪 ⋙ Sheaf.cohomologyPresheafFunctor J p) := sorry
-
-/-- For one module sheaf, forgetting its module-valued cohomology presheaf gives the
-cohomology presheaf of its underlying additive sheaf. -/
-theorem cohomologyPresheaf_toPresheaf_isomorphic
-    (𝒪 : Sheaf J RingCat.{max u v}) (F : SheafOfModules 𝒪) (p : ℕ) :
-    IsIsomorphic
-      ((PresheafOfModules.toPresheaf 𝒪.obj).obj (cohomologyPresheaf 𝒪 F p))
-      (((toSheaf 𝒪).obj F).cohomologyPresheaf p) := sorry
-
-/-- Evaluating the underlying additive presheaf of module cohomology recovers objectwise
-cohomology of the underlying additive sheaf. -/
-theorem cohomologyAtObject_isomorphic
-    (𝒪 : Sheaf J RingCat.{max u v}) (F : SheafOfModules 𝒪) (p : ℕ) (U : C) :
-    IsIsomorphic
-      ((cohomologyAtObjectFunctor 𝒪 p U).obj F)
-      (((toSheaf 𝒪).obj F).H' p U) := sorry
-
-/-- 21.2.0.5 (071G): cohomology over an object is computed by evaluating a chosen injective
-resolution and taking the homology of the resulting sections complex. -/
-@[stacks 071G "objectwise module cohomology from an injective resolution"]
-theorem cohomologyAtObject_isomorphic_homology_of_injectiveResolution
-    (𝒪 : Sheaf J RingCat.{max u v}) (F : SheafOfModules 𝒪)
-    (I : InjectiveResolution F) (p : ℕ) (U : C) :
-    IsIsomorphic ((cohomologyAtObjectFunctor 𝒪 p U).obj F)
-      ((HomologicalComplex.homologyFunctor AddCommGrpCat.{max u v}
-        (ComplexShape.up ℕ) p).obj
-          (((SheafOfModules.evaluation.{max u v} 𝒪 (op U) ⋙
-            forget₂ (ModuleCat.{max u v} (𝒪.obj.obj (op U)))
-              AddCommGrpCat.{max u v}).mapHomologicalComplex
-                (ComplexShape.up ℕ)).obj I.cocomplex)) := sorry
-
 end Comparison
 
 end SheafOfModules

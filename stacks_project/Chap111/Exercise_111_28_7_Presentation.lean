@@ -24,7 +24,5 @@ namespace IsLocalRing
 variable {A : Type u}
 
 /- The compatibility surface retains the complete Hilbert-function type. -/
-#check (associatedGradedHilbertFn :
-  (A : Type u) → [CommRing A] → [IsLocalRing A] → ℕ → ℕ)
 
 end IsLocalRing

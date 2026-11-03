@@ -23,6 +23,4 @@ chapter declarations.
 
 /- Lemma 10.70.2 (07Z3): the chart parameter is regular, its extended center
 is principal, and localization away from it recovers the base localization. -/
-@[stacks 07Z3] #check @AffineBlowupChart.parameter_isRegular
-@[stacks 07Z3] #check @AffineBlowupChart.map_ideal_eq_span_parameter
-@[stacks 07Z3] #check @AffineBlowupChart.instIsLocalizationAway
+

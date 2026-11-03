@@ -26,20 +26,8 @@ universe u
 
 namespace IsHenselizationOf
 
-/-- A henselization of a local `G`-ring is a `G`-ring. -/
-@[stacks 07QR "(1), henselizations of G-rings"]
-theorem isGRing
-    {R Rh : Type u} [CommRing R] [IsLocalRing R] [CommRing Rh] [Algebra R Rh]
-    [IsHenselizationOf R Rh] (hR : IsGRing R) : IsGRing Rh := sorry
-
 end IsHenselizationOf
 
 namespace IsStrictHenselizationOf
-
-/-- A strict henselization of a local `G`-ring is a `G`-ring. -/
-@[stacks 07QR "(2), strict henselizations of G-rings"]
-theorem isGRing
-    {R Rsh : Type u} [CommRing R] [IsLocalRing R] [CommRing Rsh] [Algebra R Rsh]
-    [IsStrictHenselizationOf R Rsh] (hR : IsGRing R) : IsGRing Rsh := sorry
 
 end IsStrictHenselizationOf

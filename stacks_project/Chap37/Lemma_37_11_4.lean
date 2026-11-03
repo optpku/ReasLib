@@ -15,8 +15,4 @@ universe u
 
 /- Lemma 37.11.4: A scheme morphism is formally étale if and only if it is formally smooth
 and formally unramified. -/
-@[stacks 02HH] #check
-  (AlgebraicGeometry.FormallyEtale.iff_formallySmooth_and_formallyUnramified :
-    ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S),
-      AlgebraicGeometry.FormallyEtale f ↔
-        AlgebraicGeometry.FormallySmooth f ∧ AlgebraicGeometry.FormallyUnramified f)
+

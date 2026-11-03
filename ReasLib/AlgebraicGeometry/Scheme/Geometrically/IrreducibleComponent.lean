@@ -38,24 +38,6 @@ def all
   ∀ Z : irreducibleComponents X,
     GeometricallyIrreducible (X.irreducibleComponentSubschemeι Z ≫ f)
 
-/-- `all f` unfolds to geometric irreducibility of the canonical reduced component subschemes. -/
-theorem all_iff
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) :
-    all f ↔
-      ∀ Z : irreducibleComponents X,
-        GeometricallyIrreducible (X.irreducibleComponentSubschemeι Z ≫ f) := sorry
-
-/-- A scheme with finitely many irreducible components whose canonical reduced components are
-geometrically irreducible has finitely many connected components. -/
-@[stacks 054S]
-theorem finiteConnectedComponents
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k))
-    [Finite (irreducibleComponents X)]
-    (hgeom : all f) :
-    Finite (ConnectedComponents X) := sorry
-
 end GeometricallyIrreducible.Components
 
 end AlgebraicGeometry

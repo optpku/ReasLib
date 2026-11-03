@@ -77,19 +77,4 @@ def dpowOnSections (γ : DividedPowerIdealSheaf J O I) (n : ℕ+) (U : Cᵒᵖ) 
     ⟨γ.dpow n U x,
       (γ.dividedPowers U).dpow_mem n.ne_zero x.property⟩
 
-/-- The operation `dpow` agrees with the divided-power structure on each section ideal. -/
-lemma dpow_apply (γ : DividedPowerIdealSheaf J O I) (n : ℕ) (U : Cᵒᵖ)
-    (x : O.obj.obj U) :
-    γ.dpow n U x = (γ.dividedPowers U).dpow n x := sorry
-
-/-- Coercing `dpowOnSections` to the ambient ring recovers the ambient operation. -/
-lemma dpowOnSections_apply (γ : DividedPowerIdealSheaf J O I) (n : ℕ+) (U : Cᵒᵖ)
-    (x : IdealSheaf.sections I U) :
-    (γ.dpowOnSections n U x : O.obj.obj U) = γ.dpow n U x := sorry
-
-/-- Restriction maps preserve the divided-power operations on sections of the ideal sheaf. -/
-lemma map_dpow (γ : DividedPowerIdealSheaf J O I) (n : ℕ+)
-    {U V : Cᵒᵖ} (f : U ⟶ V) (x : IdealSheaf.sections I U) :
-    O.obj.map f (γ.dpow n U x) = γ.dpow n V (O.obj.map f x) := sorry
-
 end DividedPowerIdealSheaf

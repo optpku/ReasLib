@@ -72,14 +72,6 @@ def quotientSheafSectionOfCover {S : Scheme.{u}} {U M : Over S}
         exact quotientClass_compatible_of_pointRel J P q h_kernel a b h))
     PUnit.unit
 
-/-- Restricting the descended section along `q` recovers the quotient class of `𝟙 U`. -/
-theorem quotientSheafSectionOfCover_map {S : Scheme.{u}} {U M : Over S}
-    (J : GrothendieckTopology (Over S)) (P : PreRelation U) (q : U ⟶ M)
-    (h_cover : Sieve.generate (Presieve.singleton q) ∈ J M)
-    (h_kernel : ∀ {W : Over S} (a b : W ⟶ U), a ≫ q = b ≫ q → P.pointRel W a b) :
-    (P.quotientSheaf J).obj.map q.op (P.quotientSheafSectionOfCover J q h_cover h_kernel) =
-      P.quotientClass J (𝟙 U) := sorry
-
 /-- The inverse comparison from the represented sheaf of `M` to the quotient sheaf, classified
 by the descended section `quotientSheafSectionOfCover`. -/
 def quotientSheafInvOfCover {S : Scheme.{u}} {U M : Over S}
@@ -99,57 +91,6 @@ theorem quotientSheafInvOfCover_app {S : Scheme.{u}} {U M T : Over S}
     (P.quotientSheafInvOfCover J q h_cover h_kernel).hom.app (op T) (ULift.up m) =
       (P.quotientSheaf J).obj.map m.op
         (P.quotientSheafSectionOfCover J q h_cover h_kernel) :=
-  rfl
-
-/-- The inverse comparison sends the represented point `x ≫ q` to the quotient class of `x`. -/
-theorem quotientSheafInvOfCover_app_comp {S : Scheme.{u}} {U M T : Over S}
-    (J : GrothendieckTopology (Over S)) [J.Subcanonical] (P : PreRelation U) (q : U ⟶ M)
-    (h_cover : Sieve.generate (Presieve.singleton q) ∈ J M)
-    (h_kernel : ∀ {W : Over S} (a b : W ⟶ U), a ≫ q = b ≫ q → P.pointRel W a b)
-    (x : T ⟶ U) :
-    (P.quotientSheafInvOfCover J q h_cover h_kernel).hom.app (op T) (ULift.up (x ≫ q)) =
-      P.quotientClass J x := sorry
-
-/-- The represented map of `q` followed by the inverse comparison is the quotient map. -/
-theorem uliftYoneda_map_comp_quotientSheafInvOfCover {S : Scheme.{u}} {U M : Over S}
-    (J : GrothendieckTopology (Over S)) [J.Subcanonical] (P : PreRelation U) (q : U ⟶ M)
-    (h_cover : Sieve.generate (Presieve.singleton q) ∈ J M)
-    (h_kernel : ∀ {W : Over S} (a b : W ⟶ U), a ≫ q = b ≫ q → P.pointRel W a b) :
-    J.uliftYoneda.{u + 1}.map q ≫ P.quotientSheafInvOfCover J q h_cover h_kernel =
-      P.quotientMap J := sorry
-
-/-- The quotient sheaf is isomorphic to the represented sheaf of `M` when `q` covers `M` and
-its fibre pairs are related by `P`. The forward map is the canonical comparison
-`quotientSheafDesc`; the inverse is the descended comparison `quotientSheafInvOfCover`. -/
-def quotientSheafIsoOfCover {S : Scheme.{u}} {U M : Over S}
-    (J : GrothendieckTopology (Over S)) [J.Subcanonical] (P : PreRelation U) (q : U ⟶ M)
-    (h_equalizes : P.t ≫ q = P.s ≫ q)
-    (h_cover : Sieve.generate (Presieve.singleton q) ∈ J M)
-    (h_kernel : ∀ {W : Over S} (a b : W ⟶ U), a ≫ q = b ≫ q → P.pointRel W a b) :
-    P.quotientSheaf J ≅ J.uliftYoneda.{u + 1}.obj M where
-  hom := P.quotientSheafDesc J q h_equalizes
-  inv := P.quotientSheafInvOfCover J q h_cover h_kernel
-  hom_inv_id := sorry
-  inv_hom_id := sorry
-
-/-- The forward map of `quotientSheafIsoOfCover` is the canonical comparison. -/
-theorem quotientSheafIsoOfCover_hom {S : Scheme.{u}} {U M : Over S}
-    (J : GrothendieckTopology (Over S)) [J.Subcanonical] (P : PreRelation U) (q : U ⟶ M)
-    (h_equalizes : P.t ≫ q = P.s ≫ q)
-    (h_cover : Sieve.generate (Presieve.singleton q) ∈ J M)
-    (h_kernel : ∀ {W : Over S} (a b : W ⟶ U), a ≫ q = b ≫ q → P.pointRel W a b) :
-    (P.quotientSheafIsoOfCover J q h_equalizes h_cover h_kernel).hom =
-      P.quotientSheafDesc J q h_equalizes :=
-  rfl
-
-/-- The inverse map of `quotientSheafIsoOfCover` is the descended comparison. -/
-theorem quotientSheafIsoOfCover_inv {S : Scheme.{u}} {U M : Over S}
-    (J : GrothendieckTopology (Over S)) [J.Subcanonical] (P : PreRelation U) (q : U ⟶ M)
-    (h_equalizes : P.t ≫ q = P.s ≫ q)
-    (h_cover : Sieve.generate (Presieve.singleton q) ∈ J M)
-    (h_kernel : ∀ {W : Over S} (a b : W ⟶ U), a ≫ q = b ≫ q → P.pointRel W a b) :
-    (P.quotientSheafIsoOfCover J q h_equalizes h_cover h_kernel).inv =
-      P.quotientSheafInvOfCover J q h_cover h_kernel :=
   rfl
 
 end AlgebraicGeometry.Scheme.PreRelation

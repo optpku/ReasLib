@@ -23,7 +23,12 @@ ReasLib hosts the evolving shared library. Textbook inputs include [ReasBook](ht
 | Stacks source correspondence | **20,812 files** in `stacks_project/` |
 | Library entry | `import ReasLib` |
 
-The Stacks integration includes **unfinished proofs**. A module containing `sorry` can compile without establishing the affected statements; inspect the source before relying on a result. File counts describe repository modules, not counts of completed theorems or complete coverage of the original texts.
+## Branches and proof completeness
+
+- **`main`** contains the library after removing unfinished declarations and the related declarations or commands needed to keep it compilable. The retained declarations do not depend on `sorryAx`.
+- **[`with-incomplete-proofs`](https://github.com/optpku/ReasLib/tree/with-incomplete-proofs)** preserves the complete pre-cleanup `main` snapshot at `8121960193199c95d22bb99d6c0af80710485173`, including its unfinished proofs.
+
+The module layout and source provenance are retained on `main`; some modules contain only the completed subset of their original declarations. File counts describe repository modules, not counts of completed theorems or complete coverage of the original texts.
 
 ## Books
 

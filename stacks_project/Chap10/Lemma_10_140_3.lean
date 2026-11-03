@@ -22,13 +22,8 @@ interface.
 @[expose] public section
 
 /- Lemma 10.140.3: smoothness is equivalent to the upper Kähler-fiber dimension bound. -/
-@[stacks 00TT]
-#check @Algebra.IsSmoothAt.iff_finrank_kaehlerFiber_le_topologicalKrullDimAt
 
 /- Lemma 10.140.3: smoothness is equivalent to equality in the Kähler-fiber dimension bound. -/
-@[stacks 00TT]
-#check @Algebra.IsSmoothAt.iff_finrank_kaehlerFiber_eq_topologicalKrullDimAt
 
 /- Lemma 10.140.3: at a smooth prime, the prime localization is regular local. -/
-@[stacks 00TT]
-#check @Algebra.IsSmoothAt.isRegularLocalRing
+

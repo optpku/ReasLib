@@ -27,4 +27,4 @@ postcomposition. The reusable owner is stated for homological complexes of arbit
 #check (Homotopy.whisker a h b : Homotopy ((a ≫ f) ≫ b) ((a ≫ g) ≫ b))
 
 /- The component of the whiskered homotopy is the corresponding triple composite. -/
-#check @Homotopy.whisker_hom
+

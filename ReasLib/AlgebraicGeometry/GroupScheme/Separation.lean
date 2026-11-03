@@ -115,50 +115,6 @@ theorem quasiCompact_diagonal_of_quasiCompact_one {S : Scheme.{u}} (G : Grp (Ove
     MorphismProperty.of_isPullback sq.flip hη
   rwa [lift_id_id_left_eq_diagonal] at hdiag
 
-/-- The structure morphism of a group scheme is separated if and only if its identity section
-is a closed immersion. -/
-theorem isSeparated_iff_isClosedImmersion_one {S : Scheme.{u}} (G : Grp (Over S)) :
-    AlgebraicGeometry.IsSeparated G.X.hom ↔ IsClosedImmersion η[G.X].left := by
-  constructor
-  · intro hsep
-    exact @Scheme.Hom.Section.isClosedImmersion _ _ G.X.hom η[G.X].left hsep
-      (by simpa using Over.w η[G.X])
-  · intro hη
-    exact ⟨isClosedImmersion_diagonal_of_isClosedImmersion_one G hη⟩
-
-/-- The structure morphism of a group scheme is quasi-separated if and only if its identity
-section is quasi-compact. -/
-theorem quasiSeparated_iff_quasiCompact_one {S : Scheme.{u}} (G : Grp (Over S)) :
-    QuasiSeparated G.X.hom ↔ QuasiCompact η[G.X].left := by
-  constructor
-  · intro hqs
-    exact @Scheme.Hom.Section.quasiCompact _ _ G.X.hom η[G.X].left hqs
-      (by simpa using Over.w η[G.X])
-  · intro hη
-    exact ⟨quasiCompact_diagonal_of_quasiCompact_one G hη⟩
-
-/-- A group scheme with closed identity section has separated structure morphism. -/
-instance instIsSeparatedOfIsClosedImmersionOne {S : Scheme.{u}} (G : Over S) [GrpObj G]
-    [IsClosedImmersion η[G].left] : AlgebraicGeometry.IsSeparated G.hom :=
-  (isSeparated_iff_isClosedImmersion_one (Grp.mk G)).2 inferInstance
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The underlying scheme of a group scheme over a field is separated. -/
-instance instIsSeparated {k : Type u} [Field k] (G : SchemeOverField k) [GrpObj G] :
-    G.left.IsSeparated := by
-  have hη : IsClosedImmersion η[G].left :=
-    isClosedImmersion_of_comp_eq_id (Y := Spec (.of k)) G.hom η[G].left (by simp)
-  have hG : AlgebraicGeometry.IsSeparated G.hom :=
-    (isSeparated_iff_isClosedImmersion_one (Grp.mk G)).2 hη
-  refine ⟨?_⟩
-  simpa using IsSeparated.stableUnderComposition.comp_mem G.hom
-    (terminal.from (Spec (.of k))) hG inferInstance
-
-/-- A group scheme with quasi-compact identity section has quasi-separated structure morphism. -/
-instance instQuasiSeparatedOfQuasiCompactOne {S : Scheme.{u}} (G : Over S) [GrpObj G]
-    [QuasiCompact η[G].left] : QuasiSeparated G.hom :=
-  (quasiSeparated_iff_quasiCompact_one (Grp.mk G)).2 inferInstance
-
 end
 
 end AlgebraicGeometry.GroupScheme

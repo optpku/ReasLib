@@ -22,5 +22,4 @@ blowup-chart API.
 
 /- Lemma 15.26.4: local freeness of rank `k` away from the `k`th Fitting locus makes every
 corresponding affine-chart strict transform finite locally free of rank `k`. -/
-@[stacks 0CZN "Lemma 15.26.4"]
-#check @AffineBlowupChart.StrictTransform.finiteLocallyFreeOfRank
+

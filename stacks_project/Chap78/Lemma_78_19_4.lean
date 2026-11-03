@@ -31,23 +31,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.PreRelation
 and a morphism `q : U.left ⟶ M` equalize `s` and `t`, `q` is a surjection of fppf sheaves, and
 the induced map `(t, s) : R ⟶ U ×_M U` is a surjection of fppf sheaves, then the canonical
 comparison `U/R ⟶ toSheaf.obj M` is an isomorphism of fppf sheaves. -/
-@[stacks 044M]
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.quotientSheafDesc_isIso_of_locallySurjective :
-  ∀ {S : Scheme.{u}}
-    {B : AlgebraicSpace S} {U : Over B} (P : PreRelation U) {M : AlgebraicSpace S}
-    (q : U.left ⟶ M) (h_equalizes : P.t.left ≫ q = P.s.left ≫ q)
-    (h_q : Sheaf.IsLocallySurjective (toSheaf.map q))
-    (h_kernel : Sheaf.IsLocallySurjective
-      (toSheaf.map (P.kernelPairLift q h_equalizes))),
-    IsIso (P.quotientSheafDesc q h_equalizes))
-
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.quotientSheafDesc_isIso :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U : Over B}
-    (P : PreRelation U) {M : AlgebraicSpace S} (q : U.left ⟶ M)
-    (h_equalizes : P.t.left ≫ q = P.s.left ≫ q)
-    [h_q : Sheaf.IsLocallySurjective (toSheaf.map q)]
-    [h_kernel : Sheaf.IsLocallySurjective
-      (toSheaf.map (P.kernelPairLift q h_equalizes))],
-    IsIso (P.quotientSheafDesc q h_equalizes))
 
 end AlgebraicGeometry.AlgebraicSpace.PreRelation

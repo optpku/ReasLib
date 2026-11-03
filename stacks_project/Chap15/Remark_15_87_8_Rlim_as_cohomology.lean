@@ -37,13 +37,4 @@ the natural-number site is only its specialization.
 @[stacks 091A]
 #check @CategoryTheory.DerivedLimit.NaturalNumbersSite.GlobalSections.isoLimit
 
-@[stacks 091A]
-#check @CategoryTheory.DerivedLimit.NaturalNumbersSite.Comparison.rightDerived_iso_cohomology
-
-#check @CategoryTheory.DerivedLimit.NaturalNumbersSite.Comparison.rightDerived_obj_iso_cohomology
-
-#check @CategoryTheory.Sheaf.globalSectionsExtZeroEquiv
-#check @CategoryTheory.Sheaf.globalSectionsNatIsoExtZero
-#check @CategoryTheory.Sheaf.rightDerivedGlobalSections_isIsomorphic_functorH
-
 end

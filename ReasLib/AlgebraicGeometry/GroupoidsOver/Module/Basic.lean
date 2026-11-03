@@ -17,14 +17,4 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}}
 
-/-- The category of presheaves of modules over the structure sheaf of a category
-fibred in groupoids over the big fppf site of a scheme. -/
-abbrev PMod (X : GroupoidsOver S) :=
-  PresheafOfModules.{z} (structureSheaf X).obj
-
-/-- The category of fppf sheaves of modules over the structure sheaf of a
-category fibred in groupoids over the big fppf site of a scheme. -/
-abbrev Mod (X : GroupoidsOver S) :=
-  SheafOfModules.{z} (structureSheaf X)
-
 end AlgebraicGeometry.GroupoidsOver

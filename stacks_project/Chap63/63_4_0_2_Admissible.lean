@@ -35,10 +35,6 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f]
 variable (V : Y.Etale)
 
 /- Admissible finite supports on a base change. -/
-#check (AlgebraicGeometry.Scheme.Etale.FiniteSupport.Admissible f V : Type u)
-
-#check (AlgebraicGeometry.Scheme.Etale.FiniteSupport.Admissible.toIndexEquiv f V :
-  Admissible f V ≃ FiniteSupportColimit.Index f V)
 
 end FiniteSupport
 end AlgebraicGeometry.Scheme.Etale

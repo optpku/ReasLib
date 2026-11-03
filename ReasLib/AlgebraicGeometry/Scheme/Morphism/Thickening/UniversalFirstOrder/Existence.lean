@@ -17,11 +17,4 @@ universe u
 
 namespace AlgebraicGeometry.FormallyUnramified
 
-/-- A formally unramified morphism of schemes admits a universal first-order
-thickening of its source over its target. -/
-theorem existsUniversalFirstOrderThickening {X Z : Scheme.{u}} (h : Z ⟶ X)
-    [FormallyUnramified h] :
-    ∃ T : Thickening.Over X,
-      T.left = Over.mk h ∧ Thickening.IsUniversalFirstOrder T := sorry
-
 end AlgebraicGeometry.FormallyUnramified

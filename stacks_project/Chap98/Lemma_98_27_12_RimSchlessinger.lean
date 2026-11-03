@@ -20,6 +20,3 @@ universe u v
   ∀ {S : Scheme.{u}} (X : Over S) [IsLocallyNoetherian X.left],
     (AlgebraicGeometry.Scheme.Over.locallyNoetherian S).FullSubcategory)
 
-#check (AlgebraicGeometry.Scheme.Over.HasRimSchlessinger :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S],
-    ((AlgebraicGeometry.Scheme.Over.locallyNoetherian S).FullSubcategoryᵒᵖ ⥤ Type v) → Prop)

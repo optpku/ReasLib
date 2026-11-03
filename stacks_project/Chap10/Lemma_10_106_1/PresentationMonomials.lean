@@ -36,5 +36,3 @@ the theorem that this map is bijective.
 
 #check @Ideal.AssociatedGraded.Presentation.map_bijective_iff_injective
 
-@[stacks 00NO "regular-parameter presentation is bijective"]
-#check @IsLocalRing.IsRegularSystemOfParameters.associatedGradedMap_bijective

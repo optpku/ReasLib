@@ -42,19 +42,7 @@ section
 
 variable {R : Type u} [CommRing R]
 
-/-- Stacks 091L: fixed-left derived tensoring by a constant derived module preserves the
-stagewise pro-isomorphism condition on derived sequential module systems. -/
-@[stacks 091L]
-instance SequentialModule.tensorLeftFactor
-    (K : DerivedCategory (ModuleCat R)) :
-    (DerivedLimit.Pro.isomorphisms (ModuleCat R)).IsPreservedBy
-      (DerivedLimit.tensorLeftFactor K) := sorry
-
-#synth MonoidalPreadditive (SequentialInverseSystem (ModuleCat R))
 #synth HasDerivedCategory (SequentialInverseSystem (ModuleCat R))
-#synth DerivedTensor.Has (C := SequentialInverseSystem (ModuleCat R))
-#synth DerivedTensor.Right.Has (C := SequentialInverseSystem (ModuleCat R))
-#synth DerivedTensor.Left.Has (C := SequentialInverseSystem (ModuleCat R))
 
 end
 

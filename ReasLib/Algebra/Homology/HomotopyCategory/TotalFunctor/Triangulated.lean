@@ -41,22 +41,4 @@ variable (tensor : 𝒜 ⥤ ℬ ⥤ 𝒞)
   [∀ (X : CochainComplex 𝒜 ℤ) (Y : CochainComplex ℬ ℤ),
     CochainComplex.HasMapBifunctor X Y tensor]
 
-/-- Fixed-left bifunctor totalization is an exact functor on homotopy categories. -/
-@[stacks 0G6E, stacks 064J "exactness of left fixed-factor bifunctor totalization"]
-noncomputable instance leftFixedIsTriangulated
-    [HasZeroObject ℬ] [HasZeroObject 𝒞]
-    [HasBinaryBiproducts ℬ] [HasBinaryBiproducts 𝒞]
-    (X : CochainComplex 𝒜 ℤ) :
-    (leftFixed tensor X).IsTriangulated := sorry
-
-/-- Fixed-right bifunctor totalization is an exact functor on homotopy categories. -/
-@[stacks 0G6E, stacks 064J "exactness of right fixed-factor bifunctor totalization"]
-noncomputable instance rightFixedIsTriangulated
-    [HasZeroObject 𝒜] [HasZeroObject 𝒞]
-    [HasBinaryBiproducts 𝒜] [HasBinaryBiproducts 𝒞]
-    (Y : CochainComplex ℬ ℤ) :
-    (rightFixed tensor Y).IsTriangulated := sorry
-
-
-
 end CategoryTheory.Functor.Homotopy.BifunctorTotal

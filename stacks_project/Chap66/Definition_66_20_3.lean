@@ -23,7 +23,4 @@ at which the geometric stalk is nonzero for any (some) geometric point over that
 
 /- Definition 66.20.3 (2): the support of a section is the closed complement of the largest
 open on which the section restricts to zero. -/
-@[stacks 04KA] #check (AlgebraicGeometry.AlgebraicSpace.abelianSheafSectionSupport :
-  {S : Scheme.{u}} → {X : AlgebraicSpace S} →
-    (F : Sheaf (AlgebraicSpace.smallEtaleTopology X) AddCommGrpCat.{u + 1}) →
-    (U : AlgebraicSpace.smallEtaleSite X) → F.obj.obj (op U) → Closeds U.left.left)
+

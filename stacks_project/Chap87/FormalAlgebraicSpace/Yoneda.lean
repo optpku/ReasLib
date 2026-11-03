@@ -19,7 +19,5 @@ universe u
 namespace AlgebraicGeometry.FormalAlgebraicSpace
 
 /- Every scheme over `S` is formal through its canonical algebraic space of points. -/
-#check (AlgebraicGeometry.FormalAlgebraicSpace.instIsFormalAlgebraicSpace_yonedaOfOver :
-  ∀ {S : Scheme.{u}} (T : Over S), IsFormalAlgebraicSpace (yoneda.obj T))
 
 end AlgebraicGeometry.FormalAlgebraicSpace

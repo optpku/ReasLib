@@ -36,21 +36,8 @@ variable {M : Type w} [AddCommGroup M] [Module R M]
 
 /- Lemma 15.91.4 (0BNN): finite generation over `R` is equivalent to
 finite generation after base change to `R' × R_f`. -/
-@[stacks 0BNN "finite generation over a Beauville-Laszlo cover"]
-#check (finite_iff_tensorProduct_prod_of_principalPowerQuotientMap_bijective
-    φ f hquot :
-  let _ : Algebra R R' := φ.toAlgebra
-  Module.Finite R M ↔
-    Module.Finite (R' × Localization.Away f)
-      ((R' × Localization.Away f) ⊗[R] M))
 
 /- In particular, finiteness after base change to the principal-adic
 completion and the away localization implies finiteness over `R`. -/
-@[stacks 0BNN "finite generation from principal-adic gluing data"]
-#check (finite_of_tensorProduct_principalAdicCompletion_prod f :
-  Module.Finite
-      (principalAdicCompletion f × Localization.Away f)
-      ((principalAdicCompletion f × Localization.Away f) ⊗[R] M) →
-    Module.Finite R M)
 
 end Lemma_15_91_4

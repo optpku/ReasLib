@@ -23,14 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-/-- A locally finitely presented morphism of algebraic spaces is universally open if its
-source carries a finite-type quasi-coherent module of full support that is flat over the
-target. -/
-theorem universallyOpen_of_flatOver_of_moduleSupport_eq_univ
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (F : X.Modules)
-    [F.IsQuasicoherent] [F.IsFiniteType] [LocallyOfFinitePresentation f]
-    (hsupp : moduleSupport F = Set.univ) (hflat : flatOver F f) :
-    UniversallyOpen f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

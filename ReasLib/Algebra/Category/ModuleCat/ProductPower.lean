@@ -27,12 +27,6 @@ variable (R : Type u) [CommRing R]
 noncomputable def piConst (I : Type u) : ModuleCat.{u} R ⥤ ModuleCat.{u} R :=
   Functor.const (Discrete I) ⋙ lim
 
-/-- The product-power functor is additive. -/
-noncomputable instance piConst_additive (I : Type u) : (piConst R I).Additive := sorry
-
-/-- The product-power functor is `R`-linear. -/
-noncomputable instance piConst_linear (I : Type u) : (piConst R I).Linear R := sorry
-
 /-- The product-power functor preserves finite colimits. -/
 noncomputable instance piConst_preservesFiniteColimits (I : Type u) :
     PreservesFiniteColimits (piConst R I) :=

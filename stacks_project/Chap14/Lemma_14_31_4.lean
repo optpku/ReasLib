@@ -30,6 +30,4 @@ variable [∀ n : ℕ, Fibration (f n)]
 
 /- Lemma 14.31.4: the inverse-limit projection to the initial stage of a countable tower of Kan
 fibrations is a Kan fibration. -/
-@[stacks 08NX]
-#check (SSet.modelCategoryQuillen.fibration.limitProjection f (i := 0) :
-  Fibration (limit.π (Functor.ofOpSequence f) (Opposite.op 0)))
+

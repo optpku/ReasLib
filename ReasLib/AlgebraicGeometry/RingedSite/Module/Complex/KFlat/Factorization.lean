@@ -34,42 +34,4 @@ variable {𝒪 : Sheaf J CommRingCat.{max u v}}
 variable [MonoidalCategory (ringedSiteModuleCategory J 𝒪)]
 variable [MonoidalPreadditive (ringedSiteModuleCategory J 𝒪)]
 
-/-- Lemma 21.17.17 (0G7D): a morphism from a K-flat complex factors up to homotopy through a
-quasi-isomorphism with K-flat source. -/
-@[stacks 0G7D "K-flat homotopy factorization"]
-theorem exists_homotopy_factorization_through_kFlat_quasiIso
-    (K L : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ)
-    (a : K ⟶ L) (hK : K.IsKFlat) :
-    ∃ (N : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ)
-      (b : K ⟶ N) (c : N ⟶ L),
-      Nonempty (Homotopy a (b ≫ c)) ∧ N.IsKFlat ∧ QuasiIso c := sorry
-
-/-- Lemma 21.17.17 (0G7D): if the source is termwise flat, the intermediate K-flat complex may be
-chosen termwise flat as well. -/
-@[stacks 0G7D "termwise-flat K-flat homotopy factorization"]
-theorem exists_termwiseFlat_homotopy_factorization_through_kFlat_quasiIso
-    (K L : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ)
-    (a : K ⟶ L) (hK : K.IsKFlat)
-    (hFlatK : IsTermwiseFlat K) :
-    ∃ (N : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ)
-      (b : K ⟶ N) (c : N ⟶ L),
-      Nonempty (Homotopy a (b ≫ c)) ∧
-      N.IsKFlat ∧
-      IsTermwiseFlat N ∧
-      QuasiIso c := sorry
-
-/-- Lemma 21.17.17 (0G7D): degreewise flatness is an equivalent source-facing form of the
-termwise-flat refinement. -/
-@[stacks 0G7D "degreewise-flat K-flat homotopy factorization"]
-theorem exists_homotopy_factorization_through_kFlat_quasiIso_of_termwiseFlat
-    (K L : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ)
-    (a : K ⟶ L) (hK : K.IsKFlat)
-    (hFlatK : ∀ n : ℤ, IsFlat 𝒪 (K.X n)) :
-    ∃ (N : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ)
-      (b : K ⟶ N) (c : N ⟶ L),
-      Nonempty (Homotopy a (b ≫ c)) ∧
-      N.IsKFlat ∧
-      (∀ n : ℤ, IsFlat 𝒪 (N.X n)) ∧
-      QuasiIso c := sorry
-
 end SheafOfModules.RingedSite

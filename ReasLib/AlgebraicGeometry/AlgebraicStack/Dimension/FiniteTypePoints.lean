@@ -28,15 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- For an open immersion `ι : V ⟶ X` of locally Noetherian algebraic stacks,
-every point `x` of `V` admits a finite-type point `x0` of `V` whose dimension
-in `X` equals the dimension of `V` at `x`. -/
-@[stacks 0DS1]
-theorem exists_isFiniteTypePoint_dimensionAt_eq {S : Scheme.{u}} {X V : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack V] [IsLocallyNoetherian X] [IsLocallyNoetherian V]
-    (ι : V ⟶ X) [OpenImmersion ι] (x : Points V) :
-    ∃ x0 : Points V, IsFiniteTypePoint x0 ∧
-      dimensionAt (Points.map ι x0) = dimensionAt x :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

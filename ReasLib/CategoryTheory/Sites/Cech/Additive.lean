@@ -36,21 +36,10 @@ section Base
 variable [HasFiniteProducts C] {ι : Type w} (family : ι → C)
 variable [HasProducts.{w} A]
 
-/-- The coefficient-independent Cech-complex functor is additive. -/
-@[stacks 00ZY "additivity of the coefficient-independent Cech-complex functor"]
-noncomputable instance cechComplexFunctor_additive :
-    (cechComplexFunctor family : (Cᵒᵖ ⥤ A) ⥤ CochainComplex A ℕ).Additive := sorry
-
 end Base
 
 variable (U : C) [HasFiniteProducts (Over U)]
 variable {ι : Type w} (family : ι → Over U)
 variable [HasProducts.{w} A]
-
-/-- The Cech-complex functor is additive in its preadditive presheaf coefficient. -/
-@[stacks 00ZY "additivity of the Cech-complex functor"]
-noncomputable instance complexFunctorAdditive :
-    (cechComplexOnPresheaves U family :
-      (Cᵒᵖ ⥤ A) ⥤ CochainComplex A ℕ).Additive := sorry
 
 end CategoryTheory.Cech

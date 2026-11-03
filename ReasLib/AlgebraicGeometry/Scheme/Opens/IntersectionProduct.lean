@@ -33,21 +33,4 @@ noncomputable def interToProduct (U V : X.Opens) :
     (Scheme.Hom.resLE (𝟙 X) U (U ⊓ V) inf_le_left)
     (Scheme.Hom.resLE (𝟙 X) V (U ⊓ V) inf_le_right)
 
-/-- The first projection of `interToProduct U V` is restriction to `U`. -/
-@[reassoc (attr := simp)]
-theorem interToProduct_fst (U V : X.Opens) :
-    interToProduct U V ≫ prod.fst =
-      Scheme.Hom.resLE (𝟙 X) U (U ⊓ V) inf_le_left := sorry
-
-/-- The second projection of `interToProduct U V` is restriction to `V`. -/
-@[reassoc (attr := simp)]
-theorem interToProduct_snd (U V : X.Opens) :
-    interToProduct U V ≫ prod.snd =
-      Scheme.Hom.resLE (𝟙 X) V (U ⊓ V) inf_le_right := sorry
-
-/-- On a separated scheme, the intersection of two opens is a closed subscheme of their
-product. -/
-instance interToProduct_isClosedImmersion [X.IsSeparated] (U V : X.Opens) :
-    IsClosedImmersion (interToProduct U V) := sorry
-
 end AlgebraicGeometry.Scheme.Opens

@@ -29,11 +29,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {V X : AlgebraicSpace S}
 
-/-- The unbounded derived adjunction `f^* ⊣ Rf_*` associated to an étale morphism of
-algebraic spaces. -/
-def restrictPushforwardDerivedAdjunction (f : V ⟶ X) [Etale f] :
-    restrictFunctorDerived f ⊣ moduleDerivedPushforward f :=
-  Adjunction.Derived.KInjective.adjunction
-    (ExactFunctor.of (restrictFunctor f)) (pushforward f) (restrictAdjunction f)
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

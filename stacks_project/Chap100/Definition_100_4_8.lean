@@ -18,7 +18,4 @@ open AlgebraicGeometry AlgebraicStack
 /- Definition 100.4.8: let `X` be an algebraic stack. The underlying topological
 space of `X` is the set of points `|X|` endowed with the topology constructed in
 Lemma 100.4.7. -/
-@[stacks 04Y8] #check
-  (AlgebraicGeometry.AlgebraicStack.instTopologicalSpacePoints :
-    {S : Scheme.{u}} → (X : GroupoidsOver S) → [AlgebraicStack X] →
-      TopologicalSpace (Points X))
+

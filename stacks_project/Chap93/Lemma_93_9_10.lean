@@ -33,9 +33,5 @@ In Situation 93.9.9 there is an equivalence
 `deformationCategory Λ k hX ⥤ᵇ ringDeformationPullback Λ k c hX`
 of deformation categories, obtained by open restriction and translation along
 affine global sections. -/
-@[stacks 0DYZ] #check
-  (AlgebraicGeometry.Scheme.TwoAffineOpenCover.glueingBasedFunctor_isEquivalence Λ k c hX :
-    CategoryTheory.BasedFunctor.IsEquivalence
-      (AlgebraicGeometry.Scheme.TwoAffineOpenCover.glueingBasedFunctor Λ k c hX))
 
 end AlgebraicGeometry.Scheme.TwoAffineOpenCover

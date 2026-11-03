@@ -12,10 +12,3 @@ universe u
 
 open CategoryTheory
 
-#check
-  (ArtinianLocalAlgCat.FiniteProjective.deformation :
-    ∀ {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
-      [Module.Finite Λ k] (V : Type u) [AddCommGroup V] [Module k V]
-      [FiniteDimensional k V],
-      CofiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u}
-        (ArtinianLocalAlgCat Λ k))

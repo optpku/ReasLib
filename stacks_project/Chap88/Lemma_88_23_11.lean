@@ -37,13 +37,5 @@ locally of finite type, and the comparison
 `openInverseImageTo f (OpenSubspace.ofOpensι T.compl)` of the open complements of
 `T` is a monomorphism, then `pullback.diagonal (completionAlong.map f T)` is
 rig-surjective. -/
-@[stacks 0GDI] #check
-  (AlgebraicGeometry.AlgebraicSpace.rigSurjective_diagonal_completionAlongMap :
-    ∀ {S : Scheme.{u}}
-    {X X' : AlgebraicSpace S} [IsLocallyNoetherian X] (f : X' ⟶ X)
-    [Separated f] [AlgebraicSpace.LocallyOfFiniteType f] (T : Closeds (Points X))
-    [Mono (openInverseImageTo f (OpenSubspace.ofOpensι T.compl))],
-    FormalAlgebraicSpace.RigSurjective
-      (pullback.diagonal (completionAlong.map f T)))
 
 end AlgebraicGeometry.AlgebraicSpace

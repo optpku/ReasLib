@@ -20,14 +20,4 @@ universe u v
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- A quasi-compact morphism between schemes locally of finite type over a universally catenary
-scheme sends a locally finite family of closed subsets to a locally finite family of closures of
-their images. -/
-theorem locallyFinite_closure_image
-    {S X Y : Scheme.{u}} [UniversallyCatenary S] (δ : S → ℤ) [IsDimensionFunction δ]
-    (pX : X ⟶ S) [LocallyOfFiniteType pX] (pY : Y ⟶ S) [LocallyOfFiniteType pY]
-    (f : X ⟶ Y) [QuasiCompact f] {I : Type v} (Z : I → Closeds X)
-    (hZ : LocallyFinite (fun i ↦ (Z i : Set X))) :
-    LocallyFinite (fun i ↦ closure (f.base '' (Z i : Set X))) := sorry
-
 end AlgebraicGeometry.Scheme.Hom

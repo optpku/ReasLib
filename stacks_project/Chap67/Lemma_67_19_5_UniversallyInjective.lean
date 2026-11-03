@@ -26,11 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.UniversallyInjective :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.universallyInjective_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    UniversallyInjective f ↔ universally pointsInjective f)
-
 end AlgebraicGeometry.AlgebraicSpace

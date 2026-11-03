@@ -27,25 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidAlgebraicSpace
 
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.toPreRelation :
-  ∀ {S : Scheme.{u}} [HasPullbacks (AlgebraicSpace S)] {B : AlgebraicSpace S},
-    (G : GroupoidAlgebraicSpace B) → AlgebraicSpace.PreRelation G.U)
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.toPreRelation_hom :
-  ∀ {S : Scheme.{u}} [HasPullbacks (AlgebraicSpace S)] {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B),
-    G.toPreRelation.hom = prod.lift G.t G.s)
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.toPreRelation_t :
-  ∀ {S : Scheme.{u}} [HasPullbacks (AlgebraicSpace S)] {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B), G.toPreRelation.t = G.t)
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.toPreRelation_s :
-  ∀ {S : Scheme.{u}} [HasPullbacks (AlgebraicSpace S)] {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B), G.toPreRelation.s = G.s)
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.toPreRelation_isPreEquivalence :
-  ∀ {S : Scheme.{u}} [HasPullbacks (AlgebraicSpace S)] {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B), G.toPreRelation.IsPreEquivalence)
-
 end AlgebraicGeometry.GroupoidAlgebraicSpace

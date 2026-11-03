@@ -17,8 +17,6 @@ variable {X : Type u} [TopologicalSpace X]
 
 /- Definition 111.6.26: a connected component is a maximal connected subset,
 equivalently the connected component of one of its points. -/
-@[stacks 027I] #check (maximal_isConnected_iff_eq_connectedComponent :
-  ∀ T : Set X, Maximal IsConnected T ↔ ∃ x : X, T = connectedComponent x)
 
 /- A topological space is connected when it is nonempty and not the union of
 two nonempty disjoint open subsets. -/

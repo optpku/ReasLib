@@ -17,10 +17,6 @@ universe u v
 closed and every point specializes to a unique closed point. -/
 @[stacks 096A] #check (WLocalSpace : ∀ (X : Type u) [TopologicalSpace X], Prop)
 
-#check (WLocalSpace.iff_of_spectral : ∀ {X : Type u}
-  [TopologicalSpace X] [SpectralSpace X], WLocalSpace X ↔
-  IsClosed (closedPoints X) ∧ ∀ x : X, ∃! y ∈ closedPoints X, x ⤳ y)
-
 /- Definition 61.2.3 (2): a continuous map of w-local spaces is w-local if it is
 spectral and sends closed points to closed points. -/
 @[stacks 096A] #check (IsWLocalMap : ∀ {X : Type u} {Y : Type v}

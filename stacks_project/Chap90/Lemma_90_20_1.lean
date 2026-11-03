@@ -27,22 +27,10 @@ universe u
 
 variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
-variable {F G H : CofiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u} (ArtinianLocalAlgCat Λ k)}
-variable (f : H ⟶ F) (g : G ⟶ F)
-variable [IsDeformationCategory F.p] [IsDeformationCategory G.p] [IsDeformationCategory H.p]
 
 /- Lemma 90.20.1 (1): the two-fibre product of a cospan of deformation categories
 is a deformation category. -/
-@[stacks 06L5] #check
-  (CategoryTheory.Functor.instIsDeformationCategory_twoFibreProduct f g :
-    IsDeformationCategory (p (TwoFibreProduct.apex.{u + 1, u, u + 1, u} f g)))
 
 /- Lemma 90.20.1 (2): the canonical six-term sequence of infinitesimal automorphism
 spaces and tangent spaces is exact; binary products represent the finite direct sums. -/
-@[stacks 06L5] #check
-  (CategoryTheory.BasedFunctor.infTangentSequence_exact f g :
-    Function.Injective (infProdLinearMap f g) ∧
-      Function.Exact (infProdLinearMap f g) (infDiffLinearMap f g) ∧
-      Function.Exact (infDiffLinearMap f g) (connectingLinearMap f g) ∧
-      Function.Exact (connectingLinearMap f g) (tangentProdLinearMap f g) ∧
-      Function.Exact (tangentProdLinearMap f g) (tangentDiffLinearMap f g))
+

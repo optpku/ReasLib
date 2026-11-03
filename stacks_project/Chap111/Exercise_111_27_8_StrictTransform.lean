@@ -34,9 +34,6 @@ open ReesAlgebra
     (toSpec I point).asIdeal =
       Ideal.comap (algebraMap A (reesAlgebra I)) point.asHomogeneousIdeal.toIdeal)
 
-#check (ReesAlgebra.toSpec_continuous :
-  ∀ {A : Type u} [CommRing A] (I : Ideal A), Continuous (toSpec I))
-
 #check (ReesAlgebra.openAway :
   {A : Type u} → [CommRing A] → Ideal A → Set (PrimeSpectrum A))
 

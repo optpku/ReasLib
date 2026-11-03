@@ -38,38 +38,4 @@ variable (𝒪 : Sheaf (⊥ : GrothendieckTopology C) CommRingCat.{max (max u v)
 variable [((⊥ : GrothendieckTopology C)).HasSheafCompose
   (forget₂ CommRingCat.{max (max u v) w} RingCat.{max (max u v) w})]
 
-/-- Coproducts indexed in the coefficient universe are exact for module sheaves on a chaotic
-site because they are computed objectwise. -/
-@[stacks 0GYW "exact coproducts on the chaotic module category",
-  stacks 0GZ0 "(1), arbitrary coproducts"]
-theorem ambientHasExactCoproducts
-    (I : Type (max (max u v) w)) :
-    HasExactColimitsOfShape (Discrete I)
-      (ringedSiteModuleCategory.{u, v, max (max u v) w, max (max u v) w}
-        (⊥ : GrothendieckTopology C) 𝒪) := sorry
-
-/-- The ambient derived category has all coproducts indexed in the coefficient universe. -/
-@[stacks 0GYW "coproducts in the ambient derived category",
-  stacks 0GZ0 "(1), ambient arbitrary coproducts"]
-theorem ambientDerivedHasCoproducts :
-    HasCoproducts.{max (max u v) w}
-      (RingedSite.Hom.ModuleDerived.{max (max u v) w}
-        (RingedSite.ofCommRingSheaf (⊥ : GrothendieckTopology C) 𝒪)) := sorry
-
-/-- Canonical quasi-coherence on the chaotic site is a triangulated object property. -/
-@[stacks 0GYW "triangulated canonical quasi-coherence", stacks 0GZ0 "(1), triangulated"]
-instance isTriangulated : ObjectProperty.IsTriangulated (isQuasiCoherent 𝒪) := sorry
-
-/-- Canonical quasi-coherence on the chaotic site is closed under `I`-indexed coproducts. -/
-@[stacks 0GYW "arbitrary coproducts", stacks 0GZ0 "(1), arbitrary coproducts"]
-instance isClosedUnderCoproducts (I : Type t) :
-    ObjectProperty.IsClosedUnderColimitsOfShape
-      (isQuasiCoherent 𝒪) (Discrete I) := sorry
-
-/-- The canonical quasi-coherent derived category has all coproducts indexed in the coefficient
-universe. -/
-@[stacks 0GYW "coproducts in canonical quasi-coherence",
-  stacks 0GZ0 "(1), quasi-coherent arbitrary coproducts"]
-instance hasCoproducts : HasCoproducts.{max (max u v) w} (QC 𝒪) := sorry
-
 end CategoryTheory.ModulesOnCategory.Chaotic

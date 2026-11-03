@@ -27,14 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.GLTwo.UpperTriangular
 
-/-- The source map of the action groupoid is smooth of relative dimension three. -/
-@[instance]
-theorem relationSource_smoothOfRelativeDimension (k : Type u) [Field k] :
-    SmoothOfRelativeDimension 3 (relation k).s.left := sorry
-
-/-- The target map of the action groupoid is smooth of relative dimension three. -/
-@[instance]
-theorem relationTarget_smoothOfRelativeDimension (k : Type u) [Field k] :
-    SmoothOfRelativeDimension 3 (relation k).t.left := sorry
-
 end AlgebraicGeometry.GLTwo.UpperTriangular

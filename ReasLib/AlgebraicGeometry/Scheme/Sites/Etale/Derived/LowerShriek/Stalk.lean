@@ -175,29 +175,14 @@ variable [HasSheafify X.smallEtaleTopology (ModuleCat.{u} Λ)]
   (smallEtalePullback (ambientToSource f ybar.hom (geometricFiberToPoint f ybar) (geometricFiberToX f ybar) (geometricFiber_isPullback f ybar) P)).op]
   [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (etaleRestriction (Of.ι P)).op]
-  [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
-  (etaleRestriction (interiorLift f ybar.hom (geometricFiberToPoint f ybar) (geometricFiberToX f ybar) (geometricFiber_isPullback f ybar) P)).op]
 
   [∀ F : X.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
   [∀ F : X.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
   (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
-  [∀ F : (Hom.geometricFiber f ybar).Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-  (etaleRestriction (interiorLift f ybar.hom (geometricFiberToPoint f ybar) (geometricFiberToX f ybar) (geometricFiber_isPullback f ybar) P)).op.HasLeftKanExtension F]
-  [∀ F : (Hom.geometricFiber f ybar).Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
-  (etaleRestriction (interiorLift f ybar.hom (geometricFiberToPoint f ybar) (geometricFiberToX f ybar) (geometricFiber_isPullback f ybar) P)).op.HasLeftKanExtension F]
+
   [∀ F : (Over.mk f).left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
-
-  [(etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ)).Additive]
-  [PreservesFiniteLimits (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-  [PreservesFiniteColimits (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-  [(etaleExtensionByZero (interiorLift f ybar.hom (geometricFiberToPoint f ybar) (geometricFiberToX f ybar) (geometricFiber_isPullback f ybar) P)
-    (ModuleCat.{u} Λ)).Additive]
-  [PreservesFiniteLimits
-  (etaleExtensionByZero (interiorLift f ybar.hom (geometricFiberToPoint f ybar) (geometricFiberToX f ybar) (geometricFiber_isPullback f ybar) P) (ModuleCat.{u} Λ))]
-  [PreservesFiniteColimits
-  (etaleExtensionByZero (interiorLift f ybar.hom (geometricFiberToPoint f ybar) (geometricFiberToX f ybar) (geometricFiber_isPullback f ybar) P) (ModuleCat.{u} Λ))]
 
   [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
@@ -229,7 +214,6 @@ variable [HasSheafify X.smallEtaleTopology (ModuleCat.{u} Λ)]
   [(etaleModulePushforward (ambientToBase f ybar.hom (geometricFiberToPoint f ybar) (geometricFiberToX f ybar) (geometricFiber_isPullback f ybar) P) Λ).Additive]
   [(etaleModulePushforward P.obj.right.hom Λ).Additive]
 
-
   [HasDerivedCategory (ModuleCat.{u} Λ)]
   [((sheafSections (Spec (CommRingCat.of ybar.K)).smallEtaleTopology (ModuleCat.{u} Λ)).obj
     (op (globalEtale (Spec (CommRingCat.of ybar.K))))).Additive]
@@ -242,133 +226,6 @@ variable [HasSheafify X.smallEtaleTopology (ModuleCat.{u} Λ)]
     (ComplexShape.up ℤ))]
 
 -- Match `Over.mk f` with the explicit over-object used by `baseChangeUnfolded`.
-set_option backward.isDefEq.respectTransparency false in
-/-- Objectwise comparison `(Rf_! K)_ȳ ⟶ RΓ_c(X_ȳ, K|_{X_ȳ})`, obtained by
-applying derived sections to lower-shriek base change on the geometric-fibre
-square. -/
-def etaleDerivedLowerShriekStalkCompactSupport_app (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    etaleDerivedGammaStalk ybar
-        ((etaleDerivedLowerShriek (Λ := Λ)
-          { left := X, right := ⟨⟨⟩⟩, hom := f } P).obj K) ⟶
-      (etaleDerivedGammaCompactSupport (Λ := Λ) (X := geometricFiberOverField f ybar)
-          (Compactification.geometricFiber f ybar P)).obj
-        ((etaleModuleDerivedInverseImage (geometricFiberToX f ybar) Λ).obj K) :=
-  (etaleDerivedGamma (Spec (CommRingCat.of ybar.K)) Λ).map
-    ((baseChangeUnfolded f ybar.hom (geometricFiberToPoint f ybar)
-        (geometricFiberToX f ybar) (geometricFiber_isPullback f ybar) P Λ).app K)
-
-/-- Canonical comparison of functors `D(X_étale, Λ) ⥤ D(Λ)` obtained by
-applying derived sections to lower-shriek base change on the geometric fibre. -/
-def etaleDerivedLowerShriekStalkCompactSupport :
-    (etaleDerivedLowerShriek (Λ := Λ)
-          { left := X, right := ⟨⟨⟩⟩, hom := f } P ⋙
-        etaleModuleDerivedInverseImage ybar.hom Λ ⋙
-        etaleDerivedGamma (Spec (CommRingCat.of ybar.K)) Λ) ⟶
-      (etaleModuleDerivedInverseImage (geometricFiberToX f ybar) Λ ⋙
-        etaleDerivedGammaCompactSupport (Λ := Λ) (X := geometricFiberOverField f ybar)
-          (Compactification.geometricFiber f ybar P)) where
-  app K := etaleDerivedLowerShriekStalkCompactSupport_app f ybar P Λ K
-  naturality := sorry
-
-/-- The objectwise comparison is the component of
-`etaleDerivedLowerShriekStalkCompactSupport`. -/
-theorem etaleDerivedLowerShriekStalkCompactSupport_app_eq
-    (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    etaleDerivedLowerShriekStalkCompactSupport_app f ybar P Λ K =
-      (etaleDerivedLowerShriekStalkCompactSupport f ybar P Λ).app K :=
-  sorry
-
-/-- On objects of `D⁺_tors(X_étale, Λ)`, the stalk comparison is an
-isomorphism. -/
-theorem isIso_etaleDerivedLowerShriekStalkCompactSupport_of_isGE_isTorsion
-    (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))) (h_tors : etaleDerivedIsTorsion K)
-    (n : ℤ) [hGE : DerivedCategory.IsGE K n] :
-    IsIso (etaleDerivedLowerShriekStalkCompactSupport_app f ybar P Λ K) :=
-  sorry
-
-/-- If `Λ` is torsion, the stalk comparison is an isomorphism on all of
-`D(X_étale, Λ)`. -/
-theorem isIso_etaleDerivedLowerShriekStalkCompactSupport_of_isTorsion
-    (hΛ : AddMonoid.IsTorsion Λ) (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    IsIso (etaleDerivedLowerShriekStalkCompactSupport_app f ybar P Λ K) :=
-  sorry
-
-/-- If `Λ` is torsion, the functorial stalk comparison is an isomorphism. -/
-theorem isIso_etaleDerivedLowerShriekStalkCompactSupport_natTrans_of_isTorsion
-    (hΛ : AddMonoid.IsTorsion Λ) :
-    IsIso (etaleDerivedLowerShriekStalkCompactSupport f ybar P Λ) :=
-  sorry
-
-/-- The geometric-stalk comparison is invertible at every admissible complex. -/
-instance etaleDerivedLowerShriekStalkCompactSupport_app_isIso
-    (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)))
-    [hK : Fact (Derived.compactSupportAdmissible X Λ K)] :
-    IsIso (etaleDerivedLowerShriekStalkCompactSupport_app f ybar P Λ K) := by
-  rcases hK.out with ⟨ht, n, hn⟩ | hΛ
-  · exact isIso_etaleDerivedLowerShriekStalkCompactSupport_of_isGE_isTorsion
-      f ybar P Λ K ht n (hGE := hn)
-  · exact isIso_etaleDerivedLowerShriekStalkCompactSupport_of_isTorsion
-      f ybar P Λ hΛ K
-
-/-- Torsion coefficients make the geometric-stalk comparison invertible as a
-natural transformation. -/
-instance etaleDerivedLowerShriekStalkCompactSupport_isIso
-    [hΛ : Fact (AddMonoid.IsTorsion Λ)] :
-    IsIso (etaleDerivedLowerShriekStalkCompactSupport f ybar P Λ) :=
-  isIso_etaleDerivedLowerShriekStalkCompactSupport_natTrans_of_isTorsion
-    f ybar P Λ hΛ.out
-
-/-- For a separated finite-type morphism, the geometric stalk of derived lower
-shriek of a bounded-below torsion complex is canonically isomorphic to the
-compactly supported cohomology of its geometric fibre. -/
-def etaleDerivedLowerShriekStalkCompactSupportIso
-    (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))) (h_tors : etaleDerivedIsTorsion K)
-    (n : ℤ) [hGE : DerivedCategory.IsGE K n] :
-    etaleDerivedGammaStalk ybar
-        ((etaleDerivedLowerShriek (Λ := Λ)
-          { left := X, right := ⟨⟨⟩⟩, hom := f } P).obj K) ≅
-      (etaleDerivedGammaCompactSupport (Λ := Λ) (X := geometricFiberOverField f ybar)
-          (Compactification.geometricFiber f ybar P)).obj
-        ((etaleModuleDerivedInverseImage (geometricFiberToX f ybar) Λ).obj K) :=
-  @asIso _ _ _ _
-    (etaleDerivedLowerShriekStalkCompactSupport_app f ybar P Λ K)
-    (isIso_etaleDerivedLowerShriekStalkCompactSupport_of_isGE_isTorsion
-      f ybar P Λ K h_tors n)
-
-/-- The forward map of `etaleDerivedLowerShriekStalkCompactSupportIso` is the
-stalk comparison `(Rf_! K)_ȳ ⟶ RΓ_c(X_ȳ, K|_{X_ȳ})`. -/
-theorem etaleDerivedLowerShriekStalkCompactSupportIso_hom
-    (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))) (h_tors : etaleDerivedIsTorsion K)
-    (n : ℤ) [hGE : DerivedCategory.IsGE K n] :
-    (etaleDerivedLowerShriekStalkCompactSupportIso f ybar P Λ K h_tors n).hom =
-      etaleDerivedLowerShriekStalkCompactSupport_app f ybar P Λ K :=
-  sorry
-
-/-- Over a torsion coefficient ring, the geometric stalk of derived lower shriek
-is canonically isomorphic to compactly supported geometric-fibre cohomology
-for every complex. -/
-def etaleDerivedLowerShriekStalkCompactSupportIso_of_isTorsion
-    (hΛ : AddMonoid.IsTorsion Λ) (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    etaleDerivedGammaStalk ybar
-        ((etaleDerivedLowerShriek (Λ := Λ)
-          { left := X, right := ⟨⟨⟩⟩, hom := f } P).obj K) ≅
-      (etaleDerivedGammaCompactSupport (Λ := Λ) (X := geometricFiberOverField f ybar)
-          (Compactification.geometricFiber f ybar P)).obj
-        ((etaleModuleDerivedInverseImage (geometricFiberToX f ybar) Λ).obj K) :=
-  @asIso _ _ _ _
-    (etaleDerivedLowerShriekStalkCompactSupport_app f ybar P Λ K)
-    (isIso_etaleDerivedLowerShriekStalkCompactSupport_of_isTorsion
-      f ybar P Λ hΛ K)
-
-/-- The forward map of
-`etaleDerivedLowerShriekStalkCompactSupportIso_of_isTorsion` is the stalk
-comparison `(Rf_! K)_ȳ ⟶ RΓ_c(X_ȳ, K|_{X_ȳ})`. -/
-theorem etaleDerivedLowerShriekStalkCompactSupportIso_of_isTorsion_hom
-    (hΛ : AddMonoid.IsTorsion Λ) (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    (etaleDerivedLowerShriekStalkCompactSupportIso_of_isTorsion f ybar P Λ hΛ
-        K).hom =
-      etaleDerivedLowerShriekStalkCompactSupport_app f ybar P Λ K :=
-  sorry
 
 end StalkComparison
 

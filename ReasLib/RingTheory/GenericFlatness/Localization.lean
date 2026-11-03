@@ -64,48 +64,6 @@ structure LocalizationCondition
       Localization.Away.Relative.algebraMapModule f
     Module.Free (Localization.Away f) (LocalizedModule.Away (algebraMap R S f) M)
 
-/-- Use a localization condition in the local typeclass context determined by its canonical
-principal-localization actions. -/
-noncomputable def LocalizationCondition.withInstances
-    {R : Type u} [CommSemiring R]
-    {S : Type v} [CommSemiring S] [Algebra R S]
-    {M : Type w} [AddCommMonoid M] [Module S M]
-    {f : R} (h : LocalizationCondition R S M f)
-    {P : Sort z}
-    (k :
-      -- Local instance justification (instance diamond): install the relative algebra action
-      -- determined by `R → S` while evaluating the continuation.
-      letI : Algebra (Localization.Away f) (Localization.Away (algebraMap R S f)) :=
-        Localization.Away.Relative.algebraMapAlgebra f
-      -- Local instance justification (instance diamond): install the relative module action
-      -- determined by `R → S` while evaluating the continuation.
-      letI : Module (Localization.Away f) (LocalizedModule.Away (algebraMap R S f) M) :=
-        Localization.Away.Relative.algebraMapModule f
-      -- Local instance justification (instance diamond): install scalar compatibility for the
-      -- selected relative algebra and module actions.
-      letI : IsScalarTower (Localization.Away f)
-          (Localization.Away (algebraMap R S f))
-          (LocalizedModule.Away (algebraMap R S f) M) :=
-        Localization.Away.Relative.mapModule_isScalarTower (algebraMap R S) f
-      -- Local instance justification (proof-local temporary data): expose the algebra finite-
-      -- presentation component of the condition only inside the continuation.
-      letI : Algebra.FinitePresentation (Localization.Away f)
-          (Localization.Away (algebraMap R S f)) := h.finitePresentationAlgebra
-      -- Local instance justification (proof-local temporary data): expose the module finite-
-      -- presentation component of the condition only inside the continuation.
-      letI : Module.FinitePresentation (Localization.Away (algebraMap R S f))
-          (LocalizedModule.Away (algebraMap R S f) M) := h.finitePresentationModule
-      -- Local instance justification (proof-local temporary data): expose the algebra freeness
-      -- component of the condition only inside the continuation.
-      letI : Module.Free (Localization.Away f) (Localization.Away (algebraMap R S f)) :=
-        h.freeAlgebra
-      -- Local instance justification (proof-local temporary data): expose the module freeness
-      -- component of the condition only inside the continuation.
-      letI : Module.Free (Localization.Away f)
-          (LocalizedModule.Away (algebraMap R S f) M) := h.freeModule
-      P) : P :=
-  k
-
 /-- The generic-flatness condition after localizing the base, target, and module away from
 `f`, evaluated at an arbitrary element of the localized base ring.  This fixes the unique
 relative `R_f`-algebra structure on `S_f` without installing a global instance. -/

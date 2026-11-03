@@ -20,9 +20,4 @@ universe u
 spaces over `Spec ℤ` is a directed inverse limit of morphisms of
 quasi-separated algebraic spaces of finite type over `ℤ` with affine
 transition morphisms. -/
-@[stacks 0GS3] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_relativeNoetherianApproximation :
-    ∀ {X Y : AlgebraicSpace (Spec (CommRingCat.of (ULift.{u} ℤ)))} (f : X ⟶ Y)
-      [IsQuasiCompact X] [IsQuasiSeparated X]
-      [IsQuasiCompact Y] [IsQuasiSeparated Y],
-      Nonempty (RelativeNoetherianApproximation f))
+

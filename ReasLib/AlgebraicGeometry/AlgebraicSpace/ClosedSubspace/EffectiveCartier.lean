@@ -27,21 +27,7 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The empty closed subspace, cut out by the unit ideal, is an effective Cartier
-divisor. -/
-theorem isEffectiveCartierDivisor_top {S : Scheme.{u}} {X : AlgebraicSpace S} :
-    IsEffectiveCartierDivisor
-      (ClosedSubspace.ofQuasiCoherentIdeal (⊤ : IdealSubobject X)).ι :=
-  sorry
-
 namespace ClosedSubspace
-
-/-- A closed subspace is an effective Cartier divisor exactly when the ideal sheaf of
-its inclusion is an invertible `𝒪_X`-module. -/
-theorem isEffectiveCartierDivisor_iff {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (Z : ClosedSubspace X) :
-    IsEffectiveCartierDivisor Z.ι ↔ isInvertibleObject (Hom.idealSheaf Z.ι) :=
-  sorry
 
 end ClosedSubspace
 

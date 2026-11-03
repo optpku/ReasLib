@@ -28,21 +28,6 @@ variable (Γ Λ k : Type u) [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup
 
 namespace ContinuousRep
 
-/-- The projection from discrete-continuous finite projective representations to
-Artinian local algebras satisfies the Rim-Schlessinger condition. -/
-instance instHasRimSchlessinger_forget : HasRimSchlessinger (forget Γ Λ k) := sorry
-
 variable {V : Type u} [AddCommGroup V] [Module k V] [FiniteDimensional k V]
-
-/-- The residue-fibre slice at a finite-dimensional discrete-continuous
-representation is a deformation category. -/
-instance instIsDeformationCategory_deformation
-    (ρ0 : Γ →* LinearMap.GeneralLinearGroup k V)
-    (hρ0 : IsContinuousDiscrete ρ0) :
-    IsDeformationCategory
-      (Over.forget (ofResidue Γ Λ k ρ0 hρ0) ⋙ forget Γ Λ k) :=
-  instIsDeformationCategory_overForget (forget Γ Λ k)
-    (Fiber.mk (rfl : (forget Γ Λ k).obj (ofResidue Γ Λ k ρ0 hρ0) =
-      ArtinianLocalAlgCat.residue Λ k))
 
 end ContinuousRep

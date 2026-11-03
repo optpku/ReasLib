@@ -27,44 +27,16 @@ open CategoryTheory AlgebraicGeometry AlgebraicSpace
 
 namespace AlgebraicGeometry.AlgebraicSpace.Etale
 
-/-- Étaleness of morphisms of algebraic spaces is étale-smooth local on the
-source-and-target. -/
-instance isEtaleSmoothLocalAtSourceAndTarget {S : Scheme.{u}} :
-    IsEtaleSmoothLocalAtSourceAndTarget (@Etale S : MorphismProperty (AlgebraicSpace S)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Etale
 
 namespace AlgebraicGeometry.AlgebraicSpace.FiniteType
-
-/-- The conjunction of being locally of finite type and locally quasi-finite
-for morphisms of algebraic spaces is étale-smooth local on the source-and-target. -/
-instance locallyQuasiFiniteIsEtaleSmoothLocalAtSourceAndTarget {S : Scheme.{u}} :
-    IsEtaleSmoothLocalAtSourceAndTarget
-      (@LocallyOfFiniteType S ⊓ @LocallyQuasiFinite S :
-        MorphismProperty (AlgebraicSpace S)) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace.FiniteType
 
 namespace AlgebraicGeometry.AlgebraicSpace.Unramified
 
-/-- Unramifiedness of morphisms of algebraic spaces is étale-smooth local on the
-source-and-target. -/
-instance isEtaleSmoothLocalAtSourceAndTarget {S : Scheme.{u}} :
-    IsEtaleSmoothLocalAtSourceAndTarget
-      (@Unramified S : MorphismProperty (AlgebraicSpace S)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Unramified
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsEtaleSmoothLocalAtSourceAndTarget
-
-/-- A morphism property of algebraic spaces that is smooth local on the
-source-and-target is a fortiori étale-smooth local on the source-and-target. -/
-instance (priority := 50) of_isSmoothLocalAtSourceAndTarget {S : Scheme.{u}}
-    {P : MorphismProperty (AlgebraicSpace S)} [IsSmoothLocalAtSourceAndTarget P] :
-    IsEtaleSmoothLocalAtSourceAndTarget P :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace.IsEtaleSmoothLocalAtSourceAndTarget

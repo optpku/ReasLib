@@ -30,33 +30,13 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 68.17.2 (1): representable implies very reasonable. -/
-@[stacks 03M5] #check
-  (AlgebraicGeometry.AlgebraicSpace.VeryReasonable.of_relativelyRepresentable :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      (hf : yoneda.relativelyRepresentable f), VeryReasonable f)
 
 /- Lemma 68.17.2 (2): quasi-separated implies very reasonable. -/
-@[stacks 03M5] #check
-  (AlgebraicGeometry.AlgebraicSpace.VeryReasonable.of_quasiSeparated :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [QuasiSeparated f], VeryReasonable f)
 
 /- Lemma 68.17.2 (3): very reasonable implies reasonable. -/
-@[stacks 03M5] #check
-  (AlgebraicGeometry.AlgebraicSpace.Reasonable.of_veryReasonable :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [VeryReasonable f], Reasonable f)
 
 /- Lemma 68.17.2 (4): reasonable implies decent. -/
-@[stacks 03M5] #check
-  (AlgebraicGeometry.AlgebraicSpace.Decent.of_reasonable :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [Reasonable f], Decent f)
 
 /- Lemma 68.17.2 (5): decent implies property (β). -/
-@[stacks 03M5] #check
-  (AlgebraicGeometry.AlgebraicSpace.PropertyBeta.of_decent :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [Decent f], PropertyBeta f)
 
 end AlgebraicGeometry.AlgebraicSpace

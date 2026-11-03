@@ -35,7 +35,4 @@ variable (n m : ℕ) (h : n < m)
 
 /- Example 14.11.2 (3): the identity simplex is the unique top-dimensional nondegenerate
 simplex of `Δ[n]`. -/
-@[stacks 0176 "Example 14.11.2 (3)"]
-#check (nonDegenerate.eq_singleton_identity n :
-  (Δ[n] : SSet.{u}).nonDegenerate n =
-    {objEquiv.symm (𝟙 ⦋n⦌)})
+

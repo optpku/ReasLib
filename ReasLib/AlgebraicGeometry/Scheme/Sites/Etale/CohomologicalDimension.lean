@@ -44,21 +44,6 @@ def cohomologicalDimension (X : Scheme.{u}) [CompactSpace X]
     [HasExt.{u} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})] : WithTop ℕ :=
   sInf {n : WithTop ℕ | cohomologicalDimensionBound X n}
 
-/-- The scheme-level cohomological dimension satisfies its defining vanishing bound. -/
-theorem cohomologicalDimension_isBound (X : Scheme.{u}) [CompactSpace X]
-    [QuasiSeparatedSpace X]
-    [HasSheafify X.smallEtaleTopology AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})] :
-    cohomologicalDimensionBound X (cohomologicalDimension X) := sorry
-
-/-- Every admissible vanishing bound is at least the scheme-level cohomological dimension. -/
-theorem cohomologicalDimension_le_of_bound (X : Scheme.{u}) [CompactSpace X]
-    [QuasiSeparatedSpace X] (n : WithTop ℕ)
-    [HasSheafify X.smallEtaleTopology AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})]
-    (hn : cohomologicalDimensionBound X n) :
-    cohomologicalDimension X ≤ n := sorry
-
 end AlgebraicGeometry.Scheme
 
 end

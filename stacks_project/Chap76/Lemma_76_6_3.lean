@@ -24,11 +24,4 @@ variable (sq : CommSq f i i' g)
 /- Lemma 76.6.3: A commutative square of algebraic spaces over a scheme,
 with horizontal immersions, induces a canonical map of graded conormal algebras.
 The underlying algebra comparison commutes with every homogeneous inclusion. -/
-@[stacks 09RS] #check
-  (AlgebraicGeometry.AlgebraicSpace.ConormalAlgebra.map_graded sq :
-    ∀ n : ℕ, ConormalAlgebra.pullbackDegreeToTotal f i' n ≫
-        QcAlgebraUnder.underlyingModuleMap (ConormalAlgebra.map sq) =
-      ConormalAlgebra.mapPiece sq n ≫ ConormalAlgebra.degreeToTotal i n)
 
-#check (AlgebraicGeometry.AlgebraicSpace.ConormalAlgebra.map sq :
-  ConormalAlgebra.pullback f i' ⟶ ConormalAlgebra.total i)

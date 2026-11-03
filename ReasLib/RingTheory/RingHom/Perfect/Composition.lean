@@ -21,13 +21,4 @@ universe u
 
 namespace RingHom.IsPerfectRingMap
 
-/-- Perfect ring maps are stable under composition. -/
-theorem stableUnderComposition :
-    RingHom.StableUnderComposition (@RingHom.IsPerfectRingMap) := sorry
-
-/-- The composite of two perfect ring maps is perfect. -/
-instance comp {A B C : Type u} [CommRing A] [CommRing B] [CommRing C]
-    (f : A →+* B) (g : B →+* C) [f.IsPerfectRingMap]
-    [g.IsPerfectRingMap] : (g.comp f).IsPerfectRingMap := sorry
-
 end RingHom.IsPerfectRingMap

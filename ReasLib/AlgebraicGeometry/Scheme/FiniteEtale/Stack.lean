@@ -27,8 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.FiniteEtale
 
-/-- The target projection of finite étale morphisms over `S` is a stack on the fppf site. -/
-instance instIsStackOnSite (S : Scheme.{u}) :
-    IsStack.OnSite (Scheme.fppfTopology.over S) (p S) := sorry
-
 end AlgebraicGeometry.Scheme.FiniteEtale

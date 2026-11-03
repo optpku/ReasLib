@@ -23,11 +23,4 @@ chain.
 
 open scoped AffineBlowupChart TensorProduct
 
-@[stacks 0BIP] #check @AffineBlowupChart.BaseChange.tensorMap.surjective
-#check @AffineBlowupChart.BaseChange.tensorMap.ker_eq_powerTorsion
-#check @AffineBlowupChart.BaseChange.tensorMap.mem_ker_iff
-#check @AffineBlowupChart.BaseChange.tensorMap.ker_eq_primaryComponent
-#check @AffineBlowupChart.BaseChange.quotientMap.bijective
-#check @AffineBlowupChart.BaseChange.quotientMap.equiv
-
 end

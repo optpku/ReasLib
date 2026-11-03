@@ -20,10 +20,4 @@ The concrete closed dual and its exact-pairing laws are maintained by the reusab
 /- Example 21.48.2: a locally strictly perfect complex `F` has canonical dual
 `MonoidalClosed.dual F`; the maps `𝟙_ ⟶ F ⊗ MonoidalClosed.dual F` and
 `MonoidalClosed.dual F ⊗ F ⟶ 𝟙_` form `ExactPairing F (MonoidalClosed.dual F)`. -/
-@[stacks 0FPR]
-#check @RingedSite.CochainComplex.IsLocallyStrictlyPerfect.rightExactPairing
-#check @RingedSite.CochainComplex.IsLocallyStrictlyPerfect.rightExactPairing_nonempty
-#check @RingedSite.CochainComplex.IsLocallyStrictlyPerfect.isRightDualizable
 
-#check @CategoryTheory.MonoidalClosed.Dual.exactPairing_coevaluation
-#check @CategoryTheory.MonoidalClosed.Dual.exactPairing_evaluation

@@ -26,8 +26,4 @@ universe u
 /- Lemma 108.6.1: for `n ≥ 0`, `r ≥ 1`, and rational Hilbert polynomial `P`, the algebraic
 space `Quot^P` of quotients of `𝒪_{P^n_ℤ}^{⊕ r}` with Hilbert polynomial `P` is
 proper over `Spec(ℤ)`. -/
-@[stacks 0DPA]
-#check (AlgebraicGeometry.AlgebraicSpace.Quot.quotHilbertProjective_isProperOver :
-  ∀ (n r : ℕ) (hr : 1 ≤ r) (P : Polynomial ℚ),
-    IsProperOver (AlgebraicGeometry.AlgebraicSpace.Quot.quotHilbertProjective n r P).toFunctor)
 

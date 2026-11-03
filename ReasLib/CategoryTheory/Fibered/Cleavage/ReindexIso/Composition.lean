@@ -119,21 +119,6 @@ theorem Reindex.compIsoApp.inv.fac
         χ.cartesianHom g (f⁎[χ] x) ≫ χ.cartesianHom f x = _
   simp only [Iso.inv_hom_id_assoc]
 
-/-- Recover the reindexing factorization directly from its mathlib data owner. -/
-@[reassoc]
-private theorem reindex_map_fac
-    {U V : C} (f : V ⟶ U) {x y : Fiber p U} (φ : x ⟶ y) :
-    ((f⁎[χ]).map φ).1 ≫ χ.cartesianHom f y = χ.cartesianHom f x ≫ φ.1 := by
-  letI : p.IsStronglyCartesian f (χ.cartesianHom f y) :=
-    (χ.reindexLift f y).isStronglyCartesian
-  letI : p.IsStronglyCartesian f (χ.cartesianHom f x) :=
-    (χ.reindexLift f x).isStronglyCartesian
-  letI := φ.2
-  change IsStronglyCartesian.map p f (χ.cartesianHom f y)
-      (Category.id_comp f).symm (χ.cartesianHom f x ≫ φ.1) ≫
-        χ.cartesianHom f y = _
-  exact IsStronglyCartesian.fac p _ _ _ _
-
 /-- Cancel the iterated cartesian arrow among morphisms in its source fiber. -/
 private theorem comp_hom_ext
     {U V W : C} (f : V ⟶ U) (g : W ⟶ V) (x : Fiber p U)
@@ -149,90 +134,6 @@ private theorem comp_hom_ext
   apply Fiber.hom_ext
   exact IsCartesian.ext p (g ≫ f)
     (χ.cartesianHom g (f⁎[χ] x) ≫ χ.cartesianHom f x) φ.1 ψ.1 h
-
-/-- Naturality of the componentwise composition comparison. -/
-theorem Reindex.compIsoApp.hom.naturality
-    {U V W : C} (f : V ⟶ U) (g : W ⟶ V)
-    {x y : Fiber p U} (φ : x ⟶ y) :
-    ((g ≫ f)⁎[χ]).map φ ≫ (Reindex.compIsoApp χ f g y).hom =
-      (Reindex.compIsoApp χ f g x).hom ≫
-        (f⁎[χ] ⋙ g⁎[χ]).map φ := by
-  apply comp_hom_ext χ f g y
-  change
-    ((((g ≫ f)⁎[χ]).map φ).1 ≫ (Reindex.compIsoApp χ f g y).hom.1) ≫
-        χ.cartesianHom g (f⁎[χ] y) ≫ χ.cartesianHom f y =
-      ((Reindex.compIsoApp χ f g x).hom.1 ≫
-        ((g⁎[χ]).map ((f⁎[χ]).map φ)).1) ≫
-        χ.cartesianHom g (f⁎[χ] y) ≫ χ.cartesianHom f y
-  simp only [Category.assoc]
-  calc
-    (((g ≫ f)⁎[χ]).map φ).1 ≫ (Reindex.compIsoApp χ f g y).hom.1 ≫
-        χ.cartesianHom g (f⁎[χ] y) ≫ χ.cartesianHom f y =
-        (((g ≫ f)⁎[χ]).map φ).1 ≫ χ.cartesianHom (g ≫ f) y :=
-      congrArg ((((g ≫ f)⁎[χ]).map φ).1 ≫ ·) (Reindex.compIsoApp.hom.fac χ f g y)
-    _ = χ.cartesianHom (g ≫ f) x ≫ φ.1 := reindex_map_fac χ (g ≫ f) φ
-    _ = (Reindex.compIsoApp χ f g x).hom.1 ≫ χ.cartesianHom g (f⁎[χ] x) ≫
-        χ.cartesianHom f x ≫ φ.1 :=
-      (Reindex.compIsoApp.hom.fac_assoc χ f g x φ.1).symm
-    _ = (Reindex.compIsoApp χ f g x).hom.1 ≫ χ.cartesianHom g (f⁎[χ] x) ≫
-        ((f⁎[χ]).map φ).1 ≫ χ.cartesianHom f y :=
-      congrArg (fun k ↦ (Reindex.compIsoApp χ f g x).hom.1 ≫
-        χ.cartesianHom g (f⁎[χ] x) ≫ k) (reindex_map_fac χ f φ).symm
-    _ = (Reindex.compIsoApp χ f g x).hom.1 ≫ ((g⁎[χ]).map ((f⁎[χ]).map φ)).1 ≫
-        χ.cartesianHom g (f⁎[χ] y) ≫ χ.cartesianHom f y :=
-      congrArg ((Reindex.compIsoApp χ f g x).hom.1 ≫ ·)
-        ((Category.assoc _ _ _).symm.trans
-          (reindex_map_fac_assoc χ g ((f⁎[χ]).map φ) (χ.cartesianHom f y)).symm)
-
-/-- Inverse naturality of the componentwise composition comparison. This is the rewrite
-orientation used when a morphism has already been reindexed successively. -/
-theorem Reindex.compIsoApp.inv.naturality
-    {U V W : C} (f : V ⟶ U) (g : W ⟶ V)
-    {x y : Fiber p U} (φ : x ⟶ y) :
-    (f⁎[χ] ⋙ g⁎[χ]).map φ ≫ (Reindex.compIsoApp χ f g y).inv =
-      (Reindex.compIsoApp χ f g x).inv ≫
-        ((g ≫ f)⁎[χ]).map φ := by
-  exact (NatIso.ofComponents (F := (g ≫ f)⁎[χ]) (G := f⁎[χ] ⋙ g⁎[χ])
-    (Reindex.compIsoApp χ f g)
-    (fun ψ ↦ Reindex.compIsoApp.hom.naturality χ f g ψ)).inv.naturality φ
-
-/-- For composable `f : V ⟶ U` and `g : W ⟶ V`, a cleavage provides the canonical comparison
-`(g ≫ f)⁎[χ] ≅ f⁎[χ] ⋙ g⁎[χ]`. -/
-@[stacks 02XN, stacks 02XO "(1)"]
-noncomputable def Reindex.compIso
-    {U V W : C} (f : V ⟶ U) (g : W ⟶ V) :
-    (g ≫ f)⁎[χ] ≅ f⁎[χ] ⋙ g⁎[χ] :=
-  NatIso.ofComponents (Reindex.compIsoApp χ f g)
-    (fun φ ↦ Reindex.compIsoApp.hom.naturality χ f g φ)
-
-/-- The forward component of the bundled composition comparison is its named
-objectwise comparison. -/
-@[simp]
-theorem Reindex.compIso.hom.app
-    {U V W : C} (f : V ⟶ U) (g : W ⟶ V) (x : Fiber p U) :
-    (Reindex.compIso χ f g).hom.app x = (Reindex.compIsoApp χ f g x).hom := rfl
-
-/-- The inverse component of the bundled composition comparison is its named
-objectwise comparison. -/
-@[simp]
-theorem Reindex.compIso.inv.app
-    {U V W : C} (f : V ⟶ U) (g : W ⟶ V) (x : Fiber p U) :
-    (Reindex.compIso χ f g).inv.app x = (Reindex.compIsoApp χ f g x).inv := rfl
-
-/-- The composition comparison is uniquely characterized by its cartesian factorization. -/
-theorem Reindex.compIso.unique
-    {U V W : C} (f : V ⟶ U) (g : W ⟶ V)
-    (α : (g ≫ f)⁎[χ] ≅ f⁎[χ] ⋙ g⁎[χ])
-    (hα : ∀ x : Fiber p U,
-      (α.hom.app x).1 ≫ χ.cartesianHom g (f⁎[χ] x) ≫ χ.cartesianHom f x =
-        χ.cartesianHom (g ≫ f) x) :
-    α = Reindex.compIso χ f g := by
-  apply Iso.ext
-  apply NatTrans.ext
-  apply funext
-  intro x
-  apply comp_hom_ext χ f g x
-  exact (hα x).trans (Reindex.compIsoApp.hom.fac χ f g x).symm
 
 end Functor.Cleavage
 

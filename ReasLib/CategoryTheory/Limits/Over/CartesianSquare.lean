@@ -47,20 +47,4 @@ def pullbackMapIsoApp
   Over.isoMk (outer.isoIsPullback T U.left chosen)
     (outer.isoIsPullback_hom_fst T U.left chosen)
 
-/-- The cartesian pullback-postcomposition identification is natural in the slice object. -/
-theorem pullbackMapIso_naturality
-    (f : T ⟶ S) (g : S' ⟶ S) (f' : T' ⟶ S') (g' : T' ⟶ T)
-    (sq : IsPullback g' f' f g) {U V : Over S'} (φ : U ⟶ V) :
-    (Over.pullback f' ⋙ Over.map g').map φ ≫ (pullbackMapIsoApp f g f' g' sq V).hom =
-      (pullbackMapIsoApp f g f' g' sq U).hom ≫
-        (Over.map g ⋙ Over.pullback f).map φ := sorry
-
-/-- Pullback and postcomposition commute, up to natural isomorphism, around a cartesian square. -/
-def pullbackMapIso
-    (f : T ⟶ S) (g : S' ⟶ S) (f' : T' ⟶ S') (g' : T' ⟶ T)
-    (sq : IsPullback g' f' f g) :
-    Over.pullback f' ⋙ Over.map g' ≅ Over.map g ⋙ Over.pullback f :=
-  NatIso.ofComponents (pullbackMapIsoApp f g f' g' sq)
-    (pullbackMapIso_naturality f g f' g' sq)
-
 end CategoryTheory.Over

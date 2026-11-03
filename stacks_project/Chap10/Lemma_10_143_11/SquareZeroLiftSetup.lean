@@ -27,15 +27,6 @@ variable {Aprime : Type u} {A : Type v} {Bprime : Type w} {B : Type x}
 variable [CommRing Aprime] [CommRing A] [CommRing Bprime] [CommRing B]
 variable (g : Aprime →+* Bprime) (qA : Aprime →+* A) (qB : Bprime →+* B) (f : A →+* B)
 
-/-- Helper for Lemma 10.143.11: the mapped square-zero ideal acts trivially on the tensor model
-`S ⊗[R] I/I²`. -/
-lemma mapped_ideal_smul_tensor_cotangent_eq_zero
-    {R : Type*} [CommRing R]
-    {S : Type*} [CommRing S] [Algebra R S]
-    (I : Ideal R) (x : Ideal.map (algebraMap R S) I)
-    (m : S ⊗[R] I.Cotangent) :
-    (x : S) • m = 0 := sorry
-
 /-- Helper for Lemma 10.143.11: flat base change identifies `C ⊗[R] I/I²` with the cotangent
 space of the extended ideal inside the raw tensor-product model `C ⊗[R] R`. -/
 noncomputable def source_tensor_cotangent_equiv_of_flat
@@ -137,7 +128,6 @@ lemma isNilpotent_of_square_zero
     IsNilpotent I := by
   -- The source proof only needs nilpotence to invoke formal smoothness lifting.
   exact ⟨2, hI⟩
-
 
 end
 

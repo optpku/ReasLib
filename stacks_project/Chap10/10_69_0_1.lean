@@ -28,12 +28,8 @@ associated-graded comparison map.
 -/
 
 /- Lemma 10.69.0.1, tag `061N`: the associated-graded equation is the canonical comparison map. -/
-@[stacks 061N "associated-graded comparison map"]
-#check @QuasiRegular.comparisonMap
 
 /- The surjectivity fact is a reusable companion to the source equation. -/
-@[stacks 061N "surjectivity companion"]
-#check @QuasiRegular.comparisonMap_surjective
 
 end RingTheory.Sequence
 

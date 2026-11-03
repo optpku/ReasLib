@@ -25,13 +25,4 @@ namespace Ideal.Fiber
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Lemma 10.136.4: taking a residue-field fiber and localizing the target at
-`g` preserves the local complete-intersection condition exactly. -/
-@[stacks 00SO "local complete intersections on localized fibers"]
-theorem isLocalCompleteIntersection_localizationAway_iff
-    (p : Ideal R) [p.IsPrime] (g : S) :
-    IsLocalCompleteIntersection p.ResidueField (p.Fiber (Localization.Away g)) ↔
-      IsLocalCompleteIntersection p.ResidueField
-        (Localization.Away ((Algebra.TensorProduct.includeRight : S →ₐ[R] p.Fiber S) g)) := sorry
-
 end Ideal.Fiber

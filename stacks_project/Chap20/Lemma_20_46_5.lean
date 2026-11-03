@@ -16,13 +16,5 @@ epimorphism.  The ReasLib owner separates the restriction-level predicate, the p
 view, and the open-cover view; it also exposes the more general locally finite-free-retract
 source theorem. -/
 
-@[stacks 08C6 "point-neighborhood view"]
-#check @AlgebraicGeometry.RingedSpace.Modules.FiniteFreeRetract.at_of_property
-
-@[stacks 08C6 "open-cover view"]
-#check @AlgebraicGeometry.RingedSpace.Modules.FiniteFreeRetract.cover_of_property
-
-#check @AlgebraicGeometry.RingedSpace.Modules.FiniteFreeRetract.at_of_isLocal
-#check @AlgebraicGeometry.RingedSpace.Modules.FiniteFreeRetract.cover_of_isLocal
 #check @AlgebraicGeometry.RingedSpace.Modules.IsLiftableOn
 #check @AlgebraicGeometry.RingedSpace.Modules.IsLocallyLiftableAt

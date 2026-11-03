@@ -46,17 +46,4 @@ theorem isRelativeFinitePresentationApproximation_iff
         ∀ i, FinitePresentation (σ.app i) :=
   Iff.rfl
 
-/-- A quasi-compact, absolutely quasi-separated algebraic space mapping to an
-absolutely quasi-separated algebraic space is a directed inverse limit over
-the target with affine transitions and finite-presentation stages. -/
-theorem exists_relativeFinitePresentationApproximation
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X] [IsAbsolutelyQuasiSeparated Y] :
-    ∃ (I : Type u) (preorderI : Preorder I) (nonemptyI : Nonempty I)
-      (directedI : IsDirected I (· ≤ ·)) (D : OrderDual I ⥤ AlgebraicSpace S)
-      (π : (Functor.const (OrderDual I)).obj X ⟶ D)
-      (σ : D ⟶ (Functor.const (OrderDual I)).obj Y),
-      IsRelativeFinitePresentationApproximation f D π σ :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

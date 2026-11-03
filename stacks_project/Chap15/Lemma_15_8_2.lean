@@ -26,5 +26,4 @@ surjective finite free presentation.
 
 /- Lemma 15.8.2: the presentation-level Fitting ideal is independent of the chosen surjective
 finite free presentation. -/
-@[stacks 07Z8 "presentation independence"]
-#check @presentationFittingIdeal_eq_of_surjective
+

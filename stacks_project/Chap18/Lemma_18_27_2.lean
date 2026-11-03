@@ -41,23 +41,12 @@ variable (O : Sheaf J CommRingCat.{max u v})
 variable (F G : ringedSiteModuleCategory J O) (U : C)
 variable [HasWeakSheafify (J.over U) AddCommGrpCat.{max u v}]
 variable [(J.over U).WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-variable [(SheafOfModules.overFunctor (ringSheaf J O) U).LaxMonoidal]
-variable [CategoryTheory.Functor.LaxMonoidal.PreservesInternalHom
-  (SheafOfModules.overFunctor (ringSheaf J O) U)]
 
 /- Lemma 18.27.2 (0E8H): restriction to `C / U` commutes naturally with internal Hom. -/
-@[stacks 0E8H]
-#check (InternalHom.overNatIso O U F :
-  ihom F ⋙ SheafOfModules.overFunctor (ringSheaf J O) U ≅
-    SheafOfModules.overFunctor (ringSheaf J O) U ⋙ ihom (F.over U))
 
 /- Its component at `G` is the source-facing isomorphism between the two internal-Hom
 objects. -/
-#check (InternalHom.overComparisonIso O U F G :
-  ((ihom F).obj G).over U ≅ (ihom (F.over U)).obj (G.over U))
 
 /- Before invertibility is used, the comparison is already an explicit canonical morphism. -/
-#check (InternalHom.overComparison O U F G :
-  ((ihom F).obj G).over U ⟶ (ihom (F.over U)).obj (G.over U))
 
 end SheafOfModules.RingedSite

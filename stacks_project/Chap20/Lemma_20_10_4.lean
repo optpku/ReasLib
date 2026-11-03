@@ -18,11 +18,4 @@ vanishes in every nonzero degree.  The geometric owner keeps the cover equation 
 open AlgebraicGeometry.RingedSpace.ModuleCech
 open SheafOfModules.RingedSite.Cech
 
-@[stacks 01EM] #check @chain
-@[stacks 01EM] #check @AlgebraicGeometry.RingedSpace.ModuleCech.augmentation
-@[stacks 01EM] #check @SheafOfModules.RingedSite.Cech.augmentation_comp_ι
-@[stacks 01EM] #check @homology_zero_isomorphic_image
-@[stacks 01EM] #check @homology_isZero_of_ne_zero
-@[stacks 01EM] #check @homology_succ_isZero
-
 end

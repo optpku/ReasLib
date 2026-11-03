@@ -27,7 +27,4 @@ universe u
 
 /- Lemma 61.17.4: for a scheme `S` and `K` in `D(S.ProEt)`, the canonical map
 `K ⟶ Rπ_{S,*}(π_S⁻¹ K)` is an isomorphism. -/
-@[stacks 0F6A] #check
-  (AlgebraicGeometry.Scheme.ProEt.piDerivedAdjunction_unit_isIso :
-    ∀ (S : Scheme.{u}) (K : DerivedCategory (Sheaf (ProEt.topology S) AddCommGrpCat.{u + 1})),
-      IsIso ((ProEt.piDerivedAdjunction S).unit.app K))
+

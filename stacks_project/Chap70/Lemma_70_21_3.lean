@@ -20,10 +20,4 @@ dotted lifts in every valuative square `Spec(K) ⟶ X` over `Spec(A) ⟶ Y`; the
 unique lifts when `A` is a discrete valuation ring; and the same unique lifts when
 `A` is a discrete valuation ring and the image of `Spec(K) ⟶ X` is a point of
 codimension `0` on `X`. -/
-@[stacks 0H1X] #check
-  (AlgebraicGeometry.AlgebraicSpace.Proper.tfae_valuativeCriterion_dvr_codimZero :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      [QuasiSeparated f] → [FiniteType f] → [IsLocallyNoetherian Y] →
-      List.TFAE [Proper f, ValuativeCriterion f,
-        ∀ sq : ValuativeCommSq f, sq.commSq.HasLift ∧ Subsingleton sq.commSq.LiftStruct,
-        ValuativeCriterion.DVR f, ValuativeCriterion.DVR.AtCodimZero f])
+

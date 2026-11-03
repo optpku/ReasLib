@@ -73,31 +73,4 @@ theorem fiberOver_neighborhoodComparison_spec {S : Scheme.{u}}
       (congrArg (fun k ↦ m ≫ k) hf.2)).trans (Category.assoc _ _ _).symm).trans
       (congrArg (fun k ↦ k ≫ ofOverHomMk φ.schemeHom φ.fac_structure) hs.2)
 
-/-- The comparison is an isomorphism whenever its map of representative spectra
-is an isomorphism. -/
-theorem isIso_fiberOver_neighborhoodComparison {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : Y ⟶ X) {V : Over S}
-    (a : ofOver V ⟶ X) (v : V.left) {q : FieldValuedPoint X}
-    (φ : ((FieldValuedPoint.ofScheme
-      (Scheme.FieldValuedPoint.residuePoint v)).map a).Factorization q)
-    [IsIso φ.schemeHom] : IsIso (fiberOver_neighborhoodComparison f a v φ) := by
-  let p := FieldValuedPoint.ofScheme (Scheme.FieldValuedPoint.residuePoint v)
-  letI := isIso_fiberOver_mapSquare f a (overPullbackFst a (Over.mk f))
-    (overPullbackSnd a (Over.mk f)) p (ReasLibPullback.isPullback f a).w
-    (ReasLibPullback.isPullback f a)
-  letI := isIso_fiberOver_factor f φ
-  dsimp only [fiberOver_neighborhoodComparison]
-  infer_instance
-
-/-- Base change along an elementary étale neighbourhood of a decent algebraic
-space preserves the fibre over the distinguished residue-field point. -/
-theorem fiberOver_elementaryNeighborhood {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsDecent X] (f : Y ⟶ X) {x : Points X} (U : EtaleNeighborhood X x)
-    (hU : U.IsElementary) :
-    Nonempty
-      (fieldFiber (overPullbackSnd U.hom (Over.mk f))
-          (FieldValuedPoint.ofScheme (Scheme.FieldValuedPoint.residuePoint U.point)) ≅
-        fieldFiber f (FieldValuedPoint.residuePoint x)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

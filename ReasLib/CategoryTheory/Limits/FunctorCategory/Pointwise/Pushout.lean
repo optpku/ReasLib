@@ -96,65 +96,6 @@ noncomputable def evaluation.pushoutMap [HasPointwisePushout f g]
   pushout.map (f.app k) (g.app k) (f.app l) (g.app l)
     (X.map h) (Y.map h) (Z.map h) (f.naturality h).symm (g.naturality h).symm
 
-/-- The first inclusion commutes with `evaluation.pushoutMap`. -/
-@[reassoc (attr := simp), stacks 016W "first inclusion of the pointwise pushout map"]
-theorem evaluation.pushoutMap.inl [HasPointwisePushout f g]
-    {k l : K} (h : k ⟶ l) :
-    pushout.inl (f.app k) (g.app k) ≫ evaluation.pushoutMap f g h =
-      X.map h ≫ pushout.inl (f.app l) (g.app l) := sorry
-
-/-- The second inclusion commutes with `evaluation.pushoutMap`. -/
-@[reassoc (attr := simp), stacks 016W "second inclusion of the pointwise pushout map"]
-theorem evaluation.pushoutMap.inr [HasPointwisePushout f g]
-    {k l : K} (h : k ⟶ l) :
-    pushout.inr (f.app k) (g.app k) ≫ evaluation.pushoutMap f g h =
-      Y.map h ≫ pushout.inr (f.app l) (g.app l) := sorry
-
-/-- The first inclusion into `evaluation.pushoutIso` is the evaluated first inclusion. -/
-@[reassoc (attr := simp), stacks 016W]
-theorem evaluation.pushoutIso.inl
-    [HasPointwisePushout f g] (k : K) :
-    (pushout.inl f g).app k ≫ (evaluation.pushoutIso f g k).hom =
-      pushout.inl (f.app k) (g.app k) := sorry
-
-/-- The second inclusion into `evaluation.pushoutIso` is the evaluated second inclusion. -/
-@[reassoc (attr := simp), stacks 016W]
-theorem evaluation.pushoutIso.inr
-    [HasPointwisePushout f g] (k : K) :
-    (pushout.inr f g).app k ≫ (evaluation.pushoutIso f g k).hom =
-      pushout.inr (f.app k) (g.app k) := sorry
-
-/-- The inverse comparison carries the evaluated first inclusion back to the pointwise first
-inclusion. -/
-@[reassoc (attr := simp), stacks 016W "inverse pointwise pushout first inclusion"]
-theorem evaluation.pushoutIso.inl_inv
-    [HasPointwisePushout f g] (k : K) :
-    pushout.inl (f.app k) (g.app k) ≫ (evaluation.pushoutIso f g k).inv =
-      (pushout.inl f g).app k := sorry
-
-/-- The inverse comparison carries the evaluated second inclusion back to the pointwise second
-inclusion. -/
-@[reassoc (attr := simp), stacks 016W "inverse pointwise pushout second inclusion"]
-theorem evaluation.pushoutIso.inr_inv
-    [HasPointwisePushout f g] (k : K) :
-    pushout.inr (f.app k) (g.app k) ≫ (evaluation.pushoutIso f g k).inv =
-      (pushout.inr f g).app k := sorry
-
-/-- Under the evaluation comparisons, the structure map of a pushout of functors is the
-canonical map between the corresponding pointwise pushouts. -/
-@[reassoc, stacks 016W "comparison for a pointwise pushout structure map"]
-theorem evaluation.pushoutIso.map [HasPointwisePushout f g]
-    {k l : K} (h : k ⟶ l) :
-    (pushout f g).map h ≫ (evaluation.pushoutIso f g l).hom =
-      (evaluation.pushoutIso f g k).hom ≫ evaluation.pushoutMap f g h := sorry
-
-/-- The inverse pushout comparisons are natural in the evaluation object. -/
-@[reassoc, stacks 016W "inverse pointwise pushout structure map"]
-theorem evaluation.pushoutIso.inv_map [HasPointwisePushout f g]
-    {k l : K} (h : k ⟶ l) :
-    (evaluation.pushoutIso f g k).inv ≫ (pushout f g).map h =
-      evaluation.pushoutMap f g h ≫ (evaluation.pushoutIso f g l).inv := sorry
-
 end Pushout
 
 end CategoryTheory.Limits.FunctorCategory

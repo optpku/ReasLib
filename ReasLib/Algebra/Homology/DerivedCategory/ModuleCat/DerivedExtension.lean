@@ -77,37 +77,6 @@ noncomputable def iso (E F : DerivedExtension (R := R) (S := S) σ) :
     E.toFunctor ≅ F.toFunctor :=
   E.adjunction.leftAdjointUniq F.adjunction
 
-/-- The canonical isomorphism between two extension models commutes with transposition. -/
-theorem iso_hom_transpose (E F : DerivedExtension (R := R) (S := S) σ)
-    {K : DerivedCategory (ModuleCat.{u, u} R)}
-    {L : DerivedCategory (ModuleCat.{u, u} S)}
-    (f : K ⟶ (derivedRestrictionOfScalars σ).obj L) :
-    (E.iso F).hom.app K ≫ F.transpose f = E.transpose f := sorry
-
-/-- Invertibility of a transposed morphism is independent of the explicit derived extension
-model. -/
-theorem isIso_transpose_iff (E F : DerivedExtension (R := R) (S := S) σ)
-    {K : DerivedCategory (ModuleCat.{u, u} R)}
-    {L : DerivedCategory (ModuleCat.{u, u} S)}
-    (f : K ⟶ (derivedRestrictionOfScalars σ).obj L) :
-    IsIso (E.transpose f) ↔ IsIso (F.transpose f) := sorry
-
-/-- Transposing and then untransposing recovers the original morphism. -/
-@[simp]
-theorem untranspose_transpose (E : DerivedExtension (R := R) (S := S) σ)
-    {K : DerivedCategory (ModuleCat.{u, u} R)}
-    {L : DerivedCategory (ModuleCat.{u, u} S)}
-    (f : K ⟶ (derivedRestrictionOfScalars σ).obj L) :
-    E.untranspose (E.transpose f) = f := sorry
-
-/-- Untransposing and then transposing recovers the original morphism. -/
-@[simp]
-theorem transpose_untranspose (E : DerivedExtension (R := R) (S := S) σ)
-    {K : DerivedCategory (ModuleCat.{u, u} R)}
-    {L : DerivedCategory (ModuleCat.{u, u} S)}
-    (f : E.obj K ⟶ L) :
-    E.transpose (E.untranspose f) = f := sorry
-
 end DerivedExtension
 
 end CategoryTheory.ModuleCat

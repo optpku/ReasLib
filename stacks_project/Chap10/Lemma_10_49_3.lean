@@ -21,8 +21,3 @@ geometric-integrality criteria. Its three source clauses are represented by
 the two atomic shared equivalences, with the common left side understood once.
 -/
 
-@[stacks 0FWF "finite-extension criterion"]
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyIntegral.iff_isDomain_finiteExtension
-
-@[stacks 0FWF "algebraic-closure criterion"]
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyIntegral.iff_isDomain_algebraicClosure

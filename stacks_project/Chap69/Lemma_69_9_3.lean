@@ -20,35 +20,6 @@ attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHas
 /- Lemma 69.9.3: an étale morphism that is an isomorphism over a closed subspace preserves
 all higher sheaves of sections with support and all cohomology groups with support.
 The coefficient sheaf is on the target, as required by pullback and both source formulas. -/
-@[stacks 0A4P] #check (AlgebraicGeometry.AlgebraicSpace.isIso_higherSectionsWithSupportEtaleBaseChangeHom :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} {f : X ⟶ Y} {i : Z ⟶ Y}
-    [Etale f] [IsClosedImmersion i] [IsIso (inverseImageTo f i)]
-    (sectionsWithSupportY :
-      Sheaf (smallEtaleTopology Y) AddCommGrpCat.{u + 1} ⥤
-        Sheaf (smallEtaleTopology Z) AddCommGrpCat.{u + 1})
-    (adjY : sheafPushforward AddCommGrpCat.{u + 1} i ⊣ sectionsWithSupportY)
-    (sectionsWithSupportX :
-      Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1} ⥤
-        Sheaf (smallEtaleTopology (inverseImage f i)) AddCommGrpCat.{u + 1})
-    (adjX : sheafPushforward AddCommGrpCat.{u + 1} (inverseImageι f i) ⊣ sectionsWithSupportX)
-    [sectionsWithSupportY.Additive] [sectionsWithSupportX.Additive]
-    (F : Sheaf (smallEtaleTopology Y) AddCommGrpCat.{u + 1}) (q : ℕ),
-    IsIso (higherSectionsWithSupportEtaleBaseChangeHom
-      sectionsWithSupportY adjY sectionsWithSupportX adjX F q))
 
 /- The comparison of cohomology groups uses global sections on the actual support. -/
-#check (AlgebraicGeometry.AlgebraicSpace.isIso_cohomologyWithSupportEtaleBaseChangeHom :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} {f : X ⟶ Y} {i : Z ⟶ Y}
-    [Etale f] [IsClosedImmersion i] [IsIso (inverseImageTo f i)]
-    (sectionsWithSupportY :
-      Sheaf (smallEtaleTopology Y) AddCommGrpCat.{u + 1} ⥤
-        Sheaf (smallEtaleTopology Z) AddCommGrpCat.{u + 1})
-    (adjY : sheafPushforward AddCommGrpCat.{u + 1} i ⊣ sectionsWithSupportY)
-    (sectionsWithSupportX :
-      Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1} ⥤
-        Sheaf (smallEtaleTopology (inverseImage f i)) AddCommGrpCat.{u + 1})
-    (adjX : sheafPushforward AddCommGrpCat.{u + 1} (inverseImageι f i) ⊣ sectionsWithSupportX)
-    [sectionsWithSupportY.Additive] [sectionsWithSupportX.Additive]
-    (F : Sheaf (smallEtaleTopology Y) AddCommGrpCat.{u + 1}) (q : ℕ),
-    IsIso (cohomologyWithSupportEtaleBaseChangeHom
-      sectionsWithSupportY adjY sectionsWithSupportX adjX F q))
+

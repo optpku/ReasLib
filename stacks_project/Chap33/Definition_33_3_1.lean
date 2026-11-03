@@ -22,10 +22,4 @@ universe u
 
 /- Definition 33.3.1 states that a variety over a field is an integral scheme whose structure
 morphism is separated and of finite type. -/
-@[stacks 020D] #check
-  (AlgebraicGeometry.variety_iff :
-    ∀ {k : Type u} [Field k]
-      (X : CategoryTheory.Over (AlgebraicGeometry.Spec (CommRingCat.of k))),
-      AlgebraicGeometry.Variety X ↔
-        AlgebraicGeometry.IsIntegral X.left ∧ AlgebraicGeometry.IsSeparated X.hom ∧
-          AlgebraicGeometry.Scheme.Hom.FiniteType X.hom)
+

@@ -24,9 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.LocallyQuasiFinite
 
-/-- A locally finite-type morphism of schemes with locally finite fibres is
-ind-quasi-affine when it is separated. -/
-theorem indQuasiAffineHom {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    [LocallyQuasiFinite f] [IsSeparated f] : IndQuasiAffineHom f := sorry
-
 end AlgebraicGeometry.LocallyQuasiFinite

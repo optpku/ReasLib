@@ -25,8 +25,4 @@ namespace AlgebraicGeometry.Scheme.Modules.Flattening
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) (ℱ : X.Modules) [ℱ.IsQuasicoherent]
 
-/-- The flattening functor of a quasicoherent module is an fpqc sheaf. -/
-theorem functor_isSheaf_fpqc :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.over S) (functor f ℱ) := sorry
-
 end AlgebraicGeometry.Scheme.Modules.Flattening

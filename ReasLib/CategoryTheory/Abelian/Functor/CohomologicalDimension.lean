@@ -39,36 +39,6 @@ def MapsRightDerived (P : ObjectProperty A) (Q : ObjectProperty B) : Prop :=
 def HasCohomologicalDimensionLEOn (P : ObjectProperty A) (d : ℤ) : Prop :=
   ∀ n : ℕ, d < (n : ℤ) → ∀ ⦃X : A⦄, P X → IsZero ((F.rightDerived n).obj X)
 
-/-- Expansion of `MapsRightDerived` into its objectwise condition. -/
-@[stacks 0D6U "objectwise higher-direct-image condition"]
-theorem mapsRightDerived_iff (P : ObjectProperty A) (Q : ObjectProperty B) :
-    F.MapsRightDerived P Q ↔
-      ∀ (n : ℕ) ⦃X : A⦄, P X → Q ((F.rightDerived n).obj X) := sorry
-
-/-- Expansion of relative cohomological dimension into objectwise higher-derived vanishing. -/
-@[stacks 0D6U "objectwise relative vanishing condition"]
-theorem hasCohomologicalDimensionLEOn_iff (P : ObjectProperty A) (d : ℤ) :
-    F.HasCohomologicalDimensionLEOn P d ↔
-      ∀ (n : ℕ), d < (n : ℤ) → ∀ ⦃X : A⦄,
-        P X → IsZero ((F.rightDerived n).obj X) := sorry
-
-/-- The relative right-derived property is monotone in the source and target properties. -/
-@[stacks 0D6U "monotonicity of relative right-derived images"]
-theorem mapsRightDerived_mono
-    {P P' : ObjectProperty A} {Q Q' : ObjectProperty B}
-    (hP : P' ≤ P) (hQ : Q ≤ Q')
-    (h : F.MapsRightDerived P Q) :
-    F.MapsRightDerived P' Q' := sorry
-
-/-- A relative cohomological-dimension bound remains valid after weakening the source property or
-raising the bound. -/
-@[stacks 0D6U "monotonicity of relative cohomological dimension"]
-theorem hasCohomologicalDimensionLEOn_mono
-    {P P' : ObjectProperty A} {d d' : ℤ}
-    (hP : P' ≤ P) (hd : d ≤ d')
-    (h : F.HasCohomologicalDimensionLEOn P d) :
-    F.HasCohomologicalDimensionLEOn P' d' := sorry
-
 /-- The right-derived functors of `F` vanish in every natural-number degree strictly above `d`. -/
 def HasCohomologicalDimensionLE (d : ℤ) : Prop :=
   ∀ n : ℕ, d < (n : ℤ) → ∀ X : A, IsZero ((F.rightDerived n).obj X)

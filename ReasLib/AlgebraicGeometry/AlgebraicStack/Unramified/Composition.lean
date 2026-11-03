@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.Unramified
 
-/-- The composition of unramified morphisms of algebraic stacks is unramified. -/
-instance comp {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [Unramified f] [Unramified g] :
-    Unramified (f ≫ g) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.Unramified

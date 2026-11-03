@@ -96,10 +96,6 @@ def baseToZero (D : AbsoluteProjModel) : D.baseRing ⟶ D.degreeZeroRing :=
 def toSpecBase (D : AbsoluteProjModel) : D.proj ⟶ D.specBase :=
   D.toSpecZero ≫ AlgebraicGeometry.Spec.map D.baseToZero
 
-/-- The structural morphism of an explicit affine projective-spectrum model is separated. -/
-theorem isSeparated_toSpecBase (D : AbsoluteProjModel) :
-    IsSeparated D.toSpecBase := sorry
-
 end AbsoluteProjModel
 
 /-- An affine-local identification of a scheme morphism with the projective spectrum of an
@@ -167,11 +163,6 @@ theorem modelMorphism_eq (C : RelativeProjAffineChartAt p A s) :
     C.modelMorphism = (p ∣_ (C.baseOpen : S.Opens)) ≫ C.targetIso.hom :=
   C.localProj_comm
 
-/-- The restriction of a relatively presented projective-spectrum morphism to one of its
-affine base charts is separated. -/
-theorem isSeparated_restrict (C : RelativeProjAffineChartAt p A s) :
-    IsSeparated (p ∣_ (C.baseOpen : S.Opens)) := sorry
-
 end RelativeProjAffineChartAt
 
 /-- A presentation of a scheme morphism as a relative projective spectrum, including its graded
@@ -206,16 +197,6 @@ quasi-coherent. -/
 theorem degreePiece_isQuasicoherent (P : RelativeProjPresentation p) (d : ℕ) :
     (P.degreePiece d).IsQuasicoherent :=
   P.algebra_isQuasicoherent (Int.ofNat d)
-
-/-- The affine base charts in a relative projective-spectrum presentation cover the base
-scheme. -/
-theorem iSup_affineChart_eq_top (P : RelativeProjPresentation p) :
-    ⨆ s : S, ((P.affineChart s).baseOpen : S.Opens) = ⊤ := sorry
-
-/-- A morphism admitting a relative projective-spectrum presentation is separated. -/
-@[stacks 01O2 "relative projective spectra are separated"]
-theorem isSeparated (P : RelativeProjPresentation p) :
-    IsSeparated p := sorry
 
 end RelativeProjPresentation
 

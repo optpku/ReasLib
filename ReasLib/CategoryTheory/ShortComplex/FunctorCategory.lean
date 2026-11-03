@@ -46,38 +46,14 @@ section Abelian
 variable [Abelian C]
 
 /- Exactness in a functor category is detected pointwise. -/
-/-- Exactness of a functor-category short complex is equivalent to stagewise exactness. -/
-@[stacks 02MZ]
-theorem exact_iff_exact_app (S : ShortComplex (J ⥤ C)) :
-    S.Exact ↔ ∀ j : J, (app S j).Exact := sorry
-
-/-- Short exactness of a functor-category short complex is equivalent to short exactness after
-every evaluation. -/
-@[stacks 0192 "pointwise criterion for a short exact functor-category complex"]
-theorem shortExact_iff_shortExact_app (S : ShortComplex (J ⥤ C)) :
-    S.ShortExact ↔ ∀ j : J, (app S j).ShortExact := sorry
 
 namespace ShortExact
-
-/-- A short exact functor-category row remains short exact after evaluation. -/
-theorem app {S : ShortComplex (J ⥤ C)} {j : J} (hS : S.ShortExact) :
-    (FunctorCategory.app S j).ShortExact := sorry
 
 end ShortExact
 
 end Abelian
 
 namespace PointwiseSplitting
-
-/-- A pointwise splitting makes every evaluated short complex short exact. -/
-theorem shortExactApp [Preadditive C] [HasZeroObject C]
-    {S : ShortComplex (J ⥤ C)} (σ : PointwiseSplitting S) (j : J) :
-    (app S j).ShortExact := sorry
-
-/-- A pointwise split short complex in a functor category over an abelian category is short
-exact. -/
-theorem shortExact [Abelian C] {S : ShortComplex (J ⥤ C)}
-    (σ : PointwiseSplitting S) : S.ShortExact := sorry
 
 end PointwiseSplitting
 

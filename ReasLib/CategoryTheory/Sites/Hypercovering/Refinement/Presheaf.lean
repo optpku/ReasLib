@@ -34,16 +34,6 @@ variable [HasPullbacks C] [Small.{w} C] [LocallySmall.{w} C]
 
 namespace Hypercovering.Refinement.Presheaf
 
-/-- Lemma 25.7.4 [stacks 01GK]: a locally surjective map onto the degree presheaf of a
-hypercovering is factored by the degree map of a refining hypercovering. -/
-@[stacks 01GK "refinement through a locally surjective presheaf map"]
-theorem existsDegreeFactorization
-    {X : C} (K : Hypercovering.{w} J X) (n : ℕ)
-    {F : Cᵒᵖ ⥤ Type (max w v)} (u : F ⟶ K.degreePresheaf n)
-    [Presheaf.IsLocallySurjective J u] :
-    ∃ (L : Hypercovering.{w} J X) (f : L ⟶ K) (g : L.degreePresheaf n ⟶ F),
-      Hypercovering.Hom.degreePresheafMap f n = g ≫ u := sorry
-
 end Hypercovering.Refinement.Presheaf
 
 end CategoryTheory

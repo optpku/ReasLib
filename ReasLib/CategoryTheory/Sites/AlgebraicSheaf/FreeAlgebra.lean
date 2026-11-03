@@ -98,44 +98,6 @@ noncomputable def evaluation
   ((Under.costarAdjForget A).homEquiv _ _).symm
     (((CategoryTheory.Sheaf.adjunction J CommRingCat.adj).homEquiv _ _).symm assign)
 
-/-- Evaluation of a free commutative algebra sheaf extends the prescribed base morphism. -/
-@[stacks 08TU "free commutative algebra evaluation on the base"]
-theorem evaluation_base
-    {A : Sheaf J CommRingCat.{w}} (B : Under A)
-    (E : Sheaf J (Type (w)))
-    (assign : E ⟶ (CategoryTheory.sheafForget J).obj B.right) :
-    base A E ≫ (evaluation B E assign).right = B.hom := sorry
-
-/-- Evaluation of a free commutative algebra sheaf extends the prescribed generator assignment. -/
-@[stacks 08TU "free commutative algebra evaluation on generators"]
-theorem evaluation_generator
-    {A : Sheaf J CommRingCat.{w}} (B : Under A)
-    (E : Sheaf J (Type (w)))
-    (assign : E ⟶ (CategoryTheory.sheafForget J).obj B.right) :
-    generator A E ≫
-        (CategoryTheory.sheafForget J).map (evaluation B E assign).right =
-      assign := sorry
-
-/-- Evaluation of a free algebra is locally surjective whenever its generator assignment is
-locally surjective. -/
-instance evaluation_isLocallySurjective
-    {A : Sheaf J CommRingCat.{w}} (B : Under A)
-    (E : Sheaf J (Type (w)))
-    (assign : E ⟶ (CategoryTheory.sheafForget J).obj B.right)
-    [Sheaf.IsLocallySurjective assign] :
-    Sheaf.IsLocallySurjective (evaluation B E assign).right := sorry
-
-/-- Morphisms from a free commutative algebra sheaf are determined by their values on the
-generators. -/
-@[ext]
-theorem hom_ext
-    {A : Sheaf J CommRingCat.{w}} {B : Under A}
-    {E : Sheaf J (Type (w))}
-    (f g : obj A E ⟶ B)
-    (h : generator A E ≫ (CategoryTheory.sheafForget J).map f.right =
-      generator A E ≫ (CategoryTheory.sheafForget J).map g.right) :
-    f = g := sorry
-
 namespace Presentation
 
 /-- The sheaf of formal generators used by the canonical polynomial presentation of an algebra
@@ -184,25 +146,6 @@ noncomputable abbrev generator
     (A : Sheaf J CommRingCat.{w}) (B : Under A) :
     generators B ⟶ (CategoryTheory.sheafForget J).obj (underlying A B) :=
   FreeAlgebra.generator A (generators B)
-
-/-- Evaluating a bracket generator gives the section that labels it. -/
-@[simp, stacks 08TH "evaluation", stacks 08TU "evaluation"]
-theorem generator_map
-    (A : Sheaf J CommRingCat.{w}) (B : Under A) :
-    generator A B ≫ (CategoryTheory.sheafForget J).map (map A B) =
-      𝟙 (generators B) := sorry
-
-/-- Evaluation after the coefficient map recovers the algebra structure map. -/
-@[simp, stacks 08TU "coefficient evaluation"]
-theorem base_map
-    (A : Sheaf J CommRingCat.{w}) (B : Under A) :
-    base A B ≫ map A B = B.hom := sorry
-
-/-- The canonical polynomial presentation map is locally surjective. -/
-@[stacks 08TU "canonical presentation is locally surjective"]
-instance map_isLocallySurjective
-    (A : Sheaf J CommRingCat.{w}) (B : Under A) :
-    Sheaf.IsLocallySurjective (map A B) := sorry
 
 end Presentation
 

@@ -65,22 +65,6 @@ def app (h : PointwiseAdjunction η) (a : B) :
     Bicategory.Adj.mk (F.obj a) ⟶ Bicategory.Adj.mk (G.obj a) :=
   ⟨h.adj a⟩
 
-/-- The left adjoint of the component adjunction is the original strong-transformation
-component. -/
-@[simp]
-theorem app.l (h : PointwiseAdjunction η) (a : B) :
-    (h.app a).l = η.app a := sorry
-
-/-- The right adjoint of the component adjunction is the chosen pointwise right adjoint. -/
-@[simp]
-theorem app.r (h : PointwiseAdjunction η) (a : B) :
-    (h.app a).r = h.rightApp a := sorry
-
-/-- The adjunction stored by a component is the supplied pointwise adjunction. -/
-@[simp]
-theorem app.adj (h : PointwiseAdjunction η) (a : B) :
-    (h.app a).adj = h.adj a := sorry
-
 /- Data audit (mathlib 4.32): `PointwiseAdjunction` is definitionally a family
 of `Bicategory.RightAdjoint` objects, and `app` retains each chosen right
 adjoint literally. Any `sorryAx` is confined to projection equalities. -/

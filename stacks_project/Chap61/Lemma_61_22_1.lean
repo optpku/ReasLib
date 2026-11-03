@@ -36,13 +36,6 @@ variable (K Ksep : Type u) [Field K] [Field Ksep] [Algebra K Ksep]
   [ContinuousSMul (Gal(Ksep / K)) M]
 
 /- Lemma 61.22.1 (1) -/
-@[stacks 09B4]
-#check (AlgebraicGeometry.Scheme.ProEt.profiniteGaloisSheaf_proetaleCohomology K Ksep M :
-  ∀ i : ℕ,
-    IsIsomorphic
-      (proEtaleCohomology (Spec (.of K)) (profiniteGaloisSheaf K Ksep M) i)
-      (ContinuousCohomology.abelian (Gal(Ksep / K))
-        (ContinuousModule.profiniteTopRep (Gal(Ksep / K)) M) i))
 
 end Profinite
 
@@ -56,15 +49,6 @@ variable (K Ksep : Type u) [Field K] [Field Ksep] [Algebra K Ksep]
   [hcont : @ContinuousSMul (Gal(Ksep / K)) M _ _ (Ideal.adicModuleTopology I M)]
 
 /- Lemma 61.22.1 (2) -/
-@[stacks 09B4]
-#check (AlgebraicGeometry.Scheme.ProEt.completedGaloisSheaf_proetaleCohomology K Ksep Λ I M :
-  ∀ i : ℕ,
-    IsIsomorphic
-      (ModuleCat.of Λ
-        (proEtaleCohomology (Spec (.of K)) (completedGaloisSheaf K Ksep I M) i))
-      (ModuleCat.of Λ
-        (ContinuousCohomology.abelian (Gal(Ksep / K))
-          (ContinuousModule.adicTopRep (Gal(Ksep / K)) I M) i)))
 
 end Adic
 

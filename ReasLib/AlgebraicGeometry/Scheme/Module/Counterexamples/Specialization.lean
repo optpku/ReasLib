@@ -42,26 +42,4 @@ def two : specInt :=
 def dTwo : specInt.Opens :=
   specInt.basicOpen (2 : Γ(specInt, ⊤))
 
-/-- The sheaf of `𝒪_{Spec ℤ}`-modules obtained by extending `𝒪_{D(2)}` by zero. -/
-def moduleSheaf : specInt.toRingedSpace.Modules :=
-  (RingedSpace.pulledBackModuleSheafExtensionByZeroFromOpen specInt.toRingedSpace dTwo).obj
-    (SheafOfModules.unit _)
-
-/-- The generic point of `Spec ℤ` lies in `D(2)`. -/
-theorem generic_mem_dTwo : generic ∈ dTwo := sorry
-
-/-- The closed point `(2)` does not lie in `D(2)`. -/
-theorem two_not_mem_dTwo : two ∉ dTwo := sorry
-
-/-- The closed point `(2)` is a specialization of the generic point. -/
-theorem specializes : Specializes generic two := sorry
-
-/-- The stalk of `moduleSheaf` at the generic point is nonzero. -/
-theorem stalk_generic_not_isZero :
-    ¬ IsZero (RingedSpace.stalkModuleCat moduleSheaf generic) := sorry
-
-/-- The stalk of `moduleSheaf` at the closed point `(2)` is zero. -/
-theorem stalk_two_isZero :
-    IsZero (RingedSpace.stalkModuleCat moduleSheaf two) := sorry
-
 end AlgebraicGeometry.DTwoModule

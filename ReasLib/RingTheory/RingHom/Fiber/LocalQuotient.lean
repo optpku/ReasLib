@@ -136,43 +136,6 @@ noncomputable def localQuotientRingEquiv (q : PrimeSpectrum S) :
     (congrArg (fun t : PrimeSpectrum S ↦ sourceRing t ≃+* fiberLocalRingAt R S q) hSpec)
     localFiberEquiv
 
-/-- The closed fiber of `R_(q ∩ R) → S_q` identifies with the local ring of the residue-field
-fiber at `q`. -/
-@[stacks 00OL]
-noncomputable def localClosedFiberAtRingEquiv (q : PrimeSpectrum S) :
-    localClosedFiberAt R S q ≃+* fiberLocalRingAt R S q := by
-  let p : PrimeSpectrum R := PrimeSpectrum.comap (algebraMap R S) q
-  let Rp := Localization.AtPrime p.asIdeal
-  let Sq := Localization.AtPrime q.asIdeal
-  -- Local declaration justification (derived instance): contraction makes `q` lie over `p`.
-  letI : q.asIdeal.LiesOver p.asIdeal := by
-    simpa [p] using (Ideal.over_under q.asIdeal)
-  -- Local instance justification (instance diamond): Mathlib intentionally keeps this relative
-  -- localization algebra out of global search.
-  letI : Algebra Rp Sq := Localization.AtPrime.algebraOfLiesOver p.asIdeal q.asIdeal
-  let eClosedFiber :
-      localClosedFiberAt R S q ≃+*
-        (Sq ⧸ Ideal.map (algebraMap Rp Sq) (IsLocalRing.maximalIdeal Rp)) :=
-    (Ideal.Fiber.maximalQuotientAlgEquiv (R := Rp) (S := Sq)
-      (IsLocalRing.maximalIdeal Rp)).symm.toRingEquiv
-  let eRewrite :
-      (Sq ⧸ Ideal.map (algebraMap Rp Sq) (IsLocalRing.maximalIdeal Rp)) ≃+*
-        (Sq ⧸ Ideal.map (algebraMap R Sq) p.asIdeal) :=
-    Ideal.quotEquivOfEq
-      (map_maximalIdeal_eq (R := R) (S := S) p.asIdeal q.asIdeal inferInstance)
-  simpa [localClosedFiberAt, p, Rp, Sq] using
-    (eClosedFiber.trans eRewrite).trans (localQuotientRingEquiv (R := R) (S := S) q)
-
-/-- The local quotient presentation sends the class of a target element to
-its canonical image in the local fiber ring. -/
-@[simp]
-theorem localQuotientRingEquiv_apply_mk (q : PrimeSpectrum S) (s : S) :
-    localQuotientRingEquiv (R := R) (S := S) q
-      (Ideal.Quotient.mk
-        (Ideal.map (algebraMap R (Localization.AtPrime q.asIdeal)) (q.asIdeal.under R))
-        (algebraMap S (Localization.AtPrime q.asIdeal) s)) =
-      toFiberLocalRingAt R S q s := sorry
-
 end Algebra.Fiber
 
 end

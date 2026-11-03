@@ -30,19 +30,4 @@ namespace CochainComplex.TensorProduct
 
 variable {R : Type u} [CommRing R]
 
-/-- The existence of the total tensor product of two module-valued cochain complexes. -/
-abbrev HasTotal (K : CochainComplex (ModuleCat.{v} R) ℤ)
-    (L : CochainComplex (ModuleCat.{w} R) ℤ) : Prop :=
-  HomologicalComplex.HasMapBifunctor K L
-    (ModuleCat.TensorProduct.functor.{u, v, w} R) (ComplexShape.up ℤ)
-
-/-- The total tensor product of two module-valued cochain complexes in possibly different
-carrier universes. -/
-@[stacks 09LL "total tensor product of module-valued cochain complexes"]
-noncomputable abbrev obj (K : CochainComplex (ModuleCat.{v} R) ℤ)
-    (L : CochainComplex (ModuleCat.{w} R) ℤ) [HasTotal K L] :
-    CochainComplex (ModuleCat.{max v w} R) ℤ :=
-  HomologicalComplex.mapBifunctor K L
-    (ModuleCat.TensorProduct.functor.{u, v, w} R) (ComplexShape.up ℤ)
-
 end CochainComplex.TensorProduct

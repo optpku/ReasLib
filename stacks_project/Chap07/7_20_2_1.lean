@@ -27,11 +27,4 @@ variable [𝒰.toPresieve.HasPairwisePullbacks]
    The parallel arrows are u.op.whiskerLeft of the presheaf maps induced by overlapFst 𝒰 and
    overlapSnd 𝒰; the third arrow is
    (whiskerLeftOverlapCofork u 𝒰).π = u.op.whiskerLeft (augmentation 𝒰). -/
-@[stacks 07GF] #check
-  (CategoryTheory.Limits.FormalCoproduct.whiskerLeftOverlapCofork u 𝒰 :
-    CategoryTheory.Limits.Cofork
-      (u.op.whiskerLeft (toPresheaf.map ((forgetOver V).map (overlapFst 𝒰))))
-      (u.op.whiskerLeft (toPresheaf.map ((forgetOver V).map (overlapSnd 𝒰)))))
 
-#check ((whiskerLeftOverlapCofork u 𝒰).π :
-  u.op ⋙ toPresheaf.obj ((forgetOver V).obj 𝒰) ⟶ u.op ⋙ uliftYoneda.{w}.obj V)

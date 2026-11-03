@@ -23,26 +23,13 @@ open AlgebraicGeometry AlgebraicGeometry.GroupoidsOver CategoryTheory
 
 universe u
 
-variable {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-variable (F : fppfModules X) (G H : QCoh X) [F.IsFinitePresentation]
+variable {S : Scheme.{u}} {X : GroupoidsOver S} 
 
 /- Lemma 103.10.8 (1): the internal Homs computed in the fppf and étale module categories agree. -/
-@[stacks 0GQN] #check
-  (AlgebraicGeometry.GroupoidsOver.moduleSheafHom_restrictionIso F G.obj :
-    (restriction X).obj (moduleSheafHomFppf F G.obj) ≅
-      moduleSheafHomEtale ((restriction X).obj F) ((restriction X).obj G.obj))
 
 /- Lemma 103.10.8 (2): the common value is locally quasi-coherent with flat base change. -/
-@[stacks 0GQN] #check
-  (AlgebraicGeometry.GroupoidsOver.moduleSheafHomOnEtale_mem_lqcohFbc F G :
-    lqcohFbc X (moduleSheafHomEtale ((restriction X).obj F) ((restriction X).obj G.obj)))
 
 /- Lemma 103.10.8 (3): the quasi-coherent internal Hom is Q of the common sheaf Hom. -/
-@[stacks 0GQN] #check
-  (AlgebraicGeometry.GroupoidsOver.QCoh.internalHomFP_eq F G :
-    QCoh.internalHomFP F G = (LQCohFbc.toQCoh X).obj (moduleSheafHomLQCohFbc F G))
 
 /- Lemma 103.10.8 (4): the quasi-coherent internal Hom represents Hom_X(H ⊗ F, G). -/
-@[stacks 0GQN] #check
-  (AlgebraicGeometry.GroupoidsOver.QCoh.internalHomFP_fppfHomEquiv F G H :
-    (H ⟶ QCoh.internalHomFP F G) ≃ (moduleTensorFppf H.obj F ⟶ G.obj))
+

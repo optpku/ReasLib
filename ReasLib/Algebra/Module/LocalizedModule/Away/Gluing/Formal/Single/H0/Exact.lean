@@ -36,33 +36,9 @@ namespace LocalizedModule.Away.FormalGluing.Single
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
-/-- 15.91.16.1: for a Beauville--Laszlo glueing pair, the canonical
-degree-zero kernel sequence is short exact. -/
-@[stacks 0BP3 "single-principal-open H0 short exact sequence"]
-theorem h0Sequence_shortExact_of_glueingPair
-    (φ : R →+* S) (f : R) (X : Pullback φ f)
-    (hpair : IsBeauvilleLaszloGlueingPairAlong φ f) :
-    (h0Sequence φ f X).ShortExact := sorry
-
-/-- 15.91.16.2: for a Beauville--Laszlo glueing pair, the canonical sequence
-modulo principal-power torsion is short exact. -/
-@[stacks 0BP4 "single-principal-open mod-torsion short exact sequence"]
-theorem h0TorsionSequence_shortExact_of_glueingPair
-    (φ : R →+* S) (f : R) (X : Pullback φ f)
-    (hpair : IsBeauvilleLaszloGlueingPairAlong φ f) :
-    (h0TorsionSequence φ f X).ShortExact := sorry
-
 namespace BaseChange
 
 variable [Algebra R S]
-
-/-- 15.91.16.3: for a Beauville--Laszlo glueing pair, the base-changed
-mod-torsion sequence is short exact. -/
-@[stacks 0BP5 "base-changed single-principal-open mod-torsion short exact sequence"]
-theorem sequence_shortExact_of_glueingPair
-    (f : R) (X : Pullback (R := R) (S := S) f)
-    (hpair : IsBeauvilleLaszloGlueingPairAlong (algebraMap R S) f) :
-    (sequence f X).ShortExact := sorry
 
 end BaseChange
 

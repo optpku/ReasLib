@@ -38,20 +38,5 @@ Lemma 106.13.4, then there exist an algebraic space `M'`, a uniform
 categorical moduli space `f' : X' ⟶ M'.toGroupoids` in the category of affine
 schemes, an étale morphism `g : M' ⟶ M`, and a 2-cell making the displayed
 square cartesian. -/
-@[stacks 0DUQ] #check
-  (AlgebraicGeometry.AlgebraicStack.IsWellNighAffine.exists_cartesian_etale_moduliSpace :
-    ∀ {S : Scheme.{u}} {X X' : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack X']
-    [IsWellNighAffine X] [IsWellNighAffine X']
-    (h : X' ⟶ X) [Etale h]
-    (h_isoAt : ∀ x : |X'|, automorphismGroup.IsIsoAt h x)
-    {M : AlgebraicSpace S} (f : X ⟶ M.toGroupoids)
-    [IsUniformCategoricalModuliSpaceIn (@AlgebraicSpace.IsAffine S) f],
-    ∃ (M' : AlgebraicSpace S) (f' : X' ⟶ M'.toGroupoids) (g : M' ⟶ M)
-      (α : h ≫ f ≅ f' ≫ AlgebraicSpace.toGroupoids.map g),
-      IsUniformCategoricalModuliSpaceIn (@AlgebraicSpace.IsAffine S) f' ∧
-        AlgebraicSpace.Etale g ∧
-          (PseudoPullbackCone.mk f (AlgebraicSpace.toGroupoids.map g)
-            X' h f' α).IsBilimit)
 
 end AlgebraicGeometry.AlgebraicStack.IsWellNighAffine

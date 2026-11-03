@@ -34,13 +34,4 @@ namespace CategoryTheory.DerivedCategory.Plus
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [HasDerivedCategory.{w} 𝒜]
 
-/-- Stacks 0BK7: a sequential inverse system of bounded-below derived objects
-admits a derived inverse limit in the ambient derived category when the
-underlying abelian category has countable products and enough injectives. -/
-@[stacks 0BK7]
-theorem exists_derivedLimit [HasCountableProducts 𝒜] [EnoughInjectives 𝒜]
-    (K : SequentialInverseSystem (DerivedCategory.Plus 𝒜)) :
-    ∃ L : DerivedCategory 𝒜,
-      Nonempty (IsDerivedLimit (K ⋙ DerivedCategory.Plus.ι) L) := sorry
-
 end CategoryTheory.DerivedCategory.Plus

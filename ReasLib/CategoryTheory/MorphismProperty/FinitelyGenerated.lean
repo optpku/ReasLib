@@ -36,11 +36,6 @@ multiplicative closure of a finite set of arrows. -/
 def IsFinitelyGenerated (W : MorphismProperty I) : Prop :=
   ∃ S : MorphismProperty I, S.toSet.Finite ∧ S.multiplicativeClosure = W
 
-/-- Every finitely generated morphism property is multiplicative. -/
-theorem IsFinitelyGenerated.isMultiplicative
-    {W : MorphismProperty I} (h : W.IsFinitelyGenerated) :
-    W.IsMultiplicative := sorry
-
 end MorphismProperty
 
 /-- Lemma 4.18.1 (Stacks 05XU): a finite category mapping both initially and finally to `I`, with
@@ -77,13 +72,6 @@ def ofFunctor {J : Type (max u v)} [SmallCategory J] [FinCategory J]
 end FiniteInitialFinalReduction
 
 namespace MorphismProperty.IsFinitelyGenerated
-
-/-- Lemma 4.18.1 (Stacks 05XU): a finite-object category with finitely generated arrows admits a
-finite reduction that is simultaneously initial and final. -/
-@[stacks 05XU "finite initial-final reduction and nonemptiness comparison"]
-theorem existsReduction [Finite I]
-    (hgen : (⊤ : MorphismProperty I).IsFinitelyGenerated) :
-    Nonempty (FiniteInitialFinalReduction I) := sorry
 
 end MorphismProperty.IsFinitelyGenerated
 

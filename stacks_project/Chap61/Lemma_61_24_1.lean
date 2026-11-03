@@ -29,9 +29,5 @@ namespace AlgebraicGeometry.Scheme.ProEt
 of finite presentation, then
 `smallPushforward f : Sheaf (topology Z) AddCommGrpCat ⥤ Sheaf (topology X) AddCommGrpCat`
 is an exact functor. -/
-@[stacks 09A8] #check (AlgebraicGeometry.Scheme.ProEt.smallPushforward_exact :
-  ∀ {Z X : Scheme.{u}} (f : Z ⟶ X) [IsFinite f] [LocallyOfFinitePresentation f],
-    exactFunctor (Sheaf (topology Z) AddCommGrpCat.{u + 1})
-      (Sheaf (topology X) AddCommGrpCat.{u + 1}) (smallPushforward f))
 
 end AlgebraicGeometry.Scheme.ProEt

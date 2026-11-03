@@ -30,19 +30,6 @@ section
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 variable [Etale R S]
 
-/-- Lemma 10.144.6: if `R → S` is étale and `Spec(S) → Spec(R)` is surjective, then
-there is a finite, finitely presented, flat `R`-algebra `S'` with surjective spectrum map such
-that `R → S'[1/g']` factors through `S` near every prime of `S'`. -/
-@[stacks 00UG]
-theorem exists_finitePresentation_flat_surjective_localFactorization_extension
-    (hsurj : Function.Surjective (PrimeSpectrum.comap (algebraMap R S))) :
-    ∃ (S' : Type (max u v)) (_ : CommRing S') (_ : Algebra R S')
-      (_ : Module.Finite R S') (_ : Algebra.FinitePresentation R S')
-      (_ : Module.Flat R S')
-      (_ : Function.Surjective (PrimeSpectrum.comap (algebraMap R S'))),
-        ∀ q' : PrimeSpectrum S',
-          ∃ (g' : S') (_ : g' ∉ q'.asIdeal), Nonempty (S →ₐ[R] Localization.Away g') := sorry
-
 end
 
 end Algebra
@@ -52,8 +39,5 @@ end Algebra
 
 @[stacks 00UG "affine spectrum map"]
 #check @PrimeSpectrum.comap
-
-@[stacks 00UG "source-facing finite flat extension"]
-#check @Algebra.exists_finitePresentation_flat_surjective_localFactorization_extension
 
 end

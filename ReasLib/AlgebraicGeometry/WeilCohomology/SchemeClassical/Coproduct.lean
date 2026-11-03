@@ -37,62 +37,6 @@ variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 
 namespace SchemeClassicalTheory
 
-/-- The pair of cohomological pullbacks along two morphisms with a common codomain. -/
-def pairedPullback
-    (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward)
-    {X Y Z : V} (i : X ⟶ Z) (j : Y ⟶ Z) : H Z →ₐ[F] H X × H Y :=
-  (T.pullback i).toAlgHom.prod (T.pullback j).toAlgHom
-
-/-- Evaluating `pairedPullback` restricts a class along each of the two morphisms. -/
-@[simp]
-theorem pairedPullback_apply
-    (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward)
-    {X Y Z : V} (i : X ⟶ Z) (j : Y ⟶ Z) (a : H Z) :
-    T.pairedPullback i j a = (T.pullback i a, T.pullback j a) := sorry
-
-/-- Restriction along the coprojections of a binary coproduct is bijective on total
-cohomology for a scheme-classical theory. -/
-theorem coproductPullback_bijective
-    (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward)
-    {X Y Z : V} (i : X ⟶ Z) (j : Y ⟶ Z)
-    (e : IsColimit (BinaryCofan.mk i j)) :
-    Function.Bijective (T.pairedPullback i j) := sorry
-
-/-- A binary coproduct of nonempty equidimensional represented schemes of dimension `d`
-is again nonempty and equidimensional of dimension `d`. -/
-theorem coproduct_isNonemptyEquidimensional
-    (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward)
-    {X Y Z : V} {d : ℕ} (hX : T.IsNonemptyEquidimensional X d)
-    (hY : T.IsNonemptyEquidimensional Y d) (i : X ⟶ Z) (j : Y ⟶ Z)
-    (e : IsColimit (BinaryCofan.mk i j)) :
-    T.IsNonemptyEquidimensional Z d := sorry
-
-/-- Integration on a binary coproduct is the sum of integration on its two
-nonempty equidimensional components after pullback along the coprojections. -/
-theorem integral_coproduct
-    (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward)
-    {X Y Z : V} {d : ℕ} (hX : T.IsNonemptyEquidimensional X d)
-    (hY : T.IsNonemptyEquidimensional Y d) (i : X ⟶ Z) (j : Y ⟶ Z)
-    (e : IsColimit (BinaryCofan.mk i j)) :
-    T.integral (T.coproduct_isNonemptyEquidimensional hX hY i j e) =
-      (T.integral hX).comp (T.pullback i).toLinearMap +
-        (T.integral hY).comp (T.pullback j).toLinearMap := sorry
-
-/-- Pointwise form of integration on a binary coproduct. -/
-theorem integral_coproduct_apply
-    (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward)
-    {X Y Z : V} {d : ℕ} (hX : T.IsNonemptyEquidimensional X d)
-    (hY : T.IsNonemptyEquidimensional Y d) (i : X ⟶ Z) (j : Y ⟶ Z)
-    (e : IsColimit (BinaryCofan.mk i j)) (a : H Z) :
-    T.integral (T.coproduct_isNonemptyEquidimensional hX hY i j e) a =
-      T.integral hX (T.pullback i a) + T.integral hY (T.pullback j a) := sorry
-
 end SchemeClassicalTheory
 
 end WeilCohomology

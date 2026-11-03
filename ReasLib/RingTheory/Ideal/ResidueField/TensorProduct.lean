@@ -49,13 +49,6 @@ noncomputable def tensorHomOfAlgebra {I J : Ideal A} [I.IsPrime] [J.IsPrime]
           J.ResidueField →ₐ[k] I.ResidueField ⊗[k] J.ResidueField).toRingHom.comp
         (algebraMap A J.ResidueField)).toIntAlgHom)
 
-/-- Evaluation of `tensorHomOfAlgebra` on elementary tensors. -/
-theorem tensorHomOfAlgebra_tmul {I J : Ideal A} [I.IsPrime] [J.IsPrime]
-    [Algebra k I.ResidueField] [Algebra k J.ResidueField] (a b : A) :
-    tensorHomOfAlgebra (a ⊗ₜ[ℤ] b) =
-      algebraMap A I.ResidueField a ⊗ₜ[k] algebraMap A J.ResidueField b :=
-  sorry
-
 /-- The induced ring map `A ⊗[ℤ] A →+* κ(I) ⊗[k] κ(J)` for specified embeddings. -/
 noncomputable def tensorHom {I J : Ideal A} [I.IsPrime] [J.IsPrime]
     (ιI : k →+* I.ResidueField) (ιJ : k →+* J.ResidueField) :
@@ -68,12 +61,5 @@ noncomputable def tensorTmul {I J : Ideal A} [I.IsPrime] [J.IsPrime]
     (a : I.ResidueField) (b : J.ResidueField) : tensor ιI ιJ :=
   @TensorProduct.tmul k _ I.ResidueField J.ResidueField _ _
     ιI.toAlgebra.toModule ιJ.toAlgebra.toModule a b
-
-/-- Evaluation of `tensorHom` on elementary tensors. -/
-theorem tensorHom_tmul {I J : Ideal A} [I.IsPrime] [J.IsPrime]
-    (ιI : k →+* I.ResidueField) (ιJ : k →+* J.ResidueField) (a b : A) :
-    tensorHom ιI ιJ (a ⊗ₜ[ℤ] b) =
-      tensorTmul ιI ιJ (algebraMap A I.ResidueField a) (algebraMap A J.ResidueField b) :=
-  sorry
 
 end Ideal.ResidueField

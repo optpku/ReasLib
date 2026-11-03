@@ -33,19 +33,4 @@ variable [Module (Λ[G]) M] [IsScalarTower Λ (Λ[G]) M]
 variable [Module.Finite (A[G]) P] [Module.Projective (A[G]) P]
 variable [Module.Finite Λ M] [Module.Projective Λ M]
 
-/-- For a finite group, the G-trace of the mixed-ring tensor of endomorphisms
-of a finite projective `A[G]`-module and a `Λ[G]`-module finite projective over
-`Λ` is the scalar action of the first G-trace on the second ordinary trace. -/
-theorem traceG_tmulEnd [Finite G] (u : Module.End (A[G]) P) (v : Module.End (Λ[G]) M) :
-    traceG (Diagonal.tmulEnd A Λ G P M u v) =
-      CommutatorQuotient.mkAddEquiv.symm (traceG u) •
-        (traceNatural (v.restrictScalars Λ) : Λ♮) := sorry
-
-/-- For a finite group, if the G-trace of `u` is represented by `a`, then the
-G-trace of its mixed-ring tensor with `v` is `a` times the ordinary trace of `v`. -/
-theorem traceG_tmulEnd_mk [Finite G] (u : Module.End (A[G]) P) (v : Module.End (Λ[G]) M)
-    (a : A) (ha : CommutatorQuotient.mk a = traceG u) :
-    traceG (Diagonal.tmulEnd A Λ G P M u v) =
-      a • traceNatural (v.restrictScalars Λ) := sorry
-
 end LinearMap.FiniteProjective

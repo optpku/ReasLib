@@ -35,27 +35,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules.IsAmple
 
-/-- If the associated points of a coherent module on a proper scheme over a field are disjoint
-from the closed points, then its degree-zero cohomology vanishes after every sufficiently
-negative twist by an ample invertible module. -/
-theorem twistZeroCohomology_eventually_isZero
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f]
-    (L F : X.Modules) [L.Invertible] [IsAmple L] [F.IsCoherent]
-    (h : Disjoint (associatedPoints F) (closedPoints X)) :
-    ∃ b : ℤ, ∀ d : ℤ, d ≤ b →
-      IsZero (Scheme.Hom.cohomology f (F ⊗ L ^⊗ d) 0) := sorry
-
-/-- If a coherent module on a proper scheme over a field has stalk depth at least two at every
-closed point, then its degree-one cohomology vanishes after every sufficiently negative twist by
-an ample invertible module. -/
-theorem twistFirstCohomology_eventually_isZero
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f]
-    (L F : X.Modules) [L.Invertible] [IsAmple L] [F.IsCoherent]
-    (hdepth : ∀ x : X, x ∈ closedPoints X →
-      (2 : ℕ∞) ≤ moduleDepth (X.presheaf.stalk x) (RingedSpace.stalkModuleCat F x)) :
-    ∃ b : ℤ, ∀ d : ℤ, d ≤ b →
-      IsZero (Scheme.Hom.cohomology f (F ⊗ L ^⊗ d) 1) := sorry
-
 end AlgebraicGeometry.Scheme.Modules.IsAmple

@@ -26,25 +26,9 @@ namespace AlgebraicGeometry
 
 namespace AlgebraicCycle
 
-/-- The fundamental cycle is supported in its specified dimension. -/
-theorem fundamental_mem_dimensionSubgroup {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (d : X → ℤ) (k : ℤ) :
-    fundamental d k ∈ dimensionSubgroup d k := sorry
-
 end AlgebraicCycle
 
 namespace CycleGroup
-
-/-- The fundamental cycle, regarded as an element of the cycle group in its dimension. -/
-noncomputable def fundamental {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (d : X → ℤ) (k : ℤ) : CycleGroup X d k :=
-  ⟨AlgebraicCycle.fundamental d k,
-    AlgebraicCycle.fundamental_mem_dimensionSubgroup d k⟩
-
-/-- Forgetting the degree of the fundamental cycle recovers the underlying algebraic cycle. -/
-theorem toAlgebraicCycle_fundamental {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (d : X → ℤ) (k : ℤ) :
-    toAlgebraicCycle d k (fundamental d k) = AlgebraicCycle.fundamental d k := sorry
 
 end CycleGroup
 

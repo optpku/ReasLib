@@ -31,10 +31,4 @@ universe u
 /- Lemma 69.19.1: If `f : X ⟶ Y` is a morphism of algebraic spaces over a scheme
 `S`, `Y` is locally Noetherian, `f` is locally of finite type and quasi-separated,
 and every DVR valuative square has at most one lift, then `f` is separated. -/
-@[stacks 0ARJ] #check (AlgebraicGeometry.AlgebraicSpace.Separated.of_dvrUniqueness :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [AlgebraicGeometry.AlgebraicSpace.IsLocallyNoetherian Y]
-    [AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType f]
-    [AlgebraicGeometry.AlgebraicSpace.QuasiSeparated f]
-    [AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Uniqueness f],
-    AlgebraicGeometry.AlgebraicSpace.Separated f)
+

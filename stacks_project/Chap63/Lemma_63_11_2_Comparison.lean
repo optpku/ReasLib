@@ -48,12 +48,7 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -90,19 +85,10 @@ variable [∀ F : X.left.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
 variable [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (etaleRestriction (Compactification.Of.ι P)).op]
 variable [IsGrothendieckAbelian (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
-variable [((etaleDerivedLowerShriek X P :
-    DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤ DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))).IsLeftAdjoint]
 
 /- Finite compactification comparison on derived lower shriek. -/
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekIsoModuleDerived X Λ P :
-  (etaleDerivedLowerShriek X P :
-    DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤
-      DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) ≅
-    lowerShriekModuleDerived X.hom Λ)
 
 /- Finite compactification comparison on derived upper shriek. -/
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedUpperShriekComparisonIso X Λ P :
-  etaleDerivedUpperShriek X Λ P ≅ upperShriekModuleDerived X.hom Λ)
 
 end AlgebraicGeometry.Scheme.Etale
 

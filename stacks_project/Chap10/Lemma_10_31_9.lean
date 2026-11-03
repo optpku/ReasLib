@@ -22,6 +22,4 @@ import StacksCheckRecall
 
 /- Lemma 10.31.9: one principal neighborhood maps injectively to the prime localization under the
 source finiteness or reducedness hypotheses. -/
-@[stacks 0BX1]
-#check
-  @Localization.AtPrime.exists_awayMap_injective
+

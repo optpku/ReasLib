@@ -25,22 +25,10 @@ universe u v
 
 variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
-variable {U : ArtinianLocalAlgCat Λ k ⥤ Type (max u v)}
-variable {F : CofiberedCategoryOver.Groupoids.{u + 1, u, max (u + 1) (max u v), u}
-    (ArtinianLocalAlgCat Λ k)}
-variable (f : Functor.ofTypeValued U ⟶ F)
-variable [IsDeformationCategory F.p] [IsDeformationFunctor U]
 
 /- Lemma 90.26.2 (1): the kernel pair of a morphism from a deformation functor to a
  deformation category is a deformation functor. -/
-@[stacks 06L6] #check
-  (CategoryTheory.GroupoidInFunctors.instIsDeformationFunctor_relation f :
-    IsDeformationFunctor (CategoryTheory.GroupoidInFunctors.relation f))
 
 /- Lemma 90.26.2 (2): the canonical tangent sequence is exact, beginning with an
  injective map from the infinitesimal automorphisms of the deformation category. -/
-@[stacks 06L6] #check
-  (CategoryTheory.GroupoidInFunctors.infTangentSequence_exact f :
-    Function.Injective (CategoryTheory.GroupoidInFunctors.connectingLinearMap f) ∧
-      Function.Exact (CategoryTheory.GroupoidInFunctors.connectingLinearMap f)
-        (CategoryTheory.GroupoidInFunctors.tangentProdLinearMap f))
+

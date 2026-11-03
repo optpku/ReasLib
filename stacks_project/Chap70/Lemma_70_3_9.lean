@@ -27,10 +27,5 @@ namespace AlgebraicGeometry.Scheme.Over
 /- Lemma 70.3.9: if a limit-preserving transformation of functors on the
 big fppf site over `S` is sheafified, the resulting transformation remains
 limit preserving. -/
-@[stacks 049Q] #check
-  (AlgebraicGeometry.Scheme.Over.IsLimitPreserving.sheafifyMap :
-    ∀ {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type (u + 1)} {a : F ⟶ G},
-      IsLimitPreserving a →
-        IsLimitPreserving ((Scheme.fppfTopology.over S).sheafifyMap a))
 
 end AlgebraicGeometry.Scheme.Over

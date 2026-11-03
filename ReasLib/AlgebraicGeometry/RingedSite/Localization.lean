@@ -27,12 +27,4 @@ universe u v w
 
 namespace RingedSite
 
-/-- The localization of a ringed site at `U`, with carrier `C / U`,
-slice topology `J.over U`, and restricted structure sheaf `𝒪.over U`. -/
-@[stacks 04IX "(1)"]
-abbrev localization (X : RingedSite.{u, v, w}) (U : X.carrier) :
-    RingedSite.{max u v, v, w} :=
-  RingedSite.ofRingSheaf (X.siteTopology.over U) (X.structureSheaf.over U)
-
-
 end RingedSite

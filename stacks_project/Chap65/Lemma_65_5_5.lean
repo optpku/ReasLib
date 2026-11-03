@@ -29,7 +29,4 @@ variable [HasPullback b a]
 Definition 65.5.1. If `a : F ⟶ G` is a representable transformation with property
 `P` and `b : H ⟶ G` is any transformation, then in the fibre product square of
 `b` and `a` the base change `a' = pullback.fst b a` also has property `P`. -/
-@[stacks 02WL]
-#check (AlgebraicGeometry.Scheme.representableMorphismProperty.pullback_fst
-    (P := P) a b ha :
-    AlgebraicGeometry.Scheme.representableMorphismProperty S P (pullback.fst b a))
+

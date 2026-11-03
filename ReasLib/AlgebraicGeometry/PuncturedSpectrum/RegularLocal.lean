@@ -22,20 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.PuncturedSpectrum
 
-/-- For a regular local ring of Krull dimension at least two, restriction of finite
-étale covers to the punctured spectrum is essentially surjective. -/
-instance hasPurity_of_regularLocalRing
-    {A : Type u} [CommRing A] [IsRegularLocalRing A]
-    [hdim : Fact (2 ≤ ringKrullDim A)] :
-    HasPurity A := sorry
-
-/-- A finite normal torsion-free algebra over a regular local ring of Krull dimension
-at least two is étale if its spectrum is étale over the punctured spectrum. -/
-theorem etale_of_finite_normal
-    {A B : Type u} [CommRing A] [IsRegularLocalRing A] [CommRing B]
-    [Algebra A B] [Module.Finite A B] [IsNormalRing B] [Module.IsTorsionFree A B]
-    (hdim : 2 ≤ ringKrullDim A)
-    (hU : Etale (Spec.map (CommRingCat.ofHom (algebraMap A B)) ∣_ puncturedOpen A)) :
-    Etale (Spec.map (CommRingCat.ofHom (algebraMap A B))) := sorry
-
 end AlgebraicGeometry.PuncturedSpectrum

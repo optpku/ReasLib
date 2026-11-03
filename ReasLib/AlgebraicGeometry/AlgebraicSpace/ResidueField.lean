@@ -57,14 +57,6 @@ theorem unique_factorization_residuePoint {S : Scheme.{u}} {X : AlgebraicSpace S
   unique_factorization_of_mono (residuePoint_spec x).2.1
     (hp.trans (mk_residuePoint x).symm)
 
-/-- On a scheme over `S`, the algebraic-space residue-field point is equivalent to the
-scheme residue-field point. -/
-theorem residuePoint_ofOver {S : Scheme.{u}} (T : Over S) (t : T.left) :
-    Equivalent (residuePoint (ofOver.pointsEquiv T t))
-      (ofScheme (Scheme.FieldValuedPoint.residuePoint t)) :=
-  (Points.mk_eq_mk_iff _ _).mp
-    ((mk_residuePoint _).trans (ofOver.pointsEquiv_apply T t))
-
 end FieldValuedPoint
 
 /-- The residue field of a decent algebraic space `X` at a point `x`. -/
@@ -105,35 +97,5 @@ instance fromSpecResidueField.quasiCompact {S : Scheme.{u}} (X : AlgebraicSpace 
   (FieldValuedPoint.residuePoint_spec x).1
 
 open FieldValuedPoint
-
-/-- The composite `Spec(κ(x)) ⟶ Y` factors through `Spec(κ(Points.map f x)) ⟶ Y`. -/
-theorem exists_residuePointFactor {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsDecent X] [IsDecent Y] (f : X ⟶ Y) (x : Points X) :
-    Nonempty (Factorization ((residuePoint x).map f)
-      (residuePoint (Points.map f x))) :=
-  (unique_factorization_residuePoint ((residuePoint x).map f)
-    ((Points.map_mk f (residuePoint x)).symm.trans
-      (congrArg (Points.map f) (mk_residuePoint x)))).1
-
-/-- A factorization of `Spec(κ(x)) ⟶ Y` through `Spec(κ(Points.map f x)) ⟶ Y` is
-unique. -/
-theorem subsingleton_residuePointFactor {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsDecent X] [IsDecent Y] (f : X ⟶ Y) (x : Points X) :
-    Subsingleton (Factorization ((residuePoint x).map f)
-      (residuePoint (Points.map f x))) :=
-  (unique_factorization_residuePoint ((residuePoint x).map f)
-    ((Points.map_mk f (residuePoint x)).symm.trans
-      (congrArg (Points.map f) (mk_residuePoint x)))).2
-
-/-- A morphism `f : X ⟶ Y` of decent algebraic spaces induces an isomorphism
-`κ(Points.map f x) ⟶ κ(x)` if and only if the composite `Spec(κ(x)) ⟶ Y` is a
-monomorphism. The induced field homomorphism is represented by the source-spectrum
-map of a factorization of `(residuePoint x).map f` through
-`residuePoint (Points.map f x)`. -/
-theorem identifiesResidueFields_iff {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsDecent X] [IsDecent Y] (f : X ⟶ Y) (x : Points X)
-    (φ : Factorization ((residuePoint x).map f) (residuePoint (Points.map f x))) :
-    IsIso φ.schemeHom ↔ Mono (X.fromSpecResidueField x ≫ f) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

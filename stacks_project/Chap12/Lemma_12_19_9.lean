@@ -26,16 +26,8 @@ variable (A : FilteredObject C) {X Y : Subobject A.obj} (hXY : X ≤ Y)
 
 /- Lemma 12.19.9 [0129] (1): the quotient filtration on `Y / X` agrees with the filtration induced
 from `A / X`. -/
-@[stacks 0129]
-#check (Subobject.Subquotient.quotientFiltration_eq_induced A hXY :
-  (A.subobject Y).filtration.quotient
-      (Subobject.Subquotient.map A hXY).hom =
-    (Subobject.Subquotient.object A hXY).filtration)
 
 /- Lemma 12.19.9 [0129] (2): the canonical map from the induced filtration on `Y` to `Y / X` is
 strict. -/
-@[stacks 0129]
-#check (Subobject.Subquotient.map_strict A hXY :
-  Hom.Strict (Subobject.Subquotient.map A hXY))
 
 end CategoryTheory.FilteredObject

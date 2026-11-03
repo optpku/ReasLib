@@ -23,7 +23,4 @@ universe u v
 /- Definition 34.5.6: a big smooth site is a chosen set-sized big-site presentation whose
 carrier is identified with `Sch_α` of Tag 000J and whose coverings come from the
 smooth precoverage on schemes. -/
-@[stacks 03WY] #check
-  (AlgebraicGeometry.SchAlphaBigSite.{u, v}
-    (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth)) :
-      Type (max (u + 1) (v + 1)))
+

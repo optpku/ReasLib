@@ -19,12 +19,4 @@ universe u v
 `U : Opens (PrimeSpectrum A)` be quasi-compact. If `M / IM` is flat over `A / I` and `M`
 is flat over `U`, then `M / I₂M` is flat over `A / I₂`, where
 `I₂ = I.cotangentSectionsKernel U`. -/
-@[stacks 0ATC] #check
-  (Ideal.IsFlatQuotient.cotangentSectionsKernel :
-    ∀ {A : Type u} [CommRing A] [IsLocalRing A]
-      (I : Ideal A) (U : TopologicalSpace.Opens (PrimeSpectrum A)) (M : Type v)
-      [AddCommGroup M] [Module A M],
-      IsCompact (U : Set (PrimeSpectrum A)) →
-        I.IsFlatQuotient M →
-          (U : Set (PrimeSpectrum A)) ⊆ Module.flatOverBaseLocus A A M →
-            (I.cotangentSectionsKernel U).IsFlatQuotient M)
+

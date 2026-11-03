@@ -20,13 +20,4 @@ Definition 8.5.1 is the stack-in-groupoids condition. The canonical owner is now
 
 namespace CategoryTheory
 
-@[stacks 02ZI]
-#check @IsStack.InGroupoids
-
-#check @IsStack.InGroupoids.toInGroupoids
-#check @IsStack.InGroupoids.toIsStack
-#check @IsStack.InGroupoids.toOnSite
-#check @IsStack.InGroupoids.iff_fibered_and_stackOnSite
-#check @IsStack.InGroupoids.iff_stackOnSite_and_fibersGroupoid
-
 end CategoryTheory

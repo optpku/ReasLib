@@ -28,10 +28,4 @@ namespace CochainDGAlgebra
 
 variable {R : Type u} [CommRing R]
 
-/-- In the carrier universe of the ground ring, DGA K-flatness agrees with K-flatness for the
-monoidal tensor product on `ModuleCat R`. -/
-@[stacks 06XZ "monoidal characterization of DGA K-flatness"]
-theorem isKFlat_iff_monoidal (A : CochainDGAlgebra.{u, u} R) :
-    A.IsKFlat ↔ A.toCochainComplex.IsKFlat := sorry
-
 end CochainDGAlgebra

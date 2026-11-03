@@ -23,15 +23,4 @@ open PrimeSpectrum
 
 namespace RingHom.IsIsoOnLocalRings
 
-/-- A ring map identifying local rings is bijective if both spectra are w-local,
-its spectrum map is w-local, and its induced map on connected components is
-bijective. -/
-theorem bijective_of_bijective_connectedComponents
-    {A B : Type u} [CommRing A] [CommRing B] {f : A →+* B}
-    [WLocalSpace (PrimeSpectrum A)] [WLocalSpace (PrimeSpectrum B)]
-    [IsWLocalMap (comap f)] (hf : f.IsIsoOnLocalRings)
-    (h_connectedComponents :
-      Function.Bijective (continuous_comap f).connectedComponentsMap) :
-    Function.Bijective f := sorry
-
 end RingHom.IsIsoOnLocalRings

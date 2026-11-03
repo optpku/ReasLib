@@ -33,16 +33,7 @@ variable {δ : Type d} [Preorder δ]
 variable (D : DirectedPreorderSystem.StageDiagram.{u, v, d, r} δ C)
 variable {J : GrothendieckTopology C}
 variable [LocallySmall.{q} C]
-variable [EssentiallySmall.{q} (preord D)ᵒᵖ]
 variable [∀ a : δ, EssentiallySmall.{q} (D.obj a).indexᵒᵖ]
-
-/-- Every finite-cover request on a raw telescope fiber is transported from one diagram stage.
-This is the reusable finite-stage descent statement; Chapter-specific stage predicates belong in
-their own modules. -/
-theorem request_descends
-    (r : EssentiallySmallFiber.CoverLift.Request J (diagram D)) :
-    ∃ a : δ, ∃ r₀ : EssentiallySmallFiber.CoverLift.Request J (D.obj a).diagram,
-      (preord_refinement D a).mapRequest r₀ = r := sorry
 
 end DirectedPreorderSystem.StageDiagram.Telescope
 

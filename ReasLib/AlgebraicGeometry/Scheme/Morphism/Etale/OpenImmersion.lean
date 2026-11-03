@@ -24,21 +24,8 @@ universe u
 
 namespace AlgebraicGeometry.IsOpenImmersion
 
-/-- A universally injective étale morphism of schemes is an open immersion. -/
-@[instance]
-theorem of_etale_of_universallyInjective {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Etale f] [UniversallyInjective f] : IsOpenImmersion f := sorry
-
 end AlgebraicGeometry.IsOpenImmersion
 
 namespace AlgebraicGeometry
-
-/-- For a morphism of schemes, being an open immersion, being universally injective and
-étale, and being a flat monomorphism locally of finite presentation are equivalent. -/
-theorem tfae_openImmersion {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    List.TFAE [
-      IsOpenImmersion f,
-      UniversallyInjective f ∧ Etale f,
-      Flat f ∧ Mono f ∧ LocallyOfFinitePresentation f] := sorry
 
 end AlgebraicGeometry

@@ -41,16 +41,13 @@ variable {π1 : 𝒪1 ⟶ 𝒪} {π2 : 𝒪2 ⟶ 𝒪}
 variable [Sheaf.IsLocallySurjective π1] [Sheaf.IsLocallySurjective π2]
 variable {hπ1 : KernelIdeal.IsSquareZero π1} {hπ2 : KernelIdeal.IsSquareZero π2}
 variable {F K1 K2 : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪}
-variable {c1 : moduleTensor (idealModule hπ1) F ⟶ K1}
-variable {c2 : moduleTensor (idealModule hπ2) F ⟶ K2}
+
 variable (h : 𝒪2 ⟶ 𝒪1)
 
 section CanonicalPushout
 
 variable (E₂ : Extension π2) (h_comm : h ≫ π1 = π2)
-variable (c₁ : moduleTensor (idealModule hπ1) E₂.quot ⟶ K1) (k : E₂.kernel ⟶ K1)
-variable (hc : CommSq (infMap hπ2 E₂)
-  (moduleTensorMap (KernelIdeal.IsSquareZero.mapToTarget h h_comm hπ1 hπ2) (𝟙 E₂.quot)) k c₁)
+variable  (k : E₂.kernel ⟶ K1)
 
 /- Remark 91.10.7: after identifying the underlying topoi, a morphism of first-order thickenings
 induces a map of their ideal modules. A commuting square of the prescribed infinitesimal maps
@@ -59,14 +56,6 @@ with the target thickening's module structure, the same quotient, and the prescr
 and infinitesimal map. The scalar action uses a local lift of π₁(a) through π₂ and the correction
 c₁((a - h(b)) ⊗ proj(s')), where π₂(b) = π₁(a).
 -/
-@[stacks 08MJ] #check
-  (SheafOfModules.RingedSite.FirstOrderThickening.Extension.pushout_spec E₂ h h_comm k hc :
-    (Extension.pushout E₂ h h_comm k hc).kernel = K1 ∧
-      (Extension.pushout E₂ h h_comm k hc).quot = E₂.quot ∧
-      (shortComplex (Extension.pushout E₂ h h_comm k hc)).ShortExact ∧
-      infMap hπ1 (Extension.pushout E₂ h h_comm k hc) = c₁ ∧
-      IsPushout (Extension.inclUnderlying E₂) (Extension.kernelUnderlying k)
-        (Extension.pushoutInlSheaf E₂ k) (Extension.pushoutInrSheaf E₂ k))
 
 end CanonicalPushout
 

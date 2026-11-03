@@ -43,47 +43,7 @@ def extensionLiftOnInput (G : D ⥤ H) (β : L ⋙ G ⟶ F) (A : C) :
   G.map (Localization.isoOfHom L W (η.app A) (hη A)).inv ≫
     β.app (R.obj A) ≫ (e.app A).inv
 
-/-- The augmentation-based extension maps are natural in the original input. -/
-theorem extensionLiftOnInput_naturality (G : D ⥤ H) (β : L ⋙ G ⟶ F)
-    {A B : C} (a : A ⟶ B) :
-    (L ⋙ G).map a ≫ extensionLiftOnInput L W R η hη F T e G β B =
-      extensionLiftOnInput L W R η hη F T e G β A ≫ (L ⋙ T).map a := sorry
-
-/-- Localization descent of the specified augmentation-based extension maps. -/
-def extensionLift (G : D ⥤ H) (β : L ⋙ G ⟶ F) : G ⟶ T :=
-  Localization.liftNatTrans L W (L ⋙ G) (L ⋙ T) G T
-    { app := extensionLiftOnInput L W R η hη F T e G β
-      naturality := fun _ _ a ↦
-        extensionLiftOnInput_naturality L W R η hη F T e G β a }
-
-/-- The descended extension maps recover the given comparison after composition with the counit. -/
-theorem extensionLift_fac (G : D ⥤ H) (β : L ⋙ G ⟶ F) :
-    whiskerLeft L (extensionLift L W R η hη F T e G β) ≫
-      counit L R η F T e = β := sorry
-
-/-- The right-extension arrow whose underlying map is the specified localization lift. -/
-def terminalExtensionLift (E : RightExtension L F) :
-    E ⟶ RightExtension.mk T (counit L R η F T e) :=
-  CostructuredArrow.homMk (extensionLift L W R η hη F T e E.left E.hom)
-    (extensionLift_fac L W R η hη F T e E.left E.hom)
-
 variable (hAug : ∀ A, IsIso (F.map (η.app (R.obj A))))
-
-include hAug in
-/-- Acyclicity on replacement objects makes every right-extension arrow equal to the specified lift. -/
-theorem terminalExtensionLift_unique (E : RightExtension L F)
-    (m : E ⟶ RightExtension.mk T (counit L R η F T e)) :
-    m = terminalExtensionLift L W R η hη F T e E := sorry
-
-/-- The terminal witness stores the augmentation-based maps and their universal laws. -/
-def terminalWitness : (RightExtension.mk T (counit L R η F T e)).IsUniversal :=
-  IsTerminal.ofUniqueHom (terminalExtensionLift L W R η hη F T e)
-    (terminalExtensionLift_unique L W R η hη F T e hAug)
-
-include hη hAug in
-/-- The specified computation and augmentation exhibit the constructed functor as left derived. -/
-theorem isLeftDerived : T.IsLeftDerivedFunctor (counit L R η F T e) W where
-  isRightKanExtension := { nonempty_isUniversal := ⟨terminalWitness L W R η hη F T e hAug⟩ }
 
 end CategoryTheory.Functor.LeftDerived.Deformation
 
@@ -125,31 +85,5 @@ def terminalWitnessOfPrecomp
       change m.left.app (L.obj (q.obj A)) ≫ (𝟙 _ ≫ ε.app (q.obj A)) =
         (lift E).app (L.obj (q.obj A)) ≫ (𝟙 _ ≫ ε.app (q.obj A))
       simpa only [Category.id_comp] using h.trans h'.symm))
-
-/-- Descend a specified augmented replacement model through a localization of its source.
-All universal extension maps are those of the given augmented replacement construction. -/
-def modelOnLocalizedSource
-    {B : Type uB} {C : Type uC} {D : Type uD} {H : Type uH}
-    [Category.{vB} B] [Category.{vC} C] [Category.{vD} D] [Category.{vH} H]
-    (q : B ⥤ C) (V : MorphismProperty B) [q.IsLocalization V]
-    (L : C ⥤ D) (W : MorphismProperty C) [L.IsLocalization W]
-    (U : MorphismProperty B) [(q ⋙ L).IsLocalization U]
-    (R : B ⥤ B) (η : R ⟶ 𝟭 B) (hη : ∀ A, U (η.app A))
-    (F : C ⥤ H) (T : D ⥤ H) (e : (q ⋙ L) ⋙ T ≅ R ⋙ (q ⋙ F))
-    (hAug : ∀ A, IsIso ((q ⋙ F).map (η.app (R.obj A)))) :
-    LeftDerived.Model F L W := by
-  let ε₀ := counit (q ⋙ L) R η (q ⋙ F) T e
-  let ε : L ⋙ T ⟶ F := Localization.liftNatTrans q V
-    (q ⋙ (L ⋙ T)) (q ⋙ F) (L ⋙ T) F
-    ((associator q L T).inv ≫ ε₀)
-  have hε : (associator q L T).hom ≫ whiskerLeft q ε = ε₀ := by
-    ext A
-    simp [ε, Localization.liftNatTrans_app]
-  let w := terminalWitness (q ⋙ L) U R η hη (q ⋙ F) T e hAug
-  refine ⟨T, ε, ?_⟩
-  refine { isRightKanExtension := { nonempty_isUniversal := ?_ } }
-  exact ⟨terminalWitnessOfPrecomp q V L F T ε
-    (hε ▸ w)⟩
-
 
 end CategoryTheory.Functor.LeftDerived.Deformation

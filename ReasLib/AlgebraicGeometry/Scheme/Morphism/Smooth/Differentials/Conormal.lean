@@ -40,25 +40,4 @@ variable [(Opens.grothendieckTopology ↥Z).WEqualsLocallyBijective AddCommGrpCa
 variable [Limits.HasBinaryCoproducts
   (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥Z) CommRingCat.{u})]
 
-/-- If an immersed scheme `Z` is smooth over `S`, then its canonical conormal complex
-
-`C_{Z/X} ⟶ i^* Ω_{X/S} ⟶ Ω_{Z/S}`
-
-is short exact. -/
-@[stacks 06AA]
-theorem Smooth.conormalDifferentials_shortExact
-    (i : Z ⟶ X) [IsImmersion i] (f : X ⟶ S) [Smooth (i ≫ f)] :
-    (Scheme.Hom.Conormal.Differentials.complex i f).ShortExact := sorry
-
-/-- If `Z ⟶ X` and `Z ⟶ Y` are immersions and `X ⟶ Y` is smooth, then the canonical
-conormal-differentials transitivity complex
-
-`C_{Z/Y} ⟶ C_{Z/X} ⟶ i^* Ω_{X/Y}`
-
-is short exact. -/
-@[stacks 06AB]
-theorem Smooth.conormalDifferentialsTransitivity_shortExact
-    (i : Z ⟶ X) (f : X ⟶ Y) [IsImmersion i] [IsImmersion (i ≫ f)] [Smooth f] :
-    (Scheme.Hom.Conormal.Differentials.Transitivity.complex i f).ShortExact := sorry
-
 end AlgebraicGeometry

@@ -33,31 +33,4 @@ variable {B : Type uB} [Category.{vB} B] [Abelian B] [HasDerivedCategory.{wB} B]
 variable (F : A ⥤ B) [F.Additive] [F.PreservesMonomorphisms]
   [Functor.RightDerived.KInjective.HasDerived F] [HasInjectiveResolutions A]
 
-/-- Generic model stage criteria make a stupid realization bounded. -/
-@[stacks 0FLK "generic-model boundedness of a stupid realization"]
-theorem isBounded_of_generic {K : CochainComplex A ℤ} (S : Realization F K)
-    (hvanish : FilteredComplex.StageCohomology.eventuallyVanishesAbove
-      (RightDerived.model F S.original.resolution))
-    (hstabilize : FilteredComplex.StageCohomology.eventuallyStabilizesBelow
-      (RightDerived.model F S.original.resolution)) :
-    S.sequence.IsBounded := sorry
-
-/-- Generic model stage criteria make a stupid realization filtration finite. -/
-@[stacks 0FLK "generic-model finite filtration of a stupid realization"]
-theorem finite_of_generic {K : CochainComplex A ℤ} (S : Realization F K)
-    (hvanish : FilteredComplex.StageCohomology.eventuallyVanishesAbove
-      (RightDerived.model F S.original.resolution))
-    (hstabilize : FilteredComplex.StageCohomology.eventuallyStabilizesBelow
-      (RightDerived.model F S.original.resolution)) :
-    FilteredComplex.Cohomology.Filtration.IsFinite S.filtered := sorry
-
-/-- Generic model stage criteria imply convergence of a stupid realization. -/
-@[stacks 0FLK "generic-model convergence of a stupid realization"]
-theorem converges_of_generic {K : CochainComplex A ℤ} (S : Realization F K)
-    (hvanish : FilteredComplex.StageCohomology.eventuallyVanishesAbove
-      (RightDerived.model F S.original.resolution))
-    (hstabilize : FilteredComplex.StageCohomology.eventuallyStabilizesBelow
-      (RightDerived.model F S.original.resolution)) :
-    FilteredComplex.Cohomology.Convergence.Converges S.filtered S.sequence := sorry
-
 end CategoryTheory.FilteredComplex.RightDerived.SpectralSequence.Stupid.Realization

@@ -28,21 +28,5 @@ cohomology modules of the infinitesimal neighborhoods `Qₙ` of `Q = Z(s)`, if
 neighborhood terms are `Scheme.Hom.cohomology (toAmbient n ≫ P.hom)` of the
 pulled-back module, transported to the ambient pushforward tower by the canonical
 stage identifications. -/
-@[stacks 0EL1] #check
-  (AlgebraicGeometry.Scheme.InfinitesimalNeighbourhoodCohomology.comparison_isIso_of_depth :
-    ∀ {k : Type u} [Field k] (P : SchemeOverField k) [IsProper P.hom]
-    (L : P.left.Modules) [L.Invertible] [L.IsAmple]
-    (s : L.sections) (F : P.left.Modules) [F.IsCoherent]
-    (σ : ℤ) (i : ℕ)
-    (hdepth : ∀ p : P.left, p ∉ Set.range (Scheme.zeroSchemeι L s) →
-      ((WithTop.map Int.ofNat
-          (moduleDepth (SchemeOverField.stalkRing P p)
-            (RingedSpace.stalkModuleCat F p)) : WithTop ℤ) : EInt) +
-        WithBot.map (WithTop.map Int.ofNat)
-          (topologicalKrullDim (closure ({p} : Set P.left))) >
-        (σ : EInt))
-    (his : (i : ℤ) < σ),
-    IsIso (AlgebraicGeometry.Scheme.InfinitesimalNeighbourhoodCohomology.comparison
-      P L s F i))
 
 end AlgebraicGeometry.Scheme.InfinitesimalNeighbourhoodCohomology

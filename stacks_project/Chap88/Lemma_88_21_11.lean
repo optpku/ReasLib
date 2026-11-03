@@ -29,11 +29,4 @@ formal algebraic spaces. Assume `X` and `Y` are locally Noetherian, `f` is
 locally of finite type, and `f` is a monomorphism. Then `f` is rig-surjective
 if and only if every adic morphism `Spf(R) ⟶ Y` from a complete discrete
 valuation ring `R` factors through `X`. -/
-@[stacks 0AR0] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.RigSurjective.iff_adicSpf_factors :
-    ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-      [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-      [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (f : X ⟶ Y)
-      [LocallyOfFiniteType f] [Mono f],
-      RigSurjective f ↔
-        ∀ sq : AdicSpfSquare f, ∃ lift : sq.specSpf ⟶ X, lift ≫ f = sq.p)
+

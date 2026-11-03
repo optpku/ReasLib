@@ -33,22 +33,4 @@ namespace Algebra.FinitePresentation
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 variable [Algebra.FinitePresentation R S]
 
-/-- Tag `00QR`: if a finitely presented `R`-algebra induces a bijection on
-the local rings at primes `p` and `q` lying over one another, then after
-shrinking away from `p` it is a product of the base chart and another
-`R_f`-algebra. -/
-@[stacks 00QR "principal-open local product decomposition"]
-theorem exists_away_product_of_localRingHom_bijective
-    (p : Ideal R) [p.IsPrime] (q : Ideal S) [q.IsPrime]
-    (hq : q.LiesOver p)
-    (hlocal :
-      Function.Bijective (Localization.localRingHom p q (algebraMap R S) hq.over)) :
-    ∃ (f : R) (_ : f ∉ p),
-      letI : Algebra (Localization.Away f) (Localization.Away (algebraMap R S f)) :=
-        Localization.Away.Relative.algebraMapAlgebra f
-      ∃ (C : Type (max u v)) (_ : CommRing C) (_ : Algebra (Localization.Away f) C),
-        Nonempty
-          (Localization.Away (algebraMap R S f) ≃ₐ[Localization.Away f]
-            (Localization.Away f × C)) := sorry
-
 end Algebra.FinitePresentation

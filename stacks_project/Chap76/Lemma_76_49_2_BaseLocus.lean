@@ -44,67 +44,6 @@ abbrev overBaseChange {S : Scheme.{u}} {X Y Z Z' : AlgebraicSpace S}
     (f : X ⟶ Y) (q : Y ⟶ Z),
     selfFiberToBase f q = pullback.fst f f ≫ f ≫ q)
 
-#check (selfFiberToBase_fst_eq_snd : ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (q : Y ⟶ Z),
-    pullback.fst f f ≫ f ≫ q = pullback.snd f f ≫ f ≫ q)
-
-#check (diagonalFiberLocusPointsSet : ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (q : Y ⟶ Z),
-    Set (Points Z))
-
-#check (baseLocusPointsSet : ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (q : Y ⟶ Z),
-    Set (Points Z))
-
-#check (isOpen_baseLocusPointsSet : ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (q : Y ⟶ Z) [LocallyOfFiniteType (f ≫ q)] [Closed (f ≫ q)]
-    [Closed (selfFiberToBase f q)],
-    IsOpen (baseLocusPointsSet f q))
-
-#check (baseLocusPoints : ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (q : Y ⟶ Z) [LocallyOfFiniteType (f ≫ q)] [Closed (f ≫ q)]
-    [Closed (selfFiberToBase f q)],
-    Opens (Points Z))
-
-#check (baseLocus : ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (q : Y ⟶ Z) [LocallyOfFiniteType (f ≫ q)] [Closed (f ≫ q)]
-    [Closed (selfFiberToBase f q)],
-    OpenSubspace Z)
-
-#check (baseLocus_pointsSet_eq : ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (q : Y ⟶ Z) [LocallyOfFiniteType (f ≫ q)] [Closed (f ≫ q)]
-    [Closed (selfFiberToBase f q)],
-    (baseLocus f q).pointsSet = baseLocusPointsSet f q)
-
-#check (mem_baseLocus : ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (q : Y ⟶ Z) [LocallyOfFiniteType (f ≫ q)] [Closed (f ≫ q)]
-    [Closed (selfFiberToBase f q)] (z : Points Z),
-    z ∈ (baseLocus f q).pointsSet ↔
-      (∀ x : Points X, Points.map (f ≫ q) x = z → UnramifiedAt f x) ∧
-        ∀ t : Points (pullback f f),
-          Points.map (selfFiberToBase f q) t = z →
-            t ∈ Set.range (Points.map (pullback.diagonal f)))
-
-#check (exists_lift_iff_overBaseChange : ∀ {S : Scheme.{u}}
-    {X Y Z Z' : AlgebraicSpace S} (f : X ⟶ Y) (q : Y ⟶ Z) (g : Z' ⟶ Z)
-    [LocallyOfFiniteType (f ≫ q)] [Closed (f ≫ q)]
-    [Closed (selfFiberToBase f q)],
-    (∃ ℓ : Z' ⟶ (baseLocus f q).X, ℓ ≫ (baseLocus f q).ι = g) ↔
-      Unramified (Unramified.overBaseChange f q g) ∧
-        UniversallyInjective (Unramified.overBaseChange f q g))
-
-#check (baseLocus_unramified : ∀ {S : Scheme.{u}}
-    {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (q : Y ⟶ Z)
-    [LocallyOfFiniteType (f ≫ q)] [Closed (f ≫ q)]
-    [Closed (selfFiberToBase f q)],
-    Unramified (Unramified.overBaseChange f q (baseLocus f q).ι))
-
-#check (baseLocus_universallyInjective : ∀ {S : Scheme.{u}}
-    {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (q : Y ⟶ Z)
-    [LocallyOfFiniteType (f ≫ q)] [Closed (f ≫ q)]
-    [Closed (selfFiberToBase f q)],
-    UniversallyInjective (Unramified.overBaseChange f q (baseLocus f q).ι))
-
 end UnramifiedUniversallyInjective
 
 end AlgebraicGeometry.AlgebraicSpace

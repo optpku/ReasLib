@@ -32,11 +32,4 @@ namespace CategoryTheory.CochainComplex.Brutal.Trunc.Colimit
 variable {A : Type u} [Category.{v} A] [Abelian A]
 variable [HasColimitsOfShape ℕ (CochainComplex A ℤ)]
 
-/-- The chosen colimit of the brutal truncation diagram is additive. -/
-@[stacks 0D8Z]
-noncomputable instance functor_additive :
-    (functor (A := A)).Additive := sorry
-
-#synth (functor (A := A)).Additive
-
 end CategoryTheory.CochainComplex.Brutal.Trunc.Colimit

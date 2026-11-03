@@ -27,12 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An effective Cartier divisor on a locally Noetherian normal algebraic space
-satisfies Serre's condition `(S₁)`. -/
-theorem IsEffectiveCartierDivisor.satisfiesSerreConditionS_one
-    {S : Scheme.{u}} {X : AlgebraicSpace S} [IsLocallyNoetherian X] [IsNormal X]
-    (D : ClosedSubspace X) [IsEffectiveCartierDivisor D.ι] :
-    satisfiesSerreConditionS D.X 1 :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

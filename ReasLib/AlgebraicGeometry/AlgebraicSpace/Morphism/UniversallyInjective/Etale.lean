@@ -26,15 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.UniversallyInjective
 
-/-- A locally finite type morphism of algebraic spaces over a scheme is
-universally injective if every étale base change induces an injective map on
-underlying point spaces. -/
-theorem of_locallyOfFiniteType_etale_pointsInjective
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFiniteType f]
-    (h_etale : ∀ {V : AlgebraicSpace S} (g : V ⟶ Y),
-      Etale g → Function.Injective (Points.map (pullback.snd f g))) :
-    UniversallyInjective f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.UniversallyInjective

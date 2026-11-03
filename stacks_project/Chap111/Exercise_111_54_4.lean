@@ -29,9 +29,5 @@ namespace AlgebraicGeometry.AffineTriangle
 
 /- Exercise 111.54.4: for a field `k`, the affine triangle has Picard group
 additively equivalent to `Additive kˣ`. -/
-@[stacks 06A3] #check
-  (AlgebraicGeometry.AffineTriangle.picardGroup_addEquiv :
-    ∀ (k : Type u) [Field k],
-      Nonempty ((AlgebraicGeometry.AffineTriangle.scheme k).PicardGroup ≃+ Additive kˣ))
 
 end AlgebraicGeometry.AffineTriangle

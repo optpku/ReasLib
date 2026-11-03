@@ -48,34 +48,6 @@ noncomputable abbrev cohomologyFunctor
 
 namespace cohomologyFunctor
 
-/-- Object computation for the bounded-below right-derived cohomology functor. -/
-@[simp, stacks 015H "bounded-below total right-derived cohomology object computation"]
-theorem obj
-    (F : A ⥤ B) [F.Additive]
-    {E : Type u₃} [Category.{v₃} E]
-    (Q : HomotopyCategory.Plus A ⥤ E)
-    [Q.IsLocalization (HomotopyCategory.Plus.quasiIso A)]
-    [F.toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso A)]
-    (n : ℤ) (K : CochainComplex.Plus A) :
-    (cohomologyFunctor F Q n).obj K =
-      (DerivedCategory.Plus.homologyFunctor B n).obj
-        ((valueFunctor F.toBoundedBelowDerived Q).obj K) := sorry
-
-/-- Morphism computation for the bounded-below right-derived cohomology functor. -/
-@[simp, stacks 015H "bounded-below total right-derived cohomology map computation"]
-theorem map
-    (F : A ⥤ B) [F.Additive]
-    {E : Type u₃} [Category.{v₃} E]
-    (Q : HomotopyCategory.Plus A ⥤ E)
-    [Q.IsLocalization (HomotopyCategory.Plus.quasiIso A)]
-    [F.toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso A)]
-    (n : ℤ) {K L : CochainComplex.Plus A} (f : K ⟶ L) :
-    (cohomologyFunctor F Q n).map f =
-      (DerivedCategory.Plus.homologyFunctor B n).map
-        ((valueFunctor F.toBoundedBelowDerived Q).map f) := sorry
-
 end cohomologyFunctor
 
 /-- The degree-`n` cohomology object of the total bounded-below right-derived value of `F` at
@@ -103,54 +75,5 @@ noncomputable abbrev cohomologyMap
     {K L : CochainComplex.Plus A} (f : K ⟶ L) (n : ℤ) :
     cohomology F Q K n ⟶ cohomology F Q L n :=
   (cohomologyFunctor F Q n).map f
-
-/-- Evaluation of the cohomology functor is the source-facing cohomology abbreviation. -/
-@[simp, stacks 015H "bounded-below total right-derived cohomology object computation"]
-theorem cohomologyFunctor_obj
-    (F : A ⥤ B) [F.Additive]
-    {E : Type u₃} [Category.{v₃} E]
-    (Q : HomotopyCategory.Plus A ⥤ E)
-    [Q.IsLocalization (HomotopyCategory.Plus.quasiIso A)]
-    [F.toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso A)]
-    (n : ℤ) (K : CochainComplex.Plus A) :
-    (cohomologyFunctor F Q n).obj K = cohomology F Q K n := sorry
-
-/-- The map of the cohomology functor is the source-facing cohomology map. -/
-@[simp, stacks 015H "bounded-below total right-derived cohomology map computation"]
-theorem cohomologyFunctor_map
-    (F : A ⥤ B) [F.Additive]
-    {E : Type u₃} [Category.{v₃} E]
-    (Q : HomotopyCategory.Plus A ⥤ E)
-    [Q.IsLocalization (HomotopyCategory.Plus.quasiIso A)]
-    [F.toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso A)]
-    (n : ℤ) {K L : CochainComplex.Plus A} (f : K ⟶ L) :
-    (cohomologyFunctor F Q n).map f = cohomologyMap F Q f n := sorry
-
-/-- The cohomology map of an identity cochain map is an identity. -/
-@[simp, stacks 015H "bounded-below total right-derived cohomology map identity"]
-theorem cohomologyMap_id
-    (F : A ⥤ B) [F.Additive]
-    {E : Type u₃} [Category.{v₃} E]
-    (Q : HomotopyCategory.Plus A ⥤ E)
-    [Q.IsLocalization (HomotopyCategory.Plus.quasiIso A)]
-    [F.toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso A)]
-    (K : CochainComplex.Plus A) (n : ℤ) :
-    cohomologyMap F Q (𝟙 K) n = 𝟙 (cohomology F Q K n) := sorry
-
-/-- Cohomology maps preserve composition of cochain maps. -/
-@[reassoc, stacks 015H "bounded-below total right-derived cohomology map composition"]
-theorem cohomologyMap_comp
-    (F : A ⥤ B) [F.Additive]
-    {E : Type u₃} [Category.{v₃} E]
-    (Q : HomotopyCategory.Plus A ⥤ E)
-    [Q.IsLocalization (HomotopyCategory.Plus.quasiIso A)]
-    [F.toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso A)]
-    {K L M : CochainComplex.Plus A} (f : K ⟶ L) (g : L ⟶ M) (n : ℤ) :
-    cohomologyMap F Q (f ≫ g) n =
-      cohomologyMap F Q f n ≫ cohomologyMap F Q g n := sorry
 
 end CategoryTheory.Functor.RightDerived.Bounded

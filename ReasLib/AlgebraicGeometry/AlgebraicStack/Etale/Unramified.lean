@@ -19,11 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- An étale morphism of algebraic stacks is unramified. -/
-instance unramified_of_etale {S : Scheme.{u}}
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    (f : X ⟶ Y) [Etale f] :
-    Unramified f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

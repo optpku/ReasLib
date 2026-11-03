@@ -21,12 +21,5 @@ namespace AlgebraicGeometry.Scheme
 
 /- Lemma 58.21.6: if purity holds at every stalk outside an open immersion of
 Noetherian schemes, restriction of finite étale covers is essentially surjective. -/
-@[stacks 0EY7] #check
-  (AlgebraicGeometry.Scheme.finiteEtaleBaseChangeEssSurjOfPurity :
-    ∀ {U X : Scheme.{u}} (j : U ⟶ X)
-      [IsNoetherian U] [IsNoetherian X] [IsOpenImmersion j],
-      (∀ x : X, x ∉ Set.range j.base →
-        AlgebraicGeometry.PuncturedSpectrum.HasPurity (X.presheaf.stalk x)) →
-        (AlgebraicGeometry.Scheme.finiteEtaleBaseChange j).EssSurj)
 
 end AlgebraicGeometry.Scheme

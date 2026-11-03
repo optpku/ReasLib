@@ -19,4 +19,4 @@ Existence of Cartan--Eilenberg resolutions is owned by the neutral cochain-compl
 
 /- Lemma 13.21.2: every bounded-below cochain complex in an abelian category with enough
 injectives admits a Cartan--Eilenberg resolution. -/
-@[stacks 015I] #check @CochainComplex.CartanEilenbergResolution.nonempty
+

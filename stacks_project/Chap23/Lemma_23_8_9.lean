@@ -23,12 +23,5 @@ variable [IsLocalRing A] [IsLocalRing B]
 variable [IsNoetherianRing A] [IsNoetherianRing B]
 variable (f : A →+* B) [IsLocalHom f] (h_flat : f.Flat)
 
-@[stacks 09Q7]
-#check (RingHom.CompleteIntersection.target_iff_source_and_closedFiber f h_flat :
-  IsCompleteIntersectionLocalRing B ↔
-    IsCompleteIntersectionLocalRing A ∧
-      IsCompleteIntersectionLocalRing (f.Fiber (IsLocalRing.maximalIdeal A)))
-
 end
 
-#check @IsCompleteIntersectionLocalRing.target_iff_source_and_closedFiber

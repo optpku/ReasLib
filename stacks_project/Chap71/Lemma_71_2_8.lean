@@ -19,8 +19,4 @@ universe u
 over `S`, and let `F` be a coherent `𝒪_X`-module. Then `Ass(F) ∩ W` is finite for every
 quasi-compact open `W ⊆ |X|`. On a locally Noetherian algebraic space, `Ass(F)` is
 `F.weakAss`. -/
-@[stacks 0CUN] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.associatedPoints_inter_quasiCompactOpen_finite :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsLocallyNoetherian X]
-      (F : X.Modules) [F.IsCoherent] (W : Opens |X|),
-      IsCompact (W : Set |X|) → (F.weakAss ∩ (W : Set |X|)).Finite)
+

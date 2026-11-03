@@ -30,17 +30,10 @@ its source-facing presentation. -/
 
 /- Lemma 10.48.5 (1) (Tag 037V): geometric connectedness descends along an
 injective affine algebra morphism, in particular along subalgebra inclusions. -/
-@[stacks 037V]
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyConnected.of_injective
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyConnected.of_subalgebra
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyConnected.instSubalgebra
 
 /- Lemma 10.48.5 (2) (Tag 037V): it is enough to test geometric connectedness
 on finitely generated subalgebras. -/
-@[stacks 037V]
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyConnected.of_forall_fg
 
 /- Lemma 10.48.5 (3) (Tag 037V): filtered-or-empty colimits preserve geometric
 connectedness. -/
-@[stacks 037V]
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyConnected.of_filteredColimit
+

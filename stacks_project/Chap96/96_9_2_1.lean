@@ -25,8 +25,4 @@ The comparison morphism `c_φ` is the map of presheaves on `V_étale`
 whose component on an étale neighborhood `V' → V` is `F.map (op (comparisonPushHom φ V'))`,
 where `U' = V' ×_V U` and `comparisonPushHom φ V'` is the unique lift in `X` of
 the pullback square. -/
-@[stacks 06W2]
-#check (AlgebraicGeometry.GroupoidsOver.comparisonPush φ F :
-    GroupoidsOver.restrictSmallEtale y F ⟶
-      (Scheme.smallEtalePullback (X.p.map φ).left).op ⋙
-        GroupoidsOver.restrictSmallEtale x F)
+

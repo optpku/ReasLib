@@ -25,18 +25,4 @@ noncomputable def baseChangeMap {X Y V V' : Scheme.{u}}
     ((Category.comp_id f).trans (Category.id_comp f).symm)
     (Category.comp_id (e ≫ g))
 
-/-- The first projection of `baseChangeMap` is the pullback projection of the
-base-changed morphism. -/
-theorem baseChangeMap_fst {X Y V V' : Scheme.{u}}
-    (f : X ⟶ Y) (g : V ⟶ Y) (e : V' ⟶ V) :
-    baseChangeMap f g e ≫ pullback.fst f g =
-      pullback.fst f (e ≫ g) := sorry
-
-/-- The second projection of `baseChangeMap` factors through the neighbourhood
-morphism. -/
-theorem baseChangeMap_snd {X Y V V' : Scheme.{u}}
-    (f : X ⟶ Y) (g : V ⟶ Y) (e : V' ⟶ V) :
-    baseChangeMap f g e ≫ pullback.snd f g =
-      pullback.snd f (e ≫ g) ≫ e := sorry
-
 end AlgebraicGeometry.Scheme.Pullback

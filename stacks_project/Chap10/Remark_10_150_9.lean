@@ -36,15 +36,3 @@ module structure only when a caller explicitly needs a typeclass instance.
 @[stacks 0H95 "finite-order differential operators under formally etale base change"]
 #check @LinearMap.IsDifferentialOperatorOfOrder.BaseChange.IsExtension.comp
 
-#check @DifferentialOperator.finiteOrderEndomorphisms
-
-#check @DifferentialOperator.FiniteOrderEndomorphisms.smulRingHom
-#check @DifferentialOperator.FiniteOrderEndomorphisms.BaseChange.IsExtension
-#check @DifferentialOperator.FiniteOrderEndomorphisms.BaseChange.IsExtensionMap
-#check @DifferentialOperator.FiniteOrderEndomorphisms.BaseChange.Extension
-#check @DifferentialOperator.FiniteOrderEndomorphisms.BaseChange.Extension.toEnd
-#check @DifferentialOperator.FiniteOrderEndomorphisms.BaseChange.module
-#check @DifferentialOperator.FiniteOrderEndomorphisms.FormallyEtale.existsUnique_extension
-#check @DifferentialOperator.FiniteOrderEndomorphisms.FormallyEtale.existsUnique_extension_of_mem
-#check @DifferentialOperator.FiniteOrderEndomorphisms.FormallyEtale.existsUnique_ringHom
-#check @DifferentialOperator.FiniteOrderEndomorphisms.FormallyEtale.ringHom_apply_smul

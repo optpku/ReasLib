@@ -21,7 +21,3 @@ cosimplicial pointlike hypothesis and invertibility of the induced map on the lo
 unit. The `Chaotic.Comm` namespace supplies the commutative-ring specialization separately.
 -/
 
-@[stacks 08RX "change of rings after derived lower shriek"]
-#check @RingedSite.Hom.DerivedPoint.Chaotic.tensor.lowerShriek_obj_isomorphic
-
-#check @RingedSite.Hom.DerivedPoint.Chaotic.Comm.lowerShriek_obj_isomorphic

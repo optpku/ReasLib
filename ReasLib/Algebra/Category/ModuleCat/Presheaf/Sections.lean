@@ -43,37 +43,6 @@ namespace sections
 
 variable (M : PresheafOfModules.{z} R)
 
-/-- The zero section evaluates to zero at every object. -/
-@[simp]
-theorem zero_eval (X : Cᵒᵖ) : (0 : M.sections).val X = 0 := sorry
-
-/-- Addition of sections is evaluated pointwise. -/
-@[simp]
-theorem add_eval (s t : M.sections) (X : Cᵒᵖ) :
-    (s + t).val X = s.val X + t.val X := sorry
-
-/-- Negation of sections is evaluated pointwise. -/
-@[simp]
-theorem neg_eval (s : M.sections) (X : Cᵒᵖ) :
-    (-s).val X = -s.val X := sorry
-
 end sections
-
-/-- The map on sections induced by a module-presheaf morphism preserves zero. -/
-@[simp]
-theorem sectionsMap_zero {M N : PresheafOfModules.{z} R} (f : M ⟶ N) :
-    sectionsMap f (0 : M.sections) = 0 := sorry
-
-/-- The map on sections induced by a module-presheaf morphism preserves addition. -/
-@[simp]
-theorem sectionsMap_add {M N : PresheafOfModules.{z} R}
-    (f : M ⟶ N) (s t : M.sections) :
-    sectionsMap f (s + t) = sectionsMap f s + sectionsMap f t := sorry
-
-/-- The map on sections induced by a module-presheaf morphism preserves negation. -/
-@[simp]
-theorem sectionsMap_neg {M N : PresheafOfModules.{z} R}
-    (f : M ⟶ N) (s : M.sections) :
-    sectionsMap f (-s) = -sectionsMap f s := sorry
 
 end PresheafOfModules

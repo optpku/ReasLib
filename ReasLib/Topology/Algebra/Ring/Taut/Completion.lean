@@ -26,9 +26,4 @@ namespace RingHom
 variable {A : Type u}
 variable [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
 
-/-- The canonical map from a linearly topologized ring to its inverse-limit completion
-is taut. -/
-theorem IsTaut.completion : (Completion.coeRingHom : A →+* Completion A A).IsTaut :=
-  sorry
-
 end RingHom

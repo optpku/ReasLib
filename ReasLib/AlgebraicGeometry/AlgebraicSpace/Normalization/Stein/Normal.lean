@@ -32,19 +32,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Hom
 
-/-- A proper morphism from a reduced algebraic space to an integral normal algebraic
-space induces an isomorphism on the structure-sheaf direct image and has geometrically
-connected fibres if all source generic points map to the target generic point and
-the canonical map from its residue field to the generic fibre's global sections is
-an isomorphism. -/
-theorem structureSheaf_and_connectedFibres
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Proper f] [IsIntegral Y] [IsNormal Y] [IsReduced X]
-    {ξ : Points Y} (hξ : ξ ∈ genericPoints Y)
-    (h_generic : ∀ ⦃x : Points X⦄, x ∈ genericPoints X → Points.map f x = ξ)
-    (hΓ : IsIso (genericFiberGlobalSectionsMap f ξ)) :
-    IsIso (AlgebraicGeometry.AlgebraicSpace.commStructureSheafMap f) ∧
-      AlgebraicGeometry.AlgebraicSpace.HasConnectedGeometricFibres f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Hom

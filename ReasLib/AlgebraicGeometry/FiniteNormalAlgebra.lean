@@ -34,13 +34,6 @@ def finiteNormalEtaleOver (A : Type u) [CommRing A]
   fun B ↦ Module.Finite A B ∧ IsNormalRing B ∧
     Etale (Spec.map (CommRingCat.ofHom (algebraMap A B)) ∣_ U)
 
-/-- Membership in `finiteNormalEtaleOver` exposes its defining conditions. -/
-theorem mem_finiteNormalEtaleOver (A : Type u) [CommRing A]
-    (U : (Spec (CommRingCat.of A)).Opens) (B : CommAlgCat.{u} A) :
-    finiteNormalEtaleOver A U B ↔
-      Module.Finite A B ∧ IsNormalRing B ∧
-        Etale (Spec.map (CommRingCat.ofHom (algebraMap A B)) ∣_ U) := sorry
-
 /-- The full subcategory of finite normal algebras etale over an open. -/
 abbrev FiniteNormalEtaleOver (A : Type u) [CommRing A]
     (U : (Spec (CommRingCat.of A)).Opens) : Type _ :=

@@ -31,15 +31,4 @@ variable {R : Type u} [Ring R]
 variable {ι : Type w} [LinearOrder ι] [IsWellOrder ι (· < ·)]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- Lemma 10.109.11 (Stacks `0D1U`): a well-ordered increasing union of submodules has
-projective dimension at most `n` when every successive quotient has that bound. -/
-@[stacks 0D1U]
-theorem of_wellOrdered_union
-    (M_ : ι → Submodule R M) (hmono : Monotone M_) (hcover : iSup M_ = ⊤) (n : ℕ)
-    (hquot :
-      ∀ e : ι,
-        HasProjectiveDimensionLE
-          (ModuleCat.of R (Submodule.successiveQuotient M_ e)) n) :
-    HasProjectiveDimensionLE (ModuleCat.of R M) n := sorry
-
 end HasProjectiveDimensionLE

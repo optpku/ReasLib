@@ -21,7 +21,4 @@ variable (i : Z ⟶ X) [IsImmersion i] (f : X ⟶ S)
 
 /- Lemma 29.32.15: for an immersion `i : Z ⟶ X` over `S`, the canonical sequence
 `C_{Z/X} ⟶ i^* Ω_{X/S} ⟶ Ω_{Z/S} ⟶ 0` is exact. -/
-@[stacks 01UZ] #check
-  (AlgebraicGeometry.Scheme.Hom.Conormal.Differentials.exact_and_epi i f :
-    (AlgebraicGeometry.Scheme.Hom.Conormal.Differentials.complex i f).Exact ∧
-      Epi (AlgebraicGeometry.Scheme.Hom.Conormal.Differentials.comparison i f))
+

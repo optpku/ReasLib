@@ -23,11 +23,8 @@ open CategoryTheory CategoryTheory.Limits Opposite
 
 /- Lemma 21.16.1 (0739): a finite fixed-target cofinal Cech system gives a canonical filtered-
 colimit comparison for objectwise sheaf cohomology. -/
-@[stacks 0739 "finite fixed-target cofinal Cech comparison"]
-#check @CategoryTheory.Sheaf.Cech.FixedTarget.cohomologyOverObject_colimitComparison_isIso
 
 #check @CategoryTheory.Sheaf.Cech.FixedTarget.FiniteCoverings
 #check @CategoryTheory.Sheaf.Cech.FixedTarget.FiniteCoverings.members_mem
-#check @CategoryTheory.Sheaf.Cech.FixedTarget.FiniteCoverings.exists_refinement
 
 end

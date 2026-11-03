@@ -44,13 +44,5 @@ variable [HasDerivedCategory (SheafOfModules (ringSheaf J (Under.mk φ).right))]
 is represented, after a locally surjective polynomial presentation
 `α : E ⟶ FreeAlgebra.Presentation.generators (Under.mk φ)`, by an actual `B`-linear map
 `(Presentation.ofGenerators E α).X (-1) ⟶ G`. -/
-@[stacks 08UJ] #check (SheafOfModules.RingedSite.NaiveCotangent.exists_conormalHomClass φ G :
-  (ξ : Ext⁽(1 : ℤ)⁾(DerivedCategory.Q.obj (obj A (Under.mk φ)),
-    DerivedCategory.Q.obj ((CochainComplex.singleFunctor _ 0).obj G))) →
-    ∃ (E : Sheaf J (Type w))
-      (α : E ⟶ FreeAlgebra.Presentation.generators (Under.mk φ)),
-      IsLocallySurjective (FreeAlgebra.evaluation (Under.mk φ) E α).right ∧
-        ∃ (f : (Presentation.ofGenerators E α).X (-1) ⟶ G),
-          Presentation.derivedComparison E α ≫ ξ = conormalHomClass φ G E α f)
 
 end SheafOfModules.RingedSite.NaiveCotangent

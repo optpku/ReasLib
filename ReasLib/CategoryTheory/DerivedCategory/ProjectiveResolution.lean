@@ -31,12 +31,6 @@ namespace toDerived
 
 variable {𝒜}
 
-/-- If an abelian category has enough projectives, the canonical comparison from
-bounded-above termwise-projective homotopy objects to its bounded-above derived category
-is an equivalence. -/
-instance isEquivalence [EnoughProjectives 𝒜] :
-    (Projective.toDerived 𝒜).IsEquivalence := sorry
-
 end toDerived
 
 end CategoryTheory.HomotopyCategory.Minus.Projective

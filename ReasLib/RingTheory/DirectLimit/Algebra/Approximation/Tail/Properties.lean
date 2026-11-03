@@ -29,16 +29,4 @@ namespace Ring.DirectLimit.Algebra.Approximation.Hom
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 variable {f : R →+* S}
 
-/-- Restricting an approximation to a cofinal tail preserves its locality
-conditions. -/
-@[stacks 00R1 "directed approximation tail properties"]
-instance Local.tail (A : Hom f) [A.Local] (i₀ : A.index) :
-    (A.tail i₀).Local := sorry
-
-/-- Restricting an approximation to a cofinal tail preserves its
-essential-finite-type conditions. -/
-@[stacks 00R1 "directed approximation tail properties"]
-instance EssFiniteType.tail (A : Hom f) [A.EssFiniteType] (i₀ : A.index) :
-    (A.tail i₀).EssFiniteType := sorry
-
 end Ring.DirectLimit.Algebra.Approximation.Hom

@@ -72,35 +72,6 @@ def ofEquiv {A : Type x} [CommRing A] [Algebra R A]
     equiv := e
     commutes := commutes }
 
-/-- The upstairs algebra of `ofEquiv` is the supplied algebra. -/
-@[simp]
-theorem upstairs_ofEquiv {A : Type x} [CommRing A] [Algebra R A]
-    (e : (A ⧸ (RingHom.ker q).map (algebraMap R A)) ≃+* A₀)
-    (commutes :
-      e.toRingHom.comp
-          ((Ideal.Quotient.mk ((RingHom.ker q).map (algebraMap R A))).comp
-            (algebraMap R A)) =
-        (algebraMap R₀ A₀).comp q) :
-    (ofEquiv e commutes).upstairs = A := sorry
-
-/-- The reduction equivalence of `ofEquiv` is the supplied equivalence. -/
-@[simp]
-theorem equiv_ofEquiv {A : Type x} [CommRing A] [Algebra R A]
-    (e : (A ⧸ (RingHom.ker q).map (algebraMap R A)) ≃+* A₀)
-    (commutes :
-      e.toRingHom.comp
-          ((Ideal.Quotient.mk ((RingHom.ker q).map (algebraMap R A))).comp
-            (algebraMap R A)) =
-        (algebraMap R₀ A₀).comp q) :
-    (ofEquiv e commutes).equiv = e := sorry
-
-/-- The compatibility specification carried by a quotient lift. -/
-theorem spec (L : QuotientLift q A₀) :
-    L.equiv.toRingHom.comp
-        ((Ideal.Quotient.mk ((RingHom.ker q).map (algebraMap R L.upstairs))).comp
-          (algebraMap R L.upstairs)) =
-      (algebraMap R₀ A₀).comp q := sorry
-
 end QuotientLift
 
 end RingHom

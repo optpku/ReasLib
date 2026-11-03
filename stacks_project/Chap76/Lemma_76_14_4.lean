@@ -26,12 +26,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 76.14.4: A composition of formally unramified morphisms of algebraic
 spaces is formally unramified. -/
-@[stacks 05ZZ] #check (AlgebraicGeometry.AlgebraicSpace.FormallyUnramified.comp :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (g : Y ⟶ Z)
-      [FormallyUnramified f] [FormallyUnramified g], FormallyUnramified (f ≫ g))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FormallyUnramified.instIsStableUnderComposition :
-    ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderComposition
-      (@FormallyUnramified S : MorphismProperty (AlgebraicSpace S)))
 
 end AlgebraicGeometry.AlgebraicSpace

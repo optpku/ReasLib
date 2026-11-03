@@ -12,7 +12,6 @@ import StacksCheckRecall
 open CategoryTheory
 open SheafOfModules.RingedSite
 
-
 universe u v
 
 section
@@ -32,24 +31,12 @@ variable [IsFirstOrderThickening π₁] [IsFirstOrderThickening π₂] [IsFirstO
 
 /- Remark 91.10.10 (1): a sequence of morphisms of first-order thickenings of `(Sh(C), O)` is a
 complex when the induced `O`-module maps of ideal sheaves `I₃ ⟶ I₂ ⟶ I₁` compose to zero. -/
-@[stacks 08ML] #check (SheafOfModules.RingedSite.FirstOrderThickening.IsComplex :
-  SheafOfModules.RingedSite.FirstOrderThickening.Hom π₁ π₂ →
-    SheafOfModules.RingedSite.FirstOrderThickening.Hom π₂ π₃ → Prop)
 
 /- Remark 91.10.10 (2): if the sequence is a complex, the composite `(Sh(D₁), O'₁) ⟶ (Sh(D₃), O'₃)`
 factors uniquely through `(Sh(C), O) ⟶ (Sh(D₃), O'₃)`, so the first-order thickening
 `(Sh(D₁), O'₁)` is trivial and comes with a unique canonical trivialization `σ : O ⟶ O'₁`. -/
-@[stacks 08ML] #check (SheafOfModules.RingedSite.FirstOrderThickening.existsUnique_canonicalTrivialization :
-  (f : SheafOfModules.RingedSite.FirstOrderThickening.Hom π₁ π₂) →
-    (g : SheafOfModules.RingedSite.FirstOrderThickening.Hom π₂ π₃) →
-    SheafOfModules.RingedSite.FirstOrderThickening.IsComplex f g →
-    ∃! σ : O ⟶ O'₁, SheafOfModules.RingedSite.FirstOrderThickening.IsTrivialization σ π₁ ∧
-      g.hom ≫ f.hom = π₃ ≫ σ)
 
 /- Remark 91.10.10 (3): a sequence of morphisms of first-order thickenings of `(Sh(C), O)` is a
 short exact sequence when `0 ⟶ I₃ ⟶ I₂ ⟶ I₁ ⟶ 0` is a short exact sequence of `O`-modules. -/
-@[stacks 08ML] #check (SheafOfModules.RingedSite.FirstOrderThickening.IsShortExact :
-  SheafOfModules.RingedSite.FirstOrderThickening.Hom π₁ π₂ →
-    SheafOfModules.RingedSite.FirstOrderThickening.Hom π₂ π₃ → Prop)
 
 end

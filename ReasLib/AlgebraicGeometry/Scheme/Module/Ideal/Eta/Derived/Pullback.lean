@@ -19,17 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.IsGoodTriple
 
-/-- Derived pullback commutes up to isomorphism with derived ideal-sheaf eta for a good triple
-whenever the inverse-image divisor is effective Cartier. -/
-theorem etaPullback_isIsomorphic {X Y : Scheme.{u}} (D : X.IdealSheafData)
-    [IsEffectiveCartierDivisor D.subschemeι]
-    (M : RingedSpace.ModuleDerived X.toRingedSpace)
-    (hM : RingedSpace.ModuleDerived.IsPerfect M) (h : Y ⟶ X)
-    [IsEffectiveCartierDivisor (D.comap h).subschemeι] (hgood : IsGoodTriple D M) :
-    IsIsomorphic
-      ((RingedSpace.modulePullbackDerived h.toLRSHom.toShHom).obj
-        ((functor D.toSubobject).obj M))
-      ((functor (D.comap h).toSubobject).obj
-        ((RingedSpace.modulePullbackDerived h.toLRSHom.toShHom).obj M)) := sorry
-
 end AlgebraicGeometry.Scheme.IsGoodTriple

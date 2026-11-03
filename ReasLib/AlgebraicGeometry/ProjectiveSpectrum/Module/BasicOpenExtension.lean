@@ -34,28 +34,4 @@ variable (𝒜 : ℕ → σ) [GradedRing 𝒜]
 def basicOpenBasis : Set ((AlgebraicGeometry.Proj 𝒜).Opens) :=
   Set.range (basicOpen 𝒜)
 
-/-- The canonical structure sheaf of `Proj 𝒜`, restricted to its basic-open basis. -/
-noncomputable def basicOpenRingSheaf :
-    BasisSiteSheaf RingCat (basicOpenBasis 𝒜) :=
-  BasisSiteSheaf.restrict (isBasis_basicOpen 𝒜) (AlgebraicGeometry.Proj 𝒜).ringCatSheaf
-
-/-- Bundled module-sheaf data on the canonical basic-open basis of `Proj 𝒜`. -/
-abbrev BasicOpenModule := SheafOfModules.{u} (basicOpenRingSheaf 𝒜)
-
-/-- Extension of the restricted structure sheaf from basic opens is canonically isomorphic to the
-structure sheaf of `Proj 𝒜`. -/
-noncomputable def basicOpenRingSheafExtensionIso :
-    BasisSiteSheaf.extend (basicOpenRingSheaf 𝒜) (isBasis_basicOpen 𝒜) ≅
-      (AlgebraicGeometry.Proj 𝒜).ringCatSheaf :=
-  BasisSiteSheaf.extendRestrictSheafIso
-    (AlgebraicGeometry.Proj 𝒜).ringCatSheaf (isBasis_basicOpen 𝒜)
-
-/-- Extend explicit module-sheaf data on the basic opens to a module over the canonical structure
-sheaf of `Proj 𝒜`. -/
-noncomputable def extendModuleFromBasicOpens (ℱ : BasicOpenModule 𝒜) :
-    (AlgebraicGeometry.Proj 𝒜).Modules :=
-  (SheafOfModules.restrictScalars (basicOpenRingSheafExtensionIso 𝒜).inv).obj
-    (BasisSiteSheaf.extendModule_of_isBasis
-      (isBasis_basicOpen 𝒜) (basicOpenRingSheaf 𝒜) ℱ)
-
 end AlgebraicGeometry.Proj

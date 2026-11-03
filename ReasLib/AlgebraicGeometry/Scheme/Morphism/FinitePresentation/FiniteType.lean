@@ -25,14 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- A finite-presentation scheme morphism is finite type. -/
-theorem FinitePresentation.finiteType
-    {X S : Scheme.{u}} {f : X ⟶ S} (hf : FinitePresentation f) :
-    FiniteType f := sorry
-
-/-- A finite-presentation scheme morphism is canonically a finite-type morphism. -/
-instance instFiniteTypeOfFinitePresentation
-    {X S : Scheme.{u}} (f : X ⟶ S) [FinitePresentation f] :
-    FiniteType f := sorry
-
 end AlgebraicGeometry.Scheme.Hom

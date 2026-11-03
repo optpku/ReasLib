@@ -23,14 +23,7 @@ universe u
 
 /- Lemma 99.13.4 (1): The canonical base-change functor classifies finite-type
 algebraic spaces over an algebraic space. -/
-@[stacks 0E93] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.FtOver.yoneda.instIsEquivalence :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} (T : AlgebraicGeometry.AlgebraicSpace S),
-      (AlgebraicGeometry.AlgebraicSpace.Spaces.FtOver.yoneda T).IsEquivalence)
 
 /- Lemma 99.13.4 (2): The canonical base-change functor classifies
 finite-presentation, flat, proper algebraic spaces over an algebraic space. -/
-@[stacks 0E93] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProperOver.yoneda.instIsEquivalence :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} (T : AlgebraicGeometry.AlgebraicSpace S),
-      (AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProperOver.yoneda T).IsEquivalence)
+

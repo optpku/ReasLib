@@ -25,11 +25,3 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.IsElementaryDistinguishedSquare :
-  ∀ {S : Scheme.{u}} {U V W : AlgebraicGeometry.AlgebraicSpace S},
-    (U ⟶ W) → (V ⟶ W) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.OpenSubspace.reducedComplement :
-  ∀ {S : Scheme.{u}} {W : AlgebraicGeometry.AlgebraicSpace S},
-    AlgebraicGeometry.AlgebraicSpace.OpenSubspace W →
-      AlgebraicGeometry.AlgebraicSpace.ClosedSubspace W)

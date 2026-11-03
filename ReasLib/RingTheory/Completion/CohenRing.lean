@@ -46,11 +46,4 @@ end
 
 namespace IsCohenRing
 
-/-- The defining domain, discrete-valuation, completeness, and uniformizer conditions of a
-Cohen ring. -/
-@[stacks 0327 "Cohen ring specification"]
-theorem spec (R : Type u) [CommRing R] [IsCohenRing R] :
-    IsDomain R ∧ IsDiscreteValuationRing R ∧ IsCompleteLocalRing R ∧
-      maximalIdeal R = Ideal.span {(ringChar (ResidueField R) : R)} := sorry
-
 end IsCohenRing

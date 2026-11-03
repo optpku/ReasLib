@@ -18,8 +18,5 @@ The ringed-site statement is a direct specialization of the arbitrary-site modul
 -/
 
 /- Lemma 21.44.2 (08FM): mapping cones preserve strict perfectness. -/
-@[stacks 08FM] #check @SheafOfModules.CochainComplex.IsStrictlyPerfect.mappingCone
-
-#check @CochainComplex.boundedTermsIn_mappingCone
 
 end

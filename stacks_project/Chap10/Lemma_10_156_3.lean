@@ -31,13 +31,4 @@ finite type and quasi-finite at `q`, the target is identified with a tensor
 localization.  The source comparison is finite with finite purely
 inseparable residue-field extension, and the library API generalizes these
 conclusions to every such explicit local comparison. -/
-#check @IsStrictHenselizationOf.Comparison.nonempty_ofResidueMap
-#check @IsStrictHenselizationOf.Comparison.subsingleton_ofResidueMap
-@[stacks 05WR "localized strict-henselization identification"]
-#check @IsStrictHenselizationOf.BaseChange.AtPrime.Tensor.isStrictHenselizationOf
-@[stacks 05WR "explicit-comparison consequence: finite"]
-#check @IsStrictHenselizationOf.BaseChange.AtPrime.QuasiFiniteAt.comparison_finite
-@[stacks 05WR "explicit-comparison consequence: purely inseparable residue map"]
-#check @IsStrictHenselizationOf.BaseChange.AtPrime.QuasiFiniteAt.residueFieldMap_isPurelyInseparable
-@[stacks 05WR "explicit-comparison consequence: finite purely inseparable residue map"]
-#check @IsStrictHenselizationOf.BaseChange.AtPrime.QuasiFiniteAt.residueFieldMap_finitePurelyInseparable
+

@@ -33,10 +33,4 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{w}]
 variable [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-/-- A coproduct of a constant family of quasicoherent module sheaves is quasicoherent. -/
-@[stacks 01C3 "constant coproduct"]
-instance coproductConst (I : Type w) (M : SheafOfModules.{w} R)
-    [M.IsQuasicoherent] :
-    (∐ fun _ : I ↦ M).IsQuasicoherent := sorry
-
 end SheafOfModules.IsQuasicoherent

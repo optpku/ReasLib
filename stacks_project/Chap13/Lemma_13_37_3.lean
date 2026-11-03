@@ -22,4 +22,3 @@ generation theorem in the corresponding ReasLib leaf.
 #check @CategoryTheory.GeneratingFamilyResolution
 #check @CategoryTheory.GeneratingFamilyResolution.sequence
 
-@[stacks 09SN] #check @CategoryTheory.GeneratingFamilyResolution.nonempty

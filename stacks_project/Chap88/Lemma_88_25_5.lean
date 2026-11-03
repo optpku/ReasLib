@@ -39,26 +39,6 @@ that `a_/T = b_/T` as morphisms `X_/T ⟶ Y_/T'`. Then `a = b`.
 Here `a|_{X \ T}` is `openComplementι X T ≫ a`, `|a|(T) ⊂ T'` is
 `Points.map a '' (T : Set (Points X)) ⊆ (T' : Set (Points Y))`, and `a_/T` is
 `mapOfLe a T T' ha : completionAlong X T ⟶ completionAlong Y T'`. -/
-@[stacks 0AR7]
-#check (AlgebraicGeometry.AlgebraicSpace.completionAlong.eq_of_mapOfLe_eq :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    (T : Closeds (Points X)) (T' : Closeds (Points Y)) {a b : X ⟶ Y}
-    (h_open : openComplementι X T ≫ a = openComplementι X T ≫ b)
-    (ha : Points.map a '' (T : Set (Points X)) ⊆ (T' : Set (Points Y)))
-    (hb : Points.map b '' (T : Set (Points X)) ⊆ (T' : Set (Points Y)))
-    (h_completion : mapOfLe a T T' ha = mapOfLe b T T' hb),
-    a = b)
-
-#check (AlgebraicGeometry.AlgebraicSpace.completionAlong.eq_iff_mapOfLe_eq :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    (T : Closeds (Points X)) (T' : Closeds (Points Y)) {a b : X ⟶ Y}
-    (ha : Points.map a '' (T : Set (Points X)) ⊆ (T' : Set (Points Y)))
-    (hb : Points.map b '' (T : Set (Points X)) ⊆ (T' : Set (Points Y))),
-    a = b ↔
-      openComplementι X T ≫ a = openComplementι X T ≫ b ∧
-        mapOfLe a T T' ha = mapOfLe b T T' hb)
 
 end completionAlong
 

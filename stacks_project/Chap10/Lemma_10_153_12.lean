@@ -20,8 +20,3 @@ are both recalled from ReasLib.
 @stack 04GX
 -/
 
-@[stacks 04GX "coordinate zero-locus bijection"]
-#check @StrictHenselianLocalRing.bijOn_zeroLocus_of_etale
-
-@[stacks 04GX "ind-etale lifting core"]
-#check @RingHom.IndEtale.existsUnique_lift

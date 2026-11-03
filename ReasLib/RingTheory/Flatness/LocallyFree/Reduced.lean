@@ -37,24 +37,4 @@ noncomputable def fiberRank (N : Type v) [AddCommGroup N] [Module R N]
     (p : PrimeSpectrum R) : ℤ :=
   (fiberFinrank N p : ℤ)
 
-/-- The integer-valued fiber rank is the coercion of the natural-valued fiber rank. -/
-@[simp]
-theorem fiberRank_eq_intCast_fiberFinrank (N : Type v) [AddCommGroup N] [Module R N]
-    (p : PrimeSpectrum R) :
-    fiberRank N p = (fiberFinrank N p : ℤ) := sorry
-
-/-- For a finite flat module, the residue-field fiber rank equals the stalk rank. -/
-theorem fiberFinrank_eq_rankAtStalk [Module.Finite R M] [Flat R M] (p : PrimeSpectrum R) :
-    fiberFinrank M p = rankAtStalk (R := R) M p := sorry
-
-/-- For a finite flat module, the integer-valued fiber rank is the coercion of the stalk rank. -/
-theorem fiberRank_eq_intCast_rankAtStalk [Module.Finite R M] [Flat R M] (p : PrimeSpectrum R) :
-    fiberRank M p = (rankAtStalk (R := R) M p : ℤ) := sorry
-
-/-- Over a reduced ring, a finite module is projective exactly when its
-residue-field fiber-rank function is locally constant. -/
-@[stacks 0FWG "finite projectivity from locally constant fiber rank"]
-theorem projective_iff_isLocallyConstant_fiberRank [IsReduced R] [Module.Finite R M] :
-    Projective R M ↔ IsLocallyConstant (fiberRank (R := R) M) := sorry
-
 end Module

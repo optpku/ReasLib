@@ -19,9 +19,4 @@ universe u
 /- Definition 87.25.1: a morphism `f : X ⟶ Y` of formal algebraic spaces over a
 scheme `S` is surjective if it induces a surjective morphism
 `reduction X ⟶ reduction Y` of underlying reduced algebraic spaces. -/
-@[stacks 0GHP] #check (AlgebraicGeometry.FormalAlgebraicSpace.ReductionData.Surjective :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    [AlgebraicGeometry.FormalAlgebraicSpace.IsFormalAlgebraicSpace X]
-    [AlgebraicGeometry.FormalAlgebraicSpace.IsFormalAlgebraicSpace Y],
-    AlgebraicGeometry.FormalAlgebraicSpace.ReductionData X →
-      AlgebraicGeometry.FormalAlgebraicSpace.ReductionData Y → (X ⟶ Y) → Prop)
+

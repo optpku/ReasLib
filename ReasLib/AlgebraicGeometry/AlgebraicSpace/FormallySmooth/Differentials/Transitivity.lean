@@ -29,15 +29,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 namespace FormallySmooth
 
-/-- For composable morphisms `f : X ⟶ Y` and `g : Y ⟶ Z` of algebraic spaces
-over a scheme, formal smoothness of `f` makes the canonical transitivity sequence
-`0 ⟶ f^* Ω_{Y/Z} ⟶ Ω_{X/Z} ⟶ Ω_{X/Y} ⟶ 0` short exact. -/
-@[stacks 06BI]
-theorem relativeDifferentialsTransitivity_shortExact
-    {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [FormallySmooth f] :
-    (complex f g).ShortExact :=
-  sorry
-
 end FormallySmooth
 end AlgebraicGeometry.AlgebraicSpace

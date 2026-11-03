@@ -34,33 +34,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Etale.SmallToBig
 
-#check (AlgebraicGeometry.AlgebraicSpace.overEtaleTopology :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S), GrothendieckTopology (Over X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.overEtaleTopology_def :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    overEtaleTopology X =
-      (etalePrecoverage : Precoverage (AlgebraicSpace S)).toGrothendieck.over X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Etale.SmallToBig.relocalizationFunctor :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : Y ⟶ X),
-    smallEtaleSite Y ⥤ Over X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Etale.SmallToBig.relocalizationFunctor_isContinuous :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : Y ⟶ X),
-    Functor.IsContinuous (relocalizationFunctor f) (smallEtaleTopology Y)
-      (overEtaleTopology X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Etale.SmallToBig.relocalizationFunctor_isCocontinuous :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : Y ⟶ X),
-    Functor.IsCocontinuous (relocalizationFunctor f) (smallEtaleTopology Y)
-      (overEtaleTopology X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Etale.SmallToBig.inverseImage :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : Y ⟶ X),
-    Sheaf (overEtaleTopology X) AddCommGrpCat.{u + 1} ⥤
-      Sheaf (smallEtaleTopology Y) AddCommGrpCat.{u + 1})
-
 end AlgebraicGeometry.AlgebraicSpace.Etale.SmallToBig
 
 end

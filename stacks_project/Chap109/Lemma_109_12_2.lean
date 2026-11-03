@@ -32,25 +32,6 @@ namespace Curves
 
 /- Lemma 109.12.2: Gorenstein families of curves of exact relative dimension
 one form an open substack, with the following membership characterizations. -/
-@[stacks 0E6M] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.exists_gorensteinDim1_open :
-    ∀ {S : Scheme.{u}} (P : Obj S),
-      ∃ U : (base P).left.Opens, ∀ {Q : Obj S} (φ : Q ⟶ P),
-        gorensteinDim1 S Q ↔ Set.range (baseMap φ).left ⊆ U)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.gorensteinDim1_iff :
-    ∀ {S : Scheme.{u}} (P : Obj S),
-      gorensteinDim1 S P ↔
-        AlgebraicSpace.Gorenstein (hom P) ∧ RelativeDimension (hom P) 1)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.classifying_factorsThrough_gorensteinDim1_iff_scheme :
-    ∀ {k : Type u} [Field k] (X : SchemeOverField k) [IsProper X.hom]
-      [Nonempty X.left] (hdim : topologicalKrullDim X.left ≤ 1),
-      gorensteinDim1 (Spec (CommRingCat.of k)) (mkOfSchemeOverField X hdim) ↔
-        Scheme.Gorenstein X.left ∧ EquidimensionalSpace X.left ∧
-          topologicalKrullDim X.left = 1)
 
 end Curves
 end Spaces

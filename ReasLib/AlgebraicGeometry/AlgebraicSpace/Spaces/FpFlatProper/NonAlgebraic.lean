@@ -16,10 +16,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProperGroupoids
 
-/-- The stack in groupoids of flat, proper, finitely presented algebraic spaces
-over schemes, viewed over the terminal scheme `specZ`, is not an algebraic stack. -/
-@[stacks 0D1R]
-theorem not_isAlgebraic :
-    ¬ CohStack.AlgebraicStack (toGroupoids specZ.{u}) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProperGroupoids

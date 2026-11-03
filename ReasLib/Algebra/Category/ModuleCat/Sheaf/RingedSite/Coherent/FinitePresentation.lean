@@ -36,19 +36,6 @@ variable [∀ U : C, ∀ V : Over U,
 
 namespace IsCoherent
 
-/-- Finite presentation implies coherence when the structure module is coherent.  This is a
-theorem, rather than an instance, to avoid a typeclass cycle with
-`IsCoherent.isFinitePresentation`. -/
-@[stacks 01BZ "finite presentation implies coherence"]
-theorem ofFinitePresentation [IsCoherent (unit R)]
-    (M : SheafOfModules.{w} R) [M.IsFinitePresentation] : M.IsCoherent := sorry
-
-/-- Lemma 17.12.5 (01BZ), generalized to a ringed site: if the structure module is coherent, a
-module sheaf is coherent exactly when it is finitely presented. -/
-@[stacks 01BZ]
-theorem iff_finitePresentation [IsCoherent (unit R)]
-    (M : SheafOfModules.{w} R) : M.IsCoherent ↔ M.IsFinitePresentation := sorry
-
 end IsCoherent
 
 end SheafOfModules

@@ -24,5 +24,4 @@ The finite family of pairwise distinct height-one primes is represented by a
 
 /- Lemma 15.126.5: finitely many height-one primes contain a common nonzero element defining a
 reduced principal quotient. -/
-@[stacks 0AXH "Lemma 15.126.5, reduced principal quotient through height-one primes"]
-#check @exists_mem_heightOne
+

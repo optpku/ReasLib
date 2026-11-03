@@ -26,19 +26,4 @@ universe u w w'
 
 namespace SSet.Arrow
 
-/-- An arrow of simplicial sets with finite source and target is finitely presentable in the arrow
-category. -/
-@[stacks 08Q5 "finite-endpoint simplicial-set arrows are finitely presentable"]
-instance isFinitelyPresentable (f : CategoryTheory.Arrow SSet.{u})
-    [f.left.Finite] [f.right.Finite] :
-    IsFinitelyPresentable.{u} f := sorry
-
-/-- The covariant Hom functor of an arrow of simplicial sets with finite source and target
-preserves filtered colimits of arbitrary prescribed universe sizes. -/
-@[stacks 08Q5 "finite-endpoint simplicial-set arrows are compact"]
-instance (priority := 100) compact (f : CategoryTheory.Arrow SSet.{u})
-    [f.left.Finite] [f.right.Finite] :
-    PreservesFilteredColimitsOfSize.{w, w'}
-      (coyoneda.obj (Opposite.op f)) := sorry
-
 end SSet.Arrow

@@ -95,34 +95,15 @@ noncomputable def ofApproximation
   target_essFiniteType :=
     fun i ↦ Ring.DirectLimit.Algebra.Approximation.Hom.EssFiniteType.map (A := A) i
 
-/-- Restrict a source-facing local approximation to a cofinal tail.  The
-directed-system and colimit data are owned by the neutral `Hom.tail`; this
-bridge retains the explicit local stage structures required by Chapter 10
-module approximations. -/
-@[stacks 00QT "legacy directed approximation bridge"]
-noncomputable def tail (A : DirectedLocalHomApproximation f) (i₀ : A.Λ) :
-    DirectedLocalHomApproximation f :=
-  ofApproximation (A.toApproximation.tail i₀)
-
-/-- The target-stage map to the final ring is unchanged by the source-facing
-tail bridge.  This is the Chapter 10 view of `Hom.tail_targetToLimit`. -/
-@[stacks 00QT "legacy directed approximation bridge"]
-theorem tail_targetToLimit
-    (A : DirectedLocalHomApproximation f) (i₀ : A.Λ) (j : Set.Ici i₀) :
-    targetStageToLimitHom (A.tail i₀) j = targetStageToLimitHom A j.1 := sorry
-
 end DirectedLocalHomApproximation
 
 #check @DirectedLocalHomApproximation.toApproximation
 #check @DirectedLocalHomApproximation.toApproximation_essFiniteType
 #check @DirectedLocalHomApproximation.toApproximation_local
 #check @DirectedLocalHomApproximation.ofApproximation
-#check @DirectedLocalHomApproximation.tail
-#check @DirectedLocalHomApproximation.tail_targetToLimit
-#check @Ring.DirectLimit.Algebra.Approximation.Hom.tail
-#check @Ring.DirectLimit.Algebra.Approximation.Hom.tail_targetToLimit
+
 #print axioms DirectedLocalHomApproximation.toApproximation
 #print axioms DirectedLocalHomApproximation.toApproximation_essFiniteType
 #print axioms DirectedLocalHomApproximation.toApproximation_local
 #print axioms DirectedLocalHomApproximation.ofApproximation
-#print axioms DirectedLocalHomApproximation.tail
+

@@ -29,14 +29,4 @@ universe u v
 
 namespace AlgebraicGeometry.AlgebraicSpace.SmoothCovering
 
-/-- Every smooth covering family of an algebraic space over a scheme admits an
-étale covering that refines it. -/
-@[stacks 0CFV]
-theorem exists_etaleRefinement {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {ι : Type v} {family : ι → Over X} (hfamily : SmoothCovering family) :
-    ∃ 𝒱 : (@etalePrecoverage S).ZeroHypercover.{u} X,
-      Refines (ofArrows 𝒱.X 𝒱.f)
-        (ofArrows (fun i ↦ (family i).left) (fun i ↦ (family i).hom)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.SmoothCovering

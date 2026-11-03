@@ -15,7 +15,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.traceKoszulToConstantComponent :
-  ∀ {S : Scheme.{u}} {U X : AlgebraicSpace S} (f : U ⟶ X) [Etale f] [Surjective f],
-    (koszulComplex f).X 0 ⟶
-      CategoryTheory.constantIntegerSheaf.{u + 1, u, u + 1} (smallEtaleTopology X))

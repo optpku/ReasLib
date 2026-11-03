@@ -21,11 +21,3 @@ open CategoryTheory.CommRingCat.Under.PolynomialResolution
 
 universe u
 
-#check (CategoryTheory.CommRingCat.Under.PolynomialResolution.standardSimplicial :
-  (A : CommRingCat.{u}) → (B : Under A) → SimplicialObject CommRingCat.{u})
-
-#check (CategoryTheory.CommRingCat.Under.PolynomialResolution.functorialityMap :
-  {A A' : CommRingCat.{u}} → {B : Under A} → {B' : Under A'} →
-    (α : A ⟶ A') → (β : B.right ⟶ B'.right) →
-      (h_comm : α ≫ B'.hom = B.hom ≫ β) →
-        ((evaluation A).obj B).left ⟶ ((evaluation A').obj B').left ⋙ Under.map α)

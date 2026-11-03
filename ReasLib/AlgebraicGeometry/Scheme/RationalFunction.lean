@@ -124,19 +124,6 @@ def PartialMap.toRationalFunction
       ((Scheme.ΓSpecIso (CommRingCat.of RationalFunction.AffineLineRing.{u})).inv
         RationalFunction.coordinate)))
 
-/-- Equivalent partial maps to the affine line determine the same rational function. -/
-theorem PartialMap.toRationalFunction_eq_of_equiv
-    {f g : X.PartialMap (Spec (CommRingCat.of RationalFunction.AffineLineRing.{u}))}
-    (h : f.equiv g) :
-    f.toRationalFunction = g.toRationalFunction := sorry
-
-/-- Extract the rational function represented by a rational map to the affine line. -/
-def RationalMap.toRationalFunction
-    (f : X.RationalMap (Spec (CommRingCat.of RationalFunction.AffineLineRing.{u}))) :
-    RationalFunction X :=
-  Quotient.lift PartialMap.toRationalFunction
-    (fun _ _ h ↦ PartialMap.toRationalFunction_eq_of_equiv h) f
-
 namespace RationalFunction
 
 /-- Send a rational function to the rational map represented by a chosen dense-open section. -/
@@ -145,25 +132,6 @@ def toRationalMap (X : Scheme.{u}) (f : RationalFunction X) :
   (partialMap X (exists_rep X f).choose (exists_rep X f).choose_spec.choose).toRationalMap
 
 end RationalFunction
-
-/-- Converting a rational function to a rational map and back is the identity. -/
-theorem rationalFunctionRingEquivRationalMap_left_inv (X : Scheme.{u})
-    (f : RationalFunction X) :
-    RationalMap.toRationalFunction (RationalFunction.toRationalMap X f) = f := sorry
-
-/-- Converting a rational map to a rational function and back is the identity. -/
-theorem rationalFunctionRingEquivRationalMap_right_inv (X : Scheme.{u})
-    (f : X.RationalMap (Spec (CommRingCat.of RationalFunction.AffineLineRing.{u}))) :
-    RationalFunction.toRationalMap X f.toRationalFunction = f := sorry
-
-/-- Rational functions are equivalently rational maps to the affine line `Spec ℤ[t]`. -/
-def rationalFunctionRingEquivRationalMap (X : Scheme.{u}) :
-    rationalFunctionRing X ≃
-      X.RationalMap (Spec (CommRingCat.of RationalFunction.AffineLineRing.{u})) where
-  toFun := RationalFunction.toRationalMap X
-  invFun := RationalMap.toRationalFunction
-  left_inv := rationalFunctionRingEquivRationalMap_left_inv X
-  right_inv := rationalFunctionRingEquivRationalMap_right_inv X
 
 /-- Ring homomorphisms from the universe-lifted `ℤ[t]` are determined by the image of `t`. -/
 def polynomialRingHomEquiv (K : Type u) [CommRing K] :
@@ -227,30 +195,5 @@ def rationalMapEquivFunctionField (X : Scheme.{u}) [IsIntegral X] :
       ((@RationalMap.equivFunctionField _ _ _ sX sY _ hY).symm) |>.trans
       (Equiv.subtypeUnivEquiv (hom_comp_polynomialC X)) |>.trans
       Spec.homEquiv |>.trans (polynomialRingHomEquiv X.functionField)
-
-/-- The underlying equivalence between rational functions and the function field of an integral
-scheme. -/
-def rationalFunctionEquivFunctionField (X : Scheme.{u}) [IsIntegral X] :
-    rationalFunctionRing X ≃ X.functionField :=
-  (rationalFunctionRingEquivRationalMap X).trans (rationalMapEquivFunctionField X)
-
-/-- The rational-function/function-field equivalence preserves addition. -/
-theorem rationalFunctionRing_equiv_functionField_map_add
-    (X : Scheme.{u}) [IsIntegral X] (f g : rationalFunctionRing X) :
-    rationalFunctionEquivFunctionField X (f + g) =
-      rationalFunctionEquivFunctionField X f + rationalFunctionEquivFunctionField X g := sorry
-
-/-- The rational-function/function-field equivalence preserves multiplication. -/
-theorem rationalFunctionRing_equiv_functionField_map_mul
-    (X : Scheme.{u}) [IsIntegral X] (f g : rationalFunctionRing X) :
-    rationalFunctionEquivFunctionField X (f * g) =
-      rationalFunctionEquivFunctionField X f * rationalFunctionEquivFunctionField X g := sorry
-
-/-- For an integral scheme, its rational-function ring is canonically its function field. -/
-def rationalFunctionRing_equiv_functionField (X : Scheme.{u}) [IsIntegral X] :
-    rationalFunctionRing X ≃+* X.functionField :=
-  { rationalFunctionEquivFunctionField X with
-    map_add' := rationalFunctionRing_equiv_functionField_map_add X
-    map_mul' := rationalFunctionRing_equiv_functionField_map_mul X }
 
 end AlgebraicGeometry.Scheme

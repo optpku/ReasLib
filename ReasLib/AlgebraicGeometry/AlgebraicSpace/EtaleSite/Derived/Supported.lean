@@ -78,67 +78,10 @@ abbrev EtaleRightDerivedModel {X Y : AlgebraicSpace S}
     (etaleDerivedQuotient X) (etaleQuasiIso X)
 
 variable {S : Scheme.{u}} {X Z : AlgebraicSpace S} (i : Z ⟶ X) [IsClosedImmersion i]
-variable [Etale (closedImmersionComplementι i)]
+
 variable [Abelian (EtaleSheaf X)]
-variable [Abelian (EtaleSheaf (closedImmersionComplement i))]
+
 variable [HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u + 1}]
 variable [HasDerivedCategory (EtaleSheaf X)]
-
-/-- An abelian étale sheaf on `X` is supported on the closed image of `i` when its
-restriction along the open complement `X \ Z` is a zero object. -/
-abbrev etaleSheafSupportedOn : ObjectProperty (EtaleSheaf X) :=
-  fun F ↦ IsZero
-    ((etaleRestrictionSheaf (closedImmersionComplementι i) AddCommGrpCat.{u + 1}).obj F)
-
-/-- Membership in `etaleSheafSupportedOn` is exactly vanishing of restriction to the
-open complement of `i`. -/
-theorem etaleSheafSupportedOn_iff (F : EtaleSheaf X) :
-    etaleSheafSupportedOn i F ↔
-      IsZero
-        ((etaleRestrictionSheaf (closedImmersionComplementι i) AddCommGrpCat.{u + 1}).obj F) :=
-  Iff.rfl
-
-/-- Sheaf-level support on `|Z|` agrees with the geometric-point support condition
-`supportSubsetImage`. -/
-theorem etaleSheafSupportedOn_iff_supportSubsetImage
-    [∀ (xbar : GeometricPoint X) (G : (smallEtaleSite X)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}),
-      (etaleBaseChange xbar.hom).op.HasLeftKanExtension G]
-    [∀ xbar : GeometricPoint X,
-      HasWeakSheafify (spacesEtaleTopology (ofOver xbar.toFieldValuedPoint.overObj))
-        AddCommGrpCat.{u + 1}]
-    (F : EtaleSheaf X) :
-    etaleSheafSupportedOn i F ↔ supportSubsetImage i F :=
-  sorry
-
-/-- Support on the closed image of `i` is closed under isomorphisms of abelian étale sheaves. -/
-instance etaleSheafSupportedOn.instIsClosedUnderIsomorphisms :
-    (etaleSheafSupportedOn i).IsClosedUnderIsomorphisms :=
-  sorry
-
-/-- The zero sheaf is supported on the closed image of `i`. -/
-instance etaleSheafSupportedOn.instContainsZero :
-    (etaleSheafSupportedOn i).ContainsZero :=
-  sorry
-
-/-- The object property of étale derived objects whose cohomology sheaves are supported
-on the closed image of `i`. -/
-abbrev etaleDerivedSupportedOn : ObjectProperty (EtaleDerived X) :=
-  DerivedCategory.cohomologyIn (etaleSheafSupportedOn i)
-
-/-- Membership in `etaleDerivedSupportedOn` is the degreewise cohomology-support condition. -/
-theorem etaleDerivedSupportedOn_mem_iff (K : EtaleDerived X) :
-    etaleDerivedSupportedOn i K ↔
-      ∀ n : ℤ, etaleSheafSupportedOn i
-        ((DerivedCategory.homologyFunctor (EtaleSheaf X) n).obj K) :=
-  Iff.rfl
-
-/-- The full subcategory `D_|Z|(X_étale)` of étale derived objects with cohomology
-supported on the closed image of `i`. -/
-abbrev EtaleDerivedSupported := (etaleDerivedSupportedOn i).FullSubcategory
-
-/-- The inclusion of `D_|Z|(X_étale)` into `D(X_étale)`. -/
-abbrev EtaleDerivedSupported.inclusion :
-    EtaleDerivedSupported i ⥤ EtaleDerived X :=
-  (etaleDerivedSupportedOn i).ι
 
 end AlgebraicGeometry.AlgebraicSpace

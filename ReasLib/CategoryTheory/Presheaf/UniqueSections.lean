@@ -32,9 +32,4 @@ class HasUniqueSectionsOn (F : Cᵒᵖ ⥤ Type w) (P : C → Prop) : Prop where
   /-- The section type is uniquely inhabited on each object satisfying `P`. -/
   uniqueSections : ∀ U : C, P U → Nonempty (Unique (F.obj (op U)))
 
-/-- A presheaf with `HasUniqueSectionsOn F P` has a unique section at every `P`-object. -/
-theorem uniqueSections (F : Cᵒᵖ ⥤ Type w) {P : C → Prop} [HasUniqueSectionsOn F P]
-    (U : C) (hU : P U) :
-    Nonempty (Unique (F.obj (op U))) := sorry
-
 end CategoryTheory.Presheaf

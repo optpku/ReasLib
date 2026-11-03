@@ -33,23 +33,6 @@ namespace CategoryTheory.Functor
 
 open Fiber
 
-variable (p : F ⥤ ArtinianLocalAlgCat Λ k) [IsFibered.InGroupoids p.op]
-variable {A' A : ArtinianLocalAlgCat Λ k} (f : A' ⟶ A)
-variable {x' : p.Fiber A'} {x : p.Fiber A}
-variable (φ : fiberInclusion.obj x' ⟶ fiberInclusion.obj x) [p.IsHomLift f φ]
-variable [p.IsCocartesian f φ]
-variable (α : Aut x')
-
-#check (CategoryTheory.Functor.infinitesimalAut p f φ : Subgroup (Aut x'))
-#check (CategoryTheory.Functor.mem_infinitesimalAut p f φ α :
-  α ∈ CategoryTheory.Functor.infinitesimalAut p f φ ↔
-    fiberInclusion.map α.hom ≫ φ = φ)
-#check (CategoryTheory.Functor.fiberAutHom p f φ : Aut x' →* Aut x)
-#check (CategoryTheory.Functor.fiberAutHom_comp p f φ α :
-  φ ≫ fiberInclusion.map (CategoryTheory.Functor.fiberAutHom p f φ α).hom =
-    fiberInclusion.map α.hom ≫ φ)
-#check (CategoryTheory.Functor.infinitesimalAut_eq_ker p f φ :
-  CategoryTheory.Functor.infinitesimalAut p f φ =
-    (CategoryTheory.Functor.fiberAutHom p f φ).ker)
+variable {A' A : ArtinianLocalAlgCat Λ k} 
 
 end CategoryTheory.Functor

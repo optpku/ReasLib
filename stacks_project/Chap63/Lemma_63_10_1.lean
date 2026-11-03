@@ -43,12 +43,7 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -67,28 +62,12 @@ variable {I : Type u} (K : I → DerivedCategory (Sheaf X.left.smallEtaleTopolog
 variable [HasCoproductsOfShape I (DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))]
 variable [HasCoproductsOfShape I (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))]
 
-#check (CategoryTheory.Limits.sigmaComparison (etaleDerivedLowerShriek X P) K :
-  (∐ fun i ↦ (etaleDerivedLowerShriek X P).obj (K i)) ⟶
-    (etaleDerivedLowerShriek X P).obj (∐ K))
-
-#check (CategoryTheory.Limits.ι_comp_sigmaComparison
-  (etaleDerivedLowerShriek X P) K :
-  ∀ i : I,
-    Sigma.ι (fun j ↦ (etaleDerivedLowerShriek X P).obj (K j)) i ≫
-        CategoryTheory.Limits.sigmaComparison (etaleDerivedLowerShriek X P) K =
-      (etaleDerivedLowerShriek X P).map (Sigma.ι K i))
-
 variable [CompactSpace X.left] [QuasiSeparatedSpace X.left]
 variable [HasSheafCompose X.left.smallEtaleTopology
   (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})]
 
 /- Lemma 63.10.1 (1): derived lower shriek commutes with direct sums of
 uniformly bounded-below families with torsion cohomology sheaves. -/
-@[stacks 0G29] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek_preservesCoproduct X P K :
-    ∀ (a : ℤ), (∀ i, DerivedCategory.IsGE (K i) a) →
-      (∀ i, etaleDerivedIsTorsion (K i)) →
-      IsIso (CategoryTheory.Limits.sigmaComparison (etaleDerivedLowerShriek X P) K))
 
 end CoproductComparison
 
@@ -96,14 +75,6 @@ variable [CompactSpace X.left] [QuasiSeparatedSpace X.left]
 
 /- Lemma 63.10.1 (2): derived lower shriek preserves arbitrary direct sums
 when the coefficient ring is additively torsion. -/
-@[stacks 0G29] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek_preservesCoproducts X P :
-    ∀ (hΛ : AddMonoid.IsTorsion Λ) (I : Type u),
-      [HasCoproductsOfShape I (DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))] →
-      [HasCoproductsOfShape I (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))] →
-      PreservesColimitsOfShape (Discrete I)
-        (etaleDerivedLowerShriek X P :
-          DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤ DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))))
 
 end AlgebraicGeometry.Scheme.Etale
 

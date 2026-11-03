@@ -19,5 +19,3 @@ import StacksCheckRecall
 Smooth algebras lift maps across quotients by locally nilpotent ideals.
 -/
 
-@[stacks 07K4 "lifting across a locally nilpotent quotient"]
-#check @Algebra.Smooth.exists_lift_of_quotient_by_isLocallyNilpotent

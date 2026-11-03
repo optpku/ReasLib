@@ -23,9 +23,5 @@ natural isomorphism exposed by ReasLib.
 
 /- Lemma 13.23.4 (Stacks 013X): existence and compatible uniqueness of
 bounded-below injective resolution functors. -/
-@[stacks 013X] #check @CochainComplex.nonempty_injectiveResolutionChoice
-
-#check @HomotopyCategory.Plus.InjectiveResolutionFunctor.nonempty
-#check @HomotopyCategory.Plus.InjectiveResolutionFunctor.existsUniqueIso
 
 end

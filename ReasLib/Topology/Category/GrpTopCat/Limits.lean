@@ -37,9 +37,4 @@ instance forgetToTopCat_preservesLimits :
   { preservesLimitsOfShape := fun {J} _ ↦ by
       simpa using (inferInstance : PreservesLimitsOfShape J (Grp.forget TopCat.{u})) }
 
-/-- Forgetting a topological group object to its ordinary group preserves all small limits. -/
-@[stacks 0B20 "limits commute with the forgetful functor to groups"]
-instance forgetToGrpCat_preservesLimits :
-    PreservesLimits (forget₂ (Grp TopCat.{u}) GrpCat.{u}) := sorry
-
 end GrpTopCat

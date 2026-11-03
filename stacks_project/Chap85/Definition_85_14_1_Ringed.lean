@@ -25,15 +25,4 @@ universe u v w uA vA
 
 namespace CategoryTheory.SimplicialSites
 
-/-- Canonical derived-category structure on modules over a ringed site. -/
-abbrev instHasDerivedCategory_moduleCat (X : RingedSite.{u, v, w})
-    [UnivLE.{max u v, w}] :=
-  Hom.moduleCat_hasDerivedCategory.{w, u, v, w} X
-
-/-- The stage-inclusion natural transformation associated to a simplex operator. -/
-abbrev ofStageNatTrans (C : SimplexCategory ⥤ Cat.{v, u})
-    {m n : SimplexCategory} (φ : m ⟶ n) :
-    (C.map φ).toFunctor ⋙ ofStage C n ⟶ ofStage C m :=
-  stageInclusionWhisker C φ
-
 end CategoryTheory.SimplicialSites

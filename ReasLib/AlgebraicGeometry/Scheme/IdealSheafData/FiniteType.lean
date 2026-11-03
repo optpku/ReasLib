@@ -27,9 +27,4 @@ affine open. -/
 def IsFiniteType (I : X.IdealSheafData) : Prop :=
   ∀ U : X.affineOpens, (I.ideal U).FG
 
-/-- Finite type for ideal-sheaf data is equivalent to finite generation of its section ideal on
-every affine open. -/
-theorem isFiniteType_iff (I : X.IdealSheafData) :
-    I.IsFiniteType ↔ ∀ U : X.affineOpens, (I.ideal U).FG := sorry
-
 end AlgebraicGeometry.Scheme.IdealSheafData

@@ -36,15 +36,4 @@ surjection of sheaves. Then `X` is a formal algebraic space over `S`.
 On the chosen fixed site, the set-theoretic condition in Definition 87.11.1
 and its set-theoretic remark is explicit as `IsCoequalizerOfRepresentables X`:
 the sheaf admits a coequalizer presentation by representables from that site. -/
-@[stacks 0AJ1]
-#check (AlgebraicGeometry.IsFormalAlgebraicSpace.ofEtaleCover :
-  ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-    {X : Sheaf (𝒮.bigTopology S) (Type (max u v))}
-    [IsCoequalizerOfRepresentables X]
-    {ι : Type (max u v)} {X_ : ι → Sheaf (𝒮.bigTopology S) (Type (max u v))}
-    (π : ∀ i, X_ i ⟶ X) (c : Cofan X_) (hc : IsColimit c)
-    (hX : ∀ i, IsFormalAlgebraicSpace (X_ i)) (hπ : ∀ i, etale (π i))
-    (h_surj : Sheaf.IsLocallySurjective (Cofan.IsColimit.desc hc π)),
-    IsFormalAlgebraicSpace X)
+

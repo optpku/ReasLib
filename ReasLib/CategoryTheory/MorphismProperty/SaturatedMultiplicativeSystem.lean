@@ -74,17 +74,6 @@ theorem ofComponents [W.HasLeftCalculusOfFractions]
     W.IsSaturatedMultiplicativeSystem :=
   ⟨inferInstance, inferInstance, inferInstance⟩
 
-/-- The opposite of a saturated multiplicative system is saturated. -/
-instance op [W.IsSaturatedMultiplicativeSystem] :
-    W.op.IsSaturatedMultiplicativeSystem :=
-  ofComponents W.op
-
-/-- Passing a saturated multiplicative system on an opposite category back to the original
-category preserves saturation. -/
-instance unop (W : MorphismProperty Cᵒᵖ) [W.IsSaturatedMultiplicativeSystem] :
-    W.unop.IsSaturatedMultiplicativeSystem :=
-  ofComponents W.unop
-
 /-- A saturated multiplicative system is equivalently a morphism property with both fraction
 calculi and the intrinsic saturation axiom. -/
 theorem iff : W.IsSaturatedMultiplicativeSystem ↔
@@ -116,19 +105,7 @@ isomorphisms. -/
 instance respectsIso [W.IsSaturatedMultiplicativeSystem] : W.RespectsIso :=
   respectsIso_of_isStableUnderComposition (isomorphisms_le W)
 
-/-- A saturated multiplicative system is a fixed point of the canonical localization
-saturation closure operator. -/
-theorem isClosed [W.IsSaturatedMultiplicativeSystem] :
-    (MorphismProperty.saturation (C := C)).IsClosed W :=
-  (MorphismProperty.saturation.isClosed_iff W).2 inferInstance
-
-/-- The canonical localization saturation of a saturated multiplicative system is itself. -/
-theorem saturation_eq [W.IsSaturatedMultiplicativeSystem] :
-    (MorphismProperty.saturation (C := C)) W = W :=
-  (isClosed W).closure_eq
-
 end IsSaturatedMultiplicativeSystem
-
 
 end MorphismProperty
 end CategoryTheory

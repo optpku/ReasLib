@@ -26,15 +26,3 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 open CategoryTheory.Functor
 
-#check (CategoryTheory.Functor.IsDeformationFunctor :
-  (ArtinianLocalAlgCat Λ k ⥤ Type v) → Prop)
-
-variable {F : ArtinianLocalAlgCat Λ k ⥤ Type v}
-  [IsPredeformationFunctor F] [HasRimSchlessinger (CategoryOfElements.π F)]
-
-#check (CategoryTheory.Functor.instIsDeformationFunctor : IsDeformationFunctor F)
-
-#check (CategoryTheory.Functor.isDeformationFunctor_iff :
-  ∀ (G : ArtinianLocalAlgCat Λ k ⥤ Type v),
-    IsDeformationFunctor G ↔
-      IsPredeformationFunctor G ∧ HasRimSchlessinger (CategoryOfElements.π G))

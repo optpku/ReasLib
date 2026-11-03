@@ -26,10 +26,7 @@ only records the two source clauses.
 
 /- Lemma 10.126.3 (1): the finite quotient-localization model is recalled from
 the neutral owner `Module.Finite.exists_quotient_localized_model`. -/
-@[stacks 05N5 "(1)"]
-#check @Module.Finite.exists_quotient_localized_model
 
 /- Lemma 10.126.3 (2): the finitely presented quotient-localization model is
 recalled from the neutral owner `Module.FinitePresentation.exists_quotient_localized_model`. -/
-@[stacks 05N5 "(2)"]
-#check @Module.FinitePresentation.exists_quotient_localized_model
+

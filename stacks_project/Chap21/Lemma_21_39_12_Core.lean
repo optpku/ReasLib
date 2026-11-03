@@ -21,7 +21,3 @@ the projection to a point.  The chapter file deliberately keeps no chaotic-site 
 derived-category instances; downstream files can import the ReasLib owner directly.
 -/
 
-@[stacks 08RX "derived lower shriek to a point"]
-#check @RingedSite.Hom.DerivedPoint.lowerShriek
-
-#check @RingedSite.Hom.underlyingAbelianPresheafDerived

@@ -175,37 +175,4 @@ private noncomputable def pullbackRelocalizationIso
         rw [Category.assoc, relocalizationBigPullback_map_snd,
           pullbackRelocalizationIsoApp_hom_snd])
 
-/-- The canonical mixed small-to-big Beck-Chevalley comparison for a cartesian square of
-schemes. -/
-@[no_expose]
-noncomputable def smallToBigComparison
-    (f : T ⟶ S) (g : S' ⟶ S) (f' : T' ⟶ S') (g' : T' ⟶ T)
-    (sq : IsPullback g' f' f g) :
-    (Zariski.Big.morphismOfTopoi f) _* ⋙
-        (Zariski.SmallToBig.morphismOfTopoi g)⁻¹ ⟶
-      (Zariski.SmallToBig.morphismOfTopoi g')⁻¹ ⋙
-        (Zariski.SmallToBig.smallMorphism f') _* :=
-  -- Local instance justification (instance diamond): the cartesian-square comparison must pin continuity of the relocalization-pullback composite because both component and composite continuity instances are available.
-  letI : Functor.IsContinuous
-      (Zariski.SmallToBig.relocalizationFunctor g ⋙ Zariski.Big.pullback f)
-      S'.smallZariskiTopology T.bigZariskiTopology :=
-    Functor.isContinuous_comp
-      (Zariski.SmallToBig.relocalizationFunctor g) (Zariski.Big.pullback f)
-      S'.smallZariskiTopology S.bigZariskiTopology T.bigZariskiTopology
-  (Functor.isoWhiskerRight (Zariski.Big.directImageIsoPullbackPresentation f)
-      (Zariski.SmallToBig.inverseImage g) ≪≫
-    (Functor.sheafPushforwardContinuousComp'
-        (pullbackRelocalizationIso f g f' g' sq) (Type (u + 1))
-        S'.smallZariskiTopology T'.smallZariskiTopology T.bigZariskiTopology ≪≫
-      (Functor.sheafPushforwardContinuousComp
-        (Zariski.SmallToBig.relocalizationFunctor g)
-        (Zariski.Big.pullback f) (Type (u + 1))
-        S'.smallZariskiTopology S.bigZariskiTopology T.bigZariskiTopology).symm).symm).hom
-
-/-- The mixed small-to-big Beck-Chevalley comparison for a cartesian square is invertible. -/
-noncomputable instance smallToBigComparison_isIso
-    (f : T ⟶ S) (g : S' ⟶ S) (f' : T' ⟶ S') (g' : T' ⟶ T)
-    (sq : IsPullback g' f' f g) :
-    IsIso (smallToBigComparison f g f' g' sq) := sorry
-
 end AlgebraicGeometry.Scheme.Zariski.BaseChange

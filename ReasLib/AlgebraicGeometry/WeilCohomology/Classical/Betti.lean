@@ -32,20 +32,6 @@ variable {cyclePullback : ∀ {X Y : V}, (X ⟶ Y) → CHgrade Y →ₐᵍ[ℤ] 
 variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 variable {pointCycle : CHgrade point 0}
 
-/-- The Betti number of an object in degree `i` for a classical Weil cohomology theory. -/
-def bettiNumber
-    (T : ClassicalTheory k F V dimension product fst snd point H CH Hgrade CHgrade
-      cyclePullback cyclePushforward pointCycle)
-    (X : V) (i : ℤ) : ℕ :=
-  Module.finrank F (Hgrade X i)
-
-/-- `bettiNumber` is the finite dimension of the corresponding homogeneous cohomology group. -/
-theorem bettiNumber_eq_finrank
-    (T : ClassicalTheory k F V dimension product fst snd point H CH Hgrade CHgrade
-      cyclePullback cyclePushforward pointCycle)
-    (X : V) (i : ℤ) :
-    T.bettiNumber X i = Module.finrank F (Hgrade X i) := sorry
-
 variable {F₁ : Type v₁} [Field F₁] [CharZero F₁]
 variable {F₂ : Type v₂} [Field F₂] [CharZero F₂]
 variable {H₁ : V → Type x₁} {H₂ : V → Type x₂}
@@ -54,25 +40,5 @@ variable [∀ X, Ring (H₂ X)] [∀ X, Algebra F₂ (H₂ X)]
 variable {Hgrade₁ : ∀ X, ℤ → Submodule F₁ (H₁ X)}
 variable {Hgrade₂ : ∀ X, ℤ → Submodule F₂ (H₂ X)}
 variable [∀ X, GradedAlgebra (Hgrade₁ X)] [∀ X, GradedAlgebra (Hgrade₂ X)]
-
-/-- Pairwise equality of the Betti numbers assigned to the same object by two classical Weil
-cohomology theories. This names the open comparison question without asserting it. -/
-def bettiNumbersAgree
-    (T₁ : ClassicalTheory k F₁ V dimension product fst snd point H₁ CH Hgrade₁ CHgrade
-      cyclePullback cyclePushforward pointCycle)
-    (T₂ : ClassicalTheory k F₂ V dimension product fst snd point H₂ CH Hgrade₂ CHgrade
-      cyclePullback cyclePushforward pointCycle)
-    (X : V) : Prop :=
-  ∀ i : ℤ, T₁.bettiNumber X i = T₂.bettiNumber X i
-
-/-- The degreewise characterization of `bettiNumbersAgree`. -/
-theorem bettiNumbersAgree_iff
-    (T₁ : ClassicalTheory k F₁ V dimension product fst snd point H₁ CH Hgrade₁ CHgrade
-      cyclePullback cyclePushforward pointCycle)
-    (T₂ : ClassicalTheory k F₂ V dimension product fst snd point H₂ CH Hgrade₂ CHgrade
-      cyclePullback cyclePushforward pointCycle)
-    (X : V) :
-    bettiNumbersAgree T₁ T₂ X ↔
-      ∀ i : ℤ, T₁.bettiNumber X i = T₂.bettiNumber X i := sorry
 
 end WeilCohomology.ClassicalTheory

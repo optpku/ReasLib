@@ -24,7 +24,4 @@ open CategoryTheory
 
 /- Lemma 15.76.4 (0H76): derived extension along a surjection with nilpotent kernel reflects and
 preserves pseudo-coherence. -/
-@[stacks 0H76 "Lemma 15.76.4"]
-#check @DerivedCategory.IsPseudoCoherent.extension_iff
 
-#check @DerivedCategory.IsPseudoCoherent.extension

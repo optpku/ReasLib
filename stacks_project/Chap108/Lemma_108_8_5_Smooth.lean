@@ -21,7 +21,4 @@ open scoped Bicategory
 universe u
 
 /- Lemma 108.8.5: smoothness uses a smooth surjective presentation of the morphism. -/
-#check (CohStack.Hom.Smooth :
-  ∀ {S : Scheme.{u}}
-    {X Y : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)},
-    (X ⟶ Y) → Prop)
+

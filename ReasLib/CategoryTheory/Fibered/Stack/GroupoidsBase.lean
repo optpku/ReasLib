@@ -21,11 +21,4 @@ universe u v w
 
 namespace CategoryTheory.FiberedCategoryOver.Groupoids
 
-/-- The universe-resized identity fibration is a stack in groupoids for every
-Grothendieck topology on the base category. -/
-instance base.isStackInGroupoids {C : Type u} [Category.{v} C]
-    (J : GrothendieckTopology C) :
-    IsStack.InGroupoids J (base.{u, v, w} C).p :=
-  sorry
-
 end CategoryTheory.FiberedCategoryOver.Groupoids

@@ -26,11 +26,4 @@ namespace Module.MittagLeffler
 variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- A quotient of a Mittag-Leffler module by the multiples of an ideal is Mittag-Leffler over the
-quotient ring. -/
-@[stacks 05A3 "quotient by an ideal"]
-theorem quotient (I : Ideal R) (hM : Module.MittagLeffler R M) :
-    Module.MittagLeffler (R ⧸ I)
-      (M ⧸ (I • (⊤ : Submodule R M))) := sorry
-
 end Module.MittagLeffler

@@ -28,12 +28,4 @@ universe u
 
 /- Lemma 100.11.1: If an algebraic stack admits a surjective flat field-spectrum
 cover, every field-spectrum morphism into it is surjective and flat. -/
-@[stacks 06MM] #check
-  (AlgebraicGeometry.AlgebraicStack.surjective_and_flat_of_specField_cover :
-    ∀ {S : Scheme.{u}} {Z : GroupoidsOver S} [AlgebraicStack Z]
-      {k : Type u} [Field k] {σ : Spec (.of k) ⟶ S}
-      (cover : GroupoidsOver.slice (Over.mk σ) ⟶ Z)
-      [Groupoids.Hom.Surjective cover] [Groupoids.Hom.Flat cover]
-      {k' : Type u} [Field k'] {σ' : Spec (.of k') ⟶ S}
-      (f : GroupoidsOver.slice (Over.mk σ') ⟶ Z),
-      Groupoids.Hom.Surjective f ∧ Groupoids.Hom.Flat f)
+

@@ -22,5 +22,4 @@ smoothness, standard-smooth-cover, and complete-intersection interfaces.
 
 /- Lemma 10.137.4, tag `00T5`: every smooth algebra over a field is a local
 complete intersection. -/
-@[stacks 00T5 "smooth algebra over a field is local complete intersection"]
-#check @Algebra.Smooth.isLocalCompleteIntersection
+

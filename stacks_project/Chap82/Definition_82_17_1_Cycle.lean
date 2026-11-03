@@ -35,32 +35,14 @@ namespace WeilDivisor
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X]
 
-#check (AlgebraicGeometry.AlgebraicSpace.WeilDivisor.toCycle_apply :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X] (D : WeilDivisor X) (x : Points X),
-    toCycle D x =
-      ∑ᶠ Z : PrimeDivisor X,
-        (@Function.locallyFinsuppWithin.single (Points X) _ ℤ (Classical.decEq _) _
-          Z.genericPoint (D.coeff Z)) x)
-
 end WeilDivisor
 
 namespace Hom
 
 variable {S : Scheme.{u}} {B X : AlgebraicSpace S}
-  [UniversallyCatenary B] [IsQuasiSeparated B]
+   [IsQuasiSeparated B]
 variable (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-variable (δ : Points B → ℤ) [IsDimensionFunction δ]
-variable [IsIntegral X]
-
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.meromorphicSectionDivisorCycle_mem :
-  ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-    [UniversallyCatenary B] [IsQuasiSeparated B] (f : X ⟶ B)
-    [QuasiSeparated f] [LocallyOfFiniteType f] (δ : Points B → ℤ)
-    [IsDimensionFunction δ] [IsIntegral X] {L : X.Modules}
-    [isInvertibleObject L] (s : meromorphicSections X L)
-    (hs : IsRegularMeromorphicSection X L s),
-    meromorphicSectionDivisorCycle f δ s hs ∈
-      cycleGroup f δ (deltaDimension f δ (univIrreducibleClosed X) - 1))
+variable (δ : Points B → ℤ) 
 
 end Hom
 

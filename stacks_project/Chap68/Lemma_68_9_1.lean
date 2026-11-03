@@ -29,12 +29,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 immersion of algebraic spaces over `S`. Let `π : Z ⟶ V` be an integral morphism.
 Then there exists an integral morphism `ν : Y' ⟶ Y` such that `Z` is
 `V`-isomorphic to the inverse image of `V` in `Y'`. -/
-@[stacks 0G2D] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_isIntegralHom_isPullback :
-    ∀ {S : Scheme.{u}}
-    {V Y Z : AlgebraicSpace S} (j : V ⟶ Y) [IsOpenImmersion j] [QuasiCompact j]
-    (π : Z ⟶ V) [IsIntegralHom π],
-    ∃ (Y' : AlgebraicSpace S) (ν : Y' ⟶ Y) (hν : IsIntegralHom ν) (μ : Z ⟶ Y'),
-      IsPullback μ π ν j)
 
 end AlgebraicGeometry.AlgebraicSpace

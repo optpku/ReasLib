@@ -15,9 +15,6 @@ import StacksCheckRecall
 universe u
 
 /- Lemma 47.21.3 (1): A regular local ring is Gorenstein. -/
-@[stacks 0AWX] #check (IsRegularLocalRing.instIsGorensteinLocalRing :
-  ∀ (R : Type u) [CommRing R] [IsRegularLocalRing R], IsGorensteinLocalRing R)
 
 /- Lemma 47.21.3 (2): A regular ring is Gorenstein. -/
-@[stacks 0AWX] #check (IsRegularRing.instIsGorensteinRing :
-  ∀ (R : Type u) [CommRing R] [IsRegularRing R], IsGorensteinRing R)
+

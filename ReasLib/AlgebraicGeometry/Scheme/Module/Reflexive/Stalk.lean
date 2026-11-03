@@ -32,15 +32,4 @@ namespace AlgebraicGeometry.Scheme.Modules
 variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
 variable (ℱ : X.Modules) [ℱ.IsCoherent]
 
-/-- A coherent module sheaf on an integral locally Noetherian scheme is reflexive if and only if
-all of its stalks are reflexive, and it suffices to test this at closed points. -/
-@[stacks 0AY3]
-theorem isReflexive_tfae_stalk_and_closedPointStalk :
-    List.TFAE
-      [ IsReflexive ℱ
-      , ∀ x : X, Module.IsReflexive (X.presheaf.stalk x) (RingedSpace.stalkModuleCat ℱ x)
-      , ∀ x : X, x ∈ closedPoints X →
-          Module.IsReflexive (X.presheaf.stalk x) (RingedSpace.stalkModuleCat ℱ x)
-      ] := sorry
-
 end AlgebraicGeometry.Scheme.Modules

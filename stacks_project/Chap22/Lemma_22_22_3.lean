@@ -50,5 +50,4 @@ derived category. -/
 end Injective
 
 /- The reusable API also records the two comparison formulas explicitly. -/
-#check @CochainComplex.Resolution.projectiveHomEquiv_apply
-#check @CochainComplex.Resolution.injectiveHomEquiv_apply
+

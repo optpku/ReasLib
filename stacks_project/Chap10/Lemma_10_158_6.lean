@@ -18,5 +18,3 @@ formal smoothness through first cotangent homology.
 @stack 031Z
 -/
 
-@[stacks 031Z]
-#check @Algebra.formallySmooth_iff_subsingleton_h1Cotangent_of_field

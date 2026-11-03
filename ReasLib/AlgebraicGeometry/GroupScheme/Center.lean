@@ -27,15 +27,4 @@ def IsCenter (K : Scheme.ClosedSubgroup G) : Prop :=
   ∀ (T : Over S) (g : T ⟶ G),
     GrpObj.IsCentral g ↔ ∃! z : T ⟶ K.left.X, z ≫ K.inclusion = g
 
-/-- A closed subgroup scheme is the center exactly when its inclusion uniquely factors every
-central generalized point. -/
-theorem isCenter_iff (K : Scheme.ClosedSubgroup G) :
-    IsCenter G K ↔ ∀ (T : Over S) (g : T ⟶ G),
-      GrpObj.IsCentral g ↔ ∃! z : T ⟶ K.left.X, z ≫ K.inclusion = g := sorry
-
-/-- The center of a locally algebraic group scheme over a field is represented by a closed
-subgroup scheme. -/
-theorem exists_center {k : Type u} [Field k] (G : SchemeOverField k) [GrpObj G]
-    [LocallyAlgebraic G] : ∃ K : Scheme.ClosedSubgroup G, IsCenter G K := sorry
-
 end AlgebraicGeometry.GroupScheme

@@ -243,61 +243,6 @@ noncomputable def relationHomEquiv :
 theorem cycleToRelation_injective : Function.Injective (cycleToRelation f N) :=
   (relationHomEquiv f N).symm.injective
 
-/-- Restricting `cycleToRelation` to the first relation kernel preserves addition of cycles. -/
-theorem cycleToKernel_add (x y : cycles f N) :
-    (cycleToRelation f N (x + y)).comp
-        (KoszulComplex.RelationModule.kernel f).subtype =
-      (cycleToRelation f N x).comp (KoszulComplex.RelationModule.kernel f).subtype +
-        (cycleToRelation f N y).comp
-          (KoszulComplex.RelationModule.kernel f).subtype := by
-  rw [cycleToRelation_add, LinearMap.add_comp]
-
-/-- Restricting `cycleToRelation` to the first relation kernel preserves scalar multiplication. -/
-theorem cycleToKernel_smul (a : R) (x : cycles f N) :
-    (cycleToRelation f N (a • x)).comp
-        (KoszulComplex.RelationModule.kernel f).subtype =
-      a • (cycleToRelation f N x).comp
-        (KoszulComplex.RelationModule.kernel f).subtype := by
-  rw [cycleToRelation_smul, LinearMap.smul_comp]
-
-/-- The linear map from degree-one cycles to maps out of the first relation kernel. -/
-@[stacks 05EE "map from cycles to maps out of the relation kernel"]
-def cyclesToKernel :
-    cycles f N →ₗ[R] (KoszulComplex.RelationModule.kernel f →ₗ[R] N) where
-  toFun x :=
-    (cycleToRelation f N x).comp (KoszulComplex.RelationModule.kernel f).subtype
-  map_add' := cycleToKernel_add f N
-  map_smul' := cycleToKernel_smul f N
-
-/-- Degree-one boundaries vanish after restriction to the first relation kernel. -/
-theorem range_boundary_le_ker_cyclesToKernel :
-    LinearMap.range (boundary f N) ≤ LinearMap.ker (cyclesToKernel f N) := by
-  rintro _ ⟨x, rfl⟩
-  change cyclesToKernel f N (boundary f N x) = 0
-  ext k
-  obtain ⟨z, hz⟩ := (KoszulComplex.relations f).mkQ_surjective k.val
-  have hk := k.property
-  rw [← hz] at hk
-  have hzero := congrArg Subtype.val hk
-  change koszulLinearForm f z = 0 at hzero
-  change cycleToRelation f N (boundary f N x) k.val = 0
-  rw [← hz]
-  change tupleHom N (boundary f N x) z = 0
-  calc
-    tupleHom N (boundary f N x) z = (koszulLinearForm f z) • x := by
-      simp [tupleHom, koszulLinearForm, Module.piEquiv_apply_apply,
-        Finset.sum_smul, smul_smul]
-    _ = 0 := by rw [hzero, zero_smul]
-
-/-- The canonical map from degree-one Koszul cohomology to maps out of the first relation
-kernel. -/
-@[stacks 05EE "map from first Koszul cohomology to the relation-kernel dual"]
-def toKernelHom :
-    Presentation f N →ₗ[R]
-      (KoszulComplex.RelationModule.kernel f →ₗ[R] N) :=
-  (LinearMap.range (boundary f N)).liftQ (cyclesToKernel f N)
-    (range_boundary_le_ker_cyclesToKernel f N)
-
 /-- The quotient sequence `0 ⟶ I ⟶ R ⟶ R ⧸ I ⟶ 0` has zero composite. -/
 theorem spanQuotient_comp_zero :
     (Ideal.Quotient.mkₐ R (Ideal.span (Set.range f))).toLinearMap.comp
@@ -361,36 +306,6 @@ def spanToHom :
     N →ₗ[R] (Ideal.span (Set.range f) →ₗ[R] N) :=
   ((LinearMap.lsmul R N).comp (Ideal.span (Set.range f)).subtype).flip
 
-/-- Evaluation of a map from the generated ideal agrees with its factorization through the
-relation module. -/
-theorem spanHom_cycleToRelation (φ : Ideal.span (Set.range f) →ₗ[R] N) :
-    cycleToRelation f N (spanHomToCycles f N φ) =
-      φ.comp (KoszulComplex.RelationModule.toSpan f) := by
-  apply (KoszulComplex.relations f).linearMap_qext
-  apply (Pi.basisFun R (Fin n)).ext
-  intro i
-  change tupleHom N (spanHomToCycles f N φ) (Pi.basisFun R (Fin n) i) =
-    φ (KoszulComplex.freeToSpan f (Pi.basisFun R (Fin n) i))
-  rw [tupleHom_basis]
-  change φ ⟨f i, Ideal.subset_span ⟨i, rfl⟩⟩ =
-    φ (KoszulComplex.freeToSpan f (Pi.basisFun R (Fin n) i))
-  congr 1
-  apply Subtype.ext
-  change f i = koszulLinearForm f (Pi.basisFun R (Fin n) i)
-  exact ((Pi.basisFun R (Fin n)).constr_basis R f i).symm
-
-private theorem relationToSpan_surjective :
-    Function.Surjective (KoszulComplex.RelationModule.toSpan f) := by
-  intro a
-  have ha : (a : R) ∈ LinearMap.range (koszulLinearForm f) := by
-    rw [koszulLinearForm, Module.range_piEquiv]
-    exact a.property
-  obtain ⟨x, hx⟩ := ha
-  refine ⟨(KoszulComplex.relations f).mkQ x, ?_⟩
-  apply Subtype.ext
-  change koszulLinearForm f x = (a : R)
-  exact hx
-
 /-- Evaluation on generators followed by the quotient of cycles by boundaries. -/
 @[stacks 05EE "map from generated-ideal homomorphisms to the Koszul presentation"]
 def spanHomToPresentation :
@@ -429,42 +344,6 @@ theorem ker_spanHomToPresentation :
     change (LinearMap.range (boundary f N)).mkQ (boundary f N x) = 0
     have hx : boundary f N x ∈ LinearMap.range (boundary f N) := ⟨x, rfl⟩
     simpa only [← LinearMap.mem_ker, Submodule.ker_mkQ] using hx
-
-/-- The image of maps from the generated ideal is the kernel of the map from degree-one cohomology
-to maps out of the first relation kernel. -/
-theorem range_spanHomToPresentation :
-    LinearMap.range (spanHomToPresentation f N) =
-      LinearMap.ker (toKernelHom f N) := by
-  apply le_antisymm
-  · rintro _ ⟨φ, rfl⟩
-    change cyclesToKernel f N (spanHomToCycles f N φ) = 0
-    ext k
-    change cycleToRelation f N (spanHomToCycles f N φ) k.val = 0
-    rw [spanHom_cycleToRelation]
-    change φ (KoszulComplex.RelationModule.toSpan f k.val) = 0
-    rw [show KoszulComplex.RelationModule.toSpan f k.val = 0 from k.property, map_zero]
-  · intro x hx
-    obtain ⟨z, rfl⟩ := (LinearMap.range (boundary f N)).mkQ_surjective x
-    have hz : cyclesToKernel f N z = 0 := hx
-    have hker : LinearMap.ker (KoszulComplex.RelationModule.toSpan f) ≤
-        LinearMap.ker (cycleToRelation f N z) := by
-      intro y hy
-      exact LinearMap.congr_fun hz ⟨y, hy⟩
-    let φ : Ideal.span (Set.range f) →ₗ[R] N :=
-      ((LinearMap.ker (KoszulComplex.RelationModule.toSpan f)).liftQ
-        (cycleToRelation f N z) hker).comp
-          ((KoszulComplex.RelationModule.toSpan f).quotKerEquivOfSurjective
-            (relationToSpan_surjective f)).symm.toLinearMap
-    have hφ : φ.comp (KoszulComplex.RelationModule.toSpan f) = cycleToRelation f N z := by
-      ext y
-      simp [φ]
-    refine ⟨φ, ?_⟩
-    change (LinearMap.range (boundary f N)).mkQ (spanHomToCycles f N φ) =
-      (LinearMap.range (boundary f N)).mkQ z
-    congr 1
-    apply cycleToRelation_injective f N
-    rw [spanHom_cycleToRelation]
-    exact hφ
 
 /-- The connecting map `Hom_R(I, N) ⟶ Ext¹_R(R ⧸ I, N)` for the quotient sequence. -/
 @[stacks 05EE "connecting map from generated-ideal homomorphisms to Ext one"]
@@ -588,26 +467,6 @@ theorem extToPresentation_injective :
   exact LinearMap.ker_eq_bot.mpr
     ((spanHomToExt f N).quotKerEquivOfSurjective (spanHomToExt_surjective f N)).symm.injective
 
-/-- The image of `Ext¹_R(R ⧸ I, N)` is the kernel of the next map in the low-degree sequence. -/
-theorem range_extToPresentation :
-    LinearMap.range (extToPresentation f N) =
-      LinearMap.ker (toKernelHom f N) := by
-  calc
-    LinearMap.range (extToPresentation f N) =
-        LinearMap.range (extToPresentation f N ∘ₗ spanHomToExt f N) :=
-      (LinearMap.range_comp_of_range_eq_top (f := spanHomToExt f N)
-        (extToPresentation f N) (LinearMap.range_eq_top.mpr
-          (spanHomToExt_surjective f N))).symm
-    _ = LinearMap.range (spanHomToPresentation f N) := by
-      rw [extToPresentation_comp_spanHomToExt]
-    _ = LinearMap.ker (toKernelHom f N) := range_spanHomToPresentation f N
-
-/-- The canonical map from degree-one Koszul cohomology to maps out of the relation kernel. -/
-@[stacks 05EE "canonical map from first Koszul cohomology to relation-kernel maps"]
-noncomputable def toKernel :
-    obj f N ⟶ ModuleCat.of R (KoszulComplex.RelationModule.kernel f →ₗ[R] N) :=
-  (presentationIso f N).hom ≫ ModuleCat.ofHom (toKernelHom f N)
-
 /-- The canonical map from `Ext¹_R(R ⧸ I, N)` to degree-one Koszul cohomology. -/
 @[stacks 05EE "canonical map from Ext one to first Koszul cohomology"]
 noncomputable def extTo :
@@ -615,41 +474,5 @@ noncomputable def extTo :
         (Ext (ModuleCat.of R (R ⧸ Ideal.span (Set.range f))) (ModuleCat.of R N) 1) ⟶
       obj f N :=
   ModuleCat.ofHom (extToPresentation f N) ≫ (presentationIso f N).inv
-
-/-- The two maps in the low-degree Ext sequence compose to zero. -/
-theorem extTo_toKernel : extTo f N ≫ toKernel f N = 0 := by
-  have hcomp : (toKernelHom f N).comp (extToPresentation f N) = 0 := by
-    apply LinearMap.range_le_ker_iff.mp
-    exact (range_extToPresentation f N).le
-  simp only [extTo, toKernel, Category.assoc, Iso.inv_hom_id_assoc]
-  exact ModuleCat.hom_ext hcomp
-
-/-- The low-degree sequence
-`0 ⟶ Ext¹_R(R ⧸ I, N) ⟶ H₁(N, f) ⟶ Hom_R(K, N)`. -/
-@[stacks 05EE "low-degree Ext sequence for degree-one Koszul cohomology"]
-def extSequence : ShortComplex (ModuleCat R) :=
-  ShortComplex.mk (extTo f N) (toKernel f N) (extTo_toKernel f N)
-
-/-- Lemma 15.90.6 (Tag `05EE`): the left map in the low-degree Ext sequence is a monomorphism. -/
-@[stacks 05EE "Ext embeds into degree-one Koszul cohomology"]
-instance extSequence_mono : Mono (extSequence f N).f := by
-  change Mono (ModuleCat.ofHom (extToPresentation f N) ≫ (presentationIso f N).inv)
-  haveI : Mono (ModuleCat.ofHom (extToPresentation f N)) :=
-    (ModuleCat.mono_iff_injective _).mpr (extToPresentation_injective f N)
-  infer_instance
-
-/-- Lemma 15.90.6 (Tag `05EE`): the low-degree Ext sequence is exact at the degree-one Koszul
-cohomology object. -/
-@[stacks 05EE "exactness of the degree-one Koszul cohomology sequence"]
-theorem extSequence_exact : (extSequence f N).Exact := by
-  rw [ShortComplex.moduleCat_exact_iff]
-  intro x hx
-  have hx' : (presentationIso f N).hom x ∈ LinearMap.ker (toKernelHom f N) := hx
-  rw [← range_extToPresentation] at hx'
-  obtain ⟨y, hy⟩ := hx'
-  refine ⟨y, ?_⟩
-  change (presentationIso f N).inv (extToPresentation f N y) = x
-  rw [hy]
-  exact (ConcreteCategory.congr_hom (presentationIso f N).hom_inv_id x)
 
 end KoszulComplex.Cohomology.H1

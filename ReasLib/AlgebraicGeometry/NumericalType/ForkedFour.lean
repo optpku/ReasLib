@@ -58,46 +58,9 @@ public def ofConditions {T : NumericalType} {v : Fin 4 ↪ Fin T.n}
     IsForkedFourConfiguration T v :=
   ⟨weight_eq, intersection_eq, branch_le, firstLeaf_le, secondLeaf_le, thirdLeaf_le⟩
 
-/-- The four-vertex fork configuration is equivalent to its six defining conditions. -/
-public theorem conditions_iff {T : NumericalType} {v : Fin 4 ↪ Fin T.n} :
-    IsForkedFourConfiguration T v ↔
-      (T.weight ∘ v =
-          ![T.weight (v 0), T.weight (v 0), T.weight (v 0), T.weight (v 0)]) ∧
-      (T.intersection.submatrix v v =
-          ![![-(2 * (T.weight (v 0) : ℤ)), T.weight (v 0), T.weight (v 0),
-              T.weight (v 0)],
-            ![(T.weight (v 0) : ℤ), -(2 * (T.weight (v 0) : ℤ)), 0, 0],
-            ![(T.weight (v 0) : ℤ), 0, -(2 * (T.weight (v 0) : ℤ)), 0],
-            ![(T.weight (v 0) : ℤ), 0, 0, -(2 * (T.weight (v 0) : ℤ))]]) ∧
-      (T.multiplicity (v 1) + T.multiplicity (v 2) +
-          T.multiplicity (v 3) ≤ 2 * T.multiplicity (v 0)) ∧
-      (T.multiplicity (v 0) ≤ 2 * T.multiplicity (v 1)) ∧
-      (T.multiplicity (v 0) ≤ 2 * T.multiplicity (v 2)) ∧
-      (T.multiplicity (v 0) ≤ 2 * T.multiplicity (v 3)) := sorry
-
 end IsForkedFourConfiguration
 
-/-- Four distinct `(-2)`-indices forming a three-leaf fork in a numerical type
-with more than four indices have the displayed common weight, intersection
-matrix, and multiplicity inequalities. -/
-public theorem forkedFourClassification (T : NumericalType) (hn : 4 < T.n)
-    (v : Fin 4 ↪ Fin T.n)
-    (hminusTwo : ∀ r,
-      IsMinusTwoIndex T.componentGenus T.weight T.intersection (v r))
-    (h₀₁ : T.intersection (v 0) (v 1) ≠ 0)
-    (h₀₂ : T.intersection (v 0) (v 2) ≠ 0)
-    (h₀₃ : T.intersection (v 0) (v 3) ≠ 0) :
-    IsForkedFourConfiguration T v := sorry
-
 namespace IsForkedFourConfiguration
-
-/-- In a weighted four-vertex fork configuration, the central multiplicity is
-at least the maximum of the three leaf multiplicities. -/
-public theorem leafMax_le_center {T : NumericalType} {v : Fin 4 ↪ Fin T.n}
-    (h : IsForkedFourConfiguration T v) :
-    max (T.multiplicity (v 1))
-      (max (T.multiplicity (v 2)) (T.multiplicity (v 3))) ≤
-      T.multiplicity (v 0) := sorry
 
 end IsForkedFourConfiguration
 

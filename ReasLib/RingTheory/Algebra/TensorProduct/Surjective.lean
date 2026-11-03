@@ -208,42 +208,4 @@ noncomputable def comapFiberOrderIso_of_surjective
         {PrimeSpectrum.comap f.toRingHom p} :=
   (preimageFiberOrderIso_of_surjective (T := T) f hf p).symm
 
-/-- The forward map of `comapFiberOrderIso_of_surjective` is contraction along the tensor
-base-change map. -/
-@[simp, stacks 00P4 "surjective tensor base-change raw-fiber support"]
-theorem comapFiberOrderIso_of_surjective_apply
-    (f : A →ₐ[R] B) (hf : Function.Surjective f) (p : PrimeSpectrum B)
-    (q : (PrimeSpectrum.comap
-      (Algebra.TensorProduct.includeRight : B →ₐ[R] T ⊗[R] B).toRingHom) ⁻¹' {p}) :
-    (comapFiberOrderIso_of_surjective (T := T) f hf p q).1 =
-      PrimeSpectrum.comap
-        (Algebra.TensorProduct.map (AlgHom.id R T) f).toRingHom q.1 := sorry
-
-/-- Under a surjective algebra map, corresponding fiber primes after left tensor base change have
-the same order height. -/
-@[stacks 00P4 "surjective tensor base-change fiber-prime support"]
-theorem fiberPrimeAt_orderHeight_eq_of_surjective
-    (f : A →ₐ[R] B) (hf : Function.Surjective f)
-    (q : PrimeSpectrum (T ⊗[R] B)) :
-    Order.height
-        (fiberPrimeAt A (T ⊗[R] A)
-          (PrimeSpectrum.comap
-            (Algebra.TensorProduct.map (AlgHom.id R T) f).toRingHom q)) =
-      Order.height (fiberPrimeAt B (T ⊗[R] B) q) := sorry
-
-/-- Under a surjective algebra map, flat left tensor base change preserves the prime height
-defect of the presentation at corresponding points. -/
-@[stacks 00P4 "surjective tensor base-change prime height-defect support"]
-theorem primeHeightDefect_baseChange_eq_of_surjective
-    [Module.Flat R T]
-    [IsNoetherianRing A] [IsNoetherianRing B]
-    [IsNoetherianRing (T ⊗[R] A)] [IsNoetherianRing (T ⊗[R] B)]
-    (f : A →ₐ[R] B) (hf : Function.Surjective f)
-    (q : PrimeSpectrum (T ⊗[R] B)) :
-    RingHom.primeHeightDefect
-        (Algebra.TensorProduct.map (AlgHom.id R T) f).toRingHom q =
-      RingHom.primeHeightDefect f.toRingHom
-        (PrimeSpectrum.comap
-          (Algebra.TensorProduct.includeRight : B →ₐ[R] T ⊗[R] B).toRingHom q) := sorry
-
 end Algebra.TensorProduct

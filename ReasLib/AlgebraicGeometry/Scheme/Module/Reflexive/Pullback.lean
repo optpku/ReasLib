@@ -29,12 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- Flat pullback between integral locally Noetherian schemes preserves reflexivity of coherent
-module sheaves. -/
-instance pullback_isReflexive_of_flat {X Y : Scheme.{u}}
-    [IsIntegral X] [IsIntegral Y]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    (f : X ⟶ Y) [Flat f] (G : Y.Modules) [G.IsCoherent] [IsReflexive G] :
-    IsReflexive ((Scheme.Modules.pullback f).obj G) := sorry
-
 end AlgebraicGeometry.Scheme.Modules

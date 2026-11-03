@@ -53,9 +53,6 @@ section
 
 variable (K : Type u) [Field K]
 
-/-- Fields are analytically unramified. -/
-instance IsAnalyticallyUnramified.instOfField : IsAnalyticallyUnramified K := sorry
-
 end
 
 namespace PrimeSpectrum

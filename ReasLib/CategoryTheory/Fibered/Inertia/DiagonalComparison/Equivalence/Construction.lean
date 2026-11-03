@@ -37,26 +37,9 @@ namespace BasedFunctor
 
 variable {X Y : BasedCategory C}
 
-/-- Explicit heterogeneous quasi-inverse data for the canonical relative-inertia comparison. -/
-@[stacks 034H "relative-inertia diagonal-comparison quasi-inverse"]
-noncomputable def RelativeInertia.diagonalComparison.quasiInverse (F : X ⥤ᵇ Y) :
-    BasedFunctor.QuasiInverse (RelativeInertia.diagonalComparison F) where
-  inverse := RelativeInertia.diagonalComparison.inverse F
-  unitIso := RelativeInertia.diagonalComparison.unitIso F
-  counitIso := RelativeInertia.diagonalComparison.counitIso F
-
-/-- The canonical relative-inertia diagonal comparison is an equivalence over the base. -/
-@[stacks 034H "diagonal comparison is an equivalence"]
-instance RelativeInertia.diagonalComparison.isEquivalence (F : X ⥤ᵇ Y) :
-    (RelativeInertia.diagonalComparison F).IsEquivalence := sorry
 /- Proof strategy: apply `BasedFunctor.QuasiInverse.isEquivalence` to
 `RelativeInertia.diagonalComparison.quasiInverse F`. -/
 
-/-- The explicit inverse to the relative-inertia comparison is itself an equivalence over the
-base. -/
-@[stacks 034H "diagonal-comparison inverse is an equivalence"]
-instance RelativeInertia.diagonalComparison.inverse.isEquivalence (F : X ⥤ᵇ Y) :
-    (RelativeInertia.diagonalComparison.inverse F).IsEquivalence := sorry
 /- Proof strategy: reverse `RelativeInertia.diagonalComparison.quasiInverse F` with
 `BasedFunctor.QuasiInverse.symm`, then use `BasedFunctor.QuasiInverse.isEquivalence`. -/
 

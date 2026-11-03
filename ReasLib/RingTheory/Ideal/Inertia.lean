@@ -235,21 +235,6 @@ theorem inertia_isStable {R : Type u} [CommRing R] {G : Type v} [Group G]
 -- Proof strategy: for `sigma : I.inertia G`, use `map_eq_self_of_mem_inertia I sigma` and the
 -- pointwise-action formula for ideals to prove the defining equality of `Ideal.IsStable`.
 
-/-- The canonical action of inertia on the quotient by its defining ideal. -/
-@[reducible, stacks 09EH "inertia action on the ideal quotient"]
-def inertiaQuotientAction {R : Type u} [CommRing R] {G : Type v} [Group G]
-    [MulSemiringAction G R] (I : Ideal R) :
-    MulSemiringAction (I.inertia G) (R ⧸ I) :=
-  Ideal.Quotient.action I (inertia_isStable I)
-
-/-- The inertia quotient action sends a representative to the class of its translate. -/
-@[simp, stacks 09EH "inertia quotient action on representatives"]
-theorem inertiaQuotientAction_mk {R : Type u} [CommRing R] {G : Type v} [Group G]
-    [MulSemiringAction G R] (I : Ideal R) (sigma : I.inertia G) (x : R) :
-    -- Local instance justification (defeq pin): evaluation uses this ideal's named quotient action.
-    letI := inertiaQuotientAction (G := G) I
-    sigma • Ideal.Quotient.mk I x = Ideal.Quotient.mk I ((sigma : G) • x) := rfl
-
 -- The explicit quotient action computes definitionally on representatives.
 
 /-- Wild inertia is contained in inertia. -/

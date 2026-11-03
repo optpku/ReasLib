@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- The target of a quasi-compact surjective morphism from a decent algebraic
-stack is decent. -/
-theorem IsDecent.of_quasiCompact_surjective {S : Scheme.{u}}
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    (f : X ⟶ Y) [QuasiCompact f] [Surjective f] [IsDecent X] : IsDecent Y :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

@@ -18,10 +18,4 @@ universe u
 
 /- Lemma 101.35.6: let `X`, `Y` be algebraic stacks étale over an algebraic stack
 `Z`. Any morphism `X ⟶ Y` over `Z` is étale. -/
-@[stacks 0CIR] #check
-  (AlgebraicGeometry.AlgebraicStack.Etale.of_two_commute :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-      (f : X ⟶ Y) (p : X ⟶ Z) (q : Y ⟶ Z) (α : p ≅ f ≫ q)
-      [Etale p] [Etale q],
-      Etale f)
+

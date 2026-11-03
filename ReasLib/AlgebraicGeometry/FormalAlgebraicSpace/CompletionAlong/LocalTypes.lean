@@ -28,34 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.FormalAlgebraicSpace.Recompletion
 
-/-- Completion of a locally countably indexed formal algebraic space is locally
-countably indexed when the open-complement inclusion in its reduction is
-quasi-compact. -/
-theorem isLocallyCountablyIndexed {S : Scheme.{u}} {X : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsLocallyCountablyIndexed X]
-    (R : ReductionData X) (T : Closeds (Points R.space))
-    [AlgebraicSpace.QuasiCompact (AlgebraicSpace.OpenSubspace.Construction.ι R.space T.compl)] :
-    IsLocallyCountablyIndexed (functor R T)
-      (formalSpace := Recompletion.isFormalAlgebraicSpace R T) :=
-  sorry
-
-/-- Completion of a locally adic* formal algebraic space is locally adic* when
-the open-complement inclusion in its reduction is quasi-compact. -/
-theorem isLocallyAdicStar {S : Scheme.{u}} {X : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsLocallyAdicStar X]
-    (R : ReductionData X) (T : Closeds (Points R.space))
-    [AlgebraicSpace.QuasiCompact (AlgebraicSpace.OpenSubspace.Construction.ι R.space T.compl)] :
-    IsLocallyAdicStar (functor R T)
-      (formalSpace := Recompletion.isFormalAlgebraicSpace R T) :=
-  sorry
-
-/-- Completion of a locally Noetherian formal algebraic space along any closed
-subset of its reduction is locally Noetherian. -/
-theorem isLocallyNoetherian {S : Scheme.{u}} {X : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsLocallyNoetherian X]
-    (R : ReductionData X) (T : Closeds (Points R.space)) :
-    IsLocallyNoetherian (functor R T)
-      (formalSpace := Recompletion.isFormalAlgebraicSpace R T) :=
-  sorry
-
 end AlgebraicGeometry.FormalAlgebraicSpace.Recompletion

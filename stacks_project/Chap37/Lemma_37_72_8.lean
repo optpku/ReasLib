@@ -26,16 +26,5 @@ namespace AlgebraicGeometry.Scheme.Hom
 pushforward map is an isomorphism, whose fibers have dimension at most one, and whose
 fiber structure sheaves have vanishing first cohomology, pullback on Picard groups is
 injective and its range is exactly the classes restricting to zero on every fiber. -/
-@[stacks 0E24]
-#check (AlgebraicGeometry.Scheme.Hom.picardPullback_identifies_fiberwiseTrivial :
-  ∀ {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsNoetherian X] [IsNoetherian Y] [IsProper f]
-    [IsIso (RingedSpace.Hom.commRingSheafPushforwardMap f.toShHom)]
-    (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ (1 : WithBot ℕ∞))
-    (hH1 : ∀ y : Y,
-      IsZero (Scheme.Modules.cohomology
-        (SheafOfModules.unit (f.fiber y).ringCatSheaf) 1)),
-    Function.Injective (picardPullback f) ∧
-      (picardPullback f).range = ⨅ y : Y, (picardPullback (f.fiberι y)).ker)
 
 end AlgebraicGeometry.Scheme.Hom

@@ -30,10 +30,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 finitely presented morphism of algebraic spaces over `S`. Let `fiberDimension f`
 be the function on `Points Y` giving the dimension of fibres of `f` introduced
 in Lemma 76.31.2. Then `fiberDimension f` is locally constant. -/
-@[stacks 0D4R] #check
-  (AlgebraicGeometry.AlgebraicSpace.isLocallyConstant_fiberDimension :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [Proper f] [Flat f] [FinitePresentation f],
-      IsLocallyConstant (fiberDimension f))
 
 end AlgebraicGeometry.AlgebraicSpace

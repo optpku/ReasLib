@@ -25,11 +25,4 @@ namespace Opens
 
 variable {X : TopCat.{u}}
 
-/-- Example 7.33.5 (00YE): the canonical point of the opens site has empty fiber over an open
-which does not contain the chosen point. -/
-@[stacks 00YE]
-theorem pointFiber_isEmpty_of_not_mem
-    (x : X) (U : TopologicalSpace.Opens X) (hx : x ∉ U) :
-    IsEmpty ((pointGrothendieckTopology x).fiber.obj U) := sorry
-
 end Opens

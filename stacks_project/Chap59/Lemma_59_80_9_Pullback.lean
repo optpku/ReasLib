@@ -19,12 +19,5 @@ universe u
 namespace AlgebraicGeometry.Scheme.Hom
 
 /- The constant-coefficient étale cohomology pullback has the expected scheme-theoretic type. -/
-#check
-  (AlgebraicGeometry.Scheme.Hom.etaleHq_constant_pullback :
-    ∀ {Z Z' : Scheme.{u}} (p : Z' ⟶ Z) (M : AddCommGrpCat.{u}) (q : ℕ),
-      (Sheaf.functorH Z.smallEtaleTopology q).obj
-          ((constantSheaf Z.smallEtaleTopology AddCommGrpCat.{u}).obj M) ⟶
-        (Sheaf.functorH Z'.smallEtaleTopology q).obj
-          ((constantSheaf Z'.smallEtaleTopology AddCommGrpCat.{u}).obj M))
 
 end AlgebraicGeometry.Scheme.Hom

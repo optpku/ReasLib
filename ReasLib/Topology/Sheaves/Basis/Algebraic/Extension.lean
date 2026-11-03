@@ -31,13 +31,4 @@ variable [HasLimitsOfSize.{u, u} C] [PreservesLimitsOfSize.{u, u} F]
 
 namespace AlgebraicBasisSheaf
 
-/-- A sheaf with values in a type of algebraic structure on a topological basis
-extends to a sheaf on the whole space, uniquely up to a unique isomorphism compatible with its
-values and restriction maps on basis opens. -/
-theorem existsExtensionUniqueUpToUniqueIso (ℱ : AlgebraicBasisSheaf F B)
-    (hB : Opens.IsBasis B) :
-    ∃ E : BasisPresheaf.Extension ℱ.obj,
-      ∀ G : BasisPresheaf.Extension ℱ.obj,
-        ∃! e : E.sheaf ≅ G.sheaf, BasisPresheaf.Extension.IsCompatibleIso E G e := sorry
-
 end AlgebraicBasisSheaf

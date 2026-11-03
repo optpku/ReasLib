@@ -60,9 +60,3 @@ def yxInvInclusion (k : Type u) [CommRing k] :
 
 end YxInv
 
-/-- The image of the inclusion is `D(x) ∪ V(x, y)` on prime spectra. -/
-theorem yxInvInclusion_comap_range (k : Type u) [Field k] [IsAlgClosed k] :
-    Set.range (comap (YxInv.yxInvInclusion k).toRingHom) =
-      (basicOpen (X 0 : MvPolynomial (Fin 2) k) :
-          Set (PrimeSpectrum (MvPolynomial (Fin 2) k))) ∪
-        PrimeSpectrum.zeroLocus ({X 0, X 1} : Set (MvPolynomial (Fin 2) k)) := sorry

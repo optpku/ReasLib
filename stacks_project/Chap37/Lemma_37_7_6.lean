@@ -34,15 +34,8 @@ unramified. -/
 
 /- Lemma 37.7.6 (2): the cartesian base change of a universal first-order thickening is
 universal to first order. -/
-@[stacks 04F8] #check
-  (AlgebraicGeometry.Thickening.IsUniversalFirstOrder.of_isPullback
-    g T U k leftSq rightSq : IsUniversalFirstOrder T)
 
 /- Lemma 37.7.6 (3): for the cartesian base change of a universal first-order thickening
 along a formally unramified closed part, the canonical conormal comparison is an epimorphism. -/
-@[stacks 04F8] #check
-  (AlgebraicGeometry.Thickening.IsUniversalFirstOrder.conormalMap_epi
-    g T U k leftSq rightSq :
-      Epi (Scheme.Hom.Conormal.map leftSq.toCommSq))
 
 end AlgebraicGeometry.Thickening.IsUniversalFirstOrder

@@ -24,7 +24,3 @@ abbrev under (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] :
 
 end Algebra.CotangentComplex
 
-#check (Algebra.CotangentComplex.transitivityTriangle :
-  ∀ (A B C : Type u) [CommRing A] [CommRing B] [CommRing C]
-    [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C],
-    Triangle (DerivedCategory (ModuleCat.{u} C)))

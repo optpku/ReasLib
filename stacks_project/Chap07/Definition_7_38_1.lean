@@ -17,8 +17,5 @@ namespace CategoryTheory.GrothendieckTopology
 stalk functors jointly reflect isomorphisms; a site has enough points precisely when it admits a
 small conservative indexed family.  These are the reusable `PointFamily` and
 `HasEnoughPoints` interfaces. -/
-@[stacks 00YK] #check @PointFamily.isConservative_iff
-
-@[stacks 00YK] #check @HasEnoughPoints.iff_exists_indexedConservativeFamily
 
 end CategoryTheory.GrothendieckTopology

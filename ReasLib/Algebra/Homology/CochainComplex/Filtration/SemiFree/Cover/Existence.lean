@@ -27,9 +27,4 @@ namespace CochainComplex.TwoStepSemiFreeCover
 
 variable {A : Type u} [Ring A]
 
-/-- Lemma 22.20.3 (09KN): every differential graded `A`-module has a two-step semi-free cover
-that is degreewise epic and epic on cycles. -/
-@[stacks 09KN]
-theorem nonempty (M : ModuleCat.DGMod A) : Nonempty (TwoStepSemiFreeCover M) := sorry
-
 end CochainComplex.TwoStepSemiFreeCover

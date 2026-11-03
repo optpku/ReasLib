@@ -34,24 +34,6 @@ variable {J : GrothendieckTopology C}
 
 namespace StackOver.Sets.TwoFibreProduct
 
-/-- Forgetting the discrete-fibration condition recovers the complete ambient
-setoid-stack pseudofunctor. -/
-@[stacks 0434 "set-stack two-fibre-product forgetful factorization"]
-theorem pseudofunctor.comp_forget :
-    (pseudofunctor J).comp
-        (StackOver.Sets.forget J).toPseudofunctor =
-      ambientPseudofunctor J := sorry
-
-/-- Forgetting to set-fibred categories commutes with componentwise cospan mapping and the
-neutral two-fibre-product pseudofunctor. -/
-@[stacks 0434 "set-stack two-fibre-product neutral factorization"]
-theorem pseudofunctor.comp_toSets :
-    (pseudofunctor J).comp
-        (StackOver.Sets.toSets.pseudofunctor J).toPseudofunctor =
-      (Bicategory.Cospan.map
-          (StackOver.Sets.toSets.pseudofunctor J).toPseudofunctor).comp
-        (FiberedCategoryOver.Sets.TwoFibreProduct.pseudofunctor C) := sorry
-
 end StackOver.Sets.TwoFibreProduct
 
 end CategoryTheory

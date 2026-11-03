@@ -47,11 +47,6 @@ abbrev modelHom (m : Map f R S) : R.model ⟶ S.model :=
 abbrev hom (m : Map f R S) : R.complex ⟶ S.complex :=
   LocalizerMorphism.LeftResolution.Map.hom m
 
-/-- A map of fixed-upper-bound left resolutions commutes with the comparison maps. -/
-@[reassoc]
-theorem comparison_naturality (m : Map f R S) :
-    m.hom ≫ S.comparison = R.comparison ≫ f := sorry
-
 /-- Construct a fixed-upper-bound resolution map from a model morphism and its comparison
 square. -/
 def mk (modelHom : R.model ⟶ S.model)
@@ -60,24 +55,6 @@ def mk (modelHom : R.model ⟶ S.model)
     Map f R S where
   modelHom := modelHom
   comparison_naturality := naturality
-
-/-- The named constructor retains the supplied fixed-upper-bound model morphism. -/
-@[simp]
-theorem mk_modelHom (modelHom : R.model ⟶ S.model)
-    (naturality : (StrictlyLE.TermsIn.ι P a).map modelHom ≫ S.comparison =
-      R.comparison ≫ f) :
-    (mk modelHom naturality).modelHom = modelHom := sorry
-
-/-- The cochain map of the named constructor is induced by the fixed-bound inclusion. -/
-@[simp]
-theorem mk_hom (modelHom : R.model ⟶ S.model)
-    (naturality : (StrictlyLE.TermsIn.ι P a).map modelHom ≫ S.comparison =
-      R.comparison ≫ f) :
-    (mk modelHom naturality).hom = (StrictlyLE.TermsIn.ι P a).map modelHom := sorry
-
-/-- Maps of fixed-upper-bound left resolutions are determined by their model morphisms. -/
-@[ext]
-theorem ext {m n : Map f R S} (h : m.modelHom = n.modelHom) : m = n := sorry
 
 /-- The identity map of a fixed-upper-bound left resolution. -/
 abbrev id (R : QuasiIsoFrom P a K) : Map (𝟙 K) R R :=
@@ -106,5 +83,4 @@ abbrev homEquiv {R S : QuasiIsoFrom P a K} : (R ⟶ S) ≃ Map (𝟙 K) R S :=
 end Map
 
 end CochainComplex.StrictlyLE.TermsIn.QuasiIsoFrom
-
 

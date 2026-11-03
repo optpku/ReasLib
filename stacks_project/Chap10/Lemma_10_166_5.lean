@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.166.5 [stacks 07QG]: canonical recall of directed-subfield descent for
 geometric regularity. -/
-@[stacks 07QG]
-#check @Algebra.IsGeometricallyRegular.of_directed_iSup_subfields
+

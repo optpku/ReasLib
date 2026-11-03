@@ -21,8 +21,4 @@ universe u
 /- Lemma 108.8.4: for a flat, proper, finitely presented morphism with universally
 isomorphic canonical structure-sheaf map, Picard inertia is the multiplicative-group
 product with the Picard stack. -/
-@[stacks 0DNH] #check (AlgebraicGeometry.AlgebraicSpace.inertia_mulGroupProduct :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    [Flat f] [Proper f] [FinitePresentation f] [Hom.IsIsoBaseChangeStructurePushforward f],
-    StackOver.Groupoids.Hom.IsEquivalence (Picard.inertiaMulGroupHom f :
-      StackOver.Groupoids.inertia (picardStack f) ⟶ Picard.mulGroupProduct f))
+

@@ -46,22 +46,4 @@ variable [hTowerRSh : IsScalarTower R (Localization.AtPrime p) Sh]
 variable [hTowerRpSqSh :
   IsScalarTower (Localization.AtPrime p) (Localization.AtPrime q) Sh]
 
-include hLiesOver hRh hSh hAtPrimeAlgebra hTowerRRh hTowerRSh hTowerRpSqSh in
-/-- Lemma 10.155.8 (Tag 08HU): the target henselization `Sh` is a
-henselization of the localization of `Rh ⊗[R] S` at the prime selected by the
-explicit local comparison and the canonical map
-`S → Localization.AtPrime q → Sh`.  The algebra
-structure in the conclusion is the named `localizedAlgebra`, so no global
-instance is selected. -/
-@[stacks 08HU]
-theorem isHenselizationOf
-    (comparison : AlgHom.Local
-      (R := Localization.AtPrime p) (A := Rh) (B := Sh)) :
-    @IsHenselizationOf
-      (Localization.AtPrime
-        (Localization.AtPrime.LocalTarget.tensorPrime (p := p) (q := q) comparison).asIdeal)
-      _ _ Sh _
-        (Localization.AtPrime.LocalTarget.localizedAlgebra
-          (p := p) (q := q) comparison) := sorry
-
 end IsHenselizationOf.BaseChange.AtPrime.Tensor

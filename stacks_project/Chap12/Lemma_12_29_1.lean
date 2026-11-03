@@ -33,9 +33,6 @@ variable (adj : R ⊣ L)
 
 /- Lemma 12.29.1 (1) [015Z]: an additive left adjoint preserves monomorphisms exactly when it is
 exact. -/
-@[stacks 015Z "(1)"]
-#check (Adjunction.LeftAdjoint.preservesMonomorphisms_iff_exact adj :
-  R.PreservesMonomorphisms ↔ exactFunctor B A R)
 
 variable {A₀ : Type u₁} [Category.{v₁} A₀]
 variable {B₀ : Type u₂} [Category.{v₂} B₀]
@@ -43,9 +40,6 @@ variable {L₀ : A₀ ⥤ B₀} {R₀ : B₀ ⥤ A₀}
 variable (adj₀ : R₀ ⊣ L₀) (h_exact : exactFunctor B₀ A₀ R₀)
 
 /- Lemma 12.29.1 (2) [015Z]: an exact left adjoint sends injectives through its right adjoint. -/
-@[stacks 015Z "(2)"]
-#check (Adjunction.RightAdjoint.preservesInjectiveObjects_of_leftExact adj₀ h_exact :
-  L₀.PreservesInjectiveObjects)
 
 variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D] [EnoughInjectives D]

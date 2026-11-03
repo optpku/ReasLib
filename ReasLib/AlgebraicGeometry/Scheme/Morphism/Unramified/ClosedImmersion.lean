@@ -30,21 +30,4 @@ theorem IsClosedImmersion.unramified [hi : IsClosedImmersion i] : Unramified i :
     { toFormallyUnramified := inferInstance
       toLocallyOfFiniteType := inferInstance }
 
-/-- A closed immersion of schemes is G-unramified exactly when its kernel ideal sheaf is of finite
-type. -/
-theorem IsClosedImmersion.gUnramified_iff_idealSheaf_isFiniteType
-    [hi : IsClosedImmersion i] :
-    GUnramified i ↔
-      SheafOfModules.IsFiniteType (RingedSpace.Hom.idealSheaf i.toShHom) := by
-  constructor
-  · intro h
-    exact
-      (closedImmersion_locallyOfFinitePresentation_iff_idealSheaf_isFiniteType hi).mp
-        h.toLocallyOfFinitePresentation
-  · intro h
-    exact
-      { toFormallyUnramified := inferInstance
-        toLocallyOfFinitePresentation :=
-          (closedImmersion_locallyOfFinitePresentation_iff_idealSheaf_isFiniteType hi).mpr h }
-
 end AlgebraicGeometry

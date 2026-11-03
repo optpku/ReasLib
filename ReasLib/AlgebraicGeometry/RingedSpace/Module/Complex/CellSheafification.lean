@@ -44,28 +44,11 @@ def modelTerm (n : ℤ) : X.Modules :=
 def modelDifferential (n : ℤ) : modelTerm K n ⟶ modelTerm K (n + 1) :=
   (PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).map ((presheafModel K).d n (n + 1))
 
-theorem modelDifferential_sq (n : ℤ) :
-    modelDifferential K n ≫ modelDifferential K (n + 1) = 0 := by
-  sorry
-
-/-- The actual global sheaf complex underlying the replacement. -/
-def model : CochainComplex X.Modules ℤ :=
-  CochainComplex.of (modelTerm K) (modelDifferential K) (modelDifferential_sq K)
-
 /-- Each augmentation component is the canonical adjoint of the original
 presheaf comparison, with no existence-based selection. -/
 def augmentationTerm (n : ℤ) : modelTerm K n ⟶ K.X n :=
   ((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).homEquiv
     ((presheafModel K).X n) (K.X n)).symm ((presheafAugmentation K).f n)
-
-def augmentation : model K ⟶ K where
-  f := augmentationTerm K
-  comm' := by sorry
-
-/-- Exact sheafification carries the actual presheaf cell-resolution
-augmentation to a quasi-isomorphism of sheaf complexes. -/
-theorem augmentation_quasiIso : QuasiIso (augmentation K) := by
-  sorry
 
 /-- The adjunction recovers exactly the specified original presheaf map. -/
 theorem augmentationTerm_adjoint (n : ℤ) :
@@ -73,15 +56,5 @@ theorem augmentationTerm_adjoint (n : ℤ) :
       ((presheafModel K).X n) (K.X n) (augmentationTerm K n) =
       (presheafAugmentation K).f n :=
   Equiv.apply_symm_apply _ _
-
-/-- The image of the actual augmentation is the comparison isomorphism in
-the standard derived category; its forward map is fixed, not selected. -/
-def comparison : (DerivedCategory.Q (C := X.Modules)).obj (model K) ≅
-    (DerivedCategory.Q (C := X.Modules)).obj K := by
-  letI : QuasiIso (augmentation K) := augmentation_quasiIso K
-  exact asIso ((DerivedCategory.Q (C := X.Modules)).map (augmentation K))
-
-theorem comparison_hom : (comparison K).hom =
-    (DerivedCategory.Q (C := X.Modules)).map (augmentation K) := rfl
 
 end AlgebraicGeometry.RingedSpace.CellReplacement

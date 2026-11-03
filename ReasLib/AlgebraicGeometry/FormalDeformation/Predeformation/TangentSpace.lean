@@ -27,14 +27,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace CategoryTheory.Functor.IsPredeformationFunctor
 
-/-- The tangent space of a predeformation functor is its value at the dual-number
-object `k[ε]` of `ArtinianLocalAlgCat Λ k`. -/
-def tangentSpace (F : ArtinianLocalAlgCat Λ k ⥤ Type v) [IsPredeformationFunctor F] : Type v :=
-  F.obj (ArtinianLocalAlgCat.dualNumber Λ k)
-
-/-- The tangent space of a predeformation functor is `F` evaluated at
-`ArtinianLocalAlgCat.dualNumber Λ k`. -/
-theorem tangentSpace_def (F : ArtinianLocalAlgCat Λ k ⥤ Type v) [IsPredeformationFunctor F] :
-    tangentSpace F = F.obj (ArtinianLocalAlgCat.dualNumber Λ k) := sorry
-
 end CategoryTheory.Functor.IsPredeformationFunctor

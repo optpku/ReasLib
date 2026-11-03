@@ -27,10 +27,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 /- Lemma 90.3.3: a surjective morphism `f : B ⟶ A` in `ArtinianLocalAlgCat Λ k`
 can be factored as a composition of small extensions. -/
-@[stacks 06GE] #check (ArtinianLocalAlgCat.exists_smallExtension_composition :
-  ∀ {B A : ArtinianLocalAlgCat Λ k} (f : B ⟶ A),
-    Function.Surjective f.toRingHom →
-      ∃ (n : ℕ) (F : ComposableArrows (ArtinianLocalAlgCat Λ k) n)
-        (e : Arrow.mk F.hom ≅ Arrow.mk f),
-        ∀ i : Fin n,
-          ArtinianLocalAlgCat.IsSmallExtension (F.map (homOfLE i.castSucc_le_succ)))
+

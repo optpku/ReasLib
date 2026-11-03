@@ -36,10 +36,5 @@ induced morphism `Spec(κ(x)) ⟶ Y` is a monomorphism.
 
 The induced field homomorphism is the source-spectrum map of a factorization of
 `(residuePoint x).map f` through `residuePoint (Points.map f x)`. -/
-@[stacks 0EMX] #check (AlgebraicGeometry.AlgebraicSpace.identifiesResidueFields_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsDecent X] [IsDecent Y] (f : X ⟶ Y) (x : Points X)
-    (φ : Factorization ((residuePoint x).map f) (residuePoint (Points.map f x))),
-    IsIso φ.schemeHom ↔ Mono (X.fromSpecResidueField x ≫ f))
 
 end AlgebraicGeometry.AlgebraicSpace

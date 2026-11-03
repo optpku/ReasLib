@@ -23,10 +23,4 @@ noncomputable section
 universe u v w z
 
 /- The canonical completion-map API is defined in the ReasLib owner above. -/
-#check (RingedSite.Hom.ModuleDerived.IsDerivedCompletion :
-  ∀ {C : Type u} [Category.{v} C] {J : GrothendieckTopology C},
-    [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] →
-    ∀ {O : Sheaf J CommRingCat.{w}} [UnivLE.{max u v, z}],
-      Subobject (unitModule J O) →
-        ∀ {K Khat : ModuleDerived.{z} (RingedSite.ofCommRingSheaf J O)},
-          (K ⟶ Khat) → Prop)
+

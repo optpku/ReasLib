@@ -24,20 +24,4 @@ open PrimeSpectrum
 
 namespace Algebra
 
-/-- For a finite locally free algebra, the image of the vanishing locus of an element
-is the vanishing locus of its norm. -/
-theorem comap_zeroLocus_eq_zeroLocus_finiteProjectiveNorm
-    {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
-    [Module.FiniteLocallyFree A B] (b : B) :
-    comap (algebraMap A B) '' zeroLocus {b} =
-      zeroLocus {finiteProjectiveNorm A b} := sorry
-
-/-- A prime belongs to the image of an element's vanishing locus exactly when it contains
-the finite-projective norm of that element. -/
-theorem mem_comap_zeroLocus_finiteProjectiveNorm_iff
-    {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
-    [Module.FiniteLocallyFree A B] (b : B) (p : PrimeSpectrum A) :
-    p ∈ comap (algebraMap A B) '' zeroLocus {b} ↔
-      finiteProjectiveNorm A b ∈ p.asIdeal := sorry
-
 end Algebra

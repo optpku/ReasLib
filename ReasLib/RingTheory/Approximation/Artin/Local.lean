@@ -30,33 +30,4 @@ universe u w x
 
 namespace HenselianLocalRing.ArtinApproximation
 
-/-- Theorem 16.13.1: over a Noetherian henselian local ring with regular
-completion map, a formal solution can be approximated by an exact solution
-modulo every power of the maximal ideal. -/
-@[stacks 07QY]
-theorem nonempty
-    {R : Type u} [CommRing R] [HenselianLocalRing R] [IsNoetherianRing R]
-    [hreg : (algebraMap R
-      (AdicCompletion (maximalIdeal R) R)).Regular]
-    {sigma : Type w} {iota : Type x} [Finite sigma] [Finite iota]
-    (f : iota → MvPolynomial sigma R)
-    (aHat : sigma → AdicCompletion (maximalIdeal R) R)
-    (hroots : IsSolution f aHat) (N : ℕ) :
-    Nonempty (SolutionApproximation f aHat
-      (Algebra.ofId R (AdicCompletion (maximalIdeal R) R))
-      (AdicCompletion.extendedIdealPow (maximalIdeal R) N)) := sorry
-
-/-- Theorem 16.13.1, G-ring branch: the G-ring hypothesis supplies the
-regular completion map for local Artin approximation. -/
-@[stacks 07QY "G-ring local branch"]
-theorem nonempty_of_isGRing
-    {R : Type u} [CommRing R] [HenselianLocalRing R] [IsGRing R]
-    {sigma : Type w} {iota : Type x} [Finite sigma] [Finite iota]
-    (f : iota → MvPolynomial sigma R)
-    (aHat : sigma → AdicCompletion (maximalIdeal R) R)
-    (hroots : IsSolution f aHat) (N : ℕ) :
-    Nonempty (SolutionApproximation f aHat
-      (Algebra.ofId R (AdicCompletion (maximalIdeal R) R))
-      (AdicCompletion.extendedIdealPow (maximalIdeal R) N)) := sorry
-
 end HenselianLocalRing.ArtinApproximation

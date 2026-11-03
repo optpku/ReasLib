@@ -24,9 +24,4 @@ namespace Submodule
 variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- Viewing `J • N` as a submodule of `N` agrees with the intrinsic ideal
-multiple `J • ⊤` in `N`. -/
-theorem submoduleOf_ideal_smul (J : Ideal R) (N : Submodule R M) :
-    (J • N).submoduleOf N = J • (⊤ : Submodule R N) := sorry
-
 end Submodule

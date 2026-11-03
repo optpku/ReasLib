@@ -22,13 +22,9 @@ with a prescribed homology cutoff.
 -/
 
 /- Lemma 15.65.5: the three equivalent pseudo-coherence conditions. -/
-@[stacks 064U "Lemma 15.65.5: pseudo-coherent complex criterion"]
-#check @CategoryTheory.CochainComplex.IsPseudoCoherent.tfae
 
 #check @CategoryTheory.CochainComplex.IsPseudoCoherent
 
 /- Lemma 15.65.5: bounded-above finite-free refinement under a homology cutoff. -/
-@[stacks 064U "Lemma 15.65.5: bounded-above finite-free model"]
-#check @CategoryTheory.CochainComplex.IsPseudoCoherent.exists_boundedAbove_finiteFree
 
 end

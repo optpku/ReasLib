@@ -24,10 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidsOver
 
-/-- The inclusion of Type-`u` sheaves on the associated étale site of a category
-fibred in groupoids over a scheme into presheaves admits a left adjoint. -/
-instance etaleTopology_hasWeakSheafify_type {S : Scheme.{u}} (X : GroupoidsOver S) :
-    HasWeakSheafify X.etaleTopology (Type u) :=
-  sorry
-
 end AlgebraicGeometry.GroupoidsOver

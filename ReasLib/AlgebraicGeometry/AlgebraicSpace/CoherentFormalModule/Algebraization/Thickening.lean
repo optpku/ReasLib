@@ -30,27 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-/-- Over a complete Noetherian affine base, a proper-support coherent formal
-module is algebraizable if proper-support completion is an equivalence on every
-positive-power `K`-thickening and it admits an approximation by a proper-support
-coherent module whose stagewise kernels and cokernels are uniformly annihilated
-by one positive power of `K`. -/
-theorem mem_essImage_of_thickening_equivalences_and_torsion_approximation
-    {A : Type u} [CommRing A] [IsNoetherianRing A]
-    (I : Ideal A) [IsAdicComplete I A]
-    {X : AlgebraicSpace (Spec (CommRingCat.of A))}
-    [FiniteType (SchemeRealization.toBase X)] [Separated (SchemeRealization.toBase X)]
-    (K : IdealSubobject X) [IsQuasiCoherent K]
-    (hThickeningEquiv : ∀ e : ℕ+,
-      (idealPowerCompletionFunctor (SchemeRealization.toBase X)
-        (pullbackIdeal I (SchemeRealization.toBase X)) K e).IsEquivalence)
-    (E : CoherentFormalProperSupportOver (SchemeRealization.toBase X)
-      (pullbackIdeal I (SchemeRealization.toBase X)))
-    (H : CoherentProperSupportOver (SchemeRealization.toBase X))
-    (alpha : E ⟶ (coherentProperSupportCompletionFunctor (SchemeRealization.toBase X)
-      (pullbackIdeal I (SchemeRealization.toBase X))).obj H)
-    (halpha : CoherentFormalMap.StagesHaveUniformKernelCokernelAnnihilation K alpha.hom) :
-    (coherentProperSupportCompletionFunctor (SchemeRealization.toBase X)
-      (pullbackIdeal I (SchemeRealization.toBase X))).essImage E := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

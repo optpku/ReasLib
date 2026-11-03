@@ -88,18 +88,6 @@ noncomputable def toRing (M : ModuleCat.{max u v} R) :
   Sigma.desc fun j ↦
     (ModuleCat.uliftFunctor.{v, u, u} R).map (ModuleCat.ofHom j.1.subtype) ≫ ringι R M j
 
-/-- The `j`th ideal coprojection followed by `toModule` is the map indexed by `j`. -/
-@[reassoc (attr := simp)]
-theorem idealι_toModule (M : ModuleCat.{max u v} R) (j : Index R M) :
-    idealι R M j ≫ toModule R M = j.2 := sorry
-
-/-- The `j`th component of `toRing` is the ideal inclusion into the `j`th copy of `R`. -/
-@[reassoc (attr := simp)]
-theorem idealι_toRing (M : ModuleCat.{max u v} R) (j : Index R M) :
-    idealι R M j ≫ toRing R M =
-      (ModuleCat.uliftFunctor.{v, u, u} R).map (ModuleCat.ofHom j.1.subtype) ≫
-        ringι R M j := sorry
-
 /-- The object obtained by pushing out the two maps in the Baer span. -/
 @[stacks 05NV "Baer step"]
 noncomputable def step (M : ModuleCat.{max u v} R) : ModuleCat.{max u v} R :=
@@ -114,10 +102,5 @@ noncomputable abbrev inclusion (M : ModuleCat.{max u v} R) : M ⟶ step R M :=
 noncomputable abbrev fromRing (M : ModuleCat.{max u v} R) :
     ringCoproduct R M ⟶ step R M :=
   pushout.inl (toRing R M) (toModule R M)
-
-/-- The defining square of the one-step Baer construction commutes. -/
-@[stacks 05NV "defining pushout square"]
-theorem square (M : ModuleCat.{max u v} R) :
-    CommSq (toRing R M) (toModule R M) (fromRing R M) (inclusion R M) := sorry
 
 end ModuleCat.Baer

@@ -31,12 +31,5 @@ namespace AlgebraicGeometry.AlgebraicStack
 `ι : V ⟶ X` is an open immersion of algebraic stacks, then for any
 `x : Points V` there is a finite type point `x0 : Points V` such that
 `dimensionAt (Points.map ι x0) = dimensionAt x`. -/
-@[stacks 0DS1]
-#check (AlgebraicGeometry.AlgebraicStack.exists_isFiniteTypePoint_dimensionAt_eq :
-  ∀ {S : Scheme.{u}} {X V : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack V] [IsLocallyNoetherian X] [IsLocallyNoetherian V]
-    (ι : V ⟶ X) [Groupoids.Hom.OpenImmersion ι] (x : Points V),
-    ∃ x0 : Points V, IsFiniteTypePoint x0 ∧
-      dimensionAt (Points.map ι x0) = dimensionAt x)
 
 end AlgebraicGeometry.AlgebraicStack

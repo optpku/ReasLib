@@ -32,14 +32,4 @@ variable [CommRing R] [CommRing S] [CommRing S']
 variable [Algebra R S] [Algebra R S']
 variable [Algebra.FinitePresentation R S] [Algebra.FinitePresentation R S']
 
-/-- Tag `00QS`: an `R`-algebra equivalence between the localizations of two
-finitely presented `R`-algebras at prime ideals extends to an equivalence of
-principal-open localizations after shrinking away from the two primes. -/
-@[stacks 00QS "spreading prime-local algebra equivalences"]
-theorem exists_awayAlgEquiv
-    (q : Ideal S) [q.IsPrime] (q' : Ideal S') [q'.IsPrime]
-    (h : Localization.AtPrime q ≃ₐ[R] Localization.AtPrime q') :
-    ∃ (g : S) (hg : g ∉ q), ∃ (g' : S') (hg' : g' ∉ q'),
-      Nonempty (Localization.Away g ≃ₐ[R] Localization.Away g') := sorry
-
 end Algebra.FinitePresentation.AtPrime

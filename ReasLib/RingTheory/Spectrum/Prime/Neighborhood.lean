@@ -30,15 +30,4 @@ open scoped PrimeSpectrum
 
 namespace PrimeSpectrum
 
-/-- A subset of a Noetherian prime spectrum that is stable under generalization is open exactly
-when its trace on the closure of each of its points contains a nonempty ambient-open trace. -/
-@[stacks 07P8 "Noetherian prime-spectrum openness criterion"]
-theorem isOpen_iff_forall_mem_zeroLocus_contains_nonempty_open
-    {R : Type u} [CommRing R] [IsNoetherianRing R]
-    (E : Set (PrimeSpectrum R)) (hE : StableUnderGeneralization E) :
-    IsOpen E ↔
-      ∀ p ∈ E,
-        ∃ U : Set (PrimeSpectrum R), IsOpen U ∧ (U ∩ zeroLocus p.asIdeal).Nonempty ∧
-          U ∩ zeroLocus p.asIdeal ⊆ E := sorry
-
 end PrimeSpectrum

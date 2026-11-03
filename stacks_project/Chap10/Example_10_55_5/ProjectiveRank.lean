@@ -35,23 +35,7 @@ noncomputable abbrev equalEndpointProjectiveRank
     (M : ModuleCat.FiniteProjective (Polynomial.equalEndpoint k)) : ℤ :=
   (Module.finrank (Polynomial.equalEndpoint k) M.obj : ℤ)
 
-/-- The generic-rank homomorphism on projective K0 of the equal-endpoint ring. -/
-@[stacks 00JG "generic rank on the equal-endpoint projective K0"]
-noncomputable abbrev equalEndpointProjectiveRankMap :
-    ModuleCat.K0.projective (Polynomial.equalEndpoint k) →+ ℤ :=
-  ModuleCat.K0.Projective.genericRank (Polynomial.equalEndpoint k)
-
-/-- Projective generic rank evaluates on a generator by its ordinary finite rank. -/
-@[stacks 00JG "generic rank on equal-endpoint projective generators"]
-theorem equalEndpointProjectiveRankMap_apply_of
-    (M : ModuleCat.FiniteProjective (Polynomial.equalEndpoint k)) :
-    equalEndpointProjectiveRankMap k
-        (ModuleCat.K0.projectiveOf (Polynomial.equalEndpoint k) M) =
-    equalEndpointProjectiveRank k M :=
-  ModuleCat.K0.Projective.genericRank_of (Polynomial.equalEndpoint k) M
-
 end
 
 #check @equalEndpointProjectiveRank
-#check @equalEndpointProjectiveRankMap
-#check @equalEndpointProjectiveRankMap_apply_of
+

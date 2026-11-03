@@ -50,14 +50,6 @@ namespace DirectedRefinement
 variable {C : Type u} [Category.{v} C]
 variable {ι : Type w} [Preorder ι] {S : ιᵒᵖ ⥤ C}
 
-/-- Directed refinements are determined by their target system, embedding, and restriction
-isomorphism; the source nonemptiness, directedness, and smallness fields are proof-valued. -/
-@[ext]
-theorem ext {R Q : DirectedRefinement.{u, v, w, r, q} S}
-    (h_target : R.target = Q.target) (h_embedding : HEq R.embedding Q.embedding)
-    (h_restrictionIso : HEq R.restrictionIso Q.restrictionIso) :
-    R = Q := sorry
-
 end DirectedRefinement
 
 namespace DirectedInverseSystem
@@ -78,13 +70,6 @@ structure RefinementHom
   restrictionIso : X.diagram ≅ (embedding.toOrderHom.toFunctor).op ⋙ Y.diagram
 
 namespace RefinementHom
-
-/-- Fixed-endpoint refinement morphisms are determined by their order embedding and dependent
-restriction isomorphism. -/
-@[ext]
-theorem ext {f g : RefinementHom X Y} (h_embedding : f.embedding = g.embedding)
-    (h_restrictionIso : HEq f.restrictionIso g.restrictionIso) :
-    f = g := sorry
 
 end RefinementHom
 

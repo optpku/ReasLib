@@ -38,9 +38,4 @@ universe u
 finite type, and the comparison
 `openInverseImageTo f (OpenSubspace.ofOpensι T.compl)` of the open complements of
 `T` is étale, then `completionAlong.map f T` is rig-étale. -/
-@[stacks 0AR2] #check (AlgebraicGeometry.AlgebraicSpace.rigEtale_completionAlongMap :
-    ∀ {S : Scheme.{u}}
-    {X X' : AlgebraicSpace S} [IsLocallyNoetherian X] (f : X' ⟶ X)
-    [AlgebraicSpace.LocallyOfFiniteType f] (T : Closeds (Points X))
-    [AlgebraicSpace.Etale (openInverseImageTo f (OpenSubspace.ofOpensι T.compl))],
-    FormalAlgebraicSpace.RigEtale (completionAlong.map f T))
+

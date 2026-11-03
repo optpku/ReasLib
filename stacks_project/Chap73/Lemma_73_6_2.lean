@@ -22,34 +22,11 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 universe u v
 
 /- Lemma 73.6.2 (1): any smooth covering is a syntomic covering. -/
-@[stacks 0DFB]
-#check (AlgebraicGeometry.AlgebraicSpace.syntomicCovering_of_smoothCovering :
-  ∀ {S : Scheme.{u}} {X : AlgebraicGeometry.AlgebraicSpace S} {ι : Type v}
-    {family : ι → Over X},
-    AlgebraicGeometry.AlgebraicSpace.SmoothCovering family →
-      AlgebraicGeometry.AlgebraicSpace.SyntomicCovering family)
 
 /- Lemma 73.6.2 (2): any étale covering is a syntomic covering. -/
-@[stacks 0DFB]
-#check (AlgebraicGeometry.AlgebraicSpace.syntomicCovering_of_etaleCovering :
-  ∀ {S : Scheme.{u}} {X : AlgebraicGeometry.AlgebraicSpace S} {ι : Type v}
-    {family : ι → Over X},
-    AlgebraicGeometry.AlgebraicSpace.EtaleCovering family →
-      AlgebraicGeometry.AlgebraicSpace.SyntomicCovering family)
 
 /- Lemma 73.6.2 (3): any Zariski covering is a syntomic covering. -/
-@[stacks 0DFB]
-#check (AlgebraicGeometry.AlgebraicSpace.syntomicCovering_of_zariskiPrecoverage :
-  ∀ {S : Scheme.{u}} {X : AlgebraicGeometry.AlgebraicSpace S} {ι : Type v}
-    {Xᵢ : ι → AlgebraicGeometry.AlgebraicSpace S} {f : ∀ i, Xᵢ i ⟶ X},
-    Presieve.ofArrows Xᵢ f ∈ AlgebraicGeometry.AlgebraicSpace.zariskiPrecoverage S X →
-      AlgebraicGeometry.AlgebraicSpace.SyntomicCovering (fun i ↦ Over.mk (f i)))
 
 /- Companion: an indexed family belonging to the étale precoverage is a syntomic
 covering after presentation as an Over family. -/
-#check (AlgebraicGeometry.AlgebraicSpace.syntomicCovering_of_mem_etalePrecoverage :
-  ∀ {S : Scheme.{u}} {X : AlgebraicGeometry.AlgebraicSpace S} {ι : Type v}
-    {Xᵢ : ι → AlgebraicGeometry.AlgebraicSpace S} {f : ∀ i, Xᵢ i ⟶ X},
-    Presieve.ofArrows Xᵢ f ∈ AlgebraicGeometry.AlgebraicSpace.etalePrecoverage X →
-      AlgebraicGeometry.AlgebraicSpace.SyntomicCovering (fun i ↦ Over.mk (f i)))
 

@@ -107,19 +107,6 @@ def ExistsUnique {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S) (f : X ⟶ Y
   ∀ sq : NormalCurvePunctureValuativeCommSq pX pY f,
     sq.targetSquare.HasLift ∧ Subsingleton sq.targetSquare.LiftStruct
 
-/-- Normal-curve existence-and-uniqueness is equivalent to its separate existence and uniqueness
-conditions. -/
-theorem existsUnique_iff {S X Y : Scheme.{u}} {pX : X ⟶ S} {pY : Y ⟶ S} {f : X ⟶ Y} :
-    ExistsUnique pX pY f ↔ Existence pX pY f ∧ Uniqueness pX pY f := sorry
-
-/-- Normal-curve existence-and-uniqueness implies normal-curve existence. -/
-theorem existence {S X Y : Scheme.{u}} {pX : X ⟶ S} {pY : Y ⟶ S} {f : X ⟶ Y}
-    (h_criterion : ExistsUnique pX pY f) : Existence pX pY f := sorry
-
-/-- Normal-curve existence-and-uniqueness implies normal-curve uniqueness. -/
-theorem uniqueness {S X Y : Scheme.{u}} {pX : X ⟶ S} {pY : Y ⟶ S} {f : X ⟶ Y}
-    (h_criterion : ExistsUnique pX pY f) : Uniqueness pX pY f := sorry
-
 end NormalCurvePunctureValuativeCriterion
 
 end AlgebraicGeometry

@@ -27,19 +27,6 @@ invertibility criteria.
 -/
 
 /- The concrete comparison morphism from 15.100.1.1. -/
-#check @CategoryTheory.DerivedCategory.InternalHom.RHom.BaseChange.ScalarExtension.comparisonApp
-
-@[stacks 0A6A "Lemma 15.100.2 (1)"]
-#check @CategoryTheory.DerivedCategory.InternalHom.RHom.BaseChange.ScalarExtension.comparisonApp_isIso_of_source_isPerfect
-
-@[stacks 0A6A "Lemma 15.100.2 (2)"]
-#check @CategoryTheory.DerivedCategory.InternalHom.RHom.BaseChange.ScalarExtension.comparisonApp_isIso_of_targetRing_isPerfect
-
-@[stacks 0A6A "Lemma 15.100.2 (3)"]
-#check @CategoryTheory.DerivedCategory.InternalHom.RHom.BaseChange.ScalarExtension.comparisonApp_isIso_of_flat_of_isPseudoCoherent_of_boundedBelow
-
-@[stacks 0A6A "Lemma 15.100.2 (4)"]
-#check @CategoryTheory.DerivedCategory.InternalHom.RHom.BaseChange.ScalarExtension.comparisonApp_isIso_of_finiteTorDimension_of_isPseudoCoherent_of_boundedBelow
 
 /- The disjunctive convenience form of the four cases. -/
-#check @CategoryTheory.DerivedCategory.InternalHom.RHom.BaseChange.ScalarExtension.comparisonApp_isIso_of_finiteness
+

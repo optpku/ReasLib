@@ -25,9 +25,6 @@ owned by `ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.Homol
 -/
 
 /- Lemma 15.82.10 (1), tag `0678`: relative `m`-pseudo-coherence from homology. -/
-@[stacks 0678 "(1), relative m-pseudo-coherence from homology"]
-#check @CategoryTheory.boundedAbove_isMPseudoCoherentRelativeTo_of_homology
 
 /- Lemma 15.82.10 (2), tag `0678`: relative pseudo-coherence from homology. -/
-@[stacks 0678 "(2), relative pseudo-coherence from homology"]
-#check @CategoryTheory.boundedAbove_isPseudoCoherentRelativeTo_of_homology
+

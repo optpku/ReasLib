@@ -30,10 +30,4 @@ namespace CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Remark 14.19.11 (1) (09VS): binary products suffice for the existence of a right adjoint to
-zero-truncation. -/
-@[stacks 09VS "zero coskeleton from binary products"]
-noncomputable instance truncation.zero.isLeftAdjoint [HasBinaryProducts C] :
-    (truncation 0 : SimplicialObject C ⥤ SimplicialObject.Truncated C 0).IsLeftAdjoint := sorry
-
 end CategoryTheory.SimplicialObject

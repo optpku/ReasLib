@@ -26,8 +26,4 @@ instance fractionRing_flat :
     Module.Flat localizationAtTwo (FractionRing localizationAtTwo) :=
   IsLocalization.flat _ (nonZeroDivisors _)
 
-/-- The fraction ring of the localization of `ℤ` at `(2)` is not free over that localization. -/
-theorem fractionRing_not_free :
-    ¬ Module.Free localizationAtTwo (FractionRing localizationAtTwo) := sorry
-
 end Int

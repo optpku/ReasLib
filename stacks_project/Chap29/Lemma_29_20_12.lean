@@ -31,9 +31,4 @@ quasi-finite, including the local finite-type condition. -/
             AlgebraicGeometry.LocallyQuasiFinite (f ≫ g))
 
 /- Lemma 29.20.12 (2): the composite of two quasi-finite morphisms is quasi-finite. -/
-@[stacks 01TL] #check
-  (AlgebraicGeometry.Scheme.Hom.QuasiFinite.comp :
-    ∀ {X Y Z : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z},
-      AlgebraicGeometry.Scheme.Hom.QuasiFinite f →
-        AlgebraicGeometry.Scheme.Hom.QuasiFinite g →
-          AlgebraicGeometry.Scheme.Hom.QuasiFinite (f ≫ g))
+

@@ -56,23 +56,6 @@ variable [HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [HasDerivedCategory (Sheaf Z.smallEtaleTopology (ModuleCat.{u} Λ))]
 
-#check (AlgebraicGeometry.Scheme.Etale.lowerShriekModule_compProperIso f h w Λ :
-  lowerShriekModule g Λ ≅
-    lowerShriekModule f Λ ⋙
-      (smallEtalePullback h).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) Z.smallEtaleTopology Y.smallEtaleTopology)
-
-#check (AlgebraicGeometry.Scheme.Etale.liftEtaleModuleSheafHom :
-  {S : Scheme.{u}} → {R : Type u} → [Ring R] →
-  [S.smallEtaleTopology.HasSheafCompose
-    (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u})] →
-  {F G : Sheaf S.smallEtaleTopology (ModuleCat.{u} R)} →
-  (α : (sheafCompose S.smallEtaleTopology
-      (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u})).obj F ⟶
-    (sheafCompose S.smallEtaleTopology
-      (forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u})).obj G) →
-  etaleModuleSheafHomLinear α → (F ⟶ G))
-
 end AlgebraicGeometry.Scheme.Etale
 
 end

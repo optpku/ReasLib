@@ -52,23 +52,4 @@ def IsPowerTorsionAbove (I : Ideal A) (K : DerivedCategory (ModuleCat A)) (a : �
   ∀ (N : ModuleCat.{u} A), Module.Finite A N → ∀ ⦃j : ℤ⦄, a ≤ j →
     Module.IsIdealPowerTorsion I ((moduleFunctor K j).obj N)
 
-/-- Lemma 15.103.1: the Ext tower over positive ideal-power quotients is essentially constant
-with value `Ext^i_A(K, M)`. -/
-@[stacks 0DYJ "essential constancy of Ext over ideal-power quotients"]
-theorem exists_essentiallyConstantCone
-    (I : Ideal A) (K : DerivedCategory (ModuleCat A)) (hK : K.IsPseudoCoherent) (a : ℤ)
-    (hExt : IsPowerTorsionAbove I K a) (i : ℤ) (hi : a ≤ i)
-    (M : ModuleCat A) [Module.Finite A M] :
-    ∃ c : Cone (positiveTower I K M i),
-      c.pt = (moduleFunctor K i).obj M ∧ c.IsEssentiallyConstant := sorry
-
-/-- The essentially constant Ext tower admits a limit cone with vertex `Ext^i_A(K, M)`. -/
-@[stacks 0DYJ "limit of Ext over ideal-power quotients"]
-theorem exists_limitCone
-    (I : Ideal A) (K : DerivedCategory (ModuleCat A)) (hK : K.IsPseudoCoherent) (a : ℤ)
-    (hExt : IsPowerTorsionAbove I K a) (i : ℤ) (hi : a ≤ i)
-    (M : ModuleCat A) [Module.Finite A M] :
-    ∃ c : LimitCone (positiveTower I K M i),
-      c.cone.pt = (moduleFunctor K i).obj M ∧ c.cone.IsEssentiallyConstant := sorry
-
 end CategoryTheory.DerivedCategory.IdealPower.ExtQuotient

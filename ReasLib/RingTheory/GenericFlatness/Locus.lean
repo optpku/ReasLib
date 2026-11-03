@@ -37,24 +37,6 @@ def goodLocus
   ⋃ f : {f : R // LocalizationCondition R S M f},
     (basicOpen f.1 : Set (PrimeSpectrum R))
 
-/-- The good locus is the displayed union of the corresponding principal opens. -/
-theorem goodLocus_eq_iUnion
-    {R : Type u} [CommRing R]
-    {S : Type v} [CommRing S] [Algebra R S]
-    {M : Type w} [AddCommGroup M] [Module S M] :
-    goodLocus R S M =
-      ⋃ f : {f : R // LocalizationCondition R S M f},
-        (basicOpen f.1 : Set (PrimeSpectrum R)) := sorry
-
-/-- Membership in the generic-flatness good locus is witnessed by one localization parameter
-that does not belong to the given prime. -/
-theorem mem_goodLocus_iff
-    {R : Type u} [CommRing R]
-    {S : Type v} [CommRing S] [Algebra R S]
-    {M : Type w} [AddCommGroup M] [Module S M]
-    (p : PrimeSpectrum R) :
-    p ∈ goodLocus R S M ↔ ∃ f : R, LocalizationCondition R S M f ∧ f ∉ p.asIdeal := sorry
-
 /-- The good locus of the algebra-module pair obtained by localizing away from `f`.  The
 relative `R_f`-algebra structure on the localized target is fixed locally, avoiding an action
 diamond with native localization actions. -/

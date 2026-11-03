@@ -31,11 +31,4 @@ namespace CategoryTheory.GrothendieckTopology.SheafifiedRepresentable
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 variable [HasWeakSheafify J (Type (max u v))]
 
-/-- Every set-valued sheaf admits a small colimit presentation whose diagram consists of
-sheafified representables. -/
-theorem existsColimitPresentation (ℱ : Sheaf J (Type (max u v))) :
-    ∃ (I : Type (max u v)) (_ : SmallCategory I) (U : I ⥤ C)
-      (pres : ColimitPresentation I ℱ),
-      pres.diag = U ⋙ J.sheafifiedRepresentableFunctor := sorry
-
 end CategoryTheory.GrothendieckTopology.SheafifiedRepresentable

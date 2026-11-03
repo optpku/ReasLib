@@ -35,9 +35,6 @@ namespace CommRingCat
 abbrev etale : MorphismProperty CommRingCat.{u} :=
   fun _ _ f => f.hom.Etale
 
-/-- Etale morphisms of commutative rings are invariant under isomorphisms. -/
-instance etale_respectsIso : CommRingCat.etale.RespectsIso := sorry
-
 end CommRingCat
 
 namespace RingHom
@@ -67,20 +64,7 @@ section
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A]
 
-/-- An arbitrary-size categorical presentation induces the canonical
-ind-etale predicate. -/
-theorem ofRaw (f : R →+* A) (h : IndEtale.Raw.{u, v, w} f) :
-    f.IndEtale := sorry
-
-/-- An etale ring map is ind-etale. -/
-theorem ofEtale (f : R →+* A) (hf : f.Etale) : f.IndEtale := sorry
-
-/-- A bijective ring map is ind-etale. -/
-theorem ofBijective (f : R →+* A) (hf : Function.Bijective f) :
-    f.IndEtale := sorry
-
 end
-
 
 end IndEtale
 
@@ -89,13 +73,6 @@ namespace IndEtale.Raw
 section
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A]
-
-/-- An etale ring map has an arbitrary-size ind-etale presentation. -/
-theorem ofEtale (f : R →+* A) (hf : f.Etale) : RingHom.IndEtale.Raw f := sorry
-
-/-- A bijective ring map has an arbitrary-size ind-etale presentation. -/
-theorem ofBijective (f : R →+* A) (hf : Function.Bijective f) :
-    RingHom.IndEtale.Raw f := sorry
 
 end
 
@@ -106,19 +83,6 @@ namespace IndEtale.Raw
 section
 
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
-
-/-- The unlifted categorical ind-etale condition on an algebra map is
-equivalent to `RingHom.IndEtale.Raw`; this removes representation-specific
-`ULift` bookkeeping from downstream statements. -/
-theorem algebraMap_iff :
-    ind.{v, u, u + 1} CommRingCat.etale (CommRingCat.ofHom (algebraMap R A)) ↔
-      RingHom.IndEtale.Raw.{u, u, v} (algebraMap R A) := sorry
-
-/-- An unlifted categorical ind-etale presentation of an algebra map induces
-the arbitrary-size ring-map presentation. -/
-theorem of_ind
-    (h : ind.{v, u, u + 1} CommRingCat.etale (CommRingCat.ofHom (algebraMap R A))) :
-    RingHom.IndEtale.Raw.{u, u, v} (algebraMap R A) := sorry
 
 end
 

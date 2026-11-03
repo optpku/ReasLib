@@ -27,17 +27,4 @@ namespace AlgebraicGeometry.BivariantClass.Dedekind
     IsPullback ((Limits.prod.fst : X ⨯ Y ⟶ X).left)
       ((Limits.prod.snd : X ⨯ Y ⟶ Y).left) (baseMap X).left g.left)
 
-#check (AlgebraicGeometry.BivariantClass.pointwiseZero :
-  {S : Scheme.{u}} → [UniversallyCatenary S] →
-    (delta : S → ℤ) → [IsDimensionFunction delta] →
-    {X Y : Over S} → [LocallyOfFiniteType X.hom] → [LocallyOfFiniteType Y.hom] →
-    (f : X ⟶ Y) → (p : ℤ) → BivariantClass delta f p)
-
-#check (AlgebraicGeometry.BivariantClass.pointwiseAdd :
-  {S : Scheme.{u}} → [UniversallyCatenary S] →
-    (delta : S → ℤ) → [IsDimensionFunction delta] →
-    {X Y : Over S} → [LocallyOfFiniteType X.hom] → [LocallyOfFiniteType Y.hom] →
-    (f : X ⟶ Y) → (p : ℤ) →
-    BivariantClass delta f p → BivariantClass delta f p → BivariantClass delta f p)
-
 end AlgebraicGeometry.BivariantClass.Dedekind

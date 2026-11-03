@@ -25,9 +25,4 @@ namespace Ideal
 
 variable {R : Type u} [Semiring R]
 
-/-- The supremum of two two-sided ideals is two-sided. -/
-@[stacks 0H7M "supremum of two-sided ideals"]
-theorem isTwoSided_sup (I J : Ideal R) [I.IsTwoSided] [J.IsTwoSided] :
-    (I ⊔ J).IsTwoSided := sorry
-
 end Ideal

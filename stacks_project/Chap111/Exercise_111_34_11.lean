@@ -17,12 +17,4 @@ universe u
 
 /- Exercise 111.34.11: a finite type algebra over a Noetherian ring whose spectrum
 embeds as a closed subscheme of projective space is finite as a module over the base. -/
-@[stacks 0EG6] #check
-  (AlgebraicGeometry.ProjectiveSpace.moduleFinite_of_closedImmersion :
-    ∀ {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-      [IsNoetherianRing A] [Algebra.FiniteType A B] {n : ℕ},
-      (i : Spec (.of B) ⟶ AlgebraicGeometry.ProjectiveSpace.scheme A n) →
-        [IsClosedImmersion i] →
-        i ≫ AlgebraicGeometry.ProjectiveSpace.toSpec A n =
-          Spec.map (CommRingCat.ofHom (algebraMap A B)) →
-        Module.Finite A B)
+

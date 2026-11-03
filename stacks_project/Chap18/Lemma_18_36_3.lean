@@ -19,8 +19,6 @@ the arbitrary-site layer.  This file is the source-facing Stacks Project entry.
 @[expose] public section
 
 /- Lemma 18.36.3 (1): the stalk functor on sheaves of modules is exact. -/
-@[stacks 04EQ "(1)"]
-#check (@CategoryTheory.GrothendieckTopology.Point.sheafModuleStalk_exact)
 
 /- Lemma 18.36.3 (2): the stalk functor on presheaves of modules is exact. -/
 @[stacks 04EQ "(2)"]

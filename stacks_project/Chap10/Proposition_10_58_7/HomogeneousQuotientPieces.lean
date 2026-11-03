@@ -26,7 +26,4 @@ helpers are removed rather than retained under a weaker or misleading statement.
 @[stacks 00K1 "homogeneous quotient component infrastructure"]
 #check @DirectSum.Decomposition.quotientComponentMap
 #check @DirectSum.Decomposition.quotientPredecompose
-#check @DirectSum.Decomposition.quotientDecompose
-#check @DirectSum.Decomposition.quotientDecomposition
-#check @DirectSum.Decomposition.quotientRestrictScalars
-#check @Submodule.mapGradedSMul
+

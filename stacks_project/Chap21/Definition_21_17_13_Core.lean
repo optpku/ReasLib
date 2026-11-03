@@ -23,14 +23,5 @@ open CategoryTheory ComplexShape
 
 /- Definition 21.17.13 (06YU): tensoring complexes of module sheaves has the canonical total
 derived tensor construction. -/
-@[stacks 06YU "derived tensor core"]
-#check @SheafOfModules.RingedSite.moduleCategoryHasDerivedTensor
-
-#check @SheafOfModules.RingedSite.moduleCategoryHasMapBifunctor
-#check @DerivedCategory.DerivedTensor.Right.sourceFunctorOfComplex
-#check @DerivedCategory.DerivedTensor.Right.sourceFunctor
-#check @DerivedCategory.DerivedTensor.Right.functor
-#check @DerivedCategory.DerivedTensor.Right.obj
-#check @DerivedCategory.DerivedTensor.Right.counit
 
 end

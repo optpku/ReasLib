@@ -24,12 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.GeometricallyConnected.BaseChange
 
-/-- Geometric connectedness is invariant under base change along a field extension. -/
-theorem iff_fieldExtension
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k))
-    {K : Type u} [Field K] [Algebra k K] :
-    GeometricallyConnected f ↔
-      GeometricallyConnected (FieldExtension.toBase k K f) := sorry
-
 end AlgebraicGeometry.GeometricallyConnected.BaseChange

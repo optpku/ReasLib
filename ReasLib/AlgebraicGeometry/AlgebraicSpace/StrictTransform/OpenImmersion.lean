@@ -33,23 +33,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.StrictTransform
 
-/-- Let `S` be a scheme. For a finite-type morphism of algebraic spaces over
-`S` that is an isomorphism over a quasi-compact open of a quasi-compact,
-absolutely quasi-separated base, an admissible blowup makes the open
-scheme-theoretically dense and the strict transform an open immersion. -/
-theorem exists_admissibleBlowup
-    {S : Scheme.{u}} {B X : AlgebraicSpace S}
-    [IsQuasiCompact B] [IsAbsolutelyQuasiSeparated B]
-    (f : X ⟶ B) [FiniteType f]
-    (U : OpenSubspace B) [IsQuasiCompact U.X]
-    [IsIso (pullback.snd f U.ι)] :
-    ∃ (B' : AlgebraicSpace S) (b : B' ⟶ B) (Z : ClosedSubspace B)
-      (h_quasiCompact :
-        QuasiCompact (strictTransformOpenComplement b (Z.inverseImageSubspace b) f).ι)
-      (h_open : IsOpenImmersion (pullback.snd U.ι b)),
-      IsBlowup b Z ∧ FinitePresentation Z.ι ∧ Disjoint Z.pointsSet U.pointsSet ∧
-        IsSchemeTheoreticallyDense (pullback.snd U.ι b) ∧
-          IsOpenImmersion (strictTransformSnd b (Z.inverseImageSubspace b) f) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.StrictTransform

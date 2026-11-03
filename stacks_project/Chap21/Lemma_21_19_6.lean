@@ -20,9 +20,5 @@ the ringed-site adjunction is its direct specialization.
 
 /- Lemma 21.19.6 (0FPI): the comparison maps from underived to derived pullback and pushforward
 intertwine the underived counit with the counit of the total-derived adjunction. -/
-@[stacks 0FPI]
-#check @CategoryTheory.Adjunction.TotalDerived.HasPair.derived_counit_fac_app
 
-#check @RingedSite.Hom.moduleDerivedAdjunction
-#check @RingedSite.Hom.DerivedAdjunction.HasPair
 #check @CategoryTheory.Adjunction.derivedε_fac_app

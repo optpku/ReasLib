@@ -55,65 +55,6 @@ def locallyMem {A : X → AddCommGrpCat.{u}} (S : BasisSubgroups A) (U : Opens X
   ∀ x : U, ∃ (V : Opens X) (hV : V ∈ S.basis) (hx : x.1 ∈ V) (hVU : V ≤ U),
     Set.restrict₂ (π := fun x ↦ A x) hVU s ∈ S.subgroup V hV
 
-/-- The zero tuple is locally admissible. -/
-theorem locallyMem_zero {A : X → AddCommGrpCat.{u}} (S : BasisSubgroups A)
-    (U : Opens X) : S.locallyMem U 0 := sorry
-
-/-- The sum of two locally admissible tuples is locally admissible. -/
-theorem locallyMem_add {A : X → AddCommGrpCat.{u}} (S : BasisSubgroups A)
-    (U : Opens X) {s t : ∀ x : U, A x}
-    (hs : S.locallyMem U s) (ht : S.locallyMem U t) : S.locallyMem U (s + t) := sorry
-
-/-- The negative of a locally admissible tuple is locally admissible. -/
-theorem locallyMem_neg {A : X → AddCommGrpCat.{u}} (S : BasisSubgroups A)
-    (U : Opens X) {s : ∀ x : U, A x} (hs : S.locallyMem U s) :
-    S.locallyMem U (-s) := sorry
-
-/-- The subgroup of tuples that locally belong to the assigned basis subgroups. -/
-def sectionSubgroup {A : X → AddCommGrpCat.{u}} (S : BasisSubgroups A) (U : Opens X) :
-    AddSubgroup (∀ x : U, A x) where
-  carrier := {s | S.locallyMem U s}
-  zero_mem' := S.locallyMem_zero U
-  add_mem' := S.locallyMem_add U
-  neg_mem' := S.locallyMem_neg U
-
-/-- Membership in the local-sections subgroup is the basis-neighborhood condition. -/
-theorem mem_sectionSubgroup {A : X → AddCommGrpCat.{u}} (S : BasisSubgroups A)
-    (U : Opens X) (s : ∀ x : U, A x) :
-    s ∈ S.sectionSubgroup U ↔
-      ∀ x : U, ∃ (V : Opens X) (hV : V ∈ S.basis) (hx : x.1 ∈ V) (hVU : V ≤ U),
-        Set.restrict₂ (π := fun x ↦ A x) hVU s ∈ S.subgroup V hV := Iff.rfl
-
-/-- On a basis open, the assigned subgroup is contained in the local-sections subgroup. -/
-theorem subgroup_le_sectionSubgroup {A : X → AddCommGrpCat.{u}} (S : BasisSubgroups A)
-    {U : Opens X} (hU : U ∈ S.basis) :
-    S.subgroup U hU ≤ S.sectionSubgroup U := sorry
-
-/-- Restriction of a local section along an inclusion of opens is a local section. -/
-theorem restrict_mem {A : X → AddCommGrpCat.{u}} (S : BasisSubgroups A)
-    {U V : Opens X} (hUV : U ≤ V) {s : ∀ x : V, A x} (hs : s ∈ S.sectionSubgroup V) :
-    Set.restrict₂ (π := fun x ↦ A x) hUV s ∈ S.sectionSubgroup U := sorry
-
-/-- The abelian-group-valued presheaf of locally admissible tuples, with restriction maps. -/
-def presheaf {A : X → AddCommGrpCat.{u}} (S : BasisSubgroups A) :
-    X.Presheaf AddCommGrpCat.{u} where
-  obj U := AddCommGrpCat.of (S.sectionSubgroup U.unop)
-  map i := AddCommGrpCat.ofHom
-    { toFun := fun s ↦ ⟨Set.restrict₂ (π := fun x ↦ A x) i.unop.le s, S.restrict_mem i.unop.le s.property⟩
-      map_zero' := rfl
-      map_add' := fun _ _ ↦ rfl }
-  map_id := by intros; rfl
-  map_comp := by intros; rfl
-
-/-- Objects of the local-sections presheaf are the local-sections subgroups. -/
-theorem presheaf_obj {A : X → AddCommGrpCat.{u}} (S : BasisSubgroups A) (U : Opens X) :
-    S.presheaf.obj (op U) = AddCommGrpCat.of (S.sectionSubgroup U) := rfl
-
-/-- Locally admissible pointwise tuples form a sheaf of abelian groups. -/
-@[stacks 0790]
-theorem isSheaf {A : X → AddCommGrpCat.{u}} (S : BasisSubgroups A) :
-    S.presheaf.IsSheaf := sorry
-
 end BasisSubgroups
 
 /-- The discrete two-point space. -/
@@ -134,27 +75,6 @@ theorem mem_finTwoSubgroup (U : Opens finTwo) (s : ∀ x : U, finTwoConstantInt 
     s ∈ finTwoSubgroup U ↔ (U = ⊤ → s = 0) := by
   classical
   by_cases h : U = ⊤ <;> simp [finTwoSubgroup, h]
-
-/-- The two-point subgroup family is stable under restriction. -/
-theorem finTwoSubgroup_restrict_mem {U V : Opens finTwo} (hUV : U ≤ V)
-    {s : ∀ x : V, finTwoConstantInt x} (hs : s ∈ finTwoSubgroup V) :
-    Set.restrict₂ (π := fun x ↦ finTwoConstantInt x) hUV s ∈ finTwoSubgroup U := sorry
-
-/-- The restriction-compatible subgroup family on the basis of all opens of the discrete
-two-point space. -/
-def finTwoBasisSubgroups : BasisSubgroups finTwoConstantInt where
-  basis := Set.univ
-  isBasis := Opens.isBasis_iff_nbhd.mpr (fun {U} {_} hx ↦
-    ⟨U, Set.mem_univ U, hx, le_rfl⟩)
-  subgroup := fun U _ ↦ finTwoSubgroup U
-  compatible := fun _ _ hUV _ hs ↦ finTwoSubgroup_restrict_mem hUV hs
-
-/-- On the whole discrete two-point space, the local-sections subgroup differs from the
-assigned subgroup. -/
-@[stacks 0790]
-theorem finTwo_univ_ne :
-    finTwoBasisSubgroups.sectionSubgroup ⊤ ≠
-      finTwoBasisSubgroups.subgroup ⊤ (Set.mem_univ ⊤) := sorry
 
 end TopCat.Presheaf.PointwiseProduct
 

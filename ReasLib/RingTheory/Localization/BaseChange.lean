@@ -36,23 +36,4 @@ noncomputable abbrev baseChange (f : A →ₐ[R] B) (S : Submonoid R) :
     (Localization (Algebra.algebraMapSubmonoid A S))
     (Localization (Algebra.algebraMapSubmonoid B S)) f
 
-/-- Localized base change sends the image of a source element to the image
-of its value under the original algebra homomorphism. -/
-@[simp]
-theorem baseChange_algebraMap (f : A →ₐ[R] B) (S : Submonoid R) (a : A) :
-    baseChange f S
-        (algebraMap A (Localization (Algebra.algebraMapSubmonoid A S)) a) =
-      algebraMap B (Localization (Algebra.algebraMapSubmonoid B S)) (f a) := sorry
-
-/-- Localizing the identity algebra homomorphism gives the identity. -/
-theorem baseChange_id (S : Submonoid R) :
-    baseChange (AlgHom.id R A) S =
-      AlgHom.id (Localization S)
-        (Localization (Algebra.algebraMapSubmonoid A S)) := sorry
-
-/-- Localized base change respects composition of algebra homomorphisms. -/
-theorem baseChange_comp (f : A →ₐ[R] B) (g : B →ₐ[R] C)
-    (S : Submonoid R) :
-    baseChange (g.comp f) S = (baseChange g S).comp (baseChange f S) := sorry
-
 end AlgHom.Localization

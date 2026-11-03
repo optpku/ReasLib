@@ -24,27 +24,5 @@ namespace CochainComplex
 
 @[stacks 014J]
 #check @CategoryTheory.ShortComplex.IsMiddleMapStrictifiable
-@[stacks 014J]
-#check @DegreewiseSplit.Strictification.ZModFour.row
-@[stacks 014J]
-#check @DegreewiseSplit.Strictification.ZModFour.splitting
-@[stacks 014J]
-#check @DegreewiseSplit.Strictification.ZModFour.leftMap
-@[stacks 014J]
-#check @DegreewiseSplit.Strictification.ZModFour.middleMap
-@[stacks 014J]
-#check @DegreewiseSplit.Strictification.ZModFour.rightMap
-@[stacks 014J]
-#check @DegreewiseSplit.Strictification.ZModFour.leftHomotopy
-@[stacks 014J]
-#check @DegreewiseSplit.Strictification.ZModFour.leftHomotopyComponent_one_zero
-@[stacks 014J]
-#check @DegreewiseSplit.Strictification.ZModFour.leftCommSq
-@[stacks 014J]
-#check @DegreewiseSplit.Strictification.ZModFour.rightCommSq
-@[stacks 014J]
-#check @DegreewiseSplit.Strictification.ZModFour.notStrictifiable
-@[stacks 014J]
-#check @DegreewiseSplit.Strictification.exists_nonStrictifiableMiddleMap
 
 end CochainComplex

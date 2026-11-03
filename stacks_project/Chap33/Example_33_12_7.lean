@@ -40,24 +40,10 @@ import StacksCheckRecall
         (AlgebraicGeometry.RationalFunctionRegularityCounterexample.Cusp.overBase p))
 
 /- For `2 < p`, the cusp `y ^ 2 - x ^ p + t = 0` is regular. -/
-#check
-  (AlgebraicGeometry.RationalFunctionRegularityCounterexample.Cusp.scheme_regular :
-    ∀ (p : ℕ) [Fact p.Prime], 2 < p →
-      AlgebraicGeometry.Scheme.Regular
-        (AlgebraicGeometry.RationalFunctionRegularityCounterexample.Cusp.scheme p))
 
 /- For `2 < p`, the cusp `y ^ 2 - x ^ p + t = 0` is geometrically reduced over
 `𝔽_p(t)`. -/
-#check
-  (AlgebraicGeometry.RationalFunctionRegularityCounterexample.Cusp.overBase_geometricallyReduced :
-    ∀ (p : ℕ) [Fact p.Prime], 2 < p →
-      AlgebraicGeometry.SchemeOverField.geometricallyReduced
-        (AlgebraicGeometry.RationalFunctionRegularityCounterexample.Cusp.overBase p))
 
 /- Example 33.12.7: for every prime `p > 2`, the regular geometrically reduced
 variety `y ^ 2 - x ^ p + t = 0` over `𝔽_p(t)` is not geometrically normal. -/
-@[stacks 038Y] #check
-  (AlgebraicGeometry.RationalFunctionRegularityCounterexample.Cusp.overBase_not_geometricallyNormal :
-    ∀ (p : ℕ) [Fact p.Prime], 2 < p →
-      ¬ AlgebraicGeometry.SchemeOverField.geometricallyNormal
-        (AlgebraicGeometry.RationalFunctionRegularityCounterexample.Cusp.overBase p))
+

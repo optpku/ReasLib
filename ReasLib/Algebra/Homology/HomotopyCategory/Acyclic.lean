@@ -38,13 +38,6 @@ def acyclic : ObjectProperty (HomotopyCategory C (ComplexShape.up ℤ)) :=
 
 namespace Acyclic
 
-/-- Membership in `HomotopyCategory.Homology.acyclic C` is precisely degreewise vanishing of
-homology. -/
-@[stacks 05RZ "homology-acyclic homotopy object"]
-theorem iff (K : HomotopyCategory C (ComplexShape.up ℤ)) :
-    acyclic C K ↔ ∀ n : ℤ,
-      IsZero ((HomotopyCategory.homologyFunctor C (ComplexShape.up ℤ) n).obj K) := sorry
-
 end Acyclic
 
 end CategoryTheory.HomotopyCategory.Homology

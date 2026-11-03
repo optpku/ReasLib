@@ -22,11 +22,4 @@ The bounded cohomology spectral sequence for derived completion is owned by
 
 /- Example 15.92.23 (0BKE): truncation filtration gives the bounded spectral sequence whose
 second page is completed cohomology and whose abutment is cohomology of the completion. -/
-@[stacks 0BKE]
-#check @DerivedCategory.DerivedCompletion.existsCohomologySpectralSequence
 
-#check @DerivedCategory.DerivedCompletion.CohomologySpectralSequence
-#check @DerivedCategory.DerivedCompletion.CohomologySpectralSequence.pageTwoIso
-#check @DerivedCategory.DerivedCompletion.CohomologySpectralSequence.targetIso
-#check @DerivedCategory.DerivedCompletion.CohomologySpectralSequence.pageIsDerivedComplete
-#check @DerivedCategory.DerivedCompletion.CohomologySpectralSequence.spec

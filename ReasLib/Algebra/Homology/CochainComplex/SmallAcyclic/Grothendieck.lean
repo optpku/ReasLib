@@ -424,23 +424,5 @@ def subcomplexSupplyOfGenerator :
     exact (termwise_boundedBy hM seed.choose_spec.choose seed.choose_spec.choose_spec.2).of_iso
       (termwise hM seed.choose_spec.choose seed.choose_spec.choose_spec.2).underlyingIso.symm }
 
-
-/-- One cardinal uniformly controls nonzero small acyclic subcomplexes and
-coproduct presentations of acyclic cochain complexes in a Grothendieck abelian category. The
-chosen bound lives in a successor universe; the predicates it satisfies accept bounds in any
-universe. -/
-@[stacks 079K "uniform cardinal"]
-theorem exists_bound :
-    ∃ kappa : Cardinal.{max u v + 1},
-      IsUniformBound C kappa := sorry
-
-/-- The uniform small-acyclic-subcomplex consequence of `exists_bound`. -/
-theorem exists_subcomplex_bound :
-    ∃ kappa : Cardinal.{max u v + 1}, HasSubcomplexes C kappa := sorry
-
-/-- The uniform acyclic coproduct-presentation consequence of `exists_bound`. -/
-theorem exists_coproduct_presentation_bound :
-    ∃ kappa : Cardinal.{max u v + 1}, HasCoproductPresentations C kappa := sorry
-
 end CochainComplex.SmallAcyclic
 

@@ -29,24 +29,4 @@ variable [CommRing R] [CommRing S] [Algebra R S]
 variable [AddCommGroup M] [Module R M] [Module S M]
 variable [IsScalarTower R S M]
 
-/-- Membership in support is preserved by restricting scalars along a
-surjective algebra map. -/
-theorem mem_support_restrictScalars_iff_of_surjective
-    (hmap : Function.Surjective (algebraMap R S))
-    (q : PrimeSpectrum S) :
-    q ∈ support S M ↔
-      PrimeSpectrum.comap (algebraMap R S) q ∈ support R M := sorry
-
-/-- A surjective scalar map identifies support over the target with the
-preimage of support over the source. -/
-theorem support_eq_preimage_comap_of_surjective
-    (hmap : Function.Surjective (algebraMap R S)) :
-    support S M = PrimeSpectrum.comap (algebraMap R S) ⁻¹' support R M := sorry
-
-/-- Full support descends along a surjective scalar map. -/
-theorem support_eq_univ_of_surjective
-    (hmap : Function.Surjective (algebraMap R S))
-    (hsupp : support R M = Set.univ) :
-    support S M = Set.univ := sorry
-
 end Module

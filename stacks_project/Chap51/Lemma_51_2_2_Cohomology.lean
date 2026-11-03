@@ -24,9 +24,6 @@ noncomputable section
 universe u
 
 /- This bridge preserves the historical helper import surface for downstream Chapter files. -/
-#check AlgebraicGeometry.Scheme.Modules.IdealComplement.cohomologyFunctor
-#check AlgebraicGeometry.Scheme.Modules.IdealComplement.cohomology
-#check AlgebraicGeometry.Scheme.Modules.IdealComplement.cohomologyFunctorZero_isomorphic
+
 #check CategoryTheory.DerivedCategory.LocalCohomology.supportedCohomology
-#check CategoryTheory.DerivedCategory.LocalCohomology.supportedCohomology_isIdealPowerTorsion
-#check CategoryTheory.DerivedCategory.LocalCohomology.supportedCohomology_isomorphic
+

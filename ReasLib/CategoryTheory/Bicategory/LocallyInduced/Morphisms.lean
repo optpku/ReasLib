@@ -30,25 +30,4 @@ variable {B : Type u'}
 variable {C : Type u} [Bicategory.{w, v} C]
 variable {F : B → C} {Q : HomProperty F} [Q.IsMultiplicative]
 
-/-- Build a 2-morphism from its ambient representative. -/
-abbrev mkHom₂ {X Y : LocallyInducedBicategory C F Q} {f g : X ⟶ Y}
-    (η : f.obj ⟶ g.obj) : f ⟶ g :=
-  ObjectProperty.homMk η
-
-/-- The ambient representative of a mkHom₂ cell is the supplied cell. -/
-@[simp]
-theorem mkHom₂.toAmbient {X Y : LocallyInducedBicategory C F Q} {f g : X ⟶ Y}
-    (η : f.obj ⟶ g.obj) :
-    (mkHom₂ η).hom = η := sorry
-
-/-- Equality of selected 1-morphisms is detected by their ambient representatives. -/
-@[ext]
-theorem hom_ext {X Y : LocallyInducedBicategory C F Q} {f g : X ⟶ Y}
-    (h : f.obj = g.obj) : f = g := sorry
-
-/-- Equality of selected 2-morphisms is detected by their ambient representatives. -/
-@[ext]
-theorem hom₂_ext {X Y : LocallyInducedBicategory C F Q} {f g : X ⟶ Y}
-    {η θ : f ⟶ g} (h : η.hom = θ.hom) : η = θ := sorry
-
 end CategoryTheory.Bicategory.LocallyInducedBicategory

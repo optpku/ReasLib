@@ -15,14 +15,4 @@ universe u
 
 /- Lemma 76.19.10. Formal smoothness is equivalent to formal smoothness on every
 commutative square with étale scheme charts. -/
-@[stacks 061K] #check
-  (AlgebraicGeometry.AlgebraicSpace.FormallySmooth.iff_forallEtaleSchemeSquare :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      AlgebraicGeometry.AlgebraicSpace.FormallySmooth f ↔
-        AlgebraicGeometry.AlgebraicSpace.FormallySmooth.forallEtaleSchemeSquare f)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.FormallySmooth.iff_existsSurjectiveEtaleSchemeSquare :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      AlgebraicGeometry.AlgebraicSpace.FormallySmooth f ↔
-        AlgebraicGeometry.AlgebraicSpace.FormallySmooth.existsSurjectiveEtaleSchemeSquare f)

@@ -20,4 +20,4 @@ adjoint, expressed through a covering family of generators.
 -/
 
 #check CategoryTheory.MorphismOfTopoiIn.hasCorepresentableSectionsOn
-@[stacks 09YX] #check CategoryTheory.MorphismOfTopoiIn.isRightAdjoint_of_corepresentableSections
+

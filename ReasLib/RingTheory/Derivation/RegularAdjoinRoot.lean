@@ -29,18 +29,4 @@ namespace Derivation
 
 variable {R : Type u} [CommRing R] [IsRegularRing R] {f : R}
 
-/-- Lemma 15.48.4: if an absolute derivation sends `f` to a unit, then every hypersurface
-`p(z) - f` with `p : Polynomial ℤ` defines a regular `AdjoinRoot`. -/
-@[stacks 07PG "regularity of a derivation-controlled hypersurface"]
-theorem isRegularRing_adjoinRoot_sub_C_of_isUnit
-    (D : Derivation ℤ R R) (hDf : IsUnit (D f)) (p : Polynomial ℤ) :
-    IsRegularRing (AdjoinRoot (p.map (Int.castRingHom R) - C f)) := sorry
-
-/-- Lemma 15.48.4: the existence of an absolute derivation sending `f` to a unit implies
-regularity of every hypersurface `p(z) - f`. -/
-@[stacks 07PG "regularity from a unit-valued derivation"]
-theorem isRegularRing_adjoinRoot_sub_C_of_exists
-    (hD : ∃ D : Derivation ℤ R R, IsUnit (D f)) (p : Polynomial ℤ) :
-    IsRegularRing (AdjoinRoot (p.map (Int.castRingHom R) - C f)) := sorry
-
 end Derivation

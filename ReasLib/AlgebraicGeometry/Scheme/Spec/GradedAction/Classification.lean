@@ -17,14 +17,4 @@ universe u
 
 namespace AlgebraicGeometry.GradedSpec
 
-/-- An action of the integral multiplicative group on an affine scheme is equivariantly
-isomorphic to the spectrum action associated to an integer grading of its ring of global
-sections. -/
-theorem existsGradingIso
-    (X : Mod (Over (Spec (CommRingCat.of (ULift.{u} ℤ))))
-      MultiplicativeGroup.group.X)
-    [IsAffine X.X.left] :
-    ∃ (𝒜 : ℤ → Submodule ℤ Γ(X.X.left, ⊤)) (h𝒜 : GradedAlgebra 𝒜),
-      Nonempty (X ≅ @action _ _ 𝒜 h𝒜) := sorry
-
 end AlgebraicGeometry.GradedSpec

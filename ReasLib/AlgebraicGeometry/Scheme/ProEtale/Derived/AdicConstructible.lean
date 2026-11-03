@@ -93,13 +93,6 @@ variable [∀ {Y : Scheme.{u}} (U : Y.ProEt),
 
 variable (K : ProetaleDerived X Λ)
 
-/-- Every constructible pro-étale derived object on a Noetherian scheme with coefficients
-in a Noetherian ring is adic constructible with respect to the coefficient ideal. -/
-instance instIsAdicConstructible_of_isConstructible
-    [IsNoetherian X] [ProetaleDerived.IsConstructible I K] :
-    Derived.IsAdicConstructible I K :=
-  sorry
-
 end AlgebraicGeometry.Scheme.ProEt
 
 end

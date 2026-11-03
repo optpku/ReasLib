@@ -36,7 +36,5 @@ injectives. -/
   (inferInstance : EnoughInjectives (Ab(X)))
 
 /- Lemma 19.4.1 (2): injective embeddings in `Ab(X)` can be chosen functorially. -/
-@[stacks 01DG "functorial injective embeddings"] #check
-  (inferInstance : HasFunctorialInjectives (Ab(X)))
 
 end TopCat

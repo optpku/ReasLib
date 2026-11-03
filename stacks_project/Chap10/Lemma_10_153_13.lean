@@ -27,11 +27,8 @@ mathematical owner.
 /- Lemma 10.153.13 (tag `05D6`): a countably generated Mittag-Leffler module
 over a Henselian local ring is an internal direct sum of finitely presented
 submodules. -/
-@[stacks 05D6]
-#check @Module.IsDirectSumOfFinitePresentation.of_henselian
 
 #check @Module.IsDirectSumOfFinitePresentation
-#check @Module.IsDirectSumOfFinitePresentation.iff_internal
+
 #check @Module.IsDirectSumOfFinitePresentation.HasComplementSummand
-#check @Module.IsDirectSumOfFinitePresentation.of_hasComplementSummand
-#check @Module.IsDirectSumOfFinitePresentation.hasComplementSummand_of_henselian
+

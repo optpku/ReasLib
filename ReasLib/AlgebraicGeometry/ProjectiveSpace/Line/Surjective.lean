@@ -16,9 +16,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.ProjectiveLine
 
-/-- There exists a morphism from the complex affine line to the complex projective line
-that is surjective on underlying scheme points. -/
-theorem exists_surjective_from_affineLine :
-    ∃ f : affineLine ℂ ⟶ scheme ℂ, AlgebraicGeometry.Surjective f := sorry
-
 end AlgebraicGeometry.ProjectiveLine

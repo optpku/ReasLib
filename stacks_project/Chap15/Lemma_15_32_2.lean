@@ -25,5 +25,4 @@ quasi-regularity supplies its direct finite-generation specialization.
 -/
 
 /- Lemma 15.32.2, tag 07CW: a quasi-regular ideal is finitely generated. -/
-@[stacks 07CW "quasi-regular ideals are finitely generated"]
-#check @Ideal.IsQuasiRegularIdeal.fg
+

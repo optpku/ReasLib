@@ -33,12 +33,6 @@ abbrev flatOverProperty {S : Scheme.{u}} (Y : AlgebraicSpace S) :
     ObjectProperty (Over Y) :=
   MorphismProperty.overObj (@Flat S)
 
-/-- An object over `Y` satisfies `flatOverProperty Y` exactly when its structure
-morphism is flat. -/
-theorem flatOverProperty_iff {S : Scheme.{u}} (Y : AlgebraicSpace S) (Z : Over Y) :
-    flatOverProperty Y Z ↔ Flat Z.hom :=
-  sorry
-
 /-- The full subcategory of algebraic spaces whose structure morphism to `Y` is
 flat. -/
 abbrev FlatOver {S : Scheme.{u}} (Y : AlgebraicSpace S) : Type (u + 1) :=
@@ -50,12 +44,6 @@ namespace FlatOver
 over `Y`. -/
 abbrev inclusion {S : Scheme.{u}} (Y : AlgebraicSpace S) : FlatOver Y ⥤ Over Y :=
   (flatOverProperty Y).ι
-
-/-- The inclusion of a flat algebraic space over `Y` remembers its underlying
-object of `Over Y`. -/
-theorem inclusion_obj {S : Scheme.{u}} {Y : AlgebraicSpace S} (Z : FlatOver Y) :
-    (inclusion Y).obj Z = Z.obj :=
-  sorry
 
 /-- The structure morphism of an object of `FlatOver Y` is flat. -/
 instance instFlatHom {S : Scheme.{u}} {Y : AlgebraicSpace S} (Z : FlatOver Y) :

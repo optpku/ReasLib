@@ -36,9 +36,4 @@ abbrev geometricallySerreR (n : ℕ) : FieldAlgebraProperty.{u, v} :=
     ∀ (K : Type u) [Field K] [Algebra k K] [FiniteDimensional k K],
       SerreConditionR (K ⊗[k] A) n
 
-/-- Geometric Serre condition `(R_n)` satisfies the five formal-fiber permanence laws. -/
-@[stacks 0BIZ "geometric Serre R formal-fiber laws"]
-instance geometricallySerreR.formalFiberLaws (n : ℕ) :
-    (geometricallySerreR n : FieldAlgebraProperty.{u, u}).FormalFiberLaws := sorry
-
 end FieldAlgebraProperty

@@ -18,13 +18,3 @@ open CategoryTheory AlgebraicGeometry
 open AlgebraicGeometry.AlgebraicSpace.Simplicial
 open scoped MorphismOfTopoiIn
 
-#check (AlgebraicGeometry.AlgebraicSpace.Simplicial.spacesEtaleAugmentation :
-  ∀ {S : Scheme.{u}} (U : SimplicialObject (AlgebraicSpace S)) {X : AlgebraicSpace S}
-    (a : U ⟶ (Functor.const SimplexCategoryᵒᵖ).obj X),
-    MorphismOfTopoiIn (AlgebraicSpace.spacesEtaleTopology X) (spacesEtaleTotalTopology U))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Simplicial.spacesEtaleAugmentation_restrict :
-  ∀ {S : Scheme.{u}} (U : SimplicialObject (AlgebraicSpace S)) {X : AlgebraicSpace S}
-    (a : U ⟶ (Functor.const SimplexCategoryᵒᵖ).obj X) (n : SimplexCategory),
-    (spacesEtaleAugmentation U a)⁻¹ ⋙ spacesEtaleRestrict U n ≅
-      (AlgebraicSpace.spacesEtaleMorphismOfTopoi (a.app (Opposite.op n)))⁻¹)

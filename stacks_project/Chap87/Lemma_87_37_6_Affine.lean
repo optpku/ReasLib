@@ -67,9 +67,4 @@ abbrev IsDirectedAffineThickeningColimit {S : Scheme.{u}} {Λ : Type v} [Preorde
     [AlgebraicGeometry.IsAffine U.left],
     IsAffine (yoneda.obj U))
 
-#check (AlgebraicGeometry.AffineFormalAlgebraicSpace.IsAffine.instIsFormalAlgebraicSpace :
-    ∀ {S : Scheme.{u}}
-    (X : (Over S)ᵒᵖ ⥤ Type u) [IsAffine X],
-    IsFormalAlgebraicSpace X)
-
 end AlgebraicGeometry.AffineFormalAlgebraicSpace

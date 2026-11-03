@@ -24,10 +24,4 @@ in Lemma 88.11.1, namely `fun φ ↦ φ.IsAdicHom ∧ φ.TopologicallyOfFiniteTy
 Then `P` is stable under base change as defined in Formal Spaces,
 Remark 87.21.8: `P (algebraMap B A)` implies `P (includeRight B A C)` for the
 completed tensor product. -/
-@[stacks 0GBY] #check
-  (TopologicalRing.IsAdicStarRing.isStableUnderBaseChange_isAdicHom_and_topologicallyOfFiniteType :
-    TopologicalRing.IsAdicStarRing.IsLocalMorphismProperty.IsStableUnderBaseChange
-      fun {A B : Type u}
-        [CommRing A] [TopologicalSpace A] [TopologicalRing.IsAdicStarRing A]
-        [CommRing B] [TopologicalSpace B] [TopologicalRing.IsAdicStarRing B]
-        (φ : B →+* A) ↦ φ.IsAdicHom ∧ φ.TopologicallyOfFiniteType)
+

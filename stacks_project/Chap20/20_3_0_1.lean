@@ -45,15 +45,6 @@ variable (X : AlgebraicGeometry.RingedSpace.{u})
 on modules over a ringed space is naturally isomorphic to its evaluation on
 the lifted injective resolution `j′`. The source formula `RF = F ∘ j′` uses
 termwise application of `F` followed by localization in the target. -/
-@[stacks 05U3]
-#check
-  (CategoryTheory.HomotopyCategory.Plus.InjectiveResolutionFunctor.isIsomorphic_rightDerived_lift
-    DerivedCategory.Plus.Qh J j' h_lift
-    (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
-    F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnit :
-    IsIsomorphic F.rightDerivedFunctorPlus
-      (j' ⋙ HomotopyCategory.Plus.Injective.ι X.Modules ⋙
-        (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)))
 
 end RightDerivedEquation
 

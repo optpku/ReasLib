@@ -25,8 +25,4 @@ universe u
 
 /- Lemma 76.3.2: Let `S` be a scheme. Let `f : X ⟶ Y` be a radicial morphism of
 algebraic spaces over `S`. Then `f` is universally injective. -/
-@[stacks 0482]
-#check (AlgebraicGeometry.AlgebraicSpace.Radicial.universallyInjective :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    [AlgebraicGeometry.AlgebraicSpace.Radicial f] →
-      AlgebraicGeometry.AlgebraicSpace.UniversallyInjective f)
+

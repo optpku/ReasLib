@@ -16,12 +16,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidAlgebraicSpace.QCoh
 
-#check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.QCoh.forgetCoinductionAdjunction :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-      [AlgebraicSpace.Flat G.s.left] [AlgebraicSpace.Flat G.t.left]
-      [AlgebraicSpace.QuasiCompact G.s.left] [AlgebraicSpace.QuasiCompact G.t.left]
-      [AlgebraicSpace.QuasiSeparated G.s.left] [AlgebraicSpace.QuasiSeparated G.t.left],
-      forget G ⊣ coinduction G)
-
 end AlgebraicGeometry.GroupoidAlgebraicSpace.QCoh

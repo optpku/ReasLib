@@ -23,8 +23,4 @@ import StacksCheckRecall
 
 /- Lemma 15.27.1 (2): this canonical map is universally injective over a complete
 Noetherian ring. -/
-@[stacks 05BC "Lemma 15.27.1 (2)"]
-#check @AdicCompletion.directSumToPi_universallyInjective
 
-#check @AdicCompletion.directSumToPi_of
-#check @AdicCompletion.directSumToPi_comp_of

@@ -25,9 +25,4 @@ universe u
 algebraic spaces over `S`. Let `n : ℕ`. Assume `f` is locally of finite type.
 The set `W_n` of points of `Points X` at which the relative dimension of `f`
 is at most `n` is open in the canonical topology on `Points X`. -/
-@[stacks 04NT]
-#check (AlgebraicGeometry.AlgebraicSpace.isOpen_fiberDimensionLELocus :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (n : ℕ)
-    {τ : TopologicalSpace (Points X)} (hτ : IsPointsTopology X τ),
-    @IsOpen (Points X) τ (fiberDimensionLELocus f n))
+

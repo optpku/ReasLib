@@ -43,9 +43,6 @@ noncomputable def kernel (f : A ⟶ B) : FilteredObject C :=
 noncomputable def kernelι (f : A ⟶ B) : kernel f ⟶ A :=
   A.subobjectι (kernelSubobject f.hom)
 
-/-- The filtered kernel inclusion followed by the original morphism is zero. -/
-theorem kernelι_comp (f : A ⟶ B) : kernelι f ≫ f = 0 := sorry
-
 end Kernel
 
 section Cokernel
@@ -59,9 +56,6 @@ noncomputable def cokernel (f : A ⟶ B) : FilteredObject C :=
 /-- The canonical projection from the target to its filtered cokernel. -/
 noncomputable def toCokernel (f : A ⟶ B) : B ⟶ cokernel f :=
   B.toPushforward (Limits.cokernel.π f.hom)
-
-/-- The original filtered morphism followed by its cokernel projection is zero. -/
-theorem comp_toCokernel (f : A ⟶ B) : f ≫ toCokernel f = 0 := sorry
 
 end Cokernel
 

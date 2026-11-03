@@ -116,52 +116,6 @@ variable {B : Type v} [CommRing B] [Algebra A B]
 variable {Ω : Type v} [AddCommGroup Ω] [Module B Ω] [Module A Ω]
   [IsScalarTower A B Ω]
 
-/-- The explicit de Rham family descended to a quotient of Kähler differentials. -/
-noncomputable def descendedFamily
-    (π : Ω[B⁄A] →ₗ[B] Ω) (hπ : Function.Surjective π)
-    (δ : DifferentialOperator.DeRham.Family A B Ω[B⁄A])
-    (hδ : DifferentialOperator.DeRham.IsDifferential (KaehlerDifferential.D A B) δ)
-    (hcondition : DifferentialOperator.DeRham.KernelCondition π δ) :
-    DifferentialOperator.DeRham.Family A B Ω :=
-  DifferentialOperator.DeRham.Family.descend π
-    (fun p ↦ exteriorPower.form.mapRestrictScalars_surjective A π hπ p) δ
-    (DifferentialOperator.DeRham.KernelCondition.preservesKernel π hπ δ hδ.formula
-      (KaehlerDifferential.span_range_derivation A B) hcondition)
-
-/-- The explicit quotient family satisfies the de Rham differential conditions. -/
-theorem descendedFamily_isDifferential
-    (π : Ω[B⁄A] →ₗ[B] Ω) (hπ : Function.Surjective π)
-    (δ : DifferentialOperator.DeRham.Family A B Ω[B⁄A])
-    (hδ : DifferentialOperator.DeRham.IsDifferential (KaehlerDifferential.D A B) δ)
-    (hcondition : DifferentialOperator.DeRham.KernelCondition π δ) :
-    DifferentialOperator.DeRham.IsDifferential
-      (π.compDer (KaehlerDifferential.D A B))
-      (descendedFamily π hπ δ hδ hcondition) := by
-  exact DifferentialOperator.DeRham.Family.descend_isDifferential π
-    (fun p ↦ exteriorPower.form.mapRestrictScalars_surjective A π hπ p) δ hδ
-    (DifferentialOperator.DeRham.KernelCondition.preservesKernel π hπ δ hδ.formula
-      (KaehlerDifferential.span_range_derivation A B) hcondition)
-
-/-- The explicit quotient family is intertwined with the source family in every degree. -/
-theorem descendedFamily_descends
-    (π : Ω[B⁄A] →ₗ[B] Ω) (hπ : Function.Surjective π)
-    (δ : DifferentialOperator.DeRham.Family A B Ω[B⁄A])
-    (hδ : DifferentialOperator.DeRham.IsDifferential (KaehlerDifferential.D A B) δ)
-    (hcondition : DifferentialOperator.DeRham.KernelCondition π δ) :
-    DifferentialOperator.DeRham.Descends π δ
-      (descendedFamily π hπ δ hδ hcondition) := by
-  intro p
-  -- Pin the four scalar actions used by the degreewise descent construction.
-  letI : Module A (exteriorPower.form B Ω[B⁄A] p) :=
-    exteriorPower.form.moduleOfScalarTower p
-  letI : Module A (exteriorPower.form B Ω[B⁄A] (p + 1)) :=
-    exteriorPower.form.moduleOfScalarTower (p + 1)
-  letI : Module A (exteriorPower.form B Ω p) :=
-    exteriorPower.form.moduleOfScalarTower p
-  letI : Module A (exteriorPower.form B Ω (p + 1)) :=
-    exteriorPower.form.moduleOfScalarTower (p + 1)
-  apply LinearMap.descendOfSurjective_comp
-
 end KaehlerDifferential.DeRham
 
 /-- A connection on a `B`-module with values in a module of one-forms. -/
@@ -403,24 +357,5 @@ theorem deRhamComplex_d_succ (conn : Connection D M) (C : ExteriorCalculus D δ)
 end Connection
 
 namespace KaehlerDifferential.DeRham
-
-/-- A connection for a surjective quotient of Kähler differentials is integrable
-if its induced de Rham differential has vanishing degree-zero curvature. -/
-theorem integrableConnection_squaresToZero
-    {A : Type u} [CommRing A]
-    {B : Type v} [CommRing B] [Algebra A B]
-    {Ω : Type v} [AddCommGroup Ω] [Module B Ω] [Module A Ω]
-    [IsScalarTower A B Ω]
-    {M : Type v} [AddCommGroup M] [Module B M]
-    (π : Ω[B⁄A] →ₗ[B] Ω) (hπ : Function.Surjective π)
-    (δ : DifferentialOperator.DeRham.Family A B Ω[B⁄A])
-    (hδ : DifferentialOperator.DeRham.IsDifferential (KaehlerDifferential.D A B) δ)
-    (hcondition : DifferentialOperator.DeRham.KernelCondition π δ)
-    (C : ExteriorCalculus (π.compDer (KaehlerDifferential.D A B))
-      (descendedFamily π hπ δ hδ hcondition))
-    (conn : Connection (π.compDer (KaehlerDifferential.D A B)) M)
-    (hconn : Connection.IsIntegrable conn C) :
-    Connection.SquaresToZero conn C :=
-  Connection.squaresToZero_of_isIntegrable conn C hconn
 
 end KaehlerDifferential.DeRham

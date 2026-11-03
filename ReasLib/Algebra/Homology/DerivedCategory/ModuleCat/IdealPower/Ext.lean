@@ -97,17 +97,6 @@ abbrev denominator
       (⊤ : Submodule A (reducedExtOverBase I M N i m))).comap
     (power I M N i c m).subtype
 
-/-- For admissible indices, the cross-index denominator maps back to the ambient `I ^ n` part.
-This is the source-facing bridge to the generic ideal-power submodule API. -/
-@[stacks 0EGZ "cross-index denominator equals the ambient ideal-power part"]
-theorem denominator_map_subtype
-    (I : Ideal A) (M N : ModuleCat.{v} A)
-    [IsNoetherianRing A] [Small.{v} A] [Module.Finite A M] [Module.Finite A N]
-    (i c : ℕ) (m n : ℕ+) (h : c ≤ (n : ℕ)) :
-    (denominator I M N i c m n).map (power I M N i c m).subtype =
-      I ^ (n : ℕ) •
-        (⊤ : Submodule A (reducedExtOverBase I M N i m)) := sorry
-
 /-- The cross-index source `I ^ c E_m / I ^ n E_m`, represented without an invalid change of
 base ring.  For the admissible indices below, `c ≤ n`, so the denominator is exactly the
 `I ^ n`-part of `E_m`. -/
@@ -198,35 +187,5 @@ def HasUniformTorsionBound
         (↑(I ^ D.cutoff) : Set A)
 
 end CrossIndexComparison
-
-/-- Remark 15.101.9 (0EGZ): the reduced Ext stages admit cross-index comparison maps for
-`m ≫ n ≫ 0`, with uniformly `I ^ c`-torsion kernel and cokernel. -/
-@[stacks 0EGZ "existence of auxiliary bounded cross-index Ext maps"]
-theorem existsCrossIndexComparison
-    [IsNoetherianRing A] [Small.{v} A]
-    (I : Ideal A) (M N : ModuleCat.{v} A) [Module.Finite A M] [Module.Finite A N] (i : ℕ) :
-    ∃ D : CrossIndexComparison I M N i, D.HasUniformTorsionBound := sorry
-
-/-- The Ext comparison admits a raw representative whose stage maps have a uniform eventual
-kernel/cokernel torsion bound.  HomRepresentative.isIso_quotientMap_iff turns this bound into
-an isomorphism after quotienting by promotion. -/
-@[stacks 0EGY "bounded representative of the Ext comparison"]
-theorem existsComparisonRepresentative
-    [IsNoetherianRing A] [Small.{v} A]
-    (I : Ideal A) (M N : ModuleCat.{v} A) [Module.Finite A M] [Module.Finite A N] (i : ℕ) :
-    ∃ f : HomRepresentative (extQuotientSystem I M N i) (extReductionSystem I M N i),
-      HomRepresentative.HasUniformTorsionBound f := sorry
-
-/-- Lemma 15.101.8 (0EGY): the Ext quotient system and reduced-ring Ext system define isomorphic
-objects in the quotient category of finite ideal-power module systems. -/
-@[stacks 0EGY "comparison of Ext systems over ideal-power quotients"]
-theorem extQuotientSystem_isomorphic_extReductionSystem
-    [IsNoetherianRing A] [Small.{v} A]
-    (I : Ideal A) (M N : ModuleCat.{v} A) [Module.Finite A M] [Module.Finite A N] (i : ℕ) :
-    IsIsomorphic
-      ((IadicFiniteModuleSystem.Category.quotient A I).obj
-        (extQuotientSystem I M N i))
-      ((IadicFiniteModuleSystem.Category.quotient A I).obj
-        (extReductionSystem I M N i)) := sorry
 
 end IadicFiniteModuleSystem.Ext

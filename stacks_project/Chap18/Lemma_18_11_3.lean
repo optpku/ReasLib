@@ -45,4 +45,4 @@ on one site induce the canonical Hom-set equivalence. -/
   extendScalars α ⊣ SheafOfModules.restrictScalars α)
 
 /- The owner API exposes the forward-map formula through the adjunction unit. -/
-#check extendRestrictHomEquiv_apply α 𝒢 ℱ
+

@@ -23,5 +23,4 @@ intermediate field.
 
 /- Lemma 10.158.3: independent absolute differentials force the chosen `p`-th roots to contribute
 degree `p ^ n`. -/
-@[stacks 07DZ]
-#check @KaehlerDifferential.Frobenius.relfinrank_adjoin_pthRoots_eq_pow
+

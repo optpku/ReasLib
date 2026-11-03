@@ -24,15 +24,5 @@ namespace CategoryTheory
 
 /- Definition 8.4.1: a stack over `(C, J)` is a fibered category whose canonical fiber
 pseudofunctor satisfies the stack condition for `J`. -/
-@[stacks 026F "stack condition for a fibered category"]
-#check @IsStack.OnSite
-#check @IsStack.OnSite.iff_stack
-#check @IsStack.OnSite.toPrestack
-#check @IsPrestack.OnSite.iff_prestack
-#check @IsPrestack.OnSite.sheafHom
-
-#check @Pseudofunctor.StrongTrans.descentFunctor
-#check @FiberedCategoryOver.Descent.functor
-#check @FiberedCategoryOver.Descent.Cover.functor
 
 end CategoryTheory

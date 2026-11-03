@@ -36,13 +36,6 @@ namespace DerivedCategory
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [HasDerivedCategory.{w} 𝒜]
 
-/-- Stacks 015C: a morphism in `DerivedCategory 𝒜` is invertible exactly when
-every cohomology functor maps it to an isomorphism. -/
-@[stacks 015C]
-theorem isIso_iff_homology_map_isIso
-    {X Y : DerivedCategory 𝒜} (f : X ⟶ Y) :
-    IsIso f ↔ ∀ i : ℤ, IsIso ((DerivedCategory.homologyFunctor 𝒜 i).map f) := sorry
-
 end DerivedCategory
 
 end CategoryTheory

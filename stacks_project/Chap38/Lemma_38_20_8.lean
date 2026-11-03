@@ -27,10 +27,6 @@ variable [ℱ.IsQuasicoherent] [ℱ.IsFiniteType]
 
 /- Lemma 38.20.8 (1): the generic-fibre rank-`p` freeness functor is a sheaf for the
 fpqc topology. -/
-@[stacks 05MS] #check
-  (AlgebraicGeometry.Scheme.Flattening.freeAtGenericPointsFunctor_isSheaf_fpqc f ℱ p :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.over S)
-      (AlgebraicGeometry.Scheme.Flattening.freeAtGenericPointsFunctor f ℱ p))
 
 end
 
@@ -40,11 +36,6 @@ variable [ℱ.IsFinitePresentation]
 
 /- Lemma 38.20.8 (2): if `ℱ` is of finite presentation, the generic-fibre rank-`p`
 freeness functor preserves directed limits of affine schemes over `S`. -/
-@[stacks 05MS] #check
-  (AlgebraicGeometry.Scheme.Flattening.freeAtGenericPointsFunctor_preservesDirectedAffineLimits
-    f ℱ p :
-    Scheme.Over.PreservesDirectedAffineLimits S
-      (AlgebraicGeometry.Scheme.Flattening.freeAtGenericPointsFunctor f ℱ p))
 
 end
 

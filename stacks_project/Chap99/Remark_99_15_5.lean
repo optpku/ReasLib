@@ -35,9 +35,5 @@ variable {S : Scheme.{u}} (B : AlgebraicSpace S)
 /- Remark 99.15.5: the category `CurvesGroupoidsOver B` of pairs
 `(X ⟶ S in Curves.Obj, h : S ⟶ B)` sits in a 2-fibre product square over
 `Curves.p : Curves.Obj S ⥤ Over S` along `SchemeOver B ⥤ Over S`. -/
-@[stacks 0D54] #check
-  (CategoryTheory.Limits.CategoricalPullback.CostructuredArrow.instSquareIsBilimit
-    (Curves.p S) (ofOverFunctor S) B :
-    CatCommSqOver.Resized.IsBilimit (CurvesGroupoidsOver.square B))
 
 end AlgebraicGeometry.AlgebraicSpace.Spaces

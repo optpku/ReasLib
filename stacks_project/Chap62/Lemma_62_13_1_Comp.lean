@@ -19,8 +19,3 @@ open AlgebraicGeometry CategoryTheory
 
 universe u
 
-#check (AlgebraicGeometry.Scheme.Hom.CyclesOnFibers.comp :
-  ∀ {X Y S : Scheme.{u}} {f : X ⟶ Y} {p : Y ⟶ S}
-    [LocallyOfFiniteType f] [LocallyOfFiniteType p] {r e : ℤ},
-    Scheme.Hom.CyclesOnFibers f r → Scheme.Hom.CyclesOnFibers p e →
-      Scheme.Hom.CyclesOnFibers (f ≫ p) (r + e))

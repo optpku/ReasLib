@@ -29,11 +29,4 @@ namespace CategoryTheory.FilteredObject
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCokernels C]
 
-/-- Quotienting a filtered object by a fixed stage is an additive functor. -/
-@[stacks 0121 "additivity of the filtration quotient functor"]
-noncomputable instance quotientFunctor_additive (p : ℤ) :
-    (quotientFunctor (C := C) p).Additive := sorry
-
-#synth (quotientFunctor (C := C) 0).Additive
-
 end CategoryTheory.FilteredObject

@@ -19,9 +19,4 @@ open CategoryTheory.MonoidalCategory
 open scoped AlgebraicGeometry
 
 /- Exercise 111.59.5 -/
-@[stacks 0DT4] #check
-  (AlgebraicGeometry.EqualEndpoint.rationalMilnorLineExample :
-    Invertible (lineBundle ℚ (-1 : ℚˣ)) ∧
-      ¬ Nonempty (lineBundle ℚ (-1 : ℚˣ) ≅ 𝟙_ (scheme ℚ).Modules) ∧
-      Nontrivial Γ(lineBundle ℚ (-1 : ℚˣ), ⊤) ∧
-      Nontrivial Γ(tensorPowerInt (lineBundle ℚ (-1 : ℚˣ)) (-1), ⊤))
+

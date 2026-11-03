@@ -28,22 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- A closed subscheme cut out by a Fitting ideal sheaf of a finitely presented module is of
-finite presentation over the ambient scheme. -/
-theorem fittingClosedSubscheme_hom_finitePresentation
-    {S : Scheme.{u}} (F : S.Modules) [F.IsFinitePresentation] (r : ℕ) :
-    Hom.FinitePresentation (fittingIdealSheaf F r).subschemeι := sorry
-
-/-- The complement of a Fitting closed subscheme of a finitely presented module is of finite
-presentation over the ambient scheme. -/
-theorem fittingOpenComplement_hom_finitePresentation
-    {S : Scheme.{u}} (F : S.Modules) [F.IsFinitePresentation] (r : ℕ) :
-    Hom.FinitePresentation (fittingOpenComplement F r).ι := sorry
-
-/-- Every successive Fitting rank locus of a finitely presented module is of finite
-presentation over the ambient scheme. -/
-theorem fittingRankLocus_hom_finitePresentation
-    {S : Scheme.{u}} (F : S.Modules) [F.IsFinitePresentation] (r : ℕ) :
-    Hom.FinitePresentation (fittingRankLocusι F r) := sorry
-
 end AlgebraicGeometry.Scheme

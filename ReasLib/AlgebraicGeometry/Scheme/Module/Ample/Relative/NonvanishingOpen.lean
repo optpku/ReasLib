@@ -28,12 +28,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- For a universally closed morphism, the nonvanishing open of a global section of a
-relatively ample module is affine over the base. -/
-theorem RelativelyAmple.isAffineHom_sectionNonvanishingOpen
-    {X S : Scheme.{u}} {f : X ⟶ S} {L : X.Modules}
-    [h : RelativelyAmple f L] [UniversallyClosed f]
-    (s : Γ(L, ⊤)) :
-    IsAffineHom ((h.invertible.sectionNonvanishingOpen s).ι ≫ f) := sorry
-
 end AlgebraicGeometry

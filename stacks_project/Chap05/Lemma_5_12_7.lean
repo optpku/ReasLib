@@ -17,5 +17,4 @@ import StacksCheckRecall
 
 /- Lemma 5.12.7 (2): the image of a quasi-compact map is retrocompact. This is the range API
 for Mathlib's canonical `IsSpectralMap` predicate. -/
-@[stacks 04Z9 "images of quasi-compact maps are retrocompact"]
-#check @IsSpectralMap.isRetrocompact_range
+

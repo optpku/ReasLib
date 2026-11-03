@@ -31,10 +31,4 @@ noncomputable def liftOfSurjective {X Y : CompHaus.{u}} {Z : Stonean.{u}}
     (e : Z.compHaus ⟶ Y) (f : X ⟶ Y) (hf : Surjective f) : Z.compHaus ⟶ X :=
   @CompHaus.lift X Y Z e f ((CompHaus.epi_iff_surjective f).2 hf)
 
-/-- The explicit-surjectivity Stonean lift commutes with the map it lifts through. -/
-@[reassoc]
-theorem liftOfSurjective_lifts {X Y : CompHaus.{u}} {Z : Stonean.{u}}
-    (e : Z.compHaus ⟶ Y) (f : X ⟶ Y) (hf : Surjective f) :
-    liftOfSurjective e f hf ≫ f = e := sorry
-
 end CompHaus

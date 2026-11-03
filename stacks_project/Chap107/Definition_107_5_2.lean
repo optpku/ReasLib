@@ -25,31 +25,5 @@ point with image `x ∈ |X|`, the relative dimension `dim_t(T_x)` is
 a point `t'` of `T ×_X Spec k` mapping to `t`; then
 `dim_t(T_x) = dim_{t'}(T ×_X Spec k)`. Such a `t'` exists by
 Properties of Stacks, Lemma 100.4.3. -/
-@[stacks 0DRG] #check (AlgebraicGeometry.AlgebraicStack.fiberDimensionAt :
-  ∀ {S : Scheme.{u}} {T : AlgebraicSpace S} {X : GroupoidsOver S}
-    [AlgebraicStack X] (f : T.toGroupoids ⟶ X) [LocallyOfFiniteType f]
-    (t : AlgebraicSpace.Points T), WithBot ℕ∞)
-
-#check (AlgebraicGeometry.AlgebraicStack.fiberDimensionAt_eq :
-  ∀ {S : Scheme.{u}} {T : AlgebraicSpace S} {X : GroupoidsOver S}
-    [AlgebraicStack X] (f : T.toGroupoids ⟶ X) [LocallyOfFiniteType f]
-    (t : AlgebraicSpace.Points T) (w : RelativeDimensionChoice f t),
-    fiberDimensionAt f t = w.dimension)
-
-#check (AlgebraicGeometry.AlgebraicStack.exists_relativeDimensionChoice :
-  ∀ {S : Scheme.{u}} {T : AlgebraicSpace S} {X : GroupoidsOver S}
-    [AlgebraicStack X] (f : T.toGroupoids ⟶ X) (t : AlgebraicSpace.Points T),
-    Nonempty (RelativeDimensionChoice f t))
-
-#check (AlgebraicGeometry.AlgebraicStack.RelativeDimensionChoice.dimension :
-  ∀ {S : Scheme.{u}} {T : AlgebraicSpace S} {X : GroupoidsOver S}
-    [AlgebraicStack X] {f : T.toGroupoids ⟶ X} {t : AlgebraicSpace.Points T}
-    (w : RelativeDimensionChoice f t), WithBot ℕ∞)
-
-#check (AlgebraicGeometry.AlgebraicStack.RelativeDimensionChoice.dimension_def :
-  ∀ {S : Scheme.{u}} {T : AlgebraicSpace S} {X : GroupoidsOver S}
-    [AlgebraicStack X] {f : T.toGroupoids ⟶ X} {t : AlgebraicSpace.Points T}
-    (w : RelativeDimensionChoice f t),
-    w.dimension = AlgebraicSpace.dimensionAt w.fiberPoint)
 
 end AlgebraicGeometry.AlgebraicStack

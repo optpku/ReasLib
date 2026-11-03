@@ -25,21 +25,4 @@ open Set TopologicalSpace
 
 namespace Topology.WithLowerSet
 
-/-- Example 5.9.5: the opens of the lower-set topology on positive naturals are empty, an initial
-segment, or the whole space. -/
-@[stacks 02HZ "open sets of the positive-integer lower-set topology"]
-theorem pnat_isOpen_iff (s : Set (Topology.WithLowerSet ℕ+)) :
-    IsOpen s ↔ s = ∅ ∨ (∃ n : ℕ+, s = Iic (toLowerSet n)) ∨ s = univ := sorry
-
-/-- Example 5.9.5: positive naturals with the lower-set topology form a locally Noetherian
-space. -/
-@[stacks 02HZ "local Noetherianity of the positive-integer lower-set topology"]
-instance pnatLocallyNoetherianSpace :
-    LocallyNoetherianSpace (Topology.WithLowerSet ℕ+) := sorry
-
-/-- Example 5.9.5: positive naturals with the lower-set topology have no closed points. -/
-@[stacks 02HZ "absence of closed points in the positive-integer lower-set topology"]
-theorem pnat_closedPoints_eq_empty :
-    closedPoints (Topology.WithLowerSet ℕ+) = ∅ := sorry
-
 end Topology.WithLowerSet

@@ -29,38 +29,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-#check (AlgebraicGeometry.ofSwitchedComparison :
-  ∀ {S : Scheme.{u}} {X U : GroupoidsOver S} (f : U ⟶ X) {T : Over S}
-    (a b : U.p.Fiber T),
-    ((fiberFunctor f T).obj b ≅ (fiberFunctor f T).obj a) →
-      (fiberFunctor f T) ⊡ (fiberFunctor f T))
-
-#check (AlgebraicGeometry.ofSwitchedComparison_fst :
-  ∀ {S : Scheme.{u}} {X U : GroupoidsOver S} (f : U ⟶ X) {T : Over S}
-    (a b : U.p.Fiber T)
-    (α : (fiberFunctor f T).obj b ≅ (fiberFunctor f T).obj a),
-    (AlgebraicGeometry.ofSwitchedComparison f a b α).fst = b)
-
-#check (AlgebraicGeometry.ofSwitchedComparison_snd :
-  ∀ {S : Scheme.{u}} {X U : GroupoidsOver S} (f : U ⟶ X) {T : Over S}
-    (a b : U.p.Fiber T)
-    (α : (fiberFunctor f T).obj b ≅ (fiberFunctor f T).obj a),
-    (AlgebraicGeometry.ofSwitchedComparison f a b α).snd = a)
-
-#check (AlgebraicGeometry.ofSwitchedComparison_iso :
-  ∀ {S : Scheme.{u}} {X U : GroupoidsOver S} (f : U ⟶ X) {T : Over S}
-    (a b : U.p.Fiber T)
-    (α : (fiberFunctor f T).obj b ≅ (fiberFunctor f T).obj a),
-    (AlgebraicGeometry.ofSwitchedComparison f a b α).iso = α)
-
-#check (AlgebraicGeometry.canonicalHom :
-  ∀ {S : Scheme.{u}} {X U : GroupoidsOver S} (f : U ⟶ X) {T : Over S}
-    (φ : (fiberFunctor f T) ⊡ (fiberFunctor f T)),
-    (fiberFunctor f T).obj φ.snd ⟶ (fiberFunctor f T).obj φ.fst)
-
-#check (AlgebraicGeometry.canonicalHom_apply :
-  ∀ {S : Scheme.{u}} {X U : GroupoidsOver S} (f : U ⟶ X) {T : Over S}
-    (φ : (fiberFunctor f T) ⊡ (fiberFunctor f T)),
-    AlgebraicGeometry.canonicalHom f φ = φ.iso.inv)
-
 end AlgebraicGeometry

@@ -19,13 +19,4 @@ variable {X : Scheme.{u}} [IsIntegral X]
 
 /- Lemma (0HAG). Generic rank r is equivalent to section-module rank r on
 every nonempty affine open, and to that condition on some nonempty affine open. -/
-@[stacks 0HAG] #check
-  (AlgebraicGeometry.Scheme.Modules.genericRank_affine_tfae :
-    ∀ (F : X.Modules) [F.IsQuasicoherent] (r : Cardinal.{u}),
-    List.TFAE [
-      genericRank F = r,
-      ∀ U : X.affineOpens, Nonempty (U : X.Opens) →
-        Module.rank Γ(X, U) Γ(F, U) = r,
-      ∃ U : X.affineOpens, Nonempty (U : X.Opens) ∧
-        Module.rank Γ(X, U) Γ(F, U) = r
-    ])
+

@@ -46,31 +46,7 @@ def evaluation (A : Type u) [Category.{v} A] (Delta : SimplexCategory) :
     CosimplicialObject A ⥤ A :=
   (CategoryTheory.evaluation SimplexCategory A).obj Delta
 
-/-- Cosimplicial evaluation returns the value at the chosen simplex. -/
-@[simp, stacks 018Z "cosimplicial evaluation on objects"]
-theorem evaluation_obj (A : Type u) [Category.{v} A] (Delta : SimplexCategory)
-    (X : CosimplicialObject A) :
-    (evaluation A Delta).obj X = X.obj Delta := sorry
-
-/-- Cosimplicial evaluation sends a natural transformation to its chosen component. -/
-@[simp, stacks 018Z "cosimplicial evaluation on morphisms"]
-theorem evaluation_map (A : Type u) [Category.{v} A] (Delta : SimplexCategory)
-    {X Y : CosimplicialObject A} (f : X ⟶ Y) :
-    (evaluation A Delta).map f = f.app Delta := sorry
-
 namespace evaluation
-
-/-- Evaluation of cosimplicial objects preserves zero morphisms. -/
-@[stacks 018Z "cosimplicial evaluation preserves zero morphisms"]
-instance preservesZeroMorphisms (A : Type u) [Category.{v} A] [HasZeroMorphisms A]
-    (Delta : SimplexCategory) :
-    (evaluation A Delta).PreservesZeroMorphisms := sorry
-
-/-- Evaluation of cosimplicial objects is additive when the target category is preadditive. -/
-@[stacks 018Z "cosimplicial evaluation is additive"]
-instance additive (A : Type u) [Category.{v} A] [Preadditive A]
-    (Delta : SimplexCategory) :
-    (evaluation A Delta).Additive := sorry
 
 end evaluation
 

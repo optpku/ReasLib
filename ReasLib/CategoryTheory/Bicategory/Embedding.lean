@@ -80,24 +80,12 @@ class IsEmbedding (F : StrictPseudofunctor B C) : Prop where
 
 attribute [instance] IsEmbedding.mapFunctor_isEmbedding
 
-/-- A strict pseudofunctor is an embedding exactly when it is injective on objects and each
-induced hom functor is a categorical embedding. -/
-theorem isEmbedding_iff (F : StrictPseudofunctor B C) :
-    F.IsEmbedding ↔ Function.Injective F.obj ∧
-      ∀ X Y : B, (F.mapFunctor X Y).IsEmbedding := sorry
 /- Proof strategy: extract the two class fields forward and use them to construct
 `StrictPseudofunctor.IsEmbedding` backward. -/
 
-/-- A strict pseudofunctor embedding is injective on `1`-morphisms. -/
-theorem IsEmbedding.map_injective (F : StrictPseudofunctor B C) [F.IsEmbedding]
-    {X Y : B} : Function.Injective (fun f : X ⟶ Y ↦ F.map f) := sorry
 /- Proof strategy: apply `Functor.IsEmbedding.obj_injective` to the categorical embedding
 `F.mapFunctor X Y`; its object action is definitionally `F.map`. -/
 
-/-- A strict pseudofunctor embedding is injective on `2`-morphisms. -/
-theorem IsEmbedding.map₂_injective (F : StrictPseudofunctor B C) [F.IsEmbedding]
-    {X Y : B} {f g : X ⟶ Y} :
-    Function.Injective (fun η : f ⟶ g ↦ F.map₂ η) := sorry
 /- Proof strategy: use `(F.mapFunctor X Y).map_injective`; its `Faithful` instance is inherited
 from `IsEmbedding.mapFunctor_isEmbedding X Y`, and its morphism action is `F.map₂`. -/
 
@@ -110,13 +98,9 @@ universe w₁ v₁ u₁
 variable {D : Type u₁} [Bicategory.{w₁, v₁} D]
 variable {P Q : ObjectProperty D}
 
-/-- The canonical inclusion of a full subbicategory is an equality-level embedding. -/
-instance ιIsEmbedding (P : ObjectProperty D) : (ι P).IsEmbedding := sorry
 /- Proof strategy: subtype coercion is injective on objects; each hom functor is faithful, and
 its object map merely removes the `InducedBicategory.Hom` wrapper. -/
 
-/-- An inclusion induced by `P ≤ Q` is an equality-level embedding. -/
-instance ιOfLEIsEmbedding (h : P ≤ Q) : (ιOfLE h).IsEmbedding := sorry
 /- Proof strategy: equality of target subtype objects implies equality of their ambient values;
 the hom functors again only remove and rebuild induced-hom wrappers. -/
 

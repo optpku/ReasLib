@@ -29,15 +29,4 @@ variable {X : Scheme.{v}}
         (SheafOfModules.isCoherent X.ringCatSheaf)) → ℤ →
     PNatInverseSystem X.Modules)
 
-#check (cohomology_stage :
-  ∀ (K : PNatInverseSystem
-      (@DerivedCategory.Bounded.CohomologyIn X.Modules _ _
-        (AlgebraicGeometry.Scheme.Modules.schemeModulesHasDerivedCategory X)
-        (SheafOfModules.isCoherent X.ringCatSheaf)))
-    (p : ℤ) (n : ℕ+),
-    (cohomology K p).stage n =
-      ((@DerivedCategory.Bounded.CohomologyIn.Homology.functor X.Modules _ _
-        (AlgebraicGeometry.Scheme.Modules.schemeModulesHasDerivedCategory X)
-        (SheafOfModules.isCoherent X.ringCatSheaf) p).obj (K.stage n)).obj)
-
 end AlgebraicGeometry.Scheme.ModuleDerived.BoundedSystem

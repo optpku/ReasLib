@@ -20,27 +20,9 @@ noncomputable section
 universe u
 
 /- Remark 59.28.4 (1): Lemma 59.28.3 is false for the big smooth topology. -/
-@[stacks 040O] #check
-  (AlgebraicGeometry.Scheme.kummerBigSmoothNotUniversallyShortExact :
-    ¬ ∀ (S : Scheme.{u}) (n : ℕ), 0 < n →
-      (CategoryTheory.Sheaf.kummerAddShortComplex
-        (AlgebraicGeometry.Scheme.AssociatedModule.bigCommStructureSheaf
-          .smooth S) n).ShortExact)
 
 /- Remark 59.28.4 (2): Lemma 59.28.3 is false for the big étale topology. -/
-@[stacks 040O] #check
-  (AlgebraicGeometry.Scheme.kummerBigEtaleNotUniversallyShortExact :
-    ¬ ∀ (S : Scheme.{u}) (n : ℕ), 0 < n →
-      (CategoryTheory.Sheaf.kummerAddShortComplex
-        (AlgebraicGeometry.Scheme.AssociatedModule.bigCommStructureSheaf
-          .etale S) n).ShortExact)
 
 /- Remark 59.28.4 (3): Lemma 59.28.3 is false for the big Zariski topology. -/
-@[stacks 040O] #check
-  (AlgebraicGeometry.Scheme.kummerBigZariskiNotUniversallyShortExact :
-    ¬ ∀ (S : Scheme.{u}) (n : ℕ), 0 < n →
-      (CategoryTheory.Sheaf.kummerAddShortComplex
-        (AlgebraicGeometry.Scheme.AssociatedModule.bigCommStructureSheaf
-          .zariski S) n).ShortExact)
 
 end

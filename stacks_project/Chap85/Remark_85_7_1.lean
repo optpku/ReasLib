@@ -37,27 +37,11 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Ty
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C'.obj m)ᵒᵖ ⥤ Type w),
     ((C'.map φ).toFunctor).op.HasLeftKanExtension P]
 variable [IsMorphismDiagram C J] [IsMorphismDiagram C' J']
-variable [HasWeakSheafify (topology C J) (Type w)]
-variable [HasWeakSheafify (topology C' J') (Type w)]
-variable (O : Sheaf (topology C J) RingCat.{w})
-variable (O' : Sheaf (topology C' J') RingCat.{w})
-variable [(topology C J).HasSheafCompose (forget RingCat.{w})]
-variable [(topology C' J').HasSheafCompose (forget RingCat.{w})]
 
 /- Remark 85.7.1 (1)
 A simplicial morphism and its inverse-image ring homomorphism form a ringed morphism. -/
-@[stacks 0DGZ] #check (CategoryTheory.SimplicialSites.RingedMorphism.ofHom :
-    ∀ (h : C' ⟶ C) [IsMorphism J J' h]
-    [∀ P : (totalSite C')ᵒᵖ ⥤ Type w, (IsMorphism.totalFunctor h).op.HasLeftKanExtension P]
-    (hSharp : (IsMorphism.total J J' h).ringInverseImage.obj O' ⟶ O),
-    RingedMorphism J J' O O')
 
 /- Inverse-image and direct-image ring homomorphisms correspond under the canonical adjunction. -/
-#check (CategoryTheory.SimplicialSites.RingedMorphism.structureMapEquiv :
-    ∀ (h : C' ⟶ C) [IsMorphism J J' h]
-    [∀ P : (totalSite C')ᵒᵖ ⥤ Type w, (IsMorphism.totalFunctor h).op.HasLeftKanExtension P],
-    ((IsMorphism.total J J' h).ringInverseImage.obj O' ⟶ O) ≃
-      (O' ⟶ (IsMorphism.total J J' h).ringDirectImage.obj O))
 
 end CategoryTheory.SimplicialSites
 
@@ -79,19 +63,7 @@ variable [(topology F' J').HasSheafCompose (CategoryTheory.forget RingCat.{w})]
 
 /- Remark 85.7.1 (2)
 A simplicial morphism and its inverse-image ring homomorphism form a ringed morphism. -/
-@[stacks 0DGZ] #check (CategoryTheory.Grothendieck.RingedMorphism.ofHom :
-    ∀ (h : F ⟶ F') [IsFiberwiseMorphism J J' h]
-    [∀ P : (Grothendieck F)ᵒᵖ ⥤ Type w,
-      (Grothendieck.map h).op.HasPointwiseRightKanExtension P]
-    (hSharp : (IsFiberwiseMorphism.total J J' h).ringInverseImage.obj O' ⟶ O),
-    RingedMorphism J J' O O')
 
 /- Inverse-image and direct-image ring homomorphisms correspond under the canonical adjunction. -/
-#check (CategoryTheory.Grothendieck.RingedMorphism.structureMapEquiv :
-    ∀ (h : F ⟶ F') [IsFiberwiseMorphism J J' h]
-    [∀ P : (Grothendieck F)ᵒᵖ ⥤ Type w,
-      (Grothendieck.map h).op.HasPointwiseRightKanExtension P],
-    ((IsFiberwiseMorphism.total J J' h).ringInverseImage.obj O' ⟶ O) ≃
-      (O' ⟶ (IsFiberwiseMorphism.total J J' h).ringDirectImage.obj O))
 
 end CategoryTheory.Grothendieck

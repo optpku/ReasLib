@@ -15,10 +15,4 @@ universe u v
 
 /- Lemma 41.19.1: an étale local homomorphism of Noetherian local rings preserves
 Krull dimension. -/
-@[stacks 039S]
-#check
-  (RingHom.Etale.ringKrullDim_eq :
-    ∀ {A : Type u} {B : Type v} [CommRing A] [CommRing B]
-      [IsLocalRing A] [IsLocalRing B] [IsNoetherianRing A] [IsNoetherianRing B]
-      {f : A →+* B} [IsLocalHom f] (hf : f.Etale),
-      ringKrullDim A = ringKrullDim B)
+

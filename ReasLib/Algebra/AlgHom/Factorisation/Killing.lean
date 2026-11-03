@@ -56,34 +56,10 @@ def of (F : AlgHom.Factorisation.Smooth f)
   { base := F
     kills := kills }
 
-/-- Forgetting the ideal-killing condition recovers the supplied smooth
-factorisation. -/
-@[simp]
-theorem base_of (F : AlgHom.Factorisation.Smooth f)
-    {kills : J ≤ RingHom.ker F.fromSource.toRingHom} :
-    (of F kills).base = F := sorry
-
-/-- The smoothness, triangle law, and ideal-killing property carried by the
-refined factorisation. -/
-@[stacks 07CL "ideal-killing factorisation specification"]
-theorem spec (F : Killing f J) :
-    Algebra.Smooth R F.mid ∧ F.toTarget.comp F.fromSource = f ∧
-      J ≤ RingHom.ker F.fromSource.toRingHom := sorry
-
 /-- Forget the ideal-killing condition while retaining finite presentation
 of the midpoint. -/
 def toFinite (F : Killing f J) : AlgHom.Factorisation.Finite f :=
   F.base.toFinite
-
-/-- Forgetting the ideal-killing condition preserves the source map. -/
-@[simp]
-theorem fromSource_toFinite (F : Killing f J) :
-    F.toFinite.fromSource = F.fromSource := sorry
-
-/-- Forgetting the ideal-killing condition preserves the target map. -/
-@[simp]
-theorem toTarget_toFinite (F : Killing f J) :
-    F.toFinite.toTarget = F.toTarget := sorry
 
 end Killing
 

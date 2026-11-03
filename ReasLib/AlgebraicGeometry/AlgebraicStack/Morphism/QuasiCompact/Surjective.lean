@@ -27,21 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.QuasiCompact
 
-/-- If the first factor of a composite of morphisms of algebraic stacks is
-surjective and the composite is quasi-compact, then the second factor is
-quasi-compact. -/
-theorem of_comp_surjective {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (q : Y ⟶ Z) [Surjective f] [QuasiCompact (f ≫ q)] :
-    QuasiCompact q :=
-  sorry
-
-/-- Quasi-compactness of `q : Y ⟶ Z` follows from surjectivity of `f : X ⟶ Y`
-and quasi-compactness of a 2-isomorphic hypotenuse `p ≅ f ≫ q`. -/
-theorem of_two_commute {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (p : X ⟶ Z) (q : Y ⟶ Z) (α : p ≅ f ≫ q)
-    [Surjective f] [QuasiCompact p] : QuasiCompact q :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.QuasiCompact

@@ -40,19 +40,4 @@ section
 variable {R : Type u} {G : Type v}
 variable [CommRing R] [Group G] [Finite G] [MulSemiringAction G R]
 
-@[stacks 0BRJ "Lemma 15.111.9 (1)"]
-#check fun (p : Ideal (FixedPoints.subring R G)) [p.IsPrime]
-    (q : Ideal R) [q.IsPrime] [q.LiesOver p] ↦
-  (Ideal.ResidueField.Invariant.normal G p q :
-    letI : Algebra p.ResidueField q.ResidueField :=
-      Ideal.ResidueField.algebraOfLiesOver p q
-    Normal p.ResidueField q.ResidueField)
-
-@[stacks 0BRJ "Lemma 15.111.9 (2)"]
-#check fun (p : Ideal (FixedPoints.subring R G)) [p.IsPrime]
-    (q : Ideal R) [q.IsPrime] [q.LiesOver p] ↦
-  (Ideal.ResidueField.Invariant.stabilizerHom_surjective G p q :
-    Function.Surjective
-      (Ideal.ResidueField.Invariant.stabilizerHom G p q))
-
 end

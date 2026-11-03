@@ -38,11 +38,4 @@ noncomputable def globalSectionsPullbackComp (f : X ⟶ Y) (g : Y ⟶ Z) (F : Z.
   globalSectionsPullback f ((pullback g).obj F) ≫
     globalSectionsMap ((pullbackComp f g).hom.app F)
 
-/-- Pulling back global sections through `g` and then `f` agrees with the
-global-sections pullback map for `f ≫ g`. -/
-theorem globalSectionsPullback_comp
-    (f : X ⟶ Y) (g : Y ⟶ Z) (F : Z.Modules) :
-    globalSectionsPullback g F ≫ globalSectionsPullbackComp f g F =
-      globalSectionsPullback (f ≫ g) F := sorry
-
 end AlgebraicGeometry.Scheme.Modules

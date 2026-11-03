@@ -16,5 +16,4 @@ nonconstant monic polynomial has a root. -/
 /-!
 @stack 0DCM
 -/
-@[stacks 0DCM "Lemma 15.14.2"]
-#check @IsAbsolutelyIntegrallyClosed.iff_forall_monic_exists_root
+

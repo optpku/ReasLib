@@ -98,14 +98,6 @@ theorem kernel_eq :
       DerivedCategory.Plus.ι ((functor P).obj X)
       ((isZero_obj_iff_cohomologyIn P X.obj).2 hX)
 
-/-- Stacks 06XM (bounded-below): a Serre quotient with a fully faithful left adjoint induces
-the localization of the bounded-below derived category at the cohomology-in-`P` Verdier system. -/
-@[stacks 06XM "bounded-below derived Serre localization"]
-theorem isLocalization
-    (u : P.isoModSerre.Localization ⥤ A)
-    (adj : u ⊣ P.isoModSerre.Q) [u.Full] [u.Faithful] :
-    (functor P).IsLocalization (DerivedCategory.Plus.cohomologyIn P).trW := sorry
-
 end Plus.Quotient
 
 namespace Minus.Quotient
@@ -152,14 +144,6 @@ theorem kernel_eq :
       DerivedCategory.Minus.ι ((functor P).obj X)
       ((isZero_obj_iff_cohomologyIn P X.obj).2 hX)
 
-/-- Stacks 06XM (bounded-above): a Serre quotient with a fully faithful left adjoint induces
-the localization of the bounded-above derived category at the cohomology-in-`P` Verdier system. -/
-@[stacks 06XM "bounded-above derived Serre localization"]
-theorem isLocalization
-    (u : P.isoModSerre.Localization ⥤ A)
-    (adj : u ⊣ P.isoModSerre.Q) [u.Full] [u.Faithful] :
-    (functor P).IsLocalization (DerivedCategory.Minus.cohomologyIn P).trW := sorry
-
 end Minus.Quotient
 
 namespace Bounded.Quotient
@@ -201,14 +185,6 @@ theorem kernel_eq :
     exact Limits.IsZero.of_full_of_faithful_of_isZero
       DerivedCategory.Bounded.ι ((functor P).obj X)
       ((isZero_obj_iff_cohomologyIn P X.obj).2 hX)
-
-/-- Stacks 06XM (bounded): a Serre quotient with a fully faithful left adjoint induces the
-localization of the bounded derived category at the cohomology-in-`P` Verdier system. -/
-@[stacks 06XM "bounded derived Serre localization"]
-theorem isLocalization
-    (u : P.isoModSerre.Localization ⥤ A)
-    (adj : u ⊣ P.isoModSerre.Q) [u.Full] [u.Faithful] :
-    (functor P).IsLocalization (DerivedCategory.Bounded.cohomologyIn P).trW := sorry
 
 end Bounded.Quotient
 

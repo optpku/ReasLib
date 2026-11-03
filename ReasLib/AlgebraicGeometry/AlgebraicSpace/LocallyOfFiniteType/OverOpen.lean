@@ -31,48 +31,12 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Compatibility specialization of the canonical locally-of-finite-type class to the
-structural morphism of an algebraic space over its base. -/
-abbrev IsLocallyOfFiniteTypeOver {S : Scheme.{u}} (X : AlgebraicSpace S) : Prop :=
-  AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType (SchemeRealization.toBase X)
-
 /-- An algebraic space is isomorphic to its base over an open when its restricted functor of
 points has an invertible morphism to the terminal presheaf. -/
 def IsIsoOverSchemeOpen {S : Scheme.{u}} (X : AlgebraicSpace S) (U : S.Opens) : Prop :=
   IsIso (Functor.whiskerLeft (Over.map U.ι).op (Limits.terminal.from X.functorOfPoints))
 
-/-- The property of being locally of finite type over the base and isomorphic to it over
-the specified open. -/
-def locallyOfFiniteTypeOverOpenProperty {S : Scheme.{u}} (U : S.Opens) :
-    ObjectProperty (AlgebraicSpace S) :=
-  fun X ↦ IsLocallyOfFiniteTypeOver X ∧ IsIsoOverSchemeOpen X U
-
-/-- Membership means that the structural morphism is locally of finite type and the
-restricted terminal map is invertible. -/
-theorem locallyOfFiniteTypeOverOpenProperty_iff {S : Scheme.{u}} (U : S.Opens)
-    (X : AlgebraicSpace S) :
-    locallyOfFiniteTypeOverOpenProperty U X ↔
-      AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType (SchemeRealization.toBase X) ∧
-      IsIso (Functor.whiskerLeft (Over.map U.ι).op (Limits.terminal.from X.functorOfPoints)) := Iff.rfl
-
-/-- The full subcategory of algebraic spaces locally of finite type over the base and
-isomorphic to it over a specified open. -/
-abbrev LocallyOfFiniteTypeOverOpen {S : Scheme.{u}} (U : S.Opens) :=
-  (locallyOfFiniteTypeOverOpenProperty U).FullSubcategory
-
 namespace LocallyOfFiniteTypeOverOpen
-
-/-- The inclusion of spaces locally of finite type and isomorphic over an open into all
-algebraic spaces over the base. -/
-def inclusion {S : Scheme.{u}} (U : S.Opens) :
-    LocallyOfFiniteTypeOverOpen U ⥤ AlgebraicSpace S :=
-  (locallyOfFiniteTypeOverOpenProperty U).ι
-
-/-- Construct an object of the full subcategory from an algebraic space and evidence of local
-finite type and of being isomorphic to the base over the open. -/
-def of {S : Scheme.{u}} (U : S.Opens) (X : AlgebraicSpace S)
-    (hX : locallyOfFiniteTypeOverOpenProperty U X) : LocallyOfFiniteTypeOverOpen U :=
-  ⟨X, hX⟩
 
 end LocallyOfFiniteTypeOverOpen
 

@@ -40,34 +40,7 @@ variable {A : Type uA} {B : Type uB}
   (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F]
   [(RightAcyclic.Bounded F).HasMonoEmbedding]
 
-/-- Stacks 07K7 (1): enough bounded right-acyclic objects and vanishing of one bounded-derived
-degree make the unbounded right derived functor source-defined everywhere. -/
-@[stacks 07K7]
-theorem everywhereDefined_of_vanishes
-    (n : ℕ) (h_n : RightDerived.Bounded.Vanishes.inDegree F n) :
-    RightDerived.EverywhereDefined (Functor.Homotopy.toDerived F)
-      (HomotopyCategory.quasiIso A (up ℤ)) := sorry
-
 namespace Termwise
-
-/-- Stacks 07K7 (2): a complex of bounded right-acyclic objects computes the unbounded right
-derived value under the finite-dimensionality hypothesis. -/
-@[stacks 07K7]
-theorem computesAt
-    (n : ℕ) (h_n : RightDerived.Bounded.Vanishes.inDegree F n)
-    (K : CochainComplex.TermsIn ℤ (RightAcyclic.Bounded F)) :
-    RightDerived.ComputesAt (Functor.Homotopy.toDerived F)
-      (HomotopyCategory.quasiIso A (up ℤ))
-      ((HomotopyCategory.quotient A (up ℤ)).obj K.obj) := sorry
-
-/-- Stacks 07K7 (3): every cochain complex maps by a quasi-isomorphism to a complex of bounded
-right-acyclic objects under the finite-dimensionality hypothesis. -/
-@[stacks 07K7]
-theorem existsQuasiIsoTo
-    (n : ℕ) (h_n : RightDerived.Bounded.Vanishes.inDegree F n)
-    (K : CochainComplex A ℤ) :
-    ∃ (L : CochainComplex.TermsIn ℤ (RightAcyclic.Bounded F))
-      (α : K ⟶ L.obj), QuasiIso α := sorry
 
 end Termwise
 

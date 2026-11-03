@@ -40,20 +40,4 @@ noncomputable def fiberWeight {X Y : Scheme.{u}} (f : X ⟶ Y) : X → ℤ :=
             (IsLocalRing.maximalIdeal (Y.presheaf.stalk (f x))).map (f.stalkMap x).hom)).toNat *
         Field.finInsepDegree (Y.residueField (f x)) (X.residueField x) : ℕ)
 
-/-- The value of `fiberWeight` is the local closed-fibre length times the finite
-inseparable residue-field degree. -/
-theorem fiberWeight_apply {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
-    f.fiberWeight x =
-      ((Module.length (X.presheaf.stalk x)
-            ((X.presheaf.stalk x) ⧸
-              (IsLocalRing.maximalIdeal (Y.presheaf.stalk (f x))).map (f.stalkMap x).hom)).toNat *
-          Field.finInsepDegree (Y.residueField (f x)) (X.residueField x) : ℕ) := sorry
-
-/-- For a locally quasi-finite, locally finitely presented, flat morphism, the fibre weight
-is a weighting and is strictly positive at every point. -/
-@[stacks 0F3D]
-theorem fiberWeight_isPositiveWeighting {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyQuasiFinite f] [LocallyOfFinitePresentation f] [Flat f] :
-    f.IsWeighting f.fiberWeight ∧ ∀ x : X, 0 < f.fiberWeight x := sorry
-
 end AlgebraicGeometry.Scheme.Hom

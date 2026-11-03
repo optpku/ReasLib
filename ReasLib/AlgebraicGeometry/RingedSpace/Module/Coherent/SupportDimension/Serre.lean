@@ -25,8 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace.Coh
 
-/-- Coherent module sheaves supported where `d ≤ k` form a Serre class. -/
-instance supportDimensionLEIsSerreClass {X : RingedSpace.{u}} (d : X → ℤ) (k : ℤ) :
-    (supportDimensionLE d k).IsSerreClass := sorry
-
 end AlgebraicGeometry.RingedSpace.Coh

@@ -56,32 +56,6 @@ noncomputable def homologyColimitIso (T : J ⥤ HomologicalComplex A c) (i : ι)
     colimit (T ⋙ homologyFunctor A c i) ≅ (colimit T).homology i :=
   (preservesColimitIso (homologyFunctor A c i) T).symm
 
-/-- The forward homology-colimit comparison sends every colimit leg to the
-corresponding map on homology. -/
-@[reassoc (attr := simp)]
-theorem homologyColimitIso_hom_ι (T : J ⥤ HomologicalComplex A c) (i : ι)
-    [HasColimit T] [PreservesColimit T (homologyFunctor A c i)] (j : J) :
-    colimit.ι (T ⋙ homologyFunctor A c i) j ≫ (homologyColimitIso T i).hom =
-      homologyMap (colimit.ι T j) i := sorry
-
-/-- The inverse homology-colimit comparison sends the homology map induced by
-a colimit leg back to the corresponding colimit-of-homology leg. -/
-@[reassoc (attr := simp)]
-theorem homologyColimitIso_inv_homologyMap_ι
-    (T : J ⥤ HomologicalComplex A c) (i : ι)
-    [HasColimit T] [PreservesColimit T (homologyFunctor A c i)] (j : J) :
-    homologyMap (colimit.ι T j) i ≫ (homologyColimitIso T i).inv =
-      colimit.ι (T ⋙ homologyFunctor A c i) j := sorry
-
-/-- A cocone whose image under every homology functor is colimiting induces a
-quasi-isomorphism from the chosen colimit, provided homology preserves that
-colimit. -/
-theorem quasiIso_colimitDesc_of_mapCocone_isColimit
-    (T : J ⥤ HomologicalComplex A c) (s : Cocone T) [HasColimit T]
-    [∀ i : ι, PreservesColimit T (homologyFunctor A c i)]
-    (hs : ∀ i : ι, IsColimit ((homologyFunctor A c i).mapCocone s)) :
-    QuasiIso (colimit.desc T s) := sorry
-
 end Comparison
 
 section Exact
@@ -89,14 +63,6 @@ section Exact
 variable {A : Type u} [Category.{v} A] [Abelian A]
 variable {ι : Type t} {c : ComplexShape ι}
 variable {J : Type w} [Category.{w'} J]
-
-/-- Homology preserves colimits of any shape for which colimits in the
-ambient abelian category are exact. -/
-@[stacks 0794]
-noncomputable instance homologyFunctor_preservesColimitsOfShape_of_exact
-    [HasColimitsOfShape J A] [HasExactColimitsOfShape J A] (i : ι) :
-    PreservesColimitsOfShape J (homologyFunctor A c i) :=
-  preservesColimitsOfShape_of_natIso (homologyFunctorIso A c i).symm
 
 end Exact
 

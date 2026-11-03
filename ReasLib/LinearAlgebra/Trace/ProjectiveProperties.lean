@@ -22,13 +22,4 @@ variable {M : Type v} [AddCommGroup M] [Module A M]
 variable {N : Type w} [AddCommGroup N] [Module A N]
   [Module.Finite A N] [Module.Projective A N]
 
-/-- The trace of finite-projective endomorphisms is cyclic for rectangular composites. -/
-theorem trace_comp_comm (φ : M →ₗ[A] N) (ψ : N →ₗ[A] M) :
-    trace (φ ∘ₗ ψ) = trace (ψ ∘ₗ φ) := sorry
-
-/-- The trace of a finite-projective endomorphism commutes with extension of scalars. -/
-theorem trace_baseChange {A' : Type w} [CommRing A'] [Algebra A A']
-    (φ : M →ₗ[A] M) :
-    trace (φ.baseChange A') = algebraMap A A' (trace φ) := sorry
-
 end LinearMap.FiniteProjective

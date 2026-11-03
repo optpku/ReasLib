@@ -26,10 +26,6 @@ variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
 
 namespace FormallyUnramified
 
-/-- The composition of two formally unramified morphisms is formally unramified. -/
-theorem comp (f : X ⟶ Y) (g : Y ⟶ Z) (hf : FormallyUnramified f)
-    (hg : FormallyUnramified g) : FormallyUnramified (f ≫ g) := sorry
-
 end FormallyUnramified
 
 /-- The composition of two unramified morphisms is unramified. -/

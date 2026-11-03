@@ -35,13 +35,6 @@ variable [∀ {Y : Scheme.{u}} (f : Y ⟶ X) (P : X.ProEtᵒᵖ ⥤ ModuleCat.{w
     (ProEt.baseChange f).op.HasLeftKanExtension P]
 variable [Abelian (Sheaf (ProEt.topology X) (ModuleCat.{w} Λ))]
 
-/-- For a scheme `X` and a Noetherian ring `Λ`, constructible sheaves of
-`Λ`-modules on the small pro-étale site form a weak Serre subcategory of
-`Sheaf (ProEt.topology X) (ModuleCat Λ)`. -/
-instance constructibleProEtaleModule_isWeakSerreClass :
-    IsWeakSerreClass (constructibleProEtaleModule X Λ) :=
-  sorry
-
 end AlgebraicGeometry.Scheme
 
 end

@@ -39,13 +39,6 @@ variable (phi : O₁ ⟶ O₂) (U : C)
 
 /- Lemma 18.33.6 (04BO): restricting `Ω(phi)` to the slice site over
 `U` agrees with the relative differentials of the restricted ring map. -/
-@[stacks 04BO]
-#check (over_isIsomorphic phi U :
-  IsIsomorphic
-    ((SheafOfModules.toSheaf ((ringSheaf J O₂).over U)).obj
-      ((relativeDifferentials phi).over U))
-    ((SheafOfModules.toSheaf
-      (ringSheaf (J.over U) (O₂.over U))).obj (localized phi U)))
 
 /- The localized ring morphism is exposed independently for downstream
 specialization. -/

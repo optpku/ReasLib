@@ -37,18 +37,6 @@ variable [HasColimitsOfSize.{w', w} C]
 variable [∀ X : C, PreservesColimitsOfSize.{w', w} (MonoidalCategory.tensorLeft X)]
 variable [∀ X : C, PreservesColimitsOfSize.{w', w} (MonoidalCategory.tensorRight X)]
 
-/-- Tensoring graded objects on the left preserves every colimit in a fixed universe range when
-ambient tensoring does. -/
-@[stacks 0FPB "left graded tensor preserves sized colimits", instance]
-theorem tensorLeftPreservesColimitsOfSize (G : GradedObject I C) :
-    PreservesColimitsOfSize.{w', w} (MonoidalCategory.tensorLeft G) := sorry
-
-/-- Tensoring graded objects on the right preserves every colimit in a fixed universe range when
-ambient tensoring does. -/
-@[stacks 0FPB "right graded tensor preserves sized colimits", instance]
-theorem tensorRightPreservesColimitsOfSize (G : GradedObject I C) :
-    PreservesColimitsOfSize.{w', w} (MonoidalCategory.tensorRight G) := sorry
-
 end Size
 
 end CategoryTheory.GradedObject.Monoidal

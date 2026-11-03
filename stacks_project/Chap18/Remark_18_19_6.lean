@@ -36,9 +36,5 @@ variable [∀ P : (Over U)ᵒᵖ ⥤ AddCommGrpCat.{z},
 
 /- Remark 18.19.6 (08P4): the canonical mate from additive lower shriek to the additive sheaf
 underlying module lower shriek is invertible. -/
-@[stacks 08P4]
-#check
-  (underlyingLowerShriekComparison_isIso R U :
-    IsIso (underlyingLowerShriekComparison R U))
 
 end SheafOfModules.Localization

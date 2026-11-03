@@ -13,8 +13,6 @@ import StacksCheckRecall
 
 /- Lemma 5.30.4: the shared `ProfiniteGrp` recognition API separates the two useful limit
 presentation predicates from the source's three-way equivalence. -/
-@[stacks 0BR1 "finite discrete and cofiltered finite discrete presentations"]
-#check ProfiniteGrp.profinite_tfae
 
 @[stacks 0BR1 "finite discrete limit presentation"]
 #check ProfiniteGrp.HasFiniteLimitPresentation

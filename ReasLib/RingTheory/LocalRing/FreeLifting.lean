@@ -32,12 +32,4 @@ variable {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M]
 
 /- The canonical reusable criterion; the local-ring theorem below is its source-facing bridge. -/
 
-/-- Lemma 10.106.5 (Stacks `00NS`): over a Noetherian local ring, a finite module is free when a
-regular element in the maximal ideal acts regularly and the principal quotient module is free. -/
-@[stacks 00NS]
-theorem of_regular_quotient
-    {x : R} (hx : x ∈ maximalIdeal R) (hreg : IsSMulRegular M x)
-    [Module.Free (R ⧸ Ideal.span ({x} : Set R)) (QuotSMulTop x M)] :
-    Module.Free R M := sorry
-
 end Module.Free.LocalRing

@@ -35,17 +35,5 @@ for objects along an fppf covering `{Ui i ⟶ U}` in `(Sch/S)_fppf`. Equivalentl
 `(fiberPseudofunctor p).toDescentData f` is essentially surjective, so a family
 of algebraic spaces over the `Ui i` with cocycle isomorphisms over the fibre
 products `Ui i ×_U Ui j` arises from some object of `p.Fiber U`. -/
-@[stacks 04UB] #check (AlgebraicGeometry.AlgebraicSpace.Spaces.essSurj_ofArrows :
-  ∀ {S : Scheme.{u}} {U : Over S}
-    {I : Type v} [Small.{u} I] {Ui : I → Over S} (f : ∀ i, Ui i ⟶ U)
-    (h_cover : Sieve.ofArrows Ui f ∈ Scheme.fppfTopology.over S U),
-    ((Functor.fiberPseudofunctor (p : Spaces S ⥤ Over S)).toDescentData f).EssSurj)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.isStackFor_ofArrows :
-  ∀ {S : Scheme.{u}} {U : Over S}
-    {I : Type v} [Small.{u} I] {Ui : I → Over S} (f : ∀ i, Ui i ⟶ U)
-    (h_cover : Sieve.ofArrows Ui f ∈ Scheme.fppfTopology.over S U),
-    (Functor.fiberPseudofunctor (p : Spaces S ⥤ Over S)).IsStackFor
-      (Presieve.ofArrows Ui f))
 
 end AlgebraicGeometry.AlgebraicSpace.Spaces

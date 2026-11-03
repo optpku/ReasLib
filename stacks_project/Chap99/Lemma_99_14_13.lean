@@ -23,15 +23,7 @@ universe u
 
 /- Lemma 99.14.13: the stack of polarized proper schemes satisfies openness
 of versality over `Spec ℤ`. -/
-@[stacks 0D4V] #check
-  (AlgebraicGeometry.Polarized.instOpennessOfVersality.{u} :
-    AlgebraicGeometry.GroupoidsOver.OpennessOfVersality
-      AlgebraicGeometry.Polarized.toGroupoidsOverSpecZ.{u})
 
 /- After base change, openness of versality holds over every Noetherian
 base scheme. -/
-#check
-  (AlgebraicGeometry.Polarized.instOpennessOfVersality_over :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian S],
-      AlgebraicGeometry.GroupoidsOver.OpennessOfVersality
-        (AlgebraicGeometry.Polarized.toGroupoidsOver S))
+

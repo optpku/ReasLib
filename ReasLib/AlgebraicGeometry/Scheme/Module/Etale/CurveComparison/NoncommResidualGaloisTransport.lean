@@ -24,32 +24,4 @@ variable [ConnectedSpace (Spec (CommRingCat.of k))]
 variable [CompactSpace X.left] [QuasiSeparatedSpace X.left]
 variable (η : GeometricPoint (geometricBaseChange X))
 
-/-- Restrict the residual action along the specified inverse continuous
-fiber-group/Galois equivalence, leaving coefficient vectors unchanged. -/
-def toGalois : DiscreteModuleCat R (ActualResidualCompletedTarget.residualGroup X η) ⥤
-    DiscreteModuleCat R Gal(AlgebraicClosure k/k) where
-  obj M := ⟨(Action.res (ModuleCat.{u + 1} R)
-    (ActualResidualCompletedTarget.residualEquiv X η).symm.toMonoidHom).obj M.obj, by sorry⟩
-  map f := ObjectProperty.homMk ((Action.res (ModuleCat.{u + 1} R)
-    (ActualResidualCompletedTarget.residualEquiv X η).symm.toMonoidHom).map f.hom)
-  map_id := by intros; rfl
-  map_comp := by intros; rfl
-
-instance toGalois_additive : (toGalois R X η).Additive := by sorry
-
-/-- Identity on vectors recovers the original Galois action after both naming transports. -/
-def namingIso : NoncommResidualSectionsComparison.toResidual R X η ⋙ toGalois R X η ≅
-    𝟭 (DiscreteModuleCat R Gal(AlgebraicClosure k/k)) :=
-  NatIso.ofComponents (fun M ↦ ObjectProperty.isoMk _
-    (Action.mkIso (Iso.refl M.obj.V) (fun _ ↦ by sorry))) (by sorry)
-
-/-- Exact coefficient-preserving transport to actual pointwise completed modules. -/
-def completed := toGalois R X η ⋙ NoncommPointwiseCompletedAction.functor R Gal(AlgebraicClosure k/k)
-
-instance completed_additive : (completed R X η).Additive :=
-  inferInstanceAs ((toGalois R X η ⋙
-    NoncommPointwiseCompletedAction.functor R Gal(AlgebraicClosure k/k)).Additive)
-instance completed_preservesFiniteLimits : PreservesFiniteLimits (completed R X η) := by sorry
-instance completed_preservesFiniteColimits : PreservesFiniteColimits (completed R X η) := by sorry
-
 end NoncommResidualGaloisTransport

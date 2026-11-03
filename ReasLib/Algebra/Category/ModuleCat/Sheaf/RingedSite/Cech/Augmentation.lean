@@ -34,23 +34,4 @@ variable {D : Type u} [Category.{u} D] {K : GrothendieckTopology D}
 variable (𝒪 : Sheaf K RingCat) (U : D) [HasFiniteProducts (Over U)]
 variable {ι : Type u} (family : ι → Over U)
 
-/-- Stacks 01EM: the degree-zero augmentation of the free Cech chain sends every distinguished
-generator to `1` in the structure presheaf. -/
-@[stacks 01EM "degree-zero augmentation of the free Cech chain"]
-noncomputable def augmentation :
-    (freeChain 𝒪 U family).X 0 ⟶ PresheafOfModules.unit 𝒪.obj :=
-  eqToHom (freeChain_degree 𝒪 U family 0) ≫
-    Sigma.desc fun i : Index U family 0 ↦
-      PresheafOfModules.freeYonedaEquiv.symm
-        (1 : 𝒪.obj.obj (op (intersection U family 0 i)))
-
-/-- The degree-zero augmentation sends the canonical summand indexed by `i` to the unit
-generator at the corresponding intersection. -/
-@[stacks 01EM "augmentation on a Cech generator"]
-theorem augmentation_comp_ι (i : Index U family 0) :
-    Sigma.ι (fun j : Index U family 0 ↦ freeSummand 𝒪 U family 0 j) i ≫
-        eqToHom (freeChain_degree 𝒪 U family 0).symm ≫ augmentation 𝒪 U family =
-      PresheafOfModules.freeYonedaEquiv.symm
-        (1 : 𝒪.obj.obj (op (intersection U family 0 i))) := sorry
-
 end SheafOfModules.RingedSite.Cech

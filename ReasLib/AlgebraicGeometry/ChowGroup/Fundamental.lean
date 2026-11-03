@@ -20,9 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.ChowGroup
 
-/-- The Chow class represented by the degree-`k` fundamental cycle. -/
-noncomputable def fundamentalClass {Z : Scheme.{u}} [IsLocallyNoetherian Z]
-    (d : Z → ℤ) [IsDimensionFunction d] (k : ℤ) : ChowGroup Z d k :=
-  chowClass d k (CycleGroup.fundamental d k)
-
 end AlgebraicGeometry.ChowGroup

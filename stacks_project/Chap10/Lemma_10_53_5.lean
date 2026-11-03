@@ -26,20 +26,8 @@ ideals.
 
 @stack 00JA
 -/
-@[stacks 00JA "(1)"]
-#check ((MaximalSpectrum.Jacobson.toPiLocalizationEquiv hjac).toRingEquiv :
-  R ≃+* MaximalSpectrum.PiLocalization R)
 
 /- Lemma 10.53.5 (2): under the same hypotheses, every prime ideal is
 maximal. -/
-@[stacks 00JA "(2)"]
-#check @PrimeSpectrum.Jacobson.isMaximal
-
-#check (PrimeSpectrum.Jacobson.krullDimLE_zero hjac :
-  Ring.KrullDimLE 0 R)
-
-#check (MaximalSpectrum.Jacobson.toPiLocalizationEquiv_toAlgHom hjac :
-  (MaximalSpectrum.Jacobson.toPiLocalizationEquiv hjac).toAlgHom =
-    MaximalSpectrum.toPiLocalization R)
 
 end

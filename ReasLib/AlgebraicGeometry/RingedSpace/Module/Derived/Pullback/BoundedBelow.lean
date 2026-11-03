@@ -34,36 +34,8 @@ universe u
 namespace AlgebraicGeometry.RingedSpace
 
 -- Reuse additivity supplied by the existing exact flat-pullback owner.
-instance flatPullback_additive {X Y : RingedSpace.{u}} (f : X ⟶ Y)
-    [RingedSpace.Hom.IsFlat f] : (pullback f).Additive :=
-  ExactFunctor.additive (RingedSpace.Hom.IsFlat.exactPullback f)
-
-/-- The bounded-below derived pullback of module sheaves along a flat morphism of ringed spaces.
--/
-@[stacks 02N7 "bounded-below flat derived pullback"]
-abbrev moduleDerivedPullbackPlus
-    {X Y : RingedSpace.{u}} (f : X ⟶ Y) [RingedSpace.Hom.IsFlat f] :
-    DerivedCategory.Plus Y.Modules ⥤ DerivedCategory.Plus X.Modules :=
-  ExactFunctor.Derived.Plus.functor (RingedSpace.Hom.IsFlat.exactPullback f)
 
 namespace moduleDerivedPullbackPlus
-
-/-- The localization factorization identifying flat pullback with its direct bounded-below
-derived action. -/
-@[stacks 02N7 "bounded-below flat pullback factorization"]
-noncomputable abbrev factorIso
-    {X Y : RingedSpace.{u}} (f : X ⟶ Y) [RingedSpace.Hom.IsFlat f] :
-    (pullback f).toBoundedBelowDerived ≅
-      DerivedCategory.Plus.Qh ⋙ moduleDerivedPullbackPlus f :=
-  ExactFunctor.Derived.Plus.factorIso (RingedSpace.Hom.IsFlat.exactPullback f)
-
-/-- The canonical localization unit for bounded-below flat derived pullback. -/
-@[stacks 02N7 "bounded-below flat derived-pullback unit"]
-noncomputable abbrev unit
-    {X Y : RingedSpace.{u}} (f : X ⟶ Y) [RingedSpace.Hom.IsFlat f] :
-    (pullback f).toBoundedBelowDerived ⟶
-      DerivedCategory.Plus.Qh ⋙ moduleDerivedPullbackPlus f :=
-  (factorIso f).hom
 
 end moduleDerivedPullbackPlus
 

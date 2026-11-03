@@ -23,11 +23,6 @@ variable {R : Type*} [CommSemiring R] {p : ℕ} [ExpChar R p] {P : R[X]}
 noncomputable def range (R : Type*) [CommSemiring R] (p : ℕ) [ExpChar R p] : Subsemiring R[X] :=
   (Polynomial.mapRingHom (frobenius R p)).rangeS
 
-/-- Membership in the polynomial Frobenius range is equivalent to every coefficient being a
-`p`th power. -/
-theorem mem_range_iff_coeff_eq_pow :
-    P ∈ range R p ↔ ∀ n : ℕ, ∃ b : R, P.coeff n = b ^ p := sorry
-
 end Polynomial.Frobenius
 
 namespace Polynomial

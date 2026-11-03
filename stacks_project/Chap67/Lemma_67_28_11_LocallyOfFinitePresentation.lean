@@ -28,33 +28,4 @@ namespace AlgebraicGeometry.AlgebraicSpace
 #check (AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.locallyOfFinitePresentation_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    LocallyOfFinitePresentation f ↔
-      ∀ {U V : Over S} (a : yoneda.obj U ⟶ X.functorOfPoints)
-        (b : yoneda.obj V ⟶ Y.functorOfPoints) (h : U ⟶ V),
-        (over (@AlgebraicGeometry.Etale)).presheaf a →
-          (over (@AlgebraicGeometry.Etale)).presheaf b →
-            a ≫ f = yoneda.map h ≫ b →
-              AlgebraicGeometry.LocallyOfFinitePresentation h.left)
-
-#check (AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation.spec :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFinitePresentation f] {U V : Over S}
-    (a : yoneda.obj U ⟶ X.functorOfPoints) (b : yoneda.obj V ⟶ Y.functorOfPoints)
-    (h : U ⟶ V), (over (@AlgebraicGeometry.Etale)).presheaf a →
-      (over (@AlgebraicGeometry.Etale)).presheaf b →
-        a ≫ f = yoneda.map h ≫ b →
-          AlgebraicGeometry.LocallyOfFinitePresentation h.left)
-
-#check (AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation.id :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}, LocallyOfFinitePresentation (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation.of_presheaf :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y},
-    (over
-      (@AlgebraicGeometry.LocallyOfFinitePresentation :
-        MorphismProperty Scheme.{u})).presheaf f →
-      LocallyOfFinitePresentation f)
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -28,4 +28,4 @@ finite family of affine flat maps whose images jointly cover the target. -/
 
 #check AlgebraicGeometry.StandardFpqcCover.toOverFamily
 #check AlgebraicGeometry.StandardFpqcCover.toFlatCover
-#check AlgebraicGeometry.StandardFpqcCover.fpqcCovering
+

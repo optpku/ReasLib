@@ -37,20 +37,6 @@ namespace LiftedRelation
 
 variable {P : Presentation R S ι σ}
 
-/-- Lemma 23.7.3 (Tag 09PU): a nonnilpotent lifted-relation obstruction
-prevents the presented algebra from having finite Tor dimension. -/
-@[stacks 09PU]
-theorem not_hasFiniteTorDimension [IsNoetherianRing R'] [IsNoetherianRing R]
-    (L : LiftedRelation g P) (hL : ¬ IsNilpotent L.obstruction) :
-    ¬ (algebraMap R S).HasFiniteTorDimension := sorry
-
-/-- A nonnilpotent lifted-relation obstruction prevents the presented
-algebra map from being perfect. -/
-@[stacks 09PU "perfect-map consequence"]
-theorem not_isPerfectRingMap [IsNoetherianRing R'] [IsNoetherianRing R]
-    (L : LiftedRelation g P) (hL : ¬ IsNilpotent L.obstruction) :
-    ¬ (algebraMap R S).IsPerfectRingMap := sorry
-
 end LiftedRelation
 
 end Algebra.Presentation

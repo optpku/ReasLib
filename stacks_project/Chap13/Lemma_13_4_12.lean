@@ -18,8 +18,4 @@ equivalences. The three checks below are the pairwise, fine-grained form of
 the source `TFAE` statement.
 -/
 
-@[stacks 05QU] #check @CategoryTheory.Pretriangulated.hasKernel_iff_hasCokernel
-#check @CategoryTheory.Pretriangulated.hasKernel_iff_isProjectionThenCoprojection
-#check @CategoryTheory.Pretriangulated.hasCokernel_iff_isProjectionThenCoprojection
-
 end

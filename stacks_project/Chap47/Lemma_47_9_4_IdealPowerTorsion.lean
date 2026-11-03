@@ -35,10 +35,6 @@ variable (I : Ideal A) (K : DerivedCategory (ModuleCat.{v} A))
 
 /- Membership in the ideal-power-torsion derived subcategory is the corresponding
 degreewise cohomology condition. -/
-#check (CohomologyIn.mem_iff (ModuleCat.isIdealPowerTorsion I) K :
-  cohomologyIn (ModuleCat.isIdealPowerTorsion I) K ↔
-    ∀ n : ℤ, Module.IsIdealPowerTorsion I
-      ((DerivedCategory.homologyFunctor (ModuleCat.{v} A) n).obj K))
 
 variable (X : IdealPowerTorsion.{u, v} I)
 

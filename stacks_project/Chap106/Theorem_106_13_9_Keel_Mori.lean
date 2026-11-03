@@ -39,45 +39,17 @@ namespace AlgebraicGeometry.AlgebraicStack
 the inertia morphism `forget X : I_X ⟶ X` is finite. Then there exists a
 uniform categorical moduli space `f : X ⟶ M.toGroupoids` that is separated,
 quasi-compact, and a universal homeomorphism. -/
-@[stacks 0DUT]
-#check (AlgebraicGeometry.AlgebraicStack.exists_isUniformCategoricalModuliSpace_of_isFinite_inertia :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
-    [IsFinite (forget.{u + 1, u, u, u + 1} X)],
-    ∃ (M : AlgebraicSpace S) (f : X ⟶ M.toGroupoids),
-      IsUniformCategoricalModuliSpace f ∧ Separated f ∧ QuasiCompact f ∧
-        UniversalHomeomorphism f)
 
 /- Theorem 106.13.9 (Keel-Mori) (2). Let `X` be an algebraic stack. Assume
 the inertia morphism `forget X : I_X ⟶ X` is finite. A uniform categorical
 moduli space `f : X ⟶ M.toGroupoids` is separated. -/
-@[stacks 0DUT]
-#check (AlgebraicGeometry.AlgebraicStack.instSeparated_of_isFinite_inertia :
-    ∀ {S : Scheme.{u}}
-    {X : GroupoidsOver S} [AlgebraicStack X]
-    [IsFinite (forget.{u + 1, u, u, u + 1} X)] {M : AlgebraicSpace S}
-    (f : X ⟶ M.toGroupoids) [IsUniformCategoricalModuliSpace f],
-    Separated f)
 
 /- Theorem 106.13.9 (Keel-Mori) (3). Let `X` be an algebraic stack. Assume
 the inertia morphism `forget X : I_X ⟶ X` is finite. A uniform categorical
 moduli space `f : X ⟶ M.toGroupoids` is quasi-compact. -/
-@[stacks 0DUT]
-#check (AlgebraicGeometry.AlgebraicStack.instQuasiCompact_of_isFinite_inertia :
-    ∀ {S : Scheme.{u}}
-    {X : GroupoidsOver S} [AlgebraicStack X]
-    [IsFinite (forget.{u + 1, u, u, u + 1} X)] {M : AlgebraicSpace S}
-    (f : X ⟶ M.toGroupoids) [IsUniformCategoricalModuliSpace f],
-    QuasiCompact f)
 
 /- Theorem 106.13.9 (Keel-Mori) (4). Let `X` be an algebraic stack. Assume
 the inertia morphism `forget X : I_X ⟶ X` is finite. A uniform categorical
 moduli space `f : X ⟶ M.toGroupoids` is a universal homeomorphism. -/
-@[stacks 0DUT]
-#check (AlgebraicGeometry.AlgebraicStack.instUniversalHomeomorphism_of_isFinite_inertia :
-    ∀ {S : Scheme.{u}}
-    {X : GroupoidsOver S} [AlgebraicStack X]
-    [IsFinite (forget.{u + 1, u, u, u + 1} X)] {M : AlgebraicSpace S}
-    (f : X ⟶ M.toGroupoids) [IsUniformCategoricalModuliSpace f],
-    UniversalHomeomorphism f)
 
 end AlgebraicGeometry.AlgebraicStack

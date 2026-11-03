@@ -41,26 +41,7 @@ abbrev localizerMorphism :
   fullSubcategoryLocalizerMorphism (HomotopyCategory.plus A)
     (HomotopyCategory.quasiIso A (up ℤ))
 
-/-- A quasi-isomorphism from a bounded-below complex can be followed by a quasi-isomorphism into
-another bounded-below complex. -/
-@[stacks 05RV "bounded-below target quasi-isomorphism refinement"]
-theorem exists_quasiIso_to (X : HomotopyCategory.Plus A)
-    {Y : HomotopyCategory A (up ℤ)} (s : X.obj ⟶ Y)
-    (hs : HomotopyCategory.quasiIso A (up ℤ) s) :
-    ∃ (Z : HomotopyCategory.Plus A) (t : Y ⟶ Z.obj),
-      HomotopyCategory.quasiIso A (up ℤ) t := sorry
-
-/-- The bounded-below ambient localizer has target refinements.  Consequently its induced target
-denominator and localization costructured-arrow functors are final. -/
-instance hasTargetRefinements :
-    LocalizerMorphism.HasTargetRefinements (localizerMorphism A) := sorry
-
 variable (X : HomotopyCategory.Plus A)
-
-#synth LocalizerMorphism.HasTargetRefinements (localizerMorphism A)
-#synth Functor.Final ((localizerMorphism A).targetDenominators X)
-#synth Functor.Final ((localizerMorphism A).costructuredArrow X)
-
 
 end CategoryTheory.HomotopyCategory.Plus.Ambient
 
@@ -77,25 +58,6 @@ abbrev localizerMorphism :
   fullSubcategoryLocalizerMorphism (HomotopyCategory.minus A)
     (HomotopyCategory.quasiIso A (up ℤ))
 
-/-- A quasi-isomorphism into a bounded-above complex can be preceded by a quasi-isomorphism from
-another bounded-above complex. -/
-@[stacks 05RV "bounded-above source quasi-isomorphism refinement"]
-theorem exists_quasiIso_from (X : HomotopyCategory.Minus A)
-    {Y : HomotopyCategory A (up ℤ)} (s : Y ⟶ X.obj)
-    (hs : HomotopyCategory.quasiIso A (up ℤ) s) :
-    ∃ (Z : HomotopyCategory.Minus A) (t : Z.obj ⟶ Y),
-      HomotopyCategory.quasiIso A (up ℤ) t := sorry
-
-/-- The bounded-above ambient localizer has source refinements.  Consequently its induced source
-denominator and localization structured-arrow functors are initial. -/
-instance hasSourceRefinements :
-    LocalizerMorphism.HasSourceRefinements (localizerMorphism A) := sorry
-
 variable (X : HomotopyCategory.Minus A)
-
-#synth LocalizerMorphism.HasSourceRefinements (localizerMorphism A)
-#synth Functor.Initial ((localizerMorphism A).sourceDenominators X)
-#synth Functor.Initial ((localizerMorphism A).structuredArrow X)
-
 
 end CategoryTheory.HomotopyCategory.Minus.Ambient

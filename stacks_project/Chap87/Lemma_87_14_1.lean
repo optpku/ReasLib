@@ -30,15 +30,4 @@ universe u
 Let `T ⊆ |X|` be a closed subset. Then the functor `(Sch/S)_fppf → Sets`
 sending `U` to `{ f : U ⟶ X | f(|U|) ⊆ T }` is a McQuillan affine formal
 algebraic space. -/
-@[stacks 0AIY] #check
-  (AlgebraicGeometry.AffineFormalAlgebraicSpace.instIsMcQuillanAffine_completionAlong :
-    ∀ {S : Scheme.{u}} (X : Over S) [IsAffine X.left] (T : Closeds X.left),
-      AlgebraicGeometry.FormalAlgebraicSpace.IsMcQuillanAffine (completionAlong X T))
-
-#check
-  (AlgebraicGeometry.AffineFormalAlgebraicSpace.isMcQuillanAffine_affineCompletionAlong :
-    ∀ {S : Scheme.{u}} {A : Type u} [CommRing A]
-      (structureHom : Spec (.of A) ⟶ S) (T : Closeds (Spec (.of A))),
-      AlgebraicGeometry.FormalAlgebraicSpace.IsMcQuillanAffine
-        (affineCompletionAlong structureHom T))
 

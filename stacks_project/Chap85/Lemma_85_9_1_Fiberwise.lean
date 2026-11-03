@@ -37,11 +37,4 @@ variable (G : Sheaf K.toGrothendieck AddCommGrpCat.{w})
 
 variable [HasSheafify (topology F J) AddCommGrpCat.{w}]
 
-#check (CategoryTheory.Grothendieck.fiberInverseImageAugmentation F J K u0 G :
-  CategoryTheory.Grothendieck.fiberInverseImageComplex F J K u0 G ⟶
-    (ChainComplex.single₀ _).obj ((IsAugmentation.abelianInverseImage F J K u0).obj G))
-
-#check (AlgebraicTopology.AlternatingFaceMapComplex.ε_app_f_zero (fiberInverseImageAugmented F J K u0 G) :
-  (fiberInverseImageAugmentation F J K u0 G).f 0 = (fiberInverseImageAugmented F J K u0 G).hom.app (op ⦋0⦌))
-
 end CategoryTheory.Grothendieck

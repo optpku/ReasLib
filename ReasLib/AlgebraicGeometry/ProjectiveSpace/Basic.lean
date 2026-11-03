@@ -137,12 +137,6 @@ noncomputable abbrev globalSectionsComparison
 
 namespace globalSectionsComparison
 
-/-- Pullback along the structure morphism identifies the base ring with global sections of
-standard projective space. -/
-@[stacks 01JE "global sections of projective space"]
-instance isIso (R : Type u) [CommRing R] (n : ℕ) :
-    IsIso (globalSectionsComparison R n) := sorry
-
 end globalSectionsComparison
 
 section

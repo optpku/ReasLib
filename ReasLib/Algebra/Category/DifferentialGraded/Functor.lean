@@ -65,23 +65,6 @@ def mapLinear (F : DgFunctor R A B) {X Y : A} (n : ℤ) :
   map_add' := F.map_add
   map_smul' := F.map_smul
 
-/-- Applying `mapLinear` is the degreewise action of the DG functor. -/
-@[simp, stacks 09L6 "DG functor linear map evaluation"]
-theorem mapLinear_apply (F : DgFunctor R A B) {X Y : A} (n : ℤ) (f : X ⟶[n] Y) :
-    F.mapLinear n f = F.map f := sorry
-
-/-- A DG functor sends zero homogeneous morphisms to zero. -/
-theorem map_zero (F : DgFunctor R A B) {X Y : A} (n : ℤ) :
-    F.map (0 : X ⟶[n] Y) = (0 : (F.obj X) ⟶[n] (F.obj Y)) := sorry
-
-/-- A DG functor commutes with negation on homogeneous morphisms. -/
-theorem map_neg (F : DgFunctor R A B) {X Y : A} (n : ℤ) (f : X ⟶[n] Y) :
-    F.map (-f) = -F.map f := sorry
-
-/-- A DG functor commutes with subtraction on homogeneous morphisms. -/
-theorem map_sub (F : DgFunctor R A B) {X Y : A} (n : ℤ) (f g : X ⟶[n] Y) :
-    F.map (f - g) = F.map f - F.map g := sorry
-
 end DgFunctor
 
 end DifferentialGradedCategory

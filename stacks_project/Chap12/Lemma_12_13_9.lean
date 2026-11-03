@@ -26,12 +26,8 @@ category. -/
 #check (inferInstance : Abelian (CochainComplex A ℤ))
 
 /- Lemma 12.13.9 (2) [0114]: monomorphisms of cochain complexes are detected degreewise. -/
-@[stacks 0114]
-#check (HomologicalComplex.mono_iff_mono_f f : Mono f ↔ ∀ i : ℤ, Mono (f.f i))
 
 /- Lemma 12.13.9 (3) [0114]: epimorphisms of cochain complexes are detected degreewise. -/
-@[stacks 0114]
-#check (HomologicalComplex.epi_iff_epi_f f : Epi f ↔ ∀ i : ℤ, Epi (f.f i))
 
 /- Lemma 12.13.9 (4) [0114]: exactness of cochain-complex rows is detected degreewise. -/
 @[stacks 0114]

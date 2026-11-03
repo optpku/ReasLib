@@ -28,16 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- A locally finite-type, locally quasi-finite morphism to a geometrically
-unibranch, locally Noetherian scheme admits a nonnegative weighting whose
-value at every point is the generic separable degree of the induced map on
-strict henselizations. -/
-@[stacks 0F3E]
-theorem exists_genericSepDegreeWeighting {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] [IsLocallyNoetherian Y]
-    (hY : Y.isGeometricallyUnibranch) :
-    ∃ w : X → ℕ, f.IsWeighting (fun x ↦ (w x : ℤ)) ∧
-      ∀ x : X, RingHom.IsGenericSepDegree (f.stalkMap x).hom
-        (LocallyOfFiniteType.stalkMap f x) (f.quasiFiniteAt x) (w x) := sorry
-
 end AlgebraicGeometry.Scheme.Hom

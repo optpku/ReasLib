@@ -17,13 +17,4 @@ public import ReasLib.AlgebraicGeometry.NumericalType.ForkedSix
 in a numerical type with more than six indices have the displayed common weight,
 intersection matrix, and multiplicity inequalities, with the right endpoint bound
 m₄ ≤ 2m₅ as recorded in the approved local erratum. -/
-@[stacks 0C8F] #check (NumericalType.forkedSixClassification :
-  ∀ (T : NumericalType) (hn : 6 < T.n) (v : Fin 6 ↪ Fin T.n)
-    (hminusTwo : ∀ r,
-      NumericalType.IsMinusTwoIndex T.componentGenus T.weight T.intersection (v r))
-    (h₁₂ : T.intersection (v 0) (v 1) ≠ 0)
-    (h₂₃ : T.intersection (v 1) (v 2) ≠ 0)
-    (h₃₄ : T.intersection (v 2) (v 3) ≠ 0)
-    (h₄₅ : T.intersection (v 3) (v 4) ≠ 0)
-    (h₃₆ : T.intersection (v 2) (v 5) ≠ 0),
-    NumericalType.IsForkedSixConfiguration T v)
+

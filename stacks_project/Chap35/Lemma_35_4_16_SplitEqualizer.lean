@@ -17,11 +17,4 @@ universe u
 open CategoryTheory
 
 /- The explicit tensor-multiplication splitting of the additive descent equalizer. -/
-#check (@ModuleCat.DescentData.SplitEqualizer.splitting :
-  {R S : Type u} →
-    [CommRing R] → [CommRing S] → [Algebra R S] →
-      (D : ModuleCat.DescentData (algebraMap R S)) →
-        CategoryTheory.IsSplitEqualizer
-          (ModuleCat.DescentData.SplitEqualizer.upper D)
-          (ModuleCat.DescentData.SplitEqualizer.lower D)
-          (ModuleCat.DescentData.SplitEqualizer.source D))
+

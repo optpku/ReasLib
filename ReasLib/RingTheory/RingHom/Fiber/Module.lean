@@ -51,30 +51,11 @@ noncomputable def tensorModuleEquiv (p : PrimeSpectrum R) :
       ≪≫ₗ
     TensorProduct.AlgebraTensorModule.cancelBaseChange R S S M p.asIdeal.ResidueField
 
-/-- The canonical fiber-module comparison preserves nontriviality. -/
-@[stacks 05GC "fiber-module tensor comparison"]
-theorem nontrivial_tensorModule_iff (p : PrimeSpectrum R) :
-    Nontrivial ((p.asIdeal.Fiber S) ⊗[S] M) ↔
-      Nontrivial (M ⊗[R] p.asIdeal.ResidueField) := sorry
-
 /-- The target-spectrum point corresponding to a prime `q` of the residue-field fiber over `p`. -/
 @[stacks 080T "support point over a fiber prime"]
 noncomputable def supportPoint (p : PrimeSpectrum R)
     (q : PrimeSpectrum (p.asIdeal.Fiber S)) : PrimeSpectrum S :=
   ((PrimeSpectrum.preimageEquivFiber R S p).symm q).1
-
-/-- A support point of the fiber module maps to a support point of the original module. -/
-@[stacks 080T "support point over a fiber prime"]
-theorem supportPoint_mem_support [Module.Finite S M]
-    (p : PrimeSpectrum R) (q : PrimeSpectrum (p.asIdeal.Fiber S))
-    (hq : q ∈ Module.support (p.asIdeal.Fiber S) ((p.asIdeal.Fiber S) ⊗[S] M)) :
-    supportPoint p q ∈ Module.support S M := sorry
-
-/-- The support point associated with a fiber prime lies over the selected base prime. -/
-@[stacks 080T "support point over a fiber prime", simp]
-theorem supportPoint_comap (p : PrimeSpectrum R)
-    (q : PrimeSpectrum (p.asIdeal.Fiber S)) :
-    PrimeSpectrum.comap (algebraMap R S) (supportPoint p q) = p := sorry
 
 end Ideal.Fiber
 

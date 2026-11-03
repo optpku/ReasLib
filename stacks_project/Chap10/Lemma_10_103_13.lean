@@ -24,5 +24,4 @@ to arbitrary finite variable types in
 `Module.LocallyCohenMacaulay.mvPolynomial`; this chapter view keeps the
 source's `Fin n` presentation through its tagged bridge.
 -/
-@[stacks 0AAI]
-#check @Module.LocallyCohenMacaulay.mvPolynomial_fin
+

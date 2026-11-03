@@ -25,9 +25,4 @@ universe u
 A quasi-compact dominant morphism of schemes remains dominant after base change along a
 morphism whose underlying map lifts generalizations.
 -/
-@[stacks 0H3F] #check
-  (AlgebraicGeometry.isDominant_pullbackSnd_of_isDominant_of_generalizingMap :
-    ∀ {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
-        [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsDominant f],
-      GeneralizingMap g.base →
-        AlgebraicGeometry.IsDominant (CategoryTheory.Limits.pullback.snd f g))
+

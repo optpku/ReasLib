@@ -18,18 +18,4 @@ open AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Scheme.Etale
 
-#check etaleDerivedExtensionByZeroRestrict_le
-#check mayerVietorisLowerShriekToOfLE
-#check mayerVietorisLowerShriekToLeft
-#check mayerVietorisLowerShriekToRight
-#check mayerVietorisLowerShriekToBiprod
-#check mayerVietorisLowerShriekFromBiprod
-#check mayerVietorisLowerShriekToBiprod_fst
-#check mayerVietorisLowerShriekToBiprod_snd
-#check mayerVietorisLowerShriekFromBiprod_inl
-#check mayerVietorisLowerShriekFromBiprod_inr
-#check mayerVietorisLowerShriekToBiprod_comp_fromBiprod
-#check etaleDerived_mayerVietoris_lowerShriek_triangle
-#check etaleDerivedMayerVietorisLowerShriekTriangle
-
 end AlgebraicGeometry.Scheme.Etale

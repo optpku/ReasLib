@@ -23,10 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.PseudoCoherent
 
-/-- If a scheme morphism and its composite with a second morphism are pseudo-coherent, then
-the first morphism is pseudo-coherent. -/
-theorem of_comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
-    [PseudoCoherent g] [PseudoCoherent (f ≫ g)] :
-    PseudoCoherent f := sorry
-
 end AlgebraicGeometry.PseudoCoherent

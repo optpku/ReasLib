@@ -35,37 +35,12 @@ variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 def IsLocalSurjection (f : R →+* S) : Prop :=
   IsLocalHom f ∧ Function.Surjective f
 
-/-- A map is a local surjection exactly when it is local and surjective. -/
-@[simp, stacks 09Q3 "local surjection specification"]
-theorem isLocalSurjection_iff (f : R →+* S) :
-    f.IsLocalSurjection ↔ IsLocalHom f ∧ Function.Surjective f := sorry
-
 namespace IsLocalSurjection
-
-/-- A local and surjective ring homomorphism is a local surjection. -/
-theorem of {f : R →+* S} (h_local : IsLocalHom f) (h_surjective : Function.Surjective f) :
-    f.IsLocalSurjection := sorry
 
 /-- A surjective homomorphism from a local ring to a nontrivial ring is a local surjection. -/
 theorem of_surjective [IsLocalRing R] [Nontrivial S] {f : R →+* S}
     (hf : Function.Surjective f) : f.IsLocalSurjection :=
   ⟨IsLocalHom.of_surjective f hf, hf⟩
-
-/-- A local surjection is a local ring homomorphism. -/
-theorem isLocalHom {f : R →+* S} (hf : f.IsLocalSurjection) :
-    IsLocalHom f := sorry
-
-/-- A local surjection is surjective. -/
-theorem surjective {f : R →+* S} (hf : f.IsLocalSurjection) :
-    Function.Surjective f := sorry
-
-/-- The identity ring homomorphism is a local surjection. -/
-theorem id (R : Type u) [CommRing R] : (RingHom.id R).IsLocalSurjection := sorry
-
-/-- A composite of local surjections is a local surjection. -/
-theorem comp {T : Type w} [CommRing T] {f : R →+* S} {g : S →+* T}
-    (hg : g.IsLocalSurjection) (hf : f.IsLocalSurjection) :
-    (g.comp f).IsLocalSurjection := sorry
 
 /-- The target of a local surjection from a local ring is a local ring. Locality of the map
 already forces the target to be nontrivial. -/

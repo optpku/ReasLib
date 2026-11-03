@@ -27,7 +27,6 @@ nonzero. -/
 #check RingedSpace.moduleSupport M
 
 /- Membership in the support of a module sheaf can be expressed by a nonzero stalk element. -/
-#check RingedSpace.mem_moduleSupport_iff M
 
 variable (s : M.sections)
 
@@ -37,6 +36,5 @@ nonzero. -/
 #check SheafOfModules.sectionSupport s
 
 /- Membership in the support of a global section is nonvanishing of its germ. -/
-#check SheafOfModules.mem_sectionSupport_iff s
 
 end AlgebraicGeometry

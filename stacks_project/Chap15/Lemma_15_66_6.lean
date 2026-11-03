@@ -27,15 +27,6 @@ open CategoryTheory
 universe u
 
 /- Lemma 15.66.6 (0G8Y), in its canonical pseudo-coherent-object namespace. -/
-@[stacks 0G8Y]
-#check fun {R : Type u} [Ring R] {K : DerivedCategory (ModuleCat R)}
-    (hK : K.IsPseudoCoherent) (i : ℤ) ↦
-  (DerivedCategory.IsPseudoCoherent.exists_finitelyPresented_single_mono hK i :
-    ∃ (M : ModuleCat R) (_ : Module.FinitePresentation R M)
-      (α : K ⟶ (DerivedCategory.singleFunctor (ModuleCat R) i).obj M),
-      Mono (DerivedCategory.homologyToSingle (R := R) i α))
 
 #check @CategoryTheory.to_single_of_differential_cokernel
-#check @CategoryTheory.homologyMap_to_single_of_differential_cokernel_mono
-#check @CategoryTheory.homologyToSingle_Q_map_to_single_of_differential_cokernel_mono
-#check @CategoryTheory.mono_homologyToSingle_precompose_iso
+

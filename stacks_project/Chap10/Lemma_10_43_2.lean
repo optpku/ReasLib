@@ -33,13 +33,6 @@ the categorical filtered-colimit formulation.
 
 /- Lemma 10.43.2 (3) (Tag 030T): directed systems are covered by the categorical filtered-colimit
 owner; the cocone-level theorem is the reusable API and the canonical theorem is a convenience. -/
-@[stacks 030T]
-#check @Algebra.IsGeometricallyReduced.of_isColimit_filtered
-@[stacks 030T]
-#check @Algebra.IsGeometricallyReduced.colimit_of_isFilteredOrEmpty
 
 /- Lemma 10.43.2 (4) (Tag 030T): arbitrary localization closure is owned by ReasLib. -/
-@[stacks 030T]
-#check @Algebra.IsGeometricallyReduced.of_isLocalization
-#check @Algebra.IsGeometricallyReduced.of_isLocalization_of
-#check @Localization.instIsGeometricallyReduced
+

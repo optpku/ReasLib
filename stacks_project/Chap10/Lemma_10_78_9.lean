@@ -35,12 +35,6 @@ variable [Module.Finite R M] [Module.Projective R M]
 
 /- Lemma 10.78.9, tag `0DVB`: for a finite projective module `M`, the canonical map
 `Hom_R(M, N) ⊗[R] L → Hom_R(M, N ⊗[R] L)` is bijective. -/
-@[stacks 0DVB]
-#check (TensorProduct.rTensorHomToHomRTensor_bijective :
-  Function.Bijective (TensorProduct.rTensorHomToHomRTensor (.id R) M N L))
 
 end
 
-
-#check @TensorProduct.rTensorHomToHomRTensor_bijective
-#check @Module.FiniteProjective.rTensorHomToHomRTensor_bijective

@@ -37,15 +37,6 @@ variable {J : GrothendieckTopology C} {K : GrothendieckTopology D}
 
 namespace sheafPushforwardContinuous
 
-/-- Continuous sheaf direct image commutes definitionally with postcomposition
-by a coefficient functor preserving sheaves on both sites. -/
-@[simp]
-theorem compSheafCompose
-    (u : C ⥤ D) (F : A ⥤ B) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-    [u.IsContinuous J K] [J.HasSheafCompose F] [K.HasSheafCompose F] :
-    u.sheafPushforwardContinuous A J K ⋙ sheafCompose J F =
-      sheafCompose K F ⋙ u.sheafPushforwardContinuous B J K := sorry
-
 end sheafPushforwardContinuous
 
 namespace sheafPullbackConstruction

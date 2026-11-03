@@ -22,17 +22,5 @@ universe u v
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.28.4 -/
-@[stacks 0410] #check (AlgebraicGeometry.AlgebraicSpace.locallyOfFinitePresentation_tfae.{u, v} :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    List.TFAE
-      [ LocallyOfFinitePresentation f
-      , ∀ x : Points X, FinitePresentationAt f x
-      , LocallyOfFinitePresentation.baseChangeOnSchemes f
-      , LocallyOfFinitePresentation.baseChangeOnAffineSchemes f
-      , LocallyOfFinitePresentation.existsSurjectiveEtaleTarget f
-      , LocallyOfFinitePresentation.existsSurjectiveEtaleSource f
-      , LocallyOfFinitePresentation.forallEtaleSquare f
-      , LocallyOfFinitePresentation.existsEtaleSquare f
-      , LocallyOfFinitePresentation.existsZariskiCover.{u, v} f ])
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -26,14 +26,6 @@ namespace AlgebraicGeometry.AlgebraicStack
 
 namespace IsLocalCompleteIntersection
 
-/-- The composition of local complete intersection morphisms of algebraic stacks
-is a local complete intersection. -/
-instance comp {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z)
-    [IsLocalCompleteIntersection f] [IsLocalCompleteIntersection g] :
-    IsLocalCompleteIntersection (f ≫ g) := sorry
-
 end IsLocalCompleteIntersection
 
 end AlgebraicGeometry.AlgebraicStack

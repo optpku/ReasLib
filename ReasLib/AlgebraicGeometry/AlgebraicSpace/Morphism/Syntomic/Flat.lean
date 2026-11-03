@@ -22,9 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Syntomic
 
-/-- A syntomic morphism of algebraic spaces is flat. -/
-instance flat {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Syntomic f] : Flat f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Syntomic

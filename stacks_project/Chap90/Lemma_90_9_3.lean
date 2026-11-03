@@ -32,38 +32,7 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 namespace CompleteLocalAlgCat
 
 /- Lemma 90.9.3. The four smoothness conditions for a complete local algebra are equivalent. -/
-@[stacks 0DYL] #check (CompleteLocalAlgCat.isSmooth_tfae :
-  ∀ R : CompleteLocalAlgCat Λ k,
-    List.TFAE
-      [Functor.IsSmooth (CategoryOfElements.π (restrictedCoyoneda R)),
-        (algebraMap Λ R.carrier).formally_smooth_for_adic (IsLocalRing.maximalIdeal R.carrier),
-        (algebraMap Λ R.carrier).Flat ∧
-          Algebra.IsGeometricallyRegular (Algebra.residueImage Λ k)
-            (R.carrier ⊗[Λ] Algebra.residueImage Λ k),
-        (algebraMap Λ R.carrier).Flat ∧
-          (algebraMap (Algebra.residueImage Λ k)
-              (R.carrier ⊗[Λ] Algebra.residueImage Λ k)).formally_smooth_for_adic
-            (specialFiberAdicIdeal R)])
-
-#check (CompleteLocalAlgCat.isSmooth_tfae_isClassical :
-  ∀ [IsClassical Λ k] (R : CompleteLocalAlgCat Λ k),
-    List.TFAE
-      [Functor.IsSmooth (CategoryOfElements.π (restrictedCoyoneda R)),
-        (algebraMap Λ R.carrier).formally_smooth_for_adic (IsLocalRing.maximalIdeal R.carrier),
-        (algebraMap Λ R.carrier).Flat ∧
-          Algebra.IsGeometricallyRegular (Algebra.residueImage Λ k)
-            (R.carrier ⊗[Λ] Algebra.residueImage Λ k),
-        (algebraMap Λ R.carrier).Flat ∧
-          (algebraMap (Algebra.residueImage Λ k)
-              (R.carrier ⊗[Λ] Algebra.residueImage Λ k)).formally_smooth_for_adic
-            (specialFiberAdicIdeal R),
-        IsPowerSeriesOver (fromClassical R)])
 
 variable [IsClassical Λ k] (R : CompleteLocalAlgCat Λ k)
-
-#check (CompleteLocalAlgCat.isPowerSeriesOver_iff (fromClassical R) :
-  IsPowerSeriesOver (fromClassical R) ↔
-    ∃ n : ℕ, ∃ e : R ≅ classical.mvPowerSeries n,
-      fromClassical R ≫ e.hom = classical.mvPowerSeriesC n)
 
 end CompleteLocalAlgCat

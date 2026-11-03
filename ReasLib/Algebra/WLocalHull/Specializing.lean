@@ -45,10 +45,4 @@ on `D(f) ∩ V(I)`, i.e. the ring of points specializing to that stratum. -/
 abbrev specializingLocalization (f : A) (I : Ideal A) : Type u :=
   Localization (specializingSubmonoid A f I)
 
-/-- Membership in the specializing multiplicative set is invertibility on the
-stratum. -/
-theorem specializingSubmonoid_mem_iff (f : A) (I : Ideal A) {a : A} :
-    a ∈ specializingSubmonoid A f I ↔ IsUnit (toStratumSections A f I a) :=
-  sorry
-
 end Algebra.WLocalHull

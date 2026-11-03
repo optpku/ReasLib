@@ -34,13 +34,6 @@ def isPolynomialAffine (Λ : CommRingCat.{u}) : ObjectProperty (Over (Spec Λ)) 
   fun target ↦ ∃ vars : Type u,
     Nonempty (target ≅ (AffineSpace vars (Spec Λ)).asOver (Spec Λ))
 
-/-- Polynomial-affineness is equivalent to being isomorphic over `Spec Λ` to
-the spectrum of a polynomial `Λ`-algebra. -/
-theorem isPolynomialAffine_iff (Λ : CommRingCat.{u}) (target : Over (Spec Λ)) :
-    isPolynomialAffine Λ target ↔ ∃ vars : Type u,
-      Nonempty (target ≅ Over.mk (Spec.map
-        (CommRingCat.ofHom (MvPolynomial.C : Λ →+* MvPolynomial vars Λ)))) := sorry
-
 /-- The category of diagrams `U ⟶ A` over `Spec Λ`, with `U` an open subscheme
 of `X` and `A` polynomial affine over `Spec Λ`; morphisms are commuting squares. -/
 abbrev category (Λ : CommRingCat.{u}) (X : Scheme.{u}) [X.Over (Spec Λ)] :=

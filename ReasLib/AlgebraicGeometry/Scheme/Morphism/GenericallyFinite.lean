@@ -34,20 +34,6 @@ class GenericallyFiniteOnTarget {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop where
     ∀ η : Y, η ∈ genericPoints Y →
       ({x : X | f.base x = η} : Set X).Finite
 
-/-- A morphism is generically finite on the target exactly when every fiber over a generic point
-of the target is finite. -/
-theorem genericallyFiniteOnTarget_iff {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    f.GenericallyFiniteOnTarget ↔
-      ∀ η : Y, η ∈ genericPoints Y →
-        ({x : X | f.base x = η} : Set X).Finite := sorry
-
-/-- For a morphism generically finite on the target, the fiber over each generic point is finite
-as a subtype. -/
-instance instFiniteGenericFiberSubtypeOfGenericallyFiniteOnTarget
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [f.GenericallyFiniteOnTarget]
-    (η : Y) [Fact (η ∈ genericPoints Y)] :
-    Finite {x : X // f.base x = η} := sorry
-
 /-- A morphism is generically finite on the source when it is locally quasi-finite on some dense
 open subscheme of its source. -/
 class GenericallyFiniteOnSource {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop where
@@ -55,33 +41,5 @@ class GenericallyFiniteOnSource {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop where
   quasi-finite. -/
   existsDenseOpenLocallyQuasiFinite :
     ∃ U : X.Opens, Dense (U : Set X) ∧ LocallyQuasiFinite (U.ι ≫ f)
-
-/-- A morphism is generically finite on the source exactly when its restriction to some dense
-open subscheme of the source is locally quasi-finite. -/
-theorem genericallyFiniteOnSource_iff {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    f.GenericallyFiniteOnSource ↔
-      ∃ U : X.Opens, Dense (U : Set X) ∧ LocallyQuasiFinite (U.ι ≫ f) := sorry
-
-/-- Every locally quasi-finite morphism is generically finite on the source. -/
-instance instGenericallyFiniteOnSourceOfLocallyQuasiFinite
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f] :
-    f.GenericallyFiniteOnSource := sorry
-
-/-- A quasi-compact, locally finite type morphism that is generically finite on the source is
-generically finite on the target when the target has finitely many irreducible components on
-quasi-compact opens. -/
-theorem genericallyFiniteOnTarget_of_genericallyFiniteOnSource
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiCompact f]
-    [HasFiniteIrreducibleComponentsOnCompactOpens Y]
-    (hf : f.GenericallyFiniteOnSource) :
-    f.GenericallyFiniteOnTarget := sorry
-
-/-- Under the standard finiteness hypotheses, being generically finite on the source canonically
-provides being generically finite on the target. -/
-instance instGenericallyFiniteOnTargetOfGenericallyFiniteOnSource
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiCompact f]
-    [HasFiniteIrreducibleComponentsOnCompactOpens Y] [f.GenericallyFiniteOnSource] :
-    f.GenericallyFiniteOnTarget :=
-  genericallyFiniteOnTarget_of_genericallyFiniteOnSource f inferInstance
 
 end AlgebraicGeometry.Scheme.Hom

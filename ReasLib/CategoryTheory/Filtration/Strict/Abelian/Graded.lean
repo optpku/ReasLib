@@ -82,10 +82,6 @@ theorem mono (f : A ⟶ B) (p : ℤ) :
     (succInclusion_naturality (kernelι f) p).symm (hstage p)
   exact Abelian.mono_cokernel_map_of_isPullback hsquare.flip
 
-/-- The associated-graded map of the canonical filtered kernel inclusion is monic. -/
-theorem associated_mono (f : A ⟶ B) :
-    Mono (associatedGradedMap (kernelι f)) := sorry
-
 /-- Exactness of the graded kernel row gives the canonical kernel universal property. -/
 noncomputable def isKernel
     (f : A ⟶ B) (p : ℤ) (hExact : (shortComplex f p).Exact) :
@@ -121,10 +117,6 @@ theorem epi (f : A ⟶ B) (p : ℤ) :
     ((toCokernel f).stageMap p ≫ Limits.cokernel.π _) _)
   infer_instance
 
-/-- The associated-graded map of the canonical filtered cokernel projection is epic. -/
-theorem associated_epi (f : A ⟶ B) :
-    Epi (associatedGradedMap (toCokernel f)) := sorry
-
 /-- Exactness of the graded cokernel row gives the canonical cokernel universal property. -/
 noncomputable def isCokernel
     (f : A ⟶ B) (p : ℤ) (hExact : (shortComplex f p).Exact) :
@@ -139,30 +131,9 @@ end Cokernel
 
 namespace Coimage
 
-/-- The graded row from the canonical kernel to the filtered coimage. -/
-def shortComplex (f : A ⟶ B) (p : ℤ) : ShortComplex C :=
-  ShortComplex.mk (gradedPieceMap (kernelι f) p) (gradedPieceMap (toCoimage f) p)
-    (gradedPieceMap_comp_zero (kernelι f) (toCoimage f) (kernelι_comp_toCoimage f) p)
-
-/-- The associated-graded kernel-coimage row is short exact in every degree. -/
-@[stacks 05SP]
-theorem shortExact (f : A ⟶ B) (p : ℤ) :
-    (shortComplex f p).ShortExact := sorry
-
 end Coimage
 
 namespace Image
-
-/-- The graded row from the filtered image to the canonical cokernel. -/
-def shortComplex (f : A ⟶ B) (p : ℤ) : ShortComplex C :=
-  ShortComplex.mk (gradedPieceMap (imageInclusion f) p) (gradedPieceMap (toCokernel f) p)
-    (gradedPieceMap_comp_zero (imageInclusion f) (toCokernel f)
-      (imageInclusion_comp_toCokernel f) p)
-
-/-- The associated-graded image-cokernel row is short exact in every degree. -/
-@[stacks 05SP]
-theorem shortExact (f : A ⟶ B) (p : ℤ) :
-    (shortComplex f p).ShortExact := sorry
 
 end Image
 

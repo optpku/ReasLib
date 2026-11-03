@@ -61,22 +61,6 @@ class MorphismPropertyFamily.IsStableUnderBaseChange
       (source : IsPullback i f'.left f.left j) :
     P S f → P S' f'
 
-/-- A stable base-indexed object property is preserved by mathlib's chosen pullback functor. -/
-@[stacks 01JZ "pullback of a stable slice-object property"]
-theorem ObjectPropertyFamily.IsStableUnderBaseChange.pullback
-    {P : ObjectPropertyFamily C} [P.IsStableUnderBaseChange]
-    {S S' : C} (g : S' ⟶ S) [HasPullbacksAlong g] {X : Over S} (hX : P S X) :
-    P S' ((Over.pullback g).obj X) := sorry
-
-/-- A stable base-indexed morphism property is preserved on maps by mathlib's chosen pullback
-functor. -/
-@[stacks 01JZ "pullback of a stable slice-morphism property"]
-theorem MorphismPropertyFamily.IsStableUnderBaseChange.pullbackMap
-    {P : MorphismPropertyFamily C} [P.IsStableUnderBaseChange]
-    {S S' : C} (g : S' ⟶ S) [HasPullbacksAlong g]
-    {X Y : Over S} (f : X ⟶ Y) (hf : P S f) :
-    P S' ((Over.pullback g).map f) := sorry
-
 end CategoryTheory.Over
 
 namespace CategoryTheory.MorphismProperty
@@ -93,40 +77,8 @@ abbrev overObjFamily (P : MorphismProperty C) : Over.ObjectPropertyFamily C :=
 abbrev overFamily (P : MorphismProperty C) : Over.MorphismPropertyFamily C :=
   fun _ ↦ P.over
 
-/-- Stability of a morphism property under base change is inherited by its induced
-slice-object family. -/
-@[stacks 01JZ "slice-object family stability instance", instance]
-instance IsStableUnderBaseChange.overObjFamily
-    (P : MorphismProperty C) [P.IsStableUnderBaseChange] :
-    P.overObjFamily.IsStableUnderBaseChange := sorry
-
-/-- Stability of a morphism property under base change is inherited by its induced
-slice-morphism family. -/
-@[stacks 01JZ "slice-morphism family stability instance", instance]
-instance IsStableUnderBaseChange.overFamily
-    (P : MorphismProperty C) [P.IsStableUnderBaseChange] :
-    P.overFamily.IsStableUnderBaseChange := sorry
-
-/-- A morphism property is stable under base change exactly when its induced slice-object
-family is stable under base change. -/
-@[stacks 01JZ "base-change stability via slice objects"]
-theorem isStableUnderBaseChange_iff_overObjFamily (P : MorphismProperty C) :
-    P.IsStableUnderBaseChange ↔ P.overObjFamily.IsStableUnderBaseChange := sorry
-
-/-- A morphism property is stable under base change exactly when its induced slice-morphism
-family is stable under base change. -/
-@[stacks 01JZ "base-change stability via slice morphisms"]
-theorem isStableUnderBaseChange_iff_overFamily (P : MorphismProperty C) :
-    P.IsStableUnderBaseChange ↔ P.overFamily.IsStableUnderBaseChange := sorry
-
 variable {P : MorphismProperty C} [P.IsStableUnderBaseChange] [P.IsStableUnderComposition]
 variable {S : C} [HasBinaryProducts (Over S)]
 variable {A B D E : Over S}
-
-/-- A binary product map in a slice satisfies a property stable under base change and
-composition whenever its two component maps do. -/
-@[stacks 01KU "product maps in a slice"]
-theorem overProdMap (f : A ⟶ B) (g : D ⟶ E) (hf : P f.left) (hg : P g.left) :
-    P (Limits.prod.map f g).left := sorry
 
 end CategoryTheory.MorphismProperty

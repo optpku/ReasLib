@@ -48,47 +48,7 @@ variable {S : Type uS} [Category.{vS} S]
 
 namespace inheritedTopology
 
-/-- Lemma 8.10.4 (tag 0CN0): for a category fibred in groupoids, its projection preserves
-covering families and the pullbacks occurring in them for the inherited and base precoverages.
-The pullback-preservation input is the shared `InGroupoids.Pullback.preservesWalkingCospan`
-instance. -/
-@[stacks 0CN0]
-instance isPrecoverageContinuous
-    (p : S ⥤ C) (J : GrothendieckTopology C) [Functor.IsFibered.InGroupoids p] :
-    Functor.Precoverage.IsContinuous p (p.inheritedTopology J).toPrecoverage J.toPrecoverage := sorry
-
 namespace overPost
-
-/-- The slice functor induced by a groupoid-fibred projection is a morphism of sites from the
-inherited slice topology to the ordinary slice topology.  This packages the slice equivalence,
-continuity, and representable flatness at the correct site level. -/
-@[stacks 0CN0]
-instance isMorphismOfSites
-    (p : S ⥤ C) (J : GrothendieckTopology C) [Functor.IsFibered.InGroupoids p]
-    (x : S) :
-    IsMorphismOfSites ((p.inheritedTopology J).over x) (J.over (p.obj x))
-      (Over.post (X := x) p) := sorry
-
-/-- The slice equivalence induced by a groupoid-fibred projection detects covering sieves.
-
-Together with `overPost.isEquivalence`, this is the cover-reflection half of the equivalence of
-the inherited slice site over `x` with the base slice site over `p.obj x`. -/
-@[stacks 0CN0 "slice covering reflection"]
-theorem covering_iff
-    (p : S ⥤ C) (J : GrothendieckTopology C) [Functor.IsFibered.InGroupoids p]
-    (x : S) {y : Over x} (R : Sieve y) :
-    R ∈ (p.inheritedTopology J).over x y ↔
-      R.functorPushforward (Over.post (X := x) p) ∈
-        (J.over (p.obj x)) ((Over.post (X := x) p).obj y) := sorry
-
-/-- Lemma 8.10.4 (tag 0CN0): the slice equivalence induced by a groupoid-fibred projection
-exhibits the inherited slice site as a dense subsite of the corresponding base slice site. -/
-@[stacks 0CN0]
-instance isDenseSubsite
-    (p : S ⥤ C) (J : GrothendieckTopology C) [Functor.IsFibered.InGroupoids p]
-    (x : S) :
-    (Over.post (X := x) p).IsDenseSubsite
-      ((p.inheritedTopology J).over x) (J.over (p.obj x)) := sorry
 
 end overPost
 

@@ -40,7 +40,4 @@ variable [HasColimitsOfShape (Discrete WalkingPair) CommRingCat.{u}]
 /- Lemma 92.18.4. Let `C` be a site. Let `A ⟶ B` be a homomorphism of sheaves of rings
 on `C`. Then `H^i(L(φ))` is the sheaf associated to the presheaf
 `U ↦ H^i(L(B(U)/A(U)))`. -/
-@[stacks 08SW] #check
-  (SheafOfModules.RingedSite.CotangentComplex.Homology.comparison_isIso :
-    ∀ {A B : Sheaf J CommRingCat.{u}} (φ : A ⟶ B) (i : ℤ),
-      IsIso (SheafOfModules.RingedSite.CotangentComplex.Homology.comparison φ i))
+

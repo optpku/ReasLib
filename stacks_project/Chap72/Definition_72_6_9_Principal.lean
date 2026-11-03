@@ -24,14 +24,5 @@ open AlgebraicGeometry.AlgebraicSpace
 universe u
 
 variable {S : Scheme.{u}} (X : AlgebraicSpace S)
-variable [IsLocallyNoetherian X] [IsIntegral X]
+variable [IsLocallyNoetherian X] 
 
-#check (AlgebraicGeometry.AlgebraicSpace.principalWeilDivisor X :
-  (RationalFunction X)ˣ → WeilDivisor X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.principalWeilDivisor_coeff X :
-  ∀ (f : (RationalFunction X)ˣ) (Z : PrimeDivisor X),
-    (principalWeilDivisor X f).coeff Z = Z.ord f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.principalWeilDivisor_one X :
-  principalWeilDivisor X 1 = 0)

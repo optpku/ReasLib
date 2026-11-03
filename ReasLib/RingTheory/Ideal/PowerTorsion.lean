@@ -28,9 +28,4 @@ the canonical primary-component construction. -/
 abbrev principalPowerTorsion (a : A) : Ideal A :=
   (Ideal.span ({a} : Set A)).primaryComponent A
 
-/-- Membership in `principalPowerTorsion a` is annihilation by some power of `a`. -/
-@[simp]
-theorem mem_principalPowerTorsion_iff (a x : A) :
-    x ∈ principalPowerTorsion a ↔ ∃ n : ℕ, a ^ n * x = 0 := sorry
-
 end Ideal

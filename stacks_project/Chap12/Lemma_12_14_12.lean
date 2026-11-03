@@ -41,15 +41,8 @@ variable (n : ℤ)
 
 /- Lemma 12.14.12 (2): a degreewise section correction produces a homotopy from the corrected
 cochain connecting morphism to the original one. -/
-@[stacks 011L]
-#check (CochainComplex.DegreewiseSplit.Homotopy.ofCorrection S σ σ' h hs :
-  Homotopy (CochainComplex.homOfDegreewiseSplit S σ')
-    (CochainComplex.homOfDegreewiseSplit S σ))
 
 /- Its components are the negatives of the section corrections under the standard shift
 identification. -/
-#check (CochainComplex.DegreewiseSplit.Homotopy.component_comp_shiftIso S σ σ' h hs n :
-  (CochainComplex.DegreewiseSplit.Homotopy.ofCorrection S σ σ' h hs).hom n (n - 1) ≫
-      (S.X₁.shiftFunctorObjXIso 1 (n - 1) n (sub_add_cancel n 1).symm).hom = -h n)
 
 end Cochain

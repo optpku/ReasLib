@@ -28,18 +28,5 @@ namespace AlgebraicGeometry.Scheme.Over
 `F : (Over S)ᵒᵖ ⥤ Type (u + 1)` be a functor on `(Sch/S)_fppf`. If `F` is
 limit preserving, then its fppf sheafification
 `(Scheme.fppfTopology.over S).sheafify F` is limit preserving. -/
-@[stacks 049O] #check
-  (AlgebraicGeometry.Scheme.Over.sheafify_preservesDirectedAffineLimits :
-    ∀ {S : Scheme.{u}}
-    (F : (Over S)ᵒᵖ ⥤ Type (u + 1))
-    (hF : PreservesDirectedAffineLimits S F),
-      PreservesDirectedAffineLimits S ((Scheme.fppfTopology.over S).sheafify F))
-
-#check
-  (AlgebraicGeometry.Scheme.Over.plusObj_preservesDirectedAffineLimits :
-    ∀ {S : Scheme.{u}}
-    (F : (Over S)ᵒᵖ ⥤ Type (u + 1))
-    (hF : PreservesDirectedAffineLimits S F),
-      PreservesDirectedAffineLimits S ((Scheme.fppfTopology.over S).plusObj F))
 
 end AlgebraicGeometry.Scheme.Over

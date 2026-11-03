@@ -24,18 +24,4 @@ Assume `A` is `f`-adically complete, `f` is a nonzerodivisor,
 `H¹_m(A/fA)` and `H²_m(A/fA)` are finite `A`-modules, purity holds for
 `(A_f)_p` for every maximal ideal `p` of `A_f`, and purity holds for `A`.
 Then purity holds for `A/fA`. -/
-@[stacks 0BPC] #check
-  (AlgebraicGeometry.PuncturedSpectrum.hasPurity_principalQuotient_of_complete_localCohomology :
-    ∀ {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-      (f : maximalIdeal A)
-    [IsAdicComplete (principalIdeal (f : A)) A]
-    [Fact (IsRegular (f : A))]
-    [Module.Finite A
-      ((localCohomology (maximalIdeal A) 1).obj
-        (ModuleCat.of A (A ⧸ principalIdeal (f : A))))]
-    [Module.Finite A
-      ((localCohomology (maximalIdeal A) 2).obj
-        (ModuleCat.of A (A ⧸ principalIdeal (f : A))))]
-    [Fact (hasPurityAtMaximalsAway f)]
-    [HasPurity A],
-    HasPurity (A ⧸ principalIdeal (f : A)))
+

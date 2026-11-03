@@ -74,45 +74,6 @@ variable {E : I → D} {A : D}
 def sequence (R : GeneratingFamilyResolution E A) : ℕ ⥤ D :=
   Functor.ofSequence R.map
 
-/-- The sequence of a generating-family resolution has the specified objects. -/
-@[stacks 09SN, simp]
-theorem sequence_obj (R : GeneratingFamilyResolution E A) (n : ℕ) :
-    R.sequence.obj n = R.obj n := sorry
-
-/-- The initial object of a compact-generator resolution is a direct sum of shifts of the
-generators. -/
-@[stacks 09SN]
-theorem initial (R : GeneratingFamilyResolution E A) :
-    ObjectProperty.directSumOfShifts E (R.obj 0) := sorry
-
-/-- Each triangle piece of a compact-generator resolution is a direct sum of shifts of the
-generators. -/
-@[stacks 09SN]
-theorem pieces (R : GeneratingFamilyResolution E A) (n : ℕ) :
-    ObjectProperty.directSumOfShifts E (R.piece n) := sorry
-
-/-- The triangle at every stage of a compact-generator resolution is distinguished. -/
-@[stacks 09SN]
-theorem triangleDistinguished (R : GeneratingFamilyResolution E A) (n : ℕ) :
-    Triangle.mk (R.pieceToObj n) (R.map n) (R.connecting n) ∈ distTriang D := sorry
-
-/-- The transition map of the underlying sequence at a successor stage is the chosen resolution
-map. -/
-@[stacks 09SN, simp]
-theorem sequence_map_succ (R : GeneratingFamilyResolution E A) (n : ℕ) :
-    R.sequence.map (homOfLE (n.le_add_right 1)) = R.map n := sorry
-
-/-- The chosen homotopy-colimit object has the expected universal triangle presentation. -/
-@[stacks 09SN]
-theorem hocolim_isOf (R : GeneratingFamilyResolution E A) :
-    HomotopyColimit.IsOf R.sequence R.hocolim := sorry
-
-/-- Compact generators give a generating-family resolution of every target object. -/
-@[stacks 09SN]
-theorem nonempty (hcompact : ∀ i : I, IsCompactObject (E i))
-    (hgenerate : IsGeneratingFamily E) (A : D) :
-    Nonempty (GeneratingFamilyResolution E A) := sorry
-
 end GeneratingFamilyResolution
 
 end

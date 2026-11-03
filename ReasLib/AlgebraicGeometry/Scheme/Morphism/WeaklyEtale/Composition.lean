@@ -23,9 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.WeaklyEtale
 
-/-- The composite of two weakly étale scheme morphisms is weakly étale. -/
-theorem comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    (hf : WeaklyEtale f) (hg : WeaklyEtale g) :
-    WeaklyEtale (f ≫ g) := sorry
-
 end AlgebraicGeometry.WeaklyEtale

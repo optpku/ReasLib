@@ -25,16 +25,4 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}} (X : AlgebraicSpace S)
 
-#check (AlgebraicGeometry.AlgebraicSpace.localRingDimAt : Points X → WithBot ℕ∞)
-
-#check (AlgebraicGeometry.AlgebraicSpace.localRingDimAt_eq_ringKrullDim_stalk :
-  ∀ {U : Over S} (f : ofOver U ⟶ X),
-    (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf f →
-    ∀ (u : U.left) {x : Points X}, Points.mapOfOver f u = x →
-      localRingDimAt x = ringKrullDim (U.left.presheaf.stalk u))
-
-#check (AlgebraicGeometry.AlgebraicSpace.localRingDimAt_ofOver :
-  ∀ (T : Over S) (t : T.left),
-    localRingDimAt (ofOver.pointsEquiv T t) = ringKrullDim (T.left.presheaf.stalk t))
-
 end AlgebraicGeometry.AlgebraicSpace

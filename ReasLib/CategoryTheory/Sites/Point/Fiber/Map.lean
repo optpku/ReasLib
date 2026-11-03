@@ -28,18 +28,4 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 variable {A : Type a} [Category.{b} A] [HasColimitsOfSize.{w, w} A]
 variable {p p' : GrothendieckTopology.Point.{w} J}
 
-/-- The component of the sheaf-fiber map induced by a point morphism is the
-component of its map on the underlying presheaf fibers. -/
-theorem sheafFiber_app (f : p ⟶ p') (F : Sheaf J A) :
-    f.sheafFiber.app F =
-      f.presheafFiber.app ((sheafToPresheaf J A).obj F) := sorry
-
-/-- A morphism of site points sends a canonical presheaf-fiber generator to
-the generator indexed by the image under its underlying natural transformation. -/
-@[simp, reassoc]
-theorem toPresheafFiber_app
-    (f : p ⟶ p') (P : Cᵒᵖ ⥤ A) (X : C) (x : p'.fiber.obj X) :
-    p'.toPresheafFiber X x P ≫ f.presheafFiber.app P =
-      p.toPresheafFiber X (f.hom.app X x) P := sorry
-
 end CategoryTheory.GrothendieckTopology.Point.Hom

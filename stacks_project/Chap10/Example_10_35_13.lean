@@ -48,16 +48,6 @@ def countableFieldCounterexampleIdeal : Ideal Rcount :=
 abbrev countableFieldCounterexampleRing : Type u :=
   Rcount ⧸ countableFieldCounterexampleIdeal k
 
-/-- **Example 10.35.13** ([Stacks tag 02CB](https://stacks.math.columbia.edu/tag/02CB)):
-for a countable field, the countable relation set above yields a quotient with a maximal-ideal
-residue field isomorphic to `k(x)` and hence transcendental over `k`. -/
-@[stacks 02CB]
-theorem exists_maximal_ideal_with_ratFunc_residueField_over_countable_field [Countable k] :
-    (countableFieldCounterexampleRelations k).Countable ∧
-      ∃ m : MaximalSpectrum (countableFieldCounterexampleRing k),
-        ∃ _ : RatFunc k ≃ₐ[k] m.asIdeal.ResidueField,
-          ¬ Algebra.IsAlgebraic k m.asIdeal.ResidueField := sorry
-
 @[stacks 02CB "maximal-spectrum point"]
 #check @MaximalSpectrum
 

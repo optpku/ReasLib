@@ -57,19 +57,6 @@ noncomputable def tensorMap
     tensorObj O P₁ Q₁ ⟶ tensorObj O P₂ Q₂ :=
   ((tensorFunctor O).map f).app Q₁ ≫ ((tensorFunctor O).obj P₂).map g
 
-/-- The sheafified pointwise tensor map preserves identity morphisms. -/
-@[simp, stacks 03L6 "identity law for sheafified tensor maps"]
-theorem tensorMap_id (P Q : PresheafOfModules (ringSheaf J O).obj) :
-    tensorMap O (𝟙 P) (𝟙 Q) = 𝟙 (tensorObj O P Q) := sorry
-
-/-- The sheafified pointwise tensor map preserves composition in both variables. -/
-@[stacks 03L6 "composition law for sheafified tensor maps"]
-theorem tensorMap_comp
-    {P₁ P₂ P₃ Q₁ Q₂ Q₃ : PresheafOfModules (ringSheaf J O).obj}
-    (f : P₁ ⟶ P₂) (f' : P₂ ⟶ P₃) (g : Q₁ ⟶ Q₂) (g' : Q₂ ⟶ Q₃) :
-    tensorMap O (f ≫ f') (g ≫ g') =
-      tensorMap O f g ≫ tensorMap O f' g' := sorry
-
 /-- The sheafification unit from a pointwise tensor presheaf to the underlying presheaf of its
 sheafification. -/
 @[stacks 03L6 "unit for a sheafified pointwise tensor product"]
@@ -88,14 +75,6 @@ noncomputable def tensorHomEquiv
       (PresheafOfModules.Monoidal.tensorObj P Q ⟶ H.val) :=
   moduleSheafificationHomEquiv O _ H
 
-/-- Under `tensorHomEquiv`, a sheaf morphism is represented by its underlying morphism after the
-sheafification unit. -/
-@[stacks 03L6 "forward map of the sheafified tensor Hom equivalence"]
-theorem tensorHomEquiv_apply
-    {P Q : PresheafOfModules (ringSheaf J O).obj}
-    (H : ringedSiteModuleCategory J O) (f : tensorObj O P Q ⟶ H) :
-    tensorHomEquiv O H f = tensorUnitToVal O P Q ≫ f.val := sorry
-
 /-- Descend an explicitly supplied morphism from a pointwise tensor presheaf to a module sheaf. -/
 @[stacks 03L6 "descent from a pointwise tensor presheaf"]
 noncomputable def tensorLift
@@ -104,33 +83,5 @@ noncomputable def tensorLift
     (f : PresheafOfModules.Monoidal.tensorObj P Q ⟶ H.val) :
     tensorObj O P Q ⟶ H :=
   (tensorHomEquiv O H).symm f
-
-/-- A descended tensor-presheaf morphism recovers the supplied morphism after the sheafification
-unit. -/
-@[reassoc, stacks 03L6 "descent equation for a sheafified tensor product"]
-theorem tensorLift_unitToVal
-    {P Q : PresheafOfModules (ringSheaf J O).obj}
-    (H : ringedSiteModuleCategory J O)
-    (f : PresheafOfModules.Monoidal.tensorObj P Q ⟶ H.val) :
-    tensorUnitToVal O P Q ≫ (tensorLift O H f).val = f := sorry
-
-/-- Morphisms from a sheafified pointwise tensor are determined after precomposition with the
-sheafification unit. -/
-@[ext, stacks 03L6 "extensionality for sheafified tensor morphisms"]
-theorem tensorHom_ext
-    {P Q : PresheafOfModules (ringSheaf J O).obj}
-    {H : ringedSiteModuleCategory J O} {f g : tensorObj O P Q ⟶ H}
-    (h : tensorUnitToVal O P Q ≫ f.val = tensorUnitToVal O P Q ≫ g.val) :
-    f = g := sorry
-
-/-- Naturality of the sheafification unit for a pointwise tensor of module-presheaf maps. -/
-@[reassoc, stacks 03L6 "naturality of the sheafified tensor unit"]
-theorem tensorMap_unitToVal
-    {P₁ P₂ Q₁ Q₂ : PresheafOfModules (ringSheaf J O).obj}
-    (f : P₁ ⟶ P₂) (g : Q₁ ⟶ Q₂) :
-    PresheafOfModules.Monoidal.tensorHom f g ≫ tensorUnitToVal O P₂ Q₂ =
-      tensorUnitToVal O P₁ Q₁ ≫ (tensorMap O f g).val := sorry
-
-
 
 end SheafOfModules.RingedSite.ModuleSheafification

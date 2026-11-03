@@ -87,20 +87,6 @@ variable [∀ {A B C : Scheme.{u}} (p : B ⟶ A) (q : C ⟶ B),
           B.smallEtaleTopology C.smallEtaleTopology))]
 
 /- Extension by zero along the interior immersion of a compactification. -/
-#check (AlgebraicGeometry.SchemeOverField.geometricExtensionByZero :
-    ∀
-    (X : SchemeOverField k)
-    (P : Compactification.Of (Spec (CommRingCat.of k)) X)
-    [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-    [(etaleExtensionByZero (Compactification.Of.ι P)
-        (ModuleCat.{u} Λ)).Additive]
-    [PreservesFiniteLimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    [PreservesFiniteColimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))),
-    DerivedCategory (Sheaf P.obj.right.left.smallEtaleTopology (ModuleCat.{u} Λ)))
 
 end AlgebraicGeometry.SchemeOverField
 

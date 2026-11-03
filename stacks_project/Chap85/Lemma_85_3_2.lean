@@ -24,8 +24,6 @@ variable [Grothendieck.IsFiberwiseSite F J]
 morphisms `(φ, f)` given by `Grothendieck.Hom` (base `φ : [m] ⟶ [n]` and fiber
 `f : u_φ(U) ⟶ V`) and with selected coverings the identity-degree fiber families
 `Grothendieck.ofFiber`. -/
-@[stacks 09WD] #check (CategoryTheory.Grothendieck.precoverage.isSite F J :
-  (CategoryTheory.Grothendieck.precoverage F J).IsSite)
 
 #check (CategoryTheory.Grothendieck.precoverage F J :
   CategoryTheory.Precoverage (CategoryTheory.Grothendieck F))

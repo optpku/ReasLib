@@ -21,9 +21,3 @@ open AlgebraicGeometry.AlgebraicSpace.Modules
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.ProperFlatFormalSystem.restrictDegreeZero :
-    ∀ (S : ProperFlatFormalSystem.{u})
-      [IsQuasiCompact S.space] [IsAbsolutelyQuasiSeparated S.space]
-      (F : SequentialInverseSystem (QCoh S.space)) (Klim : ModuleDerived S.space)
-      (W : OpenSubspace S.space), W.X.Modules)

@@ -44,18 +44,6 @@ theorem comparisonNatTrans_app {p q : ℤ} (hpq : p ≤ q)
     (K : HomologicalComplex (FilteredObject C) c) :
     (comparisonNatTrans (c := c) hpq).app K = comparison K hpq := rfl
 
-/-- The stage-comparison natural transformation at a reflexive inequality is the identity. -/
-@[simp, stacks 012C "identity natural transformation between filtered stages"]
-theorem comparisonNatTrans_refl (p : ℤ) :
-    comparisonNatTrans (C := C) (c := c) (le_refl p) = 𝟙 (functor p) := sorry
-
-/-- Stage-comparison natural transformations compose according to transitivity of the filtration
-order. -/
-@[simp, stacks 012C "composition of natural transformations between filtered stages"]
-theorem comparisonNatTrans_comp {p q r : ℤ} (hpq : p ≤ q) (hqr : q ≤ r) :
-    comparisonNatTrans (C := C) (c := c) hqr ≫ comparisonNatTrans hpq =
-      comparisonNatTrans (hpq.trans hqr) := sorry
-
 /-- The natural inclusion of the `p`-th stage complex into the underlying complex. -/
 @[stacks 012C "natural transformation from a filtered stage to the underlying complex"]
 abbrev inclusionNatTrans (p : ℤ) :
@@ -67,12 +55,5 @@ abbrev inclusionNatTrans (p : ℤ) :
 theorem inclusionNatTrans_app (p : ℤ)
     (K : HomologicalComplex (FilteredObject C) c) :
     (inclusionNatTrans (c := c) p).app K = inclusion K p := rfl
-
-/-- Comparing stages and then including into the underlying complex gives the later-stage
-inclusion as an equality of natural transformations. -/
-@[simp, stacks 012C "factorization of the filtered-stage inclusion natural transformation"]
-theorem comparisonNatTrans_comp_inclusionNatTrans {p q : ℤ} (hpq : p ≤ q) :
-    comparisonNatTrans (C := C) (c := c) hpq ≫ inclusionNatTrans p =
-      inclusionNatTrans q := sorry
 
 end CategoryTheory.HomologicalComplex.Filtered.Stage

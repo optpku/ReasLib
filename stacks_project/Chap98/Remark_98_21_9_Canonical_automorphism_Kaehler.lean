@@ -31,10 +31,4 @@ noncomputable abbrev kaehlerD {A B : CommRingCat.{u}} (v : A ⟶ B) (b : B) :
   {A B : CommRingCat.{u}} → (v : A ⟶ B) →
     B ⟶ trivSqZero B (CommRingCat.KaehlerDifferential v))
 
-#check (AlgebraicGeometry.GroupoidsOver.specOverCan :
-  {A B : CommRingCat.{u}} → (v : A ⟶ B) →
-    {S : Scheme.{u}} → {σA : Spec A ⟶ S} → {σB : Spec B ⟶ S} →
-    (Spec.map v ≫ σA = σB) →
-    (Over.mk (specTrivSqZero σB (CommRingCat.KaehlerDifferential v)) ⟶ Over.mk σB))
-
 end AlgebraicGeometry.GroupoidsOver

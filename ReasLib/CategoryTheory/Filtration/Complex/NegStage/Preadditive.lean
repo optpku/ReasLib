@@ -31,11 +31,4 @@ namespace CategoryTheory.FilteredComplex.NegStage
 
 variable {A : Type u} [Category.{v} A] [Preadditive A]
 
-/-- The negative-stage diagram functor is additive in the filtered complex. -/
-@[stacks 0D8Z]
-noncomputable instance functor_additive :
-    (functor (A := A)).Additive := sorry
-
-#synth (functor (A := A)).Additive
-
 end CategoryTheory.FilteredComplex.NegStage

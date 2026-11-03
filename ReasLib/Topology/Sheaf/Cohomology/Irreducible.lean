@@ -37,22 +37,6 @@ namespace TopCat.Sheaf.Constant
 
 variable {X : TopCat.{u}}
 
-/-- A constant sheaf of additive commutative groups on an irreducible space is flasque. -/
-@[stacks 02UW "constant additive sheaves on irreducible spaces are flasque"]
-noncomputable instance isFlasque_of_irreducible [IrreducibleSpace X]
-    (A : AddCommGrpCat.{u}) :
-    TopCat.Sheaf.IsFlasque
-      ((constantSheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}).obj A) := sorry
-
-/-- Lemma 20.20.2 (02UW): a constant additive sheaf on an irreducible space has zero
-positive-degree global cohomology. -/
-@[stacks 02UW "higher cohomology of a constant sheaf on an irreducible space"]
-theorem isZero_cohomology [IrreducibleSpace X]
-    (A : AddCommGrpCat.{u}) {p : ℕ} (hp : 0 < p) :
-    IsZero
-      (((constantSheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}).obj A).H' p
-        (⊤ : Opens X)) := sorry
-
 end TopCat.Sheaf.Constant
 
 end

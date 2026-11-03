@@ -37,7 +37,4 @@ variable (i : Z ⟶ Y) (j : Y ⟶ X) [IsImmersion i] [IsImmersion j]
 
 /- Lemma 29.31.5: for immersions of schemes `Z ⟶ Y ⟶ X`, the canonical sequence
 `i^* C_{Y/X} ⟶ C_{Z/X} ⟶ C_{Z/Y} ⟶ 0` is exact. -/
-@[stacks 062S] #check
-  (AlgebraicGeometry.Scheme.Hom.Conormal.Transitivity.exact_and_epi i j :
-    (AlgebraicGeometry.Scheme.Hom.Conormal.Transitivity.complex i j).Exact ∧
-      Epi (AlgebraicGeometry.Scheme.Hom.Conormal.Transitivity.projection i j))
+

@@ -39,36 +39,6 @@ section FullyFaithful
 
 variable [F.Full] [F.Faithful]
 
-/-- Stacks 09J1: if the right adjoint has zero kernel, every counit component of a fully faithful
-triangulated left adjoint is an isomorphism. -/
-@[stacks 09J1 "zero-kernel counit criterion"]
-theorem counit_isIso (adj : F ⊣ G) (hker : G.kernel ≤ IsZero) (X : D') :
-    IsIso (adj.counit.app X) := sorry
-
-/-- Stacks 09J1: a fully faithful triangulated left adjoint is essentially surjective when its
-right adjoint has zero kernel. -/
-@[stacks 09J1 "zero-kernel essential surjectivity"]
-theorem essSurj (adj : F ⊣ G) (hker : G.kernel ≤ IsZero) :
-    F.EssSurj := sorry
-
-/-- Stacks 09J1, Lemma 13.7.2: a fully faithful triangulated left adjoint whose right adjoint has
-zero kernel is an equivalence. -/
-@[stacks 09J1]
-theorem isEquivalence (adj : F ⊣ G) (hker : G.kernel ≤ IsZero) :
-    F.IsEquivalence := sorry
-
 end FullyFaithful
-
-/-- A triangulated left adjoint is essentially surjective when its unit is pointwise invertible
-and its right adjoint has zero kernel. -/
-theorem essSurj_of_isIso_unit
-    (adj : F ⊣ G) (hunit : ∀ X : D, IsIso (adj.unit.app X))
-    (hker : G.kernel ≤ IsZero) : F.EssSurj := sorry
-
-/-- A triangulated left adjoint is an equivalence when its unit is pointwise invertible and its
-right adjoint has zero kernel. -/
-theorem isEquivalence_of_isIso_unit
-    (adj : F ⊣ G) (hunit : ∀ X : D, IsIso (adj.unit.app X))
-    (hker : G.kernel ≤ IsZero) : F.IsEquivalence := sorry
 
 end CategoryTheory.Adjunction.ZeroKernel

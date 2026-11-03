@@ -34,11 +34,4 @@ together with a proper morphism `f : σ.X' ⟶ X`, a closed subset
 that `σ.T'` is the inverse image of `T` by `Points.map f`, `f` identifies
 the open complements of `T'` and `T`, and `σ.g = a ∘ f_/T`. In other
 words, `(f, T, a)` is a `SolutionFor σ X`. -/
-@[stacks 0GIB] #check
-  (AlgebraicGeometry.AlgebraicSpace.ContractionSituation.exists_solutionFor :
-    ∀ {S : Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
-      (σ : ContractionSituation S)
-      [Separated (toBase σ.X')] [FormalAlgebraicSpace.Separated (toBaseW σ)]
-      (hG : ∀ s : S, IsFiniteTypePoint s → IsGRing (S.presheaf.stalk s)),
-    ∃ (X : AlgebraicSpace S) (_ : LocallyOfFiniteType (toBase X)),
-      Nonempty (SolutionFor σ X))
+

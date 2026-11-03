@@ -31,10 +31,4 @@ namespace CategoryTheory.DerivedCategory
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
-/-- Lemma 15.75.9 (Stacks `066W`): derived extension of scalars preserves perfect objects. -/
-@[stacks 066W "perfectness after derived extension of scalars"]
-theorem IsPerfect.extension
-    (f : R →+* S) {K : DerivedCategory (ModuleCat R)} (hK : K.IsPerfect) :
-    DerivedCategory.IsPerfect ((ModuleCat.derivedExtensionOfScalars f).obj K) := sorry
-
 end CategoryTheory.DerivedCategory

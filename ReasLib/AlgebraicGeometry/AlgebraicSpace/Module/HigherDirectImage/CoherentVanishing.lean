@@ -40,47 +40,4 @@ attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHas
 
 namespace AlgebraicGeometry.AlgebraicSpace.FormalFunctions
 
-/-- Let `S` be a scheme and `f : X ⟶ Y` a proper morphism of algebraic spaces
-over `S`, with `Y` locally Noetherian. If the geometric fibre `fiber f ybar` at
-a geometric point `ybar` has discrete space of points, then for any coherent
-sheaf `F` on `X`, the geometric stalk
-`stalkModuleCat ybar (higherDirectImage f F p)` is zero for all `p > 0`. -/
-@[stacks 0A4S]
-theorem stalkModuleCat_higherDirectImage_isZero_of_discreteFiber
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsLocallyNoetherian Y] (f : X ⟶ Y) [Proper f]
-    (F : X.Modules) [F.IsCoherent] (ybar : GeometricPoint Y)
-    [Abelian X.Modules] [Abelian Y.Modules]
-    [HasInjectiveResolutions X.Modules]
-    (h_discrete : DiscreteTopology (Points (fiber f ybar)))
-    (p : ℕ) (hp : 0 < p) :
-    IsZero (stalkModuleCat ybar (Modules.higherDirectImage f F p)) :=
-  sorry
-
-/-- For a proper morphism of algebraic spaces with locally Noetherian target, if the
-geometric fibre at `ybar` has dimension `d`, then the geometric stalk of the higher
-direct image of any coherent module vanishes in every degree greater than `d`. -/
-@[stacks 0A4T]
-theorem stalkModuleCat_isZero_of_proper_of_fiberDimension_eq
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [Proper f] [IsLocallyNoetherian Y]
-    [Abelian X.Modules] [Abelian Y.Modules] [HasInjectiveResolutions X.Modules]
-    (ybar : GeometricPoint Y) (d : ℕ)
-    (hdim : dimension (fiber f ybar) = (d : WithBot ℕ∞))
-    (F : X.Modules) [F.IsCoherent] {p : ℕ} (hp : d < p) :
-    IsZero (stalkModuleCat ybar (Modules.higherDirectImage f F p)) :=
-  sorry
-
-/-- For a proper morphism of algebraic spaces with locally Noetherian target, the
-geometric stalk of a coherent higher direct image vanishes whenever its degree is
-strictly greater than the dimension of the geometric fibre, including an empty fibre. -/
-theorem stalkModuleCat_isZero_of_lt_fiberDimension
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [Proper f] [IsLocallyNoetherian Y]
-    [Abelian X.Modules] [Abelian Y.Modules] [HasInjectiveResolutions X.Modules]
-    (ybar : GeometricPoint Y) (F : X.Modules) [F.IsCoherent]
-    {p : ℕ} (hp : dimension (fiber f ybar) < p) :
-    IsZero (stalkModuleCat ybar (Modules.higherDirectImage f F p)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.FormalFunctions

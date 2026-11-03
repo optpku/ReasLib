@@ -24,9 +24,3 @@ universe u v
 variable {C : Type u} [Category.{v} C]
 variable {X₁ X₂ Y₁ Y₂ : FiberedCategoryOver.Groupoids.{u, v, max u v, v} C}
 
-#check (CategoryTheory.FiberedCategoryOver.Groupoids.relativelyRepresentable.prod_map :
-  ∀ {f₁ : X₁ ⟶ Y₁} {f₂ : X₂ ⟶ Y₂},
-    FiberedCategoryOver.Groupoids.relativelyRepresentable f₁ →
-    FiberedCategoryOver.Groupoids.relativelyRepresentable f₂ →
-    FiberedCategoryOver.Groupoids.relativelyRepresentable
-      (FiberedCategoryOver.Groupoids.prodMap f₁ f₂))

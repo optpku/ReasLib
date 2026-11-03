@@ -35,18 +35,6 @@ variable [HasWeakSheafify J AddCommGrpCat.{w}]
   [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{w}]
   [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-/-- The zero sheaf of modules is of finite type. -/
-@[stacks 01C4 "zero module sheaf"]
-instance zero_isFiniteType :
-    (0 : SheafOfModules.{w} R).IsFiniteType := sorry
-
-/-- Any zero object in the category of module sheaves is of finite type. -/
-@[stacks 01C4 "zero object"]
-theorem IsFiniteType.of_isZero (M : SheafOfModules.{w} R) (hM : IsZero M) :
-    M.IsFiniteType := sorry
-
 variable (R)
-
-#synth (0 : SheafOfModules.{w} R).IsFiniteType
 
 end SheafOfModules

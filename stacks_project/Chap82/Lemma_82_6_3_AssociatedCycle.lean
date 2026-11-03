@@ -22,11 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.ClosedSubspace
 
-/-- The multiplicity-weighted degree-`k` cycle of a closed subspace, as a locally
-finite integer function on `|X|`. -/
-noncomputable def cycle {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsLocallyNoetherian X] (Y : ClosedSubspace X) (d : Points X → ℤ) (k : ℤ) :
-    Function.locallyFinsupp (Points X) ℤ :=
-  associatedCycle Y d k
-
 end AlgebraicGeometry.AlgebraicSpace.ClosedSubspace

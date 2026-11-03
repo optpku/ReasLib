@@ -23,15 +23,3 @@ universe u
 
 variable {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsImmersion i]
 
-#check (AlgebraicGeometry.AlgebraicSpace.ConormalAlgebra.symmetricToTotal i :
-  ConormalAlgebra.symmetric i ⟶ ConormalAlgebra.total i)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ConormalAlgebra.symmetric_obj i :
-  (ConormalAlgebra.symmetric i).obj = SymmetricAlgebra.under (Hom.conormalSheaf i))
-
-#check (AlgebraicGeometry.AlgebraicSpace.ConormalAlgebra.symmetric_sheaf i :
-  (ConormalAlgebra.symmetric i).obj.right = SymmetricAlgebra.sheaf (Hom.conormalSheaf i))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.ConormalAlgebra.instIsLocallySurjective_symmetricToTotal i :
-    Sheaf.IsLocallySurjective (ConormalAlgebra.symmetricToTotal i).hom.right)

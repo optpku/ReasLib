@@ -132,35 +132,6 @@ def refinementMap (U : C) {A B : C} (π : A ⟶ B) :
 def refinement (U : C) {A B : C} (π : A ⟶ B) : Subobject A :=
   imageSubobject (refinementMap U π)
 
-/-- For an epimorphism the test maps form the existing 079J family. -/
-def epiFamily {U : C} (hU : IsSeparator U) {A B : C} (π : A ⟶ B) [Epi π] :
-    SeparatorEpi.Family U π where
-  component := testMap U π
-  component_eq_zero := by
-    intro i hi
-    classical
-    simp only [testMap]
-    split_ifs with h
-    · have ht : ∀ f : U ⟶ A, (SeparatorEpi.subobjectAt i).Factors (f ≫ π) := by
-        intro f
-        rw [hi]
-        exact Subobject.top_factors _
-      exact False.elim (h.choose_spec (ht _))
-    · rfl
-  not_factors := sorry
-
-/-- The specified refinement agrees with the reusable 079J image construction. -/
-theorem refinement_eq {U : C} (hU : IsSeparator U) {A B : C} (π : A ⟶ B) [Epi π] :
-    refinement U π = (epiFamily hU π).refinement := rfl
-
-/-- A refinement of an epimorphism still surjects onto the target. -/
-theorem refinement_epi {U : C} (hU : IsSeparator U) {A B : C} (π : A ⟶ B) [Epi π] :
-    Epi ((refinement U π).arrow ≫ π) := sorry
-
-/-- The 079J bound, in the universe in which the cardinal is iterated. -/
-theorem refinement_cardinal {U : C} (hU : IsSeparator U) {A B : C} (π : A ⟶ B) [Epi π] :
-    Subobject.smallCardinal (refinement U π : C) ≤ growth U (Subobject.smallCardinal B) := sorry
-
 /-- One downward term, with the actual outgoing differential. The target is retained as
 an object, avoiding transport of the previously constructed term in the recursion. -/
 structure DownTerm (M : CochainComplex C ℤ) (k : ℤ) where
@@ -239,17 +210,6 @@ def descend {U : C} (M : CochainComplex C ℤ) (n : ℤ) (ψ : U ⟶ M.X n) :
   | 0 => initial M n ψ
   | r + 1 => lower U (descend M n ψ r)
 
-/-- Acyclicity makes the inverse-image projection in each actual recursive step epic. -/
-theorem descend_inverseImage_epi {U : C} (hU : IsSeparator U) (M : CochainComplex C ℤ)
-    (hM : M.Acyclic) (n : ℤ) (ψ : U ⟶ M.X n) (r : ℕ) :
-    Epi (inverseImageπ (descend M n ψ r)) := sorry
-
-/-- After `r` downward steps the size is at most `c^r(|U|)`. -/
-theorem descend_cardinal {U : C} (hU : IsSeparator U) (M : CochainComplex C ℤ)
-    (hM : M.Acyclic) (n : ℤ) (ψ : U ⟶ M.X n) (r : ℕ) :
-    Subobject.smallCardinal ((descend M n ψ r).sub : C) ≤
-      (growth U)^[r] (Subobject.smallCardinal U) := sorry
-
 /-- The chosen subobject in every degree: descending terms, the upper image, then zero. -/
 def term {U : C} (M : CochainComplex C ℤ) (n : ℤ) (ψ : U ⟶ M.X n) (i : ℤ) :
     Subobject (M.X i) :=
@@ -261,79 +221,10 @@ def term {U : C} (M : CochainComplex C ℤ) (n : ℤ) (ψ : U ⟶ M.X n) (i : �
     hi.symm ▸ imageSubobject (ψ ≫ M.d n (n + 1))
   else ⊥
 
-/-- The termwise inclusions are closed under the ambient differential. This is an equation,
-not an existential factorization from which a morphism is chosen. -/
-theorem term_condition {U : C} (M : CochainComplex C ℤ) (n : ℤ) (ψ : U ⟶ M.X n)
-    (i j : ℤ) :
-    ((term M n ψ i).arrow ≫ M.d i j) ≫ cokernel.π (term M n ψ j).arrow = 0 := sorry
-
-/-- The full termwise subcomplex, with native kernel lifts for all restricted differentials. -/
-@[stacks 079K "actual termwise subcomplex"]
-def termwise {U : C} (M : CochainComplex C ℤ) (n : ℤ) (ψ : U ⟶ M.X n) :
-    HomologicalComplex.TermwiseSubcomplex M where
-  X := term M n ψ
-  d i j := Abelian.monoLift (term M n ψ j).arrow
-    ((term M n ψ i).arrow ≫ M.d i j) (term_condition M n ψ i j)
-  comm _ _ := (Abelian.monoLift_comp _ _ _).symm
-
 /-- All terms strictly above `n + 1` are zero by construction. -/
 theorem term_eq_bot {U : C} (M : CochainComplex C ℤ) (n : ℤ) (ψ : U ⟶ M.X n)
     (i : ℤ) (hi : n + 1 < i) : term M n ψ i = ⊥ := by
   simp [term, show ¬ i ≤ n by omega, show i ≠ n + 1 by omega]
-
-/-- Bounded-above support is literal zero support above the upper image. -/
-theorem termwise_isZero {U : C} (M : CochainComplex C ℤ) (n : ℤ) (ψ : U ⟶ M.X n)
-    (i : ℤ) (hi : n + 1 < i) : IsZero ((termwise M n ψ).X i : C) := by
-  change IsZero (term M n ψ i : C)
-  rw [term_eq_bot M n ψ i hi]
-  exact (isZero_zero C).of_iso Subobject.botCoeIsoZero
-
-/-- Acyclicity of the source supplies exactness at every recursively constructed term. -/
-theorem termwise_exact {U : C} (hU : IsSeparator U) (M : CochainComplex C ℤ)
-    (hM : M.Acyclic) (n : ℤ) (ψ : U ⟶ M.X n) (i : ℤ) :
-    imageSubobject ((termwise M n ψ).d (i - 1) i) =
-      kernelSubobject ((termwise M n ψ).d i (i + 1)) := sorry
-
-/-- The uniform cardinal controls every term, as in the descending induction of 079K. -/
-theorem termwise_cardinal (M : CochainComplex C ℤ) (hM : M.Acyclic)
-    (n : ℤ) (ψ : separator C ⟶ M.X n) (i : ℤ) :
-    Cardinal.lift.{w, max u v} (Cardinal.mk (Subobject ((termwise M n ψ).X i : C))) ≤
-      Cardinal.lift.{max u v, w} (bound C) := sorry
-
-/-- The constructed subcomplex is bounded above, acyclic, and uniformly small. -/
-theorem termwise_boundedBy (M : CochainComplex C ℤ) (hM : M.Acyclic)
-    (n : ℤ) (ψ : separator C ⟶ M.X n) : BoundedBy (bound C) (termwise M n ψ).complex := by
-  refine ⟨⟨n + 1, ?_⟩, ?_, termwise_cardinal M hM n ψ⟩
-  · exact (CochainComplex.isStrictlyLE_iff _ _).2 (termwise_isZero M n ψ)
-  · exact (HomologicalComplex.TermwiseSubcomplex.acyclic_iff_image_eq_kernel _).2
-      (termwise_exact (isSeparator_separator C) M hM n ψ)
-
-/-- The seed factors through the constructed degree `n`. -/
-theorem seed_factors {U : C} (M : CochainComplex C ℤ) (n : ℤ) (ψ : U ⟶ M.X n) :
-    (term M n ψ n).Factors ψ := sorry
-
-/-- The subcomplex supplied to the reduction tower; only the seed map and degree are chosen. -/
-def subcomplex (M : CochainComplex C ℤ) (hne : ¬ IsZero M) : Subobject M :=
-  (termwise M (seedDegree (isSeparator_separator C) M hne)
-    (seedMap (isSeparator_separator C) M hne)).toSubobject
-
-/-- A nonzero seed makes the constructed subcomplex nonzero. -/
-theorem subcomplex_not_isZero (M : CochainComplex C ℤ) (hne : ¬ IsZero M) :
-    ¬ IsZero (subcomplex M hne : CochainComplex C ℤ) := sorry
-
-theorem subcomplex_boundedBy (M : CochainComplex C ℤ) (hM : M.Acyclic) (hne : ¬ IsZero M) :
-    BoundedBy (bound C) (subcomplex M hne : CochainComplex C ℤ) :=
-  (termwise_boundedBy M hM _ _).of_iso
-    (termwise M (seedDegree (isSeparator_separator C) M hne)
-      (seedMap (isSeparator_separator C) M hne)).underlyingIso.symm
-
-/-- Ambient-category producer of the actual 079K (1) supply. -/
-@[stacks 079K "Grothendieck subcomplex supply"]
-def subcomplexSupply (C : Type u) [Category.{v} C] [Abelian C] [IsGrothendieckAbelian.{w} C] :
-    SubcomplexSupply C (bound C) where
-  sub M _ hne := subcomplex M hne
-  not_isZero M _ hne := subcomplex_not_isZero M hne
-  boundedBy M hM hne := subcomplex_boundedBy M hM hne
 
 end SmallAcyclic.Grothendieck
 

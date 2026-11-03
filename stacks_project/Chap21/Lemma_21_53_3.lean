@@ -18,14 +18,4 @@ perfect source is locally induced by morphisms in the coefficient derived catego
 
 open CategoryTheory
 
-@[stacks 09BE]
-#check @CategoryTheory.Sheaf.DerivedRestriction.locallyInducedAt_of_isPerfect
-
-#check @CategoryTheory.Sheaf.constantSheafOverIso
-#check @CategoryTheory.Sheaf.constantSheafOverDerivedIso
-#check @CategoryTheory.Sheaf.DerivedRestriction.IsInducedOn
-#check @CategoryTheory.Sheaf.DerivedRestriction.IsLocallyInducedAt
-#check @CategoryTheory.Sheaf.DerivedRestriction.isInducedOn_iff
-#check @CategoryTheory.Sheaf.DerivedRestriction.isLocallyInducedAt_iff
-
 end

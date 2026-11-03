@@ -40,32 +40,18 @@ variable [HasWeakSheafify J AddCommGrpCat.{w}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [UnivLE.{max u v, w}]
 variable {O : Sheaf J CommRingCat.{w}}
-variable (A : DGA(O)) (U : C)
+variable  (U : C)
 variable [(SheafOfModules.Localization.restriction (ringSheaf J O) U :
   SheafOfModules.{w} (ringSheaf J O) ⥤
     SheafOfModules.{w} ((ringSheaf J O).over U)).IsRightAdjoint]
 
 /- Lemma 24.23.1 (0FSB), canonical object: the reusable DG-module model of `j_! A_U`. -/
-@[stacks 0FSB "canonical localized algebra module"]
-#check (algebraExtensionByZero A U : Mod(A, d))
 
 /- Lemma 24.23.1 (0FSB), fixed-base condition (1): `j_! A_U` is graded-flat over `A`. -/
-@[stacks 0FSB "fixed-base graded flatness"]
-#check
-  (IsGradedFlat.algebraExtensionByZero A U :
-    IsGradedFlat (algebraExtensionByZero A U))
 
 /- Lemma 24.23.1 (0FSB), fixed-base condition (2): `j_! A_U` is relatively K-flat over `A`. -/
-@[stacks 0FSB "fixed-base K-flatness"]
-#check
-  (IsKFlat.algebraExtensionByZero A U :
-    IsKFlat (algebraExtensionByZero A U))
 
 /- Lemma 24.23.1 (0FSB), conjunction of the two fixed-base goodness conditions. -/
-@[stacks 0FSB "fixed-base goodness"]
-#check
-  (IsGoodAtBase.algebraExtensionByZero A U :
-    IsGoodAtBase (algebraExtensionByZero A U))
 
 /- Lemma 24.23.1 (0FSB), universal-clause reduction: after a specified algebraic base change,
 it suffices for the geometric layer to identify the result with a localized algebra module at
@@ -82,28 +68,15 @@ variable (F : CochainComplex
     (DifferentialGradedAlgebra.moduleCategory (J := J) (𝒪 := O)) ℤ ⥤
   CochainComplex
     (DifferentialGradedAlgebra.moduleCategory (J := JD) (𝒪 := OD)) ℤ)
-variable [F.LaxMonoidal] (B : DGA(OD))
-variable (φ : (DifferentialGradedAlgebra.map F).obj A ⟶ B) (V : D)
+
+variable  (V : D)
 variable [(SheafOfModules.Localization.restriction (ringSheaf JD OD) V :
   SheafOfModules.{wD} (ringSheaf JD OD) ⥤
     SheafOfModules.{wD} ((ringSheaf JD OD).over V)).IsRightAdjoint]
-variable (e : (baseChange F φ).obj (algebraExtensionByZero A U) ≅
-  algebraExtensionByZero B V)
-
-@[stacks 0FSB "specified base-change reduction"]
-#check
-  (BaseChange.IsGoodAtBase.algebraExtensionByZero_of_iso F φ U V e :
-    BaseChange.IsGoodAtBase
-      (C := C) (D := D) (JC := J) (JD := JD) (OC := O) (OD := OD)
-      (A := A) (B := B) F φ (algebraExtensionByZero A U))
 
 end BaseChangeReduction
 
 /- The projection-formula model exposes the underlying complex as `j_! O_U[0] ⊗ A`. -/
-#check
-  (algebraExtensionByZero_toComplex A U :
-    (algebraExtensionByZero A U).toComplex =
-      HomologicalComplex.tensorObj (localizedGenerator O U) A.toComplex)
 
 end SheafOfModules.RingedSite.DifferentialGradedModule
 

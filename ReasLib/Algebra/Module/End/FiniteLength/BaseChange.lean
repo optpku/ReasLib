@@ -38,16 +38,6 @@ variable [AddCommGroup M] [Module R M]
 
 local notation "ClosedFiber" => Ideal.Fiber (maximalIdeal R) R'
 
-/-- Lemma 15.121.3 (0GT0): flat local base change raises the source determinant to the length of
-the closed fiber. -/
-@[stacks 0GT0 "Lemma 15.121.3: finite-length determinant under flat local base change"]
-theorem finiteLengthDeterminant_baseChange_pow_closedFiberLength
-    (φ : Module.End R M) (hM : IsFiniteLength R M)
-    (hClosedFiber : IsFiniteLength ClosedFiber ClosedFiber) :
-    (ResidueField.map (algebraMap R R') (φ.finiteLengthDeterminant hM)) ^
-        (Module.length ClosedFiber ClosedFiber).toNat =
-      finiteLengthDeterminant ((TensorProduct.isBaseChange R M R').endHom φ)
-        ((IsLocalRing.isFiniteLength_baseChange_iff hClosedFiber).1 hM) := sorry
 -- Proof strategy: base-change a stable composition series for `φ`; each source residue-field
 -- factor becomes a closed-fiber module of length `Module.length ClosedFiber ClosedFiber`, and the
 -- determinant of its base-changed factor map is the residue image of the source determinant to

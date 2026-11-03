@@ -37,21 +37,5 @@ variable [HasWeakSheafify J AddCommGrpCat.{w}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [UnivLE.{max u v, w}]
 variable (O : Sheaf J CommRingCat.{w})
-variable [∀ U : RingedSite.ofCommRingSheaf J O,
-  HasWeakSheafify
-    ((RingedSite.ofCommRingSheaf J O).localization U).siteTopology AddCommGrpCat.{w}]
-variable [∀ U : RingedSite.ofCommRingSheaf J O,
-  ((RingedSite.ofCommRingSheaf J O).localization U).siteTopology.WEqualsLocallyBijective
-    AddCommGrpCat.{w}]
-variable [KFlat.HomotopyTensorDescends O] [KFlat.TensorDescends O]
-variable [KFlat.IsLocalization O]
-
-/-- A perfect derived module over a commutative ring sheaf is right-dualizable for the canonical
-K-flat derived tensor product. -/
-@[stacks 0944 "perfect implies right-dualizable"]
-theorem IsPerfect.isRightDualizable
-    {K : ModuleDerived.{w} (RingedSite.ofCommRingSheaf J O)}
-    (hK : IsPerfect K) :
-    IsRightDualizable K := sorry
 
 end RingedSite.Hom.ModuleDerived

@@ -46,18 +46,11 @@ abbrev complex :
     X.PresheafModules ⥤ CochainComplex (ModuleCat (sectionsRingOnOpen X U)) ℕ :=
   SheafOfModules.RingedSite.cechComplex X.ringCatSheaf U family
 
-/-- The presheaf-module Cech complex inherits zero-morphism preservation from the ringed-site
-complex owner. -/
-instance complex_preservesZeroMorphisms :
-    (complex U family).PreservesZeroMorphisms := sorry
-
 /- The degree-`p` module-valued Čech cohomology of a presheaf module. -/
 @[stacks 01EI "20.10.0.1: presheaf-module Cech cohomology on a ringed space"]
 abbrev cohomology (M : X.PresheafModules) (p : ℕ) :
     ModuleCat (sectionsRingOnOpen X U) :=
   SheafOfModules.RingedSite.cechCohomology X.ringCatSheaf U family M p
-
-
 
 end AlgebraicGeometry.RingedSpace.ModuleCech.Presheaf
 

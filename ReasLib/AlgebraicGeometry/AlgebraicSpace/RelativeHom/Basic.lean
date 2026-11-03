@@ -240,17 +240,4 @@ theorem presheaf_map (g : Z ⟶ B) (h : X ⟶ B) {T T' : Over S}
     (φ : T' ⟶ T) (p : Pair g h T) :
     (presheaf g h).map φ.op p = p.restrict φ := rfl
 
-/-- Relative morphisms satisfy fppf descent. -/
-theorem isSheaf (g : Z ⟶ B) (h : X ⟶ B) :
-    Presheaf.IsSheaf (Scheme.fppfTopology.over S) (presheaf g h) := sorry
-
-/-- The fppf sheaf of relative morphisms from `Z` to `X` over `B`. -/
-def sheaf (g : Z ⟶ B) (h : X ⟶ B) :
-    Sheaf (Scheme.fppfTopology.over S) (Type (u + 1)) :=
-  ⟨presheaf g h, isSheaf g h⟩
-
-/-- Sections of the relative-morphism sheaf are pairs over the test scheme. -/
-theorem sheaf_obj (g : Z ⟶ B) (h : X ⟶ B) (T : Over S) :
-    (sheaf g h).obj.obj (Opposite.op T) = Pair g h T := rfl
-
 end AlgebraicGeometry.AlgebraicSpace.RelativeHom

@@ -43,26 +43,4 @@ variable [JC.WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable [HasColimitsOfShape (Discrete WalkingPair) CommRingCat.{u}]
 variable {OC : Sheaf JC CommRingCat.{u}} {OD : Sheaf JD CommRingCat.{u}}
 
-/-- The naive cotangent complex of a morphism of ringed topoi is the relative
-naive cotangent complex of its inverse-image structure-sheaf map. -/
-abbrev naiveCotangent
-    (f : ToposHom (RingedSite.ofCommRingSheaf JC OC)
-      (RingedSite.ofCommRingSheaf JD OD)) :
-    CochainComplex (SheafOfModules (ringSheaf JC OC)) ℤ :=
-  NaiveCotangent.obj (f.toTopos.commRingInverseImage.obj OD)
-    (Under.mk (commRingStructureMap f))
-
-/-- The notation `NL[f]` denotes the naive cotangent complex of a ringed-topos morphism. -/
-scoped[RingedSite.ToposHom] notation:max "NL[" f "]" =>
-  RingedSite.ToposHom.naiveCotangent f
-
-/-- The canonical comparison from the cotangent complex of a ringed-topos morphism
-to its naive cotangent complex is induced by its inverse-image structure-sheaf map. -/
-abbrev toNaive
-    (f : ToposHom (RingedSite.ofCommRingSheaf JC OC)
-      (RingedSite.ofCommRingSheaf JD OD)) :
-    commRingCotangentComplex f ⟶ naiveCotangent f :=
-  CotangentComplex.toNaive (f.toTopos.commRingInverseImage.obj OD)
-    (Under.mk (commRingStructureMap f))
-
 end RingedSite.ToposHom

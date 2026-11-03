@@ -220,18 +220,6 @@ section Noetherian
 
 variable [IsNoetherianRing R]
 
-/-- The equal-endpoint algebra is finite type over a Noetherian coefficient ring. -/
-@[stacks 00JG "finite type equal-endpoint algebra"]
-noncomputable instance finiteType :
-    Algebra.FiniteType R (equalEndpoint R) :=
-  Subalgebra.finiteType_of_finite (equalEndpoint R)
-
-/-- The equal-endpoint algebra over a Noetherian coefficient ring is Noetherian. -/
-@[stacks 00JG "Noetherian equal-endpoint algebra"]
-noncomputable instance isNoetherianRing :
-    IsNoetherianRing (equalEndpoint R) :=
-  Algebra.FiniteType.isNoetherianRing R _
-
 end Noetherian
 
 end Ring

@@ -34,41 +34,7 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace
 
-/-- The bounded-below total right-derived pushforward of module sheaves along a morphism of
-ringed spaces. -/
-@[stacks 05S9 "bounded-below total right-derived pushforward", stacks 0718
-  "20.3.0.4: bounded-below derived direct image"]
-abbrev moduleDerivedPushforwardPlus
-    {X Y : RingedSpace.{u}} (f : X ⟶ Y) :
-    DerivedCategory.Plus X.Modules ⥤ DerivedCategory.Plus Y.Modules :=
-  Functor.RightDerived.Bounded.functor (pushforward f)
-
 namespace moduleDerivedPushforwardPlus
-
-/-- The canonical localization unit for bounded-below derived pushforward. -/
-@[stacks 05S9 "bounded-below derived-pushforward unit", stacks 0718
-  "20.3.0.4: bounded-below derived direct-image unit"]
-noncomputable abbrev unit
-    {X Y : RingedSpace.{u}} (f : X ⟶ Y) :
-    (pushforward f).toBoundedBelowDerived ⟶
-      DerivedCategory.Plus.Qh ⋙ moduleDerivedPushforwardPlus f :=
-  Functor.RightDerived.Bounded.unit (pushforward f)
-
-/-- Degree-`n` cohomology after bounded-below total right-derived pushforward. -/
-@[stacks 05S9 "bounded-below derived-pushforward cohomology", stacks 0718
-  "20.3.0.4: bounded-below derived direct-image cohomology"]
-abbrev cohomologyFunctor
-    {X Y : RingedSpace.{u}} (f : X ⟶ Y) (n : ℤ) :
-    DerivedCategory.Plus X.Modules ⥤ Y.Modules :=
-  moduleDerivedPushforwardPlus f ⋙ DerivedCategory.Plus.homologyFunctor Y.Modules n
-
-/-- The degree-`n` cohomology object of the bounded-below derived pushforward. -/
-@[stacks 05S9 "bounded-below derived-pushforward cohomology", stacks 0718
-  "20.3.0.4: bounded-below derived direct-image cohomology object"]
-abbrev cohomology
-    {X Y : RingedSpace.{u}} (f : X ⟶ Y)
-    (K : DerivedCategory.Plus X.Modules) (n : ℤ) : Y.Modules :=
-  (cohomologyFunctor f n).obj K
 
 end moduleDerivedPushforwardPlus
 

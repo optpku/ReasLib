@@ -49,10 +49,6 @@ category. -/
 instance : CoeTC (DegreeZero R C) C where
   coe X := X.obj
 
-/-- Constructing a degree-zero object and coercing it back recovers the original object. -/
-@[simp, stacks 09L7 "degree-zero category object coercion"]
-theorem coe_mk (X : C) : ((⟨X⟩ : DegreeZero R C) : C) = X := sorry
-
 end DegreeZero
 
 variable [D : DifferentialGradedCategory R C]
@@ -78,44 +74,6 @@ instance degreeZeroHomAddCommGroup (X Y : DegreeZero R C) : AddCommGroup (X ⟶ 
 @[stacks 09L7 "module structure on degree-zero hom groups"]
 instance degreeZeroHomModule (X Y : DegreeZero R C) : Module R (X ⟶ Y) :=
   inferInstanceAs <| Module R (X.obj ⟶[0] Y.obj)
-
-/-- Addition is compatible with postcomposition in the degree-zero category. -/
-@[stacks 09L7 "postcomposition and addition in the degree-zero category"]
-theorem degreeZeroPreadditive_add_comp (X Y Z : DegreeZero R C)
-    (f f' : X ⟶ Y) (g : Y ⟶ Z) :
-    (f + f') ≫ g = f ≫ g + f' ≫ g := sorry
-
-/-- Addition is compatible with precomposition in the degree-zero category. -/
-@[stacks 09L7 "precomposition and addition in the degree-zero category"]
-theorem degreeZeroPreadditive_comp_add (X Y Z : DegreeZero R C)
-    (f : X ⟶ Y) (g g' : Y ⟶ Z) :
-    f ≫ (g + g') = f ≫ g + f ≫ g' := sorry
-
-/-- All degree-zero morphisms form a preadditive category. -/
-@[stacks 09L7 "preadditive structure on the degree-zero category"]
-instance degreeZeroPreadditive : Preadditive (DegreeZero R C) where
-  homGroup X Y := degreeZeroHomAddCommGroup X Y
-  add_comp X Y Z f f' g := degreeZeroPreadditive_add_comp X Y Z f f' g
-  comp_add X Y Z f g g' := degreeZeroPreadditive_comp_add X Y Z f g g'
-
-/-- Scalar multiplication is compatible with postcomposition in the degree-zero category. -/
-@[stacks 09L7 "postcomposition and scalar multiplication in the degree-zero category"]
-theorem degreeZeroLinear_smul_comp (X Y Z : DegreeZero R C) (r : R)
-    (f : X ⟶ Y) (g : Y ⟶ Z) :
-    (r • f) ≫ g = r • (f ≫ g) := sorry
-
-/-- Scalar multiplication is compatible with precomposition in the degree-zero category. -/
-@[stacks 09L7 "precomposition and scalar multiplication in the degree-zero category"]
-theorem degreeZeroLinear_comp_smul (X Y Z : DegreeZero R C)
-    (f : X ⟶ Y) (r : R) (g : Y ⟶ Z) :
-    f ≫ (r • g) = r • (f ≫ g) := sorry
-
-/-- The degree-zero category of a differential graded category is canonically `R`-linear. -/
-@[stacks 09L7 "linear structure on the degree-zero category"]
-instance degreeZeroLinear : Linear R (DegreeZero R C) where
-  homModule X Y := degreeZeroHomModule X Y
-  smul_comp := degreeZeroLinear_smul_comp
-  comp_smul := degreeZeroLinear_comp_smul
 
 end DegreeZero
 

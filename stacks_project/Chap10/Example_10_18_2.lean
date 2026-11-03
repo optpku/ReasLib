@@ -17,9 +17,6 @@ import StacksCheckRecall
 
 @[expose] public section
 
-@[stacks 0H70 "prime-localization locality criterion"]
-#check @Localization.AtPrime.isLocalHom_iff_comap_maximalIdeal
-
 @[stacks 0H70 "local homomorphism maximal-ideal contraction"]
 #check @IsLocalRing.maximalIdeal_comap
 

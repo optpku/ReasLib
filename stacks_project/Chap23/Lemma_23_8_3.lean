@@ -21,17 +21,7 @@ section
 variable {R : Type u} [CommRing R] [IsRegularRing R]
 variable (p : PrimeSpectrum R) (I : Ideal R) (hIp : I ≤ p.asIdeal)
 
-@[stacks 09Q1]
-#check (Ideal.AtPrime.RegularQuotient.criteria p I hIp :
-  List.TFAE
-    [ IsCompleteIntersectionLocalRing (I.quotientAtPrime p)
-    , (I.localizationAtPrime p).IsGeneratedByRegularSequence
-    , (I.localizationAtPrime p).CotangentGeneratedByCodimension
-    ])
-
 end
 
 #check @Ideal.CotangentGeneratedByCodimension
-#check @Ideal.RegularQuotient.completeIntersection_iff_regularSequence
-#check @Ideal.RegularQuotient.regularSequence_iff_cotangent
-#check @Ideal.RegularQuotient.completeIntersection_iff_cotangent
+

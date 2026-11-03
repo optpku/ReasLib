@@ -14,6 +14,3 @@ open AlgebraicGeometry TopologicalSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspaceStructure.reduced :
-  {S : Scheme.{u}} → {X : AlgebraicSpace S} → (Z : Closeds (AlgebraicSpace.Points X)) →
-    AlgebraicSpace.ClosedSubspaceStructure Z)

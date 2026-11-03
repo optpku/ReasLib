@@ -30,31 +30,4 @@ variable [∀ U : X.left.Etale, HasWeakSheafify (X.left.smallEtaleTopology.over 
 variable [∀ U : (geometricBaseChange X).Etale,
     HasWeakSheafify ((geometricBaseChange X).smallEtaleTopology.over U) (ModuleCat.{u + 1} Λ)]
 
-/-- The geometric section action functor is additive on actual coefficient maps. -/
-instance geometricSectionsActionFunctor_additive :
-    (geometricSectionsActionFunctor Λ X ηbar).Additive := sorry
-
-/-- Relative invariants with their arithmetic quotient action are additive. -/
-instance residualInvariantsFunctor_additive : (residualInvariantsFunctor Λ X ηbar).Additive := sorry
-
-/-- Derive the independently constructed geometric section action in ALL
-discrete arithmetic representations. This is a relative derived model, not yet
-the site-cohomology action obtained by deriving on arithmetic sheaves. -/
-def higherGeometricSectionAction (n : ℕ) :=
-  (geometricSectionsActionFunctor Λ X ηbar).rightDerived n
-
-/-- Higher relative invariants retain the actual residual action as part of their derived output. -/
-def higherResidualInvariants (n : ℕ) := (residualInvariantsFunctor Λ X ηbar).rightDerived n
-
-/-- The higher residual comparison is the derived natural transformation of the
-actual degree-zero equivariant section-germ comparison. No higher isomorphism is selected. -/
-def higherResidualComparison (n : ℕ) :
-    higherGeometricSectionAction Λ X ηbar n ≅ higherResidualInvariants Λ X ηbar n :=
-  NatIso.rightDerived (geometricSectionsResidualNatIso Λ X ηbar) n
-
-/-- The higher map is precisely right derivation of the specified equivariant degree-zero map. -/
-theorem higherResidualComparison_hom (n : ℕ) :
-    (higherResidualComparison Λ X ηbar n).hom =
-      NatTrans.rightDerived (geometricSectionsResidualNatIso Λ X ηbar).hom n := rfl
-
 end AlgebraicGeometry.SchemeOverField.AmbientGeometry

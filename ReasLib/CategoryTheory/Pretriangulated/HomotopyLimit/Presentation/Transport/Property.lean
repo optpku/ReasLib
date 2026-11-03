@@ -35,21 +35,4 @@ property of the inverse-system category. -/
 def inverseSystem (X : D) : ObjectProperty (SequentialInverseSystem D) :=
   fun K => HomotopyLimit.IsOf K X
 
-/-- Membership in `IsOf.inverseSystem X` is the homotopy-limit relation with target `X`. -/
-@[simp]
-theorem inverseSystem_apply (X : D) (K : SequentialInverseSystem D) :
-    inverseSystem X K ↔ HomotopyLimit.IsOf K X := sorry
-
-/-- Homotopy-limit objects of a fixed sequential inverse system are closed under
-isomorphisms. -/
-@[stacks 08TC]
-instance isClosedUnderIsomorphisms (K : SequentialInverseSystem D) :
-    ObjectProperty.IsClosedUnderIsomorphisms (HomotopyLimit.IsOf K) := sorry
-
-/-- Sequential inverse systems presenting a fixed homotopy-limit object are closed under
-isomorphisms. -/
-@[stacks 08TC]
-instance inverseSystemIsClosedUnderIsomorphisms (X : D) :
-    ObjectProperty.IsClosedUnderIsomorphisms (inverseSystem X) := sorry
-
 end CategoryTheory.HomotopyLimit.IsOf

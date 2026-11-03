@@ -32,36 +32,4 @@ universe u
 
 /- Lemma 92.22.2. Let `f : (Sh(C), O_C) ⟶ (Sh(D), O_D)` be a morphism of ringed
 topoi. Then `H^0(L_f)` is canonically isomorphic to `Ω_f`. -/
-@[stacks 08V0] #check (CategoryTheory.MorphismOfTopoiIn.cotangentComplexHomologyZeroIso :
-    ∀ {C D : Type u} [Category.{u} C] [Category.{u} D]
-      {JC : GrothendieckTopology C} {JD : GrothendieckTopology D}
-      [JC.HasSheafCompose (forget₂ CommRingCat RingCat.{u})]
-      [JD.HasSheafCompose (forget₂ CommRingCat RingCat.{u})]
-      [JD.HasSheafCompose (forget RingCat.{u})]
-      [JC.HasSheafCompose (CategoryTheory.forget CommRingCat.{u})]
-      [HasWeakSheafify JC CommRingCat.{u}]
-      [HasWeakSheafify JC AddCommGrpCat.{u}]
-      [JC.WEqualsLocallyBijective AddCommGrpCat.{u}]
-      [HasColimitsOfShape (Discrete WalkingPair) CommRingCat.{u}]
-      {OC : Sheaf JC CommRingCat.{u}} {OD : Sheaf JD CommRingCat.{u}}
-      (f : MorphismOfTopoiIn.{u, u, u, u, u} JD JC)
-      (structureMap : (CategoryTheory.MorphismOfTopoiIn.commRingInverseImage f).obj OD ⟶ OC),
-      (CategoryTheory.MorphismOfTopoiIn.cotangentComplex f structureMap).homology 0 ≅
-        Ω(structureMap))
 
-#check (CategoryTheory.MorphismOfTopoiIn.cotangentComplexHomologyZeroIso_hom :
-    ∀ {C D : Type u} [Category.{u} C] [Category.{u} D]
-      {JC : GrothendieckTopology C} {JD : GrothendieckTopology D}
-      [JC.HasSheafCompose (forget₂ CommRingCat RingCat.{u})]
-      [JD.HasSheafCompose (forget₂ CommRingCat RingCat.{u})]
-      [JD.HasSheafCompose (forget RingCat.{u})]
-      [JC.HasSheafCompose (CategoryTheory.forget CommRingCat.{u})]
-      [HasWeakSheafify JC CommRingCat.{u}]
-      [HasWeakSheafify JC AddCommGrpCat.{u}]
-      [JC.WEqualsLocallyBijective AddCommGrpCat.{u}]
-      [HasColimitsOfShape (Discrete WalkingPair) CommRingCat.{u}]
-      {OC : Sheaf JC CommRingCat.{u}} {OD : Sheaf JD CommRingCat.{u}}
-      (f : MorphismOfTopoiIn.{u, u, u, u, u} JD JC)
-      (structureMap : (CategoryTheory.MorphismOfTopoiIn.commRingInverseImage f).obj OD ⟶ OC),
-      (CategoryTheory.MorphismOfTopoiIn.cotangentComplexHomologyZeroIso f structureMap).hom =
-        SheafOfModules.RingedSite.CotangentComplex.homologyZeroMap structureMap)

@@ -142,47 +142,11 @@ private theorem subfield_le_centralizer (hK : IsField K) :
   intro y hy
   simpa using congrArg (fun z : K ↦ (z : A)) (mul_comm (⟨y, hy⟩ : K) ⟨x, hx⟩)
 
-private theorem finrank_sq_iff_centralizer_eq (hK : IsField K) :
-    Module.finrank k A = Module.finrank k K ^ 2 ↔ C = K := by
-  letI : Field K := hK.toField
-  have hKC : K ≤ C := by
-    intro x hx
-    rw [mem_centralizer_iff]
-    intro y hy
-    simpa using mul_comm (⟨y, hy⟩ : K) ⟨x, hx⟩
-  have hdim := K.finrank_centralizer A
-  constructor
-  · intro hsq
-    have hfin : Module.finrank k K = Module.finrank k C := by
-      exact Nat.eq_of_mul_eq_mul_left Module.finrank_pos <| by
-        calc
-          Module.finrank k K * Module.finrank k K = Module.finrank k A := by
-            simpa [pow_two] using hsq.symm
-          _ = Module.finrank k K * Module.finrank k C := hdim
-    exact (Subalgebra.eq_of_le_of_finrank_eq hKC hfin).symm
-  · intro hC
-    calc
-      Module.finrank k A = Module.finrank k K * Module.finrank k C := hdim
-      _ = Module.finrank k K ^ 2 := by rw [hC, pow_two]
-
 -- Proof sketch: apply Theorem 11.7.1 to the field subalgebra `K`. The dimension formula
 -- identifies condition (1) with `Module.finrank k (Subalgebra.centralizer k (K : Set A)) = 1`,
 -- which is equivalent to the centralizer being `K`; condition (3) is equivalent to the same
 -- centralizer statement because a commutative `k`-subalgebra containing `K` lies in that
 -- centralizer, and conversely `K` itself is commutative since it is a field.
-/-- For a subfield `K` of a finite central simple `k`-algebra `A`, represented as a
-`k`-subalgebra with `IsField K`, the following are equivalent: `[A : k] = [K : k]^2`, `K` is its
-own centralizer in `A`, and `K` is a maximal commutative `k`-subalgebra of `A`. -/
-@[stacks 074V]
-theorem maximalCommutative_tfae (hK : IsField K) :
-    List.TFAE
-      [ Module.finrank k A = Module.finrank k K ^ 2,
-        C = K,
-        K.IsMaximalCommutative ] := by
-  letI : Field K := hK.toField
-  tfae_have 1 ↔ 2 := finrank_sq_iff_centralizer_eq A K hK
-  tfae_have 2 ↔ 3 := K.centralizer_eq_iff_isMaximalCommutative
-  tfae_finish
 
 end
 section
@@ -237,15 +201,6 @@ noncomputable instance (K : Subalgebra k A) [hK : IsMaximalSubfield K] : Field K
 -- Proof sketch: apply Lemma 11.7.3 to the subfield `K ⊆ A`, using the derived field structure on
 -- `K`. The maximal-subfield hypothesis yields the maximal-commutative clause of the TFAE, so the
 -- implication from (3) to (1) gives the square-dimension formula.
-/-- If `A` is a finite central skew field over `k` and `K` is a maximal subfield of
-`A`, encoded by `IsMaximalSubfield K`, then `[A : k] = [K : k]^2`. -/
-@[stacks 074W]
-theorem finrank_sq (K : Subalgebra k A) [hK : IsMaximalSubfield K] :
-    Module.finrank k A = Module.finrank k K ^ 2 := by
-  let A' : CSA.{u, v} k := CSA.mk (AlgCat.of k A)
-  exact
-    ((maximalCommutative_tfae A' K hK.isField).out 2 0).mp
-      hK.toIsMaximalCommutative
 
 end IsMaximalSubfield
 

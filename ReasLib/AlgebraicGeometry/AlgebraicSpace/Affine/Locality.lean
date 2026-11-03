@@ -94,37 +94,7 @@ theorem spec (h : forallAffineEtale f) {V : Over S}
 
 end forallAffineEtale
 
-/-- There exists a scheme `V` and a surjective étale morphism `V ⟶ Y` such that
-`V ×_Y X ⟶ V` is affine. -/
-def existsSurjectiveEtaleTarget : Prop :=
-  ∃ (V : Over S) (ψ : ofOver V ⟶ Y),
-    Etale ψ ∧ Surjective ψ ∧
-      ∀ {P : AlgebraicSpace S} {pV : P ⟶ ofOver V} {pX : P ⟶ X},
-        IsPullback pV pX ψ f → Affine pV
-
-/-- `existsSurjectiveEtaleTarget f` is the existence of a surjective étale scheme
-atlas of `Y` along which the projection `V ×_Y X ⟶ V` is affine. -/
-theorem existsSurjectiveEtaleTarget_iff : existsSurjectiveEtaleTarget f ↔
-    ∃ (V : Over S) (ψ : ofOver V ⟶ Y),
-      Etale ψ ∧ Surjective ψ ∧
-        ∀ (P : AlgebraicSpace S) (pV : P ⟶ ofOver V) (pX : P ⟶ X),
-          IsPullback pV pX ψ f → Affine pV := Iff.rfl
-
 namespace existsSurjectiveEtaleTarget
-
-/-- A surjective étale scheme atlas of `Y` with affine pullback projection of
-`f` witnesses `existsSurjectiveEtaleTarget f`. -/
-theorem of {V : Over S} (ψ : ofOver V ⟶ Y) [Etale ψ] [Surjective ψ]
-    (h : ∀ {P : AlgebraicSpace S} {pV : P ⟶ ofOver V} {pX : P ⟶ X},
-      IsPullback pV pX ψ f → Affine pV) : existsSurjectiveEtaleTarget f := ⟨V, ψ, inferInstance, inferInstance, h⟩
-
-/-- `existsSurjectiveEtaleTarget f` supplies a surjective étale scheme atlas of
-`Y` along which pullback projections of `f` are affine. -/
-theorem spec (h : existsSurjectiveEtaleTarget f) :
-    ∃ (V : Over S) (ψ : ofOver V ⟶ Y),
-      Etale ψ ∧ Surjective ψ ∧
-        ∀ {P : AlgebraicSpace S} {pV : P ⟶ ofOver V} {pX : P ⟶ X},
-          IsPullback pV pX ψ f → Affine pV := h
 
 end existsSurjectiveEtaleTarget
 
@@ -159,31 +129,6 @@ theorem spec (h : existsZariskiCover f) :
         IsPullback pYi pX (𝒰.f i) f → Affine pYi := h
 
 end existsZariskiCover
-
-/-- For a morphism of algebraic spaces over a scheme, representable affineness,
-affineness, affineness of all affine-scheme étale pullbacks, affineness after
-some surjective étale scheme atlas, and affineness over some Zariski covering
-of the target are equivalent. -/
-theorem tfae :
-    List.TFAE [representableAffine f, Affine f, forallAffineEtale f,
-      existsSurjectiveEtaleTarget f, existsZariskiCover f] := sorry
-
-/-- A morphism of algebraic spaces is affine iff it is representable and affine
-as a presheaf morphism. -/
-theorem iff_representableAffine : Affine f ↔ representableAffine f := (tfae f).out 1 0
-
-/-- A morphism of algebraic spaces is affine iff every étale morphism from an
-affine scheme to the target has affine fibre product. -/
-theorem iff_forallAffineEtale : Affine f ↔ forallAffineEtale f := (tfae f).out 1 2
-
-/-- A morphism of algebraic spaces is affine iff some surjective étale scheme
-atlas of the target has affine pullback projection. -/
-theorem iff_existsSurjectiveEtaleTarget :
-    Affine f ↔ existsSurjectiveEtaleTarget f := (tfae f).out 1 3
-
-/-- A morphism of algebraic spaces is affine iff some Zariski covering of the
-target has affine inverse images under `f`. -/
-theorem iff_existsZariskiCover : Affine f ↔ existsZariskiCover f := (tfae f).out 1 4
 
 end Affine
 

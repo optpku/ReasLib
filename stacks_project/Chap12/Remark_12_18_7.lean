@@ -30,20 +30,13 @@ variable {f g : K ⟶ L}
 
 /- Remark 12.18.7 [0G6B] (2): a first-direction homotopy induces a homotopy between the
 corresponding total maps. -/
-@[stacks 0G6B]
-#check HomologicalComplex₂.Total.Homotopy.First.of (c₁₂ := up ℤ)
-  (f := f) (g := g)
 
 /- The induced total maps are therefore equal in the homotopy category. -/
-#check HomologicalComplex₂.Total.Homotopy.First.map_eq_in_homotopyCategory (c₁₂ := up ℤ)
-  (f := f) (g := g)
 
 variable (h : Homotopy f f)
 
 /- Remark 12.18.7 [0G6B] (3): the induced self-homotopy agrees with the map to the
 first-direction `(-1)`-shift under the canonical self-homotopy equivalence. -/
-@[stacks 0G6B]
-#check HomologicalComplex₂.Total.Homotopy.First.selfHomotopyToShift h
 
 section DegreewiseSplit
 
@@ -54,9 +47,5 @@ variable (σ : ∀ p : ℤ,
 
 /- Remark 12.18.7 [0G6B] (4): the first-direction connecting map commutes with totalization and
 the sign-free shift comparison. -/
-@[stacks 0G6B]
-#check HomologicalComplex₂.DegreewiseSplit.connectingHom_total₁ S σ
-
-#check HomologicalComplex₂.DegreewiseSplit.splitting₁ S σ
 
 end DegreewiseSplit

@@ -30,24 +30,10 @@ namespace AlgebraicGeometry.AlgebraicSpace
 Given a commutative diagram `Spec(k) ⟶ X` over `S`, if the image `s` of
 `Spec(k) ⟶ S` is a closed point and `k / κ(s)` is finite, then
 `Spec(k) ⟶ X` is a finite morphism. -/
-@[stacks 08AL] #check
-  (AlgebraicGeometry.AlgebraicSpace.isFinite_of_finite_residueField :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsDecent X] (p : FieldValuedPoint X)
-    (hs : closedPointImage p.structureHom ∈ closedPoints S)
-    (hfin : Module.Finite (S.residueField (closedPointImage p.structureHom)) p.K),
-    IsFinite p.hom)
 
 /- Lemma 68.14.5 (2): Let `S` be a scheme and `X` a decent algebraic space over `S`.
 Given a commutative diagram `Spec(k) ⟶ X` over `S`, if the image `s` of
 `Spec(k) ⟶ S` is a closed point and the canonical map `κ(s) → k` is bijective,
 then `Spec(k) ⟶ X` is a closed immersion. -/
-@[stacks 08AL] #check (AlgebraicGeometry.AlgebraicSpace.isClosedImmersion_of_eq_residueField :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsDecent X] (p : FieldValuedPoint X)
-    (hs : closedPointImage p.structureHom ∈ closedPoints S)
-    (heq : Function.Bijective
-      (algebraMap (S.residueField (closedPointImage p.structureHom)) p.K)),
-    IsClosedImmersion p.hom)
 
 end AlgebraicGeometry.AlgebraicSpace

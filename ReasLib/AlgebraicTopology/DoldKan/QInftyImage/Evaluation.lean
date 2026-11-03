@@ -56,34 +56,6 @@ noncomputable def degreeIso (U : SimplicialObject C) (n : ℕ) :
 
 namespace degreeIso
 
-/-- Under `degreeIso`, the canonical image inclusion is the corresponding component of
-`QInfty.fromImage`. -/
-@[reassoc, stacks 019A "canonical degenerate projector degree image inclusion comparison"]
-theorem hom_comp_arrow (U : SimplicialObject C) (n : ℕ) :
-    (QInfty.degreeIso U n).hom ≫ (QInfty.degreeSubobject U n).arrow =
-      (QInfty.fromImage U).f n := sorry
-
-/-- Under `degreeIso`, the corresponding component of `QInfty.toImage` is the canonical
-degreewise image projection. -/
-@[reassoc, stacks 019A "canonical degenerate projector degree image projection comparison"]
-theorem toImage_f_comp_hom (U : SimplicialObject C) (n : ℕ) :
-    (QInfty.toImage U).f n ≫ (QInfty.degreeIso U n).hom =
-      QInfty.degreeProjection U n := sorry
-
-/-- The canonical image inclusion is recovered from the degreewise image map through the inverse
-of `degreeIso`. -/
-@[reassoc, stacks 019A "canonical degenerate projector degree image inclusion via inverse"]
-theorem inv_comp_fromImage_f (U : SimplicialObject C) (n : ℕ) :
-    (QInfty.degreeIso U n).inv ≫ (QInfty.fromImage U).f n =
-      (QInfty.degreeSubobject U n).arrow := sorry
-
-/-- The degreewise image projection is recovered from the subobject projection through the
-inverse of `degreeIso`. -/
-@[reassoc, stacks 019A "canonical degenerate projector degree image projection via inverse"]
-theorem degreeProjection_comp_inv (U : SimplicialObject C) (n : ℕ) :
-    QInfty.degreeProjection U n ≫ (QInfty.degreeIso U n).inv =
-      (QInfty.toImage U).f n := sorry
-
 end degreeIso
 
 end AlgebraicTopology.DoldKan.QInfty

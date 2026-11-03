@@ -35,68 +35,10 @@ variable {A : Type uA} {B : Type uB}
   [Abelian A] [Abelian B]
   [HasDerivedCategory.{w} A] [HasDerivedCategory.{w} B]
 
-/-- The direct low-degree right-derived window augmented on the left by the
-zero object. -/
-@[stacks 05TE "augmented low-degree right-derived exact window"]
-def augmentedWindow
-    (RF : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B)
-    [RF.CommShift ℤ] [RF.IsTriangulated]
-    {S : ShortComplex A} (hS : S.ShortExact) : ComposableArrows B 6 :=
-  (lowDegreeWindow RF hS).zeroPrecomp 1
-
-/-- The augmented low-degree right-derived window is exact. -/
-@[stacks 05TE "exactness of the augmented low-degree right-derived window"]
-theorem augmentedWindow_exact
-    (RF : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B)
-    [RF.CommShift ℤ] [RF.IsTriangulated]
-    {S : ShortComplex A} (hS : S.ShortExact) :
-    (augmentedWindow RF hS).Exact := sorry
-
 namespace augmentedWindow
 
 variable (RF : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B)
   [RF.CommShift ℤ] [RF.IsTriangulated]
-
-/-- Removing the initial zero morphism recovers the direct low-degree
-right-derived window. -/
-@[simp]
-theorem δ₀ {S : ShortComplex A} (hS : S.ShortExact) :
-    (augmentedWindow RF hS).δ₀ = lowDegreeWindow RF hS := sorry
-
-/-- The first arrow of the direct augmented window is zero. -/
-@[simp]
-theorem map_zero_one {S : ShortComplex A} (hS : S.ShortExact) :
-    (augmentedWindow RF hS).map' 0 1 =
-      (0 : (0 : B) ⟶ (RightDerived.degree RF (0 : ℤ)).obj S.X₁) := sorry
-
-/-- The next arrow is the degree-zero right-derived image of the first map. -/
-@[simp]
-theorem map_f_zero {S : ShortComplex A} (hS : S.ShortExact) :
-    (augmentedWindow RF hS).map' 1 2 =
-      (RightDerived.degree RF (0 : ℤ)).map S.f := sorry
-
-/-- The third arrow is the degree-zero right-derived image of the second map. -/
-@[simp]
-theorem map_g_zero {S : ShortComplex A} (hS : S.ShortExact) :
-    (augmentedWindow RF hS).map' 2 3 =
-      (RightDerived.degree RF (0 : ℤ)).map S.g := sorry
-
-/-- The middle arrow is the direct degree-zero right-derived connecting map. -/
-@[simp]
-theorem connecting_zero {S : ShortComplex A} (hS : S.ShortExact) :
-    (augmentedWindow RF hS).map' 3 4 = connecting RF hS 0 := sorry
-
-/-- The fifth arrow is the degree-one right-derived image of the first map. -/
-@[simp]
-theorem map_f_one {S : ShortComplex A} (hS : S.ShortExact) :
-    (augmentedWindow RF hS).map' 4 5 =
-      (RightDerived.degree RF (1 : ℤ)).map S.f := sorry
-
-/-- The last arrow is the degree-one right-derived image of the second map. -/
-@[simp]
-theorem map_g_one {S : ShortComplex A} (hS : S.ShortExact) :
-    (augmentedWindow RF hS).map' 5 6 =
-      (RightDerived.degree RF (1 : ℤ)).map S.g := sorry
 
 end augmentedWindow
 

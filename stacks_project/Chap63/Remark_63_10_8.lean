@@ -79,18 +79,7 @@ variable [(ModuleCat.restrictScalars φ).PreservesLeftKanExtensions
   (etaleRestriction (Compactification.Of.ι P)).op]
 variable [(Over.left P.obj.right).smallEtaleTopology.PreservesSheafification
   (ModuleCat.restrictScalars φ)]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ1)).Additive]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ2)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ1))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ1))]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ2))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ2))]
+
 variable [((smallEtalePullback (Over.hom P.obj.right)).sheafPushforwardContinuous
     (ModuleCat.{u} Λ1) Y.smallEtaleTopology
     (Over.left P.obj.right).smallEtaleTopology).Additive]
@@ -113,32 +102,10 @@ variable [HasRightDerivedFunctor
   (HomologicalComplex.quasiIso
     (Sheaf (Over.left P.obj.right).smallEtaleTopology (ModuleCat.{u} Λ2))
     (up ℤ))]
-variable [(Functor.Homotopy.toDerived
-    (etaleModuleExtendScalars φ X.left)).HasLeftDerivedFunctor
-  (HomotopyCategory.quasiIso
-    (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ1)) (up ℤ))]
-variable [(Functor.Homotopy.toDerived
-    (etaleModuleExtendScalars φ (Over.left P.obj.right))).HasLeftDerivedFunctor
-  (HomotopyCategory.quasiIso
-    (Sheaf (Over.left P.obj.right).smallEtaleTopology (ModuleCat.{u} Λ1)) (up ℤ))]
-variable [(Functor.Homotopy.toDerived
-    (etaleModuleExtendScalars φ Y)).HasLeftDerivedFunctor
-  (HomotopyCategory.quasiIso
-    (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ1)) (up ℤ))]
 
 /- Remark 63.10.8. Restriction of scalars and derived extension of scalars
 commute with derived lower shriek for homomorphisms of torsion rings. -/
-@[stacks 0GL6] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekRestrictScalarsIso X φ P :
-    (hΛ1 : AddMonoid.IsTorsion Λ1) → (hΛ2 : AddMonoid.IsTorsion Λ2) →
-      (etaleDerivedLowerShriek X P ⋙ etaleDerivedRestrictScalars φ Y :
-        EtaleDerived X.left Λ2 ⥤ EtaleDerived Y Λ1) ≅
-      (etaleDerivedRestrictScalars φ X.left ⋙ etaleDerivedLowerShriek X P))
 
-#check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekExtendScalars_isIso X φ P :
-    (hΛ1 : AddMonoid.IsTorsion Λ1) → (hΛ2 : AddMonoid.IsTorsion Λ2) →
-      IsIso (etaleDerivedLowerShriekExtendScalars_comparison X φ P hΛ1 hΛ2))
 end Etale
 end Scheme
 end AlgebraicGeometry

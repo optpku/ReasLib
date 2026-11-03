@@ -37,42 +37,6 @@ namespace Cohomology
 
 namespace GradedPiece
 
-/-- A graded piece of filtered-complex cohomology is a subquotient of the infinity-page entry
-defined by explicit limit stages. -/
-@[stacks 012Q "cohomology graded pieces as infinity-page subquotients"]
-theorem isSubquotient_of_limitPage
-    (K : FilteredComplex C) (E : CohomologicalSpectralSequence C 0)
-    (hAssoc : FilteredComplex.IsAssociated K E)
-    (L : SpectralSequence.LimitStages (CohomologicalSpectralSequence.Page.One.ofZero E))
-    (n p : ℤ) :
-    IsSubquotient ((K.inducedCohomologyFiltration n).gradedPiece p)
-      (L.infinityPage (p, n - p)) := sorry
-
-/-- A graded piece of filtered-complex cohomology is a subquotient of the textbook quotient
-`Z∞ / B∞` attached to explicit limit stages. -/
-@[stacks 012Q "cohomology graded pieces as textbook infinity-page subquotients"]
-theorem isSubquotient_of_limitPageQuotient
-    (K : FilteredComplex C) (E : CohomologicalSpectralSequence C 0)
-    (hAssoc : FilteredComplex.IsAssociated K E)
-    (L : SpectralSequence.LimitStages (CohomologicalSpectralSequence.Page.One.ofZero E))
-    (n p : ℤ) :
-    IsSubquotient ((K.inducedCohomologyFiltration n).gradedPiece p)
-      (cokernel (Subobject.ofLE
-        (L.boundary (p, n - p))
-        (L.cycle (p, n - p))
-        (L.boundary_le_cycle (p, n - p)))) := sorry
-
-/-- With the canonical subobject-lattice limit stages, a graded piece of cohomology is a
-subquotient of the canonical infinity page. -/
-@[stacks 012Q "cohomology graded pieces as canonical infinity-page subquotients"]
-theorem isSubquotient_of_infinityPage
-    [LocallySmall.{v} C] [WellPowered.{v} C]
-    [HasWidePullbacks.{v} C] [HasCoproducts.{v} C]
-    (K : FilteredComplex C) (E : CohomologicalSpectralSequence C 0)
-    (hAssoc : FilteredComplex.IsAssociated K E) (n p : ℤ) :
-    IsSubquotient ((K.inducedCohomologyFiltration n).gradedPiece p)
-      ((CohomologicalSpectralSequence.Page.One.ofZero E).infinityPage (p, n - p)) := sorry
-
 end GradedPiece
 
 end Cohomology

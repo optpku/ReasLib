@@ -28,9 +28,6 @@ variable [∀ i : OrderDual I, CompactSpace (D.obj i)]
 /- Lemma 32.4.3: if `S = lim_i S_i` is the limit of a directed inverse system of schemes with
 affine transition morphisms and every `S_i` is nonempty and quasi-compact, then `S` is
 nonempty. -/
-@[stacks 01Z2] #check
-  (AlgebraicGeometry.Scheme.Limit.DirectedAffine.nonempty_of_isLimit D c hc :
-    Nonempty c.pt)
 
 end
 

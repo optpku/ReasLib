@@ -35,31 +35,9 @@ noncomputable def coord (X : SchemeOverField k) :
       i.cases (fst X (tensorPower X n))
         (fun j ↦ snd X (tensorPower X n) ≫ coord X n j)
 
-/-- The zeroth coordinate of a successor tensor power is the cartesian first
-projection. -/
-theorem coord_zero (X : SchemeOverField k) (n : ℕ) :
-    coord X (n + 1) 0 = fst X (tensorPower X n) :=
-  sorry
-
-/-- A successor coordinate of a successor tensor power factors through the cartesian
-second projection. -/
-theorem coord_succ (X : SchemeOverField k) (n : ℕ) (i : Fin n) :
-    coord X (n + 1) i.succ = snd X (tensorPower X n) ≫ coord X n i :=
-  sorry
-
 /-- The pair of coordinates `(x, x_{i+1})` as a morphism `tensorPower X (r + 1) ⟶ X ⊗ X`. -/
 noncomputable def pairCoord (X : SchemeOverField k) (r : ℕ) (i : Fin r) :
     tensorPower X (r + 1) ⟶ X ⊗ X :=
   lift (coord X (r + 1) 0) (coord X (r + 1) i.succ)
-
-/-- The first factor of `pairCoord` is the zeroth coordinate. -/
-theorem pairCoord_fst (X : SchemeOverField k) (r : ℕ) (i : Fin r) :
-    pairCoord X r i ≫ fst X X = coord X (r + 1) 0 :=
-  sorry
-
-/-- The second factor of `pairCoord` is the `(i + 1)`-st coordinate. -/
-theorem pairCoord_snd (X : SchemeOverField k) (r : ℕ) (i : Fin r) :
-    pairCoord X r i ≫ snd X X = coord X (r + 1) i.succ :=
-  sorry
 
 end AlgebraicGeometry.SchemeOverField

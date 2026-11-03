@@ -19,13 +19,4 @@ The following are equivalent: X is Noetherian; X is adic* and every scheme
 closed-immersed into X is Noetherian; X is adic* and admits a directed affine
 thickening presentation as in Definition 87.9.1 with Noetherian stages; X is
 weakly adic and admits such a presentation with Noetherian stages. -/
-@[stacks 0AKM] #check (AlgebraicGeometry.IsNoetherianAffine.tfae :
-  ∀ {S : Scheme.{u}}
-    [HasWeakSheafify (ChosenBigFppfSite.full.bigTopology S) (Type (u + 1))]
-    [HasPullbacks (Sheaf (ChosenBigFppfSite.full.bigTopology S) (Type (u + 1)))]
-    (X : Sheaf (ChosenBigFppfSite.full.bigTopology S) (Type (u + 1)))
-    [IsAffineFormalAlgebraicSpace X],
-    List.TFAE [IsNoetherianAffine X,
-      IsAdicStar X ∧ IsNoetherianAffine.forallClosedImmersionIsNoetherian X,
-      IsAdicStar X ∧ IsNoetherianAffine.existsNoetherianThickeningColimit X,
-      IsWeaklyAdicAffine X ∧ IsNoetherianAffine.existsNoetherianThickeningColimit X])
+

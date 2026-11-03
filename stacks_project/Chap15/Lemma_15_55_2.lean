@@ -58,16 +58,12 @@ the algebraic group `Ext¹_R(M, N)` is the additive map `ExtensionClass.toExtAdd
 underlying map is bijective by `ExtensionClass.toExt_bijective`. The source compatibility
 with the long exact and six-term `Ext` sequences is expressed by the canonical owner sequence
 declarations and their degree-`0` companions recalled below. -/
-@[stacks 0AUL] recall ExtensionClass.toExtAddHom
-#check ExtensionClass.toExt_bijective
 
 /- Companion recall: the comparison is compatible with pullback in the first `Ext` variable via
 the canonical theorem `ExtensionClass.toExt_pullback`. -/
-#check ExtensionClass.toExt_pullback
 
 /- Companion recall: the comparison is compatible with pushout in the second `Ext` variable via
 the canonical theorem `ExtensionClass.toExt_pushout`. -/
-#check ExtensionClass.toExt_pushout
 
 /- Companion recall: the contravariant six-term exact sequence is the canonical owner theorem
 `contravariantSequence_exact`. -/

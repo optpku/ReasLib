@@ -15,10 +15,4 @@ universe u
 `D_QCoh(𝒪_X)`, and `m : ℤ`, approximation holds when a perfect object `P` supported on `T`
 maps to `E`, inducing cohomology isomorphisms in every degree `i` with `m < i` and an
 epimorphism in degree `m`. -/
-@[stacks 08EM] #check
-  (AlgebraicGeometry.Scheme.HasPerfectApproximation :
-    {X : AlgebraicGeometry.Scheme.{u}} →
-      (T : TopologicalSpace.Closeds X) →
-      (E : CategoryTheory.DerivedCategory.CohomologyIn
-        (AlgebraicGeometry.RingedSpace.quasiCoherentModuleProperty X.toRingedSpace)) →
-      (m : ℤ) → Prop)
+

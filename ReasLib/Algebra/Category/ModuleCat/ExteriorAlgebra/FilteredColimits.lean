@@ -31,19 +31,4 @@ namespace AlgCat.exteriorAlgebra
 
 variable (R : Type u) [CommRing R]
 
-/-- Exterior algebras preserve filtered colimits in a universe containing
-the scalar ring. -/
-@[stacks 00DQ "exterior algebras preserve filtered colimits"]
-noncomputable instance preservesFilteredColimitsOfSize :
-    PreservesFilteredColimitsOfSize.{v, v}
-      (AlgCat.exteriorAlgebra.{u, max u v} R) := sorry
-
-/-- Exterior algebras preserve preorder-indexed directed colimits, including
-the empty indexing preorder. -/
-@[stacks 00DQ "exterior algebras preserve directed colimits"]
-noncomputable instance preservesDirectedColimits
-    {I : Type v} [Preorder I] [IsDirectedOrder I] :
-    PreservesColimitsOfShape I
-      (AlgCat.exteriorAlgebra.{u, max u v} R) := sorry
-
 end AlgCat.exteriorAlgebra

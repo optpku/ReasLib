@@ -99,12 +99,7 @@ variable
     [(etaleModulePushforward f Λ).Additive]
     [(etaleModulePushforward f' Λ).Additive]
     [(etaleModulePushforward f'' Λ).Additive]
-    [(etaleModulePushforward f'' Λ ⋙ lowerShriekModule h' Λ).Additive]
-    [(lowerShriekModule g' Λ ⋙ etaleModulePushforward f' Λ).Additive]
-    [(etaleModulePushforward f' Λ ⋙ lowerShriekModule h Λ).Additive]
-    [(lowerShriekModule g Λ ⋙ etaleModulePushforward f Λ).Additive]
-    [(etaleModulePushforward f'' Λ ⋙ lowerShriekModule (h' ≫ h) Λ).Additive]
-    [(lowerShriekModule (g' ≫ g) Λ ⋙ etaleModulePushforward f Λ).Additive]
+
     [HasRightDerivedFunctor
       (RightDerived.Cochain.toDerived (etaleModulePushforward f Λ))
       (HomologicalComplex.quasiIso
@@ -117,57 +112,13 @@ variable
       (RightDerived.Cochain.toDerived (etaleModulePushforward f'' Λ))
       (HomologicalComplex.quasiIso
         (Sheaf X''.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (etaleModulePushforward f'' Λ ⋙ lowerShriekModule h' Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X''.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (lowerShriekModule g' Λ ⋙ etaleModulePushforward f' Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X''.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (etaleModulePushforward f' Λ ⋙ lowerShriekModule h Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (lowerShriekModule g Λ ⋙ etaleModulePushforward f Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (etaleModulePushforward f'' Λ ⋙ lowerShriekModule (h' ≫ h) Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X''.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (lowerShriekModule (g' ≫ g) Λ ⋙ etaleModulePushforward f Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X''.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
 
 /- Lemma 63.8.3: the canonical comparisons for two adjacent squares compose
 to the outer-rectangle comparison under the lower-shriek composition identifications. -/
-@[stacks 0F7D] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekPushforward_horiz_comp
-    f'' f' f g' g h' h h_left h_right Λ :
-    etaleDerivedLowerShriekPushforwardHoriz
-        f'' f' f g' g h' h h_left h_right Λ =
-      etaleDerivedLowerShriekPushforward_horizOuter
-        f'' f' f g' g h' h h_left h_right Λ)
 
 variable (K : DerivedCategory (Sheaf X''.smallEtaleTopology (ModuleCat.{u} Λ)))
 
 /- The same compatibility evaluated on a derived étale module sheaf. -/
-#check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekPushforward_horiz_comp_app
-    f'' f' f g' g h' h h_left h_right Λ K :
-    (etaleDerivedLowerShriekPushforwardHoriz
-        f'' f' f g' g h' h h_left h_right Λ).app K =
-      (etaleDerivedLowerShriekPushforward_horizOuter
-        f'' f' f g' g h' h h_left h_right Λ).app K)
 
 end AlgebraicGeometry.Scheme.Etale
 

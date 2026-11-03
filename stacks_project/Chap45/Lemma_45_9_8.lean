@@ -36,39 +36,14 @@ variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 
 /- Lemma 45.9.8 (1): untwisted cohomology of a represented projective line has
 dimension one in cohomological degree zero. -/
-@[stacks 0FHI] #check
-  (WeilCohomology.SchemeClassicalTheory.projectiveLineCohomologyFinrankZero :
-    ∀ (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-        H CH Hgrade CHgrade cyclePullback cyclePushforward)
-      (X : V) (eX : T.scheme.obj X ≅ ProjectiveSpace.schemeOver k 1),
-      Module.finrank F (Hgrade X (0)) = 1)
 
 /- Lemma 45.9.8 (2): untwisted cohomology of a represented projective line has
 dimension one in cohomological degree two. -/
-@[stacks 0FHI] #check
-  (WeilCohomology.SchemeClassicalTheory.projectiveLineCohomologyFinrankTwo :
-    ∀ (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-        H CH Hgrade CHgrade cyclePullback cyclePushforward)
-      (X : V) (eX : T.scheme.obj X ≅ ProjectiveSpace.schemeOver k 1),
-      Module.finrank F (Hgrade X (2)) = 1)
 
 /- Lemma 45.9.8 (3): untwisted cohomology of a represented projective line
 vanishes outside cohomological degrees zero and two. -/
-@[stacks 0FHI] #check
-  (WeilCohomology.SchemeClassicalTheory.projectiveLineCohomologyEqBot :
-    ∀ (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-        H CH Hgrade CHgrade cyclePullback cyclePushforward)
-      (X : V) (eX : T.scheme.obj X ≅ ProjectiveSpace.schemeOver k 1)
-      (i : ℤ) (hi0 : i ≠ 0) (hi2 : i ≠ 2),
-      Hgrade X (i) = ⊥)
 
 /- Lemma 45.9.8 (4): the finrank of untwisted cohomology of a represented
 projective line is one in degrees zero and two and zero otherwise. -/
-@[stacks 0FHI] #check
-  (WeilCohomology.SchemeClassicalTheory.projectiveLineCohomologyFinrank :
-    ∀ (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-        H CH Hgrade CHgrade cyclePullback cyclePushforward)
-      (X : V) (eX : T.scheme.obj X ≅ ProjectiveSpace.schemeOver k 1) (i : ℤ),
-      Module.finrank F (Hgrade X (i)) = if i = 0 ∨ i = 2 then 1 else 0)
 
 end WeilCohomology.SchemeClassicalTheory

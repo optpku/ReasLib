@@ -23,7 +23,5 @@ open scoped Bicategory
 universe u
 
 variable {S : Scheme.{u}}
-variable (F : AlgebraicSpace S) (X : GroupoidsOver S) (e : F.toGroupoids ≌ X)
+variable (F : AlgebraicSpace S) (X : GroupoidsOver S) 
 
-#check (AlgebraicGeometry.GroupoidsOver.smallEtaleFunctor F X e :
-  AlgebraicSpace.smallEtaleSite F ⥤ X.total)

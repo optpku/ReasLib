@@ -40,11 +40,6 @@ variable [Field K2] [Algebra A K2] [Algebra K K2] [Algebra K1 K2]
 variable [IsScalarTower K K1 K2] [IsScalarTower A K K2] [IsScalarTower A K1 K2]
 variable [FiniteDimensional K1 K2] [FiniteDimensional K K2]
 
-/-- Lemma 15.117.1: a solution `K₁ / K` remains a solution after any finite extension
-`K₂ / K₁`, viewed as an extension of `K`. -/
-@[stacks 0GLR "Lemma 15.117.1: finite extension stability of solutions"]
-theorem of_finite_extension (hK1 : IsSolutionFor A B K L K1) :
-    IsSolutionFor A B K L K2 := sorry
 -- Proof strategy: rewrite the goal and `hK1` with `IsSolutionFor.iff_forall_ideals`.  Contract a
 -- chosen pair of maximal branches for the `K2` normalizations along the canonical integral-closure
 -- and reduced-tensor tower maps to maximal branches for `K1`; the tower square supplies the

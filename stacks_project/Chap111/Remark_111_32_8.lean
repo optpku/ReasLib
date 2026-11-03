@@ -48,13 +48,6 @@ stalks. -/
         (CategoryTheory.Limits.sigmaObjIso (fun j ↦ (F j).presheaf) (op U)).hom =
       Sigma.ι (fun j ↦ (F j).presheaf.obj (op U)) i)
 
-#check
-  (TopCat.Sheaf.stalkCoproductIso_ι F x i :
-    (forget AddCommGrpCat.{u} X ⋙
-        TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map (Sigma.ι F i) ≫
-      (TopCat.Sheaf.stalkCoproductIso F x).hom =
-    Sigma.ι (fun j ↦ (F j).presheaf.stalk x) i)
-
 end TopCat.Sheaf
 
 end

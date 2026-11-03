@@ -19,5 +19,3 @@ public import ReasLib.LinearAlgebra.TensorProduct.Domination.Pushout
 
 /- Lemma 10.88.5 is owned by the reusable finite-cokernel factorization API. -/
 
-@[stacks 059D]
-#check @LinearMap.Dominates.iff_factorsThrough

@@ -27,14 +27,9 @@ The explicit factor maps and the derived comparison are owned by the narrow
 
 @[expose] public section
 
-@[stacks 0DJD "Lemma 15.61.5"]
-#check @CategoryTheory.ModuleCat.DerivedExtension.FlatBaseChange.homologyComparison_isIso
-
 @[stacks 0DJD "Lemma 15.61.5 tensor-product ring map"]
 #check @CategoryTheory.ModuleCat.DerivedExtension.FlatBaseChange.productMap
 
 @[stacks 0DJD "Lemma 15.61.5 left factor map"]
 #check @CategoryTheory.ModuleCat.DerivedExtension.FlatBaseChange.leftBaseChangeMap
 
-@[stacks 0DJD "Lemma 15.61.5 flatness bridge"]
-#check @CategoryTheory.ModuleCat.DerivedExtension.FlatBaseChange.productMap_flat_of_baseChange

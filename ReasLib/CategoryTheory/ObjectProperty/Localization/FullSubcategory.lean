@@ -38,12 +38,6 @@ abbrev fullSubcategoryLocalizationSystem : MorphismProperty P.FullSubcategory :=
 
 namespace fullSubcategoryLocalizationSystem
 
-/-- Membership in the localization system restricted to a full subcategory is membership of
-the underlying ambient morphism. -/
-@[simp, stacks 0GSL "membership in a restricted localization system"]
-theorem mem_iff {X Y : P.FullSubcategory} (f : X ⟶ Y) :
-    fullSubcategoryLocalizationSystem P S f ↔ S f.hom := sorry
-
 end fullSubcategoryLocalizationSystem
 
 /-- The localizer morphism induced by the inclusion `P.ι : P.FullSubcategory ⥤ D`. -/
@@ -53,12 +47,6 @@ abbrev fullSubcategoryLocalizerMorphism :
   LocalizerMorphism.ofEq rfl
 
 namespace fullSubcategoryLocalizerMorphism.functor
-
-/-- The functor underlying a full-subcategory localizer morphism is full. -/
-instance full : (fullSubcategoryLocalizerMorphism P S).functor.Full := sorry
-
-/-- The functor underlying a full-subcategory localizer morphism is faithful. -/
-instance faithful : (fullSubcategoryLocalizerMorphism P S).functor.Faithful := sorry
 
 end fullSubcategoryLocalizerMorphism.functor
 

@@ -35,17 +35,8 @@ namespace AlgebraicGeometry.AlgebraicSpace
 /- Lemma 71.10.7 (1): for a morphism `f : X ⟶ Y` of algebraic spaces over a
 scheme `S`, if every weakly associated point of `X` is mapped to a point of
 codimension `0` on `Y`, then pullbacks of meromorphic sections are defined. -/
-@[stacks 0EN9] #check
-  (AlgebraicGeometry.AlgebraicSpace.pullbacksMeromorphicFunctionsDefined_of_weakAss_mapsTo_codimZero :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      Set.MapsTo (Points.map f) X.weakAss (codimZeroPoints Y) →
-        PullbacksMeromorphicFunctionsDefined f)
 
 /- Lemma 71.10.7 (2): pullbacks of meromorphic sections are defined for a
 flat morphism of algebraic spaces. -/
-@[stacks 0EN9] #check
-  (AlgebraicGeometry.AlgebraicSpace.instPullbacksMeromorphicFunctionsDefined_of_flat :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y} [Flat f],
-      PullbacksMeromorphicFunctionsDefined f)
 
 end AlgebraicGeometry.AlgebraicSpace

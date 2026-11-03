@@ -20,11 +20,4 @@ universe u
 Noetherian local ring, if every closed-point stalk has depth at least two, then
 the source is the spectrum of the section ring over the inverse image of the
 punctured spectrum. -/
-@[stacks 0BM8] #check (AlgebraicGeometry.Scheme.Hom.isSpec_of_finite_puncturedDepth :
-    ∀ {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    {Y : Scheme.{u}} (pi : Y ⟶ Spec (CommRingCat.of A)) [IsFinite pi]
-    (hdepth : ∀ y : Y, y ∈ closedPoints Y →
-      (2 : ℕ∞) ≤ moduleDepth (Y.presheaf.stalk y) (Y.presheaf.stalk y)),
-    let U : (Spec (CommRingCat.of A)).Opens := PuncturedSpectrum.puncturedOpen A
-    IsIso Y.toSpecΓ ∧
-      IsIso (Y.presheaf.map (homOfLE (show pi ⁻¹ᵁ U ≤ ⊤ from le_top)).op))
+

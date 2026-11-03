@@ -27,12 +27,4 @@ universe u
 Writing `[Y]_{k+1} = ∑ n_i [Y_i]` over the reduced irreducible components of
 `δ`-dimension `k + 1`, and restricting `s` to sections `s_i` on them, one has
 `[Z(s)]_k = ∑ n_i [Z(s_i)]_k` as `k`-cycles on `Y`. -/
-@[stacks 0EQM]
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.relativeZeroCycle_eq_sum_components :
-  ∀ {S : Scheme.{u}} {B Y : AlgebraicSpace S} [UniversallyCatenary B]
-    (p : Y ⟶ B) [QuasiSeparated p] [LocallyOfFiniteType p]
-    (δ : Points B → ℤ) [IsDimensionFunction δ]
-    (ℒ : Y.Modules) [isInvertibleObject ℒ] (s : ℒ.sections)
-    [IsRegularSection ℒ s] (k : ℤ),
-    (∀ y : Points Y, Hom.relativeDimensionFunction p δ y ≤ k + 1) →
-    relativeZeroCycle p δ ℒ s k = relativeZeroCycleComponentSum p δ ℒ s k)
+

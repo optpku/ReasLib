@@ -35,15 +35,4 @@ abbrev uliftMax (f : R →+* S) :
 noncomputable def uliftCodomain.{w} (f : R →+* S) : R →+* ULift.{w} S :=
   (ULift.ringEquiv.symm : S ≃+* ULift.{w} S).toRingHom.comp f
 
-/-- Evaluation of the codomain universe lift. -/
-@[simp]
-theorem uliftCodomain_apply (f : R →+* S) (x : R) :
-    f.uliftCodomain x = ⟨f x⟩ := sorry
-
-/-- Lowering the codomain after `uliftCodomain` recovers the original ring
-homomorphism. -/
-@[simp]
-theorem down_comp_uliftCodomain (f : R →+* S) :
-    ULift.ringEquiv.toRingHom.comp f.uliftCodomain = f := sorry
-
 end RingHom

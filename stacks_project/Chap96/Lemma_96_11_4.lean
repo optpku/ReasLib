@@ -28,9 +28,4 @@ Modules on Sites, Definition 18.23.1; `F` is an object of `Mod(𝒳_étale, 𝒪
 and quasi-coherent on `(𝒳_étale, 𝒪_𝒳)` in the sense of Modules on Sites,
 Definition 18.23.1; and `F` is a quasi-coherent module on `𝒳` in the sense of
 Definition 96.11.1. -/
-@[stacks 0EM8] #check
-  (AlgebraicGeometry.GroupoidsOver.isQuasicoherentOn_zariski_iff_etale_iff_fppf :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S)
-      (F : PresheafOfModules.{u} (structureSheaf X).obj),
-      List.TFAE [isQuasicoherentOn F .zariski, isQuasicoherentOn F .etale,
-        isQuasicoherentOn F .fppf])
+

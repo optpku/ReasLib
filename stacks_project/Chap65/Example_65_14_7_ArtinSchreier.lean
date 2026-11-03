@@ -36,10 +36,3 @@ end AlgebraicGeometry.AlgebraicSpace.AlgebraicClosureQuotient
   ∀ x : AlgebraicNumbers.algebraicQ,
     (AlgebraicNumbers.complexConj x : ℂ) = starRingEnd ℂ (x : ℂ))
 
-#check (AlgebraicNumbers.complexConjSubgroup_eq_fixingSubgroup :
-  AlgebraicNumbers.complexConjSubgroup = AlgebraicNumbers.realIntersection.fixingSubgroup)
-
-#check (AlgebraicNumbers.finite_subgroup_eq_bot_or_isConj :
-  ∀ (H : Subgroup AlgebraicNumbers.gal) [Finite H],
-    H = ⊥ ∨ ∃ g : AlgebraicNumbers.gal,
-      H = AlgebraicNumbers.complexConjSubgroup.map (MulAut.conj g).toMonoidHom)

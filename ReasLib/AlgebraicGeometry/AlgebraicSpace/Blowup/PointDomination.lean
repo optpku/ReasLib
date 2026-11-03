@@ -25,19 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A proper morphism to a Noetherian algebraic space that is an isomorphism away from
-finitely many regular closed points of local dimension two is dominated by a finite
-sequence of closed-point blowups whose centers lie over those points. -/
-@[stacks 0BHH]
-theorem exists_pointBlowupSequence_lift {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsNoetherian X] (T : Set (Points X)) (hT_finite : T.Finite)
-    (hT_closed : T ⊆ closedPoints (Points X))
-    (hT_regular : ∀ x, x ∈ T → RegularAt X x)
-    (hT_dimension : ∀ x, x ∈ T → localRingDimAt x = 2)
-    (U : OpenSubspace X) (hU : U.pointsSet = Tᶜ) (f : Y ⟶ X) [Proper f]
-    (h_iso : IsIso (restrictTo f U)) :
-    ∃ (Xn : AlgebraicSpace S) (s : PointBlowupSequence X Xn) (g : Xn ⟶ Y),
-      s.EveryCenterOver T ∧ g ≫ f = s.toSource :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

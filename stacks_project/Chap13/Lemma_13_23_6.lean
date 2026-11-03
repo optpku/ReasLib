@@ -24,12 +24,9 @@ the model-independent localization criterion.
 
 /- Lemma 13.23.6 (Stacks 05TK): a functorial injective resolution inverts
 bounded-below quasi-isomorphisms and hence descends across `D⁺`. -/
-@[stacks 05TK] #check @HomotopyCategory.Plus.InjectiveResolutionFunctor.isInvertedBy
 
 #check @DerivedCategory.Plus.Qh
-#check @HomotopyCategory.Plus.InjectiveResolutionFunctor.lift_isEquivalence_of_isLocalization
-#check @HomotopyCategory.Plus.InjectiveResolutionFunctor.Lift.isEquivalence
+
 #check @HomotopyCategory.Plus.Injective.toDerived
-#check @HomotopyCategory.Plus.InjectiveResolutionFunctor.toDerived.isEquivalence_of_resolution
 
 end

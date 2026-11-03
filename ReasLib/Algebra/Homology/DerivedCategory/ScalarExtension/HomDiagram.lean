@@ -62,41 +62,9 @@ namespace HomDiagram
 
 variable {F : I ⥤ Type u} {T : Type u} (D : HomDiagram F T)
 
-/-- The explicit cocone determined by the stage maps. -/
-@[stacks 0DHX "concrete filtered Hom cocone"]
-noncomputable abbrev cocone : Cocone F :=
-  mkCocone F _ D.ι D.natural
-
-/-- Add the colimit certificate to obtain the shared filtered Hom comparison owner. -/
-@[stacks 0DHX "concrete filtered Hom comparison"]
-noncomputable def comparison (h : IsColimit D.cocone) : HomComparison F T :=
-  { ι := D.ι
-    natural := D.natural
-    isColimit := h }
-
 section
 
 variable [IsFilteredOrEmpty I]
-
-/-- Every target element is represented by one explicit stage map. -/
-@[stacks 0DHX "concrete filtered Hom factorization"]
-theorem factor (h : IsColimit D.cocone) (x : T) :
-    ∃ (i : I) (y : F.obj i), x = D.ι i y := sorry
-
-/-- Equality of two stage representatives is eventually witnessed in the diagram. -/
-@[stacks 0DHX "concrete filtered Hom eventual equality"]
-theorem eventually_eq (h : IsColimit D.cocone) {i : I}
-    (x y : F.obj i) (hxy : D.ι i x = D.ι i y) :
-    ∃ (j : I) (f : i ⟶ j), F.map f x = F.map f y := sorry
-
-/-- A property-preserving filtered representation of a target element. -/
-@[stacks 0DHX "filtered descent of a designated property"]
-theorem exists_stage_of_property
-    (h : IsColimit D.cocone)
-    (Pstage : ∀ i, F.obj i → Prop) (Ptarget : T → Prop)
-    (hmap : ∀ (i : I) (y : F.obj i), Ptarget (D.ι i y) → Pstage i y)
-    {x : T} (hx : Ptarget x) :
-    ∃ (i : I) (y : F.obj i), Pstage i y ∧ x = D.ι i y := sorry
 
 end
 

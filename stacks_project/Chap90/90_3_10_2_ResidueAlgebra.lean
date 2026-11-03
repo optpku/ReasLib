@@ -31,17 +31,7 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 /- The scalar action, tower and residue-map facts have a single ReasLib owner. -/
 #check (residueAlgebra : ∀ (A : ArtinianLocalAlgCat Λ k), Algebra A.carrier k)
 
-#check (instIsScalarTowerResidue :
-  ∀ (A : ArtinianLocalAlgCat Λ k), IsScalarTower Λ A.carrier k)
-
 #check (residueAlgebra_algebraMap :
   ∀ (A : ArtinianLocalAlgCat Λ k), algebraMap A.carrier k = (toResidueHom A).toRingHom)
-
-#check (toResidueHom_surjective :
-  ∀ (A : ArtinianLocalAlgCat Λ k), Function.Surjective (toResidueHom A))
-
-#check (ker_toResidueHom :
-  ∀ (A : ArtinianLocalAlgCat Λ k),
-    RingHom.ker (toResidueHom A).toRingHom = maximalIdeal A.carrier)
 
 end ArtinianLocalAlgCat

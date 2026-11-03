@@ -22,26 +22,3 @@ open AlgebraicGeometry.AlgebraicSpace.ModuleDerived.FormalCompletion.System
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.spaceGlobalSectionsRingMap :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (Y ⟶ X) →
-    (globalSectionsRing X ⟶ globalSectionsRing Y))
-
-#check (AlgebraicGeometry.AlgebraicSpace.spaceGlobalSectionsMapOfPushforward :
-  ∀ {S : Scheme.{u}} {Y X : AlgebraicSpace S} (f : Y ⟶ X)
-    {K : ModuleDerived Y} {L : ModuleDerived X}, (L ⟶ (Modules.moduleDerivedPushforward f).obj K) →
-    ((Modules.moduleDerivedGlobalSections X).obj L ⟶
-      (ModuleCat.derivedRestrictionOfScalars (spaceGlobalSectionsRingMap f).hom).obj
-        ((Modules.moduleDerivedGlobalSections Y).obj K)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.FormalCompletion.System.limitGlobalSectionsMap :
-  ∀ {R : CommRingCat.{u}} (X : AlgebraicSpace (Spec R)),
-    (R : Type u) →+* globalSectionsRing X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.FormalCompletion.System.limitGlobalSections :
-  ∀ {R : CommRingCat.{u}} (X : AlgebraicSpace (Spec R)),
-    ModuleDerived X ⥤ DerivedCategory (ModuleCat.{u} (R : Type u)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.FormalCompletion.System.stageSpaceGlobalSectionsMap :
-  ∀ {A : SequentialInverseSystem CommRingCat.{u}} {A_lim : Limits.LimitCone A}
-    {Xn : ℕ → AlgebraicSpace (Spec A_lim.cone.pt)}, (∀ n, Xn n ⟶ Modules.stageSpec A_lim n) → ∀ (n : ℕ),
-    (A.obj (Opposite.op n) : Type u) →+* globalSectionsRing (Xn n))

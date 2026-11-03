@@ -79,19 +79,6 @@ def IsSectionwiseLocalization
     (f : F ⟶ (PresheafOfModules.restrictScalars.{z} (structureMap S)).obj G) : Prop :=
   ∀ U, IsLocalizedModule (S.obj U) (f.app U).hom
 
-/-- Lemma 17.27.2 (01D1) (1): the unit of module-presheaf localization is
-sectionwise the usual localization map `F(U) ⟶ S(U)⁻¹F(U)`. -/
-@[stacks 01D1 "sectionwise localized-module specification"]
-theorem unit_isSectionwiseLocalization
-    (F : PresheafOfModules.{z} (ringPresheafOfComm O)) :
-    IsSectionwiseLocalization S (unit S F) := sorry
-
-/-- The component of the localization unit is a canonical `IsLocalizedModule` map;
-this instance makes the sectionwise specification directly reusable. -/
-noncomputable instance unitAppIsLocalizedModule
-    (F : PresheafOfModules.{z} (ringPresheafOfComm O)) (U : Cᵒᵖ) :
-    IsLocalizedModule (S.obj U) ((unit S F).app U).hom := sorry
-
 /-- The Hom equivalence characterizing localization of module presheaves. -/
 noncomputable def homEquiv
     (F : PresheafOfModules.{z} (ringPresheafOfComm O))
@@ -107,45 +94,6 @@ noncomputable def lift
     (f : F ⟶ (PresheafOfModules.restrictScalars.{z} (structureMap S)).obj G) :
     obj S F ⟶ G :=
   (homEquiv S F G).symm f
-
-/-- The localization lift factors the original morphism through the unit. -/
-@[reassoc]
-theorem lift_fac
-    {F : PresheafOfModules.{z} (ringPresheafOfComm O)}
-    {G : PresheafOfModules.{z} (ringPresheafOfComm S.localizationPresheaf)}
-    (f : F ⟶ (PresheafOfModules.restrictScalars.{z} (structureMap S)).obj G) :
-    unit S F ≫ (PresheafOfModules.restrictScalars.{z} (structureMap S)).map (lift S f) = f := sorry
-
-/-- A map from a localized module presheaf with the prescribed restriction is the
-canonical adjoint transpose. -/
-theorem lift_unique
-    {F : PresheafOfModules.{z} (ringPresheafOfComm O)}
-    {G : PresheafOfModules.{z} (ringPresheafOfComm S.localizationPresheaf)}
-    (f : F ⟶ (PresheafOfModules.restrictScalars.{z} (structureMap S)).obj G)
-    (g : obj S F ⟶ G)
-    (hg : unit S F ≫
-      (PresheafOfModules.restrictScalars.{z} (structureMap S)).map g = f) :
-    g = lift S f := sorry
-
-/-- Morphisms from a localized module presheaf agree when their restrictions agree after the
-localization unit. -/
-@[stacks 01D1 "extensionality for localized module presheaves"]
-theorem hom_ext
-    {F : PresheafOfModules.{z} (ringPresheafOfComm O)}
-    {G : PresheafOfModules.{z} (ringPresheafOfComm S.localizationPresheaf)}
-    {f g : obj S F ⟶ G}
-    (h : unit S F ≫ (PresheafOfModules.restrictScalars.{z} (structureMap S)).map f =
-      unit S F ≫ (PresheafOfModules.restrictScalars.{z} (structureMap S)).map g) :
-    f = g := sorry
-
-/-- The universal property of localization for module presheaves. -/
-@[stacks 01D1 "universal property of localized module presheaves"]
-theorem existsUnique_lift
-    {F : PresheafOfModules.{z} (ringPresheafOfComm O)}
-    {G : PresheafOfModules.{z} (ringPresheafOfComm S.localizationPresheaf)}
-    (f : F ⟶ (PresheafOfModules.restrictScalars.{z} (structureMap S)).obj G) :
-    ∃! g : obj S F ⟶ G,
-      unit S F ≫ (PresheafOfModules.restrictScalars.{z} (structureMap S)).map g = f := sorry
 
 -- The functorial data come from the canonical change-of-rings adjunction. Any inherited
 -- `sorryAx` in them comes from functor-law or naturality proof fields of the localization map;

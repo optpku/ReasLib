@@ -48,32 +48,4 @@ def constructibleFlatComplex : Prop :=
     (∀ degree : ℤ, constructibleModule X Λ (F.X degree)) ∧
       HomologicalComplex.IsTermwiseFlat F
 
-/-- The constructible-flat complex predicate unfolds to boundedness, termwise constructibility,
-and termwise flatness. -/
-theorem constructibleFlatComplex_iff :
-    constructibleFlatComplex X Λ F ↔
-      (∃ a b : ℤ, F.IsStrictlyGE a ∧ F.IsStrictlyLE b) ∧
-        (∀ degree : ℤ, constructibleModule X Λ (F.X degree)) ∧
-          HomologicalComplex.IsTermwiseFlat F := sorry
-
-/-- Constructible cohomology together with a flat representative in `[a, b]` yields a
-constructible-flat representative supported in that same interval. -/
-theorem exists_constructibleFlatComplex_of_hasFlatRepresentativeIn
-    (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ))) (a b : ℤ)
-    (h_coh : ∀ degree : ℤ, constructibleModule X Λ
-      ((DerivedCategory.homologyFunctor
-        (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)) degree).obj K))
-    (hK : DerivedCategory.HasFlatRepresentativeIn K a b) :
-    ∃ F : CochainComplex (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)) ℤ,
-      Nonempty (DerivedCategory.Q.obj F ≅ K) ∧ F.IsStrictlyGE a ∧ F.IsStrictlyLE b ∧
-        constructibleFlatComplex X Λ F := sorry
-
-/-- A constructible Tor-finite étale derived object is exactly one represented by a bounded
-constructible-flat cochain complex. -/
-theorem constructibleTorFinite_iff_exists_constructibleFlatComplex
-    (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ))) :
-    constructibleTorFinite X Λ K ↔
-      ∃ F : CochainComplex (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)) ℤ,
-        Nonempty (DerivedCategory.Q.obj F ≅ K) ∧ constructibleFlatComplex X Λ F := sorry
-
 end AlgebraicGeometry.Scheme.Etale.Derived

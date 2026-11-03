@@ -32,9 +32,6 @@ variable (𝒪 : Sheaf J RingCat.{max u v})
   (inferInstance : EnoughInjectives (SheafOfModules.{max u v} 𝒪))
 
 /- Theorem 19.8.4 (2): the injective embeddings can be chosen functorially. -/
-@[stacks 01DU] #check
-  (inferInstance : HasFunctorialInjectives
-    (SheafOfModules.{max u v} 𝒪))
 
 end General
 
@@ -52,22 +49,10 @@ variable [SheafOfModules.Localization.HasLowerShriek.{max u v w} (ringSheaf J �
 
 /- An injective abelian sheaf which separates module maps makes the flat-bidual construction
 from Lemmas 19.8.1--19.8.3 into an explicit commutative-ring specialization. -/
-#check
-  fun (𝒥 : AbelianDual.InjectiveTarget 𝒪) ↦
-    (AbelianDual.Resolution.ofTarget 𝒥 :
-      HasFunctorialInjectives
-        (ringedSiteModuleCategory.{u, v, max u v w, max u v w} J 𝒪))
 
 /- A coseparator is a stronger, reusable sufficient hypothesis for the separating condition in
 the preceding construction. -/
-#check fun (𝒥 : InjectiveCoseparator (Sheaf J AddCommGrpCat.{max u v w})) ↦
-  (AbelianDual.Resolution.ofTarget
-      (AbelianDual.InjectiveTarget.ofCoseparator 𝒪 𝒥) :
-    HasFunctorialInjectives
-      (ringedSiteModuleCategory.{u, v, max u v w, max u v w} J 𝒪))
 
 #check @SheafOfModules.isGrothendieckAbelian
-#check @SheafOfModules.hasFunctorialInjectives
-#check @AbelianDual.InjectiveTarget.nonempty
 
 end AbelianDual

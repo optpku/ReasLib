@@ -29,23 +29,4 @@ universe u v
 
 namespace AlgebraicGeometry
 
-/-- For a morphism of affine formal algebraic spaces that is representable by
-algebraic spaces, surjective, and flat, the source is countably indexed if and
-only if the target is countably indexed. -/
-theorem IsCountablyIndexedAffine.iff_of_surjective_flat
-    {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-    {X Y : Sheaf (𝒮.bigTopology S) (Type (max u v))}
-    [IsAffineFormalAlgebraicSpace X] [IsAffineFormalAlgebraicSpace Y]
-    {f : X ⟶ Y} (hf : representableByAlgebraicSpaces f)
-    (h_surjective : (MorphismProperty.inverseImage (@Surjective : MorphismProperty Scheme)
-        (𝒮.bigToScheme S)).relative
-      (𝒮.bigTopology S).sheafifiedRepresentableFunctor f)
-    (h_flat : (MorphismProperty.inverseImage (@Flat : MorphismProperty Scheme)
-        (𝒮.bigToScheme S)).relative
-      (𝒮.bigTopology S).sheafifiedRepresentableFunctor f) :
-    IsCountablyIndexedAffine X ↔ IsCountablyIndexedAffine Y :=
-  sorry
-
 end AlgebraicGeometry

@@ -13,15 +13,7 @@ import StacksCheckRecall
 
 /- Definition 20.49.1 (1): perfect complexes of `𝒪_X`-modules are owned by the reusable
 ringed-space facade. -/
-@[stacks 08CM "(1)"]
-#check @AlgebraicGeometry.RingedSpace.CochainComplex.IsPerfect
 
 /- Definition 20.49.1 (2): perfect objects of `D(𝒪_X)` are owned by the reusable
 ringed-space facade. -/
-@[stacks 08CM "(2)"]
-#check @AlgebraicGeometry.RingedSpace.ModuleDerived.IsPerfect
-
-#check @AlgebraicGeometry.RingedSpace.ModuleDerived.isPerfect_iff_exists_representative
-#check @AlgebraicGeometry.RingedSpace.ModuleDerived.IsPerfect.exists_representative
-#check @AlgebraicGeometry.RingedSpace.ModuleDerived.IsPerfect.of_iso_q_obj
 

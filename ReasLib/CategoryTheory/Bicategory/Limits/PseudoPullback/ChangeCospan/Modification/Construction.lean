@@ -41,20 +41,6 @@ variable {B : Type u} [Bicategory.{w, v} B]
 variable {x y z x' y' z' : B}
 variable {f : x ⟶ z} {g : y ⟶ z} {f' : x' ⟶ z'} {g' : y' ⟶ z'}
 
-/-- Act on the cone transformation of a readable pseudopullback cone by a modification
-between parallel cospan transformations.
-
-The neutral postcomposition modification is conjugated by the two explicit
-readable/generic presentation isomorphisms. -/
-def changeCospan.modification
-    {ψ φ : CospanTransform f g f' g'} (Γ : ψ ⟶ φ)
-    (S : PseudoPullbackCone f g) :
-    (S.changeCospan ψ).toPseudoCone.π ⟶
-      (S.changeCospan φ).toPseudoCone.π :=
-  (changeCospan.presentation.modification.iso S ψ).hom ≫
-    PseudoCone.postcomposeModification Γ S.toPseudoCone ≫
-    (changeCospan.presentation.modification.iso S φ).inv
-
 /- Data and axiom audit (mathlib 4.32):
 
 `changeCospan.modification` is the explicit three-stage conjugation above. Its middle

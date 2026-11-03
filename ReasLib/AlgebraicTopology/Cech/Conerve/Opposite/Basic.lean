@@ -39,43 +39,6 @@ namespace opposite
 
 namespace component
 
-/-- The universal-property relation used to map a Čech-conerve term to the unopposed opposite
-Čech-nerve term. -/
-@[stacks 019Z "opposite Čech-conerve comparison hom condition"]
-theorem homCondition (n : SimplexCategory) (j : Fin (n.len + 1)) :
-    f ≫ Quiver.Hom.unop
-        (Arrow.cechNerve.π (Arrow.mk f.op) (op n) j) =
-      Quiver.Hom.unop
-        (Arrow.cechNerve.base (Arrow.mk f.op) (op n)) := sorry
-
-/-- The degreewise map from the Čech conerve of `f` to the unopposed Čech nerve of `f.op`. -/
-@[stacks 019Z "opposite Čech-conerve comparison component"]
-noncomputable def hom (n : SimplexCategory) :
-    ((Arrow.mk f).cechConerve.obj n) ⟶ (Functor.unop ((Arrow.mk f.op).cechNerve)).obj n :=
-  Arrow.cechConerve.desc (Arrow.mk f) n
-    (Quiver.Hom.unop
-      (Arrow.cechNerve.base (Arrow.mk f.op) (op n)))
-    (fun j ↦ Quiver.Hom.unop
-      (Arrow.cechNerve.π (Arrow.mk f.op) (op n) j))
-    (homCondition f n)
-
-/-- The universal-property relation used to map the unopposed opposite Čech nerve back to the
-Čech conerve. -/
-@[stacks 019Z "inverse opposite Čech-conerve comparison condition"]
-theorem invCondition (n : SimplexCategory) (j : Fin (n.len + 1)) :
-    (Arrow.cechConerve.ι (Arrow.mk f) n j).op ≫ f.op =
-      (Arrow.cechConerve.head (Arrow.mk f) n).op := sorry
-
-/-- The degreewise map from the unopposed Čech nerve of `f.op` back to the Čech conerve of `f`. -/
-@[stacks 019Z "inverse opposite Čech-conerve comparison component"]
-noncomputable def inv (n : SimplexCategory) :
-    (Functor.unop ((Arrow.mk f.op).cechNerve)).obj n ⟶ ((Arrow.mk f).cechConerve.obj n) :=
-  Quiver.Hom.unop <|
-    Arrow.cechNerve.lift (Arrow.mk f.op) (op n)
-      (Arrow.cechConerve.head (Arrow.mk f) n).op
-      (fun j ↦ (Arrow.cechConerve.ι (Arrow.mk f) n j).op)
-      (invCondition f n)
-
 end component
 
 end opposite

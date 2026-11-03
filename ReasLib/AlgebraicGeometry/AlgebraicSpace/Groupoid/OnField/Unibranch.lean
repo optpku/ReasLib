@@ -25,11 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidAlgebraicSpace
 
-/-- The arrow algebraic space of a groupoid whose object space is the spectrum of a field
-is geometrically unibranch. -/
-theorem isGeometricallyUnibranch {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) {k : Type u} [Field k]
-    (σ : Spec (.of k) ⟶ S) [IsOnField G σ] :
-    AlgebraicSpace.IsGeometricallyUnibranch G.R.left := sorry
-
 end AlgebraicGeometry.GroupoidAlgebraicSpace

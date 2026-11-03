@@ -22,6 +22,4 @@ than incorrectly strengthening it to equality of the three covering classes.
 /- Lemma 7.8.8 (00VY): if `K₁` and `K₂` are sub-precoverages of `K`, and every
 `K`-cover has combinatorially equivalent replacements in both, then the two
 sub-precoverages define the same sheaf theory. -/
-@[stacks 00VY] #check @CategoryTheory.Precoverage.toGrothendieck_eq_of_common_ambient_covers
 
-@[stacks 00VY] #check @CategoryTheory.Precoverage.isSheaf_iff_of_common_ambient_covers

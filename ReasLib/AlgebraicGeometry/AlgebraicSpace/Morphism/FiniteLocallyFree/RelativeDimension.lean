@@ -23,10 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.FiniteLocallyFree
 
-/-- A finite locally free morphism of algebraic spaces has relative dimension
-`0`. -/
-instance instRelativeDimension_zero {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [FiniteLocallyFree f] : RelativeDimension f 0 :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.FiniteLocallyFree

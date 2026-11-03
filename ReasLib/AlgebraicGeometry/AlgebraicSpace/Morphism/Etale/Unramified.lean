@@ -26,16 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An étale morphism of algebraic spaces is unramified. -/
-instance unramified_of_etale {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [Etale f] : Unramified f :=
-  sorry
-
-/-- A locally finitely presented, flat, unramified morphism of algebraic spaces
-is étale. -/
-instance etale_of_locallyOfFinitePresentation_of_flat_of_unramified
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFinitePresentation f] [Flat f] [Unramified f] : Etale f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

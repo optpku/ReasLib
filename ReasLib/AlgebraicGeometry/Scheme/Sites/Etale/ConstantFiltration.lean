@@ -88,32 +88,6 @@ theorem hasConstantZModSuccessiveQuotient_iff (G H : Subobject F) :
       ∃ hle : G ≤ H,
         Nonempty (cokernel (Subobject.ofLE G H hle) ≅ constantZModSheaf T) := Iff.rfl
 
-/-- On a connected scheme, a finite-type locally constant étale sheaf of
-`F_ℓ`-vector spaces pulls back along some finite étale morphism of degree prime to `ℓ`
-to a sheaf admitting a finite filtration whose successive quotients are
-`constantZModSheaf T`. -/
-@[stacks 0A3R]
-theorem exists_finiteEtale_pullback_constantZModFiltration
-    {S : Scheme.{u}} [ConnectedSpace S] [Fact (Nat.Prime ℓ)]
-    [∀ T : Scheme.{u},
-      HasWeakSheafify T.smallEtaleTopology (ModuleCat (ZMod ℓ))]
-    [∀ U : S.Etale,
-      HasWeakSheafify (S.smallEtaleTopology.over U) (ModuleCat (ZMod ℓ))]
-    [∀ {T : Scheme.{u}} (f : T ⟶ S) (P : S.Etaleᵒᵖ ⥤ ModuleCat (ZMod ℓ)),
-      (smallEtalePullback f).op.HasLeftKanExtension P]
-    (F : Sheaf S.smallEtaleTopology (ModuleCat (ZMod ℓ)))
-    [Sheaf.IsFiniteTypeLocallyConstantModule F] :
-    ∃ (T : Scheme.{u}) (f : T ⟶ S),
-      IsFinite f ∧ Etale f ∧ FiniteEtale.IsConstantDegreePrimeTo f ℓ ∧
-        ∃ s : RelSeries
-            ({p : Subobject (smallEtaleModuleSheafPullback f F) ×
-                Subobject (smallEtaleModuleSheafPullback f F) |
-              hasConstantZModSuccessiveQuotient p.1 p.2} : SetRel _ _),
-          IsZero (Subobject.underlying.obj s.head) ∧
-            Nonempty
-              (Subobject.underlying.obj s.last ≅
-                smallEtaleModuleSheafPullback f F) := sorry
-
 end ZMod
 
 section CommModule
@@ -168,39 +142,6 @@ theorem hasConstantFiniteModuleSuccessiveQuotient_iff (G H : Subobject F) :
             (cokernel (Subobject.ofLE G H hle) ≅
               (constantSheaf T.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M) :=
   Iff.rfl
-
-/-- On an irreducible geometrically unibranch scheme, a finite-type locally constant
-étale sheaf of modules over a Noetherian ring, annihilated by a positive prime power,
-pulls back along some finite étale morphism of degree prime to that prime to a sheaf
-with a finite filtration whose successive quotients are constant sheaves of finitely
-generated modules. -/
-@[stacks 0GJ0]
-theorem exists_finiteEtale_pullback_constant_filtration
-    {S : Scheme.{u}} [IrreducibleSpace S] (huni : S.isGeometricallyUnibranch)
-    (ell n : ℕ) [Fact (Nat.Prime ell)] (hn : 1 ≤ n)
-    (Λ : Type (u + 1)) [CommRing Λ] [IsNoetherianRing Λ]
-    [∀ T : Scheme.{u},
-      HasWeakSheafify T.smallEtaleTopology (ModuleCat.{u + 1} Λ)]
-    [∀ (T : Scheme.{u}) (U : T.Etale),
-      HasWeakSheafify (T.smallEtaleTopology.over U) (ModuleCat.{u + 1} Λ)]
-    [∀ {T : Scheme.{u}} (f : T ⟶ S)
-      (P : S.Etaleᵒᵖ ⥤ ModuleCat.{u + 1} Λ),
-      (smallEtalePullback f).op.HasLeftKanExtension P]
-    [∀ T : Scheme.{u},
-      HasCokernels (Sheaf T.smallEtaleTopology (ModuleCat.{u + 1} Λ))]
-    [∀ T : Scheme.{u},
-      HasZeroObject (Sheaf T.smallEtaleTopology (ModuleCat.{u + 1} Λ))]
-    (F : Sheaf S.smallEtaleTopology (ModuleCat.{u + 1} Λ))
-    [Sheaf.IsFiniteTypeLocallyConstantModule F]
-    (h_ann : (ell ^ n : ℕ) • 𝟙 F = 0) :
-    ∃ (T : Scheme.{u}) (f : T ⟶ S),
-      finiteEtaleMorphism f ∧ FiniteEtale.IsConstantDegreePrimeTo f ell ∧
-        ∃ s : RelSeries
-            ({p : Subobject (smallEtaleCommModuleSheafPullback f F) ×
-                Subobject (smallEtaleCommModuleSheafPullback f F) |
-              hasConstantFiniteModuleSuccessiveQuotient p.1 p.2} : SetRel _ _),
-          IsZero (Subobject.underlying.obj s.head) ∧ IsIso s.last.arrow :=
-  sorry
 
 end CommModule
 

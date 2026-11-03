@@ -30,31 +30,6 @@ self-Ext and first cohomology with endomorphism coefficients. Infinitesimal auto
 are linearly equivalent to degree-zero cohomology and form a finite-dimensional space.
 The tangent space is finite-dimensional when the group is finitely generated. The tangent
 comparison sends every extension-induced deformation to its canonical extension class. -/
-@[stacks 0DVT] #check (GroupRepCat.exists_tangentSpace_ext_equiv Γ Λ k ρ0 :
-  ∃ e : GroupRepCat.tangentSpace Γ Λ k ρ0 ≃ₗ[k] Abelian.Ext.{u + 1}
-      (Rep.of (GroupRepCat.residueRepresentation Γ Λ k ρ0)) (Rep.of (GroupRepCat.residueRepresentation Γ Λ k ρ0)) 1,
-    ∀ (E : Rep.{u} k Γ) (f : Rep.of (GroupRepCat.residueRepresentation Γ Λ k ρ0) ⟶ E)
-      (g : E ⟶ Rep.of (GroupRepCat.residueRepresentation Γ Λ k ρ0)) (w : f ≫ g = 0)
-      (h : (ShortComplex.mk f g w).ShortExact),
-      e (GroupRepCat.ofExtension Γ Λ k ρ0 E f g w h) = h.extClass)
-
-#check (GroupRepCat.infAutOfInvariants_bijective Γ Λ k ρ0 :
-  Function.Bijective (GroupRepCat.infAutOfInvariants Γ Λ k ρ0))
-
-#check (groupCohomology.nonempty_extIsoH1
-    (Rep.of (GroupRepCat.residueRepresentation Γ Λ k ρ0)) (Rep.of (GroupRepCat.residueRepresentation Γ Λ k ρ0)) :
-  Nonempty ((Abelian.Ext.{u + 1} (Rep.of (GroupRepCat.residueRepresentation Γ Λ k ρ0))
-    (Rep.of (GroupRepCat.residueRepresentation Γ Λ k ρ0)) 1) ≃ₗ[k]
-    groupCohomology.H1 (Rep.of (GroupRepCat.endRepresentation Γ Λ k ρ0))))
-
-#check (GroupRepCat.h0EquivInfinitesimal Γ Λ k ρ0 :
-  groupCohomology.H0 (Rep.of (GroupRepCat.endRepresentation Γ Λ k ρ0)) ≃ₗ[k]
-    GroupRepCat.infinitesimalSpace Γ Λ k ρ0)
-
-#check (GroupRepCat.instFiniteDimensionalInfinitesimalSpace Γ Λ k ρ0 :
-  FiniteDimensional k (GroupRepCat.infinitesimalSpace Γ Λ k ρ0))
 
 variable [Group.FG Γ]
 
-#check (GroupRepCat.instFiniteDimensionalTangentSpace Γ Λ k ρ0 :
-  FiniteDimensional k (GroupRepCat.tangentSpace Γ Λ k ρ0))

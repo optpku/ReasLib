@@ -12,10 +12,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.schematicLocus_spec :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    (schematicLocusSpace X).functorOfPoints = (schematicLocusSubfunctor X).toFunctor ∧
-      schematicLocusι X = (schematicLocusSubfunctor X).ι ∧
-      IsOpenImmersion (schematicLocusι X) ∧ IsScheme (schematicLocus X).X ∧
-      ∀ x : Points X, x ∈ Set.range (Points.map (schematicLocus X).ι) ↔
-        x ∈ schematicLocusPoints X)

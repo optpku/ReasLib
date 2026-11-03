@@ -29,9 +29,4 @@ namespace CategoryTheory.CohomologicalSpectralSequence.PageOneRow
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-/-- A fixed first-page row is an additive functor of spectral sequences. -/
-@[stacks 0130 "additivity of a fixed first-page row"]
-noncomputable instance functor_additive (q : ℤ) :
-    (functor (C := C) q).Additive := sorry
-
 end CategoryTheory.CohomologicalSpectralSequence.PageOneRow

@@ -30,11 +30,6 @@ the triple-space dimension gives the expected dimension `3 * n - 7`. -/
 
 /- Exercise 111.65.3 (Cubic hypersurfaces) (4): for `1 ≤ n`, the locus of dependent
 complex triples has topological Krull dimension `2 * n + 4`. -/
-@[stacks 0GYB] #check
-  (AlgebraicGeometry.ProjectiveSpace.Cubic.topologicalKrullDim_dependentLocus :
-    ∀ {n : ℕ}, 1 ≤ n →
-      topologicalKrullDim (AlgebraicGeometry.ProjectiveSpace.Cubic.dependentLocus ℂ n) =
-        2 * n + 4)
 
 /- Exercise 111.65.3 (Cubic hypersurfaces) (5): the expected dimension exceeds the
 dependent-locus dimension exactly when `12 ≤ n`, so one expects a projective

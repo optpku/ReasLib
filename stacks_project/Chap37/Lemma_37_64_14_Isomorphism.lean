@@ -14,8 +14,3 @@ open CategoryTheory
 
 universe u
 
-#check
-  (AlgebraicGeometry.WeaklyEtale.instIsIsoOfUniversalHomeomorphism :
-    ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
-      [AlgebraicGeometry.WeaklyEtale f] [AlgebraicGeometry.UniversalHomeomorphism f],
-        IsIso f)

@@ -74,134 +74,13 @@ def of (A : ArtinianLocalAlgCat Λ k) (X : Scheme.{u})
     (isFlat : AlgebraicGeometry.Flat structureHom) : FlatSchemeCat Λ k :=
   Object.of Λ k A X structureHom isFlat
 
-/-- The structure morphism of an object in the flat-scheme category is flat. -/
-theorem spec (P : FlatSchemeCat Λ k) : AlgebraicGeometry.Flat P.structureHom := sorry
-
-/-- The contravariant spectrum map induced by a morphism of Artinian local algebras. -/
-def specMap {A B : ArtinianLocalAlgCat Λ k} (f : A ⟶ B) :
-    Spec (CommRingCat.of B.carrier) ⟶ Spec (CommRingCat.of A.carrier) :=
-  Spec.map (CommRingCat.ofHom (ArtinianLocalAlgCat.Hom.toRingHom f))
-
-/-- The spectrum map of an identity algebra morphism is the identity. -/
-theorem specMap_id (A : ArtinianLocalAlgCat Λ k) :
-    specMap (𝟙 A) = 𝟙 (Spec (CommRingCat.of A.carrier)) := sorry
-
-/-- The spectrum map reverses composition of algebra morphisms. -/
-theorem specMap_comp {A B C : ArtinianLocalAlgCat Λ k} (f : A ⟶ B) (g : B ⟶ C) :
-    specMap (f ≫ g) = specMap g ≫ specMap f := sorry
-
-/-- A base-algebra map and a reversed scheme map forming a cartesian spectrum square. -/
-structure Arrow (src tgt : FlatSchemeCat Λ k) where
-  /-- The morphism of base algebras. -/
-  baseHom : src.base ⟶ tgt.base
-  /-- The reversed morphism of schemes. -/
-  schemeHom : tgt.scheme ⟶ src.scheme
-  /-- The spectrum square is cartesian. -/
-  isPullback : IsPullback schemeHom tgt.structureHom src.structureHom (specMap baseHom)
-
-/-- Construct explicit arrow data from a cartesian spectrum square. -/
-def Arrow.of {src tgt : FlatSchemeCat Λ k} (baseHom : src.base ⟶ tgt.base)
-    (schemeHom : tgt.scheme ⟶ src.scheme)
-    (isPullback : IsPullback schemeHom tgt.structureHom src.structureHom (specMap baseHom)) :
-    Arrow src tgt :=
-  ⟨baseHom, schemeHom, isPullback⟩
-
-/-- The categorical interface of cartesian morphisms between flat schemes. -/
-def Hom (src tgt : FlatSchemeCat Λ k) := Arrow src tgt
-
 namespace Hom
 
-/-- The base-algebra map underlying a cartesian flat-scheme morphism. -/
-def baseHom {src tgt : FlatSchemeCat Λ k} (f : Hom src tgt) : src.base ⟶ tgt.base :=
-  Arrow.baseHom f
-
-/-- The reversed scheme map underlying a cartesian flat-scheme morphism. -/
-def schemeHom {src tgt : FlatSchemeCat Λ k} (f : Hom src tgt) : tgt.scheme ⟶ src.scheme :=
-  Arrow.schemeHom f
-
-/-- The cartesian spectrum square of a flat-scheme morphism. -/
-abbrev isPullback {src tgt : FlatSchemeCat Λ k} (f : Hom src tgt) :
-    IsPullback f.schemeHom tgt.structureHom src.structureHom (specMap f.baseHom) :=
-  Arrow.isPullback f
-
-/-- Construct a cartesian flat-scheme morphism from its base and scheme maps. -/
-def of {src tgt : FlatSchemeCat Λ k} (baseHom : src.base ⟶ tgt.base)
-    (schemeHom : tgt.scheme ⟶ src.scheme)
-    (isPullback : IsPullback schemeHom tgt.structureHom src.structureHom (specMap baseHom)) :
-    Hom src tgt :=
-  Arrow.of baseHom schemeHom isPullback
-
-/-- Identity base and scheme maps form a cartesian spectrum square. -/
-theorem id_isPullback (P : FlatSchemeCat Λ k) :
-    IsPullback (𝟙 P.scheme) P.structureHom P.structureHom (specMap (𝟙 P.base)) := sorry
-
-/-- The composite of two cartesian spectrum squares is cartesian. -/
-theorem comp_isPullback {src mid tgt : FlatSchemeCat Λ k} (f : Hom src mid) (g : Hom mid tgt) :
-    IsPullback (g.schemeHom ≫ f.schemeHom) tgt.structureHom src.structureHom
-      (specMap (f.baseHom ≫ g.baseHom)) := sorry
-
-/-- The identity cartesian morphism of a flat scheme. -/
-def id (P : FlatSchemeCat Λ k) : Hom P P :=
-  of (𝟙 P.base) (𝟙 P.scheme) (id_isPullback P)
-
-/-- Compose base maps in order and scheme maps in reverse order. -/
-def comp {src mid tgt : FlatSchemeCat Λ k} (f : Hom src mid) (g : Hom mid tgt) : Hom src tgt :=
-  of (f.baseHom ≫ g.baseHom) (g.schemeHom ≫ f.schemeHom) (comp_isPullback f g)
-
-/-- A cartesian flat-scheme morphism has a commuting and cartesian spectrum square. -/
-theorem spec {src tgt : FlatSchemeCat Λ k} (f : Hom src tgt) :
-    f.schemeHom ≫ src.structureHom = tgt.structureHom ≫ specMap f.baseHom ∧
-      IsPullback f.schemeHom tgt.structureHom src.structureHom (specMap f.baseHom) := sorry
-
-/-- The identity flat-scheme morphism has identity base map. -/
-theorem id_baseHom (P : FlatSchemeCat Λ k) : (id P).baseHom = 𝟙 P.base := sorry
-
-/-- The base map of a composite is the composite of the base maps. -/
-theorem comp_baseHom {src mid tgt : FlatSchemeCat Λ k} (f : Hom src mid)
-    (g : Hom mid tgt) : (comp f g).baseHom = f.baseHom ≫ g.baseHom := sorry
-
-/-- The identity cartesian morphism is a left identity for composition. -/
-theorem id_comp {src tgt : FlatSchemeCat Λ k} (f : Hom src tgt) : comp (id src) f = f := sorry
-
-/-- The identity cartesian morphism is a right identity for composition. -/
-theorem comp_id {src tgt : FlatSchemeCat Λ k} (f : Hom src tgt) : comp f (id tgt) = f := sorry
-
-/-- Composition of cartesian flat-scheme morphisms is associative. -/
-theorem assoc {first second third fourth : FlatSchemeCat Λ k}
-    (f : Hom first second) (g : Hom second third) (h : Hom third fourth) :
-    comp (comp f g) h = comp f (comp g h) := sorry
-
 end Hom
-
-/-- Flat schemes over Artinian local algebras form a category with cartesian morphisms. -/
-instance category : Category.{u} (FlatSchemeCat Λ k) where
-  Hom := Hom
-  id := Hom.id
-  comp := Hom.comp
-  id_comp := Hom.id_comp
-  comp_id := Hom.comp_id
-  assoc := Hom.assoc
 
 section Forget
 
 variable (Λ k)
-
-/-- The projection of a flat scheme to its Artinian local base algebra. -/
-def forget : FlatSchemeCat Λ k ⥤ ArtinianLocalAlgCat Λ k where
-  obj := base
-  map := Hom.baseHom
-  map_id := Hom.id_baseHom
-  map_comp := Hom.comp_baseHom
-
-/-- The projection functor selects the stored base algebra. -/
-theorem forget_obj (P : FlatSchemeCat Λ k) : (forget Λ k).obj P = P.base := sorry
-
-/-- The projection functor selects the stored base morphism. -/
-theorem forget_map {src tgt : FlatSchemeCat Λ k} (f : src ⟶ tgt) :
-    (forget Λ k).map f = f.baseHom := sorry
-
-/-- The flat-scheme projection is cofibered in groupoids. -/
-instance instIsFiberedInGroupoids_forget : IsFibered.InGroupoids (forget Λ k).op := sorry
 
 end Forget
 

@@ -30,14 +30,4 @@ variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasImages C] [HasPu
   [HasBinaryBiproducts C]
 variable {A B D : FilteredObject C}
 
-/-- A biproduct lift is monic on underlying objects when its first component is monic. -/
-instance mono_biprodLift_hom_of_mono_left (f : A ⟶ B) (g : A ⟶ D) [Mono f.hom] :
-    Mono (biprod.lift f g).hom := sorry
-
-/-- If `f : A ⟶ B` is a strict monomorphism and `g : A ⟶ D` is arbitrary, then the induced
-morphism `A ⟶ B ⊞ D` is strict. -/
-@[stacks 05SK]
-theorem strict_biprodLift (f : A ⟶ B) (g : A ⟶ D) [Mono f.hom] (hf : Strict f) :
-    Strict (biprod.lift f g) := sorry
-
 end CategoryTheory.FilteredObject.Hom

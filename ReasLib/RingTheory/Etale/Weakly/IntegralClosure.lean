@@ -31,10 +31,4 @@ namespace Algebra.WeaklyEtale
 variable {A B K : Type u} [CommRing A] [CommRing B] [Field K]
 variable [Algebra A B] [Algebra A K] [IsFractionRing A K] [IsIntegrallyClosed A]
 
-/-- Lemma 15.105.22, Stacks `092W`: if `A` is a normal domain with fraction field `K` and
-`A -> B` is weakly etale, then `B` is integrally closed in `B tensor[A] K`. -/
-@[stacks 092W "weakly etale base change inside a fraction-field tensor product"]
-theorem isIntegrallyClosedIn_tensorProduct_fractionField
-    (h : Algebra.WeaklyEtale A B) : IsIntegrallyClosedIn B (B ⊗[A] K) := sorry
-
 end Algebra.WeaklyEtale

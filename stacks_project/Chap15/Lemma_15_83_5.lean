@@ -27,8 +27,3 @@ by `ReasLib.RingTheory.RingHom.Perfect.Regular`.
 
 /- Lemma 15.83.5, tag `067K`: finite type maps out of finite-dimensional regular rings are
 perfect. -/
-@[stacks 067K "finite type over a finite-dimensional regular ring"]
-#check fun (A : Type u) (B : Type v) [CommRing A] [CommRing B] [Algebra A B]
-    [IsRegularRing A] [Algebra.FiniteType A B] (h_finite : ∃ d : ℕ, Ring.KrullDimLE d A) =>
-  (Algebra.isPerfectRingMap_of_finiteType_of_isRegularRing_of_finiteDimension
-    A B h_finite : (algebraMap A B).IsPerfectRingMap)

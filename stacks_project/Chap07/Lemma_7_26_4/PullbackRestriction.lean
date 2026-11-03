@@ -18,7 +18,4 @@ fixed-target families, together with its canonical comparison isomorphism.
 
 @[expose] public section
 
-#check @CategoryTheory.DescentDatum.Pullback.functorOfHom
-#check @CategoryTheory.DescentDatum.Pullback.canonicalIsoOfHom
-#check @CategoryTheory.DescentDatum.Pullback.isoOfHom
 #check @CategoryTheory.GrothendieckTopology.Cover.Arrow.mapOver

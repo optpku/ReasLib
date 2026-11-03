@@ -32,14 +32,6 @@ namespace StackOver.Groupoids.Hom
 
 variable {C : Type u} [Category.{v} C]
 variable {J : GrothendieckTopology C}
-variable {X Y : StackOver.Groupoids J}
-
-/-- Lemma 8.4.8 (tag 046N): a fully faithful morphism of stacks in groupoids is an
-equivalence over the base exactly when it is locally essentially surjective. -/
-@[stacks 046N "groupoid specialization"]
-theorem IsEquivalence.iff_locallyEssentiallySurjective
-    (F : X ⟶ Y) (h_fullyFaithful : Nonempty (toBasedFunctor F).FullyFaithful) :
-    IsEquivalence F ↔ LocallyEssentiallySurjective F := sorry
 
 end StackOver.Groupoids.Hom
 

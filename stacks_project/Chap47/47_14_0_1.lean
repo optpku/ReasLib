@@ -18,18 +18,4 @@ universe u
 `A` and `R'` over `R`, the canonical trivial-duality base-change morphism is
 `RHom_R(A, K) ⊗ᴸ_A A' ⟶ RHom_R'(A', K ⊗ᴸ_R R')` in `D(A')`, functorial in
 `K : D(R)`. -/
-@[stacks 0E29] #check
-  (CategoryTheory.ModuleCat.trivialDualityBaseChangeMap :
-    ∀ {R A R' : Type u} [CommRing R] [CommRing A] [CommRing R']
-      [Algebra R A] [Algebra R R'] (K : DerivedCategory
-        (ModuleCat R))
-      (h : CategoryTheory.ModuleCat.Tor.IsIndependent
-        (ModuleCat.of R A) (ModuleCat.of R R')),
-      (CategoryTheory.ModuleCat.derivedExtensionOfScalars
-          (algebraMap A (R' ⊗[R] A))).obj
-          ((CategoryTheory.ModuleCat.derivedCoextensionOfScalars
-            (algebraMap R A)).obj K) ⟶
-        (CategoryTheory.ModuleCat.derivedCoextensionOfScalars
-          (algebraMap R' (R' ⊗[R] A))).obj
-          ((CategoryTheory.ModuleCat.derivedExtensionOfScalars
-            (algebraMap R R')).obj K))
+

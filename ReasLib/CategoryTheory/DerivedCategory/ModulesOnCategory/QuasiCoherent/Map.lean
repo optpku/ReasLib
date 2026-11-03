@@ -43,24 +43,4 @@ variable
   {comparison' : ∀ {U' V' : C'} (f' : U' ⟶ V'),
     RΓ' V' ⋙ restrict' f' ⟶ RΓ' U'}
 
-/-- An object in the source comparison locus maps into the target locus when target comparison
-isomorphisms follow from the corresponding source comparison isomorphisms. -/
-@[stacks 0GZC "objectwise preservation of comparison-defined quasi-coherence"]
-theorem map_mem (u : C' ⥤ C) (F : D ⥤ D')
-    (hF : ∀ {U' V' : C'} (f' : U' ⟶ V') {K : D},
-      IsIso ((comparison (u.map f')).app K) →
-        IsIso ((comparison' f').app (F.obj K)))
-    {K : D} (hK : property RΓ restrict comparison K) :
-    property RΓ' restrict' comparison' (F.obj K) := sorry
-
-/-- A functor whose target comparison maps are controlled by source comparison maps carries the
-source comparison-isomorphism locus into the target locus. -/
-@[stacks 0GZC]
-theorem le_inverseImage (u : C' ⥤ C) (F : D ⥤ D')
-    (hF : ∀ {U' V' : C'} (f' : U' ⟶ V') {K : D},
-      IsIso ((comparison (u.map f')).app K) →
-        IsIso ((comparison' f').app (F.obj K))) :
-    property RΓ restrict comparison ≤
-      (property RΓ' restrict' comparison').inverseImage F := sorry
-
 end CategoryTheory.ModulesOnCategory.QuasiCoherent

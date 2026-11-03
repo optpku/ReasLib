@@ -20,15 +20,3 @@ open CategoryTheory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.pushforward.isQuasicoherent :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S}
-    (f : X ⟶ Y) [AlgebraicGeometry.AlgebraicSpace.QuasiCompact f]
-    [AlgebraicGeometry.AlgebraicSpace.QuasiSeparated f]
-    (F : AlgebraicGeometry.AlgebraicSpace.Modules X) [F.IsQuasicoherent],
-    ((AlgebraicGeometry.AlgebraicSpace.Modules.pushforward f).obj F).IsQuasicoherent)
-
-#check (AlgebraicGeometry.AlgebraicSpace.QCoh.pushforward :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S}
-    (f : X ⟶ Y) [AlgebraicGeometry.AlgebraicSpace.QuasiCompact f]
-    [AlgebraicGeometry.AlgebraicSpace.QuasiSeparated f],
-    AlgebraicGeometry.AlgebraicSpace.QCoh X ⥤ AlgebraicGeometry.AlgebraicSpace.QCoh Y)

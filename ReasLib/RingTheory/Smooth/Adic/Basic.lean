@@ -38,19 +38,6 @@ abbrev formally_smooth_for_adic (f : R →+* S) (𝔫 : Ideal S) : Prop :=
   letI : TopologicalSpace S := Ideal.adicTopology 𝔫
   FormallySmoothTopologically.{u, v, max u v} f
 
-/-- The adic formal-smoothness predicate unfolds to topological formal smoothness with a discrete
-source and the target adic topology. -/
-theorem formally_smooth_for_adic_iff (f : R →+* S) (𝔫 : Ideal S) :
-    formally_smooth_for_adic f 𝔫 ↔
-      (letI : TopologicalSpace R := ⊥
-       letI : TopologicalSpace S := Ideal.adicTopology 𝔫
-       FormallySmoothTopologically.{u, v, max u v} f) := sorry
-
-/-- Adic formal smoothness persists when the target defining ideal is enlarged. -/
-@[stacks 07EE "monotonicity of adic formal smoothness"]
-theorem formally_smooth_for_adic_of_le (f : R →+* S) {𝔫 𝔫' : Ideal S} (h𝔫 : 𝔫 ≤ 𝔫')
-    (hf : formally_smooth_for_adic f 𝔫) : formally_smooth_for_adic f 𝔫' := sorry
-
 end
 
 end RingHom

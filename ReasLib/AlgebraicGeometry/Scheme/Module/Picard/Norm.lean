@@ -109,22 +109,4 @@ and preserves residue-field zero loci. -/
 def IsFiniteMorphismNorm (π : X ⟶ Y) (d : ℕ) (N : FiniteMorphismNorm π) : Prop :=
   1 ≤ d ∧ N.HasDegree d ∧ N.PreservesZeroLocus
 
-/-- A finite-morphism norm satisfies the defining norm conditions exactly when its degree is
-positive, it has the required power formula, and it preserves residue-field zero loci. -/
-theorem isFiniteMorphismNorm_iff (N : FiniteMorphismNorm π) :
-    IsFiniteMorphismNorm π d N ↔
-      1 ≤ d ∧ N.HasDegree d ∧ N.PreservesZeroLocus := sorry
-
-/-- A degree-`d` norm for a finite morphism `π : X ⟶ Y` induces a homomorphism
-`Pic(X) → Pic(Y)` taking the pullback of an invertible module to its `d`-fold tensor-power
-class. -/
-@[stacks 0BCY]
-theorem exists_picardNorm_of_exists_norm
-    [IsFinite π]
-    (hnorm : ∃ N : FiniteMorphismNorm π, IsFiniteMorphismNorm π d N) :
-    ∃ normπ : X.PicardGroup →+ Y.PicardGroup,
-      ∀ (𝒩 : Y.Modules) [MonoidalCategory.isInvertibleObject 𝒩],
-        normπ (Scheme.Hom.picardPullbackClass π 𝒩) =
-          d • Scheme.Modules.picardClass 𝒩 := sorry
-
 end AlgebraicGeometry.Scheme

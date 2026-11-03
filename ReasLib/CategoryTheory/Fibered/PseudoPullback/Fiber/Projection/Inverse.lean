@@ -42,24 +42,6 @@ noncomputable section
 namespace PseudoPullback
 namespace Fiber
 
-/-- The inverse fibre equivalence preserves the first projection. This is derived from the
-forward comparison and the equivalence counit. -/
-@[stacks 02XI "inverse first projection comparison for the fibre equivalence"]
-noncomputable def comparison.equivalence.inverseFstIso (U : C) :
-    (comparison.equivalence F G U).inverse ⋙
-        (PseudoPullback.fst F G).fiberFunctor U ≅
-      π₁ (F.fiberFunctor U) (G.fiberFunctor U) :=
-  Iso.inverseCompIso (comparison.fstIso F G U).symm
-
-/-- The inverse fibre equivalence preserves the second projection. This is derived from the
-forward comparison and the equivalence counit. -/
-@[stacks 02XI "inverse second projection comparison for the fibre equivalence"]
-noncomputable def comparison.equivalence.inverseSndIso (U : C) :
-    (comparison.equivalence F G U).inverse ⋙
-        (PseudoPullback.snd F G).fiberFunctor U ≅
-      π₂ (F.fiberFunctor U) (G.fiberFunctor U) :=
-  Iso.inverseCompIso (comparison.sndIso F G U).symm
-
 end Fiber
 end PseudoPullback
 end

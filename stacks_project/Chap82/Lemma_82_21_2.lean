@@ -33,11 +33,4 @@ universe u
 the additive operation
 `FirstChernChow.cap f δ L k : Hom.chowGroup f δ (k + 1) →+ Hom.chowGroup f δ k`.
 On cycle representatives, `FirstChernChow.cap_mk` recovers `c1(L) ∩ -`. -/
-@[stacks 0EQY]
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IntersectionTheory.FirstChernChow.cap :
-    ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-      [UniversallyCatenary B] [IsQuasiSeparated B] (f : X ⟶ B)
-      [QuasiSeparated f] [LocallyOfFiniteType f] (δ : Points B → ℤ)
-      [IsDimensionFunction δ] (L : X.Modules) [isInvertibleObject L]
-      (k : ℤ), Hom.chowGroup f δ (k + 1) →+ Hom.chowGroup f δ k)
+

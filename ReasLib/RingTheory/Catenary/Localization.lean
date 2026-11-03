@@ -27,14 +27,4 @@ section
 
 variable {R : Type u} [CommRing R]
 
-/-- A localization of a catenary commutative ring is catenary. -/
-@[stacks 00NJ]
-instance localization_isCatenaryRing (M : Submonoid R) [IsCatenaryRing R] :
-    IsCatenaryRing (Localization M) := sorry
-
-/-- A localization of a universally catenary commutative ring is universally catenary. -/
-@[stacks 00NJ]
-instance localization_universallyCatenaryRing (M : Submonoid R)
-    [UniversallyCatenaryRing.{u, v} R] : UniversallyCatenaryRing.{u, v} (Localization M) := sorry
-
 end

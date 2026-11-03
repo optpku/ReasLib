@@ -34,20 +34,9 @@ is closed, and `∂Z` is the reduced induced closed subspace of `X` on that set
 (Definition 66.12.5). Then `|Z|` is closed in `|X| \ |∂Z| = |X \ ∂Z|`, so `f`
 factors as a closed immersion followed by an open immersion. The reverse order
 fails in general (Example 29.3.4). -/
-@[stacks 04CE] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsImmersion.exists_closedImmersion_openImmersion_factorization :
-    ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (f : Z ⟶ X) [IsImmersion f],
-      ∃ (U : AlgebraicSpace S) (c : Z ⟶ U) (o : U ⟶ X),
-        IsClosedImmersion c ∧ IsOpenImmersion o ∧ c ≫ o = f)
 
 /- A morphism of algebraic spaces is an immersion if and only if it factors as
 a closed immersion followed by an open immersion. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsImmersion.iff_exists :
-    ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (f : Z ⟶ X),
-      IsImmersion f ↔
-        ∃ (U : AlgebraicSpace S) (c : Z ⟶ U) (o : U ⟶ X),
-          IsClosedImmersion c ∧ IsOpenImmersion o ∧ c ≫ o = f)
 
 end IsImmersion
 

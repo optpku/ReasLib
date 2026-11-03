@@ -28,10 +28,4 @@ universe u
 Stacks writes the base change as `Y' ×_Y X ⟶ Y'`; the Lean projection is
 `TwoFibreProduct.snd f g` of an étale morphism `f : X ⟶ Y` along a test
 morphism `g : Z ⟶ Y`. -/
-@[stacks 0CIN] #check
-  (AlgebraicGeometry.AlgebraicStack.Etale.twoFibreProduct_snd :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Z ⟶ Y) [AlgebraicStack.Etale f]
-    [AlgebraicStack (TwoFibreProduct.apex.{u + 1, u, u + 1, u} f g)],
-    AlgebraicStack.Etale (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g))
+

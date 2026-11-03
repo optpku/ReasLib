@@ -24,12 +24,4 @@ universe u
 
 namespace IsLocalRing
 
-/-- A local commutative semiring is already the localization at the complement
-of its maximal ideal.  The target determines the localization structure
-canonically, so this is also the shared typeclass owner for downstream maps. -/
-@[stacks 08HU "local ring as localization at the maximal ideal complement", instance]
-theorem isLocalization_primeCompl_maximalIdeal
-    {A : Type u} [CommSemiring A] [IsLocalRing A] :
-    IsLocalization (maximalIdeal A).primeCompl A := sorry
-
 end IsLocalRing

@@ -48,18 +48,6 @@ infinite. -/
 noncomputable def trdegNat [FaithfulSMul R S] : ℕ :=
   Cardinal.toNat (trdeg (R := R) (S := S))
 
-/-- Passing from a faithful extension of domains to its fraction fields preserves the
-cardinal-valued transcendence degree. -/
-@[stacks 02IJ "fraction-ring transcendence degree transport"]
-theorem trdeg_eq [FaithfulSMul R S] :
-    trdeg (R := R) (S := S) = Algebra.trdeg R S := sorry
-
-/-- Passing from a faithful extension of domains to its fraction fields preserves the
-natural-number transcendence degree. -/
-@[stacks 02IJ "natural fraction-ring transcendence degree transport"]
-theorem trdegNat_eq [FaithfulSMul R S] :
-    trdegNat (R := R) (S := S) = Cardinal.toNat (Algebra.trdeg R S) := sorry
-
 /-- The cardinal-valued fraction-ring transcendence degree constructed from an injective algebra
 map of domains. -/
 @[stacks 02IJ "injective fraction-ring transcendence degree"]
@@ -75,18 +63,6 @@ domains. This is the `Cardinal.toNat` view, not the primary invariant. -/
 noncomputable def trdegNatOf (hinj : Function.Injective (algebraMap R S)) : ℕ :=
   Cardinal.toNat (trdegOf (R := R) (S := S) hinj)
 
-/-- The fraction-field transcendence degree formed from an explicit injectivity witness agrees
-with the transcendence degree of the original algebra map. -/
-@[stacks 02IJ "injective fraction-ring transcendence degree transport"]
-theorem trdegOf_eq (hinj : Function.Injective (algebraMap R S)) :
-    trdegOf (R := R) (S := S) hinj = Algebra.trdeg R S := sorry
-
-/-- The natural-number fraction-field transcendence degree formed from an explicit injectivity
-witness agrees with the natural-number transcendence degree of the original algebra map. -/
-@[stacks 02IJ "natural injective fraction-ring transcendence degree transport"]
-theorem trdegNatOf_eq (hinj : Function.Injective (algebraMap R S)) :
-    trdegNatOf (R := R) (S := S) hinj = Cardinal.toNat (Algebra.trdeg R S) := sorry
-
 section Tower
 
 variable {R : Type u} {T : Type v} {U : Type w}
@@ -94,19 +70,6 @@ variable [CommRing R] [IsDomain R]
 variable [CommRing T] [CommRing U] [IsDomain T] [IsDomain U]
 variable [Algebra R T] [Algebra T U] [Algebra R U] [IsScalarTower R T U]
 variable [Algebra.FiniteType R T] [Algebra.FiniteType T U]
-
-/-- The natural-number fraction-field transcendence degrees of an injective finite-type tower of
-domains add. The individual fraction-field algebra structures remain encapsulated by
-`trdegNatOf`, so this theorem does not create a global instance diamond. -/
-@[stacks 02IJ "fraction-ring transcendence degree tower"]
-theorem trdegNatOf_tower
-    (hinjRT : Function.Injective (algebraMap R T))
-    (hinjTU : Function.Injective (algebraMap T U)) :
-    trdegNatOf (R := R) (S := U)
-        (IsScalarTower.algebraMap_injective_of_injective
-          (R := R) (S := T) (A := U) hinjRT hinjTU) =
-        trdegNatOf (R := R) (S := T) hinjRT +
-        trdegNatOf (R := T) (S := U) hinjTU := sorry
 
 end Tower
 

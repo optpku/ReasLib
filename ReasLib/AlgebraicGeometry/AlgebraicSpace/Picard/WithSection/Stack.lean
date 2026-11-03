@@ -30,16 +30,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Picard.WithSection
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- The Picard projection rigidified along a section is a stack in groupoids
-for the fppf topology on schemes over `S`. -/
-instance isStackInGroupoids (f : X ⟶ B) (σ : B ⟶ X) (hσ : σ ≫ f = 𝟙 B) :
-    IsStack.InGroupoids (Scheme.fppfTopology.over S) (p f σ hσ) := sorry
-
-/-- Every fiber of the Picard projection rigidified along a section is
-essentially `u`-small. -/
-instance fibers_essentiallySmall (f : X ⟶ B) (σ : B ⟶ X) (hσ : σ ≫ f = 𝟙 B)
-    (U : Over S) :
-    ObjectProperty.EssentiallySmall.{u}
-      (⊤ : ObjectProperty ((p f σ hσ).Fiber U)) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Picard.WithSection

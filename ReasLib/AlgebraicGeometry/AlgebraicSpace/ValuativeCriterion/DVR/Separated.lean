@@ -30,14 +30,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace Separated
 
-/-- A locally of finite type quasi-separated morphism of algebraic spaces over a
-scheme with locally Noetherian target is separated if every DVR valuative square
-has at most one lift. -/
-instance of_dvrUniqueness {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [IsLocallyNoetherian Y] [LocallyOfFiniteType f] [QuasiSeparated f]
-    [ValuativeCriterion.DVR.Uniqueness f] : Separated f :=
-  sorry
-
 end Separated
 
 end AlgebraicGeometry.AlgebraicSpace

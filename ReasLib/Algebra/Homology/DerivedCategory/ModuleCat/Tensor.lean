@@ -39,30 +39,6 @@ universe w u
 
 namespace ModuleCat
 
-/-- The ordinary tensor product of modules admits canonical unbounded fixed-factor derived tensor
-functors.  This is the module-level existence owner; comparison with a K-flat localization model
-is supplied separately by an explicit resolution, rather than inferred from this proposition alone. -/
-@[stacks 064M "module category"]
-instance hasDerivedTensor (R : Type u) [CommRing R]
-    [HasDerivedCategory.{w} (ModuleCat.{u} R)] :
-    DerivedCategory.DerivedTensor.Has (C := ModuleCat.{u} R) := sorry
-
-/-- The tensor bifunctor on modules admits a canonical unbounded total left
-derived bifunctor in both variables. -/
-@[stacks 064M "module derived tensor bifunctor"]
-instance hasDerivedTensorBifunctor (R : Type u) [CommRing R]
-    [HasDerivedCategory.{w} (ModuleCat.{u} R)] :
-    DerivedCategory.DerivedTensor.Bifunctor.Has (C := ModuleCat.{u} R) := sorry
-
-/-- The canonical two-variable derived tensor on modules remains a left-derived model after
-fixing its right argument.  This is the comparison gate between the bifunctor and fixed-right
-owners; it does not assert that the ambient homotopy localization is strong monoidal. -/
-@[stacks 064M "module fixed-right derived tensor compatibility"]
-instance derivedTensorBifunctorRightCompatible (R : Type u) [CommRing R]
-    [HasDerivedCategory.{w} (ModuleCat.{u} R)]
-    (E : DerivedCategory (ModuleCat.{u} R)) :
-    DerivedCategory.DerivedTensor.Bifunctor.Right.Compatible E := sorry
-
 end ModuleCat
 
 /- The ring-indexed notation is owned at the module instance boundary so downstream files that

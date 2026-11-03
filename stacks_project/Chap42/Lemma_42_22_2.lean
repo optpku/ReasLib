@@ -17,7 +17,4 @@ universe u
 
 /- Lemma 42.22.2: if `X` is locally of finite type over `S` and
 `f : Y ⟶ X` and `g : Z ⟶ Y` are envelopes, then `g ≫ f` is an envelope. -/
-@[stacks 0GU6] #check (AlgebraicGeometry.IsEnvelope.comp :
-  ∀ {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [AlgebraicGeometry.IsEnvelope f] [AlgebraicGeometry.IsEnvelope g],
-    AlgebraicGeometry.IsEnvelope (f ≫ g))
+

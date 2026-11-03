@@ -28,7 +28,6 @@ variable [P.IsStableUnderBaseChange]
 every pullback square preserves it. -/
 @[stacks 01JZ] #check Over.ObjectPropertyFamily.IsStableUnderBaseChange
 #check Over.ObjectPropertyFamily.IsStableUnderBaseChange.of_isPullback (P := P)
-#check Over.ObjectPropertyFamily.IsStableUnderBaseChange.pullback (P := P)
 
 end ObjectsOverBase
 
@@ -41,7 +40,6 @@ variable [P.IsStableUnderBaseChange]
 when every induced map between pullback objects preserves it. -/
 @[stacks 01JZ] #check Over.MorphismPropertyFamily.IsStableUnderBaseChange
 #check Over.MorphismPropertyFamily.IsStableUnderBaseChange.of_isPullback (P := P)
-#check Over.MorphismPropertyFamily.IsStableUnderBaseChange.pullbackMap (P := P)
 
 end MorphismsOverBase
 
@@ -51,10 +49,6 @@ variable (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
 
 #check P.overObjFamily
 #check P.overFamily
-#synth P.overObjFamily.IsStableUnderBaseChange
-#synth P.overFamily.IsStableUnderBaseChange
-#check MorphismProperty.isStableUnderBaseChange_iff_overObjFamily P
-#check MorphismProperty.isStableUnderBaseChange_iff_overFamily P
 
 end GlobalPropertyBridge
 

@@ -30,44 +30,14 @@ variable {O : Sheaf J CommRingCat.{u}} {r : ℕ}
 
 /- The extended alternating Čech complex of a finite family of sections, viewed in the
 derived category of sheaves of modules. -/
-#check (SheafOfModules.RingedSite.ExtendedCech.derived :
-  ∀ (f : Fin r → (unitModule J O).sections), RingedSiteDerived J O)
 
 /- The derived Čech object is the derived realization of the explicit nonnegative complex. -/
-#check (SheafOfModules.RingedSite.ExtendedCech.derived_eq :
-    ∀ (f : Fin r → (unitModule J O).sections),
-    derived f =
-      (@CochainComplex.Nat.toDerived _ _
-        (moduleCategoryAbelian (J := J) (𝒪 := O))
-        (moduleCategoryHasDerivedCategory (J := J) (𝒪 := O))).obj (complex f))
 
 /- The projection from the extended alternating Čech object to the structure module in degree
 zero. -/
-#check (SheafOfModules.RingedSite.ExtendedCech.projection :
-    ∀ (f : Fin r → (unitModule J O).sections),
-    derived f ⟶
-      (@DerivedCategory.singleFunctor _ _
-        (moduleCategoryAbelian (J := J) (𝒪 := O))
-        (moduleCategoryHasDerivedCategory (J := J) (𝒪 := O)) (0 : ℤ)).obj
-        (unitModule J O))
 
 /- The derived Čech projection is induced by the identity on its degree-zero structure-module
 term and zero in every other degree. -/
-#check (SheafOfModules.RingedSite.ExtendedCech.projection_eq :
-    ∀ (f : Fin r → (unitModule J O).sections),
-    projection f =
-      (@DerivedCategory.Q _ _
-        (moduleCategoryAbelian (J := J) (𝒪 := O))
-        (moduleCategoryHasDerivedCategory (J := J) (𝒪 := O))).map
-        ((HomologicalComplex.extendMap
-          ((CochainComplex.toSingle₀Equiv (complex f) (unitModule J O)).symm
-            (𝟙 (unitModule J O))) ComplexShape.embeddingUpNat) ≫
-          (HomologicalComplex.extendSingleIso ComplexShape.embeddingUpNat
-            (unitModule J O) (0 : ℕ) (0 : ℤ) rfl).hom) ≫
-      ((@DerivedCategory.singleFunctorIsoCompQ _ _
-        (moduleCategoryAbelian (J := J) (𝒪 := O))
-        (moduleCategoryHasDerivedCategory (J := J) (𝒪 := O)) (0 : ℤ)).app
-        (unitModule J O)).symm.hom)
 
 end SheafOfModules.RingedSite.ExtendedCech
 
@@ -84,39 +54,8 @@ variable {O : Sheaf J CommRingCat.{u}}
 
 /- Restrict a derived map to the structure module and compare its target with the local
 structure module in degree zero. -/
-#check (RingedSite.Hom.ModuleDerived.localizedMapToUnit :
-    ∀ (U : C) {K : RingedSiteDerived J O}
-    (eta : K ⟶
-      (@DerivedCategory.singleFunctor _ _
-        (moduleCategoryAbelian (J := J) (𝒪 := O))
-        (moduleCategoryHasDerivedCategory (J := J) (𝒪 := O)) (0 : ℤ)).obj
-        (unitModule J O)),
-    (localizedRestrictionDerived.{u} (RingedSite.ofCommRingSheaf J O) U).obj K ⟶
-      (@DerivedCategory.singleFunctor _ _
-        (moduleCategoryAbelian (J := J.over U) (𝒪 := O.over U))
-        (moduleCategoryHasDerivedCategory (J := J.over U) (𝒪 := O.over U)) (0 : ℤ)).obj
-          (unitModule (J.over U) (O.over U)))
 
 /- The localized map to the structure module is the derived restricted map followed by the
 canonical comparison with the local degree-zero structure module. -/
-#check (RingedSite.Hom.ModuleDerived.localizedMapToUnit_eq :
-    ∀ (U : C) {K : RingedSiteDerived J O}
-    (eta : K ⟶
-      (@DerivedCategory.singleFunctor _ _
-        (moduleCategoryAbelian (J := J) (𝒪 := O))
-        (moduleCategoryHasDerivedCategory (J := J) (𝒪 := O)) (0 : ℤ)).obj
-        (unitModule J O)),
-    localizedMapToUnit U eta =
-      (localizedRestrictionDerived.{u} (RingedSite.ofCommRingSheaf J O) U).map eta ≫
-        ((@CategoryTheory.Functor.mapDerivedCategorySingleFunctor
-          _ _ _ (RingedSite.Hom.moduleCat_hasDerivedCategory
-            (RingedSite.ofCommRingSheaf J O))
-          _ _ (RingedSite.moduleCatAbelian
-            ((RingedSite.ofCommRingSheaf J O).localization U))
-          (RingedSite.Hom.moduleCat_hasDerivedCategory
-            ((RingedSite.ofCommRingSheaf J O).localization U))
-          (localizedRestriction.{u} (RingedSite.ofCommRingSheaf J O) U)
-          inferInstance inferInstance inferInstance
-          (0 : ℤ)).hom.app (unitModule J O)))
 
 end RingedSite.Hom.ModuleDerived

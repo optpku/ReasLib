@@ -30,32 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules.Intersection
 
-/-- The bottom-ideal closed subscheme has the same topological Krull dimension as the ambient
-scheme. -/
-theorem topologicalKrullDim_bot_eq
-    (X : Scheme.{u}) {d : ℕ} (hXdim : topologicalKrullDim X = d) :
-    topologicalKrullDim ((⊥ : X.IdealSheafData).subscheme) = d := sorry
-
-/-- The intersection degree of the whole scheme, represented by its bottom ideal-sheaf
-presentation. -/
-noncomputable def wholeDegree
-    (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f]
-    (L : X.Modules) [Invertible L] {d : ℕ}
-    (hXdim : topologicalKrullDim X = d)
-    [HasExt (Sheaf (Opens.grothendieckTopology
-      (⊥ : X.IdealSheafData).subscheme.carrier) AddCommGrpCat.{u})] : ℚ :=
-  degree k f L (⊥ : X.IdealSheafData) (topologicalKrullDim_bot_eq X hXdim)
-
-/-- Unfold `wholeDegree` to the degree of the bottom-ideal closed subscheme. -/
-theorem wholeDegree_def
-    (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f]
-    (L : X.Modules) [Invertible L] {d : ℕ}
-    (hXdim : topologicalKrullDim X = d)
-    [HasExt (Sheaf (Opens.grothendieckTopology
-      (⊥ : X.IdealSheafData).subscheme.carrier) AddCommGrpCat.{u})] :
-    wholeDegree k f L hXdim =
-      degree k f L (⊥ : X.IdealSheafData) (topologicalKrullDim_bot_eq X hXdim) := sorry
-
 end AlgebraicGeometry.Scheme.Modules.Intersection

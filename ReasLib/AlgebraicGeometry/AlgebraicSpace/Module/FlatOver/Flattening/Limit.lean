@@ -27,14 +27,7 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules.Flattening
 
-variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (ℱ : X.Modules)
-variable [QuasiCompact f] [LocallyOfFinitePresentation f] [ℱ.IsFinitePresentation]
-
-/-- For a finitely presented module over a quasi-compact, locally finitely
-presented morphism of algebraic spaces, the flattening functor preserves
-directed inverse limits of affine schemes over the base. -/
-theorem functor_preservesDirectedAffineLimits :
-    SchemeOver.PreservesDirectedAffineLimits Y (functor f ℱ) :=
-  sorry
+variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) 
+variable [QuasiCompact f] [LocallyOfFinitePresentation f] 
 
 end AlgebraicGeometry.AlgebraicSpace.Modules.Flattening

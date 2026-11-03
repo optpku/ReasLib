@@ -26,12 +26,4 @@ namespace CategoryTheory.Abelian
 
 variable (C : Type u) [Category.{v} C]
 
-/-- Recover an abelian structure on `C` from an abelian structure on `Cᵒᵖ`.  This definition is
-deliberately not an instance. -/
-@[stacks 010A, implicit_reducible]
-noncomputable def ofOpposite [Abelian Cᵒᵖ] : Abelian C :=
-  @abelianOfEquivalence C _ (Preadditive.ofOpposite C)
-    (Preadditive.hasFiniteProductsOfOpposite C) Cᵒᵖᵒᵖ _
-    (instAbelianOpposite Cᵒᵖ) (opOpEquivalence C).symm.functor inferInstance
-
 end CategoryTheory.Abelian

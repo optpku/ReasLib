@@ -14,10 +14,7 @@ import StacksCheckRecall
 
 /- Lemma 17.17.2 (05NE): a module sheaf is flat if and only if all of its stalks are flat over
 the corresponding stalk rings. -/
-@[stacks 05NE]
-#check @SheafOfModules.IsFlat.iff_forall_isFlatAt
 
 /- Stalk values are bundled module objects; the generic categorical bridge transports their
 algebraic flatness predicate across comparison isomorphisms. -/
-#check @ModuleCat.moduleFlat_of_iso
-#check @ModuleCat.moduleFlat_iff_of_iso
+

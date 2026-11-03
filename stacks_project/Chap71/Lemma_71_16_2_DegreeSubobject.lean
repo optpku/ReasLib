@@ -27,12 +27,3 @@ noncomputable section
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeProj.ClosedSubspaceQuotient.IsQuotientByDegreeSubobject :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      {𝒜 : GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X)}
-      [𝒜.IsCommutative] [𝒜.IsQuasicoherent]
-      {deg : DegreePieces 𝒜} {F : ProjFunctor X 𝒜}
-      {hF : F.IsAssociatedToQuadruples deg}
-      {Z : AlgebraicSpace S} {i : Z ⟶ toAlgebraicSpace F hF}
-      [IsClosedImmersion i]
-      (Q : ClosedSubspaceQuotient F hF i) (d : ℕ) (G : Subobject (deg.obj d)), Prop)

@@ -18,8 +18,5 @@ object whose tensor-left functor is an equivalence. -/
 
 /- Definition 17.25.1 (01CS), trivial clause: a module is trivial when it is isomorphic to the
 tensor unit, i.e. the structure module. -/
-@[stacks 01CS "trivial"]
-#check @AlgebraicGeometry.RingedSpace.IsTrivial
 
-#check @AlgebraicGeometry.RingedSpace.unit_isTrivial
 #check @CategoryTheory.MonoidalCategory.isInvertibleObject.iff_tensorRight

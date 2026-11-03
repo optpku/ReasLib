@@ -36,23 +36,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- For a quasi-compact, absolutely quasi-separated algebraic space and a
-quasi-compact open subspace, every surjective flat locally-of-finite-presentation
-morphism from an algebraic stack onto the open admits a finite surjective cover
-of the ambient space whose restriction to the open factors Zariski locally
-through the stack morphism. -/
-@[stacks 0CQ6]
-theorem exists_isFinite_surjective_zariskiLocallyFactorsThrough
-    {S : Scheme.{u}} (Y : AlgebraicSpace S)
-    [AlgebraicSpace.IsQuasiCompact Y]
-    [AlgebraicSpace.IsAbsolutelyQuasiSeparated Y]
-    (V : AlgebraicSpace.OpenSubspace Y) [AlgebraicSpace.IsQuasiCompact V.X]
-    {X : GroupoidsOver S} [AlgebraicStack X] (f : X ⟶ V.X.toGroupoids)
-    [AlgebraicStack.Surjective f] [AlgebraicStack.Flat f]
-    [AlgebraicStack.LocallyOfFinitePresentation f] :
-    ∃ (Y' : AlgebraicSpace S) (g : Y' ⟶ Y),
-      AlgebraicSpace.IsFinite g ∧ AlgebraicSpace.Surjective g ∧
-        zariskiLocallyFactorsThrough (AlgebraicSpace.restrictTo g V) f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

@@ -27,7 +27,3 @@ variable {R : Type u} [CommRing R]
 variable (S : Submonoid R)
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- Lemma 10.52.7 (Tag 00IZ): localizing a module at a submonoid cannot increase its length. -/
-@[stacks 00IZ]
-theorem length_localizedModule_le :
-    Module.length (Localization S) (LocalizedModule S M) ≤ Module.length R M := sorry

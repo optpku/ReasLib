@@ -55,26 +55,6 @@ variable [∀ U : Y.Etale, HasWeakSheafify (Y.smallEtaleTopology.over U) (Module
 variable [HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 
-/-- Exact inverse image identifies the degree-zero constant module complexes. -/
-def etaleConstantModuleDerivedPullbackIso :
-    (etaleModuleDerivedInverseImage f Λ).obj
-      ((DerivedCategory.singleFunctor (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)) (0 : ℤ)).obj
-        ((constantSheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)).obj (ModuleCat.of Λ Λ))) ≅
-    (DerivedCategory.singleFunctor (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)) (0 : ℤ)).obj
-      ((constantSheaf X.smallEtaleTopology (ModuleCat.{u} Λ)).obj (ModuleCat.of Λ Λ)) :=
-  ((Sheaf.smallEtaleInverseImage f (ModuleCat.{u} Λ)).mapDerivedCategorySingleFunctor (0 : ℤ)).app
-    ((constantSheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)).obj (ModuleCat.of Λ Λ)) ≪≫
-  (DerivedCategory.singleFunctor (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)) (0 : ℤ)).mapIso
-    (etaleConstantModulePullbackIso f Λ)
-
-/-- The degree-zero constant comparison is induced by the sheaf comparison. -/
-theorem etaleConstantModuleDerivedPullbackIso_hom :
-    (etaleConstantModuleDerivedPullbackIso f Λ).hom =
-    ((Sheaf.smallEtaleInverseImage f (ModuleCat.{u} Λ)).mapDerivedCategorySingleFunctor (0 : ℤ)).hom.app
-      ((constantSheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)).obj (ModuleCat.of Λ Λ)) ≫
-    (DerivedCategory.singleFunctor (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)) (0 : ℤ)).map
-      (etaleConstantModulePullbackIso f Λ).hom := rfl
-
 end AlgebraicGeometry.Scheme.Etale
 
 end

@@ -25,9 +25,6 @@ under composition. -/
 @[stacks 00SZ "composition of syntomic ring homomorphisms"]
 #check @RingHom.Syntomic.comp
 
-#check @RingHom.Syntomic.stableUnderComposition
-
 /- Lemma 10.136.17 (2), tag 00SZ: relative global complete intersections are
 stable under composition. -/
-@[stacks 00SZ "composition of relative global complete intersections"]
-#check @Algebra.IsRelativeGlobalCompleteIntersection.comp
+

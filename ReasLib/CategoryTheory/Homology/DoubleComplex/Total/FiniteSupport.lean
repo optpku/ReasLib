@@ -51,14 +51,6 @@ namespace Finite
 
 variable {D : Type u'} [Category.{v'} D] [HasZeroMorphisms D]
 
-/-- A zero-morphism-preserving functor transports finite total-degree support. -/
-@[stacks 0132 "functoriality of finite total support"]
-theorem map {K : HomologicalComplex₂ C c₁ c₂}
-    (hfin : Total.Support.Finite (c := c) K)
-    (F : C ⥤ D) [F.PreservesZeroMorphisms] :
-    Total.Support.Finite (c := c)
-      ((F.mapHomologicalComplex₂ c₁ c₂).obj K) := sorry
-
 end Finite
 
 section Totalization
@@ -68,14 +60,6 @@ variable {I₁ : Type w₁} {I₂ : Type w₂} {I : Type w}
 variable {c₁ : ComplexShape I₁} {c₂ : ComplexShape I₂} {c : ComplexShape I}
 variable [TotalComplexShape c₁ c₂ c]
 
-/-- Finite total-degree support is sufficient for totalization in a category with finite
-coproducts. -/
-@[stacks 0132 "finite support gives a total complex"]
-theorem Finite.hasTotal [HasFiniteCoproducts C]
-    {K : HomologicalComplex₂ C c₁ c₂}
-    (hfin : Total.Support.Finite (c := c) K) :
-    K.HasTotal c := sorry
-
 end Totalization
 
 namespace Finite
@@ -84,18 +68,6 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 variable {I₁ : Type w₁} {I₂ : Type w₂} {I : Type w}
 variable {c₁ : ComplexShape I₁} {c₂ : ComplexShape I₂} {c : ComplexShape I}
 variable [TotalComplexShape c₁ c₂ c]
-
-/-- A finite-support total has injective terms whenever all of its bidegree terms are injective.
-
-This is the shape-polymorphic owner; cohomological double complexes use it through the
-`AntidiagonalSupport.Finite` facade.
--/
-@[stacks 0132 "injectivity of a finite-support total"]
-theorem injective [DecidableEq I]
-    {K : HomologicalComplex₂ C c₁ c₂} [K.HasTotal c]
-    (hfin : Total.Support.Finite (c := c) K)
-    (hinj : ∀ i₁ i₂, Injective ((K.X i₁).X i₂)) (n : I) :
-    Injective ((K.total c).X n) := sorry
 
 end Finite
 

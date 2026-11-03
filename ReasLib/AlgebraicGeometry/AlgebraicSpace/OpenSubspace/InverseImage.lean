@@ -45,12 +45,6 @@ theorem inverseImage_ι {S : Scheme.{u}} {X Y : AlgebraicSpace S}
     (U.inverseImage φ).ι = Open.inverseImageι φ U.ι U.isOpenImmersion.presheaf :=
   rfl
 
-/-- The point-set of an inverse image is the preimage of the original point-set. -/
-theorem inverseImage_pointsSet {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (U : OpenSubspace X) (φ : Y ⟶ X) :
-    (U.inverseImage φ).pointsSet = Points.map φ ⁻¹' U.pointsSet :=
-  sorry
-
 end OpenSubspace
 
 end AlgebraicGeometry.AlgebraicSpace

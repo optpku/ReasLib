@@ -27,21 +27,10 @@ section
 variable {R : Type u} [CommRing R] [IsNoetherianRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- A locally Cohen-Macaulay module with full support makes its Noetherian base ring universally
-catenary. -/
-@[stacks 00NM]
-theorem universallyCatenaryRing_of_support_eq_univ_of_locallyCohenMacaulay
-    (hCM : Module.LocallyCohenMacaulay R M) (hsupp : Module.support R M = Set.univ) :
-    UniversallyCatenaryRing R := sorry
-
 end
 
 section
 
 variable {R : Type u} [CommRing R]
-
-/-- A Cohen-Macaulay ring is universally catenary. -/
-theorem universallyCatenaryRing_of_cohenMacaulayRing (hCM : CohenMacaulayRing R) :
-    UniversallyCatenaryRing R := sorry
 
 end

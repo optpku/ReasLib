@@ -31,16 +31,4 @@ def fiber (φ : Hom 𝒰 𝒱) (j : 𝒱.index) :
   index := { i : 𝒰.index // φ.α i = j }
   obj := fun ⟨i, h⟩ ↦ h ▸ CategoryTheory.Over.mk (φ.f i).left
 
-/-- The source object of a member of `φ.fiber j` is the corresponding source-family
-component. -/
-theorem fiber_obj_left (φ : Hom 𝒰 𝒱) (j : 𝒱.index) (i : (φ.fiber j).index) :
-    ((φ.fiber j).obj i).left = (𝒰.obj i.1).left := sorry
-
-/-- The structure arrow of a member of `φ.fiber j` is its component arrow followed by
-transport to the chosen target component. -/
-theorem fiber_obj_hom (φ : Hom 𝒰 𝒱) (j : 𝒱.index) (i : (φ.fiber j).index) :
-    ((φ.fiber j).obj i).hom =
-      eqToHom (fiber_obj_left φ j i) ≫ (φ.f i.1).left ≫
-        eqToHom (congrArg (fun k ↦ (𝒱.obj k).left) i.2) := sorry
-
 end CategoryTheory.SemiRepresentableFamily.Over.Hom

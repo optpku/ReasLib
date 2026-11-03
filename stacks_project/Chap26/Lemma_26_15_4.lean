@@ -15,11 +15,6 @@ open AlgebraicGeometry
 
 /- Lemma 26.15.4: a Zariski sheaf covered by representable Zariski-open
 subfunctors is representable. -/
-@[stacks 01JJ]
-#check Scheme.LocalRepresentability.isRepresentable_of_zariskiOpen_subfunctor_cover
-
-#check Scheme.LocalRepresentability.isRepresentable_of_subfunctor_cover
-#check Scheme.LocalRepresentability.isRepresentable_of_locallySurjective_subfunctors
 
 /- With an explicit representable open atlas, Mathlib retains the glued scheme and its full
 representing equivalence rather than discarding them into `IsRepresentable`. -/

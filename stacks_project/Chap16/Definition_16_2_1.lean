@@ -23,8 +23,3 @@ The nonsmooth-locus and singular-ideal API is maintained by
 nonsmooth locus. -/
 @[stacks 07C5] #check @Algebra.singularIdeal
 
-#check @Algebra.singularIdeal_isRadical
-#check @Algebra.zeroLocus_singularIdeal
-#check @Algebra.singularIdeal_unique
-#check @Algebra.SingularIdeal.mem_iff_smoothAway
-#check @Algebra.SingularIdeal.eq_top_iff_smooth

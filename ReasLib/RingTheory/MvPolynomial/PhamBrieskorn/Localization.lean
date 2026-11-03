@@ -396,11 +396,4 @@ theorem awayEquiv_map_z (k : Type u) [CommRing k] (e r s : ℕ) :
     simp only [toLocalizedPlane, IsLocalization.Away.lift_eq]
     simp [toLocalizedPlaneOnRing, z, spaceEval, spaceSubst]
 
-/-- A Pham–Brieskorn hypersurface over a field is factorial for pairwise
-coprime exponents. -/
-instance instUniqueFactorizationMonoid (k : Type u) [Field k] (r s t : ℕ)
-    [Fact (Nat.Coprime r s)] [Fact (Nat.Coprime r t)] [Fact (Nat.Coprime s t)] :
-    UniqueFactorizationMonoid (Ring k r s t) :=
-  sorry
-
 end MvPolynomial.PhamBrieskorn

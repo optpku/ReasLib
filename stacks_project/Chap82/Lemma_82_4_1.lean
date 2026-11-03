@@ -36,35 +36,11 @@ quasi-coherent `𝒪_X`-module. Let `x ∈ |X|`. Let `d : ℕ∞`. The following
 `xbar` lying over `x`; for some étale morphism `φ : ofOver U ⟶ X` from a scheme and some `u : U.left`
 mapping to `x`, the Zariski-stalk length `lengthOnEtaleChart φ F u` equals `d`; and this holds
 for every such étale scheme chart and point over `x`. -/
-@[stacks 0EE1]
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.lengthAt_tfae :
-  ∀ (F : X.Modules) [F.IsQuasicoherent] (x : Points X)
-    (xbar : GeometricPoint X) (hx : xbar.liesOver x) (d : ℕ∞),
-    List.TFAE
-      [lengthAtGeometricPoint F xbar = d,
-        ∃ (U : Over S) (φ : ofOver U ⟶ X),
-          Etale φ ∧ ∃ u : U.left,
-            Points.mapOfOver φ u = x ∧ lengthOnEtaleChart φ F u = d,
-        ∀ (U : Over S) (φ : ofOver U ⟶ X) [Etale φ] (u : U.left),
-          Points.mapOfOver φ u = x → lengthOnEtaleChart φ F u = d])
 
 /- The étale-stalk length of a quasi-coherent module at some geometric point over `x` equals
 `d` if and only if some étale scheme chart over `x` has Zariski-stalk length `d`. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.exists_lengthAtGeometricPoint_iff :
-  ∀ (F : X.Modules) [F.IsQuasicoherent] (x : Points X) (d : ℕ∞),
-    (∃ xbar : GeometricPoint X, xbar.liesOver x ∧ lengthAtGeometricPoint F xbar = d) ↔
-      ∃ (U : Over S) (φ : ofOver U ⟶ X),
-        Etale φ ∧ ∃ u : U.left,
-          Points.mapOfOver φ u = x ∧ lengthOnEtaleChart φ F u = d)
 
 /- Some étale scheme chart over `x` has Zariski-stalk length `d` if and only if every étale
 scheme chart over `x` has Zariski-stalk length `d`. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.exists_lengthOnEtaleChart_iff_forall :
-  ∀ (F : X.Modules) [F.IsQuasicoherent] (x : Points X) (d : ℕ∞),
-    (∃ (U : Over S) (φ : ofOver U ⟶ X),
-        Etale φ ∧ ∃ u : U.left,
-          Points.mapOfOver φ u = x ∧ lengthOnEtaleChart φ F u = d) ↔
-      ∀ (U : Over S) (φ : ofOver U ⟶ X) [Etale φ] (u : U.left),
-        Points.mapOfOver φ u = x → lengthOnEtaleChart φ F u = d)
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

@@ -18,8 +18,7 @@ not invariant under the choices made by the total-derived construction.  When th
 composite is identified by an isomorphism, the homotopy-category specialization provides
 `Functor.LeftDerived.Homotopy.Composition.iso` and its counit formulas.
 -/
-#check @CategoryTheory.Functor.LeftDerived.Composition.comparison
-#check @CategoryTheory.Functor.LeftDerived.Composition.comparison_fac
+
 @[stacks 0FTH "derived pullback followed by derived tensoring"]
 #check @CategoryTheory.Functor.LeftDerived.Homotopy.Composition.iso
 #check @CategoryTheory.Functor.LeftDerived.Homotopy.Composition.iso_hom_counit

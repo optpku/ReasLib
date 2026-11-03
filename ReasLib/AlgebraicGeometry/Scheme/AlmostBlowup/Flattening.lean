@@ -25,18 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- A finitely presented morphism that is flat over a quasi-compact open has compatible almost
-blowup squares away from that open whose strict-transform morphism is flat and finitely
-presented. -/
-theorem exists_isAlmostBlowupSquare_flattening
-    {X Y : Scheme.{u}} [CompactSpace Y] [QuasiSeparatedSpace Y]
-    (f : X ⟶ Y) [Scheme.Hom.FinitePresentation f]
-    (V : Y.Opens) [QuasiCompact V.ι] [Flat (f ∣_ V)] :
-    ∃ (Y' : Scheme.{u}) (b : Y' ⟶ Y) (I : Y.IdealSheafData),
-      IsAlmostBlowupSquare b I ∧
-        IsAlmostBlowupSquare (strictTransformFst b (I.comap b) f) (I.comap f) ∧
-        Disjoint (I.support : Set Y) V ∧
-        Flat (strictTransformSnd b (I.comap b) f) ∧
-        Scheme.Hom.FinitePresentation (strictTransformSnd b (I.comap b) f) := sorry
-
 end AlgebraicGeometry.Scheme.Hom

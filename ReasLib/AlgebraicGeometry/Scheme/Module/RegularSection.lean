@@ -28,33 +28,4 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X : Scheme.{u}}
 
-/-- A global function is regular when its multiplication map on the structure module
-is a monomorphism. -/
-abbrev IsRegularStructureSection (f : Γ(X, ⊤)) : Prop :=
-  RingedSpace.IsRegularSection (SheafOfModules.unit X.toRingedSpace.ringCatSheaf)
-    ((SheafOfModules.unit X.toRingedSpace.ringCatSheaf).unitHomEquiv
-      (RingedSpace.globalSectionMul f (SheafOfModules.unit X.toRingedSpace.ringCatSheaf)))
-
-/-- A global function on a scheme is a regular section of the structure module exactly when its
-restriction is a nonzerodivisor on every affine open. -/
-theorem isRegularStructureSection_iff_forall_affineOpen
-    (f : Γ(X, ⊤)) :
-    IsRegularStructureSection f ↔
-      ∀ U : X.affineOpens,
-        IsSMulRegular Γ(X, U)
-          (X.presheaf.map (TopologicalSpace.Opens.leTop (U : X.Opens)).op f) := sorry
-
-/-- A global function restricts to a nonzerodivisor on every affine open exactly when it does so
-on every member of some affine open cover. -/
-theorem forall_affineOpen_isSMulRegular_iff_exists_affineOpenCover
-    (f : Γ(X, ⊤)) :
-    (∀ U : X.affineOpens,
-        IsSMulRegular Γ(X, U)
-          (X.presheaf.map (TopologicalSpace.Opens.leTop (U : X.Opens)).op f)) ↔
-      ∃ 𝒰 : X.AffineOpenCover,
-        ∀ i : 𝒰.I₀,
-          IsSMulRegular Γ(X, (𝒰.f i).opensRange)
-            (X.presheaf.map
-              (TopologicalSpace.Opens.leTop ((𝒰.f i).opensRange)).op f) := sorry
-
 end AlgebraicGeometry.Scheme

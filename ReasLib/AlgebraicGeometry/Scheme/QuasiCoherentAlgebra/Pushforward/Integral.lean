@@ -27,10 +27,4 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X S : Scheme.{u}}
 
-/-- The pushed-forward structure sheaf of a quasi-compact, quasi-separated,
-universally closed morphism is integral as a quasi-coherent algebra over the target. -/
-theorem pushforwardStructureSheafQcAlgebra_isIntegral_of_universallyClosed
-    (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f] [UniversallyClosed f] :
-    (pushforwardStructureSheafQcAlgebra f).IsIntegral := sorry
-
 end AlgebraicGeometry.Scheme

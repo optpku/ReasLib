@@ -42,37 +42,4 @@ def filteredColimitFactorization (f : R →+* S) : Prop :=
       ∃ (j : J) (g' : Under.mk (CommRingCat.ofHom f) ⟶ F.obj j),
         g = g' ≫ c.ι.app j
 
-/-- Stacks `00QO`: preservation of filtered colimits by the represented
-functor implies the stagewise factorization property. -/
-@[stacks 00QO "filtered-colimit factorization"]
-theorem factorization_of_preservesFilteredColimits (f : R →+* S)
-    (h : PreservesFilteredColimits
-      (coyoneda.obj (.op (Under.mk (CommRingCat.ofHom f))))) :
-    filteredColimitFactorization f := sorry
-
-/-- Stacks `00QO`: a commutative-ring map is of finite presentation exactly
-when its represented functor preserves filtered colimits. -/
-@[stacks 00QO "finite presentation and filtered colimits"]
-theorem iff_preservesFilteredColimits (f : R →+* S) :
-    f.FinitePresentation ↔
-      PreservesFilteredColimits
-        (coyoneda.obj (.op (Under.mk (CommRingCat.ofHom f)))) := sorry
-
-/-- Stacks `00QO`: a commutative-ring map is of finite presentation exactly
-when it has the filtered-colimit stagewise factorization property. -/
-@[stacks 00QO "finite presentation and factorization"]
-theorem iff_filteredColimitFactorization (f : R →+* S) :
-    f.FinitePresentation ↔ filteredColimitFactorization f := sorry
-
-/-- Stacks `00QO`: finite presentation, preservation of filtered colimits by
-the represented functor, and stagewise filtered-colimit factorization are
-equivalent for a commutative-ring map. -/
-@[stacks 00QO]
-theorem tfae (f : R →+* S) :
-    List.TFAE
-      [f.FinitePresentation,
-        PreservesFilteredColimits
-          (coyoneda.obj (.op (Under.mk (CommRingCat.ofHom f)))),
-        filteredColimitFactorization f] := sorry
-
 end RingHom.FinitePresentation

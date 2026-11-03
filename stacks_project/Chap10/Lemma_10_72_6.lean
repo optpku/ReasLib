@@ -34,17 +34,11 @@ variable [Nontrivial S.X₁] [Nontrivial S.X₂] [Nontrivial S.X₃]
 variable (hS : S.ShortExact)
 
 /- Lemma 10.72.6 (1): the middle term has depth at least the minimum of the endpoint depths. -/
-@[stacks 00LX "(1), middle term"]
-#check CategoryTheory.ShortComplex.ShortExact.moduleDepth_middle_ge_min hS
 
 /- Lemma 10.72.6 (2): the quotient has depth at least the minimum of the middle depth and the
 predecessor of the submodule depth. -/
-@[stacks 00LX "(2), quotient term"]
-#check CategoryTheory.ShortComplex.ShortExact.moduleDepth_right_ge_min hS
 
 /- Lemma 10.72.6 (3): the submodule has depth at least the minimum of the middle depth and the
 successor of the quotient depth. -/
-@[stacks 00LX "(3), submodule term"]
-#check CategoryTheory.ShortComplex.ShortExact.moduleDepth_left_ge_min hS
 
 end

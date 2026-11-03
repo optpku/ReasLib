@@ -32,11 +32,4 @@ namespace CategoryTheory.ModuleCat.Tor
 
 variable {R : Type u} [CommRing R]
 
-/-- Tag 0BNF: for a fixed module `N`, the functor `Torₙ(-, N)` preserves filtered colimits
-of the specified size. -/
-@[stacks 0BNF]
-instance preservesFilteredColimitsOfSize (N : ModuleCat.{u} R) (n : ℕ) :
-    PreservesFilteredColimitsOfSize.{v, v}
-      ((CategoryTheory.Tor (ModuleCat.{u} R) n).flip.obj N) := sorry
-
 end CategoryTheory.ModuleCat.Tor

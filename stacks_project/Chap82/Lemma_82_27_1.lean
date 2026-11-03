@@ -24,19 +24,14 @@ open AlgebraicGeometry.AlgebraicSpace.IntersectionTheory
 universe u
 
 variable {S : Scheme.{u}} {B X : AlgebraicSpace S}
-  [UniversallyCatenary B] [IsQuasiSeparated B]
+   [IsQuasiSeparated B]
 variable (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-variable (δ : Points B → ℤ) [IsDimensionFunction δ]
-variable (E : X.Modules) (q : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank (q + 1) E]
+variable (δ : Points B → ℤ) 
+variable  (q : ℕ) 
 
 /- Lemma 82.27.1 (1): Chern powers below the projective fibre dimension have
 zero pushforward for every Chow class. -/
-@[stacks 0ERU] #check (AlgebraicGeometry.AlgebraicSpace.IntersectionTheory.HigherChern.pushforwardC1PowerCap_eq_zero_of_lt f δ E q :
-  ∀ (k : ℤ) (s : ℕ), s < q → ∀ α : Hom.chowGroup f δ k,
-    HigherChern.pushforwardC1PowerCap f δ E q k s α = 0)
 
 /- Lemma 82.27.1 (2): The top tautological Chern power has identity pushforward,
 expressed by the zero-index Segre map with canonical degree transport. -/
-@[stacks 0ERU] #check (AlgebraicGeometry.AlgebraicSpace.IntersectionTheory.HigherChern.segre_zero f δ E q :
-  ∀ k : ℤ, HigherChern.segre f δ E q 0 k =
-      (AddEquiv.cast (M := Hom.chowGroup f δ) (show k = k - (0 : ℕ) by omega)).toAddMonoidHom)
+

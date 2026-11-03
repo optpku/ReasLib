@@ -18,11 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The multiplicative torsor of an invertible module on an integral algebraic
-space is integral. -/
-instance instIsIntegral_gmTorsor {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (L : X.Modules) [isInvertibleObject L] [IsIntegral X] :
-    IsIntegral (Modules.gmTorsor L) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

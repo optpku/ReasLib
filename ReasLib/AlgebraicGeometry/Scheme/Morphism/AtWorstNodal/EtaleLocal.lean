@@ -18,16 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.AtWorstNodal
 
-/-- At-worst-nodality of scheme morphisms of relative dimension one is étale local
-on the source and target. -/
-instance isEtaleLocalAtSourceAndTarget :
-    IsEtaleLocalAtSourceAndTarget
-      (@AlgebraicGeometry.AtWorstNodal : MorphismProperty Scheme.{u}) := sorry
-
-/-- At-worst-nodal scheme morphisms of relative dimension one are stable under
-arbitrary base change. -/
-instance instIsStableUnderBaseChange :
-    IsStableUnderBaseChange
-      (@AlgebraicGeometry.AtWorstNodal : MorphismProperty Scheme.{u}) := sorry
-
 end AlgebraicGeometry.AtWorstNodal

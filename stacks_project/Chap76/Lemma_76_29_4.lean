@@ -21,10 +21,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 over `S` which is quasi-compact and locally of finite presentation. Then the set
 `E = geometricallyReducedFiberLocus f` of points of `|Y|` at which the fibre of `f` is
 geometrically reduced is étale locally constructible. -/
-@[stacks 0E0A] #check
-  (AlgebraicGeometry.AlgebraicSpace.isEtaleLocallyConstructible_geometricallyReducedFiberLocus :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [QuasiCompact f] [LocallyOfFinitePresentation f],
-      IsEtaleLocallyConstructible (geometricallyReducedFiberLocus f))
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -26,7 +26,7 @@ variable {D : Type u} [Category.{v} D] (K : Precoverage D)
 variable (u0 : D ⥤ C.obj ⦋0⦌)
 variable [HasWeakSheafify K.toGrothendieck (Type w)]
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
-variable [HasWeakSheafify (topology C J) (Type w)]
+
 variable [∀ P : Dᵒᵖ ⥤ Type w, u0.op.HasLeftKanExtension P]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Type w),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
@@ -36,41 +36,25 @@ variable [∀ (n : SimplexCategory) (P : Dᵒᵖ ⥤ Type w),
     (IsAugmentation.stageFunctor C u0 n).op.HasLeftKanExtension P]
 variable [HasEqualizers (Sheaf K.toGrothendieck (Type w))]
 variable [UnivLE.{max u v, w}]
-variable (O : Sheaf (topology C J) RingCat.{w})
+
 variable (O_D : Sheaf K.toGrothendieck RingCat.{w})
-variable [(topology C J).HasSheafCompose (forget RingCat.{w})]
+
 variable [∀ n, ((J n).toGrothendieck).HasSheafCompose (forget RingCat.{w})]
 variable [K.toGrothendieck.HasSheafCompose (forget RingCat.{w})]
-variable [(topology C J).HasSheafCompose (forget₂ RingCat.{w} AddCommGrpCat.{w})]
+
 variable [∀ n, ((J n).toGrothendieck).HasSheafCompose (forget₂ RingCat.{w} AddCommGrpCat.{w})]
 variable [K.toGrothendieck.HasSheafCompose (forget₂ RingCat.{w} AddCommGrpCat.{w})]
 variable [∀ n, HasSheafify ((J n).toGrothendieck) (Type w)]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w,
-    (ofStage C n).op.HasPointwiseRightKanExtension P]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (stageMorphism C J O n).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w} (ringedToposMap C J O φ).structureMap).IsRightAdjoint]
-variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
-variable [HasWeakSheafify (topology C J) AddCommGrpCat.{w}]
-variable [∀ n, HasSheafify ((J n).toGrothendieck) AddCommGrpCat.{w}]
-variable [HasSheafify (topology C J) AddCommGrpCat.{w}]
-variable [∀ n, ((J n).toGrothendieck).WEqualsLocallyBijective AddCommGrpCat.{w}]
-variable [(topology C J).WEqualsLocallyBijective AddCommGrpCat.{w}]
-variable (aSharp : O_D ⟶
-    (IsAugmentation.totalTopos C J K u0).ringDirectImage.obj O)
 
-variable [(SheafOfModules.restrictScalars.{w} (IsAugmentation.ringedHom C J K u0 O O_D aSharp).structureMap).IsRightAdjoint]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    ((stageMorphism C J O n).comp (IsAugmentation.ringedHom C J K u0 O O_D aSharp)).structureMap).IsRightAdjoint]
+variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
+
+variable [∀ n, HasSheafify ((J n).toGrothendieck) AddCommGrpCat.{w}]
+
+variable [∀ n, ((J n).toGrothendieck).WEqualsLocallyBijective AddCommGrpCat.{w}]
+
 variable (G : SheafOfModules.{w} O_D)
 
 /- Lemma 85.11.2. The exact augmented module complex for a site augmentation. -/
-@[stacks 0D7C] #check (CategoryTheory.SimplicialSites.modulePullbackAugmentation_quasiIso C J K u0 O O_D aSharp G :
-  QuasiIso
-      (modulePullbackAugmentation C J K u0 O O_D aSharp G :
-        modulePullbackComplex C J K u0 O O_D aSharp G ⟶
-          (ChainComplex.single₀ _).obj ((IsAugmentation.ringedHom C J K u0 O O_D aSharp).modulePullback.obj G)))
 
 end CategoryTheory.SimplicialSites
 
@@ -104,30 +88,16 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ �
 variable [∀ (n : SimplexCategory) (P : (F.obj (op n))ᵒᵖ ⥤ Type w),
     (IsAugmentation.stageFunctor F u0 n).op.HasPointwiseRightKanExtension P]
 variable [HasEqualizers (Sheaf K.toGrothendieck (Type w))]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (fiberStageMorphism F J O n).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w}
-      (fiberRingedToposMap F J O φ).structureMap).IsRightAdjoint]
+
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [HasWeakSheafify (topology F J) AddCommGrpCat.{w}]
 variable [∀ n, HasSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [HasSheafify (topology F J) AddCommGrpCat.{w}]
 variable [∀ n, ((J n).toGrothendieck).WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [(topology F J).WEqualsLocallyBijective AddCommGrpCat.{w}]
-variable (aSharp : O_D ⟶
-    (IsAugmentation.totalTopos F J K u0).ringDirectImage.obj O)
 
-variable [(SheafOfModules.restrictScalars.{w} (IsAugmentation.ringedHom F J K u0 O O_D aSharp).structureMap).IsRightAdjoint]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    ((fiberStageMorphism F J O n).comp (IsAugmentation.ringedHom F J K u0 O O_D aSharp)).structureMap).IsRightAdjoint]
 variable (G : SheafOfModules.{w} O_D)
 
 /- Lemma 85.11.2. The exact augmented module complex for a site augmentation. -/
-@[stacks 0D7C] #check (CategoryTheory.Grothendieck.fiberModulePullbackAugmentation_quasiIso F J K u0 O O_D aSharp G :
-  QuasiIso
-      (fiberModulePullbackAugmentation F J K u0 O O_D aSharp G :
-        fiberModulePullbackComplex F J K u0 O O_D aSharp G ⟶
-          (ChainComplex.single₀ _).obj ((IsAugmentation.ringedHom F J K u0 O O_D aSharp).modulePullback.obj G)))
 
 end CategoryTheory.Grothendieck

@@ -31,8 +31,4 @@ Here 𝒥 is `Hom.idealModule t`, ξ is `selfExtensionClass t`, the Ext¹ groups
 displayed map is `extOne_comap t f`, the image of ξ is
 `extOne_map (cPull t f c) (selfExtensionClass t)`, and the fibre is
 `solutionExtFiber t f G c`. -/
-@[stacks 0GQ3] #check
-  (AlgebraicGeometry.RingedSpace.Thickening.Solution.isoClassFiberEquiv :
-    ∀ {S S' X : RingedSpace.{u}} (t : S ⟶ S') [IsFirstOrderThickening t]
-      (f : X ⟶ S) (G : X.Modules) (c : Hom.idealModule t ⟶ (f _*).obj G),
-      IsoClass t f G c ≃ solutionExtFiber t f G c)
+

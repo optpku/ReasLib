@@ -40,8 +40,4 @@ the canonical `CategoryTheory.HasFunctorialProjectiveSurjections` structure. -/
     CategoryTheory.HasFunctorialProjectiveSurjections.over B)
 #check (CategoryTheory.HasFunctorialProjectiveSurjections.presentation A :
   CategoryTheory.ProjectivePresentation A)
-#check (CategoryTheory.HasFunctorialProjectiveSurjections.arrowFunctor (C := C) :
-  C ⥤ CategoryTheory.Arrow C)
-#check @CategoryTheory.HasFunctorialProjectiveSurjections.toLeftResolution
-#check @CategoryTheory.Abelian.LeftResolution.hasFunctorialProjectiveSurjections
-#check @CategoryTheory.Abelian.LeftResolution.toEnoughProjectives
+

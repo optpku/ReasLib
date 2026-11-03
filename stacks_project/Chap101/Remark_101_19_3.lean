@@ -23,7 +23,4 @@ representative of x. Similarly for smooth, proper, etc. (There is clearly an
 abuse of language going on here, but we believe it will not cause confusion or
 imprecision.)
 -/
-@[stacks 0DTU] #check (AlgebraicGeometry.AlgebraicStack.automorphismGroup.HasAt :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    (P : MorphismProperty (AlgebraicSpace S))
-    [IsInvariantUnderGroundFieldExtension P] (x : Points X), Prop)
+

@@ -24,13 +24,8 @@ wedge formula and `switchSign` records the scalar `det(-id_{M ⊗[R] N})`.
 
 /- Lemma 15.119.5: switching the two split summands twists the determinant comparison by the
 signed tensor symmetry. -/
-@[stacks 0FJE "Lemma 15.119.5: signed symmetry of split determinant comparisons"]
-#check @Module.Determinant.Split.commutes
 
-#check @Module.Determinant.Split.splitIso
-#check @Module.Determinant.Split.splitIso_spec
 #check @Module.Determinant.Split.switchSign
 #check @Module.Determinant.Split.switchMap
-#check @Module.Determinant.Split.commutes_apply
 
 end

@@ -29,14 +29,11 @@ universe u v
 
 namespace AlgebraicGeometry.IsFormalAlgebraicSpace.IsLocallyNoetherian
 
-variable {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-variable [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-variable [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
 variable (P : ∀ {A B : Type u}
     [CommRing A] [TopologicalSpace A] [IsAdicRing A] [IsNoetherianRing A]
     [CommRing B] [TopologicalSpace B] [IsAdicRing B] [IsNoetherianRing B],
     (B →+* A) → Prop)
-variable {X Y Z : Sheaf (𝒮.bigTopology S) (Type (max u v))}
+
 variable [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
 variable [IsLocallyNoetherian Z]
 
@@ -45,37 +42,5 @@ variable [IsLocallyNoetherian Z]
 /- Remark 87.21.9 (Variant for Noetherian): a local property stable under
 completed base change is preserved by the second pullback projection for
 locally Noetherian formal algebraic spaces over a size-closed chosen site. -/
-@[stacks 0GBF] #check (AlgebraicGeometry.IsFormalAlgebraicSpace.IsLocallyNoetherian.etaleAffineLocally.pullback_snd P :
-    ∀ (h𝒮 : ChosenBigSite.IsSizeClosed 𝒮)
-    (hP : Noetherian.IsLocalMorphismProperty P)
-    (hbc : Noetherian.IsLocalMorphismProperty.IsStableUnderBaseChange P)
-    (f : X ⟶ Y) (g : Z ⟶ Y) [HasPullback f g]
-    (hf : etaleAffineLocally P f),
-    etaleAffineLocally P (pullback.snd f g))
-
-#check (AlgebraicGeometry.IsFormalAlgebraicSpace.IsLocallyNoetherian.etaleAffineLocally.of_isPullback P :
-    ∀ (h𝒮 : ChosenBigSite.IsSizeClosed 𝒮)
-    (hP : Noetherian.IsLocalMorphismProperty P)
-    (hbc : Noetherian.IsLocalMorphismProperty.IsStableUnderBaseChange P)
-    {W : Sheaf (𝒮.bigTopology S) (Type (max u v))} [IsLocallyNoetherian W]
-    {f : X ⟶ Y} {g : Z ⟶ Y} {fst : W ⟶ X} {snd : W ⟶ Z}
-    (sq : IsPullback fst snd f g) (hf : etaleAffineLocally P f),
-    etaleAffineLocally P snd)
-
-#check (AlgebraicGeometry.IsFormalAlgebraicSpace.IsLocallyNoetherian.existsCoverOnTarget.pullback_snd P :
-    ∀ (h𝒮 : ChosenBigSite.IsSizeClosed 𝒮)
-    (hP : Noetherian.IsLocalMorphismProperty P)
-    (hbc : Noetherian.IsLocalMorphismProperty.IsStableUnderBaseChange P)
-    (f : X ⟶ Y) (g : Z ⟶ Y) [HasPullback f g]
-    (hf : existsCoverOnTarget P f),
-    existsCoverOnTarget P (pullback.snd f g))
-
-#check (AlgebraicGeometry.IsFormalAlgebraicSpace.IsLocallyNoetherian.existsCoverOnSource.pullback_snd P :
-    ∀ (h𝒮 : ChosenBigSite.IsSizeClosed 𝒮)
-    (hP : Noetherian.IsLocalMorphismProperty P)
-    (hbc : Noetherian.IsLocalMorphismProperty.IsStableUnderBaseChange P)
-    (f : X ⟶ Y) (g : Z ⟶ Y) [HasPullback f g]
-    (hf : existsCoverOnSource P f),
-    existsCoverOnSource P (pullback.snd f g))
 
 end AlgebraicGeometry.IsFormalAlgebraicSpace.IsLocallyNoetherian

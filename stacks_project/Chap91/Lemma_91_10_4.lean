@@ -51,16 +51,6 @@ ringed topoi. After identifying underlying topoi as a same-site map π : 𝒪' �
 given 𝒪-modules ℱ, 𝒦 and an 𝒪-linear map c : ℐ ⊗ ℱ ⟶ 𝒦. Then there is a canonical
 class existenceObstruction π F K c in Ext ℱ 𝒦 2 whose vanishing is necessary and sufficient
 for a sequence 0 ⟶ 𝒦 ⟶ ℱ' ⟶ ℱ ⟶ 0 as in 91.10.0.1 with c_ℱ' = c. -/
-@[stacks 08MF] #check
-  (SheafOfModules.RingedSite.FirstOrderThickening.ModuleExtension.existenceObstruction_eq_zero_iff π :
-    (F K : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪) →
-    (c : moduleTensor (ideal π) F ⟶ K) →
-      (existenceObstruction π F K c = 0 ↔
-        ∃ (M : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪')
-          (a : (restrictionAlong π).obj K ⟶ M)
-          (b : M ⟶ (restrictionAlong π).obj F) (hab : a ≫ b = 0)
-          (hS : (ShortComplex.mk a b hab).ShortExact),
-          infMap hπ.isSquareZero (ofMaps π K M F a b hab hS) = c))
 
 end ModuleExtension
 end SheafOfModules.RingedSite.FirstOrderThickening

@@ -23,52 +23,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-#check (AlgebraicGeometry.AlgebraicStack.FieldValuedPoint.toHom :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S} (p : FieldValuedPoint X),
-    (AlgebraicSpace.ofOver p.overObj).toGroupoids ⟶ X)
-
-#check (AlgebraicGeometry.AlgebraicStack.FieldValuedPoint.toHom_eq :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    (p : FieldValuedPoint X),
-    p.toHom = (AlgebraicSpace.ofOverSliceEquiv p.overObj).hom ≫ p.hom)
-
-#check (AlgebraicGeometry.AlgebraicStack.automorphismGroup :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    (p : FieldValuedPoint X),
-    GroupoidsOver S)
-
-#check (AlgebraicGeometry.AlgebraicStack.automorphismGroup_eq :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    (p : FieldValuedPoint X),
-    automorphismGroup p = isomApex p.toHom p.toHom)
-
-#check (AlgebraicGeometry.AlgebraicStack.automorphismGroup.structureHom :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    (p : FieldValuedPoint X),
-    automorphismGroup p ⟶ (AlgebraicSpace.ofOver p.overObj).toGroupoids)
-
-#check (AlgebraicGeometry.AlgebraicStack.automorphismGroup.structureHom_eq :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    (p : FieldValuedPoint X),
-    automorphismGroup.structureHom p =
-      TwoFibreProduct.fst.{u + 1, u, u + 1, u}
-        (diagonal.{u + 1, u, u + 1}
-          (AlgebraicSpace.ofOver p.overObj).toGroupoids)
-        (toSelfProduct p.toHom p.toHom))
-
-#check (AlgebraicGeometry.AlgebraicStack.automorphismGroup.Has :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    (P : MorphismProperty (AlgebraicSpace S)) (p : FieldValuedPoint X),
-    Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.automorphismGroup.Has_iff :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    (P : MorphismProperty (AlgebraicSpace S)) (p : FieldValuedPoint X),
-    automorphismGroup.Has P p ↔
-      ∀ (G : AlgebraicSpace S) (g : G ⟶ AlgebraicSpace.ofOver p.overObj),
-        RepresentsBaseChange (automorphismGroup.structureHom p)
-          (AlgebraicSpace.ofOverSliceEquiv p.overObj).inv G g → P g)
-
 #check (AlgebraicGeometry.AlgebraicStack.IsInvariantUnderGroundFieldExtension :
     ∀ {S : Scheme.{u}} (P : MorphismProperty (AlgebraicSpace S)), Prop)
 
@@ -83,9 +37,5 @@ namespace AlgebraicGeometry.AlgebraicStack
     (sq : IsPullback g h
       (AlgebraicSpace.ofOverHomMk (FieldExtension.specMap k K) hσ) f),
     P f ↔ P g)
-
-#check (AlgebraicGeometry.AlgebraicStack.isFinite_isInvariantUnderGroundFieldExtension :
-    ∀ {S : Scheme.{u}},
-    IsInvariantUnderGroundFieldExtension (@AlgebraicSpace.IsFinite S))
 
 end AlgebraicGeometry.AlgebraicStack

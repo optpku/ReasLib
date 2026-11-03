@@ -57,12 +57,6 @@ end Scheme
 
 namespace Scheme.Hom
 
-/-- Every generic point of the relative normalization of a quasi-compact and
-quasi-separated morphism is the image of a generic point of its source. -/
-theorem surjOn_genericPoints_toNormalization
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f] :
-    Set.SurjOn f.toNormalization (genericPoints Y) (genericPoints f.normalization) := sorry
-
 end Scheme.Hom
 
 end AlgebraicGeometry

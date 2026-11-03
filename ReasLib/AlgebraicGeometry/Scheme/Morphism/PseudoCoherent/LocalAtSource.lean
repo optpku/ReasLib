@@ -21,12 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.PseudoCoherent
 
-/-- Pseudo-coherence of scheme morphisms is local at the source for the syntomic
-precoverage. -/
-instance isLocalAtSourceSyntomic :
-    CategoryTheory.MorphismProperty.IsLocalAtSource
-      (@AlgebraicGeometry.PseudoCoherent :
-        CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.bigSyntomicPrecoverage := sorry
-
 end AlgebraicGeometry.PseudoCoherent

@@ -21,8 +21,3 @@ instance selection remains.
 
 @[expose] public section
 
-@[stacks 00R7 "module clause"]
-#check @Module.Flat.ClosedFiber.of_essFinitePresentation
-
-@[stacks 00R7 "ring-map clause"]
-#check @RingHom.Flat.ClosedFiber.of_essFinitePresentation

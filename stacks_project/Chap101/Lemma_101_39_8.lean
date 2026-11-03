@@ -20,10 +20,4 @@ universe u
 satisfy the uniqueness part of the valuative criterion is another morphism
 of algebraic stacks which satisfies the uniqueness part of the valuative
 criterion. -/
-@[stacks 0CLI] #check
-  (AlgebraicGeometry.AlgebraicStack.ValuativeCriterion.Uniqueness.comp :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-      (f : X ⟶ Y) (g : Y ⟶ Z)
-      [ValuativeCriterion.Uniqueness f] [ValuativeCriterion.Uniqueness g],
-      ValuativeCriterion.Uniqueness (f ≫ g))
+

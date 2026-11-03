@@ -45,21 +45,6 @@ variable [HasSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪 : Sheaf J CommRingCat.{max u v}}
 
-/-- DG homotopy quasi-isomorphisms satisfy the intrinsic saturation axiom. -/
-instance hasSaturationAxiom (𝒜 : DGA(𝒪)) :
-    (Homotopy.quasiIso 𝒜).HasSaturationAxiom := sorry
-
-/-- DG homotopy quasi-isomorphisms form a saturated multiplicative system. -/
-@[stacks 0FT4]
-instance isSaturatedMultiplicativeSystem (𝒜 : DGA(𝒪)) :
-    (Homotopy.quasiIso 𝒜).IsSaturatedMultiplicativeSystem := sorry
-
-/-- DG homotopy quasi-isomorphisms are compatible with the triangulated structure. -/
-@[stacks 0FT4]
-instance isCompatibleWithTriangulation (𝒜 : DGA(𝒪)) :
-    (Homotopy.quasiIso 𝒜).IsCompatibleWithTriangulation := sorry
-
 end
-
 
 end SheafOfModules.RingedSite.DifferentialGradedModule.Homotopy.QuasiIso

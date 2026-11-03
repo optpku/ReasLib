@@ -65,33 +65,9 @@ def IsPseudoCoherent (K : DerivedCategory (ModuleCat R)) : Prop :=
 
 namespace IsMPseudoCoherent
 
-/-- An `m`-pseudo-coherent object is `n`-pseudo-coherent for every `m ≤ n`. -/
-@[stacks 064Q "monotonicity of the pseudo-coherence bound"]
-theorem mono {K : DerivedCategory (ModuleCat R)} {m n : ℤ}
-    (hK : K.IsMPseudoCoherent m) (hmn : m ≤ n) :
-    K.IsMPseudoCoherent n := sorry
-
-/-- Transport `m`-pseudo-coherence across an isomorphism of derived module objects. -/
-@[stacks 064Q "m-pseudo-coherence is invariant under isomorphism"]
-theorem ofIso {K L : DerivedCategory (ModuleCat R)} (e : K ≅ L) {m : ℤ}
-    (hK : K.IsMPseudoCoherent m) :
-    L.IsMPseudoCoherent m := sorry
-
-/-- `m`-pseudo-coherence of derived module objects is invariant under isomorphism. -/
-@[stacks 064Q "m-pseudo-coherence is invariant under isomorphism"]
-instance closedUnderIsomorphisms (m : ℤ) :
-    ObjectProperty.IsClosedUnderIsomorphisms
-      (fun K : DerivedCategory (ModuleCat R) ↦ K.IsMPseudoCoherent m) := sorry
-
 end IsMPseudoCoherent
 
 namespace IsPseudoCoherent
-
-/-- Pseudo-coherence of derived module objects is invariant under isomorphism. -/
-@[stacks 064Q "pseudo-coherence is invariant under isomorphism"]
-instance closedUnderIsomorphisms :
-    ObjectProperty.IsClosedUnderIsomorphisms
-      (IsPseudoCoherent : ObjectProperty (DerivedCategory (ModuleCat R))) := sorry
 
 end IsPseudoCoherent
 

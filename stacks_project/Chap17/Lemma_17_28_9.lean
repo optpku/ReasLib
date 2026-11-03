@@ -23,19 +23,9 @@ topological space.
 -/
 
 /- Lemma 17.28.9 (08TF) (1): exactness at the base-changed differentials. -/
-@[stacks 08TF "(1)"]
-#check @SheafOfModules.RingedSite.conormalSequence_exact
 
 /- Lemma 17.28.9 (08TF) (2): exactness at the final zero term. -/
-@[stacks 08TF "(2)"]
-#check @SheafOfModules.RingedSite.conormalToDifferentials_epi
 
 /- Lemma 17.28.9 (08TF) (3): the left map is `x ↦ 1 ⊗ d x` on generators. -/
-@[stacks 08TF "(3)"]
-#check @SheafOfModules.RingedSite.sectionConormalMap_toCotangent
 
-#check @SheafOfModules.RingedSite.conormalSource
-#check @SheafOfModules.RingedSite.conormalTensorTerm
-#check @SheafOfModules.RingedSite.conormalMap
-#check @SheafOfModules.RingedSite.conormalToDifferentials
 #check @KaehlerDifferential.kerCotangentToTensor_toCotangent

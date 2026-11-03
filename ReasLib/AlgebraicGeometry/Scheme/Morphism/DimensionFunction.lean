@@ -38,11 +38,4 @@ theorem relativeDimensionFunction_congr {X S : Scheme.{u}}
   subst g
   rfl
 
-/-- A locally finite-type morphism to a universally catenary scheme pulls a dimension function
-on the target back to a dimension function after adding residue-field transcendence degree. -/
-instance instIsDimensionFunctionRelativeDimensionFunction
-    {X S : Scheme.{u}} (f : X ⟶ S) [UniversallyCatenary S] [LocallyOfFiniteType f]
-    (δ : S → ℤ) [IsDimensionFunction δ] :
-    IsDimensionFunction (f.relativeDimensionFunction δ) := sorry
-
 end AlgebraicGeometry.Scheme.Hom

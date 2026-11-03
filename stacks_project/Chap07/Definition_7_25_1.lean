@@ -25,8 +25,6 @@ variable [∀ F : (Over U)ᵒᵖ ⥤ Type (max u v),
 
 /- Definition 7.25.1 (2): the morphism of topoi `J.localizationMorphism U` from `Sh(J.over U)`
 to `Sh(J)` is the localization morphism. -/
-@[stacks 00Y0] #check (CategoryTheory.GrothendieckTopology.localizationMorphism J U :
-  MorphismOfTopoiIn J (J.over U))
 
 /- Definition 7.25.1 (1): the site `J.over U` is the localization of the site `J` at the
 object `U`. -/
@@ -35,15 +33,9 @@ object `U`. -/
 
 /- Definition 7.25.1 (3): the functor `(J.localizationMorphism U).pushforward` is the
 direct image functor. -/
-@[stacks 00Y0] #check (CategoryTheory.LeftExactAdjunction.pushforward
-  (CategoryTheory.GrothendieckTopology.localizationMorphism J U) :
-  Sheaf (J.over U) (Type (max u v)) ⥤ Sheaf J (Type (max u v)))
 
 /- Definition 7.25.1 (4): for a sheaf `F` on `J`, the sheaf
 `(J.localizationMorphism U).inverseImage.obj F` is the restriction of `F` to `J.over U`. -/
-@[stacks 00Y0] #check (CategoryTheory.LeftExactAdjunction.inverseImage
-  (CategoryTheory.GrothendieckTopology.localizationMorphism J U) :
-  Sheaf J (Type (max u v)) ⥤ Sheaf (J.over U) (Type (max u v)))
 
 variable [∀ G : (Over U)ᵒᵖ ⥤ Type (max u v), (Over.forget U).op.HasLeftKanExtension G]
 variable [HasWeakSheafify J (Type (max u v))]

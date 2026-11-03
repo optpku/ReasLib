@@ -28,33 +28,3 @@ noncomputable section
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsEffectiveCartierDivisor :
-    {S : Scheme.{u}} → {D X : AlgebraicSpace S} → (D ⟶ X) → Prop)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.isEffectiveCartierDivisor_iff :
-    ∀ {S : Scheme.{u}} {D X : AlgebraicSpace S} (i : D ⟶ X),
-      IsEffectiveCartierDivisor i ↔
-        IsClosedImmersion i ∧ isInvertibleObject (Hom.idealSheaf i))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsEffectiveCartierDivisor.invertibleIdealSheaf :
-    ∀ {S : Scheme.{u}} {D X : AlgebraicSpace S} {i : D ⟶ X}
-      [IsEffectiveCartierDivisor i], isInvertibleObject (Hom.idealSheaf i))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.isEffectiveCartierDivisor_top :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S},
-      IsEffectiveCartierDivisor
-        (ClosedSubspace.ofQuasiCoherentIdeal (⊤ : IdealSubobject X)).ι)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsEffectiveCartierDivisor.isLocallyPrincipal :
-    ∀ {S : Scheme.{u}} {D X : AlgebraicSpace S} (i : D ⟶ X)
-      [IsEffectiveCartierDivisor i], IsLocallyPrincipal i)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.isEffectiveCartierDivisor_iff :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (Z : ClosedSubspace X),
-      IsEffectiveCartierDivisor Z.ι ↔ isInvertibleObject (Hom.idealSheaf Z.ι))

@@ -39,17 +39,6 @@ variable {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M]
 namespace RingTheory.Sequence
 
 omit [IsNoetherianRing R] [Module.Finite R M] in
-/-- Helper for Chap10 Lemma 10 69 4: an `A`-linear map that is an `R`-localization is also a
-localization at the image submonoid in the intermediate algebra `A`. -/
-lemma isLocalizedModule_algebraMapSubmonoid_of_restrictScalars
-    {A : Type*} [CommSemiring A] [Algebra R A]
-    {N₀ : Type*} [AddCommMonoid N₀] [Module A N₀] [Module R N₀] [IsScalarTower R A N₀]
-    {N₁ : Type*} [AddCommMonoid N₁] [Module A N₁] [Module R N₁] [IsScalarTower R A N₁]
-    {T : Submonoid R} (f : N₀ →ₗ[A] N₁)
-    [IsLocalizedModule T (f.restrictScalars R)] :
-    IsLocalizedModule (Algebra.algebraMapSubmonoid A T) f := sorry
-
-omit [IsNoetherianRing R] [Module.Finite R M] in
 /-- Helper for Lemma 10.69.4: localizing the quotient `M / (Ideal.ofList xs) M` agrees with
 quotienting the localized module by the localized ideal image. -/
 noncomputable def localized_ofList_smul_top_quotient_equiv
@@ -69,16 +58,6 @@ noncomputable def localized_ofList_smul_top_quotient_equiv
   -- explicit ideal rewrite above.
   exact (localizedQuotientEquiv S (Ideal.ofList xs • ⊤ : Submodule R M)).symm ≪≫ₗ
     Submodule.quotEquivOfEq _ _ hlocalized
-
-omit [IsNoetherianRing R] [Module.Finite R M] in
-/-- Helper for Lemma 10.69.4: the quotient-localization comparison sends the localized class of
-`m` to the class of the localized numerator. -/
-lemma localized_ofList_smul_top_quotient_equiv_apply_mk
-    (xs : List R) (S : Submonoid R) (m : M) :
-    localized_ofList_smul_top_quotient_equiv (M := M) xs S
-      (LocalizedModule.mkLinearMap S (M ⧸ (Ideal.ofList xs • ⊤ : Submodule R M))
-        (Submodule.Quotient.mk m)) =
-        Submodule.Quotient.mk (LocalizedModule.mkLinearMap S M m) := sorry
 
 omit [IsNoetherianRing R] [Module.Finite R M] in
 /-- Helper for Lemma 10.69.4: localizing the quotient ring `R / Ideal.ofList xs` at the image of
@@ -102,60 +81,6 @@ noncomputable def localized_ofList_quotientRing_ringEquiv
   -- First identify the localization of `R / J`, then rewrite the target ideal to the literal
   -- localized list ideal.
   exact eLoc.toRingEquiv.trans (Ideal.quotEquivOfEq hIS)
-
-omit [IsNoetherianRing R] [Module.Finite R M] in
-/-- Helper for Chap10 Lemma 10 69 4: the quotient of the localized module by the localized
-`Ideal.ofList xs` action is annihilated by the localized list ideal. -/
-lemma localized_ofList_smul_top_quotient_isTorsionBySet
-    (xs : List R) (S : Submonoid R) :
-    Module.IsTorsionBySet (Localization S)
-      ((LocalizedModule S M) ⧸
-        (Ideal.ofList (xs.map (algebraMap R (Localization S))) • ⊤ :
-          Submodule (Localization S) (LocalizedModule S M)))
-      (Ideal.ofList (xs.map (algebraMap R (Localization S)))) := sorry
-
-omit [IsNoetherianRing R] [Module.Finite R M] in
-/-- Helper for Chap10 Lemma 10 69 4: under the transported quotient-ring localization algebra,
-a denominator-`1` class from `R / Ideal.ofList xs` maps to the matching class in the localized
-quotient ring. -/
-lemma localized_ofList_quotientRing_algebraMap_mk
-    (xs : List R) (S : Submonoid R) (r : R) :
-    let J : Ideal R := Ideal.ofList xs
-    let JS : Ideal (Localization S) := Ideal.ofList (xs.map (algebraMap R (Localization S)))
-    let Q : Type u := R ⧸ J
-    let Qloc : Type u := Localization (Algebra.algebraMapSubmonoid Q S)
-    let Qs : Type u := (Localization S) ⧸ JS
-    let eCoeff := localized_ofList_quotientRing_ringEquiv (R := R) xs S
-    letI : Algebra Q Qs := (eCoeff.toRingHom.comp (algebraMap Q Qloc)).toAlgebra
-    algebraMap Q Qs (Ideal.Quotient.mk J r) =
-      Ideal.Quotient.mk JS (algebraMap R (Localization S) r) := sorry
-
-omit [IsNoetherianRing R] [Module.Finite R M] in
-/-- Helper for Chap10 Lemma 10 69 4: the transported `R / Ideal.ofList xs`-action on the
-localized quotient module has the expected denominator-`1` formula on quotient representatives. -/
-lemma localized_ofList_smul_top_quotient_mk_smul
-    (xs : List R) (S : Submonoid R) (r : R) (y : LocalizedModule S M) :
-    let J : Ideal R := Ideal.ofList xs
-    let JS : Ideal (Localization S) := Ideal.ofList (xs.map (algebraMap R (Localization S)))
-    let Q : Type u := R ⧸ J
-    let Qloc : Type u := Localization (Algebra.algebraMapSubmonoid Q S)
-    let Qs : Type u := (Localization S) ⧸ JS
-    let T : Type (max u v) :=
-      (LocalizedModule S M) ⧸ (JS • ⊤ : Submodule (Localization S) (LocalizedModule S M))
-    let htors : Module.IsTorsionBySet (Localization S) T JS :=
-      localized_ofList_smul_top_quotient_isTorsionBySet (M := M) xs S
-    let instQs : Module Qs T := htors.module
-    let eCoeff := localized_ofList_quotientRing_ringEquiv (R := R) xs S
-    let instAlg : Algebra Q Qs := (eCoeff.toRingHom.comp (algebraMap Q Qloc)).toAlgebra
-    let instQ : Module Q T :=
-      @Module.compHom Qs Q T _ _ instQs _ (@algebraMap Q Qs _ _ instAlg)
-    letI : SMul Qs T := instQs.toSMul
-    letI : Module Qs T := instQs
-    letI : SMul Q T := instQ.toSMul
-    letI : Module Q T := instQ
-    letI : Algebra Q Qs := instAlg
-    (Ideal.Quotient.mk J r : Q) • (Submodule.Quotient.mk y : T) =
-      Submodule.Quotient.mk ((algebraMap R (Localization S) r) • y) := sorry
 
 omit [IsNoetherianRing R] [Module.Finite R M] in
 /-- Helper for Chap10 Lemma 10 69 4: localizing the polynomial ring over `R / Ideal.ofList xs`
@@ -307,53 +232,18 @@ noncomputable def localized_ofList_polynomial_linearEquiv
   -- Package the transported localization owner into the desired `R`-linear equivalence.
   exact IsLocalizedModule.iso S f
 
-omit [IsNoetherianRing R] [Module.Finite R M] in
-/-- Helper for Chap10 Lemma 10 69 4: the polynomial localization equivalence sends the localized
-denominator-`1` monomial to the matching monomial over the localized quotient ring. -/
-lemma localized_ofList_polynomial_linearEquiv_apply_mk_monomial
-    (xs : List R) (S : Submonoid R) (e : Fin xs.length →₀ ℕ) :
-    localized_ofList_polynomial_linearEquiv (R := R) xs S
-        (LocalizedModule.mkLinearMap S
-          (MvPolynomial (Fin xs.length) (R ⧸ Ideal.ofList xs))
-          (MvPolynomial.monomial e (1 : R ⧸ Ideal.ofList xs))) =
-      MvPolynomial.monomial e
-        (1 : (Localization S) ⧸ Ideal.ofList (xs.map (algebraMap R (Localization S)))) := sorry
-
-omit [IsNoetherianRing R] [Module.Finite R M] in
-/-- Helper for Chap10 Lemma 10 69 4: a localization over an algebra remains a localization after
-restricting scalars to the base ring and pulling the denominator back along the algebra map. -/
-lemma isLocalizedModule_restrictScalars_of_algebraMapSubmonoid
-    {A : Type*} [CommSemiring A] [Algebra R A]
-    {N₀ : Type*} [AddCommMonoid N₀] [Module A N₀] [Module R N₀] [IsScalarTower R A N₀]
-    {N₁ : Type*} [AddCommMonoid N₁] [Module A N₁] [Module R N₁] [IsScalarTower R A N₁]
-    {T : Submonoid R} (f : N₀ →ₗ[A] N₁)
-    [IsLocalizedModule (Algebra.algebraMapSubmonoid A T) f] :
-    IsLocalizedModule T (f.restrictScalars R) := sorry
-
-
 end RingTheory.Sequence
 
 end
 
 @[stacks 061Q "localized quotient module equivalence"]
 #check @RingTheory.Sequence.localized_ofList_smul_top_quotient_equiv
-@[stacks 061Q "localized module quotient action"]
-#check @RingTheory.Sequence.localized_ofList_smul_top_quotient_equiv_apply_mk
-@[stacks 061Q "localized quotient torsion"]
-#check @RingTheory.Sequence.localized_ofList_smul_top_quotient_isTorsionBySet
+
 @[stacks 061Q "localized quotient ring equivalence"]
 #check @RingTheory.Sequence.localized_ofList_quotientRing_ringEquiv
-@[stacks 061Q "localized quotient coefficient map"]
-#check @RingTheory.Sequence.localized_ofList_quotientRing_algebraMap_mk
-@[stacks 061Q "localized quotient scalar action"]
-#check @RingTheory.Sequence.localized_ofList_smul_top_quotient_mk_smul
+
 @[stacks 061Q "localized polynomial ring equivalence"]
 #check @RingTheory.Sequence.localized_ofList_polynomial_ringEquiv
 @[stacks 061Q "localized polynomial module equivalence"]
 #check @RingTheory.Sequence.localized_ofList_polynomial_linearEquiv
-@[stacks 061Q "localized polynomial monomial map"]
-#check @RingTheory.Sequence.localized_ofList_polynomial_linearEquiv_apply_mk_monomial
-@[stacks 061Q "algebra localization restriction"]
-#check @RingTheory.Sequence.isLocalizedModule_algebraMapSubmonoid_of_restrictScalars
-@[stacks 061Q "localization scalar restriction"]
-#check @RingTheory.Sequence.isLocalizedModule_restrictScalars_of_algebraMapSubmonoid
+

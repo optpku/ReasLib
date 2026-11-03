@@ -35,73 +35,8 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.Hom
 
 variable {S : Scheme.{u}} {B X : AlgebraicSpace S}
-  [UniversallyCatenary B] [IsQuasiSeparated B]
+   [IsQuasiSeparated B]
 variable (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-variable (δ : Points B → ℤ) [IsDimensionFunction δ]
-variable [IsIntegral X]
-
-/-- The subgroup of cycles of degree `dim_δ(X) - 1` on an integral algebraic space. -/
-noncomputable abbrev codimOneCycleGroup :
-    AddSubgroup (Function.locallyFinsupp (Points X) ℤ) :=
-  cycleGroup f δ (deltaDimension f δ (univIrreducibleClosed X) - 1)
-
-/-- The canonical Chow group in degree `dim_δ(X) - 1` on an integral algebraic space. -/
-noncomputable abbrev codimOneChowGroup :=
-  chowGroup f δ (deltaDimension f δ (univIrreducibleClosed X) - 1)
-
-/-- The Chow class of a cycle of degree `dim_δ(X) - 1`, extended by zero to
-locally finite cycles outside that degree subgroup. -/
-noncomputable def chowClass (α : Function.locallyFinsupp (Points X) ℤ) :
-    codimOneChowGroup f δ :=
-  @dite (codimOneChowGroup f δ) (α ∈ codimOneCycleGroup f δ)
-    (Classical.propDecidable _)
-    (fun h ↦ chowMk f δ (deltaDimension f δ (univIrreducibleClosed X) - 1) ⟨α, h⟩)
-    (fun _ ↦ 0)
-
-/-- On cycles of degree `dim_δ(X) - 1`, the totalized Chow class is the
-canonical quotient map. -/
-theorem chowClass_eq_mk (α : Function.locallyFinsupp (Points X) ℤ)
-    (hα : α ∈ codimOneCycleGroup f δ) :
-    chowClass f δ α =
-      chowMk f δ (deltaDimension f δ (univIrreducibleClosed X) - 1) ⟨α, hα⟩ := by
-  simp only [chowClass, dif_pos hα]
-
-/-- The generic point of the whole integral space is a generic point of an
-irreducible component. -/
-private theorem firstChernFundamental_generic_mem :
-    genericPoint_of_good f (univIrreducibleClosed X) ∈ genericPoints X :=
-  sorry
-
-/-- The first Chern class of an invertible module capped with the fundamental
-cycle, constructed as the Chow class of its generic meromorphic section divisor. -/
-noncomputable def firstChernCapFundamental (L : X.Modules) [isInvertibleObject L] :
-    codimOneChowGroup f δ :=
-  let s := @MeromorphicConstruction.GenericSection.sectionValue S X inferInstance
-    (IsQuasiSeparated.of_quasiSeparated f)
-    (genericPoint_of_good f (univIrreducibleClosed X))
-    (by exact firstChernFundamental_generic_mem f) L inferInstance
-  let hs := @MeromorphicConstruction.GenericSection.sectionValue_regular S X inferInstance
-    (IsQuasiSeparated.of_quasiSeparated f)
-    (genericPoint_of_good f (univIrreducibleClosed X))
-    (by exact firstChernFundamental_generic_mem f) L inferInstance
-  chowMk f δ (deltaDimension f δ (univIrreducibleClosed X) - 1)
-    ⟨meromorphicSectionDivisorCycle f δ s hs, meromorphicSectionDivisorCycle_mem f δ s hs⟩
-
-/-- Divisor cycles of two regular meromorphic sections of the same invertible
-module have the same class in the canonical Chow group. -/
-theorem meromorphicSectionDivisorCycle_chowClass_eq {L : X.Modules}
-    [isInvertibleObject L] (s t : meromorphicSections X L)
-    (hs : IsRegularMeromorphicSection X L s) (ht : IsRegularMeromorphicSection X L t) :
-    chowClass f δ (meromorphicSectionDivisorCycle f δ s hs) =
-      chowClass f δ (meromorphicSectionDivisorCycle f δ t ht) :=
-  sorry
-
-/-- The first Chern class capped with the fundamental cycle equals the Chow
-class of the divisor of any regular meromorphic section of the invertible module. -/
-theorem firstChernCapFundamental_eq (L : X.Modules) [isInvertibleObject L]
-    (s : meromorphicSections X L) (hs : IsRegularMeromorphicSection X L s) :
-    firstChernCapFundamental f δ L =
-      chowClass f δ (meromorphicSectionDivisorCycle f δ s hs) :=
-  sorry
+variable (δ : Points B → ℤ) 
 
 end AlgebraicGeometry.AlgebraicSpace.Hom

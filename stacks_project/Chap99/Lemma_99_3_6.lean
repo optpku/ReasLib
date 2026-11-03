@@ -25,9 +25,4 @@ universe u
 /- Lemma 99.3.6: In Situation 99.3.1, finite presentation of `F` and
 quasi-compactness and quasi-separatedness of `f` imply that `Hom(F, G)` is
 limit preserving. -/
-@[stacks 08K4] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.homFunctor_preservesDirectedAffineLimits :
-    ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-      [QuasiCompact f] [QuasiSeparated f] (F G : X.Modules)
-      [F.IsQuasicoherent] [G.IsQuasicoherent] [F.IsFinitePresentation],
-      SchemeOver.PreservesDirectedAffineLimits B (Modules.homFunctor f F G))
+

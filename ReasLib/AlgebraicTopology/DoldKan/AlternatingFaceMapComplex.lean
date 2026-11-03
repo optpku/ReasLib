@@ -41,34 +41,4 @@ def evalIso (n : ℕ) :
       (evaluation SimplexCategoryᵒᵖ A).obj (Opposite.op ⦋n⦌) :=
   Iso.refl _
 
-/-- The alternating face map complex preserves limits of any shape that exists in the
-coefficient category. -/
-@[stacks 0195 "alternating face map complex preserves limits"]
-instance preservesLimitsOfShape (J : Type w) [Category.{w'} J] [HasLimitsOfShape J A] :
-    PreservesLimitsOfShape J (AlgebraicTopology.alternatingFaceMapComplex A) := sorry
-
-/-- The alternating face map complex preserves colimits of any shape that exists in the
-coefficient category. -/
-@[stacks 0195 "alternating face map complex preserves colimits"]
-instance preservesColimitsOfShape (J : Type w) [Category.{w'} J] [HasColimitsOfShape J A] :
-    PreservesColimitsOfShape J (AlgebraicTopology.alternatingFaceMapComplex A) := sorry
-
-/-- The alternating face map complex preserves finite limits whenever the coefficient category
-has finite limits. -/
-@[stacks 0195 "alternating face map complex preserves finite limits"]
-instance preservesFiniteLimits [HasFiniteLimits A] :
-    PreservesFiniteLimits (AlgebraicTopology.alternatingFaceMapComplex A) := sorry
-
-/-- The alternating face map complex preserves finite colimits whenever the coefficient category
-has finite colimits. -/
-@[stacks 0195 "alternating face map complex preserves finite colimits"]
-instance preservesFiniteColimits [HasFiniteColimits A] :
-    PreservesFiniteColimits (AlgebraicTopology.alternatingFaceMapComplex A) := sorry
-
-/-- The alternating face map complex, bundled as an exact functor. -/
-@[stacks 0195 "bundled exact alternating face map complex"]
-noncomputable def exactFunctor [HasFiniteLimits A] [HasFiniteColimits A] :
-    SimplicialObject A ⥤ₑ ChainComplex A ℕ :=
-  ExactFunctor.of (AlgebraicTopology.alternatingFaceMapComplex A)
-
 end AlgebraicTopology.alternatingFaceMapComplex

@@ -58,34 +58,4 @@ def cutOutByCountable {A : Type u} [CommRing A]
     (T : Closeds (Spec (.of A))) : Prop :=
   ∃ s : Set A, s.Countable ∧ T = zeroLocusCloseds (Ideal.span s)
 
-/-- `cutOutByCountable T` is equivalent to `T = V(f i)` for a countable family
-of functions `f : ι → A`. -/
-theorem cutOutByCountable_iff {A : Type u} [CommRing A]
-    (T : Closeds (Spec (.of A))) :
-    cutOutByCountable T ↔
-      ∃ (ι : Type u) (_ : Countable ι) (f : ι → A),
-        T = zeroLocusCloseds (Ideal.span (Set.range f)) :=
-  sorry
-
-/-- The completion of an affine scheme along a closed subset is countably
-indexed if and only if the ideals with that zero locus admit a nested
-countable cofinal family. -/
-theorem isCountablyIndexedAffine_completionAlong_iff {S : Scheme.{u}}
-    {A : Type u} [CommRing A] (structureHom : Spec (.of A) ⟶ S)
-    (T : Closeds (Spec (.of A))) :
-    IsCountablyIndexedAffine (affineCompletionAlong structureHom T) ↔
-      IsCountablyIndexedAlong T :=
-  sorry
-
-/-- A countably indexed affine completion along a closed subset cut out by
-countably many functions is adic*, with a finitely generated ideal of
-definition. -/
-theorem isAdicStarAffine_of_countablyIndexedAlong {S : Scheme.{u}}
-    {A : Type u} [CommRing A] (structureHom : Spec (.of A) ⟶ S)
-    (T : Closeds (Spec (.of A)))
-    [IsCountablyIndexedAffine (affineCompletionAlong structureHom T)]
-    (hgen : cutOutByCountable T) :
-    IsAdicStarAffine (affineCompletionAlong structureHom T) :=
-  sorry
-
 end AlgebraicGeometry.AffineFormalAlgebraicSpace

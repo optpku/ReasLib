@@ -24,13 +24,6 @@ namespace CategoryTheory
 
 namespace Limits.CategoricalPullback
 
-/-- A categorical pullback of groupoids is again a groupoid. -/
-instance isGroupoid
-    {A : Type uA} [Category.{vA} A]
-    {B : Type uB} [Category.{vB} B]
-    {T : Type uT} [Category.{vT} T]
-    (L : A ⥤ T) (R : B ⥤ T) [IsGroupoid A] [IsGroupoid B] :
-    IsGroupoid (Limits.CategoricalPullback L R) := sorry
 /- Proof strategy: use `Limits.CategoricalPullback.isIso_iff`; both components of every
 pullback morphism are isomorphisms because the two source categories are groupoids. -/
 

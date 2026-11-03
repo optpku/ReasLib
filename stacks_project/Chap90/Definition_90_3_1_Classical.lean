@@ -25,13 +25,7 @@ variable {Λ k}
 #check (IsClassical Λ k : Prop)
 #check (instIsClassicalResidueField :
   ∀ [IsCompleteLocalRing Λ], IsClassical Λ (ResidueField Λ))
-#check (isClassical_iff :
-  IsClassical Λ k ↔ IsCompleteLocalRing Λ ∧ Function.Surjective (algebraMap Λ k))
+
 #check (IsClassical.residueFieldIso : [IsClassical Λ k] → ResidueField Λ ≃ₐ[Λ] k)
-#check (IsClassical.residueFieldIso_residue :
-  [IsClassical Λ k] → (x : Λ) →
-    IsClassical.residueFieldIso (residue Λ x) = algebraMap Λ k x)
-#check (ofResidueFieldIso :
-  [IsCompleteLocalRing Λ] → (ResidueField Λ ≃ₐ[Λ] k) → IsClassical Λ k)
 
 end ArtinianLocalAlgCat

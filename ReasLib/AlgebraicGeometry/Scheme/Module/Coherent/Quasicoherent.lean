@@ -27,10 +27,4 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} [IsLocallyNoetherian X]
 
-/-- A coherent module on a locally Noetherian scheme is canonically quasi-coherent. -/
-instance instIsQuasicoherentOfIsCoherent
-    (ℱ : X.Modules) [ℱ.IsCoherent] :
-    ℱ.IsQuasicoherent :=
-  (isCoherent_iff_isQuasicoherent_and_isFiniteType ℱ).mp inferInstance |>.1
-
 end AlgebraicGeometry.Scheme.Modules

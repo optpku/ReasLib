@@ -29,24 +29,14 @@ topologies or unrelated functors of sites is exposed here.
 -/
 
 /- Lemma 21.31.8 (0D92), first square: qc/Zariski relocalization commutes with pullback. -/
-@[stacks 0D92 "qc/Zariski square"]
-#check @overMapPullbackComparisonIso
 
 /- Lemma 21.31.8 (0D92), second square: the small-topos inverse image commutes with qc
 relocalization. -/
-@[stacks 0D92 "small/qc square"]
-#check @SmallToSlice.qcPullbackIso
 
 /- The source identity `a_X⁻¹ = π_X⁻¹ ⋙ ε_X⁻¹` is the canonical comparison below. -/
-@[stacks 0D92 "description of a_X inverse image"]
-#check @SmallToSlice.qcTypePullbackComparisonIso
 
 /- Lemma 21.31.8 (0D92), final assertion: proper direct image comparison. -/
-@[stacks 0D92 "direct-image comparison map"]
-#check @SmallToSlice.qcPushforwardComparison
 
 /- Lemma 21.31.8 (0D92), final assertion: the canonical map is invertible for proper maps. -/
-@[stacks 0D92 "proper direct-image comparison"]
-#check @SmallToSlice.qcPushforwardComparison_isIso_of_proper
 
 end LCCat

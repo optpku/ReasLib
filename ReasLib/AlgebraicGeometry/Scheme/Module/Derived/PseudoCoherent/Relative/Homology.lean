@@ -28,16 +28,6 @@ namespace Scheme
 namespace ModuleDerived
 namespace IsMPseudoCoherentOver
 
-/-- A locally bounded-above derived module is relatively `m`-pseudo-coherent when its homology
-in every degree `i` is relatively `(m - i)`-pseudo-coherent. -/
-@[stacks 09UQ]
-theorem of_homology {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
-    (E : RingedSpace.ModuleDerived X.toRingedSpace) (m : ℤ)
-    (hE : E.IsLocallyBoundedAbove)
-    (hH : ∀ i : ℤ,
-      ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsMPseudoCoherentOver f (m - i)) :
-    IsMPseudoCoherentOver f E m := sorry
-
 end IsMPseudoCoherentOver
 end ModuleDerived
 end Scheme

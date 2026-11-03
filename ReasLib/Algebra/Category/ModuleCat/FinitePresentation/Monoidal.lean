@@ -23,18 +23,6 @@ variable (R : Type uR) [CommRing R]
 
 namespace isFinitePresentation
 
-/-- Tensor products of finitely presented modules remain finitely presented. -/
-theorem prop_tensor {M N : ModuleCat.{max uR uM} R}
-    (hM : isFinitePresentation.{uR, max uR uM} R M)
-    (hN : isFinitePresentation.{uR, max uR uM} R N) :
-    isFinitePresentation.{uR, max uR uM} R
-      (ModuleCat.of R (TensorProduct R M N)) := sorry
-
-/-- The full subcategory of finitely presented modules is monoidal under the
-usual tensor product. -/
-instance instIsMonoidal :
-    (isFinitePresentation.{uR, max uR uM} R).IsMonoidal := sorry
-
 end isFinitePresentation
 
 end ModuleCat

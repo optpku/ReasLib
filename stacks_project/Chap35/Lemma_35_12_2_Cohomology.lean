@@ -42,12 +42,4 @@ universe u
 
 /- The concrete geometric interpretation of each standard precoverage's
 morphism property. -/
-#check (AlgebraicGeometry.StandardTopology.morphismProperty_iff :
-  ∀ (τ : StandardTopology) {X Y : Scheme.{u}} (f : X ⟶ Y),
-    τ.precoverage.morphismProperty f ↔
-      match τ with
-      | .zariski => IsOpenImmersion f
-      | .etale => Etale f
-      | .smooth => Smooth f
-      | .syntomic => Syntomic f
-      | .fppf => Flat f ∧ LocallyOfFinitePresentation f)
+

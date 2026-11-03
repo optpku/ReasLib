@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.163.9 [stacks 033C]: canonical recall that normality ascends along a smooth algebra
 map. -/
-@[stacks 033C]
-#check @Algebra.Smooth.isNormalRing_of_normal
+

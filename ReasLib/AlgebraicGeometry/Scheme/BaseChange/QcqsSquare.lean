@@ -58,15 +58,4 @@ def IsQcqsPullbackSquare.ofIsPullback {X' X Y' Y : Scheme.{u}}
   compactSpaceY := hCompactY
   quasiSeparatedSpaceY := hQuasiSeparatedY
 
-/-- A square of schemes is a qcqs pullback square exactly when it is cartesian
-and each of its four vertices is quasi-compact and quasi-separated. -/
-theorem isQcqsPullbackSquare_iff {X' X Y' Y : Scheme.{u}}
-    (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y) :
-    IsQcqsPullbackSquare g' f' f g ↔
-      IsPullback g' f' f g ∧
-      CompactSpace X' ∧ QuasiSeparatedSpace X' ∧
-      CompactSpace X ∧ QuasiSeparatedSpace X ∧
-      CompactSpace Y' ∧ QuasiSeparatedSpace Y' ∧
-      CompactSpace Y ∧ QuasiSeparatedSpace Y := sorry
-
 end AlgebraicGeometry

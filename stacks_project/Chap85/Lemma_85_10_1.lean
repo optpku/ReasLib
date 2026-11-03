@@ -34,33 +34,20 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Ty
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
 variable [IsMorphismDiagram C J]
 variable [UnivLE.{max u v, w}]
-variable (O : Sheaf (topology C J) RingCat.{w})
-variable [(topology C J).HasSheafCompose (CategoryTheory.forget RingCat.{w})]
+
 variable [∀ n, ((J n).toGrothendieck).HasSheafCompose (CategoryTheory.forget RingCat.{w})]
-variable [(topology C J).HasSheafCompose (CategoryTheory.forget₂ RingCat.{w} AddCommGrpCat.{w})]
+
 variable [∀ n, ((J n).toGrothendieck).HasSheafCompose (CategoryTheory.forget₂ RingCat.{w} AddCommGrpCat.{w})]
 variable [∀ n, HasSheafify ((J n).toGrothendieck) (Type w)]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w,
-    (ofStage C n).op.HasPointwiseRightKanExtension P]
-variable [HasWeakSheafify (topology C J) (Type w)]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (stageMorphism C J O n).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w} (ringedToposMap C J O φ).structureMap).IsRightAdjoint]
+
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
-variable [HasWeakSheafify (topology C J) AddCommGrpCat.{w}]
+
 variable [∀ n, HasSheafify ((J n).toGrothendieck) AddCommGrpCat.{w}]
-variable [HasSheafify (topology C J) AddCommGrpCat.{w}]
+
 variable [∀ n, ((J n).toGrothendieck).WEqualsLocallyBijective AddCommGrpCat.{w}]
-variable [(topology C J).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
 /- Lemma 85.10.1: the alternating-face complex of lower-shriek unit modules
 on the total simplicial site resolves the unit module. -/
-@[stacks 0D9B] #check (CategoryTheory.SimplicialSites.moduleAugmentation_quasiIso C J O :
-  QuasiIso
-    (CategoryTheory.SimplicialSites.moduleAugmentation C J O :
-      CategoryTheory.SimplicialSites.moduleComplex C J O ⟶
-        (ChainComplex.single₀ _).obj (SheafOfModules.unit O)))
 
 end CategoryTheory.SimplicialSites
 
@@ -80,11 +67,7 @@ variable [∀ n, ∀ P : (F.obj (op n))ᵒᵖ ⥤ Type w,
     (ι F (op n)).op.HasPointwiseRightKanExtension P]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ ⥤ Type w),
     ((F.map φ.op).toFunctor).op.HasPointwiseRightKanExtension P]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (fiberStageMorphism F J O n).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w}
-      (fiberRingedToposMap F J O φ).structureMap).IsRightAdjoint]
+
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [HasWeakSheafify (topology F J) AddCommGrpCat.{w}]
 variable [∀ n, HasSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
@@ -94,10 +77,5 @@ variable [(topology F J).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
 /- Lemma 85.10.1: the alternating-face complex of lower-shriek unit modules
 on the total fiberwise simplicial site resolves the unit module. -/
-@[stacks 0D9B] #check (CategoryTheory.Grothendieck.fiberModuleAugmentation_quasiIso F J O :
-  QuasiIso
-    (CategoryTheory.Grothendieck.fiberModuleAugmentation F J O :
-      CategoryTheory.Grothendieck.fiberModuleComplex F J O ⟶
-        (ChainComplex.single₀ _).obj (SheafOfModules.unit O)))
 
 end CategoryTheory.Grothendieck

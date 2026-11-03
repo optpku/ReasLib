@@ -30,11 +30,6 @@ namespace AlgebraicGeometry.AlgebraicStack
 namespace Surjective
 
 /- Lemma 100.5.2: The composition of surjective morphisms is surjective. -/
-@[stacks 04ZT] #check (AlgebraicGeometry.AlgebraicStack.Surjective.comp :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [Surjective f] [Surjective g],
-    Surjective (f ≫ g))
 
 end Surjective
 

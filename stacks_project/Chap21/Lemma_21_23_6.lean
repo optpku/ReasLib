@@ -22,8 +22,6 @@ open RingedSite.Hom.ModuleDerived.Limit
 
 /- Lemma 21.23.6 (0D6L): the canonical stage projection is mono on sections of the indicated
 cohomology sheaf under the cofinal-cover hypotheses. -/
-@[stacks 0D6L]
-#check @stageProjection_mono_of_cofinal
 
 #check @CategoryTheory.IsDerivedLimit.stageProjection
-#check @RingedSite.Hom.ModuleSections.Underlying.cohomologyTower
+

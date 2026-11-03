@@ -41,28 +41,6 @@ noncomputable def homAddEquiv
   ((sheafificationAdjunction J AddCommGrpCat.{v}).homAddEquiv _ F).trans
     (CategoryTheory.FreeAbelianYoneda.homAddEquiv U F.1)
 
-/-- The additive free-abelian-representable Hom/evaluation equivalence commutes with
-postcomposition in the target sheaf. -/
-theorem homAddEquiv_comp
-    (U : C) {F G : Sheaf J AddCommGrpCat.{v}}
-    (α : obj J U ⟶ F) (f : F ⟶ G) :
-    homAddEquiv J U G (α ≫ f) = f.hom.app (op U) (homAddEquiv J U F α) := sorry
-
-/-- The additive free-abelian-representable Hom/evaluation equivalence commutes with restriction
-along a morphism of representing objects. -/
-theorem homAddEquiv_naturality
-    {U V : C} (f : U ⟶ V) (F : Sheaf J AddCommGrpCat.{v})
-    (α : obj J V ⟶ F) :
-    homAddEquiv J U F (map J f ≫ α) = F.obj.map f.op (homAddEquiv J V F α) := sorry
-
-/-- The inverse additive free-abelian-representable Hom/evaluation equivalence is natural in the
-target sheaf. -/
-theorem homAddEquiv_symm_naturality
-    (U : C) {F G : Sheaf J AddCommGrpCat.{v}} (f : F ⟶ G)
-    (s : F.obj.obj (op U)) :
-    (homAddEquiv J U G).symm (f.hom.app (op U) s) =
-      (homAddEquiv J U F).symm s ≫ f := sorry
-
 /-- Morphisms from the sheafified free abelian representable at `U` identify additively with
 sections over `U`. -/
 noncomputable def homSectionsEquiv
@@ -80,23 +58,5 @@ noncomputable abbrev sectionsHomEquiv
     ((sheafSections J AddCommGrpCat.{v}).obj (op U)).obj F ≃+
       (obj J U ⟶ F) :=
   (homSectionsEquiv J U F).symm
-
-/-- The sheafified free-abelian-representable Hom/sections equivalence commutes with
-postcomposition in the target sheaf. -/
-theorem homSectionsEquiv_comp
-    (U : C) {F G : Sheaf J AddCommGrpCat.{v}}
-    (α : obj J U ⟶ F) (f : F ⟶ G) :
-    homSectionsEquiv J U G (α ≫ f) =
-      ((sheafSections J AddCommGrpCat.{v}).obj (op U)).map f
-        (homSectionsEquiv J U F α) := sorry
-
-/-- The sections-to-Hom additive equivalence for the sheafified free abelian representable is
-natural in the target sheaf. -/
-theorem sectionsHomEquiv_naturality
-    (U : C) {F G : Sheaf J AddCommGrpCat.{v}} (f : F ⟶ G)
-    (s : ((sheafSections J AddCommGrpCat.{v}).obj (op U)).obj F) :
-    sectionsHomEquiv J U G
-        (((sheafSections J AddCommGrpCat.{v}).obj (op U)).map f s) =
-      sectionsHomEquiv J U F s ≫ f := sorry
 
 end CategoryTheory.GrothendieckTopology.FreeAbelianYoneda

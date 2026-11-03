@@ -38,19 +38,4 @@ noncomputable def lexProdValuation (k : Type u) [Field k] :
 noncomputable abbrev lexProdInteger (k : Type u) [Field k] :=
   (lexProdValuation k).integer
 
-/-- The rank-two lexicographic Hahn valuation integer ring over a field has
-finitely many prime ideals. -/
-instance instFinitePrimeSpectrum_lexProdInteger (k : Type u) [Field k] :
-    Finite (PrimeSpectrum (lexProdInteger k)) := sorry
-
-/-- The rank-two lexicographic Hahn valuation integer ring over a field has
-Krull dimension strictly greater than one. -/
-theorem one_lt_ringKrullDim_lexProdInteger (k : Type u) [Field k] :
-    1 < ringKrullDim (lexProdInteger k) := sorry
-
-/-- The rank-two lexicographic Hahn valuation integer ring over a field is
-not Noetherian. -/
-theorem not_isNoetherianRing_lexProdInteger (k : Type u) [Field k] :
-    ¬ IsNoetherianRing (lexProdInteger k) := sorry
-
 end HahnSeries

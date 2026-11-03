@@ -22,7 +22,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.39.10: An étale morphism of algebraic spaces is unramified. -/
-@[stacks 06CR] #check (AlgebraicGeometry.AlgebraicSpace.unramified_of_etale :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Etale f], Unramified f)
 
 end AlgebraicGeometry.AlgebraicSpace

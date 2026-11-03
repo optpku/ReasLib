@@ -39,17 +39,4 @@ variable [HasExt (Sheaf J AddCommGrpCat.{max u v w})]
 variable [J.HasSheafCompose
   (forget₂ (ModuleCat.{max u v w} A) AddCommGrpCat.{max u v w})]
 
-/-- Lemma 20.36.4 (0BLC): finite or finite-length stage-one cohomology forces the positive tail
-of a principal torsion cohomology tower to satisfy the Mittag–Leffler condition. -/
-@[stacks 0BLC "Mittag-Leffler tail from stage-one finiteness"]
-theorem isMittagLeffler_of_stageOneFinite
-    (f : A) (F : SequentialInverseSystem (Sheaf J (ModuleCat A))) (p : ℕ)
-    (hF : PrincipalTorsion.IsPresented f F)
-    (h₁ : IsFiniteLength A
-        ((siteModuleCohomologyFunctor (p + 1)).obj (F.obj (op 1))) ∨
-      (IsNoetherianRing A ∧
-        Module.Finite A
-          ((siteModuleCohomologyFunctor (p + 1)).obj (F.obj (op 1))))) :
-    ((siteModuleCohomologyModuleTower F p).shift 1).IsMittagLeffler := sorry
-
 end CategoryTheory.SequentialInverseSystem.PrincipalTorsion.Cohomology

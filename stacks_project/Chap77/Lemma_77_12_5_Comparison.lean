@@ -25,11 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules.ProperFlatFormalSystem
 
-/-- The transition from a pushed successor stage module to the preceding stage module. -/
-abbrev pushedStageSuccessor (S : ProperFlatFormalSystem) (n : ℕ) :=
-  pushforwardStep S n
-
-#check (pushedStageSuccessor : ∀ (S : ProperFlatFormalSystem) (n : ℕ),
-  S.pushforwardModule (n + 1) ⟶ S.pushforwardModule n)
-
 end AlgebraicGeometry.AlgebraicSpace.Modules.ProperFlatFormalSystem

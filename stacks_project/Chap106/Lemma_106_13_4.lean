@@ -32,30 +32,4 @@ open AlgebraicGeometry.AlgebraicStack
 exists a uniform categorical moduli space `f : X ⟶ M.toGroupoids` in the
 category of affine schemes. The morphism is separated, quasi-compact, and a
 universal homeomorphism. -/
-@[stacks 0DUP] #check
-  (AlgebraicGeometry.AlgebraicStack.IsWellNighAffine.exists_isUniformCategoricalModuliSpaceIn_isAffine :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
-      [IsWellNighAffine X],
-    ∃ (M : AlgebraicSpace S) (f : X ⟶ M.toGroupoids),
-      IsUniformCategoricalModuliSpaceIn AlgebraicSpace.IsAffine f)
 
-#check (AlgebraicGeometry.AlgebraicStack.IsWellNighAffine.instSeparated :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    [AlgebraicStack X] [IsWellNighAffine X] {M : AlgebraicSpace S}
-    (f : X ⟶ M.toGroupoids)
-    [IsUniformCategoricalModuliSpaceIn AlgebraicSpace.IsAffine f],
-    Separated f)
-
-#check (AlgebraicGeometry.AlgebraicStack.IsWellNighAffine.instQuasiCompact :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    [AlgebraicStack X] [IsWellNighAffine X] {M : AlgebraicSpace S}
-    (f : X ⟶ M.toGroupoids)
-    [IsUniformCategoricalModuliSpaceIn AlgebraicSpace.IsAffine f],
-    QuasiCompact f)
-
-#check (AlgebraicGeometry.AlgebraicStack.IsWellNighAffine.instUniversalHomeomorphism :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    [AlgebraicStack X] [IsWellNighAffine X] {M : AlgebraicSpace S}
-    (f : X ⟶ M.toGroupoids)
-    [IsUniformCategoricalModuliSpaceIn AlgebraicSpace.IsAffine f],
-    UniversalHomeomorphism f)

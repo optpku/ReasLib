@@ -35,39 +35,3 @@ open ComplexShape
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mayerVietorisPushforwardShortComplex :
-  ∀ {S : Scheme.{u}} {U V X : AlgebraicSpace S}
-    (j : U ⟶ X) [Etale j] (f : V ⟶ X) [Etale f] (F : X.Modules),
-    ShortComplex X.Modules)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mayerVietorisPushforwardιDerived :
-  ∀ {S : Scheme.{u}} {U V X : AlgebraicSpace S}
-    (j : U ⟶ X) [Etale j] (f : V ⟶ X) [Etale f] (E : ModuleDerived X),
-    E ⟶ biprod ((pushforwardDerived j).obj ((restrictFunctorDerived j).obj E))
-      ((pushforwardDerived f).obj ((restrictFunctorDerived f).obj E)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mayerVietorisPushforwardπDerived :
-  ∀ {S : Scheme.{u}} {U V X : AlgebraicSpace S}
-    (j : U ⟶ X) [Etale j] (f : V ⟶ X) [Etale f] (E : ModuleDerived X),
-    biprod ((pushforwardDerived j).obj ((restrictFunctorDerived j).obj E))
-      ((pushforwardDerived f).obj ((restrictFunctorDerived f).obj E)) ⟶
-      (pushforwardDerived (fiberHom j f)).obj
-        ((restrictFunctorDerived (fiberHom j f)).obj E))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mayerVietorisPushforwardδCochain :
-  ∀ {S : Scheme.{u}} {U V X : AlgebraicSpace S}
-    (j : U ⟶ X) [Etale j] (f : V ⟶ X) [Etale f]
-    [IsElementaryDistinguishedSquare j f],
-    (restrictFunctor (fiberHom j f) ⋙ pushforward (fiberHom j f)).mapHomologicalComplex (up ℤ) ⋙
-        (DerivedCategory.Q : CochainComplex X.Modules ℤ ⥤ ModuleDerived X) ⟶
-      (DerivedCategory.Q : CochainComplex X.Modules ℤ ⥤ ModuleDerived X) ⋙
-        shiftFunctor (ModuleDerived X) (1 : ℤ))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mayerVietorisPushforwardTriangle_eq_triangleOfSES :
-  ∀ {S : Scheme.{u}} {U V X : AlgebraicSpace S}
-    (j : U ⟶ X) [Etale j] (f : V ⟶ X) [Etale f]
-    [IsElementaryDistinguishedSquare j f]
-    (K : CochainComplex X.Modules ℤ) [K.IsKInjective] [∀ n, Injective (K.X n)]
-    (h : (mayerVietorisPushforwardCochainShortComplex j f K).ShortExact),
-    mayerVietorisPushforwardTriangle j f (DerivedCategory.Q.obj K) ≅
-      DerivedCategory.triangleOfSES h)

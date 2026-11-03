@@ -32,22 +32,5 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Hom
 
-/-- The pushforward structure module is the direct image of the structure sheaf. -/
-theorem pushforwardStructureModule_obj {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) :
-    AlgebraicGeometry.AlgebraicSpace.Hom.pushforwardStructureModule f =
-      (Modules.pushforward f).obj (SheafOfModules.unit (structureSheaf X)) :=
-  rfl
-
 end AlgebraicGeometry.AlgebraicSpace.Hom
 
-/-- The direct image of the structure sheaf along a morphism of algebraic spaces. -/
-noncomputable abbrev CategoryTheory.NatTrans.pushforwardStructureModule {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : CategoryTheory.NatTrans X.functorOfPoints Y.functorOfPoints) :
-    Y.Modules :=
-  AlgebraicGeometry.AlgebraicSpace.Modules.pushforwardStructureModule f
-
-#check (AlgebraicGeometry.AlgebraicSpace.FiniteLocallyFree :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → Prop)
-#check (AlgebraicGeometry.AlgebraicSpace.FiniteLocallyFreeOfRank :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → ℕ → Prop)

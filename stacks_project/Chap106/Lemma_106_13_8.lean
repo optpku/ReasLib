@@ -37,26 +37,5 @@ algebraic stacks `g i : Xi i ⟶ X` such that `|X|` is the union of the images
 `|g i|(|Xi i|)`, each `Xi i` is well-nigh affine, each inertia comparison
 `I_{Xi i} ⟶ Xi i ×_X I_X` is an isomorphism, and each `g i` is representable
 by algebraic spaces, separated, and étale. -/
-@[stacks 0DUE] #check
-  (AlgebraicGeometry.AlgebraicStack.existsEtaleLocalWellNighAffineCover_of_isFinite_inertia :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
-      [IsFinite (forget.{u + 1, u, u, u + 1} X)],
-      ∃ (I : Type (u + 1)) (Xi : I → GroupoidsOver S)
-          (hXi : ∀ i, AlgebraicStack (Xi i)) (g : ∀ i, Xi i ⟶ X),
-        (⋃ i, Set.range (Points.map (g i))) = Set.univ ∧
-          ∀ i, IsWellNighAffine (Xi i) ∧
-            (toBasedFunctor (Inertia.comparison (g i))).IsEquivalence ∧
-            relativelyRepresentableByAlgebraicSpaces (g i) ∧ Separated (g i) ∧
-              Groupoids.Hom.Etale (g i))
-
-#check (AlgebraicGeometry.AlgebraicStack.existsEtaleLocalWellNighAffineChartAt :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
-    [IsFinite (forget.{u + 1, u, u, u + 1} X)] (x : Points X),
-    ∃ (Xi : GroupoidsOver S) (hXi : AlgebraicStack Xi) (g : Xi ⟶ X)
-      (xi : Points Xi),
-      Points.map g xi = x ∧ IsWellNighAffine Xi ∧
-        (toBasedFunctor (Inertia.comparison g)).IsEquivalence ∧
-        relativelyRepresentableByAlgebraicSpaces g ∧ Separated g ∧
-          Groupoids.Hom.Etale g)
 
 end AlgebraicGeometry.AlgebraicStack

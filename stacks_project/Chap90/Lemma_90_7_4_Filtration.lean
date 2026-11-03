@@ -28,7 +28,3 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 #check (CompleteLocalAlgCat.AdicIdealFiltration.maximalAdic :
   ∀ (R : CompleteLocalAlgCat Λ k), CompleteLocalAlgCat.AdicIdealFiltration R)
 
-#check (CompleteLocalAlgCat.AdicIdealFiltration.truncationComparison :
-  ∀ {R : CompleteLocalAlgCat Λ k}
-    (I : CompleteLocalAlgCat.AdicIdealFiltration R) (n : ℕ),
-    I.truncation (I.stageIndex n) ⟶ R.truncation n)

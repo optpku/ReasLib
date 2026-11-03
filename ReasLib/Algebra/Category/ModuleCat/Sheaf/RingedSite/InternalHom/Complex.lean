@@ -41,15 +41,6 @@ variable {𝒪 : Sheaf J CommRingCat.{max u v}}
 variable [MonoidalCategory (CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ)]
 variable [MonoidalClosed (CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ)]
 
-/-- Lemma 21.34.7 (0A95): an internal-Hom map induced by quasi-isomorphisms is a
-quasi-isomorphism when both target complexes are K-injective. -/
-@[stacks 0A95 "quasi-isomorphism of internal-Hom complexes"]
-theorem quasiIso_map
-    {L' L I' I : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ}
-    [CochainComplex.IsKInjective I'] [CochainComplex.IsKInjective I]
-    (f : L' ⟶ L) (g : I' ⟶ I) (h_f : QuasiIso f) (h_g : QuasiIso g) :
-    QuasiIso (CategoryTheory.MonoidalClosed.Source.map f g) := sorry
-
 /- The K-flat/K-injective consequence is a ringed-site internal-Hom fact.  It is deliberately a
 theorem rather than an unconditional instance: `hL` is a mathematical input and cannot be
 recovered by typeclass search from the complex alone. -/
@@ -57,13 +48,6 @@ recovered by typeclass search from the complex alone. -/
 category, independently of the closed structure on its cochain complexes. -/
 variable [MonoidalCategory (ringedSiteModuleCategory J 𝒪)]
 variable [MonoidalPreadditive (ringedSiteModuleCategory J 𝒪)]
-
-/-- A K-flat source and a K-injective target have K-injective internal Hom. -/
-@[stacks 0A96 "K-injectivity of internal-Hom complexes"]
-theorem isKInjective_of_isKFlat
-    {L I : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ}
-    (hL : L.IsKFlat) [I.IsKInjective] :
-    ((CategoryTheory.ihom L).obj I).IsKInjective := sorry
 
 end SheafOfModules.RingedSite.IHom
 

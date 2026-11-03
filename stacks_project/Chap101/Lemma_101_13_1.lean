@@ -30,10 +30,4 @@ representable by algebraic spaces. Then `f` is universally closed as in
 Properties of Stacks, Section 100.3 if and only if for every morphism of
 algebraic stacks `Z ⟶ Y` the morphism of topological spaces `|Z ×_Y X| ⟶ |Z|`
 is closed. -/
-@[stacks 0512]
-#check (AlgebraicGeometry.Groupoids.Hom.has_universallyClosed_iff :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y},
-    relativelyRepresentableByAlgebraicSpaces f →
-      (AlgebraicGeometry.Groupoids.Hom.has (@AlgebraicSpace.UniversallyClosed S) f ↔
-        AlgebraicStack.UniversallyClosed f))
+

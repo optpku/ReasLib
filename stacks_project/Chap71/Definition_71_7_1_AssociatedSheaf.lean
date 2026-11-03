@@ -24,12 +24,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.associatedSheaf :
-    {S : Scheme.{u}} → {D X : AlgebraicSpace S} →
-      (i : D ⟶ X) → [IsEffectiveCartierDivisor i] → X.Modules)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.liftModuleMap :
-    {S : Scheme.{u}} → {X : AlgebraicSpace S} → {F G : X.Modules} →
-      (F ⟶ G) → (Modules.liftModule F ⟶ Modules.liftModule G))

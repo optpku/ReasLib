@@ -36,18 +36,3 @@ noncomputable section
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.stackInSetsULift.map_id :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-      stackInSetsULift.map (𝟙 X) = 𝟙 (stackInSetsULift X))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.stackInSetsULift.map_comp :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (g : Y ⟶ Z),
-      stackInSetsULift.map (f ≫ g) =
-        stackInSetsULift.map f ≫ stackInSetsULift.map g)
-
-#check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.sourceTargetCone_isBilimit :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B),
-      (sourceTargetCone G).IsBilimit)

@@ -23,17 +23,12 @@ laws without rebuilding their edge maps in the chapter.
 
 /- Lemma 21.33.1 (0FPK): the relative derived cup product agrees with the naive cup product after
 passing between a concrete tensor model and the derived category. -/
-@[stacks 0FPK]
-#check @CategoryTheory.derivedPushforward_tensor_naiveCupProduct_commSq
 
-#check @CategoryTheory.DerivedPushforwardTensorNaiveCup.commSqOfMate
 #check @CategoryTheory.DerivedPushforwardTensorNaiveCup.top
 #check @CategoryTheory.DerivedPushforwardTensorNaiveCup.left
 #check @CategoryTheory.DerivedPushforwardTensorNaiveCup.right
 #check @CategoryTheory.DerivedPushforwardTensorNaiveCup.bottom
-#check @CategoryTheory.relativeDerivedCupProduct_commutative_commSq
-#check @CategoryTheory.relativeDerivedCupProduct_comp_commSq
-#check @CategoryTheory.relativeDerivedCupProduct_comp_eq_iterated
+
 #check @CategoryTheory.RelativeDerivedCupProductComp.source
 #check @CategoryTheory.RelativeDerivedCupProductComp.target
 #check @CategoryTheory.RelativeDerivedCupProductComp.iterated

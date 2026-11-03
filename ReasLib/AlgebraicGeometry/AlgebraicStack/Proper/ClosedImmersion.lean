@@ -27,12 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.Proper
 
-/-- A closed immersion of algebraic stacks is a proper morphism of algebraic
-stacks. -/
-@[stacks 0CL8]
-instance of_closedImmersion {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [ClosedImmersion f] :
-    Proper f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.Proper

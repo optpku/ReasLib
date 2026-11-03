@@ -29,10 +29,4 @@ variable {V U : SSet.{u}} (f : V ⟶ U) (n : ℕ)
 
 /- Lemma 14.32.1: degreewise bijectivity below `n`, surjectivity in degree `n`, and
 `n`-coskeletality of source and target imply that `f` is a trivial Kan fibration. -/
-@[stacks 01A6]
-#check (I.rlp.coskeletal.ofBijective.explicit f n :
-  (∀ i < n, Function.Bijective (f.app (op ⦋i⦌))) →
-    Function.Surjective (f.app (op ⦋n⦌)) →
-      V.IsCoskeletal n → U.IsCoskeletal n → I.rlp f)
 
-#check I.rlp.coskeletal.ofIsIso.explicit f n

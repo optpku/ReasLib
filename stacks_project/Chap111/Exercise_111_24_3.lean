@@ -23,11 +23,6 @@ basic open `basicOpen f` under `comap C : PrimeSpectrum A[X] → PrimeSpectrum A
 `⋃ i, basicOpen (f.coeff i)`. For a presentation with finitely many displayed
 coefficients, all coefficients beyond its degree vanish and their basic opens are empty.
 -/
-@[stacks 0FKE] #check (Polynomial.image_comap_C_basicOpen_eq_iUnion :
-  ∀ {A : Type u} [CommRing A] (f : A[X]),
-    PrimeSpectrum.comap Polynomial.C ''
-        (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum A[X])) =
-      ⋃ i : ℕ, (PrimeSpectrum.basicOpen (f.coeff i) : Set (PrimeSpectrum A)))
 
 /- Pointwise, a prime lies in the image of `basicOpen f` iff some coefficient avoids it. -/
 #check (Polynomial.mem_image_comap_C_basicOpen :

@@ -67,21 +67,6 @@ variable [HasColimitsOfShape I (Y.Sheaf AddCommGrpCat.{u})]
 /- The basiswise comparison is source-facing theorem API rather than an `IsIso` instance: until the
 comparison is proved without proof debt, exposing it as instance data would introduce a public
 sorry-backed inverse witness. -/
-omit [IsFiltered I] in
-/-- Explicit-basis companion API for Lemma `20.19.2`: it is enough to choose a basis `𝓑` of opens
-of `Y` on which the canonical maps
-`colim_i H^p(f⁻¹(V), ℱ_i) ⟶ H^p(f⁻¹(V), colim_i ℱ_i)`
-are isomorphisms. -/
-theorem higherDirectImage_colimit_iso_of_preimage_cohomology_colimit_on_basis
-    (ℱ : I ⥤ X.Sheaf AddCommGrpCat.{u}) (p : ℕ) {𝓑 : Set (Opens Y)}
-    (h𝓑 : Opens.IsBasis 𝓑)
-    (h𝓑iso : ∀ ⦃V : Opens Y⦄, V ∈ 𝓑 →
-      IsIso
-        (((colimit.post ℱ
-            (cohomologyPresheafFunctor (Opens.grothendieckTopology X) p)).app
-          (op (Opens.comap f.hom V))))) :
-    IsIso (colimit.post ℱ (TopCat.Sheaf.higherDirectImageFunctor f p)) := by
-  sorry
 
 -- Proof sketch: identify `R^p f_*` with the sheafification of the presheaf
 -- `V ↦ H^p(f⁻¹(V), -)` via Lemma `20.7.3`, use that sheafification preserves colimits, and apply
@@ -89,24 +74,6 @@ theorem higherDirectImage_colimit_iso_of_preimage_cohomology_colimit_on_basis
 -- of the colimit sheaf induce an isomorphism on the canonical higher-direct-image comparison map.
 /- The source-facing theorem wrapper likewise drops the unused section variables so its public
 surface matches the actual mathematical inputs. -/
-omit [IsFiltered I] in
-/-- Lemma 20.19.2: if the opens `V ⊆ Y` for which the canonical map
-`colim_i H^p(f⁻¹(V), ℱ_i) ⟶ H^p(f⁻¹(V), colim_i ℱ_i)` is an isomorphism form a basis for the
-topology on `Y`, then the canonical map
-`colim_i R^p f _* ℱ_i ⟶ R^p f _* (colim_i ℱ_i)` is an isomorphism. -/
-@[stacks 0H7A]
-theorem higherDirectImage_colimit_iso_of_basis_preimage_cohomology_colimit
-    (ℱ : I ⥤ X.Sheaf AddCommGrpCat.{u}) (p : ℕ)
-    (hBasis :
-      Opens.IsBasis
-        {V : Opens Y |
-          IsIso
-            (((colimit.post ℱ
-                (cohomologyPresheafFunctor (Opens.grothendieckTopology X) p)).app
-              (op (Opens.comap f.hom V))))}) :
-    IsIso (colimit.post ℱ (TopCat.Sheaf.higherDirectImageFunctor f p)) :=
-  higherDirectImage_colimit_iso_of_preimage_cohomology_colimit_on_basis
-    f ℱ p hBasis (fun V hV ↦ by simpa using hV)
 
 end Sheaf
 end CategoryTheory

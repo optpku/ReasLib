@@ -87,14 +87,6 @@ noncomputable abbrev internalHom.homEquiv (V X : SimplicialObject C)
     (X ⟶ internalHom U V) ≃ (copower U X ⟶ V) :=
   (internalHom.representableBy U V).homEquiv
 
-/-- Two morphisms into a chosen simplicial internal hom are equal when they induce the same
-morphism out of the corresponding copower. -/
-@[ext, stacks 017I "extensionality for morphisms into a simplicial internal hom"]
-theorem internalHom.hom_ext {V X : SimplicialObject C} [HasInternalHom U V]
-    {f g : X ⟶ internalHom U V}
-    (h : internalHom.homEquiv U V X f = internalHom.homEquiv U V X g) :
-    f = g := sorry
-
 end MappingObject
 
 end CategoryTheory.SimplicialObject

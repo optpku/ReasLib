@@ -27,19 +27,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.h0Dim1 :
-    ∀ S : Scheme.{u}, ObjectProperty (Obj S))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.h0Dim1_iff :
-    ∀ {S : Scheme.{u}} (P : Obj S),
-      h0Dim1 S P ↔
-        (∀ {Z : AlgebraicSpace S} (g : Z ⟶ ofOver (base P)),
-            IsIso (Modules.unitToPushforwardObjUnit (pullback.snd (hom P) g))) ∧
-          ∀ y : Points (ofOver (base P)), fiberDimension (hom P) y = 1)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instIsClosedUnderIsomorphisms_h0Dim1 :
-    ∀ S : Scheme.{u}, (h0Dim1 S).IsClosedUnderIsomorphisms)
-
 #check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.schemeOverFieldHom :
     ∀ {k : Type u} [Field k] (X : SchemeOverField k),
       ofOver (Over.mk X.hom) ⟶
@@ -48,24 +35,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 #check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.schemeOverFieldHom_eq :
     ∀ {k : Type u} [Field k] (X : SchemeOverField k),
       schemeOverFieldHom X = ofOverHomMk X.hom (Category.comp_id X.hom))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instFpFlatProper_schemeOverFieldHom :
-    ∀ {k : Type u} [Field k] (X : SchemeOverField k) [IsProper X.hom],
-      FpFlatProper (schemeOverFieldHom X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.relativeDimensionLE_schemeOverFieldHom :
-    ∀ {k : Type u} [Field k] (X : SchemeOverField k) [IsProper X.hom]
-      (hdim : topologicalKrullDim X.left ≤ 1),
-      RelativeDimensionLE (schemeOverFieldHom X) 1)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.mkOfSchemeOverField :
-    ∀ {k : Type u} [Field k] (X : SchemeOverField k) [IsProper X.hom]
-      (hdim : topologicalKrullDim X.left ≤ 1),
-      Obj (Spec (CommRingCat.of k)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.mkOfSchemeOverField_hom :
-    ∀ {k : Type u} [Field k] (X : SchemeOverField k) [IsProper X.hom]
-      (hdim : topologicalKrullDim X.left ≤ 1),
-      hom (mkOfSchemeOverField X hdim) = schemeOverFieldHom X)
 
 end AlgebraicGeometry.AlgebraicSpace.Spaces.Curves

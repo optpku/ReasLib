@@ -43,40 +43,6 @@ variable (map_mem_H : ∀ {X Y : A} (f : X ⟶ Y),
 variable (η : Pseudofunctor.StrongTrans G.toPseudofunctor H.toPseudofunctor)
 variable (app_mem : ∀ X : A, Q (G.obj X) (H.obj X) (η.app X).hom)
 
-/-- A strict-lifted component is the original ambient component bundled with its hom-property
-witness. -/
-@[simp]
-theorem liftStrict.app (X : A) :
-    (liftStrict G H map_mem_G map_mem_H η app_mem).app X =
-      mkHom (η.app X).hom (app_mem X) := sorry
-
-/-- The ambient representative of a strict-lifted component is the original component. -/
-@[simp]
-theorem liftStrict.app.toAmbient (X : A) :
-    ((liftStrict G H map_mem_G map_mem_H η app_mem).app X).obj =
-      (η.app X).hom := sorry
-
-/-- Strict-lifted naturality is the original ambient naturality isomorphism bundled by the
-hom-property. -/
-@[simp]
-theorem liftStrict.naturality {X Y : A} (f : X ⟶ Y) :
-    (liftStrict G H map_mem_G map_mem_H η app_mem).naturality f =
-      (Q _ _).isoMk (InducedBicategory.Iso.toAmbient (η.naturality f)) := sorry
-
-/-- The ambient forward naturality cell of a strict lift is the original forward cell. -/
-@[simp]
-theorem liftStrict.naturality.hom.toAmbient {X Y : A} (f : X ⟶ Y) :
-    (LocallyInducedBicategory.Iso.toAmbient
-      ((liftStrict G H map_mem_G map_mem_H η app_mem).naturality f)).hom =
-      (InducedBicategory.Iso.toAmbient (η.naturality f)).hom := sorry
-
-/-- The ambient inverse naturality cell of a strict lift is the original inverse cell. -/
-@[simp]
-theorem liftStrict.naturality.inv.toAmbient {X Y : A} (f : X ⟶ Y) :
-    (LocallyInducedBicategory.Iso.toAmbient
-      ((liftStrict G H map_mem_G map_mem_H η app_mem).naturality f)).inv =
-      (InducedBicategory.Iso.toAmbient (η.naturality f)).inv := sorry
-
 end StrongTrans
 
 end CategoryTheory.Bicategory.LocallyInducedBicategory

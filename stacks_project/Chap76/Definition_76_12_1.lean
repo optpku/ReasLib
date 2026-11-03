@@ -22,12 +22,6 @@ its `n`th infinitesimal neighbourhood is the closed subspace of the coborder
 open cut out by the `(n + 1)`st power of the coborder kernel ideal. The case
 `n = 1` is the first-order infinitesimal neighbourhood, and `fromSource i n` is
 the `n`th-order thickening of `Z` over `X`. -/
-@[stacks 05ZV] #check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.InfinitesimalNeighbourhood.space :
-    {S : AlgebraicGeometry.Scheme.{u}} →
-      {Z X : AlgebraicGeometry.AlgebraicSpace S} → (i : Z ⟶ X) →
-        [AlgebraicGeometry.AlgebraicSpace.IsImmersion i] → ℕ →
-          AlgebraicGeometry.AlgebraicSpace S)
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 open AlgebraicGeometry.AlgebraicSpace.Hom.InfinitesimalNeighbourhood
@@ -35,28 +29,3 @@ open SheafOfModules.RingedSite
 
 variable {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsImmersion i]
 
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.InfinitesimalNeighbourhood.ideal_eq_pow i :
-  ∀ n : ℕ, ideal i n = (Hom.idealSheafSubobject (IsImmersion.liftCoborder i)).pow (n + 1))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.InfinitesimalNeighbourhood.ideal_apply i :
-  ∀ (n : ℕ) (U : (smallEtaleSite (IsImmersion.coborderRange i).X)ᵒᵖ)
-    [IsAffine ((smallEtaleToScheme (IsImmersion.coborderRange i).X).obj U.unop)],
-    IdealSheaf.sections (Modules.toCommSubobject (ideal i n)) U =
-      IdealSheaf.sections
-        (Modules.toCommSubobject (Hom.idealSheafSubobject (IsImmersion.liftCoborder i)))
-        U ^ (n + 1))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.InfinitesimalNeighbourhood.fromSource i :
-  ∀ n : ℕ, Z ⟶ space i n)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.InfinitesimalNeighbourhood.toAmbient i :
-  ∀ n : ℕ, space i n ⟶ X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.InfinitesimalNeighbourhood.fromSource_toAmbient i :
-  ∀ n : ℕ, fromSource i n ≫ toAmbient i n = i)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.InfinitesimalNeighbourhood.fromSource_isNthOrderThickening i :
-  ∀ n : ℕ, IsNthOrderThickening n (fromSource i n))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.InfinitesimalNeighbourhood.fromSource_isFirstOrderThickening i :
-  IsFirstOrderThickening (fromSource i 1))

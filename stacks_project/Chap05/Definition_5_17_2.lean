@@ -30,21 +30,13 @@ predicate. -/
 #check IsQuasiProperMap
 
 /- Definition 5.17.2 (3): quasi-properness has its explicit conjunction API. -/
-@[stacks 005O]
-#check @isQuasiProperMap_iff
 
 /- Definition 5.17.2 (3): proper maps are quasi-proper and closed. -/
-@[stacks 005O]
-#check @isProperMap_iff_isQuasiProperMap_and_isClosedMap
 
 /- Definition 5.17.2 (4): proper maps have closed pullback projections. -/
-@[stacks 005O "universally closed maps have closed pullback projections"]
-#check @IsProperMap.isClosedMap_pullback_snd
 
 /- Definition 5.17.2 (4): the pullback-projection condition characterizes
 proper maps. -/
-@[stacks 005O]
-#check @isProperMap_iff_isClosedMap_pullback_snd
 
 /- Definition 5.17.2 (5): a Stacks-proper map is separated and
 Bourbaki-proper. -/

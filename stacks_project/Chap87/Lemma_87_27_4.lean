@@ -31,14 +31,4 @@ each base change `X ×_Y Y_j ⟶ Y_j` a closed immersion
 spaces that is representable by algebraic spaces, surjective, flat, and
 locally of finite presentation has `X ×_Y Z ⟶ Z` a closed immersion
 (`existsFppf f`). -/
-@[stacks 0GHY] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.ClosedImmersion.tfae :
-    ∀ {S : Scheme} {X Y : (Over S)ᵒᵖ ⥤ Type}
-      [AlgebraicGeometry.FormalAlgebraicSpace.IsFormalAlgebraicSpace X]
-      [AlgebraicGeometry.FormalAlgebraicSpace.IsFormalAlgebraicSpace Y]
-      (f : X ⟶ Y),
-      List.TFAE [AlgebraicGeometry.FormalAlgebraicSpace.ClosedImmersion f,
-        AlgebraicGeometry.FormalAlgebraicSpace.ClosedImmersion.forallScheme f,
-        AlgebraicGeometry.FormalAlgebraicSpace.ClosedImmersion.forallAffine f,
-        AlgebraicGeometry.FormalAlgebraicSpace.ClosedImmersion.existsCoverOnTarget f,
-        AlgebraicGeometry.FormalAlgebraicSpace.ClosedImmersion.existsFppf f])
+

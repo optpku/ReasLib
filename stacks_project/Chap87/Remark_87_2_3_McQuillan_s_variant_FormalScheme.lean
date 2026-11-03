@@ -18,15 +18,4 @@ noncomputable section
 
 namespace AlgebraicGeometry.McQuillan.FormalScheme
 
-/-- The weak formal spectrum with its record presentation of the open prime space. -/
-def ofSpf (A : TopCommRingCat.{u}) (hA : TopologicalRing.IsWeaklyAdmissibleRing A) :
-    AlgebraicGeometry.McQuillan.FormalScheme.{u} :=
-  ofSpfOnSpace A hA legacyOpenPrimeHomeomorph
-
-/-- The underlying locally topologically ringed space is the transported weak formal spectrum. -/
-theorem ofSpf_toLocallyTopologicallyRingedSpace (A : TopCommRingCat.{u})
-    (hA : TopologicalRing.IsWeaklyAdmissibleRing A) :
-    (ofSpf A hA).toLocallyTopologicallyRingedSpace =
-      spfOnSpace A hA legacyOpenPrimeHomeomorph := rfl
-
 end AlgebraicGeometry.McQuillan.FormalScheme

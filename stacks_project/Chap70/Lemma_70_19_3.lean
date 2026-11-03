@@ -29,14 +29,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 70.19.3: Base change to a henselization at a closed point with
 quasi-compact complement gives an equivalence on finite-presentation modifications. -/
-@[stacks 0BH0] #check
-  (AlgebraicGeometry.AlgebraicSpace.puncturedHenselizationBaseChange_isEquivalence :
-  ∀ {S : Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S) [IsDecent X]
-    {x : Points X} (hx : x ∈ closedPoints (Points X))
-    [QuasiCompact (closedPointComplementι X hx)] (N : EtaleNeighborhood X x)
-    (hN : IsAffine N.scheme ∧ Points.mapOfOver N.hom ⁻¹' {x} = {N.point} ∧ N.IsElementary)
-    (R : Type u) [CommRing R] [Algebra (N.scheme.presheaf.stalk N.point) R]
-    [IsHenselizationOf (N.scheme.presheaf.stalk N.point) R],
-    (puncturedHenselizationBaseChange X hx N hN R).IsEquivalence)
 
 end AlgebraicGeometry.AlgebraicSpace

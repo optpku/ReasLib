@@ -59,9 +59,4 @@ def tensorRightActionIso {F G : C ⥤ D} (e : F ≅ G) :
     tensorRightAction F ≅ tensorRightAction G :=
   Functor.isoWhiskerRight (NatIso.prod (Iso.refl (𝟭 D)) e) (tensor D)
 
-/-- The mixed tensor induced by `F` is definitionally the ambient tensor with `F.obj Y`. -/
-@[simp]
-theorem tensorRightActionObj_eq (F : C ⥤ D) (X : D) (Y : C) :
-    tensorRightActionObj F X Y = X ⊗ F.obj Y := sorry
-
 end CategoryTheory.Functor

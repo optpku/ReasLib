@@ -167,18 +167,9 @@ theorem moduleCatAlgebraicStructureOfCommRing (R : Type u) [CommRing R] :
     IsAlgebraicStructure (ModuleCat.{v} R) (forget (ModuleCat.{v} R)) :=
   moduleCatAlgebraicStructure R
 
-/-- The category of Lie algebras over a commutative ring is a reusable strengthening of the field
-case. -/
-instance lieAlgebraCatAlgebraicStructure (R : Type u) [CommRing R] :
-    IsAlgebraicStructure (LieAlgebraCat.{v} R) (forget (LieAlgebraCat.{v} R)) := sorry
 /- Proof strategy: construct limits as compatible families in the product of the underlying
 `R`-modules and construct filtered colimits by descending the pointwise Lie bracket along
 `ModuleCat.FilteredColimits`. Show that the forgetful functor preserves both constructions, use
 `LieHom.ext` and an inverse linear map to reflect isomorphisms, then apply
 `IsAlgebraicStructure.mk`. -/
-
-/-- The field specialization, retained for callers of the Stacks 007N examples. -/
-theorem lieAlgebraCatAlgebraicStructureOfField (k : Type u) [Field k] :
-    IsAlgebraicStructure (LieAlgebraCat.{v} k) (forget (LieAlgebraCat.{v} k)) :=
-  lieAlgebraCatAlgebraicStructure k
 

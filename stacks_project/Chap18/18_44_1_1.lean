@@ -32,5 +32,4 @@ the chapter.
 #check @CategoryTheory.Presheaf.SubmonoidPresheaf.toLocalizationPresheaf
 
 /- Section 18.44 (0EMB): the presheaf-level localization universal property. -/
-@[stacks 0EMB "universal property"]
-#check @CategoryTheory.Presheaf.SubmonoidPresheaf.Universal.existsUnique_lift
+

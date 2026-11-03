@@ -30,13 +30,6 @@ abbrev iteratedPullbackArrows {S : Scheme.{u}} (G : GroupoidScheme S)
     {U' : Over S} (g : U' ⟶ G.U) : Over S :=
   Limits.pullback (Limits.pullback.fst G.s g) (Limits.pullback.snd g G.t)
 
-/-- The restricted arrow scheme maps canonically to `R ×_{s, U} U'`. -/
-def pullbackToSourceSquare {S : Scheme.{u}} (G : GroupoidScheme S)
-    {U' : Over S} (g : U' ⟶ G.U) :
-    (G.toPreRelation.pullback g).left ⟶ Limits.pullback G.s g :=
-  Limits.pullback.lift (pullbackArrow G g) (G.toPreRelation.pullback g).s
-    (pullbackArrow_s G g)
-
 /-- The two maps defining the canonical morphism to `U' ×_{U, t} R` commute. -/
 theorem pullbackToTargetSquare_condition {S : Scheme.{u}} (G : GroupoidScheme S)
     {U' : Over S} (g : U' ⟶ G.U) :
@@ -53,22 +46,6 @@ def pullbackToTargetSquare {S : Scheme.{u}} (G : GroupoidScheme S)
     (G.toPreRelation.pullback g).left ⟶ Limits.pullback g G.t :=
   Limits.pullback.lift (G.toPreRelation.pullback g).t (pullbackArrow G g)
     (pullbackToTargetSquare_condition G g)
-
-/-- The two square maps from the restricted arrow scheme have the same arrow projection. -/
-theorem pullbackToIterated_condition {S : Scheme.{u}} (G : GroupoidScheme S)
-    {U' : Over S} (g : U' ⟶ G.U) :
-    pullbackToSourceSquare G g ≫ Limits.pullback.fst G.s g =
-      pullbackToTargetSquare G g ≫ Limits.pullback.snd g G.t := by
-  simp [pullbackToSourceSquare, pullbackToTargetSquare,
-    Limits.pullback.lift_fst, Limits.pullback.lift_snd]
-
-/-- The canonical map from the single-pullback arrow scheme to the displayed iterated
-fibre product. -/
-def pullbackToIterated {S : Scheme.{u}} (G : GroupoidScheme S)
-    {U' : Over S} (g : U' ⟶ G.U) :
-    (G.toPreRelation.pullback g).left ⟶ iteratedPullbackArrows G g :=
-  Limits.pullback.lift (pullbackToSourceSquare G g) (pullbackToTargetSquare G g)
-    (pullbackToIterated_condition G g)
 
 /-- The arrow and endpoint projections from the displayed iterated fibre product satisfy
 the single-pullback compatibility equation. -/
@@ -130,85 +107,6 @@ private theorem iteratedToPullback_source {S : Scheme.{u}} (G : GroupoidScheme S
       Limits.pullback.fst (Limits.pullback.fst G.s g) (Limits.pullback.snd g G.t) ≫
         Limits.pullback.snd G.s g := by
   exact (Limits.pullback.lift_snd_assoc _ _ _ prod.snd).trans (prod.lift_snd _ _)
-
-/-- The canonical isomorphism from the restricted arrow scheme to the iterated fibre
-product of the source and target pullback squares. -/
-def pullbackArrowIso {S : Scheme.{u}} (G : GroupoidScheme S)
-    {U' : Over S} (g : U' ⟶ G.U) :
-    (G.toPreRelation.pullback g).left ≅ iteratedPullbackArrows G g where
-  hom := pullbackToIterated G g
-  inv := iteratedToPullback G g
-  hom_inv_id := by
-    apply Limits.pullback.hom_ext
-    · change (pullbackToIterated G g ≫ iteratedToPullback G g) ≫ pullbackArrow G g =
-        𝟙 _ ≫ pullbackArrow G g
-      simp [Category.assoc, iteratedToPullback_arrow, pullbackToIterated,
-        pullbackToSourceSquare, Limits.pullback.lift_fst, Limits.pullback.lift_fst_assoc]
-    · change (pullbackToIterated G g ≫ iteratedToPullback G g) ≫
-          (G.toPreRelation.pullback g).hom = 𝟙 _ ≫ (G.toPreRelation.pullback g).hom
-      apply prod.hom_ext
-      · simp only [Category.assoc, Category.id_comp]
-        change pullbackToIterated G g ≫ iteratedToPullback G g ≫
-          (G.toPreRelation.pullback g).t = (G.toPreRelation.pullback g).t
-        simp [iteratedToPullback_target, pullbackToIterated, pullbackToTargetSquare,
-          Limits.pullback.lift_fst, Limits.pullback.lift_snd_assoc]
-      · simp only [Category.assoc, Category.id_comp]
-        change pullbackToIterated G g ≫ iteratedToPullback G g ≫
-          (G.toPreRelation.pullback g).s = (G.toPreRelation.pullback g).s
-        simp [iteratedToPullback_source, pullbackToIterated, pullbackToSourceSquare,
-          Limits.pullback.lift_snd, Limits.pullback.lift_fst_assoc]
-  inv_hom_id := by
-    apply Limits.pullback.hom_ext
-    · apply Limits.pullback.hom_ext
-      · simp [Category.assoc, pullbackToIterated, pullbackToSourceSquare,
-          Limits.pullback.lift_fst, iteratedToPullback_arrow]
-      · simp [Category.assoc, pullbackToIterated, pullbackToSourceSquare,
-          Limits.pullback.lift_snd, Limits.pullback.lift_fst_assoc,
-          iteratedToPullback_source]
-    · apply Limits.pullback.hom_ext
-      · simp [Category.assoc, pullbackToIterated, pullbackToTargetSquare,
-          Limits.pullback.lift_fst, Limits.pullback.lift_snd_assoc,
-          iteratedToPullback_target]
-      · simp [Category.assoc, pullbackToIterated, pullbackToTargetSquare,
-          Limits.pullback.lift_snd, iteratedToPullback_arrow, Limits.pullback.condition]
-
-/-- The `R`-projection through the upper fibre-product square agrees with the canonical
-arrow projection. -/
-theorem pullbackArrowIso_hom_upper_fst {S : Scheme.{u}} (G : GroupoidScheme S)
-    {U' : Over S} (g : U' ⟶ G.U) :
-    (pullbackArrowIso G g).hom ≫
-        Limits.pullback.fst (Limits.pullback.fst G.s g) (Limits.pullback.snd g G.t) ≫
-      Limits.pullback.fst G.s g = pullbackArrow G g := by
-  simp [pullbackArrowIso, pullbackToIterated, pullbackToSourceSquare,
-    Limits.pullback.lift_fst, Limits.pullback.lift_fst_assoc]
-
-/-- The `U'`-projection through the upper fibre-product square is the restricted source. -/
-theorem pullbackArrowIso_hom_upper_snd {S : Scheme.{u}} (G : GroupoidScheme S)
-    {U' : Over S} (g : U' ⟶ G.U) :
-    (pullbackArrowIso G g).hom ≫
-        Limits.pullback.fst (Limits.pullback.fst G.s g) (Limits.pullback.snd g G.t) ≫
-      Limits.pullback.snd G.s g = (G.toPreRelation.pullback g).s := by
-  simp [pullbackArrowIso, pullbackToIterated, pullbackToSourceSquare,
-    Limits.pullback.lift_snd, Limits.pullback.lift_fst_assoc]
-
-/-- The `U'`-projection through the lower fibre-product square is the restricted target. -/
-theorem pullbackArrowIso_hom_lower_fst {S : Scheme.{u}} (G : GroupoidScheme S)
-    {U' : Over S} (g : U' ⟶ G.U) :
-    (pullbackArrowIso G g).hom ≫
-        Limits.pullback.snd (Limits.pullback.fst G.s g) (Limits.pullback.snd g G.t) ≫
-      Limits.pullback.fst g G.t = (G.toPreRelation.pullback g).t := by
-  simp [pullbackArrowIso, pullbackToIterated, pullbackToTargetSquare,
-    Limits.pullback.lift_fst, Limits.pullback.lift_snd_assoc]
-
-/-- The `R`-projection through the lower fibre-product square agrees with the canonical
-arrow projection. -/
-theorem pullbackArrowIso_hom_lower_snd {S : Scheme.{u}} (G : GroupoidScheme S)
-    {U' : Over S} (g : U' ⟶ G.U) :
-    (pullbackArrowIso G g).hom ≫
-        Limits.pullback.snd (Limits.pullback.fst G.s g) (Limits.pullback.snd g G.t) ≫
-      Limits.pullback.snd g G.t = pullbackArrow G g := by
-  simp [pullbackArrowIso, pullbackToIterated, pullbackToTargetSquare,
-    Limits.pullback.lift_snd, Limits.pullback.lift_snd_assoc]
 
 end AlgebraicGeometry.GroupoidScheme
 

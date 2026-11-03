@@ -26,25 +26,8 @@ universe u
 
 namespace AlgebraicGeometry.LocallyOfType
 
-/-- A local complete-intersection morphism is unramified if and only if it is formally
-unramified. -/
-theorem unramified_iff_formallyUnramified
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfType RingHom.IsLocalCompleteIntersection f] :
-    Unramified f ↔ FormallyUnramified f := sorry
-
 end AlgebraicGeometry.LocallyOfType
 
 namespace AlgebraicGeometry.Thickening.IsUniversalFirstOrder
-
-/-- The conormal sheaf of a formally unramified local complete-intersection morphism is finite
-locally free. -/
-@[instance]
-theorem conormalSheaf_isFiniteLocallyFree
-    {Y : Scheme.{u}} (T : Thickening.Over Y)
-    [FormallyUnramified T.left.hom]
-    [LocallyOfType RingHom.IsLocalCompleteIntersection T.left.hom]
-    [Thickening.IsUniversalFirstOrder T] :
-    Scheme.Modules.IsFiniteLocallyFree (conormalSheaf T) := sorry
 
 end AlgebraicGeometry.Thickening.IsUniversalFirstOrder

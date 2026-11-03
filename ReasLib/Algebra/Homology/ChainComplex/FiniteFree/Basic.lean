@@ -99,47 +99,7 @@ abbrev diffAt (i : Fin e) : C.term i.succ →ₗ[R] C.term i.castSucc :=
 
 namespace diffAt
 
-/-- The source coordinate isomorphism intertwines a displayed differential with the underlying
-chain-complex differential. -/
-@[reassoc, stacks 00MS "finite-free differential coordinate square"]
-theorem termIso_hom_comp (i : Fin e) :
-    (C.termIso i.succ).hom ≫ ModuleCat.ofHom (C.diffAt i) =
-      C.toChainComplex.d (i.1 + 1) i.1 ≫ (C.termIso i.castSucc).hom := sorry
-
-/-- Postcomposing a displayed differential with the target coordinate inverse recovers the
-underlying differential in source coordinates. -/
-@[reassoc, stacks 00MS "finite-free differential inverse coordinate square"]
-theorem comp_termIso_inv (i : Fin e) :
-    ModuleCat.ofHom (C.diffAt i) ≫ (C.termIso i.castSucc).inv =
-      (C.termIso i.succ).inv ≫ C.toChainComplex.d (i.1 + 1) i.1 := sorry
-
-/-- Conjugating a displayed differential through both chosen term coordinates recovers the
-underlying chain-complex differential. -/
-@[reassoc, stacks 00MS "finite-free differential coordinate conjugation"]
-theorem conjugate (i : Fin e) :
-    (C.termIso i.succ).hom ≫ ModuleCat.ofHom (C.diffAt i) ≫
-        (C.termIso i.castSucc).inv =
-      C.toChainComplex.d (i.1 + 1) i.1 := sorry
-
-/-- Pointwise form of `diffAt.comp_termIso_inv`. -/
-@[stacks 00MS "finite-free differential coordinate evaluation"]
-theorem termIso_inv_apply (i : Fin e) (v : C.term i.succ) :
-    (C.termIso i.castSucc).inv.hom (C.diffAt i v) =
-      (C.toChainComplex.d (i.1 + 1) i.1).hom ((C.termIso i.succ).inv.hom v) := sorry
-
-/-- Injectivity of a displayed differential is equivalent to injectivity of the corresponding
-underlying chain-complex differential. -/
-@[stacks 00MS "finite-free differential injectivity"]
-theorem injective_iff (i : Fin e) :
-    Function.Injective (C.diffAt i) ↔
-      Function.Injective ((C.toChainComplex.d (i.1 + 1) i.1).hom) := sorry
-
 end diffAt
-
-/-- A displayed term with rank zero is a zero object. -/
-@[stacks 00MS "rank-zero finite-free term"]
-theorem isZero_X_of_rank_eq_zero (j : Fin (e + 1)) (hj : C.rank j = 0) :
-    IsZero (C.toChainComplex.X j) := sorry
 
 /-- The alternating sum of the ranks in the tail starting at degree `i + 1`. -/
 def alternatingRank (i : Fin e) : ℤ :=
@@ -147,12 +107,6 @@ def alternatingRank (i : Fin e) : ℤ :=
     List.ofFn fun k : Fin (e - i) ↦ (C.rank (alternatingRankIndex i k) : ℤ)
 
 namespace alternatingRank
-
-/-- Alternating tails at adjacent indices add to the rank of their common term. -/
-@[stacks 00MS "adjacent alternating-rank tails"]
-theorem lower_add_upper (i : AdjacentIndex e) :
-    C.alternatingRank i.lower + C.alternatingRank i.upper =
-      (C.rank i.term : ℤ) := sorry
 
 end alternatingRank
 
@@ -169,17 +123,6 @@ def positiveRankSumProfile (n : Fin (e + 1) → ℕ) : ℕ :=
 
 namespace positiveRankSumProfile
 
-/-- Every positive-degree rank is bounded by the profile sum. -/
-@[stacks 00MS "positive rank profile summand bound"]
-theorem rank_succ_le (n : Fin (e + 1) → ℕ) (j : Fin e) :
-    n j.succ ≤ positiveRankSumProfile n := sorry
-
-/-- A zero positive-degree profile sum forces every positive-degree rank to vanish. -/
-@[stacks 00MS "zero positive rank profile"]
-theorem rank_succ_eq_zero_of_eq_zero
-    (n : Fin (e + 1) → ℕ) (hzero : positiveRankSumProfile n = 0) (j : Fin e) :
-    n j.succ = 0 := sorry
-
 end positiveRankSumProfile
 
 /-- The positive-degree rank sum of a bounded finite free complex. -/
@@ -188,18 +131,6 @@ def positiveRankSum (C : _root_.FiniteFreeComplex R e) : ℕ :=
   positiveRankSumProfile C.rank
 
 namespace positiveRankSum
-
-/-- Every positive-degree displayed rank is bounded by the complex rank sum. -/
-@[stacks 00MS "finite-free positive rank summand bound"]
-theorem rank_succ_le (C : _root_.FiniteFreeComplex R e) (j : Fin e) :
-    C.rank j.succ ≤ positiveRankSum C :=
-  sorry
-
-/-- A zero positive-degree rank sum forces every positive displayed rank to vanish. -/
-@[stacks 00MS "zero finite-free positive rank sum"]
-theorem rank_succ_eq_zero_of_eq_zero
-    (C : _root_.FiniteFreeComplex R e) (hzero : positiveRankSum C = 0) (j : Fin e) :
-    C.rank j.succ = 0 := sorry
 
 end positiveRankSum
 
@@ -213,35 +144,11 @@ instance (i : Fin (e + 1)) : Module.Free R (C.term i) := inferInstance
 @[stacks 00MS "finite-free coordinate term finiteness"]
 instance (i : Fin (e + 1)) : Module.Finite R (C.term i) := inferInstance
 
-/-- The underlying chain complex is termwise free. -/
-@[stacks 00MS "finite-free complex termwise freeness"]
-theorem isTermwiseFree : ChainComplex.IsTermwiseFree C.toChainComplex := sorry
-
-/-- The underlying chain complex is termwise finite. -/
-@[stacks 00MS "finite-free complex termwise finiteness"]
-theorem isTermwiseFinite : ChainComplex.IsTermwiseFinite C.toChainComplex := sorry
-
-/-- Each term of the underlying chain complex is a free module. -/
-@[stacks 00MS "finite-free underlying term freeness"]
-instance (i : ℕ) : Module.Free R (C.toChainComplex.X i) :=
-  C.isTermwiseFree i
-
-/-- Each term of the underlying chain complex is a finite module. -/
-@[stacks 00MS "finite-free underlying term finiteness"]
-instance (i : ℕ) : Module.Finite R (C.toChainComplex.X i) :=
-  C.isTermwiseFinite i
-
 /-- The source-facing positive-degree exactness predicate, restricted to the nonzero range of
 a bounded finite free complex. -/
 @[stacks 00MS "positive-degree exactness for finite-free complexes"]
 def ExactInPositiveDegrees (C : _root_.FiniteFreeComplex R e) : Prop :=
   ∀ j : ℕ, 1 ≤ j → j ≤ e → C.toChainComplex.ExactAt j
-
-/-- For a bounded finite free complex, checking the displayed range is equivalent to exactness in
-all positive chain degrees. -/
-@[stacks 00MS "positive-degree exactness characterization"]
-theorem exactInPositiveDegrees_iff_chainComplex :
-    C.ExactInPositiveDegrees ↔ ChainComplex.ExactInPositiveDegrees C.toChainComplex := sorry
 
 /-- The short complex formed by two consecutive differentials in degrees `i + 2 → i + 1 → i`. -/
 @[stacks 00MS "finite-free adjacent short complex"]

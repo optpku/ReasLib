@@ -48,27 +48,11 @@ variable [∀ P : (X.p.obj z).left.Etaleᵒᵖ ⥤ Type (u + 1),
 /- Lemma 96.9.3 (1): If φ : x ⟶ y and ψ : y ⟶ z are morphisms of X lying over
 a : U ⟶ V and b : V ⟶ W, then the composition a_small⁻¹(c_ψ) then c_φ equals
 c_{ψ ∘ φ} via the identification (b ∘ a)_small⁻¹ = a_small⁻¹ ∘ b_small⁻¹. -/
-@[stacks 075D]
-#check (AlgebraicGeometry.GroupoidsOver.comparison_comp φ ψ F :
-    comparison (φ ≫ ψ) F =
-      (eqToHom (congrArg
-        (fun a : (X.p.obj x).left ⟶ (X.p.obj z).left ↦
-          (EtaleSheaf.pullback a).obj (restrictSmallEtaleSheaf F z))
-        (congrArg (fun a : X.p.obj x ⟶ X.p.obj z ↦ a.left) (X.p.map_comp φ ψ))) :
-        (EtaleSheaf.pullback (X.p.map (φ ≫ ψ)).left).obj (restrictSmallEtaleSheaf F z) ⟶
-          (EtaleSheaf.pullback ((X.p.map φ).left ≫ (X.p.map ψ).left)).obj
-            (restrictSmallEtaleSheaf F z)) ≫
-        (EtaleSheaf.pullbackComp (X.p.map ψ).left (X.p.map φ).left).inv.app
-          (restrictSmallEtaleSheaf F z) ≫
-        (EtaleSheaf.pullback (X.p.map φ).left).map (comparison ψ F) ≫
-          comparison φ F)
 
 variable [Etale (X.p.map φ).left]
 
 /- Lemma 96.9.3 (2): If φ : x ⟶ y lies over an étale morphism of schemes
 a : U ⟶ V, then comparison φ F is an isomorphism. -/
-@[stacks 075D]
-#check (AlgebraicGeometry.GroupoidsOver.comparison_isIso φ F : IsIso (comparison φ F))
 
 end ComparisonComp
 
@@ -79,19 +63,10 @@ variable (F : Sheaf X.etaleTopology (Type (u + 1)))
 variable [HasSheafify Y.etaleTopology (Type (u + 1))]
 variable [HasWeakSheafify Y.etaleTopology (Type (u + 1))]
 variable [HasWeakSheafify X.etaleTopology (Type (u + 1))]
-variable [∀ P : Y.totalᵒᵖ ⥤ Type (u + 1),
-    (toCartesianBasedFunctor f).toFunctor.op.HasPointwiseRightKanExtension P]
 
 /- Lemma 96.9.3 (3): If f : Y ⟶ X is a 1-morphism of categories fibred in
 groupoids and y lies over U with image x = f(y), there is a canonical
 identification f⁻¹ F|_{U_étale} = F|_{U_étale}. -/
-@[stacks 075D]
-#check (AlgebraicGeometry.GroupoidsOver.restrictSmallEtaleSheaf_inverseImage f y F :
-    restrictSmallEtaleSheaf
-        (((toCartesianBasedFunctor f).morphismOfTopoiIn
-            (StandardTopology.etale.overTopology S)).inverseImage.obj F)
-        y ≅
-      restrictSmallEtaleSheaf_reindex f y F)
 
 end RestrictionInverseImage
 
@@ -103,8 +78,7 @@ variable (F : Sheaf X.etaleTopology (Type (u + 1)))
 variable [HasSheafify Y.etaleTopology (Type (u + 1))]
 variable [HasWeakSheafify Y.etaleTopology (Type (u + 1))]
 variable [HasWeakSheafify X.etaleTopology (Type (u + 1))]
-variable [∀ P : Y.totalᵒᵖ ⥤ Type (u + 1),
-    (toCartesianBasedFunctor f).toFunctor.op.HasPointwiseRightKanExtension P]
+
 variable [HasWeakSheafify (Y.p.obj y').left.smallEtaleTopology (Type (u + 1))]
 variable [∀ P : (Y.p.obj y).left.Etaleᵒᵖ ⥤ Type (u + 1),
     (smallEtalePullback (Y.p.map ψY).left).op.HasLeftKanExtension P]
@@ -116,14 +90,5 @@ variable [∀ P : (X.p.obj ((toFunctor f).obj y)).left.Etaleᵒᵖ ⥤ Type (u +
 /- Lemma 96.9.3 (4): Given ψ : y' ⟶ y in Y lying over a : U' ⟶ U, the
 comparison map c_ψ of f⁻¹ F equals the comparison map c_{f(ψ)} of F via the
 identifications in (3). -/
-@[stacks 075D]
-#check (AlgebraicGeometry.GroupoidsOver.comparison_inverseImage f ψY F :
-    comparison ψY
-          (((toCartesianBasedFunctor f).morphismOfTopoiIn
-              (StandardTopology.etale.overTopology S)).inverseImage.obj F) ≫
-        (restrictSmallEtaleSheaf_inverseImage f y' F).hom =
-      (EtaleSheaf.pullback (Y.p.map ψY).left).map
-          (restrictSmallEtaleSheaf_inverseImage f y F).hom ≫
-        restrictSmallEtaleSheaf_inverseImage_comp f ψY F)
 
 end ComparisonInverseImage

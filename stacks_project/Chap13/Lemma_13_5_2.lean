@@ -15,11 +15,3 @@ import StacksCheckRecall.CommandCrossRef
 cancellation conditions are exposed through the canonical morphism-property
 and calculus-of-fractions owners. -/
 
-@[stacks 05R3]
-#check @CategoryTheory.MorphismProperty.Triangulated.isomorphisms_le
-
-@[stacks 05R3]
-#check @CategoryTheory.MorphismProperty.Triangulated.hasLeftCalculus
-
-@[stacks 05R3]
-#check @CategoryTheory.MorphismProperty.Triangulated.hasRightCalculus

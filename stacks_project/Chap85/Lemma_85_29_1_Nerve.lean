@@ -20,5 +20,3 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidScheme.simplicialScheme :
-    {S : Scheme.{u}} → GroupoidScheme S → SimplicialObject Scheme.{u})

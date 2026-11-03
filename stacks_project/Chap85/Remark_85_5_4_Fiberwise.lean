@@ -40,12 +40,6 @@ variable [hα : IsFiberwiseMorphism J J' α]
 variable [h_aug : IsAugmentation F J K u0] [h_aug' : IsAugmentation F' J' K' u0']
 include instF instF' hα h_aug h_aug'
 
-
-#check (CategoryTheory.Grothendieck.IsCompatible.iff J J' K K' u0 u0' α v :
-  CategoryTheory.Grothendieck.IsCompatible J J' K K' u0 u0' α v ↔
-    Functor.Precoverage.IsCocontinuous v K K' ∧
-      (α.app (op ⦋0⦌)).toFunctor ⋙ u0' = u0 ⋙ v)
-
 end
 
 end CategoryTheory.Grothendieck

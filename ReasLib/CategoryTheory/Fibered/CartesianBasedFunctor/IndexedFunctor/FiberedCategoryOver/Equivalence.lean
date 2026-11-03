@@ -30,32 +30,6 @@ variable {C : Type uC} [Category.{vC} C]
 variable {X : FiberedCategoryOver.{uC, vC, uS, vS} C}
 variable {Y : FiberedCategoryOver.{uC, vC, uS, vS} C}
 
-/-- Fiberwise full faithfulness of a fibred-category morphism supplies the corresponding
-property of its selected indexed functor. -/
-theorem Indexed.functor.fiberwiseFullyFaithful
-    (F : X ⟶ Y)
-    (h : ∀ U : C, Nonempty (fiberFunctor F U).FullyFaithful) :
-    (Indexed.functor F).FiberwiseFullyFaithful := sorry
-
-/-- Equivalences on all fibers make the direct indexed fiber action a fiberwise
-equivalence. -/
-theorem Indexed.functor.fiberwiseEquivalence
-    (F : X ⟶ Y)
-    (h : ∀ U : C, (fiberFunctor F U).IsEquivalence) :
-    (Indexed.functor F).FiberwiseEquivalence := sorry
-
-/-- Boundary form: a fibred-category morphism whose underlying based functor is an equivalence
-over the base induces a fiberwise equivalence of selected fiber pseudofunctors. -/
-instance Indexed.functor.fiberwiseEquivalence.ofBasedEquivalence
-    (F : X ⟶ Y) [(toBasedFunctor F).IsEquivalence] :
-    (Indexed.functor F).FiberwiseEquivalence := sorry
-
-/-- The forward morphism of a bicategorical equivalence of fibred categories induces a
-fiberwise equivalence of selected fiber pseudofunctors. -/
-instance Indexed.functor.fiberwiseEquivalence.ofEquivalence
-    (e : X ≌ Y) :
-    (Indexed.functor e.hom).FiberwiseEquivalence := sorry
-
 end FiberedCategoryOver
 
 end CategoryTheory

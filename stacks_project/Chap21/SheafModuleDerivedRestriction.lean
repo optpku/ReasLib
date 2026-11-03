@@ -18,9 +18,7 @@ open CategoryTheory
 #check @CategoryTheory.Sheaf.moduleCatPreadditive
 #check @CategoryTheory.Sheaf.sheafModulePreadditive
 #check @CategoryTheory.Sheaf.sheafModuleOverPreadditive
-#check @CategoryTheory.Sheaf.constantSheafPreservesZeroMorphisms
-#check @CategoryTheory.Sheaf.constantSheafOverPreservesZeroMorphisms
-#check @CategoryTheory.Sheaf.overPullbackPreservesZeroMorphisms
+
 #check @CategoryTheory.Sheaf.overPullbackAdditiveOfFamily
 #check @CategoryTheory.Sheaf.overPullbackPreservesFiniteLimitsOfFamily
 #check @CategoryTheory.Sheaf.overPullbackPreservesFiniteColimitsOfFamily

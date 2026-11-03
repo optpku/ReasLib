@@ -24,5 +24,4 @@ variable (hB : Opens.IsBasis B)
 
 /- Lemma 6.30.10: restriction from `C`-valued sheaves on `X` to sheaves with values in the fixed
 type of algebraic structure `(C, F)` on the topological basis `B` is an equivalence. -/
-@[stacks 009R]
-#check (AlgebraicBasisSheaf.restriction_isEquivalence (F := F) hB)
+

@@ -22,6 +22,4 @@ variable {S : Scheme.{u}} (X : AlgebraicSpace S)
 
 /- Lemma 73.4.8: the identity-base inclusion induces a morphism of topoi from
 the big étale slice topos to the spaces-étale topos. -/
-@[stacks 0DF3] #check (AlgebraicGeometry.AlgebraicSpace.Etale.SpacesToBig.siteMorphismOfTopoi.{u, u + 1} X :
-    MorphismOfTopoiIn.{u + 1, u + 1, u + 1, u + 1, u + 1}
-      (AlgebraicSpace.spacesEtaleTopology X) (AlgebraicSpace.overEtaleTopology X))
+

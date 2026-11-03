@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.50.14: the reusable G-ring completion bridge is owned by
 `IsGRing.AdicCompletion.regularMap`. -/
-@[stacks 0AH2]
-#check @IsGRing.AdicCompletion.regularMap
+

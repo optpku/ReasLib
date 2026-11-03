@@ -38,24 +38,5 @@ variable [∀ n, ∀ P : (F.obj (op n))ᵒᵖ ⥤ Type w,
     (ι F (op n)).op.HasPointwiseRightKanExtension P]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ ⥤ Type w),
     ((F.map φ.op).toFunctor).op.HasPointwiseRightKanExtension P]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (fiberStageMorphism F J O n).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w}
-      (fiberRingedToposMap F J O φ).structureMap).IsRightAdjoint]
-variable [∀ n, ToposHom.HasModulePullbackDerived (fiberStageMorphism F J O n)]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    ToposHom.HasModulePullbackDerived (fiberRingedToposMap F J O φ)]
-
-/-- If every coface morphism of a fiberwise simplicial ringed site is flat, a derived
-module is cartesian if and only if its cohomology sheaves in every integer degree
-are cartesian modules. -/
-theorem ModuleDerived.isCartesian_iff_homology
-    (h_flat : ∀ (n : ℕ) (j : Fin (n + 2)),
-      ToposHom.IsFlat (fiberRingedToposMap F J O (SimplexCategory.δ j)))
-    (K : Hom.ModuleDerived.{w} (fiberTotalRingedSite F J O)) :
-    ModuleDerived.IsCartesian F J O K ↔
-      ∀ q : ℤ, Module.IsCartesian F J O
-        (Hom.ModuleDerived.cohomologySheaf (fiberTotalRingedSite F J O) K q) := sorry
 
 end CategoryTheory.Grothendieck

@@ -34,22 +34,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An invertible module on an algebraic space proper over a Noetherian ring is
-relatively ample if and only if every coherent module, after twisting by all
-sufficiently large tensor powers, has zero cohomology in every positive degree,
-with a single bound for all positive degrees. -/
-@[stacks 0D38]
-theorem relativelyAmple_iff_twist_cohomology_eventually_isZero
-    {R : Type u} [CommRing R] [IsNoetherianRing R]
-    {X : AlgebraicSpace (Spec (CommRingCat.of R))}
-    (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of R))))) [Proper f]
-    [HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u})]
-    (L : X.Modules) [isInvertibleObject L] :
-    RelativelyAmple f L ↔
-      ∀ F : X.Modules, F.IsCoherent →
-        ∃ n0 : ℕ, ∀ n, n0 ≤ n → ∀ p, 0 < p →
-          IsZero (cohomology X (F ⊗ tensorPower L n) p) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

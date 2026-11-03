@@ -20,7 +20,6 @@ variable (P : PreRelation U) {φ : U ⟶ X} (hφ : P.IsInvariantHom φ) (f : X' 
 
 /- Definition 83.3.4 (1): in the situation of Lemma 83.3.3, we call
 j' : R' ⟶ U' ×_B U' the base change of the pre-relation j to X'. -/
-@[stacks 048H] #check (AlgebraicGeometry.AlgebraicSpace.PreRelation.baseChange P hφ f : PreRelation (pullback φ f))
 
 /- Definition 83.3.4 (2): we say it is a flat base change if X' ⟶ X is a
 flat morphism of algebraic spaces. -/

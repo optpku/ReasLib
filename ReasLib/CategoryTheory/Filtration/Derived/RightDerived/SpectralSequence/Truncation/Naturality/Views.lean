@@ -35,12 +35,6 @@ variable (F : A ⥤ B) [F.Additive] [F.PreservesMonomorphisms]
 
 namespace Realization
 
-/-- The association owned by the generic filtered right-derived realization. -/
-@[stacks 0BKM "association of a truncation-filtration realization"]
-noncomputable abbrev association {K : DerivedCategory A} (S : Realization F K) :
-    FilteredComplex.Association S.filtered S.originalSequence :=
-  S.original.association
-
 end Realization
 
 end CategoryTheory.FilteredComplex.RightDerived.SpectralSequence.Truncation

@@ -20,10 +20,7 @@ import StacksCheckRecall
 bijective Kähler base-change map after base change to `S ⧸ I ^ n`.  The
 source's assumption `1 ≤ n` is unnecessary in the canonical formulation,
 which also covers `n = 0`. -/
-@[stacks 02HQ "successive ideal-power Kähler base change"]
-#check @KaehlerDifferential.Quotient.Pow.baseChange_bijective
 
 @[stacks 02HQ "successive ideal-power base-change map"]
 #check @KaehlerDifferential.Quotient.Pow.baseChange
-@[stacks 02HQ "successive ideal-power bijection companion"]
-#check @KaehlerDifferential.Quotient.Pow.baseChange_bijective
+

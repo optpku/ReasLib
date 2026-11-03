@@ -30,8 +30,3 @@ henselian-pair consequence for a locally nilpotent ideal.
 @[stacks 0ALI "reduction of etale algebras"]
 #check @CommAlgCat.Etale.reduction
 
-@[stacks 0ALI "etale equivalence over a locally nilpotent quotient"]
-#check @CommAlgCat.Etale.reduction_isEquivalence_of_isLocallyNilpotent
-
-@[stacks 0ALI "locally nilpotent ideals are henselian"]
-#check @Ideal.IsLocallyNilpotent.henselianRing

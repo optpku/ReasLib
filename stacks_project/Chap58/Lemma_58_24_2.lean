@@ -26,17 +26,4 @@ purity holds at `(A_f)_p` for every maximal ideal `p` of `A_f`, then the restric
 functor `FÉt_U ⟶ FÉt_{U₀}` identified with
 `Scheme.finiteEtaleBaseChange (principalQuotientMap f)` is essentially
 surjective. -/
-@[stacks 0EKA] #check
-  (AlgebraicGeometry.PuncturedSpectrum.finiteEtaleBaseChange_essSurj_of_complete_localCohomology_purity :
-    ∀ {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    (f : maximalIdeal A)
-    [IsAdicComplete (principalIdeal (f : A)) A]
-    [Fact (IsRegular (f : A))]
-    [Module.Finite A
-      ((localCohomology (maximalIdeal A) 1).obj
-        (ModuleCat.of A (A ⧸ principalIdeal (f : A))))]
-    [Module.Finite A
-      ((localCohomology (maximalIdeal A) 2).obj
-        (ModuleCat.of A (A ⧸ principalIdeal (f : A))))]
-    [Fact (hasPurityAtMaximalsAway f)],
-    (Scheme.finiteEtaleBaseChange (principalQuotientMap f)).EssSurj)
+

@@ -22,11 +22,4 @@ universe u
 /- Lemma 98.27.9: In Situation 98.27.1, if `X' ⟶ S` and `W ⟶ S` are
 separated, the diagonal of the contraction functor is representable by closed
 immersions. -/
-@[stacks 0GHF] #check
-  (AlgebraicGeometry.AlgebraicSpace.ContractionSituation.isClosedImmersion_diagonal :
-    ∀ {S : Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
-      (σ : ContractionSituation S)
-      [Separated (toBase σ.X')] [FormalAlgebraicSpace.Separated (toBaseW σ)],
-      ((MorphismProperty.over
-          (@AlgebraicGeometry.IsClosedImmersion : MorphismProperty Scheme.{u})).inverseImage
-        (locallyNoetherian S).ι).relative uliftYoneda.{u + 1} (Limits.diag σ.functor))
+

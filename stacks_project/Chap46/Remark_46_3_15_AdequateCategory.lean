@@ -18,15 +18,7 @@ universe u
 
 namespace ModuleValuedFunctor
 
-/-- The full category of adequate module-valued functors on `Alg_A`. -/
-abbrev Adeq (A : CommRingCat.{u}) :=
-  ObjectProperty.FullSubcategory (Adequate (tensorExtension A))
-
 namespace Adeq
-
-/-- Every object of `ModuleValuedFunctor.Adeq A` is adequate. -/
-theorem adequate {A : CommRingCat.{u}} (F : Adeq A) :
-    Adequate (tensorExtension A) F.obj := sorry
 
 end Adeq
 

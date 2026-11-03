@@ -24,8 +24,3 @@ elementary-symmetric coefficient map and its finite-free theorem.
 @[stacks 00SR "Fin-indexed elementary-symmetric coefficient map"]
 #check @MvPolynomial.ElementarySymmetric.algHomFin
 
-@[stacks 00SR "elementary-symmetric coefficient generator"]
-#check @MvPolynomial.ElementarySymmetric.algHomFin_apply_X
-
-@[stacks 00SR "finite-free elementary-symmetric extension"]
-#check @MvPolynomial.ElementarySymmetric.finiteFreeFin

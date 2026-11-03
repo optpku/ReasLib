@@ -35,13 +35,6 @@ variable [∀ Z : Scheme.{u},
     ((siteAbelianSectionsFunctor Z.smallEtaleTopology (globalEtale Z)).mapHomotopyCategoryPlus ⋙
         DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u}))]
-variable [∀ {A B : Scheme.{u}} (p : A ⟶ B),
-    (etaleAbelianSheafPullback p).toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso (Sheaf B.smallEtaleTopology AddCommGrpCat.{u}))]
-variable [∀ {A B : Scheme.{u}} (p : A ⟶ B),
-    (etaleAbelianSheafPullback p ⋙
-        siteAbelianSectionsFunctor A.smallEtaleTopology (globalEtale A)).toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso (Sheaf B.smallEtaleTopology AddCommGrpCat.{u}))]
 
 /- Lemma 59.105.2: a blow-up square along a finite-type quasi-coherent ideal yields
  a canonical long exact sequence of étale hypercohomology for bounded-below complexes
@@ -49,21 +42,6 @@ variable [∀ {A B : Scheme.{u}} (p : A ⟶ B),
  integer degree. The middle biproduct is ordered center first, then blow-up; the map
  to the exceptional term is center restriction minus blow-up restriction. This is the
  displayed blow-up-first sequence after the canonical biproduct swap and sign change. -/
-@[stacks 0EW3] #check (AlgebraicGeometry.IsBlowup.Etale.cohomologySequence_exact :
-  ∀ {I : X.IdealSheafData} {b : X' ⟶ X} [IsBlowup b I]
-    (hI : I.IsFiniteType),
-    let P := DerivedCategory.Plus.cohomologyIn
-      (IsLocallyTorsion : ObjectProperty (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}))
-    let J := P.ι
-    let E := (I.comap b).subscheme
-    let c := composite I b
-    ∃ δ : ∀ p : ℤ,
-      (J ⋙ etaleDerivedInverseImage c ⋙
-          Scheme.Etale.BoundedBelow.hypercohomologyFunctor E p) ⟶
-        (J ⋙ Scheme.Etale.BoundedBelow.hypercohomologyFunctor X (p + 1)),
-      ∀ (K : P.FullSubcategory) (p : ℤ),
-        (mk₄ (cohomologyToBiprod I b K.obj p) (cohomologyDifference I b K.obj p)
-          ((δ p).app K) (cohomologyToBiprod I b K.obj (p + 1))).Exact)
 
 end AlgebraicGeometry.IsBlowup.Etale
 

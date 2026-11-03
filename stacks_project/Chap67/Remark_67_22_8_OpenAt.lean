@@ -20,6 +20,3 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.etaleLocalNear :
-  ∀ {S : Scheme.{u}} (P : MorphismProperty Scheme.{u}) {X Y : AlgebraicSpace S},
-    (X ⟶ Y) → AlgebraicGeometry.AlgebraicSpace.Points X → Prop)

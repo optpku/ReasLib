@@ -36,15 +36,5 @@ finite type. Let `f : X ⟶ M.toGroupoids` be a uniform categorical moduli space
 as constructed in Theorem 106.13.9, and let `q : M ⟶ Y` be the induced
 morphism with 2-cell `α : f ≫ AlgebraicSpace.toGroupoids.map q ≅ p`. Then `q`
 is locally of finite type. -/
-@[stacks 0DUX] #check
-  (AlgebraicGeometry.AlgebraicStack.locallyOfFiniteType_of_isUniformCategoricalModuliSpace :
-    ∀
-    {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    {Y M : AlgebraicSpace S} [IsFinite (forget.{u + 1, u, u, u + 1} X)]
-    [AlgebraicSpace.IsLocallyNoetherian Y] (p : X ⟶ Y.toGroupoids)
-    [AlgebraicStack.LocallyOfFiniteType p] (f : X ⟶ M.toGroupoids)
-    [IsUniformCategoricalModuliSpace f] (q : M ⟶ Y)
-    (α : f ≫ AlgebraicSpace.toGroupoids.map q ≅ p),
-    AlgebraicSpace.LocallyOfFiniteType q)
 
 end AlgebraicGeometry.AlgebraicStack

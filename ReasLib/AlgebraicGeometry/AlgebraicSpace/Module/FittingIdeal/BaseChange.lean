@@ -26,12 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The inverse image of the `i`th Fitting ideal of a finite-type quasi-coherent
-module is the `i`th Fitting ideal of its pullback. -/
-theorem fittingIdealSheaf_pullback {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) (F : Y.Modules) [F.IsFiniteType] [F.IsQuasicoherent] (i : ℕ) :
-    (fittingIdealSheaf F i).pullback f =
-      fittingIdealSheaf ((Modules.pullback f).obj F) i :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -23,16 +23,5 @@ variable [IsLocalRing A] [IsLocalRing B]
 variable [IsNoetherianRing A] [IsNoetherianRing B]
 variable (f : A →+* B) [IsLocalHom f] (h_flat : f.Flat)
 
-@[stacks 09Q2]
-#check (RingHom.CompleteIntersection.completion_target_iff_source_and_closedFiber f h_flat :
-  IsCompleteIntersectionCompleteLocalRing
-      (AdicCompletion (IsLocalRing.maximalIdeal B) B) ↔
-    IsCompleteIntersectionCompleteLocalRing
-        (AdicCompletion (IsLocalRing.maximalIdeal A) A) ∧
-      IsCompleteIntersectionCompleteLocalRing
-        (AdicCompletion (IsLocalRing.maximalIdeal (f.Fiber (IsLocalRing.maximalIdeal A)))
-          (f.Fiber (IsLocalRing.maximalIdeal A))))
-
 end
 
-#check @IsCompleteIntersectionLocalRing.target_iff_source_and_closedFiber

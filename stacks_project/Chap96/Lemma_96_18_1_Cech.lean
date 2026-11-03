@@ -18,10 +18,3 @@ universe u v w vS wA
 variable {C : Type u} [Category.{v} C]
 variable {U X : FiberedCategoryOver.Groupoids C}
 
-#check (CategoryTheory.FiberedCategoryOver.Groupoids.Cech.complex :
-  (f : U ⟶ X) → (X.totalᵒᵖ ⥤ AddCommGrpCat.{wA}) → CochainComplex AddCommGrpCat ℕ)
-
-#check (CategoryTheory.FiberedCategoryOver.Groupoids.Cech.complex_d :
-  ∀ (f : U ⟶ X) (F : X.totalᵒᵖ ⥤ AddCommGrpCat.{wA}) (n : ℕ),
-    (Cech.complex f F).d n (n + 1) =
-      ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • (Cech.cosimplicial f F).δ i)

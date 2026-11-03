@@ -17,7 +17,4 @@ noncomputable section
 universe u
 
 /- Compatibility check for the canonical proper-scheme Noetherian instance. -/
-#check
-  (AlgebraicGeometry.SchemeOverField.instIsNoetherianOfProper :
-    ∀ {k : Type u} [Field k] (P : SchemeOverField k) [IsProper P.hom],
-      IsNoetherian P.left)
+

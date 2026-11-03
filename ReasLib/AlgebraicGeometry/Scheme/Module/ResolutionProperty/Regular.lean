@@ -23,9 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- A quasi-compact regular scheme with affine diagonal has the resolution property. -/
-theorem hasResolutionProperty_of_compact_regular_affineDiagonal {X : Scheme.{u}}
-    [CompactSpace X] [Regular X] [IsAffineHom (prod.lift (𝟙 X) (𝟙 X))] :
-    HasResolutionProperty X := sorry
-
 end AlgebraicGeometry.Scheme

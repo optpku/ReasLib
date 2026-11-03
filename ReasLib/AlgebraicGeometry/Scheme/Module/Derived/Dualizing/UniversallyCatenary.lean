@@ -19,10 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.IsDualizingComplex
 
-/-- A locally Noetherian scheme carrying a dualizing complex is universally catenary. -/
-theorem universallyCatenary
-    {X : Scheme.{u}} [IsLocallyNoetherian X]
-    {ω : RingedSpace.ModuleDerived X.toRingedSpace} (hω : Scheme.IsDualizingComplex ω) :
-    UniversallyCatenary X := sorry
-
 end AlgebraicGeometry.Scheme.IsDualizingComplex

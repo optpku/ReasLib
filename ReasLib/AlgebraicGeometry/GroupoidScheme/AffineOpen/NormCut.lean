@@ -119,10 +119,6 @@ theorem preimage_invariantInterior_le [IsFinite G.t.left] (W : G.U.left.Opens) :
     simpa using congrArg (fun f ↦ f.left r) G.inverse_target
   exact hr ⟨G.i.left r, by simpa [Set.mem_preimage, hs] using hrt, ht⟩
 
-/-- The saturation complement is invariant under the groupoid relation. -/
-theorem invariantInterior_isOpenInvariant [IsFinite G.t.left] (W : G.U.left.Opens) :
-    G.toPreRelation.IsOpenInvariant (invariantInterior G W) := sorry
-
 /-- An orbit already contained in `W` lies in the invariant interior of `W`. -/
 theorem orbit_subset_invariantInterior [IsFinite G.t.left] (u : G.U.left)
     (W : G.U.left.Opens) (hW : G.t.left '' (G.s.left ⁻¹' {u}) ⊆ W) :

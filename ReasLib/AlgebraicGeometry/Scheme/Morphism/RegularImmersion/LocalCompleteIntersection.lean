@@ -26,22 +26,9 @@ namespace AlgebraicGeometry
 
 namespace IsKoszulRegularImmersion
 
-/-- A Koszul-regular immersion of schemes is locally of type
-`RingHom.IsLocalCompleteIntersection`. -/
-@[instance]
-theorem isLocalCompleteIntersection
-    {X Z : Scheme.{u}} (i : Z ⟶ X) [IsKoszulRegularImmersion i] :
-    LocallyOfType RingHom.IsLocalCompleteIntersection i := sorry
-
 end IsKoszulRegularImmersion
 
 namespace IsRegularImmersion
-
-/-- A regular immersion of schemes is locally of type
-`RingHom.IsLocalCompleteIntersection`. -/
-theorem isLocalCompleteIntersection
-    {X Z : Scheme.{u}} (i : Z ⟶ X) [IsRegularImmersion i] :
-    LocallyOfType RingHom.IsLocalCompleteIntersection i := sorry
 
 end IsRegularImmersion
 

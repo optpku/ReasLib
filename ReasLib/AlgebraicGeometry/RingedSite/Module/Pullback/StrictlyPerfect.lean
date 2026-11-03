@@ -28,23 +28,7 @@ universe uX vX uY vY w
 
 namespace RingedSite.Hom
 
-variable {X : RingedSite.{uX, vX, w}} {Y : RingedSite.{uY, vY, w}}
-variable [HasWeakSheafify X.siteTopology AddCommGrpCat.{w}]
-variable [X.siteTopology.WEqualsLocallyBijective AddCommGrpCat.{w}]
-variable [HasWeakSheafify Y.siteTopology AddCommGrpCat.{w}]
-variable [Y.siteTopology.WEqualsLocallyBijective AddCommGrpCat.{w}]
-variable (f : Hom X Y) [(f.modulePushforward.{w}).IsRightAdjoint]
-
 namespace modulePullbackComplex
-
-/-- Lemma 21.44.4: pullback along a morphism of ringed sites preserves strictly perfect
-cochain complexes. -/
-@[stacks 08H3]
-theorem isStrictlyPerfect
-    {E : CochainComplex (ModuleCat.{w} Y) ℤ}
-    (hE : RingedSite.CochainComplex.IsStrictlyPerfect E) :
-    RingedSite.CochainComplex.IsStrictlyPerfect
-      ((f.modulePullbackComplex.{w}).obj E) := sorry
 
 end modulePullbackComplex
 end RingedSite.Hom

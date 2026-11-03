@@ -19,11 +19,3 @@ open scoped Cardinal AlgebraicGeometry
 
 #check (AlgebraicGeometry.Scheme.size : Scheme.{u} → Cardinal.{u})
 
-#check (AlgebraicGeometry.Scheme.aleph0_le_size :
-  ∀ (X : Scheme.{u}), ℵ₀ ≤ X.size)
-
-#check (AlgebraicGeometry.Scheme.cardinalMk_affineOpens_le_size :
-  ∀ (X : Scheme.{u}), #X.affineOpens ≤ X.size)
-
-#check (AlgebraicGeometry.Scheme.cardinalMk_sections_le_size :
-  ∀ (X : Scheme.{u}) (U : X.affineOpens), #(Γ(X, U)) ≤ X.size)

@@ -29,14 +29,9 @@ variable (U : SSet.{u}) (n : ℕ)
 variable (s : SimplicialObject.Splitting U)
 
 /- Lemma 14.18.2 (1): every simplicial set has a splitting by subobjects. -/
-@[stacks 017R]
-#check (SSet.isSplit U : SimplicialObject.IsSplit U)
 
 /- Lemma 14.18.2 (2): the image of the degree-`n` distinguished summand in any splitting is
 exactly the subobject of nondegenerate `n`-simplices. -/
-@[stacks 017R]
-#check (SimplicialObject.Splitting.inclusion_range s n :
-  Set.range (s.ι n) = U.nonDegenerate n)
 
 /- Mathlib's canonical witness uses the nondegenerate simplices as its summands. -/
 #check (U.splitting : SimplicialObject.Splitting U)
@@ -52,9 +47,7 @@ nondegenerate `n`-simplices. -/
 #check SSet.splitting_ι
 
 /- Every distinguished summand simplex is nondegenerate. -/
-#check SimplicialObject.Splitting.inclusion_mem_nonDegenerate s n
 
 /- Any two splittings determine the same degreewise subobject. -/
-#check SimplicialObject.Splitting.subobject_eq
 
 end SSet

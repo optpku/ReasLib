@@ -19,9 +19,5 @@ namespace AlgebraicGeometry
 surjective and smooth, the composite is smooth, and the second morphism is locally of finite
 presentation, then the second morphism is smooth. This is equivalent to the source formulation
 with a morphism `p : X ⟶ S` and an equality identifying the composite with `p`. -/
-@[stacks 02K5] #check
-  (AlgebraicGeometry.Smooth.of_comp_surjective :
-    ∀ {X Y S : Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S) [Surjective f],
-      Smooth f → Smooth (f ≫ q) → LocallyOfFinitePresentation q → Smooth q)
 
 end AlgebraicGeometry

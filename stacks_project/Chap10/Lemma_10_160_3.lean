@@ -22,5 +22,4 @@ import StacksCheckRecall
 /- Lemma 10.160.3, tag `032B`: a complete local ring with finitely generated
 maximal ideal is Noetherian.  The canonical owner is
 `IsCompleteLocalRing.isNoetherianRing_of_maximalIdeal_fg`. -/
-@[stacks 032B]
-#check @IsCompleteLocalRing.isNoetherianRing_of_maximalIdeal_fg
+

@@ -26,13 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.ModuleDerived.IsMPseudoCoherentOver
 
-/-- Tor-independent base change preserves relative `m`-pseudo-coherence of a derived module
-along a locally finite type scheme morphism. -/
-theorem pullback {X S S' : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
-    (g : S' ⟶ S) {E : RingedSpace.ModuleDerived X.toRingedSpace} {m : ℤ}
-    (hE : IsMPseudoCoherentOver f E m)
-    (hTor : Scheme.TorIndependentOver (Over.mk f) (Over.mk g)) :
-    IsMPseudoCoherentOver (pullback.snd f g)
-      ((RingedSpace.modulePullbackDerived (pullback.fst f g).toShHom).obj E) m := sorry
-
 end AlgebraicGeometry.Scheme.ModuleDerived.IsMPseudoCoherentOver

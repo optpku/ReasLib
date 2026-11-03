@@ -23,7 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.HasCompactification :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B), Prop)
-
 end AlgebraicGeometry.AlgebraicSpace

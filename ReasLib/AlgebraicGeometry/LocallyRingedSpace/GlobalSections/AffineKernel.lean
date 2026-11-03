@@ -35,27 +35,11 @@ noncomputable def kernelIdealOnOpen
     Ideal (X.presheaf.obj (op U)) :=
   RingHom.ker (f.c.app (op U)).hom
 
-/-- Membership in the kernel ideal on an open is sectionwise vanishing under the structure-sheaf
-map. -/
-@[simp, stacks 01IN "kernel ideal membership on an open"]
-theorem mem_kernelIdealOnOpen_iff
-    {X Z : LocallyRingedSpace.{u}} (f : Z ⟶ X) (U : Opens X)
-    (r : X.presheaf.obj (op U)) :
-    r ∈ f.kernelIdealOnOpen U ↔ (f.c.app (op U)).hom r = 0 := sorry
-
 /-- The canonical kernel ideal on an affine open of a scheme target. -/
 @[stacks 01IN "affine-open kernel ideal"]
 noncomputable abbrev affineOpenKernelIdeal
     {X : Scheme.{u}} {Z : LocallyRingedSpace.{u}}
     (f : Z ⟶ X.toLocallyRingedSpace) (U : X.affineOpens) : Ideal Γ(X, U) :=
   f.kernelIdealOnOpen U.1
-
-/-- Membership in an affine-open kernel ideal is sectionwise vanishing on that open. -/
-@[simp, stacks 01IN "affine-open kernel membership criterion"]
-theorem mem_affineOpenKernelIdeal_iff
-    {X : Scheme.{u}} {Z : LocallyRingedSpace.{u}}
-    (f : Z ⟶ X.toLocallyRingedSpace) (U : X.affineOpens) (r : Γ(X, U)) :
-    r ∈ f.affineOpenKernelIdeal U ↔
-      (f.c.app (op U.1)).hom r = 0 := sorry
 
 end AlgebraicGeometry.LocallyRingedSpace.Hom

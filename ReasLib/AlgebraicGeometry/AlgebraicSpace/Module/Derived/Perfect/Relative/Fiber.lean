@@ -26,17 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.ModuleDerived
 
-/-- A pseudo-coherent derived module on an algebraic space flat and locally of finite
-presentation over a scheme is relatively perfect if and only if it and its derived
-pullbacks to all scheme-theoretic fibres are locally bounded below. -/
-theorem isPerfectRelativeTo_iff_locallyBoundedBelow_and_fiber
-    {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [Flat (SchemeRealization.toBase X)]
-    [LocallyOfFinitePresentation (SchemeRealization.toBase X)]
-    (E : ModuleDerived X) (hE : IsPseudoCoherent X E) :
-    IsPerfectRelativeTo (SchemeRealization.toBase X) E ↔
-      IsLocallyBoundedBelow E ∧
-        ∀ s : S, IsLocallyBoundedBelow
-          ((pullback (fiberι (SchemeRealization.toBase X) s)).obj E) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived

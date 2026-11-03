@@ -23,11 +23,9 @@ open CategoryTheory CategoryTheory.Limits
 /- Lemma 21.16.2 (0GN3): a site-level collection of set-valued sheaves satisfying the
 surjectivity, product, equalizer, and quasi-compactness clauses makes filtered colimits commute
 with every degree of abelian sheaf cohomology. -/
-@[stacks 0GN3]
-#check @CategoryTheory.GrothendieckTopology.Cohomology.colimitComparison_isIso
 
 #check @CategoryTheory.GrothendieckTopology.Cohomology.TestSet
-#check @CategoryTheory.GrothendieckTopology.Cohomology.TestSet.toQuasiCompactTestSet
+
 #check @CategoryTheory.GrothendieckTopology.Cohomology.testSet_iff
 
 end

@@ -75,42 +75,17 @@ noncomputable def to_single_of_differential_cokernel {E : Cpx} (i : ℤ) :
     (cokernel.condition (E.d (i - 1) i))
   z.homOf
 
-/-- The cokernel-to-single map induces a monomorphism on degree-`i` homology. -/
-theorem homologyMap_to_single_of_differential_cokernel_mono {E : Cpx} (i : ℤ) :
-    Mono (E.homologyMap (to_single_of_differential_cokernel (R := R) (E := E) i) i) := sorry
 -- Proof strategy: identify the induced homology map with the canonical injection from cycles
 -- modulo boundaries into the cokernel of the incoming differential.
 
-/-- Passing the cokernel-to-single map to the derived category still induces a monomorphism on
-degree-`i` homology. -/
-theorem homologyToSingle_Q_map_to_single_of_differential_cokernel_mono
-    {E : Cpx} (i : ℤ) :
-    Mono (DerivedCategory.homologyToSingle (R := R) i
-      (DerivedCategory.Q.map
-        (to_single_of_differential_cokernel (R := R) (E := E) i))) := sorry
 -- Proof strategy: transport `homologyMap_to_single_of_differential_cokernel_mono` through the
 -- canonical comparison between complex homology and homology after applying `DerivedCategory.Q`.
 
-/-- Precomposing a map to a single object by an isomorphism preserves monicity of the induced
-homology map. -/
-theorem mono_homologyToSingle_precompose_iso
-    {K L : DMod} {M : ModuleCat R} (i : ℤ) (e : K ≅ L)
-    (β : K ⟶ (single i).obj M)
-    (hβ : Mono (DerivedCategory.homologyToSingle (R := R) i β)) :
-    Mono (DerivedCategory.homologyToSingle (R := R) i (e.inv ≫ β)) := sorry
 -- Proof strategy: expand `homologyToSingle`, use functoriality of homology, and observe that the
 -- new map is the old monomorphism precomposed with the isomorphism obtained from `e.inv`.
 
 namespace DerivedCategory.IsPseudoCoherent
 
-/-- Lemma 15.66.6 (0G8Y): every degree of a pseudo-coherent derived module embeds into a
-finitely presented module through a morphism to the corresponding single object. -/
-@[stacks 0G8Y]
-theorem exists_finitelyPresented_single_mono
-    {K : DMod} (hK : K.IsPseudoCoherent) (i : ℤ) :
-    ∃ (M : ModuleCat R) (_ : Module.FinitePresentation R M)
-      (α : K ⟶ (single i).obj M),
-      Mono (DerivedCategory.homologyToSingle (R := R) i α) := sorry
 -- Proof strategy: choose a bounded-above termwise finite-free model of `K`; its incoming
 -- differential cokernel is finitely presented, and the explicit map above is homology-monic.
 -- Transport that map to `K` along the model isomorphism.

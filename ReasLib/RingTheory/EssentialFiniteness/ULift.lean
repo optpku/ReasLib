@@ -30,37 +30,10 @@ namespace RingHom.EssFiniteType
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
-/-- The two-sided universe lift of an essentially finite-type ring homomorphism is
-essentially of finite type. -/
-@[stacks 00QW "essential finite type and universe lifts"]
-theorem ulift {f : R →+* S} (hf : f.EssFiniteType) :
-    (RingHom.ulift.{w, x} f).EssFiniteType := sorry
-
-/-- Essential finite type is invariant under the canonical two-sided universe lift. -/
-@[stacks 00QW "essential finite type invariant under universe lifts"]
-theorem ulift_iff {f : R →+* S} :
-    (RingHom.ulift.{w, x} f).EssFiniteType ↔ f.EssFiniteType := sorry
-
 end RingHom.EssFiniteType
 
 namespace RingHom.EssFinitePresentation
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
-
-/-- A bijective ring homomorphism is essentially of finite presentation. -/
-@[stacks 00QW "bijective essentially finitely presented ring homomorphism"]
-theorem of_bijective {f : R →+* S} (hf : Function.Bijective f) :
-    f.EssFinitePresentation := sorry
-
-/-- The two-sided universe lift of an essentially finitely presented ring homomorphism is
-essentially of finite presentation. -/
-@[stacks 00QW "essential finite presentation and universe lifts"]
-theorem ulift {f : R →+* S} (hf : f.EssFinitePresentation) :
-    (RingHom.ulift.{w, x} f).EssFinitePresentation := sorry
-
-/-- Essential finite presentation is invariant under the canonical two-sided universe lift. -/
-@[stacks 00QW "essential finite presentation invariant under universe lifts"]
-theorem ulift_iff {f : R →+* S} :
-    (RingHom.ulift.{w, x} f).EssFinitePresentation ↔ f.EssFinitePresentation := sorry
 
 end RingHom.EssFinitePresentation

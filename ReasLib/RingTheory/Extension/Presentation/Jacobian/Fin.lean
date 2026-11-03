@@ -41,23 +41,7 @@ noncomputable def leadingJacobianDet
     (hcₙ : c ≤ n) (hcₘ : c ≤ m) : P.Ring :=
   P.jacobianMinor (Fin.castLEEmb hcₙ) (Fin.castLEEmb hcₘ)
 
-/-- Selecting the initial variable subset recovers the leading Jacobian
-determinant. -/
-theorem jacobianColumnMinor_initial
-    (P : Presentation R A (Fin n) (Fin m))
-    (hcₙ : c ≤ n) (hcₘ : c ≤ m) :
-    P.jacobianColumnMinor (Fin.castLEEmb hcₘ) (Set.powersetCard.initial hcₙ) =
-      P.leadingJacobianDet hcₙ hcₘ := sorry
-
 namespace JacobianIdeal
-
-/-- For variables indexed by `Fin n`, containment of an embedding-indexed
-Jacobian ideal can be tested on canonically ordered variable subsets. -/
-theorem le_iff_columnMinor
-    (P : Presentation R A (Fin n) σ) (rows : Fin c ↪ σ) (J : Ideal A) :
-    P.jacobianIdeal rows ≤ J ↔
-      ∀ I : Set.powersetCard (Fin n) c,
-        algebraMap P.Ring A (P.jacobianColumnMinor rows I) ∈ J := sorry
 
 end JacobianIdeal
 

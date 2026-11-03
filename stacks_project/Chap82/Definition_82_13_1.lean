@@ -28,12 +28,4 @@ associated to `φ` is the `(n-1)`-cycle
 `div(φ) = div_X(φ) = Hom.principalDivisor f δ n hX φ`, equal to the Weil
 divisor of Spaces over Fields, Definition 72.6.7, viewed as an `(n-1)`-cycle by
 Lemma 82.12.1. -/
-@[stacks 0EQ1]
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.principalDivisor :
-    ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-      [UniversallyCatenary B] [IsQuasiSeparated B] (f : X ⟶ B)
-      [QuasiSeparated f] [LocallyOfFiniteType f] [IsIntegral X]
-      (δ : Points B → ℤ) [IsDimensionFunction δ] (n : ℤ),
-      Hom.deltaDimension f δ (univIrreducibleClosed X) = n →
-        (RationalFunction X)ˣ → Hom.cycleGroup f δ (n - 1))
+

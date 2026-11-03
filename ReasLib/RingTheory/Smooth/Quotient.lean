@@ -29,12 +29,4 @@ namespace Algebra.FormallySmooth
 variable {R : Type u} {S : Type v}
 variable [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Tag `031L`: formal smoothness ascends across a square-zero ideal when the
-source algebra is flat and the induced quotient algebra is formally smooth. -/
-@[stacks 031L "square-zero quotient formal smoothness"]
-theorem of_squareZeroIdeal_of_flat
-    (I : Ideal R) (hflat : Module.Flat R S) (hSq : I ^ 2 = ⊥)
-    (hSmooth : Algebra.FormallySmooth (R ⧸ I) (S ⧸ Ideal.map (algebraMap R S) I)) :
-    Algebra.FormallySmooth R S := sorry
-
 end Algebra.FormallySmooth

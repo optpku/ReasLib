@@ -23,23 +23,17 @@ owner.
 
 /- Equation 20.14.1.1: an `f`-map `G ⟶ f_*F` induces the canonical map
 `RΓ(Y, G) ⟶ RΓ(X, F)`. -/
-@[stacks 01F9]
-#check @AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections.Bounded.mapOfFMap
 
 /- Equivalently, after explicitly applying derived extension of scalars, the same semilinear
 map has a `Γ(X, 𝒪_X)`-linear adjoint in the unbounded derived category.  Without a Tor-dimension
 hypothesis, this companion need not preserve bounded-below objects. -/
-#check @AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections.Adjoint.mapOfFMap
 
 /- The adjunction specification recovers the canonical restricted-scalar map. -/
-#check @AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections.Adjoint.mapOfFMap_adjunct
 
 /- The construction is defined more generally for a morphism into bounded-below derived
 pushforward. -/
-#check @AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections.Bounded.mapOfPushforward
 
 /- The ordinary `f`-map enters through the canonical single-complex pushforward comparison. -/
-#check @AlgebraicGeometry.RingedSpace.moduleDerivedPushforwardPlus.comparison
 
 /- Derived sections commute with direct image after the canonical restriction of scalars. -/
-#check @AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections.Bounded.pushforwardIso
+

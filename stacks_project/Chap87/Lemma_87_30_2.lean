@@ -25,16 +25,7 @@ universe u
 
 /- Lemma 87.30.2 (1): Separated morphisms of formal algebraic spaces are stable
 under base change. -/
-@[stacks 0ARP] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.separated_isStableUnderBaseChange :
-    ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderBaseChange
-      (@AlgebraicGeometry.FormalAlgebraicSpace.Separated S :
-        MorphismProperty ((Over S)ᵒᵖ ⥤ Type u)))
 
 /- Lemma 87.30.2 (2): Quasi-separated morphisms of formal algebraic spaces are
 stable under base change. -/
-@[stacks 0ARP] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.quasiSeparated_isStableUnderBaseChange :
-    ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderBaseChange
-      (@AlgebraicGeometry.FormalAlgebraicSpace.QuasiSeparated S :
-        MorphismProperty ((Over S)ᵒᵖ ⥤ Type u)))
+

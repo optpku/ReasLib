@@ -21,8 +21,4 @@ variable {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsImmersion i]
 conormal sheaf `C_{Z/X}` of `Z` in `X`, or the conormal sheaf of `i`, is the
 quasi-coherent `𝒪_Z`-module `I / I²` of the coborder closed immersion
 `Z ⟶ X \ ∂Z`. -/
-@[stacks 04CN]
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.conormalSheaf i : Z.Modules)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.conormalSheaf_isQuasicoherent i :
-  (AlgebraicGeometry.AlgebraicSpace.Hom.conormalSheaf i).IsQuasicoherent)

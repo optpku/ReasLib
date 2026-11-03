@@ -17,22 +17,4 @@ universe u
 `f : Hom G H` be a morphism of groupoids in algebraic spaces over `B`. Then `f`
 induces a canonical 1-morphism `[f] : [U/R] ⟶ [U'/R']` of quotient stacks over
 `(Sch/S)_fppf`. -/
-@[stacks 046Q] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.Hom.quotientStackMap :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {B : AlgebraicGeometry.AlgebraicSpace S}
-      {G H : AlgebraicGeometry.GroupoidAlgebraicSpace B},
-      AlgebraicGeometry.GroupoidAlgebraicSpace.Hom G H →
-        CategoryTheory.CartesianBasedFunctor
-          (AlgebraicGeometry.GroupoidAlgebraicSpace.fppfQuotientStack G).p
-          (AlgebraicGeometry.GroupoidAlgebraicSpace.fppfQuotientStack H).p)
 
-#check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.Hom.quotientStackMap_comp :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {B : AlgebraicGeometry.AlgebraicSpace S}
-      {G H : AlgebraicGeometry.GroupoidAlgebraicSpace B}
-      (f : AlgebraicGeometry.GroupoidAlgebraicSpace.Hom G H),
-      (CategoryTheory.CartesianBasedFunctor.precomp
-          (AlgebraicGeometry.GroupoidAlgebraicSpace.fppfQuotientStack H).p
-          (AlgebraicGeometry.GroupoidAlgebraicSpace.fppfQuotientStackPresentation G).comparison).obj
-        (AlgebraicGeometry.GroupoidAlgebraicSpace.Hom.quotientStackMap f) ≅
-          AlgebraicGeometry.GroupoidAlgebraicSpace.Hom.prestackToQuotient f)

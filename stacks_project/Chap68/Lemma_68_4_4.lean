@@ -29,12 +29,4 @@ universe u
 image membership and finite fibres of both the chart and its self-pullback over
 a point are equivalent to a monomorphic field-valued representative whose scheme
 fibre is finite and nonempty over its field. -/
-@[stacks 040U] #check (AlgebraicGeometry.AlgebraicSpace.etaleChartFiniteAbove_iff :
-  ∀ {S : Scheme.{u}} {X : AlgebraicGeometry.AlgebraicSpace S} {U : Over S}
-    (φ : AlgebraicGeometry.AlgebraicSpace.ofOver U ⟶ X)
-    [AlgebraicGeometry.AlgebraicSpace.Etale φ]
-    (x : AlgebraicGeometry.AlgebraicSpace.Points X),
-    (x ∈ Set.range (AlgebraicGeometry.AlgebraicSpace.Points.mapOfOver φ) ∧
-      AlgebraicGeometry.AlgebraicSpace.finiteFibreOver φ x ∧
-      AlgebraicGeometry.AlgebraicSpace.selfPullbackFibreFiniteOver φ x) ↔
-      AlgebraicGeometry.AlgebraicSpace.existsMonoFieldValuedFiniteNonemptyFibre φ x)
+

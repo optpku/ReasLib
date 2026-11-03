@@ -26,14 +26,6 @@ universe u v
 
 namespace integralClosure.Henselian
 
-/-- Remark 15.112.6 (4): the integral closure of a henselian local ring in a field has a unique
-prime above the source maximal ideal. -/
-@[stacks 09E8 "henselian integral-closure prime fiber"]
-theorem primesOver_eq_singleton
-    {A : Type u} {L : Type v}
-    [CommRing A] [Field L] [Algebra A L] [HenselianLocalRing A] :
-    (maximalIdeal A).primesOver (integralClosure A L) =
-      ({maximalIdeal (integralClosure A L)} : Set (Ideal (integralClosure A L))) := sorry
 -- Proof strategy: use the canonical `HenselianLocalRing` instance on `integralClosure A L` and
 -- locality of the integral algebra map; show every prime over `maximalIdeal A` is maximal, hence
 -- equals the unique maximal ideal of the target, and prove that target maximal ideal lies over the

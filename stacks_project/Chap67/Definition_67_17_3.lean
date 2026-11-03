@@ -28,8 +28,4 @@ open immersion `U ⟶ X`. -/
 /- Definition 67.17.3 (2): an open subspace `U` of an algebraic space `X` over a
 scheme `S` is scheme-theoretically dense in `X` if the equivalent conditions of
 Lemma 67.17.2 are satisfied. -/
-@[stacks 0834] #check (AlgebraicGeometry.AlgebraicSpace.Open.isSchemeTheoreticallyDense_iff_forallEtale :
-  ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} (ι : U ⟶ X)
-    [AlgebraicSpace.IsOpenImmersion ι],
-    AlgebraicSpace.Open.IsSchemeTheoreticallyDense ι ↔
-      AlgebraicSpace.SchemeTheoreticDensity.forallEtale ι)
+

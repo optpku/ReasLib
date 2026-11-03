@@ -40,12 +40,5 @@ functors. -/
     limit (G ⋙ Pro.homColimit F))
 
 /- Remark 4.22.7 (3): the comparison evaluates a transformation on identity classes. -/
-@[stacks 0G2X "evaluation on identity classes"]
-#check (Pro.homColimit.natTransEquivLimit_π_apply F G eta j :
-  limit.π (G ⋙ Pro.homColimit F) j
-      (Pro.homColimit.natTransEquivLimit F G eta) =
-    eta.app (G.obj j)
-      ((colimit.ι (G.op ⋙ coyoneda) (Opposite.op j)).app
-        (G.obj j) (𝟙 (G.obj j))))
 
 end CategoryTheory

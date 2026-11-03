@@ -19,8 +19,5 @@ form with disjointness and strict maximality split apart.
 @stack 05KF
 -/
 
-@[stacks 05KF "maximal-disjoint packaging"]
-#check @Ideal.isPrime_of_maximal_disjoint
-
 @[stacks 05KF "canonical split-hypothesis form"]
 #check @Ideal.isPrime_of_maximally_disjoint

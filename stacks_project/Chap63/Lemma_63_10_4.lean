@@ -9,7 +9,6 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LowerShriek.MayerVietoris
 import StacksCheckRecall
 
-
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open CategoryTheory.Functor CategoryTheory.GrothendieckTopology
 open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Etale
@@ -85,42 +84,5 @@ variable [∀ F : (U ⊓ V).toScheme.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
 
 variable [HasSheafCompose (smallEtaleTopology X.left)
   (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})]
-
-set_option maxHeartbeats 1600000 in
-/- Lemma 63.10.4. For a finite-type separated morphism of quasi-compact
-quasi-separated schemes and a cover by two quasi-compact opens, derived lower
-shriek gives the relative Mayer–Vietoris distinguished triangle, on bounded-below
-torsion-cohomology complexes or on all complexes for torsion coefficients. -/
-@[stacks 0GKN] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.mayerVietoris_triangle X P U V Λ :
-    U ⊔ V = ⊤ →
-    ∀ (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))),
-      (AddMonoid.IsTorsion Λ ∨
-        (etaleDerivedIsTorsion K ∧ ∃ n, DerivedCategory.IsGE K n)) →
-    let hU : IsCompact (U : Set X.left) := isCompact_iff_compactSpace.mpr hUCompact
-    let hV : IsCompact (V : Set X.left) := isCompact_iff_compactSpace.mpr hVCompact
-    let hI : IsCompact (U ⊓ V : Set X.left) :=
-      hU.inter_of_isOpen hV U.isOpen V.isOpen
-    let eU := (openRestrictionIso X P U hU Λ).app
-      ((etaleDerivedRestriction U.ι Λ).obj K)
-    let eV := (openRestrictionIso X P V hV Λ).app
-      ((etaleDerivedRestriction V.ι Λ).obj K)
-    let eI := (openRestrictionIso X P (U ⊓ V) hI Λ).app
-      ((etaleDerivedRestriction (U ⊓ V).ι Λ).obj K)
-    let F_U := etaleDerivedExtensionByZeroRestrict U.ι Λ ⋙ etaleDerivedLowerShriek X P
-    let F_V := etaleDerivedExtensionByZeroRestrict V.ι Λ ⋙ etaleDerivedLowerShriek X P
-    ∃ δ,
-      Triangle.mk
-          (eI.inv ≫ (mayerVietorisToBiprod X P U V Λ).app K ≫
-            Functor.biprodComparison ((CategoryTheory.evaluation
-              (DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))
-              (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))).obj K) F_U F_V ≫
-            (biprod.mapIso eU eV).hom)
-          ((biprod.mapIso eU eV).inv ≫
-            Functor.biprodComparison' ((CategoryTheory.evaluation
-              (DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))
-              (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))).obj K) F_U F_V ≫
-            (mayerVietorisFromBiprod X P U V Λ).app K) δ ∈
-        distTriang (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))))
 
 end

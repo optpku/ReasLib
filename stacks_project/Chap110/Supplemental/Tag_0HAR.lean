@@ -25,11 +25,4 @@ open AlgebraicGeometry CategoryTheory
 /- Lemma [Stacks 0HAR]
 The étale cover `U ⟶ X` cannot be refined by any finite composition of open immersions
 and finite étale morphisms. -/
-@[stacks 0HAR] #check (AlgebraicGeometry.CubicEtaleCover.not_exists_pointedRefinement :
-  ∀ c : AlgebraicGeometry.CubicEtaleCover, ¬ c.HasPointedRefinement)
 
-#check (AlgebraicGeometry.CubicEtaleCover.not_exists_surjective_factorization :
-  ∀ c : AlgebraicGeometry.CubicEtaleCover,
-    ¬ ∃ (W : Scheme.{0}) (h : W ⟶ c.X.left) (lift : W ⟶ c.U.toScheme),
-      AlgebraicGeometry.openImmersionOrFiniteEtale.multiplicativeClosure h ∧
-        AlgebraicGeometry.Surjective h ∧ lift ≫ c.f = h)

@@ -23,11 +23,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.CohStack
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- For a morphism of finite presentation, the projection from finitely presented modules
-on scheme-valued fibers, flat with proper support over the test scheme, is a stack in
-groupoids for the fppf topology. -/
-@[stacks 08KC]
-instance instIsStackInGroupoids (f : X ⟶ B) [FinitePresentation f] :
-    IsStack.InGroupoids (Scheme.fppfTopology.over S) (p f) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.CohStack

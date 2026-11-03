@@ -29,21 +29,9 @@ variable {family : ι → Over X}
 
 namespace DescentData
 
-/-- Every quasi-coherent descent datum along an fpqc covering family of algebraic
-spaces is effective. -/
-theorem isEffective_of_fpqcCovering (hfamily : AlgebraicSpace.FpqcCovering family)
-    (D : DescentData (fun i ↦ (family i).left) (fun i ↦ (family i).hom)) :
-    D.IsEffective := sorry
-
 end DescentData
 
 namespace canonicalFunctor
-
-/-- The canonical functor from quasi-coherent modules to descent data along an
-fpqc covering family of algebraic spaces is fully faithful. -/
-theorem fullyFaithful_of_fpqcCovering (hfamily : AlgebraicSpace.FpqcCovering family) :
-    Nonempty
-      (canonicalFunctor (fun i ↦ (family i).left) (fun i ↦ (family i).hom)).FullyFaithful := sorry
 
 end canonicalFunctor
 

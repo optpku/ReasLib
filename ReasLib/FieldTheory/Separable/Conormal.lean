@@ -28,17 +28,4 @@ namespace Algebra.IsSeparableOver.Conormal
 variable {k : Type u} {A : Type v}
 variable [Field k] [CommRing A] [Algebra k A] [IsLocalRing A]
 
-/-- Tag `00TU`: if the residue field of a local `k`-algebra is separable over
-`k`, its canonical conormal-to-Kaehler map is injective. -/
-@[stacks 00TU "separable residue-field conormal injectivity"]
-theorem residueField_injective
-    [Algebra.IsSeparableOver k (IsLocalRing.ResidueField A)] :
-    Function.Injective
-      (KaehlerDifferential.kerCotangentToTensor k A (IsLocalRing.ResidueField A)) := by
-  letI : Algebra.FormallySmooth k (IsLocalRing.ResidueField A) :=
-    Algebra.formallySmooth_of_isSeparableOver
-  exact KaehlerDifferential.Conormal.injective_of_formallySmooth
-    (R := k) (P := A) (S := IsLocalRing.ResidueField A)
-    ((IsLocalRing.ResidueField.algebraMap_eq A).symm ▸ IsLocalRing.residue_surjective)
-
 end Algebra.IsSeparableOver.Conormal

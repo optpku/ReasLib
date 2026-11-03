@@ -35,23 +35,7 @@ spaces over `S`, and let `ȳ` be a geometric point of `Y`. Assume `Y` locally
 Noetherian, `f` proper, and `dim(X_ȳ) = d`, where the geometric fibre is
 `X_ȳ = fiber f ȳ = space f ȳ 1 = Spec(κ(ȳ)) ×_Y X`. Then for every coherent
 `𝒪_X`-module `F` and every `p > d`, the geometric stalk `(R^p f_* F)_ȳ` is zero. -/
-@[stacks 0A4T] #check
-  (AlgebraicGeometry.AlgebraicSpace.FormalFunctions.stalkModuleCat_isZero_of_proper_of_fiberDimension_eq :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [Proper f] [IsLocallyNoetherian Y]
-    [Abelian X.Modules] [Abelian Y.Modules] [HasInjectiveResolutions X.Modules]
-    (ybar : GeometricPoint Y) (d : ℕ)
-    (hdim : dimension (fiber f ybar) = (d : WithBot ℕ∞))
-    (F : X.Modules) [F.IsCoherent] {p : ℕ} (hp : d < p),
-    IsZero (stalkModuleCat ybar (Modules.higherDirectImage f F p)))
 
 /- If `f` is proper, `Y` is locally Noetherian, and `dim(X_ȳ) < p`, then the geometric
 stalk of `R^p f_* F` at `ȳ` vanishes for every coherent `𝒪_X`-module `F`. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.FormalFunctions.stalkModuleCat_isZero_of_lt_fiberDimension :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [Proper f] [IsLocallyNoetherian Y]
-    [Abelian X.Modules] [Abelian Y.Modules] [HasInjectiveResolutions X.Modules]
-    (ybar : GeometricPoint Y) (F : X.Modules) [F.IsCoherent]
-    {p : ℕ} (hp : dimension (fiber f ybar) < p),
-    IsZero (stalkModuleCat ybar (Modules.higherDirectImage f F p)))
+

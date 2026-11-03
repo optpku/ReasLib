@@ -38,35 +38,6 @@ def complexQuadraticMonomials : Set (MvPolynomial ℕ ℂ) :=
 def complexQuadraticMonomialSubalgebra : Subalgebra ℂ (MvPolynomial ℕ ℂ) :=
   Algebra.adjoin ℂ complexQuadraticMonomials
 
-/-- Example 10.161.9: the quadratic-monomial subalgebra is a normal domain. -/
-@[stacks 03B7 "normality"]
-theorem isIntegrallyClosed_complexQuadraticMonomialSubalgebra :
-    IsIntegrallyClosed complexQuadraticMonomialSubalgebra := sorry
-
-/-- Example 10.161.9: the ambient polynomial ring is the integral closure of the
-quadratic-monomial subalgebra in its fraction field. -/
-@[stacks 03B7 "integral closure"]
-theorem isIntegralClosure_complexQuadraticMonomialSubalgebra :
-    IsIntegralClosure
-      (MvPolynomial ℕ ℂ)
-      complexQuadraticMonomialSubalgebra
-      (FractionRing (MvPolynomial ℕ ℂ)) := sorry
-
-/-- Example 10.161.9: the ambient polynomial ring is not finite as a module over the
-quadratic-monomial subalgebra. -/
-@[stacks 03B7 "nonfinite normalization"]
-theorem complexQuadraticMonomialSubalgebra_not_module_finite :
-    ¬ Module.Finite complexQuadraticMonomialSubalgebra (MvPolynomial ℕ ℂ) := sorry
-
-/-- Example 10.161.9: the normalization is the ambient polynomial ring but is not module-finite. -/
-@[stacks 03B7]
-theorem complexQuadraticMonomialSubalgebra_not_module_finite_and_has_integral_closure :
-    ¬ Module.Finite complexQuadraticMonomialSubalgebra (MvPolynomial ℕ ℂ) ∧
-      IsIntegralClosure
-        (MvPolynomial ℕ ℂ)
-        complexQuadraticMonomialSubalgebra
-        (FractionRing (MvPolynomial ℕ ℂ)) := sorry
-
 @[stacks 03B7 "canonical generated-subalgebra membership"]
 #check @Algebra.subset_adjoin
 

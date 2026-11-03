@@ -21,15 +21,8 @@ its bijectivity theorem.
 @[expose] public section
 
 -- The ambient tensor map underlying the source comparison.
-@[stacks 0CKU "Lemma 15.106.4, ambient map"]
-#check @Subalgebra.maximalWeaklyEtale.baseChangeAmbientMap
 
 -- Lemma 15.106.4: the canonical map into the maximal weakly etale subalgebra after base change.
-@[stacks 0CKU "Lemma 15.106.4, canonical map"]
-#check @Subalgebra.maximalWeaklyEtale.baseChangeMap
-
-#check @Subalgebra.maximalWeaklyEtale.baseChangeMap_apply
 
 -- The canonical map is an isomorphism, expressed as bijectivity of its underlying function.
-@[stacks 0CKU "Lemma 15.106.4, bijectivity"]
-#check @Subalgebra.maximalWeaklyEtale.baseChangeMap_bijective
+

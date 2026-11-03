@@ -157,31 +157,11 @@ noncomputable instance equalEndpointPolynomialMulModule.instAlgebra :
     Algebra R (equalEndpointPolynomialMulModule k) :=
   inferInstanceAs (Algebra R (Polynomial k))
 
-/-- Helper for Chap10 Example 10 55 5: the algebra map from the equal-endpoint ring into the
-polynomial multiplication owner is injective. -/
-theorem equalEndpointPolynomialMulModule_algebraMap_injective :
-    Function.Injective (algebraMap R (equalEndpointPolynomialMulModule k)) := sorry
-
-/-- Helper for Chap10 Example 10 55 5: the polynomial multiplication owner is faithful over the
-equal-endpoint ring. -/
-theorem equalEndpointPolynomialMulModule_faithfulSMul :
-    FaithfulSMul R (equalEndpointPolynomialMulModule k) := by
-  -- Faithfulness is exactly injectivity of the algebra map for this inclusion owner.
-  exact (faithfulSMul_iff_algebraMap_injective R (equalEndpointPolynomialMulModule k)).mpr
-    (equalEndpointPolynomialMulModule_algebraMap_injective k)
-
 /-- Helper for Chap10 Example 10 55 5: forget the multiplication owner back to the underlying
 polynomial. -/
 def equalEndpointPolynomialMulModule.toPolynomial
     (f : equalEndpointPolynomialMulModule k) : Polynomial k :=
   f
-
-/-- Helper for Chap10 Example 10 55 5: on the multiplication owner, scalar multiplication is
-ordinary multiplication by the underlying equal-endpoint polynomial. -/
-theorem equalEndpointPolynomialMulModule_smul_eq_mul
-    (r : R) (f : equalEndpointPolynomialMulModule k) :
-    equalEndpointPolynomialMulModule.toPolynomial k (r • f) =
-      (r : Polynomial k) * equalEndpointPolynomialMulModule.toPolynomial k f := sorry
 
 /-- Helper for Chap10 Example 10 55 5: a polynomial vector satisfies the endpoint clutching
 condition for the matrix `g` when its value at `1` is obtained from its value at `0` by `g`. -/
@@ -231,31 +211,6 @@ theorem equalEndpointVectorClutchingCondition_add {n : Type u} [Fintype n]
         exact Polynomial.eval_add
       rw [hEval]
       ring
-
-/-- Helper for Chap10 Example 10 55 5: endpoint clutching conditions are closed under the
-equal-endpoint scalar action. -/
-theorem equalEndpointVectorClutchingCondition_smul {n : Type u} [Fintype n]
-    (g : Matrix n n k) (r : R) {x : n → equalEndpointPolynomialMulModule k}
-    (hx : equalEndpointVectorClutchingCondition (k := k) g x) :
-    equalEndpointVectorClutchingCondition (k := k) g (r • x) := sorry
-
-/-- Helper for Chap10 Example 10 55 5: the vector clutching module attached to an endpoint
-matrix `g`. -/
-def equalEndpointVectorClutchingModule {n : Type u} [Fintype n]
-    (g : Matrix n n k) : Submodule R (n → equalEndpointPolynomialMulModule k) :=
-  { carrier := {x | equalEndpointVectorClutchingCondition (k := k) g x}
-    zero_mem' := equalEndpointVectorClutchingCondition_zero (k := k) g
-    add_mem' := fun hx hy => equalEndpointVectorClutchingCondition_add (k := k) g hx hy
-    smul_mem' := fun r _ hx => equalEndpointVectorClutchingCondition_smul (k := k) g r hx }
-
-/-- Helper for Chap10 Example 10 55 5: membership in a vector clutching module is exactly the
-matrix endpoint clutching equation. -/
-theorem mem_equalEndpointVectorClutchingModule {n : Type u} [Fintype n]
-    (g : Matrix n n k) (x : n → equalEndpointPolynomialMulModule k) :
-    x ∈ equalEndpointVectorClutchingModule (k := k) g ↔
-      equalEndpointVectorClutchingCondition (k := k) g x := by
-  -- The module was defined by this carrier predicate.
-  rfl
 
 /-- Helper for Chap10 Example 10 55 5: the polynomial row transvection used to compare
 vector-clutching modules after left multiplication of the clutching matrix. -/
@@ -396,6 +351,5 @@ theorem equalEndpointVectorClutchingCondition_transvection_left
                 (equalEndpointVectorClutchingTransvectionLeftVector k t x b)) := by
             simp [Matrix.TransvectionStruct.toMatrix,
               Matrix.transvection_mul_apply_of_ne, hzero, ha]
-
 
 end

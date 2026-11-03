@@ -39,15 +39,4 @@ end Ideal.Fiber
 
 namespace RingHom.FibersKrullDimLE
 
-/-- For a finite-type homomorphism of commutative rings, a uniform bound on the
-Krull dimensions of the fibers of evaluation at `a` also bounds the fibers of
-evaluation at `a ^ n + b` for every sufficiently large `n`. -/
-@[stacks 0GTF "eventual fiber-dimension bound after a power perturbation"]
-theorem eventually_eval₂_pow_add
-    {R : Type u} {S : Type v} [CommRing R] [CommRing S]
-    (φ : R →+* S) (h_finiteType : φ.FiniteType) (d : ℕ) (a b : S)
-    (ha : RingHom.FibersKrullDimLE d (Polynomial.eval₂RingHom φ a)) :
-    ∃ n₀ : ℕ, ∀ n ≥ n₀,
-      RingHom.FibersKrullDimLE d (Polynomial.eval₂RingHom φ (a ^ n + b)) := sorry
-
 end RingHom.FibersKrullDimLE

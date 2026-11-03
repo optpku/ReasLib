@@ -147,32 +147,7 @@ theorem basicOpen_spec
 
 end ProjMap
 
-/-- A graded ring map induces a map from its natural domain on the target projective spectrum,
-together with the twist and basic-open compatibility data recorded by `ProjMap`. -/
-noncomputable def projMap
-    (PcalA : ProjTwistPresentation calA)
-    (PcalB : ProjTwistPresentation calB)
-    (psi : calA →+*ᵍ calB) :
-    ProjMap PcalA PcalB psi where
-  map := projMapMap psi
-  theta := projMapTheta PcalA PcalB psi
-  degree_commutes :=
-    PcalA.presentationMap_degree_commutes PcalB.twistAlgebra psi
-  theta_map_one := PcalA.presentationMap_map_one PcalB.twistAlgebra psi
-  theta_map_mul := PcalA.presentationMap_map_mul PcalB.twistAlgebra psi
-  preimage_basicOpen := projMapMap_preimage_basicOpen psi
-  basicOpenIsoSpec_inv_comp := projMapMap_basicOpenIsoSpec_inv_comp psi
-
 namespace ProjMap
-
-/-- Every twist-compatible projective-spectrum map with the prescribed local formulas is the
-canonical map associated to its graded ring homomorphism. -/
-theorem eq_projMap
-    {PcalA : ProjTwistPresentation calA}
-    {PcalB : ProjTwistPresentation calB}
-    {psi : calA →+*ᵍ calB}
-    (hProj : ProjMap PcalA PcalB psi) :
-    hProj = projMap PcalA PcalB psi := sorry
 
 end ProjMap
 

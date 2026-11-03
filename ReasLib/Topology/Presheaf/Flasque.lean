@@ -27,18 +27,4 @@ namespace TopCat.Presheaf
 
 variable {X : TopCat.{u}}
 
-/-- A flasque set-valued presheaf has surjective restriction maps on all inclusions of opens. -/
-@[stacks 09SW "surjective restriction maps"]
-theorem IsFlasque.restriction_surjective
-    {F : X.Presheaf (Type v)} (hF : IsFlasque F)
-    {U V : Opens X} (hUV : U ≤ V) :
-    Function.Surjective (F.map (homOfLE hUV).op) := sorry
-
-/-- A set-valued presheaf is flasque exactly when all its restriction maps are surjective. -/
-@[stacks 09SW "surjective restriction characterization"]
-theorem isFlasque_iff_restriction_surjective
-    (F : X.Presheaf (Type v)) :
-    IsFlasque F ↔
-      ∀ ⦃U V : Opens X⦄ (hUV : U ≤ V), Function.Surjective (F.map (homOfLE hUV).op) := sorry
-
 end TopCat.Presheaf

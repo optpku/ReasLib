@@ -200,10 +200,4 @@ theorem stage_augmentation (K : Complex R) (n : ℕ) :
     colimit.ι (diagram K) n ≫ augmentation K = (stage K n).augmentation :=
   colimit.ι_desc _ _
 
-/-- Every target cycle is added at stage1; every source cycle in the kernel
-of augmentation is killed by its displayed (boundary,cycle) cell at the next
-stage. Filtered colimits of modules are exact, degree by degree. -/
-theorem augmentation_quasiIso (K : Complex R) : QuasiIso (augmentation K) := by
-  sorry
-
 end PresheafOfModules.CellReplacement

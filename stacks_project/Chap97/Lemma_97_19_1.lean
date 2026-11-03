@@ -40,14 +40,5 @@ Remark 34.11.1), recovered here as the common `Over S` of
 surjective and smooth (`[Groupoids.Hom.Smooth u]` and
 `[Groupoids.Hom.Surjective u]`), then `X` is an algebraic stack in the sense
 of Algebraic Stacks, Definition 94.12.1. -/
-@[stacks 076V] #check
-  (AlgebraicGeometry.AlgebraicStack.of_etale_smooth_surjective :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    [IsStack.InGroupoids (Scheme.etaleTopology.over S) X.p]
-    (hΔ : relativelyRepresentableByAlgebraicSpaces
-      (FiberedCategoryOver.Groupoids.diagonal.{u + 1, u, u + 1} X))
-    {U : Over S} (u : GroupoidsOver.slice U ⟶ X)
-    [Groupoids.Hom.Smooth u] [Groupoids.Hom.Surjective u],
-    AlgebraicStack X)
 
 end AlgebraicGeometry.AlgebraicStack

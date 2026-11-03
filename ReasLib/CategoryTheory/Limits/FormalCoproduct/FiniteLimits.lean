@@ -29,11 +29,6 @@ namespace FormalCoproduct
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Formal coproducts have finite limits when their component category has a terminal object
-and pullbacks. -/
-instance instHasFiniteLimits [HasTerminal C] [HasPullbacks C] :
-    HasFiniteLimits (FormalCoproduct.{w} C) := sorry
-
 end FormalCoproduct
 end Limits
 

@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.38.5, tag `07EJ`: a regular local `k`-algebra with separable residue-field
 extension is formally smooth for its maximal-ideal-adic topology. -/
-@[stacks 07EJ]
-#check @formallySmooth_for_maximalIdeal_adic_of_isRegularLocalRing_of_isSeparableOver
+

@@ -31,11 +31,5 @@ namespace AlgebraicGeometry.AlgebraicStack.LocallyOfFiniteType
 
 /- Lemma 101.17.5. A locally-of-finite-type morphism of algebraic stacks
 with locally Noetherian target has locally Noetherian source. -/
-@[stacks 06R6] #check
-  (AlgebraicGeometry.AlgebraicStack.LocallyOfFiniteType.isLocallyNoetherian :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-      [LocallyOfFiniteType f] [IsLocallyNoetherian Y],
-      IsLocallyNoetherian X)
 
 end AlgebraicGeometry.AlgebraicStack.LocallyOfFiniteType

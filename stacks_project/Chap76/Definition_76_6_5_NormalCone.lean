@@ -23,18 +23,3 @@ universe u
 
 variable {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsImmersion i]
 
-#check (AlgebraicGeometry.AlgebraicSpace.normalCone_eq_relativeSpec i :
-  normalCone i = relativeSpec (ConormalAlgebra.total i))
-
-#check (AlgebraicGeometry.AlgebraicSpace.normalConeπ_eq i :
-  normalConeπ i = relativeSpecπ (ConormalAlgebra.total i))
-
-#check (AlgebraicGeometry.AlgebraicSpace.instAffine_normalConeπ i : Affine (normalConeπ i))
-
-#check (AlgebraicGeometry.AlgebraicSpace.normalBundle_eq_relativeSpec i :
-  normalBundle i = relativeSpec (ConormalAlgebra.symmetric i))
-
-#check (AlgebraicGeometry.AlgebraicSpace.normalBundleπ_eq i :
-  normalBundleπ i = relativeSpecπ (ConormalAlgebra.symmetric i))
-
-#check (AlgebraicGeometry.AlgebraicSpace.instAffine_normalBundleπ i : Affine (normalBundleπ i))

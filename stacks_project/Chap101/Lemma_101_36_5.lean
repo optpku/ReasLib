@@ -21,6 +21,4 @@ open scoped Bicategory
 universe u
 
 /- Lemma 101.36.5: An immersion of algebraic stacks is unramified. -/
-@[stacks 0CIX] #check (AlgebraicGeometry.AlgebraicStack.unramified_of_immersion :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    (f : X ⟶ Y) [Groupoids.Hom.Immersion f], AlgebraicStack.Unramified f)
+

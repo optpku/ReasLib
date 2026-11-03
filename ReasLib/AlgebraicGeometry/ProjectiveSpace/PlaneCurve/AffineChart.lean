@@ -49,27 +49,9 @@ theorem affineEquation_eq_dehomogenize {k : Type u} [Field k]
     (F : MvPolynomial (Fin 3) k) :
     affineEquation F = MvPolynomial.Homogenization.dehomogenize (n := 2) F := rfl
 
-/-- `affineEquation F` agrees with chart dehomogenization of `F` at `X 0`. -/
-theorem affineEquation_eq_dehomogenizeAt {k : Type u} [Field k]
-    (F : MvPolynomial (Fin 3) k) :
-    affineEquation F =
-      ProjectiveSpace.dehomogenizeAt 2 0 (Equiv.refl (Fin 2)) F := sorry
-
 /-- The affine coordinate ring `k[x, y] / (f)` of the dehomogenized plane equation. -/
 abbrev affineCoordinateRing {k : Type u} [Field k] (F : MvPolynomial (Fin 3) k) : Type u :=
   MvPolynomial (Fin 2) k ⧸ Ideal.span {affineEquation F}
-
-/-- Irreducibility of the dehomogenized equation makes the affine coordinate ring a domain. -/
-instance instIsDomain_affineCoordinateRing {k : Type u} [Field k]
-    (F : MvPolynomial (Fin 3) k) [Fact (Irreducible (affineEquation F))] :
-    IsDomain (affineCoordinateRing F) := sorry
-
-/-- If an irreducible homogeneous plane form is not divisible by `X 0`, then its
-dehomogenization at `X 0` is irreducible. -/
-theorem irreducible_affineEquation_of_irreducible {k : Type u} [Field k] {d : ℕ}
-    (F : MvPolynomial (Fin 3) k) (hF : F ∈ ProjectiveSpace.grading k 2 d)
-    (hirr : Irreducible F) (hX0 : ¬ X (0 : Fin 3) ∣ F) :
-    Irreducible (affineEquation F) := sorry
 
 /-- The class of the affine coordinate `x` in `k[x, y] / (f)`. -/
 def coordX {k : Type u} [Field k] (F : MvPolynomial (Fin 3) k) :
@@ -159,24 +141,5 @@ theorem canonicalForm_eq_smul_dX {k : Type u} [Field k] (F : MvPolynomial (Fin 3
     canonicalForm F =
       (pderivYFrac F)⁻¹ • KaehlerDifferential.D k (fractionField F) (xFrac F) := by
   simp only [canonicalForm, if_neg hfy]
-
-/-- On the locus `f_x ≠ 0`, the canonical form is `- dy / f_x`. -/
-theorem canonicalForm_eq_neg_smul_dY {k : Type u} [Field k] (F : MvPolynomial (Fin 3) k)
-    [IsDomain (affineCoordinateRing F)] (hfx : pderivXFrac F ≠ 0) :
-    canonicalForm F =
-      -(pderivXFrac F)⁻¹ • KaehlerDifferential.D k (fractionField F) (yFrac F) := sorry
-
-/-- The dehomogenized equation implies `f_x dx + f_y dy = 0` in `Ω[K⁄k]`. -/
-theorem d_affineEquation_eq_zero {k : Type u} [Field k] (F : MvPolynomial (Fin 3) k)
-    [IsDomain (affineCoordinateRing F)] :
-    pderivXFrac F • KaehlerDifferential.D k (fractionField F) (xFrac F) +
-      pderivYFrac F • KaehlerDifferential.D k (fractionField F) (yFrac F) = 0 := sorry
-
-/-- Over a perfect field, an irreducible dehomogenized plane equation has nonzero
-canonical Kähler form. -/
-theorem canonicalForm_ne_zero {k : Type u} [Field k] [PerfectField k]
-    (F : MvPolynomial (Fin 3) k)
-    [IsDomain (affineCoordinateRing F)] [Fact (Irreducible (affineEquation F))] :
-    canonicalForm F ≠ 0 := sorry
 
 end AlgebraicGeometry.ProjectiveSpace.PlaneCurve

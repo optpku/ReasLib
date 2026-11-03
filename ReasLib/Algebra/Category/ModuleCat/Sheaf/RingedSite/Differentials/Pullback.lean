@@ -62,34 +62,4 @@ def IsPullbackDesc
       (((SheafOfModules.pullbackPushforwardAdjunction alpha).homEquiv _ _) tau).val =
     derivation
 
-/-- Transposing `pullbackDesc derivation` recovers the morphism descended from the relative
-derivation. -/
-theorem pullbackDesc_homEquiv
-    (derivation : SheafOfModules.RelativeDerivation phi
-      ((SheafOfModules.pushforward alpha).obj M)) :
-    ((SheafOfModules.pullbackPushforwardAdjunction alpha).homEquiv _ _)
-        (pullbackDesc derivation) =
-      relativeDifferentialDesc phi derivation := sorry
-
-/-- The morphism `pullbackDesc derivation` induces the original relative derivation. -/
-theorem pullbackDesc_isPullbackDesc
-    (derivation : SheafOfModules.RelativeDerivation phi
-      ((SheafOfModules.pushforward alpha).obj M)) :
-    IsPullbackDesc derivation (pullbackDesc derivation) := sorry
-
-/-- A morphism satisfying the pullback descent property is the canonical descended morphism. -/
-theorem eq_pullbackDesc
-    (derivation : SheafOfModules.RelativeDerivation phi
-      ((SheafOfModules.pushforward alpha).obj M))
-    {tau : (SheafOfModules.pullback alpha).obj (relativeDifferentials phi) ⟶ M}
-    (h_tau : IsPullbackDesc derivation tau) :
-    tau = pullbackDesc derivation := sorry
-
-/-- The pullback descent property determines a unique morphism. -/
-theorem existsUnique_isPullbackDesc
-    (derivation : SheafOfModules.RelativeDerivation phi
-      ((SheafOfModules.pushforward alpha).obj M)) :
-    ∃! tau : (SheafOfModules.pullback alpha).obj (relativeDifferentials phi) ⟶ M,
-      IsPullbackDesc derivation tau := sorry
-
 end SheafOfModules.RelativeDerivation

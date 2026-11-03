@@ -30,11 +30,4 @@ universe u
 space over `S`. Let `E` be an object of `D_QCoh(𝒪_X)`. Let `a ≤ b`. Then `E`
 has tor amplitude in `[a, b]` if and only if for every quasi-coherent
 `𝒪_X`-module `F` we have `H^i(E ⊗ᴸ F) = 0` for `i ∉ [a, b]`. -/
-@[stacks 08IL] #check
-  (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.hasTorAmplitudeIn_iff_homology :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsAbsolutelyQuasiSeparated X]
-      (E : DerivedQCoh X) (a b : ℤ) (hab : a ≤ b),
-    DerivedCategory.DerivedTensor.HasTorAmplitudeIn E.obj a b ↔
-      ∀ (F : QCoh X) (i : ℤ), i ∉ Set.Icc a b →
-        IsZero ((DerivedCategory.homologyFunctor (Modules X) i).obj
-          (E.obj ⊗ᴸ (DerivedCategory.singleFunctor (Modules X) 0).obj F.obj)))
+

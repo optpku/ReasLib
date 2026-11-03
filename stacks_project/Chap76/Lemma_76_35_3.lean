@@ -41,17 +41,6 @@ over `B'`.
 Here `overBaseChange h g p.hom` is the comparison `|X_k| ⟶ |Y_k|`, and
 `overBaseChange h g ι` is `X_{B'} ⟶ Y_{B'}`. The identification of
 `pullback (h ≫ g)` with `pullback f` uses `hcomm`. -/
-@[stacks 0AEJ] #check (AlgebraicGeometry.AlgebraicSpace.exists_isFinite_factor_of_finite_fieldFiber_image :
-    ∀ {S : Scheme.{u}} {X Y B : AlgebraicSpace S}
-    (h : X ⟶ Y) (f : X ⟶ B) (g : Y ⟶ B) (hcomm : h ≫ g = f)
-    [Proper f] [Separated g] [LocallyOfFiniteType g] (p : FieldValuedPoint B)
-    (hfin : (Set.range (Points.map (overBaseChange h g p.hom))).Finite),
-    ∃ (B' : AlgebraicSpace S) (ι : B' ⟶ B) (hι : IsOpenImmersion ι)
-      (Z : AlgebraicSpace S) (ιZ : Z ⟶ pullback g ι)
-      (toZ : pullback (h ≫ g) ι ⟶ Z),
-      Points.mk p ∈ Set.range (Points.map ι) ∧ IsClosedImmersion ιZ ∧
-        toZ ≫ ιZ = overBaseChange h g ι ∧
-        IsFinite (ιZ ≫ pullback.snd g ι))
 
 /- Lemma 76.35.3 (2): Let `S` be a scheme. Let `h : X ⟶ Y`, `f : X ⟶ B`,
 `g : Y ⟶ B` be a commutative triangle of morphisms of algebraic spaces over
@@ -65,16 +54,5 @@ Here `Set.image (Points.map h) (fiberOver f b)` is the image of the
 set-theoretic fibre in `|Y|`, and `overBaseChange h g ι` is
 `X_{B'} ⟶ Y_{B'}`. The identification of `pullback (h ≫ g)` with
 `pullback f` uses `hcomm`. -/
-@[stacks 0AEJ] #check (AlgebraicGeometry.AlgebraicSpace.exists_isFinite_factor_of_finite_fiberOver_image :
-    ∀ {S : Scheme.{u}} {X Y B : AlgebraicSpace S}
-    (h : X ⟶ Y) (f : X ⟶ B) (g : Y ⟶ B) (hcomm : h ≫ g = f)
-    [Proper f] [Separated g] [LocallyOfFiniteType g] [IsDecent B] (b : Points B)
-    (hfin : (Set.image (Points.map h) (fiberOver f b)).Finite),
-    ∃ (B' : AlgebraicSpace S) (ι : B' ⟶ B) (hι : IsOpenImmersion ι)
-      (Z : AlgebraicSpace S) (ιZ : Z ⟶ pullback g ι)
-      (toZ : pullback (h ≫ g) ι ⟶ Z),
-      b ∈ Set.range (Points.map ι) ∧ IsClosedImmersion ιZ ∧
-        toZ ≫ ιZ = overBaseChange h g ι ∧
-        IsFinite (ιZ ≫ pullback.snd g ι))
 
 end AlgebraicGeometry.AlgebraicSpace

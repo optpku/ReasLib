@@ -39,11 +39,4 @@ noncomputable def stratumι {E : Finset A} (p : VanishingPattern E) :
     stratum p ⟶ componentScheme p :=
   Spec.map (CommRingCat.ofHom (toSections p))
 
-/-- Each vanishing-pattern stratum is a closed subscheme of its component
-spectrum. -/
-instance instIsClosedImmersion_stratumι {E : Finset A} (p : VanishingPattern E) :
-    IsClosedImmersion (stratumι p) :=
-  IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom (toSections p))
-    (toSections_surjective p)
-
 end AlgebraicGeometry.Scheme.WLocalAffine

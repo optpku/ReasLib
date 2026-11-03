@@ -90,70 +90,17 @@ abbrev fromSource (F : Artinian.{u, v, w, x} f) : A →ₐ[R] F.mid :=
 abbrev toTarget (F : Artinian.{u, v, w, x} f) : F.mid →ₐ[R] B :=
   F.base.toTarget
 
-/-- The triangle equation carried by an Artinian local factorisation. -/
-theorem factor (F : Artinian.{u, v, w, x} f) :
-    F.toTarget.comp F.fromSource = f := sorry
-
 namespace mid
-
-/-- The midpoint inherits every prime characteristic of the source. -/
-instance charP {p : ℕ} [Fact p.Prime] [CharP A p]
-    (F : Artinian.{u, v, w, x} f) : CharP F.mid p := sorry
 
 end mid
 
 namespace fromSource
 
-/-- The source map is local when its source is Artinian local. -/
-instance isLocal [IsArtinianRing A] [IsLocalRing A]
-    (F : Artinian.{u, v, w, x} f) : IsLocalHom F.fromSource.toRingHom := sorry
-
 end fromSource
 
 namespace toTarget
 
-/-- The target map is local whenever its target is nontrivial. -/
-instance isLocal [Nontrivial B] (F : Artinian.{u, v, w, x} f) :
-    IsLocalHom F.toTarget.toRingHom := sorry
-
 end toTarget
-
-/-- Both maps are local under the minimal endpoint hypotheses. -/
-theorem local_spec [IsArtinianRing A] [IsLocalRing A] [Nontrivial B]
-    (F : Artinian.{u, v, w, x} f) :
-    IsLocalHom F.fromSource.toRingHom ∧
-      IsLocalHom F.toTarget.toRingHom := sorry
-
-/-- The underlying triangle supplied to `Artinian.of` is recovered by
-projection. -/
-@[simp]
-theorem base_of {M : Type x} [CommRing M] [Algebra R M]
-    [IsArtinianRing M] [IsLocalRing M]
-    (F : Through f M) (smooth : F.fromSource.toRingHom.EssSmooth)
-    (flat : F.toTarget.toRingHom.Flat) :
-    (Artinian.of F smooth flat).base = F := sorry
-
-/-- The source map supplied to `Artinian.ofMaps` is recovered by projection. -/
-@[simp]
-theorem fromSource_ofMaps {M : Type x} [CommRing M] [Algebra R M]
-    [IsArtinianRing M] [IsLocalRing M]
-    (fromSource : A →ₐ[R] M) (toTarget : M →ₐ[R] B)
-    (factor : toTarget.comp fromSource = f)
-    (smooth : fromSource.toRingHom.EssSmooth)
-    (flat : toTarget.toRingHom.Flat) :
-    (Artinian.ofMaps fromSource toTarget factor smooth flat).fromSource =
-      fromSource := sorry
-
-/-- The target map supplied to `Artinian.ofMaps` is recovered by projection. -/
-@[simp]
-theorem toTarget_ofMaps {M : Type x} [CommRing M] [Algebra R M]
-    [IsArtinianRing M] [IsLocalRing M]
-    (fromSource : A →ₐ[R] M) (toTarget : M →ₐ[R] B)
-    (factor : toTarget.comp fromSource = f)
-    (smooth : fromSource.toRingHom.EssSmooth)
-    (flat : toTarget.toRingHom.Flat) :
-    (Artinian.ofMaps fromSource toTarget factor smooth flat).toTarget =
-      toTarget := sorry
 
 end Artinian
 

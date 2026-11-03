@@ -19,6 +19,4 @@ universe u
 locally quasi-finite if it is quasi-DM, locally of finite type, and for
 every morphism `Spec(k) ⟶ Y` where `k` is a field the space `|X_k|` is
 discrete. -/
-@[stacks 06PU] #check (AlgebraicGeometry.AlgebraicStack.LocallyQuasiFinite :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y],
-    (X ⟶ Y) → Prop)
+

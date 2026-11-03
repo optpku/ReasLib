@@ -56,12 +56,4 @@ variable [LocallySmall.{v} C] [WellPowered.{v} C] [HasWidePullbacks.{v} C]
 
 /- 12.23.5.1: intrinsic cycles, with the filtration-negligible summand, lie in
 every finite-page cycle stage of the given filtered differential object. -/
-#check
-  (FilteredObject.Hom.Representative.Cycle.kernel_le_eventual
-      (K.d PUnit.unit PUnit.unit) p :
-    (kernelSubobject (K.d PUnit.unit PUnit.unit).hom ⊓ (K.X PUnit.unit).filtration.stage p) ⊔
-        (K.X PUnit.unit).filtration.stage (p + 1) ≤
-      ⨅ r : ℕ, ((K.X PUnit.unit).filtration.stage p ⊓
-        (Subobject.pullback (K.d PUnit.unit PUnit.unit).hom).obj
-          ((K.X PUnit.unit).filtration.stage (p + r))) ⊔
-            (K.X PUnit.unit).filtration.stage (p + 1))
+

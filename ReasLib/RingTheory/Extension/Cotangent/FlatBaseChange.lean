@@ -26,13 +26,4 @@ variable {R : Type u} {S : Type v} {T : Type w}
 variable [CommRing R] [CommRing S] [CommRing T]
 variable [Algebra R S] [Algebra R T] [Algebra S T] [IsScalarTower R S T]
 
-/-- Tag `00S4`: flat change of the source algebra induces a bijective
-canonical map on first cotangent homology.  Flatness is an explicit
-proposition so one-off base-change arguments need not install a local
-instance. -/
-@[stacks 00S4 "flat source change on first cotangent homology"]
-theorem map_bijective_of_flat
-    (hflat : Module.Flat R S) :
-    Function.Bijective (map R S T T) := sorry
-
 end Algebra.H1Cotangent

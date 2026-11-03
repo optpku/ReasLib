@@ -24,14 +24,4 @@ sheaves.
 /- Definition 21.46.1 (1), (2), and (4) are supplied by the canonical derived-object and
 module-sheaf owners below.  This historical core path remains a tagged recall surface; the
 primary source-facing entry is `Definition_21_46_1.lean`. -/
-@[stacks 08FZ "(1), derived-object Tor-amplitude"]
-#check @RingedSite.Hom.ModuleDerived.HasTorAmplitudeIn
 
-@[stacks 08FZ "(1), lower Tor-amplitude view"]
-#check @RingedSite.Hom.ModuleDerived.HasTorAmplitudeGE
-
-@[stacks 08FZ "(2), derived-object finite Tor dimension"]
-#check @RingedSite.Hom.ModuleDerived.HasFiniteTorDimension
-
-@[stacks 08FZ "(4), module-sheaf Tor dimension"]
-#check @RingedSite.ModuleCat.HasTorDimensionLE

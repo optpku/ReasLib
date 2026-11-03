@@ -40,12 +40,7 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -79,8 +74,6 @@ variable [Fact (AddMonoid.IsTorsion Λ)]
 /- Lemma 63.11.2: For a separated quasi-finite morphism between quasi-compact
 quasi-separated schemes and torsion coefficients, the compactification and
 K-injective constructions of derived upper shriek are naturally isomorphic. -/
-@[stacks 0GL8] #check (AlgebraicGeometry.Scheme.Etale.etaleDerivedUpperShriekIso X Λ P :
-  etaleDerivedUpperShriek X Λ P ≅ upperShriekModuleDerived X.hom Λ)
 
 end AlgebraicGeometry.Scheme.Etale
 

@@ -24,26 +24,4 @@ namespace AlgebraicGeometry.GroupoidsOver.QCoh
 
 variable {S : Scheme.{u}}
 
-/-- The cohomology group `H^n(X, F)` of a quasi-coherent module, computed as
-fppf abelian sheaf cohomology of the carrier-lifted underlying module. -/
-noncomputable abbrev cohomology (X : GroupoidsOver S) (F : QCoh X) (n : ℕ)
-    [HasSheafify (ringedSite X).siteTopology AddCommGrpCat.{u + 1}]
-    [HasExt.{u + 1} (Sheaf (ringedSite X).siteTopology AddCommGrpCat.{u + 1})] :
-    AddCommGrpCat.{u + 1} :=
-  (Sheaf.functorH (ringedSite X).siteTopology n).obj
-    ((SheafOfModules.toSheaf (ringedSite X).structureSheaf).obj
-      (RingedSite.Module.carrierLift (ringedSite X) ((QCoh.inclusion X).obj F)))
-
-/-- Quasi-coherent cohomology is fppf abelian sheaf cohomology of the
-carrier-lifted underlying module. -/
-theorem cohomology_eq (X : GroupoidsOver S) (F : QCoh X) (n : ℕ)
-    [HasSheafify (ringedSite X).siteTopology AddCommGrpCat.{u + 1}]
-    [HasExt.{u + 1} (Sheaf (ringedSite X).siteTopology AddCommGrpCat.{u + 1})] :
-    cohomology X F n =
-      (Sheaf.functorH (ringedSite X).siteTopology n).obj
-        ((SheafOfModules.toSheaf (ringedSite X).structureSheaf).obj
-          (RingedSite.Module.carrierLift (ringedSite X)
-            ((QCoh.inclusion X).obj F))) :=
-  rfl
-
 end AlgebraicGeometry.GroupoidsOver.QCoh

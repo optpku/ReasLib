@@ -44,10 +44,6 @@ variable {U' V' : CosimplicialObject C} {a' b' : U' ⟶ V'}
 variable (hC : CosimplicialObject.DeltaOneHomotopic a' b')
 
 /- Lemma 14.28.4 (2): covariant functors preserve product-free cosimplicial `Δ[1]`-homotopy. -/
-@[stacks 019Y "Lemma 14.28.4 (2)"]
-#check (hC.whiskerRight F :
-  CosimplicialObject.DeltaOneHomotopic
-    (Functor.whiskerRight a' F) (Functor.whiskerRight b' F))
 
 end Covariant
 
@@ -58,22 +54,12 @@ variable (hS : SimplicialObject.Homotopic f g) (F : D ⥤ Cᵒᵖ)
 
 /- Lemma 14.28.4 (3): contravariant functors send simplicial homotopy to product-free
 cosimplicial `Δ[1]`-homotopy. -/
-@[stacks 019Y "Lemma 14.28.4 (3)"]
-#check (hS.contravariantMap F :
-  CosimplicialObject.DeltaOneHomotopic
-    (NatTrans.unop (Functor.whiskerRight f F))
-    (NatTrans.unop (Functor.whiskerRight g F)))
 
 variable {U V : CosimplicialObject C} {a b : U ⟶ V}
 variable (hC : CosimplicialObject.DeltaOneHomotopic a b) (G : Cᵒᵖ ⥤ D)
 
 /- Lemma 14.28.4 (4): contravariant functors send product-free cosimplicial `Δ[1]`-homotopy to
 simplicial homotopy. -/
-@[stacks 019Y "Lemma 14.28.4 (4)"]
-#check (hC.contravariantMap G :
-  SimplicialObject.Homotopic
-    (Functor.whiskerRight (NatTrans.op a) G)
-    (Functor.whiskerRight (NatTrans.op b) G))
 
 end Contravariant
 

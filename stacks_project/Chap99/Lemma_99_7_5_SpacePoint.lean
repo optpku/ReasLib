@@ -23,10 +23,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Quot.SpacePoint.ofEpi :
-  ∀ {S : Scheme.{u}} {X B T : AlgebraicSpace S} (f : X ⟶ B) (F : X.Modules)
-    (h : T ⟶ B) (module : (CategoryTheory.Limits.pullback f h).Modules)
-    (map : AlgebraicGeometry.AlgebraicSpace.Quot.spaceFiberF f F h ⟶ module),
-    Epi map → module.IsQuasicoherent →
-      Modules.flatOver module (CategoryTheory.Limits.pullback.snd f h) →
-        AlgebraicGeometry.AlgebraicSpace.Quot.SpacePoint f F h)

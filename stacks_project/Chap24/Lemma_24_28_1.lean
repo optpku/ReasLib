@@ -17,9 +17,5 @@ differential graded modules: `LeftDerived.EverywhereDefined.of_subset` retains t
 source-definedness assertion, while the pointwise and total-derived consequences follow through
 the canonical bridges below.
 -/
-@[stacks 0FTF "good objects compute the left-derived functor"]
-#check @CategoryTheory.Functor.LeftDerived.ComputesAt.of_mem_subset
-@[stacks 0FTF "cofinal good objects define the left-derived functor"]
-#check @CategoryTheory.Functor.LeftDerived.EverywhereDefined.of_subset
-#check @CategoryTheory.Functor.LeftDerived.EverywhereDefined.hasPointwise_of_subset
+
 #check @CategoryTheory.Functor.hasLeftDerivedFunctor_of_hasPointwiseLeftDerivedFunctor

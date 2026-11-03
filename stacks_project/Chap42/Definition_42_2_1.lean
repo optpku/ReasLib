@@ -43,10 +43,4 @@ equivalently vanishing of its two cohomology objects. -/
 @[stacks 02PG] #check
   (CategoryTheory.TwoPeriodicEndomorphism (ModuleCat R) : Type _)
 
-#check @CategoryTheory.TwoPeriodicEndomorphism.toCochainComplex
-
-#check @CategoryTheory.TwoPeriodicEndomorphism.toCochainComplex_X
-#check @CategoryTheory.TwoPeriodicEndomorphism.toCochainComplex_d_zero
-#check @CategoryTheory.TwoPeriodicEndomorphism.toCochainComplex_d_one
-
 end

@@ -30,14 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Complexes
 
-/-- For a proper, flat morphism `f : X ⟶ B` of finite presentation, restriction
-of relatively perfect complexes with vanishing negative fibre self-Ext along
-a pushout in `Over S` is an equivalence of fibre categories when
-`i : Z ⟶ Z'` is a finite-order thickening and `g : Z ⟶ Y` is affine. -/
-instance restrictionComparison.instIsEquivalence {S : Scheme.{u}}
-    {X B : AlgebraicSpace S} (f : X ⟶ B) [Proper f] [Flat f] [FinitePresentation f]
-    {Z Z' Y Y' : Over S} {i : Z ⟶ Z'} {g : Z ⟶ Y} {inl : Z' ⟶ Y'} {inr : Y ⟶ Y'}
-    [IsFiniteOrderThickening i.left] [IsAffineHom g.left] (h : IsPushout i g inl inr) :
-    (CategoryTheory.Functor.restrictionComparison (p f) h.w).IsEquivalence := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Complexes

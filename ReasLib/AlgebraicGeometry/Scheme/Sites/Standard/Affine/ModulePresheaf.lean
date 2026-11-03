@@ -31,16 +31,6 @@ namespace AlgebraicGeometry.StandardTopology.Affine
 abbrev commRingPresheaf (S : Scheme.{u}) : S.AffineOverᵒᵖ ⥤ CommRingCat.{u} :=
   (Scheme.AffineOver.toScheme S).op ⋙ Scheme.Γ
 
-/-- The affine global-functions presheaf evaluates at the source scheme. -/
-theorem commRingPresheaf_obj (S : Scheme.{u}) (U : S.AffineOver) :
-    (commRingPresheaf S).obj (op U) =
-      Scheme.Γ.obj (op ((Scheme.AffineOver.toScheme S).obj U)) := sorry
-
-/-- Restriction in the affine global-functions presheaf is pullback of functions. -/
-theorem commRingPresheaf_map (S : Scheme.{u}) {U V : S.AffineOver} (f : U ⟶ V) :
-    (commRingPresheaf S).map f.op =
-      Scheme.Γ.map ((Scheme.AffineOver.toScheme S).map f).op := sorry
-
 /-- Presheaves of modules over the affine global-functions presheaf. -/
 abbrev ModulePresheaf (S : Scheme.{u}) :=
   PresheafOfModules.{u} (ringPresheaf (commRingPresheaf S))
@@ -58,21 +48,10 @@ noncomputable def baseChangeMap {S : Scheme.{u}} (F : ModulePresheaf S)
       F.eval U :=
   PresheafOfModules.BaseChange.map (commRingPresheaf S) F f.op
 
-/-- The named affine base-change map is the canonical presheaf base-change comparison. -/
-theorem baseChangeMap_def {S : Scheme.{u}} (F : ModulePresheaf S)
-    {U U' : S.AffineOver} (f : U ⟶ U') :
-    F.baseChangeMap f =
-      PresheafOfModules.BaseChange.map (commRingPresheaf S) F f.op := sorry
-
 /-- An affine module presheaf is cartesian when every scalar-extension comparison is an
 isomorphism. -/
 def IsCartesian {S : Scheme.{u}} (F : ModulePresheaf S) : Prop :=
   PresheafOfModules.BaseChange.compatible (commRingPresheaf S) F
-
-/-- Cartesianness is the pointwise isomorphism condition for affine base-change maps. -/
-theorem isCartesian_iff {S : Scheme.{u}} (F : ModulePresheaf S) :
-    F.IsCartesian ↔
-      ∀ {U U' : S.AffineOver} (f : U ⟶ U'), IsIso (F.baseChangeMap f) := sorry
 
 end ModulePresheaf
 
@@ -87,10 +66,6 @@ abbrev inclusion (S : Scheme.{u}) : CartesianModule S ⥤ ModulePresheaf S :=
   ObjectProperty.ι
     ((fun F : ModulePresheaf S ↦ F.IsCartesian) : ObjectProperty (ModulePresheaf S))
 
-/-- The underlying module presheaf of a cartesian module is cartesian. -/
-theorem isCartesian {S : Scheme.{u}} (F : CartesianModule S) :
-    F.obj.IsCartesian := sorry
-
 /-- Every affine base-change comparison of a cartesian module is an isomorphism. -/
 instance baseChangeMap_isIso {S : Scheme.{u}} (F : CartesianModule S)
     {U U' : S.AffineOver} (f : U ⟶ U') : IsIso (F.obj.baseChangeMap f) :=
@@ -102,11 +77,6 @@ noncomputable def baseChangeIso {S : Scheme.{u}} (F : CartesianModule S)
     (PresheafOfModules.BaseChange.functor (commRingPresheaf S) f.op).obj F.obj ≅
       F.obj.eval U :=
   asIso (F.obj.baseChangeMap f)
-
-/-- The forward map of the cartesian base-change isomorphism is the canonical comparison. -/
-theorem baseChangeIso_hom {S : Scheme.{u}} (F : CartesianModule S)
-    {U U' : S.AffineOver} (f : U ⟶ U') :
-    (F.baseChangeIso f).hom = F.obj.baseChangeMap f := sorry
 
 end CartesianModule
 

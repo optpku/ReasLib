@@ -33,9 +33,6 @@ variable (K L M : CochainComplex (ModuleCat R) ℤ)
 
 /- Lemma 15.72.3: the canonical source-order composition morphism is
 `Hom^•(L, M) ⊗ Hom^•(K, L) ⟶ Hom^•(K, M)`. -/
-@[stacks 0A8I "composition of module-valued Hom complexes"]
-#check Module.comp (R := R) K L M
 
 #check @CategoryTheory.MonoidalClosed.Source.comp
-#check @CategoryTheory.CochainComplex.InternalHom.Module.Composition.component
-#check @CategoryTheory.CochainComplex.InternalHom.Module.Composition.component_tmul_apply
+

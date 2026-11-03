@@ -23,30 +23,8 @@ universe u
 
 namespace IsQuasiExcellentRing
 
-/-- The quasi-excellent property of commutative rings is invariant under
-isomorphisms. -/
-instance isClosedUnderIsomorphisms :
-    CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms
-      (fun A : CommRingCat.{u} ↦ IsQuasiExcellentRing.{u,u} A) := sorry
-
-/-- The quasi-excellent property is local for finite principal-open covers. -/
-instance ringPropertyIsLocal :
-    RingPropertyIsLocal (fun A : CommRingCat.{u} ↦ IsQuasiExcellentRing.{u,u} A) :=
-  sorry
-
 end IsQuasiExcellentRing
 
 namespace IsExcellentRing
-
-/-- The excellent property of commutative rings is invariant under
-isomorphisms. -/
-instance isClosedUnderIsomorphisms :
-    CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms
-      (fun A : CommRingCat.{u} ↦ IsExcellentRing.{u,u} A) := sorry
-
-/-- The excellent property is local for finite principal-open covers. -/
-instance ringPropertyIsLocal :
-    RingPropertyIsLocal (fun A : CommRingCat.{u} ↦ IsExcellentRing.{u,u} A) :=
-  sorry
 
 end IsExcellentRing

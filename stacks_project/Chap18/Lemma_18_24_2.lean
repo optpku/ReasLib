@@ -43,9 +43,5 @@ variable [Epi θ] [G.IsFiniteType] [F.IsFinitePresentation]
 
 /- Lemma 18.24.2 (082T): the kernel of a surjection from a finite-type module sheaf to a finitely
 presented module sheaf is finite type. -/
-@[stacks 082T]
-#check
-  (IsFinitePresentation.kernel_of_epi θ :
-    (kernel θ).IsFiniteType)
 
 end SheafOfModules

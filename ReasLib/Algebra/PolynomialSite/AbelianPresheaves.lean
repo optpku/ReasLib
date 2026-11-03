@@ -61,39 +61,4 @@ theorem kaehlerMap_D {X Y : Algebra.PolynomialOver A B} (f : X ⟶ Y) (x : X.obj
   exact @KaehlerDifferential.map_D A A _ _ _ X.obj.left Y.obj.left
     _ _ _ (algebraOfHom f) _ _ (algebraOfHom_isScalarTower f) _ _ x
 
-/-- Identity morphisms act as the identity on Kähler groups. -/
-theorem kaehlerMap_id (X : Algebra.PolynomialOver A B) :
-    kaehlerMap (𝟙 X) = 𝟙 (kaehlerObj X) :=
-  sorry
-
-/-- Composition of polynomial-augmentation morphisms maps to composition of Kähler maps. -/
-theorem kaehlerMap_comp {X Y Z : Algebra.PolynomialOver A B} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    kaehlerMap (f ≫ g) = kaehlerMap f ≫ kaehlerMap g :=
-  sorry
-
-variable (A B) in
-/-- The covariant functor of Kähler groups on polynomial augmentations. -/
-def kaehlerCov : Algebra.PolynomialOver A B ⥤ AddCommGrpCat.{u} where
-  obj := kaehlerObj
-  map f := kaehlerMap f
-  map_id X := kaehlerMap_id X
-  map_comp f g := kaehlerMap_comp f g
-
-/-- The Kähler functor evaluates to the Kähler group of the corresponding augmentation. -/
-theorem kaehlerCov_obj (X : Algebra.PolynomialOver A B) :
-    (kaehlerCov A B).obj X = kaehlerObj X := rfl
-
-variable (A B) in
-/-- The additive presheaf of untensored Kähler differentials on the polynomial site. -/
-def kaehlerPresheaf : (Algebra.PolynomialSite A B)ᵒᵖ ⥤ AddCommGrpCat.{u} :=
-  unopUnop (Algebra.PolynomialOver A B) ⋙ kaehlerCov A B
-
-/-- Evaluating the differential presheaf gives the untensored Kähler group over the base. -/
-theorem kaehlerPresheaf_obj (X : (Algebra.PolynomialSite A B)ᵒᵖ) :
-    (kaehlerPresheaf A B).obj X = kaehlerObj (unop (unop X)) := rfl
-
-/-- Morphisms of the differential presheaf are induced by the underlying augmentation maps. -/
-theorem kaehlerPresheaf_map {X Y : (Algebra.PolynomialSite A B)ᵒᵖ} (f : X ⟶ Y) :
-    (kaehlerPresheaf A B).map f = kaehlerMap f.unop.unop := rfl
-
 end CommAlgCat.Over.Polynomial.Site

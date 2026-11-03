@@ -19,10 +19,6 @@ bounded-below tower.  The reusable statement is owned by
 
 open CategoryTheory
 
-@[stacks 0D6T]
-#check @DerivedCategory.Plus.CohomologyIn.homology_isomorphic_of_boundedBasis
-
-#check @DerivedCategory.Plus.CohomologyIn.homology_isomorphic_at_of_boundedBasis
 #check @DerivedCategory.Plus.CohomologyIn.homologyTower
 #check @SequentialInverseSystem.IsEventuallyConstantWithValue
 

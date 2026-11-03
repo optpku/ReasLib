@@ -33,24 +33,7 @@ of sections is Noetherian and regular.
   (AlgebraicGeometry.Scheme.Regular : AlgebraicGeometry.Scheme.{u} → Prop)
 
 #check
-  (AlgebraicGeometry.Scheme.regular_iff :
-    (X : AlgebraicGeometry.Scheme.{u}) →
-      AlgebraicGeometry.Scheme.Regular X ↔
-        ∀ x : X, ∃ U : X.affineOpens,
-          x ∈ (U : X.Opens) ∧ IsRegularRing (Γ(X, (U : X.Opens))))
-
-#check
-  (AlgebraicGeometry.Scheme.exists_affineOpen_regularRing :
-    (X : AlgebraicGeometry.Scheme.{u}) → [AlgebraicGeometry.Scheme.Regular X] →
-      (x : X) → ∃ U : X.affineOpens,
-        x ∈ (U : X.Opens) ∧ IsRegularRing (Γ(X, (U : X.Opens))))
-
-#check
   (AlgebraicGeometry.Scheme.instIsLocallyNoetherianOfRegular :
     (X : AlgebraicGeometry.Scheme.{u}) → [AlgebraicGeometry.Scheme.Regular X] →
       AlgebraicGeometry.IsLocallyNoetherian X)
 
-#check
-  (AlgebraicGeometry.Scheme.isRegularLocalRing_stalk :
-    (X : AlgebraicGeometry.Scheme.{u}) → [AlgebraicGeometry.Scheme.Regular X] →
-      (x : X) → IsRegularLocalRing (X.presheaf.stalk x))

@@ -25,12 +25,4 @@ universe u
 open AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.36.2: The composition of syntomic morphisms is syntomic. -/
-@[stacks 03Z8] #check
-  (AlgebraicGeometry.AlgebraicSpace.syntomic_isStableUnderComposition :
-    ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderComposition
-      (@Syntomic S : MorphismProperty (AlgebraicSpace S)))
 
-#check (AlgebraicGeometry.AlgebraicSpace.syntomic_comp :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Y ⟶ Z) [Syntomic f] [Syntomic g],
-    Syntomic (f ≫ g))

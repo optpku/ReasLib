@@ -21,20 +21,3 @@ open AlgebraicGeometry.GroupoidsOver AlgebraicGeometry.GroupoidAlgebraicSpace
 open scoped Bicategory
 universe u
 
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.pullbackIso :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} {f g : X ⟶ Y} (e : f ≅ g),
-    QCoh.pullback g ≅ QCoh.pullback f)
-
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.pullback_comp :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S} (f : X ⟶ Y) (g : Y ⟶ Z),
-    QCoh.pullback (f ≫ g) ≅ QCoh.pullback g ⋙ QCoh.pullback f)
-
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.pullbackMap :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} {f g : X ⟶ Y} (α : f ⟶ g),
-    QCoh.pullback g ⟶ QCoh.pullback f)
-
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.action :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-    (F : QCoh (SmallQuotient.quotientStack G)),
-    (AlgebraicSpace.QCoh.pullback G.t.left).obj (QCoh.atlasRestrict G F) ⟶
-      (AlgebraicSpace.QCoh.pullback G.s.left).obj (QCoh.atlasRestrict G F))

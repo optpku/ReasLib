@@ -42,32 +42,4 @@ union is `D₊(f)`. -/
     (𝒰 : AlgebraicGeometry.Proj.StandardOpenCoverOf 𝒜 f) →
       𝒰.index → TopologicalSpace.Opens (Proj 𝒜))
 
-#check
-  (AlgebraicGeometry.Proj.StandardOpenCoverOf.opens_apply :
-    (𝒰 : AlgebraicGeometry.Proj.StandardOpenCoverOf 𝒜 f) →
-      (i : 𝒰.index) → 𝒰.opens i = Proj.basicOpen 𝒜 (𝒰.generator i))
-
-#check
-  (AlgebraicGeometry.Proj.StandardOpenCoverOf.generator_spec :
-    (𝒰 : AlgebraicGeometry.Proj.StandardOpenCoverOf 𝒜 f) →
-      (i : 𝒰.index) →
-        𝒰.generator i ∈ 𝒜 (𝒰.degree i) ∧ 0 < 𝒰.degree i)
-
-#check
-  (AlgebraicGeometry.Proj.StandardOpenCoverOf.iSup_eq :
-    (𝒰 : AlgebraicGeometry.Proj.StandardOpenCoverOf 𝒜 f) →
-      (⨆ i, 𝒰.opens i) = Proj.basicOpen 𝒜 f)
-
-#check
-  (AlgebraicGeometry.Proj.StandardOpenCoverOf.le :
-    (𝒰 : AlgebraicGeometry.Proj.StandardOpenCoverOf 𝒜 f) →
-      (i : 𝒰.index) → 𝒰.opens i ≤ Proj.basicOpen 𝒜 f)
-
-#check
-  (AlgebraicGeometry.Proj.StandardOpenCoverOf.spec :
-    (𝒰 : AlgebraicGeometry.Proj.StandardOpenCoverOf 𝒜 f) →
-      (f ∈ 𝒜 𝒰.fDegree ∧ 0 < 𝒰.fDegree) ∧
-        (∀ i : 𝒰.index, 𝒰.generator i ∈ 𝒜 (𝒰.degree i) ∧ 0 < 𝒰.degree i) ∧
-        Proj.basicOpen 𝒜 f = ⨆ i : 𝒰.index, Proj.basicOpen 𝒜 (𝒰.generator i))
-
 end AlgebraicGeometry.Proj

@@ -23,8 +23,3 @@ finite-limit replacement site with the stated special-cocontinuous source
 presentation and target-side continuity data. -/
 @[stacks 03A2 "factorization"] #check @CategoryTheory.MorphismOfTopoiIn.Factorization.SpecialSite
 
-@[stacks 03A2 "existence"] #check @CategoryTheory.MorphismOfTopoiIn.Factorization.SpecialSite.exists_of_morphism
-
-@[stacks 03A2 "specification"] #check @CategoryTheory.MorphismOfTopoiIn.Factorization.SpecialSite.spec
-
-@[stacks 03A2 "cover image"] #check @CategoryTheory.MorphismOfTopoiIn.Factorization.SpecialSite.target_cover_mem

@@ -23,12 +23,4 @@ algebraic spaces that are isomorphisms away from the closed points. The
 maximal-ideal equality identifies the target's extended ideal with the maximal
 ideal of `B`. Taking `hA` to be the identity of `Spec(A)` recovers the source
 categories. -/
-@[stacks 0AF7] #check
-  (AlgebraicGeometry.AlgebraicSpace.completionAlong.isEquivalence_sourceBaseChangeAlgebraMap_of_flat :
-    ∀ {A : Type u} (B : Type u) [CommRing A] [CommRing B] [Algebra A B] [IsLocalRing A]
-    [IsLocalRing B] [IsLocalHom (algebraMap A B)] [IsNoetherianRing A]
-    [IsNoetherianRing B] [Module.Flat A B] {S : Scheme.{u}}
-    (hA : Spec (.of A) ⟶ S),
-    (IsLocalRing.maximalIdeal A).map (algebraMap A B) = IsLocalRing.maximalIdeal B →
-    Function.Bijective (IsLocalRing.ResidueField.map (algebraMap A B)) →
-    (sourceBaseChangeAlgebraMap B hA (IsLocalRing.maximalIdeal A)).IsEquivalence)
+

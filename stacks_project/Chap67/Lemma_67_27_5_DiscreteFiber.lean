@@ -21,5 +21,4 @@ open CategoryTheory AlgebraicGeometry
 universe u
 
 /- Lemma 67.27.5: Discrete field fibers of morphisms of algebraic spaces. -/
-#check (AlgebraicGeometry.AlgebraicSpace.discreteFieldFibers :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → Prop)
+

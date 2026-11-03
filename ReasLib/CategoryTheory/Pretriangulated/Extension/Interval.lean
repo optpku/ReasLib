@@ -44,19 +44,6 @@ notation:max P "[" a ", " b "]" => ObjectProperty.shiftInterval P a b
 abbrev objectShiftInterval (E : C) (a b : ℤ) : ObjectProperty C :=
   ((singleton E).isoClosure)[a, b]
 
-/-- Membership in a shift interval is membership in one of its shifted terms, up to isomorphism. -/
-@[stacks 0FX5]
-theorem prop_shiftInterval_iff (P : ObjectProperty C) (a b : ℤ) (X : C) :
-    P[a, b] X ↔ ∃ n ∈ Set.Icc a b, (P.shift n).isoClosure X := sorry
-
-/-- Enlarging the upper endpoint enlarges a shift interval. -/
-theorem shiftInterval_mono_upper (P : ObjectProperty C) (a b c : ℤ) (hbc : b ≤ c) :
-    P[a, b] ≤ P[a, c] := sorry
-
-/-- Lowering the lower endpoint enlarges a shift interval. -/
-theorem shiftInterval_mono_lower (P : ObjectProperty C) (a b c : ℤ) (hca : c ≤ a) :
-    P[a, b] ≤ P[c, b] := sorry
-
 end
 
 end CategoryTheory.ObjectProperty

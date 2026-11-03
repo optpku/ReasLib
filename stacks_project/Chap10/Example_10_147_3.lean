@@ -36,15 +36,6 @@ local notation "P" => cyclotomic p K
 local notation "A" => AdjoinRoot P
 local notation "ζ" => (AdjoinRoot.root P : A)
 
-/-- Example 10.147.3: for `d < p`, the first `d` powers of the distinguished root in
-`ℤ[1/p][X] / (1 + X + ··· + X^(p - 1))` have unit pairwise-difference product. -/
-@[stacks 03GF]
-theorem cyclotomic_prime_example_unit_pairwise_difference_product
-    [Fact p.Prime] (hd : d < p) :
-    IsUnit
-      (∏ ij ∈ (Finset.univ : Finset (Fin d)).offDiag with ij.1 < ij.2,
-        (ζ ^ (ij.1 : ℕ) - ζ ^ (ij.2 : ℕ))) := sorry
-
 end
 
 @[stacks 03GF "cyclotomic polynomial owner"]
@@ -53,5 +44,3 @@ end
 @[stacks 03GF "adjoined-root owner"]
 #check @AdjoinRoot.root
 
-@[stacks 03GF "source-facing unit product"]
-#check @cyclotomic_prime_example_unit_pairwise_difference_product

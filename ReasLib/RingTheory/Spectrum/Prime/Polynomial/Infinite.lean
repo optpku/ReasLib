@@ -19,7 +19,4 @@ open Polynomial
 
 namespace PrimeSpectrum
 
-/-- The prime spectrum of a univariate polynomial ring over any field is infinite. -/
-instance instInfinite_polynomial {k : Type u} [Field k] : Infinite (PrimeSpectrum k[X]) := sorry
-
 end PrimeSpectrum

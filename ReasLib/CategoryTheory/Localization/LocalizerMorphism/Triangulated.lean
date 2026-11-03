@@ -42,32 +42,4 @@ variable {C₁ : Type u₁} {C₂ : Type u₂} {D₁ : Type u₃} {D₂ : Type u
   [Pretriangulated D₁] [Pretriangulated D₂]
   {W₁ : MorphismProperty C₁} {W₂ : MorphismProperty C₂}
 
-/-- a triangulated structure descends across the source localization of a
-localizer morphism whenever that localization reflects exactness by essential surjectivity on
-arrows.  The source composite may carry any triangulated structure; no canonical choice is
-forced at this layer. -/
-@[stacks 05R7 "triangulated structure induced by a localizer morphism"]
-theorem hasTriangulatedStructure
-    (Φ : LocalizerMorphism W₁ W₂)
-    (L₁ : C₁ ⥤ D₁) [L₁.IsLocalization W₁] [L₁.CommShift ℤ]
-      [L₁.IsTriangulated] [L₁.mapArrow.EssSurj]
-    (L₂ : C₂ ⥤ D₂) [L₂.IsLocalization W₂]
-    (h : (Φ.functor ⋙ L₂).HasTriangulatedStructure) :
-    (Φ.localizedFunctor L₁ L₂).HasTriangulatedStructure := sorry
-
-/-- the functor induced by an exact morphism of shift-compatible localizers is
-triangulated when both localization functors are triangulated and the source localization is
-essentially surjective on arrows. -/
-@[stacks 05R7 "exact localized functor of a localizer morphism"]
-noncomputable instance isTriangulated
-    (Φ : LocalizerMorphism W₁ W₂)
-    [W₁.IsCompatibleWithShift ℤ] [W₂.IsCompatibleWithShift ℤ]
-    [Φ.functor.CommShift ℤ] [Φ.functor.IsTriangulated]
-    (L₁ : C₁ ⥤ D₁) [L₁.IsLocalization W₁]
-    (L₂ : C₂ ⥤ D₂) [L₂.IsLocalization W₂]
-    [L₁.CommShift ℤ] [L₂.CommShift ℤ]
-    [L₁.IsTriangulated] [L₂.IsTriangulated] [L₁.mapArrow.EssSurj] :
-    (Φ.localizedFunctor L₁ L₂).IsTriangulated := sorry
-
-
 end CategoryTheory.LocalizerMorphism.localizedFunctor

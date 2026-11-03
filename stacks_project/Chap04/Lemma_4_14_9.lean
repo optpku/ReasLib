@@ -25,9 +25,5 @@ variable (t : H ⋙ N ⟶ M)
 
 /- Lemma 4.14.9: a transformation `H ⋙ N ⟶ M` induces a unique comparison
 `limit N ⟶ limit M` with the prescribed projection composites. -/
-@[stacks 002L]
-#check (limitComparison.existsUnique t :
-  ∃! θ : limit N ⟶ limit M,
-    ∀ i : I, θ ≫ limit.π M i = limit.π N (H.obj i) ≫ t.app i)
 
 end CategoryTheory.Limits

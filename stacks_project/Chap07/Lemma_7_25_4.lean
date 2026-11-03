@@ -16,6 +16,4 @@ import StacksCheckRecall
 
 /- Lemma 7.25.4 (00Y1): sheaves on the localized slice site at `U` are equivalent to objects
 over `J.sheafifiedRepresentable U`. -/
-#check @CategoryTheory.GrothendieckTopology.RepresentableLocalization.comparison
 
-@[stacks 00Y1] #check @CategoryTheory.GrothendieckTopology.RepresentableLocalization.comparison.isEquivalence

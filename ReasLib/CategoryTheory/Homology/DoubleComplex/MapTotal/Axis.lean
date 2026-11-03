@@ -40,24 +40,6 @@ namespace ToTotal
 
 namespace Map
 
-/-- Applying an additive functor to a zeroth-row map preserves its vertical-cycle condition. -/
-@[stacks 0132 "mapped zeroth-row cycle condition"]
-theorem cycles (f : K ⟶ A.zeroRow)
-    (hf : ∀ p : ℤ, f.f p ≫ (A.X p).d 0 1 = 0) :
-    ∀ p : ℤ,
-      ((F.mapHomologicalComplex (up ℤ)).map f).f p ≫
-        (((F.mapHomologicalComplex₂ (up ℤ) (up ℤ)).obj A).X p).d 0 1 = 0 := sorry
-
-/-- The zeroth-row comparison obtained after applying an additive functor agrees, after the
-canonical total comparison, with the image of the original zeroth-row comparison. -/
-@[stacks 0132 "mapped zeroth-row total comparison", reassoc]
-theorem comparison
-    (f : K ⟶ A.zeroRow) (hf : ∀ p : ℤ, f.f p ≫ (A.X p).d 0 1 = 0) :
-    ZeroRow.ToTotal.map ((F.mapHomologicalComplex (up ℤ)).map f)
-          (cycles F f hf) ≫
-        Total.Map.Comparison.hom F A (up ℤ) =
-      (F.mapHomologicalComplex (up ℤ)).map (ZeroRow.ToTotal.map f hf) := sorry
-
 end Map
 
 end ToTotal
@@ -69,25 +51,6 @@ namespace ZeroColumn
 namespace ToTotal
 
 namespace Map
-
-/-- Applying an additive functor to a zeroth-column map preserves its horizontal-cycle
-condition. -/
-@[stacks 0132 "mapped zeroth-column cycle condition"]
-theorem cycles (f : K ⟶ A.zeroColumn)
-    (hf : ∀ q : ℤ, f.f q ≫ (A.d 0 1).f q = 0) :
-    ∀ q : ℤ,
-      ((F.mapHomologicalComplex (up ℤ)).map f).f q ≫
-        (((F.mapHomologicalComplex₂ (up ℤ) (up ℤ)).obj A).d 0 1).f q = 0 := sorry
-
-/-- The zeroth-column comparison obtained after applying an additive functor agrees, after the
-canonical total comparison, with the image of the original zeroth-column comparison. -/
-@[stacks 0132 "mapped zeroth-column total comparison", reassoc]
-theorem comparison
-    (f : K ⟶ A.zeroColumn) (hf : ∀ q : ℤ, f.f q ≫ (A.d 0 1).f q = 0) :
-    ZeroColumn.ToTotal.map ((F.mapHomologicalComplex (up ℤ)).map f)
-          (cycles F f hf) ≫
-        Total.Map.Comparison.hom F A (up ℤ) =
-      (F.mapHomologicalComplex (up ℤ)).map (ZeroColumn.ToTotal.map f hf) := sorry
 
 end Map
 

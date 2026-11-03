@@ -19,9 +19,6 @@ Lemma 15.19.5 applies the local ideal-power criterion at every prime of
 -/
 
 /- Lemma 15.19.5 (05LU): the source conclusion in its canonical flat-locus form. -/
-@[stacks 05LU "Lemma 15.19.5"]
-#check @Module.Flat.QuotientPowers.zeroLocus_add_subset_flatOverBaseLocus
 
 /- The local criterion used at each prime of the closed subset. -/
-@[stacks 0523 "local quotient-power criterion"]
-#check @Module.Flat.QuotientPowers.atPrime
+

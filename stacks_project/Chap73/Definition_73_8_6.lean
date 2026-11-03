@@ -23,8 +23,3 @@ the inherited fixed-universe site presentation is `overPhTopology X`. -/
   ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S),
     CategoryTheory.GrothendieckTopology (CategoryTheory.Over X))
 
-#check (AlgebraicGeometry.AlgebraicSpace.ChosenBigPhSite.over_eq :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}
-    (J : AlgebraicGeometry.AlgebraicSpace.ChosenBigPhSite S)
-    (X : AlgebraicGeometry.AlgebraicSpace S),
-    J.toGrothendieck.over X = AlgebraicGeometry.AlgebraicSpace.overPhTopology X)

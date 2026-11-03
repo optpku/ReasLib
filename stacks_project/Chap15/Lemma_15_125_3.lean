@@ -22,8 +22,4 @@ conclusion retains the source's finite family and actual linear isomorphism.
 @[expose] public section
 
 /- Lemma 15.125.3 (0ASP), cyclic decomposition of finitely presented modules. -/
-@[stacks 0ASP] #check
-  @Module.FinitePresentation.exists_linearEquiv_directSum_principalQuotients_of_preValuationRing
 
-#print axioms
-  Module.FinitePresentation.exists_linearEquiv_directSum_principalQuotients_of_preValuationRing

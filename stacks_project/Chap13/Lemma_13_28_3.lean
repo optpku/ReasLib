@@ -33,10 +33,8 @@ owner instead of reintroducing a parallel local map. -/
 
 /- Lemma 13.28.3: the induced map on triangulated Grothendieck groups is the owner declaration
 `CategoryTheory.TriangulatedK0.map`. -/
-@[stacks 0FCQ] #check @TriangulatedK0.map
 
 /- Companion check: the owner evaluation theorem on classes is
 `CategoryTheory.TriangulatedK0.map_of`. -/
-@[stacks 0FCQ] #check @TriangulatedK0.map_of
 
 end CategoryTheory

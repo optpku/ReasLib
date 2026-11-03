@@ -30,43 +30,10 @@ namespace AlgebraicGeometry.AlgebraicStack
 
 namespace automorphismGroup
 
-#check (AlgebraicGeometry.AlgebraicStack.automorphismGroup.IsIsoAt :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X]
-    [AlgebraicStack Y], (X ⟶ Y) → |X| → Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.automorphismGroup.IsIsoAt_iff :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) (x : |X|),
-    IsIsoAt f x ↔ ∀ p : FieldValuedPoint X, Points.mk p = x → IsIsoMap f p)
-
-#check (AlgebraicGeometry.AlgebraicStack.automorphismGroup.IsIsoAt_iff_exists :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) (x : |X|),
-    IsIsoAt f x ↔ ∃ p : FieldValuedPoint X, Points.mk p = x ∧ IsIsoMap f p)
-
 namespace IsIsoAt
-
-#check (AlgebraicGeometry.AlgebraicStack.automorphismGroup.IsIsoAt.spec :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X]
-    [AlgebraicStack Y] {f : X ⟶ Y} {x : |X|},
-    IsIsoAt f x → ∀ p : FieldValuedPoint X, Points.mk p = x → IsIsoMap f p)
-
-#check (AlgebraicGeometry.AlgebraicStack.automorphismGroup.IsIsoAt.of_fieldValuedPoint :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y} {x : |X|}
-    {p : FieldValuedPoint X},
-    Points.mk p = x → IsIsoMap f p → IsIsoAt f x)
 
 end IsIsoAt
 
 end automorphismGroup
-
-#check (AlgebraicGeometry.AlgebraicStack.IsStabilizerPreservingAt :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y], (X ⟶ Y) → |X| → Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.IsFixedPointReflectingAt :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y], (X ⟶ Y) → |X| → Prop)
 
 end AlgebraicGeometry.AlgebraicStack

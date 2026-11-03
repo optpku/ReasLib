@@ -24,12 +24,4 @@ variable [IsNoetherian X] [IsNoetherian U] [IsOpenImmersion j]
 
 /- Lemma 48.30.2: the canonical comparison for a Deligne system remains bijective
 for every bounded-below complex with coherent cohomology. -/
-@[stacks 0G4K] #check
-  (@AlgebraicGeometry.Scheme.ModuleDerived.DeligneSystem.homColimitToRestriction_bijective_of_plus :
-    ∀ {X U : Scheme.{v}} {j : U ⟶ X} [IsNoetherian X] [IsNoetherian U]
-      [IsOpenImmersion j]
-      (S : AlgebraicGeometry.Scheme.ModuleDerived.DeligneSystem j)
-      (L : D⁺[SheafOfModules.isCoherent X.ringCatSheaf]),
-      Function.Bijective
-        (S.homColimitToRestriction.app
-          ((ambient (SheafOfModules.isCoherent X.ringCatSheaf)).obj L)))
+

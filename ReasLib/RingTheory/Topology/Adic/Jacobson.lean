@@ -21,14 +21,3 @@ ideal of definition is independent of the chosen ideal of definition.
 
 universe u
 
-/-- For an adic Noetherian topological ring, `A ⧸ I` is Jacobson for some
-ideal of definition if and only if it is Jacobson for every ideal of
-definition. -/
-theorem isJacobsonRing_quotient_isIdealOfDefinition_iff {A : Type u}
-    [CommRing A] [TopologicalSpace A]
-    [TopologicalRing.IsAdicRing A] [IsNoetherianRing A] :
-    (∃ I : Ideal A, TopologicalRing.Ideal.IsIdealOfDefinition I ∧
-        IsJacobsonRing (A ⧸ I)) ↔
-      ∀ I : Ideal A, TopologicalRing.Ideal.IsIdealOfDefinition I →
-        IsJacobsonRing (A ⧸ I) :=
-  sorry

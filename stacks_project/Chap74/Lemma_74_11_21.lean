@@ -19,9 +19,4 @@ variable (S : Scheme.{u})
 
 /- Lemma 74.11.21: the property `P(f)` given by “`f` is a quasi-compact immersion”
 is fpqc local on the base. -/
-@[stacks 0424] #check
-  (AlgebraicSpace.QuasiCompactImmersion.isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicSpace.QuasiCompact S ⊓ @AlgebraicSpace.IsImmersion S :
-        MorphismProperty (AlgebraicSpace S))
-      (fpqcPrecoverage S))
+

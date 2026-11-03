@@ -21,16 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.IsDualizingComplex
 
-/-- Any two dualizing complexes on a locally Noetherian scheme differ, up to isomorphism,
-by tensoring with an invertible derived module object. -/
-theorem existsInvertibleTensorIso
-    {X : Scheme.{u}} [IsLocallyNoetherian X]
-    [HomotopyTensorDescends X.toRingedSpace]
-    [TensorDescends X.toRingedSpace]
-    [IsLocalization X.toRingedSpace]
-    {K K' : ModuleDerived X.toRingedSpace}
-    (hK : IsDualizingComplex K) (hK' : IsDualizingComplex K') :
-    ∃ L : ModuleDerived X.toRingedSpace,
-      MonoidalCategory.isInvertibleObject L ∧ Nonempty (K' ≅ K ⊗ L) := sorry
-
 end AlgebraicGeometry.Scheme.IsDualizingComplex

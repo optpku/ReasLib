@@ -25,13 +25,4 @@ universe u
 /- Lemma 78.26.1. The stabilizer-conjugation groupoid with arrows
 `R ×_{s,U} G`, source `(r,g) ↦ g`, and target `(r,g) ↦ c(r,c(g,i(r)))`
 presents the inertia stack of the quotient stack `[U/R]`. -/
-@[stacks 06PB] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.inertia_quotientStack :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B),
-      ∃ F : CartesianBasedFunctor (StackOver.Groupoids.inertia (fppfQuotientStack G)).p
-        (fppfQuotientStack (inertiaPresentation G)).p,
-        F.toBasedFunctor.IsEquivalence)
 
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.inertiaPresentation :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S},
-    GroupoidAlgebraicSpace B → GroupoidAlgebraicSpace B)

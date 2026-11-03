@@ -27,11 +27,4 @@ universe u
 morphisms, base change induces an equivalence from the colimit of the quasi-compact,
 quasi-separated, locally finitely presented over-categories to the corresponding category over
 the limit scheme. -/
-@[stacks 0EY1] #check
-  (AlgebraicGeometry.Scheme.Over.Qcqs.LocallyFinitePresentation.Descent.comparison_isEquivalence :
-    ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-      (D : OrderDual I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-      [∀ {i j : I} (hij : i ≤ j),
-        AlgebraicGeometry.IsAffineHom (D.map (homOfLE hij))],
-      (AlgebraicGeometry.Scheme.Over.Qcqs.LocallyFinitePresentation.Descent.comparison
-        D c hc).IsEquivalence)
+

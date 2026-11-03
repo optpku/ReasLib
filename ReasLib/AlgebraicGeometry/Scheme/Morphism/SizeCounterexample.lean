@@ -138,13 +138,4 @@ theorem ι_comp_hom (𝒰 : ULift.{u} (Ultrafilter ℕ)) :
       Spec.map (CommRingCat.ofHom (residue.{u} 𝒰.down)) := by
   exact Sigma.ι_desc _ _
 
-/-- The canonical morphism is a monomorphism. -/
-instance instMonoHom : Mono hom.{u} := sorry
-
-/-- The canonical morphism is locally of finite type. -/
-instance instLocallyOfFiniteTypeHom : LocallyOfFiniteType hom.{u} := sorry
-
-/-- The canonical locally finite type monomorphism violates the scheme-size bound. -/
-theorem not_size_le : ¬ source.{u}.size ≤ target.{u}.size := sorry
-
 end AlgebraicGeometry.Scheme.UltrafilterCoprod

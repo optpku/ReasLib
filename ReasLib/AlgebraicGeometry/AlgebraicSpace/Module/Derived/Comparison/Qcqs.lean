@@ -35,17 +35,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
-/-- On a quasi-compact and absolutely quasi-separated algebraic space, compatibility
-of derived quasi-coherent pushforward with the canonical comparisons for every
-étale morphism from an affine space to a quasi-compact open implies that comparison
-and the restricted derived coherator are quasi-inverse. -/
-theorem comparison_isQuasiInverse {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    (h_etalePushforward : ∀ {W : OpenSubspace X} {V : AlgebraicSpace S} (j : V ⟶ W.X)
-      [Etale j] [IsQuasiCompact W.X] [IsAffine V] [QuasiCompact j] [QuasiSeparated j],
-      IsIsomorphic (QCoh.Derived.pushforward j ⋙ comparison W.X)
-        (comparison V ⋙ pushforwardCohomologyIn j)) :
-    (comparison X).IsQuasiInverse (inclusion X ⋙ QCoh.Derived.coherator X) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

@@ -39,16 +39,4 @@ abbrev unitModule (k : Type u) [Field k] :
     (coordinatePuncturedOpen ℕ k).toScheme.Modules :=
   SheafOfModules.unit (coordinatePuncturedOpen ℕ k).toScheme.ringCatSheaf
 
-/-- Zariski cohomology of the structure sheaf on countably infinite punctured affine space, viewed as a `k`-module. -/
-abbrev structureSheafCohomology (k : Type u) [Field k] (n : ℕ) : ModuleCat k :=
-  Scheme.Hom.cohomology (puncturedToBase k) (unitModule k) n
-
-/-- The structure-sheaf cohomology of countably infinite punctured affine space vanishes in every positive degree. -/
-theorem cohomology_isZero (k : Type u) [Field k] (i : ℕ) (hi : 0 < i) :
-    IsZero (structureSheafCohomology k i) := sorry
-
-/-- The first cohomology of countably infinite punctured affine space with coefficients in its structure sheaf vanishes. -/
-theorem cohomology_one_isZero (k : Type u) [Field k] :
-    IsZero (structureSheafCohomology k 1) := sorry
-
 end AlgebraicGeometry.PuncturedAffineSpace.Infinite

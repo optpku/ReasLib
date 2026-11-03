@@ -53,28 +53,4 @@ namespace AlgebraicGeometry.AlgebraicSpace
       ofOverHomMk (specAdicCompletionSchemeHom A)
         (Category.comp_id (specAdicCompletionSchemeHom A)))
 
-#check (AlgebraicGeometry.AlgebraicSpace.completionBaseChange :
-  ∀ (A : Type u) [CommRing A] [IsLocalRing A]
-    (X : AlgebraicSpace (Spec (.of A))), AlgebraicSpace (Spec (.of A)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.completionBaseChange_eq :
-  ∀ (A : Type u) [CommRing A] [IsLocalRing A]
-    (X : AlgebraicSpace (Spec (.of A))),
-    completionBaseChange A X = pullback (toBase X) (specAdicCompletionHom A))
-
-#check (AlgebraicGeometry.AlgebraicSpace.completionBaseChange.fst :
-  ∀ (A : Type u) [CommRing A] [IsLocalRing A]
-    (X : AlgebraicSpace (Spec (.of A))), completionBaseChange A X ⟶ X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.completionBaseChange.snd :
-  ∀ (A : Type u) [CommRing A] [IsLocalRing A]
-    (X : AlgebraicSpace (Spec (.of A))),
-    completionBaseChange A X ⟶ specAdicCompletion A)
-
-#check (AlgebraicGeometry.AlgebraicSpace.isPullback_completionBaseChange :
-  ∀ (A : Type u) [CommRing A] [IsLocalRing A]
-    (X : AlgebraicSpace (Spec (.of A))),
-    IsPullback (completionBaseChange.fst A X) (completionBaseChange.snd A X)
-      (toBase X) (specAdicCompletionHom A))
-
 end AlgebraicGeometry.AlgebraicSpace

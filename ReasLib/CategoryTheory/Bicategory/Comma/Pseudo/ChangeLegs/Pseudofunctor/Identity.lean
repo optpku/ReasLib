@@ -41,56 +41,7 @@ variable {F F' : A ⥤ᵖ C} {G G' : B ⥤ᵖ C}
 
 namespace Implementation
 
-/-- The left endpoint comparison for the identity constraint of changing
-pseudo comma legs. -/
-private noncomputable def mapId.leftIso
-    (α : Pseudofunctor.StrongTrans F' F)
-    (β : Pseudofunctor.StrongTrans G G')
-    (S : PseudoComma F G) :
-    left (F := F') (G := G') (changeLegs.map α β (𝟙 S)) ≅
-      left (F := F') (G := G')
-        ((𝟙 (changeLegs.obj α β S)) :
-          changeLegs.obj α β S ⟶ changeLegs.obj α β S) :=
-  Iso.refl _
-
-/-- The right endpoint comparison for the identity constraint of changing
-pseudo comma legs. -/
-private noncomputable def mapId.rightIso
-    (α : Pseudofunctor.StrongTrans F' F)
-    (β : Pseudofunctor.StrongTrans G G')
-    (S : PseudoComma F G) :
-    right (F := F') (G := G') (changeLegs.map α β (𝟙 S)) ≅
-      right (F := F') (G := G')
-        ((𝟙 (changeLegs.obj α β S)) :
-          changeLegs.obj α β S ⟶ changeLegs.obj α β S) :=
-  Iso.refl _
-
-/-- Compatibility of the identity endpoint comparisons with the changed
-pseudo comma structural cells. -/
-private theorem mapId.w
-    (α : Pseudofunctor.StrongTrans F' F)
-    (β : Pseudofunctor.StrongTrans G G')
-    (S : PseudoComma F G) :
-    (F'.map₂ (mapId.leftIso α β S).hom ▷
-        ColaxComma.hom (changeLegs.obj α β S)) ≫
-        cell (F := F') (G := G')
-          ((𝟙 (changeLegs.obj α β S)) :
-            changeLegs.obj α β S ⟶ changeLegs.obj α β S) =
-      cell (F := F') (G := G') (changeLegs.map α β (𝟙 S)) ≫
-        (ColaxComma.hom (changeLegs.obj α β S) ◁
-          G'.map₂ (mapId.rightIso α β S).hom) := sorry
-
 end Implementation
-
-/-- The identity comparison for changing two pseudo comma legs. -/
-noncomputable def changeLegs.mapId
-    (α : Pseudofunctor.StrongTrans F' F)
-    (β : Pseudofunctor.StrongTrans G G')
-    (S : PseudoComma F G) :
-    changeLegs.map α β (𝟙 S) ≅ 𝟙 (changeLegs.obj α β S) :=
-  isoMk (Implementation.mapId.leftIso α β S)
-    (Implementation.mapId.rightIso α β S)
-    (Implementation.mapId.w α β S)
 
 /- Data and axiom audit (mathlib 4.32):
 

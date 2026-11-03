@@ -52,23 +52,6 @@ variable [IsScalarTower B C M] [IsScalarTower B L M] [IsScalarTower K L M]
 variable [FiniteDimensional L M] [IsGalois L M]
 variable {p : ℕ} [Fact p.Prime] [CharP K p]
 
-/-- Lemma 15.116.12 (09F1): the degree-`p` Artin--Schreier case admits a totally ramified
-finite Galois weak solution.  The composite DVR extension is derived from the displayed tower,
-so callers need only the two adjacent extension instances. -/
-@[stacks 09F1 "Lemma 15.116.12: equicharacteristic degree-p weak solution"]
-theorem exists_of_degree_p_galois
-    (hAB : WeaklyUnramified A B)
-    (hLM : Module.finrank L M = p)
-    (hκ :
-      (Set.range (algebraMap (ResidueField A) (ResidueField B)) : Set (ResidueField B)) =
-        PerfectClosure.powerIntersection (ResidueField B) p) :
-    let _ : IsExtensionOfDiscreteValuationRings A C := of_tower A B C
-    ∃ (K1 : Type (max u v w x y z)) (_ : Field K1) (_ : Algebra A K1)
-      (_ : Algebra K K1)
-      (_ : IsScalarTower A K K1) (_ : FiniteDimensional K K1),
-      IsGalois K K1 ∧
-        IsTotallyRamified A K K1 ∧
-          IsWeakSolutionFor A C K M K1 := sorry
 -- Proof strategy: use the prime degree and `IsGalois L M` to choose an Artin--Schreier generator
 -- of `M / L`, and choose a source uniformizer.  Normalize its parameter with a minimal pole order.
 -- The power-intersection hypothesis gives compatible residue-field sections on all Artinian
@@ -78,40 +61,9 @@ theorem exists_of_degree_p_galois
 -- totally ramified extensions and weak-solution base-change/composition API assemble the resulting
 -- finite Galois extension `K1` and `IsWeakSolutionFor` witness.
 
-/-- A source-faithful form of `exists_of_degree_p_galois` using the literal intersection of all
-positive `p`-power images. -/
-@[stacks 09F1 "Lemma 15.116.12: literal stable power intersection view"]
-theorem exists_of_degree_p_galois_of_intersection
-    (hAB : WeaklyUnramified A B)
-    (hLM : Module.finrank L M = p)
-    (hκ :
-      (Set.range (algebraMap (ResidueField A) (ResidueField B)) : Set (ResidueField B)) =
-        ⋂ n : ℕ+, Set.range (fun y : ResidueField B ↦ y ^ (p ^ (n : ℕ)))) :
-    let _ : IsExtensionOfDiscreteValuationRings A C := of_tower A B C
-    ∃ (K1 : Type (max u v w x y z)) (_ : Field K1) (_ : Algebra A K1)
-      (_ : Algebra K K1)
-      (_ : IsScalarTower A K K1) (_ : FiniteDimensional K K1),
-      IsGalois K K1 ∧
-        IsTotallyRamified A K K1 ∧
-          IsWeakSolutionFor A C K M K1 := sorry
 -- Proof strategy: rewrite the literal positive-power intersection with
 -- `PerfectClosure.powerIntersection_eq` and apply `exists_of_degree_p_galois`.
 
-/-- Downstream view with the composite DVR extension already installed as a canonical instance. -/
-@[stacks 09F1 "Lemma 15.116.12: explicit composite-extension view"]
-theorem exists_of_degree_p_galois_of_extension
-    [IsExtensionOfDiscreteValuationRings A C]
-    (hAB : WeaklyUnramified A B)
-    (hLM : Module.finrank L M = p)
-    (hκ :
-      (Set.range (algebraMap (ResidueField A) (ResidueField B)) : Set (ResidueField B)) =
-        PerfectClosure.powerIntersection (ResidueField B) p) :
-    ∃ (K1 : Type (max u v w x y z)) (_ : Field K1) (_ : Algebra A K1)
-      (_ : Algebra K K1)
-      (_ : IsScalarTower A K K1) (_ : FiniteDimensional K K1),
-      IsGalois K K1 ∧
-        IsTotallyRamified A K K1 ∧
-          IsWeakSolutionFor A C K M K1 := sorry
 -- Proof strategy: apply `exists_of_degree_p_galois`; align the supplied composite DVR-extension
 -- instance with `of_tower A B C` by proof irrelevance, leaving the existential witness unchanged.
 

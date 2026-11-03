@@ -19,10 +19,6 @@ source-facing recall only; downstream proofs should import the ReasLib owner dir
 
 open CategoryTheory
 
-@[stacks 0D6S]
-#check @DerivedCategory.CohomologyIn.isIso_of_boundedBasis
-
 #check @GrothendieckTopology.BoundedCohomologyBasis
-#check @DerivedCategory.Truncation.Lower.Comparison.Exists
 
 end

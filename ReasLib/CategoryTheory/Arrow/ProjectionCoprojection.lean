@@ -43,35 +43,7 @@ some `K`, `Z`, and `Q`. -/
 def IsProjectionThenCoprojection (f : Arrow C) : Prop :=
   ∃ K Z Q : C, IsIsomorphic f (projectionThenCoprojection K Z Q)
 
-/-- Stacks 05QU: the canonical projection-coprojection arrow has a kernel. -/
-@[stacks 05QU]
-instance (priority := 100) hasKernel_projectionThenCoprojection (K Z Q : C) :
-    HasKernel (projectionThenCoprojection K Z Q).hom := sorry
-
-/-- Stacks 05QU: the canonical projection-coprojection arrow has a cokernel. -/
-@[stacks 05QU]
-instance (priority := 100) hasCokernel_projectionThenCoprojection (K Z Q : C) :
-    HasCokernel (projectionThenCoprojection K Z Q).hom := sorry
-
 namespace IsProjectionThenCoprojection
-
-/-- Stacks 05QU: biproduct projection-coprojection normal form is preserved
-when the arrow is replaced by an isomorphic arrow. -/
-@[stacks 05QU]
-theorem of_iso {f g : Arrow C} (hg : IsProjectionThenCoprojection g) (e : f ≅ g) :
-    IsProjectionThenCoprojection f := sorry
-
-/-- Stacks 05QU: an arrow in biproduct projection-coprojection normal form has
-a kernel. -/
-@[stacks 05QU]
-theorem hasKernel {f : Arrow C} (hf : IsProjectionThenCoprojection f) :
-    HasKernel f.hom := sorry
-
-/-- Stacks 05QU: an arrow in biproduct projection-coprojection normal form has
-a cokernel. -/
-@[stacks 05QU]
-theorem hasCokernel {f : Arrow C} (hf : IsProjectionThenCoprojection f) :
-    HasCokernel f.hom := sorry
 
 end IsProjectionThenCoprojection
 

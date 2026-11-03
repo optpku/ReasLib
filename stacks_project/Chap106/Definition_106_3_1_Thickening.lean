@@ -27,6 +27,4 @@ universe u
 /- Definition 106.3.1 (1): an algebraic stack `X'` is a thickening of an
 algebraic stack `X` if `X` is a closed substack of `X'` and the associated
 topological spaces are equal. -/
-#check (AlgebraicGeometry.AlgebraicStack.IsThickening :
-  {S : Scheme.{u}} → {X X' : GroupoidsOver S} →
-    [AlgebraicStack X] → [AlgebraicStack X'] → (X ⟶ X') → Prop)
+

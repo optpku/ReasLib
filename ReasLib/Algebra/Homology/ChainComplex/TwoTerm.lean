@@ -61,19 +61,6 @@ noncomputable abbrev lowerIso {X Y : C} (f : X ⟶ Y) (k : ℕ) :
     (twoTerm f k).X k ≅ Y :=
   HomologicalComplex.doubleXIso₁ f (rel k) (Nat.succ_ne_self k)
 
-/-- The differential of a two-term complex is its defining morphism under the endpoint
-identifications. -/
-@[simp, stacks 0192 "differential of a two-term chain complex"]
-theorem d {X Y : C} (f : X ⟶ Y) (k : ℕ) :
-    (twoTerm f k).d (k + 1) k =
-      (upperIso f k).hom ≫ f ≫ (lowerIso f k).inv := sorry
-
-/-- Every term outside degrees `k + 1` and `k` in a two-term complex is zero. -/
-@[stacks 0192 "vanishing outside a two-term chain complex"]
-theorem isZero_X {X Y : C} (f : X ⟶ Y) (k n : ℕ)
-    (hUpper : n ≠ k + 1) (hLower : n ≠ k) :
-    IsZero ((twoTerm f k).X n) := sorry
-
 /-- A commutative square induces a map of two-term chain complexes. -/
 @[stacks 0192 "map of two-term chain complexes"]
 noncomputable abbrev map {f g : Arrow C} (φ : f ⟶ g) (k : ℕ) :
@@ -81,20 +68,6 @@ noncomputable abbrev map {f g : Arrow C} (φ : f ⟶ g) (k : ℕ) :
   HomologicalComplex.double.map (rel k) (Nat.succ_ne_self k) φ
 
 namespace map
-
-/-- The upper component of a map of two-term complexes is the left side of its defining
-square. -/
-@[simp, stacks 0192 "upper component of a map of two-term chain complexes"]
-theorem upper {f g : Arrow C} (φ : f ⟶ g) (k : ℕ) :
-    (map φ k).f (k + 1) =
-      (upperIso f.hom k).hom ≫ φ.left ≫ (upperIso g.hom k).inv := sorry
-
-/-- The lower component of a map of two-term complexes is the right side of its defining
-square. -/
-@[simp, stacks 0192 "lower component of a map of two-term chain complexes"]
-theorem lower {f g : Arrow C} (φ : f ⟶ g) (k : ℕ) :
-    (map φ k).f k =
-      (lowerIso f.hom k).hom ≫ φ.right ≫ (lowerIso g.hom k).inv := sorry
 
 end map
 
@@ -104,16 +77,6 @@ category. -/
 noncomputable abbrev functor (C : Type u) [Category.{v} C] [HasZeroMorphisms C]
     [HasZeroObject C] (k : ℕ) : Arrow C ⥤ ChainComplex C ℕ :=
   HomologicalComplex.double.functor C (rel k) (Nat.succ_ne_self k)
-
-/-- The two-term functor sends an arrow to its associated two-term chain complex. -/
-@[simp, stacks 0192 "two-term chain complex functor object formula"]
-theorem functor_obj (f : Arrow C) (k : ℕ) :
-    (functor C k).obj f = twoTerm f.hom k := sorry
-
-/-- The two-term functor sends a square to the corresponding map of two-term complexes. -/
-@[simp, stacks 0192 "two-term chain complex functor map formula"]
-theorem functor_map {f g : Arrow C} (φ : f ⟶ g) (k : ℕ) :
-    (functor C k).map φ = map φ k := sorry
 
 /-- The canonical inclusion of the lower endpoint single complex into a two-term complex. -/
 @[stacks 0192 "lower endpoint inclusion into a two-term chain complex"]
@@ -128,11 +91,6 @@ noncomputable abbrev ι (C : Type u) [Category.{v} C] [HasZeroMorphisms C]
     (Arrow.rightFunc : Arrow C ⥤ C) ⋙ single C (ComplexShape.down ℕ) k ⟶
       functor C k :=
   HomologicalComplex.double.ι C (rel k) (Nat.succ_ne_self k)
-
-/-- The component of the natural lower endpoint inclusion is `ιApp`. -/
-@[simp, stacks 0192 "lower endpoint inclusion component formula"]
-theorem ι_app (f : Arrow C) (k : ℕ) :
-    (ι C k).app f = ιApp f k := sorry
 
 /-- The canonical projection from a two-term complex onto the upper endpoint single complex. -/
 @[stacks 0192 "upper endpoint projection from a two-term chain complex"]
@@ -149,16 +107,6 @@ noncomputable abbrev π (C : Type u) [Category.{v} C] [HasZeroMorphisms C]
     functor C k ⟶
       (Arrow.leftFunc : Arrow C ⥤ C) ⋙ single C (ComplexShape.down ℕ) (k + 1) :=
   HomologicalComplex.double.π C (rel k) (Nat.succ_ne_self k)
-
-/-- The component of the natural upper endpoint projection is `πApp`. -/
-@[simp, stacks 0192 "upper endpoint projection component formula"]
-theorem π_app (f : Arrow C) (k : ℕ) :
-    (π C k).app f = πApp f k := sorry
-
-/-- The natural lower inclusion and upper projection compose to zero. -/
-@[stacks 0192 "single-two-term-single composition"]
-theorem ι_comp_π (k : ℕ) :
-    ι C k ≫ π C k = 0 := sorry
 
 /-- The canonical lower-single--two-term--upper-single short complex, functorial in the
 underlying arrow. -/
@@ -222,26 +170,11 @@ noncomputable abbrev degreewiseSplitting (f : Arrow C) (k : ℕ) :
   HomologicalComplex.double.degreewiseSplitting
     f (rel k) (Nat.succ_ne_self k)
 
-/-- The single--two-term--single row associated to an arrow is degreewise split. -/
-@[stacks 0192 "degreewise-split two-term chain complex row"]
-theorem isDegreewiseSplit (f : Arrow C) (k : ℕ) :
-    (shortComplex.app f k).IsDegreewiseSplit := sorry
-
-/-- A two-term chain complex whose differential is an isomorphism is acyclic. -/
-@[stacks 0192 "acyclic two-term chain complex with invertible differential"]
-theorem acyclic_of_isIso {X Y : C} (f : X ⟶ Y) [IsIso f] (k : ℕ) :
-    (twoTerm f k).Acyclic := sorry
-
 end Splitting
 
 section Abelian
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
-
-/-- The canonical single--two-term--single row is short exact in an abelian category. -/
-@[stacks 0192 "short exact single-two-term-single row"]
-theorem shortComplex.app.shortExact (f : Arrow C) (k : ℕ) :
-    (shortComplex.app f k).ShortExact := sorry
 
 end Abelian
 

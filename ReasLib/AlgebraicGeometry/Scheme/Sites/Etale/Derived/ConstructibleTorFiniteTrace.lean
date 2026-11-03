@@ -101,54 +101,5 @@ variable [∀ {Y : Scheme.{u}}
     HomologicalComplex.HasMapBifunctor K L
       (curriedTensor (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))
       (ComplexShape.up ℤ)]
-variable [∀ {Y : Scheme.{u}},
-    DerivedTensor.Right.Has
-      (C := Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
-
-/-- Over a finite field, compactly supported geometric derived sections of a
-constructible Tor-finite complex over a finite ring whose cardinality is coprime
-to the characteristic are perfect. -/
-theorem isPerfect_geometricRGammaCompactSupport_of_constructibleTorFinite
-    (X : SchemeOverField k) [Scheme.Hom.FiniteType X.hom]
-    (P : Compactification.Of (Spec (CommRingCat.of k)) X)
-    [Etale (Compactification.Of.ι P)]
-    [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-    [(etaleExtensionByZero (Compactification.Of.ι P)
-        (ModuleCat.{u} Λ)).Additive]
-    [PreservesFiniteLimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    [PreservesFiniteColimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    (hΛ : Nat.Coprime (Nat.card Λ) p)
-    (K : AlgebraicGeometry.Scheme.Etale.Derived.FiniteRing.ConstructibleTorFinite
-      (X := X.left) (Λ := Λ)) :
-    DerivedCategory.IsPerfect (geometricRGammaCompactSupport X P K.obj) :=
-  sorry
-
-/-- For constructible Tor-finite coefficients over a finite ring whose
-cardinality is coprime to the characteristic of the finite base field, the
-geometric Frobenius trace on compactly supported derived sections equals the
-sum of geometric Frobenius traces on rational geometric stalks. -/
-theorem lefschetzTraceFormula_of_constructibleTorFinite
-    (X : SchemeOverField k) [Scheme.Hom.FiniteType X.hom]
-    (P : Compactification.Of (Spec (CommRingCat.of k)) X)
-    [Etale (Compactification.Of.ι P)]
-    [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-    [(etaleExtensionByZero (Compactification.Of.ι P)
-        (ModuleCat.{u} Λ)).Additive]
-    [PreservesFiniteLimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    [PreservesFiniteColimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    (hΛ : Nat.Coprime (Nat.card Λ) p)
-    (K : AlgebraicGeometry.Scheme.Etale.Derived.FiniteRing.ConstructibleTorFinite
-      (X := X.left) (Λ := Λ)) :
-    traceGeometricFrobeniusCompactSupport X P K.obj
-        (isPerfect_geometricRGammaCompactSupport_of_constructibleTorFinite X P hΛ K) =
-      traceGeometricFrobeniusStalks K.obj
-        (fun x ↦ isPerfect_geometricDerivedStalk_of_finiteRing K x) :=
-  sorry
 
 end AlgebraicGeometry.SchemeOverField

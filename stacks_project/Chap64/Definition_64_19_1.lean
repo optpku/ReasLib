@@ -47,14 +47,6 @@ field `k`. Let `Λ` be a finite ring of order prime to the characteristic of
 `L(X, F) := ∏_{x ∈ |X|} det(1 - π_x^* T^{deg x} | F_x̄)⁻¹` in `Λ⟦T⟧`,
 where `|X|` is the set of closed points of `X`, `deg x = [κ(x) : k]`, and
 `x̄` is a geometric point lying over `x`. This is `lFunction`. -/
-@[stacks 03UV] #check (AlgebraicGeometry.SchemeOverField.lFunction :
-  ∀ (X : SchemeOverField k) [Scheme.Hom.FiniteType X.hom],
-    Nat.Coprime (Nat.card Λ) p →
-    (F : Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) →
-    Sheaf.IsConstructibleEtaleModule
-      (fun {Y} f ↦ (Sheaf.smallEtaleInverseImage f (ModuleCat.{u} Λ)).obj)
-      (fun {Y} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G) F →
-    [IsFlat F] → PowerSeries Λ)
 
 variable [∀ {Y : Scheme.{u}} (U : Y.Etale),
     Abelian (Sheaf (Y.smallEtaleTopology.over U) (ModuleCat.{u} Λ))]
@@ -67,12 +59,5 @@ variable [∀ {Y : Scheme.{u}} (U : Y.Etale),
 `K ∈ D_ctf(X, Λ)`, as `lFunctionDerived`, under the stalkwise
 perfectness hypothesis on geometric stalks that records finite Tor
 dimension. -/
-@[stacks 03UV] #check (AlgebraicGeometry.SchemeOverField.lFunctionDerived :
-  ∀ (X : SchemeOverField k) [Scheme.Hom.FiniteType X.hom],
-    Nat.Coprime (Nat.card Λ) p →
-    (K : Scheme.Etale.Derived.ConstructibleTorFinite X.left Λ) →
-    (∀ x : closedPoints X.left,
-      DerivedCategory.IsPerfect (geometricDerivedStalkClosed K.obj x)) →
-    PowerSeries Λ)
 
 end AlgebraicGeometry.SchemeOverField

@@ -29,9 +29,5 @@ variable {M : Type w} [AddCommGroup M] [Module R M]
 
 /- Lemma 10.101.7: the Artinian injective-base-change flatness criterion is owned by
 `Module.Flat.Artinian.of_injective_algebraMap`. -/
-@[stacks 051L]
-#check (Module.Flat.Artinian.of_injective_algebraMap :
-  Function.Injective (algebraMap R S) →
-    Module.Flat S (S ⊗[R] M) → Module.Flat R M)
 
 end

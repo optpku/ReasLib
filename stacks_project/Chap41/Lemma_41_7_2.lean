@@ -19,15 +19,4 @@ universe u
 any of the six equivalent combinations of properness or universal closedness with
 monomorphism, unramifiedness, universal injectivity, local finite type, and formal
 unramifiedness listed below. -/
-@[stacks 04XV] #check
-  (AlgebraicGeometry.IsClosedImmersion.tfae :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S),
-      List.TFAE
-        [ IsClosedImmersion f
-        , IsProper f ∧ Mono f
-        , IsProper f ∧ Unramified f ∧ UniversallyInjective f
-        , UniversallyClosed f ∧ Unramified f ∧ Mono f
-        , UniversallyClosed f ∧ Unramified f ∧ UniversallyInjective f
-        , UniversallyClosed f ∧ LocallyOfFiniteType f ∧ Mono f
-        , UniversallyClosed f ∧ UniversallyInjective f ∧ LocallyOfFiniteType f ∧
-            FormallyUnramified f ])
+

@@ -31,7 +31,5 @@ variable {C : Type u} [Category.{v} C] (𝒪 : Cᵒᵖ ⥤ RingCat.{max u v})
 
 /- Proposition 19.8.5: presheaves of modules over a ring-valued presheaf admit functorial
 injective embeddings. -/
-@[stacks 01DV] #check
-  (inferInstance : HasFunctorialInjectives (PMod(𝒪)))
 
 end CategoryTheory

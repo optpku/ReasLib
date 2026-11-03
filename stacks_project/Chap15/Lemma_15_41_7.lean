@@ -19,8 +19,7 @@ import StacksCheckRecall
 
 /- Lemma 15.41.7: if `g.comp f` is regular and `g` is faithfully flat, then
 `f` is regular. -/
-@[stacks 07NT] #check @RingHom.Regular.of_comp_of_faithfullyFlat
 
 #check @RingHom.Regular.fiberBaseChange
 #check @RingHom.Regular.fiber_baseChange_algEquiv
-#check @RingHom.Regular.fiber_baseChange_faithfullyFlat
+

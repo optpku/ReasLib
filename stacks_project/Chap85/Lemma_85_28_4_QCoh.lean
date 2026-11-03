@@ -17,7 +17,3 @@ open AlgebraicGeometry CategoryTheory
 
 universe u
 
-#check (AlgebraicGeometry.SimplicialObject.QCoh.inclusion :
-  ∀ (U : SimplicialObject Scheme.{u}),
-    AlgebraicGeometry.SimplicialObject.QCoh U ⥤
-      SheafOfModules.{u} (AlgebraicGeometry.SimplicialObject.structureSheaf U))

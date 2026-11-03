@@ -21,5 +21,3 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.HasPropertyAlpha :
-  {S : Scheme.{u}} → AlgebraicSpace S → Prop)

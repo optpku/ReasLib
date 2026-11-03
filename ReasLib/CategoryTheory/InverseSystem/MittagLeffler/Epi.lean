@@ -28,17 +28,4 @@ namespace CategoryTheory.SequentialInverseSystem.IsMittagLeffler
 
 variable {C : Type u} [Category.{v} C] [HasImages C]
 
-/-- A sequential inverse system whose long transition maps are all epimorphisms is
-Mittag-Leffler. -/
-theorem of_epi_transitionMap
-    (F : SequentialInverseSystem C)
-    (hF : ∀ {i j : ℕ} (hij : i ≤ j), Epi (F.transitionMap hij)) :
-    F.IsMittagLeffler := sorry
-
-/-- Epimorphic successor transitions suffice for the Mittag-Leffler condition. -/
-theorem of_epi_stepMap
-    (F : SequentialInverseSystem C)
-    (hF : ∀ n : ℕ, Epi (F.stepMap n)) :
-    F.IsMittagLeffler := sorry
-
 end CategoryTheory.SequentialInverseSystem.IsMittagLeffler

@@ -86,46 +86,10 @@ attribute [instance] Presentation.denseSubsite
 
 namespace Presentation
 
-/-- The special-cocontinuity comparison supplied by a dense-subsite
-presentation. -/
-theorem specialCocontinuous (P : Presentation J ℱ) :
-    P.comparison.IsSpecialCocontinuous J P.topology := sorry
-
 /-- The canonical transport of set-valued sheaves to the replacement site. -/
 noncomputable abbrev transport (P : Presentation J ℱ) :
     Sheaf J (Type (max u v)) ⥤ Sheaf P.topology (Type (max u v)) :=
   (sheafEquiv J P.topology P.comparison (Type (max u v))).functor
-
-/-- A prescribed family member is representable after transport to the
-replacement site. -/
-theorem familyIsRepresentable (P : Presentation J ℱ) (i : I) :
-    ((P.transport).obj (ℱ i)).obj.IsRepresentable := sorry
-
-/-- The source-facing package of subcanonicality, finite limits, comparison,
-covering, subobject, family, and full-faithfulness properties of a
-presentation. -/
-theorem spec (P : Presentation J ℱ) :
-    P.topology.Subcanonical ∧
-      HasFiniteLimits P.target ∧
-      P.comparison.IsSpecialCocontinuous J P.topology ∧
-      P.comparison.IsDenseSubsite J P.topology ∧
-      (∀ ⦃X : P.target⦄ (R : Presieve X),
-        R ∈ P.topology.toPrecoverage X ↔
-          ∃ (ι : Type (max u v)) (Y : ι → P.target) (π : ∀ i, Y i ⟶ X),
-            R = Presieve.ofArrows Y π ∧
-              Presheaf.IsLocallySurjective P.topology
-                (Limits.Sigma.desc (fun i ↦ (P.topology.yoneda.map (π i)).hom))) ∧
-      (∀ X : P.target, ∀ G : Subobject (P.topology.yoneda.obj X),
-        ((G : Sheaf P.topology (Type (max u v))).obj).IsRepresentable) ∧
-      (∀ i : I, ((P.transport).obj (ℱ i)).obj.IsRepresentable) ∧
-      (∀ h : J.Subcanonical, Nonempty P.comparison.FullyFaithful) := sorry
-
-/-- Lemma 7.29.5 (03CI): every small family of set-valued sheaves admits a
-finite-limit, subcanonical dense-subsite presentation with the stated
-representability properties. -/
-@[stacks 03CI]
-theorem nonempty [HasWeakSheafify J (Type (max u v))] [Small.{max u v} I] :
-    Nonempty (Presentation J ℱ) := sorry
 
 end Presentation
 

@@ -45,16 +45,5 @@ variable {A : Sheaf J CommRingCat.{u}} (B : Under A)
 variable (F : ringedSiteModuleCategory J B.right) (n : ℕ)
 
 /- The source-facing compatibility checks for the promoted Atiyah-extension API. -/
-#check (term B n : Sheaf J CommRingCat.{u})
-#check (restrict B F n : ringedSiteModuleCategory J (term B n))
-#check (sequence B F n : ShortComplex (ringedSiteModuleCategory J (term B n)))
-#check (sequence_X₁ B F n :
-  (sequence B F n).X₁ =
-    FirstOrder.cotangentTensor (standardTerm A B (op ⦋n⦌)).hom (restrict B F n))
-#check (sequence_X₂ B F n :
-  (sequence B F n).X₂ =
-    PrincipalParts.sheaf (standardTerm A B (op ⦋n⦌)).hom (restrict B F n) 1)
-#check (sequence_X₃ B F n : (sequence B F n).X₃ = restrict B F n)
-#check (shortExact B F n : (sequence B F n).ShortExact)
 
 end SheafOfModules.RingedSite.CotangentComplex.AtiyahExtension

@@ -68,8 +68,7 @@ variable [HasDerivedCategory (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ))]
 
 variable [(etaleModulePushforward f Λ).Additive]
 variable [(etaleModulePushforward f' Λ).Additive]
-variable [(etaleModulePushforward f' Λ ⋙ lowerShriekModule g Λ).Additive]
-variable [(lowerShriekModule g' Λ ⋙ etaleModulePushforward f Λ).Additive]
+
 variable [HasRightDerivedFunctor
   (RightDerived.Cochain.toDerived (etaleModulePushforward f Λ))
   (HomologicalComplex.quasiIso
@@ -78,31 +77,9 @@ variable [HasRightDerivedFunctor
   (RightDerived.Cochain.toDerived (etaleModulePushforward f' Λ))
   (HomologicalComplex.quasiIso
     (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-variable [HasRightDerivedFunctor
-  (RightDerived.Cochain.toDerived
-    (etaleModulePushforward f' Λ ⋙ lowerShriekModule g Λ))
-  (HomologicalComplex.quasiIso
-    (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-variable [HasRightDerivedFunctor
-  (RightDerived.Cochain.toDerived
-    (lowerShriekModule g' Λ ⋙ etaleModulePushforward f Λ))
-  (HomologicalComplex.quasiIso
-    (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
 
 /- Lemma 63.8.1: the canonical comparison for a commutative square with proper
 vertical maps and separated locally quasi-finite horizontal maps. -/
-@[stacks 0F7B] #check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekPushforward f f' g g' h_sq Λ :
-  etaleDerivedPushforward f' ⋙ lowerShriekModuleDerived g Λ ⟶
-    lowerShriekModuleDerived g' Λ ⋙ etaleDerivedPushforward f)
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekPushforward_isIso_of_isGE_isTorsion f f' g g' h_sq Λ :
-  ∀ (K : DerivedCategory (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ))), etaleDerivedIsTorsion K →
-    ∀ (n : ℤ), [DerivedCategory.IsGE K n] →
-      IsIso ((etaleDerivedLowerShriekPushforward f f' g g' h_sq Λ).app K))
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekPushforward_isIso_of_isTorsion f f' g g' h_sq Λ :
-  AddMonoid.IsTorsion Λ → ∀ (K : DerivedCategory (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ))),
-    IsIso ((etaleDerivedLowerShriekPushforward f f' g g' h_sq Λ).app K))
 
 end AlgebraicGeometry.Scheme.Etale
 

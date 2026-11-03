@@ -26,15 +26,4 @@ universe v u
 
 namespace AlgebraicGeometry.Scheme.FpqcCovering
 
-/-- A cofork of schemes is colimiting if its base changes to every member and every pairwise
-overlap of an fpqc covering family are colimiting. -/
-theorem isColimit_of_baseChange {X Y Z : Scheme.{u}} (a b : X ⟶ Y) (c : Y ⟶ Z)
-    (h : a ≫ c = b ≫ c) (𝒰 : SemiRepresentableFamily.Over.{v} Z)
-    (h𝒰 : Scheme.FpqcCovering 𝒰.obj)
-    (h_member : ∀ i : 𝒰.index,
-      Nonempty (IsColimit ((Cofork.ofπ c h).baseChange (𝒰.obj i).hom)))
-    (h_overlap : ∀ i j : 𝒰.index,
-      Nonempty (IsColimit ((Cofork.ofπ c h).baseChange (𝒰.overlapMap i j)))) :
-    Nonempty (IsColimit (Cofork.ofπ c h)) := sorry
-
 end AlgebraicGeometry.Scheme.FpqcCovering

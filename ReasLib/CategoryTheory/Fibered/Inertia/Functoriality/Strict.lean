@@ -38,63 +38,6 @@ namespace Inertia
 
 namespace strictPseudofunctor
 
-/-- The pseudofunctor underlying the strict based-inertia pseudofunctor is `pseudofunctor`. -/
-@[simp, stacks 04Z4 "strict based inertia ordinary-pseudofunctor view"]
-theorem toPseudofunctor :
-    (strictPseudofunctor C).toPseudofunctor =
-      pseudofunctor C := rfl
-
-/-- The strict based-inertia pseudofunctor sends an object to its inertia category. -/
-@[simp, stacks 04Z4 "strict based inertia object computation"]
-theorem obj (X : BasedCategory.{v₁, u₁} C) :
-    (strictPseudofunctor C).obj X = inertia X := rfl
-
-/-- The strict local action is the public inertia hom functor. -/
-@[simp, stacks 04Z4 "strict based inertia hom-functor computation"]
-theorem mapFunctor
-    (X Y : BasedCategory.{v₁, u₁} C) :
-    (strictPseudofunctor C).mapFunctor X Y = Inertia.mapFunctor X Y := rfl
-
-/-- The strict `1`-cell action is the canonical inertia map. -/
-@[simp, stacks 04Z4 "strict based inertia map computation"]
-theorem map
-    {X Y : BasedCategory.{v₁, u₁} C} (F : X ⥤ᵇ Y) :
-    (strictPseudofunctor C).map F = Inertia.map F := rfl
-
-/-- Strict based inertia preserves identity `1`-morphisms on the nose. -/
-@[simp, stacks 04Z4 "strict based inertia identity law"]
-theorem map_id (X : BasedCategory.{v₁, u₁} C) :
-    (strictPseudofunctor C).map (𝟭 X) =
-      𝟭 ((strictPseudofunctor C).obj X) := rfl
-
-/-- Strict based inertia preserves composition of `1`-morphisms on the nose. -/
-@[simp, stacks 04Z4 "strict based inertia composition law"]
-theorem map_comp
-    {X Y Z : BasedCategory.{v₁, u₁} C}
-    (F : X ⥤ᵇ Y) (G : Y ⥤ᵇ Z) :
-    (strictPseudofunctor C).map (F ⋙ G) =
-      (strictPseudofunctor C).map F ⋙
-        (strictPseudofunctor C).map G := rfl
-
-/-- The strict `2`-cell action is the canonical inertia `2`-cell. -/
-@[simp, stacks 04Z4 "strict based inertia two-cell computation"]
-theorem map₂
-    {X Y : BasedCategory.{v₁, u₁} C} {F G : X ⥤ᵇ Y} (η : F ⟶ G) :
-    (strictPseudofunctor C).map₂ η = Inertia.map₂ η := rfl
-
-/-- The strict identity comparison is the explicit componentwise inertia comparison. -/
-@[simp, stacks 04Z4 "strict based inertia identity comparison"]
-theorem mapId (X : BasedCategory.{v₁, u₁} C) :
-    (strictPseudofunctor C).mapId X = Inertia.mapIdIso X := rfl
-
-/-- The strict composition comparison is the explicit componentwise inertia comparison. -/
-@[simp, stacks 04Z4 "strict based inertia composition comparison"]
-theorem mapComp
-    {X Y Z : BasedCategory.{v₁, u₁} C}
-    (F : X ⥤ᵇ Y) (G : Y ⥤ᵇ Z) :
-    (strictPseudofunctor C).mapComp F G =
-      Inertia.mapCompIso F G := rfl
-
 end strictPseudofunctor
 
 end Inertia

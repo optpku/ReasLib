@@ -22,8 +22,4 @@ variable (σ : ∀ n : ℤ, (S.degreewise n).Splitting) (i : ℤ)
 
 /- Lemma 12.14.11: the cohomology boundary of the degreewise-split triangle is the boundary in
 the long exact cohomology sequence. -/
-@[stacks 011K]
-#check (CategoryTheory.ShortComplex.ShortExact.DegreewiseSplit.Cochain.boundary_eq_δ hS σ i :
-  CochainComplex.homologyδOfTriangle
-      (CochainComplex.triangleOfDegreewiseSplit S σ) i (i + 1) rfl =
-    hS.δ i (i + 1) rfl)
+

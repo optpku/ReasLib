@@ -66,48 +66,4 @@ theorem IsCoherentNowhereDenseSubobject.isNowhereDense {K : Subobject F}
 
 variable [IsLocallyNoetherian X] [F.IsCoherent]
 
-/-- A coherent module on a locally Noetherian scheme has a maximal coherent
-subobject whose support is nowhere dense in the support of the module. -/
-theorem exists_maximal_isCoherentNowhereDenseSubobject :
-    ∃ K : Subobject F, Maximal (F.IsCoherentNowhereDenseSubobject) K := sorry
-
-/-- The cokernel of a maximal coherent nowhere-dense subobject has the same
-support as the ambient module. -/
-theorem IsCoherentNowhereDenseSubobject.support_cokernel_eq_of_maximal
-    (K : Subobject F)
-    (hK : Maximal (F.IsCoherentNowhereDenseSubobject) K) :
-    moduleSupport (cokernel K.arrow) = moduleSupport F := sorry
-
-/-- The cokernel of a maximal coherent nowhere-dense subobject has no embedded
-associated points. -/
-theorem IsCoherentNowhereDenseSubobject.embeddedAssociatedPoints_cokernel_eq_empty_of_maximal
-    (K : Subobject F)
-    (hK : Maximal (F.IsCoherentNowhereDenseSubobject) K) :
-    embeddedAssociatedPoints (cokernel K.arrow) = (∅ : Set X) := sorry
-
-/-- The cokernel of a maximal coherent nowhere-dense subobject agrees with the
-ambient module on an open set dense both in the scheme and in the module's
-support. -/
-theorem IsCoherentNowhereDenseSubobject.exists_denseOpen_restrictIso_cokernel_of_maximal
-    (K : Subobject F)
-    (hK : Maximal (F.IsCoherentNowhereDenseSubobject) K) :
-    ∃ U : X.Opens,
-      Dense (U : Set X) ∧
-        Dense (Subtype.val ⁻¹' (U : Set X) : Set (moduleSupport F)) ∧
-          Nonempty ((cokernel K.arrow).restrict U.ι ≅ F.restrict U.ι) := sorry
-
-/-- A coherent module on a locally Noetherian scheme admits a maximal coherent
-nowhere-dense subobject whose cokernel has the same support, has no embedded
-associated points, and agrees with the module on an open set dense both in the
-scheme and in the module's support. -/
-theorem exists_maximal_isCoherentNowhereDenseSubobject_with_cokernel_properties :
-    ∃ K : Subobject F,
-      Maximal (F.IsCoherentNowhereDenseSubobject) K ∧
-        moduleSupport (cokernel K.arrow) = moduleSupport F ∧
-          embeddedAssociatedPoints (cokernel K.arrow) = (∅ : Set X) ∧
-            ∃ U : X.Opens,
-              Dense (U : Set X) ∧
-                Dense (Subtype.val ⁻¹' (U : Set X) : Set (moduleSupport F)) ∧
-                  Nonempty ((cokernel K.arrow).restrict U.ι ≅ F.restrict U.ι) := sorry
-
 end AlgebraicGeometry.Scheme.Modules

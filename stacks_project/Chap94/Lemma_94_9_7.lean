@@ -32,11 +32,5 @@ categories fibred in groupoids over `(Sch/S)_fppf`. If `f : X ⟶ Y` is a
 1-morphism representable by algebraic spaces and `g : Z ⟶ Y` is any
 1-morphism, then the base change `TwoFibreProduct.fst g f` is representable
 by algebraic spaces. -/
-@[stacks 0302] #check
-  (AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces.pullback_fst :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S} (f : X ⟶ Y) (g : Z ⟶ Y),
-      relativelyRepresentableByAlgebraicSpaces f →
-        relativelyRepresentableByAlgebraicSpaces
-          (TwoFibreProduct.fst.{u + 1, u, u + 1, u} g f))
 
 end AlgebraicGeometry

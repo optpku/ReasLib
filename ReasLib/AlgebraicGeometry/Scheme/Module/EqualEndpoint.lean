@@ -67,50 +67,8 @@ def milnorLine (k : Type u) [Field k] (u : kˣ) :
     rw [← ha]
     ring
 
-/-- Membership in a Milnor line is characterized by the endpoint-ratio equation. -/
-theorem mem_milnorLine {k : Type u} [Field k] {u : kˣ} {f : Polynomial k} :
-    f ∈ milnorLine k u ↔ f.eval 1 = (u : k) * f.eval 0 := sorry
-
-/-- The conductor polynomial belongs to every Milnor line. -/
-theorem conductor_mem_milnorLine (k : Type u) [Field k] (u : kˣ) :
-    (X ^ 2 - X : Polynomial k) ∈ milnorLine k u := sorry
-
-/-- Every Milnor line is a nontrivial module. -/
-theorem milnorLine_nontrivial (k : Type u) [Field k] (u : kˣ) :
-    Nontrivial (milnorLine k u) := sorry
-
-/-- Every Milnor line is invertible over the equal-endpoint polynomial algebra. -/
-theorem milnorLine_invertible (k : Type u) [Field k] (u : kˣ) :
-    Module.Invertible (equalEndpoint k) (milnorLine k u) := sorry
-
 /-- The associated sheaf of a Milnor line on its equal-endpoint scheme. -/
 def lineBundle (k : Type u) [Field k] (u : kˣ) : (scheme k).Modules :=
   tilde (ModuleCat.of (CommRingCat.of (equalEndpoint k)) (milnorLine k u))
-
-/-- The associated Milnor line sheaf is invertible. -/
-instance instLineBundleInvertible (k : Type u) [Field k] (u : kˣ) :
-    Invertible (lineBundle k u) := sorry
-
-/-- A nontrivial clutching ratio gives a line bundle not isomorphic to the unit module. -/
-theorem lineBundle_not_isomorphic_unit (k : Type u) [Field k] (u : kˣ) (h_ne_one : u ≠ 1) :
-    ¬ Nonempty (lineBundle k u ≅ 𝟙_ (scheme k).Modules) := sorry
-
-/-- The global sections of every Milnor line sheaf are nontrivial. -/
-theorem globalSections_nontrivial (k : Type u) [Field k] (u : kˣ) :
-    Nontrivial Γ(lineBundle k u, ⊤) := sorry
-
-/-- The global sections of the inverse tensor power of every Milnor line sheaf
-are nontrivial. -/
-theorem inverseGlobalSections_nontrivial (k : Type u) [Field k] (u : kˣ) :
-    Nontrivial Γ(tensorPowerInt (lineBundle k u) (-1), ⊤) := sorry
-
-/-- The Milnor line sheaf of ratio `-1` on the rational equal-endpoint scheme is
-nontrivial and invertible, with nontrivial global sections for itself and its
-inverse tensor power. -/
-theorem rationalMilnorLineExample :
-    Invertible (lineBundle ℚ (-1 : ℚˣ)) ∧
-      ¬ Nonempty (lineBundle ℚ (-1 : ℚˣ) ≅ 𝟙_ (scheme ℚ).Modules) ∧
-      Nontrivial Γ(lineBundle ℚ (-1 : ℚˣ), ⊤) ∧
-      Nontrivial Γ(tensorPowerInt (lineBundle ℚ (-1 : ℚˣ)) (-1), ⊤) := sorry
 
 end AlgebraicGeometry.EqualEndpoint

@@ -14,11 +14,4 @@ open CategoryTheory CategoryTheory.Limits
 universe u v r w
 namespace CategoryTheory.ModuleSheaf
 
-/-- Module-valued sheaves on a universe-bounded site form a Grothendieck abelian category
-when the ring is small in the module universe. -/
-instance isGrothendieckAbelian {C : Type u} [Category.{v} C]
-    (J : GrothendieckTopology C) (R : Type r) [Ring R]
-    [UnivLE.{max u v, w}] [Small.{w} R] :
-    IsGrothendieckAbelian.{w} (Sheaf J (ModuleCat.{w} R)) := sorry
-
 end CategoryTheory.ModuleSheaf

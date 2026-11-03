@@ -30,8 +30,6 @@ of the source maximal ideal. -/
 @[stacks 09E4 "(2), ramification index"]
 #check @IsExtensionOfDiscreteValuationRings.ramificationIndex
 
-#check @IsExtensionOfDiscreteValuationRings.ramificationIndex_eq_iff
-
 /- Definition 15.112.1 (3): a DVR extension is weakly unramified exactly when its ramification
 index is one. -/
 @[stacks 09E4 "(3), weakly unramified extension"]
@@ -42,4 +40,3 @@ extension. -/
 @[stacks 09E4 "(4), residue degree"]
 #check @IsExtensionOfDiscreteValuationRings.residueDegree
 
-#check @IsExtensionOfDiscreteValuationRings.residueDegree_eq_finrank

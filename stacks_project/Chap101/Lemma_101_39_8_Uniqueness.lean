@@ -24,7 +24,3 @@ open scoped Bicategory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicStack.ValuativeCriterion.Uniqueness :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y], (X ⟶ Y) → Prop)
-

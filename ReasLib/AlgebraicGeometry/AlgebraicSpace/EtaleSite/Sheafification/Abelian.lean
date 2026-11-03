@@ -29,17 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Sheafification of abelian presheaves uses the actual small affine atlas. -/
-theorem smallEtaleAbelianSheafification {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    HasWeakSheafify (smallEtaleTopology X) AddCommGrpCat.{u} := by
-  let U := AtlasInput.scheme X
-  let a := AtlasInput.map X
-  letI : AlgebraicSpace.Etale a := AtlasInput.etale X
-  letI : (PullbackFactory.SmallAtlas.inclusion U a).IsDenseSubsite
-      (PullbackFactory.SmallAtlas.topology U a) (smallEtaleTopology X) :=
-    PullbackFactory.SmallAtlas.denseSubsite U a (AtlasInput.locallySurjective X)
-  exact Functor.IsDenseSubsite.hasWeakSheafify_of_isEquivalence
-    (PullbackFactory.SmallAtlas.topology U a) (smallEtaleTopology X)
-    (PullbackFactory.SmallAtlas.inclusion U a) AddCommGrpCat.{u}
-
 end AlgebraicGeometry.AlgebraicSpace

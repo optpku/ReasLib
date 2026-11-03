@@ -60,35 +60,4 @@ def map (φ : O₁ ⟶ O₂)
     (f : F ⟶ G) : Der[φ ; F] ⟶ Der[φ ; G] :=
   PresheafOfModules.Derivation'.map φ.hom f.val
 
-/-- Postcomposition by an identity is the identity on relative derivations. -/
-@[simp]
-theorem map_id (φ : O₁ ⟶ O₂)
-    (F : SheafOfModules (RingedSite.ringSheaf J O₂)) :
-    map φ (𝟙 F) = 𝟙 (Der[φ ; F]) := sorry
-
-/-- Successive postcomposition of relative derivations agrees with composition of module-sheaf
-morphisms. -/
-@[simp]
-theorem map_comp (φ : O₁ ⟶ O₂)
-    {F G H : SheafOfModules (RingedSite.ringSheaf J O₂)}
-    (f : F ⟶ G) (g : G ⟶ H) :
-    map φ (f ≫ g) = map φ f ≫ map φ g := sorry
-
-/-- Relative derivations as a Type-valued functor of the target module sheaf. -/
-@[stacks 04BK "relative derivations as a functor",
-  stacks 01UN "topological-space specialization"]
-noncomputable def functor (φ : O₁ ⟶ O₂) :
-    SheafOfModules (RingedSite.ringSheaf J O₂) ⥤ Type _ where
-  obj F := Der[φ ; F]
-  map f := map φ f
-  map_id F := map_id φ F
-  map_comp f g := map_comp φ f g
-
-/-- The functorial action on a relative derivation is postcomposition. -/
-@[simp]
-theorem functor_map_apply (φ : O₁ ⟶ O₂)
-    {F G : SheafOfModules (RingedSite.ringSheaf J O₂)}
-    (f : F ⟶ G) (D : Der[φ ; F]) :
-    (functor φ).map f D = D.postcomp f.val := sorry
-
 end SheafOfModules.RelativeDerivation

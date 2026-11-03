@@ -83,19 +83,6 @@ noncomputable def rightAdjointTensorMapOf
   adj.homEquiv _ _
     (rightAdjointTensorMapAdjointOf adj tensorC tensorD comparison X Y)
 
-/-- Transposing `rightAdjointTensorMapOf` back across the adjunction recovers its defining
-adjoint-side composite. -/
-@[stacks 0B68 "right-adjoint tensor map specification"]
-theorem rightAdjointTensorMapOf_spec
-    (adj : L ⊣ R) (tensorC : C ⥤ C ⥤ C) (tensorD : D ⥤ D ⥤ D)
-    (comparison : ∀ X Y,
-      L.obj ((tensorC.obj X).obj Y) ⟶ (tensorD.obj (L.obj X)).obj (L.obj Y))
-    (X Y : D) :
-    (adj.homEquiv ((tensorC.obj (R.obj X)).obj (R.obj Y))
-        ((tensorD.obj X).obj Y)).symm
-      (rightAdjointTensorMapOf adj tensorC tensorD comparison X Y) =
-    rightAdjointTensorMapAdjointOf adj tensorC tensorD comparison X Y := sorry
-
 /-! The names below are compatibility aliases for the raw right-adjoint tensor map.
 They do not assert naturality or monoidal coherence of the input comparison.  `TensorModel`
 provides the bifunctorial layer, and `TensorModel.ofMonoidal` provides its monoidal specialization.
@@ -122,17 +109,6 @@ noncomputable abbrev relativeDerivedCupProduct
     (X Y : D) :
     (tensorC.obj (R.obj X)).obj (R.obj Y) ⟶ R.obj ((tensorD.obj X).obj Y) :=
   rightAdjointTensorMapOf adj tensorC tensorD comparison X Y
-
-/-- Transposing the relative derived cup product recovers its pullback-side composite. -/
-@[stacks 0B68 "relative derived cup-product specification"]
-theorem relativeDerivedCupProduct_spec
-    (adj : L ⊣ R) (tensorC : C ⥤ C ⥤ C) (tensorD : D ⥤ D ⥤ D)
-    (comparison : ∀ X Y,
-      L.obj ((tensorC.obj X).obj Y) ⟶ (tensorD.obj (L.obj X)).obj (L.obj Y))
-    (X Y : D) :
-    (adj.homEquiv ((tensorC.obj (R.obj X)).obj (R.obj Y)) ((tensorD.obj X).obj Y)).symm
-        (adj.relativeDerivedCupProduct tensorC tensorD comparison X Y) =
-      adj.relativeDerivedCupProductAdjointMap tensorC tensorD comparison X Y := sorry
 
 namespace TensorModel
 

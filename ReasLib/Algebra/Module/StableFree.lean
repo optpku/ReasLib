@@ -44,23 +44,7 @@ class StablyFree : Prop where
     ∃ (F : Type (max u v)) (_ : AddCommGroup F) (_ : Module R F) (_ : Module.Free R F),
       StablyIsomorphic R M F
 
-/-- Stable isomorphism is reflexive. -/
-theorem stablyIsomorphic_refl : StablyIsomorphic R M M := sorry
-
-/-- Every free module is stably free. -/
-@[stacks 0BC3 "free modules are stably free"]
-instance stablyFree_of_free [Module.Free R M] : StablyFree R M := sorry
-
 namespace StablyFree
-
-/-- An explicit freeness proof gives stable freeness without installing a local instance. -/
-theorem of_free {R' : Type u} [Ring R'] {M' : Type v} [AddCommGroup M'] [Module R' M']
-    (h : Module.Free R' M') : StablyFree R' M' := sorry
-
-/-- Stable freeness transports across an `R`-linear equivalence. -/
-theorem of_linearEquiv {M N : Type v} [AddCommGroup M] [Module R M]
-    [AddCommGroup N] [Module R N] (e : M ≃ₗ[R] N) [StablyFree R N] :
-    StablyFree R M := sorry
 
 end StablyFree
 

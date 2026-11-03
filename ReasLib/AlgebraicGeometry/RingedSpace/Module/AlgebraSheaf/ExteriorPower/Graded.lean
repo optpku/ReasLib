@@ -28,12 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace.ExteriorPower
 
-/-- The naturally graded exterior algebra of a module sheaf on a ringed space. -/
-@[stacks 01CF "graded exterior algebra on a ringed space"]
-noncomputable abbrev graded {X : RingedSpace.{u}} (F : X.Modules) :
-    SheafOfModules.RingedSite.GradedAlgebraSheaf
-      (J := Opens.grothendieckTopology X) X.sheaf ℕ :=
-  SheafOfModules.RingedSite.ExteriorPower.graded
-    (J := Opens.grothendieckTopology X) X.sheaf F
-
 end AlgebraicGeometry.RingedSpace.ExteriorPower

@@ -30,20 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Hom
 
-/-- For a finite locally free morphism of rank `d`, the composite of flat
-pullback of relative dimension `0` with proper pushforward multiplies every
-`k`-cycle by `d`. -/
-theorem properPushforward_flatPullback_nsmul {S : Scheme.{u}}
-    {B X Y : AlgebraicSpace S} [UniversallyCatenary B] [IsQuasiSeparated B]
-    (pX : X ⟶ B) [QuasiSeparated pX] [LocallyOfFiniteType pX]
-    (pY : Y ⟶ B) [QuasiSeparated pY] [LocallyOfFiniteType pY]
-    (δ : Points B → ℤ) [IsDimensionFunction δ]
-    (f : X ⟶ Y) (d : ℕ) [FiniteLocallyFreeOfRank f d]
-    (hf : f ≫ pY = pX) (k : ℤ) {α : Function.locallyFinsupp (Points Y) ℤ}
-    (hα : α ∈ cycleGroup pY δ k) :
-    properPushforwardCycle pX pY δ f hf
-        (flatPullback pY pX δ f 0 hf k α) =
-      d • α :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Hom

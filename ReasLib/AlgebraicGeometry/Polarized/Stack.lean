@@ -32,21 +32,4 @@ universe u
 
 namespace AlgebraicGeometry.Polarized
 
-/-- The forgetful functor from polarized proper schemes to proper flat finitely
-presented algebraic-space families is a stack in groupoids for the inherited
-fppf topology. -/
-@[stacks 0D40]
-instance instIsStackInGroupoids_toFpFlatProper :
-    IsStack.InGroupoids
-      ((pFpFlatProperGroupoids (⊤_ Scheme.{u})).inheritedTopology
-        (Scheme.fppfTopology.over (⊤_ Scheme.{u})))
-      toFpFlatProper :=
-  sorry
-
-/-- The base-scheme functor of polarized proper schemes is a stack in groupoids
-for the fppf topology. -/
-@[stacks 0D40]
-instance instIsStackInGroupoids : IsStack.InGroupoids Scheme.fppfTopology p :=
-  sorry
-
 end AlgebraicGeometry.Polarized

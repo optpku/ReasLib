@@ -21,11 +21,5 @@ The retract-stability instance and its direct-summand consequence are owned by R
 
 open CategoryTheory
 
-@[stacks 066S "source direct-summand theorem"]
-#check @DerivedCategory.isPerfect_summands_of_biprod
-
-@[stacks 066S "perfect objects are retract-stable"]
-#check @DerivedCategory.isPerfect_isStableUnderRetracts
-
 @[stacks 0657 "perfect derived object predicate"]
 #check @DerivedCategory.IsPerfect

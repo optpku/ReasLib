@@ -47,23 +47,4 @@ variable [Algebra (Localization.AtPrime p) Sqh]
 variable [hTower :
   IsScalarTower (Localization.AtPrime p) (Localization.AtPrime q) Sqh]
 
-include hAtPrimeAlgebra hLocalAtPrime hRph hRpsh hSqh hTower in
-/-- Stacks Lemma 10.155.13 (tag `0C2Z`) in prime-local form: if the map of
-prime residue fields for `p ⊂ q` is bijective, an explicit local comparison
-between the two henselizations yields a strict henselization of
-`Localization.AtPrime q` on the named tensor carrier. -/
-@[stacks 0C2Z "at-prime strict henselization tensor base change"]
-theorem isStrict
-    (comparison : AlgHom.Local
-      (R := Localization.AtPrime p) (A := Rph) (B := Sqh))
-    (hκ : Function.Bijective
-      (Ideal.ResidueField.map p q (algebraMap R S) (q.over_def p))) :
-    @IsStrictHenselizationOf (Localization.AtPrime q) _ _
-      (IsStrictHenselizationOf.BaseChange.Tensor.carrier
-        (A := Localization.AtPrime p) (Ah := Rph) (Ash := Rpsh) (Bh := Sqh)
-        comparison) _
-      (IsStrictHenselizationOf.BaseChange.Tensor.algebra
-        (A := Localization.AtPrime p) (B := Localization.AtPrime q)
-        (Ah := Rph) (Ash := Rpsh) (Bh := Sqh) comparison) := sorry
-
 end IsStrictHenselizationOf.BaseChange.AtPrime.Tensor

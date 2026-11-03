@@ -29,11 +29,4 @@ variable [h_etale : Algebra.Etale (FractionRing A) (B ⊗[A] FractionRing A)]
 
 include h_noetherian h_noetherian_B h_finite h_flat h_regular h_etale
 
-/-- For a finite flat Noetherian algebra with etale generic fibre, the
-relative-dualizing-module different ideal and the Dedekind different ideal
-define the same ideal sheaf datum on the affine spectrum. -/
-theorem differentIdealSheaf_eq_dedekindDifferent :
-    Scheme.idealSheafDataOfIdealOnSpec (differentIdeal A B) =
-      Scheme.idealSheafDataOfIdealOnSpec (dedekindDifferentIdeal A B) := sorry
-
 end Algebra.RelativeDualizingModule

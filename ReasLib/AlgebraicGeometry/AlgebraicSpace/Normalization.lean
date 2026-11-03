@@ -37,16 +37,6 @@ structure IsNormalization {S : Scheme.{u}} {X Y X' : AlgebraicSpace S}
   existsUnique_lift : ∀ {Z : AlgebraicSpace S} (g : Y ⟶ Z) (π : Z ⟶ X)
     [IsIntegralHom π], f = g ≫ π → ∃! h : X' ⟶ Z, toN ≫ h = g ∧ h ≫ π = fromN
 
-/-- Unfolding of `IsNormalization` into a commuting triangle, integrality, and the
-unique-lift property. -/
-theorem isNormalization_iff {S : Scheme.{u}} {X Y X' : AlgebraicSpace S}
-    (f : Y ⟶ X) (toN : Y ⟶ X') (fromN : X' ⟶ X) :
-    IsNormalization f toN fromN ↔
-      toN ≫ fromN = f ∧ IsIntegralHom fromN ∧
-        ∀ {Z : AlgebraicSpace S} (g : Y ⟶ Z) (π : Z ⟶ X) [IsIntegralHom π],
-          f = g ≫ π → ∃! h : X' ⟶ Z, toN ≫ h = g ∧ h ≫ π = fromN :=
-  sorry
-
 namespace IsNormalization
 
 /-- A commuting triangle, integrality of `fromN`, and the unique-lift property
@@ -59,23 +49,6 @@ def of {S : Scheme.{u}} {X Y X' : AlgebraicSpace S} {f : Y ⟶ X}
         f = g ≫ π → ∃! h : X' ⟶ Z, toN ≫ h = g ∧ h ≫ π = fromN) :
     IsNormalization f toN fromN :=
   ⟨h_factor, h_isIntegral, h_existsUnique_lift⟩
-
-/-- An `IsNormalization` factorization commutes, has integral structure morphism, and
-is initial among integral factorizations. -/
-theorem spec {S : Scheme.{u}} {X Y X' : AlgebraicSpace S} {f : Y ⟶ X}
-    {toN : Y ⟶ X'} {fromN : X' ⟶ X} (h : IsNormalization f toN fromN) :
-    toN ≫ fromN = f ∧ IsIntegralHom fromN ∧
-      ∀ {Z : AlgebraicSpace S} (g : Y ⟶ Z) (π : Z ⟶ X) [IsIntegralHom π],
-        f = g ≫ π → ∃! h' : X' ⟶ Z, toN ≫ h' = g ∧ h' ≫ π = fromN :=
-  sorry
-
-/-- Any two relative-normalization factorizations of the same morphism admit a unique
-comparison morphism compatible with the maps from `Y` and the maps to `X`. -/
-theorem existsUnique_hom {S : Scheme.{u}} {X Y X₁ X₂ : AlgebraicSpace S}
-    {f : Y ⟶ X} {to₁ : Y ⟶ X₁} {from₁ : X₁ ⟶ X} {to₂ : Y ⟶ X₂} {from₂ : X₂ ⟶ X}
-    (h₁ : IsNormalization f to₁ from₁) (h₂ : IsNormalization f to₂ from₂) :
-    ∃! h : X₁ ⟶ X₂, to₁ ≫ h = to₂ ∧ h ≫ from₂ = from₁ :=
-  sorry
 
 end IsNormalization
 

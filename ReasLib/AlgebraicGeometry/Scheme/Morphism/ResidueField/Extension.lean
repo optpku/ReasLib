@@ -91,10 +91,4 @@ theorem hasAlgebraicResidueFieldExtensions_iff {S S' : Scheme.{u}}
         Algebra.IsAlgebraic (S.residueField (g s')) (S'.residueField s') :=
   Iff.rfl
 
-/-- A locally quasi-finite scheme morphism has algebraic residue-field
-extensions. -/
-theorem hasAlgebraicResidueFieldExtensions_of_locallyQuasiFinite
-    {S S' : Scheme.{u}} (g : S' ⟶ S) [LocallyQuasiFinite g] :
-    HasAlgebraicResidueFieldExtensions g := sorry
-
 end AlgebraicGeometry.Scheme.Hom

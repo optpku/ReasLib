@@ -20,9 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.QCoh
 
-/-- Pullback preserves cardinal-bounded local generation. -/
-theorem pullback_isKappaGenerated {X Y : Scheme.{u}} (f : X ⟶ Y)
-    {κ : Cardinal.{u}} {F : Y.QCoh} (hF : F.obj.IsKappaGenerated κ) :
-    ((pullback f).obj F).obj.IsKappaGenerated κ := sorry
-
 end AlgebraicGeometry.Scheme.QCoh

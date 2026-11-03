@@ -57,34 +57,16 @@ def modelTerm (n : ℤ) : SheafOfModules.{w} R :=
 def modelDifferential (n : ℤ) : modelTerm K n ⟶ modelTerm K (n + 1) :=
   (PresheafOfModules.sheafification (𝟙 R.obj)).map ((presheafModel K).d n (n + 1))
 
-/-- Sheafification preserves the square-zero equation of the specified differential. -/
-theorem modelDifferential_sq (n : ℤ) :
-    modelDifferential K n ≫ modelDifferential K (n + 1) = 0 := sorry
-
-/-- The actual global sheaf complex. -/
-def model : CochainComplex (SheafOfModules.{w} R) ℤ :=
-  CochainComplex.of (modelTerm K) (modelDifferential K) (modelDifferential_sq K)
-
 /-- Each augmentation component is adjoint to the specified presheaf augmentation. -/
 def augmentationTerm (n : ℤ) : modelTerm K n ⟶ K.X n :=
   ((PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).homEquiv
     ((presheafModel K).X n) (K.X n)).symm ((presheafAugmentation K).f n)
-
-/-- The actual augmentation to the original input complex. -/
-def augmentation : model K ⟶ K where
-  f := augmentationTerm K
-  comm' := sorry
 
 /-- The adjunction recovers the original presheaf map on every term. -/
 theorem augmentationTerm_adjoint (n : ℤ) :
     (PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).homEquiv
       ((presheafModel K).X n) (K.X n) (augmentationTerm K n) =
       (presheafAugmentation K).f n := Equiv.apply_symm_apply _ _
-
-/-- Exact sheafification carries the specified cell augmentation to a quasi-isomorphism. -/
-@[stacks 06YS "displayed cell augmentation"]
-theorem augmentation_quasiIso [HasSheafify J AddCommGrpCat.{w}] :
-    QuasiIso (augmentation K) := sorry
 
 /-- Sheafify an actual finite stage, retaining its original differential and augmentation. -/
 def stage (s : ℕ) : CochainComplex (SheafOfModules.{w} R) ℤ :=
@@ -105,27 +87,5 @@ variable [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 variable [HasSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable {O : Sheaf J CommRingCat.{w}}
 variable (K : CochainComplex (ringedSiteModuleCategory.{uC, vC, w, w} J O) ℤ)
-
-/-- Every stage term is flat: it is a finite iterative direct sum of the sheafified free cells.
-The statement uses the canonical tensor structure over the commutative ring sheaf. -/
-theorem stage_termwiseFlat (s : ℕ) :
-    HomologicalComplex.IsTermwiseFlat (SheafOfModules.CellReplacement.stage K s) := sorry
-
-/-- Each stage is K-flat. Its attaching filtration has zero-differential quotients consisting
-of shifted flat free-cell sheaves; the differential of a new cell lands in the previous stage. -/
-theorem stage_isKFlat (s : ℕ) :
-    (SheafOfModules.CellReplacement.stage K s).IsKFlat := sorry
-
-/-- The displayed cell model is termwise flat: its terms are the filtered colimits of the
-flat stage terms under the specified split inclusions. -/
-@[stacks 06YS "displayed flat-term model"]
-theorem model_termwiseFlat :
-    HomologicalComplex.IsTermwiseFlat (SheafOfModules.CellReplacement.model K) := sorry
-
-/-- The increasing displayed filtration makes the actual model K-flat. Filtered colimits
-commute with the tensor totalizations and are exact on module sheaves. -/
-@[stacks 06YS "displayed K-flat model"]
-theorem model_isKFlat :
-    (SheafOfModules.CellReplacement.model K).IsKFlat := sorry
 
 end SheafOfModules.RingedSite.CellReplacement

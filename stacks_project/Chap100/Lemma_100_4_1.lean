@@ -22,10 +22,4 @@ universe u
 
 /- Lemma 100.4.1: the common-field-extension relation on morphisms from spectra
 of fields into an algebraic stack is an equivalence relation. -/
-@[stacks 04XF] #check
-  (AlgebraicGeometry.AlgebraicStack.FieldValuedPoint.equivalent_isEquivalence :
-    {S : Scheme.{u}} → (X : GroupoidsOver S) → [AlgebraicStack X] →
-      _root_.Equivalence
-        (AlgebraicGeometry.AlgebraicStack.FieldValuedPoint.Equivalent :
-          AlgebraicGeometry.AlgebraicStack.FieldValuedPoint X →
-            AlgebraicGeometry.AlgebraicStack.FieldValuedPoint X → Prop))
+

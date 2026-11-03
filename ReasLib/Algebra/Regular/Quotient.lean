@@ -33,22 +33,4 @@ noncomputable def quotient {a b : R} (ha : IsLeftRegular a)
     (hab : ∃ c, a * c = b) : R :=
   hab.choose
 
-/-- Multiplying the regular divisor by its canonical quotient recovers the dividend. -/
-@[stacks 052Q "left-regular quotient specification"]
-theorem mul_quotient {a b : R} (ha : IsLeftRegular a) (hab : ∃ c, a * c = b) :
-    a * ha.quotient hab = b := sorry
-
-/-- A candidate is the canonical quotient exactly when multiplying it by the divisor recovers
-the dividend. -/
-@[stacks 052Q "left-regular quotient uniqueness"]
-theorem quotient_eq_iff {a b c : R} (ha : IsLeftRegular a)
-    (hab : ∃ d, a * d = b) :
-    ha.quotient hab = c ↔ a * c = b := sorry
-
-/-- The canonical quotient is independent of the proof of divisibility. -/
-@[stacks 052Q "left-regular quotient proof independence"]
-theorem quotient_congr {a b : R} (ha : IsLeftRegular a)
-    (hab hab' : ∃ c, a * c = b) :
-    ha.quotient hab = ha.quotient hab' := sorry
-
 end IsLeftRegular

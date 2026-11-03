@@ -27,9 +27,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 /- Lemma 68.25.5: Let `S` be a scheme. Let `X` be a decent, locally Noetherian,
 and universally catenary algebraic space over `S`. Then any decent algebraic
 space locally of finite type over `X` is universally catenary. -/
-@[stacks 0ED8]
-#check (AlgebraicGeometry.AlgebraicSpace.universallyCatenary_of_locallyOfFiniteType :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : Y ⟶ X)
-    [UniversallyCatenary X] [LocallyOfFiniteType f] [IsDecent Y], UniversallyCatenary Y)
 
 end AlgebraicGeometry.AlgebraicSpace

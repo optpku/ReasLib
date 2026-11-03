@@ -42,20 +42,6 @@ variable [Category.{v₂} B] [Abelian B]
 variable [HasDerivedCategory.{wA} A]
 variable [HasDerivedCategory.{wB} B]
 
-/-- The canonical total right derived functor of an additive functor carries derived-limit data
-for a sequential inverse system to a derived limit for its image. -/
-@[stacks 0CQD, stacks 08U1]
-theorem preservesDerivedLimit
-    (F : A ⥤ B) [F.Additive] [IsGrothendieckAbelian.{w} A]
-    [HasCountableProducts B] [CountableAB4Star B]
-    [PreservesLimitsOfShape (Discrete ℕ) F]
-    {Ksys : SequentialInverseSystem (DerivedCategory A)} {K : DerivedCategory A}
-    (hK : IsDerivedLimit Ksys K) :
-    Nonempty
-      (IsDerivedLimit
-        (Ksys ⋙ functor F)
-        ((functor F).obj K)) := sorry
-
 end
 
 end Functor.RightDerived.KInjective

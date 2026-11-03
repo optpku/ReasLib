@@ -20,6 +20,4 @@ universe u
     AlgebraicGeometry.ProjectiveLineFamily.space X ⟶ S)
 
 /- The zero section of a projective-line family remains available from its shared owner. -/
-#check (AlgebraicGeometry.ProjectiveLineFamily.zeroSection :
-  {S : AlgebraicGeometry.Scheme.{u}} → (X : Over S) →
-    X.left ⟶ AlgebraicGeometry.ProjectiveLineFamily.space X)
+

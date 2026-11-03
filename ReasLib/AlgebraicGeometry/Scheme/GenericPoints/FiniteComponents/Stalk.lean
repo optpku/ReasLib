@@ -23,10 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The local ring at any point has finitely many minimal primes when every
-quasi-compact open has finitely many irreducible components. -/
-theorem stalk_finite_minimalPrimes (X : Scheme.{u})
-    [HasFiniteIrreducibleComponentsOnCompactOpens X] (x : X) :
-    (minimalPrimes (X.presheaf.stalk x)).Finite := sorry
-
 end AlgebraicGeometry.Scheme

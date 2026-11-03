@@ -26,18 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules.ProperFlatFormalSystem
 
-#check (toBase_separated : ∀ (S : ProperFlatFormalSystem), Separated (toBase S.space))
-
-#check (toBase_finitePresentation : ∀ (S : ProperFlatFormalSystem),
-  FinitePresentation (toBase S.space))
-
-#check (stage_isClosedImmersion : ∀ (S : ProperFlatFormalSystem) (n : ℕ),
-  IsClosedImmersion (S.stageToSpace n))
-
-#check (moduleSheaf_finitePresentation : ∀ (S : ProperFlatFormalSystem) (n : ℕ),
-  (S.moduleSheaf n).IsFinitePresentation)
-
-#check (moduleSheaf_hasProperSupport : ∀ (S : ProperFlatFormalSystem) (n : ℕ),
-  HasProperSupportOver (S.stageToSpec n) (S.moduleSheaf n))
-
 end AlgebraicGeometry.AlgebraicSpace.Modules.ProperFlatFormalSystem

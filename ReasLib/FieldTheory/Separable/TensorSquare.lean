@@ -33,27 +33,4 @@ namespace Algebra.IsSeparable
 
 variable {K : Type u} {L : Type v} [Field K] [Field L] [Algebra K L]
 
-/-- Lemma 15.105.15, tag `092P`: flatness of the tensor-square multiplication map
-`L ⊗[K] L → L` forces the field extension `L / K` to be algebraic and separable. -/
-@[stacks 092P "flat tensor-square multiplication implies separability"]
-theorem of_tensorSquareMul_flat
-    (hflat : (Algebra.tensorSquareMultiplication K L).Flat) :
-    Algebra.IsSeparable K L := by
-  refine ⟨fun x ↦ ?_⟩
-  let M : IntermediateField K L := IntermediateField.adjoin K {x}
-  letI : Algebra M L := M.val.toAlgebra
-  letI : IsScalarTower K M L := inferInstance
-  have hML : (algebraMap M L).FaithfullyFlat := by
-    rw [RingHom.faithfullyFlat_algebraMap_iff]
-    exact Module.FaithfullyFlat.of_flat_of_isLocalHom
-  have hMflat : (Algebra.tensorSquareMultiplication K M).Flat :=
-    Algebra.TensorSquare.flat_of_faithfullyFlat hML hflat
-  letI : Algebra.FormallyUnramified K M :=
-    Algebra.FormallyUnramified.of_tensorSquareMul_flat hMflat
-  letI : Algebra.EssFiniteType K M := (IntermediateField.essFiniteType_iff).2 <|
-    by simpa [M] using IntermediateField.fg_adjoin_finset ({x} : Finset L)
-  have : Algebra.IsSeparable K M := Algebra.FormallyUnramified.isSeparable K M
-  exact (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable K L).mp <|
-    by simpa [M] using this
-
 end Algebra.IsSeparable

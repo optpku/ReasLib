@@ -29,11 +29,4 @@ open AlgebraicGeometry.AlgebraicStack
 /- Theorem 101.21.3: Let `X` be an algebraic stack. The following are
 equivalent: `X` is quasi-DM, and there exists a scheme `W` and a surjective,
 flat, locally finitely presented, locally quasi-finite morphism `W ⟶ X`. -/
-@[stacks 06MF] #check
-  (AlgebraicGeometry.AlgebraicStack.isQuasiDM_iff_existsLocallyQuasiFiniteFlatCover :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X],
-      IsQuasiDM X ↔
-        ∃ (W : Over S) (f : GroupoidsOver.slice W ⟶ X),
-          Groupoids.Hom.Surjective f ∧ Groupoids.Hom.Flat f ∧
-            Groupoids.Hom.LocallyOfFinitePresentation f ∧
-            Groupoids.Hom.has (@AlgebraicSpace.LocallyQuasiFinite S) f)
+

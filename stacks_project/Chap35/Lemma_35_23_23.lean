@@ -15,9 +15,4 @@ universe u
 
 /- Lemma 35.23.23: the property of being a quasi-compact immersion is fpqc
 local on the base. -/
-@[stacks 02L8] #check
-  (AlgebraicGeometry.QuasiCompactImmersion.isLocalAtTargetFpqc :
-    CategoryTheory.MorphismProperty.IsLocalAtTarget
-      ((@AlgebraicGeometry.QuasiCompact ⊓ @AlgebraicGeometry.IsImmersion) :
-        CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage)
+

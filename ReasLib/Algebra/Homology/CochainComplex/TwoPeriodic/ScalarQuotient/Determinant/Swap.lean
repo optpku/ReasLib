@@ -21,14 +21,4 @@ universe u v
 
 namespace CategoryTheory.TwoPeriodicEndomorphism
 
-/-- For two regular scalars on a finite module of support dimension one, the two scalar
-quotient determinants obtained by exchanging the scalars multiply to one. -/
-theorem scalarQuotientDeterminant_mul_swap
-    {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    (M : Type v) [AddCommGroup M] [Module A M] [Module.Finite A M]
-    (a b : A) (ha : IsSMulRegular M a) (hb : IsSMulRegular M b)
-    (hdim : Module.supportDim A M = 1) :
-    scalarQuotientDeterminant M a b ha hb hdim *
-      scalarQuotientDeterminant M b a hb ha hdim = 1 := sorry
-
 end CategoryTheory.TwoPeriodicEndomorphism

@@ -24,9 +24,3 @@ composition lemmas give the source-facing behavior without exposing a quotient
 presentation.
 -/
 
-@[stacks 09CP "principal-parts base change"]
-#check @PrincipalParts.BaseChange.map
-
-#check @PrincipalParts.BaseChange.map_apply_universalDifferential
-#check @PrincipalParts.BaseChange.map_id
-#check @PrincipalParts.BaseChange.map_comp

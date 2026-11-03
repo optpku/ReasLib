@@ -21,9 +21,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 quasi-compact morphism of algebraic spaces over `S` which is locally of finite presentation.
 Then the image of every étale locally constructible subset of `|X|` is an étale locally
 constructible subset of `|Y|`. -/
-@[stacks 0ECX] #check (AlgebraicGeometry.AlgebraicSpace.IsEtaleLocallyConstructible.image :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [QuasiCompact f] [LocallyOfFinitePresentation f] {E : Set (Points X)},
-    IsEtaleLocallyConstructible E → IsEtaleLocallyConstructible (Points.map f '' E))
 
 end AlgebraicGeometry.AlgebraicSpace

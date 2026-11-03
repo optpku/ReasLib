@@ -35,29 +35,4 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}}
 
-/-- Restriction of an étale sheaf of `𝒪_X`-modules to the small étale site of a
-representing algebraic space `U`, as `F |_{U_étale} = π_{U,*} F`. -/
-def restrictModules {U : AlgebraicSpace S} {X : GroupoidsOver S} (e : U.toGroupoids ≌ X) :
-    SheafOfModules.{u} (etaleRingedSite X).structureSheaf ⥤
-      SheafOfModules.{u} (AlgebraicSpace.structureSheaf U) :=
-  (pi U X e).modulePushforward.{u}
-
-/-- `restrictModules e` is module pushforward along `π_U`. -/
-theorem restrictModules_eq {U : AlgebraicSpace S} {X : GroupoidsOver S}
-    (e : U.toGroupoids ≌ X) :
-    restrictModules e = (pi U X e).modulePushforward.{u} :=
-  rfl
-
-/-- Sections of a restricted module sheaf over `W` étale over `U` are the original
-sections on `u(W)`, after restriction of scalars along the structure-sheaf map
-of `π_U`. -/
-theorem restrictModules_obj {U : AlgebraicSpace S} {X : GroupoidsOver S}
-    (e : U.toGroupoids ≌ X)
-    (F : SheafOfModules.{u} (etaleRingedSite X).structureSheaf)
-    (W : AlgebraicSpace.smallEtaleSite U) :
-    ((restrictModules e).obj F).val.obj (op W) =
-      (ModuleCat.restrictScalars ((pi U X e).structureSheafMap.hom.app (op W)).hom).obj
-        (F.val.obj (op ((smallEtaleFunctor U X e).obj W))) :=
-  sorry
-
 end AlgebraicGeometry.GroupoidsOver

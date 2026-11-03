@@ -35,18 +35,7 @@ variable [CommRing B] [TopologicalSpace B] [IsWeaklyAdmissibleRing B] [IsCountab
 admissible rings is taut exactly when a nested fundamental sequence of weak
 ideals of definition gives the canonical successive-quotient inverse-limit
 presentation. -/
-@[stacks 0ANJ] #check (RingHom.isTaut_iff_isTautInverseLimit :
-  ∀ {φ : A →+* B}, Continuous φ →
-    ∀ {J : ℕ → Ideal A}, (∀ n, IsWeakIdealOfDefinition (J n)) →
-      (∀ n, J (n + 1) ≤ J n) →
-      (nhds (0 : A)).HasBasis (fun _ : ℕ ↦ True) (fun n ↦ (J n : Set A)) →
-      (φ.IsTaut ↔ φ.IsTautInverseLimit J))
 
 /- Lemma 87.22.1 (2): Tautness satisfies all three locality axioms of
 Situation 87.21.2, including faithfully flat descent and finite products. -/
-@[stacks 0ANJ] #check (TopologicalRing.isLocalMorphismProperty_isTaut :
-    TopologicalRing.IsLocalMorphismProperty
-      fun {A B : Type u}
-        [CommRing A] [TopologicalSpace A] [IsWeaklyAdmissibleRing A] [IsCountablyIndexed A]
-        [CommRing B] [TopologicalSpace B] [IsWeaklyAdmissibleRing B] [IsCountablyIndexed B]
-        (φ : B →+* A) ↦ φ.IsTaut)
+

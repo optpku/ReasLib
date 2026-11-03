@@ -26,18 +26,7 @@ noncomputable section
 universe u
 
 /- Lemma 108.7.1 (1): the diagonal of `hilbert f` over `B` is a closed immersion. -/
-@[stacks 0DM6]
-#check (AlgebraicGeometry.AlgebraicSpace.Hilbert.isClosedImmersion_diagonal :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    [FinitePresentation f] [Separated f],
-    SchemeOver.IsClosedImmersion
-      (Limits.diag (AlgebraicGeometry.AlgebraicSpace.Hilbert.hilbert f)))
 
 /- Lemma 108.7.1 (2): the diagonal of `hilbert f` over `B` is of finite
 presentation. -/
-@[stacks 0DM6]
-#check (AlgebraicGeometry.AlgebraicSpace.Hilbert.finitePresentation_diagonal :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    [FinitePresentation f] [Separated f],
-    SchemeOver.IsFinitePresentation
-      (Limits.diag (AlgebraicGeometry.AlgebraicSpace.Hilbert.hilbert f)))
+

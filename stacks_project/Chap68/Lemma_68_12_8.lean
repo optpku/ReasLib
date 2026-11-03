@@ -27,15 +27,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 /- Lemma 68.12.8: Let `S` be a scheme, `k` a field, and `X` a decent algebraic space
 over `S`. If there is a surjective étale morphism `Spec(k) ⟶ X`, then `X` is isomorphic
 over `S` to `Spec(k')` for a finite separable extension `k / k'`. -/
-@[stacks 03IK] #check (AlgebraicGeometry.AlgebraicSpace.exists_iso_spec_of_surjective_etale :
-    ∀ {S : Scheme.{u}} {k : Type u} [Field k]
-    {σ : Spec (.of k) ⟶ S} {X : AlgebraicSpace S} (f : ofOver (Over.mk σ) ⟶ X)
-    [Etale f] (hf : Function.Surjective (Points.map f)) [IsDecent X],
-    ∃ (k' : Type u) (_ : Field k') (_ : Algebra k' k) (σ' : Spec (.of k') ⟶ S)
-      (e : X ≅ ofOver (Over.mk σ'))
-      (hσ : Spec.map (CommRingCat.ofHom (algebraMap k' k)) ≫ σ' = σ),
-      FiniteDimensional k' k ∧ Algebra.IsSeparable k' k ∧
-        f ≫ e.hom =
-          ofOverHomMk (Spec.map (CommRingCat.ofHom (algebraMap k' k))) hσ)
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -30,8 +30,3 @@ universe u
 
 open TopologicalRing
 
-#check (TopologicalRing.IsLocalMorphismProperty :
-    (∀ {A B : Type u}
-      [CommRing A] [TopologicalSpace A] [IsWeaklyAdmissibleRing A] [IsCountablyIndexed A]
-      [CommRing B] [TopologicalSpace B] [IsWeaklyAdmissibleRing B] [IsCountablyIndexed B],
-      (B →+* A) → Prop) → Prop)

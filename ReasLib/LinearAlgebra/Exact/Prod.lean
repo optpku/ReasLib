@@ -27,17 +27,4 @@ variable [Semiring R] [AddCommMonoid F] [AddCommMonoid M] [AddCommMonoid N]
 variable [AddCommMonoid P] [Module R F] [Module R M] [Module R N] [Module R P]
 variable {f : M →ₗ[R] N} {g : N →ₗ[R] P}
 
-/-- Adjoining the same left product summand to the first two terms of an exact
-pair preserves exactness. -/
-@[stacks 07EX "exactness after adjoining a common left summand"]
-theorem Exact.prod_left (h : Exact f g) :
-    Exact ((LinearMap.id : F →ₗ[R] F).prodMap f)
-      (g ∘ₗ LinearMap.snd R F N) := sorry
-
-/-- Precomposing a surjective linear map with the second projection remains
-surjective. -/
-@[stacks 07EX "surjectivity after adjoining a source summand"]
-theorem Surjective.comp_snd (hg : Surjective g) :
-    Surjective (g ∘ₗ LinearMap.snd R F N) := sorry
-
 end Function

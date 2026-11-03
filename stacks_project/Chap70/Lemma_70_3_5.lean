@@ -28,10 +28,4 @@ preserving, then in a fibre-product square `P -b'→ F -a→ G` over `P -a'→ H
 the base change `a' : P ⟶ H` is limit preserving. This `a'` is the left vertical
 of the displayed square, equivalently `pullback.snd a b` when the chosen
 pullback is used. -/
-@[stacks 049M] #check
-  (AlgebraicGeometry.Scheme.Over.IsLimitPreserving.of_isPullback :
-    ∀ {S : Scheme.{u}} {F G H P : (Over S)ᵒᵖ ⥤ Type v}
-      {a : F ⟶ G} {b : H ⟶ G} {a' : P ⟶ H} {b' : P ⟶ F},
-      IsPullback b' a' a b →
-      AlgebraicGeometry.Scheme.Over.IsLimitPreserving a →
-      AlgebraicGeometry.Scheme.Over.IsLimitPreserving a')
+

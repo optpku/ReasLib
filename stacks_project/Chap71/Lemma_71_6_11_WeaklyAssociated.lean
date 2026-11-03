@@ -27,14 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.weaklyAssociatedAt :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S), Points X → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.weakAss :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S), Set (Points X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.mem_weakAss_iff :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) (x : Points X),
-    x ∈ X.weakAss ↔ weaklyAssociatedAt X x)
-
 end AlgebraicGeometry.AlgebraicSpace

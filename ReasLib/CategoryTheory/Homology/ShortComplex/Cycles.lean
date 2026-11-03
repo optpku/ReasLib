@@ -40,13 +40,6 @@ noncomputable def liftToHomology (S : ShortComplex C) [S.HasHomology]
     A ⟶ S.homology :=
   S.liftCycles f hf ≫ S.homologyπ
 
-/-- The homology class of a cycle representative that is a boundary is zero. -/
-@[reassoc, stacks 0AMI "boundary class vanishes"]
-theorem liftToHomology_eq_zero_of_boundary (S : ShortComplex C) [S.HasHomology]
-    {A : C} (f : A ⟶ S.X₂) (hf : f ≫ S.g = 0)
-    {x : A ⟶ S.X₁} (hfx : f = x ≫ S.f) :
-    S.liftToHomology f hf = 0 := sorry
-
 namespace Cycles
 
 /-- The canonical map from the kernel of the second differential of a short complex to its
@@ -85,31 +78,6 @@ end Cycles
 section Abelian
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
-
-/-- A morphism of short complexes that is epic on homology and on the left term is epic on
-cycles. This is the categorical boundary-correction argument: lift the homology class first,
-then lift the boundary of the resulting error through the left component. -/
-@[stacks 0F7Y "lifting cycles from homology and boundaries"]
-theorem epi_cyclesMap_of_epi_homologyMap_of_epi_left
-    {S₁ S₂ : ShortComplex A} (φ : S₁ ⟶ S₂)
-    (hH : Epi (homologyMap φ)) (h₁ : Epi φ.τ₁) :
-    Epi (cyclesMap φ) := sorry
-
-/-- If the left component of a morphism of short complexes is epic, then its map on cycles is
-epic exactly when its map on homology is epic. -/
-@[stacks 0F7Y "epimorphy on cycles versus homology"]
-theorem epi_cyclesMap_iff_epi_homologyMap_of_epi_left
-    {S₁ S₂ : ShortComplex A} (φ : S₁ ⟶ S₂) (h₁ : Epi φ.τ₁) :
-    Epi (cyclesMap φ) ↔ Epi (homologyMap φ) := sorry
-
-/-- For an exact continuation of the homology map, epimorphy on cycles is equivalent to
-vanishing of the next morphism, provided the left component is epic. -/
-@[stacks 0F7Y "cycle epimorphy versus vanishing of the connecting morphism"]
-theorem epi_cyclesMap_iff_eq_zero_of_exact
-    {S₁ S₂ : ShortComplex A} (φ : S₁ ⟶ S₂) (h₁ : Epi φ.τ₁) {X : A}
-    {δ : S₂.homology ⟶ X} {w : homologyMap φ ≫ δ = 0}
-    (h : (ShortComplex.mk (homologyMap φ) δ w).Exact) :
-    Epi (cyclesMap φ) ↔ δ = 0 := sorry
 
 end Abelian
 

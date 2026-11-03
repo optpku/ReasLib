@@ -30,20 +30,6 @@ open scoped AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.Scheme.isJapaneseAtStalkAssociatedPrimes_iff :
-  ∀ X : Scheme.{u},
-    AlgebraicGeometry.Scheme.IsJapaneseAtStalkAssociatedPrimes X ↔
-      IsLocallyNoetherian X ∧
-        ∀ (x : X) (p : PrimeSpectrum (X.presheaf.stalk x)),
-          IsAssociatedPrime p.asIdeal (X.presheaf.stalk x) →
-            IsN2Ring (X.presheaf.stalk x ⧸ p.asIdeal))
-
 /- Remark 28.13.2: the affine associated-prime formulation of the Japanese
 condition. -/
-@[stacks 033T] #check
-  (AlgebraicGeometry.Scheme.isJapaneseAtAffineAssociatedPrimes_iff :
-    ∀ X : Scheme.{u},
-      AlgebraicGeometry.Scheme.IsJapaneseAtAffineAssociatedPrimes X ↔
-        ∀ (U : X.affineOpens) (p : PrimeSpectrum (Γ(X, U))),
-          IsAssociatedPrime p.asIdeal (Γ(X, U)) →
-            IsN2Ring (Γ(X, U) ⧸ p.asIdeal))
+

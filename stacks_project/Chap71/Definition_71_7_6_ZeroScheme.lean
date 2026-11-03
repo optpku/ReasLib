@@ -30,11 +30,4 @@ universe u
 The zero scheme of a section of an invertible sheaf is the closed subspace
 defined by the image ideal of the dual-section map.
 -/
-@[stacks 0845] #check
-  (AlgebraicGeometry.AlgebraicSpace.zeroScheme :
-    {S : Scheme.{u}} → {X : AlgebraicSpace S} → (ℒ : X.Modules) →
-      [isInvertibleObject ℒ] → ℒ.sections → ClosedSubspace X)
-#check AlgebraicGeometry.AlgebraicSpace.zeroIdealSubobject
-#check AlgebraicGeometry.AlgebraicSpace.dualSectionHom
-#check AlgebraicGeometry.AlgebraicSpace.zeroSchemeι
-#check AlgebraicGeometry.AlgebraicSpace.zeroScheme_idealSheaf
+

@@ -27,12 +27,4 @@ namespace Module
 variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M]
 
-/-- The canonical quotient by `Ann_R(M)` gives `M` full support. -/
-theorem support_quotientAnnihilator_eq_univ :
-    let A := R ⧸ Module.annihilator R M
-    letI : Module A M := Module.quotientAnnihilator
-    letI : IsScalarTower R A M :=
-      Module.IsTorsionBySet.isScalarTower (Module.isTorsionBySet_annihilator R M)
-    Module.support A M = Set.univ := sorry
-
 end Module

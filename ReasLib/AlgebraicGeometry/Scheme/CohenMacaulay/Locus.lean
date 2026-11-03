@@ -22,11 +22,4 @@ local ring is Cohen-Macaulay as a module over itself. -/
 def cohenMacaulayLocus (X : Scheme.{u}) [IsLocallyNoetherian X] : Set X :=
   {x | Module.CohenMacaulay (X.presheaf.stalk x) (X.presheaf.stalk x)}
 
-/-- Membership in the Cohen-Macaulay locus is the Cohen-Macaulay property of the local ring
-viewed as a module over itself. -/
-@[simp]
-theorem mem_cohenMacaulayLocus (X : Scheme.{u}) [IsLocallyNoetherian X] (x : X) :
-    x ∈ X.cohenMacaulayLocus ↔
-      Module.CohenMacaulay (X.presheaf.stalk x) (X.presheaf.stalk x) := sorry
-
 end AlgebraicGeometry.Scheme

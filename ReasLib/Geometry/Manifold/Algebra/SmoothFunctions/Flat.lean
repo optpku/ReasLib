@@ -19,10 +19,4 @@ open scoped Manifold ContDiff
 
 namespace ContMDiffMap
 
-/-- There exists a finite flat non-projective module over the ring of smooth real functions. -/
-theorem exists_finite_flat_not_projective_real :
-    ∃ (M : Type u) (_ : AddCommGroup M) (_ : Module (C^∞⟮𝓘(ℝ), ℝ; ℝ⟯) M),
-      Module.Finite (C^∞⟮𝓘(ℝ), ℝ; ℝ⟯) M ∧ Module.Flat (C^∞⟮𝓘(ℝ), ℝ; ℝ⟯) M ∧
-        ¬ Module.Projective (C^∞⟮𝓘(ℝ), ℝ; ℝ⟯) M := sorry
-
 end ContMDiffMap

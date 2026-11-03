@@ -33,21 +33,4 @@ variable (t : S ⟶ S') [IsFirstOrderThickening t]
 variable (f : X ⟶ S) (G : X.Modules)
 variable (c : Hom.idealModule t ⟶ (f _*).obj G)
 
-/-- If the canonical naive-cotangent comparison maps extend to a distinguished triangle,
-then a first-order ringed-space solution with prescribed kernel map exists exactly when
-the connecting Ext² image of the coefficient-pulled tautological extension class vanishes. -/
-theorem exists_iff_connecting_eq_zero
-    (gamma :
-      (DerivedCategory.Q (C := X.Modules)).obj NL[f] ⟶
-        ((modulePullbackDerived f).obj
-          ((DerivedCategory.Q (C := S.Modules)).obj NL[t]))⟦(1 : ℤ)⟧)
-    (hDelta :
-      Triangle.mk (naiveCotangentComparison t f)
-        ((DerivedCategory.Q (C := X.Modules)).map (NaiveCotangent.comparison f t)) gamma ∈
-          distTriang (DerivedCategory X.Modules)) :
-    Nonempty (IsoClass t f G c) ↔
-      ShiftedHom.comp gamma
-        (extOne_map (cPull t f c) (selfExtensionClass t))
-        (rfl : (1 : ℤ) + 1 = 2) = 0 := sorry
-
 end AlgebraicGeometry.RingedSpace.Thickening.Solution

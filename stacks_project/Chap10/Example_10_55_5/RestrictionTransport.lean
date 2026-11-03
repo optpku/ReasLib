@@ -27,14 +27,5 @@ open CategoryTheory
 @[stacks 00JG "polynomial divisibility"]
 #check @Polynomial.X_dvd_iff
 
-@[stacks 00JG "finite-module generic rank"]
-#check @ModuleCat.K0.Finite.genericRank
-
-@[stacks 00JG "generic rank on generators"]
-#check @ModuleCat.K0.Finite.genericRank_of
-
-@[stacks 00JG "generic-rank equivalence"]
-#check @ModuleCat.K0.Finite.genericRankEquiv
-
 @[stacks 00JG "common-endpoint evaluation"]
 #check @Polynomial.EqualEndpoint.eval

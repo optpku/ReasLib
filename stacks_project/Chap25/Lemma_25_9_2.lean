@@ -13,7 +13,4 @@ import StacksCheckRecall
 
 /- Lemma 25.9.2 (01GS): parallel hypercovering morphisms become directly simplicially
 homotopic after precomposition with a refinement. -/
-@[stacks 01GS] #check @CategoryTheory.Hypercovering.existsHomotopyRefinement
 
-#check @CategoryTheory.Hypercovering.IsHomotopyRefinement
-#check @CategoryTheory.Hypercovering.IsHomotopyRefinement.homotopic

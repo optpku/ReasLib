@@ -33,34 +33,9 @@ variable {S : Type v} [CommRing S] [Algebra R S]
 
 namespace IsHenselizationOf
 
-/-- A Henselization is faithfully flat as a module over its base ring. -/
-@[stacks 04GN "faithful flatness of a Henselization"]
-instance moduleFaithfullyFlat [IsHenselizationOf R S] : Module.FaithfullyFlat R S := sorry
-
-/-- The structural ring map of a Henselization is faithfully flat. -/
-@[stacks 04GN "faithfully flat Henselization map"]
-theorem faithfullyFlat [IsHenselizationOf R S] :
-    (algebraMap R S).FaithfullyFlat := sorry
-
-/-- The structural ring map of a Henselization is injective. -/
-@[stacks 04GN "injectivity of a Henselization map"]
-theorem injective [IsHenselizationOf R S] :
-    Function.Injective (algebraMap R S) :=
-  RingHom.FaithfullyFlat.injective (faithfullyFlat (R := R) (S := S))
-
 end IsHenselizationOf
 
 namespace IsStrictHenselizationOf
-
-/-- A strict Henselization is faithfully flat as a module over its base ring. -/
-@[stacks 04GP "faithful flatness of a strict Henselization"]
-instance moduleFaithfullyFlat [IsStrictHenselizationOf R S] :
-    Module.FaithfullyFlat R S := sorry
-
-/-- The structural ring map of a strict Henselization is faithfully flat. -/
-@[stacks 04GP "faithfully flat strict Henselization map"]
-theorem faithfullyFlat [IsStrictHenselizationOf R S] :
-    (algebraMap R S).FaithfullyFlat := sorry
 
 end IsStrictHenselizationOf
 

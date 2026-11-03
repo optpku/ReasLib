@@ -39,37 +39,15 @@ variable {K : CochainComplex (ModuleCat A) ℤ}
 
 namespace IsTermwiseFlatAlong
 
-/-- Stacks `0E1U`: good lower truncation preserves relative termwise flatness when its cutoff opcycles are flat. -/
-@[stacks 0E1U "relative flatness of a good lower truncation"]
-theorem truncGE_of_opcycles
-    (hK : K.IsTermwiseFlatAlong σ) (a : ℤ)
-    (hop : Module.FlatAlong σ (K.opcycles a)) :
-    (K.truncGE a).IsTermwiseFlatAlong σ := sorry
-
 end IsTermwiseFlatAlong
 
 namespace IsTermwiseFlatOver
 
 variable [Algebra R A]
 
-/-- Stacks `0E1U`: algebra-map specialization of relative flatness for a good lower truncation. -/
-@[stacks 0E1U "relative flatness of an algebra-map truncation"]
-theorem truncGE_of_opcycles
-    (hK : K.IsTermwiseFlatOver R) (a : ℤ)
-    (hop : Module.FlatAlong (algebraMap R A) (K.opcycles a)) :
-    (K.truncGE a).IsTermwiseFlatOver R := sorry
-
 end IsTermwiseFlatOver
 
 namespace IsTermwiseFinitePresentation
-
-/-- Stacks `0E1U`: good lower truncation preserves termwise finite presentation when its cutoff opcycles are
-finitely presented. -/
-@[stacks 0E1U "finite presentation of a good lower truncation"]
-theorem truncGE_of_opcycles
-    (hK : K.IsTermwiseFinitePresentation) (a : ℤ)
-    (hop : Module.FinitePresentation A (K.opcycles a)) :
-    (K.truncGE a).IsTermwiseFinitePresentation := sorry
 
 end IsTermwiseFinitePresentation
 

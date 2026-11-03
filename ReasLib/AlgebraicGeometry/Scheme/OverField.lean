@@ -85,22 +85,6 @@ instance isOpenImmersion_restrictOpenι_left (X : SchemeOverField k)
     IsOpenImmersion (restrictOpenι X U).left :=
   inferInstanceAs (IsOpenImmersion U.ι)
 
-/-- The underlying scheme of the restriction to an open is its open subscheme. -/
-theorem restrictOpen_left (X : SchemeOverField k) (U : X.left.Opens) :
-    (restrictOpen X U).left = U.toScheme := sorry
-
-/-- A closed point of an open subscheme of a locally finite-type scheme over a
-field maps to a closed point of the ambient scheme. -/
-noncomputable def closedPointEmbed (X : SchemeOverField k) [LocallyOfFiniteType X.hom]
-    (U : X.left.Opens) (v : closedPoints (restrictOpen X U).left) :
-    closedPoints X.left :=
-  ⟨U.ι.base v.1, sorry⟩
-
-/-- The image of a closed point of an open subscheme lies in that open. -/
-theorem closedPointEmbed_mem (X : SchemeOverField k) [LocallyOfFiniteType X.hom]
-    (U : X.left.Opens) (v : closedPoints (restrictOpen X U).left) :
-    (closedPointEmbed X U v).1 ∈ U := sorry
-
 end SchemeOverField
 
 end AlgebraicGeometry

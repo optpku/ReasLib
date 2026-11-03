@@ -40,11 +40,6 @@ variable [AddCommMonoid F] [Module R F] [AddCommMonoid M] [Module R M]
 def SupportsTensor (N : Submodule R F) (x : F ⊗[R] M) : Prop :=
   x ∈ LinearMap.range (N.subtype.rTensor M)
 
-/-- The supporting-submodule predicate unfolds to membership in the range of the tensorized
-inclusion. -/
-theorem supportsTensor_iff (N : Submodule R F) (x : F ⊗[R] M) :
-    N.SupportsTensor x ↔ x ∈ LinearMap.range (N.subtype.rTensor M) := sorry
-
 end
 
 end Submodule
@@ -56,38 +51,6 @@ section
 variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 variable {F : Type w} [AddCommGroup F] [Module R F]
-
-/-- Chap10 Lemma 10 89 6 (Lemma 10.89.6), tag `0AS6`: every tensor over a flat
-Mittag-Leffler module has a least supporting submodule, and that submodule is finite. -/
-@[stacks 0AS6]
-theorem exists_least_finite_tensorSupport [Module.Flat R M] [MittagLeffler R M]
-    (x : F ⊗[R] M) :
-    ∃ N : Submodule R F,
-      IsLeast {N' : Submodule R F | N'.SupportsTensor x} N ∧ Module.Finite R N := sorry
-
-/-- Chap10 Lemma 10 91 2, tag `059S`: a flat module is Mittag-Leffler exactly when every tensor
-over a finite free module has a least supporting submodule. -/
-@[stacks 059S]
-theorem iff_exists_least_tensorSupport [Module.Flat R M] :
-    MittagLeffler R M ↔
-      ∀ (F : ModuleCat.{max u w} R) [Module.Free R F] [Module.Finite R F]
-        (x : F ⊗[R] M),
-        ∃ N : Submodule R F, IsLeast {N' : Submodule R F | N'.SupportsTensor x} N := sorry
-
-/-- A flat Mittag-Leffler module supplies a least supporting submodule for every tensor over a
-finite free module. -/
-theorem exists_least_tensorSupport [Module.Flat R M] [MittagLeffler R M]
-    (F : ModuleCat.{max u w} R) [Module.Free R F] [Module.Finite R F]
-    (x : F ⊗[R] M) :
-    ∃ N : Submodule R F, IsLeast {N' : Submodule R F | N'.SupportsTensor x} N := sorry
-
-/-- A flat module with least supporting submodules for tensors over finite free modules is
-Mittag-Leffler. -/
-theorem of_exists_least_tensorSupport [Module.Flat R M]
-    (h : ∀ (F : ModuleCat.{max u w} R) [Module.Free R F] [Module.Finite R F]
-      (x : F ⊗[R] M),
-      ∃ N : Submodule R F, IsLeast {N' : Submodule R F | N'.SupportsTensor x} N) :
-    MittagLeffler R M := sorry
 
 end
 

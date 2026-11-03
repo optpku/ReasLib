@@ -28,18 +28,4 @@ namespace Subring
 
 variable {K : Type u} [Field K]
 
-/-- Lemma 10.50.5 (1): a subring of a field containing either `x` or `x⁻¹` for every `x : K` is a
-valuation ring. -/
-@[stacks 052K "(1), valuation ring"]
-theorem valuationRing_of_mem_or_inv_mem (A : Subring K)
-    (hA : ∀ x : K, x ∈ A ∨ x⁻¹ ∈ A) :
-    ValuationRing A := sorry
-
-/-- Lemma 10.50.5 (2): under the same criterion, the ambient field is a fraction field of the
-subring. -/
-@[stacks 052K "(2), fraction field"]
-theorem isFractionRing_of_mem_or_inv_mem (A : Subring K)
-    (hA : ∀ x : K, x ∈ A ∨ x⁻¹ ∈ A) :
-    IsFractionRing A K := sorry
-
 end Subring

@@ -21,5 +21,4 @@ The reusable finite-free formal-fiber criterion is owned by
 @[expose] public section
 
 /- @stack 07PQ -/
-@[stacks 07PQ "Lemma 15.50.4"]
-#check @IsGRing.iff_forall_finiteFree_formalFibers
+

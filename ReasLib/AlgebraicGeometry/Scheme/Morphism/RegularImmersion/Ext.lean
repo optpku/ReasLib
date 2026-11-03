@@ -27,15 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.IsRegularClosedImmersion
 
-/-- For a regular closed immersion with conormal sheaf of rank `c`, Ext from the pushforward
-of any module sheaf to a locally free module sheaf vanishes in degrees below `c`. -/
-theorem extPushforwardSubsingleton
-    {X Z : Scheme.{u}} (i : Z ⟶ X) [IsRegularClosedImmersion i]
-    (c : ℕ) [Scheme.Modules.IsFiniteLocallyFreeOfRank c (Scheme.Hom.conormalSheaf i)]
-    (F : Z.Modules) (E : X.Modules) [E.IsLocallyFree] (q : ℕ) (hq : q < c) :
-    Subsingleton (@CategoryTheory.Abelian.Ext X.Modules inferInstance inferInstance
-      (@CategoryTheory.IsGrothendieckAbelian.hasExt X.Modules inferInstance inferInstance
-        (SheafOfModules.isGrothendieckAbelian X.ringCatSheaf))
-      ((Scheme.Modules.pushforward i).obj F) E q) := sorry
-
 end AlgebraicGeometry.IsRegularClosedImmersion

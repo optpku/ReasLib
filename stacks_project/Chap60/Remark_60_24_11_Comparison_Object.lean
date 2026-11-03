@@ -19,5 +19,5 @@ noncomputable abbrev affineSectionMap {T : Scheme.{u}} (g : T ⟶ Spec (.of A))
     (V : T.affineOpens) : A →+* Γ(T, V) :=
   Scheme.Hom.sectionsMap g V
 
-export DividedPowers (extensionAlong extensionAlong_spec dividedPowers_ofIdealEq)
+export DividedPowers (  dividedPowers_ofIdealEq)
 end AlgebraicGeometry.Scheme.Crystalline

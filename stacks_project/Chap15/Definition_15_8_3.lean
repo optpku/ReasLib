@@ -27,11 +27,10 @@ This chapter entry re-exports the neutral Fitting-ideal infrastructure.
 from any surjective finite free presentation; the convention in degree `-1` is
 the zero ideal. -/
 #check @presentationFittingIdeal
-#check @presentationFittingIdeal_eq_of_surjective
+
 #check @SurjectivePresentation
 @[stacks 07Z9 "intrinsic Fitting ideals"]
 #check @fittingIdeal
 #check @fittingIdealNegOne
 #check @precedingFittingIdeal
-#check @fittingIdeal_eq_presentationFittingIdeal
-#check @fittingIdeal_eq_of_linearEquiv
+

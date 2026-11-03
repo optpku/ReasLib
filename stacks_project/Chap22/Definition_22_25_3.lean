@@ -20,5 +20,4 @@ variable [GradedCategory R C ι]
 
 /- Definition 22.25.3 [09ML]: the category with the same objects and only degree-zero
 morphisms is canonically represented by `GradedCategory.DegreeZero`. -/
-@[stacks 09ML] #check
-  (GradedCategory.DegreeZero C ι : Type u)
+

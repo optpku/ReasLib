@@ -37,9 +37,4 @@ noncomputable def toSections {E : Finset A} (p : VanishingPattern E) :
           (y.property : y.1 ∈ (IsUnit.submonoid (stratumSections p)).comap
             (algebraMap A (stratumSections p))))
 
-/-- The canonical map `A_Z^~ → (A ⧸ I)_f` is surjective. -/
-theorem toSections_surjective {E : Finset A} (p : VanishingPattern E) :
-    Function.Surjective (toSections p) :=
-  sorry
-
 end AlgebraicGeometry.Scheme.WLocalAffine

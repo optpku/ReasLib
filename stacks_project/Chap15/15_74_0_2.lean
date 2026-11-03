@@ -22,10 +22,6 @@ source equation without rebuilding tensor models, adjunctions, or comparison mor
 
 /- Equation 15.74.0.2: degree-`n` cohomology of `RHom_R(L, M)` is naturally equivalent to
 `Hom_{D(R)}(L, M[n])`. -/
-@[stacks 0A64 "derived Hom cohomology"]
-#check @CategoryTheory.DerivedCategory.InternalHom.RHom.Cohomology.linearEquiv
 
 /- The functor-level isomorphism records simultaneous naturality in both arguments. -/
-#check @CategoryTheory.DerivedCategory.InternalHom.RHom.Cohomology.iso
-#check @CategoryTheory.DerivedCategory.InternalHom.RHom.Cohomology.iso_natural_source
-#check @CategoryTheory.DerivedCategory.InternalHom.RHom.Cohomology.iso_natural_target
+

@@ -42,20 +42,7 @@ variable {A B : Mon C}
 include monoidalPreadditive monoidalLinear hasEqualizers hasCoequalizers
   preservesTensorLeft preservesTensorRight
 
-/-- Relative internal Hom with fixed source is `k`-linear in its target module. -/
-@[stacks 0FR6 "linear relative internal Hom functor"]
-instance functorLinear (H : RightInternalHom C) (N : Bimod A B) :
-    Functor.Linear k (functor H N) := sorry
-
-/-- Relative internal-Hom postcomposition preserves scalar multiples of module morphisms. -/
-@[simp]
-theorem map_smul (H : RightInternalHom C) (N : Bimod A B) (r : k)
-    {L L' : RightModule B} (f : L ⟶ L') :
-    map H N (r • f) = r • map H N f := sorry
-
 variable (H : RightInternalHom C) (N : Bimod A B)
-
-#synth Functor.Linear k (functor H N)
 
 end CategoryTheory.Bimod.InternalHom
 

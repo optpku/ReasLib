@@ -25,22 +25,3 @@ open scoped Bicategory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicStack.Points.mapOfSlice :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X] {U : Over S},
-    (GroupoidsOver.slice U ⟶ X) → U.left → AlgebraicGeometry.AlgebraicStack.Points X)
-
-#check (AlgebraicGeometry.AlgebraicStack.Points.topology :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X],
-    TopologicalSpace (AlgebraicGeometry.AlgebraicStack.Points X))
-
-#check (AlgebraicGeometry.AlgebraicStack.IsPointsTopology :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X],
-    TopologicalSpace (AlgebraicGeometry.AlgebraicStack.Points X) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.Closed :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y],
-    (X ⟶ Y) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.UniversallyClosed :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y],
-    (X ⟶ Y) → Prop)

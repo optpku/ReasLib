@@ -32,19 +32,7 @@ namespace Bicategory.PseudoPullbackCone
 variable {A : Type uA} {B : Type uB} [Bicategory.{wB, vB} B]
 variable {baseObj : A → B} {Q : Bicategory.HomProperty baseObj} [Q.IsMultiplicative]
 variable {x y z : Bicategory.LocallyInducedBicategory B baseObj Q}
-variable {f : x ⟶ z} {g : y ⟶ z}
 
-/-- A pseudo-pullback bilimit in the ambient bicategory lifts to a locally induced bicategory
-when its selected hom property is invariant under isomorphism and can be detected after
-composition with the two projections. -/
-theorem forgetLocallyInduced.isBilimit
-    [Q.IsClosedUnderIsomorphisms]
-    (P : PseudoPullbackCone f g)
-    (hP : P.forgetLocallyInduced.IsBilimit)
-    (h_detect : ∀ (t : Bicategory.LocallyInducedBicategory B baseObj Q)
-        (k : baseObj t ⟶ baseObj P.pt),
-      Q t x (k ≫ P.fst.obj) → Q t y (k ≫ P.snd.obj) → Q t P.pt k) :
-    P.IsBilimit := sorry
 /- Proof strategy: compare the induced cone comparison at `t` with the ambient comparison for
 `P.forgetLocallyInduced`. Ambient bilimit gives an equivalence, while local fullness makes the
 induced comparison fully faithful. For essential surjectivity, choose the ambient universal map

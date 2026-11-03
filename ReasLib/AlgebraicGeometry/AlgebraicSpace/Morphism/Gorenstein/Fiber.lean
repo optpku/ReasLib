@@ -41,44 +41,7 @@ theorem residueFibersIsGorenstein_iff {S : Scheme.{u}} {X : AlgebraicSpace S}
 
 namespace Gorenstein
 
-/-- There is a surjective étale morphism from a scheme to `Y` along which the
-residue-field fibres of the base change of `f` are Gorenstein algebraic
-spaces. -/
-def existsSurjectiveEtaleTarget {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) : Prop :=
-  ∃ (V : Over S) (b : ofOver V ⟶ Y),
-    (over (@AlgebraicGeometry.Etale)).presheaf b ∧
-      Surjective b ∧ residueFibersIsGorenstein (pullbackAlongScheme.snd f b)
-
-/-- `existsSurjectiveEtaleTarget f` unpacks as a surjective étale scheme chart of
-`Y` whose pullback has Gorenstein residue-field fibres. -/
-theorem existsSurjectiveEtaleTarget_iff {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) :
-    existsSurjectiveEtaleTarget f ↔
-      ∃ (V : Over S) (b : ofOver V ⟶ Y),
-        (over (@AlgebraicGeometry.Etale)).presheaf b ∧
-          Surjective b ∧ residueFibersIsGorenstein (pullbackAlongScheme.snd f b) :=
-  Iff.rfl
-
 namespace existsSurjectiveEtaleTarget
-
-/-- A surjective étale scheme chart of `Y` whose pullback has Gorenstein
-residue-field fibres witnesses `existsSurjectiveEtaleTarget f`. -/
-theorem of {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y} {V : Over S}
-    (b : ofOver V ⟶ Y) (hb_etale : (over (@AlgebraicGeometry.Etale)).presheaf b)
-    (hb_surj : Surjective b)
-    (hfib : residueFibersIsGorenstein (pullbackAlongScheme.snd f b)) :
-    existsSurjectiveEtaleTarget f :=
-  ⟨V, b, hb_etale, hb_surj, hfib⟩
-
-/-- `existsSurjectiveEtaleTarget f` supplies a surjective étale scheme chart of
-`Y` whose pullback has Gorenstein residue-field fibres. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
-    (h : existsSurjectiveEtaleTarget f) :
-    ∃ (V : Over S) (b : ofOver V ⟶ Y),
-      (over (@AlgebraicGeometry.Etale)).presheaf b ∧
-        Surjective b ∧ residueFibersIsGorenstein (pullbackAlongScheme.snd f b) :=
-  h
 
 end existsSurjectiveEtaleTarget
 

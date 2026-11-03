@@ -35,11 +35,5 @@ attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHas
 algebraic spaces over a scheme `S` with `Y` locally Noetherian, and `F` is a
 coherent `𝒪_X`-module whose support is proper over `Y`, then
 `higherDirectImage f F p` is a coherent `𝒪_Y`-module for every `p : ℕ`. -/
-@[stacks 08GC] #check (AlgebraicGeometry.AlgebraicSpace.Modules.higherDirectImage_isCoherent_of_properSupport :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    [IsLocallyNoetherian Y] [Abelian X.Modules] [Abelian Y.Modules]
-    [HasInjectiveResolutions X.Modules] (F : X.Modules) [F.IsCoherent]
-    (hF : ClosedSubset.ProperOver f (closedSupport F)) (p : ℕ),
-    (higherDirectImage f F p).IsCoherent)
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

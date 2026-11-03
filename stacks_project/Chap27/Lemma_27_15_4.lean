@@ -44,13 +44,6 @@ variable (sectionRestrict_spec :
 
 /- Lemma 27.15.4: the affine-open projective spectra of compatible section-ring models have
 an equipped realization over `S`, with the prescribed local identifications and transitions. -/
-@[stacks 01NQ] #check
-  (AlgebraicGeometry.Scheme.BasisSchemeGluing.Realization.nonempty
-      (AlgebraicGeometry.Scheme.relativeProjGluingData
-        𝒜 hqc A σ sectionGrading model hModel P sectionRestrict sectionRestrict_spec) :
-    Nonempty
-      (AlgebraicGeometry.Scheme.relativeProjGluingData
-        𝒜 hqc A σ sectionGrading model hModel P sectionRestrict sectionRestrict_spec).Realization)
 
 end
 

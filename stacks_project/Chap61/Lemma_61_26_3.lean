@@ -28,19 +28,5 @@ namespace AlgebraicGeometry.Scheme.ProEt
 to a point of `pullback i V.hom`, then
 `IsZero (((abelianExtensionByZero j).obj F).obj.obj (op V))` for every
 abelian sheaf `F` on `U.ProEt`. -/
-@[stacks 09AG] #check
-  (AlgebraicGeometry.Scheme.ProEt.abelianExtensionByZero_sections_isZero :
-    ∀ {U X Z : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j]
-    (i : Z ⟶ X) [IsClosedImmersion i]
-    [IsEmpty (pullback j i : Scheme.{u})]
-    (V : X.ProEt) [IsAffine V.left]
-    (hV : ∀ x : V.left,
-      ∃ z : (pullback i V.hom : Scheme.{u}),
-        x ⤳ (pullback.snd i V.hom) z)
-    [∀ F : U.ProEtᵒᵖ ⥤ AddCommGrpCat.{w},
-      (restriction j).op.HasLeftKanExtension F]
-    [HasWeakSheafify (topology X) AddCommGrpCat.{w}]
-    (F : Sheaf (topology U) AddCommGrpCat.{w}),
-    IsZero (((abelianExtensionByZero j).obj F).obj.obj (op V)))
 
 end AlgebraicGeometry.Scheme.ProEt

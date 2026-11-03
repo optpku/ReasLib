@@ -15,10 +15,3 @@ open AlgebraicGeometry
 
 universe u v
 
-#check (AlgebraicGeometry.IsDirectedAlgebraicSpaceThickeningColimit :
-  ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-    {Λ : Type (max u v)} [Preorder Λ] [IsDirected Λ (· ≤ ·)]
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-    (D : Λ ⥤ Sheaf (𝒮.bigTopology S) (Type (max u v)))
-    (X : Sheaf (𝒮.bigTopology S) (Type (max u v))), Prop)

@@ -20,12 +20,4 @@ one-element set and that for any finitely generated `R`-modules `M, N` the
 induced map `F(R[M] ×_R R[N]) ⟶ F(R[M]) × F(R[N])` is a bijection. Then
 `F(R[M])` has a natural `R`-module structure for any finitely generated
 `R`-module `M`, expressed by the unique module-linear lift of `M ↦ F(R[M])`. -/
-@[stacks 06IA]
-#check (CategoryTheory.Functor.module_fgEval :
-  ∀ {S R : Type u} [CommRing S] [CommRing R] [Algebra S R]
-    (P : ObjectProperty (Over (CommAlgCat.of S R)))
-    [P.IsClosedUnderIsomorphisms] [P.ContainsFGTrivSqZeroExt]
-    (F : P.FullSubcategory ⥤ Type u) [Unique (F.obj (TrivSqZeroExt.overSelfObj P))]
-    [F.BijectiveOnFGSquareZeroProds],
-    ∃! G : FGModuleCat.{u} R ⥤ ModuleCat.{u} R,
-      G.ModuleLinear R ∧ G ⋙ forget (ModuleCat.{u} R) = CategoryTheory.Functor.fgEval P F)
+

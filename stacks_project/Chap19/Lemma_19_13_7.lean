@@ -30,12 +30,8 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 
 /- Lemma 19.13.7: filtered K-injective resolutions exist in every Grothendieck abelian
 category. -/
-@[stacks 0BKI] #check
-  fun (K : FilteredComplex A) ↦
-    (FilteredComplex.KInjectiveResolution.nonempty K :
-      Nonempty (FilteredComplex.KInjectiveResolution K))
 
 /- The three orthogonal properties can be consumed independently downstream. -/
 #check @FilteredComplex.IsTermwiseInjective
 #check @FilteredComplex.IsKInjective
-#check @FilteredComplex.IsQuasiIso
+

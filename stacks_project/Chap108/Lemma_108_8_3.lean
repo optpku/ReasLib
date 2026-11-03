@@ -16,7 +16,4 @@ universe u
 
 /- Lemma 108.8.3: in the flat, proper, finitely presented setup, smoothness
 implies valuative existence for the Picard structure morphism. -/
-@[stacks 0DNG] #check (AlgebraicGeometry.AlgebraicSpace.Picard.toBase.existence :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B),
-    [Flat f] → [FinitePresentation f] → [Proper f] → [Smooth f] →
-      CohStack.Hom.ValuativeCriterion.Existence (Picard.toBase f))
+

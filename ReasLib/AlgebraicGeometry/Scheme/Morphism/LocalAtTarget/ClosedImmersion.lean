@@ -23,10 +23,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.IsClosedImmersion
 
-/-- Closed immersions of schemes are local on the target for the fpqc precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.IsClosedImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.IsClosedImmersion

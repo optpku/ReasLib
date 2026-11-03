@@ -42,14 +42,6 @@ noncomputable instance moduleCategoryWithHomology
     CategoryWithHomology (SheafOfModules.{z} R) :=
   CategoryTheory.categoryWithHomology_of_abelian
 
-/-- The restriction of module-sheaf complexes to the slice over an object. -/
-noncomputable abbrev localizedRestrictionComplex (U : C) :
-    _root_.CochainComplex (SheafOfModules.{z} R) ℤ ⥤
-      _root_.CochainComplex (SheafOfModules.{z} (R.over U)) ℤ :=
-  (SheafOfModules.pushforward.{z} (𝟙 (R.over U)) :
-    SheafOfModules.{z} R ⥤ SheafOfModules.{z} (R.over U)).mapHomologicalComplex
-      (ComplexShape.up ℤ)
-
 section Model
 
 variable [UnivLE.{max u v, w}]
@@ -71,11 +63,6 @@ variable [UnivLE.{max u v, w}]
 variable [∀ U : C, HasSheafify (J.over U) AddCommGrpCat.{w}]
 variable [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [J.HasSheafCompose (forget₂ RingCat.{w} AddCommGrpCat.{w})]
-
-/-- Perfect complexes are locally quasi-isomorphic to strictly perfect complexes. -/
-def perfect : ObjectProperty (_root_.CochainComplex (SheafOfModules.{w} R) ℤ) :=
-  fun E ↦ ∀ U : C, ∃ T : J.Cover U, ∀ I : T.Arrow,
-    hasStrictlyPerfectModel ((localizedRestrictionComplex (R := R) I.Y).obj E)
 
 end Local
 

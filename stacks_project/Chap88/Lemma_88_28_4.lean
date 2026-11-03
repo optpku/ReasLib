@@ -30,11 +30,4 @@ universe u
 then `AlgebraicSpace.Proper f` if and only if
 `FormalAlgebraicSpace.FormalModification g`. The corresponding morphism is the
 canonical `completionAlong.map f T`. -/
-@[stacks 0ARX] #check
-  (AlgebraicGeometry.AlgebraicSpace.completionFunctor.proper_hom_iff :
-    ∀ {S : Scheme.{u}}
-    {X X' : AlgebraicSpace S} [IsLocallyNoetherian X] (f : X' ⟶ X)
-    [LocallyOfFiniteType f] (T : Closeds (Points X))
-    [IsIso (openInverseImageTo f (openComplementι X T))],
-    AlgebraicSpace.Proper f ↔
-      FormalAlgebraicSpace.FormalModification (completionAlong.map f T))
+

@@ -20,13 +20,7 @@ variable {S : Scheme.{u}}
 
 /- Lemma 103.10.1 (1): The inclusion of quasi-coherent modules into locally
 quasi-coherent étale modules with flat base change has a right adjoint. -/
-@[stacks 0778] #check
-  (AlgebraicGeometry.GroupoidsOver.QCoh.toLQCohFbc_isLeftAdjoint :
-    ∀ (X : GroupoidsOver S) [AlgebraicStack X], (QCoh.toLQCohFbc X).IsLeftAdjoint)
 
 /- Lemma 103.10.1 (2): Inclusion followed by the constructed right adjoint
 is naturally isomorphic to the identity on quasi-coherent modules. -/
-@[stacks 0778] #check
-  (AlgebraicGeometry.GroupoidsOver.QCoh.toLQCohFbc_comp_toQCoh :
-    ∀ (X : GroupoidsOver S) [AlgebraicStack X],
-      QCoh.toLQCohFbc X ⋙ LQCohFbc.toQCoh X ≅ 𝟭 (QCoh X))
+

@@ -28,10 +28,5 @@ variable [p.IsStronglyCartesian (p.map phi) phi] [p.IsStronglyCartesian g a]
 when the relevant legs are strongly cartesian. The canonical first leg is supplied by the
 strongly-cartesian map API, so callers do not have to provide a separate lift and compatibility
 proof. -/
-@[stacks 06N4]
-#check (Functor.IsStronglyCartesian.isPullback_of_base_map p phi psi hbase a :
-  IsPullback
-    (Functor.IsStronglyCartesian.map p (p.map phi) phi hbase.w.symm (a ≫ psi))
-    a phi psi)
 
 end CategoryTheory

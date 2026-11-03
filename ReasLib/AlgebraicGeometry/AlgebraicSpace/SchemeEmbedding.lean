@@ -33,16 +33,4 @@ def schemeFunctor (S : Scheme.{u}) : Over S ⥤ AlgebraicSpace S where
   map_id object := yoneda.map_id object
   map_comp first second := yoneda.map_comp first second
 
-/-- The object map of `schemeFunctor S` is `ofOver`. -/
-@[simp]
-theorem schemeFunctor_obj (S : Scheme.{u}) (U : Over S) :
-    (schemeFunctor S).obj U = ofOver U :=
-  sorry
-
-/-- The morphism map of `schemeFunctor S` is the Yoneda image of a morphism in `Over S`. -/
-@[simp]
-theorem schemeFunctor_map {S : Scheme.{u}} {U V : Over S} (f : U ⟶ V) :
-    (schemeFunctor S).map f = yoneda.map f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

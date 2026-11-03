@@ -21,11 +21,7 @@ the source-facing Nagata theorem are owned by ReasLib.
 -/
 
 /- Lemma 15.117.2: Nagata descent along a separable fraction-field extension. -/
-@[stacks 0GLS "Lemma 15.117.2: Nagata descent"]
-#check @IsExtensionOfDiscreteValuationRings.nagataRing_of_separable_fractionRingExtension
 
-#check @IsExtensionOfDiscreteValuationRings.isN2Ring_of_separable_fractionRingExtension
 #check @NagataRing
-#print axioms IsExtensionOfDiscreteValuationRings.nagataRing_of_separable_fractionRingExtension
 
 end

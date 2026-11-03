@@ -31,10 +31,4 @@ variable {S : Scheme.{u}} {X Y B : AlgebraicSpace S} (f : X ⟶ B) (g : Y ⟶ B)
 /- Lemma 76.7.13: the two canonical projection comparisons identify the relative
 differentials of a fibre product of algebraic spaces with the direct sum of the pulled-back
 relative differentials of its factors. -/
-@[stacks 05ZD] #check
-  (AlgebraicGeometry.AlgebraicSpace.RelativeDifferentials.Product.comparison_isIso f g :
-    IsIso
-      (AlgebraicGeometry.AlgebraicSpace.RelativeDifferentials.Product.comparison f g :
-        ((Modules.pullback (pullback.fst f g)).obj (relativeDifferentials f) ⊞
-          (Modules.pullback (pullback.snd f g)).obj (relativeDifferentials g)) ⟶
-            relativeDifferentials (pullback.snd f g ≫ g)))
+

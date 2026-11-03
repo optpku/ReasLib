@@ -19,8 +19,4 @@ subschemes `Z ⊂ X` such that `Z ⟶ S` is flat and of relative dimension `≤ 
 Each such `Z` determines a relative `r`-cycle `[Z/X/S]_r`, and linear extension
 yields a group homomorphism from the free abelian group on `Hilb(X/S, r)` to
 `z(X/S, r)`, sending `∑ n_i [Z_i]` to `∑ n_i [Z_i/X/S]_r`. -/
-@[stacks 0H58]
-#check (AlgebraicGeometry.RelativeCycle.cycleClassHomToGroup :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [IsLocallyNoetherian S] [f.FiniteType] (r : ℕ),
-    FreeAbelianGroup (AlgebraicGeometry.RelativeCycle.Hilb f r) →+
-      AlgebraicGeometry.RelativeCycle.group f r)
+

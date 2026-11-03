@@ -24,11 +24,4 @@ open CategoryTheory Limits CommRingCat
 
 namespace Algebra.IndEtaleEnvelope
 
-/-- The induced map between ind-étale envelopes commutes with the base-ring
-structure maps. -/
-theorem map_commSq {A A' : Type u} [CommRing A] [CommRing A'] (φ : A →+* A') :
-    CommSq (ofHom (algebraMap A (IndEtaleEnvelope A))) (ofHom φ)
-      (ofHom (map φ)) (ofHom (algebraMap A' (IndEtaleEnvelope A'))) :=
-  sorry
-
 end Algebra.IndEtaleEnvelope

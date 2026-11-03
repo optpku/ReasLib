@@ -24,14 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.ClosedSubspace
 
-/-- A closed subspace of a quasi-separated algebraic space is quasi-separated. -/
-def instIsQuasiSeparated {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiSeparated X] (Y : ClosedSubspace X) : IsQuasiSeparated Y.X :=
-  sorry
-
-/-- A closed subspace of a decent algebraic space is decent. -/
-def instIsDecent {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X]
-    (Y : ClosedSubspace X) : IsDecent Y.X :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.ClosedSubspace

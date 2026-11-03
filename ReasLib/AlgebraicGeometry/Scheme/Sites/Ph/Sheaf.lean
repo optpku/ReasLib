@@ -76,13 +76,6 @@ def IsAffineProperSurjective (F : (Over S)ᵒᵖ ⥤ Type v) : Prop :=
     [Surjective f.left],
     Presieve.IsSheafFor F (Presieve.singleton f)
 
-/-- The singleton presieve sheaf condition is equivalent to bijectivity of the
-canonical map into `equalizer F f`. -/
-theorem singleton_iff_bijective
-    (F : (Over S)ᵒᵖ ⥤ Type v) {U V : Over S} (f : V ⟶ U) :
-    Presieve.IsSheafFor F (Presieve.singleton f) ↔
-      Function.Bijective (equalizerMap F f) := sorry
-
 end Sheaf
 
 namespace Equalizer
@@ -99,46 +92,9 @@ def IsAffineProperSurjective (F : (Over S)ᵒᵖ ⥤ Type v) : Prop :=
     [Surjective f.left],
     regularTopology.SingleEqualizerCondition F f
 
-/-- The proper-surjective equalizer condition is equivalent to the singleton
-sheaf condition. -/
-theorem iffSheaf (F : (Over S)ᵒᵖ ⥤ Type v) :
-    IsProperSurjective F ↔ Sheaf.IsProperSurjective F := sorry
-
-/-- The affine-target equalizer condition is equivalent to the affine-target
-singleton sheaf condition. -/
-theorem iffAffineSheaf (F : (Over S)ᵒᵖ ⥤ Type v) :
-    IsAffineProperSurjective F ↔ Sheaf.IsAffineProperSurjective F := sorry
-
-/-- Under the Zariski sheaf condition, the equalizer test reduces to affine targets. -/
-theorem iffAffine
-    (F : (Over S)ᵒᵖ ⥤ Type v)
-    (hzar : Presheaf.IsSheaf (Scheme.zariskiTopology.over S) F) :
-    IsProperSurjective F ↔ IsAffineProperSurjective F := sorry
-
 end Equalizer
 
 namespace Sheaf
-
-/-- The big `ph` sheaf criterion by Zariski and equalizer conditions. -/
-theorem iffZariskiAndEqualizer
-    (F : (Over S)ᵒᵖ ⥤ Type v) :
-    Presheaf.IsSheaf (bigPhSite S) F ↔
-      Presheaf.IsSheaf (Scheme.zariskiTopology.over S) F ∧
-        Equalizer.IsProperSurjective F := sorry
-
-/-- The big `ph` sheaf criterion by Zariski and singleton conditions. -/
-theorem iffZariskiAndSingleton
-    (F : (Over S)ᵒᵖ ⥤ Type v) :
-    Presheaf.IsSheaf (bigPhSite S) F ↔
-      Presheaf.IsSheaf (Scheme.zariskiTopology.over S) F ∧
-        IsProperSurjective F := sorry
-
-/-- The big `ph` sheaf criterion using affine-target singleton covers. -/
-theorem iffZariskiAndAffine
-    (F : (Over S)ᵒᵖ ⥤ Type v) :
-    Presheaf.IsSheaf (bigPhSite S) F ↔
-      Presheaf.IsSheaf (Scheme.zariskiTopology.over S) F ∧
-        IsAffineProperSurjective F := sorry
 
 end Sheaf
 

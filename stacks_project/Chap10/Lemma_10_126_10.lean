@@ -28,8 +28,4 @@ over `R`, the induced quotient algebra map on the localizations at `q.primeCompl
 bijective, and the localized target is flat over `R`, then there exists `g ∉ q` such that
 `Localization.awayMapₐ f g` is bijective.  The generic owner is
 `AlgHom.Localization.AtPrime.exists_notMem_awayMap_bijective_of_quotientMap_bijective`. -/
-@[stacks 087P "source-facing quotient-and-flatness localization criterion"]
-#check @AlgHom.Localization.AtPrime.exists_notMem_awayMap_bijective_of_quotientMap_bijective
 
-@[stacks 087P "finite-presentation hypothesis bridge"]
-#check @RingHom.FinitePresentation.of_algebra

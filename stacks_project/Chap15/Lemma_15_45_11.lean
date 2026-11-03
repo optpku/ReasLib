@@ -19,5 +19,4 @@ public import ReasLib.RingTheory.Henselian.Henselization.DiscreteValuationRing
 
 -- Lemma 15.45.11: the DVR property of a Noetherian local ring, a
 -- henselization, and a strict henselization are equivalent.
-@[stacks 0AP3 "Lemma 15.45.11"]
-#check @IsHenselizationOf.isDiscreteValuationRing_tfae
+

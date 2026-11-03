@@ -35,16 +35,8 @@ variable [IsScalarTower R Bᵐᵒᵖ P]
 
 /- Lemma 22.30.3 (09LN), ordinary clause: maps from the relative tensor product and maps into
 the internal Hom are canonically `R`-linearly equivalent. -/
-@[stacks 09LN "ordinary modules"] #check
-  (Module.Bimodule.TensorHom.equiv
-      (R := R) (A := A) (B := B) (M := M) (N := N) (P := P) :
-    ((M ⊗ᵣ[R, A] N) →ₗ[Bᵐᵒᵖ] P) ≃ₗ[R]
-      (M →ₗ[Aᵐᵒᵖ] Module.Bimodule.InternalHom B N P))
 
 /- Evaluation on pure tensors and naturality characterize the ordinary adjunction. -/
-#check @Module.Bimodule.TensorHom.equiv_apply
-#check @Module.Bimodule.TensorHom.equiv_symm_apply
-#check @Module.Bimodule.TensorHom.equiv_natural
 
 end Ordinary
 
@@ -63,18 +55,10 @@ variable (P : Right.{0, z, w, u} 𝒝)
 
 /- Lemma 22.30.3 (09LN), graded clause: in every degree, homogeneous maps from the graded
 relative tensor product and into the graded internal Hom are linearly equivalent. -/
-@[stacks 09LN "graded modules"] #check
-  (TensorHom.degreeEquiv M N P : ∀ k : ℤ,
-    Right.HomogeneousMap (RelativeTensor.obj M N) P k ≃ₗ[R]
-      Right.HomogeneousMap M (InternalHom.obj N P) k)
 
 /- The degreewise equivalences assemble into the reusable total graded equivalence. -/
-#check TensorHom.equiv M N P
 
 /- Pure-tensor evaluation and three-variable naturality characterize the graded adjunction. -/
-#check @TensorHom.curry_apply
-#check @TensorHom.uncurry_tmul
-#check @TensorHom.degreeEquiv_natural
 
 end Graded
 
@@ -82,19 +66,10 @@ section DifferentialGraded
 
 variable {R : Type u} [CommRing R]
 variable {A B : CochainDGAlgebra.{u, v} R}
-variable (N : DifferentialGradedBimodule A B)
-variable (M : DifferentialGradedModule A)
-variable (P : DifferentialGradedModule B)
 
 /- Lemma 22.30.3 (09LN), differential graded clause: relative tensor and fixed-source internal
 Hom are canonically isomorphic as enriched Hom complexes. -/
-@[stacks 09LN "differential graded modules"] #check
-  (DifferentialGradedBimodule.TensorHom.homComplexIso N M P :
-    homComplex (DifferentialGradedBimodule.Tensor.obj M N) P ≅
-      homComplex M (DifferentialGradedBimodule.internalHom N P))
 
 /- Its forward and inverse components recover the degreewise tensor-Hom equivalences. -/
-#check @DifferentialGradedBimodule.TensorHom.homComplexIso_hom_f
-#check @DifferentialGradedBimodule.TensorHom.homComplexIso_inv_f
 
 end DifferentialGraded

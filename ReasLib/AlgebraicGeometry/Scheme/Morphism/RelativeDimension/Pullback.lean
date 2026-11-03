@@ -24,9 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- Fixed relative dimension is preserved by the first projection of a scheme pullback. -/
-instance instRelativeDimensionPullbackFstOfRelativeDimension
-    {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) {d : ℕ}
-    [RelativeDimension g d] : RelativeDimension (pullback.fst f g) d := sorry
-
 end AlgebraicGeometry.Scheme.Hom

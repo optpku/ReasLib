@@ -27,12 +27,4 @@ variable {O : Sheaf J CommRingCat.{u}}
 
 /- Lemma 52.6.9: derived completion along a finitely globally generated ideal is the
 homotopy limit of derived tensor products with the ordinary powered Koszul complexes. -/
-@[stacks 0A0E] #check
-  (RingedSite.Hom.ModuleDerived.derivedCompletion_isHomotopyLimit :
-    ∀ {r : ℕ} (I : Subobject (unitModule J O))
-      (f : Fin r → (unitModule J O).sections)
-      (hgen : ExtendedCech.generatedIdeal f = I)
-      (K Khat : RingedSiteDerived.{u, u, u, u} J O) (η : K ⟶ Khat)
-      (hη : RingedSite.Hom.ModuleDerived.IsDerivedCompletion.{u, u, u, u} I η),
-      HomotopyLimit.IsOf
-        (RingedSite.Hom.ModuleDerived.poweredKoszulChainTensorTower f K) Khat)
+

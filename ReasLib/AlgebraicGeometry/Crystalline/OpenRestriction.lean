@@ -56,83 +56,7 @@ variable (h_dividedPowers :
     (hVW : W.1 ≤ base ⁻¹ᵁ V.1),
     (γ V).IsDPMorphism (γ' W) (base.appLE V W hVW).hom)
 
-include hiX in
-/-- Composing an open crystalline source with an open immersion preserves smallness. -/
-theorem openRestriction_mapsToSmall :
-    smallCrystallineProperty S' I' γ' h'_compatible X' x₀' ≤
-      (smallCrystallineProperty S I γ h_compatible X x₀).inverseImage
-        (mapFunctor iX base zeroFiberMap zeroFiber_comm h_comm h_dividedPowers
-          s' s base_over ideal_compatible h_p' h_p) := sorry
-
-/-- Restriction along a compatible open source map retains the crystalline thickening. -/
-def openRestrictionFunctor :
-    smallCrystallineSite S' I' γ' h'_compatible X' x₀' ⥤
-      smallCrystallineSite S I γ h_compatible X x₀ :=
-  ObjectProperty.FullSubcategory.restrict (mapFunctor iX base zeroFiberMap zeroFiber_comm h_comm h_dividedPowers
-          s' s base_over ideal_compatible h_p' h_p)
-    (openRestriction_mapsToSmall iX I I' γ γ' h_compatible h'_compatible s s'
-      x₀ x₀' h_p h_p' base zeroFiberMap zeroFiber_comm base_over
-      ideal_compatible h_comm h_dividedPowers)
-
 variable [hbase : IsOpenImmersion base]
-
-/-- A morphism between restricted crystalline objects lifts by retaining its two component maps. -/
-def openRestrictionHomPreimage
-    {A B : smallCrystallineSite S' I' γ' h'_compatible X' x₀'}
-    (φ : (openRestrictionFunctor iX I I' γ γ' h_compatible h'_compatible s s'
-      x₀ x₀' h_p h_p' base zeroFiberMap zeroFiber_comm base_over
-      ideal_compatible h_comm h_dividedPowers).obj A ⟶ (openRestrictionFunctor iX I I' γ γ' h_compatible h'_compatible s s'
-      x₀ x₀' h_p h_p' base zeroFiberMap zeroFiber_comm base_over
-      ideal_compatible h_comm h_dividedPowers).obj B) : A ⟶ B :=
-  ObjectProperty.homMk
-    { source := Over.homMk φ.hom.source.left (by
-        apply (cancel_mono iX).1
-        have h := φ.hom.source.w
-        change φ.hom.source.left ≫ (B.obj.1.source.hom ≫ iX) =
-          A.obj.1.source.hom ≫ iX at h
-        exact (Category.assoc _ _ _).trans h)
-      thickening := φ.hom.thickening
-      source_comm := φ.hom.source_comm
-      base_comm := by
-        apply (cancel_mono base).1
-        have h := φ.hom.base_comm
-        change φ.hom.thickening ≫ (B.obj.1.thickeningToBase ≫ base) =
-          A.obj.1.thickeningToBase ≫ base at h
-        exact (Category.assoc _ _ _).trans h
-      ideal_compatible := φ.hom.ideal_compatible
-      dividedPowers_compatible := φ.hom.dividedPowers_compatible }
-
-/-- Applying open restriction to the lifted morphism recovers the given morphism. -/
-theorem openRestrictionFunctor_map_preimage
-    {A B : smallCrystallineSite S' I' γ' h'_compatible X' x₀'}
-    (φ : (openRestrictionFunctor iX I I' γ γ' h_compatible h'_compatible s s'
-      x₀ x₀' h_p h_p' base zeroFiberMap zeroFiber_comm base_over
-      ideal_compatible h_comm h_dividedPowers).obj A ⟶ (openRestrictionFunctor iX I I' γ γ' h_compatible h'_compatible s s'
-      x₀ x₀' h_p h_p' base zeroFiberMap zeroFiber_comm base_over
-      ideal_compatible h_comm h_dividedPowers).obj B) :
-    (openRestrictionFunctor iX I I' γ γ' h_compatible h'_compatible s s'
-      x₀ x₀' h_p h_p' base zeroFiberMap zeroFiber_comm base_over
-      ideal_compatible h_comm h_dividedPowers).map (openRestrictionHomPreimage iX I I' γ γ' h_compatible h'_compatible s s'
-      x₀ x₀' h_p h_p' base zeroFiberMap zeroFiber_comm base_over
-      ideal_compatible h_comm h_dividedPowers φ) = φ := sorry
-
-/-- Lifting an open restriction of a morphism recovers the original morphism. -/
-theorem openRestrictionFunctor_preimage_map
-    {A B : smallCrystallineSite S' I' γ' h'_compatible X' x₀'} (φ : A ⟶ B) :
-    openRestrictionHomPreimage iX I I' γ γ' h_compatible h'_compatible s s'
-      x₀ x₀' h_p h_p' base zeroFiberMap zeroFiber_comm base_over
-      ideal_compatible h_comm h_dividedPowers ((openRestrictionFunctor iX I I' γ γ' h_compatible h'_compatible s s'
-      x₀ x₀' h_p h_p' base zeroFiberMap zeroFiber_comm base_over
-      ideal_compatible h_comm h_dividedPowers).map φ) = φ := sorry
-
-include hbase in
-/-- Open restriction of small crystalline sites is cocontinuous. -/
-instance openRestrictionFunctor_isCocontinuous :
-    (openRestrictionFunctor iX I I' γ γ' h_compatible h'_compatible s s'
-      x₀ x₀' h_p h_p' base zeroFiberMap zeroFiber_comm base_over
-      ideal_compatible h_comm h_dividedPowers).IsCocontinuous
-      (smallCrystallineTopology p S' I' γ' h'_compatible s' X' x₀' h_p')
-      (smallCrystallineTopology p S I γ h_compatible s X x₀ h_p) := sorry
 
 end Raw
 
@@ -149,90 +73,11 @@ variable (h_dividedPowers :
     (B.dividedPowers V).IsDPMorphism (B'.dividedPowers W)
       (g.base.appLE V W hVW).hom)
 
-/-- Compatible open immersions induce a fully faithful functor on small crystalline sites. -/
-def crystallineOpenSubschemeFullyFaithful : (openRestrictionFunctor iX B.ideal B'.ideal B.dividedPowers B'.dividedPowers
-      B.compatible B'.compatible B.toSpec B'.toSpec B.sourceToClosed B'.sourceToClosed
-      B.prime_nilpotent B'.prime_nilpotent g.base g.zeroFiberMap g.zeroFiber_comm
-      g.base_over g.ideal_compatible h_comm h_dividedPowers).FullyFaithful where
-  preimage := openRestrictionHomPreimage iX B.ideal B'.ideal B.dividedPowers B'.dividedPowers
-      B.compatible B'.compatible B.toSpec B'.toSpec B.sourceToClosed B'.sourceToClosed
-      B.prime_nilpotent B'.prime_nilpotent g.base g.zeroFiberMap g.zeroFiber_comm
-      g.base_over g.ideal_compatible h_comm h_dividedPowers
-  map_preimage := openRestrictionFunctor_map_preimage iX B.ideal B'.ideal B.dividedPowers B'.dividedPowers
-      B.compatible B'.compatible B.toSpec B'.toSpec B.sourceToClosed B'.sourceToClosed
-      B.prime_nilpotent B'.prime_nilpotent g.base g.zeroFiberMap g.zeroFiber_comm
-      g.base_over g.ideal_compatible h_comm h_dividedPowers
-  preimage_map := openRestrictionFunctor_preimage_map iX B.ideal B'.ideal B.dividedPowers B'.dividedPowers
-      B.compatible B'.compatible B.toSpec B'.toSpec B.sourceToClosed B'.sourceToClosed
-      B.prime_nilpotent B'.prime_nilpotent g.base g.zeroFiberMap g.zeroFiber_comm
-      g.base_over g.ideal_compatible h_comm h_dividedPowers
-
-variable [∀ P : (smallCrystallineSite B'.scheme B'.ideal B'.dividedPowers B'.compatible
-    B'.source B'.sourceToClosed)ᵒᵖ ⥤ Type (u + 1),
-  (openRestrictionFunctor iX B.ideal B'.ideal B.dividedPowers B'.dividedPowers
-      B.compatible B'.compatible B.toSpec B'.toSpec B.sourceToClosed B'.sourceToClosed
-      B.prime_nilpotent B'.prime_nilpotent g.base g.zeroFiberMap g.zeroFiber_comm
-      g.base_over g.ideal_compatible h_comm h_dividedPowers).op.HasPointwiseRightKanExtension P]
-variable [HasSheafify (smallCrystallineTopology p B'.scheme B'.ideal B'.dividedPowers B'.compatible
-    B'.toSpec B'.source B'.sourceToClosed B'.prime_nilpotent) (Type (u + 1))]
-
-/-- The cocontinuous open restriction functor induces the crystalline morphism of topoi. -/
-def openCrystallineToposMorphism : MorphismOfTopoiIn (smallCrystallineTopology p B.scheme B.ideal B.dividedPowers B.compatible
-    B.toSpec B.source B.sourceToClosed B.prime_nilpotent) (smallCrystallineTopology p B'.scheme B'.ideal B'.dividedPowers B'.compatible
-    B'.toSpec B'.source B'.sourceToClosed B'.prime_nilpotent) :=
-  (openRestrictionFunctor iX B.ideal B'.ideal B.dividedPowers B'.dividedPowers
-      B.compatible B'.compatible B.toSpec B'.toSpec B.sourceToClosed B'.sourceToClosed
-      B.prime_nilpotent B'.prime_nilpotent g.base g.zeroFiberMap g.zeroFiber_comm
-      g.base_over g.ideal_compatible h_comm h_dividedPowers).morphismOfTopoiInOfCocontinuous (smallCrystallineTopology p B'.scheme B'.ideal B'.dividedPowers B'.compatible
-    B'.toSpec B'.source B'.sourceToClosed B'.prime_nilpotent) (smallCrystallineTopology p B.scheme B.ideal B.dividedPowers B.compatible
-    B.toSpec B.source B.sourceToClosed B.prime_nilpotent)
-
-variable [∀ P : (smallCrystallineSite B'.scheme B'.ideal B'.dividedPowers B'.compatible
-    B'.source B'.sourceToClosed)ᵒᵖ ⥤ Type (u + 1),
-  (forgetfulFunctor p B'.scheme B'.ideal B'.dividedPowers B'.compatible
-      B'.toSpec B'.source B'.sourceToClosed B'.prime_nilpotent).op.HasPointwiseRightKanExtension P]
-variable [∀ P : (smallCrystallineSite B.scheme B.ideal B.dividedPowers B.compatible
-    B.source B.sourceToClosed)ᵒᵖ ⥤ Type (u + 1),
-  (forgetfulFunctor p B.scheme B.ideal B.dividedPowers B.compatible
-      B.toSpec B.source B.sourceToClosed B.prime_nilpotent).op.HasPointwiseRightKanExtension P]
-variable [HasSheafify (smallCrystallineTopology p B.scheme B.ideal B.dividedPowers B.compatible
-    B.toSpec B.source B.sourceToClosed B.prime_nilpotent) (Type (u + 1))]
 variable [HasSheafify B'.source.smallZariskiTopology (Type (u + 1))]
-
-/-- The open crystalline and Zariski inverse-image composites are naturally isomorphic. -/
-theorem crystallineOpenSubschemeToposSquare :
-    Nonempty
-      ((Zariski.SmallToBig.smallMorphism iX).inverseImage ⋙ (smallCrystallineToposMorphism B'.scheme B'.ideal B'.dividedPowers
-    B'.compatible B'.toSpec B'.source B'.sourceToClosed B'.prime_nilpotent).inverseImage ≅
-        (smallCrystallineToposMorphism B.scheme B.ideal B.dividedPowers
-    B.compatible B.toSpec B.source B.sourceToClosed B.prime_nilpotent).inverseImage ⋙ (openCrystallineToposMorphism B B' iX g h_comm h_dividedPowers).inverseImage) := sorry
 
 variable [HasWeakSheafify B.source.smallZariskiTopology (Type (u + 1))]
 variable [HasPullbacks (Sheaf B.source.smallZariskiTopology (Type (u + 1)))]
 variable [HasBinaryProducts (Sheaf B.source.smallZariskiTopology (Type (u + 1)))]
-variable [HasBinaryProducts (Sheaf (smallCrystallineTopology p B.scheme B.ideal B.dividedPowers B.compatible
-    B.toSpec B.source B.sourceToClosed B.prime_nilpotent) (Type (u + 1)))]
-
-/-- Restricting the crystalline and Zariski topoi to compatible open subschemes identifies
-both smaller topoi with the slices at the open representable and its crystalline inverse image,
-compatibly with the open inverse images and the crystalline-to-Zariski inverse image. -/
-theorem crystallineOpenSubschemeLocalization
-    (h_I'_restrict : B'.ideal = B.ideal.comap g.base) :
-    let h := B.source.smallZariskiTopology.uliftSheafifiedRepresentable.{u + 1}
-      (MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) iX
-        (inferInstance : IsOpenImmersion iX))
-    let u := (smallCrystallineToposMorphism B.scheme B.ideal B.dividedPowers
-    B.compatible B.toSpec B.source B.sourceToClosed B.prime_nilpotent)
-    let u' := (smallCrystallineToposMorphism B'.scheme B'.ideal B'.dividedPowers
-    B'.compatible B'.toSpec B'.source B'.sourceToClosed B'.prime_nilpotent)
-    let jZ := (Zariski.SmallToBig.smallMorphism iX)
-    let jC := (openCrystallineToposMorphism B B' iX g h_comm h_dividedPowers)
-    ∃ (eZ : Sheaf B'.source.smallZariskiTopology (Type (u + 1)) ≌ Over h)
-      (eC : Sheaf (smallCrystallineTopology p B'.scheme B'.ideal B'.dividedPowers B'.compatible
-    B'.toSpec B'.source B'.sourceToClosed B'.prime_nilpotent) (Type (u + 1)) ≌ Over (u.inverseImage.obj h)),
-      Nonempty (jZ.inverseImage ⋙ eZ.functor ≅ Over.star h) ∧
-      Nonempty (jC.inverseImage ⋙ eC.functor ≅ Over.star (u.inverseImage.obj h)) ∧
-      Nonempty (u'.inverseImage ⋙ eC.functor ≅ eZ.functor ⋙ Over.post u.inverseImage) := sorry
 
 end Bases
 

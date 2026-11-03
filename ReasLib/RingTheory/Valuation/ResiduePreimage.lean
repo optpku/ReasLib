@@ -46,13 +46,6 @@ theorem mem_residuePreimage_iff
     x ∈ residuePreimage V ↔ IsLocalRing.residue A x ∈ V :=
   Iff.rfl
 
-/-- The maximal ideal of the ambient local ring is contained in every residue preimage. -/
-@[stacks 088Z "maximal-ideal elements in a residue preimage"]
-theorem mem_residuePreimage_of_mem_maximalIdeal
-    (V : ValuationSubring (IsLocalRing.ResidueField A)) {x : A}
-    (hx : x ∈ IsLocalRing.maximalIdeal A) :
-    x ∈ residuePreimage V := sorry
-
 /-- The residue map with codomain restricted to the chosen valuation subring. -/
 @[stacks 088Z "restricted residue map"]
 noncomputable def residueMap
@@ -71,37 +64,6 @@ theorem residueMap_apply
 
 /-! ### Locality and maximal ideals -/
 
-/-- A residue preimage of a valuation subring is local. -/
-instance residuePreimage.isLocalRing
-    (V : ValuationSubring (IsLocalRing.ResidueField A)) :
-    IsLocalRing (residuePreimage V) := sorry
-
-/-- The maximal ideal of a residue preimage is the comap of the maximal ideal of `V`. -/
-@[stacks 088Z "maximal ideal of a residue preimage"]
-theorem maximalIdeal_residuePreimage
-    (V : ValuationSubring (IsLocalRing.ResidueField A)) :
-    IsLocalRing.maximalIdeal (residuePreimage V) =
-      (IsLocalRing.maximalIdeal V).comap (residueMap V) := sorry
-
-/-- The restricted residue map is a local ring homomorphism. -/
-instance residueMap.isLocalHom
-    (V : ValuationSubring (IsLocalRing.ResidueField A)) :
-    IsLocalHom (residueMap V) := sorry
-
-/-- The restricted residue map is surjective because the residue map of a local ring is. -/
-@[stacks 088Z "surjectivity of the restricted residue map"]
-theorem residueMap_surjective
-    (V : ValuationSubring (IsLocalRing.ResidueField A)) :
-    Function.Surjective (residueMap V) := sorry
-
-/-- Elementwise form of the maximal-ideal comparison for a residue preimage. -/
-@[simp, stacks 088Z "maximal-ideal membership in a residue preimage"]
-theorem mem_maximalIdeal_residuePreimage_iff
-    (V : ValuationSubring (IsLocalRing.ResidueField A))
-    (x : residuePreimage V) :
-    x ∈ IsLocalRing.maximalIdeal (residuePreimage V) ↔
-      residueMap V x ∈ IsLocalRing.maximalIdeal V := sorry
-
 end Local
 
 /-! ### Valuation-ring inheritance -/
@@ -109,12 +71,6 @@ end Local
 section Valuation
 
 variable {A : Type u} [CommRing A] [IsDomain A] [ValuationRing A]
-
-/-- The residue preimage of a valuation subring in a valuation ring is a valuation ring. -/
-@[stacks 088Z "valuation ring of a residue preimage"]
-theorem residuePreimage_isValuationRing
-    (V : ValuationSubring (IsLocalRing.ResidueField A)) :
-    ValuationRing (residuePreimage V) := sorry
 
 end Valuation
 

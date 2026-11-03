@@ -99,17 +99,6 @@ postcomposing via `V`. -/
 @[stacks 017C]
 abbrev copower : SimplicialObject C := Functor.indexedCoprod U V
 
-/-- The value of a simplicial copower is the coproduct indexed by the simplices in that degree. -/
-@[simp, stacks 017C "copower object formula"] theorem copower.obj (Δ : SimplexCategoryᵒᵖ) :
-    (copower U V).obj Δ = ∐ (fun _ : U.obj Δ ↦ V.obj Δ) :=
-  sorry
-
-/-- A copower structure map reindexes summands and applies the simplicial-object structure map. -/
-@[simp, stacks 017C "copower map formula"]
-theorem copower.map {Δ Δ' : SimplexCategoryᵒᵖ} (f : Δ ⟶ Δ') :
-    (copower U V).map f = Sigma.map' (U.map f) (fun _ ↦ V.map f) :=
-  sorry
-
 end CategoryTheory.SimplicialObject
 
 namespace CategoryTheory.SimplicialObject.Truncated
@@ -153,17 +142,5 @@ variable [HasCopower U V]
 set `U`. -/
 @[stacks 017C "truncated simplicial copower"]
 abbrev copower : SimplicialObject.Truncated C n := Functor.indexedCoprod U V
-
-/-- The value of a truncated copower is the degreewise coproduct over its indexing simplices. -/
-@[simp, stacks 017C "truncated copower object formula"]
-theorem copower.obj (Δ : (SimplexCategory.Truncated n)ᵒᵖ) :
-    (copower U V).obj Δ = ∐ (fun _ : U.obj Δ ↦ V.obj Δ) :=
-  sorry
-
-/-- A truncated copower structure map reindexes summands and applies the valued structure map. -/
-@[simp, stacks 017C "truncated copower map formula"]
-theorem copower.map {Δ Δ' : (SimplexCategory.Truncated n)ᵒᵖ} (f : Δ ⟶ Δ') :
-    (copower U V).map f = Sigma.map' (U.map f) (fun _ ↦ V.map f) :=
-  sorry
 
 end CategoryTheory.SimplicialObject.Truncated

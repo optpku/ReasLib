@@ -19,12 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.PreRelation
 
-/-- The two projections of an internal equivalence relation form the kernel pair of its
-canonical quotient map in the category of fppf sheaves. -/
-theorem isKernelPair_quotientMap {S : Scheme.{u}} {U : Over S} (P : PreRelation U)
-    [IsEquivalenceRelation P.t P.s] :
-    IsKernelPair (P.quotientMap (Scheme.fppfTopology.over S))
-      ((Scheme.fppfTopology.over S).uliftYoneda.{u + 1}.map P.t)
-      ((Scheme.fppfTopology.over S).uliftYoneda.{u + 1}.map P.s) := sorry
-
 end AlgebraicGeometry.Scheme.PreRelation

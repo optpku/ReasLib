@@ -23,11 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.Etale
 
-/-- An étale morphism preserves regular-locality of the local ring at a point and its image. -/
-@[stacks 0AH7]
-theorem isRegularLocalRing_stalk_iff {U V : Scheme.{u}} (f : U ⟶ V) [Etale f]
-    (u : U) :
-    IsRegularLocalRing (U.presheaf.stalk u) ↔
-      IsRegularLocalRing (V.presheaf.stalk (f u)) := sorry
-
 end AlgebraicGeometry.Etale

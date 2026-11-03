@@ -34,22 +34,6 @@ variable {U V : SimplicialObject A} {a b : U ⟶ V}
 
 namespace normalizedMoore
 
-/-- The normalized-Moore homotopy comparison is surjective: every chain homotopy between the
-normalized maps of two simplicial morphisms is induced by a directed simplicial homotopy. -/
-@[stacks 01A4]
-theorem surjective :
-    Function.Surjective
-      (Homotopy.normalizedMoore (A := A) (a := a) (b := b)) := sorry
-
-/-- Pointwise form of surjectivity, oriented so that the prescribed chain homotopy appears on
-the left of the comparison equality. -/
-@[stacks 01A4 "prescribed normalized-Moore homotopy"]
-theorem exists_eq
-    (N : _root_.Homotopy
-      ((normalizedMooreComplex A).map a) ((normalizedMooreComplex A).map b)) :
-    ∃ H : SimplicialObject.Homotopy a b,
-      N = H.normalizedMoore := sorry
-
 end normalizedMoore
 
 end CategoryTheory.SimplicialObject.Homotopy

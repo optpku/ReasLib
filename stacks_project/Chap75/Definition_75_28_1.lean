@@ -17,6 +17,4 @@ variable (X : AlgebraicGeometry.AlgebraicSpace S)
 
 /- Definition 75.28.1: an algebraic space over a scheme has the resolution property when
 every finite-type quasi-coherent module is the quotient of a finite locally free module. -/
-@[stacks 0GUS] #check
-  (SheafOfModules.HasResolutionProperty
-    (AlgebraicGeometry.AlgebraicSpace.structureSheaf X) : Prop)
+

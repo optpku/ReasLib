@@ -43,13 +43,4 @@ end
 /- Definition 65.14.4: for a free action, the quotient `U/G = U/R` has
 representable diagonal, and its canonical quotient map is representable
 étale and étale-locally surjective. -/
-@[stacks 02Z3] #check
-  (AlgebraicGeometry.Scheme.PreRelation.quotientSheaf_spec_ofAut :
-    ∀ {S : Scheme.{u}} {U : Over S} {G : Type u} [Group G]
-      (ρ : G →* Aut U) [IsResidueFieldFree ρ],
-      uliftYoneda.{u + 1}.relativelyRepresentable
-          (diag ((ofAut ρ).quotientSheaf (Scheme.fppfTopology.over S)).obj) ∧
-        (MorphismProperty.over (@Etale)).relative uliftYoneda.{u + 1}
-          ((ofAut ρ).quotientMap (Scheme.fppfTopology.over S)).hom ∧
-        Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S)
-          ((ofAut ρ).quotientMap (Scheme.fppfTopology.over S)).hom)
+

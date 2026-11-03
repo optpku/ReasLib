@@ -23,12 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.RelativeDimension
 
-/-- A morphism of fixed relative dimension in a slice has the same relative dimension after
-applying the canonical pullback functor. -/
-instance instOverPullbackMap {S S' : Scheme.{u}} (g : S' ⟶ S)
-    {X Y : Over S} (f : X ⟶ Y) (r : ℕ) [RelativeDimension f.left r] :
-    RelativeDimension ((Over.pullback g).map f).left r :=
-  MorphismProperty.overPullbackMap
-    (P := fun (_ _ : Scheme.{u}) h ↦ RelativeDimension h r) g f inferInstance
-
 end AlgebraicGeometry.Scheme.Hom.RelativeDimension

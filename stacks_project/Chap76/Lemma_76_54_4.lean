@@ -27,12 +27,4 @@ universe u
 in a cartesian square. The hypothesis expands `Y`-perfectness of the canonical
 derived pullback into pseudo-coherence and locally finite Tor dimension over `Y`.
 Flatness and local finite presentation of `f` follow by base change from `f'`. -/
-@[stacks 0DL4] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsFiniteOrderThickening.isPerfectRelativeTo_of_pullback :
-    ∀ {S : Scheme.{u}} {X X' Y Y' : AlgebraicSpace S}
-      (i : X ⟶ X') (f : X ⟶ Y) (f' : X' ⟶ Y') (j : Y ⟶ Y')
-      (sq : IsPullback i f f' j) [Flat f'] [LocallyOfFinitePresentation f']
-      [IsFiniteOrderThickening j] (E' : ModuleDerived X'),
-      (IsPseudoCoherent X ((modulePullbackDerived i).obj E') ∧
-        ModuleDerived.locallyFiniteTorDimensionOver f ((modulePullbackDerived i).obj E')) →
-      ModuleDerived.IsPerfectRelativeTo f' E')
+

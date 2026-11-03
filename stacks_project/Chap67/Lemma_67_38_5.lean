@@ -32,17 +32,5 @@ every étale scheme square over `f` has unramified top arrow; some étale scheme
 square over `f` with surjective vertical source arrow has unramified top arrow;
 and there are Zariski coverings of `Y` and of the inverse images in `X` on
 which the pieces of `f` are unramified. -/
-@[stacks 03ZK] #check (AlgebraicGeometry.AlgebraicSpace.unramified_tfae.{u, v} :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    List.TFAE
-      [ Unramified f
-      , ∀ x : Points X, UnramifiedAt f x
-      , Unramified.baseChangeOnSchemes f
-      , Unramified.baseChangeOnAffineSchemes f
-      , Unramified.existsSurjectiveEtaleTarget f
-      , Unramified.existsSurjectiveEtaleSource f
-      , Unramified.forallEtaleSquare f
-      , Unramified.existsEtaleSquare f
-      , Unramified.existsZariskiCover.{u, v} f ])
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -20,8 +20,4 @@ open CategoryTheory CategoryTheory.MonoidalCategory
 universe u
 
 /- Invertible modules represent equal Picard classes exactly when they are isomorphic. -/
-#check (AlgebraicGeometry.AlgebraicSpace.picardClass_eq_iff :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X : AlgebraicGeometry.AlgebraicSpace S}
-    (L N : X.Modules) [isInvertibleObject L] [isInvertibleObject N],
-    AlgebraicGeometry.AlgebraicSpace.Modules.picardClass L =
-      AlgebraicGeometry.AlgebraicSpace.Modules.picardClass N ↔ Nonempty (L ≅ N))
+

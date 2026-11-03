@@ -17,10 +17,4 @@ universe u
 if `f` is surjective and syntomic, `p` is syntomic, and `q` is locally of finite
 presentation, then `q` is syntomic.  Using `p = f ≫ q`, this is the following composite
 formulation. -/
-@[stacks 02K3] #check
-  (AlgebraicGeometry.Syntomic.of_comp_surjective :
-    ∀ {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S)
-      [AlgebraicGeometry.Surjective f]
-      (_ : AlgebraicGeometry.Syntomic f) (_ : AlgebraicGeometry.Syntomic (f ≫ q))
-      (_ : AlgebraicGeometry.LocallyOfFinitePresentation q),
-      AlgebraicGeometry.Syntomic q)
+

@@ -25,13 +25,6 @@ namespace AlgebraicGeometry.Groupoids.Hom
 
 namespace Etale
 
-/-- A flat, locally finitely presented, unramified morphism of groupoid fibrations
-representable by algebraic spaces is étale. -/
-theorem of_unramified {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y)
-    [Flat f] [LocallyOfFinitePresentation f]
-    (h_unramified : has (@AlgebraicSpace.Unramified S) f) : Etale f :=
-  sorry
-
 end Etale
 
 end AlgebraicGeometry.Groupoids.Hom

@@ -42,19 +42,4 @@ theorem mem_finiteTypeZSubalgebraStages
         IsOpenImmersion (f ≫ Spec.map (CommRingCat.ofHom A.val.toRingHom)) :=
   Iff.rfl
 
-/-- An open immersion from a scheme of finite type over `ℤ` into an affine scheme is induced
-from an open immersion over some finite type `ℤ`-subalgebra of the ambient ring. -/
-theorem finiteTypeZSubalgebraStages_nonempty
-    (f : W ⟶ Spec (CommRingCat.of R)) [IsOpenImmersion f]
-    [FiniteType (specULiftZIsTerminal.from W)] :
-    (finiteTypeZSubalgebraStages f).Nonempty := sorry
-
-/-- The finite type `ℤ`-subalgebras preserving an open immersion from a scheme of finite type
-over `ℤ` are directed under inclusion and have supremum equal to the ambient ring. -/
-theorem finiteTypeZSubalgebraStages_directed_and_sSup_eq_top
-    (f : W ⟶ Spec (CommRingCat.of R)) [IsOpenImmersion f]
-    [FiniteType (specULiftZIsTerminal.from W)] :
-    DirectedOn (· ≤ ·) (finiteTypeZSubalgebraStages f) ∧
-      sSup (finiteTypeZSubalgebraStages f) = ⊤ := sorry
-
 end AlgebraicGeometry.Scheme.Hom

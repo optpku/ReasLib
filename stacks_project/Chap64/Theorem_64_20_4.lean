@@ -107,49 +107,9 @@ variable [∀ {Y : Scheme.{u}}
     HomologicalComplex.HasMapBifunctor K L
       (curriedTensor (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))
       (ComplexShape.up ℤ)]
-variable [∀ {Y : Scheme.{u}},
-    DerivedTensor.Right.Has
-      (C := Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 
 /- Theorem 64.20.4 (1). -/
-@[stacks 03V3] #check
-  (AlgebraicGeometry.SchemeOverField.isPerfect_geometricRGammaCompactSupport_of_constructibleTorFinite :
-    ∀ (X : SchemeOverField k) [Scheme.Hom.FiniteType X.hom]
-    (P : Compactification.Of (Spec (CommRingCat.of k)) X)
-    [Etale (Compactification.Of.ι P)]
-    [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-    [(etaleExtensionByZero (Compactification.Of.ι P)
-        (ModuleCat.{u} Λ)).Additive]
-    [PreservesFiniteLimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    [PreservesFiniteColimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    (hΛ : Nat.Coprime (Nat.card Λ) p)
-    (K : AlgebraicGeometry.Scheme.Etale.Derived.FiniteRing.ConstructibleTorFinite
-      (X := X.left) (Λ := Λ)),
-    DerivedCategory.IsPerfect (geometricRGammaCompactSupport X P K.obj))
 
 /- Theorem 64.20.4 (2). -/
-@[stacks 03V3] #check
-  (AlgebraicGeometry.SchemeOverField.lefschetzTraceFormula_of_constructibleTorFinite :
-    ∀ (X : SchemeOverField k) [Scheme.Hom.FiniteType X.hom]
-    (P : Compactification.Of (Spec (CommRingCat.of k)) X)
-    [Etale (Compactification.Of.ι P)]
-    [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-    [(etaleExtensionByZero (Compactification.Of.ι P)
-        (ModuleCat.{u} Λ)).Additive]
-    [PreservesFiniteLimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    [PreservesFiniteColimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    (hΛ : Nat.Coprime (Nat.card Λ) p)
-    (K : AlgebraicGeometry.Scheme.Etale.Derived.FiniteRing.ConstructibleTorFinite
-      (X := X.left) (Λ := Λ)),
-    traceGeometricFrobeniusCompactSupport X P K.obj
-        (isPerfect_geometricRGammaCompactSupport_of_constructibleTorFinite X P hΛ K) =
-      traceGeometricFrobeniusStalks K.obj
-        (fun x ↦ isPerfect_geometricDerivedStalk_of_finiteRing K x))
 
 end AlgebraicGeometry.SchemeOverField

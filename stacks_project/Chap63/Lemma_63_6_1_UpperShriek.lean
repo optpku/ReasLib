@@ -22,15 +22,10 @@ variable [LocallyQuasiFinite f] [LocallyOfFiniteType f]
 variable [HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u}]
 
 /- The non-derived compact-support adjunction on abelian étale sheaves. -/
-#check (AlgebraicGeometry.Scheme.Etale.lowerShriekAdjunction f :
-  lowerShriek f ⊣ upperShriek f)
 
 variable (ybar : GeometricPoint Y)
 variable [HasProducts.{u} AddCommGrpCat.{u}]
 
 /- The fibrewise skyscraper formula for non-derived upper shriek. -/
-#check (AlgebraicGeometry.Scheme.Etale.upperShriekSkyscraperIso f ybar :
-  (toSmallEtalePoint ybar).skyscraperSheafFunctor ⋙ upperShriek f ≅
-    abelianSkyscraperProduct f ybar)
 
 end

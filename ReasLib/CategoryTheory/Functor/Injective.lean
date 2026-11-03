@@ -37,28 +37,4 @@ abbrev isInjectiveObj (F : C ⥤ D) : ObjectProperty C :=
 abbrev IsInjectiveObj (F : C ⥤ D) (X : C) : Prop :=
   (F.isInjectiveObj).Is X
 
-/-- An object that is injective after applying `F` has an injective image. -/
-instance instInjectiveOfIsInjectiveObj (F : C ⥤ D) (X : C)
-    [F.IsInjectiveObj X] : Injective (F.obj X) :=
-  sorry
-
-/-- An injective image gives the corresponding source-side object-property instance. -/
-instance instIsInjectiveObjOfInjective (F : C ⥤ D) (X : C)
-    [Injective (F.obj X)] : F.IsInjectiveObj X :=
-  sorry
-
-/-- Membership in `F.isInjectiveObj` is exactly injectivity of the image object. -/
-theorem isInjectiveObj_iff (F : C ⥤ D) (X : C) :
-    F.IsInjectiveObj X ↔ Injective (F.obj X) := sorry
-
-/-- A product is injective after applying `F` when `F` preserves that product and every factor
-is injective after applying `F`. -/
-@[stacks 0FSR]
-instance instIsInjectiveObjProduct
-    {ι : Type w} (F : C ⥤ D) (X : ι → C)
-    [HasProduct X] [HasProduct (fun i ↦ F.obj (X i))]
-    [PreservesLimit (Discrete.functor X) F]
-    [∀ i, F.IsInjectiveObj (X i)] :
-    F.IsInjectiveObj (∏ᶜ X) := sorry
-
 end CategoryTheory.Functor

@@ -19,14 +19,3 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Closed.forallScheme :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y), Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Closed.forallAffine :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y), Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.UniversallyClosed.existsEtaleOnTarget :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y), Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.UniversallyClosed.existsZariskiCover :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y), Prop)

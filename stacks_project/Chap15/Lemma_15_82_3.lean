@@ -22,14 +22,9 @@ such presentation.
 
 /- Lemma 15.82.3 (1), tag `065H`: the owner predicate uses every surjective polynomial
 presentation, while this theorem gives the equivalent existence of one presentation. -/
-@[stacks 065H "(1), relative m-pseudo-coherence over some or every presentation"]
-#check @CategoryTheory.CochainComplex.isMPseudoCoherentRelativeTo_iff_overSomePolynomialPresentation
 
 /- Lemma 15.82.3 (2), tag `065H`: relative pseudo-coherence can likewise be checked on every
 surjective polynomial presentation. -/
-@[stacks 065H "(2), relative pseudo-coherence over every presentation"]
-#check @CategoryTheory.CochainComplex.isPseudoCoherentRelativeTo_iff_overEveryPolynomialPresentation
 
 /- Lemma 15.82.3 (2), companion existence form. -/
-@[stacks 065H "(2), relative pseudo-coherence over some presentation"]
-#check @CategoryTheory.CochainComplex.isPseudoCoherentRelativeTo_iff_overSomePolynomialPresentation
+

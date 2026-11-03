@@ -25,8 +25,5 @@ namespace CategoryTheory
 
 /- Definition 8.2.2: the isomorphism presheaf `Isom(x, y)` is the subpresheaf of `Mor(x, y)`
 whose sections are isomorphisms. -/
-@[stacks 02ZB "isomorphism subpresheaf"]
-#check @Pseudofunctor.isomSubpresheaf
-#check @Pseudofunctor.mem_isomSubpresheaf_iff
 
 end CategoryTheory

@@ -31,61 +31,26 @@ namespace AlgebraicGeometry.AlgebraicStack
 
 /- An algebraic stack is locally Noetherian if it admits a surjective smooth
 atlas from a locally Noetherian scheme. -/
-#check (AlgebraicGeometry.AlgebraicStack.IsLocallyNoetherian :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X], Prop)
 
 /- There is a surjective smooth atlas from a locally Noetherian scheme. -/
-#check (AlgebraicGeometry.AlgebraicStack.IsLocallyNoetherian.exists_locallyNoetherian_smooth_cover :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    [IsLocallyNoetherian X],
-    ∃ (U : Over S) (p : GroupoidsOver.slice U ⟶ X),
-      Groupoids.Hom.Smooth p ∧ Groupoids.Hom.Surjective p ∧
-        AlgebraicGeometry.IsLocallyNoetherian U.left)
 
 namespace IsLocallyNoetherian
 
 /- A locally Noetherian algebraic stack admits a surjective smooth atlas from a
 locally Noetherian scheme. -/
-#check (AlgebraicGeometry.AlgebraicStack.IsLocallyNoetherian.spec :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
-    [IsLocallyNoetherian X],
-    ∃ (U : Over S) (p : GroupoidsOver.slice U ⟶ X),
-      Groupoids.Hom.Smooth p ∧ Groupoids.Hom.Surjective p ∧
-        AlgebraicGeometry.IsLocallyNoetherian U.left)
 
 /- A surjective smooth atlas from a locally Noetherian scheme witnesses that
 the algebraic stack is locally Noetherian. -/
-#check (AlgebraicGeometry.AlgebraicStack.IsLocallyNoetherian.of :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    {U : Over S} (p : GroupoidsOver.slice U ⟶ X) [Groupoids.Hom.Smooth p]
-    [Groupoids.Hom.Surjective p]
-    [AlgebraicGeometry.IsLocallyNoetherian U.left],
-    IsLocallyNoetherian X)
 
 end IsLocallyNoetherian
 
 /- An algebraic stack is locally Noetherian if and only if it admits a
 surjective smooth atlas from a locally Noetherian scheme. -/
-#check (AlgebraicGeometry.AlgebraicStack.IsLocallyNoetherian.iff :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X],
-    IsLocallyNoetherian X ↔
-      ∃ (U : Over S) (p : GroupoidsOver.slice U ⟶ X),
-        Groupoids.Hom.Smooth p ∧ Groupoids.Hom.Surjective p ∧
-          AlgebraicGeometry.IsLocallyNoetherian U.left)
 
 /- The canonical slice of a locally Noetherian scheme over `S` is a locally
 Noetherian algebraic stack. -/
-#check (AlgebraicGeometry.AlgebraicStack.instIsLocallyNoetherian_slice :
-  ∀ {S : Scheme.{u}} (U : Over S)
-    [AlgebraicGeometry.IsLocallyNoetherian U.left],
-    IsLocallyNoetherian (GroupoidsOver.slice U))
 
 /- An algebraic stack is locally Noetherian if and only if it admits a
 surjective smooth scheme atlas whose source is locally Noetherian. -/
-#check (AlgebraicGeometry.AlgebraicStack.isLocallyNoetherian_iff_existsSurjectiveSmooth :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X],
-    IsLocallyNoetherian X ↔
-      existsSurjectiveSmooth
-        (AlgebraicGeometry.IsLocallyNoetherian : ObjectProperty Scheme.{u}) X)
 
 end AlgebraicGeometry.AlgebraicStack

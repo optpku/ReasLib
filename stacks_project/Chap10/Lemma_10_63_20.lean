@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.63.20: recall the reusable positive-dimensional finite-type algebra
 existence theorem for a non-zero-divisor that is not a unit. -/
-@[stacks 0GEC]
-#check @Algebra.FiniteType.exists_nonZeroDivisor_nonunit_of_pos_ringKrullDim
+

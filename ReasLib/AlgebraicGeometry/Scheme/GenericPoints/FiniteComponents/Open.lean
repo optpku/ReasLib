@@ -23,10 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- Every open subscheme of a scheme with finite irreducible components on quasi-compact opens
-has the same finiteness property. -/
-instance instHasFiniteIrreducibleComponentsOnCompactOpensToScheme
-    {X : Scheme.{u}} [HasFiniteIrreducibleComponentsOnCompactOpens X] (U : X.Opens) :
-    HasFiniteIrreducibleComponentsOnCompactOpens U.toScheme := sorry
-
 end AlgebraicGeometry.Scheme

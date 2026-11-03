@@ -53,68 +53,6 @@ noncomputable def restrictIsoSheafPullback (𝓕 : TopCat.Sheaf A X) (U : Opens 
 
 namespace Restriction
 
-/-- For an open inclusion, restriction along the counit of the adjunction on opens agrees with
-the sheaf pullback-pushforward unit followed by the open-embedding pullback comparison. -/
-theorem openEmbeddingCounitEq
-    (U : Opens X) (𝓕 : TopCat.Sheaf A X) :
-    Functor.whiskerRight (NatTrans.op U.isOpenEmbedding.isOpenMap.adjunction.counit) 𝓕.obj =
-      ((TopCat.Sheaf.pullbackPushforwardAdjunction A (inclusion U)).unit.app 𝓕).hom ≫
-        (Opens.map (inclusion U)).op.whiskerLeft
-          (((U.isOpenEmbedding.sheafPullbackIso A).app 𝓕).hom).hom := sorry
-
-/-- Restricting `𝓕.restrict U` further along `W ⊆ U` is canonically isomorphic to
-`𝓕.restrict W`. -/
-noncomputable def pullbackIso
-    (𝓕 : TopCat.Sheaf A X) {W U : Opens X} (h : W ≤ U) :
-    (TopCat.Sheaf.pullback A (homOfLE h)).obj (restrict 𝓕 U) ≅ restrict 𝓕 W :=
-  ((homOfLE_isOpenEmbedding h).sheafPullbackIso A).app (restrict 𝓕 U) ≪≫
-    (TopCat.Opens.Subspace.sheafPullback A h).mapIso
-      (restrictIsoSheafPullback 𝓕 U) ≪≫
-    (TopCat.Opens.Subspace.sheafPullbackCompInclusionIso (C := A) h).app 𝓕 ≪≫
-    (restrictIsoSheafPullback 𝓕 W).symm
-
-/-- The canonical map from `𝓕.restrict U` to the pushforward of `𝓕.restrict W` along the
-inclusion `W ⊆ U`. -/
-noncomputable def toPushforward
-    (𝓕 : TopCat.Sheaf A X) {W U : Opens X} (h : W ≤ U) :
-    restrict 𝓕 U ⟶
-      ((restrictionFunctor h).sheafPushforwardContinuous A
-        (Opens.grothendieckTopology (space U))
-        (Opens.grothendieckTopology (space W))).obj
-        (restrict 𝓕 W) :=
-  ((TopCat.Sheaf.pullbackPushforwardAdjunction A (homOfLE h)).unit.app (restrict 𝓕 U)) ≫
-    ((TopCat.Sheaf.pushforward A (homOfLE h)).mapIso (pullbackIso 𝓕 h)).hom
-
-/-- Unfolding `toPushforward` exposes the pullback/pushforward adjunction unit followed by the
-single transport to the directly restricted sheaf. -/
-theorem toPushforward_def
-    (𝓕 : TopCat.Sheaf A X) {W U : Opens X} (h : W ≤ U) :
-    toPushforward 𝓕 h =
-      (((TopCat.Sheaf.pullbackPushforwardAdjunction A (homOfLE h)).unit.app (restrict 𝓕 U)) ≫
-        ((TopCat.Sheaf.pushforward A (homOfLE h)).mapIso (pullbackIso 𝓕 h)).hom) := sorry
-
-/-- The maps `toPushforward` for `T ⊆ W ⊆ U` compose to the map for the direct inclusion
-`T ⊆ U`. -/
-theorem toPushforward_comp
-    (𝓕 : TopCat.Sheaf A X) {T W U : Opens X} (hTW : T ≤ W) (hWU : W ≤ U) :
-    toPushforward 𝓕 hWU ≫
-        ((restrictionFunctor hWU).sheafPushforwardContinuous A
-          (Opens.grothendieckTopology (space U))
-          (Opens.grothendieckTopology (space W))).map
-        (toPushforward 𝓕 hTW) =
-      toPushforward 𝓕 (hTW.trans hWU) := sorry
-
-/-- Restricting from `X` to `U` and then applying `toPushforward` for `W ⊆ U` agrees with the
-pullback/pushforward unit for the direct inclusion of `W` into `X`. -/
-theorem toPushforward_comp_inclusion
-    (𝓕 : TopCat.Sheaf A X) {W U : Opens X} (h : W ≤ U) :
-      ((TopCat.Sheaf.pullbackPushforwardAdjunction A (inclusion U)).unit.app 𝓕) ≫
-        (((Opens.map (inclusion U)).sheafPushforwardContinuous A
-          (Opens.grothendieckTopology X)
-          (Opens.grothendieckTopology (space U))).map
-          (toPushforward 𝓕 h)) =
-      ((TopCat.Sheaf.pullbackPushforwardAdjunction A (inclusion W)).unit.app 𝓕) := sorry
-
 end Restriction
 
 end TopCat.Sheaf.OpenSubset

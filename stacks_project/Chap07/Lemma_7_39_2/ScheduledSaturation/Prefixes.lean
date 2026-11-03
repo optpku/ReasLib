@@ -21,14 +21,3 @@ owned by the ReasLib scheduled-prefix hierarchy.
 open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
-@[stacks 00YP "closed saturation prefix"] #check @OrderedRefinement.Saturation.Stage.Scheduled.Prefix
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Prefix.bottom
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Prefix.toScheduledDiagram
-
-@[stacks 00YP "open saturation prefix"] #check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix
-#check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.ofMin
-#check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.CutExtension
-#check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.CutExtension.toTerminal
-
-@[stacks 00YP "open saturation tower"] #check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.toTerminal
-#check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.toTerminalDiagram

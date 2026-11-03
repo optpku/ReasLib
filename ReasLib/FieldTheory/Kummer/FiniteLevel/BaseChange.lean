@@ -190,32 +190,8 @@ def OnBranch
 
 namespace OnBranch
 
-/-- A branch predicate exposes its normalization support. -/
-@[stacks 09F4 "finite-level branch specification and constructor"]
-theorem spec
-    {B : Type uB} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    {K : Type u} [Field K] {L : Type v} [Field L]
-    {M : Type w} [Field M] {K1 : Type u'} [Field K1]
-    [Algebra K L] [Algebra K K1] [Algebra L M]
-    [Algebra B L] [IsFractionRing B L]
-    (p : ℕ) [Fact p.Prime]
-    (b : FieldExtension.TensorProduct.Branch K L M K1)
-    (h : OnBranch (B := B) p b) :
-    ∃ N : BranchNormalization (B := B) b, N.IsExtension p := sorry
 -- Proof strategy: unfold `IsExtension.OnBranch`; this is its defining existential.
 
-/-- Construct a branch predicate from normalization support. -/
-@[stacks 09F4 "finite-level branch constructor"]
-theorem of_spec
-    {B : Type uB} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    {K : Type u} [Field K] {L : Type v} [Field L]
-    {M : Type w} [Field M] {K1 : Type u'} [Field K1]
-    [Algebra K L] [Algebra K K1] [Algebra L M]
-    [Algebra B L] [IsFractionRing B L]
-    (p : ℕ) [Fact p.Prime]
-    (b : FieldExtension.TensorProduct.Branch K L M K1)
-    (N : BranchNormalization (B := B) b) (hN : N.IsExtension p) :
-    OnBranch (B := B) p b := sorry
 -- Proof strategy: unfold `IsExtension.OnBranch` and choose `N` with witness `hN`.
 
 end OnBranch
@@ -239,32 +215,8 @@ def OnBranch
 
 namespace OnBranch
 
-/-- The exact-level branch predicate exposes its normalization support. -/
-@[stacks 09F5 "exact finite-level branch specification and constructor"]
-theorem spec
-    {B : Type uB} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    {K : Type u} [Field K] {L : Type v} [Field L]
-    {M : Type w} [Field M] {K1 : Type u'} [Field K1]
-    [Algebra K L] [Algebra K K1] [Algebra L M]
-    [Algebra B L] [IsFractionRing B L]
-    (p : ℕ) (l : ℚ) [Fact p.Prime]
-    (b : FieldExtension.TensorProduct.Branch K L M K1)
-    (h : OnBranch (B := B) p l b) :
-    ∃ N : BranchNormalization (B := B) b, N.IsAtLevel p l := sorry
 -- Proof strategy: unfold `IsAtLevel.OnBranch`; this is its defining existential.
 
-/-- Construct an exact-level branch predicate from normalization support. -/
-@[stacks 09F5 "exact finite-level branch constructor"]
-theorem of_spec
-    {B : Type uB} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    {K : Type u} [Field K] {L : Type v} [Field L]
-    {M : Type w} [Field M] {K1 : Type u'} [Field K1]
-    [Algebra K L] [Algebra K K1] [Algebra L M]
-    [Algebra B L] [IsFractionRing B L]
-    (p : ℕ) (l : ℚ) [Fact p.Prime]
-    (b : FieldExtension.TensorProduct.Branch K L M K1)
-    (N : BranchNormalization (B := B) b) (hN : N.IsAtLevel p l) :
-    OnBranch (B := B) p l b := sorry
 -- Proof strategy: unfold `IsAtLevel.OnBranch` and choose `N` with witness `hN`.
 
 end OnBranch
@@ -273,18 +225,6 @@ end IsAtLevel
 
 namespace IsExtension.OnBranch
 
-/-- Every finite-level branch realizes a unique rational level. -/
-@[stacks 09F5 "existence of the level on a finite-level branch"]
-theorem exists_level
-    {B : Type uB} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    {K : Type u} [Field K] {L : Type v} [Field L]
-    {M : Type w} [Field M] {K1 : Type u'} [Field K1]
-    [Algebra K L] [Algebra K K1] [Algebra L M]
-    [Algebra B L] [IsFractionRing B L]
-    (p : ℕ) [Fact p.Prime]
-    (b : FieldExtension.TensorProduct.Branch K L M K1) :
-    IsExtension.OnBranch (B := B) p b →
-      ∃ l : ℚ, IsAtLevel.OnBranch (B := B) p l b := sorry
 -- Proof strategy: unpack the normalization support `N`.  Install its stored field, algebra, DVR,
 -- and fraction-ring pins only inside the proof, apply the inner `FiniteLevel.IsExtension.exists_level`,
 -- and package the resulting `l` with the same `N` as an `IsAtLevel.OnBranch` witness.
@@ -293,33 +233,10 @@ end IsExtension.OnBranch
 
 namespace IsAtLevel.OnBranch
 
-/-- Forgetting the exact level of a branch gives its finite-level extension property. -/
-@[stacks 09F5 "forgetting the level on a finite-level branch"]
-theorem toExtension
-    {B : Type uB} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    {K : Type u} [Field K] {L : Type v} [Field L]
-    {M : Type w} [Field M] {K1 : Type u'} [Field K1]
-    [Algebra K L] [Algebra K K1] [Algebra L M]
-    [Algebra B L] [IsFractionRing B L]
-    (p : ℕ) (l : ℚ) [Fact p.Prime]
-    (b : FieldExtension.TensorProduct.Branch K L M K1) :
-    IsAtLevel.OnBranch (B := B) p l b → IsExtension.OnBranch (B := B) p b := sorry
 -- Proof strategy: unpack the shared normalization `N`, apply the inner
 -- `FiniteLevel.IsAtLevel.toExtension`, retain `N.fractionRing`, and repackage the same support as
 -- `IsExtension.OnBranch`.
 
-/-- The exact level carried by a fixed reduced tensor-product branch is unique. -/
-@[stacks 09F5 "uniqueness of the level on a finite-level branch"]
-theorem unique
-    {B : Type uB} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    {K : Type u} [Field K] {L : Type v} [Field L]
-    {M : Type w} [Field M] {K1 : Type u'} [Field K1]
-    [Algebra K L] [Algebra K K1] [Algebra L M]
-    [Algebra B L] [IsFractionRing B L]
-    (p : ℕ) {l l' : ℚ} [Fact p.Prime]
-    (b : FieldExtension.TensorProduct.Branch K L M K1) :
-    IsAtLevel.OnBranch (B := B) p l b →
-      IsAtLevel.OnBranch (B := B) p l' b → l = l' := sorry
 -- Proof strategy: unpack both normalization witnesses.  Their stored field, algebra, fraction-ring,
 -- and DVR proofs are propositionally unique on the fixed branch carriers; align those pins by
 -- proof irrelevance and apply the inner `FiniteLevel.IsAtLevel.unique`.
@@ -342,32 +259,8 @@ def OnBaseChange
 
 namespace OnBaseChange
 
-/-- The global base-change predicate exposes its normalization support. -/
-@[stacks 09F4 "global base-change specification and constructor"]
-theorem spec
-    (B : Type uB) (K : Type u) (L : Type v) (M : Type w)
-    [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    [Field K] [Field L] [Field M]
-    [Algebra B L] [Algebra K L] [IsFractionRing B L]
-    [Algebra L M]
-    (p : ℕ) [Fact p.Prime]
-    (K1 : Type*) [Field K1] [Algebra K K1]
-    (h : OnBaseChange B K L M p K1) :
-    ∃ N : BaseChangeNormalization B K L M K1, N.IsExtension p := sorry
 -- Proof strategy: unfold `IsExtension.OnBaseChange`; this is its defining existential.
 
-/-- Construct a global base-change predicate from normalization support. -/
-@[stacks 09F4 "global base-change constructor"]
-theorem of_spec
-    (B : Type uB) (K : Type u) (L : Type v) (M : Type w)
-    [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    [Field K] [Field L] [Field M]
-    [Algebra B L] [Algebra K L] [IsFractionRing B L]
-    [Algebra L M]
-    (p : ℕ) [Fact p.Prime]
-    (K1 : Type*) [Field K1] [Algebra K K1]
-    (N : BaseChangeNormalization B K L M K1) (hN : N.IsExtension p) :
-    OnBaseChange B K L M p K1 := sorry
 -- Proof strategy: unfold `IsExtension.OnBaseChange` and choose `N` with witness `hN`.
 
 end OnBaseChange
@@ -385,17 +278,6 @@ def AfterBaseChange
   ∃ b : FieldExtension.TensorProduct.Branch K L M K1,
     IsExtension.OnBranch (B := B) p b
 
-/-- A global finite-level base change has a canonical reduced tensor-product branch view. -/
-@[stacks 09F4 "global-to-branch finite-level bridge"]
-theorem OnBaseChange.toAfterBaseChange
-    {B : Type uB} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    {K : Type u} [Field K]
-    {L : Type v} [Field L] [Algebra B L] [Algebra K L] [IsFractionRing B L]
-    {M : Type w} [Field M] [Algebra L M]
-    {p : ℕ} [Fact p.Prime]
-    {K1 : Type*} [Field K1] [Algebra K K1]
-    (h : OnBaseChange B K L M p K1) :
-    AfterBaseChange B K L M p K1 := sorry
 -- Proof strategy: unpack the global normalization `N`.  Its field structures make the reduced base
 -- change a field and the iterated composite a field, so choose the unique maximal branch of the
 -- reduced field.  Use `tensorEquivReduced`, `Branch.quotientFieldEquiv`, and
@@ -420,32 +302,8 @@ def OnBaseChange
 
 namespace OnBaseChange
 
-/-- The exact-level global base-change predicate exposes its normalization support. -/
-@[stacks 09F5 "exact global base-change specification and constructor"]
-theorem spec
-    (B : Type uB) (K : Type u) (L : Type v) (M : Type w)
-    [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    [Field K] [Field L] [Field M]
-    [Algebra B L] [Algebra K L] [IsFractionRing B L]
-    [Algebra L M]
-    (p : ℕ) (l : ℚ) [Fact p.Prime]
-    (K1 : Type*) [Field K1] [Algebra K K1]
-    (h : OnBaseChange B K L M p l K1) :
-    ∃ N : BaseChangeNormalization B K L M K1, N.IsAtLevel p l := sorry
 -- Proof strategy: unfold `IsAtLevel.OnBaseChange`; this is its defining existential.
 
-/-- Construct an exact-level global base-change predicate from normalization support. -/
-@[stacks 09F5 "exact global base-change constructor"]
-theorem of_spec
-    (B : Type uB) (K : Type u) (L : Type v) (M : Type w)
-    [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    [Field K] [Field L] [Field M]
-    [Algebra B L] [Algebra K L] [IsFractionRing B L]
-    [Algebra L M]
-    (p : ℕ) (l : ℚ) [Fact p.Prime]
-    (K1 : Type*) [Field K1] [Algebra K K1]
-    (N : BaseChangeNormalization B K L M K1) (hN : N.IsAtLevel p l) :
-    OnBaseChange B K L M p l K1 := sorry
 -- Proof strategy: unfold `IsAtLevel.OnBaseChange` and choose `N` with witness `hN`.
 
 end OnBaseChange
@@ -465,64 +323,19 @@ def AfterBaseChange
 
 namespace AfterBaseChange
 
-/-- Forgetting the exact level on a branch base change gives the unrefined base-change view. -/
-@[stacks 09F5 "forgetting the level after branch base change"]
-theorem toExtension
-    {B : Type uB} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    {K : Type u} [Field K] {L : Type v} [Field L]
-    {M : Type w} [Field M] {K1 : Type u'} [Field K1]
-    [Algebra K L] [Algebra L M]
-    [Algebra K K1]
-    [Algebra B L] [IsFractionRing B L]
-    (p : ℕ) (l : ℚ) [Fact p.Prime] :
-    AfterBaseChange B K L M p l K1 →
-      IsExtension.AfterBaseChange B K L M p K1 := sorry
 -- Proof strategy: keep the same tensor branch, convert its exact-level witness with
 -- `IsAtLevel.OnBranch.toExtension`, and repackage the branch existential.
 
 end AfterBaseChange
 
-/-- Forgetting an exact level on the global base change gives its finite-level owner. -/
-@[stacks 09F5 "forgetting the level after global base change"]
-theorem OnBaseChange.toExtension
-    {B : Type uB} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    {K : Type u} [Field K]
-    {L : Type v} [Field L] [Algebra B L] [Algebra K L] [IsFractionRing B L]
-    {M : Type w} [Field M] [Algebra L M]
-    {p : ℕ} {l : ℚ} [Fact p.Prime]
-    {K1 : Type*} [Field K1] [Algebra K K1]
-    (h : OnBaseChange B K L M p l K1) :
-    IsExtension.OnBaseChange B K L M p K1 := sorry
 -- Proof strategy: unpack the global normalization `N`, install its proof-local pins, apply the inner
 -- `FiniteLevel.IsAtLevel.toExtension`, retain `N.fractionRing`, and package `N` for the finite-level
 -- global owner.
 
-/-- A global exact-level base change has a canonical reduced tensor-product branch view. -/
-@[stacks 09F5 "global-to-branch exact finite-level bridge"]
-theorem OnBaseChange.toAfterBaseChange
-    {B : Type uB} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    {K : Type u} [Field K]
-    {L : Type v} [Field L] [Algebra B L] [Algebra K L] [IsFractionRing B L]
-    {M : Type w} [Field M] [Algebra L M]
-    {p : ℕ} {l : ℚ} [Fact p.Prime]
-    {K1 : Type*} [Field K1] [Algebra K K1]
-    (h : OnBaseChange B K L M p l K1) :
-    AfterBaseChange B K L M p l K1 := sorry
 -- Proof strategy: repeat the canonical field-branch construction from
 -- `IsExtension.OnBaseChange.toAfterBaseChange`, transporting the exact-level presentation and its
 -- rational level across the quotient/tensor equivalences rather than forgetting the level.
 
-/-- The exact level carried by a fixed global base change is unique. -/
-@[stacks 09F5 "uniqueness of the level after global base change"]
-theorem OnBaseChange.unique
-    {B : Type uB} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    {K : Type u} [Field K]
-    {L : Type v} [Field L] [Algebra B L] [Algebra K L] [IsFractionRing B L]
-    {M : Type w} [Field M] [Algebra L M]
-    {p : ℕ} {l l' : ℚ} [Fact p.Prime]
-    {K1 : Type*} [Field K1] [Algebra K K1]
-    (hl : OnBaseChange B K L M p l K1)
-    (hl' : OnBaseChange B K L M p l' K1) : l = l' := sorry
 -- Proof strategy: unpack both global normalizations, align their proposition-valued field, algebra,
 -- DVR, and fraction-ring pins by proof irrelevance, and apply the inner
 -- `FiniteLevel.IsAtLevel.unique` on the fixed tensor carriers.
@@ -531,17 +344,6 @@ end IsAtLevel
 
 namespace IsExtension
 
-/-- Every global finite-level base change realizes a unique rational level. -/
-@[stacks 09F5 "existence of the level after global base change"]
-theorem OnBaseChange.exists_level
-    {B : Type uB} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    {K : Type u} [Field K]
-    {L : Type v} [Field L] [Algebra B L] [Algebra K L] [IsFractionRing B L]
-    {M : Type w} [Field M] [Algebra L M]
-    {p : ℕ} [Fact p.Prime]
-    {K1 : Type*} [Field K1] [Algebra K K1]
-    (h : OnBaseChange B K L M p K1) :
-    ∃ l : ℚ, IsAtLevel.OnBaseChange B K L M p l K1 := sorry
 -- Proof strategy: unpack the global normalization `N`, apply the inner
 -- `FiniteLevel.IsExtension.exists_level` under its stored pins, and package the resulting level with
 -- the same `N` as an exact-level global base-change witness.

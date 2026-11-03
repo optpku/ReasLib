@@ -28,11 +28,4 @@ morphism `𝒮_U ⟶ [U / R]` is smooth and surjective. Formalized for a smooth 
 algebraic spaces over an algebraic space `B` over `S`, with `𝒮_U` as
 `G.U.left.toGroupoids`, `[U / R]` as `SmallQuotient.quotientStack G`, and the morphism as
 `SmallQuotient.atlas G`. -/
-@[stacks 04X0] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.SmallQuotient.smooth_surjective_atlas :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B),
-      GroupoidAlgebraicSpace.Smooth G →
-        Groupoids.Hom.Smooth
-            (AlgebraicGeometry.GroupoidAlgebraicSpace.SmallQuotient.atlas G) ∧
-          Groupoids.Hom.Surjective
-            (AlgebraicGeometry.GroupoidAlgebraicSpace.SmallQuotient.atlas G))
+

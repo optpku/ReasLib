@@ -38,9 +38,5 @@ variable [Limits.HasBinaryCoproducts
 
 /- Lemma 31.21.6: if the first of two composable immersions of schemes is `H₁`-regular,
 then its canonical conormal transitivity complex is short exact and locally split. -/
-@[stacks 063N] #check
-  (AlgebraicGeometry.IsH1RegularImmersion.conormalTransitivity_isShortExactLocallySplit :
-    ∀ (i : Z ⟶ Y) (j : Y ⟶ X) [IsH1RegularImmersion i] [IsImmersion j],
-      Scheme.Hom.Conormal.Transitivity.IsShortExactLocallySplit i j)
 
 end

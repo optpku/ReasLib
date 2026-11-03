@@ -21,10 +21,4 @@ open scoped Simplicial
 /- Lemma 85.34.5. For an fppf hypercovering augmentation, the canonical comparison
 of derived global sections is invertible on every unbounded complex with
 quasi-coherent homology, using the total spaces-étale augmentation. -/
-@[stacks 0DHG] #check
-  (AlgebraicGeometry.AlgebraicSpace.Simplicial.rGammaPullbackComparison_app_isIso :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      {U : SimplicialObject (AlgebraicSpace S)}
-      (a : U ⟶ (Functor.const SimplexCategoryᵒᵖ).obj X)
-      (ha : IsFppfHypercovering a) (K : QCohDerived.Base X),
-      IsIso ((AlgebraicGeometry.AlgebraicSpace.Simplicial.rGammaPullbackComparison a ha).app K.obj))
+

@@ -21,11 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.Flat
 
-/-- Flatness of scheme morphisms is local on the source for the fpqc precoverage. -/
-instance isLocalAtSourceFpqc :
-    CategoryTheory.MorphismProperty.IsLocalAtSource
-      (@AlgebraicGeometry.Flat :
-        CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.Flat

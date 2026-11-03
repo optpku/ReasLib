@@ -29,12 +29,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace CompleteLocalAlgCat
 
-/-- For a morphism `f : R ⟶ S` of complete local algebras, the induced morphism
-`restrictedCoyoneda S ⟶ restrictedCoyoneda R` is smooth if and only if `S` is a
-finite-variable power series ring over `R` along `f`. -/
-@[stacks 06HL]
-theorem restrictedCoyonedaMap_isSmooth_iff {R S : CompleteLocalAlgCat Λ k} (f : R ⟶ S) :
-    NatTrans.IsSmooth (restrictedCoyonedaMap f) ↔ IsPowerSeriesOver f :=
-  sorry
-
 end CompleteLocalAlgCat

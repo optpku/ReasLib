@@ -109,71 +109,6 @@ theorem degreewise_map_apply
   change (F.map f) x.1 = (F.map f) x.1
   rfl
 
-/-- The inclusion of the degree-`d` stage of `degreewise` into the corresponding
-ambient stage after restricting scalars to `𝒜 0`. -/
-@[stacks 0EKD "degreewise stage inclusion"]
-def degreewiseStageInclusion
-    (F : J ⥤ ModuleCat.{vM} A)
-    (𝒢 : ∀ j : J, ℤ → Submodule ℤ (F.obj j))
-    [∀ j : J, SetLike.GradedSMul 𝒜 (𝒢 j)]
-    (h𝒢 :
-      ∀ ⦃i j : J⦄ (f : i ⟶ j) (d : ℤ) {x : F.obj i},
-        x ∈ 𝒢 i d → F.map f x ∈ 𝒢 j d)
-    (d : ℤ) (j : J) :
-    (degreewise 𝒜 F 𝒢 h𝒢 d).obj j ⟶
-      (ModuleCat.restrictScalars (algebraMap (𝒜 0) A)).obj (F.obj j) :=
-  degreePieceSubtype 𝒜 (F.obj j) (𝒢 j) d
-
-/-- The degreewise stage inclusion acts by the underlying subtype inclusion. -/
-@[simp, stacks 0EKD "degreewise stage inclusion evaluation"]
-theorem degreewiseStageInclusion_apply
-    (F : J ⥤ ModuleCat.{vM} A)
-    (𝒢 : ∀ j : J, ℤ → Submodule ℤ (F.obj j))
-    [∀ j : J, SetLike.GradedSMul 𝒜 (𝒢 j)]
-    (h𝒢 :
-      ∀ ⦃i j : J⦄ (f : i ⟶ j) (d : ℤ) {x : F.obj i},
-        x ∈ 𝒢 i d → F.map f x ∈ 𝒢 j d)
-    (d : ℤ) (j : J) (x : (degreewise 𝒜 F 𝒢 h𝒢 d).obj j) :
-    degreewiseStageInclusion 𝒜 F 𝒢 h𝒢 d j x = x.1 := by
-  change x.1 = x.1
-  rfl
-
-/-- The stage inclusions assemble into a natural transformation from the
-degreewise diagram to the ambient diagram after restriction of scalars. -/
-@[stacks 0EKD "degreewise natural inclusion"]
-def degreewiseInclusion
-    (F : J ⥤ ModuleCat.{vM} A)
-    (𝒢 : ∀ j : J, ℤ → Submodule ℤ (F.obj j))
-    [∀ j : J, SetLike.GradedSMul 𝒜 (𝒢 j)]
-    (h𝒢 :
-      ∀ ⦃i j : J⦄ (f : i ⟶ j) (d : ℤ) {x : F.obj i},
-        x ∈ 𝒢 i d → F.map f x ∈ 𝒢 j d)
-    (d : ℤ) :
-    degreewise 𝒜 F 𝒢 h𝒢 d ⟶
-      F ⋙ ModuleCat.restrictScalars (algebraMap (𝒜 0) A) where
-  app j := degreewiseStageInclusion 𝒜 F 𝒢 h𝒢 d j
-  naturality := by
-    intro i j f
-    apply ModuleCat.hom_ext
-    apply LinearMap.ext
-    intro x
-    rfl
-
-/-- The `j`th component of `degreewiseInclusion` is the degree-piece subtype
-map at that stage. -/
-@[simp, stacks 0EKD "degreewise natural inclusion component"]
-theorem degreewiseInclusion_app
-    (F : J ⥤ ModuleCat.{vM} A)
-    (𝒢 : ∀ j : J, ℤ → Submodule ℤ (F.obj j))
-    [∀ j : J, SetLike.GradedSMul 𝒜 (𝒢 j)]
-    (h𝒢 :
-      ∀ ⦃i j : J⦄ (f : i ⟶ j) (d : ℤ) {x : F.obj i},
-        x ∈ 𝒢 i d → F.map f x ∈ 𝒢 j d)
-    (d : ℤ) (j : J) :
-    (degreewiseInclusion 𝒜 F 𝒢 h𝒢 d).app j =
-      degreewiseStageInclusion 𝒜 F 𝒢 h𝒢 d j := by
-  rfl
-
 /-- The degree-`d` map from the vertex of a degree-preserving cone to one
 stage of the degreewise diagram. -/
 @[stacks 0EKD "degreewise cone leg"]
@@ -325,60 +260,6 @@ theorem degreewiseLimitMap_π
       limit.π (degreewise 𝒜 F 𝒢 h𝒢 d) j = _
   rw [limit.lift_π]
   rfl
-
-/-- The canonical inclusion from the limit of the degreewise diagram into the
-ambient limit after restriction of scalars to `𝒜 0`. -/
-@[stacks 0EKD "degreewise limit inclusion"]
-noncomputable def degreewiseLimitInclusion
-    (F : J ⥤ ModuleCat.{vM} A)
-    (𝒢 : ∀ j : J, ℤ → Submodule ℤ (F.obj j))
-    [∀ j : J, SetLike.GradedSMul 𝒜 (𝒢 j)]
-    (h𝒢 :
-      ∀ ⦃i j : J⦄ (f : i ⟶ j) (d : ℤ) {x : F.obj i},
-        x ∈ 𝒢 i d → F.map f x ∈ 𝒢 j d)
-    (d : ℤ)
-    [HasLimit F]
-    [HasLimit (degreewise 𝒜 F 𝒢 h𝒢 d)]
-    [PreservesLimit F (ModuleCat.restrictScalars (algebraMap (𝒜 0) A))] :
-    limit (degreewise 𝒜 F 𝒢 h𝒢 d) ⟶
-      (ModuleCat.restrictScalars (algebraMap (𝒜 0) A)).obj (limit F) :=
-  limit.lift (F ⋙ ModuleCat.restrictScalars (algebraMap (𝒜 0) A))
-    { pt := limit (degreewise 𝒜 F 𝒢 h𝒢 d)
-      π :=
-        { app := fun j ↦
-            limit.π (degreewise 𝒜 F 𝒢 h𝒢 d) j ≫
-              degreewiseStageInclusion 𝒜 F 𝒢 h𝒢 d j
-          naturality := by
-            intro i j f
-            apply ModuleCat.hom_ext
-            apply LinearMap.ext
-            intro x
-            exact (congrArg (fun y : 𝒢 j d ↦ (y : F.obj j))
-              (ConcreteCategory.congr_hom (limit.w (degreewise 𝒜 F 𝒢 h𝒢 d) f) x)).symm } } ≫
-    (preservesLimitIso (ModuleCat.restrictScalars (algebraMap (𝒜 0) A)) F).inv
-
-/-- Projecting `degreewiseLimitInclusion` to a stage is the degreewise limit
-projection followed by the stage inclusion. -/
-@[simp, reassoc, stacks 0EKD "degreewise limit inclusion projection"]
-theorem degreewiseLimitInclusion_π
-    (F : J ⥤ ModuleCat.{vM} A)
-    (𝒢 : ∀ j : J, ℤ → Submodule ℤ (F.obj j))
-    [∀ j : J, SetLike.GradedSMul 𝒜 (𝒢 j)]
-    (h𝒢 :
-      ∀ ⦃i j : J⦄ (f : i ⟶ j) (d : ℤ) {x : F.obj i},
-        x ∈ 𝒢 i d → F.map f x ∈ 𝒢 j d)
-    (d : ℤ)
-    [HasLimit F]
-    [HasLimit (degreewise 𝒜 F 𝒢 h𝒢 d)]
-    [PreservesLimit F (ModuleCat.restrictScalars (algebraMap (𝒜 0) A))]
-    (j : J) :
-    degreewiseLimitInclusion 𝒜 F 𝒢 h𝒢 d ≫
-        (ModuleCat.restrictScalars (algebraMap (𝒜 0) A)).map (limit.π F j) =
-      limit.π (degreewise 𝒜 F 𝒢 h𝒢 d) j ≫
-        degreewiseStageInclusion 𝒜 F 𝒢 h𝒢 d j := by
-  dsimp only [degreewiseLimitInclusion]
-  rw [Category.assoc, preservesLimitIso_inv_π]
-  exact limit.lift_π _ j
 
 namespace PNat
 

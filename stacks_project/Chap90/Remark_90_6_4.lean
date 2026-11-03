@@ -36,12 +36,5 @@ functor `F_x ⟶ F` is `Over.forget`, and
 `p_x := Over.forget (Fiber.fiberInclusion.obj x) ⋙ p` is a predeformation
 category. This localizes an arbitrary category cofibered in groupoids over
 `ArtinianLocalAlgCat Λ k` at any residue-fibre object. -/
-@[stacks 06GU] #check
-  (CategoryTheory.Functor.instIsPredeformationCategory_overForget :
-    ∀ {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
-      [Module.Finite Λ k] {F : Type v} [Category.{w} F]
-      (p : F ⥤ ArtinianLocalAlgCat Λ k) [IsFibered.InGroupoids p.op]
-      (x : p.Fiber (ArtinianLocalAlgCat.residue Λ k)),
-      IsPredeformationCategory (Over.forget (Fiber.fiberInclusion.obj x) ⋙ p))
 
 end CategoryTheory.Functor

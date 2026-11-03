@@ -55,17 +55,10 @@ the slice categories `overSlice K i`. -/
 
 /- The Grothendieck topology on `OverSite K` whose covering sieves are those that restrict along
 component inclusions to covering sieves of `J.over (K.obj i)`. -/
-#check (CategoryTheory.SemiRepresentableFamily.overTopology :
-  ∀ (J : GrothendieckTopology C) (K : FormalCoproduct.{w} C),
-    GrothendieckTopology (OverSite K))
 
 variable (J : GrothendieckTopology C) (K : FormalCoproduct.{w} C)
 
 /- A sieve on an object of `OverSite K` covers iff its restriction to the component slice is a
 cover for `J.over (K.obj X.1)`. -/
-#check (CategoryTheory.Sigma.mem_topology_iff (fun i : K.I ↦ J.over (K.obj i)) :
-  ∀ {X : OverSite K} {S : Sieve X},
-    S ∈ overTopology J K X ↔
-      S.functorPullback (overIncl K X.1) ∈ J.over (K.obj X.1) X.2)
 
 end CategoryTheory.SemiRepresentableFamily

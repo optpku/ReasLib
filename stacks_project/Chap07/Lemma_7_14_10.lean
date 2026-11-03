@@ -20,5 +20,3 @@ Lemma 7.14.10 is the site-facing singleton-cover consequence of representable fl
 theorem is needed.
 -/
 
-@[stacks 08H2] #check CategoryTheory.StructuredArrow.nonempty_of_representablyFlat
-#check CategoryTheory.RepresentablyFlat.existsCoveringFamily

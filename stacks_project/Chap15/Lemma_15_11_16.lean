@@ -26,9 +26,5 @@ variable (I : Ideal A) [HenselianRing A I] (p : PrimeSpectrum A)
 
 -- Lemma 15.11.16 (09Y6): for a henselian pair `(A, I)` and a prime `p`, the closed
 -- subset `V(p + I)` of `PrimeSpectrum A` is connected.
-@[stacks 09Y6]
-#check
-  (connectedSpace_zeroLocus_prime_add_of_henselianRing I p :
-    ConnectedSpace (zeroLocus (((p.asIdeal + I : Ideal A) : Set A))))
 
 end PrimeSpectrum

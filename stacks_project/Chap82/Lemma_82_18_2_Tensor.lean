@@ -24,20 +24,3 @@ open AlgebraicGeometry.AlgebraicSpace.Hom
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.firstChernClassCap_tensor :
-    ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-      [UniversallyCatenary B] [IsQuasiSeparated B] (f : X ⟶ B)
-      [QuasiSeparated f] [LocallyOfFiniteType f] (δ : Points B → ℤ)
-      [IsDimensionFunction δ] (L N : X.Modules) [isInvertibleObject L]
-      [isInvertibleObject N] (k : ℤ) (α : cycleGroup f δ (k + 1)),
-      firstChernClassCap f δ L k α + firstChernClassCap f δ N k α =
-        firstChernClassCap f δ (L ⊗ N) k α)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.firstChernClassCap_tensorUnit :
-    ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-      [UniversallyCatenary B] [IsQuasiSeparated B] (f : X ⟶ B)
-      [QuasiSeparated f] [LocallyOfFiniteType f] (δ : Points B → ℤ)
-      [IsDimensionFunction δ] (k : ℤ) (α : cycleGroup f δ (k + 1)),
-      firstChernClassCap f δ (𝟙_ X.Modules) k α = 0)

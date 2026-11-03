@@ -25,6 +25,4 @@ property of morphisms of algebraic spaces that is stable under base change
 `P` if for every `U` in `Ob((Sch/S)_fppf)` and any `y : GroupoidsOver.slice U ⟶ Y`
 the representing morphism `fy : Fy ⟶ AlgebraicSpace.ofOver U` of diagram 94.9.1.1
 (`RepresentsBaseChange f y Fy fy`) has property `P`. -/
-@[stacks 03YK] #check
-  (AlgebraicGeometry.Groupoids.Hom.has : ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S},
-    MorphismProperty (AlgebraicSpace S) → (X ⟶ Y) → Prop)
+

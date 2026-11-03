@@ -30,26 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Every field-valued fibre of the absolute canonical morphism of a
-quasi-compact, absolutely quasi-separated algebraic space with vanishing first
-cohomology on quasi-coherent modules has at most one point. -/
-instance subsingleton_points_toSpecAFiber {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    [HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u})]
-    [HasVanishingH1 X] {K : Type u} [Field K]
-    (φ : globalSectionsRing X ⟶ CommRingCat.of K) :
-    Subsingleton (Points (pullback (specMapSpecZ φ) (toSpecA X))) :=
-  sorry
-
-/-- The absolute canonical morphism of a quasi-compact, absolutely
-quasi-separated algebraic space with vanishing first cohomology on
-quasi-coherent modules is universally injective. -/
-instance universallyInjective_toSpecA {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    [HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u})]
-    [HasVanishingH1 X] : UniversallyInjective (toSpecA X) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

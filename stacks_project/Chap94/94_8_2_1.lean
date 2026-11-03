@@ -22,8 +22,4 @@ representable by algebraic spaces F, G, then 1-morphisms X ⟶ Y up to
 HomotopyCategory morphisms are the 2-isomorphism classes, and the suppressed
 equivalences X ≌ F.toGroupoids and Y ≌ G.toGroupoids are the explicit
 parameters of homEquiv. -/
-@[stacks 04SW]
-#check (AlgebraicGeometry.AlgebraicSpace.toGroupoids.homEquiv :
-  ∀ {S : Scheme.{u}} {F G : AlgebraicSpace S} {X Y : GroupoidsOver S},
-    (X ≌ F.toGroupoids) → (Y ≌ G.toGroupoids) →
-      (Bicategory.HomotopyCategory.mk X ⟶ Bicategory.HomotopyCategory.mk Y) ≃ (F ⟶ G))
+

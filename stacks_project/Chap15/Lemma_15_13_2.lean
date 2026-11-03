@@ -29,8 +29,5 @@ open CategoryTheory
 @[stacks 09ZL "reduction modulo the henselian ideal"]
 #check @CommAlgCat.FiniteEtale.reduction
 
-@[stacks 09ZL "Lemma 15.13.2"]
-#check @CommAlgCat.FiniteEtale.reduction_isEquivalence
-
 #print axioms CommAlgCat.FiniteEtale.reduction
-#print axioms CommAlgCat.FiniteEtale.reduction_isEquivalence
+

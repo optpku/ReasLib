@@ -22,13 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.NaiveCotangent
 
-/-- For an immersion of schemes, the naive cotangent complex is isomorphic in the derived
-category to the conormal sheaf placed in degree zero and shifted by one. -/
-theorem isomorphicConormalShift {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] :
-    IsIsomorphic
-      (DerivedCategory.Q.obj (AlgebraicGeometry.Scheme.Hom.naiveCotangent i))
-      ((shiftFunctor (DerivedCategory Z.Modules) (1 : ℤ)).obj
-        ((DerivedCategory.singleFunctor Z.Modules (0 : ℤ)).obj
-          (AlgebraicGeometry.Scheme.Hom.conormalSheaf i))) := sorry
-
 end AlgebraicGeometry.Scheme.Hom.NaiveCotangent

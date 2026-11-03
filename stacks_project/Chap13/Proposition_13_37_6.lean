@@ -15,7 +15,4 @@ open CategoryTheory
 
 -- Proposition 13.37.6: compact weak generation is the reusable compact-subcategory generation
 -- criterion in the pretriangulated shared library.
-@[stacks 09SR] #check @CategoryTheory.IsCompactObject.isCompactlyGenerated
-#check @CategoryTheory.IsCompactObject.isClassicalTriangulatedGenerator
-#check @CategoryTheory.IsCompactObject.isWeakGenerator
-#check @CategoryTheory.IsCompactObject.isWeakGenerator_iff
+

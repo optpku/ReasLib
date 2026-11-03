@@ -32,11 +32,4 @@ namespace LocalizedModule.Away.Cech.Alternating.Cohomology
 
 variable {R : Type u} [CommRing R]
 
-/-- Lemma 15.31.1 (Stacks tag `0G6L`): the extended alternating
-Cech complex of a Koszul-regular family has zero cohomology outside its top degree. -/
-@[stacks 0G6L "Lemma 15.31.1"]
-theorem isZero_of_isKoszulRegularSequence {r : ℕ} (f : Fin r → R)
-    (h : RingTheory.Sequence.IsKoszulRegularSequence f) (q : ℕ) (hq : q ≠ r) :
-    IsZero ((Alternating.extended f R).homology q) := sorry
-
 end LocalizedModule.Away.Cech.Alternating.Cohomology

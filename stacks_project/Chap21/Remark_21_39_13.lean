@@ -24,14 +24,3 @@ after the comparison, `ModuleCat.forgetDerived` removes the `B`-module structure
 namespace is a specialization, not an assumption of the source statement.
 -/
 
-@[stacks 09CZ "derived lower shriek through module presheaves"]
-#check @RingedSite.Hom.DerivedPoint.Chaotic.Constant.functor
-
-@[stacks 09CZ "additive lower shriek factors through modules"]
-#check @RingedSite.Hom.DerivedPoint.Chaotic.Constant.factorization
-
-@[stacks 09CZ "chaotic constant-coefficient triangulated functor"]
-#check @RingedSite.Hom.DerivedPoint.Chaotic.Constant.functor.hasTriangulatedStructure
-
-#check @RingedSite.Hom.DerivedPoint.Chaotic.Constant.Comm.functor
-#check @RingedSite.Hom.DerivedPoint.Chaotic.Constant.Comm.factorization

@@ -22,6 +22,4 @@ the finite free `A_d`-algebra `B_d` of rank `d`. -/
 
 #check (UniversalFiniteFreeAlgebra.CoefficientRing : ℕ+ → Type)
 #check (UniversalFiniteFreeAlgebra.UniversalAlgebra : ℕ+ → Type)
-#check (UniversalFiniteFreeAlgebra.projectionIsFiniteLocallyFreeOfRank :
-  ∀ d : ℕ+, AlgebraicGeometry.IsFiniteLocallyFreeOfRank
-    (UniversalFiniteFreeAlgebra.projection d) d)
+

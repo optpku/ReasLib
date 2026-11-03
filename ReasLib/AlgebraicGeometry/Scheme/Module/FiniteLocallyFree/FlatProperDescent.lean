@@ -30,17 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.FlatDescent
 
-/-- A finite locally free module on the source of a flat proper morphism to a normal
-Noetherian scheme descends to the base if it is free after base change to every height-one
-stalk spectrum and the structure-sheaf pushforward map is an isomorphism. -/
-theorem existsFiniteLocallyFreePullback
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [IsProper f] [IsNoetherian S]
-    (hSnormal : S.isNormal)
-    [IsIso (RingedSpace.Hom.commRingSheafPushforwardMap f.toShHom)]
-    (E : X.Modules) [E.IsFiniteLocallyFree]
-    (hfree : ∀ s : S, ringKrullDim (S.presheaf.stalk s) = 1 →
-      ((Scheme.Modules.pullback (pullback.fst f (S.fromSpecStalk s))).obj E).IsFree) :
-    ∃ (F : S.Modules) (_ : F.IsFiniteLocallyFree),
-      Nonempty (E ≅ (Scheme.Modules.pullback f).obj F) := sorry
-
 end AlgebraicGeometry.Scheme.Hom.FlatDescent

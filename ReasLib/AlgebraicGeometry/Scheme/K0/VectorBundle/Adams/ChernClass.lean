@@ -24,12 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.VectorBundleK0
 
-/-- The second Adams operation multiplies the degree-`i` total Chern-class component
-of a vector-bundle `K₀` class by `2 ^ i`. -/
-theorem totalChernClass_adamsTwo_apply {S X : Scheme.{u}} (δ : S → ℤ) (p : X ⟶ S)
-    [UniversallyCatenary S] [IsDimensionFunction δ] [LocallyOfFiniteType p]
-    (classes : ChernClass.Theory δ p) (α : VectorBundleK0 X) (i : ℕ) :
-    totalChernClass δ p classes (adamsTwo X α) i =
-      (2 ^ i : ℕ) • totalChernClass δ p classes α i := sorry
-
 end AlgebraicGeometry.Scheme.VectorBundleK0

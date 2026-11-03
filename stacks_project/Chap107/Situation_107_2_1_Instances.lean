@@ -26,7 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-#check (AlgebraicGeometry.AlgebraicStack.base : ∀ (S : Scheme.{u}),
-  AlgebraicStack (FiberedCategoryOver.Groupoids.base.{u + 1, u, u + 1} (Over S)))
-
 end AlgebraicGeometry.AlgebraicStack

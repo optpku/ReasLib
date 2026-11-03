@@ -43,39 +43,11 @@ def DiagonalIsPerfect (f : A →+* B) : Prop :=
 def DiagonalHasFiniteTorDimension (f : A →+* B) : Prop :=
   (@Algebra.tensorSquareMultiplication A B _ _ f.toAlgebra).HasFiniteTorDimension
 
-/-- The map-first perfect-diagonal predicate specializes to tensor-square multiplication for an
-ambient algebra. -/
-theorem diagonalIsPerfect_algebraMap
-    (A : Type u) (B : Type v) [CommRing A] [CommRing B] [Algebra A B] :
-    (algebraMap A B).DiagonalIsPerfect ↔
-      (Algebra.tensorSquareMultiplication A B).IsPerfectRingMap := sorry
-
-/-- The map-first finite-Tor diagonal predicate specializes to tensor-square multiplication for an
-ambient algebra. -/
-theorem diagonalHasFiniteTorDimension_algebraMap
-    (A : Type u) (B : Type v) [CommRing A] [CommRing B] [Algebra A B] :
-    (algebraMap A B).DiagonalHasFiniteTorDimension ↔
-      (Algebra.tensorSquareMultiplication A B).HasFiniteTorDimension := sorry
-
 namespace DiagonalIsPerfect
-
-/-- The algebra structure induced by a map with perfect diagonal has perfect tensor-square
-multiplication. -/
-theorem toAlgebra {f : A →+* B} (hf : f.DiagonalIsPerfect) :
-    (@Algebra.tensorSquareMultiplication A B _ _ f.toAlgebra).IsPerfectRingMap := sorry
-
-/-- A perfect diagonal has finite Tor dimension. -/
-theorem hasFiniteTorDimension {f : A →+* B} (hf : f.DiagonalIsPerfect) :
-    f.DiagonalHasFiniteTorDimension := sorry
 
 end DiagonalIsPerfect
 
 namespace DiagonalHasFiniteTorDimension
-
-/-- The algebra structure induced by a map whose diagonal has finite Tor dimension has the same
-property for tensor-square multiplication. -/
-theorem toAlgebra {f : A →+* B} (hf : f.DiagonalHasFiniteTorDimension) :
-    (@Algebra.tensorSquareMultiplication A B _ _ f.toAlgebra).HasFiniteTorDimension := sorry
 
 end DiagonalHasFiniteTorDimension
 

@@ -26,12 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.ProjectiveSpace
 
-/-- The pullback of the derived Beilinson generator along a quasi-compact immersion into
-projective space weakly generates derived modules with quasicoherent cohomology on the source. -/
-theorem pullbackDerivedBeilinsonGenerator_isWeakGenerator
-    (A : Type u) [CommRing A] (n : ℕ) {X : Scheme.{u}}
-    (i : X ⟶ scheme A n) [QuasiCompact i] [IsImmersion i] :
-    IsWeakGenerator
-      ((Scheme.DerivedQCoh.pullback i).obj (derivedBeilinsonGenerator A n)) := sorry
-
 end AlgebraicGeometry.ProjectiveSpace

@@ -21,6 +21,4 @@ variable (B : J ⥤ Type (max u v))
 
 /- Lemma 19.2.3 (05NR): for a finite set `A`, the canonical map
 `colim_j Hom(A, B.obj j) → Hom(A, colim_j B.obj j)` is bijective. -/
-@[stacks 05NR] #check
-  (CategoryTheory.Types.colimitPost_bijective_of_finite A B :
-    Function.Bijective (colimit.post B (coyoneda.obj (op A))))
+

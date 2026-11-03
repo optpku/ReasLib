@@ -39,65 +39,9 @@ variable [Functor.RightDerived.EverywhereDefined F.toBoundedBelowDerived
 
 namespace First
 
-/-- The cohomology of the first filtered total of a mapped Cartan--Eilenberg resolution
-computes the cohomology of the total right-derived value. -/
-@[stacks 015J "first filtered Cartan-Eilenberg total abutment"]
-noncomputable def filteredTotalHomologyIso (n : ℤ) :
-    (HomologicalComplex₂.First.Filtration.total (I.mapBicomplex F)).underlying.homology n ≅
-      Functor.RightDerived.Bounded.cohomology F Q K n :=
-  (HomologicalComplex.homologyFunctor B (up ℤ) n).mapIso
-      (eqToIso (HomologicalComplex₂.First.Filtration.total_underlying (I.mapBicomplex F))) ≪≫
-    MappedTotal.homologyIso I F Q n
-
-/-- The forward first-filtered abutment comparison first forgets the filtration and then uses
-the total right-derived comparison. -/
-@[simp]
-theorem filteredTotalHomologyIso_hom (n : ℤ) :
-    (filteredTotalHomologyIso I F Q n).hom =
-      (HomologicalComplex.homologyFunctor B (up ℤ) n).map
-          (eqToIso (HomologicalComplex₂.First.Filtration.total_underlying (I.mapBicomplex F))).hom ≫
-        (MappedTotal.homologyIso I F Q n).hom := sorry
-
-/-- The inverse first-filtered abutment comparison first uses the inverse total right-derived
-comparison and then restores the filtered-total presentation. -/
-@[simp]
-theorem filteredTotalHomologyIso_inv (n : ℤ) :
-    (filteredTotalHomologyIso I F Q n).inv =
-      (MappedTotal.homologyIso I F Q n).inv ≫
-        (HomologicalComplex.homologyFunctor B (up ℤ) n).map
-          (eqToIso (HomologicalComplex₂.First.Filtration.total_underlying (I.mapBicomplex F))).inv := sorry
-
 end First
 
 namespace Second
-
-/-- The cohomology of the second filtered total of a mapped Cartan--Eilenberg resolution
-computes the cohomology of the same total right-derived value. -/
-@[stacks 015J "second filtered Cartan-Eilenberg total abutment"]
-noncomputable def filteredTotalHomologyIso (n : ℤ) :
-    (HomologicalComplex₂.Second.Filtration.total (I.mapBicomplex F)).underlying.homology n ≅
-      Functor.RightDerived.Bounded.cohomology F Q K n :=
-  (HomologicalComplex.homologyFunctor B (up ℤ) n).mapIso
-      (eqToIso (HomologicalComplex₂.Second.Filtration.total_underlying (I.mapBicomplex F))) ≪≫
-    MappedTotal.homologyIso I F Q n
-
-/-- The forward second-filtered abutment comparison first forgets the filtration and then uses
-the total right-derived comparison. -/
-@[simp]
-theorem filteredTotalHomologyIso_hom (n : ℤ) :
-    (filteredTotalHomologyIso I F Q n).hom =
-      (HomologicalComplex.homologyFunctor B (up ℤ) n).map
-          (eqToIso (HomologicalComplex₂.Second.Filtration.total_underlying (I.mapBicomplex F))).hom ≫
-        (MappedTotal.homologyIso I F Q n).hom := sorry
-
-/-- The inverse second-filtered abutment comparison first uses the inverse total right-derived
-comparison and then restores the filtered-total presentation. -/
-@[simp]
-theorem filteredTotalHomologyIso_inv (n : ℤ) :
-    (filteredTotalHomologyIso I F Q n).inv =
-      (MappedTotal.homologyIso I F Q n).inv ≫
-        (HomologicalComplex.homologyFunctor B (up ℤ) n).map
-          (eqToIso (HomologicalComplex₂.Second.Filtration.total_underlying (I.mapBicomplex F))).inv := sorry
 
 end Second
 

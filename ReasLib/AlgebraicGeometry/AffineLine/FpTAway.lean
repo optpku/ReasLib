@@ -58,11 +58,4 @@ def structureRingHom (p : ℕ) [Fact p.Prime] : baseRing p →+* coordRing p :=
 def toBase (p : ℕ) [Fact p.Prime] : total p ⟶ base p :=
   Spec.map (CommRingCat.ofHom (structureRingHom p))
 
-/-- For a prime `p`, the affine scheme with coordinate ring `(ZMod p)[t][x]` localized
-at `x * (x - t) * (t * x - 1)` contains a closed subscheme finite and surjective over
-`Spec (Polynomial (ZMod p))` under its structural morphism. -/
-theorem exists_isClosedImmersion_isFinite_surjective (p : ℕ) [Fact p.Prime] :
-    ∃ (Z : Scheme) (i : Z ⟶ total p),
-      IsClosedImmersion i ∧ IsFinite (i ≫ toBase p) ∧ Surjective (i ≫ toBase p) := sorry
-
 end AlgebraicGeometry.FpTAwayAffineLine

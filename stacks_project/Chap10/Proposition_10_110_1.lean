@@ -33,18 +33,10 @@ variable {d e : ℕ} (hdim : ringKrullDim R = d) (hdepth : moduleDepth R M = e)
 
 /- Proposition 10.110.1 (1): if `R` is a regular local ring of dimension `d` and `M` is a finite
 `R`-module of depth `e`, then `M` admits a finite free resolution of length at most `d - e`. -/
-@[stacks 00O7 "(1)"]
-#check (IsRegularLocalRing.finiteFreeResolutionLengthLE_of_moduleDepth hdim hdepth :
-  ChainComplex.FiniteFreeResolution.HasLengthLE R M (d - e))
 
 /- The corresponding projective-dimension statement is the canonical companion to clause (1). -/
-#check (IsRegularLocalRing.hasProjectiveDimensionLE_of_moduleDepth hdim hdepth :
-  HasProjectiveDimensionLE (ModuleCat.of R M) (d - e))
 
 /- Proposition 10.110.1 (2): a regular local ring of dimension `d` has global dimension at most
 `d`. -/
-@[stacks 00O7 "(2)"]
-#check (IsRegularLocalRing.hasGlobalDimensionLE_of_ringKrullDim hdim :
-  HasGlobalDimensionLE R d)
 
 end

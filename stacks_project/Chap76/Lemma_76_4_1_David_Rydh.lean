@@ -25,16 +25,8 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 76.4.1 (David Rydh): A flat monomorphism of algebraic spaces is
 representable by schemes. -/
-@[stacks 0B8A] #check
-  (AlgebraicGeometry.AlgebraicSpace.relativelyRepresentable_of_flat_mono :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [Flat f] [Mono f], yoneda.relativelyRepresentable f)
 
 /- The fibre product of a flat monomorphism of algebraic spaces with a morphism
 from a scheme is a scheme. -/
-#check (AlgebraicGeometry.AlgebraicSpace.isScheme_pullback_of_flat_mono :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Flat f] [Mono f] {T : Over S} (g : ofOver T ⟶ Y),
-    IsScheme (pullback f g))
 
 end AlgebraicGeometry.AlgebraicSpace

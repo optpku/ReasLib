@@ -30,10 +30,5 @@ stack and `f : Y ⟶ X` is locally of finite type, then there exists a smooth
 surjective morphism `V ⟶ Y` whose source is a universally catenary scheme,
 hence `Y` is pseudo-catenary. Local Noetherianity of `X` follows from its
 pseudo-catenary hypothesis. -/
-@[stacks 0DRW] #check
-  (AlgebraicGeometry.AlgebraicStack.IsPseudoCatenary.of_locallyOfFiniteType :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] [IsPseudoCatenary X]
-      (f : Y ⟶ X) [LocallyOfFiniteType f], IsPseudoCatenary Y)
 
 end AlgebraicGeometry.AlgebraicStack

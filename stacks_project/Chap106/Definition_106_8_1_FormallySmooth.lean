@@ -28,30 +28,7 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-#check (AlgebraicGeometry.AlgebraicStack.FormallySmooth :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y], (X ⟶ Y) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.formallySmooth_iff :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y),
-    FormallySmooth f ↔ Groupoids.Hom.FormallySmoothOnObjects f)
-
 namespace FormallySmooth
-
-#check (AlgebraicGeometry.AlgebraicStack.FormallySmooth.id :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X],
-    FormallySmooth (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicStack.FormallySmooth.of_onObjects :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [Groupoids.Hom.FormallySmoothOnObjects f], FormallySmooth f)
-
-#check (AlgebraicGeometry.AlgebraicStack.FormallySmooth.spec :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [FormallySmooth f],
-    Groupoids.Hom.FormallySmoothOnObjects f)
 
 end FormallySmooth
 

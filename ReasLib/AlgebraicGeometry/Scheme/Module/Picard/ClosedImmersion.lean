@@ -31,11 +31,4 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X Z : Scheme.{u}}
 
-/-- Pullback along a closed immersion into a Noetherian scheme of topological
-Krull dimension at most one is surjective on Picard groups. -/
-theorem picardPullback_surjective_of_isClosedImmersion
-    (i : Z ⟶ X) [IsClosedImmersion i] [TopologicalSpace.NoetherianSpace X]
-    (hdim : topologicalKrullDim X ≤ 1) :
-    Function.Surjective (Scheme.Hom.picardPullback i) := sorry
-
 end AlgebraicGeometry.Scheme.Hom

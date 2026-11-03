@@ -78,10 +78,6 @@ variable {S : ShortComplex (ModuleCat R)}
 def row (H : Horseshoe S) : ShortComplex (ChainComplex (ModuleCat R) ℕ) :=
   ShortComplex.mk H.iota H.pi H.zero
 
-/-- The underlying resolving row of a horseshoe is short exact. -/
-@[stacks 00M0 "projective horseshoe for Tor"]
-theorem row_shortExact (H : Horseshoe S) : H.row.ShortExact := sorry
-
 end
 
 section Tensor
@@ -95,12 +91,6 @@ noncomputable def tensorRightRow (H : Horseshoe S) (M : ModuleCat R) :
     ShortComplex (ChainComplex (ModuleCat R) ℕ) :=
   H.row.map
     ((CategoryTheory.MonoidalCategory.tensorRight M).mapHomologicalComplex (ComplexShape.down ℕ))
-
-/-- Tensoring a degreewise split horseshoe row on the right preserves its
-short exactness. -/
-@[stacks 00M0 "Tor exact sequence"]
-theorem tensorRightRow_shortExact (H : Horseshoe S) (M : ModuleCat R) :
-    (H.tensorRightRow M).ShortExact := sorry
 
 end Tensor
 

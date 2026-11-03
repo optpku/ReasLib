@@ -18,6 +18,4 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X S : Scheme.{u}} (F : X.Modules) (f : X ⟶ S) (s : S)
 
-#check (Impurity F f s : Type (u + 1))
-
 end AlgebraicGeometry.Scheme.Modules

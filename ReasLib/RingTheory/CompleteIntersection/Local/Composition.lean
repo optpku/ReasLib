@@ -12,8 +12,4 @@ public import ReasLib.RingTheory.CompleteIntersection.Local.RingHom
 
 namespace RingHom.IsLocalCompleteIntersection
 
-/-- Local complete-intersection ring maps are stable under composition. -/
-theorem stableUnderComposition :
-    RingHom.StableUnderComposition (@RingHom.IsLocalCompleteIntersection) := sorry
-
 end RingHom.IsLocalCompleteIntersection

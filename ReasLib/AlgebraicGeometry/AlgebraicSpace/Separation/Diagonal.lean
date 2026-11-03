@@ -49,13 +49,6 @@ private theorem diagonal_presheaf_of_diag {S : Scheme.{u}}
   letI := MorphismProperty.relative_isStableUnderBaseChange P (F := yoneda)
   exact MorphismProperty.of_isPullback (diagonal_isPullback_diag f) h
 
-/-- The diagonal of an algebraic space over a scheme is representably locally of finite type. -/
-@[stacks 02X4]
-theorem locallyOfFiniteType_diag {S : Scheme.{u}} (F : AlgebraicSpace S) :
-    (MorphismProperty.over (@AlgebraicGeometry.LocallyOfFiniteType :
-        MorphismProperty Scheme.{u})).presheaf (diag F) :=
-  sorry
-
 /-- The diagonal of an algebraic space over a scheme is representably a monomorphism. -/
 @[stacks 02X4]
 theorem monomorphisms_diag {S : Scheme.{u}} (F : AlgebraicSpace S) :
@@ -76,19 +69,6 @@ theorem isSeparated_diag {S : Scheme.{u}} (F : AlgebraicSpace S) :
   haveI : Mono snd.left := (monomorphisms_diag F).property ξ fst snd sq
   exact inferInstanceAs (AlgebraicGeometry.IsSeparated snd.left)
 
-/-- The diagonal of an algebraic space over a scheme is representably locally of finite type
-and locally quasi-finite. -/
-@[stacks 02X4]
-theorem locallyQuasiFinite_diag {S : Scheme.{u}} (F : AlgebraicSpace S) :
-    (MorphismProperty.over (@AlgebraicGeometry.LocallyOfFiniteType ⊓
-      @AlgebraicGeometry.LocallyQuasiFinite : MorphismProperty Scheme.{u})).presheaf (diag F) := by
-  refine ⟨F.representableDiagonal, ?_⟩
-  intro U V ξ fst snd sq
-  haveI : AlgebraicGeometry.LocallyOfFiniteType snd.left :=
-    (locallyOfFiniteType_diag F).property ξ fst snd sq
-  haveI : Mono snd.left := (monomorphisms_diag F).property ξ fst snd sq
-  exact ⟨inferInstance, inferInstance⟩
-
 /-- The relative diagonal of a morphism of algebraic spaces over a scheme is representable
 by schemes. -/
 @[stacks 03HK]
@@ -96,16 +76,6 @@ theorem relativelyRepresentable_diagonal {S : Scheme.{u}} {X Y : AlgebraicSpace 
     (f : X ⟶ Y) :
     yoneda.relativelyRepresentable (pullback.diagonal (C := (Over S)ᵒᵖ ⥤ Type u) f) := by
   exact MorphismProperty.of_isPullback (diagonal_isPullback_diag f) X.representableDiagonal
-
-/-- The relative diagonal of a morphism of algebraic spaces over a scheme is representably
-locally of finite type. -/
-@[stacks 03HK]
-theorem locallyOfFiniteType_diagonal {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) :
-    (MorphismProperty.over (@AlgebraicGeometry.LocallyOfFiniteType :
-        MorphismProperty Scheme.{u})).presheaf
-      (pullback.diagonal (C := (Over S)ᵒᵖ ⥤ Type u) f) := by
-  exact diagonal_presheaf_of_diag f (locallyOfFiniteType_diag X)
 
 /-- The relative diagonal of a morphism of algebraic spaces over a scheme is representably
 a monomorphism. -/
@@ -125,16 +95,6 @@ theorem isSeparated_diagonal {S : Scheme.{u}} {X Y : AlgebraicSpace S}
         MorphismProperty Scheme.{u})).presheaf
       (pullback.diagonal (C := (Over S)ᵒᵖ ⥤ Type u) f) := by
   exact diagonal_presheaf_of_diag f (isSeparated_diag X)
-
-/-- The relative diagonal of a morphism of algebraic spaces over a scheme is representably
-locally of finite type and locally quasi-finite. -/
-@[stacks 03HK]
-theorem locallyQuasiFinite_diagonal {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) :
-    (MorphismProperty.over (@AlgebraicGeometry.LocallyOfFiniteType ⊓
-      @AlgebraicGeometry.LocallyQuasiFinite : MorphismProperty Scheme.{u})).presheaf
-      (pullback.diagonal (C := (Over S)ᵒᵖ ⥤ Type u) f) := by
-  exact diagonal_presheaf_of_diag f (locallyQuasiFinite_diag X)
 
 /-- The relative diagonal of a separated morphism of algebraic spaces is a closed immersion. -/
 instance instIsClosedImmersion_pullbackDiagonal {S : Scheme.{u}}

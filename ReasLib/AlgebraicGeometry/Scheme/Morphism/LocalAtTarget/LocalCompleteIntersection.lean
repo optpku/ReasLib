@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.LocallyOfType
 
-/-- Local complete-intersection morphisms of schemes are local on the target for the
-fpqc precoverage. -/
-instance isLocalCompleteIntersection_isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      ((fun _ _ f ↦ AlgebraicGeometry.LocallyOfType RingHom.IsLocalCompleteIntersection f) :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.LocallyOfType

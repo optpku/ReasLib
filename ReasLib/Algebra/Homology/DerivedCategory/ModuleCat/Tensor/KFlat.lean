@@ -31,18 +31,4 @@ namespace CategoryTheory.DerivedCategory.DerivedTensor.Bifunctor
 
 variable {R : Type u} [CommRing R]
 
-/-- A K-flat left factor makes the ordinary tensor complex compute the two-variable derived
-tensor product. -/
-@[stacks 064M "K-flat left factor computes derived tensor"]
-theorem counitAppOfComplex_isIso_of_isKFlat_left
-    (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.IsKFlatOver) :
-    IsIso (counitAppOfComplex K L) := sorry
-
-/-- A K-flat right factor makes the ordinary tensor complex compute the two-variable derived
-tensor product. -/
-@[stacks 064M "K-flat right factor computes derived tensor"]
-theorem counitAppOfComplex_isIso_of_isKFlat_right
-    (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : L.IsKFlatOver) :
-    IsIso (counitAppOfComplex K L) := sorry
-
 end CategoryTheory.DerivedCategory.DerivedTensor.Bifunctor

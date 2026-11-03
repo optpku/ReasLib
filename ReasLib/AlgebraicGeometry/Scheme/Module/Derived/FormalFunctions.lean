@@ -27,14 +27,4 @@ open RingedSite.Hom.ModuleDerived
 
 variable {X S : Scheme.{u}}
 
-/-- Derived pushforward carries completion along the pulled-back ideal to completion along the
-original finite-type quasi-coherent ideal. -/
-theorem pushforwardSingle (f : X ⟶ S) (I : S.IdealSheafData) [I.toModule.IsQuasicoherent]
-    (hI : I.IsFiniteType) (F : X.Modules) [F.IsQuasicoherent]
-    {Khat : DerivedCategory X.Modules}
-    (η : (DerivedCategory.singleFunctor X.Modules 0).obj F ⟶ Khat)
-    (hη : IsDerivedCompletion.{u, u, u, u} (I.comap f).toSubobject η) :
-    IsDerivedCompletion.{u, u, u, u} I.toSubobject
-      ((RingedSpace.moduleDerivedPushforward f.toShHom).map η) := sorry
-
 end AlgebraicGeometry.Scheme.ModuleDerived.DerivedCompletion

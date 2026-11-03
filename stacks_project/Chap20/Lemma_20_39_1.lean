@@ -18,7 +18,6 @@ import StacksCheckRecall
 open CategoryTheory
 open AlgebraicGeometry
 open CategoryTheory.DerivedCategory.PrincipalPower
-open scoped RingedSpaceDerivedGlobalSections
 
 noncomputable section
 
@@ -72,10 +71,6 @@ variable (α : A →+* globalSectionsRing X) (f : A)
 
 /- Lemma 20.39.1 (0H3C): this is the Chapter 15 principal derived-completion comparison diagram
 specialized to `RΓ(X, E)` after restriction of scalars along `α : A →+* Γ(X, 𝒪_X)`. -/
-@[stacks 0H3C]
-#check
-  (CohomologyDiagram.existsComparison f
-    ((ModuleCat.derivedRestrictionOfScalars α).obj ((RΓ(X)).obj E)) p)
 
 end
 

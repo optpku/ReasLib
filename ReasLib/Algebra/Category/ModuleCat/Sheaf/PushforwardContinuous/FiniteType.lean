@@ -45,39 +45,9 @@ variable [targetWEqualsLocallyBijectiveOver : ∀ U : TopologicalSpace.Opens Y,
 
 namespace Inducing
 
-/-- If the source topology is induced from the target, finite type of a module direct image
-reflects to the original module sheaf. No surjectivity assumption on the ring map is needed. -/
-@[stacks 01C4 "inducing reflection"]
-theorem of_pushforward_isFiniteType
-    (f : X ⟶ Y) (hf : Topology.IsInducing f)
-    (φ : S ⟶ (TopCat.Sheaf.pushforward RingCat.{v} f).obj R)
-    (M : SheafOfModules.{v} R)
-    (hM : ((SheafOfModules.pushforward φ).obj M).IsFiniteType) :
-    M.IsFiniteType := sorry
-
 end Inducing
 
 namespace ClosedEmbedding
-
-/-- Direct image along a closed embedding and a locally surjective map of ring sheaves
-preserves finite type. -/
-@[stacks 01C4 "closed embedding preservation"]
-theorem isFiniteType
-    (f : X ⟶ Y) (hf : Topology.IsClosedEmbedding f)
-    (φ : S ⟶ (TopCat.Sheaf.pushforward RingCat.{v} f).obj R)
-    [Sheaf.IsLocallySurjective φ]
-    (M : SheafOfModules.{v} R) [M.IsFiniteType] :
-    ((SheafOfModules.pushforward φ).obj M).IsFiniteType := sorry
-
-/-- For a closed embedding with a locally surjective map of ring sheaves, direct image
-preserves and reflects finite type. -/
-@[stacks 01C4 "topological core"]
-theorem isFiniteType_iff
-    (f : X ⟶ Y) (hf : Topology.IsClosedEmbedding f)
-    (φ : S ⟶ (TopCat.Sheaf.pushforward RingCat.{v} f).obj R)
-    [Sheaf.IsLocallySurjective φ]
-    (M : SheafOfModules.{v} R) :
-    ((SheafOfModules.pushforward φ).obj M).IsFiniteType ↔ M.IsFiniteType := sorry
 
 end ClosedEmbedding
 

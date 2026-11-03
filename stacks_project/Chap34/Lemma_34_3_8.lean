@@ -31,7 +31,6 @@ variable (S : Scheme.{u})
 #check (bigAffineZariskiTopology S : GrothendieckTopology S.bigAffineZariskiSite)
 
 /- The small affine Zariski structure on `S` is a site. -/
-#check (smallAffineZariskiTopology S : GrothendieckTopology S.smallAffineZariskiSite)
 
 end Scheme
 end AlgebraicGeometry

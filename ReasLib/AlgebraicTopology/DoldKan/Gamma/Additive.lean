@@ -30,11 +30,4 @@ namespace AlgebraicTopology.DoldKan.Γ₀
 variable {C : Type u} [Category.{v} C] [Preadditive C]
   [HasFiniteCoproducts C]
 
-/-- The Dold--Kan `Γ₀` functor is additive in every preadditive category with finite
-coproducts. -/
-@[stacks 0192 "additivity of the Dold-Kan Γ₀ functor"]
-instance additive :
-    (AlgebraicTopology.DoldKan.Γ₀ :
-      ChainComplex C ℕ ⥤ SimplicialObject C).Additive := sorry
-
 end AlgebraicTopology.DoldKan.Γ₀

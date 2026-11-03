@@ -42,19 +42,7 @@ class HasRingPropertyLocally (X : Scheme.{u}) (P : CommRingCat.{u} → Prop) : P
 
 namespace HasRingPropertyLocally
 
-/-- A scheme with ring property `P` locally has, at each point, an affine open
-neighbourhood whose section ring satisfies `P`. -/
-theorem exists_affineOpen (X : Scheme.{u}) (P : CommRingCat.{u} → Prop)
-    [h : X.HasRingPropertyLocally P] (x : X) :
-    ∃ U : X.affineOpens, x ∈ U ∧ P (Γ(X, U)) := sorry
-
 end HasRingPropertyLocally
-
-/-- Unfold `HasRingPropertyLocally` as the affine-open neighbourhood witness
-condition on points. -/
-theorem hasRingPropertyLocally_iff (X : Scheme.{u}) (P : CommRingCat.{u} → Prop) :
-    X.HasRingPropertyLocally P ↔
-      ∀ x : X, ∃ U : X.affineOpens, x ∈ U ∧ P (Γ(X, U)) := sorry
 
 end Scheme
 end AlgebraicGeometry

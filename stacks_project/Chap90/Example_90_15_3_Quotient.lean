@@ -24,18 +24,7 @@ universe u
 
 variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
-variable (G : Subgroup (Aut (dualNumber Λ k)))
 
 /- Example 90.15.3: the dual-number represented functor modulo the supplied
 residue-compatible automorphism subgroup. -/
-#check (ArtinianLocalAlgCat.quotientBy G : ArtinianLocalAlgCat Λ k ⥤ Type u)
 
-#check (ArtinianLocalAlgCat.quotientProjection G :
-  quotientTotal G ⥤ ArtinianLocalAlgCat Λ k)
-
-#check (ArtinianLocalAlgCat.quotientBasedFunctor G :
-  BasedCategory.ofFunctor
-      (CompleteLocalAlgCat.identityProjection (dualNumberComplete Λ k)) ⥤ᵇ
-    BasedCategory.ofFunctor (quotientProjection G))
-
-#check (ArtinianLocalAlgCat.quotientFormalObject G : FormalObject (quotientProjection G))

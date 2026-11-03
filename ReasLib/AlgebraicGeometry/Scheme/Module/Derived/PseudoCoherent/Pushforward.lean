@@ -28,18 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
-/-- Derived pushforward along a finite morphism preserves and reflects `m`-pseudo-coherence when
-the pushed-forward structure module is pseudo-coherent. -/
-@[stacks 09VB]
-theorem isMPseudoCoherent_iff_pushforward_of_isFinite
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f]
-    (h_pushforwardStructure : SheafOfModules.IsPseudoCoherent
-      ((Scheme.Modules.pushforward f).obj
-        (SheafOfModules.unit X.ringCatSheaf : X.Modules)))
-    (E : DerivedCategory.CohomologyIn
-      (RingedSpace.quasiCoherentModuleProperty X.toRingedSpace)) (m : ℤ) :
-    RingedSpace.ModuleDerived.IsMPseudoCoherent E.obj m ↔
-      RingedSpace.ModuleDerived.IsMPseudoCoherent
-        ((pushforwardCohomologyIn f).obj E).obj m := sorry
-
 end AlgebraicGeometry.Scheme.DerivedQCoh

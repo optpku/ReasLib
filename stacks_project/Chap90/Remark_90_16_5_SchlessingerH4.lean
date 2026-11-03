@@ -29,15 +29,7 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 namespace CategoryTheory.Functor
 
 /- Schlessinger's condition (H4) on set-valued functors. -/
-#check (CategoryTheory.Functor.HasSchlessingerH4 :
-  (ArtinianLocalAlgCat Λ k ⥤ Type v) → Prop)
 
 /- The comparison-map characterization of Schlessinger's condition (H4). -/
-#check (CategoryTheory.Functor.hasSchlessingerH4_iff :
-  ∀ (F : ArtinianLocalAlgCat Λ k ⥤ Type v), HasSchlessingerH4 F ↔
-      ∀ {A A1 A2 P : ArtinianLocalAlgCat Λ k} (f1 : A1 ⟶ A) (f2 : A2 ⟶ A)
-        (π1 : P ⟶ A1) (π2 : P ⟶ A2) (h : IsPullback π1 π2 f1 f2),
-        Function.Surjective f2.hom →
-          Function.Bijective (pullbackObjMap_subtype F π1 π2 f1 f2 h))
 
 end CategoryTheory.Functor

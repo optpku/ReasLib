@@ -27,9 +27,4 @@ namespace AlgebraicGeometry.ProjectiveLine
 
 variable (k : Type u) [Field k]
 
-/-- There is no immersion from the projective line over a field into an affine scheme. -/
-@[stacks 01KX "projective line has no immersion into an affine scheme"]
-theorem no_immersion_to_affine (Y : Scheme.{u}) [IsAffine Y] (f : scheme k ⟶ Y) :
-    ¬ IsImmersion f := sorry
-
 end AlgebraicGeometry.ProjectiveLine

@@ -24,10 +24,5 @@ universe u v
 namespace AlgebraicGeometry.ChosenBigFppfSite
 
 /- Definition 87.9.1 set-theoretic presentation condition -/
-#check (IsCoequalizerOfRepresentables :
-  ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-    (X : Sheaf (𝒮.bigTopology S) (Type (max u v))), Prop)
 
 end AlgebraicGeometry.ChosenBigFppfSite

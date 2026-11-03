@@ -27,16 +27,6 @@ variable {A : Type v}
 
 namespace MittagLeffler
 
-/-- An arbitrary power of a Noetherian commutative ring is Mittag-Leffler over the ring. -/
-@[stacks 05D0 "Mittag-Leffler instance for a power of a Noetherian ring"]
-instance piSelf [IsNoetherianRing R] : MittagLeffler R (A → R) := sorry
-
 end MittagLeffler
-
-/-- An arbitrary power of a Noetherian commutative ring is both
-flat and Mittag-Leffler over the ring. -/
-@[stacks 05D0]
-theorem noetherian_pi_flat_and_mittagLeffler :
-    Module.Flat R (A → R) ∧ MittagLeffler R (A → R) := sorry
 
 end Module

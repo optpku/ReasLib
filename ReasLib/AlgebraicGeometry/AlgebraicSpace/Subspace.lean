@@ -43,15 +43,6 @@ def ofι {S : Scheme.{u}} {F F' : AlgebraicSpace S} (ι : F' ⟶ F) [h : IsOpenI
   ι := ι
   isOpenImmersion := h
 
-/-- The inclusion of an open subspace is an open immersion, hence a monomorphism,
-corresponding to the subfunctor reading `X ⊂ F`. -/
-theorem spec {S : Scheme.{u}} {F : AlgebraicSpace S} (U : OpenSubspace F) :
-    IsOpenImmersion U.ι ∧ Mono U.ι := sorry
-
-/-- The identity open subspace `F ⊂ F`. -/
-def id {S : Scheme.{u}} (F : AlgebraicSpace S) : OpenSubspace F :=
-  ofι (𝟙 F)
-
 end OpenSubspace
 
 /-- A closed subspace of an algebraic space `F` is an algebraic space `X` equipped with a
@@ -73,15 +64,6 @@ def ofι {S : Scheme.{u}} {F F' : AlgebraicSpace S} (ι : F' ⟶ F) [h : IsClose
   ι := ι
   isClosedImmersion := h
 
-/-- The inclusion of a closed subspace is a closed immersion, hence a monomorphism,
-corresponding to the subfunctor reading `X ⊂ F`. -/
-theorem spec {S : Scheme.{u}} {F : AlgebraicSpace S} (Z : ClosedSubspace F) :
-    IsClosedImmersion Z.ι ∧ Mono Z.ι := sorry
-
-/-- The identity closed subspace `F ⊂ F`. -/
-def id {S : Scheme.{u}} (F : AlgebraicSpace S) : ClosedSubspace F :=
-  ofι (𝟙 F)
-
 end ClosedSubspace
 
 /-- A locally closed subspace of an algebraic space `F` is an algebraic space `X` equipped
@@ -102,15 +84,6 @@ def ofι {S : Scheme.{u}} {F F' : AlgebraicSpace S} (ι : F' ⟶ F) [h : IsImmer
   X := F'
   ι := ι
   isImmersion := h
-
-/-- The inclusion of a locally closed subspace is an immersion, hence a monomorphism,
-corresponding to the subfunctor reading `X ⊂ F`. -/
-theorem spec {S : Scheme.{u}} {F : AlgebraicSpace S} (W : LocallyClosedSubspace F) :
-    IsImmersion W.ι ∧ Mono W.ι := sorry
-
-/-- The identity locally closed subspace `F ⊂ F`. -/
-def id {S : Scheme.{u}} (F : AlgebraicSpace S) : LocallyClosedSubspace F :=
-  ofι (𝟙 F)
 
 end LocallyClosedSubspace
 

@@ -25,35 +25,6 @@ universe u
 
 namespace AlgebraicGeometry.FormalAlgebraicSpace
 
-variable {S : Scheme.{u}} (X : (Over S)ᵒᵖ ⥤ Type u) [IsFormalAlgebraicSpace X]
-
-#check (IsLocallyWeaklyAdic X : Prop)
-
-#check (IsLocallyWeaklyAdic.iff X :
-    IsLocallyWeaklyAdic X ↔
-      ∃ (ι : Type u) (cover : ι → ((Over S)ᵒᵖ ⥤ Type u)) (π : (i : ι) → cover i ⟶ X),
-        (∀ i, AffineFormalAlgebraicSpace.IsWeaklyAdic (cover i)) ∧
-          (∀ i, representableByAlgebraicSpaces (π i)) ∧
-            (∀ i (ha : representableByAlgebraicSpaces (π i))
-              {U : Over S} (ξ : yoneda.obj U ⟶ X),
-              AlgebraicSpace.Etale
-                (representableByAlgebraicSpaces.pullbackHom ha ξ)) ∧
-              Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S) (sigmaDesc π))
-
-variable [IsLocallyWeaklyAdic X]
-
-#check (IsLocallyWeaklyAdic.spec X :
-    ∃ (ι : Type u) (cover : ι → ((Over S)ᵒᵖ ⥤ Type u)) (π : (i : ι) → cover i ⟶ X),
-      (∀ i, AffineFormalAlgebraicSpace.IsWeaklyAdic (cover i)) ∧
-        (∀ i, representableByAlgebraicSpaces (π i)) ∧
-          (∀ i (ha : representableByAlgebraicSpaces (π i))
-            {U : Over S} (ξ : yoneda.obj U ⟶ X),
-            AlgebraicSpace.Etale
-              (representableByAlgebraicSpaces.pullbackHom ha ξ)) ∧
-            Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S) (sigmaDesc π))
-
-variable [AffineFormalAlgebraicSpace.IsWeaklyAdic X]
-
-#check (IsLocallyWeaklyAdic.ofAffine X : IsLocallyWeaklyAdic X)
+variable {S : Scheme.{u}} (X : (Over S)ᵒᵖ ⥤ Type u) 
 
 end AlgebraicGeometry.FormalAlgebraicSpace

@@ -18,10 +18,6 @@ universe u
 /- Exercise 111.6.23: closed points of `Spec(A)` correspond to maximal ideals of `A`.
 A point `x` of `PrimeSpectrum A` belongs to `closedPoints (PrimeSpectrum A)` if and only
 if `x.asIdeal.IsMaximal`. -/
-@[stacks 02DD]
-#check (PrimeSpectrum.mem_closedPoints_iff_isMaximal :
-  ∀ {R : Type u} [CommRing R] (x : PrimeSpectrum R),
-    x ∈ closedPoints (PrimeSpectrum R) ↔ x.asIdeal.IsMaximal)
 
 /- Companion: `x ∈ closedPoints X` iff `IsClosed {x}`. -/
 #check @mem_closedPoints_iff

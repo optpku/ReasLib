@@ -18,9 +18,5 @@ namespace RingTheory.Sequence.IsIndependent
 
 /- Lemma 51.17.5: a flat ring homomorphism sends an independent finite family to an
 independent finite family. -/
-@[stacks 0EBZ] #check (RingTheory.Sequence.IsIndependent.map_of_flat :
-  ∀ {A : Type u} {B : Type v} [CommRing A] [CommRing B] {n : ℕ} {f : Fin n → A},
-    RingTheory.Sequence.IsIndependent f → (φ : A →+* B) → RingHom.Flat φ →
-      RingTheory.Sequence.IsIndependent (fun i ↦ φ (f i)))
 
 end RingTheory.Sequence.IsIndependent

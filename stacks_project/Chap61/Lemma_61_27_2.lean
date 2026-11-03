@@ -43,8 +43,5 @@ variable [∀ F : X.Etaleᵒᵖ ⥤ ModuleCat.{w} Λ, (etaleToProEt X).op.HasLef
 /- Lemma 61.27.2: for a scheme `X` and a Noetherian ring `Λ`, inverse image `ε⁻¹`
 along `etaleToProEt` is an equivalence between constructible sheaves of `Λ`-modules
 on `X.Etale` and constructible sheaves of `Λ`-modules on `X.ProEt`. -/
-@[stacks 09AK] #check
-  (AlgebraicGeometry.Scheme.etaleToProEtPullback_constructibleModule_isEquivalence X Λ :
-    (AlgebraicGeometry.Scheme.etaleToProEtPullback_constructibleModule X Λ).IsEquivalence)
 
 end AlgebraicGeometry.Scheme

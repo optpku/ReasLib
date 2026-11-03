@@ -38,33 +38,6 @@ variable (F G : Pseudofunctor A D)
 variable (hF : ∀ X : A, P (F.obj X)) (hG : ∀ X : A, P (G.obj X))
 variable {η θ : Pseudofunctor.StrongTrans F G}
 
-/-- A component of an ambient modification, regarded as a `2`-morphism in the selected full
-subbicategory. -/
-private def app (Γ : Pseudofunctor.StrongTrans.Modification η θ) (X : A) :
-    (StrongTrans.liftPseudofunctor F G hF hG η).app X ⟶
-      (StrongTrans.liftPseudofunctor F G hF hG θ).app X :=
-  Bicategory.InducedBicategory.mkHom₂ (Γ.app X)
-
-/-- Naturality of the pointwise lifted modification. -/
-private theorem naturality
-    (Γ : Pseudofunctor.StrongTrans.Modification η θ) :
-    ∀ {X Y : A} (f : X ⟶ Y),
-      (FullSubbicategory.liftPseudofunctor F hF).map f ◁ app F G hF hG Γ Y ≫
-          ((StrongTrans.liftPseudofunctor F G hF hG θ).naturality f).hom =
-        ((StrongTrans.liftPseudofunctor F G hF hG η).naturality f).hom ≫
-          app F G hF hG Γ X ▷
-            (FullSubbicategory.liftPseudofunctor G hG).map f := sorry
-
-/-- Lift an ambient modification between strong transformations to a modification between their
-canonical bilateral full-subbicategory lifts. -/
-def liftPseudofunctor
-    (Γ : Pseudofunctor.StrongTrans.Modification η θ) :
-    Pseudofunctor.StrongTrans.Modification
-      (StrongTrans.liftPseudofunctor F G hF hG η)
-      (StrongTrans.liftPseudofunctor F G hF hG θ) where
-  app := app F G hF hG Γ
-  naturality := naturality F G hF hG Γ
-
 end ObjectProperty.FullSubbicategory.StrongTrans.Modification
 
 end CategoryTheory

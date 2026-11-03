@@ -28,10 +28,4 @@ namespace CochainComplex
 
 variable {R : Type u} [CommRing R]
 
-/-- For complexes of modules in the base-ring universe, K-flatness over `R` agrees with
-K-flatness for the monoidal tensor product on `ModuleCat R`. -/
-@[stacks 06XZ "comparison with monoidal K-flatness"]
-theorem isKFlatOver_iff_isKFlat (K : CochainComplex (ModuleCat.{u} R) ℤ) :
-    K.IsKFlatOver ↔ K.IsKFlat := sorry
-
 end CochainComplex

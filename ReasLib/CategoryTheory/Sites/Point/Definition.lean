@@ -57,11 +57,4 @@ def IsSitePoint (K : Precoverage C) [K.HasIsos] [K.IsStableUnderComposition]
   coverSurjective K F ∧ coverPullbackBijective K F ∧
     GrothendieckTopology.stalkPreservesFiniteLimits K.toGrothendieck F
 
-/-- Surjectivity on covering presieves is equivalent to element lifting on covering
-sieves of the generated Grothendieck topology. -/
-theorem coverSurjective_iff_coversLift (K : Precoverage C) [K.HasIsos]
-    [K.IsStableUnderComposition] [K.IsStableUnderBaseChange] [K.HasPullbacks]
-    (F : C ⥤ Type w) :
-    coverSurjective K F ↔ GrothendieckTopology.Point.Fiber.coversLift K.toGrothendieck F := sorry
-
 end CategoryTheory.Precoverage

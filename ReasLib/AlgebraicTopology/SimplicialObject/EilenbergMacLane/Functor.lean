@@ -58,19 +58,6 @@ scoped[Simplicial] notation:max "K(" B ", " k ")" => SimplicialObject.eilenbergM
 
 namespace eilenbergMacLane
 
-/-- Evaluating the Eilenberg-MacLane functor gives the canonical object `K(X, k)`. -/
-@[simp, stacks 0191 "Eilenberg-MacLane functor object formula"]
-theorem functor_obj (k : ℕ) (X : A) :
-    (functor (A := A) k).obj X = eilenbergMacLane X k := sorry
-
-/-- The Eilenberg-MacLane functor maps a morphism by first placing it in a single complex and
-then applying the inverse Dold-Kan functor. -/
-@[simp, stacks 0191 "Eilenberg-MacLane functor map formula"]
-theorem functor_map (k : ℕ) {X Y : A} (f : X ⟶ Y) :
-    (functor (A := A) k).map f =
-      AlgebraicTopology.DoldKan.Γ₀.map
-        ((single A (ComplexShape.down ℕ) k).map f) := sorry
-
 end eilenbergMacLane
 
 end CategoryTheory.SimplicialObject

@@ -22,10 +22,7 @@ This chapter file retains the labeled source-facing recall.
 /- Lemma 7.8.5 (0G1K): if a fixed-target family refines another and a
 set-valued presheaf is separated for the refining family, it is separated for
 the refined family. -/
-@[stacks 0G1K] #check @CategoryTheory.SemiRepresentableFamily.Over.isSeparatedFor_of_refines
 
 /- Companion recalls expose the canonical presieve core and the two
 fixed-target-family factorization bridges. -/
-#check @CategoryTheory.Presieve.IsSeparatedFor.of_factorsThru
-#check @CategoryTheory.SemiRepresentableFamily.Over.Hom.factorsThru
-#check @CategoryTheory.SemiRepresentableFamily.Over.Refines.factorsThru
+

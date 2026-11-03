@@ -22,7 +22,5 @@ surface.
 
 /- Lemma 15.127.2: a bounded-above free complex contains a finite family of specified elements in
 a bounded finite-free subcomplex. -/
-@[stacks 0FNR "Lemma 15.127.2 finite free subcomplex"]
-#check @CochainComplex.exists_boundedFiniteFree_subobject_containing
 
 #check @HomologicalComplex.IsTermwiseFiniteFree

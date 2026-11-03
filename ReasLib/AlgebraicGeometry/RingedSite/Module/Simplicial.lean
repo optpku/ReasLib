@@ -50,57 +50,8 @@ abbrev ringPresheafMap
     ringPresheaf A ⟶ ringPresheaf B :=
   (ringPresheafFunctor (J := J)).map α
 
-/-- Directly bundling the associated presheaf gives a functor to ring sheaves on the simplicial
-site. -/
-@[stacks 09D1 "associated simplicial ring sheaf functor"]
-def ringSheafFunctor :
-    SimplicialObject (Sheaf J CommRingCat.{w}) ⥤
-      Sheaf (topology J) CommRingCat.{w} :=
-  sheafFunctor J CommRingCat.{w}
-
-/-- The sheaf of commutative rings on the simplicial site associated to `A`. -/
-@[stacks 09D1 "associated simplicial ring sheaf"]
-abbrev ringSheaf (A : SimplicialObject (Sheaf J CommRingCat.{w})) :=
-  (ringSheafFunctor (J := J)).obj A
-
-/-- The map of associated ring sheaves induced by a map of simplicial ring sheaves. -/
-@[stacks 09D1 "associated simplicial ring sheaf map"]
-abbrev ringSheafMap
-    {A B : SimplicialObject (Sheaf J CommRingCat.{w})} (α : A ⟶ B) :
-    ringSheaf A ⟶ ringSheaf B :=
-  (ringSheafFunctor (J := J)).map α
-
-/-- Forgetting the bundled associated ring sheaf recovers its uncurried ring presheaf. -/
-@[stacks 09D1 "underlying associated simplicial ring presheaf", simp]
-theorem ringSheaf_val (A : SimplicialObject (Sheaf J CommRingCat.{w})) :
-    (ringSheaf A).1 = ringPresheaf A := sorry
-
-/-- Forgetting an associated ring-sheaf map recovers the uncurried presheaf map. -/
-@[stacks 09D1 "underlying associated simplicial ring sheaf map", simp]
-theorem ringSheafMap_val
-    {A B : SimplicialObject (Sheaf J CommRingCat.{w})} (α : A ⟶ B) :
-    (ringSheafMap α).1 = ringPresheafMap α := sorry
-
-/-- The category of module sheaves over a simplicial sheaf of commutative rings. -/
-@[stacks 09D1 "simplicial module category"]
-abbrev ModuleCat.{z}
-    [GrothendieckTopology.HasSheafCompose (topology J)
-      (forget₂ CommRingCat.{w} RingCat.{w})]
-    (A : SimplicialObject (Sheaf J CommRingCat.{w})) :=
-  SheafOfModules.RingedSite.ringedSiteModuleCategory.{u, v, z, w}
-    (topology J) (ringSheaf A)
-
 set_option quotPrecheck false in
 scoped[SimplicialSite] notation:max "Mod(" A:arg "•)" =>
   CategoryTheory.SimplicialSite.ModuleCat A
-
-/-- The structure sheaf, viewed as the unit module on the simplicial site. -/
-@[stacks 09D1 "simplicial unit module"]
-abbrev unitModule
-    [GrothendieckTopology.HasSheafCompose (topology J)
-      (forget₂ CommRingCat.{w} RingCat.{w})]
-    (A : SimplicialObject (Sheaf J CommRingCat.{w})) :
-    ModuleCat (J := J) A :=
-  _root_.SheafOfModules.RingedSite.unitModule (topology J) (ringSheaf A)
 
 end CategoryTheory.SimplicialSite

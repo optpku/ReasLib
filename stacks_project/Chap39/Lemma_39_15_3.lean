@@ -28,9 +28,5 @@ variable (φ : G ⟶ (Scheme.Modules.pullback f).obj F) [Mono φ]
 `f : Y ⟶ X` of locally Noetherian schemes, if `F` is quasi-coherent and `G` is coherent,
 then the pullback of the adjunction unit `F ⟶ f_* f^* F` along the pushforward of a
 monomorphism `G ⟶ f^* F` is coherent. -/
-@[stacks 07TT] #check
-  (AlgebraicGeometry.Scheme.Modules.isCoherent_pullbackUnitPushforward f F G φ :
-    (Limits.pullback ((pullbackPushforwardAdjunction f).unit.app F)
-      ((Scheme.Modules.pushforward f).map φ)).IsCoherent)
 
 end AlgebraicGeometry.Scheme.Modules

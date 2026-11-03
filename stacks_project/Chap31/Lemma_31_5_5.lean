@@ -18,7 +18,4 @@ universe u
 
 /- Lemma 31.5.5: for every quasicoherent module ℱ on a scheme X, ℱ is zero if
 and only if its weakly associated locus is empty. -/
-@[stacks 05AP] #check
-  (AlgebraicGeometry.Scheme.Modules.isZero_iff_weakAss_eq_empty :
-    ∀ {X : Scheme.{u}} (ℱ : X.Modules) [ℱ.IsQuasicoherent],
-      IsZero ℱ ↔ ℱ.weakAss = (∅ : Set X))
+

@@ -18,9 +18,6 @@ groups. The two shared bridge theorems recover the corresponding unbundled formu
 
 /- An unbundled topological group is homeomorphic to a profinite space exactly when it is
 continuously group-isomorphic to a bundled profinite group. -/
-@[stacks 0BR2 "profinite topological group recognition by a bundled model"]
-#check ProfiniteGrp.exists_homeomorph_iff_exists_continuousMulEquiv
 
 /- The bundled profinite-group model is equivalent to compactness and total disconnectedness. -/
-@[stacks 0BR2 "compact totally disconnected recognition of profinite groups"]
-#check ProfiniteGrp.exists_continuousMulEquiv_iff_compact_totallyDisconnected
+

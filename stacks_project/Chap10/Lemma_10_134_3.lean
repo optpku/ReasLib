@@ -26,7 +26,4 @@ open scoped NaiveCotangent
 cotangent complex `NL{B⁄A}` is homotopy equivalent to the single complex on `Ω[B⁄A]` in degree
 zero.  The reusable owner accepts an arbitrary algebra equivalence rather than a chapter-local
 presentation construction. -/
-@[stacks 08Q1]
-#check @Algebra.NaiveCotangent.Polynomial.homotopyEquivSingleZero
 
-#check @Algebra.Extension.NaiveCotangent.Bijective.homotopyEquivSingleZero

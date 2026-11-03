@@ -72,11 +72,6 @@ def of (X : Type u) [CommRing X] [Algebra Λ X] [IsLocalRing X] [IsArtinianRing 
     (residueFieldIso : ResidueField X ≃ₐ[Λ] k) : ArtinianLocalAlgCat Λ k :=
   ⟨CommRingCat.of X, inferInstance, inferInstance, inferInstance, residueFieldIso⟩
 
-/-- The bundled object recovers the supplied carrier. -/
-theorem of_carrier (X : Type u) [CommRing X] [Algebra Λ X] [IsLocalRing X] [IsArtinianRing X]
-    (residueFieldIso : ResidueField X ≃ₐ[Λ] k) :
-    (of X residueFieldIso).carrier = X := sorry
-
 /-- The explicit `Λ`-algebra homomorphism type using the stored structures. -/
 abbrev algebraHom (A B : ArtinianLocalAlgCat Λ k) : Type u :=
   @AlgHom Λ A.carrier B.carrier _ _ _ A.algebra B.algebra
@@ -135,72 +130,6 @@ def Hom.of {A B : ArtinianLocalAlgCat Λ k} (hom : algebraHom A B)
     (residue_compat : residueCompat hom isLocalHom = residueIsoHom A) : Hom A B :=
   ⟨hom, isLocalHom, residue_compat⟩
 
-/-- The identity algebra map of an Artinian local algebra is local. -/
-theorem Hom.id_isLocalHom (A : ArtinianLocalAlgCat Λ k) :
-    IsLocalHom (@AlgHom.id Λ A.carrier _ _ A.algebra) := sorry
-
-/-- The identity algebra map preserves the chosen residue identification. -/
-theorem Hom.id_residue_compat (A : ArtinianLocalAlgCat Λ k) :
-    residueCompat (@AlgHom.id Λ A.carrier _ _ A.algebra) (Hom.id_isLocalHom A) =
-      residueIsoHom A := sorry
-
-/-- Identity morphism of a residue-identified Artinian local algebra. -/
-def Hom.id (A : ArtinianLocalAlgCat Λ k) : Hom A A :=
-  ⟨@AlgHom.id Λ A.carrier _ _ A.algebra, Hom.id_isLocalHom A, Hom.id_residue_compat A⟩
-
-/-- The composite of two local algebra morphisms of Artinian local algebras is local. -/
-theorem Hom.comp_isLocalHom {A B C : ArtinianLocalAlgCat Λ k} (f : Hom A B) (g : Hom B C) :
-    IsLocalHom
-      (@AlgHom.comp Λ A.carrier B.carrier C.carrier _ _ _ _ A.algebra B.algebra C.algebra
-        g.hom f.hom) := sorry
-
-/-- The composite of residue-compatible local algebra maps preserves residue identifications. -/
-theorem Hom.comp_residue_compat {A B C : ArtinianLocalAlgCat Λ k}
-    (f : Hom A B) (g : Hom B C) :
-    residueCompat
-      (@AlgHom.comp Λ A.carrier B.carrier C.carrier _ _ _ _ A.algebra B.algebra C.algebra
-        g.hom f.hom) (Hom.comp_isLocalHom f g) = residueIsoHom A := sorry
-
-/-- Composition of residue-compatible local algebra maps. -/
-def Hom.comp {A B C : ArtinianLocalAlgCat Λ k} (f : Hom A B) (g : Hom B C) : Hom A C :=
-  ⟨@AlgHom.comp Λ A.carrier B.carrier C.carrier _ _ _ _ A.algebra B.algebra C.algebra g.hom f.hom,
-    Hom.comp_isLocalHom f g, Hom.comp_residue_compat f g⟩
-
-/-- The identity morphism is the identity algebra map. -/
-theorem Hom.id_hom (A : ArtinianLocalAlgCat Λ k) :
-    (Hom.id A).hom = @AlgHom.id Λ A.carrier _ _ A.algebra := sorry
-
-/-- Composition of morphisms is composition of algebra maps. -/
-theorem Hom.comp_hom {A B C : ArtinianLocalAlgCat Λ k} (f : Hom A B) (g : Hom B C) :
-    (Hom.comp f g).hom =
-      @AlgHom.comp Λ A.carrier B.carrier C.carrier _ _ _ _ A.algebra B.algebra C.algebra g.hom f.hom := sorry
-
-/-- Morphisms are local `Λ`-algebra maps compatible with residue identifications. -/
-theorem hom_spec {A B : ArtinianLocalAlgCat Λ k} (f : Hom A B) :
-    IsLocalHom f.hom ∧ residueCompat f.hom f.isLocalHom = residueIsoHom A := sorry
-
-/-- Composing an Artinian local algebra morphism with the identity of its source leaves it unchanged. -/
-theorem Hom.id_comp {A B : ArtinianLocalAlgCat Λ k} (f : Hom A B) :
-    Hom.comp (Hom.id A) f = f := sorry
-
-/-- Composing an Artinian local algebra morphism with the identity of its target leaves it unchanged. -/
-theorem Hom.comp_id {A B : ArtinianLocalAlgCat Λ k} (f : Hom A B) :
-    Hom.comp f (Hom.id B) = f := sorry
-
-/-- Composition of residue-compatible Artinian local algebra morphisms is associative. -/
-theorem Hom.assoc {A B C D : ArtinianLocalAlgCat Λ k}
-    (f : Hom A B) (g : Hom B C) (h : Hom C D) :
-    Hom.comp (Hom.comp f g) h = Hom.comp f (Hom.comp g h) := sorry
-
-/-- Category of Artinian local `Λ`-algebras with residue identification to `k`. -/
-instance category : Category.{u} (ArtinianLocalAlgCat Λ k) where
-  Hom := Hom
-  id := Hom.id
-  comp f g := Hom.comp f g
-  id_comp := Hom.id_comp
-  comp_id := Hom.comp_id
-  assoc := Hom.assoc
-
 /-! Classical base rings and residue-field identifications. -/
 
 /-- The classical case consists of a complete local base ring whose residue
@@ -216,11 +145,6 @@ instance instIsClassicalResidueField [IsCompleteLocalRing Λ] :
     IsClassical Λ (ResidueField Λ) where
   algebraMap_surjective := residue_surjective
 
-/-- The classical condition is equivalent to completeness and surjectivity of
-the structure map to `k`. -/
-theorem isClassical_iff :
-    IsClassical Λ k ↔ IsCompleteLocalRing Λ ∧ Function.Surjective (algebraMap Λ k) := sorry
-
 /-- The classical condition canonically identifies the residue field of `Λ`
 with `k`. -/
 noncomputable def IsClassical.residueFieldIso [IsClassical Λ k] :
@@ -229,15 +153,5 @@ noncomputable def IsClassical.residueFieldIso [IsClassical Λ k] :
       (ker_eq_maximalIdeal (Algebra.ofId Λ k : Λ →+* k) algebraMap_surjective).symm).trans
     (Ideal.quotientKerAlgEquivOfSurjective
       (algebraMap_surjective : Function.Surjective (Algebra.ofId Λ k)))
-
-/-- The canonical residue-field identification maps the residue of `x` to its
-image under `algebraMap Λ k`. -/
-theorem IsClassical.residueFieldIso_residue [IsClassical Λ k] (x : Λ) :
-    IsClassical.residueFieldIso (residue Λ x) = algebraMap Λ k x := sorry
-
-/-- An algebra equivalence from the residue field of a complete local ring to
-`k` supplies the classical condition. -/
-theorem ofResidueFieldIso [IsCompleteLocalRing Λ] (e : ResidueField Λ ≃ₐ[Λ] k) :
-    IsClassical Λ k := sorry
 
 end ArtinianLocalAlgCat

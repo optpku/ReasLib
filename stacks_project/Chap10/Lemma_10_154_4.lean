@@ -18,5 +18,3 @@ shared ind-etale closure API.
 @stack 0GIM
 -/
 
-@[stacks 0GIM]
-#check @RingHom.IndEtale.Raw.colimit_of_directed

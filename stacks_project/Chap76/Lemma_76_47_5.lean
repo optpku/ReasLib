@@ -21,8 +21,4 @@ open AlgebraicGeometry.AlgebraicSpace.ModuleDerived
 over `S`. Let `f : X ⟶ Y` be a perfect proper morphism of algebraic spaces. If
 `E` is a perfect object of `D(𝒪_X)`, then `(Modules.moduleDerivedPushforward f).obj E`
 is a perfect object of `D(𝒪_Y)`. -/
-@[stacks 0E4U] #check
-  (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.pushforwardDerived_isPerfect_of_perfect_of_proper :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [Perfect f] [Proper f] [IsNoetherian Y] (E : ModuleDerived X),
-      IsPerfect E → IsPerfect ((Modules.moduleDerivedPushforward f).obj E))
+

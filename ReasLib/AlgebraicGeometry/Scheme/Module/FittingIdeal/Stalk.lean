@@ -26,12 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The stalk ideal of the `r`th Fitting ideal sheaf is the `r`th Fitting ideal of the stalk
-module. -/
-@[simp]
-theorem fittingIdealSheaf_stalkIdeal_eq_stalk_fittingIdeal
-    {S : Scheme.{u}} (ℱ : S.Modules) [ℱ.IsFiniteType] [ℱ.IsQuasicoherent] (s : S) (r : ℕ) :
-    RingedSpace.idealSheafStalkIdeal (fittingIdealSheaf ℱ r).toSubobject s =
-      Fit[S.presheaf.stalk s]_(r)(RingedSpace.stalkModuleCat ℱ s) := sorry
-
 end AlgebraicGeometry.Scheme

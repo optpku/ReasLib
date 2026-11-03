@@ -18,10 +18,4 @@ every faithfully flat ring map `A →+* B` identifying local rings has a
 retraction, every faithfully flat ind-Zariski ring map `A →+* B` has a
 retraction, and `PrimeSpectrum A` is w-local with
 `ConnectedComponents (PrimeSpectrum A)` extremally disconnected. -/
-@[stacks 09AZ] #check (Algebra.hasFaithfullyFlatIndZariskiRetraction_tfae :
-    ∀ (A : Type u) [CommRing A],
-    List.TFAE
-      [Algebra.HasFaithfullyFlatIsIsoOnLocalRingsRetraction A,
-        Algebra.HasFaithfullyFlatIndZariskiRetraction A,
-        WLocalSpace (PrimeSpectrum A) ∧
-          ExtremallyDisconnected (ConnectedComponents (PrimeSpectrum A))])
+

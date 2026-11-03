@@ -20,12 +20,4 @@ with the associator precisely when the displayed hexagon commutes for all object
 The source's φ is `associator.inv`; its vertical and lower-right ψ arrows are
 `whiskerLeft X (ψ.braiding Y Z).hom` and `whiskerRight (ψ.braiding X Z).hom Y`.
 No tensor unit is assumed. -/
-@[stacks 0HAZ] #check
-  (CategoryTheory.SemigroupalCategory.CommutativityConstraint.isCompatible_iff :
-    ∀ {C : Type u} [Category.{v} C] [SemigroupalCategory C]
-      (ψ : CommutativityConstraint C),
-    ψ.IsCompatible ↔ ∀ X Y Z : C,
-      (associator X Y Z).inv ≫ (ψ.braiding (tensorObj X Y) Z).hom ≫
-          (associator Z X Y).inv =
-        whiskerLeft X (ψ.braiding Y Z).hom ≫ (associator X Z Y).inv ≫
-          whiskerRight (ψ.braiding X Z).hom Y)
+

@@ -45,22 +45,4 @@ in some finite interval. -/
 abbrev HasFiniteInjectiveDimension (K : DerivedCategory (ModuleCat R)) : Prop :=
   DerivedCategory.HasFiniteInjectiveDimension K
 
-/-- The module specialization may be unpacked to an ordinary cochain complex with explicit
-support and injectivity conditions. -/
-@[stacks 0A5S "injective-amplitude representative"]
-theorem hasInjectiveAmplitudeIn_iff_exists_representative
-    (K : DerivedCategory (ModuleCat R)) (a b : ℤ) :
-    HasInjectiveAmplitudeIn K a b ↔
-      ∃ I : CochainComplex (ModuleCat R) ℤ,
-        I.IsStrictlyGE a ∧ I.IsStrictlyLE b ∧
-          (∀ i : ℤ, Injective (I.X i)) ∧ Nonempty (K ≅ DerivedCategory.Q.obj I) := sorry
-
-/-- The module specialization has finite injective dimension exactly when it belongs to one
-injective-amplitude interval. -/
-@[stacks 0A5S "finite injective dimension criterion"]
-theorem hasFiniteInjectiveDimension_iff
-    (K : DerivedCategory (ModuleCat R)) :
-    HasFiniteInjectiveDimension K ↔
-      ∃ a b : ℤ, HasInjectiveAmplitudeIn K a b := sorry
-
 end CategoryTheory

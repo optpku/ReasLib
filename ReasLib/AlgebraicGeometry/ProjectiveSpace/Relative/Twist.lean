@@ -26,12 +26,6 @@ universe u
 
 namespace AlgebraicGeometry.ProjectiveSpaceOver
 
-variable {S : Scheme.{u}} {n : ℕ} (P : ProjectiveSpaceOver S n)
-
-/-- The twist of a module on relative projective space by an integral tensor power of the
-tautological sheaf. -/
-noncomputable abbrev twist (F : P.scheme.Modules) (d : ℤ) : P.scheme.Modules :=
-  @Scheme.Modules.twistByTensorPower P.scheme P.tautologicalSheaf F
-    P.tautologicalSheaf_isInvertible d
+variable {S : Scheme.{u}} {n : ℕ} 
 
 end AlgebraicGeometry.ProjectiveSpaceOver

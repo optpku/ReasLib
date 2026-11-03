@@ -69,55 +69,9 @@ noncomputable def comparisonApp (K : ChainComplex C ℤ) (i : ℤ) :
       ((up ℤ).next_eq' (up_mk (-i) (-i + 1) rfl))).symm) ≪≫
     (homologyFunctor C (down ℤ) i).mapIso ((chainCochainEquiv C).unitIso.app K).symm
 
-/-- The degree-negation comparison for homology is natural in the chain complex. -/
-theorem comparisonApp_naturality {K L : ChainComplex C ℤ} (f : K ⟶ L) (i : ℤ) :
-    (pullbackFunctor C i).map ((chainToCochain C).map f) ≫
-        (comparisonApp L i).hom =
-      (comparisonApp K i).hom ≫ (homologyFunctor C (down ℤ) i).map f := sorry
-
 variable (C)
 
-/-- Reindexing by negation intertwines pullback cochain homology and ordinary chain homology. -/
-noncomputable def comparison (i : ℤ) :
-    chainToCochain C ⋙ pullbackFunctor C i ≅ homologyFunctor C (down ℤ) i :=
-  NatIso.ofComponents (fun K ↦ comparisonApp K i)
-    (fun f ↦ comparisonApp_naturality f i)
-
-/-- The natural shift comparison on chain homology, expressed using the standard chain-homology
-functors rather than the intermediate pullback cochain-homology functors. -/
-noncomputable def shiftIso (k i i' : ℤ) (hi' : k + i = i') :
-    shiftFunctor (ChainComplex C ℤ) k ⋙ homologyFunctor C (down ℤ) i ≅
-      homologyFunctor C (down ℤ) i' :=
-  Functor.isoWhiskerLeft _ (comparison C i).symm ≪≫
-    (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight ((chainToCochain C).commShiftIso k) _ ≪≫
-    Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft _ (pullbackShiftIso C k i i' hi') ≪≫
-    comparison C i'
-
-/-- Chain homology carries a shift sequence whose degree-`i` term is definitionally the standard
-functor `homologyFunctor C (down ℤ) i`. -/
-noncomputable instance instChain :
-    (homologyFunctor C (down ℤ) 0).ShiftSequence ℤ where
-  sequence := fun i ↦ homologyFunctor C (down ℤ) i
-  isoZero := Iso.refl _
-  shiftIso := shiftIso C
-  shiftIso_zero := sorry
-  shiftIso_add := sorry
-
 variable {C}
-
-/-- The chain-homology shift identification with an explicitly specified target degree. -/
-noncomputable def isoOfEq (K : ChainComplex C ℤ) (k i i' : ℤ)
-    (hi' : k + i = i') :
-    K.homology i' ≅ (K⟦k⟧).homology i :=
-  ((homologyFunctor C (down ℤ) 0).shiftIso k i i' hi').app K |>.symm
-
-/-- The canonical identification `K.homology (i + k) ≅ (K⟦k⟧).homology i`. -/
-@[stacks 011B]
-noncomputable def iso (K : ChainComplex C ℤ) (k i : ℤ) :
-    K.homology (i + k) ≅ (K⟦k⟧).homology i :=
-  isoOfEq K k i (i + k) (add_comm k i)
 
 end ShiftSequence
 

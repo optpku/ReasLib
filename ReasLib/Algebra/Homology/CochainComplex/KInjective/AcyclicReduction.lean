@@ -173,10 +173,6 @@ lemma exhaustionIso_hom (R : AcyclicReduction M kappa) :
     R.exhaustionIso.hom = (R.stage R.exhaustion).arrow := by
   simp [exhaustionIso, Subobject.underlyingIso_top_hom]
 
-/-- `M` is acyclic, being an exhaustion stage of the tower. -/
-theorem acyclic_ambient (R : AcyclicReduction M kappa) : M.Acyclic :=
-  (R.acyclic R.exhaustion).of_iso R.exhaustionIso
-
 /-- The inclusion of the exhaustion stage is an isomorphism onto `M`. -/
 theorem isIso_arrow_exhaustion (R : AcyclicReduction M kappa) :
     IsIso (R.stage R.exhaustion).arrow :=

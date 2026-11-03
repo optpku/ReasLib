@@ -26,4 +26,4 @@ cochain DGA gives `K(Mod_(A,d))`. -/
 variable [DifferentialGradedCategory.{u, v, w} R C]
 
 /- The canonical functor from closed degree-zero morphisms to their homotopy classes. -/
-#check (Comp.inKFunctor : Comp R C ⥤ K R C)
+

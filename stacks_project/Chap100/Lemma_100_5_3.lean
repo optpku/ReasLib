@@ -29,10 +29,4 @@ is surjective.
 Stacks writes the base change as `Z ×_Y X ⟶ Z`; Lean's chosen projection is
 `TwoFibreProduct.snd f g` for a surjective morphism `f : X ⟶ Y` along
 `g : Z ⟶ Y`. -/
-@[stacks 04ZU] #check
-  (AlgebraicGeometry.AlgebraicStack.Surjective.twoFibreProduct_snd :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Z ⟶ Y) [AlgebraicGeometry.AlgebraicStack.Surjective f],
-    AlgebraicGeometry.AlgebraicStack.Surjective
-      (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g))
+

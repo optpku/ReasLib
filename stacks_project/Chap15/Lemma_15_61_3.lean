@@ -26,9 +26,4 @@ the source formula, rather than scalar extension along `R → R'` alone.
 `A ⊗[R] R'`, and `B'` is flat over `R' ⊗[R] B`, then the canonical map
 `Tor_n^R(A, B) ⊗[A ⊗[R] B] (A' ⊗[R'] B') ⟶ Tor_n^{R'}(A', B')`
 is an isomorphism for every `n : ℕ`. -/
-@[stacks 08HW "flat base change for Tor"]
-#check @CategoryTheory.ModuleCat.Tor.Flat.BaseChange.comparison_isIso
 
-#check @CategoryTheory.ModuleCat.Tor.TensorAction.obj
-#check @CategoryTheory.ModuleCat.Tor.Flat.BaseChange.productMap
-#check @CategoryTheory.ModuleCat.Tor.Flat.BaseChange.comparison

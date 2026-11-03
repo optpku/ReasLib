@@ -29,10 +29,4 @@ universe u
 
 /- 101.5.2.1: For a morphism of algebraic stacks, the relative automorphism
 sheaf is the kernel of the map on automorphism sheaves at the identity. -/
-@[stacks 0CPJ] #check (AlgebraicGeometry.AlgebraicStack.isomExactSequence :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) {T : Over S}
-      (x : X.p.Fiber T) {G : (Over T)ᵒᵖ ⥤ Type (u + 1)}
-      (φ : G ⟶ isom x x),
-      (∃! ψ : G ⟶ relativeIsom f x, ψ ≫ relativeIsom.ι f x = φ) ↔
-        φ ≫ isomMap f x x = φ ≫ constIdentity f x)
+

@@ -34,21 +34,4 @@ noncomputable def irreducibleComponentMultiplicity (X : Scheme.{u}) [IsLocallyNo
   (Module.length (X.presheaf.stalk Z.2.1.genericPoint)
     (X.presheaf.stalk Z.2.1.genericPoint)).toNat
 
-/-- The natural-valued multiplicity of an irreducible component coerces to the length of the
-ambient local ring at its generic point. -/
-theorem coe_irreducibleComponentMultiplicity (X : Scheme.{u}) [IsLocallyNoetherian X]
-    (Z : irreducibleComponents X) :
-    (X.irreducibleComponentMultiplicity Z : ℕ∞) =
-      Module.length (X.presheaf.stalk Z.2.1.genericPoint)
-        (X.presheaf.stalk Z.2.1.genericPoint) := sorry
-
-/-- A smooth morphism of locally Noetherian schemes preserves the multiplicity of an
-irreducible component whose image is dense in an irreducible component of the target. -/
-theorem Hom.irreducibleComponentMultiplicity_eq_of_smooth
-    {U X : Scheme.{u}} [IsLocallyNoetherian U] [IsLocallyNoetherian X]
-    (f : U ⟶ X) [Smooth f] (T' : irreducibleComponents U)
-    (T : irreducibleComponents X)
-    (hT : closure (Set.image f.base (T' : Set U)) = (T : Set X)) :
-    U.irreducibleComponentMultiplicity T' = X.irreducibleComponentMultiplicity T := sorry
-
 end AlgebraicGeometry.Scheme

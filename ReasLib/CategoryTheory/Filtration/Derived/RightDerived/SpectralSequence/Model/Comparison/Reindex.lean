@@ -33,15 +33,6 @@ variable (F : A ⥤ B) [F.Additive] [F.PreservesMonomorphisms]
 
 namespace Model.Comparison.IsCompatible
 
-/-- Reindexing the source morphism of a resolution map preserves compatibility of the chosen
-model comparisons. -/
-@[stacks 0BKK "reindexing filtered right-derived model comparisons"]
-theorem reindex {K L : FilteredComplex A} {f g : K ⟶ L}
-    {R : KInjectiveResolution K} {S : KInjectiveResolution L}
-    {m : KInjectiveResolution.Map f R S} {P : Comparison F R}
-    {Q : Comparison F S} (h : f = g) (hm : IsCompatible F m P Q) :
-    IsCompatible F (KInjectiveResolution.Map.reindex h m) P Q := sorry
-
 end Model.Comparison.IsCompatible
 
 end CategoryTheory.FilteredComplex.RightDerived

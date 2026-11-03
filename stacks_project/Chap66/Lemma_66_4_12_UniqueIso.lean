@@ -23,9 +23,3 @@ open CategoryTheory AlgebraicGeometry
 
 open AlgebraicGeometry.AlgebraicSpace
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.FieldValuedPoint.iso_unique_of_mono :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {p q : FieldValuedPoint X}
-      [Mono p.hom] [Mono q.hom],
-      Points.mk p = Points.mk q →
-        Nonempty (p.Factorization q) ∧ Subsingleton (p.Factorization q))

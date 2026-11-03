@@ -50,16 +50,4 @@ variable {R : Type u} [CommRing R] [Small.{v} R] (S : Submonoid R)
       (ModuleCat.inducedLocalizedFunctor_fac S).inv =
     𝟙 ((ModuleCat.isTorsion' S).isoModSerre.Q ⋙ ModuleCat.inducedLocalizedFunctor S))
 
-#check (ModuleCat.quotientRestrictScalars_obj S :
-  ∀ N : ModuleCat.{v} (Localization S),
-    (ModuleCat.quotientRestrictScalars S).obj N =
-      (ModuleCat.isTorsion' S).isoModSerre.Q.obj
-        ((ModuleCat.restrictScalars (algebraMap R (Localization S))).obj N))
-
-#check (ModuleCat.inducedLocalizedFunctor_isEquivalence S :
-  (ModuleCat.inducedLocalizedFunctor S).IsEquivalence)
-
-#check (ModuleCat.instIsEquivalenceInducedLocalizedFunctor S :
-  (ModuleCat.inducedLocalizedFunctor S).IsEquivalence)
-
 end ModuleCat

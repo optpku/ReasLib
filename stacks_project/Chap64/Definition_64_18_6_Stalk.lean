@@ -45,76 +45,17 @@ variable [∀ (Y : Scheme.{u}) (V : Y.Etale),
     ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X) (n : ℕ),
     AddCommGrpCat.{u})
 
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.componentStalk_eq :
-    ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X) (n : ℕ),
-    F.componentStalk x n =
-      (GeometricPoint.toSmallEtalePoint x).sheafFiber.obj (F.stage n))
-
 #check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.componentStalkSystem :
     ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X),
     SequentialInverseSystem AddCommGrpCat.{u})
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.componentStalkSystem_eq :
-    ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X),
-    F.componentStalkSystem x =
-      F.system ⋙ (GeometricPoint.toSmallEtalePoint x).sheafFiber)
 
 #check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.stalk :
     ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X),
     AddCommGrpCat.{u})
 
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.stalk_eq :
-    ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X),
-    F.stalk x = limit (F.componentStalkSystem x))
-
 #check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.stalk_π :
     ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X) (n : ℕ),
     F.stalk x ⟶ F.componentStalk x n)
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.stalk_π_eq :
-    ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X) (n : ℕ),
-    F.stalk_π x n = limit.π (F.componentStalkSystem x) (op n))
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.stalkSMulπ :
-    ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X) (a : ℤ_[ℓ]),
-    (Functor.const ℕᵒᵖ).obj (F.stalk x) ⟶ F.componentStalkSystem x)
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.stalkSMulπ_app :
-    ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X) (a : ℤ_[ℓ]) (n : ℕᵒᵖ),
-    (F.stalkSMulπ x a).app n =
-      (PadicInt.toZModPow (n.unop + 1) a).val • limit.π (F.componentStalkSystem x) n)
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.stalkSMulCone :
-    ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X) (a : ℤ_[ℓ]),
-    Cone (F.componentStalkSystem x))
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.stalkSMulCone_eq :
-    ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X) (a : ℤ_[ℓ]),
-    F.stalkSMulCone x a =
-      { pt := F.stalk x, π := F.stalkSMulπ x a })
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.stalkSMulHom :
-    ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X) (a : ℤ_[ℓ]),
-    F.stalk x ⟶ F.stalk x)
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.stalkSMulHom_eq :
-    ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X) (a : ℤ_[ℓ]),
-    F.stalkSMulHom x a =
-      limit.lift (F.componentStalkSystem x) (F.stalkSMulCone x a))
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.instModuleStalk :
-    ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X),
-    Module ℤ_[ℓ] (F.stalk x))
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.qellStalk :
-    ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X),
-    ModuleCat.{u} ℚ_[ℓ])
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.qellStalk_eq :
-    ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X),
-    F.qellStalk x =
-      (ModuleCat.extendScalars (algebraMap ℤ_[ℓ] ℚ_[ℓ])).obj
-        (ModuleCat.of ℤ_[ℓ] (F.stalk x)))
 
 end ZEllSheaf
 end AlgebraicGeometry.Scheme.Etale

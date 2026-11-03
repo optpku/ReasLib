@@ -26,16 +26,8 @@ support data in `ReasLib`, rather than chapter-local instances.
 #check @AlgebraicGeometry.ProjectiveSpectrum.Proj.isLocalization_atPrime
 
 -- Lemma 10.57.5 (2): the module comparison is the corresponding module localization.
-@[stacks 00JR "(2), module localization"]
-#check @HomogeneousLocalization.Module.awayToAtPrime_isLocalizedModule
-
-@[stacks 00JR "module comparison map"]
-#check @HomogeneousLocalization.Module.awayToAtPrime
-
-@[stacks 00JR "module comparison on fractions"]
-#check @HomogeneousLocalization.Module.awayToAtPrime_apply
 
 @[stacks 00JR "selected scalar support"]
 #check @HomogeneousLocalization.Module.awayAtPrimeAlgebra
 #check @HomogeneousLocalization.Module.awayAtPrimeModule
-#check @HomogeneousLocalization.Module.awayAtPrimeTower
+

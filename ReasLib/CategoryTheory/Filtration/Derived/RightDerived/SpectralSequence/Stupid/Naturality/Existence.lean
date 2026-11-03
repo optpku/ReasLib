@@ -32,15 +32,6 @@ variable (F : A ⥤ B) [F.Additive] [F.PreservesMonomorphisms]
 
 namespace Realization
 
-/-- Compatible stupid-filtration realizations exist for every cochain map in a Grothendieck source.
-
-The theorem packages the choices needed by downstream functoriality arguments; the chosen page
-and abutment comparisons remain fields of the resulting realizations. -/
-@[stacks 0FLK "existence of maps of stupid-filtration realizations"]
-theorem existsMap [IsGrothendieckAbelian.{w} A]
-    {K L : CochainComplex A ℤ} (f : K ⟶ L) :
-    ∃ (S : Realization F K) (T : Realization F L), Nonempty (Map F f S T) := sorry
-
 end Realization
 
 end CategoryTheory.FilteredComplex.RightDerived.SpectralSequence.Stupid

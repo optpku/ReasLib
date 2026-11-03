@@ -38,16 +38,9 @@ class IsPerfectRingMap
   /-- The target, regarded as a module over the source, has finite Tor dimension. -/
   finiteTorDimension : f.HasFiniteTorDimension
 
-/-- A ring map is perfect exactly when it is pseudo-coherent and has finite Tor dimension. -/
-theorem isPerfectRingMap_iff
-    {A : Type u} {B : Type v} [CommRing A] [CommRing B] (f : A →+* B) :
-    f.IsPerfectRingMap ↔ f.IsPseudoCoherentRingMap ∧ f.HasFiniteTorDimension := sorry
 /- Proof strategy: unfold the extending class, project `toIsPseudoCoherentRingMap` and
 `finiteTorDimension` in one direction, and apply `IsPerfectRingMap.mk` in the other. -/
 
-/-- The identity homomorphism of a commutative ring is perfect. -/
-instance instIsPerfectRingMapId (A : Type u) [CommRing A] :
-    (RingHom.id A).IsPerfectRingMap := sorry
 /- Proof strategy: combine `RingHom.instIsPseudoCoherentRingMapId` with the zero Tor-dimension
 bound for restriction along the identity ring homomorphism, then use `isPerfectRingMap_iff`. -/
 

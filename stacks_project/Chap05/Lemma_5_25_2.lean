@@ -36,5 +36,4 @@ variable {X : Type u} [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X]
 
 /- Lemma 5.25.2 (5): the Stone-Cech unit is an open embedding for a locally compact Hausdorff
 space. -/
-@[stacks 090A "the Stone-Cech unit identifies X with an open subspace"]
-#check StoneCech.isOpenEmbedding_unit
+

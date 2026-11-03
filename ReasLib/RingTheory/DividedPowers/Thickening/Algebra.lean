@@ -28,10 +28,4 @@ noncomputable def quotientAlgebra
     Algebra C (T.B ⧸ T.B.ideal) :=
   T.quotient.toAlgebra
 
-/-- The scalar map of the quotient algebra is the thickening quotient map. -/
-theorem quotientAlgebra_algebraMap
-    (T : DividedPowerThickening.CRIS γ f hIC h_pC) :
-    @algebraMap C (T.B ⧸ T.B.ideal) _ _ (quotientAlgebra γ f hIC h_pC T) =
-      T.quotient := sorry
-
 end DividedPowerThickening

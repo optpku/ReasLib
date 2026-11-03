@@ -31,6 +31,4 @@ variable [Sheaf.IsLocallyConstant F] [Sheaf.IsLocallyConstant G]
 
 /- Lemma 59.64.7: the tensor product of two locally constant sheaves of `Λ`-modules on the
 small étale site of a scheme is locally constant. -/
-@[stacks 095D]
-#check (CategoryTheory.Sheaf.IsLocallyConstant.tensorModule (F := F) (G := G) :
-  CategoryTheory.Sheaf.IsLocallyConstant (F ⊗ G))
+

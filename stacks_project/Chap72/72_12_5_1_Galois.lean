@@ -19,7 +19,6 @@ carries a canonical action of `Gal(K/k)ᵐᵒᵖ` by automorphisms over `Spec k`
 by `Spec(σ) × id`.
 -/
 
-
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry
@@ -30,9 +29,6 @@ universe u
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 variable (X : AlgebraicSpace (Spec (CommRingCat.of k)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FieldExtension.Galois.opAutHom k K X :
-  (Gal(K/k))ᵐᵒᵖ →* Aut (AlgebraicGeometry.AlgebraicSpace.FieldExtension.baseChange k K X))
 
 end
 

@@ -42,18 +42,4 @@ def restrictRight (q : PrimeSpectrum (A ⊗[R] B)) : PrimeSpectrum B :=
   PrimeSpectrum.comap
     (Algebra.TensorProduct.includeRight : B →ₐ[R] A ⊗[R] B).toRingHom q
 
-/-- The ideal of `restrictLeft q` is the contraction along the left tensor inclusion. -/
-@[simp]
-theorem restrictLeft_asIdeal (q : PrimeSpectrum (A ⊗[R] B)) :
-    (restrictLeft q).asIdeal =
-      Ideal.comap
-        (Algebra.TensorProduct.includeLeftRingHom : A →+* A ⊗[R] B) q.asIdeal := sorry
-
-/-- The ideal of `restrictRight q` is the contraction along the right tensor inclusion. -/
-@[simp]
-theorem restrictRight_asIdeal (q : PrimeSpectrum (A ⊗[R] B)) :
-    (restrictRight q).asIdeal =
-      Ideal.comap
-        (Algebra.TensorProduct.includeRight : B →ₐ[R] A ⊗[R] B).toRingHom q.asIdeal := sorry
-
 end Algebra.TensorProduct

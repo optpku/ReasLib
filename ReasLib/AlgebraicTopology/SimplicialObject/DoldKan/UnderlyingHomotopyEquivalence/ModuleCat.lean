@@ -35,38 +35,13 @@ def homotopyEquivalences (R : Type u) [Ring R] :
     ((Functor.whiskeringRight SimplexCategoryᵒᵖ (ModuleCat.{v} R)
       AddCommGrpCat.{v}).obj (forget₂ (ModuleCat.{v} R) AddCommGrpCat.{v}))
 
-/-- A simplicial module map belongs to `homotopyEquivalences R` exactly when its underlying
-simplicial additive-group map does. -/
-@[simp, stacks 08P2 "membership in underlying module homotopy equivalences"]
-theorem homotopyEquivalences_iff (R : Type u) [Ring R]
-    {X Y : SimplicialObject (ModuleCat.{v} R)} (f : X ⟶ Y) :
-    homotopyEquivalences R f ↔
-      AddCommGrp.underlying.homotopyEquivalences
-        (Functor.whiskerRight f (forget₂ (ModuleCat.{v} R) AddCommGrpCat.{v})) := sorry
-
 namespace homotopyEquivalences
 
 namespace alternatingFace
 
-/-- An underlying simplicial-set homotopy equivalence of simplicial modules induces an
-alternating-face quasi-isomorphism. -/
-@[stacks 08P2 "alternating-face quasi-isomorphisms of simplicial modules"]
-theorem le_quasiIso (R : Type u) [Ring R] :
-    ModuleCat.underlying.homotopyEquivalences R ≤
-      (HomologicalComplex.quasiIso (ModuleCat.{v} R) (ComplexShape.down ℕ)).inverseImage
-        (alternatingFaceMapComplex (ModuleCat.{v} R)) := sorry
-
 end alternatingFace
 
 namespace normalizedMoore
-
-/-- An underlying simplicial-set homotopy equivalence of simplicial modules induces a
-normalized-Moore quasi-isomorphism. -/
-@[stacks 08P2 "normalized-Moore quasi-isomorphisms of simplicial modules"]
-theorem le_quasiIso (R : Type u) [Ring R] :
-    ModuleCat.underlying.homotopyEquivalences R ≤
-      (HomologicalComplex.quasiIso (ModuleCat.{v} R) (ComplexShape.down ℕ)).inverseImage
-        (normalizedMooreComplex (ModuleCat.{v} R)) := sorry
 
 end normalizedMoore
 

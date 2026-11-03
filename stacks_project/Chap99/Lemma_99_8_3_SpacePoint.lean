@@ -20,11 +20,4 @@ universe u
 /- Proper-support quotient representatives over algebraic spaces are constructed
 from epimorphisms with quasi-coherent finitely presented targets, flat over the
 base and with proper support. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Quot.QuotSpacePoint.ofEpi :
-  ∀ {S : Scheme.{u}} {X B T : AlgebraicSpace S} (f : X ⟶ B) (F : X.Modules)
-    (h : T ⟶ B) [FinitePresentation f] (module : (pullback f h).Modules)
-    (map : AlgebraicGeometry.AlgebraicSpace.Quot.spaceFiberF f F h ⟶ module),
-    Epi map → module.IsQuasicoherent →
-      Modules.flatOver module (pullback.snd f h) → module.IsFinitePresentation →
-      AlgebraicGeometry.AlgebraicSpace.Quot.supportProperOver (pullback.snd f h) module →
-        AlgebraicGeometry.AlgebraicSpace.Quot.QuotSpacePoint f F h)
+

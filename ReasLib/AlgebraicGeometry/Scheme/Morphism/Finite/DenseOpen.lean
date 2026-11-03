@@ -26,13 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.IsFinite
 
-/-- A flat proper morphism that is finite over a dense open is finite if the morphism is locally
-of finite presentation or the open is retrocompact. -/
-theorem of_restrict_of_flat {X S : Scheme.{u}} (f : X ⟶ S)
-    [Flat f] [IsProper f] (U : S.Opens) (hU_dense : Dense (U : Set S))
-    [IsFinite (f ∣_ U)]
-    (h_finitePresentation_or_retrocompact :
-      LocallyOfFinitePresentation f ∨ IsRetrocompact (U : Set S)) :
-    IsFinite f := sorry
-
 end AlgebraicGeometry.IsFinite

@@ -26,21 +26,10 @@ universe u
 namespace AlgebraicGeometry.AlgebraicStack
 
 variable {S : Scheme.{u}} {X : GroupoidsOver S}
-variable [AlgebraicStack X] [IsLocallyNoetherian X]
+
 variable [∀ x : X.total, HasWeakSheafify
     ((inheritedFppfTopology X).over x) AddCommGrpCat.{u}]
 variable [∀ x : X.total,
     ((inheritedFppfTopology X).over x).WEqualsLocallyBijective AddCommGrpCat.{u}]
-
-#check (AlgebraicGeometry.AlgebraicStack.IsCoherent :
-  SheafOfModules.{u} (structureSheaf X) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.instIsCoherent_of_isFinitePresentation :
-  ∀ (F : SheafOfModules.{u} (structureSheaf X)) [F.IsFinitePresentation],
-    AlgebraicStack.IsCoherent F)
-
-#check (AlgebraicGeometry.AlgebraicStack.isCoherent_iff :
-  ∀ (F : SheafOfModules.{u} (structureSheaf X)),
-    AlgebraicStack.IsCoherent F ↔ F.IsFinitePresentation)
 
 end AlgebraicGeometry.AlgebraicStack

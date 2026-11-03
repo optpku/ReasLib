@@ -34,12 +34,4 @@ universe u
 `X` not contained in `X₀` of dimension at least `4` or the restricted primewise
 depth-dimension inequality holds, and purity holds at every maximal localization
 of `A_f`, then finite étale restriction from `U` to `U₀` is essentially surjective. -/
-@[stacks 0EK9] #check
-  (AlgebraicGeometry.PuncturedSpectrum.finiteEtaleBaseChange_essSurj_of_dualizing_complete_purity :
-    ∀ {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-      (f : maximalIdeal A)
-      [Fact (∃ K : DerivedCategory (ModuleCat.{u} A), K.IsDualizing)]
-      [IsAdicComplete (principalIdeal (f : A)) A]
-      [Fact (dualizingCompleteNeighborhoodAlternative f)]
-      [Fact (hasPurityAtMaximalsAway f)],
-      (Scheme.finiteEtaleBaseChange (principalQuotientMap f)).EssSurj)
+

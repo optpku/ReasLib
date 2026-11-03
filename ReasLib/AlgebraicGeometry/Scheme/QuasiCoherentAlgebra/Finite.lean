@@ -41,19 +41,6 @@ type. -/
 @[simp] theorem finiteProperty_iff (S : Scheme.{u}) (A : S.QcAlgebraUnder) :
     finiteProperty S A.obj ↔ (underlyingModule S A).IsFiniteType := Iff.rfl
 
-/-- A finite quasi-coherent algebra sheaf on a quasi-compact quasi-separated scheme admits a
-filtered colimit presentation by finite, quasi-coherent, finitely presentable algebra sheaves
-whose transition morphisms are locally surjective on the underlying sheaves. -/
-theorem exists_finite_finitelyPresentable_colimitPresentation_locallySurjective
-    {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
-    (A : S.QcAlgebraUnder) (hA : finiteProperty S A.obj) :
-    ∃ (I : Type u) (_ : SmallCategory I) (_ : IsFiltered I),
-      ∃ pres : ColimitPresentation I A.obj,
-        (∀ i : I, finiteProperty S (pres.diag.obj i)) ∧
-          (∀ i : I, finitelyPresentableProperty S (pres.diag.obj i)) ∧
-            ∀ {i i' : I} (f : i ⟶ i'),
-              CategoryTheory.Sheaf.IsLocallySurjective (pres.diag.map f).right := sorry
-
 end AlgebraicGeometry.Scheme.QcAlgebraUnder
 
 end

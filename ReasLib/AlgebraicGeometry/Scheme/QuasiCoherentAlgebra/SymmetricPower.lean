@@ -41,19 +41,4 @@ def iteratedMul (U : (Opens S)ᵒᵖ) :
         (iteratedMul U n (fun i ↦ x ⟨Fin.castSucc i.down⟩))
         (x ⟨Fin.last n⟩)
 
-/-- A family of maps from symmetric powers of degree one to the homogeneous pieces is the
-canonical comparison when every pure symmetric tensor maps, after the sheafification unit, to
-the corresponding iterated homogeneous product. -/
-def IsSymmetricPowerComparison
-    (comparison : ∀ n : ℕ,
-      RingedSpace.SymmetricPower.sheaf (A.degreePiece 1) n ⟶ A.degreePiece n) : Prop :=
-  ∀ (n : ℕ) (U : (Opens S)ᵒᵖ)
-    (x : SymmetricPower.UFin n → (A.degreePiece 1).val.obj U),
-    (((comparison n).val.app U).hom
-      (((PresheafOfModules.sheafificationAdjunction
-          (𝟙 S.ringCatSheaf.obj)).unit.app
-            (RingedSpace.SymmetricPower.presheaf (A.degreePiece 1) n)).app U
-        (ModuleCat.symmetricPower.mk (R := S.presheaf.obj U) x))) =
-      A.iteratedMul U n x
-
 end AlgebraicGeometry.Scheme.GradedQcAlgebra

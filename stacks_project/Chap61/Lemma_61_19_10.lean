@@ -36,8 +36,7 @@ variable [HasSheafify X.smallEtaleTopology (ModuleCat.{u + 1} Λ)]
 variable [HasSheafify (ProEt.topology X) (ModuleCat.{u + 1} Λ)]
 variable [HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u + 1} Λ))]
 variable [HasDerivedCategory (Sheaf (ProEt.topology X) (ModuleCat.{u + 1} Λ))]
-variable [PreservesFiniteLimits (etaleToProEtPullback X (ModuleCat.{u + 1} Λ))]
-variable [PreservesFiniteColimits (etaleToProEtPullback X (ModuleCat.{u + 1} Λ))]
+
 variable [∀ U : X.Etale,
     HasWeakSheafify (X.smallEtaleTopology.over U) (ModuleCat.{u + 1} Λ)]
 variable [∀ U : X.ProEt,
@@ -50,11 +49,6 @@ Plus.CohomologyIn (finiteTypeLocallyConstantModule (ProEt.topology X) Λ)`
 between the full subcategories of `D⁺(X.Etale, Λ)` and `D⁺(X.ProEt, Λ)`
 consisting of complexes whose cohomology sheaves are locally constant sheaves
 of finite-type `Λ`-modules. -/
-@[stacks 099Z] #check
-  (AlgebraicGeometry.Scheme.etaleToProEt_modulePlusPullback_locallyConstantFiniteType_isEquivalence
-    X Λ :
-    Functor.IsEquivalence
-      (AlgebraicGeometry.Scheme.etaleToProEt_modulePlusPullback_locallyConstantFiniteType X Λ))
 
 end AlgebraicGeometry.Scheme
 

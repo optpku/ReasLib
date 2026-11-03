@@ -37,40 +37,4 @@ variable (hA : Spec (.of A) ⟶ S) (hB : Spec (.of B) ⟶ S) (φ : A →+* B)
     (hφ : Continuous φ) (h_over : Spec.map (CommRingCat.ofHom φ) ≫ hA = hB)
 variable [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)]
 
-/-- Let `S` be a scheme. Let `φ : A →+* B` be a continuous map
-of weakly admissible topological rings over `S`. The following are equivalent:
-`spfMap φ : spf B hB ⟶ spf A hA` is representable by algebraic spaces,
-`spfMap φ` is representable by schemes, and `φ` is taut. -/
-theorem spfMap_tfae :
-    List.TFAE
-      [AlgebraicSpace.representableByAlgebraicSpaces
-        ((sheafToPresheaf (Scheme.fppfTopology.over S) (Type u)).map (spfMap φ hφ h_over)),
-        yoneda.relativelyRepresentable
-          ((sheafToPresheaf (Scheme.fppfTopology.over S) (Type u)).map (spfMap φ hφ h_over)),
-        φ.IsTaut] :=
-  sorry
-
-/-- `spfMap φ` is representable by algebraic spaces if and only if it is
-representable by schemes. -/
-theorem spfMap_representableByAlgebraicSpaces_iff_relativelyRepresentable :
-    AlgebraicSpace.representableByAlgebraicSpaces
-        ((sheafToPresheaf (Scheme.fppfTopology.over S) (Type u)).map (spfMap φ hφ h_over)) ↔
-      yoneda.relativelyRepresentable
-        ((sheafToPresheaf (Scheme.fppfTopology.over S) (Type u)).map (spfMap φ hφ h_over)) :=
-  (spfMap_tfae hA hB φ hφ h_over).out 0 1
-
-/-- `spfMap φ` is representable by algebraic spaces if and only if `φ` is taut. -/
-theorem spfMap_representableByAlgebraicSpaces_iff_isTaut :
-    AlgebraicSpace.representableByAlgebraicSpaces
-        ((sheafToPresheaf (Scheme.fppfTopology.over S) (Type u)).map (spfMap φ hφ h_over)) ↔
-      φ.IsTaut :=
-  (spfMap_tfae hA hB φ hφ h_over).out 0 2
-
-/-- `spfMap φ` is representable by schemes if and only if `φ` is taut. -/
-theorem spfMap_relativelyRepresentable_iff_isTaut :
-    yoneda.relativelyRepresentable
-        ((sheafToPresheaf (Scheme.fppfTopology.over S) (Type u)).map (spfMap φ hφ h_over)) ↔
-      φ.IsTaut :=
-  (spfMap_tfae hA hB φ hφ h_over).out 1 2
-
 end AlgebraicGeometry.AffineFormalAlgebraicSpace

@@ -10,10 +10,3 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Dualizing.
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.isDualizingComplex_iff :
-  {S : AlgebraicGeometry.Scheme.{u}} →
-    {X : AlgebraicGeometry.AlgebraicSpace S} →
-      [AlgebraicGeometry.AlgebraicSpace.IsLocallyNoetherian X] →
-        (K : AlgebraicGeometry.AlgebraicSpace.DerivedQCoh X) →
-          (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.IsDualizingComplex K ↔
-            AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.forallEtaleScheme K))

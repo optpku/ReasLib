@@ -23,24 +23,10 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace IsSeparated
 
-/-- An absolutely separated algebraic space is separated over its base. -/
-instance (priority := 900) of_isAbsolutelySeparated {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsAbsolutelySeparated X] : IsSeparated X := sorry
-
 end IsSeparated
 
 namespace IsLocallySeparated
 
-/-- An absolutely locally separated algebraic space is locally separated over its base. -/
-instance (priority := 900) of_isAbsolutelyLocallySeparated {S : Scheme.{u}}
-    (X : AlgebraicSpace S) [IsAbsolutelyLocallySeparated X] : IsLocallySeparated X :=
-  sorry
-
 end IsLocallySeparated
-
-/-- An absolutely quasi-separated algebraic space over a scheme is quasi-separated
-relative to that scheme. -/
-instance instIsQuasiSeparated_of_isAbsolutelyQuasiSeparated {S : Scheme.{u}}
-    (X : AlgebraicSpace S) [IsAbsolutelyQuasiSeparated X] : IsQuasiSeparated X := sorry
 
 end AlgebraicGeometry.AlgebraicSpace

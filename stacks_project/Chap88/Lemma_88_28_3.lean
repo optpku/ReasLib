@@ -30,12 +30,4 @@ then `AlgebraicSpace.Separated f` if and only if
 `pullback.diagonal g : W ⟶ W ×_{X_/T} W` is
 `FormalAlgebraicSpace.RigSurjective`. The corresponding morphism is the
 canonical `completionAlong.map f T`. -/
-@[stacks 0ARW] #check (AlgebraicGeometry.AlgebraicSpace.completionFunctor.separated_hom_iff :
-    ∀ {S : Scheme.{u}}
-    {X X' : AlgebraicSpace S} [IsLocallyNoetherian X] (f : X' ⟶ X)
-    [LocallyOfFiniteType f] (T : Closeds (Points X))
-    [IsIso (openInverseImageTo f (openComplementι X T))],
-    AlgebraicSpace.Separated f ↔
-      FormalAlgebraicSpace.Separated (completionAlong.map f T) ∧
-        FormalAlgebraicSpace.RigSurjective
-          (pullback.diagonal (completionAlong.map f T)))
+

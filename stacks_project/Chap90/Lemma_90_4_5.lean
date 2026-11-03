@@ -26,5 +26,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 /- Lemma 90.4.5: for any object `S` of `Ĉ_Λ = CompleteLocalAlgCat Λ k`, the `k`-vector space
 `Derivation Λ S.carrier k` of `Λ`-derivations from `S` into the identified residue field `k`
 is finite-dimensional. -/
-@[stacks 06SC] #check (CompleteLocalAlgCat.finiteDimensional_derivation :
-  ∀ S : CompleteLocalAlgCat Λ k, FiniteDimensional k (Derivation Λ S.carrier k))
+

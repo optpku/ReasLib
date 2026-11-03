@@ -28,11 +28,4 @@ open IsLocalRing
 
 namespace IsCompleteLocalRing
 
-/-- Lemma 10.160.3, tag `032B`: a complete local ring with finitely generated
-maximal ideal is Noetherian. -/
-@[stacks 032B]
-theorem isNoetherianRing_of_maximalIdeal_fg
-    {R : Type u} [CommRing R] [IsCompleteLocalRing R]
-    (hfg : (maximalIdeal R).FG) : IsNoetherianRing R := sorry
-
 end IsCompleteLocalRing

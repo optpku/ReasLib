@@ -21,5 +21,4 @@ degree-one `Ext` criterion in `ReasLib`.
 @[expose] public section
 
 -- Lemma 10.77.3: a finite module is projective when `Ext¹` against every finite module vanishes.
-@[stacks 0G8T]
-#check @Module.Projective.of_ext_one_vanishing_on_finite
+

@@ -38,17 +38,4 @@ variable [HasLimitsOfShape ℕᵒᵖ A]
 variable [HasCountableProducts A] [CountableAB4Star A]
 variable [PreservesLimitsOfShape (Discrete ℕ) (lim : SequentialInverseSystem A ⥤ A)]
 
-/-- Lemma 15.88.4 (Stacks 0CQE): the cohomology of the canonical total right derived inverse
-limit fits into the Milnor short exact sequence for the stagewise tower. -/
-@[stacks 0CQE]
-theorem cohomologyShortExact
-    (K : DerivedCategory (SequentialInverseSystem A)) (p : ℤ) :
-    ∃ (ι : R1
-        (Stage.tower K ⋙ DerivedCategory.homologyFunctor A (p - 1)) ⟶
-        cohomology K p)
-      (π : cohomology K p ⟶
-        limit (Stage.tower K ⋙ DerivedCategory.homologyFunctor A p))
-      (h : ι ≫ π = 0),
-      (ShortComplex.mk ι π h).ShortExact := sorry
-
 end CategoryTheory.DerivedLimit

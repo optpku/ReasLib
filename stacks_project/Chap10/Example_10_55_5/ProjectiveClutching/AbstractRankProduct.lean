@@ -108,43 +108,6 @@ theorem existsAddEquivRankKernelOfProduct
         -- Additivity follows from additivity of the inverse product equivalence.
         simpa using (e.symm.map_add (a, 0) (b, 0)) }⟩
 
-/-- Helper for Chap10 Example 10 55 5: two-sided inverse homomorphisms between a group and a
-rank product assemble the product equivalence with the prescribed rank projection. -/
-theorem addEquivRankProductOfTwoSidedInverse
-    {G : Type w} {A : Type v} [AddCommGroup G] [AddCommGroup A]
-    (r : G →+ ℤ) (classMap : A × ℤ →+ G) (coordMap : G →+ A × ℤ)
-    (hleft : coordMap.comp classMap = AddMonoidHom.id (A × ℤ))
-    (hright : classMap.comp coordMap = AddMonoidHom.id G)
-    (hsnd : (AddMonoidHom.snd A ℤ).comp coordMap = r) :
-    ∃ e : G ≃+ A × ℤ,
-      (AddMonoidHom.snd A ℤ).comp e.toAddMonoidHom = r := sorry
-
-/-- Helper for Chap10 Example 10 55 5: for two-sided inverse class and coordinate maps, it is
-enough to check the rank projection on the explicit class map. -/
-theorem addEquivRankProductOfTwoSidedInverseWithRankOnClassMap
-    {G : Type w} {A : Type v} [AddCommGroup G] [AddCommGroup A]
-    (r : G →+ ℤ) (classMap : A × ℤ →+ G) (coordMap : G →+ A × ℤ)
-    (hleft : coordMap.comp classMap = AddMonoidHom.id (A × ℤ))
-    (hright : classMap.comp coordMap = AddMonoidHom.id G)
-    (hrankClass : r.comp classMap = AddMonoidHom.snd A ℤ) :
-    ∃ e : G ≃+ A × ℤ,
-      (AddMonoidHom.snd A ℤ).comp e.toAddMonoidHom = r := by
-  have hsnd : (AddMonoidHom.snd A ℤ).comp coordMap = r := by
-    -- Transport the class-map rank formula across the right inverse identity.
-    apply AddMonoidHom.ext
-    intro x
-    have hreassemble : classMap (coordMap x) = x := by
-      simpa [AddMonoidHom.comp_apply] using (DFunLike.congr_fun hright x)
-    calc
-      ((AddMonoidHom.snd A ℤ).comp coordMap) x =
-          (AddMonoidHom.snd A ℤ) (coordMap x) := rfl
-      _ = (r.comp classMap) (coordMap x) := by
-        rw [hrankClass]
-      _ = r (classMap (coordMap x)) := rfl
-      _ = r x := by rw [hreassemble]
-  -- The existing two-sided-inverse assembly now supplies the product equivalence.
-  exact addEquivRankProductOfTwoSidedInverse r classMap coordMap hleft hright hsnd
-
 /-- Helper for Chap10 Example 10 55 5: a product equivalence with the prescribed rank projection
 supplies explicit inverse class and coordinate homomorphisms. -/
 theorem rankProductDataOfAddEquiv

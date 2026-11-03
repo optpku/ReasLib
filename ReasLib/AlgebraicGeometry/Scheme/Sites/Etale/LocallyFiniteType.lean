@@ -58,27 +58,4 @@ abbrev modules (S : Scheme.{u}) (Λ : Type u) [Ring Λ]
     [HasWeakSheafify (etaleTopology S) RingCat.{u}] :=
   SheafOfModules.{u} (constantRingSheaf S Λ)
 
-/-- Sheaf restriction along a morphism in the locally finite type étale slice. -/
-theorem restriction {S : Scheme.{u}} {Λ : Type u} [Ring Λ]
-    [HasWeakSheafify (etaleTopology S) RingCat.{u}]
-    {U V : locallyOfFiniteTypeOver S} (f : U ⟶ V)
-    (ℱ : SheafOfModules.{u} ((constantRingSheaf S Λ).over V)) :
-    (⊤ : ObjectProperty (SheafOfModules.{u} ((constantRingSheaf S Λ).over U)))
-      ((SheafOfModules.overMap (constantRingSheaf S Λ) f).obj ℱ) :=
-  sorry
-
-/-- Membership in the module category is local for coverings in the restricted étale topology. -/
-theorem local_iff {S : Scheme.{u}} {Λ : Type u} [Ring Λ]
-    [HasWeakSheafify (etaleTopology S) RingCat.{u}]
-    {U : locallyOfFiniteTypeOver S}
-    {cover : FormalCoproduct.{u} (Over U)}
-    (hcover : ((etaleTopology S).over U).CoversTop cover.obj)
-    (ℱ : SheafOfModules.{u} ((constantRingSheaf S Λ).over U)) :
-    (⊤ : ObjectProperty (SheafOfModules.{u} ((constantRingSheaf S Λ).over U))) ℱ ↔
-      ∀ i : cover.I,
-        (⊤ : ObjectProperty
-            (SheafOfModules.{u} ((constantRingSheaf S Λ).over (cover.obj i).left)))
-          ((SheafOfModules.overMap (constantRingSheaf S Λ) (cover.obj i).hom).obj ℱ) :=
-  sorry
-
 end AlgebraicGeometry.Scheme.Etale

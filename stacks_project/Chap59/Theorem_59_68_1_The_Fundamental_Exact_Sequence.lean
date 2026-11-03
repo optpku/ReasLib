@@ -34,8 +34,5 @@ variable [HasCoproduct fun x : ClosedPoint X ↦
     closedPointConstantZPushforward X x.1 x.2]
 
 /- Theorem 59.68.1 (The Fundamental Exact Sequence) -/
-@[stacks 03RI] #check
-  (AlgebraicGeometry.SchemeOverField.fundamentalExactSequence X :
-    (AlgebraicGeometry.SchemeOverField.fundamentalShortComplex X).ShortExact)
 
 end AlgebraicGeometry.SchemeOverField

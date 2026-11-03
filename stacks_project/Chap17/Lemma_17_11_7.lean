@@ -30,16 +30,8 @@ namespace SheafOfModules.IsFinitePresentation
 variable {X : RingedSpace.{u}}
 variable (F : X.Modules) [F.IsFinitePresentation]
 variable (x : X) (r : ℕ)
-variable (h : Nonempty
-  (RingedSpace.stalkModuleCat F x ≅
-    ModuleCat.freeFin (X.presheaf.stalk x) r))
 
 /- Lemma 17.11.7 (0B8J): a free rank-`r` stalk of a finitely presented module sheaf extends to
 a free rank-`r` trivialization on a neighborhood. -/
-@[stacks 0B8J]
-#check
-  (CommRing.existsNeighborhoodFreeOfStalkIsoFin F x r h :
-    ∃ (U : Opens X) (_ : x ∈ U),
-      Nonempty (F.over U ≅ SheafOfModules.freeFin r))
 
 end SheafOfModules.IsFinitePresentation

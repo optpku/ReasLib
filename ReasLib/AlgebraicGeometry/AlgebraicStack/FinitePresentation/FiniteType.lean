@@ -23,19 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- A morphism of algebraic stacks which is locally of finite presentation is
-locally of finite type. -/
-instance locallyOfFiniteType_of_locallyOfFinitePresentation {S : Scheme.{u}}
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    (f : X ⟶ Y) [LocallyOfFinitePresentation f] :
-    LocallyOfFiniteType f :=
-  sorry
-
-/-- A morphism of algebraic stacks of finite presentation is of finite type. -/
-instance finiteType_of_finitePresentation {S : Scheme.{u}}
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    (f : X ⟶ Y) [FinitePresentation f] :
-    FiniteType f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

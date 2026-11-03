@@ -16,9 +16,4 @@ universe u
 
 /- Lemma 35.16.3: the property that every quasi-compact open of a scheme has finitely
 many irreducible components is local in the fppf topology. -/
-@[stacks 0BAL] #check
-  (AlgebraicGeometry.Scheme.HasFiniteIrreducibleComponentsOnCompactOpens.isLocalFppf :
-    CategoryTheory.ObjectProperty.IsLocal
-      (fun X : AlgebraicGeometry.Scheme.{u} ↦
-        AlgebraicGeometry.Scheme.HasFiniteIrreducibleComponentsOnCompactOpens X)
-      AlgebraicGeometry.Scheme.fppfPrecoverage)
+

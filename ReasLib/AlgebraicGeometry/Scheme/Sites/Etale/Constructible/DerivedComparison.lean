@@ -48,39 +48,6 @@ variable [∀ (Y : Scheme.{u}) (U : Y.ProEt),
 variable [∀ {Y : Scheme.{u}} (f : Y ⟶ X) (P : X.ProEtᵒᵖ ⥤ ModuleCat.{u + 1} Λ),
     (ProEt.baseChange f).op.HasLeftKanExtension P]
 
-/-- Derived inverse image from the small étale site to the small pro-étale site
-preserves bounded-below complexes with constructible cohomology sheaves. -/
-theorem etaleToProEt_modulePlusPullback_constructibleModule_le :
-    DerivedCategory.Plus.cohomologyIn (constructibleEtaleModule X Λ) ≤
-      ObjectProperty.inverseImage
-        (DerivedCategory.Plus.cohomologyIn (constructibleProEtaleModule X Λ))
-        (etaleToProEt_modulePlusPullback X Λ) :=
-  sorry
-
-/-- Canonical derived inverse image restricted to bounded-below complexes with
-constructible cohomology sheaves of `Λ`-modules. -/
-def etaleToProEt_modulePlusPullback_constructibleModule :
-    DerivedCategory.Plus.CohomologyIn (constructibleEtaleModule X Λ) ⥤
-      DerivedCategory.Plus.CohomologyIn (constructibleProEtaleModule X Λ) :=
-  ObjectProperty.FullSubcategory.restrict
-    (etaleToProEt_modulePlusPullback X Λ)
-    (etaleToProEt_modulePlusPullback_constructibleModule_le X Λ)
-
-/-- The underlying object of restricted derived inverse image is the ambient
-derived inverse image of the underlying object. -/
-theorem etaleToProEt_modulePlusPullback_constructibleModule_obj
-    (K : DerivedCategory.Plus.CohomologyIn (constructibleEtaleModule X Λ)) :
-    ((etaleToProEt_modulePlusPullback_constructibleModule X Λ).obj K).obj =
-      (etaleToProEt_modulePlusPullback X Λ).obj K.obj :=
-  rfl
-
-/-- For a scheme `X` and a Noetherian ring `Λ`, canonical derived inverse image
-is an equivalence between the bounded-below derived full subcategories with
-constructible cohomology sheaves on the small étale and small pro-étale sites. -/
-instance etaleToProEt_modulePlusPullback_constructibleModule_isEquivalence :
-    (etaleToProEt_modulePlusPullback_constructibleModule X Λ).IsEquivalence :=
-  sorry
-
 end AlgebraicGeometry.Scheme
 
 end

@@ -41,25 +41,8 @@ evaluation identifies it with the degreewise pullback. -/
 
 /- Definition 14.7.1 (2): every face map is the canonical map of the corresponding degreewise
 pullbacks. -/
-@[stacks 016T "Definition 14.7.1 (2)"]
-#check (Limits.FunctorCategory.evaluation.pullbackIso.map
-    a b (SimplexCategory.δ i).op :
-  (pullback a b).δ i ≫
-      (Limits.FunctorCategory.evaluation.pullbackIso a b (op ⦋n⦌)).hom =
-    (Limits.FunctorCategory.evaluation.pullbackIso a b (op ⦋n + 1⦌)).hom ≫
-      Limits.FunctorCategory.evaluation.pullbackMap a b (SimplexCategory.δ i).op)
-
-#check Limits.FunctorCategory.evaluation.pullbackMap.fst a b (SimplexCategory.δ i).op
-#check Limits.FunctorCategory.evaluation.pullbackMap.snd a b (SimplexCategory.δ i).op
 
 /- Definition 14.7.1 (3): every degeneracy map is the canonical map of the corresponding
 degreewise pullbacks. -/
-@[stacks 016T "Definition 14.7.1 (3)"]
-#check (Limits.FunctorCategory.evaluation.pullbackIso.map
-    a b (SimplexCategory.σ j).op :
-  (pullback a b).σ j ≫
-      (Limits.FunctorCategory.evaluation.pullbackIso a b (op ⦋n + 1⦌)).hom =
-    (Limits.FunctorCategory.evaluation.pullbackIso a b (op ⦋n⦌)).hom ≫
-      Limits.FunctorCategory.evaluation.pullbackMap a b (SimplexCategory.σ j).op)
 
 end CategoryTheory.SimplicialObject

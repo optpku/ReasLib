@@ -38,30 +38,4 @@ class StalksNoetherianDimLEOne (U : X.Opens) : Prop where
       IsNoetherianRing (X.presheaf.stalk x.1) ∧
         ringKrullDim (X.presheaf.stalk x.1) ≤ 1
 
-/-- The Noetherian and dimension bound available at one complement stalk. -/
-theorem stalk_condition
-    (U : X.Opens) [hU : StalksNoetherianDimLEOne U]
-    (x : { x : X // x ∉ U }) :
-    IsNoetherianRing (X.presheaf.stalk x.1) ∧
-      ringKrullDim (X.presheaf.stalk x.1) ≤ 1 := sorry
-
-/-- A bounded-dimensional Noetherian complement has Noetherian local rings. -/
-instance instIsNoetherianRing
-    (U : X.Opens) [StalksNoetherianDimLEOne U]
-    (x : { x : X // x ∉ U }) :
-    IsNoetherianRing (X.presheaf.stalk x.1) := sorry
-
-/-- Unfold the local-algebra condition on an open complement. -/
-theorem stalksNoetherianDimLEOne_iff (U : X.Opens) :
-    StalksNoetherianDimLEOne U ↔
-      ∀ x : { x : X // x ∉ U },
-        IsNoetherianRing (X.presheaf.stalk x.1) ∧
-          ringKrullDim (X.presheaf.stalk x.1) ≤ 1 := sorry
-
-/-- The Krull dimension at a complement stalk is at most one. -/
-theorem krullDim_stalk_le_one
-    (U : X.Opens) [StalksNoetherianDimLEOne U]
-    (x : { x : X // x ∉ U }) :
-    ringKrullDim (X.presheaf.stalk x.1) ≤ 1 := sorry
-
 end AlgebraicGeometry.Scheme.OpenComplement

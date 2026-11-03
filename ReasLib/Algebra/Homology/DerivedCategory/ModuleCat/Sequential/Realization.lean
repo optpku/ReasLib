@@ -68,12 +68,4 @@ structure Realization (T : DerivedTower F)
       ((derivedRestrictionOfScalars (F.stepMap n).hom).map (stageIso n).hom)
       (T.step n)
 
-/-- Lemma 15.88.5 (091I): every compatible tower of derived modules over a sequential inverse
-system of rings is realized by an object in the derived category of varying-ring modules, with
-compatible stagewise isomorphisms. -/
-@[stacks 091I]
-theorem existsRealization (T : DerivedTower F) :
-    ∃ K : DerivedCategory (SequentialInverseSystem.ModuleSystem.{u, u} F),
-      Nonempty (T.Realization K) := sorry
-
 end CategoryTheory.ModuleCat.DerivedTower

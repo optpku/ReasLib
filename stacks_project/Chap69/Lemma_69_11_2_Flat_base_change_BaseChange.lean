@@ -61,10 +61,4 @@ variable {S : Scheme.{u}}
 variable {X' X Y' Y : AlgebraicSpace S}
 variable {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
 
-/-- The underived base-change 2-cell `g^* f_* ⟶ f'_* (g')^*` of module functors, as the mate of
-the cartesian pullback square. -/
-abbrev pushforwardBaseChangeNatTrans (h_cart : IsPullback g' f' f g) :
-    pushforward f ⋙ pullback g ⟶ pullback g' ⋙ pushforward f' :=
-  Modules.baseChange h_cart.w
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

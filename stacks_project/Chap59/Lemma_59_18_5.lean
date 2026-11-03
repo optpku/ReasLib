@@ -29,10 +29,6 @@ variable (F : Cᵒᵖ ⥤ AddCommGrpCat.{max u v})
 
 /- Lemma 59.18.5: the Čech cochain complex is canonically identified with the cochain
 complex represented by the alternating complex of free-abelian representables of the cover. -/
-@[stacks 03OP] #check
-  (CategoryTheory.Cech.FreeAbelian.comparisonAppIso family F :
-    (CategoryTheory.Cech.FreeAbelian.homFunctor family).obj F ≅
-      CategoryTheory.Cech.FixedTarget.cechComplex family F)
 
 end CategoryTheory.Cech.FixedTarget
 

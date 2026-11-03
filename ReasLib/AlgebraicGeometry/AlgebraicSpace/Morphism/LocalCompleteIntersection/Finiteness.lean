@@ -27,24 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A local complete intersection morphism of algebraic spaces is locally of
-finite presentation. -/
-instance IsLocalCompleteIntersection.locallyOfFinitePresentation
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [IsLocalCompleteIntersection f] : LocallyOfFinitePresentation f :=
-  sorry
-
-/-- A local complete intersection morphism of algebraic spaces is
-pseudo-coherent. -/
-instance IsLocalCompleteIntersection.pseudoCoherent {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsLocalCompleteIntersection f] :
-    PseudoCoherent f :=
-  sorry
-
-/-- A local complete intersection morphism of algebraic spaces is perfect. -/
-instance IsLocalCompleteIntersection.perfect {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsLocalCompleteIntersection f] :
-    Perfect f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

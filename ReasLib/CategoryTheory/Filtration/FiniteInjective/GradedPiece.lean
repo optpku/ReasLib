@@ -103,85 +103,6 @@ theorem gradedSection_π (I : FilteredInjective.category A) (p : ℤ) :
   simp only [Preadditive.sub_comp, Category.id_comp, Category.comp_id, Category.assoc,
     cokernel.condition, comp_zero, sub_zero]
 
-/-- The canonical projection from the `p`-th stage of a mapped finite filtered-injective object
-to the image under `F` of its original `p`-th graded piece. -/
-@[stacks 05U0 "mapped graded-piece projection on finite filtered-injectives"]
-noncomputable def projection (I : FilteredInjective.category A) (p : ℤ) :
-    (FilteredObject.map F I.obj.obj).stage p ⟶ F.obj (I.obj.obj.gradedPiece p) :=
-  (Subobject.underlyingIso (F.map (I.obj.obj.filtration.stage p).arrow)).hom ≫
-    F.map (cokernel.π (I.obj.obj.succInclusion p))
-
-/-- The mapped successor stage is killed by the canonical projection to the image of the
-original graded piece. -/
-@[stacks 05U0 "mapped graded-piece projection on finite filtered-injectives"]
-theorem succInclusion_projection (I : FilteredInjective.category A) (p : ℤ) :
-    (FilteredObject.map F I.obj.obj).succInclusion p ≫ projection F I p = 0 := sorry
-
-/-- The canonical comparison from the graded piece of a mapped finite filtered-injective object
-to the image under `F` of the original graded piece. -/
-@[stacks 05U0 "graded-piece comparison on finite filtered-injectives"]
-noncomputable def comparison (I : FilteredInjective.category A) (p : ℤ) :
-    (FilteredObject.map F I.obj.obj).gradedPiece p ⟶ F.obj (I.obj.obj.gradedPiece p) :=
-  FilteredObject.GradedPiece.desc (FilteredObject.map F I.obj.obj) p
-    (projection F I p) (succInclusion_projection F I p)
-
-/-- The inverse comparison is the image of an original graded section, followed by the mapped
-stage identification and the mapped graded-piece projection. -/
-noncomputable def inverse (I : FilteredInjective.category A) (p : ℤ) :
-    F.obj (I.obj.obj.gradedPiece p) ⟶ (FilteredObject.map F I.obj.obj).gradedPiece p :=
-  F.map (gradedSection I p) ≫
-    (Subobject.underlyingIso (F.map (I.obj.obj.filtration.stage p).arrow)).inv ≫
-      cokernel.π ((FilteredObject.map F I.obj.obj).succInclusion p)
-
-/-- Mapping a finite filtered-injective object commutes canonically with taking its `p`-th
-graded piece. -/
-@[stacks 05U0 "graded-piece comparison on finite filtered-injectives"]
-noncomputable def iso (I : FilteredInjective.category A) (p : ℤ) :
-    (FilteredObject.map F I.obj.obj).gradedPiece p ≅ F.obj (I.obj.obj.gradedPiece p) where
-  hom := comparison F I p
-  inv := inverse F I p
-  hom_inv_id := sorry
-  inv_hom_id := sorry
-
-/-- The graded-piece comparison for a finite filtered-injective object is an isomorphism. -/
-@[stacks 05U0 "graded-piece comparison on finite filtered-injectives"]
-theorem comparison_isIso (I : FilteredInjective.category A) (p : ℤ) :
-    IsIso (comparison F I p) := by
-  change IsIso (iso F I p).hom
-  infer_instance
-
-/-- The forward map of the canonical mapped graded-piece isomorphism is the cokernel
-comparison. -/
-@[simp, stacks 05U0 "graded-piece comparison on finite filtered-injectives"]
-theorem iso_hom (I : FilteredInjective.category A) (p : ℤ) :
-    (iso F I p).hom = comparison F I p := rfl
-
-/-- The inverse of the canonical mapped graded-piece isomorphism is the explicit inverse
-comparison. -/
-@[simp]
-theorem iso_inv (I : FilteredInjective.category A) (p : ℤ) :
-    (iso F I p).inv = inverse F I p := rfl
-
-/-- The mapped graded-piece comparisons are natural in finite filtered-injective objects. -/
-@[reassoc, stacks 05U0 "naturality of the graded-piece comparison on filtered-injectives"]
-theorem comparison_naturality {I J : FilteredInjective.category A} (f : I ⟶ J) (p : ℤ) :
-    (FilteredObject.Hom.map F f.hom.hom).gradedPieceMap p ≫ comparison F J p =
-      comparison F I p ≫ F.map (f.hom.hom.gradedPieceMap p) := sorry
-
-/-- The canonical mapped graded-piece isomorphisms are natural in finite
-filtered-injective objects. -/
-@[stacks 05U0 "naturality of the graded-piece isomorphism on filtered-injectives"]
-theorem iso_naturality {I J : FilteredInjective.category A} (f : I ⟶ J) (p : ℤ) :
-    (FilteredObject.Hom.map F f.hom.hom).gradedPieceMap p ≫ (iso F J p).hom =
-      (iso F I p).hom ≫ F.map (f.hom.hom.gradedPieceMap p) := sorry
-
-/-- The functor obtained by mapping a finite filtered-injective object and then taking its
-`p`-th graded piece. -/
-@[stacks 05U0 "mapped graded-piece functor on finite filtered-injectives"]
-noncomputable abbrev mappedFunctor (p : ℤ) : FilteredInjective.category A ⥤ B :=
-  FilteredInjective.inclusion A ⋙ FilteredObject.Finite.mapFunctor F ⋙
-    FilteredObject.Finite.AssociatedGraded.functor B ⋙ GradedObject.eval p
-
 /-- The `p`-th graded-piece functor on finite filtered-injective objects. -/
 @[stacks 05U0 "graded-piece functor on finite filtered-injectives"]
 noncomputable abbrev functor (p : ℤ) : FilteredInjective.category A ⥤ A :=
@@ -193,30 +114,5 @@ and then applying `F`. -/
 @[stacks 05U0 "termwise mapped graded-piece functor on finite filtered-injectives"]
 noncomputable abbrev termwiseFunctor (p : ℤ) : FilteredInjective.category A ⥤ B :=
   functor (A := A) p ⋙ F
-
-/-- The canonical natural transformation from graded pieces after mapping to mapped graded
-pieces on finite filtered-injective objects. -/
-@[stacks 05U0 "natural graded-piece comparison on finite filtered-injectives"]
-noncomputable def natTrans (p : ℤ) : mappedFunctor F p ⟶ termwiseFunctor F p where
-  app I := comparison F I p
-  naturality _ _ f := comparison_naturality F f p
-
-/-- The canonical natural isomorphism identifying graded pieces after mapping finite
-filtered-injectives with mapped graded pieces. -/
-@[stacks 05U0 "natural graded-piece comparison on finite filtered-injectives"]
-noncomputable def natIso (p : ℤ) : mappedFunctor F p ≅ termwiseFunctor F p :=
-  NatIso.ofComponents (fun I ↦ iso F I p) (fun f ↦ iso_naturality F f p)
-
-/-- The forward component of the natural mapped graded-piece isomorphism is the canonical
-graded-piece comparison. -/
-@[simp, stacks 05U0 "natural graded-piece comparison on finite filtered-injectives"]
-theorem natIso_hom_app (I : FilteredInjective.category A) (p : ℤ) :
-    (natIso F p).hom.app I = comparison F I p := rfl
-
-/-- The inverse component of the natural mapped graded-piece isomorphism is the inverse of the
-canonical graded-piece comparison. -/
-@[simp, stacks 05U0 "natural graded-piece comparison on finite filtered-injectives"]
-theorem natIso_inv_app (I : FilteredInjective.category A) (p : ℤ) :
-    (natIso F p).inv.app I = (iso F I p).inv := rfl
 
 end CategoryTheory.FilteredObject.Finite.FilteredInjective.GradedPiece

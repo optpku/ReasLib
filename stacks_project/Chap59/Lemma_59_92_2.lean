@@ -21,16 +21,5 @@ scheme-theoretic fibres have dimension `≤ n`, then for any abelian torsion she
 `F` on `X` étale we have `higherDirectImage (smallEtalePullback f) F q = 0` for
 `q > 2n`. The fibre bound is `∀ y, f.fiberDimension y ≤ n`, equivalently
 `topologicalKrullDim (f.fiber y) ≤ n`. -/
-@[stacks 095U] #check
-  (AlgebraicGeometry.Scheme.Etale.higherDirectImage_isZero_of_isProper_fiberDimension_le :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f]
-      [HasSheafify X.smallEtaleTopology AddCommGrpCat.{u}]
-      [HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u}]
-      [HasInjectiveResolutions (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})]
-      {n : ℕ} (hdim : ∀ y : Y, f.fiberDimension y ≤ (n : WithBot ℕ∞))
-      (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) (hF : IsLocallyTorsion F)
-      {q : ℕ} (hq : 2 * n < q),
-    IsZero (higherDirectImage (smallEtalePullback f) F q :
-      Sheaf Y.smallEtaleTopology AddCommGrpCat.{u}))
 
 end

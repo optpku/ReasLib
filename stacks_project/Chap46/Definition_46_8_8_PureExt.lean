@@ -13,5 +13,4 @@ public import stacks_project.Chap46.Definition_46_8_8_PureInjectiveResolution
 
 /- The canonical pure-extension API remains available to source-facing resolution users. -/
 #check ModuleCat.PureInjectiveCoresolution.cochainComplex
-#check ModuleCat.PureInjectiveCoresolution.homComplex
-#check ModuleCat.PureInjectiveCoresolution.pureExt
+

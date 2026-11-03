@@ -25,32 +25,13 @@ universe u v
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.QuasiFiniteAt :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (x : Points X), Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.quasiFiniteAt_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (x : Points X),
-    QuasiFiniteAt f x ↔
-      ∃ (X' : AlgebraicSpace S) (i : X' ⟶ X),
-        IsOpenImmersion i ∧ x ∈ Set.range (Points.map i) ∧
-          LocallyQuasiFinite (i ≫ f))
-
 #check (AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite.baseChangeOnSchemes :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y), Prop)
 
 #check (AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite.baseChangeOnAffineSchemes :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y), Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite.existsSurjectiveEtaleTarget :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y), Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite.existsSurjectiveEtaleSource :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y), Prop)
-
 #check (AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite.forallEtaleSquare :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y), Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite.existsEtaleSquare :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y), Prop)
 
 #check (AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite.existsZariskiCover.{u, v} :

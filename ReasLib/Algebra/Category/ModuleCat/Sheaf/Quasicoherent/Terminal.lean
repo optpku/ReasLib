@@ -21,14 +21,4 @@ variable {R : Sheaf J RingCat.{w}}
 variable [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{w}]
 variable [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-/-- A sheaf of modules on a ringed site with terminal object `S` is quasicoherent
-if and only if there is a covering family of `S` on whose slice restrictions
-the sheaf admits presentations. -/
-theorem iff_existsPresentation_of_isTerminal
-    (M : SheafOfModules.{w} R) (S : C) (hS : IsTerminal S) :
-    M.IsQuasicoherent ↔
-      ∃ (I : Type u) (X : I → C),
-        Sieve.ofObjects X S ∈ J S ∧
-          ∀ i : I, Nonempty (M.over (X i)).Presentation := sorry
-
 end SheafOfModules.IsQuasicoherent

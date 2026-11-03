@@ -30,13 +30,6 @@ namespace IsLocalRing.IsSystemOfParameters
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 
-/-- Lemma 15.126.8: the number of top-dimensional minimal primes is at most the length of the
-quotient by any system of parameters. -/
-@[stacks 0BWX "Lemma 15.126.8, top-dimensional minimal-prime length bound"]
-theorem topDim_encard_le_length
-    {d : ℕ} {g : Fin d → maximalIdeal R} (hg : IsSystemOfParameters g) :
-    (minimalPrimes.topDim R).encard ≤
-      Module.length R (R ⧸ parameterIdeal g) := sorry
 -- Proof strategy: separate `d = 0` from positive dimension.  In dimension
 -- zero, construct a Hilbert--Samuel polynomial whose multiplicity numerator
 -- dominates the minimal-prime count and apply the 0BWW multiplicity bound.  In

@@ -36,35 +36,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 -- Local instance justification (defeq pin): `HasInjectiveResolutions` and `higherDirectImage` pin the Abelian-induced `Preadditive`/`HasZeroMorphisms` instances for defeq of `higherDirectImage`.
 attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHasZeroMorphisms
 
-/-- Every higher direct image of a coherent module along a proper morphism of algebraic
-spaces with locally Noetherian target is coherent. -/
-instance higherDirectImage_isCoherent_of_proper
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Proper f]
-    [IsLocallyNoetherian Y] [Abelian X.Modules] [Abelian Y.Modules]
-    [HasInjectiveResolutions X.Modules] (F : X.Modules) [F.IsCoherent]
-    (i : ℕ) :
-    (higherDirectImage f F i).IsCoherent :=
-  sorry
-
-/-- Every higher direct image of a coherent module with proper support along a locally
-of finite type morphism of algebraic spaces with locally Noetherian target is coherent. -/
-@[stacks 08GC]
-theorem higherDirectImage_isCoherent_of_properSupport
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    [IsLocallyNoetherian Y] [Abelian X.Modules] [Abelian Y.Modules]
-    [HasInjectiveResolutions X.Modules] (F : X.Modules) [F.IsCoherent]
-    (hF : ClosedSubset.ProperOver f (closedSupport F)) (p : ℕ) :
-    (higherDirectImage f F p).IsCoherent :=
-  sorry
-
-/-- Proper support of a coherent module ensures coherence of its higher direct images
-along a locally of finite type morphism to a locally Noetherian algebraic space. -/
-instance instIsCoherentHigherDirectImageOfProperSupport
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    [IsLocallyNoetherian Y] [Abelian X.Modules] [Abelian Y.Modules]
-    [HasInjectiveResolutions X.Modules] (F : X.Modules) [F.IsCoherent]
-    [hF : Fact (ClosedSubset.ProperOver f (closedSupport F))] (p : ℕ) :
-    (higherDirectImage f F p).IsCoherent :=
-  higherDirectImage_isCoherent_of_properSupport f F hF.out p
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

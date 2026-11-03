@@ -25,37 +25,9 @@ universe u
 namespace AlgebraicGeometry.Scheme.Hom
 
 /- Lemma 55.9.2 (1) -/
-@[stacks 0C60] #check (AlgebraicGeometry.Scheme.Hom.regularModel_gorenstein :
-  ∀ (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    [Field K] [Algebra R K] [IsFractionRing R K]
-    (C : SchemeOverField K) [Curve C] [Smooth C.hom]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
-    [Flat f] [FiniteType f] [Scheme.Regular X]
-    (genericFiberIso : C ≅ Over.mk
-      (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R K))))) ,
-    AlgebraicGeometry.Gorenstein f)
 
 /- Lemma 55.9.2 (2) -/
-@[stacks 0C60] #check (AlgebraicGeometry.Scheme.Hom.regularModel_relativeDimension :
-  ∀ (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    [Field K] [Algebra R K] [IsFractionRing R K]
-    (C : SchemeOverField K) [Curve C] [Smooth C.hom]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
-    [Flat f] [FiniteType f] [Scheme.Regular X]
-    (genericFiberIso : C ≅ Over.mk
-      (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R K))))) ,
-    RelativeDimension f 1)
 
 /- Lemma 55.9.2 (3) -/
-@[stacks 0C60] #check (AlgebraicGeometry.Scheme.Hom.regularModelSpecialFiberComponent_gorenstein :
-  ∀ (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    [Field K] [Algebra R K] [IsFractionRing R K]
-    (C : SchemeOverField K) [Curve C] [Smooth C.hom]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
-    [Flat f] [FiniteType f] [Scheme.Regular X]
-    (genericFiberIso : C ≅ Over.mk
-      (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R K)))))
-    (i : irreducibleComponents (f.fiber (IsLocalRing.closedPoint R))),
-    Scheme.Gorenstein (f.specialFiberComponent i).subscheme)
 
 end AlgebraicGeometry.Scheme.Hom

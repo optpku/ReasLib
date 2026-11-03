@@ -27,13 +27,6 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Etale
 
-/-- Module-valued presheaves admit left Kan extensions along opposite small-étale
-pullback for an étale morphism. -/
-instance smallEtaleModulePullbackHasLeftKanExtension {A B : Scheme.{u}}
-    (j : A ⟶ B) [Etale j] (Λ : Type u) [Ring Λ]
-    (F : B.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ) :
-    (smallEtalePullback j).op.HasLeftKanExtension F := sorry
-
 /-- The inverse-image square of module sheaves associated to a cartesian square
 of schemes. -/
 def etaleModuleSheafPullback_square {X Y X' Y' : Scheme.{u}}
@@ -86,58 +79,6 @@ def etaleModuleSheafPullback_compSheafComposeIso {A B : Scheme.{u}}
   Functor.sheafPullback.compSheafComposeIso (smallEtalePullback h)
     (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})
     B.smallEtaleTopology A.smallEtaleTopology
-
-/-- Derived inverse image `b⁻¹` on `D(X_étale, Λ)`, induced by the exact
-small-étale inverse-image functor. -/
-def etaleModuleDerivedInverseImage {A B : Scheme.{u}} (h : A ⟶ B) (Λ : Type u)
-    [Ring Λ]
-    [HasWeakSheafify A.smallEtaleTopology (ModuleCat.{u} Λ)]
-    [HasWeakSheafify B.smallEtaleTopology (ModuleCat.{u} Λ)]
-    [∀ P : B.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (smallEtalePullback h).op.HasLeftKanExtension P]
-    [∀ U : A.Etale,
-      HasWeakSheafify (A.smallEtaleTopology.over U) (ModuleCat.{u} Λ)]
-    [∀ U : B.Etale,
-      HasWeakSheafify (B.smallEtaleTopology.over U) (ModuleCat.{u} Λ)]
-    [HasDerivedCategory (Sheaf A.smallEtaleTopology (ModuleCat.{u} Λ))]
-    [HasDerivedCategory (Sheaf B.smallEtaleTopology (ModuleCat.{u} Λ))] :
-    DerivedCategory (Sheaf B.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤ DerivedCategory (Sheaf A.smallEtaleTopology (ModuleCat.{u} Λ)) :=
-  (Sheaf.smallEtaleInverseImage h (ModuleCat.{u} Λ)).mapDerivedCategory
-
-/-- Derived inverse image is `mapDerivedCategory` of module sheaf pullback. -/
-theorem etaleModuleDerivedInverseImage_def {A B : Scheme.{u}} (h : A ⟶ B)
-    (Λ : Type u) [Ring Λ]
-    [HasWeakSheafify A.smallEtaleTopology (ModuleCat.{u} Λ)]
-    [HasWeakSheafify B.smallEtaleTopology (ModuleCat.{u} Λ)]
-    [∀ P : B.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (smallEtalePullback h).op.HasLeftKanExtension P]
-    [∀ U : A.Etale,
-      HasWeakSheafify (A.smallEtaleTopology.over U) (ModuleCat.{u} Λ)]
-    [∀ U : B.Etale,
-      HasWeakSheafify (B.smallEtaleTopology.over U) (ModuleCat.{u} Λ)]
-    [HasDerivedCategory (Sheaf A.smallEtaleTopology (ModuleCat.{u} Λ))]
-    [HasDerivedCategory (Sheaf B.smallEtaleTopology (ModuleCat.{u} Λ))] :
-    etaleModuleDerivedInverseImage h Λ =
-      (Sheaf.smallEtaleInverseImage h (ModuleCat.{u} Λ)).mapDerivedCategory :=
-  sorry
-
-/-- Evaluating derived inverse image on an object of `D(B_étale, Λ)`. -/
-theorem etaleModuleDerivedInverseImage_obj {A B : Scheme.{u}} (h : A ⟶ B)
-    (Λ : Type u) [Ring Λ]
-    [HasWeakSheafify A.smallEtaleTopology (ModuleCat.{u} Λ)]
-    [HasWeakSheafify B.smallEtaleTopology (ModuleCat.{u} Λ)]
-    [∀ P : B.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (smallEtalePullback h).op.HasLeftKanExtension P]
-    [∀ U : A.Etale,
-      HasWeakSheafify (A.smallEtaleTopology.over U) (ModuleCat.{u} Λ)]
-    [∀ U : B.Etale,
-      HasWeakSheafify (B.smallEtaleTopology.over U) (ModuleCat.{u} Λ)]
-    [HasDerivedCategory (Sheaf A.smallEtaleTopology (ModuleCat.{u} Λ))]
-    [HasDerivedCategory (Sheaf B.smallEtaleTopology (ModuleCat.{u} Λ))]
-    (K : DerivedCategory (Sheaf B.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    (etaleModuleDerivedInverseImage h Λ).obj K =
-      (Sheaf.smallEtaleInverseImage h (ModuleCat.{u} Λ)).mapDerivedCategory.obj K :=
-  sorry
 
 end AlgebraicGeometry.Scheme.Etale
 

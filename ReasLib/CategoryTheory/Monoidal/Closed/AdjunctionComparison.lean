@@ -82,40 +82,7 @@ noncomputable def derivedPushforwardInternalHomComparison
       (R.obj ((ihom A).obj B)) (R.obj A) (R.obj B)
       (derivedPushforwardInternalHomComparisonAdjointMap adj pullbackTensorIso A B)
 
-/-- The internal-Hom comparison transposes to the relative cup product followed by the
-right-adjoint image of evaluation. -/
-@[stacks 0B6D "derived pushforward internal-Hom comparison specification"]
-theorem derivedPushforwardInternalHomComparison_spec
-    (adj : L ⊣ R)
-    (pullbackTensorIso :
-      ∀ A B : C, L.obj (A ⊗ B) ≅ L.obj A ⊗ L.obj B)
-    (A B : D) :
-    (braidedHomEquiv
-        (R.obj ((ihom A).obj B)) (R.obj A) (R.obj B)).symm
-      (derivedPushforwardInternalHomComparison adj pullbackTensorIso A B) =
-      adj.relativeDerivedCupProduct
-          (curriedTensor C) (curriedTensor D)
-          (derivedPullbackTensorComparison (L := L) pullbackTensorIso)
-          ((ihom A).obj B) A ≫
-        R.map (derivedInternalHomEvaluation A B) := sorry
-
 /- The square form is the downstream-facing evaluation API.  It keeps the mate construction
 behind a single `CommSq`, so later arguments can compose it without unfolding `braidedHomEquiv`. -/
-/-- The internal-Hom comparison is compatible with evaluation.  The top edge is the relative
-cup product followed by `R.map` of the source evaluation, the left edge is the comparison map
-tensored with the identity, and the bottom edge is evaluation in the target category. -/
-@[stacks 0G7A "internal-Hom comparison and evaluation"]
-theorem derivedPushforwardInternalHomComparison_evaluation_commSq
-    (adj : L ⊣ R)
-    (pullbackTensorIso :
-      ∀ A B : C, L.obj (A ⊗ B) ≅ L.obj A ⊗ L.obj B)
-    (A B : D) :
-    CommSq
-      (derivedPushforwardInternalHomComparisonAdjointMap adj pullbackTensorIso A B)
-      (derivedPushforwardInternalHomComparison adj pullbackTensorIso A B ⊗ₘ
-        𝟙 (R.obj A))
-      (𝟙 (R.obj B))
-      ((β_ ((ihom (R.obj A)).obj (R.obj B)) (R.obj A)).hom ≫
-        (ihom.ev (R.obj A)).app (R.obj B)) := sorry
 
 end CategoryTheory.Adjunction

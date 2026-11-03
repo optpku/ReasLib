@@ -35,14 +35,6 @@ section Nonvanishing
 
 variable [∀ x : X, IsLocalRing (X.presheaf.stalk x)]
 
-/-- The points where the germ of a global `𝒪_X`-module section does not belong to
-`𝔪_x ℒ_x`. -/
-@[stacks 01CY "nonvanishing locus"]
-def sectionNonvanishingLocus (ℒ : X.Modules) (s : ℒ.sections) : Set X :=
-  {x | (TopCat.Presheaf.Γgerm ℒ.val.presheaf x (s.1 (Opposite.op ⊤))) ∉
-    ((IsLocalRing.maximalIdeal (X.presheaf.stalk x)) •
-      (⊤ : Submodule (X.presheaf.stalk x) (↑(RingedSpace.stalkModuleCat ℒ x))))}
-
 end Nonvanishing
 
 end AlgebraicGeometry.RingedSpace

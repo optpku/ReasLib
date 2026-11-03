@@ -103,10 +103,4 @@ class FormalFiberLaws (P : FieldAlgebraProperty.{u, u}) : Prop
     extends P.EssFiniteTypeBaseChange, P.IsLocal, P.RegularFiberAscent,
       P.FaithfullyFlatDescent, P.SeparableExtension
 
-/-- The five independent permanence principles bundled by `FormalFiberLaws`. -/
-@[stacks 0BIR "formal-fiber permanence laws specification"]
-theorem FormalFiberLaws.spec (P : FieldAlgebraProperty.{u, u}) [P.FormalFiberLaws] :
-    P.EssFiniteTypeBaseChange ∧ P.IsLocal ∧ P.RegularFiberAscent ∧
-      P.FaithfullyFlatDescent ∧ P.SeparableExtension := sorry
-
 end FieldAlgebraProperty

@@ -44,20 +44,10 @@ abbrev Hom.hom {X X₁ X₂ : RingedSpace.{u}} {i₁ : X ⟶ X₁} {i₂ : X ⟶
     X₁ ⟶ X₂ :=
   Under.Hom.right f
 
-/-- A morphism of first-order thickenings commutes with the inclusions of the base. -/
-theorem Hom.w {X X₁ X₂ : RingedSpace.{u}} {i₁ : X ⟶ X₁} {i₂ : X ⟶ X₂}
-    [IsFirstOrderThickening i₁] [IsFirstOrderThickening i₂] (f : Hom i₁ i₂) :
-    i₁ ≫ f.hom = i₂ := sorry
-
 /-- The identity morphism of a first-order thickening. -/
 def Hom.id {X X' : RingedSpace.{u}} (i : X ⟶ X') [IsFirstOrderThickening i] :
     Hom i i :=
   𝟙 (Under.mk i)
-
-/-- The underlying morphism of the identity is the identity on the ambient thickening. -/
-theorem Hom.id_hom {X X' : RingedSpace.{u}} (i : X ⟶ X')
-    [IsFirstOrderThickening i] :
-    (Hom.id i).hom = 𝟙 X' := sorry
 
 /-- Composition of morphisms of first-order thickenings of a fixed ringed space. -/
 def Hom.comp {X X₁ X₂ X₃ : RingedSpace.{u}}
@@ -66,32 +56,6 @@ def Hom.comp {X X₁ X₂ X₃ : RingedSpace.{u}}
     [IsFirstOrderThickening i₃] (f : Hom i₁ i₂) (g : Hom i₂ i₃) :
     Hom i₁ i₃ :=
   f ≫ g
-
-/-- The underlying morphism of a composite is the composite of the underlying morphisms. -/
-theorem Hom.comp_hom {X X₁ X₂ X₃ : RingedSpace.{u}}
-    {i₁ : X ⟶ X₁} {i₂ : X ⟶ X₂} {i₃ : X ⟶ X₃}
-    [IsFirstOrderThickening i₁] [IsFirstOrderThickening i₂]
-    [IsFirstOrderThickening i₃] (f : Hom i₁ i₂) (g : Hom i₂ i₃) :
-    (f.comp g).hom = f.hom ≫ g.hom := sorry
-
-/-- The contravariant map `ℐ₂ ⟶ ℐ₁` of ideal modules induced by a thickening morphism. -/
-noncomputable def Hom.idealMap {X X₁ X₂ : RingedSpace.{u}}
-    {i₁ : X ⟶ X₁} {i₂ : X ⟶ X₂}
-    [IsFirstOrderThickening i₁] [IsFirstOrderThickening i₂] (f : Hom i₁ i₂) :
-    RingedSpace.Hom.idealModule i₂ ⟶ RingedSpace.Hom.idealModule i₁ :=
-  RingedSpace.Hom.idealMap f.hom f.w
-
-/-- The identity morphism of a first-order thickening induces the identity on its ideal module. -/
-theorem Hom.idealMap_id {X X' : RingedSpace.{u}} (i : X ⟶ X')
-    [IsFirstOrderThickening i] :
-    (Hom.id i).idealMap = 𝟙 (RingedSpace.Hom.idealModule i) := sorry
-
-/-- Ideal-module maps compose contravariantly under composition of thickening morphisms. -/
-theorem Hom.idealMap_comp {X X₁ X₂ X₃ : RingedSpace.{u}}
-    {i₁ : X ⟶ X₁} {i₂ : X ⟶ X₂} {i₃ : X ⟶ X₃}
-    [IsFirstOrderThickening i₁] [IsFirstOrderThickening i₂]
-    [IsFirstOrderThickening i₃] (f : Hom i₁ i₂) (g : Hom i₂ i₃) :
-    (f.comp g).idealMap = g.idealMap ≫ f.idealMap := sorry
 
 /-- The structure-sheaf map of a first-order thickening is locally surjective. -/
 instance commRingSheafPushforwardMap_isLocallySurjective

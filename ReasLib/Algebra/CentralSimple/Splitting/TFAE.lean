@@ -240,77 +240,6 @@ private lemma finrank_baseChange_submodule_eq
       (fun _ _ hxy ↦ hxy) p.injective_subtype
   exact LinearMap.finrank_range_of_inj hinj
 
-private lemma center_finrank_eq_one_of_split_algebraicClosure
-    [FiniteDimensional k A] [IsSimpleRing A]
-    (h :
-      ∃ n : ℕ, n ≠ 0 ∧ Nonempty
-        ((A ⊗[k] AlgebraicClosure k) ≃ₐ[AlgebraicClosure k]
-          Matrix (Fin n) (Fin n) (AlgebraicClosure k))) :
-    Module.finrank k (Subalgebra.center k A) = 1 := by
-  let K := AlgebraicClosure k
-  let C := Subalgebra.center k A
-  rcases split_over_algebraicClosure_implies_upstairs_finite_central_simple (k := k) (A := A) h with
-    ⟨hfiniteUpstairs, hcentralUpstairs, hsimpleUpstairs⟩
-  letI : FiniteDimensional K (A ⊗[k] K) := hfiniteUpstairs
-  letI : FiniteDimensional K (K ⊗[k] A) :=
-    (Algebra.TensorProduct.commRight k K A).symm.toLinearEquiv.finiteDimensional
-  letI : Algebra.IsCentral K (A ⊗[k] K) := hcentralUpstairs
-  letI : Algebra.IsCentral K (K ⊗[k] A) :=
-    isCentral_of_algEquiv_across_universes (Algebra.TensorProduct.commRight k K A).symm
-  haveI : IsSimpleRing (K ⊗[k] A) :=
-    IsSimpleRing.of_ringEquiv (Algebra.TensorProduct.comm k A K).toRingEquiv hsimpleUpstairs
-  have hcenterField : FiniteDimensional k C ∧ IsField C :=
-    sorry /- center_finiteFieldExtension (k := k) (A := A) -/
-  letI : FiniteDimensional k C := hcenterField.1
-  haveI : Nontrivial C := ⟨hcenterField.2.exists_pair_ne⟩
-  have hNle :
-      (Subalgebra.toSubmodule C : Submodule k A).baseChange K ≤
-        Subalgebra.toSubmodule (Subalgebra.center K (K ⊗[k] A)) := by
-    rintro _ ⟨y, rfl⟩
-    induction y using TensorProduct.induction_on with
-    | zero =>
-        rw [map_zero]
-        exact Submodule.zero_mem _
-    | tmul c z =>
-        simp only [LinearMap.baseChange_tmul, Submodule.coe_subtype]
-        rw [Subalgebra.mem_toSubmodule, Subalgebra.mem_center_iff]
-        intro w
-        induction w using TensorProduct.induction_on with
-        | zero => rw [zero_mul, mul_zero]
-        | tmul c' a' =>
-            have hz : ∀ b : A, b * (z : A) = (z : A) * b :=
-              Subalgebra.mem_center_iff.mp
-                (show (z : A) ∈ Subalgebra.center k A from z.2)
-            rw [Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul,
-              mul_comm c' c, hz a']
-        | add w₁ w₂ hw₁ hw₂ => rw [add_mul, mul_add, hw₁, hw₂]
-    | add y₁ y₂ hy₁ hy₂ =>
-        rw [map_add]
-        exact Submodule.add_mem _ hy₁ hy₂
-  have hcenterK :
-      Module.finrank K (Subalgebra.toSubmodule (Subalgebra.center K (K ⊗[k] A))) = 1 := by
-    have hbot : Subalgebra.center K (K ⊗[k] A) = ⊥ :=
-      Algebra.IsCentral.center_eq_bot K (K ⊗[k] A)
-    rw [hbot, Algebra.toSubmodule_bot, Submodule.one_eq_span,
-      finrank_span_singleton (one_ne_zero (α := K ⊗[k] A))]
-
-  have hfinrankN :
-      Module.finrank K ((Subalgebra.toSubmodule C : Submodule k A).baseChange K) =
-        Module.finrank k C :=
-    (finrank_baseChange_submodule_eq (k := k) K (Subalgebra.toSubmodule C)).trans
-      Module.finrank_baseChange
-  have hle : Module.finrank k C ≤ 1 := by
-    calc
-      Module.finrank k C
-          = Module.finrank K ((Subalgebra.toSubmodule C : Submodule k A).baseChange K) :=
-            hfinrankN.symm
-      _ ≤ Module.finrank K
-            (Subalgebra.toSubmodule (Subalgebra.center K (K ⊗[k] A))) :=
-            Submodule.finrank_mono hNle
-      _ = 1 := hcenterK
-  have hge : 1 ≤ Module.finrank k C := Module.finrank_pos
-  exact le_antisymm hle hge
-
 private lemma split_over_algebraicClosure_implies_two_sided_ideal_trivial
     (h :
       ∃ n : ℕ, n ≠ 0 ∧ Nonempty
@@ -381,24 +310,6 @@ private lemma split_over_algebraicClosure_implies_isSimpleRing
     exact one_ne_zero hzero
   exact isSimpleRing_iff_isTwoSided_imp.mpr
     ⟨hnontrivial, split_over_algebraicClosure_implies_two_sided_ideal_trivial (k := k) (A := A) h⟩
-
-private lemma split_over_algebraicClosure_implies_isCentral
-    [FiniteDimensional k A] [IsSimpleRing A]
-    (h :
-      ∃ n : ℕ, n ≠ 0 ∧ Nonempty
-        ((A ⊗[k] AlgebraicClosure k) ≃ₐ[AlgebraicClosure k]
-          Matrix (Fin n) (Fin n) (AlgebraicClosure k))) :
-    Algebra.IsCentral k A := by
-  let C := Subalgebra.center k A
-  have hfinrankC : Module.finrank k C = 1 :=
-    center_finrank_eq_one_of_split_algebraicClosure (k := k) (A := A) h
-  have hbij : Function.Bijective (algebraMap k C) :=
-    Module.Free.bijective_algebraMap_of_finrank_eq_one hfinrankC
-  refine ⟨fun x hx ↦ ?_⟩
-  obtain ⟨a, ha⟩ := hbij.2 ⟨x, hx⟩
-  rw [Algebra.mem_bot]
-  refine ⟨a, ?_⟩
-  exact congrArg Subtype.val ha
 
 namespace CSA
 
@@ -473,26 +384,6 @@ private theorem normalClosure_isGalois {L : Type w} [Field L] [Algebra k L]
     (IntermediateField.normalClosure.isGalois_of_isSeparable
       (F := k) (E := L) (K := AlgebraicClosure L))
 
-private theorem finite_separable_splitting_field_to_separableClosure :
-    ∃ (L : Type v) (_ : Field L) (_ : Algebra k L) (_ : FiniteDimensional k L)
-      (_ : Algebra.IsSeparable k L) (_ : Algebra L (SeparableClosure k))
-      (_ : IsScalarTower k L (SeparableClosure k)),
-      A.IsSplitBy L := by
-  rcases A.exists_finite_separable_splitting_field with ⟨L, _, _, _, hLsep, hLsplit⟩
-  letI : Algebra.IsAlgebraic k L := Algebra.IsAlgebraic.of_finite k L
-  let ι : L →ₐ[k] AlgebraicClosure k := IsAlgClosed.lift
-  have hRange : ι.fieldRange ≤ separableClosure k (AlgebraicClosure k) := by
-    refine (le_separableClosure_iff k (AlgebraicClosure k) ι.fieldRange).2 ?_
-    exact AlgEquiv.Algebra.isSeparable (AlgEquiv.ofInjectiveField ι)
-  let ιsep : L →ₐ[k] SeparableClosure k :=
-    ι.codRestrict (separableClosure k (AlgebraicClosure k)).toSubalgebra fun x ↦
-      hRange ⟨x, rfl⟩
-  letI : Algebra L (SeparableClosure k) := ιsep.toAlgebra
-  letI : IsScalarTower k L (SeparableClosure k) :=
-    IsScalarTower.of_algebraMap_eq fun r ↦ (ιsep.commutes r).symm
-  exact ⟨L, inferInstance, inferInstance, inferInstance, hLsep, inferInstance, inferInstance,
-    hLsplit⟩
-
 /-- Every finite central simple `k`-algebra splits over `AlgebraicClosure k`. -/
 theorem isSplitBy_algebraicClosure : A.IsSplitBy (AlgebraicClosure k) := by
   obtain ⟨n, _, ⟨e⟩⟩ :=
@@ -513,32 +404,6 @@ theorem isSplitBy_of_isScalarTower
   exact ⟨(cancelBaseChangeAlgEquiv (k := k) (B := A) L K).symm.trans <|
     eTensor.trans <| matrix_baseChange_algEquiv (k := k) (L := L) (K := K) n⟩
 
-/-- Every finite central simple `k`-algebra splits over `SeparableClosure k`. -/
-theorem isSplitBy_separableClosure : A.IsSplitBy (SeparableClosure k) := by
-  rcases A.finite_separable_splitting_field_to_separableClosure with
-    ⟨L, _, _, _, _, _, _, hL⟩
-  exact A.isSplitBy_of_isScalarTower (L := L) hL
-
-/-- Every finite central simple `k`-algebra admits a finite Galois splitting field. -/
-theorem exists_finite_galois_splitting_field :
-    ∃ (k' : Type v) (_ : Field k') (_ : Algebra k k') (_ : FiniteDimensional k k')
-      (_ : IsGalois k k'),
-      A.IsSplitBy k' := by
-  rcases A.exists_finite_separable_splitting_field with ⟨L, _, _, _, _, hL⟩
-  refine ⟨IntermediateField.normalClosure k L (AlgebraicClosure L), inferInstance, inferInstance,
-    inferInstance, ?_,
-    ?_⟩
-  · exact normalClosure_isGalois (k := k) (L := L)
-  · exact A.isSplitBy_of_isScalarTower (L := L) hL
-
-/-- Every finite central simple `k`-algebra admits a finite separable splitting field
-in the universe of the algebra itself. -/
-theorem exists_finite_separable_splitting_field_galois :
-    ∃ (L : Type v) (_ : Field L) (_ : Algebra k L) (_ : FiniteDimensional k L)
-      (_ : Algebra.IsSeparable k L),
-      A.IsSplitBy L := by
-  exact A.exists_finite_separable_splitting_field
-
 end CSA
 
 -- ============================================================
@@ -552,88 +417,6 @@ variable {A : Type v} [Ring A] [Algebra k A]
 
 -- Local instance justification (noncanonical choice): select the right extension-field action; global registration conflicts with the left action when the tensor factors coincide.
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
-
-/-- For a `k`-algebra `A`, finite-dimensionality, centrality, and simplicity are equivalent to
-the center being exactly `k` with only trivial two-sided ideals, splitting over the algebraic or
-separable closure, splitting over a finite Galois extension of `k`, and being a full matrix
-algebra over a finite central division `k`-algebra. -/
-theorem CSA.splitting_tfae :
-    List.TFAE
-      [ FiniteDimensional k A ∧ Algebra.IsCentral k A ∧ IsSimpleRing A,
-        FiniteDimensional k A ∧ Subalgebra.center k A = ⊥ ∧
-          Nontrivial A ∧ ∀ I : Ideal A, I.IsTwoSided → I = ⊥ ∨ I = ⊤,
-        ∃ n : ℕ, n ≠ 0 ∧ Nonempty
-          ((A ⊗[k] AlgebraicClosure k) ≃ₐ[AlgebraicClosure k]
-            Matrix (Fin n) (Fin n) (AlgebraicClosure k)),
-        ∃ n : ℕ, n ≠ 0 ∧ Nonempty
-          ((A ⊗[k] SeparableClosure k) ≃ₐ[SeparableClosure k]
-            Matrix (Fin n) (Fin n) (SeparableClosure k)),
-        ∃ (k' : Type v) (_ : Field k') (_ : Algebra k k') (_ : FiniteDimensional k k')
-      (_ : IsGalois k k') (n : ℕ),
-          n ≠ 0 ∧ Nonempty ((A ⊗[k] k') ≃ₐ[k'] Matrix (Fin n) (Fin n) k'),
-        ∃ (n : ℕ), n ≠ 0 ∧ ∃ (D : Type v) (_ : DivisionRing D) (_ : Algebra k D)
-          (_ : FiniteDimensional k D) (_ : Algebra.IsCentral k D),
-          Nonempty (A ≃ₐ[k] Matrix (Fin n) (Fin n) D) ] := by
-  tfae_have 1 ↔ 2 :=
-    finite_central_simple_iff_center_bot_and_two_sided_ideal_trivial (k := k) (A := A)
-  tfae_have 1 ↔ 6 :=
-    finite_central_simple_iff_matrix_division_form (k := k) (A := A)
-  tfae_have 1 → 4 := by
-    rintro ⟨hfinite, hcentral, hsimple⟩
-    letI : FiniteDimensional k A := hfinite
-    letI : Algebra.IsCentral k A := hcentral
-    letI : IsSimpleRing A := hsimple
-    let ACSA : CSA.{u, v} k := CSA.mk (AlgCat.of k A)
-    have hsplit : ACSA.IsSplitBy (SeparableClosure k) := ACSA.isSplitBy_separableClosure
-    rcases (ACSA.isSplitBy_iff_exists_pnat (K := SeparableClosure k)).1 hsplit with
-      ⟨n, ⟨e⟩⟩
-    exact ⟨n, Nat.ne_of_gt n.2,
-      ⟨(Algebra.TensorProduct.commRight k (SeparableClosure k) A).symm.trans e⟩⟩
-  tfae_have 4 → 3 := by
-    rintro ⟨n, hn, ⟨e⟩⟩
-    exact ⟨n, hn, matrix_split_witness_of_isScalarTower (k := k) (A := A)
-      (L := SeparableClosure k) (K := AlgebraicClosure k) e⟩
-  tfae_have 1 → 5 := by
-    rintro ⟨hfinite, hcentral, hsimple⟩
-    letI : FiniteDimensional k A := hfinite
-    letI : Algebra.IsCentral k A := hcentral
-    letI : IsSimpleRing A := hsimple
-    let ACSA : CSA.{u, v} k := CSA.mk (AlgCat.of k A)
-    rcases ACSA.exists_finite_galois_splitting_field with
-      ⟨k', hk'Field, hk'Alg, hk'Finite, hk'Galois, hsplit⟩
-    letI : Field k' := hk'Field
-    letI : Algebra k k' := hk'Alg
-    letI : FiniteDimensional k k' := hk'Finite
-    letI : IsGalois k k' := hk'Galois
-    rcases (ACSA.isSplitBy_iff_exists_pnat (K := k')).1 hsplit with ⟨n, ⟨e⟩⟩
-    exact ⟨k', inferInstance, inferInstance, inferInstance, inferInstance, n,
-      Nat.ne_of_gt n.2, ⟨(Algebra.TensorProduct.commRight k k' A).symm.trans e⟩⟩
-
-  tfae_have 5 → 3 := by
-    rintro ⟨k', hk'Field, hk'Alg, hk'Finite, hk'Galois, n, hn, ⟨e⟩⟩
-    letI : Field k' := hk'Field
-    letI : Algebra k k' := hk'Alg
-    letI : FiniteDimensional k k' := hk'Finite
-    letI : IsGalois k k' := hk'Galois
-    letI : Algebra.IsAlgebraic k k' := Algebra.IsAlgebraic.of_finite k k'
-    let ι : k' →ₐ[k] AlgebraicClosure k := IsAlgClosed.lift
-    letI : Algebra k' (AlgebraicClosure k) := ι.toAlgebra
-    letI : IsScalarTower k k' (AlgebraicClosure k) :=
-      IsScalarTower.of_algebraMap_eq fun r ↦ (ι.commutes r).symm
-    exact ⟨n, hn, matrix_split_witness_of_isScalarTower (k := k) (A := A)
-      (L := k') (K := AlgebraicClosure k) e⟩
-  tfae_have 3 → 1 := by
-    intro hsplit
-    have hfinite : FiniteDimensional k A :=
-      split_over_algebraicClosure_implies_finiteDimensional (k := k) (A := A) hsplit
-    letI : FiniteDimensional k A := hfinite
-    have hsimple : IsSimpleRing A :=
-      split_over_algebraicClosure_implies_isSimpleRing (k := k) (A := A) hsplit
-    letI : IsSimpleRing A := hsimple
-    have hcentral : Algebra.IsCentral k A :=
-      split_over_algebraicClosure_implies_isCentral (k := k) (A := A) hsplit
-    exact ⟨hfinite, hcentral, hsimple⟩
-  tfae_finish
 
 end
 

@@ -27,8 +27,3 @@ universe u
 
 open AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.Points.pullbackComparison_surjective :
-  ∀ {S : Scheme.{u}} {P X Y Z : AlgebraicSpace S}
-    {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
-    (h : IsPullback fst snd f g),
-    Function.Surjective (Points.pullbackComparison h : Points P → Points.pullbackObj f g))

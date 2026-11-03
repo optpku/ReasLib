@@ -38,11 +38,6 @@ abbrev projMapDomainTopInclusion
     Proj calB ⟶ (projMapDomain psi).toScheme :=
   (Scheme.topIso (Proj calB)).inv ≫ ((Proj calB).isoOfEq hU.symm).hom
 
-/-- The top-domain inclusion is inverse to the canonical inclusion of the natural map domain. -/
-theorem projMapDomainTopInclusion_comp_ι
-    (psi : calA →+*ᵍ calB) (hU : projMapDomain psi = ⊤) :
-    projMapDomainTopInclusion psi hU ≫ (projMapDomain psi).ι = 𝟙 (Proj calB) := sorry
-
 /-- A map from the natural domain of a graded projective-spectrum map extends to the full target
 when that natural domain is top. -/
 abbrev projMapOnTarget
@@ -102,42 +97,7 @@ theorem projMapDomain_eq_top_of_eventually_surjective
   rw [he] at hmem
   exact x.isPrime.mem_of_pow_mem (N + 1) hmem
 
-/-- Eventual degreewise surjectivity makes the induced map of full projective spectra a closed
-immersion. -/
-theorem projMap_isClosedImmersion_of_eventually_surjective
-    (hpsisurj : Exists fun N : Nat =>
-      ∀ d : Nat, N ≤ d → Function.Surjective (psi.gradedAddHom d)) :
-    let hU : projMapDomain psi = ⊤ := projMapDomain_eq_top_of_eventually_surjective hpsisurj
-    IsClosedImmersion (projMapOnTarget psi (projMap PcalA PcalB psi).map hU) := sorry
-
-/-- Eventual degreewise surjectivity makes every induced comparison between integral twists an
-epimorphism. -/
-theorem projMap_theta_epi_of_eventually_surjective
-    (hpsisurj : Exists fun N : Nat =>
-      ∀ d : Nat, N ≤ d → Function.Surjective (psi.gradedAddHom d))
-    (n : Int) :
-    let hU : projMapDomain psi = ⊤ := projMapDomain_eq_top_of_eventually_surjective hpsisurj
-    let hi : projMapDomainTopInclusion psi hU ≫ (projMapDomain psi).ι = 𝟙 (Proj calB) :=
-      projMapDomainTopInclusion_comp_ι psi hU
-    Epi (projMapThetaOnTarget psi (PcalA.actualTwist n) (PcalB.actualTwist n)
-      (projMap PcalA PcalB psi).map ((projMap PcalA PcalB psi).theta n) hU hi) := sorry
-
 namespace ProjMap
-
-/-- If a graded ring map is eventually degreewise surjective and its source is generated in
-degree one over degree zero, then every induced comparison between integral twists on the full
-target projective spectrum is an isomorphism. -/
-theorem thetaOnTarget_isIso_of_degreeOneGenerated
-    (PcalA : ProjTwistPresentation calA) (PcalB : ProjTwistPresentation calB)
-    (hpsisurj : Exists fun N : Nat =>
-      ∀ d : Nat, N ≤ d → Function.Surjective (psi.gradedAddHom d))
-    (hgenerated : Algebra.adjoin (calA 0) (calA 1 : Set A) = ⊤)
-    (n : Int) :
-    let hU : projMapDomain psi = ⊤ := projMapDomain_eq_top_of_eventually_surjective hpsisurj
-    let hi : projMapDomainTopInclusion psi hU ≫ (projMapDomain psi).ι = 𝟙 (Proj calB) :=
-      projMapDomainTopInclusion_comp_ι psi hU
-    IsIso (projMapThetaOnTarget psi (PcalA.actualTwist n) (PcalB.actualTwist n)
-      (projMap PcalA PcalB psi).map ((projMap PcalA PcalB psi).theta n) hU hi) := sorry
 
 end ProjMap
 

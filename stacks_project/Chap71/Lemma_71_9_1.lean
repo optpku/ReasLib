@@ -31,17 +31,4 @@ schemes `g : Y' ⟶ Y` the inverse image `(g')⁻¹D` along the projection
 `g' : X' ⟶ X` of `X' = Y' ×_Y X` is an effective Cartier divisor on `X'`.
 The closed subspace is represented by its inclusion `i : D ⟶ X`; effective
 Cartier-ness supplies that this inclusion is a closed immersion. -/
-@[stacks 0EPN] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsRelativeEffectiveCartierDivisor.isEffectiveCartierDivisor_inverseImage_pullback_fst :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      {D : AlgebraicSpace S} (i : D ⟶ X)
-      [IsRelativeEffectiveCartierDivisor f i] {Y' : Over S} (g : ofOver Y' ⟶ Y),
-      IsEffectiveCartierDivisor (inverseImageι (pullback.fst f g) i))
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsRelativeEffectiveCartierDivisor.inverseImage_pullback_fst :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      {D : AlgebraicSpace S} (i : D ⟶ X)
-      [IsRelativeEffectiveCartierDivisor f i] {Y' : Over S} (g : ofOver Y' ⟶ Y),
-      IsRelativeEffectiveCartierDivisor (pullback.snd f g)
-        (inverseImageι (pullback.fst f g) i))

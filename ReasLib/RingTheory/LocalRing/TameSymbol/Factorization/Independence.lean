@@ -20,9 +20,4 @@ variable [CommRing B] [Algebra A B] [Module.Finite A B]
 variable [CommRing C] [Algebra A C] [Module.Finite A C]
 variable {a₁ a₂ : A}
 
-/-- The residue-field unit computed from a finite extension and chosen local factorizations is
-independent of all these choices. -/
-theorem value_eq (D : Factorization A B a₁ a₂) (E : Factorization A C a₁ a₂) :
-    D.value = E.value := sorry
-
 end TameSymbol.Factorization

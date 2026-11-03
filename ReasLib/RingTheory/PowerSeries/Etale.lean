@@ -45,23 +45,4 @@ def productMap {I₀ I₁ : Type u} (n : I₁ → ℕ) :
   (RingHom.pi (fun _ : I₀ ↦ RingHom.id (PowerSeries ℂ))).prod
     (RingHom.pi (fun i ↦ kummerMap (n i)))
 
-/-- Every étale `PowerSeries ℂ`-algebra is a finite product of trivial factors and
-Laurent Kummer factors, with the displayed product decomposition preserving the
-base map. -/
-theorem etaleProductDecomposition
-    {S : Type u} [CommRing S] (f : PowerSeries ℂ →+* S) (hf : f.Etale) :
-    ∃ (I₀ I₁ : Type u) (_ : Fintype I₀) (_ : Fintype I₁)
-      (n : I₁ → ℕ) (h_n : ∀ i, 0 < n i) (e : S ≃+*
-        ((I₀ → PowerSeries ℂ) × (∀ i, kummerFactor (n i)))),
-      e.toRingHom.comp f = productMap n := sorry
-
-/-- Each Laurent Kummer factor factors through localization at `X`, corresponding
-to the open `D(X)` in the spectrum of `PowerSeries ℂ`. -/
-theorem kummerFactorsThroughDt (n : ℕ) (hn : 0 < n) :
-    ∃ g : Localization.Away (PowerSeries.X : PowerSeries ℂ) →+*
-      kummerFactor n,
-      g.comp (algebraMap (PowerSeries ℂ)
-        (Localization.Away (PowerSeries.X : PowerSeries ℂ))) =
-        kummerMap n := sorry
-
 end PowerSeries

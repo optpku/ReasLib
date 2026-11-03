@@ -30,14 +30,4 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 variable {ι : Type*} {c : ComplexShape ι}
 variable {S : ShortComplex (HomologicalComplex C c)}
 
-/-- A chosen degreewise splitting is short exact after evaluation in any degree. -/
-@[stacks 014I "evaluated degreewise splitting is short exact"]
-theorem shortExactApp (σ : DegreewiseSplitting S) (i : ι) :
-    (S.degreewise i).ShortExact := sorry
-
-/-- A short complex of homological complexes with a chosen splitting in every degree is short
-exact. -/
-@[stacks 014I "degreewise splitting is short exact"]
-theorem shortExact (σ : DegreewiseSplitting S) : S.ShortExact := sorry
-
 end CategoryTheory.ShortComplex.DegreewiseSplitting

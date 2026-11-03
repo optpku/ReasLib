@@ -35,16 +35,5 @@ elementary distinguished square of algebraic spaces over `S`. For objects
 `Ext⁽-1⁾(E|_W, F|_W) ⟶ Hom(E, F) ⟶ Hom(E|_U, F|_U) ⊞ Hom(E|_V, F|_V) ⟶ Hom(E|_W, F|_W)`
 is exact, where `W = U ×_X V` and subscripts denote étale restriction in the
 relevant derived categories. -/
-@[stacks 08H9]
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mayerVietorisHomSequence_exact :
-  ∀ {S : Scheme.{u}} {U V X : AlgebraicSpace S}
-    (j : U ⟶ X) [Etale j] (f : V ⟶ X) [Etale f]
-    [IsElementaryDistinguishedSquare j f] (E F : ModuleDerived X),
-    (mk₃
-        (mayerVietorisHomδ j f E F
-          (mayerVietorisLowerShriekδ j f E
-            (mayerVietorisLowerShriekCochain_shortExact j f (DerivedCategory.Q.objPreimage E))))
-        (mayerVietorisHomRestrict j f E F)
-        (mayerVietorisHomDiff j f E F)).Exact)
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

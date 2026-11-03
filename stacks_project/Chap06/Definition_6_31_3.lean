@@ -51,15 +51,10 @@ variable (U : Opens X)
 
 /- The canonical owner construction for extension by the initial object along an open subset is
 `TopCat.Presheaf.ExtensionByInitial.functor`. -/
-recall TopCat.Presheaf.ExtensionByInitial.functor
 
 /- Definition 6.31.3 (1): for presheaves of sets on an open subset
 `U ⊆ X`, extension by the empty set is the `Type v` specialization `jₚ! U`; in `Type v`, the
 initial object is the empty type. -/
-@[stacks 00A2 "presheaf extension by the empty set"]
-#check
-  (jₚ! U :
-    (TopCat.Opens.Subspace.space U).Presheaf (Type v) ⥤ X.Presheaf (Type v))
 
 end PresheafCase
 
@@ -69,15 +64,10 @@ variable (U : Opens X)
 
 /- The canonical owner construction for sheaf-level extension by the initial object along an open
 subset is `TopCat.Sheaf.ExtensionByInitial.functor`. -/
-recall TopCat.Sheaf.ExtensionByInitial.functor
 
 /- Definition 6.31.3 (2): for sheaves of sets on an open subset
 `U ⊆ X`, extension by the empty set is the `Type v` specialization `j! U`; by definition it is
 obtained by sheafifying the presheaf-level construction. -/
-@[stacks 00A2 "sheafification of presheaf extension by the empty set"]
-#check
-  (j! U :
-    (TopCat.Opens.Subspace.space U).Sheaf (Type v) ⥤ X.Sheaf (Type v))
 
 end SheafCase
 

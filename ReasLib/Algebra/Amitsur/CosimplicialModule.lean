@@ -80,19 +80,4 @@ noncomputable def vertex (Δ : SimplexCategory) (i : Fin (Δ.len + 1)) :
 
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
 
-/-- Every vertex of the Amitsur cosimplicial algebra lies over the structural map from `R`. -/
-theorem vertex_overBase (Δ : SimplexCategory) (i : Fin (Δ.len + 1)) :
-    (CommRingCat.ofHom (vertex R A Δ i)).op ≫
-        (CommRingCat.ofHom (Algebra.ofId R A)).op =
-      (CommRingCat.ofHom
-        (algebraMap R ((cosimplicialAlgebra R A).obj Δ))).op := sorry
-
-/-- The ring map of a simplex morphism carries each source vertex to its reindexed target
-vertex. -/
-theorem vertex_map {Δ Γ : SimplexCategory} (β : Δ ⟶ Γ)
-    (i : Fin (Δ.len + 1)) :
-    vertex R A Γ (β.toOrderHom i) =
-      ((cosimplicialCommRing R A).map β).hom.comp
-        (vertex R A Δ i) := sorry
-
 end Algebra.Amitsur

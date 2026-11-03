@@ -19,15 +19,4 @@ universe u
 
 namespace AdicCompletion
 
-/-- If `B` is the `I`-adic completion of a Noetherian ring `A`, then the
-canonical `extensionMap I` is bijective. -/
-theorem bijective_extensionMap_adicCompletion {A : Type u} [CommRing A]
-    [IsNoetherianRing A] (I : Ideal A) :
-    Function.Bijective
-      (extensionMap I :
-        AdicCompletion I A →+*
-          AdicCompletion (I.map (algebraMap A (AdicCompletion I A)))
-            (AdicCompletion I A)) :=
-  sorry
-
 end AdicCompletion

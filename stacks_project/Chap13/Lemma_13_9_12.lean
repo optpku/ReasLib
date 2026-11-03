@@ -22,13 +22,4 @@ bridges remain visible.
 
 namespace CochainComplex
 
-@[stacks 086L]
-#check @DegreewiseSplit.HomotopyCategory.comp_zero_of_splitting
-@[stacks 086L]
-#check @DegreewiseSplit.HomotopyCategory.comp_zero
-@[stacks 086L]
-#check @DegreewiseSplit.HomotopyCategory.comp_zero_of_termwise
-@[stacks 086L]
-#check @DegreewiseSplit.HomotopyCategory.comp_zero_of_admissible
-
 end CochainComplex

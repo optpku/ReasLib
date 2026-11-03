@@ -31,13 +31,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.RelativeProj
 then a morphism `π : P ⟶ X` that is étale-locally the scheme relative `Proj` of a
 one-and-mul-preserving `Type u` section model of `𝒜`, via the canonical structure morphism
 `etaleChartProj`, is of finite type. -/
-@[stacks 084G]
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeProj.finiteType_of_finiteTypeAsBase :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (𝒜 : GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X))
-    [𝒜.IsCommutative] (hqc : 𝒜.IsQuasicoherent)
-    {P : AlgebraicSpace S} (π : P ⟶ X)
-    (hπ : IsEtaleLocallyProj 𝒜 π)
-    (h𝒜 : FiniteTypeAsBaseAlgebra 𝒜), AlgebraicSpace.FiniteType π)
 
 end AlgebraicGeometry.AlgebraicSpace.RelativeProj

@@ -36,40 +36,7 @@ variable {cyclePullback : ∀ {X Y : V},
   (X ⟶ Y) → CHgrade Y →ₐᵍ[ℤ] CHgrade X}
 variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 
-variable (T : SchemeClassicalTheory k F TateLine V dimension product fst snd pt
-  H CH Hgrade CHgrade cyclePullback cyclePushforward)
-
 namespace ZeroCycles
-
-/-- For an equidimensional represented scheme over a nonempty
-zero-dimensional represented base, distinct cycle classes of two sections make
-their point-class difference indivisible by every integer greater than one. -/
-theorem pointSub_not_divisible_of_cycleClass_ne_of_equidimensional
-    {K X : V} {d : ℕ} (hK : T.IsNonemptyEquidimensional K 0)
-    (hX : T.IsNonemptyEquidimensional X d) (p : X ⟶ K)
-    (x x' : K ⟶ X) (hx : x ≫ p = 𝟙 K) (hx' : x' ≫ p = 𝟙 K)
-    (hcycle : T.cycleClass X (pointClass T x) ≠
-      T.cycleClass X (pointClass T x'))
-    (n : ℤ) (hn : 1 < n) :
-    ¬ ∃ z : T.zeroCycles X,
-      pointClass T x - pointClass T x' = n • (z : CH X) := sorry
-
-/-- Let `k'/k` be a finite separable field extension and let a represented
-scheme be smooth and projective over the represented spectrum of `k'`. If two
-sections have distinct cycle classes, then their point-class difference is not
-divisible by any integer greater than one. -/
-theorem pointSub_not_divisible_of_cycleClass_ne
-    {k' : Type u} [Field k'] [Algebra k k'] [Module.Finite k k']
-    [Algebra.IsSeparable k k'] {K X : V} (p : X ⟶ K)
-    (eK : T.scheme.obj K ≅ Over.mk (Scheme.AffineBaseChange.specMap k k'))
-    [Smooth (T.scheme.map p ≫ eK.hom).left]
-    [Projective (T.scheme.map p ≫ eK.hom).left]
-    (x x' : K ⟶ X) (hx : x ≫ p = 𝟙 K) (hx' : x' ≫ p = 𝟙 K)
-    (hcycle : T.cycleClass X (pointClass T x) ≠
-      T.cycleClass X (pointClass T x'))
-    (n : ℤ) (hn : 1 < n) :
-    ¬ ∃ z : T.zeroCycles X,
-      pointClass T x - pointClass T x' = n • (z : CH X) := sorry
 
 end ZeroCycles
 

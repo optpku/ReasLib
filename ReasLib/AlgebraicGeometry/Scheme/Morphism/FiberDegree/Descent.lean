@@ -25,18 +25,5 @@ universe u
 namespace AlgebraicGeometry
 namespace Scheme.Hom
 
-/-- A fixed bound on the fibre degrees of a composite also bounds its second factor when the
-first factor is flat and surjective. -/
-theorem degreesOfFibresBoundedBy_of_comp_of_flat_of_surjective
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (h : Y ⟶ Z) [Flat f] [Surjective f] {n : ℕ}
-    (hfh : degreesOfFibresBoundedBy (f ≫ h) n) :
-    degreesOfFibresBoundedBy h n := sorry
-
-/-- Universal boundedness of fibre degrees descends through flat surjective precomposition. -/
-theorem universallyBoundedFibres_of_comp_of_flat_of_surjective
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (h : Y ⟶ Z) [Flat f] [Surjective f]
-    (hfh : universallyBoundedFibres (f ≫ h)) :
-    universallyBoundedFibres h := sorry
-
 end Scheme.Hom
 end AlgebraicGeometry

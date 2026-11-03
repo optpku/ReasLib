@@ -51,23 +51,6 @@ noncomputable def awayEquiv
       Localization.Away (S'.val (algebraMap R S' f)) :=
   Localization.Away.algEquivOfBijective S'.val (algebraMap R S' f) h.away_bijective
 
-/-- The four defining conditions of `IsFactorizationAway` as a directly consumable conjunction. -/
-theorem spec
-    {d : ℕ} {S' : Subalgebra R S} {polynomial : MvPolynomial (Fin d) R →ₐ[R] S'} {f : R}
-    (h : IsFactorizationAway d S' polynomial f) :
-    Function.Injective polynomial ∧ AlgHom.Finite polynomial ∧ f ≠ 0 ∧
-      Function.Bijective (Localization.awayMapₐ S'.val (algebraMap R S' f)) := sorry
-
 end IsFactorizationAway
-
-/-- Lemma 10.115.7, tag 07NA: an injective finite-type map from a domain admits a finite
-injective polynomial factorization away from a nonzero base element. -/
-@[stacks 07NA]
-theorem exists_factorizationAway
-    [IsDomain R] [Algebra.FiniteType R S]
-    (hinj : Function.Injective (algebraMap R S)) :
-    ∃ (d : ℕ) (S' : Subalgebra R S)
-      (polynomial : MvPolynomial (Fin d) R →ₐ[R] S') (f : R),
-      IsFactorizationAway d S' polynomial f := sorry
 
 end MvPolynomial.NoetherNormalization

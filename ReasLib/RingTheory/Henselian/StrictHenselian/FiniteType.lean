@@ -30,20 +30,4 @@ universe u v
 
 namespace StrictHenselianLocalRing.FiniteType
 
-/-- Lemma 10.153.6: a finite-type algebra over a strictly henselian local ring
-has a finite-product part whose factor residue extensions are finite purely
-inseparable, together with a remainder having no quasi-finite closed-fiber
-point. -/
-@[stacks 06DD "strictly henselian finite-type decomposition"]
-theorem existsFinitePartDecomposition
-    {R : Type u} {S : Type v} [CommRing R] [StrictHenselianLocalRing R]
-    [CommRing S] [Algebra R S] [Algebra.FiniteType R S] :
-    ∃ D : Algebra.FinitePartDecomposition R S,
-      ∃ E : HenselianLocalRing.FiniteProduct R D.finitePart,
-        (∀ i : E.index,
-          RingHom.ResidueField.FinitePurelyInseparable
-            (algebraMap R (E.factorObj i))
-            (Algebra.isLocalHom_of_moduleFinite (R := R) (S := E.factorObj i))) ∧
-          D.noQuasiFinitePoints (closedPoint R) := sorry
-
 end StrictHenselianLocalRing.FiniteType

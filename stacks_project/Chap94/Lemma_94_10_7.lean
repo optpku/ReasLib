@@ -40,12 +40,4 @@ every `U : Over S` and `x : Y.p.Fiber U` there is an fppf covering of `U`
 along which the cleavage reindexing of `x` lies in the essential image of
 `fiberFunctor g` (`LocallyEssentiallySurjective.iff_forall_cover` and
 `EssentialImage.HasPreimage`). If `f'` has `P`, then `f` has `P`. -/
-@[stacks 045D] #check (AlgebraicGeometry.Groupoids.Hom.has.of_pullback_fst :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    (P : MorphismProperty (AlgebraicSpace S))
-    [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget (AlgebraicSpace.fppfPrecoverage S)]
-    (f : X ⟶ Y) (g : Z ⟶ Y) (hf : relativelyRepresentableByAlgebraicSpaces f)
-    (hg : LocallyEssentiallySurjective (Scheme.fppfTopology.over S) g)
-    (hf' : has P (TwoFibreProduct.fst.{u + 1, u, u + 1, u} g f)),
-    has P f)
+

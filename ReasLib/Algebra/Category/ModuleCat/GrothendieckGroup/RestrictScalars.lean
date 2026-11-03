@@ -47,25 +47,4 @@ noncomputable def finiteClass_restrictScalars (M : Type w) [AddCommGroup M] [Mod
   let _ : Module.Finite A M := Module.Finite.trans (R := A) B M
   finiteClass A M
 
-/-- Restricting scalars sends every finite `B`-module short-exact relation to zero over `A`. -/
-@[stacks 00K1 "restriction of scalars kills Grothendieck relations"]
-theorem restrictScalars_relations_le_ker :
-    ObjectProperty.GrothendieckGroup.relations (ModuleCat.isFG B) ≤
-      (FreeAbelianGroup.lift fun M : FGModuleCat B ↦
-        finiteClass_restrictScalars (A := A) (B := B) M.obj).ker := sorry
-
-/-- The canonical additive map `K'_0(B) → K'_0(A)` induced by restriction of scalars. -/
-@[stacks 00K1 "restriction of scalars on finite Grothendieck groups"]
-noncomputable def restrictScalars : finite B →+ finite A :=
-  QuotientAddGroup.lift (ObjectProperty.GrothendieckGroup.relations (ModuleCat.isFG B))
-    (FreeAbelianGroup.lift fun M : FGModuleCat B ↦
-      finiteClass_restrictScalars (A := A) (B := B) M.obj)
-    (restrictScalars_relations_le_ker (A := A) (B := B))
-
-/-- Evaluation of restriction of scalars on a finite-module generator. -/
-@[simp, stacks 00K1 "restriction of scalars on a generator"]
-theorem restrictScalars_apply_of (N : FGModuleCat B) :
-    restrictScalars (A := A) (B := B) (finiteOf B N) =
-      finiteClass_restrictScalars (A := A) (B := B) N.obj := sorry
-
 end CategoryTheory.ModuleCat.K0

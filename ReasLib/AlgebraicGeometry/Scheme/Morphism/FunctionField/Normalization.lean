@@ -27,15 +27,6 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- The function-field extension map induced by a generic-point-preserving morphism factors
-through the source scheme. -/
-theorem functionFieldExtensionMap_eq
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [IsIntegral X] [IsIntegral Y]
-    (h_generic : f (genericPoint Y) = genericPoint X) :
-    @Scheme.FunctionFieldExtension.map X _ Y.functionField _
-        (f.functionFieldAlgebra h_generic) =
-      Y.fromSpecStalk (genericPoint Y) ≫ f := sorry
-
 end AlgebraicGeometry.Scheme.Hom
 
 end

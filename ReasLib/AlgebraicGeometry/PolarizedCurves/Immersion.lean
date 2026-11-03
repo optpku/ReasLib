@@ -28,21 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.PolarizedCurves
 
-/-- The canonical inclusion of polarized curves into polarized proper scheme
-families is an open and closed immersion. -/
-@[stacks 0DPZ]
-theorem inclusionHom_isOpenAndClosedImmersion :
-    OpenImmersion inclusionHom.{u} ∧ ClosedImmersion inclusionHom.{u} :=
-  sorry
-
-/-- The inclusion of polarized curves is an open immersion of groupoid
-fibrations over `Spec ℤ`. -/
-instance instOpenImmersion_inclusionHom : OpenImmersion inclusionHom :=
-  inclusionHom_isOpenAndClosedImmersion.1
-
-/-- The inclusion of polarized curves is a closed immersion of groupoid
-fibrations over `Spec ℤ`. -/
-instance instClosedImmersion_inclusionHom : ClosedImmersion inclusionHom :=
-  inclusionHom_isOpenAndClosedImmersion.2
-
 end AlgebraicGeometry.PolarizedCurves

@@ -30,15 +30,3 @@ open AlgebraicGeometry.GroupoidsOver
 open scoped Bicategory
 universe u
 
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.kunnethMap : ∀ {S : Scheme.{u}}
-  {X Y Z : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-  (a : Y ⟶ X) (b : Z ⟶ X)
-  [AlgebraicStack.QuasiCompact a] [AlgebraicStack.QuasiSeparated a]
-  [AlgebraicStack.QuasiCompact b] [AlgebraicStack.QuasiSeparated b]
-  [AlgebraicStack (TwoFibreProduct.apex.{u + 1, u, u + 1, u} a b)]
-  [AlgebraicStack.QuasiCompact (AlgebraicGeometry.GroupoidsOver.QCoh.fibreProductHom a b)]
-  [AlgebraicStack.QuasiSeparated (AlgebraicGeometry.GroupoidsOver.QCoh.fibreProductHom a b)],
-  QCoh.Fppf.tensor ((QCoh.directImage a).obj (QCoh.structureSheaf Y))
-      ((QCoh.directImage b).obj (QCoh.structureSheaf Z)) ⟶
-    (QCoh.directImage (AlgebraicGeometry.GroupoidsOver.QCoh.fibreProductHom a b)).obj
-      (QCoh.structureSheaf (TwoFibreProduct.apex.{u + 1, u, u + 1, u} a b)))

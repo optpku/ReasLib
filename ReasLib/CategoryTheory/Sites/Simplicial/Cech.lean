@@ -41,65 +41,9 @@ def complexFunctor (K : SimplicialObject (Over U)) :
       (K ⋙ Over.forget U).rightOp ⋙
     AlgebraicTopology.alternatingCofaceMapComplex AddCommGrpCat.{w}
 
-/-- The degree-`n` Čech term is the section group on the actual degree-`n` simplicial source. -/
-theorem complexFunctor_obj_X (K : SimplicialObject (Over U))
-    (F : Sheaf J AddCommGrpCat.{w}) (n : ℕ) :
-    ((complexFunctor K).obj F).X n =
-      F.obj.obj (op ((K.obj (op (SimplexCategory.mk n))).left)) := sorry
-
 /-- The integer-indexed Čech row is the extension by zero of the nonnegative Čech complex. -/
 abbrev rowFunctor (K : SimplicialObject (Over U)) :
     Sheaf J AddCommGrpCat.{w} ⥤ CochainComplex AddCommGrpCat.{w} ℤ :=
   complexFunctor K ⋙ embeddingUpNat.extendFunctor AddCommGrpCat.{w}
-
-/-- Evaluating the Čech row extends the nonnegative Čech complex by zero. -/
-theorem rowFunctor_obj (K : SimplicialObject (Over U))
-    (F : Sheaf J AddCommGrpCat.{w}) :
-    (rowFunctor K).obj F = ((complexFunctor K).obj F).extend embeddingUpNat := sorry
-
-/-- The Čech row functor preserves zero morphisms. -/
-instance rowFunctor_preservesZeroMorphisms (K : SimplicialObject (Over U)) :
-    (rowFunctor (J := J) K).PreservesZeroMorphisms := sorry
-
-/-- Applying the Čech row degreewise gives the Čech double complex of a coefficient complex. -/
-abbrev doubleFunctor (K : SimplicialObject (Over U)) :
-    CochainComplex (Sheaf J AddCommGrpCat.{w}) ℤ ⥤
-      HomologicalComplex₂ AddCommGrpCat.{w} (up ℤ) (up ℤ) :=
-  (rowFunctor K).mapHomologicalComplex (up ℤ)
-
-/-- The Čech double complex is obtained by applying the row functor degreewise. -/
-theorem doubleFunctor_obj (K : SimplicialObject (Over U))
-    (ℰ : CochainComplex (Sheaf J AddCommGrpCat.{w}) ℤ) :
-    (doubleFunctor K).obj ℰ = ((rowFunctor K).mapHomologicalComplex (up ℤ)).obj ℰ := sorry
-
-/-- The total Čech complex functor totalizes the integer-indexed Čech double complex. -/
-abbrev totalFunctor (K : SimplicialObject (Over U)) :
-    CochainComplex (Sheaf J AddCommGrpCat.{w}) ℤ ⥤ CochainComplex AddCommGrpCat.{w} ℤ :=
-  doubleFunctor K ⋙
-    HomologicalComplex₂.totalFunctor AddCommGrpCat.{w} (up ℤ) (up ℤ) (up ℤ)
-
-/-- Evaluating the total Čech functor recovers the total complex of the Čech double complex. -/
-theorem totalFunctor_obj (K : SimplicialObject (Over U))
-    (ℰ : CochainComplex (Sheaf J AddCommGrpCat.{w}) ℤ) :
-    (totalFunctor K).obj ℰ =
-      HomologicalComplex₂.total ((doubleFunctor K).obj ℰ) (up ℤ) := sorry
-
-/-- The total Čech complex of a bounded-below coefficient complex is bounded below. -/
-theorem totalPlus_obj_mem (K : SimplicialObject (Over U))
-    (ℰ : CochainComplex.Plus (Sheaf J AddCommGrpCat.{w})) :
-    CochainComplex.plus AddCommGrpCat.{w}
-      ((CochainComplex.Plus.ι (Sheaf J AddCommGrpCat.{w}) ⋙ totalFunctor K).obj ℰ) := sorry
-
-/-- The total Čech functor restricted to bounded-below coefficient complexes. -/
-def totalPlus (K : SimplicialObject (Over U)) :
-    CochainComplex.Plus (Sheaf J AddCommGrpCat.{w}) ⥤ CochainComplex.Plus AddCommGrpCat.{w} :=
-  (CochainComplex.plus AddCommGrpCat.{w}).lift
-    (CochainComplex.Plus.ι (Sheaf J AddCommGrpCat.{w}) ⋙ totalFunctor K)
-    (totalPlus_obj_mem K)
-
-/-- Forgetting boundedness after the bounded-below total Čech functor recovers totalization. -/
-theorem totalPlus_comp_ι (K : SimplicialObject (Over U)) :
-    totalPlus (J := J) K ⋙ CochainComplex.Plus.ι AddCommGrpCat.{w} =
-      CochainComplex.Plus.ι (Sheaf J AddCommGrpCat.{w}) ⋙ totalFunctor K := sorry
 
 end CategoryTheory.SimplicialObject.Cech

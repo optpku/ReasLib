@@ -24,11 +24,6 @@ universe u
     Function.Injective C.rightMap)
 
 /- Lemma 55.2.4 (3): the left cokernel is a quotient of L# / L. -/
-@[stacks 0C6V] #check (IntegralLatticePair.leftCokernelMap_surjective :
-  ∀ {V : Type u} [AddCommGroup V] [Module ℚ V] (C : IntegralLatticePair V),
-    Function.Surjective C.leftCokernelMap)
 
 /- Lemma 55.2.4 (4): the right cokernel is a quotient of L# / L. -/
-@[stacks 0C6V] #check (IntegralLatticePair.rightCokernelMap_surjective :
-  ∀ {V : Type u} [AddCommGroup V] [Module ℚ V] (C : IntegralLatticePair V),
-    Function.Surjective C.rightCokernelMap)
+

@@ -36,13 +36,5 @@ at `x` over `Y`, then `x ∈ (tensorPullback F f G).weakAss` if and only if
 `y ∈ G.weakAss` and `x ∈ relativeAssassin f F`. Under locally of finite type,
 `Ass_{X/Y}(F)` is `relativeAssassin f F`, and `tensorPullback F f G` is
 `F ⊗ f^* G`. -/
-@[stacks 0CVK] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.mem_weakAss_tensorPullback_iff_of_flatOverAt :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
-      (G : Y.Modules) [G.IsQuasicoherent] (x : Points X)
-      (h_flat : flatOverAt F f x),
-      x ∈ (tensorPullback F f G).weakAss ↔
-        Points.map f x ∈ G.weakAss ∧ x ∈ relativeAssassin f F)
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

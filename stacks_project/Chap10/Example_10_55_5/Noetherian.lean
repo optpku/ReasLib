@@ -29,8 +29,3 @@ instance are reusable polynomial-algebra facts owned by `Polynomial.EqualEndpoin
 @[stacks 00JG "finite normalization"]
 #check @Polynomial.EqualEndpoint.polynomialModuleFinite
 
-@[stacks 00JG "finite-type equal-endpoint algebra"]
-#check @Polynomial.EqualEndpoint.finiteType
-
-@[stacks 00JG "Noetherian equal-endpoint ring"]
-#check @Polynomial.EqualEndpoint.isNoetherianRing

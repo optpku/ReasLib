@@ -34,10 +34,4 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 def IsBoundedFromZero (E : CohomologicalSpectralSequence C 0) : Prop :=
   IsBounded (SpectralSequence.Page.One.ofZero E)
 
-/-- The zero-based boundedness predicate unfolds to boundedness of the positive-page view. -/
-@[simp, stacks 0BDU "characterization of zero-based boundedness"]
-theorem isBoundedFromZero_iff (E : CohomologicalSpectralSequence C 0) :
-    IsBoundedFromZero E ↔
-      IsBounded (SpectralSequence.Page.One.ofZero E) := sorry
-
 end CategoryTheory.CohomologicalSpectralSequence

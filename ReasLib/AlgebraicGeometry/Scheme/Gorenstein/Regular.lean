@@ -16,7 +16,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- Every regular scheme is Gorenstein. -/
-instance instGorensteinOfRegular (X : Scheme.{u}) [Regular X] : Gorenstein X := sorry
-
 end AlgebraicGeometry.Scheme

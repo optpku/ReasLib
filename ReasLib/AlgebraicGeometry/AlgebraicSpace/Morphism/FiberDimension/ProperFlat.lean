@@ -27,11 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The target-indexed fibre-dimension function of a proper, flat, finitely
-presented morphism of algebraic spaces over a scheme is locally constant. -/
-theorem isLocallyConstant_fiberDimension {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Proper f] [Flat f] [FinitePresentation f] :
-    IsLocallyConstant (fiberDimension f) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

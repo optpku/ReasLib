@@ -32,22 +32,4 @@ variable {D : Type u₂} [Category.{v₂} D] [Preadditive D]
   [HasBinaryBiproducts D]
 variable (F : C ⥤ D)
 
-/-- A functor is additive exactly when all coproduct-oriented binary biproduct
-comparison morphisms are isomorphisms. -/
-theorem additive_iff_biprodComparison'_isIso :
-    F.Additive ↔ ∀ X Y : C, IsIso (F.biprodComparison' X Y) := sorry
-
-/-- A functor is additive exactly when all product-oriented binary biproduct
-comparison morphisms are isomorphisms. -/
-theorem additive_iff_biprodComparison_isIso :
-    F.Additive ↔ ∀ X Y : C, IsIso (F.biprodComparison X Y) := sorry
-
-/-- Lemma 12.7.1: additivity and invertibility of either canonical binary
-biproduct comparison are equivalent. -/
-@[stacks 0DLP]
-theorem additive_tfae_biprodComparison_isIso :
-    List.TFAE [F.Additive,
-      ∀ X Y : C, IsIso (F.biprodComparison' X Y),
-      ∀ X Y : C, IsIso (F.biprodComparison X Y)] := sorry
-
 end CategoryTheory.Functor

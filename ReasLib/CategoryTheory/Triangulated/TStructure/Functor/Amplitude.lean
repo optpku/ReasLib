@@ -43,35 +43,9 @@ variable {F G : C ⥤ D}
 variable {tC : Triangulated.TStructure C} {tD : Triangulated.TStructure D}
 variable {p q : ℤ}
 
-/-- The lower-bound component of a cohomological-amplitude statement. -/
-theorem mapsGE (h : HasAmplitude F tC tD p q) : MapsGE F tC tD p := sorry
-
-/-- The upper-bound component of a cohomological-amplitude statement. -/
-theorem mapsLE (h : HasAmplitude F tC tD p q) : MapsLE F tC tD q := sorry
-
-/-- Apply both amplitude bounds to one object with specified source bounds. -/
-theorem obj (h : HasAmplitude F tC tD p q) (X : C) (a b : ℤ)
-    (hGE : tC.IsGE X a) (hLE : tC.IsLE X b) :
-    tD.IsGE (F.obj X) (a + p) ∧ tD.IsLE (F.obj X) (b + q) := sorry
-
-/-- Cohomological amplitude is invariant under a natural isomorphism of functors. -/
-theorem ofIso (h : HasAmplitude F tC tD p q) (e : F ≅ G) :
-    HasAmplitude G tC tD p q := sorry
-
-/-- An amplitude interval may be enlarged on either side. -/
-theorem mono {p' q' : ℤ} (h : HasAmplitude F tC tD p q)
-    (hp : p' ≤ p) (hq : q ≤ q') : HasAmplitude F tC tD p' q' := sorry
-
-/-- The identity functor has cohomological amplitude `[0, 0]`. -/
-theorem id : HasAmplitude (𝟭 C) tC tC 0 0 := sorry
-
 variable {E : Type uE} [Category.{vE} E] [Preadditive E] [HasZeroObject E] [HasShift E ℤ]
   [∀ n : ℤ, (shiftFunctor E n).Additive] [Pretriangulated E]
 variable {H : D ⥤ E} {tE : Triangulated.TStructure E} {r s : ℤ}
-
-/-- Amplitudes add under composition of functors. -/
-theorem comp (hF : HasAmplitude F tC tD p q) (hH : HasAmplitude H tD tE r s) :
-    HasAmplitude (F ⋙ H) tC tE (p + r) (q + s) := sorry
 
 end HasAmplitude
 

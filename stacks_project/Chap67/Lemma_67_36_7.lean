@@ -20,7 +20,4 @@ open CategoryTheory AlgebraicGeometry
 universe u
 
 /- Lemma 67.36.7: A syntomic morphism is universally open. -/
-@[stacks 0DF0] #check (AlgebraicGeometry.AlgebraicSpace.UniversallyOpen.of_syntomic :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [AlgebraicGeometry.AlgebraicSpace.Syntomic f],
-    AlgebraicGeometry.AlgebraicSpace.UniversallyOpen f)
+

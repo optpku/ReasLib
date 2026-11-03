@@ -21,5 +21,4 @@ whose localizations lift to relative global complete intersections.  The canonic
 is determined by the syntomic hypothesis, and the owner's structured sub-APIs already separate
 the lift, standard-open, and set-cover views.  The `Nonempty` equivalence is retained
 because the source asserts existence rather than selecting a canonical lift. -/
-@[stacks 00T0]
-#check @Algebra.Syntomic.exists_relativeGlobalCompleteIntersectionLiftCover_of_quotient
+

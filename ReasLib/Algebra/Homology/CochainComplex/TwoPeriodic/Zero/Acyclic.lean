@@ -26,9 +26,4 @@ namespace CategoryTheory.TwoPeriodicEndomorphism
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
 
-/-- A two-periodic complex with zero first differential and invertible second differential is
-acyclic. -/
-theorem ofZero_acyclic_of_isIso {X : C} (ψ : X ⟶ X) [IsIso ψ] :
-    (ofZero ψ).toCochainComplex.Acyclic := sorry
-
 end CategoryTheory.TwoPeriodicEndomorphism

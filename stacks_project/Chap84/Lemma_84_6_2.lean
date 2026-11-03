@@ -28,14 +28,5 @@ universe u
 
 /- Lemma 84.6.2: both canonical comparison maps are isomorphisms for bounded-below
 complexes of abelian small-étale sheaves. -/
-@[stacks 0DGG] #check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.piInverseDerivedUnit_isIso :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (K : DerivedCategory.Plus (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})),
-    IsIso (piInverseDerivedUnit X K))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.plusAAdjunction_unit_isIso :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (K : DerivedCategory.Plus (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})),
-    IsIso ((plusAAdjunction X).unit.app K))
 
 end

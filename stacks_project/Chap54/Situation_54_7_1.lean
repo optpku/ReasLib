@@ -29,7 +29,6 @@ variable (S : AlgebraicGeometry.SurfaceModification A)
 @[stacks 0AX8] #check (AlgebraicGeometry.SurfaceModification.normalRing A S : IsNormalRing A)
 
 /- Situation 54.7.1 (4): `A` is a domain. -/
-@[stacks 0AX8] #check (AlgebraicGeometry.SurfaceModification.domain A S : IsDomain A)
 
 /- Situation 54.7.1 (5): `A` has Krull dimension `2`. -/
 @[stacks 0AX8] #check

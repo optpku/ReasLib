@@ -73,15 +73,4 @@ noncomputable def baseChangeMorphismEquiv {S : Scheme.{u}} (Z X T : Over S) :
     dsimp
     simp
 
-/-- The value of the relative-Hom presheaf at `T` is the type of morphisms
-`T ⊗ Z ⟶ X` over the base scheme. -/
-theorem functor_obj {S : Scheme.{u}} (Z X T : Over S) :
-    (functor Z X).obj (.op T) = (T ⊗ Z ⟶ X) := sorry
-
-/-- Pullback in the relative-Hom presheaf is precomposition by tensoring the
-test-scheme morphism with `Z`. -/
-theorem functor_map {S : Scheme.{u}} (Z X : Over S) {T' T : Over S}
-    (f : T' ⟶ T) (g : T ⊗ Z ⟶ X) :
-    (functor Z X).map f.op g = (f ▷ Z) ≫ g := sorry
-
 end AlgebraicGeometry.Scheme.RelativeHom

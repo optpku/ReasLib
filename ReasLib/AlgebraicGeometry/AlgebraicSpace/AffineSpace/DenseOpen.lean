@@ -29,14 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A finite-presentation morphism to a Noetherian algebraic space admits a dense open
-subspace of its source with an immersion into a finite-dimensional relative affine space
-over the target, compatible with the given morphism. -/
-theorem exists_dense_open_immersion_to_affineSpace {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : Y ⟶ X) [IsNoetherian X] [FinitePresentation f] :
-    ∃ (V : OpenSubspace Y) (n : ℕ) (i : V.X ⟶ AffineSpace (ULift.{u} (Fin n)) X),
-      Dense (V.pointsSet : Set (Points Y)) ∧ IsImmersion i ∧
-        i ≫ AffineSpace.toBase (ULift.{u} (Fin n)) X = V.ι ≫ f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

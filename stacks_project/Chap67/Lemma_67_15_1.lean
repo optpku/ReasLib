@@ -31,17 +31,7 @@ quasi-coherent `𝒪_X`-module. Let `U` be a scheme and let `φ : U ⟶ X` be an
 Then `Scheme.Modules.moduleSupport ((restrictToScheme U).obj ((pullback φ).obj F)) =
 Points.mapOfOver φ ⁻¹' moduleSupport F`, where the left-hand side is the support of
 `φ* F` as a quasi-coherent module on the scheme `U`. -/
-@[stacks 07TY] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.moduleSupport_etalePullback_eq_preimage :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S}
-    (F : X.Modules) [F.IsQuasicoherent] (φ : ofOver U ⟶ X) [Etale φ],
-    Scheme.Modules.moduleSupport ((restrictToScheme U).obj ((pullback φ).obj F)) =
-      Points.mapOfOver φ ⁻¹' moduleSupport F)
 
 /- A usual point of `U` lies in the Zariski support of `φ* F` if and only if its image
 under `mapOfOver φ` lies in the étale-site support of `F`. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mem_moduleSupport_etalePullback_iff :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S}
-    (F : X.Modules) [F.IsQuasicoherent] (φ : ofOver U ⟶ X) [Etale φ] (u : U.left),
-    u ∈ Scheme.Modules.moduleSupport ((restrictToScheme U).obj ((pullback φ).obj F)) ↔
-      Points.mapOfOver φ u ∈ moduleSupport F)
+

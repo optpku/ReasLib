@@ -30,32 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.SupportedOn
 
-/-- An object of `D_QCoh,T(𝒪_X)` on a quasi-compact and quasi-separated algebraic space,
-for a closed subset `T` whose complement is quasi-compact, is compact if and only if its
-underlying derived module is perfect. -/
-theorem isCompactObject_iff_isPerfect {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X] (T : Closeds (Points X))
-    (hT : IsCompact (T.compl : Set (Points X)))
-    (E : SupportedOn X (T : Set (Points X))) :
-    IsCompactObject E ↔ ModuleDerived.IsPerfect E.obj := sorry
-
-/-- A perfect object of `D_QCoh,T(𝒪_X)` on a quasi-compact and quasi-separated algebraic
-space, for a closed subset `T` whose complement is quasi-compact, is compact. -/
-theorem isCompactObject_of_isPerfect {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X] (T : Closeds (Points X))
-    (hT : IsCompact (T.compl : Set (Points X)))
-    {E : SupportedOn X (T : Set (Points X))} (hE : ModuleDerived.IsPerfect E.obj) :
-    IsCompactObject E :=
-  (isCompactObject_iff_isPerfect T hT E).mpr hE
-
-/-- A compact object of `D_QCoh,T(𝒪_X)` on a quasi-compact and quasi-separated algebraic
-space, for a closed subset `T` whose complement is quasi-compact, has a perfect
-underlying derived module. -/
-theorem isPerfect_of_isCompactObject {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X] (T : Closeds (Points X))
-    (hT : IsCompact (T.compl : Set (Points X)))
-    {E : SupportedOn X (T : Set (Points X))} (hE : IsCompactObject E) :
-    ModuleDerived.IsPerfect E.obj :=
-  (isCompactObject_iff_isPerfect T hT E).mp hE
-
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.SupportedOn

@@ -20,22 +20,9 @@ universe u
 /- Example 76.52.2 (1): over a field, an object of `D(𝒪_X)` on an algebraic space of
 finite presentation over `k` is `k`-perfect if and only if it is bounded and
 pseudo-coherent. -/
-@[stacks 0DKP] #check
-  (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.OverField.isPerfectRelativeTo_iff_bounded_and_pseudoCoherent :
-    ∀ {k : Type u} [Field k] (X : AlgebraicSpace (Spec (.of k)))
-      [FinitePresentation (SchemeRealization.toBase X)] (E : ModuleDerived X),
-      IsPerfectRelativeTo (SchemeRealization.toBase X) E ↔
-        (t.bounded : ObjectProperty (ModuleDerived X)) E ∧ IsPseudoCoherent X E)
 
 /- Example 76.52.2 (2): over a field, an object of `D(𝒪_X)` on an algebraic space of
 finite presentation over `k` is `k`-perfect if and only if it lies in
 `t.bounded ⊓ cohomologyIn (SheafOfModules.isCoherent (structureSheaf X))`. This is a
 relative condition and does not assert perfectness on every fibre. -/
-@[stacks 0DKP] #check
-  (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.OverField.isPerfectRelativeTo_iff_bounded_and_coherentCohomology :
-    ∀ {k : Type u} [Field k] (X : AlgebraicSpace (Spec (.of k)))
-      [FinitePresentation (SchemeRealization.toBase X)] (E : ModuleDerived X),
-      IsPerfectRelativeTo (SchemeRealization.toBase X) E ↔
-        (t.bounded : ObjectProperty (ModuleDerived X)) E ∧
-          DerivedCategory.cohomologyIn
-            (SheafOfModules.isCoherent (structureSheaf X)) E)
+

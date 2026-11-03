@@ -51,34 +51,4 @@ noncomputable abbrev homologyRow (f : Map I J) (q p : ℤ) :
     Row.homology I q p ⟶ Row.homology J q p :=
   HomologicalComplex.homologyMap (row f q) p
 
-/-- Row-cycles maps preserve identity resolution maps. -/
-@[simp]
-theorem cyclesRow_id (I : CartanEilenbergResolution K) (q p : ℤ) :
-    cyclesRow (id I) q p = 𝟙 (Row.cycles I q p) := sorry
-
-/-- Row-cycles maps preserve composition of resolution maps. -/
-@[simp, reassoc]
-theorem cyclesRow_comp (f : Map I J) (g : Map J N) (q p : ℤ) :
-    cyclesRow (comp f g) q p = cyclesRow f q p ≫ cyclesRow g q p := sorry
-
-/-- Row-image maps preserve identity resolution maps. -/
-@[simp]
-theorem imageRow_id (I : CartanEilenbergResolution K) (q p : ℤ) :
-    imageRow (id I) q p = 𝟙 (Row.image I q p) := sorry
-
-/-- Row-image maps preserve composition of resolution maps. -/
-@[simp, reassoc]
-theorem imageRow_comp (f : Map I J) (g : Map J N) (q p : ℤ) :
-    imageRow (comp f g) q p = imageRow f q p ≫ imageRow g q p := sorry
-
-/-- Row-homology maps preserve identity resolution maps. -/
-@[simp]
-theorem homologyRow_id (I : CartanEilenbergResolution K) (q p : ℤ) :
-    homologyRow (id I) q p = 𝟙 (Row.homology I q p) := sorry
-
-/-- Row-homology maps preserve composition of resolution maps. -/
-@[simp, reassoc]
-theorem homologyRow_comp (f : Map I J) (g : Map J N) (q p : ℤ) :
-    homologyRow (comp f g) q p = homologyRow f q p ≫ homologyRow g q p := sorry
-
 end CochainComplex.CartanEilenbergResolution.Map

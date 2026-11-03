@@ -18,15 +18,4 @@ universe u
 
 namespace CategoryTheory.DerivedCategory.InternalHom.RHom
 
-/-- Over a Noetherian commutative ring, canonical derived Hom has finite cohomology when
-both arguments have finite cohomology and the target has finite injective dimension. -/
-theorem finiteCohomology_of_finiteInjectiveDimension
-    {A : Type u} [CommRing A] [IsNoetherianRing A]
-    [Has (A := A)]
-    (K L : DerivedCategory (ModuleCat.{u} A))
-    (hK : DerivedCategory.cohomologyIn (ModuleCat.isFG A) K)
-    (hL : DerivedCategory.cohomologyIn (ModuleCat.isFG A) L)
-    (hL_injective : DerivedCategory.HasFiniteInjectiveDimension L) :
-    DerivedCategory.cohomologyIn (ModuleCat.isFG A) (RHom.obj K L) := sorry
-
 end CategoryTheory.DerivedCategory.InternalHom.RHom

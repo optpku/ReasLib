@@ -48,18 +48,6 @@ theorem fixedPointsFunctor_obj (M : DiscreteModuleCat R G) :
     (fixedPointsFunctor R G).obj M =
       ModuleCat.of R ((Rep.ActionToRep R G).obj M.obj).ρ.invariants := rfl
 
-/-- Cohomology of discrete continuous modules as the right derived functor of invariants. -/
-def derivedCohomologyFunctor (n : ℕ) : DiscreteModuleCat R G ⥤ ModuleCat.{max u v} R :=
-  (fixedPointsFunctor R G).rightDerived n
-
-/-- Actual canonical resolution comparison, usable on finite inputs without
-ever requiring the resolution terms to be finite. -/
-def derivedCohomologyResolutionIso (M : DiscreteModuleCat R G) (I : InjectiveResolution M) (i : ℕ) :
-    (derivedCohomologyFunctor R G i).obj M ≅
-      (HomologicalComplex.homologyFunctor _ _ i).obj
-        (((fixedPointsFunctor R G).mapHomologicalComplex (ComplexShape.up ℕ)).obj I.cocomplex) :=
-  I.isoRightDerivedObj (fixedPointsFunctor R G) i
-
 /-- The trivial action on any coefficient module is discrete continuous. -/
 def trivialFunctor : ModuleCat.{max u v} R ⥤ DiscreteModuleCat R G where
   obj V := ⟨Action.trivial G V, by
@@ -104,27 +92,6 @@ def fixedPointsAdjunction : trivialFunctor R G ⊣ fixedPointsFunctor R G where
 instance fixedPointsFunctor_isRightAdjoint : (fixedPointsFunctor R G).IsRightAdjoint :=
   (fixedPointsAdjunction R G).isRightAdjoint
 
-/-- The degree-zero comparison is Mathlib's canonical inverse of the derived unit. -/
-def derivedCohomologyZeroIso : derivedCohomologyFunctor R G 0 ≅ fixedPointsFunctor R G :=
-  (fixedPointsFunctor R G).rightDerivedZeroIsoSelf
-
-/-- The forward derived unit, constructed using the ambient injective resolution. -/
-def toDerivedCohomologyZero : fixedPointsFunctor R G ⟶ derivedCohomologyFunctor R G 0 :=
-  (fixedPointsFunctor R G).toRightDerivedZero
-
-/-- The inverse of the degree-zero comparison is the derived unit. -/
-theorem derivedCohomologyZeroIso_inv : (derivedCohomologyZeroIso R G).inv = toDerivedCohomologyZero R G := rfl
-
-/-- The two canonical degree-zero maps compose to the identity on cohomology. -/
-theorem derivedCohomologyZeroIso_hom_unit :
-    (derivedCohomologyZeroIso R G).hom ≫ toDerivedCohomologyZero R G = 𝟙 (derivedCohomologyFunctor R G 0) :=
-  (derivedCohomologyZeroIso R G).hom_inv_id
-
-/-- The two canonical degree-zero maps compose to the identity on invariants. -/
-theorem derivedCohomologyZeroIso_unit_hom :
-    toDerivedCohomologyZero R G ≫ (derivedCohomologyZeroIso R G).hom = 𝟙 (fixedPointsFunctor R G) :=
-  (derivedCohomologyZeroIso R G).inv_hom_id
-
 /-- Invariants of discrete continuous integral modules, valued in abelian groups. -/
 def invariantsFunctor : DiscreteModuleCat ℤ G ⥤ AddCommGrpCat.{v} :=
   fixedPointsFunctor ℤ G ⋙ forget₂ (ModuleCat ℤ) AddCommGrpCat
@@ -132,15 +99,5 @@ def invariantsFunctor : DiscreteModuleCat ℤ G ⥤ AddCommGrpCat.{v} :=
 /-- The abelian-group-valued invariants functor is additive. -/
 instance invariantsFunctor_additive : (invariantsFunctor G).Additive :=
   inferInstanceAs (fixedPointsFunctor ℤ G ⋙ forget₂ (ModuleCat ℤ) AddCommGrpCat).Additive
-
-/-- Total right-derived invariants of discrete continuous integral modules. -/
-abbrev derivedInvariants
-    [CategoryWithHomology (DiscreteModuleCat ℤ G)]
-    [HasDerivedCategory (DiscreteModuleCat ℤ G)]
-    [Functor.HasRightDerivedFunctor
-      (Functor.RightDerived.Cochain.toDerived (invariantsFunctor G))
-      (HomologicalComplex.quasiIso (DiscreteModuleCat ℤ G) (ComplexShape.up ℤ))] :
-    DerivedCategory (DiscreteModuleCat ℤ G) ⥤ DerivedCategory AddCommGrpCat.{v} :=
-  Functor.RightDerived.Cochain.functor (invariantsFunctor G)
 
 end CategoryTheory.Action.ModuleCat.DiscreteModuleCat

@@ -36,37 +36,4 @@ def triangleMorphism (ψ : PostnikovSystem.Morphism P P' φ) (i : Fin n) :
   Triangle.homMk _ _ (ψ.yMap i.castSucc) (φ.app i.castSucc) (ψ.yMap i.succ)
     (ψ.comm_toX i.castSucc).w (ψ.comm_toNext i).w (ψ.comm_connecting i).w
 
-/-- The first component of the stage triangle morphism is the corresponding auxiliary-object
-map. -/
-@[stacks 0D7Z, simp]
-theorem triangleMorphism.hom₁ (ψ : PostnikovSystem.Morphism P P' φ) (i : Fin n) :
-    (triangleMorphism ψ i).hom₁ = ψ.yMap i.castSucc := sorry
-
-/-- The second component of the stage triangle morphism is the corresponding row-map
-component. -/
-@[stacks 0D7Z, simp]
-theorem triangleMorphism.hom₂ (ψ : PostnikovSystem.Morphism P P' φ) (i : Fin n) :
-    (triangleMorphism ψ i).hom₂ = φ.app i.castSucc := sorry
-
-/-- The third component of the stage triangle morphism is the next auxiliary-object map. -/
-@[stacks 0D7Z, simp]
-theorem triangleMorphism.hom₃ (ψ : PostnikovSystem.Morphism P P' φ) (i : Fin n) :
-    (triangleMorphism ψ i).hom₃ = ψ.yMap i.succ := sorry
-
-/-- Passing the identity Postnikov-system morphism to a stage gives the identity triangle
-morphism. -/
-@[stacks 0D7Z, simp]
-theorem triangleMorphism.id (P : PostnikovSystem X) (i : Fin n) :
-    triangleMorphism (PostnikovSystem.Morphism.id P) i = 𝟙 (P.triangle i) := sorry
-
-/-- Passing a composite Postnikov-system morphism to a stage gives the composite of the stage
-triangle morphisms. -/
-@[stacks 0D7Z, simp]
-theorem triangleMorphism.comp
-    {X'' : ComposableArrows D n} {P'' : PostnikovSystem X''} {φ' : X' ⟶ X''}
-    (ψ : PostnikovSystem.Morphism P P' φ) (χ : PostnikovSystem.Morphism P' P'' φ')
-    (i : Fin n) :
-    triangleMorphism (PostnikovSystem.Morphism.comp ψ χ) i =
-      triangleMorphism ψ i ≫ triangleMorphism χ i := sorry
-
 end CategoryTheory.PostnikovSystem.Morphism

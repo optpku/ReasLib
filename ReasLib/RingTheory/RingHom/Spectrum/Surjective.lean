@@ -32,35 +32,4 @@ namespace PrimeSpectrum
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
-/-- Surjectivity of `Spec(S) → Spec(R)` is equivalent to contraction of every extended prime
-ideal back to itself. -/
-@[stacks 00FI "surjective spectrum and prime contraction"]
-theorem comap_surjective_iff_prime_contraction (f : R →+* S) :
-    Function.Surjective (comap f) ↔
-      ∀ p : PrimeSpectrum R, (p.asIdeal.map f).comap f = p.asIdeal := sorry
-
-/-- The prime-contraction condition is equivalent to contraction of every radical ideal after
-extension.  This is the source TFAE bridge from clause (4) to clause (3). -/
-@[stacks 00FI "prime contraction and radical ideal contraction"]
-theorem prime_contraction_iff_radicalIdeal_contraction (f : R →+* S) :
-    (∀ p : PrimeSpectrum R, (p.asIdeal.map f).comap f = p.asIdeal) ↔
-      ∀ I : Ideal R, I.IsRadical → (I.map f).comap f = I := sorry
-
-/-- Contraction of the radical of every extended ideal is equivalent to the prime-contraction
-condition.  This is the source TFAE bridge from clause (2) to clause (4). -/
-@[stacks 00FI "radical contraction and prime contraction"]
-theorem radical_map_comap_iff_prime_contraction (f : R →+* S) :
-    (∀ I : Ideal R, ((I.map f).radical).comap f = I.radical) ↔
-      ∀ p : PrimeSpectrum R, (p.asIdeal.map f).comap f = p.asIdeal := sorry
-
-/-- Lemma 10.30.3 (Tag 00FI): the four equivalent criteria for surjectivity of the map on prime
-spectra induced by a ring homomorphism. -/
-@[stacks 00FI "surjectivity criteria for prime spectra"]
-theorem comap_surjective_tfae (f : R →+* S) :
-    List.TFAE
-      [ Function.Surjective (comap f),
-        ∀ I : Ideal R, ((I.map f).radical).comap f = I.radical,
-        ∀ I : Ideal R, I.IsRadical → (I.map f).comap f = I,
-        ∀ p : PrimeSpectrum R, (p.asIdeal.map f).comap f = p.asIdeal ] := sorry
-
 end PrimeSpectrum

@@ -28,22 +28,6 @@ universe u v w
 variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
 variable {F : Type v} [Category.{w} F]
-variable (p : F ⥤ ArtinianLocalAlgCat Λ k)
-variable [CategoryTheory.Functor.IsPredeformationCategory p]
-  [CategoryTheory.Functor.HasSchlessingerH2 (CategoryTheory.Functor.fiberIsoClassFunctor p)]
+
 variable (V : FGModuleCat.{u} k)
 
-#check (CategoryTheory.Functor.instModule_fiberDualTangent p :
-  Module k ((CategoryTheory.Functor.fiberIsoClassFunctor p).obj (dualNumber Λ k)))
-
-#check (CategoryTheory.Functor.fiberDualTangentTensor p V :
-  (CategoryTheory.Functor.fiberIsoClassFunctor p).obj (dualNumber Λ k) ⊗[k] V →ₗ[k]
-    (CategoryTheory.Functor.fiberIsoClassFunctor p).obj (squareZero Λ k V))
-
-#check (CategoryTheory.Functor.fiberDualTangentTensor_naturality p V :
-  ∀ {W : FGModuleCat.{u} k} (map : V ⟶ W)
-    (value : (CategoryTheory.Functor.fiberIsoClassFunctor p).obj (dualNumber Λ k) ⊗[k] V),
-    (CategoryTheory.Functor.fiberIsoClassFunctor p).map ((squareZeroFunctor Λ k).map map)
-      (CategoryTheory.Functor.fiberDualTangentTensor p V value) =
-    CategoryTheory.Functor.fiberDualTangentTensor p W
-      (TensorProduct.map LinearMap.id map.hom.hom value))

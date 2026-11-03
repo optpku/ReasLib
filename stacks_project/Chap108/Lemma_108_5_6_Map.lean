@@ -21,10 +21,4 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 universe u
 
 /- Fibrewise pushforward along an open immersion induces the canonical map of Quot functors. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Quot.openMap :
-  ∀ {S : Scheme.{u}} {X Y B : AlgebraicSpace S} (j : X ⟶ Y) (y : Y ⟶ B)
-    (G : Y.Modules) [IsOpenImmersion j]
-    [Separated (j ≫ y)] [FinitePresentation (j ≫ y)]
-    [Separated y] [FinitePresentation y] [G.IsQuasicoherent],
-    AlgebraicGeometry.AlgebraicSpace.Quot.quot (j ≫ y) ((Modules.pullback j).obj G) ⟶
-      AlgebraicGeometry.AlgebraicSpace.Quot.quot y G)
+

@@ -30,16 +30,5 @@ irrelevant ideal.
 
 @stack 07Z4
 -/
-@[stacks 07Z4]
-#check (HomogeneousIdeal.adjoin_eq_top_iff_span_eq_irrelevant
-    (𝒜 := 𝒜) (s := s) hs :
-  Algebra.adjoin (𝒜 0) s = ⊤ ↔ Ideal.span s = 𝒜₊.toIdeal)
-
-#check (HomogeneousIdeal.span_le_irrelevant (𝒜 := 𝒜) (s := s) hs :
-  Ideal.span s ≤ 𝒜₊.toIdeal)
-
-#check (HomogeneousIdeal.adjoin_eq_top_iff_irrelevant_le_span
-    (𝒜 := 𝒜) (s := s) hs :
-  Algebra.adjoin (𝒜 0) s = ⊤ ↔ 𝒜₊.toIdeal ≤ Ideal.span s)
 
 end

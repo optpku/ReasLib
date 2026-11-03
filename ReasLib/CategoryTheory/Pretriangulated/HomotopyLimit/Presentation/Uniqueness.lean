@@ -34,30 +34,9 @@ variable {D : Type u} [Category.{v} D] [Limits.HasZeroObject D] [Preadditive D]
 
 namespace Presentation.Hom
 
-/-- The underlying map of a presentation morphism over an isomorphism-valued inverse-system
-morphism is an isomorphism. -/
-@[stacks 08TC "isomorphism induced by a homotopy-limit presentation morphism"]
-instance homIsIso {K L : SequentialInverseSystem D} {f : K ⟶ L} [IsIso f]
-    {X Y : D} {P : Presentation K X} {Q : Presentation L Y} (φ : Hom f P Q) :
-    IsIso φ.hom := sorry
-
 end Presentation.Hom
 
-/-- Two presentations of the same sequential inverse system admit a compatible presentation
-isomorphism. -/
-@[stacks 08TC "uniqueness of a homotopy-limit presentation"]
-theorem Presentation.nonemptyIso {K : SequentialInverseSystem D} {X Y : D}
-    (P : Presentation K X) (Q : Presentation K Y) :
-    Nonempty (Presentation.Iso (Iso.refl K) P Q) := sorry
-
 namespace IsOf
-
-/-- Any two homotopy-limit objects of the same sequential inverse system are nonemptily
-isomorphic. -/
-@[stacks 08TC "uniqueness of a sequential homotopy limit"]
-theorem nonemptyIso {K : SequentialInverseSystem D} {X Y : D}
-    (hX : HomotopyLimit.IsOf K X) (hY : HomotopyLimit.IsOf K Y) :
-    Nonempty (X ≅ Y) := sorry
 
 end IsOf
 

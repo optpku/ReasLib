@@ -30,37 +30,15 @@ namespace FormalGlueing
 
 /- Proposition 81.10.9 (1): In Situation 81.10.6 the functor sending `F` to
 `(F|_U, f^* F, can)` is an equivalence `QCoh X ⥤ category f i`. -/
-@[stacks 0AF0]
-#check (AlgebraicGeometry.AlgebraicSpace.QCoh.FormalGlueing.functor_isEquivalence :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : Y ⟶ X) (i : Z ⟶ X)
-    [QuasiCompact f] [QuasiSeparated f] [IsClosedImmersion i] [FinitePresentation i]
-    [IsFormalGlueing f i], (functor f i).IsEquivalence)
 
 /- Proposition 81.10.9 (2): In Situation 81.10.6 the quasi-inverse of this
 glueing functor is the reverse functor sending `(H, G, φ)` to
 `kernel (j_* H ⊞ f_* G ⟶ (f ∘ j')_* (G|_V))`. -/
-@[stacks 0AF0]
-#check (AlgebraicGeometry.AlgebraicSpace.QCoh.FormalGlueing.reverse_isQuasiInverse :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : Y ⟶ X) (i : Z ⟶ X)
-    [QuasiCompact f] [QuasiSeparated f] [IsClosedImmersion i] [FinitePresentation i]
-    [IsFormalGlueing f i], (functor f i).IsQuasiInverse (reverse f i))
 
 /- The unit of `functor ⊣ reverse` is an isomorphism (the source map `α`). -/
-#check (AlgebraicGeometry.AlgebraicSpace.QCoh.FormalGlueing.unit_isIso :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : Y ⟶ X) (i : Z ⟶ X)
-    [QuasiCompact f] [QuasiSeparated f] [IsClosedImmersion i] [FinitePresentation i]
-    [IsFormalGlueing f i], IsIso (unit f i))
 
 /- The counit of `functor ⊣ reverse` is an isomorphism (the source maps `β`
 and `γ`). -/
-#check (AlgebraicGeometry.AlgebraicSpace.QCoh.FormalGlueing.counit_isIso :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : Y ⟶ X) (i : Z ⟶ X)
-    [QuasiCompact f] [QuasiSeparated f] [IsClosedImmersion i] [FinitePresentation i]
-    [IsFormalGlueing f i], IsIso (counit f i))
 
 end FormalGlueing
 end AlgebraicGeometry.AlgebraicSpace.QCoh

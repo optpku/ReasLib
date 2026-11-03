@@ -18,7 +18,4 @@ The tagged source entry is `stacks_project.Chap21.Lemma_21_45_5`. This unimporte
 only checks the same shared tensor-product API and introduces no duplicate declarations.
 -/
 
-#check @RingedSite.Hom.ModuleDerived.IsMPseudoCoherent.tensor
-#check @RingedSite.Hom.ModuleDerived.IsPseudoCoherent.tensor
-
 end

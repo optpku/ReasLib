@@ -39,8 +39,3 @@ def cuspHom (k : Type u) [CommRing k] : MvPolynomial (Fin 2) k →ₐ[k] cuspAwa
 
 end Cusp
 
-/-- The image of the cusp parametrization is `V(y² - x³) \ {(1, 1)}`. -/
-theorem cuspHom_comap_range (k : Type u) [Field k] [IsAlgClosed k] :
-    Set.range (comap (Cusp.cuspHom k).toRingHom) =
-      PrimeSpectrum.zeroLocus ({X 1 ^ 2 - X 0 ^ 3} : Set (MvPolynomial (Fin 2) k)) \
-        {pointToPoint (![1, 1] : Fin 2 → k)} := sorry

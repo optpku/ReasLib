@@ -26,18 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-
-#check (EtaleAt : ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S},
-  (X ⟶ Y) → Points X → Prop)
-#check (etaleAt_iff : ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-  (x : Points X), EtaleAt f x ↔
-    ∃ (X' : AlgebraicSpace S) (i : X' ⟶ X),
-      IsOpenImmersion i ∧ x ∈ Set.range (Points.map i) ∧ Etale (i ≫ f))
-#check (EtaleAt.of : ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
-  {x : Points X} {X' : AlgebraicSpace S} {i : X' ⟶ X},
-  [IsOpenImmersion i] → x ∈ Set.range (Points.map i) →
-    [Etale (i ≫ f)] → EtaleAt f x)
-#check (etaleAt_of_etale : ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-  (f : X ⟶ Y), [Etale f] → (x : Points X) → EtaleAt f x)
-
 end AlgebraicGeometry.AlgebraicSpace

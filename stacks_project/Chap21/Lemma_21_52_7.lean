@@ -21,14 +21,6 @@ import StacksCheckRecall
 
 open CategoryTheory
 
-@[stacks 09JC "(1)"]
-#check @RingedSite.Hom.ModuleDerived.IsPerfect.isCompactOnBoundedBelow_of_cofinalRefinement
-
-@[stacks 09JC "(2)"]
-#check @RingedSite.Hom.ModuleDerived.IsPerfect.isCompactObject_of_finiteDimension
-
-#check @RingedSite.Hom.ModuleDerived.IsPerfect
-#check @RingedSite.Hom.ModuleCohomology.HasFiniteDimension
 #check @CategoryTheory.IsCompactObjectOn
 #check @CategoryTheory.IsCompactObject
 

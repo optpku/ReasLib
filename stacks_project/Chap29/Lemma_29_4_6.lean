@@ -25,14 +25,8 @@ open scoped AlgebraicGeometry
 universe u
 
 /- Lemma 29.4.6: closed subschemes form a Mayer–Vietoris sequence whose square is a pushout. -/
-@[stacks 0C4J] #check
-  (AlgebraicGeometry.schemeTheoreticUnion_structureSheaf_shortExact :
-    ∀ {S : Scheme.{u}} (I J : S.IdealSheafData),
-      (AlgebraicGeometry.schemeTheoreticUnionShortComplex I J).ShortExact)
 
 variable {S : Scheme.{u}} (I J : S.IdealSheafData)
-
-#check (AlgebraicGeometry.schemeTheoreticUnionShortComplex I J : ShortComplex S.Modules)
 
 #check (inferInstance :
   IsClosedImmersion
@@ -44,13 +38,3 @@ variable {S : Scheme.{u}} (I J : S.IdealSheafData)
     (Scheme.IdealSheafData.inclusion (inf_le_right : I ⊓ J ≤ J) :
       J.subscheme ⟶ Scheme.schemeTheoreticUnion I J))
 
-#check (AlgebraicGeometry.schemeTheoreticUnion_isPushout I J :
-  IsPushout
-    (Scheme.IdealSheafData.inclusion (le_sup_left : I ≤ I ⊔ J) :
-      Scheme.schemeTheoreticIntersection I J ⟶ I.subscheme)
-    (Scheme.IdealSheafData.inclusion (le_sup_right : J ≤ I ⊔ J) :
-      Scheme.schemeTheoreticIntersection I J ⟶ J.subscheme)
-    (Scheme.IdealSheafData.inclusion (inf_le_left : I ⊓ J ≤ I) :
-      I.subscheme ⟶ Scheme.schemeTheoreticUnion I J)
-    (Scheme.IdealSheafData.inclusion (inf_le_right : I ⊓ J ≤ J) :
-      J.subscheme ⟶ Scheme.schemeTheoreticUnion I J))

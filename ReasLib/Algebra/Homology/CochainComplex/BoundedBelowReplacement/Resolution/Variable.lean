@@ -150,49 +150,6 @@ theorem comparison_naturality {R S : QuasiIsoTo P K} (f : R ⟶ S) :
     R.comparison ≫ hom f = S.comparison :=
   f.comm
 
-/-- The functor selecting the bundled bounded-below model of a right resolution. -/
-abbrev modelFunctor (P : ObjectProperty A) (K : CochainComplex A ℤ) :
-    QuasiIsoTo P K ⥤ Plus.TermsIn P :=
-  LocalizerMorphism.RightResolution.modelFunctor (localizer P) K
-
-/-- The variable-lower-bound model functor returns the bundled resolving model. -/
-@[simp]
-theorem modelFunctor_obj (R : QuasiIsoTo P K) : (modelFunctor P K).obj R = R.model := rfl
-
-/-- The variable-lower-bound model functor retains the bundled model morphism. -/
-@[simp]
-theorem modelFunctor_map {R S : QuasiIsoTo P K} (f : R ⟶ S) :
-    (modelFunctor P K).map f = modelHom f := rfl
-
-/-- The functor selecting the underlying cochain complex of a right resolution. -/
-abbrev complexFunctor (P : ObjectProperty A) (K : CochainComplex A ℤ) :
-    QuasiIsoTo P K ⥤ CochainComplex A ℤ :=
-  LocalizerMorphism.RightResolution.objectFunctor (localizer P) K
-
-/-- The underlying-complex functor returns the resolving cochain complex. -/
-@[simp]
-theorem complexFunctor_obj (R : QuasiIsoTo P K) :
-    (complexFunctor P K).obj R = R.complex := rfl
-
-/-- The underlying-complex functor retains the cochain map of a resolution morphism. -/
-@[simp]
-theorem complexFunctor_map {R S : QuasiIsoTo P K} (f : R ⟶ S) :
-    (complexFunctor P K).map f = hom f := rfl
-
-/-- Forgetting the bundled termwise models identifies the model and complex functors. -/
-theorem modelFunctor_comp_ι (P : ObjectProperty A) (K : CochainComplex A ℤ) :
-    modelFunctor P K ⋙ Plus.TermsIn.ι P = complexFunctor P K := rfl
-
-/-- The comparisons into bounded-below models form a natural transformation. -/
-abbrev comparisonNatTrans (P : ObjectProperty A) (K : CochainComplex A ℤ) :
-    (Functor.const (QuasiIsoTo P K)).obj K ⟶ complexFunctor P K :=
-  LocalizerMorphism.RightResolution.comparisonNatTrans (localizer P) K
-
-/-- Evaluating the comparison transformation gives the right-resolution comparison. -/
-@[simp]
-theorem comparisonNatTrans_app (R : QuasiIsoTo P K) :
-    (comparisonNatTrans P K).app R = R.comparison := rfl
-
 /-- Variable-bound right resolutions are nonempty exactly when explicit model data exist. -/
 theorem nonempty_iff :
     Nonempty (QuasiIsoTo P K) ↔
@@ -220,5 +177,4 @@ theorem mk_comparison (M : Plus.TermsIn P) (f : K ⟶ (M : CochainComplex A ℤ)
 end QuasiIsoTo
 
 end CochainComplex.Plus.TermsIn
-
 

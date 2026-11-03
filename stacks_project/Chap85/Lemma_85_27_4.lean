@@ -17,7 +17,4 @@ universe u v
 /- Lemma 85.27.4: A cartesian morphism of simplicial schemes over the Čech nerve
 of `f : X ⟶ S` determines a descent datum with component `Y₀` over `X` and comparison
 isomorphism induced by the two degree-one face maps. -/
-@[stacks 024B] #check (AlgebraicGeometry.Scheme.DescentData.ofCartesianHom :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) {Y : SimplicialObject Scheme.{u}}
-    (π : Y ⟶ f.simplicialScheme) [IsCartesian π],
-    AlgebraicGeometry.Scheme.DescentData (fun _ : PUnit.{v + 1} ↦ X) (fun _ ↦ f))
+

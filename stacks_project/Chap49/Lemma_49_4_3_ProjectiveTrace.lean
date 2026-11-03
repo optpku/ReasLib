@@ -16,10 +16,4 @@ universe u v
 
 namespace Algebra
 
-/-- The finite-projective algebra trace, retained under its Chapter-facing name. -/
-abbrev finiteProjectiveTrace (R : Type u) (S : Type v)
-    [CommRing R] [CommRing S] [Algebra R S]
-    [Module.Finite R S] [Module.Projective R S] : S →ₗ[R] R :=
-  Algebra.FiniteProjective.trace R S
-
 end Algebra

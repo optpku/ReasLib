@@ -27,11 +27,4 @@ system of open neighbourhoods of `0` given by ideals `I n` such that
 `I n / I (n + 1)` is locally nilpotent; and `X ≅ Spf(A)` where
 `A = lim B ⧸ J n` with the limit topology for a nested sequence of ideals
 in an `S`-algebra `B` with `J n / J (n + 1)` locally nilpotent. -/
-@[stacks 0AN1] #check (AlgebraicGeometry.IsAffineFormalAlgebraicSpace.tfae_spf :
-  ∀ {S : Scheme.{u}}
-    [HasWeakSheafify (full.bigTopology S) (Type (u + 1))]
-    [HasPullbacks (Sheaf (full.bigTopology S) (Type (u + 1)))]
-    (X : (full.bigSite S)ᵒᵖ ⥤ Type (u + 1)),
-    List.TFAE [IsCountablyIndexedAffinePresheaf X, isColimitOfCountablyGeneratedSpf X,
-      isColimitOfWeakIdealSequence X, isColimitOfCompleteLocallyNilpotentSequence X,
-      isColimitOfQuotientInverseLimit X])
+

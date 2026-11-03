@@ -38,33 +38,9 @@ variable {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ]
 
 namespace Right
 
-/-- Stacks 0CQS: the domain of the partial right adjoint to the inclusion of
-`A` is the extension product of `A` with its right orthogonal. -/
-@[stacks 0CQS]
-theorem domain_eq :
-    A.ι.rightAdjointObjIsDefined = A ⋆ A.rightOrthogonal := sorry
-
-/-- Stacks 0CQS: the inclusion of `A` has a right adjoint exactly when the
-semiorthogonal extension product `A ⋆ A.rightOrthogonal` contains every object. -/
-@[stacks 0CQS]
-theorem isLeftAdjoint_iff :
-    A.ι.IsLeftAdjoint ↔ A ⋆ A.rightOrthogonal = ⊤ := sorry
-
 end Right
 
 namespace Left
-
-/-- Stacks 0CQT: the domain of the partial left adjoint to the inclusion of
-`A` is the extension product of its left orthogonal with `A`. -/
-@[stacks 0CQT]
-theorem domain_eq :
-    A.ι.leftAdjointObjIsDefined = A.leftOrthogonal ⋆ A := sorry
-
-/-- Stacks 0CQT: the inclusion of `A` has a left adjoint exactly when the
-semiorthogonal extension product `A.leftOrthogonal ⋆ A` contains every object. -/
-@[stacks 0CQT]
-theorem isRightAdjoint_iff :
-    A.ι.IsRightAdjoint ↔ A.leftOrthogonal ⋆ A = ⊤ := sorry
 
 end Left
 

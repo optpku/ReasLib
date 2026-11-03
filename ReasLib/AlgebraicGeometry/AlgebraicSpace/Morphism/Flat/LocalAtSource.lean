@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Flat
 
-/-- Flatness of morphisms of algebraic spaces is local on the source for the
-fpqc precoverage. -/
-instance isLocalAtSourceFpqc {S : Scheme.{u}} :
-    MorphismProperty.IsLocalAtSource
-      (@Flat S : MorphismProperty (AlgebraicSpace S))
-      (fpqcPrecoverage S) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Flat

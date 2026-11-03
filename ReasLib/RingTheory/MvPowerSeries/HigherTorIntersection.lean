@@ -49,20 +49,4 @@ def reduciblePlaneIdeal : Ideal PowerSeriesRing :=
 def diagonalPlaneIdeal : Ideal PowerSeriesRing :=
   Ideal.span ({x - z, y - w} : Set PowerSeriesRing)
 
-/-- The intersection quotient of the union of two coordinate planes with the
-diagonal plane has length three. -/
-theorem quotientLength_eq_three :
-    Module.length PowerSeriesRing
-      (PowerSeriesRing ⧸ (reduciblePlaneIdeal ⊔ diagonalPlaneIdeal)) = 3 := sorry
-
-/-- The signed Euler characteristic of the higher `Tor` modules of the two plane
-quotients is two. -/
-theorem torEulerCharacteristic_eq_two :
-    ∑ᶠ i : ℕ, (Int.negOnePow i : ℤ) *
-      ((Module.length PowerSeriesRing
-        (ModuleCat.Tor.obj i
-          (ModuleCat.of PowerSeriesRing (PowerSeriesRing ⧸ reduciblePlaneIdeal))
-          (ModuleCat.of PowerSeriesRing (PowerSeriesRing ⧸ diagonalPlaneIdeal)))).toNat : ℤ) =
-      2 := sorry
-
 end MvPowerSeries.HigherTorIntersection

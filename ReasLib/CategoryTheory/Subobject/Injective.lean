@@ -47,15 +47,6 @@ attribute [instance] InjectiveFactor.injective
 
 namespace InjectiveFactor
 
-/-- The chosen subobject of an injective-subobject factorization contains the original map. -/
-theorem factors {f : X ⟶ Y} (F : InjectiveFactor f) : F.subobject.Factors f := sorry
-
-/-- Injective-subobject factorizations are equivalent at the proposition level to the usual
-existence statement phrased with `Subobject.Factors`. -/
-theorem nonempty_iff (f : X ⟶ Y) :
-    Nonempty (InjectiveFactor f) ↔
-      ∃ I : Subobject Y, Injective (I : C) ∧ I.Factors f := sorry
-
 end InjectiveFactor
 
 end CategoryTheory.Subobject

@@ -24,7 +24,6 @@ effect.
 
 /- Lemma 13.23.5 (Stacks 014W): a bounded-below injective resolution functor
 is exact as a triangulated functor. -/
-@[stacks 014W] #check @HomotopyCategory.Plus.InjectiveResolutionFunctor.exact
 
 #check @HomotopyCategory.Plus.injective
 #check @HomotopyCategory.Plus.Injective

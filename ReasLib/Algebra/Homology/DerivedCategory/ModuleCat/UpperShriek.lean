@@ -41,26 +41,6 @@ def ofSurjection (f : R →+* A) (n : ℕ) (g : MvPolynomial (Fin n) R →+* A)
     Presentation f :=
   { n := n, map := g, map_comp := map_comp, surjective := surjective }
 
-/-- A finite polynomial presentation implies that the represented ring map is of finite type. -/
-theorem finiteType {f : R →+* A} (p : Presentation f) : f.FiniteType := sorry
-
-/-- The upper-shriek functor associated to a chosen finite polynomial presentation, formed by derived extension, derived coextension, and the presentation shift. -/
-noncomputable def functor {f : R →+* A} (p : Presentation f) :
-    DerivedCategory (ModuleCat.{u, u} R) ⥤ DerivedCategory (ModuleCat.{u, u} A) :=
-  derivedExtensionOfScalars
-      (MvPolynomial.C : R →+* MvPolynomial (Fin p.n) R) ⋙
-    derivedCoextensionOfScalars p.map ⋙
-      shiftFunctor (DerivedCategory (ModuleCat.{u, u} A)) (p.n : ℤ)
-
-/-- The objectwise value of the presentation-defined upper-shriek functor. -/
-theorem functor_obj {f : R →+* A} (p : Presentation f)
-    (K : DerivedCategory (ModuleCat.{u, u} R)) :
-    p.functor.obj K =
-      (shiftFunctor (DerivedCategory (ModuleCat.{u, u} A)) (p.n : ℤ)).obj
-        ((derivedCoextensionOfScalars p.map).obj
-          ((derivedExtensionOfScalars
-            (MvPolynomial.C : R →+* MvPolynomial (Fin p.n) R)).obj K)) := sorry
-
 end Presentation
 
 end CategoryTheory.ModuleCat.UpperShriek

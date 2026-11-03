@@ -33,32 +33,4 @@ namespace CategoryTheory.CochainComplex.InternalHom.Module.Iterated
 
 variable {R : Type u} [CommRing R]
 
-/-- A bounded finite-projective tensor factor makes the tensor-to-iterated-Hom comparison an
-isomorphism for arbitrary middle and target complexes. -/
-@[stacks 0A60 "bounded finite-projective iterated Hom comparison"]
-instance isIso_of_boundedFiniteProjective
-    (K L M : CochainComplex (ModuleCat R) ℤ) [K.IsBoundedFiniteProjective] :
-    IsIso (InternalHom.Module.iterated K L M) := sorry
-
-/-- A bounded-above termwise finite-projective tensor factor gives an iterated-Hom isomorphism
-when the middle complex is bounded below and the target complex is bounded above. -/
-@[stacks 0A60 "finite-projective finite-support iterated Hom comparison"]
-theorem isIso_of_finiteProjective_of_bounds
-    (K L M : CochainComplex (ModuleCat R) ℤ)
-    (hKfp : K.IsTermwiseFiniteProjective)
-    (hK : CochainComplex.minus (ModuleCat R) K)
-    (hL : CochainComplex.plus (ModuleCat R) L)
-    (hM : CochainComplex.minus (ModuleCat R) M) :
-    IsIso (InternalHom.Module.iterated K L M) := sorry
-
-/-- A bounded-above termwise finite-free tensor factor gives an iterated-Hom isomorphism when the
-middle complex is bounded below and the target complex is bounded above. -/
-@[stacks 0A60 "finite-free finite-support iterated Hom comparison"]
-theorem isIso_of_finiteFree_of_bounds
-    (K L M : CochainComplex (ModuleCat R) ℤ) [K.IsTermwiseFiniteFree]
-    (hK : CochainComplex.minus (ModuleCat R) K)
-    (hL : CochainComplex.plus (ModuleCat R) L)
-    (hM : CochainComplex.minus (ModuleCat R) M) :
-    IsIso (InternalHom.Module.iterated K L M) := sorry
-
 end CategoryTheory.CochainComplex.InternalHom.Module.Iterated

@@ -27,27 +27,11 @@ variable (hIC : Ideal.map (algebraMap A C) I = (⊥ : Ideal C))
 variable (hpnil : IsNilpotent (p : C))
 variable (hIJ' : Ideal.map (algebraMap A P') I ≤ J')
 variable (E' : DividedPowerEnvelope I γ (algebraMap A P') J' hIJ')
-variable (hE' : DividedPowerEnvelope.IsUniversal γ (algebraMap A P') hIJ' E')
 
 namespace CrystallineConnectionPair
 
 /-- A finite polynomial index in the coefficient universe. -/
 abbrev polynomialIndex (n : ℕ) : Type u := DividedPowerEnvelope.polynomialIndex n
-
-/-- A finite polynomial completed-envelope retract of a smooth presentation. -/
-abbrev DividedPowerRetract [Algebra.Smooth A P'] :=
-  DividedPowerEnvelope.PolynomialRetract p I γ π' hπ' J' hJ' hIC hpnil hIJ' E' hE'
-
-/-- The completed differential homomorphism induced by a compatible divided-power homomorphism. -/
-noncomputable def formsOfHom
-    {D D' : Type u} [CommRing D] [CommRing D']
-    (fD : A →+* D) (fD' : A →+* D')
-    {JD : Ideal D} {JD' : Ideal D'}
-    (γD : DividedPowers JD) (γD' : DividedPowers JD')
-    (φ : D →+* D') (hA : φ.comp fD = fD')
-    (hDP : γD.IsDPMorphism γD' φ) :
-    crystallineOmegaD fD γD p →+ crystallineOmegaD fD' γD' p :=
-  Connection.Adic.completedFormsMap fD fD' γD γD' φ hA hDP p
 
 end CrystallineConnectionPair
 

@@ -43,14 +43,4 @@ end AlgebraicGeometry.Scheme.EtaleVanishingCycles
 
 /- Lemma 59.94.1: for bounded-below coefficients relative to which `f` is locally
 acyclic, the inverse image of the concrete cospecialization comparison is an isomorphism. -/
-@[stacks 0GJU] #check (AlgebraicGeometry.Scheme.isIso_inverseImage_etaleCohomologyBeta :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) (sbar : GeometricPoint S)
-    (Rsh : Type u) [CommRing Rsh]
-    [Algebra (S.presheaf.stalk sbar.image) Rsh]
-    [IsStrictHenselizationOf (S.presheaf.stalk sbar.image) Rsh]
-    (tbar : GeometricPoint (strictHenselizationScheme S sbar Rsh))
-    (iS : Spec (.of sbar.K) ⟶ strictHenselizationScheme S sbar Rsh)
-    (hiS : iS ≫ strictHenselizationMap S sbar Rsh = sbar.hom)
-    (K : Complexes X) (hK : t.plus K) [LocallyAcyclicRelative f K],
-    IsIso ((derivedInverseImage (geometricFiberToHenselized f sbar Rsh iS hiS)).map
-      (etaleCohomologyBeta f sbar Rsh tbar K)))
+

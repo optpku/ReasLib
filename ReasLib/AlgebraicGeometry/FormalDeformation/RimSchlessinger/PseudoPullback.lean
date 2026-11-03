@@ -28,12 +28,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace CategoryTheory.Functor
 
-/-- The pseudo-pullback of a cospan of categories over `ArtinianLocalAlgCat Λ k`
-satisfies the Rim-Schlessinger condition when all three categories satisfy it. -/
-instance instHasRimSchlessingerPseudoPullback
-    {F G H : BasedCategory.{u, u + 1} (ArtinianLocalAlgCat Λ k)}
-    (f : H ⥤ᵇ F) (g : G ⥤ᵇ F)
-    [HasRimSchlessinger F.p] [HasRimSchlessinger G.p] [HasRimSchlessinger H.p] :
-    HasRimSchlessinger (BasedCategory.PseudoPullback f g).p := sorry
-
 end CategoryTheory.Functor

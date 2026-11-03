@@ -55,35 +55,6 @@ def of (A : Type (max u v)) [CommRing A] [Algebra R A] [Module.Finite R A]
   remainder := CommAlgCat.of R B
   equiv := equiv
 
-/-- The finite part supplied to `FinitePartDecomposition.of` is recovered by
-projection. -/
-@[stacks 04GG "finite-part decomposition finite factor", simp]
-theorem finitePart_of (A : Type (max u v)) [CommRing A] [Algebra R A] [Module.Finite R A]
-    (B : Type v) [CommRing B] [Algebra R B]
-    (equiv : S ≃ₐ[R] A × B) :
-    (of (R := R) (S := S) A B equiv).finitePart = CommAlgCat.Finite.of R A := sorry
-
-/-- The residual factor supplied to `FinitePartDecomposition.of` is recovered
-by projection. -/
-@[stacks 04GG "finite-part decomposition residual factor", simp]
-theorem remainder_of (A : Type (max u v)) [CommRing A] [Algebra R A] [Module.Finite R A]
-    (B : Type v) [CommRing B] [Algebra R B]
-    (equiv : S ≃ₐ[R] A × B) :
-    (of (R := R) (S := S) A B equiv).remainder = CommAlgCat.of R B := sorry
-
-/-- The algebra equivalence supplied to `FinitePartDecomposition.of` is
-recovered by projection. -/
-@[stacks 04GG "finite-part decomposition equivalence", simp]
-theorem equiv_of (A : Type (max u v)) [CommRing A] [Algebra R A] [Module.Finite R A]
-    (B : Type v) [CommRing B] [Algebra R B]
-    (equiv : S ≃ₐ[R] A × B) :
-    (of (R := R) (S := S) A B equiv).equiv = equiv := sorry
-
-/-- A finite-part decomposition has a module-finite first factor and a
-bijective algebra equivalence to the product of its factors. -/
-theorem spec (D : FinitePartDecomposition R S) :
-    Module.Finite R D.finitePart ∧ Function.Bijective D.equiv := sorry
-
 /-- The residual factor has no quasi-finite points over a selected base prime. -/
 @[stacks 04GG "finite-part remainder without quasi-finite points"]
 def noQuasiFinitePoints
@@ -104,15 +75,6 @@ base prime. -/
 def subsingletonFiber
     (D : FinitePartDecomposition R S) (p : PrimeSpectrum R) : Prop :=
   Subsingleton (p.asIdeal.Fiber D.remainder)
-
-/-- For a finite-type residual algebra, having no quasi-finite point over a
-base prime is equivalent to positive-dimensional minimal-prime fiber
-components. -/
-@[stacks 04GG "finite-part remainder fiber dimension criterion"]
-theorem noQuasiFinitePoints_iff_positiveDimensionalFiber
-    (D : FinitePartDecomposition R S) [Algebra.FiniteType R D.remainder]
-    (p : PrimeSpectrum R) :
-    D.noQuasiFinitePoints p ↔ D.positiveDimensionalFiber p := sorry
 
 end FinitePartDecomposition
 

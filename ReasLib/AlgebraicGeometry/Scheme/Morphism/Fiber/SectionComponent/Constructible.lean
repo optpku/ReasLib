@@ -23,10 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.Section
 
-/-- For a morphism of finite presentation with a section, the union of fibre
-components meeting the section is locally constructible in the source. -/
-theorem componentLocus_isLocallyConstructible {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (s : Y ⟶ X) (hs : s ≫ f = 𝟙 Y) [Scheme.Hom.FinitePresentation f] :
-    Topology.IsLocallyConstructible (componentLocus f s hs) := sorry
-
 end AlgebraicGeometry.Scheme.Hom.Section

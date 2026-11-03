@@ -65,17 +65,6 @@ def reindexObj (chi : p.Cleavage) {U V : C} (f : V ⟶ U)
     (x : Fiber p U) : Fiber p V :=
   ⟨(chi.reindexLift f x).source, (chi.reindexLift f x).sourceObj⟩
 
-/-- The underlying total-category object of `reindexObj` is the source of `reindexLift`. -/
-@[simp]
-theorem reindexObj.val (chi : p.Cleavage) {U V : C} (f : V ⟶ U) (x : Fiber p U) :
-    (chi.reindexObj f x).1 = (chi.reindexLift f x).source := sorry
-
-/-- The projection of a chosen reindexing object is the domain of the base arrow. -/
-@[simp]
-theorem reindexObj.property (chi : p.Cleavage) {U V : C} (f : V ⟶ U)
-    (x : Fiber p U) :
-    p.obj (chi.reindexObj f x).1 = V := sorry
-
 /-- The chosen strongly cartesian arrow underlying standard-fiber reindexing. It is derived from
 the same intrinsic lift as `reindexObj`. -/
 def cartesianHom (chi : p.Cleavage) {U V : C} (f : V ⟶ U)
@@ -87,19 +76,6 @@ theorem cartesianHom.isStronglyCartesian (chi : p.Cleavage) {U V : C}
     (f : V ⟶ U) (x : Fiber p U) :
     p.IsStronglyCartesian f (chi.cartesianHom f x) :=
   (chi.reindexLift f x).isStronglyCartesian
-
-/-- The standard-fiber cartesian arrow is a lift of its displayed base arrow. -/
-theorem cartesianHom.isHomLift (chi : p.Cleavage) {U V : C} (f : V ⟶ U)
-    (x : Fiber p U) :
-    p.IsHomLift f (chi.cartesianHom f x) := sorry
-
-/-- The image in the base of the standard-fiber cartesian arrow is the displayed base arrow,
-with the endpoint transports carried by the two fiber objects. -/
-@[simp]
-theorem cartesianHom.map (chi : p.Cleavage) {U V : C} (f : V ⟶ U)
-    (x : Fiber p U) :
-    p.map (chi.cartesianHom f x) =
-      eqToHom (chi.reindexObj f x).2 ≫ f ≫ eqToHom x.2.symm := sorry
 
 end Functor.Cleavage
 

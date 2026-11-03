@@ -137,87 +137,7 @@ theorem comparison_naturality {R S : QuasiIsoFrom.Epi P a K} (f : R ⟶ S) :
     hom f ≫ S.comparison = R.comparison :=
   f.comm
 
-/-- The functor selecting the bundled model of an epimorphic fixed-bound left resolution. -/
-abbrev modelFunctor (P : ObjectProperty A) (a : ℤ) (K : CochainComplex A ℤ) :
-    QuasiIsoFrom.Epi P a K ⥤ StrictlyLE.TermsIn P a :=
-  ObjectProperty.LeftResolution.modelFunctor (CochainComplex.StrictlyLE.termsIn P a)
-    (HomologicalComplex.quasiIsoEpi A (ComplexShape.up ℤ)) K
-
-/-- The epimorphic fixed-bound model functor returns the bundled model. -/
-@[simp]
-theorem modelFunctor_obj (R : QuasiIsoFrom.Epi P a K) :
-    (modelFunctor P a K).obj R = R.model := rfl
-
-/-- The epimorphic fixed-bound model functor retains the bundled model map. -/
-@[simp]
-theorem modelFunctor_map {R S : QuasiIsoFrom.Epi P a K} (f : R ⟶ S) :
-    (modelFunctor P a K).map f = modelHom f := rfl
-
-/-- The functor selecting the underlying complex of an epimorphic fixed-bound left resolution. -/
-abbrev complexFunctor (P : ObjectProperty A) (a : ℤ) (K : CochainComplex A ℤ) :
-    QuasiIsoFrom.Epi P a K ⥤ CochainComplex A ℤ :=
-  ObjectProperty.LeftResolution.objectFunctor (CochainComplex.StrictlyLE.termsIn P a)
-    (HomologicalComplex.quasiIsoEpi A (ComplexShape.up ℤ)) K
-
-/-- The underlying-complex functor returns the resolving complex. -/
-@[simp]
-theorem complexFunctor_obj (R : QuasiIsoFrom.Epi P a K) :
-    (complexFunctor P a K).obj R = R.complex := rfl
-
-/-- The underlying-complex functor retains the cochain map. -/
-@[simp]
-theorem complexFunctor_map {R S : QuasiIsoFrom.Epi P a K} (f : R ⟶ S) :
-    (complexFunctor P a K).map f = hom f := rfl
-
-/-- Forgetting the bundled fixed-bound models identifies the epimorphic model and complex
-functors. -/
-theorem modelFunctor_comp_ι (P : ObjectProperty A) (a : ℤ) (K : CochainComplex A ℤ) :
-    modelFunctor P a K ⋙ StrictlyLE.TermsIn.ι P a = complexFunctor P a K := rfl
-
-/-- The comparisons of epimorphic fixed-bound left resolutions form a natural transformation. -/
-abbrev comparisonNatTrans (P : ObjectProperty A) (a : ℤ) (K : CochainComplex A ℤ) :
-    complexFunctor P a K ⟶ (Functor.const (QuasiIsoFrom.Epi P a K)).obj K :=
-  ObjectProperty.LeftResolution.comparisonNatTrans (CochainComplex.StrictlyLE.termsIn P a)
-    (HomologicalComplex.quasiIsoEpi A (ComplexShape.up ℤ)) K
-
-/-- Evaluating the epimorphic comparison transformation gives the resolution comparison. -/
-@[simp]
-theorem comparisonNatTrans_app (R : QuasiIsoFrom.Epi P a K) :
-    (comparisonNatTrans P a K).app R = R.comparison := rfl
-
-/-- Forget the epimorphism condition while retaining the fixed-upper-bound left model. -/
-def toQuasiIsoFrom (R : QuasiIsoFrom.Epi P a K) : QuasiIsoFrom P a K :=
-  R.mapOfLE le_rfl
-    (HomologicalComplex.quasiIsoEpi_le_quasiIso A (ComplexShape.up ℤ))
-
 namespace toQuasiIsoFrom
-
-/-- Forgetting the epimorphism condition maps morphisms of fixed-bound left resolutions. -/
-abbrev hom {R S : QuasiIsoFrom.Epi P a K} (f : R ⟶ S) :
-    R.toQuasiIsoFrom ⟶ S.toQuasiIsoFrom :=
-  ObjectProperty.LeftResolution.mapOfLE.hom le_rfl
-    (HomologicalComplex.quasiIsoEpi_le_quasiIso A (ComplexShape.up ℤ)) f
-
-/-- Forget the epimorphism condition functorially on fixed-bound left resolutions. -/
-abbrev functor (P : ObjectProperty A) (a : ℤ) (K : CochainComplex A ℤ) :
-    QuasiIsoFrom.Epi P a K ⥤ QuasiIsoFrom P a K :=
-  ObjectProperty.LeftResolution.mapOfLE.functor le_rfl
-    (HomologicalComplex.quasiIsoEpi_le_quasiIso A (ComplexShape.up ℤ)) K
-
-/-- The forgetful functor acts on objects by `toQuasiIsoFrom`. -/
-@[simp]
-theorem functor_obj (R : QuasiIsoFrom.Epi P a K) :
-    (functor P a K).obj R = R.toQuasiIsoFrom := rfl
-
-/-- The forgetful functor acts on morphisms by `toQuasiIsoFrom.hom`. -/
-@[simp]
-theorem functor_map {R S : QuasiIsoFrom.Epi P a K} (f : R ⟶ S) :
-    (functor P a K).map f = hom f := rfl
-
-/-- Forgetting the epimorphism condition retains the underlying cochain map. -/
-@[simp]
-theorem hom_hom {R S : QuasiIsoFrom.Epi P a K} (f : R ⟶ S) :
-    QuasiIsoFrom.hom (hom f) = Epi.hom f := rfl
 
 end toQuasiIsoFrom
 
@@ -245,18 +165,7 @@ theorem mk_comparison (M : CochainComplex.StrictlyLE.TermsIn P a) (f : M.obj ⟶
     (hf : QuasiIso f) (he : _root_.CategoryTheory.Epi f) :
     (mk M f hf he).comparison = f := rfl
 
-/-- Forgetting epimorphism data preserves the model. -/
-@[simp]
-theorem toQuasiIsoFrom_model (R : QuasiIsoFrom.Epi P a K) :
-    R.toQuasiIsoFrom.model = R.model := rfl
-
-/-- Forgetting epimorphism data preserves the comparison. -/
-@[simp]
-theorem toQuasiIsoFrom_comparison (R : QuasiIsoFrom.Epi P a K) :
-    R.toQuasiIsoFrom.comparison = R.comparison := rfl
-
 end Epi
 
 end CochainComplex.StrictlyLE.TermsIn.QuasiIsoFrom
-
 

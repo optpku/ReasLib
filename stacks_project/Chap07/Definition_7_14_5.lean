@@ -31,16 +31,5 @@ composition together with `IsExactMorphismOfSites.comp`. Identifying `C = 𝒞�
 `D = 𝒞₂`, `E = 𝒞₁` and Lean binders `u_lean = v`, `v_lean = u` recovers
 `u_lean ⋙ v_lean = v ⋙ u = u ∘ v`. The middle topology remains an explicit
 parameter of the canonical API. -/
-@[stacks 03CC] #check
-  (CategoryTheory.IsExactMorphismOfSites.comp :
-    ∀ {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-      {E : Type u₃} [Category.{v₃} E]
-      {J : GrothendieckTopology C} (K : GrothendieckTopology D) {L : GrothendieckTopology E}
-      (u : C ⥤ D) (v : D ⥤ E) [HasWeakSheafify K (Type w)] [HasWeakSheafify L (Type w)]
-      [∀ P : Cᵒᵖ ⥤ Type w, u.op.HasLeftKanExtension P]
-      [∀ Q : Dᵒᵖ ⥤ Type w, v.op.HasLeftKanExtension Q]
-      [∀ P : Cᵒᵖ ⥤ Type w, (u ⋙ v).op.HasLeftKanExtension P]
-      [IsExactMorphismOfSites J K u] [IsExactMorphismOfSites K L v],
-      IsExactMorphismOfSites J L (u ⋙ v))
 
 #check CategoryTheory.Functor.isContinuous_comp

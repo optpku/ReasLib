@@ -37,33 +37,12 @@ namespace SheafOfModules.RingedSite.DifferentialGradedModule.Homotopy.KInjective
 
 section
 
-
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 variable [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
 variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [HasSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪 : Sheaf J CommRingCat.{max u v}}
-
-/-- A functorial K-injective resolution makes every DG derived object isomorphic to the image
-of a K-injective homotopy object. -/
-theorem essSurj_of_resolution {𝒜 : DGA(𝒪)}
-    (R : Module.KInjective.ResolutionFunctor 𝒜) :
-    (Homotopy.KInjective.toDerived 𝒜).EssSurj := sorry
-
-/-- Every DG derived object has a K-injective homotopy representative. -/
-instance essSurj (𝒜 : DGA(𝒪)) :
-    (Homotopy.KInjective.toDerived 𝒜).EssSurj := sorry
-
-/-- A functorial K-injective resolution makes the canonical K-injective model equivalent to
-the DG derived category. -/
-theorem isEquivalence_of_resolution {𝒜 : DGA(𝒪)}
-    (R : Module.KInjective.ResolutionFunctor 𝒜) :
-    Functor.IsEquivalence (Homotopy.KInjective.toDerived 𝒜) := sorry
-
-/-- The canonical K-injective model is equivalent to the DG derived category. -/
-instance isEquivalence (𝒜 : DGA(𝒪)) :
-    Functor.IsEquivalence (Homotopy.KInjective.toDerived 𝒜) := sorry
 
 end
 

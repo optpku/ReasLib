@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.ContractionSituation
 
-/-- The contraction functor over a locally Noetherian base satisfies openness
-of versality. -/
-theorem opennessOfVersality {S : Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
-    (σ : ContractionSituation S) :
-    AlgebraicGeometry.Scheme.Over.OpennessOfVersality σ.functor :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.ContractionSituation

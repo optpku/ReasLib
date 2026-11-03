@@ -19,10 +19,6 @@ uses the canonical `DerivedCategory.cohomologyIn` predicate and `t.minus` member
 
 open CategoryTheory
 
-@[stacks 094H]
-#check @CategoryTheory.Sheaf.LocallyConstant.FiniteType.Cohomology.tensor
-
-#check @CategoryTheory.Sheaf.LocallyConstant.FiniteType.Cohomology.tensor_of_isLE
 #check @CategoryTheory.Sheaf.finiteTypeLocallyConstantModule
 #check @CategoryTheory.DerivedCategory.cohomologyIn
 

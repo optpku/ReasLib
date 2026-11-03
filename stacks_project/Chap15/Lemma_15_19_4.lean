@@ -18,8 +18,3 @@ finite-stage flat-locus descent theorem.
 @stack 05LT
 -/
 
-@[stacks 05LT "Lemma 15.19.4"]
-#check @Ring.DirectLimit.FlatLocus.exists_stage_add
-
-@[stacks 05LT "finite-presentation companion without the algebra ideal"]
-#check @Ring.DirectLimit.FlatLocus.exists_stage

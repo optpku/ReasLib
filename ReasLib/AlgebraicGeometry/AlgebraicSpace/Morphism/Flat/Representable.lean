@@ -18,9 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A flat morphism of schemes over the base induces a flat morphism of algebraic spaces. -/
-instance instFlat_ofOverMap {S : Scheme.{u}} {U V : Over S} (h : U ⟶ V)
-    [AlgebraicGeometry.Flat h.left] : Flat (ofOverMap h) :=
-  (flat_ofOverMap_iff h).mpr inferInstance
-
 end AlgebraicGeometry.AlgebraicSpace

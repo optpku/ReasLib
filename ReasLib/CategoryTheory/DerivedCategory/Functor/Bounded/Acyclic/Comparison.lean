@@ -33,25 +33,4 @@ variable {A : Type u₁} {B : Type u₂}
   [HasDerivedCategory.{w} A] [HasDerivedCategory.{w} B]
   (F : A ⥤ B) [F.Additive]
 
-/-- On degree-zero objects, unbounded and bounded-below right acyclicity are equivalent. -/
-@[stacks 015C "bounded/unbounded right-acyclicity comparison"]
-theorem RightAcyclic.iff_boundedBelow (X : A) :
-    RightAcyclic F X ↔ RightAcyclic.Bounded F X := sorry
-
-/-- A bounded-below complex is termwise right acyclic in the unbounded sense exactly when it is
-termwise right acyclic for the bounded-below derived functor. -/
-theorem RightAcyclic.Termwise.iff_boundedBelow
-    (K : HomotopyCategory.Plus A) :
-    RightAcyclic.Termwise F K ↔ RightAcyclic.Bounded.Termwise F K := sorry
-
-/-- On degree-zero objects, unbounded and bounded-above left acyclicity are equivalent. -/
-theorem LeftAcyclic.iff_boundedAbove (X : A) :
-    LeftAcyclic F X ↔ LeftAcyclic.Bounded F X := sorry
-
-/-- A bounded-above complex is termwise left acyclic in the unbounded sense exactly when it is
-termwise left acyclic for the bounded-above derived functor. -/
-theorem LeftAcyclic.Termwise.iff_boundedAbove
-    (K : HomotopyCategory.Minus A) :
-    LeftAcyclic.Termwise F K ↔ LeftAcyclic.Bounded.Termwise F K := sorry
-
 end CategoryTheory.Functor

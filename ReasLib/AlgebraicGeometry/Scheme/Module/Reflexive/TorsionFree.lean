@@ -31,22 +31,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
 
-/-- The canonical morphism from a coherent module sheaf to its double dual is a monomorphism
-exactly when the module sheaf is torsion-free. -/
-@[stacks 0AY2]
-theorem mono_toReflexiveHull_iff_isTorsionFree
-    (ℱ : X.Modules) [ℱ.IsCoherent] :
-    Mono (toReflexiveHull ℱ) ↔ IsTorsionFree ℱ := sorry
-
 namespace IsReflexive
-
-/-- A coherent reflexive module sheaf on an integral locally Noetherian scheme is
-torsion-free. -/
-@[stacks 0AY2]
-instance to_isTorsionFree
-    (ℱ : X.Modules) [ℱ.IsCoherent] [IsReflexive ℱ] :
-    IsTorsionFree ℱ :=
-  (mono_toReflexiveHull_iff_isTorsionFree ℱ).mp inferInstance
 
 end IsReflexive
 

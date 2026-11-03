@@ -40,25 +40,8 @@ variable [IsRestrictionAlongInl Λ S M]
 equals the product `Tr_A^{Z_γ}(γ, P) · Tr_Λ(γ, M)` in `Λ♮`, where the
 product is the `A`-module action on `Λ♮` after the identification
 `A♮ ≃+ A`. -/
-@[stacks 03UC] #check (LinearMap.FiniteProjective.traceG_tmulEnd_smulEndZ S :
-    ∀ (γ : Γ),
-    traceG (Diagonal.tmulEnd A Λ (S.centralizer γ) P M
-        (smulEndZ S γ : Module.End (A[S.centralizer γ]) P)
-        (smulEndZ S γ : Module.End (Λ[S.centralizer γ]) M)) =
-      CommutatorQuotient.mkAddEquiv.symm
-          (traceG (smulEndZ S γ : Module.End (A[S.centralizer γ]) P)) •
-        (traceNatural (smulEnd γ : Module.End Λ M) : Λ♮))
 
 /- If `Tr_A^{Z_γ}(γ, P)` is the class of `a` in `A♮`, then the mixed-ring
 identity specializes to `Tr_Λ^{Z_γ}(γ, P ⊗[A] M) = a • Tr_Λ(γ, M)`. -/
-#check (LinearMap.FiniteProjective.traceG_tmulEnd_smulEndZ_mk S :
-    ∀ (γ : Γ)
-    (a : A)
-    (ha : CommutatorQuotient.mk a =
-      traceG (smulEndZ S γ : Module.End (A[S.centralizer γ]) P)),
-    traceG (Diagonal.tmulEnd A Λ (S.centralizer γ) P M
-        (smulEndZ S γ : Module.End (A[S.centralizer γ]) P)
-        (smulEndZ S γ : Module.End (Λ[S.centralizer γ]) M)) =
-      a • traceNatural (smulEnd γ : Module.End Λ M))
 
 end LinearMap.FiniteProjective

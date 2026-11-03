@@ -23,9 +23,6 @@ statement above. -/
 @[stacks 01EB "Mayer--Vietoris five-arrow core"]
 #check @sequence_exact
 
-@[stacks 01EB "functorial Mayer--Vietoris sequence"]
-#check @augmentedFunctor
-
 #check @AlgebraicGeometry.RingedSpace.Module.Cohomology.MayerVietoris.sequence
 #check @sequenceMap
 #check @sequenceMap_id

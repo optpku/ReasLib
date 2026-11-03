@@ -20,12 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.QCoh
 
-/-- The category of quasicoherent modules on a scheme is Grothendieck abelian. -/
-instance instIsGrothendieckAbelian (X : Scheme.{u}) :
-    IsGrothendieckAbelian (QCoh X) := sorry
-
-/-- The inclusion of quasicoherent modules into all module sheaves has a right adjoint. -/
-instance inclusionIsLeftAdjoint (X : Scheme.{u}) :
-    (inclusion X).IsLeftAdjoint := sorry
-
 end AlgebraicGeometry.Scheme.QCoh

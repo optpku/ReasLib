@@ -33,31 +33,9 @@ variable {C : Type u₁} {D : Type u₂}
 
 namespace Minus
 
-/-- The bounded-above cochain functor induced by an additive functor is additive. -/
-instance additive (F : C ⥤ D) [F.Additive] : (map F).Additive := sorry
-
-/-- The bounded-above cochain functor induced by an additive functor carries the canonical
-shift-commuting structure inherited from the ambient termwise functor. -/
-noncomputable instance commShift (F : C ⥤ D) [F.Additive] :
-    (map F).CommShift ℤ :=
-  inferInstanceAs (((CochainComplex.minus D).lift
-    (CochainComplex.Minus.ι C ⋙ F.mapHomologicalComplex (up ℤ))
-    (obj_mem F)).CommShift ℤ)
-
 end Minus
 
 namespace Bounded
-
-/-- The bounded cochain functor induced by an additive functor is additive. -/
-instance additive (F : C ⥤ D) [F.Additive] : (map F).Additive := sorry
-
-/-- The bounded cochain functor induced by an additive functor carries the canonical
-shift-commuting structure inherited from the ambient termwise functor. -/
-noncomputable instance commShift (F : C ⥤ D) [F.Additive] :
-    (map F).CommShift ℤ :=
-  inferInstanceAs (((CochainComplex.bounded D).lift
-    (CochainComplex.Bounded.ι C ⋙ F.mapHomologicalComplex (up ℤ))
-    (obj_mem F)).CommShift ℤ)
 
 end Bounded
 

@@ -90,8 +90,4 @@ public theorem toPicardGroup_surjective (T : NumericalType) :
     Function.Surjective T.toPicardGroup := by
   exact Submodule.Quotient.mk_surjective _
 
-/-- The integral Picard group of every numerical type has finrank one. -/
-public theorem picardGroup_finrank (T : NumericalType) :
-    Module.finrank ℤ T.PicardGroup = 1 := sorry
-
 end NumericalType

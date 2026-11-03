@@ -34,13 +34,6 @@ variable (F : A ⥤ B) [F.Additive] [F.PreservesMonomorphisms]
 
 namespace Realization
 
-/-- [stacks 0BKM] The second page of a truncation-filtration realization vanishes in negative
-right-derived degree. -/
-@[stacks 0BKM "negative-column vanishing on the truncation spectral sequence"]
-theorem pageTwoIsZero
-    {K : DerivedCategory A} (S : Realization F K) (i j : ℤ) (hi : i < 0) :
-    Limits.IsZero ((S.sequence.page 2).X (i, j)) := sorry
-
 end Realization
 
 end CategoryTheory.FilteredComplex.RightDerived.SpectralSequence.Truncation

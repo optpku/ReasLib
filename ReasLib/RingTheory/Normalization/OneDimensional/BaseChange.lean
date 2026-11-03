@@ -37,15 +37,6 @@ variable {A : Type u} {Ah : Type v}
 variable [CommRing A] [IsLocalRing A] [NagataRing A] [IsReduced A]
 variable [CommRing Ah] [Algebra A Ah] [IsHenselizationOf A Ah]
 
-/-- After henselization, the normalization tensor base change is the integral closure in the
-total quotient ring. -/
-@[stacks 0C3V]
-theorem isIntegralClosure (h_dimension : ringKrullDim A = 1) :
-    let _ : Algebra (normalizationRing A ⊗[A] Ah) (Localization.totalQuotientRing Ah) :=
-      Normalization.BaseChange.Henselization.algebra
-    IsIntegralClosure (normalizationRing A ⊗[A] Ah) Ah
-      (Localization.totalQuotientRing Ah) := sorry
-
 end Henselization
 
 namespace StrictHenselization
@@ -54,34 +45,11 @@ variable {A : Type u} {Ash : Type v}
 variable [CommRing A] [IsLocalRing A] [NagataRing A] [IsReduced A]
 variable [CommRing Ash] [Algebra A Ash] [IsStrictHenselizationOf A Ash]
 
-/-- After strict henselization, the normalization tensor base change is the integral closure in
-the total quotient ring. -/
-@[stacks 0C3V]
-theorem isIntegralClosure (h_dimension : ringKrullDim A = 1) :
-    let _ : Algebra (normalizationRing A ⊗[A] Ash) (Localization.totalQuotientRing Ash) :=
-      Normalization.BaseChange.StrictHenselization.algebra
-        (IsStrictHenselizationOf.rawIndEtale (R := A) (S := Ash))
-    IsIntegralClosure (normalizationRing A ⊗[A] Ash) Ash
-      (Localization.totalQuotientRing Ash) := sorry
-
 end StrictHenselization
 
 namespace Completion
 
 variable {A : Type u} [CommRing A] [IsLocalRing A] [NagataRing A] [IsReduced A]
-
-/-- After maximal-ideal completion, the normalization tensor base change is the integral closure
-in the total quotient ring. -/
-@[stacks 0C3V]
-theorem isIntegralClosure (h_dimension : ringKrullDim A = 1) :
-    let _ : Algebra
-        (normalizationRing A ⊗[A] AdicCompletion (maximalIdeal A) A)
-        (Localization.totalQuotientRing (AdicCompletion (maximalIdeal A) A)) :=
-      Normalization.BaseChange.Completion.algebra
-    IsIntegralClosure
-      (normalizationRing A ⊗[A] AdicCompletion (maximalIdeal A) A)
-      (AdicCompletion (maximalIdeal A) A)
-      (Localization.totalQuotientRing (AdicCompletion (maximalIdeal A) A)) := sorry
 
 end Completion
 

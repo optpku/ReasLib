@@ -22,8 +22,4 @@ universe u
 space maps `f : V ⟶ U` over `W` (so `f ≫ a = b`), `f' : V' ⟶ U'` restricting
 to `f` (so `j ≫ f' = f ≫ i`), and 2-cell `γ : toGroupoids.map f' ≫ x' ≅ y'`
 in the right triangle. -/
-@[stacks 0CJR] #check (AlgebraicGeometry.AlgebraicStack.Lift.Hom :
-  ∀ {S : Scheme.{u}} {X' : GroupoidsOver S} [AlgebraicStack X']
-    {W U U' V V' : AlgebraicSpace S},
-    (U ⟶ W) → (U ⟶ U') → (U'.toGroupoids ⟶ X') →
-    (V ⟶ W) → (V ⟶ V') → (V'.toGroupoids ⟶ X') → Type (u + 1))
+

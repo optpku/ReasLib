@@ -30,18 +30,4 @@ namespace AlgebraicGeometry
 
 variable {X Y : Scheme.{u}} {f : X ⟶ Y}
 
-/-- A smooth morphism of schemes is syntomic. -/
-@[stacks 01VD "smooth morphisms are syntomic"]
-theorem Smooth.syntomic (hf : Smooth f) : Syntomic f := by
-  refine ⟨fun x ↦ ?_⟩
-  obtain ⟨U, hU, V, hV, hx, e, hstd⟩ :=
-    @Smooth.exists_isStandardSmooth X Y f hf x
-  refine ⟨⟨V, hV⟩, hx, ⟨⟨U, hU⟩, e, ?_⟩⟩
-  exact hstd.smooth.syntomic
-
-/-- Every smooth morphism carries the canonical syntomic instance. -/
-@[stacks 01VD, instance]
-instance instSyntomicOfSmooth [Smooth f] : Syntomic f :=
-  Smooth.syntomic inferInstance
-
 end AlgebraicGeometry

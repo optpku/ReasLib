@@ -39,14 +39,6 @@ noncomputable abbrev meromorphicFunctionDenominators :
   X.presheaf.submonoidPresheafOfStalk fun x ↦
     nonZeroDivisors (X.presheaf.stalk x)
 
-/-- A section belongs to the meromorphic-function denominator presheaf exactly when all of its
-germs are non-zero-divisors. -/
-theorem mem_meromorphicFunctionDenominators_iff
-    {U : Opens X} (s : X.presheaf.obj (op U)) :
-    s ∈ (meromorphicFunctionDenominators X).obj (op U) ↔
-      ∀ x : U, X.presheaf.germ U x.1 x.2 s ∈
-        nonZeroDivisors (X.presheaf.stalk x.1) := sorry
-
 /-- The sheaf of meromorphic functions on a locally ringed space is the sheaf associated to the
 total-quotient presheaf of its structure sheaf. -/
 @[stacks 01X2 "meromorphic function sheaf"]

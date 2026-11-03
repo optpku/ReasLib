@@ -26,14 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules.Invertible
 
-/-- An invertible module on an open subscheme extends over a locally Noetherian ambient scheme
-when every stalk outside the open is a unique factorization monoid. -/
-@[stacks 0BD9]
-theorem exists_extension_of_stalks_uniqueFactorizationMonoid
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (U : X.Opens)
-    (ℒ : U.toScheme.Modules) [Scheme.Modules.Invertible ℒ]
-    (hUFD : ∀ x : X, x ∉ (U : Set X) → UniqueFactorizationMonoid (X.presheaf.stalk x)) :
-    ∃ (ℒ' : X.Modules) (_ : Scheme.Modules.Invertible ℒ'),
-      Nonempty (ℒ ≅ (Scheme.Modules.pullback U.ι).obj ℒ') := sorry
-
 end AlgebraicGeometry.Scheme.Modules.Invertible

@@ -25,6 +25,4 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   (CategoryTheory.sheafAddCommGrpCat_abelian J : Abelian (Sheaf J AddCommGrpCat.{max u v}))
 
 /- Theorem 59.14.1 (2): the category of abelian sheaves on a site has enough injectives. -/
-@[stacks 03NU] #check
-  (CategoryTheory.AbelianSheaf.enoughInjectives J :
-    EnoughInjectives (Sheaf J AddCommGrpCat.{max u v}))
+

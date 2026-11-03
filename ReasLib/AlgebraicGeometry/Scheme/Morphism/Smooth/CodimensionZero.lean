@@ -32,16 +32,6 @@ def smoothInCodimensionZero {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
 
 namespace smoothInCodimensionZero
 
-/-- Smoothness in codimension zero gives smoothness at a generic point of a chosen fibre. -/
-theorem smoothAt {X S : Scheme.{u}} {f : X ⟶ S}
-    (h : f.smoothInCodimensionZero) (s : S) (x : f.fiber s)
-    (hx : x ∈ genericPoints (f.fiber s)) :
-    f.SmoothAt ((f.fiberι s) x) := sorry
-
-/-- A smooth scheme morphism is smooth in codimension zero. -/
-theorem of_smooth {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f] :
-    f.smoothInCodimensionZero := sorry
-
 end smoothInCodimensionZero
 
 end AlgebraicGeometry.Scheme.Hom

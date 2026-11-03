@@ -113,30 +113,4 @@ def openStage
 
 end CompactOpenAbsoluteNoetherianApproximation
 
-/-- A quasi-compact quasi-separated scheme containing a compact open presented as an inverse
-limit of schemes of finite type over `ℤ` admits a compatible absolute finite-type approximation. -/
-theorem exists_absoluteNoetherianApproximation_of_compactOpen_inverseLimit
-    {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    (S : Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace S]
-    (V : S.Opens) (hV : IsCompact (V : Set S))
-    (D : OrderDual I ⥤ Over (Spec (CommRingCat.of (ULift.{u} ℤ))))
-    (cV : Cone (D ⋙ Over.forget (Spec (CommRingCat.of (ULift.{u} ℤ)))))
-    (hcV : IsLimit cV)
-    (eV : V.toScheme ≅ cV.pt)
-    (hDaffine :
-      ∀ {i i' : I} (hii' : i ≤ i'), IsAffineHom (D.map (homOfLE hii')).left)
-    (hDfinite : ∀ i : I, Scheme.Hom.FiniteType (D.obj i).hom) :
-    Nonempty (CompactOpenAbsoluteNoetherianApproximation S V D cV eV) := sorry
-
-/-- Every quasi-compact quasi-separated scheme is an inverse limit of schemes of finite type
-over `ℤ` with affine transition morphisms. -/
-theorem exists_absoluteNoetherianApproximation
-    (S : Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace S] :
-    ∃ (I : Type u) (_ : Preorder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
-      (D : OrderDual I ⥤ Over (Spec (CommRingCat.of (ULift.{u} ℤ))))
-      (cS : Cone (D ⋙ Over.forget (Spec (CommRingCat.of (ULift.{u} ℤ)))))
-      (hcS : IsLimit cS) (eS : S ≅ cS.pt)
-      (h_affine : ∀ {i i' : I} (hii' : i ≤ i'), IsAffineHom (D.map (homOfLE hii')).left),
-        ∀ i : I, Scheme.Hom.FiniteType (D.obj i).hom := sorry
-
 end AlgebraicGeometry

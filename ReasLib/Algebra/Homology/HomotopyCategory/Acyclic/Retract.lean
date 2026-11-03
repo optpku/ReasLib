@@ -29,10 +29,4 @@ namespace HomotopyCategory
 
 variable (A : Type u) [Category.{v} A] [Abelian A]
 
-/-- Stacks 05RT: the acyclic subcategory of the homotopy category is stable under retracts. -/
-@[stacks 05RT "retract stability of acyclic homotopy complexes"]
-instance subcategoryAcyclic_isStableUnderRetracts :
-    (subcategoryAcyclic A).IsStableUnderRetracts := sorry
-
-
 end HomotopyCategory

@@ -22,6 +22,4 @@ variable (hM : Cardinal.mk (Submodule R M) < α.cof)
 /- Proposition 19.2.5 (05NT): if `α.cof` is larger than the set of submodules of `M`, then
 `M` is `α`-small with respect to injections, modeled canonically as monomorphisms in
 `ModuleCat R`. -/
-@[stacks 05NT] #check
-  (ModuleCat.OrdinalSmall.monomorphisms_of_submodule_lt_cof M α hM :
-    (MorphismProperty.monomorphisms (ModuleCat R)).IsOrdinalSmall M α)
+

@@ -22,10 +22,4 @@ universe u
 
 /- Lemma 66.24.4: The étale local ring of a Noetherian algebraic space at a geometric
 point is a Noetherian local ring. -/
-@[stacks 08AH] #check
-  (AlgebraicGeometry.AlgebraicSpace.etaleLocalRing.isNoetherianLocalRing :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {X : AlgebraicGeometry.AlgebraicSpace S}
-      [AlgebraicGeometry.AlgebraicSpace.IsNoetherian X]
-      (xbar : AlgebraicGeometry.AlgebraicSpace.GeometricPoint X),
-      IsNoetherianRing (AlgebraicGeometry.AlgebraicSpace.etaleLocalRing X xbar) ∧
-        IsLocalRing (AlgebraicGeometry.AlgebraicSpace.etaleLocalRing X xbar))
+

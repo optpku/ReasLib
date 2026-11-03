@@ -48,9 +48,5 @@ variable (M : I ⥤ C) (N : J ⥤ C)
     limit (M.op ⋙ colimit (N ⋙ yoneda)))
 
 /- Remark 4.22.4 (6): essential constancy is equivalent to being a constant ind-object. -/
-@[stacks 05PW "essentially constant diagrams as constant ind-objects"]
-#check (IsFiltered.isEssentiallyConstant.iff_exists_yonedaIsoLim M :
-  IsFiltered.IsEssentiallyConstant M ↔
-    ∃ X : C, Nonempty (Ind.yoneda.obj X ≅ (Ind.lim I).obj M))
 
 end CategoryTheory

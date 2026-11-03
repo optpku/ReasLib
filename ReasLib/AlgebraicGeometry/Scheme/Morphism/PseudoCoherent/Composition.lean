@@ -23,12 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.PseudoCoherent
 
-/-- Pseudo-coherent scheme morphisms are stable under composition. -/
-instance instIsStableUnderComposition :
-    MorphismProperty.IsStableUnderComposition (@PseudoCoherent.{u}) := sorry
-
-/-- The composite of two pseudo-coherent scheme morphisms is pseudo-coherent. -/
-instance comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [PseudoCoherent f] [PseudoCoherent g] : PseudoCoherent (f ≫ g) := sorry
-
 end AlgebraicGeometry.PseudoCoherent

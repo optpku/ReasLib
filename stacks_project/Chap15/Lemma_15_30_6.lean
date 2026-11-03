@@ -19,5 +19,4 @@ public import ReasLib.RingTheory.Sequence.QuasiRegular.Regularity
 
 /- Lemma 15.30.6, tag `062I`: the module-valued `H1`-regular to
 quasi-regular implication is owned by the shared sequence hierarchy. -/
-@[stacks 062I "H1-regular sequences are quasi-regular"]
-#check @RingTheory.Sequence.IsH1RegularOn.isQuasiRegular
+

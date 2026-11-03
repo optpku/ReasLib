@@ -39,38 +39,10 @@ variable {X Y : FiberedCategoryOver.Groupoids.{u, v, w, vS} C}
 
 namespace Implementation
 
-set_option backward.privateInPublic true in
-/-- The neutral relative-inertia based category satisfies the groupoid-fibration owner
-property. -/
-private theorem relative_mem (F : X ⟶ Y) :
-    BasedCategory.isFiberedInGroupoids C
-      (BasedCategory.relativeInertia (toBasedFunctor F)) := sorry
 /- Proof strategy: use `RelativeInertia.Projection.Groupoids.ofCartesian`; every morphism into a
 groupoid-fibred target preserves strongly cartesian arrows. -/
 
 end Implementation
-
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
-/-- Definition 4.34.2 (1) (Stacks 034I): relative inertia of a morphism between categories
-fibred in groupoids. Its underlying based category is the neutral universe-changing
-`BasedCategory.relativeInertia` construction. -/
-@[stacks 034I "relative inertia of a groupoid-fibred morphism"]
-def relativeInertia (F : X ⟶ Y) :
-    FiberedCategoryOver.Groupoids.{u, v, max w vS, vS} C :=
-  ⟨BasedCategory.relativeInertia (toBasedFunctor F),
-    Implementation.relative_mem F⟩
-
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
-/-- Definition 4.34.2 (2) (Stacks 034I): absolute inertia of a category fibred in groupoids.
-Its underlying based category is the neutral universe-changing `BasedCategory.inertia`
-construction. -/
-@[stacks 034I "absolute inertia of a groupoid-fibred category"]
-abbrev inertia
-    (X : FiberedCategoryOver.Groupoids.{u, v, w, vS} C) :
-    FiberedCategoryOver.Groupoids.{u, v, max w vS, vS} C :=
-  (Inertia.strictPseudofunctor C).obj X
 
 /- Axiom audit: `#print axioms` reports `propext`, `Classical.choice`, `Quot.sound`, and
 `sorryAx`. The `sorryAx` dependency is confined to the Prop-valued groupoid-fibration membership

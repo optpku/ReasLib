@@ -23,13 +23,4 @@ universe u
 
 namespace FlatAlgebraCat
 
-/-- Flat deformations of a local complete-intersection residue-field algebra lift
-along every surjection of Artinian local base algebras. -/
-instance instIsUnobstructed_deformationCategory
-    (Λ k : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
-    [Module.Finite Λ k] (P : Type u) [CommRing P] [Algebra k P]
-    [IsLocalCompleteIntersection k P] :
-    CategoryTheory.Functor.IsUnobstructed (FlatAlgebraCat.deformationForget Λ k P) :=
-  sorry
-
 end FlatAlgebraCat

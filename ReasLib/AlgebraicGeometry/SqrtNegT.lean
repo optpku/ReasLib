@@ -38,9 +38,4 @@ abbrev totalSpace : Scheme :=
 def toBase : totalSpace ⟶ base :=
   Spec.map (CommRingCat.ofHom (algebraMap (Polynomial ℂ) coordinateRing))
 
-/-- No nonempty open subscheme of `base` admits a section of `toBase`. -/
-theorem not_exists_rational_section :
-    ¬ ∃ (U : base.Opens), Nonempty U.toScheme ∧
-      ∃ σ : U.toScheme ⟶ totalSpace, σ ≫ toBase = U.ι := sorry
-
 end AlgebraicGeometry.SqrtNegT

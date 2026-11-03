@@ -25,28 +25,3 @@ universe u
 #check (AlgebraicGeometry.GroupoidsOver.HasBoundedFiniteTypeFibers :
   ∀ {S : Scheme.{u}} (X : GroupoidsOver S), Prop)
 
-#check (AlgebraicGeometry.GroupoidsOver.HasBoundedFiniteTypeFibers.slice :
-  ∀ {S : Scheme.{u}} (U : Over S),
-    HasBoundedFiniteTypeFibers (GroupoidsOver.slice U))
-
-#check (AlgebraicGeometry.GroupoidsOver.HasBoundedFiniteTypeFibers.spec :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S)
-    [HasBoundedFiniteTypeFibers X],
-    ∃ T : Over S,
-      ∀ {k : Type u} [Field k] (kToS : Spec (CommRingCat.of k) ⟶ S)
-        [LocallyOfFiniteType kToS],
-        #(Quotient (isIsomorphicSetoid (X.p.Fiber (Over.mk kToS)))) ≤
-            Cardinal.lift.{u + 1} T.left.size ∧
-          #(Arrow (X.p.Fiber (Over.mk kToS))) ≤
-            Cardinal.lift.{u + 1} T.left.size)
-
-#check (AlgebraicGeometry.GroupoidsOver.HasBoundedFiniteTypeFibers.iff :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S),
-    HasBoundedFiniteTypeFibers X ↔
-      ∃ T : Over S,
-        ∀ {k : Type u} [Field k] (kToS : Spec (CommRingCat.of k) ⟶ S)
-          [LocallyOfFiniteType kToS],
-          #(Quotient (isIsomorphicSetoid (X.p.Fiber (Over.mk kToS)))) ≤
-              Cardinal.lift.{u + 1} T.left.size ∧
-            #(Arrow (X.p.Fiber (Over.mk kToS))) ≤
-              Cardinal.lift.{u + 1} T.left.size)

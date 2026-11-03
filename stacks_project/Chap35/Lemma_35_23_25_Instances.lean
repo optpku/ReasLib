@@ -14,8 +14,3 @@ universe u
 
 open CategoryTheory
 
-#check
-  (AlgebraicGeometry.IsFinite.isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage)

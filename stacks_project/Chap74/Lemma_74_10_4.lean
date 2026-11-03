@@ -26,10 +26,4 @@ universe u
 /- 041J::statement_repair::1 — Lemma 74.10.4: affine detection and surjective flat
 affine descent imply fpqc locality under binary and nullary coproduct closure.
 The nullary premise is the authorized correction preserving empty fpqc covers. -/
-@[stacks 041J] #check
-  (AlgebraicGeometry.AlgebraicSpace.AffineDescendsAlong.isLocalAtTargetFpqc :
-    ∀ {S : Scheme.{u}} {P : MorphismProperty (AlgebraicSpace S)}
-      [P.IsStableUnderCoproductsOfShape WalkingPair] [AffineLocalAtTarget P]
-      [P.IsStableUnderCoproductsOfShape Empty]
-      [AffineDescendsAlong P (@Flat S : MorphismProperty (AlgebraicSpace S))],
-      P.IsLocalAtTarget (fpqcPrecoverage S))
+

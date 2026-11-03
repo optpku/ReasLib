@@ -20,8 +20,3 @@ the shared successive-quotient inverse-system interface.
 @stack 09B8
 -/
 
-@[stacks 09B8 "stagewise annihilation from successive kernels"]
-#check @CategoryTheory.PNatInverseSystem.stagewise_annihilated_of_stepKernel
-
-@[stacks 09B8 "bijectivity for successive ideal-power quotients"]
-#check @CategoryTheory.PNatInverseSystem.limitProjectionQuotient_bijective_of_successiveIdealPowerQuotients

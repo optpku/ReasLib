@@ -33,34 +33,3 @@ open AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.modulePullbackDerived_cochainCounit :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (K : CochainComplex (Modules Y) ℤ),
-    (modulePullbackDerived f).obj (DerivedCategory.Q.obj K) ⟶
-      DerivedCategory.Q.obj
-        (((Modules.pullback f).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))
-
-#check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.moduleDerivedPullbackTensorComparison :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (A B : ModuleDerived Y),
-    (modulePullbackDerived f).obj
-        ((DerivedTensor.Bifunctor.functor (C := Modules Y)).obj (A, B)) ⟶
-      (DerivedTensor.Bifunctor.functor (C := Modules X)).obj
-        ((modulePullbackDerived f).obj A, (modulePullbackDerived f).obj B))
-
-#check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.rightTensorComparison :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (A B : ModuleDerived Y),
-    (modulePullbackDerived f).obj ((DerivedTensor.Right.functor B).obj A) ⟶
-      (DerivedTensor.Right.functor ((modulePullbackDerived f).obj B)).obj
-        ((modulePullbackDerived f).obj A))
-
-#check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.leftMate :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (E : ModuleDerived X) (K : ModuleDerived Y),
-    (DerivedTensor.Right.functor K).obj ((Modules.pushforwardDerived f).obj E) ⟶
-      (Modules.pushforwardDerived f).obj
-        ((DerivedTensor.Right.functor ((modulePullbackDerived f).obj K)).obj E))
-
-#check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.isIso_projectionFormula :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f] (E : DerivedQCoh X) (K : DerivedQCoh Y),
-    IsIso (leftMate f E.obj K.obj))

@@ -31,18 +31,7 @@ quasi-coherent `𝒪_X`-module `F`, if `f : U ⟶ X` is étale and
 `F.weakAss ⊆ Set.range (Points.map f)`, then the restriction map
 `sectionsPullback f F : F.sections → ((pullback f).obj F).sections`
 is injective. -/
-@[stacks 0CUP] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.injective_sectionsPullback_of_weakAss_subset :
-    ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} (f : U ⟶ X) [Etale f]
-    (F : X.Modules) [F.IsQuasicoherent]
-    (h : F.weakAss ⊆ Set.range (Points.map f)),
-    Function.Injective (sectionsPullback f F))
 
 /- A global section of a quasi-coherent module is zero if it pulls back to zero
 along an étale morphism whose image contains the weakly associated locus. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.sectionsPullback_eq_zero_of_weakAss_subset :
-    ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} (f : U ⟶ X) [Etale f]
-    (F : X.Modules) [F.IsQuasicoherent]
-    (h : F.weakAss ⊆ Set.range (Points.map f)) (s : F.sections)
-    (hs : sectionsPullback f F s = 0), s = 0)
+

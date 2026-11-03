@@ -40,15 +40,6 @@ abbrev VanishesCofinally
 
 namespace VanishesCofinally
 
-/-- Lemma 20.11.7 (01EU): cofinal vanishing of first Cech cohomology of the left term makes the
-right map of a short exact sequence surjective on sections over the chosen open. -/
-@[stacks 01EU "surjectivity of module sections from cofinal Cech vanishing"]
-theorem surjective_right
-    {S : ShortComplex X.Modules} (hS : S.ShortExact)
-    {U : Opens X.carrier} (hF : VanishesCofinally S.X₁ U 1) :
-    Function.Surjective
-      ((SheafOfModules.evaluation X.ringCatSheaf (op U)).map S.g) := sorry
-
 end VanishesCofinally
 
 end AlgebraicGeometry.RingedSpace.ModuleCech

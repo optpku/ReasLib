@@ -23,5 +23,4 @@ residue-field fiber is definitionally the canonical statement
 
 /- Lemma 10.125.2, tag 00QE: at a relative-dimension-`n` point of a finite-type algebra, some
 principal localization is quasi-finite over an `n`-variable polynomial algebra over the base. -/
-@[stacks 00QE "quasi-finite polynomial localization from relative dimension"]
-#check @RelativeDimensionAt.exists_quasiFinite_polynomial_localizationAway
+

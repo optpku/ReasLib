@@ -30,28 +30,4 @@ namespace CochainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
-/-- The cokernel complex of a termwise monomorphic quasi-isomorphism is acyclic. -/
-@[stacks 013Q]
-theorem acyclic_cokernel_of_quasiIso_of_termwiseMono
-    {K L : CochainComplex A ℤ} (f : K ⟶ L) [QuasiIso f]
-    (hmono : ∀ n : ℤ, Mono (f.f n)) :
-    (cokernel f).Acyclic := sorry
-
-/-- The kernel complex of a termwise epimorphic quasi-isomorphism is acyclic. -/
-@[stacks 0649]
-theorem acyclic_kernel_of_quasiIso_of_termwiseEpi
-    {K L : CochainComplex A ℤ} (f : K ⟶ L) [QuasiIso f]
-    (hepi : ∀ n : ℤ, Epi (f.f n)) :
-    (kernel f).Acyclic := sorry
-
-/-- For a termwise monomorphic quasi-isomorphism, the image of the incoming differential in
-the source, mapped to the target, is the intersection of the comparison image with the target
-boundary subobject. -/
-@[stacks 013Q]
-theorem image_dTo_comp_eq_inf_of_quasiIso_of_termwiseMono
-    {K L : CochainComplex A ℤ} (f : K ⟶ L) [QuasiIso f]
-    (hmono : ∀ n : ℤ, Mono (f.f n)) (n : ℤ) :
-    imageSubobject (K.dTo n ≫ f.f n) =
-      imageSubobject (f.f n) ⊓ imageSubobject (L.dTo n) := sorry
-
 end CochainComplex

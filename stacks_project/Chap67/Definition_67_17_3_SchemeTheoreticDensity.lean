@@ -28,34 +28,4 @@ namespace AlgebraicGeometry.AlgebraicSpace
 #check (AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticallyDense :
   ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} (ι : U ⟶ X) [IsOpenImmersion ι], Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.isSchemeTheoreticallyDense_iff :
-  ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} (ι : U ⟶ X) [IsOpenImmersion ι],
-    IsSchemeTheoreticallyDense ι ↔ SchemeTheoreticDensity.forallEtale ι)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticallyDense.id :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}, IsSchemeTheoreticallyDense (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticallyDense.of_isIso :
-  ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} (ι : U ⟶ X)
-    [IsOpenImmersion ι] [IsIso ι], IsSchemeTheoreticallyDense ι)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticallyDense.of :
-  ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} {ι : U ⟶ X}
-    [IsOpenImmersion ι], SchemeTheoreticDensity.forallEtale ι →
-      IsSchemeTheoreticallyDense ι)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticallyDense.spec :
-  ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} (ι : U ⟶ X)
-    [IsOpenImmersion ι] [IsSchemeTheoreticallyDense ι],
-    SchemeTheoreticDensity.forallEtale ι)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticallyDense.forallEtale :
-  ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} {ι : U ⟶ X}
-    [IsOpenImmersion ι] [IsSchemeTheoreticallyDense ι],
-    SchemeTheoreticDensity.forallEtale ι)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticallyDense.iff_existsSurjectiveEtale :
-  ∀ {S : Scheme.{u}} {X U : AlgebraicSpace S} (ι : U ⟶ X) [IsOpenImmersion ι],
-    IsSchemeTheoreticallyDense ι ↔ SchemeTheoreticDensity.existsSurjectiveEtale ι)
-
 end AlgebraicGeometry.AlgebraicSpace

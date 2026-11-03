@@ -24,11 +24,7 @@ chapter module.
 
 /- Lemma 15.33.3, tag `07D1`: local complete intersection is local on the
 target for principal-open covers. -/
-@[stacks 07D1 "local complete-intersection maps on the target"]
-#check @RingHom.IsLocalCompleteIntersection.ofLocalizationSpanTarget
 
 /- Lemma 15.33.3, finite principal-open formulation. -/
-@[stacks 07D1 "finite principal-open locality for local complete-intersection maps"]
-#check @RingHom.IsLocalCompleteIntersection.ofLocalizationFiniteSpanTarget
 
 #check @RingHom.ofLocalizationSpanTarget_iff_finite

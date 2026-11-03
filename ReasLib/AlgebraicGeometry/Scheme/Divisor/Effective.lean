@@ -43,12 +43,4 @@ theorem isEffective_add {X : Scheme.{u}} {D E : Div(X)}
   intro Z
   simpa using add_nonneg (hD Z) (hE Z)
 
-/-- A prime Weil divisor is effective. -/
-theorem isEffective_single {X : Scheme.{u}} (Z : PrimeDivisor X) :
-    IsEffective (WeilDivisor.single Z) := by
-  intro W
-  classical
-  simp only [WeilDivisor.coeff_single]
-  split_ifs <;> norm_num
-
 end AlgebraicGeometry.WeilDivisor

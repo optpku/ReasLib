@@ -26,11 +26,6 @@ noncomputable instance oneFormsOppositeModule : Module Bᵐᵒᵖ (ambientDivide
 instance oneFormsCentralScalar : IsCentralScalar B (ambientDividedPowerDifferential (A := A) δ) where
   op_smul_eq_smul _ _ := rfl
 
-/-- The quotient enforces precisely the divided-power differential formula. -/
-theorem derivation_dpow (n : ℕ) (x : B) (hx : x ∈ J) (hn : 1 ≤ n) :
-    (ambientDividedPowerDifferentialDerivation (A := A) δ)
-      (δ.dpow n x) = δ.dpow (n - 1) x • (ambientDividedPowerDifferentialDerivation (A := A) δ) x := sorry
-
 section SquareZero
 variable [Module Bᵐᵒᵖ (ambientDividedPowerDifferential (A := A) δ)]
 variable [IsCentralScalar B (ambientDividedPowerDifferential (A := A) δ)]
@@ -61,25 +56,6 @@ noncomputable def closedFibreEquiv :
   (Ideal.quotEquivOfEq (closedFibreMap_kernel A B δ).symm).trans
     (RingHom.quotientKerEquivOfSurjective (f := closedFibreMap A B δ)
       (closedFibreMap_surjective A B δ))
-
-/-- The second PD infinitesimal lift, built with PD rather than ordinary
-Kähler differentials. Its two coordinates are exactly b and db. -/
-noncomputable def differentialLift : B →+* TrivSqZeroExt B (ambientDividedPowerDifferential (A := A) δ) where
-  toFun b := TrivSqZeroExt.inl b + TrivSqZeroExt.inr ((ambientDividedPowerDifferentialDerivation (A := A) δ) b)
-  map_zero' := sorry
-  map_one' := sorry
-  map_add' := sorry
-  map_mul' := sorry
-
-/-- The PD derivation law makes the infinitesimal lift a PD morphism. -/
-theorem differentialLift_preservesDP :
-    DividedPowers.IsDPMorphism δ (DividedPowers.TrivSqZeroExt.dividedPowers (ambientDividedPowerDifferential (A := A) δ) δ)
-      (differentialLift A B δ) := sorry
-
-/-- The actual bundled PD lift used to construct finite-stage stratification. -/
-noncomputable def differentialDPLift :
-    DividedPowers.DPMorphism δ (DividedPowers.TrivSqZeroExt.dividedPowers (ambientDividedPowerDifferential (A := A) δ) δ) :=
-  DividedPowers.DPMorphism.mk' (differentialLift_preservesDP A B δ)
 
 end SquareZero
 

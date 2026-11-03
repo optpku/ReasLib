@@ -20,17 +20,8 @@ open AlgebraicGeometry.AlgebraicSpace
 universe u w
 
 variable {S : Scheme.{u}} (X : AlgebraicSpace S) [IsLocallyNoetherian X]
-variable [ObjectProperty.IsWeakSerreClass
-  (SheafOfModules.isCoherent (structureSheaf X))]
-variable [HasDerivedCategory.{w} (SheafOfModules (structureSheaf X))]
-variable [HasDerivedCategory.{w}
-  (SheafOfModules.isCoherent (structureSheaf X)).FullSubcategory]
 
 /- 75.8.0.1: the canonical functor `D(Coh(𝒪_X)) ⥤ D_Coh(𝒪_X)` from the derived
 category of coherent modules on a locally Noetherian algebraic space `X` over `S`
 to the full subcategory of complexes with coherent cohomology. -/
-@[stacks 08GJ] #check
-  (CategoryTheory.DerivedCategory.CohomologyIn.Comparison.functor
-      (SheafOfModules.isCoherent (structureSheaf X)) :
-    DerivedCategory (SheafOfModules.isCoherent (structureSheaf X)).FullSubcategory ⥤
-      DerivedCategory.CohomologyIn (SheafOfModules.isCoherent (structureSheaf X)))
+

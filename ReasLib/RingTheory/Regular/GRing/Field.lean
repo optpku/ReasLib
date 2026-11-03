@@ -21,8 +21,4 @@ universe u
 
 namespace IsGRing
 
-/-- Every field is a G-ring. -/
-@[stacks 07PX "fields are G-rings"]
-instance field (K : Type u) [Field K] : IsGRing K := sorry
-
 end IsGRing

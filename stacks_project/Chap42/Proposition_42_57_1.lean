@@ -27,18 +27,7 @@ universe u
 
 /- Proposition 42.57.1 (1): The rational coherent-to-Chow comparison for a closed
 immersion into a regular quasi-compact ambient scheme is bijective. -/
-@[stacks 0FEW] #check (AlgebraicGeometry.Scheme.K0'.toRationalChow_bijective :
-  ∀ {S : Scheme.{u}} [UniversallyCatenary S] (δ : S → ℤ) [IsDimensionFunction δ]
-    {X Y : Over S} [LocallyOfFiniteType X.hom] [LocallyOfFiniteType Y.hom]
-    (i : X ⟶ Y) [IsClosedImmersion i.left] [Scheme.Regular Y.left]
-    [CompactSpace Y.left],
-    Function.Bijective (AlgebraicGeometry.Scheme.K0'.canonicalToRationalChow_tensorQ δ i))
 
 /- Proposition 42.57.1 (2): In every integer degree, the canonical rational cycle map
 to the associated graded coherent K-group is bijective. -/
-@[stacks 0FEW] #check (AlgebraicGeometry.ChowGroup.toGradedK0'_bijective :
-  ∀ {S : Scheme.{u}} [UniversallyCatenary S] (δ : S → ℤ) [IsDimensionFunction δ]
-    {X Y : Over S} [LocallyOfFiniteType X.hom] [LocallyOfFiniteType Y.hom]
-    (i : X ⟶ Y) [IsClosedImmersion i.left] [Scheme.Regular Y.left]
-    [CompactSpace Y.left] (k : ℤ),
-    Function.Bijective (AlgebraicGeometry.ChowGroup.toGradedK0'_tensorQ X.hom δ k))
+

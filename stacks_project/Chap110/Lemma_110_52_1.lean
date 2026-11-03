@@ -19,8 +19,4 @@ universe u
 
 /- Lemma 110.52.1: the canonical comparison from fppf torsors to principal
 homogeneous spaces is not an equivalence in general. -/
-@[stacks 077B] #check
-  (AlgebraicGeometry.GroupScheme.exists_principal_notEquivalent_fppfTorsors :
-    ∃ (S : Scheme.{u}) (G : GroupScheme S),
-      ¬ BasedFunctor.IsEquivalence
-        (StackOver.Groupoids.Hom.toBasedFunctor (AlgebraicGeometry.GroupScheme.toPrincipal G)))
+

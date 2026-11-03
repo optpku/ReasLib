@@ -26,11 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.Thickening.Hom
 
-/-- An invertible module on the ambient source of a morphism of thickenings is relatively
-ample exactly when its restriction to the closed source is relatively ample. -/
-theorem relativelyAmple_iff {T U : Thickening.{u}} (g : T ⟶ U) (L' : T.right.Modules)
-    [Scheme.Modules.Invertible L'] :
-    RelativelyAmple g.right L' ↔
-      RelativelyAmple g.left ((Scheme.Modules.pullback T.hom).obj L') := sorry
-
 end AlgebraicGeometry.Thickening.Hom

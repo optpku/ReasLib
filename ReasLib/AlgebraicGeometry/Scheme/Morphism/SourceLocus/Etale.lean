@@ -19,13 +19,4 @@ universe u
 
 namespace CategoryTheory.MorphismProperty
 
-/-- In a commutative square of schemes, source-locus membership is preserved and
-reflected when both vertical morphisms are étale at the corresponding points. -/
-theorem mem_sourceLocus_iff_of_etaleAt_commSq
-    (P : MorphismProperty Scheme.{u}) [IsEtaleLocalAtSourceAndTarget P]
-    {X' X Y' Y : Scheme.{u}} (f' : X' ⟶ Y') (g' : X' ⟶ X)
-    (g : Y' ⟶ Y) (f : X ⟶ Y) (sq : CommSq f' g' g f) (x' : X')
-    (hg' : g'.EtaleAt x') (hg : g.EtaleAt (f' x')) :
-    g' x' ∈ P.sourceLocus f ↔ x' ∈ P.sourceLocus f' := sorry
-
 end CategoryTheory.MorphismProperty

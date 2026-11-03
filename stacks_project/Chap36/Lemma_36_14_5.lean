@@ -18,10 +18,4 @@ universe u
 /- Lemma 36.14.5: if a scheme `X` is covered by a quasi-compact open `U` and an affine
 open `V`, with `U ⊓ V` quasi-compact, then approximation by perfect complexes on
 `U.toScheme` implies approximation by perfect complexes on `X`. -/
-@[stacks 08ER] #check
-  (AlgebraicGeometry.Scheme.HasApproximationByPerfectComplexes.of_union :
-    ∀ {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (V : X.affineOpens),
-      U ⊔ V = ⊤ → IsCompact (U : Set X) →
-      IsCompact ((U ⊓ V : X.Opens) : Set X) →
-      AlgebraicGeometry.Scheme.HasApproximationByPerfectComplexes U.toScheme →
-      AlgebraicGeometry.Scheme.HasApproximationByPerfectComplexes X)
+

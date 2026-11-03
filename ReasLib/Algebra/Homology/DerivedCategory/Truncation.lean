@@ -32,28 +32,6 @@ namespace CategoryTheory.DerivedCategory.Q
 variable {C : Type u} [Category.{v} C] [Abelian C]
 variable [HasDerivedCategory.{w} C]
 
-/-- Stacks `0E1U`: the derived image of a good-lower-truncation projection is an isomorphism above
-the cutoff. -/
-@[stacks 0E1U "derived good-lower-truncation comparison"]
-theorem isIso_map_πTruncGE
-    (K : CochainComplex C ℤ) (a : ℤ) (hK : K.IsGE a) :
-    IsIso (DerivedCategory.Q.map (K.πTruncGE a)) := sorry
-
-/-- Stacks `0E1U`: the canonical derived isomorphism from a complex to its good lower truncation. -/
-@[stacks 0E1U "derived good-lower-truncation isomorphism"]
-noncomputable def truncGEIso
-    (K : CochainComplex C ℤ) (a : ℤ) (hK : K.IsGE a) :
-    DerivedCategory.Q.obj K ≅ DerivedCategory.Q.obj (K.truncGE a) :=
-  @asIso _ _ _ _ (DerivedCategory.Q.map (K.πTruncGE a))
-    (isIso_map_πTruncGE K a hK)
-
-/-- Stacks `0E1U`: the forward map of `truncGEIso` is the derived image of the canonical
-truncation projection. -/
-@[simp, stacks 0E1U "forward map of the derived good-lower-truncation isomorphism"]
-theorem truncGEIso_hom
-    (K : CochainComplex C ℤ) (a : ℤ) (hK : K.IsGE a) :
-    (truncGEIso K a hK).hom = DerivedCategory.Q.map (K.πTruncGE a) := sorry
-
 end CategoryTheory.DerivedCategory.Q
 
 end

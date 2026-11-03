@@ -21,9 +21,4 @@ Pointwise flatness along a relative effective Cartier divisor.
 
 /- Lemma 31.18.5: a morphism is flat at a point of a relative effective Cartier divisor when
 the source local ring is Noetherian. -/
-@[stacks 062U] #check
-  (AlgebraicGeometry.IsRelativeEffectiveCartierDivisor.flatAt_of_mem_support :
-    ∀ {X S : AlgebraicGeometry.Scheme} (f : X ⟶ S) (D : X.IdealSheafData) (x : X)
-      [AlgebraicGeometry.IsRelativeEffectiveCartierDivisor f D]
-      [IsNoetherianRing (X.presheaf.stalk x)],
-      x ∈ D.support → AlgebraicGeometry.Scheme.Hom.flatAt f x)
+

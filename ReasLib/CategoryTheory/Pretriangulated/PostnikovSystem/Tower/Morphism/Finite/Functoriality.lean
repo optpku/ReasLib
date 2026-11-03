@@ -28,16 +28,4 @@ variable {D : Type u} [Category.{v} D] [Limits.HasZeroObject D] [HasShift D ℤ]
   [∀ n : ℤ, Functor.Additive (shiftFunctor D n)] [Pretriangulated D]
 variable {T T' T'' : Tower D}
 
-/-- Finite-system restriction preserves identities after transport of the underlying row map. -/
-@[simp, stacks 0D8Z]
-theorem id_finite (T : Tower D) (n : ℕ) :
-    PostnikovSystem.Morphism.changeBase (id_row T n) (finite (id T) n) =
-      PostnikovSystem.Morphism.id (T.finite n) := sorry
-
-/-- Finite-system restriction preserves composition after transport of the underlying row map. -/
-@[simp, stacks 0D8Z]
-theorem comp_finite (f : Hom T T') (g : Hom T' T'') (n : ℕ) :
-    PostnikovSystem.Morphism.changeBase (comp_row f g n) (finite (comp f g) n) =
-      PostnikovSystem.Morphism.comp (finite f n) (finite g n) := sorry
-
 end CategoryTheory.PostnikovSystem.Tower.Hom

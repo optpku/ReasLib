@@ -51,35 +51,4 @@ def toAddCommGrpCatMap (hF : CompatibleAddCommGroupStructure F) {c d : C} (f : c
     @AddMonoidHom.mk' (F.obj c) (F.obj d) (hF.addCommGroup d).toAddGroup
       (hF.addCommGroup c).toAddZeroClass (F.map f) (hF.map_add f)
 
-/-- Lift a compatible family of additive commutative group structures to an
-`AddCommGrpCat`-valued functor. -/
-noncomputable def toAddCommGrpCat (hF : CompatibleAddCommGroupStructure F) :
-    C ⥤ AddCommGrpCat.{v} where
-  obj := hF.toAddCommGrpCatObj
-  map := hF.toAddCommGrpCatMap
-  map_id := sorry
-  map_comp := sorry
-
-/-- Forgetting the canonical `AddCommGrpCat`-valued lift recovers the original functor. -/
-theorem toAddCommGrpCat_forget (hF : CompatibleAddCommGroupStructure F) :
-    hF.toAddCommGrpCat ⋙ forget AddCommGrpCat = F := sorry
-
-/-- The compatible pointwise group structures underlying an `AddCommGrpCat`-valued functor. -/
-def ofAddCommGrpCat (G : C ⥤ AddCommGrpCat.{v}) :
-    CompatibleAddCommGroupStructure (G ⋙ forget AddCommGrpCat) where
-  addCommGroup c := (G.obj c).str
-  map_add := sorry
-
-/-- Compatible pointwise additive commutative group structures on `F` are equivalent to
-`AddCommGrpCat`-valued lifts with underlying functor exactly `F`. -/
-@[stacks 006J "compatible pointwise groups and additive-group-valued lifts"]
-noncomputable def equivAddCommGrpCatLift
-    {C : Type u} [Category.{w} C] (F : C ⥤ Type v) :
-    CompatibleAddCommGroupStructure F ≃
-      { G : C ⥤ AddCommGrpCat.{v} // G ⋙ forget AddCommGrpCat = F } where
-  toFun hF := ⟨hF.toAddCommGrpCat, hF.toAddCommGrpCat_forget⟩
-  invFun hG := hG.2 ▸ CompatibleAddCommGroupStructure.ofAddCommGrpCat hG.1
-  left_inv := sorry
-  right_inv := sorry
-
 end CompatibleAddCommGroupStructure

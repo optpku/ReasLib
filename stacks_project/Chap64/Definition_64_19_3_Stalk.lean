@@ -46,16 +46,6 @@ variable [HasSheafify X.smallEtaleTopology AddCommGrpCat.{u}]
 variable [∀ (Y : Scheme.{u}) (V : Y.Etale),
     HasWeakSheafify (Y.smallEtaleTopology.over V) AddCommGrpCat.{u}]
 
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.qellStalk_eq :
-  ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X),
-    F.qellStalk x =
-      (ModuleCat.extendScalars (algebraMap ℤ_[ℓ] ℚ_[ℓ])).obj
-        (ModuleCat.of ℤ_[ℓ] (F.stalk x)))
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.finiteDimensional_qellStalk :
-  ∀ (F : ZEllSheaf X ℓ) (hF : F.IsConstructible) (x : GeometricPoint X),
-    FiniteDimensional ℚ_[ℓ] (F.qellStalk x))
-
 end AlgebraicGeometry.Scheme.Etale.ZEllSheaf
 
 namespace AlgebraicGeometry.Scheme.Etale.ZEllSheaf
@@ -84,46 +74,5 @@ variable [∀ (Y : Scheme.{u}) (V : Y.Etale),
           ⟨geometricPointFiberMap (Ω := AlgebraicClosure (X.left.residueField x.1))
             (geometricPointOverClosedPoint X x).hom
             (geometricPointGaloisIsoClosed X x σ)⟩).app (F.stage n))
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.geometricFrobeniusStalkCone :
-  ∀ (F : ZEllSheaf X.left ℓ)
-    (x : closedPoints X.left),
-    Cone (F.componentStalkSystem (geometricPointOverClosedPoint X x)))
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.geometricFrobeniusStalkZEllHom :
-  ∀ (F : ZEllSheaf X.left ℓ)
-    (x : closedPoints X.left),
-    F.stalk (geometricPointOverClosedPoint X x) ⟶
-      F.stalk (geometricPointOverClosedPoint X x))
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.geometricFrobeniusStalkZEllHom_spec :
-  ∀ (F : ZEllSheaf X.left ℓ)
-    (x : closedPoints X.left),
-    F.geometricFrobeniusStalkZEllHom x =
-      limit.lift (F.componentStalkSystem (geometricPointOverClosedPoint X x))
-        (F.geometricFrobeniusStalkCone x))
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.geometricFrobeniusStalkZEll :
-  ∀ (F : ZEllSheaf X.left ℓ)
-    (x : closedPoints X.left),
-    Module.End ℤ_[ℓ] (F.stalk (geometricPointOverClosedPoint X x)))
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.geometricFrobeniusStalkZEll_apply :
-  ∀ (F : ZEllSheaf X.left ℓ)
-    (x : closedPoints X.left) (m : F.stalk (geometricPointOverClosedPoint X x)),
-    F.geometricFrobeniusStalkZEll x m = F.geometricFrobeniusStalkZEllHom x m)
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.geometricFrobeniusStalk :
-  ∀ (F : ZEllSheaf X.left ℓ)
-    (x : closedPoints X.left),
-    Module.End ℚ_[ℓ] (F.qellStalk (geometricPointOverClosedPoint X x)))
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.geometricFrobeniusStalk_apply :
-  ∀ (F : ZEllSheaf X.left ℓ)
-    (x : closedPoints X.left),
-    F.geometricFrobeniusStalk x =
-      ModuleCat.Hom.hom
-        ((ModuleCat.extendScalars (algebraMap ℤ_[ℓ] ℚ_[ℓ])).map
-          (ModuleCat.ofHom (F.geometricFrobeniusStalkZEll x))))
 
 end AlgebraicGeometry.Scheme.Etale.ZEllSheaf

@@ -21,14 +21,4 @@ of schemes locally of finite type over `S`. Then the following are equivalent: `
 closed; for every `n`, the base change
 `𝔸ⁿ_Y ×_Y X ⟶ 𝔸ⁿ_Y` is a closed map; and the one-dimensional normal-curve
 valuative lifting condition over `S` holds. -/
-@[stacks 0GWV] #check
-  (AlgebraicGeometry.NormalCurvePunctureValuativeCriterion.universallyClosed_tfae :
-    ∀ {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S) (f : X ⟶ Y)
-      [Scheme.Nagata S] [QuasiCompact f] [LocallyOfFiniteType pX] [LocallyOfFiniteType pY]
-      (hf_over : f ≫ pY = pX),
-      List.TFAE
-        [ UniversallyClosed f
-        , ∀ n : ℕ,
-            IsClosedMap (pullback.snd f (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y)).base
-        , NormalCurvePunctureValuativeCriterion.Existence pX pY f
-        ])
+

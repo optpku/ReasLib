@@ -36,26 +36,5 @@ variable {U V : SimplicialObject A}
 
 namespace lowerFace.app
 
-/-- If every degree component of the lower-face normalized map is monomorphic, then every
-component of the simplicial map is monomorphic. -/
-@[stacks 017W "degreewise monomorphisms from lower-face normalization"]
-theorem mono_of_normalized {f : U ⟶ V}
-    (h : ∀ i : ℕ, Mono (((N.lowerFace (A := A)).map f).f i)) :
-    ∀ i : ℕ, Mono (f.app (op ⦋i⦌)) := sorry
-
-/-- If every degree component of the lower-face normalized map is epimorphic, then every component
-of the simplicial map is epimorphic. -/
-@[stacks 017W "degreewise epimorphisms from lower-face normalization"]
-theorem epi_of_normalized {f : U ⟶ V}
-    (h : ∀ i : ℕ, Epi (((N.lowerFace (A := A)).map f).f i)) :
-    ∀ i : ℕ, Epi (f.app (op ⦋i⦌)) := sorry
-
-/-- If every degree component of the lower-face normalized map is an isomorphism, then every
-component of the simplicial map is an isomorphism. -/
-@[stacks 017W "degreewise isomorphisms from lower-face normalization"]
-theorem isIso_of_normalized {f : U ⟶ V}
-    (h : ∀ i : ℕ, IsIso (((N.lowerFace (A := A)).map f).f i)) :
-    ∀ i : ℕ, IsIso (f.app (op ⦋i⦌)) := sorry
-
 end lowerFace.app
 end CategoryTheory.Abelian.DoldKan.N

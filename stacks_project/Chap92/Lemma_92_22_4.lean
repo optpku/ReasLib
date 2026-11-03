@@ -47,31 +47,7 @@ variable [JC.WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable [HasColimitsOfShape (Discrete WalkingPair) CommRingCat.{u}]
 variable {OC : Sheaf JC CommRingCat.{u}} {OD : Sheaf JD CommRingCat.{u}}
 
-variable (f : ToposHom (RingedSite.ofCommRingSheaf JC OC)
-  (RingedSite.ofCommRingSheaf JD OD))
-
 /- Lemma 92.22.4. The canonical comparison identifies the naive cotangent complex
 with the good truncation of the cotangent complex in degrees at least `-1`. -/
-@[stacks 08V2] #check (SheafOfModules.RingedSite.CotangentComplex.toNaive_truncGE_quasiIso
-    (f.toTopos.commRingInverseImage.obj OD) (Under.mk (commRingStructureMap f)) :
-  QuasiIso (CochainComplex.truncGEMap (RingedSite.ToposHom.toNaive f) (-1)))
-
-#check (RingedSite.ToposHom.toNaive f : commRingCotangentComplex f ⟶ NL[f])
-
-#check (SheafOfModules.RingedSite.CotangentComplex.toNaive_zero
-    (f.toTopos.commRingInverseImage.obj OD) (Under.mk (commRingStructureMap f)) :
-  (RingedSite.ToposHom.toNaive f).f 0 =
-    (CotangentComplex.objXIso (f.toTopos.commRingInverseImage.obj OD)
-        (Under.mk (commRingStructureMap f)) 0).hom ≫
-      CotangentComplex.selfDifferentials (f.toTopos.commRingInverseImage.obj OD)
-        (Under.mk (commRingStructureMap f)))
-
-#check (SheafOfModules.RingedSite.CotangentComplex.toNaive_negOne
-    (f.toTopos.commRingInverseImage.obj OD) (Under.mk (commRingStructureMap f)) :
-  (RingedSite.ToposHom.toNaive f).f (-1) =
-    (CotangentComplex.objXIso (f.toTopos.commRingInverseImage.obj OD)
-        (Under.mk (commRingStructureMap f)) 1).hom ≫
-      CotangentComplex.toConormal (f.toTopos.commRingInverseImage.obj OD)
-        (Under.mk (commRingStructureMap f)))
 
 end RingedSite.ToposHom

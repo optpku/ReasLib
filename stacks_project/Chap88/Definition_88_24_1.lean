@@ -24,7 +24,4 @@ Definition 87.31.1 (representable by algebraic spaces, with
 rig-surjective (`RigSurjective`), and the relative diagonal
 `Δ_f : X ⟶ X ×_Y X`, encoded as `pullback.diagonal f : X ⟶ pullback f f`, is
 rig-surjective. -/
-@[stacks 0GDK] #check (AlgebraicGeometry.FormalAlgebraicSpace.FormalModification :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [LocallyOfFiniteType f], Prop)
+

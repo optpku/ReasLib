@@ -24,9 +24,4 @@ universe u
 morphisms of locally Noetherian formal algebraic spaces over `S`. If `f` and
 `g` are rig-smooth, then so is `g ∘ f`. In Lean composition this is
 `RigSmooth (f ≫ g)`. -/
-@[stacks 0GCS] #check (AlgebraicGeometry.FormalAlgebraicSpace.RigSmooth.comp :
-  ∀ {S : Scheme.{u}} {X Y Z : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    [IsFormalAlgebraicSpace Z]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsLocallyNoetherian Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [RigSmooth f] [RigSmooth g], RigSmooth (f ≫ g))
+

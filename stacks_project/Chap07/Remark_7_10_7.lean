@@ -22,4 +22,3 @@ generic sheafification API.
 canonically equivalent. -/
 @[stacks 00W8] #check @CategoryTheory.GrothendieckTopology.Meq.mutualRefinementEquiv
 
-#check @CategoryTheory.GrothendieckTopology.Meq.mutualRefinementEquiv_def

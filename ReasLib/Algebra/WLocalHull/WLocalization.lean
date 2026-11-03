@@ -82,10 +82,6 @@ noncomputable def specializingMap {E₁ E₂ : Finset A} (hE : E₁ ⊆ E₂) (p
 noncomputable def stageMap {E₁ E₂ : Finset A} (hE : E₁ ⊆ E₂) : stage A E₁ →+* stage A E₂ :=
   RingHom.pi fun p ↦ (specializingMap A hE p).comp (stage.eval A (Pattern.restrict A E₁ p))
 
-/-- Stage maps form a directed system over finite subsets ordered by inclusion. -/
-instance instDirectedSystem :
-    DirectedSystem (stage A) (fun _ _ h ↦ stageMap A h) := sorry
-
 /-- The w-localization of a commutative ring is the filtered colimit of
 `stage A E` over `E : Finset A`. -/
 abbrev wLocalization : Type u :=
@@ -104,19 +100,5 @@ induces a ring homomorphism from the w-localization. -/
 noncomputable abbrev lift {P : Type u} [CommRing P] (g : ∀ E, stage A E →+* P)
     (Hg : ∀ E₁ E₂ h x, g E₂ (stageMap A h x) = g E₁ x) : wLocalization A →+* P :=
   Ring.DirectLimit.lift (stage A) (fun _ _ h ↦ stageMap A h) P g Hg
-
-/-- Cocone maps are compatible with stage transitions. -/
-theorem of_stageMap {E₁ E₂ : Finset A} (hE : E₁ ⊆ E₂) (x : stage A E₁) :
-    of A E₂ (stageMap A hE x) = of A E₁ x := sorry
-
-/-- Ring homomorphisms from the w-localization are determined by their
-composites with all finite-stage cocone maps. -/
-theorem hom_ext {P : Type u} [CommRing P] {g₁ g₂ : wLocalization A →+* P}
-    (h : ∀ E, g₁.comp (of A E) = g₂.comp (of A E)) : g₁ = g₂ := sorry
-
-/-- The colimit lift recovers the given ring homomorphism on each finite stage. -/
-theorem lift_of {P : Type u} [CommRing P] (g : ∀ E, stage A E →+* P)
-    (Hg : ∀ E₁ E₂ h x, g E₂ (stageMap A h x) = g E₁ x) (E : Finset A) (x : stage A E) :
-    lift A g Hg (of A E x) = g E x := sorry
 
 end Algebra.WLocalHull

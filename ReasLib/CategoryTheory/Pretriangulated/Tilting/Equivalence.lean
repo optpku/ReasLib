@@ -38,12 +38,6 @@ section SelfOrthogonal
 variable [HasZeroMorphisms C] [HasZeroMorphisms D]
 variable [HasShift C ℤ] [HasShift D ℤ]
 
-/-- A zero-preserving, shift-compatible equivalence identifies self-orthogonal objects. -/
-@[stacks 09S8 "equivalences preserve self-orthogonal objects"]
-theorem isSelfOrthogonal_obj_iff (e : C ≌ D)
-    [e.functor.PreservesZeroMorphisms] [e.functor.CommShift ℤ] (X : C) :
-    IsSelfOrthogonal (e.functor.obj X) ↔ IsSelfOrthogonal X := sorry
-
 end SelfOrthogonal
 
 section Tilting
@@ -53,23 +47,6 @@ variable {E : Type uE} [Semiring E] [Algebra R E]
 variable [Preadditive C] [Preadditive D]
 variable [Linear R C] [Linear R D]
 variable [HasShift C ℤ] [HasShift D ℤ]
-
-/-- An additive linear equivalence compatible with integer shifts identifies tilting objects
-with the same prescribed endomorphism algebra. -/
-@[stacks 09S8 "equivalences preserve tilting objects"]
-theorem isTiltingFor_obj_iff (e : C ≌ D)
-    [e.functor.Additive] [e.functor.Linear R]
-    [e.inverse.PreservesZeroMorphisms] [e.functor.CommShift ℤ] [e.inverse.CommShift ℤ] (X : C) :
-    IsTiltingFor (R := R) (E := E) (e.functor.obj X) ↔
-      IsTiltingFor (R := R) (E := E) X := sorry
-
-/-- An additive linear equivalence sends a tilting object to a tilting object. -/
-@[stacks 09S8 "forward transport of a tilting object along an equivalence"]
-theorem isTiltingFor_obj (e : C ≌ D)
-    [e.functor.Additive] [e.functor.Linear R]
-    [e.inverse.PreservesZeroMorphisms] [e.functor.CommShift ℤ] [e.inverse.CommShift ℤ]
-    (X : C) (hX : IsTiltingFor (R := R) (E := E) X) :
-    IsTiltingFor (R := R) (E := E) (e.functor.obj X) := sorry
 
 end Tilting
 
@@ -88,20 +65,5 @@ variable [HasShift C ℤ] [HasShift D ℤ]
 variable [∀ n : ℤ, (shiftFunctor C n).Additive]
 variable [∀ n : ℤ, (shiftFunctor D n).Additive]
 variable [Pretriangulated C] [Pretriangulated D]
-
-/-- A bundled linear triangulated equivalence identifies tilting objects without requiring
-downstream users to restate its stored linearity and shift instances. -/
-@[stacks 09S8 "tilting objects under a linear triangulated equivalence"]
-theorem isTiltingFor_obj_iff
-    (e : TriangulatedEquivalence R C D) (X : C) :
-    IsTiltingFor (R := R) (E := E) (e.functor.obj X) ↔
-      IsTiltingFor (R := R) (E := E) X := sorry
-
-/-- A bundled linear triangulated equivalence sends tilting objects to tilting objects. -/
-@[stacks 09S8 "forward tilting transport under a linear triangulated equivalence"]
-theorem isTiltingFor_obj
-    (e : TriangulatedEquivalence R C D) (X : C)
-    (hX : IsTiltingFor (R := R) (E := E) X) :
-    IsTiltingFor (R := R) (E := E) (e.functor.obj X) := sorry
 
 end CategoryTheory.RLinear.TriangulatedEquivalence

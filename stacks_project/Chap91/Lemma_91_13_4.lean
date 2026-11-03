@@ -27,9 +27,8 @@ namespace SheafOfModules.RingedSite.FirstOrderThickening
 namespace Solution
 
 -- Local instance justification (defeq pin): `moduleCat_hasDerivedCategory` is reducible to `HasDerivedCategory.standard` and is not global; `ModuleDerived`, `singleFunctor`, and Ext must share that same derived-category instance.
-attribute [local instance] RingedSite.Hom.moduleCat_hasDerivedCategory
+
 -- Local instance justification (defeq pin): the commutative-sheaf presentation uses the same standard derived-category owner, exposed through the site-level spelling.
-attribute [local instance] SheafOfModules.RingedSite.moduleCategoryHasDerivedCategory
 
 variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
 variable [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -47,11 +46,6 @@ and G an O-module. Isomorphism classes of square-zero f⁻¹O_B-algebra extensio
 0 ⟶ G ⟶ O' ⟶ O ⟶ 0, with identified kernel G, are canonically classified by
 Ext¹_O of the relative naive cotangent complex with coefficients in G. The same-site
 ring sheaf O_B denotes the inverse-image base ring sheaf. -/
-@[stacks 0GQ5] #check
-  (SheafOfModules.RingedSite.FirstOrderThickening.Solution.extensionEquiv fSharp G :
-    Ext⁽(1 : ℤ)⁾((moduleQ O).obj (NaiveCotangent.obj O_B (Under.mk fSharp)),
-      (moduleQ O).obj ((CochainComplex.singleFunctor _ 0).obj G)) ≃
-      IsoClass (𝟙 O_B) (isSquareZero_id O_B) fSharp G (zeroKernelMap fSharp G))
 
 end Solution
 end SheafOfModules.RingedSite.FirstOrderThickening

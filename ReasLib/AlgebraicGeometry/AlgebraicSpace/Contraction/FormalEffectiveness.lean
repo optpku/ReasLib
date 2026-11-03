@@ -30,20 +30,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.ContractionSituation
 
 variable {S : Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
 
-/-- If the source of a contraction situation is separated over the base, every
-compatible family of values on the positive maximal-adic truncations of a
-Noetherian complete local algebra with finite-type residue field is the
-restriction of a value on its spectrum. -/
-theorem hasEffectiveFormalObjects (σ : ContractionSituation S)
-    [Separated (toBase σ.X')] (R : CompleteLocalSAlgebra S)
-    (ξ : ∀ n, σ.functor.obj
-      (op (asLocallyNoetherian (Over.mk (R.truncationToS n)))))
-    (hξ : ∀ n,
-      σ.functor.map (op (asLocallyNoetherianMap (R.stageHom n))) (ξ (n + 1)) =
-        ξ n) :
-    ∃ x : σ.functor.obj (op (asLocallyNoetherian (Over.mk R.toS))),
-      ∀ n, σ.functor.map (op (asLocallyNoetherianMap (R.truncationOverHom n)))
-          x = ξ n :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.ContractionSituation

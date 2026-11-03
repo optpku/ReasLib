@@ -29,16 +29,4 @@ variable {s t : R → U} {π : U → X}
 
 namespace IsOpenQuotientMap
 
-/-- Lemma 5.19.8: an open quotient whose fibers are represented by a span of
-finite-fiber generalizing maps from a quasi-sober `T₀` space has `T₀` target. -/
-@[stacks 06NA]
-theorem t0Space_of_finiteFibers_of_spanEq
-    (hπ : IsOpenQuotientMap π)
-    (hs_cont : Continuous s) (ht_cont : Continuous t)
-    (hs_finite : ∀ u : U, (s ⁻¹' ({u} : Set U)).Finite)
-    (ht_finite : ∀ u : U, (t ⁻¹' ({u} : Set U)).Finite)
-    (hs_gen : GeneralizingMap s) (ht_gen : GeneralizingMap t)
-    (hspan : ∀ u v : U, π u = π v ↔ ∃ r : R, t r = u ∧ s r = v) :
-    T0Space X := sorry
-
 end IsOpenQuotientMap

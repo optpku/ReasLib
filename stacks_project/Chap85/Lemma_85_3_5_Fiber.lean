@@ -44,17 +44,6 @@ variable (F : SimplicialObject Cat.{v, u}) (J : ∀ n, Precoverage (F.obj n))
     [(ι F (op n)).IsContinuous (J (op n)).toGrothendieck (topology F J)],
     Sheaf (topology F J) A ⥤ Sheaf ((J (op n)).toGrothendieck) A)
 
-#check (CategoryTheory.Grothendieck.fiberInverseImageIso F J :
-  ∀ (n : SimplexCategory)
-    [(ι F (op n)).IsContinuous (J (op n)).toGrothendieck (topology F J)]
-    [(ι F (op n)).IsCocontinuous (J (op n)).toGrothendieck (topology F J)]
-    [HasWeakSheafify (J (op n)).toGrothendieck (Type w)]
-    [HasWeakSheafify (topology F J) (Type w)]
-    [∀ P : (F.obj (op n))ᵒᵖ ⥤ Type w, (ι F (op n)).op.HasPointwiseRightKanExtension P],
-    (ι F (op n)).sheafPullbackCocontinuous (Type w)
-        (J (op n)).toGrothendieck (topology F J) ≅
-      fiberRestrict F J (Type w) n)
-
 #check (CategoryTheory.Grothendieck.fiberSheafLowerShriek_adjunction F J :
   ∀ (n : SimplexCategory)
     [(ι F (op n)).IsContinuous (J (op n)).toGrothendieck (topology F J)]
@@ -80,26 +69,11 @@ variable [∀ n, ∀ P : (F.obj (op n))ᵒᵖ ⥤ Type w, (ι F (op n)).op.HasLe
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ ⥤ Type w),
     ((F.map φ.op).toFunctor).op.HasPointwiseRightKanExtension P]
 
-#check (CategoryTheory.Grothendieck.fiberSheafLowerShriek_component F J :
-  ∀ {n m : SimplexCategory} (φ : n ⟶ m)
-    (G : Sheaf ((J (op n)).toGrothendieck) (Type w)),
-    ((F.map φ.op).toFunctor.sheafPullbackCocontinuous (Type w)
-      (J (op m)).toGrothendieck (J (op n)).toGrothendieck).obj G ⟶
-      (fiberRestrict F J (Type w) m).obj ((fiberSheafLowerShriek F J n).obj G))
-
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [HasWeakSheafify (topology F J) AddCommGrpCat.{w}]
 variable [∀ n, ∀ P : (F.obj (op n))ᵒᵖ ⥤ AddCommGrpCat.{w},
     (ι F (op n)).op.HasLeftKanExtension P]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ ⥤ AddCommGrpCat.{w}),
     ((F.map φ.op).toFunctor).op.HasPointwiseRightKanExtension P]
-
-#check (CategoryTheory.Grothendieck.fiberAbelianLowerShriek_component F J :
-  ∀ {n m : SimplexCategory} (φ : n ⟶ m)
-    (G : Sheaf ((J (op n)).toGrothendieck) AddCommGrpCat.{w}),
-    ((F.map φ.op).toFunctor.sheafPullbackCocontinuous AddCommGrpCat.{w}
-      (J (op m)).toGrothendieck (J (op n)).toGrothendieck).obj G ⟶
-      (fiberRestrict F J AddCommGrpCat.{w} m).obj
-        ((fiberAbelianLowerShriek F J n).obj G))
 
 end CategoryTheory.Grothendieck

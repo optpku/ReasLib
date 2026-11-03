@@ -64,16 +64,6 @@ section
 
 variable {A : S.QcAlgebraUnder}
 
-/-- A relative-spectrum candidate has the expected universal property and affine-local
-realization. Keeping this condition proposition-valued prevents the underlying scheme and
-universal map from depending on a deferred proof. -/
-class IsRelativeSpectrumOver (P : RelativeSpectrumOver A) : Prop where
-  /-- The universal point represents the relative-spectrum functor. -/
-  isRepresentedBy :
-    (relativeSpectrumFunctor A).IsRepresentedBy (P.point : relativeSpectrumPair A P.scheme)
-  /-- The structural morphism has the expected affine-local realization. -/
-  realizes : realizesRelativeSpectrum A P.π
-
 /-- The scheme underlying an explicit chosen relative-spectrum model. -/
 abbrev relativeSpec (P : RelativeSpectrumOver A) : Scheme.{u} :=
   P.scheme
@@ -90,14 +80,6 @@ abbrev relativeSpecπ (P : RelativeSpectrumOver A) : P.scheme ⟶ S :=
 abbrev relativeSpecUniversalFamily (P : RelativeSpectrumOver A) :
     A.obj ⟶ Under.mk (Hom.commRingSheafPushforwardMap P.π.toShHom) :=
   P.universalMap
-
-/-- The universal point of a relative-spectrum model represents the relative-spectrum functor. -/
-theorem relativeSpecPoint_isRepresentedBy (P : RelativeSpectrumOver A) [IsRelativeSpectrumOver P] :
-    (relativeSpectrumFunctor A).IsRepresentedBy (relativeSpecPoint P) := sorry
-
-/-- The structural morphism of a relative-spectrum model realizes the relative spectrum. -/
-theorem relativeSpecπ_realizesRelativeSpectrum (P : RelativeSpectrumOver A) [IsRelativeSpectrumOver P] :
-    realizesRelativeSpectrum A (relativeSpecπ P) := sorry
 
 end
 

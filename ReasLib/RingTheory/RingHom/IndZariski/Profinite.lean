@@ -20,13 +20,4 @@ open PrimeSpectrum
 
 namespace RingHom.IndZariski
 
-/-- A field admits an ind-Zariski extension whose prime spectrum realizes any
-profinite topological space as a topological space. -/
-theorem exists_of_profinite
-    {k : Type u} [Field k] {T : Type v}
-    [TopologicalSpace T] [CompactSpace T] [T2Space T] [TotallyDisconnectedSpace T] :
-    ∃ (A : Type (max u v)) (_ : CommRing A) (f : k →+* A) (e : PrimeSpectrum A ≃ₜ T),
-      f.IndZariski :=
-  sorry
-
 end RingHom.IndZariski

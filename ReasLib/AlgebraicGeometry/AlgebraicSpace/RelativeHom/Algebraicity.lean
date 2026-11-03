@@ -94,26 +94,4 @@ def smallFunctorUliftIso {S : Scheme.{u}} {B : AlgebraicSpace S} (Z X : Over B) 
       ext p
       exact (Pair.smallEquiv Z.hom X.hom T'.unop).symm_apply_apply _)
 
-/-- Relative morphisms from a finite locally free algebraic space form an algebraic space. -/
-instance instIsAlgebraicSpace {S : Scheme.{u}} {B : AlgebraicSpace S}
-    {Z X : Over B} [FiniteLocallyFree Z.hom] :
-    IsAlgebraicSpace (smallFunctor Z X) :=
-  sorry
-
-/-- The algebraic space of relative morphisms from a finite locally free source. -/
-def space {S : Scheme.{u}} {B : AlgebraicSpace S} (Z X : Over B)
-    [FiniteLocallyFree Z.hom] : AlgebraicSpace S :=
-  ofIsAlgebraicSpace (smallFunctor Z X)
-
-/-- The functor of points of the relative-morphism space is its small presheaf. -/
-theorem space_functorOfPoints {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (Z X : Over B) [FiniteLocallyFree Z.hom] :
-    (space Z X).functorOfPoints = smallFunctor Z X := rfl
-
-/-- The sheaf of points of the relative-morphism space is the canonical relative-morphism sheaf. -/
-def spaceSheafIso {S : Scheme.{u}} {B : AlgebraicSpace S} (Z X : Over B)
-    [FiniteLocallyFree Z.hom] : toSheaf.obj (space Z X) ≅ sheaf Z.hom X.hom :=
-  (fullyFaithfulSheafToPresheaf (Scheme.fppfTopology.over S) (Type (u + 1))).preimageIso
-    (smallFunctorUliftIso Z X)
-
 end AlgebraicGeometry.AlgebraicSpace.RelativeHom

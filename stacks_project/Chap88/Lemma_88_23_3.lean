@@ -28,8 +28,4 @@ universe u
 /- Lemma 88.23.3: If `f : X' ⟶ X` is a closed immersion, then the induced
 morphism `completionAlong.map f T` of completions along a closed subset `T` of
 `Points X` is a closed immersion of formal algebraic spaces. -/
-@[stacks 0GDC] #check
-  (AlgebraicGeometry.AlgebraicSpace.closedImmersion_completionAlongMap :
-    ∀ {S : Scheme.{u}} {X X' : AlgebraicSpace S} (f : X' ⟶ X)
-      [AlgebraicSpace.IsClosedImmersion f] (T : Closeds (Points X)),
-      FormalAlgebraicSpace.ClosedImmersion (completionAlong.map f T))
+

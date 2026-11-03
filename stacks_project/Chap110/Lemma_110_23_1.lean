@@ -20,14 +20,5 @@ namespace AlgebraicGeometry
 
 /- Lemma 110.23.1: for a field `k` there exists a variety `X` over `k` whose
 normalization is quasi-affine, while `X` itself is not quasi-affine. -/
-@[stacks 0272] #check
-  (AlgebraicGeometry.exists_variety_normalization_isQuasiAffine_not_isQuasiAffine :
-    ∀ (k : Type u) [Field k],
-    ∃ (X : SchemeOverField k),
-      Variety X ∧
-        (∀ [QuasiCompact (genericPointSpectrumCoproductTo X.left)]
-          [QuasiSeparated (genericPointSpectrumCoproductTo X.left)],
-          X.left.normalization.IsQuasiAffine) ∧
-          ¬ X.left.IsQuasiAffine)
 
 end AlgebraicGeometry

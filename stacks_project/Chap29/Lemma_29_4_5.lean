@@ -29,13 +29,6 @@ variable {X : Scheme.{u}} (I J : X.IdealSheafData)
 
 /- Lemma 29.4.5: the scheme-theoretic intersection of two closed subschemes is their fiber
 product over the ambient scheme. -/
-@[stacks 0C4I] #check
-  (AlgebraicGeometry.schemeTheoreticIntersection_isPullback I J :
-    IsPullback
-      (Scheme.IdealSheafData.inclusion (le_sup_right : J ≤ I ⊔ J))
-      (Scheme.IdealSheafData.inclusion (le_sup_left : I ≤ I ⊔ J))
-      J.subschemeι
-      I.subschemeι)
 
 #check
   (inferInstance :

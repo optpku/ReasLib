@@ -42,10 +42,6 @@ theorem toSpec_asIdeal (I : Ideal A) (x : ProjectiveSpectrum (Grading.grade I)) 
     (toSpec I x).asIdeal =
       Ideal.comap (algebraMap A (reesAlgebra I)) x.asHomogeneousIdeal.toIdeal := rfl
 
-/-- Contraction from the projective spectrum of a Rees algebra to the prime
-spectrum of its base ring is continuous. -/
-theorem toSpec_continuous (I : Ideal A) : Continuous (toSpec I) := sorry
-
 /-- The complement of the vanishing locus of the center in the prime spectrum. -/
 def openAway (I : Ideal A) : Set (PrimeSpectrum A) :=
   (PrimeSpectrum.zeroLocus (I : Set A))ᶜ

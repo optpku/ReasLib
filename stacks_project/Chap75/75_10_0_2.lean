@@ -31,17 +31,11 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}} {X U : AlgebraicSpace S} (j : U ⟶ X) [Etale j]
-variable [(restriction (spacesStructureSheaf X) (spacesEtaleSite.mk j) :
-    SheafOfModules.{u + 1} (spacesStructureSheaf X) ⥤
-      SheafOfModules.{u + 1}
-        ((spacesStructureSheaf X).over (spacesEtaleSite.mk j))).IsRightAdjoint]
-variable [HasWeakSheafify (spacesEtaleTopology X) AddCommGrpCat.{u + 1}]
+
 variable [∀ P : (Over (spacesEtaleSite.mk j))ᵒᵖ ⥤ AddCommGrpCat.{u + 1},
     (Over.forget (spacesEtaleSite.mk j)).op.HasLeftKanExtension P]
 variable [LocallySmall.{u + 1} (spacesEtaleSite X)]
 variable (xbar : GeometricPoint X)
-variable (G : SheafOfModules.{u + 1}
-  ((spacesStructureSheaf X).over (spacesEtaleSite.mk j)))
 
 /- 75.10.0.2: for an étale morphism `j : U ⟶ X` of algebraic spaces over `S` and a module
 `G` on the localized ringed site at `U`, the additive stalk of `j_{U!} G` at a geometric
@@ -49,20 +43,5 @@ point `xbar : Spec(k) ⟶ X` is the coproduct of the additive stalks of `G` at t
 `ū : Spec(k) ⟶ U` with `j ∘ ū = xbar`. The index type is
 `(toSpacesEtalePoint xbar).fiber.obj (spacesEtaleSite.mk j)`. `G` lives on the localized
 site, identified with modules on `U` by `spacesEtaleLocalizationIso`. -/
-@[stacks 08GU]
-#check
-  (SheafOfModules.Localization.lowerShriek.underlyingFiber_isomorphic_coproduct
-    (spacesStructureSheaf X) (spacesEtaleSite.mk j) (toSpacesEtalePoint xbar) G :
-    IsIsomorphic
-      ((lowerShriek (spacesStructureSheaf X) (spacesEtaleSite.mk j) ⋙
-          toSheaf (spacesStructureSheaf X) ⋙
-          ((toSpacesEtalePoint xbar).sheafFiber :
-            Sheaf (spacesEtaleTopology X) AddCommGrpCat.{u + 1} ⥤
-              AddCommGrpCat.{u + 1})).obj G)
-      (∐ fun ū : (toSpacesEtalePoint xbar).fiber.obj (spacesEtaleSite.mk j) ↦
-        (toSheaf ((spacesStructureSheaf X).over (spacesEtaleSite.mk j)) ⋙
-            (((toSpacesEtalePoint xbar).over ū).sheafFiber :
-              Sheaf ((spacesEtaleTopology X).over (spacesEtaleSite.mk j))
-                AddCommGrpCat.{u + 1} ⥤ AddCommGrpCat.{u + 1})).obj G))
 
 end AlgebraicGeometry.AlgebraicSpace

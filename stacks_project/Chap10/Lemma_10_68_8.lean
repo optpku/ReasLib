@@ -19,7 +19,4 @@ import StacksCheckRecall
 The short-exact-sequence extension theorem is recalled directly from its ReasLib owner.
 -/
 
-@[stacks 0F1T "regular sequences are stable under extensions"]
-#check @CategoryTheory.ShortComplex.ShortExact.isRegular_X₂
-
 #check @RingTheory.Sequence.IsRegular

@@ -75,34 +75,12 @@ variable {𝒜 : Type u₁} {ℬ : Type u₂}
   (RF : DerivedCategory.Plus 𝒜 ⥤ DerivedCategory.Plus ℬ)
   (α : F.toBoundedBelowDerived ⟶ DerivedCategory.Plus.Qh ⋙ RF)
 
-/-- The canonical degree-zero comparison from an additive functor to the
-degree-zero functor obtained from a chosen bounded-below right derived model. -/
-@[stacks 015A]
-noncomputable def RightDerived.zero :
-    F ⟶ RightDerived.degree RF 0 :=
-  (Functor.isoWhiskerLeft F
-      (DerivedCategory.singleFunctorCompHomologyFunctorIso ℬ 0).symm).hom ≫
-    Functor.whiskerRight
-      ((toBoundedBelowDerived.singleIso F 0).inv ≫
-        Functor.whiskerRight
-          (Functor.whiskerLeft (HomotopyCategory.Plus.singleFunctor 𝒜 0) α)
-          DerivedCategory.Plus.ι)
-      (DerivedCategory.homologyFunctor ℬ 0) ≫
-    (RightDerived.degree.fromHomotopyIso RF 0).hom
-
 namespace RightDerived.zero
-
-/-- Naturality of the degree-zero right-derived comparison in component form. -/
-@[reassoc (attr := simp), stacks 015A "bounded-below right-derived comparison naturality"]
-theorem naturality {X Y : 𝒜} (f : X ⟶ Y) :
-    F.map f ≫ (RightDerived.zero F RF α).app Y =
-      (RightDerived.zero F RF α).app X ≫ (RightDerived.degree RF 0).map f := sorry
 
 end RightDerived.zero
 
 end DegreeZeroComparison
 
 end Functor
-
 
 end CategoryTheory

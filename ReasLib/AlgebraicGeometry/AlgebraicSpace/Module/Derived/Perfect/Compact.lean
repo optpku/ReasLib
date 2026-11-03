@@ -19,11 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
-/-- On an absolutely quasi-compact and quasi-separated algebraic space, a derived
-module with quasicoherent cohomology is compact in the quasicoherent derived
-category exactly when its underlying derived module is perfect. -/
-theorem isCompactObject_iff_isPerfect {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X] (object : DerivedQCoh X) :
-    IsCompactObject object ↔ ModuleDerived.IsPerfect object.obj := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

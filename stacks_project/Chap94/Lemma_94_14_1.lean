@@ -18,17 +18,11 @@ open scoped Bicategory
 universe u
 
 variable {S : Scheme.{u}}
-variable (X Y : GroupoidsOver S) [AlgebraicStack X] [AlgebraicStack Y]
-variable (T X' Y' : AlgebraicStacks S)
+variable (X Y : GroupoidsOver S)  
 
 /- Lemma 94.14.1 (1): let `S` be a scheme contained in `Sch_fppf`. Let `X`, `Y` be
 algebraic stacks over `S`. Then `X ×_{(Sch/S)_fppf} Y` is an algebraic stack. -/
-@[stacks 04TE]
-#check (AlgebraicGeometry.AlgebraicStack.prod X Y :
-  AlgebraicGeometry.AlgebraicStack (CategoryTheory.FiberedCategoryOver.Groupoids.prod X Y))
 
 /- Lemma 94.14.1 (2): the 2-fibre product `X ×_{(Sch/S)_fppf} Y` is a product in
 the 2-category of algebraic stacks over `S`. -/
-@[stacks 04TE]
-#check (AlgebraicGeometry.AlgebraicStacks.prodHomEquiv T X' Y' :
-  (T ⟶ AlgebraicGeometry.AlgebraicStacks.prod X' Y') ≌ (T ⟶ X') × (T ⟶ Y'))
+

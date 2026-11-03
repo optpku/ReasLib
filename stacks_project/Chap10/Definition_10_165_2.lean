@@ -25,5 +25,4 @@ universal formulation are available directly from that shared owner. -/
 #check @Algebra.IsGeometricallyNormal
 @[stacks 0380 "normality after field base change"]
 #check @Algebra.IsGeometricallyNormal.isNormalRing_baseChange
-@[stacks 0380 "tensor-product characterization"]
-#check @Algebra.IsGeometricallyNormal.iff_forall_isNormalRing_tensorProduct
+

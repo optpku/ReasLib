@@ -24,13 +24,4 @@ universe u
 
 namespace ModuleCat
 
-/-- Every linear self-equivalence of the category of finite-length modules over a Noetherian
-local commutative ring is naturally isomorphic to the identity functor. -/
-theorem finiteLengthSelfEquivalenceIsoId
-    (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    (F : (Module.FiniteLengthDeterminant.moduleProperty.{u, u} A).FullSubcategory ⥤
-      (Module.FiniteLengthDeterminant.moduleProperty.{u, u} A).FullSubcategory)
-    [Functor.Linear A F] [F.IsEquivalence] :
-    Nonempty (F ≅ 𝟭 _) := sorry
-
 end ModuleCat

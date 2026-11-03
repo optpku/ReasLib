@@ -41,28 +41,8 @@ of fibrewise 2-fibre products is the functor
 namely
 `(fiberFunctor p Y') ⊡ (fiberFunctor q Y') ⥤
 (fibreProductReindex p q toY) ⊡ (fibreProductReindex p q toX')`. -/
-@[stacks 07WS]
-#check (CategoryTheory.FiberedCategoryOver.Groupoids.fibreProductRestrictionComparison :
-    ∀ (p : 𝒳 ⟶ 𝒴) (q : 𝒵 ⟶ 𝒴)
-    {X X' Y Y' : Over S} {toX' : X ⟶ X'} {toY : X ⟶ Y}
-    {fromX' : X' ⟶ Y'} {fromY : Y ⟶ Y'}
-    (hw : toX' ≫ fromX' = toY ≫ fromY),
-    (fiberFunctor p Y') ⊡ (fiberFunctor q Y') ⥤
-      (fibreProductReindex p q toY) ⊡ (fibreProductReindex p q toX'))
 
 /- Objects of the displayed comparison record the two fibrewise 2-fibre-product
 reindexings and the structural 2-cell. -/
-#check (CategoryTheory.FiberedCategoryOver.Groupoids.fibreProductRestrictionComparison_spec :
-    ∀ (p : 𝒳 ⟶ 𝒴) (q : 𝒵 ⟶ 𝒴)
-    {X X' Y Y' : Over S} {toX' : X ⟶ X'} {toY : X ⟶ Y}
-    {fromX' : X' ⟶ Y'} {fromY : Y ⟶ Y'}
-    (hw : toX' ≫ fromX' = toY ≫ fromY)
-    (t : (fiberFunctor p Y') ⊡ (fiberFunctor q Y')),
-    ((CategoryTheory.FiberedCategoryOver.Groupoids.fibreProductRestrictionComparison p q hw).obj t).fst =
-      (fibreProductReindex p q fromY).obj t ∧
-      ((CategoryTheory.FiberedCategoryOver.Groupoids.fibreProductRestrictionComparison p q hw).obj t).snd =
-        (fibreProductReindex p q fromX').obj t ∧
-      ((CategoryTheory.FiberedCategoryOver.Groupoids.fibreProductRestrictionComparison p q hw).obj t).iso =
-        (fibreProductRestrictionSquare p q hw).iso.app t)
 
 end AlgebraicGeometry.GroupoidsOver

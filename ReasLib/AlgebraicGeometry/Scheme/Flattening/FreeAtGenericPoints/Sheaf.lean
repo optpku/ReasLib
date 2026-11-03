@@ -27,11 +27,4 @@ namespace AlgebraicGeometry.Scheme.Flattening
 variable {X S : Scheme.{u}} (f : X ⟶ S) (ℱ : X.Modules) (p : ℕ)
 variable [Smooth f] [GeometricallyIrreducible f]
 
-/-- For a finite-type quasicoherent module, the functor detecting fixed-rank freeness near every
-fibre generic point is an fpqc sheaf. -/
-theorem freeAtGenericPointsFunctor_isSheaf_fpqc
-    [ℱ.IsQuasicoherent] [ℱ.IsFiniteType] :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.over S)
-      (freeAtGenericPointsFunctor f ℱ p) := sorry
-
 end AlgebraicGeometry.Scheme.Flattening

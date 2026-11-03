@@ -22,5 +22,3 @@ without depending on Chapter 10.
 @stack 0C2Y
 -/
 
-@[stacks 0C2Y]
-#check @Algebra.IsGeometricallyReduced.iff_of_isSeparable

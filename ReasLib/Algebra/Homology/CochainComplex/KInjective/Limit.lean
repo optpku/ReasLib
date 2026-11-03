@@ -27,26 +27,10 @@ namespace CochainComplex.IsKInjective
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
-/-- Stacks 0BK6: a limit of K-injective cochain complexes is K-injective when its supplied
-limit cone has the stated universal property. -/
-@[stacks 0BK6]
-theorem of_isLimit {J : Type uJ} {I : J → CochainComplex 𝒜 ℤ}
-    {L : CochainComplex 𝒜 ℤ} (π : ∀ j, L ⟶ I j)
-    [∀ j, (I j).IsKInjective] (hπ : IsLimit (Fan.mk L π)) :
-    L.IsKInjective := sorry
-
-/-- Products of K-injective cochain complexes are K-injective. -/
-@[stacks 0BK6, instance]
-theorem product {J : Type uJ} (I : J → CochainComplex 𝒜 ℤ)
-    [HasProduct I] [∀ j, (I j).IsKInjective] :
-    IsKInjective (∏ᶜ I) := sorry
-
 section ProductInstanceCheck
 
 variable {J : Type uJ} (I : J → CochainComplex 𝒜 ℤ)
   [HasProduct I] [∀ j, (I j).IsKInjective]
-
-#synth IsKInjective (∏ᶜ I)
 
 end ProductInstanceCheck
 

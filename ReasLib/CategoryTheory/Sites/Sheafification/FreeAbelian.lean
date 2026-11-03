@@ -71,38 +71,6 @@ abbrev freeAbelianSheafComparisonIso [HasWeakSheafify J (Type w)]
       J.freeAbelianSheaf G :=
   (J.freeAbelianSheafComparison).app G
 
-/-- The composite of free abelianization and sheafification corepresents morphisms from a
-set-valued sheaf into the underlying set-valued sheaf of an additive sheaf. -/
-noncomputable def freeAbelianSheafOfSheafCorepresentable
-    [HasWeakSheafify J AddCommGrpCat.{w}] (F : Sheaf J (Type w)) :
-    (sheafForget J ⋙ coyoneda.obj (op F)).CorepresentableBy
-      ((Sheaf.composeAndSheafify J AddCommGrpCat.free).obj F) where
-  homEquiv {A} := (Sheaf.adjunction J AddCommGrpCat.adj).homEquiv F A
-  homEquiv_comp := sorry
-
-/-- The free abelian sheaf on the underlying presheaf of a sheaf corepresents
-morphisms from that sheaf into the underlying set-valued sheaf of an additive sheaf. -/
-noncomputable def freeAbelianSheafCorepresentable
-    [HasWeakSheafify J AddCommGrpCat.{w}] (F : Sheaf J (Type w)) :
-    (sheafForget J ⋙ coyoneda.obj (op F)).CorepresentableBy
-      (J.freeAbelianSheaf F.obj) where
-  homEquiv {A} :=
-    ((sheafificationAdjunction J AddCommGrpCat.{w}).homEquiv
-      (FreeAbelianPresheaf.obj F.obj) A).trans
-        (((AddCommGrpCat.adj.whiskerRight Cᵒᵖ).homEquiv F.obj A.obj).trans
-          (Sheaf.homEquiv (X := F) (Y := (sheafForget J).obj A)).symm)
-  homEquiv_comp := sorry
-
-/-- Freely abelianizing a set-valued sheaf and then sheafifying agrees canonically with the
-free abelian sheaf on its underlying presheaf. -/
-noncomputable def freeAbelianSheafOfSheafIso
-    [HasWeakSheafify J AddCommGrpCat.{w}] (F : Sheaf J (Type w)) :
-    (Sheaf.composeAndSheafify J AddCommGrpCat.free).obj F ≅
-      J.freeAbelianSheaf F.obj :=
-  Functor.CorepresentableBy.uniqueUpToIso
-    (J.freeAbelianSheafOfSheafCorepresentable F)
-    (J.freeAbelianSheafCorepresentable F)
-
 /-- Freely abelianizing a constant set-valued sheaf gives the constant additive sheaf on the
 free abelian group.  This is the constant-object specialization of compatibility with
 sheafification, packaged independently of any chosen terminal object. -/
@@ -122,10 +90,5 @@ end CategoryTheory.GrothendieckTopology
 namespace CategoryTheory.Sheaf.composeAndSheafify
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-
-/-- Freely abelianizing a set-valued sheaf and sheafifying preserves monomorphisms. -/
-@[stacks 03AB "mono preservation"]
-instance free_preservesMonomorphisms [HasSheafify J AddCommGrpCat.{w}] :
-    (Sheaf.composeAndSheafify J AddCommGrpCat.free).PreservesMonomorphisms := sorry
 
 end CategoryTheory.Sheaf.composeAndSheafify

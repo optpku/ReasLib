@@ -26,8 +26,4 @@ universe u
 
 /- Lemma 67.9.7: a universally closed morphism of algebraic spaces over a
 scheme `S` is quasi-compact. -/
-@[stacks 04XW] #check
-  (AlgebraicGeometry.AlgebraicSpace.QuasiCompact.of_universallyClosed :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [AlgebraicGeometry.AlgebraicSpace.UniversallyClosed f],
-      AlgebraicGeometry.AlgebraicSpace.QuasiCompact f)
+

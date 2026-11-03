@@ -20,4 +20,4 @@ ReasLib; this Chapter 7 entry preserves the source-facing recall.
 
 /- Lemma 7.17.3 (0D06): `U` is quasi-compact in a Grothendieck site exactly
 when `J.sheafifiedRepresentable U` is quasi-compact in the sheaf category. -/
-@[stacks 0D06] #check @CategoryTheory.GrothendieckTopology.QuasiCompactObject.sheafifiedRepresentable_iff
+

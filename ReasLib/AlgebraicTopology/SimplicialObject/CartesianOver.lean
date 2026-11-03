@@ -38,17 +38,6 @@ variable {X : SimplicialObject C}
 def ofHom {Y : SimplicialObject C} (a : Y ⟶ X) (ha : IsCartesian a) : CartesianOver X :=
   ⟨Over.mk a, ha⟩
 
-/-- The structure morphism of an object cartesian over `X` is cartesian. -/
-theorem isCartesian (Y : CartesianOver X) : IsCartesian Y.obj.hom := sorry
-
-/-- The underlying object of `ofHom a ha` is `Over.mk a`. -/
-theorem ofHom_obj {Y : SimplicialObject C} (a : Y ⟶ X) (ha : IsCartesian a) :
-    (ofHom a ha).obj = Over.mk a := sorry
-
 end CartesianOver
-
-/-- A morphism of simplicial objects is cartesian iff it is equifibered. -/
-theorem isCartesian_iff_equifibered {Y X : SimplicialObject C} (a : Y ⟶ X) :
-    IsCartesian a ↔ NatTrans.Equifibered a := sorry
 
 end CategoryTheory.SimplicialObject

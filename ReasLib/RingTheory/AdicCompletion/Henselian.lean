@@ -30,18 +30,4 @@ namespace AdicCompletion
 
 variable {R : Type u} [CommRing R]
 
-/-- The completion of a local ring along its finitely generated maximal ideal
-is henselian local. -/
-@[stacks 0A1W "henselian completion at a finitely generated maximal ideal"]
-theorem henselianLocalRing_of_fg [IsLocalRing R]
-    (hfg : (maximalIdeal R).FG) :
-    HenselianLocalRing (AdicCompletion (maximalIdeal R) R) := sorry
-
-/-- The maximal-ideal completion of a Noetherian local ring is henselian
-local. This is the canonical typeclass specialization of
-`henselianLocalRing_of_fg`. -/
-@[stacks 0A1W "henselian maximal-ideal completion"]
-instance instHenselianLocalRing [IsNoetherianRing R] [IsLocalRing R] :
-    HenselianLocalRing (AdicCompletion (maximalIdeal R) R) := sorry
-
 end AdicCompletion

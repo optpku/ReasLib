@@ -26,15 +26,6 @@ universe u
 
 namespace ValuationRing
 
-/-- Lemma 15.125.2 (Generalized valuation rings) (0ASN): for a nonzero commutative ring, total divisibility,
-being local Bézout, and total ordering of ideals are equivalent. -/
-@[stacks 0ASN "generalized valuation ring TFAE"]
-theorem generalizedValuationRing_tfae
-    (R : Type u) [CommRing R] [Nontrivial R] :
-    List.TFAE
-      [@Std.Total R (· ∣ ·),
-        IsLocalRing R ∧ IsBezout R,
-        @Std.Total (Ideal R) (· ≤ ·)] := sorry
 -- Proof strategy: use `PreValuationRing.iff_dvd_total` for the elementwise
 -- formulation.  Total divisibility makes `R` local and every finitely generated
 -- ideal principal.  In a local Bezout ring, a generator of `(a, b)` forces one

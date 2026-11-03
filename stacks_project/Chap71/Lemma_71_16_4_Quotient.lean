@@ -17,6 +17,3 @@ open AlgebraicGeometry CategoryTheory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.InvertibleQuotient.preservesZeroMorphisms_modulesPullback :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    (AlgebraicSpace.Modules.pullback f).PreservesZeroMorphisms)

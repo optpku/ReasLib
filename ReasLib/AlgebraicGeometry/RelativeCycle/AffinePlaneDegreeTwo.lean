@@ -183,42 +183,6 @@ theorem secondSectionFiberPoint_dimension (k : Type u) [Field k] (w : square k) 
   exact section_fiberPoint_dimension (totalOnSquareHom k) (secondSection k)
     (secondSection_comp k) w
 
-/-- The canonical relative 0-cycle `α` on `X_W / W`, with `α_w = [x₁] + [x₂]`. -/
-def canonicalPairCycle (k : Type u) [Field k] :
-    (totalOnSquareHom k).FiberCycleFamily 0 :=
-  fun w ↦
-    CycleGroup.point ((totalOnSquareHom k).fiberDimensionFunction w) 0
-      (firstSectionFiberPoint k w) (firstSectionFiberPoint_dimension k w) +
-    CycleGroup.point ((totalOnSquareHom k).fiberDimensionFunction w) 0
-      (secondSectionFiberPoint k w) (secondSectionFiberPoint_dimension k w)
-
-/-- Evaluating the canonical cycle recovers the sum of the two section points. -/
-theorem canonicalPairCycle_eval (k : Type u) [Field k] (w : square k) :
-    canonicalPairCycle k w =
-      CycleGroup.point ((totalOnSquareHom k).fiberDimensionFunction w) 0
-        (firstSectionFiberPoint k w) (firstSectionFiberPoint_dimension k w) +
-      CycleGroup.point ((totalOnSquareHom k).fiberDimensionFunction w) 0
-        (secondSectionFiberPoint k w) (secondSectionFiberPoint_dimension k w) :=
-  rfl
-
-/-- The canonical pair cycle is a relative 0-cycle. -/
-theorem canonicalPairCycle_isRelative (k : Type u) [Field k] :
-    RelativeCycle.IsRelative (canonicalPairCycle k) :=
-  sorry
-
-/-- The canonical pair cycle is fibrewise effective. -/
-theorem canonicalPairCycle_isEffective (k : Type u) [Field k] :
-    RelativeCycle.IsEffective (canonicalPairCycle k) := by
-  classical
-  intro w
-  change 0 ≤ CycleGroup.toAlgebraicCycle _ _ (canonicalPairCycle k w)
-  intro x
-  change 0 ≤
-    Function.locallyFinsuppWithin.single (firstSectionFiberPoint k w) (1 : ℤ) x +
-      Function.locallyFinsuppWithin.single (secondSectionFiberPoint k w) (1 : ℤ) x
-  simp only [Function.locallyFinsuppWithin.single_apply]
-  split_ifs <;> simp
-
 /-- The polynomial ring `k[u₁, u₂, v₁, v₂]`. -/
 abbrev coordRing (k : Type u) [CommRing k] : Type u :=
   MvPolynomial (ULift.{u} (Fin 4)) k
@@ -406,24 +370,6 @@ instance instSmooth_squareToBase (k : Type u) [Field k] : Smooth (squareToBase k
     exact ⟨inferInstance, inferInstance⟩
   exact inferInstanceAs (Smooth (snd k ≫ planeHom k))
 
-/-- The affine square is a normal scheme. -/
-theorem isNormal_square (k : Type u) [Field k] : (square k).isNormal :=
-  sorry
-
-/-- The affine square is weakly normal. -/
-instance instWeaklyNormal_square (k : Type u) [Field k] :
-    Scheme.WeaklyNormal (square k) :=
-  sorry
-
-/-- The symmetric square is a normal scheme. -/
-theorem isNormal_symmetricSquare (k : Type u) [Field k] :
-    (symmetricSquare k).isNormal :=
-  sorry
-
-/-- The symmetric square of the affine plane over a field is weakly normal. -/
-instance instWeaklyNormal_symmetricSquare (k : Type u) [Field k] :
-    Scheme.WeaklyNormal (symmetricSquare k) := sorry
-
 /-- The associator identifying the nested pullback of `X` along
 `W ⟶ Sym²_S(X)` with `X_W`. -/
 def descentIso (k : Type u) [Field k] :
@@ -449,26 +395,5 @@ theorem descentIso_hom_over (k : Type u) [Field k] :
     pullback.lift_snd _ _ _
   rw [Category.assoc, h]
   exact pullbackLeftPullbackSndIso_hom_snd _ _ _
-
-/-- Over a characteristic-two field, the canonical pair zero-cycle on the product of two
-affine planes does not descend to an effective relative zero-cycle on the symmetric square. -/
-theorem not_exists_descentCycle_of_char_two (k : Type u) [Field k] [CharP k 2] :
-    ¬ ∃ β : RelativeCycle.effective
-          (pullback.snd (planeHom k) (symmetricSquareToBase k)) 0,
-        (RelativeCycle.effectiveMapOfIsoOver (descentIso k).hom
-            (descentIso_hom_over k) 0
-            (RelativeCycle.effectiveBaseChange
-              (pullback.snd (planeHom k) (symmetricSquareToBase k))
-              (toSymmetricSquare k) 0 β) :
-            (totalOnSquareHom k).FiberCycleFamily 0) =
-          canonicalPairCycle k :=
-  sorry
-
-/-- Over a characteristic-two field, the effective relative zero-cycle functor of the affine
-plane is not representable on weakly normal finite type schemes. -/
-theorem effectiveFunctorWeaklyNormal_not_isRepresentable (k : Type u) [Field k]
-    [CharP k 2] :
-    ¬ (RelativeCycle.effectiveFunctorWeaklyNormal (planeHom k) 0).IsRepresentable :=
-  sorry
 
 end AlgebraicGeometry.AffinePlaneDegreeTwo

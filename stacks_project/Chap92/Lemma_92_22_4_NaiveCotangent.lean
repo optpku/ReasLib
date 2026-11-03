@@ -42,14 +42,4 @@ variable [JC.WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable [HasColimitsOfShape (Discrete WalkingPair) CommRingCat.{u}]
 variable {OC : Sheaf JC CommRingCat.{u}} {OD : Sheaf JD CommRingCat.{u}}
 
-variable (f : ToposHom (RingedSite.ofCommRingSheaf JC OC)
-  (RingedSite.ofCommRingSheaf JD OD))
-
-#check (RingedSite.ToposHom.naiveCotangent f :
-  CochainComplex (SheafOfModules (ringSheaf JC OC)) ℤ)
-
-#check (SheafOfModules.RingedSite.CotangentComplex.naiveObj_isGE_negOne
-    (f.toTopos.commRingInverseImage.obj OD) (Under.mk (commRingStructureMap f)) :
-  (RingedSite.ToposHom.naiveCotangent f).IsGE (-1))
-
 end RingedSite.ToposHom

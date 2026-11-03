@@ -20,8 +20,5 @@ with the canonical implication from smoothness to formal smoothness.
 
 @[expose] public section
 
-@[stacks 06A8 "split conormal sequence"]
-#check @KaehlerDifferential.mapBaseChange_has_section_of_formallySmooth
-
 @[stacks 06A8 "smooth implies formally smooth"]
 #check @Algebra.Smooth.formallySmooth

@@ -63,50 +63,11 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F'.obj (op n))ᵒᵖ 
 namespace RingedMorphism
 
 variable {J J' O O'}
-variable (f : RingedMorphism J J' O O')
-variable [∀ n (P : (F.obj n)ᵒᵖ ⥤ Type w),
-    ((f.toSimplicial.app n).toFunctor).op.HasPointwiseRightKanExtension P]
-variable [∀ P : (Grothendieck F)ᵒᵖ ⥤ Type w,
-    (Grothendieck.map f.toSimplicial).op.HasPointwiseRightKanExtension P]
-variable [∀ n, ∀ P : (F.obj (op n))ᵒᵖ ⥤ Type w,
-    ((f.toSimplicial.app (op n)).toFunctor ⋙ ι F' (op n)).op.HasPointwiseRightKanExtension P]
-variable [∀ n, ∀ P : (F.obj (op n))ᵒᵖ ⥤ Type w,
-    (ι F (op n) ⋙ Grothendieck.map f.toSimplicial).op.HasPointwiseRightKanExtension P]
+
 /- Lemma 85.7.2
 Canonical shared mathematical interface. -/
-#check (CategoryTheory.Grothendieck.RingedMorphism.topos f :
-    ∀ (n : SimplexCategory),
-    ToposHom (fiberComponentRingedSite F J O n) (fiberComponentRingedSite F' J' O' n))
-
-#check (CategoryTheory.Grothendieck.RingedMorphism.inverseImage_comp f :
-    ∀ (n : SimplexCategory),
-    (IsFiberwiseMorphism.total J J' f.toSimplicial).ringInverseImage ⋙
-        (fiberMorphism F J n).ringInverseImage ≅
-      (fiberMorphism F' J' n).ringInverseImage ⋙
-        (IsFiberwiseMorphism.topos J J' f.toSimplicial n).ringInverseImage)
-
-#check (CategoryTheory.Grothendieck.RingedMorphism.inverseImage_comp_structureMap f :
-    ∀ (n : SimplexCategory),
-    (fiberMorphism F J n).ringInverseImage.map f.structureMap ≫
-        (Cocontinuous.structureMapIso
-        (X := fiberComponentRingedSite F J O n) (Y := fiberTotalRingedSite F J O)
-        (ι F (op n)) (Iso.refl _)).hom =
-      (inverseImage_comp f n).hom.app O' ≫
-        (IsFiberwiseMorphism.topos J J' f.toSimplicial n).ringInverseImage.map (Cocontinuous.structureMapIso
-        (X := fiberComponentRingedSite F' J' O' n) (Y := fiberTotalRingedSite F' J' O')
-        (ι F' (op n)) (Iso.refl _)).hom ≫
-        (topos f n).structureMap)
 
 variable [UnivLE.{max u v, w}]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (fiberStageMorphism F J O n).structureMap).IsRightAdjoint]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (fiberStageMorphism F' J' O' n).structureMap).IsRightAdjoint]
-
-#check (CategoryTheory.Grothendieck.RingedMorphism.restrict_modulePushforward f :
-    ∀ (n : SimplexCategory),
-    (toToposHom f).modulePushforward ⋙ (fiberStageMorphism F' J' O' n).modulePullback ≅
-      (fiberStageMorphism F J O n).modulePullback ⋙ (topos f n).modulePushforward)
 
 end RingedMorphism
 

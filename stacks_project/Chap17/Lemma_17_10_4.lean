@@ -21,6 +21,4 @@ universe u
 
 /- Lemma 17.10.4 (01BG): pullback of a quasi-coherent module sheaf along a morphism of ringed
 spaces is quasi-coherent. -/
-@[stacks 01BG]
-#check fun {X Y : RingedSpace.{u}} (f : X ⟶ Y) (G : Y.Modules) [G.IsQuasicoherent] ↦
-  (inferInstance : ((pullback f).obj G).IsQuasicoherent)
+

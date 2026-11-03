@@ -18,11 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.PuncturedSpectrum
 
-/-- A complete-intersection local ring of Krull dimension at least four has a trivial Picard
-group on its punctured spectrum. -/
-instance subsingletonPicardGroup_of_completeIntersection
-    {A : Type u} [CommRing A] [IsCompleteIntersectionLocalRing A]
-    [Fact ((4 : WithBot ℕ∞) ≤ ringKrullDim A)] :
-    Subsingleton (AlgebraicGeometry.Scheme.PicardGroup (AlgebraicGeometry.PuncturedSpectrum.scheme A)) := sorry
-
 end AlgebraicGeometry.PuncturedSpectrum

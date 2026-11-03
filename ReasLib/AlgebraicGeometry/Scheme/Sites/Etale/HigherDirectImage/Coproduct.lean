@@ -48,21 +48,6 @@ variable (K : I → DerivedCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{u
 variable [HasCoproductsOfShape I (DerivedCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}))]
 variable [HasCoproductsOfShape I (DerivedCategory (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u}))]
 
-/-- The canonical comparison from the coproduct of derived pushforwards to the derived
-pushforward of the coproduct is an isomorphism for a quasi-compact, quasi-separated morphism
-on a uniformly bounded-below family of abelian étale sheaves. -/
-theorem etaleDerivedPushforward_preservesCoproduct [QuasiCompact f] [QuasiSeparated f]
-    (a : ℤ) (hK : ∀ i : I, DerivedCategory.IsGE (K i) a) :
-    IsIso (CategoryTheory.Limits.sigmaComparison (etaleAbelianPushforwardDerived f) K) := sorry
-
-/-- The homology map induced by the derived-pushforward coproduct comparison is an isomorphism
-in every degree under the same bounded-below and geometric hypotheses. -/
-theorem etaleDerivedPushforward_preservesCoproduct_homology
-    [QuasiCompact f] [QuasiSeparated f] (a : ℤ) (hK : ∀ i : I, DerivedCategory.IsGE (K i) a) (p : ℤ) :
-    IsIso
-      ((DerivedCategory.homologyFunctor (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u}) p).map
-        (CategoryTheory.Limits.sigmaComparison (etaleAbelianPushforwardDerived f) K)) := sorry
-
 end AlgebraicGeometry.Scheme.Etale
 
 end

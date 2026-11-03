@@ -27,9 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.ProjectiveSpace
 
-/-- The standard projective-space structure morphism is proper over its affine base. -/
-@[stacks 01KG "proper projective-space structure morphism"]
-instance toSpec_isProper (R : Type u) [CommRing R] (n : ℕ) :
-    IsProper (toSpec R n) := sorry
-
 end AlgebraicGeometry.ProjectiveSpace

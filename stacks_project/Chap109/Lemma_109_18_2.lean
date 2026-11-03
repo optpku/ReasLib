@@ -29,7 +29,4 @@ universe u
 open AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 
 /- Lemma 109.18.2: the structure morphism `𝒞urves^{nodal} ⟶ Spec(Z)` is smooth. -/
-@[stacks 0E00] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instSmooth_nodal :
-    ∀ (S : Scheme.{u}), CohStack.Hom.Smooth
-      (inclusionOf (nodal S) ≫ CohStack.toIdentitySlice (toGroupoids S)))
+

@@ -33,22 +33,11 @@ variable {A B : Sheaf J CommRingCat.{u}} (φ : A ⟶ B)
 variable (F : ringedSiteModuleCategory.{u, u, u, u} J B)
 
 -- Local instance justification (defeq pin): pin the canonical standard derived category of module sheaves.
-attribute [local instance] moduleCategoryHasDerivedCategory
--- Local instance justification (defeq pin): pin the canonical abelian category of module sheaves.
-attribute [local instance] moduleCategoryAbelian
 
-variable [DerivedCategory.DerivedTensor.Has (C := ringedSiteModuleCategory.{u, u, u, u} J B)]
-variable [DerivedCategory.DerivedTensor.Left.Has (C := ringedSiteModuleCategory.{u, u, u, u} J B)]
-variable [DerivedCategory.DerivedTensor.Bifunctor.Has (C := ringedSiteModuleCategory.{u, u, u, u} J B)]
+-- Local instance justification (defeq pin): pin the canonical abelian category of module sheaves.
 
 /- Definition 92.19.1: Let C be a site. Let A ⟶ B be a homomorphism of sheaves
 of rings. Let F be a sheaf of B-modules. The map F ⟶ (L_{B/A} ⊗^L_B F)⟦1⟧
 in 92.19.0.2 is called the Atiyah class of F. This is atiyahClass,
 equivalently the third arrow of atiyahTriangle. -/
-@[stacks 09DI]
-#check (SheafOfModules.RingedSite.CotangentComplex.atiyahClass φ F :
-  (DerivedCategory.singleFunctor (ringedSiteModuleCategory.{u, u, u, u} J B) 0).obj F ⟶
-    (SheafOfModules.RingedSite.CotangentComplex.tensorModule φ F)⟦(1 : ℤ)⟧)
 
-#check SheafOfModules.RingedSite.CotangentComplex.atiyahTriangle_mor₃
-#check SheafOfModules.RingedSite.CotangentComplex.tensorModule

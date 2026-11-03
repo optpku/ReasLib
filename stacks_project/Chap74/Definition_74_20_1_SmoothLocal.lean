@@ -29,9 +29,3 @@ universe u
 
 noncomputable section
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.existsSmoothSquareAt :
-    {S : AlgebraicGeometry.Scheme.{u}} →
-      CategoryTheory.MorphismProperty (AlgebraicGeometry.AlgebraicSpace S) →
-        {X Y : AlgebraicGeometry.AlgebraicSpace S} →
-          (X ⟶ Y) → AlgebraicGeometry.AlgebraicSpace.Points X → Prop)

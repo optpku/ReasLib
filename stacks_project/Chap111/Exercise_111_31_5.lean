@@ -16,10 +16,6 @@ universe u
 
 /- Exercise 111.31.5 (1): over an algebraically closed field, regular functions on affine
 space are polynomial. -/
-@[stacks 078W] #check (MvPolynomial.isPolynomial_of_isRegular_univ :
-  ∀ {k : Type u} [Field k] [IsAlgClosed k] {n : ℕ}
-    (φ : ∀ (x : (Set.univ : Set (Fin n → k))), k),
-    MvPolynomial.IsRegular φ → MvPolynomial.IsPolynomial φ)
 
 /- Exercise 111.31.5 (2): every function on a Zariski locally closed affine subset over a
 finite field is regular. -/

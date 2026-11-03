@@ -13,23 +13,12 @@ import StacksCheckRecall
 
 /- Lemma 27.13.3: Projective `n`-space over `ℤ` is covered by the standard coordinate opens
 `D₊(T_i)`, and each such open is isomorphic to affine `n`-space over `ℤ`. -/
-@[stacks 01NG] #check
-  (AlgebraicGeometry.ProjectiveSpace.iSup_coordinateBasicOpen_eq_top (R := ℤ) :
-    ∀ n : ℕ,
-      (⨆ i : Fin (n + 1),
-        (AlgebraicGeometry.ProjectiveSpace.coordinateBasicOpen (R := ℤ) n i :
-          (AlgebraicGeometry.ProjectiveSpace.scheme ℤ n).Opens)) = ⊤)
 
 variable (n : ℕ) (i : Fin (n + 1))
 
 #check
   (HomogeneousLocalization.homogeneousLocalizationCommRing :
     CommRing (AlgebraicGeometry.ProjectiveSpace.coordinateAway (R := ℤ) n i))
-
-#check
-  (AlgebraicGeometry.ProjectiveSpace.coordinate_mem_grading_one (R := ℤ) n i :
-    AlgebraicGeometry.ProjectiveSpace.coordinate (R := ℤ) n i ∈
-      AlgebraicGeometry.ProjectiveSpace.grading ℤ n 1)
 
 #check
   (AlgebraicGeometry.ProjectiveSpace.dehomogenizeAt

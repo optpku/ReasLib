@@ -19,13 +19,4 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 variable {S : Scheme.{u}}
 
-/-- For a quasi-compact and quasi-separated morphism of algebraic spaces, the canonical
-projection-formula mate is an isomorphism on derived modules with quasi-coherent cohomology. -/
-@[stacks 08IN]
-theorem isIso_projectionFormula {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f]
-    (E : DerivedQCoh X) (K : DerivedQCoh Y) :
-    IsIso (leftMate f E.obj K.obj) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

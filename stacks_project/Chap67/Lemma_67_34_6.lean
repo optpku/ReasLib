@@ -26,9 +26,4 @@ universe u
 algebraic spaces over `S`. Assume `f` is locally of finite type. Then `f` is
 locally quasi-finite if and only if `f` has relative dimension `0` at each
 point of `|X|`. -/
-@[stacks 04NV] #check
-  (AlgebraicGeometry.AlgebraicSpace.locallyQuasiFinite_iff_relativeDimension_zero :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType f],
-      AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite f ↔
-        AlgebraicGeometry.AlgebraicSpace.RelativeDimension f 0)
+

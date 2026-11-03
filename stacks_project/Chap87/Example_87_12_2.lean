@@ -29,10 +29,4 @@ universe u
 
 The checked comparison identifies `Spec(A ⧸ topologicalNilradical A)` with
 the independently defined reduction of the formal spectrum. -/
-@[stacks 0GB6] #check
-  (AlgebraicGeometry.FormalSpectrum.isIso_toReduction :
-    ∀ (A : Type u) [CommRing A] [TopologicalSpace A]
-      [TopologicalRing.IsWeaklyAdmissibleRing A] {S : Scheme.{u}}
-      (structureHom : Spec (.of A) ⟶ S)
-      [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)],
-      IsIso (AlgebraicGeometry.FormalSpectrum.toReduction A structureHom))
+

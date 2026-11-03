@@ -31,25 +31,4 @@ namespace CochainComplex.ProjectiveMinus
 
 variable {R : Type u} [CommRing R]
 
-/-- Package a supplied bounded-above termwise finite-projective module complex as a
-`ProjectiveMinus` model, in the context of Stacks `0643`. -/
-@[stacks 0643 "contextual bounded-above projective source packaging from finite projectivity"]
-noncomputable def ofFiniteProjective
-    (P : CochainComplex (ModuleCat R) ℤ)
-    (hP : CochainComplex.minus (ModuleCat R) P)
-    (hPfp : P.IsTermwiseFiniteProjective) :
-    CochainComplex.ProjectiveMinus (ModuleCat R) :=
-  ⟨⟨P, hP⟩, hPfp.projectiveObject⟩
-
-/-- The finite-free specialization of the contextual bounded-above projective model packaging
-in `ofFiniteProjective` (Stacks `0643`). -/
-@[stacks 0643 "contextual bounded-above projective source packaging from finite freeness"]
-noncomputable def ofFiniteFree
-    (P : CochainComplex (ModuleCat R) ℤ)
-    (hP : CochainComplex.minus (ModuleCat R) P)
-    (hPfree : P.IsTermwiseFiniteFree) :
-    CochainComplex.ProjectiveMinus (ModuleCat R) :=
-  ofFiniteProjective P hP
-    (HomologicalComplex.IsTermwiseFiniteProjective.of_finiteFree hPfree)
-
 end CochainComplex.ProjectiveMinus

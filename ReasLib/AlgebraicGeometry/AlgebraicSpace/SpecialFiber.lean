@@ -37,10 +37,4 @@ abbrev specQuotientι (I : Ideal A) :
   let q := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
   SchemeRealization.ofOverMap (Over.homMk q (Category.comp_id q))
 
-/-- The special fibre `X ×_{Spec A} Spec(A ⧸ I)`, viewed as an algebraic space
-over `Spec A`. -/
-abbrev fiberOverQuotient (I : Ideal A) (X : AlgebraicSpace (Spec (CommRingCat.of A))) :
-    AlgebraicSpace (Spec (CommRingCat.of A)) :=
-  pullback (SchemeRealization.toBase X) (specQuotientι I)
-
 end AlgebraicGeometry.AlgebraicSpace

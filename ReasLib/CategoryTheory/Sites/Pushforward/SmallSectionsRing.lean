@@ -43,38 +43,4 @@ instance ringSheafSectionSmall (F : Sheaf J RingCat.{w}) (Y : Dᵒᵖ) :
     (Small.{w} (StructuredArrow.proj Y G.op ⋙
       ((sheafCompose J (forget RingCat.{w})).obj F).obj).sections)
 
-/-- Ring transposition keeps the actual counit and native pointwise universal lift. -/
-def sheafPushforwardRingOfSmallSectionsHomEquiv
-    (F : Sheaf J RingCat.{w}) (N : Sheaf K RingCat.{w}) :
-    (N ⟶ (sheafPushforwardRingOfSmallSections G J K).obj F) ≃
-      ((G.sheafPushforwardContinuous RingCat.{w} J K).obj N ⟶ F) where
-  toFun η := ObjectProperty.homMk
-    (whiskerLeft G.op η.hom ≫ pointwiseRightKanExtensionCounit G.op F.obj)
-  invFun η := ObjectProperty.homMk
-    ((pointwiseRightKanExtension G.op F.obj).liftOfIsRightKanExtension
-      (pointwiseRightKanExtensionCounit G.op F.obj) N.obj η.hom)
-  left_inv := sorry
-  right_inv := sorry
-
-def sheafPushforwardRingOfSmallSectionsAdjunction :
-    G.sheafPushforwardContinuous RingCat.{w} J K ⊣ sheafPushforwardRingOfSmallSections G J K :=
-  Adjunction.mkOfHomEquiv
-    { homEquiv := fun N F ↦ (sheafPushforwardRingOfSmallSectionsHomEquiv G J K F N).symm
-      homEquiv_naturality_left_symm := sorry
-      homEquiv_naturality_right := sorry }
-
-/-- Forgetting rings compares the actual per-sheaf Kan extensions with native hom and inv maps. -/
-def sheafPushforwardRingOfSmallSectionsForgetIso :
-    sheafPushforwardRingOfSmallSections G J K ⋙ sheafCompose K (forget RingCat.{w}) ≅
-      sheafCompose J (forget RingCat.{w}) ⋙ sheafPushforwardOfSmallSections G J K :=
-  NatIso.ofComponents
-    (fun F ↦
-      { hom := ObjectProperty.homMk
-          ((forget RingCat.{w}).pointwiseRightKanExtensionCompIsoOfPreserves F.obj G.op).hom
-        inv := ObjectProperty.homMk
-          ((forget RingCat.{w}).pointwiseRightKanExtensionCompIsoOfPreserves F.obj G.op).inv
-        hom_inv_id := sorry
-        inv_hom_id := sorry })
-    sorry
-
 end CategoryTheory.Functor

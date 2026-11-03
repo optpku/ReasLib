@@ -22,15 +22,5 @@ namespace AlgebraicGeometry.PuncturedSpectrum
   ∀ (A : Type u) [CommRing A] [IsLocalRing A], Prop)
 
 /- Compatibility check for the local purity extension criterion. -/
-#check (AlgebraicGeometry.PuncturedSpectrum.hasPurity_iff :
-  ∀ (A : Type u) [CommRing A] [IsLocalRing A],
-    AlgebraicGeometry.PuncturedSpectrum.HasPurity A ↔
-      ∀ V : AlgebraicGeometry.Scheme.FiniteEtale
-          (AlgebraicGeometry.PuncturedSpectrum.scheme A),
-        ∃ Y : AlgebraicGeometry.Scheme.FiniteEtale
-            (AlgebraicGeometry.Spec (CommRingCat.of A)),
-          Nonempty
-            ((AlgebraicGeometry.Scheme.finiteEtaleBaseChange
-              (AlgebraicGeometry.PuncturedSpectrum.puncturedOpen A).ι).obj Y ≅ V))
 
 end AlgebraicGeometry.PuncturedSpectrum

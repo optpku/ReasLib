@@ -27,20 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- A finite-type quasicoherent module which is flat over a scheme morphism and has full support
-forces the morphism to lift generalizations. -/
-theorem generalizingMap_of_flatOver_of_moduleSupport_eq_univ
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (ℱ : X.Modules)
-    [ℱ.IsQuasicoherent] [ℱ.IsFiniteType]
-    (hsupp : moduleSupport ℱ = Set.univ) (hflat : flatOver ℱ f) :
-    topologically GeneralizingMap f := sorry
-
-/-- A locally finitely presented scheme morphism admitting a relatively flat finite-type
-quasicoherent module of full support is universally open. -/
-theorem universallyOpen_of_flatOver_of_moduleSupport_eq_univ
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (ℱ : X.Modules)
-    [ℱ.IsQuasicoherent] [ℱ.IsFiniteType] [LocallyOfFinitePresentation f]
-    (hsupp : moduleSupport ℱ = Set.univ) (hflat : flatOver ℱ f) :
-    UniversallyOpen f := sorry
-
 end AlgebraicGeometry.Scheme.Modules

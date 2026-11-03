@@ -23,8 +23,4 @@ universe u
 
 /- Lemma 93.8.4
 In Example 93.8.1 let `P` be a smooth `k`-algebra. Then `T Def_P = (0)`. -/
-@[stacks 0DZL] #check (FlatAlgebraCat.eq_trivialTangent :
-  ∀ (Λ k : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
-    [Module.Finite Λ k] (P : Type u) [CommRing P] [Algebra k P] [Algebra.Smooth k P]
-    (x : CategoryTheory.Functor.tangentSpace (FlatAlgebraCat.deformationForget Λ k P)),
-    x = FlatAlgebraCat.trivialTangent Λ k P)
+

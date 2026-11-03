@@ -20,5 +20,4 @@ import StacksCheckRecall
 universe u v
 
 /- The source item is a canonical recall; the owner carries the declaration and tag. -/
-@[stacks 061S]
-#check @RingTheory.Sequence.IsQuasiRegular.isRegular_of_mem_maximalIdeal
+

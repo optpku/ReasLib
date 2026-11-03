@@ -19,10 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An étale morphism of algebraic spaces has relative dimension zero. -/
-@[instance]
-theorem relativeDimension_zero_of_etale {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [Etale f] : RelativeDimension f 0 :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

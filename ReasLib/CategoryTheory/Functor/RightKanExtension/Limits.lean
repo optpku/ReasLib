@@ -129,18 +129,6 @@ theorem map_app (η : K ⟶ K') (j : J) :
 
 namespace map
 
-/-- The diagram map induced by an identity natural transformation is the identity. -/
-@[simp, stacks 018C "identity map of chosen-right-Kan-extension diagrams"]
-theorem id (K₁ : J ⥤ (A ⥤ C)) [∀ j, L.HasRightKanExtension (K₁.obj j)] :
-    diagram.map L (𝟙 K₁) = 𝟙 (diagram L K₁) := sorry
-
-/-- Maps of chosen-right-Kan-extension diagrams preserve composition. -/
-@[stacks 018C "composition of maps of chosen-right-Kan-extension diagrams"]
-theorem comp {K'' : J ⥤ (A ⥤ C)}
-    [∀ j, L.HasRightKanExtension (K''.obj j)]
-    (η : K ⟶ K') (θ : K' ⟶ K'') :
-    diagram.map L (η ≫ θ) = diagram.map L η ≫ diagram.map L θ := sorry
-
 end map
 end diagram
 
@@ -278,21 +266,6 @@ noncomputable def iso :
   IsLimit.conePointUniqueUpToIso (isLimit L K)
     (CategoryTheory.Limits.limit.isLimit (diagram L K))
 
-/-- The forward limit comparison followed by a projection is the map induced by the source
-limit projection. -/
-@[reassoc (attr := simp), stacks 018C "right Kan extension limit comparison on projections",
-  stacks 018D "right Kan extension pullback comparison on projections"]
-theorem iso_hom_π (j : J) :
-    (iso L K).hom ≫ Limits.limit.π (diagram L K) j =
-      map L (Limits.limit.π K j) := sorry
-
-/-- The inverse limit comparison recovers each chosen target-limit projection. -/
-@[reassoc (attr := simp), stacks 018C "inverse right Kan extension limit comparison on projections",
-  stacks 018D "inverse right Kan extension pullback comparison on projections"]
-theorem iso_inv_π (j : J) :
-    (iso L K).inv ≫ map L (Limits.limit.π K j) =
-      Limits.limit.π (diagram L K) j := sorry
-
 section Naturality
 
 variable {K₁ K₂ : J ⥤ (A ⥤ C)} [HasLimit K₁] [HasLimit K₂]
@@ -300,20 +273,6 @@ variable [∀ j, L.HasRightKanExtension (K₁.obj j)]
 variable [∀ j, L.HasRightKanExtension (K₂.obj j)]
 variable [L.HasRightKanExtension (Limits.limit K₁)]
 variable [L.HasRightKanExtension (Limits.limit K₂)]
-
-/-- The forward right Kan extension limit comparison is natural in the source diagram. -/
-@[reassoc, stacks 018C "naturality of the right Kan extension limit comparison",
-  stacks 018D "naturality of the right Kan extension pullback comparison"]
-theorem iso_hom_naturality (η : K₁ ⟶ K₂) :
-    map L (Limits.limMap η) ≫ (iso L K₂).hom =
-      (iso L K₁).hom ≫ Limits.limMap (diagram.map L η) := sorry
-
-/-- The inverse right Kan extension limit comparison is natural in the source diagram. -/
-@[reassoc, stacks 018C "naturality of the inverse right Kan extension limit comparison",
-  stacks 018D "naturality of the inverse right Kan extension pullback comparison"]
-theorem iso_inv_naturality (η : K₁ ⟶ K₂) :
-    Limits.limMap (diagram.map L η) ≫ (iso L K₂).inv =
-      (iso L K₁).inv ≫ map L (Limits.limMap η) := sorry
 
 end Naturality
 
@@ -424,34 +383,6 @@ noncomputable def iso :
   IsLimit.conePointUniqueUpToIso (isLimit L F G)
     (CategoryTheory.Limits.limit.isLimit
       (Limits.pair (L.rightKanExtension F) (L.rightKanExtension G)))
-
-/-- The hom of the product comparison followed by the first projection is the right Kan
-extension map induced by the source first projection. -/
-@[reassoc (attr := simp), stacks 018C "product comparison on the first projection"]
-theorem iso_hom_fst :
-    (iso L F G).hom ≫ Limits.prod.fst =
-      map L (Limits.prod.fst : F ⨯ G ⟶ F) := sorry
-
-/-- The hom of the product comparison followed by the second projection is the right Kan
-extension map induced by the source second projection. -/
-@[reassoc (attr := simp), stacks 018C "product comparison on the second projection"]
-theorem iso_hom_snd :
-    (iso L F G).hom ≫ Limits.prod.snd =
-      map L (Limits.prod.snd : F ⨯ G ⟶ G) := sorry
-
-/-- The inverse product comparison followed by the map induced by the source first projection
-recovers the chosen target first projection. -/
-@[reassoc (attr := simp), stacks 018C "inverse product comparison on the first projection"]
-theorem iso_inv_fst :
-    (iso L F G).inv ≫ map L (Limits.prod.fst : F ⨯ G ⟶ F) =
-      Limits.prod.fst := sorry
-
-/-- The inverse product comparison followed by the map induced by the source second projection
-recovers the chosen target second projection. -/
-@[reassoc (attr := simp), stacks 018C "inverse product comparison on the second projection"]
-theorem iso_inv_snd :
-    (iso L F G).inv ≫ map L (Limits.prod.snd : F ⨯ G ⟶ G) =
-      Limits.prod.snd := sorry
 
 end prod
 
@@ -577,34 +508,6 @@ noncomputable def iso :
       Limits.pullback (map L f) (map L g) :=
   IsLimit.conePointUniqueUpToIso (isLimit L f g)
     (Limits.pullback.isLimit (map L f) (map L g))
-
-/-- The hom of the pullback comparison followed by the first projection is the right Kan
-extension map induced by the source first projection. -/
-@[reassoc (attr := simp), stacks 018D "pullback comparison on the first projection"]
-theorem iso_hom_fst :
-    (iso L f g).hom ≫ Limits.pullback.fst (map L f) (map L g) =
-      map L (Limits.pullback.fst f g) := sorry
-
-/-- The hom of the pullback comparison followed by the second projection is the right Kan
-extension map induced by the source second projection. -/
-@[reassoc (attr := simp), stacks 018D "pullback comparison on the second projection"]
-theorem iso_hom_snd :
-    (iso L f g).hom ≫ Limits.pullback.snd (map L f) (map L g) =
-      map L (Limits.pullback.snd f g) := sorry
-
-/-- The inverse pullback comparison followed by the map induced by the source first projection
-recovers the chosen target first projection. -/
-@[reassoc (attr := simp), stacks 018D "inverse pullback comparison on the first projection"]
-theorem iso_inv_fst :
-    (iso L f g).inv ≫ map L (Limits.pullback.fst f g) =
-      Limits.pullback.fst (map L f) (map L g) := sorry
-
-/-- The inverse pullback comparison followed by the map induced by the source second projection
-recovers the chosen target second projection. -/
-@[reassoc (attr := simp), stacks 018D "inverse pullback comparison on the second projection"]
-theorem iso_inv_snd :
-    (iso L f g).inv ≫ map L (Limits.pullback.snd f g) =
-      Limits.pullback.snd (map L f) (map L g) := sorry
 
 end pullback
 

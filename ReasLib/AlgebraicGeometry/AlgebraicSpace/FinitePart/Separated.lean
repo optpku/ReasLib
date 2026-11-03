@@ -31,23 +31,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.FinitePart
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
-/-- The structure morphism of the finite part of a separated, flat, locally
-finitely presented morphism of algebraic spaces is separated. -/
-instance instSeparated_spaceHom (f : X ⟶ Y) [Separated f] [Flat f]
-    [LocallyOfFinitePresentation f] : Separated (spaceHom f) :=
-  sorry
-
-/-- The structure morphism of the finite part of a separated, flat, locally
-finitely presented morphism of algebraic spaces is representable by schemes. -/
-theorem relativelyRepresentable_spaceHom (f : X ⟶ Y) [Separated f] [Flat f]
-    [LocallyOfFinitePresentation f] :
-    yoneda.relativelyRepresentable (spaceHom f) :=
-  sorry
-
-/-- The finite part of a separated, flat, locally finitely presented morphism
-of algebraic spaces is a scheme when its target is a scheme. -/
-instance instIsScheme_space (f : X ⟶ Y) [Separated f] [Flat f]
-    [LocallyOfFinitePresentation f] [IsScheme Y] : IsScheme (space f) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.FinitePart

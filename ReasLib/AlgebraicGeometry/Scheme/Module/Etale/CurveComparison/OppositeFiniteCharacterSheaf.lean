@@ -85,41 +85,11 @@ def map {N : Type v} [AddCommGroup N] [Module R N] (f : M →ₗ[R] N) :
 
 variable (G : Type v) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- The contragredient G-action COMMUTES with the right R-action. -/
-def action (N : DiscreteModuleCat R G) : Action (ModuleCat.{max u v} Rᵐᵒᵖ) G where
-  V := ModuleCat.of Rᵐᵒᵖ (Carrier (N.obj.V : Type (max u v)))
-  ρ := { toFun := fun g ↦ ModuleCat.ofHom (map R N.obj.V (N.obj.ρ g⁻¹).hom)
-         map_one' := by sorry
-         map_mul' := by sorry }
-
 variable [Finite R]
 
 /-- Opposite scalars retain the same finite underlying set. -/
 instance oppositeFinite : Finite Rᵐᵒᵖ :=
   Finite.of_injective MulOpposite.unop MulOpposite.unop_injective
-
-/-- Only finite inputs are made discrete here. Their finite character action
-has open stabilizers; no such claim is made for characters of arbitrary
-infinite discrete representations. -/
-def finiteRepresentation
-    (N : (finiteTypeDiscreteModule R G).FullSubcategory) :
-    (finiteTypeDiscreteModule Rᵐᵒᵖ G).FullSubcategory :=
-  ⟨⟨action R G N.obj, by sorry⟩, by sorry⟩
-
-/-- Actual equivariant character precomposition on finite coefficient maps. -/
-def finiteMap {N L : (finiteTypeDiscreteModule R G).FullSubcategory} (f : N ⟶ L) :
-    finiteRepresentation R G L ⟶ finiteRepresentation R G N :=
-  ObjectProperty.homMk (ObjectProperty.homMk
-    { hom := ModuleCat.ofHom (map R N.obj.obj.V f.hom.hom.hom.hom)
-      comm := fun _ ↦ by sorry })
-
-/-- Contravariant finite character functor with opposite, not commuted, scalars. -/
-def finiteFunctor : (finiteTypeDiscreteModule R G).FullSubcategoryᵒᵖ ⥤
-    (finiteTypeDiscreteModule Rᵐᵒᵖ G).FullSubcategory where
-  obj N := finiteRepresentation R G N.unop
-  map f := finiteMap R G f.unop
-  map_id := by sorry
-  map_comp := by sorry
 
 end ActualOppositeCharacter
 
@@ -129,27 +99,5 @@ variable (R : Type (u + 1)) [Ring R] [Finite R]
 variable [HasWeakSheafify X.smallEtaleTopology (ModuleCat.{u + 1} Rᵐᵒᵖ)]
 variable [∀ U : X.Etale, HasWeakSheafify (X.smallEtaleTopology.over U) (ModuleCat.{u + 1} Rᵐᵒᵖ)]
 variable (x : GeometricPoint X)
-variable (N : (finiteTypeDiscreteModule R (Aut (GeometricPoint.finiteFiber x))).FullSubcategory)
-
-/-- Published inverse applied functorially to the actual opposite-coefficient
-character representation, including all coefficient morphisms. -/
-def functor :=
-  ActualOppositeCharacter.finiteFunctor R (Aut (GeometricPoint.finiteFiber x)) ⋙
-    (finiteTypeLocallyConstantModule_equivalence_finitePi1LambdaModules Rᵐᵒᵖ x).inverse
-
-/-- The actual right-coefficient character sheaf via the PUBLISHED Chap59
-germ/transported-module inverse. This is the character coefficient before
-the separate cyclotomic Tate twist, not a claimed duality isomorphism. -/
-def associated :=
-  (finiteTypeLocallyConstantModule_equivalence_finitePi1LambdaModules Rᵐᵒᵖ x).inverse.obj
-    (ActualOppositeCharacter.finiteRepresentation R (Aut (GeometricPoint.finiteFiber x)) N)
-
-/-- Its stalk identification is the published counit, with its actual
-linear equivariant germ maps, not a chosen isomorphism. -/
-def stalkIso :
-    (finiteTypeLocallyConstantModule_equivalence_finitePi1LambdaModules Rᵐᵒᵖ x).functor.obj
-      (associated R x N) ≅
-    ActualOppositeCharacter.finiteRepresentation R (Aut (GeometricPoint.finiteFiber x)) N :=
-  (finiteTypeLocallyConstantModule_equivalence_finitePi1LambdaModules Rᵐᵒᵖ x).counitIso.app _
 
 end ActualOppositeCharacterSheaf

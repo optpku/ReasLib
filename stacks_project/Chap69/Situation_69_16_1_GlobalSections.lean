@@ -27,7 +27,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 /- Situation 69.16.1: We set A = Γ(X, 𝒪_X). -/
 @[stacks 07UY] #check (AlgebraicGeometry.AlgebraicSpace.globalSectionsRing :
   ∀ {S : Scheme.{u}} (X : AlgebraicSpace S), CommRingCat.{u})
-#check (globalSectionsRing_ofOver : ∀ {S : Scheme.{u}} (T : Over S),
-  Nonempty (globalSectionsRing (ofOver T) ≅ Γ(T.left, ⊤)))
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -35,63 +35,6 @@ namespace ObjectProperty.FullSubbicategory
 variable {P : ObjectProperty (BasedCategory.{vS, w} C)}
 variable {X Y : P.FullSubbicategory}
 
-/-- Lift explicit based quasi-inverse data for an owner morphism to an equivalence in any full
-subbicategory of `BasedCategory C`.
-
-The ambient bicategorical equivalence is owned by `BasedFunctor.QuasiInverse.toEquivalence`; the
-full-subbicategory lift retains that data without selecting a second inverse. -/
-noncomputable def equivalenceOfQuasiInverse
-    (F : X ⟶ Y) (e : BasedFunctor.QuasiInverse F.hom) :
-    X ≌ Y :=
-  equivalenceOfAmbient e.toEquivalence
-
-/-- The forward morphism of `equivalenceOfQuasiInverse` is the supplied owner morphism. -/
-@[simp]
-theorem equivalenceOfQuasiInverse.hom
-    (F : X ⟶ Y) (e : BasedFunctor.QuasiInverse F.hom) :
-    (equivalenceOfQuasiInverse F e).hom = F := rfl
-
-/-- The inverse morphism of `equivalenceOfQuasiInverse` is the induced lift of the supplied
-based quasi-inverse. -/
-@[simp]
-theorem equivalenceOfQuasiInverse.inv
-    (F : X ⟶ Y) (e : BasedFunctor.QuasiInverse F.hom) :
-    (equivalenceOfQuasiInverse F e).inv =
-      Bicategory.InducedBicategory.mkHom e.inverse := rfl
-
-/-- Interpret an owner morphism whose underlying based functor is an equivalence as an equivalence
-in the full subbicategory. -/
-noncomputable def asEquivalence
-    (F : X ⟶ Y) [BasedFunctor.IsEquivalence F.hom] :
-    X ≌ Y :=
-  equivalenceOfQuasiInverse F F.hom.asQuasiInverse
-
-/-- Package an explicit proof of equivalence of the underlying based functor without introducing
-a local instance. -/
-noncomputable def asEquivalenceOf
-    (F : X ⟶ Y) (h : BasedFunctor.IsEquivalence F.hom) :
-    X ≌ Y :=
-  equivalenceOfAmbient (F.hom.asEquivalenceOf h)
-
-/-- The forward morphism of `asEquivalence` is the supplied owner morphism. -/
-@[simp]
-theorem asEquivalence.hom
-    (F : X ⟶ Y) [BasedFunctor.IsEquivalence F.hom] :
-    (asEquivalence F).hom = F := rfl
-
-/-- The inverse morphism of `asEquivalence` is the induced lift of the canonical based inverse. -/
-@[simp]
-theorem asEquivalence.inv
-    (F : X ⟶ Y) [BasedFunctor.IsEquivalence F.hom] :
-    (asEquivalence F).inv =
-      Bicategory.InducedBicategory.mkHom F.hom.inv := rfl
-
-/-- The forward morphism of `asEquivalenceOf` is the supplied owner morphism. -/
-@[simp]
-theorem asEquivalenceOf.hom
-    (F : X ⟶ Y) (h : BasedFunctor.IsEquivalence F.hom) :
-    (asEquivalenceOf F h).hom = F := rfl
-
 /-- An owner morphism whose underlying based functor is an equivalence occurs as the forward
 morphism of a bicategorical equivalence. -/
 theorem exists_equivalence_of_isEquivalence

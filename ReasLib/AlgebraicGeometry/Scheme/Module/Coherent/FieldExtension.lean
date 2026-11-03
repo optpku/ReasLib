@@ -26,12 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules.FieldExtension
 
-/-- Pullback along a field extension preserves coherence for coherent modules on schemes proper
-over the base field. -/
-instance baseChange_isCoherent
-    {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f]
-    (ℱ : X.Modules) [ℱ.IsCoherent] :
-    (Scheme.Modules.FieldExtension.baseChange k K f ℱ).IsCoherent := sorry
-
 end AlgebraicGeometry.Scheme.Modules.FieldExtension

@@ -28,18 +28,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace ArtinianLocalAlgCat
 
-/-- A morphism is an essential surjection exactly when its induced square-quotient map is. -/
-theorem isEssentialSurjection_iff_modSquare {B A : ArtinianLocalAlgCat Λ k} (f : B ⟶ A) :
-    IsEssentialSurjection f ↔ IsEssentialSurjection (modSquareMap f) := sorry
-
-/-- A morphism is an essential surjection exactly when its induced relative-quotient map is. -/
-theorem isEssentialSurjection_iff_modRelative {B A : ArtinianLocalAlgCat Λ k} (f : B ⟶ A) :
-    IsEssentialSurjection f ↔ IsEssentialSurjection (modRelativeMap f) := sorry
-
-/-- Essential surjectivity of the square-quotient map is equivalent to that of the relative map. -/
-theorem isEssentialSurjection_modSquare_iff_modRelative {B A : ArtinianLocalAlgCat Λ k}
-    (f : B ⟶ A) :
-    IsEssentialSurjection (modSquareMap f) ↔ IsEssentialSurjection (modRelativeMap f) :=
-  sorry
-
 end ArtinianLocalAlgCat

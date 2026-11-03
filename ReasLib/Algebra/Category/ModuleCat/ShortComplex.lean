@@ -56,16 +56,4 @@ noncomputable def prodIso (s : S.Splitting) :
     ModuleCat.of R (S.X₁ × S.X₃) ≅ S.X₂ :=
   (s.isoBinaryBiproduct ≪≫ ModuleCat.biprodIsoProd S.X₁ S.X₃).symm
 
-/-- The left product inclusion followed by the splitting product isomorphism is the first map of
-the short complex. -/
-@[reassoc (attr := simp), stacks 010G "left inclusion of a module splitting"]
-theorem inl_prodIso_hom (s : S.Splitting) :
-    ModuleCat.ofHom (LinearMap.inl R S.X₁ S.X₃) ≫ s.prodIso.hom = S.f := sorry
-
-/-- The right product inclusion followed by the splitting product isomorphism is the chosen
-section of the second map. -/
-@[reassoc (attr := simp), stacks 010G "right inclusion of a module splitting"]
-theorem inr_prodIso_hom (s : S.Splitting) :
-    ModuleCat.ofHom (LinearMap.inr R S.X₁ S.X₃) ≫ s.prodIso.hom = s.s := sorry
-
 end CategoryTheory.ShortComplex.Splitting

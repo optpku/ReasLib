@@ -22,15 +22,5 @@ kernel, a finite-type flat `A`-algebra `B`, and a multiplicative subset
 `S ⊆ B` such that if `Spec(B) ⟶ Spec(A)` is not syntomic at `q` then
 `S ∩ q = ∅`, `B` has a flat lift to `A'` if and only if `Localization S`
 has a flat lift to `A'`. -/
-@[stacks 0DZ7]
-#check (Algebra.NilpotentLift.existsFlatLift_iff_existsFlatLift_localization :
-  ∀ {A' A B : Type u} [CommRing A'] [CommRing A] [CommRing B]
-    [Algebra A' A] [Algebra A B] [IsNoetherianRing A'] [IsNoetherianRing A]
-    [Algebra.FiniteType A B] [Module.Flat A B]
-    (hsurj : Function.Surjective (algebraMap A' A))
-    (hker : IsNilpotent (RingHom.ker (algebraMap A' A)))
-    (S : Submonoid B) (hsyn : (algebraMap A B).SyntomicAtPrimesMeeting S),
-    Algebra.NilpotentLift.existsFlatLift A' A B ↔
-      Algebra.NilpotentLift.existsFlatLift A' A (Localization S))
 
 end

@@ -18,6 +18,5 @@ interface, with its canonical Hom-presheaf base-change calculation.
 
 @[expose] public section
 
-#check @CategoryTheory.Pseudofunctor.PresheafHom.BaseChange.Inv.identitySlice
 #check @CategoryTheory.GrothendieckTopology.LocalizedHom.evalEquiv
 #check @CategoryTheory.GrothendieckTopology.LocalizedHom.terminalEquiv

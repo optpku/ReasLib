@@ -25,13 +25,4 @@ universe u v
 
 namespace AlgebraicGeometry.RelativelyAmple
 
-/-- An invertible module is relatively ample if and only if each of its canonical base
-changes along an fpqc covering family is relatively ample. -/
-theorem iff_forall_baseChange_of_fpqcCovering
-    {X S : Scheme.{u}} (f : X ⟶ S) (L : X.Modules) [L.Invertible]
-    {ι : Type v} (family : ι → Over S) (hfamily : Scheme.FpqcCovering family) :
-    RelativelyAmple f L ↔
-      ∀ i : ι, RelativelyAmple (pullback.snd f (family i).hom)
-        (Scheme.Modules.baseChangeModule f (family i).hom L) := sorry
-
 end AlgebraicGeometry.RelativelyAmple

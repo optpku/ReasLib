@@ -336,14 +336,4 @@ instance sheafificationRelocalization_isCocontinuous (G : Cᵒᵖ ⥤ Type (max 
               (X := (sheafificationRelocalization J G).obj U) S))
     rwa [heq] at h
 
-/-- Sheaf pushforward along sheafification relocalization is an equivalence, so
-`Sh(C / G)` identifies with the localization of `Sh(C)` at `G#`. -/
-instance sheafificationRelocalization_sheafPushforward_isEquivalence
-    (G : Cᵒᵖ ⥤ Type (max w v)) :
-    ((sheafificationRelocalization J G).sheafPushforwardContinuous (Type (max w v))
-        (localizationSite J G)
-        (localizationSite J
-          ((presheafToSheaf J (Type (max w v))).obj G).obj)).IsEquivalence :=
-  sorry
-
 end CategoryTheory.Presheaf

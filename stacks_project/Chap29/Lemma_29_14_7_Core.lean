@@ -16,7 +16,6 @@ API. The source-facing conditions become `RingHom.IsIsoOnLocalRings`,
 `RingHom.TargetIsNoetherian`, respectively.
 -/
 recall RingHom.IsIsoOnLocalRings
-recall RingHom.IsIsoOnLocalRings.propertyIsLocal
-recall RingHom.locallyStandardOpenImmersion_propertyIsLocal
+
 recall RingHom.TargetIsNoetherian
-recall RingHom.TargetIsNoetherian.propertyIsLocal
+

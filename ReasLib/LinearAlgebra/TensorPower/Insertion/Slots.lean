@@ -71,16 +71,6 @@ abbrev insertAux {n : ℕ} (p : SlotPair (n + 2)) (x y : M) (m : Fin n → M) :
 def insert (n : ℕ) (p : SlotPair n) (x y : M) (m : Fin (n - 2) → M) : Fin n → M :=
   insertAux (castPair p) x y m ∘ Fin.cast (castEq p)
 
-/-- The inserted family takes the prescribed value in its first distinguished slot. -/
-@[simp]
-theorem insert_apply_left (n : ℕ) (p : SlotPair n) (x y : M) (m : Fin (n - 2) → M) :
-    insert n p x y m p.1.1 = x := sorry
-
-/-- The inserted family takes the prescribed value in its second distinguished slot. -/
-@[simp]
-theorem insert_apply_right (n : ℕ) (p : SlotPair n) (x y : M) (m : Fin (n - 2) → M) :
-    insert n p x y m p.1.2 = y := sorry
-
 /-- Delete the two distinguished slots from a family in normalized degree `n + 2`. -/
 abbrev deleteAux {n : ℕ} (p : SlotPair (n + 2)) (v : Fin (n + 2) → M) : Fin n → M :=
   ((leftSlotCast p).predAbove (rightSlot p)).removeNth ((leftSlot p).removeNth v)
@@ -89,19 +79,6 @@ abbrev deleteAux {n : ℕ} (p : SlotPair (n + 2)) (v : Fin (n + 2) → M) : Fin 
 @[stacks 00DP "canonical arbitrary-degree two-slot deletion"]
 def delete (n : ℕ) (p : SlotPair n) (v : Fin n → M) : Fin (n - 2) → M :=
   deleteAux (castPair p) (v ∘ Fin.cast (castEq p).symm)
-
-/-- Deleting the two entries just inserted recovers the original family. -/
-@[simp]
-theorem delete_insert (n : ℕ) (p : SlotPair n) (x y : M) (m : Fin (n - 2) → M) :
-    delete n p (insert n p x y m) = m := sorry
-
-/-- Deleting and reinserting the selected entries recovers the original family. -/
-theorem insert_delete (n : ℕ) (p : SlotPair n) (v : Fin n → M) :
-    insert n p (v p.1.1) (v p.1.2) (delete n p v) = v := sorry
-
-/-- The second slot is the `succAbove` image of its normalized index after deleting the first. -/
-theorem rightSlot_eq_left_succAbove_predAbove {n : ℕ} (p : SlotPair (n + 2)) :
-    rightSlot p = (leftSlot p).succAbove ((leftSlotCast p).predAbove (rightSlot p)) := sorry
 
 /-- The multilinear insertion map in normalized degree. -/
 @[stacks 00DP]
@@ -124,16 +101,6 @@ noncomputable def twoSlotMap (n : ℕ) (p : SlotPair n) (x y : M) :
     ⨂[R]^(n - 2) M →ₗ[R] ⨂[R]^n M :=
   (TensorPower.cast R M (castEq p).symm).toLinearMap.comp
     (twoSlotMapAux (n - 2) (castPair p) x y)
-
-/-- Evaluation of the normalized insertion map on a pure tensor. -/
-theorem twoSlotMapAux_tprod {n : ℕ} (p : SlotPair (n + 2)) (x y : M)
-    (m : Fin n → M) :
-    twoSlotMapAux n p x y (tprod R m) = tprod R (insertAux p x y m) := sorry
-
-/-- Evaluation of the arbitrary-degree insertion map on a pure tensor. -/
-theorem twoSlotMap_tprod (n : ℕ) (p : SlotPair n) (x y : M)
-    (m : Fin (n - 2) → M) :
-    twoSlotMap n p x y (tprod R m) = tprod R (insert n p x y m) := sorry
 
 end
 

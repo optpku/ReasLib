@@ -62,69 +62,17 @@ noncomputable def rightUnitor (F : A ⥤ₑ B) :
 
 namespace hcompIso
 
-/-- The underlying forward transformation of exact-functor horizontal
-composition is the ordinary horizontally composed transformation. -/
-@[simp]
-theorem hom_hom {F G : A ⥤ₑ B} (e : F ≅ G)
-    {H I : B ⥤ₑ C} (f : H ≅ I) :
-    (hcompIso e f).hom.hom = NatTrans.hcomp e.hom.hom f.hom.hom := sorry
-
-/-- The underlying inverse transformation of exact-functor horizontal
-composition is the ordinary horizontally composed inverse. -/
-@[simp]
-theorem inv_hom {F G : A ⥤ₑ B} (e : F ≅ G)
-    {H I : B ⥤ₑ C} (f : H ≅ I) :
-    (hcompIso e f).inv.hom = NatTrans.hcomp e.inv.hom f.inv.hom := sorry
-
 end hcompIso
 
 namespace associator
-
-/-- The underlying forward transformation of the exact associator is the
-ordinary functor associator. -/
-@[simp]
-theorem hom_hom (F : A ⥤ₑ B) (G : B ⥤ₑ C) (H : C ⥤ₑ D) :
-    (associator F G H).hom.hom =
-      (Functor.associator F.obj G.obj H.obj).hom := sorry
-
-/-- The underlying inverse transformation of the exact associator is the
-ordinary inverse associator. -/
-@[simp]
-theorem inv_hom (F : A ⥤ₑ B) (G : B ⥤ₑ C) (H : C ⥤ₑ D) :
-    (associator F G H).inv.hom =
-      (Functor.associator F.obj G.obj H.obj).inv := sorry
 
 end associator
 
 namespace leftUnitor
 
-/-- The underlying forward transformation of the exact left unitor is the
-ordinary left unitor. -/
-@[simp]
-theorem hom_hom (F : A ⥤ₑ B) :
-    (leftUnitor F).hom.hom = (Functor.leftUnitor F.obj).hom := sorry
-
-/-- The underlying inverse transformation of the exact left unitor is the
-ordinary inverse left unitor. -/
-@[simp]
-theorem inv_hom (F : A ⥤ₑ B) :
-    (leftUnitor F).inv.hom = (Functor.leftUnitor F.obj).inv := sorry
-
 end leftUnitor
 
 namespace rightUnitor
-
-/-- The underlying forward transformation of the exact right unitor is the
-ordinary right unitor. -/
-@[simp]
-theorem hom_hom (F : A ⥤ₑ B) :
-    (rightUnitor F).hom.hom = (Functor.rightUnitor F.obj).hom := sorry
-
-/-- The underlying inverse transformation of the exact right unitor is the
-ordinary inverse right unitor. -/
-@[simp]
-theorem inv_hom (F : A ⥤ₑ B) :
-    (rightUnitor F).inv.hom = (Functor.rightUnitor F.obj).inv := sorry
 
 end rightUnitor
 

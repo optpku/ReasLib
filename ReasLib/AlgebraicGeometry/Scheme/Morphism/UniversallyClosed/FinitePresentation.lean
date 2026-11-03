@@ -28,18 +28,4 @@ namespace AlgebraicGeometry.UniversallyClosed
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f]
 
-/-- A quasi-compact morphism is universally closed if and only if its base change along every
-locally finitely presented morphism is a closed map. -/
-theorem iff_isClosedMap_baseChange_of_locallyOfFinitePresentation :
-    AlgebraicGeometry.UniversallyClosed f ↔
-      ∀ ⦃S' : Scheme.{u}⦄ (g : S' ⟶ S), LocallyOfFinitePresentation g →
-        IsClosedMap (pullback.snd f g).base := sorry
-
-/-- A quasi-compact morphism is universally closed if and only if its base change along every
-finite-dimensional relative affine-space projection is a closed map. -/
-theorem iff_isClosedMap_affineSpace_baseChange :
-    AlgebraicGeometry.UniversallyClosed f ↔
-      ∀ n : ℕ,
-        IsClosedMap (pullback.snd f (AffineSpace (ULift.{u} (Fin n)) S ↘ S)).base := sorry
-
 end AlgebraicGeometry.UniversallyClosed

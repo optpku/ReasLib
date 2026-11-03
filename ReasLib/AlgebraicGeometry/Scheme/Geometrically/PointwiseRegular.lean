@@ -42,36 +42,7 @@ class IsGeometricallyRegularAt (f : X ⟶ Spec (CommRingCat.of k)) (x : X) : Pro
         FieldExtension.toSource k K f x' = x →
           IsRegularLocalRing ((FieldExtension.baseChange k K f).presheaf.stalk x')
 
-/-- For a locally Noetherian scheme, geometric regularity at a point is equivalent to the
-regular-stalk condition after every essentially finite-type field extension. -/
-@[stacks 038T]
-theorem isGeometricallyRegularAt_iff {x : X} [IsLocallyNoetherian X] :
-    IsGeometricallyRegularAt f x ↔
-      ∀ (K : Type u) [Field K] [Algebra k K] [Algebra.EssFiniteType k K],
-        ∀ x' : FieldExtension.baseChange k K f,
-          FieldExtension.toSource k K f x' = x →
-            IsRegularLocalRing ((FieldExtension.baseChange k K f).presheaf.stalk x') := sorry
-
 namespace IsGeometricallyRegularAt
-
-/-- For a locally Noetherian scheme, geometric regularity at `x` can be tested after every
-finite purely inseparable extension of the ground field and at every point above `x`. -/
-@[stacks 038U]
-theorem iff_forall_regularStalk_finitePurelyInseparable
-    {x : X} [IsLocallyNoetherian X] :
-    IsGeometricallyRegularAt f x ↔
-      ∀ (K : Type u) [Field K] [Algebra k K] [FiniteDimensional k K]
-        [IsPurelyInseparable k K],
-        ∀ x' : FieldExtension.baseChange k K f,
-          FieldExtension.toSource k K f x' = x →
-            IsRegularLocalRing ((FieldExtension.baseChange k K f).presheaf.stalk x') := sorry
-
-/-- For a locally Noetherian scheme, geometric regularity at `x` is equivalent to geometric
-regularity of its stalk algebra over the ground field. -/
-@[stacks 038U]
-theorem iff_stalk_geometricallyRegular {x : X} [IsLocallyNoetherian X] :
-    IsGeometricallyRegularAt f x ↔
-      Algebra.IsGeometricallyRegular k (stalkAlgOverField f x) := sorry
 
 end IsGeometricallyRegularAt
 
@@ -85,11 +56,5 @@ class IsGeometricallyRegular (f : X ⟶ Spec (CommRingCat.of k)) : Prop where
 instance instIsGeometricallyRegularAt (x : X) [h : IsGeometricallyRegular f] :
     IsGeometricallyRegularAt f x :=
   h.isGeometricallyRegularAt x
-
-/-- For a locally Noetherian scheme, geometric regularity is equivalent to geometric
-regularity at every point. -/
-@[stacks 038T]
-theorem isGeometricallyRegular_iff [IsLocallyNoetherian X] :
-    IsGeometricallyRegular f ↔ ∀ x : X, IsGeometricallyRegularAt f x := sorry
 
 end AlgebraicGeometry.Scheme.Hom

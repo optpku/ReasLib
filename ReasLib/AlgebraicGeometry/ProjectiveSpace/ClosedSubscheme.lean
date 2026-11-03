@@ -56,50 +56,7 @@ def Vanishes
 
 namespace Vanishes
 
-/-- The zero polynomial vanishes on every closed subscheme. -/
-theorem zero
-    (n : ℕ) (Z : (ProjectiveSpace.scheme R n).IdealSheafData)
-    (P : ProjTwistPresentation (ProjectiveSpace.grading R n)) :
-    Vanishes n Z P 0 := sorry
-
-/-- The sum of two polynomials vanishing on a closed subscheme also vanishes there. -/
-theorem add
-    (n : ℕ) (Z : (ProjectiveSpace.scheme R n).IdealSheafData)
-    (P : ProjTwistPresentation (ProjectiveSpace.grading R n))
-    {f g : MvPolynomial (Fin (n + 1)) R}
-    (hf : Vanishes n Z P f) (hg : Vanishes n Z P g) :
-    Vanishes n Z P (f + g) := sorry
-
-/-- A polynomial multiple of a polynomial vanishing on a closed subscheme also vanishes there. -/
-theorem mul_left
-    (n : ℕ) (Z : (ProjectiveSpace.scheme R n).IdealSheafData)
-    (P : ProjTwistPresentation (ProjectiveSpace.grading R n))
-    (a : MvPolynomial (Fin (n + 1)) R) {f : MvPolynomial (Fin (n + 1)) R}
-    (hf : Vanishes n Z P f) :
-    Vanishes n Z P (a • f) := sorry
-
-/-- Every homogeneous component of a polynomial vanishing on a closed subscheme also vanishes
-on that subscheme. -/
-theorem decompose
-    (n : ℕ) (Z : (ProjectiveSpace.scheme R n).IdealSheafData)
-    (P : ProjTwistPresentation (ProjectiveSpace.grading R n))
-    {f : MvPolynomial (Fin (n + 1)) R} (hf : Vanishes n Z P f) (d : ℕ) :
-    Vanishes n Z P
-      (DirectSum.decompose (ProjectiveSpace.grading R n) f d) := sorry
-
 end Vanishes
-
-/-- The homogeneous ideal of polynomials whose homogeneous components restrict to zero on a
-closed subscheme with respect to a chosen twist presentation. -/
-def twistIdeal
-    (n : ℕ) (Z : (ProjectiveSpace.scheme R n).IdealSheafData)
-    (P : ProjTwistPresentation (ProjectiveSpace.grading R n)) :
-    HomogeneousIdeal (ProjectiveSpace.grading R n) where
-  carrier := {f | Vanishes n Z P f}
-  zero_mem' := Vanishes.zero n Z P
-  add_mem' := fun hf hg ↦ Vanishes.add n Z P hf hg
-  smul_mem' := fun a _ hf ↦ Vanishes.mul_left n Z P a hf
-  is_homogeneous' := fun d _ hf ↦ Vanishes.decompose n Z P hf d
 
 /-- A homogeneous ideal cuts out a closed subscheme of standard projective space when, on
 every standard coordinate chart, its ordinary localization equals the chart's defining ideal. -/
@@ -116,15 +73,6 @@ def IdealSpec
       (algebraMap (MvPolynomial (Fin (n + 1)) R)
         (ProjectiveSpace.coordinateLocalizationAway (R := R) n i))
       I.toIdeal
-
-/-- The twist-restriction ideal consists exactly of the polynomials vanishing degreewise on the
-closed subscheme, and its localizations recover the defining ideals on all standard charts. -/
-theorem twistIdeal_spec
-    (n : ℕ) (Z : (ProjectiveSpace.scheme R n).IdealSheafData)
-    (P : ProjTwistPresentation (ProjectiveSpace.grading R n)) :
-    (∀ f : MvPolynomial (Fin (n + 1)) R,
-      f ∈ twistIdeal n Z P ↔ Vanishes n Z P f) ∧
-      IdealSpec n Z (twistIdeal n Z P) := sorry
 
 end
 

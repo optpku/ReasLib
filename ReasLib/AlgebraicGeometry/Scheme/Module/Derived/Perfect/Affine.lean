@@ -21,13 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.tilde
 
-/-- Degreewise affine tilde sheafification preserves and reflects perfectness of a
-cochain complex in the derived category. -/
-theorem isPerfect_iff
-    (A : CommRingCat.{u}) (M : CochainComplex (ModuleCat A) ℤ) :
-    RingedSpace.ModuleDerived.IsPerfect
-        (DerivedCategory.Q.obj
-          (((AlgebraicGeometry.tilde.functor A).mapHomologicalComplex (up ℤ)).obj M)) ↔
-      DerivedCategory.IsPerfect (DerivedCategory.Q.obj M) := sorry
-
 end AlgebraicGeometry.tilde

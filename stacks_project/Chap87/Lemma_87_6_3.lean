@@ -23,11 +23,4 @@ universe u v w
 
 /- Lemma 87.6.3: Let `A → B` and `B → C` be continuous homomorphisms of pre-adic rings.
 If `A → C` is adic, then `B → C` is adic. -/
-@[stacks 0GXB]
-#check
-  (RingHom.IsAdicHom.of_comp :
-    ∀ {A : Type u} {B : Type v} {C : Type w} [CommRing A] [TopologicalSpace A]
-      [TopologicalRing.IsPreadicRing A] [CommRing B] [TopologicalSpace B]
-      [TopologicalRing.IsPreadicRing B] [CommRing C] [TopologicalSpace C]
-      [TopologicalRing.IsPreadicRing C] {φ : A →+* B} {ψ : B →+* C},
-      Continuous φ → Continuous ψ → (ψ.comp φ).IsAdicHom → ψ.IsAdicHom)
+

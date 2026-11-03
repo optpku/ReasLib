@@ -21,5 +21,3 @@ import StacksCheckRecall
 Kähler base-change map supplied by formal smoothness and a surjective target
 map. -/
 
-@[stacks 06A6]
-#check @KaehlerDifferential.mapBaseChange_has_section_of_formallySmooth

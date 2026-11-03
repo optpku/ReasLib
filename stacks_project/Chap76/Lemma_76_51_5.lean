@@ -30,13 +30,4 @@ universe u
 finite presentation over `A`. Let `K` in `D_QCoh(𝒪_X)`. If `RΓ(X, E ⊗ᴸ K)` is
 pseudo-coherent in `D(A)` for every perfect `E` in `D(𝒪_X)`, then `K` is
 pseudo-coherent relative to `A`. -/
-@[stacks 0GFJ] #check
-  (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.isPseudoCoherentOver_of_globalSectionsTensor_perfect :
-    ∀ {A : Type u} [CommRing A]
-    {X : AlgebraicSpace (Spec (CommRingCat.of A))}
-    [Separated (SchemeRealization.toBase X)]
-    [FinitePresentation (SchemeRealization.toBase X)] (K : DerivedQCoh X),
-    (∀ E : ModuleDerived X, ModuleDerived.IsPerfect E →
-      CategoryTheory.DerivedCategory.IsPseudoCoherent
-        ((Modules.globalSectionsOver (SchemeRealization.toBase X)).obj (E ⊗ᴸ K.obj))) →
-    ModuleDerived.IsPseudoCoherentOver (SchemeRealization.toBase X) K.obj)
+

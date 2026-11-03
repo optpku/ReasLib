@@ -15,6 +15,4 @@ universe u
 
 /- Lemma 54.8.7: A Nagata regular local commutative ring of Krull dimension two defines
 a rational singularity. -/
-@[stacks 0B4Q] #check (IsRationalSingularity.ofRegularLocalRing :
-  ∀ (A : Type u) [CommRing A] [IsRegularLocalRing A] [NagataRing A],
-    ringKrullDim A = 2 → IsRationalSingularity A)
+

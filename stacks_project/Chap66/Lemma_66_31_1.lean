@@ -20,7 +20,4 @@ be a quasi-coherent `𝒪_X`-module. The following are equivalent: there exists 
 a surjective étale morphism `U ⟶ X` such that the restriction of `F` to `U` is locally
 projective on `U`; for every scheme `U` and every étale morphism `U ⟶ X`, the restriction of
 `F` to `U` is locally projective on `U`. -/
-@[stacks 060Q] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.existsSurjectiveEtale_iff_forallEtale :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules) [F.IsQuasicoherent],
-      existsSurjectiveEtale F ↔ forallEtale F)
+

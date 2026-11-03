@@ -31,10 +31,5 @@ stacks by any morphism of algebraic stacks is a universal homeomorphism.
 
 Stacks writes the base change as `Z ×_Y X ⟶ Z`; the Lean projection is
 `TwoFibreProduct.snd f g`. -/
-@[stacks 0CI8] #check (AlgebraicGeometry.AlgebraicStack.universalHomeomorphism_pullback_snd :
-  ∀ {S : Scheme.{u}}
-    {X Y Z : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    [AlgebraicStack Z] (f : X ⟶ Y) (g : Z ⟶ Y) [UniversalHomeomorphism f],
-    UniversalHomeomorphism (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g))
 
 end AlgebraicGeometry.AlgebraicStack

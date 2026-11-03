@@ -29,16 +29,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- For a locally finite type morphism to a locally Noetherian scheme, separatedness,
-valuative uniqueness, DVR-valuative uniqueness, and DVR-valuative uniqueness at the generic
-points of irreducible components are equivalent. -/
-@[stacks 0207 "Noetherian DVR-valuative criterion for separatedness"]
-theorem isSeparated_tfae_valuativeCriterion_dvr_genericPoint
-    {X S : Scheme.{u}} [IsLocallyNoetherian S] (f : X ⟶ S) [LocallyOfFiniteType f] :
-    List.TFAE [
-      IsSeparated f,
-      ValuativeCriterion.Uniqueness f,
-      ValuativeCriterion.DVR.Uniqueness f,
-      GenericPointDvrValuativeCriterionUniqueness f] := sorry
-
 end AlgebraicGeometry

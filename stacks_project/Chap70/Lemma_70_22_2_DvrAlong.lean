@@ -31,28 +31,6 @@ namespace ValuativeCriterion.DVR.Along
 #check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Along.Uniqueness :
   ∀ {S : Scheme.{u}} {U X Y : AlgebraicSpace S} (h : U ⟶ X) (f : X ⟶ Y), Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Along.uniqueness_iff :
-  ∀ {S : Scheme.{u}} {U X Y : AlgebraicSpace S} (h : U ⟶ X) (f : X ⟶ Y),
-    Uniqueness h f ↔
-      ∀ sq : ValuativeCommSqFactorsThrough h f,
-        IsDiscreteValuationRing sq.sq.R → Subsingleton sq.commSq.LiftStruct)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Along.uniqueness_of :
-  ∀ {S : Scheme.{u}} {U X Y : AlgebraicSpace S} {h : U ⟶ X} {f : X ⟶ Y}
-    (h_uniqueness :
-      ∀ sq : ValuativeCommSqFactorsThrough h f,
-        IsDiscreteValuationRing sq.sq.R → Subsingleton sq.commSq.LiftStruct),
-    Uniqueness h f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Along.uniqueness :
-  ∀ {S : Scheme.{u}} {U X Y : AlgebraicSpace S} {h : U ⟶ X} {f : X ⟶ Y}
-    (h_uniqueness : Uniqueness h f) (sq : ValuativeCommSqFactorsThrough h f)
-    (hR : IsDiscreteValuationRing sq.sq.R), Subsingleton sq.commSq.LiftStruct)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Along.uniqueness_of_dvrUniqueness :
-  ∀ {S : Scheme.{u}} {U X Y : AlgebraicSpace S} (h : U ⟶ X) (f : X ⟶ Y)
-    [ValuativeCriterion.DVR.Uniqueness f], Uniqueness h f)
-
 end ValuativeCriterion.DVR.Along
 
 end AlgebraicGeometry.AlgebraicSpace

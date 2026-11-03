@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.QuasiFinite
 
-/-- The image of a closed nowhere dense subset under a quasi-finite morphism of schemes is
-nowhere dense. -/
-theorem isNowhereDense_image_of_isClosed
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [Scheme.Hom.QuasiFinite f] (T : Set Y)
-    (hT_closed : IsClosed T) (hT_nowhere : IsNowhereDense T) :
-    IsNowhereDense (f '' T) := sorry
-
 end AlgebraicGeometry.Scheme.Hom.QuasiFinite

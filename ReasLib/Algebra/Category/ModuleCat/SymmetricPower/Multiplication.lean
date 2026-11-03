@@ -223,32 +223,6 @@ theorem mul_tmul_mk
   change gradedMulLinear M n m (mk x) (mk y) = _
   rw [h, mulRight_mk, mulMultilinear_apply]
 
-/-- Symmetric-power multiplication is natural in the module. -/
-theorem mul_naturality
-    {M N : ModuleCat.{v} R} (f : M ⟶ N) (n m : ℕ) :
-    ModuleCat.ofHom (TensorProduct.map (map f n).hom (map f m).hom) ≫ mul N n m =
-      mul M n m ≫ map f (n + m) := by
-  apply ModuleCat.hom_ext
-  apply TensorProduct.ext
-  apply SymmetricPower.linearMap_ext
-  intro x
-  apply SymmetricPower.linearMap_ext
-  intro y
-  change mul N n m (map f n (mk x) ⊗ₜ[R] map f m (mk y)) =
-    map f (n + m) (mul M n m (mk x ⊗ₜ[R] mk y))
-  rw [map_mk, map_mk]
-  calc
-    mul N n m (mk (f ∘ x) ⊗ₜ[R] mk (f ∘ y)) =
-        mk (append (f ∘ x) (f ∘ y)) := mul_tmul_mk N n m _ _
-    _ = mk (f ∘ append x y) := by
-      congr 1
-      funext i
-      dsimp only [append, Function.comp_apply]
-      cases (sumUFinEquiv n m).symm i <;> rfl
-    _ = map f (n + m) (mk (append x y)) := (map_mk f _).symm
-    _ = map f (n + m) (mul M n m (mk x ⊗ₜ[R] mk y)) :=
-      congrArg (map f (n + m)) (mul_tmul_mk M n m x y).symm
-
 /-- The linear degree-zero unit of symmetric-power multiplication, available independently of
 the universe restriction on Mathlib's monoidal structure for `ModuleCat`. -/
 @[stacks 01CF "universe-general degree-zero symmetric unit"]
@@ -280,16 +254,6 @@ theorem one_apply_one (M : ModuleCat.{u} R) :
       ModuleCat.symmetricPower.mk (R := R) (M := M)
         (fun i : SymmetricPower.UFin 0 ↦ Fin.elim0 i.down) := by
   exact oneLinear_apply_one M
-
-/-- The degree-zero unit is natural in the module. -/
-theorem one_naturality {M N : ModuleCat.{u} R} (f : M ⟶ N) :
-    one M ≫ map f 0 = one N := by
-  apply ModuleCat.hom_ext
-  apply LinearMap.ext_ring
-  change map f 0 (one M 1) = one N 1
-  rw [one_apply_one, map_mk, one_apply_one]
-  congr 1
-  exact funext fun i ↦ Fin.elim0 i.down
 
 private theorem gradedMulFun_mk
     (M : ModuleCat.{v} R) (n m : ℕ)

@@ -40,12 +40,4 @@ theorem stalkSpectrumCoproductTo_def (X : Scheme.{u}) :
     stalkSpectrumCoproductTo X =
       Limits.Sigma.desc (fun x : X ↦ X.fromSpecStalk x) := rfl
 
-/-- The `x`-th coproduct leg of `stalkSpectrumCoproductTo X` is `X.fromSpecStalk x`. -/
-@[simp, reassoc]
-theorem stalkSpectrumCoproductTo_ι (X : Scheme.{u}) (x : X) :
-    Limits.Sigma.ι
-        (fun y : X ↦ Spec (X.presheaf.stalk y)) x ≫
-      stalkSpectrumCoproductTo X =
-        X.fromSpecStalk x := sorry
-
 end AlgebraicGeometry

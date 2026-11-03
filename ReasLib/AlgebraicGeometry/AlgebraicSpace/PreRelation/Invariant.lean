@@ -36,17 +36,4 @@ def IsInvariantHom {S : Scheme.{u}} {B : AlgebraicSpace S} {U X : Over B}
     (P : PreRelation U) (φ : U ⟶ X) : Prop :=
   P.t ≫ φ = P.s ≫ φ
 
-/-- Invariance of a morphism over `B` is equalization of the two projections. -/
-theorem isInvariantHom_iff {S : Scheme.{u}} {B : AlgebraicSpace S} {U X : Over B}
-    (P : PreRelation U) (φ : U ⟶ X) :
-    P.IsInvariantHom φ ↔ P.t ≫ φ = P.s ≫ φ :=
-  sorry
-
-/-- Invariance of a morphism over `B` is equivalent to equalization of the underlying
-morphisms of algebraic spaces over `S`. -/
-theorem isInvariantHom_left {S : Scheme.{u}} {B : AlgebraicSpace S} {U X : Over B}
-    (P : PreRelation U) (φ : U ⟶ X) :
-    P.IsInvariantHom φ ↔ P.t.left ≫ φ.left = P.s.left ≫ φ.left :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.PreRelation

@@ -27,14 +27,4 @@ namespace ModuleCat.IsDerivedCompleteWithRespectTo
 
 variable {A : Type u} [CommRing A]
 
-/-- Lemma 15.94.8 (Bhatt), Stacks `0CQY`: if `I` is finitely generated and `M` is both
-`I`-power torsion and derived complete with respect to `I`, then a single power of `I`
-annihilates `M`. -/
-@[stacks 0CQY "uniform annihilation of a derived-complete power-torsion module"]
-theorem exists_pow_smul_top_eq_bot_of_isIdealPowerTorsion
-    (I : Ideal A) (M : ModuleCat.{max u v, u} A) (hI : I.FG)
-    (hMtors : Module.IsIdealPowerTorsion I M)
-    (hM : M.IsDerivedCompleteWithRespectTo I) :
-    ∃ n : ℕ, (I ^ n) • (⊤ : Submodule A M) = ⊥ := sorry
-
 end ModuleCat.IsDerivedCompleteWithRespectTo

@@ -22,6 +22,5 @@ namespace CategoryTheory.FilteredObject.Finite.FilteredInjective
 
 /- Lemma 13.26.4 (`05TR`): a morphism to a finite filtered-injective object extends across a
 strict monomorphism. -/
-@[stacks 05TR] #check @factors
 
 end CategoryTheory.FilteredObject.Finite.FilteredInjective

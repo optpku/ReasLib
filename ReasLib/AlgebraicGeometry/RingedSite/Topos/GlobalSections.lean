@@ -37,35 +37,6 @@ noncomputable def ringSectionsEquiv
   (preservesLimitIso (forget RingCat.{w}) R.obj).toEquiv.trans
     (Types.limitEquivSections (R.obj ⋙ forget RingCat.{w}))
 
-variable {X : RingedSite.{uX, vX, w}} {Y : RingedSite.{uY, vY, w}}
-variable [X.siteTopology.HasSheafCompose (forget RingCat.{w})]
-  [Y.siteTopology.HasSheafCompose (forget RingCat.{w})]
 variable [UnivLE.{uX, w}] [UnivLE.{uY, w}]
-variable (f : ToposHom X Y)
-
-/-- The ring direct-image comparison on compatible families, followed by the
-canonical topos global-section equivalence. -/
-noncomputable def ringPushforwardSectionsEquiv :
-    ((f.toTopos.ringDirectImage.obj X.structureSheaf).obj ⋙
-      forget RingCat.{w}).sections ≃
-        (X.structureSheaf.obj ⋙ forget RingCat.{w}).sections :=
-  ((Functor.sectionsFunctor _).mapIso
-    ((sheafToPresheaf Y.siteTopology (Type w)).mapIso
-      (f.toTopos.ringDirectImageForgetIso.app X.structureSheaf))).toEquiv.trans
-    (f.toTopos.pushforwardSectionsEquiv (Hom.underlyingStructureSheaf X))
-
-/-- The map on global sections induced by a ringed-topos morphism, built from
-its direct structure map and the canonical sections equivalence. -/
-noncomputable def globalSectionsMap :
-    Hom.globalSectionsRing Y ⟶ Hom.globalSectionsRing X :=
-  RingCat.ofHom
-    { toFun := fun s ↦ (ringSectionsEquiv X.structureSheaf).symm
-        (f.ringPushforwardSectionsEquiv
-          (ringSectionsEquiv (f.toTopos.ringDirectImage.obj X.structureSheaf)
-            (lim.map f.directStructureMap.hom s)))
-      map_one' := sorry
-      map_mul' := sorry
-      map_zero' := sorry
-      map_add' := sorry }
 
 end RingedSite.ToposHom

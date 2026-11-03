@@ -40,23 +40,6 @@ abbrev moduleQ (O : Sheaf J CommRingCat.{u}) :
       DerivedCategory (ringedSiteModuleCategory.{u, u, u, u} J O) :=
   DerivedCategory.Q
 
-variable (D : RelativeDiagram πO1 πB1 πO2 πB2)
-
 /- Lemma 91.13.1: the canonical common-site obstruction. -/
-#check (mapObstruction D :
-  Ext⁽(1 : ℤ)⁾(
-    (SameSite.pullbackDerived D.g).obj
-      (DerivedCategory.Q.obj (NaiveCotangent.obj OB1 (Under.mk D.f1))),
-    DerivedCategory.Q.obj
-      ((CochainComplex.singleFunctor (ringedSiteModuleCategory.{u, u, u, u} J O2) 0).obj
-        (ideal πO2))))
-
-#check (homOmegaPushforwardEquiv :
-  (Ω(D.f1) ⟶ (restrictionAlong D.g).obj (ideal πO2)) ≃
-    ((extendAlong D.g).obj Ω(D.f1) ⟶ ideal πO2))
-
-#check (homOmegaExtZero_bijective.{u, u, u} : Function.Bijective
-  (fun α : Ω(D.f1) ⟶ (restrictionAlong D.g).obj (ideal πO2) ↦
-    homOmegaExtZero.{u, u, u} α))
 
 end SheafOfModules.RingedSite.FirstOrderThickening

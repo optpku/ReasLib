@@ -23,15 +23,4 @@ namespace AlgebraicGeometry.SchemeOverField
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- A closed immersion of connected affine schemes over a prime field induces an injective
-map on étale fundamental groups at every geometric point of the source. -/
-theorem fundamentalGroupMap_injective_of_isClosedImmersion
-    {Z X : SchemeOverField (ZMod p)}
-    [IsAffine Z.left] [IsAffine X.left]
-    [ConnectedSpace Z.left] [ConnectedSpace X.left]
-    (i : Z ⟶ X) [IsClosedImmersion i.left]
-    (zbar : AlgebraicGeometry.Scheme.GeometricPoint Z.left) :
-    Function.Injective
-      (AlgebraicGeometry.Scheme.GeometricPoint.fundamentalGroupMap i.left zbar) := sorry
-
 end AlgebraicGeometry.SchemeOverField

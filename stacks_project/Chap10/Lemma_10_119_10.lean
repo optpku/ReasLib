@@ -30,9 +30,3 @@ and use the three owners directly.
 @stack 031F
 -/
 
-@[stacks 031F "(1)"]
-#check @Ideal.PrimesOver.isMaximal_of_finiteFractionRing
-@[stacks 031F "(2)"]
-#check @Ideal.PrimesOver.finite_of_finiteFractionRing
-@[stacks 031F "(3)"]
-#check @Ideal.PrimesOver.residueField_finite_of_finiteFractionRing

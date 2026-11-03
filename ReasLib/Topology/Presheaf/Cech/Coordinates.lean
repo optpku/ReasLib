@@ -64,32 +64,6 @@ def differentialToFun (𝒰 : ι → Opens X) (F : X.Presheaf AddCommGrpCat.{max
   fun s σ ↦ ∑ j : Fin (p + 2), (-1 : ℤ) ^ (j : ℕ) •
     restriction 𝒰 F σ j (s (σ ∘ j.succAboveEmb))
 
-/-- Additivity of the explicit alternating-sum function. -/
-theorem differentialToFun_map_add (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ)
-    (s t : term 𝒰 F p) :
-    differentialToFun 𝒰 F p (s + t) =
-      differentialToFun 𝒰 F p s + differentialToFun 𝒰 F p t := sorry
-
-/-- The tuplewise Cech differential as an additive-group morphism. -/
-@[stacks 01EF "tuplewise Cech differential"]
-abbrev differential (𝒰 : ι → Opens X) (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) :
-    term 𝒰 F p ⟶ term 𝒰 F (p + 1) :=
-  AddCommGrpCat.ofHom (AddMonoidHom.mk' (differentialToFun 𝒰 F p)
-    (differentialToFun_map_add 𝒰 F p))
-
-/-- Applying the tuplewise differential exposes its underlying alternating-sum function. -/
-@[simp, stacks 01EE "tuplewise Cech differential computation"]
-theorem differential_apply (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) (s : term 𝒰 F p) :
-    differential 𝒰 F p s = differentialToFun 𝒰 F p s := sorry
-
-/-- Two successive tuplewise Cech differentials compose to zero. -/
-theorem differential_comp (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) :
-    differential 𝒰 F p ≫ differential 𝒰 F (p + 1) = 0 := sorry
-
-
 end TopCat.Presheaf.Cech
 
 end

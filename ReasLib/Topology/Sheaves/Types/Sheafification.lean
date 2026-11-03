@@ -31,23 +31,6 @@ namespace TopCat.Presheaf
 
 variable {X : TopCat.{u}}
 
-/-- A `Type`-valued presheaf is separated exactly when its sections inject into the family of
-germs on every open subset. -/
-@[stacks 007A "separated presheaf iff stalk-family injective"]
-theorem isSeparated_iff_injective_toStalkFamily (ℱ : X.Presheaf (Type u)) :
-    Presieve.IsSeparated (Opens.grothendieckTopology X) ℱ ↔
-      ∀ U : Opens X, Function.Injective (fun s ↦ (ℱ.toSheafify.app (op U) s).1) := sorry
-
-/-- A `Type`-valued presheaf is separated exactly when its sheafification unit is sectionwise
-injective. -/
-theorem isSeparated_iff_toSheafify_injective (ℱ : X.Presheaf (Type u)) :
-    Presieve.IsSeparated (Opens.grothendieckTopology X) ℱ ↔
-      ∀ U : Opens X, Function.Injective (ℱ.toSheafify.app (op U)) := sorry
-
-/-- Sections of a type-valued sheaf are determined by their germs at points of an open subset. -/
-theorem sectionToStalkFamily_injective (ℱ : X.Sheaf (Type u)) (U : Opens X) :
-    Function.Injective (fun s ↦ (ℱ.presheaf.toSheafify.app (op U) s).1) := sorry
-
 /-- The map from sections of a type-valued sheafification over `U` to their values in the
 original stalks. -/
 def sheafifySectionToStalks (F : X.Presheaf (Type u)) (U : Opens X) :
@@ -70,40 +53,10 @@ def stalksToStalkSectionStalks (F : X.Presheaf (Type u)) (U : Opens X) :
       (F.toSheafify ≫
         subpresheafToTypes.subtype (isLocallyGerm F).toPrelocalPredicate)) (s x)
 
-/-- Sections of a type-valued sheafification over an open subset form the pullback of the
-corresponding sections of the stalk-family presheaf and the original stalk values. -/
-theorem sheafifySectionIsPullback (F : X.Presheaf (Type u)) (U : Opens X) :
-    IsPullback
-      ((subpresheafToTypes.subtype (isLocallyGerm F).toPrelocalPredicate).app (op U))
-      (sheafifySectionToStalks F U)
-      (stalkSectionsToStalks F U)
-      (stalksToStalkSectionStalks F U) := sorry
-
 section
 
 variable [HasWeakSheafify (Opens.grothendieckTopology X) (Type u)]
 variable {F G : X.Presheaf (Type u)} (φ : F ⟶ G)
-
-/-- A sectionwise-surjective morphism of `Type`-valued presheaves becomes locally surjective after
-sheafification.
-
-This is the direct consumer bridge obtained from mathlib's
-`Presheaf.isLocallySurjective_of_surjective` and
-`Presheaf.isLocallySurjective_presheafToSheaf_map_iff`. -/
-theorem isLocallySurjective_presheafToSheaf_map_of_app_surjective
-    (hφ : ∀ U : Opens X, Function.Surjective (φ.app (op U))) :
-    CategoryTheory.Sheaf.IsLocallySurjective
-      ((presheafToSheaf (Opens.grothendieckTopology X) (Type u)).map φ) := sorry
-
-/-- A sectionwise-injective morphism of `Type`-valued presheaves becomes sectionwise injective
-after sheafification.
-
-This is the direct consumer bridge obtained from mathlib's local-injectivity preservation theorem
-and `CategoryTheory.Sheaf.isLocallyInjective_iff_injective`. -/
-theorem app_injective_presheafToSheaf_map_of_app_injective
-    (hφ : ∀ U : Opens X, Function.Injective (φ.app (op U))) :
-    ∀ U : Opens X, Function.Injective
-      (((presheafToSheaf (Opens.grothendieckTopology X) (Type u)).map φ).hom.app (op U)) := sorry
 
 end
 

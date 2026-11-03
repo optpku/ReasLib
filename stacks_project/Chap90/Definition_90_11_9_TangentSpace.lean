@@ -20,9 +20,3 @@ open CategoryTheory
 
 universe u
 
-#check (TrivSqZeroExt.tangentSpace :
-  ∀ {S R : Type u} [CommRing S] [CommRing R] [Algebra S R]
-    {P : ObjectProperty (Over (CommAlgCat.of S R))}
-    [P.IsClosedUnderIsomorphisms] [P.ContainsFGTrivSqZeroExt]
-    (F : P.FullSubcategory ⥤ Type u)
-    [Unique (F.obj (TrivSqZeroExt.overSelfObj P))], Type u)

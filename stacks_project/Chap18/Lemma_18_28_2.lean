@@ -19,5 +19,4 @@ module presheaf.
 @[expose] public section
 
 /- Lemma 18.28.2 (03ES): a presheaf whose section modules are flat is flat. -/
-@[stacks 03ES]
-#check @PresheafOfModules.isFlat_of_flat_obj
+

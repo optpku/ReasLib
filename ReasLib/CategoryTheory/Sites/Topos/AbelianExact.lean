@@ -26,15 +26,4 @@ variable [J.HasSheafCompose (forget AddCommGrpCat.{w})]
 variable [K.HasSheafCompose (forget AddCommGrpCat.{w})]
 variable (f : MorphismOfTopoiIn.{u, u', v, v', w} J K)
 
-/-- Abelian inverse image under a geometric morphism preserves finite limits. -/
-instance abelianInverseImage_preservesFiniteLimits :
-    PreservesFiniteLimits f.abelianInverseImage := sorry
-
-/-- Abelian inverse image under a geometric morphism preserves finite colimits. -/
-instance abelianInverseImage_preservesFiniteColimits :
-    PreservesFiniteColimits f.abelianInverseImage := sorry
-
-/-- Abelian inverse image under a geometric morphism is additive. -/
-instance abelianInverseImage_additive : f.abelianInverseImage.Additive := sorry
-
 end CategoryTheory.MorphismOfTopoiIn

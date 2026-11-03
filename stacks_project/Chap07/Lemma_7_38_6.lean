@@ -22,6 +22,5 @@ point of `(C, J)`, then the induced inverse image on set-valued sheaves is left 
 formal conclusion is a morphism of topoi; this does not incorrectly strengthen the hypothesis to
 the project-specific `IsMorphismOfSites`, whose additional `RepresentablyFlat` field is not part
 of the source assumption. -/
-@[stacks 0F4G] #check @Functor.HasPointwiseFiberRealization.morphismOfTopoiIn
 
 end CategoryTheory

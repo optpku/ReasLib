@@ -25,9 +25,5 @@ variable {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ]
 shifted transition maps, the all-indices TR3 law has factor (-1)^(p+q) in its
 last equation. This is the sign-corrected translation; at p=q=0 it is ordinary
 TR3. The printed all-indices unsigned equation is not valid in this convention. -/
-@[stacks 0H8B] #check (HomologicalComplex₂.Matress.fromTriangles :
-  ∀ {X Y : Triangle D} (hX : X ∈ distTriang D) (hY : Y ∈ distTriang D),
-    HomologicalComplex₂.Matress (HomologicalComplex₂.Matress.complex hX hY)
-      (HomologicalComplex₂.Matress.period hX hY))
 
 end

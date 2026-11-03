@@ -24,11 +24,6 @@ annihilated by all degree-one generators.  ReasLib exposes it with the notation 
 @[stacks 0FJA "Remark 15.119.1 determinant submodule"]
 #check @Module.Determinant.submodule
 
-@[stacks 0FJA "membership in the determinant submodule"]
-#check @Module.Determinant.mem_iff
-
 @[stacks 0FJA "determinant inclusion"]
 #check @Module.Determinant.ι
 
-@[stacks 0FJA "finite-projective determinant line is invertible"]
-#check @Module.Determinant.instInvertible

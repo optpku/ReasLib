@@ -43,16 +43,9 @@ variable [∀ n (P : (C'.obj n)ᵒᵖ ⥤ Type w), ((α.app n).toFunctor).op.Has
 variable [hα : IsMorphism J J' α]
 include instC instC' hα
 
-variable [HasWeakSheafify (topology C J) (Type w)]
-variable [HasWeakSheafify (topology C' J') (Type w)]
-variable [HasSheafify (topology C J) (Type w)]
-variable [HasSheafify (topology C' J') (Type w)]
 variable [∀ n, HasSheafify (J n).toGrothendieck (Type w)]
 variable [∀ n, HasSheafify (J' n).toGrothendieck (Type w)]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w, (ofStage C n).op.HasLeftKanExtension P]
-variable [∀ n, ∀ P : (C'.obj n)ᵒᵖ ⥤ Type w, (ofStage C' n).op.HasLeftKanExtension P]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w, (ofStage C n).op.HasPointwiseRightKanExtension P]
-variable [∀ n, ∀ P : (C'.obj n)ᵒᵖ ⥤ Type w, (ofStage C' n).op.HasPointwiseRightKanExtension P]
+
 variable [∀ P : (totalSite C')ᵒᵖ ⥤ Type w, ((IsMorphism.totalFunctor α).op).HasLeftKanExtension P]
 
 variable (n : SimplexCategory)
@@ -61,21 +54,13 @@ variable (n : SimplexCategory)
 In Situation 85.3.3 case A, a morphism of simplicial sites induces a morphism of
 topoi `h_total : Sh(C_total) ⟶ Sh(C'_total)` presented by the continuous functor
 `v_total = (Grothendieck.map (whiskerRight α Cat.opFunctor)).op`. -/
-@[stacks 0D96] #check (CategoryTheory.SimplicialSites.IsMorphism.total J J' α :
-  MorphismOfTopoiIn.{u, u, v, v, w} (topology C' J') (topology C J))
 
 /- Lemma 85.5.2 (2)
 The degree-`n` square commutes as morphisms of topoi:
 `g_n⁻¹ ∘ h_total⁻¹ ≅ h_n⁻¹ ∘ (g'_n)⁻¹`. -/
-@[stacks 0D96] #check (CategoryTheory.SimplicialSites.IsMorphism.inverseImage_comp J J' α n :
-  (IsMorphism.total J J' α).inverseImage ⋙ (ofStageMorphism C J n).inverseImage ≅
-    (ofStageMorphism C' J' n).inverseImage ⋙ (IsMorphism.topos J J' α n).inverseImage)
 
 /- Lemma 85.5.2 (3)
 The mixed identity `(g'_n)⁻¹ ∘ h_total,* ≅ h_n,* ∘ g_n⁻¹` in case A. -/
-@[stacks 0D96] #check (CategoryTheory.SimplicialSites.IsMorphism.restrict_pushforward J J' α n :
-  (IsMorphism.total J J' α).pushforward ⋙ (ofStageMorphism C' J' n).inverseImage ≅
-    (ofStageMorphism C J n).inverseImage ⋙ (IsMorphism.topos J J' α n).pushforward)
 
 end Covariant
 
@@ -116,20 +101,12 @@ variable (n : SimplexCategory)
 In Situation 85.3.3 case B, a morphism of simplicial sites induces a morphism of
 topoi `h_total : Sh(C_total) ⟶ Sh(C'_total)` presented by the cocontinuous functor
 `v_total = Grothendieck.map α`. -/
-@[stacks 0D96] #check (CategoryTheory.Grothendieck.IsFiberwiseMorphism.total J J' α :
-  MorphismOfTopoiIn.{u, u, v, v, w} (topology F' J') (topology F J))
 
 /- Lemma 85.5.2 (5)
 The degree-`n` square commutes as morphisms of topoi in case B:
 `g_n⁻¹ ∘ h_total⁻¹ ≅ h_n⁻¹ ∘ (g'_n)⁻¹`. -/
-@[stacks 0D96] #check (CategoryTheory.Grothendieck.IsFiberwiseMorphism.inverseImage_comp J J' α n :
-  (IsFiberwiseMorphism.total J J' α).inverseImage ⋙ (fiberMorphism F J n).inverseImage ≅
-    (fiberMorphism F' J' n).inverseImage ⋙ (IsFiberwiseMorphism.topos J J' α n).inverseImage)
 
 /- Lemma 85.5.2 (6)
 The mixed identity `(g'_n)⁻¹ ∘ h_total,* ≅ h_n,* ∘ g_n⁻¹` in case B. -/
-@[stacks 0D96] #check (CategoryTheory.Grothendieck.IsFiberwiseMorphism.restrict_pushforward J J' α n :
-  (IsFiberwiseMorphism.total J J' α).pushforward ⋙ (fiberMorphism F' J' n).inverseImage ≅
-    (fiberMorphism F J n).inverseImage ⋙ (IsFiberwiseMorphism.topos J J' α n).pushforward)
 
 end Fiberwise

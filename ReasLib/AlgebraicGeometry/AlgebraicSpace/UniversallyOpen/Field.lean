@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A morphism of algebraic spaces over a scheme to the spectrum of a field
-is universally open. -/
-instance UniversallyOpen.of_over_field {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {k : Type u} [Field k] {σ : Spec (.of k) ⟶ S}
-    (p : X ⟶ ofOver (Over.mk σ)) : UniversallyOpen p :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

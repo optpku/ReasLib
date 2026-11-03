@@ -46,28 +46,4 @@ abbrev HasFiniteProjectiveDimension
     (K : DerivedCategory (ModuleCat R)) : Prop :=
   DerivedCategory.HasFiniteProjectiveDimension K
 
-/-- The module specialization may be unpacked to an ordinary cochain complex with explicit support
-and termwise projectivity. -/
-@[stacks 0A5N "module projective amplitude representative bridge"]
-theorem hasProjectiveAmplitudeIn_iff_exists_representative
-    (K : DerivedCategory (ModuleCat R)) (a b : ℤ) :
-    HasProjectiveAmplitudeIn K a b ↔
-      ∃ (P : CochainComplex (ModuleCat R) ℤ) (_ : K ≅ DerivedCategory.Q.obj P),
-        P.IsStrictlyGE a ∧ P.IsStrictlyLE b ∧ ∀ i : ℤ, Projective (P.X i) := sorry
-
-/-- The module specialization also exposes the bundled bounded-projective representative owner. -/
-@[stacks 0A5N "module bundled projective amplitude bridge"]
-theorem hasProjectiveAmplitudeIn_iff_exists_bundled
-    (K : DerivedCategory (ModuleCat R)) (a b : ℤ) :
-    HasProjectiveAmplitudeIn K a b ↔
-      ∃ (P : CochainComplex.ProjectiveIn (ModuleCat R) a b),
-        Nonempty (K ≅ DerivedCategory.Q.obj P.obj) := sorry
-
-/-- Finite projective dimension is the existence of one finite projective-amplitude interval. -/
-@[stacks 0A5N "module finite projective dimension interval bridge"]
-theorem hasFiniteProjectiveDimension_iff
-    (K : DerivedCategory (ModuleCat R)) :
-    HasFiniteProjectiveDimension K ↔
-      ∃ a b : ℤ, HasProjectiveAmplitudeIn K a b := sorry
-
 end CategoryTheory

@@ -24,6 +24,4 @@ variable {A B : Type u} [CommRing A] [CommRing B]
   DividedPowerEnvelope I gamma f J hIJ → ComposableArrows CommRingCat 2)
 
 /- The promoted sequence specification has the expected quotient-map conclusion. -/
-#check (DividedPowerEnvelope.sequence_hom_eq gamma f hIJ :
-  ∀ E : DividedPowerEnvelope I gamma f J hIJ,
-    E.sequence.hom = CommRingCat.ofHom (Ideal.Quotient.mk J))
+

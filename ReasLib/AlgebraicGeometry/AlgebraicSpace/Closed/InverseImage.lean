@@ -88,37 +88,4 @@ theorem inverseImage_isPullback {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
     IsPullback (inverseImageι f i) (inverseImageTo f i) f i :=
   ReasLibPullback.isPullback f i
 
-/-- A pullback of a closed immersion is a closed immersion. -/
-theorem IsClosedImmersion.of_isPullback {S : Scheme.{u}} {X Y Z P : AlgebraicSpace S}
-    {f : Y ⟶ X} {i : Z ⟶ X} {pY : P ⟶ Y} {pZ : P ⟶ Z} [IsClosedImmersion i]
-    (h : IsPullback pY pZ f i) : IsClosedImmersion pY :=
-  sorry
-
-/-- The projection from an inverse image to the ambient space is a closed immersion. -/
-instance instIsClosedImmersion_inverseImageι {S : Scheme.{u}}
-    {X Y Z : AlgebraicSpace S} (f : Y ⟶ X) (i : Z ⟶ X) [IsClosedImmersion i] :
-    IsClosedImmersion (inverseImageι f i) :=
-  IsClosedImmersion.of_isPullback (inverseImage_isPullback f i)
-
-/-- The inverse image of a bundled closed subspace is the closed subspace whose
-inclusion is the canonical fibre-product projection. -/
-def ClosedSubspace.inverseImageSubspace {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (Z : ClosedSubspace X) (f : Y ⟶ X) : ClosedSubspace Y :=
-  ClosedSubspace.ofι (@inverseImageι S X Y Z.X f Z.ι Z.isClosedImmersion)
-
-/-- The inverse image, its projections, and its closed-immersion and pullback properties. -/
-theorem inverseImage_spec {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : Y ⟶ X) (i : Z ⟶ X) [IsClosedImmersion i] :
-    (inverseImage f i).functorOfPoints =
-        Limits.pullback (C := (Over S)ᵒᵖ ⥤ Type u) (f : Y.functorOfPoints ⟶ X.functorOfPoints)
-          (i : Z.functorOfPoints ⟶ X.functorOfPoints) ∧
-      (inverseImageι f i :
-          (inverseImage f i).functorOfPoints ⟶ Y.functorOfPoints) =
-        Limits.pullback.fst (C := (Over S)ᵒᵖ ⥤ Type u) (f : Y.functorOfPoints ⟶ X.functorOfPoints)
-          (i : Z.functorOfPoints ⟶ X.functorOfPoints) ∧
-      IsClosedImmersion (inverseImageι f i) ∧
-      IsPullback (inverseImageι f i) (inverseImageTo f i) f i := by
-  exact ⟨inverseImage_functorOfPoints f i, inverseImageι_eq_fst f i,
-    inferInstance, inverseImage_isPullback f i⟩
-
 end AlgebraicGeometry.AlgebraicSpace

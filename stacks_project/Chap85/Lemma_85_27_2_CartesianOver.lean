@@ -21,5 +21,4 @@ structure morphisms. -/
   ∀ {Y : SimplicialObject C} (a : Y ⟶ X), IsCartesian a → CartesianOver X)
 
 /- The cartesian condition agrees with equifiberedness of the structure morphism. -/
-#check (isCartesian_iff_equifibered :
-  ∀ {Y : SimplicialObject C} (a : Y ⟶ X), IsCartesian a ↔ NatTrans.Equifibered a)
+

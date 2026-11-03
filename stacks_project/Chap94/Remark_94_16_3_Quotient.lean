@@ -31,23 +31,3 @@ open scoped Bicategory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicStack.fCan_isEquivalence_of_flat :
-  ∀ {S : Scheme.{u}} {X U : GroupoidsOver S} (f : U ⟶ X)
-    [AlgebraicStack X] (hU : IsRepresentableByAlgebraicSpace U)
-    [Groupoids.Hom.Surjective f] [Groupoids.Hom.Flat f]
-    [Groupoids.Hom.LocallyOfFinitePresentation f],
-    (toBasedFunctor (AlgebraicStack.fCan f hU)).IsEquivalence)
-
-#check (AlgebraicGeometry.AlgebraicStack.groupoid_flat :
-  ∀ {S : Scheme.{u}} {X U : GroupoidsOver S} (f : U ⟶ X)
-    [AlgebraicStack X] (hU : IsRepresentableByAlgebraicSpace U)
-    [Groupoids.Hom.Surjective f] [Groupoids.Hom.Flat f]
-    [Groupoids.Hom.LocallyOfFinitePresentation f],
-    GroupoidAlgebraicSpace.Flat (AlgebraicStack.groupoid f hU))
-
-#check (AlgebraicGeometry.AlgebraicStack.groupoid_locallyOfFinitePresentation :
-  ∀ {S : Scheme.{u}} {X U : GroupoidsOver S} (f : U ⟶ X)
-    [AlgebraicStack X] (hU : IsRepresentableByAlgebraicSpace U)
-    [Groupoids.Hom.Surjective f] [Groupoids.Hom.Flat f]
-    [Groupoids.Hom.LocallyOfFinitePresentation f],
-    GroupoidAlgebraicSpace.LocallyOfFinitePresentation (AlgebraicStack.groupoid f hU))

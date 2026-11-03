@@ -45,27 +45,6 @@ noncomputable def sheafifyColimitIso
     ⟨Sheaf.sheafifyCocone (colimit.cocone (F ⋙ sheafToPresheaf J A)),
       Sheaf.isColimitSheafifyCocone _ (colimit.isColimit _)⟩).symm
 
-/-- The canonical sheafified-colimit isomorphism identifies each sheafified
-presheaf-colimit cocone leg with the chosen sheaf-colimit leg. -/
-@[reassoc (attr := simp)]
-theorem sheafifyColimitIso_ι_hom
-    (F : I ⥤ Sheaf J A) [HasColimit F]
-    [HasColimit (F ⋙ sheafToPresheaf J A)] (i : I) :
-    (Sheaf.sheafifyCocone
-        (colimit.cocone (F ⋙ sheafToPresheaf J A))).ι.app i ≫
-      (sheafifyColimitIso F).hom =
-        colimit.ι F i := sorry
-
-/-- The inverse sheafified-colimit isomorphism transports each chosen sheaf-colimit leg back
-to the corresponding sheafified presheaf-colimit leg. -/
-@[reassoc (attr := simp)]
-theorem sheafifyColimitIso_ι_inv
-    (F : I ⥤ Sheaf J A) [HasColimit F]
-    [HasColimit (F ⋙ sheafToPresheaf J A)] (i : I) :
-    colimit.ι F i ≫ (sheafifyColimitIso F).inv =
-      (Sheaf.sheafifyCocone
-        (colimit.cocone (F ⋙ sheafToPresheaf J A))).ι.app i := sorry
-
 end CategoryTheory.Sheaf
 
 end

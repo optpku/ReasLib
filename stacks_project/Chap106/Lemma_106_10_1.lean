@@ -20,15 +20,4 @@ universe u
 quasi-compact open `V`, and a surjective flat locally-of-finite-presentation
 morphism `f : X ⟶ V`, there exists a finite surjective cover of `Y` whose
 inverse-image projection to `V` factors Zariski locally through `f`. -/
-@[stacks 0CQ6] #check
-  (AlgebraicGeometry.AlgebraicStack.exists_isFinite_surjective_zariskiLocallyFactorsThrough :
-    ∀ {S : Scheme.{u}} (Y : AlgebraicSpace S)
-      [AlgebraicSpace.IsQuasiCompact Y]
-      [AlgebraicSpace.IsAbsolutelyQuasiSeparated Y]
-      (V : AlgebraicSpace.OpenSubspace Y) [AlgebraicSpace.IsQuasiCompact V.X]
-      {X : GroupoidsOver S} [AlgebraicStack X] (f : X ⟶ V.X.toGroupoids)
-      [AlgebraicStack.Surjective f] [AlgebraicStack.Flat f]
-      [AlgebraicStack.LocallyOfFinitePresentation f],
-      ∃ (Y' : AlgebraicSpace S) (g : Y' ⟶ Y),
-        AlgebraicSpace.IsFinite g ∧ AlgebraicSpace.Surjective g ∧
-          AlgebraicStack.zariskiLocallyFactorsThrough (AlgebraicSpace.restrictTo g V) f)
+

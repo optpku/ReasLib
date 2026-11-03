@@ -32,13 +32,4 @@ namespace TopCat.Sheaf.OpenCover.Gluing
 
 variable {X : TopCat.{u}} {C : Type v} [Category.{u} C]
 
-/-- Restriction to two opens covering the ambient space is an equivalence between algebraic
-structure-valued sheaves and their open-cover gluing data. -/
-@[stacks 05EV "algebraic sheaf gluing on two opens"]
-theorem ofSheafFunctor_pair_isEquivalence
-    {F : C ⥤ Type u} [IsAlgebraicStructure C F]
-    (U V : Opens X) (hcover : U ⊔ V = ⊤) :
-    Functor.IsEquivalence
-      (ofSheafFunctor (C := C) (TopologicalSpace.OpenCover.pair U V)) := sorry
-
 end TopCat.Sheaf.OpenCover.Gluing

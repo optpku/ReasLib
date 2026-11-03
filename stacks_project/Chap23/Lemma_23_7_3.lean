@@ -35,11 +35,7 @@ variable {P : Algebra.Presentation R S ι σ}
 variable (L : Algebra.Presentation.LiftedRelation g P)
 variable (hL : ¬ IsNilpotent L.obstruction)
 
-@[stacks 09PU]
-#check (Algebra.Presentation.LiftedRelation.not_hasFiniteTorDimension L hL :
-  ¬ (algebraMap R S).HasFiniteTorDimension)
-
 end
 
 #check @Algebra.Presentation.LiftedRelation.obstruction
-#check @Algebra.Presentation.LiftedRelation.not_isPerfectRingMap
+

@@ -32,14 +32,4 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
 variable (P : ObjectProperty C) [P.IsClosedUnderBinaryCoproducts]
 variable [P.IsClosedUnderIsomorphisms]
 
-/-- Mapping cones preserve a termwise object property closed under binary coproducts. -/
-theorem termsIn_mappingCone {K L : CochainComplex C ℤ} (f : K ⟶ L)
-    (hK : CochainComplex.termsIn P K) (hL : CochainComplex.termsIn P L) :
-    CochainComplex.termsIn P (mappingCone f) := sorry
-
-/-- Mapping cones preserve bounded termwise object properties. -/
-theorem boundedTermsIn_mappingCone {K L : CochainComplex C ℤ} (f : K ⟶ L)
-    (hK : boundedTermsIn P K) (hL : boundedTermsIn P L) :
-    boundedTermsIn P (mappingCone f) := sorry
-
 end CochainComplex

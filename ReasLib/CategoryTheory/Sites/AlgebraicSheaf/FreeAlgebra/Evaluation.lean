@@ -21,12 +21,4 @@ namespace CategoryTheory.Sheaf.FreeAlgebra
 variable {C : Type c} [Category.{v} C] {J : GrothendieckTopology C}
 variable [HasWeakSheafify J CommRingCat.{w}]
 
-/-- Postcomposing free-algebra evaluation with an algebra morphism is evaluation at the
-postcomposed generator assignment. -/
-theorem evaluation_naturality
-    {A : Sheaf J CommRingCat.{w}} (B D : Under A) (g : B ⟶ D)
-    (E : Sheaf J (Type w)) (α : E ⟶ (sheafForget J).obj B.right) :
-    (evaluation B E α).right ≫ g.right =
-      (evaluation D E (α ≫ (sheafForget J).map g.right)).right := sorry
-
 end CategoryTheory.Sheaf.FreeAlgebra

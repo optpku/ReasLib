@@ -21,5 +21,4 @@ This source file retains only the textbook entry point and its Stacks tag.
 -/
 
 -- Lemma 10.75.8, tag `00M5`: the five standard equivalent `Tor`-vanishing criteria for flatness.
-@[stacks 00M5]
-#check @Module.Flat.tor_tfae
+

@@ -24,12 +24,4 @@ open AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 universe u
 
 /- Lemma 109.9.2: we have 𝒞urves^{h0, 1} ⊂ 𝒞urves^{CM, 1} as open substacks of 𝒞urves. -/
-@[stacks 0E6J]
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.h0Dim1_le_cohenMacaulayDim1 :
-  ∀ S : Scheme.{u},
-    h0Dim1 S ≤ fun P ↦
-      (∀ x : Points (space P),
-          FlatAt (hom P) x ∧
-            existsEtaleSquareAt Scheme.Germ.MorphismProperty.fiberStalkCohenMacaulay
-              (hom P) x) ∧
-        RelativeDimension (hom P) 1)
+

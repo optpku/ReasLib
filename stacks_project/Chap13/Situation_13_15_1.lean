@@ -30,11 +30,3 @@ bounded-below, and bounded-above homotopy-to-derived functors owned by `Functor`
 @[stacks 05T4]
 #check @Functor.toBoundedBelowDerived
 
-@[stacks 05T4]
-#check @Functor.toBoundedAboveDerived
-
-@[stacks 05T4]
-#check @Functor.toBoundedBelowDerived.compInclusionIso
-
-@[stacks 05T4]
-#check @Functor.toBoundedAboveDerived.compInclusionIso

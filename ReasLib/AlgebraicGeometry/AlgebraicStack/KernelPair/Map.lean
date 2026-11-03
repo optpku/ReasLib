@@ -30,21 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- The comparison of kernel pairs induced by postcomposition with `f`,
-sending `U ×_X U` to `U ×_Y U`. -/
-def kernelPairMap {S : Scheme.{u}} {U X Y : GroupoidsOver S}
-    (p : U ⟶ X) (f : X ⟶ Y) :
-    KernelPair.kernelPair.{u + 1, u, u + 1} p ⟶
-      KernelPair.kernelPair.{u + 1, u, u + 1} (p ≫ f) :=
-  TwoFibreProduct.map.{u + 1, u, u + 1, u}
-    (CospanTransform.mk (𝟙 U) (𝟙 U) f (λ_ (p ≫ f)) (λ_ (p ≫ f)))
-
-/-- `kernelPairMap p f` is the two-fibre-product map of the postcomposition
-cospan with vertex maps `𝟙 U`, `𝟙 U`, and `f`. -/
-theorem kernelPairMap_eq {S : Scheme.{u}} {U X Y : GroupoidsOver S}
-    (p : U ⟶ X) (f : X ⟶ Y) :
-    kernelPairMap p f =
-      TwoFibreProduct.map.{u + 1, u, u + 1, u}
-        (CospanTransform.mk (𝟙 U) (𝟙 U) f (λ_ (p ≫ f)) (λ_ (p ≫ f))) := sorry
-
 end AlgebraicGeometry.AlgebraicStack

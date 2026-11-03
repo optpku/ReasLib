@@ -23,16 +23,6 @@ irreducible if and only if its closure in `X` is irreducible, which is `isIrredu
 -/
 
 /- Definition 111.6.9 -/
-@[stacks 027D]
-#check (Topology.irreducibleSpace_iff_nonempty_closed_union :
-  ∀ (space : Type spaceUniverse) [TopologicalSpace space],
-    IrreducibleSpace space ↔
-      Nonempty space ∧
-        (∀ firstClosed secondClosed : Set space,
-          IsClosed firstClosed →
-            IsClosed secondClosed →
-              firstClosed ∪ secondClosed = Set.univ →
-                firstClosed = Set.univ ∨ secondClosed = Set.univ))
 
 /- Canonical nonempty irreducibility class for topological spaces. -/
 #check (IrreducibleSpace :

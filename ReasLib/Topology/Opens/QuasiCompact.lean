@@ -24,10 +24,4 @@ universe u
 
 namespace TopologicalSpace.Opens
 
-/-- A compact open subset is a quasi-compact object of the canonical Grothendieck site of
-opens. -/
-theorem quasiCompactObject_of_isCompact
-    {X : Type u} [TopologicalSpace X] (U : Opens X) (hU : IsCompact (U : Set X)) :
-    (Opens.grothendieckTopology X).QuasiCompactObject U := sorry
-
 end TopologicalSpace.Opens

@@ -34,15 +34,6 @@ class FinitePresentation {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
 
 namespace FinitePresentation
 
-/-- The identity morphism of an algebraic space is of finite presentation. -/
-instance id {S : Scheme.{u}} {X : AlgebraicSpace S} : FinitePresentation (𝟙 X) :=
-  sorry
-
-/-- An isomorphism of algebraic spaces is of finite presentation. -/
-instance of_isIso {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [IsIso f] : FinitePresentation f :=
-  sorry
-
 /-- A locally of finite presentation, quasi-compact, and quasi-separated
 morphism of algebraic spaces is of finite presentation. -/
 instance instOfLocallyOfFinitePresentationQuasiCompactQuasiSeparated
@@ -54,13 +45,5 @@ instance instOfLocallyOfFinitePresentationQuasiCompactQuasiSeparated
   toQuasiSeparated := inferInstance
 
 end FinitePresentation
-
-/-- The source of a finite-presentation morphism with quasi-compact, absolutely
-quasi-separated target is quasi-compact and absolutely quasi-separated. -/
-theorem isQuasiCompact_and_isQuasiSeparated_of_finitePresentation
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y] [FinitePresentation f] :
-    IsQuasiCompact X ∧ IsAbsolutelyQuasiSeparated X :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

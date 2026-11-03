@@ -25,11 +25,4 @@ universe u v w x
 
 /- Lemma 15.81.6, tag `0670`: finitely presented extension of scalars preserves relative finite
 presentation. -/
-@[stacks 0670 "base change of relative finite presentation"]
-#check fun {R : Type u} {A : Type v} {A' : Type w} {M : Type x}
-    [CommRing R] [CommRing A] [CommRing A']
-    [Algebra R A] [Algebra A A'] [Algebra R A'] [IsScalarTower R A A']
-    [AddCommGroup M] [Module A M] [Algebra.FinitePresentation A A']
-    (hM : Module.FinitePresentationRelativeTo R A M) ↦
-  (Module.FinitePresentationRelativeTo.baseChange hM :
-    Module.FinitePresentationRelativeTo R A' (A' ⊗[A] M))
+

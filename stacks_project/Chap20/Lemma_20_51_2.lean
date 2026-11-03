@@ -28,9 +28,6 @@ variable [MonoidalClosed (ModuleDerived X)]
 `MonoidalClosed.Dual.Pairing.commSq`, specialized to `D(𝒪_X)`.  The source assumes that `E` is
 perfect because Lemma 20.50.5 then identifies the left edge with a bijection; the commutativity
 itself holds at the more general closed-monoidal level. -/
-@[stacks 0FVB]
-#check fun (K E : ModuleDerived X) (_ : ModuleDerived.IsPerfect E) ↦
-  MonoidalClosed.Dual.Pairing.commSq K E
 
 /- The pointwise form states that cup product followed by dual evaluation equals evaluation of
 the morphism produced by `MonoidalClosed.Dual.homComparison`. -/

@@ -33,7 +33,6 @@ it does not choose cleavages. -/
 #check FiberedCategoryOver.homProperty
 
 /- Companion recall: the canonical strict pseudofunctor forgets to categories over `C`. -/
-#check FiberedCategoryOver.toBased
 
 /- Companion recall: the universe-polymorphic presentation of an individual cartesian
 `1`-morphism. -/

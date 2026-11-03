@@ -23,5 +23,4 @@ The local-ring dimension-function characterization of catenarity lives in
 
 /- Lemma 10.105.10: a Noetherian local ring `A` is catenary if and only if the
 function `p ↦ dim(A ⧸ p.asIdeal)` is a dimension function on `PrimeSpectrum A`. -/
-@[stacks 0ECF]
-#check @isCatenaryRing_iff_primeQuotientKrullDimension_isDimensionFunction
+

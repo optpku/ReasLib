@@ -49,33 +49,6 @@ abbrev finitePresentation :
 
 namespace IsFinitePresentation
 
-/-- The finitely presented constant charts supplied by a locally constant module sheaf of finite
-presentation. -/
-theorem existsConstantCover
-    (F : Sheaf J (ModuleCat.{max u v w} Λ)) [IsFinitePresentation F] (U : C) :
-    ∃ (I : Type (max u v)) (X : I → Over U), (J.over U).CoversTop X ∧
-      ∀ i : I, ∃ M : ModuleCat.{max u v w} Λ, Module.FinitePresentation Λ M ∧
-        Nonempty (F.over (X i).left ≅
-          (constantSheaf (J.over (X i).left) (ModuleCat.{max u v w} Λ)).obj M) := sorry
-
-/-- Forgetting finite presentation of the constant models leaves ordinary local constancy. -/
-instance toIsLocallyConstant
-    (F : Sheaf J (ModuleCat.{max u v w} Λ)) [IsFinitePresentation F] :
-    IsLocallyConstant F := sorry
-
-/-- Local finite presentation by constant models is invariant under sheaf isomorphism. -/
-theorem of_iso {F G : Sheaf J (ModuleCat.{max u v w} Λ)}
-    (e : F ≅ G) [IsFinitePresentation F] :
-    IsFinitePresentation G := sorry
-
-/-- A constant sheaf on a finitely presented module has finitely presented constant models. -/
-@[stacks 093T "finitely presented constant sheaf"]
-instance ofConstant
-    (M : ModuleCat.{max u v w} Λ) [Module.FinitePresentation Λ M]
-    [J.WEqualsLocallyBijective (ModuleCat.{max u v w} Λ)]
-    [∀ U : C, (J.over U).WEqualsLocallyBijective (ModuleCat.{max u v w} Λ)] :
-    IsFinitePresentation ((constantSheaf J (ModuleCat.{max u v w} Λ)).obj M) := sorry
-
 end IsFinitePresentation
 
 end LocallyConstant

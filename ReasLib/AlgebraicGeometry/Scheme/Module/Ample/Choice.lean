@@ -30,12 +30,4 @@ namespace AlgebraicGeometry.Scheme.Modules.isAmpleObject
 
 variable {X : Scheme.{u}} {L : X.Modules}
 
-/-- The invertibility witness underlying membership in `isAmpleObject`. -/
-theorem invertible (h : Scheme.Modules.isAmpleObject L) :
-    Scheme.Modules.Invertible L := sorry
-
-/-- The ampleness witness compatible with `isAmpleObject.invertible h`. -/
-theorem isAmple (h : Scheme.Modules.isAmpleObject L) :
-    @Scheme.Modules.IsAmple X L (invertible h) := sorry
-
 end AlgebraicGeometry.Scheme.Modules.isAmpleObject

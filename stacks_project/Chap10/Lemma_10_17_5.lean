@@ -22,11 +22,3 @@ homeomorphism is owned by the reusable `PrimeSpectrum` API. -/
 @[stacks 00E3]
 #check @PrimeSpectrum.localizationHomeomorph
 
-@[stacks 00E3 "forward map"]
-#check @PrimeSpectrum.localizationHomeomorph_apply
-
-@[stacks 00E3 "inverse map"]
-#check @PrimeSpectrum.localizationHomeomorph_symm_apply
-
-@[stacks 00E3 "inverse ideal"]
-#check @PrimeSpectrum.localizationHomeomorph_symm_apply_asIdeal

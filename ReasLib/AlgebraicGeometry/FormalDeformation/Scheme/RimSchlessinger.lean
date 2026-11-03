@@ -27,8 +27,4 @@ variable (Λ k : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace FlatSchemeCat
 
-/-- The projection from flat schemes over Artinian local algebras to their base
-algebras satisfies the Rim-Schlessinger condition. -/
-instance instHasRimSchlessinger_forget : HasRimSchlessinger (forget Λ k) := sorry
-
 end FlatSchemeCat

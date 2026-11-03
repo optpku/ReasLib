@@ -28,14 +28,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 /- Lemma 77.8.4 -/
-@[stacks 0CWB]
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.baseChangeMap_eq_zero_of_mem_closure :
-  ∀ {S : Scheme.{u}} [IsAffine S] {X : AlgebraicSpace S}
-    [LocallyOfFinitePresentation (SchemeRealization.toBase X)] {ℱ 𝒢 : X.Modules}
-    [ℱ.IsQuasicoherent] [𝒢.IsFinitePresentation]
-    (hG_flat : flatOver 𝒢 (SchemeRealization.toBase X)) (u : ℱ ⟶ 𝒢) (T : Set S) {s : S}
-    (hs : s ∈ closure T)
-    (hT : ∀ t ∈ T, baseChangeMap (SchemeRealization.toBase X) (residueFieldHom S t) u = 0),
-    baseChangeMap (SchemeRealization.toBase X) (residueFieldHom S s) u = 0)
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

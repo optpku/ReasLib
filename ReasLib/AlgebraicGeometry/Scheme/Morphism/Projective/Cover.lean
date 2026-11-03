@@ -26,12 +26,4 @@ namespace AlgebraicGeometry
 
 variable {X S : Scheme.{u}}
 
-/-- A scheme morphism is locally projective exactly when it is H-projective after restriction to
-every member of some open cover of its target. -/
-theorem locallyProjective_iff_exists_openCover_hProjective
-    (f : X ⟶ S) :
-    LocallyProjective f ↔
-      ∃ 𝒰 : Scheme.OpenCover.{u} S,
-        ∀ i : 𝒰.I₀, HProjective (f ∣_ ((𝒰.f i).opensRange)) := sorry
-
 end AlgebraicGeometry

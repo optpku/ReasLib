@@ -47,16 +47,9 @@ variable {X : Scheme.{u}} (c : TwoAffineOpenCover X)
   (hX : X ⟶ Spec (CommRingCat.of (ArtinianLocalAlgCat.residue Λ k).carrier))
 
 -- The deformation category of X.
-#check (FlatSchemeCat.deformationCategory Λ k X hX : Type (u + 1))
 
 -- The deformation categories of U₁, U₂, and U₁₂.
-#check (deformationCategory_U₁ Λ k c hX : Type (u + 1))
-#check (deformationCategory_U₂ Λ k c hX : Type (u + 1))
-#check (deformationCategory_inf Λ k c hX : Type (u + 1))
 
 -- The deformation categories of P₁, P₂, and P₁₂.
-#check (deformationCategory_ring₁ Λ k c hX : Type (u + 1))
-#check (deformationCategory_ring₂ Λ k c hX : Type (u + 1))
-#check (deformationCategory_ringInf Λ k c hX : Type (u + 1))
 
 end AlgebraicGeometry.Scheme.TwoAffineOpenCover

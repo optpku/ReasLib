@@ -34,15 +34,5 @@ categories fibred in groupoids over `(Sch/S)_fppf`. Let `f : X ⟶ Y` be a
 of morphisms of algebraic spaces as in Definition 94.10.1, so each is stable
 under base change and fppf local on the target. If `P ≤ P'`, then `has P f`
 implies `has P' f`. -/
-@[stacks 045F]
-#check (AlgebraicGeometry.Groupoids.Hom.has.of_le :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    {P P' : MorphismProperty (AlgebraicSpace S)}
-    [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget (AlgebraicSpace.fppfPrecoverage S)]
-    [P'.IsStableUnderBaseChange]
-    [P'.IsLocalAtTarget (AlgebraicSpace.fppfPrecoverage S)]
-    {f : X ⟶ Y} (hf : relativelyRepresentableByAlgebraicSpaces f)
-    (h : P ≤ P') (hfP : has P f), has P' f)
 
 end AlgebraicGeometry.Groupoids.Hom

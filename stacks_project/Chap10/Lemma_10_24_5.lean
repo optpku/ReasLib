@@ -21,9 +21,6 @@ hypothesis.
 
 @[expose] public section
 
-@[stacks 00EQ "(1), local recovery of a glued module"]
-#check @LocalizedModule.Away.Gluing.localizedProjection_bijective
-
 #check @LocalizedModule.Away.Gluing.localizedProjectionEquiv
 
 @[stacks 00EQ "(2), compatibility on pairwise overlaps"]

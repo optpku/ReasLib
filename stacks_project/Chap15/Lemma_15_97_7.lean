@@ -26,5 +26,4 @@ finite-source theorem is available as `LinearMap.ProductRange.exists_fgIdeal_of_
 -/
 
 -- Lemma 15.97.7: a finitely generated ideal universally cuts out the product-splitting locus.
-@[stacks 0F80 "product-splitting locus of a split injection"]
-#check @LinearMap.ProductRange.exists_fgIdeal
+

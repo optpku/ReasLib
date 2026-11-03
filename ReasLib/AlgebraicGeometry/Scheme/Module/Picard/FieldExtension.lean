@@ -29,12 +29,4 @@ namespace AlgebraicGeometry.FieldExtension
 variable {k k' : Type u} [Field k] [Field k'] [Algebra k k']
 variable {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
 
-/-- Pullback on Picard groups along a field extension is injective when the source scheme is
-quasi-compact and quasi-separated and has semilocal global sections. -/
-@[stacks 0CC5]
-theorem picardPullback_injective
-    [CompactSpace X.carrier] [QuasiSeparatedSpace X.carrier]
-    [Finite (MaximalSpectrum (Γ(X, ⊤)))] :
-    Function.Injective (Scheme.Hom.picardPullback (FieldExtension.toSource k k' f)) := sorry
-
 end AlgebraicGeometry.FieldExtension

@@ -20,35 +20,8 @@ universe u
     {F G : (SchemeOver B)ᵒᵖ ⥤ Type (u + 1)}
     (φ : F ⟶ G), Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.isQuasiCompactOnSchemesOver_iff :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    {F G : (SchemeOver B)ᵒᵖ ⥤ Type (u + 1)}
-    (φ : F ⟶ G),
-    IsQuasiCompactOnSchemesOver φ ↔
-      uliftYoneda.{u + 1}.relativelyRepresentable φ ∧
-        ∀ ⦃σ τ : SchemeOver B⦄ (ξ : uliftYoneda.{u + 1}.obj σ ⟶ G)
-          (fst : uliftYoneda.{u + 1}.obj τ ⟶ F) (snd : τ ⟶ σ),
-          IsPullback fst (uliftYoneda.{u + 1}.map snd) φ ξ →
-            AlgebraicGeometry.QuasiCompact snd.left.left)
-
 #check (AlgebraicGeometry.AlgebraicSpace.IsQuasiCompactImmersionOnSchemesOver :
   ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
     {F G : (SchemeOver B)ᵒᵖ ⥤ Type (u + 1)}
     (φ : F ⟶ G), Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.isQuasiCompactImmersionOnSchemesOver_iff :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    {F G : (SchemeOver B)ᵒᵖ ⥤ Type (u + 1)} (φ : F ⟶ G),
-    IsQuasiCompactImmersionOnSchemesOver φ ↔
-      uliftYoneda.{u + 1}.relativelyRepresentable φ ∧
-        ∀ ⦃σ τ : SchemeOver B⦄ (ξ : uliftYoneda.{u + 1}.obj σ ⟶ G)
-          (fst : uliftYoneda.{u + 1}.obj τ ⟶ F) (snd : τ ⟶ σ),
-          IsPullback fst (uliftYoneda.{u + 1}.map snd) φ ξ →
-            AlgebraicGeometry.QuasiCompact snd.left.left ∧
-              AlgebraicGeometry.IsImmersion snd.left.left)
-
-#check (AlgebraicGeometry.AlgebraicSpace.isQuasiCompactImmersionOnSchemesOver_iff_and :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    {F G : (SchemeOver B)ᵒᵖ ⥤ Type (u + 1)} (φ : F ⟶ G),
-    IsQuasiCompactImmersionOnSchemesOver φ ↔
-      IsQuasiCompactOnSchemesOver φ ∧ IsImmersionOnSchemesOver φ)

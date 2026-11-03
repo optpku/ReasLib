@@ -39,11 +39,3 @@ end CommAlgCat.Over.Polynomial
 
 variable (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
 
-#check (Algebra.PolynomialSite.unop_isPolynomial :
-  ∀ (X : Algebra.PolynomialSite A B), Algebra.IsPolynomial A X.unop.obj.left)
-#check (CommAlgCat.Over.Polynomial.Site.i A B :
-  RingedSite.ToposHom (CommAlgCat.Over.Polynomial.Site.constantRingedSite A B)
-    (CommAlgCat.Over.Polynomial.Site.ringedSite A B))
-#check (CommAlgCat.Over.Polynomial.Site.toPoint A B :
-  RingedSite.ToposHom (CommAlgCat.Over.Polynomial.Site.constantRingedSite A B)
-    (CommAlgCat.Over.Polynomial.Site.pointRingedSite B))

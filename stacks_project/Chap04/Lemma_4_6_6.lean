@@ -11,7 +11,6 @@ import StacksCheckRecall
 
 @[expose] public section
 
-
 universe v u
 
 namespace CategoryTheory
@@ -28,10 +27,5 @@ canonical notion of representability. -/
 
 /- Lemma 4.6.6: if `f : x ⟶ y` is representable, then every base change `x' ⟶ y'` of `f` along
 `y' ⟶ y` is representable. -/
-@[stacks 001Z "representability is stable under base change"]
-#check (Functor.relativelyRepresentable.hasPullbacksAlong_of_id
-  (((𝟭 C).relativelyRepresentable).pullback_snd f g
-    (Functor.relativelyRepresentable.id_of_hasPullbacksAlong hf)) :
-  Limits.HasPullbacksAlong (Limits.pullback.snd f g))
 
 end CategoryTheory

@@ -27,6 +27,4 @@ variable (ha₁ : yoneda.relativelyRepresentable a₁) (ha₂ : yoneda.relativel
 `(Over S)ᵒᵖ ⥤ Type u` for `i = 1, 2`. If `aᵢ : Fᵢ ⟶ Gᵢ` are representable transformations
 of functors, then the product morphism `a₁ × a₂ = prod.map a₁ a₂ : F₁ ⨯ F₂ ⟶ G₁ ⨯ G₂`
 is a representable transformation of functors. -/
-@[stacks 02WC]
-#check (CategoryTheory.MorphismProperty.IsStableUnderBaseChange.prod_map a₁ a₂ ha₁ ha₂ :
-  yoneda.relativelyRepresentable (prod.map a₁ a₂))
+

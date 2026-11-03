@@ -27,8 +27,6 @@ on its public surface.
 
 /- Lemma 15.70.7, tag `0AVJ`: over a local Noetherian ring, finite injective dimension is
 equivalent to eventual vanishing of derived Ext from the residue field. -/
-@[stacks 0AVJ "Lemma 15.70.7"]
-#check @CategoryTheory.DerivedCategory.HasFiniteInjectiveDimension.iff_eventually_residueField_ext
 
 /- The underlying Noetherian criterion remains directly importable for nonlocal applications. -/
-#check @CategoryTheory.DerivedCategory.HasFiniteInjectiveDimension.iff_eventually_idealQuotient_ext
+

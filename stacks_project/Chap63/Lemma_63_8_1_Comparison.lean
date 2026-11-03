@@ -71,8 +71,7 @@ variable [HasDerivedCategory (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ))]
 
 variable [(etaleModulePushforward f Λ).Additive]
 variable [(etaleModulePushforward f' Λ).Additive]
-variable [(etaleModulePushforward f' Λ ⋙ lowerShriekModule g Λ).Additive]
-variable [(lowerShriekModule g' Λ ⋙ etaleModulePushforward f Λ).Additive]
+
 variable [HasRightDerivedFunctor
   (RightDerived.Cochain.toDerived (etaleModulePushforward f Λ))
   (HomologicalComplex.quasiIso
@@ -81,27 +80,9 @@ variable [HasRightDerivedFunctor
   (RightDerived.Cochain.toDerived (etaleModulePushforward f' Λ))
   (HomologicalComplex.quasiIso
     (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-variable [HasRightDerivedFunctor
-  (RightDerived.Cochain.toDerived
-    (etaleModulePushforward f' Λ ⋙ lowerShriekModule g Λ))
-  (HomologicalComplex.quasiIso
-    (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-variable [HasRightDerivedFunctor
-  (RightDerived.Cochain.toDerived
-    (lowerShriekModule g' Λ ⋙ etaleModulePushforward f Λ))
-  (HomologicalComplex.quasiIso
-    (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleModuleLowerShriekPushforwardIso f f' g g' h_sq Λ :
-  etaleModulePushforward f' Λ ⋙ lowerShriekModule g Λ ≅
-    lowerShriekModule g' Λ ⋙ etaleModulePushforward f Λ)
 
 /- Lemma 63.8.1: the canonical comparison for a commutative square with proper
 vertical maps and separated locally quasi-finite horizontal maps. -/
-@[stacks 0F7B] #check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekPushforward f f' g g' h_sq Λ :
-  etaleDerivedPushforward f' ⋙ lowerShriekModuleDerived g Λ ⟶
-    lowerShriekModuleDerived g' Λ ⋙ etaleDerivedPushforward f)
-
 
 end AlgebraicGeometry.Scheme.Etale
 

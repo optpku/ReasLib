@@ -24,8 +24,8 @@ strictly stronger than reduced and irreducible.
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry
-open FiberedCategoryOver.Groupoids (inertia)
-open FiberedCategoryOver.Groupoids.Inertia (forget)
+
+
 open scoped Bicategory
 
 noncomputable section
@@ -33,31 +33,5 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
-
-#check (AlgebraicGeometry.AlgebraicStack.Inertia.instAlgebraicStack :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X],
-    AlgebraicStack (inertia.{u + 1, u, u, u + 1} X))
-
-#check (AlgebraicGeometry.AlgebraicStack.IsIntegral :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X], Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.isIntegral_iff :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X],
-    IsIntegral X ↔ IsReduced X ∧ IsDecent X ∧ IsIrreducible X ∧
-      QuasiCompact (forget.{u + 1, u, u, u + 1} X))
-
-#check (AlgebraicGeometry.AlgebraicStack.IsIntegral.spec :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X] [IsIntegral X],
-    IsReduced X ∧ IsDecent X ∧ QuasiCompact (forget.{u + 1, u, u, u + 1} X) ∧
-      IsIrreducible X)
-
-#check (AlgebraicGeometry.AlgebraicStack.IsIntegral.of :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    [IsReduced X] [IsDecent X] [IsIrreducible X]
-    [QuasiCompact (forget.{u + 1, u, u, u + 1} X)], IsIntegral X)
-
-#check (AlgebraicGeometry.AlgebraicStack.instIsIntegral_slice :
-  ∀ {S : Scheme.{u}} (U : Over S) [AlgebraicGeometry.IsIntegral U.left],
-    IsIntegral (GroupoidsOver.slice U))
 
 end AlgebraicGeometry.AlgebraicStack

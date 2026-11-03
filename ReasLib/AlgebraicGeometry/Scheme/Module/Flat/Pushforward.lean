@@ -27,11 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- A quasi-coherent scheme module is flat over a base if and only if its pushforward along an
-affine morphism is flat over that base. -/
-theorem flatOver_iff_pushforward_flatOver_of_isAffineHom
-    {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [IsAffineHom f]
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent] :
-    flatOver ℱ (f ≫ g) ↔ flatOver ((Scheme.Modules.pushforward f).obj ℱ) g := sorry
-
 end AlgebraicGeometry.Scheme.Modules

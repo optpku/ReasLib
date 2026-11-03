@@ -15,7 +15,4 @@ universe u
 to the groupoid of free `d`-dimensional algebras over `Γ(T, ⊤)`. The fppf
 decoration is the ambient site `Scheme.fppfTopology`, not a restriction of
 objects. -/
-@[stacks 05YN] #check
-  (@AlgebraicGeometry.FA : ∀ (d : ℕ) [NeZero d],
-    CategoryTheory.Functor (AlgebraicGeometry.Scheme.{u})ᵒᵖ
-      CategoryTheory.Grpd.{u, u})
+

@@ -24,19 +24,5 @@ universe u
 namespace AlgebraicGeometry.GroupoidsOver.LQCohFbc
 
 variable {S : Scheme.{u}} {X Y : GroupoidsOver S}
-  [AlgebraicStack X] [AlgebraicStack Y]
-
-/-- Étale inverse image preserves local quasi-coherence and flat base change. -/
-theorem inverseImage_mapsTo (f : X ⟶ Y) (F : LQCohFbc Y) :
-    lqcohFbc X ((etaleModuleInverseImage f).obj F.obj) := sorry
-
-/-- Inverse image on locally quasi-coherent étale modules with flat base change
-is the restriction of the ambient étale module inverse image. -/
-def inverseImage (f : X ⟶ Y) : LQCohFbc Y ⥤ LQCohFbc X :=
-  (lqcohFbc X).lift (inclusion Y ⋙ etaleModuleInverseImage f) (inverseImage_mapsTo f)
-
-/-- Forgetting the restricted inverse image recovers étale module inverse image. -/
-theorem inverseImage_comp_inclusion (f : X ⟶ Y) :
-    inverseImage f ⋙ inclusion X = inclusion Y ⋙ etaleModuleInverseImage f := sorry
 
 end AlgebraicGeometry.GroupoidsOver.LQCohFbc

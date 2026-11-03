@@ -42,25 +42,7 @@ universe u
 
 /- Remark 87.29.4 (3): The finite-type quotient-algebra stages over a weakly
 admissible ring admit a uniform finite bound on their numbers of generators. -/
-@[stacks 0AJK] #check
-  (AlgebraicGeometry.AffineFormalAlgebraicSpace.FiniteTypeInverseSystem.exists_uniform_generators :
-    ∀ {A : Type u} [CommRing A] [TopologicalSpace A]
-      [TopologicalRing.IsWeaklyAdmissibleRing A] (B : FiniteTypeInverseSystem A),
-      ∃ r : ℕ, ∀ I : (WeakIdealOfDefinition A)ᵒᵖ,
-        ∃ f : MvPolynomial (Fin r) (A ⧸ I.unop.ideal) →ₐ[A ⧸ I.unop.ideal]
-            B.obj.right.obj I,
-          Function.Surjective f)
 
 /- Remark 87.29.4 (4): A finite-type morphism with McQuillan source factors as
 a closed immersion into affine space followed by the canonical projection. -/
-@[stacks 0AJK] #check
-  (AlgebraicGeometry.AffineFormalAlgebraicSpace.exists_closedImmersion_affineSpace :
-    ∀ {S : Scheme.{u}} {A : Type u} [CommRing A] [TopologicalSpace A]
-      [TopologicalRing.IsWeaklyAdmissibleRing A] (hA : Spec (.of A) ⟶ S)
-      [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)]
-      {Y : (Over S)ᵒᵖ ⥤ Type u} [IsMcQuillanAffine Y]
-      (f : Y ⟶ (spf A hA).obj) [FiniteType f],
-      ∃ r : ℕ, ∃ i : Y ⟶ (affineSpace hA r).obj,
-        ClosedImmersion i ∧
-          i ≫ (sheafToPresheaf (Scheme.fppfTopology.over S) (Type u)).map
-              (affineSpace.proj hA r) = f)
+

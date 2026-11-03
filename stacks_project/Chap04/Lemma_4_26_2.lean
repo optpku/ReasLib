@@ -33,8 +33,5 @@ variable [HasFilteredColimitsOfSize.{w, w} D]
 
 /- Lemma 4.26.2: restriction from filtered-colimit-preserving functors to a small full
 subcategory of finitely presentable filtered generators is an equivalence. -/
-@[stacks 0FWY]
-#check (restrictionIsEquivalence hP D :
-  Functor.IsEquivalence (filteredColimitRestriction.{w} P D))
 
 end CategoryTheory.ObjectProperty.IsCardinalFilteredGenerator

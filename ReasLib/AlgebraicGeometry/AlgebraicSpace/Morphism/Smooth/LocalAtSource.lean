@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Smooth
 
-/-- Smoothness of morphisms of algebraic spaces is local on the source for the
-precoverage of jointly surjective families of smooth morphisms. -/
-instance isLocalAtSourceSmooth {S : Scheme.{u}} :
-    MorphismProperty.IsLocalAtSource
-      (@Smooth S : MorphismProperty (AlgebraicSpace S))
-      (precoverage (@Smooth S)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Smooth

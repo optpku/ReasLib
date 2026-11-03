@@ -16,13 +16,3 @@ open CategoryTheory RingedSite RingedSite.Hom
 
 universe uX vX uY vY w z
 
-#check (RingedSite.Hom.ordinaryToRightDerived :
-  ∀ {X : RingedSite.{uX, vX, w}} {Y : RingedSite.{uY, vY, w}}
-    (f : RingedSite.Hom X Y)
-    [UnivLE.{max uX vX, z}] [UnivLE.{max uY vY, z}]
-    [Functor.HasRightDerivedFunctor (modulePushforwardToDerived.{z} f) (ModuleQis.{z} X)]
-    (F : ModuleCat.{z} X) (G : ModuleCat.{z} Y)
-    (h : G ⟶ (modulePushforward.{z} f).obj F),
-    (moduleLocalization.{z} Y).obj ((HomotopyCategory.singleFunctor Y.ModuleCat 0).obj G) ⟶
-      (modulePushforwardDerived.{z} f).obj
-        ((moduleLocalization.{z} X).obj ((HomotopyCategory.singleFunctor X.ModuleCat 0).obj F)))

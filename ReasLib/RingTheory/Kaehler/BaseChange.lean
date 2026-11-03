@@ -58,15 +58,4 @@ theorem tensorMapBaseChange_tmul
       t ⊗ₜ[A] KaehlerDifferential.map R R S A x := by
   simp [tensorMapBaseChange]
 
-/-- The tensor-extended base-change map commutes with the canonical maps to
-the Kähler differentials of the final algebra in a compatible tower. -/
-@[stacks 06S8]
-theorem mapBaseChange_comp_tensorMapBaseChange
-    (Λ : Type u) (B : Type v) (A : Type w) (k : Type x)
-    [CommRing Λ] [CommRing B] [CommRing A] [CommRing k]
-    [Algebra Λ B] [Algebra Λ A] [Algebra Λ k]
-    [Algebra B A] [Algebra B k] [Algebra A k]
-    [IsScalarTower Λ B A] [IsScalarTower Λ B k] [IsScalarTower Λ A k] [IsScalarTower B A k] :
-    mapBaseChange Λ A k ∘ₗ tensorMapBaseChange Λ B A k = mapBaseChange Λ B k := sorry
-
 end KaehlerDifferential

@@ -35,13 +35,6 @@ variable {X : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X]
 variable [HasSheafify X.smallEtaleTopology AddCommGrpCat.{u}]
 variable [HasExt.{u} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})]
 
-/-- Étale cohomology of a locally torsion abelian sheaf on a quasi-compact and
-quasi-separated scheme is an additive torsion group in every natural-number degree. -/
-theorem etaleCohomology_isTorsion
-    (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u})
-    (hF : IsLocallyTorsion F) (n : ℕ) :
-    AddMonoid.IsTorsion (F.H' n (globalEtale X)) := sorry
-
 end Sheaf
 
 section Derived
@@ -55,18 +48,6 @@ variable
         (siteAbelianSectionsFunctor X.smallEtaleTopology (globalEtale X)))
       (HomologicalComplex.quasiIso
         (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
-
-/-- Étale cohomology of a bounded-below derived object with locally torsion cohomology
-sheaves on a quasi-compact and quasi-separated scheme is an additive torsion group in every
-integer degree. -/
-theorem derivedEtaleCohomology_isTorsion
-    (K : DerivedCategory.Plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}))
-    (hK : DerivedCategory.Plus.cohomologyIn (Sheaf.torsion X.smallEtaleTopology) K)
-    (n : ℤ) :
-    AddMonoid.IsTorsion
-      ((DerivedCategory.homologyFunctor AddCommGrpCat.{u + 1} n).obj
-        ((siteAbelianSectionsDerived X.smallEtaleTopology (globalEtale X)).obj
-          (DerivedCategory.Plus.ι.obj K))) := sorry
 
 end Derived
 

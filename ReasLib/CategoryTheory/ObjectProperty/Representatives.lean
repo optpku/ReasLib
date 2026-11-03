@@ -27,17 +27,6 @@ namespace CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C]
 
-/-- An essentially small,
-isomorphism-closed property admits a set containing exactly one representative of each
-isomorphism class. -/
-@[stacks 040B "object-property form"]
-theorem EssentiallySmall.exists_set_representatives
-    (P : ObjectProperty C) [P.IsClosedUnderIsomorphisms]
-    [ObjectProperty.EssentiallySmall.{w} P] :
-    ∃ S : Set C,
-      (∀ X ∈ S, P X) ∧
-      ∀ X : C, P X → ∃! Y : C, Y ∈ S ∧ Nonempty (Y ≅ X) := sorry
-
 /-- A property that is essentially small relative to the universe `w` admits a family of
 objects satisfying it, indexed by a type in `Type w`, such that every object satisfying the
 property is isomorphic to a member of the family. -/

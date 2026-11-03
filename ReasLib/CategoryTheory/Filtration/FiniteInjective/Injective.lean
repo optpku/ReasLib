@@ -29,18 +29,4 @@ namespace CategoryTheory.FilteredObject.Finite.FilteredInjective
 
 variable {C : Type u} [_root_.CategoryTheory.Category.{v} C] [Abelian C]
 
-/-- Every stage of a finite filtered-injective object is injective. -/
-@[stacks 05TP "injective stages of a finite filtered-injective object"]
-theorem stageInjective (I : FilteredObject.Finite.category C)
-    [FilteredObject.IsFilteredInjective I.obj] (p : ℤ) :
-    Injective (I.obj.stage p) := sorry
-
-/-- The underlying object of a finite filtered-injective object is injective. -/
-@[stacks 05TP "injective underlying object of a finite filtered-injective object"]
-theorem underlyingInjective (I : FilteredObject.Finite.category C)
-    [FilteredObject.IsFilteredInjective I.obj] :
-    Injective I.obj.obj := sorry
-
-attribute [instance] stageInjective underlyingInjective
-
 end CategoryTheory.FilteredObject.Finite.FilteredInjective

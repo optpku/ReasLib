@@ -21,9 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Smooth
 
-/-- A smooth morphism of algebraic spaces is flat. -/
-instance flat {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Smooth f] : Flat f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Smooth

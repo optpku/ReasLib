@@ -35,17 +35,4 @@ variable {Z X Z' X' : AlgebraicSpace S}
 variable {f : Z ⟶ Z'} {i : Z ⟶ X} {i' : Z' ⟶ X'} {g : X ⟶ X'}
 variable [IsImmersion i] [IsImmersion i']
 
-/-- The canonical comparison `f^* C_{Z'/X'} ⟶ C_{Z/X}` of a cartesian square of
-immersions of algebraic spaces is an epimorphism. -/
-theorem map_epi_of_isPullback (sq : IsPullback f i i' g) :
-    Epi (map sq.toCommSq) :=
-  sorry
-
-/-- If the ambient morphism `g` is flat, the canonical comparison of conormal
-sheaves associated to a cartesian square of immersions of algebraic spaces is an
-isomorphism. -/
-theorem map_isIso_of_isPullback_of_flat [Flat g] (sq : IsPullback f i i' g) :
-    IsIso (map sq.toCommSq) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Hom.Conormal

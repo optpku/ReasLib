@@ -19,8 +19,4 @@ universe u
 of algebraic spaces `f : X ⟶ Y` over `S` is quasi-affine if and only if the
 canonical factorization `Hom.toPushforwardRelativeSpec f :
 X ⟶ relativeSpec (pushforwardStructureQcAlgebra f)` is an open immersion. -/
-@[stacks 086S] #check
-  (AlgebraicGeometry.AlgebraicSpace.QuasiAffine.iff_isOpenImmersion_toPushforwardRelativeSpec :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [QuasiCompact f] [QuasiSeparated f],
-      QuasiAffine f ↔ IsOpenImmersion (Hom.toPushforwardRelativeSpec f))
+

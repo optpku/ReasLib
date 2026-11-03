@@ -19,6 +19,4 @@ universe u
 morphism `S' ⟶ ℳ_{1,1}` the projection `S ×_{ℳ_{1,1}} S' ⟶ S'` is a
 smooth morphism of schemes. The same pattern applies to other morphism
 properties and other moduli stacks. -/
-@[stacks 072P] #check (AlgebraicGeometry.Groupoids.Hom.SmoothOnSchemes :
-    ∀ {B : AlgebraicGeometry.Scheme.{u}} {X : AlgebraicGeometry.GroupoidsOver B}
-      {S : CategoryTheory.Over B}, (AlgebraicGeometry.GroupoidsOver.slice S ⟶ X) → Prop)
+

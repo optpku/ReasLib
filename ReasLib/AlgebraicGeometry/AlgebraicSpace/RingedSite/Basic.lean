@@ -32,13 +32,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The small étale site of `X`, equipped with its structure sheaf. -/
-abbrev ringedSite {S : Scheme.{u}} (X : AlgebraicSpace S) : RingedSite.{u + 1, u, u} :=
-  RingedSite.ofRingSheaf (smallEtaleTopology X) (structureSheaf X)
-
-/-- The structure sheaf of `ringedSite X` is `𝒪_X`. -/
-theorem ringedSite_structureSheaf {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    (ringedSite X).structureSheaf = structureSheaf X :=
-  rfl
-
 end AlgebraicGeometry.AlgebraicSpace

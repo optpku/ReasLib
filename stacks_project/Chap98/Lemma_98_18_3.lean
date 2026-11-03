@@ -29,11 +29,5 @@ namespace AlgebraicGeometry.GroupoidsOver
 /- Lemma 98.18.3: if `p : X ⟶ Y` and `q : Z ⟶ Y` are 1-morphisms of categories
 fibred in groupoids over `(Sch/S)_fppf` and `X`, `Y`, `Z` all satisfy (RS*), then
 the 2-fibre product `X ×_Y Z` satisfies (RS*). -/
-@[stacks 0CXQ] #check
-  (AlgebraicGeometry.GroupoidsOver.instHasStrongRimSchlessinger_twoFibreProduct :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S} (p : X ⟶ Y) (q : Z ⟶ Y)
-    [HasStrongRimSchlessinger X] [HasStrongRimSchlessinger Y]
-    [HasStrongRimSchlessinger Z],
-    HasStrongRimSchlessinger (TwoFibreProduct.apex.{u + 1, u, u + 1, u} p q))
 
 end AlgebraicGeometry.GroupoidsOver

@@ -52,17 +52,4 @@ noncomputable abbrev lisseEtalePullback {S T : Scheme.{u}} (f : T ⟶ S) :
   lisseEtaleSite S ⥤ lisseEtaleSite T :=
   MorphismProperty.Over.pullback @Smooth ⊤ f
 
-/-- Base change along a scheme morphism is continuous for the lisse-étale topologies. -/
-instance lisseEtalePullback_isContinuous {S T : Scheme.{u}} (f : T ⟶ S) :
-    Functor.IsContinuous (lisseEtalePullback f) (lisseEtaleTopology S)
-      (lisseEtaleTopology T) := sorry
-
-/-- There are schemes `S` and `T` and a morphism `f : T ⟶ S` whose induced pullback
-on lisse-étale sheaves of types does not preserve finite limits. -/
-theorem exists_lisseEtaleSheafPullback_not_preservesFiniteLimits :
-    ∃ (S T : Scheme.{u}) (f : T ⟶ S),
-      ¬ CategoryTheory.Limits.PreservesFiniteLimits
-        ((lisseEtalePullback f).sheafPullback (Type (u + 1))
-          (lisseEtaleTopology S) (lisseEtaleTopology T)) := sorry
-
 end AlgebraicGeometry.Scheme

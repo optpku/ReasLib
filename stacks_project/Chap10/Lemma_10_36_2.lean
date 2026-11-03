@@ -22,8 +22,4 @@ form without retaining the chapter-local Cayley--Hamilton calculation.
 -/
 
 /- Lemma 10.36.2: a finite stable submodule containing `1` forces integrality. -/
-@[stacks 052I "finite stable-submodule criterion"]
-#check @Submodule.isIntegral_of_fg_stable
 
-@[stacks 052I "source existential form"]
-#check @Submodule.isIntegral_of_exists_fg_stable

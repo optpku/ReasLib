@@ -34,15 +34,6 @@ underlying module is quasi-coherent and `κ`-generated. -/
       ((G : X.Modules)).IsQuasicoherent ∧ ((G : X.Modules)).IsKappaGenerated κ :=
   Iff.rfl
 
-/-- Every scheme admits a cardinal that uniformly bounds a directed, exhaustive family of
-quasi-coherent generated subobjects of each quasi-coherent module. -/
-theorem exists_cardinal_kappaGeneratedQuasiCoherentSubobjects_isDirectedColimit
-    (X : Scheme.{u}) :
-    ∃ κ : Cardinal.{u},
-      ∀ (ℱ : X.Modules), ℱ.IsQuasicoherent →
-        DirectedOn (· ≤ ·) (kappaGeneratedQuasiCoherentSubobjects κ ℱ) ∧
-          IsLUB (kappaGeneratedQuasiCoherentSubobjects κ ℱ) (⊤ : Subobject ℱ) := sorry
-
 end AlgebraicGeometry.Scheme.Modules
 
 end

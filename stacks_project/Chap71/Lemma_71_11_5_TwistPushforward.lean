@@ -18,12 +18,6 @@ open SheafOfModules.RingedSite
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeProj.CanonicalTwists.sectionOfMatching :
-    ∀ {S : Scheme.{u}} {P Q : AlgebraicSpace S} (k : Q ⟶ P) (M : Q.Modules)
-    (U : smallEtaleSite P),
-    CanonicalTwists.AffineMatching k M U →
-      ((Modules.pushforward k).obj M).val.obj (op U))
-
 #check (AlgebraicGeometry.AlgebraicSpace.RelativeProj.pointHom :
     ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {T : Over S},
     X.functorOfPoints.obj (op T) → (ofOver T ⟶ X))

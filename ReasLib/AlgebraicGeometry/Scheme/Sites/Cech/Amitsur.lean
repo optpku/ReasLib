@@ -31,32 +31,8 @@ universe u
 
 namespace AlgebraicGeometry.StandardTopology
 
-/-- For a standard affine cover in any big standard topology, restriction from the covered
-affine scheme to the coproduct of the covering schemes is faithfully flat. -/
-theorem coproductSectionsMap_faithfullyFlat
-    (τ : StandardTopology) (S : Scheme.{u}) (U : Over S) (n : ℕ)
-    (𝒰 : Fin n → Over U)
-    (h_affine : ∀ i, IsAffine ((Over.forget S).obj (𝒰 i).left))
-    (h_cover : τ.IsCover
-      (AffineFamilyOver.ofSiteFamily (Over.forget S) U n 𝒰 h_affine))
-    [HasCoproduct (fun i ↦ (𝒰 i).left)] :
-    RingHom.FaithfullyFlat
-      (coproductSectionsMap ((Over.forget S).op ⋙ Scheme.Γ) U 𝒰) := sorry
-
 end AlgebraicGeometry.StandardTopology
 
 namespace AlgebraicGeometry.SmallStandardTopology
-
-/-- For a standard affine cover on the small Zariski or small étale site, restriction from
-the covered affine scheme to the coproduct of the covering schemes is faithfully flat. -/
-theorem coproductSectionsMap_faithfullyFlat
-    (σ : SmallStandardTopology) (S : Scheme.{u}) (U : σ.site S)
-    (n : ℕ) (𝒰 : Fin n → Over U)
-    (h_affine : ∀ i, IsAffine ((σ.toScheme S).obj (𝒰 i).left))
-    (h_cover : σ.toStandard.IsCover
-      (AffineFamilyOver.ofSiteFamily (σ.toScheme S) U n 𝒰 h_affine))
-    [HasCoproduct (fun i ↦ (𝒰 i).left)] :
-    RingHom.FaithfullyFlat
-      (coproductSectionsMap ((σ.toScheme S).op ⋙ Scheme.Γ) U 𝒰) := sorry
 
 end AlgebraicGeometry.SmallStandardTopology

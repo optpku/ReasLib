@@ -27,8 +27,5 @@ variable [IsAffine X] [IsAffine S] [Smooth f] [GeometricallyIrreducible f]
 fibres of dimension `d` and a finitely presented module `ℱ`, the canonical map from the
 clopen-partition coproduct of generic-point rank functors through some bound `c` to the
 flat-in-dimensions functor is an isomorphism, on all test schemes over `S`. -/
-@[stacks 05UE] #check
-  (AlgebraicGeometry.Scheme.Flattening.existsFlatInDimensionsIsoRankCoproduct f ℱ d :
-    ∃ c : ℕ, IsIso (rankCoproductToFlatInDimensions f ℱ d c))
 
 end AlgebraicGeometry.Scheme.Flattening

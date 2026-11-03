@@ -46,46 +46,6 @@ def HasSurjectionLifting (f : MorphismOfTopoiIn J K) : Prop :=
 
 namespace HasSurjectionLifting
 
-/-- Apply an explicit surjection-lifting witness to a locally surjective map
-into an inverse image. -/
-theorem lift
-    {f : MorphismOfTopoiIn J K}
-    (h : f.HasSurjectionLifting)
-    {F : Sheaf K (Type w)} {G : Sheaf J (Type w)}
-    (phi : F ⟶ f.inverseImage.obj G)
-    (hphi : Sheaf.IsLocallySurjective phi) :
-    ∃ (G' : Sheaf J (Type w)) (pi : G' ⟶ G),
-      Sheaf.IsLocallySurjective pi ∧
-        ∃ iota : f.inverseImage.obj G' ⟶ F,
-          iota ≫ phi = f.inverseImage.map pi := sorry
-
-/-- Direct image preserving locally surjective morphisms supplies the
-surjection-lifting property. -/
-theorem of_preservesLocallySurjective
-    {f : MorphismOfTopoiIn J K}
-    (h : f.pushforward.PreservesLocallySurjective) :
-    f.HasSurjectionLifting := sorry
-
-/-- The surjection-lifting property forces direct image to preserve locally
-surjective morphisms. -/
-theorem preservesLocallySurjective
-    {f : MorphismOfTopoiIn J K}
-    (h : f.HasSurjectionLifting) :
-    f.pushforward.PreservesLocallySurjective := sorry
-
-/-- A direct image preserves locally surjective morphisms exactly when the
-associated morphism of topoi has surjection lifting. -/
-theorem iff_preservesLocallySurjective
-    (f : MorphismOfTopoiIn J K) :
-    f.HasSurjectionLifting ↔ f.pushforward.PreservesLocallySurjective := sorry
-
-/-- With sheafification on both sites, the surjection-lifting property is
-equivalent to direct image preserving epimorphisms. -/
-theorem preservesEpimorphisms_iff
-    (f : MorphismOfTopoiIn J K)
-    [HasSheafify J (Type w)] [HasSheafify K (Type w)] :
-    f.pushforward.PreservesEpimorphisms ↔ f.HasSurjectionLifting := sorry
-
 end HasSurjectionLifting
 
 end CategoryTheory.MorphismOfTopoiIn

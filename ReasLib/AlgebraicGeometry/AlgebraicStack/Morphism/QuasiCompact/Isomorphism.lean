@@ -25,11 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.QuasiCompact
 
-/-- Quasi-compactness of morphisms of algebraic stacks is invariant under
-2-isomorphism. -/
-theorem iso_iff {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f g : X ⟶ Y} (α : f ≅ g) :
-    QuasiCompact f ↔ QuasiCompact g :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.QuasiCompact

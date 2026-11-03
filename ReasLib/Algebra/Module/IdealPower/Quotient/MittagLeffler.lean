@@ -32,15 +32,4 @@ namespace Ideal.PowerQuotient
 
 variable {R : Type u} [CommRing R]
 
-/-- Every successor transition in a positive ideal-power quotient system is epimorphic. -/
-noncomputable instance positiveStep_epi
-    (I : Ideal R) (M : ModuleCat.{v} R) (n : ℕ) :
-    Epi (positiveStep I M n) := sorry
-
-/-- The positive ideal-power quotient system of a module is Mittag-Leffler. -/
-@[stacks 0EGS "Mittag-Leffler ideal-power quotient system"]
-theorem positiveSystem_isMittagLeffler
-    (I : Ideal R) (M : ModuleCat.{v} R) :
-    (positiveSystem I M).IsMittagLeffler := sorry
-
 end Ideal.PowerQuotient

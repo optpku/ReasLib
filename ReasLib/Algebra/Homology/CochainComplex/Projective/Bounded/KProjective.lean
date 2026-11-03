@@ -30,9 +30,4 @@ namespace CochainComplex.ProjectiveIn
 variable {C : Type u} [Category.{v} C] [Abelian C]
 variable {a b : ℤ}
 
-/-- A fixed-amplitude complex of projective objects is canonically K-projective. -/
-@[stacks 0A5N "K-projectivity of bounded projective representatives"]
-instance isKProjective (P : ProjectiveIn C a b) :
-    P.obj.IsKProjective := sorry
-
 end CochainComplex.ProjectiveIn

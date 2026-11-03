@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.126.11: the global locally-nilpotent bijectivity criterion is
 recalled from the neutral owner `AlgHom.BaseIdeal.bijective_of_quotientMap_bijective`. -/
-@[stacks 07RE]
-#check @AlgHom.BaseIdeal.bijective_of_quotientMap_bijective
+

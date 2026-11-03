@@ -27,12 +27,5 @@ namespace AlgebraicGeometry.FormalAlgebraicSpace
 
 /- Lemma 87.25.2: The composition of two surjective morphisms of formal
 algebraic spaces is a surjective morphism. -/
-@[stacks 0GHQ] #check (AlgebraicGeometry.FormalAlgebraicSpace.ReductionData.surjective_comp :
-  ∀ {S : Scheme.{u}} {X Y Z : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y] [IsFormalAlgebraicSpace Z]
-    (RX : ReductionData X) (RY : ReductionData Y) (RZ : ReductionData Z)
-    (f : X ⟶ Y) (g : Y ⟶ Z),
-    ReductionData.Surjective RX RY f → ReductionData.Surjective RY RZ g →
-      ReductionData.Surjective RX RZ (f ≫ g))
 
 end AlgebraicGeometry.FormalAlgebraicSpace

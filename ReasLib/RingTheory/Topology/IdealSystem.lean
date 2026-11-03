@@ -61,12 +61,6 @@ theorem isFundamentalSystemOfIdeals_iff {A : Type u} [CommRing A]
         (nhds (0 : A)).HasBasis (fun _ : ι ↦ True) (fun i ↦ (I i : Set A)) :=
   Iff.rfl
 
-/-- All ideals of definition of a pre-admissible ring form a fundamental system. -/
-theorem isFundamentalSystemOfIdeals_idealOfDefinition {A : Type u}
-    [CommRing A] [TopologicalSpace A] [IsPreadmissibleRing A] :
-    IsFundamentalSystemOfIdeals (fun J : IdealOfDefinition A ↦ J.val) :=
-  sorry
-
 end Ideal
 
 end TopologicalRing

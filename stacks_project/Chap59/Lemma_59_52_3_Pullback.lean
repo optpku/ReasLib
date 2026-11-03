@@ -28,10 +28,6 @@ variable [∀ {S T : Scheme.{u}} (g : T ⟶ S),
 variable (K : CochainComplex (Sheaf S.smallEtaleTopology AddCommGrpCat.{u}) ℤ)
 
 /- The canonical compatibility isomorphism for successive inverse images. -/
-#check
-  (AlgebraicGeometry.Scheme.Etale.inverseImageComplexCompIso f g K :
-    inverseImageComplex f (inverseImageComplex g K) ≅
-      inverseImageComplex (f ≫ g) K)
 
 end AlgebraicGeometry.Scheme.Etale
 

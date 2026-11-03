@@ -57,12 +57,6 @@ instance IsFiniteLocallyFree.pushforwardStructureModule
     Scheme.Modules.IsFiniteLocallyFree f.pushforwardStructureModule :=
   h.pushforward_isFiniteLocallyFree
 
-/-- A morphism is finite locally free exactly when it is affine and its pushforward structure
-sheaf is finite locally free. -/
-theorem isFiniteLocallyFree_iff (f : X ⟶ S) :
-    IsFiniteLocallyFree f ↔
-      IsAffineHom f ∧ Scheme.Modules.IsFiniteLocallyFree f.pushforwardStructureModule := sorry
-
 /-- A finite locally free morphism has rank `d` when its pushforward structure sheaf has constant
 finite local rank `d`. -/
 class IsFiniteLocallyFreeOfRank (f : X ⟶ S) (d : ℕ) : Prop extends IsFiniteLocallyFree f where
@@ -76,13 +70,6 @@ instance IsFiniteLocallyFreeOfRank.pushforwardStructureModule
     (f : X ⟶ S) (d : ℕ) [h : IsFiniteLocallyFreeOfRank f d] :
     Scheme.Modules.IsFiniteLocallyFreeOfRank d f.pushforwardStructureModule :=
   h.pushforward_isFiniteLocallyFreeOfRank
-
-/-- A morphism is finite locally free of rank `d` exactly when it is finite locally free and its
-pushforward structure sheaf has rank `d`. -/
-theorem isFiniteLocallyFreeOfRank_iff (f : X ⟶ S) (d : ℕ) :
-    IsFiniteLocallyFreeOfRank f d ↔
-      IsFiniteLocallyFree f ∧
-        Scheme.Modules.IsFiniteLocallyFreeOfRank d f.pushforwardStructureModule := sorry
 
 end
 

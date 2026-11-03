@@ -54,29 +54,6 @@ an 08MB extension ℱ'₂ of ℱ by 𝒦₂ with c_{ℱ'₂} = c₂, the 91.10.7
 has Ext class ξ along the canonical trivialization of π1, and the connecting
 map ∂ : Ext ℱ 𝒦₁ 1 ⟶ Ext ℱ 𝒦₃ 2 of the kernel sequence sends ξ to the
 existence obstruction o(ℱ, 𝒦₃, c₃). -/
-@[stacks 08MM] #check
-  (SheafOfModules.RingedSite.FirstOrderThickening.ModuleExtension.connecting_extClass_eq_obstruction :
-    ∀ {π1 : 𝒪1 ⟶ 𝒪} {π2 : 𝒪2 ⟶ 𝒪} {π3 : 𝒪3 ⟶ 𝒪}
-    [hπ1 : IsFirstOrderThickening π1] [hπ2 : IsFirstOrderThickening π2]
-    [hπ3 : IsFirstOrderThickening π3]
-    (f : Hom π1 π2) (g : Hom π2 π3) (hC : IsComplex f g)
-    [(SheafOfModules.restrictScalars (ringSheafMap π3)).IsRightAdjoint]
-    [SheafOfModules.Localization.HasLowerShriek.{max u v} (ringSheaf J 𝒪3)]
-    {F K1 K2 K3 : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪}
-    (c1 : moduleTensor (ideal π1) F ⟶ K1)
-    (c2 : moduleTensor (ideal π2) F ⟶ K2)
-    (c3 : moduleTensor (ideal π3) F ⟶ K3)
-    (κ32 : K3 ⟶ K2) (κ21 : K2 ⟶ K1) (w : κ32 ≫ κ21 = 0)
-    (hκ : (ShortComplex.mk κ32 κ21 w).ShortExact)
-    (hc12 : CommSq c2
-      (moduleTensorMap (KernelIdeal.IsSquareZero.mapToTarget f.hom f.comm hπ1.isSquareZero hπ2.isSquareZero) (𝟙 F))
-      κ21 c1)
-    (hc23 : CommSq c3
-      (moduleTensorMap (KernelIdeal.IsSquareZero.mapToTarget g.hom g.comm hπ2.isSquareZero hπ3.isSquareZero) (𝟙 F))
-      κ32 c2)
-    (E2 : ModuleExtension hπ2.isSquareZero F K2 c2),
-    (pushoutExtClass f g hC c1 c2 κ21 hc12 E2).comp hκ.extClass (rfl : 1 + 1 = 2) =
-      existenceObstruction π3 F K3 c3)
 
 end ModuleExtension
 end SheafOfModules.RingedSite.FirstOrderThickening

@@ -27,15 +27,9 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.8.6 (1): if `f : X ⟶ Y` is a surjective morphism of algebraic
 spaces over `S` and `X` is quasi-compact, then `Y` is quasi-compact. -/
-@[stacks 040W] #check (AlgebraicGeometry.AlgebraicSpace.IsQuasiCompact.of_surjective :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    [Surjective f] → [IsQuasiCompact X] → IsQuasiCompact Y)
 
 /- Lemma 67.8.6 (2): if `f : X ⟶ Y` and `q : Y ⟶ Z` are morphisms of algebraic
 spaces over `S`, `f` is surjective, and the composite `f ≫ q` is quasi-compact,
 then `q` is quasi-compact. -/
-@[stacks 040W] #check (AlgebraicGeometry.AlgebraicSpace.QuasiCompact.of_comp_surjective :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (q : Y ⟶ Z),
-    [Surjective f] → [QuasiCompact (f ≫ q)] → QuasiCompact q)
 
 end AlgebraicGeometry.AlgebraicSpace

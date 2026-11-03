@@ -18,9 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Compactification
 
-/-- For a quasi-compact quasi-separated scheme `S`, compactification morphisms whose interior
-component is an isomorphism have a right calculus of fractions. -/
-instance hasRightCalculusOfFractions (S : Scheme.{u}) [CompactSpace S]
-    [QuasiSeparatedSpace S] : (interiorIsomorphisms S).HasRightCalculusOfFractions := sorry
-
 end AlgebraicGeometry.Scheme.Compactification

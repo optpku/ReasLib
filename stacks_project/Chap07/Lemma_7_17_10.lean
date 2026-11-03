@@ -30,8 +30,3 @@ raw-presieve cardinal formulation. -/
 
 @[stacks 0GS0] #check @CategoryTheory.Precoverage.hasCardinalLTGeneratingFamilies_iff
 
-@[stacks 0GS0] #check @CategoryTheory.Sites.FilteredColimitSections.isIso_of_ordinal
-
-@[stacks 0GS0] #check @CategoryTheory.Precoverage.FilteredColimitSections.isIso_of_ordinal
-
-@[stacks 0GS0] #check @CategoryTheory.Precoverage.FilteredColimitSections.bijective_of_ordinal

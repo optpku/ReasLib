@@ -32,10 +32,6 @@ category. -/
 
 /- Remark 4.27.15 (2), formula 4.27.15.1: localized Hom-sets are filtered colimits over source
 denominators. -/
-@[stacks 05Q4 "localized Hom-set as a filtered colimit"]
-#check (RightFraction.Localization.homColimit.equivTo L W X Y :
-  (colimit (RightFraction.Localization.homDiagram W X Y) : Type (max u v)) ≃
-    (L.obj X ⟶ L.obj Y))
 
 end MorphismProperty
 end CategoryTheory

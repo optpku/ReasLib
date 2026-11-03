@@ -31,18 +31,4 @@ universe u
 
 namespace AlgebraicGeometry.Groupoids.Hom
 
-/-- A morphism of categories fibred in groupoids over a locally Noetherian scheme
-that is representable by algebraic spaces and smooth on predeformations is smooth
-if its source structure projection is limit preserving on objects and its target
-is limit preserving. -/
-@[stacks 07XX]
-theorem Smooth.of_isSmoothOnPredeformations {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {X Y : GroupoidsOver S} (f : X ⟶ Y)
-    (hf : relativelyRepresentableByAlgebraicSpaces f)
-    [IsSmoothOnPredeformations f]
-    [LimitPreservingOnObjects (baseProjection.{u + 1, u, u + 1} X)]
-    [LimitPreserving Y] :
-    Smooth f :=
-  sorry
-
 end AlgebraicGeometry.Groupoids.Hom

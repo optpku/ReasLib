@@ -47,35 +47,4 @@ noncomputable def baseChangeCone {I : Type u} [Preorder I] {S : Scheme.{u}}
   (baseChangeOverCone D c (OrderDual.toDual i) approximation.toBi).extend
     (pullback.lift f approximation.toW approximation.comm.w.symm)
 
-/-- The vertex of `baseChangeCone` is the source algebraic space. -/
-theorem baseChangeCone_pt {I : Type u} [Preorder I] {S : Scheme.{u}}
-    (D : OrderDual I ⥤ AlgebraicSpace S) (c : Cone D) {i : I}
-    {X : AlgebraicSpace S} {f : X ⟶ c.pt}
-    (approximation : FiniteTypeApproximationDiagram f (c.π.app i)) :
-    (approximation.baseChangeCone D c).pt = X :=
-  sorry
-
-/-- A compatible tail system of scheme-theoretic images of a quasi-separated
-finite-type algebraic space in the base changes of a Noetherian inverse system
-has that space as its limit. -/
-theorem nonempty_isLimit_schemeTheoreticImageCone
-    {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    {S : Scheme.{u}} (D : OrderDual I ⥤ AlgebraicSpace S)
-    (c : Cone D) (hc : IsLimit c)
-    [∀ j : I, IsNoetherian (D.obj j)]
-    [∀ {j j' : I} (hjj' : j ≤ j'), Affine (D.map (homOfLE hjj'))]
-    (i : I) {X : AlgebraicSpace S} (f : X ⟶ c.pt)
-    [QuasiSeparated f] [FiniteType f]
-    (approximation : FiniteTypeApproximationDiagram f (c.π.app i))
-    [FiniteType approximation.toBi]
-    [IsClosedImmersion
-      (pullback.lift f approximation.toW approximation.comm.w.symm)]
-    (Xi : Over (OrderDual.toDual i) ⥤ AlgebraicSpace S)
-    (π : (Functor.const (Over (OrderDual.toDual i))).obj X ⟶ Xi)
-    (ι : Xi ⟶ baseChangeOverDiagram D (OrderDual.toDual i) approximation.toBi)
-    (himage : ∀ j, IsSchemeTheoreticImage
-      ((approximation.baseChangeCone D c).π.app j) (π.app j) (ι.app j)) :
-    Nonempty (IsLimit (⟨X, π⟩ : Cone Xi)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.FiniteTypeApproximationDiagram

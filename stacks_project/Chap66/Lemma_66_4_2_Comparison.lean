@@ -21,7 +21,3 @@ The original chapter module remains a compatibility import of that same API.
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.ofOver.pointsEquiv :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : CategoryTheory.Over S),
-    X.left ≃ AlgebraicGeometry.AlgebraicSpace.Points
-      (AlgebraicGeometry.AlgebraicSpace.ofOver X))

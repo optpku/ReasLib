@@ -23,5 +23,4 @@ its derived reduction, and the first powered Koszul stage.
 /- Lemma 15.92.19 (0H83): for a derived-complete object `K`, vanishing of positive cohomology is
 equivalent for `K`, for `K ⊗ᴸ_A (A/I)[0]`, and for `K` tensored with the first powered Koszul
 stage. -/
-@[stacks 0H83 "Lemma 15.92.19"]
-#check @CategoryTheory.DerivedCategory.KoszulLimit.isLE_zero_tfae_of_isDerivedComplete
+

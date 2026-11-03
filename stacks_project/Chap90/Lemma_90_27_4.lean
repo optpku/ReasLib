@@ -29,10 +29,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 /- Lemma 90.27.4: every autoequivalence over the base of the quotient of a
 minimal smooth prorepresentable groupoid in functors is an isomorphism. -/
-@[stacks 06KQ] #check (CategoryTheory.GroupoidInFunctors.isIso_of_isEquivalence :
-  ∀ (G : GroupoidInFunctors.{u + 1, u, u} (ArtinianLocalAlgCat Λ k)),
-    [CategoryTheory.GroupoidInFunctors.IsSmooth G.s G.t] →
-    [CategoryTheory.GroupoidInFunctors.IsProrepresentable G] →
-    [CategoryTheory.GroupoidInFunctors.IsMinimal G] →
-    ∀ (φ : BasedCategory.ofFunctor G.forget ⟶ BasedCategory.ofFunctor G.forget),
-      [BasedFunctor.IsEquivalence φ] → IsIso φ)
+

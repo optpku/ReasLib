@@ -45,33 +45,4 @@ noncomputable def map
     (Extension.ofSurjective (Algebra.ofId R S) hRS).Cotangent →ₗ[S] P.Cotangent :=
   P.h1Cotangentι ∘ₗ (h1Equiv P hRS).symm.toLinearMap
 
-/-- Tag `06A9`: the cotangent-complex map annihilates the conormal map of a formally smooth
-presentation. -/
-@[stacks 06A9 "conormal map is a complex map"]
-theorem cotangentComplex_comp_map_eq_zero
-    (P : Extension.{w} R S) [Algebra.FormallySmooth R P.Ring]
-    (hRS : Function.Surjective (algebraMap R S)) :
-    P.cotangentComplex.comp (map P hRS) = 0 := sorry
-
-/-- Tag `06A9`: the conormal map of a formally smooth presentation is injective. -/
-@[stacks 06A9 "formally smooth presentation conormal injectivity"]
-theorem map_injective
-    (P : Extension.{w} R S) [Algebra.FormallySmooth R P.Ring]
-    (hRS : Function.Surjective (algebraMap R S)) :
-    Function.Injective (map P hRS) := sorry
-
-/-- Tag `06A9`: the conormal map and cotangent-complex map are exact. -/
-@[stacks 06A9 "formally smooth presentation conormal exactness"]
-theorem exact_map_cotangentComplex
-    (P : Extension.{w} R S) [Algebra.FormallySmooth R P.Ring]
-    (hRS : Function.Surjective (algebraMap R S)) :
-    Function.Exact (map P hRS) P.cotangentComplex := sorry
-
-/-- Tag `06A9`: when the base map to the target is surjective, the cotangent-complex map of any
-presentation is surjective. -/
-@[stacks 06A9 "surjective presentation cotangent endpoint"]
-theorem cotangentComplex_surjective
-    (P : Extension.{w} R S) (hRS : Function.Surjective (algebraMap R S)) :
-    Function.Surjective P.cotangentComplex := sorry
-
 end Algebra.Extension.Conormal

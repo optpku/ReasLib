@@ -23,4 +23,4 @@ Chapter 13.
 /- Lemma 13.34.3 (Stacks 0BK7): a sequential inverse system in `D⁺(𝒜)` has a
 derived inverse limit in `D(𝒜)` when `𝒜` has countable products and enough
 injectives. -/
-@[stacks 0BK7] #check @CategoryTheory.DerivedCategory.Plus.exists_derivedLimit
+

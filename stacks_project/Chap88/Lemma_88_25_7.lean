@@ -39,14 +39,6 @@ locally of finite type, `X'' ⟶ X` is an isomorphism over `X \ T`, and
 
 Étale outside `T` means `Etale (openInverseImageTo f (openComplementι X T))`.
 The induced map of completions `X'_/T ⟶ X''_/T` is `mapOverHom T h f g w`. -/
-@[stacks 0AR9] #check (AlgebraicGeometry.AlgebraicSpace.completionAlong.exists_smashAwayFactor :
-  ∀ {S : Scheme.{u}} {X X' : AlgebraicSpace S}
-    [IsLocallyNoetherian X] (T : Closeds (Points X)) (f : X' ⟶ X)
-    [LocallyOfFiniteType f]
-    (hf : Etale (openInverseImageTo f (openComplementι X T))),
-    ∃ (X'' : AlgebraicSpace S) (g : X' ⟶ X'') (h : X'' ⟶ X) (w : g ≫ h = f)
-      (_ : LocallyOfFiniteType h) (_ : IsIsoOverOpen h (openComplementι X T)),
-      IsIso (mapOverHom T h f g w))
 
 end completionAlong
 

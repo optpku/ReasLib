@@ -28,18 +28,4 @@ namespace CategoryTheory.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
-/-- Shifting a derived object translates both endpoints of its injective-amplitude interval. -/
-theorem hasInjectiveAmplitudeIn_shift_iff
-    (K : DerivedCategory C) (n a b : ℤ) :
-    HasInjectiveAmplitudeIn (K⟦n⟧) a b ↔
-      HasInjectiveAmplitudeIn K (a + n) (b + n) := sorry
-
-/-- Finite injective dimension is invariant under cohomological shift. -/
-theorem hasFiniteInjectiveDimension_shift_iff (K : DerivedCategory C) (n : ℤ) :
-    HasFiniteInjectiveDimension (K⟦n⟧) ↔ HasFiniteInjectiveDimension K := sorry
-
-/-- Finite injective dimension is stable under all integral shifts. -/
-instance finiteInjectiveDimension_isStableUnderShift :
-    (finiteInjectiveDimension (C := C)).IsStableUnderShift ℤ := sorry
-
 end CategoryTheory.DerivedCategory

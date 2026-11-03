@@ -45,35 +45,6 @@ namespace TwoPeriodicEndomorphism
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
 
-/-- The alternating differential of a two-periodic endomorphism satisfies the cochain-complex
-square-zero relation at every degree. -/
-theorem differential_comp_differential (K : TwoPeriodicEndomorphism C) (i : ZMod 2) :
-    (if i = 0 then K.d₀ else K.d₁) ≫
-      (if i + 1 = 0 then K.d₀ else K.d₁) = 0 := sorry
-
-/-- The `ZMod 2`-indexed cochain complex associated to a two-periodic endomorphism. -/
-@[stacks 02MW]
-def toCochainComplex (K : TwoPeriodicEndomorphism C) : CochainComplex C (ZMod 2) :=
-  CochainComplex.of
-    (fun _ ↦ K.X)
-    (fun i ↦ if i = 0 then K.d₀ else K.d₁)
-    K.differential_comp_differential
-
-/-- Every term of the associated cochain complex is the underlying object. -/
-@[simp]
-theorem toCochainComplex_X (K : TwoPeriodicEndomorphism C) (i : ZMod 2) :
-    K.toCochainComplex.X i = K.X := sorry
-
-/-- The differential from degree `0` to degree `1` is `d₀`. -/
-@[simp]
-theorem toCochainComplex_d_zero (K : TwoPeriodicEndomorphism C) :
-    K.toCochainComplex.d 0 1 = K.d₀ := sorry
-
-/-- The differential from degree `1` to degree `0` is `d₁`. -/
-@[simp]
-theorem toCochainComplex_d_one (K : TwoPeriodicEndomorphism C) :
-    K.toCochainComplex.d 1 0 = K.d₁ := sorry
-
 end TwoPeriodicEndomorphism
 
 end CategoryTheory

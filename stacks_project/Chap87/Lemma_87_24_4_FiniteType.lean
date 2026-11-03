@@ -26,21 +26,3 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.FormalAlgebraicSpace.FiniteType :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}, (X ⟶ Y) → Prop)
-
-#check (AlgebraicGeometry.FormalAlgebraicSpace.FiniteType.id :
-  ∀ {S : Scheme.{u}} {X : (Over S)ᵒᵖ ⥤ Type u},
-    FormalAlgebraicSpace.FiniteType (𝟙 X))
-
-#check (AlgebraicGeometry.FormalAlgebraicSpace.FiniteType.spec :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
-    [hf : FormalAlgebraicSpace.FiniteType f],
-    AlgebraicSpace.representableByAlgebraicSpaces f ∧
-      ∀ ⦃U : Over S⦄ (ξ : yoneda.obj U ⟶ Y),
-        AlgebraicSpace.FiniteType
-          (AlgebraicSpace.representableByAlgebraicSpaces.pullbackHom hf.representable ξ))
-
-#check (AlgebraicGeometry.FormalAlgebraicSpace.FiniteType.instLocallyOfFiniteType :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
-    [FormalAlgebraicSpace.FiniteType f], FormalAlgebraicSpace.LocallyOfFiniteType f)

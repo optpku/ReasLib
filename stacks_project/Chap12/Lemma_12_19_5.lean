@@ -23,7 +23,5 @@ variable {A B D : FilteredObject C} (f : A ⟶ B) (g : A ⟶ D) [Mono f.hom]
 
 /- Lemma 12.19.5 [05SK]: adjoining an arbitrary component to a strict monomorphism preserves
 strictness. -/
-@[stacks 05SK]
-#check (strict_biprodLift f g : Strict f → Strict (biprod.lift f g))
 
 end CategoryTheory.FilteredObject.Hom

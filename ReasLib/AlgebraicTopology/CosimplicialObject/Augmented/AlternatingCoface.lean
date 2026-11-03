@@ -132,17 +132,6 @@ theorem η_app_f_succ (X : CosimplicialObject.Augmented C) (n : ℕ) :
   exact (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℕ) 0 X.left
     (n + 1) (Nat.succ_ne_zero n)).eq_of_src _ _
 
-/-- The canonical alternating-coface coaugmentation packaged as a functorial family of arrows. -/
-noncomputable abbrev arrowFunctor :
-    CosimplicialObject.Augmented C ⥤ Arrow (CochainComplex C ℕ) :=
-  (η (C := C)).arrowFunctor
-
-/-- The arrow classified by `arrowFunctor` is the canonical alternating-coface
-coaugmentation. -/
-@[simp]
-theorem arrowFunctor_obj_hom (X : CosimplicialObject.Augmented C) :
-    (arrowFunctor.obj X).hom = η.app X := rfl
-
 end HasZeroObject
 
 end AlgebraicTopology.AlternatingCofaceMapComplex

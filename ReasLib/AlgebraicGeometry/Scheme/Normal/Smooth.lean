@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.isNormal
 
-/-- Normality of schemes is local for the smooth precoverage. -/
-instance smoothLocal :
-    CategoryTheory.ObjectProperty.IsLocal
-      (AlgebraicGeometry.Scheme.isNormal :
-        CategoryTheory.ObjectProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.bigSmoothPrecoverage := sorry
-
 end AlgebraicGeometry.Scheme.isNormal

@@ -53,12 +53,4 @@ end IsAdicComplete
 
 namespace IsCompleteLocalRing
 
-/-- Lemma 10.160.2 (1), tag `0325`: a proper quotient of a Noetherian complete
-local ring is a complete local ring. -/
-@[stacks 0325]
-theorem quotient
-    {R : Type u} [CommRing R] [IsNoetherianRing R]
-    [IsCompleteLocalRing R] (I : Ideal R) (hI : I ≠ ⊤) :
-    IsCompleteLocalRing (R ⧸ I) := sorry
-
 end IsCompleteLocalRing

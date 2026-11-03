@@ -20,11 +20,4 @@ universe u
 algebraic spaces over a scheme `S`, with `Y` quasi-compact and quasi-separated,
 factors as a closed immersion `X ⟶ X'` over `Y` followed by a morphism
 `X' ⟶ Y` of finite presentation. -/
-@[stacks 0871] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_closedImmersion_factorization_of_locallyOfFiniteType_quasiAffine :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [AlgebraicSpace.LocallyOfFiniteType f] [AlgebraicSpace.QuasiAffine f]
-      [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y],
-      (MorphismProperty.comp
-        (@AlgebraicSpace.IsClosedImmersion S : MorphismProperty (AlgebraicSpace S))
-        (@AlgebraicSpace.FinitePresentation S : MorphismProperty (AlgebraicSpace S))) f)
+

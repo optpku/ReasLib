@@ -28,13 +28,7 @@ universe u v w
 
 /- Remark 90.21.2 (1): a groupoid in functors on `C` amounts to the data of a
 functor `C ⥤ Grpd`, where `Grpd` is regarded as a 1-category. -/
-@[stacks 06K4] #check (CategoryTheory.GroupoidInFunctors.toFunctorOfFunctorIso :
-  {C : Type u} → [CategoryTheory.Category.{v} C] → (F : C ⥤ Grpd.{w, w}) →
-    (CategoryTheory.GroupoidInFunctors.ofFunctor F).toFunctor ≅ F)
 
 /- Remark 90.21.2 (2): a morphism of groupoids in functors on `C` amounts to a
 morphism of the corresponding functors `C ⥤ Grpd`. -/
-@[stacks 06K4] #check (CategoryTheory.GroupoidInFunctors.Hom.equivToNatTrans :
-  {C : Type u} → [CategoryTheory.Category.{v} C] →
-    (G H : CategoryTheory.GroupoidInFunctors.{u, v, w} C) →
-      CategoryTheory.GroupoidInFunctors.Hom G H ≃ (G.toFunctor ⟶ H.toFunctor))
+

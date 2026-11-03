@@ -16,7 +16,4 @@ open CategoryTheory AlgebraicGeometry
 universe u
 
 /- Lemma 59.42.3 -/
-@[stacks 04DM]
-#check (AlgebraicGeometry.hasPropertyA_of_isIntegralHom :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f],
-    AlgebraicGeometry.hasPropertyA f)
+

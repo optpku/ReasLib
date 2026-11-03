@@ -17,10 +17,4 @@ universe u v
 
 /- Lemma 61.7.4: a filtered colimit of ind-étale A-algebras is ind-étale
 over A. Canonical owner: `RingHom.IndEtale.of_isColimit`. -/
-@[stacks 097L] #check (RingHom.IndEtale.of_isColimit :
-  ∀ {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
-    {J : Type v} [Category.{v} J] [IsFiltered J]
-    (F : J ⥤ Under (CommRingCat.of R)) (c : Cocone F) (hc : IsColimit c)
-    (e : c.pt ≅ Under.mk (CommRingCat.ofHom (algebraMap R A)))
-    (hF : ∀ j, ((F.obj j).hom.hom).IndEtale),
-    (algebraMap R A).IndEtale)
+

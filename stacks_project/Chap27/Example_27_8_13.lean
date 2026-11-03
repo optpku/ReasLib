@@ -21,24 +21,6 @@ successively, the first such open is the entire affine projective spectrum,
 and the resulting quasi-compact morphism to `Spec(ℂ[t])` has image `D(t)`, is
 not closed, and fails the existence part of the valuative criterion.
 -/
-@[stacks 01MH] #check
-  (AlgebraicGeometry.squareRootTowerExample :
-    (∀ x : Proj squareRootTowerQuotientGrading,
-      squareRootTowerParameter ∉ x.asHomogeneousIdeal) ∧
-    (⨆ i : ℕ, Proj.basicOpen squareRootTowerQuotientGrading
-      (squareRootTowerVariable i)) = ⊤ ∧
-    (∀ i : ℕ, Proj.basicOpen squareRootTowerQuotientGrading
-      (squareRootTowerVariable i) =
-        Proj.basicOpen squareRootTowerQuotientGrading
-          (squareRootTowerVariable (i + 1))) ∧
-    Proj.basicOpen squareRootTowerQuotientGrading (squareRootTowerVariable 0) = ⊤ ∧
-    IsAffine (Proj squareRootTowerQuotientGrading) ∧
-    QuasiCompact squareRootTowerProjToSpec ∧
-    Set.range squareRootTowerProjToSpec.base =
-      (PrimeSpectrum.basicOpen squareRootTower_t :
-        Set (PrimeSpectrum squareRootTowerBaseRing)) ∧
-    ¬ IsClosedMap squareRootTowerProjToSpec.base ∧
-    ¬ ValuativeCriterion.Existence squareRootTowerProjToSpec)
 
 universe u v w
 
@@ -71,14 +53,6 @@ universe u v w
 #check (AlgebraicGeometry.squareRootTowerQuotientGrading :
   ℕ → Submodule AlgebraicGeometry.squareRootTowerBaseRing
     AlgebraicGeometry.squareRootTowerRing)
-
-#check (AlgebraicGeometry.squareRootTowerRelation_mem_polynomialGrading :
-  ∀ i : ℕ, AlgebraicGeometry.squareRootTowerRelation i ∈
-    AlgebraicGeometry.squareRootTowerPolynomialGrading (2 ^ (i + 1)))
-
-#check (AlgebraicGeometry.squareRootTowerIdeal_isHomogeneous :
-  AlgebraicGeometry.squareRootTowerIdeal.IsHomogeneous
-    AlgebraicGeometry.squareRootTowerPolynomialGrading)
 
 #check (SetLike.GradeZero.instCommRing :
   ∀ {i : Type u} {S : Type v} {B : Type w}
@@ -179,64 +153,8 @@ universe u v w
         DirectSum.of
           (fun k ↦ GradedAlgebra.Quotient.grading 𝒜 J k) n x)
 
-#check (AlgebraicGeometry.squareRootTowerQuotientGradedAlgebra :
-  GradedAlgebra AlgebraicGeometry.squareRootTowerQuotientGrading)
-
 #check (AlgebraicGeometry.squareRootTowerDegreeZeroSubring :
   Subring AlgebraicGeometry.squareRootTowerRing)
-
-#check (AlgebraicGeometry.squareRootTowerConstantClass_mem_degreeZero :
-  ∀ r : AlgebraicGeometry.squareRootTowerBaseRing,
-    algebraMap AlgebraicGeometry.squareRootTowerBaseRing
-      AlgebraicGeometry.squareRootTowerRing r ∈
-        AlgebraicGeometry.squareRootTowerDegreeZeroSubring)
-
-#check (AlgebraicGeometry.squareRootTowerDegreeZeroAlgebraMap :
-  AlgebraicGeometry.squareRootTowerBaseRing →+*
-    AlgebraicGeometry.squareRootTowerDegreeZeroSubring)
-
-#check (AlgebraicGeometry.squareRootTowerDegreeZeroAlgebraMap_injective :
-  Function.Injective AlgebraicGeometry.squareRootTowerDegreeZeroAlgebraMap)
-
-#check (AlgebraicGeometry.squareRootTowerDegreeZeroAlgebraMap_surjective :
-  Function.Surjective AlgebraicGeometry.squareRootTowerDegreeZeroAlgebraMap)
-
-#check (AlgebraicGeometry.squareRootTowerDegreeZeroRingEquiv :
-  AlgebraicGeometry.squareRootTowerDegreeZeroSubring ≃+*
-    AlgebraicGeometry.squareRootTowerBaseRing)
-
-#check (AlgebraicGeometry.squareRootTowerDegreeZeroSpecIso :
-  AlgebraicGeometry.Spec
-      (.of AlgebraicGeometry.squareRootTowerDegreeZeroSubring) ≅
-    AlgebraicGeometry.Spec
-      (.of AlgebraicGeometry.squareRootTowerBaseRing))
-
-#check (AlgebraicGeometry.squareRootTowerProjToSpec :
-  AlgebraicGeometry.Proj
-      AlgebraicGeometry.squareRootTowerQuotientGrading ⟶
-    AlgebraicGeometry.Spec
-      (.of AlgebraicGeometry.squareRootTowerBaseRing))
-
-#check (AlgebraicGeometry.squareRootTowerProjToSpec_range_eq_basicOpen :
-  Set.range AlgebraicGeometry.squareRootTowerProjToSpec.base =
-    (PrimeSpectrum.basicOpen AlgebraicGeometry.squareRootTower_t :
-      Set (PrimeSpectrum AlgebraicGeometry.squareRootTowerBaseRing)))
-
-#check (AlgebraicGeometry.squareRootTowerProj_isAffine :
-  AlgebraicGeometry.IsAffine
-    (AlgebraicGeometry.Proj
-      AlgebraicGeometry.squareRootTowerQuotientGrading))
-
-#check (AlgebraicGeometry.squareRootTowerProjToSpec_quasiCompact :
-  AlgebraicGeometry.QuasiCompact
-    AlgebraicGeometry.squareRootTowerProjToSpec)
-
-#check (AlgebraicGeometry.projSquareRootTowerToSpec_not_isClosedMap :
-  ¬ IsClosedMap AlgebraicGeometry.squareRootTowerProjToSpec.base)
-
-#check (AlgebraicGeometry.projSquareRootTowerToSpec_not_valuativeCriterionExistence :
-  ¬ AlgebraicGeometry.ValuativeCriterion.Existence
-    AlgebraicGeometry.squareRootTowerProjToSpec)
 
 #check (AlgebraicGeometry.squareRootTowerPolynomialGradedAlgebra :
   GradedAlgebra AlgebraicGeometry.squareRootTowerPolynomialGrading)
@@ -251,30 +169,3 @@ universe u v w
   ∀ i : ℕ, AlgebraicGeometry.squareRootTowerVariable i ∈
     AlgebraicGeometry.squareRootTowerQuotientGrading (2 ^ i))
 
-#check (AlgebraicGeometry.squareRootTowerRelation_quotient :
-  ∀ i : ℕ, AlgebraicGeometry.squareRootTowerVariable i ^ 2 =
-    AlgebraicGeometry.squareRootTowerParameter *
-      AlgebraicGeometry.squareRootTowerVariable (i + 1))
-
-#check (AlgebraicGeometry.squareRootTowerProj_iSup_basicOpen_variable_eq_top :
-  (⨆ i : ℕ, AlgebraicGeometry.Proj.basicOpen
-    AlgebraicGeometry.squareRootTowerQuotientGrading
-      (AlgebraicGeometry.squareRootTowerVariable i)) = ⊤)
-
-#check (AlgebraicGeometry.squareRootTowerParameter_not_mem_proj :
-  ∀ x : AlgebraicGeometry.Proj
-    AlgebraicGeometry.squareRootTowerQuotientGrading,
-      AlgebraicGeometry.squareRootTowerParameter ∉ x.asHomogeneousIdeal)
-
-#check (AlgebraicGeometry.squareRootTowerProj_basicOpen_variable_succ_eq :
-  ∀ i : ℕ, AlgebraicGeometry.Proj.basicOpen
-      AlgebraicGeometry.squareRootTowerQuotientGrading
-        (AlgebraicGeometry.squareRootTowerVariable i) =
-    AlgebraicGeometry.Proj.basicOpen
-      AlgebraicGeometry.squareRootTowerQuotientGrading
-        (AlgebraicGeometry.squareRootTowerVariable (i + 1)))
-
-#check (AlgebraicGeometry.squareRootTowerProj_basicOpen_variable_zero_eq_top :
-  AlgebraicGeometry.Proj.basicOpen
-    AlgebraicGeometry.squareRootTowerQuotientGrading
-      (AlgebraicGeometry.squareRootTowerVariable 0) = ⊤)

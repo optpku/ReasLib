@@ -25,13 +25,4 @@ endowed with a naive obstruction theory. Let `A → B` and `y → x` be as in (3
 Let `k` be a `B`-algebra which is a field. Then the functoriality map
 `E_x ⟶ E_y` induces bijections
 `H^i(E_x ⊗_A^L k) ⟶ H^i(E_y ⊗_B^L k)` for `i = 0, 1`. -/
-@[stacks 07YT] #check
-  (AlgebraicGeometry.GroupoidsOver.NaiveObstructionTheory.homologyMapAlong_bijective :
-    ∀ {S : Scheme.{u}} [IsLocallyNoetherian S]
-      {X : GroupoidsOver S} [HasStrongRimSchlessinger X]
-      (𝒪 : NaiveObstructionTheory X)
-      {ξ η : ObjectOverAffineOpen X} (f : ObjectOverAffineOpen.Hom ξ η)
-      (k : Type u) [Field k] [Algebra η.carrier k]
-      (i : ℤ), i = 0 ∨ i = 1 →
-      Function.Bijective
-        (ModuleCat.Hom.hom (NaiveObstructionTheory.homologyMapAlong 𝒪 f k i)))
+

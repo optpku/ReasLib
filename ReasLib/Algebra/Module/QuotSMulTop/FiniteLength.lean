@@ -42,13 +42,6 @@ section
 
 variable [Ring.KrullDimLE 1 R]
 
-/-- A nonzero principal quotient of an `R`-submodule in a finite-dimensional
-fraction-field vector space has finite `R`-length. -/
-@[stacks 00PF "finite length of a principal quotient in finite dimension"]
-theorem isFiniteLength_of_nonzero
-    (M : Submodule R V) {x : R} (hx : x ≠ 0) :
-    IsFiniteLength R (QuotSMulTop x M) := sorry
-
 /- Proof strategy: use `isFiniteLength_quotient_span_singleton` for the scalar quotient, derive
 `IsArtinianRing` for the principal quotient with `isArtinianRing_iff_isFiniteLength`, and apply
 `Module.Finite.of_localized_maximal` to its maximal localizations.  Transport the local
@@ -59,14 +52,6 @@ finite-length and fraction-field hypotheses. -/
 
 variable [IsLocalRing R]
 
-/-- In the local one-dimensional case, the length of a principal quotient
-is bounded by the ambient vector-space dimension times the length of the scalar quotient. -/
-@[stacks 00PE "finite-dimensional principal quotient length bound"]
-theorem length_le_finrank_mul_length_quotient_span_singleton
-    (M : Submodule R V) {x : R} :
-    Module.length R (QuotSMulTop x M) ≤
-      Module.finrank K V * Module.length R (R ⧸ Ideal.span ({x} : Set R)) := sorry
-
 /- Proof strategy: choose a finite-dimensional coordinate model with `LinearEquiv.ofFinrankEq`,
 use `QuotSMulTop.congr` and `Module.length_pi_of_fintype` for the free case, and clear
 denominators with `Module.length_eq_of_surjective`; `isFiniteLength_quotient_span_singleton`
@@ -74,17 +59,5 @@ supplies the principal scalar length, while `Ring.KrullDimLE 1 R` and `IsLocalRi
 the one-dimensional local branches. -/
 
 end
-
-
-/-- The dimension-one form of `QuotSMulTop.isFiniteLength_of_nonzero`, with the
-Krull-dimension bound supplied as an equality. -/
-@[stacks 00PF "ring Krull dimension one specialization"]
-theorem isFiniteLength_of_ringKrullDim_eq_one
-    (hdim : ringKrullDim R = 1) (M : Submodule R V) {x : R} (hx : x ≠ 0) :
-    IsFiniteLength R (QuotSMulTop x M) := by
-  -- Local instance justification (proof-local temporary data): the dimension equality supplies
-  -- the dimension-bound class needed for this application.
-  letI : Ring.KrullDimLE 1 R := (Ring.krullDimLE_iff).2 (hdim.le.trans_eq rfl)
-  exact isFiniteLength_of_nonzero (R := R) (K := K) (V := V) M hx
 
 end QuotSMulTop

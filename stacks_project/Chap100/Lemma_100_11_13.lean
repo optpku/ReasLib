@@ -31,26 +31,4 @@ universe u
 `x ∈ |X|` with image `y ∈ |Y|`. If the residual gerbes `ιx : Zx ⟶ X` and
 `ιy : Zy ⟶ Y` of `x` and `y` exist, then `f` induces a 2-commutative square
 between the residual-gerbe inclusions. -/
-@[stacks 0DTH] #check (AlgebraicGeometry.AlgebraicStack.IsResidualGerbe.exists_map :
-    ∀ {S : Scheme.{u}} {X Y Zx Zy : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Zx] [AlgebraicStack Zy]
-    (f : X ⟶ Y) {x : Points X} {y : Points Y} (ιx : Zx ⟶ X) (ιy : Zy ⟶ Y)
-    [IsResidualGerbe ιx x] [IsResidualGerbe ιy y],
-    Points.map f x = y →
-    ∃ g : Zx ⟶ Zy, Nonempty (g ≫ ιy ≅ ιx ≫ f))
 
-#check (AlgebraicGeometry.AlgebraicStack.IsResidualGerbe.exists_map_iff :
-    ∀ {S : Scheme.{u}} {X Y Zx Zy : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Zx] [AlgebraicStack Zy]
-    (f : X ⟶ Y) {x : Points X} {y : Points Y} (ιx : Zx ⟶ X) (ιy : Zy ⟶ Y)
-    [IsResidualGerbe ιx x] [IsResidualGerbe ιy y],
-    (∃ g : Zx ⟶ Zy, Nonempty (g ≫ ιy ≅ ιx ≫ f)) ↔ Points.map f x = y)
-
-#check (AlgebraicGeometry.AlgebraicStack.IsResidualGerbe.map_unique :
-    ∀ {S : Scheme.{u}} {X Y Zx Zy : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Zx] [AlgebraicStack Zy]
-    (f : X ⟶ Y) {x : Points X} {y : Points Y} (ιx : Zx ⟶ X) (ιy : Zy ⟶ Y)
-    [IsResidualGerbe ιx x] [IsResidualGerbe ιy y] (g g' : Zx ⟶ Zy),
-    Nonempty (g ≫ ιy ≅ ιx ≫ f) →
-    Nonempty (g' ≫ ιy ≅ ιx ≫ f) →
-    Nonempty (g ≅ g'))

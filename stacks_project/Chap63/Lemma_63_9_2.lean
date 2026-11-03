@@ -113,26 +113,14 @@ variable {Y Z : Scheme.{u}} (X : Over Y) (g : Y ⟶ Z)
   [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (etaleRestriction (Of.ι C.P_g)).op]
 
-
-
 /- Lemma 63.9.2 (1): Let `f : X ⟶ Y` and `g : Y ⟶ Z` be separated morphisms of
 finite type of quasi-compact and quasi-separated schemes. There is a canonical
 isomorphism `Rg_! ∘ Rf_! ⟶ R(g ∘ f)_!` on objects of `D⁺_tors(X_étale, Λ)`. -/
-@[stacks 0F7J] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.comp_isIso_of_isGE_isTorsion
-    X g C Λ :
-    ∀ (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))
-      (h_tors : etaleDerivedIsTorsion K) (n : ℤ) [DerivedCategory.IsGE K n],
-      IsIso (comp_app X g C Λ K))
 
 /- Lemma 63.9.2 (2): Let `f : X ⟶ Y` and `g : Y ⟶ Z` be separated morphisms of
 finite type of quasi-compact and quasi-separated schemes. If `Λ` is a torsion
 ring, then there is a canonical isomorphism `Rg_! ∘ Rf_! ⟶ R(g ∘ f)_!` of
 functors on `D(X_étale, Λ)`. -/
-@[stacks 0F7J] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.comp_isIso_of_isTorsion
-    X g C Λ :
-    AddMonoid.IsTorsion Λ → IsIso (comp X g C Λ))
 
 end AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek
 

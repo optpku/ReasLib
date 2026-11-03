@@ -40,13 +40,6 @@ variable {R : Type u} [CommRing R]
 def IsTermwiseFlat (K : CochainComplex (ModuleCat R) ℤ) : Prop :=
   ∀ n : ℤ, Module.Flat R (K.X n : Type u)
 
-/-- The algebraic degreewise-flat predicate for cochain complexes agrees with the canonical
-categorical termwise-flat predicate. -/
-@[stacks 064K "cochain-module compatibility bridge"]
-theorem isTermwiseFlat_iff_categorical
-    (K : CochainComplex (ModuleCat R) ℤ) :
-    CochainComplex.IsTermwiseFlat K ↔ HomologicalComplex.IsTermwiseFlat K := sorry
-
 end
 
 end CochainComplex
@@ -64,22 +57,6 @@ complexes. -/
 abbrev IsKFlat (K : CochainComplex C ℤ) : Prop :=
   HomologicalComplex.IsKFlat K
 
-/-- A K-flat cochain complex sends each acyclic input complex to an acyclic tensor
-totalization. -/
-lemma acyclic_tensorObj_of_isKFlat {K : CochainComplex C ℤ} (hK : K.IsKFlat)
-    {M : CochainComplex C ℤ} [HomologicalComplex.HasTensor M K]
-    (hM : M.Acyclic) :
-    (HomologicalComplex.tensorObj M K).Acyclic := sorry
-
-/-- A cochain complex is K-flat exactly when totalized tensoring with it preserves acyclic
-cochain complexes. -/
-theorem isKFlat_iff (K : CochainComplex C ℤ) :
-    K.IsKFlat ↔
-      ∀ ⦃M : CochainComplex C ℤ⦄
-        [HomologicalComplex.HasTensor M K], M.Acyclic →
-        (HomologicalComplex.tensorObj M K).Acyclic := sorry
-
 end
-
 
 end CochainComplex

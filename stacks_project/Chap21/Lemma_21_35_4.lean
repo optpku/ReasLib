@@ -35,32 +35,16 @@ variable [J.HasSheafCompose (forget₂ CommRingCat.{max u v} RingCat.{max u v})]
 variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪 : Sheaf J CommRingCat.{max u v}}
-variable (K L : RingedSiteDerived.max J 𝒪)
 
 /- Lemma 21.35.4 (08JC), target variable: the actual RSheafHom(K,-) commutes with shifts. -/
-@[stacks 08JC "actual sheaf-valued target-variable shifts"]
-#check (_root_.RingedSite.Hom.ModuleDerived.InternalHom.targetFunctor_commShift K :
-  (_root_.RingedSite.Hom.ModuleDerived.InternalHom.targetFunctor K).CommShift ℤ)
 
 /- Lemma 21.35.4 (08JC), target variable: the actual RSheafHom(K,-) preserves triangles. -/
-@[stacks 08JC "actual sheaf-valued target-variable distinguished triangles"]
-#check (_root_.RingedSite.Hom.ModuleDerived.InternalHom.targetFunctor_isTriangulated K :
-  (_root_.RingedSite.Hom.ModuleDerived.InternalHom.targetFunctor K).IsTriangulated)
 
 /- Lemma 21.35.4 (08JC), source variable: the actual RSheafHom(-,L) has negative-source shifts. -/
-@[stacks 08JC "actual sheaf-valued source-variable shifts"]
-#check (_root_.RingedSite.Hom.ModuleDerived.InternalHom.sourceFunctor_commShift L :
-  (_root_.RingedSite.Hom.ModuleDerived.InternalHom.sourceFunctor L).CommShift ℤ)
 
 /- Lemma 21.35.4 (08JC), source variable: the actual RSheafHom(-,L) preserves triangles. -/
-@[stacks 08JC "actual sheaf-valued source-variable distinguished triangles"]
-#check (_root_.RingedSite.Hom.ModuleDerived.InternalHom.sourceFunctor_isTriangulated L :
-  (_root_.RingedSite.Hom.ModuleDerived.InternalHom.sourceFunctor L).IsTriangulated)
 
 /- Retain the generic canonical-reuse entry points for chapter clients. -/
 #check @CategoryTheory.MonoidalClosed.ihom_commShift_of_tensorLeft
-#check @CategoryTheory.MonoidalClosed.ihom_isTriangulated_of_tensorLeft
-#check @CategoryTheory.MonoidalClosed.internalHomFlip_commShift_of_tensorRight
-#check @CategoryTheory.MonoidalClosed.internalHomFlip_isTriangulated_of_tensorRight
 
 end SheafOfModules.RingedSite

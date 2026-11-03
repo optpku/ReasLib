@@ -29,18 +29,4 @@ def moduleCatOfFun {R : Type u} [Ring R] (src tgt : ModuleCat.{u} R)
     (hsmul : ∀ (r : R) x, f (r • x) = r • f x := by intros; rfl) : src ⟶ tgt :=
   ModuleCat.ofHom { toFun := f, map_add' := hadd, map_smul' := hsmul }
 
-/-- The small étale sheaf of local module morphisms, under its compatibility name. -/
-abbrev moduleSheafHomOnEtale {S : Scheme.{u}} {X : GroupoidsOver S}
-    (F G : etaleModules X) [F.IsFinitePresentation] : etaleModules X :=
-  moduleSheafHomEtale F G
-
-#check (AlgebraicGeometry.GroupoidsOver.moduleSheafHomOnEtale_homEquiv :
-  {S : Scheme.{u}} → {X : GroupoidsOver S} →
-    (F G H : etaleModules X) → [F.IsFinitePresentation] →
-    (H ⟶ moduleSheafHomEtale F G) ≃ (moduleTensorEtale H F ⟶ G))
-
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.internalHomFP :
-  {S : Scheme.{u}} → {X : GroupoidsOver S} → [AlgebraicStack X] →
-    (F : fppfModules X) → QCoh X → [F.IsFinitePresentation] → QCoh X)
-
 end AlgebraicGeometry.GroupoidsOver

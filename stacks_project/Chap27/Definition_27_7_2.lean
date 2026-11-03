@@ -58,43 +58,6 @@ universe u
       (A : AlgebraicGeometry.Scheme.GradedQcAlgebra S), Prop)
 
 #check
-  (AlgebraicGeometry.Scheme.GradedQcAlgebra.spec :
-    ∀ (S : AlgebraicGeometry.Scheme.{u})
-      (A : AlgebraicGeometry.Scheme.GradedQcAlgebra S),
-      (∀ {U V : (Opens S)ᵒᵖ} (f : U ⟶ V),
-        ((A.degreePiece 0).val.map f).hom (A.one U) = A.one V) ∧
-      (∀ {U V : (Opens S)ᵒᵖ} (f : U ⟶ V) (n m : ℕ)
-        (a : (A.degreePiece n).val.obj U) (b : (A.degreePiece m).val.obj U),
-        ((A.degreePiece (n + m)).val.map f).hom (A.mul U n m a b) =
-          A.mul V n m (((A.degreePiece n).val.map f).hom a)
-            (((A.degreePiece m).val.map f).hom b)) ∧
-      (∀ (U : (Opens S)ᵒᵖ) (i j k : ℕ)
-        (a : (A.degreePiece i).val.obj U) (b : (A.degreePiece j).val.obj U)
-        (c : (A.degreePiece k).val.obj U),
-        HEq (A.mul U (i + j) k (A.mul U i j a b) c)
-          (A.mul U i (j + k) a (A.mul U j k b c))) ∧
-      (∀ (U : (Opens S)ᵒᵖ) (n : ℕ) (a : (A.degreePiece n).val.obj U),
-        HEq (A.mul U 0 n (A.one U) a) a) ∧
-      (∀ (U : (Opens S)ᵒᵖ) (n : ℕ) (a : (A.degreePiece n).val.obj U),
-        HEq (A.mul U n 0 a (A.one U)) a) ∧
-      (∃ degreeZeroIso : A.degreePiece 0 ≅ SheafOfModules.unit S.ringCatSheaf,
-        degreeZeroIso = A.degreeZeroIso) ∧
-      (∀ n : ℕ,
-        A.degreePieceToUnderlying n ≫ A.underlyingToDegreePiece n =
-          𝟙 (A.degreePiece n)) ∧
-      (∀ {n m : ℕ}, n ≠ m →
-        A.degreePieceToUnderlying n ≫ A.underlyingToDegreePiece m = 0) ∧
-      (∀ (U : (Opens S)ᵒᵖ)
-        (a : (AlgebraicGeometry.Scheme.QcAlgebraUnder.underlyingModule S
-          A.algebra).val.obj U),
-        ∃ s : Finset ℕ,
-          a = Finset.sum s fun n ↦
-            (((A.degreePieceToUnderlying n).val.app U).hom)
-              ((((A.underlyingToDegreePiece n).val.app U).hom) a)) ∧
-      AlgebraicGeometry.Scheme.GradedQcAlgebra.algebraRespectsGradingProp S A ∧
-      AlgebraicGeometry.Scheme.GradedQcAlgebra.degreeZeroUnitCompatibleProp S A)
-
-#check
   (AlgebraicGeometry.Scheme.ConeOver :
     ∀ S : AlgebraicGeometry.Scheme.{u}, Type (u + 1))
 

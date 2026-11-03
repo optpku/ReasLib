@@ -37,14 +37,4 @@ with `[X / G]` as `SmallQuotient.quotientStack (ofAction G X)`, the action as
 finite presentation as `Flat ((ofAction G X).pullback φ)` and
 `LocallyOfFinitePresentation ((ofAction G X).pullback φ)`. -/
 
-@[stacks 06PK] #check
-  (AlgebraicGeometry.GroupAlgebraicSpace.Action.isAlgebraicStack_quotientStack_iff :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupAlgebraicSpace B) (X : Action G),
-      AlgebraicStack (SmallQuotient.quotientStack (ofAction G X)) ↔
-        ∃ (X' : Over B) (φ : X' ⟶ X.X),
-          Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S)
-              (orbitMap G X φ).left ∧
-            GroupoidAlgebraicSpace.Flat ((ofAction G X).pullback φ) ∧
-              GroupoidAlgebraicSpace.LocallyOfFinitePresentation ((ofAction G X).pullback φ))
-
 end AlgebraicGeometry.GroupAlgebraicSpace.Action

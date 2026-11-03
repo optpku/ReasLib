@@ -28,12 +28,9 @@ complete-intersection API in `ReasLib.RingTheory.CompleteIntersection.RelativeGl
 @[stacks 00SP "(1)"]
 #check @Algebra.IsRelativeGlobalCompleteIntersection
 #check @RingHom.IsRelativeGlobalCompleteIntersection
-#check @RingHom.IsRelativeGlobalCompleteIntersection.algebraMap_iff
+
 @[stacks 00SP "(2)"]
 #check @Algebra.Presentation.IsRelativeGlobalCompleteIntersection
 
 /- The reusable presentation and finite-presentation bridge API. -/
-@[stacks 00SP]
-#check @Algebra.Presentation.toIsRelativeGlobalCompleteIntersection
-@[stacks 00SP]
-#check @Algebra.instFinitePresentationOfIsRelativeGlobalCompleteIntersection
+

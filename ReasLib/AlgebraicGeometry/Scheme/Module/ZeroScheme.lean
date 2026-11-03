@@ -34,28 +34,6 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X : Scheme.{u}}
 
-/-- The morphism from the internal-Hom dual of an invertible module to the structure module
-obtained by evaluating against a global section. -/
-noncomputable def dualSectionHom
-    (ℒ : X.Modules) [Scheme.Modules.Invertible ℒ] (s : ℒ.sections) :
-    (ihom ℒ).obj (SheafOfModules.unit X.ringCatSheaf : X.Modules) ⟶
-      (SheafOfModules.unit X.ringCatSheaf : X.Modules) :=
-  (((ρ_ ((ihom ℒ).obj (SheafOfModules.unit X.ringCatSheaf : X.Modules))).symm) ≪≫
-      ((Iso.refl ((ihom ℒ).obj (SheafOfModules.unit X.ringCatSheaf : X.Modules)) ⊗ᵢ
-        SheafOfModules.RingedSite.unitIsoTensorUnit
-          (J := Opens.grothendieckTopology X.toTopCat) (𝒪 := X.𝒪)).symm)).hom ≫
-    tensorHom (𝟙 ((ihom ℒ).obj (SheafOfModules.unit X.ringCatSheaf : X.Modules)))
-      (ℒ.unitHomEquiv.symm s) ≫
-    (β_ ((ihom ℒ).obj (SheafOfModules.unit X.ringCatSheaf : X.Modules)) ℒ).hom ≫
-    (ihom.ev ℒ).app (SheafOfModules.unit X.ringCatSheaf : X.Modules)
-
-/-- The ideal subobject generated as the image of the morphism obtained by evaluating the dual
-of an invertible module against a global section. -/
-noncomputable def zeroIdealSubobject
-    (ℒ : X.Modules) [Scheme.Modules.Invertible ℒ] (s : ℒ.sections) :
-    X.IdealSubobject :=
-  Limits.imageSubobject (dualSectionHom ℒ s)
-
 /-- The ideal sheaf whose affine-open ideals cut out the zero scheme of a section of an
 invertible module sheaf. -/
 noncomputable def zeroIdealSheaf
@@ -78,11 +56,5 @@ noncomputable abbrev zeroSchemeι
     (ℒ : X.Modules) [Functor.IsEquivalence (tensorRight ℒ)] (s : ℒ.sections) :
     zeroScheme ℒ s ⟶ X :=
   (zeroIdealSheaf ℒ s).subschemeι
-
-/-- The ideal sheaf defining the zero scheme represents the image ideal of the dual-section
-morphism. -/
-theorem zeroIdealSheaf_toSubobject
-    (ℒ : X.Modules) [Scheme.Modules.Invertible ℒ] (s : ℒ.sections) :
-    (zeroIdealSheaf ℒ s).toSubobject = zeroIdealSubobject ℒ s := sorry
 
 end AlgebraicGeometry.Scheme

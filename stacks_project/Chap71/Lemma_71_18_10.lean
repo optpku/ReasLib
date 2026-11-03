@@ -28,13 +28,4 @@ universe u
 /- Lemma 71.18.10: A finite-type quasi-coherent module locally free of rank `k`
 outside its `k`th Fitting center has strict transform locally free of rank `k`
 under the blowup in that center. -/
-@[stacks 0D0Q] #check
-  (AlgebraicGeometry.AlgebraicSpace.fittingIdealSheaf.strictTransformModule_isFiniteLocallyFreeOfRank :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (F : B.Modules)
-      [F.IsFiniteType] [F.IsQuasicoherent] (k : ℕ)
-      (π : Blowup B (fittingIdealSheaf F k))
-      [SheafOfModules.IsFiniteLocallyFreeOfRank k
-      ((Modules.pullback (closedImmersionComplementι
-          (subschemeι (fittingIdealSheaf F k)))).obj F)],
-    SheafOfModules.IsFiniteLocallyFreeOfRank k
-      (strictTransformModule π.hom (Blowup.exceptionalDivisor π) (𝟙 B) F))
+

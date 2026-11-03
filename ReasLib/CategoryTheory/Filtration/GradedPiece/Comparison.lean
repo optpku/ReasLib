@@ -68,16 +68,6 @@ noncomputable def isoOf {F : FilteredObject C} {p : ℤ} {X : C}
   hom_inv_id := h.hom_comp_toQuotient
   inv_hom_id := h.toQuotient_comp_hom
 
-/-- The forward map in a graded-piece comparison is the universal cokernel descent when the
-given stage projection is known to kill the next stage. -/
-@[stacks 0121 "graded-piece comparison descent"]
-theorem hom_eq_desc {F : FilteredObject C} {p : ℤ} {X : C}
-    {projection : F.stage p ⟶ X} {hom : F.gradedPiece p ⟶ X}
-    {toQuotient : X ⟶ F.gradedPiece p}
-    (h : FilteredObject.GradedPiece.Comparison F p projection hom toQuotient)
-    (h_zero : F.succInclusion p ≫ projection = 0) :
-    hom = desc F p projection h_zero := sorry
-
 end Comparison
 
 end GradedPiece

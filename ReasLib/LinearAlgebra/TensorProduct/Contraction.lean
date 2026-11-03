@@ -38,12 +38,6 @@ variable {N : Type x} [AddCommMonoid N] [Module R N]
 /- The comparison is controlled only by the source module `M`; no finiteness
    hypothesis on the target or tensor factor is part of the canonical API. -/
 
-/-- The tensor-Hom comparison is bijective when its source module is finite projective. -/
-@[stacks 0DVB "finite-projective tensor-Hom comparison"]
-theorem rTensorHomToHomRTensor_bijective
-    [Module.Finite R M] [Module.Projective R M] :
-    Function.Bijective (rTensorHomToHomRTensor (.id R) M N L) := sorry
-
 end
 
 end TensorProduct
@@ -56,11 +50,6 @@ variable {R : Type u} [CommSemiring R]
 variable {L : Type v} [AddCommMonoid L] [Module R L]
 variable {M : Type w} [AddCommMonoid M] [Module R M]
 variable {N : Type x} [AddCommMonoid N] [Module R N]
-
-/-- The same comparison, accepting a finite-projective proposition as explicit evidence. -/
-@[stacks 0DVB "explicit finite-projective evidence for tensor-Hom comparison"]
-theorem rTensorHomToHomRTensor_bijective (hM : Module.FiniteProjective R M) :
-    Function.Bijective (TensorProduct.rTensorHomToHomRTensor (.id R) M N L) := sorry
 
 end
 

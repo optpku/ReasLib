@@ -48,25 +48,6 @@ variable [HasWeakSheafify J AddCommGrpCat.{w}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [J.HasSheafCompose (forget₂ RingCat.{w} AddCommGrpCat.{w})]
 
-/-- Every finite free module belongs to the finite-free retract closure. -/
-theorem finiteFreeRetractModuleProperty_of_isFiniteFree
-    {𝒪 : Sheaf J RingCat.{w}} (M : SheafOfModules.{w} 𝒪) [IsFiniteFree M] :
-    finiteFreeRetractModuleProperty 𝒪 M := sorry
-
-/-- A module belongs to `finiteFreeRetractModuleProperty` exactly when it is a direct retract
-of a finite free module. -/
-theorem finiteFreeRetractModuleProperty_iff
-    {𝒪 : Sheaf J RingCat.{w}} (M : SheafOfModules.{w} 𝒪) :
-    finiteFreeRetractModuleProperty 𝒪 M ↔
-      ∃ I : Type w, Finite I ∧
-        Nonempty (Retract M (_root_.SheafOfModules.free I : SheafOfModules.{w} 𝒪)) := sorry
-
-/-- A direct retract of a finite free module satisfies `finiteFreeRetractModuleProperty`. -/
-theorem finiteFreeRetractModuleProperty_of_retract_free
-    {𝒪 : Sheaf J RingCat.{w}} {M : SheafOfModules.{w} 𝒪} {I : Type w}
-    [Finite I] (r : Retract M (_root_.SheafOfModules.free I : SheafOfModules.{w} 𝒪)) :
-    finiteFreeRetractModuleProperty 𝒪 M := sorry
-
 end
 
 end SheafOfModules

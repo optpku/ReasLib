@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.IsKoszulRegularClosedImmersion
 
-/-- A Koszul-regular closed immersion becomes regular after pullback along some smooth surjective
-morphism. -/
-theorem exists_smooth_surjective_regularImmersion_pullback
-    {X Z : Scheme.{u}} (i : Z ⟶ X) [IsKoszulRegularClosedImmersion i] :
-    ∃ (X' : Scheme.{u}) (f : X' ⟶ X),
-      Surjective f ∧ Smooth f ∧ IsRegularImmersion (pullback.snd i f) := sorry
-
 end AlgebraicGeometry.IsKoszulRegularClosedImmersion

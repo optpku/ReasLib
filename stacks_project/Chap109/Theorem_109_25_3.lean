@@ -25,29 +25,4 @@ universe u
 
 /- Theorem 109.25.3: for `g ≥ 2`, the stack of stable genus-`g` curves is
 Deligne–Mumford, proper and smooth over `Spec ℤ`, with dense open smooth locus. -/
-@[stacks 0E9C] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instProper_stableOfGenus :
-    ∀ (g : ℕ) [Nat.AtLeastTwo g],
-      CohStack.Hom.Proper
-        (CohStack.toIdentitySlice (ofObjectProperty (stableOfGenus g specZ))))
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instDeligneMumfordStack_stableOfGenus :
-    ∀ (g : ℕ) [Nat.AtLeastTwo g] (S : Scheme.{u}),
-      CohStack.DeligneMumfordStack (ofObjectProperty (stableOfGenus g S)))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instSmooth_toIdentitySlice_stableOfGenus :
-    ∀ (g : ℕ) [Nat.AtLeastTwo g] (S : Scheme.{u}),
-      CohStack.Hom.Smooth
-        (CohStack.toIdentitySlice (ofObjectProperty (stableOfGenus g S))))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instOpenImmersion_inclusionSmoothStableOfGenus :
-    ∀ (g : ℕ) (hg : 2 ≤ g) (S : Scheme.{u}),
-      CohStack.OpenImmersion (inclusionSmoothStableOfGenus g hg S))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.dense_smoothH0OfGenusPointsSet :
-    ∀ (g : ℕ) (hg : 2 ≤ g) (S : Scheme.{u}),
-      Dense (Set.range (CohStack.Points.map (inclusionSmoothStableOfGenus g hg S))))

@@ -17,8 +17,3 @@ import StacksCheckRecall
 
 @[expose] public section
 
-@[stacks 00K3 "degree of the multichoose comparison function"]
-#check @IsNumericalPolynomial.degreeLT.multichoose_sub
-
-@[stacks 00K3 "degree transfer under eventual domination"]
-#check @IsNumericalPolynomial.degreeLT.of_eventually_nonneg_le

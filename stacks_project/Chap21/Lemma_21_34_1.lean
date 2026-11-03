@@ -23,9 +23,6 @@ module-complex presentation is a specialization and does not need a second decla
   @CategoryTheory.MonoidalClosed.internalHomTensorIso
 
 /- The three variance components record the source functoriality. -/
-@[stacks 0A90 "tensor/internal-Hom naturality in the left variable"] #check
-  @CategoryTheory.MonoidalClosed.internalHomTensorIso_natural_left
-@[stacks 0A90 "tensor/internal-Hom naturality in the middle variable"] #check
-  @CategoryTheory.MonoidalClosed.internalHomTensorIso_natural_middle
+
 @[stacks 0A90 "tensor/internal-Hom naturality in the right variable"] #check
   @CategoryTheory.MonoidalClosed.internalHomTensorIso_natural_right

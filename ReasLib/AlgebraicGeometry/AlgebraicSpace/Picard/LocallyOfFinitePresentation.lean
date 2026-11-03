@@ -29,10 +29,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Picard
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- For a flat, proper morphism `f : X ⟶ B` of finite presentation, the
-Picard stack structure morphism over `B` is locally of finite presentation. -/
-instance toBase.locallyOfFinitePresentation (f : X ⟶ B) [Flat f]
-    [FinitePresentation f] [Proper f] :
-    CohStack.Hom.LocallyOfFinitePresentation (toBase f) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Picard

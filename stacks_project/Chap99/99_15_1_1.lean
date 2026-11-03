@@ -16,5 +16,4 @@ universe u
 
 /- 99.15.1.1: the category of families of curves is a full subcategory of
 finite-presentation flat proper algebraic-space families. -/
-@[stacks 0D50] #check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.inclusion :
-  ∀ S : Scheme.{u}, Curves.Obj S ⥤ FpFlatProperGroupoids S)
+

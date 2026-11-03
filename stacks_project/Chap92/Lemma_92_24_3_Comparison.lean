@@ -34,8 +34,4 @@ universe u
 
 /- The canonical comparison from the cotangent complex over a constant ring sheaf
  to the cotangent complex of the scheme morphism. -/
-#check (AlgebraicGeometry.Scheme.Cotangent.overRingCompare :
-  ∀ (Λ : CommRingCat.{u}) (X : Scheme.{u}) [X.Over (Spec Λ)],
-    AlgebraicGeometry.Scheme.Cotangent.constCotangent Λ X ⟶
-      DerivedCategory.Q.obj (AlgebraicGeometry.Scheme.Hom.cotangentComplex
-        (X ↘ AlgebraicGeometry.Spec Λ)))
+

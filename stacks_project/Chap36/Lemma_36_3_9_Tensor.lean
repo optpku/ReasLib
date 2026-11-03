@@ -20,14 +20,5 @@ universe u
 namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
 /- The quasicoherent fixed-right tensor API is provided by its shared mathematical owner. -/
-#check (tensorRight.mapsTo :
-  ∀ {X : Scheme.{u}}
-    (L : DerivedCategory.CohomologyIn
-      (RingedSpace.quasiCoherentModuleProperty X.toRingedSpace)),
-    DerivedCategory.cohomologyIn
-        (RingedSpace.quasiCoherentModuleProperty X.toRingedSpace) ≤
-      (DerivedCategory.cohomologyIn
-        (RingedSpace.quasiCoherentModuleProperty X.toRingedSpace)).inverseImage
-          (DerivedTensor.Right.functor L.obj))
 
 end AlgebraicGeometry.Scheme.DerivedQCoh

@@ -32,12 +32,6 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 variable [HasDerivedCategory.{w} C]
 variable {K : DerivedCategory C}
 
-/-- Stacks `0646`: a cohomologically bounded-above derived object admits a projective-minus model. -/
-@[stacks 0646 "projective-minus model of a bounded-above derived object"]
-theorem exists_projective_model [EnoughProjectives C] {b : ℤ} (hK : K.IsLE b) :
-    ∃ P : CochainComplex.ProjectiveMinus C,
-      IsIsomorphic (DerivedCategory.Q.obj (P : CochainComplex C ℤ)) K := sorry
-
 end CategoryTheory.DerivedCategory.IsLE
 
 end

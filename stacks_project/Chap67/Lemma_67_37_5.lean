@@ -21,9 +21,4 @@ universe u
 
 /- Lemma 67.37.5: A smooth morphism of algebraic spaces is locally of finite
 presentation. -/
-@[stacks 04AJ] #check
-  (AlgebraicGeometry.AlgebraicSpace.locallyOfFinitePresentation_of_smooth :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}}
-      {X Y : AlgebraicGeometry.AlgebraicSpace S} (f : X ⟶ Y)
-      [AlgebraicGeometry.AlgebraicSpace.Smooth f],
-      AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation f)
+

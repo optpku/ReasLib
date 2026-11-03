@@ -23,28 +23,4 @@ Cartier divisors `D₁`, `D₂` on `X`, the sum `D = D₁ + D₂` is the closed 
 of `X` corresponding to the quasi-coherent sheaf of ideals
 `IdealSubobject.mul D₁.idealSheaf D₂.idealSheaf ⊂ 𝒪_X`.
 -/
-@[stacks 083U] #check
-  (AlgebraicGeometry.AlgebraicSpace.effectiveCartierDivisorSum :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (D₁ D₂ : ClosedSubspace X)
-      [IsEffectiveCartierDivisor D₁.ι] [IsEffectiveCartierDivisor D₂.ι],
-      ClosedSubspace X)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.effectiveCartierDivisorSum_spec :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (D₁ D₂ : ClosedSubspace X)
-      [IsEffectiveCartierDivisor D₁.ι] [IsEffectiveCartierDivisor D₂.ι],
-      effectiveCartierDivisorSum D₁ D₂ =
-        ClosedSubspace.ofQuasiCoherentIdeal
-          (IdealSubobject.mul D₁.idealSheaf D₂.idealSheaf))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IdealSubobject.mul :
-    {S : Scheme.{u}} → {X : AlgebraicSpace S} →
-      IdealSubobject X → IdealSubobject X → IdealSubobject X)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.effectiveCartierDivisorSum_idealSheaf :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (D₁ D₂ : ClosedSubspace X)
-      [IsEffectiveCartierDivisor D₁.ι] [IsEffectiveCartierDivisor D₂.ι],
-      (effectiveCartierDivisorSum D₁ D₂).idealSheaf =
-        IdealSubobject.mul D₁.idealSheaf D₂.idealSheaf)

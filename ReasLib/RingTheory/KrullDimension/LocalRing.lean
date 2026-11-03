@@ -28,9 +28,4 @@ namespace IsLocalRing
 variable {R : Type u} [CommRing R] [IsDomain R] [IsLocalRing R]
 variable [Ring.KrullDimLE 1 R]
 
-/-- A non-field local domain of Krull dimension at most one has dimension exactly one. -/
-@[stacks 02MH "one-dimensional local-domain specialization"]
-theorem ringKrullDim_eq_one_of_not_isField (hR : ¬ IsField R) :
-    ringKrullDim R = 1 := sorry
-
 end IsLocalRing

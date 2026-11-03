@@ -106,41 +106,6 @@ def toStage {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
       (@Cone.π _ (@Preorder.smallCategory _ (@OrderDual.instPreorder _ A.preorderI))
         _ _ A.D A.c) i
 
-/-- An integral finite approximation recovers `f` over `Y`, with finite
-morphisms of finite presentation as stages. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
-    [IsIntegralHom f] (A : IntegralFiniteApproximation f) :
-    (∀ i : A.I, A.toStage i ≫ A.stageHom i = f) ∧
-      (∀ i : A.I, IsFinite (A.stageHom i)) ∧
-      ∀ i : A.I, FinitePresentation (A.stageHom i) :=
-  sorry
-
 end IntegralFiniteApproximation
-
-/-- An integral morphism of algebraic spaces over a scheme, with quasi-compact
-quasi-separated target, admits a directed inverse system of finite morphisms of
-finite presentation into the target whose limit is identified with the source. -/
-theorem exists_integralFiniteApproximation
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [IsIntegralHom f] [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y] :
-    Nonempty (IntegralFiniteApproximation f) :=
-  sorry
-
-/-- For an integral morphism with quasi-compact, quasi-separated target, an
-integral finite approximation exists if and only if there is a directed inverse
-system of finite morphisms of finite presentation over the target with a limit
-identification of the source recovering the morphism. -/
-theorem exists_integralFiniteApproximation_nonempty_iff
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [IsIntegralHom f] [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y] :
-    Nonempty (IntegralFiniteApproximation f) ↔
-      ∃ (I : Type u) (_ : Preorder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
-        (D : OrderDual I ⥤ AlgebraicSpace S)
-        (σ : D ⟶ (Functor.const (OrderDual I)).obj Y) (c : Cone D)
-        (_ : IsLimit c) (iso : X ≅ c.pt)
-        (_ : ∀ i, iso.hom ≫ c.π.app i ≫ σ.app i = f)
-        (_ : ∀ i, IsFinite (σ.app i)),
-        ∀ i, FinitePresentation (σ.app i) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

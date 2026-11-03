@@ -148,11 +148,7 @@ variable {Y Z : Scheme.{u}} (X : Over Y) (g : Y ⟶ Z)
   [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (etaleRestriction (Of.ι C.P_g)).op]
 
-
-
 /- The comparison of compatible compactification models is a natural transformation. -/
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.comp X g C Λ :
-  compDomain X g C Λ ⟶ compCodomain X g C Λ)
 
 end AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek
 

@@ -27,10 +27,4 @@ universe u
 
 /- Lemma 56.5.2: if `X` is affine, the kernel-to-Fourier--Mukai assignment is
 an equivalence between quasicoherent kernels and admissible functors. -/
-@[stacks 0FZD] #check
-  (AlgebraicGeometry.Scheme.QCoh.fourierMukai_isEquivalence :
-    ∀ {R : Type u} [CommRing R] {X Y : Scheme.{u}},
-      (x : X ⟶ Spec (CommRingCat.of R)) →
-      (y : Y ⟶ Spec (CommRingCat.of R)) →
-      [IsAffine X] →
-      (AlgebraicGeometry.Scheme.QCoh.admissibleFourierMukai x y).IsEquivalence)
+

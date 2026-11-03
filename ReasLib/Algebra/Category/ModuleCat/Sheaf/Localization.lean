@@ -58,29 +58,6 @@ class HasLowerShriek.{zM, uC, vC, wR}
 
 attribute [instance] HasLowerShriek.isRightAdjoint
 
-/-- Presheaf-level left adjoints on every slice, together with module sheafification, supply
-extension by zero in an arbitrary module universe.  This is a named bridge rather than a global
-instance because its pointwise adjoint premise is normally provided explicitly. -/
-@[stacks 03DI "extension by zero from presheaf adjoints"]
-theorem hasLowerShriekOfPresheafAdjoints
-    (R : Sheaf J RingCat.{w})
-    (h : ∀ U : C,
-      ((PresheafOfModules.pushforward (restrictionRingHom R U).hom) :
-        PresheafOfModules.{z} R.obj ⥤
-          PresheafOfModules.{z} (R.over U).obj).IsRightAdjoint)
-    [HasWeakSheafify J AddCommGrpCat.{z}]
-    [J.WEqualsLocallyBijective AddCommGrpCat.{z}] :
-    HasLowerShriek.{z} R := sorry
-
-/-- On a same-universe small site, the standard presheaf pullback construction supplies
-extension by zero from every slice. -/
-@[stacks 03DI "small-site extension by zero", instance]
-theorem hasLowerShriekOfSmallCategory
-    {C : Type w} [SmallCategory C] {J : GrothendieckTopology C}
-    [HasWeakSheafify J AddCommGrpCat.{w}]
-    [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-    (R : Sheaf J RingCat.{w}) : HasLowerShriek.{w} R := sorry
-
 section LowerShriek
 
 variable (R : Sheaf J RingCat.{w}) (U : C)
@@ -193,21 +170,6 @@ abbrev sectionsAt : SheafOfModules.{w} R ⥤ Type w :=
   SheafOfModules.evaluation R (op U) ⋙
     CategoryTheory.forget (ModuleCat.{w} (R.obj.obj (op U)))
 
-/-- The represented-sections equivalence is natural in the target module. -/
-@[stacks 0G1V "represented sections naturality"]
-theorem structureModuleHomEquiv_comp
-    {M N : SheafOfModules.{w} R}
-    (f : structureModule R U ⟶ M) (g : M ⟶ N) :
-    structureModuleHomEquiv R U N (f ≫ g) =
-      (sectionsAt R U).map g (structureModuleHomEquiv R U M f) := sorry
-
-/-- The localized structure module corepresents evaluation at the corresponding site object. -/
-@[stacks 0G1V "structure-module corepresentability"]
-noncomputable def structureModuleCorepresentable :
-    (sectionsAt R U).CorepresentableBy (structureModule R U) where
-  homEquiv := fun {M} ↦ structureModuleHomEquiv R U M
-  homEquiv_comp := fun g f ↦ structureModuleHomEquiv_comp R U f g
-
 end StructureModule
 
 section StructureModuleFunctor
@@ -226,47 +188,6 @@ noncomputable def structureModuleMap {U V : C}
   (structureModuleHomEquiv R U (structureModule R V)).symm
     (((structureModule R V).val.map f.op)
       (structureModuleHomEquiv R V (structureModule R V) (𝟙 _)))
-
-/-- Under the represented-sections equivalence, precomposition by `structureModuleMap R f` is
-restriction of sections along `f`. -/
-theorem structureModuleMap_homEquiv {U V : C}
-    [(restriction R U : SheafOfModules.{w} R ⥤
-      SheafOfModules.{w} (R.over U)).IsRightAdjoint]
-    [(restriction R V : SheafOfModules.{w} R ⥤
-      SheafOfModules.{w} (R.over V)).IsRightAdjoint]
-    (f : U ⟶ V) (M : SheafOfModules.{w} R) (α : structureModule R V ⟶ M) :
-    structureModuleHomEquiv R U M (structureModuleMap R f ≫ α) =
-      M.val.map f.op (structureModuleHomEquiv R V M α) := sorry
-
-/-- The localized-structure-module map associated to an identity is an identity. -/
-@[simp]
-theorem structureModuleMap_id (U : C)
-    [(restriction R U : SheafOfModules.{w} R ⥤
-      SheafOfModules.{w} (R.over U)).IsRightAdjoint] :
-    structureModuleMap R (𝟙 U) = 𝟙 (structureModule R U) := sorry
-
-/-- Localized-structure-module maps respect composition. -/
-@[simp, reassoc]
-theorem structureModuleMap_comp {U V W : C}
-    [(restriction R U : SheafOfModules.{w} R ⥤
-      SheafOfModules.{w} (R.over U)).IsRightAdjoint]
-    [(restriction R V : SheafOfModules.{w} R ⥤
-      SheafOfModules.{w} (R.over V)).IsRightAdjoint]
-    [(restriction R W : SheafOfModules.{w} R ⥤
-      SheafOfModules.{w} (R.over W)).IsRightAdjoint]
-    (f : U ⟶ V) (g : V ⟶ W) :
-    structureModuleMap R (f ≫ g) = structureModuleMap R f ≫ structureModuleMap R g := sorry
-
-/-- Localized structure modules form a covariant functor of the site object. -/
-@[stacks 03DI "structure-module functor"]
-noncomputable def structureModuleFunctor
-    [∀ U : C, (restriction R U : SheafOfModules.{w} R ⥤
-      SheafOfModules.{w} (R.over U)).IsRightAdjoint] :
-    C ⥤ SheafOfModules.{w} R where
-  obj U := structureModule R U
-  map f := structureModuleMap R f
-  map_id U := structureModuleMap_id R U
-  map_comp f g := structureModuleMap_comp R f g
 
 end StructureModuleFunctor
 
@@ -326,18 +247,6 @@ end SmallSiteLowerShriek
 section RestrictionInstances
 
 variable (R : Sheaf J RingCat.{w}) (U : C)
-
-/-- Restriction of module sheaves to the slice site over `U` preserves finite limits. -/
-@[stacks 04IX "exactness of restriction, finite limits"]
-instance restriction_preservesFiniteLimits :
-    PreservesFiniteLimits
-      (restriction R U : SheafOfModules.{z} R ⥤ SheafOfModules.{z} (R.over U)) := sorry
-
-/-- Restriction of module sheaves to the slice site over `U` preserves finite colimits. -/
-@[stacks 04IX "exactness of restriction, finite colimits"]
-instance restriction_preservesFiniteColimits :
-    PreservesFiniteColimits
-      (restriction R U : SheafOfModules.{z} R ⥤ SheafOfModules.{z} (R.over U)) := sorry
 
 end RestrictionInstances
 

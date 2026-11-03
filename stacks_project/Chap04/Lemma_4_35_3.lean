@@ -20,9 +20,5 @@ variable (p : S ⥤ C) [p.IsFibered]
 
 /- Lemma 4.35.3: if `p : S ⥤ C` is fibred, then restricting `p` to the wide subcategory of
 strongly cartesian morphisms gives a category fibred in groupoids. -/
-@[stacks 03WQ]
-#check (Functor.IsStronglyCartesian.projectionInGroupoids p :
-  Functor.IsFibered.InGroupoids
-    (Functor.IsStronglyCartesian.projection p))
 
 end CategoryTheory

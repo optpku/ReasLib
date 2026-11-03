@@ -27,10 +27,3 @@ variable (kToS : Spec (CommRingCat.of k) ⟶ S) [LocallyOfFiniteType kToS]
 variable (h_factor : Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ openImmersion = kToS)
 variable (x0 : F.obj (op (asLocallyNoetherian (Over.mk kToS))))
 
-#check (AlgebraicGeometry.Scheme.Over.artinianEval F openImmersion :
-  ArtinianLocalAlgCat Λ k ⥤ Type v)
-
-#check (AlgebraicGeometry.Scheme.Over.evalAt F openImmersion kToS h_factor x0 :
-  ArtinianLocalAlgCat Λ k ⥤ Type v)
-
-#check (AlgebraicGeometry.Scheme.Over.tangentSpace F openImmersion kToS h_factor x0 : Type v)

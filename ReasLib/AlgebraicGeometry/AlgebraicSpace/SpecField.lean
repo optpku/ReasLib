@@ -27,17 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The spectrum of a field, viewed as an algebraic space over itself, is universally catenary. -/
-instance instUniversallyCatenary_specField (k : Type u) [Field k] :
-    UniversallyCatenary (ofOver (Over.mk (𝟙 (Spec (CommRingCat.of k))))) :=
-  @instUniversallyCatenary_ofOver _ (Over.mk (𝟙 (Spec (CommRingCat.of k))))
-    (inferInstance : AlgebraicGeometry.UniversallyCatenary (Spec (CommRingCat.of k)))
-
-/-- The spectrum of a field, viewed as an algebraic space over itself, is quasi-separated. -/
-instance instIsQuasiSeparated_specField (k : Type u) [Field k] :
-    IsQuasiSeparated (ofOver (Over.mk (𝟙 (Spec (CommRingCat.of k))))) :=
-  @instIsQuasiSeparated _ _
-    (@instIsSeparated_ofOver _ (Over.mk (𝟙 (Spec (CommRingCat.of k))))
-      (inferInstance : AlgebraicGeometry.IsSeparated (𝟙 (Spec (CommRingCat.of k)))))
-
 end AlgebraicGeometry.AlgebraicSpace

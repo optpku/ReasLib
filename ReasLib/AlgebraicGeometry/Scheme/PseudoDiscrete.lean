@@ -45,52 +45,10 @@ instance instCommRingPseudoDiscreteSection (X : Scheme.{u}) (U : X.Opens) :
 instance instTopologicalSpacePseudoDiscreteSection (X : Scheme.{u}) (U : X.Opens) :
     TopologicalSpace (PseudoDiscreteSection X U) := pseudoDiscreteSectionTopology X U
 
-/-- The initial restriction topology makes sections a topological ring. -/
-instance instIsTopologicalRingPseudoDiscreteSection (X : Scheme.{u}) (U : X.Opens) :
-    IsTopologicalRing (PseudoDiscreteSection X U) := sorry
-
 /-- Restriction of sections along an inclusion of opens, with the original ring homomorphism. -/
 def pseudoDiscreteRestriction {X : Scheme.{u}} {U V : X.Opens} (hVU : V ≤ U) :
     PseudoDiscreteSection X U →+* PseudoDiscreteSection X V :=
   (X.presheaf.map (homOfLE hVU).op).hom
-
-/-- Restriction homomorphisms are continuous for the initial restriction topologies. -/
-theorem continuous_pseudoDiscreteRestriction {X : Scheme.{u}} {U V : X.Opens} (hVU : V ≤ U) :
-    Continuous (pseudoDiscreteRestriction hVU) := sorry
-
-/-- Sections over a compact open have discrete pseudo-discrete topology. -/
-theorem isDiscrete_of_isCompact {X : Scheme.{u}} {U : X.Opens} (hU : IsCompact (U : Set X)) :
-    DiscreteTopology (PseudoDiscreteSection X U) := sorry
-
-/-- Compactness of the open as a space supplies discrete topology on its section ring. -/
-instance instDiscreteTopologyPseudoDiscreteSection (X : Scheme.{u}) (U : X.Opens)
-    [CompactSpace U] : DiscreteTopology (PseudoDiscreteSection X U) :=
-  isDiscrete_of_isCompact (isCompact_iff_compactSpace.mpr inferInstance)
-
-/-- The bundled restriction maps satisfy the identity and composition laws of a presheaf. -/
-theorem pseudoDiscretePresheaf_laws (X : Scheme.{u}) :
-    (∀ U : (Opens X)ᵒᵖ,
-      pseudoDiscreteRestriction (leOfHom (unop (𝟙 U))) = RingHom.id _) ∧
-    (∀ {U V W : (Opens X)ᵒᵖ} (f : U ⟶ V) (g : V ⟶ W),
-      pseudoDiscreteRestriction (leOfHom (unop (f ≫ g))) =
-        (pseudoDiscreteRestriction (leOfHom (unop g))).comp
-          (pseudoDiscreteRestriction (leOfHom (unop f)))) := sorry
-
-/-- The presheaf with original section rings and continuous pseudo-discrete restrictions. -/
-def pseudoDiscretePresheaf (X : Scheme.{u}) : X.carrier.Presheaf TopCommRingCat.{u} where
-  obj U := TopCommRingCat.of (PseudoDiscreteSection X (unop U))
-  map f := ⟨pseudoDiscreteRestriction (leOfHom (unop f)),
-    continuous_pseudoDiscreteRestriction (leOfHom (unop f))⟩
-  map_id U := Subtype.ext ((pseudoDiscretePresheaf_laws X).1 U)
-  map_comp f g := Subtype.ext ((pseudoDiscretePresheaf_laws X).2 f g)
-
-/-- The pseudo-discrete presheaf satisfies the sheaf condition. -/
-theorem pseudoDiscretePresheaf_isSheaf (X : Scheme.{u}) :
-    (pseudoDiscretePresheaf X).IsSheaf := sorry
-
-/-- The structure sheaf of topological rings with pseudo-discrete section topologies. -/
-def pseudoDiscrete (X : Scheme.{u}) : X.carrier.Sheaf TopCommRingCat.{u} :=
-  ⟨pseudoDiscretePresheaf X, pseudoDiscretePresheaf_isSheaf X⟩
 
 /-- A sheaf of topological rings is pseudo-discrete if compact opens have discrete sections. -/
 class IsPseudoDiscrete {X : TopCat.{u}} (F : X.Sheaf TopCommRingCat.{u}) : Prop where
@@ -98,32 +56,8 @@ class IsPseudoDiscrete {X : TopCat.{u}} (F : X.Sheaf TopCommRingCat.{u}) : Prop 
   discrete_on_isCompact :
     ∀ U : Opens X, IsCompact (U : Set X) → DiscreteTopology (F.presheaf.obj (op U))
 
-/-- The pseudo-discrete structure sheaf has discrete sections over compact opens. -/
-instance instIsPseudoDiscretePseudoDiscrete (X : Scheme.{u}) :
-    IsPseudoDiscrete (pseudoDiscrete X) where
-  discrete_on_isCompact U hU := isDiscrete_of_isCompact (U := U) hU
-
-/-- The type of pseudo-discrete sections is the original structure-sheaf section type. -/
-theorem coe_pseudoDiscrete_obj (X : Scheme.{u}) (U : X.Opens) :
-    ((pseudoDiscrete X).presheaf.obj (op U) : Type u) = Γ(X, U) := sorry
-
-/-- Forgetting section topologies recovers the structure-sheaf rings. -/
-theorem pseudoDiscrete_forget (X : Scheme.{u}) (U : X.Opens) :
-    (forget₂ TopCommRingCat CommRingCat).obj ((pseudoDiscrete X).presheaf.obj (op U)) =
-      X.presheaf.obj (op U) := sorry
-
-/-- The original scheme space equipped with its pseudo-discrete structure sheaf. -/
-def pseudoDiscreteSheafedSpace (X : Scheme.{u}) : SheafedSpace TopCommRingCat.{u} where
-  carrier := X.carrier
-  presheaf := pseudoDiscretePresheaf X
-  IsSheaf := pseudoDiscretePresheaf_isSheaf X
-
 /-- The original component ring homomorphism of a scheme morphism on pseudo-discrete sections. -/
 def pseudoDiscreteApp {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) :
     PseudoDiscreteSection Y U →+* PseudoDiscreteSection X (f ⁻¹ᵁ U) := (f.app U).hom
-
-/-- All scheme-morphism component maps are continuous for pseudo-discrete topologies. -/
-theorem continuous_pseudoDiscreteApp {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) :
-    Continuous (pseudoDiscreteApp f U) := sorry
 
 end AlgebraicGeometry

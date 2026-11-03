@@ -89,22 +89,6 @@ instance ι_obj_isLE (X : DerivedCategory.Minus C) (n : ℤ) [X.IsLE n] :
   rw [isLE_ι_obj_iff]
   infer_instance
 
-/-- An object concentrated in degree `n` is bounded below by `n` in
-`D⁻(C)`. -/
-instance singleFunctor.isGE (X : C) (n : ℤ) :
-    ((singleFunctor C n).obj X).IsGE n := by
-  rw [← isGE_ι_obj_iff]
-  change DerivedCategory.TStructure.t.IsGE ((DerivedCategory.singleFunctor C n).obj X) n
-  infer_instance
-
-/-- An object concentrated in degree `n` is bounded above by `n` in
-`D⁻(C)`. -/
-instance singleFunctor.isLE (X : C) (n : ℤ) :
-    ((singleFunctor C n).obj X).IsLE n := by
-  rw [← isLE_ι_obj_iff]
-  change DerivedCategory.TStructure.t.IsLE ((DerivedCategory.singleFunctor C n).obj X) n
-  infer_instance
-
 /-- Cohomology below a lower bound vanishes in `D⁻(C)`. -/
 @[stacks 05RU]
 theorem isZero_homology_of_isGE (X : DerivedCategory.Minus C) (n : ℤ)
@@ -179,22 +163,6 @@ derived objects. -/
 instance ι_obj_isLE (X : DerivedCategory.Bounded C) (n : ℤ) [X.IsLE n] :
     (DerivedCategory.Bounded.ι.obj X).IsLE n := by
   rw [isLE_ι_obj_iff]
-  infer_instance
-
-/-- An object concentrated in degree `n` is bounded below by `n` in
-`Dᵇ(C)`. -/
-instance singleFunctor.isGE (X : C) (n : ℤ) :
-    ((singleFunctor C n).obj X).IsGE n := by
-  rw [← isGE_ι_obj_iff]
-  change DerivedCategory.TStructure.t.IsGE ((DerivedCategory.singleFunctor C n).obj X) n
-  infer_instance
-
-/-- An object concentrated in degree `n` is bounded above by `n` in
-`Dᵇ(C)`. -/
-instance singleFunctor.isLE (X : C) (n : ℤ) :
-    ((singleFunctor C n).obj X).IsLE n := by
-  rw [← isLE_ι_obj_iff]
-  change DerivedCategory.TStructure.t.IsLE ((DerivedCategory.singleFunctor C n).obj X) n
   infer_instance
 
 /-- Cohomology below a lower bound vanishes in `Dᵇ(C)`. -/

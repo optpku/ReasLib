@@ -32,15 +32,4 @@ variable {M : Type v} [AddCommGroup M] [Module R M]
 /- The finite-free hypotheses are the canonical ambient assumptions; the index of the quotient
   basis is deliberately left arbitrary so callers do not have to rebuild a `Fin` reindexing. -/
 
-/-- A basis of a finite free module modulo a Jacobson-radical ideal lifts to a basis upstairs whose
-vectors are chosen from the same set. -/
-@[stacks 03C1 "basis lifting through a Jacobson quotient"]
-theorem exists_mem_of_quotient_basis
-    [Module.Free R M] [Module.Finite R M]
-    (J : Ideal R) (hJ : J ≤ Ring.jacobson R) (T : Set M)
-    {ι : Type w}
-    (b : Module.Basis ι (R ⧸ J) (M ⧸ (J • (⊤ : Submodule R M))))
-    (hb : ∀ i, b i ∈ (J • (⊤ : Submodule R M)).mkQ '' T) :
-    ∃ b' : Module.Basis ι R M, ∀ i, b' i ∈ T := sorry
-
 end Module.Basis

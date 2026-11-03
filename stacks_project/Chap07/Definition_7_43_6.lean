@@ -25,4 +25,3 @@ isomorphism. -/
 
 @[stacks 08LZ] #check @CategoryTheory.GrothendieckTopology.IsClosedSubtopos
 
-@[stacks 08LZ] #check @CategoryTheory.GrothendieckTopology.IsClosedSubtopos.exists_subterminal

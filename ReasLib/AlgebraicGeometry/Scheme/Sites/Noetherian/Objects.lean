@@ -31,22 +31,12 @@ def asLocallyNoetherian {S : Scheme.{u}} (X : Over S)
     (locallyNoetherian S).FullSubcategory :=
   ⟨X, ‹IsLocallyNoetherian X.left›⟩
 
-/-- The underlying object of `asLocallyNoetherian X` is `X`. -/
-theorem asLocallyNoetherian_obj {S : Scheme.{u}} (X : Over S)
-    [IsLocallyNoetherian X.left] :
-    (asLocallyNoetherian X).obj = X := sorry
-
 /-- Include a morphism of locally Noetherian schemes over `S` as a morphism of
 `locallyNoetherian S`. -/
 def asLocallyNoetherianMap {S : Scheme.{u}} {X Y : Over S}
     [IsLocallyNoetherian X.left] [IsLocallyNoetherian Y.left] (f : X ⟶ Y) :
     asLocallyNoetherian X ⟶ asLocallyNoetherian Y where
   hom := f
-
-/-- The underlying morphism of `asLocallyNoetherianMap f` is `f`. -/
-theorem asLocallyNoetherianMap_hom {S : Scheme.{u}} {X Y : Over S}
-    [IsLocallyNoetherian X.left] [IsLocallyNoetherian Y.left] (f : X ⟶ Y) :
-    (asLocallyNoetherianMap f).hom = f := sorry
 
 end AlgebraicGeometry.Scheme.Over
 

@@ -25,17 +25,6 @@ namespace CategoryTheory.BasedCategory.Inertia
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Forgetting an absolute-inertia automorphism, packaged as a heterogeneous cartesian functor.
-Its functor data are exactly `BasedCategory.Inertia.forget X`; fibredness is used only to prove
-preservation of strongly cartesian arrows. -/
-@[stacks 042H "heterogeneous cartesian absolute-inertia structure map"]
-def cartesianForget
-    (X : BasedCategory.{vS, uS} C) [X.p.IsFibered] :
-    CartesianBasedFunctor (BasedCategory.inertia X).p X.p :=
-  CartesianBasedFunctor.ofBasedFunctor
-    (BasedCategory.Inertia.forget X)
-    (BasedCategory.Inertia.forget.preservesStronglyCartesian X)
-
 end CategoryTheory.BasedCategory.Inertia
 
 /- Axiom audit: `cartesianForget` stores the existing neutral forgetful based functor

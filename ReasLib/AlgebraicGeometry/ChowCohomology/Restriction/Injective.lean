@@ -25,15 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.ChowCohomology
 
-/-- Universal injectivity of Chow pullback for a projective flat morphism implies injectivity of
-restriction on Chow cohomology. -/
-theorem restrict_injective_of_universallyInjectivePullback
-    {S X P : Scheme.{u}} [UniversallyCatenary S]
-    (δ : S → ℤ) [IsDimensionFunction δ] (p : X ⟶ S) [LocallyOfFiniteType p]
-    (π : P ⟶ X) (d : ℕ) [Projective π] [Flat π]
-    [Scheme.Hom.RelativeDimension π d]
-    (hπ : ChowGroup.UniversallyInjectivePullback δ p π d) :
-    Function.Injective
-      (restrict δ (Over.homMk π : Over.mk (π ≫ p) ⟶ Over.mk p)) := sorry
-
 end AlgebraicGeometry.ChowCohomology

@@ -13,5 +13,4 @@ import StacksCheckRecall
 
 /- Equation 17.19.2.1 (0CAJ): finite basis presentations are precisely coequalizers of
 maps between finite coproducts of finite-fibre lower-shriek constant sheaves. -/
-@[stacks 0CAJ]
-#check @TopCat.Sheaf.ExtensionByInitial.Constant.basisPresentation_iff_exists
+

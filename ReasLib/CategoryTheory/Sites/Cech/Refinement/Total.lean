@@ -44,45 +44,6 @@ noncomputable abbrev row
   Functor.whiskerRight (cechRefinementNatTrans 𝒰 𝒱 t ht)
     (embeddingUpNat.extendFunctor AddCommGrpCat.{max u v})
 
-/-- The double Čech refinement natural transformation induced by an indexed-open refinement. -/
-@[stacks 08BM "double Cech refinement"]
-noncomputable abbrev double
-    (𝒰 : I → Opens X) (𝒱 : J → Opens X) (t : J → I) (ht : IsRefinement 𝒰 𝒱 t) :
-    doubleCechFunctor 𝒰 ⟶ doubleCechFunctor 𝒱 :=
-  NatTrans.mapHomologicalComplex (row 𝒰 𝒱 t ht) (up ℤ)
-
-/-- The total Čech refinement natural transformation induced by an indexed-open refinement. -/
-@[stacks 08BM "total Cech refinement"]
-noncomputable abbrev total
-    (𝒰 : I → Opens X) (𝒱 : J → Opens X) (t : J → I) (ht : IsRefinement 𝒰 𝒱 t) :
-    totalCechFunctor 𝒰 ⟶ totalCechFunctor 𝒱 :=
-  Functor.whiskerRight (double 𝒰 𝒱 t ht)
-    (totalFunctor AddCommGrpCat.{max u v} (up ℤ) (up ℤ) (up ℤ))
-
-/-- The total Čech complex map associated to a refinement, evaluated at a coefficient complex. -/
-@[stacks 08BM "total Cech refinement map"]
-noncomputable def map (𝒰 : I → Opens X) (𝒱 : J → Opens X) (t : J → I)
-    (ht : IsRefinement 𝒰 𝒱 t)
-    (F : CochainComplex (X.Presheaf AddCommGrpCat.{max u v}) ℤ) :
-    (totalCechFunctor 𝒰).obj F ⟶ (totalCechFunctor 𝒱).obj F :=
-  (total 𝒰 𝒱 t ht).app F
-
-/-- The total Čech refinement map is the totalization of its double-complex refinement map. -/
-@[stacks 08BM "total Cech refinement map as a totalized double map", simp]
-theorem map_eq_total_map (𝒰 : I → Opens X) (𝒱 : J → Opens X) (t : J → I)
-    (ht : IsRefinement 𝒰 𝒱 t)
-    (F : CochainComplex (X.Presheaf AddCommGrpCat.{max u v}) ℤ) :
-    map 𝒰 𝒱 t ht F =
-      HomologicalComplex₂.total.map ((double 𝒰 𝒱 t ht).app F) (up ℤ) := sorry
-
-/-- The total Čech refinement map is natural in the coefficient complex. -/
-@[reassoc, stacks 08BM "naturality of the total Cech refinement map"]
-theorem map_naturality (𝒰 : I → Opens X) (𝒱 : J → Opens X) (t : J → I)
-    (ht : IsRefinement 𝒰 𝒱 t)
-    {F G : CochainComplex (X.Presheaf AddCommGrpCat.{max u v}) ℤ} (f : F ⟶ G) :
-    (totalCechFunctor 𝒰).map f ≫ map 𝒰 𝒱 t ht G =
-      map 𝒰 𝒱 t ht F ≫ (totalCechFunctor 𝒱).map f := sorry
-
 end CategoryTheory.Cech.Refinement
 
 end

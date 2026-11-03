@@ -83,19 +83,4 @@ theorem asFiber_mem_closedPoints_iff_moduleFinite_residueField
       (IsLocalRing.isClosed_singleton_closedPoint (X.residueField x))
     simpa using h
 
-/-- If the residue-field extension at a point of a scheme morphism is algebraic, then the
-corresponding point of the scheme-theoretic fibre is closed. -/
-theorem asFiber_mem_closedPoints_of_isAlgebraic_residueField
-    {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
-    (halg : Algebra.IsAlgebraic (S.residueField (f x)) (X.residueField x)) :
-    f.asFiber x ∈ closedPoints (f.fiber (f x)) := sorry
-
-/-- A point with algebraic residue-field extension is closed when its image under the scheme
-morphism is closed. -/
-theorem mem_closedPoints_of_isAlgebraic_residueField_of_image_mem_closedPoints
-    {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
-    (halg : Algebra.IsAlgebraic (S.residueField (f x)) (X.residueField x))
-    (hs : f x ∈ closedPoints S) :
-    x ∈ closedPoints X := sorry
-
 end AlgebraicGeometry

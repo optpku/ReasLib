@@ -18,11 +18,3 @@ universally injective algebra map.
 @stack 05A5
 -/
 
-@[stacks 05A5]
-#check @Module.MittagLeffler.of_baseChange
-
-@[stacks 05A5 "universally injective base change"]
-#check @Module.MittagLeffler.BaseChange.of_universallyInjective
-
-@[stacks 05A5 "base-change equivalence"]
-#check @Module.MittagLeffler.iff_baseChange

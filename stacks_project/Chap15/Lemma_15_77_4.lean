@@ -22,9 +22,4 @@ This Chapter file is its direct official-label recall.
 
 /- Lemma 15.77.4 (068U): residue-field homology vanishing gives a principal-local gap splitting
 with perfect upper tail. -/
-@[stacks 068U "Lemma 15.77.4, localized gap splitting"]
-#check @CategoryTheory.exists_localizationAway_gapSplit_of_residueField_homology_isZero
 
-#check @CategoryTheory.exists_localizationAway_split_of_residueField_homology_surjective
-
-#print axioms CategoryTheory.exists_localizationAway_gapSplit_of_residueField_homology_isZero

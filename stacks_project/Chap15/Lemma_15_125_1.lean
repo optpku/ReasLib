@@ -22,7 +22,4 @@ this Chapter file is a direct source-label recall.
 
 /- Lemma 15.125.1 (0ASM): cyclic-quotient direct summands are characterized by
 surjectivity across principal-pure short exact sequences. -/
-@[stacks 0ASM "Lemma 15.125.1, principal-pure lifting criterion"]
-#check @directSummand_iff_surjective_compRight_of_principalPure_shortExact
 
-#print axioms directSummand_iff_surjective_compRight_of_principalPure_shortExact

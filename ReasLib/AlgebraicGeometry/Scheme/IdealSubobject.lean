@@ -78,45 +78,9 @@ noncomputable def toModuleIso (I : X.IdealSheafData) :
     I.toSubobject.toModule ≅ RingedSpace.Hom.kernelIdealSheaf I.subschemeι.toShHom :=
   RingedSpace.Hom.kernelIdealIso I.subschemeι.toShHom
 
-/-- Under the comparison isomorphism, the subobject arrow is the canonical kernel inclusion. -/
-@[reassoc (attr := simp), stacks 01C2 "ideal-sheaf module arrow comparison"]
-theorem toModuleIso_hom_arrow (I : X.IdealSheafData) :
-    I.toModuleIso.hom ≫
-        RingedSpace.Hom.idealSheafι I.subschemeι.toShHom =
-      I.toSubobject.arrow := sorry
-
-/-- The inverse comparison carries the subobject arrow back to the kernel inclusion. -/
-@[reassoc (attr := simp), stacks 01C2 "ideal-sheaf module inverse arrow comparison"]
-theorem toModuleIso_inv_arrow (I : X.IdealSheafData) :
-    I.toModuleIso.inv ≫ I.toSubobject.arrow =
-      RingedSpace.Hom.idealSheafι I.subschemeι.toShHom := sorry
-
-/-- The ideal-subobject inclusion followed by the defining quotient map is zero. -/
-@[reassoc (attr := simp), stacks 01IO "ideal-subobject quotient vanishing"]
-theorem toSubobject_arrow_comp_quotient (I : X.IdealSheafData) :
-    I.toSubobject.arrow ≫ SheafOfModules.unitToPushforwardObjUnit
-        (RingedSpace.Hom.toRingCatSheafHom I.subschemeι.toShHom) = 0 := sorry
-
-/-- The canonical closed-subscheme inclusion has kernel ideal subobject `I.toSubobject`. -/
-@[simp, stacks 01IO "closed-subscheme kernel ideal subobject"]
-theorem kernelIdealSubobject_subschemeι (I : X.IdealSheafData) :
-    LocallyRingedSpace.Hom.kernelIdealSubobject I.subschemeι.toLRSHom = I.toSubobject := sorry
-
-/-- The canonical inclusion exhibits the subscheme as the closed subspace associated to
-`I.toSubobject`. -/
-@[stacks 01IO "closed subscheme associated to its ideal"]
-theorem isAssociated_subschemeι (I : X.IdealSheafData) :
-    LocallyRingedSpace.ClosedSubspace.IsAssociated
-      I.subschemeι.toLRSHom I.toSubobject := sorry
-
 end Scheme.IdealSheafData
 
 namespace Scheme.Hom
-
-/-- For a closed immersion, its ideal-sheaf datum recovers its kernel ideal subobject. -/
-@[simp, stacks 01C2 "closed-immersion kernel ideal subobject"]
-theorem ker_toSubobject {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] :
-    i.ker.toSubobject = i.kernelIdealSubobject := sorry
 
 end Scheme.Hom
 

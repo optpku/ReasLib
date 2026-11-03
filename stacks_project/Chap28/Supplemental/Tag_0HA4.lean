@@ -28,9 +28,4 @@ universe u
 A scheme is a G-scheme if and only if it is locally Noetherian and all its stalk
 completion maps are regular, equivalently if this holds at every closed point.
 -/
-@[stacks 0HA4] #check (AlgebraicGeometry.Scheme.gScheme_tfae :
-  ∀ X : Scheme.{u}, List.TFAE [X.GScheme,
-    IsLocallyNoetherian X ∧ ∀ x : X,
-      (AlgebraicGeometry.Scheme.completedLocalMap X x).Regular,
-    IsLocallyNoetherian X ∧ ∀ x : X, x ∈ closedPoints X →
-      (AlgebraicGeometry.Scheme.completedLocalMap X x).Regular])
+

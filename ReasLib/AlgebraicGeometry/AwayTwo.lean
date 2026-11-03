@@ -46,8 +46,4 @@ abbrev openSubscheme : source.Opens :=
 def morphism : openSubscheme.toScheme ⟶ target :=
   inclusion.isoOpensRange.inv
 
-/-- The morphism `openSubscheme ⟶ target` does not extend along `openSubscheme.ι`. -/
-theorem morphism_not_extends :
-    ¬ ∃ g : source ⟶ target, openSubscheme.ι ≫ g = morphism := sorry
-
 end AlgebraicGeometry.AwayTwo

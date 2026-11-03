@@ -38,19 +38,6 @@ variable {𝒜 : Type u₁} {ℬ : Type u₂}
   [Abelian 𝒜] [Abelian ℬ] [HasDerivedCategory.{w} ℬ]
   (F : 𝒜 ⥤ ℬ) [F.Additive]
 
-/-- Stacks 05TH: an injective object computes the bounded-below right-derived
-functor of every additive functor. -/
-@[stacks 05TH]
-theorem RightAcyclic.Bounded.of_injective
-    (I : 𝒜) [Injective I] :
-    RightAcyclic.Bounded F I := sorry
-
-/-- If the source category has enough injectives, bounded-below right-acyclic objects for an
-additive functor admit monomorphic embeddings. -/
-@[stacks 05TH]
-instance RightAcyclic.Bounded.hasMonoEmbedding [EnoughInjectives 𝒜] :
-    ObjectProperty.HasMonoEmbedding (RightAcyclic.Bounded F) := sorry
-
 end BoundedBelow
 
 section Unbounded
@@ -61,19 +48,6 @@ variable {𝒜 : Type u₁} {ℬ : Type u₂}
   [HasDerivedCategory.{w} 𝒜] [HasDerivedCategory.{w} ℬ]
   (F : 𝒜 ⥤ ℬ) [F.Additive]
 
-/-- Stacks 05TH: an injective object computes the unbounded right-derived
-functor of every additive functor. -/
-@[stacks 05TH]
-theorem RightAcyclic.of_injective
-    (I : 𝒜) [Injective I] :
-    RightAcyclic F I := sorry
-
-/-- If the source category has enough injectives, right-acyclic objects for an additive functor
-admit monomorphic embeddings. -/
-instance RightAcyclic.hasMonoEmbedding [EnoughInjectives 𝒜] :
-    ObjectProperty.HasMonoEmbedding (RightAcyclic F) := sorry
-
 end Unbounded
-
 
 end CategoryTheory.Functor

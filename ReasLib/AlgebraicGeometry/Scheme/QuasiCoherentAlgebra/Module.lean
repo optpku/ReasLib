@@ -53,13 +53,6 @@ abbrev inclusion (A : S.QcAlgebraUnder) : A.QCoh ⥤ A.Modules :=
 
 end QCoh
 
-/-- A module over a quasi-coherent algebra sheaf on a scheme is quasi-coherent if and only if
-its restriction of scalars to the structure sheaf is quasi-coherent. -/
-theorem isQuasicoherent_iff
-    (A : S.QcAlgebraUnder)
-    (ℱ : ringedSiteModuleCategory (Opens.grothendieckTopology S) A.obj.right) :
-    ((restrictionAlong A.obj.hom).obj ℱ).IsQuasicoherent ↔ ℱ.IsQuasicoherent := sorry
-
 end QcAlgebraUnder
 
 section RestrictionAlong
@@ -70,15 +63,6 @@ variable (h𝒜 : ((restrictionAlong α).obj
   (unitModule (Opens.grothendieckTopology S) 𝒜)).IsQuasicoherent)
 
 include h𝒜
-
-/-- For a morphism from a scheme's structure sheaf to a commutative ring sheaf whose
-underlying unit module is quasi-coherent, quasi-coherence of a module is equivalent to
-quasi-coherence after restriction of scalars. -/
-theorem restrictionAlong_isQuasicoherent_iff
-    (ℱ : ringedSiteModuleCategory (Opens.grothendieckTopology S) 𝒜) :
-    ((restrictionAlong α).obj ℱ).IsQuasicoherent ↔ ℱ.IsQuasicoherent := by
-  let A : S.QcAlgebraUnder := ⟨Under.mk α, h𝒜⟩
-  exact A.isQuasicoherent_iff ℱ
 
 end RestrictionAlong
 

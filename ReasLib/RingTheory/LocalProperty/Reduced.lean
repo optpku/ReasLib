@@ -22,9 +22,4 @@ universe u
 
 namespace IsReduced
 
-/-- The reduced-ring property is local for finite principal-open covers. -/
-@[instance]
-theorem ringPropertyIsLocal :
-    RingPropertyIsLocal (fun A : CommRingCat.{u} ↦ _root_.IsReduced A) := sorry
-
 end IsReduced

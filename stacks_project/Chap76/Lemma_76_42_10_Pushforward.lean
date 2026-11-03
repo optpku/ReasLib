@@ -22,16 +22,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.pushforward_obj_isCoherent_of_proper :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Proper f]
-    [IsLocallyNoetherian Y] (F : X.Modules) [F.IsCoherent],
-    ((Modules.pushforward f).obj F).IsCoherent)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.coherentPushforwardObj :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} [IsLocallyNoetherian Y]
-    (f : X ⟶ Y) [Proper f] (F : Coh X), Coh Y)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.coherentPushforwardObj_obj :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} [IsLocallyNoetherian Y]
-    (f : X ⟶ Y) [Proper f] (F : Coh X),
-    (Modules.coherentPushforwardObj f F).obj = (Modules.pushforward f).obj F.obj)

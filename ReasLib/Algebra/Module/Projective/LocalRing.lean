@@ -26,9 +26,3 @@ namespace Module.Projective
 variable {R : Type u} [CommRing R] [IsLocalRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- A projective module over a local ring is free.
-
-The projectivity hypothesis is explicit, matching the existing Module.Projective.flat API and
-avoiding noncanonical local instance installation at consumers. -/
-@[stacks 0593 "projective modules over local rings are free"]
-theorem free_of_isLocalRing (hM : Module.Projective R M) : Module.Free R M := sorry

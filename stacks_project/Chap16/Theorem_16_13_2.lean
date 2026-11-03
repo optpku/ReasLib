@@ -15,8 +15,6 @@ open PrimeSpectrum.ArtinApproximation
 
 /- Theorem 16.13.2: the source-facing local G-ring branch is owned by
 `AtClosedPoint`. -/
-@[stacks 07QZ]
-#check @AtClosedPoint.nonempty_of_isGRing
 
 #check @MvPolynomial.IsSolution
 #check @MvPolynomial.SolutionApproximation

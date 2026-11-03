@@ -40,29 +40,4 @@ variable {R : Type u} {S : Type v} {S' : Type w}
 variable [CommRing R] [CommRing S] [CommRing S']
 variable [Algebra R S] [Algebra R S']
 
-/-- Tag `087P`: let `f : S → S'` be finitely presented and surjective over `R`.  If the map
-on the prime-complement localizations modulo the extended base ideal `I` is bijective, the
-localized kernel of `f` vanishes whenever the target localization is flat over `R`. -/
-@[stacks 087P "prime-localized kernel vanishing from a quotient comparison"]
-theorem kernel_subsingleton_of_quotientMap_bijective
-    (f : S →ₐ[R] S') (I : Ideal R) (q : Ideal S) [q.IsPrime]
-    (hfp : RingHom.FinitePresentation (f : S →+* S'))
-    (hIq : Ideal.map (algebraMap R S) I ≤ q)
-    (hsurj : Function.Surjective f)
-    [Module.Flat R (Localization (Submonoid.map (f : S →+* S') q.primeCompl))]
-    (hquot : Function.Bijective (quotientMap f q I)) :
-    Subsingleton (LocalizedModule q.primeCompl (RingHom.ker (f : S →+* S'))) := sorry
-
-/-- Tag `087P`: under the quotient-and-flatness criterion at `q`, the algebra map `f` becomes
-bijective after localizing away from one element outside `q`. -/
-@[stacks 087P "principal-open bijectivity from a prime-local quotient comparison"]
-theorem exists_notMem_awayMap_bijective_of_quotientMap_bijective
-    (f : S →ₐ[R] S') (I : Ideal R) (q : Ideal S) [q.IsPrime]
-    (hfp : RingHom.FinitePresentation (f : S →+* S'))
-    (hIq : Ideal.map (algebraMap R S) I ≤ q)
-    (hsurj : Function.Surjective f)
-    [Module.Flat R (Localization (Submonoid.map (f : S →+* S') q.primeCompl))]
-    (hquot : Function.Bijective (quotientMap f q I)) :
-    ∃ g : S, g ∉ q ∧ Function.Bijective (Localization.awayMapₐ f g) := sorry
-
 end AlgHom.Localization.AtPrime

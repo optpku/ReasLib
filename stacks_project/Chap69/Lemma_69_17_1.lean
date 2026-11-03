@@ -31,22 +31,8 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 over a scheme `S` with `X` locally Noetherian, and `i : Z ⟶ X` is a closed immersion,
 then `f'_* 𝒪_{Z'}` is a coherent `𝒪_Z`-module, where `Z'` is `inverseImage f i` and
 `f'` is `inverseImageTo f i`. -/
-@[stacks 0GF7] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.pushforward_inverseImageTo_unit_isCoherent :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : Y ⟶ X) [IsFinite f] [Surjective f]
-    [IsLocallyNoetherian X] (i : Z ⟶ X) [IsClosedImmersion i],
-    ((pushforward (inverseImageTo f i)).obj
-        (SheafOfModules.unit (structureSheaf (inverseImage f i)))).IsCoherent)
 
 /- Lemma 69.17.1 (2): under the same hypotheses, the étale-site support of `f'_* 𝒪_{Z'}`
 equals `|Z|`. -/
-@[stacks 0GF7] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.moduleSupport_pushforward_inverseImageTo_unit_eq_univ :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : Y ⟶ X) [IsFinite f] [Surjective f]
-    [IsLocallyNoetherian X] (i : Z ⟶ X) [IsClosedImmersion i],
-    moduleSupport
-        ((pushforward (inverseImageTo f i)).obj
-          (SheafOfModules.unit (structureSheaf (inverseImage f i)))) =
-      (Set.univ : Set (Points Z)))
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

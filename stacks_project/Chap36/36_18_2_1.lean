@@ -24,7 +24,4 @@ variable (n : ℤ)
 
 /- 36.18.2.1: The degree-`n` cohomology of `endDGA K` is canonically the degree-`n`
 self-Ext of `K` in the derived category of `𝒪_X`-modules. -/
-@[stacks 09M6] #check
-  (CategoryTheory.CochainComplex.Enriched.injectiveDerivedHomLinearEquiv K K K (𝟙 K) n :
-    (endDGA K).homology n ≃ₗ[ℤ]
-      ShiftedHom (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj K) n)
+

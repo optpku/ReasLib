@@ -77,12 +77,6 @@ noncomputable def πApp
     (M : ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O) : obj M ⟶ M :=
   Sigma.desc (summandHom M)
 
-/-- The canonical free flat cover is an epimorphism. -/
-@[stacks 01DQ "free flat cover is epic", instance]
-theorem epi_πApp
-    (M : ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O) :
-    Epi (πApp M) := sorry
-
 namespace Index
 
 /-- A module-sheaf morphism sends the index `(U, s)` to `(U, f(s))`. -/
@@ -90,17 +84,6 @@ def map {M N : ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O}
     (f : M ⟶ N) :
     Index M → Index N :=
   fun i ↦ ⟨i.1, (f.val.app (op i.1)).hom i.2⟩
-
-/-- The index map associated to an identity morphism is the identity. -/
-theorem map_id
-    (M : ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O) :
-    map (𝟙 M) = id := sorry
-
-/-- Index maps respect composition. -/
-theorem map_comp
-    {M N P : ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O}
-    (f : M ⟶ N) (g : N ⟶ P) :
-    map (f ≫ g) = map g ∘ map f := sorry
 
 end Index
 
@@ -111,78 +94,5 @@ noncomputable def map
     (f : M ⟶ N) : obj M ⟶ obj N :=
   Sigma.map' (f := summand M) (g := summand N)
     (Index.map f) (fun i ↦ 𝟙 (summand M i))
-
-/-- The free-flat-object map preserves identities. -/
-theorem map_id
-    (M : ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O) :
-    map (𝟙 M) = 𝟙 (obj M) := sorry
-
-/-- The free-flat-object map preserves composition. -/
-theorem map_comp
-    {M N P : ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O}
-    (f : M ⟶ N) (g : N ⟶ P) :
-    map (f ≫ g) = map f ≫ map g := sorry
-
-/-- The functor assigning the canonical free flat object to a module sheaf. -/
-@[stacks 01DQ "functorial free flat object"]
-noncomputable def functor
-    (O : Sheaf J CommRingCat.{max u v w})
-    [SheafOfModules.Localization.HasLowerShriek.{max u v w} (ringSheaf J O)] :
-    ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O ⥤
-      ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O where
-  obj := obj
-  map := map
-  map_id := map_id
-  map_comp := map_comp
-
-/-- Evaluation of the functorial free flat object on an object. -/
-@[simp]
-theorem functor_obj
-    (O : Sheaf J CommRingCat.{max u v w})
-    [SheafOfModules.Localization.HasLowerShriek.{max u v w} (ringSheaf J O)]
-    (M : ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O) :
-    (functor O).obj M = obj M := sorry
-
-/-- Evaluation of the functorial free flat object on a morphism. -/
-@[simp]
-theorem functor_map
-    (O : Sheaf J CommRingCat.{max u v w})
-    [SheafOfModules.Localization.HasLowerShriek.{max u v w} (ringSheaf J O)]
-    {M N : ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O}
-    (f : M ⟶ N) :
-    (functor O).map f = map f := sorry
-
-/-- The free flat cover commutes with module-sheaf morphisms. -/
-theorem π_naturality
-    {M N : ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O}
-    (f : M ⟶ N) :
-    (functor O).map f ≫ πApp N =
-      πApp M ≫
-        (𝟭 (ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O)).map f := sorry
-
-/-- The canonical free flat covers form a natural transformation to the identity. -/
-@[stacks 01DQ "functorial free flat cover"]
-noncomputable def π
-    (O : Sheaf J CommRingCat.{max u v w})
-    [SheafOfModules.Localization.HasLowerShriek.{max u v w} (ringSheaf J O)] :
-    functor O ⟶
-      𝟭 (ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O) where
-  app := πApp
-  naturality := fun {_ _} f ↦ π_naturality f
-
-/-- A component of the functorial free flat cover is the canonical evaluation map. -/
-@[simp]
-theorem π_app
-    (O : Sheaf J CommRingCat.{max u v w})
-    [SheafOfModules.Localization.HasLowerShriek.{max u v w} (ringSheaf J O)]
-    (M : ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O) :
-    (π O).app M = πApp M := sorry
-
-/-- The natural free flat cover is an epimorphism in the endofunctor category. -/
-@[stacks 01DQ "functorial free flat cover is epic", instance]
-theorem epi_π
-    (O : Sheaf J CommRingCat.{max u v w})
-    [SheafOfModules.Localization.HasLowerShriek.{max u v w} (ringSheaf J O)] :
-    Epi (π O) := sorry
 
 end SheafOfModules.RingedSite.FreeFlatCover

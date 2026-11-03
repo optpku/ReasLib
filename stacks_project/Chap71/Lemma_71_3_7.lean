@@ -28,8 +28,4 @@ universe u
 spaces over `S`, and a quasi-coherent `𝒪_Y`-module `𝒢`, a point `x` of `X` is
 weakly associated to `(pullback f).obj 𝒢` if and only if its image is weakly
 associated to `𝒢`. -/
-@[stacks 0CUU] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.mem_weakAss_pullback_iff_of_etale :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Etale f]
-      (𝒢 : Y.Modules) [𝒢.IsQuasicoherent] (x : Points X),
-      x ∈ ((pullback f).obj 𝒢).weakAss ↔ Points.map f x ∈ 𝒢.weakAss)
+

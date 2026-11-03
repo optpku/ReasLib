@@ -26,22 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The target-indexed fibre-dimension function is invariant under base change
-along a morphism of algebraic spaces. -/
-theorem fiberDimension_baseChange {S : Scheme.{u}}
-    {X Y Y' X' : AlgebraicSpace S} (f : X ⟶ Y) [FiniteType f]
-    (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
-    (sq : IsPullback g' f' f g) :
-    fiberDimension f' = fiberDimension f ∘ Points.map g :=
-  sorry
-
-/-- At each point of the new target, the fibre dimension after base change is
-the original fibre dimension at its image. -/
-theorem fiberDimension_baseChange_apply {S : Scheme.{u}}
-    {X Y Y' X' : AlgebraicSpace S} (f : X ⟶ Y) [FiniteType f]
-    (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
-    (sq : IsPullback g' f' f g) (y' : Points Y') :
-    fiberDimension f' y' = fiberDimension f (Points.map g y') :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -27,8 +27,4 @@ The identity square relating `Z`, `space i 1`, and `X` induces, by
 `Hom.Conormal.map`, a morphism
 `Hom.conormalSheaf i ⟶ Hom.conormalSheaf (fromSource i 1)`, and this morphism
 is an isomorphism. -/
-@[stacks 05ZX]
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.InfinitesimalNeighbourhood.conormalComparison_isIso :
-  ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsImmersion i],
-    IsIso (AlgebraicGeometry.AlgebraicSpace.Hom.InfinitesimalNeighbourhood.conormalComparison i))
 

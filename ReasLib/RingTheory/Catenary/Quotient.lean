@@ -26,13 +26,4 @@ section
 
 variable {R : Type u} [CommRing R] (I : Ideal R)
 
-/-- Lemma 10.105.7 (1): a quotient of a catenary ring is catenary. -/
-@[stacks 00NK]
-instance quotient_catenaryRing [IsCatenaryRing R] : IsCatenaryRing (R ⧸ I) := sorry
-
-/-- Lemma 10.105.7 (2): a quotient of a universally catenary ring is universally catenary. -/
-@[stacks 00NK]
-instance quotient_universallyCatenaryRing [UniversallyCatenaryRing.{u, v} R] :
-    UniversallyCatenaryRing.{u, v} (R ⧸ I) := sorry
-
 end

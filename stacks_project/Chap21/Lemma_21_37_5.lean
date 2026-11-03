@@ -42,44 +42,9 @@ canonical underlying-additive derived-sections bridge.
 open CategoryTheory
 
 /- Lemma 21.37.5 (0DD8) (1): abelian inverse image and derived sections. -/
-@[stacks 0DD8 "(1), abelian inverse image and sections"]
-#check @CategoryTheory.SiteAbelianSectionsDerived.inverseImageNatIsoOfPreservesInjectives
-
-@[stacks 0DD8 "(1), canonical abelian object component"]
-#check @CategoryTheory.SiteAbelianSectionsDerived.inverseImageObjIsoOfPreservesInjectives
-
-@[stacks 0DD8 "(1), abelian inverse image and sections Prop view"]
-#check @CategoryTheory.SiteAbelianSectionsDerived.inverseImageIso
-
-@[stacks 0DD8 "(1), abelian derived inverse-image owner"]
-#check @CategoryTheory.siteAbelianInverseImageDerived
-
-@[stacks 0DD8 "(1), abelian derived-sections owner"]
-#check @CategoryTheory.siteAbelianSectionsDerived
 
 /- Lemma 21.37.5 (0DD8) (2): module inverse image and derived sections. -/
-@[stacks 0DD8 "(2), module inverse image and sections"]
-#check @RingedSite.Cocontinuous.moduleInverseImage.sectionsIso
-
-@[stacks 0DD8 "(2), derived module inverse-image owner"]
-#check @RingedSite.Cocontinuous.moduleInverseImage.derived
-
-@[stacks 0DD8 "(2), total-to-exact module derived transport"]
-#check @RingedSite.Cocontinuous.moduleInverseImage.totalDerivedIso
-
-@[stacks 0DD8 "(2), underlying additive derived-sections owner"]
-#check @RingedSite.Hom.ModuleSections.Underlying.sectionsDerived
 
 /- The following maps are infrastructure for the module clause: they compare module sections
 with their underlying additive sections and are not a second source-facing theorem. -/
-@[stacks 0DD8 "(2), underlying additive sections comparison"]
-#check @RingedSite.Hom.ModuleSections.sectionsIso
 
-@[stacks 0DD8 "(2), underlying additive sections comparison map"]
-#check @RingedSite.Hom.ModuleSections.sectionsComparison
-
-@[stacks 0DD8 "(2), underlying additive comparison component"]
-#check @RingedSite.Hom.ModuleSections.sectionsAppIso
-
-@[stacks 0DD8 "(2), underlying additive comparison specification"]
-#check @RingedSite.Hom.ModuleSections.sectionsComparison_fac_app

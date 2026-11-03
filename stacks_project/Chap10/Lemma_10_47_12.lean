@@ -22,11 +22,7 @@ Lemma 10.47.12 is a canonical recall.  Its field-extension form belongs under
 -/
 
 /- Lemma 10.47.12 (Tag 0G33): the relative separable closure is trivial. -/
-@[stacks 0G33]
-#check @AlgebraicGeometry.FieldExtension.GeometricallyIrreducible.iff_separableClosure_eq_bot
 
 /- Lemma 10.47.12 (Tag 0G33): every separable element lies in the base field. -/
-@[stacks 0G33]
-#check @AlgebraicGeometry.FieldExtension.GeometricallyIrreducible.iff_forall_separable_mem_bot
 
 end

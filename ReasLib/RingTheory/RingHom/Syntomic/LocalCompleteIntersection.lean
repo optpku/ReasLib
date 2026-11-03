@@ -29,18 +29,6 @@ variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
 namespace Syntomic
 
-/-- A ring homomorphism is syntomic exactly when it is flat and a local
-complete intersection. -/
-@[stacks 07D3 "syntomic ring maps"]
-theorem iff_flat_and_isLocalCompleteIntersection (f : R →+* S) :
-    f.Syntomic ↔ f.Flat ∧ f.IsLocalCompleteIntersection := sorry
-
-/-- For a flat ring homomorphism, syntomicity is equivalent to being a local complete
-intersection. -/
-@[stacks 07D3 "flat specialization"]
-theorem iff_isLocalCompleteIntersection_of_flat (f : R →+* S) (hflat : f.Flat) :
-    f.Syntomic ↔ f.IsLocalCompleteIntersection := sorry
-
 end Syntomic
 
 end RingHom

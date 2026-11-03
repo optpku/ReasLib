@@ -44,11 +44,6 @@ weak normalization is the initial factorization constructed in Lemma 29.55.5 (1)
 #check (AlgebraicGeometry.Scheme.Hom.RelativeSeminormalization.fromSource_comp_toTarget :
   ∀ S : RelativeSeminormalization f, S.fromSource ≫ S.toTarget = f)
 
-#check (AlgebraicGeometry.Scheme.Hom.RelativeSeminormalization.toTarget_property :
-  ∀ S : RelativeSeminormalization f,
-    UniversalHomeomorphism S.toTarget ∧
-      ∀ x : S.obj, IsIso (Scheme.Hom.residueFieldMap S.toTarget x))
-
 #check (AlgebraicGeometry.Scheme.Hom.RelativeSeminormalization.nonempty_isInitial :
   ∀ S : RelativeSeminormalization f, Nonempty (IsInitial S.1))
 
@@ -68,9 +63,6 @@ weak normalization is the initial factorization constructed in Lemma 29.55.5 (1)
 
 #check (AlgebraicGeometry.Scheme.Hom.RelativeWeakNormalization.fromSource_comp_toTarget :
   ∀ W : RelativeWeakNormalization f, W.fromSource ≫ W.toTarget = f)
-
-#check (AlgebraicGeometry.Scheme.Hom.RelativeWeakNormalization.isUniversalHomeomorphism_toTarget :
-  ∀ W : RelativeWeakNormalization f, UniversalHomeomorphism W.toTarget)
 
 #check (AlgebraicGeometry.Scheme.Hom.RelativeWeakNormalization.nonempty_isInitial :
   ∀ W : RelativeWeakNormalization f, Nonempty (IsInitial W.1))

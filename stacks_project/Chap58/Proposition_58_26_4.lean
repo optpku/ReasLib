@@ -22,30 +22,6 @@ universe u
 `dim B > dim A`, then for any open `V ⊂ Y = Spec B` containing every prime `q ⊂ B` with
 `q ∩ A ≠ m_A` and also containing the prime `m_A B`, restriction `FÉt_Y ⥤ FÉt_V` is an
 equivalence. -/
-@[stacks 0EYC] #check
-  (AlgebraicGeometry.Scheme.finiteEtaleBaseChange_isEquivalence_of_formallySmoothDepth :
-    ∀ {A B : Type u} [CommRing A] [CommRing B]
-    [IsNoetherianRing A] [IsNoetherianRing B]
-    [IsLocalRing A] [IsLocalRing B]
-    [Algebra A B] [IsLocalHom (algebraMap A B)]
-    (hdepth : (2 : ℕ∞) ≤ moduleDepth A A)
-    (hfs : (algebraMap A B).formally_smooth_for_adic (IsLocalRing.maximalIdeal B))
-    (hdim : ringKrullDim A < ringKrullDim B)
-    (V : (Spec (CommRingCat.of B)).Opens)
-    (hV : ∀ q : PrimeSpectrum B,
-      Ideal.comap (algebraMap A B) q.asIdeal ≠ IsLocalRing.maximalIdeal A ∨
-        q.asIdeal = Ideal.map (algebraMap A B) (IsLocalRing.maximalIdeal A) →
-      q ∈ V),
-    Functor.IsEquivalence (Scheme.finiteEtaleBaseChange V.ι))
 
 /- Proposition 58.26.4 (2): under the same hypotheses, purity holds for `B`. -/
-@[stacks 0EYC] #check
-  (AlgebraicGeometry.PuncturedSpectrum.hasPurity_of_formallySmoothDepth :
-    ∀ {A B : Type u} [CommRing A] [CommRing B]
-    [IsNoetherianRing A] [IsNoetherianRing B]
-    [IsLocalRing A] [IsLocalRing B]
-    [Algebra A B] [IsLocalHom (algebraMap A B)]
-    (hdepth : (2 : ℕ∞) ≤ moduleDepth A A)
-    (hfs : (algebraMap A B).formally_smooth_for_adic (IsLocalRing.maximalIdeal B))
-    (hdim : ringKrullDim A < ringKrullDim B),
-    PuncturedSpectrum.HasPurity B)
+

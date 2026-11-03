@@ -167,12 +167,6 @@ variable [J.WEqualsLocallyBijective CommRingCat.{max u v}]
 variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
-/-- A compatible map intertwines the infinitesimal maps of its two extensions. -/
-theorem infMap_commSq (hπ : KernelIdeal.IsSquareZero π) [Sheaf.IsLocallySurjective π]
-    (f : CompatibleMap F G φ ψ) :
-    CommSq (infMap hπ F) (moduleTensorMap (𝟙 (idealModule hπ)) φ) ψ (infMap hπ G) :=
-  sorry
-
 /-- Compatible maps of mixed-scalar extensions, if they exist, form a principal
 homogeneous space under morphisms from the quotient to the kernel. -/
 theorem compatibleMap_isEmpty_or_addTorsor (hπ : KernelIdeal.IsSquareZero π)

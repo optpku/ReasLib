@@ -36,22 +36,5 @@ attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHas
 `L idx ≅ tensorObj L' L''`, then
 `(L 0 ⋯ L idx ⋯ L (d - 1) · Z) =
 (L 0 ⋯ L' ⋯ L (d - 1) · Z) + (L 0 ⋯ L'' ⋯ L (d - 1) · Z)`. -/
-@[stacks 0EDH] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.Intersection.number_eq_add_of_iso_tensorObj :
-    ∀ {k : Type u} [Field k]
-    {X Z : AlgebraicSpace (Spec (CommRingCat.of k))} (i : Z ⟶ X)
-    [IsClosedImmersion i] [Proper (SchemeRealization.toBase X)]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Z] {d : ℕ}
-    (hZdim : dimension Z = d)
-    [Abelian X.Modules] [Abelian Z.Modules]
-    [Abelian (ofOver (Over.mk (𝟙 (Spec (CommRingCat.of k))))).Modules]
-    [HasInjectiveResolutions X.Modules] [HasInjectiveResolutions Z.Modules]
-    (L : Fin d → X.Modules) [∀ j : Fin d, isInvertibleObject (L j)]
-    (idx : Fin d) (L' L'' : X.Modules)
-    [isInvertibleObject L'] [isInvertibleObject L'']
-    (hTensor : L idx ≅ tensorObj L' L''),
-    number i hZdim L =
-      number i hZdim (Function.update L idx L') +
-        number i hZdim (Function.update L idx L''))
 
 end

@@ -48,16 +48,6 @@ class IsMorphismDiagram : Prop extends IsSiteDiagram C J where
   isExactMorphism : ∀ {m n : SimplexCategory} (φ : m ⟶ n),
     IsExactMorphismOfSites (J m).toGrothendieck (J n).toGrothendieck (C.map φ).toFunctor
 
-/-- A morphism diagram is a site diagram whose every structure map is an exact morphism of
-sites. -/
-theorem IsMorphismDiagram.iff :
-    IsMorphismDiagram C J ↔
-      IsSiteDiagram C J ∧
-        ∀ {m n : SimplexCategory} (φ : m ⟶ n),
-          IsExactMorphismOfSites (J m).toGrothendieck (J n).toGrothendieck
-            (C.map φ).toFunctor :=
-  sorry
-
 variable [h_morphism : IsMorphismDiagram C J]
 include h_morphism
 
@@ -105,12 +95,5 @@ noncomputable def toposMap_pushforward_comp {l m n : SimplexCategory} (ψ : l �
     (J l).toGrothendieck (J m).toGrothendieck (J n).toGrothendieck
 
 end
-
-/-- A constant diagram of a site is a simplicial diagram of morphisms of sites. -/
-instance IsMorphismDiagram.const {C : Type u} [Category.{v} C] (J : Precoverage C) [J.IsSite]
-    [HasWeakSheafify J.toGrothendieck (Type w)]
-    [∀ P : Cᵒᵖ ⥤ Type w, (𝟭 C).op.HasLeftKanExtension P] :
-    IsMorphismDiagram ((Functor.const SimplexCategory).obj (Cat.of C)) (fun _ ↦ J) :=
-  sorry
 
 end CategoryTheory.SimplicialSites

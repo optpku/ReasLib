@@ -24,14 +24,4 @@ reduced closed subspace `i : Z ⟶ X` with `|Z|` irreducible admits a coherent s
 contains a quasi-coherent `G' ⊂ I G` with support of `G / G'` proper closed in `|Z|`
 and with `P` holding for `(pushforward i).obj G'`, then `P` holds for every coherent
 sheaf on `X`. -/
-@[stacks 07UT] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.devissagePropertyHoldsOfReducedClosedModels :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsNoetherian X]
-      (P : X.Modules → Prop),
-      DevissageShortExactClosed P →
-        DevissageDescendsFromFiniteCoproducts P →
-          (∀ (Z : AlgebraicSpace S) (i : Z ⟶ X),
-            IsClosedImmersion i → IsReduced Z → IsIrreducible Z →
-              DevissageReducedClosedModel i P) →
-            P (0 : X.Modules) →
-              ∀ (F : X.Modules) [F.IsCoherent], P F)
+

@@ -31,30 +31,6 @@ namespace Module.FinitePresentation
 variable {A : Type u} [CommRing A]
 variable {N : Type v} [AddCommGroup N] [Module A N]
 
-/-- Lemma 10.126.4 (2): a finitely presented localization of a module comes from a
-finitely presented source model, with its localized comparison map specified
-by the canonical `LocalizedModule.map`. -/
-@[stacks 05N6 "finitely presented localized module model"]
-theorem exists_model_of_localized (T : Submonoid A)
-    [Module.FinitePresentation (Localization T) (LocalizedModule T N)] :
-    ∃ (N' : Type u) (_ : AddCommGroup N') (_ : Module A N')
-      (_ : Module.FinitePresentation A N')
-      (f : N' →ₗ[A] N)
-      (e : LocalizedModule T N' ≃ₗ[Localization T] LocalizedModule T N),
-      e.toLinearMap = LocalizedModule.map T f := sorry
-
-/-- Tag `05N6`: if the original module is finite, its finitely presented
-localized model can be chosen with a surjective comparison map. -/
-@[stacks 05N6 "surjective finitely presented localized module model"]
-theorem exists_surjective_model_of_localized (T : Submonoid A)
-    [Module.Finite A N]
-    [Module.FinitePresentation (Localization T) (LocalizedModule T N)] :
-    ∃ (N' : Type u) (_ : AddCommGroup N') (_ : Module A N')
-      (_ : Module.FinitePresentation A N')
-      (f : N' →ₗ[A] N) (_ : Function.Surjective f)
-      (e : LocalizedModule T N' ≃ₗ[Localization T] LocalizedModule T N),
-      e.toLinearMap = LocalizedModule.map T f := sorry
-
 section IsLocalizedModule
 
 variable {T : Submonoid A}
@@ -68,21 +44,6 @@ noncomputable local instance localizedModuleTargetModule
     {P : Type*} [AddCommGroup P] [Module A P] :
     Module Aₛ (LocalizedModule T P) :=
   LocalizedModule.moduleOfIsLocalization ..
-
-/-- Tag `05N6`: a finitely presented module over any chosen localization target
-`Aₛ` has a finitely presented model over `A`. The `Aₛ`-action on the canonical
-localized source is the named local canonical action
-`LocalizedModule.moduleOfIsLocalization`. -/
-@[stacks 05N6 "finitely presented arbitrary-localization model"]
-theorem exists_model_of_isLocalizedModule
-    (g : N →ₗ[A] Nₛ) [IsLocalizedModule T g]
-    [Module.FinitePresentation Aₛ Nₛ] :
-    ∃ (N' : Type u) (_ : AddCommGroup N') (_ : Module A N')
-      (_ : Module.FinitePresentation A N')
-      (f : N' →ₗ[A] N)
-      (e : LocalizedModule T N' ≃ₗ[Aₛ] Nₛ),
-      e.toLinearMap =
-        IsLocalizedModule.mapExtendScalars T (LocalizedModule.mkLinearMap T N') g Aₛ f := sorry
 
 end IsLocalizedModule
 

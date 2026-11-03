@@ -21,11 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A finite-type separated algebraic space over a Noetherian affine base is Noetherian. -/
-instance instIsNoetherian_of_finiteType_toBase
-    {A : Type u} [CommRing A] [IsNoetherianRing A]
-    {X : AlgebraicSpace (Spec (CommRingCat.of A))}
-    [FiniteType (SchemeRealization.toBase X)] [Separated (SchemeRealization.toBase X)] :
-    IsNoetherian X := sorry
-
 end AlgebraicGeometry.AlgebraicSpace

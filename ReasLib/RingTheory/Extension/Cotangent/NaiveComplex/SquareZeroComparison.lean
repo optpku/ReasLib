@@ -50,23 +50,6 @@ def squareZeroKernelModule (π : A' →ₐ[Λ] A)
     (Module.compHom (squareZeroKernel π)
       (RingHom.quotientKerEquivOfSurjective hπ.surjective).symm.toRingHom)
 
-/-- Derived comparison `NL{A⁄Λ} ⟶ NL{A⁄A'}` induced by the self-presentations
-along a tower `Λ → A' → A`. -/
-def naiveCotangentMapOfTower [Algebra A' A] [IsScalarTower Λ A' A] :
-    Algebra.naiveCotangentObject Λ A ⟶ Algebra.naiveCotangentObject A' A :=
-  DerivedCategory.Q.map
-    (extendMap
-      (Extension.NaiveCotangent.chainMap
-        (defaultHom (self Λ A) (self A' A)).toExtensionHom)
-      embeddingDownNat)
-
-/-- Derived comparison `NL{A⁄Λ} ⟶ NL{A⁄A'}` along a Λ-algebra map `π`. -/
-def naiveCotangentMap (π : A' →ₐ[Λ] A) :
-    Algebra.naiveCotangentObject Λ A ⟶
-      @Algebra.naiveCotangentObject A' A _ _ π.toRingHom.toAlgebra :=
-  @naiveCotangentMapOfTower Λ A' A _ _ _ _ _ π.toRingHom.toAlgebra
-    (IsScalarTower.of_algHom π)
-
 variable {k : Type u} [Field k] [Algebra A k]
 
 /-- Canonical comparison `k ⊗[A'] Ω[A'⁄Λ] →ₗ[k] k ⊗[A] Ω[A⁄Λ]` for a tower
@@ -77,15 +60,6 @@ def kaehlerMapTensorResidue [Algebra A' A] [IsScalarTower Λ A' A]
   (KaehlerDifferential.mapBaseChange Λ A' A).baseChange k ∘ₗ
     (TensorProduct.AlgebraTensorModule.cancelBaseChange
         A' A k k Ω[A'⁄Λ]).symm.toLinearMap
-
-/-- Evaluation of `kaehlerMapTensorResidue` on elementary tensors. -/
-theorem kaehlerMapTensorResidue_apply [Algebra A' A] [IsScalarTower Λ A' A]
-    [Algebra A' k] [IsScalarTower A' A k] (x : k) (ω : Ω[A'⁄Λ]) :
-    kaehlerMapTensorResidue (x ⊗ₜ ω) =
-      (KaehlerDifferential.mapBaseChange Λ A' A).baseChange k
-        ((TensorProduct.AlgebraTensorModule.cancelBaseChange
-            A' A k k Ω[A'⁄Λ]).symm (x ⊗ₜ ω)) :=
-  sorry
 
 /-- The `A'`-algebra structure on `k` obtained by composing `π` with `A → k`. -/
 abbrev residueAlgebra (π : A' →ₐ[Λ] A) : Algebra A' k :=

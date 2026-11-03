@@ -29,18 +29,4 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} [IsLocallyNoetherian X]
 
-/-- A morphism between the restrictions of two coherent modules to an open subscheme extends
-to the target from a coherent subobject of the source whose inclusion restricts to an
-isomorphism. -/
-theorem exists_coherentSubobject_extension_of_restrict_hom
-    (ℱ 𝒢 : X.Modules) [ℱ.IsCoherent] [𝒢.IsCoherent]
-    (U : X.Opens)
-    (φ : ((Scheme.Modules.restrictFunctor U.ι).obj ℱ) ⟶
-      ((Scheme.Modules.restrictFunctor U.ι).obj 𝒢)) :
-    ∃ (ℱ' : Subobject ℱ), ∃ (_ : ((ℱ' : X.Modules)).IsCoherent),
-      ∃ (_ : IsIso ((Scheme.Modules.restrictFunctor U.ι).map ℱ'.arrow)),
-        ∃ φ' : (ℱ' : X.Modules) ⟶ 𝒢,
-          (Scheme.Modules.restrictFunctor U.ι).map φ' =
-            (Scheme.Modules.restrictFunctor U.ι).map ℱ'.arrow ≫ φ := sorry
-
 end AlgebraicGeometry.Scheme.Modules

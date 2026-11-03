@@ -47,35 +47,6 @@ variable [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 variable [CommRing L] [IsDomain L] [IsDiscreteValuationRing L]
 variable [Algebra R L]
 
-/-- Build a DVR factorization from a flat finite-type intermediate algebra and
-its map to the target DVR. -/
-@[stacks 0BJ2 "DVR factorization constructor"]
-def of {B : Type w} [CommRing B] [Algebra R B] [Module.Flat R B]
-    [Algebra.FiniteType R B] (toTarget : B →ₐ[R] L) :
-    Algebra.DVR.Factorization R L :=
-  AlgHom.Factorisation.FlatFiniteType.ofId toTarget
-
-/-- The midpoint supplied to `DVR.Factorization.of` is recovered by
-projection. -/
-@[simp]
-theorem mid_of {B : Type w} [CommRing B] [Algebra R B] [Module.Flat R B]
-    [Algebra.FiniteType R B] (toTarget : B →ₐ[R] L) :
-    (of toTarget).mid = B := sorry
-
-/-- The target map supplied to `DVR.Factorization.of` is recovered by
-projection. -/
-@[simp]
-theorem toTarget_of {B : Type w} [CommRing B] [Algebra R B]
-    [Module.Flat R B] [Algebra.FiniteType R B] (toTarget : B →ₐ[R] L) :
-    (of toTarget).toTarget = toTarget := sorry
-
-/-- The flatness, finite-type property, and structural-map compatibility
-carried by a DVR factorization. -/
-@[stacks 0BJ2 "DVR factorization specification"]
-theorem spec (S : Algebra.DVR.Factorization R L) :
-    Module.Flat R S.mid ∧ Algebra.FiniteType R S.mid ∧
-      S.toTarget.toRingHom.comp (algebraMap R S.mid) = algebraMap R L := sorry
-
 /-- The factorization map induces the canonical `A`-algebra structure on `L`. -/
 noncomputable instance (S : Algebra.DVR.Factorization R L) : Algebra S.mid L :=
   S.toTarget.toAlgebra
@@ -93,69 +64,11 @@ def closedIdeal (S : Algebra.DVR.Factorization R L) : Ideal S.mid :=
 
 namespace genericIdeal
 
-/-- The generic-center ideal is prime. -/
-instance isPrime (S : Algebra.DVR.Factorization R L) :
-    S.genericIdeal.IsPrime := sorry
-
 end genericIdeal
 
 namespace closedIdeal
 
-/-- The closed-center ideal is prime. -/
-instance isPrime (S : Algebra.DVR.Factorization R L) :
-    S.closedIdeal.IsPrime := sorry
-
 end closedIdeal
-
-/-- The prime-spectrum point defined by the generic center. -/
-@[stacks 0BJ2 "generic center point"]
-abbrev genericPoint (S : Algebra.DVR.Factorization R L) : PrimeSpectrum S.mid :=
-  ⟨S.genericIdeal, inferInstance⟩
-
-/-- The prime-spectrum point defined by the closed center. -/
-@[stacks 0BJ2 "closed center point"]
-abbrev closedPoint (S : Algebra.DVR.Factorization R L) : PrimeSpectrum S.mid :=
-  ⟨S.closedIdeal, inferInstance⟩
-
-/-- A flat finite-type algebra over the source DVR is finitely presented. -/
-instance (S : Algebra.DVR.Factorization R L) :
-    Algebra.FinitePresentation R S.mid := sorry
-
-/-- Membership in the generic center means vanishing under the factorization map. -/
-@[stacks 0BJ2 "generic center membership", simp]
-theorem mem_genericIdeal_iff (S : Algebra.DVR.Factorization R L) {x : S.mid} :
-    x ∈ S.genericIdeal ↔ S.toTarget x = 0 := sorry
-
-/-- Membership in the closed center is detected by the target maximal ideal. -/
-@[stacks 0BJ2 "closed center membership", simp]
-theorem mem_closedIdeal_iff (S : Algebra.DVR.Factorization R L) {x : S.mid} :
-    x ∈ S.closedIdeal ↔ S.toTarget x ∈ maximalIdeal L := sorry
-
-/-- The image of the source maximal ideal is contained in the closed center. -/
-theorem map_maximalIdeal_le_closedIdeal [IsExtensionOfDiscreteValuationRings R L]
-    (S : Algebra.DVR.Factorization R L) :
-    Ideal.map (algebraMap R S.mid) (maximalIdeal R) ≤ S.closedIdeal := sorry
-
-/-- The generic center lies over the generic point of the source DVR. -/
-@[simp]
-theorem genericIdeal_under [IsExtensionOfDiscreteValuationRings R L]
-    (S : Algebra.DVR.Factorization R L) :
-    S.genericIdeal.under R = (⊥ : Ideal R) := sorry
-
-/-- The closed center lies over the closed point of the source DVR. -/
-@[simp]
-theorem closedIdeal_under [IsExtensionOfDiscreteValuationRings R L]
-    (S : Algebra.DVR.Factorization R L) :
-    S.closedIdeal.under R = maximalIdeal R := sorry
-
-/-- The generic center specializes to the closed center. -/
-theorem genericIdeal_le_closedIdeal (S : Algebra.DVR.Factorization R L) :
-    S.genericIdeal ≤ S.closedIdeal := sorry
-
-/-- The generic and closed centers are distinct. -/
-theorem genericIdeal_lt_closedIdeal [IsExtensionOfDiscreteValuationRings R L]
-    (S : Algebra.DVR.Factorization R L) :
-    S.genericIdeal < S.closedIdeal := sorry
 
 end DVR.Factorization
 

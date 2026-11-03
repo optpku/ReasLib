@@ -28,13 +28,6 @@ open RingedSite.Hom
 universe u
 
 /- Lemma 84.7.2 (1): the canonical derived comparison is an isomorphism. -/
-@[stacks 0DGP] #check (AlgebraicGeometry.AlgebraicSpace.AssociatedModule.piPullbackToEpsilonDerived_isIso :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules)
-    [F.IsQuasicoherent],
-    IsIso (piPullbackToEpsilonDerived F))
 
 /- Lemma 84.7.2 (2): the canonical derived comparison is an isomorphism. -/
-@[stacks 0DGP] #check (AlgebraicGeometry.AlgebraicSpace.AssociatedModule.toADerived_isIso :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules)
-    [F.IsQuasicoherent],
-    IsIso (toADerived F))
+

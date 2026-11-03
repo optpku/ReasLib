@@ -22,5 +22,4 @@ finite-presentation API.
 
 /- Lemma 15.25.3: a finite graded module over a positively weighted polynomial ring over a local
 ring is finitely presented when it is flat over the base. -/
-@[stacks 053C "Lemma 15.25.3"]
-#check @Module.FinitePresentation.ofWeightedGradedFlat
+

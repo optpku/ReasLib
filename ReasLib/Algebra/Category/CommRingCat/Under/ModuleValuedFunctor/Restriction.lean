@@ -127,43 +127,4 @@ theorem category_hom (A : CommRingCat.{u}) (F G : category A) :
 
 end Restricted
 
-/-- The category of tensor-adequate module-valued functors on all `A`-algebras. -/
-abbrev TensorAdeq (A : CommRingCat.{u}) :=
-  ObjectProperty.FullSubcategory (TensorAdequate (A := A))
-
-/-- Every object of `TensorAdeq A` is tensor-adequate. -/
-theorem TensorAdeq.adequate {A : CommRingCat.{u}} (F : TensorAdeq A) :
-    TensorAdequate F.obj := F.property
-
-/-- Restriction from tensor-adequate module-valued functors to finitely presented algebras. -/
-def restriction (A : CommRingCat.{u}) : TensorAdeq A ⥤ Restricted.category A where
-  obj F := Restricted.ofGlobal F.obj
-  map f := Restricted.Hom.ofGlobal f.hom
-  map_id F := by
-    apply Restricted.Hom.ext
-    intro B
-    rfl
-  map_comp f g := by
-    apply Restricted.Hom.ext
-    intro B
-    rfl
-
-/-- The restriction functor has the expected object map. -/
-theorem restriction_obj (A : CommRingCat.{u}) (F : TensorAdeq A) :
-    (restriction A).obj F = Restricted.ofGlobal F.obj := rfl
-
-/-- Restriction of tensor-adequate functors is full. -/
-instance restrictionFull (A : CommRingCat.{u}) : (restriction A).Full := sorry
-
-/-- Restriction of tensor-adequate functors is faithful. -/
-instance restrictionFaithful (A : CommRingCat.{u}) : (restriction A).Faithful := sorry
-
-/-- A tensor-adequate module-valued functor is determined by its restriction to finitely
-presented algebras, on both objects and morphisms. -/
-theorem restrictionFullyFaithful (A : CommRingCat.{u}) :
-    Nonempty (restriction A).FullyFaithful := by
-  apply (Functor.FullyFaithful.nonempty_iff_map_bijective (restriction A)).2
-  intro F G
-  exact ⟨(restriction A).map_injective, (restriction A).map_surjective⟩
-
 end ModuleValuedFunctor

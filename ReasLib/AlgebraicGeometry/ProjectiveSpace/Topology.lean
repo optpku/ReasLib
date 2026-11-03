@@ -21,12 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.ProjectiveSpace
 
-/-- Standard projective space over a nontrivial commutative ring is nonempty. -/
-instance scheme_nonempty (R : Type u) [CommRing R] [Nontrivial R] (n : ℕ) :
-    Nonempty (scheme R n) := sorry
-
-/-- Standard projective space over a commutative ring is compact. -/
-instance scheme_compactSpace (R : Type u) [CommRing R] (n : ℕ) :
-    CompactSpace (scheme R n) := sorry
-
 end AlgebraicGeometry.ProjectiveSpace

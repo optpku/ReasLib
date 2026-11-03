@@ -30,10 +30,5 @@ variable (δ : S → ℤ) [IsDimensionFunction δ]
 
 /- Definition 42.9.2 (2): If the `δ`-dimension of a closed subscheme is at most `k`, its
 associated `k`-cycle is the multiplicity-weighted sum of its dimension-`k` components. -/
-@[stacks 02QU]
-#check (AlgebraicGeometry.Scheme.Hom.closedSubschemeCycle f δ :
-  (Z : X.IdealSheafData) → (k : ℤ) →
-    f.closedSubschemeDeltaDimension δ Z ≤ (k : EInt) →
-      AlgebraicGeometry.CycleGroup X (f.relativeDimensionFunction δ) k)
 
 end

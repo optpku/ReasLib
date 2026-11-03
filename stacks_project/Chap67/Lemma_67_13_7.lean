@@ -19,13 +19,4 @@ noncomputable section
 universe u
 
 /- Lemma 67.13.7 -/
-@[stacks 04G0] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion.isIso_projectionFormula :
-    ∀ {S : Scheme.{u}} {X Z : AlgebraicSpace S} (i : Z ⟶ X) [IsClosedImmersion i]
-      (A : Sheaf (smallEtaleTopology X) CommRingCat.{u})
-      (B : Sheaf (smallEtaleTopology Z) CommRingCat.{u})
-      (φ : (etaleRingedSite X A).structureSheaf ⟶
-        (ringPushforward i).obj (etaleRingedSite Z B).structureSheaf)
-      (F : SheafOfModules.{u} (etaleRingedSite X A).structureSheaf)
-      (G : SheafOfModules.{u} (etaleRingedSite Z B).structureSheaf),
-      IsIso (projectionFormula i φ F G))
+

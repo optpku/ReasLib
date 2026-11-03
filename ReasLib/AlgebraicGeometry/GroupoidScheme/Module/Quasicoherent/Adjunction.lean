@@ -29,21 +29,4 @@ namespace AlgebraicGeometry.GroupoidScheme.QCoh
 
 variable {S : Scheme.{u}} {G H : GroupoidScheme S}
 
-/-- If the target square is a pullback, equivariant pullback along a qcqs morphism into a flat
-groupoid scheme is a left adjoint. -/
-theorem pullbackOfTargetSquareIsLeftAdjoint (f : Hom G H)
-    (hcart : IsPullback f.arrow.left G.t.left H.t.left f.obj.left)
-    [QuasiCompact f.obj.left] [QuasiSeparated f.obj.left]
-    [Flat H.s.left] [Flat H.t.left] :
-    (pullback f).IsLeftAdjoint := sorry
-
-/-- Equivariant pullback along a cartesian qcqs morphism into a flat groupoid scheme is a left
-adjoint. -/
-theorem pullbackOfIsCartesianIsLeftAdjoint (f : Hom G H) (hf : f.IsCartesian)
-    [QuasiCompact f.obj.left] [QuasiSeparated f.obj.left]
-    [Flat H.s.left] [Flat H.t.left] :
-    (pullback f).IsLeftAdjoint := by
-  simpa using
-    (pullbackOfTargetSquareIsLeftAdjoint f (Hom.targetSquare_isPullback f hf))
-
 end AlgebraicGeometry.GroupoidScheme.QCoh

@@ -55,25 +55,4 @@ def dualNumber : ArtinianLocalAlgCat Λ k :=
 /-- The bundled dual-number object has carrier `DualNumber k`. -/
 theorem dualNumber_carrier : (dualNumber Λ k).carrier = DualNumber k := rfl
 
-/-- The coefficient projection is a morphism to the residue-field object. -/
-def dualNumberToResidue : dualNumber Λ k ⟶ residue Λ k :=
-  Hom.of ((fstHom k k k).restrictScalars Λ)
-    ⟨fun _ h_unit ↦ isUnit_iff_isUnit_fst.mpr h_unit⟩ sorry
-
-/-- The underlying algebra map of the dual-number projection is the coefficient projection. -/
-theorem dualNumberToResidue_hom :
-    (dualNumberToResidue Λ k).hom = (fstHom k k k).restrictScalars Λ := rfl
-
-/-- The projection from the dual numbers to the residue-field object is surjective. -/
-theorem dualNumberToResidue_surjective :
-    Function.Surjective (dualNumberToResidue Λ k).hom := fun scalar ↦ ⟨inl scalar, rfl⟩
-
-/-- The dual-number projection is local and compatible with the chosen residue
-identifications. -/
-theorem dualNumberToResidue_spec :
-    IsLocalHom (dualNumberToResidue Λ k).hom ∧
-      residueCompat (dualNumberToResidue Λ k).hom (dualNumberToResidue Λ k).isLocalHom =
-        residueIsoHom (dualNumber Λ k) :=
-  ⟨(dualNumberToResidue Λ k).isLocalHom, (dualNumberToResidue Λ k).residue_compat⟩
-
 end ArtinianLocalAlgCat

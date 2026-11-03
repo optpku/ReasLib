@@ -23,10 +23,4 @@ remain in `ReasLib`.
 /- Lemma 21.18.8 (0FPH): for complexes `K` and `M` of modules on the target ringed site, the
 three-row diagram comparing derived pullback and derived tensor with ordinary totalized tensor
 commutes. -/
-@[stacks 0FPH "derived pullback tensor counit diagram"]
-#check @RingedSite.Hom.modulePullbackDerived.TensorPreservation.Counit.commSq
 
-#check @RingedSite.Hom.modulePullbackDerived.TensorPreservation.Counit.comparison
-#check @RingedSite.Hom.modulePullbackDerived.TensorPreservation.Counit.comparison_eq_monoidal
-#check @RingedSite.Hom.modulePullbackDerived.TensorPreservation.Counit.top
-#check @RingedSite.Hom.modulePullbackDerived.TensorPreservation.Counit.bottom

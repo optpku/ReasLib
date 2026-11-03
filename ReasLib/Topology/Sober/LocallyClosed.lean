@@ -25,13 +25,3 @@ open Set Topology
 
 variable {X : Type u} [TopologicalSpace X] {Y : Set X}
 
-/-- Lemma 5.8.7 (2): a locally closed subspace of a quasi-sober space is quasi-sober. -/
-@[stacks 0B31 "locally closed subspaces inherit quasi-sobriety"]
-protected theorem IsLocallyClosed.quasiSober
-    [QuasiSober X] (hY : IsLocallyClosed Y) : QuasiSober Y := sorry
-
-/-- Lemma 5.8.7 (3): a locally closed subspace of a sober space is sober, represented by
-Mathlib's `T0Space` and `QuasiSober` components. -/
-@[stacks 0B31 "locally closed subspaces inherit sobriety"]
-theorem IsLocallyClosed.sober [T0Space X] [QuasiSober X] (hY : IsLocallyClosed Y) :
-    T0Space Y ∧ QuasiSober Y := sorry

@@ -34,25 +34,6 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.ModuleDerived.InternalHom
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
-variable [IsLocallyNoetherian X] [MonoidalCategory (ModuleDerived X)]
-variable (H : MonoidalClosed (ModuleDerived X)) (K L : ModuleDerived X)
-
-/-- On a locally Noetherian algebraic space, derived internal Hom from an object with
-bounded-above coherent cohomology to an object with bounded-below coherent cohomology has
-bounded-below coherent cohomology. -/
-theorem boundedBelowCoherentCohomology
-    (hK_coherent : DerivedCategory.cohomologyIn
-      (SheafOfModules.isCoherent (structureSheaf X)) K)
-    (hK_boundedAbove :
-      (t.minus : ObjectProperty (ModuleDerived X)) K)
-    (hL_coherent : DerivedCategory.cohomologyIn
-      (SheafOfModules.isCoherent (structureSheaf X)) L)
-    (hL_boundedBelow :
-      (t.plus : ObjectProperty (ModuleDerived X)) L) :
-    DerivedCategory.cohomologyIn
-        (SheafOfModules.isCoherent (structureSheaf X))
-        ((ihomOf H K).obj L) ∧
-      (t.plus : ObjectProperty (ModuleDerived X))
-        ((ihomOf H K).obj L) := sorry
+variable [IsLocallyNoetherian X] 
 
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived.InternalHom

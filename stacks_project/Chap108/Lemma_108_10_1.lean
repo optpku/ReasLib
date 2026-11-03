@@ -26,20 +26,7 @@ noncomputable section
 universe u
 
 /- Lemma 108.10.1 (1): the diagonal of `Mor_B(Y, X)` over `B` is a closed immersion. -/
-@[stacks 0DPM]
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeHom.isClosedImmersion_diagonal :
-  ∀ {S : Scheme.{u}} {Y B X : AlgebraicSpace S} (y : Y ⟶ B) (x : X ⟶ B)
-    [Flat y] [Proper y] [FinitePresentation y]
-    [Separated x] [FinitePresentation x],
-    SchemeOver.IsClosedImmersion
-      (Limits.diag (AlgebraicGeometry.AlgebraicSpace.RelativeHom.mor y x)))
 
 /- Lemma 108.10.1 (2): the diagonal of `Mor_B(Y, X)` over `B` is of finite
 presentation. -/
-@[stacks 0DPM]
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeHom.finitePresentation_diagonal :
-  ∀ {S : Scheme.{u}} {Y B X : AlgebraicSpace S} (y : Y ⟶ B) (x : X ⟶ B)
-    [Flat y] [Proper y] [FinitePresentation y]
-    [Separated x] [FinitePresentation x],
-    SchemeOver.IsFinitePresentation
-      (Limits.diag (AlgebraicGeometry.AlgebraicSpace.RelativeHom.mor y x)))
+

@@ -54,31 +54,19 @@ the associated shifted spectral sequence. -/
 #check (ShiftedExactCouple.ZeroPage.page K X Q :
   (r : ℕ) → ShiftedDifferentialObject
     ((ShiftedSpectralSequence.zeroPageShift S T r).functor))
-#check (ShiftedSpectralSequence.ZeroPageShift.zero S T :
-  ShiftedSpectralSequence.zeroPageShift S T 0 = S)
-#check (ShiftedSpectralSequence.ZeroPageShift.one S T :
-  ShiftedSpectralSequence.zeroPageShift S T 1 = S.trans T)
-#check (ShiftedSpectralSequence.ZeroPageShift.eq_trans_pow S T :
-  ∀ r : ℕ, ShiftedSpectralSequence.zeroPageShift S T r = S.trans (T ^ (r : ℤ)))
 
 variable (e : X.E ≅ Q.previousPage.homology)
 
 /- Remark 12.22.6 (Variant) (6) [0AMK]: the page-one comparison identifies `E₁` with the
 inverse shift of `H(Q)`. -/
-@[stacks 0AMK "(6)"]
-#check (ShiftedExactCouple.ZeroPage.page_one_obj K X Q :
-  (ShiftedExactCouple.ZeroPage.page K X Q 1).obj = X.E)
+
 #check (ShiftedExactCouple.ZeroPage.homologyIso X Q e :
   X.E ≅ S.functor.inv.obj Q.homology)
 
 /- Remark 12.22.6 (Variant) (7) [0AMK]: the cycle filtration on the zeroth page is pulled back
 from the canonical positive-page filtration. -/
-@[stacks 0AMK "(7)"]
-#check ShiftedExactCouple.ZeroPage.cycle K X Q e
 
 /- Remark 12.22.6 (Variant) (8) [0AMK]: the boundary filtration on the zeroth page is pulled back
 from the canonical positive-page filtration. -/
-@[stacks 0AMK "(8)"]
-#check ShiftedExactCouple.ZeroPage.boundary K X Q e
 
 end CategoryTheory

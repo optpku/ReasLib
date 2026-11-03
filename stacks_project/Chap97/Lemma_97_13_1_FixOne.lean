@@ -21,10 +21,4 @@ open AlgebraicGeometry
     g ∈ AlgebraicGeometry.glFixOne R d ↔
       g • AlgebraicGeometry.FreeDimAlgebra.one R d =
         AlgebraicGeometry.FreeDimAlgebra.one R d)
-#check (AlgebraicGeometry.GLFixOne.map_apply :
-  ∀ {R S : Type} [CommRing R] [CommRing S] {d : ℕ} [NeZero d]
-    (f : R →+* S) (g : AlgebraicGeometry.glFixOne R d),
-    (AlgebraicGeometry.GLFixOne.map f g).val =
-      Matrix.GeneralLinearGroup.toLin
-        (Matrix.GeneralLinearGroup.map f
-          (Matrix.GeneralLinearGroup.toLin.symm g.val)))
+

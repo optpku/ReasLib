@@ -19,13 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DeRham.LogPole
 
-/-- The canonical logarithmic residue sequence is short exact. -/
-abbrev logPoleSequence_shortExact {S X Y : Scheme.{u}} (f : X ⟶ S) (i : Y ⟶ X)
-    [IsEffectiveCartierDivisor i]
-    (h_defined : AlgebraicGeometry.RingedSpace.DeRham.LogPole.IsDefined f i) :
-    (AlgebraicGeometry.RingedSpace.DeRham.LogPole.Canonical.canonicalSequence
-      h_defined).ShortExact :=
-  AlgebraicGeometry.RingedSpace.DeRham.LogPole.Canonical.canonicalSequence_shortExact
-    f i h_defined
-
 end AlgebraicGeometry.Scheme.DeRham.LogPole

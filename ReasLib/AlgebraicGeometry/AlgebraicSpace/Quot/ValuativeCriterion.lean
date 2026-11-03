@@ -29,11 +29,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Quot
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- The Quot functor of a finite-type quasi-coherent module on a proper,
-finitely presented algebraic space over `B` satisfies the existence part of
-the valuative criterion. -/
-instance instExistence (f : X ⟶ B) [FinitePresentation f] [Proper f]
-    (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
-    SchemeOver.ValuativeCriterion.Existence (quot f F) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Quot

@@ -54,35 +54,16 @@ namespace DirectSumDevissage
 
 variable (D : DirectSumDevissage R M)
 
-/-- The stage family of a direct sum devissage is increasing. -/
-theorem monotone_stages : Monotone D.stages := sorry
-
-/-- A stage can only increase along the ordinal indexing order. -/
-theorem stages_le {α β : Ordinal.{w}} (h : α ≤ β) : D.stages α ≤ D.stages β := sorry
-
 /-- The predecessor stage, viewed as a submodule of the corresponding successor stage. -/
 abbrev predecessorStage (α : Ordinal.{w}) :
     Submodule R (D.stages (α + 1)) :=
   (D.stages α).comap (D.stages (α + 1)).subtype
-
-/-- The continuity equation at a limit stage of a direct sum devissage. -/
-theorem stage_limit_eq_iSup {α : Ordinal.{w}} (hα : α < D.length) (hlimit : IsSuccLimit α) :
-    D.stages α = ⨆ β : Set.Iio α, D.stages β.1 := sorry
-
-/-- A successor stage has a complement to its predecessor, in the successor-stage module. -/
-theorem exists_predecessorStage_isCompl {α : Ordinal.{w}} (hα : α + 1 < D.length) :
-    ∃ q : Submodule R (D.stages (α + 1)), IsCompl (D.predecessorStage α) q := sorry
 
 /-- A direct sum devissage is Kaplansky if every successor quotient is countably generated. -/
 @[stacks 058U "Kaplansky devissage"]
 def IsKaplansky : Prop :=
   ∀ ⦃α : Ordinal.{w}⦄, α + 1 < D.length →
     Module.CountablyGenerated R (D.stages (α + 1) ⧸ D.predecessorStage α)
-
-/-- The explicit successor-quotient formulation of `DirectSumDevissage.IsKaplansky`. -/
-theorem isKaplansky_iff :
-    D.IsKaplansky ↔ ∀ ⦃α : Ordinal.{w}⦄, α + 1 < D.length →
-      Module.CountablyGenerated R (D.stages (α + 1) ⧸ D.predecessorStage α) := sorry
 
 end DirectSumDevissage
 

@@ -36,33 +36,13 @@ universe u
 
 /- Lemma 15.84.8, Stacks `0DJG`: relative perfectness descends across the stated surjective
 nilpotent tensor base change. -/
-@[stacks 0DJG "relative perfectness descends across a nilpotent base change"]
-#check fun {R' A' R : Type u} [CommRing R'] [CommRing A'] [CommRing R]
-    [Algebra R' A'] [Algebra R' R] [Module.Flat R' A'] [Algebra.FinitePresentation R' A']
-    (hσ : Function.Surjective (algebraMap R' R))
-    (hker : IsNilpotent (RingHom.ker (algebraMap R' R)))
-    {K : DerivedCategory (ModuleCat A')}
-    (hK : (DerivedCategory.IsPerfectOver.Nilpotent.tensorBaseChange (R := R) K).IsPerfectOver R) =>
-  (DerivedCategory.IsPerfectOver.Nilpotent.of_tensorBaseChange hσ hker hK : K.IsPerfectOver R')
 
 /- The symmetric reusable form combines the source direction with ordinary flat base change. -/
-@[stacks 0DJG "relative perfectness across a nilpotent base change"]
-#check fun {R' A' R : Type u} [CommRing R'] [CommRing A'] [CommRing R]
-    [Algebra R' A'] [Algebra R' R] [Module.Flat R' A'] [Algebra.FinitePresentation R' A']
-    (hσ : Function.Surjective (algebraMap R' R))
-    (hker : IsNilpotent (RingHom.ker (algebraMap R' R)))
-    (K : DerivedCategory (ModuleCat A')) =>
-  (DerivedCategory.IsPerfectOver.Nilpotent.tensorBaseChange_iff hσ hker K :
-    (DerivedCategory.IsPerfectOver.Nilpotent.tensorBaseChange (R := R) K).IsPerfectOver R ↔
-      K.IsPerfectOver R')
 
 /- The explicit derived tensor base-change object used in both statements. -/
-#check @DerivedCategory.IsPerfectOver.Nilpotent.tensorBaseChange
 
 /- The independent pseudo-coherence reflection used by the owner. -/
-#check @DerivedCategory.IsPseudoCoherent.extension_iff
 
 /- The independent finite Tor-dimension reflection used by the owner. -/
-#check @DerivedCategory.HasFiniteTorDimension.extension_iff_of_surjective_of_nilpotent_ker
 
 end

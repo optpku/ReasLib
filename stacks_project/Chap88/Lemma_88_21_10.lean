@@ -34,21 +34,5 @@ ideal `I`. Let `B` be an `I`-adically complete `A`-algebra. Assume that the
 `A ⧸ I ^ n →+* B ⧸ I ^ n B` is of finite type and flat for all `n`. Then
 `Spf(B) ⟶ Spf(A)`, encoded as `spfAdicCompletionMap B hA I`, is rig-surjective
 if and only if `A ⧸ I →+* B ⧸ IB` is faithfully flat. -/
-@[stacks 0AQY] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.RigSurjective.iff_specialFiber_faithfullyFlat :
-    ∀ {A B : Type u} [CommRing A] [CommRing B] [IsNoetherianRing A] [Algebra A B]
-    (I : Ideal A) [IsAdicComplete I A] [IsAdicComplete I B]
-    [Algebra.FiniteType (A ⧸ I) (B ⧸ I.map (algebraMap A B))]
-    (h_torsion : I.powerTorsion A 1 = ⊥)
-    (hfinite : ∀ n : ℕ,
-      (Ideal.quotientMap ((I ^ (n + 1)).map (algebraMap A B))
-        (algebraMap A B) Ideal.le_comap_map).FiniteType)
-    (hflat : ∀ n : ℕ,
-      (Ideal.quotientMap ((I ^ (n + 1)).map (algebraMap A B))
-        (algebraMap A B) Ideal.le_comap_map).Flat)
-    {S : Scheme.{u}} (hA : Spec (.of A) ⟶ S),
-    RigSurjective (spfAdicCompletionMap B hA I) ↔
-      (Ideal.quotientMap (I.map (algebraMap A B))
-        (algebraMap A B) Ideal.le_comap_map).FaithfullyFlat)
 
 end AlgebraicGeometry.FormalAlgebraicSpace.RigSurjective

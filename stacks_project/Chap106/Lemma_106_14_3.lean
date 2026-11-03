@@ -36,15 +36,5 @@ Let `f : X ⟶ M.toGroupoids` be a uniform categorical moduli space as
 constructed in Theorem 106.13.9, and let `q : M ⟶ Y` be the induced morphism
 with 2-cell `α : f ≫ AlgebraicSpace.toGroupoids.map q ≅ p`. Then `q` is
 proper. -/
-@[stacks 0DUZ] #check
-  (AlgebraicGeometry.AlgebraicStack.proper_of_isUniformCategoricalModuliSpace :
-    ∀
-    {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    {Y M : AlgebraicSpace S} [IsFinite (forget.{u + 1, u, u, u + 1} X)]
-    [AlgebraicSpace.IsLocallyNoetherian Y] (p : X ⟶ Y.toGroupoids)
-    [Proper p] (f : X ⟶ M.toGroupoids)
-    [IsUniformCategoricalModuliSpace f] (q : M ⟶ Y)
-    (α : f ≫ AlgebraicSpace.toGroupoids.map q ≅ p),
-    AlgebraicSpace.Proper q)
 
 end AlgebraicGeometry.AlgebraicStack

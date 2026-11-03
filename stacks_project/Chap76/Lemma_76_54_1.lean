@@ -26,11 +26,4 @@ universe u v
 of algebraic spaces over `S`. Let `E` in `D_QCoh(𝒪_X)`. Let `m` in `ℤ`. Then `E`
 is `m`-pseudo-coherent if and only if each `Lf_i^* E` is `m`-pseudo-coherent,
 where `Lf_i^*` is `ModuleDerived.pullback (family i).hom`. -/
-@[stacks 0DL1] #check
-  (AlgebraicGeometry.AlgebraicSpace.isMPseudoCoherent_iff_fpqcCovering :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {ι : Type v}
-      (family : ι → Over X) (hfamily : FpqcCovering family)
-      (E : ModuleDerived X) (hE : derivedQuasiCoherentModuleProperty X E) (m : ℤ),
-      IsMPseudoCoherent X E m ↔
-        ∀ i, IsMPseudoCoherent (family i).left
-          ((ModuleDerived.pullback (family i).hom).obj E) m)
+

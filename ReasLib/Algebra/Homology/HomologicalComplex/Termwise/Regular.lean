@@ -45,17 +45,9 @@ abbrev RegularDomain (r : R) :=
     (IsTermwiseSMulRegular (r := r) :
       CategoryTheory.ObjectProperty (HomologicalComplex (ModuleCat R) c))
 
-/-- Unfolding termwise scalar regularity exposes injectivity in every degree. -/
-theorem isTermwiseSMulRegular_iff (K : HomologicalComplex (ModuleCat R) c) (r : R) :
-    K.IsTermwiseSMulRegular r ↔ ∀ i : ι, IsSMulRegular (K.X i) r := sorry
-
 namespace IsTermwiseSMulRegular
 
 variable {K : HomologicalComplex (ModuleCat R) c} {r : R}
-
-/-- A termwise regular scalar acts regularly in each specified degree. -/
-theorem degree (hK : K.IsTermwiseSMulRegular r) (i : ι) :
-    IsSMulRegular (K.X i) r := sorry
 
 end IsTermwiseSMulRegular
 

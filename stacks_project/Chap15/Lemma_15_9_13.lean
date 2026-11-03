@@ -24,7 +24,4 @@ variable {M : Type v} [AddCommMonoid M] [Module A M]
 
 /- Lemma 15.9.13: `SymmetricAlgebra A M` is smooth over `A` if and only if `M` is a finite
 projective `A`-module. -/
-@[stacks 07M6]
-#check
-  (SymmetricAlgebra.smooth_iff_finiteProjective (A := A) (M := M) :
-    Algebra.Smooth A (SymmetricAlgebra A M) ↔ Module.FiniteProjective A M)
+

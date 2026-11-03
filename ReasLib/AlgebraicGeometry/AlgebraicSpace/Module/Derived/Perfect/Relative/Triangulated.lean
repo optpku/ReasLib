@@ -21,10 +21,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.ModuleDerived
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
-/-- The objects perfect relative to a flat, locally finitely presented morphism of
-algebraic spaces form a triangulated object property. -/
-instance perfectRelativeTo_isTriangulated (f : X ⟶ Y)
-    [Flat f] [LocallyOfFinitePresentation f] :
-    ObjectProperty.IsTriangulated (perfectRelativeTo f) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived

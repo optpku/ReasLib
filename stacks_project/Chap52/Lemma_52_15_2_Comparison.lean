@@ -22,12 +22,5 @@ variable {X : Scheme.{u}} [IsNoetherian X]
 #check (compactSupport : X.IdealSheafData → Compacts X)
 #check (neighborhoodSectionsDiagram :
   (I : X.IdealSheafData) → X.Modules → (compactSupport I).openNhdsᵒᵖ ⥤ Type u)
-#check (neighborhoodQuotientSectionsDiagram :
-  (I : X.IdealSheafData) → X.Modules → ℕ → (compactSupport I).openNhdsᵒᵖ ⥤ Type u)
-#check (neighborhoodComparison :
-  (I : X.IdealSheafData) → (M : X.Modules) →
-    colimit (neighborhoodSectionsDiagram I M) ⟶
-      limit (positiveNeighborhoodSectionsSystem I M))
-#check (NeighborhoodCompletionFullyFaithful : X.IdealSheafData → Prop)
 
 end AlgebraicGeometry.Scheme.CoherentCompletion

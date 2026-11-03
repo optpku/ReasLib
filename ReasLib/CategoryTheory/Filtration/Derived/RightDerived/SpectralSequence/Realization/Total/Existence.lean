@@ -33,12 +33,4 @@ variable {B : Type uB} [Category.{vB} B] [Abelian B] [HasDerivedCategory.{wB} B]
 variable (F : A ⥤ B) [F.Additive] [F.PreservesMonomorphisms]
   [Functor.RightDerived.KInjective.HasDerived F]
 
-/-- A map of filtered complexes admits total realization objects and a total morphism whose base
-arrow is exactly the prescribed map. -/
-@[stacks 0BKK "existence of a total right-derived realization morphism"]
-theorem existsMap [IsGrothendieckAbelian.{w} A]
-    {K L : FilteredComplex A} (f : K ⟶ L) :
-    ∃ (S : Realization F K) (T : Realization F L)
-      (m : Total.of F S ⟶ Total.of F T), m.base = f := sorry
-
 end CategoryTheory.FilteredComplex.RightDerived.SpectralSequence.Realization.Total

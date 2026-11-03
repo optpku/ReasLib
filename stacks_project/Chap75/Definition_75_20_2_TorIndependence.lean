@@ -27,31 +27,4 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}}
 
-#check (AlgebraicGeometry.AlgebraicSpace.torIndependentOver_iff :
-  ∀ {B : AlgebraicSpace S} (X Y : Over B),
-    TorIndependentOver X Y ↔
-      let X₀ := X.left
-      let Y₀ := Y.left
-      let f := X.hom
-      let g := Y.hom
-      ∀ (xbar : GeometricPoint X₀) (ybar : GeometricPoint Y₀) (h : xbar.map f = ybar.map g),
-        ModuleCat.Tor.IsIndependent
-          ((ModuleCat.restrictScalars (etaleLocalRingMap f xbar)).obj
-            (ModuleCat.of (etaleLocalRing X₀ xbar) (etaleLocalRing X₀ xbar)))
-          (h.symm ▸
-            (ModuleCat.restrictScalars (etaleLocalRingMap g ybar)).obj
-              (ModuleCat.of (etaleLocalRing Y₀ ybar) (etaleLocalRing Y₀ ybar))))
-
-#check (AlgebraicGeometry.AlgebraicSpace.TorIndependentOver.isIndependent :
-  ∀ {B : AlgebraicSpace S} {X Y : Over B}
-    (hXY : TorIndependentOver X Y)
-    (xbar : GeometricPoint X.left) (ybar : GeometricPoint Y.left)
-    (hxy : xbar.map X.hom = ybar.map Y.hom),
-    ModuleCat.Tor.IsIndependent
-      ((ModuleCat.restrictScalars (etaleLocalRingMap X.hom xbar)).obj
-        (ModuleCat.of (etaleLocalRing X.left xbar) (etaleLocalRing X.left xbar)))
-      (hxy.symm ▸
-        (ModuleCat.restrictScalars (etaleLocalRingMap Y.hom ybar)).obj
-          (ModuleCat.of (etaleLocalRing Y.left ybar) (etaleLocalRing Y.left ybar))))
-
 end AlgebraicGeometry.AlgebraicSpace

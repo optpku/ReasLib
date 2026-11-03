@@ -28,10 +28,4 @@ namespace CategoryTheory.PNatInverseSystem
 
 variable {C : Type u} [Category.{v} C]
 
-/-- A limit projection to the successor stage followed by the successor transition is the
-projection to the current stage. -/
-theorem limitProjection_comp_stepMap (F : PNatInverseSystem C) [HasLimit F] (n : ℕ+) :
-    limit.π F (OrderDual.toDual (n + 1)) ≫ F.stepMap n =
-      limit.π F (OrderDual.toDual n) := sorry
-
 end CategoryTheory.PNatInverseSystem

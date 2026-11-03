@@ -29,8 +29,4 @@ variable (X : Scheme.{u}) [Nagata X]
 variable [QuasiCompact (genericPointSpectrumCoproductTo X)]
 variable [QuasiSeparated (genericPointSpectrumCoproductTo X)]
 
-/-- A stalk of a Nagata scheme is a Nagata ring. -/
-instance instNagataRing (x : X) :
-    NagataRing (X.presheaf.stalk x) := sorry
-
 end AlgebraicGeometry.Scheme.Normalization.Stalk

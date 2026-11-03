@@ -26,16 +26,7 @@ universe u
 
 /- Lemma 101.33.8 (1): Let `f : X ⟶ Y` be a morphism of algebraic stacks.
 If `X` is a gerbe over `Y`, then `f` is `Surjective`. -/
-@[stacks 0DN8] #check
-  (AlgebraicGeometry.AlgebraicStack.Surjective.of_gerbe :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [Gerbe f],
-      Surjective f)
 
 /- Lemma 101.33.8 (2): Let `f : X ⟶ Y` be a morphism of algebraic stacks.
 If `X` is a gerbe over `Y`, then `f` is `Smooth`. -/
-@[stacks 0DN8] #check
-  (AlgebraicGeometry.AlgebraicStack.Smooth.of_gerbe :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [Gerbe f],
-      Smooth f)
+

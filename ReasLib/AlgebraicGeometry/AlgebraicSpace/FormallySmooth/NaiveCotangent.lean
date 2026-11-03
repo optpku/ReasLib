@@ -29,12 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.FormallySmooth
 
-/-- A morphism of algebraic spaces over a scheme is formally smooth if and only if
-the degree `-1` homology of its naive cotangent complex is zero and its sheaf of
-relative differentials is locally projective. -/
-@[stacks 0D10]
-theorem iff_naiveCotangent {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    FormallySmooth f ↔ IsZero ((NL[f]).homology (-1)) ∧ IsLocallyProjective Ω[f] :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.FormallySmooth

@@ -27,15 +27,5 @@ variable {C : Type uC} [Category.{vC} C]
 variable {D : Type uD} [Category.{vD} D]
 variable {E : Type uE} [Category.{vE} E]
 
-/-- The inertia construction sends the identity functor to the identity inertia functor. -/
-@[simp]
-theorem map.id (C : Type uC) [Category.{vC} C] :
-    map (𝟭 C) = 𝟭 (Inertia C) := sorry
-
-/-- The inertia construction preserves composition of functors. -/
-@[simp]
-theorem map.comp (F : C ⥤ D) (G : D ⥤ E) :
-    map (F ⋙ G) = map F ⋙ map G := sorry
-
 end Inertia
 end CategoryTheory

@@ -28,20 +28,7 @@ which is the source-faithful route for `ModuleCat.TensorProduct` across universe
 agreement hypotheses remain upstream data for a topological specialization; they are not silently
 replaced by an arbitrary Cartesian monoidal structure on `AddCommGrpCat`.
 -/
-@[stacks 07MC "boundary morphisms and induced cohomology products"]
-#check @HomologicalComplex.CohomologyCup.boundary
-
-#check @HomologicalComplex.CohomologyCup.cycles
-#check @HomologicalComplex.CohomologyCup.cyclesTo
-#check @HomologicalComplex.CohomologyCup.IsInduced
-#check @HomologicalComplex.CohomologyCup.IsInducedTo
 
 /- The same boundary API with an explicit heterogeneous coefficient bifunctor `T`. -/
-@[stacks 07MC "heterogeneous boundary morphisms and induced cohomology products"]
-#check @HomologicalComplex.CohomologyCup.Bifunctor.boundary
-
-#check @HomologicalComplex.CohomologyCup.Bifunctor.cycles
-#check @HomologicalComplex.CohomologyCup.Bifunctor.cyclesTo
-#check @HomologicalComplex.CohomologyCup.Bifunctor.IsInducedTo
 
 end

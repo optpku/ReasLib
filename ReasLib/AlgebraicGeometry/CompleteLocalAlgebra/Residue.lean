@@ -52,28 +52,4 @@ def residueOverHom (A : CompleteLocalSAlgebra S) :
 theorem residueOverHom_left (A : CompleteLocalSAlgebra S) :
     (A.residueOverHom).left = A.residueToSpec := rfl
 
-/-- The first truncation of `A` is the residue-field spectrum of `A` over `S`. -/
-theorem stageOver_zero_eq (A : CompleteLocalSAlgebra S) :
-    A.stageOver 0 = Over.mk A.residueToS := sorry
-
-/-- The residue-field identification commutes with the structure maps to the base. -/
-theorem residueStageHom_over {A : CompleteLocalSAlgebra S} {k : Type u} [Field k]
-    {σ : Spec (CommRingCat.of k) ⟶ S} (e : ResidueField A.carrier ≃+* k)
-    (h : residueSpecMap e ≫ A.toS = σ) :
-    Spec.map (CommRingCat.ofHom e.toRingHom) ≫ A.residueToS = σ := sorry
-
-/-- The morphism `Spec(k) ⟶ Spec(κ(A))` in `Over S` induced by a residue-field
-identification compatible with the structure morphisms to `S`. -/
-def residueStageHom {A : CompleteLocalSAlgebra S} {k : Type u} [Field k]
-    {σ : Spec (CommRingCat.of k) ⟶ S} (e : ResidueField A.carrier ≃+* k)
-    (h : residueSpecMap e ≫ A.toS = σ) :
-    Over.mk σ ⟶ Over.mk A.residueToS :=
-  Over.homMk (Spec.map (CommRingCat.ofHom e.toRingHom)) (residueStageHom_over e h)
-
-/-- `residueStageHom` is `Spec` of the residue-field identification. -/
-theorem residueStageHom_left {A : CompleteLocalSAlgebra S} {k : Type u} [Field k]
-    {σ : Spec (CommRingCat.of k) ⟶ S} (e : ResidueField A.carrier ≃+* k)
-    (h : residueSpecMap e ≫ A.toS = σ) :
-    (residueStageHom e h).left = Spec.map (CommRingCat.ofHom e.toRingHom) := rfl
-
 end AlgebraicGeometry.CompleteLocalSAlgebra

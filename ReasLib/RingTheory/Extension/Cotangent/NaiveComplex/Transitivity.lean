@@ -58,33 +58,4 @@ noncomputable def constant :
 
 end Presentation
 
-/-- The canonical target-changing comparison
-`NL{B⁄A} ⟶ NL{C⁄B}↾[B]` for a tower `A → B → C`. -/
-@[stacks 07VC "canonical naive cotangent comparison"]
-noncomputable def comparison :
-    NL{B⁄A} ⟶ NL{C⁄B}↾[B] :=
-  Extension.NaiveCotangent.RestrictScalars.map (Presentation.comparison A B C)
-
-/-- The target-changing map induced by the coefficient-only canonical
-presentation morphism. -/
-@[stacks 07VC "canonical naive cotangent comparison"]
-noncomputable def constant :
-    NL{B⁄A} ⟶ NL{C⁄B}↾[B] :=
-  Extension.NaiveCotangent.RestrictScalars.map (Presentation.constant A B C)
-
-/-- The coefficient-only canonical presentation morphism induces the zero map
-of naive cotangent complexes. -/
-@[stacks 07VC "canonical naive cotangent comparison"]
-theorem constant_eq_zero : constant A B C = 0 := sorry
-
-/-- Remark 10.134.5, tag `07VC`: the canonical comparison
-`NL{B⁄A} ⟶ NL{C⁄B}↾[B]` is chain-homotopic to zero.  Its degree-lowering map
-is the formal difference between the generator and coefficient presentation
-morphisms. -/
-@[stacks 07VC "canonical naive cotangent transitivity null-homotopy"]
-noncomputable def nullHomotopy : Homotopy (comparison A B C) 0 :=
-  (Extension.NaiveCotangent.RestrictScalars.mapHomotopy
-    (Presentation.comparison A B C) (Presentation.constant A B C)).trans
-    (Homotopy.ofEq (constant_eq_zero A B C))
-
 end Algebra.NaiveCotangent.Transitivity

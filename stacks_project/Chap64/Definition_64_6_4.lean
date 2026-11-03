@@ -50,12 +50,4 @@ the total left derived functor LG : D⁻(𝒜) ⥤ D⁻(ℬ) is
 `Functor.LeftDerived.Bounded.functor`. The source square with K⁻(𝒫) --G--> K⁻(ℬ)
 is the Kan-extension counit `Functor.LeftDerived.Bounded.counit`, which is an
 iso on projective complexes. -/
-@[stacks 03T7] #check (CategoryTheory.Functor.LeftDerived.Bounded.counit_isIso_on_projectives G :
-  ∀ X : HomotopyCategory.Minus.TermsIn 𝒜 (isProjective 𝒜),
-    IsIso ((Functor.LeftDerived.Bounded.counit G).app
-      ((HomotopyCategory.Minus.TermsIn.ι 𝒜).obj X)))
-#check (Functor.LeftDerived.Bounded.functor G :
-  DerivedCategory.Minus 𝒜 ⥤ DerivedCategory.Minus ℬ)
-#check (Functor.LeftDerived.Bounded.counit G :
-  DerivedCategory.Minus.Qh 𝒜 ⋙ Functor.LeftDerived.Bounded.functor G ⟶
-    G.toBoundedAboveDerived)
+

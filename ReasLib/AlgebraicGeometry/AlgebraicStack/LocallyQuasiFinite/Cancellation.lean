@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.LocallyQuasiFinite
 
-/-- If a composite morphism of algebraic stacks is locally quasi-finite and the
-second factor is quasi-DM, then the first factor is locally quasi-finite. -/
-theorem of_comp {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z)
-    [LocallyQuasiFinite (f ≫ g)] [QuasiDM g] : LocallyQuasiFinite f := sorry
-
 end AlgebraicGeometry.AlgebraicStack.LocallyQuasiFinite

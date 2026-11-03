@@ -38,14 +38,7 @@ variable (sq : CommSq a phi phi' b)
 
 /- Lemma 18.33.7 (08TR): a commutative square of commutative ring
 sheaves induces the canonical map on relative differentials. -/
-@[stacks 08TR]
-#check (map sq :
-  relativeDifferentials phi ⟶
-    (restrictionAlong b).obj (relativeDifferentials phi'))
 
 /- The owner includes the generator formula and uniqueness characterization. -/
-#check map_d sq
-#check map_unique sq
-#check map_comp
 
 end SheafOfModules.RingedSite.RelativeDifferentials

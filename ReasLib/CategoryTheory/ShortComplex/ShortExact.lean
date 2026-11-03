@@ -30,9 +30,4 @@ variable (A : Type u) [Category.{v} A] [Preadditive A]
 def shortExact : ObjectProperty (ShortComplex A) :=
   fun S ↦ S.ShortExact
 
-/-- Membership in `shortExact A` is the usual short-exactness predicate. -/
-@[simp]
-theorem mem_shortExact (S : ShortComplex A) :
-    shortExact A S ↔ S.ShortExact := sorry
-
 end CategoryTheory.ShortComplex

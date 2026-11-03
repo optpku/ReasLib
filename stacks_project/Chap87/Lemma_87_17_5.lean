@@ -29,13 +29,4 @@ universe u
 formal algebraic spaces over `S` which is representable by algebraic spaces.
 Then `f` is quasi-compact in the sense of Definition 87.17.4 if and only if
 `f` is quasi-compact in the sense of Bootstrap, Definition 80.4.1. -/
-@[stacks 0AM2] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.ReductionData.quasiCompact_iff_relativeAlgebraicSpaces :
-    ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-      [FormalAlgebraicSpace.IsFormalAlgebraicSpace X]
-      [FormalAlgebraicSpace.IsFormalAlgebraicSpace Y]
-      (RX : FormalAlgebraicSpace.ReductionData X)
-      (RY : FormalAlgebraicSpace.ReductionData Y) (f : X ⟶ Y)
-      (hf : AlgebraicSpace.representableByAlgebraicSpaces f),
-      FormalAlgebraicSpace.ReductionData.QuasiCompact RX RY f ↔
-        AlgebraicSpace.relativeAlgebraicSpaces (S := S) (@AlgebraicSpace.QuasiCompact S) f)
+

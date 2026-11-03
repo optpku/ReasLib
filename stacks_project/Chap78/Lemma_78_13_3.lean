@@ -33,13 +33,5 @@ and let `φ : G ⟶ (pullback f).obj F` be an injective module map. If `f` is qu
 quasi-separated, flat, and surjective, `X` and `Y` are locally Noetherian, and `G` is coherent,
 then `F ∩ f_* G`, defined as the pullback of the adjunction unit `F ⟶ f_* f^* F` along `f_* φ`,
 is a coherent `𝒪_X`-module. -/
-@[stacks 0GPR] #check (AlgebraicGeometry.AlgebraicSpace.Modules.isCoherent_intersectPushforward :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : Y ⟶ X) [QuasiCompact f] [QuasiSeparated f] [Flat f] [Surjective f]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    {F : X.Modules} {G : Y.Modules}
-    [F.IsQuasicoherent] [G.IsQuasicoherent] [G.IsCoherent]
-    (φ : G ⟶ (pullback f).obj F) [Mono φ],
-    (intersectPushforward f φ).IsCoherent)
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

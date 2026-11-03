@@ -21,9 +21,4 @@ base-change composition API.
 /- Remark 21.19.4 (0E46): for two vertically composable base-change squares, the composite of
 the two canonical derived base-change morphisms is the canonical morphism for the outer
 rectangle. -/
-@[stacks 0E46]
-#check @RingedSite.Hom.DerivedBaseChange.Composition.map_eq
 
-#check @RingedSite.Hom.DerivedBaseChange.Composition.squareIso
-#check @RingedSite.Hom.DerivedBaseChange.Composition.map
-#check @RingedSite.Hom.DerivedBaseChange.Composition.map_isMap

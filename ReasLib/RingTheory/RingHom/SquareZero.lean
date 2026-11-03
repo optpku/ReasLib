@@ -40,15 +40,6 @@ class IsSquareZeroExtension (f : R' →+* R) : Prop where
 
 namespace IsSquareZeroExtension
 
-/-- The defining conditions for a square-zero extension. -/
-theorem spec (f : R' →+* R) [h : f.IsSquareZeroExtension] :
-    Function.Surjective f ∧ RingHom.ker f ^ 2 = ⊥ := sorry
-
-/-- The kernel ideal of a square-zero extension is nilpotent. -/
-@[stacks 09PS "nilpotent kernel of a square-zero extension"]
-theorem ker_isNilpotent (f : R' →+* R) [f.IsSquareZeroExtension] :
-    IsNilpotent (RingHom.ker f) := sorry
-
 end IsSquareZeroExtension
 
 namespace SquareZeroExtension
@@ -65,31 +56,6 @@ the target ring. -/
 def kernelAnnihilator (f : R' →+* R) [f.IsSquareZeroExtension] : Ideal R :=
   (sourceKernelAnnihilator f).map f
 
-/-- The kernel of a square-zero extension is contained in its source
-annihilator. -/
-theorem ker_le_sourceKernelAnnihilator (f : R' →+* R) [f.IsSquareZeroExtension] :
-    RingHom.ker f ≤ sourceKernelAnnihilator f := sorry
-
-/-- Pulling the descended kernel annihilator back to the source recovers the
-source kernel annihilator. -/
-@[simp]
-theorem comap_kernelAnnihilator (f : R' →+* R) [f.IsSquareZeroExtension] :
-    (kernelAnnihilator f).comap f = sourceKernelAnnihilator f := sorry
-
-/-- Membership in the source kernel annihilator means annihilating every
-element of the kernel. -/
-theorem mem_sourceKernelAnnihilator_iff (f : R' →+* R) [f.IsSquareZeroExtension]
-    (x : R') :
-    x ∈ sourceKernelAnnihilator f ↔
-      ∀ y : R', y ∈ RingHom.ker f → x * y = 0 := sorry
-
-/-- Membership in the descended kernel annihilator can be checked on every
-lift and every element of the kernel. -/
-theorem mem_kernelAnnihilator_iff (f : R' →+* R) [f.IsSquareZeroExtension]
-    (r : R) :
-    r ∈ kernelAnnihilator f ↔
-      ∀ x : R', f x = r → ∀ y : R', y ∈ RingHom.ker f → x * y = 0 := sorry
-
 /-- The source ring modulo the annihilator of the square-zero kernel. -/
 @[stacks 09PS "source kernel annihilator quotient"]
 abbrev sourceKernelQuotient (f : R' →+* R) [f.IsSquareZeroExtension] :=
@@ -101,26 +67,6 @@ corresponding quotient of the target. -/
 def sourceQuotientMap (f : R' →+* R) [f.IsSquareZeroExtension] :
     sourceKernelQuotient f →+* R ⧸ kernelAnnihilator f :=
   Ideal.quotientMap (kernelAnnihilator f) f Ideal.le_comap_map
-
-/-- The source-to-target quotient map sends the class of `x` to the class of
-`f x`. -/
-@[simp]
-theorem sourceQuotientMap_apply_mk (f : R' →+* R) [f.IsSquareZeroExtension]
-    (x : R') :
-    sourceQuotientMap f (Ideal.Quotient.mk (sourceKernelAnnihilator f) x) =
-      Ideal.Quotient.mk (kernelAnnihilator f) (f x) := sorry
-
-/-- The source-to-target kernel-annihilator quotient map is injective. -/
-theorem sourceQuotientMap_injective (f : R' →+* R) [f.IsSquareZeroExtension] :
-    Function.Injective (sourceQuotientMap f) := sorry
-
-/-- The source-to-target kernel-annihilator quotient map is surjective. -/
-theorem sourceQuotientMap_surjective (f : R' →+* R) [f.IsSquareZeroExtension] :
-    Function.Surjective (sourceQuotientMap f) := sorry
-
-/-- The source-to-target kernel-annihilator quotient map is bijective. -/
-theorem sourceQuotientMap_bijective (f : R' →+* R) [f.IsSquareZeroExtension] :
-    Function.Bijective (sourceQuotientMap f) := sorry
 
 section Algebra
 
@@ -168,94 +114,11 @@ the square-zero extension. -/
 def annihilator (g : Generator f) : Ideal R :=
   g.sourceAnnihilator.map f
 
-/-- The source annihilator defined from a kernel generator agrees with the
-intrinsic annihilator of the kernel. -/
-@[simp]
-theorem sourceAnnihilator_eq_sourceKernelAnnihilator (g : Generator f) :
-    g.sourceAnnihilator = sourceKernelAnnihilator f := sorry
-
-/-- The descended annihilator defined from a kernel generator agrees with
-the intrinsic kernel annihilator. -/
-@[simp, stacks 09PS "generator annihilator is intrinsic"]
-theorem annihilator_eq_kernelAnnihilator (g : Generator f) :
-    g.annihilator = kernelAnnihilator f := sorry
-
-/-- The chosen generator belongs to the kernel. -/
-theorem element_mem_ker (g : Generator f) : g.element ∈ RingHom.ker f := sorry
-
-/-- Multiplying an arbitrary source element by the chosen generator gives an
-element of the kernel. -/
-theorem mul_element_mem_ker (g : Generator f) (x : R') :
-    x * g.element ∈ RingHom.ker f := sorry
-
-/-- Multiplication by a chosen kernel generator, with codomain restricted to
-the kernel. -/
-@[stacks 09PS "multiplication onto a principal square-zero kernel"]
-def toKernel (g : Generator f) : R' →ₗ[R'] RingHom.ker f :=
-  LinearMap.codRestrict (RingHom.ker f) (LinearMap.mulRight R' g.element)
-    g.mul_element_mem_ker
-
-/-- The multiplication map to the kernel sends `x` to
-`x * g.element`. -/
-@[simp]
-theorem toKernel_apply (g : Generator f) (x : R') :
-    (g.toKernel x : R') = x * g.element := sorry
-
-/-- The kernel of multiplication by a chosen kernel generator is the
-intrinsic source kernel annihilator. -/
-theorem ker_toKernel (g : Generator f) :
-    LinearMap.ker g.toKernel = sourceKernelAnnihilator f := sorry
-
-/-- Multiplication by a chosen kernel generator surjects onto the kernel. -/
-theorem toKernel_surjective (g : Generator f) :
-    Function.Surjective g.toKernel := sorry
-
-/-- The explicit linear map from the intrinsic source annihilator quotient
-to the kernel, induced by multiplication by a chosen generator. -/
-@[stacks 09PS "source annihilator quotient maps to kernel"]
-def sourceQuotientToKernel (g : Generator f) :
-    sourceKernelQuotient f →ₗ[R'] RingHom.ker f :=
-  (sourceKernelAnnihilator f).liftQ g.toKernel (le_of_eq g.ker_toKernel.symm)
-
-/-- The quotient-to-kernel map sends the class of `x` to
-`x * g.element`. -/
-@[simp]
-theorem sourceQuotientToKernel_apply_mk (g : Generator f) (x : R') :
-    (g.sourceQuotientToKernel
-      (Ideal.Quotient.mk (sourceKernelAnnihilator f) x) : R') =
-        x * g.element := sorry
-
-/-- The quotient-to-kernel map induced by a generator is bijective. -/
-theorem sourceQuotientToKernel_bijective (g : Generator f) :
-    Function.Bijective g.sourceQuotientToKernel := sorry
-
-/-- Every element of the kernel annihilates the chosen generator. -/
-theorem mul_element_eq_zero_of_mem_ker
-    (g : Generator f) {x : R'} (hx : x ∈ RingHom.ker f) :
-    x * g.element = 0 := sorry
-
-/-- Membership in the source annihilator is multiplication by the chosen
-generator being zero. -/
-theorem mem_sourceAnnihilator_iff (g : Generator f) (x : R') :
-    x ∈ g.sourceAnnihilator ↔ x * g.element = 0 := sorry
-
-/-- Membership in the descended annihilator can be checked on every lift to
-the source ring. -/
-theorem mem_annihilator_iff (g : Generator f) (r : R) :
-    r ∈ g.annihilator ↔
-      ∀ x : R', f x = r → x * g.element = 0 := sorry
-
 section Algebra
 
 variable (g : Generator f) (A : Type w) [CommRing A] [Algebra R A]
 
 include g
-
-/-- Extending the generator-defined annihilator gives the intrinsic
-compatibility annihilator ideal. -/
-@[simp]
-theorem map_annihilator_eq :
-    g.annihilator.map (algebraMap R A) = kernelAnnihilatorIdeal f A := sorry
 
 end Algebra
 

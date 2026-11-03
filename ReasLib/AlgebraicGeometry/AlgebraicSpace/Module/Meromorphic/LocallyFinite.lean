@@ -12,7 +12,6 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Topology
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Integral
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Meromorphic.Order
 
-
 /-!
 # Local finiteness of prime divisors of a regular meromorphic section
 
@@ -34,22 +33,6 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}} (X : AlgebraicSpace S)
-variable [IsLocallyNoetherian X] [IsIntegral X]
-
-/-- The prime divisors at which a regular meromorphic section of an invertible
-module on a locally Noetherian integral space is not regular form a locally finite family. -/
-theorem locallyFinite_primeDivisors_regularMeromorphicSection_not_regularAt
-    {L : X.Modules} [isInvertibleObject L]
-    (s : meromorphicSections X L) (hs : IsRegularMeromorphicSection X L s) :
-    LocallyFinite fun Z : PrimeDivisor X ↦
-      {x | ¬ MeromorphicSection.IsRegularAt s Z.genericPoint ∧ x ∈ Z.pointsSet} := sorry
-
-/-- The prime divisors along which a regular meromorphic section of an invertible
-module on a locally Noetherian integral space has nonzero order form a locally finite family. -/
-theorem locallyFinite_regularMeromorphicSectionOrder_ne_zero
-    {L : X.Modules} [isInvertibleObject L]
-    (s : meromorphicSections X L) (hs : IsRegularMeromorphicSection X L s) :
-    LocallyFinite fun Z : PrimeDivisor X ↦
-      if MeromorphicSection.ord s hs Z = 0 then (∅ : Set (Points X)) else Z.pointsSet := sorry
+variable [IsLocallyNoetherian X] 
 
 end AlgebraicGeometry.AlgebraicSpace

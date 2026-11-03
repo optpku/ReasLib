@@ -30,11 +30,4 @@ namespace CategoryTheory.OrderDualInverseSystem
 variable {I : Type uI} [Preorder I]
 variable {A : Type uA} [Category.{vA} A]
 
-/-- A limit projection to stage `j`, followed by the transition from `j` to `i`, is the limit
-projection to stage `i`. -/
-theorem limitProjection_comp_transitionMap (F : OrderDualInverseSystem I A) [HasLimit F]
-    {i j : I} (hij : i ≤ j) :
-    limit.π F (OrderDual.toDual j) ≫ F.transitionMap hij =
-      limit.π F (OrderDual.toDual i) := sorry
-
 end CategoryTheory.OrderDualInverseSystem

@@ -28,16 +28,11 @@ variable (S : MorphismProperty D) [S.IsCompatibleWithTriangulation]
 
 /- Lemma 13.6.10 (1): the morphism property obtained from the kernel of localization at `S` is
 the canonical saturation of `S`. -/
-@[stacks 05RL] #check
-  (MorphismProperty.Localization.kernel_trW_eq_saturation S :
-    (Functor.kernel S.Q).trW = (MorphismProperty.saturation (C := D)) S)
 
 /- Fixed-point form of part (1) for a saturated multiplicative system. -/
 section
 
 variable [S.IsSaturatedMultiplicativeSystem]
-
-#check (MorphismProperty.Localization.kernel_trW_eq_self S)
 
 end
 

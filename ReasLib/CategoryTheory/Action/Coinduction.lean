@@ -50,56 +50,10 @@ instance coinducedMapCoeFun {G H : Type u} [Monoid G] [Monoid H] (φ : G →* H)
     (S : Action (Type v) G) : CoeFun (CoinducedMap φ S) (fun _ ↦ H → S.V) where
   coe := CoinducedMap.toFun
 
-/-- Coinduced maps are equal when their underlying functions agree. -/
-@[ext]
-theorem CoinducedMap.ext {G H : Type u} [Monoid G] [Monoid H] {φ : G →* H}
-    {S : Action (Type v) G} {a b : CoinducedMap φ S}
-    (h : ∀ x : H, a.toFun x = b.toFun x) : a = b := sorry
-
-/-- Right translation of a coinduced equivariant map. -/
-def coinducedRightTranslation {G H : Type u} [Monoid G] [Monoid H] (φ : G →* H)
-    (S : Action (Type v) G) (h : H) : CoinducedMap φ S → CoinducedMap φ S :=
-  fun a ↦
-    { toFun := fun x ↦ a.toFun (x * h)
-      map_action := sorry }
-
-/-- The named right-translation action of `H` on coinduced maps.
-
-It is deliberately not a global instance, since the same raw carrier can support other actions
-in downstream developments. -/
-@[reducible]
-def coinducedRightTranslationMulAction {G H : Type u} [Monoid G] [Monoid H] (φ : G →* H)
-    (S : Action (Type v) G) : MulAction H (CoinducedMap φ S) where
-  smul h := coinducedRightTranslation φ S h
-  one_smul := sorry
-  mul_smul := sorry
-
-/-- The `H`-action coinduced from a `G`-action along `φ`, with right translation on maps. -/
-def coinducedAction {G H : Type u} [Monoid G] [Monoid H] (φ : G →* H)
-    (S : Action (Type v) G) : Action (Type (max u v)) H :=
-  @Action.ofMulAction H (CoinducedMap φ S) _ (coinducedRightTranslationMulAction φ S)
-
-/-- The action on coinduced maps is precomposition by right multiplication. -/
-@[simp]
-theorem coinducedAction_rho_apply {G H : Type u} [Monoid G] [Monoid H] (φ : G →* H)
-    (S : Action (Type v) G) (h x : H) (a : CoinducedMap φ S) :
-    ((coinducedAction φ S).ρ h a).toFun x = a.toFun (x * h) := sorry
-
 /-- Evaluation at the identity of `H` on maps coinduced along `φ`. -/
 def coinducedEvalOne {G H : Type u} [Monoid G] [Monoid H] (φ : G →* H)
     (S : Action (Type v) G) : CoinducedMap φ S → S.V :=
   fun a ↦ a.toFun 1
-
-/-- The coinduced evaluation map is application at the identity. -/
-theorem coinducedEvalOne_apply {G H : Type u} [Monoid G] [Monoid H] (φ : G →* H)
-    (S : Action (Type v) G) (a : CoinducedMap φ S) :
-    coinducedEvalOne φ S a = a.toFun 1 := sorry
-
-/-- Evaluation at `1` is surjective on coinduced maps when `φ` is injective. -/
-theorem coinducedEvalOne_surjective_of_injective
-    {G H : Type u} [Group G] [Group H] (φ : G →* H) (hφ : Function.Injective φ)
-    (S : Action (Type v) G) :
-    Function.Surjective (coinducedEvalOne φ S) := sorry
 
 end Action
 

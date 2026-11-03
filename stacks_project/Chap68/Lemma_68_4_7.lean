@@ -27,8 +27,4 @@ for each `i` a scheme `U i` and a quasi-compact surjective étale morphism
 `U i ⟶ X i`; and there exist schemes `U i` and étale morphisms `U i ⟶ X`
 such that the projections `U i ×_X U i ⟶ U i` are quasi-compact and
 `∐ U i ⟶ X` is surjective. -/
-@[stacks 03IH] #check
-  (AlgebraicGeometry.AlgebraicSpace.existsZariskiCoverQuasiCompactSurjectiveEtale_iff :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S),
-      AlgebraicGeometry.AlgebraicSpace.existsZariskiCoverQuasiCompactSurjectiveEtale X ↔
-        AlgebraicGeometry.AlgebraicSpace.existsEtaleCoverQuasiCompactSelfFibre X)
+

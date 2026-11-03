@@ -33,20 +33,4 @@ namespace AlgebraicGeometry.RingedSpace.ModuleDerived
 
 variable {X : RingedSpace.{u}}
 
-/-- The derived tensor product of two perfect objects of `D(𝒪_X)` is perfect. -/
-@[stacks 09J5]
-theorem IsPerfect.tensor {K L : ModuleDerived X}
-    [DerivedCategory.DerivedTensor.Right.Has (C := Modules X)]
-    (hK : IsPerfect K) (hL : IsPerfect L) :
-    IsPerfect (K ⊗ᴸ L) := sorry
-
-/-- The K-flat tensor product of two perfect derived modules on a ringed space is perfect. -/
-theorem IsPerfect.kFlatTensor
-    [KFlat.HomotopyTensorDescends X]
-    [KFlat.TensorDescends X]
-    [KFlat.IsLocalization X]
-    {E F : ModuleDerived X}
-    (hE : IsPerfect E) (hF : IsPerfect F) :
-    IsPerfect (CategoryTheory.MonoidalCategory.tensorObj E F) := sorry
-
 end AlgebraicGeometry.RingedSpace.ModuleDerived

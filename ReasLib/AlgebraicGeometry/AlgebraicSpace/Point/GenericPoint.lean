@@ -25,15 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An irreducible decent algebraic space has a generic point. -/
-theorem exists_mem_genericPoints {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsDecent X] [IsIrreducible X] : ∃ x, x ∈ genericPoints X :=
-  sorry
-
-/-- An irreducible decent algebraic space has at most one generic point. -/
-theorem eq_of_mem_genericPoints {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsDecent X] [IsIrreducible X] {x y : Points X}
-    (hx : x ∈ genericPoints X) (hy : y ∈ genericPoints X) : x = y :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

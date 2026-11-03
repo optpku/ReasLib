@@ -19,9 +19,3 @@ through the field-or-DVR alternative because Mathlib's `IsDedekindDomain` includ
 `IsDiscreteValuationRing` does not.
 -/
 
-@[stacks 0AP2 "Lemma 15.44.4 (1)"]
-#check @Algebra.Etale.exists_finiteProductOfDedekindDomains
-#check @Algebra.Etale.localizationAtMaximal_isField_of_under_eq_bot
-#check @Algebra.Etale.localizationAtMaximal_isDVR_of_under_ne_bot
-@[stacks 0AP2 "Lemma 15.44.4 (2)"]
-#check @Algebra.Etale.localizationAtMaximal_isField_orDVR

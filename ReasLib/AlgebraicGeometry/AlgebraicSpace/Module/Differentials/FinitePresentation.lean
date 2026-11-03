@@ -19,12 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.RelativeDifferentials
 
-/-- The relative differential sheaf of a locally finitely presented morphism of algebraic
-spaces over a scheme is a finitely presented module sheaf on the source. -/
-instance isFinitePresentation
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [AlgebraicSpace.LocallyOfFinitePresentation f] :
-    (Ω[f]).IsFinitePresentation :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.RelativeDifferentials

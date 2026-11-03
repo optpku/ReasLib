@@ -126,58 +126,6 @@ section
 
 variable (k : Type u) [Field k]
 
-/-- Example 15.91.9 (1): the first completion torsion comparison is not injective. -/
-@[stacks 0BNU "first counterexample: torsion comparison is not injective"]
-theorem firstBeauvilleLaszloCounterexample_fPowerTorsionToExtension_not_injective :
-    ¬ Function.Injective
-      (fPowerTorsionToExtension
-        (algebraMap
-          (firstBeauvilleLaszloCounterexampleRing k)
-          (principalAdicCompletion (firstBeauvilleLaszloCounterexample_f k)))
-        (firstBeauvilleLaszloCounterexample_f k)) := sorry
-
-/-- Example 15.91.9 (2): the second completion torsion comparison is not surjective. -/
-@[stacks 0BNU "second counterexample: torsion comparison is not surjective"]
-theorem secondBeauvilleLaszloCounterexample_fPowerTorsionToExtension_not_surjective :
-    ¬ Function.Surjective
-      (fPowerTorsionToExtension
-        (algebraMap
-          (secondBeauvilleLaszloCounterexampleRing k)
-          (principalAdicCompletion (secondBeauvilleLaszloCounterexample_f k)))
-        (secondBeauvilleLaszloCounterexample_f k)) := sorry
-
-/-- Example 15.91.9 (3): the first completion pair is not a Beauville-Laszlo glueing pair. -/
-@[stacks 0BNU "first counterexample is not a glueing pair"]
-theorem firstBeauvilleLaszloCounterexample_not_glueing_pair :
-    ¬ IsBeauvilleLaszloGlueingPairAlong
-        (algebraMap
-          (firstBeauvilleLaszloCounterexampleRing k)
-          (principalAdicCompletion (firstBeauvilleLaszloCounterexample_f k)))
-        (firstBeauvilleLaszloCounterexample_f k) := sorry
-
-/-- Example 15.91.9 (4): the second completion pair is not a Beauville-Laszlo glueing pair. -/
-@[stacks 0BNU "second counterexample is not a glueing pair"]
-theorem secondBeauvilleLaszloCounterexample_completion_not_glueing_pair :
-    ¬ IsBeauvilleLaszloGlueingPairAlong
-        (algebraMap
-          (secondBeauvilleLaszloCounterexampleRing k)
-          (principalAdicCompletion (secondBeauvilleLaszloCounterexample_f k)))
-        (secondBeauvilleLaszloCounterexample_f k) := sorry
-
-/-- Example 15.91.9 (5): the first principal-adic completion map is not flat. -/
-@[stacks 0BNU, stacks 0BNP "first counterexample completion is not flat"]
-theorem firstBeauvilleLaszloCounterexample_completion_not_flat :
-    ¬ (algebraMap
-        (firstBeauvilleLaszloCounterexampleRing k)
-        (principalAdicCompletion (firstBeauvilleLaszloCounterexample_f k))).Flat := sorry
-
-/-- Example 15.91.9 (6): the second principal-adic completion map is not flat. -/
-@[stacks 0BNU "second counterexample completion is not flat"]
-theorem secondBeauvilleLaszloCounterexample_completion_not_flat :
-    ¬ (algebraMap
-        (secondBeauvilleLaszloCounterexampleRing k)
-        (principalAdicCompletion (secondBeauvilleLaszloCounterexample_f k))).Flat := sorry
-
 end
 
 end

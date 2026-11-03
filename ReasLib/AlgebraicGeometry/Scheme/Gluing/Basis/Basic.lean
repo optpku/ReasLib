@@ -117,17 +117,6 @@ end RealizationIso
 
 namespace Realization
 
-/-- A pullback-compatible basis-indexed scheme gluing datum admits an equipped realization over
-`S`. -/
-@[stacks 01LH]
-theorem nonempty (D : BasisSchemeGluing S) : Nonempty D.Realization := sorry
-
-/-- Between any two equipped realizations there is a unique isomorphism over `S` that intertwines
-their chosen local identifications. -/
-@[stacks 01LH]
-theorem existsUniqueIso (R R' : D.Realization) :
-    ∃ e : D.RealizationIso R R', ∀ e' : D.RealizationIso R R', e' = e := sorry
-
 end Realization
 
 end BasisSchemeGluing

@@ -27,10 +27,4 @@ namespace Ideal
 
 variable {R : Type u} [CommRing R]
 
-/-- Lemma 10.28.9: an ideal maximal among the ideals disjoint from a submonoid is prime. -/
-@[stacks 05KF]
-theorem isPrime_of_maximal_disjoint (S : Submonoid R) {I : Ideal R}
-    (hI : Maximal (fun J : Ideal R => Disjoint (J : Set R) (S : Set R)) I) :
-    I.IsPrime := sorry
-
 end Ideal

@@ -28,11 +28,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Definition 76.9.1 (1): A thickening is a closed immersion surjective on associated points. -/
-@[stacks 05ZK] #check (AlgebraicGeometry.AlgebraicSpace.IsThickening :
-  ∀ {S : Scheme.{u}} {X X' : AlgebraicSpace S}, (X ⟶ X') → Prop)
-
-@[stacks 05ZK] #check (isThickening_iff :
-  ∀ {S : Scheme.{u}} {X X' : AlgebraicSpace S} (i : X ⟶ X'),
-    IsThickening i ↔ IsClosedImmersion i ∧ Surjective i)
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -27,12 +27,4 @@ universe u
 
 /- Lemma 61.19.4: if `X` is an affine scheme and `I` is an injective abelian sheaf
 on `X.Etale`, then `H^p(X.ProEt, ε⁻¹ I) = 0` for all `p > 0`. -/
-@[stacks 099U] #check
-  (AlgebraicGeometry.Scheme.etaleToProEtPullback_injective_isZero_cohomology :
-    ∀ (X : Scheme.{u}) [IsAffine X]
-    [∀ F : X.Etaleᵒᵖ ⥤ AddCommGrpCat.{u}, (etaleToProEt X).op.HasLeftKanExtension F]
-    [HasSheafify (ProEt.topology X) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (ProEt.topology X) AddCommGrpCat.{u})]
-    (I : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) [Injective I]
-    {p : ℕ} (hp : 0 < p),
-    IsZero (((etaleToProEtPullback X AddCommGrpCat.{u}).obj I).H' p (ProEt.mk (𝟙 X))))
+

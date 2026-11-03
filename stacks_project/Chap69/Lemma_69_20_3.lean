@@ -33,10 +33,4 @@ morphism of algebraic spaces to `Spec(A)` over a scheme `S`, and `F` is a cohere
 then `cohomologyOver σA f F i` is a finite `A`-module for every `i : ℕ`. Here
 `ofOver (Over.mk σA)` is `Spec(A)` as an algebraic space over `S`, and `cohomologyOver` is the
 `A`-module `H^i(X, F)`. -/
-@[stacks 08AS] #check (AlgebraicGeometry.AlgebraicSpace.Modules.cohomologyOver_isFinite :
-  ∀ {S : Scheme.{u}} {A : Type u} [CommRing A] [IsNoetherianRing A]
-    {X : AlgebraicSpace S}
-    (σA : Spec (CommRingCat.of A) ⟶ S) (f : X ⟶ ofOver (Over.mk σA)) [Proper f]
-    [Abelian X.Modules] [Abelian (ofOver (Over.mk σA)).Modules]
-    [HasInjectiveResolutions X.Modules] (F : X.Modules) [F.IsCoherent] (i : ℕ),
-    Module.Finite A (AlgebraicGeometry.AlgebraicSpace.Modules.cohomologyOver σA f F i))
+

@@ -19,9 +19,3 @@ the reusable `IsStronglyTranscendental` characterization API. -/
 @[stacks 00PZ]
 #check @IsStronglyTranscendental
 
-@[stacks 00PZ]
-#check @IsStronglyTranscendental.iff_mul_coeff_eq_zero
-@[stacks 00PZ "coefficientwise vanishing"]
-#check @IsStronglyTranscendental.mul_coeff_eq_zero
-@[stacks 00PZ "coefficientwise converse"]
-#check @IsStronglyTranscendental.of_mul_coeff_eq_zero

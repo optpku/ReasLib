@@ -19,5 +19,3 @@ import StacksCheckRecall
 Zero-dimensional local rings are henselian.
 -/
 
-@[stacks 06RS "zero-dimensional local rings are henselian"]
-#check @HenselianLocalRing.of_krullDimLE_zero

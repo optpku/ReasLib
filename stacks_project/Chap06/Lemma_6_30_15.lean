@@ -33,9 +33,6 @@ be a sheaf of `𝒪_X`-modules, let `𝒢` be a sheaf of `𝒪_Y`-modules, and l
 A morphism between the restrictions of `𝒢` and `f_* ℱ` to the basis site attached to `B` extends
 uniquely to a global morphism `𝒢 ⟶ f_* ℱ`; equivalently, a compatible family of
 `𝒪_Y(V)`-linear maps `𝒢(V) ⟶ ℱ(f⁻¹(V))` for `V ∈ B` comes from a unique `f`-map. -/
-@[stacks 009W]
-#check
-  BasisSiteSheaf.moduleRestrictionHomEquiv hB 𝒢 ((f _*).obj ℱ)
 
 end
 

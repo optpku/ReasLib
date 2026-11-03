@@ -17,8 +17,3 @@ import StacksCheckRecall
 @stack 02M7
 -/
 
-@[stacks 02M7 "localization of the canonical nowhere-dense submodule"]
-#check @Module.embeddedPrimeFreeSubmodule.localized_away_eq
-
-@[stacks 02M7 "localization of the embedded-prime-free quotient"]
-#check @Module.embeddedPrimeFreeSubmodule.awayQuotientEquiv

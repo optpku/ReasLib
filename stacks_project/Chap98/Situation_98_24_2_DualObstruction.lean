@@ -31,6 +31,3 @@ end AlgebraicGeometry.GroupoidsOver
     (ξ : AlgebraicGeometry.GroupoidsOver.ObjectOverSpec X),
     X.p.Fiber (Over.mk ξ.toS))
 
-#check (AlgebraicGeometry.GroupoidsOver.DualObstruction :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S] (X : GroupoidsOver S)
-    [AlgebraicGeometry.GroupoidsOver.HasStrongRimSchlessinger X], Type (u + 1))

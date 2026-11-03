@@ -59,12 +59,6 @@ def precompExactResolutionMap (X : A) :
       (current ≫ target.cocomplex.d (degree + 1) (degree + 2)) cycle,
     ((source.exact_succ degree |>.map G).comp_descToInjective _ _).symm⟩
 
-/-- The exact-precomposition resolution comparison extends the mapped augmentation. -/
-@[reassoc]
-theorem precompExactResolutionMap_comm (X : A) :
-    G.map ((injectiveResolution X).ι.f 0) ≫ (precompExactResolutionMap G X).f 0 =
-      (injectiveResolution (G.obj X)).ι.f 0 := sorry
-
 /-- Exact precomposition induces a forward map from the derived composite to the
 derived functor evaluated on the image object, without preserving injective objects. -/
 def precompExactComparisonApp (F : B ⥤ C) [F.Additive] (degree : ℕ) (X : A) :
@@ -75,21 +69,5 @@ def precompExactComparisonApp (F : B ⥤ C) [F.Additive] (degree : ℕ) (X : A) 
           (injectiveResolution X).cocomplex).hom ≫
         (F.mapHomologicalComplex (ComplexShape.up ℕ)).map (precompExactResolutionMap G X)) ≫
     ((injectiveResolution (G.obj X)).isoRightDerivedObj F degree).inv
-
-/-- The forward comparison for exact precomposition is natural in the source object. -/
-@[reassoc]
-theorem precompExactComparison_naturality (F : B ⥤ C) [F.Additive]
-    (degree : ℕ) {X Y : A} (morphism : X ⟶ Y) :
-    ((G ⋙ F).rightDerived degree).map morphism ≫
-        precompExactComparisonApp G F degree Y =
-      precompExactComparisonApp G F degree X ≫ (G ⋙ F.rightDerived degree).map morphism :=
-  sorry
-
-/-- The natural forward comparison from deriving an exact precomposition to
-precomposing the derived functor. -/
-def precompExactComparison (F : B ⥤ C) [F.Additive] (degree : ℕ) :
-    (G ⋙ F).rightDerived degree ⟶ G ⋙ F.rightDerived degree where
-  app := precompExactComparisonApp G F degree
-  naturality _ _ morphism := precompExactComparison_naturality G F degree morphism
 
 end CategoryTheory.Functor.RightDerived

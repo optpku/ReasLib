@@ -31,11 +31,6 @@ namespace Surjective
 
 /- Lemma 100.5.5: Let X ⟶ Y ⟶ Z be morphisms of algebraic stacks. If
 X ⟶ Z is surjective so is Y ⟶ Z. -/
-@[stacks 06PN]
-#check (AlgebraicGeometry.AlgebraicStack.Surjective.of_comp :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [Surjective (f ≫ g)], Surjective g)
 
 end Surjective
 

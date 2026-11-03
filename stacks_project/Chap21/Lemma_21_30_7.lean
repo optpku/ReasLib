@@ -22,7 +22,5 @@ open CategoryTheory
 open CategoryTheory.GrothendieckTopology.TopologyComparison
 
 /- Lemma 21.30.7 (0EZE): `(V_n) ⇒ (V_(n + 1))`. -/
-@[stacks 0EZE]
-#check @Vanishing.localVanishing_succ
 
 end

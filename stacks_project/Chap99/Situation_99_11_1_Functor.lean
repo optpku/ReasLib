@@ -25,10 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.RelativePicard
 
-/-- The relative Picard functor is the fppf sheafification of the presheaf of
-Picard groups of scheme-valued fibers. -/
-abbrev functor {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B) :
-    Sheaf (SchemesOver.fppfTopology B) (Type (u + 1)) :=
-  AlgebraicGeometry.AlgebraicSpace.picardFunctor f
-
 end AlgebraicGeometry.AlgebraicSpace.RelativePicard

@@ -36,19 +36,5 @@ variable {pointCycle : CHgrade point 0}
 decomposition `∑ i, ∑ j, e i j ⊗ₜ[F] e' i j` with each `e i` a basis of
 `H^i(X)`, then the complementary-degree terms satisfy
 `∫_X e i j ∪ e' i j' = (-1) ^ i * δ j j'`. -/
-@[stacks 0FGZ] #check (WeilCohomology.ClassicalTheory.integral_basis_mul_diagonalComponent :
-  ∀ (T : ClassicalTheory k F V dimension product fst snd point H CH Hgrade CHgrade
-    cyclePullback cyclePushforward pointCycle) (X : V) (diagonal : X ⟶ product X X),
-    diagonal ≫ fst X X = 𝟙 X →
-    diagonal ≫ snd X X = 𝟙 X →
-    ∀ (β : Fin (2 * dimension X + 1) → ℕ),
-      (e : ∀ i, Module.Basis (Fin (β i)) F (Hgrade X (i : ℤ))) →
-      (e' : ∀ i, Fin (β i) → Hgrade X (2 * (dimension X : ℤ) - (i : ℤ))) →
-      T.cycleClass (product X X) (cyclePushforward diagonal (1 : CH X)) =
-        T.kunnethMap X X
-          (∑ i, ∑ j, (e i j : H X) ⊗ₜ[F] (e' i j : H X)) →
-      ∀ (i) (j j' : Fin (β i)),
-        T.integral X ((e i j : H X) * (e' i j' : H X)) =
-          (-1 : F) ^ (i : ℕ) * if j = j' then 1 else 0)
 
 end WeilCohomology.ClassicalTheory

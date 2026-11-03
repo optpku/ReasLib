@@ -18,6 +18,3 @@ morphisms glue uniquely through the localized Hom API.
 
 @[expose] public section
 
-#check @CategoryTheory.GrothendieckTopology.Cover.family_toSieve
-#check @CategoryTheory.GrothendieckTopology.LocalizedHom.coverSieve_overEquiv
-#check @CategoryTheory.GrothendieckTopology.LocalizedHom.existsUnique_of_compatible

@@ -30,14 +30,5 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.PreRelation
 
-/-- The restriction of a pre-relation along a morphism over the base. -/
-abbrev restrict {S : Scheme.{u}} {B : AlgebraicSpace S} {U U' : Over B}
-    (P : PreRelation U) (g : U' ⟶ U) : PreRelation U' :=
-  P.pullback g
-
 end AlgebraicGeometry.AlgebraicSpace.PreRelation
 
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.quotientSheafMap :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U U' : Over B}
-    (P : PreRelation U) (g : U' ⟶ U),
-    (P.restrict g).quotientSheaf ⟶ P.quotientSheaf)

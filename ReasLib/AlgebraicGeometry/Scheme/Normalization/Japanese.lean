@@ -27,8 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The normalization morphism of an integral Japanese scheme is finite. -/
-theorem isFinite_normalizationTo_of_isJapanese (X : Scheme.{u}) [IsIntegral X]
-    (hX : IsJapanese X) : IsFinite X.normalizationTo := sorry
-
 end AlgebraicGeometry.Scheme

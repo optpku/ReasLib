@@ -41,16 +41,6 @@ namespace Scheme
 
 namespace Etale
 
-/-- There exists a nonzero abelian sheaf on the big étale site that vanishes
-on spectra of fields, preserves directed affine limits, and sends thickenings
-to isomorphisms. -/
-theorem exists_nonzero_vanishingOnFields :
-    ∃ G : Sheaf Scheme.etaleTopology AddCommGrpCat.{u},
-      vanishesOnFields G ∧
-        Scheme.PreservesDirectedAffineLimits (G.obj ⋙ CategoryTheory.forget AddCommGrpCat.{u}) ∧
-        iso_map_of_isThickening G ∧
-        ¬ IsZero G := sorry
-
 end Etale
 
 end Scheme

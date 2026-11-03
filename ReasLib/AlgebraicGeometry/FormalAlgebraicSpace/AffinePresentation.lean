@@ -141,27 +141,7 @@ instance instYoneda {S : Scheme.{u}} (U : Over S)
     ⟨U, U, 𝟙 _, inv (pullback.fst (𝟙 (yoneda.obj U)) (𝟙 _)),
       inferInstance, inferInstance⟩⟩
 
-/-- An affine formal algebraic space is a formal algebraic space. -/
-instance instIsFormalAlgebraicSpace {S : Scheme.{u}}
-    (X : (Over S)ᵒᵖ ⥤ Type u) [IsAffine X] :
-    IsFormalAlgebraicSpace X := by
-  obtain ⟨Λ, hΛ, hdir, D, hD⟩ := IsAffine.exists_colimit (X := X)
-  have hrep : AlgebraicSpace.representableByAlgebraicSpaces (𝟙 X) := by
-    intro U ξ
-    exact isAlgebraicSpace_of_yoneda_iso (asIso (pullback.fst ξ (𝟙 X)))
-  refine ⟨hD.isSheaf, ?_, IsAffine.exists_presentation⟩
-  refine ⟨PUnit.{u + 1}, fun _ ↦ X, fun _ ↦ 𝟙 X,
-    fun _ ↦ ⟨Λ, hΛ, hdir, D, hD⟩, fun _ ↦ hrep, ?_, ?_⟩
-  · intro i ha U ξ
-    constructor
-    intro V φ hφ
-    exact MorphismProperty.RespectsIso.postcomp _ (pullback.fst ξ (𝟙 X)) φ hφ
-  · apply Presheaf.isLocallySurjective_of_surjective
-    intro T x
-    exact ⟨⟨PUnit.unit, x⟩, rfl⟩
-
 end IsAffine
-
 
 /-- An affine formal algebraic space is countably indexed when it admits an
 `ℕ`-indexed directed affine thickening presentation. -/
@@ -207,6 +187,5 @@ instance instYoneda {S : Scheme.{u}} (U : Over S)
     exists_nat_colimit := ⟨(Functor.const ℕ).obj U, const_affine_thickening_colimit U⟩ }
 
 end IsCountablyIndexedAffine
-
 
 end AlgebraicGeometry.AffineFormalAlgebraicSpace

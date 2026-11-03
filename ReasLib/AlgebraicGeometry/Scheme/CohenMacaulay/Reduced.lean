@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.CohenMacaulay
 
-/-- A reduced locally Noetherian scheme of topological Krull dimension at most `1` is
-Cohen–Macaulay. -/
-theorem of_isReduced_of_topologicalKrullDim_le_one
-    (X : Scheme.{u}) [IsReduced X] [IsLocallyNoetherian X]
-    (hdim : topologicalKrullDim X ≤ 1) :
-    Scheme.CohenMacaulay X := sorry
-
 end AlgebraicGeometry.Scheme.CohenMacaulay

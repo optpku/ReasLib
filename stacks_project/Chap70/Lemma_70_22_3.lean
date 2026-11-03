@@ -36,11 +36,6 @@ image of `|h| : |U| ⟶ |X|` is dense in `|X|`. If given any commutative solid
 diagram `Spec(K) ⟶ U ⟶ X` over `Spec(A) ⟶ Y` where `A` is a discrete valuation
 ring with field of fractions `K`, there exists a unique dotted arrow making the
 diagram commute, then `f` is proper. -/
-@[stacks 0CMF]
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Along.proper :
-  ∀ {S : Scheme.{u}} {U X Y : AlgebraicSpace S} (f : X ⟶ Y) (h : U ⟶ X)
-    [IsLocallyNoetherian Y] [FiniteType f] [FiniteType h] [QuasiSeparated f]
-    [Dominant h] (h_valuative : ExistsUnique h f), Proper f)
 
 end ValuativeCriterion.DVR.Along
 

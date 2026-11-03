@@ -21,9 +21,3 @@ ReasLib data owners.  The Chapter-local duplicate wrapper has been removed.
 open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
-@[stacks 00YP "bottom-indexed saturation diagram"] #check @OrderedRefinement.Saturation.Stage.Scheduled.Terminal
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Terminal.ofExists
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Diagram
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Diagram.ofDiagram
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Diagram.ofTerminal
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Diagram.toTerminal

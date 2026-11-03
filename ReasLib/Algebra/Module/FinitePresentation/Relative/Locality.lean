@@ -28,14 +28,6 @@ variable {R : Type u} {A : Type v} {M : Type w}
 variable [CommRing R] [CommRing A] [Algebra R A]
 variable [AddCommGroup M] [Module A M]
 
-/-- Stacks 065D: relative finite presentation is local on a finite family of principal opens
-whose defining elements generate the unit ideal. -/
-@[stacks 065D "principal-open locality of relative finite presentation"]
-theorem iff_localizationAway_unitIdeal
-    (s : Finset A) (hs : Ideal.span (s : Set A) = ⊤) :
-    Module.FinitePresentationRelativeTo R A M ↔
-      ∀ f : s, Module.FinitePresentationRelativeTo R (Localization.Away f.1)
-        (LocalizedModule.Away f.1 M) := sorry
 /- Proof strategy: the forward implication applies
 `finitePresentationRelativeTo_localizationAway_from_localizedBase` with the trivial source
 localization.  Conversely, recover finite type of `A/R` from the finite principal cover and use

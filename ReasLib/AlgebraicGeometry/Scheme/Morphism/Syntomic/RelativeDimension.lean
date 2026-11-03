@@ -29,10 +29,4 @@ class SyntomicOfRelativeDimension {X S : Scheme.{u}} (f : X ⟶ S) (d : ℕ) : P
   /-- Every fibre has local dimension `d` at each source point. -/
   fiberDimensionAt_eq (x : X) : f.fiberDimensionAt x = (d : WithBot ℕ∞)
 
-/-- A morphism is syntomic of relative dimension `d` exactly when it is syntomic and its local
-fibre dimension at every source point equals `d`. -/
-theorem syntomicOfRelativeDimension_iff {X S : Scheme.{u}} (f : X ⟶ S) (d : ℕ) :
-    SyntomicOfRelativeDimension f d ↔
-      Syntomic f ∧ ∀ x : X, f.fiberDimensionAt x = (d : WithBot ℕ∞) := sorry
-
 end AlgebraicGeometry

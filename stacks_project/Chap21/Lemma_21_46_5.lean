@@ -19,9 +19,5 @@ specialization in `ReasLib`; this file only records the tagged source entry.
 -/
 
 /- Lemma 21.46.5 (08H5): derived pullback preserves every fixed Tor-amplitude interval. -/
-@[stacks 08H5]
-#check @RingedSite.Hom.modulePullbackDerived_hasTorAmplitudeIn
-
-#check @RingedSite.Hom.modulePullbackDerived_hasFiniteTorDimension
 
 end

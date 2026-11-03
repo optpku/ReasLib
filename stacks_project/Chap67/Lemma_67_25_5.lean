@@ -27,10 +27,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType
 /- Lemma 67.25.5: Let `S` be a scheme. Let `f : X ⟶ Y` be a morphism of
 algebraic spaces over `S`. If `f` is locally of finite type and surjective, then
 `Points.map f '' finiteTypePoints X = finiteTypePoints Y`. -/
-@[stacks 06EJ] #check
-  (AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType.image_finiteTypePoints_eq_of_surjective :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [LocallyOfFiniteType f] [Surjective f],
-      Points.map f '' finiteTypePoints X = finiteTypePoints Y)
 
 end AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType

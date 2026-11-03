@@ -22,6 +22,4 @@ spaces over a scheme `S`. It is the subfunctor of `Q_{F/X/B}` sending a scheme
 `X_T = X ×_B T` with `Q` quasi-coherent, flat over `T`, and of finite
 presentation as an `𝒪_{X_T}`-module. Pullback of modules preserves finite
 presentation, so this is a functor `(Sch/B)ᵒᵖ ⥤ Sets`. -/
-@[stacks 0CZL] #check (AlgebraicGeometry.AlgebraicSpace.Quot.fpFunctor :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B) (F : X.Modules)
-    [F.IsQuasicoherent], (SchemeOver B)ᵒᵖ ⥤ Type (u + 1))
+

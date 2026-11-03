@@ -27,9 +27,4 @@ universe u
 
 /- Lemma 101.31.3: Let `X` be a locally Noetherian algebraic stack. Then the
 residual gerbe of `X` at `x` exists for every `x ∈ |X|`. -/
-@[stacks 0H22] #check
-  (AlgebraicGeometry.AlgebraicStack.IsResidualGerbe.exists_at :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
-      [AlgebraicStack.IsLocallyNoetherian X] (x : AlgebraicStack.Points X),
-    ∃ (Z : GroupoidsOver S) (_ : AlgebraicStack Z) (ι : Z ⟶ X),
-      AlgebraicStack.IsResidualGerbe ι x)
+

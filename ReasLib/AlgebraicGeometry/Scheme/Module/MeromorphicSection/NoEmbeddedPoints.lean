@@ -28,24 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Module.MeromorphicSection.NoEmbeddedPoints
 
-/-- On a locally Noetherian scheme without embedded points, the meromorphic-section sheaf of a
-quasicoherent module is isomorphic to the product of its pushed-forward generic-point stalks. -/
-theorem sheaf_isIsomorphic_genericPointStalkPushforwardProduct
-    (X : Scheme.{u}) [IsLocallyNoetherian X]
-    (hembedded : X.embeddedPoints = (∅ : Set X))
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent] :
-    IsIsomorphic
-      ((restrictionAlong X.toLocallyRingedSpace.toMeromorphicFunctionSheafHom).obj
-        (X.toLocallyRingedSpace.meromorphicSectionSheaf ℱ))
-      (genericPointStalkPushforwardProductModule X ℱ) := sorry
-
-/-- On a locally Noetherian scheme without embedded points, the meromorphic-section sheaf of a
-quasicoherent module is quasicoherent over the structure sheaf. -/
-theorem sheaf_isQuasicoherent
-    (X : Scheme.{u}) [IsLocallyNoetherian X]
-    (hembedded : X.embeddedPoints = (∅ : Set X))
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent] :
-    ((restrictionAlong X.toLocallyRingedSpace.toMeromorphicFunctionSheafHom).obj
-      (X.toLocallyRingedSpace.meromorphicSectionSheaf ℱ)).IsQuasicoherent := sorry
-
 end AlgebraicGeometry.Scheme.Module.MeromorphicSection.NoEmbeddedPoints

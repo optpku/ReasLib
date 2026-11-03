@@ -33,15 +33,7 @@ their homotopy category, and functorial realizations. -/
 #check @HomotopyCategory.Plus.termsIn
 #check @HomotopyCategory.Plus.TermsIn
 #check @HomotopyCategory.Plus.Injective.ι
-#check @HomotopyCategory.Plus.TermsIn.toCochain
-#check @CochainComplex.Plus.TermsIn.toHomotopy
-#check @CochainComplex.Plus.TermsIn.toHomotopyCompιIso
-#check @CochainComplex.InjectivePlus.toHomotopy
-#check @HomotopyCategory.Plus.Injective.toInjectivePlus
-#check @HomotopyCategory.Plus.Injective.fromInjectiveObject
-#check @HomotopyCategory.Plus.Injective.fromInjectiveObjectCompιIso
-#check @HomotopyCategory.Plus.Injective.fromInjectiveObject_map_bijective
-#check @HomotopyCategory.Plus.Injective.nonempty_fromInjectiveObject_fullyFaithful
+
 #check @HomotopyCategory.Plus.InjectiveResolutionFunctor
 
 end

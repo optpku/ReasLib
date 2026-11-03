@@ -51,14 +51,6 @@ noncomputable abbrev presheafStalkAdjunction
     TopCat.Presheaf.stalkFunctor C x ⊣ functor x ⋙ TopCat.Sheaf.forget C X :=
   @skyscraperSheafForgetAdjunction X x (fun _ ↦ Classical.dec _) C _ _ _
 
-/-- The classical skyscraper presheaf underlying `atPoint` is the pushforward from the one-point
-space. -/
-theorem presheaf_eq_pushforward {X : TopCat.{u}} {C : Type v} [Category.{u} C] [HasTerminal C]
-    (x : X) (A : C) :
-    (atPoint x A).presheaf =
-      (ofHom (ContinuousMap.const (TopCat.of PUnit) x)) _*
-        (atPoint (X := TopCat.of PUnit) PUnit.unit A).presheaf := sorry
-
 /-- At a specialization of its support point, the stalk of `atPoint x A` is canonically `A`. -/
 noncomputable def stalkIsoOfSpecializes {X : TopCat.{u}} (x : X) {C : Type v} [Category.{u} C]
     [HasTerminal C] [HasColimits C] (A : C) {x' : X} (h : x ⤳ x') :

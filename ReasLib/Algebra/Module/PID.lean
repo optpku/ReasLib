@@ -29,15 +29,6 @@ universe u v
 
 namespace Module
 
-/-- Lemma 15.125.9: a finite module over a principal ideal domain is a product of a finite free
-module and finitely many cyclic quotients by nonzero principal ideals. -/
-@[stacks 0ASV "Lemma 15.125.9, finite module decomposition over a PID"]
-theorem exists_equiv_free_prod_directSum_principalQuotients
-    {R : Type u} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
-    {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M] :
-    ∃ (r : ℕ) (ι : Type u) (_ : Fintype ι) (f : ι → R),
-      (∀ i, f i ≠ 0) ∧
-        Nonempty (M ≃ₗ[R] (Fin r →₀ R) × ⨁ i : ι, R ⧸ principalIdeal (f i)) := sorry
 -- Proof strategy: start from Mathlib's
 -- `Module.equiv_free_prod_directSum`, retain its finite torsion index and
 -- nonzero prime-power generators, and rewrite each cyclic ideal as

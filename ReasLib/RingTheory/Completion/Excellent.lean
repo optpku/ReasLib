@@ -25,15 +25,4 @@ open FieldExtension.Frobenius
 
 namespace IsRegularLocalRing
 
-/-- A regular local ring of prime characteristic whose residue field is finite over its
-Frobenius subfield is excellent if and only if its canonical maximal-ideal completion map
-is formally étale. -/
-@[stacks 0G68]
-theorem isExcellentRing_iff_algebraMap_formallyEtale
-    {A : Type u} [CommRing A] {p : ℕ} [Fact p.Prime] [CharP A p]
-    [IsRegularLocalRing A] [CharP (ResidueField A) p]
-    [FiniteDimensional (subfield p (ResidueField A)) (ResidueField A)] :
-    IsExcellentRing.{u, u} A ↔
-      Algebra.FormallyEtale A (AdicCompletion (maximalIdeal A) A) := sorry
-
 end IsRegularLocalRing

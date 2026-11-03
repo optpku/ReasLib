@@ -21,7 +21,3 @@ base map is `OrderedRefinement.Saturation.Stage.Scheduled.Step`.
 open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
-@[stacks 00YP "legacy scheduled successor"] #check @OrderedRefinement.Saturation.Stage.Scheduled.Step
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Step.fromBase
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Step.ofLocal
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Step.toExists

@@ -112,21 +112,6 @@ private theorem simple_module_double_centralizer_mul_apply
       ((IsSimpleModule.doubleCentralizerAlgEquiv (k := k) (A := A) (M := M)).map_mul a b)
   simpa [simple_module_double_centralizer_apply] using hmul
 
-/-- If the endomorphism ring of a nonzero module is central over k, then the coefficient
-division ring is central over k as well. -/
-private theorem endomorphism_ring_isCentral_of_central
-    {D : Type v} {M : Type v} [DivisionRing D] [AddCommGroup M] [Module D M] [Nontrivial M]
-    [Algebra k D] [Module k M] [IsScalarTower k D M]
-    [Algebra.IsCentral k (Module.End D M)] :
-    Algebra.IsCentral k D := by
-  sorry
-/-- If L = Module.End A M for a simple A-module M, then L is central over k whenever A
-is central over k. -/
-private theorem moduleEnd_isCentral
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] [Algebra.IsCentral k A] :
-    Algebra.IsCentral k (Module.End A M) := by
-  sorry
 /-- The algebra map h : B →ₐ[k] A induces a left B-action on the simple A-module M. -/
 private noncomputable def algHom_action_to_End
     {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
@@ -217,56 +202,6 @@ private noncomputable instance tensor_twist_module_inst
   tensor_twist_module (k := k) (A := A) (B := B) (M := M) h
 
 omit [IsSimpleRing B] in
-/-- The wrapped R-module is compatible with the original k-vector-space structure on M. -/
-private theorem tensor_twist_isScalarTower
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] (h : B →ₐ[k] A) :
-    IsScalarTower k (TensorProduct k B (Module.End A M))
-      (TensorTwist (A := A) (B := B) (M := M) h) := by
-  sorry
-/-- On a pure tensor, the wrapped R-action attached to h is still m ↦ l ((h b) • m). -/
-private theorem tensor_twist_tmul_smul_apply
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] (h : B →ₐ[k] A)
-    (b : B) (l : Module.End A M) (m : TensorTwist (A := A) (B := B) (M := M) h) :
-    letI : Module (TensorProduct k B (Module.End A M))
-        (TensorTwist (A := A) (B := B) (M := M) h) :=
-      tensor_twist_module (k := k) (A := A) (B := B) (M := M) h
-    ((b ⊗ₜ[k] l : TensorProduct k B (Module.End A M)) • m) = l ((h b : A) • m) := by
-  sorry
-/-- The left tensor generator acts on the wrapped module through the original B-action. -/
-private theorem tensor_twist_includeLeft_apply
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] (h : B →ₐ[k] A)
-    (b : B) (m : TensorTwist (A := A) (B := B) (M := M) h) :
-    letI : Module (TensorProduct k B (Module.End A M))
-        (TensorTwist (A := A) (B := B) (M := M) h) :=
-      tensor_twist_module (k := k) (A := A) (B := B) (M := M) h
-    ((Algebra.TensorProduct.includeLeft :
-        B →ₐ[k] TensorProduct k B (Module.End A M)) b) • m =
-      (h b : A) • m := by
-  dsimp [tensor_twist_module, TensorTwist]
-  simpa [Algebra.TensorProduct.includeLeft_apply] using
-    tensor_twist_tmul_smul_apply (k := k) (A := A) (B := B) (M := M) h b
-      (1 : Module.End A M) m
-
-omit [IsSimpleRing B] in
-/-- The right tensor generator acts on the wrapped module by evaluation of Module.End A M. -/
-private theorem tensor_twist_includeRight_apply
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] (h : B →ₐ[k] A)
-    (l : Module.End A M) (m : TensorTwist (A := A) (B := B) (M := M) h) :
-    letI : Module (TensorProduct k B (Module.End A M))
-        (TensorTwist (A := A) (B := B) (M := M) h) :=
-      tensor_twist_module (k := k) (A := A) (B := B) (M := M) h
-    ((Algebra.TensorProduct.includeRight :
-        Module.End A M →ₐ[k] TensorProduct k B (Module.End A M)) l) • m = l m := by
-  sorry
-
-
-
-
-omit [IsSimpleRing B] in
 /-- The wrapped R-module is finite because its underlying k-vector space is still M. -/
 private theorem tensor_twist_module_finite
     {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
@@ -282,63 +217,6 @@ private theorem tensor_twist_module_finite
     simpa [TensorTwist]
   exact Module.Finite.of_restrictScalars_finite k R (TensorTwist (A := A) (B := B) (M := M) h)
 
-omit [IsSimpleRing B] in
-/-- An R-linear equivalence between the g- and f-twists already commutes with the
-right-factor action of Module.End A M. -/
-private theorem intertwiner_restricts_to_moduleEnd_map_smul
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M]
-    (f g : B →ₐ[k] A)
-    (φ :
-      TensorTwist (A := A) (B := B) (M := M) g ≃ₗ[TensorProduct k B (Module.End A M)]
-        TensorTwist (A := A) (B := B) (M := M) f) :
-    ∀ l : Module.End A M, ∀ m : M, φ (l • m) = l • φ m := by
-  intro l m
-  let m' : TensorTwist (A := A) (B := B) (M := M) g := m
-  change φ (l m') = l (φ m')
-  have hsmul :=
-    φ.map_smul
-      ((Algebra.TensorProduct.includeRight :
-          Module.End A M →ₐ[k] TensorProduct k B (Module.End A M)) l) m'
-  calc
-    φ (l m') = φ (((Algebra.TensorProduct.includeRight :
-        Module.End A M →ₐ[k] TensorProduct k B (Module.End A M)) l) • m') := by
-      rw [(tensor_twist_includeRight_apply (k := k) (A := A) (B := B) (M := M) g l m').symm]
-    _ = ((Algebra.TensorProduct.includeRight :
-        Module.End A M →ₐ[k] TensorProduct k B (Module.End A M)) l) • φ m' := hsmul
-    _ = l (φ m') := by
-      rw [tensor_twist_includeRight_apply (k := k) (A := A) (B := B) (M := M) f l (φ m')]
-
-/-- An R-linear equivalence between the two twists becomes an L-linear automorphism of the
-underlying simple A-module M. -/
-private noncomputable def intertwiner_restricts_to_moduleEnd
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M]
-    (f g : B →ₐ[k] A)
-    (φ :
-      TensorTwist (A := A) (B := B) (M := M) g ≃ₗ[TensorProduct k B (Module.End A M)]
-        TensorTwist (A := A) (B := B) (M := M) f) :
-    M ≃ₗ[Module.End A M] M :=
-  { toFun := φ
-    invFun := φ.symm
-    left_inv := φ.left_inv
-    right_inv := φ.right_inv
-    map_add' := φ.map_add
-    map_smul' := intertwiner_restricts_to_moduleEnd_map_smul
-      (k := k) (A := A) (B := B) (M := M) f g φ }
-
-omit [IsSimpleRing B] in
-/-- An R-linear equivalence between the two twists produces the conjugating unit in A. -/
-private theorem intertwiner_to_conjugating_unit
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M]
-    (f g : B →ₐ[k] A)
-    (φ :
-      TensorTwist (A := A) (B := B) (M := M) g ≃ₗ[TensorProduct k B (Module.End A M)]
-        TensorTwist (A := A) (B := B) (M := M) f) :
-    ∃ x : Aˣ,
-      f = (MulSemiringAction.toAlgEquiv k A (toConjAct x)).toAlgHom.comp g := by
-  sorry
 /-- If A and A' are simple k-algebras and one of them is finite-dimensional and central
 over k, then the tensor product A ⊗[k] A' is simple. -/
 private theorem isSimpleRing_tensorProduct_of_finite_central_factor
@@ -357,57 +235,14 @@ private theorem isSimpleRing_tensorProduct_of_finite_central_factor
       isSimpleRing_tensorProduct_of_finite_central_left_factor (k := k)
     exact IsSimpleRing.of_ringEquiv (Algebra.TensorProduct.comm k A₂ A₁).toRingEquiv h'
 
-/-- **Skolem-Noether theorem**: if A is a finite central simple k-algebra, B is a simple
-k-algebra, and f g : B →ₐ[k] A are k-algebra homomorphisms, then f and g are conjugate
-by a unit of A. -/
-@[stacks 074Q]
-theorem skolemNoether (f g : B →ₐ[k] A) :
-    ∃ x : Aˣ,
-      f = (MulSemiringAction.toAlgEquiv k A (toConjAct x)).toAlgHom.comp g := by
-  sorry
-
 section
 
 variable {A' : CSA.{u, v} k}
-
-/-- Every automorphism of a finite central simple algebra is conjugation by a unit. -/
-theorem autInner (σ : A' ≃ₐ[k] A') :
-    ∃ x : A'ˣ, σ = MulSemiringAction.toAlgEquiv k A' (toConjAct x) := by
-  rcases A'.skolemNoether σ.toAlgHom (AlgHom.id k A') with ⟨x, hx⟩
-  refine ⟨x, ?_⟩
-  ext a
-  simpa [AlgHom.comp_apply] using DFunLike.congr_fun hx a
 
 /-- The canonical conjugation automorphism acts by x * a * x⁻¹. -/
 lemma autInner_apply (x : A'ˣ) (a : A') :
     MulSemiringAction.toAlgEquiv k A' (toConjAct x) a = ↑x * a * ↑(x⁻¹) := by
   simp [ConjAct.units_smul_def]
-
-/-- **Skolem-Noether corollary**: any k-algebra automorphism of a finite central simple
-k-algebra is inner. -/
-@[stacks 074R]
-theorem algEquiv_isInner (σ : A' ≃ₐ[k] A') :
-    ∃ x : A'ˣ, ∀ a : A', σ a = ↑x * a * ↑(x⁻¹) := by
-  rcases autInner σ with ⟨x, hx⟩
-  refine ⟨x, ?_⟩
-  intro a
-  rw [hx]
-  simpa using autInner_apply (k := k) x a
-
-/-- Every k-algebra automorphism of a full matrix algebra over a field is inner. -/
-theorem matrix_algEquiv_isInner (n : ℕ)
-    (σ : Matrix (Fin n) (Fin n) k ≃ₐ[k] Matrix (Fin n) (Fin n) k) :
-    ∃ x : (Matrix (Fin n) (Fin n) k)ˣ,
-      ∀ M : Matrix (Fin n) (Fin n) k,
-        σ M = (x : Matrix (Fin n) (Fin n) k) * M * (↑(x⁻¹) : Matrix (Fin n) (Fin n) k) := by
-  cases n with
-  | zero =>
-      refine ⟨1, fun M ↦ ?_⟩
-      exact Subsingleton.elim _ _
-  | succ n =>
-      let A : CSA.{u, u} k := .mk (AlgCat.of k (Matrix (Fin (n + 1)) (Fin (n + 1)) k))
-      change A ≃ₐ[k] A at σ
-      simpa [A] using algEquiv_isInner σ
 
 end
 

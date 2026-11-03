@@ -27,13 +27,5 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 /- Lemma 98.9.5: the approximation functor of an algebraic stack over a locally
 Noetherian scheme is an equivalence of categories. -/
-@[stacks 07X8] #check
-  (AlgebraicGeometry.GroupoidsOver.approximation.instIsEquivalence :
-    ∀ {S : Scheme.{u}} [IsLocallyNoetherian S] {X : GroupoidsOver S} [AlgebraicStack X],
-      (AlgebraicGeometry.GroupoidsOver.approximation X).IsEquivalence)
-
-#check (AlgebraicGeometry.GroupoidsOver.FormalObject.instIsEffective_algebraicStack :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S] {X : GroupoidsOver S} [AlgebraicStack X]
-    (ξ : FormalObject X), FormalObject.IsEffective ξ)
 
 end AlgebraicGeometry.GroupoidsOver

@@ -40,12 +40,6 @@ variable [HasDerivedCategory (SequentialInverseSystem C)]
 variable [IsGrothendieckAbelian.{w} (SequentialInverseSystem C)]
 variable [HasLimitsOfShape ℕᵒᵖ C]
 
-/-- The degree-`p` cohomology object of the canonical total right derived inverse limit of `K`. -/
-@[stacks 07KY, stacks 08U5 "cohomology of the canonical derived inverse limit"]
-abbrev cohomology
-    (K : DerivedCategory (SequentialInverseSystem C)) (p : ℤ) : C :=
-  (DerivedCategory.homologyFunctor C p).obj ((functor C).obj K)
-
 end
 
 end DerivedLimit
@@ -55,20 +49,6 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
   [HasLimitsOfShape ℕᵒᵖ C]
 
 namespace IsDerivedLimit
-
-/-- Lemma 15.87.10 (Stacks 07KY): compatibility form of the cohomology Milnor short exact
-sequence for a legacy `IsDerivedLimit` witness. -/
-@[stacks 07KY, stacks 08U5]
-theorem cohomologyShortExact
-    {Ksys : SequentialInverseSystem (DerivedCategory C)} {Klim : DerivedCategory C}
-    (hKlim : IsDerivedLimit Ksys Klim) (p : ℤ) :
-    ∃ (ι : DerivedLimit.R1
-        (Ksys ⋙ DerivedCategory.homologyFunctor C (p - 1)) ⟶
-        (DerivedCategory.homologyFunctor C p).obj Klim)
-      (π : (DerivedCategory.homologyFunctor C p).obj Klim ⟶
-        limit (Ksys ⋙ DerivedCategory.homologyFunctor C p))
-      (h : ι ≫ π = 0),
-      (ShortComplex.mk ι π h).ShortExact := sorry
 
 end IsDerivedLimit
 

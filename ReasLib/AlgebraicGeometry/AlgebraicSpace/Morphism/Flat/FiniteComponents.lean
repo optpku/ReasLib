@@ -27,14 +27,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace HasFiniteIrreducibleComponentsOnCompactOpens
 
-/-- A flat locally-of-finite-type morphism pulls back the property that
-algebraic spaces have finitely many irreducible components on compact opens. -/
-theorem of_flat_locallyOfFiniteType {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [Flat f] [LocallyOfFiniteType f]
-    [HasFiniteIrreducibleComponentsOnCompactOpens Y] :
-    HasFiniteIrreducibleComponentsOnCompactOpens X :=
-  sorry
-
 end HasFiniteIrreducibleComponentsOnCompactOpens
 
 end AlgebraicGeometry.AlgebraicSpace

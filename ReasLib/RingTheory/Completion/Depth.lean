@@ -25,12 +25,4 @@ universe u
 
 namespace AdicCompletion
 
-/-- Lemma 15.43.2 (07NW): a Noetherian local ring and its maximal-ideal adic completion have the
-same depth. -/
-@[stacks 07NW "depth and maximal-ideal completion"]
-theorem moduleDepth_eq (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] :
-    moduleDepth A A =
-      moduleDepth (AdicCompletion (maximalIdeal A) A)
-        (AdicCompletion (maximalIdeal A) A) := sorry
-
 end AdicCompletion

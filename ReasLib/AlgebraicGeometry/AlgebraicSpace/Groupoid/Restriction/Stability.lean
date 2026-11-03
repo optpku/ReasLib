@@ -32,30 +32,4 @@ namespace AlgebraicGeometry.GroupoidAlgebraicSpace
 variable {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
   {U' : Over B} (g : U' ⟶ G.U)
 
-/-- If the source map, target map, and restriction morphism are locally of finite type,
-then both structure maps of the restricted groupoid are locally of finite type. -/
-theorem restrictionLocallyOfFiniteType
-    [AlgebraicSpace.LocallyOfFiniteType G.s.left]
-    [AlgebraicSpace.LocallyOfFiniteType G.t.left]
-    [AlgebraicSpace.LocallyOfFiniteType g.left] :
-    AlgebraicSpace.LocallyOfFiniteType (G.pullback g).s.left ∧
-      AlgebraicSpace.LocallyOfFiniteType (G.pullback g).t.left := sorry
-
-/-- If the source map, target map, and restriction morphism are locally of finite
-presentation, then both structure maps of the restricted groupoid are locally of
-finite presentation. -/
-theorem restrictionLocallyOfFinitePresentation
-    [AlgebraicSpace.LocallyOfFinitePresentation G.s.left]
-    [AlgebraicSpace.LocallyOfFinitePresentation G.t.left]
-    [AlgebraicSpace.LocallyOfFinitePresentation g.left] :
-    AlgebraicSpace.LocallyOfFinitePresentation (G.pullback g).s.left ∧
-      AlgebraicSpace.LocallyOfFinitePresentation (G.pullback g).t.left := sorry
-
-/-- If the source map, target map, and restriction morphism are flat, then both
-structure maps of the restricted groupoid are flat. -/
-theorem restrictionFlat [AlgebraicSpace.Flat G.s.left] [AlgebraicSpace.Flat G.t.left]
-    [AlgebraicSpace.Flat g.left] :
-    AlgebraicSpace.Flat (G.pullback g).s.left ∧
-      AlgebraicSpace.Flat (G.pullback g).t.left := sorry
-
 end AlgebraicGeometry.GroupoidAlgebraicSpace

@@ -28,8 +28,4 @@ universe u v
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.SyntomicCovering :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X : AlgebraicGeometry.AlgebraicSpace S}
-    {ι : Type v}, (ι → CategoryTheory.Over X) → Prop)
-
 end AlgebraicGeometry.AlgebraicSpace

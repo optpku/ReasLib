@@ -21,7 +21,4 @@ compatibility laws.
 @[stacks 01FH "deleted-index permutation for the alternating Cech differential"]
 #check @Equiv.Perm.deleteAt
 
-#check @Equiv.Perm.deleteAt_comp_succAbove
-#check @Equiv.Perm.deleteAt_sign
-
 end

@@ -30,28 +30,8 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.completionAlong
 
-/-- The canonical morphism from the reduced induced closed-subspace structure
-on `T` into the completion along `T`. -/
-def fromReduced {S : Scheme.{u}} {X : AlgebraicSpace S} (T : Closeds (Points X)) :
-    (ClosedSubspaceStructure.reduced T).space.functorOfPoints ⟶ completionAlong X T :=
-  reducedι T
-
 end AlgebraicGeometry.AlgebraicSpace.completionAlong
 
 namespace AlgebraicGeometry.FormalAlgebraicSpace
-
-/-- The canonical reduction of `completionAlong X T` is the reduced induced
-closed subspace of `X` corresponding to `T`. -/
-instance instReduction_completionAlong {S : Scheme.{u}}
-    (X : AlgebraicSpace S) (T : Closeds (Points X)) :
-    Reduction (AlgebraicSpace.completionAlong X T) where
-  space := AlgebraicSpace.ReducedClosed.Space.space X T
-  ι := AlgebraicSpace.completionAlong.reducedι T
-  isReduced := AlgebraicSpace.ReducedClosed.Construction.actual_reduced X T
-  representable := AlgebraicSpace.completionAlong.fromReduced_representable T
-  isThickening := fun {_} ξ ↦
-    AlgebraicSpace.completionAlong.fromReduced_isThickening T
-      (AlgebraicSpace.completionAlong.fromReduced_representable T) ξ
-  liftUnique := AlgebraicSpace.completionAlong.fromReduced_liftUnique T
 
 end AlgebraicGeometry.FormalAlgebraicSpace

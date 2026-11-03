@@ -32,27 +32,4 @@ namespace AlgebraicGeometry.RingedSpace
 
 variable {X : RingedSpace.{u}}
 
-/-- An invertible module sheaf is finite locally free of rank one when all stalk rings are
-local. -/
-@[stacks 0B8M "converse"]
-theorem rankOne_of_isInvertible
-    (L : RingedSpace.Modules X) [isInvertibleObject L]
-    (hlocal : ∀ x : X, IsLocalRing (X.presheaf.stalk x)) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank 1 L := sorry
-
-/-- On a ringed space with local stalk rings, finite local freeness of rank one is equivalent to
-tensor invertibility. -/
-@[stacks 0B8M "equivalence"]
-theorem rankOne_iff_isInvertible
-    (L : RingedSpace.Modules X)
-    (hlocal : ∀ x : X, IsLocalRing (X.presheaf.stalk x)) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank 1 L ↔ isInvertibleObject L := sorry
-
-/-- The right-tensor convention for invertibility yields the same rank-one conclusion on a
-ringed space with local stalk rings. -/
-theorem rankOne_of_tensorRightEquivalence
-    (L : RingedSpace.Modules X) [Functor.IsEquivalence (tensorRight L)]
-    (hlocal : ∀ x : X, IsLocalRing (X.presheaf.stalk x)) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank 1 L := sorry
-
 end AlgebraicGeometry.RingedSpace

@@ -22,8 +22,6 @@ The reusable localized-pullback theorem and its canonical right comparison map a
 @[expose] public section
 
 /- @stack 01Z8 -/
-@[stacks 01Z8 "Lemma 15.5.3"]
-#check @CategoryTheory.IsPullback.localizationAway
 
 #check @CategoryTheory.IsPullback.localizationAwayRightMap
-#check @CategoryTheory.IsPullback.localizationAwayRightMap_algebraMap_apply
+

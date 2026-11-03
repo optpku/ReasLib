@@ -34,8 +34,6 @@ category StructuredArrow V u. -/
 
 variable (X Y : StructuredArrow V u) (f : X ⟶ Y)
 
-#check (CategoryTheory.StructuredArrow.homEquiv X Y :
-    (X ⟶ Y) ≃ {g : X.right ⟶ Y.right // X.hom ≫ u.map g = Y.hom})
 #check (X.right : C)
 #check (X.hom : V ⟶ u.obj X.right)
 variable (rightMap : X.right ⟶ Y.right) (triangle : X.hom ≫ u.map rightMap = Y.hom)

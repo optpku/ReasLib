@@ -65,25 +65,6 @@ def IsCohomologicalDescent
 
 namespace IsCohomologicalDescent
 
-/-- Cohomological descent identifies a specified total-cohomology object with cohomology at the
-augmentation point in every degree. -/
-theorem isIsomorphic
-    {ℱ : A.right.Sheaf AddCommGrpCat.{u}}
-    {totalCohomology : ℕ → AddCommGrpCat.{u}}
-    (h : A.IsCohomologicalDescent ℱ totalCohomology) (n : ℕ) :
-    IsIsomorphic (totalCohomology n) (ℱ.H' n (⊤ : Opens A.right)) := sorry
-
-/-- If a spectral sequence abuts to a proposed total cohomology satisfying descent, then it
-abuts to sheaf cohomology at the augmentation point. -/
-theorem abutsTo
-    {ℱ : A.right.Sheaf AddCommGrpCat.{u}}
-    {totalCohomology : ℕ → AddCommGrpCat.{u}}
-    {E : CohomologicalSpectralSequenceNat AddCommGrpCat.{u} 1}
-    (h : A.IsCohomologicalDescent ℱ totalCohomology)
-    (hE : CohomologicalSpectralSequenceNat.AbutsTo E totalCohomology) :
-    CohomologicalSpectralSequenceNat.AbutsTo E
-      (fun n ↦ ℱ.H' n (⊤ : Opens A.right)) := sorry
-
 end IsCohomologicalDescent
 
 end BaseCohomology
@@ -101,60 +82,16 @@ def IsPageOne
 
 namespace IsPageOne
 
-/-- The page-one property gives the degreewise pullback-cohomology identification at `(p, q)`. -/
-theorem isIsomorphic
-    {ℱ : A.right.Sheaf AddCommGrpCat.{u}}
-    {E : CohomologicalSpectralSequenceNat AddCommGrpCat.{u} 1}
-    (h : A.IsPageOne ℱ E) (p q : ℕ) :
-    IsIsomorphic ((E.page 1).X (p, q)) (A.degreeCohomology ℱ p q) := sorry
-
 end IsPageOne
 
 end PageOne
 
 section DescentSpectralSequence
 
-/-- A descent spectral sequence for an augmented simplicial space has degreewise pullback
-cohomology as its `E₁` page and, after cohomological descent, abuts directly to sheaf
-cohomology at the augmentation point. -/
-@[stacks 02N9 "augmented-simplicial-space descent spectral sequence predicate"]
-def IsDescentSpectralSequence
-    (ℱ : A.right.Sheaf AddCommGrpCat.{u})
-    (E : CohomologicalSpectralSequenceNat AddCommGrpCat.{u} 1) : Prop :=
-  A.IsPageOne ℱ E ∧
-    CohomologicalSpectralSequenceNat.AbutsTo E
-      (fun n ↦ ℱ.H' n (⊤ : Opens A.right))
-
 namespace IsDescentSpectralSequence
 
 variable {ℱ : A.right.Sheaf AddCommGrpCat.{u}}
 variable {E : CohomologicalSpectralSequenceNat AddCommGrpCat.{u} 1}
-
-/-- A descent spectral sequence has the required degreewise pullback-cohomology `E₁` page. -/
-theorem pageOne (h : A.IsDescentSpectralSequence ℱ E) :
-    A.IsPageOne ℱ E := sorry
-
-/-- A descent spectral sequence abuts directly to sheaf cohomology at the augmentation point. -/
-theorem abutsTo (h : A.IsDescentSpectralSequence ℱ E) :
-    CohomologicalSpectralSequenceNat.AbutsTo E
-      (fun n ↦ ℱ.H' n (⊤ : Opens A.right)) := sorry
-
-/-- Assemble a descent spectral sequence from its page-one identification and direct
-base-cohomology abutment. -/
-theorem of
-    (hPageOne : A.IsPageOne ℱ E)
-    (hAbutsTo : CohomologicalSpectralSequenceNat.AbutsTo E
-      (fun n ↦ ℱ.H' n (⊤ : Opens A.right))) :
-    A.IsDescentSpectralSequence ℱ E := sorry
-
-/-- Assemble a descent spectral sequence from an abutment to a proposed total cohomology and a
-cohomological-descent comparison for that total cohomology. -/
-theorem of_total
-    (hPageOne : A.IsPageOne ℱ E)
-    {totalCohomology : ℕ → AddCommGrpCat.{u}}
-    (hAbutsTo : CohomologicalSpectralSequenceNat.AbutsTo E totalCohomology)
-    (hDescent : A.IsCohomologicalDescent ℱ totalCohomology) :
-    A.IsDescentSpectralSequence ℱ E := sorry
 
 end IsDescentSpectralSequence
 

@@ -32,13 +32,4 @@ namespace CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Global sections of abelian-group-valued sheaves are additive whenever the global sections
-functor exists. -/
-@[stacks 0D6H "additivity of abelian-sheaf global sections"]
-instance globalSections_additive
-    (J : GrothendieckTopology C)
-    [HasWeakSheafify J AddCommGrpCat.{w}]
-    [HasGlobalSectionsFunctor J AddCommGrpCat.{w}] :
-    (Γ J AddCommGrpCat.{w}).Additive := sorry
-
 end CategoryTheory.Sheaf

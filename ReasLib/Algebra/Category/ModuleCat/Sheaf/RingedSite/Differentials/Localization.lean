@@ -49,15 +49,4 @@ abbrev localized (phi : O₁ ⟶ O₂) (U : C) :
     SheafOfModules (ringSheaf (J.over U) (O₂.over U)) :=
   relativeDifferentials (localizedMap phi U)
 
-/-- Lemma 18.33.6 (04BO): restriction of relative differentials to a slice
-site is isomorphic to the relative differentials of the restricted ring
-morphism. -/
-@[stacks 04BO]
-theorem over_isIsomorphic (phi : O₁ ⟶ O₂) (U : C) :
-    IsIsomorphic
-      ((SheafOfModules.toSheaf ((ringSheaf J O₂).over U)).obj
-        ((relativeDifferentials phi).over U))
-      ((SheafOfModules.toSheaf
-        (ringSheaf (J.over U) (O₂.over U))).obj (localized phi U)) := sorry
-
 end SheafOfModules.RingedSite.RelativeDifferentials

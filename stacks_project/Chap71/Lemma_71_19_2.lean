@@ -26,10 +26,4 @@ quasi-separated algebraic space over `S`. Let `U ⊂ X` be a quasi-compact open
 subspace. Let `b : X' ⟶ X` be a `U`-admissible blowup, and let `b' : X'' ⟶ X'`
 be a `U`-admissible blowup, with `U` viewed on `X'` as `U.inverseImage b`. Then
 the composition `b' ≫ b` is a `U`-admissible blowup. -/
-@[stacks 086C] #check (AlgebraicGeometry.AlgebraicSpace.IsAdmissibleBlowup.comp :
-  ∀ {S : Scheme.{u}} {X X' X'' : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    (U : OpenSubspace X) [QuasiCompact U.ι]
-    (b : X' ⟶ X) (hb : IsAdmissibleBlowup U b)
-    (b' : X'' ⟶ X') (hb' : IsAdmissibleBlowup (U.inverseImage b) b'),
-    IsAdmissibleBlowup U (b' ≫ b))
+

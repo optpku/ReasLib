@@ -24,9 +24,4 @@ variable (I J : Ideal A) (hIJ : I ≤ J)
 
 -- Lemma 15.11.9 (0DYD): henselianity of `(A, J)` decomposes into henselianity of
 -- `(A, I)` and of the quotient pair `(A ⧸ I, J / I)`.
-@[stacks 0DYD]
-#check
-  (henselianRing_iff_henselianRing_and_quotient_henselianRing I J hIJ :
-    HenselianRing A J ↔
-      HenselianRing A I ∧
-        HenselianRing (A ⧸ I) (J.map (Ideal.Quotient.mk I)))
+

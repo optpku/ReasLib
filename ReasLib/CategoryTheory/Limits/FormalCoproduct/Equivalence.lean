@@ -40,11 +40,4 @@ def TautologicallyEquivalent (𝒰 : FormalCoproduct.{w₁} C)
     (∀ i : 𝒰.I, Nonempty (𝒰.obj i ≅ 𝒱.obj (α i))) ∧
       ∀ j : 𝒱.I, Nonempty (𝒱.obj j ≅ 𝒰.obj (β j))
 
-/-- Tautological equivalence is characterized by componentwise-isomorphic maps in both
-directions. -/
-theorem tautologicallyEquivalent_iff {𝒰 𝒱 : FormalCoproduct.{w} C} :
-    TautologicallyEquivalent 𝒰 𝒱 ↔
-      ∃ f : 𝒰 ⟶ 𝒱, ∃ g : 𝒱 ⟶ 𝒰,
-        (∀ i : 𝒰.I, IsIso (f.φ i)) ∧ ∀ j : 𝒱.I, IsIso (g.φ j) := sorry
-
 end CategoryTheory.Limits.FormalCoproduct

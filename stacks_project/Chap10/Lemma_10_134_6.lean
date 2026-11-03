@@ -22,8 +22,6 @@ same-universe conormal module directly.  `Lift` is the universe-polymorphic
 formalization of that degree-one term, so the ReasLib statement is strictly
 more reusable while expressing the same concentration phenomenon. -/
 
-@[stacks 07BP "(1), surjective naive cotangent complex"]
-#check @Algebra.NaiveCotangent.Surjective.homotopyEquivSingleOne
 #check @Algebra.Extension.NaiveCotangent.liftEquiv
 
 @[stacks 07BP "(2), first cotangent homology"]

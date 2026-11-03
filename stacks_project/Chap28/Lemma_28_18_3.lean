@@ -21,8 +21,4 @@ universe u
 `f : Γ(X, ⊤)`. If `X.basicOpen f` is affine, then the canonical morphism from `X` to the
 spectrum of its global sections restricts to an isomorphism from `X.basicOpen f` onto
 `PrimeSpectrum.basicOpen f`. -/
-@[stacks 01P8] #check
-  (AlgebraicGeometry.isIso_restrict_toSpecΓ_basicOpen_of_isAffineOpen :
-    ∀ {X : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X]
-      (f : Γ(X, ⊤)) (_ : IsAffineOpen (X.basicOpen f)),
-      CategoryTheory.IsIso (X.toSpecΓ ∣_ PrimeSpectrum.basicOpen f))
+

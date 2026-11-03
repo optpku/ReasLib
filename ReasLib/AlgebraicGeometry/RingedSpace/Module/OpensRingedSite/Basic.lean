@@ -30,11 +30,6 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace
 
-/-- The commutative ringed site of opens of a ringed space, equipped with its structure sheaf. -/
-@[stacks 03DF "opens ringed site"]
-abbrev opensRingedSite (X : RingedSpace.{u}) :=
-  RingedSite.ofCommRingSheaf (Opens.grothendieckTopology X) X.sheaf
-
 namespace OpensRingedSite
 
 -- Expose the definitionally equal slice topology directly. The certificates below

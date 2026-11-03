@@ -36,37 +36,9 @@ variable {C : Type u} [Category.{v} C] [HasZeroObject C]
 
 namespace IsFinite
 
-/-- Finite filtrations are invariant under isomorphism of filtered objects. -/
-@[stacks 05S1 "finite filtered biproducts"]
-instance closedUnderIsomorphisms :
-    ObjectProperty.IsClosedUnderIsomorphisms
-      (IsFinite : ObjectProperty (FilteredObject C)) := sorry
-
-/-- Finite filtrations are closed under binary products of filtered objects. -/
-@[stacks 05S1 "finite filtered biproducts"]
-instance closedUnderBinaryProducts
-    [Preadditive C] [HasBinaryBiproducts C] :
-    ObjectProperty.IsClosedUnderBinaryProducts
-      (IsFinite : ObjectProperty (FilteredObject C)) := sorry
-
 end IsFinite
 
 namespace Finite
-
-/-- Finite filtered objects inherit binary products from filtered objects. -/
-@[stacks 05S1 "finite filtered biproducts"]
-noncomputable instance hasBinaryProducts
-    [Preadditive C] [HasBinaryBiproducts C] :
-    HasBinaryProducts (FilteredObject.Finite.category C) :=
-  inferInstance
-
-/-- Finite filtered objects inherit binary biproducts from their canonical preadditive and
-binary-product structures. -/
-@[stacks 05S1 "finite filtered biproducts"]
-noncomputable instance hasBinaryBiproducts
-    [Preadditive C] [HasBinaryBiproducts C] :
-    HasBinaryBiproducts (FilteredObject.Finite.category C) :=
-  HasBinaryBiproducts.of_hasBinaryProducts
 
 end Finite
 

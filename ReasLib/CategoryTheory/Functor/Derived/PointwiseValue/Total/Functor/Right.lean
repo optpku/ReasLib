@@ -28,32 +28,7 @@ namespace CategoryTheory.Functor
 variable {C : Type u₁} {D : Type u₂}
   [Category.{v₁} C] [Category.{v₂} D]
 
-/-- The total right-derived functor, pulled back to the source, is naturally isomorphic to the
-functor of its pointwise right-derived values. -/
-@[stacks 05SA]
-noncomputable def RightDerived.Value.totalNatIso
-    (F : C ⥤ D) (S : MorphismProperty C) [F.HasPointwiseRightDerivedFunctor S] :
-    S.Q ⋙ F.totalRightDerived S.Q S ≅ RightDerived.Value.functor F S :=
-  RightDerived.Value.modelNatIso F S (F.totalRightDerived S.Q S)
-    (F.totalRightDerivedUnit S.Q S)
-
 namespace RightDerived.Value.totalNatIso
-
-/-- The forward component of `RightDerived.Value.totalNatIso` is the canonical objectwise
-total-to-pointwise comparison. -/
-@[simp, stacks 05SA "total right-derived value natural isomorphism computation"]
-theorem hom_app (F : C ⥤ D) (S : MorphismProperty C)
-    [F.HasPointwiseRightDerivedFunctor S] (X : C) :
-    (RightDerived.Value.totalNatIso F S).hom.app X =
-      (RightDerived.Value.totalIso F S X).hom := sorry
-
-/-- The inverse component of `RightDerived.Value.totalNatIso` is the inverse objectwise
-pointwise comparison. -/
-@[simp, stacks 05SA "total right-derived value natural isomorphism computation"]
-theorem inv_app (F : C ⥤ D) (S : MorphismProperty C)
-    [F.HasPointwiseRightDerivedFunctor S] (X : C) :
-    (RightDerived.Value.totalNatIso F S).inv.app X =
-      (RightDerived.Value.totalIso F S X).inv := sorry
 
 end RightDerived.Value.totalNatIso
 

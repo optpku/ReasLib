@@ -32,12 +32,4 @@ abbrev IsSheafForFamily {C : Type u} [Category.{v} C]
     (family : ι → C) (map : ∀ i, family i ⟶ T) : Prop :=
   Presieve.IsSheafFor F (Presieve.ofArrows family map)
 
-/-- The family sheaf condition unfolds to the generated-presieve sheaf
-condition. -/
-theorem isSheafForFamily_iff {C : Type u} [Category.{v} C]
-    (F : Cᵒᵖ ⥤ Type w) {ι : Type x} {T : C}
-    (family : ι → C) (map : ∀ i, family i ⟶ T) :
-    IsSheafForFamily F family map ↔
-      Presieve.IsSheafFor F (Presieve.ofArrows family map) := sorry
-
 end CategoryTheory.Presheaf

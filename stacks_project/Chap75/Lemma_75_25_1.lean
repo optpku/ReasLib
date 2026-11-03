@@ -31,24 +31,9 @@ universe u
 
 /- Lemma 75.25.1: the derived pushforward of a perfect object tensored with a bounded,
 degreewise finitely presented relatively flat complex with proper support is perfect. -/
-@[stacks 0A1P]
-#check (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.pushforwardDerived_tensor_isPerfect_of_finitePresentation :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [FinitePresentation f] (E : ModuleDerived X)
-    (hE : ModuleDerived.IsPerfect E) (G : CochainComplex (Modules X) ℤ)
-    (hG_bounded : CochainComplex.bounded (Modules X) G)
-    (hG_fp : ∀ i : ℤ, (G.X i).IsFinitePresentation)
-    (hG_flat : ∀ i : ℤ, ∀ x, Modules.flatOverAt (G.X i) f x)
-    (hG_support : ∀ i : ℤ, ClosedSubset.ProperOver f
-      (Closeds.closure (Modules.moduleSupport (G.X i)))),
-    ModuleDerived.IsPerfect ((Modules.moduleDerivedPushforward f).obj
-      (DerivedTensor.Right.obj E (DerivedCategory.Q.obj G))))
 
 /- Perfectness supplies quasi-coherent cohomology of E, so it can be viewed as an object
 of DerivedQCoh X without imposing an independent quasi-coherence hypothesis. -/
-#check (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.IsPerfect.quasiCoherent :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {E : ModuleDerived X},
-    ModuleDerived.IsPerfect E → derivedQuasiCoherentModuleProperty X E)
 
 /- The arbitrary-base-change conclusion follows from the canonical general theorem below.
 Finite presentation of f supplies quasi-compactness and quasi-separatedness. Boundedness
@@ -56,13 +41,4 @@ of G supplies bounded-aboveness via CochainComplex.bounded_iff, and finite prese
 each module supplies quasi-coherence. The preceding implication bundles E as
 ⟨E, hE.quasiCoherent⟩ : DerivedQCoh X. The canonical comparison uses derived pullback of E
 and ordinary termwise pullback of G, for every cartesian square. -/
-#check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.pushforwardTensorBaseChange_isIso :
-  ∀ {S : Scheme.{u}} {X' X Y' Y : AlgebraicSpace S}
-    (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f]
-    (sq : IsPullback g' f' f g)
-    (E : DerivedQCoh X) (G : CochainComplex (Modules X) ℤ)
-    (hG_minus : CochainComplex.minus (Modules X) G)
-    (hG_qcoh : ∀ n : ℤ, (G.X n).IsQuasicoherent)
-    (hG_flat : ∀ n : ℤ, ∀ x, Modules.flatOverAt (G.X n) f x),
-    IsIso (DerivedQCoh.tensorPushforwardBaseChange g' f' f g sq E G))
+

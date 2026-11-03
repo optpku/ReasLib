@@ -23,33 +23,4 @@ universe u
 
 namespace Algebra.FlatApproximation
 
-/-- There exists a flat commutative algebra that is not a filtered colimit of finitely
-presented flat algebras over its base ring. -/
-theorem exists_counterexample :
-    ∃ (A B : Type u) (_ : CommRing A) (_ : CommRing B) (_ : Algebra A B),
-      Module.Flat A B ∧ ¬ CategoryTheory.ObjectProperty.ind.{u}
-        (fun C : CommAlgCat.{u} A => Algebra.FinitePresentation A C ∧ Module.Flat A C)
-        (CommAlgCat.of A B) := sorry
-
-/-- There exists a finite type algebra over a prime field admitting a flat commutative
-algebra that is not a filtered colimit of finitely presented flat algebras. -/
-theorem exists_finiteType_counterexample :
-    ∃ (p : ℕ) (_ : Fact p.Prime) (A B : Type u)
-      (_ : CommRing A) (_ : CommRing B) (_ : Algebra (ZMod p) A) (_ : Algebra A B),
-      Algebra.FiniteType (ZMod p) A ∧
-        Module.Flat A B ∧ ¬ CategoryTheory.ObjectProperty.ind.{u}
-          (fun C : CommAlgCat.{u} A => Algebra.FinitePresentation A C ∧ Module.Flat A C)
-          (CommAlgCat.of A B) := sorry
-
-/-- There exists a one-dimensional Noetherian local ring with residue field of
-characteristic zero admitting a flat commutative algebra that is not a filtered colimit
-of finitely presented flat algebras. -/
-theorem exists_noetherianLocal_counterexample :
-    ∃ (A B : Type u) (_ : CommRing A) (_ : CommRing B) (_ : Algebra A B)
-      (_ : IsLocalRing A) (_ : IsNoetherianRing A),
-      ringKrullDim A = 1 ∧ CharZero (IsLocalRing.ResidueField A) ∧
-        Module.Flat A B ∧ ¬ CategoryTheory.ObjectProperty.ind.{u}
-          (fun C : CommAlgCat.{u} A => Algebra.FinitePresentation A C ∧ Module.Flat A C)
-          (CommAlgCat.of A B) := sorry
-
 end Algebra.FlatApproximation

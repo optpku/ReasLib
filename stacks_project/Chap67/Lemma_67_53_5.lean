@@ -26,14 +26,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.53.5: The composition of a pair of universal homeomorphisms of algebraic
 spaces is a universal homeomorphism. -/
-@[stacks 0CFU]
-#check (AlgebraicGeometry.AlgebraicSpace.universalHomeomorphism_isStableUnderComposition :
-  ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderComposition
-    (@UniversalHomeomorphism S : MorphismProperty (AlgebraicSpace S)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.universalHomeomorphism_comp :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Y ⟶ Z) [UniversalHomeomorphism f] [UniversalHomeomorphism g],
-    UniversalHomeomorphism (f ≫ g))
 
 end AlgebraicGeometry.AlgebraicSpace

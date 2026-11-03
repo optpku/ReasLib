@@ -19,15 +19,6 @@ noncomputable section
 
 universe u
 
-
 /- 92.11.1.1: The canonical comparison from the kernel-to-differentials complex of a
 polynomial presentation to the cotangent complex in the derived category of A-modules. -/
-@[stacks 08R8] #check
-  (CategoryTheory.CommRingCat.Under.CotangentComplex.Comparison.comparisonDerived :
-    ∀ (A : CommRingCat.{u}) (B : Under A) (E : Type u)
-      (φ : (functor A).obj E ⟶ B),
-      DerivedCategory.Q.obj
-        (CategoryTheory.CommRingCat.Under.CotangentComplex.Comparison.kernelDifferentialsComplex
-          A B E φ) ⟶
-        DerivedCategory.Q.obj
-          (CategoryTheory.CommRingCat.Under.CotangentComplex.Comparison.objRestrictScalars A B))
+

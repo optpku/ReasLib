@@ -124,20 +124,6 @@ variable [MonoidalClosed C]
 
 namespace MonoidalClosed.Dual
 
-/-- The canonical closed dual makes left tensoring by a dualizable object preserve
-injectives. -/
-instance tensorLeft_preservesInjectiveObjects
-    (X : C) [IsIso (tensorIhomUnitToEnd X)] :
-    (tensorLeft X).PreservesInjectiveObjects :=
-  (exactPairing X).tensorLeft_preservesInjectiveObjects
-
-/-- The canonical closed dual makes right tensoring by a dualizable object preserve
-injectives. -/
-instance tensorRight_preservesInjectiveObjects
-    (X : C) [IsIso (tensorIhomUnitToEnd X)] :
-    (tensorRight X).PreservesInjectiveObjects :=
-  (exactPairing X).tensorRight_preservesInjectiveObjects
-
 end MonoidalClosed.Dual
 
 end Closed

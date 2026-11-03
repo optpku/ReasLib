@@ -211,61 +211,6 @@ theorem fromAction_obj {R : Type u} [CommRing R] {d : ℕ} [NeZero d]
     (m : ActionCategory (glFixOne R d)ᵐᵒᵖ (FreeDimAlgebra R d)) :
     (fromAction R d).obj m = ActionCategory.back m := by rfl
 
-private theorem mapAction_map_property {R S : Type u} [CommRing R] [CommRing S]
-    {d : ℕ} [NeZero d] (f : R →+* S)
-    {m m' : ActionCategory (glFixOne R d)ᵐᵒᵖ (FreeDimAlgebra R d)} (φ : m ⟶ m') :
-    FreeDimAlgebra.conjugate (GLFixOne.map f (MulOpposite.unop φ.val))
-      (FreeDimAlgebra.baseChange f (ActionCategory.back m)) =
-      FreeDimAlgebra.baseChange f (ActionCategory.back m') := by
-  exact toAction_map_property
-    (FreeDimAlgebra.Hom.baseChange f ((fromAction R d).map φ))
-
-private theorem mapAction_laws {R S : Type u} [CommRing R] [CommRing S]
-    {d : ℕ} [NeZero d] (f : R →+* S) :
-    let objMap : ActionCategory (glFixOne R d)ᵐᵒᵖ (FreeDimAlgebra R d) →
-        ActionCategory (glFixOne S d)ᵐᵒᵖ (FreeDimAlgebra S d) :=
-      fun m ↦ FreeDimAlgebra.baseChange f (ActionCategory.back m)
-    let arrowMap : ∀ {m m' : ActionCategory (glFixOne R d)ᵐᵒᵖ (FreeDimAlgebra R d)},
-        (m ⟶ m') → (objMap m ⟶ objMap m') :=
-      fun φ ↦ ⟨MulOpposite.op (GLFixOne.map f (MulOpposite.unop φ.val)),
-        mapAction_map_property f φ⟩
-    (∀ m, arrowMap (𝟙 m) = 𝟙 (objMap m)) ∧
-    (∀ (m₁ m₂ m₃ : ActionCategory (glFixOne R d)ᵐᵒᵖ (FreeDimAlgebra R d))
-      (φ : m₁ ⟶ m₂) (ψ : m₂ ⟶ m₃),
-      arrowMap (φ ≫ ψ) = arrowMap φ ≫ arrowMap ψ) := by
-  dsimp only
-  constructor
-  · intro m
-    apply Subtype.ext
-    change MulOpposite.op (GLFixOne.map f 1) = MulOpposite.op 1
-    rw [map_one]
-  · intro m₁ m₂ m₃ φ ψ
-    apply Subtype.ext
-    change MulOpposite.op (GLFixOne.map f
-      (MulOpposite.unop φ.val * MulOpposite.unop ψ.val)) =
-        MulOpposite.op (GLFixOne.map f (MulOpposite.unop φ.val) *
-          GLFixOne.map f (MulOpposite.unop ψ.val))
-    rw [map_mul]
-
-/-- Base change of rings induces a functor of action groupoids. -/
-def mapAction {R S : Type u} [CommRing R] [CommRing S] {d : ℕ} [NeZero d] (f : R →+* S) :
-    ActionCategory (glFixOne R d)ᵐᵒᵖ (FreeDimAlgebra R d) ⥤
-      ActionCategory (glFixOne S d)ᵐᵒᵖ (FreeDimAlgebra S d) where
-  obj m :=
-    (FreeDimAlgebra.baseChange f (ActionCategory.back m) :
-      ActionCategory (glFixOne S d)ᵐᵒᵖ (FreeDimAlgebra S d))
-  map φ := ⟨MulOpposite.op (GLFixOne.map f (MulOpposite.unop φ.val)),
-    mapAction_map_property f φ⟩
-  map_id := (mapAction_laws f).1
-  map_comp := (mapAction_laws f).2 _ _ _
-
-/-- On objects, `mapAction f` is base change of the underlying free algebra. -/
-theorem mapAction_obj {R S : Type u} [CommRing R] [CommRing S] {d : ℕ} [NeZero d]
-    (f : R →+* S) (m : ActionCategory (glFixOne R d)ᵐᵒᵖ (FreeDimAlgebra R d)) :
-    ActionCategory.back ((mapAction f).obj m) =
-      FreeDimAlgebra.baseChange f (ActionCategory.back m) := by rfl
-
-
 private theorem homEquiv_laws {R : Type u} [CommRing R] {d : ℕ} [NeZero d]
     (m m' : FreeDimAlgebra R d) :
     let forward : (m ⟶ m') → {g : glFixOne R d // FreeDimAlgebra.conjugate g m = m'} :=
@@ -343,7 +288,6 @@ theorem arrowEquiv_target {R : Type u} [CommRing R] {d : ℕ} [NeZero d]
     (g : glFixOne R d) (m : FreeDimAlgebra R d) :
     (arrowEquiv R d (g, m)).2.1 = FreeDimAlgebra.conjugate g m := by rfl
 
-
 /-- Underlying automorphisms multiply in the order induced by arrow composition. -/
 theorem homEquiv_comp {R : Type u} [CommRing R] {d : ℕ} [NeZero d]
     {m₁ m₂ m₃ : FreeDimAlgebra R d} (φ : m₁ ⟶ m₂) (ψ : m₂ ⟶ m₃) :
@@ -351,7 +295,6 @@ theorem homEquiv_comp {R : Type u} [CommRing R] {d : ℕ} [NeZero d]
       (homEquiv m₁ m₂ φ).val * (homEquiv m₂ m₃ ψ).val := by
   apply Subtype.ext
   exact FreeDimAlgebra.Hom.comp_equiv φ ψ
-
 
 end FA
 

@@ -22,7 +22,6 @@ of a bounded-above derived module vanishes exactly when it admits a bounded-abov
 open CategoryTheory
 open DerivedCategory
 open SheafOfModules.RingedSite
-open SheafOfModules.RingedSite.SameSite (pullbackDerived)
 
 noncomputable section
 
@@ -31,7 +30,6 @@ universe u v w
 namespace RingedSite.Hom.ModuleDerived
 
 -- Local instance justification (defeq pin): this pins free HasDerivedCategory inference to the standard model already fixed by RingedSiteDerived and canonicalClass.
-attribute [local instance] SheafOfModules.RingedSite.moduleCategoryHasDerivedCategory
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 variable [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -46,17 +44,5 @@ variable [Sheaf.IsLocallySurjective π]
 variable [(restrictionAlong π).IsRightAdjoint]
 variable (h_sq : KernelIdeal.IsSquareZero π)
 variable [SheafOfModules.Localization.HasLowerShriek.{w} (ringSheaf J 𝒪)]
-variable [DerivedTensor.Right.Has (C := ringedSiteModuleCategory.{u, v, w, w} J 𝒪₀)]
-variable [DerivedTensor.Bifunctor.Has (C := ringedSiteModuleCategory.{u, v, w, w} J 𝒪₀)]
-
-/-- For a locally surjective square-zero morphism of structure sheaves, the canonical
-degree-two obstruction of a bounded-above derived module vanishes if and only if it is
-isomorphic to the derived extension of scalars of a bounded-above derived module. -/
-theorem canonicalClass_eq_zero_iff
-    (K₀ : RingedSiteDerived.{u, v, w, w} J 𝒪₀) (hK : K₀.IsBoundedAbove) :
-    canonicalClass π h_sq K₀ hK = 0 ↔
-      ∃ K : RingedSiteDerived.{u, v, w, w} J 𝒪,
-        K.IsBoundedAbove ∧
-          IsIsomorphic ((pullbackDerived π).obj K) K₀ := sorry
 
 end RingedSite.Hom.ModuleDerived

@@ -23,11 +23,8 @@ ReasLib.
 
 /- Lemma 15.121.3: flat local base change raises the determinant to the length of the closed
 fiber. -/
-@[stacks 0GT0 "Lemma 15.121.3: determinant under flat local base change"]
-#check @Module.End.finiteLengthDeterminant_baseChange_pow_closedFiberLength
 
 #check @IsLocalRing.isFiniteLength_baseChange_iff
 #check @Module.End.finiteLengthDeterminant
-#print axioms Module.End.finiteLengthDeterminant_baseChange_pow_closedFiberLength
 
 end

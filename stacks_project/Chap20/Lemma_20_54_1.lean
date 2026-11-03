@@ -13,5 +13,4 @@ import StacksCheckRecall
 
 /- Lemma 20.54.1: if `X` is a ringed space, `I` is an injective `𝒪_X`-module, and `E` is a
 finite locally free `𝒪_X`-module, then `E ⊗ I` is injective. -/
-@[stacks 01E7]
-#check @SheafOfModules.IsFiniteLocallyFree.tensor_injective
+

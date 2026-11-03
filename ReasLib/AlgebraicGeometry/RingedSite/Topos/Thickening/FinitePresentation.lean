@@ -51,18 +51,4 @@ variable [∀ U : C₁, (J₁.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable {O₀ : Sheaf J₀ CommRingCat.{w}} {O₁ : Sheaf J₁ CommRingCat.{w}}
 variable {O₂ : Sheaf J₂ CommRingCat.{w}} {O₃ : Sheaf J₃ CommRingCat.{w}}
 
-/-- For a strict morphism of first-order thickenings of commutative ringed topoi, a module
-on the thickened source that is flat over the thickened base is finitely presented if and
-only if its pullback to the unthickened source is finitely presented. -/
-@[stacks 08VU]
-theorem isFinitePresentation_iff
-    (sq : CommSquare (ofCommRingSheaf J₀ O₀) (ofCommRingSheaf J₁ O₁)
-      (ofCommRingSheaf J₂ O₂) (ofCommRingSheaf J₃ O₃))
-    [IsFirstOrderThickening sq.upper] [IsFirstOrderThickening sq.lower]
-    [(SheafOfModules.restrictScalars.{w} sq.upper.structureMap).IsRightAdjoint]
-    [(SheafOfModules.restrictScalars.{w} sq.right.structureMap).IsRightAdjoint]
-    (F' : SheafOfModules.RingedSite.ringedSiteModuleCategory.{u₁, v₁, w, w} J₁ O₁)
-    (hflat : IsFlatOver sq.right F') (hstrict : IsStrict sq) :
-    F'.IsFinitePresentation ↔ (sq.upper.modulePullback.obj F').IsFinitePresentation := sorry
-
 end RingedSite.ToposHom.Thickening

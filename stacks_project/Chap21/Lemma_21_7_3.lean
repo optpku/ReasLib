@@ -21,10 +21,4 @@ noncomputable section
 
 namespace CategoryTheory.Sheaf
 
-@[stacks 01FW "positive cohomology classes are locally zero"]
-#check @cohomology_isLocallyZero_of_positive
-
-@[stacks 01FW "positive cohomology classes admit a vanishing cover"]
-#check @exists_cover_restrict_eq_zero_of_positive_cohomology_class
-
 end CategoryTheory.Sheaf

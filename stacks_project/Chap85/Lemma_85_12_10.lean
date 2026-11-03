@@ -33,22 +33,11 @@ variable [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
 variable [∀ (m n : SimplexCategory) (f : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Type w),
     ((C.map f).toFunctor).op.HasLeftKanExtension P]
 variable [IsMorphismDiagram.{u, v, w} C J]
-variable (O : Sheaf (topology C J) RingCat.{w})
-variable [(topology C J).HasSheafCompose (forget RingCat.{w})]
+
 variable [∀ n, ((J n).toGrothendieck).HasSheafCompose (forget RingCat.{w})]
 variable [UnivLE.{max u v, w}]
 variable [∀ n, HasSheafify ((J n).toGrothendieck) (Type w)]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w,
-    (ofStage C n).op.HasPointwiseRightKanExtension P]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (stageMorphism C J O n).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (f : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w}
-      (ringedToposMap C J O f).structureMap).IsRightAdjoint]
-variable [∀ U : totalSite C, ((topology C J).over U).HasSheafCompose
-    (forget₂ RingCat.{w} AddCommGrpCat.{w})]
-variable [∀ U : totalSite C, HasWeakSheafify ((topology C J).over U) AddCommGrpCat.{w}]
-variable [∀ U : totalSite C, ((topology C J).over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
+
 variable [∀ (n : SimplexCategory) (U : C.obj n),
     (((J n).toGrothendieck).over U).HasSheafCompose
       (forget₂ RingCat.{w} AddCommGrpCat.{w})]
@@ -60,26 +49,6 @@ variable [∀ (n : SimplexCategory) (U : C.obj n),
 /- Lemma 85.12.10 (1)
 A module on the total site is quasi-coherent exactly when it is cartesian and
 all its stage restrictions are quasi-coherent. -/
-@[stacks 0D7M] #check (CategoryTheory.SimplicialSites.module_isQuasicoherent_iff C J O :
-  ∀ F : SheafOfModules.{w} (totalRingedSite C J O).structureSheaf,
-    F.IsQuasicoherent ↔
-      Module.IsCartesian C J O F ∧
-        ∀ n : SimplexCategory, ((moduleComponent C J O n).obj F).IsQuasicoherent)
-
-#check (CategoryTheory.SimplicialSites.instModuleIsCartesian_of_isQuasicoherent C J O :
-  ∀ (F : SheafOfModules.{w} (totalRingedSite C J O).structureSheaf)
-    [F.IsQuasicoherent], Module.IsCartesian C J O F)
-
-#check (CategoryTheory.SimplicialSites.instModuleComponent_isQuasicoherent C J O :
-  ∀ (F : SheafOfModules.{w} (totalRingedSite C J O).structureSheaf)
-    [F.IsQuasicoherent] (n : SimplexCategory),
-    ((moduleComponent C J O n).obj F).IsQuasicoherent)
-
-#check (CategoryTheory.SimplicialSites.instIsQuasicoherent_of_isCartesian C J O :
-  ∀ (F : SheafOfModules.{w} (totalRingedSite C J O).structureSheaf)
-    [Module.IsCartesian C J O F]
-    [∀ n : SimplexCategory, ((moduleComponent C J O n).obj F).IsQuasicoherent],
-    F.IsQuasicoherent)
 
 end CategoryTheory.SimplicialSites
 
@@ -113,25 +82,5 @@ variable [∀ (n : SimplexCategory) (U : F.obj (op n)),
 /- Lemma 85.12.10 (2)
 A module on the fiberwise total site is quasi-coherent exactly when it is cartesian
 and all its fiber restrictions are quasi-coherent. -/
-@[stacks 0D7M] #check (CategoryTheory.Grothendieck.module_isQuasicoherent_iff F J O :
-  ∀ M : SheafOfModules.{w} (fiberTotalRingedSite F J O).structureSheaf,
-    M.IsQuasicoherent ↔
-      Module.IsCartesian F J O M ∧
-        ∀ n : SimplexCategory, ((moduleComponent F J O n).obj M).IsQuasicoherent)
-
-#check (CategoryTheory.Grothendieck.instModuleIsCartesian_of_isQuasicoherent F J O :
-  ∀ (M : SheafOfModules.{w} (fiberTotalRingedSite F J O).structureSheaf)
-    [M.IsQuasicoherent], Module.IsCartesian F J O M)
-
-#check (CategoryTheory.Grothendieck.instModuleComponent_isQuasicoherent F J O :
-  ∀ (M : SheafOfModules.{w} (fiberTotalRingedSite F J O).structureSheaf)
-    [M.IsQuasicoherent] (n : SimplexCategory),
-    ((moduleComponent F J O n).obj M).IsQuasicoherent)
-
-#check (CategoryTheory.Grothendieck.instIsQuasicoherent_of_isCartesian F J O :
-  ∀ (M : SheafOfModules.{w} (fiberTotalRingedSite F J O).structureSheaf)
-    [Module.IsCartesian F J O M]
-    [∀ n : SimplexCategory, ((moduleComponent F J O n).obj M).IsQuasicoherent],
-    M.IsQuasicoherent)
 
 end CategoryTheory.Grothendieck

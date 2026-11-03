@@ -26,14 +26,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Quot.toSheafHom :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B) (F : X.Modules)
-    [F.IsQuasicoherent] (T : AlgebraicSpace S),
-    AlgebraicGeometry.AlgebraicSpace.Quot.SpaceQuotient f F T →
-      (AlgebraicSpace.toSheaf.obj T ⟶ AlgebraicGeometry.AlgebraicSpace.Quot.sheaf f F))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Quot.toFpSheafHom :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B) (F : X.Modules)
-    [F.IsQuasicoherent] (T : AlgebraicSpace S),
-    AlgebraicGeometry.AlgebraicSpace.Quot.FpSpaceQuotient f F T →
-      (AlgebraicSpace.toSheaf.obj T ⟶ AlgebraicGeometry.AlgebraicSpace.Quot.fpSheaf f F))

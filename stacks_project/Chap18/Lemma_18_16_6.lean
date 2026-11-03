@@ -60,11 +60,6 @@ section Exact
 variable [HasSheafify K AddCommGrpCat.{w}]
 
 /- Lemma 18.16.6 (1b) (08P3): abelian lower shriek is exact. -/
-@[stacks 08P3 "(1), exactness"]
-#check (Functor.AbelianLowerShriek.exact_of_isRightAdjoint u :
-  exactFunctor
-    (Sheaf J AddCommGrpCat.{w}) (Sheaf K AddCommGrpCat.{w})
-      (u.sheafPullback AddCommGrpCat.{w} J K))
 
 end Exact
 

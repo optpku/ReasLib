@@ -33,32 +33,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- A nonzero global function on the source of a flat, locally finitely presented,
-locally quasi-finite morphism remains nonzero over compatible opens and factors through
-a monomorphism from a positive finite biproduct of a quasi-coherent subsheaf. -/
-theorem exists_open_subsheaf_embedding {X S : Scheme.{u}} (f : X ⟶ S)
-    [Flat f] [LocallyOfFinitePresentation f] [LocallyQuasiFinite f]
-    (g : Γ(X, ⊤)) (hg : g ≠ 0) :
-    ∃ (V : X.Opens) (U : S.Opens) (π : V.toScheme ⟶ U.toScheme),
-      V.ι.appTop g ≠ 0 ∧
-      π ≫ U.ι = V.ι ≫ f ∧
-      ∃ (F : Subobject
-          (SheafOfModules.unit U.toScheme.ringCatSheaf : U.toScheme.Modules))
-        (r : ℕ), 0 < r ∧
-        (Subobject.underlying.obj F : U.toScheme.Modules).IsQuasicoherent ∧
-        ∃ (φ : (∐ fun _ : Fin r ↦
-            (Subobject.underlying.obj F : U.toScheme.Modules)) ⟶
-            π.pushforwardStructureModule),
-          Mono φ ∧
-          ∃ lift :
-              (SheafOfModules.unit U.toScheme.ringCatSheaf : U.toScheme.Modules) ⟶
-                (∐ fun _ : Fin r ↦
-                  (Subobject.underlying.obj F : U.toScheme.Modules)),
-            lift ≫ φ =
-              SheafOfModules.unitToPushforwardObjUnit π.toRingCatSheafHom ≫
-                (Scheme.Modules.pushforward π).map
-                  (RingedSpace.topSectionMorphism
-                    (SheafOfModules.unit V.toScheme.ringCatSheaf : V.toScheme.Modules)
-                    (V.ι.appTop g)) := sorry
-
 end AlgebraicGeometry.Scheme.Hom

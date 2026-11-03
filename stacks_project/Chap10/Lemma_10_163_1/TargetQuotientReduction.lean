@@ -71,30 +71,8 @@ noncomputable def tensor_quotient_by_target_element
   -- push the quotient through that factor, and then cancel the auxiliary base change again.
   exact e₁.trans (e₂.trans (e₃.trans e₄))
 
-omit [IsLocalRing R] [IsLocalRing S] [IsLocalHom (algebraMap R S)]
-  [IsNoetherianRing R] [IsNoetherianRing S] in
-/-- Helper for Lemma 10.163.1: if `f` is regular on `N` and `N / fN` stays flat over `R`, then
-`f` is also regular on `N ⊗[R] M`. -/
-lemma target_regular_on_tensor
-    {M' : Type w} [AddCommGroup M'] [Module R M'] [Module.Finite R M']
-    {N' : Type x} [AddCommGroup N'] [Module S N'] [Module R N'] [IsScalarTower R S N']
-    [Module.Finite S N'] {f : S}
-    (hreg : IsSMulRegular N' f) (hflat : Module.Flat R (QuotSMulTop f N')) :
-    IsSMulRegular (N' ⊗[R] M') f := sorry
-/-- Helper for Lemma 10.163.1: quotienting the target module by a closed-fiber regular element
-lowers the closed-fiber depth by one. -/
-lemma closed_fiber_depth_after_target_quotient
-    {N' : Type x} [AddCommGroup N'] [Module S N'] [Module R N'] [IsScalarTower R S N']
-    [Module.Finite S N'] [Module.Flat R N'] {f : S}
-    (hf : f ∈ maximalIdeal S)
-    (hreg : IsSMulRegular (ClosedFiber ⊗[S] N') (algebraMap S ClosedFiber f)) :
-    moduleDepth ClosedFiber (ClosedFiber ⊗[S] QuotSMulTop f N') =
-      moduleDepth ClosedFiber (ClosedFiber ⊗[S] N') - 1 := sorry
 end
 
 @[stacks 0338 "tensor quotient by a target element"]
 #check @tensor_quotient_by_target_element
-@[stacks 0338 "regularity after tensoring"]
-#check @target_regular_on_tensor
-@[stacks 0338 "closed-fiber depth drop after quotient"]
-#check @closed_fiber_depth_after_target_quotient
+

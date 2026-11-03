@@ -22,7 +22,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.PreRelation.pointsRel_equivalence :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U : Over B} (P : PreRelation U),
-      P.IsPreEquivalence → Equivalence (PreRelation.pointsRel P))

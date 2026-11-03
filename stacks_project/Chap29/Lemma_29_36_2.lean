@@ -32,23 +32,8 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
           RingHom.Etale ((f.appLE V U e).hom))
 
 /- Open-cover criterion for étaleness. -/
-#check
-  (AlgebraicGeometry.Scheme.Hom.etale_iff_exists_openCover :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S),
-    Etale f ↔
-      ∃ 𝒱 : S.OpenCover, ∀ j : 𝒱.I₀,
-        ∃ 𝒰 : ((𝒱.pullback₁ f).X j).OpenCover,
-          ∀ i : 𝒰.I₀, Etale (𝒰.f i ≫ 𝒱.pullbackHom f j))
 
 /- Affine-open-cover criterion for étaleness. -/
-#check
-  (AlgebraicGeometry.Scheme.Hom.etale_iff_exists_affineOpenCover :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S),
-    Etale f ↔
-      ∃ 𝒱 : S.AffineOpenCover, ∀ j : 𝒱.I₀,
-        ∃ 𝒰 : ((𝒱.openCover.pullback₁ f).X j).AffineOpenCover,
-          ∀ i : 𝒰.I₀,
-            RingHom.Etale (((𝒰.f i ≫ 𝒱.openCover.pullbackHom f j).appTop).hom))
 
 /- Restriction to compatible open subschemes preserves étaleness. -/
 variable [Etale f]

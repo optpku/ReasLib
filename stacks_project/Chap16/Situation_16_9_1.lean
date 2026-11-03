@@ -24,11 +24,9 @@ prime enters the companion resolution predicate, not the ideal itself. -/
 #check @AlgHom.singularIdealIn
 #check @AlgHom.ResolvableAtPrime
 #check @AlgHom.Factorisation.Finite.Resolution
-#check @AlgHom.Factorisation.Finite.Resolution.spec
+
 #check @AlgHom.ResolutionAtPrime
-#check @AlgHom.ResolutionAtPrime.smoothAt
-#check @AlgHom.ResolutionAtPrime.toSmoothAt
-#check @AlgHom.ResolutionAtPrime.ofSmoothAt
+
 @[stacks 07F7] #check
   fun (_ : IsNoetherianRing R) (_ : Algebra.FinitePresentation R A)
     (_ : PrimeSpectrum Λ) ↦ (φ.singularIdealIn : Ideal Λ)

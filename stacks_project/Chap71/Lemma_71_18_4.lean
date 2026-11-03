@@ -28,20 +28,7 @@ universe u
 
 /- Lemma 71.18.4 (1): flatness over the center identifies the strict transform
 with the ambient base change through its canonical inclusion. -/
-@[stacks 0865] #check
-  (AlgebraicGeometry.AlgebraicSpace.strictTransform_ι_isIso_of_flatAt_over_center :
-    ∀ {S : Scheme.{u}} {B B' X : AlgebraicSpace S}
-      (Z : ClosedSubspace B) (b : B' ⟶ B) [IsBlowup b Z] (f : X ⟶ B)
-      [QuasiCompact (strictTransformOpenComplement b (Z.inverseImageSubspace b) f).ι],
-      (∀ x : Points X, Points.map f x ∈ Z.pointsSet → FlatAt f x) →
-      IsIso (strictTransform b (Z.inverseImageSubspace b) f).ι)
 
 /- Lemma 71.18.4 (2): relative flatness over the center identifies the module
 strict transform with the pullback through its canonical quotient. -/
-@[stacks 0865] #check
-  (AlgebraicGeometry.AlgebraicSpace.strictTransformπ_isIso_of_flatOverAt_over_center :
-    ∀ {S : Scheme.{u}} {B B' X : AlgebraicSpace S}
-      (Z : ClosedSubspace B) (b : B' ⟶ B) [IsBlowup b Z] (f : X ⟶ B)
-      (F : X.Modules) [F.IsQuasicoherent],
-      (∀ x : Points X, Points.map f x ∈ Z.pointsSet → Modules.flatOverAt F f x) →
-      IsIso (strictTransformπ b (Z.inverseImageSubspace b) f F))
+

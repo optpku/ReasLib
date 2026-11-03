@@ -87,26 +87,4 @@ noncomputable def uliftHomEquiv (n : ℕ) (U : SSet.{w}) (V : SSet.{v}) :
       ((SSet.uliftFunctor.{w, v}).obj V)).symm.trans
         (((SSet.sk.uliftIso.{w, v} n).app U).symm.homCongr (Iso.refl _))))
 
-/-- The cross-universe lifted skeleton Hom equivalence is natural under postcomposition. -/
-@[stacks 018N "cross-universe lifted skeleton target naturality"]
-theorem uliftHomEquiv.comp (n : ℕ) {U : SSet.{w}} {V W : SSet.{v}}
-    (f : (SSet.Truncated.uliftFunctor.{v, w} n).obj ((SSet.truncation n).obj U) ⟶
-      (SSet.Truncated.uliftFunctor.{w, v} n).obj ((SSet.truncation n).obj V))
-    (g : V ⟶ W) :
-    uliftHomEquiv n U W
-        (f ≫ (SSet.Truncated.uliftFunctor.{w, v} n).map ((SSet.truncation n).map g)) =
-      uliftHomEquiv n U V f ≫ (SSet.uliftFunctor.{w, v}).map g := sorry
-
-/-- The cross-universe lifted skeleton Hom equivalence is contravariantly natural in its
-source. -/
-@[stacks 018N "cross-universe lifted skeleton source naturality"]
-theorem uliftHomEquiv.precomp (n : ℕ) {U T : SSet.{w}} {V : SSet.{v}}
-    (a : U ⟶ T)
-    (f : (SSet.Truncated.uliftFunctor.{v, w} n).obj ((SSet.truncation n).obj T) ⟶
-      (SSet.Truncated.uliftFunctor.{w, v} n).obj ((SSet.truncation n).obj V)) :
-    uliftHomEquiv n U V
-        ((SSet.Truncated.uliftFunctor.{v, w} n).map ((SSet.truncation n).map a) ≫ f) =
-      (SSet.uliftFunctor.{v, w}).map ((SSet.sk n).map a) ≫
-        uliftHomEquiv n T V f := sorry
-
 end SSet.sk

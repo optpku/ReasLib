@@ -36,15 +36,5 @@ variable (φ : (SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).ob
 topoi. Let ℱ', 𝒢' be 𝒪'-modules. Set ℱ = i^* ℱ' and 𝒢 = i^* 𝒢'. Let φ : ℱ ⟶ 𝒢 be an
 𝒪-linear map. The set of lifts of φ to an 𝒪'-linear map φ' : ℱ' ⟶ 𝒢' is, if nonempty, a
 principal homogeneous space under Hom_𝒪(ℱ, ℐ 𝒢'). -/
-@[stacks 08MP] #check (SheafOfModules.RingedSite.FirstOrderThickening.lift_isEmpty_or_addTorsor F' G' φ :
-    IsEmpty (Lift F' G' φ) ∨
-      ∃ t : AddTorsor
-          ((SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).obj F' ⟶
-            idealMul π G')
-          (Lift F' G' φ),
-        ∀ (β : F' ⟶ idealMulO' π G') (ℓ : Lift F' G' φ),
-          t.toAddAction.toAddSemigroupAction.toVAdd.vadd
-              ((SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).map β) ℓ =
-            Lift.vadd F' G' φ β ℓ)
 
 end SheafOfModules.RingedSite.FirstOrderThickening

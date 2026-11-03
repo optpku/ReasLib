@@ -37,41 +37,13 @@ and `(f, g, h)` to `f`. -/
 @[stacks 0E3T]
 #check (FlatSchemeMorphismCat Λ k : Type (u + 1))
 
-#check (FlatSchemeMorphismCat.category (Λ := Λ) (k := k) :
-  Category.{u} (FlatSchemeMorphismCat Λ k))
-
-#check (FlatSchemeMorphismCat.forget Λ k :
-  FlatSchemeMorphismCat Λ k ⥤ ArtinianLocalAlgCat Λ k)
-
-#check (FlatSchemeMorphismCat.forget_obj Λ k :
-  ∀ P : FlatSchemeMorphismCat Λ k, (FlatSchemeMorphismCat.forget Λ k).obj P = P.base)
-
-#check (FlatSchemeMorphismCat.forget_map Λ k :
-  ∀ {src tgt : FlatSchemeMorphismCat Λ k} (map : src ⟶ tgt),
-    (FlatSchemeMorphismCat.forget Λ k).map map = map.base)
-
 /- Example 93.10.1 (Morphisms of schemes) (2)
 The functor `p : F ⥤ C_Λ` sending `(A, X ⟶ Y)` to `A` and `(f, g, h)` to `f` is
 cofibered in groupoids. -/
-@[stacks 0E3T]
-#check (FlatSchemeMorphismCat.instIsFiberedInGroupoids_forget Λ k :
-  IsFibered.InGroupoids (FlatSchemeMorphismCat.forget Λ k).op)
 
 /- Example 93.10.1 (Morphisms of schemes) (3)
 Given a morphism of schemes `X ⟶ Y` over `k`, let `x0 = (k, X ⟶ Y)` be the
 corresponding object of `F(k)`. The deformation category is the residue-fibre
 slice `Def_{X ⟶ Y} = F_{x0} =
 Over (Fiber.fiberInclusion.obj (residueObj Λ k X Y f hX hY hf))`. -/
-@[stacks 0E3T]
-#check (FlatSchemeMorphismCat.deformation Λ k :
-  ∀ (X Y : Scheme.{u}) (schemeMap : X ⟶ Y)
-    (hX : X ⟶ Spec (CommRingCat.of k)) (hY : Y ⟶ Spec (CommRingCat.of k)),
-    schemeMap ≫ hY = hX → Type (u + 1))
 
-#check (FlatSchemeMorphismCat.deformation_spec Λ k :
-  ∀ (X Y : Scheme.{u}) (schemeMap : X ⟶ Y)
-    (hX : X ⟶ Spec (CommRingCat.of k)) (hY : Y ⟶ Spec (CommRingCat.of k))
-    (hf : schemeMap ≫ hY = hX),
-    FlatSchemeMorphismCat.deformation Λ k X Y schemeMap hX hY hf =
-      Over (Fiber.fiberInclusion.obj
-        (FlatSchemeMorphismCat.residueObj Λ k X Y schemeMap hX hY hf)))

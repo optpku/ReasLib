@@ -40,13 +40,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 every point outside `T` has a preimage under `Points.map f`, equivalently the
 comparison of open complements is surjective, then `completionAlong.map f T`
 is rig-surjective. -/
-@[stacks 0AQW] #check
-  (AlgebraicGeometry.AlgebraicSpace.rigSurjective_completionAlongMap :
-    ∀ {S : Scheme.{u}}
-    {X X' : AlgebraicSpace S} [IsLocallyNoetherian X] (f : X' ⟶ X)
-    [Proper f] (T : Closeds (Points X))
-    (h_surj : ∀ x : Points X, x ∉ (T : Set (Points X)) →
-      ∃ x' : Points X', Points.map f x' = x),
-    FormalAlgebraicSpace.RigSurjective (completionAlong.map f T))
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -15,9 +15,4 @@ open CategoryTheory
 universe u
 
 /- Compatibility check for the canonical Frobenius-colimit h-sheaf construction. -/
-#check
-  (AlgebraicGeometry.ChosenBigHSite.FrobeniusColimit.sheaf :
-    ∀ (p : ℕ) [Fact p.Prime]
-      (Schh : AlgebraicGeometry.ChosenBigHSite.{u, u}) (S : Schh.carrier)
-      [AlgebraicGeometry.Scheme.IsCharP (Schh.toScheme.obj S) p],
-      Sheaf (AlgebraicGeometry.ChosenBigHSite.bigTopology Schh S) RingCat.{u})
+

@@ -14,10 +14,4 @@ public import stacks_project.Chap78.Lemma_78_21_2_IsoComma
 universe u
 
 /- The canonical two-commutative quotient-stack square of the iso-comma groupoid. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.Hom.isoCommaCone :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {B : AlgebraicGeometry.AlgebraicSpace S}
-    {G H : AlgebraicGeometry.GroupoidAlgebraicSpace B}
-    (f : AlgebraicGeometry.GroupoidAlgebraicSpace.Hom G H),
-    CategoryTheory.Bicategory.PseudoPullbackCone
-      (AlgebraicGeometry.GroupoidAlgebraicSpace.Hom.isoCommaConeRight f)
-      (AlgebraicGeometry.GroupoidAlgebraicSpace.Hom.isoCommaConeBottom f))
+

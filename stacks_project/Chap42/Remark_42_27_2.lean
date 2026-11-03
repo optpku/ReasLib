@@ -20,6 +20,4 @@ Here `K₂ᴹ(κ(x))` is the degree-two Milnor K-group of the residue field, pre
 quotient of `κ(x)ˣ ⊗ κ(x)ˣ` by the Steinberg tensors `λ ⊗ (1-λ)`, the first `∂` is the tame
 symbol `∂_{O_{W_x, x'}}` along immediate specializations with `δ(x') = k+1`, and the second
 `∂` is the boundary of Remark 42.19.2 landed in the primed `K₀ᴹ` product. -/
-@[stacks 0GU9] #check (AlgebraicGeometry.ChowGroup.milnorComplex :
-  ∀ {S X : Scheme.{u}} (p : X ⟶ S) [UniversallyCatenary S] [LocallyOfFiniteType p]
-    (δ : S → ℤ) [IsDimensionFunction δ] (k : ℤ), ShortComplex Ab)
+

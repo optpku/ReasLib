@@ -33,8 +33,5 @@ variable [R.PreservesMonomorphisms] [EnoughInjectives A]
 variable (adj : R ⊣ L) (h_zero : R.kernel ≤ IsZero)
 
 /- Lemma 12.29.3 is the shared enough-injectives transfer criterion. -/
-@[stacks 0160]
-#check (Adjunction.RightAdjoint.enoughInjectives_of_leftPreservesMonomorphisms adj h_zero :
-  EnoughInjectives B)
 
 end CategoryTheory

@@ -28,29 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
-/-- If derived global sections of `E ⊗ᴸ K` are pseudo-coherent over the base ring for
-every perfect derived module `E`, then they are pseudo-coherent for every pseudo-coherent
-derived module `E`. -/
-theorem globalSectionsTensor_mapsToPseudoCoherent
-    {A : Type u} [CommRing A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of A)) [CompactSpace X] [QuasiSeparatedSpace X]
-    (K : Scheme.ModuleDerived.Quasicoherent X)
-    (hK_boundedAbove :
-      (t.minus :
-        ObjectProperty (RingedSpace.ModuleDerived X.toRingedSpace)) K.obj)
-    (hperfect :
-      RingedSpace.ModuleDerived.perfect ≤
-        ObjectProperty.inverseImage DerivedCategory.IsPseudoCoherent
-          (Right.functor K.obj ⋙
-            Modules.Kunneth.globalSectionsOver f ⋙
-              ModuleCat.derivedRestrictionOfScalars
-                (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)) :
-    (fun E : RingedSpace.ModuleDerived X.toRingedSpace ↦
-      RingedSpace.ModuleDerived.IsPseudoCoherent E) ≤
-        ObjectProperty.inverseImage DerivedCategory.IsPseudoCoherent
-          (Right.functor K.obj ⋙
-            Modules.Kunneth.globalSectionsOver f ⋙
-              ModuleCat.derivedRestrictionOfScalars
-                (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom) := sorry
-
 end AlgebraicGeometry.Scheme.DerivedQCoh

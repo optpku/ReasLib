@@ -35,49 +35,7 @@ variable {f : x ⟶ z} {g : y ⟶ z} {f' : x' ⟶ z'} {g' : y' ⟶ z'}
 
 namespace Implementation
 
-/-- Assemble equivalences at the three vertices of the walking cospan. -/
-private def pointwiseEquivalenceApp
-    (leftEquiv : x ≌ x') (rightEquiv : y ≌ y') (baseEquiv : z ≌ z') :
-    ∀ a : LocallyDiscrete Limits.WalkingCospan,
-      (cospan f g).obj a ≌ (cospan f' g').obj a
-  | ⟨none⟩ => baseEquiv
-  | ⟨some Limits.WalkingPair.left⟩ => leftEquiv
-  | ⟨some Limits.WalkingPair.right⟩ => rightEquiv
-
-/-- Assemble the invertible `2`-cells aligning the three vertex equivalences
-with the components of a cospan transformation. -/
-private def pointwiseEquivalenceApp.homIso
-    (ψ : CospanTransform f g f' g')
-    (leftEquiv : x ≌ x') (rightEquiv : y ≌ y') (baseEquiv : z ≌ z')
-    (leftHomIso : leftEquiv.hom ≅ ψ.left)
-    (rightHomIso : rightEquiv.hom ≅ ψ.right)
-    (baseHomIso : baseEquiv.hom ≅ ψ.base) :
-    ∀ a : LocallyDiscrete Limits.WalkingCospan,
-      (pointwiseEquivalenceApp leftEquiv rightEquiv baseEquiv a).hom ≅
-        ψ.app a
-  | ⟨none⟩ => baseHomIso
-  | ⟨some Limits.WalkingPair.left⟩ => leftHomIso
-  | ⟨some Limits.WalkingPair.right⟩ => rightHomIso
-
 end Implementation
-
-/-- Equip a cospan transformation with pointwise equivalence data supplied at its three
-vertices.
-
-This is the walking-cospan facade for
-`Pseudofunctor.StrongTrans.PointwiseEquivalence.ofComponents`. -/
-@[stacks 0040 "pointwise equivalence data for a bicategorical cospan transformation"]
-def pointwiseEquivalence
-    (ψ : CospanTransform f g f' g')
-    (leftEquiv : x ≌ x') (rightEquiv : y ≌ y') (baseEquiv : z ≌ z')
-    (leftHomIso : leftEquiv.hom ≅ ψ.left)
-    (rightHomIso : rightEquiv.hom ≅ ψ.right)
-    (baseHomIso : baseEquiv.hom ≅ ψ.base) :
-    Pseudofunctor.StrongTrans.PointwiseEquivalence ψ :=
-  Pseudofunctor.StrongTrans.PointwiseEquivalence.ofComponents
-    (Implementation.pointwiseEquivalenceApp leftEquiv rightEquiv baseEquiv)
-    (Implementation.pointwiseEquivalenceApp.homIso ψ leftEquiv rightEquiv baseEquiv
-      leftHomIso rightHomIso baseHomIso)
 
 /- Data audit (mathlib 4.32): `pointwiseEquivalence` delegates to the generic
 `PointwiseEquivalence.ofComponents` and retains all three supplied equivalences and comparison

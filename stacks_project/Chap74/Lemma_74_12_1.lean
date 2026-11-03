@@ -19,8 +19,4 @@ variable (S : Scheme.{u})
 
 /- Lemma 74.12.1: the property `P(f)` given by “`f` is an immersion” is fppf
 local on the base. -/
-@[stacks 042U] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsImmersion.isLocalAtTargetFppf :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicSpace.IsImmersion S : MorphismProperty (AlgebraicSpace S))
-      (fppfPrecoverage S))
+

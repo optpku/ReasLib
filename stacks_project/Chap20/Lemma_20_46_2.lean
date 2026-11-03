@@ -20,9 +20,5 @@ bounded complexes satisfying a coproduct-closed termwise object property.
 
 /- Lemma 20.46.2 (08C5): the cone of a morphism between strictly perfect complexes is strictly
 perfect. -/
-@[stacks 08C5] #check @SheafOfModules.CochainComplex.IsStrictlyPerfect.mappingCone
-
-#check @CochainComplex.boundedTermsIn_mappingCone
-#check @SheafOfModules.CochainComplex.IsTermwiseFiniteFreeRetract.mappingCone
 
 end

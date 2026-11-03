@@ -16,11 +16,4 @@ universe u
 
 namespace SerreConditionS
 
-/-- The prime spectrum of a Noetherian local ring that is catenary and satisfies Serre's
-condition `(S₂)` is equidimensional. -/
-@[stacks 0FIW]
-instance instEquidimensionalSpacePrimeSpectrum
-    {A : Type u} [CommRing A] [IsLocalRing A] [IsCatenaryRing A] [SerreConditionS A 2] :
-    TopologicalSpace.EquidimensionalSpace (PrimeSpectrum A) := sorry
-
 end SerreConditionS

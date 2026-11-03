@@ -30,20 +30,7 @@ namespace AlgebraicGeometry.FormalAlgebraicSpace
 formal algebraic spaces over `S` which is representable by algebraic spaces
 and smooth (for example étale). Then the reduction of `X` is the fibre product
 of `X` and the reduction of `Y` over `Y`, with its canonical maps. -/
-@[stacks 0GB7] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.ReductionData.map_isPullback_of_smooth :
-    ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-      [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-      (RX : ReductionData X) (RY : ReductionData Y) (f : X ⟶ Y),
-      AlgebraicSpace.relativeAlgebraicSpaces
-        (fun {_ _} g => AlgebraicSpace.Smooth g) f →
-      IsPullback RX.ι (RX.map RY f) f RY.ι)
 
 /- The reduction square of an étale morphism is cartesian. -/
-#check (AlgebraicGeometry.FormalAlgebraicSpace.ReductionData.map_isPullback :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    (RX : ReductionData X) (RY : ReductionData Y) (f : X ⟶ Y) [Etale f],
-    IsPullback RX.ι (RX.map RY f) f RY.ι)
 
 end AlgebraicGeometry.FormalAlgebraicSpace

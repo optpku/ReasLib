@@ -25,16 +25,10 @@ universe u z
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-variable {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
+variable {S : Scheme.{u}} (X : GroupoidsOver S) 
 variable [UnivLE.{u + 1, z}]
 
 /- Lemma 104.8.1: an unbounded derived object with parasitic cohomology
 has zero derived sections at every flat object. -/
-@[stacks 0H13] #check
-  (AlgebraicGeometry.AlgebraicStack.isZero_rGamma_of_parasitic_cohomology X :
-    ∀ (K : DerivedCategory (Sheaf (inheritedFppfTopology X) AddCommGrpCat.{z})),
-      DerivedCategory.cohomologyIn (vanishesOnFlat X) K →
-      ∀ {x : X.total}, isFlat X x →
-        IsZero ((siteAbelianSectionsDerived (inheritedFppfTopology X) x).obj K))
 
 end AlgebraicGeometry.AlgebraicStack

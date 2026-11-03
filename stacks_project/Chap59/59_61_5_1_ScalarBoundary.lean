@@ -22,29 +22,14 @@ namespace Matrix.ProjGenLinGroup
 
 variable {R : Type u} [CommRing R]
 
-#check (kernelScalarUnit : ∀ (d : ℕ), 0 < d →
-  (mk : GL (Fin d) R →* PGL(d, R)).ker → Rˣ)
-
 #check (scalarToKer : ∀ d : ℕ,
   Rˣ → (mk : GL (Fin d) R →* PGL(d, R)).ker)
-
-#check (scalarEquivKer : ∀ (d : ℕ), 0 < d →
-  Rˣ ≃* (mk : GL (Fin d) R →* PGL(d, R)).ker)
-
-#check (scalarEquivKer_apply : ∀ (d : ℕ) (hd : 0 < d) (unit : Rˣ),
-  (scalarEquivKer d hd unit).1 = GeneralLinearGroup.scalar (Fin d) unit)
-
-#check (scalarEquivKer_symm_spec : ∀ (d : ℕ) (hd : 0 < d)
-  (A : (mk : GL (Fin d) R →* PGL(d, R)).ker),
-  scalarToKer d ((scalarEquivKer d hd).symm A) = A)
 
 end Matrix.ProjGenLinGroup
 
 namespace GroupCohomology
 
 variable {G : Type u} {R : Type v} [Group G] [Field R] [MulSemiringAction G R]
-
-#check (galoisGLAction : ∀ d : ℕ, MulDistribMulAction G (GL (Fin d) R))
 
 #check (galoisUnitsAction : MulDistribMulAction G Rˣ)
 

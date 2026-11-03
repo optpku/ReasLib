@@ -30,27 +30,4 @@ variable {N' : Type x} [AddCommGroup N'] [Module B N'] [Module A N']
 variable [IsScalarTower A B N'] [Module.FinitePresentation B N']
 variable [Module.Projective A N']
 
-/-- Every element of a finitely presented localization module with a projective,
-universally injective spreadout has a content ideal over the base ring. -/
-theorem existsContentIdeal
-    (hAB : (algebraMap A B).FinitePresentation) (ι : N' →ₗ[B] N)
-    [IsLocalizedModule S ι]
-    (hι : LinearMap.UniversallyInjective.{u, x, w, max u v w x}
-      (ι.restrictScalars A))
-    (n : N) : ∃ I : Ideal A, IsContentIdeal n I := sorry
-
-/-- A linear map from a finitely presented localization module with a projective,
-universally injective spreadout to a flat module is universally injective if it
-is injective modulo every maximal ideal of the base ring. -/
-theorem universallyInjective_of_injective_mod_maximalIdeal
-    (hAB : (algebraMap A B).FinitePresentation) (ι : N' →ₗ[B] N)
-    [IsLocalizedModule S ι]
-    (hι : LinearMap.UniversallyInjective.{u, x, w, max u v w x y z}
-      (ι.restrictScalars A))
-    {M : Type y} [AddCommGroup M] [Module A M] [Module.Flat A M]
-    (f : N →ₗ[A] M)
-    (hf : ∀ (m : Ideal A) [m.IsMaximal],
-      Function.Injective (f.quotientMapByIdeal m)) :
-    LinearMap.UniversallyInjective.{u, w, y, max u v w x y z} f := sorry
-
 end Module.PureSpreadout

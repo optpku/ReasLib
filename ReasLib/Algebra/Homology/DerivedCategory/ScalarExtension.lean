@@ -49,26 +49,6 @@ noncomputable abbrev extendScalarsToDerived (σ : R →+* A) :
       DerivedCategory (ModuleCat.{max uA v, uA} A) :=
   Functor.Homotopy.toDerived (ModuleCat.extendScalars.{uR, uA, v} σ)
 
-/-- Extension of scalars has a pointwise unbounded left derived functor: at every complex the
-pointwise limit is the displayed cone of the cell-model derived functor, whose lift evaluates at
-the specified K-projective cell augmentation of the arbitrary unbounded input.  The smallness of
-`R` in the module universe is the standard condition making free `R`-modules available there; it
-is automatic when `v` is at least the universe of `R`. -/
-@[stacks 05S9 "pointwise existence of derived extension of scalars"]
-instance extendScalarsToDerived_hasPointwiseLeftDerived [Small.{v} R] (σ : R →+* A) :
-    (extendScalarsToDerived σ).HasPointwiseLeftDerivedFunctor
-      (HomotopyCategory.quasiIso (ModuleCat.{v, uR} R) (up ℤ)) :=
-  Functor.ModuleCatCellModel.hasPointwiseLeftDerivedFunctor
-    (ModuleCat.extendScalars.{uR, uA, v} σ)
-
-/-- Extension of scalars along every map of commutative rings admits the
-unbounded total left derived functor, obtained from the displayed pointwise limits. -/
-@[stacks 05S9 "existence of derived extension of scalars"]
-instance extendScalarsToDerived_hasLeftDerived [Small.{v} R] (σ : R →+* A) :
-    (extendScalarsToDerived σ).HasLeftDerivedFunctor
-      (HomotopyCategory.quasiIso (ModuleCat.{v, uR} R) (up ℤ)) :=
-  Functor.ModuleCatCellModel.hasLeftDerivedFunctor (ModuleCat.extendScalars.{uR, uA, v} σ)
-
 /-- The unbounded derived extension-of-scalars functor `D(R) ⥤ D(A)`. -/
 @[stacks 064M "derived extension of scalars"]
 noncomputable abbrev derivedExtensionOfScalars (σ : R →+* A)
@@ -91,28 +71,6 @@ noncomputable abbrev derivedExtensionOfScalarsCounit (σ : R →+* A)
   @Functor.LeftDerived.Homotopy.counit
     (ModuleCat.{v, uR} R) _ _ _ (ModuleCat.{max uA v, uA} A) _ _ _
     (ModuleCat.extendScalars.{uR, uA, v} σ) inferInstance hasLeftDerived
-
-/-- Derived extension of scalars canonically commutes with integer shifts. -/
-@[stacks 05SE "derived extension of scalars commutes with shift"]
-noncomputable instance derivedExtensionOfScalars_commShift (σ : R →+* A)
-    [hasLeftDerived : (extendScalarsToDerived σ).HasLeftDerivedFunctor
-      (HomotopyCategory.quasiIso (ModuleCat.{v, uR} R) (up ℤ))]
-    [hasPointwiseLeftDerived : (extendScalarsToDerived σ).HasPointwiseLeftDerivedFunctor
-      (HomotopyCategory.quasiIso (ModuleCat.{v, uR} R) (up ℤ))] :
-    (derivedExtensionOfScalars σ (hasLeftDerived := hasLeftDerived)).CommShift ℤ :=
-  Functor.totalLeftDerived_commShift (extendScalarsToDerived σ)
-    (HomotopyCategory.quasiIso (ModuleCat.{v, uR} R) (up ℤ))
-    (DerivedCategory.Qh :
-      HomotopyCategory (ModuleCat.{v, uR} R) (up ℤ) ⥤ DerivedCategory (ModuleCat.{v, uR} R))
-
-/-- Derived extension of scalars is an exact functor between triangulated derived categories. -/
-@[stacks 05SE "derived extension of scalars is triangulated"]
-instance derivedExtensionOfScalars_isTriangulated (σ : R →+* A)
-    [hasLeftDerived : (extendScalarsToDerived σ).HasLeftDerivedFunctor
-      (HomotopyCategory.quasiIso (ModuleCat.{v, uR} R) (up ℤ))]
-    [hasPointwiseLeftDerived : (extendScalarsToDerived σ).HasPointwiseLeftDerivedFunctor
-      (HomotopyCategory.quasiIso (ModuleCat.{v, uR} R) (up ℤ))] :
-    (derivedExtensionOfScalars σ (hasLeftDerived := hasLeftDerived)).IsTriangulated := sorry
 
 /-- An explicit left-derived model for extension of scalars along `σ`.  The model fixes the
 localization to `DerivedCategory.Qh` and the quasi-isomorphisms of the source homotopy category. -/

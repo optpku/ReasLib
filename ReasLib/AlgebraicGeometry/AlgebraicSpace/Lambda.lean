@@ -34,17 +34,4 @@ presenting `X` by a representable étale locally-surjective atlas. -/
 noncomputable def lambda {S : Scheme.{u}} (X : AlgebraicSpace S) : Cardinal.{u} :=
   Scheme.lambda (Classical.choose X.atlas).left
 
-/-- `lambda X` agrees with `lambda` of the underlying scheme of any surjective
-étale presentation of `X`. -/
-theorem lambda_spec {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S}
-    (p : ofOver U ⟶ X) [Etale p] (hp : Function.Surjective (Points.map p)) :
-    lambda X = Scheme.lambda U.left :=
-  sorry
-
-/-- On a scheme viewed as an algebraic space over `S`, `lambda` recovers the
-scheme-level cardinal. -/
-theorem lambda_ofOver {S : Scheme.{u}} (U : Over S) :
-    lambda (ofOver U) = Scheme.lambda U.left :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -29,10 +29,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Picard
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- For a flat, finitely presented, proper, smooth morphism of algebraic spaces,
-the Picard structure morphism satisfies the existence part of the valuative
-criterion, allowing dominating extensions of valuation rings. -/
-instance toBase.existence (f : X ⟶ B) [Flat f] [FinitePresentation f] [Proper f]
-    [Smooth f] : Existence (toBase f) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Picard

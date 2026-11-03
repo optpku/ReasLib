@@ -413,9 +413,4 @@ end ModuleCat
 
 namespace Module.FinitePresentation
 
-/-- The regular right module of a ring is finitely presented over its opposite ring. -/
-@[instance]
-theorem rightRegular (A : Type u) [Ring A] :
-    Module.FinitePresentation Aᵐᵒᵖ A := sorry
-
 end Module.FinitePresentation

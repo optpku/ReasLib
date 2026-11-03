@@ -36,9 +36,6 @@ def selectionRel (X : Type u) [TopologicalSpace X] :
     HomRel (OpenCover.{v} X) :=
   fun _ _ _ _ ↦ True
 
-/-- Identifying parallel selected refinements is compatible with identities and composition. -/
-instance selectionRelCongruence : Congruence (selectionRel.{v} X) := sorry
-
 /-- The category of indexed open covers with parallel selected refinements identified.  Its
 objects remain indexed open covers; only hom-sets are quotiented. -/
 @[stacks 09UZ "indexed open-cover refinement category"]
@@ -60,38 +57,5 @@ abbrev refinementMap {𝒰 𝒱 : OpenCover.{v} X} (r : Refinement 𝒰 𝒱) :
     refinementObject 𝒰 ⟶ refinementObject 𝒱 :=
   (refinementQuotient X).map r
 
-/-- Passing a cover to the refinement category retains the original indexed cover. -/
-@[simp]
-theorem refinementObject_as (𝒰 : OpenCover.{v} X) :
-    (refinementObject 𝒰).as = 𝒰 := sorry
-
-/-- Parallel selected refinements have equal images in the refinement category. -/
-@[stacks 09UZ "independence of selected refinement maps"]
-theorem refinementMap_eq {𝒰 𝒱 : OpenCover.{v} X} (r s : Refinement 𝒰 𝒱) :
-    refinementMap r = refinementMap s := sorry
-
-/-- The pairwise-intersection cover regarded as a common stage of the refinement category. -/
-abbrev interObject (𝒰 𝒱 : OpenCover.{v} X) : RefinementCategory.{v} X :=
-  refinementObject (inter 𝒰 𝒱)
-
-/-- The canonical morphism from the left cover to the common intersection refinement. -/
-abbrev interFst (𝒰 𝒱 : OpenCover.{v} X) :
-    refinementObject 𝒰 ⟶ interObject 𝒰 𝒱 :=
-  refinementMap (inter.fst 𝒰 𝒱)
-
-/-- The canonical morphism from the right cover to the common intersection refinement. -/
-abbrev interSnd (𝒰 𝒱 : OpenCover.{v} X) :
-    refinementObject 𝒱 ⟶ interObject 𝒰 𝒱 :=
-  refinementMap (inter.snd 𝒰 𝒱)
-
-/-- Every hom-set of the refinement category is a subsingleton. -/
-instance refinementHomSubsingleton (𝒰 𝒱 : RefinementCategory.{v} X) :
-    Subsingleton (𝒰 ⟶ 𝒱) := sorry
-
-/-- Indexed open covers form a filtered category after selected refinements are identified. -/
-@[stacks 09UZ "filtered category of indexed open covers"]
-instance refinementCategoryIsFiltered : IsFiltered (RefinementCategory.{v} X) := sorry
-
 end TopologicalSpace.OpenCover
-
 

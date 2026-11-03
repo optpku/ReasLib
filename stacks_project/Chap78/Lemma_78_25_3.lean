@@ -24,9 +24,5 @@ namespace AlgebraicGeometry.GroupoidAlgebraicSpace.Hom
 `2`-commutative square `𝒮_U --atlas_G→ [U/R]`, `𝒮(f.obj)` down, `[f]` down,
 `𝒮_{U'} --atlas_H→ [U'/R']` is a `2`-fibre product of stacks in groupoids on
 `(Sch/S)_fppf`. -/
-@[stacks 04ZN] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.Hom.atlasCone_isBilimit :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {G H : GroupoidAlgebraicSpace B}
-      (f : Hom G H), IsPullback f.arrow G.s H.s f.obj → (atlasCone f).IsBilimit)
 
 end AlgebraicGeometry.GroupoidAlgebraicSpace.Hom

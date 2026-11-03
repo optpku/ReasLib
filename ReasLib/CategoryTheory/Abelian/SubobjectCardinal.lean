@@ -36,14 +36,6 @@ def subobjectCardinalLE (kappa : Cardinal.{max u v}) : ObjectProperty C :=
 
 namespace SubobjectCardinal
 
-/-- Membership in `subobjectCardinalLE kappa` is the corresponding cardinal inequality. -/
-theorem mem_le_iff (kappa : Cardinal.{max u v}) (M : C) :
-    subobjectCardinalLE kappa M ↔ Cardinal.mk (Subobject M) ≤ kappa := sorry
-
-/-- Bounded subobject cardinality is invariant under isomorphisms. -/
-instance closed_le (kappa : Cardinal.{max u v}) :
-    (subobjectCardinalLE (C := C) kappa).IsClosedUnderIsomorphisms := sorry
-
 end SubobjectCardinal
 end CategoryTheory.ObjectProperty
 
@@ -51,15 +43,6 @@ namespace CategoryTheory.IsSeparator
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 variable {U : C}
-
-/-- A separator presents every object with bounded subobject cardinality as an epimorphic image
-of at most that many copies of the separator. -/
-@[stacks 079E "bounded coproduct quotient"]
-theorem existsEpiFromCoproduct (hU : IsSeparator U) [HasCoproducts.{max u v} C]
-    (M : C) (kappa : Cardinal.{max u v})
-    (hM : ObjectProperty.subobjectCardinalLE kappa M) :
-    ∃ (alpha : Type (max u v)) (_ : Cardinal.mk alpha ≤ kappa)
-      (f : (∐ fun _ : alpha ↦ U) ⟶ M), Epi f := sorry
 
 end CategoryTheory.IsSeparator
 
@@ -80,30 +63,9 @@ namespace BoundedSeparatorQuotients
 
 variable [HasCoproducts.{w} C]
 
-/-- Bounded separator quotients form a small object property in a well-powered category. -/
-instance small [LocallySmall.{w} C] [WellPowered.{w} C]
-    (U : C) (kappa : Cardinal.{max u v}) [Small.{w} kappa.out] :
-    ObjectProperty.Small.{w} (boundedSeparatorQuotients U kappa) := sorry
-
-/-- Every object of bounded subobject cardinality belongs to the iso-closure of the bounded
-quotients of a separator. -/
-theorem memIsoClosure {U M : C} (hU : IsSeparator U) [Small.{w} (Subobject M)]
-    {kappa : Cardinal.{max u v}}
-    (hM : ObjectProperty.subobjectCardinalLE kappa M) :
-    (boundedSeparatorQuotients U kappa).isoClosure M := sorry
-
 end BoundedSeparatorQuotients
 
 namespace ObjectProperty.SubobjectCardinal
-
-/-- In a well-powered abelian category with the relevant coproducts, a separator makes the
-objects of bounded subobject cardinality essentially small. -/
-theorem essentiallySmall_le_of_separator [HasCoproducts.{w} C]
-    [LocallySmall.{w} C] [WellPowered.{w} C]
-    (U : C) (hU : IsSeparator U) (kappa : Cardinal.{max u v})
-    [Small.{w} kappa.out] :
-    ObjectProperty.EssentiallySmall.{w}
-      (ObjectProperty.subobjectCardinalLE (C := C) kappa) := sorry
 
 end ObjectProperty.SubobjectCardinal
 

@@ -37,30 +37,4 @@ noncomputable def specMap
     Spec (CommRingCat.of (RatFunc K)) ⟶ Spec (CommRingCat.of (RatFunc k)) :=
   Spec.map (CommRingCat.ofHom (RatFunc.FieldExtension.map (k := k) (K := K)))
 
-/-- The named rational-function algebra owner agrees with the map used by `specMap`. -/
-theorem specMap_eq_algebraMap
-    {k K : Type u} [Field k] [Field K] [Algebra k K] :
-    specMap (k := k) (K := K) =
-      Spec.map (CommRingCat.ofHom
-        (@algebraMap (RatFunc k) (RatFunc K) _ _
-          (RatFunc.FieldExtension.algebra (k := k) (K := K)))) := sorry
-
-/-- Lemma 10.47.10 (Tag 0G31): geometric irreducibility is unchanged by adjoining one rational
-function variable to both fields. -/
-@[stacks 0G31]
-theorem iff
-    {k K : Type u} [Field k] [Field K] [Algebra k K] :
-    GeometricallyIrreducible (Spec.map (CommRingCat.ofHom (algebraMap k K))) ↔
-      GeometricallyIrreducible (specMap (k := k) (K := K)) := sorry
-
-/-- The rational-function criterion in the explicit algebra-map `Spec.map` spelling. -/
-@[stacks 0G31]
-theorem iff_algebraMap
-    {k K : Type u} [Field k] [Field K] [Algebra k K] :
-    GeometricallyIrreducible (Spec.map (CommRingCat.ofHom (algebraMap k K))) ↔
-      GeometricallyIrreducible
-        (Spec.map (CommRingCat.ofHom
-          (@algebraMap (RatFunc k) (RatFunc K) _ _
-            (RatFunc.FieldExtension.algebra (k := k) (K := K))))) := sorry
-
 end AlgebraicGeometry.FieldExtension.GeometricallyIrreducible.RatFunc

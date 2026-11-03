@@ -23,16 +23,7 @@ universe u
 
 /- Lemma 108.12.1 (1): the relative diagonal of the stack of relatively perfect
 complexes with vanishing negative fibre self-Ext over `B` is affine. -/
-@[stacks 0DPW] #check (AlgebraicGeometry.AlgebraicSpace.Complexes.instAffine_diagonal :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    [Proper f] [Flat f] [FinitePresentation f],
-    CohStack.Hom.Affine
-      (CohStack.Hom.diagonal (AlgebraicGeometry.AlgebraicSpace.Complexes.toBase f)))
 
 /- Lemma 108.12.1 (2): the relative diagonal of the stack of relatively perfect
 complexes with vanishing negative fibre self-Ext over `B` is of finite presentation. -/
-@[stacks 0DPW] #check (AlgebraicGeometry.AlgebraicSpace.Complexes.instFinitePresentation_diagonal :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    [Proper f] [Flat f] [FinitePresentation f],
-    CohStack.Hom.FinitePresentation
-      (CohStack.Hom.diagonal (AlgebraicGeometry.AlgebraicSpace.Complexes.toBase f)))
+

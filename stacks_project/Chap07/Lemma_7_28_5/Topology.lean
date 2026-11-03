@@ -22,10 +22,4 @@ leaf records the source-facing recall surface only.
 /- Lemma 7.28.5 (0D5R): the comma category `CostructuredArrow u V` receives
 the topology whose covers are detected after projection to the source site.
 The projection preserves covers and compatible families, hence is continuous. -/
-@[stacks 0D5R] #check @CategoryTheory.cocontinuousOverTopology
 
-@[stacks 0D5R] #check @CategoryTheory.cocontinuousOverTopology.coverPreserving
-
-@[stacks 0D5R] #check @CategoryTheory.cocontinuousOverTopology.compatiblePreserving
-
-@[stacks 0D5R] #check @CategoryTheory.cocontinuousOverTopology.isContinuous

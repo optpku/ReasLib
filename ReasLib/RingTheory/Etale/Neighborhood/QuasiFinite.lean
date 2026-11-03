@@ -211,33 +211,6 @@ noncomputable def factorResidueAlgebra
     Algebra D.neighborhood.point.asIdeal.ResidueField (D.factorPoint i).1.ResidueField :=
   D.product.factorResidueAlgebra i
 
-/-- The canonical residue-field map at a selected finite factor is finite. -/
-@[stacks 00UK "finite residue field map of a quasi-finite factor"]
-theorem factorResidueMap_finite
-    {R : Type u} [CommRing R] {p : PrimeSpectrum R}
-    {S : Type v} [CommRing S] [Algebra R S]
-    (D : QuasiFiniteDecomposition.{u, v, w} p (S := S)) (i : D.ι) :
-    (D.factorResidueMap i).Finite :=
-  D.product.factorResidueMap_finite i
-
-/-- The fiber of a finite factor is exactly its selected point. -/
-@[stacks 00UK "singleton fiber of a quasi-finite factor"]
-theorem factorPrimesOver_eq_singleton
-    {R : Type u} [CommRing R] {p : PrimeSpectrum R}
-    {S : Type v} [CommRing S] [Algebra R S]
-    (D : QuasiFiniteDecomposition.{u, v, w} p (S := S)) (i : D.ι) :
-    D.neighborhood.point.asIdeal.primesOver (D.factor i) =
-      ({(D.factorPoint i).1} : Set (Ideal (D.factor i))) :=
-  D.product.factorPrimesOver_eq_singleton i
-
-/-- Lemma 10.145.3: a finite-type algebra admits a quasi-finite product decomposition
-after an etale neighborhood of any selected prime. -/
-@[stacks 00UK]
-theorem nonempty
-    {R : Type u} [CommRing R] {S : Type v} [CommRing S] [Algebra R S]
-    [Algebra.FiniteType R S] (p : PrimeSpectrum R) :
-    Nonempty (QuasiFiniteDecomposition.{u, v, u} p (S := S)) := sorry
-
 end QuasiFiniteDecomposition
 
 end PrimeSpectrum.EtaleNeighborhood

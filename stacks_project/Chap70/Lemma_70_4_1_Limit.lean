@@ -22,15 +22,3 @@ open CategoryTheory.Limits (IsLimit)
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.DirectedAffine.limit_functorOfPoints :
-    ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-      {S : Scheme.{u}} (D : OrderDual I ⥤ AlgebraicSpace S)
-      [h_affine : ∀ {i i' : I} (h : i ≤ i'), Affine (D.map (homOfLE h))],
-      (AlgebraicGeometry.AlgebraicSpace.DirectedAffine.limit D).functorOfPoints =
-        Limits.limit (D ⋙ AlgebraicGeometry.AlgebraicSpace.forgetToPresheaf))
-
-#check (AlgebraicGeometry.AlgebraicSpace.DirectedAffine.affine_π :
-    ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-      {S : Scheme.{u}} (D : OrderDual I ⥤ AlgebraicSpace S)
-      [h_affine : ∀ {i i' : I} (h : i ≤ i'), Affine (D.map (homOfLE h))],
-      ∀ (i : OrderDual I), Affine (Limits.limit.π D i))

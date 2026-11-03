@@ -21,5 +21,4 @@ The categorical mate, canonical tensor owner, and perfectness bridge are maintai
 /- Lemma 21.50.1: for a morphism of commutative ringed-site presentations `f`, a perfect object
 `K` on the target, and a derived module `E` on the source, the canonical morphism
 `R(f)_* E ⊗ᴸ K ⟶ R(f)_* (E ⊗ᴸ L(f)^* K)` is an isomorphism. -/
-@[stacks 0944]
-#check @RingedSite.Hom.ModuleDerived.IsPerfect.isIso_leftProjectionFormulaMate
+

@@ -35,14 +35,5 @@ variable {S : Scheme.{u}} {B : AlgebraicSpace S}
   {F G : (SchemeOver B)ᵒᵖ ⥤ Type (u + 1)} → (F ⟶ G) → Prop)
 
 /- Relative representability and the immersion condition on represented pullbacks. -/
-#check (AlgebraicGeometry.AlgebraicSpace.isImmersionOnSchemesOver_iff :
-  ∀ {F G : (SchemeOver B)ᵒᵖ ⥤ Type (u + 1)}
-    (φ : F ⟶ G),
-    IsImmersionOnSchemesOver φ ↔
-      uliftYoneda.{u + 1}.relativelyRepresentable φ ∧
-        ∀ ⦃σ τ : SchemeOver B⦄ (ξ : uliftYoneda.{u + 1}.obj σ ⟶ G)
-          (fst : uliftYoneda.{u + 1}.obj τ ⟶ F) (snd : τ ⟶ σ),
-          IsPullback fst (uliftYoneda.{u + 1}.map snd) φ ξ →
-            AlgebraicGeometry.IsImmersion snd.left.left)
 
 end AlgebraicGeometry.AlgebraicSpace

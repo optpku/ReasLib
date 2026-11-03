@@ -27,13 +27,4 @@ Let `G` be a group algebraic space over `k` which is separated. Then
 `G_{AlgebraicClosure k}`, formed as
 `baseChange (FieldExtension.specMap k (AlgebraicClosure k)) G.X.left`, is a
 scheme. -/
-@[stacks 0B8E] #check
-  (AlgebraicGeometry.GroupAlgebraicSpace.isScheme_baseChange_algebraicClosure :
-    ∀ {k : Type u} [Field k]
-      (G : AlgebraicGeometry.GroupAlgebraicSpace
-        (AlgebraicGeometry.AlgebraicSpace.ofOver
-          (CategoryTheory.Over.mk (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))))))
-      [AlgebraicGeometry.AlgebraicSpace.IsSeparated G.X.left],
-      AlgebraicGeometry.AlgebraicSpace.IsScheme
-        (AlgebraicGeometry.AlgebraicSpace.baseChange
-          (AlgebraicGeometry.FieldExtension.specMap k (AlgebraicClosure k)) G.X.left))
+

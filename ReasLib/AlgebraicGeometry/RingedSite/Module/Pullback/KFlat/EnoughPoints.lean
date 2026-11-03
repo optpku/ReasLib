@@ -40,15 +40,4 @@ variable [HasWeakSheafify JY AddCommGrpCat.{w}]
 variable [JY.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [GrothendieckTopology.HasEnoughPoints.{w} JX]
 
-/-- For a morphism presented by a morphism of commutative ringed sites, enough points on the
-source imply that module pullback preserves K-flat cochain complexes.  The presentation-free
-`0DEP` theorem for arbitrary morphisms of ringed topoi belongs to `RingedSite.ToposHom`. -/
-theorem isKFlat_of_hasEnoughPoints
-    (f : RingedSite.Hom (RingedSite.ofCommRingSheaf JX OX)
-      (RingedSite.ofCommRingSheaf JY OY))
-    [(f.modulePushforward.{w}).IsRightAdjoint]
-    {K : CochainComplex (ModuleCat.{w} (RingedSite.ofCommRingSheaf JY OY)) ℤ}
-    (hK : K.IsKFlat) :
-    ((f.modulePullbackComplex.{w}).obj K).IsKFlat := sorry
-
 end RingedSite.Hom.modulePullbackComplex

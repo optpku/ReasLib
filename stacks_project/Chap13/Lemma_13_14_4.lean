@@ -20,12 +20,5 @@ The two denominator-inversion consequences are provided by the neutral ReasLib l
 
 @[stacks 05SB] #check @CategoryTheory.Functor.hasPointwiseRightDerivedFunctorAt_iff_of_mem
 
-@[stacks 05SB] #check @CategoryTheory.Functor.totalRightDerived_isInvertedBy
-
-@[stacks 05SB] #check @CategoryTheory.Functor.totalRightDerived_map_isIso_of_mem
-
 @[stacks 05SB] #check @CategoryTheory.Functor.hasPointwiseLeftDerivedFunctorAt_iff_of_mem
 
-@[stacks 05SB] #check @CategoryTheory.Functor.totalLeftDerived_isInvertedBy
-
-@[stacks 05SB] #check @CategoryTheory.Functor.totalLeftDerived_map_isIso_of_mem

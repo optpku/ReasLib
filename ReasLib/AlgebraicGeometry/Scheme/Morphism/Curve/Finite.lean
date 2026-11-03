@@ -29,15 +29,4 @@ namespace AlgebraicGeometry.Scheme.Hom
 variable {k : Type u} [Field k]
 variable {X Y : Over (Spec (CommRingCat.of k))}
 
-/-- A dominant morphism between proper curves over a field is finite. -/
-instance instIsFiniteOfDominantMorphismOfProperCurves
-    [Curve X] [Curve Y] [IsProper X.hom] [IsProper Y.hom]
-    (f : X ⟶ Y) [IsDominant f.left] : IsFinite f.left := sorry
-
-/-- A dominant morphism between proper curves induces a finite extension of function fields. -/
-theorem finiteFunctionFieldExtension_of_curve
-    [Curve X] [Curve Y] [IsProper X.hom] [IsProper Y.hom]
-    (f : X ⟶ Y) [IsDominant f.left] :
-    f.left.FiniteFunctionFieldExtension := sorry
-
 end AlgebraicGeometry.Scheme.Hom

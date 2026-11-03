@@ -51,45 +51,6 @@ variable [hAdjX :
 include hI hDirected instℓ hn hCompact hQuasiSeparated hg hFinite hEtale hd hgX
   hSheafifyS hExtS hSheafifyX hExtX hAdjX
 
-/-- For a directed inverse limit of finite étale covers of degree prime to `ℓ`,
-nonvanishing degree-`n` étale cohomology with locally `ℓ`-power torsion
-coefficients is equivalent on the base and on the limit. -/
-theorem etaleCohomology_ellPowerTorsion_nonvanishing_iff (hc : IsLimit c) :
-    (∃ G : Sheaf S.smallEtaleTopology AddCommGrpCat.{u},
-        CategoryTheory.Sheaf.IsLocallyPPowerTorsion ℓ G ∧
-          ¬ IsZero (G.H' n (globalEtale S))) ↔
-      ∃ F : Sheaf c.pt.smallEtaleTopology AddCommGrpCat.{u},
-        CategoryTheory.Sheaf.IsLocallyPPowerTorsion ℓ F ∧
-          ¬ IsZero (F.H' n (globalEtale c.pt)) := sorry
-
-/-- Pulling back a locally `ℓ`-power torsion coefficient sheaf preserves
-nonvanishing degree-`n` étale cohomology in the inverse-limit situation. -/
-theorem etaleCohomology_ellPowerTorsion_of_pullback (hc : IsLimit c)
-    (G : Sheaf S.smallEtaleTopology AddCommGrpCat.{u})
-    (hG : CategoryTheory.Sheaf.IsLocallyPPowerTorsion ℓ G)
-    (hG' : ¬ IsZero (G.H' n (globalEtale S))) :
-    CategoryTheory.Sheaf.IsLocallyPPowerTorsion ℓ
-        (((smallEtalePullback gX).sheafPullback AddCommGrpCat.{u}
-          S.smallEtaleTopology c.pt.smallEtaleTopology).obj G) ∧
-      ¬ IsZero
-          ((((smallEtalePullback gX).sheafPullback AddCommGrpCat.{u}
-              S.smallEtaleTopology c.pt.smallEtaleTopology).obj G).H' n
-            (globalEtale c.pt)) := sorry
-
-/-- Pushing forward a locally `ℓ`-power torsion coefficient sheaf preserves
-nonvanishing degree-`n` étale cohomology in the inverse-limit situation. -/
-theorem etaleCohomology_ellPowerTorsion_of_pushforward (hc : IsLimit c)
-    (F : Sheaf c.pt.smallEtaleTopology AddCommGrpCat.{u})
-    (hF : CategoryTheory.Sheaf.IsLocallyPPowerTorsion ℓ F)
-    (hF' : ¬ IsZero (F.H' n (globalEtale c.pt))) :
-    CategoryTheory.Sheaf.IsLocallyPPowerTorsion ℓ
-        (((smallEtalePullback gX).sheafPushforwardContinuous AddCommGrpCat.{u}
-          S.smallEtaleTopology c.pt.smallEtaleTopology).obj F) ∧
-      ¬ IsZero
-          ((((smallEtalePullback gX).sheafPushforwardContinuous AddCommGrpCat.{u}
-              S.smallEtaleTopology c.pt.smallEtaleTopology).obj F).H' n
-            (globalEtale S)) := sorry
-
 end AlgebraicGeometry.Scheme.Etale
 
 end

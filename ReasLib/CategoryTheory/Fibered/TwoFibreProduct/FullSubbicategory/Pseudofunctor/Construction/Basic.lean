@@ -38,31 +38,6 @@ namespace TwoFibreProduct
 variable
   {P : ObjectProperty
     (BasedCategory.{max v vB, max w (max u (max v vB))} C)}
-variable [BasedCategory.PseudoPullback.ObjectProperty.IsClosedUnder P]
-
-/-- The ambient bundled-cospan pseudofunctor underlying the selected two-fibre-product
-construction. -/
-private noncomputable def ambientPseudofunctor :
-    Bicategory.Cospan P.FullSubbicategory ⥤ᵖ
-      BasedCategory.{max v vB, max w (max u (max v vB))} C :=
-  (Bicategory.Cospan.map
-    (ObjectProperty.FullSubbicategory.ι P).toPseudofunctor).comp
-      (BasedCategory.PseudoPullback.pseudofunctor C)
-
-/-- Every object in the ambient image satisfies the selected object property. -/
-private theorem ambientPseudofunctor_obj_mem
-    (S : Bicategory.Cospan P.FullSubbicategory) :
-    P ((ambientPseudofunctor (P := P)).obj S) := sorry
-
-variable (P) in
-/-- The explicit full-subbicategory two-fibre-product construction as a pseudofunctor on
-bundled cospans. -/
-@[stacks 0040 "explicit two-fibre-product pseudofunctor in a full subbicategory"]
-noncomputable def pseudofunctor :
-    Bicategory.Cospan P.FullSubbicategory ⥤ᵖ P.FullSubbicategory :=
-  ObjectProperty.FullSubbicategory.liftPseudofunctor
-    (ambientPseudofunctor (P := P))
-    (ambientPseudofunctor_obj_mem (P := P))
 
 /- Data audit: `pseudofunctor` is a generic full-subbicategory lift of the explicit
 `BasedCategory.PseudoPullback.pseudofunctor`. Its non-`Prop` fields come from the componentwise

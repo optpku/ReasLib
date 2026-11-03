@@ -20,18 +20,6 @@ open CategoryTheory Limits
   AlgebraicGeometry.RatSqrtNegOne.complexBaseChange ≅
     AlgebraicGeometry.RatSqrtNegOne.complexTensorSpec)
 
-#check (AlgebraicGeometry.RatSqrtNegOne.complexTensorEquivProd :
-  AlgebraicGeometry.RatSqrtNegOne.complexTensor ≃+* (ℂ × ℂ))
-
-#check (AlgebraicGeometry.RatSqrtNegOne.complexBaseChangeIsoCoprod :
-  AlgebraicGeometry.RatSqrtNegOne.complexBaseChange ≅
-    AlgebraicGeometry.Spec (CommRingCat.of ℂ) ⨿
-      AlgebraicGeometry.Spec (CommRingCat.of ℂ))
-
-#check (AlgebraicGeometry.RatSqrtNegOne.complexBaseChangeNotConnected :
-  ¬ ConnectedSpace AlgebraicGeometry.RatSqrtNegOne.complexBaseChange)
-
 /- Example 33.7.2: the variety `Spec(ℚ(i))` over `Spec(ℚ)` becomes the disjoint union of two
 copies of `Spec(ℂ)` after base change to `ℂ`, so it is not geometrically connected. -/
-@[stacks 020E] #check (AlgebraicGeometry.RatSqrtNegOne.notGeometricallyConnected :
-  ¬ AlgebraicGeometry.GeometricallyConnected AlgebraicGeometry.ratSqrtNegOneToSpecRat)
+

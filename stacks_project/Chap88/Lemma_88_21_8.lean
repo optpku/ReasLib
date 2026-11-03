@@ -30,30 +30,4 @@ Let `{g i : Y_ i ⟶ Y}` be a family of morphisms of formal algebraic spaces
 which are representable by algebraic spaces and étale, such that the coproduct
 `sigmaDesc g` is surjective. Then `f` is `RigSurjective` if and only if each
 base change `pullback.snd f (g i) : X ×_Y Y_ i ⟶ Y_ i` is `RigSurjective`. -/
-@[stacks 0AQV]
-#check (AlgebraicGeometry.FormalAlgebraicSpace.RigSurjective.iff_etaleCover :
-  ∀ {S : Scheme.{u}} {ι : Type u}
-    {X Y : (Over S)ᵒᵖ ⥤ Type u} {Y_ : ι → ((Over S)ᵒᵖ ⥤ Type u)}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    [∀ i, IsFormalAlgebraicSpace (Y_ i)]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    [∀ i, IsLocallyNoetherian (Y_ i)]
-    (f : X ⟶ Y) (g : ∀ i, Y_ i ⟶ Y)
-    [LocallyOfFiniteType f] [∀ i, Etale (g i)]
-    (h_cover :
-      Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S) (sigmaDesc g)),
-    RigSurjective f ↔ ∀ i, RigSurjective (pullback.snd f (g i)))
 
-#check (AlgebraicGeometry.FormalAlgebraicSpace.RigSurjective.of_etaleCover :
-  ∀ {S : Scheme.{u}} {ι : Type u}
-    {X Y : (Over S)ᵒᵖ ⥤ Type u} {Y_ : ι → ((Over S)ᵒᵖ ⥤ Type u)}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    [∀ i, IsFormalAlgebraicSpace (Y_ i)]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    [∀ i, IsLocallyNoetherian (Y_ i)]
-    (f : X ⟶ Y) (g : ∀ i, Y_ i ⟶ Y)
-    [LocallyOfFiniteType f] [∀ i, Etale (g i)]
-    (h_cover :
-      Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S) (sigmaDesc g))
-    (h : ∀ i, RigSurjective (pullback.snd f (g i))),
-    RigSurjective f)

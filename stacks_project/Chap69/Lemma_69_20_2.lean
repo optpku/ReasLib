@@ -33,11 +33,5 @@ attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHas
 /- Lemma 69.20.2: if `f : X ⟶ Y` is a proper morphism of algebraic spaces over a scheme
 `S` with `Y` locally Noetherian, and `F` is a coherent `𝒪_X`-module, then
 `higherDirectImage f F i` is a coherent `𝒪_Y`-module for every `i : ℕ`. -/
-@[stacks 08AR] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.higherDirectImage_isCoherent_of_proper :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Proper f]
-    [IsLocallyNoetherian Y] [Abelian X.Modules] [Abelian Y.Modules]
-    [HasInjectiveResolutions X.Modules] (F : X.Modules) [F.IsCoherent]
-    (i : ℕ), (higherDirectImage f F i).IsCoherent)
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

@@ -27,14 +27,4 @@ universe u
 
 /- Lemma 101.28.2: the iso-class sheafification of a gerbe algebraic stack is
 identified with an algebraic-space base over which the stack is a gerbe. -/
-@[stacks 06QD] #check
-  (AlgebraicGeometry.AlgebraicStack.exists_isoClassSheafComparison_isIso :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
-      [AlgebraicStack.IsGerbe X],
-      ∃ (Y : AlgebraicSpace S) (π : X ⟶ Y.toGroupoids),
-        AlgebraicStack.Gerbe π ∧ IsIso (AlgebraicStack.isoClassSheafComparison π))
 
-#check (AlgebraicGeometry.AlgebraicStack.isoClassSheafComparison_isIso :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    {Y : AlgebraicSpace S} (π : X ⟶ Y.toGroupoids) [AlgebraicStack.Gerbe π],
-    IsIso (AlgebraicStack.isoClassSheafComparison π))

@@ -64,19 +64,6 @@ private theorem exists_affine_finiteFree_of_isFiniteLocallyFree
   exact ⟨⟨V, hV⟩, ⟨f ⁻¹ᵁ V, hV.preimage f⟩, hxV, le_rfl,
     by simpa [Scheme.Hom.appLE] using hmap⟩
 
-/-- A morphism is finite locally free exactly when it is finite, flat, and locally of finite
-presentation. -/
-theorem finiteLocallyFree_iff_isFinite_and_flat_and_locallyOfFinitePresentation :
-    IsFiniteLocallyFree f ↔ IsFinite f ∧ Flat f ∧ LocallyOfFinitePresentation f := sorry
-
-/-- Construct a finite locally free morphism from finiteness, flatness, and local finite
-presentation. -/
-theorem isFiniteLocallyFree_of_isFinite_and_flat_and_locallyOfFinitePresentation
-    (hfinite : IsFinite f) (hflat : Flat f) (hlfp : LocallyOfFinitePresentation f) :
-    IsFiniteLocallyFree f :=
-  finiteLocallyFree_iff_isFinite_and_flat_and_locallyOfFinitePresentation.mpr
-    ⟨hfinite, hflat, hlfp⟩
-
 set_option backward.isDefEq.respectTransparency false in
 /-- A finite locally free morphism is finite. Local finite bases evaluate to finite bases
 of section algebras on an affine cover; finiteness then descends along that cover. -/
@@ -163,40 +150,6 @@ instance instFlatOfIsFiniteLocallyFree [IsFiniteLocallyFree f] :
 instance instLocallyOfFinitePresentationOfIsFiniteLocallyFree [IsFiniteLocallyFree f] :
     LocallyOfFinitePresentation f := IsFiniteLocallyFree.locallyOfFinitePresentation inferInstance
 
-/-- A morphism is finite locally free exactly when it is finite and satisfies the
-affine-neighborhood finite-free ring-map condition. The finiteness condition is needed:
-every open immersion satisfies the source-local condition. -/
-theorem finiteLocallyFree_iff_locallyOfType_ringHomFiniteFree :
-    IsFiniteLocallyFree f ↔ IsFinite f ∧ LocallyOfType RingHom.FiniteFree f := by
-  constructor
-  · intro h
-    refine ⟨h.isFinite, ⟨fun x ↦ ?_⟩⟩
-    obtain ⟨V, U, hx, e, hfree⟩ := exists_affine_finiteFree_of_isFiniteLocallyFree h x
-    exact ⟨U, hx, V, e, hfree⟩
-  · rintro ⟨hfinite, hlocal⟩
-    refine isFiniteLocallyFree_of_isFinite_and_flat_and_locallyOfFinitePresentation
-      hfinite ?_ ?_
-    · apply (HasRingHomProperty.iff_exists_appLE (P := @Flat)
-        (RingHom.Flat.stableUnderComposition.stableUnderCompositionWithLocalizationAway
-          RingHom.Flat.holdsForLocalizationAway).left).mpr
-      intro x
-      obtain ⟨U, hx, V, e, hfree⟩ := hlocal.property x
-      refine ⟨V, U, hx, e, ?_⟩
-      letI := (f.appLE V U e).hom.toAlgebra
-      letI := hfree.2
-      exact (inferInstance : Module.Flat (Γ(S, V)) (Γ(X, U)))
-    · apply (HasRingHomProperty.iff_exists_appLE (P := @LocallyOfFinitePresentation)
-        (RingHom.finitePresentation_stableUnderComposition.stableUnderCompositionWithLocalizationAway
-          RingHom.finitePresentation_holdsForLocalizationAway).left).mpr
-      intro x
-      obtain ⟨U, hx, V, e, hfree⟩ := hlocal.property x
-      refine ⟨V, U, hx, e, ?_⟩
-      letI := (f.appLE V U e).hom.toAlgebra
-      letI : Module.Finite (Γ(S, V)) (Γ(X, U)) := hfree.1
-      letI := hfree.2
-      letI := Module.finitePresentation_of_projective (Γ(S, V)) (Γ(X, U))
-      exact (inferInstance : Algebra.FinitePresentation (Γ(S, V)) (Γ(X, U)))
-
 /-- A finite locally free morphism satisfies the affine-local finite-free ring-map condition. -/
 theorem IsFiniteLocallyFree.locallyOfType_ringHomFiniteFree
     (h : IsFiniteLocallyFree f) :
@@ -212,91 +165,15 @@ instance instLocallyOfTypeRingHomFiniteFreeOfIsFiniteLocallyFree [IsFiniteLocall
     LocallyOfType RingHom.FiniteFree f :=
   IsFiniteLocallyFree.locallyOfType_ringHomFiniteFree inferInstance
 
-/-- Over a locally Noetherian base, finite local freeness is equivalent to finiteness and
-flatness. -/
-theorem finiteLocallyFree_iff_isFinite_and_flat [IsLocallyNoetherian S] :
-    IsFiniteLocallyFree f ↔ IsFinite f ∧ Flat f := by
-  constructor
-  · intro h
-    exact ⟨h.isFinite, h.flat⟩
-  · rintro ⟨hfinite, hflat⟩
-    letI := hfinite
-    exact isFiniteLocallyFree_of_isFinite_and_flat_and_locallyOfFinitePresentation
-      hfinite hflat inferInstance
-
 end
-
-/-- Finite locally free scheme morphisms form a morphism property stable under composition. -/
-instance finiteLocallyFree_isStableUnderComposition :
-    MorphismProperty.IsStableUnderComposition @IsFiniteLocallyFree where
-  comp_mem f g hf hg := by
-    letI := hf.isFinite
-    letI := hg.isFinite
-    letI := hf.flat
-    letI := hg.flat
-    letI := hf.locallyOfFinitePresentation
-    letI := hg.locallyOfFinitePresentation
-    exact isFiniteLocallyFree_of_isFinite_and_flat_and_locallyOfFinitePresentation
-      inferInstance inferInstance inferInstance
 
 namespace IsFiniteLocallyFree
 
-/-- The composite of two finite locally free morphisms is finite locally free. -/
-theorem comp
-    {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
-    (hf : IsFiniteLocallyFree f) (hg : IsFiniteLocallyFree g) :
-    IsFiniteLocallyFree (f ≫ g) :=
-  MorphismProperty.comp_mem @IsFiniteLocallyFree f g hf hg
-
-/-- A finite locally free morphism remains finite locally free after arbitrary base change. -/
-theorem pullback_snd
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
-    (hf : IsFiniteLocallyFree f) :
-    IsFiniteLocallyFree (pullback.snd f g) := by
-  letI := hf.isFinite
-  letI := hf.flat
-  letI := hf.locallyOfFinitePresentation
-  exact isFiniteLocallyFree_of_isFinite_and_flat_and_locallyOfFinitePresentation
-    inferInstance inferInstance inferInstance
-
 end IsFiniteLocallyFree
-
-/-- Typeclass form of closure of finite locally free morphisms under composition. -/
-instance instIsFiniteLocallyFreeComp
-    {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
-    [IsFiniteLocallyFree f] [IsFiniteLocallyFree g] :
-    IsFiniteLocallyFree (f ≫ g) := IsFiniteLocallyFree.comp inferInstance inferInstance
-
-/-- Finite locally free scheme morphisms form a morphism property stable under base change. -/
-instance finiteLocallyFree_isStableUnderBaseChange :
-    MorphismProperty.IsStableUnderBaseChange @IsFiniteLocallyFree where
-  of_isPullback sq hg :=
-    isFiniteLocallyFree_of_isFinite_and_flat_and_locallyOfFinitePresentation
-      (MorphismProperty.of_isPullback (P := @IsFinite) sq hg.isFinite)
-      (MorphismProperty.of_isPullback (P := @Flat) sq hg.flat)
-      (MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) sq
-        hg.locallyOfFinitePresentation)
-
-/-- Typeclass form of closure of finite locally free morphisms under base change. -/
-instance instIsFiniteLocallyFreePullbackSndOfIsFiniteLocallyFree
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
-    [IsFiniteLocallyFree f] :
-    IsFiniteLocallyFree (pullback.snd f g) :=
-  IsFiniteLocallyFree.pullback_snd f g inferInstance
 
 section
 
 variable {X S : Scheme.{u}}
-
-/-- A finite locally free morphism has a clopen decomposition of the base on which its rank is
-constant. -/
-theorem exists_clopen_degree_decomposition_of_isFiniteLocallyFree
-    (f : X ⟶ S) [IsFiniteLocallyFree f] :
-    ∃ Sdegree : ℕ → S.Opens,
-      iSup Sdegree = ⊤ ∧
-        Pairwise (fun d e ↦ Disjoint (Sdegree d : Set S) (Sdegree e : Set S)) ∧
-        (∀ d, IsClopen (Sdegree d : Set S)) ∧
-        ∀ d, IsFiniteLocallyFreeOfRank (f ∣_ (Sdegree d)) d := sorry
 
 end
 

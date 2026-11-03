@@ -27,23 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- If `a : F ⟶ G` and `b : G ⟶ H` satisfy `relativeAlgebraicSpaces P`, where
-`P` is stable under base change, fppf local on the target, and stable under
-composition, then so does `a ≫ b`. -/
-theorem relativeAlgebraicSpaces.comp {S : Scheme.{u}}
-    {P : MorphismProperty (AlgebraicSpace S)} [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget (fppfPrecoverage S)] [P.IsStableUnderComposition]
-    {F G H : (Over S)ᵒᵖ ⥤ Type u} (a : F ⟶ G) (b : G ⟶ H)
-    (ha : relativeAlgebraicSpaces P a) (hb : relativeAlgebraicSpaces P b) :
-    relativeAlgebraicSpaces P (a ≫ b) := sorry
-
-/-- The transfer of a morphism property of algebraic spaces that is stable under
-base change, fppf local on the target, and stable under composition is stable
-under composition of presheaf morphisms. -/
-instance relativeAlgebraicSpaces.isStableUnderComposition {S : Scheme.{u}}
-    {P : MorphismProperty (AlgebraicSpace S)} [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget (fppfPrecoverage S)] [P.IsStableUnderComposition] :
-    (relativeAlgebraicSpaces P).IsStableUnderComposition where
-  comp_mem a b ha hb := relativeAlgebraicSpaces.comp a b ha hb
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -35,15 +35,6 @@ namespace MvPolynomial.Weights23Quotient
 def weight (i : Fin 2) : ℕ :=
   i.val + 2
 
-/-- The value of the weight function on a variable index. -/
-theorem weight_apply (i : Fin 2) : weight i = i.val + 2 := sorry
-
-/-- The first variable has weight `2`. -/
-theorem weight_zero : weight 0 = 2 := sorry
-
-/-- The second variable has weight `3`. -/
-theorem weight_one : weight 1 = 3 := sorry
-
 variable (k : Type u) [Field k]
 
 /-- The polynomial ring in two variables over `k`. -/
@@ -58,19 +49,9 @@ abbrev x : PolynomialRing k :=
 abbrev y : PolynomialRing k :=
   X (1 : Fin 2)
 
-/-- The first variable is the variable indexed by `0`. -/
-theorem x_def : x k = X (0 : Fin 2) := sorry
-
-/-- The second variable is the variable indexed by `1`. -/
-theorem y_def : y k = X (1 : Fin 2) := sorry
-
 /-- The weighted homogeneous grading on the polynomial ring. -/
 abbrev polynomialGrading : ℕ → Submodule k (PolynomialRing k) :=
   weightedHomogeneousSubmodule k weight
-
-/-- Membership in a polynomial grading piece is weighted homogeneity. -/
-theorem mem_polynomialGrading_iff (n : ℕ) (f : PolynomialRing k) :
-    f ∈ polynomialGrading k n ↔ IsWeightedHomogeneous weight f n := sorry
 
 /-- The canonical graded-algebra structure on the weighted polynomial grading. -/
 noncomputable instance instPolynomialGradedAlgebra : GradedAlgebra (polynomialGrading k) :=
@@ -80,21 +61,6 @@ noncomputable instance instPolynomialGradedAlgebra : GradedAlgebra (polynomialGr
 def relationIdeal : Ideal (PolynomialRing k) :=
   Ideal.span {x k ^ 2, x k * y k}
 
-/-- The defining generators of the relation ideal. -/
-theorem relationIdeal_eq : relationIdeal k = Ideal.span {x k ^ 2, x k * y k} := sorry
-
-/-- The relation `x ^ 2` is homogeneous for the weighted grading. -/
-theorem x_pow_two_isHomogeneous : SetLike.IsHomogeneousElem (polynomialGrading k) (x k ^ 2) :=
-  sorry
-
-/-- The relation `x * y` is homogeneous for the weighted grading. -/
-theorem x_mul_y_isHomogeneous : SetLike.IsHomogeneousElem (polynomialGrading k) (x k * y k) :=
-  sorry
-
-/-- The relation ideal is homogeneous for the weighted grading. -/
-theorem relationIdeal_isHomogeneous : (relationIdeal k).IsHomogeneous (polynomialGrading k) :=
-  sorry
-
 /-- The quotient of the polynomial ring by the relation ideal. -/
 abbrev CoordinateRing :=
   PolynomialRing k ⧸ relationIdeal k
@@ -103,28 +69,8 @@ abbrev CoordinateRing :=
 def grading : ℕ → Submodule k (CoordinateRing k) :=
   GradedAlgebra.Quotient.grading (polynomialGrading k) (relationIdeal k)
 
-/-- The canonical graded-algebra structure on the quotient grading. -/
-noncomputable instance instGradedAlgebra : GradedAlgebra (grading k) :=
-  GradedAlgebra.Quotient.gradedAlgebra (polynomialGrading k) (relationIdeal k)
-    (relationIdeal_isHomogeneous k)
-
 /-- The integer grading obtained by extending the quotient grading by zero in negative degrees. -/
 abbrev integerGrading : ℤ → Submodule k (CoordinateRing k) :=
   DirectSum.Decomposition.natToIntGrading (grading k)
-
-/-- Each graded piece of the quotient is finite-dimensional over `k`. -/
-instance instLocallyFinite : GradedModule.LocallyFinite (integerGrading k) :=
-  sorry
-
-/-- The Hilbert function is the dimension of each integer-graded piece. -/
-theorem hilbertFunction_eq (k : Type u) [Field k] (n : ℤ) :
-    hilbertFunction (K0.Finite.genericRank.{u, u} k) (integerGrading k) n =
-      if n = 2 ∨ (0 ≤ n ∧ 3 ∣ n) then 1 else 0 :=
-  sorry
-
-/-- The quotient has no Hilbert polynomial for the weighted grading. -/
-theorem not_hasHilbertPolynomial (k : Type u) [Field k] :
-    ¬ HasHilbertPolynomial (K0.Finite.genericRank.{u, u} k) (integerGrading k) :=
-  sorry
 
 end MvPolynomial.Weights23Quotient

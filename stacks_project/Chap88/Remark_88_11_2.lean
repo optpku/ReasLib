@@ -41,9 +41,6 @@ variable {A B : Type u} [CommRing A] [TopologicalSpace A]
 variable [IsTopologicalRing A] [IsLinearTopology A A] [CommRing B] [Algebra A B]
 variable {ι : Type u} [Fintype ι]
 
-#check (Algebra.NaiveCotangent.Restricted.naiveCotangent :
-  Presentation A B ι → ChainComplex (ModuleCat B) ℕ)
-
 end Construction
 
 section PresentationIndependence
@@ -55,39 +52,13 @@ variable {ι ι' : Type u} [Fintype ι] [Fintype ι']
 
 /- Remark 88.11.2: The restricted Jacobian complex is well defined by the unique
 comparison induced by continuous morphisms of topological quotient presentations. -/
-@[stacks 0GBX] #check (Algebra.NaiveCotangent.Restricted.isoUnique :
-  ∀ (hφ : Continuous (algebraMap A B))
-    (h_adic : (algebraMap A B).IsAdicHom)
-    (h_tft : (algebraMap A B).TopologicallyOfFiniteType)
-    (P : Presentation A B ι) (Q : Presentation A B ι')
-    (hP : P.IsTopological) (hQ : Q.IsTopological),
-    ∃! e :
-      (quotient (ModuleCat B) (ComplexShape.down ℕ)).obj (naiveCotangent P) ≅
-        (quotient (ModuleCat B) (ComplexShape.down ℕ)).obj (naiveCotangent Q),
-      ∀ f : Presentation.Hom P Q, e.hom = mapNaiveCotangent f)
 
 variable [IsNoetherianRing A]
 
 section AdicComparison
 
-variable (I : Ideal A) (hI : IsIdealOfDefinition I) (P : Presentation A B ι)
-
-#check (Algebra.NaiveCotangent.Restricted.complexIso_toAdic ι I hI P :
-  naiveCotangent P ≅ Adic.naiveCotangent I (Presentation.toAdic ι I hI P))
+variable (I : Ideal A) (hI : IsIdealOfDefinition I) 
 
 end AdicComparison
-
-#check (Algebra.NaiveCotangent.Restricted.independentOfIdeal :
-  ∀ (hφ : Continuous (algebraMap A B))
-    (h_adic : (algebraMap A B).IsAdicHom)
-    (h_tft : (algebraMap A B).TopologicallyOfFiniteType)
-    (I I' : Ideal A) (hI : IsIdealOfDefinition I) (hI' : IsIdealOfDefinition I')
-    (P_adic : Adic.Presentation A B I ι)
-    (Q_adic : Adic.Presentation A B I' ι'),
-    Nonempty
-      ((quotient (ModuleCat B) (ComplexShape.down ℕ)).obj
-          (Adic.naiveCotangent I P_adic) ≅
-        (quotient (ModuleCat B) (ComplexShape.down ℕ)).obj
-          (Adic.naiveCotangent I' Q_adic)))
 
 end PresentationIndependence

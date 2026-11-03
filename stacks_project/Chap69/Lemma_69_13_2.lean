@@ -24,14 +24,4 @@ universe u
 sheaf of ideals corresponding to the closed subspace `Z = subscheme I`. Then
 there is some `n ≥ 0` such that `I^n F = 0` if and only if `Supp(F) ⊆ |Z|`
 set-theoretically, where `|Z|` is the image of `Points.map (subschemeι I)`. -/
-@[stacks 07UK]
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.exists_idealPowerProductSubobject_eq_bot_iff_moduleSupport_subset :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {X : AlgebraicGeometry.AlgebraicSpace S}
-      [AlgebraicGeometry.AlgebraicSpace.IsNoetherian X]
-      (F : X.Modules) [F.IsCoherent] (I : AlgebraicGeometry.AlgebraicSpace.IdealSubobject X)
-      [AlgebraicGeometry.AlgebraicSpace.IsQuasiCoherent I],
-      (∃ n : ℕ, AlgebraicGeometry.AlgebraicSpace.Modules.idealPowerProductSubobject I F n = ⊥) ↔
-        AlgebraicGeometry.AlgebraicSpace.Modules.moduleSupport F ⊆
-          Set.range (AlgebraicGeometry.AlgebraicSpace.Points.map
-            (AlgebraicGeometry.AlgebraicSpace.subschemeι I)))
+

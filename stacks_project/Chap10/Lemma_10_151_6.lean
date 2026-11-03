@@ -49,7 +49,4 @@ variable (q : Ideal S) [q.IsPrime] [Algebra.IsUnramifiedAt R q]
 @[stacks 02UR "unramified implies quasi-finite at a prime"]
 #check (inferInstance : Algebra.QuasiFiniteAt R q)
 
-@[stacks 02UR "finite-type quasi-finite source predicate"]
-#check @Algebra.FiniteType.QuasiFiniteAt.of_quasiFiniteAt
-
 end

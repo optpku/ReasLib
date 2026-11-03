@@ -23,5 +23,3 @@ the textbook label without retaining a chapter-local tensor-action
 implementation.
 -/
 
-@[stacks 0G37 "right tensor differential operator"]
-#check @LinearMap.IsDifferentialOperatorOfOrder.rTensor

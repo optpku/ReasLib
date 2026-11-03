@@ -23,30 +23,3 @@ open scoped Bicategory
 
 universe u
 
-#check (AlgebraicGeometry.Groupoids.Hom.has :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S},
-    MorphismProperty (AlgebraicSpace S) → (X ⟶ Y) → Prop)
-
-#check (AlgebraicGeometry.Groupoids.Hom.has_iff :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    (P : MorphismProperty (AlgebraicSpace S)) (f : X ⟶ Y),
-    AlgebraicGeometry.Groupoids.Hom.has P f ↔
-      ∀ ⦃U : Over S⦄ (y : GroupoidsOver.slice U ⟶ Y) (Fy : AlgebraicSpace S)
-        (fy : Fy ⟶ AlgebraicSpace.ofOver U),
-        RepresentsBaseChange f y Fy fy → P fy)
-
-#check (AlgebraicGeometry.Groupoids.Hom.has.spec :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    {P : MorphismProperty (AlgebraicSpace S)} {f : X ⟶ Y}
-    (hf : AlgebraicGeometry.Groupoids.Hom.has P f)
-    {U : Over S} (y : GroupoidsOver.slice U ⟶ Y) {Fy : AlgebraicSpace S}
-    {fy : Fy ⟶ AlgebraicSpace.ofOver U} (h : RepresentsBaseChange f y Fy fy),
-    P fy)
-
-#check (AlgebraicGeometry.Groupoids.Hom.has.of :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    {P : MorphismProperty (AlgebraicSpace S)} {f : X ⟶ Y}
-    (h : ∀ ⦃U : Over S⦄ (y : GroupoidsOver.slice U ⟶ Y) (Fy : AlgebraicSpace S)
-      (fy : Fy ⟶ AlgebraicSpace.ofOver U),
-      RepresentsBaseChange f y Fy fy → P fy),
-    AlgebraicGeometry.Groupoids.Hom.has P f)

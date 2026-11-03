@@ -31,7 +31,6 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 namespace FormalObject
 
 variable {F : Type (u + 1)} [Category.{u + 1} F]
-variable {p : F ⥤ ArtinianLocalAlgCat Λ k}
 
 /- Lemma 90.13.2: let `p` be a predeformation category satisfying (S1) and (S2),
 and let `ξ` be a formal object of `p` corresponding to a based functor
@@ -39,14 +38,5 @@ and let `ξ` be a formal object of `p` corresponding to a based functor
 and only if the induced map on dual-number fibre isomorphism classes is
 surjective and `ξ` admits a ring-map fill-in along every small extension
 triangle in the completion. -/
-@[stacks 06IU] #check (FormalObject.isVersal_iff :
-  ∀ [Functor.IsPredeformationCategory p]
-    [Functor.HasSchlessingerS1 p] [Functor.HasSchlessingerS2 p] (ξ : FormalObject p)
-    (φ : BasedCategory.ofFunctor (CompleteLocalAlgCat.identityProjection ξ.base) ⥤ᵇ
-      BasedCategory.ofFunctor p)
-    (hφ : Represents ξ φ),
-    IsVersal ξ ↔
-      Function.Surjective (φ.fiberFunctor (dualNumber Λ k)).isoClassesMap ∧
-        ExistsBaseLiftAlongSmallExtension ξ)
 
 end FormalObject

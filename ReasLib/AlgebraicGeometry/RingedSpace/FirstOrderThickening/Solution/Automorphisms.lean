@@ -67,19 +67,4 @@ theorem perturbToHom_eq (S : Solution t f G c)
         S.kernelIso.hom :=
   rfl
 
-/-- The identity automorphism of a solution, as a fitting map of the identity diagram. -/
-def idFitting (S : Solution t f G c) : Solution.Fitting S S :=
-  @FittingMap.mk _ _ _ _ _ _ _ _
-    S.i f S.f' t S.i f S.f' t (𝟙 X) (𝟙 _) (𝟙 S')
-    S.i_isFirstOrder inferInstance S.i_isFirstOrder inferInstance (compare S S)
-    (hom := 𝟙 S.space) (comm_top := sorry) (comm_right := sorry) (induces := sorry)
-
-/-- The underlying morphism of `idFitting` is the identity on the middle ringed space. -/
-theorem idFitting_hom (S : Solution t f G c) :
-    @FittingMap.hom _ _ _ _ _ _ _ _
-      S.i f S.f' t S.i f S.f' t (𝟙 X) (𝟙 _) (𝟙 S')
-      S.i_isFirstOrder inferInstance S.i_isFirstOrder inferInstance
-      (compare S S) (idFitting t f G c S) = 𝟙 S.space :=
-  rfl
-
 end AlgebraicGeometry.RingedSpace.Thickening

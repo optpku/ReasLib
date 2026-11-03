@@ -54,11 +54,6 @@ theorem finitePresentation (h : FiniteLocallyFree R M) : Module.FinitePresentati
 instance instFinitePresentation [h : FiniteLocallyFree R M] :
     Module.FinitePresentation R M := h.finitePresentation
 
-/-- The free locus of a finite locally free module is all of `Spec R`. -/
-@[stacks 00NX "free locus of a finite locally free module"]
-theorem freeLocus_eq_univ (h : FiniteLocallyFree R M) :
-    freeLocus R M = Set.univ := sorry
-
 /-- A finite locally free module is projective. -/
 @[stacks 00NX "finite locally free modules are projective"]
 theorem projective (h : FiniteLocallyFree R M) : Projective R M := by
@@ -78,50 +73,6 @@ instance instProjective [h : FiniteLocallyFree R M] : Projective R M := h.projec
 @[stacks 00NX "finite locally free modules are flat"]
 theorem flat (h : FiniteLocallyFree R M) : Flat R M :=
   @Module.Flat.of_projective R M _ _ _ h.projective
-
-/-- Finite generation and local freeness construct finite local freeness. -/
-@[stacks 00NX "finite locally free module from finite locally free data"]
-theorem of_finite_and_locallyFree
-    (hfinite : Module.Finite R M) (hlocallyFree : LocallyFree R M) :
-    FiniteLocallyFree R M := sorry
-
-/-- Finite presentation and an everywhere-free stalk locus construct finite local
-freeness. -/
-@[stacks 00NX "finite locally free module from its free locus"]
-theorem of_finitePresentation_of_freeLocus_eq_univ
-    (hfinitePresentation : Module.FinitePresentation R M)
-    (hfree : freeLocus R M = Set.univ) :
-    FiniteLocallyFree R M := sorry
-
-/-- A finitely presented flat module is finite locally free. -/
-@[stacks 00NX "finitely presented flat modules are finite locally free"]
-theorem of_finitePresentation_of_flat
-    (hfinitePresentation : Module.FinitePresentation R M) (hflat : Flat R M) :
-    FiniteLocallyFree R M := sorry
-
-/-- Finite local freeness is equivalent to finite presentation and flatness. -/
-@[stacks 00NX "finite locally free iff finitely presented flat"]
-theorem iff_finitePresentation_and_flat :
-    FiniteLocallyFree R M ↔ Module.FinitePresentation R M ∧ Flat R M := sorry
-
-/-- Finite local freeness is equivalent to the canonical finite-projective
-predicate. -/
-@[stacks 00NX "finite locally free iff finite projective"]
-theorem iff_finiteProjective :
-    FiniteLocallyFree R M ↔ Module.FiniteProjective R M := sorry
-
-/-- Finite local freeness is equivalent to finite generation together with local
-freeness. -/
-@[stacks 00NX "finite locally free iff finite locally free data"]
-theorem iff_finite_and_locallyFree :
-    FiniteLocallyFree R M ↔ Module.Finite R M ∧ LocallyFree R M := sorry
-
-/-- Finite local freeness is equivalent to finite presentation and an everywhere-free
-stalk locus. -/
-@[stacks 00NX "finite locally free iff finitely presented with free locus"]
-theorem iff_finitePresentation_and_freeLocus_eq_univ :
-    FiniteLocallyFree R M ↔
-      Module.FinitePresentation R M ∧ freeLocus R M = Set.univ := sorry
 
 end FiniteLocallyFree
 

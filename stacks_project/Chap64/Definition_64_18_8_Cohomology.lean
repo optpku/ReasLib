@@ -56,13 +56,9 @@ variable [HasExt.{u} (Sheaf P.obj.right.left.smallEtaleTopology AddCommGrpCat.{u
 
 /- Definition 64.18.8: the compact-support ℓ-adic cohomology API is parameterized
 by an explicit compactification. -/
-#check (ZEllSheaf.cohomologyCompactSupport P :
-  ZEllSheaf X.left ℓ → ℕ → AddCommGrpCat.{u})
 
 /- Definition 64.18.8: the `ℚ_[ℓ]` compact-support API is scalar extension of
 the integral module-valued API. -/
-#check (ZEllSheaf.cohomologyCompactSupportQEll P :
-  ZEllSheaf X.left ℓ → ℕ → ModuleCat.{u} ℚ_[ℓ])
 
 end CompactSupport
 

@@ -20,7 +20,6 @@ variable (X : Scheme.{u}) {Z : Set X}
 variable (hZ : IsIrreducible Z) (hZclosed : IsClosed Z)
 
 /- Lemma 26.11.1: an irreducible closed subset of a scheme has a unique generic point. -/
-@[stacks 01IS] #check hZ.existsUnique_isGenericPoint hZclosed
 
 #synth QuasiSober X
 #synth T0Space X

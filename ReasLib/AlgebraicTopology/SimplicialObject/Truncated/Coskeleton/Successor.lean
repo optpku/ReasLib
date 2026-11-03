@@ -106,23 +106,6 @@ namespace HasMatchingObjects
   rebuild a structured-arrow argument for every successor construction.  Mathlib already derives
   an ordinary Kan extension from a pointwise one, so only the pointwise instances belong here. -/
 
-/-- Matching limits provide the pointwise one-step coskeleton for each truncated object.
-
-This is a proposition-valued bridge: the concrete right Kan extension remains Mathlib's
-canonical pointwise construction, while the matching-limit hypothesis is the only public
-existence input. -/
-@[stacks 0187 "matching objects imply pointwise one-step coskeletons"]
-noncomputable instance hasPointwiseCoskeletonSucc (n : ℕ)
-    {C : Type u} [Category.{v} C] [HasMatchingObjects C n]
-    (U : SimplicialObject.Truncated C n) :
-    Between.HasPointwiseCoskeleton U (n + 1) (Nat.le_succ n) := sorry
-
-/-- Category-wide pointwise successor existence, assembled from the canonical per-object bridge. -/
-@[stacks 0187 "category-wide pointwise successor coskeletons"]
-noncomputable instance hasPointwiseCoskeletonsSucc (n : ℕ)
-    {C : Type u} [Category.{v} C] [HasMatchingObjects C n] :
-    Between.HasPointwiseCoskeletons C n (n + 1) (Nat.le_succ n) := sorry
-
 end HasMatchingObjects
 
 namespace trunc.cosk
@@ -155,33 +138,6 @@ noncomputable def succ.top.iso (n : ℕ)
   Functor.RightKanExtension.objIsoLimit
       (successor.inclusion n) U (successor.top n) ≪≫
     successor.matching.objectIso n U
-
-/-- The matching-family functor is represented by the top degree of the one-step extension. -/
-@[stacks 0189 "top degree represents matching families"]
-noncomputable def succ.top.representableBy (n : ℕ)
-    (U : SimplicialObject.Truncated C n)
-    [SimplicialObject.Truncated.Between.HasPointwiseCoskeleton U (n + 1)
-      (Nat.le_succ n)] :
-    (matching.FaceFamily.presheaf U).RepresentableBy
-      (((successor.inclusion n).rightKanExtension U).obj (successor.top n)) :=
-  (matching.object.representableBy U).ofIsoObj (succ.top.iso n U)
-
-/-- The canonical one-step coskeleton, equipped as the matching extension represented by the
-canonical matching object. Its object, old-degree comparison, and top-degree comparison are
-explicit; the right-Kan-extension and structure-map fields are proposition-valued laws. -/
-@[stacks 0189 "one-step coskeleton as a matching extension"]
-noncomputable def succ.extension (n : ℕ)
-    (U : SimplicialObject.Truncated C n)
-    [SimplicialObject.Truncated.Between.HasPointwiseCoskeleton U (n + 1)
-      (Nat.le_succ n)] :
-    matching.Extension (matching.object.representableBy U) where
-  obj := (successor.inclusion n).rightKanExtension U
-  truncIso := Functor.RightKanExtension.counitIso
-    (successor.inclusion n) U
-  topIso := succ.top.iso n U
-  isRightKanExtension := sorry
-  face_eq_π := sorry
-  degeneracy_eq_σ := sorry
 
 end trunc.cosk
 

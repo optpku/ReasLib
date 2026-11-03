@@ -30,10 +30,4 @@ namespace DifferentialGradedModule.Derived.Delta
 
 variable {R : Type u} [CommRing R]
 
-/-- The canonical DG-module delta functor preserves coproducts of every available shape. -/
-@[stacks 09L0 "the canonical DG-module delta functor preserves coproducts"]
-instance functorPreservesCoproducts
-    (A : CochainDGAlgebra.{u, max v w} R) (J : Type v) :
-    PreservesColimitsOfShape (Discrete J) (functor A).toFunctor := sorry
-
 end DifferentialGradedModule.Derived.Delta

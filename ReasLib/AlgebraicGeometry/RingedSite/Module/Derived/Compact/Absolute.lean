@@ -28,19 +28,7 @@ universe u v w
 
 namespace RingedSite.Hom.ModuleDerived.LocalizedGenerator
 
-variable {X : RingedSite.{u, v, w}} [UnivLE.{max u v, w}]
-variable [IsGrothendieckAbelian.{w} (RingedSite.ModuleCat.{w} X)]
-
-/-- Lemma 21.52.5 (094D): finite cohomological dimension and coproduct compatibility of module
-sections over `U` make the degree-zero localized generator an ordinary compact object. -/
-@[stacks 094D]
-theorem isCompactObject_of_finiteDimension (U : X)
-    [(SheafOfModules.Localization.restriction X.structureSheaf U :
-      RingedSite.ModuleCat.{w} X ⥤
-        SheafOfModules.{w} (X.structureSheaf.over U)).IsRightAdjoint]
-    (hfinite : ModuleCohomology.HasFiniteDimension X U)
-    (hcoproduct : ModuleCohomology.PreservesCoproducts X U) :
-    IsCompactObject (localizedGenerator X U) := sorry
+variable  [UnivLE.{max u v, w}]
 
 end RingedSite.Hom.ModuleDerived.LocalizedGenerator
 

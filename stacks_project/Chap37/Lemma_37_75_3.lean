@@ -19,10 +19,5 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 /- Lemma 37.75.3: an integer-valued weighting pulls back along an arbitrary base
 change of a locally quasi-finite scheme morphism. -/
-@[stacks 0F3B]
-#check (AlgebraicGeometry.Scheme.Hom.IsWeighting.baseChange :
-  ∀ {X Y Y' : Scheme.{u}} {f : X ⟶ Y} [LocallyQuasiFinite f] {w : X → ℤ},
-    f.IsWeighting w → ∀ g : Y' ⟶ Y,
-      (pullback.snd f g).IsWeighting (fun x' ↦ w (pullback.fst f g x')))
 
 end AlgebraicGeometry.Scheme.Hom

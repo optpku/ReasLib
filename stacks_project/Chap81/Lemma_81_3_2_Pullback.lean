@@ -19,11 +19,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Al
 
 universe u v w
 
-#check (AlgebraicGeometry.AlgebraicSpace.baseChangeCocone :
-  ∀ {J : Type v} [Category.{v} J] {S : Scheme.{u}} {B : AlgebraicSpace S}
-    {D : J ⥤ Over B} (c : Cocone D) {U : AlgebraicSpace S}
-    (f : U ⟶ c.pt.left), Cocone (baseChangeDiagram c f))
-
 #check (AlgebraicGeometry.AlgebraicSpace.overlapHom :
   ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {ι : Type w}
     (family : ι → Over X) (a b : ι),

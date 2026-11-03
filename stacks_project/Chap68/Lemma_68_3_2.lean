@@ -29,17 +29,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 `V ⟶ U` be a morphism of schemes over `S`, and let `U ⟶ X` be a morphism from
 `U` to `X`. If the fibres of `V ⟶ U` and `U ⟶ X` are universally bounded, then
 so are the fibres of `V ⟶ X`. -/
-@[stacks 03JM] #check
-  (AlgebraicGeometry.AlgebraicSpace.universallyBoundedFibres_comp :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {V U : Over S}
-      (φ : V ⟶ U) (f : ofOver U ⟶ X),
-      Scheme.Hom.universallyBoundedFibres φ.left → universallyBoundedFibres f →
-        universallyBoundedFibres (ofOverMap φ ≫ f))
-
-#check (AlgebraicGeometry.AlgebraicSpace.degreesOfFibresBoundedBy_comp :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {V U : Over S}
-    (φ : V ⟶ U) (f : ofOver U ⟶ X) {n m : ℕ},
-    Scheme.Hom.degreesOfFibresBoundedBy φ.left n → degreesOfFibresBoundedBy f m →
-      degreesOfFibresBoundedBy (ofOverMap φ ≫ f) (n * m))
 
 end AlgebraicGeometry.AlgebraicSpace

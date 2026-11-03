@@ -22,26 +22,8 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.Hom
 
 variable {S : Scheme.{u}} {B X : AlgebraicSpace S}
-  [UniversallyCatenary B] [IsQuasiSeparated B]
+   [IsQuasiSeparated B]
 variable (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-variable (δ : Points B → ℤ) [IsDimensionFunction δ]
-
-/-- The fundamental Chow class of an integral algebraic space is the class of
-its weight-one generic-point cycle in the intrinsic delta dimension. -/
-def integralFundamentalClass [IsIntegral X] :
-    chowGroup f δ (deltaDimension f δ (univIrreducibleClosed X)) :=
-  chowMk f δ (deltaDimension f δ (univIrreducibleClosed X))
-    ⟨integralFundamentalCycle f,
-      integralSingleton_mem_cycleGroup f δ
-        (deltaDimension f δ (univIrreducibleClosed X)) rfl⟩
-
-/-- The fundamental Chow class is the quotient image of the integral
-fundamental cycle. -/
-theorem integralFundamentalClass_eq [IsIntegral X] :
-    integralFundamentalClass f δ =
-      chowMk f δ (deltaDimension f δ (univIrreducibleClosed X))
-        ⟨integralFundamentalCycle f,
-          integralSingleton_mem_cycleGroup f δ
-            (deltaDimension f δ (univIrreducibleClosed X)) rfl⟩ := rfl
+variable (δ : Points B → ℤ) 
 
 end AlgebraicGeometry.AlgebraicSpace.Hom

@@ -36,27 +36,6 @@ theorem baseChangeHom_eq (K L : Type u) [Field K] [Field L] [Algebra K L]
         (CategoryTheory.Over.homMk g rfl :
           CategoryTheory.Over.mk (g ≫ s) ⟶ CategoryTheory.Over.mk s)).left := rfl
 
-/-- The field-extension base change of `g` commutes with projection to the source
-schemes. -/
-theorem baseChangeHom_toSource (K L : Type u) [Field K] [Field L] [Algebra K L]
-    {T S : Scheme.{u}} (s : S ⟶ Spec (CommRingCat.of K)) (g : T ⟶ S) :
-    baseChangeHom K L s g ≫ toSource K L s = toSource K L (g ≫ s) ≫ g := sorry
-
-/-- The field-extension base change of `g` commutes with projection to `Spec L`. -/
-theorem baseChangeHom_toBase (K L : Type u) [Field K] [Field L] [Algebra K L]
-    {T S : Scheme.{u}} (s : S ⟶ Spec (CommRingCat.of K)) (g : T ⟶ S) :
-    baseChangeHom K L s g ≫ toBase K L s = toBase K L (g ≫ s) := sorry
-
-/-- The commutative square of `g` and its field-extension base change is cartesian. -/
-theorem baseChangeHom_isPullback (K L : Type u) [Field K] [Field L] [Algebra K L]
-    {T S : Scheme.{u}} (s : S ⟶ Spec (CommRingCat.of K)) (g : T ⟶ S) :
-    IsPullback (toSource K L (g ≫ s)) (baseChangeHom K L s g) g (toSource K L s) :=
-  (IsPullback.of_right
-      ((baseChangeHom_toBase K L s g).symm ▸
-        (IsPullback.of_hasPullback (g ≫ s) (specMap K L)).flip)
-      (baseChangeHom_toSource K L s g)
-      (IsPullback.of_hasPullback s (specMap K L)).flip).flip
-
 end AlgebraicGeometry.FieldExtension
 
 end

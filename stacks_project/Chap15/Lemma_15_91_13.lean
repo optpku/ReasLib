@@ -20,5 +20,4 @@ The first-Tor vanishing for principal-power ideals in a Beauville-Laszlo glueing
 -/
 
 -- Lemma 15.91.13: `Tor₁^R(R', f ^ n R) = 0` for every positive `n`.
-@[stacks 0BNZ "Lemma 15.91.13"]
-#check @CategoryTheory.ModuleCat.Tor.isZero_one_extension_principalPowerIdeal_of_glueingPair
+

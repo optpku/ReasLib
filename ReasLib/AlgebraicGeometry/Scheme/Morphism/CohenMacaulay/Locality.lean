@@ -29,24 +29,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.LocallyNoetherianCohenMacaulay
 
-/-- Having locally Noetherian fibres and being Cohen--Macaulay is local at the
-target for the fppf precoverage. -/
-instance isLocalAtTargetFppf :
-    MorphismProperty.IsLocalAtTarget
-      ((AlgebraicGeometry.LocallyNoetherianFibers ⊓
-          (@AlgebraicGeometry.CohenMacaulay :
-            MorphismProperty AlgebraicGeometry.Scheme.{u})) :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fppfPrecoverage := sorry
-
-/-- Having locally Noetherian fibres and being Cohen--Macaulay is local at the
-source for the syntomic precoverage. -/
-instance isLocalAtSourceSyntomic :
-    MorphismProperty.IsLocalAtSource
-      ((AlgebraicGeometry.LocallyNoetherianFibers ⊓
-          (@AlgebraicGeometry.CohenMacaulay :
-            MorphismProperty AlgebraicGeometry.Scheme.{u})) :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.bigSyntomicPrecoverage := sorry
-
 end AlgebraicGeometry.LocallyNoetherianCohenMacaulay

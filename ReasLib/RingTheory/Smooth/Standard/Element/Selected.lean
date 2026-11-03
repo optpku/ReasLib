@@ -47,51 +47,19 @@ namespace Presentation.IsElementaryFor
 
 variable {ι : Type w} {σ : Type t} [Finite ι] [Finite σ]
 
-/-- Fixed-presentation elementary data yields the presentation-independent
-elementary-standard predicate. -/
-@[stacks 07C7 "fixed-presentation elementary data gives an elementary standard element"]
-theorem isElementaryStandard
-    {P : Presentation R A ι σ} {a : A} {c : ℕ}
-    {cols : Fin c ↪ ι} {rows : Fin c ↪ σ}
-    (h : P.IsElementaryFor a cols rows) :
-    Algebra.IsElementaryStandard R a := sorry
-
 end Presentation.IsElementaryFor
 
 namespace Presentation.IsStrictlyFor
 
 variable {ι : Type w} {σ : Type t} [Finite ι] [Finite σ]
 
-/-- Fixed-presentation strict data yields the presentation-independent
-strictly-standard predicate. -/
-@[stacks 07C7 "fixed-presentation strict data gives a strictly standard element"]
-theorem isStrictlyStandard
-    {P : Presentation R A ι σ} {a : A} {c : ℕ}
-    {rows : Fin c ↪ σ} (h : P.IsStrictlyFor a rows) :
-    Algebra.IsStrictlyStandard R a := sorry
-
 end Presentation.IsStrictlyFor
 
 namespace IsElementaryStandard
 
-/-- An elementary-standard element has a finite-presentation ambient algebra. -/
-@[stacks 07C7 "finite-presentation bridge for elementary standard elements"]
-theorem finitePresentation
-    {a : A} (h : IsElementaryStandard R a) : FinitePresentation R A := sorry
-
-/-- Every elementary-standard element is strictly standard. -/
-@[stacks 07EZ "elementary standard implies strictly standard"]
-theorem isStrictlyStandard
-    {a : A} (h : IsElementaryStandard R a) : IsStrictlyStandard R a := sorry
-
 end IsElementaryStandard
 
 namespace IsStrictlyStandard
-
-/-- A strictly-standard element has a finite-presentation ambient algebra. -/
-@[stacks 07C7 "finite-presentation bridge for strictly standard elements"]
-theorem finitePresentation
-    {a : A} (h : IsStrictlyStandard R a) : FinitePresentation R A := sorry
 
 end IsStrictlyStandard
 

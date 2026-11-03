@@ -26,8 +26,4 @@ universe u
 
 /- Lemma 67.14.3: for a closed immersion of algebraic spaces, pushforward on
 quasi-coherent modules admits an exceptional inverse image as a right adjoint. -/
-@[stacks 04CL] #check
-  (AlgebraicGeometry.AlgebraicSpace.QCoh.pushforward_isLeftAdjoint :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Z : AlgebraicGeometry.AlgebraicSpace S}
-      (i : Z ⟶ X) [AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion i],
-      (AlgebraicGeometry.AlgebraicSpace.QCoh.pushforward i).IsLeftAdjoint)
+

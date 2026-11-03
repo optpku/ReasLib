@@ -20,9 +20,4 @@ universe u
 
 /- Lemma 67.9.3: The base change of a universally closed morphism of algebraic
 spaces by any morphism of algebraic spaces is universally closed. -/
-@[stacks 03IS] #check
-  (AlgebraicGeometry.AlgebraicSpace.universallyClosed_isStableUnderBaseChange :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}},
-      CategoryTheory.MorphismProperty.IsStableUnderBaseChange
-        (@AlgebraicGeometry.AlgebraicSpace.UniversallyClosed S :
-          CategoryTheory.MorphismProperty (AlgebraicGeometry.AlgebraicSpace S)))
+

@@ -30,30 +30,6 @@ namespace CategoryTheory.Functor.IsPredeformationFunctor
 
 open CompleteLocalAlgCat
 
-/-- The canonical linear pairing of a prorepresentable tangent space with the
-relative cotangent quotient of its representing complete local algebra. -/
-def tangentSpaceToRelativeCotangentDual (S : CompleteLocalAlgCat Λ k) :
-    tangentSpace (restrictedCoyoneda S) →ₗ[k] (relativeCotangentSpace S →ₗ[k] k) :=
-  (derivationToRelativeCotangentDual S).comp (tangentSpaceLinearEquivDerivation S).toLinearMap
-
-/-- The tangent pairing evaluates as its associated derivation on maximal-ideal representatives. -/
-theorem tangentSpaceToRelativeCotangentDual_apply (S : CompleteLocalAlgCat Λ k)
-    (x : tangentSpace (restrictedCoyoneda S)) (y : S.maximalIdeal) :
-    tangentSpaceToRelativeCotangentDual S x (RelativeCotangentSpace.mk S y) =
-      tangentSpaceEquivDerivation S x (y : S.carrier) := sorry
-
-/-- For a separable residue extension, the canonical tangent pairing identifies
-a prorepresentable tangent space with the linear dual of the relative cotangent quotient. -/
-theorem bijective_tangentSpaceToRelativeCotangentDual (S : CompleteLocalAlgCat Λ k)
-    [Algebra.IsSeparable (Algebra.residueImage Λ k) k] :
-    Function.Bijective (tangentSpaceToRelativeCotangentDual S) := sorry
-
-/-- In the classical case, the canonical tangent pairing identifies a prorepresentable
-tangent space with the linear dual of the relative cotangent quotient. -/
-theorem bijective_tangentSpaceToRelativeCotangentDual_isClassical (S : CompleteLocalAlgCat Λ k)
-    [ArtinianLocalAlgCat.IsClassical Λ k] :
-    Function.Bijective (tangentSpaceToRelativeCotangentDual S) := sorry
-
 end CategoryTheory.Functor.IsPredeformationFunctor
 
 end

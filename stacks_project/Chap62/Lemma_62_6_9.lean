@@ -28,22 +28,8 @@ decomposed morphism `g : S' ⟶ S` in the sense of `Scheme.Hom.CompletelyDecompo
 (More on Morphisms, Definition 37.78.1) such that the base change `g^* α` lies in
 the image of the Hilbert cycle-class homomorphism `cycleClassHom`
 (62.6.8.1). -/
-@[stacks 0H59]
-#check (AlgebraicGeometry.RelativeCycle.exists_proper_completelyDecomposed_mem_range_cycleClassHom :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [f.FiniteType] (r : ℕ)
-    {α : Family f r} (hα : IsRelative α),
-    ∃ (S' : Scheme.{u}) (g : S' ⟶ S),
-      IsProper g ∧ Scheme.Hom.CompletelyDecomposed g ∧
-        ∃ σ : FreeAbelianGroup (Hilb (pullback.snd f g) r),
-          cycleClassHom (pullback.snd f g) r σ = baseChange f g r α)
 
 /- After a proper completely decomposed base change, equivalently an envelope,
 a relative `r`-cycle lies in the range of `cycleClassHom`. -/
-#check (AlgebraicGeometry.RelativeCycle.exists_isEnvelope_mem_range_cycleClassHom :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [f.FiniteType] (r : ℕ)
-    {α : Family f r} (hα : IsRelative α),
-    ∃ (S' : Scheme.{u}) (g : S' ⟶ S),
-      IsEnvelope g ∧
-        baseChange f g r α ∈ Set.range (cycleClassHom (pullback.snd f g) r))
 
 end AlgebraicGeometry.RelativeCycle

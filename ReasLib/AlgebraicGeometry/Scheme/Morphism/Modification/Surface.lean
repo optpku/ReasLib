@@ -62,10 +62,6 @@ def of (dimensionProof : ringKrullDim A = 2) (X : Scheme.{u})
   r := r
   componentEquiv := componentEquiv
 
-/-- A surface modification has a dimension-two base and a modification morphism. -/
-theorem spec (setup : SurfaceModification A) :
-    ringKrullDim A = 2 ∧ IsModification setup.f := sorry
-
 /-- The local-ring structure on the base ring of a surface modification. -/
 @[stacks 0AX8]
 def localRing (S : SurfaceModification A) : IsLocalRing A := inferInstance
@@ -78,10 +74,6 @@ def noetherianRing (S : SurfaceModification A) : IsNoetherianRing A :=
 /-- The normal-ring structure on the base ring of a surface modification. -/
 @[stacks 0AX8]
 def normalRing (S : SurfaceModification A) : IsNormalRing A := inferInstance
-
-/-- The domain structure on the base ring of a surface modification. -/
-@[stacks 0AX8]
-def domain (S : SurfaceModification A) : IsDomain A := inferInstance
 
 /-- The Krull dimension of the base ring of a surface modification is two. -/
 @[stacks 0AX8]

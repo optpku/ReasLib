@@ -115,24 +115,4 @@ noncomputable def smallEtalePullback_sheafAdjunction (f : T ⟶ S)
   Functor.sheafAdjunctionContinuous
     (smallEtalePullback f) A S.smallEtaleTopology T.smallEtaleTopology
 
-/-- Sheaf pullback along small etale base change preserves finite limits. -/
-instance smallEtalePullback_sheafPullback_preservesFiniteLimits (f : T ⟶ S)
-    [HasSheafify T.smallEtaleTopology (Type (u + 1))] :
-    PreservesFiniteLimits
-      ((smallEtalePullback f).sheafPullback (Type (u + 1))
-        S.smallEtaleTopology T.smallEtaleTopology) := sorry
-
-/-- Étale inverse image along a flat, locally finitely presented morphism with
-geometrically reduced fibres preserves arbitrary products. -/
-instance smallEtalePullback_sheafPullback_preservesProducts
-    {X S : Scheme.{u}} (f : X ⟶ S)
-    [Flat f] [LocallyOfFinitePresentation f] [GeometricallyReduced f]
-    [HasWeakSheafify X.smallEtaleTopology (Type (u + 1))]
-    [∀ P : S.Etaleᵒᵖ ⥤ Type (u + 1),
-      (smallEtalePullback f).op.HasLeftKanExtension P]
-    {J : Type (u + 1)} :
-    PreservesLimitsOfShape (Discrete J)
-      ((smallEtalePullback f).sheafPullback (Type (u + 1))
-        S.smallEtaleTopology X.smallEtaleTopology) := sorry
-
 end AlgebraicGeometry.Scheme

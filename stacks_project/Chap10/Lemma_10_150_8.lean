@@ -26,11 +26,3 @@ source file records both clauses without introducing a chapter-local
 quotient-presentation owner.
 -/
 
-@[stacks 0H94 "formally etale principal-parts base change"]
-#check @PrincipalParts.BaseChange.FormallyEtale.isBaseChange
-
-@[stacks 0H94 "principal-parts equivalence"]
-#check @PrincipalParts.BaseChange.FormallyEtale.equiv
-
-@[stacks 0H94 "finite-order differential-operator extension"]
-#check @LinearMap.IsDifferentialOperatorOfOrder.BaseChange.FormallyEtale.existsUnique_extension

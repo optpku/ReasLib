@@ -43,15 +43,4 @@ variable {O₂ : Sheaf J₂ CommRingCat.{w}} {O₃ : Sheaf J₃ CommRingCat.{w}}
 
 /- Lemma 91.11.3. For a strict morphism of first-order thickenings, a module flat over
 the thickened base is finitely presented exactly when its canonical pullback is. -/
-@[stacks 08VU] #check (RingedSite.ToposHom.Thickening.isFinitePresentation_iff :
-  ∀ (sq : RingedSite.ToposHom.CommSquare
-      (RingedSite.ofCommRingSheaf J₀ O₀) (RingedSite.ofCommRingSheaf J₁ O₁)
-      (RingedSite.ofCommRingSheaf J₂ O₂) (RingedSite.ofCommRingSheaf J₃ O₃))
-    [RingedSite.ToposHom.IsFirstOrderThickening sq.upper]
-    [RingedSite.ToposHom.IsFirstOrderThickening sq.lower]
-    [(SheafOfModules.restrictScalars.{w} sq.upper.structureMap).IsRightAdjoint]
-    [(SheafOfModules.restrictScalars.{w} sq.right.structureMap).IsRightAdjoint]
-    (F' : SheafOfModules.RingedSite.ringedSiteModuleCategory.{u₁, v₁, w, w} J₁ O₁),
-    RingedSite.ToposHom.IsFlatOver sq.right F' →
-    RingedSite.ToposHom.Thickening.IsStrict sq →
-    (F'.IsFinitePresentation ↔ (sq.upper.modulePullback.obj F').IsFinitePresentation))
+

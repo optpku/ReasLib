@@ -56,13 +56,6 @@ theorem WeakIdealOfDefinition.maximal_spec {A : Type u} [CommRing A] [IsLocalRin
 
 namespace PresheafFormalSpectrum
 
-/-- The formal spectrum of a weakly admissible ring over `S`, as the colimit of
-the Yoneda embeddings of its weak-ideal thickenings. -/
-def spf (A : Type u) [CommRing A] [TopologicalSpace A]
-    [TopologicalRing.IsWeaklyAdmissibleRing A] {S : Scheme.{u}}
-    (structureHom : Spec (.of A) ⟶ S) : (Over S)ᵒᵖ ⥤ Type u :=
-  colimit (thickenings A structureHom ⋙ yoneda)
-
 /-- Functor-of-points data of an affine formal algebraic space: a directed
 diagram of affine stages with thickening transitions whose Yoneda colimit is
 `X`. -/
@@ -72,24 +65,6 @@ def IsDirectedAffineYonedaColimit {S : Scheme.{u}} {Λ : Type u} [Preorder Λ]
     (∀ I, IsAffine (D.obj I).left) ∧
       (∀ {I J : Λ} (f : I ⟶ J), IsThickening (D.map f).left) ∧
         ∃ c : Cocone (D ⋙ yoneda), c.pt = X ∧ Nonempty (IsColimit c)
-
-/-- The residue-field stage `Spec(κ) ⟶ Spf(A)` corresponding to a proof that
-the maximal ideal is a weak ideal of definition. -/
-def specResidue (A : Type u) [CommRing A] [IsLocalRing A] [TopologicalSpace A]
-    [TopologicalRing.IsWeaklyAdmissibleRing A] {S : Scheme.{u}}
-    (structureHom : Spec (.of A) ⟶ S)
-    (h : TopologicalRing.Ideal.IsWeakIdealOfDefinition (maximalIdeal A)) :
-    yoneda.obj (stage A structureHom (WeakIdealOfDefinition.maximal h)) ⟶
-      spf A structureHom :=
-  colimit.ι (thickenings A structureHom ⋙ yoneda) (WeakIdealOfDefinition.maximal h)
-
-/-- The stage at the maximal ideal is `Spec` of the residue field. -/
-theorem stage_maximal_left (A : Type u) [CommRing A] [IsLocalRing A] [TopologicalSpace A]
-    {S : Scheme.{u}} (structureHom : Spec (.of A) ⟶ S)
-    (h : TopologicalRing.Ideal.IsWeakIdealOfDefinition (maximalIdeal A)) :
-    (stage A structureHom (WeakIdealOfDefinition.maximal h)).left =
-      Spec (.of (ResidueField A)) :=
-  sorry
 
 end PresheafFormalSpectrum
 

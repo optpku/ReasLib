@@ -30,27 +30,4 @@ variable [∀ (Y : Scheme.{u}) (f : Y ⟶ X) (P : X.Etaleᵒᵖ ⥤ ModuleCat.{w
 variable [((X.smallEtaleTopology.W :
   MorphismProperty (X.Etaleᵒᵖ ⥤ ModuleCat.{w} Λ))).IsMonoidal]
 
-/-- The tensor product of constructible étale sheaves of finite-type `Λ`-modules is constructible.
--/
-theorem CategoryTheory.Sheaf.IsConstructibleEtaleModule.tensor
-    {F G : Sheaf X.smallEtaleTopology (ModuleCat.{w} Λ)}
-    (hF : IsConstructibleEtaleModule
-      (fun {Y} f ↦
-        ((Scheme.smallEtalePullback f).sheafPullback (ModuleCat.{w} Λ)
-          X.smallEtaleTopology Y.smallEtaleTopology).obj)
-      (fun {Y} (G : Sheaf Y.smallEtaleTopology (ModuleCat.{w} Λ)) ↦
-        IsFiniteTypeLocallyConstantModule G) F)
-    (hG : IsConstructibleEtaleModule
-      (fun {Y} f ↦
-        ((Scheme.smallEtalePullback f).sheafPullback (ModuleCat.{w} Λ)
-          X.smallEtaleTopology Y.smallEtaleTopology).obj)
-      (fun {Y} (G : Sheaf Y.smallEtaleTopology (ModuleCat.{w} Λ)) ↦
-        IsFiniteTypeLocallyConstantModule G) G) :
-    IsConstructibleEtaleModule
-      (fun {Y} f ↦
-        ((Scheme.smallEtalePullback f).sheafPullback (ModuleCat.{w} Λ)
-          X.smallEtaleTopology Y.smallEtaleTopology).obj)
-      (fun {Y} (G : Sheaf Y.smallEtaleTopology (ModuleCat.{w} Λ)) ↦
-        IsFiniteTypeLocallyConstantModule G) (F ⊗ G) := sorry
-
 end Modules

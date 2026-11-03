@@ -63,17 +63,4 @@ abbrev finiteDiskSums (f : R) :
     ObjectProperty (CochainComplex (ModuleCat (Localization.Away f)) ℤ) :=
   (elementaryDiskProperty f).additiveClosure
 
-/-- Lemma 15.76.8 (0F9V): derived-isomorphic bounded finite-projective complexes become strictly
-stably isomorphic over some away localization. -/
-@[stacks 0F9V "Stable isomorphism after away localization"]
-theorem exists_stableIso
-    (p : PrimeSpectrum R) {M N : CochainComplex (ModuleCat R) ℤ}
-    (hM : M.IsBoundedFiniteProjective)
-    (hN : N.IsBoundedFiniteProjective)
-    (hMN : IsIsomorphic (DerivedCategory.Q.obj M) (DerivedCategory.Q.obj N)) :
-    ∃ f : R, f ∉ p.asIdeal ∧
-      ∃ P Q : CochainComplex (ModuleCat (Localization.Away f)) ℤ,
-        finiteDiskSums f P ∧ finiteDiskSums f Q ∧
-          IsIsomorphic (localized f M ⊞ P) (localized f N ⊞ Q) := sorry
-
 end CategoryTheory.CochainComplex.LocalizationAwayStable

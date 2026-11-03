@@ -51,12 +51,6 @@ variable [hα : IsMorphism J J' α]
 variable [h_aug : IsAugmentation C J K u0] [h_aug' : IsAugmentation C' J' K' u0']
 include instC instC' hα h_aug h_aug'
 
-
-#check (CategoryTheory.SimplicialSites.IsCompatible.iff J J' K K' u0 u0' α v :
-  CategoryTheory.SimplicialSites.IsCompatible J J' K K' u0 u0' α v ↔
-    IsExactMorphismOfSites K'.toGrothendieck K.toGrothendieck v ∧
-      u0' ⋙ (α.app ⦋0⦌).toFunctor = v ⋙ u0)
-
 end
 
 end CategoryTheory.SimplicialSites

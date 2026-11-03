@@ -29,30 +29,7 @@ universe u
 
 namespace AlgebraicGeometry.Groupoids.Hom
 
-#check (AlgebraicGeometry.Groupoids.Hom.Flat :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}, (X ⟶ Y) → Prop)
-
 namespace Flat
-
-#check (AlgebraicGeometry.Groupoids.Hom.Flat.id :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}, Flat (𝟙 X))
-
-#check (AlgebraicGeometry.Groupoids.Hom.Flat.spec :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y) [Flat f]
-    {U : Over S} (y : GroupoidsOver.slice U ⟶ Y) {Fy : AlgebraicSpace S}
-    {fy : Fy ⟶ AlgebraicSpace.ofOver U},
-    RepresentsBaseChange f y Fy fy → AlgebraicSpace.Flat fy)
-
-#check (AlgebraicGeometry.Groupoids.Hom.Flat.relativelyRepresentable :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y) [Flat f],
-    relativelyRepresentableByAlgebraicSpaces f)
-
-#check (AlgebraicGeometry.Groupoids.Hom.Flat.iff :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y),
-    Flat f ↔ relativelyRepresentableByAlgebraicSpaces f ∧
-      ∀ ⦃U : Over S⦄ (y : GroupoidsOver.slice U ⟶ Y) (Fy : AlgebraicSpace S)
-        (fy : Fy ⟶ AlgebraicSpace.ofOver U),
-        RepresentsBaseChange f y Fy fy → AlgebraicSpace.Flat fy)
 
 end Flat
 

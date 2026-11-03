@@ -17,9 +17,4 @@ universe u
 ideal. Let `B` be an object of (88.2.0.2) which is rig-étale over `(A, I)`.
 Then there exists a finite type `A`-algebra `C` and an `A`-algebra
 isomorphism `B ≃ₐ[A] C^∧`. -/
-@[stacks 0ALS] #check (Algebra.RigEtale.exists_finiteTypeAlgEquiv_of_isPrincipal :
-    ∀ {A B : Type u} [CommRing A] [IsNoetherianRing A] [CommRing B] [Algebra A B]
-      (I : Ideal A) [I.IsPrincipal] [Algebra.RigEtale I B],
-    ∃ (C : Type u) (_ : CommRing C) (_ : Algebra A C)
-      (_ : Algebra.FiniteType A C),
-      Nonempty (AdicCompletion (I.map (algebraMap A C)) C ≃ₐ[A] B))
+

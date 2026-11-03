@@ -18,23 +18,8 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.Scheme.Hom.FiniteType
 
-/-- Finite-type local quasi-finiteness of scheme morphisms is local on the target for the
-fpqc precoverage. -/
-instance locallyQuasiFinite_isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      ((@AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.LocallyQuasiFinite) :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.Scheme.Hom.FiniteType
 
 namespace AlgebraicGeometry.Scheme.Hom.QuasiFinite
-
-/-- Quasi-finiteness of scheme morphisms is local on the target for the fpqc precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.Scheme.Hom.QuasiFinite :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
 
 end AlgebraicGeometry.Scheme.Hom.QuasiFinite

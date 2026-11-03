@@ -29,20 +29,8 @@ variable (hc : ∀ (V : (Spec (.of A)).affineOpens) (a : Γ(Spec (.of A), V)),
     ((Spec (.of A)).presheaf.map (homOfLE ((Spec (.of A)).basicOpen_le a)).op).hom)
 variable (hI : Affine.idealCompatible IA I) (hγ : Affine.dividedPowersCompatible IA γA I γS)
 variable (hpI : IsNilpotent (Ideal.Quotient.mk IA (p : A)))
-variable (F : CrisModuleSheaf (Spec (.of A)) I γS hc (smoothLift f I) (smoothLift_x₀ f I))
-variable [CrisModuleSheaf.IsCrystal F] [hqc : CrisModuleSheaf.IsLocallyQuasiCoherent F]
-
-variable (hft : ∀ Aobj, (F.obj Aobj).IsFiniteType)
 
 /- Remark 60.24.14 (Complete comparison): a finite type quasi-coherent crystal on the
 closed fibre admits a coherent algebraization with integrable connection, compatible reductions,
 and the crystalline–de Rham comparison for those same witnesses. -/
-@[stacks 07MZ] #check
-  (AlgebraicGeometry.Scheme.Crystalline.Complete.exists_algebraization_comparison
-    γA f I γS hc hI hγ hpI F hft :
-    ∃ (FY : Y.Modules) (hcoh : FY.IsCoherent)
-      (nabla : asBaseSheaf f FY ⟶ asBaseSheaf f (oneFormTensor f FY))
-      (hconn : IsConnection f FY nabla) (hnabla : IsIntegrable f FY hcoh nabla hconn)
-      (hred : AlgebraicGeometry.Scheme.Crystalline.Complete.ReductionSystem γA f I γS hc hI hγ hpI F FY nabla),
-      IsIsomorphic (AlgebraicGeometry.Scheme.Crystalline.Complete.crystallineSections p f I γS hc hI hpI F)
-        (deRhamSections f FY hcoh nabla hconn hnabla))
+

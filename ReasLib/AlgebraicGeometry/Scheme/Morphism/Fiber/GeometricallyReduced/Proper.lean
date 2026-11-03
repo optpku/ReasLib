@@ -28,11 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- For a flat proper morphism of finite presentation, the locus in the target where the fibres
-are geometrically reduced is open. -/
-@[stacks 0C0E]
-theorem isOpen_geometricallyReducedFiberLocus
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [IsProper f] [FinitePresentation f] :
-    IsOpen f.geometricallyReducedFiberLocus := sorry
-
 end AlgebraicGeometry.Scheme.Hom

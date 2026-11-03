@@ -58,11 +58,6 @@ noncomputable def inclusionHom (X : RingedSpace.{u}) (Z : Closeds X) :
     (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u}
       (TopCat.subsetInclusion (Z : Set X))).unit.app X.sheaf |>.hom⟩⟩
 
-/-- The underlying map of the canonical closed-subspace inclusion is a closed embedding. -/
-@[stacks 0G78 "closed embedding of the bundled closed-subspace inclusion"]
-theorem inclusionHom_isClosedEmbedding (X : RingedSpace.{u}) (Z : Closeds X) :
-    Topology.IsClosedEmbedding (inclusionHom X Z).hom.base := sorry
-
 /-- The inverse image of a bundled closed subset under a morphism of ringed spaces. -/
 @[stacks 0G78 "inverse image of a closed subset"]
 abbrev preimage {X Y : RingedSpace.{u}} (f : X ⟶ Y) (Z : Closeds Y) : Closeds X :=
@@ -104,14 +99,6 @@ noncomputable def restrictedHom {X Y : RingedSpace.{u}}
     (((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u}
       (restrictedBase f Z)).homEquiv _ _)
         (restrictedPullbackMap f Z)).hom⟩⟩
-
-/-- Restricting a ringed-space morphism to an inverse-image closed subset commutes with the
-canonical closed-subspace inclusions. -/
-@[stacks 0G78 "factorization through inverse-image closed subspaces"]
-theorem restrictedHom_fac {X Y : RingedSpace.{u}}
-    (f : X ⟶ Y) (Z : Closeds Y) :
-    restrictedHom f Z ≫ inclusionHom Y Z =
-      inclusionHom X (preimage f Z) ≫ f := sorry
 
 /-- The inclusion of a closed subset into the ambient ringed space. -/
 abbrev inclusion (X : RingedSpace.{u}) (Z : Set X) : TopCat.of Z ⟶ X :=
@@ -162,47 +149,11 @@ noncomputable abbrev pushforward (X : RingedSpace.{u}) (Z : Set X) :
     Modules X Z ⥤ X.Modules :=
   SheafOfModules.Subset.pushforward X.ringCatSheaf Z
 
-/-- Pushforward of closed-subset modules is additive. -/
-noncomputable instance pushforward_additive (X : RingedSpace.{u}) (Z : Set X) :
-    (pushforward X Z).Additive := inferInstance
-
 namespace Inclusion
 
 variable (X : RingedSpace.{u}) (Z : Closeds X)
 variable [(Opens.grothendieckTopology (TopCat.of Z)).PreservesSheafification
   (forget₂ CommRingCat RingCat.{u})]
-
-/-- Forgetting commutativity in the intrinsic structure map and then identifying the restricted
-structure sheaf gives the legacy closed-subset structure map. -/
-@[stacks 0G75 "compatibility of the closed-subset structure map"]
-theorem structureMap_hom :
-    RingedSpace.Hom.toRingCatSheafHom (inclusionHom X Z) ≫
-        (TopCat.Sheaf.pushforward RingCat.{u} (inclusion X Z)).map
-          (ringCatSheafIso X Z).hom =
-      structureSheafHom X Z := sorry
-
-/-- Intrinsic pullback to a closed ringed subspace agrees with restriction to the underlying
-closed subset after the canonical change of rings. -/
-@[stacks 0G75 "comparison of pullback to a closed subspace"]
-noncomputable def pullbackIso :
-    RingedSpace.Hom.pullback (inclusionHom X Z) ⋙
-        (moduleEquivalence X Z).functor ≅
-      pullback X Z :=
-  (SheafOfModules.pullbackIsoOfIso
-    (RingedSpace.Hom.toRingCatSheafHom (inclusionHom X Z))
-    (structureSheafHom X Z) (ringCatSheafIso X Z)
-    (structureMap_hom X Z)).symm
-
-/-- Intrinsic pushforward from a closed ringed subspace agrees with the legacy closed-subset
-pushforward after the canonical change of rings. -/
-@[stacks 0G75 "comparison of pushforward from a closed subspace"]
-noncomputable def pushforwardIso :
-    (moduleEquivalence X Z).functor ⋙ pushforward X Z ≅
-      RingedSpace.Hom.pushforward (inclusionHom X Z) :=
-  (Iso.isoInverseComp (G := (moduleEquivalence X Z).symm)
-    (SheafOfModules.restrictPushforwardIso (ringCatSheafIso X Z).hom
-      (RingedSpace.Hom.toRingCatSheafHom (inclusionHom X Z))
-      (structureSheafHom X Z) (structureMap_hom X Z))).symm
 
 end Inclusion
 

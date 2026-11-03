@@ -30,20 +30,4 @@ namespace Module.Flat.LocalRing
 variable {R : Type u} [CommRing R] [IsLocalRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- Over a local ring with nilpotent maximal ideal, flatness is equivalent to freeness. -/
-@[stacks 051G "flat-free bridge"]
-theorem iff_free (h_nil : IsNilpotent (maximalIdeal R)) :
-    Module.Flat R M ↔ Module.Free R M := sorry
-
-/-- Over a local ring with nilpotent maximal ideal, flatness is equivalent to projectivity. -/
-@[stacks 051G "flat-projective bridge"]
-theorem iff_projective (h_nil : IsNilpotent (maximalIdeal R)) :
-    Module.Flat R M ↔ Module.Projective R M := sorry
-
-/-- Lemma 10.101.2 (Stacks `051G`): flatness, freeness, and projectivity are equivalent over a
-local ring with nilpotent maximal ideal. -/
-@[stacks 051G]
-theorem tfae_free_projective (h_nil : IsNilpotent (maximalIdeal R)) :
-    List.TFAE [Module.Flat R M, Module.Free R M, Module.Projective R M] := sorry
-
 end Module.Flat.LocalRing

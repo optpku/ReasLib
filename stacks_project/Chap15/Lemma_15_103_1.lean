@@ -25,8 +25,3 @@ module as its limit.
 @[stacks 0DYJ "uniform ideal-power torsion of higher Ext"]
 #check @CategoryTheory.DerivedCategory.IdealPower.ExtQuotient.IsPowerTorsionAbove
 
-@[stacks 0DYJ "Lemma 15.103.1 essential constancy of Ext"]
-#check @CategoryTheory.DerivedCategory.IdealPower.ExtQuotient.exists_essentiallyConstantCone
-
-@[stacks 0DYJ "Lemma 15.103.1 limit of Ext"]
-#check @CategoryTheory.DerivedCategory.IdealPower.ExtQuotient.exists_limitCone

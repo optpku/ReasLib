@@ -20,11 +20,5 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) [Scheme.Hom.FiniteType f] [IsSeparated
 
 /- Lemma 37.43.1: a finite-type separated morphism is an isomorphism over an open
 part of its relative normalization whose inverse image is exactly its quasi-finite locus. -/
-@[stacks 03GW] #check
-  (AlgebraicGeometry.Scheme.Hom.FiniteType.exists_isIso_morphismRestrict_toNormalization f :
-    ∃ U' : f.normalization.Opens,
-      IsIso (f.toNormalization ∣_ U') ∧
-        ((f.toNormalization ⁻¹ᵁ U' : X.Opens) : Set X) =
-          {x : X | f.QuasiFiniteAt x})
 
 end AlgebraicGeometry

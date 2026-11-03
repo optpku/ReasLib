@@ -27,10 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.Groupoids.LimitPreserving
 
-/-- A category fibred in groupoids over `(Sch/S)_fppf` is limit preserving if and
-only if its structure morphism to `(Sch/S)_fppf` is limit preserving. -/
-theorem iff_baseProjection {S : Scheme.{u}} (X : GroupoidsOver S) :
-    LimitPreserving X ↔
-      Hom.LimitPreserving (baseProjection.{u + 1, u, u + 1} X) := sorry
-
 end AlgebraicGeometry.Groupoids.LimitPreserving

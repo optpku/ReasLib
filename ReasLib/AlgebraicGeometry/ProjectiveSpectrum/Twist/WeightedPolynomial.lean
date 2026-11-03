@@ -64,20 +64,7 @@ noncomputable instance instGradedAlgebra : GradedAlgebra (grading k) :=
 abbrev ProjectiveScheme :=
   Proj (grading k)
 
-/-- The canonical integral twist on the weighted projective spectrum of type `(1, 2, 3)`. -/
-noncomputable abbrev twist (n : ℤ) : (ProjectiveScheme k).Modules :=
-  twistingSheaf (grading k) n
-
-/-- The named twist is the associated sheaf of the regular grading shifted by `n`. -/
-theorem twist_def (n : ℤ) :
-    twist k n = twistingSheaf (grading k) n := rfl
-
 end Constructions
-
-/-- The degree-one twist on the weighted projective spectrum of `k[x, y, z]` with weights
-`(1, 2, 3)` over a field is not invertible. -/
-theorem twistOne_not_invertible (k : Type u) [Field k] :
-    ¬ Scheme.Modules.Invertible (twist k 1) := sorry
 
 end AlgebraicGeometry.Proj.Weights123
 
@@ -122,46 +109,6 @@ abbrev integerGrading : ℤ → Submodule ℤ (PolynomialRing k) :=
 abbrev shifted (d : ℤ) : ℤ → Submodule ℤ (PolynomialRing k) :=
   GradedModule.shiftGrading (integerGrading k) d
 
-/-- The canonical integral twist on the weighted projective spectrum of type `(1, 2)`. -/
-noncomputable abbrev twist (n : ℤ) : (ProjectiveScheme k).Modules :=
-  twistingSheaf (grading k) n
-
-/-- The named twist is the associated sheaf of the regular grading shifted by `n`. -/
-theorem twist_def (n : ℤ) :
-    twist k n = twistingSheaf (grading k) n := rfl
-
-/-- The canonical multiplication morphism `𝒪(n) ⊗ 𝒪(m) ⟶ 𝒪(n + m)`, obtained from the
-associated-module shift comparison and addition of grading shifts. -/
-noncomputable def twistMulHom (n m : ℤ) :
-    (tensorObj (twist k n) (twist k m) : (ProjectiveScheme k).Modules) ⟶ twist k (n + m) :=
-  ShiftComparison.canonicalHom (grading k) (shifted k n) m ≫
-    eqToHom (by
-      change sheaf (grading k) (GradedModule.shiftGrading (shifted k n) m) =
-        sheaf (grading k) (shifted k (n + m))
-      simp only [shifted, GradedModule.shiftGrading_add])
-
-/-- The natural multiplication `𝒪(1) ⊗ 𝒪(1) ⟶ 𝒪(2)` on the weighted projective spectrum. -/
-noncomputable abbrev mulOneOne :
-    (tensorObj (twist k 1) (twist k 1) : (ProjectiveScheme k).Modules) ⟶ twist k 2 :=
-  twistMulHom k 1 1
-
-/-- The degree-one multiplication morphism is the canonical multiplication at indices `1`
-and `1`. -/
-theorem mulOneOne_def :
-    mulOneOne k = twistMulHom k 1 1 := rfl
-
 end Constructions
-
-/-- The degree-one twist on the weighted binary projective spectrum over a field is invertible. -/
-noncomputable instance instInvertible_twistOne (k : Type u) [Field k] :
-    Scheme.Modules.Invertible (twist k 1) := sorry
-
-/-- Over a field, the degree-one twist on the weighted projective spectrum of `k[x, y]` with
-weights `(1, 2)` is invertible, but its squared multiplication to the degree-two twist is not
-an isomorphism. -/
-theorem twistOne_invertible_mul_not_iso (k : Type u) [Field k] :
-    Scheme.Modules.Invertible (twist k 1) ∧ ¬ IsIso (mulOneOne k) := by
-  refine ⟨instInvertible_twistOne k, ?_⟩
-  sorry
 
 end AlgebraicGeometry.Proj.Weights12

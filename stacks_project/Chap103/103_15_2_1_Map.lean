@@ -18,41 +18,20 @@ universe u
 namespace AlgebraicGeometry.AlgebraicStack
 
 variable {S : Scheme.{u}} {X Y : GroupoidsOver S}
-variable [AlgebraicStack X] [AlgebraicStack Y]
 
 section
 
-variable (f : X ⟶ Y) [Smooth f]
+variable (f : X ⟶ Y) 
 
-#check (AlgebraicGeometry.AlgebraicStack.lisseEtalePushforward f :
-  Sheaf (lisseEtaleTopology X) AddCommGrpCat.{u + 1} ⥤
-    Sheaf (lisseEtaleTopology Y) AddCommGrpCat.{u + 1})
-
-variable [HasSheafify (lisseEtaleTopology X) AddCommGrpCat.{u + 1}]
-variable [HasSheafify (lisseEtaleTopology Y) AddCommGrpCat.{u + 1}]
-variable [HasInjectiveResolutions (Sheaf (lisseEtaleTopology X) AddCommGrpCat.{u + 1})]
-variable (H : Sheaf (lisseEtaleTopology X) AddCommGrpCat.{u + 1}) (p : ℕ)
-
-#check (AlgebraicGeometry.AlgebraicStack.lisseEtaleHigherDirectImage f H p :
-  Sheaf (lisseEtaleTopology Y) AddCommGrpCat.{u + 1})
+variable  (p : ℕ)
 
 end
 
 section
 
-variable (f : X ⟶ Y) [Flat f]
+variable (f : X ⟶ Y) 
 
-#check (AlgebraicGeometry.AlgebraicStack.flatFppfPushforward f :
-  Sheaf (flatFppfTopology X) AddCommGrpCat.{u + 1} ⥤
-    Sheaf (flatFppfTopology Y) AddCommGrpCat.{u + 1})
-
-variable [HasSheafify (flatFppfTopology X) AddCommGrpCat.{u + 1}]
-variable [HasSheafify (flatFppfTopology Y) AddCommGrpCat.{u + 1}]
-variable [HasInjectiveResolutions (Sheaf (flatFppfTopology X) AddCommGrpCat.{u + 1})]
-variable (H : Sheaf (flatFppfTopology X) AddCommGrpCat.{u + 1}) (p : ℕ)
-
-#check (AlgebraicGeometry.AlgebraicStack.flatFppfHigherDirectImage f H p :
-  Sheaf (flatFppfTopology Y) AddCommGrpCat.{u + 1})
+variable  (p : ℕ)
 
 end
 

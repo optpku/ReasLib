@@ -33,13 +33,6 @@ variable [CommRing R] [IsLocalRing R]
 variable [CommRing Rh] [Algebra R Rh] [IsHenselizationOf R Rh]
 variable [CommRing Rsh] [Algebra R Rsh] [IsStrictHenselizationOf R Rsh]
 
-/-- Lemma 15.45.10 (06LN): regularity of a Noetherian local ring, a
-henselization, and a strict henselization are equivalent. -/
-@[stacks 06LN "regularity under henselization"]
-theorem isRegularLocalRing_tfae [IsNoetherianRing R] :
-    List.TFAE [IsRegularLocalRing R, IsRegularLocalRing Rh,
-      IsRegularLocalRing Rsh] := sorry
-
 end IsHenselizationOf
 
 namespace IsHenselizationOf
@@ -48,12 +41,6 @@ variable {R : Type u} {S : Type v}
 variable [CommRing R] [IsLocalRing R]
 variable [CommRing S] [Algebra R S] [IsHenselizationOf R S]
 
-/-- A Noetherian local ring is regular if and only if a henselization is
-regular. -/
-@[stacks 06LN "regularity under henselization"]
-theorem isRegularLocalRing_iff [IsNoetherianRing R] :
-    IsRegularLocalRing R ↔ IsRegularLocalRing S := sorry
-
 end IsHenselizationOf
 
 namespace IsStrictHenselizationOf
@@ -61,11 +48,5 @@ namespace IsStrictHenselizationOf
 variable {R : Type u} {S : Type v}
 variable [CommRing R] [IsLocalRing R]
 variable [CommRing S] [Algebra R S] [IsStrictHenselizationOf R S]
-
-/-- A Noetherian local ring is regular if and only if a strict
-henselization is regular. -/
-@[stacks 06LN "regularity under strict henselization"]
-theorem isRegularLocalRing_iff [IsNoetherianRing R] :
-    IsRegularLocalRing R ↔ IsRegularLocalRing S := sorry
 
 end IsStrictHenselizationOf

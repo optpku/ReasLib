@@ -21,5 +21,4 @@ open CategoryTheory
 /- Lemma 25.7.4 [stacks 01GK]: a presheaf map which becomes surjective after sheafification is
 canonically expressed as a locally surjective presheaf map; a hypercovering can be refined so
 that its map in the prescribed degree factors through it. -/
-@[stacks 01GK] #check
-  @Hypercovering.Refinement.Presheaf.existsDegreeFactorization
+

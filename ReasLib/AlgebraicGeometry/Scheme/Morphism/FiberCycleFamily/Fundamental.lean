@@ -24,10 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- The identity closed subscheme `⊥ ⊂ X` has fibrewise dimension at most `r`
-when `f : X ⟶ S` has relative dimension `r`. -/
-theorem fiberClosedSubschemeDimensionLE_bot {X S : Scheme.{u}} (f : X ⟶ S)
-    (r : ℕ) [RelativeDimension f r] :
-    f.fiberClosedSubschemeDimensionLE (⊥ : X.IdealSheafData) r := sorry
-
 end AlgebraicGeometry.Scheme.Hom

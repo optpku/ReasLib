@@ -66,14 +66,6 @@ def baseChangeOverToTail {I : Type u} [Preorder I] {S : Scheme.{u}}
     intro j j' f
     exact pullback.lift_fst _ _ _
 
-/-- Components of `baseChangeOverToTail` are the first projections of the
-stagewise fibre products. -/
-theorem baseChangeOverToTail_app {I : Type u} [Preorder I] {S : Scheme.{u}}
-    (D : OrderDual I ⥤ AlgebraicSpace S) (i0 : I) {T : AlgebraicSpace S}
-    (t : T ⟶ D.obj (OrderDual.toDual i0)) (j : Over (OrderDual.toDual i0)) :
-    (baseChangeOverToTail D i0 t).app j = pullback.fst (D.map j.hom) t :=
-  sorry
-
 /-- A morphism of inverse systems over the same tail of the base system. -/
 abbrev InverseSystemMorphismOverBase {I : Type u} [Preorder I] {S : Scheme.{u}}
     (D : OrderDual I ⥤ AlgebraicSpace S) (i0 : I)
@@ -93,17 +85,6 @@ abbrev hom {I : Type u} [Preorder I] {S : Scheme.{u}}
     (φ : InverseSystemMorphismOverBase D i0 Xsys Ysys xToBase yToBase) :
     Xsys ⟶ Ysys :=
   φ.left
-
-/-- The underlying natural transformation of a morphism over a base commutes with the
-structural maps. -/
-theorem over_base {I : Type u} [Preorder I] {S : Scheme.{u}}
-    {D : OrderDual I ⥤ AlgebraicSpace S} {i0 : I}
-    {Xsys Ysys : Over (OrderDual.toDual i0) ⥤ AlgebraicSpace S}
-    {xToBase : Xsys ⟶ tailBaseDiagram D i0}
-    {yToBase : Ysys ⟶ tailBaseDiagram D i0}
-    (φ : InverseSystemMorphismOverBase D i0 Xsys Ysys xToBase yToBase) :
-    φ.hom ≫ yToBase = xToBase :=
-  sorry
 
 /-- The identity morphism of an inverse system over a base. -/
 def id {I : Type u} [Preorder I] {S : Scheme.{u}}
@@ -188,83 +169,6 @@ def ofDiagram {I : Type u} [Preorder I] {S : Scheme.{u}}
   image := image
   isLimit := isLimit
 
-/-- The explicit constructor retains the supplied approximation diagram. -/
-theorem ofDiagram_approximation {I : Type u} [Preorder I] {S : Scheme.{u}}
-    (D : OrderDual I ⥤ AlgebraicSpace S) (c : Cone D) (i : I)
-    (Xsys : Over (OrderDual.toDual i) ⥤ AlgebraicSpace S) (xCone : Cone Xsys)
-    (toS : xCone.pt ⟶ c.pt)
-    (approximation : FiniteTypeApproximationDiagram toS (c.π.app i))
-    (finiteType_toBi : FiniteType approximation.toBi)
-    (closedImmersion_toLimitBaseChange :
-      IsClosedImmersion (pullback.lift toS approximation.toW approximation.comm.w.symm))
-    (toImage : Xsys ⟶
-      baseChangeOverDiagram D (OrderDual.toDual i) approximation.toBi)
-    (image : ∀ j : Over (OrderDual.toDual i),
-      IsSchemeTheoreticImage
-        ((approximation.baseChangeCone D c).π.app j) (xCone.π.app j) (toImage.app j))
-    (isLimit : IsLimit xCone) :
-    (ofDiagram D c i Xsys xCone toS approximation finiteType_toBi
-        closedImmersion_toLimitBaseChange toImage image isLimit).approximation =
-      approximation :=
-  sorry
-
-/-- The explicit constructor retains the supplied image factorization. -/
-theorem ofDiagram_toImage {I : Type u} [Preorder I] {S : Scheme.{u}}
-    (D : OrderDual I ⥤ AlgebraicSpace S) (c : Cone D) (i : I)
-    (Xsys : Over (OrderDual.toDual i) ⥤ AlgebraicSpace S) (xCone : Cone Xsys)
-    (toS : xCone.pt ⟶ c.pt)
-    (approximation : FiniteTypeApproximationDiagram toS (c.π.app i))
-    (finiteType_toBi : FiniteType approximation.toBi)
-    (closedImmersion_toLimitBaseChange :
-      IsClosedImmersion (pullback.lift toS approximation.toW approximation.comm.w.symm))
-    (toImage : Xsys ⟶
-      baseChangeOverDiagram D (OrderDual.toDual i) approximation.toBi)
-    (image : ∀ j : Over (OrderDual.toDual i),
-      IsSchemeTheoreticImage
-        ((approximation.baseChangeCone D c).π.app j) (xCone.π.app j) (toImage.app j))
-    (isLimit : IsLimit xCone) :
-    (ofDiagram D c i Xsys xCone toS approximation finiteType_toBi
-        closedImmersion_toLimitBaseChange toImage image isLimit).toImage =
-      toImage :=
-  sorry
-
-/-- The explicit constructor retains the supplied limit witness. -/
-theorem ofDiagram_isLimit {I : Type u} [Preorder I] {S : Scheme.{u}}
-    (D : OrderDual I ⥤ AlgebraicSpace S) (c : Cone D) (i : I)
-    (Xsys : Over (OrderDual.toDual i) ⥤ AlgebraicSpace S) (xCone : Cone Xsys)
-    (toS : xCone.pt ⟶ c.pt)
-    (approximation : FiniteTypeApproximationDiagram toS (c.π.app i))
-    (finiteType_toBi : FiniteType approximation.toBi)
-    (closedImmersion_toLimitBaseChange :
-      IsClosedImmersion (pullback.lift toS approximation.toW approximation.comm.w.symm))
-    (toImage : Xsys ⟶
-      baseChangeOverDiagram D (OrderDual.toDual i) approximation.toBi)
-    (image : ∀ j : Over (OrderDual.toDual i),
-      IsSchemeTheoreticImage
-        ((approximation.baseChangeCone D c).π.app j) (xCone.π.app j) (toImage.app j))
-    (isLimit : IsLimit xCone) :
-    (ofDiagram D c i Xsys xCone toS approximation finiteType_toBi
-        closedImmersion_toLimitBaseChange toImage image isLimit).isLimit =
-      isLimit :=
-  sorry
-
-/-- A finite-type approximation limit system records finite type of `W ⟶ B_i`, a
-closed immersion into the limiting base change, and stagewise scheme-theoretic
-images. -/
-theorem spec {I : Type u} [Preorder I] {S : Scheme.{u}}
-    {D : OrderDual I ⥤ AlgebraicSpace S} {c : Cone D} {i : I}
-    {Xsys : Over (OrderDual.toDual i) ⥤ AlgebraicSpace S} {xCone : Cone Xsys}
-    {toS : xCone.pt ⟶ c.pt}
-    (sys : FiniteTypeApproximationLimitSystem D c i Xsys xCone toS) :
-    FiniteType sys.approximation.toBi ∧
-      IsClosedImmersion
-        (pullback.lift toS sys.approximation.toW sys.approximation.comm.w.symm) ∧
-      ∀ j : Over (OrderDual.toDual i),
-        IsSchemeTheoreticImage
-          ((sys.approximation.baseChangeCone D c).π.app j)
-          (xCone.π.app j) (sys.toImage.app j) :=
-  sorry
-
 /-- The structural morphism from the image system to the tail of the base diagram. -/
 def toBase {I : Type u} [Preorder I] {S : Scheme.{u}}
     {D : OrderDual I ⥤ AlgebraicSpace S} {c : Cone D} {i : I}
@@ -291,72 +195,10 @@ theorem cone_toBase {I : Type u} [Preorder I] {S : Scheme.{u}}
   erw [pullback.lift_fst, ← Category.assoc, pullback.lift_fst]
   rfl
 
-/-- A morphism between two limiting finite-type approximation systems descends to a
-morphism over the base after restricting both systems to a common tail. -/
-theorem exists_morphism
-    {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    {S : Scheme.{u}} (D : OrderDual I ⥤ AlgebraicSpace S) (c : Cone D) (hc : IsLimit c)
-    [∀ j : I, IsNoetherian (D.obj j)]
-    [∀ {j j' : I} (hjj' : j ≤ j'), Affine (D.map (homOfLE hjj'))]
-    {i₁ i₂ : I}
-    {Xsys : Over (OrderDual.toDual i₁) ⥤ AlgebraicSpace S}
-    {Ysys : Over (OrderDual.toDual i₂) ⥤ AlgebraicSpace S}
-    (xCone : Cone Xsys) (yCone : Cone Ysys)
-    (xToS : xCone.pt ⟶ c.pt) (yToS : yCone.pt ⟶ c.pt)
-    [QuasiSeparated xToS] [FiniteType xToS]
-    [QuasiSeparated yToS] [FiniteType yToS]
-    (Xapprox : FiniteTypeApproximationLimitSystem D c i₁ Xsys xCone xToS)
-    (Yapprox : FiniteTypeApproximationLimitSystem D c i₂ Ysys yCone yToS)
-    (f : xCone.pt ⟶ yCone.pt) (hf_overS : f ≫ yToS = xToS) :
-    ∃ (i₀ : I) (hi₁ : i₁ ≤ i₀) (hi₂ : i₂ ≤ i₀),
-      ∃ φ : InverseSystemMorphismOverBase D i₀
-        (restrictTail hi₁ Xsys) (restrictTail hi₂ Ysys)
-        (restrictTailToBase D hi₁ Xapprox.toBase)
-        (restrictTailToBase D hi₂ Yapprox.toBase),
-        φ.IsLimitMorphism
-          (Cone.whisker (Over.map (homOfLE hi₁ : OrderDual.toDual i₀ ⟶ OrderDual.toDual i₁)) xCone)
-          (Cone.whisker (Over.map (homOfLE hi₂ : OrderDual.toDual i₀ ⟶ OrderDual.toDual i₂)) yCone) f :=
-  sorry
-
 end FiniteTypeApproximationLimitSystem
 
 namespace InverseSystemMorphismOverBase
 
-/-- Two morphisms between common tails of finite-type approximation systems that induce
-the same morphism of their limit algebraic spaces agree at every sufficiently late
-stage. -/
-theorem eventually_eq_of_isLimitMorphism
-    {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    {S : Scheme.{u}} (D : OrderDual I ⥤ AlgebraicSpace S) (c : Cone D) (hc : IsLimit c)
-    [∀ j : I, IsNoetherian (D.obj j)]
-    [∀ {j j' : I} (hjj' : j ≤ j'), Affine (D.map (homOfLE hjj'))]
-    {i₁ i₂ : I}
-    {Xsys : Over (OrderDual.toDual i₁) ⥤ AlgebraicSpace S}
-    {Ysys : Over (OrderDual.toDual i₂) ⥤ AlgebraicSpace S}
-    (xCone : Cone Xsys) (yCone : Cone Ysys)
-    (xToS : xCone.pt ⟶ c.pt) (yToS : yCone.pt ⟶ c.pt)
-    [QuasiSeparated xToS] [FiniteType xToS]
-    [QuasiSeparated yToS] [FiniteType yToS]
-    (Xapprox : FiniteTypeApproximationLimitSystem D c i₁ Xsys xCone xToS)
-    (Yapprox : FiniteTypeApproximationLimitSystem D c i₂ Ysys yCone yToS)
-    (f : xCone.pt ⟶ yCone.pt) (hf_overS : f ≫ yToS = xToS)
-    {i₀ : I} (hi₁ : i₁ ≤ i₀) (hi₂ : i₂ ≤ i₀)
-    (φ ψ : InverseSystemMorphismOverBase D i₀
-      (restrictTail hi₁ Xsys) (restrictTail hi₂ Ysys)
-      (restrictTailToBase D hi₁ Xapprox.toBase)
-      (restrictTailToBase D hi₂ Yapprox.toBase))
-    (hφ : φ.IsLimitMorphism
-      (Cone.whisker (Over.map (homOfLE hi₁ : OrderDual.toDual i₀ ⟶ OrderDual.toDual i₁)) xCone)
-      (Cone.whisker (Over.map (homOfLE hi₂ : OrderDual.toDual i₀ ⟶ OrderDual.toDual i₂)) yCone) f)
-    (hψ : ψ.IsLimitMorphism
-      (Cone.whisker (Over.map (homOfLE hi₁ : OrderDual.toDual i₀ ⟶ OrderDual.toDual i₁)) xCone)
-      (Cone.whisker (Over.map (homOfLE hi₂ : OrderDual.toDual i₀ ⟶ OrderDual.toDual i₂)) yCone) f) :
-    ∃ (i : I) (hi₀i : i₀ ≤ i), ∀ ⦃j : I⦄ (hij : i ≤ j),
-      φ.hom.app (tailObject j (le_trans hi₀i hij)) =
-        ψ.hom.app (tailObject j (le_trans hi₀i hij)) :=
-  sorry
-
 end InverseSystemMorphismOverBase
-
 
 end AlgebraicGeometry.AlgebraicSpace

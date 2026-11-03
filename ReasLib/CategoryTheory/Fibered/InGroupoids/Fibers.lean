@@ -46,54 +46,11 @@ noncomputable def fiberInverse (U : C) {X Y : p.Fiber U} (φ : X ⟶ Y) : Y ⟶ 
   exact ⟨IsCartesian.map p (𝟙 U) φ.val (𝟙 Y.val),
     IsCartesian.map_isHomLift p (𝟙 U) φ.val (𝟙 Y.val)⟩
 
-/-- The specified Cartesian factor is a right inverse to the original fiber arrow. -/
-@[simp]
-theorem fiberInverse_comp (U : C) {X Y : p.Fiber U} (φ : X ⟶ Y) :
-    fiberInverse U φ ≫ φ = 𝟙 Y := sorry
-
-/-- Cartesian uniqueness gives the other inverse equation for those same actual maps. -/
-@[simp]
-theorem comp_fiberInverse (U : C) {X Y : p.Fiber U} (φ : X ⟶ Y) :
-    φ ≫ fiberInverse U φ = 𝟙 X := sorry
-
-/-- Every morphism in a standard fiber of a category fibred in groupoids is an isomorphism. -/
-theorem hom_isIso (U : C) {X Y : p.Fiber U} (φ : X ⟶ Y) : IsIso φ :=
-  ⟨⟨fiberInverse U φ, comp_fiberInverse U φ, fiberInverse_comp U φ⟩⟩
-
-/-- Every standard fiber of a category fibred in groupoids is a groupoid. -/
-instance fiberIsGroupoid (U : C) : IsGroupoid (p.Fiber U) where
-  all_isIso φ := hom_isIso U φ
-
-/-- Native groupoid promotion uses precisely the constructed Cartesian inverse. -/
-@[simp]
-theorem groupoid_inv_eq_fiberInverse (U : C) {X Y : p.Fiber U} (φ : X ⟶ Y) :
-    @Groupoid.inv (p.Fiber U) (Groupoid.ofIsGroupoid) X Y φ = fiberInverse U φ := sorry
-
 end Functor.IsFibered.InGroupoids
 
 namespace Functor.IsFibered
 
-/-- If a fibred functor has groupoid fibres, every total morphism is strongly Cartesian over its
-image. -/
-theorem isStronglyCartesian_of_fibersGroupoid
-    {p : S ⥤ C} [p.IsFibered]
-    (hfiber : ∀ U : C, IsGroupoid (p.Fiber U))
-    {x y : S} (φ : x ⟶ y) :
-    p.IsStronglyCartesian (p.map φ) φ := sorry
-
 namespace InGroupoids
-
-/-- A fibred functor whose standard fibres are groupoids is fibred in groupoids. -/
-theorem of_isFibered_fibersGroupoid
-    (p : S ⥤ C) (hp : p.IsFibered)
-    (hfiber : ∀ U : C, IsGroupoid (p.Fiber U)) :
-    Functor.IsFibered.InGroupoids p := sorry
-
-/-- A functor is fibred in groupoids exactly when it is fibred and all its standard fibres are
-groupoids. -/
-theorem iff_isFibered_fibersGroupoid (p : S ⥤ C) :
-    Functor.IsFibered.InGroupoids p ↔
-      p.IsFibered ∧ ∀ U : C, IsGroupoid (p.Fiber U) := sorry
 
 end InGroupoids
 end Functor.IsFibered

@@ -35,18 +35,4 @@ variable (X : Scheme.{u}) [IsIntegral X] (L : Type u) [Field L]
   (L ≃ₐ[X.functionField] L) →
     ((map X L).normalization ⟶ (map X L).normalization))
 
-#check (inertia X L : (map X L).normalization → Subgroup (L ≃ₐ[X.functionField] L))
-
-#check (mem_inertia_iff X L :
-  ∀ (y : (map X L).normalization) (σ : L ≃ₐ[X.functionField] L),
-    σ ∈ inertia X L y ↔
-      galoisHom X L σ y = y ∧
-        ∀ hy : galoisHom X L σ y = y,
-          (galoisHom X L σ).residueFieldMap y =
-            eqToHom (congrArg (Scheme.residueField (map X L).normalization) hy))
-
-#check (inertia_eq_bot_iff X L :
-  ∀ y : (map X L).normalization,
-    inertia X L y = ⊥ ↔ ∀ σ : L ≃ₐ[X.functionField] L, σ ∈ inertia X L y → σ = 1)
-
 end AlgebraicGeometry.Scheme.FunctionFieldExtension

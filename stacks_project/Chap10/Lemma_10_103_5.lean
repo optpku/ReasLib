@@ -24,5 +24,4 @@ of the maximal ideal.  Its reusable owner is the shared `ReasLib` theorem
 below; this chapter file is intentionally a labelled recall rather than a
 second proof of the same criterion.
 -/
-@[stacks 0C6G]
-#check @Module.CohenMacaulay.QuotSMulTop.iff_cohenMacaulay_of_mem_maximalIdeal
+

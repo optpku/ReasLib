@@ -20,8 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DeRham
 
-#check (AlgebraicGeometry.Scheme.DeRham.pushforwardForm :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) (p : ℕ),
-    RingedSpace.ModuleDerived S.toRingedSpace)
-
 end AlgebraicGeometry.Scheme.DeRham

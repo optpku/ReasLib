@@ -39,20 +39,6 @@ def toFunctor.compIso
     toFunctor F ⋙ toFunctor G ≅ toFunctor (F ≫ G) :=
   ObjectProperty.FullSubbicategory.toFunctor.compIso F G
 
-/-- The forward components of `toFunctor.compIso` are identities. -/
-@[simp, stacks 04S8 "set-fibred total-functor composition forward component"]
-theorem toFunctor.compIso.hom.app
-    {Z : FiberedCategoryOver.Sets C} (F : X ⟶ Y) (G : Y ⟶ Z) (x : X.total) :
-    (toFunctor.compIso F G).hom.app x =
-      𝟙 ((toFunctor G).obj ((toFunctor F).obj x)) := sorry
-
-/-- The inverse components of `toFunctor.compIso` are identities. -/
-@[simp, stacks 04S8 "set-fibred total-functor composition inverse component"]
-theorem toFunctor.compIso.inv.app
-    {Z : FiberedCategoryOver.Sets C} (F : X ⟶ Y) (G : Y ⟶ Z) (x : X.total) :
-    (toFunctor.compIso F G).inv.app x =
-      𝟙 ((toFunctor G).obj ((toFunctor F).obj x)) := sorry
-
 end FiberedCategoryOver.Sets
 
 end CategoryTheory

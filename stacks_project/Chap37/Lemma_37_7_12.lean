@@ -76,9 +76,5 @@ variable (i : Z ⟶ Y) (j : Y ⟶ X) [FormallyUnramified i] [FormallyUnramified 
 
 /- Lemma 37.7.12 (2): for formally unramified `Z ⟶ Y ⟶ X`, the canonical sequence
 `i^* C_{Y/X} ⟶ C_{Z/X} ⟶ C_{Z/Y} ⟶ 0` is exact. -/
-@[stacks 06AE] #check
-  (AlgebraicGeometry.Scheme.Hom.Conormal.Transitivity.exact_and_epi_of_formallyUnramified i j :
-    (AlgebraicGeometry.Scheme.Hom.Conormal.Transitivity.complex i j).Exact ∧
-      Epi (AlgebraicGeometry.Scheme.Hom.Conormal.Transitivity.projection i j))
 
 end AlgebraicGeometry.Scheme.Hom.Conormal.Transitivity

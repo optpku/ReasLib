@@ -21,14 +21,4 @@ universe u
 directed inverse system of quasi-compact, quasi-separated schemes with affine transition maps,
 the canonical additive-group colimit comparison for global sections of its pullbacks is an
 isomorphism. -/
-@[stacks 01Z0] #check
-  (AlgebraicGeometry.Scheme.Modules.limitPullbackModuleGlobalSectionsColimitMap_isIso :
-    ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-      (D : OrderDual I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-      [∀ j : OrderDual I, CompactSpace (D.obj j).carrier]
-      [∀ j : OrderDual I, QuasiSeparatedSpace (D.obj j).carrier]
-      [∀ {j j' : OrderDual I} (f : j ⟶ j'), IsAffineHom (D.map f)]
-      (i₀ : OrderDual I) (ℱ₀ : (D.obj i₀).Modules) [ℱ₀.IsQuasicoherent],
-      IsIso
-        (AlgebraicGeometry.Scheme.Modules.limitPullbackModuleGlobalSectionsColimitMap
-          D c i₀ ℱ₀))
+

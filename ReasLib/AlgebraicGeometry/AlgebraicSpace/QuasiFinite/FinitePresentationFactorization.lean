@@ -25,18 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Hom
 
-/-- A quasi-finite separated morphism of algebraic spaces over a scheme, locally
-of finite presentation and with quasi-compact, absolutely quasi-separated target,
-factors as a quasi-compact open immersion followed by a finite morphism of finite
-presentation. -/
-@[stacks 0874]
-theorem QuasiFinite.exists_openImmersion_finitePresentationFactorization
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [QuasiFinite f] [Separated f] [LocallyOfFinitePresentation f]
-    [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y] :
-    ∃ (T : AlgebraicSpace S) (j : X ⟶ T) (π : T ⟶ Y),
-      QuasiCompact j ∧ IsOpenImmersion j ∧ IsFinite π ∧
-        FinitePresentation π ∧ j ≫ π = f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Hom

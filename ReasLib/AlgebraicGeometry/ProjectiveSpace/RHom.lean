@@ -28,17 +28,6 @@ universe u
 
 namespace AlgebraicGeometry.ProjectiveSpace
 
-/-- The canonical derived Hom over the base ring between two derived module sheaves on standard
-projective space. -/
-noncomputable abbrev rHom
-    (A : Type u) [CommRing A] (n : ℕ)
-    (E K : RingedSpace.ModuleDerived (scheme A n).toRingedSpace) :=
-  (@CategoryTheory.CochainComplex.Enriched.Over.RHom.functor
-      A inferInstance (scheme A n).Modules inferInstance inferInstance inferInstance inferInstance
-      (@CategoryTheory.CochainComplex.Enriched.Over.RHom.hasRightDerivedFunctor
-        A inferInstance (scheme A n).Modules inferInstance inferInstance inferInstance
-        (SheafOfModules.isGrothendieckAbelian (scheme A n).ringCatSheaf))).obj (Opposite.op E, K)
-
 end AlgebraicGeometry.ProjectiveSpace
 
 end

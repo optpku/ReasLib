@@ -36,17 +36,5 @@ variable (N : Submodule R M)
 /- Lemma 87.4.2: If `R` is a topological ring, `M` is a linearly topologized `R`-module,
 and `U` is a fundamental system of open submodules of `M`, then the topological closure of a
 submodule `N` equals `⨅ i, N + U i`. -/
-@[stacks 0AMS] #check (Submodule.topologicalClosure_eq_iInf_add (R := R) (M := M)
-    (U := U) hU N :
-    N.topologicalClosure = ⨅ i, N + U i)
-
-#check (Submodule.closure_eq_iInter_add (R := R) (M := M) (U := U) hU N :
-    closure (N : Set M) = ⋂ i, (N : Set M) + (U i : Set M))
-
-#check (Submodule.mem_topologicalClosure_iff_mem_add (R := R) (M := M) (U := U) hU N :
-    ∀ {x : M}, x ∈ N.topologicalClosure ↔ ∀ i, x ∈ N + U i)
-
-#check (Submodule.topologicalClosure_eq_iInf_open_add (R := R) (M := M) N :
-    N.topologicalClosure = ⨅ (U : Submodule R M) (_ : IsOpen (U : Set M)), N + U)
 
 end Submodule

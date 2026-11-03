@@ -34,14 +34,4 @@ variable (hA : Spec (.of A) ⟶ S) (hB : Spec (.of B) ⟶ S) (φ : A →+* B)
     (hφ : Continuous φ) (h_over : Spec.map (CommRingCat.ofHom φ) ≫ hA = hB)
 variable [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)]
 
-/-- The morphism of formal spectra induced by a continuous homomorphism of
-weakly admissible topological rings over a scheme is of finite type if and only
-if the homomorphism is taut and topologically of finite type. -/
-theorem spfMap_finiteType_iff :
-    FormalAlgebraicSpace.FiniteType
-        ((sheafToPresheaf (Scheme.fppfTopology.over S) (Type u)).map
-          (spfMap φ hφ h_over)) ↔
-      φ.IsTaut ∧ φ.TopologicallyOfFiniteType :=
-  sorry
-
 end AlgebraicGeometry.AffineFormalAlgebraicSpace

@@ -27,6 +27,3 @@ Gorenstein if it is Gorenstein at every source point. -/
   (AlgebraicGeometry.Gorenstein :
     {X Y : AlgebraicGeometry.Scheme.{u}} → (X ⟶ Y) → Prop)
 
-#check AlgebraicGeometry.Scheme.Hom.gorensteinAt_iff
-#check AlgebraicGeometry.gorenstein_iff
-#check AlgebraicGeometry.gorenstein_iff_forall_gorensteinAt

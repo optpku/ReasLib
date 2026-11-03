@@ -48,38 +48,6 @@ variable (F : CochainComplex
     (DifferentialGradedAlgebra.moduleCategory (J := JC) (𝒪 := OC)) ℤ ⥤
   CochainComplex
     (DifferentialGradedAlgebra.moduleCategory (J := JD) (𝒪 := OD)) ℤ)
-variable [F.LaxMonoidal]
-
-/-- Base change of right differential graded modules: pass to right module objects, transport them
-along the lax monoidal functor, extend scalars along the displayed algebra morphism, and return to
-the homogeneous differential graded module presentation. -/
-@[stacks 0FSA "differential graded module base change"]
-noncomputable def baseChange {A : DGA(OC)} {B : DGA(OD)}
-    (φ : (DifferentialGradedAlgebra.map F).obj A ⟶ B) :
-    Mod(A, d) ⥤ Mod(B, d) :=
-  toBimodFunctor A ⋙
-    F.baseChangeRight A.toMon (DifferentialGradedAlgebra.mapHomToMon F φ) ⋙
-    ofBimodFunctor B
-
-/-- Evaluating differential graded module base change is the corresponding right-module-object
-base change followed by extraction of homogeneous action maps. -/
-@[simp]
-theorem baseChange_obj {A : DGA(OC)} {B : DGA(OD)}
-    (φ : (DifferentialGradedAlgebra.map F).obj A ⟶ B) (M : Mod(A, d)) :
-    (baseChange F φ).obj M =
-      ofBimod ((F.baseChangeRight A.toMon
-        (DifferentialGradedAlgebra.mapHomToMon F φ)).obj
-          (toBimod (𝒪 := OC) M)) := sorry
-
-/-- The underlying cochain complex of a base-changed differential graded module is the carrier of
-the corresponding base-changed right module object. -/
-@[simp]
-theorem baseChange_obj_toComplex {A : DGA(OC)} {B : DGA(OD)}
-    (φ : (DifferentialGradedAlgebra.map F).obj A ⟶ B) (M : Mod(A, d)) :
-    ((baseChange F φ).obj M).toComplex =
-      ((F.baseChangeRight A.toMon
-        (DifferentialGradedAlgebra.mapHomToMon F φ)).obj
-          (toBimod (𝒪 := OC) M)).X := sorry
 
 -- The functor data is the explicit composite displayed in `baseChange`; `sorryAx` may occur only
 -- through proof-law fields of the monoidal, bimodule, and homogeneous-module bridges.

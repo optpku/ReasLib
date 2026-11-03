@@ -25,8 +25,4 @@ variable (Λ k : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 #check (FlatSchemeCat.ofResidue Λ k :
   ∀ (X : Scheme.{u}), (X ⟶ Spec (CommRingCat.of k)) → FlatSchemeCat Λ k)
-#check (FlatSchemeCat.residueObj Λ k :
-  ∀ (X : Scheme.{u}), (X ⟶ Spec (CommRingCat.of k)) →
-    (FlatSchemeCat.forget Λ k).Fiber (ArtinianLocalAlgCat.residue Λ k))
-#check (FlatSchemeCat.deformationCategory Λ k :
-  ∀ (X : Scheme.{u}), (X ⟶ Spec (CommRingCat.of k)) → Type (u + 1))
+

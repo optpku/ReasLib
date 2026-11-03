@@ -43,12 +43,4 @@ noncomputable def constantIntegerHomEquivTopSection
         (Opens.grothendieckTopology Y) AddCommGrpCat.{u}
         (topOpenIsTerminal Y)).app G)).toEquiv
 
-/-- The top-section equivalence is natural in the target sheaf. -/
-theorem constantIntegerHomEquivTopSection_naturality
-    {G H : Y.Sheaf AddCommGrpCat.{u}} (f : G ⟶ H)
-    (φ : constantIntegerSheaf Y ⟶ G) :
-    constantIntegerHomEquivTopSection Y H (φ ≫ f) =
-      ((f.hom.app (Opposite.op (⊤ : Opens Y))).hom
-        (constantIntegerHomEquivTopSection Y G φ)) := sorry
-
 end TopCat.Sheaf

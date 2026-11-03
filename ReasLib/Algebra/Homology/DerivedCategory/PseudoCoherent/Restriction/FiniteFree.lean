@@ -31,14 +31,4 @@ namespace CategoryTheory.DerivedCategory.IsPseudoCoherent
 variable {A B : Type u} [CommRing A] [Ring B] [Algebra A B]
 variable [Module.Free A B] [Module.Finite A B]
 
-/-- A derived module that is pseudo-coherent after restriction along a finite-free algebra
-admits a bounded-above termwise finite-free model over that algebra. -/
-@[stacks 0CSF "finite-free restriction model"]
-theorem exists_finiteFree_model_of_restrictScalars_of_finiteFree
-    (K : DerivedCategory (ModuleCat B))
-    (hK : ((ModuleCat.restrictScalars
-      (algebraMap A B)).mapDerivedCategory.obj K).IsPseudoCoherent) :
-    ∃ (P : CochainComplex (ModuleCat B) ℤ) (_ : DerivedCategory.Q.obj P ≅ K),
-      CochainComplex.minus (ModuleCat B) P ∧ P.IsTermwiseFiniteFree := sorry
-
 end CategoryTheory.DerivedCategory.IsPseudoCoherent

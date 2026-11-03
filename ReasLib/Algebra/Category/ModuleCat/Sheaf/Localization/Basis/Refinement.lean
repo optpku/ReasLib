@@ -60,29 +60,6 @@ noncomputable def map {n : ℕ} {K : Fin n → Type z}
 
 end SelectedCover
 
-/-- Lemma 18.30.9 (093F), sieve-saturated specialization: a map between finite coproducts of
-basis structure modules admits a finite refinement inducing an isomorphism on cokernels. -/
-@[stacks 093F "sieve-saturated specialization"]
-theorem exists_finiteCokernelRefinement
-    (h_enough : J.HasEnoughObjectsWithProperty (fun U ↦ U ∈ B))
-    (h_compact : GrothendieckTopology.Basis.IsQuasiCompact J B)
-    (h_overlaps : GrothendieckTopology.Basis.HasQuasiCompactOverlaps J B)
-    {n m : ℕ} (U : Fin n → C) (V : Fin m → C)
-    (hU : ∀ i, U i ∈ B) (hV : ∀ j, V j ∈ B)
-    {K : Fin n → Type z} (Ucover : ∀ i, K i → C)
-    (π : ∀ i k, Ucover i k ⟶ U i)
-    (hUcover : ∀ i k, Ucover i k ∈ B)
-    (hcover : ∀ i, Sieve.ofArrows (Ucover i) (π i) ∈ J (U i))
-    (f : (∐ fun j ↦ structureModule R (V j)) ⟶
-      (∐ fun i ↦ structureModule R (U i))) :
-    ∃ (K' : ∀ i, Finset (K i)) (l : ℕ) (W : Fin l → C),
-      (∀ a, W a ∈ B) ∧
-        ∃ top : (∐ fun a ↦ structureModule R (W a)) ⟶
-            (∐ fun a : SelectedCover.Index K' ↦
-              structureModule R (SelectedCover.obj Ucover K' a)),
-          ∃ sq : CokernelRefinement top f,
-            sq.right = SelectedCover.map R U Ucover π K' := sorry
-
 end SheafOfModules.Localization.Basis
 
 namespace SheafOfModules.Localization.Basis
@@ -93,29 +70,5 @@ variable [K.toGrothendieck.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable (R : Sheaf K.toGrothendieck RingCat.{w}) (B : Set C)
 variable [∀ U : C, (restriction R U : SheafOfModules.{w} R ⥤
   SheafOfModules.{w} (R.over U)).IsRightAdjoint]
-
-/-- Lemma 18.30.9 (093F): under the three chosen-cover quasi-compact-basis hypotheses, a map
-between finite coproducts of basis structure modules admits a finite refinement by selected
-members of the given basis covers, inducing an isomorphism on cokernels. -/
-@[stacks 093F]
-theorem existsFiniteCokernelRefinement
-    (hEnough : K.HasEnoughObjectsWithProperty (fun U ↦ U ∈ B))
-    (hCompact : CategoryTheory.Coverage.Basis.IsQuasiCompact K B)
-    (hOverlaps : CategoryTheory.Coverage.Basis.HasQuasiCompactOverlaps K B)
-    {n m : ℕ} (U : Fin n → C) (V : Fin m → C)
-    (hU : ∀ i, U i ∈ B) (hV : ∀ j, V j ∈ B)
-    {I : Fin n → Type z} (Ucover : ∀ i, I i → C)
-    (π : ∀ i k, Ucover i k ⟶ U i)
-    (hUcover : ∀ i k, Ucover i k ∈ B)
-    (hCover : ∀ i, Presieve.ofArrows (Ucover i) (π i) ∈ K (U i))
-    (f : (∐ fun j ↦ structureModule R (V j)) ⟶
-      (∐ fun i ↦ structureModule R (U i))) :
-    ∃ (I' : ∀ i, Finset (I i)) (l : ℕ) (W : Fin l → C),
-      (∀ a, W a ∈ B) ∧
-        ∃ top : (∐ fun a ↦ structureModule R (W a)) ⟶
-            (∐ fun a : SelectedCover.Index I' ↦
-              structureModule R (SelectedCover.obj Ucover I' a)),
-          ∃ sq : CokernelRefinement top f,
-            sq.right = SelectedCover.map R U Ucover π I' := sorry
 
 end SheafOfModules.Localization.Basis

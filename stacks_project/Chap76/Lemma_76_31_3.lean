@@ -28,9 +28,4 @@ universe u
 finite presentation of algebraic spaces over `S`. Let `fiberDimension f` be the
 function on `Points Y` giving the dimension of fibres of `f` introduced in
 Lemma 76.31.2. Then `fiberDimension f` is lower semicontinuous. -/
-@[stacks 0D4P] #check
-  (AlgebraicGeometry.AlgebraicSpace.lowerSemicontinuous_fiberDimension :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [AlgebraicGeometry.AlgebraicSpace.Flat f]
-      [AlgebraicGeometry.AlgebraicSpace.FinitePresentation f],
-      LowerSemicontinuous (AlgebraicGeometry.AlgebraicSpace.fiberDimension f))
+

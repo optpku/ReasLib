@@ -20,6 +20,5 @@ The reusable owner is the functorial preservation instance in ReasLib. Its stand
 
 /- Lemma 21.12.1 (03FB): forgetting a sheaf of modules to its underlying presheaf of modules
 preserves injective objects. -/
-@[stacks 03FB] #check @SheafOfModules.forgetPreservesInjectiveObjects
 
 end

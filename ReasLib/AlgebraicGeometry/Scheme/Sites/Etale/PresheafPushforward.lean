@@ -37,27 +37,6 @@ noncomputable abbrev presheafPushforwardAb {Y Y' : Scheme.{u}} (g : Y' ⟶ Y) :
     (Y'.Etaleᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤ (Y.Etaleᵒᵖ ⥤ AddCommGrpCat.{u}) :=
   (whiskeringLeft _ _ _).obj (smallEtalePullback g).op
 
-/-- Evaluating abelian presheaf pushforward is precomposition with `(smallEtalePullback g).op`. -/
-theorem presheafPushforwardAb_obj {Y Y' : Scheme.{u}} (g : Y' ⟶ Y)
-    (G' : Y'.Etaleᵒᵖ ⥤ AddCommGrpCat.{u}) :
-    (presheafPushforwardAb g).obj G' = (smallEtalePullback g).op ⋙ G' :=
-  sorry
-
-/-- The value of `g_* G'` at an étale `V` over `Y` is `G'` at the base change of `V` along `g`. -/
-theorem presheafPushforwardAb_app {Y Y' : Scheme.{u}} (g : Y' ⟶ Y)
-    (G' : Y'.Etaleᵒᵖ ⥤ AddCommGrpCat.{u}) (V : Y.Etale) :
-    ((presheafPushforwardAb g).obj G').obj (op V) =
-      G'.obj (op ((smallEtalePullback g).obj V)) :=
-  sorry
-
-/-- Sheaf-level abelian pushforward is the presheaf pushforward of the underlying presheaf. -/
-theorem sheafToPresheaf_presheafPushforwardAb {Y Y' : Scheme.{u}} (g : Y' ⟶ Y)
-    (F : Sheaf Y'.smallEtaleTopology AddCommGrpCat.{u}) :
-    (sheafToPresheaf Y.smallEtaleTopology AddCommGrpCat.{u}).obj
-        ((smallEtalePushforwardAb g).obj F) =
-      (presheafPushforwardAb g).obj F.obj :=
-  sorry
-
 /-- The unique sheaf map `α^# : G^# ⟶ g_* ((G')^#)` induced by a presheaf map
 `α : G ⟶ g_* G'`, obtained by sheafifying through the unit of `G'`. -/
 noncomputable def sheafifyPresheafPushforward {Y Y' : Scheme.{u}} (g : Y' ⟶ Y)
@@ -70,40 +49,6 @@ noncomputable def sheafifyPresheafPushforward {Y Y' : Scheme.{u}} (g : Y' ⟶ Y)
       ((smallEtalePushforwardAb g).obj
         ((presheafToSheaf Y'.smallEtaleTopology AddCommGrpCat.{u}).obj G'))).symm
     (α ≫ whiskerLeft (smallEtalePullback g).op (toSheafify Y'.smallEtaleTopology G'))
-
-/-- The underlying presheaf map of `α^#` is the sheafification lift of
-`α ≫ g_* (toSheafify G')`. -/
-theorem sheafifyPresheafPushforward_hom {Y Y' : Scheme.{u}} (g : Y' ⟶ Y)
-    {G : Y.Etaleᵒᵖ ⥤ AddCommGrpCat.{u}} {G' : Y'.Etaleᵒᵖ ⥤ AddCommGrpCat.{u}}
-    (α : G ⟶ (presheafPushforwardAb g).obj G') :
-    (sheafifyPresheafPushforward g α).hom =
-      sheafifyLift Y.smallEtaleTopology
-        (α ≫ whiskerLeft (smallEtalePullback g).op (toSheafify Y'.smallEtaleTopology G'))
-        ((smallEtalePushforwardAb g).obj
-          ((presheafToSheaf Y'.smallEtaleTopology AddCommGrpCat.{u}).obj G')).property :=
-  sorry
-
-/-- The sheafification-unit square for `α^#` commutes. -/
-theorem sheafifyPresheafPushforward_commSq {Y Y' : Scheme.{u}} (g : Y' ⟶ Y)
-    {G : Y.Etaleᵒᵖ ⥤ AddCommGrpCat.{u}} {G' : Y'.Etaleᵒᵖ ⥤ AddCommGrpCat.{u}}
-    (α : G ⟶ (presheafPushforwardAb g).obj G') :
-    CommSq α (toSheafify Y.smallEtaleTopology G)
-      (whiskerLeft (smallEtalePullback g).op (toSheafify Y'.smallEtaleTopology G'))
-      (sheafifyPresheafPushforward g α).hom :=
-  sorry
-
-/-- A sheaf map `G^# ⟶ g_* ((G')^#)` making the sheafification-unit square commute equals
-`sheafifyPresheafPushforward`. -/
-theorem sheafifyPresheafPushforward_unique {Y Y' : Scheme.{u}} (g : Y' ⟶ Y)
-    {G : Y.Etaleᵒᵖ ⥤ AddCommGrpCat.{u}} {G' : Y'.Etaleᵒᵖ ⥤ AddCommGrpCat.{u}}
-    (α : G ⟶ (presheafPushforwardAb g).obj G')
-    (β : (presheafToSheaf Y.smallEtaleTopology AddCommGrpCat.{u}).obj G ⟶
-      (smallEtalePushforwardAb g).obj
-        ((presheafToSheaf Y'.smallEtaleTopology AddCommGrpCat.{u}).obj G'))
-    (hβ : CommSq α (toSheafify Y.smallEtaleTopology G)
-      (whiskerLeft (smallEtalePullback g).op (toSheafify Y'.smallEtaleTopology G')) β.hom) :
-    β = sheafifyPresheafPushforward g α :=
-  sorry
 
 /-- The adjunct `α' : g⁻¹ G^# ⟶ (G')^#` of `α^#`. -/
 noncomputable def sheafifyPresheafPushforwardAdjoint {Y Y' : Scheme.{u}} (g : Y' ⟶ Y)
@@ -119,17 +64,5 @@ noncomputable def sheafifyPresheafPushforwardAdjoint {Y Y' : Scheme.{u}} (g : Y'
       ((presheafToSheaf Y.smallEtaleTopology AddCommGrpCat.{u}).obj G)
       ((presheafToSheaf Y'.smallEtaleTopology AddCommGrpCat.{u}).obj G')).symm
     (sheafifyPresheafPushforward g α)
-
-/-- Applying the sheaf adjunction equivalence to `α'` recovers `α^#`. -/
-theorem sheafifyPresheafPushforwardAdjoint_homEquiv {Y Y' : Scheme.{u}} (g : Y' ⟶ Y)
-    {G : Y.Etaleᵒᵖ ⥤ AddCommGrpCat.{u}} {G' : Y'.Etaleᵒᵖ ⥤ AddCommGrpCat.{u}}
-    (α : G ⟶ (presheafPushforwardAb g).obj G') :
-    ((smallEtalePullback g).sheafAdjunctionContinuous AddCommGrpCat.{u}
-          Y.smallEtaleTopology Y'.smallEtaleTopology).homEquiv
-        ((presheafToSheaf Y.smallEtaleTopology AddCommGrpCat.{u}).obj G)
-        ((presheafToSheaf Y'.smallEtaleTopology AddCommGrpCat.{u}).obj G')
-        (sheafifyPresheafPushforwardAdjoint g α) =
-      sheafifyPresheafPushforward g α :=
-  sorry
 
 end AlgebraicGeometry.Scheme.Etale

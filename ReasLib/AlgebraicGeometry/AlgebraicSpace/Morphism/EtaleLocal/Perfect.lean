@@ -25,11 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A morphism between represented algebraic spaces is perfect exactly when
-the underlying scheme morphism is perfect. -/
-theorem perfect_ofOverMap_iff {S : Scheme.{u}} {U V : Over S} (h : U ⟶ V) :
-    Perfect (ofOverMap h) ↔
-      AlgebraicGeometry.LocallyOfType RingHom.IsPerfectRingMap h.left :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

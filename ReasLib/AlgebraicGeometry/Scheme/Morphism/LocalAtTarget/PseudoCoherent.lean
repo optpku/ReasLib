@@ -24,12 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.PseudoCoherent
 
-/-- Pseudo-coherence of scheme morphisms is local on the target for the fpqc
-precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.PseudoCoherent :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.PseudoCoherent

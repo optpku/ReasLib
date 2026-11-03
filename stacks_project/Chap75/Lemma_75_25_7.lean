@@ -32,18 +32,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 ring `A` and `K` in `D⁻_QCoh(𝒪_X)`, if `RΓ(X, E ⊗^L K)` is pseudo-coherent in `D(A)`
 for every perfect `E` in `D(𝒪_X)`, then the same holds for every pseudo-coherent `E`
 in `D(𝒪_X)`. -/
-@[stacks 0CWH] #check
-  (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.globalSectionsTensor_isPseudoCoherent :
-  ∀ {A : Type u} [CommRing A]
-    {X : AlgebraicSpace (Spec (CommRingCat.of A))}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A)))))
-    (K : DerivedQCoh X)
-    (hK_minus : (t.minus : ObjectProperty (ModuleDerived X)) K.obj)
-    (hperfect :
-      ∀ E : ModuleDerived X, ModuleDerived.IsPerfect E →
-        ((Right.functor K.obj ⋙ Modules.globalSectionsOver f).obj E).IsPseudoCoherent)
-    {E : ModuleDerived X} (hE : IsPseudoCoherent X E),
-    ((Right.functor K.obj ⋙ Modules.globalSectionsOver f).obj E).IsPseudoCoherent)
 
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

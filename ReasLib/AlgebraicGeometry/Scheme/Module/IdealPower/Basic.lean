@@ -60,34 +60,6 @@ noncomputable def idealComplementTildeSectionsMapRaw (I : Ideal A)
   (AlgebraicGeometry.modulesSpecToSheaf.map (AlgebraicGeometry.tilde.map f)).hom.app
     (Opposite.op (idealComplementOpens I))
 
-/-- The raw section map induced by the identity morphism of a module is the identity. -/
-theorem idealComplementTildeSectionsMapRaw_id (I : Ideal A) (M : ModuleCat A) :
-    idealComplementTildeSectionsMapRaw I (𝟙 M) =
-      𝟙 (idealComplementTildeSections I M) := sorry
-
-/-- Raw section maps induced by composable module morphisms respect composition. -/
-theorem idealComplementTildeSectionsMapRaw_comp (I : Ideal A)
-    {M N P : ModuleCat A} (f : M ⟶ N) (g : N ⟶ P) :
-    idealComplementTildeSectionsMapRaw I (f ≫ g) =
-      idealComplementTildeSectionsMapRaw I f ≫
-        idealComplementTildeSectionsMapRaw I g := sorry
-
-/-- Sections of associated tilde modules over `Spec A ∖ V(I)`, assembled as a functor whose map
-is the map of associated sheaves evaluated on the complement. -/
-noncomputable def idealComplementTildeSectionsFunctor (I : Ideal A) :
-    ModuleCat A ⥤ ModuleCat A where
-  obj M := idealComplementTildeSections I M
-  map f := idealComplementTildeSectionsMapRaw I f
-  map_id M := idealComplementTildeSectionsMapRaw_id I M
-  map_comp f g := idealComplementTildeSectionsMapRaw_comp I f g
-
-/-- The section map induced by a morphism of tilde modules, obtained from the canonical section
-functor. -/
-noncomputable abbrev idealComplementTildeSectionsMap (I : Ideal A) {M N : ModuleCat A}
-    (f : M ⟶ N) :
-    idealComplementTildeSections I M ⟶ idealComplementTildeSections I N :=
-  (idealComplementTildeSectionsFunctor I).map f
-
 /-- The standard localization-to-basic-open equivalence before specializing a raw ring carrier. -/
 noncomputable abbrev tildeBasicOpenIsoOfCommRingCat {R : CommRingCat.{u}}
     (M : ModuleCat R) (f : R) :
@@ -108,12 +80,5 @@ noncomputable def tildeBasicOpenPowerSection (M : ModuleCat A) (f : A) (n : ℕ)
   tildeBasicOpenIso M f
     (IsLocalizedModule.mk' (LocalizedModule.mkLinearMap (Submonoid.powers f) M) x
       (⟨f ^ n, ⟨n, rfl⟩⟩ : Submonoid.powers f))
-
-/-- Fractions with denominator `f^n` agree when their numerators differ by an element killed by
-`f^n`.  This is the representative-independence bridge used by quotient-Hom comparison maps. -/
-theorem tildeBasicOpenPowerSection_eq_of_smul_pow_eq_zero
-    (M : ModuleCat A) (f : A) (n : ℕ) {x y : M}
-    (h : f ^ n • (x - y) = 0) :
-    tildeBasicOpenPowerSection M f n x = tildeBasicOpenPowerSection M f n y := sorry
 
 end AlgebraicGeometry.Scheme.Modules

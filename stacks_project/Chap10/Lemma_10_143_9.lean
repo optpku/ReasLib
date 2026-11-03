@@ -22,9 +22,6 @@ idempotent of its source. -/
 @[stacks 00U8 "finite-presentation idempotent localization owner"]
 #check @Algebra.FinitePresentation.exists_idempotent_localizationAway_of_surjective_of_flat
 
-@[stacks 00U8 "map-level idempotent localization"]
-#check @RingHom.IsIdempotentLocalization.of_surjective
-
 @[stacks 00U8 "away localization constructor"]
 #check @IsLocalization.away_of_isIdempotentElem
 

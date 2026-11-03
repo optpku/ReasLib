@@ -28,12 +28,4 @@ namespace Algebra.IsEpi
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 
-/-- Lemma 15.105.21: a flat injective epimorphism from a ring of weak dimension at most one
-exhibits the source as integrally closed in the target. -/
-@[stacks 092V "Lemma 15.105.21"]
-theorem isIntegrallyClosedIn_of_flat_of_injective_of_weakDimensionLE_one
-    (hwd : HasWeakDimensionLE A 1) (hflat : Module.Flat A B)
-    (hinj : Function.Injective (algebraMap A B)) (hEpi : Algebra.IsEpi A B) :
-    IsIntegrallyClosedIn A B := sorry
-
 end Algebra.IsEpi

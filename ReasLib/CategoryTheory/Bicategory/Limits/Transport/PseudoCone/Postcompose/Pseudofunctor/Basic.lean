@@ -42,16 +42,6 @@ variable {J : Type uJ} [Bicategory.{wJ, vJ} J]
 variable {B : Type uB} [Bicategory.{wB, vB} B]
 variable {E F : Pseudofunctor J B}
 
-/-- Postcomposition by a strong transformation of pseudodiagrams is a pseudofunctor
-between their bicategories of conical pseudocones.
-
-It retains apex objects, apex maps, and apex `2`-morphisms literally. Its identity and
-composition comparisons are the canonical `ColaxCostructuredArrow` comparison fields. -/
-abbrev postcompose
-    (α : Pseudofunctor.StrongTrans E F) :
-    Pseudofunctor (PseudoCone E) (PseudoCone F) :=
-  ColaxCostructuredArrow.postcompose (Pseudofunctor.constDiagram J B) α
-
 /- Data and axiom audit (mathlib 4.32):
 
 `postcompose` is the transparent conical-pseudocone specialization of the canonical

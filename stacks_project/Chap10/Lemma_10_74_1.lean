@@ -35,12 +35,5 @@ variable (hsplit : ∃ᶠ n : ℕ in atTop,
 /- Lemma 10.74.1: a map of finite modules over a Noetherian ring splits if
 its reductions modulo arbitrarily large powers of an ideal in the Jacobson
 radical split. -/
-@[stacks 02HO]
-#check (LinearMap.QuotientByIdeal.exists_retraction_of_frequently_split
-    I hI f hsplit :
-  ∃ s : M →ₗ[R] N, s.comp f = LinearMap.id)
-
-#check (LinearMap.QuotientByIdeal.injective_of_frequently_split
-    I hI f hsplit : Function.Injective f)
 
 end

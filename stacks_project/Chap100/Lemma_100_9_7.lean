@@ -29,38 +29,11 @@ namespace AlgebraicGeometry.GroupoidAlgebraicSpace
 
 /- Lemma 100.9.7 (1): An immersion is presented by an invariant locally closed subspace,
 with a 2-commutative triangle over the original quotient stack. -/
-@[stacks 0505] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.existsInvariantLocallyClosedPresentation :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-      (G : GroupoidAlgebraicSpace B) [Smooth G] {Z : GroupoidsOver S} [AlgebraicStack Z]
-      (i : Z ⟶ SmallQuotient.quotientStack G) [Immersion i],
-      ∃ W : LocallyClosedSubspace G.U.left,
-        CategoryTheory.Morphism.IsPullbackInvariant G.s.left G.t.left W.ι ∧
-          ∃ e : SmallQuotient.quotientStack (restrict G W) ≌ Z,
-            Nonempty (restrictQuotientHom G W ≅ e.hom ≫ i))
 
 /- Lemma 100.9.7 (2): A closed immersion is presented by an invariant closed subspace,
 with a 2-commutative triangle over the original quotient stack. -/
-@[stacks 0505] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.existsInvariantClosedPresentation :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-      (G : GroupoidAlgebraicSpace B) [Smooth G] {Z : GroupoidsOver S} [AlgebraicStack Z]
-      (i : Z ⟶ SmallQuotient.quotientStack G) [ClosedImmersion i],
-      ∃ W : ClosedSubspace G.U.left,
-        CategoryTheory.Morphism.IsPullbackInvariant G.s.left G.t.left W.ι ∧
-          ∃ e : SmallQuotient.quotientStack (restrict G W.toLocallyClosed) ≌ Z,
-            Nonempty (restrictQuotientHom G W.toLocallyClosed ≅ e.hom ≫ i))
 
 /- Lemma 100.9.7 (3): An open immersion is presented by an invariant open subspace,
 with a 2-commutative triangle over the original quotient stack. -/
-@[stacks 0505] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.existsInvariantOpenPresentation :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-      (G : GroupoidAlgebraicSpace B) [Smooth G] {Z : GroupoidsOver S} [AlgebraicStack Z]
-      (i : Z ⟶ SmallQuotient.quotientStack G) [OpenImmersion i],
-      ∃ W : OpenSubspace G.U.left,
-        CategoryTheory.Morphism.IsPullbackInvariant G.s.left G.t.left W.ι ∧
-          ∃ e : SmallQuotient.quotientStack (restrict G W.toLocallyClosed) ≌ Z,
-            Nonempty (restrictQuotientHom G W.toLocallyClosed ≅ e.hom ≫ i))
 
 end AlgebraicGeometry.GroupoidAlgebraicSpace

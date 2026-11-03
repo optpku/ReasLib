@@ -21,6 +21,4 @@ This source file retains only the labeled textbook recall.
 /- Remark 7.29.7 (03CJ): a morphism of topoi admits a finite-limit,
 subcanonical dense-subsite reduction that makes specified small families
 representable. -/
-@[stacks 03CJ] #check @CategoryTheory.MorphismOfTopoiIn.exists_reduction
 
-#check @CategoryTheory.MorphismOfTopoiIn.Reduction.spec

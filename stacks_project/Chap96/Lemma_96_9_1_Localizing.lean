@@ -19,7 +19,3 @@ open AlgebraicGeometry CategoryTheory
 
 universe u
 
-#check (CategoryTheory.Functor.overPostScheme.eq_post_forget :
-  ∀ {S : Scheme.{u}} {𝒳 : Type (u + 1)} [Category.{u} 𝒳]
-    (p : 𝒳 ⥤ Over S) (x : 𝒳),
-    Functor.overPostScheme p x = Over.post (p ⋙ Over.forget S))

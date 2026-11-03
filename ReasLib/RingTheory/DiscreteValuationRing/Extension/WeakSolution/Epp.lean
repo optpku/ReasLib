@@ -42,18 +42,6 @@ variable [Field K] [Algebra A K] [IsFractionRing A K]
 variable [Field L] [Algebra A L] [Algebra B L] [Algebra K L] [IsFractionRing B L]
 variable [IsScalarTower A B L] [IsScalarTower A K L]
 
-/-- Theorem 15.116.18 (09F9, Epp): if every stable p-power residue element is separable over the
-source residue field in positive residue characteristic, then a finite weak solution exists. -/
-@[stacks 09F9 "Theorem 15.116.18: Epp weak-solution existence"]
-theorem exists_of_epp
-    (hsep :
-      ringChar (ResidueField A) ≠ 0 →
-        ∀ x : ResidueField B,
-          x ∈ PerfectClosure.powerIntersection (ResidueField B) (ringChar (ResidueField A)) →
-            IsSeparable (ResidueField A) x) :
-    ∃ (K1 : Type (max u v w x)) (_ : Field K1) (_ : Algebra A K1) (_ : Algebra K K1)
-      (_ : IsScalarTower A K K1) (_ : FiniteDimensional K K1),
-      IsWeakSolutionFor A B K L K1 := sorry
 -- Proof strategy: split on `ringChar (ResidueField A)`.  In characteristic zero, put
 -- `e = ramificationIndex A B`, choose a uniformizer `π` of `A`, and use the explicit
 -- `DVR.UniformizerRoot.RootExtension π e`; the residue extension is separable and `e` is prime to

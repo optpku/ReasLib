@@ -37,20 +37,4 @@ variable [∀ U : C, HasWeakSheafify
 variable [∀ U : C, ((⊥ : GrothendieckTopology C).over U).WEqualsLocallyBijective
   AddCommGrpCat.{w}]
 
-/-- Lemma 18.24.3 (0GZN): on a chaotic site, a module sheaf is quasicoherent exactly when its
-underlying module presheaf is compatible with base change on sections. -/
-@[stacks 0GZN]
-theorem iff_baseChangeCompatible
-    (M : ringedSiteModuleCategory.{u, v, w, w}
-      (⊥ : GrothendieckTopology C) O) :
-    M.IsQuasicoherent ↔ BaseChange.compatible O M := sorry
-
-/-- The base-change criterion for quasicoherence, expanded as an isomorphism condition on every
-canonical comparison map. -/
-theorem iff_isIso_map
-    (M : ringedSiteModuleCategory.{u, v, w, w}
-      (⊥ : GrothendieckTopology C) O) :
-    M.IsQuasicoherent ↔
-      ∀ ⦃U V : C⦄ (f : U ⟶ V), IsIso (BaseChange.map O M f) := sorry
-
 end SheafOfModules.IsQuasicoherent

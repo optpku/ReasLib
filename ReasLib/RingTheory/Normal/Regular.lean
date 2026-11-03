@@ -29,11 +29,4 @@ namespace IsRegularRing
 
 variable {R : Type u} [CommRing R]
 
-/-- A regular commutative ring is normal. -/
-@[stacks 0567 "regular rings are normal"]
-theorem isNormalRing [IsRegularRing R] : IsNormalRing R := by
-  exact IsNormalRing.of_serre
-    (IsRegularRing.serreConditionR 1)
-    (CohenMacaulayRing.serreS R 2)
-
 end IsRegularRing

@@ -32,29 +32,6 @@ collide with the Big-site owners and preserve the public interface used by
 older Chapter 84 facades.
 -/
 
-abbrev globalSectionsRingMap {X Y : AlgebraicSpace S} (f : Y ⟶ X) :
-    globalSectionsRing X ⟶ globalSectionsRing Y :=
-  Atlas.globalSectionsRingMap f
-
-abbrev overEtaleStructurePresheaf (X : AlgebraicSpace S) :
-    (Over X)ᵒᵖ ⥤ RingCat.{u} :=
-  Atlas.overEtaleStructurePresheaf X
-
-abbrev overEtaleStructureSheaf (X : AlgebraicSpace S) :
-    Sheaf (overEtaleTopology X) RingCat.{u} :=
-  Atlas.overEtaleStructureSheaf X
-
-abbrev overEtaleRingedSite (X : AlgebraicSpace S) : RingedSite.{u + 1, u + 1, u} :=
-  Atlas.overEtaleRingedSite X
-
-abbrev etalePiRingedHom (X : AlgebraicSpace S) :
-    RingedSite.Hom (overEtaleRingedSite X) (ringedSite X) :=
-  Atlas.etalePiRingedHom X
-
-abbrev relocalizationRingedHom {X Y : AlgebraicSpace S} (f : Y ⟶ X) :
-    RingedSite.Hom (overEtaleRingedSite X) (ringedSite Y) :=
-  Atlas.relocalizationRingedHom f
-
 end AlgebraicGeometry.AlgebraicSpace.Etale
 
 /-!
@@ -72,36 +49,6 @@ open AlgebraicGeometry.AlgebraicSpace.Etale.SmallToBig
 open RingedSite.Hom RingedSite.Cocontinuous
 
 variable {S : Scheme.{u}}
-
-abbrev smallToBigStructureSheafMap {X Y : AlgebraicSpace S} (f : Y ⟶ X) :
-    structureSheaf Y ⟶
-      ((relocalizationFunctor f).sheafPushforwardContinuous RingCat.{u}
-        (smallEtaleTopology Y) (overEtaleTopology X)).obj
-        (AlgebraicGeometry.AlgebraicSpace.Etale.Atlas.overEtaleStructureSheaf X) :=
-  AlgebraicGeometry.AlgebraicSpace.Etale.Atlas.smallToBigStructureSheafMap f
-
-abbrev relocalizationModuleFunctor {X Y : AlgebraicSpace S} (f : Y ⟶ X) :
-    RingedSite.ModuleCat.{u + 1}
-        (AlgebraicGeometry.AlgebraicSpace.Etale.Atlas.overEtaleRingedSite X) ⥤
-      RingedSite.ModuleCat.{u + 1} (ringedSite Y) :=
-  AlgebraicGeometry.AlgebraicSpace.Etale.Atlas.relocalizationModuleFunctor f
-
-abbrev relocalizationModuleDerived {X Y : AlgebraicSpace S} (f : Y ⟶ X)
-    [UnivLE.{u + 1, u + 1}] :
-    ModuleDerived.{u + 1}
-        (AlgebraicGeometry.AlgebraicSpace.Etale.Atlas.overEtaleRingedSite X) ⥤
-      ModuleDerived.{u + 1} (ringedSite Y) :=
-  AlgebraicGeometry.AlgebraicSpace.Etale.Atlas.relocalizationModuleDerived f
-
-abbrev etaleSmallModulePullbackDerived {X Y : AlgebraicSpace S} (f : Y ⟶ X)
-    [UnivLE.{u + 1, u + 1}]
-    [(AlgebraicGeometry.AlgebraicSpace.Etale.Atlas.etalePiRingedHom X).modulePushforward.{u + 1}.IsRightAdjoint]
-    [Functor.HasLeftDerivedFunctor
-      (modulePullbackToDerived.{u + 1}
-        (AlgebraicGeometry.AlgebraicSpace.Etale.Atlas.etalePiRingedHom X))
-      (ModuleQis.{u + 1} (ringedSite X))] :
-    ModuleDerived.{u + 1} (ringedSite X) ⥤ ModuleDerived.{u + 1} (ringedSite Y) :=
-  AlgebraicGeometry.AlgebraicSpace.Etale.Atlas.etaleSmallModulePullbackDerived f
 
 end StacksProject.Chap84.Lemma_84_5_4_Ringed
 

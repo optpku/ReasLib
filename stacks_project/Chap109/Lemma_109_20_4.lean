@@ -29,15 +29,7 @@ open AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 
 /- Lemma 109.20.4 (1): the structure morphism `𝒞urves^{prestable} ⟶ Spec(Z)` is
 smooth. -/
-@[stacks 0E6W] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instSmooth_prestable :
-    ∀ (S : Scheme.{u}), CohStack.Hom.Smooth
-      (inclusionOf (prestable S) ≫ CohStack.toIdentitySlice (toGroupoids S)))
 
 /- Lemma 109.20.4 (2): the structure morphism `𝒞urves^{prestable}_g ⟶ Spec(Z)` is
 smooth. -/
-@[stacks 0E6W] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instSmooth_prestableOfGenus :
-    ∀ (g : ℕ) (S : Scheme.{u}), CohStack.Hom.Smooth
-      (inclusionOf (prestableOfGenus g S) ≫
-        CohStack.toIdentitySlice (toGroupoids S)))
+

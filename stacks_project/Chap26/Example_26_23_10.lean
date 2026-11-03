@@ -21,9 +21,6 @@ namespace AlgebraicGeometry.Scheme
 
 /- Example 26.23.10 (1): the morphism `Spec ℚ ⟶ Spec ℤ` induced by the integer
 inclusion is a monomorphism. -/
-@[stacks 01L9] #check
-  ((IsPreimmersion.of_isLocalization (S := ℚ) (Submonoid.pos ℤ)).mono :
-    Mono (Spec.map (CommRingCat.ofHom (algebraMap ℤ ℚ))))
 
 variable (S : Scheme.{u}) (s : S)
 

@@ -28,13 +28,5 @@ namespace HomologicalComplex
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
 
-/-- For a complex strictly supported in the image of a lower truncation, the canonical map from
-the truncation to its restriction is an isomorphism of complexes. -/
-noncomputable instance truncLEToRestrictionIsIso
-    {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
-    (K : HomologicalComplex C c') (e : c.Embedding c') [e.IsTruncLE]
-    [HasZeroObject C] [CategoryWithHomology C] [K.IsStrictlySupported e] :
-    IsIso (K.truncLE'ToRestriction e) := sorry
-
 end HomologicalComplex
 

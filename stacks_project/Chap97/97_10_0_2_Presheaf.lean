@@ -28,23 +28,4 @@ universe u
 
 namespace StacksProject.Chap97.RelativeHom
 
-/-- The relative-Hom functor `Mor_B(Z, X)` on schemes over `S`. -/
-noncomputable def functor {S : Scheme.{u}} {B : AlgebraicSpace S} (Z X : Over B) :
-    (Over S)ᵒᵖ ⥤ Type (u + 1) where
-  obj T := HomPair Z X T.unop
-  map f := ofHom fun p ↦ HomPair.pullback f.unop p
-  map_id := sorry
-  map_comp := sorry
-
-/-- Evaluating the relative-Hom functor at `T` recovers the type of pairs over `T`. -/
-theorem functor_obj {S : Scheme.{u}} {B : AlgebraicSpace S} (Z X : Over B)
-    (T : Over S) : (functor Z X).obj (op T) = HomPair Z X T :=
-  sorry
-
-/-- Restriction in the relative-Hom functor is `HomPair.pullback`. -/
-theorem functor_map {S : Scheme.{u}} {B : AlgebraicSpace S} (Z X : Over B)
-    {T T' : Over S} (f : T' ⟶ T) (p : HomPair Z X T) :
-    (functor Z X).map f.op p = HomPair.pullback f p :=
-  sorry
-
 end StacksProject.Chap97.RelativeHom

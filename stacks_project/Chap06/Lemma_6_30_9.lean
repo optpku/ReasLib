@@ -24,5 +24,4 @@ variable (ℱ : AlgebraicBasisSheaf F B) (hB : Opens.IsBasis B)
 /- Lemma 6.30.9: a sheaf with values in a type of algebraic structure on a topological basis
 extends to a sheaf on the whole space, uniquely up to a unique isomorphism compatible with its
 values and restriction maps on basis opens. -/
-@[stacks 009Q]
-#check AlgebraicBasisSheaf.existsExtensionUniqueUpToUniqueIso ℱ hB
+

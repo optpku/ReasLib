@@ -20,6 +20,4 @@ universe u
 formally smooth if it is formally smooth on objects as a 1-morphism of
 categories fibred in groupoids, in the sense of Criteria for Representability,
 Section 97.6. -/
-@[stacks 0DNW] #check (AlgebraicGeometry.AlgebraicStack.FormallySmooth :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y], (X ⟶ Y) → Prop)
+

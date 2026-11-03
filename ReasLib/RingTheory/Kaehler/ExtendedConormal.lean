@@ -45,16 +45,6 @@ def toKerCotangent (Λ : Type u) (A : Type v) (k : Type w)
     exact (Extension.ofSurjective (Algebra.ofId A k) h').h1CotangentEquivCotangent.toLinearMap.comp
       (map Λ A k k)
 
-/-- The canonical map to a kernel cotangent is the composite of the
-cotangent-homology map and the surjective-presentation equivalence. -/
-theorem toKerCotangent_apply (Λ : Type u) (A : Type v) (k : Type w)
-    [CommRing Λ] [CommRing A] [CommRing k]
-    [Algebra Λ A] [Algebra Λ k] [Algebra A k] [IsScalarTower Λ A k]
-    (h : Function.Surjective (algebraMap A k)) (x : H1Cotangent Λ k) :
-    toKerCotangent Λ A k h x =
-      (Extension.ofSurjective (Algebra.ofId A k) h).h1CotangentEquivCotangent
-        (map Λ A k k x) := sorry
-
 /-- The map on kernel cotangents induced by an algebra map between
 compatible surjections onto a common algebra. -/
 def kerCotangentMap (B : Type u) (A : Type v) (k : Type w)
@@ -92,30 +82,6 @@ def kerCotangentMap (B : Type u) (A : Type v) (k : Type w)
           change algebraMap A k (algebraMap B A element) = algebraMap B k element
           exact (IsScalarTower.algebraMap_apply B A k element).symm }
 
-/-- The induced kernel-cotangent map sends the class of a kernel element
-to the class of its image under the algebra map. -/
-theorem kerCotangentMap_toCotangent (B : Type u) (A : Type v) (k : Type w)
-    [CommRing B] [CommRing A] [CommRing k]
-    [Algebra B A] [Algebra A k] [Algebra B k] [IsScalarTower B A k]
-    (hB : Function.Surjective (algebraMap B k))
-    (hA : Function.Surjective (algebraMap A k))
-    (x : B) (hx : x ∈ RingHom.ker (algebraMap B k))
-    (hxA : algebraMap B A x ∈ RingHom.ker (algebraMap A k)) :
-    kerCotangentMap B A k hB hA (Cotangent.of (Ideal.toCotangent _ ⟨x, hx⟩)) =
-      Cotangent.of (Ideal.toCotangent _ ⟨algebraMap B A x, hxA⟩) := sorry
-
-/-- The canonical maps from first cotangent homology to kernel cotangents
-commute with the map induced by compatible surjections onto a common algebra. -/
-@[stacks 06S8]
-theorem toKerCotangent_naturality (Λ : Type u) (B : Type v) (A : Type w) (k : Type x)
-    [CommRing Λ] [CommRing B] [CommRing A] [CommRing k]
-    [Algebra Λ B] [Algebra Λ A] [Algebra Λ k]
-    [Algebra B A] [Algebra B k] [Algebra A k]
-    [IsScalarTower Λ B A] [IsScalarTower Λ B k] [IsScalarTower Λ A k] [IsScalarTower B A k]
-    (hB : Function.Surjective (algebraMap B k))
-    (hA : Function.Surjective (algebraMap A k)) :
-    kerCotangentMap B A k hB hA ∘ₗ toKerCotangent Λ B k hB = toKerCotangent Λ A k hA := sorry
-
 end Algebra.H1Cotangent
 
 namespace KaehlerDifferential
@@ -137,48 +103,6 @@ def kerCotangentToTensor_extend (Λ : Type u) (A : Type v) (k : Type w)
     let l : P.Cotangent →ₗ[A] k ⊗[A] Ω[A⁄Λ] :=
       kerCotangentToTensor Λ A k ∘ₗ P.cotangentEquivCotangentKer.toLinearMap
     exact LinearMap.extendScalarsOfSurjective h' l
-
-/-- The scalar-extended conormal map agrees with the kernel-cotangent
-differential under the canonical identification. -/
-theorem kerCotangentToTensor_extend_apply (Λ : Type u) (A : Type v) (k : Type w)
-    [CommRing Λ] [CommRing A] [CommRing k]
-    [Algebra Λ A] [Algebra A k]
-    (h : Function.Surjective (algebraMap A k))
-    (x : (Extension.ofSurjective (Algebra.ofId A k) h).Cotangent) :
-    kerCotangentToTensor_extend Λ A k h x =
-      kerCotangentToTensor Λ A k (Cotangent.val x) := sorry
-
-/-- The extended conormal sequence is exact at the kernel cotangent. -/
-theorem exact_toKerCotangent_kerCotangentToTensor_extend
-    (Λ : Type u) (A : Type v) (k : Type w)
-    [CommRing Λ] [CommRing A] [CommRing k]
-    [Algebra Λ A] [Algebra Λ k] [Algebra A k] [IsScalarTower Λ A k]
-    (h : Function.Surjective (algebraMap A k)) :
-    Function.Exact (Algebra.H1Cotangent.toKerCotangent Λ A k h)
-      (kerCotangentToTensor_extend Λ A k h) := sorry
-
-/-- The extended conormal sequence is exact at the tensor product of
-Kähler differentials with the target algebra. -/
-theorem exact_kerCotangentToTensor_extend_mapBaseChange
-    (Λ : Type u) (A : Type v) (k : Type w)
-    [CommRing Λ] [CommRing A] [CommRing k]
-    [Algebra Λ A] [Algebra Λ k] [Algebra A k] [IsScalarTower Λ A k]
-    (h : Function.Surjective (algebraMap A k)) :
-    Function.Exact (kerCotangentToTensor_extend Λ A k h) (mapBaseChange Λ A k) := sorry
-
-/-- Tensor-extended base change intertwines the conormal maps of
-compatible surjections onto a common algebra. -/
-@[stacks 06S8]
-theorem kerCotangentToTensor_naturality (Λ : Type u) (B : Type v) (A : Type w) (k : Type x)
-    [CommRing Λ] [CommRing B] [CommRing A] [CommRing k]
-    [Algebra Λ B] [Algebra Λ A] [Algebra Λ k]
-    [Algebra B A] [Algebra B k] [Algebra A k]
-    [IsScalarTower Λ B A] [IsScalarTower Λ B k] [IsScalarTower Λ A k] [IsScalarTower B A k]
-    (hB : Function.Surjective (algebraMap B k))
-    (hA : Function.Surjective (algebraMap A k)) :
-    tensorMapBaseChange Λ B A k ∘ₗ kerCotangentToTensor_extend Λ B k hB =
-      kerCotangentToTensor_extend Λ A k hA ∘ₗ
-        Algebra.H1Cotangent.kerCotangentMap B A k hB hA := sorry
 
 namespace ExtendedConormal
 

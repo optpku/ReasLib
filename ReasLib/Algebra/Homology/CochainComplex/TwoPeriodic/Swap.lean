@@ -34,9 +34,4 @@ def swap (K : TwoPeriodicEndomorphism C) : TwoPeriodicEndomorphism C where
   d₀_d₁ := K.d₁_d₀
   d₁_d₀ := K.d₀_d₁
 
-/-- Exchanging the differentials preserves acyclicity of the associated two-periodic
-complex. -/
-theorem swap_acyclic_iff (K : TwoPeriodicEndomorphism C) :
-    (swap K).toCochainComplex.Acyclic ↔ K.toCochainComplex.Acyclic := sorry
-
 end CategoryTheory.TwoPeriodicEndomorphism

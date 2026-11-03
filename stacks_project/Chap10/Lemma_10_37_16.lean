@@ -21,5 +21,3 @@ states the source TFAE directly and retains the concrete finite-product
 equivalence in its existential clause.
 -/
 
-@[stacks 030C "normality, integral closedness, and finite-product decomposition"]
-#check @IsNormalRing.tfae_integrallyClosed_finiteProduct

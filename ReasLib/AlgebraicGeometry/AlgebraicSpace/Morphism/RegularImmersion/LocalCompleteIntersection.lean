@@ -27,14 +27,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace IsKoszulRegularImmersion
 
-/-- A Koszul-regular immersion of algebraic spaces over a scheme is a local
-complete intersection morphism. -/
-@[instance]
-theorem isLocalCompleteIntersection {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (i : X ⟶ Y) [IsKoszulRegularImmersion i] :
-    IsLocalCompleteIntersection i :=
-  sorry
-
 end IsKoszulRegularImmersion
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -26,26 +26,3 @@ universe u
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
     (sq : ValuativeCommSq f), Points X)
 
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCommSq.sourceSpacePoint_eq :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
-    (sq : ValuativeCommSq f),
-    sq.sourceSpacePoint =
-      fieldPointsToPoints
-        (Spec.map (CommRingCat.ofHom (algebraMap sq.R sq.K)) ≫ sq.structureHom) sq.i₁)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.UniquenessAtCodimZero :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.UniquenessAtCodimZero.id :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S},
-    ValuativeCriterion.DVR.UniquenessAtCodimZero (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.UniquenessAtCodimZero.of_dvrUniqueness :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [ValuativeCriterion.DVR.Uniqueness f], ValuativeCriterion.DVR.UniquenessAtCodimZero f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.UniquenessAtCodimZero.spec :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    ValuativeCriterion.DVR.UniquenessAtCodimZero f ↔
-      ∀ sq : ValuativeCommSq f, IsDiscreteValuationRing sq.R →
-        localRingDimAt sq.sourceSpacePoint = 0 → Subsingleton sq.commSq.LiftStruct)

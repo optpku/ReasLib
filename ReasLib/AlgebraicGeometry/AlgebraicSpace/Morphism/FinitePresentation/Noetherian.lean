@@ -31,30 +31,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace FinitePresentation
 
-/-- A morphism of algebraic spaces over a scheme that is of finite presentation
-and has Noetherian target has Noetherian source. -/
-@[stacks 04ZL]
-theorem isNoetherian {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [FinitePresentation f] [IsNoetherian Y] :
-    IsNoetherian X :=
-  sorry
-
 end FinitePresentation
-
-/-- A morphism of algebraic spaces which is locally of finite type, with
-locally Noetherian target, is locally of finite presentation. -/
-@[stacks 06G4]
-instance locallyOfFinitePresentation_of_locallyOfFiniteType {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsLocallyNoetherian Y]
-    [LocallyOfFiniteType f] : LocallyOfFinitePresentation f :=
-  sorry
-
-/-- A morphism of algebraic spaces which is of finite type and quasi-separated,
-with locally Noetherian target, is of finite presentation. -/
-@[stacks 06G4]
-instance finitePresentation_of_finiteType {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsLocallyNoetherian Y]
-    [FiniteType f] [QuasiSeparated f] : FinitePresentation f :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

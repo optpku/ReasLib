@@ -28,21 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-/-- For a quasi-compact and quasi-separated morphism `f : X ⟶ Y` of algebraic spaces and a
-quasi-compact open immersion `ιV : V ⟶ Y`, if `ιU : U ⟶ X` is an open immersion fitting in a
-cartesian square over `ιV`, then on every object of the small étale site of `Y` the image of
-`f_*` of the supported-sections inclusion of `F` along `ιU` equals the image of the
-supported-sections inclusion of `f_* F` along `ιV`. -/
-theorem range_pushforward_sectionsWithSupportInι_app_eq
-    {S : Scheme.{u}} {X Y U V : AlgebraicSpace S}
-    (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
-    (ιV : V ⟶ Y) [IsOpenImmersion ιV] [QuasiCompact ιV]
-    (ιU : U ⟶ X) [IsOpenImmersion ιU] (f' : U ⟶ V)
-    (h_cart : IsPullback ιU f' f ιV)
-    (F : X.Modules) [F.IsQuasicoherent]
-    (W : smallEtaleSite Y) :
-    Set.range (((pushforward f).map (sectionsWithSupportInι ιU F)).val.app (op W)) =
-      Set.range ((sectionsWithSupportInι ιV ((pushforward f).obj F)).val.app (op W)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

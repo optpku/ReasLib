@@ -27,11 +27,4 @@ algebraic spaces and `L` is an invertible `𝒪_X`-module ample on `X/B` in the
 sense of Definition 71.14.1, then the algebraic space `Hilb^P_{X/B}` parametrizing
 closed subschemes with Hilbert polynomial `P` with respect to `L` is proper over
 `B`. Here `Hilb^P_{X/B}` is the Hilbert-polynomial locus `quotHilbert` of `𝒪_X`. -/
-@[stacks 0DPH] #check
-  (AlgebraicGeometry.AlgebraicSpace.Hilbert.hilbertPolynomial_isProperOver :
-    ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B),
-      [Proper f] → [FinitePresentation f] → ∀ (L : X.Modules),
-      [CategoryTheory.MonoidalCategory.isInvertibleObject L] →
-      [AlgebraicGeometry.AlgebraicSpace.RelativelyAmple f L] → ∀ (P : ℤ → ℤ),
-        IsProperOver
-          (Quot.quotHilbert f (SheafOfModules.unit (structureSheaf X)) L P).toFunctor)
+

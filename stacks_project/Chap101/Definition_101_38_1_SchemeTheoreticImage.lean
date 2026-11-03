@@ -32,61 +32,6 @@ namespace AlgebraicGeometry.AlgebraicStack
 
 namespace IsSchemeTheoreticImage
 
-/-- A least closed-substack factorization of `f` is a scheme-theoretic image
-factorization. -/
-theorem of_isLeast_closedSubstack {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    (Z : ClosedSubstack Y) (toImage : X ⟶ Z.Y) (hfac : Nonempty (toImage ≫ Z.ι ≅ f))
-    (hleast : ∀ Z' : ClosedSubstack Y,
-      (∃ toZ' : X ⟶ Z'.Y, Nonempty (toZ' ≫ Z'.ι ≅ f)) →
-        ∃ k : Z.Y ⟶ Z'.Y, Nonempty (k ≫ Z'.ι ≅ Z.ι)) :
-    IsSchemeTheoreticImage f toImage Z.ι := by
-  apply of_isLeast f toImage Z.ι hfac Z.isClosedImmersion
-    Z.isStrictlyFull.full Z.isStrictlyFull.faithful
-  intro Z' hZ' toZ' ι' hclosed hfull hfaithful hfac'
-  exact hleast
-    { Y := Z'
-      ι := ι'
-      isAlgebraicStack := hZ'
-      isClosedImmersion := hclosed
-      isStrictlyFull := { full := hfull, faithful := hfaithful } }
-    ⟨toZ', hfac'⟩
-
-/-- A scheme-theoretic image factorization is least among closed substacks of
-`Y` through which `f` factors, compared over `Y` up to 2-isomorphism. -/
-theorem isLeast_closedSubstack {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    {f : X ⟶ Y} {toImage : X ⟶ Z} {ι : Z ⟶ Y}
-    [IsSchemeTheoreticImage f toImage ι] (Z' : ClosedSubstack Y)
-    (hfac : ∃ toZ' : X ⟶ Z'.Y, Nonempty (toZ' ≫ Z'.ι ≅ f)) :
-    ∃ k : Z ⟶ Z'.Y, Nonempty (k ≫ Z'.ι ≅ ι) := by
-  obtain ⟨toZ', hfac'⟩ := hfac
-  obtain ⟨k, hk, hcompat⟩ : ∃ k : Z ⟶ Z'.Y,
-      Nonempty (k ≫ Z'.ι ≅ ι) ∧ Nonempty (toImage ≫ k ≅ toZ') :=
-    lift toZ' Z'.ι Z'.isClosedImmersion
-      Z'.isStrictlyFull.full Z'.isStrictlyFull.faithful hfac'
-  exact ⟨k, hk⟩
-
-/-- The closed substack of `Y` presented by a scheme-theoretic image
-factorization. -/
-def toClosedSubstack {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (toImage : X ⟶ Z) (ι : Z ⟶ Y)
-    [h : IsSchemeTheoreticImage f toImage ι] : ClosedSubstack Y where
-  Y := Z
-  ι := ι
-  isAlgebraicStack := inferInstance
-  isClosedImmersion := h.isClosedImmersion
-  isStrictlyFull := { full := h.full, faithful := h.faithful }
-
-/-- The inclusion of `toClosedSubstack f toImage ι` is the given comparison
-`ι`. -/
-theorem toClosedSubstack_ι {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (toImage : X ⟶ Z) (ι : Z ⟶ Y)
-    [IsSchemeTheoreticImage f toImage ι] :
-    (toClosedSubstack f toImage ι).ι = ι := rfl
-
 end IsSchemeTheoreticImage
 
 end AlgebraicGeometry.AlgebraicStack

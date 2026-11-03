@@ -34,24 +34,7 @@ def NormalAt (f : X ⟶ Y) (x : X) : Prop :=
     SchemeOverField.geometricallyNormalAt
       (Over.mk (f.fiberToSpecResidueField (f x))) (f.asFiber x)
 
-/-- A scheme morphism is normal at a point exactly when it is flat there and the
-distinguished point of its residue-field fibre is geometrically normal. -/
-theorem normalAt_iff (f : X ⟶ Y) (x : X) :
-    f.NormalAt x ↔ f.flatAt x ∧
-      SchemeOverField.geometricallyNormalAt
-        (Over.mk (f.fiberToSpecResidueField (f x))) (f.asFiber x) := sorry
-
 namespace NormalAt
-
-/-- A scheme morphism normal at a point is flat there. -/
-theorem flatAt {f : X ⟶ Y} {x : X} (h : f.NormalAt x) :
-    f.flatAt x := sorry
-
-/-- At a point where a scheme morphism is normal, the distinguished point of its
-residue-field fibre is geometrically normal. -/
-theorem geometricallyNormalAt {f : X ⟶ Y} {x : X} (h : f.NormalAt x) :
-    SchemeOverField.geometricallyNormalAt
-      (Over.mk (f.fiberToSpecResidueField (f x))) (f.asFiber x) := sorry
 
 end NormalAt
 end Scheme.Hom
@@ -61,16 +44,9 @@ class Normal {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop where
   /-- A normal morphism is normal at each source point. -/
   normalAt : ∀ x : X, f.NormalAt x
 
-/-- A scheme morphism is normal exactly when it is normal at every point of its source. -/
-theorem normal_iff_forall_normalAt {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Normal f ↔ ∀ x : X, f.NormalAt x := sorry
-
 namespace Normal
 
 variable {X Y : Scheme.{u}}
-
-/-- Every normal scheme morphism is flat. -/
-instance instFlat (f : X ⟶ Y) [Normal f] : Flat f := sorry
 
 end Normal
 end AlgebraicGeometry

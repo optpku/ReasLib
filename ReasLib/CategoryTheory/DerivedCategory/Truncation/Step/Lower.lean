@@ -46,11 +46,6 @@ noncomputable abbrev triangle (n : ℤ) :
     DerivedCategory 𝒜 ⥤ Triangle (DerivedCategory 𝒜) :=
   t.truncGE n ⋙ t.triangleLTGE (n + 1)
 
-/-- Every lower-truncation step triangle is distinguished. -/
-@[stacks 08J5]
-theorem triangle_distinguished (n : ℤ) (K : DerivedCategory 𝒜) :
-    (triangle 𝒜 n).obj K ∈ distTriang (DerivedCategory 𝒜) := sorry
-
 /-- The nested third term of the lower-truncation step is naturally the
 unnested lower truncation at `n + 1`. -/
 @[stacks 08J5]
@@ -62,29 +57,6 @@ noncomputable def targetIso (n : ℤ) :
     (n : EInt) ((n + 1 : ℤ) : EInt)
     (WithBotTop.coe_le_coe.mpr
       (le_add_of_nonneg_right zero_le_one))).symm
-
-/-- The first term of the lower-truncation step is the underlying object of
-the canonical bundled degree-`n` piece. -/
-@[stacks 08J5]
-noncomputable def pieceIso (n : ℤ) (K : DerivedCategory 𝒜) :
-    ((triangle 𝒜 n).obj K).obj₁ ≅
-      (DerivedCategory.Concentrated.ι 𝒜 n).obj
-        ((DerivedCategory.Truncation.Piece.functor 𝒜 n).obj K) :=
-  (DerivedCategory.Truncation.Piece.compιIso 𝒜 n).symm.app K
-
-/-- The inverse component of `targetIso` is the canonical lower-truncation
-map induced by the projection to `t.truncGE n`. -/
-@[simp, stacks 08J5]
-theorem targetIso_inv_app (n : ℤ) (K : DerivedCategory 𝒜) :
-    (targetIso 𝒜 n).inv.app K =
-      (t.truncGE (n + 1)).map ((t.truncGEπ n).app K) := sorry
-
-/-- The component of `pieceIso` is inherited directly from the full-
-subcategory lift of the canonical degree piece. -/
-@[simp, stacks 08J5]
-theorem pieceIso_eq (n : ℤ) (K : DerivedCategory 𝒜) :
-    pieceIso 𝒜 n K =
-      (DerivedCategory.Truncation.Piece.compιIso 𝒜 n).symm.app K := sorry
 
 end CategoryTheory.DerivedCategory.TruncGE.Step
 

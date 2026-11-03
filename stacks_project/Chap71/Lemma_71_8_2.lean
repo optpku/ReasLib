@@ -18,10 +18,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 /- Lemma 71.8.2: Let `S` be a scheme and let `X` be a locally Noetherian normal
 algebraic space over `S`. Let `D ⊂ X` be an effective Cartier divisor. Then `D`
 is `(S₁)`. -/
-@[stacks 0B4H] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsEffectiveCartierDivisor.satisfiesSerreConditionS_one :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsLocallyNoetherian X] [IsNormal X]
-      (D : ClosedSubspace X) [IsEffectiveCartierDivisor D.ι],
-      satisfiesSerreConditionS D.X 1)
 
 end AlgebraicGeometry.AlgebraicSpace

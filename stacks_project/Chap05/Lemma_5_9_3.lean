@@ -24,5 +24,4 @@ Noetherian for the induced topology. -/
 
 /- Lemma 5.9.3 (2): the image of a locally Noetherian space under a continuous open map is
 locally Noetherian for the induced topology. -/
-@[stacks 04Z8 "open continuous images of locally Noetherian spaces"]
-#check @TopologicalSpace.LocallyNoetherianSpace.range
+

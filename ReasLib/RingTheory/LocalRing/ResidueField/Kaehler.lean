@@ -39,17 +39,4 @@ noncomputable def conormal :
       ResidueField B ⊗[B] Ω[B⁄A] :=
   KaehlerDifferential.Quotient.conormalToQuotient (R := A) (maximalIdeal B)
 
-/-- The residue-field conormal map is exact before the Kähler base-change
-map. -/
-@[stacks 00RU "residue-field conormal exact sequence"]
-theorem conormal_exact :
-    Function.Exact conormal
-      (KaehlerDifferential.mapBaseChange A B (ResidueField B)) := sorry
-
-/-- The Kähler base-change map to the residue field is surjective. -/
-@[stacks 0DYH "residue-field Kähler endpoint surjectivity"]
-theorem mapBaseChange_surjective :
-    Function.Surjective
-      (KaehlerDifferential.mapBaseChange A B (ResidueField B)) := sorry
-
 end IsLocalRing.ResidueField

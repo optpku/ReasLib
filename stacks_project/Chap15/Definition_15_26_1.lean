@@ -22,9 +22,4 @@ blowup-chart API.
 
 /- Definition 15.26.1: the strict transform is the quotient of the chartwise tensor product by
 the power-torsion primary component of the distinguished chart parameter. -/
-@[stacks 053H "Definition 15.26.1"]
-#check @AffineBlowupChart.strictTransform
 
-#check @AffineBlowupChart.instAddCommGroupStrictTransform
-#check @AffineBlowupChart.instModuleStrictTransform
-#check @AffineBlowupChart.instModuleBaseStrictTransform

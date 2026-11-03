@@ -32,21 +32,10 @@ ringed-space predicate. -/
 
 /- Definition 31.20.2 (2): Koszul-regular ideal sheaves are represented by the reusable
 ringed-space predicate. -/
-@[stacks 063D] #check
-  (AlgebraicGeometry.RingedSpace.IsKoszulRegularIdealSheaf :
-    ∀ {X : AlgebraicGeometry.RingedSpace.{u}},
-      CategoryTheory.Subobject (SheafOfModules.unit X.ringCatSheaf) → Prop)
 
 /- Definition 31.20.2 (3): `H₁`-regular ideal sheaves are represented by the reusable
 ringed-space predicate. -/
-@[stacks 063D] #check
-  (AlgebraicGeometry.RingedSpace.IsH1RegularIdealSheaf :
-    ∀ {X : AlgebraicGeometry.RingedSpace.{u}},
-      CategoryTheory.Subobject (SheafOfModules.unit X.ringCatSheaf) → Prop)
 
 /- Definition 31.20.2 (4): quasi-regular ideal sheaves are represented by the reusable
 ringed-space predicate. -/
-@[stacks 063D] #check
-  (AlgebraicGeometry.RingedSpace.IsQuasiRegularIdealSheaf :
-    ∀ {X : AlgebraicGeometry.RingedSpace.{u}},
-      CategoryTheory.Subobject (SheafOfModules.unit X.ringCatSheaf) → Prop)
+

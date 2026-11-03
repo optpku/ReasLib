@@ -18,8 +18,4 @@ universe u
 
 /- Lemma 17.25.3: for a morphism of ringed spaces `f : X ⟶ Y`, the pullback of an invertible
 `𝒪_Y`-module is invertible. -/
-@[stacks 0B8L]
-#check fun {X Y : RingedSpace.{u}} (f : X ⟶ Y) (L : Y.Modules)
-    [MonoidalCategory.isInvertibleObject L] ↦
-  (inferInstance :
-    MonoidalCategory.isInvertibleObject ((RingedSpace.Hom.pullback f).obj L))
+

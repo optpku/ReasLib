@@ -27,15 +27,4 @@ open scoped ENat
 
 namespace Module
 
-/-- The depth of a finite module over a Noetherian local ring is at most its depth at a prime
-plus the Krull dimension of the corresponding quotient ring. -/
-@[stacks 0FCC]
-theorem moduleDepth_le_atPrime_add_quotientDim
-    {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-    {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M]
-    (p : Ideal R) [p.IsPrime] :
-    (.some (moduleDepth R M) : WithBot ℕ∞) ≤
-      .some (moduleDepth (Localization.AtPrime p) (LocalizedModule.AtPrime p M)) +
-        ringKrullDim (R ⧸ p) := sorry
-
 end Module

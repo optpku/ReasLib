@@ -44,20 +44,4 @@ noncomputable def objIso
     (H n).obj X ≅ (S n ⋙ R).obj X :=
   (iso H S R hshift hzero n).app X
 
-/-- The forward component of `iso` is the shifted comparison followed by the representing map. -/
-theorem hom_app
-    (H : ι → D ⥤ E) (S : ι → D ⥤ D) (R : D ⥤ E)
-    (hshift : ∀ n : ι, H n ≅ S n ⋙ H 0)
-    (hzero : H 0 ≅ R) (X : D) (n : ι) :
-    (iso H S R hshift hzero n).hom.app X =
-      (hshift n).hom.app X ≫ (hzero.hom.app ((S n).obj X)) := sorry
-
-/-- The inverse component of `iso` is the representing inverse followed by the shifted inverse. -/
-theorem inv_app
-    (H : ι → D ⥤ E) (S : ι → D ⥤ D) (R : D ⥤ E)
-    (hshift : ∀ n : ι, H n ≅ S n ⋙ H 0)
-    (hzero : H 0 ≅ R) (X : D) (n : ι) :
-    (iso H S R hshift hzero n).inv.app X =
-      (hzero.inv.app ((S n).obj X)) ≫ (hshift n).inv.app X := sorry
-
 end CategoryTheory.Functor.ShiftRepresented

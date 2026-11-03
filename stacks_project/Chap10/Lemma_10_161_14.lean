@@ -24,7 +24,4 @@ nonzero localization `R_f` is normal, then the normal locus is open in
 `PrimeSpectrum R`. -/
 @[stacks 0332]
 #check @PrimeSpectrum.normalLocus
-#check @PrimeSpectrum.mem_normalLocus
-#check @PrimeSpectrum.mem_normalLocus_iff_isIntegrallyClosed
-#check @PrimeSpectrum.NormalLocus.isOpen_of_exists_normal_localizationAway
-#check @PrimeSpectrum.NormalLocus.isOpen_of_exists_integrallyClosed_localizationAway
+

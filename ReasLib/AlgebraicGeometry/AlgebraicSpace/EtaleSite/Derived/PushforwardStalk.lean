@@ -32,30 +32,4 @@ attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHas
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Let `S` be a scheme. Let `f : Y ⟶ X` be a morphism of algebraic spaces
-over `S`. Let `i : Z ⟶ X` be a closed immersion such that `inverseImageTo f i` is integral
-and universally injective. Let `ybar` be a geometric point of `Y`. For any
-`Q : EtaleDerived Y` supported on `|inverseImage f i|`, the derived stalk of
-`pushforwardModel.functor.obj Q` at `ybar.map f` is isomorphic in `D(Ab)` to the derived
-stalk of `Q` at `ybar`. -/
-@[stacks 0AEQ]
-theorem etaleDerivedPushforward_stalk_iso {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : Y ⟶ X) (i : Z ⟶ X) [IsClosedImmersion i]
-    [IsIntegralHom (inverseImageTo f i)] [UniversallyInjective (inverseImageTo f i)]
-    [Etale (closedImmersionComplementι (inverseImageι f i))]
-    [Abelian (EtaleSheaf X)] [Abelian (EtaleSheaf Y)]
-    [Abelian (EtaleSheaf (closedImmersionComplement (inverseImageι f i)))]
-    [HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u + 1}]
-    [HasSheafify (smallEtaleTopology Y) AddCommGrpCat.{u + 1}]
-    [HasDerivedCategory (EtaleSheaf X)] [HasDerivedCategory (EtaleSheaf Y)]
-    [HasDerivedCategory AddCommGrpCat.{u + 1}]
-    [(sheafPushforward AddCommGrpCat.{u + 1} f).Additive]
-    (ybar : GeometricPoint Y)
-    (pushforwardModel : EtaleRightDerivedModel (sheafPushforward AddCommGrpCat.{u + 1} f))
-    (Q : EtaleDerived Y) (hQ : etaleDerivedSupportedOn (inverseImageι f i) Q) :
-    IsIsomorphic
-      ((etaleDerivedStalk (ybar.map f)).obj (pushforwardModel.functor.obj Q))
-      ((etaleDerivedStalk ybar).obj Q) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

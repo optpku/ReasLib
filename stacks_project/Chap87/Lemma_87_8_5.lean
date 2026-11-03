@@ -30,24 +30,9 @@ topologized rings such that `φ.FaithfullyFlatOpenQuotients`: for every open
 ideal `I` of `A`, writing `J` for the closure of `Ideal.map φ I`, the induced
 map `A ⧸ I →+* B ⧸ J` is faithfully flat. Completeness of `A` means
 separatedness together with completeness of the additive uniformity. -/
-@[stacks 0GXQ] #check (TopologicalRing.IsAdicRing.of_faithfullyFlatOpenQuotients :
-  ∀ {A : Type u} {B : Type v}
-    [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
-    [T2Space A] [@CompleteSpace A (IsTopologicalAddGroup.rightUniformSpace A)]
-    [CommRing B] [TopologicalSpace B] [IsAdicRing B] {φ : A →+* B},
-    Continuous φ → φ.IsTaut → φ.FaithfullyFlatOpenQuotients →
-      (∃ J : Ideal B, J.FG ∧ Ideal.IsIdealOfDefinition J) → IsAdicRing A)
 
 /- Lemma 87.8.5 (2): In the situation above, if `B` is adic and has a finitely
 generated ideal of definition and `A` is complete, then `A` has a finitely
 generated ideal of definition. -/
-@[stacks 0GXQ] #check (TopologicalRing.IsAdicRing.exists_fg_isIdealOfDefinition :
-  ∀ {A : Type u} {B : Type v}
-    [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
-    [T2Space A] [@CompleteSpace A (IsTopologicalAddGroup.rightUniformSpace A)]
-    [CommRing B] [TopologicalSpace B] [IsAdicRing B] {φ : A →+* B},
-    Continuous φ → φ.IsTaut → φ.FaithfullyFlatOpenQuotients →
-      (∃ J : Ideal B, J.FG ∧ Ideal.IsIdealOfDefinition J) →
-      ∃ I : Ideal A, I.FG ∧ Ideal.IsIdealOfDefinition I)
 
 end TopologicalRing.IsAdicRing

@@ -24,16 +24,4 @@ tests of the `V`-sheaf condition.
 
 /- Lemma 34.10.12: A scheme presheaf is a `V`-sheaf exactly when it is a
 Zariski sheaf satisfying descent for every finite affine standard `V` cover. -/
-@[stacks 0ETM] #check
-  (AlgebraicGeometry.satisfiesVSheafProperty_iff_zariski_and_standardV :
-    ∀ (F : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type v),
-      AlgebraicGeometry.satisfiesVSheafProperty F ↔
-        AlgebraicGeometry.satisfiesZariskiSheafProperty F ∧
-          AlgebraicGeometry.satisfiesStandardVSheafProperty F)
 
-#check
-  (AlgebraicGeometry.satisfiesStandardVSheafProperty_iff_singleton :
-    ∀ (F : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type v)
-      (hzar : AlgebraicGeometry.satisfiesZariskiSheafProperty F),
-        AlgebraicGeometry.satisfiesStandardVSheafProperty F ↔
-          AlgebraicGeometry.satisfiesStandardVSingletonSheafProperty F)

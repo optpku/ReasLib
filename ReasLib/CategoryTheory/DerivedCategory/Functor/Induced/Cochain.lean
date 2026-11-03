@@ -80,25 +80,6 @@ noncomputable def singleIso (F : A ⥤ B) [F.Additive] (n : ℤ) :
 
 namespace singleIso
 
-/-- Naturality of the forward homotopy-to-derived single-object comparison. -/
-@[reassoc (attr := simp), stacks 015A "single-object comparison naturality"]
-theorem hom_naturality (F : A ⥤ B) [F.Additive] (n : ℤ)
-    {X Y : A} (f : X ⟶ Y) :
-    (HomotopyCategory.singleFunctor A n ⋙ Homotopy.toDerived F).map f ≫
-        (singleIso F n).hom.app Y =
-      (singleIso F n).hom.app X ≫
-        (F ⋙ DerivedCategory.singleFunctor B n).map f := sorry
-
-/-- Naturality of the inverse homotopy-to-derived single-object comparison. -/
-@[reassoc (attr := simp), stacks 015A "single-object comparison naturality"]
-theorem inv_naturality (F : A ⥤ B) [F.Additive] (n : ℤ)
-    {X Y : A} (f : X ⟶ Y) :
-    (F ⋙ DerivedCategory.singleFunctor B n).map f ≫
-        (singleIso F n).inv.app Y =
-      (singleIso F n).inv.app X ≫
-        (HomotopyCategory.singleFunctor A n ⋙ Homotopy.toDerived F).map f := sorry
-
 end singleIso
-
 
 end CategoryTheory.Functor.Homotopy

@@ -20,11 +20,5 @@ namespace AlgebraicGeometry.AlgebraicStack
 closed if and only if all locally finitely presented affine base-change
 projections are closed, and if and only if some smooth surjective scheme
 atlas has closed projections after every finite-dimensional affine-space test. -/
-@[stacks 0H2A] #check
-  (AlgebraicGeometry.AlgebraicStack.UniversallyClosed.tfae_quasiCompact :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [QuasiCompact f],
-      List.TFAE [UniversallyClosed f, Closed.forallAffineLocallyOfFinitePresentation f,
-        Closed.existsSmoothAffineSpace f])
 
 end AlgebraicGeometry.AlgebraicStack

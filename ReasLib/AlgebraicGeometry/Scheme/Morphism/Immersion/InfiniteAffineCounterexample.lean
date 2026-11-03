@@ -60,23 +60,6 @@ def chartIdealGenerators (n : ℕ) : Set (ChartRing k n) :=
 def chartIdeal (n : ℕ) : Ideal (ChartRing k n) :=
   Ideal.span (chartIdealGenerators k n)
 
-/-- Away from the chart of index `n`, the ideal on that chart becomes the unit ideal. -/
-theorem map_chartIdeal_overlap {n m : ℕ} (h : m ≠ n) :
-    (chartIdeal k n).map
-      (algebraMap (ChartRing k n)
-        (Localization.Away
-          (localizationMap k n (PuncturedAffineSpace.coordinate ℕ k m)))) = ⊤ := sorry
-
-/-- Every coordinate-chart ideal is nonzero. -/
-theorem chartIdeal_ne_bot (n : ℕ) :
-    chartIdeal k n ≠ ⊥ := sorry
-
-/-- A polynomial belonging to every coordinate-chart ideal after localization is zero. -/
-theorem only_zero_mem_all_chartIdeals
-    (f : PuncturedAffineSpace.coordinateRing ℕ k)
-    (hf : ∀ n : ℕ, localizationMap k n f ∈ chartIdeal k n) :
-    f = 0 := sorry
-
 /-- The ideal sheaf on the punctured spectrum obtained from all closed coordinate-chart
 subschemes. -/
 def idealSheaf :
@@ -105,32 +88,9 @@ def idealSheaf :
   (Limits.Sigma.desc (fun n ↦
     (chartIdealSheaf n).subschemeι ≫ chartMap n)).ker
 
-/-- Pulling the glued ideal sheaf back to a coordinate chart recovers its explicit chart
-ideal. -/
-theorem comap_idealSheaf_chart (n : ℕ) :
-    (idealSheaf k).comap
-      (IsOpenImmersion.lift (PuncturedAffineSpace.coordinatePuncturedOpen ℕ k).ι
-        (Spec.map (CommRingCat.ofHom
-          (algebraMap (PuncturedAffineSpace.coordinateRing ℕ k) (ChartRing k n)))) (by
-          rw [← Scheme.Hom.coe_opensRange,
-            Scheme.Hom.opensRange_localizationAway
-              (R := CommRingCat.of (PuncturedAffineSpace.coordinateRing ℕ k))
-                (PuncturedAffineSpace.coordinate ℕ k n),
-            Scheme.Opens.range_ι]
-          exact PuncturedAffineSpace.basicOpen_coordinate_le_coordinatePuncturedOpen ℕ k n)) =
-      Scheme.IdealSheafData.ofIdealTop
-        ((chartIdeal k n).map
-          (Scheme.ΓSpecIso (CommRingCat.of (ChartRing k n))).inv.hom) := sorry
-
 /-- The closed subscheme of the punctured spectrum defined by the glued ideal sheaf. -/
 def closedSubscheme : Scheme.{u} :=
   (idealSheaf k).subscheme
-
-/-- The closed subscheme defined by the glued ideal sheaf on punctured countable affine space
-does not extend to a closed subscheme of the ambient affine scheme. -/
-theorem closedSubscheme_not_extends :
-    ¬ ∃ (J : (PuncturedAffineSpace.coordinateSpectrum ℕ k).IdealSheafData),
-      J.comap (PuncturedAffineSpace.coordinatePuncturedOpen ℕ k).ι = idealSheaf k := sorry
 
 /-- The morphism from the closed subscheme into the ambient infinite affine scheme. -/
 def immersion :
@@ -144,16 +104,5 @@ instance immersion_isImmersion : IsImmersion (immersion k) := by
   change IsImmersion ((idealSheaf k).subschemeι ≫
     (PuncturedAffineSpace.coordinatePuncturedOpen ℕ k).ι)
   infer_instance
-
-/-- The explicit immersion does not factor as an open immersion followed by a closed
-immersion. -/
-theorem not_isOpenThenClosed :
-    ¬ IsOpenThenClosed (immersion k) := sorry
-
-/-- The explicit morphism is an immersion which does not factor as an open immersion followed
-by a closed immersion. -/
-theorem immersion_spec :
-    IsImmersion (immersion k) ∧ ¬ IsOpenThenClosed (immersion k) :=
-  ⟨inferInstance, not_isOpenThenClosed k⟩
 
 end AlgebraicGeometry.InfiniteAffineCounterexample

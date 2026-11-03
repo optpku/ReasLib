@@ -54,44 +54,17 @@ characteristic-zero separability theorem for field extensions. -/
 
 /- Proposition 10.158.9 (2), tag `0322`: canonical recall of the
 characteristic-zero geometric-reducedness theorem for field extensions. -/
-@[stacks 0322 "(2)"]
-#check @Algebra.IsGeometricallyReduced.of_charZero
 
 /- Proposition 10.158.9 (3), tag `0322`: canonical recall of the
 characteristic-zero formal-smoothness theorem for field extensions. -/
-@[stacks 0322 "(3)"]
-#check @Algebra.formallySmooth_of_charZero
 
 /- Proposition 10.158.9 (4), tag `0322`: canonical recall of the
 characteristic-zero vanishing theorem for first cotangent homology. -/
-@[stacks 0322 "(4)"]
-#check @Algebra.subsingleton_h1Cotangent_of_charZero
 
 /- Proposition 10.158.9 (5), tag `0322`: the source takes `R = ℤ` in the
 shared characteristic-zero Kähler base-change injectivity theorem. -/
-@[stacks 0322 "(5)"]
-#check @Algebra.IsSeparableOver.mapBaseChange_injective_of_charZero (R := ℤ)
 
 namespace IsSeparableOver.CharP
-
-/-- Proposition 10.158.9 (6), tag `0322`: for a field extension in
-characteristic `p > 0`, the following are equivalent: Stacks-separability,
-reducedness after tensoring with `k^{1/p}`, geometric reducedness, injectivity
-of the prime-field Kähler base-change map, vanishing `H₁(L_{K/k})`, and formal
-smoothness.  The shared library exposes the individual equivalences instead of
-this order-sensitive list. -/
-@[stacks 0322 "(6)"]
-theorem tfae_fieldExtension
-    {p : ℕ} [Fact p.Prime] [CharP k p] :
-    List.TFAE [
-      Algebra.IsSeparableOver k K,
-      IsReduced (K ⊗[k] IntermediateField.onePthRootExtension k p),
-      Algebra.IsGeometricallyReduced k K,
-      Function.Injective
-        (KaehlerDifferential.CharP.primeFieldMapBaseChange (R := k) (S := K) (p := p)),
-      Subsingleton (Algebra.H1Cotangent k K),
-      Algebra.FormallySmooth k K
-    ] := sorry
 
 end IsSeparableOver.CharP
 

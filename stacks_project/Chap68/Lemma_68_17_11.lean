@@ -28,14 +28,4 @@ open AlgebraicGeometry.AlgebraicSpace
 algebraic spaces over a scheme `S`. (For example if `f` is representable, or
 quasi-separated, see Lemma 68.17.2.) Then `f` is universally closed if and only
 if the existence part of the valuative criterion holds. -/
-@[stacks 03M6] #check
-  (AlgebraicGeometry.AlgebraicSpace.UniversallyClosed.iff_existence_of_decent :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [QuasiCompact f] [Decent f],
-      UniversallyClosed f ↔ ValuativeCriterion.Existence f)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.Existence.of_universallyClosed_of_decent :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [QuasiCompact f] [Decent f] [UniversallyClosed f],
-      ValuativeCriterion.Existence f)

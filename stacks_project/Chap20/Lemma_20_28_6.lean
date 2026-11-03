@@ -16,8 +16,6 @@ canonical comparison maps for a morphism of ringed spaces. -/
 
 namespace AlgebraicGeometry.RingedSpace
 
-#check @modulePullbackDerivedPushforwardAdjunction
-#check @modulePullbackDerived_isLeftAdjoint
 @[stacks 0FP1] #check @CategoryTheory.Adjunction.derivedε_fac_app
 
 end AlgebraicGeometry.RingedSpace

@@ -34,14 +34,6 @@ def etaleModulePushforward {X Y : Scheme.{u}} (f : X ⟶ Y) (Λ : Type u)
   (smallEtalePullback f).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology X.smallEtaleTopology
 
-/-- Small-étale module pushforward is continuous sheaf pushforward along
-`smallEtalePullback`. -/
-theorem etaleModulePushforward_def {X Y : Scheme.{u}} (f : X ⟶ Y) (Λ : Type u)
-    [Ring Λ] :
-    etaleModulePushforward f Λ =
-      (smallEtalePullback f).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) Y.smallEtaleTopology X.smallEtaleTopology := sorry
-
 /-- Continuous small-étale module pushforward commutes with forgetting from
 `Λ`-modules to abelian groups. -/
 def etaleModulePushforward_compSheafComposeIso {S T : Scheme.{u}} (h : S ⟶ T)
@@ -89,17 +81,6 @@ def etaleDerivedIsTorsion (K : DerivedCategory (Sheaf X.smallEtaleTopology (Modu
         ((DerivedCategory.homologyFunctor
             (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)) n).obj K))
 
-/-- Torsion cohomology sheaves are detected degreewise after forgetting to
-abelian étale sheaves. -/
-theorem etaleDerivedIsTorsion_iff (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    etaleDerivedIsTorsion K ↔
-      ∀ n : ℤ,
-        IsLocallyTorsion
-          ((sheafCompose X.smallEtaleTopology
-              (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})).obj
-            ((DerivedCategory.homologyFunctor
-                (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)) n).obj K)) := sorry
-
 end Torsion
 
 section DerivedPushforward
@@ -129,22 +110,6 @@ def etaleDerivedPushforward
     ((smallEtalePullback f).sheafPushforwardContinuous
       (ModuleCat.{u} Λ) Y.smallEtaleTopology X.smallEtaleTopology)
 
-/-- Derived étale pushforward is the cochain-level total right derived functor of
-continuous small-étale module pushforward. -/
-theorem etaleDerivedPushforward_def
-    [((smallEtalePullback f).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) Y.smallEtaleTopology X.smallEtaleTopology).Additive]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        ((smallEtalePullback f).sheafPushforwardContinuous
-          (ModuleCat.{u} Λ) Y.smallEtaleTopology X.smallEtaleTopology))
-      (HomologicalComplex.quasiIso
-        (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))] :
-    etaleDerivedPushforward f =
-      RightDerived.Cochain.functor
-        ((smallEtalePullback f).sheafPushforwardContinuous
-          (ModuleCat.{u} Λ) Y.smallEtaleTopology X.smallEtaleTopology) := sorry
-
 end DerivedPushforward
 
 section DerivedGamma
@@ -172,14 +137,6 @@ def etaleDerivedGamma :
     ((sheafSections X.smallEtaleTopology (ModuleCat.{u} Λ)).obj
       (op (globalEtale X)))
 
-/-- `RΓ(X, -)` is the cochain-level total right derived functor of sections at
-the terminal object of `X_étale`. -/
-theorem etaleDerivedGamma_def :
-    etaleDerivedGamma X Λ =
-      RightDerived.Cochain.functor
-        ((sheafSections X.smallEtaleTopology (ModuleCat.{u} Λ)).obj
-          (op (globalEtale X))) := sorry
-
 end DerivedGamma
 
 namespace Derived
@@ -199,13 +156,6 @@ when the coefficient ring is additively torsion. -/
 def compactSupportAdmissible :
     ObjectProperty (DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))) :=
   fun K ↦ (etaleDerivedIsTorsion K ∧ ∃ n : ℤ, K.IsGE n) ∨ AddMonoid.IsTorsion Λ
-
-/-- An object is admissible exactly when it has bounded-below torsion cohomology
-or the coefficient ring is additively torsion. -/
-theorem compactSupportAdmissible_iff
-    (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    compactSupportAdmissible X Λ K ↔
-      (etaleDerivedIsTorsion K ∧ ∃ n : ℤ, K.IsGE n) ∨ AddMonoid.IsTorsion Λ := sorry
 
 end Admissible
 

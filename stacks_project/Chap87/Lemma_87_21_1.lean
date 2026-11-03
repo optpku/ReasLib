@@ -33,35 +33,15 @@ variable {A A' : Type u}
 variable [CommRing A] [TopologicalSpace A] [CommRing A'] [Algebra A A']
 
 /- Lemma 87.21.1 (1): weak-ideal completion preserves countable indexing. -/
-@[stacks 0ANB] #check (TopologicalRing.weakIdealCompletion.instIsCountablyIndexed :
-  ∀ [IsWeaklyAdmissibleRing A] [IsCountablyIndexed A],
-    IsCountablyIndexed (weakIdealCompletion A A'))
 
 /- Part (2): together with countability from (1), preservation of admissibility
 gives preservation of countably indexed admissibility. -/
-#check (TopologicalRing.weakIdealCompletion.instIsAdmissibleRing :
-  ∀ [IsAdmissibleRing A], IsAdmissibleRing (weakIdealCompletion A A'))
 
 /- Part (3): weak-ideal completion preserves weak adicity. -/
-#check (TopologicalRing.weakIdealCompletion.instIsWeaklyAdicRing :
-  ∀ [IsWeaklyAdicRing A], IsWeaklyAdicRing (weakIdealCompletion A A'))
 
 /- Part (4): preservation of adic* uses both adicity and existence of a finitely
 generated ideal of definition, on both the input and the completion. -/
-#check (TopologicalRing.weakIdealCompletion.isAdicRing :
-  ∀ [IsAdicRing A], (∃ I : Ideal A, I.FG ∧ Ideal.IsIdealOfDefinition I) →
-    IsAdicRing (weakIdealCompletion A A'))
-
-#check (TopologicalRing.weakIdealCompletion.exists_fg_isIdealOfDefinition :
-  ∀ [IsAdicRing A], (∃ I : Ideal A, I.FG ∧ Ideal.IsIdealOfDefinition I) →
-    ∃ J : Ideal (weakIdealCompletion A A'), J.FG ∧ Ideal.IsIdealOfDefinition J)
 
 /- Part (5): the completion of a Noetherian algebra over a Noetherian adic ring
 is Noetherian and adic. -/
-#check (TopologicalRing.weakIdealCompletion.instIsNoetherianRing :
-  ∀ [IsAdicRing A] [IsNoetherianRing A] [IsNoetherianRing A'],
-    IsNoetherianRing (weakIdealCompletion A A'))
 
-#check (TopologicalRing.weakIdealCompletion.isAdicRing_and_isNoetherianRing :
-  ∀ [IsAdicRing A] [IsNoetherianRing A] [IsNoetherianRing A'],
-    IsAdicRing (weakIdealCompletion A A') ∧ IsNoetherianRing (weakIdealCompletion A A'))

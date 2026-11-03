@@ -33,18 +33,6 @@ namespace IsLimit
 variable {J : Type v} [Category.{w} J] [IsCofiltered J]
 variable {F : J ⥤ TopCat.{max v u}} {C : Cone F}
 
-/-- Lemma 5.14.2 (1): an open subset of a cofiltered limit is the union of
-stagewise pullbacks of open subsets. -/
-@[stacks 0A2P "opens are unions of stagewise pullbacks"]
-theorem open_eq_iUnion_preimage (hC : IsLimit C) (W : Opens C.pt) :
-    ∃ U : ∀ j, Opens (F.obj j), (W : Set C.pt) = ⋃ j, C.π.app j ⁻¹' (U j : Set (F.obj j)) := sorry
-
-/-- Lemma 5.14.2 (2): a compact open subset of a cofiltered limit is pulled
-back from one stage. -/
-@[stacks 0A2P "quasi-compact opens descend to one stage"]
-theorem compactOpen_eq_preimage (hC : IsLimit C) (W : CompactOpens C.pt) :
-    ∃ (j : J) (U : Opens (F.obj j)), (W : Set C.pt) = C.π.app j ⁻¹' (U : Set (F.obj j)) := sorry
-
 end IsLimit
 
 end TopCat

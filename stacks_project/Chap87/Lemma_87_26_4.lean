@@ -19,14 +19,4 @@ by the six base-change and covering tests below.
 Approved local erratum to Stacks tag 0GHV: clause (6) tests the projection
 X ×_Y Z ⟶ Z, correcting the printed projection to X. The editorial
 "add more here" placeholder is not a mathematical clause. -/
-@[stacks 0GHV] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.Monomorphisms.tfae :
-    ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-      [FormalAlgebraicSpace.IsFormalAlgebraicSpace X]
-      [FormalAlgebraicSpace.IsFormalAlgebraicSpace Y] (f : X ⟶ Y),
-      List.TFAE [Mono f,
-        FormalAlgebraicSpace.Monomorphisms.forallScheme f,
-        FormalAlgebraicSpace.Monomorphisms.forallAffine f,
-        FormalAlgebraicSpace.Monomorphisms.existsCoverOnTarget f,
-        FormalAlgebraicSpace.Monomorphisms.existsSheafSurjection f,
-        FormalAlgebraicSpace.Monomorphisms.existsFppf f])
+

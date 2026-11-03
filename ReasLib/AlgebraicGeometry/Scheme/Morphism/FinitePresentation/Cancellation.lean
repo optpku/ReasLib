@@ -68,19 +68,5 @@ theorem LocallyOfFinitePresentation.of_comp
 
 namespace Scheme.Hom.FinitePresentation
 
-/-- If `f ≫ g` is of finite presentation, `g` is locally of finite type, and `g` is
-quasi-separated, then `f` is of finite presentation. -/
-theorem of_comp
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [FinitePresentation (f ≫ g)] [LocallyOfFiniteType g] [QuasiSeparated g] :
-    FinitePresentation f := sorry
-
-/-- If `f ≫ g` is of finite presentation, `g` is locally of finite type, and `Y` is
-quasi-separated, then `f` is of finite presentation. -/
-theorem of_comp_of_quasiSeparatedSpace
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [FinitePresentation (f ≫ g)] [LocallyOfFiniteType g] [QuasiSeparatedSpace Y] :
-    FinitePresentation f := sorry
-
 end Scheme.Hom.FinitePresentation
 end AlgebraicGeometry

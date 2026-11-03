@@ -40,10 +40,4 @@ def targetModule (f : R →+* S) : ModuleCat R :=
 theorem targetModule_carrier (f : R →+* S) :
     (f.targetModule : Type v) = S := rfl
 
-/-- For an ambient algebra, the target module of its structure map is the
-usual underlying module. -/
-theorem targetModule_algebraMap
-    (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S] :
-    (algebraMap R S).targetModule = ModuleCat.of R S := sorry
-
 end RingHom

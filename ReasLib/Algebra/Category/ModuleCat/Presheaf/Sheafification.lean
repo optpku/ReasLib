@@ -51,52 +51,6 @@ abbrev sheafificationRingMap (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w}) :
     ringPresheaf 𝒪 ⟶ (ringSheaf J (commRingSheafification J 𝒪)).obj :=
   presheafStructureMap (CategoryTheory.toSheafify J 𝒪)
 
-/-- The underlying ring sheafification map is the commutative-ring sheafification unit after
-forgetting commutativity. -/
-theorem sheafificationRingMap_eq_whiskerRight
-    (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w}) :
-    sheafificationRingMap J 𝒪 =
-      Functor.whiskerRight (CategoryTheory.toSheafify J 𝒪)
-        (forget₂ CommRingCat RingCat) := sorry
-
-/-- On every object of the site, `sheafificationRingMap` is the ring homomorphism underlying the
-commutative-ring sheafification unit. -/
-@[simp]
-theorem sheafificationRingMap_app_hom
-    (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w}) (X : Cᵒᵖ) :
-    ((sheafificationRingMap J 𝒪).app X).hom =
-      ((CategoryTheory.toSheafify J 𝒪).app X).hom := sorry
-
-/-- The ring sheafification map is natural in a morphism of commutative-ring presheaves. -/
-theorem sheafificationRingMap_naturality {𝒪 𝒪' : Cᵒᵖ ⥤ CommRingCat.{w}}
-    (α : 𝒪 ⟶ 𝒪') :
-    presheafStructureMap α ≫ sheafificationRingMap J 𝒪' =
-      sheafificationRingMap J 𝒪 ≫
-        (sheafToPresheaf J RingCat.{w}).map
-          (SheafOfModules.RingedSite.ringSheafMap
-            (commRingSheafificationMap J α)) := sorry
-
-/-- Naturality of commutative-ring sheafification as a square of ring-presheaf data. -/
-@[stacks 08TP "commutative-ring sheafification square",
-  stacks 0G3U "commutative-ring sheafification square"]
-theorem commRingSheafificationSquare {𝒪 𝒪' : Cᵒᵖ ⥤ CommRingCat.{w}}
-    (α : 𝒪 ⟶ 𝒪') :
-    CommSq (CategoryTheory.toSheafify J 𝒪) α
-      (commRingSheafificationMap J α).hom
-      (CategoryTheory.toSheafify J 𝒪') := sorry
-
-/-- The canonical ring sheafification map is locally injective. -/
-instance sheafificationRingMap_isLocallyInjective
-    [J.WEqualsLocallyBijective CommRingCat.{w}]
-    (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w}) :
-    Presheaf.IsLocallyInjective J (sheafificationRingMap J 𝒪) := sorry
-
-/-- The canonical ring sheafification map is locally surjective. -/
-instance sheafificationRingMap_isLocallySurjective
-    [J.WEqualsLocallyBijective CommRingCat.{w}]
-    (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w}) :
-    Presheaf.IsLocallySurjective J (sheafificationRingMap J 𝒪) := sorry
-
 /-- Sheafification of presheaves of modules along the canonical map from a commutative-ring
 presheaf to its sheafification.
 

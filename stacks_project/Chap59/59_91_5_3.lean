@@ -22,15 +22,4 @@ variable (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
 
 /- 59.91.5.3: for E = F[0], the canonical derived comparison specializes to
 the usual sheaf notation g⁻¹Rf_*F ⟶ Rf'_*(g')⁻¹F. -/
-@[stacks 0A4A] #check
-  (AlgebraicGeometry.Scheme.Etale.BaseChange.derivedMapOfCommSq f g f' g' square
-    ((DerivedCategory.singleFunctor
-      (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) 0).obj F) :
-    (Derived.inverseImage g).obj
-        ((Derived.directImage f).obj
-          ((DerivedCategory.singleFunctor
-            (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) 0).obj F)) ⟶
-      (Derived.directImage f').obj
-        ((Derived.inverseImage g').obj
-          ((DerivedCategory.singleFunctor
-            (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) 0).obj F)))
+

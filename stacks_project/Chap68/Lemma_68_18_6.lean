@@ -31,21 +31,11 @@ spaces over `S`. Let `y ∈ |Y|` be the class of a field-valued point `p` repres
 by a quasi-compact monomorphism `Spec(k) ⟶ Y`. Then
 `Points.map (fieldFiberι f p) : |fieldFiber f p| ⟶ |X|` is a homeomorphism onto its
 image with the induced topology. -/
-@[stacks 0AC8]
-#check (AlgebraicGeometry.AlgebraicSpace.fieldFiberι_isEmbedding :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (p : FieldValuedPoint Y),
-    [QuasiCompact p.hom] → [Mono p.hom] →
-      Topology.IsEmbedding (Points.map (fieldFiberι f p)))
 
 /- Lemma 68.18.6 (2): Let `S` be a scheme. Let `f : X ⟶ Y` be a morphism of algebraic
 spaces over `S`. Let `y ∈ |Y|` be the class of a field-valued point `p` represented
 by a quasi-compact monomorphism `Spec(k) ⟶ Y`. Then the image of
 `Points.map (fieldFiberι f p)` is the set-theoretic fibre
 `Points.map f ⁻¹' {Points.mk p}`. -/
-@[stacks 0AC8]
-#check (AlgebraicGeometry.AlgebraicSpace.fieldFiberι_range :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (p : FieldValuedPoint Y),
-    [QuasiCompact p.hom] → [Mono p.hom] →
-      Set.range (Points.map (fieldFiberι f p)) = Points.map f ⁻¹' {Points.mk p})
 
 end AlgebraicGeometry.AlgebraicSpace

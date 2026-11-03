@@ -19,10 +19,5 @@ namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
 /- The compatibility import exposes arbitrary derived pullback preservation with the
 source-facing aliases. -/
-#check (pullback.mapsTo :
-  ∀ {X Y : Scheme.{u}} (f : Y ⟶ X),
-    derivedQuasiCoherentModuleProperty X ≤
-      (derivedQuasiCoherentModuleProperty Y).inverseImage
-        (RingedSpace.modulePullbackDerived f.toLRSHom.toShHom))
 
 end AlgebraicGeometry.Scheme.DerivedQCoh

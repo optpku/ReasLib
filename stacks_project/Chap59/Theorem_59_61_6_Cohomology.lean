@@ -28,10 +28,4 @@ variable [Algebra K Ksep] [IsSepClosure K Ksep]
   (GaloisCohomology.unitsModule K Ksep).obj.ρ σ = ModuleCat.ofHom
     ((MulDistribMulAction.toMonoidHom (A := Ksepˣ) σ).toAdditive.toIntLinearMap))
 
-#check (GaloisCohomology.h2Units K Ksep : Type v)
-
-#check (GaloisCohomology.h2Units_def K Ksep :
-  GaloisCohomology.h2Units K Ksep = _root_.continuousCohomology 2
-    (DiscreteModuleCat.toTopRep (Gal(Ksep / K)) (GaloisCohomology.unitsModule K Ksep)))
-
 end

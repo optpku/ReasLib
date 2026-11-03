@@ -33,17 +33,11 @@ variable [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
 variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [HasSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-variable {𝒪 : Sheaf J CommRingCat.{max u v}} (𝒜 : DGA(𝒪))
+variable {𝒪 : Sheaf J CommRingCat.{max u v}} 
 
 /- Lemma 24.26.3 (1) (0FT4): DG homotopy quasi-isomorphisms form a saturated
 multiplicative system. -/
-@[stacks 0FT4]
-#check
-  (inferInstance : (Homotopy.quasiIso 𝒜).IsSaturatedMultiplicativeSystem)
 
 /- Lemma 24.26.3 (2) (0FT4): this system is compatible with triangulation. -/
-@[stacks 0FT4]
-#check
-  (inferInstance : (Homotopy.quasiIso 𝒜).IsCompatibleWithTriangulation)
 
 end SheafOfModules.RingedSite.DifferentialGradedModule

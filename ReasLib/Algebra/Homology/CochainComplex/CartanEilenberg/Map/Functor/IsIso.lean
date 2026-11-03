@@ -31,15 +31,4 @@ variable {B : Type u₂} [Category.{v₂} B] [Preadditive B]
 variable {K L : CochainComplex.Plus A}
 variable {I : CartanEilenbergResolution K} {J : CartanEilenbergResolution L}
 
-/-- An isomorphism of resolution maps remains an isomorphism after termwise application of an
-additive functor. -/
-@[stacks 015J "isomorphism of mapped Cartan-Eilenberg maps"]
-instance mapped_isIso (f : Map I J) (F : A ⥤ B) [F.Additive] [IsIso f.hom] :
-    IsIso (mapped f F) := sorry
-
-/-- An isomorphism of resolution maps remains an isomorphism on every mapped row. -/
-@[stacks 015J "isomorphism of mapped Cartan-Eilenberg rows"]
-instance mappedRow_isIso (f : Map I J) (F : A ⥤ B) [F.Additive] (q : ℤ)
-    [IsIso f.hom] : IsIso (mappedRow f F q) := sorry
-
 end CochainComplex.CartanEilenbergResolution.Map

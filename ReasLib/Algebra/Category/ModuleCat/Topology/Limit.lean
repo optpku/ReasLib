@@ -54,11 +54,4 @@ abbrev limitKernel (F : D ⥤ ModuleCat.{vM} R) [HasLimit F] (j : D) :
     Submodule R (limit F : ModuleCat.{vM} R) :=
   LinearMap.ker (F.limitProjectionLinearMap j)
 
-/-- Membership in a projection kernel is equivalent to vanishing at that diagram object. -/
-@[simp]
-theorem mem_limitKernel_iff
-    (F : D ⥤ ModuleCat.{vM} R) [HasLimit F] (j : D)
-    (x : (limit F : ModuleCat.{vM} R)) :
-    x ∈ F.limitKernel j ↔ F.limitProjectionLinearMap j x = 0 := sorry
-
 end CategoryTheory.Functor

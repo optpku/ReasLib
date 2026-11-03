@@ -28,9 +28,4 @@ namespace Module
 variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- The zero locus of the zeroth Fitting ideal of a finite module is its support. -/
-@[stacks 07ZA "support cut out by the zeroth Fitting ideal"]
-theorem zeroLocus_fittingIdeal_zero_eq_support [Module.Finite R M] :
-    PrimeSpectrum.zeroLocus (fittingIdeal R M 0) = support R M := sorry
-
 end Module

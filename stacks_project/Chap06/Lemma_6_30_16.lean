@@ -32,8 +32,5 @@ compatibilities.
 /- Lemma 6.30.16: a compatible family of morphisms `𝒢(V) ⟶ ℱ(U)` for basis opens `V` of `Y`
 and `U` of `X` satisfying `U ⊆ f⁻¹(V)` comes from a unique morphism `𝒢 ⟶ f_* ℱ`, and restriction
 from `f⁻¹(V)` to `U` recovers the prescribed morphism. -/
-@[stacks 009X]
-#check
-  TopCat.Presheaf.BasisPushforwardHomFamily.existsUniquePushforwardHom f
 
 end

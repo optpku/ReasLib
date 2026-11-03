@@ -21,10 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidAlgebraicSpace
 
-/-- A groupoid on a field with decent arrow space has absolutely separated arrow space. -/
-theorem isAbsolutelySeparated {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) {k : Type u} [Field k]
-    (σ : Spec (.of k) ⟶ S) [IsOnField G σ] [AlgebraicSpace.IsDecent G.R.left] :
-    AlgebraicSpace.IsAbsolutelySeparated G.R.left := sorry
-
 end AlgebraicGeometry.GroupoidAlgebraicSpace

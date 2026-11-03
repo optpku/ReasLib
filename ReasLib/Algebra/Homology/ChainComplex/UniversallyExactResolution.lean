@@ -60,18 +60,6 @@ def of (complex : ChainComplex (ModuleCat.{v} A) ℕ) (π : complex.X 0 ⟶ N)
     UniversallyExactResolution N :=
   { complex, π, d_π, augmentationSurjective, augmentationExact, predecessorExact }
 
-/-- The tensor-stable surjectivity and exactness specification of a universally exact
-resolution. -/
-theorem spec (Q : UniversallyExactResolution N) :
-    (∀ (T : Type (max u v)) [AddCommGroup T] [Module A T],
-      Function.Surjective (Q.π.hom.rTensor T)) ∧
-    (∀ (T : Type (max u v)) [AddCommGroup T] [Module A T],
-      LinearMap.range ((Q.complex.d 1 0).hom.rTensor T) =
-        LinearMap.ker (Q.π.hom.rTensor T)) ∧
-    ∀ n (T : Type (max u v)) [AddCommGroup T] [Module A T],
-      LinearMap.range ((Q.complex.d (n + 2) (n + 1)).hom.rTensor T) =
-        LinearMap.ker ((Q.complex.d (n + 1) n).hom.rTensor T) := sorry
-
 end UniversallyExactResolution
 
 end ModuleCat

@@ -36,33 +36,7 @@ variable [∀ n, ∀ P : (F.obj (op n))ᵒᵖ ⥤ Type w,
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ ⥤ Type w),
     ((F.map φ.op).toFunctor).op.HasPointwiseRightKanExtension P]
 
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (fiberStageMorphism F J O n).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w}
-      (fiberRingedToposMap F J O φ).structureMap).IsRightAdjoint]
-variable [∀ n, ToposHom.HasModulePullbackDerived (fiberStageMorphism F J O n)]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    ToposHom.HasModulePullbackDerived (fiberRingedToposMap F J O φ)]
-
 namespace ModuleDerived
-
-/-- A morphism from a cartesian derived module object is zero if its degree-zero
-component is zero, all simplex-operator structure maps are flat, and the component
-Hom groups vanish in shifts `n` for `n > 0` and `n + 1` for `n ≥ 0`. -/
-theorem hom_eq_zero
-    (K K' : Hom.ModuleDerived.{w} (fiberTotalRingedSite F J O))
-    [ModuleDerived.IsCartesian F J O K]
-    (h_flat : ∀ {m n : SimplexCategory} (φ : m ⟶ n),
-      ToposHom.IsFlat (fiberRingedToposMap F J O φ))
-    (h_hom : ∀ n : SimplexCategory, 0 < n.len →
-      Subsingleton (((moduleDerivedComponent F J O n).obj K)⟦(n.len : ℤ)⟧ ⟶
-        (moduleDerivedComponent F J O n).obj K'))
-    (h_hom_succ : ∀ n : SimplexCategory,
-      Subsingleton (((moduleDerivedComponent F J O n).obj K)⟦(n.len + 1 : ℤ)⟧ ⟶
-        (moduleDerivedComponent F J O n).obj K'))
-    (f : K ⟶ K') (hf0 : (moduleDerivedComponent F J O ⦋0⦌).map f = 0) :
-    f = 0 := sorry
 
 end ModuleDerived
 

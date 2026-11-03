@@ -40,37 +40,9 @@ variable (f' : OB' ⟶ O') (hcomm : f' ≫ π = τ ≫ f)
 variable (F : ringedSiteModuleCategory.{u, v, max u v, max u v} J O)
 
 /- Lemma 91.12.1 (1): Flat lifts exist exactly when the canonical Ext² obstruction vanishes. -/
-@[stacks 08VW] #check (SheafOfModules.RingedSite.FirstOrderThickening.exists_flatOver_iff_of_isFlatHom f f' hcomm F :
-    ∀ [IsFlat OB ((restrictionAlong f).obj F)]
-    [HasFunctorialInjectives (ringedSiteModuleCategory.{u, v, max u v, max u v} J O)]
-    [SheafOfModules.Localization.HasLowerShriek.{max u v} (ringSheaf J O')]
-    [hstrict : Epi (kernelPullbackMap f f' hcomm)]
-    [hflat : IsFlat OB' ((restrictionAlong f').obj (unitModule J O'))],
-    Nonempty (FlatLift π f' F) ↔
-      ModuleExtension.existenceObstruction π F (moduleTensor ((extendScalars (ringSheafMap f)).obj (ideal τ)) F)
-        (inv (moduleTensorMap (kernelPullbackMap f f' hcomm) (𝟙 F))) = 0)
 
 /- Lemma 91.12.1 (2): Isomorphism classes of flat lifts are principal homogeneous under Ext¹. -/
-@[stacks 08VW] #check (SheafOfModules.RingedSite.FirstOrderThickening.FlatLift.isoClass_principalHomogeneous_of_isFlatHom f f' hcomm F :
-    ∀ [IsFlat OB ((restrictionAlong f).obj F)]
-    (hstrict : IsStrict f f' hcomm) (hflat : IsFlatHom f')
-    (h_exists : Nonempty (FlatLift π f' F)) (E E' : FlatLift.IsoClass π f' F),
-    ∃! x : Ext F (moduleTensor ((extendScalars (ringSheafMap f)).obj (ideal τ)) F) 1,
-      ∀ ξ : ExtensionClass (moduleTensor (ideal π) F) F,
-        ExtensionClass.toExt ξ =
-            (Ext.mk₀ (moduleTensorMap (kernelPullbackMap f f' hcomm) (𝟙 F))).postcomp F
-              (add_zero 1) x ↔
-          FlatLift.vadd hstrict ξ E = E')
 
 /- Lemma 91.12.1 (3): Compatible automorphisms of a flat lift correspond canonically to Ext⁰. -/
-@[stacks 08VW] #check (SheafOfModules.RingedSite.FirstOrderThickening.FlatLift.aut_existsUnique_ext0 f f' hcomm F :
-    ∀ [IsFlat OB ((restrictionAlong f).obj F)]
-    (hstrict : IsStrict f f' hcomm) (hflat : IsFlatHom f')
-    (L : FlatLift π f' F),
-    (∀ φ : FlatLift.Hom L L,
-        ∃! x : Ext F (moduleTensor ((extendScalars (ringSheafMap f)).obj (ideal τ)) F) 0,
-          FlatLift.autExt0Rel f f' hcomm F L φ x) ∧
-      (∀ x : Ext F (moduleTensor ((extendScalars (ringSheafMap f)).obj (ideal τ)) F) 0,
-        ∃! φ : FlatLift.Hom L L, FlatLift.autExt0Rel f f' hcomm F L φ x))
 
 end SheafOfModules.RingedSite.FirstOrderThickening

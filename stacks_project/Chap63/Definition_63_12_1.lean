@@ -19,7 +19,6 @@ noncomputable section
 
 universe u
 
-
 variable {k : Type u} [Field k] {Λ : Type u} [CommRing Λ]
 variable {X : SchemeOverField k}
 variable [IsSeparated X.hom] [Scheme.Hom.FiniteType X.hom]
@@ -42,12 +41,7 @@ variable [HasDerivedCategory
   (Sheaf (Spec (CommRingCat.of k)).smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) (Spec (CommRingCat.of k)).smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -82,14 +76,8 @@ variable [X.left.smallEtaleTopology.HasSheafCompose
 of `D⁺_tors(X_étale, Λ)`, or of `D(X_étale, Λ)` when `Λ` is torsion, are
 `RΓ_c(X, K) = RΓ(Spec k, Rf_! K)`, computed using the compactification `P`
 of the structure morphism `f : X.left ⟶ Spec k`. -/
-@[stacks 0GJZ] #check (AlgebraicGeometry.Scheme.Etale.Derived.compactSupport P :
-  (AlgebraicGeometry.Scheme.Etale.Derived.compactSupportAdmissible X.left Λ).FullSubcategory ⥤
-    DerivedCategory (ModuleCat.{u} Λ))
 
 /- Definition 63.12.1 (2): compactly supported cohomology is
 `H^i_c(X, K) = H^i(RΓ_c(X, K))` on the same admissible objects. -/
-@[stacks 0GJZ] #check (AlgebraicGeometry.Scheme.Etale.Derived.cohomologyCompactSupport P :
-  ℤ → (AlgebraicGeometry.Scheme.Etale.Derived.compactSupportAdmissible X.left Λ).FullSubcategory →
-    ModuleCat.{u} Λ)
 
 end

@@ -33,17 +33,10 @@ namespace CategoryTheory.SemiRepresentableFamily
 variable {C : Type u} [Category.{v} C]
 
 /- The localization categories form the simplicial diagram associated to a family. -/
-#check (CategoryTheory.SemiRepresentableFamily.overSiteDiagram :
-  SimplicialObject (FormalCoproduct.{w} C) → SimplicialObject Cat.{max u v w, max u v w})
 
 /- Identity-degree localization covers generate the total topology. -/
-#check (CategoryTheory.SemiRepresentableFamily.overSiteTotalTopology :
-  ∀ (_ : GrothendieckTopology C) (K : SimplicialObject (FormalCoproduct.{w} C)),
-    GrothendieckTopology (Grothendieck (overSiteDiagram K)))
 
 /- The total localization functor sends each object to its underlying ambient object. -/
-#check (CategoryTheory.SemiRepresentableFamily.totalForget :
-  ∀ K : SimplicialObject (FormalCoproduct.{w} C), Grothendieck (overSiteDiagram K) ⥤ C)
 
 /- The stage augmentation composite is localization through degree zero. -/
 #check (CategoryTheory.SemiRepresentableFamily.stageForget :
@@ -51,7 +44,5 @@ variable {C : Type u} [Category.{v} C]
     OverSite (K.obj (op n)) ⥤ C)
 
 /- The total augmentation functor has the prescribed stage object action. -/
-#check (CategoryTheory.SemiRepresentableFamily.augmentationTotalForget :
-  ∀ K : SimplicialObject (FormalCoproduct.{w} C), Grothendieck (overSiteDiagram K) ⥤ C)
 
 end CategoryTheory.SemiRepresentableFamily

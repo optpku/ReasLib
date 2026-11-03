@@ -73,16 +73,6 @@ def of {R : Type u} [CommRing R] {r : PrimeSpectrum R}
   p := p
   prime_eq := prime_eq
 
-/-- The stage built by `of` has the specified free-module map. -/
-theorem of_α {R : Type u} [CommRing R] {r : PrimeSpectrum R}
-    (A B : CommAlgCat.{u} R) (M : FGModuleCat.{u} A) (toA : B ⟶ A)
-    (rank : ℕ)
-    (α : ModuleCat.of B (Fin rank → B) ⟶
-      (ModuleCat.restrictScalars toA.hom.toRingHom).obj M.obj)
-    (p : PrimeSpectrum B)
-    (prime_eq : p.asIdeal = Ideal.map (algebraMap R B) r.asIdeal) :
-    (Stage.of A B M toA rank α p prime_eq).α = α := sorry
-
 /-- The residue-field base change of the free-module map in a dévissage stage. -/
 def fiberMap {R : Type u} [CommRing R] {r : PrimeSpectrum R} (D : Stage R r) :
     (ModuleCat.extendScalars (algebraMap D.B D.p.asIdeal.ResidueField)).obj
@@ -90,11 +80,6 @@ def fiberMap {R : Type u} [CommRing R] {r : PrimeSpectrum R} (D : Stage R r) :
       (ModuleCat.extendScalars (algebraMap D.B D.p.asIdeal.ResidueField)).obj
         ((ModuleCat.restrictScalars D.toA.hom.toRingHom).obj D.M.obj) :=
   (ModuleCat.extendScalars (algebraMap D.B D.p.asIdeal.ResidueField)).map D.α
-
-/-- `fiberMap` is scalar extension of the stage map `α` to the residue field. -/
-theorem fiberMap_def {R : Type u} [CommRing R] {r : PrimeSpectrum R} (D : Stage R r) :
-    D.fiberMap =
-      (ModuleCat.extendScalars (algebraMap D.B D.p.asIdeal.ResidueField)).map D.α := sorry
 
 end Stage
 
@@ -179,64 +164,6 @@ def ofStages {R : Type u} [CommRing R] {S : FGAlgCat.{u} R}
   transitionIso := transitionIso
   fiber_bijective := fiber_bijective
   terminal_isZero := terminal_isZero
-
-/-- The complete dévissage built by `ofStages` has the specified family of stages. -/
-theorem ofStages_stage {R : Type u} [CommRing R] {S : FGAlgCat.{u} R}
-    {N : FGModuleCat.{u} S.obj} {r : PrimeSpectrum R}
-    (last : ℕ) (stage : Fin (last + 1) → Stage R r)
-    (initial : S.obj ⟶ (stage 0).A)
-    (initial_surjective : Function.Surjective initial)
-    (initial_finitePresentation : initial.hom.toRingHom.FinitePresentation)
-    (transition : (i : Fin last) → (stage i.castSucc).B ⟶ (stage i.succ).A)
-    (transition_surjective : ∀ i, Function.Surjective (transition i))
-    (transition_finitePresentation : ∀ i,
-      (transition i).hom.toRingHom.FinitePresentation)
-    (finite_toA : ∀ i, (stage i).toA.hom.toRingHom.Finite)
-    (smooth : ∀ i, (algebraMap R (stage i).B).Smooth)
-    (geometricallyIrreducible : ∀ i,
-      AlgebraicGeometry.GeometricallyIrreducible
-        (AlgebraicGeometry.Spec.map
-          (CommRingCat.ofHom (algebraMap R (stage i).B))))
-    (initialIso : IsIsomorphic N.obj
-      ((ModuleCat.restrictScalars initial.hom.toRingHom).obj (stage 0).M.obj))
-    (transitionIso : ∀ i, IsIsomorphic (cokernel (stage i.castSucc).α)
-      ((ModuleCat.restrictScalars (transition i).hom.toRingHom).obj (stage i.succ).M.obj))
-    (fiber_bijective : ∀ i, Function.Bijective (stage i).fiberMap)
-    (terminal_isZero : IsZero (cokernel (stage (Fin.last last)).α))
-    (i : Fin (last + 1)) :
-    (Complete.ofStages last stage initial initial_surjective initial_finitePresentation
-      transition transition_surjective transition_finitePresentation finite_toA smooth
-      geometricallyIrreducible initialIso transitionIso fiber_bijective terminal_isZero).stage i =
-        stage i := sorry
-
-/-- The initial map in a complete dévissage is surjective and finitely presented. -/
-theorem initial_spec {R : Type u} [CommRing R] {S : FGAlgCat.{u} R}
-    {N : FGModuleCat.{u} S.obj} {r : PrimeSpectrum R} (D : Complete R S N r) :
-    Function.Surjective D.initial ∧ D.initial.hom.toRingHom.FinitePresentation := sorry
-
-/-- Every transition map in a complete dévissage is surjective and finitely presented. -/
-theorem transition_spec {R : Type u} [CommRing R] {S : FGAlgCat.{u} R}
-    {N : FGModuleCat.{u} S.obj} {r : PrimeSpectrum R} (D : Complete R S N r)
-    (i : Fin D.last) :
-    Function.Surjective (D.transition i) ∧
-      (D.transition i).hom.toRingHom.FinitePresentation := sorry
-
-/-- At every stage, `R → Bᵢ` is smooth with geometrically irreducible fibres. -/
-theorem baseMap_spec {R : Type u} [CommRing R] {S : FGAlgCat.{u} R}
-    {N : FGModuleCat.{u} S.obj} {r : PrimeSpectrum R} (D : Complete R S N r)
-    (i : Fin (D.last + 1)) :
-    (algebraMap R (D.stage i).B).Smooth ∧
-      AlgebraicGeometry.GeometricallyIrreducible
-        (AlgebraicGeometry.Spec.map
-          (CommRingCat.ofHom (algebraMap R (D.stage i).B))) := sorry
-
-/-- At every stage, `pᵢ = rBᵢ` and the residue-field base change of `αᵢ` is bijective. -/
-theorem fiber_spec {R : Type u} [CommRing R] {S : FGAlgCat.{u} R}
-    {N : FGModuleCat.{u} S.obj} {r : PrimeSpectrum R} (D : Complete R S N r)
-    (i : Fin (D.last + 1)) :
-    (D.stage i).p.asIdeal =
-        Ideal.map (algebraMap R (D.stage i).B) r.asIdeal ∧
-      Function.Bijective (D.stage i).fiberMap := sorry
 
 end Complete
 

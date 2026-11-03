@@ -25,7 +25,3 @@ Its geometric-reducedness consequence is `Algebra.IsSeparableOver.isGeometricall
 @stack 030U
 -/
 
-@[stacks 030U]
-#check @Algebra.IsSeparableOver.isReduced_tensorProduct
-#check @Algebra.IsSeparablyGenerated.isSeparableOver
-#check @Algebra.IsSeparableOver.isGeometricallyReduced

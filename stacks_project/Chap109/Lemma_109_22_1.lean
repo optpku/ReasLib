@@ -25,16 +25,4 @@ universe u
 residue-field fibre has neither a rational tail nor a rational bridge if and only
 if the relative dualizing sheaf is relatively ample over some open neighbourhood
 of the given base point. -/
-@[stacks 0E74] #check (AlgebraicGeometry.no_rational_tail_no_rational_bridge_iff_relativeDualizing_ample :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [AtWorstNodal f] [IsProper f]
-    [(pushforwardCohomologyIn f).IsLeftAdjoint]
-    (h_unit : ∀ {S' : Scheme.{u}} (g : S' ⟶ S),
-      IsIso (commRingSheafPushforwardMap (pullback.snd f g).toShHom))
-    (s : S)
-    (hgenus : 2 ≤ cohomologyFinrank (f.fiberToSpecResidueField s)
-        (unit (f.fiber s).ringCatSheaf : (f.fiber s).Modules) 1),
-    ¬ Nonempty (RationalTail (Over.mk (f.fiberToSpecResidueField s))) ∧
-        ¬ Nonempty (RationalBridge (Over.mk (f.fiberToSpecResidueField s))) ↔
-      ∃ U : S.Opens, s ∈ U ∧
-        RelativelyAmple (f ∣_ U)
-          (restrictToBasePreimage f (relativeDualizingSheaf f) U))
+

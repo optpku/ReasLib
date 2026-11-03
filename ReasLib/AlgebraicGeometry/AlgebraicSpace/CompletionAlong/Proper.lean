@@ -27,13 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A proper morphism `f : X' ⟶ X` induces a proper morphism
-`completionAlong.map f T` from the completion along the inverse image of a
-closed subset `T` of `Points X` to the completion along `T`. -/
-instance proper_completionAlongMap {S : Scheme.{u}}
-    {X X' : AlgebraicSpace S} (f : X' ⟶ X) [AlgebraicSpace.Proper f]
-    (T : Closeds (Points X)) :
-    FormalAlgebraicSpace.Proper (completionAlong.map f T) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

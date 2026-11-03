@@ -139,107 +139,13 @@ abbrev Cartesian := (cartesianProperty F J A).FullSubcategory
 theorem cartesian_isCartesian (G : Cartesian F J A) : IsCartesian F J A G.obj :=
   G.property
 
-/-- The sheafified fiber restriction comparison is natural in the total sheaf. -/
-theorem sheafTransition_naturality {m n : SimplexCategory} (φ : m ⟶ n)
-    {G H : Sheaf (topology F J) A} (f : G ⟶ H) :
-    (fiberRestrict F J A m ⋙ sheafInverseImage F J A φ).map f ≫
-        sheafTransition F J A φ H =
-      sheafTransition F J A φ G ≫ (fiberRestrict F J A n).map f :=
-  sorry
-
 end Sheaf
 
 variable [IsFiberwiseSite F J]
 variable [HasSheafify (topology F J) AddCommGrpCat.{w}]
 variable [∀ n, HasSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 
-/-- Abelian cocontinuous inverse image is additive and preserves finite limits and colimits. -/
-theorem abelianInverseImage_exact {m n : SimplexCategory} (φ : m ⟶ n) :
-    (Sheaf.sheafInverseImage F J AddCommGrpCat.{w} φ).Additive ∧
-      PreservesFiniteLimits (Sheaf.sheafInverseImage F J AddCommGrpCat.{w} φ) ∧
-      PreservesFiniteColimits (Sheaf.sheafInverseImage F J AddCommGrpCat.{w} φ) :=
-  sorry
-
-/-- The exact inverse-image functor on abelian sheaves along a simplex operator. -/
-def abelianInverseImageExact {m n : SimplexCategory} (φ : m ⟶ n) :
-    Sheaf ((J (op m)).toGrothendieck) AddCommGrpCat.{w} ⥤ₑ
-      Sheaf ((J (op n)).toGrothendieck) AddCommGrpCat.{w} :=
-  { obj := Sheaf.sheafInverseImage F J AddCommGrpCat.{w} φ
-    property := ⟨(abelianInverseImage_exact F J φ).2.1,
-      (abelianInverseImage_exact F J φ).2.2⟩ }
-
-/-- The abelian sheaf comparison as a natural transformation. -/
-def abelianTransitionNatTrans {m n : SimplexCategory} (φ : m ⟶ n) :
-    fiberRestrict F J AddCommGrpCat.{w} m ⋙ (abelianInverseImageExact F J φ).obj ⟶
-      fiberRestrict F J AddCommGrpCat.{w} n where
-  app G := Sheaf.sheafTransition F J AddCommGrpCat.{w} φ G
-  naturality _ _ f := Sheaf.sheafTransition_naturality F J AddCommGrpCat.{w} φ f
-
-/-- Bundled exact restriction of abelian sheaves to a fiber. -/
-def derivedComponentExact (n : SimplexCategory) :
-    Sheaf (topology F J) AddCommGrpCat.{w} ⥤ₑ
-      Sheaf ((J (op n)).toGrothendieck) AddCommGrpCat.{w} :=
-  ExactFunctor.of (fiberRestrict F J AddCommGrpCat.{w} n)
-
-/-- Localization of the abelian restriction comparison after exact functor composition. -/
-def derivedTransition {m n : SimplexCategory} (φ : m ⟶ n)
-    (K : DerivedCategory (Sheaf (topology F J) AddCommGrpCat.{w})) :
-    (abelianInverseImageExact F J φ).mapDerivedCategory.obj
-        ((derivedRestrict F J m).obj K) ⟶ (derivedRestrict F J n).obj K :=
-  (ExactFunctor.MapDerivedCategory.compFunctorIso
-      (derivedComponentExact F J m) (abelianInverseImageExact F J φ)).inv.app K ≫
-    (ExactFunctor.MapDerivedCategory.map
-      (F := (derivedComponentExact F J m).comp (abelianInverseImageExact F J φ))
-      (G := derivedComponentExact F J n)
-      (ObjectProperty.homMk (abelianTransitionNatTrans F J φ))).app K
-
 namespace AbelianDerived
-
-/-- An object of `D(C_total)` is cartesian when `f_φ⁻¹ K_m ⟶ K_n` is an isomorphism for
-every simplex operator `φ`. -/
-class IsCartesian
-    (K : DerivedCategory (Sheaf (topology F J) AddCommGrpCat.{w})) : Prop where
-  /-- Every simplex-operator derived comparison is an isomorphism. -/
-  isIso_transition : ∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    IsIso (derivedTransition F J φ K)
-
-/-- Cartesianness of an object of `D(C_total)` is equivalent to every simplex-operator
-comparison being an isomorphism. -/
-theorem isCartesian_iff
-    (K : DerivedCategory (Sheaf (topology F J) AddCommGrpCat.{w})) :
-    IsCartesian F J K ↔
-      ∀ {m n : SimplexCategory} (φ : m ⟶ n), IsIso (derivedTransition F J φ K) :=
-  ⟨fun h ↦ h.isIso_transition, fun h ↦ ⟨h⟩⟩
-
-/-- An object of `D(C_total)` whose every simplex-operator comparison is an isomorphism
-is cartesian. -/
-instance instIsCartesian_of_isIso
-    (K : DerivedCategory (Sheaf (topology F J) AddCommGrpCat.{w}))
-    [h : ∀ {m n : SimplexCategory} (φ : m ⟶ n), IsIso (derivedTransition F J φ K)] :
-    IsCartesian F J K where
-  isIso_transition := h
-
-/-- Every simplex-operator comparison of a cartesian object of `D(C_total)` is an
-isomorphism. -/
-instance instIsIso_derivedTransition
-    (K : DerivedCategory (Sheaf (topology F J) AddCommGrpCat.{w}))
-    [IsCartesian F J K] {m n : SimplexCategory} (φ : m ⟶ n) :
-    IsIso (derivedTransition F J φ K) :=
-  IsCartesian.isIso_transition φ
-
-/-- The isomorphism `f_φ⁻¹ K_m ≅ K_n` attached to a cartesian object of `D(C_total)`. -/
-def transitionIso (K : DerivedCategory (Sheaf (topology F J) AddCommGrpCat.{w}))
-    [IsCartesian F J K] {m n : SimplexCategory} (φ : m ⟶ n) :
-    (abelianInverseImageExact F J φ).mapDerivedCategory.obj ((derivedRestrict F J m).obj K) ≅
-      (derivedRestrict F J n).obj K :=
-  asIso (derivedTransition F J φ K)
-
-/-- The forward map of `AbelianDerived.transitionIso` is `derivedTransition`. -/
-theorem transitionIso_hom
-    (K : DerivedCategory (Sheaf (topology F J) AddCommGrpCat.{w}))
-    [IsCartesian F J K] {m n : SimplexCategory} (φ : m ⟶ n) :
-    (transitionIso F J K φ).hom = derivedTransition F J φ K :=
-  rfl
 
 end AbelianDerived
 

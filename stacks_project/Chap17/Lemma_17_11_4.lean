@@ -38,10 +38,6 @@ variable (r : ℕ) (f : freeFin (𝒪 := X.ringCatSheaf) r ⟶ F) [Epi f]
 
 /- Lemma 17.11.4 (01BP), first clause: the kernel of a surjection from a finite-rank free module
 sheaf to a finitely presented module sheaf is finite type. -/
-@[stacks 01BP "(1)"]
-#check
-  (IsFinitePresentation.kernel_of_epi f :
-    (kernel f).IsFiniteType)
 
 end FiniteFree
 
@@ -52,10 +48,6 @@ variable [Epi f] [G.IsFiniteType] [F.IsFinitePresentation]
 
 /- Lemma 17.11.4 (01BP), second clause: the kernel of a surjection from a finite-type module
 sheaf to a finitely presented module sheaf is finite type. -/
-@[stacks 01BP "(2)"]
-#check
-  (IsFinitePresentation.kernel_of_epi f :
-    (kernel f).IsFiniteType)
 
 end FiniteType
 

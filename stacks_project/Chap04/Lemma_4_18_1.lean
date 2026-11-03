@@ -22,9 +22,6 @@ variable (hgen : (⊤ : MorphismProperty I).IsFinitelyGenerated)
 
 /- Lemma 4.18.1 (1): a finite-object category with finitely generated arrows admits one finite
 comparison category whose functor is both initial and final and preserves nonemptiness. -/
-@[stacks 05XU "finite initial-final reduction and nonemptiness comparison"]
-#check (MorphismProperty.IsFinitelyGenerated.existsReduction hgen :
-  Nonempty (FiniteInitialFinalReduction I))
 
 variable {C : Type uC} [Category.{vC} C]
 variable (R : FiniteInitialFinalReduction I) (M : I ⥤ C)

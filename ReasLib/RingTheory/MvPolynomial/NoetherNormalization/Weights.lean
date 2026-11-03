@@ -35,29 +35,6 @@ def DominatingWeights (g : MvPolynomial (Fin (n + 1)) R) (e : Fin n → ℕ) : P
 
 namespace DominatingWeights
 
-/-- A dominating weight system has nonempty polynomial support. -/
-theorem support_nonempty
-    {g : MvPolynomial (Fin (n + 1)) R} {e : Fin n → ℕ}
-    (he : DominatingWeights g e) :
-    g.support.Nonempty := sorry
-
-/-- Every non-last weight in a dominating system is positive. -/
-theorem positive
-    {g : MvPolynomial (Fin (n + 1)) R} {e : Fin n → ℕ}
-    (he : DominatingWeights g e) (i : Fin n) :
-    0 < e i := sorry
-
-/-- A nonempty finite polynomial support admits normalized weights dominating its pairwise
-coordinate spread. -/
-theorem exists_of_support_nonempty
-    (g : MvPolynomial (Fin (n + 1)) R) (hsupport : g.support.Nonempty) :
-    ∃ e : Fin n → ℕ, DominatingWeights g e := sorry
-
-/-- A nonzero polynomial admits normalized weights dominating the pairwise spread of its support. -/
-theorem exists_of_ne_zero
-    (g : MvPolynomial (Fin (n + 1)) R) (hg : g ≠ 0) :
-    ∃ e : Fin n → ℕ, DominatingWeights g e := sorry
-
 end DominatingWeights
 
 end MvPolynomial.NoetherNormalization

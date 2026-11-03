@@ -15,15 +15,3 @@ open SheafOfModules.RingedSite
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.meromorphicSectionPresheaf :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) (F : X.Modules),
-    PresheafOfModules.{u + 1}
-      (ringPresheaf (regularStructureSections X).localizationPresheaf))
-
-#check (AlgebraicGeometry.AlgebraicSpace.meromorphicSectionSheaf :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) (F : X.Modules),
-    ringedSiteModuleCategory.{u + 1, u, u + 1, u + 1}
-      (smallEtaleTopology X) (meromorphicFunctionSheaf X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.meromorphicSections :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) (F : X.Modules), Type (u + 1))

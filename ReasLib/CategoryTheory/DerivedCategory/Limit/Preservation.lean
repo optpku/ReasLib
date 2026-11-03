@@ -33,16 +33,4 @@ variable [Category.{v₂} B] [Abelian B]
 variable [HasDerivedCategory.{wA} A]
 variable [HasDerivedCategory.{wB} B]
 
-/-- Lemma 19.13.6 (Stacks 08U1): the canonical total right derived functor of an additive
-functor preserves sequential homotopy limits when the source is Grothendieck and the target has
-exact countable products. -/
-@[stacks 08U1]
-theorem preservesHomotopyLimit
-    (F : A ⥤ B) [F.Additive] [IsGrothendieckAbelian.{w} A]
-    [HasCountableProducts B] [CountableAB4Star B]
-    [PreservesLimitsOfShape (Discrete ℕ) F]
-    {Ksys : SequentialInverseSystem (DerivedCategory A)} {K : DerivedCategory A}
-    (hK : HomotopyLimit.IsOf Ksys K) :
-    HomotopyLimit.IsOf (Ksys ⋙ functor F) ((functor F).obj K) := sorry
-
 end CategoryTheory.Functor.RightDerived.KInjective

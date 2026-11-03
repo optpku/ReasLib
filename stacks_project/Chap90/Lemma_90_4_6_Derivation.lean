@@ -23,11 +23,3 @@ universe u
 variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
 
-#check (CompleteLocalAlgCat.Hom.mapDerivation :
-  ∀ {R S : CompleteLocalAlgCat Λ k} (f : CompleteLocalAlgCat.Hom R S),
-    Derivation Λ S.carrier k →ₗ[k] Derivation Λ R.carrier k)
-
-#check (CompleteLocalAlgCat.Hom.mapDerivation_apply :
-  ∀ {R S : CompleteLocalAlgCat Λ k} (f : CompleteLocalAlgCat.Hom R S)
-    (D : Derivation Λ S.carrier k) (x : R.carrier),
-    CompleteLocalAlgCat.Hom.mapDerivation f D x = D (f.hom x))

@@ -38,21 +38,6 @@ def IsSupported
   F.presheaf.map (Opens.infLELeft U (openComplement hZ)).op s =
     (F.presheaf.obj (op (U ⊓ openComplement hZ))).point
 
-/-- The image of the ambient kernel inclusion consists exactly of the pointed sections supported
-on `Z`. -/
-@[stacks 01B0 "kernel description of pointed sections with support"]
-theorem mem_range_inclusion_app_iff
-    (hZ : IsClosed Z) (F : X.Sheaf Pointed.{u}) (U : Opens X)
-    (s : F.presheaf.obj (op U)) :
-    s ∈ Set.range ((inclusion hZ F).1.app (op U)) ↔ IsSupported hZ F U s := sorry
-
-/-- The subobject view of the ambient kernel has the same sectionwise support criterion. -/
-theorem mem_range_subsheaf_arrow_app_iff
-    (hZ : IsClosed Z) (F : X.Sheaf Pointed.{u}) (U : Opens X)
-    (s : F.presheaf.obj (op U)) :
-    s ∈ Set.range ((subsheaf hZ F).arrow.1.app (op U)) ↔
-      IsSupported hZ F U s := sorry
-
 end TopCat.Sheaf.ClosedSubset.SectionsWithSupport.Pointed
 
 end

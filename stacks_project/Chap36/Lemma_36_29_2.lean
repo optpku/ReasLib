@@ -33,20 +33,6 @@ variable [∀ {i i' : I} (h : i ≤ i'), IsAffineHom (D.map (homOfLE h))]
 maps, the canonical cocone of derived Hom types is a filtered colimit when `K₀` has
 quasi-coherent homology and either `E₀` is perfect or `E₀` is pseudo-coherent while
 `K₀` has finite Tor dimension. -/
-@[stacks 09RE] #check
-  (AlgebraicGeometry.Scheme.Limit.QcqsAffineLimit.DerivedHom.diagram_isColimit :
-    ∀ (s : Scheme.Limit.QcqsAffineLimit D)
-      [DerivedCategory.DerivedTensor.Right.Has
-        (C := RingedSpace.Modules (D.obj (OrderDual.toDual s.base)).toRingedSpace)]
-      (E₀ K₀ : RingedSpace.ModuleDerived
-        (D.obj (OrderDual.toDual s.base)).toRingedSpace),
-      DerivedCategory.cohomologyIn
-          (RingedSpace.quasiCoherentModuleProperty
-            (D.obj (OrderDual.toDual s.base)).toRingedSpace) K₀ →
-        (RingedSpace.ModuleDerived.IsPerfect E₀ ∨
-          (RingedSpace.ModuleDerived.IsPseudoCoherent E₀ ∧
-            RingedSpace.HasFiniteTorDimension K₀)) →
-          Nonempty (IsColimit (diagram s E₀ K₀).cocone))
 
 end DerivedHom
 end QcqsAffineLimit

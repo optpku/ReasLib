@@ -22,7 +22,3 @@ corresponding ambient algebra structure.
 @[stacks 00UQ]
 #check @RingHom.FormallyEtale
 
-@[stacks 00UQ]
-#check @Algebra.FormallyEtale.iff_existsUnique_lift
-#check @Algebra.FormallyEtale.existsUnique_lift
-#check @Algebra.FormallyEtale.of_existsUnique_lift

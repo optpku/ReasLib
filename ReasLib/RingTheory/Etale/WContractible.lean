@@ -34,14 +34,4 @@ class IsWContractibleRing (A : Type u) [CommRing A] : Prop where
 
 namespace IsWContractibleRing
 
-/-- A separably closed field is w-contractible. -/
-instance instIsSepClosed {K : Type v} [Field K] [IsSepClosed K] :
-    IsWContractibleRing K := sorry
-
-/-- A faithfully flat weakly étale algebra over a w-contractible ring admits an
-`A`-algebra retraction. -/
-theorem nonempty_algHom {A : Type u} {B : Type v} [CommRing A] [CommRing B]
-    [Algebra A B] [IsWContractibleRing A] [Module.FaithfullyFlat A B]
-    [Algebra.WeaklyEtale A B] : Nonempty (B →ₐ[A] A) := sorry
-
 end IsWContractibleRing

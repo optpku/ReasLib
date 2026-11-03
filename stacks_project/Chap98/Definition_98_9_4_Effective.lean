@@ -25,23 +25,3 @@ noncomputable section
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidsOver.FormalObject.IsEffective :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S] {X : GroupoidsOver S},
-    GroupoidsOver.FormalObject X → Prop)
-
-#check (AlgebraicGeometry.GroupoidsOver.FormalObject.instIsEffective_obj :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S] {X : GroupoidsOver S}
-    (x : GroupoidsOver.CompleteLocalObject X),
-    GroupoidsOver.FormalObject.IsEffective ((GroupoidsOver.approximation X).obj x))
-
-#check (AlgebraicGeometry.GroupoidsOver.FormalObject.isEffective_iff :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S] {X : GroupoidsOver S}
-    {ξ : GroupoidsOver.FormalObject X},
-    GroupoidsOver.FormalObject.IsEffective ξ ↔ (GroupoidsOver.approximation X).essImage ξ)
-
-#check (AlgebraicGeometry.GroupoidsOver.FormalObject.isEffective_iff_exists :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S] {X : GroupoidsOver S}
-    {ξ : GroupoidsOver.FormalObject X},
-    GroupoidsOver.FormalObject.IsEffective ξ ↔
-      ∃ x : GroupoidsOver.CompleteLocalObject X,
-        Nonempty ((GroupoidsOver.approximation X).obj x ≅ ξ))

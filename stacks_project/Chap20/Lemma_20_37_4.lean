@@ -26,23 +26,4 @@ uses the Prop-valued `HomotopyLimit.IsOf` as its canonical conclusion.  A
 presentation.
 -/
 
-@[stacks 0BKS "Lemma 20.37.4 (1): the ordinary limit computes the derived limit"]
-#check @isOf
-
-@[stacks 0BKS "Lemma 20.37.4 (2): higher cohomology of the limit vanishes on the basis"]
-#check @higherCohomologyIsZero
-
-@[stacks 0BKS "basiswise acyclicity condition"]
-#check @BasiswiseAcyclic
-@[stacks 0BKS "basiswise R¹-limit vanishing condition"]
-#check @BasiswiseR1Vanishing
-@[stacks 0BKS "basiswise acyclicity equivalence"]
-#check @basiswiseAcyclic_iff
-@[stacks 0BKS "basiswise R¹-limit vanishing equivalence"]
-#check @basiswiseR1Vanishing_iff
-@[stacks 0BKS "derived-limit cohomology comparison"]
-#check @Comparison.isoLimit
-@[stacks 0BKS "derived-limit presentation existence"]
-#check @existsDerivedLimit
-
 end

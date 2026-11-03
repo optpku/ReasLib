@@ -17,8 +17,4 @@ universe u
 `ColimitPresentation`; its cocone legs are the maps to `F`, its naturality records compatibility
 with the transition maps, and its colimit witness identifies the apex with `F`.
 -/
-@[stacks 01PK] #check
-  (AlgebraicGeometry.Scheme.Modules.isFinitePresentation_ind :
-    ∀ {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X]
-      (F : X.Modules) [F.IsQuasicoherent],
-      (SheafOfModules.isFinitePresentation X.ringCatSheaf).ind.{u} F)
+

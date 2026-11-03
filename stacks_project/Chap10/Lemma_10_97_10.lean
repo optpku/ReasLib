@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.97.10: if `A` is `I`-adically complete and `A ⧸ I` is complete for the
 adic topology defined by the image of `J`, then `A` is `J`-adically complete. -/
-@[stacks 0DYC]
-#check @IsAdicComplete.of_quotient
+

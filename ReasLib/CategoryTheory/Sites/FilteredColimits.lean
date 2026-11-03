@@ -55,16 +55,6 @@ class HasCofinalRefinement (J : GrothendieckTopology C) (U : C) : Prop where
       (_ : 𝒱 ⟶ 𝒰) (_ : 𝒱.toPresieve.HasPairwisePullbacks),
       𝒱.toSieve ∈ J U ∧ pairwiseOverlaps J 𝒱
 
-/-- A finite quasi-compact-overlap refinement implies the ordinary finite-refinement property. -/
-instance (priority := 100) HasCofinalRefinement.toFiniteRefinement
-    [HasCofinalRefinement J U] :
-    HasFiniteRefinement J U := sorry
-
-/-- A finite quasi-compact-overlap refinement implies quasi-compactness of the object. -/
-theorem HasCofinalRefinement.quasiCompactObject
-    (hU : HasCofinalRefinement J U) :
-    J.QuasiCompactObject U := sorry
-
 end CategoryTheory.GrothendieckTopology
 
 namespace CategoryTheory
@@ -86,47 +76,6 @@ noncomputable abbrev comparison {A : Type z} [Category A]
 variable [HasWeakSheafify J (Type (max u v z))]
 variable [Small.{max u v z} I]
 variable [IsFiltered I]
-
-/-- Monic transition maps make the filtered-colimit comparison from local sections injective at
-every site object. -/
-theorem injective_of_mono (F : I ⥤ Sheaf J (Type (max u v z))) (U : C)
-    (hF : ∀ ⦃i j : I⦄ (f : i ⟶ j), Mono (F.map f)) :
-    Function.Injective (comparison F U) := sorry
-
-/-- Quasi-compactness makes the filtered-colimit comparison from local sections injective. -/
-theorem injective_of_quasiCompactObject
-    (F : I ⥤ Sheaf J (Type (max u v z))) (U : C) (hU : J.QuasiCompactObject U) :
-    Function.Injective (comparison F U) := sorry
-
-/-- Quasi-compactness and monic transition maps make the filtered-colimit comparison from local
-sections an isomorphism. -/
-theorem isIso_of_quasiCompactObject_of_mono
-    (F : I ⥤ Sheaf J (Type (max u v z))) (U : C) (hU : J.QuasiCompactObject U)
-    (hF : ∀ ⦃i j : I⦄ (f : i ⟶ j), Mono (F.map f)) :
-    IsIso (comparison F U) := sorry
-
-/-- Cofinal refinements with finite quasi-compact overlaps make the sections comparison
-bijective. -/
-@[stacks 00YQ "filtered colimit comparison from finite quasi-compact refinements"]
-theorem bijective_ofCofinalRefinement
-    (F : I ⥤ Sheaf J (Type (max u v z))) (U : C)
-    (hU : J.HasCofinalRefinement U) :
-    Function.Bijective (comparison F U) := sorry
-
-/-- The categorical `IsIso` form of the cofinal-refinement comparison theorem. -/
-@[stacks 0738 "isomorphism from finite quasi-compact refinements"]
-theorem isIso_ofCofinalRefinement
-    (F : I ⥤ Sheaf J (Type (max u v z))) (U : C)
-    (hU : J.HasCofinalRefinement U) :
-    IsIso (comparison F U) := sorry
-
-/-- Evaluation of set-valued sheaves at an object with finite quasi-compact-overlap refinements
-preserves filtered colimits.  No global sheafification hypothesis is part of this preservation
-statement: `PreservesFilteredColimits` is conditional on the relevant source colimit cocones. -/
-instance preservesFilteredColimits
-    (U : C) [J.HasCofinalRefinement U] :
-    PreservesFilteredColimits
-      ((sheafSections J (Type (max u v z))).obj (op U)) := sorry
 
 end Sites.FilteredColimitSections
 

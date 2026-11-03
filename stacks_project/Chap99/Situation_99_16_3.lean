@@ -25,6 +25,4 @@ over `T`. A morphism `(T, g, E) ⟶ (T', g', E')` is a pair `(h, φ)` where
 `h : T ⟶ T'` is a morphism of schemes over `B` and
 `φ : L(h')^* E' ≅ E` is an isomorphism in `D(𝒪_{X_T})`, where
 `h' : X_T ⟶ X_{T'}` is the base change of `h`. -/
-@[stacks 0DLE] #check (AlgebraicGeometry.AlgebraicSpace.Complexes.category :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    [Proper f] [Flat f] [FinitePresentation f], CategoryTheory.Cat.{u + 1, u + 1})
+

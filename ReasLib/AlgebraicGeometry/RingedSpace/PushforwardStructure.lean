@@ -42,11 +42,4 @@ abbrev lift (f : X ⟶ Y) : X ⟶ target f :=
     { base := f.hom.base
       c := 𝟙 _ }
 
-/-- The global section ring of `(Y, f_* 𝒪_X)` is canonically isomorphic to the global section
-ring of `X`. -/
-@[stacks 01F3 "global sections of the pushed-forward structure sheaf"]
-theorem globalSectionsRing_isIsomorphic (f : X ⟶ Y) :
-    IsIsomorphic (RingedSpace.globalSectionsRing (target f))
-      (RingedSpace.globalSectionsRing X) := sorry
-
 end AlgebraicGeometry.RingedSpace.Hom.PushforwardStructure

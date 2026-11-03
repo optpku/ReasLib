@@ -32,20 +32,6 @@ abbrev isCoherent (X : Scheme.{u}) : ObjectProperty (Scheme.QCoh X) :=
 
 namespace isCoherent
 
-/-- A quasicoherent module is in `isCoherent X` exactly when its underlying module sheaf is
-coherent. -/
-theorem mem_iff (X : Scheme.{u}) (F : Scheme.QCoh X) :
-    isCoherent X F ↔ F.obj.IsCoherent := sorry
-
-/-- On a locally Noetherian scheme, coherent quasicoherent modules form a Serre class. -/
-instance isSerreClass (X : Scheme.{u}) [IsLocallyNoetherian X] :
-    (isCoherent X).IsSerreClass := sorry
-
-/-- On a Noetherian scheme, epimorphisms onto coherent quasicoherent modules admit coherent
-subobjects that remain epimorphic. -/
-instance hasEpiLift (X : Scheme.{u}) [IsNoetherian X] :
-    (isCoherent X).HasEpiLift := sorry
-
 end isCoherent
 
 end AlgebraicGeometry.Scheme.QCoh

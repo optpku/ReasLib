@@ -25,10 +25,3 @@ open CategoryTheory
 
 universe u
 
-@[stacks 066J "Lemma 15.67.11"]
-#check fun {A B : Type u} [CommRing A] [CommRing B]
-    (f : A →+* B) (hf : f.Flat) (K : DerivedCategory (ModuleCat B)) (a b : ℤ)
-    (hK : DerivedCategory.HasTorAmplitudeIn (R := B) K a b) ↦
-  (DerivedCategory.HasTorAmplitudeIn.restrictScalars_of_flat f hf K hK :
-    DerivedCategory.HasTorAmplitudeIn (R := A)
-      ((ModuleCat.derivedRestrictionOfScalars f).obj K) a b)

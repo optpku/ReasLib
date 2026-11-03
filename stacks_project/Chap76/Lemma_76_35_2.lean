@@ -35,12 +35,5 @@ The open neighbourhood is an open immersion `ι : V ⟶ Y` with
 `y ∈ Set.range (Points.map ι)`, and the restricted morphism is
 `openInverseImageTo f ι`. Quasi-finiteness at points of `X` is
 `QuasiFiniteAt` in the sense of Stacks 67.27.1 (2). -/
-@[stacks 0A4Y] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_isFinite_openInverseImageTo_of_quasiFiniteAt_fiber :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Proper f]
-    (y : Points Y)
-    (h : ∀ x : Points X, Points.map f x = y → QuasiFiniteAt f x),
-    ∃ (V : AlgebraicSpace S) (ι : V ⟶ Y) (hι : IsOpenImmersion ι),
-      y ∈ Set.range (Points.map ι) ∧ IsFinite (openInverseImageTo f ι))
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -21,12 +21,4 @@ universe u
 
 namespace IsGenericPoint
 
-/-- On a scheme, for a closed subset `T`, generic points of irreducible components of `T` are the
-minimal specialization points of `T`. Closed subsets of schemes are sober, so these notions
-match; the unrestricted statement is false. -/
-theorem ofIrreducibleComponent_iff_mem_minimalSpecializationPoints
-    {Y : Scheme.{u}} {T : Set Y} {y : Y} (hT : IsClosed T) :
-    ofIrreducibleComponent y T ↔ y ∈ Y.minimalSpecializationPoints T :=
-  sorry
-
 end IsGenericPoint

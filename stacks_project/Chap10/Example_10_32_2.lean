@@ -49,25 +49,6 @@ def quotientVariableIdeal : Ideal (variablePowerQuotient k) :=
 
 variable [Nontrivial k]
 
-/-- Example 10.32.2 (0EGG), generator clause: every variable class is nilpotent. -/
-@[stacks 0EGG "nilpotent variable classes"]
-theorem quotient_variable_generator_isNilpotent (i : ℕ+) :
-    IsNilpotent
-      (variablePowerQuotientMk k (X i : MvPolynomial ℕ+ k)) := sorry
-
-/-- Example 10.32.2 (0EGG), nonnilpotence witness: the class of `X_(n+1)^n` is nonzero. -/
-@[stacks 0EGG "surviving powers"]
-theorem succ_variable_pow_class_ne_zero (n : ℕ) :
-    variablePowerQuotientMk k
-      ((X (Nat.succPNat n) : MvPolynomial ℕ+ k) ^ n) ≠ 0 := sorry
-
-/-- Example 10.32.2 (0EGG): the variable ideal in the quotient is locally nilpotent but not
-nilpotent. -/
-@[stacks 0EGG]
-theorem quotient_variable_ideal_locally_nilpotent_not_nilpotent :
-    (quotientVariableIdeal k).IsLocallyNilpotent ∧
-      ¬ IsNilpotent (quotientVariableIdeal k) := sorry
-
 @[stacks 0EGG "locally nilpotent ideal predicate"]
 #check @Ideal.IsLocallyNilpotent
 

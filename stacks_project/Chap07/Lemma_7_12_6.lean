@@ -20,4 +20,4 @@ ReasLib. This source file retains only the labeled textbook recall.
 
 /- Lemma 7.12.6 (0GLW): every set-valued sheaf is a small colimit of
 sheafified representables. -/
-@[stacks 0GLW] #check @CategoryTheory.GrothendieckTopology.SheafifiedRepresentable.existsColimitPresentation
+

@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.ModuleDerived.IsMPseudoCoherentOver
 
-/-- A locally bounded-above complex whose term in degree `i` is relatively
-`(m - i)`-pseudo-coherent has relatively `m`-pseudo-coherent derived realization. -/
-theorem of_locallyBoundedAbove_of_termwise {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (K : CochainComplex X.Modules ℤ) (m : ℤ)
-    (hK : RingedSpace.CochainComplex.IsLocallyBoundedAbove K)
-    (hterm : ∀ i : ℤ, (K.X i).IsMPseudoCoherentOver f (m - i)) :
-    IsMPseudoCoherentOver f (DerivedCategory.Q.obj K) m := sorry
-
 end AlgebraicGeometry.Scheme.ModuleDerived.IsMPseudoCoherentOver

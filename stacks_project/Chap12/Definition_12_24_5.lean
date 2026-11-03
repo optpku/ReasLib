@@ -34,14 +34,8 @@ variable [HasImages 𝒜] [CategoryWithHomology 𝒜]
 
 /- Definition 12.24.5: the `p`-th stage of the decreasing filtration on
 `K.underlying.homology n` is `imageSubobject (K.cohomologyMap p n)`. -/
-@[stacks 012P]
-#check (FilteredComplex.inducedCohomologyFiltration :
-  ∀ (K : FilteredComplex 𝒜) (n : ℤ), DecreasingFiltration (K.underlying.homology n))
 
 #check FilteredComplex.cohomologyMap
-#check FilteredComplex.cohomologyMap_factorization
-#check FilteredComplex.cohomologyMap_naturality
-#check FilteredComplex.inducedCohomologyFiltration_obj
 
 end
 

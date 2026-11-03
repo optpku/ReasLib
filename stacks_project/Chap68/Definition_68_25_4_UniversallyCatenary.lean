@@ -28,28 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.UniversallyCatenary :
-  ∀ {S : Scheme.{u}}, AlgebraicSpace S → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.universallyCatenary_iff :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    UniversallyCatenary X ↔
-      IsLocallyNoetherian X ∧ IsDecent X ∧
-        ∀ {Y : AlgebraicSpace S} (f : Y ⟶ X),
-          LocallyOfFiniteType f → IsDecent Y → IsCatenary Y)
-
-#check (AlgebraicGeometry.AlgebraicSpace.instIsCatenary :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [UniversallyCatenary X],
-    IsCatenary X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.instUniversallyCatenary_ofOver :
-  ∀ {S : Scheme.{u}} (T : Over S) [AlgebraicGeometry.UniversallyCatenary T.left],
-    UniversallyCatenary (ofOver T))
-
-#check (AlgebraicGeometry.AlgebraicSpace.universallyCatenary_iff_quasiSeparated :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsLocallyNoetherian X] [IsDecent X],
-    UniversallyCatenary X ↔
-      ∀ {Y : AlgebraicSpace S} (f : Y ⟶ X),
-        LocallyOfFiniteType f → IsQuasiSeparated Y → IsCatenary Y)
-
 end AlgebraicGeometry.AlgebraicSpace

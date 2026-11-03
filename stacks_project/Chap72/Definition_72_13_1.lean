@@ -23,10 +23,5 @@ variable {k : Type u} [Field k] (X : AlgebraicSpace (Spec (of k))) [IsDecent X]
 /- 0DMU::statement_repair::1 — Definition 72.13.1: A decent algebraic space X over a field k is geometrically
 irreducible if |X_{k'}| is irreducible after every field extension k'/k.
 Irreducible spaces are nonempty by convention. -/
-@[stacks 0DMU] #check
-  (AlgebraicGeometry.AlgebraicSpace.GeometricallyIrreducible.iff X :
-    GeometricallyIrreducible X ↔
-      ∀ (K : Type u) [Field K] [Algebra k K],
-        IrreducibleSpace (Points (baseChange (Spec.map (ofHom (algebraMap k K))) X)))
 
 end

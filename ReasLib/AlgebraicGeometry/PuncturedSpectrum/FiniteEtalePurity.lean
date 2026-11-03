@@ -92,32 +92,4 @@ theorem hasPurityAtMaximalsAway_iff :
       ∀ (p : Ideal (Localization.Away (f : A))) [p.IsPrime],
         p.IsMaximal → HasPurity (Localization.AtPrime p) := Iff.rfl
 
-/-- For a Noetherian local ring admitting a dualizing complex and complete along
-an element of its maximal ideal, finite étale restriction to the principal-quotient
-punctured spectrum is essentially surjective if the neighborhood alternative
-holds and every maximal localization away from the element satisfies purity. -/
-instance finiteEtaleBaseChange_essSurj_of_dualizing_complete_purity
-    [Fact (∃ K : DerivedCategory (ModuleCat.{u} A), K.IsDualizing)]
-    [IsAdicComplete (principalIdeal (f : A)) A]
-    [Fact (dualizingCompleteNeighborhoodAlternative f)]
-    [Fact (hasPurityAtMaximalsAway f)] :
-    (Scheme.finiteEtaleBaseChange (principalQuotientMap f)).EssSurj := sorry
-
-/-- For a Noetherian local ring complete along a regular element of its maximal
-ideal, finite étale restriction to the principal-quotient punctured spectrum is
-essentially surjective if the first two local cohomology modules of the
-principal quotient are finite over the ring and every maximal localization
-away from the element satisfies purity. -/
-instance finiteEtaleBaseChange_essSurj_of_complete_localCohomology_purity
-    [IsAdicComplete (principalIdeal (f : A)) A]
-    [Fact (IsRegular (f : A))]
-    [Module.Finite A
-      ((localCohomology (maximalIdeal A) 1).obj
-        (ModuleCat.of A (A ⧸ principalIdeal (f : A))))]
-    [Module.Finite A
-      ((localCohomology (maximalIdeal A) 2).obj
-        (ModuleCat.of A (A ⧸ principalIdeal (f : A))))]
-    [Fact (hasPurityAtMaximalsAway f)] :
-    (Scheme.finiteEtaleBaseChange (principalQuotientMap f)).EssSurj := sorry
-
 end AlgebraicGeometry.PuncturedSpectrum

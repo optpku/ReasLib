@@ -24,7 +24,6 @@ variable (S : ShortComplex.SnakeInput C)
 
 /- Lemma 12.5.17 (1): the characteristic pullback-pushout square uniquely determines the
 connecting morphism. -/
-@[stacks 010H] #check S.eq_δ_iff
 
 /- A snake input has a canonical connecting morphism from the third
 kernel object to the first cokernel object. -/

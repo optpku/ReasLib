@@ -30,21 +30,6 @@ namespace AlgebraicGeometry.RingedSpace.ModuleDerived
 
 variable {X : RingedSpace.{u}}
 
-/-- Stacks 09J3 (1): pseudo-coherence bounds add under the canonical derived tensor product. -/
-@[stacks 09J3 "ringed-space m-pseudo-coherent tensor closure"]
-theorem IsMPseudoCoherent.tensor
-    {K L : ModuleDerived X} {n m a b : ℤ}
-    (hK : IsMPseudoCoherent K n) (hKLE : K.IsLE a)
-    (hL : IsMPseudoCoherent L m) (hLLE : L.IsLE b) :
-    IsMPseudoCoherent (K ⊗^L L) (max (m + a) (n + b)) := sorry
-
-/-- Stacks 09J3 (2): pseudo-coherent derived modules are closed under derived tensor. -/
-@[stacks 09J3 "ringed-space pseudo-coherent tensor closure"]
-theorem IsPseudoCoherent.tensor
-    {K L : ModuleDerived X}
-    (hK : IsPseudoCoherent K) (hL : IsPseudoCoherent L) :
-    IsPseudoCoherent (K ⊗^L L) := sorry
-
 end AlgebraicGeometry.RingedSpace.ModuleDerived
 
 end

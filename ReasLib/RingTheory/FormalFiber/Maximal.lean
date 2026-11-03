@@ -25,23 +25,4 @@ universe u
 
 namespace IsPRing
 
-/-- For a Noetherian ring and a property stable under regular ascent and faithfully flat descent,
-the `P`-ring condition is detected by formal fibers at maximal localizations. -/
-@[stacks 0BIU "maximal-local criterion for P-rings"]
-theorem iff_forall_maximal_holdsOnFormalFibers
-    (P : FieldAlgebraProperty.{u, u}) [P.RegularFiberAscent] [P.FaithfullyFlatDescent]
-    (R : Type u) [CommRing R] [IsNoetherianRing R] :
-    IsPRing P R ↔
-      ∀ m : MaximalSpectrum R,
-        P.HoldsOnFormalFibers (Localization.AtPrime m.asIdeal) := sorry
-
-/-- At a maximal ideal, the localized ring is a `P`-ring exactly when its own formal fibers
-have `P`, provided `P` has the ascent and descent laws used by the maximal-local criterion. -/
-@[stacks 0BIU "maximal localization criterion for P-rings"]
-theorem localizationAtMaximal_iff_holdsOnFormalFibers
-    (P : FieldAlgebraProperty.{u, u}) [P.RegularFiberAscent] [P.FaithfullyFlatDescent]
-    (R : Type u) [CommRing R] [IsNoetherianRing R] (m : MaximalSpectrum R) :
-    IsPRing P (Localization.AtPrime m.asIdeal) ↔
-      P.HoldsOnFormalFibers (Localization.AtPrime m.asIdeal) := sorry
-
 end IsPRing

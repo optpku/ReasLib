@@ -51,27 +51,11 @@ def forget : FilteredObject C ⥤ C where
   obj X := X.obj
   map f := f.hom
 
-/-- Evaluating the forgetful functor on a filtered object gives its underlying object. -/
-@[simp]
-theorem forget_obj (X : FilteredObject C) : forget.obj X = X.obj := sorry
-
-/-- Evaluating the forgetful functor on a filtered morphism gives its underlying morphism. -/
-@[simp]
-theorem forget_map {X Y : FilteredObject C} (f : X ⟶ Y) : forget.map f = f.hom := sorry
-
 /-- The forgetful functor from filtered objects is faithful. -/
 @[instance] theorem forget_faithful : Functor.Faithful (forget (C := C)) :=
   { map_injective := fun {_ _} _ _ h => FilteredObject.Hom.ext h }
 
 variable {X Y : FilteredObject C}
-
-/-- A filtered morphism is an epimorphism if its underlying morphism is an epimorphism. -/
-@[instance] theorem epi_of_epi_hom (f : X ⟶ Y) [Epi f.hom] : Epi f :=
-  (forget : FilteredObject C ⥤ C).epi_of_epi_map (by simpa)
-
-/-- A filtered morphism is a monomorphism if its underlying morphism is a monomorphism. -/
-@[instance] theorem mono_of_mono_hom (f : X ⟶ Y) [Mono f.hom] : Mono f :=
-  (forget : FilteredObject C ⥤ C).mono_of_mono_map (by simpa)
 
 end FilteredObject
 

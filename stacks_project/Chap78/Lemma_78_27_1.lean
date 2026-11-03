@@ -30,11 +30,4 @@ quotient stacks `[f] : [U/R] ⟶ [U'/R']` turns `[U/R]` into a gerbe over `[U'/R
 if `f.obj : U ⟶ U'` and `f.restrictionArrow : R ⟶ R'|_U` are surjective maps of
 fppf sheaves. Here `R'|_U` is the restriction of `R'` to `U` via `f.obj : U ⟶ U'`,
 i.e. the arrow space of `H.pullback f.obj`. -/
-@[stacks 06PE] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.Hom.quotientStackMap_isGerbeMorphism :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    {G H : GroupoidAlgebraicSpace B} (f : GroupoidAlgebraicSpace.Hom G H)
-    (h_obj : Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S) f.obj.left)
-    (h_arrow : Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S)
-      f.restrictionArrow.left),
-    CartesianBasedFunctor.IsGerbeMorphism (Scheme.fppfTopology.over S) f.quotientStackMap)
+

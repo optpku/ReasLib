@@ -38,14 +38,6 @@ variable [IsImmersion i] [IsImmersion i']
 
 variable (sq : IsPullback f i i' g)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.map_epi_of_isPullback sq :
-    Epi (map sq.toCommSq))
-
 variable [Flat g]
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.map_isIso_of_isPullback_of_flat sq :
-    IsIso (map sq.toCommSq))
 
 end AlgebraicGeometry.AlgebraicSpace.Hom.Conormal

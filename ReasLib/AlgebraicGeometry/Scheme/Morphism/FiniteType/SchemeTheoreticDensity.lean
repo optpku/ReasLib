@@ -27,15 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.FiniteType
 
-/-- If an open subscheme is scheme-theoretically dense in the generic fiber of a finite-type
-morphism to an irreducible scheme, it is scheme-theoretically dense in every fiber over some
-nonempty open subscheme of the target. -/
-@[stacks 0573]
-theorem exists_open_schemeTheoreticallyDense_fiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [FiniteType f] [IrreducibleSpace Y]
-    (U : X.Opens)
-    (hη : schemeTheoreticallyDense ((f.fiberι (genericPoint Y)) ⁻¹ᵁ U)) :
-    ∃ V : Y.Opens, Nonempty V ∧
-      ∀ y : Y, y ∈ V → schemeTheoreticallyDense ((f.fiberι y) ⁻¹ᵁ U) := sorry
-
 end AlgebraicGeometry.Scheme.Hom.FiniteType

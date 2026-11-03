@@ -32,11 +32,6 @@ variable {X : Scheme.{u}} {I : X.IdealSheafData}
 
 namespace Blowup
 
-/-- The canonical morphism from the exceptional ideal sheaf of a blowup to its first Rees twist
-is an isomorphism. -/
-theorem exceptionalIdealToTwistOne_isIso (π : Blowup X I) :
-    IsIso π.reesPresentation.exceptionalIdealToTwistOne := sorry
-
 end Blowup
 
 end

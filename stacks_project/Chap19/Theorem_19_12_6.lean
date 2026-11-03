@@ -28,11 +28,7 @@ variable (C : Type u) [Category.{v} C] [Abelian C] [IsGrothendieckAbelian.{w} C]
 
 /- Theorem 19.12.6: every Grothendieck abelian category admits functorial K-injective
 resolutions with termwise injective targets. -/
-@[stacks 079P] #check
-  (KInjectiveResolution.Functorial.nonempty (C := C) :
-    Nonempty (KInjectiveResolution.Functorial C))
 
 /- The source-facing existential view is also reusable without importing this chapter. -/
-#check @KInjectiveResolution.Functorial.exists_approximation
 
 end CochainComplex

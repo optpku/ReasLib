@@ -30,29 +30,6 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}} (X : AlgebraicSpace S)
-variable [IsLocallyNoetherian X] [IsIntegral X]
-
-/-- The canonical comparison homomorphism from the Picard group of a locally
-Noetherian integral algebraic space to its Weil divisor class group, sending the
-class of an invertible module to its Weil divisor class. -/
-noncomputable def picardToWeilDivisorClassGroup :
-    X.PicardGroup →+ WeilDivisorClassGroup X :=
-  AddMonoidHom.mk' (fun x ↦ invertibleModuleWeilDivisorClass (PicardGroup.repr x))
-    sorry
-
-/-- The comparison homomorphism evaluates on a Picard class as the Weil divisor
-class of the chosen representative. -/
-theorem picardToWeilDivisorClassGroup_repr (x : X.PicardGroup) :
-    picardToWeilDivisorClassGroup X x =
-      invertibleModuleWeilDivisorClass (PicardGroup.repr x) :=
-  rfl
-
-/-- The comparison homomorphism assigns to an invertible module its Weil divisor
-class. -/
-theorem picardToWeilDivisorClassGroup_picardClass
-    (L : X.Modules) [isInvertibleObject L] :
-    picardToWeilDivisorClassGroup X (Modules.picardClass L) =
-      invertibleModuleWeilDivisorClass L :=
-  sorry
+variable [IsLocallyNoetherian X] 
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -29,22 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An algebraic space contains a quasi-compact dense open subscheme with respect to a canonical
-topology on its point space. -/
-def HasQuasiCompactDenseOpenSubscheme {S : Scheme.{u}} (X : AlgebraicSpace S) : Prop :=
-  ∃ (τ : TopologicalSpace (Points X)),
-    IsPointsTopology X τ ∧
-      ∃ (T : Over S) (ι : ofOver T ⟶ X),
-        (MorphismProperty.over (@AlgebraicGeometry.IsOpenImmersion)).presheaf ι ∧
-          IsQuasiCompact (ofOver T) ∧
-          @Dense (Points X) τ (Set.range (Points.map ι))
-
-/-- There exists a quasi-compact and quasi-separated algebraic space with no quasi-compact dense
-open subscheme (Stacks Project, Tag 087I). -/
-theorem exists_no_quasiCompact_dense_open :
-    ∃ (k : Type u) (_ : Field k) (X : AlgebraicSpace (Spec (CommRingCat.of k))),
-      IsQuasiCompact X ∧ IsQuasiSeparated X ∧
-        ¬ HasQuasiCompactDenseOpenSubscheme X :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

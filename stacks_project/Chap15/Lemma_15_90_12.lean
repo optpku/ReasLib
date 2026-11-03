@@ -22,8 +22,4 @@ flat quotient-preserving hypotheses.
 
 /- Lemma 15.90.12 (Stacks 05EM): for a finite principal-open family, flatness and bijectivity on
 the quotient by the cover ideal make `H⁰` a left quasi-inverse to canonical formal gluing. -/
-@[stacks 05EM] #check
-  @LocalizedModule.Away.FormalGluing.h0LeftQuasiInverseIso_of_flat_of_quotientMap_bijective
 
-#check @LocalizedModule.Away.FormalGluing.h0Unit_bijective_of_flat_of_quotientMap_bijective
-#check @LocalizedModule.Away.FormalGluing.h0UnitCompNatIso_of_flat_of_quotientMap_bijective

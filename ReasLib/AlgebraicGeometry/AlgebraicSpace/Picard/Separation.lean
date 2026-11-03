@@ -29,9 +29,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Picard
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- For a flat, proper morphism `f : X ⟶ B` of finite presentation, the
-Picard stack structure morphism over `B` is quasi-separated. -/
-instance toBase.quasiSeparated (f : X ⟶ B) [Flat f] [FinitePresentation f]
-    [Proper f] : CohStack.Hom.QuasiSeparated (toBase f) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Picard

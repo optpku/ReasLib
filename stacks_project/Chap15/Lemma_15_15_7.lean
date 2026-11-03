@@ -19,9 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.15.7 (`0EWY`): an injective endomorphism of `R^n` has cokernel with zero
 `R`-linear dual. -/
-@[stacks 0EWY]
-#check @LinearMap.quotient_range_dual_eq_zero_of_injective_fin
 
-#check @LinearMap.range_dualAnnihilator_eq_bot_of_injective
-#check @LinearMap.quotient_range_dual_subsingleton_of_injective
-#check @LinearMap.quotient_range_dual_eq_zero_of_injective

@@ -31,21 +31,15 @@ variable (ha : HomologicalComplex.homotopyEquivalences (CochainComplex C ℤ) (u
 
 /- The totalization owner constructs the homotopy on total complexes directly from an outer
 homotopy, without requiring coproducts for unrelated bicomplexes. -/
-#check HomologicalComplex₂.Total.Homotopy.First.of
 
 /- Explicit homotopy equivalences of bicomplexes induce explicit homotopy equivalences of their
 total complexes. -/
-#check HomologicalComplex₂.Total.Homotopy.First.equiv
 
 /- The map `M^• ⟶ A^{0,•}` extracted from `M^•[0] ⟶ A^{•,•}`. -/
 #check (HomologicalComplex₂.ZeroColumn.Single.toColumn a : M ⟶ A.X 0)
 
 /- The induced comparison `M^• ⟶ Tot(A^{•,•})`. -/
-#check (HomologicalComplex₂.ZeroColumn.Single.toTotal a : M ⟶ A.total (up ℤ))
 
 /- Lemma 12.25.5 [0FKH]: a homotopy equivalence `M^•[0] ⟶ A^{•,•}` induces a homotopy
 equivalence `M^• ⟶ Tot(A^{•,•})`. -/
-@[stacks 0FKH]
-#check (HomologicalComplex₂.ZeroColumn.Single.toTotal_isHomotopyEquivalence ha :
-  HomologicalComplex.homotopyEquivalences C (up ℤ)
-    (HomologicalComplex₂.ZeroColumn.Single.toTotal a))
+

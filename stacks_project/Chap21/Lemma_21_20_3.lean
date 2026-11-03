@@ -22,12 +22,4 @@ corresponding cohomology module sheaf.
 
 /- Lemma 21.20.3 (0BKV): sheafification of `U ↦ H^q(U, K)` is the underlying additive
 sheaf of `𝓗^q(K)`. -/
-@[stacks 0BKV]
-#check @RingedSite.Hom.ModuleDerived.sheafification_cohomologyPresheaf_isomorphic_underlyingCohomologySheaf
 
-#check @RingedSite.Hom.ModuleDerived.underlyingPresheafDerived
-#check @RingedSite.Hom.ModuleDerived.cohomologyPresheaf
-#check @RingedSite.Hom.ModuleDerived.cohomologyOverObject
-#check @RingedSite.Hom.ModuleDerived.cohomologySheaf
-#check @RingedSite.Hom.ModuleDerived.cohomologySheafMap
-#check @RingedSite.Hom.ModuleDerived.underlyingCohomologySheaf

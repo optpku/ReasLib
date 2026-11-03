@@ -25,17 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.HomStack
 
-/-- The classifying stack `[S / A]` of a group scheme `A` over `S`, as the
-quotient stack of the trivial action of `A` on `S`. This is the stack of fppf
-`A`-torsors, pinned to `GroupoidsOver S`. -/
-def classifyingTorsors {S : Scheme.{u}} (A : GroupScheme S) : GroupoidsOver S :=
-  GroupoidAlgebraicSpace.SmallQuotient.quotientStack
-      (GroupoidAlgebraicSpace.ofScheme (ofAction A (trivialAction A)))
-
-/-- `classifyingTorsors A` is the quotient stack of the trivial action of `A`. -/
-theorem classifyingTorsors_eq {S : Scheme.{u}} (A : GroupScheme S) :
-    classifyingTorsors A =
-      GroupoidAlgebraicSpace.SmallQuotient.quotientStack
-      (GroupoidAlgebraicSpace.ofScheme (ofAction A (trivialAction A))) := rfl
-
 end AlgebraicGeometry.HomStack

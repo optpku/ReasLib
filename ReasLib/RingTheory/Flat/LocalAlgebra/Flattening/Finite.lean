@@ -24,9 +24,4 @@ variable [IsLocalHom (algebraMap B C)] [Module.Finite B C]
 variable [AddCommGroup M] [Module B M]
 variable [AddCommGroup N] [Module C N] [Module B N] [IsScalarTower B C N]
 
-/-- If `B → C` is a finite local map of local `A`-algebras and `M ≃ₗ[B] N`,
-then the flattening functors associated to `(B, M)` and `(C, N)` are equal. -/
-theorem functor_eq_of_linearEquiv (e : M ≃ₗ[B] N) :
-    functor A B M = functor A C N := sorry
-
 end LocalAlgCat.Flattening

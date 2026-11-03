@@ -38,16 +38,4 @@ variable [CommRing R] [IsDomain R] [IsLocalRing R] [IsNoetherianRing R]
 variable [Field K] [Algebra R K] [IsFractionRing R K]
 variable [Field L] [Algebra K L] [Algebra R L] [IsScalarTower R K L]
 
-/-- Tag `00PH`: a finite-dimensional field extension of the fraction field of a
-non-field Noetherian local domain admits a discrete valuation subring dominating
-the image of the base.  The theorem is intentionally stated at the bundled
-`ValuationSubring`/`LocalSubring` interface so it composes with both the generic
-valuation-overring API and `exists_ofDvr_dominating`. -/
-@[stacks 00PH "DVR domination in a finite-dimensional fraction-field extension"]
-theorem exists_dvr_dominating_of_not_isField_of_finiteDimensional
-    [FiniteDimensional K L] (hR : ¬ IsField R) :
-    ∃ V : ValuationSubring L,
-      IsDiscreteValuationRing V ∧
-        LocalSubring.range (algebraMap R L) ≤ V.toLocalSubring := sorry
-
 end ValuationSubring

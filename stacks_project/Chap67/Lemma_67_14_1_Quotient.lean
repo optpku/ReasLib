@@ -20,13 +20,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.quotientByIdealComparison :
-  ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X) (F : X.Modules),
-    Modules.quotientByIdeal (Hom.idealSheafSubobject i) F ⟶
-      (Modules.pushforward i).obj ((Modules.pullback i).obj F))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.π_comp_comparison :
-  ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X) (F : X.Modules),
-    Modules.quotientByIdeal.π (Hom.idealSheafSubobject i) F ≫
-        Modules.quotientByIdealComparison i F =
-      (Modules.pullbackPushforwardAdjunction i).unit.app F)

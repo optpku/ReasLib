@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.163.7 [stacks 033B]: canonical recall that a smooth algebra over a
 reduced ring is reduced. -/
-@[stacks 033B]
-#check @Algebra.Smooth.isReduced_of_reduced
+

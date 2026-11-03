@@ -35,17 +35,4 @@ class HCovering (family : ι → Over T) : Prop where
   toPhCovering :
     AlgebraicGeometry.PhCovering (fun i ↦ (family i).left) (fun i ↦ (family i).hom)
 
-/-- The defining characterization of an h covering family. -/
-theorem hCovering_iff (family : ι → Over T) :
-    HCovering family ↔
-      (∀ i, LocallyOfFinitePresentation (family i).hom) ∧
-        AlgebraicGeometry.PhCovering
-          (fun i ↦ (family i).left) (fun i ↦ (family i).hom) := sorry
-
-/-- An h covering supplies local finite presentation and the `PhCovering` property. -/
-theorem HCovering.source_spec {family : ι → Over T} (hfamily : HCovering family) :
-    (∀ i, LocallyOfFinitePresentation (family i).hom) ∧
-      AlgebraicGeometry.PhCovering
-        (fun i ↦ (family i).left) (fun i ↦ (family i).hom) := sorry
-
 end AlgebraicGeometry.Scheme

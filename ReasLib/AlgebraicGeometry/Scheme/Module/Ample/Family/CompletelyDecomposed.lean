@@ -18,12 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules.AmpleFamily
 
-/-- Every quasi-compact, quasi-separated scheme admits a finite-presentation, proper,
-completely decomposed morphism from a scheme carrying an ample family of invertible modules. -/
-theorem exists_proper_completelyDecomposed
-    {X : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : Scheme.Hom.FinitePresentation f)
-      (_ : IsProper f) (_ : Scheme.Hom.CompletelyDecomposed f)
-      (ι : Type u) (L : ι → Y.Modules), AmpleFamily L := sorry
-
 end AlgebraicGeometry.Scheme.Modules.AmpleFamily

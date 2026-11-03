@@ -34,18 +34,3 @@ open AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.OpenSubspace.fromOpens :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S},
-    TopologicalSpace.Opens (Points X) → OpenSubspace X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsAdmissibleBlowup :
-  ∀ {S : Scheme.{u}} {X X' : AlgebraicSpace S},
-    OpenSubspace X → (X' ⟶ X) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.isAdmissibleBlowup_iff :
-  ∀ {S : Scheme.{u}} {X X' : AlgebraicSpace S}
-    (U : OpenSubspace X) (f : X' ⟶ X),
-    IsAdmissibleBlowup U f ↔
-      ∃ Z : ClosedSubspace X,
-        IsBlowup f Z ∧ FinitePresentation Z.ι ∧ Disjoint Z.pointsSet U.pointsSet)
-

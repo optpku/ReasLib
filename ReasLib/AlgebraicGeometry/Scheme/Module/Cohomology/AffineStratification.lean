@@ -25,10 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.FiniteAffineStratification
 
-/-- The cohomology of a quasi-coherent module on a nonempty quasi-compact quasi-separated scheme
-vanishes in every degree strictly above the scheme's affine stratification number. -/
-theorem cohomology_isZero_of_number_lt {X : Scheme.{u}} [Nonempty X] [CompactSpace X]
-    [QuasiSeparatedSpace X] (ℱ : X.Modules) [ℱ.IsQuasicoherent] (p : ℕ)
-    (hp : number X < p) : IsZero (Scheme.Modules.cohomology ℱ p) := sorry
-
 end AlgebraicGeometry.Scheme.FiniteAffineStratification

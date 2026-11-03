@@ -22,17 +22,4 @@ open AlgebraicGeometry.Scheme.Etale
 closed image induces a canonical bijection of the corresponding supported
 sections. The comparison is restriction when the inverse-image support equals
 the original closed image. -/
-@[stacks 0F6F] #check (AlgebraicGeometry.Scheme.Etale.abelianSheafSectionsSupportedInAddEquiv :
-  ∀ {X : Scheme.{u}} (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u})
-    {U U' : X.Etale} (φ : U' ⟶ U) {Z' : Scheme.{u}} (ι : Z' ⟶ U'.left)
-    [IsClosedImmersion ι] [IsClosedImmersion (ι ≫ φ.left)],
-    abelianSheafSectionsSupportedIn F U (Set.range (ι ≫ φ.left)) ≃+
-      abelianSheafSectionsSupportedIn F U' (Set.range ι))
 
-#check (AlgebraicGeometry.Scheme.Etale.abelianSheafSectionsSupportedInAddEquiv_apply_of_preimage_eq :
-  ∀ {X : Scheme.{u}} (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u})
-    {U U' : X.Etale} (φ : U' ⟶ U) {Z' : Scheme.{u}} (ι : Z' ⟶ U'.left)
-    [IsClosedImmersion ι] [IsClosedImmersion (ι ≫ φ.left)]
-    (h_preimage : φ.left ⁻¹' Set.range (ι ≫ φ.left) = Set.range ι)
-    (σ : abelianSheafSectionsSupportedIn F U (Set.range (ι ≫ φ.left))),
-    (abelianSheafSectionsSupportedInAddEquiv F φ ι σ).val = F.1.map φ.op σ.val)

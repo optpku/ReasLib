@@ -46,16 +46,6 @@ noncomputable def lift (h : HasLiftingProperty i p) (sq : CommSq f i p g) : B �
 
 namespace lift
 
-/-- The chosen diagonal lift factors the top map through the left map of the square. -/
-@[reassoc (attr := simp), stacks 08NL "left factorization of the chosen lift"]
-theorem fac_left (h : HasLiftingProperty i p) (sq : CommSq f i p g) :
-    i ≫ h.lift sq = f := sorry
-
-/-- The chosen diagonal lift factors the bottom map through the right map of the square. -/
-@[reassoc (attr := simp), stacks 08NL "right factorization of the chosen lift"]
-theorem fac_right (h : HasLiftingProperty i p) (sq : CommSq f i p g) :
-    h.lift sq ≫ p = g := sorry
-
 end lift
 
 end HasLiftingProperty

@@ -49,46 +49,4 @@ def projection (f : M →ₗ[R] N) (q : Submodule R N) :
     N ⧸ q →ₗ[R] N ⧸ (q ⊔ LinearMap.range f) :=
   Submodule.factor le_sup_left
 
-/-- The quotient-sequence inclusion sends the class of `m` to the class of `f m`. -/
-@[simp, stacks 0G1N "general quotient-sequence inclusion formula"]
-theorem inclusion_mk (f : M →ₗ[R] N) (q : Submodule R N) (m : M) :
-    inclusion f q (Submodule.Quotient.mk m) = Submodule.Quotient.mk (f m) := sorry
-
-/-- The terminal quotient projection preserves representatives. -/
-@[simp, stacks 0G1N "general quotient-sequence projection formula"]
-theorem projection_mk (f : M →ₗ[R] N) (q : Submodule R N) (n : N) :
-    projection f q (Submodule.Quotient.mk n) = Submodule.Quotient.mk n := sorry
-
-/-- The two maps in the quotient sequence compose to zero. -/
-@[stacks 0G1N "general quotient-sequence complex relation"]
-theorem projection_comp_inclusion (f : M →ₗ[R] N) (q : Submodule R N) :
-    (projection f q).comp (inclusion f q) = 0 := sorry
-
-/-- The `ModuleCat` short complex associated to a linear map and a target submodule. -/
-@[stacks 0G1N "general quotient short complex"]
-def shortComplex (f : M →ₗ[R] N) (q : Submodule R N) :
-    ShortComplex (ModuleCat.{v} R) :=
-  ModuleCat.shortComplexOfCompEqZero
-    (inclusion f q) (projection f q) (projection_comp_inclusion f q)
-
-/-- The inclusion in the quotient sequence is injective. -/
-@[stacks 0G1N "general quotient-sequence injectivity"]
-theorem inclusion_injective (f : M →ₗ[R] N) (q : Submodule R N) :
-    Function.Injective (inclusion f q) := sorry
-
-/-- The two quotient maps are exact as functions. -/
-@[stacks 0G1N "general quotient-sequence exactness"]
-theorem exact (f : M →ₗ[R] N) (q : Submodule R N) :
-    Function.Exact (inclusion f q) (projection f q) := sorry
-
-/-- The terminal projection in the quotient sequence is surjective. -/
-@[stacks 0G1N "general quotient-sequence surjectivity"]
-theorem projection_surjective (f : M →ₗ[R] N) (q : Submodule R N) :
-    Function.Surjective (projection f q) := sorry
-
-/-- The quotient sequence attached to a linear map and a target submodule is short exact. -/
-@[stacks 0G1N "general quotient short exact sequence"]
-theorem shortExact (f : M →ₗ[R] N) (q : Submodule R N) :
-    (shortComplex f q).ShortExact := sorry
-
 end LinearMap.QuotientSequence

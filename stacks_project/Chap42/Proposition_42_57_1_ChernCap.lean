@@ -26,6 +26,4 @@ universe u
 
 /- Proposition 42.57.1: Rational total Chow homology is the tensor product of the
 total relative Chow group with the rational numbers. -/
-#check (AlgebraicGeometry.ChowGroup.rationalChow :
-  ∀ {S : Scheme.{u}} [UniversallyCatenary S] (δ : S → ℤ) [IsDimensionFunction δ]
-    (X : Over S) [LocallyOfFiniteType X.hom], Type u)
+

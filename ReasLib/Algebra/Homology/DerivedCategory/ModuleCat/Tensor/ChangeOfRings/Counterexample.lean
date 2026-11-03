@@ -72,45 +72,9 @@ noncomputable abbrev quotientObject : DerivedCategory (ModuleCat (targetRing k))
 noncomputable abbrev regularObject : DerivedCategory (ModuleCat (targetRing k)) :=
   ModuleCat.single0Functor.obj (ModuleCat.of (targetRing k) (targetRing k))
 
-/-- The defining quotient relation is `x * y = 0`. -/
-@[stacks 08YT "quotient relation xy = 0"]
-theorem x_mul_y_eq_zero : x k * y k = 0 := sorry
-
-/-- Commutativity gives the symmetric relation `y * x = 0`. -/
-@[stacks 08YT "quotient relation yx = 0"]
-theorem y_mul_x_eq_zero : y k * x k = 0 := sorry
-
 section Nontrivial
 
 variable [Nontrivial k]
-
-/-- Remark 15.60.4 (Warning) (1): restricting `N` to `k[x, y]` before tensoring with `N'`
-produces the derived one-variable Koszul stage on `x`. -/
-@[stacks 08YT "(1) restricted quotient tensor regular object"]
-theorem quotientRestrictedTensorRegular_iso_koszulStage :
-    IsIsomorphic
-      (((ModuleCat.restrictScalars (algebraMap (baseRing k) (targetRing k))).mapDerivedCategory.obj
-          (quotientObject k)) ⊗[baseRing k]^L[targetRing k] (regularObject k))
-      ((KoszulComplex.PowerTower.derivedSystem (fun _ : Fin 1 ↦ x k)).obj (op 0)) := sorry
-
-/-- Remark 15.60.4 (Warning) (2): restricting `N'` before tensoring with `N` produces
-`N[1] ⊞ N`. -/
-@[stacks 08YT "(2) restricted regular tensor quotient object"]
-theorem regularRestrictedTensorQuotient_iso_shiftBiproduct :
-    IsIsomorphic
-      (((ModuleCat.restrictScalars (algebraMap (baseRing k) (targetRing k))).mapDerivedCategory.obj
-          (regularObject k)) ⊗[baseRing k]^L[targetRing k] (quotientObject k))
-      ((quotientObject k)⟦(1 : ℤ)⟧ ⊞ (quotientObject k)) := sorry
-
-/-- Remark 15.60.4 (Warning) (3): the two choices of which factor supplies the target-ring
-module structure yield nonisomorphic derived tensor objects. -/
-@[stacks 08YT "(3) nonisomorphic change-of-rings tensor objects"]
-theorem not_isomorphic :
-    ¬ IsIsomorphic
-      (((ModuleCat.restrictScalars (algebraMap (baseRing k) (targetRing k))).mapDerivedCategory.obj
-          (quotientObject k)) ⊗[baseRing k]^L[targetRing k] (regularObject k))
-      (((ModuleCat.restrictScalars (algebraMap (baseRing k) (targetRing k))).mapDerivedCategory.obj
-          (regularObject k)) ⊗[baseRing k]^L[targetRing k] (quotientObject k)) := sorry
 
 end Nontrivial
 

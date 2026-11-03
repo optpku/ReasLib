@@ -22,7 +22,3 @@ universe u
 
 variable {S : Scheme.{u}}
 
-#check (AlgebraicGeometry.GroupoidsOver.restrictModulesToSmallEtale :
-  ∀ (X : GroupoidsOver S) (x : X.total),
-    etaleModules X ⥤
-      RingedSite.ModuleCat.{u} (Scheme.Etale.Small.ringedSite (X.p.obj x).left))

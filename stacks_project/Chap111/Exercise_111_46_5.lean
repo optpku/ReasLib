@@ -32,17 +32,5 @@ namespace AlgebraicGeometry.Curve
 smooth projective curve over `k`, and let `L` be an invertible `𝒪_X`-module.
 There is a natural closed subset `Z ⊂ X^r` whose closed points `(x 1, …, x r)`
 are exactly those for which `L(-x 1 - ⋯ - x r)` has a nonzero global section. -/
-@[stacks 0EGD] #check (AlgebraicGeometry.Curve.exists_negTwistHasNonzeroSectionLocus :
-  ∀ {k : Type u} [Field k] [IsAlgClosed k]
-    (X : SchemeOverField k) [Curve X] [Projective X.hom] [Smooth X.hom]
-    (L : X.left.Modules) [Invertible L] (r : ℕ),
-    ∃ Z : (tensorPower X r).left.IdealSheafData,
-      ∀ {x : Fin r → X.left} (hx : ∀ i, x i ∈ closedPoints X.left)
-        {z : (tensorPower X r).left}
-        (hz : z ∈ closedPoints (tensorPower X r).left),
-        (∀ i, (coord X r i).left.base z = x i) →
-          (z ∈ Z.support ↔
-            ∃ s : (negTwist L (pointSumDivisor X x hx)).sections,
-              (negTwist L (pointSumDivisor X x hx)).unitHomEquiv.symm s ≠ 0))
 
 end AlgebraicGeometry.Curve

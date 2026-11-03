@@ -86,11 +86,6 @@ structure Epi
 
 namespace Epi
 
-/-- A termwise-epimorphic morphism of cochain complexes is epimorphic as a morphism of
-complexes. -/
-theorem epi (h : Bounded.QuasiIso.Epi P a K Q α) :
-    _root_.CategoryTheory.Epi α := sorry
-
 /-- Package the resolving complex of a termwise-epimorphic replacement in
 `CochainComplex.Minus.TermsIn P`. -/
 abbrev toStrictlyLE (h : Bounded.QuasiIso.Epi P a K Q α) :
@@ -112,7 +107,6 @@ end Bounded
 end Minus.TermsIn
 
 end
-
 
 end CochainComplex
 

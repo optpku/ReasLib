@@ -61,40 +61,4 @@ noncomputable abbrev componentRestriction
     (L : X.Modules) (i : Fin n) : (situationComponent R f n components i).Modules :=
   (Scheme.Modules.pullback (situationComponentInclusion R f n components i)).obj L
 
-/-- Component restriction is the canonical module pullback along the component inclusion. -/
-theorem componentRestriction_def
-    (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) (n : ℕ)
-    (components : Fin n ≃ irreducibleComponents (f.fiber (IsLocalRing.closedPoint R)))
-    (L : X.Modules) (i : Fin n) :
-    componentRestriction R f n components L i =
-      (Scheme.Modules.pullback (situationComponentInclusion R f n components i)).obj L := sorry
-
-/-- The curve degree of an invertible module on an indexed special-fibre component. -/
-noncomputable def componentDegree
-    (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) (n : ℕ)
-    (components : Fin n ≃ irreducibleComponents (f.fiber (IsLocalRing.closedPoint R)))
-    (h_component_proper : ∀ i, IsProper (situationComponentToResidueField R f n components i))
-    (h_component_dimension :
-      ∀ i, topologicalKrullDim (situationComponent R f n components i) ≤ 1)
-    (i : Fin n) (L : (situationComponent R f n components i).Modules)
-    [Scheme.Modules.Invertible L] : ℤ :=
-  @Scheme.Modules.curveDegreeOfInvertible _ _ _ _ (h_component_proper i)
-    (h_component_dimension i) L inferInstance
-
-/-- Component degree unfolds to the canonical curve degree of the given invertible module. -/
-theorem componentDegree_def
-    (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) (n : ℕ)
-    (components : Fin n ≃ irreducibleComponents (f.fiber (IsLocalRing.closedPoint R)))
-    (h_component_proper : ∀ i, IsProper (situationComponentToResidueField R f n components i))
-    (h_component_dimension :
-      ∀ i, topologicalKrullDim (situationComponent R f n components i) ≤ 1)
-    (i : Fin n) (L : (situationComponent R f n components i).Modules)
-    [Scheme.Modules.Invertible L] :
-    componentDegree R f n components h_component_proper h_component_dimension i L =
-      @Scheme.Modules.curveDegreeOfInvertible _ _ _ _ (h_component_proper i)
-        (h_component_dimension i) L inferInstance := sorry
-
 end AlgebraicGeometry.Scheme.Hom

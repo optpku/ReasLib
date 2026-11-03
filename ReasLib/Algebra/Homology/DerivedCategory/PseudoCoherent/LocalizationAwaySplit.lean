@@ -46,29 +46,4 @@ variable (𝔭 : PrimeSpectrum R)
 
 local notation "κ" => 𝔭.asIdeal.ResidueField
 
-/-- Lemma 15.77.2 (0A1U): if the residue-field homology comparison is surjective in degree `i`,
-then some principal localization away from `𝔭` makes the upper truncation perfect with
-Tor-amplitude bounded below by `i + 1`, and the canonical truncation triangle admits a unique
-compatible biproduct splitting. -/
-@[stacks 0A1U "local splitting from residue-field homology surjectivity"]
-theorem exists_localizationAway_split_of_residueField_homology_surjective
-    (K : DerivedCategory (ModuleCat R)) (i : ℤ) (hK : K.IsPseudoCoherent)
-    (hsurj : Epi
-      (ModuleCat.derivedExtensionHomologyComparison (algebraMap R κ) K i)) :
-    ∃ f : R, f ∉ 𝔭.asIdeal ∧
-      ((t.truncGE (i + 1)).obj (K ⊗[R]^L[Localization.Away f])).IsPerfect ∧
-        DerivedCategory.HasTorAmplitudeGE (R := Localization.Away f)
-          ((t.truncGE (i + 1)).obj (K ⊗[R]^L[Localization.Away f]))
-          (i + 1) ∧
-          ∃! e :
-              K ⊗[R]^L[Localization.Away f] ≅
-                (t.truncLE i).obj (K ⊗[R]^L[Localization.Away f]) ⊞
-                  (t.truncGE (i + 1)).obj
-                    (K ⊗[R]^L[Localization.Away f]),
-            ((t.truncLEι i).app (K ⊗[R]^L[Localization.Away f])) ≫ e.hom =
-                biprod.inl ∧
-              e.hom ≫ biprod.snd =
-                ((t.truncGEπ (i + 1)).app
-                  (K ⊗[R]^L[Localization.Away f])) := sorry
-
 end CategoryTheory

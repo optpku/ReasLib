@@ -32,15 +32,4 @@ ambient ring. -/
 def topDim (R : Type u) [CommRing R] : Set (Ideal R) :=
   {p | p ∈ _root_.minimalPrimes R ∧ ringKrullDim (R ⧸ p) = ringKrullDim R}
 
-/-- Membership in the top-dimensional minimal-prime locus. -/
-@[simp, stacks 0BWX "membership in the top-dimensional minimal primes"]
-theorem mem_topDim_iff {R : Type u} [CommRing R] (p : Ideal R) :
-    p ∈ topDim R ↔
-      p ∈ _root_.minimalPrimes R ∧ ringKrullDim (R ⧸ p) = ringKrullDim R := sorry
-
-/-- A Noetherian ring has only finitely many top-dimensional minimal primes. -/
-@[stacks 0BWX "finiteness of top-dimensional minimal primes"]
-theorem topDim_finite (R : Type u) [CommRing R] [IsNoetherianRing R] :
-    (topDim R).Finite := sorry
-
 end minimalPrimes

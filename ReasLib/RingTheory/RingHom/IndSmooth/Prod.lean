@@ -22,13 +22,4 @@ universe u₁ u₂ v₁ v₂
 
 namespace RingHom.IndSmooth
 
-/-- The product of two ind-smooth ring homomorphisms is ind-smooth. -/
-@[stacks 07F3]
-theorem prodMap
-    {R₁ : Type u₁} {A₁ : Type v₁} {R₂ : Type u₂} {A₂ : Type v₂}
-    [CommRing R₁] [CommRing A₁] [CommRing R₂] [CommRing A₂]
-    {f₁ : R₁ →+* A₁} {f₂ : R₂ →+* A₂}
-    (hf₁ : f₁.IndSmooth) (hf₂ : f₂.IndSmooth) :
-    (f₁.prodMap f₂).IndSmooth := sorry
-
 end RingHom.IndSmooth

@@ -79,17 +79,6 @@ noncomputable def toDvrValuativeCommSq {X S : Scheme.{u}} {f : X ⟶ S} {points 
      i₂ := sq.toTarget
      commSq := sq.commSq }, sq.dvr⟩
 
-/-- A pointwise DVR-valuative square remembers membership of its source point and has the
-canonical residue-field map and stored target map as the two horizontal maps of its underlying
-valuative square. -/
-@[stacks 0CM2 "pointwise DVR-valuative square specification"]
-theorem spec {X S : Scheme.{u}} {f : X ⟶ S} {points : Set X}
-    (sq : DvrValuativeCommSqAt f points) :
-    sq.sourcePoint ∈ points ∧
-      sq.toDvrValuativeCommSq.toValuativeCommSq.i₁ =
-        X.fromSpecResidueField sq.sourcePoint ∧
-      sq.toDvrValuativeCommSq.toValuativeCommSq.i₂ = sq.toTarget := sorry
-
 end DvrValuativeCommSqAt
 
 /- DVR-valuative criteria restricted to residue-field maps from a prescribed set of source
@@ -111,22 +100,6 @@ def Uniqueness {X S : Scheme.{u}} (f : X ⟶ S) (points : Set X) : Prop :=
 def ExistsUnique {X S : Scheme.{u}} (f : X ⟶ S) (points : Set X) : Prop :=
   ∀ sq : DvrValuativeCommSqAt f points,
     sq.commSq.HasLift ∧ Subsingleton sq.commSq.LiftStruct
-
-/-- Pointwise DVR existence-and-uniqueness is equivalent to its separate existence and uniqueness
-conditions. -/
-@[stacks 0208 "pointwise DVR valuative criterion decomposition"]
-theorem existsUnique_iff {X S : Scheme.{u}} {f : X ⟶ S} {points : Set X} :
-    ExistsUnique f points ↔ Existence f points ∧ Uniqueness f points := sorry
-
-/-- Pointwise DVR existence-and-uniqueness implies pointwise DVR existence. -/
-@[stacks 05JY "pointwise DVR valuative existence projection"]
-theorem existence {X S : Scheme.{u}} {f : X ⟶ S} {points : Set X}
-    (h : ExistsUnique f points) : Existence f points := sorry
-
-/-- Pointwise DVR existence-and-uniqueness implies pointwise DVR uniqueness. -/
-@[stacks 0207 "pointwise DVR valuative uniqueness projection"]
-theorem uniqueness {X S : Scheme.{u}} {f : X ⟶ S} {points : Set X}
-    (h : ExistsUnique f points) : Uniqueness f points := sorry
 
 end DvrValuativeCriterionAt
 

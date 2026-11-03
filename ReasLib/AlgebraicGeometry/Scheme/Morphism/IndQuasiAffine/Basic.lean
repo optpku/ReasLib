@@ -32,12 +32,6 @@ every quasi-compact open subscheme of its source is quasi-affine. -/
 def IsQuasiAffineOnCompactOpens {X Y : Scheme.{u}} (g : X ⟶ Y) : Prop :=
   ∀ (U : X.Opens), IsCompact (U : Set X) → QuasiAffineHom (U.ι ≫ g)
 
-/-- Quasi-affineness on compact opens is equivalent to its defining
-restriction criterion. -/
-theorem isQuasiAffineOnCompactOpens_iff {X Y : Scheme.{u}} (g : X ⟶ Y) :
-    g.IsQuasiAffineOnCompactOpens ↔
-      ∀ (U : X.Opens), IsCompact (U : Set X) → QuasiAffineHom (U.ι ≫ g) := sorry
-
 end Hom
 
 end AlgebraicGeometry.Scheme
@@ -49,11 +43,5 @@ open subscheme of its target is ind-quasi-affine. -/
 abbrev IndQuasiAffineHom {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop :=
   targetAffineLocally
     (fun {Z T : Scheme} (_ : Z ⟶ T) ↦ Z.IsIndQuasiAffine) f
-
-/-- Ind-quasi-affineness of a morphism is equivalent to ind-quasi-affineness
-of the inverse images of all bundled affine opens of the target. -/
-theorem indQuasiAffineHom_iff_affineOpens {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    IndQuasiAffineHom f ↔
-      ∀ V : Y.affineOpens, (f ⁻¹ᵁ (V : Y.Opens)).toScheme.IsIndQuasiAffine := sorry
 
 end AlgebraicGeometry

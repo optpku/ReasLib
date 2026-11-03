@@ -17,8 +17,3 @@ The source lemma retains its original tagged statement in `Lemma_69_13_2`.
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.idealPowerProductSubobject :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {X : AlgebraicGeometry.AlgebraicSpace S}
-      (I : AlgebraicGeometry.AlgebraicSpace.IdealSubobject X) (F : X.Modules) (n : ℕ),
-      CategoryTheory.Subobject F)

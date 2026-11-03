@@ -24,14 +24,5 @@ open scoped Cardinal
 namespace AlgebraicGeometry.FormalScheme
 
 /- Lemma 87.2.1. The restricted functor of points. -/
-#check (AlgebraicGeometry.FormalScheme.functorOfPoints :
-    (P : ObjectProperty Scheme.{u}) →
-      FormalScheme.{u} ⥤ (P.FullSubcategory)ᵒᵖ ⥤ Type u)
-
-#check (AlgebraicGeometry.FormalScheme.functorOfPoints_obj :
-    ∀ (P : ObjectProperty Scheme.{u}) (X : FormalScheme.{u})
-      (S : (P.FullSubcategory)ᵒᵖ),
-      ((functorOfPoints P).obj X).obj S =
-        (Scheme.toFormalScheme.obj (P.ι.obj S.unop) ⟶ X))
 
 end AlgebraicGeometry.FormalScheme

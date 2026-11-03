@@ -25,4 +25,3 @@ variable {P : SimplicialObject (CommAlgCat.{u} A)}
 variable (ε : P ⟶ (SimplicialObject.const (CommAlgCat.{u} A)).obj (CommAlgCat.of A B))
 variable (hP : ∀ n, IsPolynomial A (P.obj n))
 
-#check (Algebra.PolynomialSite.asCosimplicial ε hP : CosimplicialObject (PolynomialSite A B))

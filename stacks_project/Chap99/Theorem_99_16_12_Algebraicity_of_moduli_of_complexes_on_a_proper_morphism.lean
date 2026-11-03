@@ -16,9 +16,4 @@ universe u
 /- Theorem 99.16.12 (Algebraicity of moduli of complexes on a proper morphism).
 For a proper, flat morphism of finite presentation between algebraic spaces over
 `S`, the moduli stack of complexes is algebraic over `S`. -/
-@[stacks 0DLN] #check
-  (AlgebraicGeometry.AlgebraicSpace.Complexes.instAlgebraicStack :
-    ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-      [Proper f] [Flat f] [FinitePresentation f],
-      AlgebraicGeometry.AlgebraicSpace.CohStack.AlgebraicStack
-        (AlgebraicGeometry.AlgebraicSpace.Complexes.toGroupoids f))
+

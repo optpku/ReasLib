@@ -36,23 +36,6 @@ variable {V : Type (max u v)} [Category.{v} V]
 variable {Y : Type (max u v)} [Category.{v} Y]
 variable {F : X ⥤ Y} {G : V ⥤ Y}
 
-/-- If `P` is a pseudo-pullback bilimit square, then the square induced by its left leg is again
-a `2`-fibre-product square:
-
-```
-                                  Δₚ P.snd
-       U ─────────────────────────────────────────────▶ P.snd ⊡ P.snd
-       │                                                         │
- P.fst │                                                         │ LeftLegDiagonal.map P
-       ▼                                                         ▼
-       X ─────────────────────────────────────────────▶ F ⊡ F
-                                   Δₚ F
-```
--/
-@[stacks 04YR "left-leg diagonal pullback is a bilimit"]
-instance isBilimit (P : CatCommSqOver F G U) [P.IsBilimit] :
-    (LeftLegDiagonal.square P).IsBilimit := sorry
-
 end CategoricalPullback.CatCommSqOver.LeftLegDiagonal.square
 
 end CategoryTheory.Limits

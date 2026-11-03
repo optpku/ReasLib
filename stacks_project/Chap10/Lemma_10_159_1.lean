@@ -21,5 +21,3 @@ flatness, maximal-ideal equality, and residue-field equivalence explicit.
 
 @[expose] public section
 
-@[stacks 03C3 "source bridge"]
-#check @IsLocalRing.ResidueField.exists_flat_localExtension

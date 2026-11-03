@@ -57,28 +57,6 @@ noncomputable instance complexHasShift (O : Sheaf J (CommAlgCat.{w} R)) :
     (HasShift
       (CochainComplex (SheafOfModules.CommAlg.Modules.{r, u, v, w, z} O) ℤ) ℤ)
 
-/-- The `R`-linear endomorphism DGA of a module-sheaf complex. -/
-@[stacks 09LV "endomorphism DGA over the base ring"]
-abbrev endDGA (K : Complex O) :=
-  DifferentialGradedCategory.endomorphismDGA
-    (D := CategoryTheory.CochainComplex.differentialGradedCategory
-      (SheafOfModules.CommAlg.Modules.{r, u, v, w, z} O) R) K
-
-/-- The canonical `R`-linear DG category structure on `Complex O`. -/
-@[stacks 09LV "differential graded category of module-sheaf complexes", implicit_reducible]
-noncomputable def complexDgCategory (O : Sheaf J (CommAlgCat.{w} R)) :
-    DifferentialGradedCategory R (Complex O) :=
-  CategoryTheory.CochainComplex.differentialGradedCategory
-    (SheafOfModules.CommAlg.Modules.{r, u, v, w, z} O) R
-
-/-- The canonical differential graded category on complexes of module sheaves.  Registering this
-instance keeps DG-functor constructions inferable at every coefficient ring. -/
-@[stacks 09LV "canonical DG category instance for algebra-sheaf complexes"]
-noncomputable instance differentialGradedCategory (O : Sheaf J (CommAlgCat.{w} R)) :
-    DifferentialGradedCategory R (Complex O) :=
-  complexDgCategory O
-
-#synth DifferentialGradedCategory R (Complex O)
 #synth Category (Complex O)
 #synth HasShift (Complex O) ℤ
 

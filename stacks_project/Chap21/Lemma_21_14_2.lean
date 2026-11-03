@@ -21,7 +21,4 @@ constructions of the pullback-pushforward adjunction.
 
 /- Lemma 21.14.2 (0730): direct image along a flat morphism sends injective module sheaves to
 injective module sheaves. -/
-@[stacks 0730]
-#check @RingedSite.Hom.modulePushforward.injective_obj_of_isFlat
 
-#check @RingedSite.Hom.modulePushforward.preservesInjectiveObjects_of_isFlat

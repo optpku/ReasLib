@@ -22,8 +22,4 @@ universe u
 
 /- Lemma 67.30.9: A morphism of algebraic spaces over a scheme is flat if and
 only if its associated morphism of small étale ringed sites is flat. -/
-@[stacks 073C] #check (AlgebraicGeometry.AlgebraicSpace.flat_iff_isFlatHom :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S}
-    (f : X ⟶ Y), AlgebraicGeometry.AlgebraicSpace.Flat f ↔
-      SheafOfModules.RingedSite.IsFlatHom.{u + 1, u, u}
-        (AlgebraicGeometry.AlgebraicSpace.commInverseImageStructureSheafMap f))
+

@@ -70,29 +70,10 @@ def degreesOfFibresBoundedBy (f : X ⟶ Y) (n : ℕ) : Prop :=
     IsFinite (f.fiberToSpecResidueField y) ∧
       f.fiberDegree y ≤ n
 
-/-- Extract finiteness of the fibre over a specified target point from a degree bound. -/
-theorem degreesOfFibresBoundedBy.isFinite
-    {f : X ⟶ Y} {n : ℕ} (h : degreesOfFibresBoundedBy f n) (y : Y) :
-    IsFinite (f.fiberToSpecResidueField y) := sorry
-
-/-- Extract the numerical degree bound at a specified target point. -/
-theorem degreesOfFibresBoundedBy.fiberDegree_le
-    {f : X ⟶ Y} {n : ℕ} (h : degreesOfFibresBoundedBy f n) (y : Y) :
-    f.fiberDegree y ≤ n := sorry
-
-/-- Unfold the pointwise finiteness and degree-bound condition. -/
-theorem degreesOfFibresBoundedBy_iff (f : X ⟶ Y) (n : ℕ) :
-    degreesOfFibresBoundedBy f n ↔
-      ∀ y : Y, IsFinite (f.fiberToSpecResidueField y) ∧ f.fiberDegree y ≤ n := sorry
-
 /-- A scheme morphism has universally bounded fibres when one natural number bounds the degrees
 of every residue-field fibre. -/
 def universallyBoundedFibres (f : X ⟶ Y) : Prop :=
   ∃ n : ℕ, degreesOfFibresBoundedBy f n
-
-/-- Unfold universal fibre boundedness into the existence of a numerical degree bound. -/
-theorem universallyBoundedFibres_iff (f : X ⟶ Y) :
-    universallyBoundedFibres f ↔ ∃ n : ℕ, degreesOfFibresBoundedBy f n := sorry
 
 end Scheme.Hom
 end AlgebraicGeometry

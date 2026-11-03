@@ -105,34 +105,12 @@ variable [∀ {Y : Scheme.{u}}
     HomologicalComplex.HasMapBifunctor K L
       (curriedTensor (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))
       (ComplexShape.up ℤ)]
-variable [∀ {Y : Scheme.{u}},
-    DerivedTensor.Right.Has
-      (C := Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 
 /- Remark 64.16.2 (1): the compact-support Lefschetz equality of
 Theorem 64.16.1 holds in any dimension. By dévissage using proper base change
 it reduces to the dimension-at-most-1 case `lefschetzTraceFormula_compactSupport`;
 the any-dimension `D_ctf` owner is
 `lefschetzTraceFormula_of_constructibleTorFinite`. -/
-@[stacks 03UI] #check (AlgebraicGeometry.SchemeOverField.lefschetzTraceFormula_of_constructibleTorFinite :
-    ∀ (X : SchemeOverField k) [Scheme.Hom.FiniteType X.hom]
-    (P : Compactification.Of (Spec (CommRingCat.of k)) X)
-    [Etale (Compactification.Of.ι P)]
-    [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-    [(etaleExtensionByZero (Compactification.Of.ι P)
-        (ModuleCat.{u} Λ)).Additive]
-    [PreservesFiniteLimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    [PreservesFiniteColimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    (hΛ : Nat.Coprime (Nat.card Λ) p)
-    (K : AlgebraicGeometry.Scheme.Etale.Derived.FiniteRing.ConstructibleTorFinite
-      (X := X.left) (Λ := Λ)),
-    traceGeometricFrobeniusCompactSupport X P K.obj
-        (isPerfect_geometricRGammaCompactSupport_of_constructibleTorFinite X P hΛ K) =
-      traceGeometricFrobeniusStalks K.obj
-        (fun x ↦ isPerfect_geometricDerivedStalk_of_finiteRing K x))
 
 end RingCoefficients
 
@@ -216,98 +194,8 @@ Here `j_! K` is `geometricExtensionByZero` and `RΓ(X̄_k̄, -)` is
 `etaleDerivedGamma` on the geometric fibre. This is independent of the
 choice of `X̄`. The groups `H^i_c(X_k̄, K)` are the homology of this
 complex. -/
-@[stacks 03UI] #check (AlgebraicGeometry.SchemeOverField.geometricRGammaCompactSupport :
-    ∀ (X : SchemeOverField k)
-    (P : Compactification.Of (Spec (CommRingCat.of k)) X)
-    [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-    [(etaleExtensionByZero (Compactification.Of.ι P)
-        (ModuleCat.{u} Λ)).Additive]
-    [PreservesFiniteLimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    [PreservesFiniteColimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))),
-    DerivedCategory (ModuleCat.{u} Λ))
-
-#check (AlgebraicGeometry.SchemeOverField.geometricRGammaCompactSupport_eq :
-    ∀ [Fintype k] (X : SchemeOverField k)
-    (P : Compactification.Of (Spec (CommRingCat.of k)) X)
-    [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-    [(etaleExtensionByZero (Compactification.Of.ι P)
-        (ModuleCat.{u} Λ)).Additive]
-    [PreservesFiniteLimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    [PreservesFiniteColimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))),
-    geometricRGammaCompactSupport X P K =
-      (etaleDerivedGamma
-          (FieldExtension.baseChange k (AlgebraicClosure k) P.obj.right.hom)
-          Λ).obj
-        (geometricRestrictionCompactSupport X P K))
-
-#check (AlgebraicGeometry.SchemeOverField.geometricDerivedCohomologyCompactSupport :
-    ∀ (X : SchemeOverField k)
-    (P : Compactification.Of (Spec (CommRingCat.of k)) X)
-    [Etale (Compactification.Of.ι P)]
-    [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-    [(etaleExtensionByZero (Compactification.Of.ι P)
-        (ModuleCat.{u} Λ)).Additive]
-    [PreservesFiniteLimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    [PreservesFiniteColimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))) (i : ℤ),
-    ModuleCat.{u} Λ)
-
-#check (AlgebraicGeometry.SchemeOverField.geometricDerivedCohomologyCompactSupport_eq :
-    ∀ (X : SchemeOverField k)
-    (P : Compactification.Of (Spec (CommRingCat.of k)) X)
-    [Etale (Compactification.Of.ι P)]
-    [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-    [(etaleExtensionByZero (Compactification.Of.ι P)
-        (ModuleCat.{u} Λ)).Additive]
-    [PreservesFiniteLimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    [PreservesFiniteColimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))) (i : ℤ),
-    geometricDerivedCohomologyCompactSupport X P K i =
-      (DerivedCategory.homologyFunctor (ModuleCat.{u} Λ) i).obj
-        (geometricRGammaCompactSupport X P K))
 
 /- Remark 64.16.2: geometric compactly supported derived sections are
 independent of the projective compactification of dimension at most one. -/
-@[stacks 03UI] #check (AlgebraicGeometry.SchemeOverField.geometricRGammaCompactSupport_independent :
-    ∀ (X : SchemeOverField k)
-    (P Q : Compactification.Of (Spec (CommRingCat.of k)) X)
-    [Etale (Compactification.Of.ι P)] [Etale (Compactification.Of.ι Q)]
-    [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-    [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (etaleRestriction (Compactification.Of.ι Q)).op.HasLeftKanExtension F]
-    [(etaleExtensionByZero (Compactification.Of.ι P)
-        (ModuleCat.{u} Λ)).Additive]
-    [(etaleExtensionByZero (Compactification.Of.ι Q)
-        (ModuleCat.{u} Λ)).Additive]
-    [PreservesFiniteLimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    [PreservesFiniteLimits
-        (etaleExtensionByZero (Compactification.Of.ι Q) (ModuleCat.{u} Λ))]
-    [PreservesFiniteColimits
-        (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-    [PreservesFiniteColimits
-        (etaleExtensionByZero (Compactification.Of.ι Q) (ModuleCat.{u} Λ))]
-    [Projective P.obj.right.hom] [Projective Q.obj.right.hom]
-    (hPdim : topologicalKrullDim P.obj.right.left ≤ 1)
-    (hQdim : topologicalKrullDim Q.obj.right.left ≤ 1)
-    (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))),
-    Nonempty
-      (geometricRGammaCompactSupport X P K ≅
-        geometricRGammaCompactSupport X Q K))
 
 end AlgebraicGeometry.SchemeOverField

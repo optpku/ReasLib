@@ -31,9 +31,4 @@ variable [J.HasSheafCompose
   (forget₂ CommRingCat.{w} RingCat.{w})]
 variable [HasSheafify J AddCommGrpCat.{max u v z}]
 
-/-- A ringed site admits an injective abelian sheaf which separates maps of module sheaves. -/
-@[stacks 01DQ "existence of an injective duality target"]
-theorem nonempty (O : Sheaf J CommRingCat.{w}) :
-    Nonempty (AbelianDual.InjectiveTarget O) := sorry
-
 end SheafOfModules.RingedSite.AbelianDual.InjectiveTarget

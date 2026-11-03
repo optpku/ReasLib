@@ -31,23 +31,11 @@ section Mono
 
 variable [HasZeroMorphisms C] {S : ShortComplex C}
 
-/-- Lemma 19.11.3 (1): the first object of a short exact sequence has no more subobjects than the
-middle object. -/
-@[stacks 079D "(1)"]
-theorem subobjectCardinal_f_le (hS : S.ShortExact) :
-    Cardinal.mk (Subobject S.X₁) ≤ Cardinal.mk (Subobject S.X₂) := sorry
-
 end Mono
 
 section Abelian
 
 variable [Abelian C] {S : ShortComplex C}
-
-/-- Lemma 19.11.3 (2): the third object of a short exact sequence has no more subobjects than the
-middle object. -/
-@[stacks 079D "(2)"]
-theorem subobjectCardinal_g_le (hS : S.ShortExact) :
-    Cardinal.mk (Subobject S.X₃) ≤ Cardinal.mk (Subobject S.X₂) := sorry
 
 end Abelian
 

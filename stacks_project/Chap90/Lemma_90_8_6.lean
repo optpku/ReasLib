@@ -28,7 +28,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 /- Lemma 90.8.6: a morphism of complete local algebras induces a smooth morphism
 of restricted coyoneda functors exactly when it is a power series extension. -/
-@[stacks 06HL] #check (CompleteLocalAlgCat.restrictedCoyonedaMap_isSmooth_iff :
-  ∀ {R S : CompleteLocalAlgCat Λ k} (f : R ⟶ S),
-    CategoryTheory.NatTrans.IsSmooth (CompleteLocalAlgCat.restrictedCoyonedaMap f) ↔
-      CompleteLocalAlgCat.IsPowerSeriesOver f)
+

@@ -27,25 +27,4 @@ open CategoryTheory.ObjectProperty
 open DerivedCategory
 open scoped CategoryTheory.GrothendieckTopology DerivedCategory.CohomologyIn
 
-@[stacks 0EZG]
-#check @objectProperty_isWeakSerre
-
-@[stacks 0EZG]
-#check @pullback_mapsTo
-
-@[stacks 0EZG]
-#check @TopologyComparison.Restriction.pullback
-
-@[stacks 0EZG]
-#check @pushforward_mapsTo
-
-@[stacks 0EZG]
-#check @TopologyComparison.Restriction.pushforward
-
-@[stacks 0EZG]
-#check @TopologyComparison.Restriction.pushforward_isEquivalence
-
-@[stacks 0EZG]
-#check @TopologyComparison.Restriction.pullback_isEquivalence
-
 end

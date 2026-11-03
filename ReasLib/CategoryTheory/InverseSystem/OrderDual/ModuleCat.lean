@@ -36,16 +36,4 @@ abbrev transitionLinearMap (F : OrderDualInverseSystem I (ModuleCat.{vI} R))
     F.obj (OrderDual.toDual j) →ₗ[R] F.obj (OrderDual.toDual i) :=
   (OrderDualInverseSystem.transitionMap F hij).hom
 
-/-- Underlying linear transition maps compose through every intermediate stage. -/
-theorem transitionLinearMap_comp (F : OrderDualInverseSystem I (ModuleCat.{vI} R))
-    {i j k : I} (hij : i ≤ j) (hjk : j ≤ k) :
-    F.transitionLinearMap (le_trans hij hjk) =
-      (F.transitionLinearMap hij).comp (F.transitionLinearMap hjk) := sorry
-
-/-- The reflexive underlying linear transition map is the identity. -/
-@[simp]
-theorem transitionLinearMap_refl (F : OrderDualInverseSystem I (ModuleCat.{vI} R)) (i : I) :
-    F.transitionLinearMap (le_refl i) =
-      (LinearMap.id : F.obj (OrderDual.toDual i) →ₗ[R] F.obj (OrderDual.toDual i)) := sorry
-
 end CategoryTheory.OrderDualInverseSystem

@@ -36,29 +36,6 @@ variable (Λ : Type (u + 1)) [Ring Λ] [Finite Λ]
 variable [HasWeakSheafify X.smallEtaleTopology (ModuleCat.{u + 1} Λ)]
 variable [∀ U : X.Etale, HasWeakSheafify (X.smallEtaleTopology.over U) (ModuleCat.{u + 1} Λ)]
 
-/-- The finite-type locally constant étale sheaf associated to a finite discrete
-arithmetic fundamental-group module. -/
-abbrev sheafOfDiscreteModule [ConnectedSpace X] (ηbar : GeometricPoint X)
-    (Mρ : (finiteTypeDiscreteModule Λ (Aut (standardFiniteEtaleFiber ηbar))).FullSubcategory) :
-    Sheaf X.smallEtaleTopology (ModuleCat.{u + 1} Λ) :=
-  associatedSheaf Λ ηbar Mρ
-
-/-- The associated sheaf is the underlying object of the inverse equivalence applied to `Mρ`. -/
-theorem sheafOfDiscreteModule_spec [ConnectedSpace X] (ηbar : GeometricPoint X)
-    (Mρ : (finiteTypeDiscreteModule Λ (Aut (standardFiniteEtaleFiber ηbar))).FullSubcategory) :
-    sheafOfDiscreteModule Λ ηbar Mρ =
-      ((finiteTypeLocallyConstantModule_equivalence_finitePi1LambdaModules Λ ηbar).inverse.obj
-          Mρ).obj :=
-  rfl
-
-/-- The associated sheaf is finite-type locally constant. -/
-theorem sheafOfDiscreteModule_isFiniteTypeLocallyConstant [ConnectedSpace X]
-    (ηbar : GeometricPoint X)
-    (Mρ : (finiteTypeDiscreteModule Λ (Aut (standardFiniteEtaleFiber ηbar))).FullSubcategory) :
-    Sheaf.IsFiniteTypeLocallyConstantModule (sheafOfDiscreteModule Λ ηbar Mρ) :=
-  ((finiteTypeLocallyConstantModule_equivalence_finitePi1LambdaModules Λ ηbar).inverse.obj
-      Mρ).property
-
 end sheafOfDiscreteModule
 
 section abelianSheafOfModuleSheaf

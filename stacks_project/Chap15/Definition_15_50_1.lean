@@ -23,5 +23,4 @@ reusable regular-ring-map layer. -/
 #check @IsGRing
 
 #check @PrimeSpectrum.CompletedLocalRing
-#check @PrimeSpectrum.completedLocalMap
-#check @isGRing_iff_forall_regular_localization_completion
+

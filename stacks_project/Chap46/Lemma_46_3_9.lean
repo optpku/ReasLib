@@ -19,9 +19,4 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 /- Lemma 46.3.9 -/
-@[stacks 06V1] #check (ModuleValuedFunctor.TensorAdequate.cokernelToTensorExtension :
-  ∀ {A : CommRingCat.{u}} {F : ModuleValuedFunctor.bundled.{u, u} A}
-    {M : ModuleCat.{u} A},
-    (φ : F ⟶ (ModuleValuedFunctor.tensorExtensionFunctor A).obj M) →
-      ModuleValuedFunctor.TensorAdequate F →
-        ModuleValuedFunctor.TensorAdequate (ModuleValuedFunctor.pointwiseCokernel φ))
+

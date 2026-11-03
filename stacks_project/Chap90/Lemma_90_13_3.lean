@@ -35,13 +35,5 @@ whose kernel is annihilated by `maximalIdeal B.carrier`, then for `x` over `A`
 the set `p.liftIdeals f hx` of ideals `J ≤ RingHom.ker f.hom.toRingHom` for which
 some `y ⟶ x` lies over `quotientFactor f J hJ` has a least element, namely
 `p.smallestLiftIdeal f hx`. -/
-@[stacks 06SZ] #check (CategoryTheory.Functor.smallestLiftIdeal_isLeast :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k)
-    [IsFibered.InGroupoids p.op] [HasSchlessingerS1 p]
-    {B A : ArtinianLocalAlgCat Λ k} (f : B ⟶ A)
-    (hf : Function.Surjective f.hom)
-    (hI : maximalIdeal B.carrier * RingHom.ker f.hom.toRingHom = ⊥)
-    {x : F} (hx : p.obj x = A),
-    IsLeast (p.liftIdeals f hx) (p.smallestLiftIdeal f hx))
 
 end CategoryTheory.Functor

@@ -31,20 +31,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 variable [∀ X : C, HasWeakSheafify (J.over X) AddCommGrpCat.{w}]
 variable [∀ X : C, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-/-- The locally free `R`-module-sheaf property is closed under isomorphisms. -/
-instance isLocallyFree_isClosedUnderIsomorphisms :
-    ObjectProperty.IsClosedUnderIsomorphisms
-      (IsLocallyFree : ObjectProperty (SheafOfModules.{w} R)) := sorry
-
 namespace IsLocallyFree
-
-/-- Transport local freeness from the source of a module-sheaf isomorphism to its target. -/
-theorem of_iso {M N : SheafOfModules.{w} R} (e : M ≅ N) [M.IsLocallyFree] :
-    N.IsLocallyFree := sorry
-
-/-- Local freeness is equivalent on isomorphic module sheaves. -/
-theorem iff_of_iso {M N : SheafOfModules.{w} R} (e : M ≅ N) :
-    M.IsLocallyFree ↔ N.IsLocallyFree := sorry
 
 end IsLocallyFree
 

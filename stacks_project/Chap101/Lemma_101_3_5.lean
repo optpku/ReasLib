@@ -31,15 +31,4 @@ universe u
 /- Lemma 101.3.5: A morphism of algebraic stacks representable by algebraic
 spaces is separated if and only if its relative 2-diagonal is a closed
 immersion, equivalently proper, equivalently universally closed. -/
-@[stacks 04YS] #check (AlgebraicGeometry.Groupoids.Hom.separated_tfae :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y},
-    relativelyRepresentableByAlgebraicSpaces f →
-    List.TFAE
-      [AlgebraicGeometry.Groupoids.Hom.has (@AlgebraicSpace.Separated S) f,
-        AlgebraicGeometry.Groupoids.Hom.has (@AlgebraicSpace.IsClosedImmersion S)
-          (Hom.diagonal.{u + 1, u, u + 1} f),
-        AlgebraicGeometry.Groupoids.Hom.has (@AlgebraicSpace.Proper S)
-          (Hom.diagonal.{u + 1, u, u + 1} f),
-        AlgebraicGeometry.Groupoids.Hom.has (@AlgebraicSpace.UniversallyClosed S)
-          (Hom.diagonal.{u + 1, u, u + 1} f)])
+

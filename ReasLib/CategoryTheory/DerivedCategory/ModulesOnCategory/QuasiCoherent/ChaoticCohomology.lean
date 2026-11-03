@@ -39,32 +39,4 @@ variable [∀ U : C, ((⊥ : GrothendieckTopology C).over U).WEqualsLocallyBijec
   AddCommGrpCat.{max (max u v) w}]
 variable [Presheaf.Restriction.Flat O.obj]
 
-/-- If every restriction morphism of `O` is flat, then the canonical quasi-coherence
-property on derived `O`-modules is exactly the property that every cohomology module sheaf
-is quasicoherent. -/
-@[stacks 0GZR]
-theorem isQuasiCoherent_eq_cohomologyIn :
-    isQuasiCoherent O =
-      @DerivedCategory.cohomologyIn _ inferInstance inferInstance
-        (RingedSite.Hom.moduleCat_hasDerivedCategory
-          (RingedSite.ofCommRingSheaf (⊥ : GrothendieckTopology C) O))
-        (SheafOfModules.isQuasicoherent
-          (SheafOfModules.RingedSite.ringSheaf
-            (⊥ : GrothendieckTopology C) O)) := sorry
-
-/-- A derived module on a flat chaotic ringed site is canonically quasi-coherent exactly
-when each of its cohomology module sheaves is quasicoherent. -/
-@[simp, stacks 0GZR "objectwise membership"]
-theorem mem_iff_cohomology_isQuasicoherent
-    (K : RingedSite.Hom.ModuleDerived.{max (max u v) w}
-      (RingedSite.ofCommRingSheaf (⊥ : GrothendieckTopology C) O)) :
-    isQuasiCoherent O K ↔
-      ∀ n : ℤ,
-        SheafOfModules.isQuasicoherent
-          (SheafOfModules.RingedSite.ringSheaf
-            (⊥ : GrothendieckTopology C) O)
-          ((@DerivedCategory.homologyFunctor _ inferInstance inferInstance
-            (RingedSite.Hom.moduleCat_hasDerivedCategory
-              (RingedSite.ofCommRingSheaf (⊥ : GrothendieckTopology C) O)) n).obj K) := sorry
-
 end CategoryTheory.ModulesOnCategory.Chaotic

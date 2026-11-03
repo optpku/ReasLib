@@ -24,12 +24,4 @@ universe u
 
 /- Lemma 90.11.15: The canonical comparison identifies `F(K[V])` with
 `TF ⊗[K] V` for every finite-dimensional `K`-vector space `V`. -/
-@[stacks 06IE]
-#check (CategoryTheory.Functor.bijective_tangentSpaceTensor :
-  ∀ {S K : Type u} [CommRing S] [Field K] [Algebra S K]
-    {P : ObjectProperty (Over (CommAlgCat.of S K))}
-    [P.IsClosedUnderIsomorphisms] [P.ContainsFGTrivSqZeroExt]
-    (F : P.FullSubcategory ⥤ Type u)
-    [Unique (F.obj (overSelfObj P))] [F.BijectiveOnFGSquareZeroProds]
-    (V : FGModuleCat.{u} K),
-    Function.Bijective (CategoryTheory.Functor.tangentSpaceTensor F V))
+

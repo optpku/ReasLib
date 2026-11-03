@@ -28,14 +28,6 @@ section
 
 variable {R : Type u} [CommRing R]
 
-@[stacks 05E8 "Lemma 15.89.2"]
-#check fun (I : Ideal R) (M : ModuleCat.{u} R)
-    (hM : Module.IsIdealPowerTorsion I M) ↦
-  (ChainComplex.IdealPowerResolution.exists_resolution I M hM :
-    ∃ (F : ChainComplex (ModuleCat.{u} R) ℕ)
-      (π : F ⟶ (ChainComplex.single₀ (ModuleCat R)).obj M),
-      QuasiIso π ∧ ChainComplex.IdealPowerResolution.IsTermwiseQuotientSum I F)
-
 @[stacks 05E8 "termwise quotient-sum predicate"]
 #check fun (I : Ideal R) (F : ChainComplex (ModuleCat.{u} R) ℕ) ↦
   (ChainComplex.IdealPowerResolution.IsTermwiseQuotientSum I F : Prop)

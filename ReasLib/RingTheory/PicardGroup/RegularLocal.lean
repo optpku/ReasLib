@@ -25,12 +25,6 @@ universe u
 
 namespace IsRegularLocalRing
 
-/-- Lemma 15.122.1 (0AFZ): the Picard group of `R_f` is trivial when `R` is a
-regular local ring. -/
-@[stacks 0AFZ "trivial Picard group of a principal localization of a regular local ring"]
-theorem subsingletonPicardGroup_localizationAway
-    {R : Type u} [CommRing R] [IsRegularLocalRing R] (f : R) :
-    Subsingleton (CommRing.Pic (Localization.Away f)) := sorry
 -- Proof strategy: synthesize the canonical regular-local
 -- `UniqueFactorizationMonoid R` instance, transport unique factorization to
 -- `Localization.Away f`, and apply Mathlib's Picard-group subsingleton instance

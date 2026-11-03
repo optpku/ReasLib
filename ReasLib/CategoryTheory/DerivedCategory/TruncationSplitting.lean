@@ -55,49 +55,6 @@ noncomputable abbrev on (K : DerivedCategory 𝒜) (a b : ℤ) :
 
 namespace Split
 
-/-- Under higher-Ext vanishing, the upper truncation of an object bounded below by `a` splits as
-the finite biproduct of its shifted cohomology objects through degree `a + n`. -/
-@[stacks 0GM4]
-theorem truncLE
-    (K : DerivedCategory 𝒜) (a : ℤ) (hGE : K.IsGE a)
-    (hExt : ∀ (n : ℕ) (_ : 2 ≤ n) (i j : ℤ) (_ : j < i),
-      Subsingleton (Ext ((homologyFunctor 𝒜 i).obj K) ((homologyFunctor 𝒜 j).obj K) n)) :
-    ∀ n : ℕ,
-      Nonempty (((t.truncLE (a + (n : ℤ))).obj K) ≅
-        ⨁ on 𝒜 K a (a + (n : ℤ))) := sorry
-
-/-- Stacks 0GM4: a derived object with cohomology in `[a, b]` splits into its shifted
-cohomology objects over that interval when all higher extensions from a higher degree to a lower
-degree vanish. -/
-@[stacks 0GM4]
-theorem ofBounds
-    (K : DerivedCategory 𝒜) (a b : ℤ) (hGE : K.IsGE a) (hLE : K.IsLE b)
-    (hExt : ∀ (n : ℕ) (_ : 2 ≤ n) (i j : ℤ) (_ : j < i),
-      Subsingleton (Ext ((homologyFunctor 𝒜 i).obj K) ((homologyFunctor 𝒜 j).obj K) n)) :
-    Nonempty (K ≅ ⨁ on 𝒜 K a b) := sorry
-
-/-- Stacks 0GM4: a bounded derived object splits into a finite biproduct of its shifted
-cohomology objects under the higher-Ext vanishing condition. -/
-@[stacks 0GM4]
-theorem bounded
-    (K : DerivedCategory.Bounded 𝒜)
-    (hExt : ∀ (n : ℕ) (_ : 2 ≤ n) (i j : ℤ) (_ : j < i),
-      Subsingleton (Ext ((homologyFunctor 𝒜 i).obj K.obj)
-        ((homologyFunctor 𝒜 j).obj K.obj) n)) :
-    ∃ a b : ℤ, Nonempty (K.obj ≅ ⨁ on 𝒜 K.obj a b) := sorry
-
-/-- Stacks 0EWX: uniform vanishing of degree-two Ext groups gives the bounded splitting without
-requiring callers to reconstruct the higher-Ext hypothesis.
-
-The `[EnoughProjectives 𝒜]` hypothesis is the derived-`Ext` bridge that supplies the dimension
-shifting used to pass from degree two to all higher degrees. -/
-@[stacks 0EWX]
-theorem ofExtTwo
-    [EnoughProjectives 𝒜]
-    (K : DerivedCategory.Bounded 𝒜)
-    (hExt₂ : ∀ A B : 𝒜, Subsingleton (Ext B A 2)) :
-    ∃ a b : ℤ, Nonempty (K.obj ≅ ⨁ on 𝒜 K.obj a b) := sorry
-
 end Split
 
 end ShiftedCohomology

@@ -24,15 +24,4 @@ universe u v w
 variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
 variable {F : Type v} [Category.{w} F]
-variable (p : F ⥤ ArtinianLocalAlgCat Λ k) [Functor.IsPredeformationCategory p]
 
-#check (Functor.tangentSpace p : Type v)
-#check (Functor.tangentSpace_def p :
-  Functor.tangentSpace p =
-    isomorphismClasses.obj (Cat.of (p.Fiber (ArtinianLocalAlgCat.dualNumber Λ k))))
-#check (Functor.tangentSpace.mk p :
-  p.Fiber (ArtinianLocalAlgCat.dualNumber Λ k) → Functor.tangentSpace p)
-#check (Functor.tangentSpace.mk_eq_mk p :
-  ∀ fiberObject otherObject : p.Fiber (ArtinianLocalAlgCat.dualNumber Λ k),
-    Functor.tangentSpace.mk p fiberObject = Functor.tangentSpace.mk p otherObject ↔
-      Nonempty (fiberObject ≅ otherObject))

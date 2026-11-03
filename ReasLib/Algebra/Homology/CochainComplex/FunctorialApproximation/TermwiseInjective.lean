@@ -95,7 +95,6 @@ end Neutral
 
 section Construction
 
-
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasFunctorialInjectives C]
 
 /-- The source's two-term contractible arrangement of the supplied injective targets. -/
@@ -446,25 +445,6 @@ end Construction
 section Grothendieck
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
-
-/-- Lemma 19.12.5: every Grothendieck abelian category admits a functorial monomorphic
-quasi-isomorphic complex approximation whose comparison maps factor degreewise through injective
-subobjects. -/
-@[stacks 079N "bundled existence"]
-theorem nonempty [IsGrothendieckAbelian.{w} C] :
-    Nonempty (WithInjectiveFactors C) := ⟨ofFunctorialInjectives⟩
-
-/-- The unbundled existential view of an approximation with injective degreewise factors. -/
-@[stacks 079N "existential view"]
-theorem exists_approximation [IsGrothendieckAbelian.{w} C] :
-    ∃ J : FunctorialComplexApproximation C,
-      ∀ (M : CochainComplex C ℤ) (n : ℤ),
-        ∃ I : Subobject ((J.toFunctor.obj M).X n),
-          Injective (I : C) ∧ I.Factors ((J.ι.app M).f n) := by
-  let J := ofFunctorialInjectives (C := C)
-  exact ⟨J.toApproximation, fun M n ↦
-    ⟨(J.factor M n).subobject, (J.factor M n).injective,
-      (Subobject.factors_iff _ _).mpr ⟨(J.factor M n).lift, (J.factor M n).lift_arrow⟩⟩⟩
 
 end Grothendieck
 

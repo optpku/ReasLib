@@ -70,49 +70,9 @@ abbrev SourceRing : Type u :=
 abbrev TargetRing : Type u :=
   TargetAmbient k ⧸ targetIdeal k
 
-/-- The source quotient is nonzero. -/
-instance instNontrivialSourceRing : Nontrivial (SourceRing k) := sorry
-
-/-- The target quotient is nonzero. -/
-instance instNontrivialTargetRing : Nontrivial (TargetRing k) := sorry
-
-/-- Example 10.119.4 (1): the source quotient is local. -/
-@[stacks 00PA]
-instance instIsLocalRingSourceRing : IsLocalRing (SourceRing k) := sorry
-
-/-- Example 10.119.4 (2): the source quotient is Noetherian. -/
-@[stacks 00PA]
-instance instIsNoetherianRingSourceRing : IsNoetherianRing (SourceRing k) := sorry
-
 /-- The substitution sending the source coordinates to `x` and `x ^ n * z`. -/
 def substitution (n : ℕ) : Fin 2 → TargetAmbient k :=
   ![targetX k, targetX k ^ n * targetZ k]
-
-/-- The coordinate substitution is admissible for multivariable formal power series. -/
-theorem substitution_hasSubst (n : ℕ) :
-    MvPowerSeries.HasSubst (substitution k n) := sorry
-
-/-- The ambient algebra map induced by `x ↦ x` and `y ↦ x ^ n * z`. -/
-def ambientMap (n : ℕ) : SourceAmbient k →ₐ[k] TargetAmbient k :=
-  MvPowerSeries.substAlgHom (substitution_hasSubst k n)
-
-/-- The ambient substitution followed by the target quotient map. -/
-def ambientToTarget (n : ℕ) : SourceAmbient k →+* TargetRing k :=
-  (Ideal.Quotient.mk (targetIdeal k)).comp (ambientMap k n).toRingHom
-
-/-- The ambient-to-target map kills the source square-zero ideal. -/
-theorem ambientToTarget_eq_zero (n : ℕ) {f : SourceAmbient k}
-    (hf : f ∈ sourceIdeal k) :
-    ambientToTarget k n f = 0 := sorry
-
-/-- The quotient map modeling the extension obtained by adjoining `y / x ^ n`. -/
-def iteratedExtension (n : ℕ) : SourceRing k →+* TargetRing k :=
-  Ideal.Quotient.lift (sourceIdeal k) (ambientToTarget k n)
-    (fun _ hf ↦ ambientToTarget_eq_zero k n hf)
-
-/-- The extension `k[[x, y]]/(y ^ 2) → k[[x, z]]/(z ^ 2)` with `y ↦ x * z`. -/
-def extension : SourceRing k →+* TargetRing k :=
-  iteratedExtension k 1
 
 /-- The class of the source coordinate `x`. -/
 def sourceXClass : SourceRing k :=
@@ -130,49 +90,5 @@ def targetXClass : TargetRing k :=
 def targetZClass : TargetRing k :=
   Ideal.Quotient.mk (targetIdeal k) (targetZ k)
 
-/-- The iterated extension fixes the `x` coordinate. -/
-@[simp]
-theorem iteratedExtension_sourceX (n : ℕ) :
-    iteratedExtension k n (sourceXClass k) = targetXClass k := sorry
-
-/-- The iterated extension sends `y` to `x ^ n * z`. -/
-@[simp]
-theorem iteratedExtension_sourceY (n : ℕ) :
-    iteratedExtension k n (sourceYClass k) = targetXClass k ^ n * targetZClass k := sorry
-
-/-- Example 10.119.4 (3): the ring `k[[x, y]]/(y ^ 2)` has Krull dimension one. -/
-@[stacks 00PA]
-theorem sourceRing_krullDim_eq_one :
-    ringKrullDim (SourceRing k) = 1 := sorry
-
-/-- Example 10.119.4 (4): the ring `k[[x, y]]/(y ^ 2)` is Cohen-Macaulay. -/
-@[stacks 00PA]
-instance instCohenMacaulaySourceRing :
-    Module.CohenMacaulay (SourceRing k) (SourceRing k) := sorry
-
-/-- Example 10.119.4 (5): the displayed extension is injective. -/
-@[stacks 00PA]
-theorem extension_injective :
-    Function.Injective (extension k) := sorry
-
-/-- Example 10.119.4 (6): the displayed extension sends `y` to `x * z`. -/
-@[stacks 00PA]
-theorem extension_sourceY :
-    extension k (sourceYClass k) = targetXClass k * targetZClass k := sorry
-
-/-- Example 10.119.4 (7): the displayed map is an exceptional finite extension in the sense of
-Lemma 10.119.3. -/
-@[stacks 00PA]
-theorem extension_isExceptional :
-    RingHom.Kollar.IsExceptionalExtension (extension k) := sorry
-
-/-- Example 10.119.4 (8): for `1 < n`, repeating the construction sends `y` to `x ^ n * z`,
-equivalently adjoining `y / x ^ n`. -/
-@[stacks 00PA]
-theorem iteratedExtension_sourceY_of_one_lt (n : ℕ) (hn : 1 < n) :
-    iteratedExtension k n (sourceYClass k) = targetXClass k ^ n * targetZClass k := sorry
-
 end IsLocalRing.Kollar.DualNumberPowerSeries
 
-#print axioms IsLocalRing.Kollar.DualNumberPowerSeries.iteratedExtension
-#print axioms IsLocalRing.Kollar.DualNumberPowerSeries.extension

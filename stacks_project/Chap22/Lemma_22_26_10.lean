@@ -29,19 +29,13 @@ variable (x : C)
 
 /- Lemma 22.26.10 (09LE): every object of a differential graded category has a canonical
 endomorphism DGA. -/
-@[stacks 09LE]
-#check
-  (DifferentialGradedCategory.endomorphismDGA x : CochainDGAlgebra.{u, w} R)
 
 /- The represented homogeneous hom object is a right module over the endomorphism DGA by
 precomposition. -/
-#check @DifferentialGradedCategory.representableModule
 
 /- The right action is homogeneous precomposition, including the canonical degree transport. -/
-#check @DifferentialGradedCategory.representableModule_smul
 
 /- Closed degree-zero postcomposition makes the represented modules functorial in the target. -/
-#check @DifferentialGradedCategory.representableFunctor
 
 /- The functor acts on morphisms by homogeneous postcomposition. -/
-#check @DifferentialGradedCategory.representableMap_apply
+

@@ -31,20 +31,10 @@ algebraic spaces over `S`. If `f` is flat and locally of finite type and `Y`
 satisfies the equivalent conditions of Lemma 67.49.1, recorded as
 `HasFiniteIrreducibleComponentsOnCompactOpens Y`, then `X` satisfies those
 equivalent conditions. -/
-@[stacks 0GMD]
-#check (AlgebraicGeometry.AlgebraicSpace.HasFiniteIrreducibleComponentsOnCompactOpens.of_flat_locallyOfFiniteType :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Flat f]
-    [LocallyOfFiniteType f] [HasFiniteIrreducibleComponentsOnCompactOpens Y],
-    HasFiniteIrreducibleComponentsOnCompactOpens X)
 
 /- Lemma 67.49.4 (2): under the same hypotheses, if `x` has codimension `0` in
 `X` then `f(x)` has codimension `0` in `Y`. A point of codimension `0` means
 `localRingDimAt _ = 0`, and `f(x)` is `Points.map f x`. This is the canonical
 lemma `Flat.localRingDimAt_map_eq_zero`, which needs only `[Flat f]`. -/
-@[stacks 0GMD]
-#check (AlgebraicGeometry.AlgebraicSpace.Flat.localRingDimAt_map_eq_zero :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Flat f]
-    {x : Points X}, localRingDimAt x = 0 →
-    localRingDimAt (Points.map f x) = 0)
 
 end AlgebraicGeometry.AlgebraicSpace

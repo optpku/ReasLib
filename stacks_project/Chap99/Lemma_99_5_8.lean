@@ -31,14 +31,4 @@ first-order thickening. Let `F'` be an `𝒪_{X'}`-module flat over `T'`, and se
 quasi-coherent `𝒪_{X'}`-module of finite presentation; `F'` is an `𝒪_{X'}`-module
 of finite presentation; `F` is a quasi-coherent `𝒪_X`-module of finite
 presentation; and `F` is an `𝒪_X`-module of finite presentation. -/
-@[stacks 08W7]
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.isFinitePresentation_tfae :
-    ∀ {S : Scheme.{u}} {X X' T T' : AlgebraicSpace S}
-      (i : X ⟶ X') (f : X ⟶ T) (f' : X' ⟶ T') (t : T ⟶ T')
-      [IsFirstOrderThickening t] (hcart : IsPullback i f f' t)
-      (F' : X'.Modules) (hflat : Modules.flatOver F' f'),
-    List.TFAE
-      [F'.IsQuasicoherent ∧ F'.IsFinitePresentation, F'.IsFinitePresentation,
-        ((Modules.pullback i).obj F').IsQuasicoherent ∧
-          ((Modules.pullback i).obj F').IsFinitePresentation,
-        ((Modules.pullback i).obj F').IsFinitePresentation])
+

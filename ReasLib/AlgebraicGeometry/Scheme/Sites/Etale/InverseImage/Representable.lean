@@ -34,11 +34,4 @@ noncomputable def smallEtaleInverseImage_representableIso (V : Y.Etale) :
         ((smallEtalePullback f).obj V) :=
   (pullbackIso (smallEtalePullback f) Y.smallEtaleTopology X.smallEtaleTopology V).symm
 
-/-- The forward representable comparison is the inverse of the canonical
-sheafified-representable pullback comparison. -/
-theorem smallEtaleInverseImage_representableIso_hom (V : Y.Etale) :
-    (smallEtaleInverseImage_representableIso f V).hom =
-      (pullbackIso (smallEtalePullback f) Y.smallEtaleTopology
-        X.smallEtaleTopology V).inv := sorry
-
 end AlgebraicGeometry.Scheme

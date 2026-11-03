@@ -44,13 +44,6 @@ def IsExtension (D : M →ₗ[R] N) (k : ℕ)
       ((LocalizedModule.mkLinearMap T N).restrictScalars R).comp D ∧
     D'.IsDifferentialOperatorOfOrder (Localization T) k
 
-/-- A differential operator of order at most `k` has a unique order-preserving extension to
-localization at `T`. -/
-@[stacks 0G36]
-theorem existsUnique_extension {D : M →ₗ[R] N} {k : ℕ}
-    (hD : D.IsDifferentialOperatorOfOrder S k) :
-    ∃! D' : LocalizedModule T M →ₗ[R] LocalizedModule T N, IsExtension T D k D' := sorry
-
 end Localization
 
 end LinearMap.IsDifferentialOperatorOfOrder.Localization

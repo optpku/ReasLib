@@ -28,5 +28,4 @@ Serre subcategory of torsion groups is the category of ℚ-vector spaces.
 Identifying abelian groups with `ModuleCat ℤ` via `forget₂ (ModuleCat ℤ) AddCommGrpCat`,
 and torsion groups with `isTorsion` at `ℤ`, this is the equivalence of
 `ModuleCat.inducedLocalizedFunctorRat` with `ModuleCat ℚ`. -/
-@[stacks 0B0M] #check (ModuleCat.inducedLocalizedFunctorRat_isEquivalence :
-  (ModuleCat.inducedLocalizedFunctorRat.{v}).IsEquivalence)
+

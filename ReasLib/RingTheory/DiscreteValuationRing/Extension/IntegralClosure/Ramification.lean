@@ -53,19 +53,6 @@ noncomputable instance finitePrimesOver
   Set.Finite.fintype
     (IsDedekindDomain.primesOver_finite (maximalIdeal A) (integralClosure A L))
 
-/-- Remark 15.112.6 (3): for a finite separable extension of the fraction field of a DVR, its
-degree is the sum of ramification indices times inertia degrees over the maximal ideal. -/
-@[stacks 09E8 "integral-closure ramification-inertia formula"]
-theorem finrank_eq_sum
-    {A : Type u} {L : Type v}
-    [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
-    [Field L] [Algebra A L] [Algebra (FractionRing A) L]
-    [IsScalarTower A (FractionRing A) L]
-    [FiniteDimensional (FractionRing A) L]
-    [Algebra.IsSeparable (FractionRing A) L] :
-    Module.finrank (FractionRing A) L =
-      ∑ Q : (maximalIdeal A).primesOver (integralClosure A L),
-        Q.1.ramificationIdx A * Q.1.inertiaDeg A := sorry
 -- Proof strategy: apply `Ideal.sum_ramification_inertia_eq_finrank` to `maximalIdeal A` and
 -- `integralClosure A L`; use `integralClosure.moduleFinite_of_fractionField`, torsion-freeness over
 -- the DVR for `Module.Flat`, and `finitePrimesOver`, then identify the integral-closure finrank

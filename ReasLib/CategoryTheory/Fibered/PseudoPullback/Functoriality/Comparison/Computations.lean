@@ -59,34 +59,6 @@ variable {F₁ : X₁ ⥤ᵇ S₁} {G₁ : Y₁ ⥤ᵇ S₁}
 variable {F₂ : X₂ ⥤ᵇ S₂} {G₂ : Y₂ ⥤ᵇ S₂}
 variable {F₃ : X₃ ⥤ᵇ S₃} {G₃ : Y₃ ⥤ᵇ S₃}
 
-/-- The forward component of the identity comparison is its explicit objectwise comparison. -/
-@[simp]
-theorem map.idIso.hom.app
-    (F : X₁ ⥤ᵇ S₁) (G : Y₁ ⥤ᵇ S₁) (P : (PseudoPullback F G).obj) :
-    (map.idIso F G).hom.toNatTrans.app P = (mapId.component F G P).hom := sorry
-
-/-- The inverse component of the identity comparison is its explicit objectwise comparison. -/
-@[simp]
-theorem map.idIso.inv.app
-    (F : X₁ ⥤ᵇ S₁) (G : Y₁ ⥤ᵇ S₁) (P : (PseudoPullback F G).obj) :
-    (map.idIso F G).inv.toNatTrans.app P = (mapId.component F G P).inv := sorry
-
-/-- The forward component of the composition comparison is its explicit objectwise comparison. -/
-@[simp]
-theorem map.compIso.hom.app
-    (ψ : BasedCospanTransform F₁ G₁ F₂ G₂)
-    (φ : BasedCospanTransform F₂ G₂ F₃ G₃)
-    (P : (PseudoPullback F₁ G₁).obj) :
-    (map.compIso ψ φ).hom.toNatTrans.app P = (mapComp.component ψ φ P).hom := sorry
-
-/-- The inverse component of the composition comparison is its explicit objectwise comparison. -/
-@[simp]
-theorem map.compIso.inv.app
-    (ψ : BasedCospanTransform F₁ G₁ F₂ G₂)
-    (φ : BasedCospanTransform F₂ G₂ F₃ G₃)
-    (P : (PseudoPullback F₁ G₁).obj) :
-    (map.compIso ψ φ).inv.toNatTrans.app P = (mapComp.component ψ φ P).inv := sorry
-
 end
 
 end PseudoPullback

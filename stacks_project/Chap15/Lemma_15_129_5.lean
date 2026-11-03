@@ -20,5 +20,4 @@ The finite stably free summand statement is recalled from its canonical ReasLib 
 @[expose] public section
 
 -- Lemma 15.129.5: finite stably free summand containing a prescribed element.
-@[stacks 0GVJ]
-#check @Module.Projective.existsFiniteStablyFreeSummandContaining
+

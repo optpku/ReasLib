@@ -43,30 +43,5 @@ theorem isOver_iff {B : AlgebraicSpace S} [OverClass X B] [OverClass Y B] {f : P
 
 end PartialMap
 
-/-- A rational map from `X` to `Y` is a `B`-rational map if some representative partial map
-is a morphism over `B`. -/
-class RationalMap.IsOver (B : AlgebraicSpace S) [OverClass X B] [OverClass Y B]
-    (φ : RationalMap X Y) : Prop where
-  /-- Some representative is a morphism over `B`. -/
-  exists_partialMap_over : ∃ g : PartialMap X Y, g.IsOver B ∧ g.toRationalMap = φ
-
-/-- A partial map over `B` determines a `B`-rational map. -/
-def instIsOver_toRationalMap {B : AlgebraicSpace S} [OverClass X B] [OverClass Y B]
-    (f : PartialMap X Y) [f.IsOver B] : f.toRationalMap.IsOver B :=
-  ⟨f, inferInstance, rfl⟩
-
-/-- A `B`-rational map has a representative that is a morphism over `B`. -/
-theorem RationalMap.exists_partialMap_over {B : AlgebraicSpace S} [OverClass X B] [OverClass Y B]
-    (φ : RationalMap X Y) [φ.IsOver B] :
-    ∃ g : PartialMap X Y, g.IsOver B ∧ g.toRationalMap = φ :=
-  RationalMap.IsOver.exists_partialMap_over
-
-/-- A rational map is a `B`-rational map if and only if it has a partial-map representative
-that is a morphism over `B`. -/
-theorem RationalMap.isOver_iff_exists_partialMap_over {B : AlgebraicSpace S}
-    [OverClass X B] [OverClass Y B] (φ : RationalMap X Y) :
-    φ.IsOver B ↔ ∃ f : PartialMap X Y, f.IsOver B ∧ f.toRationalMap = φ :=
-  ⟨fun h ↦ h.exists_partialMap_over, fun h ↦ ⟨h⟩⟩
-
 end AlgebraicGeometry.AlgebraicSpace
 

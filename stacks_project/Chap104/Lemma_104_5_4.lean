@@ -29,32 +29,4 @@ universe u
 /- Lemma 104.5.4: the canonical counit admits a distinguished completion with
 parasitic third vertex; its source is left-orthogonal to parasitic-LQCoh objects,
 and such completions are canonical up to unique isomorphism fixing E. -/
-@[stacks 07BA]
-#check (AlgebraicGeometry.AlgebraicStack.DerivedLQCohFbc.exists_colocalizationTriangle :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
-      (E : DerivedLQCohFbc X),
-      ∃ (P : DerivedLQCohFbc X) (f : E ⟶ P)
-        (δ : P ⟶ ((DerivedLQCohFbc.colocalize X).obj E)⟦(1 : ℤ)⟧),
-        Triangle.mk ((DerivedLQCohFbc.colocalizeCounit X).app E) f δ ∈
-            distTriang (DerivedLQCohFbc X) ∧
-          derivedParasitic X P)
 
-#check (AlgebraicGeometry.AlgebraicStack.DerivedLQCohFbc.colocalize_hom_eq_zero :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
-      (E : DerivedLQCohFbc X),
-      (DerivedCategory.cohomologyIn (FppfModules.parasiticLQCohFbc X)).leftOrthogonal
-        ((DerivedLQCohFbc.inclusion X).obj ((DerivedLQCohFbc.colocalize X).obj E)))
-
-#check (AlgebraicGeometry.AlgebraicStack.DerivedLQCohFbc.colocalizationTriangle_unique :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-      {E P P' : DerivedLQCohFbc X}
-      {f : E ⟶ P} {δ : P ⟶ ((DerivedLQCohFbc.colocalize X).obj E)⟦(1 : ℤ)⟧}
-      {f' : E ⟶ P'} {δ' : P' ⟶ ((DerivedLQCohFbc.colocalize X).obj E)⟦(1 : ℤ)⟧},
-      Triangle.mk ((DerivedLQCohFbc.colocalizeCounit X).app E) f δ ∈
-          distTriang (DerivedLQCohFbc X) →
-      Triangle.mk ((DerivedLQCohFbc.colocalizeCounit X).app E) f' δ' ∈
-          distTriang (DerivedLQCohFbc X) →
-      derivedParasitic X P → derivedParasitic X P' →
-      ∃! e : Triangle.mk ((DerivedLQCohFbc.colocalizeCounit X).app E) f δ ≅
-          Triangle.mk ((DerivedLQCohFbc.colocalizeCounit X).app E) f' δ',
-        e.hom.hom₂ = 𝟙 E)

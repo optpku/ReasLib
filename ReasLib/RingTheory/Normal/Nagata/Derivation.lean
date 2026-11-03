@@ -29,17 +29,4 @@ universe u v
 
 namespace IsIntegrallyClosed
 
-/-- Lemma 10.161.10 (0AE0): let `R` be a Noetherian normal domain with fraction field `K` of
-prime characteristic `p`.  If a derivation of `K` preserves `R` and does not kill `a`, then the
-integral closure of `R` in `K[X] / (X ^ p - a)` is finite over `R`. -/
-@[stacks 0AE0]
-theorem integralClosure_adjoinRoot_pthSub_finite_of_derivation
-    {R : Type u} {K : Type v}
-    [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsIntegrallyClosed R]
-    [Field K] [Algebra R K] [IsFractionRing R K]
-    {p : ℕ} [Fact p.Prime] [CharP K p] (a : K)
-    (hD : ∃ D : Derivation ℤ K K,
-      Set.MapsTo D (Set.range (algebraMap R K)) (Set.range (algebraMap R K)) ∧ D a ≠ 0) :
-    Module.Finite R (integralClosure R (AdjoinRoot (X ^ p - C a))) := sorry
-
 end IsIntegrallyClosed

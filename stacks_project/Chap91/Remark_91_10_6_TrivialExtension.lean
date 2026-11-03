@@ -14,7 +14,7 @@ import StacksCheckRecall
 open CategoryTheory CategoryTheory.Limits
 open SheafOfModules.RingedSite
 open SheafOfModules.RingedSite.FirstOrderThickening
-open SheafOfModules.RingedSite.TrivSqZeroExt (splittingHomSnd)
+
 
 noncomputable section
 
@@ -44,28 +44,10 @@ namespace ModuleExtension
 
 /- The middle 𝒪'-module of the trivial 08MB extension: the additive sheaf of 𝒦 ⊞ ℱ
 with the deformed splitting action. -/
-#check (SheafOfModules.RingedSite.FirstOrderThickening.ModuleExtension.trivialModule :
-    ∀ (π : 𝒪' ⟶ 𝒪) [IsFirstOrderThickening π]
-    (σ : 𝒪 ⟶ 𝒪') (hσ : IsTrivialization σ π)
-    {F K : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪}
-    (c : moduleTensor (ideal π) F ⟶ K),
-    ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪')
 
 /- The trivial 08MB extension of ℱ by 𝒦 corresponding to c and the trivialization σ. -/
-#check (SheafOfModules.RingedSite.FirstOrderThickening.ModuleExtension.trivialExtension :
-    ∀ (π : 𝒪' ⟶ 𝒪) [hπ : IsFirstOrderThickening π]
-    (σ : 𝒪 ⟶ 𝒪') (hσ : IsTrivialization σ π)
-    {F K : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪}
-    (c : moduleTensor (ideal π) F ⟶ K),
-    ModuleExtension hπ.isSquareZero F K c)
 
 /- The middle 𝒪'-module of the packaged trivial 08MB extension is `trivialModule`. -/
-#check (SheafOfModules.RingedSite.FirstOrderThickening.ModuleExtension.trivialExtension_module :
-    ∀ (π : 𝒪' ⟶ 𝒪) [hπ : IsFirstOrderThickening π]
-    (σ : 𝒪 ⟶ 𝒪') (hσ : IsTrivialization σ π)
-    {F K : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪}
-    (c : moduleTensor (ideal π) F ⟶ K),
-    (trivialExtension π σ hσ c).module = trivialModule π σ hσ c)
 
 end ModuleExtension
 

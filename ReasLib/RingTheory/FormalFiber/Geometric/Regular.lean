@@ -30,9 +30,4 @@ abbrev geometricallyRegular : FieldAlgebraProperty.{u, v} :=
   fun k A ↦ fun [Field k] [CommRing A] [Algebra k A] ↦
     Algebra.IsGeometricallyRegular k A
 
-/-- Geometric regularity satisfies all five formal-fiber permanence laws. -/
-@[stacks 07PN "geometrically regular formal-fiber laws"]
-instance geometricallyRegular.formalFiberLaws :
-    (geometricallyRegular : FieldAlgebraProperty.{u, u}).FormalFiberLaws := sorry
-
 end FieldAlgebraProperty

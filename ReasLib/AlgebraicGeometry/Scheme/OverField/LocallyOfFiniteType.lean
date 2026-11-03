@@ -27,10 +27,4 @@ namespace AlgebraicGeometry.SchemeOverField
 
 variable {k : Type u} [Field k]
 
-/-- The underlying morphism of a morphism from a locally algebraic scheme over a field is locally
-of finite type. -/
-instance instLocallyOfFiniteTypeLeftOfLocallyAlgebraic
-    {X Y : SchemeOverField k} (f : Y ⟶ X) [LocallyAlgebraic Y] :
-    LocallyOfFiniteType f.left := sorry
-
 end AlgebraicGeometry.SchemeOverField

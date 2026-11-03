@@ -81,20 +81,6 @@ noncomputable def codomainLinearEquiv :
       TensorProduct.comm R M (Localization.Away (f i)) ≪≫ₗ
         (LocalizedModule.equivTensorProduct (Submonoid.powers (f i)) M).symm.restrictScalars R
 
-/-- The unit comparison and localization-product equivalence form the comparison square between
-the tensorized ring arrow and the module arrow. -/
-theorem familyMap_commSq :
-    CommSq ((ρ_ (of R M)).symm).hom (moduleArrow f M).hom
-      ((tensorLeft (of R M)).map (ModuleCat.ofHom (LocalizedModule.Away.Cech.familyMap R f)))
-      (codomainLinearEquiv f M).toModuleIso.inv := sorry
-
-/-- The module localization-family arrow is explicitly isomorphic to the tensorized ring arrow. -/
-@[stacks 0G6H "tensor comparison of localization-family arrows"]
-noncomputable def arrowIso :
-    moduleArrow f M ≅ (tensorLeft (of R M)).mapArrow.obj (ringArrow f) :=
-  Arrow.isoMk ((ρ_ (of R M)).symm) ((codomainLinearEquiv f M).toModuleIso.symm)
-    (familyMap_commSq f M).w
-
 /-- At each simplex, tensoring commutes with the wide pushout defining the Cech conerve. -/
 @[stacks 0G6H "simplexwise tensor comparison for the Cech conerve"]
 noncomputable def conerveComponent (n : SimplexCategory) :
@@ -109,96 +95,5 @@ noncomputable def conerveComponent (n : SimplexCategory) :
       (WidePushoutShape.wideSpan (ringArrow f).left
         (fun _ : Fin (n.len + 1) ↦ (ringArrow f).right)
         fun _ ↦ (ringArrow f).hom)).symm
-
-/-- The simplexwise tensor/Cech comparison is natural. -/
-theorem conerveComponent_naturality {n n' : SimplexCategory} (α : n ⟶ n') :
-    (((tensorLeft (of R M)).mapArrow.obj (ringArrow f)).cechConerve).map α ≫
-        (conerveComponent f M n').hom =
-      (conerveComponent f M n).hom ≫
-        ((cosimplicialFunctor M).obj ((ringArrow f).cechConerve)).map α := sorry
-
-/-- Tensoring the Cech conerve is naturally isomorphic to the Cech conerve of the tensorized
-arrow. -/
-@[stacks 0G6H "tensor comparison for the Cech conerve"]
-noncomputable def conerveIso :
-    ((tensorLeft (of R M)).mapArrow.obj (ringArrow f)).cechConerve ≅
-      (cosimplicialFunctor M).obj ((ringArrow f).cechConerve) :=
-  NatIso.ofComponents (conerveComponent f M)
-    (fun α ↦ conerveComponent_naturality (f := f) (M := M) α)
-
-/-- The module-valued Cech conerve is explicitly isomorphic to the tensorized ring-valued Cech
-conerve. -/
-@[stacks 0G6H "module-valued Cech conerve tensor comparison"]
-noncomputable def moduleConerveIso :
-    (moduleArrow f M).cechConerve ≅
-      (cosimplicialFunctor M).obj ((ringArrow f).cechConerve) :=
-  (CategoryTheory.CosimplicialObject.cechConerve :
-    Arrow (ModuleCat.{u} R) ⥤ CosimplicialObject (ModuleCat.{u} R)).mapIso (arrowIso f M) ≪≫
-    conerveIso f M
-
-/-- Tensoring commutes with the alternating-coface complex functor. -/
-theorem alternatingCofaceMapComplex_comp :
-    alternatingCofaceMapComplex (ModuleCat R) ⋙ complexFunctor M =
-      cosimplicialFunctor M ⋙ alternatingCofaceMapComplex (ModuleCat R) := sorry
-
-/-- The ordinary module-valued alternating Cech complex is explicitly isomorphic to the
-tensorized ring-valued complex. -/
-@[stacks 0G6H "tensor comparison for the alternating Cech complex"]
-noncomputable def complexIso :
-    Alternating.complex f M ≅ (complexFunctor M).obj (Alternating.complex f R) :=
-  (alternatingCofaceMapComplex (ModuleCat R)).mapIso (moduleConerveIso f M) ≪≫
-    (eqToIso
-      (Functor.congr_obj (alternatingCofaceMapComplex_comp (R := R) M)
-        (ringArrow f).cechConerve)).symm
-
-/-- Degree zero of the extended module-valued complex is its coefficient module. -/
-theorem extended_X_zero_source :
-    (Alternating.extended f M).X 0 = ModuleCat.of R M := sorry
-
-/-- Degree zero of the tensorized ring-valued extended complex is `M ⊗[R] R`. -/
-theorem extended_X_zero_target :
-    ((complexFunctor M).obj (Alternating.extended f R)).X 0 =
-      (tensorLeft (of R M)).obj (ModuleCat.of R R) := sorry
-
-/-- Positive degree `n + 1` of the extended module-valued complex is degree `n` of the ordinary
-complex. -/
-theorem extended_X_succ_source (n : ℕ) :
-    (Alternating.extended f M).X (n + 1) = (Alternating.complex f M).X n := sorry
-
-/-- Positive degree `n + 1` of the tensorized ring-valued extended complex is degree `n` of the
-tensorized ordinary complex. -/
-theorem extended_X_succ_target (n : ℕ) :
-    ((complexFunctor M).obj (Alternating.extended f R)).X (n + 1) =
-      ((complexFunctor M).obj (Alternating.complex f R)).X n := sorry
-
-/-- The explicit degreewise comparison between the module-valued extended Cech complex and the
-tensorized ring-valued extended Cech complex. -/
-@[stacks 0G6H "degreewise tensor comparison for the extended Cech complex"]
-noncomputable def extendedComponentIso (i : ℕ) :
-    (Alternating.extended f M).X i ≅
-      ((complexFunctor M).obj (Alternating.extended f R)).X i :=
-  match i with
-  | 0 =>
-      eqToIso (extended_X_zero_source f M) ≪≫ (ρ_ (of R M)).symm ≪≫
-        eqToIso (extended_X_zero_target f M).symm
-  | n + 1 =>
-      eqToIso (extended_X_succ_source f M n) ≪≫
-        (HomologicalComplex.eval (ModuleCat R) (up ℕ) n).mapIso (complexIso f M) ≪≫
-        eqToIso (extended_X_succ_target f M n).symm
-
-/-- The degreewise extended-Cech comparisons commute with the differentials. -/
-theorem extendedComponentIso_comm
-    (i j : ℕ) (hij : (ComplexShape.up ℕ).Rel i j) :
-    (extendedComponentIso f M i).hom ≫
-        ((complexFunctor M).obj (Alternating.extended f R)).d i j =
-      (Alternating.extended f M).d i j ≫ (extendedComponentIso f M j).hom := sorry
-
-/-- Lemma 15.29.2: the extended alternating Cech complex of `M` is canonically isomorphic to
-the result of tensoring the ring-valued extended complex by `M`. -/
-@[stacks 0G6H "Lemma 15.29.2"]
-noncomputable def extendedIso :
-    Alternating.extended f M ≅ (complexFunctor M).obj (Alternating.extended f R) :=
-  HomologicalComplex.Hom.isoOfComponents (extendedComponentIso f M)
-    (extendedComponentIso_comm f M)
 
 end LocalizedModule.Away.Cech.Alternating.Tensor

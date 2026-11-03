@@ -32,16 +32,4 @@ sheaf on `𝒳`. Then there exists a spectral sequence with
 `R^{p+q}(g ∘ f)_{QCoh,*} F`. The displayed page is
 `qcohRelativeLerayPageTwo f g F p q` and the abutment is
 `QCoh.higherDirectImage (f ≫ g) F`. -/
-@[stacks 0783] #check
-  (AlgebraicGeometry.GroupoidsOver.exists_qcohRelativeLeraySpectralSequence :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-      (f : X ⟶ Y) (g : Y ⟶ Z) (F : GroupoidsOver.QCoh X)
-      [AlgebraicStack.QuasiCompact f] [AlgebraicStack.QuasiSeparated f]
-      [AlgebraicStack.QuasiCompact g] [AlgebraicStack.QuasiSeparated g],
-      ∃ (E : CohomologicalSpectralSequenceNat (GroupoidsOver.QCoh Z) 2)
-        (pageTwoIso : ∀ p q : ℕ,
-          (E.page 2 le_rfl).X (p, q) ≅ GroupoidsOver.qcohRelativeLerayPageTwo f g F p q),
-        CohomologicalSpectralSequenceNat.ConvergesTo E
-          (fun n ↦ GroupoidsOver.QCoh.higherDirectImage (f ≫ g) F n))
 

@@ -24,23 +24,4 @@ where its coefficient is nonzero. -/
 def geometricSupport (α : Function.locallyFinsupp X R) : Set X :=
   ⋃ x ∈ Function.support α, closure {x}
 
-/-- The geometric support is the union of the point closures indexed by coefficient support. -/
-theorem geometricSupport_def (α : Function.locallyFinsupp X R) :
-    geometricSupport α = ⋃ x ∈ Function.support α, closure {x} := sorry
-
-/-- A point belongs to the geometric support exactly when it specializes from a point with
-nonzero coefficient. -/
-theorem mem_geometricSupport (α : Function.locallyFinsupp X R) (y : X) :
-    y ∈ geometricSupport α ↔ ∃ x : X, α x ≠ 0 ∧ y ∈ closure {x} := sorry
-
-/-- The geometric support of a locally supported function is closed. -/
-theorem isClosed_geometricSupport (α : Function.locallyFinsupp X R) :
-    IsClosed (geometricSupport α) := sorry
-
-/-- Containment of the geometric support in a closed set is equivalent to containment of
-the coefficient support in that closed set. -/
-theorem geometricSupport_subset_closed_iff (α : Function.locallyFinsupp X R)
-    (T : Closeds X) :
-    geometricSupport α ⊆ T.carrier ↔ α.support ⊆ T.carrier := sorry
-
 end AlgebraicGeometry.AlgebraicCycle

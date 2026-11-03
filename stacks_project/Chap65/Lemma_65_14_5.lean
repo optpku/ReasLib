@@ -23,18 +23,7 @@ open AlgebraicGeometry.Scheme.PreRelation
 
 /- Lemma 65.14.5 (1): the quotient by a finite free group action inherits
 quasi-separatedness over the base. -/
-@[stacks 02Z4] #check (AlgebraicGeometry.Scheme.PreRelation.quasiCompact_diag_ofAut :
-  ∀ {S : Scheme.{u}} {U : Over S} {G : Type u}
-    [Group G] [Finite G] (ρ : G →* Aut U) [IsResidueFieldFree ρ]
-    [QuasiSeparated U.hom],
-    (MorphismProperty.over (@QuasiCompact)).relative uliftYoneda.{u + 1}
-      (diag ((ofAut ρ).quotientSheaf (Scheme.fppfTopology.over S)).obj))
 
 /- Lemma 65.14.5 (2): the quotient by a finite free group action inherits
 separatedness over the base. -/
-@[stacks 02Z4] #check (AlgebraicGeometry.Scheme.PreRelation.isClosedImmersion_diag_ofAut :
-  ∀ {S : Scheme.{u}} {U : Over S} {G : Type u}
-    [Group G] [Finite G] (ρ : G →* Aut U) [IsResidueFieldFree ρ]
-    [IsSeparated U.hom],
-    (MorphismProperty.over (@IsClosedImmersion)).relative uliftYoneda.{u + 1}
-      (diag ((ofAut ρ).quotientSheaf (Scheme.fppfTopology.over S)).obj))
+

@@ -27,15 +27,6 @@ open CategoryTheory
 @[stacks 0EZ3 "finer-topology coefficient sheaf"]
 #check @GrothendieckTopology.TopologyComparison.Situation.finerSheaf
 
-@[stacks 0EZ3 "finer-topology coefficient comparison isomorphism"]
-#check @GrothendieckTopology.TopologyComparison.Situation.finerSheafIsoPullback
-
-@[stacks 0EZ3 "generic finer-sheaf comparison isomorphism"]
-#check @GrothendieckTopology.comparisonTopologyPullbackIsoOfIsSheaf
-
-@[stacks 0EZ3 "generic comparison-unit specification"]
-#check @GrothendieckTopology.comparisonTopology_unit_app_eq_pullbackIso_inv
-
 @[stacks 0EZ3 "local comparison vanishing"]
 #check @GrothendieckTopology.TopologyComparison.Situation.LocalVanishing
 

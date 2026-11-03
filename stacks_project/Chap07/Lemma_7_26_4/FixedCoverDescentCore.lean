@@ -23,5 +23,4 @@ its slice transport are owned by the two `Sites.Cover` leaves.
 
 #check @CategoryTheory.GrothendieckTopology.Cover.family
 #check @CategoryTheory.GrothendieckTopology.Cover.Arrow.mapOver
-#check @CategoryTheory.IsStack.OnSite.Descent.isStackFor_iff
-#check @CategoryTheory.GrothendieckTopology.PseudofunctorOver.toDescentData_essSurj
+

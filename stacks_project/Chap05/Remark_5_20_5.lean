@@ -22,11 +22,4 @@ variable (X : Type u) [TopologicalSpace X]
 
 /- Remark 5.20.5: the obstruction to a global dimension function is a class
 in degree-one cohomology of the constant sheaf `ℤ`. -/
-@[stacks 02ID]
-#check (CatenarySpace.dimensionFunctionObstruction X :
-  (locallyConstantSheaf X ℤ).H 1)
 
-@[stacks 02ID]
-#check (CatenarySpace.dimensionFunctionObstruction_eq_zero_iff (X := X) :
-  CatenarySpace.dimensionFunctionObstruction X = 0 ↔
-    ∃ δ : X → ℤ, IsDimensionFunction δ)

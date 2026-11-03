@@ -36,12 +36,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.RelativePicard
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- The relative Picard sheaf of a flat, proper, finitely presented morphism with
-integral geometric fibres has closed diagonal if the canonical structure-sheaf map
-is an isomorphism after every scheme-valued base change. -/
-theorem separated (f : X ⟶ B) [Flat f] [Proper f] [FinitePresentation f]
-    [Hom.IsIsoBaseChangeStructurePushforward f]
-    [Hom.HasIntegralGeometricFibres f] :
-    SchemeOver.IsClosedImmersion (CategoryTheory.Limits.diag (picardFunctor f).obj) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.RelativePicard

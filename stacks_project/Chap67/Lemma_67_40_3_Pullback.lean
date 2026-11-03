@@ -28,19 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.Proper.of_isPullback :
-  ∀ {S : Scheme.{u}} {X Y Y' B : AlgebraicSpace S}
-    {f : X ⟶ B} {g : Y ⟶ B} {f' : Y' ⟶ Y} {g' : Y' ⟶ X}
-    (sq : IsPullback f' g' g f) (hg : Proper g), Proper g')
-
-#check (AlgebraicGeometry.AlgebraicSpace.Proper.pullback_snd :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} {f : X ⟶ Y}
-    (hf : Proper f) (g : Z ⟶ Y) [HasPullback f g],
-    Proper (pullback.snd f g))
-
-#check (AlgebraicGeometry.AlgebraicSpace.proper_pullback_snd :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Z ⟶ Y) [Proper f] [HasPullback f g],
-    Proper (pullback.snd f g))
-
 end AlgebraicGeometry.AlgebraicSpace

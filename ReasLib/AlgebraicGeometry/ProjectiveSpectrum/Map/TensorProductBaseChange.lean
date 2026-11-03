@@ -60,14 +60,6 @@ abbrev tensorProductBaseChangePsi :
   __ := (Algebra.TensorProduct.includeRight (R := R) (A := R') (B := A)).toRingHom
   map_mem := fun {i x} hx => tensorProductBaseChangePsi_map_mem calA i x hx
 
-/-- The `ProjMap` induced by tensor-product base change. -/
-abbrev tensorProductBaseChangeProjMap
-    (PcalA : ProjTwistPresentation calA)
-    (PcalB : ProjTwistPresentation
-      (tensorProductBaseChangeGrading calA : Nat -> Submodule R' (R' ⊗[R] A))) :
-    ProjMap PcalA PcalB (tensorProductBaseChangePsi calA) :=
-  projMap PcalA PcalB (tensorProductBaseChangePsi calA)
-
 /-- The structure morphism from the projective spectrum of a graded `R`-algebra to `Spec R`. -/
 abbrev projToSpecBase :
     Proj calA ⟶ Spec (CommRingCat.of R) :=
@@ -81,29 +73,6 @@ abbrev tensorProductBaseChangeProjToSpecBase :
     Spec.map
       (CommRingCat.ofHom
         (algebraMap R' ((tensorProductBaseChangeGrading calA : Nat -> Submodule R' (R' ⊗[R] A)) 0)))
-
-/-- Tensor-product base change has full natural `Proj` map domain. -/
-theorem projMapDomain_tensorProductBaseChange_eq_top :
-    projMapDomain
-      (tensorProductBaseChangePsi calA :
-        calA →+*ᵍ (tensorProductBaseChangeGrading calA : Nat -> Submodule R' (R' ⊗[R] A))) = ⊤ := sorry
-
-/-- The tensor-product base-change square on the natural `Proj` map domain is cartesian. -/
-theorem projMap_tensorProductBaseChange_isPullback :
-    CategoryTheory.IsPullback
-      (tensorProductBaseChangeProjMap calA PcalA PcalB).map
-      ((projMapDomain
-          (tensorProductBaseChangePsi calA :
-            calA →+*ᵍ
-              (tensorProductBaseChangeGrading calA : Nat -> Submodule R' (R' ⊗[R] A)))).ι ≫
-        tensorProductBaseChangeProjToSpecBase calA)
-      (projToSpecBase calA)
-      (Spec.map (CommRingCat.ofHom (algebraMap R R'))) := sorry
-
-/-- The degreewise twist comparison on the natural `Proj` map domain is an isomorphism. -/
-theorem instIsIso_theta_tensorProductBaseChange
-    (n : Int) :
-    IsIso ((tensorProductBaseChangeProjMap calA PcalA PcalB).theta n) := sorry
 
 end
 

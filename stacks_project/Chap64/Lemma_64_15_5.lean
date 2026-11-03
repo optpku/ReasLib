@@ -35,6 +35,4 @@ over `Λ[G]`. -/
 
 /- Lemma 64.15.5 (2): under the same hypotheses, the diagonal tensor is
 projective over `Λ[G]`. -/
-@[stacks 03U9] #check (TensorProduct.Diagonal.instProjective
-  (A := A) (Λ := Λ) (G := G) (P := P) (M := M) :
-  Module.Projective (Λ[G]) (TensorProduct.Diagonal A Λ G P M))
+

@@ -35,10 +35,6 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A]
 /- Lemma 88.14.8: a prime ideal remains prime after completed principal
 localization at an element that is a unit modulo the ideal, with the tensor,
 localized-completion, quotient, and quotient-tensor identifications below. -/
-@[stacks 0GGF] #check (completedPrincipalLocalization.map_isPrime :
-  ∀ (I : Ideal A) [Fact (IsAdic I)] (p : Ideal A) [p.IsPrime]
-    (f : A) [Fact (IsUnit (Ideal.Quotient.mk p f))],
-    (p.map (algebraMap A (completedPrincipalLocalization I f))).IsPrime)
 
 #check (completedPrincipalLocalization.map_ofTensor_linearEquiv :
   ∀ (I p : Ideal A) (f : A),
@@ -63,28 +59,5 @@ localized-completion, quotient, and quotient-tensor identifications below. -/
     (localizedCompletion_linearEquiv I p f x).1 =
       AdicCompletion.map (I.map (algebraMap A (Localization.Away f)))
         (LocalizedModule.map (Submonoid.powers f) p.subtype) x)
-
-#check (completedPrincipalLocalization.quotient_algEquiv :
-  ∀ (I : Ideal A), IsAdic I → ∀ (p : Ideal A) (f : A),
-    IsUnit (Ideal.Quotient.mk p f) →
-    (A ⧸ p) ≃ₐ[A] completedPrincipalLocalization I f ⧸
-      p.map (algebraMap A (completedPrincipalLocalization I f)))
-
-#check (completedPrincipalLocalization.quotient_algEquiv_apply :
-  ∀ (I : Ideal A) (hI : IsAdic I) (p : Ideal A)
-    (f : A) (hf : IsUnit (Ideal.Quotient.mk p f)) (a : A),
-    quotient_algEquiv I hI p f hf (Ideal.Quotient.mk p a) =
-      Ideal.Quotient.mk (p.map (algebraMap A (completedPrincipalLocalization I f)))
-        (algebraMap A (completedPrincipalLocalization I f) a))
-
-#check (completedPrincipalLocalization.quotient_tensor_algEquiv :
-  ∀ (I : Ideal A), IsAdic I → ∀ (p : Ideal A) (f : A),
-    IsUnit (Ideal.Quotient.mk p f) →
-    (A ⧸ p) ≃ₐ[A] (A ⧸ p) ⊗[A] completedPrincipalLocalization I f)
-
-#check (completedPrincipalLocalization.quotient_tensor_algEquiv_apply :
-  ∀ (I : Ideal A) (hI : IsAdic I) (p : Ideal A)
-    (f : A) (hf : IsUnit (Ideal.Quotient.mk p f)) (x : A ⧸ p),
-    quotient_tensor_algEquiv I hI p f hf x = x ⊗ₜ (1 : completedPrincipalLocalization I f))
 
 end completedPrincipalLocalization

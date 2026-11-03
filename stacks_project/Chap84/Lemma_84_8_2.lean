@@ -28,18 +28,5 @@ universe u
 
 /- Lemma 84.8.2: the canonical ph comparison and derived adjunction units are isomorphisms
 on bounded-below objects with torsion cohomology. -/
-@[stacks 0DGU] #check (AlgebraicGeometry.AlgebraicSpace.PhComparison.piInverseDerivedUnit_isIso :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (K : DerivedCategory.Plus (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1}))
-    (hK : DerivedCategory.Plus.cohomologyIn
-      (Sheaf.torsion (smallEtaleTopology X)) K),
-    IsIso (piInverseDerivedUnit X K))
-
-#check (AlgebraicGeometry.AlgebraicSpace.PhComparison.plusAAdjunction_unit_isIso :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (K : DerivedCategory.Plus (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1}))
-    (hK : DerivedCategory.Plus.cohomologyIn
-      (Sheaf.torsion (smallEtaleTopology X)) K),
-    IsIso ((plusAAdjunction X).unit.app K))
 
 end

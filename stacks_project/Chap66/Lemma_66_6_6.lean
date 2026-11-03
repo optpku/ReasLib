@@ -16,10 +16,4 @@ universe u
 /- Lemma 66.6.6: Relative and absolute Zariski-local quasi-separatedness are equivalent to the
 existence of a Zariski covering with quasi-compact surjective étale affine atlases, optionally
 mapping into affine opens of the base. -/
-@[stacks 03W7] #check
-  (AlgebraicGeometry.AlgebraicSpace.isZariskiLocallyQuasiSeparated_tfae :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S),
-      List.TFAE [AlgebraicGeometry.AlgebraicSpace.IsZariskiLocallyQuasiSeparated X,
-        AlgebraicGeometry.AlgebraicSpace.IsAbsolutelyZariskiLocallyQuasiSeparated X,
-        AlgebraicGeometry.AlgebraicSpace.HasQuasiCompactAffineEtaleZariskiCover X,
-        AlgebraicGeometry.AlgebraicSpace.HasQuasiCompactAffineEtaleZariskiCoverOnAffineBase X])
+

@@ -13,9 +13,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 universe u
 variable {S : Scheme.{u}} {W U : AlgebraicSpace S} (q : W ⟶ U)
 
-#check (AlgebraicGeometry.AlgebraicSpace.sheafInverseImageAdjunction q :
-  sheafInverseImage AddCommGrpCat.{u + 1} q ⊣ sheafPushforwardAbelian q)
-
-#check (AlgebraicGeometry.AlgebraicSpace.CharacterSections.inverseImageConstantHom q :
-  (sheafInverseImage AddCommGrpCat.{u + 1} q).obj (constantIntegerSheaf U) ⟶
-    constantIntegerSheaf W)

@@ -54,36 +54,11 @@ def ambientDeterminantIdeal :
   coordinateRingIdeal k ⊔
     Ideal.span (Set.range fun s : Fin 2 ↦ (polynomialMatrix k s).det)
 
-/-- The product-relation ideal is contained in the determinant-component ideal. -/
-theorem coordinateRingIdeal_le_ambientDeterminantIdeal :
-    coordinateRingIdeal k ≤ ambientDeterminantIdeal k := sorry
-
-/-- Each determinant of a generic matrix belongs to the determinant-component ideal. -/
-theorem polynomialMatrix_det_mem_ambientDeterminantIdeal (s : Fin 2) :
-    (polynomialMatrix k s).det ∈ ambientDeterminantIdeal k := sorry
-
 end
 
 section
 
 variable (k : Type u) [Field k]
-
-/-- The product-relation zero locus is the union of the three matrix-product components. -/
-theorem zeroLocus_eq_union :
-    (zeroLocus (coordinateRingIdeal k) :
-        Set (PrimeSpectrum (MvPolynomial (Fin 2 × Fin 2 × Fin 2) k))) =
-      zeroLocus (ambientYIdeal k) ∪
-        zeroLocus (ambientDeterminantIdeal k) ∪
-        zeroLocus (ambientXIdeal k) := sorry
-
-/-- The irreducible components of the product-relation zero locus are the three matrix-product loci. -/
-theorem zeroLocus_irreducibleComponents :
-    {Z : Set (PrimeSpectrum (MvPolynomial (Fin 2 × Fin 2 × Fin 2) k)) |
-        Maximal (fun W ↦ W ⊆ zeroLocus (coordinateRingIdeal k) ∧
-          IsClosed W ∧ IsIrreducible W) Z} =
-      {zeroLocus (ambientYIdeal k),
-        zeroLocus (ambientDeterminantIdeal k),
-        zeroLocus (ambientXIdeal k)} := sorry
 
 end
 

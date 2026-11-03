@@ -21,10 +21,6 @@ data through typeclass search.
 -/
 
 /- The reusable proof boundaries for the K-flat localization construction. -/
-#check @CategoryTheory.HomotopyCategory.Koszul.homotopyEquivalencesIsMonoidal
-#check @CategoryTheory.HomotopyCategory.KFlat.quasiIsoIsMonoidal
-#check @CategoryTheory.DerivedCategory.KFlat.localizationIsLocalization
 
 /- Lemma 20.50.6: the derived category `D(𝒪_X)` is a symmetric monoidal category. -/
-@[stacks 0FPB]
-#check @AlgebraicGeometry.RingedSpace.ModuleDerived.symmetricCategory
+

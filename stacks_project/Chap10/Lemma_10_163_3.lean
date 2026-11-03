@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.163.3 [stacks 045J]: canonical recall of the Cohen--Macaulay
 criterion for a flat local homomorphism and its closed fiber. -/
-@[stacks 045J]
-#check @Algebra.Fiber.cohenMacaulayRing_iff_source_and_closed
+

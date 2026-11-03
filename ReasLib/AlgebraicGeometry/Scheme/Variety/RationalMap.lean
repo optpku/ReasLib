@@ -68,29 +68,7 @@ noncomputable def comp {X Y Z : VarietyDominantRationalMapCat k}
   letI : g.1.IsOver (Spec (CommRingCat.of k)) := g.2.1
   exact ⟨f.1.comp g.1, inferInstance, inferInstance⟩
 
-/-- Identity on the source is a left identity for dominant rational-map composition. -/
-theorem id_comp {X Y : VarietyDominantRationalMapCat k} (f : Hom X Y) :
-    comp (id X) f = f := sorry
-
-/-- Identity on the target is a right identity for dominant rational-map composition. -/
-theorem comp_id {X Y : VarietyDominantRationalMapCat k} (f : Hom X Y) :
-    comp f (id Y) = f := sorry
-
-/-- Composition of dominant rational maps over `k` is associative. -/
-theorem comp_assoc {W X Y Z : VarietyDominantRationalMapCat k}
-    (f : Hom W X) (g : Hom X Y) (h : Hom Y Z) :
-    comp (comp f g) h = comp f (comp g h) := sorry
-
 end Hom
-
-/-- The category of varieties over `k` and dominant rational maps over `Spec k`. -/
-noncomputable instance instCategory : Category (VarietyDominantRationalMapCat k) where
-  Hom := Hom
-  id := Hom.id
-  comp := Hom.comp
-  id_comp := Hom.id_comp
-  comp_id := Hom.comp_id
-  assoc := Hom.comp_assoc
 
 end VarietyDominantRationalMapCat
 

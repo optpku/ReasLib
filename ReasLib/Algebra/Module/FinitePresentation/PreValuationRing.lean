@@ -30,14 +30,6 @@ universe u v
 
 namespace Module.FinitePresentation
 
-/-- Lemma 15.125.3 (0ASP): every finitely presented module over a generalized
-valuation ring is a finite direct sum of principal quotient modules. -/
-@[stacks 0ASP "finite cyclic decomposition over a generalized valuation ring"]
-theorem exists_linearEquiv_directSum_principalQuotients_of_preValuationRing
-    {R : Type u} [CommRing R] [PreValuationRing R]
-    {M : Type v} [AddCommGroup M] [Module R M] [Module.FinitePresentation R M] :
-    ∃ (n : ℕ) (f : Fin n → R),
-      Nonempty (M ≃ₗ[R] ⨁ i : Fin n, R ⧸ principalIdeal (f i)) := sorry
 -- Proof strategy: induct on the finite dimension of
 -- `M ⧸ IsLocalRing.maximalIdeal R • ⊤`.  Choose a residue-basis lift with
 -- minimal cyclic annihilator, identify its cyclic span with a principal

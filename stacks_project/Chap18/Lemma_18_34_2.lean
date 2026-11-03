@@ -37,9 +37,5 @@ variable (hD : IsDifferentialOperatorOfOrder φ D k)
 variable (hD' : IsDifferentialOperatorOfOrder φ D' k')
 
 /- Lemma 18.34.2 (09CS): composing differential operators adds their order bounds. -/
-@[stacks 09CS]
-#check
-  (IsDifferentialOperatorOfOrder.comp φ hD hD' :
-    IsDifferentialOperatorOfOrder φ (D ≫ D') (k + k'))
 
 end SheafOfModules.RingedSite

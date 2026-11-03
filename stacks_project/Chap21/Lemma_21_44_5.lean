@@ -13,4 +13,4 @@ import StacksCheckRecall
 
 /- Lemma 21.44.5 (08FN): a morphism from a finite-free retract lifts locally through an
 epimorphism. -/
-@[stacks 08FN] #check @SheafOfModules.RingedSite.FiniteFreeRetract.exists_cover_lift
+

@@ -33,21 +33,6 @@ namespace FilteredObject
 
 section Additive
 
-/-- Stacks 015S: the filtered-object functor induced by an additive mono-preserving functor is
-additive. -/
-@[stacks 015S]
-instance mapFunctor_additive (F : C ⥤ D) [F.PreservesMonomorphisms]
-    [Preadditive C] [Preadditive D] [F.Additive] :
-    (mapFunctor F).Additive := sorry
-
-/-- Stacks 015S: the induced functor between finite-filtered-object categories is additive. -/
-@[stacks 015S]
-instance Finite.mapFunctor_additive (F : C ⥤ D) [F.PreservesMonomorphisms]
-    [Preadditive C] [Preadditive D] [F.Additive]
-    [HasZeroMorphisms C] [HasZeroMorphisms D]
-    [HasZeroObject C] [HasZeroObject D] [F.PreservesZeroMorphisms] :
-    (Finite.mapFunctor F).Additive := sorry
-
 end Additive
 
 end FilteredObject

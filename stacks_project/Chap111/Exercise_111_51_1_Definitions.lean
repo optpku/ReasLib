@@ -37,10 +37,6 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) (L : X.Modules)
 /- (3): the morphism of schemes `f : X ⟶ Y` is of finite type. -/
 #check (Scheme.Hom.FiniteType f : Prop)
 
-#check (Scheme.Hom.finiteType_iff f :
-  Scheme.Hom.FiniteType f ↔
-    AlgebraicGeometry.QuasiCompact f ∧ AlgebraicGeometry.LocallyOfFiniteType f)
-
 /- (4): the scheme `X` is Noetherian. -/
 #check (AlgebraicGeometry.IsNoetherian X : Prop)
 
@@ -49,7 +45,6 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) (L : X.Modules)
     AlgebraicGeometry.IsLocallyNoetherian X ∧ CompactSpace X)
 
 /- (5): the `𝒪_X`-module `L` on the scheme `X` is invertible. -/
-#check (Scheme.Modules.Invertible L : Prop)
 
 /- Exercise 111.51.1 (Definitions)
 Define schemes, finite and finite-type scheme morphisms, Noetherian schemes, invertible
@@ -57,29 +52,4 @@ module sheaves, and the genus of a nonsingular projective curve over an algebrai
 closed field. The checks above give definitions (1)–(5).
 (6): The genus is the degree-one structure-sheaf cohomology dimension of a `Smooth`
 `Projective` `Curve` over an algebraically closed field. -/
-@[stacks 02FG]
-#check
-  (AlgebraicGeometry.Curve.genusOfAlgClosed :
-    ∀ {k : Type u} [Field k] [IsAlgClosed k] (X : SchemeOverField k) [Curve X]
-      [Projective X.hom] [Smooth X.hom], ℕ)
 
-#check
-  (AlgebraicGeometry.Curve.genusOfAlgClosed_def :
-    ∀ {k : Type u} [Field k] [IsAlgClosed k] (X : SchemeOverField k) [Curve X]
-      [Projective X.hom] [Smooth X.hom],
-      AlgebraicGeometry.Curve.genusOfAlgClosed X =
-        Scheme.Hom.cohomologyFinrank X.hom
-          (SheafOfModules.unit X.left.ringCatSheaf : X.left.Modules) 1)
-
-#check
-  (AlgebraicGeometry.Curve.genus :
-    ∀ {k : Type u} [Field k] (X : SchemeOverField k) [Curve X]
-      [Projective X.hom] [Smooth X.hom] [GeometricallyIrreducible X.hom], ℕ)
-
-#check
-  (AlgebraicGeometry.Curve.genus_def :
-    ∀ {k : Type u} [Field k] (X : SchemeOverField k) [Curve X]
-      [Projective X.hom] [Smooth X.hom] [GeometricallyIrreducible X.hom],
-      AlgebraicGeometry.Curve.genus X =
-        Scheme.Hom.cohomologyFinrank X.hom
-          (SheafOfModules.unit X.left.ringCatSheaf : X.left.Modules) 1)

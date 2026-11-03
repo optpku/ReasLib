@@ -20,7 +20,3 @@ the source-facing tagged bridge and contains no duplicate proof helpers or chapt
 @stack 09F9
 -/
 
-@[stacks 09F9 "Theorem 15.116.18: Epp weak-solution existence"]
-#check @IsWeakSolutionFor.exists_of_epp
-
-#check @IsWeakSolutionFor

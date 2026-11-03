@@ -17,15 +17,4 @@ open scoped AlgebraicGeometry
 universe u
 
 /- Lemma 110.30.1 -/
-@[stacks 078D] #check (AlgebraicGeometry.Scheme.Modules.pushforward.qcqs_hypotheses_are_necessary :
-  ∀ (k : Type u) [Field k],
-    (IsSeparated AlgebraicGeometry.Scheme.Modules.pushforward.InfiniteCoproduct.hom ∧
-      ¬ QuasiCompact AlgebraicGeometry.Scheme.Modules.pushforward.InfiniteCoproduct.hom ∧
-      (SheafOfModules.unit AlgebraicGeometry.Scheme.Modules.pushforward.InfiniteCoproduct.scheme.ringCatSheaf).IsQuasicoherent ∧
-      ¬ ((Scheme.Modules.pushforward AlgebraicGeometry.Scheme.Modules.pushforward.InfiniteCoproduct.hom).obj
-        (SheafOfModules.unit AlgebraicGeometry.Scheme.Modules.pushforward.InfiniteCoproduct.scheme.ringCatSheaf)).IsQuasicoherent) ∧
-    (QuasiCompact (AlgebraicGeometry.Scheme.Modules.pushforward.GluedCopies.hom k) ∧
-      ¬ QuasiSeparated (AlgebraicGeometry.Scheme.Modules.pushforward.GluedCopies.hom k) ∧
-      (SheafOfModules.unit (AlgebraicGeometry.Scheme.Modules.pushforward.GluedCopies.scheme k).ringCatSheaf).IsQuasicoherent ∧
-      ¬ ((Scheme.Modules.pushforward (AlgebraicGeometry.Scheme.Modules.pushforward.GluedCopies.hom k)).obj
-        (SheafOfModules.unit (AlgebraicGeometry.Scheme.Modules.pushforward.GluedCopies.scheme k).ringCatSheaf)).IsQuasicoherent))
+

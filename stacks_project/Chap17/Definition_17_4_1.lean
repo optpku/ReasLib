@@ -24,7 +24,4 @@ global generating sections. -/
 
 /- The source presentation is the explicit epimorphism from the free sheaf associated to a family
 of global sections. -/
-#check fun {X : RingedSpace.{u}} (F : X.Modules) ↦
-  (SheafOfModules.IsGloballyGenerated.iff_exists F :
-    SheafOfModules.IsGloballyGenerated F ↔
-      ∃ (I : Type u) (s : I → F.sections), Epi (F.freeHomEquiv.symm s))
+

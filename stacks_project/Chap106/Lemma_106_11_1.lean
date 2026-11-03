@@ -35,13 +35,5 @@ of `|Y|` in the closure of the image of `|f|` is the image of the closed
 point of `Spec(A)` in a 2-commutative valuative square `Spec(K) ⟶ X` over
 `Spec(A) ⟶ Y`, where `A` is a discrete valuation ring and `K` is its field
 of fractions. -/
-@[stacks 0H2B] #check
-  (AlgebraicGeometry.AlgebraicStack.exists_dvrValuativeCommSq_of_mem_closure_range :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [FiniteType f] [IsLocallyNoetherian Y]
-    {y : Points Y},
-    y ∈ closure (Set.range (Points.map f)) →
-      ∃ sq : ValuativeCommSq f, IsDiscreteValuationRing sq.R ∧ sq.closedPointImage = y)
 
 end AlgebraicGeometry.AlgebraicStack

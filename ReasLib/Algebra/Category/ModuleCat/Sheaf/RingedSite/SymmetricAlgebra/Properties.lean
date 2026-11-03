@@ -36,14 +36,4 @@ variable [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{max u v}]
 variable [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable (F : ringedSiteModuleCategory J 𝒪)
 
-/-- The symmetric algebra of a quasi-coherent module sheaf is quasi-coherent. -/
-@[stacks 01CL "(1), symmetric algebra"]
-theorem isQuasicoherent [F.IsQuasicoherent] :
-    (sheaf 𝒪 F).IsQuasicoherent := sorry
-
-/-- The symmetric algebra of a locally free module sheaf is locally free. -/
-@[stacks 01CL "(2), symmetric algebra"]
-theorem isLocallyFree [F.IsLocallyFree] :
-    (sheaf 𝒪 F).IsLocallyFree := sorry
-
 end SheafOfModules.RingedSite.SymmetricAlgebra

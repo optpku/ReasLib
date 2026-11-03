@@ -45,19 +45,6 @@ variable {J : Type uJ} [Bicategory.{wJ, vJ} J]
 variable {B : Type uB} [Bicategory.{wB, vB} B]
 variable {E F : Pseudofunctor J B}
 
-variable (E F) in
-/-- Postcomposition of conical pseudocones as a pseudofunctor on the opposite
-modification category of strong transformations `E ⟶ F`.
-
-Contravariance is absorbed into the domain
-`(Pseudofunctor.StrongTrans E F)ᵒᵖ`, so its modification action has the
-ordinary pseudofunctor direction. -/
-abbrev postcomposeModificationPseudofunctor :
-    LocallyDiscrete ((Pseudofunctor.StrongTrans E F)ᵒᵖ) ⥤ᵖ
-      Pseudofunctor (PseudoCone E) (PseudoCone F) :=
-  ColaxCostructuredArrow.postcompose.pseudofunctor
-    (Pseudofunctor.constDiagram J B) E F
-
 /- Data and axiom audit (mathlib 4.32):
 
 `postcomposeModificationPseudofunctor` is the transparent pseudocone specialization of

@@ -23,8 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.Smooth
 
-/-- The map on stalks induced by a smooth morphism of schemes is essentially smooth. -/
-theorem essSmooth_stalkMap {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f] (x : X) :
-    (f.stalkMap x).hom.EssSmooth := sorry
-
 end AlgebraicGeometry.Smooth

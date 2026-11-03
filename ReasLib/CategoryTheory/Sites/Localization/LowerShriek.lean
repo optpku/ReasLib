@@ -33,35 +33,4 @@ variable {J : GrothendieckTopology C} (U : C)
 variable [∀ G : (Over U)ᵒᵖ ⥤ Type (max u v), (Over.forget U).op.HasLeftKanExtension G]
 variable [HasWeakSheafify J (Type (max u v))]
 
-/-- Localization lower shriek preserves all finite connected limits.
-
-This is the class-valued owner for the exactness statement. Preservation of any particular
-finite connected shape, including pullbacks and equalizers, is supplied by
-`PreservesFiniteConnectedLimits.preservesLimitsOfShape`. -/
-instance preservesFiniteConnectedLimits :
-    PreservesFiniteConnectedLimits
-      ((Over.forget U).sheafPullback (Type (max u v)) (J.over U) J) := sorry
-
-/-- Localization lower shriek preserves pullbacks. -/
-theorem preservesPullbacks :
-    PreservesLimitsOfShape WalkingCospan
-      ((Over.forget U).sheafPullback (Type (max u v)) (J.over U) J) := sorry
-
-/-- Localization lower shriek preserves equalizers. -/
-theorem preservesEqualizers :
-    PreservesLimitsOfShape WalkingParallelPair
-      ((Over.forget U).sheafPullback (Type (max u v)) (J.over U) J) := sorry
-
-/-- Localization lower shriek preserves monomorphisms. -/
-instance preservesMonomorphisms :
-    ((Over.forget U).sheafPullback (Type (max u v)) (J.over U) J).PreservesMonomorphisms := sorry
-
-/-- Localization lower shriek reflects monomorphisms. -/
-instance reflectsMonomorphisms :
-    ((Over.forget U).sheafPullback (Type (max u v)) (J.over U) J).ReflectsMonomorphisms := sorry
-
-/-- Localization lower shriek reflects epimorphisms. -/
-instance reflectsEpimorphisms :
-    ((Over.forget U).sheafPullback (Type (max u v)) (J.over U) J).ReflectsEpimorphisms := sorry
-
 end CategoryTheory.GrothendieckTopology.Localization.LowerShriek

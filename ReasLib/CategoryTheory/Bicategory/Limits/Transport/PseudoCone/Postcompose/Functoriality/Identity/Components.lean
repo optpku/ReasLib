@@ -41,30 +41,6 @@ variable {J : Type uJ} [Bicategory.{wJ, vJ} J]
 variable {B : Type uB} [Bicategory.{wB, vB} B]
 variable {E : Pseudofunctor J B}
 
-/-- At a diagram vertex, the forward identity coherence is conjugated by the identity
-presentation and the universal comparison. -/
-@[simp]
-theorem mapDiagram.id.iso.map_hom_app
-    (S : PseudoCone E) [S.IsBilimit] (j : J) :
-    ((S.comparison S.pt).map
-        (mapDiagram.id.iso S).hom).as.app j =
-      (Pseudofunctor.StrongTrans.isoApp
-        (mapDiagram.id.comparisonIso S) j).hom ≫
-        (Pseudofunctor.StrongTrans.isoApp
-          (mapDiagram.comparisonIso S S (𝟙 E)) j).inv := sorry
-
-/-- At a diagram vertex, the inverse identity coherence is conjugated by the universal
-comparison and the inverse identity presentation. -/
-@[simp]
-theorem mapDiagram.id.iso.map_inv_app
-    (S : PseudoCone E) [S.IsBilimit] (j : J) :
-    ((S.comparison S.pt).map
-        (mapDiagram.id.iso S).inv).as.app j =
-      (Pseudofunctor.StrongTrans.isoApp
-        (mapDiagram.comparisonIso S S (𝟙 E)) j).hom ≫
-        (Pseudofunctor.StrongTrans.isoApp
-          (mapDiagram.id.comparisonIso S) j).inv := sorry
-
 /- Data and axiom audit (mathlib 4.32):
 
 The formulas evaluate the existing complete identity and universal presentations with

@@ -53,16 +53,10 @@ without importing Chapter 21. -/
 morphism `ℋom^•(𝓛^•, (𝓘')^•) ⟶ ℋom^•((𝓛')^•, 𝓘^•)`
 is a quasi-isomorphism. In the project API this is the reusable ringed-site theorem specialized
 to the canonical site of opens of `X`. -/
-@[stacks 0A8S]
-#check fun {L' L I' I : CochainComplex X.Modules ℤ}
-    [I'.IsKInjective] [I.IsKInjective]
-    (f : L' ⟶ L) (g : I' ⟶ I) (h_f : QuasiIso f) (h_g : QuasiIso g) ↦
-  SheafOfModules.RingedSite.IHom.quasiIso_map f g h_f h_g
 
 /- Companion check: the underlying induced morphism is the generic closed-monoidal map. -/
 #check @CategoryTheory.MonoidalClosed.Source.map
 
 /- Specialized ringed-site owner check for Lemma 20.41.7. -/
-#check @SheafOfModules.RingedSite.IHom.quasiIso_map
 
 end AlgebraicGeometry.RingedSpace

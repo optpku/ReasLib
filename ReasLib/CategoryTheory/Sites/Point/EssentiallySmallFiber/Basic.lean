@@ -52,19 +52,6 @@ noncomputable def mk {U : Iᵒᵖ} {W : C} (f : S.obj U ⟶ W) :
   letI : InitiallySmall.{q} Iᵒᵖ := initiallySmall_of_essentiallySmall Iᵒᵖ
   fiberMk.{q} f
 
-/-- Mapping a canonical fiber generator postcomposes its representing
-morphism. -/
-@[simp]
-theorem fiber.map_mk {U : Iᵒᵖ} {W W' : C}
-    (f : S.obj U ⟶ W) (g : W ⟶ W') :
-    (fiber S).map g (mk f) = mk (f ≫ g) := sorry
-
-/-- Every element of an essentially-small inverse-system fiber is represented
-by one canonical generator. -/
-theorem mkJointlySurjective
-    (S : Iᵒᵖ ⥤ C) {X : C} (x : (fiber S).obj X) :
-    ∃ (U : Iᵒᵖ) (f : S.obj U ⟶ X), mk (S := S) f = x := sorry
-
 section CanonicalUniverse
 
 variable [LocallySmall.{max u v w₀ v₀} C]

@@ -36,27 +36,8 @@ def regularLocus : Set (PrimeSpectrum R) :=
 /-- Textbook notation for the regular locus of an affine spectrum. -/
 scoped[PrimeSpectrum] notation "Reg(Spec " R ")" => regularLocus R
 
-/-- Membership in the regular locus is regularity of the corresponding prime localization. -/
-@[simp]
-theorem mem_regularLocus (p : PrimeSpectrum R) :
-    p ∈ Reg(Spec R) ↔ IsRegularLocalRing (Localization.AtPrime p.asIdeal) := sorry
-
-/-- The regular locus is stable under generalization. -/
-theorem regularLocus_stableUnderGeneralization :
-    StableUnderGeneralization (Reg(Spec R)) := sorry
-
 end PrimeSpectrum
 
 open PrimeSpectrum
 open scoped PrimeSpectrum
 
-/-- A principal localization is regular exactly when its basic open lies in the regular locus. -/
-theorem isRegularRing_localizationAway_iff_basicOpen_subset_regularLocus
-    {A : Type u} [CommRing A] [IsNoetherianRing A] (a : A) :
-    IsRegularRing (Localization.Away a) ↔
-      (basicOpen a : Set (PrimeSpectrum A)) ⊆ Reg(Spec A) := sorry
-
-/-- The regular locus of a regular ring is the whole spectrum. -/
-theorem regularLocus_eq_univ_of_isRegularRing
-    (R : Type u) [CommRing R] [IsRegularRing R] :
-    Reg(Spec R) = Set.univ := sorry

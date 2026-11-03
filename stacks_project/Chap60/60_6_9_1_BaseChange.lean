@@ -30,11 +30,7 @@ variable {D' : Derivation A' B' Ω'} {δ' : DifferentialOperator.DeRham.Family A
 #check (Connection.coeffInclude : M →ₗ[B] M ⊗[B] B')
 
 /- The tensor cancellation identifying the target form terms with restricted form tensors. -/
-#check (Connection.cancelBaseChange_form : ∀ p : ℕ,
-  (M ⊗[B] B') ⊗[B'] exteriorPower.form B' Ω' p ≃ₗ[B] M ⊗[B] exteriorPower.form B' Ω' p)
 
 /- Compatibility of derivations, exterior differentials, and wedge operations. -/
-#check (Connection.CompatibleCalculi : (Ω →ₗ[B] Ω') →
-  ExteriorCalculus D δ → ExteriorCalculus D' δ' → Prop)
 
 end

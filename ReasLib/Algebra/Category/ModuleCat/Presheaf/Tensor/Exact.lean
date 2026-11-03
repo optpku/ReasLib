@@ -31,8 +31,4 @@ namespace PresheafOfModules
 variable {C : Type u} [Category.{v} C]
 variable {O : Cᵒᵖ ⥤ CommRingCat.{max u v}}
 
-/-- The pointwise tensor product of module presheaves is additive in both variables. -/
-instance monoidalPreadditive :
-    MonoidalPreadditive (PresheafOfModules (ringPresheaf O)) := sorry
-
 end PresheafOfModules

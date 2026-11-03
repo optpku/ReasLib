@@ -24,5 +24,4 @@ variable {α : A ⟶ B} {ρ : A ⟶ A'} {β : A' ⟶ B'} {φ : B ⟶ B'}
 /- 92.18.2.1: a commutative square of sheaves of rings on a site C,
 with vertices A, B, A', B' and arrows α : A ⟶ B, ρ : A ⟶ A',
 β : A' ⟶ B', φ : B ⟶ B'. -/
-@[stacks 08ST] #check
-  (CategoryTheory.commSq_iff ρ α β φ : CommSq ρ α β φ ↔ ρ ≫ β = α ≫ φ)
+

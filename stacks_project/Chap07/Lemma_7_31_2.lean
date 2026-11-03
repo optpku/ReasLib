@@ -15,4 +15,4 @@ public import ReasLib.CategoryTheory.Sites.Localization.Representable.BaseChange
 representable localization at `V` and at `u.obj V` identifies the slice-site
 inverse image with the inverse image of the localized morphism of topoi. This
 is exactly the reusable base-change comparison owned by ReasLib. -/
-@[stacks 04IU] #check @CategoryTheory.GrothendieckTopology.RepresentableLocalization.sheafPullbackAtImage
+

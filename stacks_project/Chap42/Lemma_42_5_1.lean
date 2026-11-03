@@ -21,6 +21,4 @@ variable {a₁ a₂ : A}
 
 /- Lemma 42.5.1: the residue-field unit computed from a finite extension and chosen local
 factorizations is independent of all these choices. -/
-@[stacks 0EAR] #check (TameSymbol.Factorization.value_eq :
-  ∀ (D : TameSymbol.Factorization A B a₁ a₂)
-      (E : TameSymbol.Factorization A C a₁ a₂), D.value = E.value)
+

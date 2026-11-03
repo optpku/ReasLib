@@ -33,6 +33,3 @@ variable {S : Scheme.{u}} {Z X : AlgebraicSpace S}
 variable [IsLocallyNoetherian X] [IsLocallyNoetherian Z]
 variable (i : Z ⟶ X) [IsClosedImmersion i]
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.ClosedImmersion.coherentPushforward_isEquivalence i :
-    (AlgebraicGeometry.AlgebraicSpace.Modules.ClosedImmersion.coherentPushforward i).IsEquivalence)

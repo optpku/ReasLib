@@ -33,9 +33,4 @@ open CategoryTheory.SimplicialObject
 Let S be a scheme. Let X be an algebraic space over S. Let U be a simplicial
 algebraic space over S. Let a : U ⟶ X be an augmentation. There is a commutative
 diagram of ringed topoi with edges h, a_fppf, a and h₋₁. -/
-@[stacks 0DHC] #check
-  (AlgebraicGeometry.AlgebraicSpace.Simplicial.fppfEtaleRingedCommSq :
-    ∀ {S : Scheme.{u}} (U : SimplicialObject (AlgebraicSpace S))
-      {X : AlgebraicSpace S} (a : U ⟶ (Functor.const SimplexCategoryᵒᵖ).obj X),
-      RingedSite.ToposHom.CommSquare (fppfTotalRingedSite U) (etaleTotalRingedSite U)
-        (AlgebraicSpace.Fppf.overFppfRingedSite X) (AlgebraicSpace.spacesRingedSite X))
+

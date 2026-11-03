@@ -34,15 +34,4 @@ def IsFlat {F G : (SchemeOver B)ᵒᵖ ⥤ Type (u + 1)}
     fun _ _ h ↦ AlgebraicGeometry.Flat h.left.left
   P.relative uliftYoneda.{u + 1} φ
 
-/-- Flatness of `Type (u + 1)` functors is relative representability for
-`uliftYoneda` together with flatness of every represented scheme map. -/
-theorem isFlat_iff {F G : (SchemeOver B)ᵒᵖ ⥤ Type (u + 1)}
-    (φ : F ⟶ G) :
-    IsFlat φ ↔
-      uliftYoneda.{u + 1}.relativelyRepresentable φ ∧
-        ∀ ⦃σ τ : SchemeOver B⦄ (ξ : uliftYoneda.{u + 1}.obj σ ⟶ G)
-          (fst : uliftYoneda.{u + 1}.obj τ ⟶ F) (snd : τ ⟶ σ),
-          IsPullback fst (uliftYoneda.{u + 1}.map snd) φ ξ →
-            AlgebraicGeometry.Flat snd.left.left := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.SchemeOver

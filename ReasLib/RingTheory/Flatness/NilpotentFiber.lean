@@ -32,19 +32,4 @@ variable [Algebra R S] [Algebra S S'] [Algebra R S'] [IsScalarTower R S S']
 variable [AddCommGroup M] [Module S' M]
 variable {I : Ideal R}
 
-/-- Lemma 10.101.8 (Critère de platitude par fibres: Nilpotent case) (Stacks `06A5`): quotient
-flatness and base flatness imply flatness of `R → S_q` at every prime with nontrivial restricted
-fiber. -/
-@[stacks 06A5 "nilpotent fiber criterion at a prime"]
-theorem atPrime_of_quotient_flat
-    (hI : IsNilpotent I)
-    (hquot : Module.Flat (S ⧸ Ideal.map (algebraMap R S) I)
-      ((RestrictScalars S S' M) ⧸
-        (Ideal.map (algebraMap R S) I •
-          (⊤ : Submodule S (RestrictScalars S S' M)))))
-    (hflat_R : Module.Flat R (RestrictScalars R S' M))
-    (q : PrimeSpectrum S)
-    (h : Nontrivial ((RestrictScalars S S' M) ⊗[S] q.asIdeal.ResidueField)) :
-    (algebraMap R (Localization.AtPrime q.asIdeal)).Flat := sorry
-
 end RingHom.Flat.Nilpotent

@@ -30,15 +30,5 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The structure sheaf placed in degree zero, under its historical spelling. -/
-noncomputable abbrev derivedStructureSheaf {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    ModuleDerived X :=
-  structureSheafDerived X
-
 end AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeDualizingComplex :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S}
-    (f : X ⟶ Y), [AlgebraicGeometry.AlgebraicSpace.Proper f] →
-    [AlgebraicGeometry.AlgebraicSpace.Flat f] →
-    [AlgebraicGeometry.AlgebraicSpace.FinitePresentation f] → Type (u + 1))

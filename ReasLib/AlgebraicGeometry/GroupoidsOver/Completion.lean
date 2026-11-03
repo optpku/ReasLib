@@ -89,24 +89,6 @@ theorem completionResidue_locallyOfFiniteType {S U : Scheme.{u}}
   exact @locallyOfFiniteType_comp _ _ _ _ _
     (@locallyOfFiniteType_comp _ _ _ _ _ hf hu.toLocallyOfFiniteType) inferInstance
 
-/-- The completed stalk `𝒪_{U,u0}^∧` as a Noetherian complete local `S`-algebra,
-with structure morphism `Spec(R) ⟶ U ⟶ S`. -/
-def completionSAlgebra {S U : Scheme.{u}} [IsLocallyNoetherian S] (hU : U ⟶ S)
-    [LocallyOfFiniteType hU] (u0 : U) [IsFiniteTypePoint u0] :
-    CompleteLocalSAlgebra S :=
-  have : IsLocallyNoetherian U := LocallyOfFiniteType.isLocallyNoetherian hU
-  have : IsNoetherianRing (U.presheaf.stalk u0) := inferInstance
-  CompleteLocalSAlgebra.of (completionRing u0) (fromSpecCompletion u0 ≫ hU)
-    (completionResidue_locallyOfFiniteType hU u0)
-
-/-- `completionSAlgebra` packages the completed stalk and the composite
-structure morphism `fromSpecCompletion u0 ≫ hU`. -/
-theorem completionSAlgebra_spec {S U : Scheme.{u}} [IsLocallyNoetherian S]
-    (hU : U ⟶ S) [LocallyOfFiniteType hU] (u0 : U) [IsFiniteTypePoint u0] :
-    (completionSAlgebra hU u0).carrier = completionRing u0 ∧
-      (completionSAlgebra hU u0).toS = fromSpecCompletion u0 ≫ hU :=
-  ⟨rfl, rfl⟩
-
 /-- The restriction morphism `Spec(𝒪_{U,u0}^∧) ⟶ U` in `Over S`. -/
 def fromSpecCompletionOverHom {S U : Scheme.{u}} (hU : U ⟶ S) (u0 : U) :
     Over.mk (fromSpecCompletion u0 ≫ hU) ⟶ Over.mk hU :=
@@ -122,67 +104,5 @@ theorem fromSpecCompletionOverHom_left {S U : Scheme.{u}} (hU : U ⟶ S) (u0 : U
 def restrictToCompletion {S : Scheme.{u}} {X : GroupoidsOver S} {U : Scheme.{u}}
     (hU : U ⟶ S) (x : X.total) (hx : X.p.obj x = Over.mk hU) (u0 : U) : X.total :=
   IsPreFibered.pullbackObj hx (fromSpecCompletionOverHom hU u0)
-
-/-- The restricted object lies over `Spec(𝒪_{U,u0}^∧) ⟶ S`. -/
-theorem restrictToCompletion_over {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {X : GroupoidsOver S} {U : Scheme.{u}} (hU : U ⟶ S) [LocallyOfFiniteType hU]
-    (x : X.total) (hx : X.p.obj x = Over.mk hU) (u0 : U) [IsFiniteTypePoint u0] :
-    X.p.obj (restrictToCompletion hU x hx u0) =
-      Over.mk (completionSAlgebra hU u0).toS :=
-  IsPreFibered.pullbackObj_proj hx (fromSpecCompletionOverHom hU u0)
-
-/-- The object `x` restricted to `Spec(𝒪_{U,u0}^∧)`, as a complete local object
-of `X`. -/
-def completeLocalObject {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {X : GroupoidsOver S} {U : Scheme.{u}} (hU : U ⟶ S) [LocallyOfFiniteType hU]
-    (x : X.total) (hx : X.p.obj x = Over.mk hU) (u0 : U) [IsFiniteTypePoint u0] :
-    CompleteLocalObject X :=
-  CompleteLocalObject.of (completionSAlgebra hU u0)
-    (restrictToCompletion hU x hx u0)
-    (IsPreFibered.pullbackObj_proj hx (fromSpecCompletionOverHom hU u0))
-
-/-- `completeLocalObject` packages the completed-stalk algebra and the
-restriction of `x`. -/
-theorem completeLocalObject_spec {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {X : GroupoidsOver S} {U : Scheme.{u}} (hU : U ⟶ S) [LocallyOfFiniteType hU]
-    (x : X.total) (hx : X.p.obj x = Over.mk hU) (u0 : U) [IsFiniteTypePoint u0] :
-    (completeLocalObject hU x hx u0).base = completionSAlgebra hU u0 ∧
-      (completeLocalObject hU x hx u0).object =
-        restrictToCompletion hU x hx u0 :=
-  ⟨rfl, rfl⟩
-
-/-- Formal object of `X` over `𝒪_{U,u0}^∧` associated to `x` restricted to
-`Spec(𝒪_{U,u0}^∧)` along its positive maximal-adic truncations. -/
-def associatedFormalObject {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {X : GroupoidsOver S} {U : Scheme.{u}} (hU : U ⟶ S) [LocallyOfFiniteType hU]
-    (x : X.total) (hx : X.p.obj x = Over.mk hU) (u0 : U) [IsFiniteTypePoint u0] :
-    FormalObject X :=
-  FormalObject.restriction (completeLocalObject hU x hx u0)
-
-/-- `associatedFormalObject` is restriction of `completeLocalObject` along
-truncations `Spec(R ⧸ m^{n+1}) ⟶ Spec(R)`. -/
-theorem associatedFormalObject_eq_restriction {S : Scheme.{u}}
-    [IsLocallyNoetherian S] {X : GroupoidsOver S} {U : Scheme.{u}} (hU : U ⟶ S)
-    [LocallyOfFiniteType hU] (x : X.total) (hx : X.p.obj x = Over.mk hU)
-    (u0 : U) [IsFiniteTypePoint u0] :
-    associatedFormalObject hU x hx u0 =
-      FormalObject.restriction (completeLocalObject hU x hx u0) :=
-  rfl
-
-/-- The complete local `S`-algebra of the associated formal object is the
-completed stalk. -/
-theorem associatedFormalObject_base {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {X : GroupoidsOver S} {U : Scheme.{u}} (hU : U ⟶ S) [LocallyOfFiniteType hU]
-    (x : X.total) (hx : X.p.obj x = Over.mk hU) (u0 : U) [IsFiniteTypePoint u0] :
-    (associatedFormalObject hU x hx u0).base = completionSAlgebra hU u0 :=
-  rfl
-
-/-- The underlying ring of the associated formal object is the completed stalk
-`𝒪_{U,u0}^∧`. -/
-theorem associatedFormalObject_carrier {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {X : GroupoidsOver S} {U : Scheme.{u}} (hU : U ⟶ S) [LocallyOfFiniteType hU]
-    (x : X.total) (hx : X.p.obj x = Over.mk hU) (u0 : U) [IsFiniteTypePoint u0] :
-    (associatedFormalObject hU x hx u0).base.carrier = completionRing u0 :=
-  rfl
 
 end AlgebraicGeometry.GroupoidsOver

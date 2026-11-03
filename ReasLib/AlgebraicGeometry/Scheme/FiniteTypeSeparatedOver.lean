@@ -37,15 +37,6 @@ instance instIsSeparated (X : FiniteTypeSeparatedOver S) : IsSeparated X.obj.hom
 instance instFiniteType (X : FiniteTypeSeparatedOver S) : Hom.FiniteType X.obj.hom :=
   X.property.2
 
-/-- The object condition in `FiniteTypeSeparatedOver S` is separatedness together with finite
-type of the structure morphism. -/
-theorem condition (X : FiniteTypeSeparatedOver S) :
-    IsSeparated X.obj.hom ∧ Hom.FiniteType X.obj.hom := sorry
-
-/-- Morphisms in `FiniteTypeSeparatedOver S` commute with the structure morphisms to `S`. -/
-theorem hom_comm {X Y : FiniteTypeSeparatedOver S} (f : X ⟶ Y) :
-    f.hom.left ≫ Y.obj.hom = X.obj.hom := sorry
-
 end FiniteTypeSeparatedOver
 
 end AlgebraicGeometry.Scheme

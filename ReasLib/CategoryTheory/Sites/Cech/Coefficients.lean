@@ -76,46 +76,6 @@ noncomputable def cosimplicialComponentIso
       ((cosimplicialTarget F E).obj P).obj n :=
   productComponentIso F P (E.rightOp.obj n)
 
-/-- The simplexwise product comparisons commute with all cosimplicial structure maps. -/
-theorem cosimplicialComponentIso_naturality
-    (E : SimplicialObject (Limits.FormalCoproduct.{w} C))
-    (P : Cᵒᵖ ⥤ A) {m n : SimplexCategory} (f : m ⟶ n) :
-    ((cosimplicialSource F E).obj P).map f ≫
-        (cosimplicialComponentIso F E P n).hom =
-      (cosimplicialComponentIso F E P m).hom ≫
-        ((cosimplicialTarget F E).obj P).map f := sorry
-
-/-- The coefficient-product comparison on the Cech cosimplicial object of one presheaf. -/
-noncomputable def cosimplicialAppIso
-    (E : SimplicialObject (Limits.FormalCoproduct.{w} C))
-    (P : Cᵒᵖ ⥤ A) :
-    (cosimplicialSource F E).obj P ≅ (cosimplicialTarget F E).obj P :=
-  NatIso.ofComponents (cosimplicialComponentIso F E P)
-    (cosimplicialComponentIso_naturality F E P)
-
-/-- The coefficient-product comparison is natural in the coefficient presheaf. -/
-theorem cosimplicialAppIso_naturality
-    (E : SimplicialObject (Limits.FormalCoproduct.{w} C))
-    {P Q : Cᵒᵖ ⥤ A} (f : P ⟶ Q) :
-    (cosimplicialSource F E).map f ≫ (cosimplicialAppIso F E Q).hom =
-      (cosimplicialAppIso F E P).hom ≫ (cosimplicialTarget F E).map f := sorry
-
-/-- Applying a product-preserving additive functor to coefficient values commutes canonically
-with the Cech cosimplicial-object construction. -/
-noncomputable def cosimplicialIso
-    (E : SimplicialObject (Limits.FormalCoproduct.{w} C)) :
-    cosimplicialSource F E ≅ cosimplicialTarget F E :=
-  NatIso.ofComponents (cosimplicialAppIso F E)
-    (cosimplicialAppIso_naturality F E)
-
-/-- An additive functor commutes with passage from a cosimplicial object to its alternating
-coface complex. -/
-theorem map_alternatingCofaceMapComplex :
-    AlgebraicTopology.alternatingCofaceMapComplex A ⋙
-        F.mapHomologicalComplex (ComplexShape.up ℕ) =
-      (CosimplicialObject.whiskering A B).obj F ⋙
-        AlgebraicTopology.alternatingCofaceMapComplex B := sorry
-
 /-- The coefficient Cech complex after applying `F` degreewise. -/
 abbrev complexSource {I : Type w} (U : I → C) :
     (Cᵒᵖ ⥤ A) ⥤ CochainComplex B ℕ :=
@@ -125,32 +85,6 @@ abbrev complexSource {I : Type w} (U : I → C) :
 abbrev complexTarget {I : Type w} (U : I → C) :
     (Cᵒᵖ ⥤ A) ⥤ CochainComplex B ℕ :=
   pointwise F ⋙ cechComplexFunctor U
-
-/-- Applying a product-preserving additive functor to coefficient values commutes canonically
-with the Cech complex construction. -/
-noncomputable def complexIso {I : Type w} (U : I → C) :
-    complexSource F U ≅ complexTarget F U :=
-  Functor.associator
-      (Limits.FormalCoproduct.cosimplicialObjectFunctor
-        (Limits.FormalCoproduct.mk I U).cech)
-      (AlgebraicTopology.alternatingCofaceMapComplex A)
-      (F.mapHomologicalComplex (ComplexShape.up ℕ)) ≪≫
-    Functor.isoWhiskerLeft
-      (Limits.FormalCoproduct.cosimplicialObjectFunctor
-        (Limits.FormalCoproduct.mk I U).cech)
-      (eqToIso (map_alternatingCofaceMapComplex F)) ≪≫
-    (Functor.associator
-      (Limits.FormalCoproduct.cosimplicialObjectFunctor
-        (Limits.FormalCoproduct.mk I U).cech)
-      ((CosimplicialObject.whiskering A B).obj F)
-      (AlgebraicTopology.alternatingCofaceMapComplex B)).symm ≪≫
-    Functor.isoWhiskerRight
-      (cosimplicialIso F (Limits.FormalCoproduct.mk I U).cech)
-      (AlgebraicTopology.alternatingCofaceMapComplex B) ≪≫
-    Functor.associator (pointwise F)
-      (Limits.FormalCoproduct.cosimplicialObjectFunctor
-        (Limits.FormalCoproduct.mk I U).cech)
-      (AlgebraicTopology.alternatingCofaceMapComplex B)
 
 end CategoryTheory.Cech.Coefficients
 

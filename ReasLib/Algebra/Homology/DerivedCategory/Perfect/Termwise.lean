@@ -29,11 +29,4 @@ namespace CochainComplex.Bounded
 
 variable {R : Type u} [Ring R]
 
-/-- Lemma 15.75.6 (066T): a bounded cochain complex of perfect `R`-modules represents a perfect
-object of `DerivedCategory (ModuleCat R)`. -/
-@[stacks 066T "bounded complexes with perfect terms"]
-theorem isPerfect (K : CochainComplex.Bounded (ModuleCat R))
-    (hK : ∀ i : ℤ, (K.obj.X i).IsPerfect) :
-    (DerivedCategory.Q.obj K.obj).IsPerfect := sorry
-
 end CochainComplex.Bounded

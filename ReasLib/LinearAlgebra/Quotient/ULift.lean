@@ -59,14 +59,4 @@ namespace Module.Flat
 variable {A : Type u} [CommRing A]
 variable {M : Type w} [AddCommGroup M] [Module A M]
 
-/-- Flatness of a quotient module is preserved after lifting the ring and module to a common
-universe and mapping the quotient ideal. -/
-@[stacks 051I]
-theorem uliftQuotient (J : Ideal A)
-    (hflat : Module.Flat (A ⧸ J) (M ⧸ (J • (⊤ : Submodule A M)))) :
-    Module.Flat (ULift.{w} A ⧸ J.map (algebraMap A (ULift.{w} A)))
-      (ULift.{u} M ⧸
-        (J.map (algebraMap A (ULift.{w} A)) •
-          (⊤ : Submodule (ULift.{w} A) (ULift.{u} M)))) := sorry
-
 end Module.Flat

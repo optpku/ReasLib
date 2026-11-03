@@ -21,9 +21,6 @@ Japanese domains.
 -/
 
 -- Lemma 10.161.4 (1), tag `032H`: `N-1` descends from a finite principal-open cover.
-@[stacks 032H "(1)"]
-#check @IsN1Ring.of_localizationSpan
 
 -- Lemma 10.161.4 (2), tag `032H`: `N-2` descends from a finite principal-open cover.
-@[stacks 032H "(2)"]
-#check @IsN2Ring.of_localizationSpan
+

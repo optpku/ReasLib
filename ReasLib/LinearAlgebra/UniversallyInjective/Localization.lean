@@ -54,26 +54,9 @@ noncomputable def mapOverLocalization
   UniversallyInjective.{u, max v w, max v x, z}
     ((LocalizedModule.map S' f).restrictScalars (Localization S))
 
-/-- Lemma 10.82.12 (1a): localizing a `B`-linear map that is universally injective over `A`
-again yields a map universally injective over `A`. -/
-@[stacks 05CM "universal injectivity after restriction of scalars and localization"]
-theorem map_restrictScalars
-    (f : M →ₗ[B] M')
-    (hf : UniversallyInjective.{u, w, x, z} (f.restrictScalars A)) :
-    UniversallyInjective.{u, max v w, max v x, z}
-      ((LocalizedModule.map S' f).restrictScalars A) := sorry
-
 section
 
 variable [Fact (S ≤ S'.comap (algebraMap A B))]
-
-/-- Lemma 10.82.12 (1b): after localizing `A` at `S` and `B` at `S'`, the localized map of an
-`A`-universally injective `B`-linear map is universally injective over `Localization S`. -/
-@[stacks 05CM "universal injectivity after compatible localization"]
-theorem map_overLocalization
-    (f : M →ₗ[B] M')
-    (hf : UniversallyInjective.{u, w, x, z} (f.restrictScalars A)) :
-    mapOverLocalization (S := S) (S' := S') f := sorry
 
 variable {N : Type w} [AddCommGroup N] [Module (Localization S') N]
 variable {N' : Type x} [AddCommGroup N'] [Module (Localization S') N']
@@ -89,14 +72,6 @@ noncomputable def overLocalization (f : N →ₗ[Localization S'] N') : Prop :=
   letI : Algebra (Localization S) (Localization S') := Localization.mapAlgebra Fact.out
   LinearMap.UniversallyInjective.overBase.{u, v, w, x, z}
     (R := Localization S) (A := Localization S') f
-
-/-- Lemma 10.82.12 (2): for maps of `Localization S'`-modules, universal injectivity over `A`
-is equivalent to universal injectivity over `Localization S`. -/
-@[stacks 05CM "universal injectivity over the base versus localized ring"]
-theorem overLocalization_iff
-    (f : N →ₗ[Localization S'] N') :
-    LinearMap.UniversallyInjective.overBase (R := A) (A := Localization S') f ↔
-      overLocalization (S := S) (S' := S') f := sorry
 
 end
 

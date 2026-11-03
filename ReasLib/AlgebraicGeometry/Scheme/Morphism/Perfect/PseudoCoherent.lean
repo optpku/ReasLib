@@ -24,10 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.LocallyOfType
 
-/-- A scheme morphism locally given by perfect ring maps is pseudo-coherent. -/
-@[instance]
-theorem pseudoCoherent_of_isPerfectRingMap
-    {X S : Scheme.{u}} {f : X ⟶ S} [LocallyOfType RingHom.IsPerfectRingMap f] :
-    PseudoCoherent f := sorry
-
 end AlgebraicGeometry.LocallyOfType

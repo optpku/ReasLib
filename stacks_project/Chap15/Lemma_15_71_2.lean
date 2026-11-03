@@ -27,7 +27,6 @@ through a finite projective module. -/
 #check @LinearMap.FactorsThroughProjective.finite
 
 /- For a finite source, the corresponding projective-factor submodules coincide. -/
-#check @LinearMap.projectiveFactors_eq_finiteProjectiveFactors
 
 /- The midpoint owner uses the semiring-level `Module.FiniteProjective` predicate. -/
 #check @LinearMap.Factorisation.FiniteProjective

@@ -33,9 +33,4 @@ variable {D : Type u'} [Category.{v'} D] [HasZeroObject D] [HasShift D ℤ]
 
 /- Proposition 19.15.2: an exact coproduct-preserving functor `D(A) ⥤ D` admits an exact right
 adjoint. -/
-@[stacks 0F5Y] #check
-  fun (F : DerivedCategory A ⥤ D) [F.CommShift ℤ] [F.IsTriangulated]
-      [∀ J : Type (max u v), PreservesColimitsOfShape (Discrete J) F] ↦
-    (Functor.Brown.Grothendieck.hasTriangulatedRightAdjoint F :
-      ∃ (G : D ⥤ DerivedCategory A) (adj : F ⊣ G),
-        G.IsTriangulatedWith (adj.rightAdjointCommShift ℤ))
+

@@ -28,14 +28,4 @@ open IsLocalRing
 
 namespace MaximalSpectrum
 
-/-- When the residue-field map is finite, the length over the local base is the inertia degree. -/
-@[stacks 02M0 "residue-field length equals inertia degree"]
-theorem residueField_length_eq_inertiaDeg
-    (A : Type u) {B : Type v}
-    [CommRing A] [CommRing B] [IsLocalRing A] [Algebra A B]
-    (m : MaximalSpectrum B)
-    (hcomap : Ideal.comap (algebraMap A B) m.asIdeal = maximalIdeal A)
-    (hfinite : (Ideal.ResidueField.mapUnder A m.asIdeal).Finite) :
-    Module.length A m.ResidueField = (m.asIdeal.inertiaDeg A : ℕ∞) := sorry
-
 end MaximalSpectrum

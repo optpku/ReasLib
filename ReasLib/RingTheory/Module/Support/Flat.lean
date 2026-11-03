@@ -29,13 +29,4 @@ variable [CommRing R] [CommRing S] [Algebra R S]
 variable [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
 variable [Module.Finite S N] [Module.Flat R N]
 
-/-- If `N` is a finite `S`-module that is flat over `R`, then generalizations
-lift along the map `support S N → Spec R` induced by
-`PrimeSpectrum.comap (algebraMap R S)`. -/
-@[stacks 080T]
-theorem generalizingMap_support_comap_of_flat :
-    GeneralizingMap
-      (PrimeSpectrum.comap (algebraMap R S) ∘
-        ((↑) : Module.support S N → PrimeSpectrum S)) := sorry
-
 end Module

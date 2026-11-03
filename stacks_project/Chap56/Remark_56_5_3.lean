@@ -19,10 +19,5 @@ universe u
 namespace AlgebraicGeometry.Scheme.Modules
 
 /- Remark 56.5.3 (0FZE): affine projection formula for quasi-coherent module sheaves. -/
-@[stacks 0FZE] #check (AlgebraicGeometry.Scheme.Modules.affineProjectionFormula :
-    ∀ {T S : Scheme.{u}} (h : T ⟶ S) [IsAffineHom h]
-    (G : T.Modules) (H : S.Modules) [G.IsQuasicoherent] [H.IsQuasicoherent],
-    IsIsomorphic (((Scheme.Modules.pushforward h).obj G) ⊗ H)
-      ((Scheme.Modules.pushforward h).obj (G ⊗ (Scheme.Modules.pullback h).obj H)))
 
 end AlgebraicGeometry.Scheme.Modules

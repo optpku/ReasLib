@@ -91,16 +91,6 @@ noncomputable abbrev sectionsModule
     Module k Γ(F, U) :=
   Module.compHom Γ(F, U) (Scheme.Hom.sectionsMap X.hom U)
 
-/-- The section-ring action and the section-module action induced by a scheme over `Spec k`
-form a scalar tower. -/
-@[stacks 01BH "section scalar tower over a field"]
-theorem sectionsModule_isScalarTower
-    (X : Over (Spec (CommRingCat.of k))) (U : X.left.Opens) (F : X.left.Modules) :
-    @IsScalarTower k Γ(X.left, U) Γ(F, U)
-      (sectionsAlgebra X U).toSMul
-      (inferInstance : SMul Γ(X.left, U) Γ(F, U))
-      (sectionsModule X U F).toSMul := sorry
-
 /-- The global sections of a module sheaf on a scheme over `Spec k`, with their canonical
 `k`-module structure induced by the explicit global-sections map. -/
 @[stacks 01BH "global-section module over a field"]

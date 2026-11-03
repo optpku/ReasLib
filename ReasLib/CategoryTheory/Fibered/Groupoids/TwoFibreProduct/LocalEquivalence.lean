@@ -45,16 +45,6 @@ variable
 
 namespace map
 
-/-- A cospan transformation whose three vertex maps are local equivalences induces a local
-equivalence on the chosen two-fibre-product apices. -/
-@[stacks 04Y2 "two-fibre-products preserve groupoid local equivalences"]
-theorem isLocalEquivalence
-    (ψ : CospanTransform F₁ G₁ F₂ G₂)
-    (hleft : Hom.IsLocalEquivalence J ψ.left)
-    (hright : Hom.IsLocalEquivalence J ψ.right)
-    (hbase : Hom.IsLocalEquivalence J ψ.base) :
-    Hom.IsLocalEquivalence J (CategoryTheory.TwoFibreProduct.map ψ) := sorry
-
 end map
 
 end TwoFibreProduct

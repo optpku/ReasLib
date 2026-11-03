@@ -18,7 +18,4 @@ algebraic spaces over `S`. We say `f` is radicial if for any morphism
 `Spec(K) ⟶ Y` where `K` is a field the reduction `(Spec(K) ×_Y X)_red` is either
 empty or representable by the spectrum of a purely inseparable field extension of
 `K`. -/
-@[stacks 0481]
-#check (AlgebraicGeometry.AlgebraicSpace.Radicial :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S},
-    (X ⟶ Y) → Prop)
+

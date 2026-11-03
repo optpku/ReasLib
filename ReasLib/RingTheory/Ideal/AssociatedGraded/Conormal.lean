@@ -158,40 +158,6 @@ class of `x` in the associated graded ring. -/
   rw [idealConormalAlgebraQuotient, SymmetricAlgebra.lift_ι_apply]
   exact idealConormalDegreeOneLinear_toCotangent I x
 
-/-- The degree-one linear map underlying the conormal algebra quotient has homogeneous image. -/
-public theorem idealConormalAlgebraQuotient_ι_mem_grade (x : I.Cotangent) :
-    idealConormalAlgebraQuotient I
-        ((SymmetricAlgebra.ι (R ⧸ I) I.Cotangent) x) ∈
-      Ideal.AssociatedGraded.grade I 1 := sorry
-
-/-- The canonical linear map from `I / I²` to the degree-one part of the associated graded
-ring. -/
-public noncomputable def idealConormalDegreeOne :
-    I.Cotangent →ₗ[R] Ideal.AssociatedGraded.grade I 1 :=
-  let f : I.Cotangent →ₗ[R] Ideal.AssociatedGraded.ring I :=
-    ((idealConormalAlgebraQuotient I).toLinearMap.comp
-      (SymmetricAlgebra.ι (R ⧸ I) I.Cotangent)).restrictScalars R
-  { toFun := fun x ↦ ⟨f x, idealConormalAlgebraQuotient_ι_mem_grade I x⟩
-    map_add' := fun x y ↦ Subtype.ext (f.map_add x y)
-    map_smul' := fun r x ↦ Subtype.ext (f.map_smul r x) }
-
-/-- The degree-one conormal map sends the cotangent class of an ideal element to its
-homogeneous degree-one class. -/
-@[simp] public theorem idealConormalDegreeOne_toCotangent (x : I) :
-    idealConormalDegreeOne I (I.toCotangent x) =
-      ⟨Ideal.AssociatedGraded.degreeOne x,
-        Ideal.AssociatedGraded.degreeOne_mem_grade x⟩ := sorry
-
-/-- The degree-one conormal map is natural on cotangent generators under ring homomorphisms
-carrying one ideal into another. -/
-public theorem idealConormalDegreeOne_naturality
-    {S : Type*} [CommRing S] (J : Ideal S) (f : R →+* S)
-    (hIJ : I ≤ Ideal.comap f J) (x : I) :
-    Ideal.AssociatedGraded.mapGrade I J f hIJ 1
-        (idealConormalDegreeOne I (I.toCotangent x)) =
-      idealConormalDegreeOne J
-        (J.toCotangent ⟨f x, hIJ x.2⟩) := sorry
-
 /-- The canonical map from the symmetric algebra of an ideal's conormal module onto its
 associated graded ring is surjective. -/
 public theorem idealConormalAlgebraQuotient_surjective :

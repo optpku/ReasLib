@@ -23,8 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStacks
 
-#check (overSlice : ∀ {S S' : Scheme.{u}}, (S ⟶ S') → AlgebraicStacks S')
-#check (OverSlice : ∀ {S S' : Scheme.{u}}, (S ⟶ S') → Type (u + 2))
-#check (OverSlice.mk : ∀ {S S' : Scheme.{u}} {g : S ⟶ S'}, ∀ (X' : AlgebraicStacks S'), (X' ⟶ overSlice g) → OverSlice g)
-
 end AlgebraicGeometry.AlgebraicStacks

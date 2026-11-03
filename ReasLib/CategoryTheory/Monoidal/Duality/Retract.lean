@@ -53,38 +53,7 @@ def coevaluation : 𝟙_ C ⟶ s.object ⊗ X :=
 def evaluation : X ⊗ s.object ⟶ 𝟙_ C :=
   r.i ▷ s.object ≫ Y ◁ s.retract.i ≫ ExactPairing.evaluation (ᘁY : C) Y
 
-/-- An explicit splitting of the dual projector determines an exact pairing on the retract. -/
-@[implicit_reducible]
-def exactPairing : ExactPairing s.object X where
-  coevaluation' := s.coevaluation r
-  evaluation' := s.evaluation r
-  coevaluation_evaluation' := sorry
-  evaluation_coevaluation' := sorry
-
-/-- An explicit splitting of the dual projector supplies a chosen left dual of the retract. -/
-@[implicit_reducible]
-def hasLeftDual : HasLeftDual X where
-  leftDual := s.object
-  exact := s.exactPairing r
-
-/-- The coevaluation field of the exact pairing induced by a dual-projector splitting. -/
-theorem exactPairing_coevaluation' : (s.exactPairing r).coevaluation' = s.coevaluation r := sorry
-
-/-- The evaluation field of the exact pairing induced by a dual-projector splitting. -/
-theorem exactPairing_evaluation' : (s.exactPairing r).evaluation' = s.evaluation r := sorry
-
 end LeftDualSplit
-
-/-- In an idempotent-complete monoidal category, the mate of a retract projector admits a
-splitting. -/
-theorem existsLeftDualSplit [IsIdempotentComplete C] [HasLeftDual Y] (r : Retract X Y) :
-    Nonempty (LeftDualSplit r) := sorry
-
-/-- A retract of a left-dualizable object is left dualizable in an idempotent-complete monoidal
-category.  The result is stated as existence because the idempotent splitting is noncanonical. -/
-@[stacks 0FFU]
-theorem existsHasLeftDual [IsIdempotentComplete C] [HasLeftDual Y] (r : Retract X Y) :
-    Nonempty (HasLeftDual X) := sorry
 
 end Retract
 

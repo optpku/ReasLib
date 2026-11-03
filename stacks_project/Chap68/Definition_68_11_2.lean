@@ -40,10 +40,3 @@ equipped with a monomorphism `Spec(κ(x)) ⟶ X` representing `x`. -/
       AlgebraicGeometry.AlgebraicSpace.Points.mk
         (AlgebraicGeometry.AlgebraicSpace.FieldValuedPoint.residuePoint x) = x)
 
-#check (AlgebraicGeometry.AlgebraicSpace.FieldValuedPoint.unique_iso_of_mono :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X : AlgebraicGeometry.AlgebraicSpace S}
-    {p q : AlgebraicGeometry.AlgebraicSpace.FieldValuedPoint X}
-    [Mono p.hom] [Mono q.hom],
-    AlgebraicGeometry.AlgebraicSpace.Points.mk p =
-        AlgebraicGeometry.AlgebraicSpace.Points.mk q →
-      Nonempty (p ≅ q) ∧ Subsingleton (p ≅ q))

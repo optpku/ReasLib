@@ -36,12 +36,4 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 variable [MonoidalCategory C] [BraidedCategory C] [MonoidalPreadditive C]
 variable [∀ X : C, PreservesFiniteColimits (tensorRight X)]
 
-/-- A termwise-flat cochain complex has flat opcycles in degree `a` when tensoring its
-three-term segment ending in degree `a` is exact at degree `a - 1`. -/
-@[stacks 08G0 "abstract opcycles criterion"]
-theorem IsTermwiseFlat.isFlat_opcycles
-    (K : CochainComplex C ℤ) (hFlat : K.IsTermwiseFlat) (a : ℤ)
-    (hExact : ∀ G : C, ((K.sc (a - 1)).map (tensorRight G)).Exact) :
-    IsFlat (K.opcycles a) := sorry
-
 end HomologicalComplex

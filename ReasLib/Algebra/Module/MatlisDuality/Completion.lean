@@ -16,15 +16,4 @@ universe u v
 
 namespace LinearMap.IsInjectiveHull
 
-/-- For a Noetherian local ring and an injective hull of its residue field, the
-maximal-ideal-adic completion acts bijectively on the hull through its linear
-endomorphisms. -/
-theorem completionToEnd_bijective
-    (R : Type u) (E : Type v) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-    [AddCommGroup E] [Module R E] [Module.Injective R E]
-    (ι : IsLocalRing.ResidueField R →ₗ[R] E) (hι : ι.IsInjectiveHull) :
-    Function.Bijective
-      (Module.IsIdealPowerTorsion.completionToEnd (IsLocalRing.maximalIdeal R)
-        (maximalIdealPowerTorsion R E ι hι)) := sorry
-
 end LinearMap.IsInjectiveHull

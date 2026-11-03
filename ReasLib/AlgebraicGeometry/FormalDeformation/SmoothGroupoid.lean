@@ -26,22 +26,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace CategoryTheory.GroupoidInFunctors
 
-/-- A groupoid in functors is smooth when both of its structure maps are smooth. -/
-class IsSmooth {U R : ArtinianLocalAlgCat Λ k ⥤ Type v} (s t : R ⟶ U) : Prop where
-  /-- The source map is smooth. -/
-  isSmooth_s : NatTrans.IsSmooth s
-  /-- The target map is smooth. -/
-  isSmooth_t : NatTrans.IsSmooth t
-
-/-- The identity groupoid structure maps are smooth. -/
-instance instIsSmoothId {U : ArtinianLocalAlgCat Λ k ⥤ Type v} :
-    IsSmooth (𝟙 U) (𝟙 U) :=
-  sorry
-
-/-- Smoothness of a groupoid in functors is equivalent to smoothness of both structure
-maps. -/
-theorem isSmooth_iff {U R : ArtinianLocalAlgCat Λ k ⥤ Type v} (s t : R ⟶ U) :
-    IsSmooth s t ↔ NatTrans.IsSmooth s ∧ NatTrans.IsSmooth t :=
-  ⟨fun h ↦ ⟨h.isSmooth_s, h.isSmooth_t⟩, fun h ↦ ⟨h.1, h.2⟩⟩
-
 end CategoryTheory.GroupoidInFunctors

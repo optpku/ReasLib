@@ -37,24 +37,4 @@ endomorphism. -/
 def IsNilpotentOn (I : Ideal R) (X : C) : Prop :=
   ∀ r : I, IsNilpotent (End.of ((r : R) • 𝟙 X))
 
-/-- Elementwise power characterization of a nilpotent ideal action. -/
-theorem isNilpotentOn_iff (I : Ideal R) (X : C) :
-    I.IsNilpotentOn X ↔
-      ∀ r ∈ I, ∃ n : ℕ, (r ^ n : R) • 𝟙 X = 0 := sorry
-
-/-- Every element of a nilpotently acting ideal induces a nilpotent scalar endomorphism. -/
-theorem IsNilpotentOn.isNilpotent_smul_id {I : Ideal R} {X : C}
-    (hX : I.IsNilpotentOn X) {r : R} (hr : r ∈ I) :
-    IsNilpotent (End.of (r • 𝟙 X)) := sorry
-
-/-- A nilpotent ideal action supplies a vanishing power for each scalar endomorphism. -/
-theorem IsNilpotentOn.exists_pow_smul_id_eq_zero {I : Ideal R} {X : C}
-    (hX : I.IsNilpotentOn X) {r : R} (hr : r ∈ I) :
-    ∃ n : ℕ, (r ^ n : R) • 𝟙 X = 0 := sorry
-
-/-- Nilpotence of ideal actions is contravariantly monotone in the ideal. -/
-theorem IsNilpotentOn.mono {I J : Ideal R} {X : C}
-    (hX : J.IsNilpotentOn X) (hIJ : I ≤ J) :
-    I.IsNilpotentOn X := sorry
-
 end Ideal

@@ -23,13 +23,4 @@ infrastructure behind the source-facing supremum model above. -/
 #check @IsLocalization.localization_localization_isLocalization
 #check @IsLocalization.algEquiv
 
-@[stacks 02C6 "iterated localization equivalence"]
-#check @Localization.supEquivIterated
-
-@[stacks 02C6 "iterated localization equivalence on scalars"]
-#check @Localization.supEquivIterated_apply_algebraMap
-
-@[stacks 02C6 "iterated localization equivalence on fractions"]
-#check @Localization.supEquivIterated_mk
-
 end

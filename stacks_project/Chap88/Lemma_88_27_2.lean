@@ -24,16 +24,4 @@ universe u
 /- Lemma 88.27.2: completion induces a bijection on morphisms over the base
 from a locally Noetherian algebraic space to a locally finite-type algebraic
 space isomorphic over the open complement. -/
-@[stacks 0GDR] #check (AlgebraicGeometry.AlgebraicSpace.completionAlong.homMap_bijective :
-  ∀ {S : Scheme.{u}} {X X' Y : AlgebraicSpace S}
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (T : Closeds (Points X))
-    (f : X' ⟶ X) [LocallyOfFiniteType f]
-    [IsIso (openInverseImageTo f (openComplementι X T))] (g : Y ⟶ X),
-    Function.Bijective
-      (fun (φ : Over.mk g ⟶ Over.mk f) ↦ completionAlong.homMap T φ))
-
-#check (AlgebraicGeometry.AlgebraicSpace.completionAlong.functor_map_bijective :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsLocallyNoetherian X]
-    (T : Closeds (Points X)) {Y Y' : completionAlong.Source X T},
-    Function.Bijective (fun (φ : Y ⟶ Y') ↦ (completionFunctor X T).map φ))
 

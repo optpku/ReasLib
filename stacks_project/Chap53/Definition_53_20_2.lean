@@ -22,4 +22,4 @@ relative dimension `1` when it satisfies the equivalent conditions of Lemma 53.2
     ∀ {X S : AlgebraicGeometry.Scheme.{u}}, (X ⟶ S) → Prop)
 
 #check AlgebraicGeometry.atWorstNodal_iff
-#check AlgebraicGeometry.fibersAtWorstNodal_iff_syntomicAndSingularUnramified
+

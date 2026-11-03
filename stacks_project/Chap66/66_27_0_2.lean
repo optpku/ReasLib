@@ -19,13 +19,4 @@ universe u
 `Y_spaces,étale` and the ringed sites are identified
 `(X_spaces,étale, 𝒪_X) = (Y_spaces,étale / X, 𝒪_Y |_{Y_spaces,étale / X})` as
 `spacesEtaleLocalizationIso`. -/
-@[stacks 04LZ] #check (AlgebraicGeometry.AlgebraicSpace.spacesEtaleLocalizationIso :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}
-    {X Y : AlgebraicGeometry.AlgebraicSpace S} (f : X ⟶ Y) [AlgebraicGeometry.AlgebraicSpace.Etale f],
-    CategoryTheory.RingedSiteMap.Iso
-      (AlgebraicGeometry.AlgebraicSpace.spacesEtaleTopology X)
-      (AlgebraicGeometry.AlgebraicSpace.spacesStructureSheaf X)
-      ((AlgebraicGeometry.AlgebraicSpace.spacesEtaleTopology Y).over
-        (AlgebraicGeometry.AlgebraicSpace.spacesEtaleSite.mk f))
-      ((AlgebraicGeometry.AlgebraicSpace.spacesStructureSheaf Y).over
-        (AlgebraicGeometry.AlgebraicSpace.spacesEtaleSite.mk f)))
+

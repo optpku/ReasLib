@@ -33,12 +33,4 @@ namespace CategoryTheory.DerivedCategory
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
-/-- Lemma 15.75.8 (Stacks `066V`): perfectness descends along restriction of scalars when the
-target module has finite perfectness over the source. -/
-@[stacks 066V "perfectness after restriction of scalars"]
-theorem IsPerfect.restrictScalars
-    (f : R →+* S) {K : DerivedCategory (ModuleCat S)}
-    (hS : ModuleCat.IsPerfect f.targetModule) (hK : K.IsPerfect) :
-    DerivedCategory.IsPerfect ((ModuleCat.derivedRestrictionOfScalars f).obj K) := sorry
-
 end CategoryTheory.DerivedCategory

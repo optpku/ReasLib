@@ -26,17 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-/-- For a coherent quasi-coherent module on locally Noetherian algebraic spaces
-`X ⟶ Y ⟶ Z`, at a point of its support, flatness over `Z` together with flatness of its
-fibre restriction over the fibre of `Y` is equivalent to flatness of `Y` over `Z` at the
-image point together with flatness of the module over `Y`. -/
-@[stacks 0APR]
-theorem flatOverAt_and_fiber_iff {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (h : Y ⟶ Z) [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    [IsLocallyNoetherian Z] (F : X.Modules) [F.IsQuasicoherent] [F.IsCoherent]
-    (x : Points X) (h_stalk : x ∈ moduleSupport F) :
-    (flatOverAt F (f ≫ h) x ∧ flatOnFiberAt_field F f h x) ↔
-      (FlatAt h (Points.map f x) ∧ flatOverAt F f x) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

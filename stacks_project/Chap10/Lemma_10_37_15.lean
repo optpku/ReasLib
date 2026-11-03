@@ -18,8 +18,4 @@ Lemma 10.37.15 (Tag 0CYA): finite products of normal rings are normal.
 -/
 
 /- Lemma 10.37.15: a finite product of normal rings is normal. -/
-@[stacks 0CYA]
-#check @IsNormalRing.pi
 
-@[stacks 0CYA "finite-product normality instance"]
-#check @IsNormalRing.instPi

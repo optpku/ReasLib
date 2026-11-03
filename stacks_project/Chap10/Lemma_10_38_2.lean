@@ -22,11 +22,7 @@ polynomial ring, avoiding local polynomial-algebra instances.
 
 /- Lemma 10.38.2 (Tag 00H3): ideal-relative integrality is integrality of
 `C g * X` over the Rees algebra. -/
-@[stacks 00H3]
-#check @RingHom.isIntegralOverIdeal_iff_rees
 
 @[stacks 00H3 "Rees polynomial map"]
 #check @ReesAlgebra.polynomialMap
 
-@[stacks 00H3 "Rees polynomial map evaluation"]
-#check @ReesAlgebra.polynomialMap_apply

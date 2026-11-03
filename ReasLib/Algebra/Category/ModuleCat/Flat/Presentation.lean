@@ -78,56 +78,15 @@ def element (x : M) : Index M :=
       ((Finsupp.linearCombination R (fun _ : Fin 1 ↦ x)).comp
         ULift.moduleEquiv.toLinearMap))
 
-/-- The structure map of a rank-one representative sends its basis vector to the element. -/
-@[simp]
-theorem element_hom_single (x : M) :
-    (element M x).hom (ULift.up (Finsupp.single (0 : Fin 1) 1)) = x := sorry
-
 /-- Evaluate an arbitrary cocone at the rank-one representative of an element of `M`. -/
 def descFun (c : Cocone (diagram M)) (x : M) : c.pt :=
   c.ι.app (element M x) (ULift.up (Finsupp.single (0 : Fin 1) 1))
-
-/-- The universal descent is the linear map obtained by evaluating rank-one representatives. -/
-def desc (c : Cocone (diagram M)) : M ⟶ c.pt :=
-  ModuleCat.ofHom
-    { toFun := descFun M c
-      map_add' := sorry
-      map_smul' := sorry }
-
-/-- The universal map has the specified rank-one evaluation as its actual value. -/
-@[simp]
-theorem desc_apply (c : Cocone (diagram M)) (x : M) :
-    desc M c x = c.ι.app (element M x) (ULift.up (Finsupp.single (0 : Fin 1) 1)) := rfl
-
-/-- The universal descent agrees with each map of the supplied cocone. -/
-@[reassoc]
-theorem cocone_ι_desc (c : Cocone (diagram M)) (F : Index M) :
-    (cocone M).ι.app F ≫ desc M c = c.ι.app F := sorry
-
-/-- A map out of `M` is determined by its composites with all finite-free structure maps. -/
-theorem desc_unique (c : Cocone (diagram M)) (f : M ⟶ c.pt)
-    (hf : ∀ F : Index M, (cocone M).ι.app F ≫ f = c.ι.app F) :
-    f = desc M c := sorry
-
-/-- Every module is the colimit of its canonical finite-free presentation. -/
-def isColimit : IsColimit (cocone M) where
-  desc := desc M
-  fac := cocone_ι_desc M
-  uniq := desc_unique M
-
-/-- The chosen colimit map is exactly the rank-one evaluation descent. -/
-@[simp]
-theorem isColimit_desc (c : Cocone (diagram M)) :
-    (isColimit M).desc c = desc M c := rfl
 
 end Ring
 
 section CommRing
 
 variable {R : Type u} [CommRing R] (M : ModuleCat.{max u v} R)
-
-/-- Flatness makes the actual finite-free presentation category filtered. -/
-instance index_isFiltered [Module.Flat R M] : IsFiltered (Index M) := sorry
 
 end CommRing
 

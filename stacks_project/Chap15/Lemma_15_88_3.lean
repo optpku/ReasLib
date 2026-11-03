@@ -24,6 +24,4 @@ its canonical stagewise tower. The presentation is noncanonical, so its correct 
 the shared `Nonempty (IsDerivedLimit ...)` theorem
 `CategoryTheory.DerivedLimit.isDerivedLimit_of_tower`, rather than a chosen
 public witness. -/
-@[stacks 0CQD] #check @CategoryTheory.DerivedLimit.Stage.tower
-#check @CategoryTheory.DerivedLimit.Stage.towerFunctor
-#check @CategoryTheory.DerivedLimit.isDerivedLimit_of_tower
+

@@ -50,31 +50,4 @@ def globalCohomologyAcyclic (X : Scheme.{u}) : ObjectProperty (QCoh X) :=
 
 variable {X : Scheme.{u}}
 
-/-- On a quasi-compact scheme with affine diagonal, every quasicoherent module embeds into a
-globally cohomologically acyclic quasicoherent module. -/
-theorem exists_mono_to_globalCohomologyAcyclic
-    [CompactSpace X.carrier] [IsAffineHom (prod.lift (𝟙 X) (𝟙 X))]
-    (F : QCoh X) :
-    ∃ (F' : QCoh X) (i : F ⟶ F'), Mono i ∧ globalCohomologyAcyclic X F' := sorry
-
-/-- On a quasi-compact scheme with affine diagonal, globally cohomologically acyclic modules
-provide monomorphic embeddings for all quasicoherent modules. -/
-instance globalCohomologyAcyclic_hasMonoEmbedding
-    (X : Scheme.{u}) [CompactSpace X.carrier] [IsAffineHom (prod.lift (𝟙 X) (𝟙 X))] :
-    (globalCohomologyAcyclic X).HasMonoEmbedding := sorry
-
-/-- Positive-degree global cohomology on quasicoherent modules is effaceable on a quasi-compact
-scheme with affine diagonal. -/
-theorem globalCohomologyFunctor_isEffaceable
-    (X : Scheme.{u}) [CompactSpace X.carrier] [IsAffineHom (prod.lift (𝟙 X) (𝟙 X))]
-    (n : ℕ) (hn : 0 < n) :
-    (globalCohomologyFunctor X n).IsEffaceable := sorry
-
-/-- On a quasi-compact scheme with affine diagonal, the degreewise global cohomology functors on
-quasicoherent modules underlie a universal cohomological delta functor. -/
-theorem exists_universal_globalCohomology_deltaFunctor
-    (X : Scheme.{u}) [CompactSpace X.carrier] [IsAffineHom (prod.lift (𝟙 X) (𝟙 X))] :
-    ∃ T : CohomologicalDeltaFunctor (QCoh X) AddCommGrpCat,
-      (∀ n : ℕ, (T.F n).obj = globalCohomologyFunctor X n) ∧ T.IsUniversal := sorry
-
 end AlgebraicGeometry.Scheme.QCoh

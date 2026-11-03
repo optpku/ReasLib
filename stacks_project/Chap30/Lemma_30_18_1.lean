@@ -19,7 +19,4 @@ universe u
 proper surjective morphism `π : X' ⟶ X` and an immersion of `X'` into some relative projective
 space over `S`, compatible with `f`; moreover, `π` is an isomorphism over a dense open of `X`.
 -/
-@[stacks 0200]
-#check (AlgebraicGeometry.ChowLemmaModification.exists_of_separated_finiteType :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [IsSeparated f]
-    [Scheme.Hom.FiniteType f], Nonempty (ChowLemmaModification f))
+

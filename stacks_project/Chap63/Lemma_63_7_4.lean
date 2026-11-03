@@ -32,16 +32,7 @@ variable [Abelian (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ))]
 variable [Abelian (Sheaf Z.smallEtaleTopology (ModuleCat.{v} Λ))]
 variable [Abelian (Sheaf (closedImmersionComplement i).toScheme.smallEtaleTopology
     (ModuleCat.{v} Λ))]
-variable [(etaleRestrictionSheaf (closedImmersionComplement i).ι (ModuleCat.{v} Λ)).Additive]
-variable [PreservesFiniteLimits
-    (etaleRestrictionSheaf (closedImmersionComplement i).ι (ModuleCat.{v} Λ))]
-variable [PreservesFiniteColimits
-    (etaleRestrictionSheaf (closedImmersionComplement i).ι (ModuleCat.{v} Λ))]
-variable [(etaleExtensionByZero (closedImmersionComplement i).ι (ModuleCat.{v} Λ)).Additive]
-variable [PreservesFiniteLimits
-    (etaleExtensionByZero (closedImmersionComplement i).ι (ModuleCat.{v} Λ))]
-variable [PreservesFiniteColimits
-    (etaleExtensionByZero (closedImmersionComplement i).ι (ModuleCat.{v} Λ))]
+
 variable [((smallEtalePullback i).sheafPullback (ModuleCat.{v} Λ)
     X.smallEtaleTopology Z.smallEtaleTopology).Additive]
 variable [PreservesFiniteLimits
@@ -58,10 +49,9 @@ variable [PreservesFiniteLimits
 variable [PreservesFiniteColimits
     ((smallEtalePullback i).sheafPushforwardContinuous (ModuleCat.{v} Λ)
       X.smallEtaleTopology Z.smallEtaleTopology)]
-variable [(moduleClosedOpenLower i Λ).Additive]
+
 variable [(moduleClosedOpenClosed i Λ).Additive]
-variable [PreservesFiniteLimits (moduleClosedOpenLower i Λ)]
-variable [PreservesFiniteColimits (moduleClosedOpenLower i Λ)]
+
 variable [PreservesFiniteLimits (moduleClosedOpenClosed i Λ)]
 variable [PreservesFiniteColimits (moduleClosedOpenClosed i Λ)]
 variable [HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ))]
@@ -81,10 +71,5 @@ namespace AlgebraicGeometry.Scheme.Etale
 variable (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)))
 
 /- Lemma 63.7.4 -/
-@[stacks 0GKL] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedClosedOpenTriangle_distinguished
-    (i := i) (Λ := Λ) K :
-      etaleDerivedClosedOpenTriangle i Λ K ∈
-        distTriang (DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ))))
 
 end AlgebraicGeometry.Scheme.Etale

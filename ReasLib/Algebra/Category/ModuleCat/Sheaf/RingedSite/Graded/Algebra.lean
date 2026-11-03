@@ -93,11 +93,6 @@ instance instCoeOut :
       (GradedObject ι (SheafOfModules.{max u v, v, u, max u v} (ringSheaf J 𝒪))) where
   coe 𝒜 := 𝒜.toGradedObject
 
-/-- The degree-`n` term of the underlying graded object is the degree-`n` module sheaf. -/
-@[simp]
-theorem toGradedObject_apply (𝒜 : GradedAlgebraSheaf 𝒪 ι) (n : ι) :
-    𝒜.toGradedObject n = 𝒜 n := sorry
-
 /-- The degree-`n` local sections of a graded algebra sheaf over an object of the site. -/
 abbrev sections
     (𝒜 : GradedAlgebraSheaf 𝒪 ι)
@@ -128,93 +123,7 @@ instance gradedAlgebraSheafHomCoeFun {𝒪 : Sheaf J CommRingCat.{max u v}}
 
 namespace Hom
 
-/-- The identity homomorphism of a graded algebra sheaf. -/
-def id (𝒜 : GradedAlgebraSheaf 𝒪 ι) : Hom 𝒜 𝒜 where
-  hom := fun n ↦ 𝟙 (𝒜 n)
-  map_one := sorry
-  map_mul := sorry
-
-/-- The composite of graded algebra sheaf homomorphisms. -/
-def comp {𝒜 ℬ 𝒞 : GradedAlgebraSheaf 𝒪 ι} (f : Hom 𝒜 ℬ) (g : Hom ℬ 𝒞) : Hom 𝒜 𝒞 where
-  hom := fun n ↦ f.hom n ≫ g.hom n
-  map_one := sorry
-  map_mul := sorry
-
-/-- The degree-`n` component of the identity is the identity. -/
-@[simp]
-theorem id_hom (𝒜 : GradedAlgebraSheaf 𝒪 ι) (n : ι) :
-    (id 𝒜).hom n = 𝟙 (𝒜 n) := sorry
-
-/-- The degree-`n` component of a composite is the composite of degree-`n` components. -/
-@[simp]
-theorem comp_hom {𝒜 ℬ 𝒞 : GradedAlgebraSheaf 𝒪 ι}
-    (f : Hom 𝒜 ℬ) (g : Hom ℬ 𝒞) (n : ι) :
-    (comp f g).hom n = f.hom n ≫ g.hom n := sorry
-
 end Hom
-
-/-- Coercion of a graded algebra sheaf homomorphism recovers its degreewise component. -/
-@[simp]
-theorem coe_apply {𝒪 : Sheaf J CommRingCat.{max u v}}
-    {𝒜 ℬ : GradedAlgebraSheaf 𝒪 ι} (f : Hom 𝒜 ℬ) (n : ι) :
-    f n = f.hom n := sorry
-
-/-- Two graded algebra sheaf homomorphisms are equal when their degreewise components agree. -/
-@[ext]
-theorem hom_ext {𝒪 : Sheaf J CommRingCat.{max u v}}
-    {𝒜 ℬ : GradedAlgebraSheaf 𝒪 ι} (f g : Hom 𝒜 ℬ)
-    (h : ∀ n : ι, f.hom n = g.hom n) : f = g := sorry
-
-/-- Degreewise identities and compositions give graded algebra sheaves their category structure. -/
-instance instCategory {𝒪 : Sheaf J CommRingCat.{max u v}} :
-    Category (GradedAlgebraSheaf 𝒪 ι) where
-  Hom 𝒜 ℬ := Hom 𝒜 ℬ
-  id := Hom.id
-  comp f g := Hom.comp f g
-  id_comp := sorry
-  comp_id := sorry
-  assoc := sorry
-
-/-- The forgetful functor from graded algebra sheaves to their underlying graded module sheaves. -/
-def forgetToGraded (𝒪 : Sheaf J CommRingCat.{max u v}) (ι : Type := ℤ) [AddMonoid ι] :
-    GradedAlgebraSheaf 𝒪 ι ⥤
-      GradedObject ι (SheafOfModules.{max u v, v, u, max u v} (ringSheaf J 𝒪)) where
-  obj 𝒜 := 𝒜.toGradedObject
-  map f := f.hom
-  map_id := sorry
-  map_comp := sorry
-
-/-- Forgetting to the underlying graded object is faithful. -/
-instance forgetToGraded_faithful (𝒪 : Sheaf J CommRingCat.{max u v}) (ι : Type := ℤ)
-    [AddMonoid ι] :
-    Functor.Faithful (forgetToGraded 𝒪 ι) where
-  map_injective := sorry
-
-/-- Forgetting a graded algebra sheaf recovers its underlying graded object. -/
-@[simp]
-theorem forgetToGraded_obj
-    {𝒪 : Sheaf J CommRingCat.{max u v}} (𝒜 : GradedAlgebraSheaf 𝒪 ι) :
-    (forgetToGraded 𝒪 ι).obj 𝒜 = 𝒜.toGradedObject := sorry
-
-/-- Forgetting a graded algebra sheaf map recovers its underlying graded-object map. -/
-@[simp]
-theorem forgetToGraded_map
-    {𝒪 : Sheaf J CommRingCat.{max u v}}
-    {𝒜 ℬ : GradedAlgebraSheaf 𝒪 ι} (f : 𝒜 ⟶ ℬ) :
-    (forgetToGraded 𝒪 ι).map f = f.hom := sorry
-
-/-- The forgotten graded object evaluates to the original degree-`n` module sheaf. -/
-@[simp]
-theorem forgetToGraded_obj_apply
-    {𝒪 : Sheaf J CommRingCat.{max u v}} (𝒜 : GradedAlgebraSheaf 𝒪 ι) (n : ι) :
-    ((forgetToGraded 𝒪 ι).obj 𝒜) n = 𝒜 n := sorry
-
-/-- The forgotten graded-object map evaluates to the original degree-`n` component. -/
-@[simp]
-theorem forgetToGraded_map_apply
-    {𝒪 : Sheaf J CommRingCat.{max u v}}
-    {𝒜 ℬ : GradedAlgebraSheaf 𝒪 ι} (f : 𝒜 ⟶ ℬ) (n : ι) :
-    ((forgetToGraded 𝒪 ι).map f) n = f.hom n := sorry
 
 end GradedAlgebraSheaf
 

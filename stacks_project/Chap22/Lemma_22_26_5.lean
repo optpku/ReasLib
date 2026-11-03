@@ -22,5 +22,4 @@ variable (F : DgFunctor R A B)
 
 /- Lemma 22.26.5 (09L8): a differential graded functor induces functors on closed degree-zero
 morphisms and on the corresponding homotopy categories. -/
-@[stacks 09L8] #check (DgFunctor.mapComp F : Comp R A ⥤ Comp R B)
-#check (DgFunctor.mapK F : K R A ⥤ K R B)
+

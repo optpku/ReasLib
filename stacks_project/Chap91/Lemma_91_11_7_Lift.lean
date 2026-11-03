@@ -31,10 +31,5 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {OB' O' O : Sheaf J CommRingCat.{max u v}}
 
 /- Flat lifts store a middle module, its reduction comparison, and relative flatness. -/
-#check (SheafOfModules.RingedSite.FirstOrderThickening.FlatLift :
-  (π : O' ⟶ O) → [IsFirstOrderThickening π] →
-    [(restrictScalars (ringSheafMap π)).IsRightAdjoint] →
-    (OB' ⟶ O') → ringedSiteModuleCategory.{u, v, max u v, max u v} J O →
-      Type (max u v + 1))
 
 end SheafOfModules.RingedSite.FirstOrderThickening

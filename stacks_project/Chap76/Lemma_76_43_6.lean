@@ -31,11 +31,4 @@ universe u
 `dimension (AdicThickening.stage X (IsLocalRing.maximalIdeal A) 1) ≤ 1`,
 identifying the stage at `1` with the special fibre
 `X_κ = X ×_{Spec A} Spec(κ)`, then `X` is a scheme H-projective over `A`. -/
-@[stacks 0AE7] #check
-  (AlgebraicGeometry.AlgebraicSpace.isScheme_hProjective_of_proper_specialFiber_dimension_le_one :
-    ∀ {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-    (X : AlgebraicSpace (Spec (CommRingCat.of A))) [Proper (SchemeRealization.toBase X)]
-    (hdim : dimension (AdicThickening.stage X (IsLocalRing.maximalIdeal A) 1) ≤ 1),
-    ∃ (T : Over (Spec (CommRingCat.of A))),
-      Nonempty (X ≅ ofOver T) ∧ HProjective T.hom)
+

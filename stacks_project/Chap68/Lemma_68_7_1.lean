@@ -27,18 +27,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 68.7.1: Specializing points of an étale scheme chart above a point
 admitting an étale scheme covering with finite fibres are equal. -/
-@[stacks 03IM] #check
-  (AlgebraicGeometry.AlgebraicSpace.eq_of_specializes_of_existsEtaleCoverFiniteFibre :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S}
-      (φ : ofOver U ⟶ X) [Etale φ] {u u' : U.left} {x : Points X},
-      Points.mapOfOver φ u = x → Points.mapOfOver φ u' = x →
-      Specializes u' u → existsEtaleCoverFiniteFibre X x → u = u')
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.eq_of_specializes_of_forallAffineEtaleFiniteFibre :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S}
-      (φ : ofOver U ⟶ X) [Etale φ] {u u' : U.left} {x : Points X},
-      Points.mapOfOver φ u = x → Points.mapOfOver φ u' = x →
-      Specializes u' u → forallAffineEtaleFiniteFibre X x → u = u')
 
 end AlgebraicGeometry.AlgebraicSpace

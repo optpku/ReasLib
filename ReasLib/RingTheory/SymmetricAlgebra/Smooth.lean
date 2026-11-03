@@ -29,10 +29,4 @@ namespace SymmetricAlgebra
 variable {A : Type u} [CommRing A]
 variable {M : Type v} [AddCommMonoid M] [Module A M]
 
-/-- Lemma 15.9.13 (Stacks `07M6`): the symmetric algebra on `M` is smooth over `A` exactly when
-`M` is finite projective. -/
-@[stacks 07M6]
-theorem smooth_iff_finiteProjective :
-    Algebra.Smooth A (SymmetricAlgebra A M) ↔ Module.FiniteProjective A M := sorry
-
 end SymmetricAlgebra

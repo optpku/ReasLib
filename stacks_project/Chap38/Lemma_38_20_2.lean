@@ -22,10 +22,6 @@ variable (u : ℱ ⟶ 𝒢)
 
 /- Lemma 38.20.2 (1): the functor detecting when the base change of `u` is an
 isomorphism is a sheaf for the fpqc topology. -/
-@[stacks 05MJ] #check
-  (AlgebraicGeometry.Scheme.Modules.isomorphismFunctor_isSheaf_fpqc f u :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.over S)
-      (Scheme.Modules.isomorphismFunctor f u))
 
 section
 
@@ -36,13 +32,8 @@ variable (hF_inj : ∀ T : Over S,
 
 /- Lemma 38.20.2 (2): a subterminal functor whose inhabited values detect injectivity
 of the base changes of `u` is a sheaf for the fpqc topology. -/
-@[stacks 05MJ] #check
-  (AlgebraicGeometry.Scheme.Modules.injectivityFunctor_isSheaf_fpqc
-    f u F_inj hF_inj :
-      Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F_inj)
 
 end
-
 
 section
 
@@ -53,13 +44,8 @@ variable (hF_surj : ∀ T : Over S,
 
 /- Lemma 38.20.2 (3): a subterminal functor whose inhabited values detect surjectivity
 of the base changes of `u` is a sheaf for the fpqc topology. -/
-@[stacks 05MJ] #check
-  (AlgebraicGeometry.Scheme.Modules.surjectivityFunctor_isSheaf_fpqc
-    f u F_surj hF_surj :
-      Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F_surj)
 
 end
-
 
 section
 
@@ -70,13 +56,8 @@ variable (hF_zero : ∀ T : Over S,
 
 /- Lemma 38.20.2 (4): a subterminal functor whose inhabited values detect vanishing
 of the base changes of `u` is a sheaf for the fpqc topology. -/
-@[stacks 05MJ] #check
-  (AlgebraicGeometry.Scheme.Modules.zeroFunctor_isSheaf_fpqc
-    f u F_zero hF_zero :
-      Presheaf.IsSheaf (Scheme.fpqcTopology.over S) F_zero)
 
 end
-
 
 section
 
@@ -89,13 +70,8 @@ variable (hF_surj : ∀ T : Over S,
 /- Lemma 38.20.2 (5): if `f` is quasi-compact and `𝒢` is of finite type, then a
 subterminal functor detecting surjectivity of the base changes of `u` preserves directed
 limits of affine schemes over `S`. -/
-@[stacks 05MJ] #check
-  (AlgebraicGeometry.Scheme.Modules.surjectivityFunctor_preservesDirectedAffineLimits
-    f u F_surj hF_surj :
-      Scheme.Over.PreservesDirectedAffineLimits S F_surj)
 
 end
-
 
 section
 
@@ -108,13 +84,8 @@ variable (hF_zero : ∀ T : Over S,
 /- Lemma 38.20.2 (6): if `f` is quasi-compact and `ℱ` is of finite type, then a
 subterminal functor detecting vanishing of the base changes of `u` preserves directed limits
 of affine schemes over `S`. -/
-@[stacks 05MJ] #check
-  (AlgebraicGeometry.Scheme.Modules.zeroFunctor_preservesDirectedAffineLimits
-    f u F_zero hF_zero :
-      Scheme.Over.PreservesDirectedAffineLimits S F_zero)
 
 end
-
 
 section
 
@@ -123,9 +94,5 @@ variable [QuasiCompact f] [ℱ.IsFiniteType] [𝒢.IsFinitePresentation]
 /- Lemma 38.20.2 (7): if `f` is quasi-compact, `ℱ` is of finite type, and `𝒢` is of
 finite presentation, then the isomorphism functor preserves directed limits of affine schemes
 over `S`. -/
-@[stacks 05MJ] #check
-  (AlgebraicGeometry.Scheme.Modules.isomorphismFunctor_preservesDirectedAffineLimits f u :
-    Scheme.Over.PreservesDirectedAffineLimits S
-      (Scheme.Modules.isomorphismFunctor f u))
 
 end

@@ -40,87 +40,11 @@ noncomputable abbrev mappedTotalHomology
       HomologicalComplex.homology ((J.mapBicomplex F).total (up ℤ)) n :=
   HomologicalComplex.homologyMap (mappedTotal f F) n
 
-/-- Mapped-total cohomology preserves identity maps of Cartan--Eilenberg resolutions. -/
-@[simp]
-theorem mappedTotalHomology_id
-    (I : CartanEilenbergResolution K) (F : A ⥤ B) [F.Additive] (n : ℤ) :
-    mappedTotalHomology (id I) F n = 𝟙 _ := sorry
-
-/-- Mapped-total cohomology preserves composition of Cartan--Eilenberg resolution maps. -/
-@[stacks 015J "composition law for Cartan-Eilenberg mapped-total abutment maps", simp,
-  reassoc]
-theorem mappedTotalHomology_comp (f : Map I J) (g : Map J N)
-    (F : A ⥤ B) [F.Additive] (n : ℤ) :
-    mappedTotalHomology (comp f g) F n =
-      mappedTotalHomology f F n ≫ mappedTotalHomology g F n := sorry
-
 namespace First
-
-/-- The map on the cohomology of the underlying first-filtered total. -/
-@[stacks 015J "map on the first Cartan-Eilenberg filtered abutment"]
-noncomputable abbrev filteredTotalHomology
-    (f : Map I J) (F : A ⥤ B) [F.Additive] (n : ℤ) :
-    (HomologicalComplex₂.First.Filtration.total
-      (I.mapBicomplex F)).underlying.homology n ⟶
-      (HomologicalComplex₂.First.Filtration.total
-        (J.mapBicomplex F)).underlying.homology n :=
-  HomologicalComplex.homologyMap
-    (FilteredComplex.underlyingMap (First.filteredTotal f F)) n
-
-/-- Forgetting the first filtration identifies its homology map with mapped-total homology. -/
-@[simp]
-theorem filteredTotalHomology_eq_mapped
-    (f : Map I J) (F : A ⥤ B) [F.Additive] (n : ℤ) :
-    filteredTotalHomology f F n = mappedTotalHomology f F n := sorry
-
-/-- The map on first-filtered total cohomology preserves identity maps. -/
-@[simp]
-theorem filteredTotalHomology_id
-    (I : CartanEilenbergResolution K) (F : A ⥤ B) [F.Additive] (n : ℤ) :
-    filteredTotalHomology (id I) F n = 𝟙 _ := sorry
-
-/-- The map on first-filtered total cohomology preserves composition. -/
-@[stacks 015J "composition law for first-filtered Cartan-Eilenberg abutment maps", simp,
-  reassoc]
-theorem filteredTotalHomology_comp (f : Map I J) (g : Map J N)
-    (F : A ⥤ B) [F.Additive] (n : ℤ) :
-    filteredTotalHomology (comp f g) F n =
-      filteredTotalHomology f F n ≫ filteredTotalHomology g F n := sorry
 
 end First
 
 namespace Second
-
-/-- The map on the cohomology of the underlying second-filtered total. -/
-@[stacks 015J "map on the second Cartan-Eilenberg filtered abutment"]
-noncomputable abbrev filteredTotalHomology
-    (f : Map I J) (F : A ⥤ B) [F.Additive] (n : ℤ) :
-    (HomologicalComplex₂.Second.Filtration.total
-      (I.mapBicomplex F)).underlying.homology n ⟶
-      (HomologicalComplex₂.Second.Filtration.total
-        (J.mapBicomplex F)).underlying.homology n :=
-  HomologicalComplex.homologyMap
-    (FilteredComplex.underlyingMap (Second.filteredTotal f F)) n
-
-/-- Forgetting the second filtration identifies its homology map with mapped-total homology. -/
-@[simp]
-theorem filteredTotalHomology_eq_mapped
-    (f : Map I J) (F : A ⥤ B) [F.Additive] (n : ℤ) :
-    filteredTotalHomology f F n = mappedTotalHomology f F n := sorry
-
-/-- The map on second-filtered total cohomology preserves identity maps. -/
-@[simp]
-theorem filteredTotalHomology_id
-    (I : CartanEilenbergResolution K) (F : A ⥤ B) [F.Additive] (n : ℤ) :
-    filteredTotalHomology (id I) F n = 𝟙 _ := sorry
-
-/-- The map on second-filtered total cohomology preserves composition. -/
-@[stacks 015J "composition law for second-filtered Cartan-Eilenberg abutment maps", simp,
-  reassoc]
-theorem filteredTotalHomology_comp (f : Map I J) (g : Map J N)
-    (F : A ⥤ B) [F.Additive] (n : ℤ) :
-    filteredTotalHomology (comp f g) F n =
-      filteredTotalHomology f F n ≫ filteredTotalHomology g F n := sorry
 
 end Second
 

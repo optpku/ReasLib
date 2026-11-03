@@ -30,19 +30,4 @@ universe u v
 
 namespace AlgebraicGeometry.IsFormalAlgebraicSpace
 
-/-- A formal algebraic space with quasi-compact reduction and quasi-separated
-affine tests is a nonempty directed colimit of algebraic spaces along relative
-thickening transitions on a size-closed chosen big fppf site. -/
-theorem exists_directedAlgebraicSpaceThickeningColimit
-    {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-    [Fact (ChosenBigSite.IsSizeClosed 𝒮)]
-    (X : Sheaf (𝒮.bigTopology S) (Type (max u v)))
-    [IsQuasiSeparatedFormalAlgebraicSpace X]
-    [ChosenBigFppfSite.IsQuasiCompact (reduction X)] :
-    ∃ (Λ : Type (max u v)) (_ : Preorder Λ) (_ : IsDirected Λ (· ≤ ·))
-      (D : Λ ⥤ Sheaf (𝒮.bigTopology S) (Type (max u v))),
-        IsDirectedAlgebraicSpaceThickeningColimit D X := sorry
-
 end AlgebraicGeometry.IsFormalAlgebraicSpace

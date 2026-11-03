@@ -26,5 +26,5 @@ and whose images jointly cover the target. -/
 @[stacks 021Q] #check
   (AlgebraicGeometry.StandardFppfCover.{u} :
     ∀ (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T], Type (u + 1))
-#check AlgebraicGeometry.StandardFppfCover.source_spec
+
 #check AlgebraicGeometry.StandardFppfCover.toFppfCover

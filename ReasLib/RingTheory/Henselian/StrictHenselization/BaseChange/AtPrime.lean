@@ -47,42 +47,4 @@ variable [hTowerRSsh : IsScalarTower R (Localization.AtPrime p) Ssh]
 variable [hTowerRpSqSsh :
   IsScalarTower (Localization.AtPrime p) (Localization.AtPrime q) Ssh]
 
-include hLiesOver hRsh hSsh hAtPrimeAlgebra hTowerRRsh hTowerRSsh hTowerRpSqSsh in
-/-- Tag 08HV: given an explicit local comparison from a strict henselization
-of `Localization.AtPrime p` to a strict henselization of
-`Localization.AtPrime q`, the latter is a strict henselization of the
-localization of `Rsh ⊗[R] S` at its induced tensor prime.  The conclusion
-uses `Localization.AtPrime.LocalTarget.localizedAlgebra` as an explicit
-algebra owner; it never selects a comparison map or a global localized
-algebra instance. -/
-@[stacks 08HV]
-theorem isStrictHenselizationOf
-    (comparison : AlgHom.Local
-      (R := Localization.AtPrime p) (A := Rsh) (B := Ssh)) :
-    @IsStrictHenselizationOf
-      (Localization.AtPrime
-        (Localization.AtPrime.LocalTarget.tensorPrime (p := p) (q := q) comparison).asIdeal)
-      _ _ Ssh _
-        (Localization.AtPrime.LocalTarget.localizedAlgebra
-          (p := p) (q := q) comparison) := sorry
-
-include hLiesOver hRsh hSsh hAtPrimeAlgebra
-  hTowerRRsh hTowerRSsh hTowerRpSqSsh in
-/-- Tag 0C2Z: an explicit comparison with bijective residue-field map gives
-the strong tensor base-change criterion.  This is separate from the 08HV
-strict-henselization comparison, whose compatible residue map need not be
-bijective. -/
-@[stacks 0C2Z "localized-tensor strict-henselization criterion"]
-theorem isStrict_of_bijectiveComparison
-    (comparison : AlgHom.Local
-      (R := Localization.AtPrime p) (A := Rsh) (B := Ssh))
-    (hκ : Function.Bijective comparison.residueFieldMap) :
-    @IsStrictHenselizationOf
-      (Localization.AtPrime
-        (Localization.AtPrime.LocalTarget.tensorPrime
-          (p := p) (q := q) comparison).asIdeal)
-      _ _ Ssh _
-      (Localization.AtPrime.LocalTarget.localizedAlgebra
-        (p := p) (q := q) comparison) := sorry
-
 end IsStrictHenselizationOf.BaseChange.AtPrime.Tensor

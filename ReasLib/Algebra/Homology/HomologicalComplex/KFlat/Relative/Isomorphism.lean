@@ -36,14 +36,4 @@ variable {I₁ : Type w₁} {I₂ : Type w₂} {J : Type w}
 variable {F : C₁ ⥤ C₂ ⥤ D} [F.PreservesZeroMorphisms]
   [∀ X : C₁, (F.obj X).PreservesZeroMorphisms]
 
-/-- Relative K-flatness transports from the source to the target of an isomorphism of
-homological complexes. -/
-theorem of_iso {K L : HomologicalComplex C₂ c₂} (hK : K.IsKFlatFor F c₁ c) (e : K ≅ L) :
-    L.IsKFlatFor F c₁ c := sorry
-
-/-- Isomorphic homological complexes are simultaneously K-flat for a fixed bifunctor. -/
-@[stacks 06XZ "isomorphism invariance of bifunctor-relative K-flatness"]
-theorem iff_of_iso {K L : HomologicalComplex C₂ c₂} (e : K ≅ L) :
-    K.IsKFlatFor F c₁ c ↔ L.IsKFlatFor F c₁ c := sorry
-
 end HomologicalComplex.IsKFlatFor

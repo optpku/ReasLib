@@ -34,14 +34,4 @@ variable {X : Scheme.{u}} (c : TwoAffineOpenCover X)
 variable (hX : X ⟶ Spec (CommRingCat.of (ArtinianLocalAlgCat.residue Λ k).carrier))
 variable [AlgebraicGeometry.Flat hX]
 
-/-- For a scheme covered by two affine opens with smooth affine intersection,
-the pair of deformation restrictions is smooth. If the first open is a local
-complete intersection over the residue field, restriction to the second open
-is smooth. -/
-theorem isSmooth_gluing [Smooth (structureHomInf Λ k c hX)] :
-    BasedFunctor.IsSmooth (toOpenProduct Λ k c hX) ∧
-      (Syntomic (structureHom₁ Λ k c hX) →
-        BasedFunctor.IsSmooth (FlatSchemeCat.restrictOpen Λ k X hX c.U₂)) :=
-  sorry
-
 end AlgebraicGeometry.Scheme.TwoAffineOpenCover

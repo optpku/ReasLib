@@ -27,13 +27,4 @@ noncomputable section
 
 namespace AlgebraicGeometry.Scheme.IsQuasiAffine
 
-/-- If a finite morphism admits a norm and its source is quasi-affine, then its target is
-quasi-affine. -/
-@[stacks 0BD1]
-theorem target_of_finiteMorphismNorm
-    {X Y : Scheme} (π : X ⟶ Y) [IsFinite π] (d : ℕ)
-    (hX : X.IsQuasiAffine)
-    (hnorm : ∃ N : FiniteMorphismNorm π, IsFiniteMorphismNorm π d N) :
-    Y.IsQuasiAffine := sorry
-
 end AlgebraicGeometry.Scheme.IsQuasiAffine

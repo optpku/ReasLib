@@ -76,44 +76,6 @@ noncomputable def fiberApp
   colim.map (diagramMap j T e W) ≫
     colimit.pre (fiberDiagram T W) (indexFunctor j)
 
-/-- The objectwise reindexing map sends a canonical fiber generator to its transported
-generator. -/
-theorem fiberApp_fiberMk
-    (j : I ⥤ I') (T : I'ᵒᵖ ⥤ C) (e : S ≅ j.op ⋙ T)
-    {U : Iᵒᵖ} {W : C} (f : S.obj U ⟶ W) :
-    fiberApp j T e W (fiberMk.{q} f) =
-      fiberMk.{q} (p := T) (e.inv.app U ≫ f) := sorry
-
-/-- The objectwise reindexing maps are natural in the object of `C`. -/
-theorem fiberApp_naturality
-    (j : I ⥤ I') (T : I'ᵒᵖ ⥤ C) (e : S ≅ j.op ⋙ T)
-    {X Y : C} (f : X ⟶ Y) :
-    (fiber.{q} S).map f ≫ fiberApp j T e Y =
-      fiberApp j T e X ≫ (fiber.{q} T).map f := sorry
-
-/-- The natural transformation on inverse-system fibers induced by a reindexing
-`S ≅ j.op ⋙ T`. -/
-noncomputable def fiber
-    (j : I ⥤ I') (T : I'ᵒᵖ ⥤ C) (e : S ≅ j.op ⋙ T) :
-    fiber.{q} S ⟶ fiber.{q} T where
-  app := fiberApp j T e
-  naturality _ _ f := fiberApp_naturality j T e f
-
-/-- Evaluating the reindexing fiber map on a canonical generator transports that generator
-along the given inverse-system isomorphism. -/
-@[simp]
-theorem fiber_app_fiberMk
-    (j : I ⥤ I') (T : I'ᵒᵖ ⥤ C) (e : S ≅ j.op ⋙ T)
-    {U : Iᵒᵖ} {W : C} (f : S.obj U ⟶ W) :
-    (fiber j T e).app W (fiberMk.{q} f) =
-      fiberMk.{q} (p := T) (e.inv.app U ≫ f) := sorry
-
-/-- Reindexing an inverse system along the identity functor induces the identity fiber map. -/
-@[simp]
-theorem fiber_id (S : Iᵒᵖ ⥤ C) :
-    fiber (𝟭 I) S (idIso S) =
-      𝟙 (CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered.fiber.{q} S) := sorry
-
 section Composition
 
 variable {I'' : Type w₂} [Category.{v₂} I'']
@@ -123,12 +85,6 @@ variable {T : I'ᵒᵖ ⥤ C} {U : I''ᵒᵖ ⥤ C}
 /-- Internal colimit availability for the final fiber diagram in a composite reindexing. -/
 local instance finalHasColimitsOfShape : HasColimitsOfShape I''ᵒᵖᵒᵖ (Type q) :=
   hasColimitsOfShape_of_finallySmall _ _
-
-/-- Fiber maps of successive reindexings compose to the fiber map of their composite. -/
-@[simp]
-theorem fiber_comp
-    (j : I ⥤ I') (k : I' ⥤ I'') (e : S ≅ j.op ⋙ T) (e' : T ≅ k.op ⋙ U) :
-    fiber (j ⋙ k) U (compIso j k e e') = fiber j T e ≫ fiber k U e' := sorry
 
 end Composition
 

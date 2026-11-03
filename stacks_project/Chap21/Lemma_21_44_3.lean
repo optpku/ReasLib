@@ -20,8 +20,5 @@ arbitrary sites, so the ringed-site entry needs no chapter-to-chapter bridge the
 
 /- Lemma 21.44.3 (09J8): the total tensor product of two strictly perfect complexes on a ringed
 site is strictly perfect. -/
-@[stacks 09J8] #check @SheafOfModules.CochainComplex.IsStrictlyPerfect.tensorObj
-
-#check @CochainComplex.boundedTermsIn_tensorObj
 
 end

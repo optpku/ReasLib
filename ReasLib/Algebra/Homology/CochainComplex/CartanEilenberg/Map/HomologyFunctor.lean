@@ -40,26 +40,6 @@ variable [Q.IsLocalization (HomotopyCategory.Plus.quasiIso A)]
 variable [Functor.RightDerived.EverywhereDefined F.toBoundedBelowDerived
   (HomotopyCategory.Plus.quasiIso A)]
 
-/-- Bounded-below total right-derived cohomology, functorial in a bundled
-Cartan--Eilenberg resolution through its source complex. -/
-@[stacks 015J "derived abutment functor of Cartan-Eilenberg resolutions"]
-noncomputable def derivedHomology (n : ℤ) : Bundled A ⥤ B where
-  obj X := Functor.RightDerived.Bounded.cohomology F Q X.base n
-  map f := Map.derivedHomology F Q f n
-  map_id X := Map.derivedHomology_id F Q X.resolution n
-  map_comp f g := Map.derivedHomology_comp F Q f g n
-
-/-- Object computation for bounded-below total right-derived cohomology. -/
-@[simp, stacks 015J "derived abutment functor of Cartan-Eilenberg resolutions"]
-theorem derivedHomology_obj (n : ℤ) (X : Bundled A) :
-    (derivedHomology F Q n).obj X =
-      Functor.RightDerived.Bounded.cohomology F Q X.base n := sorry
-
-/-- Morphism computation for bounded-below total right-derived cohomology. -/
-@[simp, stacks 015J "derived abutment functor of Cartan-Eilenberg resolutions"]
-theorem derivedHomology_map (n : ℤ) {X Y : Bundled A} (f : X ⟶ Y) :
-    (derivedHomology F Q n).map f = Map.derivedHomology F Q f n := sorry
-
 end Derived
 
 end CochainComplex.CartanEilenbergResolution.Bundled

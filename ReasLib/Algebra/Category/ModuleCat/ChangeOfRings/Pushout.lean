@@ -91,69 +91,10 @@ noncomputable def moduleIso
       MR).symm
   e₁ ≪≫ e₂ ≪≫ e₃ ≪≫ e₄
 
-/-- The forward maps of the pushout comparisons commute with module morphisms. -/
-@[stacks 0E1U "naturality of pushout cancellation"]
-theorem moduleIso_hom_naturality
-    {R : Type uR} {A : Type uA} {R' : Type uR'} {A' : Type uA'}
-    [CommRing R] [CommRing A] [CommRing R'] [CommRing A']
-    [Algebra R A] [Algebra R R'] [Algebra R A'] [Algebra A A'] [Algebra R' A']
-    [IsScalarTower R A A'] [IsScalarTower R R' A']
-    [Algebra.IsPushout R R' A A']
-    {E F : ModuleCat.{max uA' uR' w, uA} A} (f : E ⟶ F) :
-    (fromAlgebra (A := A) (R' := R') (A' := A')).map f ≫
-        (moduleIso (R := R) (R' := R') (A' := A') F).hom =
-      (moduleIso (R := R) (R' := R') (A' := A') E).hom ≫
-        (fromBase (R := R) (A := A) (R' := R')).map f := sorry
 /- Proof strategy: expand the four tensor cancellations in `moduleIso`, use functoriality of
 `ModuleCat.ExtendScalars.tensorIso`, and prove the remaining square by `LinearMap.ext` and tensor
 induction, reducing pure tensors with `Algebra.IsPushout.cancelBaseChange_tmul` (and its symmetric
 counterpart). -/
-
-/-- The pushout comparison is natural in the module. -/
-@[stacks 0E1U "natural pushout cancellation"]
-noncomputable def natIso
-    {R : Type uR} {A : Type uA} {R' : Type uR'} {A' : Type uA'}
-    [CommRing R] [CommRing A] [CommRing R'] [CommRing A']
-    [Algebra R A] [Algebra R R'] [Algebra R A'] [Algebra A A'] [Algebra R' A']
-    [IsScalarTower R A A'] [IsScalarTower R R' A']
-    [Algebra.IsPushout R R' A A'] :
-    (fromAlgebra (A := A) (R' := R') (A' := A') :
-      ModuleCat.{max uA' uR' w, uA} A ⥤ ModuleCat.{max uA' uR' w, uR'} R') ≅
-      (fromBase (R := R) (A := A) (R' := R') :
-        ModuleCat.{max uA' uR' w, uA} A ⥤ ModuleCat.{max uA' uR' w, uR'} R') :=
-  NatIso.ofComponents (moduleIso (R := R) (A := A) (R' := R') (A' := A'))
-    (moduleIso_hom_naturality (R := R) (A := A) (R' := R') (A' := A'))
-
-/-- The pushout comparison lifted to homological complexes of any shape. -/
-@[stacks 0E1U "pushout cancellation on homological complexes"]
-noncomputable def complexNatIso
-    {R : Type uR} {A : Type uA} {R' : Type uR'} {A' : Type uA'}
-    [CommRing R] [CommRing A] [CommRing R'] [CommRing A']
-    [Algebra R A] [Algebra R R'] [Algebra R A'] [Algebra A A'] [Algebra R' A']
-    [IsScalarTower R A A'] [IsScalarTower R R' A']
-    [Algebra.IsPushout R R' A A']
-    {ι : Type v} (c : ComplexShape ι) :
-    ((fromAlgebra (A := A) (R' := R') (A' := A') :
-      ModuleCat.{max uA' uR' w, uA} A ⥤ ModuleCat.{max uA' uR' w, uR'} R').mapHomologicalComplex c) ≅
-      ((fromBase (R := R) (A := A) (R' := R') :
-        ModuleCat.{max uA' uR' w, uA} A ⥤ ModuleCat.{max uA' uR' w, uR'} R').mapHomologicalComplex c) :=
-  NatIso.mapHomologicalComplex natIso c
-
-/-- Objectwise pushout comparison for a homological complex. -/
-@[stacks 0E1U "pushout cancellation for homological complexes"]
-noncomputable def complexIso
-    {R : Type uR} {A : Type uA} {R' : Type uR'} {A' : Type uA'}
-    [CommRing R] [CommRing A] [CommRing R'] [CommRing A']
-    [Algebra R A] [Algebra R R'] [Algebra R A'] [Algebra A A'] [Algebra R' A']
-    [IsScalarTower R A A'] [IsScalarTower R R' A']
-    [Algebra.IsPushout R R' A A']
-    {ι : Type v} {c : ComplexShape ι}
-    (K : HomologicalComplex (ModuleCat.{max uA' uR' w, uA} A) c) :
-    (((fromAlgebra (A := A) (R' := R') (A' := A') :
-      ModuleCat.{max uA' uR' w, uA} A ⥤ ModuleCat.{max uA' uR' w, uR'} R').mapHomologicalComplex c).obj K) ≅
-      (((fromBase (R := R) (A := A) (R' := R') :
-        ModuleCat.{max uA' uR' w, uA} A ⥤ ModuleCat.{max uA' uR' w, uR'} R').mapHomologicalComplex c).obj K) :=
-  (complexNatIso c).app K
 
 /-- The `up ℤ` specialization of the base-change route on cochain complexes. -/
 @[stacks 0E1U "cochain base change through the base ring"]
@@ -177,21 +118,5 @@ abbrev algebraCochain
   ((ModuleCat.restrictScalars (algebraMap R' A')).mapHomologicalComplex
     (ComplexShape.up ℤ)).obj
     (algebraBaseChange (A := A) (A' := A') E)
-
-/-- After forgetting the `A'`-action, the algebra-valued and standard `R' ⊗[R] E` routes are
-canonically isomorphic.  This is the `R'`-linear comparison underlying the source's
-`E ⊗[R] R'` notation; the `algebraBaseChange` owner should be used when the `A'`-action matters. -/
-@[stacks 0E1U "cochain pushout cancellation"]
-noncomputable def cochainIso
-    {R : Type uR} {A : Type uA} {R' : Type uR'} {A' : Type uA'}
-    [CommRing R] [CommRing A] [CommRing R'] [CommRing A']
-    [Algebra R A] [Algebra R R'] [Algebra R A'] [Algebra A A'] [Algebra R' A']
-    [IsScalarTower R A A'] [IsScalarTower R R' A']
-    [Algebra.IsPushout R R' A A']
-    (E : CochainComplex (ModuleCat.{max uA' uR' w, uA} A) ℤ) :
-    algebraCochain (A := A) (R' := R') (A' := A') E ≅
-      baseChangeCochain (R := R) (A := A) (R' := R') E :=
-  (complexNatIso (R := R) (A := A) (R' := R') (A' := A')
-    (ComplexShape.up ℤ)).app E
 
 end CategoryTheory.ModuleCat.Pushout

@@ -701,52 +701,6 @@ instance instQuasiCompactToSpec : QuasiCompact (toSpec k) := by
     exact hu.union hv⟩
   infer_instance
 
-/-- Every integral canonical twist is invertible. -/
-noncomputable instance instInvertibleTwist (n : ℤ) :
-    Scheme.Modules.Invertible
-      (Proj.AssociatedModule.twistingSheaf (grading k) n) :=
-  projTwist_invertible_of_degreeOpen_one_eq_top
-    (grading k) (degreeOpen_one_eq_top k) n
-
-/-- The canonical twist of integral degree `n` is isomorphic to the `n`th integral tensor
-power of the degree-one twist. -/
-theorem twistOneInvertiblePower_isomorphic (n : ℤ) :
-    Nonempty
-      (Proj.AssociatedModule.twistingSheaf (grading k) n ≅
-        RingedSpace.InvertiblePower.sheaf
-          (Proj.AssociatedModule.twistingSheaf (grading k) 1) n) := sorry
-
-/-- The canonical twist of natural degree `n` is isomorphic to the `n`th tensor power of the
-degree-one twist. -/
-theorem twistOneTensorPower_isomorphic (n : ℕ) :
-    Nonempty
-      (Proj.AssociatedModule.twistingSheaf (grading k) (n : ℤ) ≅
-        RingedSpace.TensorPower.sheaf
-          (Proj.AssociatedModule.twistingSheaf (grading k) 1) n) := by
-  obtain ⟨e⟩ := twistOneInvertiblePower_isomorphic k (n : ℤ)
-  exact ⟨e ≪≫ (@RingedSpace.InvertiblePower.natIso _
-    (Proj.AssociatedModule.twistingSheaf (grading k) 1)
-    (Scheme.Modules.Invertible.ringedSpaceIsInvertible (instInvertibleTwist k 1)) n).symm⟩
-
-/-- The canonical map from the degree-`n` quotient piece to global sections of the degree-`n`
-twist is bijective. -/
-theorem twistSection_bijective (n : ℕ) :
-    Function.Bijective
-      (fun x : grading k n ↦ Proj.AssociatedModule.twistSection (grading k) x) := sorry
-
-/-- The canonical degree-one twist is ample on the projective spectrum. -/
-instance instIsAmpleTwistOne :
-    Scheme.Modules.IsAmple
-      (Proj.AssociatedModule.twistingSheaf (grading k) 1) := sorry
-
-/-- The canonical degree-one twist is relatively ample over `Spec(k)`. -/
-instance instRelativelyAmpleTwistOne :
-    RelativelyAmple (toSpec k)
-      (Proj.AssociatedModule.twistingSheaf (grading k) 1) :=
-  @instRelativelyAmpleOfIsAmpleOfIsAffine (ProjectiveScheme k) (Spec (.of k))
-    (toSpec k) (Proj.AssociatedModule.twistingSheaf (grading k) 1)
-    inferInstance (instInvertibleTwist k 1) (instIsAmpleTwistOne k)
-
 /-- The structure morphism is not of finite type, as witnessed by its affine `v`-chart. -/
 theorem toSpec_not_finiteType : ¬ Scheme.Hom.FiniteType (toSpec k) := by
   intro h
@@ -762,12 +716,6 @@ theorem toSpec_not_finiteType : ¬ Scheme.Hom.FiniteType (toSpec k) := by
   apply vChartRing_not_finiteType k
   exact RingHom.finiteType_algebraMap.mp
     ((HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mp hchart)
-
-/-- No natural tensor power of the degree-one twist is relatively very ample over the base. -/
-theorem no_tensorPower_relativelyVeryAmple (n : ℕ) :
-    ¬ RelativelyVeryAmple (toSpec k)
-      (RingedSpace.TensorPower.sheaf
-        (Proj.AssociatedModule.twistingSheaf (grading k) 1) n) := sorry
 
 end Field
 

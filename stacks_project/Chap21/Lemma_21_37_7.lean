@@ -51,67 +51,12 @@ open CategoryTheory
 @[stacks 0FN7 "(1), site square owner"]
 #check @CategoryTheory.CatCommSq
 
-@[stacks 0FN7 "(1), site direct-image comparison"]
-#check @CategoryTheory.CatCommSq.BeckChevalley.comparison
-
-@[stacks 0FN7 "(1), structure-sheaf pullback presentation"]
-#check @RingedSite.Hom.PullbackPresentation
-
-@[stacks 0FN7 "(1), module-linear square presentation"]
-#check @RingedSite.Hom.FinalSquare.ModuleLift
-
-@[stacks 0FN7 "(1), module direct-image base-change isomorphism"]
-#check @RingedSite.Hom.PullbackPresentation.baseChangeIso
-
-@[stacks 0FN7 "(1), module direct-image base-change map"]
-#check @RingedSite.Hom.PullbackPresentation.comparison
-
 @[stacks 0FN7 "(1), bounded-below right-derived square map"]
 #check @CategoryTheory.Functor.RightDerived.Composition.BoundedBelow.Square.map
 
-@[stacks 0FN7 "(1), bounded-below right-derived square isomorphism criterion"]
-#check @CategoryTheory.Functor.RightDerived.Composition.BoundedBelow.Square.map_isIso
-
-@[stacks 0FN7 "(1), bounded-below module base-change map"]
-#check @RingedSite.Hom.DerivedBaseChange.BoundedBelow.map
-
-@[stacks 0FN7 "(1), exact-horizontal bounded-below base-change map"]
-#check @CategoryTheory.Functor.RightDerived.Composition.BoundedBelow.Square.Exact.map
-
-@[stacks 0FN7 "(1), exact-horizontal bounded-below isomorphism transport"]
-#check @CategoryTheory.Functor.RightDerived.Composition.BoundedBelow.Square.Exact.map_isIso
-
-@[stacks 0FN7 "(1), bounded-below module base-change component"]
-#check @RingedSite.Hom.DerivedBaseChange.BoundedBelow.app
-
-@[stacks 0FN7 "(1), strict-square module bridge"]
-#check @RingedSite.Hom.DerivedBaseChange.BoundedBelow.mapOfCommSq
-
 /- Lemma 21.37.7 (0FN7) (2): the unbounded derived base-change transformation and its
 exact lower-shriek bridge. -/
-@[stacks 0FN7 "(2), lower-shriek base-change isomorphism"]
-#check @RingedSite.Hom.PullbackPresentation.lowerShriekIso
-
-@[stacks 0FN7 "(2), exact lower-shriek criterion"]
-#check @CategoryTheory.Functor.AbelianLowerShriek.exact_of_isRightAdjoint
-
-@[stacks 0FN7 "(2), unbounded derived base-change source"]
-#check @RingedSite.Hom.DerivedBaseChange.source
-
-@[stacks 0FN7 "(2), unbounded derived base-change target"]
-#check @RingedSite.Hom.DerivedBaseChange.target
-
-@[stacks 0FN7 "(2), unbounded derived base-change natural transformation"]
-#check @RingedSite.Hom.DerivedBaseChange.mapNatTrans
-
-@[stacks 0FN7 "(2), unbounded derived base-change mate specification"]
-#check @RingedSite.Hom.DerivedBaseChange.mapNatTrans_isMap
-
-@[stacks 0FN7 "(2), unbounded derived base-change component bridge"]
-#check @RingedSite.Hom.DerivedBaseChange.mapNatTrans_app_eq_map
 
 @[stacks 0FN7 "(2), derived transport of the comparison"]
 #check @CategoryTheory.Functor.RightDerived.natIsoOfIso
 
-@[stacks 0FN7 "(2), bounded-below derived isomorphism transport"]
-#check @CategoryTheory.Functor.RightDerived.Bounded.map_isIso

@@ -43,12 +43,4 @@ def baseChange₂ (f : M →ₗ[R] N →ₗ[R] P) :
       (M →ₗ[R] (S ⊗[R] N) →ₗ[S] (S ⊗[R] P))
       ((LinearMap.baseChangeHom R S N P).comp f)
 
-/-- Scalar extension evaluates on pure tensors by multiplying the scalar coefficients and
-applying the original bilinear map. -/
-@[simp]
-theorem baseChange₂_tmul (f : M →ₗ[R] N →ₗ[R] P)
-    (r s : S) (x : M) (y : N) :
-    f.baseChange₂ (r ⊗ₜ[R] x) (s ⊗ₜ[R] y) =
-      (r * s) ⊗ₜ[R] f x y := sorry
-
 end LinearMap

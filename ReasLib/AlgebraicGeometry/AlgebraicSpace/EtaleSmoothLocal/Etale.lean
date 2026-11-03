@@ -19,10 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Étale morphisms of algebraic spaces are étale-smooth local on the
-source-and-target. -/
-instance Etale.isEtaleSmoothLocalAtSourceAndTarget {S : Scheme.{u}} :
-    IsEtaleSmoothLocalAtSourceAndTarget (@Etale S) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

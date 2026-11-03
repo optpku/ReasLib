@@ -78,94 +78,9 @@ theorem of_map {I Φ : Type u} (j : Φ → I × I) (obj : I → Scheme.{u})
     (map : (φ : Φ) → obj (j φ).2 ⟶ obj (j φ).1) (φ : Φ) :
     (of j obj map).map φ = map φ := rfl
 
-/-- A crystal in quasi-coherent modules on a pre-relation diagram of schemes: a quasi-coherent
-sheaf on each `X_i` and a comparison isomorphism `α_φ : f_φ^* F_{dst φ} ≅ F_{src φ}`. -/
-structure Crystal (X : RelDiagram.{u}) where
-  /-- The quasi-coherent sheaf `F_i` on `X_i`. -/
-  obj : (i : X.index) → QCoh (X.obj i)
-  /-- The comparison isomorphism `α_φ : f_φ^* F_{dst φ} ≅ F_{src φ}`. -/
-  iso (φ : X.arrow) :
-    (QCoh.pullback (X.map φ)).obj (obj (X.dst φ)) ≅ obj (X.src φ)
-
 namespace Crystal
 
-/-- Reconstruct a crystal from its component sheaves and comparison isomorphisms. -/
-def of {X : RelDiagram.{u}} (obj : (i : X.index) → QCoh (X.obj i))
-    (iso : (φ : X.arrow) → (QCoh.pullback (X.map φ)).obj (obj (X.dst φ)) ≅ obj (X.src φ)) :
-    Crystal X where
-  obj := obj
-  iso := iso
-
-/-- The object family of `Crystal.of obj iso` is the given family of sheaves. -/
-theorem of_obj {X : RelDiagram.{u}} (obj : (i : X.index) → QCoh (X.obj i))
-    (iso : (φ : X.arrow) → (QCoh.pullback (X.map φ)).obj (obj (X.dst φ)) ≅ obj (X.src φ)) :
-    (of obj iso).obj = obj := rfl
-
-/-- The comparison isomorphism of `Crystal.of obj iso` at `φ` is the given isomorphism. -/
-theorem of_iso {X : RelDiagram.{u}} (obj : (i : X.index) → QCoh (X.obj i))
-    (iso : (φ : X.arrow) → (QCoh.pullback (X.map φ)).obj (obj (X.dst φ)) ≅ obj (X.src φ))
-    (φ : X.arrow) :
-    (of obj iso).iso φ = iso φ := rfl
-
-/-- A crystal is `κ`-generated when each component quasi-coherent sheaf is `κ`-generated. -/
-def IsKappaGenerated {X : RelDiagram.{u}} (F : Crystal X) (κ : Cardinal.{u}) : Prop :=
-  ∀ i : X.index, (F.obj i).obj.IsKappaGenerated κ
-
-/-- `κ`-generation of a crystal is componentwise `κ`-generation of its quasi-coherent sheaves. -/
-theorem isKappaGenerated_iff {X : RelDiagram.{u}} (F : Crystal X) (κ : Cardinal.{u}) :
-    F.IsKappaGenerated κ ↔ ∀ i : X.index, (F.obj i).obj.IsKappaGenerated κ := Iff.rfl
-
-/-- A morphism of crystals is a family of quasi-coherent morphisms compatible with the
-comparison isomorphisms. -/
-structure Hom {X : RelDiagram.{u}} (F G : Crystal X) where
-  /-- The underlying family of quasi-coherent morphisms. -/
-  hom : (i : X.index) → F.obj i ⟶ G.obj i
-  /-- Compatibility of the family with the comparison isomorphisms `α_φ`. -/
-  compatibility (φ : X.arrow) :
-    CommSq ((QCoh.pullback (X.map φ)).map (hom (X.dst φ)))
-      (F.iso φ).hom (G.iso φ).hom (hom (X.src φ))
-
 namespace Hom
-
-/-- Reconstruct a crystal morphism from a compatible family of quasi-coherent morphisms. -/
-def of {X : RelDiagram.{u}} {F G : Crystal X} (hom : (i : X.index) → F.obj i ⟶ G.obj i)
-    (compatibility : ∀ φ : X.arrow,
-      CommSq ((QCoh.pullback (X.map φ)).map (hom (X.dst φ)))
-        (F.iso φ).hom (G.iso φ).hom (hom (X.src φ))) : Hom F G where
-  hom := hom
-  compatibility := compatibility
-
-/-- Crystal morphisms are determined by their underlying families of module morphisms. -/
-theorem ext {X : RelDiagram.{u}} {F G : Crystal X} {f g : Hom F G} (h : f.hom = g.hom) :
-    f = g := by
-  cases f
-  cases g
-  cases h
-  rfl
-
-/-- The identity crystal morphism. -/
-def id {X : RelDiagram.{u}} (F : Crystal X) : Hom F F where
-  hom := fun _ ↦ 𝟙 _
-  compatibility := by
-    intro φ
-    constructor
-    simp
-
-/-- The underlying family of the identity crystal morphism is componentwise the identity. -/
-theorem id_hom {X : RelDiagram.{u}} (F : Crystal X) (i : X.index) :
-    (id F).hom i = 𝟙 (F.obj i) := rfl
-
-/-- Composition of crystal morphisms. -/
-def comp {X : RelDiagram.{u}} {F G H : Crystal X} (f : Hom F G) (g : Hom G H) : Hom F H where
-  hom := fun i ↦ f.hom i ≫ g.hom i
-  compatibility := by
-    intro φ
-    simpa only [Functor.map_comp] using (f.compatibility φ).horiz_comp (g.compatibility φ)
-
-/-- The underlying family of a composite crystal morphism is the componentwise composite. -/
-theorem comp_hom {X : RelDiagram.{u}} {F G H : Crystal X} (f : Hom F G) (g : Hom G H)
-    (i : X.index) :
-    (comp f g).hom i = f.hom i ≫ g.hom i := rfl
 
 end Hom
 

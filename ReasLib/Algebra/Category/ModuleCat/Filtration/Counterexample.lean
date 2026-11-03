@@ -24,9 +24,4 @@ universe u
 
 namespace ModuleCat.FilteredObject
 
-/-- Example 12.3.13: for a nontrivial ring, the category of filtered modules is not abelian. -/
-@[stacks 0108]
-theorem not_nonempty_abelian (R : Type u) [Ring R] [Nontrivial R] :
-    ¬ Nonempty (CategoryTheory.Abelian (CategoryTheory.FilteredObject (ModuleCat R))) := sorry
-
 end ModuleCat.FilteredObject

@@ -18,8 +18,4 @@ namespace AlgebraicGeometry.Scheme.Pullback
 
 variable {X T S : Scheme.{u}}
 
-/-- The canonical projections from a pullback of schemes form a pullback square. -/
-theorem isPullback (f : X ⟶ S) (g : T ⟶ S) :
-    IsPullback (pullback.fst f g) (pullback.snd f g) f g := sorry
-
 end AlgebraicGeometry.Scheme.Pullback

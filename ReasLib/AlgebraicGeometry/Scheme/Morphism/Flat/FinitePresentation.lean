@@ -23,10 +23,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- A flat morphism of schemes locally of finite type over an integral target is locally of finite
-presentation. -/
-instance instLocallyOfFinitePresentationOfFlatOfIsIntegral
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [Flat f] [IsIntegral S] :
-    LocallyOfFinitePresentation f := sorry
-
 end AlgebraicGeometry

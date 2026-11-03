@@ -34,17 +34,8 @@ open SemiRepresentableFamily
 variable {C : Type u} [Category.{v} C]
 variable {J : GrothendieckTopology C} (K : FormalCoproduct.{w} C)
 variable [HasWeakSheafify J (Type (max w u v))]
-variable [HasSheafify (overTopology J K) (Type (max w u v))]
+
 variable [∀ P : (OverSite K)ᵒᵖ ⥤ Type (max w u v),
   (SemiRepresentableFamily.forget K).op.HasPointwiseRightKanExtension P]
-
-/-- Push-pull of a sheaf along localization at an indexed family is isomorphic
-to internal Hom from the coproduct of the family's sheafified representables
-to that sheaf. -/
-theorem isomorphic_pushforwardInverseImage (F : Sheaf J (Type (max w u v))) :
-    IsIsomorphic
-      ((localizationMorphism J K).pushforward.obj
-        ((localizationMorphism J K).inverseImage.obj F))
-      (sheafHom (J.sheafifiedRepresentableCoproduct K) F) := sorry
 
 end CategoryTheory.Sheaf.HomRepresentable

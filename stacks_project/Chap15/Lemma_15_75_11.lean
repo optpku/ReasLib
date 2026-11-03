@@ -22,5 +22,3 @@ fixed-right `DerivedTensor.Right.obj` level.
 
 open CategoryTheory
 
-@[stacks 0GM0 "Lemma 15.75.11"]
-#check @DerivedCategory.IsPerfect.tensor

@@ -38,22 +38,4 @@ def sectionRestriction {U V : C} (f : V ⟶ U) (ℱ : ringedSiteModuleCategory J
       (SheafOfModules.evaluation (ringSheaf J 𝒪) (op V)).obj ℱ :=
   ((SheafOfModules.toSheaf (ringSheaf J 𝒪)).obj ℱ).1.map f.op
 
-/-- Restriction of sections commutes with the map induced by a module-sheaf morphism. -/
-theorem sectionRestriction_naturality
-    {U V : C} {ℱ 𝒢 : ringedSiteModuleCategory J 𝒪}
-    (f : V ⟶ U) (α : ℱ ⟶ 𝒢)
-    (s : (SheafOfModules.evaluation (ringSheaf J 𝒪) (op U)).obj ℱ) :
-    ((SheafOfModules.evaluation (ringSheaf J 𝒪) (op V)).map α)
-        (sectionRestriction J 𝒪 f ℱ s) =
-      sectionRestriction J 𝒪 f 𝒢
-        (((SheafOfModules.evaluation (ringSheaf J 𝒪) (op U)).map α) s) := sorry
-
-/-- Two successive restrictions of module-sheaf sections equal restriction along their
-composite. -/
-theorem sectionRestriction_comp
-    {U V W : C} (f : U ⟶ V) (g : V ⟶ W) (ℱ : ringedSiteModuleCategory J 𝒪)
-    (s : (SheafOfModules.evaluation (ringSheaf J 𝒪) (op W)).obj ℱ) :
-    sectionRestriction J 𝒪 f ℱ (sectionRestriction J 𝒪 g ℱ s) =
-      sectionRestriction J 𝒪 (f ≫ g) ℱ s := sorry
-
 end SheafOfModules.RingedSite

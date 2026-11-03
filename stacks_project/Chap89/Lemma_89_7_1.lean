@@ -30,21 +30,10 @@ namespace IsAlteration
 /- Lemma 89.7.1 (1) Let `S` be a scheme. Let `Y` be a Noetherian integral
 algebraic space over `S`. If `f : X ⟶ Y` is an alteration with `X` regular,
 then the normalization `Y.normalizationTo : Y.normalization ⟶ Y` is finite. -/
-@[stacks 0BHT]
-#check (AlgebraicGeometry.AlgebraicSpace.IsAlteration.isFinite_normalizationTo :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsNoetherian Y] [IsIntegral Y] [IsIntegral X] (f : X ⟶ Y)
-    [IsAlteration f] [IsRegular X], IsFinite Y.normalizationTo)
 
 /- Lemma 89.7.1 (2) Let `S` be a scheme. Let `Y` be a Noetherian integral
 algebraic space over `S`. If `f : X ⟶ Y` is an alteration with `X` regular,
 then `Y` has a dense open subspace which is regular. -/
-@[stacks 0BHT]
-#check (AlgebraicGeometry.AlgebraicSpace.IsAlteration.exists_dense_open_regular :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsNoetherian Y] [IsIntegral Y] [IsIntegral X] (f : X ⟶ Y)
-    [IsAlteration f] [IsRegular X],
-    ∃ U : OpenSubspace Y, Dense (U.pointsSet : Set (Points Y)) ∧ IsRegular U.X)
 
 end IsAlteration
 

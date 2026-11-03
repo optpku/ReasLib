@@ -34,11 +34,4 @@ the `T/S`-valued points of `U` for every `T : Over S`. -/
 /- Definition 39.3.1 (4): an equivalence relation is characterized by injectivity of the
 point map and by the equivalence-relation property of the induced image relation for every
 `T : Over S`. -/
-@[stacks 022P] #check
-  (AlgebraicGeometry.Scheme.PreRelation.isEquivalenceRelation_iff_points P :
-    IsEquivalenceRelation
-        (AlgebraicGeometry.Scheme.PreRelation.t P)
-        (AlgebraicGeometry.Scheme.PreRelation.s P) ↔
-      ∀ T : Over S,
-        Function.Injective (AlgebraicGeometry.Scheme.PreRelation.pointMap P T) ∧
-          Equivalence (AlgebraicGeometry.Scheme.PreRelation.pointRel P T))
+

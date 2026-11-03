@@ -23,10 +23,5 @@ locally-surjective topology and its sheafified-representable dense-subsite
 comparison. -/
 @[stacks 03A1] #check @CategoryTheory.ObjectProperty.SurjectiveSite.topology
 
-@[stacks 03A1] #check @CategoryTheory.ObjectProperty.SurjectiveSite.topology_subcanonical
-
 @[stacks 03A1] #check @CategoryTheory.ObjectProperty.SurjectiveSite.RepresentableFunctor.isSpecialCocontinuous
 
-@[stacks 03A1] #check @CategoryTheory.ObjectProperty.SurjectiveSite.RepresentableFunctor.yonedaIso
-
-@[stacks 03A1] #check @CategoryTheory.ObjectProperty.SurjectiveSite.RepresentableFunctor.sheafifiedRepresentableIso

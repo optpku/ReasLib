@@ -39,17 +39,4 @@ variable [Algebra (G i0) B] [Algebra (G i0) C]
 
 local notation "G∞" => Ring.DirectLimit G (fun i j h ↦ f i j h)
 
-/-- Stacks tag `0C32`: bijectivity of the base change of a finitely presented
-map to the full direct limit is witnessed on a cofinal tail. -/
-@[stacks 0C32 "finitely presented tail base-change descent"]
-theorem exists_stage
-    (φ : B →ₐ[G i0] C)
-    (hbijective :
-      letI : Algebra (G i0) G∞ := Ring.DirectLimit.Algebra.stageAlgebra f i0
-      Function.Bijective (Algebra.TensorProduct.map φ (AlgHom.id (G i0) G∞)))
-    (hfinitePresentation : φ.FinitePresentation) :
-    ∃ j : Set.Ici i0,
-      letI : Algebra (G i0) (G j.1) := Ring.DirectLimit.Algebra.Tail.stageAlgebra f i0 j
-      Function.Bijective (Algebra.TensorProduct.map φ (AlgHom.id (G i0) (G j.1))) := sorry
-
 end Ring.DirectLimit.Algebra.Tail.BaseChange.FinitePresentation.Isomorphism

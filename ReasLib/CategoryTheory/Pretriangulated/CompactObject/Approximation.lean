@@ -46,11 +46,6 @@ def directSumOfShifts : ObjectProperty D := fun A ↦
   ∃ (J : Type (max u v w)) (ι : J → I) (shift : J → ℤ),
     Nonempty ((∐ fun j : J ↦ E (ι j)⟦shift j⟧) ≅ A)
 
-/-- Arbitrary direct sums of shifts of a family are stable under isomorphism. -/
-@[stacks 09SN]
-instance directSumOfShifts_isClosedUnderIsomorphisms :
-    (directSumOfShifts E).IsClosedUnderIsomorphisms := sorry
-
 end
 
 end ObjectProperty
@@ -76,30 +71,6 @@ def IsGeneratingFamilyApproximation
 namespace IsGeneratingFamilyApproximation
 
 variable {E : I → D}
-
-/-- The initial object of a generating-family approximation is a direct sum of shifts. -/
-@[stacks 09SN]
-theorem initial {X : ℕ → D} {map : ∀ n : ℕ, X n ⟶ X (n + 1)} {Y : ℕ → D}
-    {triangleHom : ∀ n : ℕ, Y n ⟶ X n}
-    {triangleConnecting : ∀ n : ℕ, X (n + 1) ⟶ (Y n)⟦(1 : ℤ)⟧}
-    (h : IsGeneratingFamilyApproximation E X map Y triangleHom triangleConnecting) :
-    ObjectProperty.directSumOfShifts E (X 0) := sorry
-
-/-- Every triangle piece of a generating-family approximation is a direct sum of shifts. -/
-@[stacks 09SN]
-theorem pieces {X : ℕ → D} {map : ∀ n : ℕ, X n ⟶ X (n + 1)} {Y : ℕ → D}
-    {triangleHom : ∀ n : ℕ, Y n ⟶ X n}
-    {triangleConnecting : ∀ n : ℕ, X (n + 1) ⟶ (Y n)⟦(1 : ℤ)⟧}
-    (h : IsGeneratingFamilyApproximation E X map Y triangleHom triangleConnecting) (n : ℕ) :
-    ObjectProperty.directSumOfShifts E (Y n) := sorry
-
-/-- The triangle at every stage of a generating-family approximation is distinguished. -/
-@[stacks 09SN]
-theorem triangleDistinguished {X : ℕ → D} {map : ∀ n : ℕ, X n ⟶ X (n + 1)} {Y : ℕ → D}
-    {triangleHom : ∀ n : ℕ, Y n ⟶ X n}
-    {triangleConnecting : ∀ n : ℕ, X (n + 1) ⟶ (Y n)⟦(1 : ℤ)⟧}
-    (h : IsGeneratingFamilyApproximation E X map Y triangleHom triangleConnecting) (n : ℕ) :
-    Triangle.mk (triangleHom n) (map n) (triangleConnecting n) ∈ distTriang D := sorry
 
 end IsGeneratingFamilyApproximation
 

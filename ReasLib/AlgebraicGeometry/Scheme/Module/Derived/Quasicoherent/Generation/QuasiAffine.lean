@@ -27,9 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
-/-- The degree-zero structure sheaf weakly generates derived modules with quasicoherent
-cohomology on a quasi-affine scheme. -/
-theorem structureSheaf_isWeakGenerator (X : Scheme.{u}) [X.IsQuasiAffine] :
-    IsWeakGenerator (structureSheaf X) := sorry
-
 end AlgebraicGeometry.Scheme.DerivedQCoh

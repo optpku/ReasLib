@@ -32,6 +32,4 @@ the same ReasLib leaf for downstream matrix-level reuse.
 
 #check @Matrix.smithNormalDiagonal
 #check @Matrix.HasElementaryDivisorDiagonal
-#check @Matrix.hasElementaryDivisorDiagonal_of_smithNormalDiagonal
-#check @isBezout_of_isElementaryDivisorDomain
-#check @isElementaryDivisorDomain_of_isPrincipalIdealRing
+

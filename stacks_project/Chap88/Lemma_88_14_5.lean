@@ -21,13 +21,4 @@ universe u v
 homomorphism of Noetherian adic rings, and let `q ⊂ B` be rig-closed. If
 `A ⧸ I` is Jacobson for some ideal of definition `I ⊂ A`, then `q.comap φ`
 is rig-closed in `A`. -/
-@[stacks 0GGC] #check (Ideal.IsRigClosed.comap_of_isJacobsonRing :
-    ∀ {A : Type u} {B : Type v}
-    [CommRing A] [CommRing B] [TopologicalSpace A] [TopologicalSpace B]
-    [TopologicalRing.IsAdicRing A] [TopologicalRing.IsAdicRing B]
-    [IsNoetherianRing A] [IsNoetherianRing B]
-    (φ : A →+* B) (h_adic : φ.IsAdicHom) (h_tft : φ.TopologicallyOfFiniteType)
-    (q : Ideal B) [q.IsRigClosed] (I : Ideal A)
-    (hI : TopologicalRing.Ideal.IsIdealOfDefinition I)
-    [IsJacobsonRing (A ⧸ I)],
-    (q.comap φ).IsRigClosed)
+

@@ -18,7 +18,4 @@ spaces over `S`, `P` is smooth local on source-and-target when it is stable unde
 precomposition with smooth maps, stable under smooth base change, and a morphism
 `f : X ⟶ Y` has `P` if and only if every point of `|X|` lies under a commutative
 square with smooth vertical arrows whose top arrow has `P`. -/
-@[stacks 06F8] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsSmoothLocalAtSourceAndTarget :
-    {S : AlgebraicGeometry.Scheme.{u}} →
-      CategoryTheory.MorphismProperty (AlgebraicGeometry.AlgebraicSpace S) → Prop)
+

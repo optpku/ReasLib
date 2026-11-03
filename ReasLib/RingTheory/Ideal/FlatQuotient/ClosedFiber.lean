@@ -57,12 +57,6 @@ variable [IsLocalRing R] [IsNoetherianRing R] [IsNoetherianRing S]
 variable [IsAdicComplete (maximalIdeal R) R]
 variable [AddCommGroup M] [Module S M] [Module.Finite S M]
 
-/-- Lemma 15.20.1: over a complete Noetherian local ring, the closed-fiber flat quotient ideals
-have a least element. -/
-@[stacks 0526 "Lemma 15.20.1"]
-theorem exists_isLeast :
-    ∃ I : Ideal R, IsLeast {J : Ideal R | J.IsClosedFiberFlatQuotient S M} I := sorry
-
 -- Local instance justification (instance diamond): the tensor product uses the target ring as
 -- its right scalar ring, as in the source base-change triple.
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
@@ -72,24 +66,6 @@ variable [IsLocalRing R'] [IsLocalHom (algebraMap R R')]
 
 local notation "S'" => S ⊗[R] R'
 local notation "M'" => S' ⊗[S] M
-
-/-- Lemma 15.20.2: for a Noetherian local target, closed-fiber flatness after base change is
-equivalent to the least ideal mapping to zero. -/
-@[stacks 0527 "Lemma 15.20.2"]
-theorem baseChange_iff_map_eq_bot_of_noetherian [IsNoetherianRing R']
-    {I : Ideal R} (hI : IsLeast {J : Ideal R | J.IsClosedFiberFlatQuotient S M} I) :
-    zeroLocus (Ideal.map (algebraMap R' S') (maximalIdeal R') : Set S') ⊆
-        Module.flatOverBaseLocus R' S' M' ↔
-      Ideal.map (algebraMap R R') I = ⊥ := sorry
-
-/-- Lemma 15.20.3: when `R → S` is finite type, the same base-change criterion holds for
-every local target ring. -/
-@[stacks 0528 "Lemma 15.20.3"]
-theorem baseChange_iff_map_eq_bot_of_finiteType [Algebra.FiniteType R S]
-    {I : Ideal R} (hI : IsLeast {J : Ideal R | J.IsClosedFiberFlatQuotient S M} I) :
-    zeroLocus (Ideal.map (algebraMap R' S') (maximalIdeal R') : Set S') ⊆
-        Module.flatOverBaseLocus R' S' M' ↔
-      Ideal.map (algebraMap R R') I = ⊥ := sorry
 
 end IsClosedFiberFlatQuotient
 

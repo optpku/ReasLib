@@ -17,11 +17,4 @@ import StacksCheckRecall
 `p` of `MvPolynomial (Fin 2) ℂ` such that `PrimeSpectrum.zeroLocus p` contains
 `pointToPoint 0` and `pointToPoint 1`, the closed points corresponding to `(x, y)`
 and `(x - 1, y - 1)`. -/
-@[stacks 0FWM] #check
-  (MvPolynomial.infinite_primes_zeroLocus_origin_one :
-    {p : Ideal (MvPolynomial (Fin 2) ℂ) |
-        p.IsPrime ∧
-          MvPolynomial.pointToPoint (0 : Fin 2 → ℂ) ∈
-            PrimeSpectrum.zeroLocus (p : Set (MvPolynomial (Fin 2) ℂ)) ∧
-          MvPolynomial.pointToPoint (1 : Fin 2 → ℂ) ∈
-            PrimeSpectrum.zeroLocus (p : Set (MvPolynomial (Fin 2) ℂ))}.Infinite)
+

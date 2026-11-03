@@ -98,27 +98,4 @@ theorem exists_affineOpen_mappingTo_basicOpens
     simpa [Scheme.Hom.opensRange_comp] using hg
   exact ⟨⟨W.basicOpen a, Wi.2.basicOpen a⟩, hwa, f, g, hf, hj⟩
 
-/-- An affine spectrum map is an open immersion exactly when every target prime
-is avoided by an element whose induced map on the corresponding principal
-localizations is bijective. -/
-theorem specMap_iff_exists_awayMap_bijective
-    {R A : Type u} [CommRing R] [CommRing A] (φ : R →+* A) :
-    AlgebraicGeometry.IsOpenImmersion (Spec.map (CommRingCat.ofHom φ)) ↔
-      ∀ q : PrimeSpectrum A, ∃ f : R,
-        φ f ∉ q.asIdeal ∧ Function.Bijective (Localization.awayMap φ f) := sorry
-
-/-- Open immersions between affine spectra induced by ring maps are stable
-under composition of the ring maps. -/
-theorem specMap_stableUnderComposition :
-    RingHom.StableUnderComposition
-      (fun {R A : Type u} [CommRing R] [CommRing A] (φ : R →+* A) ↦
-        AlgebraicGeometry.IsOpenImmersion (Spec.map (CommRingCat.ofHom φ))) := sorry
-
-/-- Open immersions between affine spectra induced by ring maps are stable
-under base change of the ring maps. -/
-theorem specMap_isStableUnderBaseChange :
-    RingHom.IsStableUnderBaseChange
-      (fun {R A : Type u} [CommRing R] [CommRing A] (φ : R →+* A) ↦
-        AlgebraicGeometry.IsOpenImmersion (Spec.map (CommRingCat.ofHom φ))) := sorry
-
 end AlgebraicGeometry.IsOpenImmersion

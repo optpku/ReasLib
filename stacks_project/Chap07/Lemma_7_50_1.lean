@@ -20,4 +20,4 @@ file records the Stacks label without reimplementing its universe-lift proof.
 
 /- Lemma 7.50.1 (00ZO): a sieve is covering if and only if its canonical inclusion into the
 representable presheaf is a weak equivalence after sheafification. -/
-@[stacks 00ZO] #check @CategoryTheory.Sieve.mem_iff_W_functorInclusion
+

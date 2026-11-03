@@ -32,14 +32,4 @@ variable [CommRing R] [IsLocalRing R]
 variable [CommRing Rh] [Algebra R Rh] [IsHenselizationOf R Rh]
 variable [CommRing Rsh] [Algebra R Rsh] [IsStrictHenselizationOf R Rsh]
 
-/-- Lemma 15.45.11 (0AP3): the discrete valuation ring property of a
-Noetherian local ring, a henselization, and a strict henselization are
-equivalent. -/
-@[stacks 0AP3 "DVR property under henselization"]
-theorem isDiscreteValuationRing_tfae [IsNoetherianRing R] :
-    List.TFAE
-      [(∃ (_ : IsDomain R), IsDiscreteValuationRing R),
-        (∃ (_ : IsDomain Rh), IsDiscreteValuationRing Rh),
-        (∃ (_ : IsDomain Rsh), IsDiscreteValuationRing Rsh)] := sorry
-
 end IsHenselizationOf

@@ -44,10 +44,6 @@ abbrev CoordinateRing : Type :=
 def coord (i : Fin 2) : CoordinateRing :=
   Ideal.Quotient.mk ideal (X i)
 
-/-- The defining equation vanishes in the quotient. -/
-theorem mk_equation_eq_zero :
-    Ideal.Quotient.mk ideal equation = 0 := sorry
-
 /-- The coordinate ring is a finite-type `ℤ`-algebra. -/
 instance instFiniteType : Algebra.FiniteType ℤ CoordinateRing :=
   inferInstance
@@ -70,27 +66,5 @@ def homZMod (p : ℕ) [Fact p.Prime] (x y : ZMod p) (h : x ^ 2 + y ^ 2 + 1 = 0) 
     CoordinateRing →+* ZMod p :=
   Ideal.Quotient.lift ideal (aeval ![x, y]).toRingHom fun _ hf ↦
     equation_mem_ker_aeval p x y h hf
-
-/-- Evaluation at an `F_p`-point is surjective. -/
-theorem homZMod_surjective (p : ℕ) [Fact p.Prime] (x y : ZMod p)
-    (h : x ^ 2 + y ^ 2 + 1 = 0) :
-    Function.Surjective (homZMod p x y h) := sorry
-
-/-- A ring map `CoordinateRing →+* ℚ` exists if and only if the conic has a rational point. -/
-theorem hom_rational_iff_point :
-    Nonempty (CoordinateRing →+* ℚ) ↔ ∃ x y : ℚ, x ^ 2 + y ^ 2 + 1 = 0 := sorry
-
-/-- The affine conic has an `F_p`-point for every prime `p`. -/
-theorem exists_zmod_point (p : ℕ) [Fact p.Prime] :
-    ∃ x y : ZMod p, x ^ 2 + y ^ 2 + 1 = 0 := sorry
-
-/-- There is no ring map from the integer conic to the rational numbers. -/
-theorem not_exists_ringHom_rat :
-    ¬ Nonempty (CoordinateRing →+* ℚ) := sorry
-
-/-- Every prime gives a maximal ideal whose residue ring is `ZMod p`. -/
-theorem exists_maximalIdeal_residueEquiv_zmod (p : ℕ) [Fact p.Prime] :
-    ∃ m : Ideal CoordinateRing, m.IsMaximal ∧
-      Nonempty ((CoordinateRing ⧸ m) ≃+* ZMod p) := sorry
 
 end AlgebraicGeometry.IntegerConic

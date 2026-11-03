@@ -20,5 +20,4 @@ No chapter-local aliases are retained.
 
 /- Lemma 10.70.8 (0BBI): recall the homogeneous-localization transport used
 by the principal scaling construction. -/
-@[stacks 0BBI] #check @HomogeneousLocalization.Transport.awayMap_fromZeroRingHom
-#check @HomogeneousLocalization.Transport.cast_away_val
+

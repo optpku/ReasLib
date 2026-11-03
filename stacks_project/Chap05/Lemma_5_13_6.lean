@@ -17,9 +17,7 @@ canonical predicate, its extensional interface, and the tagged existence theorem
 -/
 
 #check TopologicalSpace.IsOpenShrinkingWithPrescribedIntersections
-#check TopologicalSpace.isOpenShrinkingWithPrescribedIntersections_iff
 
 /- Lemma 5.13.6: a compact subset of a locally compact Hausdorff space admits a shrinking with
 prescribed `(p + 1)`-fold intersections. -/
-@[stacks 09UX]
-#check IsCompact.exists_open_shrinking_with_prescribed_intersections
+

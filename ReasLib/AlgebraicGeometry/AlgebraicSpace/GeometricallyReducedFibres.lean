@@ -36,23 +36,6 @@ class HasReducedGeometricFibres {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
 namespace HasReducedGeometricFibres
 
-/-- A morphism with reduced geometric fibres has a reduced geometric fibre over
-every geometric point of the target. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [HasReducedGeometricFibres f] (ybar : GeometricPoint Y) :
-    IsReduced (fieldFiber f ybar.toFieldValuedPoint) := sorry
-
-/-- Reducedness of every geometric fibre witnesses that a morphism of algebraic
-spaces has reduced geometric fibres. -/
-theorem of {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
-    (h : ∀ ybar : GeometricPoint Y,
-      IsReduced (fieldFiber f ybar.toFieldValuedPoint)) :
-    HasReducedGeometricFibres f := sorry
-
 end HasReducedGeometricFibres
-
-/-- The identity morphism of an algebraic space has reduced geometric fibres. -/
-instance instHasReducedGeometricFibres_id {S : Scheme.{u}} {X : AlgebraicSpace S} :
-    HasReducedGeometricFibres (𝟙 X) := sorry
 
 end AlgebraicGeometry.AlgebraicSpace.Hom

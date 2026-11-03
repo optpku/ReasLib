@@ -30,17 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.FieldExtension
 
-/-- If a quasi-compact and quasi-separated `k`-scheme `X` has
-`k ≃ Γ(X, 𝒪_X)` and a `k`-rational point, then pullback along any Galois extension
-`K/k` bijects `X.PicardGroup` with the Galois-fixed Picard classes after base change. -/
-@[stacks 0CDT]
-theorem picardPullback_bijOn_fixedPoints
-    {k K : Type u} [Field k] [Field K] [Algebra k K] [IsGalois k K]
-    (X : SchemeOverField k) [CompactSpace X.left.carrier]
-    [QuasiSeparatedSpace X.left.carrier]
-    (hΓ : Function.Bijective (Scheme.Hom.globalSectionsMap X.hom))
-    (h_point : Nonempty (𝟙_ (SchemeOverField k) ⟶ X)) :
-    Set.BijOn (Scheme.Hom.picardPullback (FieldExtension.toSource k K X.hom)) Set.univ
-      (Picard.galoisFixedSubgroup k K X.hom : Set _) := sorry
-
 end AlgebraicGeometry.FieldExtension

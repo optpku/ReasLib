@@ -39,50 +39,5 @@ following are equivalent: `x` is versal at `u0`; `hat x : F_{U, k, u0} ⟶
 F_{X, k, x0}` is smooth; the formal object associated to `x` restricted to
 `Spec(O_{U, u0}^∧)` is versal; and there is an open neighbourhood `U' ⊆ U` of
 `u0` such that `x|_{U'} : U' ⟶ X` is smooth. -/
-@[stacks 0DQZ]
-#check (AlgebraicGeometry.AlgebraicStack.isVersalAt_tfae :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {X : GroupoidsOver S} [AlgebraicStack X]
-    [AlgebraicStack.LocallyOfFiniteType (baseProjection.{u + 1, u, u + 1} X)]
-    {U : Scheme.{u}} (hU : U ⟶ S)
-    [AlgebraicGeometry.LocallyOfFiniteType hU] (x : X.total)
-    (hx : X.p.obj x = Over.mk hU) (u0 : U) [IsFiniteTypePoint u0],
-    List.TFAE
-      [IsVersalAt hU x hx u0,
-        (∀ {Λ : Type u} [CommRing Λ] [IsNoetherianRing Λ]
-          [Algebra Λ (residueFieldType u0)]
-          [Module.Finite Λ (residueFieldType u0)]
-          (openImmersion : Spec (CommRingCat.of Λ) ⟶ S)
-          [IsOpenImmersion openImmersion]
-          (h_factor :
-            Spec.map (CommRingCat.ofHom (algebraMap Λ (residueFieldType u0))) ≫
-                openImmersion =
-              fromResidueField u0 ≫ hU),
-          BasedFunctor.IsSmooth (hat hU x hx u0 openImmersion h_factor)),
-        GroupoidsOver.FormalObject.IsVersal (associatedFormalObject hU x hx u0),
-        ∃ U' : U.Opens, u0 ∈ U' ∧
-          Groupoids.Hom.Smooth (restrictToOpen hU x hx U')])
-
-#check (AlgebraicGeometry.AlgebraicStack.isVersalAt_iff_exists_isSmooth_restrict :
-  ∀ {S : Scheme.{u}}
-    [IsLocallyNoetherian S] {X : GroupoidsOver S} [AlgebraicStack X]
-    [AlgebraicStack.LocallyOfFiniteType (baseProjection.{u + 1, u, u + 1} X)]
-    {U : Scheme.{u}} (hU : U ⟶ S)
-    [AlgebraicGeometry.LocallyOfFiniteType hU] (x : X.total)
-    (hx : X.p.obj x = Over.mk hU) (u0 : U) [IsFiniteTypePoint u0],
-    IsVersalAt hU x hx u0 ↔
-      ∃ U' : U.Opens, u0 ∈ U' ∧
-        Groupoids.Hom.Smooth (restrictToOpen hU x hx U'))
-
-#check (AlgebraicGeometry.AlgebraicStack.instIsVersalRing_completionSAlgebra :
-  ∀ {S : Scheme.{u}}
-    [IsLocallyNoetherian S] {X : GroupoidsOver S} [AlgebraicStack X]
-    [AlgebraicStack.LocallyOfFiniteType (baseProjection.{u + 1, u, u + 1} X)]
-    {U : Scheme.{u}} (hU : U ⟶ S)
-    [AlgebraicGeometry.LocallyOfFiniteType hU] (x : X.total)
-    (hx : X.p.obj x = Over.mk hU) (u0 : U) [IsFiniteTypePoint u0]
-    [IsVersalAt hU x hx u0],
-    IsVersalRing (FieldValuedPoint.induced hU x hx u0)
-      (completionSAlgebra hU u0))
 
 end AlgebraicGeometry.AlgebraicStack

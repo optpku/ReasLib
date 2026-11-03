@@ -28,16 +28,6 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Etale.SmallToBig
 
-#check
-  (AlgebraicGeometry.Scheme.Etale.SmallToBig.fppfSmallInverseImageSquare :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y)
-      [HasSheafify X.smallEtaleTopology (Type (u + 1))]
-      [HasSheafify Y.smallEtaleTopology (Type (u + 1))],
-      (AlgebraicGeometry.Scheme.Etale.SmallToBig.fppfComparison Y)⁻¹ ⋙
-          (AlgebraicGeometry.Scheme.Fppf.Big.morphismOfTopoi f)⁻¹ ≅
-        (AlgebraicGeometry.Scheme.Etale.SmallToBig.smallMorphism f)⁻¹ ⋙
-          (AlgebraicGeometry.Scheme.Etale.SmallToBig.fppfComparison X)⁻¹)
-
 end AlgebraicGeometry.Scheme.Etale.SmallToBig
 
 end

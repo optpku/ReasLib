@@ -26,14 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Every invertible module on a regular Noetherian absolutely separated algebraic
-space is isomorphic to the difference sheaf of two effective Cartier divisors. -/
-theorem exists_iso_differenceSheaf {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsRegular X] [IsNoetherian X] [IsAbsolutelySeparated X]
-    (L : X.Modules) [isInvertibleObject L] :
-    ∃ (D : ClosedSubspace X) (hD : IsEffectiveCartierDivisor D.ι)
-      (D' : ClosedSubspace X) (hD' : IsEffectiveCartierDivisor D'.ι),
-      Nonempty (L ≅ @ClosedSubspace.differenceSheaf S X D D' hD hD') :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -25,8 +25,5 @@ variable (p : ℕ) [Fact p.Prime]
 variable (s : S ⟶ Spec (.of (ULift.{u} (Int.LocalizationAtPrime p))))
 variable (hp : ∀ U : X.affineOpens, IsNilpotent (p : Γ(X, U)))
 
-
 /- The base action is the pullback of actual functions on the base scheme. -/
-#check (CrystallineCoefficients.baseToGlobalSections I γ hc x₀ p s hp :
-  CrystallineCoefficients.baseRing S →+*
-    RingedSite.Hom.globalSectionsRing (CrystallineCoefficients.liftedRingedSite I γ hc x₀ p s hp))
+

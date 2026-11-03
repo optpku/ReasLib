@@ -33,6 +33,4 @@ variable (W : D)
 
 @[stacks 0149] #check (inferInstance : (preadditiveCoyoneda.obj (op W)).IsHomological)
 
-@[stacks 0149] #check (inferInstance : (preadditiveYoneda.obj W).rightOp.IsHomological)
-
 end CategoryTheory

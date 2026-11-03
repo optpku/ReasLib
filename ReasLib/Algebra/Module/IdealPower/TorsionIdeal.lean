@@ -60,10 +60,4 @@ def powerTorsionIdeal (I : Ideal R) : Ideal R where
       r * (a * b) = a * (r * b) := by ring
       _ = 0 := by simp [hrb']
 
-/-- Membership in `powerTorsionIdeal I` is the uniform annihilation condition for one ideal power.
--/
-@[simp, stacks 0BHZ "power-torsion ideal membership"]
-theorem mem_powerTorsionIdeal_iff (I : Ideal R) (x : R) :
-    x ∈ powerTorsionIdeal I ↔ ∃ n : ℕ, I ^ n ≤ Ideal.torsionOf R R x := sorry
-
 end Ideal

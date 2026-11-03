@@ -51,18 +51,4 @@ public def IsLinearThreeConfiguration (T : NumericalType)
       T.multiplicity (v 0) + T.multiplicity (v 2) ∧
     T.multiplicity (v 2) ≥ T.multiplicity (v 1))
 
-/-- A numerical type with more than three indices contains, after reordering,
-one of the three weighted linear configurations whenever three selected
-`(-2)`-indices have at least two nonzero pairwise intersections. -/
-public theorem linearThreeClassification (T : NumericalType) (hn : 3 < T.n)
-    (v : Fin 3 ↪ Fin T.n)
-    (hminusTwo : ∀ r,
-      IsMinusTwoIndex T.componentGenus T.weight T.intersection (v r))
-    (htwo :
-      (T.intersection (v 0) (v 1) ≠ 0 ∧ T.intersection (v 0) (v 2) ≠ 0) ∨
-      (T.intersection (v 0) (v 1) ≠ 0 ∧ T.intersection (v 1) (v 2) ≠ 0) ∨
-      (T.intersection (v 0) (v 2) ≠ 0 ∧ T.intersection (v 1) (v 2) ≠ 0)) :
-    ∃ p : Equiv.Perm (Fin 3),
-      IsLinearThreeConfiguration T (p.toEmbedding.trans v) := sorry
-
 end NumericalType

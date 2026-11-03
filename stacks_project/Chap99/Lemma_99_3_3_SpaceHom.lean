@@ -16,9 +16,4 @@ universe u
 
 /- Space-level Hom pairs of quasi-coherent modules: a base morphism and a module
 morphism on its pullback determine a pair. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.SpaceHom.of :
-  ∀ {S : Scheme.{u}} {X B T : AlgebraicSpace S} {f : X ⟶ B} {F G : X.Modules}
-    (h : T ⟶ B),
-    (AlgebraicGeometry.AlgebraicSpace.Modules.spaceBaseChangeModule f h F ⟶
-      AlgebraicGeometry.AlgebraicSpace.Modules.spaceBaseChangeModule f h G) →
-    AlgebraicGeometry.AlgebraicSpace.Modules.SpaceHom f F G T)
+

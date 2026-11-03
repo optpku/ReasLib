@@ -49,18 +49,6 @@ noncomputable instance mapLifting :
       (F.mapHomotopyCategory (up ℤ)) where
   iso := F.mapHomotopyCategoryFactors (up ℤ)
 
-/-- The localization lifting isomorphism is the canonical factorization isomorphism for
-`mapHomotopyCategory`. -/
-@[simp]
-theorem mapLifting_iso :
-    Localization.Lifting.iso
-      (HomotopyCategory.quotient C (up ℤ))
-      (HomologicalComplex.homotopyEquivalences C (up ℤ) :
-        MorphismProperty (CochainComplex C ℤ))
-      (F.mapHomologicalComplex (up ℤ) ⋙ HomotopyCategory.quotient D (up ℤ))
-      (F.mapHomotopyCategory (up ℤ)) =
-        F.mapHomotopyCategoryFactors (up ℤ) := sorry
-
 section TensorComparison
 
 variable [HasBinaryBiproducts C]
@@ -166,40 +154,6 @@ noncomputable def quotientTensorComparisonNatTrans
     tensorPreQuotient F ⟶ tensorPostQuotient F :=
   (Functor.postcompose₂.obj (HomotopyCategory.quotient D (up ℤ))).map τ
 
-/-- A tensor comparison for the termwise functor descends canonically to a natural
-transformation of bifunctors on homotopy categories.  No invertibility hypothesis is needed. -/
-@[stacks 07A4 "homotopy-category tensor comparison transformation"]
-noncomputable def tensorComparisonNatTrans
-    (τ : curriedTensorPre (F.mapHomologicalComplex (up ℤ)) ⟶
-      curriedTensorPost (F.mapHomologicalComplex (up ℤ))) :
-    curriedTensorPre (F.mapHomotopyCategory (up ℤ)) ⟶
-      curriedTensorPost (F.mapHomotopyCategory (up ℤ)) :=
-  Localization.lift₂NatTrans
-    (HomotopyCategory.quotient C (up ℤ))
-    (HomotopyCategory.quotient C (up ℤ))
-    (HomologicalComplex.homotopyEquivalences C (up ℤ) :
-      MorphismProperty (CochainComplex C ℤ))
-    (HomologicalComplex.homotopyEquivalences C (up ℤ) :
-      MorphismProperty (CochainComplex C ℤ))
-    (tensorPreQuotient F) (tensorPostQuotient F)
-    (curriedTensorPre (F.mapHomotopyCategory (up ℤ)))
-    (curriedTensorPost (F.mapHomotopyCategory (up ℤ)))
-    (quotientTensorComparisonNatTrans F τ)
-
-/-- On quotient objects, the descended tensor comparison is obtained by conjugating the
-quotient of the complex-level component with the two canonical factorization isomorphisms. -/
-@[simp]
-theorem tensorComparisonNatTrans_app_app_quotient
-    (τ : curriedTensorPre (F.mapHomologicalComplex (up ℤ)) ⟶
-      curriedTensorPost (F.mapHomologicalComplex (up ℤ)))
-    (K L : CochainComplex C ℤ) :
-    ((tensorComparisonNatTrans F τ).app
-      ((HomotopyCategory.quotient C (up ℤ)).obj K)).app
-        ((HomotopyCategory.quotient C (up ℤ)).obj L) =
-      ((tensorPreFactors F).hom.app K).app L ≫
-        (HomotopyCategory.quotient D (up ℤ)).map ((τ.app K).app L) ≫
-          ((tensorPostFactors F).inv.app K).app L := sorry
-
 end TensorComparison
 
 section Monoidal
@@ -212,51 +166,6 @@ variable [MonoidalCategory (HomotopyCategory D (up ℤ))]
 variable [(F.mapHomologicalComplex (up ℤ)).Monoidal]
 variable [(HomotopyCategory.quotient C (up ℤ)).Monoidal]
 variable [(HomotopyCategory.quotient D (up ℤ)).Monoidal]
-
-/-- The strong monoidal core on the homotopy-category action of `F`, obtained from the universal
-property of the source homotopy quotient. -/
-@[stacks 07A4 "homotopy-category monoidal functor core"]
-noncomputable def mapCoreMonoidal :
-    (F.mapHomotopyCategory (up ℤ)).CoreMonoidal :=
-  Localization.Monoidal.functorCoreMonoidalOfComp
-    (HomotopyCategory.quotient C (up ℤ))
-    (HomologicalComplex.homotopyEquivalences C (up ℤ) :
-      MorphismProperty (CochainComplex C ℤ))
-    (F.mapHomotopyCategory (up ℤ))
-    (F.mapHomologicalComplex (up ℤ) ⋙ HomotopyCategory.quotient D (up ℤ))
-
-/-- A strong monoidal structure on the homotopy-category action, obtained from supplied strong
-monoidal structures on the termwise functor and the quotient functors. This is explicit data rather
-than an instance so that a more intrinsic descended tensor comparison may be installed downstream. -/
-@[stacks 07A4 "homotopy-category monoidal functor", implicit_reducible]
-noncomputable def mapMonoidal :
-    (F.mapHomotopyCategory (up ℤ)).Monoidal :=
-  (mapCoreMonoidal F).toMonoidal
-
-/-- The canonical unit isomorphism for the induced functor on homotopy categories. -/
-noncomputable abbrev mapUnitIso :
-    𝟙_ (HomotopyCategory D (up ℤ)) ≅
-      (F.mapHomotopyCategory (up ℤ)).obj
-        (𝟙_ (HomotopyCategory C (up ℤ))) :=
-  (mapCoreMonoidal F).εIso
-
-/-- The canonical tensorator for the induced functor on homotopy categories. -/
-@[stacks 07A4 "homotopy-category tensorator"]
-noncomputable abbrev mapTensorIso
-    (K L : HomotopyCategory C (up ℤ)) :
-    (F.mapHomotopyCategory (up ℤ)).obj K ⊗
-        (F.mapHomotopyCategory (up ℤ)).obj L ≅
-      (F.mapHomotopyCategory (up ℤ)).obj (K ⊗ L) :=
-  (mapCoreMonoidal F).μIso K L
-
-/-- The tensor-preservation isomorphism in the source-facing direction. -/
-@[stacks 07A4 "homotopy-category tensor preservation"]
-noncomputable abbrev preservesTensorIso
-    (K L : HomotopyCategory C (up ℤ)) :
-    (F.mapHomotopyCategory (up ℤ)).obj (K ⊗ L) ≅
-      (F.mapHomotopyCategory (up ℤ)).obj K ⊗
-        (F.mapHomotopyCategory (up ℤ)).obj L :=
-  (mapTensorIso F K L).symm
 
 end Monoidal
 

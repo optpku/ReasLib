@@ -26,11 +26,4 @@ namespace Ideal.IsH1RegularIdeal
 
 variable {A : Type u} [CommRing A]
 
-/-- Lemma 15.32.5 (Stacks tag `07CX`): if `J / I` is an
-H1-regular ideal of `A / I`, then `I ⊓ J ^ 2 = I * J`. -/
-@[stacks 07CX "Lemma 15.32.5"]
-theorem inf_sq_eq_mul {I J : Ideal A}
-    (hreg : (J.map (Ideal.Quotient.mk I)).IsH1RegularIdeal) (hIJ : I ≤ J) :
-    I ⊓ J ^ 2 = I * J := sorry
-
 end Ideal.IsH1RegularIdeal

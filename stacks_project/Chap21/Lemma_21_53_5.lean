@@ -20,10 +20,6 @@ coefficient-sensitive `finiteTypeLocallyConstantIdealPowerModule` property from 
 
 open CategoryTheory
 
-@[stacks 094I]
-#check @CategoryTheory.Sheaf.LocallyConstant.FiniteType.Cohomology.tensor_constantIdealPowerQuotient
-
-#check @CategoryTheory.Sheaf.LocallyConstant.FiniteType.Cohomology.tensor_constantIdealPowerQuotient_succ
 #check @CategoryTheory.Sheaf.LocallyConstant.FiniteType.Cohomology.finiteTypeLocallyConstantIdealPowerModule
 #check @CategoryTheory.constantIdealPowerQuotientSheafSystem
 #check @CategoryTheory.constantIdealQuotientSheaf

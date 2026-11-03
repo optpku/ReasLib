@@ -23,6 +23,3 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 #check (AlgebraicGeometry.GroupoidsOver.Predeformation.specOver :
   (Spec (CommRingCat.of Λ) ⟶ S) → ArtinianLocalAlgCat Λ k → Over S)
 
-#check (AlgebraicGeometry.GroupoidsOver.Predeformation.specFunctor :
-  ∀ (openImmersion : Spec (CommRingCat.of Λ) ⟶ S) [IsOpenImmersion openImmersion],
-    ArtinianLocalAlgCat Λ k ⥤ (Over S)ᵒᵖ)

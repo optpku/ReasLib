@@ -20,11 +20,3 @@ universe u v
 #check (MvPolynomial.IsCone :
   {k : Type u} → {σ : Type v} → [Field k] → Set (σ → k) → Prop)
 
-#check (MvPolynomial.isCone_iff :
-  ∀ {k : Type u} {σ : Type v} [Field k] (X : Set (σ → k)),
-    MvPolynomial.IsCone X ↔ ∀ x ∈ X, ∀ c : k, (fun i ↦ c * x i) ∈ X)
-
-#check (MvPolynomial.isCone_zeroLocus_span :
-  ∀ {k : Type u} {σ : Type v} [Field k] (S : Set (MvPolynomial σ k)),
-    (∀ f ∈ S, ∃ d, f.IsHomogeneous d) →
-      MvPolynomial.IsCone (MvPolynomial.zeroLocus k (Ideal.span S)))

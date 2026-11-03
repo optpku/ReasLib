@@ -85,16 +85,4 @@ public def NumericalType.IsLinearFourConfiguration (T : NumericalType)
 
 namespace NumericalType
 
-/-- Four distinct `(-2)`-indices joined successively in a numerical type with more
-than four indices satisfy one of the four weighted linear configurations after a
-permutation of the indices. -/
-theorem linearFourClassification (T : NumericalType) (hn : 4 < T.n)
-    (v : Fin 4 ↪ Fin T.n)
-    (hminusTwo : ∀ r,
-      IsMinusTwoIndex T.componentGenus T.weight T.intersection (v r))
-    (hchain : ∀ r : Fin 3,
-      T.intersection (v r.castSucc) (v r.succ) ≠ 0) :
-    ∃ p : Equiv.Perm (Fin 4),
-      IsLinearFourConfiguration T (p.toEmbedding.trans v) := sorry
-
 end NumericalType

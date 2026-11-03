@@ -29,35 +29,7 @@ def IsDimensionFunctionCompatible {S S' : Scheme.{u}}
   ∀ (s : S) (s' : g.fiber s), s' ∈ genericPoints (g.fiber s) →
     δ' (g.fiberι s s') = δ s + c
 
-/-- Compatibility of dimension functions is equivalent to its fiberwise generic-point
-formula. -/
-theorem isDimensionFunctionCompatible_iff {S S' : Scheme.{u}}
-    [UniversallyCatenary S] [UniversallyCatenary S']
-    (g : S' ⟶ S) [Flat g] (δ : S → ℤ) [IsDimensionFunction δ]
-    (δ' : S' → ℤ) [IsDimensionFunction δ'] (c : ℤ) :
-    g.IsDimensionFunctionCompatible δ δ' c ↔
-      ∀ (s : S) (s' : g.fiber s), s' ∈ genericPoints (g.fiber s) →
-        δ' (g.fiberι s s') = δ s + c := sorry
-
-/-- A flat morphism is compatible with constant-zero dimension functions with zero shift. -/
-theorem isDimensionFunctionCompatible_zero {S S' : Scheme.{u}}
-    [UniversallyCatenary S] [UniversallyCatenary S'] (g : S' ⟶ S) [Flat g]
-    [IsDimensionFunction (fun _ : S ↦ (0 : ℤ))]
-    [IsDimensionFunction (fun _ : S' ↦ (0 : ℤ))] :
-    g.IsDimensionFunctionCompatible
-      (fun _ : S ↦ (0 : ℤ)) (fun _ : S' ↦ (0 : ℤ)) 0 := sorry
-
 namespace IsDimensionFunctionCompatible
-
-/-- Compatible dimension functions differ by the chosen shift at a generic point of a
-fiber. -/
-theorem eq_add {S S' : Scheme.{u}}
-    [UniversallyCatenary S] [UniversallyCatenary S']
-    {g : S' ⟶ S} [Flat g] {δ : S → ℤ} [IsDimensionFunction δ]
-    {δ' : S' → ℤ} [IsDimensionFunction δ'] {c : ℤ}
-    (h : g.IsDimensionFunctionCompatible δ δ' c) (s : S) (s' : g.fiber s)
-    (hs' : s' ∈ genericPoints (g.fiber s)) :
-    δ' (g.fiberι s s') = δ s + c := sorry
 
 end IsDimensionFunctionCompatible
 

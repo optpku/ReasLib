@@ -22,20 +22,5 @@ namespace AlgebraicGeometry.GroupoidAlgebraicSpace
 
 /- 79.5.1.1: Differential parameters and infinitesimal source sections correspond
 uniquely in both directions along an invariant first-order thickening. -/
-@[stacks 0CKE] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.isPerturbation_bijective :
-    ∀ {S : Scheme.{u}} [HasPullbacks (AlgebraicSpace S)] {B : AlgebraicSpace S}
-      (G : GroupoidAlgebraicSpace B) {U₀ : AlgebraicSpace S} (ι : U₀ ⟶ G.U.left)
-      [AlgebraicSpace.IsFirstOrderThickening ι],
-      CategoryTheory.Subobject.IsInvariant G.s.left G.t.left (Subobject.mk ι) →
-        (∀ θ : Parameter G ι, ∃! δ : InfinitesimalSection G ι, IsPerturbation G ι θ δ) ∧
-          (∀ δ : InfinitesimalSection G ι, ∃! θ : Parameter G ι, IsPerturbation G ι θ δ))
-
-#check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.existsUnique_infinitesimalSection_of_parameter :
-    ∀ {S : Scheme.{u}} [HasPullbacks (AlgebraicSpace S)] {B : AlgebraicSpace S}
-      (G : GroupoidAlgebraicSpace B) {U₀ : AlgebraicSpace S} (ι : U₀ ⟶ G.U.left)
-      [AlgebraicSpace.IsFirstOrderThickening ι] (θ : Parameter G ι),
-      ∃! δ : InfinitesimalSection G ι, IsPerturbation G ι θ δ)
 
 end AlgebraicGeometry.GroupoidAlgebraicSpace

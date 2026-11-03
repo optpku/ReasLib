@@ -34,27 +34,9 @@ Assume there exists a field `k` and a locally finitely presented, surjective,
 flat morphism `cover : GroupoidsOver.slice (Over.mk σ) ⟶ Z` from
 `Spec (.of k)`. Then either `IsEmpty (Points Z')` or
 `(toBasedFunctor f).IsEquivalence`. -/
-@[stacks 06MQ] #check
-  (AlgebraicGeometry.AlgebraicStack.isEmpty_or_isEquivalence_of_mono_of_spec_field_fppf :
-    ∀ {S : Scheme.{u}}
-    {Z' Z : GroupoidsOver S} [AlgebraicStack Z'] [AlgebraicStack Z]
-    (f : Z' ⟶ Z) [Groupoids.Hom.Mono f] {k : Type u} [Field k]
-    {σ : Spec (.of k) ⟶ S} (cover : GroupoidsOver.slice (Over.mk σ) ⟶ Z)
-    [Groupoids.Hom.LocallyOfFinitePresentation cover]
-    [Groupoids.Hom.Surjective cover] [Groupoids.Hom.Flat cover],
-    IsEmpty (Points Z') ∨ (toBasedFunctor f).IsEquivalence)
 
 /- A monomorphism of algebraic stacks into a target admitting a locally finitely
 presented, surjective, flat morphism from `Spec (.of k)` is an equivalence if
 and only if the source is nonempty. -/
-#check
-  (AlgebraicGeometry.AlgebraicStack.isEquivalence_iff_nonempty_of_mono_of_spec_field_fppf :
-    ∀ {S : Scheme.{u}}
-    {Z' Z : GroupoidsOver S} [AlgebraicStack Z'] [AlgebraicStack Z]
-    (f : Z' ⟶ Z) [Groupoids.Hom.Mono f] {k : Type u} [Field k]
-    {σ : Spec (.of k) ⟶ S} (cover : GroupoidsOver.slice (Over.mk σ) ⟶ Z)
-    [Groupoids.Hom.LocallyOfFinitePresentation cover]
-    [Groupoids.Hom.Surjective cover] [Groupoids.Hom.Flat cover],
-    (toBasedFunctor f).IsEquivalence ↔ Nonempty (Points Z'))
 
 end AlgebraicGeometry.AlgebraicStack

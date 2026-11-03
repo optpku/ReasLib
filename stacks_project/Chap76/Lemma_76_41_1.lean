@@ -34,14 +34,5 @@ morphism of finite type. Then there exists a commutative diagram of
 algebraic spaces over `S` with morphisms `g : X' ⟶ X`, `j : X' ⟶ Xbar'`,
 and `p : Xbar' ⟶ Y` such that `g` is proper surjective, `j` is an open
 immersion, `p` is proper and representable, and `g ≫ f = j ≫ p`. -/
-@[stacks 089L] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_isOpenImmersion_proper_surjective :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y]
-    (f : X ⟶ Y) [FiniteType f] [Separated f],
-    ∃ (X' Xbar' : AlgebraicSpace S) (g : X' ⟶ X) (j : X' ⟶ Xbar')
-      (p : Xbar' ⟶ Y),
-      Proper g ∧ Surjective g ∧ IsOpenImmersion j ∧ Proper p ∧
-        yoneda.relativelyRepresentable p ∧ g ≫ f = j ≫ p)
 
 end AlgebraicGeometry.AlgebraicSpace

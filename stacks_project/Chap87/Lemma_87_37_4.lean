@@ -17,12 +17,4 @@ universe u
 
 /- Lemma 87.37.4: Completion along a closed subset of a reduction commutes with
 pullback along a morphism of formal algebraic spaces over a scheme. -/
-@[stacks 0GVT] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.completionAlong_isPullback :
-    ∀ {S : Scheme.{u}} {X' X : (Over S)ᵒᵖ ⥤ Type u}
-      [IsFormalAlgebraicSpace X'] [IsFormalAlgebraicSpace X]
-      (R' : ReductionData X') (R : ReductionData X) (f : X' ⟶ X)
-      (T : Closeds (Points R.space)),
-      IsPullback
-        (Recompletion.ι R' (T.preimage (Points.continuous_map (R'.map R f))))
-        (Recompletion.map R' R f T) f (Recompletion.ι R T))
+

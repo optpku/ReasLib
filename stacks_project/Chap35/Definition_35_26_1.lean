@@ -20,11 +20,4 @@ open CategoryTheory
 precoverages, a property of morphisms of schemes is local on the source if and only if it
 holds for a morphism exactly when it holds after precomposition with every member of each
 covering family of its source. -/
-@[stacks 036G] #check
-  (CategoryTheory.MorphismProperty.IsLocalAtSource.iff_forall_zeroHypercover :
-    ∀ (P : CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      (K : CategoryTheory.Precoverage AlgebraicGeometry.Scheme.{u}) [P.RespectsIso],
-      P.IsLocalAtSource K ↔
-        ∀ ⦃X Y : AlgebraicGeometry.Scheme.{u}⦄ (f : X ⟶ Y)
-          (𝒰 : CategoryTheory.Precoverage.ZeroHypercover K X),
-          P f ↔ ∀ i, P (𝒰.f i ≫ f))
+

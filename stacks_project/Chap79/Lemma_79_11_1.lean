@@ -33,16 +33,5 @@ If `Y ↘ B` is separated, `g` is surjective, flat, and locally of finite
 presentation, and `ι : V ⟶ Z` is a scheme-theoretically dense open immersion
 such that `openInverseImageι g ι ≫ f` factors through `V`, then `f` factors
 through `g`. -/
-@[stacks 0AEL] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_desc_of_isSchemeTheoreticallyDense :
-    ∀
-    {S : Scheme.{u}} {B X Y Z V : AlgebraicSpace S}
-    [OverClass X B] [OverClass Y B] [OverClass Z B] [Separated (Y ↘ B)]
-    {f : X ⟶ Y} {g : X ⟶ Z} [HomIsOver f B] [HomIsOver g B]
-    [Surjective g] [Flat g] [LocallyOfFinitePresentation g]
-    (ι : V ⟶ Z) [IsOpenImmersion ι] [IsSchemeTheoreticallyDense ι]
-    (hV : V ⟶ Y)
-    (hV_fac : openInverseImageι g ι ≫ f = openInverseImageTo g ι ≫ hV),
-    ∃ h : Z ⟶ Y, HomIsOver h B ∧ g ≫ h = f)
 
 end AlgebraicGeometry.AlgebraicSpace

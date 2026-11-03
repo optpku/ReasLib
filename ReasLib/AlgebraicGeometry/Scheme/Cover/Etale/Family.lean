@@ -24,11 +24,4 @@ abbrev EtaleCovering (family : ι → CategoryTheory.Over T) : Prop :=
   Presieve.ofArrows (fun i ↦ (family i).left) (fun i ↦ (family i).hom) ∈
     Scheme.etalePrecoverage.coverings T
 
-/-- An étale covering is characterized by memberwise étaleness and joint
-coverage of the target. -/
-theorem etaleCovering_iff (family : ι → CategoryTheory.Over T) :
-    EtaleCovering family ↔
-      (∀ i : ι, Etale (family i).hom) ∧
-        ∀ x : T, ∃ i, x ∈ Set.range (family i).hom := sorry
-
 end AlgebraicGeometry.Scheme

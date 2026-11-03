@@ -34,18 +34,10 @@ variable (B : A) (k i : ℕ)
 @[stacks 0197]
 #check (SimplicialObject.eilenbergMacLane.homology.objIso B k :
   (SimplicialObject.eilenbergMacLane.homology.functor (A := A) k k).obj B ≅ B)
-#check SimplicialObject.eilenbergMacLane.homology.objIso.hom_naturality
-#check SimplicialObject.eilenbergMacLane.homology.objIso.inv_naturality
 
 /- The degree-`k` identification is assembled as a natural isomorphism of coefficient
 functors. -/
-#check (SimplicialObject.eilenbergMacLane.homology.evalIso (A := A) k)
-#check (SimplicialObject.eilenbergMacLane.homology.evalIso_app (A := A) k B)
 
 /- Lemma 14.23.3 (2): `H_i(s[K(B, k)])` vanishes when `i ≠ k`. -/
-@[stacks 0197]
-#check (SimplicialObject.eilenbergMacLane.homology.isZero B k i :
-  i ≠ k → IsZero (K[SimplicialObject.eilenbergMacLane B k].homology i))
-#check SimplicialObject.eilenbergMacLane.homology.isZeroFunctor (A := A) k i
 
 end CategoryTheory

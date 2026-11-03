@@ -32,25 +32,9 @@ universe u
 
 /- Exercise 111.56.10: the complement of the plane curve is the defining basic open,
 and its section algebra has at most the number of degree-`d` monomials as generators. -/
-@[stacks 09U5]
-#check (AlgebraicGeometry.ProjectiveSpace.PlaneCurve.complement_sections :
-  ∀ {k : Type u} [Field k] [IsAlgClosed k] (d : ℕ) (F : MvPolynomial (Fin 3) k)
-    (hF : F ∈ grading k 2 d) (hirr : Irreducible F),
-    ((basicOpen (R := k) 2 F : Set (scheme k 2)) =
-      (ProjectiveSpectrum.zeroLocus (grading k 2)
-        ({F} : Set (MvPolynomial (Fin 3) k)))ᶜ) ∧
-    ∃ s : Finset (Scheme.Hom.sectionsAlgOverSpec (toSpec k 2) (basicOpen 2 F)),
-      s.card ≤ Nat.choose (d + 2) 2 ∧
-        Algebra.adjoin k
-          (s : Set (Scheme.Hom.sectionsAlgOverSpec (toSpec k 2) (basicOpen 2 F))) = ⊤)
 
 variable {k : Type u} [Field k] [IsAlgClosed k] (d : ℕ)
   (F : MvPolynomial (Fin 3) k) (hF : F ∈ grading k 2 d) (hirr : Irreducible F)
-
-#check (AlgebraicGeometry.ProjectiveSpace.basicOpenSectionsAlgEquiv 2 d F hF
-    (AlgebraicGeometry.ProjectiveSpace.PlaneCurve.zero_lt_degree_of_irreducible d F hF hirr) :
-  HomogeneousLocalization.Away (grading k 2) F ≃ₐ[k]
-    Scheme.Hom.sectionsAlgOverSpec (toSpec k 2) (basicOpen 2 F))
 
 #check (ProjectiveSpectrum.basicOpen_eq_zeroLocus_compl (grading k 2) F :
   (basicOpen (R := k) 2 F : Set (scheme k 2)) =

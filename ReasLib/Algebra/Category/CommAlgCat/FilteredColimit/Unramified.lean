@@ -39,14 +39,4 @@ variable (F : J ⥤ CommAlgCat.{u} A) [HasColimit F]
 variable {B C : Type u} [CommRing B] [CommRing C]
 variable [Algebra A B] [Algebra A C]
 
-/-- Unramifiedness of the base change of a finite-type algebra map to a filtered colimit
-is witnessed at one diagram object. -/
-@[stacks 0C4F "unramified filtered-colimit descent"]
-theorem exists_stage
-    (φ : B →ₐ[A] C) (hfiniteType : φ.FiniteType)
-    (hunramified : RingHom.Unramified
-      (Algebra.TensorProduct.map φ (AlgHom.id A (colimit F : CommAlgCat.{u} A))).toRingHom) :
-    ∃ j : J, RingHom.Unramified
-      (Algebra.TensorProduct.map φ (AlgHom.id A (F.obj j))).toRingHom := sorry
-
 end CommAlgCat.FilteredColimit.Unramified

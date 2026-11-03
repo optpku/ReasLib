@@ -30,19 +30,4 @@ variable {C : Type u} [Category.{v} C] [Limits.HasZeroObject C] [HasShift C ℤ]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
   (P : ObjectProperty C)
 
-/-- Lemma 13.4.16 (3): every morphism between objects of a triangulated object property belongs
-to its Verdier morphism property. -/
-@[stacks 05QX]
-theorem trW_of_isTriangulated
-    (hTriangulated : P.IsTriangulated)
-    {X Y : C} (f : X ⟶ Y) (hX : P X) (hY : P Y) : P.trW f := sorry
-
-/-- Lemma 13.4.16 (4): an object property is triangulated when it contains zero, is stable under
-shifts, and its morphisms between members belong to its Verdier morphism property. -/
-@[stacks 05QX]
-theorem isTriangulated_of_containsZero_of_isStableUnderShift_of_trW
-    (hZero : P.ContainsZero) (hShift : P.IsStableUnderShift ℤ)
-    (hW : ∀ {X Y : C} (f : X ⟶ Y) (_ : P X) (_ : P Y), P.trW f) :
-    P.IsTriangulated := sorry
-
 end CategoryTheory.ObjectProperty

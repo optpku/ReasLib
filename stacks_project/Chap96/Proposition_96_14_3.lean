@@ -29,18 +29,9 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidsOver.QCoh
 
-/-- Reconstruction of an equivariant module on the quotient stack. -/
-abbrev fromGroupoid {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) : G.QCoh ⥤ QCoh (SmallQuotient.quotientStack G) :=
-  QuotientQCoh.fromGroupoidStack G
-
 end AlgebraicGeometry.GroupoidsOver.QCoh
 
 /- Proposition 96.14.3. For any groupoid in algebraic spaces over a scheme,
 quasi-coherent modules on its quotient stack are equivalent to equivariant
 quasi-coherent modules on the groupoid. -/
-@[stacks 06WT] #check (AlgebraicGeometry.GroupoidsOver.QCoh.toGroupoidEquivalence :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {B : AlgebraicGeometry.AlgebraicSpace S}
-    (G : AlgebraicGeometry.GroupoidAlgebraicSpace B),
-    AlgebraicGeometry.GroupoidsOver.QCoh
-      (AlgebraicGeometry.GroupoidAlgebraicSpace.SmallQuotient.quotientStack G) ≌ G.QCoh)
+

@@ -23,9 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.FormallyEtale
 
-/-- Formally étale scheme morphisms remain formally étale after restriction to open
-subschemes of their source and target. -/
-instance resLE {X S : Scheme.{u}} (f : X ⟶ S) (U : X.Opens) (V : S.Opens)
-    (e : U ≤ f ⁻¹ᵁ V) [FormallyEtale f] : FormallyEtale (f.resLE V U e) := sorry
-
 end AlgebraicGeometry.FormallyEtale

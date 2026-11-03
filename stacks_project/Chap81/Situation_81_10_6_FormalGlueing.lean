@@ -20,12 +20,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.IsFormalGlueing :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : Y ⟶ X) (i : Z ⟶ X),
-    [QuasiCompact f] → [QuasiSeparated f] → [IsClosedImmersion i] →
-    [FinitePresentation i] → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.restrictToComplement :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : Y ⟶ X) (i : Z ⟶ X),
-    [IsClosedImmersion i] →
-    closedImmersionComplement (inverseImageι f i) ⟶ closedImmersionComplement i)

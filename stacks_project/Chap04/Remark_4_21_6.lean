@@ -47,27 +47,16 @@ idempotent monoid `Bool`. -/
 #check (WalkingIdempotent : Type)
 
 /- Remark 4.21.6 (4): the walking-idempotent category is filtered. -/
-@[stacks 09P8 "the finite filtered walking-idempotent category"]
-#check (inferInstance : IsFiltered WalkingIdempotent)
 
 variable (M : WalkingIdempotent ⥤ Type u)
 
 /- Remark 4.21.6 (5): the image of the distinguished arrow under a walking-idempotent diagram is
 idempotent. -/
-@[stacks 09P8 "the diagram endomorphism attached to the idempotent arrow"]
-#check (WalkingIdempotent.map_idem M :
-  M.map WalkingIdempotent.idem ≫ M.map WalkingIdempotent.idem =
-    M.map WalkingIdempotent.idem)
 
 /- Remark 4.21.6 (6): the colimit of `M : WalkingIdempotent ⥤ Type u` has vertex the image of the
 distinguished idempotent `M.map WalkingIdempotent.idem`. -/
-@[stacks 09P8 "the walking-idempotent colimit is the idempotent image"]
-#check (WalkingIdempotent.imageColimitCocone M : ColimitCocone M)
 
 /- Remark 4.21.6 (7): the regular Bool-action diagram is a finite filtered colimit whose canonical
 map from its only stage is not an isomorphism. -/
-@[stacks 09P8 "a finite filtered colimit not equal to its only stage"]
-#check (WalkingIdempotent.regularDiagram_colimitι_not_isIso :
-  ¬ IsIso (colimit.ι WalkingIdempotent.regularDiagram WalkingIdempotent.star))
 
 end CategoryTheory.Limits

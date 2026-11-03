@@ -33,14 +33,4 @@ stable under composition. Let `fᵢ : Xᵢ ⟶ Yᵢ` be 1-morphisms representabl
 algebraic spaces. If `f₁` and `f₂` have `P`, then so does
 `prodMap f₁ f₂ : prod X₁ X₂ ⟶ prod Y₁ Y₂` (Stacks `f₁ × f₂`).
 Representability of the product is Lemma 94.9.10, not this conclusion. -/
-@[stacks 045E]
-#check (AlgebraicGeometry.Groupoids.Hom.has.prod_map :
-    ∀ {S : Scheme.{u}} {X₁ X₂ Y₁ Y₂ : GroupoidsOver S}
-      (P : MorphismProperty (AlgebraicSpace S))
-      [P.IsStableUnderBaseChange]
-      [P.IsLocalAtTarget (AlgebraicSpace.fppfPrecoverage S)]
-      [P.IsStableUnderComposition]
-      (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂),
-      relativelyRepresentableByAlgebraicSpaces f₁ →
-      relativelyRepresentableByAlgebraicSpaces f₂ →
-      has P f₁ → has P f₂ → has P (prodMap f₁ f₂))
+

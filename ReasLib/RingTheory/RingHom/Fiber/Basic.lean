@@ -46,21 +46,9 @@ def FibersKrullDimLE (n : Nat) (phi : R →+* A) : Prop :=
 
 namespace HasReducedFibers
 
-/-- A reduced-fibers hypothesis supplies reducedness of the fiber over any
-chosen source prime. -/
-theorem isReduced {phi : R →+* A} (h : HasReducedFibers (R := R) (A := A) phi)
-    (p : PrimeSpectrum R) :
-    IsReduced (phi.Fiber p.asIdeal) := sorry
-
 end HasReducedFibers
 
 namespace FibersKrullDimLE
-
-/-- A fiber-dimension bound supplies the corresponding bound over any chosen
-source prime. -/
-theorem krullDimLE {n : Nat} {phi : R →+* A}
-    (h : FibersKrullDimLE (R := R) (A := A) n phi) (p : PrimeSpectrum R) :
-    Ring.KrullDimLE n (phi.Fiber p.asIdeal) := sorry
 
 end FibersKrullDimLE
 
@@ -72,20 +60,9 @@ variable {R A : Type u} [CommRing R] [CommRing A]
 
 namespace HasReducedFibers
 
-/-- Having reduced fibers is a local property of a commutative ring map. -/
-@[stacks 01SX "(3)"]
-theorem propertyIsLocal :
-    RingHom.PropertyIsLocal RingHom.HasReducedFibers := sorry
-
 end HasReducedFibers
 
 namespace FibersKrullDimLE
-
-/-- A fixed upper bound on the Krull dimensions of fibers is a local property
-of a commutative ring map. -/
-@[stacks 01SX "(4)"]
-theorem propertyIsLocal (n : Nat) :
-    RingHom.PropertyIsLocal (RingHom.FibersKrullDimLE n) := sorry
 
 end FibersKrullDimLE
 

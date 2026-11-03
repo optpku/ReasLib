@@ -32,29 +32,10 @@ namespace PrimeSpectrum
 
 variable {R : Type u} [CommRing R] [Nontrivial R]
 
-/-- Lemma 10.21.4 (Tag 00EF): a nontrivial commutative ring has connected prime
-spectrum exactly when all of its idempotents are trivial. -/
-@[stacks 00EF "idempotent criterion for connected prime spectra"]
-theorem connectedSpace_iff_idempotents_trivial :
-    ConnectedSpace (PrimeSpectrum R) ↔
-      ∀ e : R, IsIdempotentElem e → e = 0 ∨ e = 1 := sorry
-
 end PrimeSpectrum
 
 namespace PrimeSpectrum
 
 variable {R : Type u} [CommRing R]
-
-/-- A connected prime spectrum is nonempty, hence its ring is nontrivial. -/
-@[stacks 037S "connected spectrum is nontrivial"]
-theorem nontrivial_of_connected
-    (h : ConnectedSpace (PrimeSpectrum R)) : Nontrivial R := sorry
-
-/-- Connectedness of prime spectra descends along an injective ring homomorphism. -/
-@[stacks 037S "injective spectrum descent"]
-theorem connected_of_injective
-    {S : Type v} [CommRing S] (f : R →+* S) (hf : Function.Injective f)
-    (hS : ConnectedSpace (PrimeSpectrum S)) :
-    ConnectedSpace (PrimeSpectrum R) := sorry
 
 end PrimeSpectrum

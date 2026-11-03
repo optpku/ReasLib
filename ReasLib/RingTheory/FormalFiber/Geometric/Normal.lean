@@ -28,9 +28,4 @@ abbrev geometricallyNormal : FieldAlgebraProperty.{u, v} :=
   fun k A ↦ fun [Field k] [CommRing A] [Algebra k A] ↦
     Algebra.IsGeometricallyNormal k A
 
-/-- Geometric normality satisfies all five formal-fiber permanence laws. -/
-@[stacks 0BIX "geometrically normal formal-fiber laws"]
-instance geometricallyNormal.formalFiberLaws :
-    (geometricallyNormal : FieldAlgebraProperty.{u, u}).FormalFiberLaws := sorry
-
 end FieldAlgebraProperty

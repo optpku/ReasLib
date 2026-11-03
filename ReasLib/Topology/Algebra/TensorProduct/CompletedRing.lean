@@ -213,42 +213,8 @@ def includeRight : B →+* Completed R A B :=
 instance instAlgebra : Algebra R (Completed R A B) :=
   ((of R A B).comp (algebraMap R (A ⊗[R] B))).toAlgebra
 
-/-- Compatibility of a completed tensor with the inverse system of stage tensors. -/
-theorem compatible (f : Completed R A B) (I I' : Ideal A) (J J' : Ideal B)
-    (hI : IsOpen (I : Set A)) (hI' : IsOpen (I' : Set A))
-    (hJ : IsOpen (J : Set B)) (hJ' : IsOpen (J' : Set B))
-    (hII' : I ≤ I') (hJJ' : J ≤ J') :
-    map (Ideal.Quotient.factorₐ R hII') (Ideal.Quotient.factorₐ R hJJ')
-      (π R A B I J hI hJ f) = π R A B I' J' hI' hJ' f := sorry
-
-/-- The canonical map to the completion, evaluated at a stage, is the stage quotient map. -/
-theorem π_of (I : Ideal A) (J : Ideal B)
-    (hI : IsOpen (I : Set A)) (hJ : IsOpen (J : Set B)) (x : A ⊗[R] B) :
-    π R A B I J hI hJ (of R A B x) =
-      map (Ideal.Quotient.mkₐ R I) (Ideal.Quotient.mkₐ R J) x := sorry
-
-/-- The right inclusion sends `b` to the image of `1 ⊗ₜ b` under `Completed.of`. -/
-theorem includeRight_apply (b : B) :
-    includeRight R A B b = of R A B (1 ⊗ₜ b) := sorry
-
-/-- If the left factor is a topological ring, its canonical map into the completed tensor
-product is continuous. -/
-theorem continuous_includeLeft [IsTopologicalRing A] :
-    Continuous (includeLeft R A B) := sorry
-
-/-- If the right factor is a topological ring, its canonical map into the completed tensor
-product is continuous. -/
-theorem continuous_includeRight [IsTopologicalRing B] :
-    Continuous (includeRight R A B) := sorry
-
 variable [IsTopologicalRing A] [IsTopologicalRing B]
 variable [IsLinearTopology A A] [IsLinearTopology B B]
-
-/-- Addition, multiplication, and negation are continuous on the completed tensor product. -/
-instance instIsTopologicalRing : IsTopologicalRing (Completed R A B) := sorry
-
-/-- The completed tensor product is linearly topologized as a module over itself. -/
-instance instIsLinearTopology : IsLinearTopology (Completed R A B) (Completed R A B) := sorry
 
 end Completed
 

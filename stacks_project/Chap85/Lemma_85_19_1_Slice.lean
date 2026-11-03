@@ -30,63 +30,9 @@ namespace CategoryTheory.Hypercovering
 
 variable {C : Type u} [Category.{v} C]
 variable [HasPullbacks C]
-variable (J : GrothendieckTopology C) (X : C) (K : Hypercovering.{w} J X)
+variable (J : GrothendieckTopology C) (X : C) 
 
 variable (A : Type (max w u v + 1)) [Category.{max w u v} A]
 variable [HasWeakSheafify (J.over X) A]
-variable [HasWeakSheafify (overSiteTotalTopology (J.over X) K.toSimplicialObject) A]
-variable [∀ n : SimplexCategoryᵒᵖ,
-    HasWeakSheafify
-      (overSitePrecoverage (J.over X) K.toSimplicialObject n).toGrothendieck A]
-variable [∀ n : SimplexCategoryᵒᵖ,
-    HasWeakSheafify
-      (overSitePrecoverage (J.over X) K.toSimplicialObject n).toGrothendieck
-      (Type (max w u v))]
-variable [HasWeakSheafify (overSiteTotalTopology (J.over X) K.toSimplicialObject)
-    (Type (max w u v))]
-variable [∀ P : (Grothendieck (overSiteDiagram K.toSimplicialObject))ᵒᵖ ⥤ A,
-    (totalForget K.toSimplicialObject).op.HasPointwiseRightKanExtension P]
-
-#check (CategoryTheory.Hypercovering.toSliceTerminal J X K :
-  HypercoveringOf.Terminal.{w} (J.over X))
-
-#check (CategoryTheory.Hypercovering.toSliceTerminal_simplicial J X K :
-  (toSliceTerminal J X K).simplicial = K.toSimplicialObject)
-
-#check (CategoryTheory.SemiRepresentableFamily.cartesianEquivalence.{w, v, max u v}
-    (J.over X) (toSliceTerminal J X K) A :
-  Sheaf (J.over X) A ≌ Cartesian (J.over X) K.toSimplicialObject A)
-
-#check (CategoryTheory.SemiRepresentableFamily.cartesianEquivalence_functor.{w, v, max u v}
-    (J.over X) (toSliceTerminal J X K) A :
-  (CategoryTheory.SemiRepresentableFamily.cartesianEquivalence.{w, v, max u v}
-      (J.over X) (toSliceTerminal J X K) A).functor =
-    CategoryTheory.SemiRepresentableFamily.cartesianFunctor.{w, v, max u v}
-      (J.over X) (toSliceTerminal J X K) A)
-
-#check (CategoryTheory.SemiRepresentableFamily.cartesianEquivalence_inverse.{w, v, max u v}
-    (J.over X) (toSliceTerminal J X K) A :
-  (CategoryTheory.SemiRepresentableFamily.cartesianEquivalence.{w, v, max u v}
-      (J.over X) (toSliceTerminal J X K) A).inverse =
-    CategoryTheory.SemiRepresentableFamily.cartesianInverse.{w, v, max u v}
-      (J.over X) (toSliceTerminal J X K) A)
-
-#check (CategoryTheory.SemiRepresentableFamily.mem_essImage_iff_isCartesian.{w, v, max u v}
-    (J.over X) (toSliceTerminal J X K) A :
-  ∀ G : Sheaf (overSiteTotalTopology (J.over X) K.toSimplicialObject) A,
-    (inverseImage (J.over X) K.toSimplicialObject A).essImage G ↔
-      IsCartesian (J.over X) K.toSimplicialObject A G)
-
-#check (CategoryTheory.SemiRepresentableFamily.inverseImage_full.{w, v, max u v}
-    (J.over X) (toSliceTerminal J X K) A :
-  (inverseImage (J.over X) K.toSimplicialObject A).Full)
-
-#check (CategoryTheory.SemiRepresentableFamily.inverseImage_faithful.{w, v, max u v}
-    (J.over X) (toSliceTerminal J X K) A :
-  (inverseImage (J.over X) K.toSimplicialObject A).Faithful)
-
-#check (CategoryTheory.SemiRepresentableFamily.inverseImage_fullyFaithful.{w, v, max u v}
-    (J.over X) (toSliceTerminal J X K) A :
-  (inverseImage (J.over X) K.toSimplicialObject A).FullyFaithful)
 
 end CategoryTheory.Hypercovering

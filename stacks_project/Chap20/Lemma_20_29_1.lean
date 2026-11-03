@@ -20,19 +20,4 @@ hypercohomology spectral sequence. Its first page is the hypercohomology of the 
 under eventual vanishing at high stages and stabilization at low stages, it is bounded and
 converges to the hypercohomology of the underlying complex. -/
 
-#check @Filtered.model
-#check @Filtered.modelMap
-#check @StageCohomology.eventuallyVanishesAbove
-#check @StageCohomology.eventuallyStabilizesBelow
-#check @SpectralSequence.Realization
-#check @CategoryTheory.FilteredComplex.RightDerived.SpectralSequence.Realization.isAssociated
-#check @SpectralSequence.Realization.Map
-#check @SpectralSequence.Realization.pageOneIso
-#check @SpectralSequence.Realization.targetIso
-@[stacks 0BKK] #check @SpectralSequence.Realization.nonempty
-#check @SpectralSequence.Realization.existsMap
-#check @SpectralSequence.Realization.isBounded
-#check @SpectralSequence.Realization.finite
-#check @SpectralSequence.Realization.converges
-
 end AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections

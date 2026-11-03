@@ -34,23 +34,6 @@ variable [AddCommGroup M] [Module B M]
 
 namespace IsFlatAtClosedPoint
 
-/-- Closed-point flatness is equivalent across a flat morphism of local `A`-algebras. -/
-theorem iff_of_flat {T U : LocalAlgCat.{v} A} (f : T ⟶ U)
-    (hflat : (LocalAlgCat.Hom.toLocal A f).hom.toRingHom.Flat) :
-    IsFlatAtClosedPoint A B M T ↔ IsFlatAtClosedPoint A B M U := sorry
-
 end IsFlatAtClosedPoint
-
-/-- A flat morphism of local `A`-algebras induces a bijection between the corresponding fibers of
-the flattening functor. -/
-theorem map_bijective_of_flat {T U : LocalAlgCat.{v} A} (f : T ⟶ U)
-    (hflat : (LocalAlgCat.Hom.toLocal A f).hom.toRingHom.Flat) :
-    Function.Bijective ((functor A B M).map f) := sorry
-
-/-- The flattening functor preserves filtered colimits when the algebra and module satisfy the
-corresponding finite-presentation hypotheses. -/
-instance preservesFilteredColimits [Algebra.EssFinitePresentation A B]
-    [Module.FinitePresentation B M] :
-    PreservesFilteredColimits (functor A B M) := sorry
 
 end LocalAlgCat.Flattening

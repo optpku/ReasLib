@@ -28,9 +28,4 @@ universe u
 finite local freeness, finite local freeness, finite local freeness after a
 surjective étale scheme atlas of the target, and finite local freeness on a
 Zariski covering of the target are equivalent. -/
-@[stacks 03ZW] #check (AlgebraicGeometry.AlgebraicSpace.FiniteLocallyFree.tfae :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    List.TFAE [AlgebraicGeometry.AlgebraicSpace.FiniteLocallyFree.representable f,
-      AlgebraicGeometry.AlgebraicSpace.FiniteLocallyFree f,
-      AlgebraicGeometry.AlgebraicSpace.FiniteLocallyFree.existsSurjectiveEtaleTarget f,
-      AlgebraicGeometry.AlgebraicSpace.FiniteLocallyFree.existsZariskiCover f])
+

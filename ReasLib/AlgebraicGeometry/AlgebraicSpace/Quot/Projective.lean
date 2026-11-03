@@ -33,29 +33,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Quot
 abbrev specInt : AlgebraicSpace (⊤_ Scheme.{u}) :=
   ofOver (Over.mk (𝟙 (⊤_ Scheme.{u})))
 
-/-- The structure morphism of projective space over `Spec(ℤ)` is of finite presentation. -/
-instance instFinitePresentationProjectiveToSpec (n : ℕ) :
-    FinitePresentation (ProjectiveSpace.toBase n specInt) := sorry
-
-/-- The structure morphism of projective space over `Spec(ℤ)` is separated. -/
-instance instSeparatedProjectiveToSpec (n : ℕ) :
-    Separated (ProjectiveSpace.toBase n specInt) := sorry
-
-/-- The finite free sheaf of rank `r` on projective space over `Spec(ℤ)` is quasi-coherent. -/
-instance instIsQuasicoherentProjectiveFreeFin (n r : ℕ) :
-    (SheafOfModules.freeFin r :
-      (ProjectiveSpace n specInt).Modules).IsQuasicoherent := sorry
-
-/-- The Hilbert Quot functor of quotients of `𝒪^{⊕ r}` on projective `n`-space
-over `Spec(ℤ)` with rational Hilbert polynomial `P`, using the twist `𝒪(1)`. -/
-abbrev quotHilbertProjective (n r : ℕ) (P : Polynomial ℚ) :=
-  quotRationalHilbert (ProjectiveSpace.toBase n specInt)
-    (SheafOfModules.freeFin r : (ProjectiveSpace n specInt).Modules)
-    (ProjectiveSpace.twistingSheaf n specInt) P
-
-/-- The Hilbert Quot functor of quotients of a positive-rank finite free sheaf
-on projective space over `Spec(ℤ)` is proper for every rational Hilbert polynomial. -/
-theorem quotHilbertProjective_isProperOver (n r : ℕ) (hr : 1 ≤ r) (P : Polynomial ℚ) :
-    IsProperOver (quotHilbertProjective n r P).toFunctor := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Quot

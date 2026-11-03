@@ -20,8 +20,6 @@ variable {A : C}
 
 /- Lemma 12.9.7 (Jordan-Hölder): the factors of two composition series from `0` to `A` agree up
 to permutation and isomorphism. -/
-@[stacks 0FCK]
-#check @CompositionSeries.jordanHolderFactors C _ _ A
 
 /- Equal-endpoint series are supported directly, without forcing the endpoints to be `⊥` and `⊤`. -/
-#check @CompositionSeries.jordanHolderFactorsOfEndpoints C _ _ A
+

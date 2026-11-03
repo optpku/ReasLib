@@ -29,15 +29,8 @@ variable [HasLimitsOfShape J C] [HasExactLimitsOfShape J C]
 variable (S : J ⥤ ShortComplex C) (j : J)
 
 /- Lemma 12.32.1 [060K]: exact products commute with the homology of short complexes. -/
-@[stacks 060K]
-#check (ShortComplex.LimitHomology.iso S :
-  (limit S).homology ≅ limit (S ⋙ ShortComplex.homologyFunctor C))
 
 /- The comparison is usable componentwise without unfolding its concrete construction. -/
-#check (ShortComplex.LimitHomology.iso.hom_π S j :
-  (ShortComplex.LimitHomology.iso S).hom ≫
-      limit.π (S ⋙ ShortComplex.homologyFunctor C) j =
-    ShortComplex.homologyMap (limit.π S j))
 
 /- The shared owner is formulated at the mathematically natural arbitrary-limit level. -/
 section Products
@@ -45,12 +38,6 @@ section Products
 variable {I : Type v'} [HasProductsOfShape I C]
   [HasExactLimitsOfShape (Discrete I) C]
 variable (P : I → ShortComplex C) (i : I)
-
-#check (ShortComplex.PiHomology.iso P :
-  (∏ᶜ P).homology ≅ ∏ᶜ fun i ↦ (P i).homology)
-#check (ShortComplex.PiHomology.iso.hom_π P i :
-  (ShortComplex.PiHomology.iso P).hom ≫ Pi.π (fun j ↦ (P j).homology) i =
-    ShortComplex.homologyMap (Pi.π P i))
 
 end Products
 

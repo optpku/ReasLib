@@ -20,9 +20,4 @@ open AlgebraicGeometry.AlgebraicSpace
 `P ⟶ X`, `P ⟶ Y`, `X ⟶ Z`, `Y ⟶ Z` is a cartesian square of algebraic spaces over `S`
 (Stacks diagram `Z ×_Y X → X` over `Z → Y`, written in mathlib `IsPullback` order), then the
 comparison of points `|P| → |X| ×_{|Z|} |Y|` is surjective. -/
-@[stacks 03H4] #check
-  (AlgebraicGeometry.AlgebraicSpace.Points.pullbackComparison_surjective :
-    ∀ {S : Scheme.{u}} {P X Y Z : AlgebraicSpace S}
-      {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
-      (h : IsPullback fst snd f g),
-      Function.Surjective (Points.pullbackComparison h : Points P → Points.pullbackObj f g))
+

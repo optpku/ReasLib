@@ -42,7 +42,6 @@ reuse them directly rather than rebuilding a parallel local owner. -/
 `CategoryTheory.derivedPushforward_tensor_naiveCupProduct_commSq` specialized to derived
 categories of `𝒪_X`-modules on ringed spaces. -/
 @[stacks 0FP3] #check @CategoryTheory.Adjunction.relativeDerivedCupProduct
-#check @CategoryTheory.derivedPushforward_tensor_naiveCupProduct_commSq
 
 end
 

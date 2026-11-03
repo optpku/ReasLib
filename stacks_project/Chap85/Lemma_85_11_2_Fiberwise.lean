@@ -33,36 +33,12 @@ variable [∀ n, ∀ P : (F.obj (op n))ᵒᵖ ⥤ Type w,
     (ι F (op n)).op.HasPointwiseRightKanExtension P]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ ⥤ Type w),
     ((F.map φ.op).toFunctor).op.HasPointwiseRightKanExtension P]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (fiberStageMorphism F J O n).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w}
-      (fiberRingedToposMap F J O φ).structureMap).IsRightAdjoint]
+
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [HasWeakSheafify (topology F J) AddCommGrpCat.{w}]
 variable [∀ n, HasSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [HasSheafify (topology F J) AddCommGrpCat.{w}]
 variable [∀ n, ((J n).toGrothendieck).WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [(topology F J).WEqualsLocallyBijective AddCommGrpCat.{w}]
-variable {D : RingedSite.{uD, vD, w}}
-variable [D.siteTopology.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
-variable [D.siteTopology.HasSheafCompose (forget₂ RingCat.{w} AddCommGrpCat.{w})]
-variable (a : ToposHom (fiberTotalRingedSite F J O) D)
-variable [(SheafOfModules.restrictScalars.{w} a.structureMap).IsRightAdjoint]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    ((fiberStageMorphism F J O n).comp a).structureMap).IsRightAdjoint]
-variable (G : SheafOfModules.{w} D.structureSheaf)
-
-/-- Module pushforward along a stage inclusion followed by a ringed morphism is
-pushforward along their composite. -/
-def fiberStageModulePushforwardCompIso (n : SimplexCategory) :
-    (fiberStageMorphism F J O n).modulePushforward ⋙ a.modulePushforward ≅
-      ((fiberStageMorphism F J O n).comp a).modulePushforward :=
-  ToposHom.modulePushforwardCompIso (fiberStageMorphism F J O n) a
-
-#check (CategoryTheory.Grothendieck.fiberStageModulePushforwardCompIso F J O a :
-  ∀ n : SimplexCategory,
-    (fiberStageMorphism F J O n).modulePushforward ⋙ a.modulePushforward ≅
-      ((fiberStageMorphism F J O n).comp a).modulePushforward)
 
 end CategoryTheory.Grothendieck

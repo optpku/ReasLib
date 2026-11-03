@@ -18,9 +18,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.Scheme.Regular
 
-/-- Regularity of schemes is local for the étale precoverage. -/
-instance isLocalEtale :
-    ObjectProperty.IsLocal (Scheme.Regular : ObjectProperty Scheme.{u})
-      Scheme.etalePrecoverage := sorry
-
 end AlgebraicGeometry.Scheme.Regular

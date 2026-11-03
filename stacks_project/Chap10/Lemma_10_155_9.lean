@@ -21,5 +21,3 @@ external residue-coordinate statement is a direct specialization.
 
 @[expose] public section
 
-@[stacks 04GT "unique lift in external residue coordinates"]
-#check @RingHom.IndEtale.ResiduePoint.existsUnique_lift_ofIdeal_residueEquiv

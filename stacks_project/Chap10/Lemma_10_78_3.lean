@@ -23,5 +23,4 @@ notation is the canonical form of the residue-field tensor fiber.
 
 /- Lemma 10.78.3: over a reduced ring, finite projectivity is equivalent to
 local constancy of the residue-field fiber rank. -/
-@[stacks 0FWG]
-#check @Module.projective_iff_isLocallyConstant_fiberRank
+

@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.LocallyQuasiFinite
 
-/-- The geometric fibre-component count of a separated, locally finite-type,
-locally quasi-finite, universally open morphism is lower semicontinuous. -/
-theorem lowerSemicontinuous_geometricFiberComponentCount
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-    [IsSeparated f] [UniversallyOpen f] :
-    LowerSemicontinuous f.geometricFiberComponentCount := sorry
-
 end AlgebraicGeometry.LocallyQuasiFinite

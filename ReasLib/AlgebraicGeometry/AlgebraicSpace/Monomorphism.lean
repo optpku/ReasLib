@@ -22,15 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A morphism of algebraic spaces over a scheme is a monomorphism exactly when every
-component of its functor-of-points transformation is injective. -/
-theorem mono_iff_injective {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    Mono f ↔ ∀ (T : (Over S)ᵒᵖ), Function.Injective (f.app T) := sorry
-
-/-- For a morphism of algebraic spaces, componentwise injectivity, categorical
-monicity, and invertibility of the relative diagonal are equivalent. -/
-theorem mono_tfae {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    List.TFAE [∀ (T : (Over S)ᵒᵖ), Function.Injective (f.app T), Mono f,
-      IsIso (pullback.diagonal f)] := sorry
-
 end AlgebraicGeometry.AlgebraicSpace

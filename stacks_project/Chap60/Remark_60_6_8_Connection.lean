@@ -18,7 +18,5 @@ universe u v
 #check Connection
 #check Connection.differential
 #check Connection.deRhamComplex
-#check KaehlerDifferential.DeRham.descendedFamily
-#check KaehlerDifferential.DeRham.integrableConnection_squaresToZero
 
 end

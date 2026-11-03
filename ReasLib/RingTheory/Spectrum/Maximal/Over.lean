@@ -42,37 +42,4 @@ def toPrimesOver
     (p : Ideal R) (m : over p S) : p.primesOver S :=
   ⟨m.1.asIdeal, ⟨m.1.isMaximal.isPrime, m.2⟩⟩
 
-/-- The canonical map from maximal points over an ideal to all prime points over that ideal is
-injective. -/
-theorem toPrimesOver_injective
-    {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
-    (p : Ideal R) :
-    Function.Injective (toPrimesOver p : over p S → p.primesOver S) := sorry
-
-/-- A finite prime fiber has a finite maximal subfiber. -/
-theorem finite_of_finitePrimesOver
-    {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
-    (p : Ideal R) [Finite (p.primesOver S)] :
-    Finite (over p S) := sorry
-
-/-- Finiteness of a prime fiber automatically restricts to its maximal subfiber. The ideal `p`
-is determined by the target type, so this instance does not ask typeclass search to guess a base
-ring or a scalar structure. -/
-instance instFiniteOfFinitePrimesOver
-    {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
-    (p : Ideal R) [Finite (p.primesOver S)] :
-    Finite (over p S) :=
-  finite_of_finitePrimesOver p
-
-/-- If every maximal ideal of `S` lies over `p`, the full maximal spectrum is canonically the
-fiber over `p`. -/
-def equivOver
-    {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
-    (p : Ideal R) (h : ∀ m : MaximalSpectrum S, m.asIdeal.LiesOver p) :
-    MaximalSpectrum S ≃ over p S where
-  toFun m := ⟨m, h m⟩
-  invFun m := m.1
-  left_inv _ := rfl
-  right_inv := sorry
-
 end MaximalSpectrum

@@ -23,7 +23,5 @@ variable (hF : ∀ n : ℕ, n > 0 → ∀ X : A,
 
 /- Lemma 12.12.4 [010T]: effaceability in every positive degree implies universality of the
 cohomological delta functor. -/
-@[stacks 010T]
-#check (isUniversal_of_effaceable F hF : F.IsUniversal)
 
 end CategoryTheory.CohomologicalDeltaFunctor

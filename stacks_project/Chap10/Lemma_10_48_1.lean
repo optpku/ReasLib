@@ -22,7 +22,5 @@ hypotheses, while the more general owner remains available for arbitrary field e
 -/
 
 /- Lemma 10.48.1 (Tag 037R). -/
-@[stacks 037R "tensor-product connectedness over a separably closed field"]
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyConnected.TensorProduct.connectedSpace_of_isSepClosed
 
 end

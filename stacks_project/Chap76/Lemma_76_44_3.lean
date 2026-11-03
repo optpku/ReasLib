@@ -26,14 +26,8 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 76.44.3 (1): Let `S` be a scheme. Let `i : Z ⟶ X` be an immersion of
 algebraic spaces over `S`. If `i` is Koszul-regular, then `i` is `H₁`-regular. -/
-@[stacks 06BP] #check (AlgebraicGeometry.AlgebraicSpace.IsKoszulRegularImmersion.isH1Regular :
-  ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsKoszulRegularImmersion i],
-    IsH1RegularImmersion i)
 
 /- Lemma 76.44.3 (2): Let `S` be a scheme. Let `i : Z ⟶ X` be an immersion of
 algebraic spaces over `S`. If `i` is `H₁`-regular, then `i` is quasi-regular. -/
-@[stacks 06BP] #check (AlgebraicGeometry.AlgebraicSpace.IsH1RegularImmersion.isQuasiRegular :
-  ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsH1RegularImmersion i],
-    IsQuasiRegularImmersion i)
 
 end AlgebraicGeometry.AlgebraicSpace

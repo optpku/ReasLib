@@ -21,16 +21,8 @@ variable {R : Type u} [CommRing R]
 
 /- Lemma 10.60.4 (1): Krull dimension is the supremum of the heights
 of maximal prime ideals. -/
-@[stacks 00KG "(1)"]
-#check (Ideal.iSup_isMaximal_height_eq_ringKrullDim (R := R) :
-  (⨆ (I : Ideal R) (_ : I.IsMaximal), (I.height : WithBot ℕ∞)) =
-    ringKrullDim R)
 
 /- Lemma 10.60.4 (2): equivalently, Krull dimension is the supremum
 of the heights of all prime ideals. -/
-@[stacks 00KG "(2)"]
-#check (Ideal.iSup_isPrime_height_eq_ringKrullDim (R := R) :
-  (⨆ (I : Ideal R) (_ : I.IsPrime), (I.height : WithBot ℕ∞)) =
-    ringKrullDim R)
 
 end

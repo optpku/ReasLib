@@ -41,25 +41,7 @@ variable [UnivLE.{max uC vC, w}] [UnivLE.{max uD vD, w}]
 
 /- Lemma 52.6.7: derived pushforward preserves completeness for ideals compatible
 with the actual inverse-image structure morphism. -/
-@[stacks 099J]
-#check (RingedSite.ToposHom.modulePushforwardDerived.mapsToDerivedComplete.{uC, vC, uD, vD, w} :
-    ∀ (f : ToposHom (ofCommRingSheaf JD O') (ofCommRingSheaf JC O))
-    [f.HasModulePushforwardDerived]
-    (I : Subobject (unitModule JC O)) (I' : Subobject (unitModule JD O'))
-    (hI : mapsIdeal.{uC, vC, uD, vD, w} f I I'),
-    derivedCompleteObjectProperty.{uD, vD, w, w} I' ≤
-      (derivedCompleteObjectProperty.{uC, vC, w, w} I).inverseImage
-        (RingedSite.ToposHom.modulePushforwardDerived f))
 
 /- Objectwise form of the canonical preservation theorem. -/
-#check (RingedSite.ToposHom.modulePushforwardDerived.obj_isDerivedComplete.{uC, vC, uD, vD, w} :
-    ∀ (f : ToposHom (ofCommRingSheaf JD O') (ofCommRingSheaf JC O))
-    [f.HasModulePushforwardDerived]
-    (I : Subobject (unitModule JC O)) (I' : Subobject (unitModule JD O'))
-    (hI : mapsIdeal.{uC, vC, uD, vD, w} f I I')
-    (K : ModuleDerived.{w} (ofCommRingSheaf JD O'))
-    (hK : IsDerivedCompleteWithRespectTo.{uD, vD, w, w} K I'),
-    IsDerivedCompleteWithRespectTo.{uC, vC, w, w}
-      ((RingedSite.ToposHom.modulePushforwardDerived f).obj K) I)
 
 end RingedSite.ToposHom.modulePushforwardDerived

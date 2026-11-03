@@ -20,20 +20,12 @@ noncomputable section
 unramified morphism of algebraic spaces over `S`. The universal first-order
 thickening of `Z` over `X` is the thickening `Z ⊂ Z'` constructed in
 Lemma 76.15.4. -/
-@[stacks 0607]
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder.exists_of_formallyUnramified :
-    ∀ {S : Scheme.{u}} {X Z : AlgebraicSpace S} (h : Z ⟶ X) [FormallyUnramified h],
-      ∃ (Z' : AlgebraicSpace S) (i : Z ⟶ Z') (f : Z' ⟶ X),
-        i ≫ f = h ∧ IsUniversalFirstOrder i f)
 
 variable {S : Scheme.{u}} {X Z Z' : AlgebraicSpace S}
-variable (i : Z ⟶ Z') (f : Z' ⟶ X) [IsUniversalFirstOrder i f]
-variable [FormallyUnramified (i ≫ f)]
+variable (i : Z ⟶ Z') (f : Z' ⟶ X) 
 
 /- Definition 76.15.5 (2): The conormal sheaf of `Z` over `X`, often denoted
 `C_{Z/X}`, is the conormal sheaf of `Z` in its universal first-order thickening
 `Z'` over `X`. The formally unramified morphism under discussion is
 `h = i ≫ f`. -/
-@[stacks 0607]
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.conormalSheaf i : Z.Modules)
+

@@ -62,20 +62,6 @@ instance toDerived.isTriangulated [Limits.HasZeroObject A] [Limits.HasBinaryBipr
   inferInstanceAs
     ((F.mapHomotopyCategory (up ℤ) ⋙ DerivedCategory.Qh).IsTriangulated)
 
-/-- The objectwise computation for `toDerived`. -/
-@[stacks 05S3 "homotopy-to-derived functor from a preadditive source", simp]
-theorem toDerived_obj (F : A ⥤ B) [F.Additive]
-    (K : HomotopyCategory A (up ℤ)) :
-    (Homotopy.toDerived F).obj K =
-      DerivedCategory.Qh.obj ((F.mapHomotopyCategory (up ℤ)).obj K) := sorry
-
-/-- The morphismwise computation for `toDerived`. -/
-@[stacks 05S3 "homotopy-to-derived functor from a preadditive source", simp]
-theorem toDerived_map (F : A ⥤ B) [F.Additive]
-    {K L : HomotopyCategory A (up ℤ)} (f : K ⟶ L) :
-    (Homotopy.toDerived F).map f =
-      DerivedCategory.Qh.map ((F.mapHomotopyCategory (up ℤ)).map f) := sorry
-
 end Basic
 
 section HomotopyComposition
@@ -89,20 +75,6 @@ variable {C : Type uC} [Category.{vC} C] [Preadditive C]
 def comp (F : A ⥤ B) (G : B ⥤ C) [F.Additive] [G.Additive] :
     HomotopyCategory A (up ℤ) ⥤ HomotopyCategory C (up ℤ) :=
   F.mapHomotopyCategory (up ℤ) ⋙ G.mapHomotopyCategory (up ℤ)
-
-/-- The objectwise computation for `comp`. -/
-@[stacks 05S3 "composition on homotopy categories", simp]
-theorem comp_obj (F : A ⥤ B) (G : B ⥤ C)
-    [F.Additive] [G.Additive] (K : HomotopyCategory A (up ℤ)) :
-    (comp F G).obj K =
-      (G.mapHomotopyCategory (up ℤ)).obj ((F.mapHomotopyCategory (up ℤ)).obj K) := sorry
-
-/-- The morphismwise computation for `comp`. -/
-@[stacks 05S3 "composition on homotopy categories", simp]
-theorem comp_map (F : A ⥤ B) (G : B ⥤ C)
-    [F.Additive] [G.Additive] {K L : HomotopyCategory A (up ℤ)} (f : K ⟶ L) :
-    (comp F G).map f =
-      (G.mapHomotopyCategory (up ℤ)).map ((F.mapHomotopyCategory (up ℤ)).map f) := sorry
 
 end HomotopyComposition
 
@@ -122,20 +94,6 @@ def toDerived (F : A ⥤ B) (G : B ⥤ C)
     HomotopyCategory A (up ℤ) ⥤ DerivedCategory C :=
   Homotopy.comp F G ⋙ DerivedCategory.Qh
 
-/-- The objectwise computation for `Comp.toDerived`. -/
-@[stacks 05S3 "composite homotopy-to-derived functor", simp]
-theorem toDerived_obj (F : A ⥤ B) (G : B ⥤ C)
-    [F.Additive] [G.Additive] (K : HomotopyCategory A (up ℤ)) :
-    (toDerived F G).obj K =
-      DerivedCategory.Qh.obj ((Homotopy.comp F G).obj K) := sorry
-
-/-- The morphismwise computation for `Comp.toDerived`. -/
-@[stacks 05S3 "composite homotopy-to-derived functor", simp]
-theorem toDerived_map (F : A ⥤ B) (G : B ⥤ C)
-    [F.Additive] [G.Additive] {K L : HomotopyCategory A (up ℤ)} (f : K ⟶ L) :
-    (toDerived F G).map f =
-      DerivedCategory.Qh.map ((Homotopy.comp F G).map f) := sorry
-
 /-- The canonical comparison from the homotopy-to-derived functor of a functor isomorphic to a
 composite to the corresponding two-stage homotopy-to-derived construction. -/
 @[stacks 05S3 "composite homotopy-to-derived functor"]
@@ -154,27 +112,9 @@ noncomputable def iso (F : A ⥤ B) (G : B ⥤ C)
     Homotopy.toDerived (F ⋙ G) ≅ toDerived F G :=
   isoOfIso F G (Iso.refl (F ⋙ G))
 
-/-- The two-stage homotopy-to-derived construction is isomorphic to that of every additive
-functor equipped with a comparison to the underived composite. -/
-@[stacks 05S3 "composite homotopy-to-derived functor"]
-theorem isomorphicOfIso
-    (F : A ⥤ B) (G : B ⥤ C) {H : A ⥤ C}
-    [F.Additive] [G.Additive] [H.Additive] (hcomp : H ≅ F ⋙ G) :
-    IsIsomorphic (toDerived F G) (Homotopy.toDerived H) := sorry
-
-/-- The comparison from a two-stage homotopy-to-derived construction to the functor induced by
-the composite is invertible. -/
-@[stacks 05S3 "composite homotopy-to-derived functor"]
-theorem isomorphic (F : A ⥤ B) (G : B ⥤ C)
-    [F.Additive] [G.Additive] :
-    IsIsomorphic (toDerived F G) (Homotopy.toDerived (F ⋙ G)) := sorry
-
-
-
 end Comp
 
 end DerivedComposition
-
 
 end Homotopy
 

@@ -40,21 +40,6 @@ noncomputable def separableClosure
   let A : Algebra F K := RingHom.toAlgebra j
   (@_root_.separableClosure F K _ _ A).toSubfield
 
-/-- The field range of an explicit field map lies in its relative separable
-closure. -/
-@[stacks 04GW "field range in a map-oriented separable closure"]
-theorem fieldRange_le_separableClosure
-    (j : F →+* K) :
-    j.fieldRange ≤ j.separableClosure := sorry
-
-/-- A commuting triangle of field maps induces an inclusion between the two
-relative separable closures inside the common target field. -/
-@[stacks 04GW "functoriality of map-oriented separable closures"]
-theorem separableClosure_le_of_comp_eq
-    (f : F →+* E) (target : E →+* K) (source : F →+* K)
-    (comm : target.comp f = source) :
-    source.separableClosure ≤ target.separableClosure := sorry
-
 /-- The map-oriented form of the assertion that the target of a field map is
 a separable closure of its source.  It uses the algebra structure determined
 by the map, so callers need not install a temporary global instance. -/
@@ -104,33 +89,6 @@ noncomputable def liftEquiv
   model.lift.rangeRestrictFieldEquiv.trans
     (RingEquiv.subfieldCongr model.fieldRange_eq)
 
-/-- Coercing `liftEquiv` into the common field recovers the realization map. -/
-@[simp, stacks 04GW "realization equivalence in the common field"]
-theorem liftEquiv_apply_coe
-    (model : Realization (K := K) f) (x : E) :
-    (model.liftEquiv x : K) = model.lift x := sorry
-
-/-- The factorization and field-range conditions defining a relative
-separable-closure realization. -/
-@[stacks 04GW "relative separable-closure realization specification"]
-theorem spec
-    (model : Realization (K := K) f) :
-    model.lift.comp f = model.baseMap ∧
-      model.lift.fieldRange =
-        RingHom.separableClosure model.baseMap := sorry
-
-/-- A field map whose target is a separable closure admits a realization in
-every separably closed common field, for each prescribed base-field map.  The
-realization is existential because the identification of separable closures is
-not canonical. -/
-@[stacks 04GW "existence of a relative separable-closure realization"]
-theorem exists_of_isSepClosure
-    (f : F →+* E) (hf : RingHom.IsSepClosure f)
-    [IsSepClosed K]
-    (baseMap : F →+* K) :
-    ∃ model : Realization (K := K) f,
-      model.baseMap = baseMap := sorry
-
 end Realization
 
 namespace Realization
@@ -152,14 +110,6 @@ noncomputable def mapOfRangeLe
   target.lift.rangeRestrictFieldEquiv.symm.toRingHom.comp
     ((Subfield.inclusion h).comp source.lift.rangeRestrictField)
 
-/-- The field map induced by a range inclusion is characterized by its
-commutation with the two realization maps into the common field. -/
-@[stacks 04GW "comparison-map specification for separable-closure realizations"]
-theorem lift_comp_mapOfRangeLe
-    (source : Realization (K := K) f) (target : Realization (K := K) g)
-    (h : source.lift.fieldRange ≤ target.lift.fieldRange) :
-    target.lift.comp (mapOfRangeLe source target h) = source.lift := sorry
-
 end RangeFactorization
 
 section CommonField
@@ -167,17 +117,6 @@ section CommonField
 variable {R : Type u} {S : Type v} {A : Type x} {B : Type y} {K : Type w}
 variable [Field R] [Field S] [Field A] [Field B] [Field K]
 variable {base : R →+* S} {source : R →+* A} {target : S →+* B}
-
-/-- Two relative separable-closure realizations in one common field determine
-a unique compatible field map over a commuting cospan. -/
-@[stacks 04GW "compatible map between separable-closure realizations"]
-theorem existsUniqueCompatible
-    (sourceModel : Realization (K := K) source)
-    (targetModel : Realization (K := K) target)
-    (base_comm : targetModel.baseMap.comp base = sourceModel.baseMap) :
-    ∃! comparison : A →+* B,
-      comparison.comp source = target.comp base ∧
-        targetModel.lift.comp comparison = sourceModel.lift := sorry
 
 end CommonField
 

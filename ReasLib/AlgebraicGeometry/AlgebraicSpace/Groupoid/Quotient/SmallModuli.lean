@@ -41,20 +41,6 @@ def baseChangeSrc {S : Scheme.{u}} {B : AlgebraicSpace S}
     ((Category.assoc (CategoryTheory.Limits.pullback.fst (G.s.left ≫ φ) h) G.s.left φ).trans
       CategoryTheory.Limits.pullback.condition)
 
-/-- `baseChangeSrc φ h` projects to `U` as the source map of `G`. -/
-theorem baseChangeSrc_fst {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) {Y Y' : AlgebraicSpace S}
-    (φ : G.U.left ⟶ Y) (h : Y' ⟶ Y) :
-    G.baseChangeSrc φ h ≫ CategoryTheory.Limits.pullback.fst φ h =
-      CategoryTheory.Limits.pullback.fst (G.s.left ≫ φ) h ≫ G.s.left := sorry
-
-/-- `baseChangeSrc φ h` projects to `Y'` as the second pullback projection. -/
-theorem baseChangeSrc_snd {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) {Y Y' : AlgebraicSpace S}
-    (φ : G.U.left ⟶ Y) (h : Y' ⟶ Y) :
-    G.baseChangeSrc φ h ≫ CategoryTheory.Limits.pullback.snd φ h =
-      CategoryTheory.Limits.pullback.snd (G.s.left ≫ φ) h := sorry
-
 /-- The base-changed target map `R' ⟶ U'` of an invariant morphism `φ`, induced
 by `G.t.left` on the same chosen `R' = Y' ×_Y R` as `baseChangeSrc`. -/
 def baseChangeTgt {S : Scheme.{u}} {B : AlgebraicSpace S}
@@ -66,101 +52,5 @@ def baseChangeTgt {S : Scheme.{u}} {B : AlgebraicSpace S}
     ((Category.assoc (CategoryTheory.Limits.pullback.fst (G.s.left ≫ φ) h) G.t.left φ).trans
       ((congrArg (fun g ↦ CategoryTheory.Limits.pullback.fst (G.s.left ≫ φ) h ≫ g) hφ).trans
         CategoryTheory.Limits.pullback.condition))
-
-/-- `baseChangeTgt φ hφ h` projects to `U` as the target map of `G`. -/
-theorem baseChangeTgt_fst {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) {Y Y' : AlgebraicSpace S}
-    (φ : G.U.left ⟶ Y) (hφ : G.IsInvariantHom φ) (h : Y' ⟶ Y) :
-    G.baseChangeTgt φ hφ h ≫ CategoryTheory.Limits.pullback.fst φ h =
-      CategoryTheory.Limits.pullback.fst (G.s.left ≫ φ) h ≫ G.t.left := sorry
-
-/-- `baseChangeTgt φ hφ h` projects to `Y'` as the second pullback projection. -/
-theorem baseChangeTgt_snd {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) {Y Y' : AlgebraicSpace S}
-    (φ : G.U.left ⟶ Y) (hφ : G.IsInvariantHom φ) (h : Y' ⟶ Y) :
-    G.baseChangeTgt φ hφ h ≫ CategoryTheory.Limits.pullback.snd φ h =
-      CategoryTheory.Limits.pullback.snd (G.s.left ≫ φ) h := sorry
-
-/-- Let `G` be a groupoid in algebraic spaces with source
-and target flat and locally of finite presentation, and let `Y` be an algebraic
-space. A morphism `f : (SmallQuotient.quotientStack G) ⟶ Y.toGroupoids` is a categorical
-moduli space if and only if `G.atlasComp f` is an `R`-invariant categorical
-quotient among morphisms of algebraic spaces over `S`. -/
-theorem isCategoricalModuliSpace_iff_isCategoricalQuotient
-    {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) [Flat G] [LocallyOfFinitePresentation G]
-    {Y : AlgebraicSpace S} (f : (SmallQuotient.quotientStack G) ⟶ Y.toGroupoids) :
-    -- Local instance justification (defeq pin): the algebraic-stack moduli predicate is indexed by the proved algebraicity of this concrete quotient; the explicit groupoid cannot have a companion instance.
-    letI : AlgebraicStack (SmallQuotient.quotientStack G) :=
-      isAlgebraicStack_quotientStack_of_flat G inferInstance inferInstance
-    AlgebraicStack.IsCategoricalModuliSpace f ↔
-      G.IsInvariantHom (G.atlasComp f) ∧
-        ∀ {W : AlgebraicSpace S} (ψ : G.U.left ⟶ W),
-          G.IsInvariantHom ψ → ∃! χ : Y ⟶ W, G.atlasComp f ≫ χ = ψ := sorry
-
-/-- Let `G` be a groupoid in algebraic spaces with source
-and target flat and locally of finite presentation, and let `Y` be an algebraic
-space. A morphism `f : (SmallQuotient.quotientStack G) ⟶ Y.toGroupoids` is a uniform
-categorical moduli space if and only if `G.atlasComp f` is a uniform
-categorical quotient: after every flat base change `h : Y' ⟶ Y`, invariant
-morphisms out of `Y' ×_Y U` factor uniquely through `Y' ×_Y U ⟶ Y'`. -/
-theorem isUniformCategoricalModuliSpace_iff_isUniformCategoricalQuotient
-    {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) [Flat G] [LocallyOfFinitePresentation G]
-    {Y : AlgebraicSpace S} (f : (SmallQuotient.quotientStack G) ⟶ Y.toGroupoids) :
-    -- Local instance justification (defeq pin): the algebraic-stack moduli predicate is indexed by the proved algebraicity of this concrete quotient; the explicit groupoid cannot have a companion instance.
-    letI : AlgebraicStack (SmallQuotient.quotientStack G) :=
-      isAlgebraicStack_quotientStack_of_flat G inferInstance inferInstance
-    AlgebraicStack.IsUniformCategoricalModuliSpace f ↔
-      G.IsInvariantHom (G.atlasComp f) ∧
-        ∀ {Y' : AlgebraicSpace S} (h : Y' ⟶ Y) [AlgebraicSpace.Flat h]
-          {W : AlgebraicSpace S} (ψ : CategoryTheory.Limits.pullback (G.atlasComp f) h ⟶ W)
-          (hφ : G.IsInvariantHom (G.atlasComp f)),
-          G.baseChangeTgt (G.atlasComp f) hφ h ≫ ψ =
-              G.baseChangeSrc (G.atlasComp f) h ≫ ψ →
-            ∃! χ : Y' ⟶ W, CategoryTheory.Limits.pullback.snd (G.atlasComp f) h ≫ χ = ψ := sorry
-
-/-- Let `G` be a groupoid in algebraic spaces with source
-and target flat and locally of finite presentation, let `Y` be an algebraic
-space, and let `C` be a full subcategory of algebraic spaces over `S`. A
-morphism `f : (SmallQuotient.quotientStack G) ⟶ Y.toGroupoids` is a categorical moduli space
-in `C` if and only if `Y` lies in `C` and `G.atlasComp f` is an `R`-invariant
-categorical quotient among morphisms in `C`. -/
-theorem isCategoricalModuliSpaceIn_iff_isCategoricalQuotientIn
-    {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) [Flat G] [LocallyOfFinitePresentation G]
-    {Y : AlgebraicSpace S} (f : (SmallQuotient.quotientStack G) ⟶ Y.toGroupoids)
-    (C : ObjectProperty (AlgebraicSpace S)) :
-    -- Local instance justification (defeq pin): the algebraic-stack moduli predicate is indexed by the proved algebraicity of this concrete quotient; the explicit groupoid cannot have a companion instance.
-    letI : AlgebraicStack (SmallQuotient.quotientStack G) :=
-      isAlgebraicStack_quotientStack_of_flat G inferInstance inferInstance
-    AlgebraicStack.IsCategoricalModuliSpaceIn C f ↔
-      C Y ∧ G.IsInvariantHom (G.atlasComp f) ∧
-        ∀ {W : AlgebraicSpace S} (hW : C W) (ψ : G.U.left ⟶ W),
-          G.IsInvariantHom ψ → ∃! χ : Y ⟶ W, G.atlasComp f ≫ χ = ψ := sorry
-
-/-- Let `G` be a groupoid in algebraic spaces with source
-and target flat and locally of finite presentation, let `Y` be an algebraic
-space, and let `C` be a full subcategory of algebraic spaces over `S`. A
-morphism `f : (SmallQuotient.quotientStack G) ⟶ Y.toGroupoids` is a uniform categorical moduli
-space in `C` if and only if `Y` lies in `C` and `G.atlasComp f` is a uniform
-categorical quotient in `C`. -/
-theorem isUniformCategoricalModuliSpaceIn_iff_isUniformCategoricalQuotientIn
-    {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) [Flat G] [LocallyOfFinitePresentation G]
-    {Y : AlgebraicSpace S} (f : (SmallQuotient.quotientStack G) ⟶ Y.toGroupoids)
-    (C : ObjectProperty (AlgebraicSpace S)) :
-    -- Local instance justification (defeq pin): the algebraic-stack moduli predicate is indexed by the proved algebraicity of this concrete quotient; the explicit groupoid cannot have a companion instance.
-    letI : AlgebraicStack (SmallQuotient.quotientStack G) :=
-      isAlgebraicStack_quotientStack_of_flat G inferInstance inferInstance
-    AlgebraicStack.IsUniformCategoricalModuliSpaceIn C f ↔
-      C Y ∧ G.IsInvariantHom (G.atlasComp f) ∧
-        ∀ {Y' : AlgebraicSpace S} (h : Y' ⟶ Y) (hY' : C Y')
-          [AlgebraicSpace.Flat h] {W : AlgebraicSpace S} (hW : C W)
-          (ψ : CategoryTheory.Limits.pullback (G.atlasComp f) h ⟶ W)
-          (hφ : G.IsInvariantHom (G.atlasComp f)),
-          G.baseChangeTgt (G.atlasComp f) hφ h ≫ ψ =
-              G.baseChangeSrc (G.atlasComp f) h ≫ ψ →
-            ∃! χ : Y' ⟶ W, CategoryTheory.Limits.pullback.snd (G.atlasComp f) h ≫ χ = ψ := sorry
 
 end AlgebraicGeometry.GroupoidAlgebraicSpace

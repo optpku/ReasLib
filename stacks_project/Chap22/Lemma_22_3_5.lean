@@ -20,7 +20,4 @@ variable (A B : CochainDGAlgebra.{u, v} R)
 
 /- Lemma 22.3.5 (065X): the underlying cochain complex of the tensor-product DGA is the canonical
 total tensor complex. -/
-@[stacks 065X]
-#check (CochainDGAlgebra.tensorProduct_toCochainComplex A B :
-  (A ⊗[R] B).toCochainComplex =
-    CochainDGAlgebra.Tensor.complex A B)
+

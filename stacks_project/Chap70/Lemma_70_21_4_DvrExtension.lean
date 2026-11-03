@@ -35,8 +35,6 @@ namespace ValuativeCriterion.DVR.ExistsExtension
 
 /- The identity morphism of an algebraic space satisfies DVR existence after a
 dominating extension. -/
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.ExistsExtension.id :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}, ExistsExtension (𝟙 X))
 
 /- Existence for all valuative squares implies existence after a dominating
 extension on DVR valuative squares. -/
@@ -46,9 +44,6 @@ extension on DVR valuative squares. -/
 
 /- A dotted lift on every DVR valuative square implies existence after a
 dominating extension. -/
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.ExistsExtension.of_dvrExistence :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [ValuativeCriterion.DVR.Existence f], ExistsExtension f)
 
 /- A morphism satisfies DVR existence after a dominating extension if and only if
 every DVR valuative square admits such an extension. -/
@@ -76,20 +71,12 @@ namespace ValuativeCriterion.DVR.ExistsFiniteSeparableExtension
 
 /- The identity morphism of an algebraic space satisfies finite-separable DVR
 existence after a dominating extension. -/
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.ExistsFiniteSeparableExtension.id :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}, ExistsFiniteSeparableExtension (𝟙 X))
 
 /- Existence for all valuative squares implies finite-separable DVR existence
 after a dominating extension. -/
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.ExistsFiniteSeparableExtension.of_existence :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [ValuativeCriterion.Existence f], ExistsFiniteSeparableExtension f)
 
 /- A dotted lift on every DVR valuative square implies finite-separable DVR
 existence after a dominating extension. -/
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.ExistsFiniteSeparableExtension.of_dvrExistence :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [ValuativeCriterion.DVR.Existence f], ExistsFiniteSeparableExtension f)
 
 /- A morphism satisfies finite-separable DVR existence after a dominating
 extension if and only if every DVR valuative square admits a finite separable

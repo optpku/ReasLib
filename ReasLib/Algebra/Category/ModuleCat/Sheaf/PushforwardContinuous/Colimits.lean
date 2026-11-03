@@ -56,59 +56,6 @@ def additiveAppIso (P : PresheafOfModules.{uM} R.obj) (X : Cᵒᵖ) :=
   ((CategoryTheory.evaluation Cᵒᵖ AddCommGrpCat.{uM}).obj X).mapIso
     ((sheafToPresheaf J AddCommGrpCat.{uM}).mapIso (additiveIso G φ P))
 
-theorem additiveAppIso_smul (P : PresheafOfModules.{uM} R.obj) (X : Cᵒᵖ)
-    (r : S.obj.obj X) :
-    (additiveAppIso G φ P X).hom ≫
-        (((PresheafOfModules.sheafification (𝟙 S.obj)).obj
-          ((PresheafOfModules.pushforward φ.hom).obj P)).val.obj X).smul r =
-      (((pushforward φ).obj
-        ((PresheafOfModules.sheafification (𝟙 R.obj)).obj P)).val.obj X).smul r ≫
-          (additiveAppIso G φ P X).hom := sorry
-
-/-- The scalar-linear comparison, with the same forward and inverse functions. -/
-def appIso (P : PresheafOfModules.{uM} R.obj) (X : Cᵒᵖ) :
-    (((pushforward φ).obj
-      ((PresheafOfModules.sheafification (𝟙 R.obj)).obj P)).val.obj X) ≅
-    (((PresheafOfModules.sheafification (𝟙 S.obj)).obj
-      ((PresheafOfModules.pushforward φ.hom).obj P)).val.obj X) :=
-  ModuleCat.isoMk (additiveAppIso G φ P X) (additiveAppIso_smul G φ P X)
-
-theorem appIso_naturality (P : PresheafOfModules.{uM} R.obj)
-    {X Y : Cᵒᵖ} (f : X ⟶ Y) :
-    ((pushforward φ).obj
-        ((PresheafOfModules.sheafification (𝟙 R.obj)).obj P)).val.map f ≫
-      (ModuleCat.restrictScalars (S.obj.map f).hom).map (appIso G φ P Y).hom =
-    (appIso G φ P X).hom ≫
-      ((PresheafOfModules.sheafification (𝟙 S.obj)).obj
-        ((PresheafOfModules.pushforward φ.hom).obj P)).val.map f := sorry
-
-/-- Module-valued continuous/cocontinuous sheafification comparison. -/
-def sheafificationIso (P : PresheafOfModules.{uM} R.obj) :
-    (pushforward φ).obj ((PresheafOfModules.sheafification (𝟙 R.obj)).obj P) ≅
-      (PresheafOfModules.sheafification (𝟙 S.obj)).obj
-        ((PresheafOfModules.pushforward φ.hom).obj P) :=
-  (fullyFaithfulForget S).preimageIso
-    (PresheafOfModules.isoMk (appIso G φ P)
-      (fun _ _ f ↦ appIso_naturality G φ P f))
-
-theorem sheafificationIso_naturality
-    {P Q : PresheafOfModules.{uM} R.obj} (f : P ⟶ Q) :
-    (pushforward φ).map ((PresheafOfModules.sheafification (𝟙 R.obj)).map f) ≫
-        (sheafificationIso G φ Q).hom =
-      (sheafificationIso G φ P).hom ≫
-        (PresheafOfModules.sheafification (𝟙 S.obj)).map
-          ((PresheafOfModules.pushforward φ.hom).map f) := sorry
-
-/-- The comparison is natural in the module presheaf, with both transformations
-provided by the displayed objectwise maps. -/
-def sheafificationNatIso :
-    PresheafOfModules.sheafification (𝟙 R.obj) ⋙ pushforward.{uM} φ ≅
-      PresheafOfModules.pushforward.{uM} φ.hom ⋙
-        PresheafOfModules.sheafification (𝟙 S.obj) :=
-  NatIso.ofComponents (sheafificationIso G φ) (by
-    intro P Q f
-    exact sheafificationIso_naturality G φ f)
-
 section Colimits
 
 variable {I : Type w} [Category.{w'} I]
@@ -155,46 +102,6 @@ def presheafIsColimit {H : I ⥤ PresheafOfModules.{uM} R.obj}
     (h₂pres.preserves h₁).some
   exact h₂
 
-/-- A normalization cocone, with actual maps from each input sheaf to the
-sheafification of its pointwise presheaf colimit. -/
-def normalizedCocone (H : I ⥤ SheafOfModules.{uM} R) : Cocone H where
-  pt := (PresheafOfModules.sheafification (𝟙 R.obj)).obj
-    (colimit (H ⋙ forget R))
-  ι :=
-    { app := fun i ↦
-        (asIso (PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).counit).inv.app
-            (H.obj i) ≫
-          (PresheafOfModules.sheafification (𝟙 R.obj)).map
-            (colimit.ι (H ⋙ forget R) i)
-      naturality := by sorry }
-
-/-- The actual universal map out of a restricted colimit. The only inverse here is
-the installed sheafification counit in `normalizedCocone`, not a preservation witness. -/
-def colimitDesc {H : I ⥤ SheafOfModules.{uM} R} {c : Cocone H}
-    (hc : IsColimit c) (s : Cocone (H ⋙ pushforward φ)) :
-    (pushforward φ).obj c.pt ⟶ s.pt :=
-  (pushforward φ).map (hc.desc (normalizedCocone H)) ≫
-    (sheafificationIso G φ (colimit (H ⋙ forget R))).hom ≫
-      (PresheafOfModules.sheafificationHomEquiv (𝟙 S.obj)).symm
-        ((presheafIsColimit G φ (colimit.isColimit (H ⋙ forget R))).desc
-          ((forget S).mapCocone s))
-
-/-- Colimit preservation with displayed descent data. -/
-def isColimit {H : I ⥤ SheafOfModules.{uM} R} {c : Cocone H}
-    (hc : IsColimit c) : IsColimit ((pushforward φ).mapCocone c) where
-  desc := colimitDesc G φ hc
-  fac := by sorry
-  uniq := by sorry
-
-/-- Preservation is registered only after constructing its universal maps. -/
-instance preservesColimitsOfShape :
-    PreservesColimitsOfShape I (pushforward.{uM} φ) where
-  preservesColimit {K} := ⟨fun hc ↦ ⟨isColimit G φ hc⟩⟩
-
 end Colimits
-
-instance preservesColimitsOfSize [HasColimitsOfSize.{w', w} AddCommGrpCat.{uM}] :
-    PreservesColimitsOfSize.{w', w} (pushforward.{uM} φ) where
-  preservesColimitsOfShape := preservesColimitsOfShape G φ
 
 end SheafOfModules.ContinuousColimits

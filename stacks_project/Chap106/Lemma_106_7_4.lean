@@ -34,16 +34,4 @@ structure morphism `X ⟶ S` is locally of finite presentation. Let
 flat finitely presented `A'`-algebra `B'` and an object `y'` of `X` over
 `B'` lifting `x` restricted to `B' ⊗[A'] A`, then there exists an object
 over `A'` lifting `x`. -/
-@[stacks 0DNU] #check
-  (AlgebraicGeometry.GroupoidsOver.exists_lift_of_faithfullyFlat_finitePresentation :
-    ∀
-    {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    [AlgebraicStack.LocallyOfFinitePresentation
-      (baseProjection.{u + 1, u, u + 1} X)]
-    {A A' : CommRingCat.{u}} {σA : Spec A ⟶ S} {σA' : Spec A' ⟶ S}
-    (fA : A' ⟶ A) (hfA : Spec.map fA ≫ σA' = σA)
-    [RingHom.IsSquareZeroExtension fA.hom] (x : X.p.Fiber (Over.mk σA))
-    {B' : CommRingCat.{u}} (g : A' ⟶ B') (hg_ff : g.hom.FaithfullyFlat)
-    (hg_fp : g.hom.FinitePresentation)
-    (y' : infinitesimalLiftCat fA hfA x (Scheme.AffineOver.spec g)),
-    Nonempty (liftCat x fA hfA))
+

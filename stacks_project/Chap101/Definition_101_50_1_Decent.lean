@@ -30,29 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-#check (AlgebraicGeometry.AlgebraicStack.IsDecent :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X], Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.isDecent_iff :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X],
-    IsDecent X ↔ ∀ x : Points X, ∃ p : FieldValuedPoint X,
-      QuasiCompact p.hom ∧ Points.mk p = x)
-
-#check (AlgebraicGeometry.AlgebraicStack.IsDecent.spec :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X] [IsDecent X],
-    ∀ x : Points X, ∃ p : FieldValuedPoint X,
-      QuasiCompact p.hom ∧ Points.mk p = x)
-
-#check (AlgebraicGeometry.AlgebraicStack.IsDecent.of :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    (h : ∀ x : Points X, ∃ p : FieldValuedPoint X,
-      QuasiCompact p.hom ∧ Points.mk p = x), IsDecent X)
-
-#check (AlgebraicGeometry.AlgebraicStack.instIsDecent_slice :
-  ∀ {S : Scheme.{u}} (U : Over S), IsDecent (GroupoidsOver.slice U))
-
-#check (AlgebraicGeometry.AlgebraicStack.instIsDecent_of_toGroupoids :
-  ∀ {S : Scheme.{u}} (A : AlgebraicSpace S) [AlgebraicSpace.IsDecent A],
-    IsDecent A.toGroupoids)
-
 end AlgebraicGeometry.AlgebraicStack

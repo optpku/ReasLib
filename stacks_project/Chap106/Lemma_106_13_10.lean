@@ -40,20 +40,5 @@ uniform categorical moduli space as in Theorem 106.13.9, then there exist an
 algebraic space `M'`, a uniform categorical moduli space
 `f' : X' ⟶ M'.toGroupoids`, a separated étale morphism `g : M' ⟶ M` of
 algebraic spaces, and a 2-cell making the displayed square cartesian. -/
-@[stacks 0DUV]
-#check (AlgebraicGeometry.AlgebraicStack.exists_cartesian_separated_etale_moduliSpace :
-    ∀ {S : Scheme.{u}} {X X' : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack X']
-    [IsFinite (forget.{u + 1, u, u, u + 1} X)]
-    (h : X' ⟶ X) [Etale h] [Separated h]
-    (h_isoAt : ∀ x : |X'|, automorphismGroup.IsIsoAt h x)
-    {M : AlgebraicSpace S} (f : X ⟶ M.toGroupoids)
-    [IsUniformCategoricalModuliSpace f],
-    ∃ (M' : AlgebraicSpace S) (f' : X' ⟶ M'.toGroupoids) (g : M' ⟶ M)
-      (α : h ≫ f ≅ f' ≫ AlgebraicSpace.toGroupoids.map g),
-      IsUniformCategoricalModuliSpace f' ∧ AlgebraicSpace.Etale g ∧
-        AlgebraicSpace.Separated g ∧
-          (PseudoPullbackCone.mk f (AlgebraicSpace.toGroupoids.map g)
-            X' h f' α).IsBilimit)
 
 end AlgebraicGeometry.AlgebraicStack

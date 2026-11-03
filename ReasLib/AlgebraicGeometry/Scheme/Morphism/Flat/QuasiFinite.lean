@@ -24,16 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Flat
 
-/-- A flat, locally finitely presented morphism can be factored over any point
-in its image through a morphism whose composite is locally quasi-finite. -/
-@[stacks 0571]
-theorem exists_locallyQuasiFinite_factorization
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
-    (s : S) (hs : s ∈ Set.range f) :
-    ∃ (S' : Scheme.{u}) (h : S' ⟶ X),
-      ∃ _ : Flat (h ≫ f),
-        ∃ _ : LocallyOfFinitePresentation (h ≫ f),
-          ∃ _ : LocallyQuasiFinite (h ≫ f),
-            s ∈ Set.range (h ≫ f) := sorry
-
 end AlgebraicGeometry.Flat

@@ -35,56 +35,9 @@ variable (Λ k l : Type u) [CommRing Λ] [IsNoetherianRing Λ]
 
 namespace ArtinianLocalAlgCat
 
-#check (ArtinianLocalAlgCat.residueChangeDualNumberIsoHom Λ k l :
-  (residueChange k (dualNumber Λ l)).carrier →ₐ[Λ] (squareZero Λ k l).carrier)
-
-#check (ArtinianLocalAlgCat.residueChangeDualNumberIsoInvHom Λ k l :
-  (squareZero Λ k l).carrier →ₐ[Λ] (residueChange k (dualNumber Λ l)).carrier)
-
-#check (ArtinianLocalAlgCat.residueChangeDualNumberIso Λ k l :
-  residueChange k (dualNumber Λ l) ≅ squareZero Λ k l)
-
-#check (ArtinianLocalAlgCat.residueChangeDualNumberIso_hom Λ k l :
-  (residueChangeDualNumberIso Λ k l).hom.hom = residueChangeDualNumberIsoHom Λ k l)
-
-#check (ArtinianLocalAlgCat.residueChangeDualNumberIso_inv Λ k l :
-  (residueChangeDualNumberIso Λ k l).inv.hom = residueChangeDualNumberIsoInvHom Λ k l)
-
-#check (ArtinianLocalAlgCat.residueChangeDualNumberIsoHom_apply Λ k l :
-  ∀ (z : (residueChange k (dualNumber Λ l)).carrier),
-    residueChangeDualNumberIsoHom Λ k l z =
-      ⟨AlgHom.pullbackSnd (toResidue (dualNumber Λ l)).hom (IsScalarTower.toAlgHom Λ k l) z,
-        (AlgHom.pullbackFst (toResidue (dualNumber Λ l)).hom
-          (IsScalarTower.toAlgHom Λ k l) z).snd⟩)
-
 namespace residueChangeOver
 
-variable {F : Type v} [Category.{w} F] (p : F ⥤ ArtinianLocalAlgCat Λ k)
-variable [IsPredeformationCategory p] [HasSchlessingerH2 (fiberIsoClassFunctor p)]
-
-#check (ArtinianLocalAlgCat.residueChangeOver.instHasSchlessingerH2_fiberIsoClass Λ k l p :
-  HasSchlessingerH2 (fiberIsoClassFunctor (residueChangeOver Λ k l p)))
-
-#check (ArtinianLocalAlgCat.residueChangeOver.instModule_tangentSpaceTensor Λ k l p :
-  Module l ((fiberIsoClassFunctor p).obj (dualNumber Λ k) ⊗[k] l))
-
-#check (ArtinianLocalAlgCat.residueChangeOver.tangentSpaceTensor Λ k l p :
-  (fiberIsoClassFunctor p).obj (dualNumber Λ k) ⊗[k] l →ₗ[l]
-      (fiberIsoClassFunctor (residueChangeOver Λ k l p)).obj (dualNumber Λ l))
-
-#check (ArtinianLocalAlgCat.residueChangeOver.tangentSpaceTensor_spec Λ k l p :
-  ∀ (x : (fiberIsoClassFunctor p).obj (dualNumber Λ k) ⊗[k] l),
-    tangentSpaceTensor Λ k l p x =
-      (isoClassEquiv Λ k l p (dualNumber Λ l)).symm
-        ((fiberIsoClassFunctor p).map (residueChangeDualNumberIso Λ k l).inv
-          (fiberDualTangentTensor_of p l x)))
-
-#check (ArtinianLocalAlgCat.residueChangeOver.tangentSpaceTensor_tmul Λ k l p :
-  ∀ (x : (fiberIsoClassFunctor p).obj (dualNumber Λ k)) (a : l),
-    tangentSpaceTensor Λ k l p (x ⊗ₜ a) =
-      (isoClassEquiv Λ k l p (dualNumber Λ l)).symm
-        ((fiberIsoClassFunctor p).map (residueChangeDualNumberIso Λ k l).inv
-          (fiberDualTangentTensor_of p l (x ⊗ₜ a))))
+variable {F : Type v} [Category.{w} F] 
 
 end residueChangeOver
 

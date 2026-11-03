@@ -28,11 +28,7 @@ namespace Lemma_15_116_7
 
 /- Lemma 15.116.7: existence of a totally ramified `p`-power extension with the prescribed
 uniformizer congruences. -/
-@[stacks 09EW "Lemma 15.116.7: prescribed totally ramified extension"]
-#check @DVR.Field.exists_totallyRamified_with_uniformizer
 
 #check @DVR.UniformizerCongruence
-#check @DVR.UniformizerCongruence.spec
-#check @DVR.UniformizerCongruence.nonempty_iff
 
 end Lemma_15_116_7

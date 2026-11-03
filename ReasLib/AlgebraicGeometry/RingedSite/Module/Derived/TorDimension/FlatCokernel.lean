@@ -26,7 +26,6 @@ Tor predicate; a separate exactness formulation is retained for proof constructi
 -- Infer the existing canonical tensor model for this commutative presentation.
 -- Local instance justification (defeq pin): the imported ModuleDerived and localized ModuleCat aliases use the standard homotopy localization; this fallback is definitionally the same quotient as the named moduleCat_hasDerivedCategory and does not choose another derived model.
 attribute [local instance] HasDerivedCategory.standard
-  SheafOfModules.RingedSite.moduleCategoryHasMapBifunctor
 
 open CategoryTheory
 open CategoryTheory.Limits
@@ -47,44 +46,6 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable {O : Sheaf J CommRingCat.{w}}
 
 namespace FlatCokernel
-
-/-- Exactness of tensoring a termwise-flat representative at degree `a - 1` makes its
-canonical opcycles object in degree `a` flat. -/
-theorem ofExactAtTensorSingle
-    (E : CochainComplex (ringedSiteModuleCategory J O) ℤ) (a : ℤ)
-    (hFlat : HomologicalComplex.IsTermwiseFlat E)
-    (hExact : ∀ M : ringedSiteModuleCategory J O,
-      (HomologicalComplex.tensorObj E
-        ((CochainComplex.singleFunctor (ringedSiteModuleCategory J O) 0).obj M)).ExactAt
-          (a - 1)) :
-    IsFlat O (E.opcycles a) := sorry
-
-variable [DerivedCategory.DerivedTensor.Right.Has
-  (C := ringedSiteModuleCategory.{u, v, w, w} J O)]
-
-/-- A bounded-above termwise-flat representative of an object with lower Tor-amplitude bound
-`a` has flat opcycles in degree `a`. -/
-@[stacks 08G0 "lower-bound opcycles form"]
-theorem ofTorAmplitudeGE
-    (E : CochainComplex
-      (_root_.RingedSite.ModuleCat.{w} (_root_.RingedSite.ofCommRingSheaf J O)) ℤ) (a : ℤ)
-    (hbounded : CochainComplex.minus (ringedSiteModuleCategory J O) E)
-    (hFlat : HomologicalComplex.IsTermwiseFlat E)
-    (hTor : ModuleDerived.HasTorAmplitudeGE
-      (O := O) (DerivedCategory.Q.obj E) a) :
-    IsFlat O (E.opcycles a) := sorry
-
-/-- A bounded-above termwise-flat representative of an object with Tor-amplitude in `[a, b]`
-has flat cokernel at the differential leaving degree `a - 1`. -/
-@[stacks 08G0]
-theorem ofTorAmplitudeIn
-    (E : CochainComplex
-      (_root_.RingedSite.ModuleCat.{w} (_root_.RingedSite.ofCommRingSheaf J O)) ℤ) (a b : ℤ)
-    (hbounded : CochainComplex.minus (ringedSiteModuleCategory J O) E)
-    (hFlat : HomologicalComplex.IsTermwiseFlat E)
-    (hTor : ModuleDerived.HasTorAmplitudeIn
-      (O := O) (DerivedCategory.Q.obj E) a b) :
-    IsFlat O (cokernel (E.dFrom (a - 1))) := sorry
 
 end FlatCokernel
 

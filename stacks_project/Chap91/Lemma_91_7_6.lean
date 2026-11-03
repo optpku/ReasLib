@@ -42,12 +42,4 @@ extension of f⁻¹ 𝒪_S-algebras corresponding to
 to ζ = (extensionEquiv (g ≫ f) G).symm (isoClassMk SY). Then there is an
 S-morphism g' : Y' ⟶ X' compatible with g and c if and only if extOne_map c ξ
 equals extOne_comap f g ζ in Ext⁽1⁾(L(g)^* NL[f], G). -/
-@[stacks 0GQ1] #check
-  (AlgebraicGeometry.RingedSpace.Thickening.Solution.fittingMap_nonempty_iff :
-    ∀ {S X Y : RingedSpace.{u}} {f : X ⟶ S} {g : Y ⟶ X}
-      {F : X.Modules} {G : Y.Modules} (c : (g^*).obj F ⟶ G)
-      (SX : Solution (𝟙 S) f F (zeroKernelMap f F))
-      (SY : Solution (𝟙 S) (g ≫ f) G (zeroKernelMap (g ≫ f) G)),
-      Nonempty (IdentityBaseFitting c SX SY) ↔
-        extOne_map c ((extensionEquiv f F).symm (isoClassMk SX)) =
-          extOne_comap f g ((extensionEquiv (g ≫ f) G).symm (isoClassMk SY)))
+

@@ -147,42 +147,4 @@ def etaleOpenImmersionSiteAdj {U X : Scheme.{u}} (j : U ⟶ X)
     etaleRestriction j ⊣ smallEtalePullback j :=
   MorphismProperty.Over.mapPullbackAdj (@Etale) ⊤ j inferInstance trivial
 
-/-- The open-immersion site adjunction is `Over.mapPullbackAdj` for étale
-morphisms. -/
-theorem etaleOpenImmersionSiteAdj_eq {U X : Scheme.{u}} (j : U ⟶ X)
-    [IsOpenImmersion j] :
-    etaleOpenImmersionSiteAdj j =
-      MorphismProperty.Over.mapPullbackAdj (@Etale) ⊤ j inferInstance trivial :=
-  sorry
-
-/-- Restriction of abelian étale sheaves along an open immersion agrees with
-small-étale inverse image. -/
-def etaleRestrictionSheafIsoPullback {U X : Scheme.{u}} (j : U ⟶ X)
-    [IsOpenImmersion j] :
-    etaleRestrictionSheaf j AddCommGrpCat.{u} ≅ etaleAbelianSheafPullback j :=
-  ((Adjunction.sheafPushforwardContinuous (etaleOpenImmersionSiteAdj j)
-        U.smallEtaleTopology X.smallEtaleTopology :
-      etaleRestrictionSheaf j AddCommGrpCat.{u} ⊣
-        (smallEtalePullback j).sheafPushforwardContinuous AddCommGrpCat.{u}
-          X.smallEtaleTopology U.smallEtaleTopology).leftAdjointUniq
-    ((smallEtalePullback j).sheafAdjunctionContinuous AddCommGrpCat.{u}
-      X.smallEtaleTopology U.smallEtaleTopology))
-
-/-- The open-immersion restriction/pullback comparison at an abelian étale
-sheaf. -/
-def etaleRestrictionSheafIsoPullback_app {U X : Scheme.{u}} (j : U ⟶ X)
-    [IsOpenImmersion j] (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) :
-    (etaleRestrictionSheaf j AddCommGrpCat.{u}).obj F ≅
-      (etaleAbelianSheafPullback j).obj F :=
-  (etaleRestrictionSheafIsoPullback j).app F
-
-/-- The objectwise comparison is the component of
-`etaleRestrictionSheafIsoPullback`. -/
-theorem etaleRestrictionSheafIsoPullback_app_eq {U X : Scheme.{u}}
-    (j : U ⟶ X) [IsOpenImmersion j]
-    (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) :
-    etaleRestrictionSheafIsoPullback_app j F =
-      (etaleRestrictionSheafIsoPullback j).app F :=
-  sorry
-
 end AlgebraicGeometry.Scheme.Etale

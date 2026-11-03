@@ -21,7 +21,5 @@ variable [(p ⋙ Over.forget U).IsFibered]
 
 /- Lemma 4.33.11: if `p : S ⥤ Over U` becomes fibred after composing with
 `Over.forget U : Over U ⥤ C`, then `p` is fibred over `Over U`. -/
-@[stacks 02XR "fiberedness reflected from the slice forgetful composite"]
-#check (isFibered_of_comp_over_forget p : p.IsFibered)
 
 end CategoryTheory.Functor

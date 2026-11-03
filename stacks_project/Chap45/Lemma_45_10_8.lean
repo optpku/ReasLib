@@ -36,14 +36,5 @@ variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 
 /- Lemma 45.10.8: pullback along a dominant morphism of irreducible smooth
 projective schemes is injective on total cohomology. -/
-@[stacks 0FHW] #check (
-  WeilCohomology.SchemeClassicalTheory.pullback_injective_of_isDominant :
-    ∀ (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward)
-      {X Y : V} (f : X ⟶ Y)
-      [IrreducibleSpace (T.scheme.obj X).left]
-      [IrreducibleSpace (T.scheme.obj Y).left]
-      [IsDominant (T.scheme.map f).left],
-      Function.Injective (T.pullback f))
 
 end WeilCohomology

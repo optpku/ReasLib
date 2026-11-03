@@ -32,33 +32,6 @@ abbrev moduleUnderlyingSheaf (X : RingedSpace.{u}) :
     X.Modules ⥤ X.carrier.Sheaf AddCommGrpCat.{u} :=
   SheafOfModules.toSheaf X.ringCatSheaf
 
-/-- The underlying-additive-sheaf functor of `X.Modules` is additive. -/
-theorem moduleUnderlyingSheaf_additive (X : RingedSpace.{u}) :
-    (moduleUnderlyingSheaf X).Additive := sorry
-
-/-- The underlying-additive-sheaf functor of `X.Modules` is faithful. -/
-theorem moduleUnderlyingSheaf_faithful (X : RingedSpace.{u}) :
-    (moduleUnderlyingSheaf X).Faithful := sorry
-
-/-- The underlying-additive-sheaf functor of `X.Modules` preserves finite limits. -/
-theorem moduleUnderlyingSheaf_preservesFiniteLimits (X : RingedSpace.{u}) :
-    PreservesFiniteLimits (moduleUnderlyingSheaf X) := sorry
-
-/-- The underlying-additive-sheaf functor of `X.Modules` preserves all small limits. -/
-@[stacks 03DB "underlying module sheaf preserves limits"]
-theorem moduleUnderlyingSheaf_preservesLimits (X : RingedSpace.{u}) :
-    PreservesLimits (moduleUnderlyingSheaf X) := sorry
-
-/-- The underlying-additive-sheaf functor preserves limits of every universe-polymorphic shape. -/
-@[stacks 03DB "underlying module sheaf preserves limits of any shape"]
-theorem moduleUnderlyingSheaf_preservesLimitsOfShape
-    (X : RingedSpace.{u}) {J : Type w} [Category.{w'} J] :
-    PreservesLimitsOfShape J (moduleUnderlyingSheaf X) := sorry
-
-/-- The underlying-additive-sheaf functor of `X.Modules` preserves finite colimits. -/
-theorem moduleUnderlyingSheaf_preservesFiniteColimits (X : RingedSpace.{u}) :
-    PreservesFiniteColimits (moduleUnderlyingSheaf X) := sorry
-
 /-- The forgetful functor from `𝒪_X`-modules to additive presheaves. -/
 abbrev moduleUnderlyingPresheaf (X : RingedSpace.{u}) :
     X.Modules ⥤ X.carrier.Presheaf AddCommGrpCat.{u} :=
@@ -72,9 +45,5 @@ noncomputable abbrev moduleUnderlyingPresheafIso (X : RingedSpace.{u}) :
       SheafOfModules.forget X.ringCatSheaf ⋙
         PresheafOfModules.toPresheaf X.ringCatSheaf.obj :=
   SheafOfModules.toSheafCompSheafToPresheafIso (R := X.ringCatSheaf)
-
-/-- The underlying-additive-presheaf functor of `X.Modules` is additive. -/
-theorem moduleUnderlyingPresheaf_additive (X : RingedSpace.{u}) :
-    (moduleUnderlyingPresheaf X).Additive := sorry
 
 end AlgebraicGeometry.RingedSpace

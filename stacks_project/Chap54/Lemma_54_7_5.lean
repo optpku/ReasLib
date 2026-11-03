@@ -21,14 +21,4 @@ universe u
 /- Lemma 54.7.5: in Situation 54.7.1, if `X` is normal and `A` is Nagata, then
 the restriction map `H¹(X, 𝒪_X) ⟶ H¹(f⁻¹(U), 𝒪_X)` to the inverse image of the
 punctured spectrum is injective. -/
-@[stacks 0AXB] #check
-  (AlgebraicGeometry.IsModification.structureSheafH1_globalRestriction_mono :
-    ∀ (A : Type u) [CommRing A] [IsLocalRing A] [NagataRing A]
-      [_root_.IsNormalRing A] (h_dimension : ringKrullDim A = 2) {X : Scheme.{u}}
-      (f : X ⟶ Spec (.of A)) [IsModification f] (r : ℕ)
-      (C : Fin r ≃ irreducibleComponents (f.fiber (IsLocalRing.closedPoint A)))
-      (hX : X.isNormal),
-      Mono (globalRestriction
-        ((SheafOfModules.toSheaf X.ringCatSheaf).obj
-          (SheafOfModules.unit X.ringCatSheaf)) 1
-        (f ⁻¹ᵁ PuncturedSpectrum.puncturedOpen A)))
+

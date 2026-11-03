@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.31.8: base change of a Noetherian algebra by a finitely generated
 field extension is Noetherian. -/
-@[stacks 045I]
-#check @Algebra.EssFiniteType.isNoetherianRing_tensor_of_fieldExtension
+

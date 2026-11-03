@@ -21,11 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Blowup
 
-/-- A blowup in any closed subspace preserves the property that every quasi-compact
-open of a surjective étale scheme atlas has finitely many irreducible components. -/
-theorem hasFiniteIrreducibleComponentsOnCompactOpens
-    {S : Scheme.{u}} {X : AlgebraicSpace S} (Z : ClosedSubspace X)
-    (π : along Z) [HasFiniteIrreducibleComponentsOnCompactOpens X] :
-    HasFiniteIrreducibleComponentsOnCompactOpens (alongSpace Z π) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Blowup

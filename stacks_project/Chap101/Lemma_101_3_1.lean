@@ -26,7 +26,4 @@ universe u
 /- Lemma 101.3.1: Let `X` be an algebraic stack. Let `T` be a scheme and let
 `x`, `y` be objects of the fibre category of `X` over `T`. Then the morphism
 `Isom_X(x, y) ⟶ T` is locally of finite type. -/
-@[stacks 04XR] #check (AlgebraicGeometry.AlgebraicStack.Isom.locallyOfFiniteType_isomOverHom :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    {T : Over S} (x y : X.p.Fiber T),
-    AlgebraicSpace.LocallyOfFiniteType (AlgebraicGeometry.AlgebraicStack.Isom.isomOverHom x y))
+

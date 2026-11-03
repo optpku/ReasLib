@@ -71,33 +71,8 @@ class IsClosedUnderIsomorphisms : Prop where
 
 attribute [instance] IsClosedUnderIsomorphisms.isClosedUnderIsomorphisms
 
-/-- A morphism satisfying a bicategorical hom property remains satisfying it after an
-isomorphism in the selected ambient hom category. -/
-lemma prop_of_iso [Q.IsClosedUnderIsomorphisms]
-    {X Y : B} {f g : F X ⟶ F Y} (e : f ≅ g) (hf : Q X Y f) : Q X Y g := sorry
-
-/-- Membership in a bicategorical hom property is invariant under an ambient hom-category
-isomorphism. -/
-lemma prop_iff_of_iso [Q.IsClosedUnderIsomorphisms]
-    {X Y : B} {f g : F X ⟶ F Y} (e : f ≅ g) : Q X Y f ↔ Q X Y g := sorry
-
-/-- A bicategorical hom property is transported along an isomorphism-valued `IsIso` cell. -/
-lemma prop_of_isIso [Q.IsClosedUnderIsomorphisms]
-    {X Y : B} {f g : F X ⟶ F Y} (e : f ⟶ g) [IsIso e] (hf : Q X Y f) : Q X Y g := sorry
-
-/-- Membership in a bicategorical hom property is invariant under an isomorphism-valued
-`IsIso` cell. -/
-lemma prop_iff_of_isIso [Q.IsClosedUnderIsomorphisms]
-    {X Y : B} {f g : F X ⟶ F Y} (e : f ⟶ g) [IsIso e] : Q X Y f ↔ Q X Y g := sorry
-
-/-- Identity `1`-morphisms belong to a multiplicative bicategorical hom property. -/
-lemma id_mem [Q.IsMultiplicative] (X : B) : Q X X (𝟙 (F X)) := sorry
 /- Proof strategy: apply the class field `IsMultiplicative.id_mem X`. -/
 
-/-- A multiplicative bicategorical hom property is closed under horizontal composition. -/
-lemma comp_mem [Q.IsMultiplicative]
-    {X Y Z : B} {f : F X ⟶ F Y} {g : F Y ⟶ F Z}
-    (hf : Q X Y f) (hg : Q Y Z g) : Q X Z (f ≫ g) := sorry
 /- Proof strategy: apply the class field `IsMultiplicative.comp_mem hf hg`. -/
 
 end HomProperty

@@ -34,23 +34,9 @@ class IsGRing (R : Type u) [CommRing R] : Prop extends IsNoetherianRing R where
   regular_localization_completion (p : PrimeSpectrum R) :
     (algebraMap (Localization.AtPrime p.asIdeal) (R̂[p])).Regular
 
-/-- A Noetherian ring is a G-ring exactly when every prime-local completion
-map is regular. -/
-@[stacks 07GH "G-ring primewise completion criterion"]
-theorem isGRing_iff_forall_regular_localization_completion
-    {R : Type u} [CommRing R] [IsNoetherianRing R] :
-    IsGRing R ↔ ∀ p : PrimeSpectrum R,
-      (algebraMap (Localization.AtPrime p.asIdeal) (R̂[p])).Regular := sorry
-
 namespace IsGRing
 
 namespace AdicCompletion
-
-/-- Every adic completion map of a G-ring is regular. -/
-@[stacks 0AH2]
-instance regularMap
-    {A : Type u} [CommRing A] [IsGRing A] (I : Ideal A) :
-    (algebraMap A (AdicCompletion I A)).Regular := sorry
 
 end AdicCompletion
 

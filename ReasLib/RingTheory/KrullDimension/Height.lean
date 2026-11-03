@@ -26,18 +26,4 @@ namespace Ideal
 
 variable {R : Type u} [CommRing R]
 
-/-- The Krull dimension of a commutative ring is the supremum, in
-`WithBot ℕ∞`, of the heights of its maximal ideals. -/
-@[stacks 00KG "maximal-ideal height supremum"]
-theorem iSup_isMaximal_height_eq_ringKrullDim :
-    (⨆ (I : Ideal R) (_ : I.IsMaximal), (I.height : WithBot ℕ∞)) =
-      ringKrullDim R := sorry
-
-/-- The Krull dimension of a commutative ring is the supremum, in
-`WithBot ℕ∞`, of the heights of its prime ideals. -/
-@[stacks 00KG "prime-ideal height supremum"]
-theorem iSup_isPrime_height_eq_ringKrullDim :
-    (⨆ (I : Ideal R) (_ : I.IsPrime), (I.height : WithBot ℕ∞)) =
-      ringKrullDim R := sorry
-
 end Ideal

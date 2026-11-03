@@ -101,33 +101,5 @@ def snoc {n : ℕ} (F : ComposableArrows C n) (Y : C) (f : F.right ⟶ Y) :
     ComposableArrows C (n + 1) :=
   ComposableArrows.mkOfObjOfMapSucc (snocObj F Y) (snocMap F Y f)
 
-/-- The snoc extension agrees with the original diagram on the initial segment. -/
-@[simp, stacks 014M "snoc object computation on the initial segment"]
-theorem snoc_obj_castSucc {n : ℕ} (F : ComposableArrows C n) (Y : C)
-    (f : F.right ⟶ Y) (i : Fin (n + 1)) :
-    (snoc F Y f).obj i.castSucc = F.obj i := sorry
-
-/-- The final object of a snoc extension is the appended object. -/
-@[simp, stacks 014M "snoc final-object computation"]
-theorem snoc_obj_last {n : ℕ} (F : ComposableArrows C n) (Y : C) (f : F.right ⟶ Y) :
-    (snoc F Y f).obj (Fin.last (n + 1)) = Y := sorry
-
-/-- The successor maps on the initial segment are the inherited maps. -/
-@[simp, stacks 014M "snoc inherited-map computation"]
-theorem snoc_map_castSucc {n : ℕ} (F : ComposableArrows C n) (Y : C)
-    (f : F.right ⟶ Y) (i : Fin n) :
-    (snoc F Y f).map' i.1 (i.1 + 1) = snocOldMap F Y i := sorry
-
-/-- The final successor map of a snoc extension is the transported appended map. -/
-@[simp, stacks 014M "snoc final-map computation"]
-theorem snoc_map_last {n : ℕ} (F : ComposableArrows C n) (Y : C) (f : F.right ⟶ Y) :
-    (snoc F Y f).map' n (n + 1) = snocLastMap F Y f := sorry
-
-/-- Every successor map of a snoc extension is the corresponding member of `snocMap`. -/
-@[simp, stacks 014M "snoc successor-map computation"]
-theorem snoc_map_succ {n : ℕ} (F : ComposableArrows C n) (Y : C) (f : F.right ⟶ Y)
-    (i : Fin (n + 1)) :
-    (snoc F Y f).map' i.1 (i.1 + 1) = snocMap F Y f i := sorry
-
 end ComposableArrows
 end CategoryTheory

@@ -30,13 +30,4 @@ open scoped Bicategory
 variable {C : Type u} [Category.{v} C]
 variable {F : Type uF} [Category.{vF} F]
 
-/-- A cleavage of the opposite of a cofibered-in-groupoids projection supplies coherent
-pseudofunctoriality for its standard fibres and the prescribed pushforward functors. -/
-theorem Functor.existsPushforwardPseudofunctor (p : F ⥤ C) [IsFibered.InGroupoids p.op]
-    (χ : p.op.Cleavage) :
-    ∃ P : LocallyDiscrete C ⥤ᵖ Cat.{vF, uF},
-      (∀ U : C, P.obj (LocallyDiscrete.mk U) = Cat.of (p.Fiber U)) ∧
-      (∀ {U V : C} (f : U ⟶ V),
-        HEq (P.map f.toLoc) (Functor.pushforwardFiberFunctor p χ f).toCatHom) := sorry
-
 end CategoryTheory

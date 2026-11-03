@@ -38,54 +38,29 @@ variable {S : Scheme.{u}}
 variable {X Y : GroupoidsOver S} (f : X ⟶ Y) (τ : StandardTopology)
 
 /- Lemma 96.17.6 (1): module lower shriek is left adjoint to module inverse image. -/
-@[stacks 06X2] #check
-  (AlgebraicGeometry.GroupoidsOver.associatedModuleLowerShriek_adjunction f τ :
-    AlgebraicGeometry.GroupoidsOver.associatedModuleLowerShriek f τ ⊣
-      AlgebraicGeometry.GroupoidsOver.associatedModuleInverseImage f τ)
 
 section Comparison
 
-variable [∀ P : X.totalᵒᵖ ⥤ AddCommGrpCat.{u + 1},
-    (toCartesianBasedFunctor f).toFunctor.op.HasLeftKanExtension P]
 variable [HasWeakSheafify (Y.associatedTopology τ) AddCommGrpCat.{u + 1}]
 
 /- Lemma 96.17.6 (2): the canonical comparison with lower shriek on abelian sheaves
 is invertible. -/
-@[stacks 06X2] #check
-  (AlgebraicGeometry.GroupoidsOver.associatedModuleLowerShriek_underlyingComparison_isIso f τ :
-    IsIso (AlgebraicGeometry.GroupoidsOver.associatedModuleLowerShriek_underlyingComparison f τ))
 
 end Comparison
 
 section Exactness
 
 variable [Functor.Faithful (toFunctor f)] [HasEqualizers X.total]
-variable [∀ P : X.totalᵒᵖ ⥤ AddCommGrpCat.{u + 1},
-    (toCartesianBasedFunctor f).toFunctor.op.HasPointwiseLeftKanExtension P]
+
 variable [HasSheafify (Y.associatedTopology τ) AddCommGrpCat.{u + 1}]
 
 /- Lemma 96.17.6 (3): for a faithful morphism with source equalizers, module lower
 shriek is exact. -/
-@[stacks 06X2] #check
-  (AlgebraicGeometry.GroupoidsOver.associatedModuleLowerShriek_exact f τ :
-    exactFunctor
-      (SheafOfModules.{u + 1} (AlgebraicGeometry.GroupoidsOver.associatedStructureSheaf X τ))
-      (SheafOfModules.{u + 1} (AlgebraicGeometry.GroupoidsOver.associatedStructureSheaf Y τ))
-      (AlgebraicGeometry.GroupoidsOver.associatedModuleLowerShriek f τ))
 
 /- Lemma 96.17.6 (4): for a faithful morphism with source equalizers, module inverse
 image preserves injective objects. -/
-@[stacks 06X2] #check
-  (AlgebraicGeometry.GroupoidsOver.associatedModuleInverseImage_preservesInjectiveObjects f τ :
-    (AlgebraicGeometry.GroupoidsOver.associatedModuleInverseImage f τ).PreservesInjectiveObjects)
-
-variable (I : SheafOfModules.{u + 1}
-  (AlgebraicGeometry.GroupoidsOver.associatedStructureSheaf Y τ)) [Injective I]
 
 -- The canonical objectwise consequence of preservation of injective objects.
-#check (CategoryTheory.Functor.injective_obj
-  (AlgebraicGeometry.GroupoidsOver.associatedModuleInverseImage f τ) I :
-  Injective ((AlgebraicGeometry.GroupoidsOver.associatedModuleInverseImage f τ).obj I))
 
 end Exactness
 

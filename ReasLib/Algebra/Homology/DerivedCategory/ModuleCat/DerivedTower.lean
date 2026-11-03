@@ -59,12 +59,6 @@ noncomputable def baseChangeMap (T : DerivedTower A) (n : ℕ)
     T.baseChange n E ⟶ T.obj n :=
   E.transpose (T.step n)
 
-/-- The base-change comparison transposes back to the primitive restricted transition. -/
-@[simp]
-theorem baseChangeMap_untranspose (T : DerivedTower A) (n : ℕ)
-    (E : DerivedExtension (A.stepMap n).hom) :
-    E.untranspose (T.baseChangeMap n E) = T.step n := sorry
-
 /-- Cartesianity at one transition, stated independently of the chosen derived extension model.
 The first clause rules out a vacuous universal statement when no model has yet been installed. -/
 def IsCartesianAt (T : DerivedTower A) (n : ℕ) : Prop :=
@@ -77,27 +71,6 @@ isomorphism, independently of the explicit derived extension model. -/
 def IsCartesian (T : DerivedTower A) : Prop :=
   ∀ n : ℕ, T.IsCartesianAt n
 
-/-- A Cartesian tower guarantees that a derived extension model exists at every transition. -/
-theorem IsCartesian.nonemptyExtension {T : DerivedTower A} (h : T.IsCartesian) (n : ℕ) :
-    Nonempty (DerivedExtension (A.stepMap n).hom) := sorry
-
-/-- A Cartesian tower supplies invertibility of each comparison in every explicit derived
-extension model. -/
-theorem IsCartesian.isIso {T : DerivedTower A} (h : T.IsCartesian) (n : ℕ)
-    (E : DerivedExtension (A.stepMap n).hom) :
-    IsIso (T.baseChangeMap n E) := sorry
-
-/-- Cartesianity at one transition can be checked in any one explicit derived extension model. -/
-theorem isCartesianAt_iff (T : DerivedTower A) (n : ℕ)
-    (E : DerivedExtension (A.stepMap n).hom) :
-    T.IsCartesianAt n ↔ IsIso (T.baseChangeMap n E) := sorry
-
-/-- Cartesianity of a tower can be checked using any explicit family of derived extension
-models. -/
-theorem isCartesian_iff (T : DerivedTower A)
-    (E : ∀ n : ℕ, DerivedExtension (A.stepMap n).hom) :
-    T.IsCartesian ↔ ∀ n : ℕ, IsIso (T.baseChangeMap n (E n)) := sorry
-
 /-- Build a derived module tower from successor maps written in the derived base-change
 direction relative to explicit derived extension models. -/
 noncomputable def ofBaseChange
@@ -107,33 +80,6 @@ noncomputable def ofBaseChange
     DerivedTower A where
   obj := obj
   step n := (E n).untranspose (map n)
-
-/-- The stages of a tower built from base-change maps are the supplied stages. -/
-@[simp]
-theorem ofBaseChange_obj
-    (E : ∀ n : ℕ, DerivedExtension (A.stepMap n).hom)
-    (obj : (n : ℕ) → DerivedCategory (ModuleCat.{u, u} (A.family n : Type u)))
-    (map : ∀ n : ℕ, (E n).obj (obj (n + 1)) ⟶ obj n)
-    (n : ℕ) :
-    (ofBaseChange E obj map).obj n = obj n := sorry
-
-/-- The successor morphism of a tower built from base-change maps is the adjoint of the supplied
-map. -/
-theorem ofBaseChange_step
-    (E : ∀ n : ℕ, DerivedExtension (A.stepMap n).hom)
-    (obj : (n : ℕ) → DerivedCategory (ModuleCat.{u, u} (A.family n : Type u)))
-    (map : ∀ n : ℕ, (E n).obj (obj (n + 1)) ⟶ obj n)
-    (n : ℕ) :
-    (ofBaseChange E obj map).step n = (E n).untranspose (map n) := sorry
-
-/-- Transposing the successor morphism of `ofBaseChange` recovers the supplied base-change map. -/
-@[simp]
-theorem baseChangeMap_ofBaseChange
-    (E : ∀ n : ℕ, DerivedExtension (A.stepMap n).hom)
-    (obj : (n : ℕ) → DerivedCategory (ModuleCat.{u, u} (A.family n : Type u)))
-    (map : ∀ n : ℕ, (E n).obj (obj (n + 1)) ⟶ obj n)
-    (n : ℕ) :
-    (ofBaseChange E obj map).baseChangeMap n (E n) = map n := sorry
 
 end DerivedTower
 

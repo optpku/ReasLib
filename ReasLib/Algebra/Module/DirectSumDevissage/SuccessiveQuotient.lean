@@ -40,12 +40,4 @@ abbrev successiveQuotient (D : DirectSumDevissage.{u, v, w} R M)
     (α : D.successorIndex) : Type v :=
   D.stages (α.1 + 1) ⧸ D.predecessorStage α.1
 
-/-- Lemma 10.84.2 (Tag 058V): a direct-sum dévissage decomposes its module as the direct sum of
-the successive quotients.  The complement choices used to construct the equivalence are
-non-canonical and are intentionally hidden behind this `Nonempty` statement. -/
-@[stacks 058V "direct sum of successive quotients of a devissage"]
-theorem nonempty_linearEquiv_successiveQuotients
-    (D : DirectSumDevissage.{u, v, w} R M) :
-    Nonempty (M ≃ₗ[R] ⨁ α : D.successorIndex, D.successiveQuotient α) := sorry
-
 end DirectSumDevissage

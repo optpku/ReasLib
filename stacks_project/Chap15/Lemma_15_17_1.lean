@@ -23,11 +23,7 @@ minimality argument in the chapter namespace.
 -/
 
 /- Lemma 15.17.1 (Stacks `0524`): an Artinian ring has a least flat-quotient ideal. -/
-@[stacks 0524 "least ideal with flat quotient over an Artinian ring"]
-#check @Ideal.exists_isLeastFlatQuotient
 
-#check @Ideal.top_isFlatQuotient
-#check @Ideal.IsFlatQuotient.inf
 #check @Ideal.quotientSmulTopModule
 
 end

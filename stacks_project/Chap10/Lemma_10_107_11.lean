@@ -26,8 +26,3 @@ owned by `Algebra.Epicenter`.
 @[stacks 04VY "existence of a finite matrix expression"]
 #check @Algebra.Epicenter.HasMatrixExpr
 
-@[stacks 04VY "finite matrix criterion"]
-#check @Algebra.Epicenter.hasMatrixExpr_iff_tmul
-
-@[stacks 04VY "epicenter membership criterion"]
-#check @Algebra.Epicenter.mem_iff_hasMatrixExpr

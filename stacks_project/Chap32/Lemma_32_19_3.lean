@@ -17,9 +17,4 @@ universe u
 `ℱ` is a finite-type quasicoherent `𝒪_X`-module, then `R^d f_* ℱ` is a finite-type
 quasicoherent `𝒪_Y`-module. Finite type is supplied by the checked theorem below, while
 quasicoherence is supplied by the canonical higher-direct-image instance. -/
-@[stacks 0EX4] #check
-  (AlgebraicGeometry.Scheme.HigherDirectImage.isFiniteType_of_proper_of_relativeDimensionLE :
-    ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f]
-      (d : ℕ) [AlgebraicGeometry.Scheme.Hom.RelativeDimensionLE f d]
-      (ℱ : X.Modules) [ℱ.IsQuasicoherent] [ℱ.IsFiniteType],
-      (AlgebraicGeometry.RingedSpace.Hom.higherDirectImageModule f.toShHom ℱ d).IsFiniteType)
+

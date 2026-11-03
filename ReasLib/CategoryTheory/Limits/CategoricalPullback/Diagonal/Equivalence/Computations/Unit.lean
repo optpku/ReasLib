@@ -35,22 +35,6 @@ namespace CategoricalPullback.DiagonalComparison.equivalence
 
 variable (F : A ⥤ C) (G : B ⥤ C) (H : C ⥤ D)
 
-/-- The first component of the forward unit is the identity. -/
-@[simp] theorem unitIso.hom.app.fst (X : F ⊡ G) :
-    ((DiagonalComparison.equivalence F G H).unitIso.hom.app X).fst = 𝟙 X.fst := sorry
-
-/-- The second component of the forward unit is the identity. -/
-@[simp] theorem unitIso.hom.app.snd (X : F ⊡ G) :
-    ((DiagonalComparison.equivalence F G H).unitIso.hom.app X).snd = 𝟙 X.snd := sorry
-
-/-- The first component of the inverse unit is the identity. -/
-@[simp] theorem unitIso.inv.app.fst (X : F ⊡ G) :
-    ((DiagonalComparison.equivalence F G H).unitIso.inv.app X).fst = 𝟙 X.fst := sorry
-
-/-- The second component of the inverse unit is the identity. -/
-@[simp] theorem unitIso.inv.app.snd (X : F ⊡ G) :
-    ((DiagonalComparison.equivalence F G H).unitIso.inv.app X).snd = 𝟙 X.snd := sorry
-
 end CategoricalPullback.DiagonalComparison.equivalence
 
 end CategoryTheory.Limits

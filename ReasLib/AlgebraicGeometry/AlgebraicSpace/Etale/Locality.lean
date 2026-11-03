@@ -252,44 +252,6 @@ theorem spec (h : existsSquare f) :
 
 end existsSquare
 
-/-- Étaleness of a morphism of algebraic spaces is equivalent to the source-atlas,
-target-atlas, and commutative-square tests. -/
-theorem tfae :
-    List.TFAE [Etale f, existsOnSource f, existsOnTarget f, existsSquare f] := sorry
-
-/-- A morphism of algebraic spaces is étale iff some surjective étale scheme
-atlas of the source has étale composite with it. -/
-theorem iff_existsOnSource : Etale f ↔ existsOnSource f :=
-  (tfae f).out 0 1
-
-/-- A morphism of algebraic spaces is étale iff some surjective étale scheme
-atlas of the target admits an étale base-change projection. -/
-theorem iff_existsOnTarget : Etale f ↔ existsOnTarget f :=
-  (tfae f).out 0 2
-
-/-- A morphism of algebraic spaces is étale iff there is a commutative square
-of schemes over it with étale vertical arrows, surjective left edge, and
-étale horizontal arrow. -/
-theorem iff_existsSquare : Etale f ↔ existsSquare f :=
-  (tfae f).out 0 3
-
 end Etale
-
-/-- Étaleness of a morphism of algebraic spaces is equivalent to pointwise
-étaleness, the scheme and affine scheme base-change tests, the target and source
-atlas tests, the universal and existential étale scheme-square tests, and the
-Zariski covering test on target charts and their inverse images. -/
-theorem etale_tfae {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    List.TFAE
-      [ Etale f
-      , ∀ x : Points X, EtaleAt f x
-      , Etale.baseChangeOnSchemes f
-      , Etale.baseChangeOnAffineSchemes f
-      , Etale.existsOnTarget f
-      , Etale.existsOnSource f
-      , etaleLocal (fun _ _ h ↦ AlgebraicGeometry.Etale h) f
-      , Etale.existsSquare f
-      , Etale.existsZariskiCover.{u, v} f ] :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

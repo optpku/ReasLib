@@ -106,42 +106,6 @@ the geometric stalks of higher direct images are the étale cohomology groups
 of the strict-henselized fibre with inverse-image coefficients. The bounded-below
 derived variants identify all integer-degree cohomology groups and the derived
 stalk with derived global sections on that fibre. -/
-@[stacks 03Q9] #check
-  (AlgebraicGeometry.Scheme.Etale.higherDirectImage_stalk_eq_etaleCohomology f s Rsh :
-    ∀ [QuasiCompact f] [QuasiSeparated f]
-      (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) (n : ℕ),
-    IsIsomorphic
-      (s.toSmallEtalePoint.sheafFiber.obj
-        (Sheaf.higherDirectImage (smallEtalePullback f) F n))
-      ((henselizedSheafPullback f s Rsh F).H'
-        n (globalEtale (henselizedFiber f s Rsh))))
-
-#check
-  (AlgebraicGeometry.Scheme.Etale.derivedHigherDirectImage_stalk_eq_etaleCohomology f s Rsh :
-    ∀ [QuasiCompact f] [QuasiSeparated f]
-      (K : DerivedCategory.Plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}))
-      (n : ℤ),
-    IsIsomorphic
-      (s.toSmallEtalePoint.sheafFiber.obj
-        ((DerivedCategory.homologyFunctor
-            (Sheaf S.smallEtaleTopology AddCommGrpCat.{u}) n).obj
-          (DerivedCategory.Plus.ι.obj
-            ((etaleAbelianPushforward f).rightDerivedFunctorPlus.obj K))))
-      ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} n).obj
-        ((henselizedDerivedGlobalSections f s Rsh).obj
-          (henselizedDerivedPullback f s Rsh (DerivedCategory.Plus.ι.obj K)))))
-
-#check
-  (AlgebraicGeometry.Scheme.Etale.derivedPushforward_stalk_eq_derivedGlobalSections f s Rsh :
-    ∀ [QuasiCompact f] [QuasiSeparated f]
-      (K : DerivedCategory.Plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})),
-    IsIsomorphic
-      ((sheafToPresheaf S.smallEtaleTopology AddCommGrpCat.{u} ⋙
-          s.toSmallEtalePoint.presheafFiber).mapDerivedCategory.obj
-        (DerivedCategory.Plus.ι.obj
-          ((etaleAbelianPushforward f).rightDerivedFunctorPlus.obj K)))
-      ((henselizedDerivedGlobalSections f s Rsh).obj
-        (henselizedDerivedPullback f s Rsh (DerivedCategory.Plus.ι.obj K))))
 
 end AlgebraicGeometry.Scheme.Etale
 

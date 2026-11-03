@@ -29,8 +29,6 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [EnoughProjectives �
 end
 
 @[stacks 0646] #check
-  @CochainComplex.ProjectiveResolution.nonempty_of_eventually_isZero_homology
-@[stacks 0646] #check
   @CochainComplex.ProjectiveResolution.exists_strictlyLE_with_termwise_epi
 
 end

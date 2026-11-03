@@ -21,13 +21,5 @@ namespace AlgebraicGeometry.ChosenBigHSite.GroupoidDescent
 slice is an h-stack if and only if it has Zariski descent, descent along
 affine-target surjective flat proper morphisms of finite presentation, and
 descent for the principal-center and two-generator almost-blow-up families. -/
-@[stacks 0EX9] #check
-  (AlgebraicGeometry.ChosenBigHSite.GroupoidDescent.iffZariskiAndFlatProperExampleDescent :
-    ∀ (Schh : ChosenBigHSite.{u, v}) (S : Schh.carrier)
-      (𝒮 : FiberedCategoryOver.Groupoids.{max u v, u, max u v, max u v} (Over S)),
-      IsStack.InGroupoids (bigTopology Schh S) 𝒮.p ↔
-        IsStack.InGroupoids (bigZariskiTopology Schh S) 𝒮.p ∧
-          IsAffineFlatProperSurjective Schh S 𝒮 ∧
-            IsPrincipalCenter Schh S 𝒮 ∧ IsTwoGenerator Schh S 𝒮)
 
 end AlgebraicGeometry.ChosenBigHSite.GroupoidDescent

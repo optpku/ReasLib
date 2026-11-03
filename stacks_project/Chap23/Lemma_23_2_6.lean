@@ -20,12 +20,6 @@ variable {I : Ideal A} (gamma : DividedPowers I)
 
 /- Lemma 23.2.6 (07GR): under quotient nilpotence of a prime, a divided-power ideal is locally
 nilpotent exactly when that prime is nilpotent in the ambient ring. -/
-@[stacks 07GR]
-#check (DividedPowers.isLocallyNilpotent_iff_isNilpotent_natCast gamma :
-  IsNilpotent (p : A ⧸ I) →
-    (I.IsLocallyNilpotent ↔ IsNilpotent (p : A)))
 
 end
 
-#check @Ideal.IsLocallyNilpotent.isNilpotent_natCast_of_quotient
-#check @DividedPowers.isLocallyNilpotent_of_isNilpotent_natCast

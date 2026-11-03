@@ -27,23 +27,4 @@ universe u
 spaces over a scheme `S`, then a solid commutative square against any first-order
 thickening `i : T ⟶ T'` of algebraic spaces over `S` admits at most one dotted
 lift `T' ⟶ X`. -/
-@[stacks 05ZY] #check
-  (AlgebraicGeometry.AlgebraicSpace.FormallyUnramified.subsingleton_liftStruct :
-    ∀ {S : Scheme.{u}} {X Y T T' : AlgebraicSpace S}
-    (f : X ⟶ Y) [FormallyUnramified f] (i : T ⟶ T') [IsFirstOrderThickening i]
-    (a : T ⟶ X) (b : T' ⟶ Y) (sq : CommSq a i f b),
-    Subsingleton sq.LiftStruct)
 
-#check (AlgebraicGeometry.AlgebraicSpace.FormallyUnramified.hom_ext :
-    ∀ {S : Scheme.{u}} {X Y T T' : AlgebraicSpace S} {f : X ⟶ Y}
-    [FormallyUnramified f] {i : T ⟶ T'} [IsFirstOrderThickening i]
-    {a₁ a₂ : T' ⟶ X} (hT : i ≫ a₁ = i ≫ a₂) (hY : a₁ ≫ f = a₂ ≫ f),
-    a₁ = a₂)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FormallyUnramified.iff_subsingleton_liftStruct :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y),
-    FormallyUnramified f ↔
-      ∀ {T T' : AlgebraicSpace S} (i : T ⟶ T') [IsFirstOrderThickening i]
-        (a : T ⟶ X) (b : T' ⟶ Y) (sq : CommSq a i f b),
-        Subsingleton sq.LiftStruct)

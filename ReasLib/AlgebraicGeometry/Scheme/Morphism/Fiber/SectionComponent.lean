@@ -35,48 +35,15 @@ def fiberPoint {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X)
     rw [← Scheme.Hom.comp_apply, hs]
     rfl⟩
 
-/-- The point selected in a fibre maps to the point selected by the section. -/
-theorem fiberι_fiberPoint {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X)
-    (hs : s ≫ f = 𝟙 Y) (y : Y) :
-    f.fiberι y (fiberPoint f s hs y) = s y := sorry
-
 /-- The image in `X` of the connected component containing the point selected
 by a section in the fibre over `y`. -/
 def fiberComponent {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X)
     (hs : s ≫ f = 𝟙 Y) (y : Y) : Set X :=
   f.fiberι y '' connectedComponent (fiberPoint f s hs y)
 
-/-- The point selected by a section belongs to its selected fibre component. -/
-theorem section_mem_fiberComponent {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X)
-    (hs : s ≫ f = 𝟙 Y) (y : Y) :
-    s y ∈ fiberComponent f s hs y := sorry
-
-/-- The component selected in a fibre is contained in the corresponding
-set-theoretic fibre. -/
-theorem fiberComponent_subset_fiber {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X)
-    (hs : s ≫ f = 𝟙 Y) (y : Y) :
-    fiberComponent f s hs y ⊆ f ⁻¹' {y} := sorry
-
-/-- The component selected in the scheme-theoretic fibre is the connected
-component of the section point inside the corresponding set-theoretic fibre. -/
-theorem fiberComponent_eq_connectedComponentIn {X Y : Scheme.{u}}
-    (f : X ⟶ Y) (s : Y ⟶ X) (hs : s ≫ f = 𝟙 Y) (y : Y) :
-    fiberComponent f s hs y = connectedComponentIn (f ⁻¹' {y}) (s y) := sorry
-
 /-- The union in `X` of the connected fibre components selected by a section. -/
 def componentLocus {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X)
     (hs : s ≫ f = 𝟙 Y) : Set X :=
   ⋃ y : Y, fiberComponent f s hs y
-
-/-- A point belongs to the component locus exactly when it belongs to a
-selected component of some fibre. -/
-theorem mem_componentLocus {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X)
-    (hs : s ≫ f = 𝟙 Y) (x : X) :
-    x ∈ componentLocus f s hs ↔ ∃ y : Y, x ∈ fiberComponent f s hs y := sorry
-
-/-- Every point selected by a section belongs to the component locus. -/
-theorem section_mem_componentLocus {X Y : Scheme.{u}} (f : X ⟶ Y) (s : Y ⟶ X)
-    (hs : s ≫ f = 𝟙 Y) (y : Y) :
-    s y ∈ componentLocus f s hs := sorry
 
 end AlgebraicGeometry.Scheme.Hom.Section

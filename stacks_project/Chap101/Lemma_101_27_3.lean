@@ -30,18 +30,4 @@ universe u
 stacks is of finite presentation. The same holds for morphisms which are
 locally of finite presentation. The base change of `f : X ⟶ Y` along
 `g : Z ⟶ Y` is the canonical second projection of their 2-fibre product. -/
-@[stacks 06Q4] #check
-  (AlgebraicGeometry.AlgebraicStack.FinitePresentation.twoFibreProduct_snd :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S},
-      [AlgebraicStack X] → [AlgebraicStack Y] → [AlgebraicStack Z] →
-      (f : X ⟶ Y) → (g : Z ⟶ Y) → [AlgebraicStack.FinitePresentation f] →
-      AlgebraicStack.FinitePresentation
-        (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g))
 
-#check
-  (AlgebraicGeometry.AlgebraicStack.LocallyOfFinitePresentation.twoFibreProduct_snd :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S},
-      [AlgebraicStack X] → [AlgebraicStack Y] → [AlgebraicStack Z] →
-      (f : X ⟶ Y) → (g : Z ⟶ Y) → [AlgebraicStack.LocallyOfFinitePresentation f] →
-      AlgebraicStack.LocallyOfFinitePresentation
-        (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g))

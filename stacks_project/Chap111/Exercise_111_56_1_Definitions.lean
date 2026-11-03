@@ -34,9 +34,6 @@ variable [Algebra (RatFunc k) K] [IsScalarTower k (RatFunc k) K] [FunctionField 
 a radical ideal, a finite type ring homomorphism, a differential a la Weil,
 and a scheme. Clause 3 is the main entry; clauses 1, 2, and 4 are canonical
 companion definitions. -/
-@[stacks 09TW]
-#check (FunctionField.IsWeilDifferential k K :
-  (FunctionField.AdeleRing k K →ₗ[k] k) → Prop)
 
 /- Companion clause 4: a scheme, using the canonical bundled object. -/
 #check (AlgebraicGeometry.Scheme : Type (u + 1))

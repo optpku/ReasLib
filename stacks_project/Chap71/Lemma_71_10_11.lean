@@ -30,10 +30,4 @@ universe u
 /- Lemma 71.10.11. Let `S` be a scheme and let `X` be an algebraic space over `S`
 satisfying (a), (b), and (c) of Lemma 71.10.8. Then every invertible `𝒪_X`-module
 `L` has a regular meromorphic section. -/
-@[stacks 0EPQ] #check (AlgebraicGeometry.AlgebraicSpace.exists_isRegularMeromorphicSection :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [HasFiniteIrreducibleComponentsOnCompactOpens X]
-    (hweak : X.weakAss ⊆ codimZeroPoints X)
-    (hmono : ∀ η ∈ codimZeroPoints X, existsMonoFieldValuedPoint X η)
-    (L : X.Modules) [isInvertibleObject L],
-    ∃ s : meromorphicSections X L, IsRegularMeromorphicSection X L s)
+

@@ -39,20 +39,6 @@ noncomputable def functor (F : C ⥤ D) (S : MorphismProperty C)
 
 namespace functor
 
-/-- The pointwise left-derived value functor is computed by `LeftDerived.Value.obj` on objects. -/
-@[simp, stacks 05SA "pointwise left-derived value functor computation"]
-theorem obj (F : C ⥤ D) (S : MorphismProperty C)
-    [F.HasPointwiseLeftDerivedFunctor S] (X : C) :
-    (functor F S).obj X = LeftDerived.Value.obj F S X := sorry
-
-/-- The pointwise left-derived value functor is computed by `LeftDerived.Value.map` on morphisms. -/
-@[simp, stacks 05SA "pointwise left-derived value functor computation"]
-theorem map (F : C ⥤ D) (S : MorphismProperty C)
-    [F.HasPointwiseLeftDerivedFunctor S] {X Y : C} (f : X ⟶ Y) :
-    (functor F S).map f = LeftDerived.Value.map F S f := sorry
-
 end functor
-
-
 
 end CategoryTheory.Functor.LeftDerived.Value

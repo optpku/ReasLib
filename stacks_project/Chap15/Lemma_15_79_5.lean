@@ -23,5 +23,4 @@ open CategoryTheory
 
 /- Lemma 15.79.5 (09AS): perfectness modulo `I` and modulo `J` implies perfectness modulo
 `I * J`. -/
-@[stacks 09AS "Lemma 15.79.5"]
-#check @isPerfect_derivedTensorWithAlgebra_quotient_mul_of_isPerfect_quotient_left_right
+

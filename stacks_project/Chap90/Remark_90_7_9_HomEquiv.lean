@@ -19,9 +19,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
   [Module.Finite Λ k]
 
 /- Remark 90.7.9: the forward functor of the completion–restriction hom-category equivalence. -/
-#check (CategoryTheory.CofiberedCategoryOver.Groupoids.homEquivFunctor :
-  ∀ (F : CofiberedCategoryOver.Groupoids.{u + 1, u, v, v} (ArtinianLocalAlgCat Λ k))
-    (G : CofiberedCategoryOver.Groupoids.{u + 1, u, max (u + 1) v, max u v}
-      (CompleteLocalAlgCat Λ k)),
-    ((restrictInclusion G).toBasedCategory ⥤ᵇ F.toBasedCategory) ⥤
-      (G.toBasedCategory ⥤ᵇ BasedCategory.ofFunctor (Functor.completion F.p)))
+

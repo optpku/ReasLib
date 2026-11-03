@@ -20,8 +20,4 @@ modules.  The source-facing entry keeps only the Stacks-labelled recall of that 
 
 /- Lemma 21.52.4 (0G22): finite cofinal coverings force the localized degree-zero generator to be
 compact relative to bounded-below derived coproducts. -/
-@[stacks 0G22]
-#check @RingedSite.Hom.ModuleDerived.LocalizedGenerator.isCompactOnBoundedBelow_of_finiteCoverings
 
-#check @RingedSite.Hom.ModuleCohomology.preservesCoproducts_of_finiteCoverings
-#check @CategoryTheory.IsCompactObjectOn.preservesColimit

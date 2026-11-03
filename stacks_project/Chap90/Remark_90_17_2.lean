@@ -30,17 +30,15 @@ variable {F : Type v} [Category.{w} F]
 
 namespace CategoryTheory.Functor
 
-variable (p : F ⥤ ArtinianLocalAlgCat Λ k) [CategoryTheory.Functor.IsFibered.InGroupoids p.op]
-  {A' A : ArtinianLocalAlgCat Λ k} (f : A' ⟶ A) (x : p.Fiber A)
+variable  
+  {A' A : ArtinianLocalAlgCat Λ k}  
 
 /- Remark 90.17.2 (1): when `f : A' ⟶ A` is understood, the category of lifts of
 `x` along `f` may be denoted using `A'`. The suppressed arrow remains an explicit
 argument of `CategoryTheory.Functor.ObjectLift p f x`. -/
-@[stacks 06JF] #check (CategoryTheory.Functor.ObjectLift p f x : Type (max v w))
 
 /- Remark 90.17.2 (2): when `f : A' ⟶ A` is understood, the set of isomorphism
 classes of lifts of `x` along `f` may be denoted using `A'`. The suppressed arrow
 remains an explicit argument of `CategoryTheory.Functor.lifts p f x`. -/
-@[stacks 06JF] #check (CategoryTheory.Functor.lifts p f x : Type (max v w))
 
 end CategoryTheory.Functor

@@ -97,7 +97,6 @@ private theorem mapHomotopyCategoryComp_map_eq
   rintro ⟨K⟩ ⟨L⟩ ⟨φ⟩
   rfl
 
-
 /-- Applying `mapHomotopyCategory` to a natural isomorphism of additive functors yields the
 corresponding isomorphism on homotopy categories. -/
 noncomputable def mapHomotopyCategoryIso
@@ -124,70 +123,6 @@ variable [(F ⋙ G).HasRightDerivedFunctor S]
 variable [(F ⋙ S'.Q).HasRightDerivedFunctor S]
 variable [G.HasRightDerivedFunctor S']
 
-/-- Let `F' : A ⥤ S'⁻¹B` be the composite `F ⋙ S'.Q`. If the right derived functors of `F'`,
-`G`, and `G ∘ F` are everywhere defined, then there is a canonical natural transformation
-`R(G ∘ F) ⟶ RG ∘ RF'`. -/
-@[stacks 05T2]
-noncomputable def RightDerived.Composition.comparison :
-    totalRightDerived (F ⋙ G) S.Q S ⟶
-      totalRightDerived (F ⋙ S'.Q) S.Q S ⋙ totalRightDerived G S'.Q S' :=
-  RightDerived.Composition.comparisonOfModels S
-    (totalRightDerivedUnit (F ⋙ S'.Q) S.Q S)
-    (totalRightDerivedUnit G S'.Q S')
-    (totalRightDerivedUnit (F ⋙ G) S.Q S)
-
-/-- The right-derived comparison morphism factors the canonical unit of `R(G ∘ F)` through the
-iterated right derived functor `RG ∘ RF'`. -/
-@[reassoc]
-theorem RightDerived.Composition.comparison_fac :
-    totalRightDerivedUnit (F ⋙ G) S.Q S ≫
-        whiskerLeft S.Q (RightDerived.Composition.comparison S S' F G) =
-      whiskerLeft F (totalRightDerivedUnit G S'.Q S') ≫
-        (associator F S'.Q (totalRightDerived G S'.Q S')).hom ≫
-        whiskerRight (totalRightDerivedUnit (F ⋙ S'.Q) S.Q S)
-          (totalRightDerived G S'.Q S') ≫
-        (associator S.Q (totalRightDerived (F ⋙ S'.Q) S.Q S)
-          (totalRightDerived G S'.Q S')).hom := sorry
-
-/-- On components, the canonical right-derived comparison is characterized without explicit
-associators: the direct unit followed by comparison is the two-stage unit. -/
-@[simp]
-theorem RightDerived.Composition.comparison_fac_app (X : A) :
-    (totalRightDerivedUnit (F ⋙ G) S.Q S).app X ≫
-      (RightDerived.Composition.comparison S S' F G).app (S.Q.obj X) =
-        (totalRightDerivedUnit G S'.Q S').app (F.obj X) ≫
-          (totalRightDerived G S'.Q S').map
-            ((totalRightDerivedUnit (F ⋙ S'.Q) S.Q S).app X) := sorry
-
-/-- The inverse of an invertible right-derived composition comparison satisfies the reverse
-factorization equation.  This is the inverse-comparison analogue of
-`RightDerived.Composition.comparison_fac`. -/
-@[reassoc (attr := simp), stacks 05T2]
-theorem RightDerived.Composition.comparison_inv_fac
-    [IsIso (RightDerived.Composition.comparison S S' F G)] :
-    (whiskerLeft F (totalRightDerivedUnit G S'.Q S') ≫
-        (associator F S'.Q (totalRightDerived G S'.Q S')).hom ≫
-        whiskerRight (totalRightDerivedUnit (F ⋙ S'.Q) S.Q S)
-          (totalRightDerived G S'.Q S') ≫
-        (associator S.Q (totalRightDerived (F ⋙ S'.Q) S.Q S)
-          (totalRightDerived G S'.Q S')).hom) ≫
-      Functor.whiskerLeft S.Q
-          (asIso (RightDerived.Composition.comparison S S' F G)).inv =
-        totalRightDerivedUnit (F ⋙ G) S.Q S := sorry
-
-/-- Objectwise reverse factorization for an invertible right-derived composition comparison. -/
-@[reassoc (attr := simp), stacks 05T2]
-theorem RightDerived.Composition.comparison_inv_fac_app
-    [IsIso (RightDerived.Composition.comparison S S' F G)] (X : A) :
-    (totalRightDerivedUnit G S'.Q S').app (F.obj X) ≫
-        (totalRightDerived G S'.Q S').map
-          ((totalRightDerivedUnit (F ⋙ S'.Q) S.Q S).app X) ≫
-        (asIso (RightDerived.Composition.comparison S S' F G)).inv.app (S.Q.obj X) =
-      (totalRightDerivedUnit (F ⋙ G) S.Q S).app X := sorry
-
-attribute [simp] RightDerived.Composition.comparison_fac
-  RightDerived.Composition.comparison_fac_assoc
-
 end Right
 
 section Left
@@ -196,44 +131,6 @@ variable (S : MorphismProperty A) (S' : MorphismProperty B) (F : A ⥤ B) (G : B
 variable [(F ⋙ G).HasLeftDerivedFunctor S]
 variable [(F ⋙ S'.Q).HasLeftDerivedFunctor S]
 variable [G.HasLeftDerivedFunctor S']
-
-/-- Let `F' : A ⥤ S'⁻¹B` be the composite `F ⋙ S'.Q`. If the left derived functors of `F'`,
-`G`, and `G ∘ F` are everywhere defined, then there is a canonical natural transformation
-`LG ∘ LF' ⟶ L(G ∘ F)`, written in Lean as `LF' ⋙ LG ⟶ L(F ⋙ G)`. -/
-@[stacks 05T2]
-noncomputable def LeftDerived.Composition.comparison :
-    totalLeftDerived (F ⋙ S'.Q) S.Q S ⋙ totalLeftDerived G S'.Q S' ⟶
-      totalLeftDerived (F ⋙ G) S.Q S :=
-  LeftDerived.Composition.comparisonOfModels S
-    (totalLeftDerivedCounit (F ⋙ S'.Q) S.Q S)
-    (totalLeftDerivedCounit G S'.Q S')
-    (totalLeftDerivedCounit (F ⋙ G) S.Q S)
-
-/-- The left-derived comparison morphism factors the counit of the iterated left derived functor
-through the canonical counit of `L(G ∘ F)`. -/
-@[reassoc]
-theorem LeftDerived.Composition.comparison_fac :
-    whiskerLeft S.Q (LeftDerived.Composition.comparison S S' F G) ≫
-      totalLeftDerivedCounit (F ⋙ G) S.Q S =
-        (associator S.Q (totalLeftDerived (F ⋙ S'.Q) S.Q S)
-          (totalLeftDerived G S'.Q S')).inv ≫
-          whiskerRight (totalLeftDerivedCounit (F ⋙ S'.Q) S.Q S)
-            (totalLeftDerived G S'.Q S') ≫
-          (associator F S'.Q (totalLeftDerived G S'.Q S')).hom ≫
-          whiskerLeft F (totalLeftDerivedCounit G S'.Q S') := sorry
-
-/-- On components, the canonical left-derived comparison followed by the direct counit is the
-two-stage counit, without explicit associators. -/
-@[simp]
-theorem LeftDerived.Composition.comparison_fac_app (X : A) :
-    (LeftDerived.Composition.comparison S S' F G).app (S.Q.obj X) ≫
-      (totalLeftDerivedCounit (F ⋙ G) S.Q S).app X =
-        (totalLeftDerived G S'.Q S').map
-            ((totalLeftDerivedCounit (F ⋙ S'.Q) S.Q S).app X) ≫
-          (totalLeftDerivedCounit G S'.Q S').app (F.obj X) := sorry
-
-attribute [simp] LeftDerived.Composition.comparison_fac
-  LeftDerived.Composition.comparison_fac_assoc
 
 end Left
 

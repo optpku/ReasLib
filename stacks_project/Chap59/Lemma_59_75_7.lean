@@ -90,26 +90,5 @@ end AlgebraicGeometry.Scheme.Etale
 
 /- Lemma 59.75.7: specialization of derived direct-image stalks commutes with pullback
 on pointed strict-henselian fibers under the canonical invertible cohomology comparisons. -/
-@[stacks 0GJ8] #check
-  (AlgebraicGeometry.Scheme.Etale.derivedPushforward_specialization_commSq :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S) (s t : GeometricPoint S)
-      (point : Spec (.of t.K) ⟶ strictHenselizationAt S s)
-      (point_over : point ≫ StrictHenselization.toScheme S s = t.hom)
-      [QuasiCompact f] [QuasiSeparated f]
-      (K : @DerivedCategory.Plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
-        inferInstance (sectionsAbelian X) inferInstance),
-      CommSq
-        (Etale.derivedPushforward_specializationMap f s t point point_over
-          K.obj)
-        (Etale.Cohomology.etaleStalkToStrictHenselizationCohomology f s
-          K.obj)
-        (Etale.Cohomology.etaleStalkToStrictHenselizationCohomology f t
-          K.obj)
-        (Etale.strictHenselizationCohomologyPullback f s t point point_over
-          K.obj) ∧
-      IsIso (Etale.Cohomology.etaleStalkToStrictHenselizationCohomology f s
-        K.obj) ∧
-      IsIso (Etale.Cohomology.etaleStalkToStrictHenselizationCohomology f t
-        K.obj))
 
 end

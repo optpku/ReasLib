@@ -21,5 +21,4 @@ theory API.
 
 /- Lemma 17.22.8 (01BS): under the finite quasi-compact-overlap refinement hypothesis, a finitely
 presented module sheaf is finitely presentable as an object of the module-sheaf category. -/
-@[stacks 01BS]
-#check @SheafOfModules.IsFinitePresentation.isFinitelyPresentable
+

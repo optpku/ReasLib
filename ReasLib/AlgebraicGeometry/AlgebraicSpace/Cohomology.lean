@@ -25,22 +25,6 @@ namespace AlgebraicGeometry
 
 noncomputable section
 
-/-- The first fppf cohomology group of a smooth commutative group algebraic space over a field is
-torsion. -/
-theorem fppfH1_isTorsion_of_smoothAtlas {K : Type u} [Field K]
-    (G : Sheaf (Scheme.fppfTopology.over (Spec (CommRingCat.of K))) AddCommGrpCat.{u})
-    [HasSheafify (Scheme.fppfTopology.over (Spec (CommRingCat.of K))) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (Scheme.fppfTopology.over (Spec (CommRingCat.of K))) AddCommGrpCat.{u})]
-    (h_diagonal : yoneda.relativelyRepresentable
-      (Limits.diag (G.obj ⋙ forget AddCommGrpCat.{u})))
-    (h_atlas : ∃ (U : Over (Spec (CommRingCat.of K)))
-      (atlas : yoneda.obj U ⟶ G.obj ⋙ forget AddCommGrpCat.{u}),
-      (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf atlas ∧
-        Presheaf.IsLocallySurjective
-          (Scheme.etaleTopology.over (Spec (CommRingCat.of K))) atlas ∧
-          AlgebraicGeometry.Smooth U.hom) :
-    AddMonoid.IsTorsion (G.H 1) := sorry
-
 end
 
 end AlgebraicGeometry

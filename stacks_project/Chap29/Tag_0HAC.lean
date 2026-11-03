@@ -16,12 +16,7 @@ universe u
 
 /- Lemma (0HAC) (1): A scheme locally of finite type over a quasi-excellent scheme
 is quasi-excellent. -/
-@[stacks 0HAC] #check
-  (AlgebraicGeometry.Scheme.quasiExcellent_of_locallyOfFiniteType : ∀ {X S : Scheme.{u}} (f : X ⟶ S)
-    [Scheme.QuasiExcellent S] [LocallyOfFiniteType f], Scheme.QuasiExcellent X)
 
 /- Lemma (0HAC) (2): A scheme locally of finite type over an excellent scheme
 is excellent. -/
-@[stacks 0HAC] #check
-  (AlgebraicGeometry.Scheme.excellent_of_locallyOfFiniteType : ∀ {X S : Scheme.{u}} (f : X ⟶ S)
-    [Scheme.Excellent S] [LocallyOfFiniteType f], Scheme.Excellent X)
+

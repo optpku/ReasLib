@@ -23,8 +23,6 @@ ingredients.
 
 /- Lemma 10.41.9: localizing after enlarging the left tensor factor preserves the image in
 `Spec R`. -/
-@[stacks 037F]
-#check @Algebra.TensorProduct.range_comap_localized_subalgebra_eq
 
 @[stacks 037F "localization range owner"]
 #check @PrimeSpectrum.localization_away_comap_range

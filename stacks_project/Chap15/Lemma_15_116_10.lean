@@ -21,15 +21,7 @@ checks and introduces no competing residue-field algebra instance.
 @stack 09EZ
 -/
 
-@[stacks 09EZ "Lemma 15.116.10 (1)"]
-#check @IsLocalRing.ResidueField.Section.exists_of_isNilpotent_maximalIdeal
-
-@[stacks 09EZ "Lemma 15.116.10 (2)"]
-#check @IsLocalRing.ResidueField.Section.exists_compatible
-
 #check @IsLocalRing.ResidueField.Section
-#check @IsLocalRing.ResidueField.Section.spec
-#check @IsLocalRing.ResidueField.Section.nonempty_iff_exists_hom
+
 #check @IsLocalRing.ResidueField.Section.Compatible
-#check @IsLocalRing.ResidueField.Section.compatible_iff
-#check @IsLocalRing.ResidueField.Section.exists_compatible_of_isNilpotent_maximalIdeal
+

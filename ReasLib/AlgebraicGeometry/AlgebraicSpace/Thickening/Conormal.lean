@@ -28,15 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsFirstOrderThickening
 
-/-- For a morphism of first-order thickenings of algebraic spaces whose map on
-closed subspaces is flat, the ambient map is flat and the square is cartesian if
-and only if the canonical pullback comparison of conormal sheaves is an
-isomorphism. -/
-theorem flat_ambient_and_isPullback_iff_conormalMap_isIso
-    {S : Scheme.{u}} {X X' Y Y' : AlgebraicSpace S} {iX : X ⟶ X'} {iY : Y ⟶ Y'}
-    [IsFirstOrderThickening iX] [IsFirstOrderThickening iY] {f : X ⟶ Y}
-    {f' : X' ⟶ Y'} [Flat f] (sq : CommSq f iX iY f') :
-    (Flat f' ∧ IsPullback f iX iY f') ↔ IsIso (Hom.Conormal.map sq) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.IsFirstOrderThickening

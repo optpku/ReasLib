@@ -42,19 +42,12 @@ local notation "FGGlueCat" =>
 
 /- The object assignment records the completed module, its localization away
 from `f`, and their canonical identification over the overlap. -/
-@[stacks 05ET "finite principal-adic formal-gluing object"]
-#check (principalAdicFormalGlueingFGObj f : FGModuleCat.{u} R → FGGlueCat)
 
 /- The object and morphism assignments form the displayed finite-module
 formal-gluing functor. -/
-@[stacks 05ET "finite principal-adic formal-gluing functor"]
-#check (principalAdicFormalGlueingFGFunctor f :
-  FGModuleCat.{u} R ⥤ FGGlueCat)
 
 variable [IsNoetherianRing R]
 
 /- Proposition 15.90.19 (05ET): the finite-module formal-gluing functor for
 the `f`-adic completion is an equivalence. -/
-@[stacks 05ET "finite principal-adic formal-gluing equivalence"]
-#check (principalAdicFormalGlueingFGFunctor_isEquivalence f :
-  Functor.IsEquivalence (principalAdicFormalGlueingFGFunctor f))
+

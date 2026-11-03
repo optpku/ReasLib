@@ -29,14 +29,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace Proper
 
-/-- A finite-type quasi-separated morphism of algebraic spaces over a scheme
-with locally Noetherian target is proper if every DVR valuative square has a
-unique lift. -/
-instance of_dvr {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [IsLocallyNoetherian Y] [FiniteType f] [QuasiSeparated f]
-    [ValuativeCriterion.DVR f] : Proper f :=
-  sorry
-
 end Proper
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -28,24 +28,4 @@ corresponding to `f`. Then `a` is representable by algebraic spaces in the
 sense of Bootstrap Definition 80.3.1, encoded via Lemma 94.9.5 as relative
 representability of the associated map of categories fibred in sets, if and only
 if `f` is representable by algebraic spaces. -/
-@[stacks 04SY]
-#check (AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces.iff_fiberIsoClassMap :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [Functor.IsFibered.InSetoids X.p] [Functor.IsFibered.InSetoids Y.p]
-    (f : X ⟶ Y),
-    relativelyRepresentableByAlgebraicSpaces
-        ((Sets.toGroupoids (Over S)).map
-          ((Sets.ofPresheaf (Over S)).map
-            (BasedFunctor.fiberIsoClassMap (toBasedFunctor f)))) ↔
-      relativelyRepresentableByAlgebraicSpaces f)
 
-#check (AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces.iff_fiberIsoClass_ulift :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [Functor.IsFibered.InSetoids X.p] [Functor.IsFibered.InSetoids Y.p]
-    (f : X ⟶ Y) {F G : (Over S)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
-    (iX : Functor.fiberIsoClassPresheaf X.p ≅ F ⋙ uliftFunctor.{u + 1, u})
-    (iY : Functor.fiberIsoClassPresheaf Y.p ≅ G ⋙ uliftFunctor.{u + 1, u})
-    (ha : BasedFunctor.fiberIsoClassMap (toBasedFunctor f) =
-      iX.hom ≫ Functor.whiskerRight a uliftFunctor.{u + 1, u} ≫ iY.inv),
-    AlgebraicSpace.representableByAlgebraicSpaces a ↔
-      relativelyRepresentableByAlgebraicSpaces f)

@@ -36,22 +36,9 @@ variable {C : Type u} [_root_.CategoryTheory.Category.{v} C] [Abelian C]
 
 namespace property
 
-/-- Finite filtered-injective objects contain a zero object. -/
-instance containsZero : (property C).ContainsZero := sorry
-
-/-- Finite filtered-injective objects are closed under finite products. -/
-instance closedUnderFiniteProducts :
-    (property C).IsClosedUnderFiniteProducts := sorry
-
 end property
 
 namespace category
-
-/-- The finite filtered-injective full subcategory inherits binary biproducts from its canonical
-binary products and preadditive structure. -/
-noncomputable instance hasBinaryBiproducts :
-    HasBinaryBiproducts (category C) :=
-  HasBinaryBiproducts.of_hasBinaryProducts
 
 end category
 

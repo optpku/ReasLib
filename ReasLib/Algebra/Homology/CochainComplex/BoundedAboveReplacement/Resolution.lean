@@ -127,50 +127,6 @@ theorem comp_hom {R S T : QuasiIsoFrom P a K} (f : R ⟶ S) (g : S ⟶ T) :
 theorem comparison_naturality {R S : QuasiIsoFrom P a K} (f : R ⟶ S) :
     hom f ≫ S.comparison = R.comparison := f.comm
 
-/-- The functor selecting the bundled fixed-upper-bound model. -/
-abbrev modelFunctor (P : ObjectProperty A) (a : ℤ) (K : CochainComplex A ℤ) :
-    QuasiIsoFrom P a K ⥤ StrictlyLE.TermsIn P a :=
-  LocalizerMorphism.LeftResolution.modelFunctor (localizer P a) K
-
-/-- The fixed-bound model functor returns the bundled model. -/
-@[simp]
-theorem modelFunctor_obj (R : QuasiIsoFrom P a K) :
-    (modelFunctor P a K).obj R = R.model := rfl
-
-/-- The fixed-bound model functor retains the bundled model map. -/
-@[simp]
-theorem modelFunctor_map {R S : QuasiIsoFrom P a K} (f : R ⟶ S) :
-    (modelFunctor P a K).map f = modelHom f := rfl
-
-/-- The functor selecting the underlying cochain complex of a fixed-bound left resolution. -/
-abbrev complexFunctor (P : ObjectProperty A) (a : ℤ) (K : CochainComplex A ℤ) :
-    QuasiIsoFrom P a K ⥤ CochainComplex A ℤ :=
-  LocalizerMorphism.LeftResolution.objectFunctor (localizer P a) K
-
-/-- The underlying-complex functor returns the resolving complex. -/
-@[simp]
-theorem complexFunctor_obj (R : QuasiIsoFrom P a K) :
-    (complexFunctor P a K).obj R = R.complex := rfl
-
-/-- The underlying-complex functor retains the cochain map. -/
-@[simp]
-theorem complexFunctor_map {R S : QuasiIsoFrom P a K} (f : R ⟶ S) :
-    (complexFunctor P a K).map f = hom f := rfl
-
-/-- Forgetting the bundled fixed-bound models identifies the model and complex functors. -/
-theorem modelFunctor_comp_ι (P : ObjectProperty A) (a : ℤ) (K : CochainComplex A ℤ) :
-    modelFunctor P a K ⋙ StrictlyLE.TermsIn.ι P a = complexFunctor P a K := rfl
-
-/-- The fixed-bound comparisons form a natural transformation. -/
-abbrev comparisonNatTrans (P : ObjectProperty A) (a : ℤ) (K : CochainComplex A ℤ) :
-    complexFunctor P a K ⟶ (Functor.const (QuasiIsoFrom P a K)).obj K :=
-  LocalizerMorphism.LeftResolution.comparisonNatTrans (localizer P a) K
-
-/-- Evaluating the comparison transformation gives the resolution comparison. -/
-@[simp]
-theorem comparisonNatTrans_app (R : QuasiIsoFrom P a K) :
-    (comparisonNatTrans P a K).app R = R.comparison := rfl
-
 /-- Fixed-upper-bound left models are nonempty exactly when explicit model data exist. -/
 theorem nonempty_iff :
     Nonempty (QuasiIsoFrom P a K) ↔
@@ -196,5 +152,4 @@ theorem mk_comparison (M : CochainComplex.StrictlyLE.TermsIn P a) (f : M.obj ⟶
 end QuasiIsoFrom
 
 end CochainComplex.StrictlyLE.TermsIn
-
 

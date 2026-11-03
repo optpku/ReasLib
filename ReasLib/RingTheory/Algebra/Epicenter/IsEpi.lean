@@ -26,12 +26,4 @@ namespace Algebra
 
 variable {R : Type u} {S : Type v} [CommSemiring R] [CommSemiring S] [Algebra R S]
 
-/-- The epicenter is the whole algebra exactly when the structure morphism is
-an epimorphism of commutative algebras. -/
-@[simp, stacks 04VN "epicenter criterion for algebra epimorphisms"]
-theorem epicenter_eq_top_iff :
-    epicenter (R := R) (S := S) = ⊤ ↔ Algebra.IsEpi R S := by
-  rw [epicenter_eq_top_iff_includeLeft_eq_includeRight]
-  exact Algebra.IsEpi.iff_includeLeft_eq_includeRight.symm
-
 end Algebra

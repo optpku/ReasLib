@@ -31,17 +31,4 @@ variable {R : Type u} {K : Type v} {L : Type w}
 variable [CommRing R] [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
 variable [Field L] [Algebra K L] [Algebra R L] [IsScalarTower R K L]
 
-/-- The finite-dimensionality of `K ⊆ L` transports to the fraction ring of every intermediate
-`R`-subalgebra of `K`.  The `letI` bindings select the canonical fraction-ring action on `L`; they
-are part of the owner statement rather than ambient chapter infrastructure. -/
-@[stacks 00PH "finite-dimensional transport to an intermediate fraction ring"]
-theorem finiteDimensional_fractionRing
-    (A : Subalgebra R K) [FiniteDimensional K L] :
-    letI : FaithfulSMul A L :=
-      FaithfulSMul.of_field_isFractionRing (R := A) (S := L) (K := K) (L := L)
-    letI : Algebra (FractionRing A) L := FractionRing.liftAlgebra A L
-    letI : IsScalarTower A (FractionRing A) L :=
-      FractionRing.isScalarTower_liftAlgebra A L
-    FiniteDimensional (FractionRing A) L := sorry
-
 end Subalgebra

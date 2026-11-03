@@ -23,14 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Unramified morphisms of algebraic spaces are stable under composition. -/
-instance unramified_isStableUnderComposition {S : Scheme.{u}} :
-    MorphismProperty.IsStableUnderComposition
-      (@Unramified S : MorphismProperty (AlgebraicSpace S)) := sorry
-
-/-- The composition of unramified morphisms of algebraic spaces is unramified. -/
-instance unramified_comp {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Y ⟶ Z) [Unramified f] [Unramified g] :
-    Unramified (f ≫ g) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace

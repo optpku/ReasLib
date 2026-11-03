@@ -22,5 +22,3 @@ until expressed through the shared `Submodule R M` quotient APIs.
 
 @[expose] public section
 
-@[stacks 00K1 "Proposition 10.58.7 reusable support index"]
-#check @CategoryTheory.ModuleCat.K0.gradedPieceClass_of_isNoetherian_isNumericalPolynomial

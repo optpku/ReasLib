@@ -51,19 +51,7 @@ section
 
 variable {F : C ⥤ D} [Graded ι R F]
 
-/-- A graded functor preserves the degree of a homogeneous morphism. -/
-theorem map_mem_homDegree {X Y : C} (i : ι) {f : X ⟶ Y}
-    (hf : f ∈ GradedCategory.homDegree (R := R) X Y i) :
-    F.map f ∈ GradedCategory.homDegree (R := R) (F.obj X) (F.obj Y) i := sorry
-
 end
-
-/-- The identity functor preserves the grading. -/
-instance instGradedId : Graded ι R (𝟭 C) := sorry
-
-/-- A composite of grading-preserving functors preserves the grading. -/
-instance instGradedComp (F : C ⥤ D) (G : D ⥤ E) [Graded ι R F] [Graded ι R G] :
-    Graded ι R (F ⋙ G) := sorry
 
 end Functor
 

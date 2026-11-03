@@ -24,8 +24,4 @@ universe u
 
 /- Lemma 91.14.1: A morphism of algebraic spaces is a thickening if and only if its
 associated morphism of small étale ringed topoi is a thickening. -/
-@[stacks 0D16] #check
-  (AlgebraicGeometry.AlgebraicSpace.isThickening_iff_ringedToposHom :
-    ∀ {S : Scheme.{u}} {X X' : AlgebraicSpace S} (i : X ⟶ X'),
-      AlgebraicGeometry.AlgebraicSpace.IsThickening i ↔
-        RingedSite.ToposHom.IsThickening (AlgebraicGeometry.AlgebraicSpace.ringedToposHom i))
+

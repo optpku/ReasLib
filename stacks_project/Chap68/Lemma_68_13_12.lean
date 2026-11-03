@@ -26,18 +26,4 @@ universe u
 Let `x ∈ |X|` with residual space `Z ⊂ X`. Assume `X` is locally Noetherian.
 Then `x` is a closed point of `|X|` if and only if the morphism `Z ⟶ X` is a
 closed immersion. -/
-@[stacks 0H1U] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsResidualSpace.mem_closedPoints_iff_isClosedImmersion :
-    ∀ {S : Scheme.{u}} {X Z : AlgebraicSpace S} [IsLocallyNoetherian X]
-      {x : Points X} (ι : Z ⟶ X) [IsResidualSpace ι x],
-      x ∈ closedPoints (Points X) ↔ IsClosedImmersion ι)
 
-#check (AlgebraicGeometry.AlgebraicSpace.IsResidualSpace.mem_closedPoints :
-  ∀ {S : Scheme.{u}} {X Z : AlgebraicSpace S} {x : Points X}
-    (ι : Z ⟶ X) [IsResidualSpace ι x] [IsClosedImmersion ι],
-    x ∈ closedPoints (Points X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsResidualSpace.isClosedImmersion_of_mem_closedPoints :
-  ∀ {S : Scheme.{u}} {X Z : AlgebraicSpace S} [IsLocallyNoetherian X]
-    {x : Points X} (ι : Z ⟶ X) [IsResidualSpace ι x]
-    (hx : x ∈ closedPoints (Points X)), IsClosedImmersion ι)

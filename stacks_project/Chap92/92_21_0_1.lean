@@ -27,4 +27,4 @@ thickenings (f, f') such that Ker(i♯) is identified with 𝒢 and (f')♯ indu
     [AlgebraicGeometry.RingedSpace.IsFirstOrderThickening t] (f : X ⟶ S) {G : X.Modules}
     (c : (f^*).obj (AlgebraicGeometry.RingedSpace.Hom.idealModule t) ⟶ G), Type (u + 1))
 #check AlgebraicGeometry.RingedSpace.Thickening.PullbackSolution.of
-#check AlgebraicGeometry.RingedSpace.Thickening.PullbackSolution.spec
+

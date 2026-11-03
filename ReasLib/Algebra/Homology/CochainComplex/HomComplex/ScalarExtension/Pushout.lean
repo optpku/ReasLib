@@ -36,18 +36,6 @@ variable [hpush : Algebra.IsPushout R R' A A']
 
 include hpush
 
-/-- A pushout base change carries the relatively flat, bounded Hom model to a complex that is
-termwise flat over the new base ring.  The finite-projective source is the precise hypothesis that
-makes each Hom term a finite sum of target terms. -/
-@[stacks 0E1U "termwise flatness of a pushout Hom model"]
-theorem isTermwiseFlatOver
-    (P F : CochainComplex (ModuleCat A) ℤ)
-    (hP : CochainComplex.minus (ModuleCat A) P)
-    (hPfp : P.IsTermwiseFiniteProjective)
-    (hF : CochainComplex.plus (ModuleCat A) F)
-    (hFflat : F.IsTermwiseFlatOver R) :
-    ((CochainComplex.HomComplex.ScalarExtension.functor (algebraMap A A')).obj
-      (CochainComplex.HomComplex.moduleComplex A P F)).IsTermwiseFlatOver R' := sorry
 /- Proof strategy: apply the generic Hom-complex flatness theorem over `R`, then transport each
 finite support term through `Algebra.IsPushout.cancelBaseChange`. -/
 

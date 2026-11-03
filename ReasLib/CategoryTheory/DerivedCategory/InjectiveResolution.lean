@@ -44,25 +44,9 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [HasDerivedCategory.
 
 namespace Lift
 
-/-- Every factorization of a functorial bounded-below injective
-resolution through the canonical bounded-below localization is an equivalence.
--/
-@[stacks 05TK]
-theorem isEquivalence (J : HomotopyCategory.Plus.InjectiveResolutionFunctor 𝒜)
-    (L : DerivedCategory.Plus 𝒜 ⥤ HomotopyCategory.Plus.Injective 𝒜)
-    (fac : DerivedCategory.Plus.Qh ⋙ L ≅ J.toFunctor) :
-    Functor.IsEquivalence L := sorry
-
 end Lift
 
 namespace toDerived
-
-/-- Once a functorial bounded-below injective resolution has
-been fixed, the canonical functor `K⁺ᵢ(𝒜) ⥤ D⁺(𝒜)` is an equivalence. -/
-@[stacks 013V]
-theorem isEquivalence_of_resolution
-    (J : HomotopyCategory.Plus.InjectiveResolutionFunctor 𝒜) :
-    Functor.IsEquivalence (HomotopyCategory.Plus.Injective.toDerived 𝒜) := sorry
 
 end toDerived
 

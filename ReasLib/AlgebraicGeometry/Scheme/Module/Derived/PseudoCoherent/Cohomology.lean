@@ -30,24 +30,4 @@ namespace AlgebraicGeometry.Scheme.ModuleDerived.PseudoCoherent
 
 variable {X : Scheme.{u}} {E : RingedSpace.ModuleDerived X.toRingedSpace} {m i : ℤ}
 
-/-- The cohomology sheaves of an `m`-pseudo-coherent derived module in degrees strictly
-above `m` are quasicoherent. -/
-theorem higherCohomology_isQuasicoherent
-    (hE : RingedSpace.ModuleDerived.IsMPseudoCoherent E m) (hi : m < i) :
-    (RingedSpace.ModuleDerived.cohomologySheaf E i).IsQuasicoherent := sorry
-
-/-- The degree-`m` cohomology sheaf of an `m`-pseudo-coherent derived module is a quotient
-of a quasicoherent module. -/
-theorem exists_quasicoherent_epi
-    (hE : RingedSpace.ModuleDerived.IsMPseudoCoherent E m) :
-    ∃ F : RingedSpace.QCoh X.toRingedSpace,
-      ∃ f : F.obj ⟶ RingedSpace.ModuleDerived.cohomologySheaf E m, Epi f := sorry
-
-/-- A pseudo-coherent derived module on a scheme has quasicoherent cohomology in every
-degree. -/
-theorem derivedQuasiCoherentModuleProperty
-    (hE : RingedSpace.ModuleDerived.IsPseudoCoherent E) :
-    DerivedCategory.cohomologyIn
-      (RingedSpace.quasiCoherentModuleProperty X.toRingedSpace) E := sorry
-
 end AlgebraicGeometry.Scheme.ModuleDerived.PseudoCoherent

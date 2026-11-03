@@ -24,6 +24,5 @@ namespace CategoryTheory
 @[stacks 0147] #check @Functor.IsHomological
 #check @Functor.map_distinguished_exact
 #check @Functor.rightOp
-#check @Functor.rightOp_isHomological
 
 end CategoryTheory

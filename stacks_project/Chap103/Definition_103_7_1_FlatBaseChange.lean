@@ -17,7 +17,3 @@ public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.FlatBaseChange
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidsOver.HasFlatBaseChange :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X : AlgebraicGeometry.GroupoidsOver S}
-    [AlgebraicGeometry.AlgebraicStack X],
-    AlgebraicGeometry.GroupoidsOver.etaleModules X → Prop)

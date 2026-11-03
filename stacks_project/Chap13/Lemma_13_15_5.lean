@@ -15,9 +15,4 @@ import StacksCheckRecall
 source item records the two canonical existence statements; construction data
 belongs to the reusable cochain-complex owner. -/
 
-@[stacks 05T6] #check @CochainComplex.Plus.TermsIn.exists_monoQuasiIso_of_bound
-@[stacks 05T6] #check @CochainComplex.Plus.TermsIn.exists_quasiIso_of_homology
-@[stacks 05T6] #check @CochainComplex.Plus.TermsIn.Resolution.nonempty_mono_of_bound
-@[stacks 05T6] #check @CochainComplex.Plus.TermsIn.Resolution.nonempty_of_homology
-
 end

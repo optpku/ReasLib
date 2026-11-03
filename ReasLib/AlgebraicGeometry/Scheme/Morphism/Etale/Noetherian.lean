@@ -21,8 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Etale
 
-/-- The source of an étale morphism to a locally Noetherian scheme is locally Noetherian. -/
-instance instIsLocallyNoetherianLeft {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (U : X.Etale) : IsLocallyNoetherian U.left := sorry
-
 end AlgebraicGeometry.Scheme.Etale

@@ -33,42 +33,7 @@ namespace CategoryTheory.ModuleCat.IdealPowerTower.Perfect
 
 variable {A : Type u} [CommRing A] {I : Ideal A}
 
-/-- Lemma 15.98.4 (09AW), perfectness clause: the homotopy limit of a Cartesian ideal-power
-tower with perfect first stage is perfect. -/
-@[stacks 09AW "(1), perfect ideal-power limit"]
-theorem limit [IsAdicComplete I A]
-    (T : IdealPowerTower I)
-    (h_first : (T.obj 0).IsPerfect)
-    (h_cartesian : T.IsCartesian)
-    {K : DerivedCategory (ModuleCat.{u, u} A)}
-    (hK : HomotopyLimit.IsOf T.toBase K) :
-    K.IsPerfect := sorry
-
 namespace Limit
-
-/-- Lemma 15.98.4 (09AW), base-change clause: the map from the presented limit after base change
-to stage `n` is an isomorphism in every explicit derived extension model. -/
-@[stacks 09AW "(3), perfect ideal-power limit base change"]
-theorem baseChangeMap_isIso [IsAdicComplete I A]
-    (T : IdealPowerTower I)
-    (h_first : (T.obj 0).IsPerfect)
-    (h_cartesian : T.IsCartesian)
-    {K : DerivedCategory (ModuleCat.{u, u} A)}
-    (P : HomotopyLimit.Presentation T.toBase K) (n : ℕ)
-    (E : IdealPowerTower.Extension I n) :
-    IsIso (IdealPowerTower.Limit.baseChangeMap T P n E) := sorry
-
-/-- Without choosing a homotopy-limit presentation publicly, base change of the intrinsic
-perfect limit is nonemptily isomorphic to stage `n`. -/
-@[stacks 09AW "presentation-independent perfect ideal-power base change"]
-theorem nonemptyIso [IsAdicComplete I A]
-    (T : IdealPowerTower I)
-    (h_first : (T.obj 0).IsPerfect)
-    (h_cartesian : T.IsCartesian)
-    {K : DerivedCategory (ModuleCat.{u, u} A)}
-    (hK : HomotopyLimit.IsOf T.toBase K) (n : ℕ)
-    (E : IdealPowerTower.Extension I n) :
-    Nonempty (IdealPowerTower.Limit.baseChange K n E ≅ T.obj n) := sorry
 
 end Limit
 

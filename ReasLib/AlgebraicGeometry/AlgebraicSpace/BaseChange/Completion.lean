@@ -69,42 +69,8 @@ theorem specAdicCompletionHom_eq (A : Type u) [CommRing A] [IsLocalRing A] :
         (Category.comp_id (specAdicCompletionSchemeHom A)) :=
   rfl
 
-/-- The base change `Y = X ×_{Spec(A)} Spec(A^∧)` of an algebraic space over
-`Spec(A)` to the spectrum of the `m`-adic completion of `A`. -/
-abbrev completionBaseChange (A : Type u) [CommRing A] [IsLocalRing A]
-    (X : AlgebraicSpace (Spec (.of A))) : AlgebraicSpace (Spec (.of A)) :=
-  pullback (SchemeRealization.toBase X) (specAdicCompletionHom A)
-
-/-- `completionBaseChange A X` is the fibre product of `SchemeRealization.toBase X` with
-`specAdicCompletionHom A`. -/
-theorem completionBaseChange_eq (A : Type u) [CommRing A] [IsLocalRing A]
-    (X : AlgebraicSpace (Spec (.of A))) :
-    completionBaseChange A X = pullback (SchemeRealization.toBase X) (specAdicCompletionHom A) :=
-  rfl
-
 namespace completionBaseChange
 
-/-- The projection `Y ⟶ X` of the base change to the `m`-adic completion. -/
-abbrev fst (A : Type u) [CommRing A] [IsLocalRing A]
-    (X : AlgebraicSpace (Spec (.of A))) :
-    completionBaseChange A X ⟶ X :=
-  pullback.fst (SchemeRealization.toBase X) (specAdicCompletionHom A)
-
-/-- The projection `Y ⟶ Spec(A^∧)` of the base change to the `m`-adic
-completion. -/
-abbrev snd (A : Type u) [CommRing A] [IsLocalRing A]
-    (X : AlgebraicSpace (Spec (.of A))) :
-    completionBaseChange A X ⟶ specAdicCompletion A :=
-  pullback.snd (SchemeRealization.toBase X) (specAdicCompletionHom A)
-
 end completionBaseChange
-
-/-- The projections exhibit `completionBaseChange A X` as the fibre product of
-`SchemeRealization.toBase X` and `specAdicCompletionHom A`. -/
-theorem isPullback_completionBaseChange (A : Type u) [CommRing A] [IsLocalRing A]
-    (X : AlgebraicSpace (Spec (.of A))) :
-    IsPullback (completionBaseChange.fst A X) (completionBaseChange.snd A X)
-      (SchemeRealization.toBase X) (specAdicCompletionHom A) :=
-  IsPullback.of_hasPullback (SchemeRealization.toBase X) (specAdicCompletionHom A)
 
 end AlgebraicGeometry.AlgebraicSpace

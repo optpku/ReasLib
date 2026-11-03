@@ -23,9 +23,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.Scheme.Regular
 
-/-- Regularity of schemes is local for the smooth precoverage. -/
-instance smoothLocal :
-    ObjectProperty.IsLocal (AlgebraicGeometry.Scheme.Regular : ObjectProperty Scheme.{u})
-      AlgebraicGeometry.Scheme.bigSmoothPrecoverage := sorry
-
 end AlgebraicGeometry.Scheme.Regular

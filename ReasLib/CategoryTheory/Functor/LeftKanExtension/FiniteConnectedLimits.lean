@@ -33,48 +33,7 @@ variable {D : Type u₂} [Category.{v₂} D]
 variable (u : C ⥤ D)
 variable [∀ P : Cᵒᵖ ⥤ Type t, u.op.HasPointwiseLeftKanExtension P]
 
-/-- Left Kan extension along a functor preserving finite connected limits preserves all finite
-connected limits of `Type`-valued presheaves. Preservation of a particular shape is supplied by
-the generic `PreservesFiniteConnectedLimits` projection. -/
-instance preservesFiniteConnectedLimits
-    [HasFiniteConnectedLimits C] [PreservesFiniteConnectedLimits u] :
-    PreservesFiniteConnectedLimits
-      (u.op.lan : (Cᵒᵖ ⥤ Type t) ⥤ Dᵒᵖ ⥤ Type t) := sorry
-
 namespace Pullbacks
-
-/-- Pullback and equalizer existence and preservation give the aggregate finite-connected-limit
-instance for left Kan extension. -/
-theorem ofEqualizers
-    [HasPullbacks C] [HasEqualizers C]
-    [PreservesLimitsOfShape WalkingCospan u]
-    [PreservesLimitsOfShape WalkingParallelPair u] :
-    PreservesFiniteConnectedLimits
-      (u.op.lan : (Cᵒᵖ ⥤ Type t) ⥤ Dᵒᵖ ⥤ Type t) := sorry
-
-/-- The pullback/equalizer criterion projected to an arbitrary finite connected shape. -/
-theorem preservesLimitsOfShape
-    [HasPullbacks C] [HasEqualizers C]
-    [PreservesLimitsOfShape WalkingCospan u]
-    [PreservesLimitsOfShape WalkingParallelPair u]
-    (I : Type w) [SmallCategory I] [FinCategory I] [IsConnected I] :
-    PreservesLimitsOfShape I (u.op.lan : (Cᵒᵖ ⥤ Type t) ⥤ Dᵒᵖ ⥤ Type t) := sorry
-
-/-- The pullback/equalizer criterion specialized to pullbacks. -/
-theorem preservesPullbacks
-    [HasPullbacks C] [HasEqualizers C]
-    [PreservesLimitsOfShape WalkingCospan u]
-    [PreservesLimitsOfShape WalkingParallelPair u] :
-    PreservesLimitsOfShape WalkingCospan
-      (u.op.lan : (Cᵒᵖ ⥤ Type t) ⥤ Dᵒᵖ ⥤ Type t) := sorry
-
-/-- The pullback/equalizer criterion specialized to equalizers. -/
-theorem preservesEqualizers
-    [HasPullbacks C] [HasEqualizers C]
-    [PreservesLimitsOfShape WalkingCospan u]
-    [PreservesLimitsOfShape WalkingParallelPair u] :
-    PreservesLimitsOfShape WalkingParallelPair
-      (u.op.lan : (Cᵒᵖ ⥤ Type t) ⥤ Dᵒᵖ ⥤ Type t) := sorry
 
 end Pullbacks
 

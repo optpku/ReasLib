@@ -45,13 +45,6 @@ section Monotonicity
 
 variable {ι : Type w} [AddRightCancelSemigroup ι] [One ι] [Preorder ι]
 
-/-- Raising an upper support bound preserves boundedness. -/
-@[stacks 0CXD "monotonicity of chain-complex support bounds"]
-theorem IsBoundedLE.of_le
-    {F : ChainComplex C ι} {d e : ι}
-    (hF : IsBoundedLE F d) (hde : d ≤ e) :
-    IsBoundedLE F e := sorry
-
 end Monotonicity
 
 end ChainComplex

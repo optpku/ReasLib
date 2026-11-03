@@ -18,5 +18,3 @@ open CategoryTheory CategoryTheory.Limits Opposite
 owner is `CochainComplex.LowerTruncation.Resolution`; no Chapter 13 wrapper is needed.
 -/
 
-@[stacks 070P] #check @CochainComplex.LowerTruncation.Resolution.intoLimit
-#check @CochainComplex.LowerTruncation.Resolution.intoLimit_comp_π

@@ -23,5 +23,4 @@ open CategoryTheory
 
 /- Lemma 15.79.4 (07LU): a complex is perfect if its derived reduction modulo a nilpotent ideal
 is perfect. -/
-@[stacks 07LU "Lemma 15.79.4"]
-#check @isPerfect_of_derivedTensorWithAlgebra_quotient_isPerfect_of_isNilpotent
+

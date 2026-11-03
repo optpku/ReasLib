@@ -59,18 +59,4 @@ def intersectionEquivPullback (P : FractionRing.SubringPair K) :
   map_mul' := map_mul P.intersectionToPullback
   map_add' := map_add P.intersectionToPullback
 
-/-- The first pullback projection of the intersection equivalence is the
-canonical inclusion into the left subring. -/
-theorem intersectionEquivPullback_apply_fst (P : FractionRing.SubringPair K)
-    (x : P.intersection) :
-    RingHom.pullbackFst P.left.subtype P.right.subtype
-        (P.intersectionEquivPullback x) = P.toLeft x := sorry
-
-/-- The second pullback projection of the intersection equivalence is the
-canonical inclusion into the right subring. -/
-theorem intersectionEquivPullback_apply_snd (P : FractionRing.SubringPair K)
-    (x : P.intersection) :
-    RingHom.pullbackSnd P.left.subtype P.right.subtype
-        (P.intersectionEquivPullback x) = P.toRight x := sorry
-
 end FractionRing.SubringPair

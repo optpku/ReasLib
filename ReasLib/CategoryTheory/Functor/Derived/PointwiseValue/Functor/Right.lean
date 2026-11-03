@@ -39,22 +39,6 @@ noncomputable def functor (F : C ⥤ D) (S : MorphismProperty C)
 
 namespace functor
 
-/-- The pointwise right-derived value functor is computed by `RightDerived.Value.obj` on
-objects. -/
-@[simp, stacks 05SA "pointwise right-derived value functor computation"]
-theorem obj (F : C ⥤ D) (S : MorphismProperty C)
-    [F.HasPointwiseRightDerivedFunctor S] (X : C) :
-    (functor F S).obj X = RightDerived.Value.obj F S X := sorry
-
-/-- The pointwise right-derived value functor is computed by `RightDerived.Value.map` on
-morphisms. -/
-@[simp, stacks 05SA "pointwise right-derived value functor computation"]
-theorem map (F : C ⥤ D) (S : MorphismProperty C)
-    [F.HasPointwiseRightDerivedFunctor S] {X Y : C} (f : X ⟶ Y) :
-    (functor F S).map f = RightDerived.Value.map F S f := sorry
-
 end functor
-
-
 
 end CategoryTheory.Functor.RightDerived.Value

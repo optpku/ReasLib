@@ -25,9 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An algebraic space has the resolution property when its structure sheaf has the generic
-resolution property for sheaves of modules. -/
-abbrev HasResolutionProperty {S : Scheme.{u}} (X : AlgebraicSpace S) : Prop :=
-  SheafOfModules.HasResolutionProperty (structureSheaf X)
-
 end AlgebraicGeometry.AlgebraicSpace

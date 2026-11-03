@@ -30,18 +30,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 namespace Spaces
 namespace Curves
 
-/-- The full subcategory of `𝒞urves` cut out by `nodal` is fibred in
-groupoids over `Over S`. -/
-instance instIsFiberedInGroupoids_nodal (S : Scheme.{u}) :
-    Functor.IsFibered.InGroupoids ((nodal S).ι ⋙ p S) :=
-  sorry
-
-/-- The structure morphism of the stack of nodal curves over a scheme is smooth. -/
-instance instSmooth_nodal (S : Scheme.{u}) :
-    CohStack.Hom.Smooth
-      (inclusionOf (nodal S) ≫ CohStack.toIdentitySlice (toGroupoids S)) :=
-  sorry
-
 end Curves
 end Spaces
 end AlgebraicGeometry.AlgebraicSpace

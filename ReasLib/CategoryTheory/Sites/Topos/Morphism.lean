@@ -39,10 +39,6 @@ of topoi. -/
 scoped notation:100 f "⁻¹" => LeftExactAdjunction.inverseImage f
 scoped notation:100 f "_*" => LeftExactAdjunction.pushforward f
 
-/-- The inverse image of a morphism of topoi preserves finite limits. -/
-theorem inverseImage_preservesFiniteLimits (f : MorphismOfTopoiIn J K) :
-    PreservesFiniteLimits f.inverseImage := sorry
-
 section Terminal
 
 variable {JC : GrothendieckTopology C} {JD : GrothendieckTopology D}

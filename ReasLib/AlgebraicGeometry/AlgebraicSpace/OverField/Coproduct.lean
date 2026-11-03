@@ -70,19 +70,6 @@ def ofSigmaSpec {X : AlgebraicSpace (Spec (CommRingCat.of k))} (ι : Type u)
       iso := Iso.refl (SchemeOverField.sigmaSpec ι A) }
     e
 
-/-- A finite local-Artinian coproduct presentation of an algebraic space exposes
-the local, Artinian, and finite-dimensional conditions on its component algebras,
-together with an isomorphism over `Spec k` to the associated coproduct of
-spectra. -/
-theorem spec {X : AlgebraicSpace (Spec (CommRingCat.of k))}
-    (D : FiniteLocalArtinianCoproduct X) :
-    (∀ i : D.coproduct.ι, IsLocalRing (D.coproduct.algebra i)) ∧
-      (∀ i : D.coproduct.ι, IsArtinianRing (D.coproduct.algebra i)) ∧
-      (∀ i : D.coproduct.ι, FiniteDimensional k (D.coproduct.algebra i)) ∧
-      Nonempty
-        (X ≅ ofOver (SchemeOverField.sigmaSpec D.coproduct.ι D.coproduct.algebra)) :=
-  sorry
-
 end FiniteLocalArtinianCoproduct
 
 end AlgebraicGeometry.AlgebraicSpace

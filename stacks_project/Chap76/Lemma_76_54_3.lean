@@ -27,8 +27,4 @@ universe u
 thickening of algebraic spaces. Let `K'` in `D(𝒪_{X'})` be an object such that
 `K = Li^* K'` is pseudo-coherent, where `Li^*` is `modulePullbackDerived i`.
 Then `K'` is pseudo-coherent. -/
-@[stacks 0DL3]
-#check (AlgebraicGeometry.AlgebraicSpace.IsFiniteOrderThickening.isPseudoCoherent_of_pullback :
-  ∀ {S : Scheme.{u}} {X X' : AlgebraicSpace S} (i : X ⟶ X')
-    [IsFiniteOrderThickening i] (K' : ModuleDerived X'),
-    IsPseudoCoherent X ((modulePullbackDerived i).obj K') → IsPseudoCoherent X' K')
+

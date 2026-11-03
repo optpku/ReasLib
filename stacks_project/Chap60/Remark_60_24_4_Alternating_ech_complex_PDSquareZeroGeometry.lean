@@ -27,20 +27,6 @@ variable (comm : Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ base =
   fibre ≫ x₀ ≫ I.subschemeι)
 
 variable (hJ : ∀ x ∈ J, IsNilpotent x)
-variable (hrelative : CrystallineBaseCompatible I γ hc x₀
-  (CechCrisCover.affineCrystallineObject I γ hc x₀ J δ hJ base fibre comm))
+
 variable (hopen : IsOpenImmersion fibre)
 
-variable (hbase : Spec.map (CommRingCat.ofHom (CrystallinePDDeRham.differentialLift A B δ)) ≫
-  base = CrystallinePDSquareZeroGeometry.extendedBase A B δ base)
-
-variable (F : CrystallineModuleSheaf.CrisModuleSheaf S I γ hc X x₀)
-variable [CrystallineCoefficients.SectionsCoherent I γ hc x₀ F]
-variable [CrystallineModuleSheaf.CrisModuleSheaf.IsCrystal F]
-variable [CrystallineModuleSheaf.CrisModuleSheaf.IsLocallyQuasiCoherent F]
-
-#check (CrystallinePDSquareZeroGeometry.connection A B δ I γ hc x₀ base fibre comm
-    hJ hrelative hopen hbase F :
-  Connection (ambientDividedPowerDifferentialDerivation (A := A) δ)
-    (CrystallinePDSquareZeroGeometry.coefficientModule B δ I γ hc x₀ base fibre comm
-      hJ hrelative hopen F))

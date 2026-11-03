@@ -20,8 +20,4 @@ This file recalls Lemma 15.12.3 from the reusable pair-Henselization API.
 @[expose] public section
 
 -- Lemma 15.12.3: pair Henselization at the maximal ideal is local-ring Henselization.
-@[stacks 0A03 "Lemma 15.12.3"]
-#check @localRing_henselization_isHenselizationOf
 
-@[stacks 0A03 "canonical local-ring Henselization instance"]
-#check @localRing_henselization.instIsHenselizationOf

@@ -17,22 +17,3 @@ open AlgebraicGeometry.AlgebraicSpace.Modules
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.hasLengthAt :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules) (x : Points X) (d : ℕ∞), Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.hasLengthAt_iff :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules) (x : Points X) (d : ℕ∞),
-    hasLengthAt F x d ↔
-      ∃ (U : Over S) (φ : ofOver U ⟶ X),
-        Etale φ ∧ ∃ u : U.left,
-          Points.mapOfOver φ u = x ∧ lengthOnEtaleChart φ F u = d)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.hasLengthAt_of_lengthOnEtaleChart :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S} (φ : ofOver U ⟶ X) [Etale φ]
-    (F : X.Modules) {u : U.left} {x : Points X} {d : ℕ∞}
-    (hu : Points.mapOfOver φ u = x) (hd : lengthOnEtaleChart φ F u = d),
-    hasLengthAt F x d)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.hasFiniteNonzeroLengthAt_iff_hasLengthAt :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules) (x : Points X),
-    hasFiniteNonzeroLengthAt F x ↔ ∃ d : ℕ∞, 0 < d ∧ d < ⊤ ∧ hasLengthAt F x d)

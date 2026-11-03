@@ -20,8 +20,4 @@ open CategoryTheory AlgebraicGeometry
 universe u
 
 /- Lemma 76.46.4: A pseudo-coherent morphism is locally of finite presentation. -/
-@[stacks 06BU] #check
-  (AlgebraicGeometry.AlgebraicSpace.locallyOfFinitePresentation_of_pseudoCoherent :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [AlgebraicGeometry.AlgebraicSpace.PseudoCoherent f],
-      AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation f)
+

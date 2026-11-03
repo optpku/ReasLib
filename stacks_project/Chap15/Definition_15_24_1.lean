@@ -33,7 +33,4 @@ when it is the least ideal whose multiple of the module contains `x`. -/
 /- The reusable predicate is meaningful for arbitrary modules over a
 commutative semiring. -/
 #check @IsContentIdeal
-#check @IsContentIdeal.iff
-#check @IsContentIdeal.mem
-#check @IsContentIdeal.le
-#check @IsContentIdeal.unique
+

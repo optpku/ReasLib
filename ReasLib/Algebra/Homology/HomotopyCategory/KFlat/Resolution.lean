@@ -60,18 +60,6 @@ noncomputable abbrev counitApp (P : ResolutionFunctor C)
     P.ambient.obj K ⟶ K :=
   P.counit.app K
 
-/-- A functorial K-flat resolution supplies the existing objectwise K-flat resolution
-condition. This direction forgets data and therefore remains a proposition-level bridge. -/
-@[stacks 0FPB "functorial resolutions imply K-flat resolutions"]
-theorem hasResolutions (P : ResolutionFunctor C) : HasResolutions C := sorry
-
-/-- A functorial K-flat replacement carries ambient quasi-isomorphisms to restricted
-quasi-isomorphisms between K-flat objects. -/
-@[stacks 0FPB "functorial K-flat replacement preserves quasi-isomorphisms"]
-theorem map_quasiIso (P : ResolutionFunctor C) {K L : HomotopyCategory C (up ℤ)}
-    (f : K ⟶ L) (hf : HomotopyCategory.quasiIso C (up ℤ) f) :
-    quasiIso (C := C) (P.toFunctor.map f) := sorry
-
 end ResolutionFunctor
 
 end CategoryTheory.HomotopyCategory.KFlat

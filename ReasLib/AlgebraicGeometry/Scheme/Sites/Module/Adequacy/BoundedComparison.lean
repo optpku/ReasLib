@@ -21,18 +21,4 @@ universe u
 
 namespace SheafOfModules.Adeq
 
-/-- On the affine scheme `Spec A`, the bounded-below comparison functor induced by the
-canonical adequate-object property is an equivalence. -/
-theorem boundedBelowComparisonIsEquivalence
-    (τ : StandardTopology) (A : CommRingCat.{u})
-    [Abelian (RingedSite.ModuleCat.{u}
-      (StandardTopology.Big.ringedSite τ (Scheme.Spec.obj (op A))))]
-    [ObjectProperty.IsWeakSerreClass (property (Scheme.Spec.obj (op A)) τ)]
-    [HasDerivedCategory.{u} (RingedSite.ModuleCat.{u}
-      (StandardTopology.Big.ringedSite τ (Scheme.Spec.obj (op A))))]
-    [HasDerivedCategory.{u}
-      (property (Scheme.Spec.obj (op A)) τ).FullSubcategory] :
-    Functor.IsEquivalence
-      (Comparison.functor (property (Scheme.Spec.obj (op A)) τ)) := sorry
-
 end SheafOfModules.Adeq

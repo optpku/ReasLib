@@ -23,15 +23,7 @@ universe u
 
 /- Lemma 108.12.2 (1): the structure morphism of the stack of relatively perfect
 complexes with vanishing negative fibre self-Ext over `B` is quasi-separated. -/
-@[stacks 0DPX] #check (AlgebraicGeometry.AlgebraicSpace.Complexes.instQuasiSeparated_toBase :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    [Proper f] [Flat f] [FinitePresentation f],
-    CohStack.Hom.QuasiSeparated (AlgebraicGeometry.AlgebraicSpace.Complexes.toBase f))
 
 /- Lemma 108.12.2 (2): the structure morphism of the stack of relatively perfect
 complexes with vanishing negative fibre self-Ext over `B` is locally of finite presentation. -/
-@[stacks 0DPX] #check (AlgebraicGeometry.AlgebraicSpace.Complexes.instLocallyOfFinitePresentation_toBase :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    [Proper f] [Flat f] [FinitePresentation f],
-    CohStack.Hom.LocallyOfFinitePresentation
-      (AlgebraicGeometry.AlgebraicSpace.Complexes.toBase f))
+

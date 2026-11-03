@@ -30,12 +30,6 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- The spectrum of a residue field is universally catenary. -/
-instance instUniversallyCatenarySpecResidueField {X : Scheme.{u}} (x : X) :
-    UniversallyCatenary (Spec (X.residueField x)) :=
-  @instUniversallyCatenarySpec (X.residueField x) _
-    (@instUniversallyCatenaryRingOfField.{u, u} (X.residueField x) _)
-
 /-- The structure morphism of a scheme-theoretic fibre is locally of finite type when the
 ambient morphism is. -/
 instance instLocallyOfFiniteTypeFiberToSpecResidueField
@@ -52,20 +46,5 @@ constant-zero dimension function along the morphism to `Spec κ(s)`. -/
 noncomputable abbrev fiberRelativeDimensionFunction
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (s : S) : f.fiber s → ℤ :=
   (f.fiberToSpecResidueField s).relativeDimensionFunction (fun _ ↦ 0)
-
-/-- On a fibre, the relative dimension function is the residue-field transcendence degree. -/
-theorem fiberRelativeDimensionFunction_apply
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (s : S) (x : f.fiber s) :
-    f.fiberRelativeDimensionFunction s x =
-      ((f.fiberToSpecResidueField s).residueFieldTrdegAt x : ℤ) := sorry
-
-/-- A family of `k`-cycles on the scheme-theoretic fibres of `f : X ⟶ S`. -/
-abbrev FiberCycleFamily {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (k : ℤ) : Type u :=
-  (s : S) → CycleGroup (f.fiber s) (f.fiberRelativeDimensionFunction s) k
-
-/-- Unfolding the type of a family of cycles on fibres. -/
-theorem FiberCycleFamily_def {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (k : ℤ) :
-    f.FiberCycleFamily k =
-      ((s : S) → CycleGroup (f.fiber s) (f.fiberRelativeDimensionFunction s) k) := sorry
 
 end AlgebraicGeometry.Scheme.Hom

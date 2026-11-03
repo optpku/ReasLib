@@ -13,4 +13,4 @@ public import StacksCheckRecall.CommandCrossRef
 
 /- Legacy import compatibility for the 7.28.5 comma-site support tree.  The
 public owner is `CostructuredArrow.CocontinuousOver` in ReasLib. -/
-@[stacks 0D5R "comma-site direct image"] #check @CategoryTheory.CostructuredArrow.CocontinuousOver.directImageComparison
+

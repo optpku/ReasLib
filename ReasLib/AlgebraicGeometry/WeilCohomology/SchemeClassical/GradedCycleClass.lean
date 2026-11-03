@@ -40,21 +40,4 @@ variable {cyclePullback : ∀ {X Y : V},
   (X ⟶ Y) → CHgrade Y →ₐᵍ[ℤ] CHgrade X}
 variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 
-variable (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-  H CH Hgrade CHgrade cyclePullback cyclePushforward)
-
-/-- The cycle-class homomorphism restricted to codimension `i` cycles and its
-prescribed cohomological degree 2i in Tate coordinates. The source-valued
-external version is twistedCycleClass. -/
-def gradedCycleClass (X : V) (i : ℤ) :
-    CHgrade X i →+ Hgrade X (2 * i) :=
-  AddMonoidHom.codRestrict
-    ((T.cycleClass X).comp (CHgrade X i).subtype.toAddMonoidHom)
-    (Hgrade X (2 * i)) (T.cycleClass_mem X i)
-
-/-- The graded cycle-class homomorphism agrees with the total cycle-class map
-after coercion to total cohomology. -/
-theorem gradedCycleClass_apply (X : V) (i : ℤ) (alpha : CHgrade X i) :
-    T.gradedCycleClass X i alpha = T.cycleClass X alpha := sorry
-
 end WeilCohomology.SchemeClassicalTheory

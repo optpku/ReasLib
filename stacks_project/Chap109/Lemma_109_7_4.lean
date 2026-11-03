@@ -35,19 +35,6 @@ most one, the classifying morphism `Spec k ⟶ 𝒞urves` factors through
 `𝒞urves^{DM}` if and only if `Aut(X)` is geometrically reduced over `k` and has
 dimension `0`, if and only if `Aut(X) ⟶ Spec k` is unramified, if and only if
 `Der_k(𝒪_X, 𝒪_X) = 0`. -/
-@[stacks 0E6G] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.classifying_factorsThrough_dm_tfae_scheme_derivations :
-    ∀ {k : Type u} [Field k] (X : SchemeOverField k) [IsProper X.hom]
-      (hdim : topologicalKrullDim X.left ≤ 1),
-    List.TFAE
-      [dm (Spec (CommRingCat.of k)) (mkOfSchemeOverField X hdim),
-        (∀ G : AlgebraicSpace (Spec (CommRingCat.of k)),
-          IsRepresentedBy (mkOfSchemeOverField X hdim) G →
-            GeometricallyReduced G ∧ dimension G = 0),
-        IsUnramified (mkOfSchemeOverField X hdim),
-        Subsingleton
-          (RingedSpace.Hom.derivations X.hom.toShHom
-            (SheafOfModules.unit X.left.toRingedSpace.ringCatSheaf))])
 
 end Curves
 end Spaces

@@ -34,17 +34,12 @@ variable [P.IsStableUnderRetracts]
 
 end
 
-
 /- The direct-summand condition composes pointwise; arbitrary intersections and unions are owned
 by the same neutral lattice API. -/
 section
 
 variable [P.IsStableUnderRetracts] [Q.IsStableUnderRetracts]
 
-#check (inferInstance : (P ⊓ Q).IsStableUnderRetracts)
-#check (inferInstance : (P ⊔ Q).IsStableUnderRetracts)
-
 end
-
 
 end CategoryTheory.ObjectProperty

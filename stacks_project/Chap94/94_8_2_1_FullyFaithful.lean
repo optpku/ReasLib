@@ -29,7 +29,3 @@ open scoped Bicategory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.toGroupoids.homEquiv :
-  ∀ {S : Scheme.{u}} {F G : AlgebraicSpace S} {X Y : GroupoidsOver S},
-    (X ≌ F.toGroupoids) → (Y ≌ G.toGroupoids) →
-      (Bicategory.HomotopyCategory.mk X ⟶ Bicategory.HomotopyCategory.mk Y) ≃ (F ⟶ G))

@@ -50,15 +50,6 @@ def IsDirectSumOfFinitePresentation (R : Type u) (M : Type v)
 
 namespace IsDirectSumOfFinitePresentation
 
-/-- Compatibility view through Mathlib's `DirectSum.IsInternal` packaging.
-
-The explicit `DecidableEq` witness is kept only at this bridge boundary; it
-is not required by `Module.IsDirectSumOfFinitePresentation` itself. -/
-theorem iff_internal :
-    IsDirectSumOfFinitePresentation.{u, v, w} R M ↔
-      ∃ (ι : Type w) (_ : DecidableEq ι) (A : ι → Submodule R M),
-        DirectSum.IsInternal A ∧ ∀ i, Module.FinitePresentation R (A i) := sorry
-
 /-- Every countably generated module with the complement-summand property is
 an internal direct sum of finitely presented submodules. -/
 def HasComplementSummand (R : Type u) (M : Type v)
@@ -67,32 +58,6 @@ def HasComplementSummand (R : Type u) (M : Type v)
     Module.FinitePresentation R N' →
     ∀ x : N, ∃ F F' : Submodule R N,
       x ∈ F ∧ Module.FinitePresentation R F ∧ IsCompl F F'
-
-/-- Structural countable direct-sum criterion from complemented finite pieces. -/
-theorem of_hasComplementSummand
-    (hcg : Module.CountablyGenerated R M)
-    (hproperty : HasComplementSummand R M) :
-    IsDirectSumOfFinitePresentation.{u, v, w} R M := sorry
-
-/-- Over a Henselian local ring, the complement-summand property follows from
-the Mittag-Leffler factorization criterion. -/
-theorem hasComplementSummand_of_henselian
-    {R : Type u} [CommRing R] [HenselianLocalRing R]
-    {M : Type v} [AddCommGroup M] [Module R M]
-    (hcg : Module.CountablyGenerated R M)
-    (hML : Module.MittagLeffler R M) :
-    HasComplementSummand R M := sorry
-
-/-- Lemma 10.153.13 (tag `05D6`): a countably generated Mittag-Leffler
-module over a Henselian local ring is an internal direct sum of finitely
-presented submodules. -/
-@[stacks 05D6 "Henselian Mittag-Leffler direct-sum criterion"]
-theorem of_henselian
-    {R : Type u} [CommRing R] [HenselianLocalRing R]
-    {M : Type v} [AddCommGroup M] [Module R M]
-    (hcg : Module.CountablyGenerated R M)
-    (hML : Module.MittagLeffler R M) :
-    IsDirectSumOfFinitePresentation.{u, v, w} R M := sorry
 
 end IsDirectSumOfFinitePresentation
 

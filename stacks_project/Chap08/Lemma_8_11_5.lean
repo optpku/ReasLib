@@ -21,11 +21,4 @@ companions below, so downstream users can choose the weakest suitable assumption
 
 namespace CategoryTheory
 
-@[stacks 06P3 "base change of gerbes over stacks"]
-#check @StackOver.Groupoids.Hom.IsGerbeMorphism.baseChange
-
-#check @FiberedCategoryOver.Hom.IsGerbeMorphism.baseChange
-#check @FiberedCategoryOver.Groupoids.Hom.IsGerbeMorphism.baseChange
-#check @CartesianBasedFunctor.IsGerbeMorphism.cartesianSnd
-
 end CategoryTheory

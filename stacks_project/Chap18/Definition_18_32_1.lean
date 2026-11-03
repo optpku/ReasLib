@@ -60,16 +60,10 @@ variable (L : RingedSite.ringedSiteModuleCategory J O)
 
 /- Definition 18.32.1 (2) (0409): invertibility is the canonical invertible-object property;
 the generic bridge identifies it with equivalence of right tensoring as in the source. -/
-@[stacks 0409 "(2)"]
-#check
-  (MonoidalCategory.isInvertibleObject.iff_tensorRight L :
-    MonoidalCategory.isInvertibleObject L ↔ (tensorRight L).IsEquivalence)
 
 end Invertible
 
 /- Definition 18.32.1 (3) (0409): the commutative-group-valued sheaf of invertible local
 sections. -/
-@[stacks 0409 "(3)"]
-#check (CategoryTheory.Sheaf.unitsSheaf O : Sheaf J CommGrpCat)
 
 end SheafOfModules

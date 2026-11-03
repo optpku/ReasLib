@@ -21,6 +21,4 @@ variable {S : Scheme.{u}} [UniversallyCatenary S]
   {Z X : Over S} [LocallyOfFiniteType Z.hom] [LocallyOfFiniteType X.hom]
   (f : Z ⟶ X) [IsClosedImmersion f.left]
 
-#check (AlgebraicGeometry.BivariantClass.Cutoff δ f : ℕ → ℤ → Type (u + 1))
-
 end

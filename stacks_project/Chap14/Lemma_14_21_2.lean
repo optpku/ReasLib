@@ -46,12 +46,5 @@ variable [U.HasPointwiseSkeleton]
 
 /- The reusable compatibility bridge identifies this colimit coordinate with the component of
 the objectwise left-Kan-extension unit. -/
-@[stacks 018M "Lemma 14.21.2: compatibility with the left Kan extension unit"]
-#check
-  (SimplicialObject.Truncated.skeleton.degree.inRange.iso.unit U hn :
-    (SimplicialObject.Truncated.skeleton.degree.inRange.iso U hn).hom ≫
-        (SimplicialObject.Truncated.skeleton.degree.isoColimit U ⦋n⦌).inv =
-      ((SimplexCategory.Truncated.inclusion m).op.leftKanExtensionUnit U).app
-        (op ⦋n, hn⦌ₘ))
 
 end CategoryTheory

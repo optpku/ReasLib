@@ -19,10 +19,4 @@ section
 
 variable {A : Type u} [CommRing A] [IsNoetherianRing A]
 
-@[stacks 09Q5]
-#check (IsLocalCompleteIntersectionRing.iff_forall_maximal (A := A) :
-  IsLocalCompleteIntersectionRing A ↔
-    ∀ m : MaximalSpectrum A,
-      IsCompleteIntersectionLocalRing (Localization.AtPrime m.asIdeal))
-
 end

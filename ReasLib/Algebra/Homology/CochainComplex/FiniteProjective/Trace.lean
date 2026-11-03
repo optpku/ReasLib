@@ -46,24 +46,4 @@ noncomputable def traceNatural : (P ⟶ P) →+ R♮ :=
       (LinearMap.FiniteProjective.traceNatural.comp
         (ModuleCat.homAddEquiv.toAddMonoidHom.comp (Hom.fAddMonoidHom i)))
 
-/-- The cochain trace is the signed sum of termwise finite-projective traces over
-any bounding interval. -/
-theorem traceNatural_eq_sum (f : P ⟶ P) (a b : ℤ)
-    (ha : P.IsStrictlyGE a) (hb : P.IsStrictlyLE b) :
-    traceNatural f =
-      ∑ i ∈ Finset.Icc a b,
-        Int.negOnePow i •
-          LinearMap.FiniteProjective.traceNatural (ModuleCat.Hom.hom (f.f i)) := sorry
-
-/-- Homotopic chain maps have the same alternating trace in `R♮`. -/
-theorem traceNatural_homotopy {f g : P ⟶ P} (h_homotopy : Homotopy f g) :
-    traceNatural f = traceNatural g := sorry
-
-/-- If `γ2 ≫ γ1` is homotopic to `𝟙 P`, conjugating an endomorphism does not
-change the alternating trace. -/
-theorem traceNatural_conjugate {Q : CochainComplex (ModuleCat R) ℤ}
-    [Q.IsBoundedFiniteProjective] (γ1 : Q ⟶ P) (γ2 : P ⟶ Q)
-    (h_homotopy : Homotopy (γ2 ≫ γ1) (𝟙 P)) (f : P ⟶ P) :
-    traceNatural (γ1 ≫ f ≫ γ2) = traceNatural f := sorry
-
 end CochainComplex.IsBoundedFiniteProjective

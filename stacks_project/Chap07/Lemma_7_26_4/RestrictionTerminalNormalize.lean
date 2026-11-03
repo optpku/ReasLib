@@ -18,5 +18,4 @@ objectwise localized Hom restriction map.
 
 @[expose] public section
 
-#check @CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom_map_of_fac
 #check @CategoryTheory.GrothendieckTopology.LocalizedHom.restrict

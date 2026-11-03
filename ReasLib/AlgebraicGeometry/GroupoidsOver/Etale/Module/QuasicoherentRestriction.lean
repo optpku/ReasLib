@@ -19,12 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidsOver
 
-/-- Restriction of a locally quasi-coherent étale module to the small étale site
-of a representing algebraic space is quasi-coherent. -/
-instance restrictModules_isQuasicoherent
-    {S : Scheme.{u}} {F : AlgebraicSpace S} {X : GroupoidsOver S}
-    (e : F.toGroupoids ≌ X) (ℱ : etaleModules X) [IsLocallyQuasiCoherent ℱ] :
-    ((restrictModules e).obj ℱ).IsQuasicoherent :=
-  sorry
-
 end AlgebraicGeometry.GroupoidsOver

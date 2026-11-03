@@ -21,9 +21,4 @@ universe u
 /- Lemma 29.5.1: for a quasi-coherent module sheaf on a scheme and an affine open, a prime of the
 section ring supports the module of sections exactly when the corresponding point supports the
 sheaf. -/
-@[stacks 056I] #check
-  (AlgebraicGeometry.Scheme.Modules.mem_support_sections_iff_fromSpec_mem_support :
-    ∀ {X : Scheme.{u}} (ℱ : X.Modules) [ℱ.IsQuasicoherent]
-      {U : X.Opens} (hU : IsAffineOpen U) (p : PrimeSpectrum (Γ(X, U))),
-      p ∈ Module.support (Γ(X, U)) (Γ(ℱ, U)) ↔
-        hU.fromSpec p ∈ AlgebraicGeometry.RingedSpace.moduleSupport ℱ)
+

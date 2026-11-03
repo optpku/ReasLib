@@ -33,15 +33,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Quot
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- The diagonal of `quot f F` over `B` is a closed immersion. -/
-theorem isClosedImmersion_diagonal (f : X ⟶ B) [FinitePresentation f]
-    [Separated f] (F : X.Modules) [F.IsQuasicoherent] :
-    SchemeOver.IsClosedImmersion (Limits.diag (quot f F)) := sorry
-
-/-- If `F` is of finite type, then the diagonal of `quot f F`
-over `B` is of finite presentation. -/
-theorem finitePresentation_diagonal (f : X ⟶ B) [FinitePresentation f]
-    [Separated f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
-    SchemeOver.IsFinitePresentation (Limits.diag (quot f F)) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Quot

@@ -26,11 +26,4 @@ abbrev IdealSubobject.IsLocallyGeneratedBySections
     {X : LocallyRingedSpace.{u}} (I : IdealSubobject X) : Prop :=
   RingedSpace.IdealSubobject.IsLocallyGeneratedBySections I
 
-/-- Local generation at the locally-ringed-space layer is equivalent to the existence of the
-underlying local-generator data. -/
-@[stacks 01HN "locally-ringed-space ideal local-generator data"]
-theorem IdealSubobject.isLocallyGeneratedBySections_iff
-    {X : LocallyRingedSpace.{u}} (I : IdealSubobject X) :
-    I.IsLocallyGeneratedBySections ↔ Nonempty I.toModule.LocalGeneratorsData.{u} := sorry
-
 end AlgebraicGeometry.LocallyRingedSpace

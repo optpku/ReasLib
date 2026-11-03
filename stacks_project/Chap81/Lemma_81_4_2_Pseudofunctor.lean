@@ -20,31 +20,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.EtaleSheaf.pullback :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    Sheaf (smallEtaleTopology Y) (Type (u + 1)) ⥤
-      Sheaf (smallEtaleTopology X) (Type (u + 1)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.EtaleSheaf.pullback_eq :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    EtaleSheaf.pullback f = (smallEtaleMorphismOfTopoi f).inverseImage)
-
-#check (AlgebraicGeometry.AlgebraicSpace.EtaleSheaf.pullbackId :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    EtaleSheaf.pullback (𝟙 X) ≅ 𝟭 (Sheaf (smallEtaleTopology X) (Type (u + 1))))
-
-#check (AlgebraicGeometry.AlgebraicSpace.EtaleSheaf.pullbackComp :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : Y ⟶ Z) (g : X ⟶ Y),
-    EtaleSheaf.pullback f ⋙ EtaleSheaf.pullback g ≅ EtaleSheaf.pullback (g ≫ f))
-
-#check (AlgebraicGeometry.AlgebraicSpace.EtaleSheaf.pseudofunctor :
-  ∀ {S : Scheme.{u}}, Pseudofunctor (LocallyDiscrete (AlgebraicSpace S)ᵒᵖ) Cat)
-
-#check (AlgebraicGeometry.AlgebraicSpace.EtaleSheaf.pseudofunctor_obj :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    EtaleSheaf.pseudofunctor.obj (.mk (.op X)) =
-      Cat.of (Sheaf (smallEtaleTopology X) (Type (u + 1))))
-
-#check (AlgebraicGeometry.AlgebraicSpace.EtaleSheaf.pseudofunctor_map :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    (EtaleSheaf.pseudofunctor.map f.op.toLoc).toFunctor = EtaleSheaf.pullback f)

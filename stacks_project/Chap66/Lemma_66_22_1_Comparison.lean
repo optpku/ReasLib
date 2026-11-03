@@ -30,10 +30,3 @@ open AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.etaleLocalRing_etaleNeighborhood :
-  {S : Scheme.{u}} → {X : AlgebraicSpace S} →
-    {xbar : AlgebraicSpace.GeometricPoint X} →
-    (N : AlgebraicSpace.GeometricPoint.SmallEtaleNeighborhood xbar) →
-    AlgebraicSpace.etaleLocalRing X xbar ≃+*
-      Scheme.etaleLocalRing N.scheme
-        (AlgebraicSpace.GeometricPoint.SmallEtaleNeighborhood.schemeGeometricPoint N))

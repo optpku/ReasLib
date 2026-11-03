@@ -16,9 +16,4 @@ universe u v
 
 namespace Module
 
-/-- Some commutative ring admits a finite flat module that is not projective. -/
-theorem exists_finite_flat_not_projective :
-    ∃ (R : Type u) (_ : CommRing R) (M : Type v) (_ : AddCommGroup M) (_ : Module R M),
-      Module.Finite R M ∧ Flat R M ∧ ¬ Projective R M := sorry
-
 end Module

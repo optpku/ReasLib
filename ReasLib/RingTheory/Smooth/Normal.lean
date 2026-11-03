@@ -24,11 +24,4 @@ namespace Algebra.Smooth
 
 universe u v
 
-/-- A smooth algebra over a normal ring is a normal ring. -/
-@[stacks 033C "normality ascends along smooth algebras"]
-theorem isNormalRing_of_normal
-    {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
-    [Algebra.Smooth R S] [IsNormalRing R] :
-    IsNormalRing S := sorry
-
 end Algebra.Smooth

@@ -19,6 +19,3 @@ representability companion are owned by the neutral Brown-representability
 leaf.
 -/
 
-@[stacks 0A8F] #check @CategoryTheory.BrownRepresentability.ofCompactGeneration
-
-#check @CategoryTheory.BrownRepresentability.isRepresentable_ofCompactGeneration

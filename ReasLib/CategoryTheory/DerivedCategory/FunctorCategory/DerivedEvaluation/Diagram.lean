@@ -34,20 +34,4 @@ variable (A : Type uA) [Category.{vA} A] [Abelian A]
 variable [HasDerivedCategory.{wA} A]
 variable [HasDerivedCategory.{wD} (J ⥤ A)]
 
-/-- The indexing-category family of derived evaluation functors. -/
-@[stacks 0CQD]
-noncomputable def familyFunctor :
-    J ⥤ (DerivedCategory (J ⥤ A) ⥤ DerivedCategory A) where
-  obj j := functor J A j
-  map f := derivedMap J A f
-  map_id := fun _ ↦ sorry
-  map_comp := fun _ _ ↦ sorry
-
-/-- The functor sending a derived diagram to its diagram of derived
-evaluations. -/
-@[stacks 0CQD]
-noncomputable def diagramFunctor :
-    DerivedCategory (J ⥤ A) ⥤ J ⥤ DerivedCategory A :=
-  (familyFunctor J A).flip
-
 end CategoryTheory.FunctorCategory.DerivedEvaluation

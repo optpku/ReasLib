@@ -34,17 +34,4 @@ variable [TopologicalSpace B] [TopologicalSpace A] [TopologicalSpace C]
 variable [IsAdicStarRing B] [IsAdicStarRing A] [IsAdicStarRing C]
 variable [ContinuousSMul B A] [ContinuousSMul B C]
 
-/-- If `A` and `C` are objects of `WAdm^{adic*}`, then so is
-`Completed B A C`. -/
-instance instIsAdicStarRing : IsAdicStarRing (Completed B A C) :=
-  { toIsAdicRing :=
-      isAdicRing (continuous_algebraMap B A) (continuous_algebraMap B C)
-        IsAdicStarRing.exists_fg_isIdealOfDefinition
-        IsAdicStarRing.exists_fg_isIdealOfDefinition
-    exists_fg_isIdealOfDefinition :=
-      exists_fg_isIdealOfDefinition (continuous_algebraMap B A)
-        (continuous_algebraMap B C)
-        IsAdicStarRing.exists_fg_isIdealOfDefinition
-        IsAdicStarRing.exists_fg_isIdealOfDefinition }
-
 end Algebra.TensorProduct.Completed

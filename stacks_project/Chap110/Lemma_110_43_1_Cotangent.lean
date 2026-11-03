@@ -12,6 +12,3 @@ public import ReasLib.RingTheory.CotangentComplex.Basic
 
 universe u
 
-#check (RingHom.cotangentComplex :
-  ∀ {R S : Type u} [CommRing R] [CommRing S],
-    (R →+* S) → CochainComplex (ModuleCat.{u} S) ℤ)

@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 
-/-- The subobject represented by a pulled-back ideal sheaf is the image of the pulled-back ideal
-map to the target structure sheaf. -/
-@[simp, stacks 01JU "inverse-image ideal as an image subobject"]
-theorem toSubobject_comap
-    {X Y : Scheme.{u}} (I : Y.IdealSheafData) (f : X ⟶ Y) :
-    (I.comap f).toSubobject =
-      LocallyRingedSpace.IdealSubobject.pullback I.toSubobject f.toLRSHom := sorry
-
 end AlgebraicGeometry.Scheme.IdealSheafData

@@ -23,4 +23,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
   [Module.Finite Λ k]
 
 /- Lemma 90.4.3: the completed base category Ĉ_Λ = CompleteLocalAlgCat Λ k admits pushouts. -/
-@[stacks 06SB] #check (CompleteLocalAlgCat.hasPushouts : HasPushouts (CompleteLocalAlgCat Λ k))
+

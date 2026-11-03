@@ -121,54 +121,6 @@ def columnMiddle (D : ThreeByThree.{u, v} R) : ShortComplex (ModuleCat.{v} R) :=
 def columnRight (D : ThreeByThree.{u, v} R) : ShortComplex (ModuleCat.{v} R) :=
   ShortComplex.mk D.upper.τ₃ D.lower.τ₃ D.zeroRight
 
-/-- The row-first determinant route through the top and bottom rows and then the middle
-column. -/
-def viaRows (D : ThreeByThree.{u, v} R) :
-    ((Module.FiniteLengthDeterminant R D.top.X₁ D.topFiniteLeft ⊗[IsLocalRing.ResidueField R]
-          Module.FiniteLengthDeterminant R D.top.X₃ D.topFiniteRight) ⊗[IsLocalRing.ResidueField R]
-        (Module.FiniteLengthDeterminant R D.bottom.X₁ D.bottomFiniteLeft ⊗[IsLocalRing.ResidueField R]
-          Module.FiniteLengthDeterminant R D.bottom.X₃ D.bottomFiniteRight))
-      →ₗ[IsLocalRing.ResidueField R]
-        Module.FiniteLengthDeterminant R D.middle.X₂ D.middleFiniteMiddle :=
-  (exactEquiv (columnMiddle D) D.topFiniteMiddle D.middleFiniteMiddle
-      D.bottomFiniteMiddle D.centerExact).toLinearMap.comp
-    (TensorProduct.congr
-      (exactEquiv D.top D.topFiniteLeft D.topFiniteMiddle D.topFiniteRight D.topExact)
-      (exactEquiv D.bottom D.bottomFiniteLeft D.bottomFiniteMiddle
-        D.bottomFiniteRight D.bottomExact)).toLinearMap
-
-/-- The column-first determinant route, including the signed interchange of the `C` and `G`
-factors. -/
-def viaColumns (D : ThreeByThree.{u, v} R) :
-    ((Module.FiniteLengthDeterminant R D.top.X₁ D.topFiniteLeft ⊗[IsLocalRing.ResidueField R]
-          Module.FiniteLengthDeterminant R D.top.X₃ D.topFiniteRight) ⊗[IsLocalRing.ResidueField R]
-        (Module.FiniteLengthDeterminant R D.bottom.X₁ D.bottomFiniteLeft ⊗[IsLocalRing.ResidueField R]
-          Module.FiniteLengthDeterminant R D.bottom.X₃ D.bottomFiniteRight))
-      →ₗ[IsLocalRing.ResidueField R]
-        Module.FiniteLengthDeterminant R D.middle.X₂ D.middleFiniteMiddle :=
-  (exactEquiv D.middle D.middleFiniteLeft D.middleFiniteMiddle
-      D.middleFiniteRight D.middleExact).toLinearMap.comp
-    ((TensorProduct.congr
-      (exactEquiv (columnLeft D) D.topFiniteLeft D.middleFiniteLeft
-        D.bottomFiniteLeft D.leftExact)
-      (exactEquiv (columnRight D) D.topFiniteRight D.middleFiniteRight
-        D.bottomFiniteRight D.rightExact)).toLinearMap.comp
-      (ModuleCat.TensorProduct.koszulShuffle (IsLocalRing.ResidueField R)
-        (ModuleCat.of (IsLocalRing.ResidueField R)
-          (Module.FiniteLengthDeterminant R D.top.X₁ D.topFiniteLeft))
-        (ModuleCat.of (IsLocalRing.ResidueField R)
-          (Module.FiniteLengthDeterminant R D.top.X₃ D.topFiniteRight))
-        (ModuleCat.of (IsLocalRing.ResidueField R)
-          (Module.FiniteLengthDeterminant R D.bottom.X₁ D.bottomFiniteLeft))
-        (ModuleCat.of (IsLocalRing.ResidueField R)
-          (Module.FiniteLengthDeterminant R D.bottom.X₃ D.bottomFiniteRight))
-        (length R D.top.X₃ D.topFiniteRight : ℤ)
-        (length R D.bottom.X₁ D.bottomFiniteLeft : ℤ)).hom)
-
-/-- The row-first and signed column-first determinant routes in an exact three-by-three diagram
-agree. -/
-theorem commutes (D : ThreeByThree.{u, v} R) : viaRows D = viaColumns D := sorry
-
 end ThreeByThree
 
 end Module.FiniteLengthDeterminant

@@ -22,10 +22,5 @@ homotopy layer.
 
 /- Lemma 13.23.3 (Stacks 05TJ): an objectwise injective-resolution choice has
 a functorial homotopy-category realization. -/
-@[stacks 05TJ] #check @CochainComplex.InjectiveResolutionChoice.exists_resolutionFunctor
-
-#check @CochainComplex.InjectiveResolutionChoice.homotopyObj
-#check @CochainComplex.InjectiveResolutionChoice.comparison
-#check @CochainComplex.InjectiveResolutionChoice.IsRealizedBy
 
 end

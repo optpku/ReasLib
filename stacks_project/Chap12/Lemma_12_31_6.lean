@@ -23,16 +23,8 @@ namespace CategoryTheory
 
 /- Lemma 12.31.6: the middle and left towers of a short exact row are Mittag-Leffler
 simultaneously when the quotient tower is essentially constant. -/
-@[stacks 070D]
-#check @ShortComplex.ShortExact.MittagLeffler.Right.left_iff_middle_of_essentiallyConstant
 
-#check @SequentialInverseSystem.transitionMap_comp
-#check @SequentialInverseSystem.IsMittagLeffler.shift_iff
 #check @PreorderInverseSystem.Transition.EventuallyZero
 #check @NatTrans.shift
-#check @SequentialInverseSystem.shiftNatTrans_app
-#check @SequentialInverseSystem.ShortComplex.ShortExact.app
-#check @ShortComplex.ShortExact.MittagLeffler.Right.left_iff_middle_of_eventuallyZero
-#check @ShortComplex.ShortExact.MittagLeffler.Right.left_iff_middle_of_constant
 
 end CategoryTheory

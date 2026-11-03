@@ -29,15 +29,4 @@ variable
 
 include h_noetherian h_finite h_regular h_etale
 
-/-- The annihilator of the quotient by the trace functional associated to `1` in
-the complementary module is the ideal-valued Dedekind different. -/
-theorem annihilatorDualQuotient_eq_dedekindDifferentIdeal
-    (h_one : (1 : B ⊗[A] FractionRing A) ∈
-      Submodule.dedekindComplementary A (FractionRing A) B
-        (B ⊗[A] FractionRing A)) :
-    Module.annihilator B
-        (Module.Dual A B ⧸ Submodule.span B
-          {dedekindComparison A B ⟨1, h_one⟩}) =
-      dedekindDifferentIdeal A B := sorry
-
 end Algebra.RelativeDualizingModule

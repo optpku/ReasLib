@@ -28,12 +28,4 @@ variable {M : Type w} {N : Type x} {P : Type y}
 variable [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
 variable [Module R M] [Module R N] [Module R P]
 
-/-- If `f, g` are exact, `g` is surjective, and tensoring `f` with `Q`
-vanishes, then tensoring `g` with `Q` is bijective. -/
-@[stacks 02HQ "tensor right-exactness bijectivity criterion"]
-theorem lTensor_bijective {f : M →ₗ[R] N} {g : N →ₗ[R] P}
-    (hfg : Function.Exact f g) (hg : Function.Surjective g)
-    (hzero : LinearMap.lTensor Q f = 0) :
-    Function.Bijective (LinearMap.lTensor Q g) := sorry
-
 end TensorProduct.RightExact

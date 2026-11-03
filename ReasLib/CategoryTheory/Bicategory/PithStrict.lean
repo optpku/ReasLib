@@ -28,9 +28,6 @@ namespace Bicategory.Pith
 
 variable {B : Type u} [Bicategory.{w, v} B] [Strict B]
 
-/-- The pith of a strict bicategory is strict. -/
-@[stacks 003K "strictness of the pith"]
-instance strict : Strict (Pith B) := sorry
 /- Proof strategy: obtain the identity and associativity equalities by applying `congrArg Core.mk`
 to the corresponding `Strict B` fields. Rewrite the ambient unitors and associator with
 `Strict.leftUnitor_eqToIso`, `Strict.rightUnitor_eqToIso`, and

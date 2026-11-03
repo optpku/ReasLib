@@ -20,7 +20,7 @@ steps.  A tensor comparison supplies the left-adjoint isomorphism, and
 -/
 @[stacks 0FTV] #check @CategoryTheory.Adjunction.rightAdjointIsoOfLeftIso
 #check @CategoryTheory.MorphismProperty.IsInvertedBy.transportIso
-#check @CategoryTheory.MorphismProperty.IsInvertedBy.transportIso_hom
+
 #check @CategoryTheory.Adjunction.rightAdjointIsoOfLeftIso_hom_counit
 #check @CategoryTheory.Adjunction.rightAdjointIsoOfLeftIso_hom_app_counit
 #check @CategoryTheory.Adjunction.rightAdjointIsoOfLeftIso_symm

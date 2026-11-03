@@ -27,30 +27,6 @@ universe u v
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-variable {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-
-/-- A morphism of quasi-coherent modules on an algebraic stack is a monomorphism
-if and only if its small-étale restriction along each object of a jointly
-surjective family of flat objects is a monomorphism. -/
-theorem mono_iff_forall_restrict {I : Type v} {U : I → Over S}
-    {x : ∀ i, GroupoidsOver.slice (U i) ⟶ X} [∀ i, Flat (x i)]
-    (h_surj : jointlySurjective x) {F G : QCoh X} (φ : F ⟶ G) :
-    Mono φ ↔ ∀ i, Mono ((QCoh.restrictToSmallEtale X (evalId (x i))).map φ) := sorry
-
-/-- A morphism of quasi-coherent modules on an algebraic stack is an epimorphism
-if and only if its small-étale restriction along each object of a jointly
-surjective family of flat objects is an epimorphism. -/
-theorem epi_iff_forall_restrict {I : Type v} {U : I → Over S}
-    {x : ∀ i, GroupoidsOver.slice (U i) ⟶ X} [∀ i, Flat (x i)]
-    (h_surj : jointlySurjective x) {F G : QCoh X} (φ : F ⟶ G) :
-    Epi φ ↔ ∀ i, Epi ((QCoh.restrictToSmallEtale X (evalId (x i))).map φ) := sorry
-
-/-- A morphism of quasi-coherent modules on an algebraic stack is an isomorphism
-if and only if its small-étale restriction along each object of a jointly
-surjective family of flat objects is an isomorphism. -/
-theorem isIso_iff_forall_restrict {I : Type v} {U : I → Over S}
-    {x : ∀ i, GroupoidsOver.slice (U i) ⟶ X} [∀ i, Flat (x i)]
-    (h_surj : jointlySurjective x) {F G : QCoh X} (φ : F ⟶ G) :
-    IsIso φ ↔ ∀ i, IsIso ((QCoh.restrictToSmallEtale X (evalId (x i))).map φ) := sorry
+variable {S : Scheme.{u}} {X : GroupoidsOver S} 
 
 end AlgebraicGeometry.AlgebraicStack

@@ -34,22 +34,10 @@ variable {N : Type w} [AddCommGroup N] [Module (MvPolynomial σ A) N]
 
 attribute [local instance] MvPolynomial.algebraMvPolynomial
 
-/-- Tag `051T`: finite presentation of a polynomial module persists after
-localizing coefficients away from `f`.  In the
-`MvPolynomial.Localization` scope it is the finite-presentation instance for
-the normalized coefficient chart. -/
-@[stacks 051T "finite presentation on coefficient polynomial localization"]
-theorem finitePresentation_awayC (f : A)
-    [Module.FinitePresentation (MvPolynomial σ A) N] :
-    Module.FinitePresentation (MvPolynomial σ (Localization.Away f))
-      (LocalizedModule.Away (MvPolynomial.C (σ := σ) f) N) := sorry
-
 end MvPolynomial.Localization
 
 /-! In the normalized coefficient-localization scope, finite presentation is
 inferred from the original polynomial-module finite-presentation instance. -/
-scoped[MvPolynomial.Localization] attribute [instance 100]
-  MvPolynomial.Localization.finitePresentation_awayC
 
 section
 
@@ -60,8 +48,5 @@ variable {N : Type w} [AddCommGroup N] [Module (MvPolynomial σ A) N]
 variable (f : A) [Module.FinitePresentation (MvPolynomial σ A) N]
 
 attribute [local instance] MvPolynomial.algebraMvPolynomial
-
-#synth Module.FinitePresentation (MvPolynomial σ (Localization.Away f))
-  (LocalizedModule.Away (MvPolynomial.C (σ := σ) f) N)
 
 end

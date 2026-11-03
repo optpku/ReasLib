@@ -24,9 +24,4 @@ variable {I J : Ideal A}
 variable (hJ : J ≠ ⊤) (hIJ : I ≤ J)
 variable (hTor : (Ideal.Quotient.factor hIJ).HasFiniteTorDimension)
 
-@[stacks 09PV]
-#check (Ideal.quotientMapByMaximalIdeal_injective_of_finiteTorDimension hJ hIJ hTor :
-  Function.Injective
-    ((Submodule.inclusion hIJ).quotientMapByIdeal (IsLocalRing.maximalIdeal A)))
-
 end

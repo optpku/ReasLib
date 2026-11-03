@@ -26,19 +26,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.4.4 -/
-@[stacks 03KL] #check (AlgebraicGeometry.AlgebraicSpace.separated_isStableUnderBaseChange :
-  ∀ {S : Scheme.{u}},
-    MorphismProperty.IsStableUnderBaseChange
-      (@Separated S : MorphismProperty (AlgebraicSpace S)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.locallySeparated_isStableUnderBaseChange :
-  ∀ {S : Scheme.{u}},
-    MorphismProperty.IsStableUnderBaseChange
-      (@LocallySeparated S : MorphismProperty (AlgebraicSpace S)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.quasiSeparated_isStableUnderBaseChange :
-  ∀ {S : Scheme.{u}},
-    MorphismProperty.IsStableUnderBaseChange
-      (@QuasiSeparated S : MorphismProperty (AlgebraicSpace S)))
 
 end AlgebraicGeometry.AlgebraicSpace

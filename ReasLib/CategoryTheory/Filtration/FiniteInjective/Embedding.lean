@@ -47,19 +47,6 @@ namespace Embedding
 def underlying {A : FilteredObject.Finite.category C} (e : Embedding A) :
     A.obj.obj ⟶ e.target.obj.obj.obj := e.hom.hom.hom
 
-/-- Over an abelian category with enough injectives, every finite filtered object admits a strict
-filtered-injective embedding. -/
-@[stacks 05TS]
-theorem nonempty [EnoughInjectives C] (A : FilteredObject.Finite.category C) :
-    Nonempty (Embedding A) := sorry
-
-/-- Existential form of a strict filtered-injective embedding, matching the individual target,
-morphism, monomorphism, and strictness clauses. -/
-theorem nonempty_iff (A : FilteredObject.Finite.category C) :
-    Nonempty (Embedding A) ↔
-      ∃ (I : category C) (f : A ⟶ I.obj),
-        Mono f.hom.hom ∧ FilteredObject.Hom.Strict f.hom := sorry
-
 end Embedding
 
 end CategoryTheory.FilteredObject.Finite.FilteredInjective

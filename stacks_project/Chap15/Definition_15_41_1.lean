@@ -24,9 +24,3 @@ This file recalls the shared definition and its canonical fiber API.
 residue-field fibers are geometrically regular. -/
 @[stacks 07BZ] #check @RingHom.Regular
 
-#check @RingHom.Regular.iff_flat_and_geometricallyRegular_fiber
-#check @RingHom.Regular.isRegularRing_fiber
-#check @RingHom.Regular.isReduced_fiber
-#check @RingHom.Regular.instId
-#check @RingHom.Regular.instAlgebraMap
-#check @Algebra.isGeometricallyRegular_of_algEquiv

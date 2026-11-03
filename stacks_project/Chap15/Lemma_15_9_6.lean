@@ -19,5 +19,4 @@ public import ReasLib.RingTheory.Etale.PolynomialFactorization
 
 -- Lemma 15.9.6: the lifting theorem remains valid when the first reduced factor has merely
 -- invertible leading coefficient.
-@[stacks 07M1 "Lemma 15.9.6"]
-#check @Algebra.exists_etale_factorization_lift_of_isUnit_leadingCoeff
+

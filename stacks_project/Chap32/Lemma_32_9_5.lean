@@ -19,13 +19,4 @@ universe u
 quasi-separated and `S` quasi-separated, presents `X` as a directed limit of quasi-compact,
 quasi-separated schemes of finite presentation over `S`; all transition morphisms and all
 projections from `X` are closed immersions. -/
-@[stacks 09ZQ] #check
-  (AlgebraicGeometry.Scheme.Limit.IsClosedImmersionFinitePresentationApproximation.exists_of_locallyOfFiniteType :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
-      [CompactSpace X] [QuasiSeparatedSpace X] [QuasiSeparatedSpace S],
-      ∃ (I : Type u), ∃ (_ : Preorder I), ∃ (_ : Nonempty I),
-        ∃ (_ : IsDirected I (· ≤ ·)), ∃ (D : OrderDual I ⥤ Scheme.{u}),
-          ∃ (π : (Functor.const (OrderDual I)).obj X ⟶ D),
-            ∃ (σ : ∀ j : I, D.obj j ⟶ S),
-              AlgebraicGeometry.Scheme.Limit.IsClosedImmersionFinitePresentationApproximation
-                f D π σ)
+

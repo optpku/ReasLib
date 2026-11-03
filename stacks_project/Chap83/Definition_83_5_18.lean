@@ -19,6 +19,4 @@ universe u
 `j : R ⟶ U ⨯ U` on an algebraic space `U` over `B`, a morphism `φ : U ⟶ X` over `B` is an
 orbit space for `R` if `φ` is `R`-invariant, `φ` separates `R`-orbits, and `φ` is
 surjective. -/
-@[stacks 0493] #check (AlgebraicGeometry.AlgebraicSpace.PreRelation.IsOrbitSpace :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U X : Over B},
-    PreRelation U → (U ⟶ X) → Prop)
+

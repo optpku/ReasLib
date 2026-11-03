@@ -22,5 +22,4 @@ belong to the finite-presentation ReasLib leaf rather than to a chosen descent p
 
 /- Lemma 10.125.8, tag 00QJ: for a finitely presented algebra, the locus
 `relativeDimensionAtLELocus R S n` is open and quasi-compact. -/
-@[stacks 00QJ "finite-presentation relative-dimension locus"]
-#check @RelativeDimensionAtLELocus.isOpen_isCompact_of_finitePresentation
+

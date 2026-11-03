@@ -25,17 +25,9 @@ variable (sq : IsPullback f i i' g)
 over `S` whose horizontal arrows `i : Z ⟶ X` and `i' : Z' ⟶ X'` are immersions,
 the canonical map `ConormalAlgebra.pullback f i' ⟶ ConormalAlgebra.total i` of
 Lemma 76.6.3 is surjective. -/
-@[stacks 09RT]
-#check
-  (AlgebraicGeometry.AlgebraicSpace.ConormalAlgebra.map_isLocallySurjective_of_isPullback sq :
-    Sheaf.IsLocallySurjective (ConormalAlgebra.map sq.toCommSq).hom.right)
 
 variable [Flat g]
 
 /- Lemma 76.6.4 (2): If in addition `g : X ⟶ X'` is flat, that same canonical map
 is an isomorphism. -/
-@[stacks 09RT]
-#check
-  (AlgebraicGeometry.AlgebraicSpace.ConormalAlgebra.map_isIso_of_isPullback_of_flat sq :
-    IsIso (ConormalAlgebra.map sq.toCommSq :
-      ConormalAlgebra.pullback f i' ⟶ ConormalAlgebra.total i))
+

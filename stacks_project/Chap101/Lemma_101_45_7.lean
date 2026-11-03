@@ -36,29 +36,10 @@ an isomorphism. Here `Mor(Spec(k), -)` is Hom from
 `GroupoidsOver.slice (Over.mk σ)` for `σ : Spec (.of k) ⟶ S`, and the
 functor is `Bicategory.postcomp` of `f`. An isomorphism of algebraic stacks
 is `(toBasedFunctor f).IsEquivalence`. -/
-@[stacks 0DUD] #check
-  (AlgebraicGeometry.AlgebraicStack.isEquivalence_of_etale_of_forall_isIsoAt :
-    ∀ {S : Scheme.{u}}
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    (f : X ⟶ Y) [Etale f]
-    (h_aut : ∀ x : |X|, automorphismGroup.IsIsoAt f x)
-    (h_eq :
-      ∀ {k : Type u} [Field k] [IsAlgClosed k] (σ : Spec (.of k) ⟶ S),
-        (Bicategory.postcomp (GroupoidsOver.slice (Over.mk σ)) f).IsEquivalence),
-    (toBasedFunctor f).IsEquivalence)
 
 /- If `f` is étale, induces isomorphisms of automorphism groups at all points
 of `|X|`, and `fiberFunctor f (Over.mk σ)` is an equivalence for every
 algebraically closed field `k` and structure map `σ : Spec (.of k) ⟶ S`,
 then `f` is an isomorphism of algebraic stacks. -/
-#check
-  (AlgebraicGeometry.AlgebraicStack.isEquivalence_of_etale_of_forall_isIsoAt_of_fiberFunctor :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X]
-    [AlgebraicStack Y] (f : X ⟶ Y) [Etale f]
-    (h_aut : ∀ x : |X|, automorphismGroup.IsIsoAt f x)
-    (h_eq :
-      ∀ {k : Type u} [Field k] [IsAlgClosed k] (σ : Spec (.of k) ⟶ S),
-        (fiberFunctor f (Over.mk σ)).IsEquivalence),
-    (toBasedFunctor f).IsEquivalence)
 
 end AlgebraicGeometry.AlgebraicStack

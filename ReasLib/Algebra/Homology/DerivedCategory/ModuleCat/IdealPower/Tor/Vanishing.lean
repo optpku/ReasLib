@@ -48,25 +48,4 @@ def EventuallyZero (I : Ideal A) (M N : ModuleCat A) (p : ℕ) : Prop :=
 def UniformZero (I : Ideal A) (M N : ModuleCat A) : Prop :=
   ∃ n : ℕ, 0 < n ∧ ∀ p : ℕ, subtypeTorMap I M N n p = 0
 
-/-- A uniform zero stage yields eventual vanishing in each fixed Tor degree. -/
-@[stacks 0FXN "uniform Tor vanishing implies eventual vanishing"]
-theorem UniformZero.eventuallyZero
-    {I : Ideal A} {M N : ModuleCat A} (h : UniformZero I M N) (p : ℕ) :
-    EventuallyZero I M N p := sorry
-
-/-- Lemma 15.103.2 (0FXN): if `M` is finite and `I` annihilates `N`, one positive adic stage
-annihilates the canonical maps on all `Tor_p(-, N)`. -/
-@[stacks 0FXN "Lemma 15.103.2: uniform Tor vanishing"]
-theorem UniformZero.of_annihilator
-    [IsNoetherianRing A] (I : Ideal A) (M N : ModuleCat A) [Module.Finite A M]
-    (hN : I ≤ Module.annihilator A N) :
-    UniformZero I M N := sorry
-
-/-- A power-annihilation hypothesis gives eventual vanishing of each fixed Tor map. -/
-@[stacks 0927 "eventual Tor vanishing from power annihilation"]
-theorem EventuallyZero.of_pow_le_annihilator
-    [IsNoetherianRing A] (I : Ideal A) (M N : ModuleCat A) [Module.Finite A M]
-    (p m : ℕ) (hN : I ^ m ≤ Module.annihilator A N) :
-    EventuallyZero I M N p := sorry
-
 end CategoryTheory.DerivedCategory.IdealPower.Tor

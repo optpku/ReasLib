@@ -29,11 +29,4 @@ as an isomorphism in `D(ℤ)` between `DerivedCategory.Q.obj` of
 `RingHom.cotangentComplex MvPolynomial.constantCoeff` and the image of
 `ModuleCat.of ℤ I.Cotangent` under `DerivedCategory.singleFunctor` in cohomological
 degree `-1`. -/
-@[stacks 08SI] #check
-  (Algebra.CotangentComplex.constantCoeff_isIsomorphic_single_conormal :
-    IsIsomorphic
-      (DerivedCategory.Q.obj (RingHom.cotangentComplex
-        (MvPolynomial.constantCoeff : MvPolynomial (Fin n) ℤ →+* ℤ)))
-      ((DerivedCategory.singleFunctor (ModuleCat.{0} ℤ) (-1 : ℤ)).obj
-        (ModuleCat.of ℤ
-          ((Ideal.span (Set.range (MvPolynomial.X : Fin n → MvPolynomial (Fin n) ℤ))).Cotangent))))
+

@@ -37,12 +37,6 @@ def exactWindow (F : CohomologicalDeltaFunctor A B)
   mk₅ ((F.F n).obj.map S.f) ((F.F n).obj.map S.g) (F.δ hS n)
     ((F.F (n + 1)).obj.map S.f) ((F.F (n + 1)).obj.map S.g)
 
-/-- The canonical window of a cohomological delta functor is exact. -/
-@[stacks 010Q "exactness of a cohomological delta-functor window"]
-theorem exactWindow_exact (F : CohomologicalDeltaFunctor A B)
-    {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ) :
-    (F.exactWindow hS n).Exact := sorry
-
 /-- A morphism of cohomological delta functors induces a morphism between
 their exact windows. -/
 @[stacks 010R "map of cohomological delta-functor exact windows"]
@@ -57,34 +51,12 @@ def exactWindowMap {F G : CohomologicalDeltaFunctor A B} (τ : Hom F G)
     (τ.comm hS n).w.symm
     ((τ.app (n + 1)).naturality S.f) ((τ.app (n + 1)).naturality S.g)
 
-/-- The identity morphism of cohomological delta functors induces the identity
-map of exact windows. -/
-@[simp]
-theorem exactWindowMap_id (F : CohomologicalDeltaFunctor A B)
-    {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ) :
-    exactWindowMap (Hom.id F) hS n = 𝟙 (F.exactWindow hS n) := sorry
-
-/-- Maps of exact windows preserve composition of cohomological
-delta-functor morphisms. -/
-@[simp]
-theorem exactWindowMap_comp
-    {F G H : CohomologicalDeltaFunctor A B} (τ : Hom F G) (σ : Hom G H)
-    {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ) :
-    exactWindowMap (Hom.comp τ σ) hS n =
-      exactWindowMap τ hS n ≫ exactWindowMap σ hS n := sorry
-
 /-- The first nonnegative-degree exact window of a cohomological delta
 functor. -/
 @[stacks 010Q "low-degree window of a cohomological delta functor"]
 abbrev lowDegreeWindow (F : CohomologicalDeltaFunctor A B)
     {S : ShortComplex A} (hS : S.ShortExact) : ComposableArrows B 5 :=
   F.exactWindow hS 0
-
-/-- The low-degree window of a cohomological delta functor is exact. -/
-@[stacks 010Q "exactness of the low-degree delta-functor window"]
-theorem lowDegreeWindow_exact (F : CohomologicalDeltaFunctor A B)
-    {S : ShortComplex A} (hS : S.ShortExact) :
-    (F.lowDegreeWindow hS).Exact := sorry
 
 /-- A morphism of cohomological delta functors induces a map of low-degree
 exact windows. -/

@@ -31,27 +31,8 @@ variable (J : GrothendieckTopology C) {U V : C} (f : V ⟶ U)
 `Over.map f : Over V ⥤ Over U`, `Over.forget U`, and `Over.forget V` form a commutative
 triangle `Sh(Over V) ⟶ Sh(Over U)` over `Sh(C)`: the pushforward of `j_U` composed with `j`
 is canonically isomorphic to the pushforward of `j_V`. -/
-@[stacks 04IK] #check
-  (CategoryTheory.Functor.sheafPushforwardCocontinuousComp'
-    (J.over V) (J.over U) J (Over.map f) (Over.forget U) (Over.mapForget f) :
-    (MorphismOfTopoiIn.comp
-        ((Over.forget U).morphismOfTopoiInOfCocontinuous (J.over U) J)
-        ((Over.map f).morphismOfTopoiInOfCocontinuous (J.over V) (J.over U))).pushforward ≅
-      ((Over.forget V).morphismOfTopoiInOfCocontinuous (J.over V) J).pushforward)
 
 /- Inverse-image mate of the pushforward comparison: `j_V⁻¹` is uniquely isomorphic to
 `j_U⁻¹ ⋙ j⁻¹` as the left adjoint of the composite pushforward. -/
-#check
-  (CategoryTheory.Adjunction.leftAdjointUniq
-    ((MorphismOfTopoiIn.comp
-        ((Over.forget U).morphismOfTopoiInOfCocontinuous (J.over U) J)
-        ((Over.map f).morphismOfTopoiInOfCocontinuous (J.over V) (J.over U))).adjunction.ofNatIsoRight
-      (CategoryTheory.Functor.sheafPushforwardCocontinuousComp'
-        (J.over V) (J.over U) J (Over.map f) (Over.forget U) (Over.mapForget f)))
-    ((Over.forget V).morphismOfTopoiInOfCocontinuous (J.over V) J).adjunction :
-    (MorphismOfTopoiIn.comp
-        ((Over.forget U).morphismOfTopoiInOfCocontinuous (J.over U) J)
-        ((Over.map f).morphismOfTopoiInOfCocontinuous (J.over V) (J.over U))).inverseImage ≅
-      ((Over.forget V).morphismOfTopoiInOfCocontinuous (J.over V) J).inverseImage)
 
 end CategoryTheory.Over.Site

@@ -22,8 +22,4 @@ open RingedSite.Hom.ModuleDerived.Limit
 
 /- Lemma 21.23.7 (0D6M): a compatible lower-truncation comparison is an isomorphism under
 basiswise eventual cohomology-sheaf vanishing. -/
-@[stacks 0D6M]
-#check @Comparison.isIso_of_eventual
 
-#check @Basis.eventual
-#check @Basis.eventual.of_uniform

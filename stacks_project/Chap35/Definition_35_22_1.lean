@@ -22,12 +22,4 @@ open CategoryTheory
 `Scheme.etalePrecoverage`, or `Scheme.zariskiPrecoverage`, being local on the
 target means that for every `K`-cover `𝒰` and morphism `f : X ⟶ Y`,
 `P f ↔ ∀ i, P (pullback.snd f (𝒰.f i))`. -/
-@[stacks 02KO] #check
-  (CategoryTheory.MorphismProperty.IsLocalAtTarget.iff_forall_zeroHypercover :
-    ∀ (P : CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      (K : CategoryTheory.Precoverage AlgebraicGeometry.Scheme.{u})
-      [K.HasPullbacks] [P.RespectsIso],
-      P.IsLocalAtTarget K ↔
-        ∀ ⦃X Y : AlgebraicGeometry.Scheme.{u}⦄ (f : X ⟶ Y)
-          (𝒰 : CategoryTheory.Precoverage.ZeroHypercover K Y),
-          P f ↔ ∀ i, P (CategoryTheory.Limits.pullback.snd f (𝒰.f i)))
+

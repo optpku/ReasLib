@@ -23,11 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Hom
 
-/-- A first-order thickening of algebraic spaces is an isomorphism if and only
-if its associated ideal sheaf vanishes. -/
-theorem isZero_idealSheaf_iff_isIso {S : Scheme.{u}} {Z Z' : AlgebraicSpace S}
-    (i : Z ⟶ Z') [IsFirstOrderThickening i] :
-    IsZero (Hom.idealSheaf i) ↔ IsIso i :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Hom

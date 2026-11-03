@@ -38,14 +38,6 @@ abbrev summand (i : ι) : AddSubgroup (⨁ i, A i) :=
 def summandInclusion (i : ι) : A i →+ summand A i :=
   (DirectSum.of A i).codRestrict (summand A i) fun x ↦ ⟨x, rfl⟩
 
-/-- The canonical summand inclusion is injective. -/
-theorem summandInclusion_injective (i : ι) :
-    Function.Injective (summandInclusion A i) := sorry
-
-/-- Every element of an internal summand comes from its external homogeneous piece. -/
-theorem summandInclusion_surjective (i : ι) :
-    Function.Surjective (summandInclusion A i) := sorry
-
 /-- An external homogeneous piece is additively equivalent to its internal summand. -/
 def summandEquiv (i : ι) : A i ≃+ summand A i where
   toFun := summandInclusion A i
@@ -62,45 +54,8 @@ def summandEquiv (i : ι) : A i ≃+ summand A i where
     apply Subtype.ext
     simp [summandInclusion]
 
-/-- The forward summand equivalence is the canonical direct-sum inclusion. -/
-@[simp]
-theorem summandEquiv_apply (i : ι) (x : A i) :
-    ((summandEquiv A i x : summand A i) : ⨁ i, A i) = DirectSum.of A i x := sorry
-
 /-- The explicit decomposition of a direct sum into its internal homogeneous summands. -/
 def decompose : (⨁ i, A i) →+ ⨁ i, summand A i :=
   (DirectSum.congrAddEquiv (summandEquiv A)).toAddMonoidHom
-
-/-- Recomposition after the explicit homogeneous decomposition is the identity. -/
-theorem decompose_left_inv (x : ⨁ i, A i) :
-    DirectSum.coeAddMonoidHom (summand A) (decompose A x) = x := sorry
-
-/-- Decomposition after canonical recomposition is the identity. -/
-theorem decompose_right_inv (x : ⨁ i, summand A i) :
-    decompose A (DirectSum.coeAddMonoidHom (summand A) x) = x := sorry
-
-/-- The unit of the external direct-sum ring belongs to the degree-zero summand. -/
-theorem one_mem_summand :
-    (1 : ⨁ i, A i) ∈ summand A 0 := sorry
-
-/-- Products of homogeneous elements belong to the summand of the sum of their degrees. -/
-theorem mul_mem_summand {i j : ι} {x y : ⨁ i, A i}
-    (hx : x ∈ summand A i) (hy : y ∈ summand A j) :
-    x * y ∈ summand A (i + j) := sorry
-
-/-- The internal summands contain the unit and are closed under multiplication. -/
-instance instSetLikeGradedMonoid : SetLike.GradedMonoid (summand A) where
-  one_mem := one_mem_summand A
-  mul_mem := fun {i j} {x y} hx hy ↦
-    mul_mem_summand A (i := i) (j := j) (x := x) (y := y) hx hy
-
-/-- The explicit homogeneous decomposition supplies the canonical decomposition instance. -/
-instance instDecomposition : DirectSum.Decomposition (summand A) where
-  decompose' := decompose A
-  left_inv := decompose_left_inv A
-  right_inv := decompose_right_inv A
-
-/-- The internal summands give an externally graded direct-sum ring its natural grading. -/
-instance instGradedRing : GradedRing (summand A) where
 
 end DirectSum.InternalGrading

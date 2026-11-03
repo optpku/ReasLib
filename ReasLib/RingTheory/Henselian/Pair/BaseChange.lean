@@ -51,32 +51,4 @@ instance pairOfIdeal_henselizationRing_isScalarTower :
     IsScalarTower A B (henselizationRing (pairOfIdeal J)) :=
   IsScalarTower.of_algebraMap_eq' rfl
 
-/-- The map on Henselization rings induced by a map of pairs commutes with the original
-`A`-algebra maps. -/
-theorem henselizationRingMap_commutes
-    (hIJ : I ≤ Ideal.comap (algebraMap A B) J) (a : A) :
-    henselizationRingMap (pairOfIdealMap I J hIJ)
-        (algebraMap A (henselizationRing (pairOfIdeal I)) a) =
-      algebraMap A (henselizationRing (pairOfIdeal J)) a := sorry
-
-/-- The canonical tensor comparison `A^h ⊗[A] B →ₐ[A] B^h` attached to a map of pairs. -/
-@[stacks 0DYE "Henselization tensor comparison"]
-abbrev henselizationBaseChangeComparison
-    (hIJ : I ≤ Ideal.comap (algebraMap A B) J) :
-    (henselizationRing (pairOfIdeal I) ⊗[A] B) →ₐ[A]
-      henselizationRing (pairOfIdeal J) :=
-  Algebra.TensorProduct.productMap
-    { toRingHom := henselizationRingMap (pairOfIdealMap I J hIJ)
-      commutes' := henselizationRingMap_commutes I J hIJ }
-    ((Algebra.ofId B (henselizationRing (pairOfIdeal J))).restrictScalars A)
-
-/-- Lemma 15.12.7: under equal target zero loci and an integral map `A → B`, the tensor
-comparison is bijective. -/
-@[stacks 0DYE "Lemma 15.12.7"]
-theorem henselizationBaseChangeComparison_bijective_of_isIntegral
-    (hIJ : I ≤ Ideal.comap (algebraMap A B) J)
-    (hV : V((J : Set B)) = V((Ideal.map (algebraMap A B) I : Set B)))
-    [Algebra.IsIntegral A B] :
-    Function.Bijective (henselizationBaseChangeComparison I J hIJ) := sorry
-
 end RingPairCat

@@ -63,55 +63,6 @@ abbrev sectionDegree (S : GradedSheaf J β) (U : Cᵒᵖ) (s : S.sections U) :
     (gradingSheaf J β).obj.obj U :=
   S.degree.hom.app U s
 
-/-- The presheaf of local sections having a specified degree. -/
-noncomputable def degreeFiberPresheaf (S : GradedSheaf J β) (b : β) : Cᵒᵖ ⥤ Type w where
-  obj U := {s : S.sections U // S.sectionDegree U s = constantSection U b}
-  map {U V} f :=
-    ↾fun s ↦ ⟨S.toSheaf.obj.map f s.1, sorry⟩
-  map_id := sorry
-  map_comp := sorry
-
-/-- The presheaf of sections of a fixed degree satisfies the sheaf condition. -/
-theorem degreeFiberPresheaf_isSheaf (S : GradedSheaf J β) (b : β) :
-    Presheaf.IsSheaf J (degreeFiberPresheaf S b) := sorry
-
-/-- The sheaf of local sections having a specified degree. -/
-@[stacks 0FSF "degree fibers of a graded sheaf"]
-noncomputable def degreeFiber (S : GradedSheaf J β) (b : β) : Sheaf J (Type w) :=
-  ⟨degreeFiberPresheaf S b, degreeFiberPresheaf_isSheaf S b⟩
-
-/-- Sections of `degreeFiber S b` are exactly sections of `S` whose degree is `b`. -/
-@[simp]
-theorem degreeFiber_obj (S : GradedSheaf J β) (U : Cᵒᵖ) (b : β) :
-    (degreeFiber S b).obj.obj U =
-      {s : S.sections U // S.sectionDegree U s = constantSection U b} := sorry
-
-/-- A morphism of graded sheaves restricts to a morphism on each degree fiber. -/
-noncomputable def degreeFiberMap {S T : GradedSheaf J β} (f : S ⟶ T) (b : β) :
-    degreeFiber S b ⟶ degreeFiber T b :=
-  ObjectProperty.homMk
-    { app := fun U ↦ ↾fun s ↦ ⟨f.left.hom.app U s.1, sorry⟩
-      naturality := fun _ _ g ↦ sorry }
-
-/-- Degree fibers assemble into a functor from total graded sheaves to graded objects in sheaves. -/
-@[stacks 0FSF "degree-fiber functor for graded sheaves"]
-noncomputable def degreeFiberFunctor :
-    GradedSheaf J β ⥤ GradedObject β (Sheaf J (Type w)) where
-  obj S b := degreeFiber S b
-  map f b := degreeFiberMap f b
-  map_id := sorry
-  map_comp := sorry
-
-/-- The degree-`b` component of the degree-fiber functor is `degreeFiber S b`. -/
-@[simp]
-theorem degreeFiberFunctor_obj (S : GradedSheaf J β) (b : β) :
-    degreeFiberFunctor.obj S b = degreeFiber S b := sorry
-
-/-- The degree-`b` component of a mapped morphism is the restricted degree-fiber map. -/
-@[simp]
-theorem degreeFiberFunctor_map {S T : GradedSheaf J β} (f : S ⟶ T) (b : β) :
-    degreeFiberFunctor.map f b = degreeFiberMap f b := sorry
-
 end GradedSheaf
 
 /-- A sheaf graded by a small type `β`, represented in `Type w` by its canonical universe lift. -/
@@ -125,34 +76,6 @@ abbrev IntGradedSheaf := SmallGradedSheaf J ℤ
 namespace SmallGradedSheaf
 
 variable {J} {β : Type}
-
-/-- The sheaf of local sections of a small-graded sheaf having degree `b`. -/
-abbrev degreeFiber (S : SmallGradedSheaf J β) (b : β) : Sheaf J (Type w) :=
-  GradedSheaf.degreeFiber S (ULift.up b)
-
-/-- A morphism of small-graded sheaves restricts to every small degree fiber. -/
-noncomputable def degreeFiberMap {S T : SmallGradedSheaf J β} (f : S ⟶ T) (b : β) :
-    degreeFiber S b ⟶ degreeFiber T b :=
-  GradedSheaf.degreeFiberMap f (ULift.up b)
-
-/-- Degree fibers of a small-graded sheaf form a graded object indexed by the original small type. -/
-@[stacks 0FSF "degree-fiber functor for small-graded sheaves"]
-noncomputable def degreeFiberFunctor :
-    SmallGradedSheaf J β ⥤ GradedObject β (Sheaf J (Type w)) where
-  obj S b := degreeFiber S b
-  map f b := degreeFiberMap f b
-  map_id := sorry
-  map_comp := sorry
-
-/-- The degree-`b` component of the small degree-fiber functor is `degreeFiber S b`. -/
-@[simp]
-theorem degreeFiberFunctor_obj (S : SmallGradedSheaf J β) (b : β) :
-    degreeFiberFunctor.obj S b = degreeFiber S b := sorry
-
-/-- The degree-`b` component of a mapped small-graded morphism is its fiber restriction. -/
-@[simp]
-theorem degreeFiberFunctor_map {S T : SmallGradedSheaf J β} (f : S ⟶ T) (b : β) :
-    degreeFiberFunctor.map f b = degreeFiberMap f b := sorry
 
 end SmallGradedSheaf
 

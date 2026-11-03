@@ -27,12 +27,5 @@ namespace AlgebraicGeometry.RelativeCycle
 /- Lemma 62.6.14: if `S` is locally Noetherian and `i : X ⟶ X'` is a thickening
 of schemes locally of finite type over `S`, then for every `r ≥ 0` the
 pushforward `i_* : z(X/S, r) → z(X'/S, r)` is a bijection. -/
-@[stacks 0H5E]
-#check (AlgebraicGeometry.RelativeCycle.groupPushforward_bijective :
-  ∀ {X X' S : Scheme.{u}} (fX : X ⟶ S)
-    (fX' : X' ⟶ S) [IsLocallyNoetherian S] [LocallyOfFiniteType fX]
-    [LocallyOfFiniteType fX'] (i : X ⟶ X') [IsThickening i]
-    (hc : i ≫ fX' = fX) (r : ℕ),
-    Function.Bijective (groupPushforward fX fX' i hc r))
 
 end AlgebraicGeometry.RelativeCycle

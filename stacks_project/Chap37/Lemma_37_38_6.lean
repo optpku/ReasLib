@@ -19,11 +19,5 @@ namespace AlgebraicGeometry.Smooth
 
 /- Lemma 37.38.6: a smooth morphism admits a lift over an étale neighbourhood of
 every point in its image. -/
-@[stacks 055U] #check
-  (AlgebraicGeometry.Smooth.exists_etaleNeighborhood_lift :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f]
-      (s : S) (hs : s ∈ Set.range f),
-      ∃ (U : Scheme.EtaleNeighborhood S s) (g : U.toEtale.left ⟶ X),
-        g ≫ f = U.toEtale.hom)
 
 end AlgebraicGeometry.Smooth

@@ -120,39 +120,4 @@ def HasCofilteredFiniteLimitPresentation (G : Type u) [Group G] [TopologicalSpac
 
 variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- An unbundled topological group has a profinite-space model exactly when it has a bundled
-profinite-group model. -/
-@[stacks 0BR1 "profinite spaces and bundled profinite groups"]
-theorem exists_homeomorph_iff_exists_continuousMulEquiv :
-    (∃ P : Profinite.{u}, Nonempty (G ≃ₜ P)) ↔
-      ∃ P : ProfiniteGrp.{u}, Nonempty (G ≃ₜ* P) := sorry
-
-/-- An unbundled topological group has a bundled profinite-group model exactly when it is compact
-and totally disconnected. -/
-@[stacks 0BR1 "compact totally disconnected recognition of profinite groups"]
-theorem exists_continuousMulEquiv_iff_compact_totallyDisconnected :
-    (∃ P : ProfiniteGrp.{u}, Nonempty (G ≃ₜ* P)) ↔
-      CompactSpace G ∧ TotallyDisconnectedSpace G := sorry
-
-/-- A topological group has a finite discrete limit presentation exactly when it is compact and
-totally disconnected. -/
-@[stacks 0BR1 "finite discrete limit recognition of profinite groups"]
-theorem hasFiniteLimitPresentation_iff_compact_totallyDisconnected :
-    HasFiniteLimitPresentation G ↔ CompactSpace G ∧ TotallyDisconnectedSpace G := sorry
-
-/-- A topological group has a cofiltered finite discrete limit presentation exactly when it is
-compact and totally disconnected. -/
-@[stacks 0BR1 "cofiltered finite discrete limit recognition of profinite groups"]
-theorem hasCofilteredFiniteLimitPresentation_iff_compact_totallyDisconnected :
-    HasCofilteredFiniteLimitPresentation G ↔ CompactSpace G ∧ TotallyDisconnectedSpace G := sorry
-
-/-- Lemma 5.30.4: a topological group is profinite exactly when it admits a finite discrete group
-limit presentation, equivalently one indexed by a cofiltered category. -/
-@[stacks 0BR1 "finite discrete limit presentations of profinite groups"]
-theorem profinite_tfae :
-    List.TFAE
-      [ ∃ P : Profinite.{u}, Nonempty (G ≃ₜ P),
-        HasFiniteLimitPresentation G,
-        HasCofilteredFiniteLimitPresentation G ] := sorry
-
 end ProfiniteGrp

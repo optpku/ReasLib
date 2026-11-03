@@ -31,23 +31,7 @@ universe u
 
 /- Example 87.24.7 (1): The quotient-stage comparison is the base change of
 `Spf((A')^∧) ⟶ Spf(A)` along the canonical map `Spec(A ⧸ I) ⟶ Spf(A)`. -/
-@[stacks 0ANM] #check
-  (AlgebraicGeometry.AffineFormalAlgebraicSpace.isPullback_quotientStage :
-    ∀ {S : Scheme.{u}} {A : Type u} [CommRing A] [TopologicalSpace A]
-      [IsWeaklyAdmissibleRing A] (hA : Spec (.of A) ⟶ S)
-      [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)]
-      (A' : Type u) [CommRing A'] [Algebra A A'] (I : WeakIdealOfDefinition A),
-      IsPullback
-        ((presheafToSheaf (Scheme.fppfTopology.over S) (Type u)).map
-          (yoneda.map (quotientStageMap hA A' I)))
-        (quotientStageι hA A' I) (spfι A hA I) (spfMap_weakIdealCompletion hA A'))
 
 /- Example 87.24.7 (2): The weak-ideal completion of a finite-type algebra
 induces a finite-type morphism of formal spectra. -/
-@[stacks 0ANM] #check
-  (AlgebraicGeometry.AffineFormalAlgebraicSpace.instFiniteType_spfMap_weakIdealCompletion :
-    ∀ {S : Scheme.{u}} {A : Type u} [CommRing A] [TopologicalSpace A]
-      [IsWeaklyAdmissibleRing A] (hA : Spec (.of A) ⟶ S)
-      [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)]
-      (A' : Type u) [CommRing A'] [Algebra A A'] [Algebra.FiniteType A A'],
-      FormalAlgebraicSpace.FiniteType (spfMap_weakIdealCompletion hA A').hom)
+

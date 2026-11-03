@@ -49,23 +49,6 @@ variable [∀ X Y, FunLike (FD X Y) (CD X) (CD Y)] [ConcreteCategory D FD]
 variable [J.WEqualsLocallyBijective D]
 variable [∀ U : C, (J.over U).WEqualsLocallyBijective D]
 
-/-- The objectwise constant-sheaf comparisons are natural in the coefficient object. -/
-@[stacks 09BE "naturality of constant sheaf restriction"]
-theorem constantSheafOverObjIso_naturality (U : C) {E F : D} (f : E ⟶ F) :
-    (constantSheaf J D ⋙ J.overPullback D U).map f ≫
-        (constantSheafOverObjIso (J := J) (D := D) U F).hom =
-      (constantSheafOverObjIso (J := J) (D := D) U E).hom ≫
-        (constantSheaf (J.over U) D).map f := sorry
-
-/-- The constant-sheaf functor commutes with restriction to a slice, objectwise through the
-canonical comparison `constantSheafOverObjIso`. -/
-@[stacks 09BE "constant sheaf restriction comparison"]
-noncomputable def constantSheafOverIso (U : C) :
-    constantSheaf J D ⋙ J.overPullback D U ≅ constantSheaf (J.over U) D :=
-  NatIso.ofComponents
-    (fun E ↦ constantSheafOverObjIso (J := J) (D := D) U E)
-    (fun f ↦ constantSheafOverObjIso_naturality (J := J) (D := D) U f)
-
 end Constant
 
 section ModuleInstances
@@ -102,14 +85,6 @@ instance sheafModuleOverHasZeroMorphisms (U : C) :
     HasZeroMorphisms (Sheaf (J.over U) (ModuleCat.{w} Λ)) :=
   Preadditive.preadditiveHasZeroMorphisms
 
-/-- The constant-sheaf functor on modules preserves zero morphisms. -/
-instance constantSheafPreservesZeroMorphisms :
-    (constantSheaf J (ModuleCat.{w} Λ)).PreservesZeroMorphisms := sorry
-
-/-- The constant-sheaf functor on a slice preserves zero morphisms. -/
-instance constantSheafOverPreservesZeroMorphisms (U : C) :
-    (constantSheaf (J.over U) (ModuleCat.{w} Λ)).PreservesZeroMorphisms := sorry
-
 /-- A family of additive constant-sheaf functors on slices yields the pointwise instance. -/
 instance constantSheafOverAdditiveOfFamily
     [h : ∀ U : C, (constantSheaf (J.over U) (ModuleCat.{w} Λ)).Additive] (U : C) :
@@ -129,11 +104,6 @@ instance constantSheafOverPreservesFiniteColimitsOfFamily
     [h : ∀ U : C, PreservesFiniteColimits (constantSheaf (J.over U) (ModuleCat.{w} Λ))] (U : C) :
     PreservesFiniteColimits (constantSheaf (J.over U) (ModuleCat.{w} Λ)) :=
   h U
-
-/-- Restriction to a slice preserves zero morphisms whenever it is additive. -/
-instance overPullbackPreservesZeroMorphisms (U : C)
-    [(J.overPullback (ModuleCat.{w} Λ) U).Additive] :
-    (J.overPullback (ModuleCat.{w} Λ) U).PreservesZeroMorphisms := sorry
 
 /-- A family of additive slice restrictions yields the pointwise instance used by downstream
 derived statements. -/
@@ -177,19 +147,6 @@ variable [∀ U : C, PreservesFiniteColimits (constantSheaf (J.over U) (ModuleCa
 variable [∀ U : C, (J.overPullback (ModuleCat.{w} Λ) U).Additive]
 variable [∀ U : C, PreservesFiniteLimits (J.overPullback (ModuleCat.{w} Λ) U)]
 variable [∀ U : C, PreservesFiniteColimits (J.overPullback (ModuleCat.{w} Λ) U)]
-
-/-- The canonical derived comparison between restricting an ambient constant derived object and the
-constant derived object on the slice site. -/
-@[stacks 09BE "derived constant sheaf restriction comparison"]
-noncomputable def constantSheafOverDerivedIso (U : C) :
-    (constantSheaf J (ModuleCat.{w} Λ)).mapDerivedCategory ⋙
-        (J.overPullback (ModuleCat.{w} Λ) U).mapDerivedCategory ≅
-      (constantSheaf (J.over U) (ModuleCat.{w} Λ)).mapDerivedCategory :=
-  (ExactFunctor.MapDerivedCategory.compFunctorIso
-      (ExactFunctor.of (constantSheaf J (ModuleCat.{w} Λ)))
-      (ExactFunctor.of (J.overPullback (ModuleCat.{w} Λ) U))).symm ≪≫
-    Functor.MapDerivedCategory.functorIso
-      (constantSheafOverIso (J := J) (D := ModuleCat.{w} Λ) U)
 
 end Derived
 

@@ -25,9 +25,4 @@ universe u v
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
-/-- Reducedness descends along a faithfully flat ring homomorphism. -/
-@[stacks 033F]
-theorem isReduced {f : R →+* S} (hff : f.FaithfullyFlat) [IsReduced S] :
-    IsReduced R := sorry
-
 end RingHom.FaithfullyFlat

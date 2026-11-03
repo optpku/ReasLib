@@ -24,11 +24,4 @@ The reusable constant-rank decomposition API is maintained in
 
 /- Lemma 29.48.5: finite locally free morphisms have a clopen base decomposition on which the
 rank is constant. -/
-@[stacks 04MH] #check
-  (AlgebraicGeometry.exists_clopen_degree_decomposition_of_isFiniteLocallyFree :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S) [IsFiniteLocallyFree f],
-      ∃ Sdegree : ℕ → S.Opens,
-        iSup Sdegree = ⊤ ∧
-          Pairwise (fun d e ↦ Disjoint (Sdegree d : Set S) (Sdegree e : Set S)) ∧
-          (∀ d, IsClopen (Sdegree d : Set S)) ∧
-          ∀ d, IsFiniteLocallyFreeOfRank (f ∣_ (Sdegree d)) d)
+

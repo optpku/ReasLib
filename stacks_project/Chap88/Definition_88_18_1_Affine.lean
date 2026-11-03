@@ -27,9 +27,3 @@ noncomputable section
 
 universe u
 
-#check (AlgebraicGeometry.AffineFormalAlgebraicSpace.RigSmooth :
-  ∀ {S : Scheme.{u}} {U V : (Over S)ᵒᵖ ⥤ Type u}
-    [AlgebraicGeometry.FormalAlgebraicSpace.IsFormalAlgebraicSpace U]
-    [AlgebraicGeometry.FormalAlgebraicSpace.IsAffine U]
-    [AlgebraicGeometry.FormalAlgebraicSpace.IsFormalAlgebraicSpace V]
-    [AlgebraicGeometry.FormalAlgebraicSpace.IsAffine V], (U ⟶ V) → Prop)

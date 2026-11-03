@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Groupoids.Hom
 
-/-- A closed immersion of algebraic stacks is quasi-compact. -/
-@[stacks 0CL1]
-instance ClosedImmersion.quasiCompact {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [ClosedImmersion f] :
-    AlgebraicStack.QuasiCompact f :=
-  sorry
-
 end AlgebraicGeometry.Groupoids.Hom

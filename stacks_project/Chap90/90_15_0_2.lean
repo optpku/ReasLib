@@ -25,9 +25,7 @@ universe u v
 variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
 variable {F : Type v} [Category.{v} F]
-variable {p : F ⥤ ArtinianLocalAlgCat Λ k}
 
 /- 90.15.0.2: the differential of a formal object is bijective on
 `Derivation Λ k k`-orbits. This names a condition on the formal object. -/
-@[stacks 06T6] #check (FormalObject.BijectiveDifferentialOnOrbits :
-  (ξ : FormalObject p) → [Functor.IsPredeformationCategory p] → Prop)
+

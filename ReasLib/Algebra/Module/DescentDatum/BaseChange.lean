@@ -29,15 +29,4 @@ variable [CommRing R] [CommRing A] [CommRing R']
 variable [Algebra R A] [Algebra R R']
 variable [Module.FaithfullyFlat R A] [Module.FaithfullyFlat R R']
 
-/-- If every module descent datum for the base change `R' → R' ⊗[R] A` is
-effective, then every module descent datum for `R → A` is effective. -/
-theorem allEffective_of_baseChange
-    (h_effective : ∀ (N' : Type u) [AddCommGroup N'] [Module R' N']
-      [Module (R' ⊗[R] A) N'] [IsScalarTower R' (R' ⊗[R] A) N']
-      [SMulCommClass R' (R' ⊗[R] A) N']
-      (D' : DescentDatum R' (R' ⊗[R] A) N'), D'.IsEffective) :
-    ∀ (N : Type u) [AddCommGroup N] [Module R N] [Module A N]
-      [IsScalarTower R A N] [SMulCommClass R A N]
-      (D : DescentDatum R A N), D.IsEffective := sorry
-
 end Module.DescentDatum

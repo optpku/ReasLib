@@ -39,13 +39,6 @@ variable [Algebra A B] [Algebra B C]
 abbrev fiberBaseChange (p : PrimeSpectrum A) : Type (max u v w) :=
   (p.asIdeal.Fiber B) ⊗[B] C
 
-/-- Faithful flatness survives base change to a residue-field fiber. -/
-@[stacks 07NT "faithfully flat residue-field fiber base change"]
-theorem fiber_baseChange_faithfullyFlat
-    (h : (algebraMap B C).FaithfullyFlat) (p : PrimeSpectrum A) :
-    Module.FaithfullyFlat (p.asIdeal.Fiber B)
-      (fiberBaseChange (B := B) (C := C) p) := sorry
-
 variable [Algebra A C] [IsScalarTower A B C]
 
 /-- Canceling the intermediate base change identifies the iterated fiber with the composite fiber. -/
@@ -59,10 +52,5 @@ noncomputable def fiber_baseChange_algEquiv (p : PrimeSpectrum A) :
 end FiberBaseChange
 
 variable {f : A →+* B} {g : B →+* C}
-
-/-- Lemma 15.41.7: regularity descends from a composite along a faithfully flat second map. -/
-@[stacks 07NT "faithfully flat descent of regular ring maps"]
-theorem of_comp_of_faithfullyFlat
-    (hgf : (g.comp f).Regular) (hg : g.FaithfullyFlat) : f.Regular := sorry
 
 end RingHom.Regular

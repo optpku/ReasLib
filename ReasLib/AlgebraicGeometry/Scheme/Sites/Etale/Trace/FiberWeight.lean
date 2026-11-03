@@ -33,19 +33,6 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 variable [LocallyQuasiFinite f] [LocallyOfFinitePresentation f] [Flat f]
 variable [HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u}]
 
-/-- The sheaf-level trace obtained from the canonical fibre-weight weighting of
-a flat, locally quasi-finite, locally finitely presented morphism. -/
-def fiberWeightTraceHom (F : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u}) :
-    (lowerShriek f).obj ((etaleAbelianSheafPullback f).obj F) ⟶ F :=
-  weightingTrace f (fiberWeight_isPositiveWeighting f).1 F
-
-/-- The sheaf-level fibre-weight trace is the weighting trace at
-`f.fiberWeight`. -/
-theorem fiberWeightTraceHom_eq
-    (F : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u}) :
-    fiberWeightTraceHom f F =
-      weightingTrace f (fiberWeight_isPositiveWeighting f).1 F := sorry
-
 section Derived
 
 variable (Λ : Type u) [CommRing Λ]
@@ -73,36 +60,6 @@ variable [∀ U : Y.Etale,
   HasWeakSheafify (Y.smallEtaleTopology.over U) (ModuleCat.{u} Λ)]
 variable [HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
-
-/-- Derived natural transformation of fibre-weight traces, obtained by
-specializing `weightingTraceDerivedNatTrans` at `f.fiberWeight`. -/
-def fiberWeightTraceDerivedNatTrans :
-    etaleModuleDerivedInverseImage f Λ ⋙ lowerShriekModuleDerived f Λ ⟶
-      𝟭 (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) :=
-  weightingTraceDerivedNatTrans f Λ (fiberWeight_isPositiveWeighting f).1
-
-/-- Objectwise derived trace `Tr_{f, K}` for the canonical fibre-weight
-weighting. -/
-def fiberWeightTraceDerivedHom
-    (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    (lowerShriekModuleDerived f Λ).obj
-        ((etaleModuleDerivedInverseImage f Λ).obj K) ⟶ K :=
-  weightingTraceDerived f Λ (fiberWeight_isPositiveWeighting f).1 K
-
-/-- The objectwise derived fibre-weight trace is the weighting trace at
-`f.fiberWeight`. -/
-theorem fiberWeightTraceDerivedHom_eq
-    (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    fiberWeightTraceDerivedHom f Λ K =
-      weightingTraceDerived f Λ (fiberWeight_isPositiveWeighting f).1 K := sorry
-
-/-- Functoriality of the derived fibre-weight trace in `K`. -/
-theorem fiberWeightTraceDerived_natural
-    {K L : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))} (φ : K ⟶ L) :
-    (lowerShriekModuleDerived f Λ).map
-          ((etaleModuleDerivedInverseImage f Λ).map φ) ≫
-        fiberWeightTraceDerivedHom f Λ L =
-      fiberWeightTraceDerivedHom f Λ K ≫ φ := sorry
 
 section DerivedBaseChange
 
@@ -151,17 +108,6 @@ variable [∀ U : Y'.Etale,
   HasWeakSheafify (Y'.smallEtaleTopology.over U) (ModuleCat.{u} Λ)]
 variable [HasDerivedCategory (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [HasDerivedCategory (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ))]
-
-/-- Derived fibre-weight traces are compatible with cartesian base change, using
-the canonical fibre-weight trace of `f'` rather than the restricted weighting
-`f.fiberWeight ∘ g'`. -/
-theorem fiberWeightTraceDerived_baseChange
-    (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    (etaleModuleDerivedInverseImage g Λ).map
-        (fiberWeightTraceDerivedHom f Λ K) =
-      (weightingTraceDerivedBaseChangeIso f Λ g f' g' h_cart K).hom ≫
-        fiberWeightTraceDerivedHom f' Λ
-          ((etaleModuleDerivedInverseImage g Λ).obj K) := sorry
 
 end DerivedBaseChange
 

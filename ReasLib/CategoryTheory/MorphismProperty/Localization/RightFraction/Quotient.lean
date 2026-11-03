@@ -58,15 +58,6 @@ namespace Hom
 def mk (z : W.RightFraction X Y) : Localization.Hom W X Y :=
   Quot.mk _ z
 
-/-- Every morphism of the right-fraction quotient has a right-fraction representative. -/
-theorem mk_surjective (f : Localization.Hom W X Y) :
-    ∃ z : W.RightFraction X Y, f = mk z := sorry
-
-/-- Two right-fraction representatives define the same quotient morphism exactly when they are
-related by the standard right-fraction relation. -/
-theorem mk_eq_iff [W.HasRightCalculusOfFractions] (z₁ z₂ : W.RightFraction X Y) :
-    mk z₁ = mk z₂ ↔ RightFractionRel z₁ z₂ := sorry
-
 /-- Composition of right-fraction quotient morphisms.
 
 The arguments occur in categorical order: `z₁ : X ⟶ Y` is followed by `z₂ : Y ⟶ Z`.
@@ -96,78 +87,6 @@ noncomputable def _root_.CategoryTheory.MorphismProperty.RightFraction.comp
     RightFraction.Localization.Hom W X Z :=
   Hom.mk (RightFraction.comp₀ z₁ z₂
     (LeftFraction.rightFraction (LeftFraction.mk z₁.f z₂.s z₂.hs)))
-
-/-- Any explicit common-source square computes the quotient composite of two right fractions. -/
-theorem _root_.CategoryTheory.MorphismProperty.RightFraction.comp_eq
-    [W.HasRightCalculusOfFractions]
-    (z₁ : W.RightFraction X Y) (z₂ : W.RightFraction Y Z)
-    (z₃ : W.RightFraction z₁.X' z₂.X')
-    (h₃ : z₃.s ≫ z₁.f = z₃.f ≫ z₂.s) :
-    RightFraction.comp z₁ z₂ = Hom.mk (RightFraction.comp₀ z₁ z₂ z₃) := sorry
-
-/-- Quotient composition of representative classes is the named right-fraction composition. -/
-theorem Hom.comp_eq [W.HasRightCalculusOfFractions]
-    (z₁ : W.RightFraction X Y) (z₂ : W.RightFraction Y Z) :
-    Hom.comp (Hom.mk z₁) (Hom.mk z₂) = RightFraction.comp z₁ z₂ := sorry
-
-/-- The category structure on the right-fraction quotient localization. -/
-@[stacks 04VH "category structure on the right-fraction localization"]
-noncomputable instance instCategory (W : MorphismProperty C)
-    [W.HasRightCalculusOfFractions] : Category.{max u v} (RightFraction.Localization W) where
-  Hom (X : C) (Y : C) := Hom W X Y
-  id (X : C) := Hom.mk (RightFraction.ofHom W (𝟙 X))
-  comp f g := Hom.comp f g
-  comp_id := sorry
-  id_comp := sorry
-  assoc := sorry
-
-/-- The quotient localization functor sending a morphism to its identity-denominator right
-fraction class. -/
-@[simps obj]
-noncomputable def Q (W : MorphismProperty C) [W.HasRightCalculusOfFractions] :
-    C ⥤ RightFraction.Localization W where
-  obj X := X
-  map f := Hom.mk (RightFraction.ofHom W f)
-  map_id := sorry
-  map_comp := sorry
-
-/-- The quotient-localization morphism represented by a right fraction. -/
-noncomputable abbrev homMk [W.HasRightCalculusOfFractions]
-    (z : W.RightFraction X Y) :
-    (Q W).obj X ⟶ (Q W).obj Y :=
-  Hom.mk z
-
-/-- The categorical-hom spelling of a right fraction is its quotient class. -/
-theorem homMk_eq_hom_mk [W.HasRightCalculusOfFractions]
-    (z : W.RightFraction X Y) :
-    homMk z = Hom.mk z := sorry
-
-/-- The quotient functor maps an ordinary morphism to its identity-denominator right fraction. -/
-theorem Q_map (W : MorphismProperty C) [W.HasRightCalculusOfFractions] (f : X ⟶ Y) :
-    (Q W).map f = homMk (RightFraction.ofHom W f) := sorry
-
-/-- Equality of right-fraction quotient morphisms is the standard right-fraction relation. -/
-theorem homMk_eq_iff_rightFractionRel [W.HasRightCalculusOfFractions]
-    (z₁ z₂ : W.RightFraction X Y) :
-    homMk z₁ = homMk z₂ ↔ RightFractionRel z₁ z₂ := sorry
-
-/-- Right-fraction-related representatives induce the same quotient-localization morphism. -/
-theorem homMk_eq_of_rightFractionRel [W.HasRightCalculusOfFractions]
-    (z₁ z₂ : W.RightFraction X Y) (h : RightFractionRel z₁ z₂) :
-    homMk z₁ = homMk z₂ := sorry
-
-/-- An explicit common-source square computes composition of the corresponding localization
-morphisms. -/
-theorem homMk_comp_homMk [W.HasRightCalculusOfFractions]
-    (z₁ : W.RightFraction X Y) (z₂ : W.RightFraction Y Z)
-    (z₃ : W.RightFraction z₁.X' z₂.X')
-    (h₃ : z₃.s ≫ z₁.f = z₃.f ≫ z₂.s) :
-    homMk z₁ ≫ homMk z₂ = homMk (RightFraction.comp₀ z₁ z₂ z₃) := sorry
-
-/-- The right-fraction quotient functor is a localization at `W`. -/
-instance instIsLocalization (W : MorphismProperty C) [W.HasRightCalculusOfFractions] :
-    (Q W).IsLocalization W := sorry
-
 
 end Localization
 

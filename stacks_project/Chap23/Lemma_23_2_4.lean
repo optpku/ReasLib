@@ -21,15 +21,8 @@ variable (hgamma : DividedPowers.AxiomsOnGenerators I gamma S)
 
 /- Lemma 23.2.4 (07GP): generator-level divided-power identities assemble the canonical divided
 power structure with the prescribed operations. -/
-@[stacks 07GP]
-#check (DividedPowers.AxiomsOnGenerators.existsUnique_dividedPowers hgamma :
-  ∃! hI : DividedPowers I,
-    ∀ {n : ℕ} {x : A}, x ∈ I → hI.dpow n x = gamma n x)
 
 end
 
 #check @DividedPowers.AxiomsOnGenerators
-#check @DividedPowers.AxiomsOnGenerators.dividedPowers_dpow
-#check @DividedPowers.AxiomsOnGenerators.eq_dividedPowers_of_dpow_eq
-#check @DividedPowers.AxiomsOnGenerators.exists_dividedPowers
-#check @DividedPowers.AxiomsOnGenerators.existsUnique_dividedPowers
+

@@ -20,7 +20,4 @@ universe u
 
 /- Lemma 110.61.3: a quasi-compact quasi-separated morphism of algebraic stacks
 need not induce unbounded derived pushforward on quasi-coherent modules. -/
-@[stacks 07DD] #check (AlgebraicGeometry.AlgebraicStack.not_forall_mapsDerivedLQCohFbc :
-  ¬ ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-      [QuasiCompact f] [QuasiSeparated f], mapsDerivedLQCohFbc f)
+

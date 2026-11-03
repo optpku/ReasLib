@@ -24,11 +24,5 @@ ReasLib.
 open CategoryTheory
 
 /- Lemma 15.119.7: determinant map from projective `K₀(R)` to `Pic(R)`. -/
-@[stacks 0AFX "Lemma 15.119.7: determinant map on projective K₀"]
-#check @CategoryTheory.ModuleCat.K0.Projective.det
-
-#check @CategoryTheory.ModuleCat.K0.Projective.detClass
-#check @CategoryTheory.ModuleCat.K0.Projective.relations_le_ker_det
-#check @CategoryTheory.ModuleCat.K0.Projective.det_of
 
 end

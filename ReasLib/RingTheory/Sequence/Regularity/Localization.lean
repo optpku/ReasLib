@@ -26,17 +26,4 @@ universe u v
 
 namespace RingTheory.Sequence.IsRegular
 
-/-- A sequence regular after localization at a prime is regular over some
-principal open containing that prime. -/
-@[stacks 061L]
-theorem exists_away_of_atPrime
-    {R : Type u} [CommRing R] [IsNoetherianRing R]
-    {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M]
-    (p : Ideal R) [p.IsPrime] {xs : List R}
-    (hxs : IsRegular (LocalizedModule.AtPrime p M)
-      (xs.map (algebraMap R (Localization.AtPrime p)))) :
-    ∃ g : R, g ∉ p ∧
-      IsRegular (LocalizedModule.Away g M)
-        (xs.map (algebraMap R (Localization.Away g))) := sorry
-
 end RingTheory.Sequence.IsRegular

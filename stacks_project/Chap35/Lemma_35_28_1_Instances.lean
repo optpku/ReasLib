@@ -12,9 +12,3 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Local
 
 universe u
 
-#check
-  (AlgebraicGeometry.LocallyOfFinitePresentation.isLocalAtSourceFppf :
-    CategoryTheory.MorphismProperty.IsLocalAtSource
-      (@AlgebraicGeometry.LocallyOfFinitePresentation :
-        CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fppfPrecoverage)

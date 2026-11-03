@@ -19,15 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Quot
 
-/-- For a proper finitely presented morphism of algebraic spaces, a finitely
-presented module, and a relatively ample invertible module, the Quot functor
-with fixed numerical Hilbert polynomial is represented by an algebraic space
-proper over the base. -/
-theorem quotHilbert_isProperOver {S : Scheme.{u}} {X B : AlgebraicSpace S}
-    (f : X ⟶ B) [Proper f] [FinitePresentation f] (F L : X.Modules)
-    [F.IsFinitePresentation] [isInvertibleObject L]
-    [AlgebraicGeometry.AlgebraicSpace.RelativelyAmple f L]
-    (P : ℤ → ℤ) (hP : IsNumericalPolynomial P) :
-    IsProperOver (quotHilbert f F L P).toFunctor := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Quot

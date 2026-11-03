@@ -32,5 +32,5 @@ localized map `R_p → S_q`. -/
 #check @Algebra.Fiber.toLocalRingAt_comp_algebraMap
 #check @Algebra.Fiber.localQuotientRingEquiv
 #check @Algebra.Fiber.localClosedFiberAt
-#check @Algebra.Fiber.localClosedFiberAtRingEquiv
+
 #check @PrimeSpectrum.IsRegularInFiberLocalRing

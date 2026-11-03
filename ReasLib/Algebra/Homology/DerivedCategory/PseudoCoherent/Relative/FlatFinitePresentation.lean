@@ -35,17 +35,6 @@ open CategoryTheory
 
 namespace CategoryTheory.ModuleCat
 
-/-- Stacks `0DHV`: a module that is flat over a base and finitely presented over the target is pseudo-coherent
-over the target. -/
-@[stacks 0DHV "flat finite-presentation module is pseudo-coherent"]
-theorem IsPseudoCoherent.of_flat_finitePresentation
-    {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
-    [Module.Flat R A] [Algebra.FinitePresentation R A]
-    (M : ModuleCat A)
-    (hFlat : Module.FlatAlong (algebraMap R A) M)
-    (hFP : Module.FinitePresentation A M) :
-    M.IsPseudoCoherent := sorry
-
 end CategoryTheory.ModuleCat
 
 end

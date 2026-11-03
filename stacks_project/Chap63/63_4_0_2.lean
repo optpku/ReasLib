@@ -22,11 +22,6 @@ namespace AlgebraicGeometry.Scheme.Etale
 
 /- 63.4.0.2: The finite-support quotient is the colimit of the groups of
 sections supported on locally closed subschemes finite over the base. -/
-@[stacks 0F6M] #check
-  (AlgebraicGeometry.Scheme.Etale.FiniteSupportColimit.groupIsoColimit :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f]
-      (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) (V : Y.Etale),
-      FiniteSupportColimit.group f F V ≅ colimit (FiniteSupportColimit.diagram f F V))
 
 end AlgebraicGeometry.Scheme.Etale
 

@@ -31,16 +31,5 @@ and `|X_s|` is `{z | Points.base z = s}`. The closed point is identified by
 the pointwise condition `flatOverAt ℱ (SchemeRealization.toBase X)`. The specialization
 assumption holds, for example, if `f` is of finite type and `ℱ` is pure
 along `X_s`, or if `f` is proper. -/
-@[stacks 0CWM] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.relativeAssassin.flatOver_of_specializesTo_closedFiber :
-    ∀ {S : Scheme.{u}} [IsAffine S] [IsLocalRing Γ(S, ⊤)] {X : AlgebraicSpace S}
-    [LocallyOfFiniteType (SchemeRealization.toBase X)] (ℱ : X.Modules)
-    [ℱ.IsQuasicoherent] [ℱ.IsFiniteType] (s : S)
-    (hs : S.isoSpec.hom s = IsLocalRing.closedPoint Γ(S, ⊤))
-    (h_ass : ∀ x ∈ relativeAssassin (SchemeRealization.toBase X) ℱ,
-      ∃ z : Points X, Points.base z = s ∧ Specializes x z)
-    (h_flat : ∀ z : Points X, Points.base z = s →
-      flatOverAt ℱ (SchemeRealization.toBase X) z),
-    flatOver ℱ (SchemeRealization.toBase X))
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

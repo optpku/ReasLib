@@ -18,26 +18,3 @@ open scoped FintypeCatDiscrete
 
 universe u
 
-/-- The continuous fundamental-group homomorphism induced by finite étale base change. -/
-noncomputable abbrev etaleFundamentalGroupMap {X Y : Scheme.{u}}
-    [ConnectedSpace X] [ConnectedSpace Y]
-    (f : X ⟶ Y) (xbar : GeometricPoint X) :
-    ContinuousMonoidHom
-      (Aut (standardFiniteEtaleFiber xbar))
-      (Aut (standardFiniteEtaleFiber (geometricPointPostcomp xbar f))) :=
-  GeometricPoint.fundamentalGroupMap f xbar
-
-/-- Restriction of finite continuous actions along the induced fundamental-group homomorphism. -/
-noncomputable abbrev etaleFundamentalGroupMap_res {X Y : Scheme.{u}}
-    [ConnectedSpace X] [ConnectedSpace Y]
-    (f : X ⟶ Y) (xbar : GeometricPoint X) :=
-  GeometricPoint.fundamentalGroupRestriction f xbar
-
-/-- The continuous homomorphism induced by an isomorphism of geometric-fiber functors. -/
-noncomputable abbrev inducedAutHom_of_fiberIso {X : Scheme.{u}} [ConnectedSpace X]
-    {xbar xbar' : GeometricPoint X}
-    (t : standardFiniteEtaleFiber xbar ≅ standardFiniteEtaleFiber xbar') :
-    ContinuousMonoidHom
-      (Aut (standardFiniteEtaleFiber xbar))
-      (Aut (standardFiniteEtaleFiber xbar')) :=
-  GeometricPoint.autHom t

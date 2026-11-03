@@ -25,14 +25,4 @@ universe u v w
 
 namespace Algebra.IsStandardEtale
 
-/-- Lemma 10.144.2 (4): there is a tower of standard etale maps whose
-composite is not standard etale. -/
-@[stacks 00UC "(4), composition counterexample"]
-theorem exists_tower_with_nonstandard_composite :
-    ∃ (R : Type u) (S : Type v) (T : Type w)
-      (_ : CommRing R) (_ : CommRing S) (_ : CommRing T)
-      (_ : Algebra R S) (_ : Algebra S T) (_ : Algebra R T) (_ : IsScalarTower R S T),
-      Algebra.IsStandardEtale R S ∧ Algebra.IsStandardEtale S T ∧
-        ¬ Algebra.IsStandardEtale R T := sorry
-
 end Algebra.IsStandardEtale

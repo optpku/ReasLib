@@ -55,11 +55,7 @@ customarily denoted `Hom_𝒪(𝒪', F)`. -/
 
 /- The reusable owner also records both unit/counit formulas and naturality in the two module
 variables. -/
-#check @Coextension.homEquiv_apply
-#check @Coextension.homEquiv_symm_apply
-#check @Coextension.homEquiv_naturality_source
-#check @Coextension.homEquiv_naturality_target
 
 /- For callers that already have a genuine `Functor.IsLeftAdjoint` instance, the chosen
 right-adjoint convenience layer has the same correctly oriented Hom equivalence. -/
-#check @coextendAlong.homEquiv
+

@@ -27,12 +27,4 @@ variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 
 namespace IsSpectralMap
 
-/-- Definition 5.23.1 (2): a map is spectral exactly when it is continuous and
-pulls compact open subsets back to compact subsets. -/
-@[stacks 08YG "spectral map characterization"]
-theorem iff_continuous_and_isCompact_preimage_of_isOpen :
-    IsSpectralMap f ↔
-      Continuous f ∧
-        ∀ ⦃U : Set Y⦄, IsOpen U → IsCompact U → IsCompact (f ⁻¹' U) := sorry
-
 end IsSpectralMap

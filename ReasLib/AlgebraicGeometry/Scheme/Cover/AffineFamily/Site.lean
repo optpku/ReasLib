@@ -36,17 +36,4 @@ def ofSiteFamily (p : C ⥤ Scheme.{w}) (U : C) (n : ℕ)
   map := fun i ↦ p.map (family i).hom
   isAffine := h_affine
 
-/-- The schemes in `ofSiteFamily` are the images of the source objects of the site family. -/
-theorem ofSiteFamily_U (p : C ⥤ Scheme.{w}) (U : C) (n : ℕ)
-    (family : Fin n → Over U) (h_affine : ∀ i, IsAffine (p.obj (family i).left))
-    (i : Fin n) :
-    (ofSiteFamily p U n family h_affine).U i = p.obj (family i).left := sorry
-
-/-- The maps in `ofSiteFamily` are obtained by applying the scheme-valued functor to the
-site-family arrows. -/
-theorem ofSiteFamily_map (p : C ⥤ Scheme.{w}) (U : C) (n : ℕ)
-    (family : Fin n → Over U) (h_affine : ∀ i, IsAffine (p.obj (family i).left))
-    (i : Fin n) :
-    (ofSiteFamily p U n family h_affine).map i = p.map (family i).hom := sorry
-
 end AlgebraicGeometry.AffineFamilyOver

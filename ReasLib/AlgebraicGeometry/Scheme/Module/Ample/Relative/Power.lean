@@ -27,12 +27,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- An invertible module is relatively ample over a scheme morphism if and only if any positive
-tensor power is relatively ample over the same morphism. -/
-theorem relativelyAmple_iff_tensorPow_relativelyAmple
-    {X S : Scheme.{u}} {f : X ⟶ S}
-    (L : X.Modules) [hL : Scheme.Modules.Invertible L] (n : ℕ) (hn : 0 < n) :
-    RelativelyAmple f L ↔
-      RelativelyAmple f (RingedSpace.TensorPower.sheaf L n) := sorry
-
 end AlgebraicGeometry

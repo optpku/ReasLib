@@ -39,9 +39,4 @@ modules. -/
 
 @[stacks 00LQ "degree-zero module complex"]
 #check @ChainComplex.moduleSingle
-@[stacks 00LQ "free-resolution characterization"]
-#check @ChainComplex.isFreeResolution_iff
-@[stacks 00LQ "finite free-resolution characterization"]
-#check @ChainComplex.isFiniteFreeResolution_iff
-@[stacks 00LQ "projective-resolution bridge"]
-#check @ChainComplex.IsFreeResolution.toProjectiveResolution
+

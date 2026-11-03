@@ -59,15 +59,6 @@ def ofFunctor (F : CochainComplex C ℤ ⥤ CochainComplex C ℤ)
     mono_app := h_mono
     quasiIso_app := h_quasiIso }
 
-/-- The comparison components of `ofFunctor` are monomorphisms and quasi-isomorphisms. -/
-theorem ofFunctor_spec (F : CochainComplex C ℤ ⥤ CochainComplex C ℤ)
-    (comparison : 𝟭 (CochainComplex C ℤ) ⟶ F)
-    (h_mono : ∀ complex, Mono (comparison.app complex))
-    (h_quasiIso : ∀ complex, QuasiIso (comparison.app complex))
-    (complex : CochainComplex C ℤ) :
-    Mono ((ofFunctor F comparison h_mono h_quasiIso).ι.app complex) ∧
-      QuasiIso ((ofFunctor F comparison h_mono h_quasiIso).ι.app complex) := sorry
-
 /-- The comparison natural transformation is monomorphic because all of its components are. -/
 theorem mono_ι (J : FunctorialComplexApproximation C) : Mono J.ι :=
   { right_cancellation := fun g h eq => by
@@ -79,11 +70,6 @@ theorem mono_ι (J : FunctorialComplexApproximation C) : Mono J.ι :=
 section FiniteLimits
 
 variable [HasFiniteLimits C]
-
-/-- Every degree of every comparison map in a functorial complex approximation is a
-monomorphism. -/
-theorem mono_f (J : FunctorialComplexApproximation C) (M : CochainComplex C ℤ) (n : ℤ) :
-    Mono ((J.ι.app M).f n) := sorry
 
 end FiniteLimits
 

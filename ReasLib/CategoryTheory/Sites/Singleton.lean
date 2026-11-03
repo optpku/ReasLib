@@ -25,10 +25,4 @@ namespace CategoryTheory.Presieve
 
 variable {C : Type u} [Category.{v} C]
 
-/-- For a monomorphism, the sheaf condition for its singleton presieve is equivalent to
-bijectivity of the corresponding restriction map. -/
-theorem isSheafFor_singleton_iff_bijective_of_mono (F : Cᵒᵖ ⥤ Type w)
-    {X Y : C} (f : X ⟶ Y) [Mono f] :
-    IsSheafFor F (singleton f) ↔ Function.Bijective (F.map f.op) := sorry
-
 end CategoryTheory.Presieve

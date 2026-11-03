@@ -204,17 +204,6 @@ theorem mem_finiteProjectiveFactors (f : M →ₗ[R] N) :
       f.FactorsThroughFiniteProjective := by
   rfl
 
-/-- For a finite source, projective-factor and finite-projective-factor submodules agree. -/
-@[stacks 0G91 "submodule form"]
-theorem projectiveFactors_eq_finiteProjectiveFactors [Module.Finite R M] :
-    projectiveFactors (R := R) (M := M) (N := N) =
-      finiteProjectiveFactors (R := R) (M := M) (N := N) := by
-  ext f
-  change f.FactorsThroughProjective ↔ f.FactorsThroughFiniteProjective
-  constructor
-  · exact FactorsThroughProjective.finite
-  · exact FactorsThroughFiniteProjective.projective
-
 end CommSemiring
 
 end LinearMap

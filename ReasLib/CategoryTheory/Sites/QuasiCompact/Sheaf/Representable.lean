@@ -35,19 +35,6 @@ namespace CategoryTheory.Sheaf.IsQuasiCompactObject
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 variable [HasWeakSheafify J (Type (max u v))]
 
-/-- Quasi-compact sheaves are closed under categorical quotients. -/
-instance isClosedUnderQuotients :
-    ObjectProperty.IsClosedUnderQuotients
-      (IsQuasiCompactObject : ObjectProperty (Sheaf J (Type (max u v)))) := sorry
-
-/-- Lemma 7.17.5 (0GMP) (2): a locally surjective image of a quasi-compact sheaf of
-sets is quasi-compact. -/
-@[stacks 0GMP "(2)"]
-theorem of_locallySurjective
-    {F G : Sheaf J (Type (max u v))} (π : F ⟶ G)
-    (hπ : IsLocallySurjective π) (hF : F.IsQuasiCompactObject) :
-    G.IsQuasiCompactObject := sorry
-
 end CategoryTheory.Sheaf.IsQuasiCompactObject
 
 namespace CategoryTheory.GrothendieckTopology.QuasiCompactObject
@@ -56,20 +43,5 @@ open CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 variable [HasWeakSheafify J (Type (max u v))]
-
-/-- Lemma 7.17.3 (0D06): a site object is quasi-compact exactly when its
-sheafified representable is quasi-compact. -/
-@[stacks 0D06]
-theorem sheafifiedRepresentable_iff (U : C) :
-    J.QuasiCompactObject U ↔ (J.sheafifiedRepresentable U).IsQuasiCompactObject := sorry
-
-/-- Lemma 7.17.5 (0GMP) (1): a locally-surjective sheafified-representable map
-transports quasi-compactness to its target site object. -/
-@[stacks 0GMP "(1)"]
-theorem of_sheafifiedRepresentableMap
-    {U V : C} (f : U ⟶ V)
-    (hf : IsLocallySurjective (J.sheafifiedRepresentableMap f))
-    (hU : J.QuasiCompactObject U) :
-    J.QuasiCompactObject V := sorry
 
 end CategoryTheory.GrothendieckTopology.QuasiCompactObject

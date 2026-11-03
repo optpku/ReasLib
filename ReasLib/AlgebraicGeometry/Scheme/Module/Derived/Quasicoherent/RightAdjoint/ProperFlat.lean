@@ -21,22 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
-/-- For a proper, flat, finitely presented morphism with quasi-compact and quasi-separated
-target, the tensor-duality comparison is invertible for every derived quasicoherent object. -/
-theorem pullbackTensorDualityMapIsIsoOfProperFlat
-    {X Y : Scheme.{u}} [CompactSpace Y] [QuasiSeparatedSpace Y]
-    (f : X ⟶ Y) [IsProper f] [Flat f] [Scheme.Hom.FinitePresentation f]
-    [HomotopyTensorDescends X.toRingedSpace]
-    [TensorDescends X.toRingedSpace]
-    [IsLocalization X.toRingedSpace]
-    [HomotopyTensorDescends Y.toRingedSpace]
-    [TensorDescends Y.toRingedSpace]
-    [IsLocalization Y.toRingedSpace]
-    [HasPair (RingedSpace.opensRingedSiteHom f.toShHom)]
-    [Functor.Monoidal (RingedSpace.modulePullbackDerived f.toShHom)]
-    (a : DerivedQCoh Y ⥤ DerivedQCoh X)
-    (aAdjunction : pushforwardCohomologyIn f ⊣ a)
-    (K : DerivedQCoh Y) :
-    IsIso (pullbackTensorDualityMap f a aAdjunction K) := sorry
-
 end AlgebraicGeometry.Scheme.DerivedQCoh

@@ -28,11 +28,4 @@ namespace FiniteFreeComplex
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 variable {e : ℕ}
 
-/-- Remark 10.102.10: unit rank-minor ideals in an exact bounded finite-free
-complex occur precisely from one threshold onward. -/
-@[stacks 0GLM]
-theorem rankMinorIdeal_eq_top_iff_ge_threshold
-    (C : _root_.FiniteFreeComplex R e) (hExact : C.ExactInPositiveDegrees) :
-    ∃ j : Fin (e + 1), ∀ i : Fin e, I(C.diffAt i) = ⊤ ↔ j ≤ i.castSucc := sorry
-
 end FiniteFreeComplex

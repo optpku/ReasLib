@@ -32,13 +32,4 @@ namespace AlgebraicGeometry.RingedSpace.Hom
 
 variable {X Y : RingedSpace.{u}}
 
-set_option maxHeartbeats 800000 in
-/-- Pullback along a morphism of ringed spaces carries the free module sheaf on `I` to the free
-module sheaf on the same indexing type. -/
-@[stacks 03DF "free module sheaf pullback"]
-noncomputable def pullbackFreeIso (f : X ⟶ Y) (I : Type u) :
-    (pullback f).obj (SheafOfModules.free I : Y.Modules) ≅
-      (SheafOfModules.free I : X.Modules) :=
-  SheafOfModules.pullbackObjFreeIso (toRingCatSheafHom f) I
-
 end AlgebraicGeometry.RingedSpace.Hom

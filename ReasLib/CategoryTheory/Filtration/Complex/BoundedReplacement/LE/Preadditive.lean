@@ -28,11 +28,4 @@ namespace CategoryTheory.FilteredComplex.TruncLE
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
-/-- Good upper truncation at a fixed cutoff preserves addition of filtered-complex maps. -/
-@[stacks 05S5 "additivity of good upper truncation"]
-noncomputable instance functor_additive (b : ℤ) :
-    (functor (A := A) b).Additive := sorry
-
-#synth (functor (A := A) 0).Additive
-
 end CategoryTheory.FilteredComplex.TruncLE

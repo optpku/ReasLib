@@ -25,14 +25,4 @@ universe u v
 
 namespace ULift
 
-/-- A universe lift of a regular local ring is canonically regular local. -/
-@[stacks 0523 "regular local rings under universe lift"]
-instance instIsRegularLocalRing {R : Type u} [CommRing R] [IsRegularLocalRing R] :
-    IsRegularLocalRing (ULift.{v} R) := sorry
-
-/-- Regular-local-ring structure is invariant under the canonical universe lift. -/
-@[stacks 0523 "regular local rings invariant under universe lift"]
-theorem isRegularLocalRing_iff {R : Type u} [CommRing R] :
-    IsRegularLocalRing (ULift.{v} R) ↔ IsRegularLocalRing R := sorry
-
 end ULift

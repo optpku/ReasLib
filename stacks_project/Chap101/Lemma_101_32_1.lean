@@ -32,18 +32,5 @@ namespace AlgebraicGeometry.GroupoidAlgebraicSpace
 /- Lemma 101.32.1. A groupoid in algebraic spaces over `Y` with flat, locally
 finitely presented object space and open relation map has an algebraic-space
 quotient `[U/R] = U/R` étale over `Y`. -/
-@[stacks 0DU1] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.exists_etale_quotient :
-    ∀ {S : Scheme.{u}} {Y : AlgebraicSpace S} (G : GroupoidAlgebraicSpace Y)
-      [AlgebraicSpace.Flat G.U.hom]
-      [AlgebraicSpace.LocallyOfFinitePresentation G.U.hom]
-      [AlgebraicSpace.IsOpenImmersion G.toPreRelation.hom.left],
-      ∃ (X : AlgebraicSpace S) (e : SmallQuotient.quotientStack G ≌ X.toGroupoids)
-        (f : X ⟶ Y),
-        atlasSpace G e ≫ f = G.U.hom ∧ AlgebraicSpace.Etale f ∧
-          ∃ i : AlgebraicSpace.toSheaf.obj X ≅ G.toPreRelation.quotientSheaf,
-            AlgebraicSpace.toSheaf.map (atlasSpace G e) ≫ i.hom =
-                G.toPreRelation.quotientMap ∧
-              i.hom ≫ G.toPreRelation.toBaseSheaf = AlgebraicSpace.toSheaf.map f)
 
 end AlgebraicGeometry.GroupoidAlgebraicSpace

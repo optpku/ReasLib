@@ -29,8 +29,4 @@ open CategoryTheory.CochainComplex.InternalHom.Module.Differential
 
 /- Equation 15.72.6.1: the `M`, `L`, and `K` contributions have coefficients
 `1`, `-(-1)^n`, and `(-1)^(p+1)`. -/
-@[stacks 0FNE "three-term differential of an iterated Hom component"]
-#check @betaDifferential_apply
 
-#check @outerDifferential_apply
-#check @δ_eq_post_add_pre

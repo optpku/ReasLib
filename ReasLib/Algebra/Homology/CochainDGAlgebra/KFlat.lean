@@ -29,15 +29,4 @@ namespace CochainDGAlgebra
 
 variable {R : Type u} [CommRing R]
 
-/-- A cochain differential graded algebra is K-flat when its underlying cochain complex is
-K-flat over the ground ring. -/
-@[stacks 06XZ "cochain differential graded algebra over a ring"]
-def IsKFlat (A : CochainDGAlgebra.{u, v} R) : Prop :=
-  A.toCochainComplex.IsKFlatOver
-
-/-- K-flatness of a cochain differential graded algebra is K-flatness of its underlying cochain
-complex over the ground ring. -/
-theorem isKFlat_iff (A : CochainDGAlgebra.{u, v} R) :
-    A.IsKFlat ↔ A.toCochainComplex.IsKFlatOver := sorry
-
 end CochainDGAlgebra

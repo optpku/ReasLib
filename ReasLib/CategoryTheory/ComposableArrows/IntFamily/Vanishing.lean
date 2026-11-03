@@ -24,20 +24,4 @@ namespace CategoryTheory.ComposableArrows.IntFamily
 
 variable {D : Type u} [Category.{v} D] [Limits.HasZeroObject D] [HasShift D ℤ]
 
-/-- Displaced-diagonal vanishing of two finite rows is equivalent to its finite-coordinate
-family of shifted-Hom conditions. -/
-@[stacks 0DW1]
-theorem vanishesAbove_iff {n : ℕ} {r : ℤ} {X X' : ComposableArrows D n} :
-    ShiftedHom.vanishesAbove r X.intFamily X'.intFamily ↔
-      ∀ ⦃a b : Fin (n + 1)⦄, (a.1 : ℤ) + r < b.1 →
-        Subsingleton (ShiftedHom (X.obj a) (X'.obj b) ((a.1 : ℤ) + r - b.1)) := sorry
-
-/-- Displaced-diagonal vanishing of finite rows gives the corresponding shifted-Hom
-subsingleton at any pair of finite coordinates. -/
-@[stacks 0DW1]
-theorem subsingleton {n : ℕ} {r : ℤ} {X X' : ComposableArrows D n}
-    (h : ShiftedHom.vanishesAbove r X.intFamily X'.intFamily)
-    {a b : Fin (n + 1)} (hab : (a.1 : ℤ) + r < b.1) :
-    Subsingleton (ShiftedHom (X.obj a) (X'.obj b) ((a.1 : ℤ) + r - b.1)) := sorry
-
 end CategoryTheory.ComposableArrows.IntFamily

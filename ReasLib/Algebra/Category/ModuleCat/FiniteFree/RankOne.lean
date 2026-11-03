@@ -35,39 +35,9 @@ one without a chosen basis. -/
 def freeRankOne : ObjectProperty (ModuleCat R) :=
   fun L => IsIsomorphic L (𝟙_ (ModuleCat R))
 
-/-- The defining characterization of the free rank-one module property. -/
-theorem mem_freeRankOne_iff (L : ModuleCat R) :
-    freeRankOne R L ↔ IsIsomorphic L (𝟙_ (ModuleCat R)) := sorry
-
-/-- Being free of rank one is invariant under isomorphism. -/
-instance freeRankOne.isClosedUnderIsomorphisms :
-    (freeRankOne R).IsClosedUnderIsomorphisms := sorry
-
-/-- A free rank-one module is finite free. -/
-@[stacks 0GTA "free rank one implies finite free"]
-theorem freeRankOne_le_finiteFree :
-    freeRankOne R ≤ finiteFree R := sorry
-
 namespace freeRankOne
 
 variable {R}
-
-/-- Tensoring on the right by a free rank-one module does not change an object up to
-isomorphism. -/
-@[stacks 0GTA "tensor by a free rank-one module"]
-theorem tensorRight_isomorphic {L M : ModuleCat R} (hL : freeRankOne R L) :
-    IsIsomorphic (M ⊗ L) M := sorry
-
-/-- Tensoring on the right by a free rank-one module preserves and reflects finite freeness. -/
-@[stacks 0GTA "finite free under rank-one tensor"]
-theorem finiteFree_tensorRight_iff {L M : ModuleCat R} (hL : freeRankOne R L) :
-    finiteFree R (M ⊗ L) ↔ finiteFree R M := sorry
-
-/-- Over a nonzero commutative ring, tensoring on the right by a free rank-one module preserves
-module rank. -/
-@[stacks 0GTA "rank under rank-one tensor"]
-theorem rank_tensorRight_eq [Nontrivial R] {L M : ModuleCat R} (hL : freeRankOne R L) :
-    Module.rank R (M ⊗ L : ModuleCat R) = Module.rank R M := sorry
 
 end freeRankOne
 

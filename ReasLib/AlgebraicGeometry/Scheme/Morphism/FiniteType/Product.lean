@@ -23,10 +23,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- The product of two schemes locally of finite type over the same base is locally of
-finite type over that base. -/
-instance locallyOfFiniteType_overProd {S : Scheme.{u}} (X Y : Over S)
-    [LocallyOfFiniteType X.hom] [LocallyOfFiniteType Y.hom] :
-    LocallyOfFiniteType (X ⨯ Y).hom := sorry
-
 end AlgebraicGeometry

@@ -23,11 +23,3 @@ noncomputable section
 
 universe u
 
-#check (AlgebraicGeometry.AffineFormalAlgebraicSpace.AffineEtaleOver :
-  ∀ {S : Scheme.{u}} (Y : (Over S)ᵒᵖ ⥤ Type u), Type (u + 1))
-
-#check (AlgebraicGeometry.AffineFormalAlgebraicSpace.AffineEtaleOver.mk :
-  ∀ {S : Scheme.{u}} {Y U : (Over S)ᵒᵖ ⥤ Type u} (φ : U ⟶ Y)
-    [FormalAlgebraicSpace.Etale φ],
-    (∃ (Λ : Type u) (_ : Preorder Λ) (_ : IsDirected Λ (· ≤ ·)) (D : Λ ⥤ Over S),
-      FormalAlgebraicSpace.IsDirectedAffineThickeningColimit D U) → AffineEtaleOver Y)

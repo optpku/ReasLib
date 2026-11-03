@@ -23,13 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Hom
 
-/-- Pullbacks of meromorphic functions along a dominant morphism of integral
-algebraic spaces are defined. -/
-instance instPullbacksMeromorphicFunctionsDefined_of_dominant
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsIntegral X] [IsIntegral Y] (f : X ⟶ Y) [Dominant f] :
-    PullbacksMeromorphicFunctionsDefined f :=
-  sorry
-
-
 end AlgebraicGeometry.AlgebraicSpace.Hom

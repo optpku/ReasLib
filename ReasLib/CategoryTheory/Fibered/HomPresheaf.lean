@@ -40,56 +40,13 @@ variable {S : Type uS} [Category.{vS} S]
 
 namespace LocalHom.Presheaf
 
-/-- The presheaf of local morphisms from `x` to the reindexing of `y` along `f`.
-
-At `g : W ⟶ U`, its sections are morphisms from `g⁎ x` to `(g ≫ f)⁎ y`, with the
-    pseudofunctorial comparison built into the canonical Hom-presheaf restriction maps. -/
-@[stacks 026A "fibered-projection Hom-presheaf specialization"]
-noncomputable abbrev apply
-    (p : S ⥤ C) [p.IsFibered] {U V : C}
-    (x : p.Fiber U) (f : U ⟶ V) (y : p.Fiber V) :
-    (Over U)ᵒᵖ ⥤ Type vS :=
-    (fiberPseudofunctor p).presheafHom x
-    (((fiberPseudofunctor p).map f.op.toLoc).toFunctor.obj y)
-
 namespace Identity
-
-/-- The identity-slice readout of `LocalHom.Presheaf.apply` is the Hom-set from `x` to the chosen
-reindexing of `y` along `f`. -/
-noncomputable abbrev equiv
-    (p : S ⥤ C) [p.IsFibered] {U V : C}
-    (x : p.Fiber U) (f : U ⟶ V) (y : p.Fiber V) :
-    (x ⟶ ((fiberPseudofunctor p).map f.op.toLoc).toFunctor.obj y) ≃
-      (LocalHom.Presheaf.apply p x f y).obj (op (Over.mk (𝟙 U))) :=
-  (fiberPseudofunctor p).presheafHomObjHomEquiv
 
 end Identity
 
 namespace ULift
 
-/-- The universe-raised local Hom presheaf.  This is the canonical `ULift` transport used when
-the plus construction is formed in the universe required by the slice site. -/
-noncomputable abbrev apply
-    (p : S ⥤ C) [p.IsFibered] {U V : C}
-    (x : p.Fiber U) (f : U ⟶ V) (y : p.Fiber V) :
-    (Over U)ᵒᵖ ⥤ Type (max vS (max u v)) :=
-  LocalHom.Presheaf.apply p x f y ⋙
-    (CategoryTheory.uliftFunctor.{max u v, vS} : Type vS ⥤ Type (max vS (max u v)))
-
 namespace Restriction
-
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
-/-- Restricting a lifted local Hom section and removing `ULift` is the normalized `pullHom`
-restriction in the selected fiber pseudofunctor. -/
-theorem down
-    (p : S ⥤ C) [p.IsFibered] {U V : C}
-    (x : p.Fiber U) (f : U ⟶ V) (y : p.Fiber V)
-    {Y₀ Y₁ : Over U} (k : Y₁ ⟶ Y₀)
-    (φ : (LocalHom.Presheaf.apply p x f y).obj (op Y₀)) :
-    ((LocalHom.Presheaf.ULift.apply p x f y).map k.op (ULift.up φ)).down =
-      Pseudofunctor.LocallyDiscreteOpToCat.pullHom
-        (F := fiberPseudofunctor p) φ k.left Y₁.hom Y₁.hom k.w k.w := sorry
 
 end Restriction
 

@@ -46,28 +46,10 @@ This is the presentation-independent core of comparison-defined quasi-coherence.
 def property : ObjectProperty D :=
   fun K ↦ ∀ ⦃U V : C⦄ (f : U ⟶ V), IsIso ((comparison f).app K)
 
-/-- Membership in the comparison-isomorphism locus is pointwise invertibility of every
-comparison map. -/
-@[simp]
-theorem mem_iff (K : D) :
-    property RΓ restrict comparison K ↔
-      ∀ ⦃U V : C⦄ (f : U ⟶ V), IsIso ((comparison f).app K) := sorry
-
 /-- The full subcategory cut out by a family of comparison isomorphisms. -/
 @[stacks 0GYV "comparison-defined full subcategory",
   stacks 0GZ9 "comparison-defined full subcategory"]
 abbrev Objects := (property RΓ restrict comparison).FullSubcategory
-
-/-- The underlying object of a comparison-defined object lies in the comparison-isomorphism
-locus. -/
-@[simp]
-theorem obj_mem (K : Objects RΓ restrict comparison) :
-    property RΓ restrict comparison K.obj := sorry
-
-/-- Every comparison map attached to a comparison-defined object is an isomorphism. -/
-theorem isIso_comparison (K : Objects RΓ restrict comparison)
-    {U V : C} (f : U ⟶ V) :
-    IsIso ((comparison f).app K.obj) := sorry
 
 end QuasiCoherent
 
@@ -90,25 +72,9 @@ of `QuasiCoherent.property`. -/
 def isQuasiCoherent : ObjectProperty D :=
   fun K ↦ ∀ ⦃U V : C⦄ (f : U ⟶ V), IsIso ((comparison f).app K)
 
-/-- Membership in `isQuasiCoherent` is the pointwise invertibility of every comparison map. -/
-@[simp]
-theorem isQuasiCoherent_iff (K : D) :
-    isQuasiCoherent 𝒪 RΓ restrict comparison K ↔
-      ∀ ⦃U V : C⦄ (f : U ⟶ V), IsIso ((comparison f).app K) := sorry
-
 /-- Definition 21.43.1 and Definition 24.33.1: `QC` is the full subcategory of objects whose
 derived restriction comparison is an isomorphism for every arrow of the indexing category. -/
 @[stacks 0GYV, stacks 0GZ9]
 abbrev QC := (isQuasiCoherent 𝒪 RΓ restrict comparison).FullSubcategory
-
-/-- The underlying object of an object of `QC` satisfies the comparison-isomorphism condition. -/
-@[simp]
-theorem qc_obj_isQuasiCoherent (K : QC 𝒪 RΓ restrict comparison) :
-    isQuasiCoherent 𝒪 RΓ restrict comparison K.obj := sorry
-
-/-- Every derived restriction comparison attached to an object of `QC` is an isomorphism. -/
-theorem qc_isIso_comparison (K : QC 𝒪 RΓ restrict comparison)
-    {U V : C} (f : U ⟶ V) :
-    IsIso ((comparison f).app K.obj) := sorry
 
 end CategoryTheory.ModulesOnCategory

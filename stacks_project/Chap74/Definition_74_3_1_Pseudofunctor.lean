@@ -19,6 +19,3 @@ open AlgebraicGeometry CategoryTheory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.descentPseudofunctor :
-  (S : Scheme.{u}) →
-    Pseudofunctor (LocallyDiscrete (AlgebraicSpace S)ᵒᵖ) Cat.{u + 1, u + 1})

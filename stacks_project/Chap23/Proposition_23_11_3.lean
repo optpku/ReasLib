@@ -31,9 +31,5 @@ variable {I : Ideal R}
 variable (hpd : CategoryTheory.projectiveDimension (ModuleCat.of R I) ≠ ⊤)
 variable (hcot : Module.FiniteLocallyFree (R ⧸ I) I.Cotangent)
 
-@[stacks 0FJS "regular ideal criterion from projective dimension"]
-#check (Ideal.IsRegularIdeal.of_finiteProjectiveDimension hpd hcot : I.IsRegularIdeal)
-
 end
 
-#check @Ideal.IsRegularIdeal.of_finiteProjectiveDimension_of_finiteLocallyFree

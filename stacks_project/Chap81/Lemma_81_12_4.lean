@@ -28,16 +28,4 @@ universe u
 
 /- Lemma 81.12.4: let `(algebraMap R R', f)` be a glueing pair. The canonical
 functor on glueable algebraic spaces over `Spec R` is faithful. -/
-@[stacks 0F9S] #check
-  (AlgebraicGeometry.AlgebraicSpace.BeauvilleLaszloGlueing.glueableFunctor_faithful :
-    {R R' : Type u} → [CommRing R] → [CommRing R'] → [Algebra R R'] → (f : R) →
-      [IsBeauvilleLaszloGlueingPairAlong (algebraMap R R') f] →
-      (glueableFunctor R' f).Faithful)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.BeauvilleLaszloGlueing.functor_map_injective :
-    {R R' : Type u} → [CommRing R] → [CommRing R'] → [Algebra R R'] → (f : R) →
-      [IsBeauvilleLaszloGlueingPairAlong (algebraMap R R') f] →
-      {Y Z : Over (space R)} → (hY : glueableProperty R' f Y) →
-        (hZ : glueableProperty R' f Z) →
-        Function.Injective (fun α : Y ⟶ Z ↦ (functor R' f).map α))

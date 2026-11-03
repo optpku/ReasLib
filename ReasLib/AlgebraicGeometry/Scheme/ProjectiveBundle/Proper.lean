@@ -24,10 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.ProjectiveBundle.Representation
 
-/-- A represented projective bundle of a rank-`q + 1` finite locally free module is proper
-over its base. -/
-theorem isProperOfFiniteLocallyFree {X P : Scheme.{u}} {E : X.Modules} {π : P ⟶ X}
-    (hπ : ProjectiveBundle.Representation π E) (q : ℕ)
-    [Modules.IsFiniteLocallyFreeOfRank (q + 1) E] : IsProper π := sorry
-
 end AlgebraicGeometry.Scheme.ProjectiveBundle.Representation

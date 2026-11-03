@@ -19,7 +19,4 @@ canonical lax monoidal derived pushforward.
 -/
 
 /- Lemma 21.33.2 (0FPL): the relative derived cup product is associative. -/
-@[stacks 0FPL]
-#check @RingedSite.Hom.modulePushforwardDerived.cupProduct_assoc
 
-#check @RingedSite.Hom.modulePushforwardDerived.cupProduct

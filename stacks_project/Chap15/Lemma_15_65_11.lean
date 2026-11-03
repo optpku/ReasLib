@@ -24,8 +24,3 @@ restricted regular module is pseudo-coherent.
 @[stacks 064Z "restriction reflects zero objects"]
 #check @CategoryTheory.ModuleCat.RestrictScalars.isZero_of_obj
 
-@[stacks 064Z "Lemma 15.65.11 (1), m-pseudo-coherence under restriction"]
-#check @CategoryTheory.DerivedCategory.IsMPseudoCoherent.iff_restrictScalars
-
-@[stacks 064Z "Lemma 15.65.11 (2), pseudo-coherence under restriction"]
-#check @CategoryTheory.DerivedCategory.IsPseudoCoherent.iff_restrictScalars

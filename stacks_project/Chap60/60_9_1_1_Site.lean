@@ -16,13 +16,3 @@ open scoped AlgebraicGeometry
 
 universe u v w
 
-#check (AlgebraicGeometry.Scheme.Crystalline.smallCrystallineSource : ∀ (S : Scheme.{u}) (I : S.IdealSheafData)
-    (γ : ∀ V : S.affineOpens, DividedPowers (I.ideal V))
-    (h_compatible :
-      ∀ (V : S.affineOpens) (f : Γ(S, V)),
-        (γ V).IsDPMorphism (γ (S.affineBasicOpen f))
-          (S.presheaf.map (homOfLE (S.basicOpen_le f)).op).hom)
-    (X : Scheme.{u}) (x₀ : X ⟶ I.subscheme)
-    (T : smallCrystallineSite S I γ h_compatible X x₀),
-    X.smallZariskiSite)
-

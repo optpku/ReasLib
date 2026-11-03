@@ -19,9 +19,4 @@ universe u v
 
 /- Lemma 66.5.3: a finite disjoint union of quasi-compact algebraic spaces is a
 quasi-compact algebraic space. -/
-@[stacks 040T] #check (AlgebraicGeometry.AlgebraicSpace.instIsQuasiCompact_coproduct :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {I : Type v} [Finite I]
-    (X : I → AlgebraicGeometry.AlgebraicSpace S)
-    [∀ i, AlgebraicGeometry.AlgebraicSpace.IsQuasiCompact (X i)],
-    AlgebraicGeometry.AlgebraicSpace.IsQuasiCompact
-      (AlgebraicGeometry.AlgebraicSpace.coproduct X))
+

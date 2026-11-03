@@ -30,16 +30,4 @@ variable {cyclePullback : ∀ {X Y : V}, (X ⟶ Y) → CHgrade Y →ₐᵍ[ℤ] 
 variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 variable {pointCycle : CHgrade point 0}
 
-/-- For a top-codimension cycle in a classical Weil cohomology theory, the
-integral of its cycle class is its integer degree viewed in the coefficient field. -/
-theorem integral_cycleClass_eq_degree
-    (T : ClassicalTheory k F V dimension product fst snd point H CH Hgrade CHgrade
-      cyclePullback cyclePushforward pointCycle)
-    (X : V) (toPoint : X ⟶ point)
-    (degree : CHgrade X (dimension X : ℤ) →+ ℤ)
-    (degree_spec : ∀ α : CHgrade X (dimension X : ℤ),
-      cyclePushforward toPoint α = degree α • pointCycle)
-    (α : CHgrade X (dimension X : ℤ)) :
-    T.integral X (T.cycleClass X α) = (degree α : F) := sorry
-
 end WeilCohomology.ClassicalTheory

@@ -43,18 +43,4 @@ abbrev forgetCocone (P : ObjectProperty (CategoryTheory.Over X)) :
     Cocone (forgetDiagram P) :=
   (CategoryTheory.Over.forgetCocone X).whisker P.ι
 
-/-- A leg of the selected over-object cocone is the structure morphism of the
-corresponding over-object. -/
-@[simp, stacks 07C3 "selected over-object cocone leg"]
-theorem forgetCocone_ι_app
-    (P : ObjectProperty (CategoryTheory.Over X)) (A : P.FullSubcategory) :
-    (forgetCocone P).ι.app A = A.obj.hom := sorry
-
-/-- Restricting the selected cocone for a larger object property along an
-inclusion of object properties gives the selected cocone for the smaller one. -/
-@[simp, stacks 07C3 "selected over-object cocone restriction"]
-theorem forgetCocone_whisker_ιOfLE
-    {P Q : ObjectProperty (CategoryTheory.Over X)} (hPQ : P ≤ Q) :
-    (forgetCocone Q).whisker (ObjectProperty.ιOfLE hPQ) = forgetCocone P := sorry
-
 end CategoryTheory.ObjectProperty.Over

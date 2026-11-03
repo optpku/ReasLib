@@ -16,9 +16,4 @@ universe u
 
 namespace IsNormalRing
 
-/-- A normal local ring with separably closed fraction field is strictly henselian. -/
-instance strictHenselianLocalRing
-    (A : Type u) [CommRing A] [IsLocalRing A] [IsNormalRing A]
-    [IsSepClosed (FractionRing A)] : StrictHenselianLocalRing A := sorry
-
 end IsNormalRing

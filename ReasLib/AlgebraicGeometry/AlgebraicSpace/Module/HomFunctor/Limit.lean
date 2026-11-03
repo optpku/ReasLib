@@ -27,13 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-/-- For a quasi-compact quasi-separated morphism `f`, finite presentation of the
-quasi-coherent module `F` implies that `homFunctor f F G` preserves directed
-inverse limits of affine schemes over `B`, for any quasi-coherent module `G`. -/
-theorem homFunctor_preservesDirectedAffineLimits
-    {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    [QuasiCompact f] [QuasiSeparated f] (F G : X.Modules)
-    [F.IsQuasicoherent] [G.IsQuasicoherent] [F.IsFinitePresentation] :
-    SchemeOver.PreservesDirectedAffineLimits B (homFunctor f F G) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

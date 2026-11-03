@@ -35,31 +35,9 @@ variable (F : C ⥤ D)
 variable [Functor.Precoverage.IsContinuous F J K]
 variable [F.IsCoverDense K.toGrothendieck]
 
-/-- Lemma 7.41.4 (1) (04D9): direct image along a cover-dense continuous
-functor of precoverage-presented sites reflects monomorphisms of type-valued
-sheaves. -/
-@[stacks 04D9 "(1)"]
-theorem reflectsMonomorphisms :
-    (F.sheafPushforwardContinuous
-      (Type w) J.toGrothendieck K.toGrothendieck).ReflectsMonomorphisms := sorry
-
-/-- Lemma 7.41.4 (2) (04D9): direct image along a cover-dense continuous
-functor of precoverage-presented sites reflects epimorphisms of type-valued
-sheaves when the target topology admits sheafification. -/
-@[stacks 04D9 "(2)"]
-theorem reflectsEpimorphisms [HasSheafify J.toGrothendieck (Type w)] :
-    (F.sheafPushforwardContinuous
-      (Type w) J.toGrothendieck K.toGrothendieck).ReflectsEpimorphisms := sorry
-
-#synth (F.sheafPushforwardContinuous
-  (Type w) J.toGrothendieck K.toGrothendieck).ReflectsMonomorphisms
-
 section
 
 variable [HasSheafify J.toGrothendieck (Type w)]
-
-#synth (F.sheafPushforwardContinuous
-  (Type w) J.toGrothendieck K.toGrothendieck).ReflectsEpimorphisms
 
 end
 

@@ -31,17 +31,4 @@ def cechH0
       F.map (pullback.fst (π i) (π j)).op (s i) =
         F.map (pullback.snd (π i) (π j)).op (s j)}
 
-/-- A family in the zeroth Čech cohomology object satisfies the pairwise
-compatibility equation on every pullback in the covering family. -/
-theorem cechH0_compat
-    {C : Type u} [Category.{v} C]
-    (J : Coverage C) (F : Cᵒᵖ ⥤ Type w)
-    {I : Type i} {X : I → C} {U : C}
-    (π : ∀ i, X i ⟶ U)
-    (h𝒰 : Presieve.ofArrows X π ∈ J U)
-    [∀ i j, HasPullback (π i) (π j)]
-    (s : cechH0 J F π h𝒰) (i j : I) :
-    F.map (pullback.fst (π i) (π j)).op (s.1 i) =
-      F.map (pullback.snd (π i) (π j)).op (s.1 j) := sorry
-
 end CategoryTheory

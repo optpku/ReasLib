@@ -37,32 +37,6 @@ variable [CohenMacaulayRing S] [TopologicalSpace.EquidimensionalSpace (PrimeSpec
 @[stacks 00R9 "quotient-prime bridge"]
 #check @PrimeSpectrum.quotientOfLE
 
-@[stacks 00R9 "quotient-prime ideal"]
-#check @PrimeSpectrum.quotientOfLE_asIdeal
-
-@[stacks 00R9 "quotient-prime contraction"]
-#check @PrimeSpectrum.quotientOfLE_comap_asIdeal
-
-@[stacks 00R9 "quotient-prime complement"]
-#check @PrimeSpectrum.quotientOfLE_primeCompl
-
 include k
-
-/-- Chap10 Lemma 10 129 1: for a finite list `fs` in a Cohen--Macaulay equidimensional finite-type
-`k`-algebra `S`, an expected-codimension bound for `V(Ideal.ofList fs)` gives equality whenever
-the list ideal is proper; at every prime containing that ideal, the image of `fs` in
-`Localization.AtPrime q.asIdeal` is a regular sequence. -/
-@[stacks 00R9]
-theorem ringKrullDim_quotient_add_length_eq_and_isRegular_atPrime_of_cohenMacaulay_equidimensional
-    {fs : List S}
-    (hzero :
-      topologicalKrullDim (PrimeSpectrum.zeroLocus (Ideal.ofList fs : Set S)) + fs.length ≤
-        ringKrullDim S) :
-    (Ideal.ofList fs ≠ ⊤ →
-      topologicalKrullDim (PrimeSpectrum.zeroLocus (Ideal.ofList fs : Set S)) + fs.length =
-        ringKrullDim S) ∧
-      ∀ q : PrimeSpectrum S, Ideal.ofList fs ≤ q.asIdeal →
-        IsRegular (Localization.AtPrime q.asIdeal)
-          (fs.map (algebraMap S (Localization.AtPrime q.asIdeal))) := sorry
 
 end

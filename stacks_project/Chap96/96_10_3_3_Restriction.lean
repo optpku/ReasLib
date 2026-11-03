@@ -20,21 +20,3 @@ open scoped Bicategory
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidsOver.restrictModules :
-  ∀ {S : Scheme.{u}} {U : AlgebraicSpace S} {X : GroupoidsOver S} (e : U.toGroupoids ≌ X),
-    SheafOfModules.{u} (etaleRingedSite X).structureSheaf ⥤
-      SheafOfModules.{u} (AlgebraicSpace.structureSheaf U))
-
-#check (AlgebraicGeometry.GroupoidsOver.restrictModules_eq :
-  ∀ {S : Scheme.{u}} {U : AlgebraicSpace S} {X : GroupoidsOver S}
-    (e : U.toGroupoids ≌ X),
-    restrictModules e = (pi U X e).modulePushforward.{u})
-
-#check (AlgebraicGeometry.GroupoidsOver.restrictModules_obj :
-  ∀ {S : Scheme.{u}} {U : AlgebraicSpace S} {X : GroupoidsOver S}
-    (e : U.toGroupoids ≌ X)
-    (F : SheafOfModules.{u} (etaleRingedSite X).structureSheaf)
-    (W : AlgebraicSpace.smallEtaleSite U),
-    ((restrictModules e).obj F).val.obj (op W) =
-      (ModuleCat.restrictScalars ((pi U X e).structureSheafMap.hom.app (op W)).hom).obj
-        (F.val.obj (op ((smallEtaleFunctor U X e).obj W))))

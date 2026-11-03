@@ -30,14 +30,7 @@ universe u
 
 /- Remark 99.5.5 (1): the rule `(T, g, F) ↦ (T, g)` defines a 1-morphism
 `Coh_{X/B} ⟶ 𝒮_B` of stacks in groupoids in Situation 99.5.1. -/
-@[stacks 08LP] #check (AlgebraicGeometry.AlgebraicSpace.CohStack.toBase :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B) [FinitePresentation f],
-    AlgebraicGeometry.AlgebraicSpace.CohStack.toGroupoids f ⟶
-      AlgebraicGeometry.GroupScheme.Classifying.toGroupoids B)
 
 /- Remark 99.5.5 (2): for every `g : B' ⟶ B`, the canonical square comparing
 `Coh_{X ×_B B'/B'}` and `Coh_{X/B}` over `Sch/B' → Sch/B` is a 2-fibre product square. -/
-@[stacks 08LP] #check (AlgebraicGeometry.AlgebraicSpace.CohStack.square.instIsBilimit :
-  ∀ {S : Scheme.{u}} {X B B' : AlgebraicSpace S} (f : X ⟶ B) (g : B' ⟶ B)
-    [FinitePresentation f],
-    CatCommSqOver.Resized.IsBilimit (AlgebraicGeometry.AlgebraicSpace.CohStack.square f g))
+

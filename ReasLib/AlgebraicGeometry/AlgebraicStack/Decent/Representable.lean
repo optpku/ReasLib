@@ -26,22 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- The source of a morphism of algebraic stacks representable by schemes is
-decent if its target is decent. -/
-@[stacks 0GW3]
-theorem IsDecent.of_relativelyRepresentable {S : Scheme.{u}}
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    (f : X ⟶ Y) (hf : FiberedCategoryOver.Groupoids.relativelyRepresentable f)
-    [IsDecent Y] : IsDecent X :=
-  sorry
-
-/-- The source of a quasi-separated morphism of algebraic stacks representable
-by algebraic spaces is decent if its target is decent. -/
-@[stacks 0GW3]
-theorem IsDecent.of_relativelyRepresentableByAlgebraicSpaces {S : Scheme.{u}}
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    (f : X ⟶ Y) (hf : relativelyRepresentableByAlgebraicSpaces f)
-    [IsDecent Y] [QuasiSeparated f] : IsDecent X :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

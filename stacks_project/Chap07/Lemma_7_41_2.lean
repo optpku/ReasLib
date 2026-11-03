@@ -21,9 +21,7 @@ rather than this source index.
 
 /- Lemma 7.41.2 (04D7): the canonical continuous/cocontinuous direct-image API preserves local
 surjectivity of `Type`-valued sheaf morphisms. -/
-@[stacks 04D7] #check
-  @CategoryTheory.Functor.SheafPushforwardContinuous.preservesLocallySurjective
 
 /- The companion instance exposes the same result in the categorical `Epi` form needed by
 downstream functorial arguments. -/
-#check @CategoryTheory.Functor.SheafPushforwardContinuous.preservesEpimorphisms
+

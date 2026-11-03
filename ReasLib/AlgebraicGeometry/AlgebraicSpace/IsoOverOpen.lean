@@ -34,25 +34,11 @@ def IsIsoOverOpen {S : Scheme.{u}} {X Y U : AlgebraicSpace S}
     (g : X ⟶ Y) (ι : U ⟶ Y) [IsOpenImmersion ι] : Prop :=
   IsIso (openInverseImageTo g ι)
 
-/-- `IsIsoOverOpen g ι` is the assertion that `openInverseImageTo g ι` is an
-isomorphism. -/
-theorem isIsoOverOpen_iff {S : Scheme.{u}} {X Y U : AlgebraicSpace S}
-    (g : X ⟶ Y) (ι : U ⟶ Y) [IsOpenImmersion ι] :
-    IsIsoOverOpen g ι ↔ IsIso (openInverseImageTo g ι) :=
-  sorry
-
 /-- The object property on `Over W` selecting morphisms that are isomorphisms
 over the open immersion `ι`. -/
 abbrev isoOverOpenProperty {S : Scheme.{u}} {W U : AlgebraicSpace S}
     (ι : U ⟶ W) [IsOpenImmersion ι] : ObjectProperty (Over W) :=
   fun X ↦ IsIsoOverOpen X.hom ι
-
-/-- Membership in `isoOverOpenProperty ι` is `IsIsoOverOpen` of the structure
-morphism. -/
-theorem isoOverOpenProperty_iff {S : Scheme.{u}} {W U : AlgebraicSpace S}
-    (ι : U ⟶ W) [IsOpenImmersion ι] (X : Over W) :
-    isoOverOpenProperty ι X ↔ IsIsoOverOpen X.hom ι :=
-  sorry
 
 /-- The full subcategory of morphisms of algebraic spaces over `W` that are
 isomorphisms over the open immersion `ι`. -/
@@ -75,17 +61,5 @@ instance instIsIso_openInverseImageTo {S : Scheme.{u}} {W U : AlgebraicSpace S}
   X.property
 
 end IsoOverOpen
-
-/-- The full subcategory of morphisms over `W` that are isomorphisms over the
-open complement of a closed immersion `i : T ⟶ W`. -/
-abbrev IsoOverComplement {S : Scheme.{u}} {W T : AlgebraicSpace S}
-    (i : T ⟶ W) [IsClosedImmersion i] :=
-  IsoOverOpen (closedImmersionComplementι i)
-
-/-- `IsoOverComplement i` is `IsoOverOpen` of the complement immersion of `i`. -/
-theorem isoOverComplement_eq {S : Scheme.{u}} {W T : AlgebraicSpace S}
-    (i : T ⟶ W) [IsClosedImmersion i] :
-    IsoOverComplement i = IsoOverOpen (closedImmersionComplementι i) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

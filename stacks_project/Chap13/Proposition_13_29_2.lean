@@ -15,7 +15,4 @@ import StacksCheckRecall
 unbounded total left derived functor.  The reusable bounded computation,
 resolution-colimit, pointwise, and total APIs live in ReasLib. -/
 
-@[stacks 0794]
-#check @CategoryTheory.Functor.IsBoundedAboveAcyclicClass.hasLeftDerivedFunctor_of_rightExact
-
 end

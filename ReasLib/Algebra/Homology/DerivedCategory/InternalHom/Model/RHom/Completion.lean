@@ -33,11 +33,4 @@ open InternalHom
 
 variable {A : Type u} [CommRing A]
 
-/-- Postcomposition by the universal map to derived completion induces an isomorphism on
-canonical derived Hom from an object with `I`-power-torsion cohomology. -/
-noncomputable instance rHomMapToCompletionIsIso
-    (I : Ideal A) (hI : I.FG) (M : IdealPowerTorsion I)
-    (L : DerivedCategory (ModuleCat A)) :
-    IsIso (RHom.map (𝟙 M.obj) (toDerivedCompletion I hI L)) := sorry
-
 end CategoryTheory.DerivedCategory.IdealPowerTorsion

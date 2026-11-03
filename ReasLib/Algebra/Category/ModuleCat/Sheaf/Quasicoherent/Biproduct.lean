@@ -37,39 +37,15 @@ variable [∀ X, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
 namespace IsQuasicoherent
 
-/-- Quasicoherence transports across an isomorphism of module sheaves. -/
-theorem ofIso {M N : SheafOfModules.{w} R} (e : M ≅ N) [M.IsQuasicoherent] :
-    N.IsQuasicoherent := sorry
-
-/-- Lemma 17.10.2 (01BF), in site-theoretic form: a binary biproduct of quasicoherent module
-sheaves is quasicoherent. -/
-@[stacks 01BF "binary biproduct"]
-theorem biprod {M N : SheafOfModules.{w} R} [HasBinaryBiproduct M N]
-    [M.IsQuasicoherent] [N.IsQuasicoherent] :
-    (M ⊞ N).IsQuasicoherent := sorry
-
-/-- The canonical quasicoherence instance on a binary biproduct. -/
-instance instBiprod {M N : SheafOfModules.{w} R} [HasBinaryBiproduct M N]
-    [M.IsQuasicoherent] [N.IsQuasicoherent] :
-    (M ⊞ N).IsQuasicoherent := sorry
-
 end IsQuasicoherent
 
 namespace isQuasicoherent
-
-/-- The quasicoherent object property is invariant under isomorphism. -/
-instance isClosedUnderIsomorphisms :
-    (SheafOfModules.isQuasicoherent R).IsClosedUnderIsomorphisms := sorry
 
 section
 
 variable [HasBinaryProducts C]
 variable [HasSheafify J AddCommGrpCat.{w}]
 variable [J.HasSheafCompose (forget₂ RingCat.{w} AddCommGrpCat.{w})]
-
-/-- The quasicoherent object property is closed under binary products. -/
-instance isClosedUnderBinaryProducts :
-    (SheafOfModules.isQuasicoherent R).IsClosedUnderBinaryProducts := sorry
 
 end
 

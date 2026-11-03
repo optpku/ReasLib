@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.112.2 (Stacks tag `00OI`): for a ring map with the going-up
 property, the inverse image of a maximal ideal is again maximal. -/
-@[stacks 00OI]
-#check @RingHom.isMaximal_comap_of_specializing
+

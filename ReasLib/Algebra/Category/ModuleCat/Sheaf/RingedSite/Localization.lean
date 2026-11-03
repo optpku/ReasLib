@@ -98,24 +98,6 @@ section LocalProperties
 
 variable (𝒪 : Sheaf J CommRingCat.{w})
 
-/-- A morphism of module sheaves is an isomorphism if its restrictions to a family covering the
-terminal object are isomorphisms.  This is the module-sheaf presentation bridge to
-`CategoryTheory.Sheaf.isIso_of_coversTop`. -/
-@[stacks 04IX "cover-local detection of module-sheaf isomorphisms"]
-theorem isIso_of_coversTop
-    {I : Type*} {X : I → C} (hX : J.CoversTop X)
-    {F G : ringedSiteModuleCategory.{u, v, z, w} J 𝒪} {f : F ⟶ G}
-    (h : ∀ i, IsIso ((restriction 𝒪 (X i)).map f)) :
-    IsIso f := sorry
-
-/-- A module-sheaf morphism is an isomorphism exactly when its restrictions to the members of a
-fixed covering family are isomorphisms. -/
-@[stacks 04IX "cover-local characterization of module-sheaf isomorphisms"]
-theorem isIso_iff_of_coversTop
-    {I : Type*} {X : I → C} (hX : J.CoversTop X)
-    {F G : ringedSiteModuleCategory.{u, v, z, w} J 𝒪} (f : F ⟶ G) :
-    IsIso f ↔ ∀ i, IsIso ((restriction 𝒪 (X i)).map f) := sorry
-
 end LocalProperties
 
 section RingedSiteView

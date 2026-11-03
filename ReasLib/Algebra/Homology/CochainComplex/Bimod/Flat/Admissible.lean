@@ -43,30 +43,6 @@ variable [∀ X : GradedObject ℤ C,
 variable [∀ X : GradedObject ℤ C,
   PreservesColimitsOfSize.{0, 0} (MonoidalCategory.tensorRight X)]
 
-/-- In an admissible short exact sequence, graded flatness of the left and middle terms implies
-graded flatness of the right term. -/
-@[stacks 0FSA "graded flatness of an admissible quotient"]
-theorem of_left_middle (S : ShortComplex (RightModule A))
-    (hS : IsAdmissibleShortExact S)
-    (h₁ : IsGradedFlat S.X₁) (h₂ : IsGradedFlat S.X₂) :
-    IsGradedFlat S.X₃ := sorry
-
-/-- In an admissible short exact sequence, graded flatness of the outer terms implies graded
-flatness of the middle term. -/
-@[stacks 0FSA "graded flatness of an admissible extension"]
-theorem of_left_right (S : ShortComplex (RightModule A))
-    (hS : IsAdmissibleShortExact S)
-    (h₁ : IsGradedFlat S.X₁) (h₃ : IsGradedFlat S.X₃) :
-    IsGradedFlat S.X₂ := sorry
-
-/-- In an admissible short exact sequence, graded flatness of the middle and right terms implies
-graded flatness of the left term. -/
-@[stacks 0FSA "graded flatness of an admissible kernel"]
-theorem of_middle_right (S : ShortComplex (RightModule A))
-    (hS : IsAdmissibleShortExact S)
-    (h₂ : IsGradedFlat S.X₂) (h₃ : IsGradedFlat S.X₃) :
-    IsGradedFlat S.X₁ := sorry
-
 end IsGradedFlat
 
 namespace IsKFlat
@@ -76,30 +52,6 @@ variable [∀ X : CochainComplex C ℤ,
   PreservesColimitsOfSize.{0, 0} (MonoidalCategory.tensorLeft X)]
 variable [∀ X : CochainComplex C ℤ,
   PreservesColimitsOfSize.{0, 0} (MonoidalCategory.tensorRight X)]
-
-/-- In an admissible short exact sequence, relative K-flatness of the left and middle terms implies
-relative K-flatness of the right term. -/
-@[stacks 0FSA "relative K-flatness of an admissible quotient"]
-theorem of_left_middle (S : ShortComplex (RightModule A))
-    (hS : IsAdmissibleShortExact S)
-    (h₁ : IsKFlat S.X₁) (h₂ : IsKFlat S.X₂) :
-    IsKFlat S.X₃ := sorry
-
-/-- In an admissible short exact sequence, relative K-flatness of the outer terms implies relative
-K-flatness of the middle term. -/
-@[stacks 0FSA "relative K-flatness of an admissible extension"]
-theorem of_left_right (S : ShortComplex (RightModule A))
-    (hS : IsAdmissibleShortExact S)
-    (h₁ : IsKFlat S.X₁) (h₃ : IsKFlat S.X₃) :
-    IsKFlat S.X₂ := sorry
-
-/-- In an admissible short exact sequence, relative K-flatness of the middle and right terms implies
-relative K-flatness of the left term. -/
-@[stacks 0FSA "relative K-flatness of an admissible kernel"]
-theorem of_middle_right (S : ShortComplex (RightModule A))
-    (hS : IsAdmissibleShortExact S)
-    (h₂ : IsKFlat S.X₂) (h₃ : IsKFlat S.X₃) :
-    IsKFlat S.X₁ := sorry
 
 end IsKFlat
 
@@ -116,30 +68,6 @@ variable [∀ X : GradedObject ℤ C,
   PreservesColimitsOfSize.{0, 0} (MonoidalCategory.tensorLeft X)]
 variable [∀ X : GradedObject ℤ C,
   PreservesColimitsOfSize.{0, 0} (MonoidalCategory.tensorRight X)]
-
-/-- In an admissible short exact sequence, fixed-base goodness of the left and middle terms implies
-fixed-base goodness of the right term. -/
-@[stacks 0FSA "fixed-base goodness of an admissible quotient"]
-theorem of_left_middle (S : ShortComplex (RightModule A))
-    (hS : IsAdmissibleShortExact S)
-    (h₁ : IsGoodAtBase S.X₁) (h₂ : IsGoodAtBase S.X₂) :
-    IsGoodAtBase S.X₃ := sorry
-
-/-- In an admissible short exact sequence, fixed-base goodness of the outer terms implies
-fixed-base goodness of the middle term. -/
-@[stacks 0FSA "fixed-base goodness of an admissible extension"]
-theorem of_left_right (S : ShortComplex (RightModule A))
-    (hS : IsAdmissibleShortExact S)
-    (h₁ : IsGoodAtBase S.X₁) (h₃ : IsGoodAtBase S.X₃) :
-    IsGoodAtBase S.X₂ := sorry
-
-/-- In an admissible short exact sequence, fixed-base goodness of the middle and right terms implies
-fixed-base goodness of the left term. -/
-@[stacks 0FSA "fixed-base goodness of an admissible kernel"]
-theorem of_middle_right (S : ShortComplex (RightModule A))
-    (hS : IsAdmissibleShortExact S)
-    (h₂ : IsGoodAtBase S.X₂) (h₃ : IsGoodAtBase S.X₃) :
-    IsGoodAtBase S.X₁ := sorry
 
 end IsGoodAtBase
 

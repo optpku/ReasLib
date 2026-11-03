@@ -42,16 +42,4 @@ noncomputable def totalFunctor :
     ModuleCat.{v} R ⥤ ModuleCat.{max u v} R :=
   gradedFunctor (R := R) ⋙ GradedObject.Total.functor
 
-/-- The degree-`n` component of the graded exterior-power functor acts by `exteriorPower.map`. -/
-@[simp]
-theorem gradedFunctor_map_apply {M N : ModuleCat.{v} R}
-    (f : M ⟶ N) (n : ℕ) :
-    (gradedFunctor (R := R)).map f n = map f n := sorry
-
-/-- Total exterior powers act by the coproduct of the degreewise exterior-power maps. -/
-@[simp]
-theorem totalFunctor_map {M N : ModuleCat.{v} R} (f : M ⟶ N) :
-    (totalFunctor (R := R)).map f =
-      Limits.Sigma.map (fun n : ℕ ↦ map f n) := sorry
-
 end ModuleCat.exteriorPower

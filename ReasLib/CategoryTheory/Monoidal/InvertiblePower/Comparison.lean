@@ -17,52 +17,11 @@ universe u
 
 namespace CategoryTheory.MonoidalCategory.InvertiblePower
 
-
 open CategoryTheory
 open CategoryTheory.MonoidalCategory
 
 variable {C D : Type u} [Category C] [Category D]
 variable [MonoidalCategory C] [MonoidalCategory D]
-
-/-- Transporting the first factor of an exact pairing preserves its first triangle identity. -/
-theorem factorPairing_coevaluation_evaluation
-    {L L' M : C} (p : ExactPairing L M) (e : L ≅ L') :
-    M ◁ (p.coevaluation' ≫ (e ⊗ᵢ Iso.refl M).hom) ≫
-        (α_ M L' M).inv ≫
-          ((Iso.refl M ⊗ᵢ e.symm).hom ≫ p.evaluation') ▷ M =
-      (ρ_ M).hom ≫ (λ_ M).inv := sorry
-
-/-- Transporting the first factor of an exact pairing preserves its second triangle identity. -/
-theorem factorPairing_evaluation_coevaluation
-    {L L' M : C} (p : ExactPairing L M) (e : L ≅ L') :
-    (p.coevaluation' ≫ (e ⊗ᵢ Iso.refl M).hom) ▷ L' ≫
-        (α_ L' M L').hom ≫
-          L' ◁ ((Iso.refl M ⊗ᵢ e.symm).hom ≫ p.evaluation') =
-      (λ_ L').hom ≫ (ρ_ L').inv := sorry
-
-/-- The degree-minus-one comparison induced by an isomorphism of invertible factors. -/
-noncomputable def factorIsoNegOne
-    {L L' : C} [isInvertibleObject L] [isInvertibleObject L'] (e : L ≅ L') :
-    CategoryTheory.MonoidalCategory.InvertiblePower.obj L (-1 : ℤ) ≅
-      CategoryTheory.MonoidalCategory.InvertiblePower.obj L' (-1 : ℤ) :=
-  let pL := ExactPairing.ofTensorInverse
-    (InvertiblePower.evaluationIso L) (InvertiblePower.rightEvaluationIso L)
-  let pL' := ExactPairing.ofTensorInverse
-    (InvertiblePower.evaluationIso L') (InvertiblePower.rightEvaluationIso L')
-  let transported : ExactPairing L'
-      (CategoryTheory.MonoidalCategory.InvertiblePower.obj L (-1 : ℤ)) :=
-    { coevaluation' :=
-        pL.coevaluation' ≫
-          (e ⊗ᵢ Iso.refl
-            (CategoryTheory.MonoidalCategory.InvertiblePower.obj L (-1 : ℤ))).hom
-      evaluation' :=
-        (Iso.refl
-            (CategoryTheory.MonoidalCategory.InvertiblePower.obj L (-1 : ℤ)) ⊗ᵢ e.symm).hom ≫
-          pL.evaluation'
-      coevaluation_evaluation' := factorPairing_coevaluation_evaluation pL e
-      evaluation_coevaluation' := factorPairing_evaluation_coevaluation pL e }
-  MonoidalCategory.isInvertibleObject.inverseIso L' transported ≪≫
-    (MonoidalCategory.isInvertibleObject.inverseIso L' pL').symm
 
 /-- The nonnegative integral-power comparison induced by an isomorphism of factors. -/
 noncomputable def factorIsoNat
@@ -77,49 +36,6 @@ noncomputable def factorIsoNat
       (CategoryTheory.MonoidalCategory.InvertiblePower.rightSuccIso L (n : ℤ)).symm ≪≫
         (factorIsoNat e n ⊗ᵢ e) ≪≫
           CategoryTheory.MonoidalCategory.InvertiblePower.rightSuccIso L' (n : ℤ)
-
-/-- The negative integral-power comparison induced by an isomorphism of factors. -/
-noncomputable def factorIsoNeg
-    {L L' : C} [isInvertibleObject L] [isInvertibleObject L'] (e : L ≅ L') :
-    (n : ℕ) →
-      CategoryTheory.MonoidalCategory.InvertiblePower.obj L (Int.negSucc n) ≅
-        CategoryTheory.MonoidalCategory.InvertiblePower.obj L' (Int.negSucc n)
-  | 0 => factorIsoNegOne e
-  | n + 1 =>
-      CategoryTheory.MonoidalCategory.InvertiblePower.negSuccIso L n ≪≫
-        (factorIsoNegOne e ⊗ᵢ factorIsoNeg e n) ≪≫
-          (CategoryTheory.MonoidalCategory.InvertiblePower.negSuccIso L' n).symm
-
-/-- The canonical map between integral powers induced by an isomorphism of invertible factors. -/
-noncomputable def factorIso
-    {L L' : C} [isInvertibleObject L] [isInvertibleObject L'] (e : L ≅ L') (n : ℤ) :
-    CategoryTheory.MonoidalCategory.InvertiblePower.obj L n ≅
-      CategoryTheory.MonoidalCategory.InvertiblePower.obj L' n :=
-  match n with
-  | .ofNat n => factorIsoNat e n
-  | .negSucc n => factorIsoNeg e n
-
-/-- The zero-degree factor comparison is compatible with the canonical unit comparisons. -/
-theorem factorIso_zero
-    {L L' : C} [isInvertibleObject L] [isInvertibleObject L'] (e : L ≅ L') :
-    factorIso e 0 =
-      CategoryTheory.MonoidalCategory.InvertiblePower.zeroIso L ≪≫
-        (CategoryTheory.MonoidalCategory.InvertiblePower.zeroIso L').symm := sorry
-
-/-- The degree-one factor comparison is induced by the original factor isomorphism. -/
-theorem factorIso_one
-    {L L' : C} [isInvertibleObject L] [isInvertibleObject L'] (e : L ≅ L') :
-    factorIso e 1 ≪≫
-        CategoryTheory.MonoidalCategory.InvertiblePower.oneIso L' =
-      CategoryTheory.MonoidalCategory.InvertiblePower.oneIso L ≪≫ e := sorry
-
-/-- Factor comparisons commute with addition of integral exponents. -/
-theorem factorIso_add
-    {L L' : C} [isInvertibleObject L] [isInvertibleObject L'] (e : L ≅ L') (m n : ℤ) :
-    CategoryTheory.MonoidalCategory.InvertiblePower.addIso L m n ≪≫
-          factorIso e (m + n) =
-      (factorIso e m ⊗ᵢ factorIso e n) ≪≫
-        CategoryTheory.MonoidalCategory.InvertiblePower.addIso L' m n := sorry
 
 /-- The degree-minus-one comparison for the image of an integral power under a monoidal functor. -/
 noncomputable def objectMapIsoNegOne
@@ -198,6 +114,5 @@ noncomputable def mapIsoOf
       CategoryTheory.MonoidalCategory.InvertiblePower.eval (F.obj L) V n :=
   mapIso F L U n ≪≫
     CategoryTheory.MonoidalCategory.InvertiblePower.evalMapIso (F.obj L) u n
-
 
 end CategoryTheory.MonoidalCategory.InvertiblePower

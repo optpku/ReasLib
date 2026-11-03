@@ -46,28 +46,9 @@ namespace RightDerived.degree
 
 include F α
 
-/-- Stacks 05TD (1): a bounded-below right derived functor has no negative
-cohomological degrees on degree-zero objects. -/
-@[stacks 05TD]
-theorem isZero_of_neg
-    (i : ℤ) (hi : i < 0) :
-    IsZero (Functor.RightDerived.degree RF i) := sorry
-
 end RightDerived.degree
 
 include F α
-
-/-- Stacks 05TD (2): degree zero of a bounded-below right derived functor is
-left exact. -/
-@[stacks 05TD]
-theorem RightDerived.zero.preservesFiniteLimits :
-    PreservesFiniteLimits (Functor.RightDerived.degree RF 0) := sorry
-
-/-- Stacks 05TD (3): the degree-zero comparison is invertible exactly when
-the original additive functor is left exact. -/
-@[stacks 05TD]
-theorem RightDerived.zero.isIso_iff_preservesFiniteLimits :
-    IsIso (Functor.RightDerived.zero F RF α) ↔ PreservesFiniteLimits F := sorry
 
 omit α
 
@@ -76,54 +57,14 @@ namespace RightDerived.Bounded
 variable [F.toBoundedBelowDerived.HasRightDerivedFunctor
   (HomotopyCategory.Plus.quasiIso 𝒜)]
 
-/-- The canonical bounded-below right-derived functor has no negative
-cohomological degrees. -/
-@[stacks 05TD]
-theorem degree.isZero_of_neg (i : ℤ) (hi : i < 0) :
-    IsZero (degree F i) :=
-  Functor.RightDerived.degree.isZero_of_neg F (functor F) (unit F) i hi
-
 namespace degree
 
 variable [HasInjectiveResolutions 𝒜] [PreservesFiniteLimits F]
 
-/-- In nonnegative degree, the canonical bounded-below right-derived functor agrees with the
-ordinary injective-resolution right-derived functor. -/
-@[stacks 015A "bounded and ordinary right-derived degree comparison"]
-theorem isIsomorphic_rightDerived (n : ℕ) :
-    IsIsomorphic (degree F (Int.ofNat n)) (F.rightDerived n) := sorry
-
 end degree
-
-/-- Degree zero of the canonical bounded-below right-derived functor is left
-exact. -/
-@[stacks 05TD]
-theorem zero.preservesFiniteLimits :
-    PreservesFiniteLimits (degree F 0) :=
-  Functor.RightDerived.zero.preservesFiniteLimits F (functor F) (unit F)
-
-/-- Degree zero of the canonical bounded-below right-derived functor is left exact as a
-typeclass instance. -/
-@[stacks 05TD "canonical bounded right-derived degree-zero instance"]
-instance degree.preservesFiniteLimits : PreservesFiniteLimits (degree F 0) :=
-  zero.preservesFiniteLimits F
-
-/-- The canonical degree-zero comparison is invertible exactly when the
-underived functor is left exact. -/
-@[stacks 05TD]
-theorem zero.isIso_iff_preservesFiniteLimits :
-    IsIso (zero F) ↔ PreservesFiniteLimits F :=
-  Functor.RightDerived.zero.isIso_iff_preservesFiniteLimits F (functor F) (unit F)
-
-/-- For a left exact functor, the canonical bounded-below degree-zero comparison is an
-isomorphism available to typeclass search. -/
-@[stacks 05TD "canonical bounded right-derived comparison instance"]
-instance zero.isIso [PreservesFiniteLimits F] : IsIso (zero F) :=
-  (zero.isIso_iff_preservesFiniteLimits F).2 inferInstance
 
 end RightDerived.Bounded
 
 end Functor
-
 
 end CategoryTheory

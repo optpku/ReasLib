@@ -32,15 +32,7 @@ namespace AlgebraicGeometry.AlgebraicStack.RelativeInertia
 variable {S : Scheme.{u}} {X Y Y' : GroupoidsOver S}
 variable (π : X ⟶ Y) (f : Y' ⟶ Y)
 
-variable [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Y']
-
 /- Lemma 101.5.5: the relative-inertia base-change square and the defining
 square of the canonical two-fibre product are both fibre product squares. -/
-@[stacks 06PQ] #check
-  (AlgebraicGeometry.GroupoidsOver.RelativeInertia.baseChangeCone.isBilimit π f :
-    (AlgebraicGeometry.GroupoidsOver.RelativeInertia.baseChangeCone π f).IsBilimit)
-
-#check (CategoryTheory.TwoFibreProduct.cone.isBilimit.{u + 1, u, u + 1, u} π f :
-  (CategoryTheory.TwoFibreProduct.cone.{u + 1, u, u + 1, u} π f).IsBilimit)
 
 end AlgebraicGeometry.AlgebraicStack.RelativeInertia

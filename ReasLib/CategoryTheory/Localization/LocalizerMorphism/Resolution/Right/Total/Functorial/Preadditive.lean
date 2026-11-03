@@ -31,9 +31,4 @@ variable {C₁ : Type u₁} {C₂ : Type u₂} {D : Type u₃}
   {Φ : LocalizerMorphism W₁ W₂} [Φ.functor.Additive]
   {F : D ⥤ C₂} [F.Additive]
 
-/-- The total functor associated to additive functorial right-resolution data is additive. -/
-@[stacks 0GSL "additivity of a functorial total right resolution"]
-instance functorAdditive (R : FunctorialAlong Φ F) [R.model.Additive] :
-    R.total.Additive := sorry
-
 end CategoryTheory.LocalizerMorphism.RightResolution.FunctorialAlong.total

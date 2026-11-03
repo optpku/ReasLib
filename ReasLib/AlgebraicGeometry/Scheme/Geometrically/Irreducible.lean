@@ -32,21 +32,6 @@ namespace AlgebraicGeometry.SchemeOverField
 variable {k R S : Type u}
 variable [Field k] [CommRing R] [CommRing S] [Algebra k R] [Algebra k S]
 
-/-- Geometric irreducibility of an affine `k`-algebra is preserved by tensoring with an
-arbitrary affine `k`-algebra. -/
-@[stacks 037O]
-theorem geometricallyIrreducible_tensorProduct_projection
-    (hS : GeometricallyIrreducible (Spec.map (ofHom (algebraMap k S)))) :
-    GeometricallyIrreducible (Spec.map (ofHom (algebraMap R (R ⊗[k] S)))) := sorry
-
-/-- The tensor-product projection of a geometrically irreducible affine `k`-scheme is
-geometrically irreducible. -/
-@[stacks 037O "tensor-product base-change instance"]
-instance instGeometricallyIrreducible_tensorProduct_projection
-    [GeometricallyIrreducible (Spec.map (ofHom (algebraMap k S)))] :
-    GeometricallyIrreducible (Spec.map (ofHom (algebraMap R (R ⊗[k] S)))) :=
-  geometricallyIrreducible_tensorProduct_projection inferInstance
-
 /-- The tensor-product projection induces an equivalence on irreducible components when the
 right affine factor is geometrically irreducible over `k`. -/
 @[stacks 037O]

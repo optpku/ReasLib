@@ -44,25 +44,6 @@ noncomputable def cutoff (support : Set (I₁ × I₂)) (n : I) :
   K.totalDesc fun i j h ↦
     @ite _ ((i, j) ∈ support) (Classical.propDecidable _) (K.ιTotal c i j n h) 0
 
-/-- Restricting a support cutoff to a total-complex summand gives the retained inclusion or zero. -/
-@[stacks 0130 "support cutoff on a total-complex summand", reassoc (attr := simp)]
-theorem ιTotal_cutoff (support : Set (I₁ × I₂)) (n : I) (i : I₁) (j : I₂)
-    (h : ComplexShape.π c₁ c₂ c (i, j) = n) :
-    K.ιTotal c i j n h ≫ cutoff K support n =
-      @ite _ ((i, j) ∈ support) (Classical.propDecidable _) (K.ιTotal c i j n h) 0 := sorry
-
-/-- A summand in the selected support is fixed by the support cutoff. -/
-@[stacks 0130 "support cutoff on a retained summand", reassoc (attr := simp)]
-theorem ιTotal_cutoff_of_mem (support : Set (I₁ × I₂)) (n : I) (i : I₁) (j : I₂)
-    (h : ComplexShape.π c₁ c₂ c (i, j) = n) (hmem : (i, j) ∈ support) :
-    K.ιTotal c i j n h ≫ cutoff K support n = K.ιTotal c i j n h := sorry
-
-/-- A summand outside the selected support is killed by the support cutoff. -/
-@[stacks 0130 "support cutoff on a discarded summand", reassoc (attr := simp)]
-theorem ιTotal_cutoff_of_not_mem (support : Set (I₁ × I₂)) (n : I) (i : I₁) (j : I₂)
-    (h : ComplexShape.π c₁ c₂ c (i, j) = n) (hmem : (i, j) ∉ support) :
-    K.ιTotal c i j n h ≫ cutoff K support n = 0 := sorry
-
 section HasImages
 
 variable [HasImages C]
@@ -80,21 +61,9 @@ section Maps
 variable {K L : HomologicalComplex₂ C c₁ c₂}
 variable [K.HasTotal c] [L.HasTotal c]
 
-/-- The canonical total map commutes with every bidegree support cutoff. -/
-@[stacks 0130 "naturality of a support cutoff"]
-theorem cutoff_map (support : Set (I₁ × I₂)) (f : K ⟶ L) (n : I) :
-    cutoff K support n ≫ (total.map f c).f n =
-      (total.map f c).f n ≫ cutoff L support n := sorry
-
 section StageMaps
 
 variable [HasImages C]
-
-/-- A total map sends the image of one support cutoff into the corresponding target stage. -/
-@[stacks 0130 "support stage preservation under total maps"]
-theorem stage_factors (support : Set (I₁ × I₂)) (f : K ⟶ L) (n : I) :
-    (stage L support n).Factors
-      ((stage K support n).arrow ≫ (total.map f c).f n) := sorry
 
 end StageMaps
 

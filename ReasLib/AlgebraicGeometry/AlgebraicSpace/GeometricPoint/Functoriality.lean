@@ -24,10 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.GeometricPoint
 
-/-- Postcomposition of geometric points is strictly functorial. -/
-theorem map_comp {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (xbar : GeometricPoint X)
-    (f : X ⟶ Y) (g : Y ⟶ Z) :
-    xbar.map (f ≫ g) = (xbar.map f).map g :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.GeometricPoint

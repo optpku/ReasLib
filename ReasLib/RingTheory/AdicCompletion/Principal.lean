@@ -27,12 +27,4 @@ namespace AdicCompletion
 
 variable {R : Type u} [CommRing R]
 
-/-- For every positive `n`, the canonical map from `R / (f)^n` to the
-corresponding quotient of the `(f)`-adic completion is bijective. -/
-@[stacks 0BNJ "principal-adic completion quotient comparison"]
-theorem principalPowerQuotientMap_bijective (f : R) (n : ℕ+) :
-    Function.Bijective
-      (principalPowerIdealImageQuotientMap
-        (algebraMap R (principalAdicCompletion f)) f n) := sorry
-
 end AdicCompletion

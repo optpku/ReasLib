@@ -35,9 +35,4 @@ noncomputable def relativeSpaceMap {Y : RingedSpace.{u}} (f : X.toRingedSpace ‚ü
       c := ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} f.hom.base).unit.app
         Y.sheaf).hom }
 
-/-- The canonical morphism from the inverse-image coefficient ringed space has the same
-underlying continuous map as the original morphism. -/
-theorem relativeSpaceMap_base {Y : RingedSpace.{u}} (f : X.toRingedSpace ‚ü∂ Y) :
-    (relativeSpaceMap f).hom.base = f.hom.base := sorry
-
 end AlgebraicGeometry.Scheme.ModuleCech

@@ -23,14 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- For composable locally finite type morphisms, the residue-field
-transcendence degree at a point is the sum of the degrees for the first
-morphism at that point and the second morphism at its image. -/
-theorem residueFieldTrdegAt.comp_eq {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Y ⟶ Z) [LocallyOfFiniteType f] [LocallyOfFiniteType g]
-    (x : Points X) :
-    residueFieldTrdegAt (f ≫ g) x =
-      residueFieldTrdegAt f x + residueFieldTrdegAt g (Points.map f x) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

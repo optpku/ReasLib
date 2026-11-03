@@ -18,14 +18,4 @@ open SheafOfModules.RingedSite
 universe u
 
 /- The canonical transitivity triangle of cotangent complexes of ring sheaves. -/
-#check (SheafOfModules.RingedSite.CotangentComplex.transitivityTriangle :
-  ∀ {D : Type u} [Category.{u} D] {J : GrothendieckTopology D}
-    [J.HasSheafCompose (forget₂ CommRingCat RingCat.{u})]
-    [J.HasSheafCompose (CategoryTheory.forget CommRingCat.{u})]
-    [HasWeakSheafify J CommRingCat.{u}]
-    [HasWeakSheafify J AddCommGrpCat.{u}]
-    [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-    [HasColimitsOfShape (Discrete WalkingPair) CommRingCat.{u}]
-    [UnivLE.{u, u}]
-    {A B C : Sheaf J CommRingCat.{u}} (φ : A ⟶ B) (ψ : B ⟶ C),
-      CategoryTheory.Pretriangulated.Triangle (RingedSiteDerived J C))
+

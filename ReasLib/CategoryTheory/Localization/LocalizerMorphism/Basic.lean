@@ -42,13 +42,6 @@ end LocalizerMorphism
 
 namespace LocalizerMorphism.ofEq
 
-/-- A localizer morphism defined by equality with an inverse-image property is induced. -/
-@[stacks 0GSL "equality-defined localizer morphisms are induced"]
-instance isInduced {F : C₁ ⥤ C₂} (hW : W₁ = W₂.inverseImage F) :
-    (LocalizerMorphism.ofEq hW).IsInduced := sorry
-
 end LocalizerMorphism.ofEq
-
-
 
 end CategoryTheory

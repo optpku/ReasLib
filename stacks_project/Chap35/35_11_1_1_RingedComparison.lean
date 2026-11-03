@@ -25,18 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.SmallStandardTopology
 
-/-- The canonical affine-to-small morphism of ringed topoi for the selected
-Zariski or étale topology. -/
-noncomputable def affineComparison (τ : SmallStandardTopology) (S : Scheme.{u}) :
-    match τ with
-    | .zariski => RingedSite.ToposHom
-        (Scheme.Zariski.SmallAffineComparison.affineRingedSite S)
-        (Scheme.Zariski.Small.liftedRingedSite S)
-    | .etale => RingedSite.ToposHom
-        (Scheme.Etale.SmallAffineComparison.affineRingedSite S)
-        (Scheme.Etale.Small.liftedRingedSite S) :=
-  match τ with
-  | .zariski => Scheme.Zariski.SmallAffineComparison.comparison S
-  | .etale => Scheme.Etale.SmallAffineComparison.comparison S
-
 end AlgebraicGeometry.SmallStandardTopology

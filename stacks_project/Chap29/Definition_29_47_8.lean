@@ -24,13 +24,6 @@ variable (X : Scheme.{u})
 is the seminormalization of `X`, and the structure map of the initial object in
 `AbsoluteWeakNormalizationOver X` is the absolute weak normalization of `X`. -/
 
-@[stacks 0EUT]
-#check ((⊥_ (SeminormalizationOver X)).1.hom :
-    (⊥_ (SeminormalizationOver X)).1.left ⟶ X)
-
-#check ((⊥_ (AbsoluteWeakNormalizationOver X)).1.hom :
-    (⊥_ (AbsoluteWeakNormalizationOver X)).1.left ⟶ X)
-
 end
 
 end AlgebraicGeometry.Scheme

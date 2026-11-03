@@ -30,28 +30,9 @@ universe u v
 
 namespace Algebra.H1Cotangent
 
-/-- Lemma 15.34.1 (Cartier equality) (2), tag `07E1`:
-for a finitely generated field extension `K / k`, `H1Cotangent k K` is
-finite-dimensional over `K`. -/
-@[stacks 07E1 "(2)"]
-instance finiteDimensional_of_finiteType
-    {k : Type u} {K : Type v} [Field k] [Field K] [Algebra k K]
-    [Algebra.FiniteType k K] :
-    FiniteDimensional K (H1Cotangent k K) := sorry
-
 end Algebra.H1Cotangent
 
 namespace Algebra
-
-/-- Lemma 15.34.1 (Cartier equality) (3), tag `07E1`:
-for a finitely generated field extension `K / k`, its transcendence degree is
-the Euler characteristic of `H1Cotangent k K ⟶ Ω[K⁄k]`. -/
-@[stacks 07E1 "(3)"]
-theorem cartier_equality
-    {k : Type u} {K : Type v} [Field k] [Field K] [Algebra k K]
-    [Algebra.FiniteType k K] :
-    Int.ofNat (Cardinal.toNat (trdeg k K)) =
-      Module.finrank K Ω[K⁄k] - Module.finrank K (H1Cotangent k K) := sorry
 
 end Algebra
 

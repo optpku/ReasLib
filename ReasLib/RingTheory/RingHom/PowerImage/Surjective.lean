@@ -29,13 +29,4 @@ variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 def IsPowerSurjective (f : R →+* S) : Prop :=
   ∀ x : S, ∃ e : ℕ+, PowerImage.InRange f x e
 
-/-- The bundled positive-exponent predicate and the raw natural-exponent formulation are
-equivalent. -/
-theorem isPowerSurjective_iff_forall_pow_mem_range (f : R →+* S) :
-    f.IsPowerSurjective ↔ ∀ x : S, ∃ n : ℕ, 0 < n ∧ x ^ n ∈ f.range := sorry
-
-/-- Positive powers in the source image make the ring homomorphism integral. -/
-theorem isIntegral_of_isPowerSurjective (f : R →+* S) (hpow : f.IsPowerSurjective) :
-    f.IsIntegral := sorry
-
 end RingHom

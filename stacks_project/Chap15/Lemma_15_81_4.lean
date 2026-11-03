@@ -27,9 +27,4 @@ variable {g : A} {M : Type w} [AddCommGroup M] [Module A M]
 
 /- Lemma 15.81.4 (065A): localizing over the target turns relative finite presentation over
 `Localization.Away f` into relative finite presentation over `R`. -/
-@[stacks 065A "relative finite presentation after localization"]
-#check
-  (Module.finitePresentationRelativeTo_localizationAway_from_localizedBase :
-    Module.FinitePresentationRelativeTo (Localization.Away f) A M →
-      Module.FinitePresentationRelativeTo R (Localization.Away g)
-        (LocalizedModule.Away g M))
+

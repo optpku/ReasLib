@@ -42,13 +42,8 @@ the source-facing recall of the warning that the two choices of target-ring acti
 #check @CategoryTheory.DerivedTensorChangeOfRings.Counterexample.regularObject
 
 /- Remark 15.60.4 (Warning) (1): restricting `N` gives the powered-Koszul representative. -/
-@[stacks 08YT "Remark 15.60.4 (Warning) (1)"]
-#check @CategoryTheory.DerivedTensorChangeOfRings.Counterexample.quotientRestrictedTensorRegular_iso_koszulStage
 
 /- Remark 15.60.4 (Warning) (2): restricting `N'` gives `N[1] ⊞ N`. -/
-@[stacks 08YT "Remark 15.60.4 (Warning) (2)"]
-#check @CategoryTheory.DerivedTensorChangeOfRings.Counterexample.regularRestrictedTensorQuotient_iso_shiftBiproduct
 
 /- Remark 15.60.4 (Warning) (3): the two resulting objects of `D(A)` are not isomorphic. -/
-@[stacks 08YT "Remark 15.60.4 (Warning) (3)"]
-#check @CategoryTheory.DerivedTensorChangeOfRings.Counterexample.not_isomorphic
+

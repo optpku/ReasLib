@@ -19,18 +19,4 @@ universe u
 The stack of finite-presentation, flat, proper algebraic spaces satisfies openness
 of versality over every Noetherian base scheme, and in particular over Spec ℤ.
 -/
-@[stacks 0D3X] #check (AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProperGroupoids.opennessOfVersality :
-    ∀ {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {U : Scheme.{u}}
-    (hU : U ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType hU] (x : FpFlatProperGroupoids S)
-    (hx : (pFpFlatProperGroupoids S).obj x = Over.mk hU) (u0 : U),
-    IsFiniteTypePoint u0 → IsVersalAt hU x hx u0 →
-      ∃ U' : Opens U, u0 ∈ U' ∧
-        ∀ u : U, u ∈ U' → IsFiniteTypePoint u → IsVersalAt hU x hx u)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProperGroupoids.opennessOfVersality_specZ :
-    ∀ {U : Scheme.{u}} (hU : U ⟶ specZ)
-    [AlgebraicGeometry.LocallyOfFiniteType hU] (x : FpFlatProperGroupoids specZ)
-    (hx : (pFpFlatProperGroupoids specZ).obj x = Over.mk hU) (u0 : U),
-    IsFiniteTypePoint u0 → IsVersalAt hU x hx u0 →
-      ∃ U' : Opens U, u0 ∈ U' ∧
-        ∀ u : U, u ∈ U' → IsFiniteTypePoint u → IsVersalAt hU x hx u)

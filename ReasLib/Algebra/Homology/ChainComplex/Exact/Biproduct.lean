@@ -28,18 +28,4 @@ namespace HomologicalComplex.ExactAt
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasBinaryBiproducts C]
 
-/-- Exactness of a binary biproduct chain complex descends to its first summand. -/
-@[stacks 00N1 "exactness descends to the first biproduct summand"]
-theorem of_biprod_fst
-    {K L : ChainComplex C ℕ} {j : ℕ}
-    (h : (biprod K L).ExactAt j) :
-    K.ExactAt j := sorry
-
-/-- Exactness of a binary biproduct chain complex descends to its second summand. -/
-@[stacks 00N1 "exactness descends to the second biproduct summand"]
-theorem of_biprod_snd
-    {K L : ChainComplex C ℕ} {j : ℕ}
-    (h : (biprod K L).ExactAt j) :
-    L.ExactAt j := sorry
-
 end HomologicalComplex.ExactAt

@@ -34,14 +34,5 @@ closed points, and a morphism `g : Z ⟶ Y` such that
 `X_0 = X.normalization`, the morphism `X_0 ⟶ X` is `X.normalizationTo`,
 each `X_{i+1} ⟶ X_i` is a normalized blowup at a closed point, and
 `X_n ⟶ Y` is `g`. -/
-@[stacks 0BHM]
-#check
-  (AlgebraicGeometry.AlgebraicSpace.existsNormalizedBlowupSequence_lift :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S},
-      [IsNoetherian X] → [IsNagata X] → [IsDecent Y] →
-      [HasFiniteIrreducibleComponents X] → [HasFiniteIrreducibleComponents Y] →
-      ∀ (f : Y ⟶ X), [Proper f] → [IsBirational f] → dimension X = 2 →
-        ∃ (Z : AlgebraicSpace S) (s : NormalizedBlowupSequence X.normalization Z)
-          (g : Z ⟶ Y), g ≫ f = s.toSource ≫ X.normalizationTo)
 
 end AlgebraicGeometry.AlgebraicSpace

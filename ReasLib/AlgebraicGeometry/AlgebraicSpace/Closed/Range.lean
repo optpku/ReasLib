@@ -24,10 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Closed
 
-/-- A closed morphism of algebraic spaces has closed image in the canonical
-topology on points. -/
-theorem isClosed_range_points {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [Closed f] : IsClosed (Set.range (Points.map f)) :=
-  IsClosedMap.isClosed_range (show IsClosedMap (Points.map f) from Closed.isClosedMap)
-
 end AlgebraicGeometry.AlgebraicSpace.Closed

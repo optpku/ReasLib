@@ -26,9 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.PreRelation
 
-/-- The stabilizer of a pre-relation is a locally closed subscheme of its arrow scheme. -/
-theorem isImmersion_stabilizerToArrows {S : Scheme.{u}} {U : Over S}
-    (P : PreRelation U) :
-    IsImmersion P.stabilizerToArrows.left := sorry
-
 end AlgebraicGeometry.Scheme.PreRelation

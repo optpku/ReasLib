@@ -31,30 +31,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
-/-- Étale restriction of module sheaves preserves finite limits. -/
-instance restrictFunctor_preservesFiniteLimits (f : X ⟶ Y) [Etale f] :
-    PreservesFiniteLimits (restrictFunctor f) :=
-  sorry
-
-/-- Étale restriction of module sheaves preserves finite colimits. -/
-instance restrictFunctor_preservesFiniteColimits (f : X ⟶ Y) [Etale f] :
-    PreservesFiniteColimits (restrictFunctor f) :=
-  sorry
-
-/-- The functor induced on unbounded derived module categories by étale restriction. -/
-abbrev restrictFunctorDerived (f : X ⟶ Y) [Etale f] :
-    ModuleDerived Y ⥤ ModuleDerived X :=
-  @Functor.mapDerivedCategory Y.Modules _ Y.modulesAbelian (modulesHasDerivedCategory Y)
-    X.Modules _ X.modulesAbelian (modulesHasDerivedCategory X) (restrictFunctor f)
-    inferInstance inferInstance inferInstance
-
-/-- The derived restriction functor is the canonical functor induced by the underived one. -/
-theorem restrictFunctorDerived_eq (f : X ⟶ Y) [Etale f] :
-    restrictFunctorDerived f =
-      @Functor.mapDerivedCategory Y.Modules _ Y.modulesAbelian (modulesHasDerivedCategory Y)
-        X.Modules _ X.modulesAbelian (modulesHasDerivedCategory X) (restrictFunctor f)
-        inferInstance inferInstance inferInstance :=
-  rfl
-
 end AlgebraicGeometry.AlgebraicSpace.Modules
 

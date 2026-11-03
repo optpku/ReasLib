@@ -25,13 +25,11 @@ in the source statement.
 
 -- Keep these operations on the already specified canonical derived-category model.
 -- Local instance justification (defeq pin): the ringed-site and commutative-ring-sheaf presentations below denote the same standard quotient; enable both existing reducible presentation owners so their Q objects share that model.
-attribute [local instance] RingedSite.Hom.moduleCat_hasDerivedCategory RingedSite.Hom.CommRingPresentation.moduleHasDerivedCategory
 
 noncomputable section
 
 -- Local instance justification (defeq pin): the generic ringed-site ModuleCat derived owner is
 -- required by the derived-category APIs in this presentation.
-attribute [local instance] RingedSite.Hom.moduleCat_hasDerivedCategory
 
 open CategoryTheory Limits
 open ComplexShape Opposite
@@ -49,35 +47,5 @@ variable [∀ X : C, HasWeakSheafify ((⊥ : GrothendieckTopology C).over X)
   AddCommGrpCat.{max (max u v) w}]
 variable [∀ X : C, ((⊥ : GrothendieckTopology C).over X).WEqualsLocallyBijective
   AddCommGrpCat.{max (max u v) w}]
-
-/-- If a canonically quasi-coherent derived module is bounded above by `b`, then its degree-`b`
-cohomology sheaf is quasi-coherent.  This is the canonical t-structure formulation of
-Lemma 21.43.3. -/
-@[stacks 0GZQ "bounded-above formulation"]
-theorem topCohomology_isQuasicoherent_of_isLE
-    (K : Chaotic.QC 𝒪)
-    (b : ℤ) (hK : K.obj.IsLE b) :
-    ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{max (max u v) w}
-        (ringSheaf (⊥ : GrothendieckTopology C) 𝒪)) b).obj
-        K.obj).IsQuasicoherent :=
-  sorry
-
-/-- Lemma 21.43.3 (0GZQ): if `K` is canonically quasi-coherent and
-`(DerivedCategory.homologyFunctor _ i).obj K` is zero for every `i > b`, then its degree-`b`
-cohomology is a quasi-coherent module sheaf. -/
-@[stacks 0GZQ]
-theorem topCohomology_isQuasicoherent
-    (K : Chaotic.QC 𝒪)
-    (b : ℤ)
-    (hvanish : ∀ i : ℤ, b < i →
-      IsZero ((DerivedCategory.homologyFunctor
-        (SheafOfModules.{max (max u v) w}
-          (ringSheaf (⊥ : GrothendieckTopology C) 𝒪)) i).obj K.obj)) :
-    ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{max (max u v) w}
-        (ringSheaf (⊥ : GrothendieckTopology C) 𝒪)) b).obj
-        K.obj).IsQuasicoherent :=
-  sorry
 
 end CategoryTheory.ModulesOnCategory

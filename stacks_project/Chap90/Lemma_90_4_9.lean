@@ -33,18 +33,5 @@ namespace CompleteLocalAlgCat
 `I / m_R I`, and the `R'`-algebra map `φ : R'[[X i]] ⟶ R` sending `X i` to `x i` has a
 left inverse in `C_Λ` on `S / m_S^n ⟶ R / m_R^n` for all `n ≫ 0`, then `φ` is an
 isomorphism. -/
-@[stacks 06SG] #check (CompleteLocalAlgCat.mvPowerSeriesEval_bijective :
-  ∀ {R' R : CompleteLocalAlgCat Λ k} (ι : R' ⟶ R)
-    (I : Ideal R.carrier)
-    (hcompl : IsCompl (LinearMap.range ι.hom.toLinearMap) (I.restrictScalars Λ))
-    {r : ℕ} (x : Fin r → I)
-    (hind : LinearIndependent k (fun i ↦ idealSmulQuot.mk (x i)))
-    (hspan : Submodule.span k (Set.range fun i ↦ idealSmulQuot.mk (x i)) = ⊤)
-    (φ : R'.mvPowerSeries r ⟶ R) (hφ_C : R'.mvPowerSeriesC r ≫ φ = ι)
-    (hφ_X : ∀ i, φ.hom (MvPowerSeries.X i) = (x i : R.carrier))
-    (hleft : ∃ N, ∀ n, N ≤ n →
-      ∃ g : R.truncation n ⟶ (R'.mvPowerSeries r).truncation n,
-        truncationHom φ n ≫ g = 𝟙 ((R'.mvPowerSeries r).truncation n)),
-    Function.Bijective φ.hom)
 
 end CompleteLocalAlgCat

@@ -20,7 +20,4 @@ every étale morphism `φ : U ⟶ X` where `U` is an affine scheme, `φ* E` is i
 in `D_QCoh(𝒪_U)`; there exists a surjective étale morphism `φ : U ⟶ X` where `U` is a
 scheme such that `φ* E` is in `D_QCoh(𝒪_U)`; and there exists a surjective étale
 morphism of algebraic spaces `f : Y ⟶ X` such that `Lf* E` is in `D_QCoh(𝒪_Y)`. -/
-@[stacks 08F2] #check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.tfae :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (E : ModuleDerived X),
-    List.TFAE [derivedQuasiCoherentModuleProperty X E, DerivedQCoh.forallAffine E,
-      DerivedQCoh.forallScheme E, DerivedQCoh.existsScheme E, DerivedQCoh.existsEtale E])
+

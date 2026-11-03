@@ -12,5 +12,4 @@ import StacksCheckRecall
 universe u
 
 /- Definition 75.5.1 -/
-@[stacks 071X] #check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh :
-  {S : AlgebraicGeometry.Scheme.{u}} → AlgebraicGeometry.AlgebraicSpace S → Type (u + 1))
+

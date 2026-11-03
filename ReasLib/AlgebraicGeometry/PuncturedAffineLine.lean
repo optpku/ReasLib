@@ -44,17 +44,7 @@ abbrev hom : puncturedAffineLine ⟶ affineLine :=
 /-- The affine line `Spec ℤ[t]` is an integral scheme. -/
 instance instIsIntegralAffineLine : IsIntegral affineLine := inferInstance
 
-/-- The punctured affine line `Spec ℤ[t][1/t]` is an integral scheme. -/
-instance instIsIntegralPuncturedAffineLine : IsIntegral puncturedAffineLine := sorry
-
 /-- The open immersion `hom` is surjective on stalks. -/
 instance instSurjectiveOnStalks : SurjectiveOnStalks hom := inferInstance
-
-/-- Each stalk map `𝒪_{affineLine, hom x} ⟶ 𝒪_{puncturedAffineLine, x}` is surjective. -/
-theorem stalkMap_surjective (x : puncturedAffineLine) :
-    Function.Surjective (hom.stalkMap x) := sorry
-
-/-- The open immersion `hom` is not a closed immersion. -/
-theorem not_isClosedImmersion : ¬ IsClosedImmersion hom := sorry
 
 end AlgebraicGeometry.PuncturedAffineLine

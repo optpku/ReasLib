@@ -29,12 +29,6 @@ object U of C has a covering {Uᵢ ⟶ U} with Uᵢ weakly contractible for all 
 #check (CategoryTheory.Coverage.HasEnoughObjectsWithProperty K
   K.toGrothendieck.IsWeaklyContractible : Prop)
 
-#check (CategoryTheory.Coverage.HasEnoughObjectsWithProperty.iff_existsWeaklyContractibleCover K :
-  K.HasEnoughObjectsWithProperty K.toGrothendieck.IsWeaklyContractible ↔
-    ∀ U : C, ∃ families : Limits.FormalCoproduct.{max u v} (CategoryTheory.Over U),
-      Presieve.ofArrows (fun i => (families.obj i).left) (fun i => (families.obj i).hom) ∈ K U ∧
-        ∀ i : families.index, K.toGrothendieck.IsWeaklyContractible (families.obj i).left)
-
 /- Definition 7.40.2 (3): more generally, if P is a property of objects of C, the
 site has enough P-objects if every object U of C has a covering {Uᵢ ⟶ U} such
 that Uᵢ has P for all i. -/
@@ -43,16 +37,3 @@ that Uᵢ has P for all i. -/
 
 variable (P : ObjectProperty C)
 
-#check (CategoryTheory.Coverage.HasEnoughObjectsWithProperty.iff_existsCoveringFamily K P :
-  K.HasEnoughObjectsWithProperty P ↔
-    ∀ U : C, ∃ families : Limits.FormalCoproduct.{max u v} (CategoryTheory.Over U),
-      Presieve.ofArrows (fun i => (families.obj i).left) (fun i => (families.obj i).hom) ∈ K U ∧
-        ∀ i : families.index, P (families.obj i).left)
-
-#check (CategoryTheory.GrothendieckTopology.HasEnoughObjectsWithProperty.iff_existsWeaklyContractibleCover
-  K.toGrothendieck :
-  K.toGrothendieck.HasEnoughObjectsWithProperty K.toGrothendieck.IsWeaklyContractible ↔
-    ∀ U : C, ∃ families : Limits.FormalCoproduct.{max u v} (CategoryTheory.Over U),
-      Sieve.ofArrows (fun i => (families.obj i).left) (fun i => (families.obj i).hom) ∈
-        K.toGrothendieck U ∧
-          ∀ i : families.index, K.toGrothendieck.IsWeaklyContractible (families.obj i).left)

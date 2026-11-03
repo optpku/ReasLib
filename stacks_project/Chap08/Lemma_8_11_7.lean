@@ -21,12 +21,4 @@ companions below, exposing the weaker hypotheses without changing the source-lev
 
 namespace CategoryTheory
 
-@[stacks 06P4 "detecting gerbes after base change"]
-#check @StackOver.Groupoids.Hom.IsGerbeMorphism.ofBaseChange
-
-#check @FiberedCategoryOver.Hom.IsGerbeMorphism.ofBaseChange
-#check @FiberedCategoryOver.Groupoids.Hom.IsGerbeMorphism.ofBaseChange
-#check @CartesianBasedFunctor.IsGerbeMorphism.of_cartesianSnd
-#check @BasedCategory.PseudoPullback.cartesianSnd.isGerbeMorphism_iff
-
 end CategoryTheory

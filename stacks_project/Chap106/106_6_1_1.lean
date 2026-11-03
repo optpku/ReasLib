@@ -23,7 +23,4 @@ from an algebraic space is a system `(U, U', a, i, x', α)` giving the
 2-commutative diagram `U —i→ U'`, `U —a→ W —x→ X —iX→ X'`, `U' —x'→ X'`,
 with square 2-cell `α` after composing `x ∘ a` with `iX`, `a` étale,
 `x'` smooth, and `U = X ×_{X'} U'`. -/
-@[stacks 0CJQ] #check (AlgebraicGeometry.AlgebraicStack.Lift.Object :
-  ∀ {S : Scheme.{u}} {X X' : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack X']
-    (iX : X ⟶ X') [IsThickening iX] {W : AlgebraicSpace S}
-    (x : W.toGroupoids ⟶ X) [Groupoids.Hom.Smooth x], Type (u + 1))
+

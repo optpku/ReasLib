@@ -17,8 +17,4 @@ universe u
 
 namespace ModuleValuedFunctor
 
-/-- The category of adequate module-valued functors on all `A`-algebras. -/
-abbrev Adeq (A : CommRingCat.{u}) :=
-  ObjectProperty.FullSubcategory (Adequate (tensorExtension A))
-
 end ModuleValuedFunctor

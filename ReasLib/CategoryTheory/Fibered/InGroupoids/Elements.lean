@@ -26,8 +26,4 @@ namespace CategoryTheory.CategoryOfElements
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The opposite of the category-of-elements projection is fibred in groupoids. -/
-instance instIsFiberedInGroupoidsOp (F : C ⥤ Type w) :
-    Functor.IsFibered.InGroupoids (π F).op := sorry
-
 end CategoryTheory.CategoryOfElements

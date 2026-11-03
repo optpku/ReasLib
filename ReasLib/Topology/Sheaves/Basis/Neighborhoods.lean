@@ -51,14 +51,3 @@ public noncomputable def basisOpenNhdsInclusionIso (B : Set (Opens X)) (x : X) :
       (basisOpenNhdsToOpenNhds B x).op ⋙ (OpenNhds.inclusion x).op :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ Subsingleton.elim _ _)
 
-/-- Basis neighborhoods containing `x` are final among all neighborhoods of `x` when `B` is a
-topological basis. -/
-theorem basisOpenNhdsToOpenNhds_final {B : Set (Opens X)}
-    (hB : Opens.IsBasis B) (x : X) :
-    Functor.Final (basisOpenNhdsToOpenNhds B x).op := sorry
-
-/-- The opposite of the category of basis neighborhoods of `x` is filtered when `B` is a
-topological basis. -/
-theorem basisOpenNhds_isFiltered {B : Set (Opens X)}
-    (hB : Opens.IsBasis B) (x : X) :
-    IsFiltered ((BasisOpenNhds B x)ᵒᵖ) := sorry

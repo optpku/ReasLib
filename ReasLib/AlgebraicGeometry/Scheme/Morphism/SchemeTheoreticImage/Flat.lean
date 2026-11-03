@@ -28,14 +28,4 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X Y V : Scheme.{u}}
 
-/-- The kernel ideal sheaf of a quasi-compact morphism commutes with flat base change. -/
-theorem ker_pullback_snd_of_flat
-    (f : X ⟶ Y) [Flat f] (g : V ⟶ Y) [QuasiCompact g] :
-    (pullback.snd g f).ker = g.ker.comap f := sorry
-
-/-- The scheme-theoretic image of a quasi-compact morphism commutes with flat base change. -/
-theorem image_pullback_snd_of_flat
-    (f : X ⟶ Y) [Flat f] (g : V ⟶ Y) [QuasiCompact g] :
-    Scheme.Hom.image (pullback.snd g f) = (g.ker.comap f).subscheme := sorry
-
 end AlgebraicGeometry.Scheme.Hom

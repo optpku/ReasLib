@@ -36,25 +36,4 @@ namespace AlgebraicGeometry.Scheme.Normalization
 
 variable {X : Scheme.{u}} [HasFiniteIrreducibleComponentsOnCompactOpens X]
 
-/-- The branch number at a scheme point is the extended cardinality of the
-point fiber of the normalization over that point. -/
-@[stacks 0C1S]
-theorem branchNumberAt_eq_fiberCard
-    (x : X) (Ah : Type v) [CommRing Ah] [Algebra (X.presheaf.stalk x) Ah]
-    [IsHenselizationOf (X.presheaf.stalk x) Ah] :
-    X.branchNumberAt x Ah =
-      (Set.univ : Set (X.normalizationTo.pointsOver x)).encard := sorry
-
-/-- The geometric branch number at a scheme point is the sum, over its
-normalization fiber, of the separable degrees of the residue fields over the
-residue field at that point. -/
-@[stacks 0C1S]
-theorem geometricBranchNumberAt_eq_tsumSepDegree
-    (x : X) (Ash : Type v) [CommRing Ash] [Algebra (X.presheaf.stalk x) Ash]
-    [IsStrictHenselizationOf (X.presheaf.stalk x) Ash] :
-    X.geometricBranchNumberAt x Ash =
-      ∑' xnu : X.normalizationTo.pointsOver x,
-        (Field.finSepDegree (X.residueField x)
-          ((X.normalization).residueField xnu) : ℕ∞) := sorry
-
 end AlgebraicGeometry.Scheme.Normalization

@@ -30,11 +30,4 @@ namespace AlgebraicGeometry.Scheme.Modules.IsFinitePresentationOver
 
 variable {X S : Scheme.{u}}
 
-/-- Relative finite presentation of a binary biproduct of quasicoherent scheme modules implies
-relative finite presentation of both direct summands. -/
-theorem summands_of_biprod (f : X ⟶ S) [LocallyOfFiniteType f]
-    (F F' : X.Modules) [F.IsQuasicoherent] [F'.IsQuasicoherent]
-    (h : (F ⊞ F').IsFinitePresentationOver f) :
-    F.IsFinitePresentationOver f ∧ F'.IsFinitePresentationOver f := sorry
-
 end AlgebraicGeometry.Scheme.Modules.IsFinitePresentationOver

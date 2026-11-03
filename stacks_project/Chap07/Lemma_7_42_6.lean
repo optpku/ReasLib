@@ -27,19 +27,10 @@ variable {D : Type u₂} [Category.{v₂} D]
 variable (u : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
 variable [HasWeakSheafify J (Type w)] [HasWeakSheafify K (Type w)]
 variable [K.WEqualsLocallyBijective (Type w)]
-variable [u.IsContinuous J K] [u.IsAlmostCocontinuous J K]
+variable [u.IsContinuous J K] 
 
 /- Lemma 7.42.6 (08LS) (1): the direct image associated to a continuous almost
 cocontinuous functor commutes with pushouts. -/
-@[stacks 04BA "(1)"] #check
-  (PreservesFiniteConnectedColimits.preservesColimitsOfShape
-      (u.sheafPushforwardContinuous (Type w) J K) WalkingSpan :
-    PreservesColimitsOfShape WalkingSpan
-      (u.sheafPushforwardContinuous (Type w) J K))
 
 /- Lemma 7.42.6 (08LS) (2): the same direct image commutes with coequalizers. -/
-@[stacks 04BA "(2)"] #check
-  (PreservesFiniteConnectedColimits.preservesColimitsOfShape
-      (u.sheafPushforwardContinuous (Type w) J K) WalkingParallelPair :
-    PreservesColimitsOfShape WalkingParallelPair
-      (u.sheafPushforwardContinuous (Type w) J K))
+

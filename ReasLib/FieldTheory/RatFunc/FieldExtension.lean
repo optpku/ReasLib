@@ -40,15 +40,6 @@ noncomputable def coefficientMap : Polynomial k →+* RatFunc K :=
   (algebraMap (Polynomial K) (RatFunc K)).comp
     (Polynomial.mapRingHom (algebraMap k K))
 
-/-- The coefficient map is injective for an extension of fields. -/
-theorem coefficientMap_injective :
-    Function.Injective (coefficientMap (k := k) (K := K)) := sorry
-
-/-- Coefficient denominators remain nonzero after passing to `K(X)`. -/
-theorem coefficientMap_nonZeroDivisors :
-    nonZeroDivisors (Polynomial k) ≤
-      (nonZeroDivisors (RatFunc K)).comap (coefficientMap (k := k) (K := K)) := sorry
-
 /-- The canonical rational-function extension map attached to `k → K`. -/
 @[stacks 0G31 "coefficient extension of rational-function fields"]
 noncomputable def map : RatFunc k →+* RatFunc K :=
@@ -58,25 +49,9 @@ noncomputable def map : RatFunc k →+* RatFunc K :=
       ((RatFunc.algebraMap_injective (K := K)).comp <|
         Polynomial.map_injective (algebraMap k K) <| RingHom.injective (algebraMap k K)))
 
-/-- The canonical rational-function extension map is injective. -/
-@[stacks 0G31 "coefficient extension of rational-function fields is injective"]
-theorem map_injective :
-    Function.Injective (map (k := k) (K := K)) := sorry
-
 /-- A named, non-instance `RatFunc k`-algebra structure on `RatFunc K`. -/
 @[stacks 0G31 "named rational-function algebra owner"]
 noncomputable abbrev algebra : Algebra (RatFunc k) (RatFunc K) :=
   (map (k := k) (K := K)).toAlgebra
-
-/-- The canonical extension map restricts to the coefficient map on polynomials. -/
-@[simp]
-theorem map_algebraMap (p : Polynomial k) :
-    map (k := k) (K := K) (algebraMap (Polynomial k) (RatFunc k) p) =
-      coefficientMap (k := k) (K := K) p := sorry
-
-/-- The canonical rational-function extension map fixes the polynomial variable. -/
-@[simp, stacks 0G31 "coefficient extension fixes the rational-function variable"]
-theorem map_X :
-    map (k := k) (K := K) RatFunc.X = RatFunc.X := sorry
 
 end RatFunc.FieldExtension

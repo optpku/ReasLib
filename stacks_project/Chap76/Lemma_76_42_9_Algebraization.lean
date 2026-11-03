@@ -14,6 +14,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.CoherentFormalMap.StagesHaveUniformKernelCokernelAnnihilation :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {I : IdealSubobject X} [IsQuasiCoherent I],
-    IdealSubobject X → {F G : CoherentFormalModules X I} → (F ⟶ G) → Prop)

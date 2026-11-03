@@ -26,16 +26,4 @@ namespace Topology.IsConstructible
 
 variable {X : Type u} [TopologicalSpace X] [NoetherianSpace X] [QuasiSober X]
 
-/-- In a Noetherian quasi-sober space, a constructible subset stable under specialization is
-closed. -/
-@[stacks 0542 "constructible and specialization-stable implies closed"]
-theorem isClosed_of_stableUnderSpecialization {E : Set X}
-    (hE : IsConstructible E) (hE_spec : StableUnderSpecialization E) : IsClosed E := sorry
-
-/-- In a Noetherian quasi-sober space, a constructible subset stable under generalization is
-open. -/
-@[stacks 0542 "constructible and generalization-stable implies open"]
-theorem isOpen_of_stableUnderGeneralization {E : Set X}
-    (hE : IsConstructible E) (hE_gen : StableUnderGeneralization E) : IsOpen E := sorry
-
 end Topology.IsConstructible

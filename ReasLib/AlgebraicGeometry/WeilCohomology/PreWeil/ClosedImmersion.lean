@@ -32,23 +32,4 @@ variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 variable {pointCycle : CHgrade point 0} {H Picard : V → Type x}
 variable [∀ X, Ring (H X)] [∀ X, Algebra F (H X)] [∀ X, AddCommGroup (Picard X)]
 
-/-- The cycle-class map of a scheme-valued pre-Weil theory commutes with
-pushforward on all cycles once it does so for the unit of every closed
-immersion of nonempty equidimensional objects. -/
-theorem cycleClass_pushforward_of_closedImmersion
-    (T : SchemePreWeilTheory k F TateLine V dimension product fst snd point CH CHgrade
-      cyclePullback cyclePushforward pointCycle H Picard) [T.HasDiagonalClassRelation]
-    (h_closed : ∀ {Z X : V} {d e : ℕ}
-      (hZ : T.IsNonemptyEquidimensional Z d)
-      (hX : T.IsNonemptyEquidimensional X e) (i : Z ⟶ X)
-      [IsClosedImmersion (T.scheme.map i).left],
-      T.pushforward hZ hX i (1 : H Z) =
-        T.cycleClass X (cyclePushforward i (1 : CHgrade Z 0)))
-    {X Y : V} {d e : ℕ} (hX : T.IsNonemptyEquidimensional X d)
-    (hY : T.IsNonemptyEquidimensional Y e) (f : X ⟶ Y) (alpha : CH X) :
-    T.pushforward hX hY f (T.cycleClass X alpha) =
-      T.cycleClass Y (cyclePushforward f alpha) := by
-  have hdiagonal : T.HasDiagonalClassRelation := inferInstance
-  sorry
-
 end WeilCohomology.SchemePreWeilTheory

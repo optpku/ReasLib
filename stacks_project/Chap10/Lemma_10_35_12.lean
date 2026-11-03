@@ -21,9 +21,6 @@ is Jacobson.
 -/
 
 /- Lemma 10.35.12 (1): algebraicity of maximal-ideal residue fields after scalar extension. -/
-@[stacks 046V "(1), algebraic residue fields"]
-#check @Algebra.IsAlgebraic.residueField_tensorProduct_of_cardinalMk_lt
 
 /- Lemma 10.35.12 (2): the Jacobson-ring conclusion after scalar extension. -/
-@[stacks 046V "(2), Jacobson scalar extension"]
-#check @IsJacobsonRing.tensorProduct_of_cardinalMk_lt
+

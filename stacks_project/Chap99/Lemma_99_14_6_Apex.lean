@@ -18,7 +18,3 @@ open CategoryTheory CategoryTheory.Limits
 
 universe u
 
-#check (AlgebraicGeometry.Polarized.twoFibreProduct :
-  AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProperGroupoids
-      (⊤_ AlgebraicGeometry.Scheme.{u}) →
-    AlgebraicGeometry.GroupoidsOver (⊤_ AlgebraicGeometry.Scheme.{u}))

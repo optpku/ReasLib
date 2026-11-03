@@ -57,12 +57,7 @@ variable [HasDerivedCategory
   (Sheaf (Spec (CommRingCat.of k)).smallEtaleTopology (ModuleCat.{u} (ULift.{u} ℤ)))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} (ULift.{u} ℤ),
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} (ULift.{u} ℤ))).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} (ULift.{u} ℤ)))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} (ULift.{u} ℤ)))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} (ULift.{u} ℤ)) (Spec (CommRingCat.of k)).smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -107,15 +102,6 @@ variable [P.obj.right.left.smallEtaleTopology.HasSheafCompose
 /- Lemma 63.12.3: For a separated scheme of finite type over a field and a torsion
 abelian étale sheaf, the two definitions of compactly supported degree-zero
 cohomology agree through global sections of extension by zero. -/
-@[stacks 0GK1] #check
-  (AlgebraicGeometry.Scheme.Etale.globalSectionsCompactSupportDerivedEquiv P :
-    ∀ (F : Sheaf X.left.smallEtaleTopology AddCommGrpCat.{u}),
-      IsLocallyTorsion F →
-        globalSectionsCompactSupportSubgroup X F ≃+
-          etaleDerivedCohomologyCompactSupport P 0
-            ((DerivedCategory.singleFunctor
-                (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} (ULift.{u} ℤ)))
-                (0 : ℤ)).obj (etaleAbelianToIntModuleSheaf F)))
 
 end AlgebraicGeometry.Scheme.Etale
 

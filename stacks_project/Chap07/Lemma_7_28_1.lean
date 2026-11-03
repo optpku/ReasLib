@@ -26,12 +26,5 @@ namespace CategoryTheory
 functor `u : D ⥤ C` and `V : D`, the induced functor `Over.post u` defines the
 morphism between the slice sites.  Its direct and inverse images commute with
 the localization functors. -/
-@[stacks 03CF] #check @IsMorphismOfSites.overPost
-
-@[stacks 03CF] #check @Functor.sheafPushforwardOverPost
-
-@[stacks 03CF] #check @Functor.sheafPushforwardOverPostComp
-
-@[stacks 03CF] #check @Functor.Localized.inverseImageOverPullback
 
 end CategoryTheory

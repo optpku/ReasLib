@@ -39,11 +39,6 @@ instance hasLeftKanExtension_of_isLeftAdjoint
     L.HasLeftKanExtension F :=
   (mkInitialOfLeftAdjoint _ ((Adjunction.ofIsLeftAdjoint L).whiskerLeft B) F).hasInitial
 
-/-- Every coefficient functor preserves left Kan extensions along a left adjoint. -/
-instance preservesLeftKanExtensions_of_isLeftAdjoint
-    (L : A ⥤ C) [L.IsLeftAdjoint] (G : B ⥤ D) :
-    G.PreservesLeftKanExtensions L := sorry
-
 end CategoryTheory.Functor
 
 -- These instances contain only universal-property proofs; they own no Kan-extension data.

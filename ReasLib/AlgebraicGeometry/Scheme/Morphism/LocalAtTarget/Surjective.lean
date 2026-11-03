@@ -18,11 +18,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.Surjective
 
-/-- Surjectivity of scheme morphisms is local on the target for the fpqc
-precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.Surjective : MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.Surjective

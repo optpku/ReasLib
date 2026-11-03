@@ -31,18 +31,4 @@ namespace AlgebraicGeometry.RingedSpace.InternalHom
 
 variable {X : RingedSpace.{u}}
 
-/-- Internal Hom from a finitely presented module on a ringed space admits a local finite-kernel
-presentation by copies of the target. -/
-@[stacks 01CQ "local kernel on a ringed space"]
-theorem finiteKernelIsLocal (F G : X.Modules)
-    [F.IsFinitePresentation] :
-    SheafOfModules.RingedSite.FiniteKernel.IsLocal G ((ihom F).obj G) := sorry
-
-/-- Internal Hom from a finitely presented module to a coherent module on a ringed space is
-coherent. -/
-@[stacks 01CQ "coherence on a ringed space"]
-theorem isCoherent (F G : X.Modules)
-    [F.IsFinitePresentation] [G.IsCoherent] :
-    ((ihom F).obj G).IsCoherent := sorry
-
 end AlgebraicGeometry.RingedSpace.InternalHom

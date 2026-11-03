@@ -24,14 +24,4 @@ namespace CategoryTheory.DerivedCategory
 variable {k R : Type u} [Field k] [Ring R] [Algebra k R]
   [FiniteDimensional k (Rᵐᵒᵖ)] [IsFiniteGlobalDimensionRing (Rᵐᵒᵖ)]
 
-/-- For a finite-dimensional finite-global-dimension algebra, finite total homology dimension is
-equivalent to compactness in the derived category of right modules. -/
-theorem finiteTotalDimension_iff_isCompactObject
-    (K : DerivedCategory (ModuleCat (Rᵐᵒᵖ))) :
-    GradedObject.FiniteTotalDimension
-        (fun i : ℤ ↦
-          (ModuleCat.restrictScalars (algebraMap k (Rᵐᵒᵖ))).obj
-            ((DerivedCategory.homologyFunctor (ModuleCat (Rᵐᵒᵖ)) i).obj K)) ↔
-      IsCompactObject K := sorry
-
 end CategoryTheory.DerivedCategory

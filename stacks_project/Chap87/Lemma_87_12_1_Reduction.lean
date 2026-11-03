@@ -11,13 +11,4 @@ open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry
 open AlgebraicGeometry.ChosenBigFppfSite
 universe u v
-#check (AlgebraicGeometry.IsFormalAlgebraicSpace.reduction : ∀ {𝒮 : ChosenBigFppfSite.{u,v}} {S : 𝒮.carrier}
- [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
- [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
- (X : Sheaf (𝒮.bigTopology S) (Type (max u v))) [AlgebraicGeometry.IsFormalAlgebraicSpace X],
- Sheaf (𝒮.bigTopology S) (Type (max u v)))
-#check (AlgebraicGeometry.IsFormalAlgebraicSpace.reductionι : ∀ {𝒮 : ChosenBigFppfSite.{u,v}} {S : 𝒮.carrier}
- [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
- [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
- (X : Sheaf (𝒮.bigTopology S) (Type (max u v))) [AlgebraicGeometry.IsFormalAlgebraicSpace X],
- AlgebraicGeometry.IsFormalAlgebraicSpace.reduction X ⟶ X)
+

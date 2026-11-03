@@ -23,11 +23,3 @@ variable {S : Scheme.{u}} {I : S.IdealSheafData}
       (S.presheaf.map (homOfLE (S.basicOpen_le f)).op).hom}
   {X : Scheme.{u}} {x₀ : X ⟶ I.subscheme}
 
-#check (CrystallineModuleSheaf.restrict : ∀ (F : SheafOfModules (structureSheaf (S := S) (I := I) (γ := γ)
-      (h_compatible := h_compatible) (X := X) (x₀ := x₀))),
-    ModuleSheaf (RelativeCRIS S I γ h_compatible X x₀) (fun A => A.1.thickening) (fun {A B} (f : A ⟶ B) => f.thickening))
-
-#check (CrystallineModuleSheaf.CrisModuleSheaf.restrict : ∀ (F : SheafOfModules (smallStructureSheaf (S := S) (I := I) (γ := γ)
-      (h_compatible := h_compatible) (X := X) (x₀ := x₀))),
-    CrisModuleSheaf S I γ h_compatible X x₀)
-

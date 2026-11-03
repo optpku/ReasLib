@@ -104,12 +104,6 @@ noncomputable def adjoinStage_emb (i : Fin (n + 1))
     adjoinStage F α i →ₐ[F] L :=
   (successiveRootData F α i β).2 hβ
 
-/-- The finite-generator stage embedding is independent of the proof of its root condition. -/
-theorem adjoinStage_emb_congr {i : Fin (n + 1)} {β : Fin n → L}
-    {hβ hβ' : IsSuccessiveRootTupleUpTo F α i β} :
-    adjoinStage_emb F α i β hβ =
-      adjoinStage_emb F α i β hβ' := sorry
-
 /-- The root condition imposed at one successor stage after its preceding embedding has been
 constructed. -/
 def IsRootAtStage (i : Fin n) (β : Fin n → L) : Prop :=
@@ -117,40 +111,14 @@ def IsRootAtStage (i : Fin n) (β : Fin n → L) : Prop :=
     ((minpoly (adjoinStage F α i.castSucc) (α i)).map
       (adjoinStage_emb F α i.castSucc β hβ).toRingHom).IsRoot (β i)
 
-/-- The initial accumulated root condition is vacuous. -/
-@[simp]
-theorem isSuccessiveRootTupleUpTo_zero (β : Fin n → L) :
-    IsSuccessiveRootTupleUpTo F α 0 β := sorry
-
-/-- The successor accumulated root condition consists of the preceding condition and the next
-transported minimal-polynomial root condition. -/
-theorem isSuccessiveRootTupleUpTo_succ_iff (i : Fin n) (β : Fin n → L) :
-    IsSuccessiveRootTupleUpTo F α i.succ β ↔
-      IsSuccessiveRootTupleUpTo F α i.castSucc β ∧
-        IsRootAtStage F α i β := sorry
-
 /-- A tuple satisfies the successive-root conditions when it satisfies the accumulated condition
 at the full finite-generator stage. -/
 abbrev IsSuccessiveRootTuple (β : Fin n → L) : Prop :=
   IsSuccessiveRootTupleUpTo F α (Fin.last n) β
 
-/-- Evaluating an `F`-algebra homomorphism on the generator tuple satisfies the successive-root
-conditions. -/
-theorem algHom_isSuccessiveRootTuple (φ : K →ₐ[F] L) :
-    IsSuccessiveRootTuple F α (φ ∘ α) := sorry
-
 /-- Evaluation of an `F`-algebra homomorphism on a finite generator tuple. -/
 def algHom_genTuple (φ : K →ₐ[F] L) : Fin n → L :=
   φ ∘ α
-
-/-- Lemma 9.12.8 (Tag 09H7): when a finite generator tuple spans `K/F`, evaluation identifies
-`F`-algebra homomorphisms `K → L` with tuples satisfying the successive-root conditions. -/
-theorem algHom_successiveRootTuple_bijective
-    (hα : adjoinStage F α (Fin.last n) = ⊤) :
-    Function.Bijective
-      (fun φ : K →ₐ[F] L ↦
-        (⟨algHom_genTuple F α φ, algHom_isSuccessiveRootTuple F α φ⟩ :
-          {β : Fin n → L // IsSuccessiveRootTuple F α β})) := sorry
 
 end
 

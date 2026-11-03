@@ -34,23 +34,4 @@ variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
 variable {P : SimplicialObject (CommAlgCat.{u} A)}
 variable (ε : P ⟶ (const (CommAlgCat.{u} A)).obj (CommAlgCat.of A B))
 
-/-- The cotangent complex of an algebra is isomorphic in its derived category to evaluation
-of the presheaf of scalar-extended Kähler differentials on any polynomial simplicial
-resolution. -/
-@[stacks 08QI]
-theorem cotangentComplex_iso_eval
-    [HasColimitsOfShape (PolynomialSite A B)ᵒᵖ (ModuleCat.{u} B)]
-    [HasDerivedCategory.{q'} (ModuleCat.{u} B)]
-    [HasDerivedCategory.{q} ((PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B)]
-    [Functor.HasLeftDerivedFunctor
-      (categoryOverPointColimitToDerived (PolynomialSite A B) (ModuleCat.{u} B))
-      (HomotopyCategory.quasiIso ((PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B)
-        (ComplexShape.up ℤ))]
-    [IsResolution ε] :
-    IsIsomorphic
-      (DerivedCategory.Q.obj (Algebra.cotangentComplex A B))
-      ((CosimplicialObject.Evaluation.toDerived (ModuleCat.{u} B)
-          (IsResolution.asCosimplicial ε)).obj (omegaSheaf A B)) :=
-  sorry
-
 end Algebra.CotangentComplex

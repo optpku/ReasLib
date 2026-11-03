@@ -21,7 +21,3 @@ are smooth morphisms of algebraic spaces. -/
 @[stacks 04TH] #check (AlgebraicGeometry.GroupoidAlgebraicSpace.Smooth :
   ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}, GroupoidAlgebraicSpace B → Prop)
 
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.Smooth.iff :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B),
-    GroupoidAlgebraicSpace.Smooth G ↔
-      AlgebraicSpace.Smooth G.s.left ∧ AlgebraicSpace.Smooth G.t.left)

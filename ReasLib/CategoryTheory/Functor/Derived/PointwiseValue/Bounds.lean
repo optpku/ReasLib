@@ -33,33 +33,7 @@ variable {A : Type uA} {B : Type uB}
   [Abelian A] [Abelian B] [HasDerivedCategory.{w} B]
   (F : A ⥤ B) [F.Additive]
 
-/-- Stacks 05TC (1): a pointwise right-derived value preserves a lower cohomological bound. -/
-@[stacks 05TC]
-theorem isGE
-    (K : CochainComplex A ℤ) (a : ℤ) (hK : K.IsGE a)
-    [(Functor.Homotopy.toDerived F).HasPointwiseRightDerivedFunctorAt
-      (HomotopyCategory.quasiIso A (up ℤ))
-      ((HomotopyCategory.quotient A (up ℤ)).obj K)] :
-    (CategoryTheory.Functor.RightDerived.Value.obj (Functor.Homotopy.toDerived F) (HomotopyCategory.quasiIso A (up ℤ))
-      ((HomotopyCategory.quotient A (up ℤ)).obj K)).IsGE a := sorry
-
 namespace TruncLE
-
-/-- Stacks 05TC (2): upper truncation induces an isomorphism on pointwise right-derived
-cohomology in every retained degree. -/
-@[stacks 05TC]
-theorem homologyMap_isIso
-    (K : CochainComplex A ℤ) (a i : ℤ) (hi : i ≤ a)
-    [(Functor.Homotopy.toDerived F).HasPointwiseRightDerivedFunctorAt
-      (HomotopyCategory.quasiIso A (up ℤ))
-      ((HomotopyCategory.quotient A (up ℤ)).obj K)]
-    [(Functor.Homotopy.toDerived F).HasPointwiseRightDerivedFunctorAt
-      (HomotopyCategory.quasiIso A (up ℤ))
-      ((HomotopyCategory.quotient A (up ℤ)).obj (K.truncLE a))] :
-    IsIso
-      ((DerivedCategory.homologyFunctor B i).map
-        (CategoryTheory.Functor.RightDerived.Value.map (Functor.Homotopy.toDerived F) (HomotopyCategory.quasiIso A (up ℤ))
-          ((HomotopyCategory.quotient A (up ℤ)).map (K.ιTruncLE a)))) := sorry
 
 end TruncLE
 

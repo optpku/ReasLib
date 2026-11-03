@@ -29,35 +29,4 @@ namespace CochainComplex.BerthelotOgus.Nat.Reduction.Decomposition
 
 variable {A : Type u} [CommRing A]
 
-/-- In a fixed degree, a derived isomorphism preserves the decomposition ideal as soon as the
-determinantal ideal on one representative is principal. -/
-theorem degreeIdeal_eq_of_isIsomorphic_at
-    (f : A) (hf : f ∈ nonZeroDivisors A)
-    (K L : CochainComplex (ModuleCat A) ℕ)
-    [CochainComplex.Nat.IsTermwiseFiniteFree K]
-    [CochainComplex.Nat.IsTermwiseFiniteFree L]
-    (hK : CochainComplex.Nat.IsBoundedAbove K)
-    (hL : CochainComplex.Nat.IsBoundedAbove L)
-    (hKL : IsIsomorphic
-      ((CochainComplex.Nat.toDerived (ModuleCat A)).obj K)
-      ((CochainComplex.Nat.toDerived (ModuleCat A)).obj L))
-    (i : ℕ) (hI : (etaDeterminantalIdeal f K i).IsPrincipal) :
-    degreeIdeal f K i = degreeIdeal f L i := sorry
-
-/-- The nonnegative extension-by-zero specialization of derived invariance for degreewise eta
-decomposition ideals. -/
-@[stacks 0GSW "nonnegative specialization of eta decomposition invariance"]
-theorem degreeIdeal_eq_of_isIsomorphic
-    (f : A) (hf : f ∈ nonZeroDivisors A)
-    (K L : CochainComplex (ModuleCat A) ℕ)
-    [CochainComplex.Nat.IsTermwiseFiniteFree K]
-    [CochainComplex.Nat.IsTermwiseFiniteFree L]
-    (hK : CochainComplex.Nat.IsBoundedAbove K)
-    (hL : CochainComplex.Nat.IsBoundedAbove L)
-    (hKL : IsIsomorphic
-      ((CochainComplex.Nat.toDerived (ModuleCat A)).obj K)
-      ((CochainComplex.Nat.toDerived (ModuleCat A)).obj L))
-    (hI : ∀ j : ℕ, (etaDeterminantalIdeal f K j).IsPrincipal)
-    (i : ℕ) : degreeIdeal f K i = degreeIdeal f L i := sorry
-
 end CochainComplex.BerthelotOgus.Nat.Reduction.Decomposition

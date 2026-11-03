@@ -115,43 +115,6 @@ def finerSheaf
     Sheaf (τ.over X) AddCommGrpCat.{max u v} :=
   ⟨ℱ.1, h.isSheaf_for_finer_topology hℱ⟩
 
-/-- The underlying presheaf of `finerSheaf` is the original coefficient presheaf. -/
-@[simp]
-theorem coe_finerSheaf
-    (h : Situation τ τ' P A')
-    {X : C} {ℱ : Sheaf (τ'.over X) AddCommGrpCat.{max u v}} (hℱ : A' X ℱ) :
-    (h.finerSheaf hℱ).1 = ℱ.1 := sorry
-
-/-- A coefficient sheaf already satisfying the finer topology's sheaf condition agrees with its
-canonical topology-comparison inverse image.  This concrete `Iso` is the reusable root; the
-`IsIsomorphic` theorem below is only its proposition-level compatibility view. -/
-@[stacks 0EZ3 "selected finer sheaf as topology-comparison inverse image"]
-noncomputable def finerSheafIsoPullback
-    (h : Situation τ τ' P A') (hle : τ' ≤ τ) {X : C}
-    [HasWeakSheafify (τ.over X) AddCommGrpCat.{max u v}]
-    {ℱ : Sheaf (τ'.over X) AddCommGrpCat.{max u v}} (hℱ : A' X ℱ) :
-    h.finerSheaf hℱ ≅ (comparisonTopologyPullbackAb hle X).obj ℱ :=
-  (comparisonTopologyPullbackIsoOfIsSheaf
-    AddCommGrpCat.{max u v} hle X ℱ (h.isSheaf_for_finer_topology hℱ)).symm
-
-/-- Proposition-level view of `finerSheafIsoPullback`. -/
-@[stacks 0EZ3 "finer-topology sheaf as topology-comparison inverse image"]
-theorem finerSheaf_isomorphic_pullback
-    (h : Situation τ τ' P A') (hle : τ' ≤ τ) {X : C}
-    [HasWeakSheafify (τ.over X) AddCommGrpCat.{max u v}]
-    {ℱ : Sheaf (τ'.over X) AddCommGrpCat.{max u v}} (hℱ : A' X ℱ) :
-    IsIsomorphic (h.finerSheaf hℱ)
-      ((comparisonTopologyPullbackAb hle X).obj ℱ) := sorry
-
-/-- The comparison-adjunction unit is invertible on coefficients selected by a comparison
-situation. -/
-@[stacks 0EZ3 "comparison unit on selected coefficients"]
-theorem unit_isIso
-    (h : Situation τ τ' P A') (hle : τ' ≤ τ) {X : C}
-    [HasWeakSheafify (τ.over X) AddCommGrpCat.{max u v}]
-    {ℱ : Sheaf (τ'.over X) AddCommGrpCat.{max u v}} (hℱ : A' X ℱ) :
-    IsIso ((comparisonTopologyAdjunction AddCommGrpCat.{max u v} hle X).unit.app ℱ) := sorry
-
 variable [∀ X : C, HasSheafify (τ.over X) AddCommGrpCat.{max u v}]
 variable [∀ X : C, HasExt (Sheaf (τ.over X) AddCommGrpCat.{max u v})]
 
@@ -183,41 +146,7 @@ end Situation
 
 variable {τ τ' : GrothendieckTopology C}
 
-/-- The coefficient object property obtained by pulling `A'_X` back along `ε_{X,*}`. -/
-@[stacks 0EZ9]
-def objectProperty
-    (hle : τ' ≤ τ)
-    (A' : ∀ X : C,
-      ObjectProperty (Sheaf (τ'.over X) AddCommGrpCat.{max u v}))
-    (X : C) :
-    ObjectProperty (Sheaf (τ.over X) AddCommGrpCat.{max u v}) :=
-  (A' X).inverseImage (comparisonTopologyPushforwardAb hle X)
-
-/-- Membership in `TopologyComparison.objectProperty` is membership after `ε_{X,*}`. -/
-@[stacks 0EZ9]
-theorem objectProperty_mem_iff
-    (hle : τ' ≤ τ)
-    (A' : ∀ X : C,
-      ObjectProperty (Sheaf (τ'.over X) AddCommGrpCat.{max u v}))
-    {X : C} {ℱ : Sheaf (τ.over X) AddCommGrpCat.{max u v}} :
-    objectProperty hle A' X ℱ ↔
-      A' X ((comparisonTopologyPushforwardAb hle X).obj ℱ) := sorry
-
-/-- Pullback along a morphism of the site preserves the coefficient property induced from a
-topology-comparison situation. -/
-@[stacks 0EZ9 "comparison coefficient property is stable under pullback"]
-theorem objectProperty_le_pullback
-    {τ τ' : GrothendieckTopology C} {P : MorphismProperty C}
-    {A' : ∀ X : C,
-      ObjectProperty (Sheaf (τ'.over X) AddCommGrpCat.{max u v})}
-    (h : Situation τ τ' P A') (hle : τ' ≤ τ)
-    {X Y : C} (f : X ⟶ Y) :
-    objectProperty hle A' Y ≤
-      (objectProperty hle A' X).inverseImage
-        (τ.overMapPullback AddCommGrpCat.{max u v} f) := sorry
-
 /- Source-facing notation for `A_X = ε_{X,*}^{-1}(A'_X)`. -/
-scoped notation "A[" hle ", " A' "]_(" X ")" => objectProperty hle A' X
 
 end TopologyComparison
 

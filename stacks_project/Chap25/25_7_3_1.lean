@@ -24,11 +24,5 @@ variable (k n : ℕ) [SimplicialObject.Truncated.HasCoskeletons C n] (T : C)
 the product of T indexed by maps [k] → [q]. The displayed map is the degree-(n+1)
 component of the canonical unit into coskₙ skₙ Hom(C[k], T).
 The source uses this construction in SR(C, X), which has finite limits. -/
-@[stacks 0B16 "canonical costandard-power coskeleton-unit map"] #check
-  (SimplicialObject.CostandardPower.unitComponent k n T :
-    (SimplicialObject.CostandardPower.object k T).obj (op ⦋n + 1⦌) ⟶
-      ((SimplicialObject.Truncated.cosk n).obj
-        ((SimplicialObject.truncation n).obj
-          (SimplicialObject.CostandardPower.object k T))).obj (op ⦋n + 1⦌))
 
 end CategoryTheory

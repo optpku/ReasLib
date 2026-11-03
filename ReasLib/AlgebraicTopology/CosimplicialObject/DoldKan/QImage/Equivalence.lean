@@ -30,15 +30,4 @@ namespace CategoryTheory.CosimplicialObject.DoldKan.degenerate.normalized
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
-/-- The canonical normalized image quotient realizes the cosimplicial Dold--Kan equivalence. -/
-@[stacks 019I "canonical normalized image quotient equivalence"]
-noncomputable def equivalence : CosimplicialObject A ≌ CochainComplex A ℕ :=
-  (normalizedMooreCochainComplex.equivalence (A := A)).changeFunctor
-    (moore.natIso (A := A))
-
-/-- The canonical normalized image quotient functor is an equivalence. -/
-@[instance, stacks 019I "canonical normalized image quotient is an equivalence"]
-theorem functor.isEquivalence :
-    (functor (A := A)).IsEquivalence := sorry
-
 end CategoryTheory.CosimplicialObject.DoldKan.degenerate.normalized

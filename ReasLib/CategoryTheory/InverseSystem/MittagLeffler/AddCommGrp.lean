@@ -30,28 +30,10 @@ namespace CategoryTheory.SequentialInverseSystem
 
 namespace IsMittagLeffler
 
-/-- The image-stabilization condition on a sequential inverse system of abelian groups is
-equivalent to mathlib's eventual-range Mittag-Leffler condition on its underlying type-valued
-diagram. -/
-theorem iff_forget (F : SequentialInverseSystem AddCommGrpCat.{v}) :
-    SequentialInverseSystem.IsMittagLeffler F ↔
-      Functor.IsMittagLeffler (F ⋙ forget AddCommGrpCat.{v}) := sorry
-
 end IsMittagLeffler
 
 end CategoryTheory.SequentialInverseSystem
 
 namespace CategoryTheory.SequentialInverseSystem.IsMittagLeffler
-
-/-- Lemma 15.87.14 (Emmanouil) [0CQA]: a sequential inverse system of abelian groups is
-Mittag-Leffler exactly when both its canonical Milnor cokernel and that of its stagewise
-countable coproduct vanish. These are the neutral `Milnor.ProductCone.canonicalR1` models of
-the first derived inverse limits. -/
-@[stacks 0CQA]
-theorem iff_r1Vanishing_of_countableCoproduct
-    (A : SequentialInverseSystem AddCommGrpCat.{v}) :
-    A.IsMittagLeffler ↔
-      IsZero (Milnor.ProductCone.canonicalR1 A) ∧
-        IsZero (Milnor.ProductCone.canonicalR1 A.countableCoproduct) := sorry
 
 end CategoryTheory.SequentialInverseSystem.IsMittagLeffler

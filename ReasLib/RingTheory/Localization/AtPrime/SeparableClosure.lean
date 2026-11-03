@@ -27,13 +27,4 @@ universe u v
 
 namespace Localization.AtPrime
 
-/-- If `K` is a separable closure of `κ(p)`, the canonical residue map of
-`Rₚ` to `K` is a map-oriented separable closure. -/
-@[stacks 04GW "separable closure of a prime-local residue field"]
-theorem residueMapOfAlgebra_isSepClosure
-    {R : Type u} [CommRing R] (p : Ideal R) [p.IsPrime]
-    {K : Type v} [Field K] [Algebra p.ResidueField K]
-    [IsSepClosure p.ResidueField K] :
-    RingHom.IsSepClosure (residueMapOfAlgebra (K := K) p) := sorry
-
 end Localization.AtPrime

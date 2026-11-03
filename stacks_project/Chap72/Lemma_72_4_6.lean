@@ -25,9 +25,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 72.4.6: Let `S` be a scheme. Let `X` be a normal integral algebraic space
 over `S`. Then `Γ(X, 𝒪_X)` is a normal domain. -/
-@[stacks 0BH3] #check
-  (AlgebraicGeometry.AlgebraicSpace.isNormalDomain_globalSectionsRing :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsNormal X] [IsIntegral X],
-      IsDomain (globalSectionsRing X) ∧ IsNormalRing (globalSectionsRing X))
 
 end AlgebraicGeometry.AlgebraicSpace

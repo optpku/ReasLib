@@ -19,4 +19,3 @@ tensor comparison for the horizontal pullback are supplied by the ringed-space d
 @[stacks 08I4]
 #check @CategoryTheory.Adjunction.InternalHomBaseChange.map
 
-#check @CategoryTheory.Adjunction.InternalHomBaseChange.map_spec

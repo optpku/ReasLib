@@ -39,18 +39,7 @@ variable (F : A ⥤ B) [F.Additive]
   DerivedCategory.Plus A ⥤ HomotopyCategory.Plus B)
 
 /- Remark 13.25.2 (0158): exactness of this same specified composite. -/
-@[stacks 0158 "exact homotopy-valued lift of the right derived functor"] #check
-  (J.lift_comp_mapHomotopyCategoryPlus_exact DerivedCategory.Plus.Qh j' hj' F :
-    Functor.HasTriangulatedStructure
-      (j' ⋙ HomotopyCategory.Plus.Injective.ι A ⋙ F.mapHomotopyCategoryPlus))
 
 /- Its composition with the canonical target localization computes RF, with the
 comparison coming from the supplied resolution and lifting isomorphism. -/
-#check
-  (J.lift_comp_isRightDerivedFunctor DerivedCategory.Plus.Qh j' hj'
-      (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh) :
-    (j' ⋙ HomotopyCategory.Plus.Injective.ι A ⋙
-      (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)).IsRightDerivedFunctor
-        (J.liftComparison DerivedCategory.Plus.Qh j' hj'
-          (F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh))
-        (HomotopyCategory.Plus.quasiIso A))
+

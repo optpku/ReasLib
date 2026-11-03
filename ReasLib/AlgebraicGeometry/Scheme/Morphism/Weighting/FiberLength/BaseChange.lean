@@ -27,23 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- The fibre-weight function of a cartesian base change of a flat, locally
-quasi-finite, locally finitely presented morphism agrees with the restriction
-of the original fibre weight. -/
-theorem fiberWeight_isPullback {X Y X' Y' : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
-    [Flat f] [LocallyQuasiFinite f] [LocallyOfFinitePresentation f]
-    [Flat f'] [LocallyQuasiFinite f'] [LocallyOfFinitePresentation f']
-    (h_cart : IsPullback g' f' f g) :
-    (fun x' : X' ↦ f.fiberWeight (g' x')) = f'.fiberWeight := sorry
-
-/-- Pointwise, the fibre weight of `f'` at `x'` equals the fibre weight of `f`
-at `g' x'`. -/
-theorem fiberWeight_isPullback_apply {X Y X' Y' : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
-    [Flat f] [LocallyQuasiFinite f] [LocallyOfFinitePresentation f]
-    [Flat f'] [LocallyQuasiFinite f'] [LocallyOfFinitePresentation f']
-    (h_cart : IsPullback g' f' f g) (x' : X') :
-    f.fiberWeight (g' x') = f'.fiberWeight x' := sorry
-
 end AlgebraicGeometry.Scheme.Hom

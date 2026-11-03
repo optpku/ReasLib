@@ -29,28 +29,4 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}} {X Y : GroupoidsOver S}
 
-#check (AlgebraicGeometry.GroupoidsOver.inverseImageStructureSheaf :
-  {S : Scheme.{u}} → {X Y : GroupoidsOver S} → (X ⟶ Y) →
-    Sheaf (inheritedFppfTopology X) RingCat.{u})
-
-#check (AlgebraicGeometry.GroupoidsOver.structureSheafIso :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y),
-    inverseImageStructureSheaf f ≅ structureSheaf X)
-
-#check (AlgebraicGeometry.GroupoidsOver.structureSheafMap :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y),
-    structureSheaf X ⟶ inverseImageStructureSheaf f)
-
-#check (AlgebraicGeometry.GroupoidsOver.structureSheafMap_isIso :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y),
-    IsIso (structureSheafMap f))
-
-#check (AlgebraicGeometry.GroupoidsOver.modulePullback :
-  {S : Scheme.{u}} → {X Y : GroupoidsOver S} → (X ⟶ Y) →
-    SheafOfModules.{u} (structureSheaf Y) ⥤ SheafOfModules.{u} (structureSheaf X))
-
-#check (AlgebraicGeometry.GroupoidsOver.modulePullback_eq :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y),
-    modulePullback f = SheafOfModules.pushforward (structureSheafMap f))
-
 end AlgebraicGeometry.GroupoidsOver

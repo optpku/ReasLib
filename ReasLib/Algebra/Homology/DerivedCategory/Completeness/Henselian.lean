@@ -27,11 +27,4 @@ namespace ModuleCat.IsDerivedCompleteWithRespectTo
 
 variable {A : Type u} [CommRing A] {I : Ideal A}
 
-/-- Lemma 15.94.10 (Stacks `0G3H`): a ring derived complete with respect to `I` forms a
-Henselian pair with `I`. -/
-@[stacks 0G3H "derived completeness gives a Henselian pair"]
-theorem henselianRing
-    (hA : (ModuleCat.of A A).IsDerivedCompleteWithRespectTo I) :
-    HenselianRing A I := sorry
-
 end ModuleCat.IsDerivedCompleteWithRespectTo

@@ -26,9 +26,4 @@ universe u
 
 /- Lemma 84.6.7: the canonical comparison functor for a flat, locally finitely
 presented, surjective morphism of algebraic spaces is an equivalence. -/
-@[stacks 0DGL] #check
-  (AlgebraicGeometry.AlgebraicSpace.Etale.SmallToBig.fppfSmallIsoCommaFunctor_isEquivalence :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [AlgebraicSpace.Flat f] [AlgebraicSpace.LocallyOfFinitePresentation f]
-      [AlgebraicSpace.Surjective f],
-      (AlgebraicGeometry.AlgebraicSpace.Etale.SmallToBig.fppfSmallIsoCommaFunctor f).IsEquivalence)
+

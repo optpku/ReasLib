@@ -25,16 +25,4 @@ section
 
 variable {I : Type u} [Category.{v} I] [IsCofiltered I]
 
-/-- An inclusion between pullbacks of a constructibly closed set and a constructibly open set
-holds on the inverse limit exactly when it holds after one transition to the chosen stage. -/
-@[stacks 0A2X]
-theorem limit_projection_preimage_subset_iff_exists_stage_preimage_subset
-    {X : I ⥤ TopCat.{max u v}} [∀ j : I, SpectralSpace (X.obj j)]
-    {i : I} {E F : Set (X.obj i)}
-    (hX : ∀ ⦃j k : I⦄ (a : j ⟶ k), IsSpectralMap (X.map a))
-    (hE : IsClosed[constructibleTopology (X.obj i)] E)
-    (hF : IsOpen[constructibleTopology (X.obj i)] F) :
-    (limit.π X i) ⁻¹' E ⊆ (limit.π X i) ⁻¹' F ↔
-      ∃ (j : I) (a : j ⟶ i), (X.map a) ⁻¹' E ⊆ (X.map a) ⁻¹' F := sorry
-
 end

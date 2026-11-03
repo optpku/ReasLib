@@ -20,14 +20,4 @@ open CategoryTheory Opposite
 the comparison through `δ₂⁰` followed by the comparison through `δ₂²` equals
 the comparison through `δ₂¹`.
 -/
-@[stacks 08WX] #check
-  (CategoryTheory.Pseudofunctor.DescentData.iso_trans :
-    ∀ {C : Type uC} [Category.{vC} C]
-      {F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{vF, uF}}
-      {ι : Type t} {S : C} {X : ι → C} {f : ∀ i, X i ⟶ S}
-      (D : F.DescentData f) {Y : C} (q : Y ⟶ S) {i₁ i₂ i₃ : ι}
-      (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂) (f₃ : Y ⟶ X i₃)
-      (hf₁ : f₁ ≫ f i₁ = q) (hf₂ : f₂ ≫ f i₂ = q)
-      (hf₃ : f₃ ≫ f i₃ = q),
-      D.iso q f₁ f₂ hf₁ hf₂ ≪≫ D.iso q f₂ f₃ hf₂ hf₃ =
-        D.iso q f₁ f₃ hf₁ hf₃)
+

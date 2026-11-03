@@ -42,16 +42,4 @@ variable [HasLimitsOfShape ℕᵒᵖ A]
 variable [(lim : SequentialInverseSystem A ⥤ A).Additive]
 variable [HasDerivedFunctor A]
 
-/-- Stacks 091L: a stagewise pro-isomorphism remains an isomorphism after
-fixed-left derived tensoring and total right derived inverse limit, provided
-the two constituent functors preserve and invert the relevant property. -/
-@[stacks 091L]
-theorem tensorLeft_map_isIso
-    (K : DerivedCategory A)
-    [DerivedCategory.DerivedTensor.Left.Has (C := SequentialInverseSystem A)]
-    [(Pro.isomorphisms A).IsPreservedBy (tensorLeftFactor K)]
-    [Pro.Invariant A] {E D : DerivedCategory (SequentialInverseSystem A)}
-    (φ : E ⟶ D) (hφ : Pro.isomorphisms A φ) :
-    IsIso ((tensorLeft K).map φ) := sorry
-
 end CategoryTheory.DerivedLimit

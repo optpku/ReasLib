@@ -31,8 +31,3 @@ open ComplexShape
 
 noncomputable section
 
-@[stacks 0918] #check
-  CategoryTheory.SequentialInverseSystem.LimitHomology.isIso_of_r1Vanishing (n := 0)
-
-#check @CategoryTheory.SequentialInverseSystem.LimitHomology.shortExact_of_r1Vanishing
-#check @CategoryTheory.SequentialInverseSystem.LimitHomology.isIso_of_mittagLeffler

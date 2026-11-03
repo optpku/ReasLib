@@ -20,5 +20,3 @@ The source-facing tensor statement is owned by the textbook base-change leaf;
 this chapter file records the canonical recall.
 -/
 
-@[stacks 05CC "Lemma 10.66.18"]
-#check @weaklyAssociatedPrimes.BaseChange.Textbook.eq_image_comap_fractionRingBaseChange

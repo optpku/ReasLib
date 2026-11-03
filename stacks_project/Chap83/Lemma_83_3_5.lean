@@ -21,8 +21,4 @@ variable (P : PreRelation U) {φ : U ⟶ X} (hφ : P.IsInvariantHom φ) (f : X' 
 (P.baseChange hφ f).quotientSheaf ≅ pullback (toSheaf.map f.left) (P.quotientSheafFactor hφ)
 identifying U'/R' with X' ×_X U/R. For the construction of quotient sheaves, see
 Groupoids in Spaces, Section 78.19. -/
-@[stacks 0DTF] #check
-  (AlgebraicGeometry.AlgebraicSpace.PreRelation.quotientSheafBaseChangeIso P hφ f :
-    (P.baseChange hφ f).quotientSheaf ≅
-      pullback (AlgebraicGeometry.AlgebraicSpace.toSheaf.map f.left)
-        (P.quotientSheafFactor hφ))
+

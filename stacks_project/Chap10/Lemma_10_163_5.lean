@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.163.5 [stacks 033A]: canonical recall of `(R_k)` ascent along a flat
 algebra with fiberwise `(R_k)`. -/
-@[stacks 033A]
-#check @Algebra.Fiber.serreConditionR_of_flat
+

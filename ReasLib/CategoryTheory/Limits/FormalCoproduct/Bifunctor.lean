@@ -67,21 +67,6 @@ noncomputable def app (T : A ⥤ B ⥤ D) (F : Cᵒᵖ ⥤ A) (G : Cᵒᵖ ⥤ B
         (Pi.π (fun j : X.unop.I ↦
           G.obj (op (X.unop.obj j))) i))
 
-/-- Naturality of the formal-coproduct bifunctor component. -/
-@[reassoc, stacks 07MB "naturality of the formal-coproduct bifunctor component"]
-theorem app_naturality (T : A ⥤ B ⥤ D) (F : Cᵒᵖ ⥤ A) (G : Cᵒᵖ ⥤ B)
-    {X Y : (FormalCoproduct.{w} C)ᵒᵖ} (f : X ⟶ Y) :
-    (evalOp T F G).map f ≫ app T F G Y =
-      app T F G X ≫
-        ((FormalCoproduct.evalOp.{w} C D).obj (pointwise T F G)).map f := sorry
-
-/-- The formal-coproduct bifunctor comparison as a natural transformation. -/
-@[stacks 07MB "formal-coproduct bifunctor comparison"]
-noncomputable def hom (T : A ⥤ B ⥤ D) (F : Cᵒᵖ ⥤ A) (G : Cᵒᵖ ⥤ B) :
-    evalOp T F G ⟶ (FormalCoproduct.evalOp.{w} C D).obj (pointwise T F G) where
-  app X := app T F G X
-  naturality _ _ f := app_naturality T F G f
-
 end TargetProducts
 
 end CategoryTheory.Limits.FormalCoproduct.Bifunctor

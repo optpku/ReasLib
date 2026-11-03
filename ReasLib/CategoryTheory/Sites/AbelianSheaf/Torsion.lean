@@ -42,11 +42,6 @@ def IsLocallyTorsion (F : Sheaf J AddCommGrpCat.{w}) : Prop :=
 
 namespace IsLocallyTorsion
 
-/-- Sectionwise torsion implies local torsion. -/
-theorem ofSectionwise {F : Sheaf J AddCommGrpCat.{w}}
-    (hF : ∀ (U : C) (s : F.obj.obj (op U)), IsOfFinAddOrder s) :
-    F.IsLocallyTorsion := sorry
-
 end IsLocallyTorsion
 
 /-- The object property of locally torsion abelian sheaves on a site. -/
@@ -57,16 +52,7 @@ def torsion (J : GrothendieckTopology C) :
 
 namespace Torsion
 
-/-- Membership in `torsion J` is the local finite-order condition on sections. -/
-@[simp]
-theorem mem_iff (F : SiteAbelianSheafCat J) :
-    torsion J F ↔ F.IsLocallyTorsion := sorry
-
 variable [HasSheafify J AddCommGrpCat.{max u v}]
-
-/-- Torsion abelian sheaves form a Serre class. -/
-@[stacks 0DD7 "torsion abelian sheaves form a Serre class", instance]
-theorem isSerre : (torsion J).IsSerreClass := sorry
 
 end Torsion
 

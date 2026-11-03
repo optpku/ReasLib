@@ -23,10 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion
 
-/-- Closed immersions of algebraic spaces are stable under arbitrary base change. -/
-instance isStableUnderBaseChange {S : Scheme.{u}} :
-    MorphismProperty.IsStableUnderBaseChange
-      (@AlgebraicSpace.IsClosedImmersion S : MorphismProperty (AlgebraicSpace S)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion

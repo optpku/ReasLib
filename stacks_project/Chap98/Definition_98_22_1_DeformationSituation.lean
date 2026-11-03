@@ -23,9 +23,3 @@ variable {S : Scheme.{u}} [IsLocallyNoetherian S] {X : GroupoidsOver S}
 
 #check (AlgebraicGeometry.GroupoidsOver.DeformationSituation : GroupoidsOver S → Type (u + 1))
 
-#check (AlgebraicGeometry.GroupoidsOver.DeformationSituation.kernelModule :
-  (σ : DeformationSituation X) → ModuleCat.{u} σ.carrier)
-
-#check (AlgebraicGeometry.GroupoidsOver.DeformationSituation.Hom.kernelMap :
-  ∀ {σ τ : DeformationSituation X} (f : DeformationSituation.Hom σ τ),
-    σ.kernelModule ⟶ (ModuleCat.restrictScalars f.toRingHom).obj τ.kernelModule)

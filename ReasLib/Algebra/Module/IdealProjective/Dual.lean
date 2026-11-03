@@ -29,19 +29,9 @@ variable {M : Type v} [AddCommMonoid M] [Module R M] [Module.Finite R M]
 
 namespace projectiveFactorIdeal
 
-/-- The projective-factor ideal of a finite module is contained in that of its dual. -/
-@[stacks 0G96 "projective-factor ideal under duality"]
-theorem le_dual :
-    projectiveFactorIdeal R M ≤ projectiveFactorIdeal R (Dual R M) := sorry
-
 end projectiveFactorIdeal
 
 namespace IsIdealProjective
-
-/-- Lemma 15.71.7: the dual of a finite ideal-projective module is ideal-projective. -/
-@[stacks 0G96 "duality for ideal-projective modules"]
-theorem dual {I : Ideal R} (h : IsIdealProjective I M) :
-    IsIdealProjective I (Dual R M) := sorry
 
 end IsIdealProjective
 

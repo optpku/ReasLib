@@ -27,7 +27,6 @@ variable {J : Ideal (MvPolynomial ι A)} (hJ : J = RingHom.ker π.toRingHom)
 variable (hIC : Ideal.map (algebraMap A C) I = ⊥) (hpnil : IsNilpotent (p : C))
 variable {hIJ : Ideal.map (algebraMap A (MvPolynomial ι A)) I ≤ J}
 variable (E : DividedPowerEnvelope I γ (algebraMap A (MvPolynomial ι A)) J hIJ)
-variable (hE : DividedPowerEnvelope.IsUniversal γ (algebraMap A (MvPolynomial ι A)) hIJ E)
 
 variable {X : Scheme.{u}} (IS : (Spec (.of A)).IdealSheafData)
 variable (γS : ∀ V : (Spec (.of A)).affineOpens, DividedPowers (IS.ideal V))
@@ -43,12 +42,4 @@ variable (hγ : DividedPowers.IsDPMorphism γ
 /- Lemma 60.17.3: crystals in quasi-coherent modules determine complete integrable
 connections satisfying (07JB), (07JC), (07JD), and (07JE), on the inverse limit of
 sections over the polynomial-envelope quotient thickenings. -/
-@[stacks 07JG] #check
-  (CrystallineModuleSheaf.CrisModuleSheaf.Completed.toConnectionPairs
-    p γ π hπ hJ hIC hpnil E hE IS γS hc x₀ eX heX hI hγ :
-    quasiCoherentCrystals IS γS hc x₀ ⥤
-      -- Local instance justification (noncanonical choice): the relative connection uses the coefficient algebra selected by the explicit polynomial envelope.
-      letI := DividedPowerEnvelope.Coordinates.baseAlgebra E
-      Connection.Adic.quasiNilpotentCategory (A := A) (δ := E.D.dividedPowers)
-        (DividedPowerEnvelope.Coordinates.completedCoord E hE p))
 

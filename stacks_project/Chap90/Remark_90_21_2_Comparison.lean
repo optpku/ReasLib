@@ -23,7 +23,3 @@ open CategoryTheory
 
 universe u v w
 
-#check (CategoryTheory.GroupoidInFunctors.Hom.toNatTrans :
-  {C : Type u} → [CategoryTheory.Category.{v} C] →
-    {G H : CategoryTheory.GroupoidInFunctors.{u, v, w} C} →
-      CategoryTheory.GroupoidInFunctors.Hom G H → (G.toFunctor ⟶ H.toFunctor))

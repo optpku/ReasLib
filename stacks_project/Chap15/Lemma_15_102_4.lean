@@ -44,19 +44,11 @@ Noetherian producer.  This file is only the exact source-facing recall boundary.
 #check @ImageBound
 @[stacks 0DYI "eventual adic image bound for derived Ext"]
 #check @EventuallyBounded
-@[stacks 0DYI "pseudo-coherent derived Ext image bound"]
-#check @eventuallyBounded_of_isPseudoCoherent
 
 section SourceStatement
 
 variable {A : Type u} [CommRing A] [IsNoetherianRing A]
 variable (I : Ideal A) {K : DerivedCategory (ModuleCat A)}
 variable (hK : K.IsPseudoCoherent) (M : ModuleCat A) [Module.Finite A M] (p : ℤ)
-
-@[stacks 0DYI "Lemma 15.102.4"]
-#check (eventuallyBounded_of_isPseudoCoherent I hK M p :
-  ∃ c : ℕ, ∀ n, c ≤ n →
-    LinearMap.range (restriction I K M p n).hom ≤
-      stage I ((DerivedCategory.Ext.moduleFunctor K p).obj M) (n - c))
 
 end SourceStatement

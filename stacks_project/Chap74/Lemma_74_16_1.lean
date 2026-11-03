@@ -19,9 +19,4 @@ variable (S : Scheme.{u})
 
 /- Lemma 74.16.1: the property `P(f)` given by “`f` is locally of finite
 presentation” is fppf local on the source. -/
-@[stacks 06EV] #check
-  (AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation.isLocalAtSourceFppf :
-    MorphismProperty.IsLocalAtSource
-      (@AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation S :
-        MorphismProperty (AlgebraicSpace S))
-      (AlgebraicGeometry.AlgebraicSpace.fppfPrecoverage S))
+

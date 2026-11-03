@@ -25,18 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.StandardTopology.Big
 
-/-- Pullback along a scheme morphism is a morphism between the corresponding
-standard big sites equipped with the same standard topology. -/
-theorem pullback_isMorphismOfSites (τ : StandardTopology)
-    {S T : Scheme.{u}} (f : T ⟶ S) :
-    IsMorphismOfSites (τ.overTopology S) (τ.overTopology T)
-      (Over.pullback f) := sorry
-
-/-- The morphism of standard big ringed sites induced by pullback along a
-scheme morphism. -/
-noncomputable def pullbackRingedHom (τ : StandardTopology)
-    {S T : Scheme.{u}} (f : T ⟶ S) :
-    RingedSite.Hom (ringedSite τ T) (ringedSite τ S) :=
-  @ringedHom S T τ τ f (pullback_isMorphismOfSites τ f)
-
 end AlgebraicGeometry.StandardTopology.Big

@@ -18,19 +18,3 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.instAbelian :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X], Abelian (QCoh X))
-
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.inclusion_preservesFiniteColimits :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X],
-    PreservesFiniteColimits (QCoh.inclusion X))
-
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.closedUnderExtensions :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X],
-    (quasiCoherentModuleProperty X).IsClosedUnderExtensions)
-
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.isQuasicoherent_of_shortExact :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    {sc : ShortComplex (RingedSite.ModuleCat.{u} (fppfRingedSite X))},
-    sc.ShortExact → quasiCoherentModuleProperty X sc.X₁ →
-      quasiCoherentModuleProperty X sc.X₃ → quasiCoherentModuleProperty X sc.X₂)

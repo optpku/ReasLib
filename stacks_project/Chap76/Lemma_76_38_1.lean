@@ -37,20 +37,5 @@ separated étale morphism. Let `U ⊂ X` be a quasi-compact open subspace. Let
 `V(I) ∩ φ⁻¹(U) = ∅`. Then there exists a finite type quasi-coherent sheaf of
 ideals `J ⊂ 𝒪_X` such that `V(J) ∩ U = ∅`, and `φ⁻¹(J) 𝒪_W = I * I'` for some
 finite type quasi-coherent ideal `I' ⊂ 𝒪_W`. -/
-@[stacks 087B] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_finiteTypeIdeal_mul_of_etale :
-    ∀ {S : Scheme.{u}}
-    {W X : AlgebraicSpace S} [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    (φ : W ⟶ X) [QuasiCompact φ] [Separated φ] [Etale φ]
-    (U : OpenSubspace X) [IsQuasiCompact U.X] (I : IdealSubobject W)
-    [IsQuasiCoherent I] [(I : W.Modules).IsFiniteType]
-    (hI : Disjoint (ClosedSubspace.ofQuasiCoherentIdeal I).pointsSet
-      (Points.map φ ⁻¹' U.pointsSet)),
-    ∃ (J : IdealSubobject X) (_ : IsQuasiCoherent J),
-      (J : X.Modules).IsFiniteType ∧
-        Disjoint (ClosedSubspace.ofQuasiCoherentIdeal J).pointsSet U.pointsSet ∧
-          ∃ (I' : IdealSubobject W) (_ : IsQuasiCoherent I'),
-            (I' : W.Modules).IsFiniteType ∧
-              J.pullback φ = IdealSubobject.mul I I')
 
 end AlgebraicGeometry.AlgebraicSpace

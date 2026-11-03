@@ -26,6 +26,4 @@ universe u
 variable (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X]
 
 /- 31.27.5.1: the canonical comparison homomorphism `Pic(X) ⟶ Cl(X)`. -/
-@[stacks 0BE7] #check
-  (AlgebraicGeometry.Scheme.picardToWeilDivisorClassGroup X :
-    X.PicardGroup →+ AlgebraicGeometry.WeilDivisorClassGroup X)
+

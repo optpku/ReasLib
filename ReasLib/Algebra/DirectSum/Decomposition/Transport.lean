@@ -97,21 +97,4 @@ def map (𝒜 : ι → Submodule R M) [DirectSum.Decomposition 𝒜]
         DirectSum.lof_eq_of, DirectSum.of_eq_of_ne, hji] using
           (DirectSum.decompose_of_mem_ne 𝒜 hxmem hij)
 
-/-- The canonical transport equivalence sends a homogeneous source element to a direct sum whose
-matching component is its image under the equivalence.  This is the primary component API: it
-does not expose a proof-dependent local `DirectSum.Decomposition` instance. -/
-@[simp, stacks 052N "transport equivalence component formula"]
-theorem mapLinearEquiv_apply_of_mem
-    (𝒜 : ι → Submodule R M) [DirectSum.Decomposition 𝒜]
-    (e : M ≃ₗ[R] N) {i : ι} {x : M} (hx : x ∈ 𝒜 i) :
-    (((mapLinearEquiv 𝒜 e) (e x)) i : N) = e x := sorry
-
-/-- Away from its degree, the image of a homogeneous element has zero component under the
-canonical transport equivalence. -/
-@[simp, stacks 052N "transport equivalence off-component formula"]
-theorem mapLinearEquiv_apply_of_mem_ne
-    (𝒜 : ι → Submodule R M) [DirectSum.Decomposition 𝒜]
-    (e : M ≃ₗ[R] N) {i j : ι} {x : M} (hx : x ∈ 𝒜 i) (hij : i ≠ j) :
-    (((mapLinearEquiv 𝒜 e) (e x)) j : N) = 0 := sorry
-
 end DirectSum.Decomposition

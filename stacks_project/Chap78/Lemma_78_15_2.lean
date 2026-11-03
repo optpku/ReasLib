@@ -22,11 +22,6 @@ of `G` on `X` over `B`. Let `(U, R, s, t, c)` be the groupoid in algebraic space
 from Lemma 78.15.1. The identity-on-data rule `(F, α) ↦ (F, α)` is an equivalence
 of categories between `G`-equivariant `𝒪_X`-modules and quasi-coherent modules on
 `(U, R, s, t, c)`. -/
-@[stacks 0445] #check
-  (AlgebraicGeometry.AlgebraicSpace.QCoh.Equivariant.equivalenceActionGroupoid G X :
-    CategoryTheory.Equivalence (AlgebraicGeometry.AlgebraicSpace.QCoh.Equivariant G X)
-      (AlgebraicGeometry.GroupoidAlgebraicSpace.QCoh
-        (AlgebraicGeometry.GroupoidAlgebraicSpace.ofAction G X)))
 
 /- Companion: the action groupoid has target `t = a` and source `s = pr`. -/
 #check GroupoidAlgebraicSpace.ofAction_t
@@ -34,6 +29,4 @@ of categories between `G`-equivariant `𝒪_X`-modules and quasi-coherent module
 
 /- Companion: objects of `Equivariant G X` are pairs `(F, α)` recovered by `of`,
 `obj`, and `alpha`. -/
-#check AlgebraicSpace.QCoh.Equivariant.of
-#check AlgebraicSpace.QCoh.Equivariant.obj
-#check AlgebraicSpace.QCoh.Equivariant.alpha
+

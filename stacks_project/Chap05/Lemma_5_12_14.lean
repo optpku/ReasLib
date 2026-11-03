@@ -18,5 +18,4 @@ The compact-to-global permanence theorem is part of the reusable locally Noether
 -/
 
 /- Lemma 5.12.14: a compact locally Noetherian topological space is Noetherian. -/
-@[stacks 04ZB]
-#check @TopologicalSpace.LocallyNoetherianSpace.noetherianSpace
+

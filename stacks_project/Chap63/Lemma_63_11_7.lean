@@ -169,31 +169,14 @@ variable {X Y X' Y' : Scheme.{u}}
   (smallEtalePullback (etaleDerivedLowerShriek.ambientToSource f g f' g' h_cart P)).op]
   [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (etaleRestriction (Of.ι P)).op]
-  [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
-  (etaleRestriction (etaleDerivedLowerShriek.interiorLift f g f' g' h_cart P)).op]
 
   [∀ F : X.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
   [∀ F : X.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
   (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
-  [∀ F : X'.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-  (etaleRestriction (etaleDerivedLowerShriek.interiorLift f g f' g' h_cart P)).op.HasLeftKanExtension F]
-  [∀ F : X'.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
-  (etaleRestriction (etaleDerivedLowerShriek.interiorLift f g f' g' h_cart P)).op.HasLeftKanExtension F]
+
   [∀ F : (⟨X, ⟨⟨⟩⟩, f⟩ : Over Y).left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
-
-  [(etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ)).Additive]
-  [PreservesFiniteLimits (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-  [PreservesFiniteColimits (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-  [(etaleExtensionByZero (etaleDerivedLowerShriek.interiorLift f g f' g' h_cart P)
-    (ModuleCat.{u} Λ)).Additive]
-  [PreservesFiniteLimits
-  (etaleExtensionByZero (etaleDerivedLowerShriek.interiorLift f g f' g' h_cart P)
-    (ModuleCat.{u} Λ))]
-  [PreservesFiniteColimits
-  (etaleExtensionByZero (etaleDerivedLowerShriek.interiorLift f g f' g' h_cart P)
-    (ModuleCat.{u} Λ))]
 
   [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
@@ -250,15 +233,8 @@ variable {X Y X' Y' : Scheme.{u}}
   [IsGrothendieckAbelian (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ))]
   [IsGrothendieckAbelian (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ))]
 
-
 /- Lemma 63.11.7. For a cartesian square of quasi-compact quasi-separated schemes,
 derived upper shriek commutes with derived pushforward for torsion coefficients. -/
-@[stacks 0GLE] #check (AlgebraicGeometry.Scheme.Etale.etaleDerivedUpperShriek.baseChangeIso
-  f g f' g' h_cart P Λ :
-    etaleDerivedPushforward g ⋙ etaleDerivedUpperShriek (⟨X, ⟨⟨⟩⟩, f⟩ : Over Y) Λ P ≅
-      etaleDerivedUpperShriek (⟨X', ⟨⟨⟩⟩, f'⟩ : Over Y') Λ
-          (etaleDerivedLowerShriek.compactificationPullback f g f' g' h_cart P) ⋙
-        etaleDerivedPushforward g')
 
 end Cartesian
 

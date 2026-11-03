@@ -23,7 +23,3 @@ open CategoryTheory AlgebraicGeometry Limits
 
 universe u
 
-#check (AlgebraicGeometry.Groupoids.homCocone :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} {I : Type u} [Preorder I]
-    {D : OrderDual I ⥤ Over S} (c : Cone D) {i : I} (x y : X.p.Fiber (D.obj i)),
-    Cocone (AlgebraicGeometry.Groupoids.homFunctor x y))

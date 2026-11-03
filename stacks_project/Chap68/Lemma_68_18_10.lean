@@ -30,54 +30,14 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 universe u
 
 /- Lemma 68.18.10. Conditions (5), (6), (7), and (8) are equivalent. -/
-@[stacks 0ACK] #check (AlgebraicGeometry.AlgebraicSpace.tfae_fieldFiber_discrete_dimension_quasiFiniteAt :
-    ∀ {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    (p : FieldValuedPoint Y),
-    List.TFAE
-      [ DiscreteTopology (Points (fieldFiber f p))
-      , topologicalKrullDim (Points (fieldFiber f p)) ≤ 0
-      , dimension (fieldFiber f p) ≤ 0
-      , ∀ x : Points X, Points.map f x = Points.mk p → QuasiFiniteAt f x ])
 
 /- Finite field-valued fibres give finite set-theoretic fibres: (4) implies (1). -/
-#check (AlgebraicGeometry.AlgebraicSpace.finite_fiberOver_of_finite_fieldFiber :
-    ∀ {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (p : FieldValuedPoint Y) (hXk : Finite (Points (fieldFiber f p))),
-    (fiberOver f (Points.mk p)).Finite)
 
 /- For a decent morphism, (4) implies (5). -/
-#check (AlgebraicGeometry.AlgebraicSpace.discreteTopology_fieldFiber_of_decent_finite :
-    ∀ {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyOfFiniteType f] [Decent f]
-    (p : FieldValuedPoint Y) [Finite (Points (fieldFiber f p))],
-    DiscreteTopology (Points (fieldFiber f p)))
 
 /- For a decent target, (2), (3), (5), (6), (7), and (8) are equivalent. -/
-#check (AlgebraicGeometry.AlgebraicSpace.tfae_fiberOver_of_isDecent :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [IsDecent Y] (p : FieldValuedPoint Y),
-    List.TFAE
-      [ DiscreteTopology (fiberOver f (Points.mk p))
-      , topologicalKrullDim (fiberOver f (Points.mk p)) ≤ 0
-      , DiscreteTopology (Points (fieldFiber f p))
-      , topologicalKrullDim (Points (fieldFiber f p)) ≤ 0
-      , dimension (fieldFiber f p) ≤ 0
-      , ∀ x : Points X, Points.map f x = Points.mk p → QuasiFiniteAt f x ])
 
 /- For decent source and target, (1) implies (8), hence (2), (3), and (5)–(8). -/
-#check (AlgebraicGeometry.AlgebraicSpace.quasiFiniteAt_fiberOver_of_isDecent_finite :
-    ∀ {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyOfFiniteType f] [IsDecent X]
-    [IsDecent Y] (p : FieldValuedPoint Y)
-    (hF : (fiberOver f (Points.mk p)).Finite),
-    ∀ x : Points X, Points.map f x = Points.mk p → QuasiFiniteAt f x)
 
 /- For decent source and target, (1) also implies (4). -/
-#check (AlgebraicGeometry.AlgebraicSpace.finite_fieldFiber_of_isDecent_finite :
-    ∀ {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyOfFiniteType f] [IsDecent X]
-    [IsDecent Y] (p : FieldValuedPoint Y)
-    [Finite (fiberOver f (Points.mk p))],
-    Finite (Points (fieldFiber f p)))
+

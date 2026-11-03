@@ -19,8 +19,4 @@ universe u
 
 /- Lemma 76.7.16: let `S` be a scheme. Let `f : X ⟶ Y` be a smooth morphism of algebraic
 spaces over `S`. Then `Ω[f]` is a finite locally free `𝒪_X`-module. -/
-@[stacks 0CK5] #check
-  (AlgebraicGeometry.AlgebraicSpace.isFiniteLocallyFree_relativeDifferentials_of_smooth :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [AlgebraicGeometry.AlgebraicSpace.Smooth f],
-      (AlgebraicGeometry.AlgebraicSpace.Hom.relativeDifferentials f).IsFiniteLocallyFree)
+

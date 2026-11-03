@@ -36,10 +36,4 @@ ringed spaces. Let `ℱ'`, `𝒢'` be `𝒪_{X'}`-modules and set `ℱ = i^* ℱ
 `obstruction φ` in `Ext⁽1⁾(L(i)^* ℱ', ℐ𝒢')` whose vanishing is necessary and
 sufficient for the existence of a lift of `φ` to an `𝒪_{X'}`-linear map
 `φ' : ℱ' ⟶ 𝒢'`. -/
-@[stacks 08LK] #check
-  (AlgebraicGeometry.RingedSpace.Hom.ModuleMap.obstruction_eq_zero_iff :
-    ∀ {X X' : AlgebraicGeometry.RingedSpace.{u}} {i : X ⟶ X'}
-      [IsFirstOrderThickening i] {F' G' : X'.Modules}
-      (φ : (i^*).obj F' ⟶ (i^*).obj G'),
-      obstruction φ = 0 ↔ Nonempty (Lift F' G' φ))
 

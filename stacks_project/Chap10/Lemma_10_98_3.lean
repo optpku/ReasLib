@@ -21,8 +21,6 @@ import StacksCheckRecall
 graded modules with successive ideal-power kernels has a finite graded quotient
 realization.  The realization records the actual module, grading, quotient
 equivalences, homogeneous-piece criterion, and successor squares. -/
-@[stacks 0EKC]
-#check @AdicCompletion.Graded.Realization.nonempty
 
 @[stacks 0EKC "graded realization data"]
 #check @AdicCompletion.Graded.Realization

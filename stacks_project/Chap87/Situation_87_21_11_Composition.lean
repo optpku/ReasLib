@@ -28,28 +28,3 @@ open TopologicalRing
     [CommRing B] [TopologicalSpace B] [IsWeaklyAdmissibleRing B] [IsCountablyIndexed B],
     (B →+* A) → Prop) → Prop)
 
-#check (TopologicalRing.isStableUnderComposition_iff :
-    ∀ (P : ∀ {A B : Type u}
-    [CommRing A] [TopologicalSpace A] [IsWeaklyAdmissibleRing A] [IsCountablyIndexed A]
-    [CommRing B] [TopologicalSpace B] [IsWeaklyAdmissibleRing B] [IsCountablyIndexed B],
-    (B →+* A) → Prop),
-    IsStableUnderComposition P ↔
-      ∀ {A B C : Type u}
-        [CommRing A] [TopologicalSpace A] [IsWeaklyAdmissibleRing A] [IsCountablyIndexed A]
-        [CommRing B] [TopologicalSpace B] [IsWeaklyAdmissibleRing B] [IsCountablyIndexed B]
-        [CommRing C] [TopologicalSpace C] [IsWeaklyAdmissibleRing C] [IsCountablyIndexed C]
-        (φ : B →+* A) (ψ : C →+* B),
-        Continuous φ → Continuous ψ → P φ → P ψ → P (φ.comp ψ))
-
-#check (TopologicalRing.IsStableUnderComposition.comp :
-    ∀ (P : ∀ {A B : Type u}
-    [CommRing A] [TopologicalSpace A] [IsWeaklyAdmissibleRing A] [IsCountablyIndexed A]
-    [CommRing B] [TopologicalSpace B] [IsWeaklyAdmissibleRing B] [IsCountablyIndexed B],
-    (B →+* A) → Prop)
-    {A B C : Type u}
-    [CommRing A] [TopologicalSpace A] [IsWeaklyAdmissibleRing A] [IsCountablyIndexed A]
-    [CommRing B] [TopologicalSpace B] [IsWeaklyAdmissibleRing B] [IsCountablyIndexed B]
-    [CommRing C] [TopologicalSpace C] [IsWeaklyAdmissibleRing C] [IsCountablyIndexed C]
-    (_ : IsStableUnderComposition P) (φ : B →+* A) (ψ : C →+* B)
-    (_ : Continuous φ) (_ : Continuous ψ) (_ : P φ) (_ : P ψ),
-    P (φ.comp ψ))

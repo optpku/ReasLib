@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A quasi-compact and absolutely quasi-separated algebraic space with the resolution
-property has affine diagonal over the terminal scheme. -/
-theorem affineDiagonal_of_hasResolutionProperty {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    (hX : SheafOfModules.HasResolutionProperty (structureSheaf X)) :
-    (MorphismProperty.over (@IsAffineHom)).presheaf (diag (extendBaseTerminal X)) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -60,11 +60,6 @@ def relations : AddSubgroup (FreeAbelianGroup C) :=
   AddSubgroup.closure
     (Set.range fun T : { T : Triangle C // T ∈ distTriang C } => relation C T.1)
 
-/-- The relation of a distinguished triangle belongs to the subgroup of triangulated
-Grothendieck relations. -/
-theorem relation_mem_relations (T : Triangle C) (hT : T ∈ distTriang C) :
-    relation C T ∈ relations C := sorry
-
 end Relations
 
 end TriangulatedK0
@@ -97,17 +92,6 @@ def lift {M : Type _} [AddCommGroup M] (f : C → M)
     TriangulatedK0 C →+ M :=
   QuotientAddGroup.lift (relations C) (FreeAbelianGroup.lift f) hf
 
-/-- The homomorphism obtained from `lift` evaluates on an object class as the original
-invariant. -/
-@[simp]
-theorem lift_of {M : Type _} [AddCommGroup M] (f : C → M)
-    (hf : relations C ≤ (FreeAbelianGroup.lift f).ker) (X : C) :
-    lift f hf (of X) = f X := sorry
-
-/-- Object classes satisfy the Grothendieck relation of every distinguished triangle. -/
-theorem of_distinguished (T : Triangle C) (hT : T ∈ distTriang C) :
-    of T.obj₂ = of T.obj₁ + of T.obj₃ := sorry
-
 end UniversalProperty
 
 section Functoriality
@@ -118,37 +102,6 @@ variable {C₂ : Type u₂} [Category.{v₂} C₂] [Preadditive C₂] [HasZeroOb
   [∀ n : ℤ, Functor.Additive (shiftFunctor C₂ n)] [Pretriangulated C₂]
 variable {C₃ : Type u₃} [Category.{v₃} C₃] [Preadditive C₃] [HasZeroObject C₃] [HasShift C₃ ℤ]
   [∀ n : ℤ, Functor.Additive (shiftFunctor C₃ n)] [Pretriangulated C₃]
-
-/-- The distinguished-triangle relations in the source lie in the kernel of the raw map
-attached to an exact functor. -/
-theorem relations_le_ker_map
-    (F : C₁ ⥤ C₂) [F.CommShift ℤ] [F.IsTriangulated] :
-    relations C₁ ≤ (FreeAbelianGroup.lift (of ∘ F.obj)).ker := sorry
-
-/-- An exact functor induces a homomorphism on triangulated zeroth Grothendieck groups. -/
-@[stacks 0FCN]
-def map (F : C₁ ⥤ C₂) [F.CommShift ℤ] [F.IsTriangulated] :
-    TriangulatedK0 C₁ →+ TriangulatedK0 C₂ :=
-  lift (of ∘ F.obj) (relations_le_ker_map F)
-
-/-- The Grothendieck-group map of an exact functor sends an object class to the class of its
-image. -/
-@[simp]
-theorem map_of (F : C₁ ⥤ C₂) [F.CommShift ℤ] [F.IsTriangulated] (X : C₁) :
-    map F (of X) = of (F.obj X) := sorry
-
-/-- The Grothendieck-group map induced by the identity exact functor is the
-identity homomorphism. -/
-@[stacks 0FCN, simp]
-theorem map_id :
-    map (𝟭 C₁) = AddMonoidHom.id (TriangulatedK0 C₁) := sorry
-
-/-- Grothendieck-group maps of exact functors respect functor composition. -/
-@[stacks 0FCN, simp]
-theorem map_comp
-    (F : C₁ ⥤ C₂) (G : C₂ ⥤ C₃) [F.CommShift ℤ] [F.IsTriangulated]
-    [G.CommShift ℤ] [G.IsTriangulated] :
-    map (F ⋙ G) = (map G).comp (map F) := sorry
 
 end Functoriality
 

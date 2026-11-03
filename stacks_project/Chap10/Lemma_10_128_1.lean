@@ -21,5 +21,4 @@ import StacksCheckRecall
 Noetherian local rings. If `R` is a regular local ring, `S` is
 Cohen--Macaulay, and `dim S = dim R + dim ((maximalIdeal R).Fiber S)`, then
 `R → S` is flat.  The reusable owner has the same assumptions and conclusion. -/
-@[stacks 00R4]
-#check @RingHom.Flat.of_cohenMacaulay_of_fiber_dim
+

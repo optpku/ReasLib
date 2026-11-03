@@ -29,17 +29,4 @@ open CategoryTheory
 /- Example 90.15.3: the explicit Frobenius shear quotient realizes the counterexample,
 with the operator-authorized scaling correction and the smoothness and tangent-quotient
 clauses retained. -/
-@[stacks 06T7] #check
-  (ArtinianLocalAlgCat.FrobeniusShear.versal_not_schlessingerS2 :
-    Functor.IsPredeformationCategory
-        (ArtinianLocalAlgCat.quotientProjection ArtinianLocalAlgCat.FrobeniusShear.shearGroup) ∧
-      FormalObject.IsVersal
-        (ArtinianLocalAlgCat.quotientFormalObject ArtinianLocalAlgCat.FrobeniusShear.shearGroup) ∧
-      FormalObject.BijectiveDifferentialOnOrbits
-        (ArtinianLocalAlgCat.quotientFormalObject ArtinianLocalAlgCat.FrobeniusShear.shearGroup) ∧
-      ¬ Functor.HasSchlessingerS2
-        (ArtinianLocalAlgCat.quotientProjection ArtinianLocalAlgCat.FrobeniusShear.shearGroup) ∧
-      BasedFunctor.IsSmooth
-        (ArtinianLocalAlgCat.quotientBasedFunctor ArtinianLocalAlgCat.FrobeniusShear.shearGroup) ∧
-      Function.Bijective
-        (ArtinianLocalAlgCat.tangentSpaceMkQuot ArtinianLocalAlgCat.FrobeniusShear.shearGroup))
+

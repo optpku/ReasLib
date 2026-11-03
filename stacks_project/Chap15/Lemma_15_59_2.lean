@@ -23,5 +23,4 @@ quasi-isomorphisms.
 
 /- Lemma 15.59.2 (06Y0): fixed-right tensoring by a K-flat complex preserves
 quasi-isomorphisms. -/
-@[stacks 06Y0 "fixed K-flat tensor factor preserves quasi-isomorphisms"]
-#check @CochainComplex.IsKFlat.quasiIso_tensorHom_left
+

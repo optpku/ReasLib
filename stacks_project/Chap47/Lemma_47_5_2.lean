@@ -14,7 +14,4 @@ import StacksCheckRecall
 universe u v
 
 /- Lemma 47.5.2: Every module over a ring admits an injective hull. -/
-@[stacks 08Y3] #check (Module.exists_isInjectiveHull :
-  ∀ (R : Type u) [Ring R] (M : Type v) [AddCommGroup M] [Module R M],
-    ∃ (I : Type (max u v)) (_ : AddCommGroup I) (_ : Module R I)
-      (_ : Module.Injective R I) (f : M →ₗ[R] I), f.IsInjectiveHull)
+

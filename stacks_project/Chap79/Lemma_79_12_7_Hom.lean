@@ -38,21 +38,3 @@ universe u
 #check (AlgebraicGeometry.AlgebraicSpace.FinitePart.PointQuot :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → Over S → Type (u + 1))
 
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.functor :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → (Over S)ᵒᵖ ⥤ Type u)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.functor_obj_equiv :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (T : Over S),
-    (FinitePart.functor f).obj (op T) ≃ FinitePart.PointQuot f T)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.hom :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    FinitePart.functor f ⟶ Y.functorOfPoints)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.diagonal :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    FinitePart.functor f ⟶ pullback (FinitePart.hom f) (FinitePart.hom f))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.diag :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    FinitePart.functor f ⟶ FinitePart.functor f ⨯ FinitePart.functor f)

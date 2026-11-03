@@ -30,10 +30,4 @@ integral closed subspace `i : W → X` of `δ`-dimension `k + 1` it is
 `i_*(c1(i^* L) ∩ [W])` as in `Hom.firstChernClassCap_closedSubspace`, using
 Definition 82.17.1 on `W`, and it extends linearly to a general
 `(k + 1)`-cycle `α = ∑ n_i [W_i]` by `Hom.firstChernCycle`. -/
-@[stacks 0EQJ]
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.firstChernClassCap :
-  ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-    [UniversallyCatenary B] [IsQuasiSeparated B] (f : X ⟶ B)
-    [QuasiSeparated f] [LocallyOfFiniteType f] (δ : Points B → ℤ)
-    [IsDimensionFunction δ] (L : X.Modules) [isInvertibleObject L] (k : ℤ),
-    Hom.cycleGroup f δ (k + 1) →+ Hom.chowGroup f δ k)
+

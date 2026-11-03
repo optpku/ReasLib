@@ -17,7 +17,4 @@ open CategoryTheory AlgebraicGeometry Opposite
 the restriction-of-scalars functor `Res_{Z/B}(X) : (Sch/S)ᵒᵖ ⟶ Sets` sends a
 scheme `T` over `S` to the set of pairs `(a, b)` with `a : T ⟶ B` and
 `b : T ×_{a,B} Z ⟶ X` a morphism over `Z`. -/
-@[stacks 05YA]
-#check (AlgebraicGeometry.AlgebraicSpace.restrictionOfScalars :
-  ∀ {S : Scheme.{u}} {X Z B : AlgebraicSpace S},
-    (X ⟶ Z) → (Z ⟶ B) → ((Over S)ᵒᵖ ⥤ Type (u + 1)))
+

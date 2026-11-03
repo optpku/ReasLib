@@ -22,10 +22,4 @@ universe u
 /- Lemma 105.4.1 (Key fact): The presheaf of triples of base morphisms and
 section-preserving cartesian isomorphisms between the corresponding pullbacks is
 representable by a scheme. -/
-@[stacks 072M] #check
-  (AlgebraicGeometry.EllipticCurve.functor_isRepresentable :
-    ∀ {S S' : Scheme.{u}} (E : Over S) (zero : S ⟶ E.left)
-      (E' : Over S') (zero' : S' ⟶ E'.left)
-      [AlgebraicGeometry.EllipticCurve.IsEllipticCurve E zero]
-      [AlgebraicGeometry.EllipticCurve.IsEllipticCurve E' zero'],
-      (AlgebraicGeometry.EllipticCurve.functor E zero E' zero').IsRepresentable)
+

@@ -27,8 +27,4 @@ universe u
 If `i : Z ⟶ X` is a locally principal closed subspace, then the open complement
 inclusion `closedImmersionComplementι i : closedImmersionComplement i ⟶ X` is
 an affine morphism of algebraic spaces. -/
-@[stacks 083D] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsLocallyPrincipal.affine_closedImmersionComplementι :
-    ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X)
-      [IsLocallyPrincipalClosedSubspace i],
-      Affine (closedImmersionComplementι i))
+

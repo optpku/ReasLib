@@ -26,10 +26,4 @@ namespace AlgebraicGeometry.Scheme.DescentData
 variable {S : Scheme.{u}}
 variable {𝒰 : SemiRepresentableFamily.Over.{v} S}
 
-/-- Restriction from schemes over a base scheme to descent data for an fpqc covering family
-is fully faithful. -/
-theorem fullyFaithfulOfFpqcCover (h𝒰 : Scheme.FpqcCovering 𝒰.obj) :
-    Nonempty (Scheme.overPseudofunctor.toDescentData
-      (fun i : 𝒰.index ↦ (𝒰.obj i).hom)).FullyFaithful := sorry
-
 end AlgebraicGeometry.Scheme.DescentData

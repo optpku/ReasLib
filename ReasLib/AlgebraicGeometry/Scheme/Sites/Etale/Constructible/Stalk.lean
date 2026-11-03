@@ -42,26 +42,4 @@ def IsConstructibleModule (F : Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)) : 
     (fun {Y} (G : Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)) ↦
       Sheaf.IsFiniteTypeLocallyConstantModule G) F
 
-/-- Every term of a geometric stalk of a bounded complex of constructible stalkwise flat étale
-module sheaves over a Noetherian ring is finite projective. -/
-theorem finiteProjective_stalkTerm
-    (K : CochainComplex (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)) ℤ)
-    (hbounded : ∃ a b : ℤ, K.IsStrictlyGE a ∧ K.IsStrictlyLE b)
-    (hconstructible : ∀ p, IsConstructibleModule (K.X p))
-    (hflat : ∀ p, IsStalkwiseFlatModule (K.X p))
-    {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (geometricPoint : Spec (.of Ω) ⟶ X)
-    (p : ℤ) :
-    Module.FiniteProjective Λ ((moduleStalkComplex geometricPoint K).X p) := sorry
-
-/-- A geometric stalk of a bounded complex of constructible stalkwise flat étale module sheaves
-over a Noetherian ring represents a perfect derived object. -/
-theorem isPerfect_stalkComplex
-    (K : CochainComplex (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)) ℤ)
-    (hbounded : ∃ a b : ℤ, K.IsStrictlyGE a ∧ K.IsStrictlyLE b)
-    (hconstructible : ∀ p, IsConstructibleModule (K.X p))
-    (hflat : ∀ p, IsStalkwiseFlatModule (K.X p))
-    {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (geometricPoint : Spec (.of Ω) ⟶ X) :
-    DerivedCategory.IsPerfect
-      (DerivedCategory.Q.obj (moduleStalkComplex geometricPoint K)) := sorry
-
 end AlgebraicGeometry.Scheme.Etale

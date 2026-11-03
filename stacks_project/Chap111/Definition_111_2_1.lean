@@ -22,10 +22,6 @@ variable (I : Type u) [Preorder I]
 
 /- Definition 111.2.1 (1): a directed set is a nonempty preordered type in which every pair of
 elements has a common upper bound. -/
-@[stacks 078I]
-#check (Order.nonempty_isDirectedOrder_iff I :
-  (Nonempty I ∧ IsDirectedOrder I) ↔
-    (Nonempty I ∧ ∀ i j : I, ∃ k : I, i ≤ k ∧ j ≤ k))
 
 end
 

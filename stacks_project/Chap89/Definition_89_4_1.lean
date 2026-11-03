@@ -18,15 +18,4 @@ universe u
 Let `x ∈ |X|` be a closed point. By Decent Spaces, Lemma 68.14.6 we can represent `x`
 by a closed immersion `i : Spec(k) ⟶ X`. The blowing up `X' ⟶ X` of `X` at `x` means
 the blowing up of `X` in the closed subspace `Z = i(Spec(k)) ⊂ X`. -/
-@[stacks 0BHE] #check (AlgebraicGeometry.AlgebraicSpace.Blowup.atPoint :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X]
-      (x : Points X) (hx : x ∈ closedPoints (Points X)), Type (u + 2))
 
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.ofClosedPoint :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X]
-      (x : Points X) (hx : x ∈ closedPoints (Points X)), ClosedSubspace X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Blowup.atPoint_eq :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X]
-      (x : Points X) (hx : x ∈ closedPoints (Points X)),
-      Blowup.atPoint x hx = Blowup.along (ClosedSubspace.ofClosedPoint x hx))

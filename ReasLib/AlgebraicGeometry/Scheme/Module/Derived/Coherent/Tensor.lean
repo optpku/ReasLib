@@ -29,21 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.ModuleDerived
 
-/-- The derived tensor product of bounded-above complexes with coherent cohomology on a
-locally Noetherian scheme is again bounded above with coherent cohomology. -/
-theorem derivedTensor_boundedAbove_cohomology_coherent
-    {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (L K : RingedSpace.ModuleDerived X.toRingedSpace)
-    (hL_bounded :
-      (t.minus : ObjectProperty (RingedSpace.ModuleDerived X.toRingedSpace)) L)
-    (hL_coherent : DerivedCategory.cohomologyIn
-      (SheafOfModules.isCoherent X.toRingedSpace.ringCatSheaf) L)
-    (hK_bounded :
-      (t.minus : ObjectProperty (RingedSpace.ModuleDerived X.toRingedSpace)) K)
-    (hK_coherent : DerivedCategory.cohomologyIn
-      (SheafOfModules.isCoherent X.toRingedSpace.ringCatSheaf) K) :
-    (t.minus : ObjectProperty (RingedSpace.ModuleDerived X.toRingedSpace)) (L ⊗^L K) ∧
-      DerivedCategory.cohomologyIn
-        (SheafOfModules.isCoherent X.toRingedSpace.ringCatSheaf) (L ⊗^L K) := sorry
-
 end AlgebraicGeometry.Scheme.ModuleDerived

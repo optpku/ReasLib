@@ -24,9 +24,4 @@ universe u
 if and only if `ε* E` is `m`-pseudo-coherent on the small étale site of `X`, where
 `ε` is `commSmallEtaleToZariski`, the commutative universe-lifted form of
 `smallEtaleToZariski` as in 75.4.0.1. -/
-@[stacks 08HE] #check
-  (AlgebraicGeometry.Scheme.SiteRestriction.commSmallEtaleToZariski_isMPseudoCoherent_iff :
-    ∀ {X : Scheme.{u}}
-      (E : ModuleDerived.{u + 1} (smallCommRingedSite .zariski X)) (m : ℤ),
-      E.IsMPseudoCoherent m ↔
-        ((commSmallEtaleToZariskiDerived X).obj E).IsMPseudoCoherent m)
+

@@ -46,9 +46,4 @@ abbrev IsFiberRankLocallyConstant (ℱ : X.Modules) : Prop :=
   LocallyRingedSpace.Modules.IsFiberRankLocallyConstant
     (X := X.toLocallyRingedSpace) ℱ
 
-/-- The scheme-level fiber-rank condition is exactly local constancy of the named scheme
-fiber-rank function. -/
-theorem isFiberRankLocallyConstant_iff (ℱ : X.Modules) :
-    IsFiberRankLocallyConstant ℱ ↔ IsLocallyConstant (fiberRank ℱ) := sorry
-
 end AlgebraicGeometry.Scheme.Modules

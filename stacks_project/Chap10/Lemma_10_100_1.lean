@@ -21,14 +21,3 @@ only for faithfully flat descent.
 
 @[expose] public section
 
-@[stacks 00MQ "(1), module flatness ascent"]
-#check @Module.Flat.LocalizationSquare.baseChange
-
-@[stacks 00MQ "(2), module flatness descent"]
-#check @Module.Flat.LocalizationSquare.descend
-
-@[stacks 00MQ "(3), algebra flatness ascent"]
-#check @RingHom.Flat.LocalizationSquare.baseChange
-
-@[stacks 00MQ "(4), algebra flatness descent"]
-#check @RingHom.Flat.LocalizationSquare.descend

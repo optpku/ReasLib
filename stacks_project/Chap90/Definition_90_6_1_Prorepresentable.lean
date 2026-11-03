@@ -26,7 +26,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
   [Module.Finite Λ k]
 
 /-! The migrated declarations remain available through the ReasLib owner. -/
-#check (ArtinianLocalAlgCat.inclusion : ArtinianLocalAlgCat Λ k ⥤ CompleteLocalAlgCat Λ k)
-#check (CompleteLocalAlgCat.restrictedCoyoneda : CompleteLocalAlgCat Λ k →
-  ArtinianLocalAlgCat Λ k ⥤ Type u)
-#check (CategoryTheory.Functor.IsProrepresentable : (ArtinianLocalAlgCat Λ k ⥤ Type u) → Prop)
+

@@ -21,25 +21,4 @@ universe u v
 
 namespace AlgebraicGeometry.AlgebraicSpace.ModuleDerived
 
-/-- Relative Tor-amplitude in any fixed integer interval can be checked after derived
-pullback along an fpqc covering of the base, for complexes with quasi-coherent cohomology. -/
-theorem hasTorAmplitudeInOver_iff_fpqcCovering
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} {ι : Type v}
-    (f : X ⟶ Y) (family : ι → Over Y) (hfamily : FpqcCovering family)
-    (E : ModuleDerived X) (hE : derivedQuasiCoherentModuleProperty X E)
-    (a b : ℤ) :
-    HasTorAmplitudeInOver f E a b ↔
-      ∀ i, HasTorAmplitudeInOver (overPullbackFst f (family i))
-        ((modulePullbackDerived (overPullbackSnd f (family i))).obj E) a b := sorry
-
-/-- Locally finite relative Tor dimension can be checked after derived pullback along an
-fpqc covering of the base, for complexes with quasi-coherent cohomology. -/
-theorem locallyFiniteTorDimensionOver_iff_fpqcCovering
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} {ι : Type v}
-    (f : X ⟶ Y) (family : ι → Over Y) (hfamily : FpqcCovering family)
-    (E : ModuleDerived X) (hE : derivedQuasiCoherentModuleProperty X E) :
-    locallyFiniteTorDimensionOver f E ↔
-      ∀ i, locallyFiniteTorDimensionOver (overPullbackFst f (family i))
-        ((modulePullbackDerived (overPullbackSnd f (family i))).obj E) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived

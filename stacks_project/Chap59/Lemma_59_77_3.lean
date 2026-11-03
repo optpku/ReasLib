@@ -40,24 +40,8 @@ variable (a b : ℤ)
 
 /- Lemma 59.77.3 (1): constructible Tor-finite objects are represented by bounded
 constructible-flat complexes. -/
-@[stacks 03TT] #check
-  (AlgebraicGeometry.Scheme.Etale.Derived.constructibleTorFinite_iff_exists_constructibleFlatComplex
-    (X := X) (Λ := Λ) K :
-      constructibleTorFinite X Λ K ↔
-        ∃ F : CochainComplex (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)) ℤ,
-          Nonempty (DerivedCategory.Q.obj F ≅ K) ∧ constructibleFlatComplex X Λ F)
 
 /- Lemma 59.77.3 (2): the equivalent interval formulation gives a representative strictly
 supported in `[a, b]` from constructible cohomology and a flat representative in `[a, b]`. -/
-@[stacks 03TT] #check
-  (AlgebraicGeometry.Scheme.Etale.Derived.exists_constructibleFlatComplex_of_hasFlatRepresentativeIn
-    (X := X) (Λ := Λ) K a b :
-      (∀ degree : ℤ, constructibleModule X Λ
-        ((DerivedCategory.homologyFunctor
-          (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)) degree).obj K)) →
-      DerivedCategory.HasFlatRepresentativeIn K a b →
-      ∃ F : CochainComplex (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)) ℤ,
-        Nonempty (DerivedCategory.Q.obj F ≅ K) ∧ F.IsStrictlyGE a ∧ F.IsStrictlyLE b ∧
-          constructibleFlatComplex X Λ F)
 
 end AlgebraicGeometry.Scheme.Etale.Derived

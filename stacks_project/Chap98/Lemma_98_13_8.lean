@@ -29,17 +29,5 @@ versality holds for `X`, and `𝒪_{S,s}` is a G-ring. Then there exist a finite
 type morphism `U ⟶ S` and an object `x` of `X` over `U` such that the 2-Yoneda
 1-morphism `(Sch/U)_fppf ⟶ X` is smooth, and a finite type point `u0` of `U`
 with residue field `k` such that `x|_{u0} ≅ x0`. -/
-@[stacks 07XY] #check (AlgebraicGeometry.GroupoidsOver.nonempty_smoothFiniteTypeObject :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {X : GroupoidsOver S} [LimitPreserving X] [HasRimSchlessinger X]
-    [HasFiniteDimensionalPredeformations X] [OpennessOfVersality X]
-    (h_diag :
-      relativelyRepresentableByAlgebraicSpaces
-        (FiberedCategoryOver.Groupoids.diagonal.{u + 1, u, u + 1} X))
-    (h_eff : ∀ ξ : FormalObject X, FormalObject.IsEffective ξ)
-    {k : Type u} [Field k] (kToS : Spec (CommRingCat.of k) ⟶ S)
-    [LocallyOfFiniteType kToS] (x0 : X.p.Fiber (Over.mk kToS)) (s : S)
-    (hs : kToS (closedPoint k) = s) [IsGRing (S.presheaf.stalk s)],
-    Nonempty (SmoothFiniteTypeObject kToS x0))
 
 end AlgebraicGeometry.GroupoidsOver

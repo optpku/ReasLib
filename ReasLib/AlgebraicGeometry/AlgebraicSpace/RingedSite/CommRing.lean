@@ -27,20 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The small étale site of `X`, equipped with its commutative structure sheaf. -/
-abbrev commRingedSite {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    RingedSite.{u + 1, u, u} :=
-  RingedSite.ofCommRingSheaf (smallEtaleTopology X) (commStructureSheaf X)
-
-/-- The structure sheaf of `commRingedSite X` is the underlying ring sheaf of `𝒪_X`. -/
-theorem commRingedSite_structureSheaf {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    (commRingedSite X).structureSheaf =
-      CategoryTheory.Sheaf.ringSheafOfComm (commStructureSheaf X) :=
-  rfl
-
-/-- The small étale site of `X`, equipped with the universe-lifted commutative structure sheaf. -/
-abbrev commRingedSiteLift {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    RingedSite.{u + 1, u, u + 1} :=
-  RingedSite.ofCommSheafMax (smallEtaleTopology X) (commStructureSheafLift X)
-
 end AlgebraicGeometry.AlgebraicSpace

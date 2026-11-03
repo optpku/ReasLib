@@ -21,9 +21,3 @@ open FiberedCategoryOver.Groupoids
 
 universe u
 
-#check (AlgebraicGeometry.FiniteHilbertStack.baseFiber :
-  ∀ {S : Scheme.{u}} (U : Over S), (schemeBase S).p.Fiber U)
-
-#check (AlgebraicGeometry.FiniteHilbertStack.baseRestrictIso :
-  ∀ {S : Scheme.{u}} {U Z : Over S} (π : Z ⟶ U),
-    restrictObj (baseFiber U) π ≅ baseFiber Z)

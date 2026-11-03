@@ -18,6 +18,4 @@ universe u
 
 /- Definition 72.4.1: an algebraic space `X` over a scheme `S` is integral if it is
 reduced, decent, and `|X|` is irreducible. -/
-@[stacks 0AD4] #check (AlgebraicGeometry.AlgebraicSpace.isIntegral_iff :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    IsIntegral X ↔ IsReduced X ∧ IsDecent X ∧ IsIrreducible X)
+

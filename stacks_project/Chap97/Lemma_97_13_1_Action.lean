@@ -20,13 +20,7 @@ open AlgebraicGeometry CategoryTheory Opposite
     AlgebraicGeometry.FreeDimAlgebra R d ⥤
       CategoryTheory.ActionCategory (AlgebraicGeometry.glFixOne R d)ᵐᵒᵖ
         (AlgebraicGeometry.FreeDimAlgebra R d))
-#check (AlgebraicGeometry.FA.mapAction :
-  ∀ {R S : Type} [CommRing R] [CommRing S] {d : ℕ} [NeZero d]
-    (f : R →+* S),
-    CategoryTheory.ActionCategory (AlgebraicGeometry.glFixOne R d)ᵐᵒᵖ
-        (AlgebraicGeometry.FreeDimAlgebra R d) ⥤
-      CategoryTheory.ActionCategory (AlgebraicGeometry.glFixOne S d)ᵐᵒᵖ
-        (AlgebraicGeometry.FreeDimAlgebra S d))
+
 #check (AlgebraicGeometry.FA.homEquiv :
   ∀ {R : Type} [CommRing R] {d : ℕ} [NeZero d]
     (m m' : AlgebraicGeometry.FreeDimAlgebra R d),

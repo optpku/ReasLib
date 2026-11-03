@@ -45,12 +45,6 @@ theorem comp {A : Type u} [AddCommGroup A] {A' : Type v} [AddCommGroup A']
   filter_upwards [ha] with n hn
   simp only [Function.comp_apply, hn, map_sum, map_zsmul]
 
-/-- Numerical-polynomial functions are closed under pointwise addition. -/
-@[stacks 00JY "additive closure"]
-theorem add {A : Type u} [AddCommGroup A] {f g : ℤ → A}
-    (hf : IsNumericalPolynomial f) (hg : IsNumericalPolynomial g) :
-    IsNumericalPolynomial (f + g) := sorry
-
 /-- The zero-valued function is a numerical polynomial. -/
 @[stacks 00JY "zero closure"]
 theorem zero {A : Type u} [AddCommGroup A] :
@@ -63,12 +57,5 @@ theorem neg {A : Type u} [AddCommGroup A] {f : ℤ → A}
     (hf : IsNumericalPolynomial f) : IsNumericalPolynomial (-f) := by
   change IsNumericalPolynomial (fun x ↦ -f x)
   exact comp hf (-AddMonoidHom.id A)
-
-/-- Numerical-polynomial functions are closed under pointwise subtraction. -/
-@[stacks 00JY "subtraction closure"]
-theorem sub {A : Type u} [AddCommGroup A] {f g : ℤ → A}
-    (hf : IsNumericalPolynomial f) (hg : IsNumericalPolynomial g) :
-    IsNumericalPolynomial (f - g) := by
-  simpa [sub_eq_add_neg] using add hf hg.neg
 
 end IsNumericalPolynomial

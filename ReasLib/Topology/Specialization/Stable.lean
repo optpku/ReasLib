@@ -25,10 +25,3 @@ open Set TopologicalSpace
 
 variable {X : Type u} [TopologicalSpace X]
 
-/-- Lemma 5.19.3: a subset is stable under specialization exactly when it is
-the union of a directed family of bundled closed subsets. -/
-@[stacks 0EES]
-theorem stableUnderSpecialization_iff_exists_directedCloseds_sUnion_eq {T : Set X} :
-    StableUnderSpecialization T ↔
-      ∃ S : Set (Closeds X), DirectedOn (· ≤ ·) S ∧
-        ⋃₀ ((fun Z : Closeds X ↦ (Z : Set X)) '' S) = T := sorry

@@ -35,12 +35,6 @@ namespace StrictlyGE
 def termsIn (P : ObjectProperty C) (a : ℤ) : ObjectProperty (CochainComplex C ℤ) :=
   CochainComplex.strictlyGE C a ⊓ CochainComplex.termsIn P
 
-/-- Membership in `StrictlyGE.termsIn P a` is the fixed lower bound together with termwise
-membership in `P`. -/
-@[stacks 05T6 "membership in fixed-lower-bound termwise complexes"]
-theorem mem_termsIn_iff (P : ObjectProperty C) (a : ℤ) (K : CochainComplex C ℤ) :
-    termsIn P a K ↔ K.IsStrictlyGE a ∧ ∀ i : ℤ, P (K.X i) := sorry
-
 /-- Complexes strictly bounded below at `a` whose terms satisfy `P`. -/
 @[stacks 05T6 "fixed-lower-bound termwise complexes"]
 abbrev TermsIn (P : ObjectProperty C) (a : ℤ) :=
@@ -55,12 +49,6 @@ abbrev ι (P : ObjectProperty C) (a : ℤ) :
     StrictlyGE.TermsIn P a ⥤ CochainComplex C ℤ :=
   ObjectProperty.ι _
 
-/-- The underlying complex retains its fixed strict lower bound. -/
-instance isStrictlyGE (K : StrictlyGE.TermsIn P a) : K.obj.IsStrictlyGE a := sorry
-
-/-- Every term of a fixed-lower-bound termwise complex satisfies `P`. -/
-theorem term_mem (K : StrictlyGE.TermsIn P a) (i : ℤ) : P (K.obj.X i) := sorry
-
 end TermsIn
 
 end StrictlyGE
@@ -71,12 +59,6 @@ namespace StrictlyLE
 @[stacks 05T7 "fixed upper bound with a termwise object property"]
 def termsIn (P : ObjectProperty C) (a : ℤ) : ObjectProperty (CochainComplex C ℤ) :=
   CochainComplex.strictlyLE C a ⊓ CochainComplex.termsIn P
-
-/-- Membership in `StrictlyLE.termsIn P a` is the fixed upper bound together with termwise
-membership in `P`. -/
-@[stacks 05T7 "membership in fixed-upper-bound termwise complexes"]
-theorem mem_termsIn_iff (P : ObjectProperty C) (a : ℤ) (K : CochainComplex C ℤ) :
-    termsIn P a K ↔ K.IsStrictlyLE a ∧ ∀ i : ℤ, P (K.X i) := sorry
 
 /-- Complexes strictly bounded above at `a` whose terms satisfy `P`. -/
 @[stacks 05T7 "fixed-upper-bound termwise complexes"]
@@ -92,16 +74,9 @@ abbrev ι (P : ObjectProperty C) (a : ℤ) :
     StrictlyLE.TermsIn P a ⥤ CochainComplex C ℤ :=
   ObjectProperty.ι _
 
-/-- The underlying complex retains its fixed strict upper bound. -/
-instance isStrictlyLE (K : StrictlyLE.TermsIn P a) : K.obj.IsStrictlyLE a := sorry
-
-/-- Every term of a fixed-upper-bound termwise complex satisfies `P`. -/
-theorem term_mem (K : StrictlyLE.TermsIn P a) (i : ℤ) : P (K.obj.X i) := sorry
-
 end TermsIn
 
 end StrictlyLE
 
 end CochainComplex
-
 

@@ -86,52 +86,6 @@ def ofDiagram
   basePoint := basePoint
   residueExtension := residueExtension
 
-/-- Reconstructing an ambient-point one-step dévissage from all of its fields returns
-the original chosen dévissage. -/
-theorem ofDiagram_self (D : OneStepDevissageAtAmbientPoint X F x) :
-    ofDiagram D.toOneStepDevissage D.maximalSupportDimension D.z D.y D.i_z D.π_z
-      D.distinguishedFiber D.basePoint D.residueExtension = D := sorry
-
-/-- The ambient-point local dimension of the fibre support is its full fibre-support
-dimension. -/
-theorem maximalSupportDimension_eq (D : OneStepDevissageAtAmbientPoint X F x) :
-    ambientFiberSupportDimensionAt X.hom F x =
-      fiberSupportDimension X.hom F (X.hom x) := sorry
-
-/-- The two maps from the distinguished auxiliary point have their prescribed values. -/
-theorem mapsDistinguishedPoint (D : OneStepDevissageAtAmbientPoint X F x) :
-    D.toOneStepDevissage.i.left D.z = x ∧
-      D.toOneStepDevissage.π.left D.z = D.y := sorry
-
-/-- The fibre of the finite map over the distinguished point is a singleton. -/
-theorem distinguishedFiber_eq (D : OneStepDevissageAtAmbientPoint X F x) :
-    D.toOneStepDevissage.π.left ⁻¹' {D.y} = {D.z} := sorry
-
-/-- The residue-field extension at the distinguished point is purely transcendental. -/
-theorem residueExtension_isPurelyTranscendental
-    (D : OneStepDevissageAtAmbientPoint X F x) :
-    ((S.residueFieldCongr D.basePoint).inv ≫
-      D.toOneStepDevissage.Y.hom.residueFieldMap D.y).hom.IsPurelyTranscendental := sorry
-
-/-- A support-point one-step dévissage satisfies the corresponding ambient-point
-maximal-dimension condition. -/
-theorem ofSupportPoint_maximalSupportDimension (D : OneStepDevissageAt X F x) :
-    ambientFiberSupportDimensionAt X.hom F x =
-      fiberSupportDimension X.hom F (X.hom x) := sorry
-
-/-- Forget the chosen support witness in a support-point one-step dévissage. -/
-def ofSupportPoint (D : OneStepDevissageAt X F x) :
-    OneStepDevissageAtAmbientPoint X F x where
-  toOneStepDevissage := D.toOneStepDevissage
-  maximalSupportDimension := ofSupportPoint_maximalSupportDimension D
-  z := D.z
-  y := D.y
-  i_z := D.i_z
-  π_z := D.π_z
-  distinguishedFiber := D.distinguishedFiber
-  basePoint := D.basePoint
-  residueExtension := D.residueExtension
-
 end OneStepDevissageAtAmbientPoint
 
 end AlgebraicGeometry.Scheme.Modules

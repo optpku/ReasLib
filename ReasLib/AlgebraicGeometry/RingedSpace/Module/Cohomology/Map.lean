@@ -39,11 +39,4 @@ noncomputable abbrev moduleCohomologyMap
   ((Sheaf.cohomologyPresheafFunctor (Opens.grothendieckTopology X) p).map
     ((SheafOfModules.toSheaf X.ringCatSheaf).map φ)).app (op (⊤ : Opens X))
 
-/-- The defining sheaf-cohomology expression for `moduleCohomologyMap`. -/
-theorem moduleCohomologyMap_def
-    {F G : X.Modules} (φ : F ⟶ G) (p : ℕ) :
-    moduleCohomologyMap φ p =
-      ((Sheaf.cohomologyPresheafFunctor (Opens.grothendieckTopology X) p).map
-        ((SheafOfModules.toSheaf X.ringCatSheaf).map φ)).app (op (⊤ : Opens X)) := sorry
-
 end AlgebraicGeometry.RingedSpace

@@ -48,27 +48,4 @@ namespace IsPairHenselization
 variable {B : Type u} [CommRing B] {J : Ideal B}
 variable {A : Type v} [CommRing A] [Algebra B A] {I : Ideal A}
 
-/-- The base ideal maps into the distinguished ideal of a pair
-henselization. -/
-theorem le_comap_ideal [IsPairHenselization B J A I] :
-    J ≤ Ideal.comap (algebraMap B A) I := sorry
-
-/-- The henselian, ideal, quotient, and ind-etale clauses of a pair
-henselization, exposed together for downstream proofs. -/
-@[stacks 0AH5 "pair henselization specification"]
-theorem spec [IsPairHenselization B J A I] :
-    HenselianRing A I ∧
-      Ideal.map (algebraMap B A) J = I ∧
-        J ≤ Ideal.comap (algebraMap B A) I ∧
-          Function.Bijective
-            (Ideal.quotientMap I (algebraMap B A)
-              (IsPairHenselization.le_comap_ideal (B := B) (J := J) (A := A)
-                (I := I))) ∧
-            RingHom.IndEtale (algebraMap B A) := sorry
-
-/-- A pair henselization of a Noetherian base ring is Noetherian. -/
-@[stacks 0AH5 "Noetherian pair henselization"]
-theorem isNoetherianRing
-    [IsPairHenselization B J A I] [IsNoetherianRing B] : IsNoetherianRing A := sorry
-
 end IsPairHenselization

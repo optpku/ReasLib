@@ -19,8 +19,4 @@ homology is the degree-zero homology length minus the degree-one homology length
 
 /- Definition 42.2.2 (2): for a two-periodic endomorphism, the same multiplicity is also
 called the additive Herbrand quotient. -/
-@[stacks 02PH] #check (CategoryTheory.TwoPeriodicEndomorphism.multiplicity :
-  ∀ {R : Type u} [Ring R]
-    (K : CategoryTheory.TwoPeriodicEndomorphism (ModuleCat.{v} R)),
-    IsFiniteLength R (K.toCochainComplex.homology 0) →
-      IsFiniteLength R (K.toCochainComplex.homology 1) → ℤ)
+

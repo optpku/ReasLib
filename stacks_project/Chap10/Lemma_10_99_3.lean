@@ -21,5 +21,3 @@ The list-level theorem is owned by `RingTheory.Sequence.ClosedFiber`.
 @stack 00MG
 -/
 
-@[stacks 00MG "regular sequences lift from a Noetherian closed fiber"]
-#check @RingTheory.Sequence.ClosedFiber.isRegular_flat_prefixes

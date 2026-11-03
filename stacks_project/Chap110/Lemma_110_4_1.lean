@@ -14,7 +14,4 @@ import StacksCheckRecall
 open CategoryTheory CategoryTheory.Limits
 
 /- Lemma 110.4.1 -/
-@[stacks 09ZK] #check
-  (TopCat.Counterexample.NatQuasiCompact.exists_compactSpace_limit_not_compactSpace :
-    ∃ F : ℕᵒᵖ ⥤ TopCat.{0},
-      (∀ n, CompactSpace (F.obj n)) ∧ ¬ CompactSpace (limit F : TopCat))
+

@@ -39,13 +39,6 @@ def EventuallyZero (F : PreorderInverseSystem I A) : Prop :=
 
 namespace EventuallyZero
 
-/-- A finite family of eventually-zero inverse systems has one common zero transition whenever the
-index preorder admits finite upper bounds. -/
-theorem finiteFamily {I : Type uI} [SemilatticeSup I] {κ : Type*} [Finite κ]
-    (F : κ → PreorderInverseSystem I A)
-    (hF : ∀ k, EventuallyZero (F k)) (i : I) :
-    ∃ j : I, ∃ hij : i ≤ j, ∀ k : κ, (F k).transitionMap hij = 0 := sorry
-
 end EventuallyZero
 
 end Transition

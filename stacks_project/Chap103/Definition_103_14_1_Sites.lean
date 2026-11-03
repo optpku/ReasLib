@@ -19,12 +19,3 @@ These checks expose the algebraic-stack site interfaces to existing consumers.
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicStack.lisseEtaleTopology :
-  {S : AlgebraicGeometry.Scheme.{u}} → (X : AlgebraicGeometry.GroupoidsOver S) →
-    [AlgebraicGeometry.AlgebraicStack X] →
-    CategoryTheory.GrothendieckTopology (AlgebraicGeometry.AlgebraicStack.lisseEtaleSite X))
-
-#check (AlgebraicGeometry.AlgebraicStack.flatFppfTopology :
-  {S : AlgebraicGeometry.Scheme.{u}} → (X : AlgebraicGeometry.GroupoidsOver S) →
-    [AlgebraicGeometry.AlgebraicStack X] →
-    CategoryTheory.GrothendieckTopology (AlgebraicGeometry.AlgebraicStack.flatFppfSite X))

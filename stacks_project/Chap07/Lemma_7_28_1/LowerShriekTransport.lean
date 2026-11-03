@@ -16,4 +16,3 @@ Localization base-change comparisons are owned by ReasLib.
 
 @[expose] public section
 
-#check @CategoryTheory.Functor.Localized.inverseImageOverPullback

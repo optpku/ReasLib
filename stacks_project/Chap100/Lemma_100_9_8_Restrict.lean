@@ -33,36 +33,20 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.OpenSubspace
 
 /- The locally closed subspace underlying an open subspace. -/
-#check (AlgebraicGeometry.AlgebraicSpace.OpenSubspace.toLocallyClosed : ∀ {S : Scheme.{u}} {F : AlgebraicSpace S} (W : OpenSubspace F) ,
-    LocallyClosedSubspace F)
 
 /- The inclusion of `toLocallyClosed W` is the open inclusion of `W`. -/
-#check (AlgebraicGeometry.AlgebraicSpace.OpenSubspace.toLocallyClosed_ι : ∀ {S : Scheme.{u}} {F : AlgebraicSpace S}
-    (W : OpenSubspace F) ,
-    W.toLocallyClosed.ι = W.ι)
 
 /- The underlying algebraic space of `toLocallyClosed W` is that of `W`. -/
-#check (AlgebraicGeometry.AlgebraicSpace.OpenSubspace.toLocallyClosed_X : ∀ {S : Scheme.{u}} {F : AlgebraicSpace S}
-    (W : OpenSubspace F) ,
-    W.toLocallyClosed.X = W.X)
 
 end AlgebraicGeometry.AlgebraicSpace.OpenSubspace
 
 namespace AlgebraicGeometry.AlgebraicSpace.ClosedSubspace
 
 /- The locally closed subspace underlying a closed subspace. -/
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.toLocallyClosed : ∀ {S : Scheme.{u}} {F : AlgebraicSpace S} (C : ClosedSubspace F) ,
-    LocallyClosedSubspace F)
 
 /- The inclusion of `toLocallyClosed C` is the closed inclusion of `C`. -/
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.toLocallyClosed_ι : ∀ {S : Scheme.{u}} {F : AlgebraicSpace S}
-    (C : ClosedSubspace F) ,
-    C.toLocallyClosed.ι = C.ι)
 
 /- The underlying algebraic space of `toLocallyClosed C` is that of `C`. -/
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.toLocallyClosed_X : ∀ {S : Scheme.{u}} {F : AlgebraicSpace S}
-    (C : ClosedSubspace F) ,
-    C.toLocallyClosed.X = C.X)
 
 end AlgebraicGeometry.AlgebraicSpace.ClosedSubspace
 
@@ -98,10 +82,6 @@ theorem isLocallyClosedInvariant_iff {S : Scheme.{u}} {B : AlgebraicSpace S}
 
 /- For an open subspace, open invariance is equivalent to locally closed invariance of the
 underlying locally closed subspace. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.isOpenInvariant_iff_isLocallyClosedInvariant : ∀ {S : Scheme.{u}}
-    {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-    (W : OpenSubspace G.U.left) ,
-    G.IsOpenInvariant W ↔ G.IsLocallyClosedInvariant W.toLocallyClosed)
 
 /- The locally closed subspace `Z ⊂ U` viewed as an object of `Over B` with structure map
 `Z.ι ≫ G.U.hom`. -/
@@ -131,125 +111,48 @@ underlying locally closed subspace. -/
 
 /- Restriction of a groupoid in algebraic spaces to a locally closed subspace of its object
 space. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.restrict : ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-    (Z : LocallyClosedSubspace G.U.left) ,
-    GroupoidAlgebraicSpace B)
 
 /- The restricted groupoid is the pullback of `G` along `overι G Z`. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.restrict_eq : ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (Z : LocallyClosedSubspace G.U.left) ,
-    restrict G Z = G.pullback (overι G Z))
 
 /- The object space of the restriction is `overObj G Z`. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.restrict_U : ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (Z : LocallyClosedSubspace G.U.left) ,
-    (restrict G Z).U = overObj G Z)
 
 /- The arrow space of the restriction is the pullback of the underlying pre-relation along
 `overι G Z`. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.restrict_R : ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (Z : LocallyClosedSubspace G.U.left) ,
-    (restrict G Z).R = (G.toPreRelation.pullback (overι G Z)).left)
 
 /- The canonical morphism of groupoids from the restriction to the original groupoid. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.restrictHom : ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-    (Z : LocallyClosedSubspace G.U.left) ,
-    Hom (restrict G Z) G)
 
 /- The object component of `restrictHom G Z` is `overι G Z`. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.restrictHom_obj : ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (Z : LocallyClosedSubspace G.U.left) ,
-    (restrictHom G Z).obj = overι G Z)
 
 /- The arrow component of `restrictHom G Z` is the canonical pullback projection. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.restrictHom_arrow : ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (Z : LocallyClosedSubspace G.U.left) ,
-    (restrictHom G Z).arrow = pullbackArrow G (overι G Z))
 
 /- Restriction of a smooth groupoid to an `R`-invariant locally closed subspace remains
 smooth. Invariance is required: without it the restricted source need not be smooth. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.smooth_restrict : ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) [Smooth G] (Z : LocallyClosedSubspace G.U.left)
-    (hZ : G.IsLocallyClosedInvariant Z) ,
-    Smooth (restrict G Z))
 
 /- Restriction of a smooth groupoid to an `R`-invariant open subspace remains smooth. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.smooth_restrict_open : ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) [Smooth G] (W : OpenSubspace G.U.left)
-    (hW : G.IsOpenInvariant W) ,
-    Smooth (restrict G W.toLocallyClosed))
 
 /- The source square of `restrictHom G Z` is cartesian if and only if `Z` is locally closed
 invariant. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.isPullback_restrictHom_source_iff : ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (Z : LocallyClosedSubspace G.U.left) ,
-    IsPullback (restrictHom G Z).arrow (restrict G Z).s G.s (restrictHom G Z).obj ↔
-      G.IsLocallyClosedInvariant Z)
 
 /- If `Z` is locally closed invariant, the source square of `restrictHom G Z` is cartesian. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.isPullback_restrictHom_source : ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (Z : LocallyClosedSubspace G.U.left)
-    (hZ : G.IsLocallyClosedInvariant Z) ,
-    IsPullback (restrictHom G Z).arrow (restrict G Z).s G.s (restrictHom G Z).obj)
 
 /- If `Z` is locally closed invariant, the underlying algebraic-space source square of
 `restrictHom G Z` is cartesian. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.isPullback_restrictHom_source_left : ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (Z : LocallyClosedSubspace G.U.left)
-    (hZ : G.IsLocallyClosedInvariant Z) ,
-    IsPullback (restrict G Z).s.left (restrictHom G Z).arrow.left Z.ι G.s.left)
 
 /- If `Z` is locally closed invariant, the underlying algebraic-space target square of
 `restrictHom G Z` is cartesian. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.isPullback_restrictHom_target_left : ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (Z : LocallyClosedSubspace G.U.left)
-    (hZ : G.IsLocallyClosedInvariant Z) ,
-    IsPullback (restrict G Z).t.left (restrictHom G Z).arrow.left Z.ι G.t.left)
 
 /- If `Z` is locally closed invariant, the restricted arrow space identifies with the inverse
 image of `Z` along the source map. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.restrict_arrowIso_sourceInverseImage : ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (Z : LocallyClosedSubspace G.U.left)
-    (hZ : G.IsLocallyClosedInvariant Z) ,
-    (restrict G Z).R.left ≅ Limits.pullback Z.ι G.s.left)
 
 /- The comparison isomorphism to `s⁻¹(Z)` commutes with the maps to `G.R`. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.restrict_arrowIso_sourceInverseImage_hom_comp_snd : ∀ {S : Scheme.{u}}
-    {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-    (Z : LocallyClosedSubspace G.U.left) (hZ : G.IsLocallyClosedInvariant Z) ,
-    (restrict_arrowIso_sourceInverseImage G Z hZ).hom ≫
-      Limits.pullback.snd Z.ι G.s.left =
-    (restrictHom G Z).arrow.left)
 
 /- The comparison isomorphism to `s⁻¹(Z)` recovers the restricted source map. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.restrict_arrowIso_sourceInverseImage_hom_comp_fst : ∀ {S : Scheme.{u}}
-    {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-    (Z : LocallyClosedSubspace G.U.left) (hZ : G.IsLocallyClosedInvariant Z) ,
-    (restrict_arrowIso_sourceInverseImage G Z hZ).hom ≫
-      Limits.pullback.fst Z.ι G.s.left =
-    (restrict G Z).s.left)
 
 /- If `Z` is locally closed invariant, the restricted arrow space identifies with the inverse
 image of `Z` along the target map. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.restrict_arrowIso_targetInverseImage : ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) (Z : LocallyClosedSubspace G.U.left)
-    (hZ : G.IsLocallyClosedInvariant Z) ,
-    (restrict G Z).R.left ≅ Limits.pullback Z.ι G.t.left)
 
 /- The comparison isomorphism to `t⁻¹(Z)` commutes with the maps to `G.R`. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.restrict_arrowIso_targetInverseImage_hom_comp_snd : ∀ {S : Scheme.{u}}
-    {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-    (Z : LocallyClosedSubspace G.U.left) (hZ : G.IsLocallyClosedInvariant Z) ,
-    (restrict_arrowIso_targetInverseImage G Z hZ).hom ≫
-      Limits.pullback.snd Z.ι G.t.left =
-    (restrictHom G Z).arrow.left)
 
 /- The comparison isomorphism to `t⁻¹(Z)` recovers the restricted target map. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.restrict_arrowIso_targetInverseImage_hom_comp_fst : ∀ {S : Scheme.{u}}
-    {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-    (Z : LocallyClosedSubspace G.U.left) (hZ : G.IsLocallyClosedInvariant Z) ,
-    (restrict_arrowIso_targetInverseImage G Z hZ).hom ≫
-      Limits.pullback.fst Z.ι G.t.left =
-    (restrict G Z).t.left)
 
 end AlgebraicGeometry.GroupoidAlgebraicSpace

@@ -33,16 +33,4 @@ variable [AddCommGroup M] [Module R M] [Module.Finite R M]
 @[stacks 09CA]
 #check Ideal.HilbertSamuel.phiPolynomial (maximalIdeal R) M
 
-@[stacks 09CA "existence and uniqueness"]
-#check @Ideal.HilbertSamuel.existsUnique_phiPolynomial
-
-@[stacks 09CA "eventual polynomial specification"]
-#check @Ideal.HilbertSamuel.phiPolynomial_spec
-
-@[stacks 09CA "polynomial equality criterion"]
-#check @Ideal.HilbertSamuel.eq_phiPolynomial
-
-@[stacks 09CA "eventual equality criterion"]
-#check @Ideal.HilbertSamuel.eventuallyEq_phi_iff_eq_phiPolynomial
-
 end

@@ -47,13 +47,4 @@ noncomputable def localizationEquivTensor (p : Ideal R) [p.IsPrime]
   (Ideal.Fiber.localizationAlgEquivQuotient p qbar).trans
     (tensorResidueEquivQuotient p (qbar.comap (includeRight : S →ₐ[R] p.Fiber S))).symm
 
-/-- The comparison identifies the localization map with the obvious map on
-elementary tensors; this records its canonical orientation. -/
-theorem localizationEquivTensor_algebraMap_tmul (p : Ideal R) [p.IsPrime]
-    (qbar : Ideal (p.Fiber S)) [qbar.IsPrime] (k : p.ResidueField) (s : S) :
-    localizationEquivTensor p qbar
-      (algebraMap (p.Fiber S) (Localization.AtPrime qbar) (k ⊗ₜ[R] s)) =
-        algebraMap S (Localization.AtPrime
-          (qbar.comap (includeRight : S →ₐ[R] p.Fiber S))) s ⊗ₜ[Localization.AtPrime p] k := sorry
-
 end Ideal.Fiber

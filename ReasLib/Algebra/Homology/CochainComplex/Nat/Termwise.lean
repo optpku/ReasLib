@@ -25,11 +25,4 @@ namespace CochainComplex.Nat
 
 variable {R : Type u} [Ring R]
 
-/-- Extending a termwise finite-free nonnegative complex by zero remains termwise finite free. -/
-@[stacks 064Q "termwise finite freeness under extension by zero"]
-instance extend_isTermwiseFiniteFree
-    (K : CochainComplex (ModuleCat.{v} R) ℕ)
-    [CochainComplex.Nat.IsTermwiseFiniteFree K] :
-    (K.extend ComplexShape.embeddingUpNat).IsTermwiseFiniteFree := sorry
-
 end CochainComplex.Nat

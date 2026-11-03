@@ -30,17 +30,4 @@ variable [HasWeakSheafify (topology F J) (Type w)]
 variable [HasSheafify (topology F J) AddCommGrpCat.{w}]
 variable [∀ n, HasSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 
-/-- Cartesian abelian sheaves on the fiberwise total site of a simplicial diagram
-of cocontinuous sites with property P form a weak Serre subcategory. -/
-instance cartesianProperty_isWeakSerreClass :
-    IsWeakSerreClass (cartesianProperty F J AddCommGrpCat.{w}) :=
-  sorry
-
-/-- A colimit of cartesian abelian sheaves on a fiberwise simplicial total site
-is cartesian whenever that colimit exists. -/
-instance cartesianProperty_isClosedUnderColimitsOfShape
-    (ι : Type u') [Category.{v'} ι] :
-    (cartesianProperty F J AddCommGrpCat.{w}).IsClosedUnderColimitsOfShape ι :=
-  sorry
-
 end CategoryTheory.Grothendieck.Sheaf

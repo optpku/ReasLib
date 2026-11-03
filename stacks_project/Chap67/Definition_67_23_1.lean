@@ -26,9 +26,6 @@ with `P` equal to locally of finite type. -/
 /- Definition 67.23.1 (2): a morphism `f : X ⟶ Y` of algebraic spaces over a scheme
 `S` is of finite type at a point `x` of `|X|` if some open neighbourhood `X' ⊂ X`
 of `x` has locally-of-finite-type restriction `f|_{X'} : X' ⟶ Y`. -/
-@[stacks 03XF] #check (AlgebraicGeometry.AlgebraicSpace.FiniteTypeAt :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S},
-    (f : X ⟶ Y) → AlgebraicGeometry.AlgebraicSpace.Points X → Prop)
 
 /- Definition 67.23.1 (3): a morphism `f : X ⟶ Y` of algebraic spaces over a scheme
 `S` is of finite type if it is locally of finite type and quasi-compact. -/

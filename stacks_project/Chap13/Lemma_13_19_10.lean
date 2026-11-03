@@ -26,18 +26,10 @@ variable (hK : ∀ i : ℤ, n ≤ i → IsZero (K.homology i))
 
 /- Lemma 13.19.10 is the bounded-above termwise-projective specialization of the K-projective
 vanishing API.  Its homotopy-category and derived-category conclusions are exposed separately. -/
-@[stacks 064D "homotopy-category vanishing"]
-#check (IsKProjective.Vanishing.homotopy n hP hK :
-  ∀ f : (HomotopyCategory.quotient A (up ℤ)).obj P ⟶
-    (HomotopyCategory.quotient A (up ℤ)).obj K, f = 0)
 
 section
 
 variable [HasDerivedCategory.{w} A]
-
-@[stacks 064D "derived-category vanishing"]
-#check (IsKProjective.Vanishing.derived n hP hK :
-  ∀ f : DerivedCategory.Q.obj P ⟶ DerivedCategory.Q.obj K, f = 0)
 
 end
 

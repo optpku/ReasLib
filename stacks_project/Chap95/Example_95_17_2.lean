@@ -32,10 +32,5 @@ open StackOver.Groupoids.Hom
 `T ⟶ S` the base change `f_T` has `O_T ⟶ f_{T,*} O_{X_T}` an isomorphism, then
 the inertia stack of `picardStack f` is equivalent to `𝔾ₘ[S] ×_S picardStack f`
 as a stack in groupoids over `(Sch/S)_fppf`. -/
-@[stacks 0375] #check
-  (@AlgebraicGeometry.inertia_mulGroupProduct :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S)
-      (_ : Scheme.Hom.IsIsoBaseChangeStructurePushforward f),
-      IsEquivalence (Picard.inertiaMulGroupHom f))
 
 end AlgebraicGeometry

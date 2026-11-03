@@ -68,12 +68,7 @@ variable [HasDerivedCategory
   (Sheaf (Spec (CommRingCat.of k)).smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) (Spec (CommRingCat.of k)).smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -99,14 +94,6 @@ variable [HasRightDerivedFunctor
     (ComplexShape.up ℤ))]
 variable [CompactSpace (Spec (CommRingCat.of k))]
 variable [QuasiSeparatedSpace (Spec (CommRingCat.of k))]
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedGammaCompactSupport P :
-  DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤
-    DerivedCategory (ModuleCat.{u} Λ))
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedCohomologyCompactSupport P :
-  ℤ → DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) →
-    ModuleCat.{u} Λ)
 
 end CompactSupport
 

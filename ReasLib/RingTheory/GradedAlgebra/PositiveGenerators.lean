@@ -52,21 +52,6 @@ def ofFinset (elems : Finset A) (degree : {x // x ∈ elems} → ℕ)
 @[stacks 0BXE]
 def period (G : PositiveGenerators 𝒜) : ℕ := G.elems.attach.lcm G.degree
 
-/-- Each generator degree divides the period. -/
-theorem degree_dvd_period (G : PositiveGenerators 𝒜) (x : {x // x ∈ G.elems}) :
-    G.degree x ∣ G.period := sorry
-
-/-- The period is positive. -/
-theorem period_pos (G : PositiveGenerators 𝒜) : 0 < G.period := sorry
-
-/-- The defining properties of positive homogeneous generators and their period. -/
-@[stacks 0BXE]
-theorem spec (G : PositiveGenerators 𝒜) :
-    Algebra.adjoin (𝒜 0) (G.elems : Set A) = ⊤ ∧
-      (∀ x : {x // x ∈ G.elems}, x.1 ∈ 𝒜 (G.degree x)) ∧
-        (∀ x : {x // x ∈ G.elems}, 0 < G.degree x) ∧
-          (∀ x : {x // x ∈ G.elems}, G.degree x ∣ G.period) ∧ 0 < G.period := sorry
-
 end PositiveGenerators
 
 end GradedAlgebra

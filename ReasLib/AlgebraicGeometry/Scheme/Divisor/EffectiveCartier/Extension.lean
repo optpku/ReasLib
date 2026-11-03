@@ -26,14 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 
-/-- An effective Cartier divisor on an open subscheme of a locally Noetherian scheme extends
-to the ambient scheme when every stalk outside the open is a unique factorization monoid. -/
-theorem exists_extension_of_stalks_uniqueFactorizationMonoid
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (U : X.Opens)
-    (D : U.toScheme.IdealSheafData)
-    [AlgebraicGeometry.IsEffectiveCartierDivisor D.subschemeι]
-    (hUFD : ∀ x : X, x ∉ (U : Set X) → UniqueFactorizationMonoid (X.presheaf.stalk x)) :
-    ∃ D' : X.IdealSheafData,
-      AlgebraicGeometry.IsEffectiveCartierDivisor D'.subschemeι ∧ D = D'.comap U.ι := sorry
-
 end AlgebraicGeometry.Scheme.IdealSheafData

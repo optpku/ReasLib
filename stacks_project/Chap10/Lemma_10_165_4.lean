@@ -22,5 +22,4 @@ field-extension API.
 
 /- Lemma 10.165.4, tag `0C30`: a Stacks-separable field extension is
 geometrically normal over its base field. -/
-@[stacks 0C30]
-#check @Algebra.IsSeparableOver.isGeometricallyNormal
+

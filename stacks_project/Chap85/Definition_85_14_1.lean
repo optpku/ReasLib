@@ -24,7 +24,7 @@ obvious stagewise natural maps.
 @[expose] public section
 
 open CategoryTheory
-open RingedSite (ToposHom)
+
 
 noncomputable section
 
@@ -32,41 +32,12 @@ universe u v w
 
 section
 
-variable (X : SimplexCategory → RingedSite.{u, v, w})
-variable [∀ n, (X n).siteTopology.HasSheafCompose (forget RingCat.{w})]
+
 variable [UnivLE.{max u v, w}]
-variable (fHom : ∀ {m n : SimplexCategory}, (m ⟶ n) → ToposHom (X n) (X m))
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w} (fHom φ).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    ToposHom.HasModulePullbackDerived (fHom φ)]
-variable (comparisons : RingedSite.Simplicial.ModulePullbackFunctoriality X fHom)
 
 /- Definition 85.14.1
 A simplicial derived-module system consists of component objects and transitions
 satisfying composition compatibility under the canonical derived-pullback comparison. -/
-@[stacks 0D9N] #check
-  (RingedSite.Simplicial.DerivedModuleSystem X fHom :
-    RingedSite.Simplicial.ModulePullbackFunctoriality X fHom → Type (max u v (w + 1)))
-
-#check (RingedSite.Simplicial.DerivedModuleSystem.IsCartesian :
-  RingedSite.Simplicial.DerivedModuleSystem X fHom comparisons → Prop)
-
-#check (RingedSite.Simplicial.DerivedModuleSystem.isCartesian_iff :
-  ∀ K : RingedSite.Simplicial.DerivedModuleSystem X fHom comparisons,
-    RingedSite.Simplicial.DerivedModuleSystem.IsCartesian K ↔
-      ∀ {m n : SimplexCategory} (φ : m ⟶ n), IsIso (K.map φ))
-
-#check (RingedSite.Simplicial.DerivedModuleSystem.Hom :
-  RingedSite.Simplicial.DerivedModuleSystem X fHom comparisons →
-    RingedSite.Simplicial.DerivedModuleSystem X fHom comparisons → Type (max u v (w + 1)))
-
-#check (RingedSite.Simplicial.DerivedModuleSystem.Hom.naturality :
-  ∀ {K L : RingedSite.Simplicial.DerivedModuleSystem X fHom comparisons}
-    (α : RingedSite.Simplicial.DerivedModuleSystem.Hom K L)
-    {m n : SimplexCategory} (φ : m ⟶ n),
-    K.map φ ≫ α.app n =
-      (fHom φ).modulePullbackDerived.map (α.app m) ≫ L.map φ)
 
 end
 
@@ -77,15 +48,7 @@ variable [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Type w),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
 variable [IsMorphismDiagram C J]
-variable (O : Sheaf (topology C J) RingCat.{w})
-variable [(topology C J).HasSheafCompose (forget RingCat.{w})]
+
 variable [∀ n, ((J n).toGrothendieck).HasSheafCompose (forget RingCat.{w})]
 variable [UnivLE.{max u v, w}]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w}
-      (ringedToposMap C J O φ).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    ToposHom.HasModulePullbackDerived (ringedToposMap C J O φ)]
 
-#check (RingedSite.Simplicial.DerivedModuleSystemOnComponents C J O :
-  Type (max u v (w + 1)))

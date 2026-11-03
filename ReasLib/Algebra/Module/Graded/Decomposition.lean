@@ -46,28 +46,10 @@ def moduleFor (G : DirectSum.Gmodule (fun i ↦ 𝒜 i) M) : Module A (⨁ j, M 
       inferInstance inferInstance inferInstance inferInstance inferInstance G)
     inferInstance (DirectSum.decomposeRingEquiv 𝒜).toRingHom
 
-/-- Under `moduleFor`, a homogeneous scalar acts on a pure summand through the specified graded
-scalar action. -/
-@[simp, stacks 052N "homogeneous action for an explicit external graded module"]
-theorem moduleFor_smul_of (G : DirectSum.Gmodule (fun i ↦ 𝒜 i) M)
-    {i : ι} {j : κ} (a : 𝒜 i) (x : M j) :
-    (moduleFor 𝒜 M G).toSMul.smul (a : A) (DirectSum.of M j x) =
-      DirectSum.of M (i +ᵥ j)
-        (G.toGdistribMulAction.toGMulAction.toGSMul.smul a x) := sorry
-
 /-- The module over an internally graded algebra induced by the external graded-module action on
 its homogeneous pieces. -/
 @[reducible, stacks 052N "external graded module over an internal graded algebra"]
 def moduleOfDecomposition : Module A (⨁ j, M j) :=
   moduleFor 𝒜 M inferInstance
-
-/-- Under `moduleOfDecomposition`, a homogeneous scalar acts on a pure summand through the
-original graded scalar action. -/
-@[simp, stacks 052N "homogeneous action in the decomposed external module"]
-theorem moduleOfDecomposition_smul_of {i : ι} {j : κ}
-    (a : 𝒜 i) (x : M j) :
-    (moduleOfDecomposition 𝒜 M).toSMul.smul (a : A) (DirectSum.of M j x) =
-      DirectSum.of M (i +ᵥ j)
-        (GradedMonoid.GSMul.smul (A := fun n ↦ 𝒜 n) (M := M) a x) := sorry
 
 end DirectSum.Gmodule

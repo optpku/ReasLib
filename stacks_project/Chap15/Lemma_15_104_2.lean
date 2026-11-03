@@ -30,8 +30,4 @@ noncomputable section
 quasi-isomorphisms induces a quasi-isomorphism on product totals. The owner is stated for an
 abelian category with exact countable products and this check records the source specialization
 `C := AddCommGrpCat`. -/
-@[stacks 0EYX "columnwise quasi-isomorphisms induce product-total quasi-isomorphisms"]
-#check @HomologicalComplex₂.CoaugmentedResolution.ProductTotal.map_quasiIso_of_columnwise
-@[stacks 0EYX "abelian-group specialization of columnwise quasi-isomorphisms"]
-#check @HomologicalComplex₂.CoaugmentedResolution.ProductTotal.map_quasiIso_of_columnwise
-  (C := AddCommGrpCat)
+

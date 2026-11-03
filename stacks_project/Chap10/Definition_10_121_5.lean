@@ -35,5 +35,4 @@ variable (M M' : Submodule R V) [Submodule.IsLattice K M] [Submodule.IsLattice K
 
 @[stacks 02MG "lattice distance owner"]
 #check @Submodule.latticeDistance
-@[stacks 02MG "lattice distance specification"]
-#check @Submodule.latticeDistance_def
+

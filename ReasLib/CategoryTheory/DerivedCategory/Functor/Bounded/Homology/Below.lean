@@ -52,54 +52,6 @@ noncomputable def homologyIso (L : CochainComplex.Plus A) (n : ℤ) :
 
 namespace homologyIso
 
-/-- The forward comparison is the canonical transport through the ordinary derived category,
-the bounded inclusion, and the homotopy quotient comparison. -/
-@[simp]
-theorem hom (L : CochainComplex.Plus A) (n : ℤ) :
-    (homologyIso F L n).hom =
-      (DerivedCategory.homologyFunctorFactors B n).inv.app
-          ((CochainComplex.Plus.ι B).obj (F.mapCochainComplexPlus.obj L)) ≫
-        (DerivedCategory.homologyFunctor B n).map
-          ((DerivedCategory.Plus.Qh.compInclusionIso B).inv.app
-            (F.mapCochainComplexPlus.obj L)) ≫
-        (DerivedCategory.Plus.homologyFunctor B n).map
-          (DerivedCategory.Plus.Qh.map
-            ((Functor.Homotopy.Plus.quotientIso F).hom.app L)) := sorry
-
-/-- The inverse comparison reverses the homotopy quotient, bounded inclusion, and ordinary
-derived-category transports. -/
-@[simp]
-theorem inv (L : CochainComplex.Plus A) (n : ℤ) :
-    (homologyIso F L n).inv =
-      (DerivedCategory.Plus.homologyFunctor B n).map
-          (DerivedCategory.Plus.Qh.map
-            ((Functor.Homotopy.Plus.quotientIso F).inv.app L)) ≫
-        (DerivedCategory.homologyFunctor B n).map
-          ((DerivedCategory.Plus.Qh.compInclusionIso B).hom.app
-            (F.mapCochainComplexPlus.obj L)) ≫
-        (DerivedCategory.homologyFunctorFactors B n).hom.app
-          ((CochainComplex.Plus.ι B).obj (F.mapCochainComplexPlus.obj L)) := sorry
-
-/-- The bounded-below homology comparisons are natural in the source complex. -/
-@[reassoc]
-theorem hom_naturality {L M : CochainComplex.Plus A} (f : L ⟶ M) (n : ℤ) :
-    (F.mapCochainComplexPlus ⋙ CochainComplex.Plus.ι B ⋙
-          HomologicalComplex.homologyFunctor B (up ℤ) n).map f ≫
-        (homologyIso F M n).hom =
-      (homologyIso F L n).hom ≫
-        (HomotopyCategory.Plus.quotient A ⋙ F.toBoundedBelowDerived ⋙
-          DerivedCategory.Plus.homologyFunctor B n).map f := sorry
-
-/-- The inverse bounded-below homology comparisons are natural in the source complex. -/
-@[reassoc]
-theorem inv_naturality {L M : CochainComplex.Plus A} (f : L ⟶ M) (n : ℤ) :
-    (HomotopyCategory.Plus.quotient A ⋙ F.toBoundedBelowDerived ⋙
-          DerivedCategory.Plus.homologyFunctor B n).map f ≫
-        (homologyIso F M n).inv =
-      (homologyIso F L n).inv ≫
-        (F.mapCochainComplexPlus ⋙ CochainComplex.Plus.ι B ⋙
-          HomologicalComplex.homologyFunctor B (up ℤ) n).map f := sorry
-
 end homologyIso
 
 /-- The homology comparisons assemble into a natural isomorphism on bounded-below complexes. -/
@@ -117,11 +69,6 @@ noncomputable def homologyFunctorIso (n : ℤ) :
     (DerivedCategory.homologyFunctorFactors B n)
 
 namespace homologyFunctorIso
-
-/-- The component of the natural bounded-below homology comparison is `homologyIso`. -/
-@[simp]
-theorem app (L : CochainComplex.Plus A) (n : ℤ) :
-    (homologyFunctorIso F n).app L = homologyIso F L n := sorry
 
 end homologyFunctorIso
 

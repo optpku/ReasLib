@@ -41,28 +41,6 @@ variable {J : ∀ target : C, Set (PreZeroHypercover.{w} target)}
 variable {K : ∀ target : D, Set (PreZeroHypercover.{w} target)}
 variable [IsSite J] [IsSite K]
 
-/-- Indexed-family continuity is equivalent to preservation of selected image families and
-pullbacks along their members. -/
-theorem iff : IsContinuous u J K ↔
-    (∀ {target : C} (family : PreZeroHypercover.{w} target),
-      family ∈ J target → family.map u ∈ K (u.obj target)) ∧
-    (∀ {target : C} (family : PreZeroHypercover.{w} target),
-      family ∈ J target → ∀ (index : family.I₀) {T : C} (base : T ⟶ target),
-        PreservesLimit (cospan base (family.f index)) u) := sorry
-
-/-- The canonical comparison on a pullback along a selected covering member is an
-isomorphism for a continuous functor. -/
-theorem pullbackComparison_isIso (h : IsContinuous u J K)
-    {target : C} (family : PreZeroHypercover.{w} target) (hfamily : family ∈ J target)
-    (index : family.I₀) {T : C} (base : T ⟶ target)
-    [HasPullback base (family.f index)]
-    [HasPullback (u.map base) (u.map (family.f index))] :
-    IsIso (pullbackComparison u base (family.f index)) := sorry
-
-/-- The identity functor is continuous for every selected indexed-family site. -/
-instance id (J : ∀ target : C, Set (PreZeroHypercover.{w} target)) [IsSite J] :
-    IsContinuous (𝟭 C) J J := sorry
-
 end IsContinuous
 
 end CategoryTheory.PreZeroHypercover

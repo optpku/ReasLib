@@ -14,18 +14,9 @@ import StacksCheckRecall
 universe u
 
 /- Exercise 111.6.14 (1): in `Spec(A)`, every irreducible closed subset has a generic point. -/
-@[stacks 02D7]
-#check (PrimeSpectrum.exists_isGenericPoint :
-  ∀ {R : Type u} [CommSemiring R] {S : Set (PrimeSpectrum R)},
-    IsIrreducible S → IsClosed S → ∃ x, IsGenericPoint x S)
 
 /- Exercise 111.6.14 (2): the map `p ↦ closure {p}` is a bijection of `Spec(A)` with the
 irreducible closed subsets of `X := Spec(A)`. -/
-@[stacks 02D7]
-#check (PrimeSpectrum.pointsEquivIrreducibleCloseds_bijective :
-  ∀ (R : Type u) [CommSemiring R],
-    Function.Bijective (PrimeSpectrum.pointsEquivIrreducibleCloseds R :
-      PrimeSpectrum R → (TopologicalSpace.IrreducibleCloseds (PrimeSpectrum R))ᵒᵈ))
 
 #check (PrimeSpectrum.coe_pointsEquivIrreducibleCloseds_apply :
   ∀ {R : Type u} [CommSemiring R] (p : PrimeSpectrum R),

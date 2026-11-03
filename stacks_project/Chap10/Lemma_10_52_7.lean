@@ -19,5 +19,3 @@ import StacksCheckRecall
 Lemma 10.52.7 is the canonical localization-length inequality owned by ReasLib.
 -/
 
-@[stacks 00IZ]
-#check @length_localizedModule_le

@@ -18,11 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- Properness of a scheme morphism is inherited by its fibre over a residue field. -/
-def fiberToSpecResidueField_isProper
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] (y : Y) :
-    IsProper
-      ((Over.mk (f.fiberToSpecResidueField y) :
-        Over (Spec (CommRingCat.of (Y.residueField y)))).hom) := sorry
-
 end AlgebraicGeometry.Scheme.Hom

@@ -20,7 +20,6 @@ the second morphism has affine relative diagonal.
 
 open CategoryTheory AlgebraicGeometry
 open FiberedCategoryOver.Groupoids
-open FiberedCategoryOver.Groupoids.Hom (diagonal)
 open scoped Bicategory
 
 universe u
@@ -29,16 +28,6 @@ noncomputable section
 
 namespace AlgebraicGeometry.Groupoids.Hom
 namespace Affine
-
-/-- If a composite of morphisms of algebraic stacks is affine and the second
-morphism has affine relative diagonal, then the first morphism is affine. -/
-@[stacks 0GQE]
-theorem of_comp_of_affineDiagonal {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (b : Y ⟶ Z) [Affine (f ≫ b)]
-    [Affine (diagonal.{u + 1, u, u + 1} b)] :
-    Affine f :=
-  sorry
 
 end Affine
 end AlgebraicGeometry.Groupoids.Hom

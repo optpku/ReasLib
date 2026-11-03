@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.163.8 [stacks 0C22]: canonical recall of normality ascent along a
 flat algebra with normal residue-field fibers. -/
-@[stacks 0C22]
-#check @Algebra.Fiber.isNormalRing_of_flat
+

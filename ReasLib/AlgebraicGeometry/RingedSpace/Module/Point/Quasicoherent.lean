@@ -28,8 +28,4 @@ namespace AlgebraicGeometry.RingedPoint.Module
 
 variable (R : Type u) [CommRing R]
 
-/-- Every module sheaf on `RingedPoint.of R` is quasi-coherent. -/
-@[stacks 01BH "quasi-coherent modules on a ringed point"]
-instance isQuasicoherent (G : (RingedPoint.of R).Modules) : G.IsQuasicoherent := sorry
-
 end AlgebraicGeometry.RingedPoint.Module

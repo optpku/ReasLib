@@ -18,10 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- A surjective finite locally free morphism transfers the resolution property from its
-source to its target. -/
-theorem hasResolutionProperty_of_surjective_finiteLocallyFree {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [Surjective f] [IsFiniteLocallyFree f] (hX : HasResolutionProperty X) :
-    HasResolutionProperty Y := sorry
-
 end AlgebraicGeometry.Scheme

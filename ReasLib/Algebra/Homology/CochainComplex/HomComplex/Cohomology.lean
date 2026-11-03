@@ -63,36 +63,4 @@ noncomputable def homologyHomLinearEquiv (R : Type w) [Ring R] [Linear R C]
         (HomotopyCategory.quotient C (up ℤ)).obj (I⟦n⟧)) :=
   (homologyHomAddEquiv N I n).linearEquiv R
 
-/-- The canonical additive equivalence from Hom-complex cohomology to shifted homotopy
-morphisms commutes with precomposition. -/
-theorem homologyHomEquiv_naturality_left
-    {N N' I : CochainComplex C ℤ} (f : N ⟶ N') (n : ℤ) :
-    CommSq
-      (HomologicalComplex.homologyMap (homComplexPrecomp f) n)
-      ((homologyHomAddEquiv N' I n).toAddCommGrpIso.hom)
-      ((homologyHomAddEquiv N I n).toAddCommGrpIso.hom)
-      ((preadditiveCoyoneda.map
-        (((HomotopyCategory.quotient C (up ℤ)).map f).op)).app
-          ((HomotopyCategory.quotient C (up ℤ)).obj (I⟦n⟧))) := sorry
-
-/-- The linear shifted-Hom equivalence is contravariantly natural in the source complex. -/
-theorem homologyHomLinearEquiv_naturality_left
-    (R : Type w) [Ring R] [Linear R C]
-    {N N' I : CochainComplex C ℤ} (f : N ⟶ N') (n : ℤ)
-    (x : (HomComplex N' I).homology n) :
-    homologyHomLinearEquiv R N I n
-        (HomologicalComplex.homologyMap (homComplexPrecomp (f := f) (I := I)) n x) =
-      (HomotopyCategory.quotient C (up ℤ)).map f ≫
-        homologyHomLinearEquiv R N' I n x := sorry
-
-/-- The linear shifted-Hom equivalence is covariantly natural in the target complex. -/
-theorem homologyHomLinearEquiv_naturality_right
-    (R : Type w) [Ring R] [Linear R C]
-    {N I I' : CochainComplex C ℤ} (f : I ⟶ I') (n : ℤ)
-    (x : (HomComplex N I).homology n) :
-    homologyHomLinearEquiv R N I' n
-        (HomologicalComplex.homologyMap (homComplexPostcomp (N := N) f) n x) =
-      homologyHomLinearEquiv R N I n x ≫
-        (HomotopyCategory.quotient C (up ℤ)).map (f⟦n⟧') := sorry
-
 end CochainComplex.HomComplex

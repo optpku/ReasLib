@@ -231,31 +231,9 @@ theorem topologicalKrullDim_dependentLocus_eq_ringKrullDim (R : Type u) [CommRin
   rw [dependentLocus_eq_zeroLocus]
   exact Ideal.topologicalKrullDim_zeroLocus_eq_ringKrullDim_quotient _
 
-/-- The quotient by the 2-minors of `matrix ℤ` has Krull dimension `5`. -/
-theorem ringKrullDim_quotient_minorIdeal_int :
-    ringKrullDim (MvPolynomial (Fin 2 × Fin 3) ℤ ⧸ Matrix.minorIdeal 2 (matrix ℤ)) = 5 := sorry
-
-/-- The quotient by the 2-minors of `matrix k` has Krull dimension `4`. -/
-theorem ringKrullDim_quotient_minorIdeal_field {k : Type u} [Field k] :
-    ringKrullDim (MvPolynomial (Fin 2 × Fin 3) k ⧸ Matrix.minorIdeal 2 (matrix k)) = 4 := sorry
-
 /-- The residue-dependence locus of two generic three-coordinate vectors over `ℤ`
 is Zariski closed. -/
 theorem isClosed_dependentLocus_int : IsClosed (dependentLocus ℤ) :=
   isClosed_dependentLocus ℤ
-
-/-- The residue-dependence locus of two generic three-coordinate vectors over `ℤ`
-has topological Krull dimension `5`. -/
-theorem topologicalKrullDim_dependentLocus :
-    topologicalKrullDim (dependentLocus ℤ) = 5 := by
-  rw [topologicalKrullDim_dependentLocus_eq_ringKrullDim]
-  exact ringKrullDim_quotient_minorIdeal_int
-
-/-- The residue-dependence locus of two generic three-coordinate vectors over a field
-has topological Krull dimension `4`. -/
-theorem topologicalKrullDim_dependentLocus_field {k : Type u} [Field k] :
-    topologicalKrullDim (dependentLocus k) = 4 := by
-  rw [topologicalKrullDim_dependentLocus_eq_ringKrullDim]
-  exact ringKrullDim_quotient_minorIdeal_field
 
 end MvPolynomial.TwoVectors

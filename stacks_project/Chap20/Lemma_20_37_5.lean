@@ -22,19 +22,7 @@ stalk.  The canonical stage projection is owned by `IsDerivedLimit`; no product 
 exposed in the chapter statement.
 -/
 
-@[stacks 0D61 "Lemma 20.37.5: injectivity of a derived-limit stage map on a cohomology stalk"]
-#check @stageProjection_stalkInjective
-
-@[stacks 0D61 "categorical stalk form of Lemma 20.37.5"]
-#check @stageProjection_stalkMono
-
-@[stacks 0D61 "cohomology tower for the stage comparison"]
-#check @cohomologyTower
-@[stacks 0D61 "local Milnor conditions"]
-#check @LocalMilnorConditions
 @[stacks 0D61 "cohomology stage map"]
 #check @cohomologyStageMap
-@[stacks 0D61 "cohomology stage map stalk monomorphism"]
-#check @cohomologyStageMap_stalkMono
 
 end

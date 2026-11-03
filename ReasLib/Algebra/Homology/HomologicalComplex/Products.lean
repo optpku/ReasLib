@@ -41,18 +41,4 @@ noncomputable def piHomologyComparison (K : I → HomologicalComplex C c) (i : �
     (∏ᶜ K).homology i ⟶ ∏ᶜ fun j ↦ (K j).homology i :=
   Pi.lift fun j ↦ homologyMap (Pi.π K j) i
 
-/-- The homology-product comparison is characterized by the homology maps of the termwise
-product projections. -/
-@[stacks 07KC, simp, reassoc (attr := simp)]
-theorem piHomologyComparison_π (K : I → HomologicalComplex C c) (i : ι) (j : I) :
-    piHomologyComparison K i ≫ Pi.π (fun k ↦ (K k).homology i) j =
-      homologyMap (Pi.π K j) i := sorry
-
-/-- Exact products make the canonical comparison from homology of a termwise product to the
-product of homology objects invertible. -/
-@[stacks 07KC]
-instance piHomologyComparison_isIso (K : I → HomologicalComplex C c) (i : ι)
-    [HasExactLimitsOfShape (Discrete I) C] :
-    IsIso (piHomologyComparison K i) := sorry
-
 end HomologicalComplex

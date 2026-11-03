@@ -47,32 +47,4 @@ noncomputable def completedModule [IsAdicComplete I M] :
 -- `AdicCompletion.module` when `M` is itself an adic completion.
 attribute [local instance] completedModule
 
-/-- The ordinary completion equivalence respects the canonical action of the
-completed coefficient ring. -/
-@[stacks 09BA "completed-module scalar compatibility"]
-theorem completionLinearEquiv_map_smul [IsAdicComplete I M]
-    (a : AdicCompletion I R) (x : M) :
-    AdicCompletion.ofLinearEquiv I M (a • x) =
-      a • AdicCompletion.ofLinearEquiv I M x := sorry
-
-/-- The canonical equivalence from a complete module to its ordinary adic
-completion, linear over the completed coefficient ring. -/
-@[stacks 09BA "completed-module linear equivalence"]
-noncomputable def completionLinearEquiv [IsAdicComplete I M] :
-    M ≃ₗ[AdicCompletion I R] AdicCompletion I M :=
-  { toFun := AdicCompletion.ofLinearEquiv I M
-    invFun := (AdicCompletion.ofLinearEquiv I M).symm
-    left_inv := (AdicCompletion.ofLinearEquiv I M).left_inv
-    right_inv := (AdicCompletion.ofLinearEquiv I M).right_inv
-    map_add' := (AdicCompletion.ofLinearEquiv I M).map_add
-    map_smul' := completionLinearEquiv_map_smul }
-
-/-- A complete module over a Noetherian ring is finite over the completed
-coefficient ring when its reduction modulo the defining ideal is finite. -/
-@[stacks 09BA "complete-module finite-generation bridge"]
-theorem moduleFinite_of_finite_quotient
-    [IsNoetherianRing R] [IsAdicComplete I M]
-    [Module.Finite (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M))] :
-    Module.Finite (AdicCompletion I R) M := sorry
-
 end IsAdicComplete

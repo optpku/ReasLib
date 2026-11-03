@@ -36,19 +36,4 @@ variable [HasWeakSheafify JC (Type w)] [HasWeakSheafify JD (Type w)]
 variable [∀ X : C, HasWeakSheafify (JC.over X) (Type w)]
 variable [∀ Y : D, HasWeakSheafify (JD.over Y) (Type w)]
 
-/-- Lemma 18.43.2, predicate-refined form: inverse image along a morphism of topoi preserves
-set-valued locally constant sheaves without changing the allowed constant models. -/
-@[stacks 093R "predicate"]
-theorem inverseImage_isLocallyConstantWith (f : MorphismOfTopoiIn JD JC)
-    (P : Type w → Prop) (F : Sheaf JD (Type w))
-    [Sheaf.IsLocallyConstantWith (J := JD) P F] :
-    Sheaf.IsLocallyConstantWith (J := JC) P ((f⁻¹).obj F) := sorry
-
-/-- Lemma 18.43.2: inverse image along a morphism of topoi preserves set-valued locally constant
-sheaves. -/
-@[stacks 093R]
-theorem inverseImage_isLocallyConstant (f : MorphismOfTopoiIn JD JC)
-    (F : Sheaf JD (Type w)) [Sheaf.IsLocallyConstant F] :
-    Sheaf.IsLocallyConstant ((f⁻¹).obj F) := sorry
-
 end CategoryTheory.MorphismOfTopoiIn

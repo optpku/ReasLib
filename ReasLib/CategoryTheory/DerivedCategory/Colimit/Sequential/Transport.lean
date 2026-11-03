@@ -32,12 +32,4 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 variable [HasDerivedCategory.{w} A]
 variable [HasColimitsOfShape ℕ A]
 
-/-- Stacks 0D8Z: if the derived image of a termwise sequential colimit is isomorphic to `X`,
-then `X` is a homotopy colimit of the derived image sequence. -/
-@[stacks 0D8Z]
-theorem isOf_of_iso [HasExactColimitsOfShape ℕ A]
-    (S : ℕ ⥤ CochainComplex A ℤ) {X : DerivedCategory A}
-    (e : DerivedCategory.Q.obj (colimit S) ≅ X) :
-    HomotopyColimit.IsOf (S ⋙ DerivedCategory.Q) X := sorry
-
 end CategoryTheory.DerivedCategory.SequentialColimit

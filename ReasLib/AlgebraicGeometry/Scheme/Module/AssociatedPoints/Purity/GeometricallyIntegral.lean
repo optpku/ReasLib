@@ -19,12 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The structure sheaf of the source of a finite type flat morphism with geometrically integral
-fibres is universally pure over the target. -/
-theorem isUniversallyPureOver_of_flat_of_geometricallyIntegral
-    {X S : Scheme.{u}} (f : X ⟶ S) [Hom.FiniteType f] [Flat f]
-    [GeometricallyIntegral f] :
-    Modules.IsUniversallyPureOver
-      (SheafOfModules.unit X.ringCatSheaf : X.Modules) f := sorry
-
 end AlgebraicGeometry.Scheme

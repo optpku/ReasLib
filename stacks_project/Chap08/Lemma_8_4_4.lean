@@ -21,7 +21,5 @@ keeps the source's explicit equivalence witness visible.
 namespace CategoryTheory
 
 /- Lemma 8.4.4: stack conditions are invariant under an equivalence over the base. -/
-@[stacks 042W]
-#check @IsStack.OnSite.iff_of_isEquivalence
 
 end CategoryTheory

@@ -349,18 +349,6 @@ component. -/
     f.nonnegativePart n x = f n x := by
   rfl
 
-/-- Restricting the identity chain-DGA homomorphism gives the graded identity. -/
-@[simp] theorem nonnegativePart_id (A : ChainDGAlgebra.{u, v} R) [A.IsStrictlyCommutative] :
-    (ChainDGAlgebra.Hom.id A).nonnegativePart = 𝟙 A.nonnegativePart := by
-  rfl
-
-/-- Restriction to nonnegative degrees preserves composition. -/
-@[simp] theorem nonnegativePart_comp {C : ChainDGAlgebra.{u, v} R} [C.IsStrictlyCommutative]
-    (g : ChainDGAlgebra.Hom B C) (f : ChainDGAlgebra.Hom A B) :
-    (ChainDGAlgebra.Hom.comp g f).nonnegativePart =
-      NonnegGradedAlgebra.Hom.comp g.nonnegativePart f.nonnegativePart := by
-  rfl
-
 end Hom
 
 /-- A chain DGA is nonnegative when its underlying integer chain complex is strictly supported

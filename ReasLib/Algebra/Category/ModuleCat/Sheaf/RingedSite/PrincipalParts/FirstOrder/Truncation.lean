@@ -35,12 +35,4 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {O₁ O₂ : Sheaf J CommRingCat.{max u v}}
 
-/-- Tag 0G3T: the first-principal-parts sheaf projection factors through zeroth-order
-truncation. -/
-@[stacks 0G3T "first-order projection"]
-theorem projection_eq_truncate (phi : O₁ ⟶ O₂)
-    (F : ringedSiteModuleCategory J O₂) :
-    projection phi F =
-      PrincipalParts.truncate phi F (Nat.zero_le 1) ≫ ZerothOrder.projection phi F := sorry
-
 end SheafOfModules.RingedSite.PrincipalParts.FirstOrder

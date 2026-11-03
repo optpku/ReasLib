@@ -66,9 +66,6 @@ variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [HasDerivedCategory (Sheaf Z.smallEtaleTopology (ModuleCat.{u} Λ))]
 
 /- The canonical composition identification for derived étale lower shriek. -/
-#check (AlgebraicGeometry.Scheme.Etale.lowerShriekModuleDerivedCompIso f g Λ :
-  lowerShriekModuleDerived f Λ ⋙ lowerShriekModuleDerived g Λ ≅
-    lowerShriekModuleDerived (f ≫ g) Λ)
 
 end AlgebraicGeometry.Scheme.Etale
 

@@ -18,12 +18,4 @@ open AlgebraicGeometry
 
 namespace AlgebraicGeometry.RingedSpace.Hom.BoundedBaseChange
 
-@[stacks 09V5] #check @pointInclusionCommSq
-#check @pointInclusionMap_isIso
-#check @isIso_of_isMap
-#check @source
-#check @target
-#check @app
-#check @IsMapAt
-
 end AlgebraicGeometry.RingedSpace.Hom.BoundedBaseChange

@@ -96,58 +96,6 @@ def of
   finite := inferInstance
   quotientEquiv_mem_iff := quotientEquiv_mem_iff
 
-/-- Lemma 10.98.3 (0EKC): a positive inverse system of finite graded modules
-with the stated successor kernel condition admits a finite graded adic
-quotient realization. -/
-@[stacks 0EKC]
-theorem nonempty
-    [IsNoetherianRing A]
-    (I : HomogeneousIdeal 𝒜)
-    (h_irrelevant : I ≤ 𝒜₊)
-    (G : PNatInverseSystem (ModuleCat.{max u v} A))
-    (𝒢 : ∀ n : ℕ+, ℤ → Submodule ℤ (G.stage n))
-    [∀ n : ℕ+, DirectSum.Decomposition (𝒢 n)]
-    [∀ n : ℕ+, SetLike.GradedSMul 𝒜 (𝒢 n)]
-    [∀ n : ℕ+, Module.Finite A (G.stage n)]
-    (h_transition_degree :
-      ∀ (n : ℕ+) (d : ℤ) {x : G.stage (n + 1)},
-        x ∈ 𝒢 (n + 1) d → G.stepLinearMap n x ∈ 𝒢 n d)
-    (h_step_surjective : ∀ n : ℕ+, Function.Surjective (G.stepLinearMap n))
-    (h_step_kernel :
-      ∀ n : ℕ+,
-        LinearMap.ker (G.stepLinearMap n) =
-          I.toIdeal ^ (n : ℕ) • (⊤ : Submodule A (G.stage (n + 1)))) :
-    Nonempty (Realization 𝒜 I G 𝒢) := sorry
-
 end Realization
-
-/-- Lemma 10.98.4 (0EKD): if the tensor-to-limit completion comparison of a
-degree-preserving positive inverse-system cone is an isomorphism, then so is
-the induced map on every homogeneous degree. -/
-@[stacks 0EKD]
-theorem degreewiseLimitMap_isIso
-    (I : HomogeneousIdeal 𝒜)
-    (h_irrelevant : I ≤ 𝒜₊)
-    (G : PNatInverseSystem (ModuleCat.{max u v} A))
-    (s : Cone G)
-    (𝓜 : ℤ → Submodule ℤ s.pt)
-    [DirectSum.Decomposition 𝓜]
-    [SetLike.GradedSMul 𝒜 𝓜]
-    (𝒢 : ∀ n : ℕ+, ℤ → Submodule ℤ (G.stage n))
-    [∀ n : ℕ+, DirectSum.Decomposition (𝒢 n)]
-    [∀ n : ℕ+, SetLike.GradedSMul 𝒜 (𝒢 n)]
-    (h_transition_degree :
-      ∀ {i j : ℕ+} (hij : i ≤ j) (d : ℤ) {x : G.stage j},
-        x ∈ 𝒢 j d → G.transitionLinearMap hij x ∈ 𝒢 i d)
-    (h_stage_annihilated :
-      ∀ n : ℕ+,
-        I.toIdeal ^ (n : ℕ) • (⊤ : Submodule A (G.stage n)) = ⊥)
-    (h_cone_degree :
-      ∀ (n : ℕ+) (d : ℤ) {x : s.pt},
-        x ∈ 𝓜 d → PNatInverseSystem.Cone.stageMap s n x ∈ 𝒢 n d)
-    [IsIso (PNatInverseSystem.Cone.tensorToLimitOfAnnihilated
-      s I.toIdeal h_stage_annihilated)]
-    (d : ℤ) :
-    IsIso (GradedModule.PNat.limitMap 𝒜 G s 𝓜 𝒢 h_transition_degree h_cone_degree d) := sorry
 
 end AdicCompletion.Graded

@@ -31,31 +31,4 @@ variable [∀ (Y Z : Scheme.{u}) (f : Y ⟶ Z)
 variable [Abelian (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ))]
 variable [HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ))]
 
-/-- A constructible degree-`b` étale cohomology sheaf admits an affine finite extension-by-zero
-sum mapping to its derived object whose induced degree-`b` homology map is epimorphic. -/
-theorem exists_affineFiniteSum_shift_epi
-    (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ))) (b : ℤ)
-    (hHb : IsConstructibleEtaleModule
-      (fun {Y} f ↦
-        ((Scheme.smallEtalePullback f).sheafPullback (ModuleCat.{v} Λ)
-          X.smallEtaleTopology Y.smallEtaleTopology).obj)
-      (fun {Y} G ↦ IsFiniteTypeLocallyConstantModule G)
-      ((DerivedCategory.homologyFunctor
-        (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)) b).obj K)) :
-    ∃ (n : ℕ) (U : Fin n → Scheme.{u}) (j : ∀ i, U i ⟶ X)
-      (hEtale : ∀ i, Etale (j i))
-      (hAff : ∀ i, IsAffine (U i))
-      (hKan : ∀ i, ∀ G : (U i).Etaleᵒᵖ ⥤ ModuleCat.{v} Λ,
-        (@etaleRestriction (U i) X (j i) (hEtale i)).op.HasLeftKanExtension G)
-      (hSh : ∀ i, HasWeakSheafify (U i).smallEtaleTopology (ModuleCat.{v} Λ))
-      (hCoprod : HasCoproduct fun k : Fin n ↦
-        (moduleExtensionByZero (j k)).obj
-          ((constantSheaf (U k).smallEtaleTopology (ModuleCat.{v} Λ)).obj (.of Λ Λ))),
-      ∃ (φ :
-            ((DerivedCategory.singleFunctor
-                (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)) 0).obj
-              (@finiteExtensionByZeroSum X Λ _ n U j hEtale hKan inferInstance hSh hCoprod))⟦-b⟧ ⟶ K),
-        Epi (CategoryTheory.DerivedCategory.homologyMapOfShiftedSingle
-          (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)) φ) := sorry
-
 end AlgebraicGeometry.Scheme.Etale.Derived

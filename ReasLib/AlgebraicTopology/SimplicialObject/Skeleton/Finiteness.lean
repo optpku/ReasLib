@@ -32,16 +32,6 @@ universe w
 
 namespace SSet.Truncated
 
-/-- Left extension along the truncated simplex-category inclusion preserves objectwise
-finiteness. -/
-@[stacks 018V "skeleton preserves degreewise finiteness"]
-instance sk.objFinite {n : ℕ} (U : SSet.Truncated.{w} n) [U.ObjFinite] :
-    ((Truncated.sk n).obj U).ObjFinite where
-  finite Delta :=
-    Finite.of_equiv (colimit (diagram U Delta.unop))
-      (h := FintypeCat.finite_of_isColimit (colimit.isColimit _))
-      (Iso.toEquiv (isoColimit U Delta.unop).symm)
-
 end SSet.Truncated
 
 namespace SSet
@@ -53,14 +43,6 @@ instance truncation.objFinite (n : ℕ) (U : SSet.{w}) [U.ObjFinite] :
     ((truncation n).obj U).ObjFinite :=
   CategoryTheory.Functor.ObjFinite.comp
     (SimplexCategory.Truncated.inclusion n).op U
-
-/-- The full simplicial skeleton of an objectwise finite simplicial set is objectwise finite.
-This low-priority presentation bridge exposes the canonical truncated-skeleton result through
-Mathlib's bundled `SSet.sk`; it does not introduce a second mathematical construction. -/
-@[stacks 018V "full skeleton preserves degreewise finiteness"]
-instance (priority := 40) sk.objFinite (n : ℕ) (U : SSet.{w}) [U.ObjFinite] :
-    ((sk n).obj U).ObjFinite :=
-  SSet.Truncated.sk.objFinite ((truncation n).obj U)
 
 /-- Skeleton preserves the existence of a vertex. -/
 @[stacks 018V "skeleton preserves nonemptiness"]

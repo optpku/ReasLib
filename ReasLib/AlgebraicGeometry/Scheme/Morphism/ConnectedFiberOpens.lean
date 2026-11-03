@@ -22,9 +22,4 @@ def HasConnectedFiberOpens {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
   ∀ (s : S) (U : (f.fiber s).Opens), U.1.Nonempty →
     _root_.IsConnected (U : Set (f.fiber s))
 
-/-- Irreducible or empty fibres have connected nonempty open subsets. -/
-theorem hasConnectedFiberOpens_of_irreducible {X S : Scheme.{u}} (f : X ⟶ S)
-    (h : ∀ s : S, IsEmpty (f.fiber s) ∨ IrreducibleSpace (f.fiber s)) :
-    HasConnectedFiberOpens f := sorry
-
 end AlgebraicGeometry.Scheme.Hom

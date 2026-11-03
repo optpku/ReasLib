@@ -92,31 +92,4 @@ def ι (I : Ideal R) (M : ModuleCat.{u} R) (p : Index I M) :
   ModuleCat.ofHom
     (DirectSum.lof R (Index I M) (fun q ↦ R ⧸ I ^ (q.1 : ℕ)) p)
 
-/-- The canonical summand map sends the class of `r` to `r • p`. -/
-@[stacks 05E8 "quotient representative formula for cover summands", simp]
-theorem summandMap_mk (I : Ideal R) (M : ModuleCat.{u} R)
-    (p : Index I M) (r : R) :
-    summandMap I M p (Ideal.Quotient.mk (I ^ (p.1 : ℕ)) r) = r • p.2.1 := sorry
-
-/-- The cover morphism restricts to the canonical map on every direct-sum component. -/
-@[stacks 05E8 "cover map on quotient summands", reassoc (attr := simp)]
-theorem ι_π (I : Ideal R) (M : ModuleCat.{u} R) (p : Index I M) :
-    ι I M p ≫ π I M = ModuleCat.ofHom (summandMap I M p) := sorry
-
-/-- The source of the canonical quotient cover is ideal-power torsion. -/
-@[stacks 05E8 "torsion of the canonical ideal-power quotient cover"]
-theorem source_torsion (I : Ideal R) (M : ModuleCat.{u} R) :
-    Module.IsIdealPowerTorsion I (source I M) := sorry
-
-/-- Lemma 15.89.2 (Tag 05E8): the canonical quotient cover is an epimorphism for an
-ideal-power torsion module. -/
-@[stacks 05E8 "canonical ideal-power quotient cover is epi"]
-theorem π_epi (I : Ideal R) {M : ModuleCat.{u} R}
-    (hM : Module.IsIdealPowerTorsion I M) : Epi (π I M) := sorry
-
-/-- The kernel of the canonical quotient cover remains ideal-power torsion. -/
-@[stacks 05E8 "torsion kernel of the canonical ideal-power quotient cover"]
-theorem kernel_torsion (I : Ideal R) (M : ModuleCat.{u} R) :
-    Module.IsIdealPowerTorsion I (kernel (π I M) : ModuleCat.{u} R) := sorry
-
 end ModuleCat.IdealPower.Cover

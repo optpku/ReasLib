@@ -28,19 +28,6 @@ variable {X Y : FiberedCategoryOver.Groupoids C}
 
 namespace FiberedCategoryOver.Groupoids.relativelyRepresentable
 
-/-- Lemma 4.42.4 (Stacks 02Y8): a relatively representable morphism is faithful on every
-fiber. -/
-@[stacks 02Y8]
-theorem fiberwiseFaithful
-    {F : X ⟶ Y} (hF : relativelyRepresentable F) (U : C) :
-    (fiberFunctor F U).Faithful := sorry
-
-/-- The underlying based functor of a relatively representable morphism is faithful. -/
-@[stacks 02Y8 "total functor is faithful"]
-theorem faithful
-    {F : X ⟶ Y} (hF : relativelyRepresentable F) :
-    (toBasedFunctor F).Faithful := sorry
-
 end FiberedCategoryOver.Groupoids.relativelyRepresentable
 
 end CategoryTheory

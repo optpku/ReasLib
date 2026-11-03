@@ -30,21 +30,3 @@ variable {A : Type u} [CommRing A]
 def largestHenselianIdeal : Ideal A :=
   sSup {I : Ideal A | HenselianRing A I}
 
-/-- The supremum defining `largestHenselianIdeal` is itself henselian. -/
-@[stacks 0G1S "henselian structure for the largest henselian ideal"]
-instance largestHenselianIdeal_henselianRing :
-    HenselianRing A largestHenselianIdeal := sorry
-
-/-- Every henselian ideal is contained in `largestHenselianIdeal`. -/
-theorem le_largestHenselianIdeal (I : Ideal A) [HenselianRing A I] :
-    I ≤ largestHenselianIdeal := sorry
-
-/-- `largestHenselianIdeal` is the greatest member of the henselian ideals of `A`. -/
-theorem isGreatest_largestHenselianIdeal :
-    IsGreatest {I : Ideal A | HenselianRing A I} largestHenselianIdeal := sorry
-
-/-- Lemma 15.11.15 (0G1S): every commutative ring has a largest ideal defining a henselian
-pair. -/
-@[stacks 0G1S "largest henselian ideal"]
-theorem exists_largest_henselianIdeal :
-    ∃ I : Ideal A, HenselianRing A I ∧ ∀ J : Ideal A, HenselianRing A J → J ≤ I := sorry

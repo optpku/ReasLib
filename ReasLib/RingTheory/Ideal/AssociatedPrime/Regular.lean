@@ -28,14 +28,6 @@ section Regular
 variable {R : Type u} [CommSemiring R]
 variable {M : Type v} [AddCommMonoid M] [Module R M]
 
-/-- An ideal containing an element that acts regularly on a module is not an associated prime of
-that module.  Unlike the converse prime-avoidance direction, this needs neither finite generation
-of the module nor finiteness of its associated-prime set. -/
-@[stacks 0BHZ "regular elements avoid associated primes"]
-theorem not_mem_associatedPrimes_of_mem_isSMulRegular
-    {I : Ideal R} {x : R} (hx : x ∈ I) (hx_regular : IsSMulRegular M x) :
-    I ∉ associatedPrimes R M := sorry
-
 end Regular
 
 section Finite

@@ -37,59 +37,6 @@ variable [∀ (n : ℕ) (F : Fin n → Sheaf X.smallEtaleTopology (ModuleCat.{w}
   HasCoproduct F]
 variable [HasCokernels (Sheaf X.smallEtaleTopology (ModuleCat.{w} Λ))]
 
-/-- A constructible étale module sheaf is exactly a cokernel of a morphism between finite
-coproducts of regular constant sheaves extended by zero from quasi-compact and quasi-separated
-étale objects. -/
-theorem isConstructibleEtaleModule_iff_exists_cokernel
-    (hExtension : ∀ (U : X.Etale) (P : U.left.Etaleᵒᵖ ⥤ ModuleCat.{w} Λ),
-      (@etaleRestriction U.left X U.hom U.prop).op.HasLeftKanExtension P)
-    (F : Sheaf X.smallEtaleTopology (ModuleCat.{w} Λ)) :
-    IsConstructibleEtaleModule
-        (fun {Y} f ↦
-          ((Scheme.smallEtalePullback f).sheafPullback (ModuleCat.{w} Λ)
-            X.smallEtaleTopology Y.smallEtaleTopology).obj)
-        (fun {Y} G ↦ IsFiniteTypeLocallyConstantModule G) F ↔
-      ∃ (n m : ℕ) (U : Fin n → X.Etale) (V : Fin m → X.Etale),
-        (∀ i, CompactSpace (U i).left) ∧
-          (∀ i, QuasiSeparatedSpace (U i).left) ∧
-            (∀ k, CompactSpace (V k).left) ∧
-              (∀ k, QuasiSeparatedSpace (V k).left) ∧
-                ∃ (φ :
-                    finiteExtensionByZeroSum (X := X) (Λ := Λ)
-                        (h := fun k ↦ (V k).prop)
-                        (hKan := fun k P ↦ hExtension (V k) P)
-                        (fun k ↦ (V k).left) (fun k ↦ (V k).hom) ⟶
-                    finiteExtensionByZeroSum (X := X) (Λ := Λ)
-                        (h := fun i ↦ (U i).prop)
-                        (hKan := fun i P ↦ hExtension (U i) P)
-                        (fun i ↦ (U i).left) (fun i ↦ (U i).hom)),
-                  Nonempty (F ≅ cokernel φ) := sorry
-
-/-- A constructible étale module sheaf is exactly a cokernel of a morphism between finite
-coproducts of regular constant sheaves extended by zero from affine étale objects. -/
-theorem isConstructibleEtaleModule_iff_exists_cokernel_affine
-    (hExtension : ∀ (U : X.Etale) (P : U.left.Etaleᵒᵖ ⥤ ModuleCat.{w} Λ),
-      (@etaleRestriction U.left X U.hom U.prop).op.HasLeftKanExtension P)
-    (F : Sheaf X.smallEtaleTopology (ModuleCat.{w} Λ)) :
-    IsConstructibleEtaleModule
-        (fun {Y} f ↦
-          ((Scheme.smallEtalePullback f).sheafPullback (ModuleCat.{w} Λ)
-            X.smallEtaleTopology Y.smallEtaleTopology).obj)
-        (fun {Y} G ↦ IsFiniteTypeLocallyConstantModule G) F ↔
-      ∃ (n m : ℕ) (U : Fin n → X.Etale) (V : Fin m → X.Etale),
-        (∀ i, IsAffine (U i).left) ∧
-          (∀ k, IsAffine (V k).left) ∧
-            ∃ (φ :
-                finiteExtensionByZeroSum (X := X) (Λ := Λ)
-                    (h := fun k ↦ (V k).prop)
-                    (hKan := fun k P ↦ hExtension (V k) P)
-                    (fun k ↦ (V k).left) (fun k ↦ (V k).hom) ⟶
-                  finiteExtensionByZeroSum (X := X) (Λ := Λ)
-                    (h := fun i ↦ (U i).prop)
-                    (hKan := fun i P ↦ hExtension (U i) P)
-                    (fun i ↦ (U i).left) (fun i ↦ (U i).hom)),
-              Nonempty (F ≅ cokernel φ) := sorry
-
 end
 
 end CategoryTheory.Sheaf

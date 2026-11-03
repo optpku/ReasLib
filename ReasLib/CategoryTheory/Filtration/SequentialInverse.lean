@@ -72,14 +72,6 @@ abbrev coneApp {I : C} {admissibleEpi : MorphismProperty C} {pieceProperty : C �
     I ⟶ F.tower.obj (op n) :=
   F.toCone.app (op n)
 
-/-- The quotient-stage maps of a sequential inverse filtration commute with the successor
-transition maps. -/
-@[reassoc]
-theorem coneApp_succ_comp_transitionMap {I : C} {admissibleEpi : MorphismProperty C}
-    {pieceProperty : C → Prop} (F : SequentialInverseFiltration I admissibleEpi pieceProperty)
-    (n : ℕ) :
-    F.coneApp (n + 1) ≫ F.tower.transitionMap (Nat.le_succ n) = F.coneApp n := sorry
-
 /-- A sequential inverse filtration provides the limit of its quotient tower. -/
 instance instHasLimit {I : C} {admissibleEpi : MorphismProperty C} {pieceProperty : C → Prop}
     (F : SequentialInverseFiltration I admissibleEpi pieceProperty) : HasLimit F.tower :=
@@ -126,14 +118,6 @@ noncomputable def ofLimitIso {I : C} {admissibleEpi : MorphismProperty C}
     shortExact := shortExact
     admissible := admissible
     pieceProperty := pieceCondition }
-
-/-- The limit comparison of a sequential inverse filtration has the supplied cone component at
-each quotient stage. -/
-@[reassoc]
-theorem limitComparison_hom_π {I : C} {admissibleEpi : MorphismProperty C}
-    {pieceProperty : C → Prop} (F : SequentialInverseFiltration I admissibleEpi pieceProperty)
-    (n : ℕ) :
-    F.limitComparison.hom ≫ limit.π F.tower (op n) = F.coneApp n := sorry
 
 end SequentialInverseFiltration
 

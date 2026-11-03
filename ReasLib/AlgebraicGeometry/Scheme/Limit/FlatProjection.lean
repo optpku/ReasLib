@@ -26,10 +26,6 @@ variable [htransition_flat : ∀ (i j : I) (h : i ≤ j), Flat (D.map (homOfLE h
 
 include hc hD_affine htransition_flat
 
-/-- Every projection of a directed limit of schemes affine over a common base with flat
-transition maps is flat. -/
-theorem flatProjection (i : I) : Flat (c.π.app (OrderDual.toDual i)) := sorry
-
 variable [hS_catenary : UniversallyCatenary S]
 variable [hD_catenary : ∀ i : OrderDual I, UniversallyCatenary (D.obj i)]
 variable [hc_catenary : UniversallyCatenary c.pt]
@@ -51,14 +47,5 @@ variable (htransition : ∀ (i j : I) (h : i ≤ j),
     (hD_catenary _) (hD_catenary _) (D.map (homOfLE h)) (htransition_flat i j h)
     (fun point ↦ δ (t.app (OrderDual.toDual i) point)) (hD_dimension i)
     (fun point ↦ δ (t.app (OrderDual.toDual j) point)) (hD_dimension j) 0)
-
-include hcompat hstage htransition hπ in
-/-- At a generic point of a projection fiber of a directed affine limit, the limit
-dimension function equals the composite stage dimension function with zero shift. -/
-theorem projectionDimension_eq (i : I) (point : D.obj (OrderDual.toDual i))
-    (genericPoint : (c.π.app (OrderDual.toDual i)).fiber point)
-    (hgeneric : genericPoint ∈ genericPoints ((c.π.app (OrderDual.toDual i)).fiber point)) :
-    δ' ((c.π.app (OrderDual.toDual i)).fiberι point genericPoint) =
-      δ (t.app (OrderDual.toDual i) point) + 0 := sorry
 
 end AlgebraicGeometry.Scheme.Limit

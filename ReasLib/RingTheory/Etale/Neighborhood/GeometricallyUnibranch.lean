@@ -33,16 +33,6 @@ namespace Algebra.UnramifiedAt
 variable {A : Type u} {B : Type v}
 variable [CommRing A] [CommRing B] [Algebra A B] [IsDomain A]
 
-/-- An unramified algebra map from a domain is etale on a basic open around `q`
-when the source localization at the contracted prime is geometrically
-unibranch and the canonical map of local rings is injective. -/
-@[stacks 0GSC "Lemma 15.108.2"]
-theorem exists_etale_away_of_geometricallyUnibranch_of_injective
-    (q : PrimeSpectrum B)
-    [IsGeometricallyUnibranch (Localization.AtPrime (q.asIdeal.under A))]
-    (h_unramified : Algebra.UnramifiedAt A B q)
-    (h_injective : Function.Injective ((algebraMap A B).localRingHomAt q)) :
-    ∃ g : B, g ∉ q.asIdeal ∧ Algebra.Etale A (Localization.Away g) := sorry
 -- Proof strategy: shrink to a standard-etale neighborhood, select the branch determined by
 -- the injective local map, and descend the resulting iterated localization to one basic open.
 

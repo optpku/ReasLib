@@ -32,12 +32,4 @@ variable [CompactSpace X] [T2Space X]
 variable [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{max u v w}]
 variable [HasExt.{max u v w} (X.Sheaf AddCommGrpCat.{max u v w})]
 
-/-- The source-defined compact-Hausdorff Cech-to-cohomology map is an isomorphism in every degree. -/
-@[stacks 09V2 "compact-Hausdorff global Cech cohomology comparison"]
-theorem isIsomorphic
-    {p : ℕ} (c : Comparison.{w, v, u} (X := X) p)
-    (F : X.Sheaf AddCommGrpCat.{max u v w}) :
-    IsIso ((comparison c.map).app F) :=
-  Comparison.isIso_app c F
-
 end TopCat.Sheaf.Cohomology.Cech.CompactHausdorff

@@ -28,6 +28,3 @@ universe u
 
 open CategoryTheory AlgebraicGeometry
 
-#check (AlgebraicGeometry.IsLocallyNoetherian.isLocalEtale :
-  ObjectProperty.IsLocal
-    (IsLocallyNoetherian : ObjectProperty Scheme.{u}) Scheme.etalePrecoverage)

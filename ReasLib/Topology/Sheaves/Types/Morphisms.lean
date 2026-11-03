@@ -33,21 +33,4 @@ variable {X : TopCat.{u}}
 
 namespace TopCat.Sheaf
 
-/-- A morphism of `Type`-valued sheaves is monic exactly when all induced stalk maps are injective.
-
-This is the Type-valued spelling of mathlib's `TopCat.Presheaf.mono_iff_stalk_mono` together with
-`CategoryTheory.mono_iff_injective`. -/
-theorem mono_iff_stalk_injective {ℱ 𝒢 : X.Sheaf (Type u)} (φ : ℱ ⟶ 𝒢) :
-    Mono φ ↔ ∀ x : X, Function.Injective ((stalkFunctor (Type u) x).map φ.hom) := sorry
-
-/-- A morphism of `Type`-valued sheaves is epic exactly when all induced stalk maps are
-surjective. -/
-theorem epi_iff_stalk_surjective {ℱ 𝒢 : X.Sheaf (Type u)} (φ : ℱ ⟶ 𝒢) :
-    Epi φ ↔ ∀ x : X, Function.Surjective ((stalkFunctor (Type u) x).map φ.hom) := sorry
-
-/-- A morphism of `Type`-valued sheaves is an isomorphism exactly when all induced stalk maps
-are bijective. -/
-theorem isIso_iff_stalk_bijective {ℱ 𝒢 : X.Sheaf (Type u)} (φ : ℱ ⟶ 𝒢) :
-    IsIso φ ↔ ∀ x : X, Function.Bijective ((stalkFunctor (Type u) x).map φ.hom) := sorry
-
 end TopCat.Sheaf

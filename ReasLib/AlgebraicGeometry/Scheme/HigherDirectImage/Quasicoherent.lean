@@ -32,12 +32,4 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X S : Scheme.{u}}
 
-/-- Every higher direct image of a quasi-coherent module along a quasi-compact and
-quasi-separated morphism of schemes is quasi-coherent. -/
-@[stacks 01XJ, instance]
-theorem higherDirectImageModule_isQuasicoherent_of_quasiCompact_quasiSeparated
-    (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent] (p : ℕ) :
-    (higherDirectImageModule f.toShHom ℱ p).IsQuasicoherent := sorry
-
 end AlgebraicGeometry.Scheme

@@ -53,28 +53,6 @@ noncomputable def compIsoOfIso
       (DerivedCategory.Plus.Qh :
         HomotopyCategory.Plus 𝒞 ⥤ DerivedCategory.Plus 𝒞)
 
-/-- The forward component of the bounded-below composition comparison is localization of
-the inverse homotopy-category comparison. -/
-@[simp]
-theorem compIsoOfIso_hom_app
-    (F : 𝒜 ⥤ ℬ) (G : ℬ ⥤ 𝒞) {H : 𝒜 ⥤ 𝒞}
-    [F.Additive] [G.Additive] [H.Additive] (hcomp : H ≅ F ⋙ G)
-    (X : HomotopyCategory.Plus 𝒜) :
-    (compIsoOfIso F G hcomp).hom.app X =
-      DerivedCategory.Plus.Qh.map
-        ((Functor.mapHomotopyCategoryPlusCompIso hcomp.symm).inv.app X) := sorry
-
-/-- The inverse component of the bounded-below composition comparison is localization of
-the forward homotopy-category comparison. -/
-@[simp]
-theorem compIsoOfIso_inv_app
-    (F : 𝒜 ⥤ ℬ) (G : ℬ ⥤ 𝒞) {H : 𝒜 ⥤ 𝒞}
-    [F.Additive] [G.Additive] [H.Additive] (hcomp : H ≅ F ⋙ G)
-    (X : HomotopyCategory.Plus 𝒜) :
-    (compIsoOfIso F G hcomp).inv.app X =
-      DerivedCategory.Plus.Qh.map
-        ((Functor.mapHomotopyCategoryPlusCompIso hcomp.symm).hom.app X) := sorry
-
 /-- The bounded-below functor induced by `F ⋙ G` is canonically isomorphic to the two-stage
 functor induced by `F` and `G`. -/
 @[stacks 05T4 "bounded-below composition comparison"]

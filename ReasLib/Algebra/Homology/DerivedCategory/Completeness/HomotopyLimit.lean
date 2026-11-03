@@ -45,25 +45,11 @@ namespace Ideal.IsNilpotentOn
 
 variable {A : Type u} [CommRing A]
 
-/-- A nilpotent action of `I` on a derived `A`-module makes it derived complete with respect to
-`I`. -/
-@[stacks 091W "power-annihilated derived objects are derived complete"]
-theorem isDerivedComplete {K : DerivedCategory (ModuleCat.{u, u} A)} {I : Ideal A}
-    (hK : I.IsNilpotentOn K) :
-    K.IsDerivedCompleteWithRespectTo I := sorry
-
 end Ideal.IsNilpotentOn
 
 namespace CategoryTheory.DerivedCategory
 
 variable {A : Type u} [CommRing A]
-
-/-- The elementwise power formula for a nilpotent ideal action implies derived completeness. -/
-@[stacks 091W "power-annihilated derived objects are derived complete"]
-theorem isDerivedComplete_of_pow_smul_id_eq_zero
-    {K : DerivedCategory (ModuleCat.{u, u} A)} {I : Ideal A}
-    (hpow : ∀ f ∈ I, ∃ e : ℕ, (f ^ e : A) • 𝟙 K = 0) :
-    K.IsDerivedCompleteWithRespectTo I := sorry
 
 end CategoryTheory.DerivedCategory
 
@@ -72,19 +58,5 @@ namespace CategoryTheory.HomotopyLimit
 variable {A : Type u} [CommRing A]
 variable {Ksys : SequentialInverseSystem (DerivedCategory (ModuleCat.{u, u} A))}
 variable {K : DerivedCategory (ModuleCat.{u, u} A)} {I : Ideal A}
-
-/-- A homotopy limit of derived-complete stages is derived complete with respect to the same
-ideal. -/
-@[stacks 091W "homotopy limits preserve derived completeness"]
-theorem IsOf.isDerivedComplete (hK : IsOf Ksys K)
-    (hstage : ∀ n : ℕ, (Ksys.obj (Opposite.op n)).IsDerivedCompleteWithRespectTo I) :
-    K.IsDerivedCompleteWithRespectTo I := sorry
-
-/-- A homotopy limit of a stagewise `I`-power-torsion tower is derived complete with respect to
-`I`. -/
-@[stacks 091W "derived completeness from stagewise power torsion"]
-theorem IsOf.isDerivedComplete_of_powerTorsion (hK : IsOf Ksys K)
-    (hpow : Ksys.IsPowerTorsion I) :
-    K.IsDerivedCompleteWithRespectTo I := sorry
 
 end CategoryTheory.HomotopyLimit

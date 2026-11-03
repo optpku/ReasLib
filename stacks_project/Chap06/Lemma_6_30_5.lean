@@ -24,7 +24,5 @@ variable (U : BasisOpen B)
 /- Lemma 6.30.5: for a sheaf of sets `F` on a topological basis `B` and `U ∈ B`, taking germs
 identifies sections on `U` with the families of stalk elements that are locally represented by a
 section on some basis neighborhood inside `U` at every point. -/
-@[stacks 009M]
-#check sections_bijOn_locallyRepresentableFamilies F hB U
 
 end BasisSheaf

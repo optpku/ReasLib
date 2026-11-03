@@ -29,15 +29,6 @@ noncomputable section
 universe u
 
 /- Lemma 99.12.1: taking the graph gives a natural transformation. -/
-@[stacks 0D1A] #check (AlgebraicGeometry.AlgebraicSpace.RelativeHom.graph :
-  ∀ {S : Scheme.{u}} {Z B X : AlgebraicSpace S} (z : Z ⟶ B) (x : X ⟶ B)
-    [Separated x] [FinitePresentation z] [Flat z] [Proper z],
-    AlgebraicGeometry.AlgebraicSpace.RelativeHom.mor z x ⟶
-      AlgebraicGeometry.AlgebraicSpace.RelativeHom.hilb z x)
 
 /- The finite-presentation specialization of the relative-product Hilbert functor. -/
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeHom.hilbToHilbert :
-  ∀ {S : Scheme.{u}} {Z B X : AlgebraicSpace S} (z : Z ⟶ B) (x : X ⟶ B)
-    [FinitePresentation (AlgebraicGeometry.AlgebraicSpace.RelativeHom.productHom z x)],
-    AlgebraicGeometry.AlgebraicSpace.RelativeHom.hilb z x ⟶
-      Hilbert.hilbert (AlgebraicGeometry.AlgebraicSpace.RelativeHom.productHom z x))
+

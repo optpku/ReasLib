@@ -112,28 +112,4 @@ theorem apply {S : Scheme.{u}} {P : ObjectProperty Scheme.{u}} {X : AlgebraicSpa
 
 end forallEtale
 
-/-- An étale-local property of schemes holds on some surjective étale scheme atlas of an
-algebraic space if and only if it holds on every étale scheme mapping to that space. -/
-theorem existsSurjectiveEtale_iff_forallEtale {S : Scheme.{u}}
-    (P : ObjectProperty Scheme.{u}) [P.IsLocal Scheme.etalePrecoverage]
-    (X : AlgebraicSpace S) : existsSurjectiveEtale P X ↔ forallEtale P X := sorry
-
-/-- A scheme over `S` admits a surjective étale atlas with an étale-local property `P`
-if and only if its underlying scheme has property `P`. -/
-theorem existsSurjectiveEtale_ofOver {S : Scheme.{u}} (P : ObjectProperty Scheme.{u})
-    [P.IsLocal Scheme.etalePrecoverage] (T : Over S) :
-    existsSurjectiveEtale P (ofOver T) ↔ P T.left := sorry
-
-/-- If `T` is a scheme over `S`, then every étale morphism from a scheme to `ofOver T` has
-property `P` if and only if `T.left` has property `P`. -/
-theorem forallEtale_ofOver {S : Scheme.{u}} (P : ObjectProperty Scheme.{u})
-    [P.IsLocal Scheme.etalePrecoverage] (T : Over S) :
-    forallEtale P (ofOver T) ↔ P T.left := sorry
-
-/-- An algebraic space isomorphic to the space represented by `T` admits a surjective
-étale atlas with an étale-local property `P` if and only if `T.left` has property `P`. -/
-theorem existsSurjectiveEtale_iso {S : Scheme.{u}} (P : ObjectProperty Scheme.{u})
-    [P.IsLocal Scheme.etalePrecoverage] {X : AlgebraicSpace S} {T : Over S}
-    (e : X ≅ ofOver T) : existsSurjectiveEtale P X ↔ P T.left := sorry
-
 end AlgebraicGeometry.AlgebraicSpace

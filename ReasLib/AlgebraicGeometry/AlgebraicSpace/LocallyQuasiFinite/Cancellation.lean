@@ -26,17 +26,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace LocallyQuasiFinite
 
-/-- If a composite morphism of algebraic spaces is locally quasi-finite, then
-so is the first factor. -/
-theorem of_comp {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [LocallyQuasiFinite (f ≫ g)] : LocallyQuasiFinite f := sorry
-
 end LocallyQuasiFinite
-
-/-- Locally quasi-finite morphisms of algebraic spaces cancel against an
-arbitrary postcomposition. -/
-instance locallyQuasiFinite_hasOfPostcompProperty {S : Scheme.{u}} :
-    MorphismProperty.HasOfPostcompProperty
-      (@LocallyQuasiFinite S : MorphismProperty (AlgebraicSpace S)) ⊤ := sorry
 
 end AlgebraicGeometry.AlgebraicSpace

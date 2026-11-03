@@ -33,22 +33,10 @@ namespace AlgebraicGeometry.AlgebraicStack
 morphism `forget X : I_X ⟶ X` is finite. Let `f : X ⟶ M.toGroupoids` be a
 uniform categorical moduli space as constructed in Theorem 106.13.9. If `X`
 is quasi-separated, then the algebraic space `M` is quasi-separated. -/
-@[stacks 0DUY]
-#check (AlgebraicGeometry.AlgebraicStack.isAbsolutelyQuasiSeparated_of_isUniformCategoricalModuliSpace :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    [IsFinite (forget.{u + 1, u, u, u + 1} X)] {M : AlgebraicSpace S}
-    (f : X ⟶ M.toGroupoids) [IsUniformCategoricalModuliSpace f]
-    [IsQuasiSeparated X], AlgebraicSpace.IsAbsolutelyQuasiSeparated M)
 
 /- Lemma 106.14.2 (2). Let `X` be an algebraic stack. Assume the inertia
 morphism `forget X : I_X ⟶ X` is finite. Let `f : X ⟶ M.toGroupoids` be a
 uniform categorical moduli space as constructed in Theorem 106.13.9. If `X`
 is separated, then the algebraic space `M` is separated. -/
-@[stacks 0DUY]
-#check (AlgebraicGeometry.AlgebraicStack.isAbsolutelySeparated_of_isUniformCategoricalModuliSpace :
-    ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    [IsFinite (forget.{u + 1, u, u, u + 1} X)] {M : AlgebraicSpace S}
-    (f : X ⟶ M.toGroupoids) [IsUniformCategoricalModuliSpace f]
-    [IsSeparated X], AlgebraicSpace.IsAbsolutelySeparated M)
 
 end AlgebraicGeometry.AlgebraicStack

@@ -45,25 +45,6 @@ noncomputable def freeOnSheaf : Sheaf J (Type w) ⥤ SheafOfModules.{w} R :=
     PresheafOfModules.free R.obj ⋙
       PresheafOfModules.sheafification (𝟙 R.obj)
 
-/-- Before sheafification, the sections over `U` form the free `R(U)`-module on `S(U)`. -/
-theorem freePresheafOnSheaf_obj (S : Sheaf J (Type w)) (U : Cᵒᵖ) :
-    (freePresheafOnSheaf R S).obj U =
-      (ModuleCat.free (R.obj.obj U)).obj (S.obj.obj U) := sorry
-
-/-- The free module sheaf on `S` is the sheafification of its pointwise free module presheaf. -/
-theorem freeOnSheaf_obj (S : Sheaf J (Type w)) :
-    (freeOnSheaf R).obj S =
-      (PresheafOfModules.sheafification (𝟙 R.obj)).obj
-        (freePresheafOnSheaf R S) := sorry
-
-/-- The free-on-sheaf functor maps a morphism by the pointwise free map followed by
-sheafification. -/
-theorem freeOnSheaf_map {S T : Sheaf J (Type w)} (f : S ⟶ T) :
-    (freeOnSheaf R).map f =
-      (PresheafOfModules.sheafification (𝟙 R.obj)).map
-        ((PresheafOfModules.free R.obj).map
-          ((sheafToPresheaf J (Type w)).map f)) := sorry
-
 end SheafOfModules
 
 end

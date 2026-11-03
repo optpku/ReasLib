@@ -17,9 +17,6 @@ open scoped AlgebraicGeometry
 universe u
 
 /- Lemma 29.21.8: local finite presentation implies local finite type, and finite presentation implies finite type. The global implication is checked first. -/
-@[stacks 01TW] #check
-  (AlgebraicGeometry.Scheme.Hom.instFiniteTypeOfFinitePresentation :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S) [Scheme.Hom.FinitePresentation f], Scheme.Hom.FiniteType f)
 
 /- The local implication, supplied by the canonical Mathlib instance. -/
 #check

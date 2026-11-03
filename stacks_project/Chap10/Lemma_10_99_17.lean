@@ -23,10 +23,7 @@ strictly generalizes the source assumption `1 ≤ r`.
 
 /- Lemma 10.99.17 (Tag 0H7P) (1): the finite away-localization, quotient-flatness, and positive
 `Tor` hypotheses imply flatness. -/
-@[stacks 0H7P "(1)"]
-#check @Module.Flat.of_away_of_quotient_of_isZero_tor
 
 /- Lemma 10.99.17 (Tag 0H7P) (2): the same criterion holds with flatness replaced throughout
 by faithful flatness. -/
-@[stacks 0H7P "(2)"]
-#check @Module.FaithfullyFlat.of_away_of_quotient_of_isZero_tor
+

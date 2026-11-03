@@ -50,27 +50,6 @@ noncomputable def totalIso :
     (shiftFunctor _ a).mapIso (K.totalShift₂Iso b) ≪≫
     ((shiftFunctorAdd' _ b a (a + b) (add_comm b a)).app (K.total (up ℤ))).symm
 
-/-- If `(p,q)` has total degree `n + (a + b)`, then `(p-a,q-b)` has total degree `n`. -/
-theorem index_eq
-    (n p q : ℤ) (h : p + q = n + (a + b)) :
-    (p - a) + (q - b) = n := sorry
-
-/-- On an antidiagonal summand, the inverse-facing bidegree-shift comparison contributes the
-Koszul sign `(-1)^(p*b)` and includes the shifted bidegree `(p-a,q-b)`. -/
-@[stacks 0FLG, reassoc]
-theorem ι_totalIso_symm_hom_f
-    (n p q : ℤ) (h : p + q = n + (a + b)) :
-    K.ιTotal (up ℤ) p q (n + (a + b)) h ≫
-        (CochainComplex.shiftFunctorObjXIso (K.total (up ℤ)) (a + b)
-          n (n + (a + b)) rfl).inv ≫
-        (totalIso K a b).symm.hom.f n =
-      (p * b).negOnePow •
-        ((K.shiftFunctor₂XXIso p (q - b) b q (Int.sub_add_cancel q b).symm).inv ≫
-          (((shiftFunctor₂ C b).obj K).shiftFunctor₁XXIso (p - a) a p
-            (Int.sub_add_cancel p a).symm (q - b)).inv ≫
-            (K.bidegreeShift a b).ιTotal (up ℤ) (p - a) (q - b) n
-              (index_eq (a := a) (b := b) n p q h)) := sorry
-
 end BidegreeShift
 
 end HomologicalComplex₂

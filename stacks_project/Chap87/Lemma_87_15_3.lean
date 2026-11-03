@@ -18,10 +18,4 @@ universe u
 
 /- Lemma 87.15.3: Let `S` be a scheme. The category of formal algebraic spaces
 over `S` has fibre products. -/
-@[stacks 0AJ3] #check (AlgebraicGeometry.IsFormalAlgebraicSpace.instHasPullbacks :
-    ∀ {S : Scheme.{u}}
-      [HasWeakSheafify (ChosenBigFppfSite.full.bigTopology S) (Type (u + 1))]
-      [HasPullbacks (Sheaf (ChosenBigFppfSite.full.bigTopology S) (Type (u + 1)))],
-    HasPullbacks (ObjectProperty.FullSubcategory
-      fun X : Sheaf (ChosenBigFppfSite.full.bigTopology S) (Type (u + 1)) ↦
-        AlgebraicGeometry.IsFormalAlgebraicSpace X))
+

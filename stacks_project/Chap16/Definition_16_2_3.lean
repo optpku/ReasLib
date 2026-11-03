@@ -32,5 +32,4 @@ presentation-independent predicate `Algebra.IsStrictlyStandard`. -/
 
 #check @Algebra.Presentation.IsElementaryStandard
 #check @Algebra.Presentation.IsStrictlyStandard
-#check @Algebra.IsElementaryStandard.iff_finPresentation
-#check @Algebra.IsStrictlyStandard.iff_finPresentation
+

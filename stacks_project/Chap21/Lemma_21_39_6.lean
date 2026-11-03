@@ -17,5 +17,3 @@ open CategoryTheory
 The constant-ring sheaf statement is represented by its canonical module-presheaf presentation.
 -/
 
-@[stacks 08Q8]
-#check @CategoryTheory.DerivedColimit.ChangeOfRings.lowerShriek_isomorphic

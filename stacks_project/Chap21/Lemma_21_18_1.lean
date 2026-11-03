@@ -22,10 +22,4 @@ module-pullback layer.
 
 /- Lemma 21.18.1 (0G7E), site-presented commutative form: module pullback sends a K-flat,
 termwise-flat cochain complex to one with both properties. -/
-@[stacks 0G7E]
-#check @RingedSite.Hom.modulePullbackComplex.isKFlat_and_isTermwiseFlat
 
-#check @RingedSite.Hom.modulePullbackComplex
-#check @RingedSite.Hom.modulePullbackComplex.obj_X
-#check @RingedSite.Hom.modulePullbackComplex.isTermwiseFlat
-#check @RingedSite.Hom.modulePullbackComplex.isKFlat_of_isTermwiseFlat

@@ -21,7 +21,5 @@ The extended-kernel identity is recalled from the fibre-product base-change idea
 
 /- Lemma 15.7.3: extending `ker(B' → B)` to `D'` and then to `C'` agrees with extending
 `ker(A' → A)` to `C'`. -/
-@[stacks 08KN "Lemma 15.7.3: extended kernel ideal under tensor base change"]
-#check @FiberProductBaseChangeSituation.map_map_ker_bprimeToB_eq_map_ker_fromAprime
 
 end

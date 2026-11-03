@@ -29,11 +29,4 @@ variable {F : Type v} [Category.{w} F]
 
 namespace CategoryTheory.Functor
 
-/-- The fibrewise isomorphism-class functor of a predeformation category satisfies (H2). -/
-instance instHasSchlessingerH2FiberIsoClassFunctor
-    (p : F ⥤ ArtinianLocalAlgCat Λ k)
-    [IsPredeformationCategory p] [HasSchlessingerS2 p] :
-    HasSchlessingerH2 (fiberIsoClassFunctor p) := by
-  sorry
-
 end CategoryTheory.Functor

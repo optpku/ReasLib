@@ -23,8 +23,4 @@ namespace Ideal.IsKoszulRegularIdeal
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B]
 
-/-- Koszul-regularity of an ideal is invariant under transport by a ring equivalence. -/
-theorem map_ringEquiv_iff (e : A ≃+* B) {I : Ideal A} :
-    I.IsKoszulRegularIdeal ↔ (I.map e.toRingHom).IsKoszulRegularIdeal := sorry
-
 end Ideal.IsKoszulRegularIdeal

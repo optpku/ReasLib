@@ -26,7 +26,6 @@ noncomputable section
 
 -- Local instance justification (defeq pin): the cardinal function uses the actual
 -- ring-sheaf presentation of the existing standard derived localization.
-attribute [local instance] RingedSite.Hom.RingPresentation.moduleHasDerivedCategory
 
 open CategoryTheory Limits Opposite
 open SheafOfModules.RingedSite
@@ -40,30 +39,6 @@ variable (𝒪 : Sheaf (⊥ : GrothendieckTopology C) CommRingCat.{max (max u v)
 variable [((⊥ : GrothendieckTopology C)).HasSheafCompose
   (forget₂ CommRingCat.{max (max u v) w} RingCat.{max (max u v) w})]
 
-/-- The least section-cardinality of a complex representing a canonically quasi-coherent
-derived module. -/
-@[stacks 0GYZ "size of a quasi-coherent derived module"]
-def objectCardinal (K : QC 𝒪) : Cardinal.{max (max u v) w} :=
-  SheafOfModules.CochainComplex.derivedObjectCardinal
-    (ringSheaf (⊥ : GrothendieckTopology C) 𝒪) K.obj
-
-/-- Canonically quasi-coherent derived modules of section-cardinality at most `kappa`. -/
-@[stacks 0GYZ "cardinal-bounded quasi-coherent objects"]
-def boundedObjects (kappa : Cardinal.{max (max u v) w}) : Set (QC 𝒪) :=
-  BrownRepresentability.Bounded.objects (objectCardinal 𝒪) kappa
-
-/-- Every nonzero canonically quasi-coherent derived module receives a nonzero morphism from a
-bounded one. -/
-def BoundedObjectsDetectNonzero (kappa : Cardinal.{max (max u v) w}) : Prop :=
-  BrownRepresentability.Bounded.DetectsNonzeroObjects (objectCardinal 𝒪) kappa
-
-/-- Maps from bounded quasi-coherent objects into countable coproducts factor through
-countable coproducts of bounded quasi-coherent objects. -/
-def BoundedObjectsFactorCountableCoproducts
-    (kappa : Cardinal.{max (max u v) w}) : Prop :=
-  BrownRepresentability.Bounded.FactorsThroughCountableCoproducts
-    (objectCardinal 𝒪) kappa
-
 /-- The explicit cardinal of Lemma 21.43.8 (0GYZ): `ℵ₀ + |Arrows(C)| + |∐_U 𝒪(U)|`.
 
 It dominates the three cardinals listed in the source proof: the sizes
@@ -75,37 +50,6 @@ It dominates the three cardinals listed in the source proof: the sizes
 def sizeBound : Cardinal.{max (max u v) w} :=
   Cardinal.aleph0 + Cardinal.lift.{max (max u v) w} (Cardinal.mk (Σ U V : C, U ⟶ V)) +
     Cardinal.lift.{max (max u v) w} (Cardinal.mk (Σ U : C, 𝒪.val.obj (op U)))
-
-/-- Lemma 21.43.8 (0GYZ) (1) at the explicit cardinal: every nonzero object of `QC 𝒪`
-receives a nonzero morphism from an object of size at most `sizeBound 𝒪`. -/
-@[stacks 0GYZ "(1)"]
-theorem sizeBound_detectNonzero : BoundedObjectsDetectNonzero 𝒪 (sizeBound 𝒪) := sorry
-
-/-- Lemma 21.43.8 (0GYZ) (2) at the explicit cardinal: maps from objects of size at most
-`sizeBound 𝒪` into countable coproducts factor through countable coproducts of such
-objects. -/
-@[stacks 0GYZ "(2)"]
-theorem sizeBound_factorCountableCoproducts :
-    BoundedObjectsFactorCountableCoproducts 𝒪 (sizeBound 𝒪) := sorry
-
-/-- Lemma 21.43.8 (0GYZ): one cardinal simultaneously supplies nonzero bounded sources for
-all nonzero objects of `QC 𝒪` and bounded componentwise factorizations of maps into countable
-coproducts.  The witness is the explicit cardinal `sizeBound 𝒪`. -/
-@[stacks 0GYZ]
-theorem exists_cardinal_for_small_sources :
-    ∃ kappa : Cardinal.{max (max u v) w},
-      BoundedObjectsDetectNonzero 𝒪 kappa ∧
-        BoundedObjectsFactorCountableCoproducts 𝒪 kappa :=
-  ⟨sizeBound 𝒪, sizeBound_detectNonzero 𝒪, sizeBound_factorCountableCoproducts 𝒪⟩
-
-/-- The two boundedness clauses identify `boundedObjects 𝒪 kappa` as a
-Brown-representability set. -/
-theorem boundedObjects_isSet
-    {kappa : Cardinal.{max (max u v) w}}
-    (hdetect : BoundedObjectsDetectNonzero 𝒪 kappa)
-    (hfactor : BoundedObjectsFactorCountableCoproducts 𝒪 kappa) :
-    BrownRepresentability.IsSet (boundedObjects 𝒪 kappa) :=
-  BrownRepresentability.Bounded.isSet (objectCardinal 𝒪) kappa hdetect hfactor
 
 /-- Raw data of a cochain complex of `𝒪`-modules on the chaotic site whose sections in degree
 `i` over `U` form a subset `carrier i U` of a fixed type `X`.  Every field is either data of
@@ -203,47 +147,5 @@ def complex :
     exact d.diff_diff i U.unop x)
 
 end SectionComplexData
-
-/-- Lemma 21.43.8 (0GYZ): an explicit set of representatives of the canonically
-quasi-coherent derived modules of size at most `sizeBound 𝒪`.  Its members are the
-quasi-coherent derived objects of complexes whose sections are subsets of
-`(sizeBound 𝒪).out`. -/
-@[stacks 0GYZ "small Brown-representability set"]
-def smallBrownSet : Set (QC 𝒪) :=
-  Set.range fun d : {d : SectionComplexData 𝒪 (sizeBound 𝒪).out //
-      isQuasiCoherent 𝒪 (DerivedCategory.Q.obj d.complex)} ↦
-    (⟨DerivedCategory.Q.obj d.1.complex, d.2⟩ : QC 𝒪)
-
-/-- The explicit representative set is indexed by a type in the coefficient universe. -/
-instance smallBrownSet_small : Small.{max (max u v) w} (smallBrownSet 𝒪) := by
-  unfold smallBrownSet
-  infer_instance
-
-/-- Every explicit representative has size at most `sizeBound 𝒪`. -/
-theorem smallBrownSet_subset_boundedObjects :
-    smallBrownSet 𝒪 ⊆ boundedObjects 𝒪 (sizeBound 𝒪) := sorry
-
-/-- Every quasi-coherent derived module of size at most `sizeBound 𝒪` is isomorphic to an
-explicit representative. -/
-theorem exists_mem_smallBrownSet_iso {K : QC 𝒪}
-    (hK : K ∈ boundedObjects 𝒪 (sizeBound 𝒪)) :
-    ∃ E ∈ smallBrownSet 𝒪, Nonempty (E ≅ K) := sorry
-
-/-- The explicit representatives form a Brown-representability set. -/
-@[stacks 0GYZ "Brown-representability set"]
-theorem smallBrownSet_isSet : BrownRepresentability.IsSet (smallBrownSet 𝒪) := sorry
-
-/-- The canonical quasi-coherent derived category admits a Brown-representability set. -/
-theorem exists_brownSet :
-    ∃ S : Set (QC 𝒪), BrownRepresentability.IsSet S :=
-  ⟨smallBrownSet 𝒪, smallBrownSet_isSet 𝒪⟩
-
-/-- The cardinal construction supplies representatives forming a Brown set small in the
-coefficient universe.  This is the universe-sensitive input used by Brown representability for
-the large category `QC 𝒪`. -/
-theorem exists_smallBrownSet :
-    ∃ S : Set (QC 𝒪), Small.{max (max u v) w} S ∧
-      BrownRepresentability.IsSet S :=
-  ⟨smallBrownSet 𝒪, smallBrownSet_small 𝒪, smallBrownSet_isSet 𝒪⟩
 
 end CategoryTheory.ModulesOnCategory.Chaotic

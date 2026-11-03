@@ -28,10 +28,6 @@ variable {k : Type u} [Field k]
 variable {S : Type v} [CommRing S] [Algebra k S] [Algebra.FiniteType k S]
 
 /- Lemma 10.130.3 (Stacks `00RG`): the Cohen--Macaulay locus is dense. -/
-@[stacks 00RG "dense Cohen--Macaulay locus"]
-#check @PrimeSpectrum.dense_cohenMacaulayLocus S inferInstance
-  (Algebra.FiniteType.isNoetherianRing k S)
 
 /- Lemma 10.130.3 uses the open-locus result from Lemma 10.130.2 (Stacks `00RF`). -/
-@[stacks 00RF "open Cohen--Macaulay locus"]
-#check (PrimeSpectrum.isOpen_cohenMacaulayLocus_of_finiteType (k := k) (S := S))
+

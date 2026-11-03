@@ -22,11 +22,4 @@ variable (𝒜 : ℕ → σ) [GradedRing 𝒜]
 def subring (f : A) : Subring (Localization (Submonoid.powers f)) :=
   (algebraMap (HomogeneousLocalization.Away 𝒜 f) (Localization (Submonoid.powers f))).range
 
-/-- Membership in the homogeneous-localization subring is represented by a homogeneous fraction. -/
-theorem mem_subring_iff {f : A} {d : ℕ} (hf : f ∈ 𝒜 d)
-    (z : Localization (Submonoid.powers f)) :
-    z ∈ subring 𝒜 f ↔
-      ∃ (n : ℕ) (r : A), r ∈ 𝒜 (n * d) ∧
-        z = Localization.mk r (Submonoid.pow f n) := sorry
-
 end HomogeneousLocalization.Away

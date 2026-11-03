@@ -19,7 +19,5 @@ import StacksCheckRecall
 
 /- Lemma 15.15.4: the five annihilator, universal-injectivity, projective-cokernel,
 complemented-submodule, and split-injection conditions are equivalent. -/
-@[stacks 05GQ "Lemma 15.15.4"]
-#check @LinearMap.UniversallyInjective.properFGIdealAnnihilator_tfae
 
 #check @LinearMap.UniversallyInjective

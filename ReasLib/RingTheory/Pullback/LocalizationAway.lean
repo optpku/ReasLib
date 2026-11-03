@@ -59,13 +59,6 @@ noncomputable def localizationAwayRightMap (h : B')
   letI : IsLocalization.Away (t (right h)) Rh := awayRight h hsq
   IsLocalization.Away.map Rf Rh t (right h)
 
-/-- The localized right comparison map sends a base element through the original ring map. -/
-@[simp, stacks 01Z8 "localized right comparison map on generators"]
-theorem localizationAwayRightMap_algebraMap_apply (h : B')
-    [IsLocalization.Away (right h) Rf] [IsLocalization.Away (s (left h)) Rh]
-    (hsq : IsPullback (ofHom left) (ofHom right) (ofHom s) (ofHom t)) (x : R') :
-    localizationAwayRightMap h hsq (algebraMap R' Rf x) = algebraMap R Rh (t x) := sorry
-
 end RightMap
 
 section Square
@@ -75,18 +68,6 @@ variable [CommRing R] [CommRing R'] [CommRing B] [CommRing B']
 variable [CommRing Bg] [CommRing Rf] [CommRing Bh] [CommRing Rh]
 variable {s : B →+* R} {t : R' →+* R} {left : B' →+* B} {right : B' →+* R'}
 variable [Algebra B Bg] [Algebra R' Rf] [Algebra B' Bh] [Algebra R Rh]
-
-/-- Localizing a cartesian square of commutative rings away from the images of an element of its
-pullback ring gives another cartesian square. -/
-@[stacks 01Z8 "localization away preserves ring pullbacks"]
-theorem localizationAway (h : B')
-    [IsLocalization.Away (left h) Bg] [IsLocalization.Away (right h) Rf]
-    [IsLocalization.Away h Bh] [IsLocalization.Away (s (left h)) Rh]
-    (hsq : IsPullback (ofHom left) (ofHom right) (ofHom s) (ofHom t)) :
-    IsPullback (ofHom (IsLocalization.Away.map Bh Bg left h))
-      (ofHom (IsLocalization.Away.map Bh Rf right h))
-      (ofHom (IsLocalization.Away.map Bg Rh s (left h)))
-      (ofHom (localizationAwayRightMap h hsq)) := sorry
 
 end Square
 

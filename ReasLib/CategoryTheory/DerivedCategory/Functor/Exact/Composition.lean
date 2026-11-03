@@ -90,48 +90,7 @@ noncomputable abbrev compObjIso (F : A ⥤ₑ B) (G : B ⥤ₑ C)
       G.mapDerivedCategory.obj (F.mapDerivedCategory.obj K) :=
   (compFunctorIso F G).app K
 
-/-- Computation of the forward composition comparison on an object in the
-image of the localization functor. -/
-theorem compFunctorIso_hom_app_Q
-    (F : A ⥤ₑ B) (G : B ⥤ₑ C) (K : CochainComplex A ℤ) :
-    (compFunctorIso F G).hom.app (DerivedCategory.Q.obj K) =
-      (F.comp G).obj.mapDerivedCategoryFactors.hom.app K ≫
-        (compFactors F G).inv.app K := sorry
-
-/-- Computation of the inverse composition comparison on an object in the
-image of the localization functor. -/
-theorem compFunctorIso_inv_app_Q
-    (F : A ⥤ₑ B) (G : B ⥤ₑ C) (K : CochainComplex A ℤ) :
-    (compFunctorIso F G).inv.app (DerivedCategory.Q.obj K) =
-      (compFactors F G).hom.app K ≫
-        (F.comp G).obj.mapDerivedCategoryFactors.inv.app K := sorry
-
-/-- Forward naturality of the comparison between passage to the derived
-category and composition of bundled exact functors. -/
-@[reassoc]
-theorem compObjIso_hom_naturality
-    (F : A ⥤ₑ B) (G : B ⥤ₑ C) {K L : DerivedCategory A} (f : K ⟶ L) :
-    (F.comp G).mapDerivedCategory.map f ≫ (compObjIso F G L).hom =
-      (compObjIso F G K).hom ≫
-        (F.mapDerivedCategory ⋙ G.mapDerivedCategory).map f := sorry
-
-/-- Inverse naturality of the comparison between passage to the derived
-category and composition of bundled exact functors. -/
-@[reassoc]
-theorem compObjIso_inv_naturality
-    (F : A ⥤ₑ B) (G : B ⥤ₑ C) {K L : DerivedCategory A} (f : K ⟶ L) :
-    (F.mapDerivedCategory ⋙ G.mapDerivedCategory).map f ≫
-        (compObjIso F G L).inv =
-      (compObjIso F G K).inv ≫
-        (F.comp G).mapDerivedCategory.map f := sorry
-
 namespace compFunctorIso
-
-/-- The components of `compFunctorIso` are the objectwise composition
-comparisons. -/
-@[simp]
-theorem app (F : A ⥤ₑ B) (G : B ⥤ₑ C) (K : DerivedCategory A) :
-    (compFunctorIso F G).app K = compObjIso F G K := sorry
 
 end compFunctorIso
 

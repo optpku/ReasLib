@@ -23,9 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- If a commutative ring has characteristic `p`, then every section on an open of its spectrum
-has characteristic `p`. -/
-theorem charP_opens_spec (R : Type u) [CommRing R] (p : ℕ) [CharP R p] :
-    ∀ U : (Spec (CommRingCat.of R)).Opens, CharP (Γ(Spec (CommRingCat.of R), U)) p := sorry
-
 end AlgebraicGeometry.Scheme

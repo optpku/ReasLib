@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.3.4: a finite flat module whose reduction modulo an ideal in the Jacobson radical
 is projective is itself finite projective. -/
-@[stacks 0D48 "Lemma 15.3.4"]
-#check @Module.Projective.of_quotient_of_le_jacobson
+

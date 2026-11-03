@@ -28,15 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- A morphism of algebraic stacks whose canonical inertia comparison
-`I_X ⟶ X ×_Y I_Y` is an isomorphism of stacks is representable by algebraic
-spaces. -/
-@[stacks 0DU7]
-theorem relativelyRepresentableByAlgebraicSpaces_of_isEquivalence_comparison
-    {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X]
-    [AlgebraicStack Y] (f : X ⟶ Y)
-    (hf : (toBasedFunctor (Inertia.comparison f)).IsEquivalence) :
-    relativelyRepresentableByAlgebraicSpaces f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

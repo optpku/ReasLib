@@ -44,31 +44,6 @@ variable {U T : Scheme.{u}} (j : U ⟶ T) [Etale j] [LocallyQuasiFinite j]
   [HasWeakSheafify T.smallEtaleTopology (ModuleCat.{u} Λ)]
   [HasWeakSheafify T.smallEtaleTopology AddCommGrpCat.{u}]
 
-/-- Extension by zero of module sheaves is additive. -/
-instance extensionByZeroModule_additive :
-    (etaleExtensionByZero j (ModuleCat.{u} Λ)).Additive := sorry
-
-/-- Extension by zero of module sheaves preserves finite limits. -/
-instance extensionByZeroModule_preservesFiniteLimits :
-    PreservesFiniteLimits (etaleExtensionByZero j (ModuleCat.{u} Λ)) := sorry
-
-/-- Extension by zero of module sheaves preserves finite colimits. -/
-instance extensionByZeroModule_preservesFiniteColimits :
-    PreservesFiniteColimits (etaleExtensionByZero j (ModuleCat.{u} Λ)) := sorry
-
-/-- Exact extension by zero and exact finite-support shriek induce the derived
-identification. -/
-def extensionByZeroDerivedIsoLowerShriekModule
-    [HasDerivedCategory (Sheaf U.smallEtaleTopology (ModuleCat.{u} Λ))]
-    [HasDerivedCategory (Sheaf T.smallEtaleTopology (ModuleCat.{u} Λ))]
-    [HasSheafify U.smallEtaleTopology (ModuleCat.{u} Λ)]
-    [∀ V : U.Etale, HasWeakSheafify (U.smallEtaleTopology.over V) (ModuleCat.{u} Λ)]
-    [∀ V : T.Etale, HasWeakSheafify (T.smallEtaleTopology.over V) (ModuleCat.{u} Λ)]
- :
-    (etaleExtensionByZero j (ModuleCat.{u} Λ)).mapDerivedCategory ≅
-      lowerShriekModuleDerived j Λ :=
-  Functor.MapDerivedCategory.functorIso (lowerShriekModuleIsoExtensionByZero j Λ)
-
 end ExtensionIso
 
 end AlgebraicGeometry.Scheme.Etale

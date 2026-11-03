@@ -27,11 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.QCoh
 
-/-- On an affine scheme, the coherator is naturally isomorphic to global sections followed by
-the associated quasicoherent module functor. -/
-theorem affineCoherator_isomorphic (A : CommRingCat.{u}) :
-    IsIsomorphic (coherator (Spec A))
-      ((AlgebraicGeometry.moduleSpecΓFunctor : (Spec A).Modules ⥤ ModuleCat A) ⋙
-        (AlgebraicGeometry.tildeEquiv : ModuleCat A ≌ QCoh (Spec A)).functor) := sorry
-
 end AlgebraicGeometry.Scheme.QCoh

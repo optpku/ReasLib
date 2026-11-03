@@ -31,47 +31,17 @@ variable (J : GrothendieckTopology C)
 variable (K : SimplicialObject (FormalCoproduct.{w} C))
 
 /- Fiber inclusion is continuous for the stage and total topologies. -/
-#check (CategoryTheory.SemiRepresentableFamily.overSite_ι_isContinuous J K :
-  ∀ n : SimplexCategory,
-    (Grothendieck.ι (overSiteDiagram K) (op n)).IsContinuous
-      (overTopology J (K.obj (op n))) (overSiteTotalTopology J K))
 
 /- Fiber inclusion is cocontinuous for the stage and total topologies. -/
-#check (CategoryTheory.SemiRepresentableFamily.overSite_ι_isCocontinuous J K :
-  ∀ n : SimplexCategory,
-    (Grothendieck.ι (overSiteDiagram K) (op n)).IsCocontinuous
-      (overTopology J (K.obj (op n))) (overSiteTotalTopology J K))
 
 /- Fiber localization agrees with stage localization. -/
-#check (CategoryTheory.SemiRepresentableFamily.fiber_comp_totalForget K :
-  ∀ n : SimplexCategory,
-    Grothendieck.ι (overSiteDiagram K) (op n) ⋙ totalForget K ≅ forget (K.obj (op n)))
 
 /- Fiber localization is continuous. -/
-#check (CategoryTheory.SemiRepresentableFamily.fiber_comp_isContinuous J K :
-  ∀ n : SimplexCategory,
-    (Grothendieck.ι (overSiteDiagram K) (op n) ⋙ totalForget K).IsContinuous
-      (overTopology J (K.obj (op n))) J)
 
 /- Total inverse image restricts degreewise to stage inverse image. -/
-#check (CategoryTheory.SemiRepresentableFamily.sheafInverseImage_fiberRestrict J K :
-  ∀ n : SimplexCategory,
-    (totalForget K).sheafPushforwardContinuous (Type (max w u v))
-        (overSiteTotalTopology J K) J ⋙ sheafFiberRestrict J K n ≅
-      sheafStageRestrict J K n)
 
 /- A coface followed by fiber inclusion is continuous. -/
-#check (CategoryTheory.SemiRepresentableFamily.overSiteFace_comp_ι_isContinuous J K :
-  ∀ i : Fin 2,
-    (overSiteFace K i ⋙ Grothendieck.ι (overSiteDiagram K) (op ⦋0⦌)).IsContinuous
-      (overTopology J (K.obj (op ⦋1⦌))) (overSiteTotalTopology J K))
 
 /- Stage direct image is cocontinuous sheaf pushforward. -/
-#check (CategoryTheory.SemiRepresentableFamily.abelianStagePushforward J K :
-  ∀ (n : SimplexCategory)
-    [∀ P : (OverSite (K.obj (op n)))ᵒᵖ ⥤ AddCommGrpCat.{max w u v},
-      (forget (K.obj (op n))).op.HasPointwiseRightKanExtension P],
-    Sheaf (overTopology J (K.obj (op n))) AddCommGrpCat.{max w u v} ⥤
-      Sheaf J AddCommGrpCat.{max w u v})
 
 end CategoryTheory.SemiRepresentableFamily

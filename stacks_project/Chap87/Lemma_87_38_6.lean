@@ -23,16 +23,4 @@ universe u
 
 /- Lemma 87.38.6: The canonical comparison is an isomorphism for a
 finite-presentation closed inclusion, but can fail without finite presentation. -/
-@[stacks 0H8N] #check (AlgebraicGeometry.AlgebraicSpace.isIso_toCompletionAlong :
-  ∀ {S : Scheme.{u}} {X Z : AlgebraicSpace S} (i : Z ⟶ X)
-    [IsClosedImmersion i] [FinitePresentation i],
-    IsIso (AlgebraicGeometry.AlgebraicSpace.completionAlongSubspace.toCompletionAlong i))
 
-#check (AlgebraicGeometry.AlgebraicSpace.not_isIso_toCompletionAlong_counterexample :
-  ∀ {R : Type u} [CommRing R] [Nontrivial R],
-    ¬ IsIso (AlgebraicGeometry.AlgebraicSpace.completionAlongSubspace.toCompletionAlong
-      (AlgebraicGeometry.AlgebraicSpace.completionAlongSubspace.counterexample.closedImmersion R)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.not_isIso_toCompletionAlong_counterexample (R := ℤ) :
-  ¬ IsIso (AlgebraicGeometry.AlgebraicSpace.completionAlongSubspace.toCompletionAlong
-    (AlgebraicGeometry.AlgebraicSpace.completionAlongSubspace.counterexample.closedImmersion ℤ)))

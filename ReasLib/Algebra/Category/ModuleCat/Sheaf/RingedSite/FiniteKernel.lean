@@ -44,11 +44,6 @@ def IsLocal (G H : SheafOfModules.{w} R) : Prop :=
         (∏ᶜ fun _ : Fin n ↦ G.over (U i))),
         Nonempty (H.over (U i) ≅ kernel φ)
 
-/-- A local finite-kernel presentation is invariant under isomorphism of the presented module
-sheaf. -/
-theorem ofIso {G H K : SheafOfModules.{w} R}
-    (h : IsLocal G H) (e : H ≅ K) : IsLocal G K := sorry
-
 section Coherent
 
 variable [HasSheafify J AddCommGrpCat.{w}]
@@ -61,12 +56,6 @@ variable [∀ U : C, ∀ V : Over U, ∀ W : Over V,
   HasWeakSheafify (((J.over U).over V).over W) AddCommGrpCat.{w}]
 variable [∀ U : C, ∀ V : Over U, ∀ W : Over V,
   (((J.over U).over V).over W).WEqualsLocallyBijective AddCommGrpCat.{w}]
-
-/-- A module sheaf locally presented as a kernel between finite copies of a coherent sheaf is
-coherent. -/
-@[stacks 01CQ "coherence criterion"]
-theorem IsLocal.isCoherent {G H : SheafOfModules.{w} R}
-    (h : IsLocal G H) [G.IsCoherent] : H.IsCoherent := sorry
 
 end Coherent
 

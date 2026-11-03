@@ -24,8 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The fppf Grothendieck topology on algebraic spaces over `S`. -/
-abbrev fppfTopology (S : Scheme.{u}) : GrothendieckTopology (AlgebraicSpace S) :=
-  (fppfPrecoverage S).toGrothendieck
-
 end AlgebraicGeometry.AlgebraicSpace

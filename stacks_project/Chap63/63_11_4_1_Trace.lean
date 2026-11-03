@@ -57,12 +57,7 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf (smallEtaleTopology Y) (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback (Over.hom P.obj.right)).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) (smallEtaleTopology Y)
     (smallEtaleTopology (Over.left P.obj.right))).Additive]
@@ -83,12 +78,7 @@ variable [HasRightDerivedFunctor
   (HomologicalComplex.quasiIso
     (Sheaf (smallEtaleTopology X.left) (ModuleCat.{u} Λ))
     (ComplexShape.up ℤ))]
-variable [(etaleRestrictionSheaf (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleRestrictionSheaf (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleRestrictionSheaf (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [(etaleModulePushforward (Compactification.Of.ι P) Λ).Additive]
 variable [PreservesFiniteLimits
   (etaleModulePushforward (Compactification.Of.ι P) Λ)]
@@ -116,43 +106,9 @@ variable [MonoidalCategory (EtaleDerived (Over.left P.obj.right) Λ)]
 variable [MonoidalClosed (EtaleDerived (Over.left P.obj.right) Λ)]
 variable [MonoidalCategory (EtaleDerived Y Λ)]
 variable [MonoidalClosed (EtaleDerived Y Λ)]
-variable [(etaleDerivedExtensionByZero (Compactification.Of.ι P) Λ).OplaxMonoidal]
-variable [(etaleDerivedExtensionByZeroAdjunction
-    (Compactification.Of.ι P) Λ).ProjectionFormulaMap]
+
 variable [(etaleDerivedPushforward (Over.hom P.obj.right) :
     EtaleDerived (Over.left P.obj.right) Λ ⥤ EtaleDerived Y Λ).LaxMonoidal]
-variable [((etaleDerivedLowerShriek X P :
-    EtaleDerived X.left Λ ⥤ EtaleDerived Y Λ)).IsLeftAdjoint]
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedSheafyTrace X P :
-  ∀ (L : EtaleDerived X.left Λ) (K : EtaleDerived Y Λ),
-    (etaleDerivedPushforward X.hom).obj
-      ((ihom L).obj ((etaleDerivedUpperShriek X Λ P).obj K)) ⟶
-    (ihom ((etaleDerivedLowerShriek X P).obj L)).obj K)
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedSheafyTrace_eq X P :
-  ∀ (L : EtaleDerived X.left Λ) (K : EtaleDerived Y Λ),
-    etaleDerivedSheafyTrace X P L K =
-      etaleDerivedLowerShriekInternalHom X P L
-          ((etaleDerivedUpperShriek X Λ P).obj K) ≫
-        (ihom ((etaleDerivedLowerShriek X P).obj L)).map
-          ((etaleDerivedLowerShriekAdjunction X Λ P).counit.app K))
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedSheafyTrace_natural_left X P :
-  ∀ {L L' : EtaleDerived X.left Λ} (f : L ⟶ L') (K : EtaleDerived Y Λ),
-    (etaleDerivedPushforward X.hom).map
-          ((MonoidalClosed.pre f).app ((etaleDerivedUpperShriek X Λ P).obj K)) ≫
-        etaleDerivedSheafyTrace X P L K =
-      etaleDerivedSheafyTrace X P L' K ≫
-        (MonoidalClosed.pre ((etaleDerivedLowerShriek X P).map f)).app K)
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedSheafyTrace_natural_right X P :
-  ∀ (L : EtaleDerived X.left Λ) {K K' : EtaleDerived Y Λ} (g : K ⟶ K'),
-    (etaleDerivedPushforward X.hom).map
-          ((ihom L).map ((etaleDerivedUpperShriek X Λ P).map g)) ≫
-        etaleDerivedSheafyTrace X P L K' =
-      etaleDerivedSheafyTrace X P L K ≫
-        (ihom ((etaleDerivedLowerShriek X P).obj L)).map g)
 
 end AlgebraicGeometry.Scheme.Etale
 

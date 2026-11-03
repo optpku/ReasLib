@@ -63,17 +63,6 @@ field. -/
 def intersection (P : SubringPair K) : Subring K :=
   P.left ⊓ P.right
 
-/-- Constructing a pair from two subrings recovers those subrings and their
-intersection. -/
-@[stacks 09MY "fraction-ring subring pair constructor specification"]
-theorem ofSubrings_spec (left right : Subring K)
-    (leftIsFractionRing : @IsFractionRing left _ K _ left.subtype.toAlgebra)
-    (rightIsFractionRing : @IsFractionRing right _ K _ right.subtype.toAlgebra) :
-    (ofSubrings left right leftIsFractionRing rightIsFractionRing).left = left ∧
-      (ofSubrings left right leftIsFractionRing rightIsFractionRing).right = right ∧
-      (ofSubrings left right leftIsFractionRing rightIsFractionRing).intersection =
-        left ⊓ right := sorry
-
 /-- The canonical inclusion from the intersection into the left subring. -/
 @[stacks 09MY "intersection inclusion to left subring"]
 def toLeft (P : SubringPair K) : P.intersection →+* P.left :=
@@ -84,29 +73,6 @@ def toLeft (P : SubringPair K) : P.intersection →+* P.left :=
 def toRight (P : SubringPair K) : P.intersection →+* P.right :=
   Subring.inclusion inf_le_right
 
-/-- Membership in the intersection is simultaneous membership in the two
-component subrings. -/
-@[stacks 09MY "fraction-ring intersection membership"]
-theorem mem_intersection_iff (P : SubringPair K) {x : K} :
-    x ∈ P.intersection ↔ x ∈ P.left ∧ x ∈ P.right := sorry
-
-/-- The component maps from the intersection agree in the ambient field. -/
-@[stacks 09MY "fraction-ring intersection component equality"]
-theorem subtype_comp_toLeft_eq_subtype_comp_toRight (P : SubringPair K) :
-    let leftIncl : P.left →+* K := P.left.subtype
-    let rightIncl : P.right →+* K := P.right.subtype
-    leftIncl.comp P.toLeft = rightIncl.comp P.toRight := sorry
-
-/-- The left component map preserves the underlying ambient-field element. -/
-@[simp]
-theorem coe_toLeft (P : SubringPair K) (x : P.intersection) :
-    ((P.toLeft x : P.left) : K) = x := sorry
-
-/-- The right component map preserves the underlying ambient-field element. -/
-@[simp]
-theorem coe_toRight (P : SubringPair K) (x : P.intersection) :
-    ((P.toRight x : P.right) : K) = x := sorry
-
 /-- The comparison algebra homomorphism from the tensor product of the two
 component subrings to their ambient field. -/
 @[stacks 09N0 "fraction-ring tensor comparison map"]
@@ -115,13 +81,6 @@ def tensorToAmbient (P : SubringPair K) :
   Algebra.TensorProduct.productMap
     (IsScalarTower.toAlgHom P.intersection P.left K)
     (IsScalarTower.toAlgHom P.intersection P.right K)
-
-/-- The tensor comparison map sends a pure tensor to the product of its two
-ambient-field images. -/
-@[stacks 09N0 "fraction-ring tensor comparison on pure tensors"]
-theorem tensorToAmbient_apply_tmul (P : SubringPair K) (x : P.left) (y : P.right) :
-    P.tensorToAmbient (x ⊗ₜ[P.intersection] y) =
-      algebraMap P.left K x * algebraMap P.right K y := sorry
 
 end SubringPair
 

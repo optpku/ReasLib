@@ -19,14 +19,5 @@ universe u v
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 namespace IsFiniteType
 
-/-- A quasi-coherent module on an algebraic space over a scheme is of finite type
-if its pullbacks along an fpqc covering family are of finite type. -/
-@[stacks 060U]
-theorem of_fpqcCovering {S : Scheme.{u}} {X : AlgebraicSpace S} {ι : Type v}
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent]
-    (family : ι → Over X) (hfamily : FpqcCovering family)
-    (hpullback : ∀ i : ι, ((Modules.pullback (family i).hom).obj ℱ).IsFiniteType) :
-    ℱ.IsFiniteType := sorry
-
 end IsFiniteType
 end AlgebraicGeometry.AlgebraicSpace.Modules

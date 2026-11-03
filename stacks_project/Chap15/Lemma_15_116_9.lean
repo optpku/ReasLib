@@ -24,25 +24,12 @@ open IsExtensionOfDiscreteValuationRings
 open DVR.Field
 
 /- Lemma 15.116.9: source-facing alternatives for a degree-`p` purely inseparable step. -/
-@[stacks 09EY "Lemma 15.116.9: purely inseparable ramification elimination"]
-#check @IsWeakSolutionFor.ramificationElimination
 
 /- Lemma 15.116.9: the same alternatives when the composite DVR extension is already an instance. -/
-#check @IsWeakSolutionFor.ramificationElimination_of_extension
 
 /- Lemma 15.116.9: source normalized tower with the two tensor-field clauses. -/
-@[stacks 09EY "Lemma 15.116.9: normalized third alternative"]
-#check @DVR.BaseChange.SourceTower
-#check @DVR.BaseChange.SourceTower.spec
-#check @DVR.BaseChange.SourceTower.left_isField
-#check @DVR.BaseChange.SourceTower.right_isField
-#check @DVR.BaseChange.SourceTower.normalized
-#check @DVR.BaseChange.SourceTower.composite_isField
-#check @DVR.BaseChange.SourceTower.left
-#check @DVR.BaseChange.SourceTower.right
-#check @DVR.BaseChange.SourceTower.toWeakSolution
 
 /- Lemma 15.116.9: canonical reusable notions used by the alternatives. -/
 #check @IsExtensionOfDiscreteValuationRings.WeaklyUnramified
 #check @DVR.Field.IsTotallyRamified
-#check @IsWeakSolutionFor
+

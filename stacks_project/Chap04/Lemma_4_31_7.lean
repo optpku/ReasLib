@@ -28,24 +28,10 @@ variable (α : K ⋙ G ≅ I ⋙ M) (β : H ⋙ M ≅ L ⋙ F)
 
 /- Lemma 4.31.7 (1): faithful side functors induce a faithful functor on the corresponding
 `2`-fibre products. -/
-@[stacks 02XB "faithfulness of the induced 2-fibre-product functor"]
-#check (fun [K.Faithful] [L.Faithful] ↦
-  CategoryTheory.Limits.CatCospanTransform.OfIso.mapFaithful α β :
-  ∀ [K.Faithful] [L.Faithful],
-    (CategoricalPullback.map (CatCospanTransform.ofIso β α.symm)).Faithful)
 
 /- Lemma 4.31.7 (2): fully faithful side functors, with faithful base functor, induce a fully
 faithful functor on `2`-fibre products. -/
-@[stacks 02XB "full faithfulness of the induced 2-fibre-product functor"]
-#check (fun [K.Full] [L.Full] [M.Faithful] ↦
-  CategoryTheory.Limits.CatCospanTransform.OfIso.mapFull α β :
-  ∀ [K.Full] [L.Full] [M.Faithful],
-    (CategoricalPullback.map (CatCospanTransform.ofIso β α.symm)).Full)
 
 /- Lemma 4.31.7 (3): equivalences on the two sides, with fully faithful base functor, induce an
 equivalence on `2`-fibre products. -/
-@[stacks 02XB "equivalence of the induced 2-fibre-product functor"]
-#check (fun [K.IsEquivalence] [L.IsEquivalence] [M.Full] [M.Faithful] ↦
-  CategoryTheory.Limits.CatCospanTransform.OfIso.mapIsEquivalence α β :
-  ∀ [K.IsEquivalence] [L.IsEquivalence] [M.Full] [M.Faithful],
-    (CategoricalPullback.map (CatCospanTransform.ofIso β α.symm)).IsEquivalence)
+

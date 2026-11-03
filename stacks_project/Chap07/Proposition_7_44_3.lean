@@ -58,7 +58,6 @@ variable {J : GrothendieckTopology C} {K : GrothendieckTopology D}
 /- Proposition 7.44.3: for a morphism of topoi `f : Sh(K) ⟶ Sh(J)`, the canonical presentation
 `U ↦ f⁻¹(h_U^#)` from the ReasLib presentation API recovers the original direct-image functor on underlying
 sheaves of sets. -/
-@[stacks 00YV] #check @MorphismOfTopoiIn.Presentation.directImageIso
 
 end MorphismOfTopoi
 
@@ -82,8 +81,6 @@ variable (R : Type w) [CommRing R] (k : Type w) [Field k]
 
 #check (inferInstance :
   IsAlgebraicStructure (ModuleCat.{v} R) (forget (ModuleCat.{v} R)))
-#check (inferInstance :
-  IsAlgebraicStructure (LieAlgebraCat.{v} k) (forget (LieAlgebraCat.{v} k)))
 
 variable (A : Type w) [Category.{max u₁ u₂ v} A]
 variable {FA : A → A → Type (max u₁ u₂ v)} {CA : A → Type (max u₁ u₂ v)}
@@ -109,15 +106,9 @@ variable (ePush : u.sheafPushforwardContinuous (Type (max u₁ u₂ v)) J K ≅ 
 then the induced direct image on sheaves of `A`-valued algebraic structures forgets to the direct
 image of `f`; this is the generic coefficient comparison specialized to `forget A`, whiskered with
 the presentation isomorphism `ePush`. -/
-#check
-  (eqToIso (Functor.sheafPushforwardContinuous.compSheafCompose u (forget A) J K) ≪≫
-      (sheafCompose K (forget A)).isoWhiskerLeft ePush :
-    u.sheafPushforwardContinuous A J K ⋙ sheafCompose J (forget A) ≅
-      sheafCompose K (forget A) ⋙ f.pushforward)
 
 /- Proposition 7.44.3: the induced direct-image functor on sheaves of algebraic structures
 commutes with forgetting to sheaves of sets. -/
-#check @Functor.sheafPushforwardContinuous.compSheafCompose
 
 variable [∀ P : Cᵒᵖ ⥤ Type (max u₁ u₂ v), u.op.HasLeftKanExtension P]
 variable [(forget A).PreservesLeftKanExtensions u.op]

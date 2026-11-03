@@ -22,5 +22,4 @@ blowup-chart API.
 
 /- Lemma 15.26.3: on a chart indexed by the `k`th Fitting ideal, the `k`th Fitting ideal of the
 strict transform is the unit ideal. -/
-@[stacks 0CZM "Lemma 15.26.3"]
-#check @AffineBlowupChart.StrictTransform.fittingIdeal_eq_top
+

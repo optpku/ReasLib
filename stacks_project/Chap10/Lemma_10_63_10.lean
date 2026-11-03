@@ -26,10 +26,6 @@ variable {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M]
 
 /- Lemma 10.63.10 (1): quotienting by an element of the maximal ideal cannot increase support
 dimension. -/
-@[stacks 0B52 "(1)"]
-#check (Module.supportDim_quotSMulTop_le (R := R) (M := M) :
-  ∀ (f : R),
-    supportDim R (QuotSMulTop f M) ≤ supportDim R M)
 
 /- Lemma 10.63.10 (2): the support dimension drops by at most one. -/
 @[stacks 0B52 "(2)"]

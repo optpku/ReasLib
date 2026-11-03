@@ -64,32 +64,4 @@ theorem toGroupoidScheme_s {S : Scheme.{u}} (G : Groupoid S) :
 theorem toGroupoidScheme_t {S : Scheme.{u}} (G : Groupoid S) :
     G.toGroupoidScheme.t = G.t := rfl
 
-/-- The map `(pr₀, c ∘ (i, 1))` from common-target pairs to composable pairs. -/
-abbrev targetComparison {S : Scheme.{u}} (G : Groupoid S) :
-    pullback G.t G.t ⟶ pullback G.s G.t :=
-  G.toGroupoidScheme.targetComparison
-
-/-- The inverse comparison sends a composable pair to its first arrow and its composite. -/
-abbrev targetComparisonInv {S : Scheme.{u}} (G : Groupoid S) :
-    pullback G.s G.t ⟶ pullback G.t G.t :=
-  G.toGroupoidScheme.targetComparisonInv
-
-/-- The canonical isomorphism from common-target pairs to composable pairs. -/
-abbrev targetComparisonIso {S : Scheme.{u}} (G : Groupoid S) :
-    pullback G.t G.t ≅ pullback G.s G.t :=
-  G.toGroupoidScheme.targetComparisonIso
-
-/-- The forward map of `targetComparisonIso` is `(pr₀, c ∘ (i, 1))`. -/
-theorem targetComparisonIso_hom {S : Scheme.{u}} (G : Groupoid S) :
-    G.targetComparisonIso.hom = G.targetComparison := rfl
-
-/-- The inverse map of `targetComparisonIso` is `(pr₀, c)`. -/
-theorem targetComparisonIso_inv {S : Scheme.{u}} (G : Groupoid S) :
-    G.targetComparisonIso.inv = G.targetComparisonInv := rfl
-
-/-- The second projection of the inverse target comparison is composition. -/
-theorem targetComparisonInv_snd {S : Scheme.{u}} (G : Groupoid S) :
-    G.targetComparisonInv ≫ pullback.snd G.t G.t = G.c :=
-  AlgebraicGeometry.GroupoidScheme.targetComparisonInv_snd G.toGroupoidScheme
-
 end AlgebraicGeometry.Scheme.Groupoid

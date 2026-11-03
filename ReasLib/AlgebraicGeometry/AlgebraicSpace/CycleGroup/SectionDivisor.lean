@@ -32,29 +32,8 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.Hom
 
 variable {S : Scheme.{u}} {B X : AlgebraicSpace S}
-  [UniversallyCatenary B] [IsAbsolutelyQuasiSeparated B]
+   
 variable (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-variable (δ : Points B → ℤ) [IsDimensionFunction δ]
-variable [IsIntegral X]
-
-/-- The zero-scheme cycle of a nonzero section has degree `dim_δ(X) - 1`. -/
-theorem zeroSchemeCycle_mem {L : X.Modules} [isInvertibleObject L]
-    (s : L.sections) (hs : s ≠ 0) :
-    @ClosedSubspace.associatedCycle S X (LocallyOfFiniteType.isLocallyNoetherian f)
-        (zeroScheme L s) (relativeDimensionFunction f δ)
-        (deltaDimension f δ (univIrreducibleClosed X) - 1) ∈
-      cycleGroup f δ (deltaDimension f δ (univIrreducibleClosed X) - 1) := sorry
-
-/-- The divisor cycle of the meromorphic image of a nonzero global section of
-an invertible module on a good integral algebraic space is the associated
-cycle of its zero subspace in degree one less than the dimension. -/
-theorem meromorphicSectionDivisorCycle_eq_zeroSchemeCycle
-    {L : X.Modules} [isInvertibleObject L] (s : L.sections) (hs : s ≠ 0) :
-    meromorphicSectionDivisorCycle f δ (toMeromorphicSection s)
-        (@toMeromorphicSection_isRegular S X
-          (LocallyOfFiniteType.isLocallyNoetherian f) inferInstance L inferInstance s hs) =
-      @ClosedSubspace.associatedCycle S X (LocallyOfFiniteType.isLocallyNoetherian f)
-        (zeroScheme L s) (relativeDimensionFunction f δ)
-        (deltaDimension f δ (univIrreducibleClosed X) - 1) := sorry
+variable (δ : Points B → ℤ) 
 
 end AlgebraicGeometry.AlgebraicSpace.Hom

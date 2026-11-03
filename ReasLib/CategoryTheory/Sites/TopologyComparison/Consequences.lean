@@ -51,19 +51,6 @@ variable [∀ {X Y : C} (f : X ⟶ Y),
   Functor.Additive
     ((Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{max u v}
       (τ'.over X) (τ'.over Y))]
-variable [∀ X : C,
-  Functor.HasRightDerivedFunctor
-    ((comparisonTopologyPushforwardAb hle X).toBoundedBelowDerived)
-    (HomotopyCategory.Plus.quasiIso
-      (Sheaf (τ.over X) AddCommGrpCat.{max u v}))]
-
-/-- Lemma 21.30.8 (0EZF), unit clause: the bounded-below comparison unit is invertible on
-`D⁺[A' X]`. -/
-@[stacks 0EZF "(2)"]
-theorem unit_isIso_of_cohomologyIn
-    (h : Situation τ τ' P A') (hV : Situation.AllVanishing h)
-    (X : C) (K' : D⁺[A' X]) :
-    IsIso ((GrothendieckTopology.Derived.Plus.unit hle X).app K'.obj) := sorry
 
 end Unit
 
@@ -76,23 +63,6 @@ variable [∀ {X Y : C} (f : X ⟶ Y),
   Functor.Additive
     ((Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{max u v}
       (τ'.over X) (τ'.over Y))]
-
-/-- Lemma 21.30.8 (0EZF), direct-image clause: bounded-below direct image preserves the
-cohomology-in coefficient property selected by a situation. -/
-@[stacks 0EZF "(3)"]
-theorem pushforward_mem_cohomologyIn
-    (h : Situation τ τ' P A')
-    {X Y : C} (f : X ⟶ Y) (hf : P f)
-    [∀ Q : (Over X)ᵒᵖ ⥤ AddCommGrpCat.{max u v},
-      (Over.map f).op.HasPointwiseRightKanExtension Q]
-    [Functor.HasRightDerivedFunctor
-      (((Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{max u v}
-        (τ'.over X) (τ'.over Y)).toBoundedBelowDerived)
-      (HomotopyCategory.Plus.quasiIso
-        (Sheaf (τ'.over X) AddCommGrpCat.{max u v}))]
-    (K' : D⁺[A' X]) :
-    Plus.cohomologyIn (A' Y)
-      ((GrothendieckTopology.Derived.Over.Plus.pushforward τ' f).obj K'.obj) := sorry
 
 end Pushforward
 
@@ -112,29 +82,6 @@ variable [∀ {X Y : C} (f : X ⟶ Y),
   Functor.Additive
     ((Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{max u v}
       (τ.over X) (τ.over Y))]
-
-/-- Lemma 21.30.8 (0EZF), base-change clause: inverse image for the finer topology commutes
-with bounded-below direct image along a morphism in `P` on `D⁺[A' X]`. -/
-@[stacks 0EZF "(4)"]
-theorem baseChange_isIso_of_allVanishing
-    (h : Situation τ τ' P A')
-    (hV : Situation.AllVanishing h)
-    {X Y : C} (f : X ⟶ Y) (hf : P f)
-    [∀ Q : (Over X)ᵒᵖ ⥤ AddCommGrpCat.{max u v},
-      (Over.map f).op.HasPointwiseRightKanExtension Q]
-    [Functor.HasRightDerivedFunctor
-      (((Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{max u v}
-        (τ'.over X) (τ'.over Y)).toBoundedBelowDerived)
-      (HomotopyCategory.Plus.quasiIso
-        (Sheaf (τ'.over X) AddCommGrpCat.{max u v}))]
-    [Functor.HasRightDerivedFunctor
-      (((Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{max u v}
-        (τ.over X) (τ.over Y)).toBoundedBelowDerived)
-      (HomotopyCategory.Plus.quasiIso
-        (Sheaf (τ.over X) AddCommGrpCat.{max u v}))]
-    (K' : D⁺[A' X]) :
-    IsIso ((GrothendieckTopology.Derived.Plus.baseChangeOf hle f
-      (MorphismProperty.HasPullbacks.hasPullbacksAlong_of_mem h.hasPullbacks hf)).app K'.obj) := sorry
 
 end BaseChange
 

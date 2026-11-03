@@ -39,41 +39,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
 
 namespace KFlat
 
-/-- K-flat objects form a triangulated object property. -/
-@[stacks 06Y2 "triangulated object property"]
-instance isTriangulated :
-    (HomotopyCategory.kFlat C).IsTriangulated := sorry
-
 end KFlat
 
 namespace IsKFlat
-
-/-- In a distinguished triangle, K-flatness of the first two objects implies K-flatness of the
-third. -/
-@[stacks 06Y2 "third object"]
-theorem obj₃_of_distinguished
-    (T : Triangle (HomotopyCategory C (up ℤ)))
-    (hT : T ∈ distTriang (HomotopyCategory C (up ℤ)))
-    (h₁ : T.obj₁.IsKFlat) (h₂ : T.obj₂.IsKFlat) :
-    T.obj₃.IsKFlat := sorry
-
-/-- In a distinguished triangle, K-flatness of the first and third objects implies K-flatness of
-the second. -/
-@[stacks 06Y2 "second object"]
-theorem obj₂_of_distinguished
-    (T : Triangle (HomotopyCategory C (up ℤ)))
-    (hT : T ∈ distTriang (HomotopyCategory C (up ℤ)))
-    (h₁ : T.obj₁.IsKFlat) (h₃ : T.obj₃.IsKFlat) :
-    T.obj₂.IsKFlat := sorry
-
-/-- In a distinguished triangle, K-flatness of the last two objects implies K-flatness of the
-first. -/
-@[stacks 06Y2 "first object"]
-theorem obj₁_of_distinguished
-    (T : Triangle (HomotopyCategory C (up ℤ)))
-    (hT : T ∈ distTriang (HomotopyCategory C (up ℤ)))
-    (h₂ : T.obj₂.IsKFlat) (h₃ : T.obj₃.IsKFlat) :
-    T.obj₁.IsKFlat := sorry
 
 end IsKFlat
 

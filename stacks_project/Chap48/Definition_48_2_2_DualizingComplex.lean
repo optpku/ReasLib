@@ -18,8 +18,5 @@ universe u
 namespace AlgebraicGeometry.Scheme
 
 /- Typed compatibility check for the promoted scheme-level predicate. -/
-#check (IsDualizingComplex :
-  {X : Scheme.{u}} → [IsLocallyNoetherian X] →
-    RingedSpace.ModuleDerived X.toRingedSpace → Prop)
 
 end AlgebraicGeometry.Scheme

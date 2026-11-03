@@ -22,15 +22,4 @@ open CategoryTheory Opposite Topology AlgebraicGeometry
 
 namespace AlgebraicGeometry.FormalScheme
 
-#check (AlgebraicGeometry.FormalScheme.isFundamentalSystem_iff :
-  ∀ {X : FormalScheme.{u}} {ι : Type u}
-    (I : ι → IdealSheafData X),
-    IsFundamentalSystem I ↔
-      ∀ U : X.affineOpens,
-        TopologicalRing.Ideal.IsFundamentalSystemOfIdeals (fun i ↦ (I i).ideal U))
-
-#check (AlgebraicGeometry.FormalScheme.FundamentalSystem.isFundamental :
-  ∀ {X : FormalScheme.{u}} (S : FundamentalSystem X),
-    IsFundamentalSystem S.ideal)
-
 end AlgebraicGeometry.FormalScheme

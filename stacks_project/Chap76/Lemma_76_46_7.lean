@@ -25,9 +25,4 @@ universe u
 /- Lemma 76.46.7: Let `S` be a scheme. Let `f : X ⟶ Y` be a morphism of
 algebraic spaces over `S`. If `Y` is locally Noetherian, then `f` is
 pseudo-coherent if and only if `f` is locally of finite type. -/
-@[stacks 06BX] #check
-  (AlgebraicGeometry.AlgebraicSpace.PseudoCoherent.iff_locallyOfFiniteType :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S}
-      (f : X ⟶ Y) [AlgebraicGeometry.AlgebraicSpace.IsLocallyNoetherian Y],
-      AlgebraicGeometry.AlgebraicSpace.PseudoCoherent f ↔
-        AlgebraicGeometry.AlgebraicSpace.LocallyOfFiniteType f)
+

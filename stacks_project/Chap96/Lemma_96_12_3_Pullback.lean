@@ -32,48 +32,4 @@ variable {S : Scheme.{u}}
 
 variable {X Y : GroupoidsOver S}
 
-/-- The canonical coefficient morphism `𝒪_X ⟶ f⁻¹ 𝒪_Y`. -/
-abbrev etaleStructureSheafMap (f : X ⟶ Y) :
-    etaleStructureSheaf X ⟶
-      ((toFunctor f).sheafPushforwardContinuous RingCat.{u}
-        X.etaleTopology Y.etaleTopology).obj (etaleStructureSheaf Y) :=
-  etaleSiteHom_structureSheafMap f
-
-/-- The coefficient morphism `𝒪_X ⟶ f⁻¹ 𝒪_Y` is an isomorphism, so `f^* = f⁻¹`. -/
-theorem etaleStructureSheafMap_isIso (f : X ⟶ Y) :
-    IsIso (etaleStructureSheafMap f) :=
-  etaleSiteHom_structureSheafMap_isIso f
-
-/-- The pullback functor `f^* = f⁻¹ : Mod(Y_étale, 𝒪_Y) ⟶ Mod(X_étale, 𝒪_X)`. -/
-abbrev moduleInverseImage (f : X ⟶ Y) : etaleModules Y ⥤ etaleModules X :=
-  etaleModuleInverseImage f
-
-#check (commEtaleStructureSheafIso :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y),
-    ((toFunctor f).sheafPushforwardContinuous CommRingCat.{u}
-      X.etaleTopology Y.etaleTopology).obj (commEtaleStructureSheaf Y) ≅
-        commEtaleStructureSheaf X)
-
-#check (inverseImageEtaleStructureSheafIso :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y),
-    CategoryTheory.Sheaf.ringSheafOfComm.{u, u + 1, u}
-      (((toFunctor f).sheafPushforwardContinuous CommRingCat.{u}
-        X.etaleTopology Y.etaleTopology).obj (commEtaleStructureSheaf Y)) ≅
-      ((toFunctor f).sheafPushforwardContinuous RingCat.{u}
-        X.etaleTopology Y.etaleTopology).obj (etaleStructureSheaf Y))
-
-#check (etaleSiteHom_structureSheafMap :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y),
-    etaleStructureSheaf X ⟶
-      ((toFunctor f).sheafPushforwardContinuous RingCat.{u}
-        X.etaleTopology Y.etaleTopology).obj (etaleStructureSheaf Y))
-
-#check (etaleSiteHom_structureSheafMap_isIso :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y),
-    IsIso (etaleSiteHom_structureSheafMap f))
-
-#check (etaleModuleInverseImage :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y),
-    etaleModules Y ⥤ etaleModules X)
-
 end AlgebraicGeometry.GroupoidsOver

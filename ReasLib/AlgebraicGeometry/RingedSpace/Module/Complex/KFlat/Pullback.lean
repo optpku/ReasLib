@@ -31,13 +31,6 @@ namespace AlgebraicGeometry.RingedSpace.CochainComplex.IsKFlat
 
 variable {X Y : RingedSpace.{u}}
 
-/-- Lemma 20.26.8 (06YC): pullback along a morphism of ringed spaces preserves K-flat complexes.
-The public interface contains only the morphism, the complex, and its K-flatness hypothesis. -/
-@[stacks 06YC "pullback preserves K-flat complexes"]
-theorem pullback (f : X ⟶ Y) {K : CochainComplex (Modules Y) ℤ}
-    (hK : K.IsKFlat) :
-    (((f^*).mapHomologicalComplex (up ℤ)).obj K).IsKFlat := sorry
-
 end AlgebraicGeometry.RingedSpace.CochainComplex.IsKFlat
 
 end

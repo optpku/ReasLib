@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Finite separable field-valued points are dense in an algebraic space smooth
-over a field. -/
-theorem dense_finiteSeparableFieldPoints {k : Type u} [Field k]
-    {X : AlgebraicSpace (Spec (CommRingCat.of k))}
-    [Smooth (SchemeRealization.toBase X)] :
-    Dense (setOf fun x : Points X ↦ IsFiniteSeparableFieldPoint x) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

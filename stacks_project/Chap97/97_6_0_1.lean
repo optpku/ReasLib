@@ -22,9 +22,4 @@ over `(Sch/S)_fppf`, a solution `(x', β, γ')` to an infinitesimal lifting
 problem makes the square with top arrow `γ'|_U = restrictHom p i γ'`, left
 arrow `p(β) = β.hom ▷ p`, bottom arrow `γ`, and right arrow the identity on
 `y'|_U = slice.pullback i y'` commute. -/
-@[stacks 06D0] #check (AlgebraicGeometry.Groupoids.Hom.FormallySmoothOnObjects.restrictionSquare :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (p : X ⟶ Y)
-    {U U' : Over S} (i : U ⟶ U') {x' : GroupoidsOver.slice U' ⟶ X}
-    {y' : GroupoidsOver.slice U' ⟶ Y} {x : GroupoidsOver.slice U ⟶ X}
-    (β : slice.pullback i x' ≅ x) (γ : x ≫ p ≅ slice.pullback i y')
-    (γ' : x' ≫ p ≅ y'), Prop)
+

@@ -29,21 +29,6 @@ def cuspSubalgebra (k : Type u) [CommRing k] : Subalgebra k (Polynomial k) :=
 
 namespace Cusp
 
-/-- The cusp subalgebra is the `k`-adjoin of `X ^ 2` and `X ^ 3`. -/
-theorem eq_adjoin (k : Type u) [CommRing k] :
-    cuspSubalgebra k = Algebra.adjoin k ({X ^ 2, X ^ 3} : Set (Polynomial k)) :=
-  sorry
-
-/-- The square of the indeterminate lies in the cusp subalgebra. -/
-theorem X_pow_two_mem (k : Type u) [CommRing k] :
-    X ^ 2 ∈ cuspSubalgebra k :=
-  sorry
-
-/-- The cube of the indeterminate lies in the cusp subalgebra. -/
-theorem X_pow_three_mem (k : Type u) [CommRing k] :
-    X ^ 3 ∈ cuspSubalgebra k :=
-  sorry
-
 end Cusp
 
 end Polynomial

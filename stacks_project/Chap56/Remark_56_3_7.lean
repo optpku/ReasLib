@@ -30,16 +30,6 @@ variable [SMulCommClass A Bᵐᵒᵖ K]
 presented right `A`-modules to finitely presented right `B`-modules if and
 only if its corresponding `A`-`B`-bimodule `K` is finitely presented as a
 right `B`-module. -/
-@[stacks 0GNZ] #check
-  (ModuleCat.EilenbergWatts.mapsFinitePresentation_iff :
-    ∀ (F : ModuleCat.{u} Aᵐᵒᵖ ⥤ ModuleCat.{u} Bᵐᵒᵖ)
-      (hF : Admissible R A B F)
-      (hK : Nonempty (F ≅
-        (@tensorModuleFunctor R A B K _ _ _ _ _ _ _ _ _ _ _ _ :
-          ModuleCat.{u} Aᵐᵒᵖ ⥤ ModuleCat.{u} Bᵐᵒᵖ))),
-      ModuleCat.isFinitePresentation Aᵐᵒᵖ ≤
-        (ModuleCat.isFinitePresentation Bᵐᵒᵖ).inverseImage F ↔
-          Module.FinitePresentation Bᵐᵒᵖ K)
 
 end EilenbergWatts
 end ModuleCat

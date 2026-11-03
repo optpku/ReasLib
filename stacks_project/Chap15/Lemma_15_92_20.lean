@@ -22,5 +22,4 @@ powered-Koszul vanishing, and shift bookkeeping remain proof concerns rather tha
 
 /- Lemma 15.92.20 (0G1U): a derived-complete object whose derived reduction modulo a finitely
 generated ideal is zero is itself zero. -/
-@[stacks 0G1U "Lemma 15.92.20"]
-#check @DerivedCategory.DerivedComplete.isZero_of_derivedTensor_quotient_isZero
+

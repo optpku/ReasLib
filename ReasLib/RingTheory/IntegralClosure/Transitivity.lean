@@ -34,12 +34,4 @@ variable {C' : Type y} [CommRing C'] [Algebra B' C'] [Algebra C' C]
 variable [Algebra A C'] [IsScalarTower A B' C'] [Algebra A C]
   [IsScalarTower A C' C]
 
-/-- If `B'` is the integral closure of `A` in `B` and `C'` is the integral
-closure of `B'` in `C`, then `C'` is the integral closure of `A` in `C`.
-
-This is Lemma 10.36.16 of the Stacks project. -/
-@[stacks 0308]
-theorem trans [IsIntegralClosure B' A B] [IsIntegralClosure C' B' C] :
-    IsIntegralClosure C' A C := sorry
-
 end IsIntegralClosure

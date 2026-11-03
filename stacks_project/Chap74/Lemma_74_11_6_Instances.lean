@@ -27,20 +27,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Surjective
 
-#check (AlgebraicGeometry.AlgebraicSpace.Surjective.isLocalAtTargetFpqc :
-  ∀ {S : Scheme.{u}}, MorphismProperty.IsLocalAtTarget
-    (@Surjective S : MorphismProperty (AlgebraicSpace S))
-    (fpqcPrecoverage S))
-
 variable {S : Scheme.{u}}
-
-#check (MorphismProperty.IsLocalAtTarget.iff_of_forall_pullbackSnd
-    (P := (@Surjective S : MorphismProperty (AlgebraicSpace S)))
-    (K := fpqcPrecoverage S) :
-  ∀ {X Y : AlgebraicSpace S} {R : Presieve Y},
-    R ∈ (fpqcPrecoverage S).coverings Y → ∀ {f : X ⟶ Y},
-      Surjective f ↔
-        ∀ {U : AlgebraicSpace S} (g : U ⟶ Y) [HasPullback f g],
-          R g → Surjective (pullback.snd f g))
 
 end AlgebraicGeometry.AlgebraicSpace.Surjective

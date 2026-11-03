@@ -28,8 +28,3 @@ is a flat morphism of algebraic stacks.
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidsOver.IsParasitic :
-  {S : AlgebraicGeometry.Scheme.{u}} →
-  {X : AlgebraicGeometry.GroupoidsOver S} →
-  [AlgebraicGeometry.AlgebraicStack X] →
-  PresheafOfModules.{u} (AlgebraicGeometry.GroupoidsOver.structureSheaf X).obj → Prop)

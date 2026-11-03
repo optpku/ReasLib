@@ -34,14 +34,4 @@ instance instFree [IsLocalRing R]
     (M : ModuleCat.FiniteProjective.{u, v} R) : Module.Free R M.obj :=
   Module.FiniteProjective.free_of_isLocalRing M.property
 
-/-- Finite rank is additive along short exact sequences of bundled finite-projective modules over
-a local ring. -/
-@[stacks 00JJ "finite-projective short exact rank additivity"]
-theorem finrank_add_of_shortExact
-    [IsLocalRing R]
-    (S : ShortComplex (ModuleCat.FiniteProjective.{u, v} R))
-    (hS : (S.map (ModuleCat.finiteProjective.{u, v} R).ι).ShortExact) :
-    Module.finrank R S.X₂.obj =
-      Module.finrank R S.X₁.obj + Module.finrank R S.X₃.obj := sorry
-
 end CategoryTheory.ModuleCat.FiniteProjective

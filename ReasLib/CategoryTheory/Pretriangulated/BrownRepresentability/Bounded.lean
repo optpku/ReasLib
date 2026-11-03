@@ -49,13 +49,4 @@ def FactorsThroughCountableCoproducts
         (∀ n : ℕ, E' n ∈ objects size kappa) ∧
           alpha = beta ≫ Limits.Sigma.map phi
 
-/-- The detecting and countable-factorization conditions make a bounded sublevel set a
-Brown-representability set. -/
-@[stacks 0GYG "bounded Brown-set criterion"]
-theorem isSet [HasCountableCoproducts D]
-    (size : D → Cardinal.{w}) (kappa : Cardinal.{w})
-    (hdetect : DetectsNonzeroObjects size kappa)
-    (hfactor : FactorsThroughCountableCoproducts size kappa) :
-    BrownRepresentability.IsSet (objects size kappa) := sorry
-
 end CategoryTheory.BrownRepresentability.Bounded

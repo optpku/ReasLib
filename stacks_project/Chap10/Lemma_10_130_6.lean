@@ -34,7 +34,5 @@ variable {S : Type w} [CommRing S] [Algebra k S] [Algebra.FiniteType k S]
 /- Lemma 10.130.6, tag 00RJ: for a finite-type `k`-algebra `S` and field extension `K / k`,
 Cohen--Macaulayness at `q : Spec S` is equivalent to Cohen--Macaulayness at a prime
 `qK : Spec(K ⊗[k] S)` lying over `q`. -/
-@[stacks 00RJ "Cohen-Macaulay local rings under field extension"]
-#check @Module.CohenMacaulay.FieldExtension.FiniteType.localizationAtPrime_iff_of_liesOver
 
 end

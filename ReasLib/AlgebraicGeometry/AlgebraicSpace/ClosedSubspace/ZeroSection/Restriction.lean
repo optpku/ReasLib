@@ -27,23 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.ClosedSubspace
 
-/-- The zero subspace of a section of an invertible module restricted to a closed
-subspace, viewed as a closed subspace of the ambient algebraic space. -/
-def zeroSchemeRestrict {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (Y : ClosedSubspace X) (L : X.Modules) [isInvertibleObject L]
-    (s : ((Modules.pullback Y.ι).obj L).sections) : ClosedSubspace X :=
-  ofι (zeroSchemeι ((Modules.pullback Y.ι).obj L) s ≫ Y.ι)
-    (h := @IsClosedImmersion.comp S _ _ _ _ _
-      (zeroScheme ((Modules.pullback Y.ι).obj L) s).isClosedImmersion
-      Y.isClosedImmersion)
-
-/-- The inclusion of the restricted zero subspace is the zero-subspace inclusion
-on the closed subspace followed by its inclusion in the ambient space. -/
-theorem zeroSchemeRestrict_ι {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (Y : ClosedSubspace X) (L : X.Modules) [isInvertibleObject L]
-    (s : ((Modules.pullback Y.ι).obj L).sections) :
-    (zeroSchemeRestrict Y L s).ι =
-      zeroSchemeι ((Modules.pullback Y.ι).obj L) s ≫ Y.ι :=
-  rfl
-
 end AlgebraicGeometry.AlgebraicSpace.ClosedSubspace

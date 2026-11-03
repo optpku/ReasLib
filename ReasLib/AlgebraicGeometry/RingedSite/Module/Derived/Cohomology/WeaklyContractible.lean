@@ -31,33 +31,7 @@ universe u v w
 
 namespace RingedSite.Hom.ModuleCohomology
 
-variable {X : RingedSite.{u, v, w}} [UnivLE.{max u v, w}]
-variable [IsGrothendieckAbelian.{w} (RingedSite.ModuleCat.{w} X)]
-variable [HasWeakSheafify X.siteTopology AddCommGrpCat.{w}]
-variable [HasSheafify X.siteTopology AddCommGrpCat.{w}]
-variable [X.siteTopology.WEqualsLocallyBijective AddCommGrpCat.{w}]
-variable [HasExt (Sheaf X.siteTopology AddCommGrpCat.{w})]
-
-/-- Lemma 21.51.1 (0946): weak contractibility gives cohomological dimension at most zero for
-the underlying module-sections functor. -/
-@[stacks 0946 "weakly contractible sections have no higher cohomology"]
-theorem hasDimensionLE_zero_of_weaklyContractible
-    (U : X) [X.siteTopology.IsWeaklyContractible U] :
-    HasDimensionLE X U 0 := sorry
-
-/-- A weakly contractible object has finite module-cohomological dimension. -/
-@[stacks 0946 "finite dimension from weak contractibility"]
-theorem hasFiniteDimension_of_weaklyContractible
-    (U : X) [X.siteTopology.IsWeaklyContractible U] :
-    HasFiniteDimension X U := sorry
-
-/-- Lemma 21.52.6 (094E): quasi-compactness and weak contractibility make every right-derived
-module-sections functor over `U` preserve coproducts. -/
-@[stacks 094E "coproducts over quasi-compact weakly contractible objects"]
-theorem preservesCoproducts_of_quasiCompact_weaklyContractible
-    (U : X) (hUqc : X.siteTopology.QuasiCompactObject U)
-    [X.siteTopology.IsWeaklyContractible U] :
-    PreservesCoproducts X U := sorry
+variable  [UnivLE.{max u v, w}]
 
 end RingedSite.Hom.ModuleCohomology
 

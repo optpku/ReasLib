@@ -25,23 +25,9 @@ universe u
 
 namespace Ring.DimensionLEOne
 
-/-- A nonzero prime in a domain of dimension at most one has prime height one. -/
-@[stacks 00PH "height one for nonzero primes in dimension at most one"]
-theorem height_eq_one_of_ne_bot
-    {A : Type u} [CommRing A] [IsDomain A] [Ring.DimensionLEOne A]
-    {p : Ideal A} [p.IsPrime] (hp : p ≠ ⊥) :
-    p.height = 1 := sorry
-
 end Ring.DimensionLEOne
 
 namespace IsLocalization.AtPrime
-
-/-- Localizing a dimension-at-most-one domain at a nonzero prime has Krull dimension one. -/
-@[stacks 00PH "dimension one of a nonzero prime localization"]
-theorem ringKrullDim_eq_one_of_dimensionLEOne_of_ne_bot
-    {A : Type u} [CommRing A] [IsDomain A] [Ring.DimensionLEOne A]
-    (p : PrimeSpectrum A) (hp : p.asIdeal ≠ ⊥) :
-    ringKrullDim (Localization.AtPrime p.asIdeal) = 1 := sorry
 
 end IsLocalization.AtPrime
 

@@ -32,10 +32,6 @@ namespace IndexedFiltration
 variable [HasPullbacks C]
 variable {I : Type*} [Preorder I] {X Y : C}
 
-/-- The quotient filtration at stage `i` equals the image of the composite `F^i ↪ A → Y`. -/
-theorem quotient_eq_image (F : IndexedFiltration I X) (g : X ⟶ Y) (i : I) :
-    (F.quotient g).stage i = imageSubobject ((F.stage i).arrow ≫ g) := sorry
-
 end IndexedFiltration
 
 end CategoryTheory

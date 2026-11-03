@@ -44,16 +44,6 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [HasSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪 : Sheaf J CommRingCat.{max u v}}
-variable {𝒜 : DGA(𝒪)}
-
-/-- The zero DG module is K-injective. -/
-instance zero : IsKInjective (0 : Mod(𝒜, d)) := sorry
-
-/-- A product of K-injective DG modules is K-injective. -/
-@[stacks 0FSV]
-instance product {ι : Type w} (I : ι → Mod(𝒜, d))
-    [HasProduct I] [∀ i, IsKInjective (I i)] :
-    IsKInjective (∏ᶜ I) := sorry
 
 end
 

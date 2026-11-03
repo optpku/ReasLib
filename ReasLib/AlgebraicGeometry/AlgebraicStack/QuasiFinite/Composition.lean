@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.QuasiFinite
 
-/-- A composition of quasi-finite morphisms of algebraic stacks is quasi-finite. -/
-@[stacks 0G2N]
-instance comp {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [QuasiFinite f] [QuasiFinite g] :
-    QuasiFinite (f ≫ g) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.QuasiFinite

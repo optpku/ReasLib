@@ -95,37 +95,4 @@ instance instBaseAlgebra
 
 end Presentation
 
-/-- A separable formal-power-series presentation of a completed source stalk
-transports to the completed stalk at a field-extension base-change point when
-the two local rings have equal Krull dimension. -/
-@[stacks 0C54]
-theorem exists_algEquiv_of_dim_eq_of_isSeparable
-    [LocallyOfFiniteType f]
-    (y : FieldExtension.baseChange k K f)
-    (h_dim :
-      ringKrullDim (X.presheaf.stalk (FieldExtension.toSource k K f y)) =
-        ringKrullDim ((FieldExtension.baseChange k K f).presheaf.stalk y))
-    (h_separable :
-      Algebra.IsSeparable k (X.residueField (FieldExtension.toSource k K f y)))
-    {n : ℕ}
-    {I : Ideal
-      (MvPowerSeries (Fin n) (X.residueField (FieldExtension.toSource k K f y)))}
-    (e :
-      (MvPowerSeries (Fin n) (X.residueField (FieldExtension.toSource k K f y)) ⧸ I) ≃ₐ[k]
-        Source.completedStalk f y)
-    (h_e :
-      (((Scheme.completedStalkResidueFieldMap X (FieldExtension.toSource k K f y)).comp
-          e.toRingHom).comp
-        (algebraMap
-          (X.residueField (FieldExtension.toSource k K f y))
-          (MvPowerSeries (Fin n) (X.residueField (FieldExtension.toSource k K f y)) ⧸ I))) =
-        RingHom.id (X.residueField (FieldExtension.toSource k K f y))) :
-    ∃ eK : Presentation.quotient f y I ≃ₐ[K] BaseChange.completedStalk f y,
-      (((Scheme.completedStalkResidueFieldMap (FieldExtension.baseChange k K f) y).comp
-          eK.toRingHom).comp
-        (algebraMap
-          ((FieldExtension.baseChange k K f).residueField y)
-          (Presentation.quotient f y I))) =
-        RingHom.id ((FieldExtension.baseChange k K f).residueField y) := sorry
-
 end AlgebraicGeometry.FieldExtension.Stalk.Completion

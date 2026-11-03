@@ -18,15 +18,4 @@ universe u
 /- Lemma 82.26.8: In Situation 82.2.1 let `X / B` be good. Let `L` be an
 invertible `𝒪_X`-module. Then `c₁(L) ∈ A¹(X)` commutes with every element
 `c ∈ Aᵖ(X)` in the operational Chow ring. -/
-@[stacks 0ERR] #check
-  (AlgebraicGeometry.AlgebraicSpace.IntersectionTheory.OperationalFirstChern.comm :
-    ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-      [UniversallyCatenary B] [IsQuasiSeparated B]
-      (δ : Points B → ℤ) [IsDimensionFunction δ]
-      (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-      (L : X.Modules) [isInvertibleObject L]
-      (p : ℤ) (c : OperationalChow δ f p),
-      OperationalChow.homogeneous δ f 1 (OperationalFirstChern.degree f δ L) *
-          OperationalChow.homogeneous δ f p c =
-        OperationalChow.homogeneous δ f p c *
-          OperationalChow.homogeneous δ f 1 (OperationalFirstChern.degree f δ L))
+

@@ -23,11 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.SimplicialObject
 
-/-- Pullback along a morphism of simplicial schemes preserves quasi-coherent modules
-on their Zariski sites. -/
-instance modulePullback_isQuasicoherent {V U : SimplicialObject Scheme.{u}} (f : V ⟶ U)
-    (F : SheafOfModules.{u} (structureSheaf U)) [F.IsQuasicoherent] :
-    ((modulePullback f).obj F).IsQuasicoherent :=
-  sorry
-
 end AlgebraicGeometry.SimplicialObject

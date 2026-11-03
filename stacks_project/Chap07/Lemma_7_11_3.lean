@@ -22,4 +22,3 @@ owned by ReasLib. This chapter file retains the labeled source-facing recall.
 coequalizer of the two projections from its kernel pair. -/
 @[stacks 086K] #check @CategoryTheory.Sheaf.IsLocallySurjective.isColimitCofork
 
-#check @CategoryTheory.Sheaf.IsLocallySurjective.effectiveEpi

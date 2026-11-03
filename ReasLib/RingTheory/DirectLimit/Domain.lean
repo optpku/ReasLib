@@ -28,9 +28,4 @@ variable {I : Type v} [Preorder I] [Nonempty I] [IsDirectedOrder I]
 variable (A : I → Type u) [∀ i, CommRing (A i)] [∀ i, IsDomain (A i)]
 variable (φ : ∀ i j, i ≤ j → A i →+* A j) [DirectedSystem A (φ · · ·)]
 
-/-- A directed colimit of integral domains is an integral domain. -/
-@[stacks 0AS4 "direct-limit domain component"]
-instance isDomain :
-    IsDomain (Ring.DirectLimit A (fun i j h ↦ φ i j h)) := sorry
-
 end Ring.DirectLimit

@@ -94,47 +94,9 @@ structure CofinalSystem
 
 namespace CofinalSystem
 
-/-- A cover in a fixed-target cofinal system refines any given `w`-universe cover of the same
-object. -/
-theorem exists_refinement
-    {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-    {B : Set C} {Cov : ∀ U : C, Set (Cover.{w} U)}
-    (hCov : CofinalSystem J B Cov) {U : C} (hU : U ∈ B)
-    (family : FormalCoproduct.{w} (Over U)) (hfamily : (J.over U).CoversTop family.obj) :
-    ∃ cover : Cover.{w} U,
-      cover ∈ Cov U ∧ Nonempty (cover.toFormalCoproduct ⟶ family) := sorry
-
 end CofinalSystem
 
-/-- A sheaf is Cech-acyclic on a fixed-target cofinal system when every selected cover has zero
-positive-degree fixed-target Cech cohomology. -/
-@[stacks 03F9 "acyclicity on a fixed-target cofinal Cech system"]
-structure IsAcyclic
-    {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-    [HasProducts.{w} AddCommGrpCat.{max u v}]
-    (F : Sheaf J AddCommGrpCat.{max u v}) (B : Set C)
-    (Cov : ∀ U : C, Set (Cover.{w} U)) : Prop
-    extends CofinalSystem J B Cov where
-  /-- Positive fixed-target Cech cohomology vanishes on every selected cover. -/
-  isZero_cechCohomology : ∀ ⦃U : C⦄ {cover : Cover.{w} U},
-    cover ∈ Cov U → ∀ {p : ℕ}, 0 < p →
-      IsZero (CategoryTheory.Cech.FixedTarget.cohomology cover.family
-        ((sheafToPresheaf J AddCommGrpCat.{max u v}).obj F) p)
-
 namespace IsAcyclic
-
-/-- Lemma 21.10.9 (03F9): fixed-target Cech acyclicity on a cofinal covering system implies
-positive-degree sheaf-cohomology vanishing. -/
-@[stacks 03F9 "cohomology vanishing from fixed-target cofinal Cech acyclicity"]
-theorem isZero_cohomology
-    {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-    [HasProducts.{w} AddCommGrpCat.{max u v}]
-    [HasSheafify J AddCommGrpCat.{max u v}]
-    [HasExt.{max u v} (Sheaf J AddCommGrpCat.{max u v})]
-    {F : Sheaf J AddCommGrpCat.{max u v}} {B : Set C}
-    {Cov : ∀ U : C, Set (Cover.{w} U)}
-    (hF : IsAcyclic F B Cov) {U : C} (hU : U ∈ B) {p : ℕ} (hp : 0 < p) :
-    IsZero (Sheaf.cohomologyOverObject F U p) := sorry
 
 end IsAcyclic
 

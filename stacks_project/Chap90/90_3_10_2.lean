@@ -46,23 +46,8 @@ of the extended naive-cotangent sequence. -/
     (Extension.ofSurjective (Algebra.ofId A k) h).Cotangent →ₗ[k] k ⊗[A] Ω[A⁄Λ])
 
 /- 90.3.10.2 (3): exactness at `m_A / m_A²`, i.e. at `(ker (algebraMap A k)).Cotangent`. -/
-@[stacks 06S7]
-#check (KaehlerDifferential.exact_toKerCotangent_kerCotangentToTensor_extend :
-  ∀ (Λ : Type u) (A : Type v) (k : Type w)
-    [CommRing Λ] [CommRing A] [CommRing k]
-    [Algebra Λ A] [Algebra Λ k] [Algebra A k] [IsScalarTower Λ A k]
-    (h : Function.Surjective (algebraMap A k)),
-    Function.Exact (Algebra.H1Cotangent.toKerCotangent Λ A k h)
-      (kerCotangentToTensor_extend Λ A k h))
 
 /- 90.3.10.2 (4): exactness at `Ω[A⁄Λ] ⊗[A] k`, i.e. at `k ⊗[A] Ω[A⁄Λ]`. -/
-@[stacks 06S7]
-#check (KaehlerDifferential.exact_kerCotangentToTensor_extend_mapBaseChange :
-  ∀ (Λ : Type u) (A : Type v) (k : Type w)
-    [CommRing Λ] [CommRing A] [CommRing k]
-    [Algebra Λ A] [Algebra Λ k] [Algebra A k] [IsScalarTower Λ A k]
-    (h : Function.Surjective (algebraMap A k)),
-    Function.Exact (kerCotangentToTensor_extend Λ A k h) (mapBaseChange Λ A k))
 
 /- 90.3.10.2 (5): the terminal map `k ⊗[A] Ω[A⁄Λ] → Ω[k⁄Λ]` is surjective. -/
 @[stacks 06S7]

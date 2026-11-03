@@ -20,10 +20,4 @@ chapter.
 
 namespace CategoryTheory
 
-@[stacks 06R3 "composition of gerbes over stacks"]
-#check @StackOver.Groupoids.Hom.IsGerbeMorphism.comp
-
-#check @CartesianBasedFunctor.IsGerbeMorphism.comp
-#check @FiberedCategoryOver.Hom.IsGerbeMorphism.comp
-
 end CategoryTheory

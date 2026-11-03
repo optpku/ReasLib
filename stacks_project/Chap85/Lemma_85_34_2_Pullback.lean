@@ -23,34 +23,3 @@ open AlgebraicGeometry.AlgebraicSpace
 open AlgebraicGeometry.AlgebraicSpace.Simplicial
 open scoped Simplicial
 
-#check (AlgebraicGeometry.AlgebraicSpace.Simplicial.modulePullback :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {U : SimplicialObject (AlgebraicSpace S)}
-    (a : U ⟶ (CategoryTheory.Functor.const SimplexCategoryᵒᵖ).obj X),
-    RingedSite.ModuleCat.{u} (spacesRingedSite X) ⥤
-      RingedSite.ModuleCat.{u} (etaleTotalRingedSite U))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Simplicial.modulePushforward :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {U : SimplicialObject (AlgebraicSpace S)}
-    (a : U ⟶ (CategoryTheory.Functor.const SimplexCategoryᵒᵖ).obj X),
-    RingedSite.ModuleCat.{u} (etaleTotalRingedSite U) ⥤
-      RingedSite.ModuleCat.{u} (spacesRingedSite X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Simplicial.moduleAdjunction :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {U : SimplicialObject (AlgebraicSpace S)}
-    (a : U ⟶ (CategoryTheory.Functor.const SimplexCategoryᵒᵖ).obj X), modulePullback a ⊣ modulePushforward a)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Simplicial.QCoh.pullback :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {U : SimplicialObject (AlgebraicSpace S)}
-    (a : U ⟶ (CategoryTheory.Functor.const SimplexCategoryᵒᵖ).obj X),
-    (spacesQuasiCoherentModuleProperty X).FullSubcategory ⥤ QCoh U)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Simplicial.QCoh.pushforward :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {U : SimplicialObject (AlgebraicSpace S)}
-    (a : U ⟶ (CategoryTheory.Functor.const SimplexCategoryᵒᵖ).obj X) (ha : IsFppfHypercovering a),
-    QCoh U ⥤ (spacesQuasiCoherentModuleProperty X).FullSubcategory)
-

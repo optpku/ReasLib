@@ -25,6 +25,5 @@ variable (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (s : S)
 /- Definition 38.15.2: an impurity of `F` above `s` consists of a base change,
 a specialization over `s`, and a relative associated point whose closure misses the
 special fibre. -/
-@[stacks 05IY] #check (AlgebraicGeometry.Scheme.Modules.Impurity F f s : Type (u + 1))
 
 end

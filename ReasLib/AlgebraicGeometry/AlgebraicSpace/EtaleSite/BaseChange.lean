@@ -95,25 +95,6 @@ theorem etaleBaseChangeAtlas_etale {X Y : AlgebraicSpace S} (f : X ⟶ Y)
   exact MorphismProperty.of_isPullback (etaleBaseChangeAtlas_isPullback f V).flip
     X.atlas.choose_spec.choose_spec.1
 
-/-- The specified atlas map is locally surjective by base change of the input atlas. -/
-theorem etaleBaseChangeAtlas_surjective {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (V : smallEtaleSite Y) :
-    Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) (etaleBaseChangeAtlasMap f V) := sorry
-
-/-- The functor-of-points fibre product is a sheaf for the fppf topology over the base. -/
-theorem etaleBaseChange_isSheaf {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (V : smallEtaleSite Y) :
-    Presheaf.IsSheaf (Scheme.fppfTopology.over S) (etaleBaseChangeFunctorOfPoints f V) := sorry
-
-/-- The fiber product carries the explicitly pulled-back atlas and represented diagonal. -/
-def etaleBaseChangeSpace {X Y : AlgebraicSpace S} (f : X ⟶ Y) (V : smallEtaleSite Y) :
-    AlgebraicSpace S :=
-  ofFunctor (etaleBaseChangeFunctorOfPoints f V) (etaleBaseChange_isSheaf f V)
-    (CategoryTheory.Functor.relativelyRepresentable.PullbackDiagonal.diagonal (homFunctor f) (homFunctor V.hom)
-      X.representableDiagonal (ofOver_representableDiagonal V.left) Y.representableDiagonal)
-    ⟨etaleBaseChangeAtlasScheme f V, etaleBaseChangeAtlasMap f V,
-      etaleBaseChangeAtlas_etale f V, etaleBaseChangeAtlas_surjective f V⟩
-
 /-- The first projection of the functor-of-points fibre product. -/
 def etaleBaseChangeFst {X Y : AlgebraicSpace S} (f : X ⟶ Y) (V : smallEtaleSite Y) :
     etaleBaseChangeFunctorOfPoints f V ⟶ X.functorOfPoints :=
@@ -123,26 +104,6 @@ def etaleBaseChangeFst {X Y : AlgebraicSpace S} (f : X ⟶ Y) (V : smallEtaleSit
 def etaleBaseChangeSndNat {X Y : AlgebraicSpace S} (f : X ⟶ Y) (V : smallEtaleSite Y) :
     etaleBaseChangeFunctorOfPoints f V ⟶ (ofOver V.left).functorOfPoints :=
   pullback.snd (homFunctor f) (homFunctor V.hom)
-
-/-- The projection `X ×_Y V ⟶ X`. -/
-def etaleBaseChangeHom {X Y : AlgebraicSpace S} (f : X ⟶ Y) (V : smallEtaleSite Y) :
-    etaleBaseChangeSpace f V ⟶ X :=
-  etaleBaseChangeFst f V
-
-/-- The projection `X ×_Y V ⟶ V`. -/
-def etaleBaseChangeSnd {X Y : AlgebraicSpace S} (f : X ⟶ Y) (V : smallEtaleSite Y) :
-    etaleBaseChangeSpace f V ⟶ ofOver V.left :=
-  etaleBaseChangeSndNat f V
-
-/-- Base change of an étale morphism of a scheme along a morphism of algebraic spaces is étale. -/
-instance etaleBaseChangeHom_isEtale {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (V : smallEtaleSite Y) : Etale (etaleBaseChangeHom f V) :=
-  sorry
-
-/-- `X ×_Y V` as an object of the étale site of algebraic spaces over `X`. -/
-def etaleBaseChangeObj {X Y : AlgebraicSpace S} (f : X ⟶ Y) (V : smallEtaleSite Y) :
-    spacesEtaleSite X :=
-  MorphismProperty.Over.mk ⊤ (etaleBaseChangeHom f V) inferInstance
 
 /-- The functor-of-points map `X ×_Y V' ⟶ X ×_Y V` induced by a morphism `V' ⟶ V`. -/
 def etaleBaseChangeMapNat {X Y : AlgebraicSpace S} (f : X ⟶ Y) {V V' : smallEtaleSite Y}
@@ -154,53 +115,5 @@ def etaleBaseChangeMapNat {X Y : AlgebraicSpace S} (f : X ⟶ Y) {V V' : smallEt
       have hw := h.w
       change ofOverMap h.left ≫ V.hom = V'.hom ≫ 𝟙 _ at hw
       exact hw.symm)
-
-/-- A morphism of schemes étale over `Y` induces a morphism of fibre products over `X`. -/
-def etaleBaseChangeMap {X Y : AlgebraicSpace S} (f : X ⟶ Y) {V V' : smallEtaleSite Y}
-    (h : V' ⟶ V) : etaleBaseChangeObj f V' ⟶ etaleBaseChangeObj f V :=
-  MorphismProperty.Over.homMk (etaleBaseChangeMapNat f h) (by
-    change etaleBaseChangeMapNat f h ≫ pullback.fst (homFunctor f) (homFunctor V.hom) =
-      pullback.fst (homFunctor f) (homFunctor V'.hom)
-    exact (pullback.lift_fst _ _ _).trans (Category.comp_id _))
-
-/-- Fibre-product maps preserve identity morphisms of étale schemes. -/
-theorem etaleBaseChangeMap_id {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (V : smallEtaleSite Y) : etaleBaseChangeMap f (𝟙 V) = 𝟙 (etaleBaseChangeObj f V) := sorry
-
-/-- Fibre-product maps preserve composition of morphisms of étale schemes. -/
-theorem etaleBaseChangeMap_comp {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    {U V W : smallEtaleSite Y} (a : U ⟶ V) (b : V ⟶ W) :
-    etaleBaseChangeMap f (a ≫ b) = etaleBaseChangeMap f a ≫ etaleBaseChangeMap f b := sorry
-
-/-- Functoriality of `X ×_Y V` in the scheme étale over `Y`. -/
-def etaleBaseChange {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    smallEtaleSite Y ⥤ spacesEtaleSite X where
-  obj := etaleBaseChangeObj f
-  map h := etaleBaseChangeMap f h
-  map_id := etaleBaseChangeMap_id f
-  map_comp := etaleBaseChangeMap_comp f
-
-/-- The object map of `etaleBaseChange f` is the fibre product `X ×_Y V`. -/
-theorem etaleBaseChange_obj {X Y : AlgebraicSpace S} (f : X ⟶ Y) (V : smallEtaleSite Y) :
-    (etaleBaseChange f).obj V = etaleBaseChangeObj f V :=
-  rfl
-
-/-- Pullback of étale objects along `f` is continuous for the small étale topology of `Y` and the
-spaces étale topology of `X`. -/
-instance etaleBaseChange_isContinuous {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    (etaleBaseChange f).IsContinuous (smallEtaleTopology Y) (spacesEtaleTopology X) :=
-  sorry
-
-/-- Ring-valued sheaves on the small étale site of an algebraic space compose with the forgetful
-functor to types. -/
-instance smallEtaleTopology_hasSheafCompose_forget_ringCat (X : AlgebraicSpace S) :
-    (smallEtaleTopology X).HasSheafCompose (forget RingCat.{u}) :=
-  sorry
-
-/-- Ring-valued sheaves on the étale site of algebraic spaces over `X` compose with the forgetful
-functor to types. -/
-instance spacesEtaleTopology_hasSheafCompose_forget_ringCat (X : AlgebraicSpace S) :
-    (spacesEtaleTopology X).HasSheafCompose (forget RingCat.{u}) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

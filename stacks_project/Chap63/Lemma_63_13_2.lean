@@ -24,17 +24,4 @@ universe u
 geometrically connected fibres of dimension `1` and `ℓ` is a prime number, then
 each higher direct image of the constant sheaf of `ULift (ZMod ℓ)` is a
 constructible abelian sheaf on the small étale site of `S`. -/
-@[stacks 0GKV] #check
-  (AlgebraicGeometry.Scheme.Etale.higherDirectImage_constantZMod_isConstructible :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f]
-    [SmoothOfRelativeDimension 1 f] [GeometricallyConnected f]
-    (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ)
-    [HasSheafify X.smallEtaleTopology AddCommGrpCat.{u}]
-    [HasSheafify S.smallEtaleTopology AddCommGrpCat.{u}]
-    [∀ (Y : Scheme.{u}) (V : Y.Etale),
-      HasWeakSheafify (Y.smallEtaleTopology.over V) AddCommGrpCat.{u}],
-    IsConstructibleEtale (fun {Y} g ↦ (etaleAbelianSheafPullback g).obj)
-      (fun {Y} G ↦ IsFiniteLocallyConstantAddCommGrp G)
-      (schemeHigherDirectImage f
-        ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{u}).obj
-          (AddCommGrpCat.of (ULift.{u} (ZMod ℓ)))) q))
+

@@ -15,7 +15,6 @@ import StacksCheckRecall
 of derived pushforwards.  This is exactly the categorical owner theorem
 `CategoryTheory.relativeDerivedCupProduct_comp_commSq`, specialized to derived categories of
 `𝒪_X`-modules on ringed spaces. -/
-@[stacks 0FP6] #check @CategoryTheory.relativeDerivedCupProduct_comp_commSq
 
 /- Equality-form companion to the previous square-form recall. -/
-#check @CategoryTheory.relativeDerivedCupProduct_comp_eq_iterated
+

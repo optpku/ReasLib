@@ -24,9 +24,6 @@ variable (M : Type v) [AddCommGroup M] [Module R M]
 /- Exercise 111.58.1 (Definitions): `R` is catenary when its prime spectrum is catenary. -/
 @[stacks 0D5G] #check (IsCatenaryRing R : Prop)
 
-#check (isCatenaryRing_iff_catenarySpace_primeSpectrum :
-  IsCatenaryRing R ↔ TopologicalSpace.CatenarySpace (PrimeSpectrum R))
-
 /- The local ring of `R` at a prime `p` is its localization at `p.primeCompl`. -/
 #check (Localization.AtPrime p : Type u)
 

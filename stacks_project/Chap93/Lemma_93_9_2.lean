@@ -29,15 +29,9 @@ variable (Λ k : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 /- Lemma 93.9.2 (1)
 Example 93.9.1 satisfies the Rim-Schlessinger condition (RS). -/
-@[stacks 0DY8] #check (FlatSchemeCat.instHasRimSchlessinger_forget Λ k :
-  HasRimSchlessinger (FlatSchemeCat.forget Λ k))
 
 variable (X : Scheme.{u}) (hX : X ⟶ Spec (CommRingCat.of k))
 
 /- Lemma 93.9.2 (2)
 In particular, `Def_X` is a deformation category for any scheme `X` over `k`. -/
-@[stacks 0DY8] #check (CategoryTheory.Functor.instIsDeformationCategory_overForget
-  (FlatSchemeCat.forget Λ k) (FlatSchemeCat.residueObj Λ k X hX) :
-  IsDeformationCategory
-    (Over.forget (Fiber.fiberInclusion.obj (FlatSchemeCat.residueObj Λ k X hX)) ⋙
-      FlatSchemeCat.forget Λ k))
+

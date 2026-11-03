@@ -25,9 +25,6 @@ open scoped SheafOfModules.RingedSite.DifferentialGradedModule
 
 /- Lemma 24.22.6 (0FS9): differential graded modules over a differential graded algebra on a
 ringed site form a Grothendieck abelian category. -/
-@[stacks 0FS9]
-#check @DifferentialGradedModule.instIsGrothendieckAbelian
-#check @DifferentialGradedModule.hasSeparator
 
 noncomputable section
 
@@ -44,10 +41,6 @@ variable [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 variable [HasWeakSheafify J AddCommGrpCat.{w}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable {𝒪 : Sheaf J CommRingCat.{w}}
-variable (𝒜 : DGA(𝒪))
-
-#synth IsGrothendieckAbelian.{w} (Mod(𝒜, d))
-#synth HasSeparator (Mod(𝒜, d))
 
 end
 

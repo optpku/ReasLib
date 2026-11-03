@@ -44,25 +44,6 @@ noncomputable def presentationIso
   hX.isLimit.conePointUniqueUpToIso
     (limit.isLimit (StructuredArrow.proj (S.Q.obj X) S.Q ⋙ F))
 
-/-- The forward selected-presentation comparison commutes with every cone projection. -/
-@[reassoc (attr := simp), stacks 05S9 "left-derived presentation comparison, forward"]
-theorem presentationIso_hom_fac
-    {F : D ⥤ D'} {S : MorphismProperty D} {X : D}
-    [hX : LeftDerived.DefinedAt F S X]
-    (j : StructuredArrow (S.Q.obj X) S.Q) :
-    hX.presentationIso.hom ≫
-        limit.π (StructuredArrow.proj (S.Q.obj X) S.Q ⋙ F) j =
-      hX.presentation.π.app j := sorry
-
-/-- The inverse selected-presentation comparison commutes with every cone projection. -/
-@[reassoc (attr := simp), stacks 05S9 "left-derived presentation comparison, inverse"]
-theorem presentationIso_inv_fac
-    {F : D ⥤ D'} {S : MorphismProperty D} {X : D}
-    [hX : LeftDerived.DefinedAt F S X]
-    (j : StructuredArrow (S.Q.obj X) S.Q) :
-    hX.presentationIso.inv ≫ hX.presentation.π.app j =
-      limit.π (StructuredArrow.proj (S.Q.obj X) S.Q ⋙ F) j := sorry
-
 end LeftDerived.DefinedAt
 
 namespace RightDerived.DefinedAt
@@ -76,25 +57,6 @@ noncomputable def presentationIso
     hX.presentation.pt ≅ RightDerived.Value.obj F S X :=
   hX.isColimit.coconePointUniqueUpToIso
     (colimit.isColimit (CostructuredArrow.proj S.Q (S.Q.obj X) ⋙ F))
-
-/-- The forward selected-presentation comparison commutes with every cocone leg. -/
-@[reassoc (attr := simp), stacks 05S9 "right-derived presentation comparison, forward"]
-theorem presentationIso_hom_fac
-    {F : D ⥤ D'} {S : MorphismProperty D} {X : D}
-    [hX : RightDerived.DefinedAt F S X]
-    (j : CostructuredArrow S.Q (S.Q.obj X)) :
-    hX.presentation.ι.app j ≫ hX.presentationIso.hom =
-      colimit.ι (CostructuredArrow.proj S.Q (S.Q.obj X) ⋙ F) j := sorry
-
-/-- The inverse selected-presentation comparison commutes with every cocone leg. -/
-@[reassoc (attr := simp), stacks 05S9 "right-derived presentation comparison, inverse"]
-theorem presentationIso_inv_fac
-    {F : D ⥤ D'} {S : MorphismProperty D} {X : D}
-    [hX : RightDerived.DefinedAt F S X]
-    (j : CostructuredArrow S.Q (S.Q.obj X)) :
-    colimit.ι (CostructuredArrow.proj S.Q (S.Q.obj X) ⋙ F) j ≫
-        hX.presentationIso.inv =
-      hX.presentation.ι.app j := sorry
 
 end RightDerived.DefinedAt
 

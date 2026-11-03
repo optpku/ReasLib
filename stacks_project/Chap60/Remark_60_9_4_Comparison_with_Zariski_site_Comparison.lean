@@ -26,26 +26,4 @@ variable {p : ℕ} [Fact (Nat.Prime p)]
     (X : Scheme.{u}) (x₀ : X ⟶ I.subscheme)
     (h_p : ∀ U : X.affineOpens, IsNilpotent (p : Γ(X, U)))
 
-variable [HasSheafify
-      (smallCrystallineTopology p S I γ h_compatible s X x₀ h_p)
-      (Type (u + 1))]
-    [∀ P : (smallCrystallineSite S I γ h_compatible X x₀)ᵒᵖ ⥤ Type (u + 1),
-      (forgetfulFunctor p S I γ h_compatible s X x₀ h_p).op.HasPointwiseRightKanExtension P]
-
-#check
-  (AlgebraicGeometry.Scheme.Crystalline.smallCrystallineToposMorphism_inverseImage
-      S I γ h_compatible s X x₀ h_p :
-    (smallCrystallineToposMorphism S I γ h_compatible s X x₀ h_p).inverseImage =
-      (forgetfulFunctor p S I γ h_compatible s X x₀ h_p).sheafPullbackCocontinuous
-        (Type (u + 1)) (smallCrystallineTopology p S I γ h_compatible s X x₀ h_p)
-        X.smallZariskiTopology)
-
-#check
-  (AlgebraicGeometry.Scheme.Crystalline.smallCrystallineToposMorphism_pushforward
-      S I γ h_compatible s X x₀ h_p :
-    (smallCrystallineToposMorphism S I γ h_compatible s X x₀ h_p).pushforward =
-      (forgetfulFunctor p S I γ h_compatible s X x₀ h_p).sheafPushforwardCocontinuous
-        (Type (u + 1)) (smallCrystallineTopology p S I γ h_compatible s X x₀ h_p)
-        X.smallZariskiTopology)
-
 end

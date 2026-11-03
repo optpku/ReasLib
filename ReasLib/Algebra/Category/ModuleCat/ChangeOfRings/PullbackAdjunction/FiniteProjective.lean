@@ -44,26 +44,4 @@ def property : ObjectProperty (Pullback.Category S.toA S.fromAprime) :=
 @[stacks 0D2J "finite-projective pullback module category"]
 abbrev Category := (property S).FullSubcategory
 
-/-- Base change from the pullback ring sends a finite-projective module to a pullback triple with
-finite-projective components. -/
-@[stacks 0D2J "finite projectivity after pullback base change"]
-theorem baseChange_mem (L : ModuleCat.FiniteProjective S.Bprime) :
-    property S
-      ((ModuleCat.extendScalarsToPullback S.toA S.fromAprime
-        S.bprimeToB S.bprimeToAprime S.comm).obj L.obj) := sorry
-
-/-- The canonical base-change functor restricted to finite-projective modules. -/
-@[stacks 0D2J "finite-projective pullback base-change functor"]
-def baseChangeFunctor : ModuleCat.FiniteProjective S.Bprime ⥤ Category S :=
-  (property S).lift
-    ((ModuleCat.finiteProjective S.Bprime).ι ⋙
-      ModuleCat.extendScalarsToPullback S.toA S.fromAprime
-        S.bprimeToB S.bprimeToAprime S.comm)
-    (baseChange_mem S)
-
-/-- Base change is an equivalence between finite-projective modules over the pullback ring and
-pullback triples with finite-projective components. -/
-@[stacks 0D2J "equivalence on finite-projective pullback modules"]
-theorem baseChangeFunctor_isEquivalence : Functor.IsEquivalence (baseChangeFunctor S) := sorry
-
 end CategoryTheory.ModuleCat.Pullback.FiniteProjective

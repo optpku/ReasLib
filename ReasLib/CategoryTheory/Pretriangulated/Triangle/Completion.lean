@@ -26,16 +26,4 @@ universe v u
 variable {C : Type u} [Category.{v} C] [Limits.HasZeroObject C] [HasShift C ℤ] [Preadditive C]
   [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [Pretriangulated C]
 
-/-- Stacks 014B, Lemma 13.4.7: two distinguished completions of the same first morphism are
-isomorphic by a triangle isomorphism whose first two components are identities. -/
-@[stacks 014B, stacks 09QV]
-theorem existsIsoOfSameMor₁ {X Y Z Z' : C} {f : X ⟶ Y}
-    {g : Y ⟶ Z} {h : Z ⟶ X⟦(1 : ℤ)⟧}
-    {g' : Y ⟶ Z'} {h' : Z' ⟶ X⟦(1 : ℤ)⟧}
-    (hT : CategoryTheory.Pretriangulated.Triangle.mk f g h ∈ distTriang C)
-    (hT' : CategoryTheory.Pretriangulated.Triangle.mk f g' h' ∈ distTriang C) :
-    ∃ e : CategoryTheory.Pretriangulated.Triangle.mk f g h ≅
-      CategoryTheory.Pretriangulated.Triangle.mk f g' h',
-      e.hom.hom₁ = 𝟙 X ∧ e.hom.hom₂ = 𝟙 Y := sorry
-
 end CategoryTheory.Pretriangulated.Triangle

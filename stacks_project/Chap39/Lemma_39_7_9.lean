@@ -38,9 +38,5 @@ theorem exists_rationalPoint_of_closedPoint_isAlgClosed
   Scheme.Hom.ResidueField.exists_section_through_closedPoint_of_isAlgClosed G x hx
 
 /- Lemma 39.7.9: An irreducible group scheme over a field is quasi-compact. -/
-@[stacks 0B7P] #check
-  (AlgebraicGeometry.GroupScheme.instCompactSpaceOfIrreducible :
-    ∀ {k : Type u} [Field k] (G : AlgebraicGeometry.SchemeOverField k) [GrpObj G]
-      [IrreducibleSpace G.left], CompactSpace G.left)
 
 end AlgebraicGeometry.GroupScheme

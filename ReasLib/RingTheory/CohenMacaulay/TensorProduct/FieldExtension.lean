@@ -34,21 +34,4 @@ variable {k : Type u} [Field k]
 variable {K : Type v} [Field K] [Algebra k K]
 variable {L : Type w} [Field L] [Algebra k L]
 
-/-- Lemma 10.167.1 (Stacks tag `045M`): if either field extension over `k` is
-essentially of finite type, their tensor product is Cohen--Macaulay. -/
-@[stacks 045M]
-theorem tensorProduct_of_essFiniteType
-    (h : Algebra.EssFiniteType k K ∨ Algebra.EssFiniteType k L) :
-    CohenMacaulayRing (K ⊗[k] L) := sorry
-
-/-- Left-sided specialization of `tensorProduct_of_essFiniteType`. -/
-theorem tensorProduct_of_essFiniteType_left
-    [Algebra.EssFiniteType k K] :
-    CohenMacaulayRing (K ⊗[k] L) := sorry
-
-/-- Right-sided specialization of `tensorProduct_of_essFiniteType`. -/
-theorem tensorProduct_of_essFiniteType_right
-    [Algebra.EssFiniteType k L] :
-    CohenMacaulayRing (K ⊗[k] L) := sorry
-
 end CohenMacaulayRing

@@ -47,70 +47,8 @@ section
 
 variable {S : Scheme.{u}} {X' X Y' Y : AlgebraicSpace S}
 variable {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
-variable [MonoidalCategory (ModuleDerived X)] [BraidedCategory (ModuleDerived X)]
-variable [MonoidalCategory (ModuleDerived X')] [BraidedCategory (ModuleDerived X')]
-variable [(modulePullbackDerived g').Monoidal]
-
-/-- The derived internal-Hom base-change map associated to the monoidal derived pullback. -/
-noncomputable def map (sq : CommSq g' f' f g)
-    (H_X : MonoidalClosed (ModuleDerived X))
-    (H_X' : MonoidalClosed (ModuleDerived X'))
-    (M K : ModuleDerived X) :
-    (source f g).obj ((H_X.ihomOf M).obj K) ⟶
-      (Modules.moduleDerivedPushforward f').obj
-        ((H_X'.ihomOf ((modulePullbackDerived g').obj M)).obj
-          ((modulePullbackDerived g').obj K)) :=
-  mapOfTensorIso sq H_X H_X'
-    (fun A B ↦ (Functor.Monoidal.μIso (modulePullbackDerived g') A B).symm) M K
-
-/-- Internal-Hom base change is base change followed by pushforward of the monoidal
-pullback/internal-Hom comparison. -/
-theorem map_spec (sq : CommSq g' f' f g)
-    (H_X : MonoidalClosed (ModuleDerived X))
-    (H_X' : MonoidalClosed (ModuleDerived X'))
-    (M K : ModuleDerived X) :
-    map sq H_X H_X' M K =
-      (DerivedBaseChange.map sq).app ((H_X.ihomOf M).obj K) ≫
-        (Modules.moduleDerivedPushforward f').map
-          (Functor.PullbackInternalHom.comparisonOf H_X H_X'
-            (modulePullbackDerived g')
-            (fun A B ↦ (Functor.Monoidal.μIso (modulePullbackDerived g') A B).symm)
-            M K) := rfl
 
 end
-
-#check (map :
-    ∀ {S : Scheme.{u}} {X' X Y' Y : AlgebraicSpace S}
-      {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
-      [MonoidalCategory (ModuleDerived X)] [BraidedCategory (ModuleDerived X)]
-      [MonoidalCategory (ModuleDerived X')] [BraidedCategory (ModuleDerived X')]
-      [(modulePullbackDerived g').Monoidal]
-    (sq : CommSq g' f' f g)
-    (H_X : MonoidalClosed (ModuleDerived X))
-    (H_X' : MonoidalClosed (ModuleDerived X'))
-    (M K : ModuleDerived X),
-    (source f g).obj ((H_X.ihomOf M).obj K) ⟶
-      (Modules.moduleDerivedPushforward f').obj
-        ((H_X'.ihomOf ((modulePullbackDerived g').obj M)).obj
-          ((modulePullbackDerived g').obj K)))
-
-#check (map_spec :
-    ∀ {S : Scheme.{u}} {X' X Y' Y : AlgebraicSpace S}
-      {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
-      [MonoidalCategory (ModuleDerived X)] [BraidedCategory (ModuleDerived X)]
-      [MonoidalCategory (ModuleDerived X')] [BraidedCategory (ModuleDerived X')]
-      [(modulePullbackDerived g').Monoidal]
-    (sq : CommSq g' f' f g)
-    (H_X : MonoidalClosed (ModuleDerived X))
-    (H_X' : MonoidalClosed (ModuleDerived X'))
-    (M K : ModuleDerived X),
-    map sq H_X H_X' M K =
-      (DerivedBaseChange.map sq).app ((H_X.ihomOf M).obj K) ≫
-        (Modules.moduleDerivedPushforward f').map
-          (Functor.PullbackInternalHom.comparisonOf H_X H_X'
-            (modulePullbackDerived g')
-            (fun A B ↦ (Functor.Monoidal.μIso (modulePullbackDerived g') A B).symm)
-            M K))
 
 end AlgebraicGeometry.AlgebraicSpace.Hom.DerivedBaseChange.InternalHom
 

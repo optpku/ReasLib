@@ -35,10 +35,6 @@ variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
 def boundedTermsIn (P : ObjectProperty C) : ObjectProperty (CochainComplex C ℤ) :=
   CochainComplex.bounded C ⊓ CochainComplex.termsIn P
 
-/-- Membership in `boundedTermsIn P` is boundedness together with termwise membership in `P`. -/
-theorem mem_boundedTermsIn_iff (P : ObjectProperty C) (K : CochainComplex C ℤ) :
-    boundedTermsIn P K ↔ CochainComplex.bounded C K ∧ ∀ i : ℤ, P (K.X i) := sorry
-
 /-- Bounded cochain complexes whose terms satisfy `P`, as a full subcategory. -/
 abbrev BoundedTermsIn (P : ObjectProperty C) :=
   (boundedTermsIn P).FullSubcategory
@@ -50,12 +46,6 @@ variable {P : ObjectProperty C}
 /-- The canonical inclusion of bounded termwise-`P` complexes. -/
 abbrev ι : BoundedTermsIn P ⥤ CochainComplex C ℤ :=
   ObjectProperty.ι _
-
-/-- A complex in `BoundedTermsIn P` is bounded. -/
-theorem bounded (K : BoundedTermsIn P) : CochainComplex.bounded C K.obj := sorry
-
-/-- Every term of a complex in `BoundedTermsIn P` satisfies `P`. -/
-theorem term_mem (K : BoundedTermsIn P) (i : ℤ) : P (K.obj.X i) := sorry
 
 end BoundedTermsIn
 

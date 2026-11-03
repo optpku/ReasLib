@@ -25,11 +25,4 @@ namespace CategoryTheory.ObjectProperty.IsStableUnderRetracts
 variable {C : Type u₁} {D : Type u₂}
   [Category.{v₁} C] [Category.{v₂} D]
 
-/-- The inverse image of a retract-stable object property is retract-stable. -/
-@[stacks 05RT "retract stability under inverse image"]
-instance inverseImage (P : ObjectProperty D) [P.IsStableUnderRetracts]
-    (F : C ⥤ D) :
-    (P.inverseImage F).IsStableUnderRetracts := sorry
-
-
 end CategoryTheory.ObjectProperty.IsStableUnderRetracts

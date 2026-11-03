@@ -20,9 +20,6 @@ diagram.
 
 @stack 031G
 -/
-@[stacks 031G]
-#check @KaehlerDifferential.DirectLimit.comparison_isIso
 
-#check @KaehlerDifferential.DirectLimit.comparison
 #check @KaehlerDifferential.DirectLimit.Stage.baseChange
-#check @KaehlerDifferential.DirectLimit.Model.desc
+

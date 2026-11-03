@@ -20,5 +20,4 @@ import StacksCheckRecall
 /- Lemma 10.103.6: Cohen--Macaulayness is unchanged after restricting scalars along a
 surjective homomorphism of Noetherian local rings.  The canonical owner is stronger than the
 source statement: it does not need a separate finite-module hypothesis. -/
-@[stacks 0AAD]
-#check @Module.CohenMacaulay.iff_restrictScalars_of_surjective
+

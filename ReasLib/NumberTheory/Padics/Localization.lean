@@ -30,10 +30,6 @@ def fromLocalization (p : ℕ) [Fact p.Prime] : Int.LocalizationAtPrime p →+* 
                   y.1 ∈ Ideal.span {(p : ℤ)} ↔ (p : ℤ) ∣ y.1).not.mp y.2
   IsLocalization.lift hg
 
-/-- `fromLocalization` extends the canonical map from `ℤ`. -/
-theorem fromLocalization_algebraMap (p : ℕ) [Fact p.Prime] (n : ℤ) :
-    fromLocalization p (algebraMap ℤ (Int.LocalizationAtPrime p) n) = n := sorry
-
 /-- The canonical `ℤ_(p)`-algebra structure on `ℤ_[p]`. -/
 instance instAlgebraLocalizationAtPrime (p : ℕ) [Fact p.Prime] :
     Algebra (Int.LocalizationAtPrime p) ℤ_[p] :=

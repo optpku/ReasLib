@@ -26,11 +26,4 @@ universe u v
 
 namespace Algebra.IsGeometricallyReduced
 
-/-- Proposition 10.158.9 (2), tag `0322`: every field extension of a
-characteristic-zero field is geometrically reduced over its base. -/
-@[stacks 0322 "(2)"]
-theorem of_charZero
-    {k : Type u} {K : Type v} [Field k] [Field K] [Algebra k K] [CharZero k] :
-    Algebra.IsGeometricallyReduced k K := sorry
-
 end Algebra.IsGeometricallyReduced

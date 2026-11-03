@@ -21,19 +21,9 @@ variable (yZ : Y ⟶ Z) (z'Z : Z' ⟶ Z) (f : X ⟶ Z)
 
 /- 74.11.1.1 (1): the comparison to Y ×_Z X and the projection to Y ×_Z Z'
 form the cartesian face over Y. -/
-@[stacks 041M] #check
-  (CategoryTheory.Limits.pullback.cubeMap_fst_isPullback yZ z'Z f :
-    IsPullback (pullback.fst (pullback.snd yZ z'Z) (pullback.snd f z'Z))
-      (CategoryTheory.Limits.pullback.cubeMap yZ z'Z f)
-      (pullback.fst yZ z'Z) (pullback.fst yZ f))
 
 /- 74.11.1.1 (2): the comparison to Y ×_Z X and the projection to Z' ×_Z X
 form the cartesian face over X. -/
-@[stacks 041M] #check
-  (CategoryTheory.Limits.pullback.cubeMap_snd_isPullback yZ z'Z f :
-    IsPullback (CategoryTheory.Limits.pullback.cubeMap yZ z'Z f)
-      (pullback.snd (pullback.snd yZ z'Z) (pullback.snd f z'Z))
-      (pullback.snd yZ f) (pullback.fst f z'Z))
 
 /- The bottom face of the cube is the cartesian square
 Y ×_Z Z' of yZ : Y ⟶ Z and z'Z : Z' ⟶ Z. -/

@@ -21,12 +21,6 @@ universe u
 scheme-theoretic fibre `X_{f(x)}`, the local ring of the fibre is isomorphic
 to the quotient of the source stalk by the extended maximal ideal of the
 target stalk. -/
-@[stacks 0HA1]
-#check (AlgebraicGeometry.Scheme.Hom.fiberStalkAtEquivQuotient :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) (x : X),
-    (f.fiber (f x)).presheaf.stalk (f.asFiber x) ≃+*
-      (X.presheaf.stalk x ⧸
-        (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x))).map (f.stalkMap x).hom))
 
 /- Lemma [Stacks 0HA1] (2): the quotient of the source stalk by the extended
 maximal ideal of the target stalk is isomorphic to the residue-field tensor

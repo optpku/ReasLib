@@ -15,9 +15,4 @@ noncomputable section
 universe u
 namespace AlgebraicGeometry.StandardTopology.Big
 
-/-- The morphism of big standard sites induced by a scheme morphism is flat. -/
-@[instance] theorem pullbackRingedHom_isFlat {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (τ : StandardTopology) :
-    RingedSite.Hom.IsFlat.{u} (pullbackRingedHom τ f) := sorry
-
 end AlgebraicGeometry.StandardTopology.Big

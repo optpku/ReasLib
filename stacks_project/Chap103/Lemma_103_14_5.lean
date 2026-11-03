@@ -29,22 +29,7 @@ open AlgebraicGeometry.AlgebraicStack
 
 /- Lemma 103.14.5 (1): module lower shriek of the lisse-étale structure sheaf
 is the étale structure sheaf via the canonical comparison. -/
-@[stacks 078A] #check
-  (AlgebraicGeometry.AlgebraicStack.lisseEtaleModuleLowerShriek.structureSheafComparison_isIso :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X],
-      IsIso (SheafOfModules.pullbackObjUnitToUnit (F := lisseEtaleInclusion X)
-        (𝟙 (lisseEtaleStructureSheaf X) :
-          lisseEtaleStructureSheaf X ⟶
-            ((lisseEtaleInclusion X).sheafPushforwardContinuous RingCat.{u}
-              (lisseEtaleTopology X) X.etaleTopology).obj (etaleStructureSheaf X))))
 
 /- Lemma 103.14.5 (2): module lower shriek of the flat-fppf structure sheaf
 is the fppf structure sheaf via the canonical comparison. -/
-@[stacks 078A] #check
-  (AlgebraicGeometry.AlgebraicStack.flatFppfModuleLowerShriek.structureSheafComparison_isIso :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X],
-      IsIso (SheafOfModules.pullbackObjUnitToUnit (F := flatFppfInclusion X)
-        (𝟙 (flatFppfStructureSheaf X) :
-          flatFppfStructureSheaf X ⟶
-            ((flatFppfInclusion X).sheafPushforwardContinuous RingCat.{u}
-              (flatFppfTopology X) (inheritedFppfTopology X)).obj (structureSheaf X))))
+

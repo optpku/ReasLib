@@ -32,13 +32,6 @@ variable [Category.{vC} C] [Category.{vD} D] [Category.{vS} S]
 
 namespace Left
 
-/-- The first projection of a categorical pullback of a category fibred in groupoids is
-canonically fibred in groupoids. -/
-@[stacks 04WD "categorical pullback remains fibred in groupoids"]
-instance isFiberedInGroupoids
-    (u : C ⥤ D) (p : S ⥤ D) [Functor.IsFibered.InGroupoids p] :
-    Functor.IsFibered.InGroupoids (π₁ u p) := sorry
-
 end Left
 
 end Limits.CategoricalPullback

@@ -28,12 +28,4 @@ open CategoryTheory CategoryTheory.Limits
 
 /- Lemma 68.11.8: The henselian local ring of a decent algebraic space at a point
 is the henselization of the local ring of any elementary étale neighbourhood. -/
-@[stacks 0EMY] #check
-  (AlgebraicGeometry.AlgebraicSpace.henselianLocalRing.nonempty_iso_henselization :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X] {x : Points X}
-      (U : Elementary X x) (Rh : Type u) [CommRing Rh]
-      [Algebra ((scheme U.obj).presheaf.stalk (point U.obj)) Rh]
-      [IsHenselizationOf ((scheme U.obj).presheaf.stalk (point U.obj)) Rh],
-      Nonempty
-        ((CommRingCat.universeLift.{u, u + 1}).obj (CommRingCat.of Rh) ≅
-          henselianLocalRingCat X x))
+

@@ -29,13 +29,4 @@ namespace AlgebraicGeometry.LocallyRingedSpace
 
 variable {X : LocallyRingedSpace.{u}}
 
-/-- An ideal sheaf on a locally ringed space is quasi-regular exactly when it is of finite type,
-its conormal module is finite locally free, and its canonical conormal-algebra map to the
-associated graded algebra is bijective for every stalk ideal. -/
-theorem isQuasiRegularIdealSheaf_iff (I : IdealSubobject X) :
-    RingedSpace.IsQuasiRegularIdealSheaf I ↔
-      I.toModule.IsFiniteType ∧
-        RingedSpace.idealSheafConormalFiniteLocallyFreeCriterion I ∧
-          RingedSpace.idealSheafAssociatedGradedPolynomialCriterion I := sorry
-
 end AlgebraicGeometry.LocallyRingedSpace

@@ -20,7 +20,7 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Proper
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
-open AlgebraicGeometry.AlgebraicSpace.CohStack.Hom renaming Smooth → GroupoidSmooth
+
 open scoped Bicategory
 
 universe u
@@ -28,10 +28,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.Picard
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
-
-/-- For a flat, finitely presented, proper morphism of algebraic spaces of relative
-dimension at most one, the Picard stack structure morphism is smooth. -/
-instance toBase.smooth (f : X ⟶ B) [Flat f] [FinitePresentation f]
-    [Proper f] [RelativeDimensionLE f 1] : GroupoidSmooth (toBase f) := sorry
 
 end AlgebraicGeometry.AlgebraicSpace.Picard

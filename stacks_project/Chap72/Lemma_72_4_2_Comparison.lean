@@ -23,26 +23,3 @@ open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.rationalFunctionRingEquivHenselianLocalRing :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsIntegral X]
-    {η : Points X} (hη : η ∈ genericPoints X),
-    RationalFunction X ≃+* henselianLocalRing X η)
-
-#check (AlgebraicGeometry.AlgebraicSpace.henselianLocalRingEquivResidueField :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsIntegral X]
-    {η : Points X} (hη : η ∈ genericPoints X),
-    henselianLocalRing X η ≃+* ULift.{u + 1} (X.residueField η))
-
-#check (AlgebraicGeometry.AlgebraicSpace.rationalFunctionRingEquivResidueField :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsIntegral X]
-    {η : Points X} (hη : η ∈ genericPoints X),
-    RationalFunction X ≃+* ULift.{u + 1} (X.residueField η))
-
-#check (AlgebraicGeometry.AlgebraicSpace.instField_rationalFunctionRing :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsIntegral X],
-    Field (RationalFunction X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.field_henselianLocalRing_genericPoint :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsIntegral X]
-    {η : Points X} (hη : η ∈ genericPoints X),
-    Field (henselianLocalRing X η))

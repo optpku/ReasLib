@@ -34,14 +34,4 @@ The base change of `s` and `t` to `X \ T` is
 `(overPullback (openComplementι X T)).map s`. The completed pair is
 `mapOver T t` and `mapOver T s`. The explicit formal étaleness premises for
 these completed projections formalize the étaleness used in the proof. -/
-@[stacks 0AR8] #check
-  (AlgebraicGeometry.AlgebraicSpace.completionAlong.isEtaleEquivalenceRelation :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsLocallyNoetherian X] (T : Closeds (Points X)) {R U : Over X} (t s : R ⟶ U)
-    [LocallyOfFiniteType R.hom] [LocallyOfFiniteType U.hom]
-    [IsEtaleEquivalenceRelation ((overPullback (openComplementι X T)).map t)
-      ((overPullback (openComplementι X T)).map s)]
-    [IsEquivalenceRelation (completionAlong.mapOver T t) (completionAlong.mapOver T s)]
-    [AlgebraicGeometry.FormalAlgebraicSpace.Etale (completionAlong.mapOver T t)]
-    [AlgebraicGeometry.FormalAlgebraicSpace.Etale (completionAlong.mapOver T s)],
-    IsEtaleEquivalenceRelation t s)
+

@@ -27,23 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules.TensorPower
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.TensorPower.multiTwist :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules) {r : ℕ}
-    (L : Fin r → X.Modules) [∀ j : Fin r, isInvertibleObject (L j)]
-    (n : Fin r → ℤ), X.Modules)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.TensorPower.multiTwist_def :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules) {r : ℕ}
-    (L : Fin r → X.Modules) [∀ j : Fin r, isInvertibleObject (L j)]
-    (n : Fin r → ℤ),
-    multiTwist F L n =
-      (List.finRange r).foldl
-        (fun acc j ↦ tensorObj acc (InvertiblePower.obj (L j) (n j))) F)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.TensorPower.instIsCoherent_multiTwist :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] {r : ℕ} (L : Fin r → X.Modules)
-    [∀ j : Fin r, isInvertibleObject (L j)] (n : Fin r → ℤ),
-    (multiTwist F L n).IsCoherent)
-
 end AlgebraicGeometry.AlgebraicSpace.Modules.TensorPower

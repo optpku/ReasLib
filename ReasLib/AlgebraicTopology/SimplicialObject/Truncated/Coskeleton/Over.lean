@@ -37,63 +37,7 @@ namespace forget
 
 namespace coskeleton
 
-/-- Lemma 14.19.14 (08NJ): for `k ≠ 0`, forgetting from a slice category commutes naturally
-with the `k`-coskeleton functor. -/
-@[stacks 08NJ "slice forgetful functor commutes with coskeleton"]
-noncomputable def iso
-    (X : C) (k : ℕ) [NeZero k] [HasFiniteConnectedLimits C] :
-    (Truncated.cosk k :
-        SimplicialObject.Truncated (Over X) k ⥤ SimplicialObject (Over X)) ⋙
-          (SimplicialObject.whiskering (Over X) C).obj (forget X) ≅
-      (SimplicialObject.Truncated.whiskering (Over X) C).obj (forget X) ⋙
-        (Truncated.cosk k : SimplicialObject.Truncated C k ⥤ SimplicialObject C) :=
-  SimplicialObject.Truncated.coskeleton.comp.iso (forget X) k
-
-/-- The component of the slice forgetful coskeleton comparison at a truncated simplicial object
-over `X`. -/
-@[stacks 08NJ "slice forgetful coskeleton comparison component"]
-noncomputable def isoApp
-    (X : C) (k : ℕ) [NeZero k] [HasFiniteConnectedLimits C]
-    (U : SimplicialObject.Truncated (Over X) k) :
-    ((Truncated.cosk k).obj U) ⋙ forget X ≅
-      (Truncated.cosk k).obj (U ⋙ forget X) :=
-  SimplicialObject.Truncated.coskeleton.comp.isoApp (forget X) U
-
-/-- The component of the natural slice coskeleton comparison agrees with the objectwise
-comparison inherited from the generic preservation API. -/
-@[stacks 08NJ "natural and objectwise slice coskeleton comparisons"]
-theorem iso_app
-    (X : C) (k : ℕ) [NeZero k] [HasFiniteConnectedLimits C]
-    (U : SimplicialObject.Truncated (Over X) k) :
-    (iso X k).app U = isoApp X k U := sorry
-
 namespace isoApp
-
-/-- The forward slice coskeleton comparison is compatible with the chosen right-Kan-extension
-counits. -/
-@[reassoc (attr := simp), stacks 08NJ "slice coskeleton comparison and counit"]
-theorem hom_counit
-    (X : C) (k : ℕ) [NeZero k] [HasFiniteConnectedLimits C]
-    (U : SimplicialObject.Truncated (Over X) k)
-    (a : (SimplexCategory.Truncated k)ᵒᵖ) :
-    (isoApp X k U).hom.app ((SimplexCategory.Truncated.inclusion k).op.obj a) ≫
-        ((SimplexCategory.Truncated.inclusion k).op.rightKanExtensionCounit
-          (U ⋙ forget X)).app a =
-      (forget X).map
-        (((SimplexCategory.Truncated.inclusion k).op.rightKanExtensionCounit U).app a) := sorry
-
-/-- The inverse slice coskeleton comparison is compatible with the chosen right-Kan-extension
-counits. -/
-@[reassoc (attr := simp), stacks 08NJ "inverse slice coskeleton comparison and counit"]
-theorem inv_counit
-    (X : C) (k : ℕ) [NeZero k] [HasFiniteConnectedLimits C]
-    (U : SimplicialObject.Truncated (Over X) k)
-    (a : (SimplexCategory.Truncated k)ᵒᵖ) :
-    (isoApp X k U).inv.app ((SimplexCategory.Truncated.inclusion k).op.obj a) ≫
-        (forget X).map
-          (((SimplexCategory.Truncated.inclusion k).op.rightKanExtensionCounit U).app a) =
-      ((SimplexCategory.Truncated.inclusion k).op.rightKanExtensionCounit
-        (U ⋙ forget X)).app a := sorry
 
 end isoApp
 

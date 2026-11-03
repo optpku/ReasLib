@@ -31,27 +31,6 @@ variable {X S : Scheme.{u}}
 
 namespace IsRelativeEffectiveCartierDivisor
 
-/-- If `D₁` and `D₂` are relative effective Cartier divisors and `D₂ = D₁ + D`,
-then the effective Cartier divisor `D` is relative. -/
-@[stacks 0B8V]
-theorem of_eq_effectiveCartierDivisorSum
-    (f : X ⟶ S) (D₁ D₂ D : X.IdealSheafData)
-    [IsRelativeEffectiveCartierDivisor f D₁] [IsRelativeEffectiveCartierDivisor f D₂]
-    [IsEffectiveCartierDivisor D.subschemeι]
-    (hsum : D₂ = effectiveCartierDivisorSum D₁ D) :
-    IsRelativeEffectiveCartierDivisor f D := sorry
-
 end IsRelativeEffectiveCartierDivisor
-
-/-- Under the same sum identity, the structural morphism of the difference divisor is flat. -/
-theorem flat_subschemeι_of_eq_effectiveCartierDivisorSum
-    (f : X ⟶ S) (D₁ D₂ D : X.IdealSheafData)
-    [IsRelativeEffectiveCartierDivisor f D₁] [IsRelativeEffectiveCartierDivisor f D₂]
-    [IsEffectiveCartierDivisor D.subschemeι]
-    (hsum : D₂ = effectiveCartierDivisorSum D₁ D) :
-    Flat (D.subschemeι ≫ f) := by
-  let _ : IsRelativeEffectiveCartierDivisor f D :=
-    IsRelativeEffectiveCartierDivisor.of_eq_effectiveCartierDivisorSum f D₁ D₂ D hsum
-  infer_instance
 
 end AlgebraicGeometry

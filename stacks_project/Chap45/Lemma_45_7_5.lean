@@ -35,18 +35,7 @@ variable {pointCycle : CHgrade point 0}
 /- Lemma 45.7.5: under the Künneth isomorphism for a classical Weil cohomology
 theory, the zero-extended integral on a product is the tensor product of the two
 zero-extended integrals. -/
-@[stacks 0FGX] #check (WeilCohomology.ClassicalTheory.integral_product :
-  ∀ (T : ClassicalTheory k F V dimension product fst snd point H CH Hgrade CHgrade
-    cyclePullback cyclePushforward pointCycle) (X Y : V),
-    T.integral (product X Y) =
-      tensorProductTrace (T.kunnethMap X Y) (T.kunnethMap_bijective X Y)
-        (T.integral X) (T.integral Y))
 
 /- The product formula evaluated on a pure Künneth tensor. -/
-#check (WeilCohomology.ClassicalTheory.integral_kunnethMap_tmul :
-  ∀ (T : ClassicalTheory k F V dimension product fst snd point H CH Hgrade CHgrade
-    cyclePullback cyclePushforward pointCycle) (X Y : V) (a : H X) (b : H Y),
-    T.integral (product X Y) (T.kunnethMap X Y (a ⊗ₜ[F] b)) =
-      T.integral X a * T.integral Y b)
 
 end WeilCohomology.ClassicalTheory

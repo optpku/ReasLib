@@ -31,51 +31,8 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 
-/-- A morphism from prestable genus-`g` curves to stable genus-`g` curves is a
-stabilization if every family contracts to its image over their common base. -/
-def IsStabilization {g : ℕ} {S : Scheme.{u}}
-    (F : ofObjectProperty (prestableOfGenus g S) ⟶
-      ofObjectProperty (stableOfGenus g S)) : Prop :=
-  ∀ P : (prestableOfGenus g S).FullSubcategory,
-    let Q := ((Groupoids.toFunctor F).obj P).obj
-    let hbase : base Q = base P.obj :=
-      congrArg (fun H => H.obj P) (Groupoids.comm F)
-    let X := restrictOver (Over.mk (hom P.obj))
-    let Y := restrictOver
-      (Over.mk (hom Q ≫ SchemeRealization.ofOverMap (eqToHom hbase)))
-    ∃ (c : X ⟶ Y)
-      (hc : c ≫ SchemeRealization.toBase Y = SchemeRealization.toBase X),
-      IsContractionToStable c hc
-
 namespace IsStabilization
 
-/-- A morphism is a stabilization exactly when every prestable family admits
-a stable contraction to its functorial image, after restriction to its base. -/
-theorem iff {g : ℕ} {S : Scheme.{u}}
-    (F : ofObjectProperty (prestableOfGenus g S) ⟶
-      ofObjectProperty (stableOfGenus g S)) :
-    IsStabilization F ↔
-      ∀ P : (prestableOfGenus g S).FullSubcategory,
-        let Q := ((Groupoids.toFunctor F).obj P).obj
-        let hbase : base Q = base P.obj :=
-          congrArg (fun H => H.obj P) (Groupoids.comm F)
-        let X := restrictOver (Over.mk (hom P.obj))
-        let Y := restrictOver
-          (Over.mk (hom Q ≫ SchemeRealization.ofOverMap (eqToHom hbase)))
-        ∃ (c : X ⟶ Y)
-          (hc : c ≫ SchemeRealization.toBase Y = SchemeRealization.toBase X),
-          IsContractionToStable c hc :=
-  Iff.rfl
-
 end IsStabilization
-
-/-- For genus at least two, there is a morphism from the stack of prestable
-curves to the stack of stable curves sending every family to a stable
-contraction over its base. -/
-theorem exists_stabilization (g : ℕ) (hg : 2 ≤ g) (S : Scheme.{u}) :
-    ∃ F : ofObjectProperty (prestableOfGenus g S) ⟶
-        ofObjectProperty (stableOfGenus g S),
-      IsStabilization F :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace.Spaces.Curves

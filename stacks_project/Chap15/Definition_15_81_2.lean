@@ -32,7 +32,6 @@ universe u v w
 #check @Module.FinitePresentationAlong
 
 /- The owner forces finite type of the ambient algebra. -/
-#check @Module.FinitePresentationRelativeTo.finiteType
 
 /- The owner implies ordinary finite presentation over the ambient algebra. -/
-#check @Module.FinitePresentationRelativeTo.finitePresentation
+

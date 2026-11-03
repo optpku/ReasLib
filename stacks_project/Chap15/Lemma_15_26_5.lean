@@ -23,5 +23,4 @@ API.
 /- Lemma 15.26.5: finite local freeness after inverting `f` yields a finitely generated center
 with the same vanishing locus whose affine-chart strict transforms are finite locally free of the
 same rank. -/
-@[stacks 0BBJ "Lemma 15.26.5"]
-#check @AffineBlowupChart.StrictTransform.existsCenterFiniteLocallyFreeOfRank
+

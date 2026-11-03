@@ -26,12 +26,5 @@ namespace AlgebraicGeometry.RelativeCycle
 immersion of schemes locally of finite type over `S`, then a family `α` of
 `r`-cycles on fibres of `X / S` is a relative `r`-cycle if and only if the
 pushforward `i_*α` is a relative `r`-cycle on `Y / S`. -/
-@[stacks 0H54]
-#check (AlgebraicGeometry.RelativeCycle.isRelative_iff_pushforward :
-  ∀ {X Y S : Scheme.{u}} (fX : X ⟶ S) (fY : Y ⟶ S)
-    [IsLocallyNoetherian S] [LocallyOfFiniteType fX] [LocallyOfFiniteType fY]
-    (i : X ⟶ Y) [IsClosedImmersion i] (hc : i ≫ fY = fX) (r : ℕ)
-    (α : fX.FiberCycleFamily r),
-    IsRelative α ↔ IsRelative (pushforward fY i hc α))
 
 end AlgebraicGeometry.RelativeCycle

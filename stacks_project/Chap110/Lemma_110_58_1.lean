@@ -23,10 +23,4 @@ universe u
 étale site such that `G` vanishes on spectra of fields, is limit preserving,
 restriction along every thickening is an isomorphism, and `G` is not the
 zero sheaf. -/
-@[stacks 05LH] #check
-  (AlgebraicGeometry.Scheme.Etale.exists_nonzero_vanishingOnFields :
-    ∃ G : Sheaf Scheme.etaleTopology AddCommGrpCat.{u},
-      vanishesOnFields G ∧
-        Scheme.PreservesDirectedAffineLimits (G.obj ⋙ forget AddCommGrpCat.{u}) ∧
-        iso_map_of_isThickening G ∧
-        ¬ IsZero G)
+

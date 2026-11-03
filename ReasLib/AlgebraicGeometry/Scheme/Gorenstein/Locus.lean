@@ -20,8 +20,4 @@ namespace AlgebraicGeometry.Scheme
 def gorensteinLocus (X : Scheme.{u}) : Set X :=
   {x | IsGorensteinLocalRing (X.presheaf.stalk x)}
 
-/-- Membership in the Gorenstein locus means that the corresponding local ring is Gorenstein. -/
-theorem mem_gorensteinLocus (X : Scheme.{u}) (x : X) :
-    x ∈ X.gorensteinLocus ↔ IsGorensteinLocalRing (X.presheaf.stalk x) := sorry
-
 end AlgebraicGeometry.Scheme

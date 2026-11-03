@@ -20,4 +20,3 @@ filtered-colimit comparison API.
 
 @[stacks 0GS0] #check @CategoryTheory.Precoverage.hasCardinalLTCoveringPresieves
 
-#check @CategoryTheory.Precoverage.FilteredColimitSections.bijective_of_ordinal

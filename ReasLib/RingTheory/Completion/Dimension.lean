@@ -25,10 +25,4 @@ universe u
 
 namespace AdicCompletion
 
-/-- A Noetherian local ring and its maximal-ideal adic completion have the same
-Krull dimension. -/
-@[stacks 07NV "Krull dimension and maximal-ideal completion"]
-theorem ringKrullDim_eq (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] :
-    ringKrullDim A = ringKrullDim (AdicCompletion (maximalIdeal A) A) := sorry
-
 end AdicCompletion

@@ -23,5 +23,3 @@ pretriangulated construction is the intrinsic predicate
 
 @[stacks 090Z] #check @CategoryTheory.HomotopyColimit.IsOf
 
-#check @CategoryTheory.Limits.Sequential.CoproductCocone.inclusion_comp_telescopeMap
-#check @CategoryTheory.Limits.Sequential.CoproductCocone.telescopeMap_naturality

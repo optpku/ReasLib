@@ -27,36 +27,3 @@ noncomputable section
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidsOver.restrictToOpen :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} {U : Scheme.{u}}
-    (hU : U ⟶ S) (x : X.total) (hx : X.p.obj x = Over.mk hU) (U' : U.Opens),
-    GroupoidsOver.slice (Over.mk (U'.ι ≫ hU)) ⟶ X)
-
-#check (AlgebraicGeometry.GroupoidsOver.restrictToOpen_spec :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    {U : Scheme.{u}} (hU : U ⟶ S) (x : X.total)
-    (hx : X.p.obj x = Over.mk hU) (U' : U.Opens),
-    restrictToOpen hU x hx U' =
-      overMap (Over.homMk U'.ι rfl : Over.mk (U'.ι ≫ hU) ⟶ Over.mk hU) ≫
-        yonedaOfObject hU x hx)
-
-#check (AlgebraicGeometry.AlgebraicStack.FieldValuedPoint.induced :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} {U : Scheme.{u}} (hU : U ⟶ S) (x : X.total)
-    (hx : X.p.obj x = Over.mk hU) (u0 : U),
-    AlgebraicGeometry.AlgebraicStack.FieldValuedPoint X)
-
-#check (AlgebraicGeometry.AlgebraicStack.FieldValuedPoint.induced_spec :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} {U : Scheme.{u}} (hU : U ⟶ S) (x : X.total)
-    (hx : X.p.obj x = Over.mk hU) (u0 : U),
-    (induced hU x hx u0).K = residueFieldType u0 ∧
-      (induced hU x hx u0).structureHom = fromResidueField u0 ≫ hU ∧
-        (induced hU x hx u0).hom =
-          overMap (Over.homMk (fromResidueField u0) rfl :
-              Over.mk (fromResidueField u0 ≫ hU) ⟶ Over.mk hU) ≫
-            yonedaOfObject hU x hx)
-
-#check (AlgebraicGeometry.AlgebraicStack.FieldValuedPoint.instLocallyOfFiniteType_induced :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} {U : Scheme.{u}} (hU : U ⟶ S)
-    [LocallyOfFiniteType hU] (x : X.total) (hx : X.p.obj x = Over.mk hU)
-    (u0 : U) [IsFiniteTypePoint u0],
-    AlgebraicGeometry.LocallyOfFiniteType (induced hU x hx u0).structureHom)

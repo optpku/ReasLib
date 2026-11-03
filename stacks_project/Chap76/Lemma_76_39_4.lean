@@ -22,17 +22,4 @@ finite type, and `f⁻¹(U) ⟶ U` is an isomorphism. Then there exists a
 `B'` and such that the strict transform `X'` of `X` maps isomorphically to an
 open subspace of `B'`.
 -/
-@[stacks 087F] #check
-  (AlgebraicGeometry.AlgebraicSpace.StrictTransform.exists_admissibleBlowup :
-    ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S},
-      [IsQuasiCompact B] → [IsAbsolutelyQuasiSeparated B] →
-      (f : X ⟶ B) → [FiniteType f] →
-      (U : OpenSubspace B) → [IsQuasiCompact U.X] →
-      [IsIso (pullback.snd f U.ι)] →
-      ∃ (B' : AlgebraicSpace S) (b : B' ⟶ B) (Z : ClosedSubspace B)
-        (h_quasiCompact :
-          QuasiCompact (strictTransformOpenComplement b (Z.inverseImageSubspace b) f).ι)
-        (h_open : IsOpenImmersion (pullback.snd U.ι b)),
-        IsBlowup b Z ∧ FinitePresentation Z.ι ∧ Disjoint Z.pointsSet U.pointsSet ∧
-          IsSchemeTheoreticallyDense (pullback.snd U.ι b) ∧
-            IsOpenImmersion (strictTransformSnd b (Z.inverseImageSubspace b) f))
+

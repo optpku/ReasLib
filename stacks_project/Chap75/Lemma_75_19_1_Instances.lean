@@ -20,9 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
-#check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.inclusionIsLeftAdjoint :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X],
-    (inclusion X).IsLeftAdjoint)
-
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

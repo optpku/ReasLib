@@ -59,22 +59,6 @@ theorem forallAffine_iff : forallAffine f ↔
       (pZ : P ⟶ ofOver Z) (pX : P ⟶ X),
       IsPullback pZ pX g f → Mono pZ := Iff.rfl
 
-/-- There is a surjective étale morphism from a scheme to `Y` along which every
-pullback of `f` is a monomorphism. -/
-def existsEtaleOnTarget : Prop :=
-  ∃ (V : Over S) (ψ : ofOver V ⟶ Y),
-    Etale ψ ∧ Surjective ψ ∧
-      ∀ {P : AlgebraicSpace S} {pV : P ⟶ ofOver V} {pX : P ⟶ X},
-        IsPullback pV pX ψ f → Mono pV
-
-/-- `existsEtaleOnTarget f` is the existence of a surjective étale scheme atlas
-of `Y` along which pullbacks of `f` are monomorphisms. -/
-theorem existsEtaleOnTarget_iff : existsEtaleOnTarget f ↔
-    ∃ (V : Over S) (ψ : ofOver V ⟶ Y),
-      Etale ψ ∧ Surjective ψ ∧
-        ∀ (P : AlgebraicSpace S) (pV : P ⟶ ofOver V) (pX : P ⟶ X),
-          IsPullback pV pX ψ f → Mono pV := Iff.rfl
-
 /-- There is a Zariski covering of `Y` along which every inverse-image
 projection of `f` is a monomorphism. -/
 def existsZariskiCover : Prop :=
@@ -88,30 +72,6 @@ theorem existsZariskiCover_iff : existsZariskiCover f ↔
     ∃ (𝒰 : ZariskiCover.{u, u} Y),
       ∀ i (P : AlgebraicSpace S) (pYi : P ⟶ 𝒰.X i) (pX : P ⟶ X),
         IsPullback pYi pX (𝒰.f i) f → Mono pYi := Iff.rfl
-
-/-- For a morphism of algebraic spaces over a scheme, monicity is equivalent
-to monicity after every scheme-valued base change, every affine-scheme-valued
-base change, base change along some surjective étale scheme atlas of the target,
-and restriction over some Zariski covering of the target. -/
-theorem tfae :
-    List.TFAE [Mono f, forallScheme f, forallAffine f, existsEtaleOnTarget f,
-      existsZariskiCover f] := sorry
-
-/-- A morphism of algebraic spaces is a monomorphism iff every scheme-valued
-base change is a monomorphism. -/
-theorem iff_forallScheme : Mono f ↔ forallScheme f := (tfae f).out 0 1
-
-/-- A morphism of algebraic spaces is a monomorphism iff every
-affine-scheme-valued base change is a monomorphism. -/
-theorem iff_forallAffine : Mono f ↔ forallAffine f := (tfae f).out 0 2
-
-/-- A morphism of algebraic spaces is a monomorphism iff some surjective étale
-scheme atlas of the target has monomorphic pullback. -/
-theorem iff_existsEtaleOnTarget : Mono f ↔ existsEtaleOnTarget f := (tfae f).out 0 3
-
-/-- A morphism of algebraic spaces is a monomorphism iff some Zariski covering
-of the target has monomorphic inverse images under `f`. -/
-theorem iff_existsZariskiCover : Mono f ↔ existsZariskiCover f := (tfae f).out 0 4
 
 end Monomorphisms
 

@@ -46,17 +46,4 @@ noncomputable def pullbackSections (f : X ⟶ Y) {F : Y.Modules} (s : F.sections
   RingedSpace.sectionFromTop ((pullback f).obj F)
     ((globalSectionsPullback f F).hom (s.1 (op ⊤)))
 
-/-- Evaluating a pulled-back section at the top open gives the adjunction-unit map on top-open
-values. -/
-@[simp]
-theorem pullbackSections_apply_top (f : X ⟶ Y) {F : Y.Modules} (s : F.sections) :
-    (pullbackSections f s).1 (op ⊤) =
-      (globalSectionsPullback f F).hom (s.1 (op ⊤)) := sorry
-
-/-- Pullback of sections is natural in the module sheaf. -/
-theorem pullbackSections_naturality
-    (f : X ⟶ Y) {F G : Y.Modules} (φ : F ⟶ G) (s : F.sections) :
-    SheafOfModules.sectionsMap ((pullback f).map φ) (pullbackSections f s) =
-      pullbackSections f (SheafOfModules.sectionsMap φ s) := sorry
-
 end AlgebraicGeometry.RingedSpace.Hom

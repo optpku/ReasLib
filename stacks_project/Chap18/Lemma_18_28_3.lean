@@ -19,5 +19,4 @@ typeclass instance.
 @[expose] public section
 
 /- Lemma 18.28.3 (03ET): sheafification carries flat module presheaves to flat module sheaves. -/
-@[stacks 03ET]
-#check @PresheafOfModules.sheafification_isFlat
+

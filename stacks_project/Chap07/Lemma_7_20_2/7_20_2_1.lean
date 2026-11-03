@@ -36,10 +36,3 @@ target. Restricting those presheaves along `u` gives the displayed cofork
   (CategoryTheory.Limits.FormalCoproduct.overlapFamily 𝒰 :
     FormalCoproduct.{w} (CategoryTheory.Over V))
 
-#check (CategoryTheory.Limits.FormalCoproduct.overlapCofork 𝒰 :
-  Cofork (toPresheaf.map ((forgetOver V).map (overlapFst 𝒰)))
-    (toPresheaf.map ((forgetOver V).map (overlapSnd 𝒰))))
-
-#check (CategoryTheory.Limits.FormalCoproduct.whiskerLeftOverlapCofork u 𝒰 :
-  Cofork (u.op.whiskerLeft (toPresheaf.map ((forgetOver V).map (overlapFst 𝒰))))
-    (u.op.whiskerLeft (toPresheaf.map ((forgetOver V).map (overlapSnd 𝒰)))))

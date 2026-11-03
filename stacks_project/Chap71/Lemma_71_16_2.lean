@@ -37,18 +37,4 @@ space over `S`. Let `𝒜` be a quasi-coherent graded `𝒪_X`-algebra, and let
 finite presentation, then there exist `d > 0` and a quasi-coherent finite
 type `𝒪_X`-submodule `G ⊂ 𝒜_d` such that
 `Z = underline{Proj}_X(𝒜 / G 𝒜)`. -/
-@[stacks 085M]
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeProj.existsQuotientByFiniteTypeDegreeSubobject :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    (𝒜 : GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X))
-    [𝒜.IsCommutative] [𝒜.IsQuasicoherent]
-    {deg : DegreePieces 𝒜} (F : ProjFunctor X 𝒜)
-    (hF : F.IsAssociatedToQuadruples deg) {Z : AlgebraicSpace S}
-    (i : Z ⟶ toAlgebraicSpace F hF)
-    [IsClosedImmersion i] [QuasiCompact (toAlgebraicSpace_hom F hF)]
-    [FinitePresentation i],
-    ∃ (d : ℕ) (G : Subobject (deg.obj d))
-      (Q : ClosedSubspaceQuotient F hF i),
-      0 < d ∧ G ∈ finiteTypeQuasiCoherentSubobjects (deg.obj d) ∧
-        Q.IsQuotientByDegreeSubobject d G)
+

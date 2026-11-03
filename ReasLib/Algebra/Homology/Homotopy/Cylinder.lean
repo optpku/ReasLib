@@ -330,44 +330,6 @@ theorem homEquiv.apply_homotopy (A B : HomologicalComplex C c) (f : A.cylinder �
     (homEquiv A B f).homotopy =
       (homotopy₀₁ A (ComplexShape.HasIncoming.rightTotal (c := c))).compRight f := rfl
 
-/-- The cylinder hom-equivalence sends postcomposition to postcomposition of homotopy
-triples. -/
-@[stacks 01A2 "postcomposition under the cylinder Hom equivalence"]
-theorem homEquiv.comp (A : HomologicalComplex C c) {B D : HomologicalComplex C c}
-    (g : B ⟶ D) (f : A.cylinder ⟶ B) :
-    homEquiv A D (f ≫ g) =
-      (HomotopyTriple.functor A).map g (homEquiv A B f) := by
-  apply homotopyTriple_ext
-  · change ι₀ A ≫ (f ≫ g) = (ι₀ A ≫ f) ≫ g
-    exact (Category.assoc _ _ _).symm
-  · change ι₁ A ≫ (f ≫ g) = (ι₁ A ≫ f) ≫ g
-    exact (Category.assoc _ _ _).symm
-  · funext i j
-    change (homotopy₀₁ A (ComplexShape.HasIncoming.rightTotal (c := c))).hom i j ≫
-        (f ≫ g).f j =
-      ((homotopy₀₁ A (ComplexShape.HasIncoming.rightTotal (c := c))).hom i j ≫ f.f j) ≫ g.f j
-    simp only [comp_f, Category.assoc]
-
-/-- The cylinder corepresents the functor of endpoint pairs equipped with a homotopy. -/
-@[stacks 01A2]
-noncomputable def corepresentableBy (A : HomologicalComplex C c) :
-    (HomotopyTriple.functor A).CorepresentableBy A.cylinder where
-  homEquiv := fun {B} ↦ homEquiv A B
-  homEquiv_comp := homEquiv.comp A
-
-/-- The forward equivalence in cylinder corepresentability is the endpoint-triple map. -/
-@[simp, stacks 01A2 "corepresenting cylinder forward map"]
-theorem corepresentableBy.homEquiv.apply (A : HomologicalComplex C c)
-    {B : HomologicalComplex C c} (f : A.cylinder ⟶ B) :
-    (corepresentableBy A).homEquiv f = toHomotopyTriple f := rfl
-
-/-- The inverse equivalence in cylinder corepresentability is homotopy descent. -/
-@[simp, stacks 01A2 "corepresenting cylinder inverse map"]
-theorem corepresentableBy.homEquiv.symm_apply (A : HomologicalComplex C c)
-    {B : HomologicalComplex C c} (x : HomotopyTriple A B) :
-    ((corepresentableBy A).homEquiv).symm x =
-      desc x.left x.right x.homotopy := rfl
-
 end cylinder
 
 end HomologicalComplex

@@ -38,12 +38,6 @@ noncomputable instance monoidal : MonoidalCategory (CosimplicialObject A) :=
 
 variable [Preadditive A] [MonoidalPreadditive A]
 
-/-- 20.25.3.2 (07MB): pointwise tensor on cosimplicial objects is monoidal-preadditive. -/
-@[stacks 07MB "pointwise tensor is additive in cosimplicial objects"]
-noncomputable instance monoidalPreadditive :
-    MonoidalPreadditive (CosimplicialObject A) :=
-  inferInstanceAs (MonoidalPreadditive (SimplexCategory ⥤ A))
-
 end CategoryTheory.CosimplicialObject
 
 end

@@ -25,11 +25,4 @@ variable {X : Type u} [TopologicalSpace X] [SpectralSpace X]
 
 namespace IsClosed
 
-/-- A constructibly closed subspace of a spectral space is
-spectral. -/
-@[stacks 0902]
-theorem spectralSpace_subtype_of_constructibleTopology
-    {E : Set X} (hE : IsClosed[constructibleTopology X] E) :
-    SpectralSpace E := sorry
-
 end IsClosed

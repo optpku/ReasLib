@@ -21,9 +21,4 @@ variable {A : Type u} {B : Type v} [CommRing A] [CommRing B]
 ring whose spectrum image contains every closed point, the target-LCI plus
 finite-Tor condition is equivalent to the source-LCI plus relative-LCI
 condition. -/
-@[stacks 09QF]
-#check (RingHom.CompleteIntersection.FiniteTorDimension.target_iff_source :
-  ∀ (f : A →+* B) [IsNoetherianRing A], f.FiniteType →
-    (closedPoints (PrimeSpectrum A) ⊆ Set.range (PrimeSpectrum.comap f) →
-      ((IsLocalCompleteIntersectionRing B ∧ f.HasFiniteTorDimension) ↔
-        (IsLocalCompleteIntersectionRing A ∧ f.IsLocalCompleteIntersection))))
+

@@ -50,19 +50,8 @@ variable [∀ V : X.Etale,
   HasWeakSheafify (X.smallEtaleTopology.over V) (ModuleCat.{u} Λ)]
 variable [HasDerivedCategory (Sheaf U.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))]
-variable [(etaleExtensionByZero j (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero j (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits (etaleExtensionByZero j (ModuleCat.{u} Λ))]
-variable [(etaleRestrictionSheaf j (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleRestrictionSheaf j (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits (etaleRestrictionSheaf j (ModuleCat.{u} Λ))]
-variable [IsGrothendieckAbelian (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))]
 
-/-- Derived module-valued finite-support direct image along an étale morphism
-is naturally isomorphic to derived extension by zero. -/
-def lowerShriekModuleDerivedIsoExtensionByZero :
-    lowerShriekModuleDerived j Λ ≅ etaleDerivedExtensionByZero j Λ :=
-  Functor.MapDerivedCategory.functorIso (lowerShriekModuleIsoExtensionByZero j Λ).symm
+variable [IsGrothendieckAbelian (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))]
 
 end ExtensionByZero
 
@@ -86,12 +75,7 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -124,26 +108,11 @@ variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction X.hom).op.HasLeftKanExtension F]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
   (etaleRestriction X.hom).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero X.hom (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero X.hom (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits (etaleExtensionByZero X.hom (ModuleCat.{u} Λ))]
-variable [(etaleRestrictionSheaf X.hom (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleRestrictionSheaf X.hom (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits (etaleRestrictionSheaf X.hom (ModuleCat.{u} Λ))]
+
 variable [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (etaleRestriction X.hom).op]
 
 variable [Fact (AddMonoid.IsTorsion Λ)]
-
-/-- For torsion coefficients, compactification-derived lower shriek along a
-separated étale morphism is naturally isomorphic to derived extension by zero. -/
-def etaleDerivedLowerShriekIsoExtensionByZero :
-    (etaleDerivedLowerShriek X P :
-      DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤
-        DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) ≅
-      etaleDerivedExtensionByZero X.hom Λ :=
-  (asIso (etaleDerivedLowerShriekModuleComparison X Λ P)).symm ≪≫
-    lowerShriekModuleDerivedIsoExtensionByZero X.hom Λ
 
 end AlgebraicGeometry.Scheme.Etale
 

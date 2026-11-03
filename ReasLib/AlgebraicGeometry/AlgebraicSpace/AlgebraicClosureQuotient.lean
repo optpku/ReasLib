@@ -75,9 +75,6 @@ theorem action_hom (σ : gal) :
 /-- The identity Galois element acts as the identity automorphism of the cover. -/
 theorem action_one : action 1 = 1 := action.map_one
 
-/-- The absolute Galois action on the covering spectrum is residue-field free. -/
-instance instIsResidueFieldFree_action : IsResidueFieldFree action := sorry
-
 /-- The fppf quotient sheaf of the covering spectrum by its absolute Galois action. -/
 def sheafOfPoints : Sheaf (Scheme.fppfTopology.over base) (Type 1) :=
   (ofAut action).quotientSheaf (Scheme.fppfTopology.over base)
@@ -93,19 +90,5 @@ def atlas :
 
 /-- The atlas is the canonical fppf quotient map of the Galois orbit relation. -/
 theorem atlas_eq : atlas = (ofAut action).quotientMap (Scheme.fppfTopology.over base) := rfl
-
-/-- The quotient has a representable diagonal and a representable étale atlas that is
-locally surjective for the étale topology. -/
-theorem sheafOfPoints_spec :
-    uliftYoneda.{1}.relativelyRepresentable (diag sheafOfPoints.obj) ∧
-      (MorphismProperty.over (@Etale)).relative uliftYoneda.{1} atlas.hom ∧
-      Presheaf.IsLocallySurjective (Scheme.etaleTopology.over base) atlas.hom :=
-  quotientSheaf_spec_ofAut action
-
-/-- An algebraic extension of the rationals with a point of the absolute Galois quotient
-is rationally isomorphic to the complex algebraic numbers or the real algebraic numbers. -/
-theorem eq_algebraicQ_or_realIntersection {k : Type} [Field k] [Algebra ℚ k]
-    [Algebra.IsAlgebraic ℚ k] (f : specToQuotientHom action (FieldExtension.specMap ℚ k)) :
-    Nonempty (k ≃ₐ[ℚ] algebraicQ) ∨ Nonempty (k ≃ₐ[ℚ] realIntersection) := sorry
 
 end AlgebraicGeometry.AlgebraicSpace.AlgebraicClosureQuotient

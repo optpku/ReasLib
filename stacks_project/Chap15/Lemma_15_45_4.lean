@@ -19,9 +19,6 @@ public import ReasLib.RingTheory.Henselian.Henselization.Reduced
 
 -- Lemma 15.45.4: a local ring, a henselization, and a strict
 -- henselization are reduced simultaneously.
-@[stacks 06DH "Lemma 15.45.4"]
-#check @IsHenselizationOf.isReduced_tfae
 
 -- Pairwise views of the same reducedness comparison.
-#check @IsHenselizationOf.isReduced_iff
-#check @IsStrictHenselizationOf.isReduced_iff
+

@@ -25,8 +25,4 @@ universe u
 
 /- Lemma 108.9.4: under the standing hypotheses, integral geometric fibres imply
 that the relative Picard sheaf is separated over the base. -/
-@[stacks 0DNJ] #check (AlgebraicGeometry.AlgebraicSpace.RelativePicard.separated :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B),
-    [Flat f] → [Proper f] → [FinitePresentation f] →
-    [Hom.IsIsoBaseChangeStructurePushforward f] → [Hom.HasIntegralGeometricFibres f] →
-      SchemeOver.IsClosedImmersion (CategoryTheory.Limits.diag (picardFunctor f).obj))
+

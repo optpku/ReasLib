@@ -32,14 +32,6 @@ module is quasi-coherent and of finite type. -/
       ((G : X.Modules)).IsQuasicoherent ∧ ((G : X.Modules)).IsFiniteType :=
   Iff.rfl
 
-/-- On a quasi-compact quasi-separated scheme, the finite-type quasi-coherent subobjects of a
-quasi-coherent module are directed by inclusion and have supremum the whole module. -/
-theorem finiteTypeQuasiCoherentSubobjects_isDirectedColimit
-    [CompactSpace X] [QuasiSeparatedSpace X]
-    (F : X.Modules) [F.IsQuasicoherent] :
-    DirectedOn (· ≤ ·) (finiteTypeQuasiCoherentSubobjects F) ∧
-      IsLUB (finiteTypeQuasiCoherentSubobjects F) (⊤ : Subobject F) := sorry
-
 end AlgebraicGeometry.Scheme.Modules
 
 end

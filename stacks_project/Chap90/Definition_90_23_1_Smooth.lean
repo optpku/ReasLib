@@ -19,10 +19,3 @@ universe u v
 variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
 
-#check (CategoryTheory.NatTrans.IsSmooth :
-  ∀ {F G : ArtinianLocalAlgCat Λ k ⥤ Type v}, (F ⟶ G) → Prop)
-
-#check (CategoryTheory.NatTrans.liftPair :
-  ∀ {F G : ArtinianLocalAlgCat Λ k ⥤ Type v} (η : F ⟶ G)
-    {B A : ArtinianLocalAlgCat Λ k} (f : B ⟶ A),
-    F.obj B → F.obj A × G.obj B)

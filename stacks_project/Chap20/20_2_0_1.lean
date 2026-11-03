@@ -77,38 +77,6 @@ local instance instHasWeakSheafifyX : HasWeakSheafify JX AddCommGrpCat.{u} := in
 
 -- Proof sketch: apply the canonical site-level sections theorem at the terminal object `⊤`, then
 -- transport the resulting terminal-open sections complex across `Sheaf.ΓNatIsoSheafSections`.
-/-- 20.2.0.1: for a sheaf `F` of abelian groups on a topological space `X`, the cohomology
-`H^i(X, F)` is canonically isomorphic to the degree-`i` homology of the global-sections complex of
-an injective resolution of `F`. -/
-@[stacks 0712]
-theorem cohomology_isomorphic_to_homology_globalSections_of_injectiveResolution
-    {F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}} (I : InjectiveResolution F)
-    (i : ℕ) :
-    IsIsomorphic (F.H' i (⊤ : Opens X))
-      ((HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.up ℕ) i).obj
-        (((ΓX).mapHomologicalComplex (ComplexShape.up ℕ)).obj I.cocomplex)) := by
-  let _ : ∀ U : Opens X, Nonempty (U ⟶ (⊤ : Opens X)) := fun _ ↦ ⟨homOfLE le_top⟩
-  let eΓ :
-      ΓX ≅ (sheafSections JX AddCommGrpCat.{u}).obj (op (⊤ : Opens X)) :=
-    Sheaf.ΓNatIsoSheafSections JX AddCommGrpCat.{u} (Preorder.isTerminalTop (Opens X))
-  let eHomology :
-      (HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.up ℕ) i).obj
-          (((ΓX).mapHomologicalComplex (ComplexShape.up ℕ)).obj I.cocomplex) ≅
-        (HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.up ℕ) i).obj
-          ((((sheafSections JX AddCommGrpCat.{u}).obj (op (⊤ : Opens X))).mapHomologicalComplex
-            (ComplexShape.up ℕ)).obj I.cocomplex) :=
-    (HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.up ℕ) i).mapIso
-      ((NatIso.mapHomologicalComplex eΓ (ComplexShape.up ℕ)).app I.cocomplex)
-  have h :
-      IsIsomorphic (F.H' i (⊤ : Opens X))
-        ((HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.up ℕ) i).obj
-          ((((sheafSections JX AddCommGrpCat.{u}).obj (op (⊤ : Opens X))).mapHomologicalComplex
-            (ComplexShape.up ℕ)).obj I.cocomplex)) :=
-    ⟨(CohomologyPresheaf.appIso JX F (⊤ : Opens X) i).symm ≪≫
-      rightDerivedInclusion_app_obj_iso_homology_sections_complex JX I (⊤ : Opens X) i⟩
-  rcases h with
-    ⟨e⟩
-  exact ⟨e ≪≫ eHomology.symm⟩
 
 end
 

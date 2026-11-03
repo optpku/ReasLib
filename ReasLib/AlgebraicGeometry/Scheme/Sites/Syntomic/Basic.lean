@@ -43,36 +43,10 @@ abbrev map (f : T ⟶ S) : Over T ⥤ Over S :=
 abbrev pullback (f : T ⟶ S) : Over S ⥤ Over T :=
   Over.pullback f
 
-/-- The postcomposition functor is continuous for the big syntomic slice topologies. -/
-theorem map_isContinuous (f : T ⟶ S) :
-    (map f).IsContinuous (Scheme.syntomicOverTopology T)
-      (Scheme.syntomicOverTopology S) := sorry
-
-/-- The postcomposition functor is cocontinuous for the big syntomic slice topologies. -/
-theorem map_isCocontinuous (f : T ⟶ S) :
-    (map f).IsCocontinuous (Scheme.syntomicOverTopology T)
-      (Scheme.syntomicOverTopology S) := sorry
-
 /-- The canonical postcomposition-pullback adjunction on big syntomic slices. -/
 abbrev mapPullbackAdjunction (f : T ⟶ S) :
     map f ⊣ pullback f :=
   Over.mapPullbackAdj f
-
-/-- Pullback is continuous for the big syntomic slice topologies. -/
-theorem pullback_isContinuous (f : T ⟶ S) :
-    (pullback f).IsContinuous (Scheme.syntomicOverTopology S)
-      (Scheme.syntomicOverTopology T) := sorry
-
-/-- The `map f` presentation has the left-Kan-extension hypotheses used by lower shriek. -/
-theorem map_op_hasLeftKanExtension
-    (f : T ⟶ S) (P : (Over T)ᵒᵖ ⥤ Type (u + 1)) :
-    (map f).op.HasLeftKanExtension P := sorry
-
-/-- The `map f` presentation has the pointwise right-Kan-extension hypotheses used by direct
-image computations. -/
-theorem map_op_hasPointwiseRightKanExtension
-    (f : T ⟶ S) (P : (Over T)ᵒᵖ ⥤ Type (u + 1)) :
-    (map f).op.HasPointwiseRightKanExtension P := sorry
 
 end Big
 end Syntomic

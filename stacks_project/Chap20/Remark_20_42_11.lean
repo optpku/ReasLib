@@ -22,6 +22,5 @@ by the opens ringed-site development. -/
 #check @CategoryTheory.Adjunction.derivedPushforwardInternalHomComparison
 
 /- The mate description is part of the shared owner API and is recalled here for downstream use. -/
-#check @CategoryTheory.Adjunction.derivedPushforwardInternalHomComparison_spec
 
 end AlgebraicGeometry.RingedSpace

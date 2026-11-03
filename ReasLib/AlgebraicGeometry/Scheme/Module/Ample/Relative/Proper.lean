@@ -28,13 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.RelativelyAmple
 
-/-- For a proper morphism, an invertible module that is ample on the fiber over a point is
-relatively ample over an open neighborhood of that point. -/
-@[stacks 0D2S]
-theorem exists_morphismRestrict_of_isAmple_fiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f]
-    (L : X.Modules) [L.Invertible] (y : Y)
-    [Scheme.Modules.IsAmple ((Scheme.Modules.pullback (f.fiberι y)).obj L)] :
-    ∃ V : Y.Opens, y ∈ V ∧ RelativelyAmple (f ∣_ V) (restrictToBasePreimage f L V) := sorry
-
 end AlgebraicGeometry.RelativelyAmple

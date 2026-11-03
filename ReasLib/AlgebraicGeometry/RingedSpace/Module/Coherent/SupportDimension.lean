@@ -30,11 +30,6 @@ def supportDimensionLE {X : RingedSpace.{u}} (d : X → ℤ) (k : ℤ) :
   (RingedSpace.moduleSupportedOn {x | d x ≤ k}).inverseImage
     (SheafOfModules.isCoherent X.ringCatSheaf).ι
 
-/-- Membership in `supportDimensionLE d k` is the pointwise bound on the module support. -/
-theorem supportDimensionLE_iff {X : RingedSpace.{u}} (d : X → ℤ) (k : ℤ)
-    (F : RingedSpace.Coh X) :
-    supportDimensionLE d k F ↔ ∀ x ∈ RingedSpace.moduleSupport F.obj, d x ≤ k := sorry
-
 end AlgebraicGeometry.RingedSpace.Coh
 
 namespace AlgebraicGeometry.RingedSpace
@@ -44,10 +39,6 @@ abbrev CohLE (X : RingedSpace.{u}) (d : X → ℤ) (k : ℤ) :=
   (Coh.supportDimensionLE d k).FullSubcategory
 
 namespace CohLE
-
-/-- Every support point of an object of `CohLE X d k` has `d`-value at most `k`. -/
-theorem support_le {X : RingedSpace.{u}} {d : X → ℤ} {k : ℤ} (F : CohLE X d k)
-    {x : X} (hx : x ∈ RingedSpace.moduleSupport F.obj.obj) : d x ≤ k := sorry
 
 end CohLE
 

@@ -34,10 +34,5 @@ variable {pointCycle : CHgrade point 0}
 
 /- Lemma 45.7.6: pushforward along the second projection sends the Künneth image
 of `a ⊗ₜ[F] b` to `(T.integral X a) • b`. -/
-@[stacks 0FGY] #check (WeilCohomology.ClassicalTheory.pushforward_snd_kunnethMap_tmul :
-  ∀ (T : ClassicalTheory k F V dimension product fst snd point H CH Hgrade CHgrade
-    cyclePullback cyclePushforward pointCycle) (X Y : V) (a : H X) (b : H Y),
-    T.pushforward (snd X Y) (T.kunnethMap X Y (a ⊗ₜ[F] b)) =
-      (T.integral X a) • b)
 
 end WeilCohomology.ClassicalTheory

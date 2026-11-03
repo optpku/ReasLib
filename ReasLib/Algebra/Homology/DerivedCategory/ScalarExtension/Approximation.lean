@@ -55,15 +55,6 @@ abbrev Cpx (R : Type u) [Ring R] := CochainComplex (ModuleCat.{u, u} R) ℤ
 abbrev restrictionComplex (σ : R →+* S) : Cpx S ⥤ Cpx R :=
   (ModuleCat.restrictScalars.{u} σ).mapHomologicalComplex (up ℤ)
 
-/-- The derived base-change comparison attached to a map of cochain complexes. -/
-@[stacks 0GYI "derived base-change comparison"]
-noncomputable def comparison {M : Cpx R} {N : Cpx S}
-    (σ : R →+* S) (a : M ⟶ (restrictionComplex σ).obj N) :
-    (ModuleCat.derivedExtensionOfScalars σ).obj (DerivedCategory.Q.obj M) ⟶
-      DerivedCategory.Q.obj N :=
-  (ModuleCat.derivedExtensionRestrictionHomEquiv σ _ _).symm
-    (DerivedCategory.Q.map a ≫ (ModuleCat.derivedRestrictionComplexUnit σ).app N)
-
 /-- The map of restricted complexes induced by a compatible pair of subobjects. -/
 @[stacks 0GYI "restriction to compatible subcomplexes"]
 noncomputable def restrict {M : Cpx R} {N : Cpx S}
@@ -75,32 +66,6 @@ noncomputable def restrict {M : Cpx R} {N : Cpx S}
   (Subobject.mk ((restrictionComplex σ).map N₁.arrow)).factorThru
       (M₁.arrow ≫ a) h ≫
     (Subobject.underlyingIso ((restrictionComplex σ).map N₁.arrow)).hom
-
-/-- The induced degree-`i` homology map for a compatible pair of subcomplexes. -/
-@[stacks 0GYI "homology map of a compatible base-change pair"]
-noncomputable def homologyMap {M : Cpx R} {N : Cpx S}
-    (σ : R →+* S) (M₁ : Subobject M) (N₁ : Subobject N)
-    (a : M ⟶ (restrictionComplex σ).obj N)
-    (hf : (Subobject.mk ((restrictionComplex σ).map N₁.arrow)).Factors
-      (M₁.arrow ≫ a)) (i : ℤ) :
-    (DerivedCategory.homologyFunctor (ModuleCat.{u, u} S) i).obj
-        ((ModuleCat.derivedExtensionOfScalars σ).obj (DerivedCategory.Q.obj (M₁ : Cpx R))) ⟶
-      (DerivedCategory.homologyFunctor (ModuleCat.{u, u} S) i).obj
-        (DerivedCategory.Q.obj (N₁ : Cpx S)) :=
-  (DerivedCategory.homologyFunctor (ModuleCat.{u, u} S) i).map
-    (comparison σ (restrict σ M₁ N₁ a hf))
-
-/-- The homology map induced by enlarging the source subcomplex. -/
-@[stacks 0GYI "homology map of a source enlargement"]
-noncomputable def sourceMap {M : Cpx R}
-    (σ : R →+* S) (M₁ M₂ : Subobject M) (hM : M₁ ≤ M₂) (i : ℤ) :
-    (DerivedCategory.homologyFunctor (ModuleCat.{u, u} S) i).obj
-        ((ModuleCat.derivedExtensionOfScalars σ).obj (DerivedCategory.Q.obj (M₁ : Cpx R))) ⟶
-      (DerivedCategory.homologyFunctor (ModuleCat.{u, u} S) i).obj
-        ((ModuleCat.derivedExtensionOfScalars σ).obj (DerivedCategory.Q.obj (M₂ : Cpx R))) :=
-  (DerivedCategory.homologyFunctor (ModuleCat.{u, u} S) i).map
-    ((ModuleCat.derivedExtensionOfScalars σ).map
-      (DerivedCategory.Q.map (Subobject.ofLE M₁ M₂ hM)))
 
 /-- The homology map induced by enlarging the target subcomplex. -/
 @[stacks 0GYI "homology map of a target enlargement"]
@@ -137,26 +102,6 @@ structure Enlargement {M : Cpx R} {N : Cpx S} (σ : R →+* S)
   compatible :
     (Subobject.mk ((restrictionComplex σ).map target.arrow)).Factors (source.arrow ≫ a)
 
-/-- The kernel-control clause for an enlargement. -/
-@[stacks 0GYI "kernel control for a subcomplex enlargement"]
-def KernelControl {M : Cpx R} {N : Cpx S} {σ : R →+* S}
-    {a : M ⟶ (restrictionComplex σ).obj N} {M₁ : Subobject M} {N₁ : Subobject N}
-    {h₁ : (Subobject.mk ((restrictionComplex σ).map N₁.arrow)).Factors (M₁.arrow ≫ a)}
-    (E : Enlargement σ a M₁ N₁ h₁) : Prop :=
-  ∀ i : ℤ,
-    (kernelSubobject (homologyMap σ M₁ N₁ a h₁ i)).arrow ≫
-      sourceMap σ M₁ E.source E.source_le i = 0
-
-/-- The image-control clause for an enlargement. -/
-@[stacks 0GYI "image control for a subcomplex enlargement"]
-def ImageControl {M : Cpx R} {N : Cpx S} {σ : R →+* S}
-    {a : M ⟶ (restrictionComplex σ).obj N} {M₁ : Subobject M} {N₁ : Subobject N}
-    {h₁ : (Subobject.mk ((restrictionComplex σ).map N₁.arrow)).Factors (M₁.arrow ≫ a)}
-    (E : Enlargement σ a M₁ N₁ h₁) : Prop :=
-  ∀ i : ℤ,
-    imageSubobject (targetMap N₁ E.target E.target_le i) ≤
-      imageSubobject (homologyMap σ E.source E.target a E.compatible i)
-
 /-- The cardinal bound for an enlargement. -/
 @[stacks 0GYI "cardinal bound for a subcomplex enlargement"]
 def CardinalBound {M : Cpx R} {N : Cpx S} {σ : R →+* S}
@@ -166,50 +111,12 @@ def CardinalBound {M : Cpx R} {N : Cpx S} {σ : R →+* S}
   pairCardinal (M := (E.source : Cpx R)) (N := (E.target : Cpx S)) ≤
     max κ (pairCardinal (M := (M₁ : Cpx R)) (N := (N₁ : Cpx S)))
 
-/-- The three independent source clauses packaged over explicit enlargement data. -/
-@[stacks 0GYI "controls for a subcomplex enlargement"]
-structure Controls {M : Cpx R} {N : Cpx S} {σ : R →+* S}
-    {a : M ⟶ (restrictionComplex σ).obj N} {M₁ : Subobject M} {N₁ : Subobject N}
-    {h₁ : (Subobject.mk ((restrictionComplex σ).map N₁.arrow)).Factors (M₁.arrow ≫ a)}
-    (κ : Cardinal) (E : Enlargement σ a M₁ N₁ h₁) : Prop where
-  /-- Kernel classes from the initial pair vanish after mapping to the enlargement. -/
-  kernel : KernelControl E
-  /-- Initial target homology classes lie in the image from the enlarged source. -/
-  image : ImageControl E
-  /-- The enlargement has the prescribed cardinal bound. -/
-  cardinal : CardinalBound κ E
-
 /-- The canonical cardinal attached to a commutative-ring map. -/
 @[stacks 0GYI "cardinal attached to a ring map"]
 def mapCardinal (_ : R →+* S) : Cardinal.{u + 1} :=
   max (Cardinal.lift.{u + 1, u} (Cardinal.mk R))
     (max (Cardinal.lift.{u + 1, u} (Cardinal.mk S))
       (Cardinal.lift.{u + 1, u} Cardinal.aleph0))
-
-/-- The approximation property at a specified cardinal bound. -/
-@[stacks 0GYI "cardinally bounded derived base-change approximation at a bound"]
-def ApproximationAt (σ : R →+* S) (κ : Cardinal.{u + 1}) : Prop :=
-  ∀ {M : Cpx R} {N : Cpx S}
-      (a : M ⟶ (restrictionComplex σ).obj N)
-      [IsIso (comparison σ a)]
-      (M₁ : Subobject M) (N₁ : Subobject N)
-      (h₁ : (Subobject.mk ((restrictionComplex σ).map N₁.arrow)).Factors
-        (M₁.arrow ≫ a)),
-      ∃ E : Enlargement σ a M₁ N₁ h₁, Controls κ E
-
-/-- The source-facing cardinal approximation property for a derived base-change map. -/
-@[stacks 0GYI "cardinally bounded derived base-change approximation"]
-def Approximation (σ : R →+* S) : Prop :=
-  ∃ κ : Cardinal.{u + 1}, ApproximationAt σ κ
-
-/-- Canonical-bound companion for the cardinal approximation theorem. -/
-@[stacks 0GYI "derived base-change approximation at the canonical bound"]
-theorem approximation_at (σ : R →+* S) : ApproximationAt σ (mapCardinal σ) := sorry
-
-/-- Lemma 15.103.5 (0GYI): every commutative-ring map has a cardinally bounded derived
-base-change approximation. -/
-@[stacks 0GYI "derived base-change approximation theorem"]
-theorem approximation (σ : R →+* S) : Approximation σ := sorry
 
 end ModuleCat.DerivedExtension
 

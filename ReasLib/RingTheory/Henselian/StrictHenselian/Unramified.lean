@@ -30,17 +30,4 @@ universe u v
 
 namespace StrictHenselianLocalRing.Unramified
 
-/-- Lemma 10.153.8: an unramified algebra over a strictly henselian local ring
-splits into finite local factors with surjective structure maps and a remainder
-having no point over the closed point. -/
-@[stacks 04GL "unramified finite-part decomposition"]
-theorem existsFinitePartDecomposition
-    {R : Type u} {S : Type v} [CommRing R] [StrictHenselianLocalRing R]
-    [CommRing S] [Algebra R S] [Algebra.Unramified R S] :
-    ∃ D : Algebra.FinitePartDecomposition R S,
-      ∃ E : HenselianLocalRing.FiniteProduct R D.finitePart,
-        (∀ i, Function.Surjective (algebraMap R (E.factorObj i))) ∧
-          ∀ q : PrimeSpectrum D.remainder,
-            Ideal.comap (algebraMap R D.remainder) q.asIdeal ≠ maximalIdeal R := sorry
-
 end StrictHenselianLocalRing.Unramified

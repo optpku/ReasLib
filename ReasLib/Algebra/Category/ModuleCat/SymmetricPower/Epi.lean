@@ -29,14 +29,4 @@ namespace ModuleCat.symmetricPower
 
 variable {R : Type u} [CommRing R]
 
-/-- Degreewise symmetric powers preserve epimorphisms of modules. -/
-@[stacks 00DO "symmetric powers preserve epimorphisms", instance]
-instance preservesEpimorphisms (n : ℕ) :
-    (functor R n).PreservesEpimorphisms := sorry
-
-/-- A surjective module morphism induces an epimorphism on every symmetric power. -/
-@[stacks 00DO "epimorphism on a symmetric power"]
-theorem map_epi {M N : ModuleCat.{u} R} (f : M ⟶ N) (n : ℕ) [Epi f] :
-    Epi (map f n) := sorry
-
 end ModuleCat.symmetricPower

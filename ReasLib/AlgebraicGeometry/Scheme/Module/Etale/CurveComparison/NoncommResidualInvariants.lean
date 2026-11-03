@@ -157,7 +157,4 @@ def functor : DiscreteModuleCat R Γ ⥤ DiscreteModuleCat R Q where
 instance functor_additive : (functor R G Γ Q φ ψ hexact hsurj).Additive where
   map_add := by intros; rfl
 
-/-- The higher residual action is derived in the full ambient category. -/
-def higher (i : ℕ) := (functor R G Γ Q φ ψ hexact hsurj).rightDerived i
-
 end NoncommResidualInvariants

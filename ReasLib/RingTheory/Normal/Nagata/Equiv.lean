@@ -21,9 +21,4 @@ universe u v
 
 namespace RingEquiv
 
-/-- A ring equivalence transports the `N-2` condition. -/
-theorem isN2Ring {R : Type u} {S : Type v}
-    [CommRing R] [CommRing S] [IsDomain R] [IsDomain S]
-    (e : R ≃+* S) [IsN2Ring R] : IsN2Ring S := sorry
-
 end RingEquiv

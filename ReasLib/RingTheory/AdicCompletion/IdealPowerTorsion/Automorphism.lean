@@ -33,13 +33,4 @@ end Module.IsIdealPowerTorsion
 
 namespace LinearMap.IsInjectiveHull
 
-/-- Completion units act bijectively on an injective hull of the residue field. -/
-theorem completionUnitsToAut_bijective
-    (A : Type u) (E : Type v) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    [AddCommGroup E] [Module A E] [Module.Injective A E]
-    (ι : IsLocalRing.ResidueField A →ₗ[A] E) (hι : ι.IsInjectiveHull) :
-    Function.Bijective
-      (Module.IsIdealPowerTorsion.completionUnitsToAut
-        (IsLocalRing.maximalIdeal A) (hι.maximalIdealPowerTorsion A E)) := sorry
-
 end LinearMap.IsInjectiveHull

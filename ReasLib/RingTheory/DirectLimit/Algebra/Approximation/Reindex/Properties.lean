@@ -31,17 +31,4 @@ namespace Ring.DirectLimit.Algebra.Approximation.Hom
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 variable {f : R →+* S}
 
-/-- Reindexing preserves the locality conditions of a directed approximation.
--/
-@[stacks 00R1 "reindexed directed approximation properties"]
-instance Local.reindex (A : Hom f) [A.Local] {J : Type x}
-    [Preorder J] (e : J ≃o A.index) : (A.reindex e).Local := sorry
-
-/-- Reindexing preserves the essential-finite-type conditions of a directed
-approximation. -/
-@[stacks 00R1 "reindexed directed approximation properties"]
-instance EssFiniteType.reindex (A : Hom f) [A.EssFiniteType]
-    {J : Type x} [Preorder J] (e : J ≃o A.index) :
-    (A.reindex e).EssFiniteType := sorry
-
 end Ring.DirectLimit.Algebra.Approximation.Hom

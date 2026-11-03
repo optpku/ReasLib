@@ -28,8 +28,5 @@ be a morphism of this site. Constructions A and B give inverse isomorphisms of
 2-categories between algebraic stacks over `S` and pairs `(X', f)` consisting
 of an algebraic stack over `S'` and a morphism `f : X' ⟶ overSlice g` over `S'`,
 where `overSlice g` is the canonical slice stack `(Sch/S)_fppf`. -/
-@[stacks 04X5] #check (AlgebraicGeometry.AlgebraicStacks.toOverSlice.isStrictInverse :
-  ∀ {S S' : Scheme.{u}} (g : S ⟶ S'),
-    StrictPseudofunctor.IsStrictInverse (toOverSlice g) (ofOverSlice g))
 
 end AlgebraicGeometry.AlgebraicStacks

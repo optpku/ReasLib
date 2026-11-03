@@ -21,8 +21,4 @@ variable [Module R M] [Module R N]
 
 /- Lemma (0H9V): A linear map over a domain with torsion kernel and cokernel
 preserves cardinal module rank. -/
-@[stacks 0H9V] #check
-  (Module.rank_eq_of_isTorsion_ker_coker : ∀ (f : M →ₗ[R] N)
-    (hker : IsTorsion R (LinearMap.ker f))
-    (hcoker : IsTorsion R (N ⧸ LinearMap.range f)),
-    Module.rank R M = Module.rank R N)
+

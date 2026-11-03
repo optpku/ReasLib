@@ -18,16 +18,6 @@ chapter-local comparison object is needed. -/
 
 open AlgebraicGeometry.RingedSpace.ModuleCech
 
-@[stacks 01EL] #check @overFamily
-@[stacks 01EL] #check @chain
-@[stacks 01EL] #check @homFunctor
-@[stacks 01EL] #check @additiveComplex
-@[stacks 01EL] #check @comparisonIso
-
 open SheafOfModules.RingedSite.Cech
-
-@[stacks 01EL] #check @freeChain_degree
-@[stacks 01EL] #check @degreeComparison
-@[stacks 01EL] #check @homComparisonIso
 
 end

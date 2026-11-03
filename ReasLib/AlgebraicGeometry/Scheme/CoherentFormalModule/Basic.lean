@@ -62,42 +62,6 @@ def IsCoherentFormalModuleSystem {X : Scheme.{u}} (I : X.IdealSheafData) :
 abbrev CoherentFormalModules (X : Scheme.{u}) (I : X.IdealSheafData) :=
   (IsCoherentFormalModuleSystem I).FullSubcategory
 
-/-- An inverse system is a coherent formal module system exactly when its affine stages satisfy
-the annihilation and successor-quotient conditions. -/
-theorem isCoherentFormalModuleSystem_iff {X : Scheme.{u}} (I : X.IdealSheafData)
-    (F : SequentialInverseSystem (RingedSpace.Coh X.toRingedSpace)) :
-    IsCoherentFormalModuleSystem I F ↔
-      (∀ n : ℕ, ∀ U : X.affineOpens,
-        I.ideal U ^ n •
-            (⊤ : Submodule Γ(X, U.1) ((F.obj (op n)).obj.val.obj (op U.1))) = ⊥) ∧
-      ∀ n : ℕ, ∀ U : X.affineOpens,
-        ∃ hquot :
-            I.ideal U ^ n •
-                (⊤ : Submodule Γ(X, U.1)
-                  ((F.obj (op (n + 1))).obj.val.obj (op U.1))) ≤
-              (((F.stepMap n).hom.val.app (op U.1)).hom).ker,
-          Function.Bijective
-            (Submodule.liftQ
-              (I.ideal U ^ n •
-                (⊤ : Submodule Γ(X, U.1)
-                  ((F.obj (op (n + 1))).obj.val.obj (op U.1))))
-              (((F.stepMap n).hom.val.app (op U.1)).hom)
-              hquot) := sorry
-
-/-- The zero inverse system is a coherent formal module system over a Noetherian scheme. -/
-instance isCoherentFormalModuleSystem_containsZero {X : Scheme.{u}} [IsNoetherian X]
-    (I : X.IdealSheafData) : (IsCoherentFormalModuleSystem I).ContainsZero := sorry
-
-/-- Coherent formal module systems over a Noetherian scheme are closed under cokernels. -/
-instance isCoherentFormalModuleSystem_isClosedUnderCokernels {X : Scheme.{u}} [IsNoetherian X]
-    (I : X.IdealSheafData) :
-    (IsCoherentFormalModuleSystem I).IsClosedUnderCokernels := sorry
-
-/-- Coherent formal module systems over a Noetherian scheme are closed under finite products. -/
-instance isCoherentFormalModuleSystem_isClosedUnderFiniteProducts
-    {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData) :
-    (IsCoherentFormalModuleSystem I).IsClosedUnderFiniteProducts := sorry
-
 namespace CoherentFormalModules
 
 variable {X : Scheme.{u}} {I : X.IdealSheafData}
@@ -114,26 +78,6 @@ noncomputable abbrev limitModule (F : CoherentFormalModules X I) : X.Modules :=
 abbrev stageProjection (F : CoherentFormalModules X I) (n : ℕ) :
     limitModule F ⟶ (F.obj.obj (op n)).obj :=
   limit.π (moduleSystem F) (op n)
-
-/-- Taking the inverse limit of the underlying sheaves is functorial. -/
-def limitFunctor (I : X.IdealSheafData) : CoherentFormalModules X I ⥤ X.Modules where
-  obj := limitModule
-  map f := limMap (Functor.whiskerRight f.hom
-    (SheafOfModules.isCoherent X.toRingedSpace.ringCatSheaf).ι)
-  map_id := by sorry
-  map_comp := by sorry
-
-/-- The limit projections are natural in the coherent formal module. -/
-@[reassoc]
-theorem limitFunctor_map_stageProjection {F G : CoherentFormalModules X I}
-    (f : F ⟶ G) (n : ℕ) :
-    (limitFunctor I).map f ≫ stageProjection G n =
-      stageProjection F n ≫ (f.hom.app (op n)).hom := sorry
-
-/-- Taking inverse limits sends a zero map of formal modules to zero. -/
-@[simp]
-theorem limitFunctor_map_zero (F G : CoherentFormalModules X I) :
-    (limitFunctor I).map (0 : F ⟶ G) = 0 := sorry
 
 end CoherentFormalModules
 

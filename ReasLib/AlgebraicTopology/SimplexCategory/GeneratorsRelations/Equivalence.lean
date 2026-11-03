@@ -28,11 +28,6 @@ namespace SimplexCategoryGenRel
 
 universe v u
 
-/-- The canonical generators-and-relations presentation of the simplex category is equivalent to
-`SimplexCategory`. -/
-@[stacks 0168, instance]
-theorem toSimplexCategory.isEquivalence : toSimplexCategory.IsEquivalence := sorry
-
 namespace Restriction
 
 variable (C : Type u) [Category.{v} C]
@@ -49,20 +44,11 @@ abbrev cosimplicial :
     CosimplicialObject C ⥤ (SimplexCategoryGenRel ⥤ C) :=
   (Functor.whiskeringLeft _ _ C).obj toSimplexCategory
 
-/-- The generic equivalence instance for left whiskering, specialized across the cosimplicial
-abbreviation so that typeclass search does not depend on unfolding that abbreviation. -/
-@[stacks 016K "cosimplicial restriction equivalence"]
-instance cosimplicial.isEquivalence : (cosimplicial C).IsEquivalence :=
-  Functor.instIsEquivalenceObjWhiskeringLeft toSimplexCategory
-
 end Restriction
 
 section RestrictionChecks
 
 variable (C : Type u) [Category.{v} C]
-
-#synth (Restriction.simplicial C).IsEquivalence
-#synth (Restriction.cosimplicial C).IsEquivalence
 
 end RestrictionChecks
 

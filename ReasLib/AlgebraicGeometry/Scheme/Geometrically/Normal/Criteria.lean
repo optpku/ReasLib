@@ -33,23 +33,4 @@ namespace AlgebraicGeometry.SchemeOverField
 
 variable {k : Type u} [Field k]
 
-/-- For a scheme over a field, geometric normality is equivalent to normality after every field
-extension, after every essentially finite type field extension, after every finite purely
-inseparable field extension, on every affine-open section algebra, and after base change to the
-perfect closure. -/
-@[stacks 038O]
-theorem geometricallyNormal_tfae (X : Over (Spec (CommRingCat.of k))) :
-    List.TFAE [
-      geometricallyNormal X,
-      ∀ (k' : Type u) [Field k'] [Algebra k k'],
-        Scheme.isNormal (FieldExtension.baseChange k k' X.hom),
-      ∀ (k' : Type u) [Field k'] [Algebra k k'] [Algebra.EssFiniteType k k'],
-        Scheme.isNormal (FieldExtension.baseChange k k' X.hom),
-      ∀ (k' : Type u) [Field k'] [Algebra k k'] [FiniteDimensional k k']
-        [IsPurelyInseparable k k'],
-        Scheme.isNormal (FieldExtension.baseChange k k' X.hom),
-      affineOpenSectionsGeometricallyNormal X,
-      Scheme.isNormal (FieldExtension.baseChange k (kᵖᵉʳᶠ) X.hom)
-    ] := sorry
-
 end AlgebraicGeometry.SchemeOverField

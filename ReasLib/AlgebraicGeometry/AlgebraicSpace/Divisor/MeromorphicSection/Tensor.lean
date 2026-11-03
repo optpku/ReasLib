@@ -31,41 +31,6 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
-variable [IsLocallyNoetherian X] [IsIntegral X]
-
-/-- The Weil divisor of the tensor of regular meromorphic sections of invertible
-modules is the sum of their Weil divisors. -/
-theorem nonzeroMeromorphicSectionWeilDivisor_tensor
-    {L N : X.Modules} [isInvertibleObject L] [isInvertibleObject N]
-    (s : meromorphicSections X L) (t : meromorphicSections X N)
-    (hs : IsRegularMeromorphicSection X L s)
-    (ht : IsRegularMeromorphicSection X N t) :
-    nonzeroMeromorphicSectionWeilDivisor (meromorphicSectionTensor s t)
-      (isRegularMeromorphicSection_tensor s t hs ht) =
-      nonzeroMeromorphicSectionWeilDivisor s hs +
-        nonzeroMeromorphicSectionWeilDivisor t ht :=
-  sorry
-
-/-- The coefficient of the Weil divisor of a tensor of regular meromorphic sections along a
-prime divisor is the sum of the coefficients of the factors. -/
-theorem nonzeroMeromorphicSectionWeilDivisor_tensor_coeff
-    {L N : X.Modules} [isInvertibleObject L] [isInvertibleObject N]
-    (s : meromorphicSections X L) (t : meromorphicSections X N)
-    (hs : IsRegularMeromorphicSection X L s)
-    (ht : IsRegularMeromorphicSection X N t)
-    (Z : PrimeDivisor X) :
-    (nonzeroMeromorphicSectionWeilDivisor (meromorphicSectionTensor s t)
-        (isRegularMeromorphicSection_tensor s t hs ht)).coeff Z =
-      (nonzeroMeromorphicSectionWeilDivisor s hs).coeff Z +
-        (nonzeroMeromorphicSectionWeilDivisor t ht).coeff Z :=
-  sorry
-
-/-- The Weil divisor class of a tensor of invertible modules is the sum of their
-Weil divisor classes. -/
-theorem invertibleModuleWeilDivisorClass_tensor
-    (L N : X.Modules) [isInvertibleObject L] [isInvertibleObject N] :
-    invertibleModuleWeilDivisorClass (L ⊗ N) =
-      invertibleModuleWeilDivisorClass L + invertibleModuleWeilDivisorClass N :=
-  sorry
+variable [IsLocallyNoetherian X] 
 
 end AlgebraicGeometry.AlgebraicSpace

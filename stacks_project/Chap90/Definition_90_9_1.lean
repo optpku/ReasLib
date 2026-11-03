@@ -27,7 +27,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 variable {F : Type w} [Category.{v} F]
 
 /- Definition 90.9.1 -/
-@[stacks 06HP] #check (CategoryTheory.Functor.IsSmooth :
-  ∀ {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
-    [Module.Finite Λ k] {F : Type w} [Category.{v} F]
-    (p : F ⥤ ArtinianLocalAlgCat Λ k) [Functor.IsFibered.InGroupoids p.op], Prop)
+

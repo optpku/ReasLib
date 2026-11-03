@@ -38,51 +38,6 @@ namespace Functor.Pushforward.Q
 variable {C : Type uC} {D : Type uD} {S : Type uS}
 variable [Category.{vC} C] [Category.{vD} D] [Category.{vS} S]
 
-/-- Lemma 8.12.6 (tag 04WG): if the second component of a prelocalized pushforward arrow is
-strongly cartesian, then its image in the pushforward localization is strongly cartesian. -/
-@[stacks 04WG "pushforward strongly cartesian forward criterion"]
-theorem map.isStronglyCartesian.ofSnd
-    (u : C ⥤ D) (p : S ⥤ C) [p.IsFibered]
-    [HasPullbacks C] [HasEqualizers C]
-    [PreservesLimitsOfShape WalkingCospan u]
-    [PreservesLimitsOfShape WalkingParallelPair u]
-    (h : ProjectionChoice u p)
-    {X Y : u ₚₚ p} (f : X ⟶ Y)
-    (hf : p.IsStronglyCartesian (p.map f.snd) f.snd) :
-    (u.pushforwardProjection p h).IsStronglyCartesian
-      ((u.pushforwardProjection p h).map ((u.pushforwardFractions p).Q.map f))
-      ((u.pushforwardFractions p).Q.map f) := sorry
-
-/-- Lemma 8.12.6 (tag 04WG): if the image of a prelocalized pushforward arrow is strongly
-cartesian in the pushforward localization, then its second component is strongly cartesian. -/
-@[stacks 04WG "pushforward strongly cartesian reflection criterion"]
-theorem snd.isStronglyCartesian.ofMap
-    (u : C ⥤ D) (p : S ⥤ C) [p.IsFibered]
-    [HasPullbacks C] [HasEqualizers C]
-    [PreservesLimitsOfShape WalkingCospan u]
-    [PreservesLimitsOfShape WalkingParallelPair u]
-    (h : ProjectionChoice u p)
-    {X Y : u ₚₚ p} (f : X ⟶ Y)
-    (hf : (u.pushforwardProjection p h).IsStronglyCartesian
-      ((u.pushforwardProjection p h).map ((u.pushforwardFractions p).Q.map f))
-      ((u.pushforwardFractions p).Q.map f)) :
-    p.IsStronglyCartesian (p.map f.snd) f.snd := sorry
-
-/-- Lemma 8.12.6 (tag 04WG): the image of a prelocalized pushforward arrow is strongly
-cartesian exactly when its second categorical-pullback component is strongly cartesian. -/
-@[stacks 04WG "pushforward strongly cartesian component criterion"]
-theorem map.isStronglyCartesian.iffSnd
-    (u : C ⥤ D) (p : S ⥤ C) [p.IsFibered]
-    [HasPullbacks C] [HasEqualizers C]
-    [PreservesLimitsOfShape WalkingCospan u]
-    [PreservesLimitsOfShape WalkingParallelPair u]
-    (h : ProjectionChoice u p)
-    {X Y : u ₚₚ p} (f : X ⟶ Y) :
-    (u.pushforwardProjection p h).IsStronglyCartesian
-      ((u.pushforwardProjection p h).map ((u.pushforwardFractions p).Q.map f))
-      ((u.pushforwardFractions p).Q.map f) ↔
-      p.IsStronglyCartesian (p.map f.snd) f.snd := sorry
-
 end Functor.Pushforward.Q
 
 end CategoryTheory

@@ -29,10 +29,4 @@ variable {C : Type u₁} [Category.{v₁} C] [Preadditive C]
 variable {D : Type u₂} [Category.{v₂} D] [Preadditive D]
 variable {P : ObjectProperty C} {Q : ObjectProperty D}
 
-/-- Restricting an additive functor to object-property full subcategories is additive. -/
-@[stacks 001D "additivity of a functor restricted to full subcategories"]
-instance (priority := 100) additive (F : C ⥤ D) [F.Additive]
-    (hF : P ≤ Q.inverseImage F) :
-    (restrict F hF).Additive := sorry
-
 end CategoryTheory.ObjectProperty.FullSubcategory.restrict

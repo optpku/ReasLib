@@ -33,15 +33,4 @@ variable (C : Type u) [Category.{v} C]
 instance integerHasShift : HasShift (GradedObject ℤ C) ℤ :=
   GradedObject.hasShift (1 : ℤ)
 
-/-- Every canonical shift functor on integer-graded objects is additive. -/
-@[stacks 09MM "additivity of integer graded-object shifts"]
-instance integerShiftFunctorAdditive [Preadditive C] (n : ℤ) :
-    (shiftFunctor (GradedObject ℤ C) n).Additive := sorry
-
-/-- Every canonical shift functor on integer-graded objects is linear for the pointwise
-`R`-linear structure. -/
-@[stacks 09MM "linearity of integer graded-object shifts"]
-instance integerShiftFunctorLinear {R : Type w} [Semiring R] [Preadditive C] [Linear R C]
-    (n : ℤ) : Functor.Linear R (shiftFunctor (GradedObject ℤ C) n) := sorry
-
 end CategoryTheory.GradedObject

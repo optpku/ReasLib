@@ -76,18 +76,7 @@ isomorphism. -/
 
 /- Lemma 27.2.1: pullback-compatible schemes over a basis glue to an equipped scheme over the
 base. -/
-@[stacks 01LH] #check
-  (AlgebraicGeometry.Scheme.BasisSchemeGluing.Realization.nonempty :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}}
-      (D : AlgebraicGeometry.Scheme.BasisSchemeGluing.{u, v} S),
-      Nonempty (AlgebraicGeometry.Scheme.BasisSchemeGluing.Realization D))
 
 /- The equipped realization is unique up to a unique isomorphism over the base that intertwines
 all chosen local identifications. -/
-#check
-  (AlgebraicGeometry.Scheme.BasisSchemeGluing.Realization.existsUniqueIso :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}}
-      (D : AlgebraicGeometry.Scheme.BasisSchemeGluing.{u, v} S)
-      (R R' : AlgebraicGeometry.Scheme.BasisSchemeGluing.Realization D),
-      ∃ e : AlgebraicGeometry.Scheme.BasisSchemeGluing.RealizationIso D R R',
-        ∀ e' : AlgebraicGeometry.Scheme.BasisSchemeGluing.RealizationIso D R R', e' = e)
+

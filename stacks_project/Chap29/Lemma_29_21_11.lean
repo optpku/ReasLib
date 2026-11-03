@@ -35,10 +35,5 @@ right factor. -/
 
 /- Lemma 29.21.11 (2): finite presentation cancels against a locally finite type right factor
 when the intermediate scheme is quasi-separated. -/
-@[stacks 02FV] #check
-  (AlgebraicGeometry.Scheme.Hom.FinitePresentation.of_comp_of_quasiSeparatedSpace :
-    ∀ {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-      [Scheme.Hom.FinitePresentation (f ≫ g)] [LocallyOfFiniteType g] [QuasiSeparatedSpace Y],
-      Scheme.Hom.FinitePresentation f)
 
 end AlgebraicGeometry

@@ -24,9 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The canonical closed immersion from the reduction of an algebraic space is a
-universal homeomorphism. -/
-instance instUniversalHomeomorphism_reductionι {S : Scheme.{u}} {X : AlgebraicSpace S} :
-    UniversalHomeomorphism (reductionι X) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace

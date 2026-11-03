@@ -57,54 +57,6 @@ public structure IsForkedSevenConfiguration (T : NumericalType)
 
 namespace IsForkedSevenConfiguration
 
-set_option linter.defProp false in
-/-- Construct a forked seven-vertex configuration from its displayed conditions. -/
-public def ofConditions {T : NumericalType} {v : Fin 7 ↪ Fin T.n}
-    (weight_eq : T.weight ∘ v =
-      ![T.weight (v 0), T.weight (v 0), T.weight (v 0), T.weight (v 0),
-        T.weight (v 0), T.weight (v 0), T.weight (v 0)])
-    (intersection_eq : T.intersection.submatrix v v =
-      ![![-(2 * (T.weight (v 0) : ℤ)), T.weight (v 0), 0, 0, 0, 0, 0],
-        ![(T.weight (v 0) : ℤ), -(2 * (T.weight (v 0) : ℤ)),
-          T.weight (v 0), 0, 0, 0, 0],
-        ![0, (T.weight (v 0) : ℤ), -(2 * (T.weight (v 0) : ℤ)),
-          T.weight (v 0), 0, 0, 0],
-        ![0, 0, (T.weight (v 0) : ℤ), -(2 * (T.weight (v 0) : ℤ)),
-          T.weight (v 0), 0, T.weight (v 0)],
-        ![0, 0, 0, (T.weight (v 0) : ℤ), -(2 * (T.weight (v 0) : ℤ)),
-          T.weight (v 0), 0],
-        ![0, 0, 0, 0, (T.weight (v 0) : ℤ),
-          -(2 * (T.weight (v 0) : ℤ)), 0],
-        ![0, 0, 0, (T.weight (v 0) : ℤ), 0, 0,
-          -(2 * (T.weight (v 0) : ℤ))]])
-    (leftEndpoint_le : T.multiplicity (v 1) ≤ 2 * T.multiplicity (v 0))
-    (leftInner_le : T.multiplicity (v 0) + T.multiplicity (v 2) ≤
-      2 * T.multiplicity (v 1))
-    (leftBranch_le : T.multiplicity (v 1) + T.multiplicity (v 3) ≤
-      2 * T.multiplicity (v 2))
-    (branch_le : T.multiplicity (v 2) + T.multiplicity (v 4) +
-      T.multiplicity (v 6) ≤ 2 * T.multiplicity (v 3))
-    (rightInner_le : T.multiplicity (v 3) + T.multiplicity (v 5) ≤
-      2 * T.multiplicity (v 4))
-    (rightEndpoint_le : T.multiplicity (v 4) ≤ 2 * T.multiplicity (v 5))
-    (branchEndpoint_le : T.multiplicity (v 3) ≤ 2 * T.multiplicity (v 6)) :
-    IsForkedSevenConfiguration T v := sorry
-
 end IsForkedSevenConfiguration
-
-/-- Seven distinct `(-2)`-indices forming a forked chain in a numerical type with
-more than seven indices have a common weight, the forked intersection matrix,
-and the seven multiplicity inequalities. -/
-public theorem forkedSevenClassification (T : NumericalType) (hn : 7 < T.n)
-    (v : Fin 7 ↪ Fin T.n)
-    (hminusTwo : ∀ r,
-      IsMinusTwoIndex T.componentGenus T.weight T.intersection (v r))
-    (h₁₂ : T.intersection (v 0) (v 1) ≠ 0)
-    (h₂₃ : T.intersection (v 1) (v 2) ≠ 0)
-    (h₃₄ : T.intersection (v 2) (v 3) ≠ 0)
-    (h₄₅ : T.intersection (v 3) (v 4) ≠ 0)
-    (h₅₆ : T.intersection (v 4) (v 5) ≠ 0)
-    (h₄₇ : T.intersection (v 3) (v 6) ≠ 0) :
-    IsForkedSevenConfiguration T v := sorry
 
 end NumericalType

@@ -17,9 +17,3 @@ syntomic and the local dimension of its fibre at every source point is `d`. -/
   (AlgebraicGeometry.SyntomicOfRelativeDimension :
     {X S : AlgebraicGeometry.Scheme.{u}} → (X ⟶ S) → ℕ → Prop)
 
-#check
-  (AlgebraicGeometry.syntomicOfRelativeDimension_iff :
-    {X S : AlgebraicGeometry.Scheme.{u}} → (f : X ⟶ S) → (d : ℕ) →
-      AlgebraicGeometry.SyntomicOfRelativeDimension f d ↔
-        AlgebraicGeometry.Syntomic f ∧
-          ∀ x : X, f.fiberDimensionAt x = (d : WithBot ℕ∞))

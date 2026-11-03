@@ -14,8 +14,4 @@ open CategoryTheory
 universe u
 
 /- Compatibility bridge for the affine-site presentations of derived quasi-coherent modules. -/
-#check
-  (AlgebraicGeometry.Scheme.DerivedQCoh.affineCommStructurePresheaf :
-    ∀ (X : AlgebraicGeometry.Scheme.{u}),
-      (AlgebraicGeometry.SmallStandardTopology.Affine.site .zariski X)ᵒᵖ ⥤
-        CommRingCat.{u + 1})
+

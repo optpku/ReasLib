@@ -34,12 +34,5 @@ variable {A B D : FilteredObject C}
 
 /- Lemma 12.19.14 [0128]: for a complex `A ⟶ B ⟶ D` of filtered objects with strict
 differentials, `gr^p (ker β / im α)` is canonically the homology of the graded complex. -/
-@[stacks 0128]
-#check (Graded.ShortComplex.Homology.iso :
-  (f : A ⟶ B) → (g : B ⟶ D) → (hfg : f ≫ g = 0) →
-    Strict f → Strict g → (p : ℤ) →
-      (FilteredObject.Subobject.Subquotient.object B
-        (image_le_kernel f.hom g.hom (hom_comp_eq_zero f g hfg))).gradedPiece p ≅
-        (Graded.ShortComplex.of f g hfg p).homology)
 
 end CategoryTheory.FilteredObject.Hom

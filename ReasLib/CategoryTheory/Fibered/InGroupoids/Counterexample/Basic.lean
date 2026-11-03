@@ -44,26 +44,7 @@ def comp : {X Y Z : WalkingComposablePair} → Hom X Y → Hom Y Z → Hom X Z
   | _, _, _, k, id _ => k
   | _, _, _, f, g => h
 
-/-- Left identity for the explicit composition. -/
-theorem id_comp {X Y : WalkingComposablePair} (k : Hom X Y) : comp (id X) k = k := sorry
-
-/-- Right identity for the explicit composition. -/
-theorem comp_id {X Y : WalkingComposablePair} (k : Hom X Y) : comp k (id Y) = k := sorry
-
-/-- Associativity for the explicit composition. -/
-theorem assoc {W X Y Z : WalkingComposablePair} (k : Hom W X) (l : Hom X Y) (m : Hom Y Z) :
-    comp (comp k l) m = comp k (comp l m) := sorry
-
 end Hom
-
-/-- The category structure on the walking composable pair. -/
-instance : Category WalkingComposablePair where
-  Hom := Hom
-  id := Hom.id
-  comp := Hom.comp
-  id_comp := Hom.id_comp
-  comp_id := Hom.comp_id
-  assoc := Hom.assoc
 
 end WalkingComposablePair
 

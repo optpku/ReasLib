@@ -25,21 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A modification of integral algebraic spaces restricts to an isomorphism
-over a nonempty open subspace of the target. -/
-theorem exists_nonempty_open_isIso_of_isModification
-    {S : Scheme.{u}} {X' X : AlgebraicSpace S}
-    [IsIntegral X'] [IsIntegral X] (f : X' ⟶ X) [IsModification f] :
-    ∃ U : OpenSubspace X, U.pointsSet.Nonempty ∧
-      IsIso (restrictTo f U) :=
-  sorry
-
-/-- The isomorphism locus of a modification of integral algebraic spaces is
-nonempty. -/
-theorem isomorphismLocus_nonempty_of_isModification
-    {S : Scheme.{u}} {X' X : AlgebraicSpace S}
-    [IsIntegral X'] [IsIntegral X] (f : X' ⟶ X) [IsModification f] :
-    (isomorphismLocus f).Nonempty :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

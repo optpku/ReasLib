@@ -17,8 +17,6 @@ import StacksCheckRecall.CommandCrossRef
 Lemma 7.3.4 is the unique epi factorization through the range subpresheaf.
 -/
 
-@[stacks 00V9] #check CategoryTheory.Subfunctor.existsUnique_epiFactorization
-
 /- Definition 7.3.5 (00VA): the image of a presheaf morphism is the canonical range subfunctor;
 its inclusion and canonical factorization expose the epi factorization used in 00V9. -/
 @[stacks 00VA "image subpresheaf"] #check CategoryTheory.Subfunctor.range

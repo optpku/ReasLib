@@ -31,20 +31,4 @@ namespace AlgebraicGeometry.Scheme.HigherDirectImage
 
 variable {X Y X' Y' : Scheme.{u}}
 
-/-- For a proper morphism with fibers of dimension at most one and vanishing first
-cohomology of their structure sheaves, local surjectivity of the structure-sheaf
-pushforward map is preserved by every base change. -/
-theorem baseChange_structureSheafMap_isLocallySurjective
-    (f : X ⟶ Y) [IsProper f]
-    (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ (1 : WithBot ℕ∞))
-    (hH1 : ∀ y : Y,
-      IsZero (Scheme.Modules.cohomology
-        (SheafOfModules.unit (f.fiber y).ringCatSheaf) 1))
-    [Sheaf.IsLocallySurjective
-      (RingedSpace.Hom.commRingSheafPushforwardMap f.toShHom)]
-    (g' : X' ⟶ X) (f' : X' ⟶ Y') (g : Y' ⟶ Y)
-    (hcart : IsPullback g' f' f g) :
-    Sheaf.IsLocallySurjective
-      (RingedSpace.Hom.commRingSheafPushforwardMap f'.toShHom) := sorry
-
 end AlgebraicGeometry.Scheme.HigherDirectImage

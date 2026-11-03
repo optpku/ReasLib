@@ -27,8 +27,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.SmallEtale.Modules
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
 
-/-- The zero module on an algebraic space is coherent. -/
-instance isCoherentZero :
-    SheafOfModules.IsCoherent (R := structureSheaf X) (0 : Modules X) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.SmallEtale.Modules

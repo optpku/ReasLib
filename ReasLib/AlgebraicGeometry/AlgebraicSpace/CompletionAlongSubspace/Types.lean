@@ -27,27 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The formal completion of an algebraic space along a closed immersion is
-locally weakly adic. -/
-instance isLocallyWeaklyAdic_completionAlongSubspace {S : Scheme.{u}}
-    {X Z : AlgebraicSpace S} (i : Z ⟶ X) [IsClosedImmersion i] :
-    FormalAlgebraicSpace.IsLocallyWeaklyAdic (completionAlongSubspace i) :=
-  sorry
-
-/-- The formal completion along a closed immersion of finite presentation is
-locally adic*. -/
-instance isLocallyAdicStar_completionAlongSubspace {S : Scheme.{u}}
-    {X Z : AlgebraicSpace S} (i : Z ⟶ X) [IsClosedImmersion i]
-    [FinitePresentation i] :
-    FormalAlgebraicSpace.IsLocallyAdicStar (completionAlongSubspace i) :=
-  sorry
-
-/-- The formal completion of a locally Noetherian algebraic space along a
-closed subspace is locally Noetherian. -/
-instance isLocallyNoetherian_completionAlongSubspace {S : Scheme.{u}}
-    {X Z : AlgebraicSpace S} [IsLocallyNoetherian X] (i : Z ⟶ X)
-    [IsClosedImmersion i] :
-    FormalAlgebraicSpace.IsLocallyNoetherian (completionAlongSubspace i) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

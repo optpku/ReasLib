@@ -21,17 +21,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- A reduced scheme with finitely many irreducible components is germ-injective. -/
-@[stacks 0BX3]
-theorem Scheme.isGermInjective_of_isReduced_of_finite_irreducibleComponents
-    (X : Scheme.{u}) [IsReduced X] [Finite (irreducibleComponents X)] :
-    X.IsGermInjective := sorry
-
-/-- Germ injectivity is inferred for a reduced scheme with finitely many irreducible
-components. -/
-instance (priority := 100) instIsGermInjectiveOfIsReducedOfFiniteIrreducibleComponents
-    {X : Scheme.{u}} [IsReduced X] [Finite (irreducibleComponents X)] :
-    X.IsGermInjective :=
-  Scheme.isGermInjective_of_isReduced_of_finite_irreducibleComponents X
-
 end AlgebraicGeometry

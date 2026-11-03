@@ -22,18 +22,3 @@ open DerivedCategory.TStructure
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.isMPseudoCoherent_iff_boundedAbove_and_cohomology_coherent_ge :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsNoetherian X] (E : DerivedQCoh X) (m : ℤ),
-      IsMPseudoCoherent X E.obj m ↔
-        (t.minus : ObjectProperty (ModuleDerived X)) E.obj ∧
-          ∀ i : ℤ, m ≤ i →
-            ((DerivedCategory.homologyFunctor (Modules X) i).obj E.obj).IsCoherent)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.isPseudoCoherent_iff_boundedAbove_and_cohomology_coherent :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsNoetherian X] (E : DerivedQCoh X),
-      IsPseudoCoherent X E.obj ↔
-        (t.minus : ObjectProperty (ModuleDerived X)) E.obj ∧
-          DerivedCategory.cohomologyIn
-            (SheafOfModules.isCoherent (structureSheaf X)) E.obj)

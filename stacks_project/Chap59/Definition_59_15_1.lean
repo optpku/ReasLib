@@ -20,9 +20,3 @@ refinement over every affine open of `T`.
   {T : AlgebraicGeometry.Scheme.{u}} → {ι : Type v} →
     (ι → CategoryTheory.Over T) → Prop)
 
-#check (AlgebraicGeometry.fpqcCovering_iff_flat_and_hasAffineRefinement :
-  {T : AlgebraicGeometry.Scheme.{u}} → {ι : Type v} →
-    (family : ι → CategoryTheory.Over T) →
-      AlgebraicGeometry.Scheme.FpqcCovering family ↔
-        (∀ i : ι, AlgebraicGeometry.Flat (family i).hom) ∧
-          AlgebraicGeometry.HasAffineRefinement family)

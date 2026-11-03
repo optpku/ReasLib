@@ -33,8 +33,6 @@ variable [Algebra K L] [Algebra K M] [Algebra L M] [IsScalarTower K L M]
 
 /- Lemma 15.34.2 (1), tag `07E2`: the left edge
 `M ⊗[L] H1Cotangent K L ⟶ H1Cotangent K M` is injective. -/
-@[stacks 07E2 "Lemma 15.34.2 (1)"]
-#check @H1Cotangent.liftBaseChange_map_injective
 
 /- Lemma 15.34.2 (2), tag `07E2`:
 `H1Cotangent K M ⟶ H1Cotangent L M ⟶ M ⊗[L] Ω[L⁄K]` is exact. -/

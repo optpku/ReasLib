@@ -21,5 +21,4 @@ directly.
 @[expose] public section
 
 /- Lemma 15.11.8: an integral extension of a henselian pair is henselian for the extended ideal. -/
-@[stacks 09XK]
-#check @ideal_map_henselianRing_of_isIntegral
+

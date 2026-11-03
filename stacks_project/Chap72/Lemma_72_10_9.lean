@@ -29,11 +29,4 @@ algebraic spaces over `k`. If `Y` is locally quasi-finite over `k` so is `X`.
 
 Stacks locally quasi-finite over `k` means both locally of finite type and
 locally quasi-finite for the canonical structure morphism. -/
-@[stacks 06S1]
-#check (AlgebraicGeometry.AlgebraicSpace.locallyQuasiFinite_over_field_of_mono :
-  ∀ {k : Type u} [Field k]
-    {X Y : AlgebraicSpace (Spec (CommRingCat.of k))} (f : X ⟶ Y) [Mono f]
-    [LocallyOfFiniteType (SchemeRealization.toBase Y)]
-    [LocallyQuasiFinite (SchemeRealization.toBase Y)],
-    LocallyOfFiniteType (SchemeRealization.toBase X) ∧
-      LocallyQuasiFinite (SchemeRealization.toBase X))
+

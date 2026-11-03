@@ -63,36 +63,11 @@ class SerreConditionS (k : ℕ) : Prop extends Module.Finite R M where
 
 namespace SerreConditionS
 
-/-- A module satisfying `(S_k)` also satisfies `(S_l)` for every `l ≤ k`. -/
-theorem of_le {k l : ℕ} (h : Module.SerreConditionS R M k) (hlk : l ≤ k) :
-    Module.SerreConditionS R M l := sorry
-
-/-- Serre's condition `(S_k)` is invariant under linear equivalence. -/
-theorem of_linearEquiv {N : Type*} [AddCommGroup N] [Module R N] {k : ℕ}
-    (e : M ≃ₗ[R] N) [hM : Module.SerreConditionS R M k] :
-    Module.SerreConditionS R N k := sorry
-
 end SerreConditionS
-
-/-- For a finite module, the Serre condition is exactly its primewise local-depth bound. -/
-theorem serreConditionS_iff [Module.Finite R M] {k : ℕ} :
-    SerreConditionS R M k ↔
-      ∀ p : PrimeSpectrum R,
-        WithBot.some
-            (moduleDepth (Localization.AtPrime p.asIdeal)
-              (LocalizedModule.AtPrime p.asIdeal M) : ℕ∞) ≥
-          min (k : WithBot ℕ∞)
-            (_root_.Module.supportDim (Localization.AtPrime p.asIdeal)
-              (LocalizedModule.AtPrime p.asIdeal M)) := sorry
 
 end Module
 
 namespace LinearEquiv
-
-/-- Linearly equivalent modules satisfy the same Serre condition `(S_k)`. -/
-theorem serreConditionS_iff {N : Type*} [AddCommGroup N] [Module R N] {k : ℕ}
-    (e : M ≃ₗ[R] N) :
-    Module.SerreConditionS R M k ↔ Module.SerreConditionS R N k := sorry
 
 end LinearEquiv
 
@@ -110,31 +85,11 @@ of `R_𝔭` is at least `min(k, dim(R_𝔭))`. -/
 @[stacks 031P]
 class SerreConditionS (k : ℕ) : Prop extends IsNoetherianRing R, Module.SerreConditionS R R k
 
-/-- The ring Serre condition `(R_k)` is exactly Noetherianity together with regularity of all
-prime localizations of height at most `k`. -/
-theorem serreConditionR_iff {k : ℕ} :
-    SerreConditionR R k ↔
-      IsNoetherianRing R ∧
-        ∀ p : PrimeSpectrum R,
-          Ideal.height p.asIdeal ≤ k → IsRegularLocalRing (Localization.AtPrime p.asIdeal) := sorry
-
-/-- The ring Serre condition `(S_k)` is the self-module condition together with Noetherianity. -/
-theorem serreConditionS_iff {k : ℕ} :
-    SerreConditionS R k ↔ IsNoetherianRing R ∧ Module.SerreConditionS R R k := sorry
-
 namespace SerreConditionR
-
-/-- A ring satisfying `(R_k)` also satisfies `(R_l)` for every `l ≤ k`. -/
-theorem of_le {k l : ℕ} (h : SerreConditionR R k) (hlk : l ≤ k) :
-    SerreConditionR R l := sorry
 
 end SerreConditionR
 
 namespace SerreConditionS
-
-/-- A ring satisfying `(S_k)` also satisfies `(S_l)` for every `l ≤ k`. -/
-theorem of_le {k l : ℕ} (h : SerreConditionS R k) (hlk : l ≤ k) :
-    SerreConditionS R l := sorry
 
 /-- The ring-theoretic depth bound recovered from the self-module owner. -/
 theorem moduleDepth_localizationAtPrime_ge_min {k : ℕ} (h : SerreConditionS R k)

@@ -29,10 +29,6 @@ namespace Over
 
 variable {C : Type u} [Category.{v} C]
 
-/-- A slice category has all finite limits whenever the ambient category has pullbacks. -/
-instance instHasFiniteLimitsOfHasPullbacks [HasPullbacks C] (X : C) :
-    HasFiniteLimits (Over X) := sorry
-
 end Over
 
 end CategoryTheory

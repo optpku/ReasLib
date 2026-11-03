@@ -24,10 +24,4 @@ universe u
 
 /- Lemma 97.9.2. For a finite locally free morphism `Z ⟶ U` and an étale morphism
 `W ⟶ Z`, the section functor is an algebraic space étale over `U`. -/
-@[stacks 05XR] #check
-  (AlgebraicGeometry.AlgebraicSpace.SpaceOfSections.isAlgebraicSpace_etale :
-    ∀ {U Z : Scheme.{u}} {W : AlgebraicSpace U} (π : Z ⟶ U)
-      (f : W ⟶ ofOver (Over.mk π)) [IsFiniteLocallyFree π] [Etale f],
-      IsAlgebraicSpace (SpaceOfSections.functor π f) ∧
-        Etale (SchemeRealization.toBase (SpaceOfSections.space π f)))
 

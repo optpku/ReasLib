@@ -57,12 +57,6 @@ def IsAssociative : Prop :=
         whiskerLeft (fInv ψ).mapDerivedCategory
           (derivedInverseImageCompIso J fInv φ χ (compIso φ χ)).hom
 
-/-- Coherence of the abelian inverse images passes to their canonical exact
-derived functors. -/
-theorem isAssociative_of_context
-    (context : IsInverseImageContext J fInv compIso) :
-    IsAssociative J fInv compIso := sorry
-
 /-- The pullback of `α` along a 2-face `δ i`, as a morphism in `D(C_2)`. -/
 def facePullback (i : Fin 3)
     {K0 : DerivedCategory (Sheaf (J ⦋0⦌) AddCommGrpCat.{w})}
@@ -204,69 +198,6 @@ theorem ofCocycleTransitionIso_hom
             (SimplexCategory.δ (0 : Fin 2) ≫ Sheaf.edgeOp φ)
             (Sheaf.vertexOp n)))).app K0).hom :=
   rfl
-
-/-- The edge-pullback transitions satisfy composition whenever the comparison
-family is associative and the coface isomorphism satisfies the degree-two cocycle. -/
-theorem ofCocycle_map_comp (hassoc : IsAssociative J fInv compIso)
-    (K0 : DerivedCategory (Sheaf (J ⦋0⦌) AddCommGrpCat.{w}))
-    (α : (fInv (SimplexCategory.δ (1 : Fin 2))).mapDerivedCategory.obj K0 ≅
-      (fInv (SimplexCategory.δ (0 : Fin 2))).mapDerivedCategory.obj K0)
-    (h : cocycleLeft J fInv compIso α = cocycleRight J fInv compIso α)
-    {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n) :
-    (ofCocycleTransitionIso J fInv compIso K0 α (ψ ≫ φ)).hom =
-      (derivedInverseImageCompIso J fInv ψ φ (compIso ψ φ)).hom.app
-          (ofCocycleObj J fInv K0 l) ≫
-        (fInv φ).mapDerivedCategory.map
-          (ofCocycleTransitionIso J fInv compIso K0 α ψ).hom ≫
-        (ofCocycleTransitionIso J fInv compIso K0 α φ).hom := sorry
-
-/-- A degree-zero derived abelian sheaf and a coface cocycle determine a simplicial
-system whose objects are the last-vertex inverse images and whose transitions are
-edge-pullbacks of the coface isomorphism. -/
-def ofCocycle [IsInverseImageContext J fInv compIso]
-    (hassoc : IsAssociative J fInv compIso)
-    (K0 : DerivedCategory (Sheaf (J ⦋0⦌) AddCommGrpCat.{w}))
-    (α : (fInv (SimplexCategory.δ (1 : Fin 2))).mapDerivedCategory.obj K0 ≅
-      (fInv (SimplexCategory.δ (0 : Fin 2))).mapDerivedCategory.obj K0)
-    (h : cocycleLeft J fInv compIso α = cocycleRight J fInv compIso α) :
-    DerivedSystem J fInv compIso :=
-  DerivedSystem.of inferInstance (ofCocycleObj J fInv K0)
-    (fun φ ↦ (ofCocycleTransitionIso J fInv compIso K0 α φ).hom)
-    (ofCocycle_map_comp J fInv compIso hassoc K0 α h)
-
-/-- The object of the cocycle system in each degree is its last-vertex inverse image. -/
-theorem ofCocycle_obj [IsInverseImageContext J fInv compIso]
-    (hassoc : IsAssociative J fInv compIso)
-    (K0 : DerivedCategory (Sheaf (J ⦋0⦌) AddCommGrpCat.{w}))
-    (α : (fInv (SimplexCategory.δ (1 : Fin 2))).mapDerivedCategory.obj K0 ≅
-      (fInv (SimplexCategory.δ (0 : Fin 2))).mapDerivedCategory.obj K0)
-    (h : cocycleLeft J fInv compIso α = cocycleRight J fInv compIso α)
-    (n : SimplexCategory) :
-    (ofCocycle J fInv compIso hassoc K0 α h).obj n = ofCocycleObj J fInv K0 n := rfl
-
-/-- The transition of the cocycle system is the explicitly constructed edge-pullback map. -/
-theorem ofCocycle_map [IsInverseImageContext J fInv compIso]
-    (hassoc : IsAssociative J fInv compIso)
-    (K0 : DerivedCategory (Sheaf (J ⦋0⦌) AddCommGrpCat.{w}))
-    (α : (fInv (SimplexCategory.δ (1 : Fin 2))).mapDerivedCategory.obj K0 ≅
-      (fInv (SimplexCategory.δ (0 : Fin 2))).mapDerivedCategory.obj K0)
-    (h : cocycleLeft J fInv compIso α = cocycleRight J fInv compIso α)
-    {m n : SimplexCategory} (φ : m ⟶ n) :
-    (ofCocycle J fInv compIso hassoc K0 α h).map φ =
-      (ofCocycleTransitionIso J fInv compIso K0 α φ).hom := rfl
-
-/-- The system associated to a coface cocycle is cartesian, since every transition
-is the forward map of its edge-pullback isomorphism. -/
-theorem ofCocycle_isCartesian [IsInverseImageContext J fInv compIso]
-    (hassoc : IsAssociative J fInv compIso)
-    (K0 : DerivedCategory (Sheaf (J ⦋0⦌) AddCommGrpCat.{w}))
-    (α : (fInv (SimplexCategory.δ (1 : Fin 2))).mapDerivedCategory.obj K0 ≅
-      (fInv (SimplexCategory.δ (0 : Fin 2))).mapDerivedCategory.obj K0)
-    (h : cocycleLeft J fInv compIso α = cocycleRight J fInv compIso α) :
-    IsCartesian (ofCocycle J fInv compIso hassoc K0 α h) := by
-  intro m n φ
-  change IsIso (ofCocycleTransitionIso J fInv compIso K0 α φ).hom
-  infer_instance
 
 end DerivedSystem
 

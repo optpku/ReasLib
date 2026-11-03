@@ -18,12 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.FiniteType
 
-/-- Local finite-type quasi-finiteness of scheme morphisms is local on the source for the
-étale precoverage. -/
-theorem locallyQuasiFiniteIsLocalAtSourceEtale :
-    CategoryTheory.MorphismProperty.IsLocalAtSource
-      ((@AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.LocallyQuasiFinite) :
-        CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.etalePrecoverage := sorry
-
 end AlgebraicGeometry.Scheme.Hom.FiniteType

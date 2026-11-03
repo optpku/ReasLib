@@ -28,10 +28,6 @@ namespace FormalCoproduct
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Formal coproducts inherit equalizers from their component category. -/
-instance instHasEqualizers [HasEqualizers C] :
-    HasEqualizers (FormalCoproduct.{w} C) := sorry
-
 end FormalCoproduct
 end Limits
 

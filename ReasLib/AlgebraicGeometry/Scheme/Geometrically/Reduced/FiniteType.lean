@@ -28,17 +28,6 @@ variable {k : Type u} [Field k]
 
 namespace geometricallyReduced
 
-/-- A scheme locally of finite type over a field with finitely many irreducible
-components becomes geometrically reduced after reduction and a suitable finite
-purely inseparable extension of the base field. -/
-@[stacks 04KT]
-theorem exists_finitePurelyInseparableExtension
-    (X : SchemeOverField k) [LocallyOfFiniteType X.hom]
-    [Finite (irreducibleComponents X.left)] :
-    ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k')
-      (_ : FiniteDimensional k k') (_ : IsPurelyInseparable k k'),
-      geometricallyReduced (FieldExtension.Reduced.baseChange k k' X) := sorry
-
 end geometricallyReduced
 
 end AlgebraicGeometry.SchemeOverField

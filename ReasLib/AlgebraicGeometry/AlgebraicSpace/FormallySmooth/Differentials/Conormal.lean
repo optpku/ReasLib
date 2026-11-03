@@ -30,21 +30,9 @@ namespace Differentials
 
 variable {S : Scheme.{u}} {B X Z Z' : AlgebraicSpace S}
 variable (i : Z ⟶ Z') (h' : Z' ⟶ X) (h : Z ⟶ X) (f : X ⟶ B)
-variable [IsUniversalFirstOrder i h'] [FormallyUnramified h]
+variable  [FormallyUnramified h]
 variable [FormallySmooth (h ≫ f)]
 variable (w : i ≫ h' = h)
-
-/-- For a formally unramified morphism `h : Z ⟶ X` of algebraic spaces over `B`,
-formal smoothness of `Z` over `B` makes the canonical conormal sequence,
-presented by a universal first-order thickening, short exact. -/
-@[stacks 06BJ]
-theorem shortExact_of_formallySmooth :
-    (complex i h' h f w).ShortExact := sorry
-
-/-- For a formally unramified morphism `h : Z ⟶ X` with `Z` formally smooth
-over `B`, the canonical conormal map `C_{Z/X} ⟶ h^* Ω_{X/B}` is a
-monomorphism. -/
-instance mono_conormalMap : Mono (conormalMap i h' h f w) := sorry
 
 end Differentials
 end AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder

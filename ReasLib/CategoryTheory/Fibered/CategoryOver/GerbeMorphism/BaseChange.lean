@@ -40,27 +40,6 @@ namespace FiberedCategoryOver.Hom.IsGerbeMorphism
 variable {J : GrothendieckTopology C}
 variable {X Y Y' : FiberedCategoryOver.{u, v, w, vS} C}
 
-/-- Gerbe morphisms of fibred categories are stable under an arbitrary bilimit
-pseudopullback. -/
-@[stacks 06P3 "base change of gerbe morphisms of fibred categories"]
-theorem baseChange
-    {F : X ⟶ Y} {G : Y' ⟶ Y}
-    (S : Bicategory.PseudoPullbackCone F G) [S.IsBilimit]
-    (hF : IsGerbeMorphism J F) :
-    IsGerbeMorphism J S.snd := sorry
-
-/-- A morphism of fibred categories with groupoid-fibred target is a gerbe morphism when this
-holds after a bilimit pseudopullback along a locally essentially surjective morphism.  No stack
-condition or groupoid condition on the source, base-change source, or pullback apex is needed. -/
-@[stacks 06P4 "detecting gerbe morphisms after base change"]
-theorem ofBaseChange
-    {F : X ⟶ Y} {G : Y' ⟶ Y}
-    (S : Bicategory.PseudoPullbackCone F G) [S.IsBilimit]
-    [Functor.IsFibered.InGroupoids Y.p]
-    (hG : FiberedCategoryOver.Hom.LocallyEssentiallySurjective J G)
-    (hSsnd : IsGerbeMorphism J S.snd) :
-    IsGerbeMorphism J F := sorry
-
 end FiberedCategoryOver.Hom.IsGerbeMorphism
 
 end CategoryTheory

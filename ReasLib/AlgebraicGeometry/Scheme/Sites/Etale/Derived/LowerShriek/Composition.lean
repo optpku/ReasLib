@@ -65,27 +65,6 @@ variable [HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [HasDerivedCategory (Sheaf Z.smallEtaleTopology (ModuleCat.{u} Λ))]
 
-/-- Derived compact-support identification
-`f_! ⋙ g_! ≅ (f ≫ g)_!` on `D(-, Λ)`. -/
-def lowerShriekModuleDerivedCompIso :
-    lowerShriekModuleDerived f Λ ⋙ lowerShriekModuleDerived g Λ ≅
-      lowerShriekModuleDerived (f ≫ g) Λ :=
-  (ExactFunctor.MapDerivedCategory.compFunctorIso
-      (ExactFunctor.of (lowerShriekModule f Λ))
-      (ExactFunctor.of (lowerShriekModule g Λ))).symm ≪≫
-    Functor.MapDerivedCategory.functorIso (lowerShriekModuleCompIso f g Λ)
-
-/-- The forward map of `lowerShriekModuleDerivedCompIso` is the exact-derived
-composition comparison conjugated by `mapDerivedCategory` of
-`lowerShriekModuleCompIso`. -/
-theorem lowerShriekModuleDerivedCompIso_hom :
-    (lowerShriekModuleDerivedCompIso f g Λ).hom =
-      (ExactFunctor.MapDerivedCategory.compFunctorIso
-          (ExactFunctor.of (lowerShriekModule f Λ))
-          (ExactFunctor.of (lowerShriekModule g Λ))).symm.hom ≫
-        (Functor.MapDerivedCategory.functorIso
-          (lowerShriekModuleCompIso f g Λ)).hom := sorry
-
 end AlgebraicGeometry.Scheme.Etale
 
 end

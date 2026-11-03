@@ -25,5 +25,4 @@ variable (ℱ : SheafOfModules (CategoryTheory.Sheaf.ringSheafOfComm
 /- Lemma 6.30.12: the canonical extension of a module sheaf on a topological basis carries a
 module structure over the extension of the ring sheaf, agreeing with the original action on basis
 opens. -/
-@[stacks 009T]
-#check (BasisSiteSheaf.extendModuleOfComm_of_isBasis hB 𝒪 ℱ)
+

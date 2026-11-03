@@ -29,15 +29,4 @@ namespace AlgebraicGeometry.Scheme.Hom.CyclesOnFibers
 
 variable {X Y : Scheme.{u}} {f : X ⟶ Y} [LocallyOfFiniteType f] {r : ℤ}
 
-#check (AlgebraicGeometry.Scheme.Hom.CyclesOnFibers.restrict :
-  (α : CyclesOnFibers f r) → (U : X.Opens) → (V : Y.Opens) →
-    (hUV : U ≤ f ⁻¹ᵁ V) → CyclesOnFibers (f.resLE V U hUV) r)
-
-#check (AlgebraicGeometry.Scheme.Hom.CyclesOnFibers.restrict_apply :
-  ∀ (α : CyclesOnFibers f r) (U : X.Opens) (V : Y.Opens)
-    (hUV : U ≤ f ⁻¹ᵁ V) (v : V.toScheme) (x : (f.resLE V U hUV).fiber v),
-    toAlgebraicCycle (restrict α U V hUV) v x =
-      toAlgebraicCycle α (V.ι v)
-        (fiberMap (f.resLE V U hUV) U.ι V.ι f ⟨(resLE_comp_ι f hUV).symm⟩ v x))
-
 end AlgebraicGeometry.Scheme.Hom.CyclesOnFibers

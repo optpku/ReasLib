@@ -28,13 +28,3 @@ give an unbounded right derived functor, termwise computation on acyclic complex
 replacements, truncation comparison isomorphisms, and cohomological amplitude `[0, n - 1]`.
 -/
 
-@[stacks 07K7] #check @Functor.RightAcyclic.Unbounded.everywhereDefined_of_vanishes
-#check @Functor.RightAcyclic.Unbounded.Termwise.computesAt
-#check @Functor.RightAcyclic.Unbounded.Termwise.existsQuasiIsoTo
-#check @Functor.RightDerived.Homotopy.TruncLE.homologyMap_isIso
-#check @Functor.RightDerived.Homotopy.TruncLE.homologyIso
-#check @Functor.RightAcyclic.Unbounded.Vanishes.TruncGE.homologyMap_isIso
-#check @Functor.RightAcyclic.Unbounded.Vanishes.TruncGE.homologyIso
-#check @Functor.RightDerived.Homotopy.mapsGE
-#check @Functor.RightAcyclic.Unbounded.Vanishes.mapsLE
-#check @Functor.RightAcyclic.Unbounded.Vanishes.hasAmplitude

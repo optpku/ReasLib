@@ -36,26 +36,6 @@ variable [HasPullbacks C] [HasEqualizers C]
 variable [PreservesLimitsOfShape WalkingCospan u]
 variable [PreservesLimitsOfShape WalkingParallelPair u]
 
-/-- Inverse image along `u` as the pseudofunctor selected by a coherent global choice. -/
-@[stacks 04WS "inverse-image pseudofunctor"]
-noncomputable def pseudofunctor
-    (h : CoherentPseudofunctorChoice (J := J) (K := K) u) :
-    Pseudofunctor
-      (StackOver.{uC, vC,
-        max w₀ (max uC (max uD (max vC vD))),
-        max w₁ (max w₀ (max uC (max uD (max vC vD))))} J)
-      (StackOver.{uD, vD,
-        max w₀ (max uC (max uD (max vC vD))),
-        max w₁ (max w₀ (max uC (max uD (max vC vD))))} K) where
-  toPrelaxFunctor := h.toChoice.prelax
-  mapId := h.mapId
-  mapComp := h.mapComp
-  map₂_whisker_left := h.map₂_whisker_left
-  map₂_whisker_right := h.map₂_whisker_right
-  map₂_associator := h.map₂_associator
-  map₂_left_unitor := h.map₂_left_unitor
-  map₂_right_unitor := h.map₂_right_unitor
-
 -- Data audit: the definition only packages the explicitly supplied choice and coherence fields.
 
 end StackOver.InverseImage

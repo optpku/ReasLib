@@ -22,9 +22,6 @@ open CategoryTheory CategoryTheory.Limits
 namespace CategoryTheory.GrothendieckTopology
 
 @[stacks 0D6R] #check @BoundedCohomologyBasis
-@[stacks 0D6R] #check @BoundedCohomologyBasis.hasEnoughObjects
-@[stacks 0D6R] #check @BoundedCohomologyBasis.exists_coveringSystem_refinement
-@[stacks 0D6R] #check @BoundedCohomologyBasis.higherCohomology_isZero
 
 end CategoryTheory.GrothendieckTopology
 

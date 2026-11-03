@@ -22,5 +22,4 @@ variable [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))]
 
 /- Remark 38.9.4: if R → S is smooth with geometrically integral fibres,
 then S is projective as an R-module. -/
-@[stacks 05FU] #check
-  (Module.Projective.ofGeometricallyIntegralOfFinitePresentation : Module.Projective R S)
+

@@ -31,34 +31,8 @@ variable {C : Type u₁} {D : Type u₂} {E : Type u₃}
 
 namespace iso
 
-/-- Naturality of the forward comparison isomorphism for a localization lifting. -/
-@[reassoc (attr := simp), stacks 05SE "forward localization-lifting computation"]
-theorem hom_naturality {L : C ⥤ D} {W : MorphismProperty C}
-    {F : C ⥤ E} {F' : D ⥤ E} [Localization.Lifting L W F F']
-    {X Y : C} (f : X ⟶ Y) :
-    F'.map (L.map f) ≫ (Localization.Lifting.iso L W F F').hom.app Y =
-      (Localization.Lifting.iso L W F F').hom.app X ≫ F.map f := sorry
-
-/-- Naturality of the inverse comparison isomorphism for a localization lifting. -/
-@[reassoc (attr := simp), stacks 05SE "inverse localization-lifting computation"]
-theorem inv_naturality {L : C ⥤ D} {W : MorphismProperty C}
-    {F : C ⥤ E} {F' : D ⥤ E} [Localization.Lifting L W F F']
-    {X Y : C} (f : X ⟶ Y) :
-    F.map f ≫ (Localization.Lifting.iso L W F F').inv.app Y =
-      (Localization.Lifting.iso L W F F').inv.app X ≫ F'.map (L.map f) := sorry
-
 end iso
 
-/-- A lifted functor maps a morphism from the localization functor by conjugating its original
-image with the canonical lifting comparison. -/
-@[reassoc, stacks 05SE "map computation for a localization lifting"]
-theorem map_localization {L : C ⥤ D} {W : MorphismProperty C}
-    {F : C ⥤ E} {F' : D ⥤ E} [Localization.Lifting L W F F']
-    {X Y : C} (f : X ⟶ Y) :
-    F'.map (L.map f) =
-      (iso L W F F').hom.app X ≫ F.map f ≫ (iso L W F F').inv.app Y := sorry
-
 end Localization.Lifting
-
 
 end CategoryTheory

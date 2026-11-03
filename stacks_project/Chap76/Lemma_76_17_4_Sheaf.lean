@@ -25,8 +25,4 @@ universe u
 variable {S : Scheme.{u}} {B X X' Y Y' : AlgebraicSpace S}
 variable (sX' : X' ⟶ B) (sY' : Y' ⟶ B)
 variable (iX : X ⟶ X') (iY : Y ⟶ Y') (a : X ⟶ Y)
-variable [IsFirstOrderThickening iX] [IsFirstOrderThickening iY]
-variable (A : (Modules.pullback a).obj (Hom.conormalSheaf iY) ⟶ Hom.conormalSheaf iX)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.Deformation.sectionsSheaf sX' sY' iX iY a A :
-  Sheaf (spacesEtaleTopology X') (Type (u + 1)))

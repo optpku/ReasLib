@@ -30,12 +30,4 @@ quasi-compact and quasi-separated, `U` is quasi-compact, `f : X ⟶ B` is proper
 and `f⁻¹(U) ⟶ U` is an isomorphism. Then there exists a `U`-admissible blowup
 `B' ⟶ B` which dominates `X`, i.e. such that there exists a factorization
 `B' ⟶ X ⟶ B` of the blowup morphism. -/
-@[stacks 087G] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_isAdmissibleBlowup_dominating :
-    ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-      [IsQuasiCompact B] [IsAbsolutelyQuasiSeparated B]
-      (f : X ⟶ B) [Proper f]
-      (U : OpenSubspace B) [IsQuasiCompact U.X]
-      [IsIso (pullback.snd f U.ι)],
-    ∃ (B' : AlgebraicSpace S) (b : B' ⟶ B) (g : B' ⟶ X),
-      IsAdmissibleBlowup U b ∧ g ≫ f = b)
+

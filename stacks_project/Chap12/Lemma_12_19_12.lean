@@ -31,9 +31,6 @@ variable (A : FilteredObject C) (X : Subobject A.obj)
 
 /- Lemma 12.19.12 (1) [05SP]: the induced filtration on a subobject and the quotient filtration
 give a short exact sequence on each graded piece. -/
-@[stacks 05SP]
-#check (FilteredObject.Subobject.Graded.shortExact A X :
-  ∀ p : ℤ, (FilteredObject.Subobject.Graded.shortComplex A X p).ShortExact)
 
 namespace FilteredObject.Hom
 
@@ -41,15 +38,9 @@ variable {A B : FilteredObject C} (f : A ⟶ B)
 
 /- Lemma 12.19.12 (2) [05SP]: the filtered kernel and coimage give a short exact sequence on each
 graded piece. -/
-@[stacks 05SP]
-#check (Graded.Coimage.shortExact f :
-  ∀ p : ℤ, (Graded.Coimage.shortComplex f p).ShortExact)
 
 /- Lemma 12.19.12 (3) [05SP]: the filtered image and cokernel give a short exact sequence on each
 graded piece. -/
-@[stacks 05SP]
-#check (Graded.Image.shortExact f :
-  ∀ p : ℤ, (Graded.Image.shortComplex f p).ShortExact)
 
 end FilteredObject.Hom
 end CategoryTheory

@@ -44,15 +44,6 @@ def shortComplex : ShortComplex (ModuleCat ℤ) :=
     (LinearMap.range (Algebra.linearMap ℤ AwayTwoThree)).mkQ
     (LinearMap.range_mkQ_comp (Algebra.linearMap ℤ AwayTwoThree))
 
-/-- The structure-map sequence for `AwayTwoThree` is short exact. -/
-theorem shortExact : shortComplex.ShortExact := sorry
-
-/-- The structure-map sequence for `AwayTwoThree` does not split over `ℤ`. -/
-theorem not_splitting : ¬ Nonempty shortComplex.Splitting := sorry
-
-/-- `AwayTwoThree` is faithfully flat as a `ℤ`-module. -/
-instance instFaithfullyFlat : Module.FaithfullyFlat ℤ AwayTwoThree := sorry
-
 /-- The scalar extension of the structure-map short complex to `AwayTwoThree`. -/
 def baseChange : ShortComplex (ModuleCat AwayTwoThree) :=
   shortComplex.map (ModuleCat.extendScalars (algebraMap ℤ AwayTwoThree))
@@ -62,21 +53,6 @@ def retraction :
     AwayTwoThree ⊗[ℤ] AwayTwoThree →ₗ[AwayTwoThree] AwayTwoThree ⊗[ℤ] ℤ :=
   (TensorProduct.AlgebraTensorModule.rid ℤ AwayTwoThree AwayTwoThree).symm.toLinearMap.comp
     (Algebra.TensorProduct.lmul'' ℤ).toLinearMap
-
-/-- The retraction sends a tensor-square element to its product tensored with `1`. -/
-theorem retraction_apply (z : AwayTwoThree ⊗[ℤ] AwayTwoThree) :
-    retraction z = (Algebra.TensorProduct.lmul'' ℤ).toLinearMap z ⊗ₜ (1 : ℤ) := sorry
-
-/-- The retraction is a left inverse to the base-changed structure map. -/
-theorem retraction_comp_baseChange :
-    retraction.comp (LinearMap.baseChange AwayTwoThree (Algebra.linearMap ℤ AwayTwoThree)) =
-      (LinearMap.id : AwayTwoThree ⊗[ℤ] ℤ →ₗ[AwayTwoThree] AwayTwoThree ⊗[ℤ] ℤ) := sorry
-
-/-- The scalar-extended short complex is short exact. -/
-theorem baseChange_shortExact : baseChange.ShortExact := sorry
-
-/-- The scalar-extended short exact sequence admits a splitting. -/
-theorem baseChange_splits : Nonempty baseChange.Splitting := sorry
 
 end AwayTwoThree
 end Int

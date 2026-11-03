@@ -34,20 +34,6 @@ noncomputable def baseChangeSquare (P : MorphismProperty Scheme.{u})
       (pushout.condition : i ≫ pushout.inl i j = j ≫ pushout.inr i j) ≪≫
     MorphismProperty.Over.pullbackComp j (pushout.inr i j)
 
-/-- The first leg of `baseChangeSquare P i j` is restriction to `X`. -/
-theorem baseChangeSquare_fst (P : MorphismProperty Scheme.{u})
-    [P.IsStableUnderBaseChange] {Z X Y : Scheme.{u}} (i : Z ⟶ X) (j : Z ⟶ Y)
-    [HasPushout i j] :
-    (baseChangeSquare P i j).fst =
-      MorphismProperty.Over.pullback P ⊤ (pushout.inl i j) := sorry
-
-/-- The second leg of `baseChangeSquare P i j` is restriction to `Y`. -/
-theorem baseChangeSquare_snd (P : MorphismProperty Scheme.{u})
-    [P.IsStableUnderBaseChange] {Z X Y : Scheme.{u}} (i : Z ⟶ X) (j : Z ⟶ Y)
-    [HasPushout i j] :
-    (baseChangeSquare P i j).snd =
-      MorphismProperty.Over.pullback P ⊤ (pushout.inr i j) := sorry
-
 /-- Restriction from objects over a pushout to compatible objects over its two components. -/
 noncomputable def baseChange (P : MorphismProperty Scheme.{u})
     [P.IsStableUnderBaseChange] {Z X Y : Scheme.{u}} (i : Z ⟶ X) (j : Z ⟶ Y)
@@ -56,26 +42,5 @@ noncomputable def baseChange (P : MorphismProperty Scheme.{u})
       CategoricalPullback (MorphismProperty.Over.pullback P ⊤ i)
         (MorphismProperty.Over.pullback P ⊤ j) :=
   (baseChangeSquare P i j).comparison
-
-/-- The first component of `baseChange P i j` is restriction along the first coprojection. -/
-theorem baseChange_obj_fst (P : MorphismProperty Scheme.{u})
-    [P.IsStableUnderBaseChange] {Z X Y : Scheme.{u}} (i : Z ⟶ X) (j : Z ⟶ Y)
-    [HasPushout i j] (W : P.Over ⊤ (pushout i j)) :
-    ((baseChange P i j).obj W).fst =
-      (MorphismProperty.Over.pullback P ⊤ (pushout.inl i j)).obj W := sorry
-
-/-- The second component of `baseChange P i j` is restriction along the second coprojection. -/
-theorem baseChange_obj_snd (P : MorphismProperty Scheme.{u})
-    [P.IsStableUnderBaseChange] {Z X Y : Scheme.{u}} (i : Z ⟶ X) (j : Z ⟶ Y)
-    [HasPushout i j] (W : P.Over ⊤ (pushout i j)) :
-    ((baseChange P i j).obj W).snd =
-      (MorphismProperty.Over.pullback P ⊤ (pushout.inr i j)).obj W := sorry
-
-/-- The overlap isomorphism of `baseChange P i j` is the canonical comparison from its
-base-change square. -/
-theorem baseChange_obj_iso (P : MorphismProperty Scheme.{u})
-    [P.IsStableUnderBaseChange] {Z X Y : Scheme.{u}} (i : Z ⟶ X) (j : Z ⟶ Y)
-    [HasPushout i j] (W : P.Over ⊤ (pushout i j)) :
-    ((baseChange P i j).obj W).iso = (baseChangeSquare P i j).iso.app W := sorry
 
 end AlgebraicGeometry.Scheme.Pushout

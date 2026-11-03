@@ -31,10 +31,4 @@ structure IsGood (P : LocallyClosedPartition X) : Prop where
   frontier_condition (S T : P.toSet) (hST : ((S : Set X) ∩ closure (T : Set X)).Nonempty) :
     (S : Set X) ⊆ closure (T : Set X)
 
-/-- The frontier-condition characterization of a good locally closed partition. -/
-theorem isGood_iff (P : LocallyClosedPartition X) :
-    P.IsGood ↔
-      ∀ (S T : P.toSet), ((S : Set X) ∩ closure (T : Set X)).Nonempty →
-        (S : Set X) ⊆ closure (T : Set X) := sorry
-
 end LocallyClosedPartition

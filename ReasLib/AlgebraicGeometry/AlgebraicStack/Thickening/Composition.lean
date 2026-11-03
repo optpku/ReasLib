@@ -25,13 +25,6 @@ namespace AlgebraicGeometry.AlgebraicStack
 
 namespace IsThickening
 
-/-- The composite of two thickenings of algebraic stacks is a thickening. -/
-instance comp {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [IsThickening f] [IsThickening g] :
-    IsThickening (f ≫ g) :=
-  sorry
-
 end IsThickening
 
 end AlgebraicGeometry.AlgebraicStack

@@ -98,80 +98,6 @@ noncomputable abbrev map
     U.obj (R₀.obj K) ⟶ R₂.obj (V.obj K) :=
   mapExplicit R₀ R₁ R₂ U₀ U₁ U V₀ V₁ V leftComp rightComp K η₀ η₁
 
-/-- Horizontal composition preserves the objectwise adjunction-transpose characterization of
-base-change morphisms. -/
-@[stacks 0E47 "horizontal composition preserves adjunction mates"]
-theorem map_isMapExplicit
-    (square₀ : U₀ ⋙ L₁ ≅ L₀ ⋙ V₀)
-    (square₁ : U₁ ⋙ L₂ ≅ L₁ ⋙ V₁)
-    (leftComp : U ≅ U₀ ⋙ U₁)
-    (rightComp : V ≅ V₀ ⋙ V₁)
-    (K : X₀)
-    (η₀ : U₀.obj (R₀.obj K) ⟶ R₁.obj (V₀.obj K))
-    (η₁ : U₁.obj (R₁.obj (V₀.obj K)) ⟶ R₂.obj (V₁.obj (V₀.obj K)))
-    (h₀ : IsDerivedBaseChangeMap L₀ L₁ U₀ V₀ R₀ R₁ adj₀ adj₁ square₀ K η₀)
-    (h₁ : IsDerivedBaseChangeMap L₁ L₂ U₁ V₁ R₁ R₂ adj₁ adj₂ square₁
-      (V₀.obj K) η₁) :
-    IsDerivedBaseChangeMap L₀ L₂ U V R₀ R₂ adj₀ adj₂
-      (squareIsoExplicit L₀ L₁ L₂ U₀ U₁ U V₀ V₁ V square₀ square₁ leftComp rightComp) K
-      (mapExplicit R₀ R₁ R₂ U₀ U₁ U V₀ V₁ V leftComp rightComp K η₀ η₁) := sorry
-
-/-- Horizontal composition preserves the objectwise adjunction-transpose characterization of
-base-change morphisms. -/
-@[stacks 0E47 "horizontal composition preserves adjunction mates"]
-theorem map_isMap
-    {L₀ : Y₀ ⥤ X₀} {L₁ : Y₁ ⥤ X₁} {L₂ : Y₂ ⥤ X₂}
-    {R₀ : X₀ ⥤ Y₀} {R₁ : X₁ ⥤ Y₁} {R₂ : X₂ ⥤ Y₂}
-    {U₀ : Y₀ ⥤ Y₁} {U₁ : Y₁ ⥤ Y₂} {U : Y₀ ⥤ Y₂}
-    {V₀ : X₀ ⥤ X₁} {V₁ : X₁ ⥤ X₂} {V : X₀ ⥤ X₂}
-    (adj₀ : L₀ ⊣ R₀) (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
-    (square₀ : U₀ ⋙ L₁ ≅ L₀ ⋙ V₀)
-    (square₁ : U₁ ⋙ L₂ ≅ L₁ ⋙ V₁)
-    (leftComp : U ≅ U₀ ⋙ U₁) (rightComp : V ≅ V₀ ⋙ V₁)
-    (K : X₀)
-    (η₀ : U₀.obj (R₀.obj K) ⟶ R₁.obj (V₀.obj K))
-    (η₁ : U₁.obj (R₁.obj (V₀.obj K)) ⟶ R₂.obj (V₁.obj (V₀.obj K)))
-    (h₀ : IsDerivedBaseChangeMap L₀ L₁ U₀ V₀ R₀ R₁ adj₀ adj₁ square₀ K η₀)
-    (h₁ : IsDerivedBaseChangeMap L₁ L₂ U₁ V₁ R₁ R₂ adj₁ adj₂ square₁
-      (V₀.obj K) η₁) :
-    IsDerivedBaseChangeMap L₀ L₂ U V R₀ R₂ adj₀ adj₂
-      (squareIso square₀ square₁ leftComp rightComp) K
-      (map leftComp rightComp K η₀ η₁) := sorry
-
-/-- The horizontal composite of two canonical objectwise mates is the canonical mate of the
-pasted square. -/
-@[stacks 0E47 "canonical adjunction base-change maps compose horizontally"]
-theorem map_eqExplicit
-    (square₀ : U₀ ⋙ L₁ ≅ L₀ ⋙ V₀)
-    (square₁ : U₁ ⋙ L₂ ≅ L₁ ⋙ V₁)
-    (leftComp : U ≅ U₀ ⋙ U₁)
-    (rightComp : V ≅ V₀ ⋙ V₁)
-    (K : X₀) :
-    mapExplicit R₀ R₁ R₂ U₀ U₁ U V₀ V₁ V leftComp rightComp K
-        (derivedBaseChangeMap L₀ L₁ U₀ V₀ R₀ R₁ adj₀ adj₁ square₀ K)
-        (derivedBaseChangeMap L₁ L₂ U₁ V₁ R₁ R₂ adj₁ adj₂ square₁ (V₀.obj K)) =
-      derivedBaseChangeMap L₀ L₂ U V R₀ R₂ adj₀ adj₂
-        (squareIsoExplicit L₀ L₁ L₂ U₀ U₁ U V₀ V₁ V square₀ square₁ leftComp rightComp) K := sorry
-
-/-- The horizontal composite of two canonical objectwise mates is the canonical mate of the
-pasted square. -/
-@[stacks 0E47 "canonical adjunction base-change maps compose horizontally"]
-theorem map_eq
-    {L₀ : Y₀ ⥤ X₀} {L₁ : Y₁ ⥤ X₁} {L₂ : Y₂ ⥤ X₂}
-    {R₀ : X₀ ⥤ Y₀} {R₁ : X₁ ⥤ Y₁} {R₂ : X₂ ⥤ Y₂}
-    {U₀ : Y₀ ⥤ Y₁} {U₁ : Y₁ ⥤ Y₂} {U : Y₀ ⥤ Y₂}
-    {V₀ : X₀ ⥤ X₁} {V₁ : X₁ ⥤ X₂} {V : X₀ ⥤ X₂}
-    (adj₀ : L₀ ⊣ R₀) (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
-    (square₀ : U₀ ⋙ L₁ ≅ L₀ ⋙ V₀)
-    (square₁ : U₁ ⋙ L₂ ≅ L₁ ⋙ V₁)
-    (leftComp : U ≅ U₀ ⋙ U₁) (rightComp : V ≅ V₀ ⋙ V₁)
-    (K : X₀) :
-    map leftComp rightComp K
-        (derivedBaseChangeMap L₀ L₁ U₀ V₀ R₀ R₁ adj₀ adj₁ square₀ K)
-        (derivedBaseChangeMap L₁ L₂ U₁ V₁ R₁ R₂ adj₁ adj₂ square₁ (V₀.obj K)) =
-      derivedBaseChangeMap L₀ L₂ U V R₀ R₂ adj₀ adj₂
-        (squareIso square₀ square₁ leftComp rightComp) K := sorry
-
 end
 
 end CategoryTheory.DerivedBaseChange.HorizontalComposition
@@ -187,13 +113,5 @@ variable [Category.{vA} A] [Category.{vB} B] [Category.{vC} C]
 variable {G : A ⥤ D} {H : B ⥤ E} {K : C ⥤ F}
 variable {L₁ : A ⥤ B} {R₁ : B ⥤ A} {L₂ : D ⥤ E} {R₂ : E ⥤ D}
   {L₃ : B ⥤ C} {R₃ : C ⥤ B} {L₄ : E ⥤ F} {R₄ : F ⥤ E}
-
-/-- Taking inverse mates sends horizontal composition of right-adjoint squares to vertical
-composition of the corresponding left-adjoint squares. -/
-public theorem mapOfRight_hcomp
-    (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (adj₃ : L₃ ⊣ R₃) (adj₄ : L₄ ⊣ R₄)
-    (alpha : TwoSquare R₁ H G R₂) (beta : TwoSquare R₃ K H R₄) :
-    mapOfRight (adj₁.comp adj₃) (adj₂.comp adj₄) (beta ≫ₕ alpha) =
-      mapOfRight adj₁ adj₂ alpha ≫ᵥ mapOfRight adj₃ adj₄ beta := sorry
 
 end CategoryTheory.DerivedBaseChange

@@ -33,34 +33,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-#check (AlgebraicGeometry.AlgebraicStack.relativeDimensionAt :
-    ∀ {S : Scheme.{u}} {T X : GroupoidsOver S}
-    [AlgebraicStack T] [AlgebraicStack X]
-    [IsLocallyNoetherian T] [IsLocallyNoetherian X]
-    (f : T ⟶ X) [LocallyOfFiniteType f] (t : Points T),
-    EInt)
-
-#check (AlgebraicGeometry.AlgebraicStack.relativeDimensionAt_eq :
-    ∀ {S : Scheme.{u}} {T X : GroupoidsOver S}
-    [AlgebraicStack T] [AlgebraicStack X]
-    [IsLocallyNoetherian T] [IsLocallyNoetherian X]
-    (f : T ⟶ X) [LocallyOfFiniteType f] (t : Points T)
-    (p : FieldValuedPoint X) (hp : Points.mk p = Points.map f t)
-    (c : PseudoPullbackCone f p.hom) [AlgebraicStack c.pt]
-    [IsLocallyNoetherian c.pt] (hc : c.IsBilimit) (tFiber : Points c.pt)
-    (ht : Points.map c.fst tFiber = t),
-    relativeDimensionAt f t = dimensionAt tFiber)
-
-#check (AlgebraicGeometry.AlgebraicStack.relativeDimensionAt_spec :
-    ∀ {S : Scheme.{u}} {T X : GroupoidsOver S}
-    [AlgebraicStack T] [AlgebraicStack X]
-    [IsLocallyNoetherian T] [IsLocallyNoetherian X]
-    (f : T ⟶ X) [LocallyOfFiniteType f] (t : Points T),
-    ∃ (p : FieldValuedPoint X) (c : PseudoPullbackCone f p.hom)
-      (hStack : AlgebraicStack c.pt) (hLN : @IsLocallyNoetherian S c.pt hStack)
-      (hc : c.IsBilimit) (tFiber : @Points S c.pt hStack),
-      Points.mk p = Points.map f t ∧
-        @Points.map S c.pt hStack T inferInstance c.fst tFiber = t ∧
-        relativeDimensionAt f t = @dimensionAt S c.pt hStack hLN tFiber)
-
 end AlgebraicGeometry.AlgebraicStack

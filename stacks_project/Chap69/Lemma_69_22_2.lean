@@ -21,18 +21,4 @@ attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHas
 p ≥ 0 the graded B-module ⨁_{n ≥ 0} H^p(X, I^n F) is a finite B-module. Here
 B is reesAlgebra I and the graded module is carrier with the explicit action
 module. -/
-@[stacks 08AW] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.IdealPowerCohomology.finite :
-    ∀ {A : Type u} [CommRing A]
-      {X : AlgebraicSpace (Spec (CommRingCat.of A))}
-      [IsNoetherianRing A]
-      (I : Ideal A)
-      (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A))))) [Proper f]
-      (F : X.Modules) [F.IsCoherent]
-      [Abelian X.Modules]
-      [Abelian (ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A))))).Modules]
-      [HasInjectiveResolutions X.Modules]
-      (p : ℕ),
-      Module.FiniteWithAction (reesAlgebra I)
-        (AlgebraicGeometry.AlgebraicSpace.Modules.IdealPowerCohomology.carrier I f F p)
-        (AlgebraicGeometry.AlgebraicSpace.Modules.IdealPowerCohomology.module I f F p))
+

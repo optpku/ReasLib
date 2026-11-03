@@ -25,14 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A separated morphism of algebraic spaces that is locally of finite type and
-chartwise locally quasi-finite is representable by schemes. Local finite type
-together with chartwise local quasi-finiteness expresses the usual locally
-quasi-finite condition. -/
-theorem relativelyRepresentable_of_locallyQuasiFinite_separated
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] [Separated f] :
-    yoneda.relativelyRepresentable f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

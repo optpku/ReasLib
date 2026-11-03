@@ -25,6 +25,4 @@ locally Noetherian algebraic spaces over `S`. Let `I ⊂ 𝒪_X` be the quasi-co
 sheaf of ideals cutting out `Z`, namely `Hom.idealSheaf i`. The functor `i_*`
 induces an equivalence from the category of coherent `𝒪_Z`-modules to the
 category of coherent `𝒪_X`-modules annihilated by `I`. -/
-@[stacks 08AM] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.ClosedImmersion.coherentPushforward_isEquivalence i :
-    (AlgebraicGeometry.AlgebraicSpace.Modules.ClosedImmersion.coherentPushforward i).IsEquivalence)
+

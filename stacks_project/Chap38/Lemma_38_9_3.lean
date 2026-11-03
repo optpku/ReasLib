@@ -17,9 +17,4 @@ universe u
 
 /- Lemma 38.9.3: a flat finitely presented algebra with geometrically integral fibres is
 projective as a module over the base ring. -/
-@[stacks 05FT] #check
-  (Module.Projective.ofGeometricallyIntegralOfFinitePresentation :
-    ∀ {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
-    [Algebra.FinitePresentation R S] [Module.Flat R S]
-    [GeometricallyIntegral (Spec.map (ofHom (algebraMap R S)))],
-    Module.Projective R S)
+

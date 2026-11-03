@@ -47,48 +47,12 @@ end Module
 
 namespace Module.IsReflexive
 
-/-- Lemma 15.23.18: for a finite module over a Noetherian normal domain, reflexivity is equivalent
-to torsion-freeness plus `(S₂)`, and to equality with the height-one localization intersection. -/
-@[stacks 0AVB "Lemma 15.23.18"]
-theorem normalDomain_tfae
-    {R : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsIntegrallyClosed R]
-    {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M] :
-    List.TFAE
-      [ IsReflexive R M
-      , IsTorsionFree R M ∧ SerreConditionS R M 2
-      , IsTorsionFree R M ∧
-          LinearMap.range (mkLinearMap R⁰ M) =
-            Module.heightOneLocalizationIntersection R M ] := sorry
-
 end Module.IsReflexive
 
 namespace Module.Dual
 
-/-- Lemma 15.23.19: the image of the reflexive hull in the generic localization of the
-torsion-free quotient is its height-one localization intersection. -/
-@[stacks 0AVC "Lemma 15.23.19"]
-theorem range_toTorsionQuotientGenericLocalization_eq_heightOneLocalizationIntersection
-    {R : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsIntegrallyClosed R]
-    {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M]
-    (heval : Function.Bijective (LocalizedModule.map R⁰ (eval R M)))
-    (hquot : Function.Bijective
-      (LocalizedModule.map R⁰ (Submodule.torsion R M).mkQ)) :
-    (toTorsionQuotientGenericLocalizationOf heval hquot).range =
-      Module.heightOneLocalizationIntersection R (M ⧸ Submodule.torsion R M) := sorry
-
 end Module.Dual
 
 namespace integralClosure
-
-/-- Lemma 15.23.20: a finite integral closure in a finite fraction-field extension is reflexive
-over a Noetherian normal domain. -/
-@[stacks 0BM4 "Lemma 15.23.20"]
-instance instIsReflexiveOfFinite
-    {A : Type u} {L : Type v}
-    [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsIntegrallyClosed A]
-    [Field L] [Algebra A L] [Algebra (FractionRing A) L]
-    [IsScalarTower A (FractionRing A) L] [FiniteDimensional (FractionRing A) L]
-    [Module.Finite A (integralClosure A L)] :
-    Module.IsReflexive A (integralClosure A L) := sorry
 
 end integralClosure

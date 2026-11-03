@@ -35,34 +35,11 @@ theorem ofOverMap_comp {U V W : Over S} (f : V ⟶ U) (g : W ⟶ V) :
     ofOverMap (g ≫ f) = ofOverMap g ≫ ofOverMap f :=
   CategoryTheory.Functor.map_comp yoneda g f
 
-/-- The identity object of the small étale site of a scheme `U` over `S`. -/
-def idObj (U : Over S) : smallEtaleSite (ofOver U) :=
-  smallEtaleSite.mk (𝟙 (ofOver U))
-
 /-- The triangle identity in `X_étale` as a morphism of algebraic spaces. -/
 theorem ofOverMap_triangle {X : AlgebraicSpace S} {U V : smallEtaleSite X} (f : V ⟶ U) :
     ofOverMap f.left ≫ U.hom = V.hom :=
   f.w.trans (Category.comp_id V.hom)
 
-/-- A morphism of `X_étale` is étale as a morphism of algebraic spaces on the underlying
-schemes. -/
-instance etale_siteHom {X : AlgebraicSpace S} {U V : smallEtaleSite X} (f : V ⟶ U) :
-    Etale (ofOverMap f.left) :=
-  sorry
-
 variable {X : AlgebraicSpace S}
-
-/-- The morphism in `U_étale` from the postcomposition of the identity object of `V` to
-the identity object of `U`. -/
-theorem idObjHom_w {U V : smallEtaleSite X} (f : V ⟶ U) :
-    (ofOverFunctor S).map f.left ≫ (idObj U.left).hom =
-      ((etaleRestriction (ofOverMap f.left)).obj (idObj V.left)).hom :=
-  sorry
-
-/-- The morphism in `U_étale` from the postcomposition of the identity object of `V` to
-the identity object of `U`. -/
-def idObjHom {U V : smallEtaleSite X} (f : V ⟶ U) :
-    (etaleRestriction (ofOverMap f.left)).obj (idObj V.left) ⟶ idObj U.left :=
-  MorphismProperty.CostructuredArrow.homMk f.left trivial (idObjHom_w f)
 
 end AlgebraicGeometry.AlgebraicSpace.SmallEtaleGlueing

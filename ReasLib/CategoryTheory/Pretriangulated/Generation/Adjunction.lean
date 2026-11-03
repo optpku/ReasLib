@@ -31,10 +31,4 @@ variable [HasShift C ℤ] [HasShift D ℤ]
 variable {F : C ⥤ D} {G : D ⥤ C}
 variable [F.CommShift ℤ] [G.CommShift ℤ]
 
-/-- If an object weakly generates the source of a shift-compatible adjunction, its image
-weakly generates the target exactly when the right adjoint reflects zero objects. -/
-theorem reflectsZero_iff_image_isWeakGenerator
-    (adj : F ⊣ G) (E : C) (hE : IsWeakGenerator E) :
-    (∀ K : D, IsZero (G.obj K) ↔ IsZero K) ↔ IsWeakGenerator (F.obj E) := sorry
-
 end CategoryTheory.Adjunction

@@ -18,8 +18,3 @@ countable-generation base-change criterion.
 @stack 0GVD
 -/
 
-@[stacks 0GVD]
-#check @Module.CountablyGenerated.of_baseChange
-
-@[stacks 0GVD "base-change equivalence"]
-#check @Module.CountablyGenerated.iff_baseChange

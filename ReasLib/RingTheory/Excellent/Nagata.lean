@@ -25,22 +25,10 @@ universe u v
 
 namespace IsQuasiExcellentRing
 
-/-- Lemma 15.52.5 (Tag 07QV): every quasi-excellent ring is Nagata. -/
-@[stacks 07QV]
-theorem nagataRing
-    (R : Type u) [CommRing R] [IsQuasiExcellentRing.{u, v} R] : NagataRing R := sorry
-
-/-- Quasi-excellence in the ring's universe canonically supplies the Nagata instance. -/
-@[stacks 07QV "same-universe Nagata instance"]
-instance toNagataRing
-    (R : Type u) [CommRing R] [IsQuasiExcellentRing.{u, u} R] : NagataRing R := sorry
-
 end IsQuasiExcellentRing
 
 section
 
 variable (R : Type u) [CommRing R] [IsQuasiExcellentRing.{u, u} R]
-
-#synth NagataRing R
 
 end

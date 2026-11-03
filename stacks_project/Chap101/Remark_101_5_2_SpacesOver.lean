@@ -19,10 +19,3 @@ open scoped Bicategory
 
 universe u
 
-#check (AlgebraicGeometry.SpacesOver.instCartesianMonoidalCategory_homotopy :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X],
-    CartesianMonoidalCategory (Bicategory.HomotopyCategory (SpacesOver X)))
-
-#check (AlgebraicGeometry.AlgebraicStack.RelativeInertia.asSpacesOver :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y), SpacesOver X)

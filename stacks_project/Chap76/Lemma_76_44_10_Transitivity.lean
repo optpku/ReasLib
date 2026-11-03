@@ -19,10 +19,3 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.Transitivity.exact_and_epi :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-      (i : Z ⟶ Y) (j : Y ⟶ X) [AlgebraicGeometry.AlgebraicSpace.IsImmersion i]
-      [AlgebraicGeometry.AlgebraicSpace.IsImmersion j],
-      (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.Transitivity.complex i j).Exact ∧
-        Epi (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.Transitivity.projection i j))

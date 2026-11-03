@@ -20,9 +20,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- A morphism between schemes that are étale over the same base is étale. -/
-theorem etale_of_etale_over {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y)
-    (hX : Etale X.hom) (hY : Etale Y.hom) :
-    Etale f.left := sorry
-
 end AlgebraicGeometry

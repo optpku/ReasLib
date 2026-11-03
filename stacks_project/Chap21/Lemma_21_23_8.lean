@@ -22,8 +22,4 @@ open RingedSite.Hom.ModuleDerived.Limit
 
 /- Lemma 21.23.8 (0D6N): a compatible lower-truncation comparison is an isomorphism under
 basiswise negative-degree cohomology-sheaf vanishing. -/
-@[stacks 0D6N]
-#check @Comparison.isIso_of_negative
 
-#check @Basis.negative
-#check @Basis.negative.toEventual

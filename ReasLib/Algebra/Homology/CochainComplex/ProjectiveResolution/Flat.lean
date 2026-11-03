@@ -27,11 +27,6 @@ namespace CochainComplex.ProjectiveMinus
 
 variable {R : Type u} [CommRing R]
 
-/-- Stacks `0643`: the underlying module complex of a projective-minus object is termwise flat. -/
-@[stacks 0643 "termwise flatness of a projective-minus complex"]
-theorem termwiseFlat (P : CochainComplex.ProjectiveMinus (ModuleCat R)) :
-    HomologicalComplex.IsTermwiseFlat (P : CochainComplex (ModuleCat R) ℤ) := sorry
-
 end CochainComplex.ProjectiveMinus
 
 end

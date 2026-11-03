@@ -32,10 +32,4 @@ instance instMapAlgebraMap (I : Ideal A) [TopologicallyFiniteType I C] :
 
 variable {B : Type u} [CommRing B] [Algebra A B] [Algebra B C] [IsScalarTower A B C]
 
-/-- In a compatible tower of topologically finite type algebras, the top algebra
-is topologically of finite type over the intermediate algebra along the extended ideal. -/
-instance instMapIdeal (I : Ideal A)
-    [TopologicallyFiniteType I B] [TopologicallyFiniteType I C] :
-    TopologicallyFiniteType (I.map (algebraMap A B)) C := sorry
-
 end Algebra.TopologicallyFiniteType

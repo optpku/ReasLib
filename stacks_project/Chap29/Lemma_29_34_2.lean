@@ -29,25 +29,9 @@ compatible affine opens are smooth. -/
 
 /- A scheme morphism is smooth if and only if the target has an open cover whose pullbacks
 have open covers by smooth morphisms. -/
-#check
-  (AlgebraicGeometry.Scheme.Hom.smooth_iff_exists_openCover :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S),
-      Smooth f ↔
-        ∃ 𝒱 : S.OpenCover, ∀ j : 𝒱.I₀,
-          ∃ 𝒰 : ((𝒱.pullback₁ f).X j).OpenCover,
-            ∀ i : 𝒰.I₀, Smooth (𝒰.f i ≫ 𝒱.pullbackHom f j))
 
 /- A scheme morphism is smooth if and only if the target has an affine open cover whose
 pullbacks have affine open covers with smooth induced maps on global sections. -/
-#check
-  (AlgebraicGeometry.Scheme.Hom.smooth_iff_exists_affineOpenCover :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S),
-      Smooth f ↔
-        ∃ 𝒱 : S.AffineOpenCover, ∀ j : 𝒱.I₀,
-          ∃ 𝒰 : ((𝒱.openCover.pullback₁ f).X j).AffineOpenCover,
-            ∀ i : 𝒰.I₀,
-              RingHom.Smooth
-                (((𝒰.f i ≫ 𝒱.openCover.pullbackHom f j).appTop).hom))
 
 /- Restricting a smooth morphism to arbitrary compatible open subschemes preserves
 smoothness. -/

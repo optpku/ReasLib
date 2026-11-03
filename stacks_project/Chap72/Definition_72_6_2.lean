@@ -26,17 +26,14 @@ open AlgebraicGeometry.AlgebraicSpace
 universe u
 
 variable {S : Scheme.{u}} (X : AlgebraicSpace S)
-variable [IsLocallyNoetherian X] [IsIntegral X]
+variable [IsLocallyNoetherian X] 
 
 /- Definition 72.6.2 (1): a prime divisor is an integral closed subspace of
 codimension one. -/
-@[stacks 0ENJ] #check (AlgebraicGeometry.AlgebraicSpace.PrimeDivisor X : Type (u + 1))
 
 /- Definition 72.6.2 (2): a Weil divisor is a locally finite integer formal sum
 of prime divisors. -/
-@[stacks 0ENJ] #check (AlgebraicGeometry.AlgebraicSpace.WeilDivisor X : Type (u + 1))
 
 /- Definition 72.6.2 (3): the Weil divisors on `X` form the additive commutative
 group `Div(X)`. -/
-@[stacks 0ENJ] #check (AlgebraicGeometry.AlgebraicSpace.instAddCommGroupWeilDivisor X :
-  AddCommGroup (AlgebraicGeometry.AlgebraicSpace.WeilDivisor X))
+

@@ -24,15 +24,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace Separated
 
-/-- If
-`f : X ⟶ Y` is a morphism of algebraic spaces over a scheme `S`, `Y` is locally
-Noetherian, `f` is locally of finite type and quasi-separated, and every
-complete DVR valuative square has at most one lift, then `f` is separated. -/
-instance of_completeDvrUniqueness {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [IsLocallyNoetherian Y] [LocallyOfFiniteType f] [QuasiSeparated f]
-    [ValuativeCriterion.CompleteDVR.Uniqueness f] : Separated f :=
-  sorry
-
 end Separated
 
 end AlgebraicGeometry.AlgebraicSpace

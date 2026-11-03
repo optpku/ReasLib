@@ -22,15 +22,4 @@ open scoped TensorProduct
 
 namespace TensorProduct
 
-/-- Pairwise pure tensors of two spanning families span the tensor product. -/
-@[stacks 01AO "algebraic tensor generators"]
-theorem span_range_tmul_eq_top
-    {R ι κ M N : Type*} [CommSemiring R]
-    [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
-    (m : ι → M) (n : κ → N)
-    (hm : Submodule.span R (Set.range m) = ⊤)
-    (hn : Submodule.span R (Set.range n) = ⊤) :
-    Submodule.span R
-      (Set.range fun ij : ι × κ ↦ m ij.1 ⊗ₜ[R] n ij.2) = ⊤ := sorry
-
 end TensorProduct

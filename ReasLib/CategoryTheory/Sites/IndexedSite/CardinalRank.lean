@@ -44,21 +44,4 @@ theorem mem_restrictCardinalRank_iff
       F ∈ Cov target ∧ F.code.rank < α ∧ F.indexSet.card ≤ κ := by
   rfl
 
-/-- Every relatively small collection of coverings in an indexed site is contained in a
-cardinal and limit-rank truncation which is itself a site and combinatorially represents
-every ambient covering. -/
-theorem exists_cardinalRank_site
-    (Cov : ∀ target : C, Set (SetIndexedFamily.{w} target))
-    (hCov : IsSite Cov)
-    (Cov0 : Set (Σ target : C, SetIndexedFamily.{w} target))
-    [Small.{max u v w} Cov0]
-    (hCov0 : ∀ F ∈ Cov0, F.2 ∈ Cov F.1) :
-    ∃ κ : Cardinal.{max u v w}, ∃ α : Ordinal.{max u v w}, Order.IsSuccLimit α ∧
-      (∀ F ∈ Cov0, F.2 ∈ restrictCardinalRank Cov κ α F.1) ∧
-      IsSite (restrictCardinalRank Cov κ α) ∧
-      (∀ (target : C) (F : SetIndexedFamily.{w} target), F ∈ Cov target →
-        ∃ G : SetIndexedFamily.{w} target, G ∈ restrictCardinalRank Cov κ α target ∧
-          SemiRepresentableFamily.Over.CombinatoriallyEquivalent F.toFamily G.toFamily) :=
-  sorry
-
 end CategoryTheory.SetIndexedFamily

@@ -32,12 +32,4 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 variable [HasDerivedCategory.{wA} A]
 variable [HasDerivedCategory.{wSys} (SequentialInverseSystem A)]
 
-/-- Lemma 15.87.11 (0CQ9), in resolution form: the stagewise tower functor is essentially
-surjective when every cochain complex admits a K-injective resolution. -/
-@[stacks 0CQ9, stacks 0CQD, stacks 08U5]
-theorem essSurj_of_resolution
-    (h_resolution :
-      ∀ K : CochainComplex A ℤ, Nonempty (CochainComplex.KInjectiveResolution K)) :
-    (DerivedLimit.Stage.towerFunctor A).EssSurj := sorry
-
 end CategoryTheory.DerivedLimit.Stage.TowerFunctor

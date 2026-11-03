@@ -261,56 +261,6 @@ noncomputable def HasPair.derived
     ((G ⋙ L2).totalLeftDerivedCounit L1 W1)
     ((F ⋙ L1).totalRightDerivedUnit L2 W2)
 
-/-- The total-derived adjunction is independent of the proof of the absolute-derived pair
-condition. -/
-@[stacks 0BYX "total-derived adjunction proof independence"]
-theorem HasPair.derived_eq
-    (W1 : MorphismProperty C1) (W2 : MorphismProperty C2)
-    {L1 : C1 ⥤ D1} {L2 : C2 ⥤ D2}
-    [L1.IsLocalization W1] [L2.IsLocalization W2]
-    [(G ⋙ L2).HasLeftDerivedFunctor W1]
-    [(F ⋙ L1).HasRightDerivedFunctor W2]
-    (h₁ h₂ : HasPair (G := G) (F := F) W1 W2 (L1 := L1) (L2 := L2)) :
-    HasPair.derived (G := G) (F := F) (h := h₁) adj W1 W2
-      (L1 := L1) (L2 := L2) =
-      HasPair.derived (G := G) (F := F) (h := h₂) adj W1 W2
-        (L1 := L1) (L2 := L2) := sorry
-
-/-- The unit of the total-derived adjunction satisfies the canonical factorization through the
-underived unit and the two derived-functor structure maps. -/
-@[stacks 0BYX "total-derived adjunction unit factorization"]
-theorem HasPair.derived_unit_fac_app
-    (W1 : MorphismProperty C1) (W2 : MorphismProperty C2)
-    {L1 : C1 ⥤ D1} {L2 : C2 ⥤ D2}
-    [L1.IsLocalization W1] [L2.IsLocalization W2]
-    [(G ⋙ L2).HasLeftDerivedFunctor W1]
-    [(F ⋙ L1).HasRightDerivedFunctor W2]
-    [HasPair (G := G) (F := F) W1 W2 (L1 := L1) (L2 := L2)]
-    (X : C1) :
-    (HasPair.derived adj W1 W2).unit.app (L1.obj X) ≫
-        ((F ⋙ L1).totalRightDerived L2 W2).map
-          (((G ⋙ L2).totalLeftDerivedCounit L1 W1).app X) =
-      L1.map (adj.unit.app X) ≫
-        ((F ⋙ L1).totalRightDerivedUnit L2 W2).app (G.obj X) := sorry
-
-/-- The counit of the total-derived adjunction satisfies the canonical factorization through the
-underived counit and the two derived-functor structure maps. -/
-@[stacks 0BYX "total-derived adjunction counit factorization",
-  stacks 0FPI "derived pullback-pushforward counit square"]
-theorem HasPair.derived_counit_fac_app
-    (W1 : MorphismProperty C1) (W2 : MorphismProperty C2)
-    {L1 : C1 ⥤ D1} {L2 : C2 ⥤ D2}
-    [L1.IsLocalization W1] [L2.IsLocalization W2]
-    [(G ⋙ L2).HasLeftDerivedFunctor W1]
-    [(F ⋙ L1).HasRightDerivedFunctor W2]
-    [HasPair (G := G) (F := F) W1 W2 (L1 := L1) (L2 := L2)]
-    (X : C2) :
-    ((G ⋙ L2).totalLeftDerived L1 W1).map
-          (((F ⋙ L1).totalRightDerivedUnit L2 W2).app X) ≫
-        (HasPair.derived adj W1 W2).counit.app (L2.obj X) =
-      ((G ⋙ L2).totalLeftDerivedCounit L1 W1).app (F.obj X) ≫
-        L2.map (adj.counit.app X) := sorry
-
 /-- If the underived right adjoint is naturally isomorphic to a functor which descends through
 the localization, then the canonical total left-derived functor is left adjoint to that descended
 functor. -/

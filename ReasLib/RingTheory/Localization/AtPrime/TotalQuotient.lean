@@ -23,11 +23,4 @@ namespace Localization.AtPrime
 
 variable {R : Type u} [CommRing R]
 
-/-- The total quotient ring of `R`, localized at the complement of a prime,
-is a localization of the local ring at that prime by the images of the
-nonzerodivisors of `R`. -/
-theorem totalFraction_isLocalization (P : Ideal R) [P.IsPrime] :
-    IsLocalization (Algebra.algebraMapSubmonoid (Localization.AtPrime P) (nonZeroDivisors R))
-      (Localization (Algebra.algebraMapSubmonoid (FractionRing R) P.primeCompl)) := sorry
-
 end Localization.AtPrime

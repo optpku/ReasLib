@@ -25,8 +25,6 @@ source-facing recall, so later chapters import the shared owner rather than this
 open Ideal
 
 /- Lemma 15.16.1 (Stacks `0522`): flat quotient ideals are closed under intersections. -/
-@[stacks 0522 "flat quotient ideals are closed under binary intersections"]
-#check @Ideal.IsFlatQuotient.inf
 
 /- The quotient-module action and predicate are the canonical reusable objects. -/
 #check @Ideal.quotientSmulTopModule

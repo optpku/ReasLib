@@ -23,11 +23,3 @@ universe u v
   {J : Type v} → [Category.{v} J] → {S : Scheme.{u}} → {B : AlgebraicSpace S} →
     (J ⥤ Over B) → Type (max (u + 1) v))
 
-#check (AlgebraicGeometry.AlgebraicSpace.ofSpacesEtalePullback :
-  ∀ {J : Type v} [Category.{v} J] {S : Scheme.{u}} {B : AlgebraicSpace S}
-    {D : J ⥤ Over B} (c : Cocone D),
-    spacesEtaleSite c.pt.left → CartesianSpacesEtaleSystem D)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsInSpacesEtaleEssImage :
-  ∀ {J : Type v} [Category.{v} J] {S : Scheme.{u}} {B : AlgebraicSpace S}
-    {D : J ⥤ Over B} (c : Cocone D), CartesianSpacesEtaleSystem D → Prop)

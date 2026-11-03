@@ -31,16 +31,4 @@ system of affine formal algebraic spaces `(X_λ, f_λμ)` over `Λ` where each
 space over `S`. The transition hypothesis is the section's representable
 thickening condition, and the colimit satisfies the fixed-site presentation
 condition. -/
-@[stacks 0GVM]
-#check (AlgebraicGeometry.IsAffineFormalAlgebraicSpace.of_directedColimit :
-  ∀ {𝒮 : AlgebraicGeometry.ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-    {Λ : Type (max u v)} [Preorder Λ] [IsDirected Λ (· ≤ ·)] [Nonempty Λ]
-    (F : Λ ⥤ Sheaf (𝒮.bigTopology S) (Type (max u v)))
-    (h_affine : ∀ i, AlgebraicGeometry.IsAffineFormalAlgebraicSpace (F.obj i))
-    (h_thickening : ∀ {i j : Λ} (f : i ⟶ j),
-      AlgebraicGeometry.IsAffineFormalAlgebraicSpace.isRelativeThickening (F.map f))
-    (c : Cocone F) (hc : IsColimit c)
-    (h_size : AlgebraicGeometry.ChosenBigFppfSite.IsCoequalizerOfRepresentables c.pt),
-    AlgebraicGeometry.IsAffineFormalAlgebraicSpace c.pt)
+

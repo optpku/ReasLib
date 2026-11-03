@@ -45,18 +45,4 @@ def IsClosedSubtopos
     (P : ObjectProperty (Sheaf J (Type w))) : Prop :=
   ∃ U : Subterminals (Sheaf J (Type w)), P = closedSubtopos J U
 
-/-- A closed-subtopos predicate supplies its bundled subterminal
-presentation. -/
-theorem IsClosedSubtopos.exists_subterminal
-    {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-    {P : ObjectProperty (Sheaf J (Type w))} (hP : IsClosedSubtopos P) :
-    ∃ U : Subterminals (Sheaf J (Type w)), P = closedSubtopos J U := sorry
-
-/-- The product-projection condition defining a closed subtopos determines a subtopos. -/
-@[stacks 08LY]
-theorem IsClosedSubtopos.isSubtopos
-    {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-    {P : ObjectProperty (Sheaf J (Type w))} (hP : IsClosedSubtopos P) :
-    IsSubtopos.{u, max u v w, v, max u v w, w} J P := sorry
-
 end CategoryTheory.GrothendieckTopology

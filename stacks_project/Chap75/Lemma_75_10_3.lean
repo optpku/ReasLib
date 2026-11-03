@@ -21,26 +21,9 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 /- Lemma 75.10.3 -/
-@[stacks 08JK]
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mayerVietorisRelativePushforward_mem_distTriang :
-  ∀ {S : Scheme.{u}} {U V X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (j : U ⟶ X) [Etale j] (g : V ⟶ X) [Etale g]
-    [IsElementaryDistinguishedSquare j g] (E : ModuleDerived X),
-    mayerVietorisRelativePushforwardTriangle f j g E ∈ distTriang (ModuleDerived Y))
 
 /- The triangle is functorial in the derived module. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mayerVietorisRelativePushforwardTriangleFunctor :
-  ∀ {S : Scheme.{u}} {U V X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (j : U ⟶ X) [Etale j] (g : V ⟶ X) [Etale g]
-    [IsElementaryDistinguishedSquare j g],
-    ModuleDerived X ⥤ Triangle (ModuleDerived Y))
 
 /- Evaluation of the triangle functor. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mayerVietorisRelativePushforwardTriangleFunctor_obj :
-  ∀ {S : Scheme.{u}} {U V X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (j : U ⟶ X) [Etale j] (g : V ⟶ X) [Etale g]
-    [IsElementaryDistinguishedSquare j g] (E : ModuleDerived X),
-    (mayerVietorisRelativePushforwardTriangleFunctor f j g).obj E =
-      mayerVietorisRelativePushforwardTriangle f j g E)
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

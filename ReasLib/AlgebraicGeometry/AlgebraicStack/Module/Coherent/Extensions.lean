@@ -29,21 +29,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicStack
 
 variable {S : Scheme.{u}} {X : GroupoidsOver S}
-variable [AlgebraicStack X] [IsLocallyNoetherian X]
-
-/-- In a short exact sequence of `𝒪_X`-modules on a locally Noetherian algebraic
-stack, coherence of the outer terms implies coherence of the middle term. -/
-theorem IsCoherent.middle_of_shortExact
-    {sc : ShortComplex (SheafOfModules.{u} (structureSheaf X))}
-    (hsc : sc.ShortExact)
-    [AlgebraicStack.IsCoherent sc.X₁] [AlgebraicStack.IsCoherent sc.X₃] :
-    AlgebraicStack.IsCoherent sc.X₂ :=
-  sorry
-
-/-- Coherent `𝒪_X`-modules on a locally Noetherian algebraic stack are closed
-under extensions. -/
-instance closedUnderExtensions :
-    (coherentModuleProperty X).IsClosedUnderExtensions :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicStack

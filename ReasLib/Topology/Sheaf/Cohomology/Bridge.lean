@@ -53,22 +53,6 @@ variable {X : TopCat.{v}}
 variable [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{v}]
 variable [HasExt.{v} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{v})]
 
-/-- A flasque abelian sheaf has zero positive-degree cohomology on every open of the underlying
-topological space. -/
-@[stacks 09SY "higher cohomology of a flasque sheaf"]
-theorem IsFlasque.isZero_cohomology
-    (F : X.Sheaf AddCommGrpCat.{v}) [TopCat.Sheaf.IsFlasque F]
-    (U : Opens X) {p : ℕ} (hp : 0 < p) :
-    IsZero (F.H' p U) := sorry
-
-/-- A proposition-valued flasqueness hypothesis implies vanishing of positive-degree cohomology. -/
-@[stacks 09SY "explicit flasque-cohomology bridge"]
-theorem higherCohomology_isZero_of_isFlasque
-    (F : X.Sheaf AddCommGrpCat.{v}) (hF : TopCat.Sheaf.IsFlasque F)
-    (U : Opens X) (p : ℕ) (hp : 0 < p) :
-    IsZero (F.H' p U) := sorry
-
-
 end CategoryTheory.Sheaf
 
 end

@@ -30,9 +30,4 @@ integral scheme. -/
 /- Remarks 111.49.2 (2): for a Noetherian 1-dimensional local domain `O` and nonzero elements
 `a`, `b`, one has `Module.length O (O ⧸ Ideal.span {a * b}) =
 Module.length O (O ⧸ Ideal.span {a}) + Module.length O (O ⧸ Ideal.span {b})`. -/
-@[stacks 02F5]
-#check (Module.length_quotient_span_singleton_mul :
-  ∀ {R : Type u} [CommRing R] [IsDomain R] [IsLocalRing R] [IsNoetherianRing R],
-    ringKrullDim R = 1 → ∀ {a b : R}, a ≠ 0 → b ≠ 0 →
-      Module.length R (R ⧸ Ideal.span {a * b}) =
-        Module.length R (R ⧸ Ideal.span {a}) + Module.length R (R ⧸ Ideal.span {b}))
+

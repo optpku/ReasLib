@@ -116,21 +116,6 @@ def ofLocalData
   factorization₂ := factorization₂
   m_spec := m_spec
 
-/-- The defining branch, factorization, and multiplicity conditions of chosen factorization
-data. -/
-theorem spec (D : Factorization A B a₁ a₂) :
-    (∀ j : MaximalSpectrum B, j ∈ D.maximals) ∧
-      (∀ j : MaximalSpectrum B, j.asIdeal.LiesOver (maximalIdeal A)) ∧
-      (∀ j : MaximalSpectrum B,
-        algebraMap B (Localization.AtPrime j.asIdeal) (algebraMap A B a₁) =
-          (D.u₁ j : Localization.AtPrime j.asIdeal) * D.π j ^ D.e₁ j) ∧
-      (∀ j : MaximalSpectrum B,
-        algebraMap B (Localization.AtPrime j.asIdeal) (algebraMap A B a₂) =
-          (D.u₂ j : Localization.AtPrime j.asIdeal) * D.π j ^ D.e₂ j) ∧
-      (∀ j : MaximalSpectrum B, D.m j =
-        (Module.length (Localization.AtPrime j.asIdeal)
-          (Localization.AtPrime j.asIdeal ⧸ Ideal.span {D.π j})).toNat) := sorry
-
 end Factorization
 
 /-- The norm on residue-field units along a maximal branch of a finite local algebra. -/
@@ -162,33 +147,11 @@ def localTerm (D : Factorization A B a₁ a₂) (j : MaximalSpectrum B) :
     Units.map (IsLocalRing.residue (Localization.AtPrime j.asIdeal)).toMonoidHom (D.u₂ j) ⁻¹ ^
       D.e₁ j
 
-/-- The local term is the sign times the two residue units with the crossed exponents. -/
-theorem localTerm_def (D : Factorization A B a₁ a₂) (j : MaximalSpectrum B) :
-    D.localTerm j =
-      (-1 : j.asIdeal.ResidueFieldˣ) ^ (D.e₁ j * D.e₂ j) *
-        Units.map (IsLocalRing.residue (Localization.AtPrime j.asIdeal)).toMonoidHom (D.u₁ j) ^
-          D.e₂ j *
-        Units.map (IsLocalRing.residue (Localization.AtPrime j.asIdeal)).toMonoidHom (D.u₂ j) ⁻¹ ^
-          D.e₁ j := sorry
-
 /-- The factorization-dependent tame-symbol candidate in the residue field of the base. -/
 noncomputable def value (D : Factorization A B a₁ a₂) :
     (maximalIdeal A).ResidueFieldˣ :=
   D.maximals.prod fun j ↦
     (TameSymbol.residueNorm A j (D.liesOver j) (D.localTerm j)) ^ D.m j
-
-/-- The tame-symbol candidate is the product of the branch residue norms of the signed local
-unit terms, with the principal-quotient lengths as outer exponents. -/
-@[stacks 0EAQ "explicit norm-product formula for a tame symbol"]
-theorem value_def (D : Factorization A B a₁ a₂) :
-    D.value =
-      D.maximals.prod fun j ↦
-        (TameSymbol.residueNorm A j (D.liesOver j)
-          ((-1 : j.asIdeal.ResidueFieldˣ) ^ (D.e₁ j * D.e₂ j) *
-            Units.map (IsLocalRing.residue (Localization.AtPrime j.asIdeal)).toMonoidHom
-                (D.u₁ j) ^ D.e₂ j *
-            Units.map (IsLocalRing.residue (Localization.AtPrime j.asIdeal)).toMonoidHom
-                (D.u₂ j) ⁻¹ ^ D.e₁ j)) ^ D.m j := sorry
 
 end Factorization
 

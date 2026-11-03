@@ -27,15 +27,4 @@ open AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 76.3.4. A universally injective morphism of algebraic spaces over a scheme
 is radicial if it is decent, quasi-separated, or locally separated. -/
-@[stacks 0484]
-#check (AlgebraicGeometry.AlgebraicSpace.Radicial.of_universallyInjective_of_decent :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    [UniversallyInjective f] → [Decent f] → Radicial f)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Radicial.of_universallyInjective_of_quasiSeparated :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    [UniversallyInjective f] → [QuasiSeparated f] → Radicial f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Radicial.of_universallyInjective_of_locallySeparated :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    [UniversallyInjective f] → [LocallySeparated f] → Radicial f)

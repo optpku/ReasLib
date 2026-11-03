@@ -25,5 +25,3 @@ Valuation rings carry the canonical coherent-ring instance.
 @[stacks 0EWV "valuation-ring criterion"]
 #check @ValuationRing.iff_local_bezout_domain
 
-@[stacks 0EWV "valuation rings are coherent"]
-#check @valuationRing_isCoherentRing

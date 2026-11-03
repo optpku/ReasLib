@@ -18,12 +18,3 @@ universe u v w vS wA
 variable {C : Type u} [Category.{v} C]
 variable {U X : FiberedCategoryOver.Groupoids C}
 
-#check (CategoryTheory.FiberedCategoryOver.Groupoids.Cech.map :
-  ∀ {V Y : FiberedCategoryOver.Groupoids C} {f : U ⟶ X} {g : V ⟶ Y}
-    {h : V ⟶ U} {e : Y ⟶ X} (t : h ≫ f ≅ g ≫ e)
-    (F : X.totalᵒᵖ ⥤ AddCommGrpCat.{wA}),
-    Cech.complex f F ⟶ Cech.complex g (Cech.inverseImage e F))
-
-#check (CategoryTheory.FiberedCategoryOver.Groupoids.Cech.isoOfTwoIso :
-  ∀ {f f' : U ⟶ X} (t : f ≅ f') (F : X.totalᵒᵖ ⥤ AddCommGrpCat.{wA}),
-    Cech.complex f F ≅ Cech.complex f' F)

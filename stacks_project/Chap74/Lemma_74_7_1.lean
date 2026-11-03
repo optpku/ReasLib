@@ -17,29 +17,4 @@ universe u v
 
 /- Lemma 74.7.1: compatible open subspaces on an fpqc covering of algebraic
 spaces descend to an open subspace of the target, unique up to unique lift. -/
-@[stacks 04P1] #check (AlgebraicGeometry.AlgebraicSpace.FpqcCovering.existsUnique_openSubspace :
-  ∀ {S : Scheme.{u}} {T : AlgebraicSpace S} {ι : Type v}
-    {family : ι → Over T} (hfamily : FpqcCovering family)
-    (W : (i : ι) → OpenSubspace (family i).left)
-    (hcompat : ∀ i j : ι,
-      ((W i).inverseImage (pullback.fst (family i).hom (family j).hom)).pointsSet =
-        ((W j).inverseImage (pullback.snd (family i).hom (family j).hom)).pointsSet),
-    ∃ U : OpenSubspace T,
-      (∀ i : ι,
-          (W i).pointsSet = (U.inverseImage (family i).hom).pointsSet) ∧
-        ∀ U' : OpenSubspace T,
-          (∀ i : ι,
-              (W i).pointsSet = (U'.inverseImage (family i).hom).pointsSet) →
-            ∃! φ : U'.X ⟶ U.X, φ ≫ U.ι = U'.ι)
 
-#check (AlgebraicGeometry.AlgebraicSpace.FpqcCovering.existsUnique_open :
-  ∀ {S : Scheme.{u}} {T : AlgebraicSpace S} {ι : Type v}
-    {family : ι → Over T} (hfamily : FpqcCovering family)
-    (W : (i : ι) → OpenSubspace (family i).left)
-    (hcompat : ∀ i j : ι,
-      ((W i).inverseImage (pullback.fst (family i).hom (family j).hom)).pointsSet =
-        ((W j).inverseImage (pullback.snd (family i).hom (family j).hom)).pointsSet),
-    ∃! V : Opens (Points T),
-      ∀ i : ι,
-        (W i).pointsSet =
-          Points.map (family i).hom ⁻¹' V.carrier)

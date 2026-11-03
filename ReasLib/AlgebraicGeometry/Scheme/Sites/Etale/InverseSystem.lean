@@ -50,106 +50,18 @@ abbrev transitionPullback {i j : I} (hij : i ≤ j) :
   (smallEtalePullback (OrderDualInverseSystem.transitionMap D hij)).sheafPullback
     AddCommGrpCat.{v} (D.obj (OrderDual.toDual i)).smallEtaleTopology (D.obj (OrderDual.toDual j)).smallEtaleTopology
 
-/-- Successive transition pullbacks are canonically isomorphic to pullback along the
-composite transition. -/
-def transitionPullbackCompIso {i j k : I} (hij : i ≤ j) (hjk : j ≤ k) :
-    transitionPullback D hij ⋙ transitionPullback D hjk ≅
-      transitionPullback D (le_trans hij hjk) :=
-  let mapEq :
-      OrderDualInverseSystem.transitionMap D (le_trans hij hjk) =
-        OrderDualInverseSystem.transitionMap D hjk ≫
-          OrderDualInverseSystem.transitionMap D hij :=
-    OrderDualInverseSystem.transitionMap_comp D hij hjk
-  let siteIso :
-      smallEtalePullback (OrderDualInverseSystem.transitionMap D hij) ⋙
-          smallEtalePullback (OrderDualInverseSystem.transitionMap D hjk) ≅
-        smallEtalePullback (OrderDualInverseSystem.transitionMap D (le_trans hij hjk)) :=
-    (MorphismProperty.Over.pullbackComp (P := @Etale) (Q := ⊤)
-        (OrderDualInverseSystem.transitionMap D hjk)
-        (OrderDualInverseSystem.transitionMap D hij)).symm ≪≫
-      eqToIso (congrArg smallEtalePullback mapEq.symm)
-  Adjunction.leftAdjointCompIso
-    ((smallEtalePullback (OrderDualInverseSystem.transitionMap D hij)).sheafAdjunctionContinuous
-      AddCommGrpCat.{v} (D.obj (OrderDual.toDual i)).smallEtaleTopology (D.obj (OrderDual.toDual j)).smallEtaleTopology)
-    ((smallEtalePullback (OrderDualInverseSystem.transitionMap D hjk)).sheafAdjunctionContinuous
-      AddCommGrpCat.{v} (D.obj (OrderDual.toDual j)).smallEtaleTopology (D.obj (OrderDual.toDual k)).smallEtaleTopology)
-    ((smallEtalePullback
-        (OrderDualInverseSystem.transitionMap D (le_trans hij hjk))).sheafAdjunctionContinuous
-      AddCommGrpCat.{v} (D.obj (OrderDual.toDual i)).smallEtaleTopology (D.obj (OrderDual.toDual k)).smallEtaleTopology)
-    (Functor.sheafPushforwardContinuousComp' siteIso AddCommGrpCat.{v}
-      (D.obj (OrderDual.toDual i)).smallEtaleTopology (D.obj (OrderDual.toDual j)).smallEtaleTopology
-      (D.obj (OrderDual.toDual k)).smallEtaleTopology)
-
-/-- A compatible system of abelian sheaves on the small étale sites of a directed inverse
-system of schemes. -/
-structure AbelianSheafSystem where
-  /-- The abelian sheaf on the small étale site of the scheme at `i`. -/
-  obj (i : I) :
-    Sheaf (D.obj (OrderDual.toDual i)).smallEtaleTopology AddCommGrpCat.{v}
-  /-- The transition from the pullback of the sheaf at `i` to the sheaf at `j`. -/
-  transition {i j : I} (hij : i ≤ j) :
-    (transitionPullback D hij).obj (obj i) ⟶ obj j
-  /-- Transition morphisms satisfy the three-index pullback cocycle law. -/
-  transition_comp {i j k : I} (hij : i ≤ j) (hjk : j ≤ k) :
-    (transitionPullbackCompIso D hij hjk).hom.app (obj i) ≫
-        transition (le_trans hij hjk) =
-      (transitionPullback D hjk).map (transition hij) ≫ transition hjk
-
 namespace AbelianSheafSystem
 
 variable {D : OrderDual I ⥤ Scheme.{u}}
 variable [∀ i : I, HasSheafify (D.obj (OrderDual.toDual i)).smallEtaleTopology AddCommGrpCat.{v}]
 variable [∀ i : I, HasWeakSheafify (D.obj (OrderDual.toDual i)).smallEtaleTopology AddCommGrpCat.{v}]
 
-/-- Construct an abelian sheaf system from stage sheaves, transitions, and the cocycle law. -/
-def of
-    (obj : (i : I) →
-      Sheaf (D.obj (OrderDual.toDual i)).smallEtaleTopology AddCommGrpCat.{v})
-    (transition : ∀ {i j : I} (hij : i ≤ j),
-      (transitionPullback D hij).obj (obj i) ⟶ obj j)
-    (transition_comp : ∀ {i j k : I} (hij : i ≤ j) (hjk : j ≤ k),
-      (transitionPullbackCompIso D hij hjk).hom.app (obj i) ≫
-          transition (le_trans hij hjk) =
-        (transitionPullback D hjk).map (transition hij) ≫ transition hjk) :
-    AbelianSheafSystem D where
-  obj := obj
-  transition := transition
-  transition_comp := transition_comp
-
-/-- The stage sheaf of `AbelianSheafSystem.of` is the supplied stage sheaf. -/
-theorem of_obj
-    (obj : (i : I) →
-      Sheaf (D.obj (OrderDual.toDual i)).smallEtaleTopology AddCommGrpCat.{v})
-    (transition : ∀ {i j : I} (hij : i ≤ j),
-      (transitionPullback D hij).obj (obj i) ⟶ obj j)
-    (transition_comp : ∀ {i j k : I} (hij : i ≤ j) (hjk : j ≤ k),
-      (transitionPullbackCompIso D hij hjk).hom.app (obj i) ≫
-          transition (le_trans hij hjk) =
-        (transitionPullback D hjk).map (transition hij) ≫ transition hjk)
-    (i : I) :
-    (of obj transition transition_comp).obj i = obj i := sorry
-
-/-- The transition of `AbelianSheafSystem.of` is the supplied transition morphism. -/
-theorem of_transition
-    (obj : (i : I) →
-      Sheaf (D.obj (OrderDual.toDual i)).smallEtaleTopology AddCommGrpCat.{v})
-    (transition : ∀ {i j : I} (hij : i ≤ j),
-      (transitionPullback D hij).obj (obj i) ⟶ obj j)
-    (transition_comp : ∀ {i j k : I} (hij : i ≤ j) (hjk : j ≤ k),
-      (transitionPullbackCompIso D hij hjk).hom.app (obj i) ≫
-          transition (le_trans hij hjk) =
-        (transitionPullback D hjk).map (transition hij) ≫ transition hjk)
-    {i j : I} (hij : i ≤ j) :
-    (of obj transition transition_comp).transition hij = transition hij := sorry
-
 end AbelianSheafSystem
-
 
 variable [Nonempty I] [IsDirected I (· ≤ ·)]
 variable (c : Cone D)
 variable [HasSheafify c.pt.smallEtaleTopology AddCommGrpCat.{v}]
 variable [HasWeakSheafify c.pt.smallEtaleTopology AddCommGrpCat.{v}]
-variable (F : AbelianSheafSystem D)
 
 /-- Pullback of abelian sheaves along a cone projection `f_i : X ⟶ X_i`. -/
 def conePullback (i : I) :
@@ -219,33 +131,6 @@ def conePullbackCompIso {i j : I} (hij : i ≤ j) :
       inferInstance
       (smallEtalePullback_isContinuous (c.π.app (OrderDual.toDual j)))
       (smallEtalePullback_isContinuous (c.π.app (OrderDual.toDual i))))
-
-/-- The diagram of inverse images `f_i⁻¹ F_i`, retaining the original transitions and
-adjoining genuine categorical identities. -/
-def inverseImageDiagram :
-    PreorderWithAdjoinedIdentities I ⥤ Sheaf c.pt.smallEtaleTopology AddCommGrpCat.{v} :=
-  PreorderWithAdjoinedIdentities.lift
-    (fun i => (conePullback D c i).obj (F.obj i))
-    (fun {i j} hij => (conePullbackCompIso D c hij).inv.app (F.obj i) ≫
-      (conePullback D c j).map (F.transition hij)) sorry
-
-/-- The colimit sheaf `F = colim_i f_i⁻¹ F_i` on the small étale site of the limit. -/
-def colimitInverseImage
-    [HasColimit (inverseImageDiagram D c F)] :
-    Sheaf c.pt.smallEtaleTopology AddCommGrpCat.{v} :=
-  colimit (inverseImageDiagram D c F)
-
-/-- The canonical map `f_i⁻¹ F_i ⟶ colim_j f_j⁻¹ F_j`. -/
-def colimitInverseImage_ι (i : I)
-    [HasColimit (inverseImageDiagram D c F)] :
-    (inverseImageDiagram D c F).obj i ⟶ colimitInverseImage D c F :=
-  colimit.ι (inverseImageDiagram D c F) i
-
-/-- The component of `colimitInverseImage_ι` is the colimit inclusion of the inverse-image
-diagram. -/
-theorem colimitInverseImage_ι_eq (i : I)
-    [HasColimit (inverseImageDiagram D c F)] :
-    colimitInverseImage_ι D c F i = colimit.ι (inverseImageDiagram D c F) i := sorry
 
 end AlgebraicGeometry.Scheme.Etale
 

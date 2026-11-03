@@ -23,6 +23,4 @@ Lemma 10.153.9 is a source-facing recall of the neutral instance
 
 /- Lemma 10.153.9 (Stacks tag `04GM`): a local ring complete for the
 maximal-ideal adic topology is henselian. -/
-@[stacks 04GM]
-#check @IsCompleteLocalRing.henselianLocalRing
-#print axioms IsCompleteLocalRing.henselianLocalRing
+

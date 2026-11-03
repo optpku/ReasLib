@@ -18,24 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
-/-- Any right adjoint to derived quasicoherent pushforward along a proper, flat,
-finite-presentation morphism with quasi-compact quasi-separated target preserves coproducts. -/
-theorem rightAdjoint_preservesCoproducts_of_proper_flat
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [CompactSpace Y] [QuasiSeparatedSpace Y] [IsProper f] [Flat f]
-    [Scheme.Hom.FinitePresentation f]
-    (a : DerivedQCoh Y ⥤ DerivedQCoh X) (aAdjunction : pushforwardCohomologyIn f ⊣ a)
-    (I : Type u) :
-    PreservesColimitsOfShape (Discrete I) a := sorry
-
-/-- Any right adjoint to derived quasicoherent pushforward along a perfect proper
-morphism of Noetherian schemes preserves coproducts. -/
-theorem rightAdjoint_preservesCoproducts_of_perfect_proper
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsNoetherian X] [IsNoetherian Y] [IsProper f]
-    [LocallyOfType RingHom.IsPerfectRingMap f]
-    (a : DerivedQCoh Y ⥤ DerivedQCoh X)
-    (aAdjunction : pushforwardCohomologyIn f ⊣ a) (I : Type u) :
-    PreservesColimitsOfShape (Discrete I) a := sorry
-
 end AlgebraicGeometry.Scheme.DerivedQCoh

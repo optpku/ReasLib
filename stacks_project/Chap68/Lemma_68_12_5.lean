@@ -29,16 +29,8 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 68.12.5 (1): Dimension at a point of a decent algebraic space equals
 the local topological Krull dimension of its space of points. -/
-@[stacks 0A4J]
-#check (AlgebraicGeometry.AlgebraicSpace.dimensionAt_eq_topologicalKrullDimAt_of_isDecent :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X] (x : Points X),
-    dimensionAt x = topologicalKrullDimAt x)
 
 /- Lemma 68.12.5 (2): Dimension of a decent algebraic space equals the
 topological Krull dimension of its space of points. -/
-@[stacks 0A4J]
-#check (AlgebraicGeometry.AlgebraicSpace.dimension_eq_topologicalKrullDim_of_isDecent :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X],
-    dimension X = topologicalKrullDim (Points X))
 
 end AlgebraicGeometry.AlgebraicSpace

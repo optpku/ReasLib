@@ -25,7 +25,3 @@ import StacksCheckRecall
 @[stacks 07QT "(2)"]
 #check @IsExcellentRing
 
-#check @IsQuasiExcellentRing.ofComponents
-#check @IsExcellentRing.ofComponents
-#check @isQuasiExcellentRing_iff
-#check @isExcellentRing_iff

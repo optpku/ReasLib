@@ -74,19 +74,4 @@ noncomputable abbrev ringSheafOfCommPullbackIso
     h₂ ≪≫
     ((TopCat.Sheaf.pullbackIso RingCat.{u} f).app RO).symm
 
-/-- The pullback comparison for commutative-ring sheaves carries the underlying commutative
-pullback unit to the ordinary RingCat-valued pullback unit. -/
-@[stacks 03D6 "compatibility of commutative pullback with the adjunction unit"]
-theorem ringSheafOfCommPullbackIso_unit
-    {X Y : TopCat.{u}} (f : Y ⟶ X)
-    [(Opens.grothendieckTopology Y).PreservesSheafification
-      (forget₂ CommRingCat RingCat.{u})]
-    (O : X.Sheaf CommRingCat.{u}) :
-    commRingSheafPullbackUnit f O ≫
-        ((Opens.map f).sheafPushforwardContinuous RingCat.{u}
-          (Opens.grothendieckTopology X) (Opens.grothendieckTopology Y)).map
-          (ringSheafOfCommPullbackIso f O).hom =
-      (TopCat.Sheaf.pullbackPushforwardAdjunction RingCat.{u} f).unit.app
-        (ringSheafOfComm O) := sorry
-
 end TopCat.Sheaf

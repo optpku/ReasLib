@@ -46,30 +46,6 @@ abbrev mapOfLE (hP : P ≤ Q) (hS : S ≤ T) :
 
 namespace mapOfLE
 
-/-- The two-variable monotonicity localizer maps an object along `ObjectProperty.ιOfLE`. -/
-@[simp]
-theorem functor_obj (hP : P ≤ Q) (hS : S ≤ T) (X : P.FullSubcategory) :
-    (mapOfLE hP hS).functor.obj X = (P.ιOfLE hP).obj X := sorry
-
-/-- The two-variable monotonicity localizer maps a morphism along
-`ObjectProperty.ιOfLE`. -/
-@[simp]
-theorem functor_map (hP : P ≤ Q) (hS : S ≤ T)
-    {X Y : P.FullSubcategory} (f : X ⟶ Y) :
-    (mapOfLE hP hS).functor.map f = (P.ιOfLE hP).map f := sorry
-
-/-- Reflexive two-variable monotonicity is the identity localizer morphism. -/
-theorem refl :
-    mapOfLE (P := P) (Q := P) (S := S) (T := S) le_rfl le_rfl =
-      LocalizerMorphism.id (fullSubcategoryLocalizationSystem P S) := sorry
-
-/-- Successive two-variable inclusions agree with the inclusion defined by the composite
-inequalities. -/
-theorem trans {R : ObjectProperty D} {U : MorphismProperty D}
-    (hPQ : P ≤ Q) (hQR : Q ≤ R) (hST : S ≤ T) (hTU : T ≤ U) :
-    (mapOfLE hPQ hST).comp (mapOfLE hQR hTU) =
-      mapOfLE (hPQ.trans hQR) (hST.trans hTU) := sorry
-
 end mapOfLE
 
 end CategoryTheory.fullSubcategoryLocalizerMorphism

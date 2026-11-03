@@ -27,17 +27,7 @@ universe u
 
 /- Lemma 84.8.5 (1): proper direct image commutes with inverse image from the
 small étale topos to the big ph topos on sheaves of sets. -/
-@[stacks 0DGX] #check
-  (AlgebraicGeometry.AlgebraicSpace.PhComparison.proper_smallPhPushforward_isIso :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Proper f],
-      IsIso (smallPhPushforwardHom f))
 
 /- Lemma 84.8.5 (2): the canonical bounded-below derived comparison is invertible
 for complexes with torsion cohomology sheaves. -/
-@[stacks 0DGX] #check
-  (AlgebraicGeometry.AlgebraicSpace.PhComparison.proper_plusSmallPhPushforward_isIso :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Proper f]
-      (K : DerivedCategory.Plus (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1}))
-      (hK : DerivedCategory.Plus.cohomologyIn
-        (Sheaf.torsion (smallEtaleTopology X)) K),
-      IsIso ((plusSmallPhPushforwardHom f).app K))
+

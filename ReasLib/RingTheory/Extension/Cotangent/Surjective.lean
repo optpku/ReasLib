@@ -45,17 +45,4 @@ namespace Algebra.NaiveCotangent.Surjective
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 
-/-- Lemma 10.134.6 (1), tag `07BP`: for a surjective algebra map, the canonical
-naive cotangent complex is homotopy equivalent to the degree-one complex on
-the conormal module of the canonical surjective presentation. -/
-@[stacks 07BP "surjective naive cotangent concentration"]
-theorem homotopyEquivSingleOne
-    (h : Function.Surjective (algebraMap A B)) :
-    Nonempty <|
-      HomotopyEquiv (Algebra.naiveCotangent A B)
-        ((HomologicalComplex.single (ModuleCat B) (ComplexShape.down ℕ) 1).obj
-          (ModuleCat.of B
-            (Algebra.Extension.NaiveCotangent.Lift
-              (Extension.ofSurjective (Algebra.ofId A B) h)))) := sorry
-
 end Algebra.NaiveCotangent.Surjective

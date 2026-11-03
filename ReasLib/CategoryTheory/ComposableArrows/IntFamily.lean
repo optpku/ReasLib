@@ -30,9 +30,4 @@ variable {n : ℕ}
 noncomputable def intFamily (X : ComposableArrows D n) : ℤ → D :=
   CategoryTheory.IntFamily.reverseOfFin X.obj
 
-/-- The integer-indexed view recovers every object of a finite row on its supported indices. -/
-@[simp, stacks 0DW1]
-theorem intFamily_reverse (X : ComposableArrows D n) (a : Fin (n + 1)) :
-    X.intFamily (((n - a.1 : ℕ) : ℤ)) = X.obj a := sorry
-
 end CategoryTheory.ComposableArrows

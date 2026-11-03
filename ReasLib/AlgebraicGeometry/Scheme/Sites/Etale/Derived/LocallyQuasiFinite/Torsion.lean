@@ -37,15 +37,6 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 
-/-- Derived compact-support direct image along a locally quasi-finite morphism
-preserves complexes with torsion cohomology sheaves over any coefficient ring. -/
-@[stacks 0GJX]
-theorem lowerShriekModuleDerived_etaleDerivedIsTorsion
-    (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)))
-    (hK : etaleDerivedIsTorsion K) :
-    etaleDerivedIsTorsion ((lowerShriekModuleDerived f Λ).obj K) :=
-  sorry
-
 end AlgebraicGeometry.Scheme.Etale
 
 end

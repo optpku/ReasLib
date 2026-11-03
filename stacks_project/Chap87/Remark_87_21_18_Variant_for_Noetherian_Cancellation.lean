@@ -39,15 +39,3 @@ open TopologicalRing
       (φ : B →+* A) (ψ : C →+* B),
       Continuous φ → Continuous ψ → P ψ → P (φ.comp ψ) → P φ) → Noetherian.HasCancellationProperty P)
 
-#check (TopologicalRing.Noetherian.HasCancellationProperty.iff :
-  ∀ (P : ∀ {A B : Type u}
-      [CommRing A] [TopologicalSpace A] [IsAdicRing A] [IsNoetherianRing A]
-      [CommRing B] [TopologicalSpace B] [IsAdicRing B] [IsNoetherianRing B],
-      (B →+* A) → Prop),
-    Noetherian.HasCancellationProperty P ↔
-    ∀ {A B C : Type u}
-      [CommRing A] [TopologicalSpace A] [IsAdicRing A] [IsNoetherianRing A]
-      [CommRing B] [TopologicalSpace B] [IsAdicRing B] [IsNoetherianRing B]
-      [CommRing C] [TopologicalSpace C] [IsAdicRing C] [IsNoetherianRing C]
-      (φ : B →+* A) (ψ : C →+* B),
-      Continuous φ → Continuous ψ → P ψ → P (φ.comp ψ) → P φ)

@@ -19,5 +19,4 @@ variable {X : TopCat} (ℱ : TopCat.Sheaf (Type u) X) (U : Opens X)
 
 /- Lemma 6.11.1: for every open subset `U` of `X`, the canonical map from sections of `ℱ` on
 `U` to the family of stalks `(ℱ_x)_{x ∈ U}` is injective. -/
-@[stacks 0079]
-#check TopCat.Presheaf.sectionToStalkFamily_injective ℱ U
+

@@ -41,18 +41,4 @@ def InducesResidueExtension {A A' : CompleteLocalSAlgebra S} (φ : Hom A' A)
         e'.toRingHom.comp φ.residueMap =
           (algebraMap k l).comp e.toRingHom
 
-/-- Inducing a residue-field extension unpacks to residue identifications over
-`S` whose `ResidueField.map` square is `algebraMap k l`. -/
-theorem inducesResidueExtension_iff {A A' : CompleteLocalSAlgebra S}
-    (φ : Hom A' A) (k l : Type u) [Field k] [Field l] [Algebra k l]
-    (σk : Spec (.of k) ⟶ S) (σl : Spec (.of l) ⟶ S) :
-    InducesResidueExtension φ k l σk σl ↔
-      ∃ (e : ResidueField A.carrier ≃+* k)
-        (e' : ResidueField A'.carrier ≃+* l),
-        residueSpecMap e ≫ A.toS = σk ∧
-          residueSpecMap e' ≫ A'.toS = σl ∧
-            e'.toRingHom.comp φ.residueMap =
-              (algebraMap k l).comp e.toRingHom :=
-  sorry
-
 end AlgebraicGeometry.CompleteLocalSAlgebra.Hom

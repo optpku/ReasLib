@@ -38,12 +38,5 @@ variable [∀ P : Y.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
 attribute [local instance] HasSheafify.isRightAdjoint
 
 /- The natural abelian sections pullback remains available for conditional derived transport. -/
-#check (AlgebraicGeometry.Scheme.etaleAbelianSectionsPullbackNatTrans morphism :
-  siteAbelianSectionsFunctor Y.smallEtaleTopology
-      (MorphismProperty.Over.mk _ (𝟙 Y) inferInstance) ⟶
-    Sheaf.smallEtaleInverseImage morphism AddCommGrpCat.{u} ⋙
-      siteAbelianSectionsFunctor X.smallEtaleTopology
-        ((smallEtalePullback morphism).obj
-          (MorphismProperty.Over.mk _ (𝟙 Y) inferInstance)))
 
 end

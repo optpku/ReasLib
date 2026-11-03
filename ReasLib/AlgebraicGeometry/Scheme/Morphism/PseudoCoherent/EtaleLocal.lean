@@ -23,11 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.PseudoCoherent
 
-/-- Pseudo-coherence of scheme morphisms is étale local on the source and target. -/
-instance isEtaleLocalAtSourceAndTarget :
-    AlgebraicGeometry.IsEtaleLocalAtSourceAndTarget
-      (@AlgebraicGeometry.PseudoCoherent :
-        MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
-  sorry
-
 end AlgebraicGeometry.PseudoCoherent

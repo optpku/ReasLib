@@ -41,19 +41,10 @@ variable [HasWeakSheafify (JD.over V) (Type w)]
 variable [∀ P : (Over V)ᵒᵖ ⥤ Type w, (Over.forget V).op.HasLeftKanExtension P]
 variable [HasWeakSheafify (JC.over (u.obj V)) (Type w)]
 variable [∀ P : (Over V)ᵒᵖ ⥤ Type w, (Over.post u).op.HasLeftKanExtension P]
-variable [PreservesFiniteLimits
-  ((Over.post u).sheafPullback (Type w) (JD.over V) (JC.over (u.obj V)))]
+
 variable [HasSheafify (JC.over U) (Type w)]
 variable [∀ P : (Over U)ᵒᵖ ⥤ Type w, (Over.forget U).op.HasLeftKanExtension P]
 variable [∀ P : (Over U)ᵒᵖ ⥤ Type w, (Over.map c).op.HasPointwiseRightKanExtension P]
-
-/-- Localizing the inverse image of a morphism of sites commutes with the two
-slice lower-shriek functors. -/
-@[stacks 04IN "(1)"]
-theorem inverseImageOverPullback_of_morphism :
-    IsIsomorphic
-      (u.sheafPullback (Type w) JD JC ⋙ JC.overPullback (Type w) U)
-      (JD.overPullback (Type w) V ⋙ (u.localizedMorphismOfTopoi c).inverseImage) := sorry
 
 end Pullback
 
@@ -70,22 +61,10 @@ variable [HasWeakSheafify (JD.over V) (Type (max u v))]
 variable [∀ P : (Over V)ᵒᵖ ⥤ Type (max u v), (Over.forget V).op.HasLeftKanExtension P]
 variable [HasWeakSheafify (JC.over (u.obj V)) (Type (max u v))]
 variable [∀ P : (Over V)ᵒᵖ ⥤ Type (max u v), (Over.post u).op.HasLeftKanExtension P]
-variable [PreservesFiniteLimits
-  ((Over.post u).sheafPullback (Type (max u v)) (JD.over V) (JC.over (u.obj V)))]
+
 variable [HasSheafify (JC.over U) (Type (max u v))]
 variable [∀ P : (Over U)ᵒᵖ ⥤ Type (max u v), (Over.forget U).op.HasLeftKanExtension P]
 variable [∀ P : (Over U)ᵒᵖ ⥤ Type (max u v), (Over.map c).op.HasPointwiseRightKanExtension P]
-
-/-- Under representable localization, the inverse image of a localized morphism of sites is
-pullback along the canonical representable base-change map. -/
-@[stacks 04IN "(2)"]
-theorem representableInverseImage_of_morphism :
-    IsIsomorphic
-      ((u.localizedMorphismOfTopoi c).inverseImage ⋙ comparison JC U)
-      (comparison JD V ⋙ Over.post (u.sheafPullback (Type (max u v)) JD JC) ⋙
-        Over.pullback
-          (JC.sheafifiedRepresentableMap c ≫
-            SheafifiedRepresentable.pullbackComparison u JD JC V)) := sorry
 
 end Representable
 
@@ -102,21 +81,10 @@ variable [HasWeakSheafify (JC.over (u.obj V)) (Type w)]
 variable [HasWeakSheafify (JC.over (u.obj V')) (Type w)]
 variable [∀ P : (Over V)ᵒᵖ ⥤ Type w, (Over.post u).op.HasLeftKanExtension P]
 variable [∀ P : (Over V')ᵒᵖ ⥤ Type w, (Over.post u).op.HasLeftKanExtension P]
-variable [PreservesFiniteLimits
-  ((Over.post u).sheafPullback (Type w) (JD.over V) (JC.over (u.obj V)))]
-variable [PreservesFiniteLimits
-  ((Over.post u).sheafPullback (Type w) (JD.over V') (JC.over (u.obj V')))]
+
 variable [HasSheafify (JC.over U) (Type w)] [HasSheafify (JC.over U') (Type w)]
 variable [∀ P : (Over U)ᵒᵖ ⥤ Type w, (Over.map c).op.HasPointwiseRightKanExtension P]
 variable [∀ P : (Over U')ᵒᵖ ⥤ Type w, (Over.map c').op.HasPointwiseRightKanExtension P]
-
-/-- A commutative square of localization parameters induces the corresponding square of
-localized inverse-image functors for a morphism of sites. -/
-@[stacks 04IN "(3)"]
-theorem inverseImageOverMapPullback_of_morphism :
-    IsIsomorphic
-      ((u.localizedMorphismOfTopoi c).inverseImage ⋙ JC.overMapPullback (Type w) a)
-      (JD.overMapPullback (Type w) b ⋙ (u.localizedMorphismOfTopoi c').inverseImage) := sorry
 
 end Naturality
 

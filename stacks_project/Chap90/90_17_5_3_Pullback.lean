@@ -26,18 +26,3 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 variable (A : ArtinianLocalAlgCat Λ k)
 variable (I : Type u) [AddCommGroup I] [Module k I] [Module.Finite k I]
 
-#check (ArtinianLocalAlgCat.squareZeroPullback A I : ArtinianLocalAlgCat Λ k)
-
-#check (ArtinianLocalAlgCat.squareZeroPullbackFst A I : squareZeroPullback A I ⟶ A)
-
-#check (ArtinianLocalAlgCat.squareZeroPullbackSnd A I :
-  squareZeroPullback A I ⟶ squareZero Λ k I)
-
-#check (ArtinianLocalAlgCat.squareZeroPullbackSection A I : A ⟶ squareZeroPullback A I)
-
-#check (ArtinianLocalAlgCat.isPullback_squareZeroPullback A I :
-  IsPullback (squareZeroPullbackFst A I) (squareZeroPullbackSnd A I)
-    (toResidue A) (squareZeroToResidue Λ k I))
-
-#check (ArtinianLocalAlgCat.squareZeroPullbackSection_comp_fst A I :
-  squareZeroPullbackSection A I ≫ squareZeroPullbackFst A I = 𝟙 A)

@@ -35,27 +35,6 @@ variable [∀ X, GradedAlgebra (Hgrade X)] [∀ X, GradedAlgebra (CHgrade X)]
 variable {cyclePullback : ∀ {X Y : V}, (X ⟶ Y) → CHgrade Y →ₐᵍ[ℤ] CHgrade X}
 variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 
-/-- The cycle class of a pushed-forward fundamental cycle has the bidegree
-prescribed by the difference of dimensions. -/
-theorem cycleClass_pushforward_one_mem
-    (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward)
-    {X Y : V} {d e : ℕ} (hX : T.IsNonemptyEquidimensional X d)
-    (hY : T.IsNonemptyEquidimensional Y e) (i : X ⟶ Y) :
-    T.cycleClass Y (cyclePushforward i (1 : CHgrade X 0)) ∈
-      Hgrade Y (2 * ((e : ℤ) - d)) := sorry
-
-/-- For a closed immersion of nonempty equidimensional represented schemes, the cycle
-class of the pushed-forward fundamental cycle is the cohomological pushforward of one. -/
-theorem fundamentalCycleClass_eq_pushforward_one
-    (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward)
-    {X Y : V} {d e : ℕ} (hX : T.IsNonemptyEquidimensional X d)
-    (hY : T.IsNonemptyEquidimensional Y e) (i : X ⟶ Y)
-    [IsClosedImmersion (T.scheme.map i).left] :
-    T.cycleClass Y (cyclePushforward i (1 : CHgrade X 0)) =
-      T.pushforward hX hY i (1 : Hgrade X (0)) := sorry
-
 end SchemeClassicalTheory
 
 end WeilCohomology

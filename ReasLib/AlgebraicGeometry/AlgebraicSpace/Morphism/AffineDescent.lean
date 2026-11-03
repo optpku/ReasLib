@@ -44,51 +44,11 @@ namespace AffineLocalAtTarget
 
 variable {S : Scheme.{u}} {P : MorphismProperty (AlgebraicSpace S)}
 
-/-- The trivial morphism property is affine-local on the target. -/
-instance instTop : AffineLocalAtTarget (⊤ : MorphismProperty (AlgebraicSpace S)) := sorry
-
-/-- An isomorphism-invariant morphism property detected by affine base changes
-is stable under arbitrary base change. -/
-instance instIsStableUnderBaseChange [AffineLocalAtTarget P] [P.RespectsIso] :
-    P.IsStableUnderBaseChange := sorry
-
 end AffineLocalAtTarget
-
-/-- Descent of a morphism property of algebraic spaces along surjective
-morphisms satisfying `Q` whose source and target are affine schemes over `S`. -/
-class AffineDescendsAlong {S : Scheme.{u}}
-    (P Q : MorphismProperty (AlgebraicSpace S)) : Prop where
-  /-- Apply affine descent to a pullback square over affine source and target
-  schemes. -/
-  of_isPullback {A X : AlgebraicSpace S} {Z' Z : Over S}
-      [AlgebraicGeometry.IsAffine Z'.left] [AlgebraicGeometry.IsAffine Z.left]
-      {fst : A ⟶ ofOver Z'} {snd : A ⟶ X}
-      {p : ofOver Z' ⟶ ofOver Z} {f : X ⟶ ofOver Z} :
-    IsPullback fst snd p f → Surjective p → Q p → P fst → P f
 
 namespace AffineDescendsAlong
 
 variable {S : Scheme.{u}} {P Q : MorphismProperty (AlgebraicSpace S)}
-
-/-- Unrestricted descent along surjective `Q`-morphisms implies affine descent. -/
-instance ofDescendsAlong
-    [P.DescendsAlong ((@Surjective S : MorphismProperty (AlgebraicSpace S)) ⊓ Q)] :
-    AffineDescendsAlong P Q := sorry
-
-/-- A morphism has `P` if its pullback along a surjective `Q`-morphism of
-affine schemes over `S` has `P`, provided `P` satisfies affine descent along `Q`. -/
-theorem of_pullback_fst [AffineDescendsAlong P Q]
-    {X : AlgebraicSpace S} {Z' Z : Over S}
-    [AlgebraicGeometry.IsAffine Z'.left] [AlgebraicGeometry.IsAffine Z.left]
-    (p : ofOver Z' ⟶ ofOver Z) (f : X ⟶ ofOver Z)
-    (hp : Surjective p) (hQ : Q p) (hfst : P (pullback.fst p f)) : P f := sorry
-
-/-- For isomorphism-invariant properties `P` and `Q`, affine descent of `P`
-along `Q` applies to surjective `Q`-morphisms between affine algebraic spaces. -/
-theorem of_isPullback_isAffine [AffineDescendsAlong P Q] [P.RespectsIso] [Q.RespectsIso]
-    {A Z' X Z : AlgebraicSpace S} [IsAffine Z'] [IsAffine Z]
-    {fst : A ⟶ Z'} {snd : A ⟶ X} {p : Z' ⟶ Z} {f : X ⟶ Z} :
-    IsPullback fst snd p f → Surjective p → Q p → P fst → P f := sorry
 
 end AffineDescendsAlong
 

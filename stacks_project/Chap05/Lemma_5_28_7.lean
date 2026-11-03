@@ -13,5 +13,4 @@ import StacksCheckRecall
 
 /- Lemma 5.28.7: a finite constructible cover admits a subordinate finite constructible
 stratification. -/
-@[stacks 09Y4]
-#check FiniteStratification.exists_constructible_subordinate_to_cover
+

@@ -104,13 +104,6 @@ noncomputable def compIso :
       (TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).hom.base).obj Z.sheaf :=
   (TopCat.Sheaf.pullbackComp (A := CommRingCat.{u}) f.hom.base g.hom.base).app Z.sheaf
 
-/-- The iterated inverse-image structure map is the composite structure map after transport
-along `compIso`. -/
-@[stacks 03D6 "compatibility of inverse-image structure-sheaf composition"]
-theorem compositeMap_eq :
-    compositeMap f g =
-      (compIso f g).hom ≫ inverseImageStructureSheafHomComm (f ≫ g) := sorry
-
 end StructureSheaf
 
 end RingedSpace.Hom

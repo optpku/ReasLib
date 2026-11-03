@@ -36,24 +36,6 @@ def fiberSupportDimensionAt {X S : Scheme.{u}} (f : X ⟶ S)
       (Set.inter (U : Set (f.fiber (f x)))
         (moduleSupport ((pullback (f.fiberι (f x))).obj F)))
 
-/-- `fiberSupportDimensionAt f F x` is computed from intersections of the fibre support with
-ambient open neighbourhoods of `x`. -/
-theorem fiberSupportDimensionAt_def {X S : Scheme.{u}} (f : X ⟶ S)
-    (F : X.Modules) (x : X) :
-    fiberSupportDimensionAt f F x =
-      ⨅ U : OpenNhdsOf (f.asFiber x),
-        topologicalKrullDim
-          (Set.inter (U : Set (f.fiber (f x)))
-            (moduleSupport ((pullback (f.fiberι (f x))).obj F))) := sorry
-
-/-- At a point of the fibre support, the ambient-point support dimension agrees with the
-local dimension of the corresponding support point. -/
-theorem fiberSupportDimensionAt_eq_topologicalKrullDimAt {X S : Scheme.{u}}
-    (f : X ⟶ S) (F : X.Modules) (x : X)
-    (supportPoint : moduleSupport ((pullback (f.fiberι (f x))).obj F))
-    (supportPoint_eq : (supportPoint : f.fiber (f x)) = f.asFiber x) :
-    fiberSupportDimensionAt f F x = topologicalKrullDimAt supportPoint := sorry
-
 /-- A one-step dévissage at an ambient point of a fibre, including the distinguished-point
 data and the local-dimension condition without requiring the point to lie in the support. -/
 structure OneStepDevissageAtPoint {S : Scheme.{u}} (X : Over S) (F : X.left.Modules)
@@ -110,28 +92,6 @@ def ofDiagram
   distinguishedFiber := distinguishedFiber
   basePoint := basePoint
   residueExtension := residueExtension
-
-/-- The support-point formulation supplies the ambient-point maximal-dimension condition. -/
-theorem ofSupportPoint_maximalSupportDimension (D : OneStepDevissageAt X F x) :
-    fiberSupportDimensionAt X.hom F x =
-      fiberSupportDimension X.hom F (X.hom x) := sorry
-
-/-- Regard a support-point one-step dévissage as one at the underlying ambient fibre point. -/
-def ofSupportPoint (D : OneStepDevissageAt X F x) : OneStepDevissageAtPoint X F x where
-  toOneStepDevissage := D.toOneStepDevissage
-  maximalSupportDimension := ofSupportPoint_maximalSupportDimension D
-  z := D.z
-  y := D.y
-  i_z := D.i_z
-  π_z := D.π_z
-  distinguishedFiber := D.distinguishedFiber
-  basePoint := D.basePoint
-  residueExtension := D.residueExtension
-
-/-- The two maps from the distinguished auxiliary point have the prescribed values. -/
-theorem mapsDistinguishedPoint (D : OneStepDevissageAtPoint X F x) :
-    let E := D.toOneStepDevissage
-    E.i.left D.z = x ∧ E.π.left D.z = D.y := sorry
 
 end OneStepDevissageAtPoint
 

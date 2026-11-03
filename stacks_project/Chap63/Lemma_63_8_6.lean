@@ -59,46 +59,6 @@ variable [HasDerivedCategory (Sheaf Z.smallEtaleTopology (ModuleCat.{u} Λ))]
 /- Lemma 63.8.6: For a commutative triangle with locally quasi-finite `f`
 and `g` and proper `h`, there is a canonical map `g_! K ⟶ Rh_*(f_! K)`.
 It is invertible for bounded-below torsion cohomology or torsion coefficients. -/
-@[stacks 0F7G] #check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekProper f h w Λ :
-  [((smallEtalePullback h).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) Z.smallEtaleTopology Y.smallEtaleTopology).Additive] →
-  [(lowerShriekModule f Λ ⋙ ((smallEtalePullback h).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) Z.smallEtaleTopology Y.smallEtaleTopology)).Additive] →
-  [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived ((smallEtalePullback h).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) Z.smallEtaleTopology Y.smallEtaleTopology))
-      (HomologicalComplex.quasiIso
-        (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))] →
-  lowerShriekModuleDerived g Λ ⟶
-    lowerShriekModuleDerived f Λ ⋙ etaleDerivedPushforward h)
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekProper_isIso_of_isGE_isTorsion f h w Λ :
-  [((smallEtalePullback h).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) Z.smallEtaleTopology Y.smallEtaleTopology).Additive] →
-  [(lowerShriekModule f Λ ⋙ ((smallEtalePullback h).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) Z.smallEtaleTopology Y.smallEtaleTopology)).Additive] →
-  [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived ((smallEtalePullback h).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) Z.smallEtaleTopology Y.smallEtaleTopology))
-      (HomologicalComplex.quasiIso
-        (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))] →
-  (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))) →
-  etaleDerivedIsTorsion K → (n : ℤ) → [DerivedCategory.IsGE K n] →
-  IsIso ((etaleDerivedLowerShriekProper f h w Λ).app K))
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekProper_isIso_of_isTorsion f h w Λ :
-  [((smallEtalePullback h).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) Z.smallEtaleTopology Y.smallEtaleTopology).Additive] →
-  [(lowerShriekModule f Λ ⋙ ((smallEtalePullback h).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) Z.smallEtaleTopology Y.smallEtaleTopology)).Additive] →
-  [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived ((smallEtalePullback h).sheafPushforwardContinuous
-        (ModuleCat.{u} Λ) Z.smallEtaleTopology Y.smallEtaleTopology))
-      (HomologicalComplex.quasiIso
-        (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))] →
-  AddMonoid.IsTorsion Λ →
-  (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))) →
-  IsIso ((etaleDerivedLowerShriekProper f h w Λ).app K))
 
 end AlgebraicGeometry.Scheme.Etale
 

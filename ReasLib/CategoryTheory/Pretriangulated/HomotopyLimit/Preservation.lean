@@ -30,22 +30,4 @@ variable {D : Type u₁} [Category.{v₁} D] [Limits.HasZeroObject D] [Preadditi
 variable {E : Type u₂} [Category.{v₂} E] [Limits.HasZeroObject E] [Preadditive E]
   [HasShift E ℤ] [∀ n : ℤ, (shiftFunctor E n).Additive] [Pretriangulated E]
 
-/-- Stacks 08TC: a triangulated functor preserves a specified sequential homotopy limit as soon
-as it preserves the product of that particular tower.  This is the family-level interface used
-when global preservation of all countable products would be unnecessarily strong. -/
-@[stacks 08TC "homotopy limit under a functor preserving the specified product"]
-theorem mapOfPreservesProduct {K : SequentialInverseSystem D} {X : D}
-    (h : HomotopyLimit.IsOf K X) (F : D ⥤ E)
-    [F.Additive] [F.CommShift ℤ] [F.IsTriangulated]
-    [PreservesLimit (Discrete.functor K.family) F] :
-    HomotopyLimit.IsOf (K ⋙ F) (F.obj X) := sorry
-
-/-- Stacks 08TC: a triangulated functor preserving countable products preserves sequential
-homotopy limits. -/
-@[stacks 08TC]
-theorem map {K : SequentialInverseSystem D} {X : D} (h : HomotopyLimit.IsOf K X)
-    (F : D ⥤ E) [F.Additive] [F.CommShift ℤ] [F.IsTriangulated]
-    [PreservesLimitsOfShape (Discrete ℕ) F] :
-    HomotopyLimit.IsOf (K ⋙ F) (F.obj X) := sorry
-
 end CategoryTheory.HomotopyLimit.IsOf

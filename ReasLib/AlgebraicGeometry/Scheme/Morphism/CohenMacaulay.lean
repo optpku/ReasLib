@@ -33,22 +33,7 @@ local ring of the fibre at the distinguished point is Cohen--Macaulay. -/
 def CohenMacaulayAt (f : X ⟶ Y) (x : X) : Prop :=
   f.flatAt x ∧ CohenMacaulayRing (fiberStalkAt f x)
 
-/-- A scheme morphism is Cohen--Macaulay at a point exactly when it is flat
-there and its distinguished fibre stalk is a Cohen--Macaulay ring. -/
-theorem cohenMacaulayAt_iff (f : X ⟶ Y) (x : X) :
-    f.CohenMacaulayAt x ↔
-      f.flatAt x ∧ CohenMacaulayRing (fiberStalkAt f x) := sorry
-
 namespace CohenMacaulayAt
-
-/-- A morphism that is Cohen--Macaulay at a point is flat there. -/
-theorem flatAt {f : X ⟶ Y} {x : X} (h : f.CohenMacaulayAt x) :
-    f.flatAt x := sorry
-
-/-- The distinguished fibre stalk of a morphism that is Cohen--Macaulay at a
-point is a Cohen--Macaulay ring. -/
-theorem fiberStalk {f : X ⟶ Y} {x : X} (h : f.CohenMacaulayAt x) :
-    CohenMacaulayRing (fiberStalkAt f x) := sorry
 
 end CohenMacaulayAt
 
@@ -67,28 +52,6 @@ namespace CohenMacaulay
 
 variable {X Y : Scheme.{u}}
 
-/-- Every Cohen--Macaulay scheme morphism is flat. -/
-instance instFlat (f : X ⟶ Y) [CohenMacaulay f] : Flat f := sorry
-
-/-- Every locally Noetherian fibre of a Cohen--Macaulay scheme morphism is a
-Cohen--Macaulay scheme. -/
-instance instFiber (f : X ⟶ Y) [CohenMacaulay f]
-    [∀ y : Y, IsLocallyNoetherian (f.fiber y)] (y : Y) :
-    Scheme.CohenMacaulay (f.fiber y) := sorry
-
 end CohenMacaulay
-
-/-- A scheme morphism is Cohen--Macaulay exactly when it is Cohen--Macaulay at
-every point of its source. -/
-theorem cohenMacaulay_iff_forall_cohenMacaulayAt {X Y : Scheme.{u}}
-    (f : X ⟶ Y) :
-    CohenMacaulay f ↔ ∀ x : X, f.CohenMacaulayAt x := sorry
-
-/-- A scheme morphism with locally Noetherian fibres is Cohen--Macaulay exactly
-when it is flat and all of its fibres are Cohen--Macaulay schemes. -/
-theorem cohenMacaulay_iff_flat_and_fibers {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [∀ y : Y, IsLocallyNoetherian (f.fiber y)] :
-    CohenMacaulay f ↔
-      Flat f ∧ ∀ y : Y, Scheme.CohenMacaulay (f.fiber y) := sorry
 
 end AlgebraicGeometry

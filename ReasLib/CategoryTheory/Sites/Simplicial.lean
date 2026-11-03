@@ -41,24 +41,11 @@ abbrev precoverage (J : Precoverage C) : Precoverage (SimplexCategory × C) :=
 abbrev topology (J : GrothendieckTopology C) : GrothendieckTopology (SimplexCategory × C) :=
   J.onSnd SimplexCategory
 
-/-- The simplicial-site topology is the topology inherited along the projection to `C`. -/
-@[stacks 09D1 "simplicial site as an inherited topology",
-  stacks 06NU "simplicial site as an inherited topology"]
-theorem topology_eq_inherited (J : GrothendieckTopology C) :
-    topology J = projection.inheritedTopology J := sorry
-
 /-- Uncurrying simplicial degree and site variables gives a presheaf on the simplicial site. -/
 @[stacks 09D1 "simplicial-site presheaf functor"]
 abbrev presheafFunctor (J : GrothendieckTopology C)
     (A : Type w) [Category.{x} A] :
     SimplicialObject (Sheaf J A) ⥤ (SimplexCategory × C)ᵒᵖ ⥤ A :=
   ProductSite.presheafFunctor SimplexCategory J A
-
-/-- A simplicial sheaf is canonically a sheaf on the simplicial site. -/
-@[stacks 09D1 "simplicial-site sheaf functor"]
-abbrev sheafFunctor (J : GrothendieckTopology C)
-    (A : Type w) [Category.{x} A] :
-    SimplicialObject (Sheaf J A) ⥤ Sheaf (topology J) A :=
-  ProductSite.sheafFunctor SimplexCategory J A
 
 end CategoryTheory.SimplicialSite

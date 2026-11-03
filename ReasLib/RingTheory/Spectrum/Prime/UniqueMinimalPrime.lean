@@ -27,29 +27,10 @@ namespace PrimeSpectrum.UniqueMinimalPrime
 
 variable {R : Type u} [CommRing R]
 
-/-- A commutative ring has a unique minimal prime exactly when its nilradical is prime. -/
-theorem iff_isPrime_nilradical :
-    (∃! p : Ideal R, p ∈ minimalPrimes R) ↔ (nilradical R).IsPrime := sorry
-
-/-- A commutative ring has a unique minimal prime exactly when its reduction is a domain. -/
-theorem iff_isDomain_quotient_nilradical :
-    (∃! p : Ideal R, p ∈ minimalPrimes R) ↔
-      IsDomain (R ⧸ nilradical R) := sorry
-
-/-- A commutative ring has a unique minimal prime exactly when the nilradical is its only
-minimal prime. -/
-theorem iff_minimalPrimes_eq_singleton_nilradical :
-    (∃! p : Ideal R, p ∈ minimalPrimes R) ↔
-      minimalPrimes R = {nilradical R} := sorry
-
 end PrimeSpectrum.UniqueMinimalPrime
 
 namespace PrimeSpectrum.UniqueMinimalPrime
 
 variable {R : Type u} [CommSemiring R]
-
-/-- A prime nilradical is the only minimal prime of a commutative semiring. -/
-theorem minimalPrimes_eq_singleton_nilradical_of_isPrime
-    (h : (nilradical R).IsPrime) : minimalPrimes R = {nilradical R} := sorry
 
 end PrimeSpectrum.UniqueMinimalPrime

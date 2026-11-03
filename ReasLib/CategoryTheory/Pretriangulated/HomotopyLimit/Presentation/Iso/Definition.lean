@@ -59,37 +59,6 @@ def toHom {K L : SequentialInverseSystem D} {e : K ≅ L} {X Y : D}
   ιComm := Φ.ιComm
   connectingComm := Φ.connectingComm
 
-/-- The underlying map after forgetting invertibility is the forward object isomorphism. -/
-@[simp]
-theorem toHom_hom {K L : SequentialInverseSystem D} {e : K ≅ L} {X Y : D}
-    {P : Presentation K X} {Q : Presentation L Y}
-    (Φ : Presentation.Iso e P Q) : Φ.toHom.hom = Φ.iso.hom := sorry
-
-/-- Inclusion compatibility of a presentation isomorphism as a morphism equation. -/
-@[reassoc]
-theorem ι_naturality {K L : SequentialInverseSystem D} {e : K ≅ L} {X Y : D}
-    {P : Presentation K X} {Q : Presentation L Y}
-    (Φ : Presentation.Iso e P Q) :
-    P.ι ≫ ProductCone.map P.product Q.product e.hom = Φ.iso.hom ≫ Q.ι := sorry
-
-/-- Connecting compatibility of a presentation isomorphism as a morphism equation. -/
-@[reassoc]
-theorem connecting_naturality
-    {K L : SequentialInverseSystem D} {e : K ≅ L} {X Y : D}
-    {P : Presentation K X} {Q : Presentation L Y}
-    (Φ : Presentation.Iso e P Q) :
-    P.connecting ≫ Φ.iso.hom⟦(1 : ℤ)⟧' =
-      ProductCone.map P.product Q.product e.hom ≫ Q.connecting := sorry
-
-/-- A presentation isomorphism commutes with every canonical stage projection. -/
-@[reassoc, stacks 08TC]
-theorem stageProjection_naturality
-    {K L : SequentialInverseSystem D} {e : K ≅ L} {X Y : D}
-    {P : Presentation K X} {Q : Presentation L Y}
-    (Φ : Presentation.Iso e P Q) (n : ℕ) :
-    P.stageProjection n ≫ e.hom.app (op n) =
-      Φ.iso.hom ≫ Q.stageProjection n := sorry
-
 end Presentation.Iso
 
 end CategoryTheory.HomotopyLimit

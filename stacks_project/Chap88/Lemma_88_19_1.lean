@@ -33,13 +33,4 @@ of `A` such that `IsAdic (Ideal.map φ I)`: adicity ensures its extension `I B`
 is an ideal of definition of `B`, while `IsRigEtaleOver` takes that `A`-ideal
 as in Definition 88.8.1. The Lemma 88.11.1 conditions are represented by
 `φ.IsAdicHom ∧ φ.TopologicallyOfFiniteType`. -/
-@[stacks 0GCU] #check (RingHom.exists_rigEtaleOver_iff_forall :
-  ∀ {A B : Type u} [CommRing A] [CommRing B]
-    [TopologicalSpace A] [IsAdicRing A] [IsNoetherianRing A]
-    [TopologicalSpace B] [IsAdicRing B] [IsNoetherianRing B]
-    {φ : A →+* B}, Continuous φ →
-    ((φ.IsAdicHom ∧ φ.TopologicallyOfFiniteType ∧
-        ∃ I : Ideal A,
-          IsIdealOfDefinition I ∧ IsAdic (Ideal.map φ I) ∧ φ.IsRigEtaleOver I) ↔
-      (φ.IsAdicHom ∧ φ.TopologicallyOfFiniteType ∧
-        ∀ I : Ideal A, IsIdealOfDefinition I → φ.IsRigEtaleOver I)))
+

@@ -24,8 +24,6 @@ source-specific failure of the directed-system conclusion.
 
 /- Example 10.8.5: the fork gives a direct counterexample to the directed-system conclusion of
 Lemma 10.8.4. -/
-@[stacks 00D8 "failure without directedness"]
-#check @ModuleCat.PushoutQuotient.exists_inl_eq_zero_not_eventually_zero
 
 @[stacks 00D8 "explicit fork quotient"]
 #check @ModuleCat.PushoutQuotient.quotient
@@ -33,8 +31,3 @@ Lemma 10.8.4. -/
 @[stacks 00D8 "explicit fork colimit"]
 #check @ModuleCat.PushoutQuotient.isColimit
 
-@[stacks 00D8 "left-leg kernel formula"]
-#check @ModuleCat.PushoutQuotient.ker_inl
-
-@[stacks 00D8 "source kernel formula"]
-#check @ModuleCat.PushoutQuotient.ker_inl_comp

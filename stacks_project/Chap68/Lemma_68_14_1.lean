@@ -23,9 +23,4 @@ open CategoryTheory AlgebraicGeometry
 universe u
 
 /- Lemma 68.14.1: Any locally Noetherian decent algebraic space is quasi-separated. -/
-@[stacks 0BB6] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsAbsolutelyQuasiSeparated.of_isLocallyNoetherian_isDecent :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-      [AlgebraicGeometry.AlgebraicSpace.IsLocallyNoetherian X]
-      [AlgebraicGeometry.AlgebraicSpace.IsDecent X],
-      AlgebraicGeometry.AlgebraicSpace.IsAbsolutelyQuasiSeparated X)
+

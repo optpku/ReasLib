@@ -29,11 +29,4 @@ variable {C : Type u} [Category.{v} C]
 variable {X Y Z :
   FiberedCategoryOver.Groupoids.{u, v, max w (max u (max v vB)), max v vB} C}
 
-/-- The canonical functor from the two-fibre product of two faithful morphisms of
-categories fibred in groupoids to their common target is faithful. -/
-instance toBase_faithful (f : X ⟶ Y) (g : Z ⟶ Y)
-    [Functor.Faithful (toFunctor f)] [Functor.Faithful (toFunctor g)] :
-    Functor.Faithful
-      (toFunctor (CategoryTheory.TwoFibreProduct.fst.{u, v, w, vB} f g ≫ f)) := sorry
-
 end CategoryTheory.FiberedCategoryOver.Groupoids.TwoFibreProduct

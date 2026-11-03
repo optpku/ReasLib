@@ -30,11 +30,4 @@ universe u
 /- Lemma 101.3.7: Let `f : X ⟶ Y` be a morphism of algebraic stacks
 representable by algebraic spaces. Then the following are equivalent: `f` is
 locally separated, and `Hom.diagonal f` is an immersion. -/
-@[stacks 04YU] #check (AlgebraicGeometry.Groupoids.Hom.locallySeparated_tfae :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y},
-    relativelyRepresentableByAlgebraicSpaces f →
-    List.TFAE
-      [AlgebraicGeometry.Groupoids.Hom.has (@AlgebraicSpace.LocallySeparated S) f,
-        AlgebraicGeometry.Groupoids.Hom.has (@AlgebraicSpace.IsImmersion S)
-          (Hom.diagonal.{u + 1, u, u + 1} f)])
+

@@ -21,10 +21,3 @@ as a stronger all-characteristic companion.
 @stack 0321
 -/
 
-@[stacks 0321 "(1)"]
-#check @Algebra.formallySmooth_of_charZero
-
-@[stacks 0321 "(2)"]
-#check @Algebra.FormallySmooth.CharP.iff_isSeparableOver
-
-#check @Algebra.formallySmooth_iff_isSeparableOver

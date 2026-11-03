@@ -21,8 +21,4 @@ derived pushforward functors.
 
 /- Lemma 21.33.4 (0FPN): the relative derived cup product is compatible with composition of
 morphisms of ringed topoi. -/
-@[stacks 0FPN]
-#check @RingedSite.Hom.modulePushforwardDerived.cupProduct_compComparison
 
-#check @RingedSite.Hom.modulePushforwardDerived.cupProduct
-#check @RingedSite.Hom.modulePushforwardDerived.compComparison

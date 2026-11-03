@@ -32,35 +32,4 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
-/-- The integral tensor power of an invertible scheme module, defined by the
-corresponding tensor-right autoequivalence applied to the structure module. -/
-noncomputable def tensorPowerInt
-    (L : X.Modules) [Invertible L] (d : ℤ) : X.Modules :=
-  MonoidalCategory.InvertiblePower.eval L
-    (SheafOfModules.unit X.ringCatSheaf : X.Modules) d
-
-/-- The autoequivalence expression defining `tensorPowerInt`. -/
-theorem tensorPowerInt_def
-    (L : X.Modules) [Invertible L] (d : ℤ) :
-    tensorPowerInt L d =
-      (((tensorRight L).asEquivalence ^ d).functor.obj
-        (SheafOfModules.unit X.ringCatSheaf : X.Modules)) := sorry
-
-/-- The twist of a scheme module by an integral tensor power of an invertible
-scheme module. -/
-noncomputable def twistByTensorPower
-    (L F : X.Modules) [Invertible L] (d : ℤ) : X.Modules :=
-  tensorObj F (tensorPowerInt L d)
-
-/-- The tensor-product expression defining `twistByTensorPower`. -/
-theorem twistByTensorPower_def
-    (L F : X.Modules) [Invertible L] (d : ℤ) :
-    twistByTensorPower L F d = tensorObj F (tensorPowerInt L d) := sorry
-
-/-- Every integral tensor power of an invertible scheme module is invertible. -/
-@[instance]
-theorem tensorPowerInt_isInvertible
-    (L : X.Modules) [Invertible L] (d : ℤ) :
-    Invertible (tensorPowerInt L d) := sorry
-
 end AlgebraicGeometry.Scheme.Modules

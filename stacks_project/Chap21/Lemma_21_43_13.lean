@@ -19,5 +19,3 @@ topology-change adjunction, sections counit equivalence, and Leray comparison id
 @[stacks 0H0T]
 #check @Adjunction.CounitLeray.homEquiv
 
-#check @Adjunction.CounitLeray.homEquiv_apply
-#check @Adjunction.CounitLeray.homEquiv_symm_apply

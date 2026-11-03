@@ -23,14 +23,3 @@ holds after viewing `X` as an algebraic space over the terminal scheme.
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.IsAbsolutelySeparated :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}, AlgebraicGeometry.AlgebraicSpace S → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsAbsolutelyLocallySeparated :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}, AlgebraicGeometry.AlgebraicSpace S → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsAbsolutelyQuasiSeparated :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}, AlgebraicGeometry.AlgebraicSpace S → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsAbsolutelyZariskiLocallyQuasiSeparated :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}, AlgebraicGeometry.AlgebraicSpace S → Prop)

@@ -32,50 +32,16 @@ namespace CategoryTheory.FilteredObject.FiniteDerived
 
 variable (C : Type u) [_root_.CategoryTheory.Category.{v} C] [Abelian C]
 variable [HasDerivedCategory (GradedObject ℤ C)]
-variable (h_inverts : AssociatedGraded.Inverts C)
 
 namespace Plus.Quotient
-
-/-- The bounded-below quotient functor commutes with integer shifts. -/
-@[stacks 05S6 "bounded-below finite filtered localization"]
-noncomputable instance commShift :
-    (functor C h_inverts).CommShift ℤ :=
-  Functor.CommShift.ofComp (compInclusionIso C h_inverts) ℤ
-
-/-- The bounded-below quotient functor is triangulated. -/
-@[stacks 05S6 "bounded-below finite filtered localization"]
-instance isTriangulated :
-    (functor C h_inverts).IsTriangulated := sorry
 
 end Plus.Quotient
 
 namespace Minus.Quotient
 
-/-- The bounded-above quotient functor commutes with integer shifts. -/
-@[stacks 05S6 "bounded-above finite filtered localization"]
-noncomputable instance commShift :
-    (functor C h_inverts).CommShift ℤ :=
-  Functor.CommShift.ofComp (compInclusionIso C h_inverts) ℤ
-
-/-- The bounded-above quotient functor is triangulated. -/
-@[stacks 05S6 "bounded-above finite filtered localization"]
-instance isTriangulated :
-    (functor C h_inverts).IsTriangulated := sorry
-
 end Minus.Quotient
 
 namespace Bounded.Quotient
-
-/-- The bounded quotient functor commutes with integer shifts. -/
-@[stacks 05S6 "bounded finite filtered localization"]
-noncomputable instance commShift :
-    (functor C h_inverts).CommShift ℤ :=
-  Functor.CommShift.ofComp (compInclusionIso C h_inverts) ℤ
-
-/-- The bounded quotient functor is triangulated. -/
-@[stacks 05S6 "bounded finite filtered localization"]
-instance isTriangulated :
-    (functor C h_inverts).IsTriangulated := sorry
 
 end Bounded.Quotient
 

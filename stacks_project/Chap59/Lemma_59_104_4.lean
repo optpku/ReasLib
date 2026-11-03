@@ -25,13 +25,6 @@ data along `{pullback.snd f (pullback.fst g g ≫ g) : X ×_Y (Z ×_Y Z) ⟶ Z �
 are equivalences of categories, then the functor from Type-valued sheaves on
 `Y.smallEtaleTopology` to singleton descent data along `{f : X ⟶ Y}` is an
 equivalence. -/
-@[stacks 0GF1]
-#check (AlgebraicGeometry.Scheme.EtaleSheaf.descentIsEquivalenceOfBaseChangeOfSurjectiveIntegral :
-    ∀ {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) [Surjective g] [IsIntegralHom g]
-    (hZ : (pseudofunctor.toDescentData (fun _ : PUnit.{1} ↦ pullback.snd f g)).IsEquivalence)
-    (hZZ : (pseudofunctor.toDescentData
-        (fun _ : PUnit.{1} ↦ pullback.snd f (pullback.fst g g ≫ g))).IsEquivalence),
-    (pseudofunctor.toDescentData (fun _ : PUnit.{1} ↦ f)).IsEquivalence)
 
 /- Lemma 59.104.4 (2): let `f : X ⟶ Y` be a morphism of schemes and let `g : Z ⟶ Y`
 be a surjective proper morphism. If the functors from Type-valued sheaves on
@@ -41,12 +34,5 @@ data along `{pullback.snd f (pullback.fst g g ≫ g) : X ×_Y (Z ×_Y Z) ⟶ Z �
 are equivalences of categories, then the functor from Type-valued sheaves on
 `Y.smallEtaleTopology` to singleton descent data along `{f : X ⟶ Y}` is an
 equivalence. -/
-@[stacks 0GF1]
-#check (AlgebraicGeometry.Scheme.EtaleSheaf.descentIsEquivalenceOfBaseChangeOfSurjectiveProper :
-    ∀ {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y) [Surjective g] [IsProper g]
-    (hZ : (pseudofunctor.toDescentData (fun _ : PUnit.{1} ↦ pullback.snd f g)).IsEquivalence)
-    (hZZ : (pseudofunctor.toDescentData
-        (fun _ : PUnit.{1} ↦ pullback.snd f (pullback.fst g g ≫ g))).IsEquivalence),
-    (pseudofunctor.toDescentData (fun _ : PUnit.{1} ↦ f)).IsEquivalence)
 
 end AlgebraicGeometry.Scheme.EtaleSheaf

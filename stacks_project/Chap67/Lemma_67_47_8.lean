@@ -19,10 +19,4 @@ universe u
 with `|X|` and `|Y|` irreducible. Then `X` and `Y` are birational if and only if there
 are nonempty open subspaces `U ⊂ X` and `V ⊂ Y` which are isomorphic as algebraic
 spaces over `S`. -/
-@[stacks 0EMU] #check (AlgebraicGeometry.AlgebraicSpace.birational_iff_nonempty_open :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [AlgebraicSpace.IsIrreducible X] [AlgebraicSpace.IsIrreducible Y],
-    AlgebraicSpace.Birational X Y ↔
-      ∃ (U : AlgebraicSpace.smallZariskiSite X) (V : AlgebraicSpace.smallZariskiSite Y)
-        (e : CategoryTheory.Iso U.left V.left),
-        Nonempty (AlgebraicSpace.Points U.left) ∧ Nonempty (AlgebraicSpace.Points V.left))
+

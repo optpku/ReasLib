@@ -31,15 +31,4 @@ variable {C : Type uC} [Category.{vC} C]
 variable {D : Type uD} [Category.{vD} D]
 variable {J : GrothendieckTopology C} {K : GrothendieckTopology D}
 
-/-- The exact module inverse-image functor associated to a continuous and cocontinuous site
-presentation. -/
-@[stacks 04BD "exact module inverse image", stacks 07AC]
-noncomputable abbrev exactFunctor
-    (f : C ⥤ D) [f.IsContinuous J K] [f.IsCocontinuous J K]
-    (R : Sheaf K RingCat.{w}) :
-    RingedSite.ModuleCat.{z} (target (K := K) R) ⥤ₑ
-      RingedSite.ModuleCat.{z} (source (J := J) (K := K) f R) :=
-  ExactFunctor.of
-    (RingedSite.Cocontinuous.moduleInverseImage (J := J) (K := K) f R)
-
 end RingedSite.Cocontinuous.moduleInverseImage

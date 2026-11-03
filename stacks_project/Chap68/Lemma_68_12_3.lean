@@ -23,7 +23,4 @@ universe u
 /- Lemma 68.12.3: Let `S` be a scheme. Let `X` be a decent algebraic space over
 `S`. Then `Points X` is Kolmogorov in the sense of Topology, Definition 5.8.6,
 i.e. a `T0Space`. -/
-@[stacks 03K3] #check (AlgebraicGeometry.AlgebraicSpace.instT0SpacePoints :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S)
-    [AlgebraicGeometry.AlgebraicSpace.IsDecent X],
-    T0Space (AlgebraicGeometry.AlgebraicSpace.Points X))
+

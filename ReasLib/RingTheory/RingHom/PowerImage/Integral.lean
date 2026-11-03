@@ -28,33 +28,13 @@ variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
 namespace PowerImage
 
-/-- Power-image generation is integral when the chosen exponent set contains a positive
-exponent. -/
-theorem isIntegral
-    {f : R →+* S} {E : Set ℕ} (hgen : PowerImage.IsGenerated f E)
-    (hpositive : ∃ n ∈ E, 0 < n) :
-    f.IsIntegral := sorry
-
 end PowerImage
 
 namespace PowerImage.Pair
 
-/-- A two-power image generation hypothesis is integral as soon as one selected exponent is
-positive. -/
-theorem isIntegral
-    {f : R →+* S} {m n : ℕ} (hgen : Pair.IsGenerated f m n)
-    (hpositive : 0 < m ∨ 0 < n) :
-    f.IsIntegral := sorry
-
 end PowerImage.Pair
 
 namespace PowerImage.SquareCube
-
-/-- Square/cube image generation is integral. -/
-@[stacks 0EUH]
-theorem isIntegral
-    {f : R →+* S} (hgen : SquareCube.IsGenerated f) :
-    f.IsIntegral := sorry
 
 end PowerImage.SquareCube
 

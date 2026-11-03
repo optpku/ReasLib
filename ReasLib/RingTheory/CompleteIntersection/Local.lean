@@ -36,32 +36,9 @@ class IsCompleteIntersectionLocalRing (R : Type u) [CommRing R] : Prop extends
   completion_isCompleteIntersection :
     IsCompleteIntersectionCompleteLocalRing (AdicCompletion (maximalIdeal R) R)
 
-/-- The complete-intersection local condition as a Noetherian condition and a completion
-condition. -/
-@[stacks 09Q3 "local complete-intersection completion criterion"]
-theorem isCompleteIntersectionLocalRing_iff (R : Type u) [CommRing R] [IsLocalRing R] :
-    IsCompleteIntersectionLocalRing R ↔
-      IsNoetherianRing R ∧
-        IsCompleteIntersectionCompleteLocalRing (AdicCompletion (maximalIdeal R) R) := sorry
-
 attribute [instance] IsCompleteIntersectionLocalRing.completion_isCompleteIntersection
 
 namespace IsCompleteIntersectionLocalRing
-
-/-- Build a complete-intersection local ring from its complete-intersection completion. -/
-@[stacks 09Q3 "local complete-intersection completion constructor"]
-theorem of_completion
-    {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-    (hCompletion :
-      IsCompleteIntersectionCompleteLocalRing (AdicCompletion (maximalIdeal R) R)) :
-    IsCompleteIntersectionLocalRing R := sorry
-
-/-- For an already complete Noetherian local ring, the local and complete-local
-complete-intersection predicates agree. -/
-@[stacks 09Q3 "complete-local comparison"]
-theorem iff_complete
-    (R : Type u) [CommRing R] [IsCompleteLocalRing R] [IsNoetherianRing R] :
-    IsCompleteIntersectionLocalRing R ↔ IsCompleteIntersectionCompleteLocalRing R := sorry
 
 end IsCompleteIntersectionLocalRing
 
@@ -74,27 +51,9 @@ class IsLocalCompleteIntersectionRing (R : Type u) [CommRing R] : Prop extends
   completeIntersection_atPrime :
     ∀ p : PrimeSpectrum R, IsCompleteIntersectionLocalRing (Localization.AtPrime p.asIdeal)
 
-/-- The local-complete-intersection condition as a Noetherian condition and a primewise local
-criterion. -/
-@[stacks 09Q3 "local complete-intersection primewise criterion"]
-theorem isLocalCompleteIntersectionRing_iff (R : Type u) [CommRing R] :
-    IsLocalCompleteIntersectionRing R ↔
-      IsNoetherianRing R ∧
-        ∀ p : PrimeSpectrum R,
-          IsCompleteIntersectionLocalRing (Localization.AtPrime p.asIdeal) := sorry
-
 attribute [instance] IsLocalCompleteIntersectionRing.completeIntersection_atPrime
 
 namespace IsLocalCompleteIntersectionRing
-
-/-- Build a local complete intersection ring from its primewise complete-intersection local
-conditions. -/
-@[stacks 09Q3 "primewise local complete-intersection constructor"]
-theorem of_localizationAtPrime
-    {R : Type u} [CommRing R] [IsNoetherianRing R]
-    (hPrime :
-      ∀ p : PrimeSpectrum R, IsCompleteIntersectionLocalRing (Localization.AtPrime p.asIdeal)) :
-    IsLocalCompleteIntersectionRing R := sorry
 
 end IsLocalCompleteIntersectionRing
 

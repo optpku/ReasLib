@@ -27,10 +27,4 @@ representable by algebraic spaces. Then `f` satisfies the existence part of
 the valuative criterion if and only if for every scheme `T` and morphism
 `T ⟶ Y` the morphism `X ×_Y T ⟶ T` satisfies the existence part of the
 valuative criterion as a morphism of algebraic spaces. -/
-@[stacks 0CLN] #check
-  (AlgebraicGeometry.AlgebraicStack.ValuativeCriterion.Existence.iff_has :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y},
-      relativelyRepresentableByAlgebraicSpaces f →
-        (AlgebraicGeometry.AlgebraicStack.ValuativeCriterion.Existence f ↔
-          Groupoids.Hom.has (@AlgebraicSpace.ValuativeCriterion.Existence S) f))
+

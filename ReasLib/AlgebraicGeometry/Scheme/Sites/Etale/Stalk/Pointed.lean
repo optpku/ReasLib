@@ -34,50 +34,6 @@ namespace AlgebraicGeometry.Scheme.Etale
 
 variable {X Y : Scheme.{u}}
 
-/-- The coproduct of pointed stalks over a geometric point. -/
-def pointedStalkCoproduct (f : X ⟶ Y) (ybar : GeometricPoint Y) :
-    Sheaf X.smallEtaleTopology Pointed.{u} ⥤ Pointed.{u} where
-  obj G := ∐ fun x : Fiber f ybar ↦
-    (toSmallEtalePoint x.point).sheafFiber.obj G
-  map {G H} φ := Limits.Sigma.map fun x : Fiber f ybar ↦
-    (toSmallEtalePoint x.point).sheafFiber.map φ
-  map_id := sorry
-  map_comp := sorry
-
-/-- The value of `pointedStalkCoproduct` is the coproduct of the stalks. -/
-theorem pointedStalkCoproduct_obj (f : X ⟶ Y) (ybar : GeometricPoint Y)
-    (G : Sheaf X.smallEtaleTopology Pointed.{u}) :
-    (pointedStalkCoproduct f ybar).obj G =
-      ∐ fun x : Fiber f ybar ↦ (toSmallEtalePoint x.point).sheafFiber.obj G := rfl
-
-/-- The map of `pointedStalkCoproduct` is the coproduct of the stalk maps. -/
-theorem pointedStalkCoproduct_map (f : X ⟶ Y) (ybar : GeometricPoint Y)
-    {G H : Sheaf X.smallEtaleTopology Pointed.{u}} (φ : G ⟶ H) :
-    (pointedStalkCoproduct f ybar).map φ =
-      Limits.Sigma.map fun x : Fiber f ybar ↦ (toSmallEtalePoint x.point).sheafFiber.map φ := rfl
-
-/-- The product of pointed skyscraper sheaves over a geometric point. -/
-def pointedSkyscraperProduct (f : X ⟶ Y) (ybar : GeometricPoint Y) :
-    Pointed.{u} ⥤ Sheaf X.smallEtaleTopology Pointed.{u} where
-  obj S := ∏ᶜ fun x : Fiber f ybar ↦
-    (toSmallEtalePoint x.point).skyscraperSheafFunctor.obj S
-  map {S T} φ := Limits.Pi.map fun x : Fiber f ybar ↦
-    (toSmallEtalePoint x.point).skyscraperSheafFunctor.map φ
-  map_id := sorry
-  map_comp := sorry
-
-/-- The value of `pointedSkyscraperProduct` is the product of the skyscrapers. -/
-theorem pointedSkyscraperProduct_obj (f : X ⟶ Y) (ybar : GeometricPoint Y) (S : Pointed.{u}) :
-    (pointedSkyscraperProduct f ybar).obj S =
-      ∏ᶜ fun x : Fiber f ybar ↦ (toSmallEtalePoint x.point).skyscraperSheafFunctor.obj S := rfl
-
-/-- The map of `pointedSkyscraperProduct` is the product of the skyscraper maps. -/
-theorem pointedSkyscraperProduct_map (f : X ⟶ Y) (ybar : GeometricPoint Y)
-    {S T : Pointed.{u}} (φ : S ⟶ T) :
-    (pointedSkyscraperProduct f ybar).map φ =
-      Limits.Pi.map fun x : Fiber f ybar ↦
-        (toSmallEtalePoint x.point).skyscraperSheafFunctor.map φ := rfl
-
 end AlgebraicGeometry.Scheme.Etale
 
 end

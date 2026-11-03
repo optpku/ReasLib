@@ -35,37 +35,6 @@ class IsRegular {S : Scheme.{u}} (X : AlgebraicSpace S) : Prop where
 
 namespace IsRegular
 
-/-- A regular algebraic space admits a representable étale locally-surjective atlas from a
-regular scheme. -/
-theorem spec {S : Scheme.{u}} (X : AlgebraicSpace S) [IsRegular X] :
-    existsSurjectiveEtale (Scheme.Regular : ObjectProperty Scheme.{u}) X :=
-  sorry
-
-/-- A representable étale locally-surjective atlas from a regular scheme witnesses that the
-algebraic space is regular. -/
-theorem of {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (h : existsSurjectiveEtale (Scheme.Regular : ObjectProperty Scheme.{u}) X) :
-    IsRegular X :=
-  sorry
-
-/-- A regular algebraic space is normal. -/
-instance instIsNormal {S : Scheme.{u}} (X : AlgebraicSpace S) [IsRegular X] :
-    IsNormal X :=
-  sorry
-
 end IsRegular
-
-/-- A regular scheme over `S`, viewed as an algebraic space, is regular. -/
-instance instIsRegular_ofOver {S : Scheme.{u}} (T : Over S) [Scheme.Regular T.left] :
-    IsRegular (ofOver T) where
-  exists_regular_etaleCover :=
-    (existsSurjectiveEtale_ofOver (Scheme.Regular : ObjectProperty Scheme.{u}) T).mpr
-      inferInstance
-
-/-- An algebraic space is regular if and only if every étale morphism from a scheme to it has
-regular source. -/
-theorem isRegular_iff_forallEtale {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    IsRegular X ↔ forallEtale (Scheme.Regular : ObjectProperty Scheme.{u}) X :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

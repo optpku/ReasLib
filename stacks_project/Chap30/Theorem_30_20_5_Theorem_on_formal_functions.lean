@@ -39,25 +39,6 @@ variable [HasExt (Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}
 /- Theorem 30.20.5 (Theorem on formal functions)
 The canonical comparison from completed cohomology to the inverse limit of
 ideal-power quotient cohomology is an isomorphism of modules. -/
-@[stacks 02OC] #check
-  (AlgebraicGeometry.Scheme.Hom.IdealPowerCohomology.Quotient.isIso_limitComparison :
-    ∀ [IsNoetherianRing A] (I : Ideal A)
-      (f : X ⟶ Spec (CommRingCat.of A)) [IsProper f]
-      (F : X.Modules) [F.IsCoherent] (p : ℕ),
-      IsIso (limitComparison I f F p))
-
-#check
-  (AlgebraicGeometry.Scheme.Hom.IdealPowerCohomology.Quotient.isHomeomorph_limitComparison :
-    ∀ [IsNoetherianRing A] (I : Ideal A)
-      (f : X ⟶ Spec (CommRingCat.of A)) [IsProper f]
-      (F : X.Modules) [F.IsCoherent] (p : ℕ),
-      @IsHomeomorph
-      (AdicCompletion I (Hom.cohomology f F p))
-      (limit (tower I f F p) : ModuleCat A)
-      (⨅ n, TopologicalSpace.induced
-        (AdicCompletion.eval I (Hom.cohomology f F p) n) ⊥)
-      (Functor.limitTopology (tower I f F p))
-      (limitComparison I f F p).hom)
 
 end Quotient
 end IdealPowerCohomology

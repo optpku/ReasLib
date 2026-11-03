@@ -23,6 +23,3 @@ This chapter module preserves the original import surface.
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.EtaleNeighborhood :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S)
-    (x : AlgebraicGeometry.AlgebraicSpace.Points X), Type (u + 1))

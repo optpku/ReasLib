@@ -34,13 +34,8 @@ recover a bundled equivalence with `Functor.asEquivalence`. -/
 
 /- Example 4.2.6 (2): if a groupoid `C` has the chosen object `c` and a subsingleton object type,
 then the canonical functor from `SingleObj (End c)` to `C` is an equivalence. -/
-@[stacks 0019 "one-object groupoid from endomorphism group"]
-#check (SingleObj.Reconstruction.isEquivalence c :
-  (SingleObj.functor (MonoidHom.id (End c))).IsEquivalence)
 
 /- The explicit equivalence packages the same forward and inverse constructions for consumers
 that need to transport objects or morphisms, rather than only query the equivalence property. -/
-@[stacks 0019 "explicit one-object reconstruction equivalence"]
-#check (SingleObj.Reconstruction.equivalence c : SingleObj (End c) ≌ C)
 
 end CategoryTheory

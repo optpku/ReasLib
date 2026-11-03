@@ -32,11 +32,4 @@ variable {X S : RingedSpace.{u}}
 variable [HasWeakSheafify (Opens.grothendieckTopology X) AddCommGrpCat]
 variable [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat]
 
-/-- Lemma 17.30.5 (0G3Z): every relative de Rham differential of a morphism of ringed spaces is
-a differential operator of order at most one. -/
-@[stacks 0G3Z]
-theorem d_isOrderOne (f : X ⟶ S) (p : ℕ) :
-    IsDifferentialOperatorOfOrder (J := Opens.grothendieckTopology X)
-      (structureMap f) (d f p) 1 := sorry
-
 end AlgebraicGeometry.RingedSpace.DeRham

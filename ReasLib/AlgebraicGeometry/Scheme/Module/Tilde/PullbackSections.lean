@@ -47,11 +47,4 @@ noncomputable def pullbackTildeHom
     (pullback f).obj (tilde M) ⟶ F :=
   (pullbackTildeHomEquiv f M F).symm ψ
 
-/-- Applying the pullback-tilde/global-sections adjunction to its inverse construction recovers
-the original bundled map into global sections. -/
-theorem pullbackTildeHom_spec
-    (f : X ⟶ Spec (CommRingCat.of R)) (M : ModuleCat R) (F : X.Modules)
-    (ψ : M ⟶ Scheme.Hom.globalSectionsMod f F) :
-    pullbackTildeHomEquiv f M F (pullbackTildeHom f M F ψ) = ψ := sorry
-
 end AlgebraicGeometry.Scheme.Modules

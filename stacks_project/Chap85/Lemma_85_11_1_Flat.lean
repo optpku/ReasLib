@@ -21,15 +21,3 @@ open RingedSite
 
 universe uX vX uY vY w
 
-variable {X : RingedSite.{uX, vX, w}} {Y : RingedSite.{uY, vY, w}}
-variable [X.siteTopology.HasSheafCompose (forget RingCat.{w})]
-variable [Y.siteTopology.HasSheafCompose (forget RingCat.{w})]
-variable (f : ToposHom X Y)
-variable [(SheafOfModules.restrictScalars.{w} f.structureMap).IsRightAdjoint]
-
-#check (ToposHom.isFlat_iff_extendScalars_exact f :
-  ToposHom.IsFlat f ↔
-    exactFunctor
-      (SheafOfModules.{w} (f.toTopos.ringInverseImage.obj Y.structureSheaf))
-      (SheafOfModules.{w} X.structureSheaf)
-      (SheafOfModules.ChangeOfRings.extendScalars f.structureMap))

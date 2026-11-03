@@ -48,62 +48,12 @@ variable [∀ (Y : Scheme.{u}) (V : Y.Etale),
     ∀ (F : ZEllSheaf X ℓ) (n : ℕ),
     Hom F F)
 
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.nsmulHom_app :
-    ∀ (F : ZEllSheaf X ℓ) (n k : ℕ),
-    hom_app (nsmulHom F n) k = (ℓ ^ n) • 𝟙 (F.stage k))
-
 #check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.IsTorsion :
     ∀ (F : ZEllSheaf X ℓ),
     Prop)
 
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.isTorsion_iff :
-    ∀ (F : ZEllSheaf X ℓ),
-    F.IsTorsion ↔ ∃ n : ℕ, ∀ k : ℕ, (ℓ ^ n) • 𝟙 (F.stage k) = 0)
-
 #check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.torsion :
     ObjectProperty (ZEllSheaf X ℓ))
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.torsion_iff :
-    ∀ (F : ZEllSheaf X ℓ),
-    torsion F ↔ F.IsTorsion)
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.homSMul :
-    ∀ {F G : ZEllSheaf X ℓ} (a : ℤ_[ℓ]) (f : Hom F G),
-    Hom F G)
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.homSMul_app :
-    ∀ {F G : ZEllSheaf X ℓ} (a : ℤ_[ℓ]) (f : Hom F G) (n : ℕ),
-    (hom (homSMul a f)).app (op n) =
-      (PadicInt.toZModPow (n + 1) a).val • (hom f).app (op n))
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.instModuleHom :
-    ∀ (F G : ZEllSheaf X ℓ),
-    Module ℤ_[ℓ] (Hom F G))
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.instLinear :
-    Linear ℤ_[ℓ] (ZEllSheaf X ℓ))
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.instIsSerreClass_torsion :
-    ∀ [Abelian (ZEllSheaf X ℓ)],
-    (torsion : ObjectProperty (ZEllSheaf X ℓ)).IsSerreClass)
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.qellHom :
-    ∀ (F G : ZEllSheaf X ℓ),
-    ModuleCat ℚ_[ℓ])
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.qellHom_eq :
-    ∀ (F G : ZEllSheaf X ℓ),
-    qellHom F G =
-      (ModuleCat.extendScalars (algebraMap ℤ_[ℓ] ℚ_[ℓ])).obj
-        (ModuleCat.of ℤ_[ℓ] (Hom F G)))
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.tensorQEll :
-    ∀ {F G : ZEllSheaf X ℓ} (f : Hom F G),
-    qellHom F G)
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.tensorQEll_apply :
-    ∀ {F G : ZEllSheaf X ℓ} (f : Hom F G),
-    tensorQEll f = (1 : ℚ_[ℓ]) ⊗ₜ[ℤ_[ℓ], algebraMap ℤ_[ℓ] ℚ_[ℓ]] f)
 
 end ZEllSheaf
 end AlgebraicGeometry.Scheme.Etale

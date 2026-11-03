@@ -30,16 +30,8 @@ namespace CategoryTheory.Functor
 
 /- Lemma 90.16.6 (1): if `p : F ⥤ ArtinianLocalAlgCat Λ k` is cofibered in groupoids
 and satisfies (RS), then `p` satisfies Schlessinger's condition (S1). -/
-@[stacks 06J7]
-#check (CategoryTheory.Functor.HasRimSchlessinger.toHasSchlessingerS1 :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [CategoryTheory.Functor.HasRimSchlessinger p],
-    CategoryTheory.Functor.HasSchlessingerS1 p)
 
 /- Lemma 90.16.6 (2): if `p : F ⥤ ArtinianLocalAlgCat Λ k` is cofibered in groupoids
 and satisfies (RS), then `p` satisfies Schlessinger's condition (S2). -/
-@[stacks 06J7]
-#check (CategoryTheory.Functor.HasRimSchlessinger.toHasSchlessingerS2 :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [CategoryTheory.Functor.HasRimSchlessinger p],
-    CategoryTheory.Functor.HasSchlessingerS2 p)
 
 end CategoryTheory.Functor

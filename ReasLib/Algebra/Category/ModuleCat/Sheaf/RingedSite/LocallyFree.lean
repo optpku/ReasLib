@@ -30,11 +30,4 @@ variable {R : Sheaf J RingCat.{w}}
 variable [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{w}]
 variable [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-/-- In ringed-site generality, every locally free module sheaf is quasicoherent.
-This named theorem exposes Mathlib's canonical instance without requiring
-downstream users to know its implementation. -/
-@[stacks 01C7]
-theorem isQuasicoherent (M : SheafOfModules.{w} R) [M.IsLocallyFree] :
-    M.IsQuasicoherent := sorry
-
 end SheafOfModules.IsLocallyFree

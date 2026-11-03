@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.89.9 (Tag 0AS7): a directed colimit of Mittag-Leffler modules along universally
 injective transition maps is Mittag-Leffler. -/
-@[stacks 0AS7]
-#check @Module.MittagLeffler.colimit_of_universallyInjective
+

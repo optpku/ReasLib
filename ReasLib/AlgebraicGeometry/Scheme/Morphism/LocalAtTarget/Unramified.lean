@@ -26,20 +26,8 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.Unramified
 
-/-- Unramifiedness of scheme morphisms is local on the target for the fpqc precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.Unramified : MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.Unramified
 
 namespace AlgebraicGeometry.GUnramified
-
-/-- G-unramifiedness of scheme morphisms is local on the target for the fpqc precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.GUnramified : MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
 
 end AlgebraicGeometry.GUnramified

@@ -127,34 +127,4 @@ abbrev iterated
 
 end RelativeDerivedCupProductComp
 
-include pushforwardCompIso_hom_counit in
-/-- The relative cup product is compatible with composition of right adjoints. -/
-@[stacks 0FPN "composition of relative derived cup products"]
-theorem relativeDerivedCupProduct_comp_commSq
-    (K L : SourceDerived) :
-    CommSq
-      (pullPushAdj_comp.rightAdjointTensorMapOf tensorFinal tensorSource
-        (fun A B ↦ (pullbackTensorIso_comp B A).hom) L K)
-      (RelativeDerivedCupProductComp.source
-        pushforwardCompIso tensorFinal K L)
-      (RelativeDerivedCupProductComp.target
-        pushforwardCompIso tensorSource K L)
-      (RelativeDerivedCupProductComp.iterated
-        pullPushAdj_f pullPushAdj_g tensorSource tensorMiddle tensorFinal
-        pullbackTensorIso_f pullbackTensorIso_g K L) := sorry
-
-include pushforwardCompIso_hom_counit in
-/-- Equality form of composition compatibility for relative cup products. -/
-@[stacks 0FPN "composition equality for relative derived cup products"]
-theorem relativeDerivedCupProduct_comp_eq_iterated
-    (K L : SourceDerived) :
-    pullPushAdj_comp.rightAdjointTensorMapOf tensorFinal tensorSource
-        (fun A B ↦ (pullbackTensorIso_comp B A).hom) L K =
-      (RelativeDerivedCupProductComp.source
-        pushforwardCompIso tensorFinal K L) ≫
-        (RelativeDerivedCupProductComp.iterated
-          pullPushAdj_f pullPushAdj_g tensorSource tensorMiddle tensorFinal
-          pullbackTensorIso_f pullbackTensorIso_g K L) ≫
-        pushforwardCompIso.hom.app ((tensorSource.obj L).obj K) := sorry
-
 end CategoryTheory

@@ -31,14 +31,6 @@ variable [CompactSpace Y0] [QuasiSeparatedSpace Y0]
 /- Lemma 32.8.4: in the notation and assumptions of Situation 32.8.1, if the limit base
 change of `f0` is unramified and `f0` is locally of finite type, then some stagewise base
 change is unramified at a stage `i ≥ i0`. -/
-@[stacks 0C4W] #check
-  (AlgebraicGeometry.Scheme.Limit.QcqsMorphismBaseChange.exists_unramified_stage_of_limitHom
-    (AlgebraicGeometry.Scheme.Limit.QcqsMorphismBaseChange.ofCone
-      D i0 X0 Y0 c hc x0 y0 f0 hf0) :
-    Unramified (pullback.snd f0 (pullback.fst y0 (c.π.app i0))) →
-      LocallyOfFiniteType f0 →
-        ∃ (i : I) (hi0i : i0 ≤ i),
-          Unramified (pullback.snd f0 (pullback.fst y0 (D.map (homOfLE hi0i)))))
 
 end
 

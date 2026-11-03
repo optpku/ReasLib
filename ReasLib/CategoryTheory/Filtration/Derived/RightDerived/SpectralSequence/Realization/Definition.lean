@@ -34,17 +34,6 @@ variable (F : A ⥤ B) [F.Additive] [F.PreservesMonomorphisms]
 
 namespace SpectralSequence
 
-/-- A realization of the unbounded right-derived spectral sequence of a filtered complex.  The
-associated spectral sequence and every cohomology comparison are tied to the explicit resolution. -/
-@[stacks 0BKK "unbounded filtered right-derived spectral-sequence realization"]
-structure Realization (K : FilteredComplex A) where
-  /-- The explicit filtered K-injective resolution used by the realization. -/
-  resolution : KInjectiveResolution K
-  /-- Comparison of the filtered model with total right-derived cohomology. -/
-  comparison : Model.Comparison F resolution
-  /-- A spectral sequence with concrete association data for the filtered model. -/
-  associated : AssociatedSpectralSequence (model F resolution)
-
 end SpectralSequence
 
 end CategoryTheory.FilteredComplex.RightDerived

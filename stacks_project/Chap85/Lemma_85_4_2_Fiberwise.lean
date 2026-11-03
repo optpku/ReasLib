@@ -60,48 +60,18 @@ variable [h_aug : IsAugmentation F J K u0]
 include h_fiberwise
 include h_aug
 
-/-- Structure-map morphism of topoi `f_φ` of the ambient fiberwise site. -/
-abbrev IsAugmentation.faceTopos {m n : SimplexCategory} (φ : m ⟶ n) :
-    MorphismOfTopoiIn (J (op m)).toGrothendieck (J (op n)).toGrothendieck :=
-  Grothendieck.toposMap.{u, v, w} F J φ
-
 /- Lemma 85.4.2: case B, stageTopos. -/
-@[stacks 0D70] #check (CategoryTheory.Grothendieck.IsAugmentation.stageTopos F J K u0 :
-    ∀ (n : SimplexCategory),
-    MorphismOfTopoiIn K.toGrothendieck (J (op n)).toGrothendieck)
-
-#check (CategoryTheory.Grothendieck.IsAugmentation.stageTopos_inverseImage F J K u0 :
-    ∀ (n : SimplexCategory),
-    (IsAugmentation.stageTopos F J K u0 n)⁻¹ =
-      (IsAugmentation.stageFunctor F u0 n).sheafPullbackCocontinuous (Type w)
-        (J (op n)).toGrothendieck K.toGrothendieck)
 
 /- Lemma 85.4.2: case B, totalTopos. -/
-@[stacks 0D70] #check (CategoryTheory.Grothendieck.IsAugmentation.totalTopos F J K u0 :
-    MorphismOfTopoiIn K.toGrothendieck (topology F J))
-
-#check (CategoryTheory.Grothendieck.IsAugmentation.totalTopos_inverseImage F J K u0 :
-    (IsAugmentation.totalTopos F J K u0)⁻¹ = IsAugmentation.inverseImage F J K u0)
 
 /- Lemma 85.4.2: case B, stageTopos_comp. -/
-@[stacks 0D70] #check (CategoryTheory.Grothendieck.IsAugmentation.stageTopos_comp F J K u0 :
-    ∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (IsAugmentation.stageTopos F J K u0 m)⁻¹ ⋙ (IsAugmentation.faceTopos F J φ)⁻¹ ≅
-      (IsAugmentation.stageTopos F J K u0 n)⁻¹)
 
 /- Lemma 85.4.2: case B, pushforwardFork_isLimit. -/
-@[stacks 0D70] #check (CategoryTheory.Grothendieck.IsAugmentation.pushforwardFork_isLimit F J K u0 :
-    ∀ (G : Sheaf (topology F J) (Type w)),
-    IsLimit (IsAugmentation.pushforwardFork F J K u0 G))
 
 variable [∀ n, (ι F (op n)).IsCocontinuous (J (op n)).toGrothendieck (topology F J)]
 variable [∀ n, ∀ P : (F.obj (op n))ᵒᵖ ⥤ Type w,
     (ι F (op n)).op.HasPointwiseRightKanExtension P]
 
 /- Lemma 85.4.2: case B, totalTopos_comp_fiberMorphism. -/
-@[stacks 0D70] #check (CategoryTheory.Grothendieck.IsAugmentation.totalTopos_comp_fiberMorphism F J K u0 :
-    ∀ (n : SimplexCategory),
-    (IsAugmentation.totalTopos F J K u0)⁻¹ ⋙ (fiberMorphism F J n)⁻¹ ≅
-      (IsAugmentation.stageTopos F J K u0 n)⁻¹)
 
 end CategoryTheory.Grothendieck

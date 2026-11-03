@@ -72,16 +72,6 @@ structure FlatAffineOpenCover
     ∀ j i, ∃ e : U j i ≤ f ⁻¹ᵁ V j,
       (CommRingCat.Hom.hom (f.appLE (V j) (U j i) e)).Flat
 
-/-- A scheme morphism is flat exactly when every compatible affine-open pair induces a flat
-map of section rings. -/
-@[stacks 01U5]
-theorem flat_iff_affineOpen_appLE_flat
-    (f : X ⟶ S) :
-    Flat f ↔
-      ∀ ⦃U : X.Opens⦄, IsAffineOpen U →
-        ∀ ⦃V : S.Opens⦄, IsAffineOpen V → ∀ e : U ≤ f ⁻¹ᵁ V,
-          (CommRingCat.Hom.hom (f.appLE V U e)).Flat := sorry
-
 /-- A flat scheme morphism has the flat open cover consisting of the top opens on the source
 and target. -/
 def FlatOpenCover.singleton
@@ -97,36 +87,5 @@ def FlatOpenCover.singleton
     let e : (⊤ : X.Opens) ≤ f ⁻¹ᵁ (⊤ : S.Opens) := by simp
     exact ⟨e, AlgebraicGeometry.IsZariskiLocalAtSource.resLE
       (P := @AlgebraicGeometry.Flat) e hflat⟩
-
-/-- Every member of a flat affine open cover gives a flat restriction over the corresponding
-target open. -/
-theorem FlatAffineOpenCover.flat_resLE
-    (f : X ⟶ S) (𝒞 : FlatAffineOpenCover.{u, v, w} f) (j : 𝒞.J) (i : 𝒞.I j) :
-    ∃ e : 𝒞.U j i ≤ f ⁻¹ᵁ 𝒞.V j,
-      Flat (f.resLE (𝒞.V j) (𝒞.U j i) e) := sorry
-
-/-- Forgetting affineness and sectionwise witnesses turns a flat affine open cover into a flat
-open cover with the same chosen opens. -/
-def FlatAffineOpenCover.toFlatOpenCover
-    (f : X ⟶ S) (𝒞 : FlatAffineOpenCover.{u, v, w} f) : FlatOpenCover.{u, v, w} f where
-  J := 𝒞.J
-  V := 𝒞.V
-  iSup_eq_top := 𝒞.iSup_eq_top
-  I := 𝒞.I
-  U := 𝒞.U
-  iSup_eq_preimage := 𝒞.iSup_eq_preimage
-  flat_resLE := 𝒞.flat_resLE f
-
-/-- Flatness of a scheme morphism is local on compatible open covers. -/
-@[stacks 01U5]
-theorem flat_iff_hasFlatOpenCover
-    (f : X ⟶ S) :
-    Flat f ↔ Nonempty (FlatOpenCover f) := sorry
-
-/-- Flatness of a scheme morphism is detected on compatible affine open covers. -/
-@[stacks 01U5]
-theorem flat_iff_hasFlatAffineOpenCover
-    (f : X ⟶ S) :
-    Flat f ↔ Nonempty (FlatAffineOpenCover f) := sorry
 
 end AlgebraicGeometry.Scheme.Hom

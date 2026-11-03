@@ -27,16 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The geometric fibre of a morphism of algebraic spaces over a geometric point
-is connected if and only if the residue-field fibre over every pointed étale
-scheme neighbourhood of that geometric point is connected. -/
-@[stacks 0A1A]
-theorem connectedSpace_geometricFiber_iff_etaleNeighborhood
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (ybar : GeometricPoint Y) :
-    ConnectedSpace (Points (fieldFiber f ybar.toFieldValuedPoint)) ↔
-      ∀ (U : smallEtaleSite Y) (vbar : GeometricPoint (ofOver U.left)),
-        vbar.map U.hom = ybar →
-          ConnectedSpace (Points (residueFiberOver f U.hom vbar.toScheme.image)) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

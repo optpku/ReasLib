@@ -33,5 +33,4 @@ inseparable field extension.
 
 /- Lemma 10.45.4 (Tag 046W): any perfect purely inseparable extension of `k` is uniquely
 `k`-isomorphic to `perfectClosure k (AlgebraicClosure k)`. -/
-@[stacks 046W]
-#check @FieldExtension.PerfectClosure.existsUnique_algEquiv
+

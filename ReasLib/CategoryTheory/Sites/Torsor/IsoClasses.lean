@@ -42,50 +42,9 @@ variable {G : Sheaf J GrpCat.{w}}
 abbrev IsoClasses (G : Sheaf J GrpCat.{w}) :=
   _root_.Quotient (Torsor.isomorphicSetoid G)
 
-/-- An isomorphism of torsors preserves section existence over every site object. -/
-theorem nonempty_sections_iff_of_iso {P Q : Torsor G} (e : Torsor.Iso P Q) (U : C) :
-    Nonempty (P.Sections U) ↔ Nonempty (Q.Sections U) := sorry
-
 namespace IsoClasses
 
 variable {ι : Type uι} (V : ι → C)
-
-/-- An isomorphism class of torsors is trivial on a family when every representative has a
-section over every member of that family.  No covering hypothesis is built into this predicate. -/
-@[stacks 0B8R "cover-trivial torsor classes"]
-abbrev IsTrivialOnCover (c : Torsor.IsoClasses G) : Prop :=
-  _root_.Quotient.liftOn c
-    (fun P : Torsor G ↦ ∀ i : ι, Nonempty (P.Sections (V i)))
-    (fun _ _ hPQ ↦ propext <|
-      hPQ.elim fun e ↦
-        forall_congr' fun i ↦ Torsor.nonempty_sections_iff_of_iso e (V i))
-
-/-- The subset of torsor isomorphism classes which are trivial on every member of `V`. -/
-@[stacks 0B8R "cover-trivial torsor classes"]
-def trivialOnCover : Set (Torsor.IsoClasses G) :=
-  {c | IsTrivialOnCover V c}
-
-/-- Membership in `trivialOnCover` is the cover-triviality predicate. -/
-@[simp, stacks 0B8R "cover-trivial torsor class membership"]
-theorem mem_trivialOnCover_iff (c : Torsor.IsoClasses G) :
-    c ∈ trivialOnCover V ↔ IsTrivialOnCover V c := sorry
-
-/-- The image of cover-trivial torsor classes under an arbitrary class-valued map. -/
-@[stacks 0B8R "image of cover-trivial torsor classes"]
-def imageOnCover {β : Type*} (κ : Torsor.IsoClasses G → β) : Set β :=
-  κ '' trivialOnCover V
-
-/-- Membership in `imageOnCover` exposes its representing cover-trivial torsor class. -/
-@[stacks 0B8R "cover-trivial torsor image membership"]
-theorem mem_imageOnCover_iff {β : Type*} (κ : Torsor.IsoClasses G → β) {c : β} :
-    c ∈ imageOnCover V κ ↔
-      ∃ P : Torsor.IsoClasses G, IsTrivialOnCover V P ∧ κ P = c := sorry
-
-/-- A representative torsor is trivial on `V` exactly when its quotient class is. -/
-@[simp, stacks 0B8R "cover-trivial torsor quotient representative"]
-theorem isTrivialOnCover_quot_mk_iff (P : Torsor G) :
-    IsoClasses.IsTrivialOnCover V (_root_.Quotient.mk'' P : Torsor.IsoClasses G) ↔
-      ∀ i : ι, Nonempty (P.Sections (V i)) := sorry
 
 end IsoClasses
 end Torsor

@@ -46,25 +46,9 @@ def map (T : A ⥤ B ⥤ D) {F F' : K ⥤ A} {G G' : K ⥤ B}
     (f : F ⟶ F') (g : G ⟶ G') : obj T F G ⟶ obj T F' G' :=
   ((functor T).map f).app G ≫ ((functor T).obj F').map g
 
-/-- The component of a pointwise bifunctor map is the bifunctor map of the two components. -/
-theorem map_app (T : A ⥤ B ⥤ D) {F F' : K ⥤ A} {G G' : K ⥤ B}
-    (f : F ⟶ F') (g : G ⟶ G') (k : K) :
-    (map T f g).app k = (T.map (f.app k)).app (G.obj k) ≫
-      (T.obj (F'.obj k)).map (g.app k) := sorry
-
 section ZeroMorphisms
 
 variable [HasZeroMorphisms D]
-
-/-- Pointwise application preserves zero morphisms in its first functor variable. -/
-instance functorPreservesZeroMorphisms [HasZeroMorphisms A] (T : A ⥤ B ⥤ D)
-    [T.PreservesZeroMorphisms] :
-    (functor (K := K) T).PreservesZeroMorphisms := sorry
-
-/-- Pointwise application preserves zero morphisms in its second functor variable. -/
-instance objPreservesZeroMorphisms [HasZeroMorphisms B] (T : A ⥤ B ⥤ D)
-    [∀ X, (T.obj X).PreservesZeroMorphisms]
-    (F : K ⥤ A) : ((functor T).obj F).PreservesZeroMorphisms := sorry
 
 end ZeroMorphisms
 

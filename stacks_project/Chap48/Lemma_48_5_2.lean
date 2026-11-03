@@ -27,11 +27,3 @@ quasi-compact and quasi-separated schemes whose indicated morphisms are Tor inde
 maps of 48.5.0.1 compose to the map for the outer rectangle. After identifying the outer dual
 square with the horizontal composite of the two dual squares, this is compatibility of inverse
 mates with horizontal composition and composite adjunctions. -/
-@[stacks 0ATR] #check
-  (CategoryTheory.DerivedBaseChange.mapOfRight_hcomp :
-    ∀ (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (adj₃ : L₃ ⊣ R₃) (adj₄ : L₄ ⊣ R₄)
-      (alpha : TwoSquare R₁ H G R₂) (beta : TwoSquare R₃ K H R₄),
-      CategoryTheory.DerivedBaseChange.mapOfRight
-          (adj₁.comp adj₃) (adj₂.comp adj₄) (beta ≫ₕ alpha) =
-        CategoryTheory.DerivedBaseChange.mapOfRight adj₁ adj₂ alpha ≫ᵥ
-          CategoryTheory.DerivedBaseChange.mapOfRight adj₃ adj₄ beta)

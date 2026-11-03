@@ -23,6 +23,4 @@ inside a false uniqueness claim.
 
 /- Lemma 7.35.2 (04H3): elements of `p.fiber.obj U` classify, up to point isomorphism, the
 points of `(C / U, J.over U)` lying over `p`. -/
-@[stacks 04H3] #check @CategoryTheory.GrothendieckTopology.Point.Over.liesOver_iff_exists_isomorphic_over
 
-@[stacks 04H3] #check @CategoryTheory.GrothendieckTopology.Point.Over.over_liesOver

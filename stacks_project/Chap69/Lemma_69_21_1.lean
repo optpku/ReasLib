@@ -31,18 +31,4 @@ universe u
 scheme and `L` is ample on `X`; for every coherent `𝒪_X`-module `F` there exists `n₀ ≥ 0`
 such that `H^p(X, F ⊗ L^{⊗ n}) = 0` for all `n ≥ n₀` and `p > 0`; and for every coherent
 `𝒪_X`-module `F` there exists `n ≥ 1` such that `H¹(X, F ⊗ L^{⊗ n}) = 0`. -/
-@[stacks 0GFA] #check (AlgebraicGeometry.AlgebraicSpace.isSchemeAndAmple_tfae :
-    ∀ {R : Type u} [CommRing R] [IsNoetherianRing R]
-    {X : AlgebraicSpace (Spec (CommRingCat.of R))}
-    (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of R))))) [Proper f]
-    [HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u})]
-    (L : X.Modules) [isInvertibleObject L],
-    List.TFAE
-      [ Modules.isSchemeAndAmple L,
-        ∀ F : X.Modules, F.IsCoherent →
-          ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → ∀ p : ℕ, 0 < p →
-            IsZero (cohomology X (F ⊗ tensorPower L n) p),
-        ∀ F : X.Modules, F.IsCoherent →
-          ∃ n : ℕ, 0 < n ∧
-            IsZero (cohomology X (F ⊗ tensorPower L n) 1) ])
+

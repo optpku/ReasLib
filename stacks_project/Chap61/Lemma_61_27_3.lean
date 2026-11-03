@@ -38,10 +38,6 @@ variable [Abelian (Sheaf (ProEt.topology X) (ModuleCat.{w} Λ))]
 /- Lemma 61.27.3: for a scheme `X` and a Noetherian ring `Λ`, the category of
 constructible sheaves of `Λ`-modules on `X.ProEt` is a weak Serre subcategory of
 `Sheaf (ProEt.topology X) (ModuleCat Λ)`. -/
-@[stacks 09B5] #check
-  (AlgebraicGeometry.Scheme.constructibleProEtaleModule_isWeakSerreClass X Λ :
-    CategoryTheory.ObjectProperty.IsWeakSerreClass
-      (AlgebraicGeometry.Scheme.constructibleProEtaleModule X Λ))
 
 end AlgebraicGeometry.Scheme
 

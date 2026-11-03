@@ -26,10 +26,4 @@ of commutative `R`-algebras is formally etale, then the canonical map from
 `R` to its direct limit is formally etale. The shared API states the result
 both as `Algebra.FormallyEtale R (Ring.DirectLimit S ρ)` and as the equivalent
 property of the canonical structure map. -/
-@[stacks 031N]
-#check @Ring.DirectLimit.formallyEtale
 
-#check @Ring.DirectLimit.formallyEtale_algebraMap
-#check @Ring.DirectLimit.algebraMap_eq_of
-#check @Ring.DirectLimit.ofAlgHom
-#check @Ring.DirectLimit.liftAlgHom

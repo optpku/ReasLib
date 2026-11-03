@@ -33,15 +33,5 @@ variable (F : PresheafOfModules (ringPresheaf O₂)) (k : ℕ)
 /- Lemma 18.34.5 (09CV): principal parts after sheafifying `O₁`, `O₂`, and `F` are
 canonically the sheaf associated to the presheaf
 `X ↦ PrincipalParts.RingHom.module (phi.app X).hom (F.obj X) k`. -/
-@[stacks 09CV]
-#check (comparisonIso J phi F k :
-  ofPresheaf J phi F k ≅ afterSheafification J phi F k)
-
-#check @comparison
-#check @comparison_isIso
-#check @comparisonIso_hom
-#check @comparisonIso_hom_adj
-#check @comparisonNatIso
-#check @comparisonNatIso_hom_app
 
 end SheafOfModules.RingedSite.PrincipalParts.Sheafification

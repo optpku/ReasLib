@@ -58,36 +58,6 @@ noncomputable def ofBaseIso (p : S ⥤ C)
     a' ≅ a :=
   @domainIsoOfBaseIso _ _ _ _ p _ _ _ _ _ _ _ _ _ h φ φ' hφ hφ'
 
-/-- The forward comparison lies over the forward base isomorphism. -/
-theorem ofBaseIso.hom_isHomLift (p : S ⥤ C)
-    {R R' T : C} {a a' b : S} {f : R ⟶ T} {f' : R' ⟶ T} {g : R' ≅ R}
-    (h : f' = g.hom ≫ f) (φ : a ⟶ b) (φ' : a' ⟶ b)
-    (hφ : p.IsStronglyCartesian f φ) (hφ' : p.IsStronglyCartesian f' φ') :
-    p.IsHomLift g.hom (ofBaseIso p h φ φ' hφ hφ').hom := sorry
-
-/-- The inverse comparison lies over the inverse base isomorphism. -/
-theorem ofBaseIso.inv_isHomLift (p : S ⥤ C)
-    {R R' T : C} {a a' b : S} {f : R ⟶ T} {f' : R' ⟶ T} {g : R' ≅ R}
-    (h : f' = g.hom ≫ f) (φ : a ⟶ b) (φ' : a' ⟶ b)
-    (hφ : p.IsStronglyCartesian f φ) (hφ' : p.IsStronglyCartesian f' φ') :
-    p.IsHomLift g.inv (ofBaseIso p h φ φ' hφ hφ').inv := sorry
-
-/-- The forward domain comparison identifies the first cartesian arrow with the second. -/
-@[reassoc]
-theorem ofBaseIso.hom_fac (p : S ⥤ C)
-    {R R' T : C} {a a' b : S} {f : R ⟶ T} {f' : R' ⟶ T} {g : R' ≅ R}
-    (h : f' = g.hom ≫ f) (φ : a ⟶ b) (φ' : a' ⟶ b)
-    (hφ : p.IsStronglyCartesian f φ) (hφ' : p.IsStronglyCartesian f' φ') :
-    (ofBaseIso p h φ φ' hφ hφ').hom ≫ φ = φ' := sorry
-
-/-- The inverse domain comparison identifies the second cartesian arrow with the first. -/
-@[reassoc]
-theorem ofBaseIso.inv_fac (p : S ⥤ C)
-    {R R' T : C} {a a' b : S} {f : R ⟶ T} {f' : R' ⟶ T} {g : R' ≅ R}
-    (h : f' = g.hom ≫ f) (φ : a ⟶ b) (φ' : a' ⟶ b)
-    (hφ : p.IsStronglyCartesian f φ) (hφ' : p.IsStronglyCartesian f' φ') :
-    (ofBaseIso p h φ φ' hφ hφ').inv ≫ φ' = φ := sorry
-
 /- Data audit: `ofBaseIso` delegates to mathlib's canonical cartesian-lift comparison. Its
 underlying maps are determined by the two strongly cartesian universal properties; the explicit
 certificates contribute only proposition-valued lift and inverse-law fields. -/

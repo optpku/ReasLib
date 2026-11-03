@@ -29,26 +29,4 @@ namespace AlgebraicGeometry.GroupoidAlgebraicSpace
     (G : GroupoidAlgebraicSpace B) {Y : AlgebraicSpace S}
     (φ : G.U.left ⟶ Y), Prop)
 
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.isInvariantHom_iff :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) {Y : AlgebraicSpace S}
-    (φ : G.U.left ⟶ Y),
-    G.IsInvariantHom φ ↔ G.t.left ≫ φ = G.s.left ≫ φ)
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.isInvariantHom_iff_toPreRelation :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) {X : Over B} (ψ : G.U ⟶ X),
-    G.IsInvariantHom ψ.left ↔ G.toPreRelation.IsInvariantHom ψ)
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.atlasComp :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) {Y : AlgebraicSpace S}
-    (f : (SmallQuotient.quotientStack G) ⟶ Y.toGroupoids), G.U.left ⟶ Y)
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.atlasComp_eq :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) {Y : AlgebraicSpace S}
-    (f : (SmallQuotient.quotientStack G) ⟶ Y.toGroupoids),
-    G.atlasComp f = AlgebraicSpace.toGroupoids.eval (SmallQuotient.atlas G ≫ f))
-
 end AlgebraicGeometry.GroupoidAlgebraicSpace

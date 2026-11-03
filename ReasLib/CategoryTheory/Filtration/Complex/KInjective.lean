@@ -58,57 +58,12 @@ class IsKInjective (J : FilteredComplex A) : Prop where
   /-- Every quotient of two comparable filtration stages is K-injective. -/
   subquotient : ∀ {p q : ℤ} (hpq : p ≤ q), (J.subquotient hpq).IsKInjective
 
-/-- A filtered-complex morphism is a quasi-isomorphism on the underlying complex and on every
-stage, quotient, and subquotient. -/
-@[stacks 0BKI "filtrationwise quasi-isomorphism"]
-class IsQuasiIso {K J : FilteredComplex A} (f : K ⟶ J) : Prop where
-  /-- The underlying cochain-complex map is a quasi-isomorphism. -/
-  underlying : QuasiIso (underlyingMap f)
-  /-- Every induced map of filtration stages is a quasi-isomorphism. -/
-  stage : ∀ p : ℤ, QuasiIso (stageMap f p)
-  /-- Every induced map on quotients by a filtration stage is a quasi-isomorphism. -/
-  quotient : ∀ p : ℤ, QuasiIso (quotientMap f p)
-  /-- Every induced map on filtration subquotients is a quasi-isomorphism. -/
-  subquotient : ∀ {p q : ℤ} (hpq : p ≤ q), QuasiIso (subquotientMap f hpq)
-
 attribute [instance]
   IsTermwiseInjective.underlying IsTermwiseInjective.stage
   IsTermwiseInjective.quotient IsTermwiseInjective.subquotient
   IsKInjective.underlying IsKInjective.stage IsKInjective.quotient IsKInjective.subquotient
-  IsQuasiIso.underlying IsQuasiIso.stage IsQuasiIso.quotient IsQuasiIso.subquotient
-
-/-- A K-injective resolution of a filtered complex, compatible with every canonical filtration
-view. -/
-@[stacks 0BKI "filtered K-injective resolution"]
-structure KInjectiveResolution (K : FilteredComplex A) where
-  /-- The resolving filtered complex. -/
-  complex : FilteredComplex A
-  /-- The comparison morphism from the original filtered complex. -/
-  ι : K ⟶ complex
-  /-- All terms in the canonical filtration views are injective. -/
-  termwiseInjective : complex.IsTermwiseInjective
-  /-- All canonical filtration views are K-injective complexes. -/
-  kInjective : complex.IsKInjective
-  /-- The comparison is a quasi-isomorphism on every canonical filtration view. -/
-  quasiIso : IsQuasiIso ι
 
 namespace KInjectiveResolution
-
-/-- The comparison morphism of a filtered K-injective resolution as an arrow of filtered
-complexes. -/
-def toArrow {K : FilteredComplex A} (R : KInjectiveResolution K) :
-    Arrow (FilteredComplex A) :=
-  Arrow.mk R.ι
-
-/-- The morphism of the resolution arrow is the resolution comparison morphism. -/
-theorem toArrow_hom {K : FilteredComplex A} (R : KInjectiveResolution K) :
-    R.toArrow.hom = R.ι := rfl
-
-/-- Every filtered complex in a Grothendieck abelian category has a filtered
-K-injective resolution compatible with stages, quotients, and subquotients. -/
-@[stacks 0BKI]
-theorem nonempty [IsGrothendieckAbelian.{w} A]
-    (K : FilteredComplex A) : Nonempty (KInjectiveResolution K) := sorry
 
 end KInjectiveResolution
 

@@ -37,16 +37,6 @@ open AlgebraicGeometry.AlgebraicSpace
     (a : T ⟶ Y) (f : X ⟶ Y) (σ : Y ⟶ X),
     σ ≫ f = 𝟙 Y → (T ⟶ pullback a f))
 
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.sectionGraph_fst :
-  ∀ {S : Scheme.{u}} {X Y T : AlgebraicSpace S}
-    (a : T ⟶ Y) (f : X ⟶ Y) (σ : Y ⟶ X) (hσ : σ ≫ f = 𝟙 Y),
-    FinitePart.sectionGraph a f σ hσ ≫ pullback.fst a f = 𝟙 T)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.sectionGraph_snd :
-  ∀ {S : Scheme.{u}} {X Y T : AlgebraicSpace S}
-    (a : T ⟶ Y) (f : X ⟶ Y) (σ : Y ⟶ X) (hσ : σ ≫ f = 𝟙 Y),
-    FinitePart.sectionGraph a f σ hσ ≫ pullback.snd a f = a ≫ σ)
-
 #check (AlgebraicGeometry.AlgebraicSpace.FinitePart.WithSection :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (σ : Y ⟶ X),
     σ ≫ f = 𝟙 Y → AlgebraicSpace S → Type (u + 1))
@@ -57,20 +47,9 @@ open AlgebraicGeometry.AlgebraicSpace
     (∃ ℓ : T ⟶ p.Z.X, ℓ ≫ p.Z.ι = FinitePart.sectionGraph p.a f σ hσ) →
       FinitePart.WithSection f σ hσ T)
 
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.WithSection.spec :
-  ∀ {S : Scheme.{u}} {X Y T : AlgebraicSpace S} {f : X ⟶ Y}
-    {σ : Y ⟶ X} {hσ : σ ≫ f = 𝟙 Y} (p : FinitePart.WithSection f σ hσ T),
-    IsOpenImmersion p.Z.ι ∧ IsFinite p.pr ∧
-      ∃ ℓ : T ⟶ p.Z.X, ℓ ≫ p.Z.ι = FinitePart.sectionGraph p.a f σ hσ)
-
 #check (AlgebraicGeometry.AlgebraicSpace.FinitePart.WithSection.lift :
   ∀ {S : Scheme.{u}} {X Y T : AlgebraicSpace S} {f : X ⟶ Y} {σ : Y ⟶ X}
     {hσ : σ ≫ f = 𝟙 Y} (p : FinitePart.WithSection f σ hσ T), T ⟶ p.Z.X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.WithSection.lift_comp :
-  ∀ {S : Scheme.{u}} {X Y T : AlgebraicSpace S} {f : X ⟶ Y}
-    {σ : Y ⟶ X} {hσ : σ ≫ f = 𝟙 Y} (p : FinitePart.WithSection f σ hσ T),
-    p.lift ≫ p.Z.ι = FinitePart.sectionGraph p.a f σ hσ)
 
 #check (AlgebraicGeometry.AlgebraicSpace.FinitePart.WithSection.over :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (σ : Y ⟶ X),

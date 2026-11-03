@@ -29,16 +29,6 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
 namespace Presheaf
 
-/-- Specialization: a presheaf of commutative rings is a sheaf iff its underlying
-presheaf of sets is. -/
-theorem isSheaf_commRingCat_iff (F : Cᵒᵖ ⥤ CommRingCat.{max u v}) :
-    IsSheaf J F ↔ IsSheaf J (F ⋙ forget CommRingCat.{max u v}) := sorry
-
-/-- Specialization: a presheaf of abelian groups is a sheaf iff its underlying
-presheaf of sets is. -/
-theorem isSheaf_addCommGrpCat_iff (F : Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) :
-    IsSheaf J F ↔ IsSheaf J (F ⋙ forget AddCommGrpCat.{max u v}) := sorry
-
 end Presheaf
 
 end CategoryTheory

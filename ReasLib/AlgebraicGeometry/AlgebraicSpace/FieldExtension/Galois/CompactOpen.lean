@@ -29,41 +29,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 namespace FieldExtension.Galois.CompactOpen
 
-/-- Let `k` be a field. Let `X` be an algebraic space over
-`k`. Let `kbar` be a (possibly infinite) Galois extension of `k`. Let `V` be a
-quasi-compact open subspace of the field-extension base change of `X` to
-`kbar`. Then there exists a finite subextension `kbar / K' / k` and a
-quasi-compact open subspace `V'` of the field-extension base change of `X` to
-`K'` such that `V` is the preimage of `V'` along the canonical projection
-`baseChange k kbar X ⟶ baseChange k K' X`. -/
-@[stacks 0A15]
-theorem exists_finiteSubextension_preimage_eq
-    {k kbar : Type u} [Field k] [Field kbar] [Algebra k kbar] [IsGalois k kbar]
-    (X : AlgebraicSpace (Spec (of k)))
-    (V : OpenSubspace (FieldExtension.baseChange k kbar X))
-    [IsQuasiCompact V.X] :
-    ∃ (K' : IntermediateField k kbar) (_ : FiniteDimensional k K')
-      (V' : OpenSubspace (FieldExtension.baseChange k K' X))
-      (_ : IsQuasiCompact V'.X),
-      IsBaseChangeFromIntermediate K' V V' :=
-  sorry
-
-/-- Let `k` be a field. Let `X` be an algebraic space over
-`k`. Let `kbar` be a (possibly infinite) Galois extension of `k`. Let `V` be a
-quasi-compact open subspace of the field-extension base change of `X` to
-`kbar`. Then there exists an open subgroup `H ⊆ Gal(kbar/k)` such that
-`σ(V) = V` for all `σ ∈ H`. -/
-@[stacks 0A15]
-theorem exists_openSubgroup_stabilizing
-    {k kbar : Type u} [Field k] [Field kbar] [Algebra k kbar] [IsGalois k kbar]
-    (X : AlgebraicSpace (Spec (of k)))
-    (V : OpenSubspace (FieldExtension.baseChange k kbar X))
-    [IsQuasiCompact V.X] :
-    ∃ (H : OpenSubgroup Gal(kbar/k)),
-      ∀ σ : H,
-        Points.map (FieldExtension.Galois.map k kbar X σ.1) '' V.pointsSet =
-          V.pointsSet :=
-  sorry
-
 end FieldExtension.Galois.CompactOpen
 end AlgebraicGeometry.AlgebraicSpace

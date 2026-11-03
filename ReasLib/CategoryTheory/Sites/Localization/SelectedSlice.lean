@@ -45,21 +45,6 @@ class Family (K : Precoverage C) (τ : ∀ U : C, ObjectProperty (Over U)) : Pro
   pullback_mem {U V : C} (f : V ⟶ U) {X : Over U} (hX : τ U X) :
       τ V ((Over.pullback f).obj X)
 
-/-- Every arrow in a selected cover is an object of the corresponding localized
-slice. -/
-theorem cover_mem (K : Precoverage C) (τ : ∀ U : C, ObjectProperty (Over U))
-    [Family K τ] {U V : C} {R : Presieve U}
-    (hR : R ∈ K U) (f : V ⟶ U) (hf : R f) : τ U (Over.mk f) := sorry
-
-/-- Base change between the full subcategories defining two localized slices. -/
-noncomputable def baseChange (K : Precoverage C)
-    (τ : ∀ U : C, ObjectProperty (Over U)) [Family K τ] {U V : C} (f : V ⟶ U) :
-    (τ U).FullSubcategory ⥤ (τ V).FullSubcategory where
-  obj X := ⟨(Over.pullback f).obj X.obj, Family.pullback_mem (K := K) (τ := τ) f X.property⟩
-  map h := ObjectProperty.homMk ((Over.pullback f).map h.hom)
-  map_id := sorry
-  map_comp := sorry
-
 /-- The topology on a localized slice induced from the ambient slice topology. -/
 abbrev topology (J : GrothendieckTopology C) (τ : ∀ U : C, ObjectProperty (Over U))
     (U : C) : GrothendieckTopology ((τ U).FullSubcategory) :=
@@ -125,17 +110,6 @@ def composedTransition {K : Precoverage C} {J : GrothendieckTopology C}
     {U V W : C} (f : V ⟶ U) (g : W ⟶ V) :
     (ι.pullback g).obj ((ι.pullback f).obj (F.obj U)) ⟶ F.obj W :=
   (ι.pullback g).map (F.transition f) ≫ F.transition g
-
-/-- A compatible family has identity transitions, cocycle-compatible transitions, and
-invertible transitions along selected local arrows. -/
-theorem spec {K : Precoverage C} {J : GrothendieckTopology C}
-    {τ : ∀ U : C, ObjectProperty (Over U)} [Family K τ]
-    {ι : InverseImage K J τ} (F : Glueing K J τ ι) :
-    (∀ U : C, F.transition (𝟙 U) = (ι.pullbackId U).hom.app (F.obj U)) ∧
-      (∀ {U V W : C} (f : V ⟶ U) (g : W ⟶ V),
-        CommSq ((ι.pullbackComp f g).hom.app (F.obj U))
-          ((ι.pullback g).map (F.transition f)) (F.transition (g ≫ f)) (F.transition g)) ∧
-      (∀ {U V : C} (f : V ⟶ U) (hf : τ U (Over.mk f)), IsIso (F.transition f)) := sorry
 
 end Glueing
 

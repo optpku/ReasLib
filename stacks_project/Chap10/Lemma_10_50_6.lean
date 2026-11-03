@@ -21,14 +21,7 @@ import StacksCheckRecall
 valuation-ring API.  The independent domain and pre-valuation-ring components
 remain available separately, with total divisibility supplied by mathlib's
 `PreValuationRing.iff_dvd_total`. -/
-@[stacks 0AS4 "direct-limit domain"]
-#check @Ring.DirectLimit.isDomain
-
-@[stacks 0AS4 "direct-limit pre-valuation ring"]
-#check @Ring.DirectLimit.preValuationRing
 
 @[stacks 0AS4 "total divisibility criterion"]
 #check @PreValuationRing.iff_dvd_total
 
-@[stacks 0AS4 "direct-limit valuation ring"]
-#check @Ring.DirectLimit.valuationRing

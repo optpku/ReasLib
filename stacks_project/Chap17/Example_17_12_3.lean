@@ -16,10 +16,7 @@ import StacksCheckRecall
 
 /- Example 17.12.3 (01BX) (1): the polynomial ring `MvPolynomial ℕ+ ℂ` in countably many
 variables is coherent. -/
-@[stacks 01BX "(1)"]
-#check (inferInstance : IsCoherentRing (MvPolynomial ℕ+ ℂ))
 
 /- Example 17.12.3 (01BX) (2): the polynomial ring `MvPolynomial ℕ+ ℂ` is not
 Noetherian. -/
-@[stacks 01BX "(2)"]
-#check (MvPolynomial.not_isNoetherianRing_of_infinite (σ := ℕ+) (R := ℂ))
+

@@ -36,10 +36,4 @@ variable [hFinite : Module.Finite (MvPolynomial σ k) M]
 -- standard-polynomial theorem into a false statement about an arbitrary integer grading.
 include hVar hPoly hTower hDecomp hGraded hFinite
 
-/-- Example 10.58.9: a finite graded module over the standard multivariate polynomial ring has a
-numerical-polynomial Hilbert function given by the finrank of its homogeneous pieces. -/
-@[stacks 00K2 "polynomial-ring Hilbert function"]
-theorem finrank_isNumericalPolynomial :
-    IsNumericalPolynomial (fun n ↦ (Module.finrank k (ℳ n) : ℤ)) := sorry
-
 end MvPolynomial

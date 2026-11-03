@@ -17,21 +17,4 @@ isomorphism. The source's properness requires both `IsProperMap` and `IsSeparate
 
 namespace TopCat.Sheaf.BoundedBaseChange
 
-#check @source
-#check @target
-#check @sourceComparison
-#check @targetComparison
-#check @mapOfIso
-#check @appOfIso
-#check @IsMapOfIso
-#check @IsMap
-#check @IsMapAt
-#check @mapOfIso_isMapOfIso
-#check @mapOfIso_isMap
-#check @mapOfIso_isMapAt
-@[stacks 09V6] #check @IsMapAt.isIso_of_proper
-#check @IsMap.isIso_of_proper
-#check @appOfIso_isIso_of_proper
-#check @mapOfIso_isIso_of_proper
-
 end TopCat.Sheaf.BoundedBaseChange

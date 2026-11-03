@@ -28,22 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
-/-- Legacy absolute-derived pair condition. This theorem is retained for existing callers;
-the actual QCoh adjunction below does not use it to construct maps. -/
-theorem pullbackPushforwardAdjunctionHasPair
-    {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    RingedSite.Hom.DerivedAdjunction.HasPair
-      (RingedSpace.opensRingedSiteHom f.toShHom) := sorry
-
-/-- Derived pullback is left adjoint to derived pushforward after restricting both functors
-to derived modules with quasicoherent cohomology. -/
-noncomputable def pullbackPushforwardAdjunction
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f] :
-    pullback f ⊣ pushforwardCohomologyIn f :=
-  ObjectProperty.FullSubcategory.adjunction
-    (RingedSpace.modulePullbackDerived f.toShHom)
-    (RingedSpace.moduleDerivedPushforward f.toShHom)
-    (RingedSpace.moduleDerivedAdjunction f.toShHom)
-    (pullback.mapsTo f) (pushforwardCohomologyIn.mapsTo f)
-
 end AlgebraicGeometry.Scheme.DerivedQCoh

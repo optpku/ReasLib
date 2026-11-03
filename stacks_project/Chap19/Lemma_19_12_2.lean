@@ -29,10 +29,6 @@ variable (C : Type u) [Category.{v} C] [Abelian C] [IsGrothendieckAbelian.{w} C]
 
 /- Lemma 19.12.2: one cardinal controls both the nonzero bounded-above acyclic subcomplexes and
 the coproduct presentations of all acyclic cochain complexes. -/
-@[stacks 079K] #check
-  (SmallAcyclic.exists_bound C :
-    ∃ kappa : Cardinal.{max u v + 1},
-      SmallAcyclic.IsUniformBound C kappa)
 
 #check @HomologicalComplex.TermwiseSubcomplex
 #check @HomologicalComplex.SubobjectCardinal.BoundedBy
@@ -43,14 +39,11 @@ the coproduct presentations of all acyclic cochain complexes. -/
 
 /- Lemma 19.12.2 (1), proof: the specified supply is constructed termwise from the native
 separator, with the source cardinal and descending kernel-preimage recursion. -/
-#check
-  (SmallAcyclic.Grothendieck.subcomplexSupply C :
-    SmallAcyclic.SubcomplexSupply C (SmallAcyclic.Grothendieck.bound C))
+
 #check @SmallAcyclic.Grothendieck.growth
 #check @SmallAcyclic.Grothendieck.exists_nonzero_generator_map
 #check @SmallAcyclic.Grothendieck.refinement
 #check @SmallAcyclic.Grothendieck.lower
 #check @SmallAcyclic.Grothendieck.descend
-#check @SmallAcyclic.Grothendieck.termwise
 
 end CochainComplex

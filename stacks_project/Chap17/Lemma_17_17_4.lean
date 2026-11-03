@@ -14,12 +14,9 @@ import StacksCheckRecall
 
 /- Lemma 17.17.4: pullback along a morphism of ringed spaces preserves flat module sheaves. This is
 the specialization of the canonical ringed-site instance to `RingedSpace.opensRingedSiteHom`. -/
-@[stacks 0H97]
-#check @SheafOfModules.RingedSite.IsFlat.modulePullback
 
 /- Companion recall: a morphism of ringed spaces induces the corresponding morphism of its opens
 ringed sites. -/
-#check @AlgebraicGeometry.RingedSpace.opensRingedSiteHom
 
 /- Companion recall: the ringed-space pullback is the module pullback attached to its
 structure-sheaf morphism. -/

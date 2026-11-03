@@ -43,9 +43,4 @@ variable {OC3 : Sheaf JC3 CommRingCat.{u}}
 
 /- Lemma 92.22.3. The canonical cotangent transitivity triangle of composable morphisms
 of ringed topoi is distinguished. -/
-@[stacks 08V1] #check (RingedSite.ToposHom.transitivityTriangle_distinguished :
-  ∀ (f : RingedSite.ToposHom (RingedSite.ofCommRingSheaf JC1 OC1)
-      (RingedSite.ofCommRingSheaf JC2 OC2))
-    (g : RingedSite.ToposHom (RingedSite.ofCommRingSheaf JC2 OC2)
-      (RingedSite.ofCommRingSheaf JC3 OC3)),
-    RingedSite.ToposHom.transitivityTriangle f g ∈ distTriang (RingedSiteDerived JC1 OC1))
+

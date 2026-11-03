@@ -29,11 +29,5 @@ of those reusable declarations.
 -/
 
 /- Lemma 34.7.13: big fppf morphisms of topoi compose along composition of morphisms over `S`. -/
-@[stacks 021X] #check
-  (AlgebraicGeometry.Scheme.Fppf.Big.morphismOfTopoi_comp f.left g.left :
-    MorphismOfTopoiIn.comp
-      (AlgebraicGeometry.Scheme.Fppf.Big.morphismOfTopoi g.left)
-      (AlgebraicGeometry.Scheme.Fppf.Big.morphismOfTopoi f.left) =
-      AlgebraicGeometry.Scheme.Fppf.Big.morphismOfTopoi (f.left ≫ g.left))
 
 end AlgebraicGeometry

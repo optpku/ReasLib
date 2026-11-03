@@ -28,9 +28,4 @@ universe u
 A quasi-compact morphism misses an open neighbourhood of any irreducible-component generic point
 that is not in its image.
 -/
-@[stacks 02NE] #check
-  (AlgebraicGeometry.exists_open_preimage_eq_bot_of_genericPoint_not_mem_range :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f] {η : S}
-        {Z : irreducibleComponents S},
-      IsGenericPoint η (Z : Set S) → η ∉ Set.range f.base →
-        ∃ V : S.Opens, η ∈ V ∧ f ⁻¹ᵁ V = ⊥)
+

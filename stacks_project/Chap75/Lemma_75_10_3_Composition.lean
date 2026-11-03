@@ -19,9 +19,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}}
 
-/-- Module pushforward along a composite is canonically identified with successive pushforwards. -/
-abbrev pushforwardCompIso {X Y Z : AlgebraicSpace S} (α : X ⟶ Y) (β : Y ⟶ Z) :
-    pushforward α ⋙ pushforward β ≅ pushforward (α ≫ β) :=
-  pushforwardComp α β
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

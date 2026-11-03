@@ -28,7 +28,3 @@ open AlgebraicGeometry.AlgebraicSpace.SchemeRealization
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.ContractionSituation.functor :
-  ∀ {S : Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
-    (σ : AlgebraicGeometry.AlgebraicSpace.ContractionSituation S),
-    (AlgebraicGeometry.Scheme.Over.locallyNoetherian S).FullSubcategoryᵒᵖ ⥤ Type (u + 1))

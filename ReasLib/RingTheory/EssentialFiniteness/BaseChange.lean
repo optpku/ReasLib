@@ -30,8 +30,4 @@ namespace Algebra
 
 variable (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Essential finite presentation is preserved under base change. -/
-instance EssFinitePresentation.baseChange (T : Type w) [CommRing T] [Algebra R T]
-    [EssFinitePresentation R S] : EssFinitePresentation T (T ⊗[R] S) := sorry
-
 end Algebra

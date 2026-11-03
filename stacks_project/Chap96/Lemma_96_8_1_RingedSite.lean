@@ -33,33 +33,4 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}}
 
-#check (AlgebraicGeometry.GroupoidsOver.associatedStructureSheaf :
-  ∀ {S : Scheme.{u}} (𝒳 : GroupoidsOver S) (τ : StandardTopology),
-    Sheaf (𝒳.associatedTopology τ) RingCat.{u})
-
-#check (AlgebraicGeometry.GroupoidsOver.associatedStructureSheaf_obj_eq_big :
-  ∀ {S : Scheme.{u}} {𝒳 : GroupoidsOver S} (τ : StandardTopology) (x : 𝒳.total),
-    (associatedStructureSheaf 𝒳 τ).obj.obj (op x) =
-      (StandardTopology.Big.structureSheaf τ S).obj.obj (op (𝒳.p.obj x)))
-
-#check (AlgebraicGeometry.GroupoidsOver.associatedStructureSheaf_obj :
-  ∀ {S : Scheme.{u}} {𝒳 : GroupoidsOver S} (τ : StandardTopology) (x : 𝒳.total),
-    (associatedStructureSheaf 𝒳 τ).obj.obj (op x) =
-      RingCat.of Γ((𝒳.p.obj x).left, ⊤))
-
-#check (AlgebraicGeometry.GroupoidsOver.associatedRingedSite :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) (τ : StandardTopology),
-    RingedSite.{u + 1, u, u})
-
-#check (AlgebraicGeometry.GroupoidsOver.associatedRingedSite_siteTopology :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) (τ : StandardTopology),
-    (associatedRingedSite X τ).siteTopology = X.associatedTopology τ)
-
-#check (AlgebraicGeometry.GroupoidsOver.associatedRingedSite_structureSheaf :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) (τ : StandardTopology),
-    (associatedRingedSite X τ).structureSheaf = associatedStructureSheaf X τ)
-
-#check (AlgebraicGeometry.GroupoidsOver.associatedRingedSite_fppf :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S), associatedRingedSite X .fppf = ringedSite X)
-
 end AlgebraicGeometry.GroupoidsOver

@@ -12,9 +12,3 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.LocalAtSource
 
 universe u
 
-#check
-  (AlgebraicGeometry.Smooth.isLocalAtSourceSmooth :
-    CategoryTheory.MorphismProperty.IsLocalAtSource
-      (@AlgebraicGeometry.Smooth :
-        CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.bigSmoothPrecoverage)

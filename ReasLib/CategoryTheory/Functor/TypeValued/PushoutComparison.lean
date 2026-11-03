@@ -32,16 +32,4 @@ def pushoutComparison (G : Cᵒᵖ ⥤ Type w)
         (congrArg G.map (congrArg (fun k ↦ k.op) h.symm))).trans
       (G.map_comp inl.op i.op))
 
-/-- The first projection of the restriction comparison is restriction along `inr`. -/
-theorem pushoutComparison_fst (G : Cᵒᵖ ⥤ Type w)
-    {Z Z' Y Y' : C} {i : Z ⟶ Z'} {g : Z ⟶ Y}
-    {inl : Z' ⟶ Y'} {inr : Y ⟶ Y'} (h : i ≫ inl = g ≫ inr) :
-    pushoutComparison G h ≫ pullback.fst _ _ = G.map inr.op := sorry
-
-/-- The second projection of the restriction comparison is restriction along `inl`. -/
-theorem pushoutComparison_snd (G : Cᵒᵖ ⥤ Type w)
-    {Z Z' Y Y' : C} {i : Z ⟶ Z'} {g : Z ⟶ Y}
-    {inl : Z' ⟶ Y'} {inr : Y ⟶ Y'} (h : i ≫ inl = g ≫ inr) :
-    pushoutComparison G h ≫ pullback.snd _ _ = G.map inl.op := sorry
-
 end CategoryTheory.FunctorToTypes

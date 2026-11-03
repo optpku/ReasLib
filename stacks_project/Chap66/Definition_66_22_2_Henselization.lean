@@ -26,12 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The strict henselization scheme is definitionally the spectrum of the étale local
-ring. -/
-theorem strictHenselizationScheme_def {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (xbar : GeometricPoint X) :
-    strictHenselizationScheme xbar =
-      Spec (etaleLocalRing.asCommRing X xbar) :=
-  rfl
-
 end AlgebraicGeometry.AlgebraicSpace

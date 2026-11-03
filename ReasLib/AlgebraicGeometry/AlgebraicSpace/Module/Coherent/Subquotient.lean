@@ -29,25 +29,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S} [IsLocallyNoetherian X]
 
-/-- A quasi-coherent subobject of a coherent module on a locally Noetherian algebraic space is
-coherent. -/
-theorem isCoherent_subobject_of_isQuasicoherent
-    (F : X.Modules) [F.IsCoherent] (G : Subobject F)
-    [((G : X.Modules)).IsQuasicoherent] :
-    ((G : X.Modules)).IsCoherent := sorry
-
-/-- A quasi-coherent quotient of a coherent module on a locally Noetherian algebraic space is
-coherent. -/
-theorem isCoherent_of_epi_from_coherent
-    {F G : X.Modules} [F.IsCoherent] [G.IsQuasicoherent]
-    (π : F ⟶ G) [Epi π] :
-    G.IsCoherent := sorry
-
-/-- A quasi-coherent module which admits a monomorphism into a coherent module on a locally
-Noetherian algebraic space is coherent. -/
-theorem isCoherent_of_mono_to_coherent
-    {F G : X.Modules} [G.IsCoherent] [F.IsQuasicoherent]
-    (ι : F ⟶ G) [Mono ι] :
-    F.IsCoherent := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

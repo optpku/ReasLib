@@ -39,10 +39,4 @@ variable [∀ U : D, (K.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable (f : S ⟶ (F.sheafPushforwardContinuous RingCat.{w} K J).obj R)
 variable [(SheafOfModules.pushforward f).IsRightAdjoint]
 
-/-- Inverse image preserves quasi-coherent sheaves of modules. -/
-@[stacks 03DO "(6)", stacks 01BG]
-instance pullback_isQuasicoherent
-    [F.Final] (M : SheafOfModules.{w} S) [M.IsQuasicoherent] :
-    ((SheafOfModules.pullback f).obj M).IsQuasicoherent := sorry
-
 end SheafOfModules

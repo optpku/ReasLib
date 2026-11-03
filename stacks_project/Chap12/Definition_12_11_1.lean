@@ -23,4 +23,4 @@ object classes modulo the relations supplied by short exact sequences. -/
 #check AbelianK0.lift
 
 /- Additivity on short exact sequences. -/
-#check AbelianK0.of_shortExact
+

@@ -34,8 +34,6 @@ variable (U : SimplicialObject.Truncated C n)
 
 /- Lemma 14.19.4: with finite limits, the counit
 `truncation n ((Truncated.cosk n).obj U) ⟶ U` is an isomorphism. -/
-@[stacks 0185]
-#check (inferInstance : IsIso ((coskAdj n).counit.app U))
 
 /- The componentwise statement is induced by this natural-isomorphism owner. -/
 #check (inferInstance : IsIso (coskAdj n).counit)

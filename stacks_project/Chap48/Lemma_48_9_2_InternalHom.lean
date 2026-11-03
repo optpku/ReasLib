@@ -23,11 +23,4 @@ namespace AlgebraicGeometry.RingedSpace.ModuleDerived.ClosedImmersion
 
 variable {X Z : RingedSpace.{u}} (i : Z ⟶ X)
 
-/-- The K-injective total right-derived internal-Hom functor from `𝒪_Z`. -/
-noncomputable abbrev rHomStructureSheaf
-    (h_closed : Topology.IsClosedEmbedding i.hom.base)
-    [Sheaf.IsLocallySurjective (RingedSpace.Hom.commRingSheafPushforwardMap i)] :
-    RingedSpace.ModuleDerived X ⥤ RingedSpace.ModuleDerived Z :=
-  rHomFromStructureSheaf i h_closed
-
 end AlgebraicGeometry.RingedSpace.ModuleDerived.ClosedImmersion

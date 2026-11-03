@@ -18,18 +18,8 @@ universe u
 
 namespace AlgebraicGeometry.Unramified
 
-/-- Unramifiedness of scheme morphisms is étale local on the source and target. -/
-instance isEtaleLocalAtSourceAndTarget :
-    AlgebraicGeometry.IsEtaleLocalAtSourceAndTarget
-      (@AlgebraicGeometry.Unramified : MorphismProperty AlgebraicGeometry.Scheme.{u}) := sorry
-
 end AlgebraicGeometry.Unramified
 
 namespace AlgebraicGeometry.GUnramified
-
-/-- G-unramifiedness of scheme morphisms is étale local on the source and target. -/
-instance isEtaleLocalAtSourceAndTarget :
-    AlgebraicGeometry.IsEtaleLocalAtSourceAndTarget
-      (@AlgebraicGeometry.GUnramified : MorphismProperty AlgebraicGeometry.Scheme.{u}) := sorry
 
 end AlgebraicGeometry.GUnramified

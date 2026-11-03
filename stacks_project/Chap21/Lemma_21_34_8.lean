@@ -22,5 +22,4 @@ with proof-local instances.
 
 /- Lemma 21.34.8 (0A96): if `L` is K-flat and `I` is K-injective, the internal-Hom complex from
 `L` to `I` is K-injective. -/
-@[stacks 0A96 "K-injective internal-Hom criterion"] #check
-  @CategoryTheory.CochainComplex.InternalHom.isKInjective_of_isKFlat
+

@@ -23,19 +23,5 @@ open CategoryTheory
 
 /- Example 21.42.1 (Computing cohomology) (08RZ): the cohomology functors on the chaotic site are
 computed functorially by the composable-arrow bar complex. -/
-@[stacks 08RZ]
-#check @CategoryCohomology.Chaotic.functor_isomorphic
-
-#check @CategoryCohomology.Bar.cosimplicialObject
-#check @CategoryCohomology.Bar.cosimplicialObject_map_π
-#check @CategoryCohomology.Bar.cosimplicialMap
-#check @CategoryCohomology.Bar.cosimplicialMap_app_π
-#check @CategoryCohomology.Bar.complex
-#check @CategoryCohomology.Bar.complexFunctor_exact
-#check @CategoryCohomology.Bar.deltaFunctor
-#check @CategoryCohomology.Bar.deltaFunctor.isUniversal
-#check @CategoryCohomology.Chaotic.isomorphic_homology_complex
-#check @CategoryCohomology.Chaotic.pointSkyscraper_cohomology_isZero_of_pos
-#check @CategoryCohomology.Chaotic.pointSkyscraper_sheafCohomology_isZero_of_pos
 
 end

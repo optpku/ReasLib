@@ -26,17 +26,4 @@ namespace CategoryTheory.Under
 
 variable {C : Type u} [Category.{v} C]
 
-/-- A coslice category has finite connected colimits whenever its ambient category does. -/
-instance (priority := 100) hasFiniteConnectedColimits [HasFiniteConnectedColimits C] (X : C) :
-    HasFiniteConnectedColimits (Under X) := sorry
-
-/-- The forgetful functor from a coslice category preserves all finite connected colimits. -/
-instance (priority := 100) Forget.preservesFiniteConnectedColimits (X : C) :
-    PreservesFiniteConnectedColimits (Under.forget X) := sorry
-
-/-- Precomposition between coslice categories preserves all finite connected colimits. -/
-instance (priority := 100) Map.preservesFiniteConnectedColimits
-    {X Y : C} (f : X ⟶ Y) :
-    PreservesFiniteConnectedColimits (Under.map f) := sorry
-
 end CategoryTheory.Under

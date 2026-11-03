@@ -29,14 +29,6 @@ variable [∀ {i i' : I} (hii' : i ≤ i'), IsAffineHom (D.map (homOfLE hii'))]
 nonempty closed subset `Z_i` compatible with the transition morphisms
 `f_{i',i} = D.map (homOfLE hii')`, then there exists a point of the limit scheme `S = c.pt`
 whose image in every stage lies in `Z_i`. -/
-@[stacks 01Z3] #check
-  (AlgebraicGeometry.Scheme.Limit.exists_point_mem_closed_of_compatible D c hc :
-    ∀ (Z : ∀ i : I, Set (D.obj i))
-      (hZ_closed : ∀ i, IsClosed (Z i))
-      (hZ_nonempty : ∀ i, (Z i).Nonempty)
-      (hZ_compat : ∀ {i i' : I} (hii' : i ≤ i'),
-        Set.MapsTo (D.map (homOfLE hii')) (Z i') (Z i)),
-      ∃ s : c.pt, ∀ i, (c.π.app i) s ∈ Z i)
 
 end
 

@@ -39,41 +39,9 @@ namespace Finite
 
 namespace AssociatedGraded
 
-/-- Degree-`n` homology after the finite associated-graded homotopy functor. -/
-@[stacks 05S0 "finite filtered associated-graded homology"]
-noncomputable def homology (n : ℤ) :
-    HomotopyCategory (FilteredObject.Finite.category C) (up ℤ) ⥤ GradedObject ℤ C :=
-  Finite.AssociatedGraded.homotopy C ⋙
-    HomotopyCategory.homologyFunctor (GradedObject ℤ C) (up ℤ) n
-
-/-- Every finite associated-graded homology functor is homological. -/
-@[stacks 05S0 "finite filtered associated-graded homology"]
-noncomputable instance Homology.isHomological (n : ℤ) :
-    (homology C n).IsHomological := sorry
-
 namespace Homology
 
-/-- Degree-zero homology after finite associated graded. -/
-@[stacks 05S0 "finite filtered associated-graded degree-zero homology"]
-noncomputable abbrev zero :=
-  homology C 0
-
 namespace Zero
-
-/-- The canonical shift sequence whose degree-`n` term is finite associated-graded homology in
-degree `n`. -/
-@[stacks 05S0 "finite filtered associated-graded degree-zero homology"]
-noncomputable instance shiftSequence :
-    (zero C).ShiftSequence ℤ :=
-  inferInstanceAs
-    ((Finite.AssociatedGraded.homotopy C ⋙
-      HomotopyCategory.homologyFunctor (GradedObject ℤ C) (up ℤ) 0).ShiftSequence ℤ)
-
-/-- The `n`-th term of the finite associated-graded degree-zero shift sequence is the standard
-degree-`n` homology functor. -/
-@[stacks 05S0 "finite filtered associated-graded homology", simp]
-theorem shift (n : ℤ) :
-    (zero C).shift n = homology C n := sorry
 
 end Zero
 
@@ -90,11 +58,6 @@ noncomputable def homology (p n : ℤ) :
   Finite.AssociatedGraded.homotopy C ⋙
     (GradedObject.eval p).mapHomotopyCategory (up ℤ) ⋙
     HomotopyCategory.homologyFunctor C (up ℤ) n
-
-/-- Every finite graded-piece homology functor is homological. -/
-@[stacks 05S0 "finite filtered graded-piece homology"]
-noncomputable instance Homology.isHomological (p n : ℤ) :
-    (homology C p n).IsHomological := sorry
 
 namespace Homology
 
@@ -115,12 +78,6 @@ noncomputable instance shiftSequence (p : ℤ) :
       (GradedObject.eval p).mapHomotopyCategory (up ℤ) ⋙
       HomotopyCategory.homologyFunctor C (up ℤ) 0).ShiftSequence ℤ)
 
-/-- The `n`-th term of the degree-zero shift sequence for the `p`-th associated-graded piece is
-the standard degree-`n` homology functor. -/
-@[stacks 05S0 "finite filtered graded-piece homology", simp]
-theorem shift (p n : ℤ) :
-    (zero C p).shift n = homology C p n := sorry
-
 end Zero
 
 end Homology
@@ -134,11 +91,6 @@ namespace Forget
 noncomputable def homology (n : ℤ) :
     HomotopyCategory (FilteredObject.Finite.category C) (up ℤ) ⥤ C :=
   Finite.Forget.homotopy C ⋙ HomotopyCategory.homologyFunctor C (up ℤ) n
-
-/-- Every finite filtered forgetful homology functor is homological. -/
-@[stacks 05S0 "finite filtered forgetful homology"]
-noncomputable instance Homology.isHomological (n : ℤ) :
-    (homology C n).IsHomological := sorry
 
 namespace Homology
 
@@ -157,12 +109,6 @@ noncomputable instance shiftSequence :
   inferInstanceAs
     ((Finite.Forget.homotopy C ⋙
       HomotopyCategory.homologyFunctor C (up ℤ) 0).ShiftSequence ℤ)
-
-/-- The `n`-th term of the finite forgetful degree-zero shift sequence is the standard
-degree-`n` homology functor. -/
-@[stacks 05S0 "finite filtered forgetful homology", simp]
-theorem shift (n : ℤ) :
-    (zero C).shift n = homology C n := sorry
 
 end Zero
 

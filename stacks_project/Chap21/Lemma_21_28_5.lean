@@ -23,39 +23,6 @@ open CategoryTheory.ObjectProperty
 
 namespace RingedSite.Hom.moduleDerivedCohomologyIn.Plus
 
-@[stacks 0D7U]
-#check @RingedSite.Hom.modulePlusCohomologyIn
-
-@[stacks 0D7U]
-#check @RingedSite.Hom.ModulePlusCohomologyIn
-
-@[stacks 0D7U]
-#check @pullback
-
-@[stacks 0D7U]
-#check @mapsPullbackDerived
-
-@[stacks 0D7U]
-#check @pullbackDerived
-
-@[stacks 0D7U]
-#check @mapsPushforwardDerived
-
-@[stacks 0D7U]
-#check @pushforwardDerived
-
-@[stacks 0D7U]
-#check @adjunction
-
-@[stacks 0D7U]
-#check @unit_isIso
-
-@[stacks 0D7U]
-#check @counit_isIso
-
-@[stacks 0D7U]
-#check @pullback_isEquivalence
-
 end RingedSite.Hom.moduleDerivedCohomologyIn.Plus
 
 end

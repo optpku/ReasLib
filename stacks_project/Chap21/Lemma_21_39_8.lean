@@ -18,8 +18,3 @@ existence of a cosimplicial object that is pointlike before and after whiskering
 abelian-group-valued and `B`-module-valued presheaves. The coefficient-general statement is owned
 by `CategoryTheory.DerivedColimit`. -/
 
-@[stacks 08QA "abelian inverse-image derived-colimit comparison"]
-#check @CategoryTheory.DerivedColimit.inverseImage_isomorphic_of_exists_pointlike_abelian
-
-@[stacks 08QA "module inverse-image derived-colimit comparison"]
-#check @CategoryTheory.DerivedColimit.inverseImage_isomorphic_of_exists_pointlike_module

@@ -40,10 +40,6 @@ instance instTopologicalSpace : TopologicalSpace (WithLimitTopology I) :=
     (@Pi.topologicalSpace ℕ (fun n ↦ A ⧸ (I ^ n • ⊤ : Submodule A A))
       (fun _ ↦ ⊥))
 
-/-- For a finitely generated ideal, the inverse-limit topology is adic for its extension. -/
-theorem isAdic_of_fg (hI : I.FG) :
-    IsAdic (I.map (algebraMap A (WithLimitTopology I))) := sorry
-
 end WithLimitTopology
 
 variable {A : Type u} [CommRing A] (I : Ideal A)
@@ -53,13 +49,5 @@ variable {A : Type u} [CommRing A] (I : Ideal A)
 def limitUniformSpace : UniformSpace (AdicCompletion I A) :=
   UniformSpace.comap (AdicCompletion.incl I A)
     (@Pi.uniformSpace ℕ (fun n ↦ A ⧸ (I ^ n • ⊤ : Submodule A A)) (fun _ ↦ ⊥))
-
-/-- The topology of the inverse-limit uniformity is the induced discrete-stage topology. -/
-theorem limitUniformSpace_topology :
-    (limitUniformSpace I).toTopologicalSpace = WithLimitTopology.instTopologicalSpace I := sorry
-
-/-- Every adic completion is complete for its discrete-stage inverse-limit uniformity. -/
-instance completeSpace_limitUniformSpace :
-    @CompleteSpace (AdicCompletion I A) (limitUniformSpace I) := sorry
 
 end AdicCompletion

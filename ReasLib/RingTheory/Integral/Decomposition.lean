@@ -58,15 +58,6 @@ def of {R : Type u} [CommRing R] (p : PrimeSpectrum R)
   factorPoint := factorPoint
   factorPrimesOver_eq_singleton := factorPrimesOver_eq_singleton
 
-/-- The integrality and singleton-fiber conditions carried by an integral
-decomposition. -/
-theorem spec {R : Type u} [CommRing R] {p : PrimeSpectrum R}
-    {S : Type v} [CommRing S] [Algebra R S]
-    (D : IntegralDecomposition p S) :
-    (∀ i, Algebra.IsIntegral R (D.product.factor i)) ∧
-      (∀ i, p.asIdeal.primesOver (D.product.factor i) =
-        ({(D.factorPoint i).1} : Set (Ideal (D.product.factor i)))) := sorry
-
 /-- The canonical residue-field map at a selected factor of an integral
 decomposition. -/
 noncomputable def factorResidueMap

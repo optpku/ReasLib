@@ -47,53 +47,16 @@ namespace IsHenselizationOf
 variable {R : Type u} [CommRing R] [IsLocalRing R]
 variable {S : Type v} [CommRing S] [Algebra R S] [IsHenselizationOf R S]
 
-/-- A henselization of a Noetherian local ring is Noetherian.  This remains a
-named theorem because the target ring does not determine its base ring for
-typeclass search. -/
-@[stacks 06LJ]
-theorem isNoetherianRing [IsNoetherianRing R] : IsNoetherianRing S := sorry
-
 /-- The structural map of a henselization is local. -/
 @[stacks 04GN "locality of a henselization map"]
 instance isLocalHom : IsLocalHom (algebraMap R S) :=
   IsHenselizationOf.toIsLocalHom
-
-/-- The structural map of a henselization is ind-etale. -/
-@[stacks 04GN "ind-etaleness of a henselization map"]
-theorem indEtale : RingHom.IndEtale (algebraMap R S) := sorry
-
-/-- The structural map of a henselization maps the base maximal ideal onto
-the maximal ideal of the henselization. -/
-@[stacks 04GN "maximal-ideal compatibility of a henselization map"]
-theorem mapsMaximalIdeal :
-    RingHom.MapsMaximalIdeal (algebraMap R S) := sorry
-
-/-- The defining henselian, local, ind-etale, closed-point, and residue-field conditions of a
-henselization. -/
-@[stacks 04GN "henselization specification"]
-theorem spec :
-    HenselianLocalRing S ∧
-      IsLocalHom (algebraMap R S) ∧
-        RingHom.IndEtale (algebraMap R S) ∧
-          RingHom.MapsMaximalIdeal (algebraMap R S) ∧
-            Function.Bijective (ResidueField.map (algebraMap R S)) := sorry
-
-/-- Every local ring admits a henselization represented by a local algebra
-carrying the `IsHenselizationOf` structure. -/
-@[stacks 04GN "existence of henselizations"]
-theorem exists_henselization (R : Type u) [CommRing R] [IsLocalRing R] :
-    ∃ (S : Type u) (_ : CommRing S) (_ : Algebra R S), IsHenselizationOf R S := sorry
 
 /-- The canonical residue-field equivalence induced by a henselization. -/
 @[stacks 04GN "henselization residue-field equivalence"]
 noncomputable def residueFieldEquiv : ResidueField R ≃+* ResidueField S :=
   RingEquiv.ofBijective (ResidueField.map (algebraMap R S))
     IsHenselizationOf.residueField_bijective
-
-/-- The henselization residue-field equivalence is induced by the structural map. -/
-@[stacks 04GN "henselization residue-field map", simp]
-theorem residueFieldEquiv_apply (x : ResidueField R) :
-    residueFieldEquiv (R := R) (S := S) x = ResidueField.map (algebraMap R S) x := sorry
 
 end IsHenselizationOf
 

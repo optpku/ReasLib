@@ -93,26 +93,6 @@ def AdmissibleMono (E : ExactStructure A) {X Y : A} (i : X ⟶ Y) : Prop :=
 def AdmissibleEpi (E : ExactStructure A) {Y Z : A} (p : Y ⟶ Z) : Prop :=
   IsAdmissibleEpi E.admissible p
 
-/-- Admissibility of short complexes is invariant under isomorphism. -/
-theorem admissible_iff_of_iso (E : ExactStructure A) {S T : ShortComplex A} (e : S ≅ T) :
-    E.admissible S ↔ E.admissible T := sorry
-
-/-- An admissible monomorphism is a monomorphism. -/
-theorem mono_of_admissibleMono (E : ExactStructure A) {X Y : A} {i : X ⟶ Y}
-    (hi : E.AdmissibleMono i) : Mono i := sorry
-
-/-- An admissible epimorphism is an epimorphism. -/
-theorem epi_of_admissibleEpi (E : ExactStructure A) {X Y : A} {p : X ⟶ Y}
-    (hp : E.AdmissibleEpi p) : Epi p := sorry
-
-/-- Every isomorphism is an admissible monomorphism for an exact structure. -/
-theorem admissibleMono_of_isIso (E : ExactStructure A) {X Y : A} (i : X ⟶ Y) [IsIso i] :
-    E.AdmissibleMono i := sorry
-
-/-- Every isomorphism is an admissible epimorphism for an exact structure. -/
-theorem admissibleEpi_of_isIso (E : ExactStructure A) {X Y : A} (p : X ⟶ Y) [IsIso p] :
-    E.AdmissibleEpi p := sorry
-
 end ExactStructure
 
 end CategoryTheory

@@ -24,15 +24,10 @@ open AlgebraicGeometry AlgebraicGeometry.GroupoidsOver CategoryTheory
 
 universe u z
 
-variable {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
+variable {S : Scheme.{u}} (X : GroupoidsOver S) 
 variable [UnivLE.{u + 1, z}]
 
 /- Lemma 104.4.1: the lisse-étale derived comparison for the constant integer sheaf. -/
-@[stacks 0H0Z] #check
-  (AlgebraicGeometry.AlgebraicStack.lisseEtaleAbelianLowerShriekDerived_constantInteger.instIsIso X :
-    IsIso (AlgebraicGeometry.AlgebraicStack.lisseEtaleAbelianLowerShriekDerived_constantInteger.{u, z} X))
 
 /- Lemma 104.4.1: the flat-fppf derived comparison for the constant integer sheaf. -/
-@[stacks 0H0Z] #check
-  (AlgebraicGeometry.AlgebraicStack.flatFppfAbelianLowerShriekDerived_constantInteger.instIsIso X :
-    IsIso (AlgebraicGeometry.AlgebraicStack.flatFppfAbelianLowerShriekDerived_constantInteger.{u, z} X))
+

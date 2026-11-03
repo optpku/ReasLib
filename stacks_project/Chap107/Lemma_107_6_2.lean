@@ -28,29 +28,5 @@ Here `localRingDimDiff` is
 `R` represents the self 2-fibre product of the chart morphism via
 `IsSelfFibreProduct` with projections `s`, `t` and diagonal `e`, and
 `Points.mapSlice` sends `u` to `x`. -/
-@[stacks 0DS9]
-#check (AlgebraicGeometry.AlgebraicStack.exists_localRingDimDiff_eq_iff :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    [AlgebraicStack X] [IsLocallyNoetherian X] {x : Points X}
-    (hx : IsFiniteTypePoint x) (d : ℤ),
-    (∃ c : SmoothSchemeChart x, c.localRingDimDiff = d) ↔
-      ∀ c : SmoothSchemeChart x, c.localRingDimDiff = d)
-
-#check (AlgebraicGeometry.AlgebraicStack.exists_localRingDimDiff_eq_unbundled_iff :
-  ∀ {S : Scheme.{u}}
-    {X : GroupoidsOver S} [AlgebraicStack X] [IsLocallyNoetherian X]
-    {x : Points X} (hx : IsFiniteTypePoint x) (d : ℤ),
-    (∃ (U : Over S) (hom : GroupoidsOver.slice U ⟶ X) (R : AlgebraicSpace S)
-        (s t : R ⟶ AlgebraicSpace.ofOver U) (e : AlgebraicSpace.ofOver U ⟶ R)
-        (u : U.left),
-      Groupoids.Hom.Smooth hom ∧ IsSelfFibreProduct hom s t e ∧
-        AlgebraicGeometry.IsFiniteTypePoint u ∧ Points.mapSlice hom u = x ∧
-          localRingDimDiff e u = d) ↔
-      ∀ (U : Over S) (hom : GroupoidsOver.slice U ⟶ X) (R : AlgebraicSpace S)
-        (s t : R ⟶ AlgebraicSpace.ofOver U) (e : AlgebraicSpace.ofOver U ⟶ R)
-        (u : U.left),
-        Groupoids.Hom.Smooth hom → IsSelfFibreProduct hom s t e →
-          AlgebraicGeometry.IsFiniteTypePoint u → Points.mapSlice hom u = x →
-            localRingDimDiff e u = d)
 
 end AlgebraicGeometry.AlgebraicStack

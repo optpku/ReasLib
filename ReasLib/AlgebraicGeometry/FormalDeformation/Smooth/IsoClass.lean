@@ -29,9 +29,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace CategoryTheory.BasedFunctor
 
-/-- The canonical morphism to fibrewise isomorphism classes is smooth over Artinian local algebras. -/
-instance instIsSmoothToIsoClass {F : Type w} [Category.{v} F]
-    (p : F ⥤ ArtinianLocalAlgCat Λ k) [Functor.IsFibered.InGroupoids p.op] :
-    IsSmooth (toIsoClass p) := sorry
-
 end CategoryTheory.BasedFunctor

@@ -20,14 +20,4 @@ differentials of specified polynomial generators.
 
 namespace KaehlerDifferential
 
-/-- In `ℂ[X₀, X₁]`, the differential form `2X₀ dX₁` is not a polynomial-linear combination
-of `d(X₀²)`, `d(X₀X₁)`, and `d(X₁²)`. -/
-theorem mvPolynomial_twoXdy_not_linearCombination :
-    ¬ ∃ a b c : MvPolynomial (Fin 2) ℂ,
-      ((2 : MvPolynomial (Fin 2) ℂ) * MvPolynomial.X 0) •
-          D ℂ (MvPolynomial (Fin 2) ℂ) (MvPolynomial.X 1) =
-        a • D ℂ (MvPolynomial (Fin 2) ℂ) (MvPolynomial.X 0 ^ 2) +
-        b • D ℂ (MvPolynomial (Fin 2) ℂ) (MvPolynomial.X 0 * MvPolynomial.X 1) +
-        c • D ℂ (MvPolynomial (Fin 2) ℂ) (MvPolynomial.X 1 ^ 2) := sorry
-
 end KaehlerDifferential

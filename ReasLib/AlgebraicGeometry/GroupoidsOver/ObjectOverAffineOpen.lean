@@ -119,82 +119,6 @@ theorem Hom.sourceFactor {ξ η : ObjectOverAffineOpen X} (f : Hom ξ η) :
   cases h
   exact hb
 
-/-- The algebra homomorphism underlying a restriction arrow in a common chart. -/
-def Hom.algHom {ξ η : ObjectOverAffineOpen X} (f : Hom ξ η) :
-    @AlgHom ξ.base ξ.carrier η.carrier _ _ _ ξ.algebra f.algebra :=
-  @AlgHom.mk ξ.base ξ.carrier η.carrier _ _ _ ξ.algebra f.algebra
-    f.toRingHom (by sorry)
-
-/-- The underlying ring map of the common-chart algebra homomorphism is the stored ring map. -/
-theorem Hom.algHom_toRingHom {ξ η : ObjectOverAffineOpen X} (f : Hom ξ η) :
-    @AlgHom.toRingHom ξ.base ξ.carrier η.carrier _ _ _ ξ.algebra f.algebra f.algHom =
-      f.toRingHom := rfl
-
-/-- The identity restriction arrow in an affine chart. -/
-def Hom.id (ξ : ObjectOverAffineOpen X) : Hom ξ ξ where
-  toHom := ObjectOverSpec.Hom.id ξ.toObjectOverSpec
-  chartEq := rfl
-
-/-- The composite of two restriction arrows in a common affine chart. -/
-def Hom.comp {ξ η ζ : ObjectOverAffineOpen X} (f : Hom ξ η) (g : Hom η ζ) :
-    Hom ξ ζ where
-  toHom := ObjectOverSpec.Hom.comp f.toHom g.toHom
-  chartEq := g.chartEq.trans f.chartEq
-
-/-- The comparison fibre arrow induced by cartesian factorization of a restriction arrow. -/
-def Hom.fiberArrow {ξ η : ObjectOverAffineOpen X} (f : Hom ξ η) :
-    Chosen.reindexObj X.p
-      (specOverHom (CommRingCat.ofHom f.toRingHom) f.toS_comp)
-      ξ.toObjectOverSpec.toFiber ⟶ η.toObjectOverSpec.toFiber := by
-  have laws :
-      (X.p.IsHomLift
-        (𝟙 (Over.mk η.toS) ≫ specOverHom (CommRingCat.ofHom f.toRingHom) f.toS_comp)
-        f.restriction) ∧
-      (∀ h : X.p.IsHomLift
-          (𝟙 (Over.mk η.toS) ≫ specOverHom (CommRingCat.ofHom f.toRingHom) f.toS_comp)
-          f.restriction,
-        X.p.IsHomLift (𝟙 (Over.mk η.toS))
-          (FiberedCategoryOver.Groupoids.cartesianFactorOf X.p
-            (specOverHom (CommRingCat.ofHom f.toRingHom) f.toS_comp)
-            (𝟙 (Over.mk η.toS)) ξ.toObjectOverSpec.toFiber f.restriction h)) := by sorry
-  let arrow := FiberedCategoryOver.Groupoids.cartesianFactorOf X.p
-    (specOverHom (CommRingCat.ofHom f.toRingHom) f.toS_comp)
-    (𝟙 (Over.mk η.toS)) ξ.toObjectOverSpec.toFiber f.restriction laws.1
-  have vertical : X.p.IsHomLift (𝟙 (Over.mk η.toS)) arrow := laws.2 laws.1
-  exact CategoryTheory.inv
-    (⟨arrow, vertical⟩ : η.toObjectOverSpec.toFiber ⟶
-      Chosen.reindexObj X.p
-        (specOverHom (CommRingCat.ofHom f.toRingHom) f.toS_comp)
-        ξ.toObjectOverSpec.toFiber)
-
-/-- The inverse comparison fibre arrow factors the original restriction through the cartesian arrow. -/
-theorem Hom.fiberArrow_fac {ξ η : ObjectOverAffineOpen X} (f : Hom ξ η) :
-    Fiber.fiberInclusion.map (CategoryTheory.inv f.fiberArrow) ≫
-      Chosen.cartesianHom X.p
-        (specOverHom (CommRingCat.ofHom f.toRingHom) f.toS_comp)
-        ξ.toObjectOverSpec.toFiber = f.restriction := sorry
-
-/-- The universal-property comparison from bundled differentials to algebra differentials. -/
-def kaehlerCompare (ξ : ObjectOverAffineOpen X) :
-    CommRingCat.KaehlerDifferential ξ.algebraHom ⟶ ModuleCat.of ξ.carrier Ω[ξ.carrier ⁄ ξ.base] := by
-  have laws : (∀ a b : ξ.carrier,
-      KaehlerDifferential.D ξ.base ξ.carrier (a + b) =
-        KaehlerDifferential.D ξ.base ξ.carrier a + KaehlerDifferential.D ξ.base ξ.carrier b) ∧
-      (∀ a b : ξ.carrier,
-        KaehlerDifferential.D ξ.base ξ.carrier (a * b) =
-          a • KaehlerDifferential.D ξ.base ξ.carrier b +
-            b • KaehlerDifferential.D ξ.base ξ.carrier a) ∧
-      (∀ a : ξ.base, KaehlerDifferential.D ξ.base ξ.carrier (ξ.algebraHom a) = 0) := by
-    sorry
-  exact ModuleCat.Derivation.desc
-    (ModuleCat.Derivation.mk (fun b ↦ KaehlerDifferential.D ξ.base ξ.carrier b)
-      laws.1 laws.2.1 laws.2.2)
-
-/-- The comparison of differentials sends the universal differential to the usual algebra differential. -/
-theorem kaehlerCompare_d (ξ : ObjectOverAffineOpen X) (a : ξ.carrier) :
-    kaehlerCompare ξ (CommRingCat.KaehlerDifferential.d (f := ξ.algebraHom) a) =
-      KaehlerDifferential.D ξ.base ξ.carrier a := sorry
-
 end ObjectOverAffineOpen
 
 namespace DeformationSituation
@@ -213,37 +137,6 @@ structure OverAffine (ξ : ObjectOverAffineOpen X) where
   sourceFactor : Spec.map (CommRingCat.ofHom
       (@algebraMap ξ.base situation.source _ _ algebra)) ≫
         ξ.openImmersion = situation.sourceToS
-
-/-- The square-zero extension map transported to the chosen coefficient ring. -/
-def OverAffine.toCarrierOver {ξ : ObjectOverAffineOpen X} (τ : OverAffine ξ) :
-    τ.situation.source →+* ξ.carrier := by
-  let action := fun x ↦
-    cast (congrArg ObjectOverSpec.carrier τ.isOver) (τ.situation.toCarrier x)
-  have laws : action 1 = 1 ∧ (∀ a b, action (a * b) = action a * action b) ∧
-      action 0 = 0 ∧ (∀ a b, action (a + b) = action a + action b) := by sorry
-  exact
-    { toFun := action
-      map_one' := laws.1
-      map_mul' := laws.2.1
-      map_zero' := laws.2.2.1
-      map_add' := laws.2.2.2 }
-
-/-- Evaluation of the transported square-zero extension map is transport of the original value. -/
-theorem OverAffine.toCarrierOver_eq {ξ : ObjectOverAffineOpen X}
-    (τ : OverAffine ξ) (x : τ.situation.source) :
-    τ.toCarrierOver x =
-      cast (congrArg ObjectOverSpec.carrier τ.isOver) (τ.situation.toCarrier x) := rfl
-
-/-- The square-zero extension map as an algebra map over the affine chart. -/
-def OverAffine.algHom {ξ : ObjectOverAffineOpen X} (τ : OverAffine ξ) :
-    @AlgHom ξ.base τ.situation.source ξ.carrier _ _ _ τ.algebra ξ.algebra :=
-  @AlgHom.mk ξ.base τ.situation.source ξ.carrier _ _ _ τ.algebra ξ.algebra
-    τ.toCarrierOver (by sorry)
-
-/-- The affine algebra map has the transported square-zero map as its underlying ring map. -/
-theorem OverAffine.algHom_toRingHom {ξ : ObjectOverAffineOpen X} (τ : OverAffine ξ) :
-    @AlgHom.toRingHom ξ.base τ.situation.source ξ.carrier _ _ _ τ.algebra ξ.algebra
-      τ.algHom = τ.toCarrierOver := rfl
 
 end DeformationSituation
 

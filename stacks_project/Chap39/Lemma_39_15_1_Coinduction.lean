@@ -18,10 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidScheme.QCoh
 
-/-- Pullback is left adjoint to qcqs pushforward on quasi-coherent modules. -/
-abbrev pullbackPushforwardAdjunction {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [QuasiCompact f] [QuasiSeparated f] :
-    Scheme.QCoh.pullback f ⊣ Scheme.QCoh.pushforward f :=
-  Scheme.QCoh.pullbackPushforwardAdjunction f
-
 end AlgebraicGeometry.GroupoidScheme.QCoh

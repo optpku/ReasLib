@@ -36,12 +36,6 @@ variable (R : Sheaf J RingCat.{w}) (U : C)
 variable [(restriction R U : SheafOfModules.{w} R ⥤
   SheafOfModules.{w} (R.over U)).IsRightAdjoint]
 
-/-- Lemma 18.30.4: the localized structure module represented by a quasi-compact object of a
-ringed site is compact. -/
-@[stacks 0936 "sieve-saturated specialization"]
-theorem structureModule_isCompactObject (hU : J.QuasiCompactObject U) :
-    IsCompactObject (structureModule R U) := sorry
-
 end SheafOfModules.Localization
 
 namespace SheafOfModules.RingedSite.LocalizedStructureModuleExtensionByZero
@@ -54,13 +48,6 @@ variable (𝒪 : Sheaf J CommRingCat.{max u v}) (U : C)
 variable [(SheafOfModules.Localization.restriction
   (SheafOfModules.RingedSite.ringSheaf J 𝒪) U).IsRightAdjoint]
 
-/-- Lemma 18.30.4 (0936), ringed-site notation: the object `j![𝒪, U]` represented by a
-quasi-compact site object is compact. -/
-@[stacks 0936 "sieve-saturated ringed-site notation"]
-theorem isCompactObject (hU : J.QuasiCompactObject U) :
-    IsCompactObject
-      (SheafOfModules.RingedSite.localizedStructureModuleExtensionByZero 𝒪 U) := sorry
-
 end SheafOfModules.RingedSite.LocalizedStructureModuleExtensionByZero
 
 namespace CategoryTheory.Coverage.QuasiCompactObject
@@ -68,14 +55,5 @@ namespace CategoryTheory.Coverage.QuasiCompactObject
 variable {C : Type u} [Category.{v} C] {K : Coverage C} {U : C}
 variable [HasWeakSheafify K.toGrothendieck AddCommGrpCat.{w}]
 variable [K.toGrothendieck.WEqualsLocallyBijective AddCommGrpCat.{w}]
-
-/-- Lemma 18.30.4 (0936): the localized structure module represented by a quasi-compact object
-of a chosen-cover ringed site is compact. -/
-@[stacks 0936]
-theorem structureModuleIsCompact
-    (hU : K.QuasiCompactObject U) (R : Sheaf K.toGrothendieck RingCat.{w})
-    [(SheafOfModules.Localization.restriction R U : SheafOfModules.{w} R ⥤
-      SheafOfModules.{w} (R.over U)).IsRightAdjoint] :
-    IsCompactObject (SheafOfModules.Localization.structureModule R U) := sorry
 
 end CategoryTheory.Coverage.QuasiCompactObject

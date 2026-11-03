@@ -38,26 +38,4 @@ instance instCategory : Category (Tower D) where
   comp_id := Hom.comp_id
   assoc := Hom.comp_assoc
 
-/-- The row-object component of the categorical identity is an identity. -/
-@[simp]
-theorem id_xMap (T : Tower D) (n : ℕ) :
-    (𝟙 T : T ⟶ T).xMap n = 𝟙 (T.X n) := sorry
-
-/-- The auxiliary-object component of the categorical identity is an identity. -/
-@[simp]
-theorem id_yMap (T : Tower D) (n : ℕ) :
-    (𝟙 T : T ⟶ T).yMap n = 𝟙 (T.Y n) := sorry
-
-/-- Row-object components of categorical composites compose componentwise. -/
-@[simp]
-theorem comp_xMap {T T' T'' : Tower D} (f : T ⟶ T') (g : T' ⟶ T'')
-    (n : ℕ) :
-    (f ≫ g).xMap n = f.xMap n ≫ g.xMap n := sorry
-
-/-- Auxiliary-object components of categorical composites compose componentwise. -/
-@[simp]
-theorem comp_yMap {T T' T'' : Tower D} (f : T ⟶ T') (g : T' ⟶ T'')
-    (n : ℕ) :
-    (f ≫ g).yMap n = f.yMap n ≫ g.yMap n := sorry
-
 end CategoryTheory.PostnikovSystem.Tower

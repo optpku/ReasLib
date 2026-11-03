@@ -32,22 +32,4 @@ Modules on Sites, Definition 18.23.1; `F` is a sheaf for the Zariski topology
 on `𝒳_affine` and a quasi-coherent module on `(𝒳_affine,Zar, 𝒪)`; the same as
 in (3) for the étale, smooth, syntomic, and fppf topologies; and `F` corresponds
 to a quasi-coherent module on `𝒳` via the equivalence (96.24.3.1). -/
-@[stacks 0H0E] #check (AlgebraicGeometry.GroupoidsOver.AffineModule.isCartesian_tfae :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} (F : AffineModule X),
-    List.TFAE
-      [F.IsCartesian, F.IsQuasicoherent, F.IsQuasicoherentFor .zariski,
-        F.IsQuasicoherentFor .etale, F.IsQuasicoherentFor .smooth,
-        F.IsQuasicoherentFor .syntomic, F.IsQuasicoherentFor .fppf,
-        F.CorrespondsToQuasicoherent])
 
-#check (AlgebraicGeometry.GroupoidsOver.AffineModule.isCartesian_iff_isQuasicoherent :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} (F : AffineModule X),
-    F.IsCartesian ↔ F.IsQuasicoherent)
-
-#check (AlgebraicGeometry.GroupoidsOver.AffineModule.isCartesian_iff_isQuasicoherentFor :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} (F : AffineModule X)
-    (τ : StandardTopology), F.IsCartesian ↔ F.IsQuasicoherentFor τ)
-
-#check (AlgebraicGeometry.GroupoidsOver.AffineModule.isCartesian_iff_correspondsToQuasicoherent :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} (F : AffineModule X),
-    F.IsCartesian ↔ F.CorrespondsToQuasicoherent)

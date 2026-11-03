@@ -23,5 +23,4 @@ identified with the prime spectrum of its degree-zero part.
 /- Lemma 10.57.2 (Tag 00JO): if a `ℤ`-graded ring contains an invertible homogeneous
 element of positive degree, contraction to the degree-zero part is a homeomorphism from the
 subspace of homogeneous prime ideals onto `Spec(S₀)`. -/
-@[stacks 00JO]
-#check @PrimeSpectrum.isHomeomorph_comap_degreeZero
+

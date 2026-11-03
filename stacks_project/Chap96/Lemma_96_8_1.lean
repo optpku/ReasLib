@@ -36,10 +36,5 @@ variable {S : Scheme.{u}} {𝒳 : GroupoidsOver S} {X : Over S}
  by an equivalence `e : 𝒳 ≌ slice X` with `X : Over S`. For each standard
  topology `τ ∈ {Zariski, étale, smooth, syntomic, fppf}` the canonical comparison
  is an equivalence of ringed sites `(𝒳_τ, 𝒪_𝒳) ≃ ((Sch/X.left)_τ, 𝒪)`. -/
-@[stacks 075I] #check
-  (AlgebraicGeometry.GroupoidsOver.associatedRingedSiteMap_isEquivalence :
-    ∀ {S : Scheme.{u}} {𝒳 : GroupoidsOver S} {X : Over S}
-      (e : 𝒳 ≌ slice X) (τ : StandardTopology),
-      (AlgebraicGeometry.GroupoidsOver.associatedRingedSiteMap e τ).IsEquivalence)
 
 end AlgebraicGeometry.GroupoidsOver

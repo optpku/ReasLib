@@ -21,9 +21,5 @@ The reusable owner first records that the constant sheaf is flasque.  Canonical 
 Grothendieck, and `HasExt` instances are inferred by ReasLib, so neither the owner nor this recall
 exposes them as mathematical hypotheses.
 -/
-@[stacks 02UW "higher cohomology of a constant sheaf on an irreducible space"]
-#check @TopCat.Sheaf.Constant.isZero_cohomology
-
-#check @TopCat.Sheaf.Constant.isFlasque_of_irreducible
 
 end

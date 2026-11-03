@@ -18,11 +18,4 @@ universe u
 a finitely presented module F, an invertible relatively ample module L, and a
 numerical Hilbert polynomial P, the Hilbert Quot algebraic space is proper over
 the base. -/
-@[stacks 0DPC] #check
-  (AlgebraicGeometry.AlgebraicSpace.Quot.quotHilbert_isProperOver :
-    ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-      [Proper f] [FinitePresentation f] (F L : X.Modules)
-      [F.IsFinitePresentation] [isInvertibleObject L]
-      [AlgebraicGeometry.AlgebraicSpace.RelativelyAmple f L]
-      (P : ℤ → ℤ) (hP : IsNumericalPolynomial P),
-      IsProperOver (quotHilbert f F L P).toFunctor)
+

@@ -12,5 +12,3 @@ public import stacks_project.Chap72.Lemma_72_4_7_IntegralClosed
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.PrimeDivisor :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}, AlgebraicGeometry.AlgebraicSpace S → Type (u + 1))

@@ -31,43 +31,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The diagonal of an fppf sheaf admitting a map from an algebraic space which
-is representable by algebraic spaces, surjective, flat, and locally of finite
-presentation is representable by schemes. -/
-theorem relativelyRepresentable_diag {S : Scheme.{u}} {F : (Over S)ᵒᵖ ⥤ Type u}
-    (hF : Presheaf.IsSheaf (Scheme.fppfTopology.over S) F)
-    {X : (Over S)ᵒᵖ ⥤ Type u} [IsAlgebraicSpace X] (a : X ⟶ F)
-    (ha : relativeAlgebraicSpaces
-      (@Surjective S ⊓ @Flat S ⊓ @LocallyOfFinitePresentation S :
-        MorphismProperty (AlgebraicSpace S)) a) :
-    yoneda.relativelyRepresentable (Limits.diag F) :=
-  sorry
-
-/-- Every map from a scheme over `S` to an fppf sheaf admitting an algebraic-space
-atlas that is representable by algebraic spaces, surjective, flat, and locally of
-finite presentation is representable by schemes. -/
-theorem relativelyRepresentable_yoneda {S : Scheme.{u}}
-    {F : (Over S)ᵒᵖ ⥤ Type u}
-    (hF : Presheaf.IsSheaf (Scheme.fppfTopology.over S) F)
-    {X : (Over S)ᵒᵖ ⥤ Type u} [IsAlgebraicSpace X] (a : X ⟶ F)
-    (ha : relativeAlgebraicSpaces
-      (@Surjective S ⊓ @Flat S ⊓ @LocallyOfFinitePresentation S :
-        MorphismProperty (AlgebraicSpace S)) a)
-    ⦃T : Over S⦄ (ξ : yoneda.obj T ⟶ F) :
-    yoneda.relativelyRepresentable ξ :=
-  sorry
-
-/-- Pairwise fibre products of Yoneda sections of an fppf sheaf admitting an
-algebraic-space atlas that is representable by algebraic spaces, surjective,
-flat, and locally of finite presentation are representable. -/
-theorem isRepresentable_pullback {S : Scheme.{u}} {F : (Over S)ᵒᵖ ⥤ Type u}
-    (hF : Presheaf.IsSheaf (Scheme.fppfTopology.over S) F)
-    {X : (Over S)ᵒᵖ ⥤ Type u} [IsAlgebraicSpace X] (a : X ⟶ F)
-    (ha : relativeAlgebraicSpaces
-      (@Surjective S ⊓ @Flat S ⊓ @LocallyOfFinitePresentation S :
-        MorphismProperty (AlgebraicSpace S)) a)
-    ⦃T T' : Over S⦄ (ξ : yoneda.obj T ⟶ F) (ξ' : yoneda.obj T' ⟶ F) :
-    (pullback ξ ξ').IsRepresentable :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

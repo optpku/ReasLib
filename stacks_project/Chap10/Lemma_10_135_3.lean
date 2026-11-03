@@ -22,5 +22,4 @@ complete-intersection predicate recorded below.
 
 /- Lemma 10.135.3, tag `00SB`: a local complete intersection over a field is
 a Cohen-Macaulay ring. -/
-@[stacks 00SB "local complete intersections over a field are Cohen-Macaulay"]
-#check @IsLocalCompleteIntersection.cohenMacaulayRing
+

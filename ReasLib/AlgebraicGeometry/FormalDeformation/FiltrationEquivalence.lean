@@ -27,12 +27,4 @@ variable {F : Type v} [Category.{v} F]
 
 namespace FormalObject.Along
 
-/-- The comparison functor from a cofinal filtration is an equivalence. -/
-theorem toFiber_isEquivalence (p : F ⥤ ArtinianLocalAlgCat Λ k)
-    [Functor.IsFibered.InGroupoids p.op] (R : CompleteLocalAlgCat Λ k)
-    (I : CompleteLocalAlgCat.AdicIdealFiltration R) :
-    -- Local instance justification (defeq pin): IsEquivalence must use the explicit source category stored in the comparison functor.
-    letI := category (p := p) (R := R) (I := I)
-    (toFiber p R I).IsEquivalence := sorry
-
 end FormalObject.Along

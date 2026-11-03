@@ -32,26 +32,4 @@ of finite type. Let `x ∈ |X|` with image `y = Points.map f x ∈ |Y|`, and wri
 every point of `F ∩ relativeWeakAss f ℱ` that specializes to `x`, then `ℱ` is flat at `x`
 over `Y`. The converse holds when `X` and `Y` are decent. Under locally of finite type,
 `Ass_{X/Y}(ℱ)` agrees with `relativeWeakAss f ℱ`. -/
-@[stacks 0CWL]
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.flatOverAt_of_relativeWeakAss_specializingTo :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent] [ℱ.IsFiniteType] (x : Points X)
-    (h : ∀ x' ∈ relativeWeakAss f ℱ ∩ Points.map f ⁻¹' {Points.map f x},
-      Specializes x' x → flatOverAt ℱ f x'),
-    flatOverAt ℱ f x)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.relativeWeakAss_specializingTo_of_flatOverAt :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} [IsDecent X] [IsDecent Y] (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (ℱ : X.Modules) [ℱ.IsQuasicoherent] [ℱ.IsFiniteType]
-    {x x' : Points X} (hflat : flatOverAt ℱ f x)
-    (hx'_ass_fiber : x' ∈ relativeWeakAss f ℱ ∩ Points.map f ⁻¹' {Points.map f x})
-    (hspec : Specializes x' x),
-    flatOverAt ℱ f x')
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.flatOverAt_iff_relativeWeakAss_specializingTo :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} [IsDecent X] [IsDecent Y] (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (ℱ : X.Modules) [ℱ.IsQuasicoherent] [ℱ.IsFiniteType]
-    (x : Points X),
-    flatOverAt ℱ f x ↔
-      ∀ x' ∈ relativeWeakAss f ℱ ∩ Points.map f ⁻¹' {Points.map f x},
-        Specializes x' x → flatOverAt ℱ f x')

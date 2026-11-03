@@ -31,10 +31,6 @@ namespace Module.Determinant
 variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- Remark 15.119.1: the determinant submodule of a finite projective module is invertible. -/
-@[stacks 0FJA "finite-projective determinant line is invertible"]
-instance instInvertible [Module.Finite R M] [Module.Projective R M] :
-    Module.Invertible R (submodule R M) := sorry
 -- Proof strategy: refine a finite-projective standard-open cover so that `M` is free of constant
 -- rank on each member; identify `det[R](M)` there with the top exterior power, which is free of
 -- rank one, and apply `Module.Invertible.of_finiteLocallyFreeOfRank_one` to descend invertibility.

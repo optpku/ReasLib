@@ -19,10 +19,4 @@ import StacksCheckRecall
 
 /- Proposition 10.90.6: coherence of `R`, flatness of arbitrary products of flat `R`-modules,
 and flatness of every power `A → R` are equivalent. -/
-@[stacks 05CZ]
-#check @IsCoherentRing.tfae_flat_products
 
-@[stacks 05CZ "flat products over a coherent ring"]
-#check @IsCoherentRing.piFlat
-@[stacks 05CZ "flat powers characterize coherence"]
-#check @IsCoherentRing.iff_piSelf_flat

@@ -324,14 +324,4 @@ theorem closedPoints_rankOneLocus (k : Type u) [Field k] [IsAlgClosed k] :
     rw [matrixOfClosedPoint_closedPointOfMatrix]
     exact hA
 
-/-- The rank-exactly-one locus in affine `9`-space over an algebraically closed
-field is irreducible. -/
-theorem isIrreducible_rankOneLocus (k : Type u) [Field k] [IsAlgClosed k] :
-    IsIrreducible (rankOneLocus k) := sorry
-
-/-- The rank-exactly-one locus in affine `9`-space over an algebraically closed
-field has topological Krull dimension `5`. -/
-theorem topologicalKrullDim_rankOneLocus (k : Type u) [Field k] [IsAlgClosed k] :
-    topologicalKrullDim (rankOneLocus k : Set (AffineSpaceOverField k 9)) = (5 : WithBot ℕ∞) := sorry
-
 end AlgebraicGeometry.AffineSpace

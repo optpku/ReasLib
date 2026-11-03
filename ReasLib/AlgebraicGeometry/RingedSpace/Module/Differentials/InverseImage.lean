@@ -49,10 +49,6 @@ noncomputable abbrev comparison (f : Y ⟶ X) (φ : O₁ ⟶ O₂) :
     (J := Opens.grothendieckTopology X) (K := Opens.grothendieckTopology Y)
     (Opens.map f) φ
 
-/-- The inverse-image comparison on relative differentials is an isomorphism. -/
-instance comparison_isIso (f : Y ⟶ X) (φ : O₁ ⟶ O₂) :
-    IsIso (comparison f φ) := sorry
-
 /-- The named inverse of the opens-site inverse-image relative-differentials comparison. -/
 @[stacks 08RR "opens-site inverse-image differential comparison inverse"]
 noncomputable abbrev comparisonInv (f : Y ⟶ X) (φ : O₁ ⟶ O₂) :
@@ -63,58 +59,5 @@ noncomputable abbrev comparisonInv (f : Y ⟶ X) (φ : O₁ ⟶ O₂) :
   SheafOfModules.RingedSite.RelativeDifferentials.comparisonInv
     (J := Opens.grothendieckTopology X) (K := Opens.grothendieckTopology Y)
     (Opens.map f) φ
-
-/-- The opens-site inverse-image differential comparison followed by its named inverse is the
-identity. -/
-@[simp, stacks 08RR "opens-site differential forward-inverse law"]
-theorem comparison_hom_inv_id (f : Y ⟶ X) (φ : O₁ ⟶ O₂) :
-    comparison f φ ≫ comparisonInv f φ = 𝟙 _ := sorry
-
-/-- The named inverse followed by the opens-site inverse-image differential comparison is the
-identity. -/
-@[simp, stacks 08RR "opens-site differential inverse-forward law"]
-theorem comparison_inv_hom_id (f : Y ⟶ X) (φ : O₁ ⟶ O₂) :
-    comparisonInv f φ ≫ comparison f φ = 𝟙 _ := sorry
-
-/-- Lemma 17.28.6 (08RR): inverse image commutes canonically with relative differentials. -/
-@[stacks 08RR]
-noncomputable abbrev iso (f : Y ⟶ X) (φ : O₁ ⟶ O₂) :
-    (SheafOfModules.pullback (structureMap f O₂)).obj
-        (TopCat.Sheaf.relativeDifferentials φ) ≅
-      TopCat.Sheaf.relativeDifferentials
-        ((TopCat.Sheaf.pullback CommRingCat.{u} f).map φ) :=
-  SheafOfModules.RingedSite.RelativeDifferentials.comparisonIso
-    (J := Opens.grothendieckTopology X) (K := Opens.grothendieckTopology Y)
-    (Opens.map f) φ
-
-/-- The forward map of the inverse-image relative-differentials isomorphism is `comparison`. -/
-@[stacks 08RR "inverse-image comparison isomorphism hom", simp]
-theorem iso_hom (f : Y ⟶ X) (φ : O₁ ⟶ O₂) :
-    (iso f φ).hom = comparison f φ := sorry
-
-/-- The inverse projection of the opens-site inverse-image differential isomorphism is the named
-inverse owner. -/
-@[stacks 08RR "opens-site inverse-image differential isomorphism inverse", simp]
-theorem iso_inv (f : Y ⟶ X) (φ : O₁ ⟶ O₂) :
-    (iso f φ).inv = comparisonInv f φ := sorry
-
-/-- The inverse-image comparison is characterized by the pulled universal derivation. -/
-theorem comparison_spec (f : Y ⟶ X) (φ : O₁ ⟶ O₂) :
-    (SheafOfModules.RingedSite.RelativeDifferentials.comparisonDerivation
-      (J := Opens.grothendieckTopology X) (K := Opens.grothendieckTopology Y)
-      (Opens.map f) φ).IsPullbackDesc (comparison f φ) := sorry
-
-/-- A morphism compatible with the pulled universal derivation is the canonical comparison. -/
-theorem eq_comparison (f : Y ⟶ X) (φ : O₁ ⟶ O₂)
-    {tau :
-      (SheafOfModules.pullback (structureMap f O₂)).obj
-          (TopCat.Sheaf.relativeDifferentials φ) ⟶
-        TopCat.Sheaf.relativeDifferentials
-          ((TopCat.Sheaf.pullback CommRingCat.{u} f).map φ)}
-    (h_tau :
-      (SheafOfModules.RingedSite.RelativeDifferentials.comparisonDerivation
-        (J := Opens.grothendieckTopology X) (K := Opens.grothendieckTopology Y)
-        (Opens.map f) φ).IsPullbackDesc tau) :
-    tau = comparison f φ := sorry
 
 end TopCat.Sheaf.RelativeDifferentials.InverseImage

@@ -30,22 +30,8 @@ namespace CategoryTheory.FilteredComplex.Association.Hom
 variable {C : Type u} [Category.{v} C] [Abelian C]
 variable {K L : FilteredComplex C}
 variable {E E' : CohomologicalSpectralSequence C 0}
-variable {A : FilteredComplex.Association K E}
-variable {B : FilteredComplex.Association L E'}
 variable {α : K ⟶ L}
 
-/-- The spectral-sequence component of an associated morphism is an isomorphism whenever its
-underlying filtered-complex morphism is an isomorphism. -/
-@[stacks 012O "isomorphism transport for associated spectral-sequence morphisms"]
-noncomputable instance hom_isIso (φ : Association.Hom A B α) [IsIso α] : IsIso φ.hom := sorry
-
-/-- Every page component of an associated spectral-sequence isomorphism is an isomorphism. -/
-@[stacks 012O "page-component isomorphism transport for associated spectral-sequence morphisms"]
-noncomputable instance hom_f_isIso (φ : Association.Hom A B α) (r : ℤ) (hr : 0 ≤ r)
-    (p q : ℤ) [IsIso α] : IsIso ((φ.hom.hom r hr).f (p, q)) := sorry
-
-variable (φ : Association.Hom A B α) [IsIso α]
-#synth IsIso φ.hom
-#synth IsIso ((φ.hom.hom 1).f (0, 0))
+variable  [IsIso α]
 
 end CategoryTheory.FilteredComplex.Association.Hom

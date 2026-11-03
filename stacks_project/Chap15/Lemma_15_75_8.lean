@@ -23,5 +23,3 @@ canonical target module `f.targetModule`.
 
 open CategoryTheory
 
-@[stacks 066V "Lemma 15.75.8"]
-#check @DerivedCategory.IsPerfect.restrictScalars

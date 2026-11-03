@@ -29,34 +29,4 @@ variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 variable {pointCycle : CHgrade point 0} {H Picard : V → Type x}
 variable [∀ X, Ring (H X)] [∀ X, Algebra F (H X)] [∀ X, AddCommGroup (Picard X)]
 
-variable (T : SchemePreWeilTheory k F TateLine V dimension product fst snd point CH CHgrade
-  cyclePullback cyclePushforward pointCycle H Picard)
-
-/-- The distinguished object representing `Spec(k)` is nonempty equidimensional
-of dimension zero. -/
-theorem point_isNonemptyEquidimensional :
-    T.IsNonemptyEquidimensional point 0 := sorry
-
-/-- The cycle class of the fundamental degree-zero cycle on the distinguished point
-is the cohomological unit. -/
-theorem pointFundamentalCycleClass_eq_one :
-    T.cycleClass point (1 : CHgrade point 0) = 1 := sorry
-
-/-- Integration on the distinguished point sends the cohomological unit to the
-coefficient-field unit. -/
-theorem pointIntegral_one [T.HasDiagonalClassRelation]
-     :
-    T.integral T.point_isNonemptyEquidimensional 1 = 1 := by
-  have hdiagonal : T.HasDiagonalClassRelation := inferInstance
-  sorry
-
-/-- The cycle class of the fundamental degree-zero cycle on the distinguished point
-has normalized integral. -/
-theorem point_normalization [T.HasDiagonalClassRelation]
-     :
-    T.integral T.point_isNonemptyEquidimensional
-      (T.cycleClass point (1 : CHgrade point 0)) = 1 := by
-  have hdiagonal : T.HasDiagonalClassRelation := inferInstance
-  sorry
-
 end WeilCohomology.SchemePreWeilTheory

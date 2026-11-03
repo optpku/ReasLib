@@ -69,11 +69,6 @@ def chart {X : AlgebraicSpace S} (c : ChartCode X) : Over X :=
   Over.mk ((ofOverFunctor S).map
     (Over.homMk (toAtlas c) rfl : scheme c ⟶ AtlasInput.scheme X) ≫ AtlasInput.map X)
 
-/-- Every chart map is flat and locally of finite presentation. -/
-theorem chart_isFppf {X : AlgebraicSpace S} (c : ChartCode X) :
-    Flat (chart c).hom ∧ LocallyOfFinitePresentation (chart c).hom := by
-  sorry
-
 /-- A coded factorization is a contravariant ring homomorphism with its two commuting triangles. -/
 def Lift {X Y : AlgebraicSpace S} (f : Y ⟶ X) (d : ChartCode Y) (c : ChartCode X) : Type u :=
   {r : ring c →+* ring d //
@@ -95,62 +90,6 @@ theorem liftMap_w {X Y : AlgebraicSpace S} {f : Y ⟶ X}
     {d : ChartCode Y} {c : ChartCode X} (l : Lift f d c) :
     liftMap l ≫ (chart c).hom = (chart d).hom ≫ f :=
   l.property.choose_spec
-
-/-- A covering subset consists of charts whose arrows generate an fppf covering sieve. -/
-def Cover (X : AlgebraicSpace S) : Type u :=
-  {B : Set (ChartCode X) //
-    Sieve.generate (Presieve.ofArrows
-      (fun c : B ↦ (chart c.val).left) (fun c ↦ (chart c.val).hom)) ∈ fppfTopology S X}
-
-/-- The family of all flat finite-presentation charts covers the target. -/
-theorem allCharts_cover (X : AlgebraicSpace S) :
-    Sieve.generate (Presieve.ofArrows
-      (fun c : (Set.univ : Set (ChartCode X)) ↦ (chart c.val).left)
-      (fun c ↦ (chart c.val).hom)) ∈
-        fppfTopology S X := by
-  sorry
-
-/-- The covering family of all flat finite-presentation affine charts. -/
-def allCharts (X : AlgebraicSpace S) : Cover X :=
-  ⟨Set.univ, allCharts_cover X⟩
-
-/-- A sieve is fppf covering exactly when it contains a covering subset of affine charts. -/
-theorem coveringSieve_iff {X : AlgebraicSpace S} (R : Sieve X) :
-    R ∈ fppfTopology S X ↔
-      ∃ B : Cover X, ∀ c : B.val, R (chart c.val).hom := by
-  sorry
-
-/-- Pullback refinement contains every chart admitting a factorization through a covering chart. -/
-def pullbackCarrier {X Y : AlgebraicSpace S} (f : Y ⟶ X) (B : Cover X) :
-    Set (ChartCode Y) :=
-  {d | ∃ c : B.val, Nonempty (Lift f d c.val)}
-
-/-- All factorizations through a covering family provide a covering family after base change. -/
-theorem pullbackCover_covers {X Y : AlgebraicSpace S} (f : Y ⟶ X) (B : Cover X) :
-    Sieve.generate (Presieve.ofArrows
-      (fun d : pullbackCarrier f B ↦ (chart d.val).left)
-      (fun d ↦ (chart d.val).hom)) ∈ fppfTopology S Y := by
-  sorry
-
-/-- The pullback covering uses all coded factorizations, without choosing a covering chart. -/
-def pullbackCover {X Y : AlgebraicSpace S} (f : Y ⟶ X) (B : Cover X) : Cover Y :=
-  ⟨pullbackCarrier f B, pullbackCover_covers f B⟩
-
-/-- The common refinement contains all charts admitting factorizations through both families. -/
-def commonCarrier {X : AlgebraicSpace S} (B C : Cover X) : Set (ChartCode X) :=
-  {d | (∃ b : B.val, Nonempty (Lift (𝟙 X) d b.val)) ∧
-    ∃ c : C.val, Nonempty (Lift (𝟙 X) d c.val)}
-
-/-- The maximal common affine refinement of two covering families covers the target. -/
-theorem commonRefinement_covers {X : AlgebraicSpace S} (B C : Cover X) :
-    Sieve.generate (Presieve.ofArrows
-      (fun d : commonCarrier B C ↦ (chart d.val).left)
-      (fun d ↦ (chart d.val).hom)) ∈ fppfTopology S X := by
-  sorry
-
-/-- The common covering refinement retains every pair of qualifying factorizations. -/
-def commonRefinement {X : AlgebraicSpace S} (B C : Cover X) : Cover X :=
-  ⟨commonCarrier B C, commonRefinement_covers B C⟩
 
 /-- An affine chart in a slice retains its actual composite structure arrow. -/
 def overChart {X : AlgebraicSpace S} (V : Over X) (c : ChartCode V.left) : Over X :=

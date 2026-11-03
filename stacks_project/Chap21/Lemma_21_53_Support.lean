@@ -15,9 +15,6 @@ import StacksCheckRecall
 
 open CategoryTheory
 
-#check @CategoryTheory.Sheaf.constantSheafOverObjIso
-#check @CategoryTheory.Sheaf.constantSheafOverIso
-#check @CategoryTheory.Sheaf.constantSheafOverDerivedIso
 #check @CategoryTheory.Sheaf.overPullbackAdditiveOfFamily
 #check @CategoryTheory.Sheaf.overPullbackPreservesFiniteLimitsOfFamily
 #check @CategoryTheory.Sheaf.overPullbackPreservesFiniteColimitsOfFamily

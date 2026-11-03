@@ -26,21 +26,4 @@ noncomputable section
 universe u
 
 /- Lemma 52.15.7 -/
-@[stacks 0EKU] #check
-  (AlgebraicGeometry.AffineAlgebraizationSetup.neighborhoodCompletionFullyFaithful_of_associatedPrimeDimension :
-    ∀ {A : Type u} [CommRing A] [IsNoetherianRing A]
-      (S : AffineAlgebraizationSetup A)
-      (h_dualizing : DerivedCategory.HasCanonicalDualizingComplex A)
-      [IsAdicComplete S.I A]
-      (h_dimension : ∀ p q : PrimeSpectrum A,
-        p.asIdeal ∈ associatedPrimes A A →
-          ¬ S.I ≤ p.asIdeal →
-            p ∉ PrimeSpectrum.associatedSubset S.I S.a →
-              q ∈ PrimeSpectrum.zeroLocus (p.asIdeal : Set A) ∩
-                PrimeSpectrum.zeroLocus (S.a : Set A) →
-                ((Ideal.LocalCohomology.dimension S.I
-                    S.I.fg_of_isNoetherianRing + 1 : ℤ) : EInt) <
-                  WithBot.map (WithTop.map Int.ofNat)
-                    (ringKrullDim (p.asIdeal.quotientAtPrime q))),
-      CoherentCompletion.NeighborhoodCompletionFullyFaithful
-        (AffineAlgebraizationSetup.idealOnOpen S))
+

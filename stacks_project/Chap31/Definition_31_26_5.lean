@@ -29,7 +29,5 @@ variable (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X]
 
 /- Definition 31.26.5: the principal Weil divisor of a function-field unit has coefficient at each
 prime divisor equal to its order of vanishing. -/
-@[stacks 0BE3] #check (AlgebraicGeometry.Scheme.principalWeilDivisor X :
-  X.functionFieldˣ → AlgebraicGeometry.WeilDivisor X)
 
 end

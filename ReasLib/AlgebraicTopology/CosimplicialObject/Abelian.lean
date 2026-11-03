@@ -34,10 +34,4 @@ abelian category. -/
 noncomputable instance abelian : Abelian (CosimplicialObject A) :=
   Abelian.functorCategoryAbelian
 
-/-- Exactness of a short complex of cosimplicial objects is detected at every simplex. -/
-@[stacks 018Z "pointwise exactness of cosimplicial objects"]
-theorem exact_iff_forall_app (S : ShortComplex (CosimplicialObject A)) :
-    S.Exact ↔ ∀ Delta : SimplexCategory,
-      (S.map (evaluation A Delta)).Exact := sorry
-
 end CategoryTheory.CosimplicialObject

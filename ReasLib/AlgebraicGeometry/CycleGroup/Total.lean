@@ -27,26 +27,7 @@ universe u
 
 namespace AlgebraicGeometry.CycleGroup
 
-/-- Total relative cycle homology, graded by relative dimension. -/
-abbrev Total {S : Scheme.{u}} (delta : S → ℤ) (X : Over S) [LocallyOfFiniteType X.hom] : Type u :=
-  DirectSum ℤ (fun d ↦ CycleGroup X.left (X.hom.relativeDimensionFunction delta) d)
-
 namespace Total
-
-/-- Degreewise pushforward on total relative cycle homology. -/
-noncomputable def map {S : Scheme.{u}} (delta : S → ℤ) {X Y : Over S} [LocallyOfFiniteType X.hom] [LocallyOfFiniteType Y.hom]
-    (f : X ⟶ Y) [QuasiCompact f.left] : Total delta X →+ Total delta Y :=
-  DirectSum.map fun d ↦
-    CycleGroup.mapHom f.left (X.hom.relativeDimensionFunction delta)
-      (Y.hom.relativeDimensionFunction delta) d
-
-/-- Total cycle pushforward acts degreewise on homogeneous cycles. -/
-theorem map_of {S : Scheme.{u}} (delta : S → ℤ) {X Y : Over S} [LocallyOfFiniteType X.hom] [LocallyOfFiniteType Y.hom]
-    (f : X ⟶ Y) [QuasiCompact f.left] (d : ℤ)
-    (a : CycleGroup X.left (X.hom.relativeDimensionFunction delta) d) :
-    map delta f (DirectSum.of _ d a) =
-      DirectSum.of _ d (CycleGroup.mapHom f.left (X.hom.relativeDimensionFunction delta)
-        (Y.hom.relativeDimensionFunction delta) d a) := sorry
 
 end Total
 

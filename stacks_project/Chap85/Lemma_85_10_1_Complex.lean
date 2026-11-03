@@ -32,27 +32,16 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Ty
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
 variable [IsMorphismDiagram C J]
 variable [UnivLE.{max u v, w}]
-variable (O : Sheaf (topology C J) RingCat.{w})
-variable [(topology C J).HasSheafCompose (forget RingCat.{w})]
+
 variable [∀ n, ((J n).toGrothendieck).HasSheafCompose (forget RingCat.{w})]
-variable [(topology C J).HasSheafCompose (forget₂ RingCat.{w} AddCommGrpCat.{w})]
+
 variable [∀ n, ((J n).toGrothendieck).HasSheafCompose (forget₂ RingCat.{w} AddCommGrpCat.{w})]
 variable [∀ n, HasSheafify ((J n).toGrothendieck) (Type w)]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w,
-    (ofStage C n).op.HasPointwiseRightKanExtension P]
-variable [HasWeakSheafify (topology C J) (Type w)]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (stageMorphism C J O n).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w} (ringedToposMap C J O φ).structureMap).IsRightAdjoint]
-variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
-variable [HasWeakSheafify (topology C J) AddCommGrpCat.{w}]
-variable [∀ n, HasSheafify ((J n).toGrothendieck) AddCommGrpCat.{w}]
-variable [HasSheafify (topology C J) AddCommGrpCat.{w}]
-variable [∀ n, ((J n).toGrothendieck).WEqualsLocallyBijective AddCommGrpCat.{w}]
-variable [(topology C J).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-#check (CategoryTheory.SimplicialSites.moduleComplex C J O :
-  ChainComplex (SheafOfModules.{w} O) ℕ)
+variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
+
+variable [∀ n, HasSheafify ((J n).toGrothendieck) AddCommGrpCat.{w}]
+
+variable [∀ n, ((J n).toGrothendieck).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
 end CategoryTheory.SimplicialSites

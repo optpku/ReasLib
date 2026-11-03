@@ -95,17 +95,6 @@ def kerMap (sol : PullbackSolution t f c) :
   letI := sol.isFirstOrder
   pullbackKerMapOf t f sol.i sol.f' sol.w
 
-/-- A pullback solution has a commutative square and its kernel identification induces `c`. -/
-theorem spec (sol : PullbackSolution t f c) :
-    sol.i ≫ sol.f' = f ≫ t ∧ sol.kerMap ≫ sol.kernelIso.hom = c := sorry
-
-/-- The kernel identification of a pullback solution induces the prescribed map `c`. -/
-theorem induces_eq (sol : PullbackSolution t f c) :
-    sol.kerMap ≫ sol.kernelIso.hom = c := sorry
-
-/-- The square of ringed spaces determined by a pullback solution is commutative. -/
-theorem toCommSq (sol : PullbackSolution t f c) : CommSq sol.i f sol.f' t := sorry
-
 end PullbackSolution
 
 end AlgebraicGeometry.RingedSpace.Thickening

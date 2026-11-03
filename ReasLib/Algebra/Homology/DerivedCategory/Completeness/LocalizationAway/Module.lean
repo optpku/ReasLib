@@ -43,12 +43,4 @@ abbrev localizationAwayModuleTower (f : A) (M : ModuleCat.{max u v, u} A) :
     CategoryTheory.SequentialInverseSystem (ModuleCat.{max u v, u} A) :=
   Functor.ofOpSequence (X := fun _ ↦ M) (fun _ ↦ f • 𝟙 M)
 
-/-- Lemma 15.92.3 (Stacks `091R`): module localization-away vanishing makes maps from `A_f`
-to `M` subsingleton. -/
-@[stacks 091R "linear-map subsingleton from localization-away vanishing"]
-theorem moduleLocalizationAwayTVanishing.linearMap_subsingleton
-    {M : ModuleCat.{max u v, u} A} {f : A}
-    (h : moduleLocalizationAwayTVanishing M f) :
-    Subsingleton (Localization.Away f →ₗ[A] M) := sorry
-
 end ModuleCat

@@ -26,17 +26,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace ComplexSh
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.restrictToEtaleChart :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (U : smallEtaleSite X)
-    [(Functor.Homotopy.toDerived
-      (SmallEtaleModuleGlueing.restrictFunctor_hom U ⋙ Modules.restrictToScheme U.left ⋙
-        Scheme.Modules.toRingedSpace U.left.left)).HasLeftDerivedFunctor
-      (HomotopyCategory.quasiIso (Modules X) (up ℤ))],
-    ModuleDerived X ⥤ RingedSpace.ModuleDerived U.left.left.toRingedSpace)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.hasTorAmplitudeInOver_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) (E : ModuleDerived X) (a b : ℤ),
-    ModuleDerived.HasTorAmplitudeInOver f E a b ↔
-      DerivedCategory.DerivedTensor.HasTorAmplitudeIn
-        ((ModuleDerived.restrictToRelativeCoefficients f).obj E) a b)

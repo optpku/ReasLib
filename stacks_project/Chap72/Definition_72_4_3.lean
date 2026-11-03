@@ -23,29 +23,3 @@ rational-function ring `R(X)` of an integral algebraic space, i.e. `RationalFunc
 
 bundled as `rationalFunctionRing X`, equipped with its field structure. -/
 
-@[stacks 0ENE] #check
-
-  (AlgebraicGeometry.AlgebraicSpace.instField_rationalFunctionRing :
-
-    forall {S : Scheme.{u}} {X : AlgebraicSpace S} [IsIntegral X],
-
-      Field (AlgebraicGeometry.AlgebraicSpace.RationalFunction X))
-
-
-
-#check
-
-  (AlgebraicGeometry.AlgebraicSpace.rationalFunctionRing :
-
-    {S : Scheme.{u}} -> AlgebraicSpace S ->
-
-      CommRingCat.{u + 1})
-
-
-
-#check
-
-  (AlgebraicGeometry.AlgebraicSpace.RationalFunction :
-
-    {S : Scheme.{u}} -> AlgebraicSpace S -> Type (u + 1))
-

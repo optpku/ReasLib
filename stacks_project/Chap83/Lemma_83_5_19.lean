@@ -25,11 +25,5 @@ set-theoretic pre-equivalence relation. A morphism `φ : U ⟶ X` is an orbit sp
 and `φ` is surjective. This characterization applies for example if `j` is a
 pre-equivalence relation, or comes from a groupoid in algebraic spaces over `B`, or
 comes from the action of a group algebraic space over `B` on `U`. -/
-@[stacks 049Z] #check (AlgebraicGeometry.AlgebraicSpace.PreRelation.isOrbitSpace_iff_of_isSetTheoreticPreEquivalence :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U X : Over B}
-      (P : PreRelation U) (φ : U ⟶ X) (hP : P.IsSetTheoreticPreEquivalence),
-    P.IsOrbitSpace φ ↔
-      P.IsInvariant φ ∧ (∀ hφ : P.IsInvariant φ, Surjective (P.induced hφ).left) ∧
-        Surjective φ.left)
 
 end AlgebraicGeometry.AlgebraicSpace.PreRelation

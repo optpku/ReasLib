@@ -20,8 +20,3 @@ point leaf.  Etale maps enter through the canonical `IndEtale.ofEtale` bridge.
 @stack 08HQ
 -/
 
-@[stacks 08HQ "ideal residue-map lift"]
-#check @RingHom.IndEtale.ResiduePoint.existsUnique_lift_ofIdeal_residueMap
-
-@[stacks 08HQ "etale-to-ind-etale bridge"]
-#check @RingHom.IndEtale.ofEtale

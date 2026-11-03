@@ -23,4 +23,3 @@ objects to selected source covers, and this lifting condition induces
 cocontinuity for the generated topologies. -/
 @[stacks 09W7 "lifting"] #check @CategoryTheory.Functor.Precoverage.HasCoverLifts
 
-@[stacks 09W7 "cocontinuity"] #check @CategoryTheory.Functor.Precoverage.HasCoverLifts.toCocontinuous

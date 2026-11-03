@@ -19,5 +19,4 @@ restriction of scalars along the inverse-image structure map without chapter-loc
 @[expose] public section
 
 /- Definition 18.31.3 (08M5): a module on the source is flat over the target. -/
-@[stacks 08M5]
-#check @SheafOfModules.RingedSite.IsFlatOver
+

@@ -21,9 +21,6 @@ its objectwise component is exactly the source formula.
 /- Lemma 18.42.2 (093K): for finitely presented `Q`, sections of the constant
 sheaf on `M ⊗ Q` identify with the tensor product of the sections of `M̲` by
 `Q`. -/
-@[stacks 093K]
-#check (@CategoryTheory.ConstantSheaf.tensorAppIso)
 
 /- The reusable sheaf-level natural comparison. -/
-#check (@CategoryTheory.ConstantSheaf.tensorIso)
-#check (@CategoryTheory.ConstantSheaf.tensorComparison)
+

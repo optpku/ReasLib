@@ -16,6 +16,4 @@ universe u
 variable {S : Scheme.{u}} (X : AlgebraicSpace S)
 
 /- 75.5.1.1: the canonical functor `D(QCoh(𝒪_X)) ⥤ D_QCoh(𝒪_X)`. -/
-@[stacks 08F1] #check
-  (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.comparison X :
-    DerivedCategory (QCoh X) ⥤ DerivedQCoh X)
+

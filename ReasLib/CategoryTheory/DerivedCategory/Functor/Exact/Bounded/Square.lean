@@ -34,13 +34,4 @@ variable [Abelian A] [Abelian B] [Abelian C] [Abelian D]
 variable [HasDerivedCategory.{w} A] [HasDerivedCategory.{w} B]
 variable [HasDerivedCategory.{w} C] [HasDerivedCategory.{w} D]
 
-/-- An isomorphism between two composites of exact functors induces the canonical square between
-their bounded-below derived actions. -/
-@[stacks 015F "square of bounded-below exact derived functors"]
-noncomputable def squareIso
-    (F : A ⥤ₑ B) (G : B ⥤ₑ D) (H : A ⥤ₑ C) (I : C ⥤ₑ D)
-    (e : F.comp G ≅ H.comp I) :
-    functor F ⋙ functor G ≅ functor H ⋙ functor I :=
-  (compFunctorIso F G).symm ≪≫ mapIso e ≪≫ compFunctorIso H I
-
 end CategoryTheory.ExactFunctor.Derived.Plus

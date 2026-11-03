@@ -57,13 +57,4 @@ def candidate : PlaneRing :=
   (X * C (X : BaseRing) - C (C (2 : ℂ))) *
     (X - C (X : BaseRing) + C (C (3 : ℂ)))
 
-/-- The explicit polynomial `candidate` is not divisible by any `linearFactor α`. -/
-theorem not_dvd_candidate : ∀ α : ℂ, ¬ linearFactor α ∣ candidate := sorry
-
-/-- There is a polynomial with no factor `t - α` whose principal affine open
-admits no finite surjective closed subscheme over `Spec(ℂ[t])`. -/
-theorem exists_polynomial :
-    ∃ f : PlaneRing, (∀ α : ℂ, ¬ linearFactor α ∣ f) ∧
-      ¬ HasFiniteSurjectiveClosedSubscheme f := sorry
-
 end AlgebraicGeometry.NoQuasiSection

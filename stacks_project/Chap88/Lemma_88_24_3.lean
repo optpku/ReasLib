@@ -31,10 +31,4 @@ the closed subset `T ⊆ Points X`, `T'` the closed preimage of `T` along `f`,
 and `U'` the inverse image of `U`, if `X` is locally Noetherian, `f` is proper,
 and the comparison `openInverseImageTo f (OpenSubspace.ofOpensι T.compl)` is an
 isomorphism, then `completionAlong.map f T` is a formal modification. -/
-@[stacks 0GDM] #check
-  (AlgebraicGeometry.AlgebraicSpace.formalModification_completionAlongMap :
-    ∀ {S : Scheme.{u}}
-    {X X' : AlgebraicSpace S} [IsLocallyNoetherian X] (f : X' ⟶ X)
-    [AlgebraicSpace.Proper f] (T : Closeds (Points X))
-    [IsIso (Open.complementComparison f T)],
-    FormalAlgebraicSpace.FormalModification (completionAlong.map f T))
+

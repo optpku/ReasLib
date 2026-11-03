@@ -42,26 +42,6 @@ abbrev unitIsoProperty : ObjectProperty C :=
 abbrev counitIsoProperty : ObjectProperty D :=
   fun X ↦ IsIso (adj.counit.app X)
 
-/-- The unit-isomorphism property is invariant under isomorphism. -/
-@[stacks 0D7Q "unit-isomorphism property is replete"]
-instance unitIsoProperty_isClosedUnderIsomorphisms :
-    adj.unitIsoProperty.IsClosedUnderIsomorphisms := sorry
-
-/-- The counit-isomorphism property is invariant under isomorphism. -/
-@[stacks 0D7Q "counit-isomorphism property is replete", stacks 0D7R]
-instance counitIsoProperty_isClosedUnderIsomorphisms :
-    adj.counitIsoProperty.IsClosedUnderIsomorphisms := sorry
-
-/-- The unit-isomorphism property is stable under retracts. -/
-@[stacks 0D7Q "unit-isomorphism property is retract-stable"]
-instance unitIsoProperty_isStableUnderRetracts :
-    adj.unitIsoProperty.IsStableUnderRetracts := sorry
-
-/-- The counit-isomorphism property is stable under retracts. -/
-@[stacks 0D7Q "counit-isomorphism property is retract-stable", stacks 0D7R]
-instance counitIsoProperty_isStableUnderRetracts :
-    adj.counitIsoProperty.IsStableUnderRetracts := sorry
-
 section Triangulated
 
 variable [HasZeroObject C] [HasZeroObject D] [Preadditive C] [Preadditive D]
@@ -69,20 +49,6 @@ variable [HasShift C ℤ] [HasShift D ℤ]
 variable [∀ n : ℤ, (shiftFunctor C n).Additive]
 variable [∀ n : ℤ, (shiftFunctor D n).Additive]
 variable [Pretriangulated C] [Pretriangulated D]
-
-/-- The right adjoint's `CommShift` and triangulated structure make the unit-isomorphism locus
-triangulated; the corresponding adjunction coherence is inferred canonically. -/
-@[stacks 0D7Q "unit-isomorphism property is triangulated"]
-instance unitIsoProperty_isTriangulated
-    [G.CommShift ℤ] [G.IsTriangulated] :
-    adj.unitIsoProperty.IsTriangulated := sorry
-
-/-- The left adjoint's `CommShift` and triangulated structure make the counit-isomorphism locus
-triangulated; the corresponding adjunction coherence is inferred canonically. -/
-@[stacks 0D7Q "counit-isomorphism property is triangulated", stacks 0D7R]
-instance counitIsoProperty_isTriangulated
-    [F.CommShift ℤ] [F.IsTriangulated] :
-    adj.counitIsoProperty.IsTriangulated := sorry
 
 end Triangulated
 

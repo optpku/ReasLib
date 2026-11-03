@@ -45,12 +45,4 @@ variable (h_dividedPowers :
     (hVW : W.1 ≤ g.base ⁻¹ᵁ V.1),
     (γ V).IsDPMorphism (γ' W) (g.base.appLE V W hVW).hom)
 
-/-- The concrete open-restriction functor between the two small crystalline sites. -/
-abbrev openCrystallineSmallFunctor :
-    Scheme.Crystalline.smallCrystallineSite S' I' γ' h'_compatible X' x₀' ⥤
-      Scheme.Crystalline.smallCrystallineSite S I γ h_compatible X x₀ :=
-  Scheme.Crystalline.openRestrictionFunctor iX I I' γ γ' h_compatible h'_compatible
-    s s' x₀ x₀' h_p h_p' g.base g.zeroFiberMap g.zeroFiber_comm g.base_over
-    g.ideal_compatible h_comm h_dividedPowers
-
 end

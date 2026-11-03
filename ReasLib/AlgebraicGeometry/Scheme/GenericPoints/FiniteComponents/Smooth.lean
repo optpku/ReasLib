@@ -22,10 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.HasFiniteIrreducibleComponentsOnCompactOpens
 
-/-- A scheme smooth over a scheme whose quasi-compact opens have finitely many irreducible
-components has the same finite-component property. -/
-theorem of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f]
-    [HasFiniteIrreducibleComponentsOnCompactOpens Y] :
-    HasFiniteIrreducibleComponentsOnCompactOpens X := sorry
-
 end AlgebraicGeometry.Scheme.HasFiniteIrreducibleComponentsOnCompactOpens

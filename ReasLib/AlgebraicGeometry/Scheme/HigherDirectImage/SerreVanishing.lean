@@ -35,15 +35,4 @@ namespace AlgebraicGeometry.Scheme.HigherDirectImage
 
 variable {X S : Scheme.{u}}
 
-/-- Along a proper morphism to a Noetherian scheme, the positive higher direct images of a
-coherent quasicoherent module twisted by sufficiently large powers of a relatively ample
-invertible module vanish, with one bound uniform in every positive degree. -/
-theorem properRelativelyAmpleCoherentTwist_eventually_isZero
-    (f : X ⟶ S) [IsNoetherian S] [IsProper f]
-    (F : X.Modules) [F.IsQuasicoherent] [F.IsCoherent]
-    (L : X.Modules) [L.Invertible] [RelativelyAmple f L] :
-    ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → ∀ p : ℕ, 0 < p →
-      IsZero (AlgebraicGeometry.RingedSpace.Hom.higherDirectImageModule f.toShHom
-        (F ⊗ L ^⊗ (n : ℤ)) p) := sorry
-
 end AlgebraicGeometry.Scheme.HigherDirectImage

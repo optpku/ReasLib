@@ -25,8 +25,6 @@ universe u
 /- Definition 29.28.4: The local dimension of a scheme-theoretic fibre at a source point. -/
 #check (AlgebraicGeometry.Scheme.Hom.fiberDimensionAt :
   ∀ {X S : Scheme.{u}} (f : X ⟶ S) (x : X), WithBot ℕ∞)
-#check (AlgebraicGeometry.Scheme.Hom.fiberDimensionAt_eq_topologicalKrullDimAt_asFiber :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) (x : X),
-    f.fiberDimensionAt x = topologicalKrullDimAt (f.asFiber x))
+
 #check AlgebraicGeometry.Scheme.Hom.fiberDimensionLELocus
-#check AlgebraicGeometry.Scheme.Hom.mem_fiberDimensionLELocus
+

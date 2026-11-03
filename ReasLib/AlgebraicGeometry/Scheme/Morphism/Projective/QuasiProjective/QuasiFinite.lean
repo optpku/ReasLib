@@ -24,12 +24,6 @@ universe u
 namespace AlgebraicGeometry
 namespace Scheme.Hom
 
-/-- A separated quasi-finite morphism of schemes is quasi-projective. -/
-theorem QuasiFinite.quasiProjective
-    {X S : Scheme.{u}} {f : X ⟶ S}
-    (hf : QuasiFinite f) (hsep : IsSeparated f) :
-    QuasiProjective f := sorry
-
 end Scheme.Hom
 
 end AlgebraicGeometry

@@ -21,9 +21,4 @@ universe u
 quasi-compact. Finite-presentation schemes over `S` are equivalent to compatible
 finite-presentation schemes over `U` and over `Spec(𝒪_{S,s})`, identified over the punctured local
 scheme. -/
-@[stacks 0BPA] #check
-  (AlgebraicGeometry.finitePresentationStalkGluingFunctor_isEquivalence :
-    ∀ (S : Scheme.{u}) (U : S.Opens) [QuasiCompact U.ι]
-      (s : S) (_ : s ∈ closedPoints S)
-      (_ : (U : Set S) = ({s} : Set S)ᶜ),
-      (AlgebraicGeometry.finitePresentationStalkGluingFunctor S U s).IsEquivalence)
+

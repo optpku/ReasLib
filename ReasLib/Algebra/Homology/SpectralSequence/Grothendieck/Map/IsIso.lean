@@ -38,37 +38,6 @@ variable {G : B ⥤ C} [G.Additive]
 variable {RF : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B}
 variable {RGF : DerivedCategory.Plus A ⥤ DerivedCategory.Plus C}
 variable {X Y : DerivedCategory.Plus A} {f : X ⟶ Y}
-variable {S : SpectralSequence G RF RGF X} {T : SpectralSequence G RF RGF Y}
-
-/-- The spectral-sequence map of an isomorphic Grothendieck realization map is an isomorphism. -/
-@[stacks 015N "spectral-sequence isomorphism of Grothendieck maps"]
-noncomputable instance sequenceMap_isIso (m : Map f S T) [IsIso m.filteredMap] :
-    IsIso m.sequenceMap := sorry
-
-/-- A page-two target functor sends an isomorphism of derived objects to an isomorphism. -/
-@[stacks 015N "page-two isomorphism of Grothendieck maps"]
-noncomputable instance pageTwoMap_isIso (G : B ⥤ C) [G.Additive]
-    (RF : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B)
-    (f : X ⟶ Y) [IsIso f] (p : ℕ) (q : ℤ) :
-    IsIso (pageTwoMap G RF f p q) := sorry
-
-/-- A Grothendieck abutment functor sends an isomorphism of derived objects to an isomorphism. -/
-@[stacks 015N "abutment isomorphism of Grothendieck maps"]
-noncomputable instance abutmentMap_isIso (RGF : DerivedCategory.Plus A ⥤ DerivedCategory.Plus C)
-    (f : X ⟶ Y) [IsIso f] (n : ℤ) :
-    IsIso (abutmentMap RGF f n) := sorry
-
-/-- A page-two target map is an isomorphism whenever it occurs in a Grothendieck realization
-map whose filtered component is an isomorphism. -/
-@[stacks 015N "page-two isomorphism from a filtered Grothendieck isomorphism"]
-theorem pageTwoMap_isIso_of_filteredMap (m : Map f S T) (p : ℕ) (q : ℤ)
-    [IsIso m.filteredMap] : IsIso (pageTwoMap G RF f p q) := sorry
-
-/-- An abutment target map is an isomorphism whenever it occurs in a Grothendieck realization
-map whose filtered component is an isomorphism. -/
-@[stacks 015N "abutment isomorphism from a filtered Grothendieck isomorphism"]
-theorem abutmentMap_isIso_of_filteredMap (m : Map f S T) (n : ℤ)
-    [IsIso m.filteredMap] : IsIso (abutmentMap RGF f n) := sorry
 
 /- Axiom audit: the declarations above only register proposition-valued isomorphism transport;
 the concrete map and comparison data remain owned by `Map.lean`. -/

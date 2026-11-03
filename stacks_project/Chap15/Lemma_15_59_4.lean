@@ -31,5 +31,4 @@ variable (R : Type u) [CommRing R]
 
 /- Lemma 15.59.4 (0795): the totalized tensor product of two K-flat
 cochain complexes is K-flat. -/
-@[stacks 0795 "K-flat complexes are closed under tensor products"]
-#check @CochainComplex.IsKFlat.tensor (ModuleCat R)
+

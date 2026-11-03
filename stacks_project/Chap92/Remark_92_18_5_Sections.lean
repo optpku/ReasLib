@@ -39,9 +39,4 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable [HasColimitsOfShape (Discrete WalkingPair) CommRingCat.{u}]
 variable {A B : Sheaf J CommRingCat.{u}}
 
-#check (SheafOfModules.RingedSite.CotangentComplex.Sections.comparison :
-  ∀ {A B : Sheaf J CommRingCat.{u}} (φ : A ⟶ B),
-    SheafOfModules.RingedSite.CotangentComplex.Sections.sheafify φ ⟶
-      SheafOfModules.RingedSite.CotangentComplex.obj A (Under.mk φ))
-
 end SheafOfModules.RingedSite.CotangentComplex.Sections

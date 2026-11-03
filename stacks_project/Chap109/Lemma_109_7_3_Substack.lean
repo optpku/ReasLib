@@ -20,20 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.ofObjectProperty :
-  ∀ {S : Scheme.{u}} (Q : ObjectProperty (Obj S))
-    [Functor.IsFibered.InGroupoids (Q.ι ⋙ p S)],
-    FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.inclusionOf :
-  ∀ {S : Scheme.{u}} (Q : ObjectProperty (Obj S))
-    [Functor.IsFibered.InGroupoids (Q.ι ⋙ p S)],
-    ofObjectProperty Q ⟶ toGroupoids S)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.dm_iff :
-  ∀ {S : Scheme.{u}} (P : Obj S), dm S P ↔ IsUnramified P)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instIsOpenDMSubstack_dm :
-  ∀ (S : Scheme.{u}), IsOpenDMSubstack (dm S))
-
 end AlgebraicGeometry.AlgebraicSpace.Spaces.Curves

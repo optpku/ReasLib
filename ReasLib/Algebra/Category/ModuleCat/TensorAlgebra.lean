@@ -48,10 +48,6 @@ def ι (M : ModuleCat.{v} R) : M →ₗ[R] M.tensorAlgebra :=
 def ιHom (M : ModuleCat.{u} R) : M ⟶ M.tensorAlgebra :=
   (AlgCat.tensorAlgebraAdj R).unit.app M
 
-/-- The bundled canonical inclusion acts as the usual tensor-algebra linear inclusion. -/
-@[simp]
-theorem ιHom_apply (M : ModuleCat.{u} R) (m : M) : ιHom M m = ι M m := sorry
-
 /-- The canonical algebra morphism on tensor algebras induced by a module morphism. -/
 def algMap {M N : ModuleCat.{v} R} (f : M ⟶ N) : alg M ⟶ alg N :=
   (AlgCat.tensorAlgebra R).map f
@@ -60,20 +56,6 @@ def algMap {M N : ModuleCat.{v} R} (f : M ⟶ N) : alg M ⟶ alg N :=
 def map {M N : ModuleCat.{v} R} (f : M ⟶ N) :
     M.tensorAlgebra ⟶ N.tensorAlgebra :=
   (forget₂ (AlgCat.{max u v} R) (ModuleCat.{max u v} R)).map (algMap f)
-
-/-- The induced tensor-algebra map sends a degree-one generator to the image generator. -/
-@[simp]
-theorem map_ι {M N : ModuleCat.{v} R} (f : M ⟶ N) (m : M) :
-    map f (ι M m) = ι N (f m) := sorry
-
-/-- Tensor algebras carry identity module morphisms to identity morphisms. -/
-@[simp]
-theorem map_id (M : ModuleCat.{v} R) : map (𝟙 M) = 𝟙 M.tensorAlgebra := sorry
-
-/-- Tensor algebras preserve composition of module morphisms. -/
-@[simp]
-theorem map_comp {M N P : ModuleCat.{v} R} (f : M ⟶ N) (g : N ⟶ P) :
-    map (f ≫ g) = map f ≫ map g := sorry
 
 /-- The module-valued tensor-algebra functor, obtained from Mathlib's algebra-valued functor. -/
 def functor (R : Type u) [CommRing R] :

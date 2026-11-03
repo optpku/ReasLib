@@ -32,32 +32,7 @@ universe u
 
 namespace AlgebraicGeometry.Groupoids.Hom
 
-#check (AlgebraicGeometry.Groupoids.Hom.Algebraic :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}, (X ⟶ Y) → Prop)
-
 namespace Algebraic
-
-#check (AlgebraicGeometry.Groupoids.Hom.Algebraic.id :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}, Algebraic (𝟙 X))
-
-#check (AlgebraicGeometry.Groupoids.Hom.Algebraic.spec :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (F : X ⟶ Y) [Algebraic F]
-    {T : Over S} (ξ : GroupoidsOver.slice T ⟶ Y),
-    AlgebraicStack (TwoFibreProduct.apex.{u + 1, u, u + 1, u} ξ F))
-
-#check (AlgebraicGeometry.Groupoids.Hom.Algebraic.iff :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (F : X ⟶ Y),
-    Algebraic F ↔
-      ∀ ⦃T : Over S⦄ (ξ : GroupoidsOver.slice T ⟶ Y),
-        AlgebraicStack (TwoFibreProduct.apex.{u + 1, u, u + 1, u} ξ F))
-
-#check (AlgebraicGeometry.Groupoids.Hom.Algebraic.iff_yonedaRepresentative :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (F : X ⟶ Y),
-    Algebraic F ↔
-      ∀ (T : Over S) (ξ : Y.p.Fiber T),
-        AlgebraicStack
-          (TwoFibreProduct.apex.{u + 1, u, u + 1, u}
-            (YonedaSlice.representative ξ) F))
 
 end Algebraic
 

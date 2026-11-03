@@ -22,21 +22,5 @@ namespace AlgebraicGeometry.Scheme
 
 variable (X : Scheme.{u}) [IsNoetherian X]
 variable [HasDerivedCategory.{w} (SheafOfModules X.ringCatSheaf)]
-variable [HasDerivedCategory.{w}
-  (SheafOfModules.isCoherent X.ringCatSheaf).FullSubcategory]
-
-open DerivedCategory.Minus.CohomologyIn in
-/-- For a Noetherian scheme, the canonical bounded-above comparison from coherent module
-sheaves to complexes with coherent cohomology is an equivalence. -/
-theorem coherentMinusComparisonIsEquivalence :
-    Functor.IsEquivalence
-      (Comparison.functor (SheafOfModules.isCoherent X.ringCatSheaf)) := sorry
-
-open DerivedCategory.Bounded.CohomologyIn in
-/-- For a Noetherian scheme, the canonical bounded comparison from coherent module sheaves to
-complexes with coherent cohomology is an equivalence. -/
-theorem coherentBoundedComparisonIsEquivalence :
-    Functor.IsEquivalence
-      (Comparison.functor (SheafOfModules.isCoherent X.ringCatSheaf)) := sorry
 
 end AlgebraicGeometry.Scheme

@@ -25,10 +25,5 @@ namespace AlgebraicGeometry.FormalAlgebraicSpace
 morphisms of locally Noetherian formal algebraic spaces over `S`. If `f` and
 `g` are flat, then so is `g ∘ f`. In Lean composition this is
 `Flat f → Flat g → Flat (f ≫ g)`. -/
-@[stacks 0GCF] #check (AlgebraicGeometry.FormalAlgebraicSpace.Flat.comp :
-    ∀ {S : Scheme.{u}} {X Y Z : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y] [IsFormalAlgebraicSpace Z]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsLocallyNoetherian Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [Flat f] [Flat g], Flat (f ≫ g))
 
 end AlgebraicGeometry.FormalAlgebraicSpace

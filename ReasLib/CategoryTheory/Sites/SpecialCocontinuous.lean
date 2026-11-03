@@ -64,73 +64,16 @@ attribute [instance] IsSpecialCocontinuous.toIsContinuous
 attribute [instance] IsSpecialCocontinuous.toIsCocontinuous
 attribute [instance] IsSpecialCocontinuous.toIsCoverDense
 
-/-- Extract source-local faithfulness from special cocontinuity. This is an
-explicit projection rather than a global instance because the target topology
-of `IsSpecialCocontinuous` is not determined by the standalone mixin. -/
-theorem IsSpecialCocontinuous.toSourceLocallyFaithful
-    (G : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-    [G.IsSpecialCocontinuous J K] : G.IsSourceLocallyFaithful J := sorry
-
-/-- Extract source-local fullness from special cocontinuity. This is an
-explicit projection for the same target-topology inference reason as
-`toSourceLocallyFaithful`. -/
-theorem IsSpecialCocontinuous.toSourceLocallyFull
-    (G : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-    [G.IsSpecialCocontinuous J K] : G.IsSourceLocallyFull J := sorry
-
-/-- A continuous, cocontinuous, source-locally faithful, source-locally full, cover-dense
-functor induces an equivalence through its cocontinuous direct image on set-valued sheaves. -/
-@[stacks 03A0]
-theorem directImage_isEquivalence {J : GrothendieckTopology C}
-    {K : GrothendieckTopology D} (G : C ⥤ D)
-    [G.IsContinuous J K] [G.IsCocontinuous J K]
-    [G.IsSourceLocallyFaithful J] [G.IsSourceLocallyFull J] [G.IsCoverDense K]
-    [∀ P : Cᵒᵖ ⥤ Type w, G.op.HasPointwiseRightKanExtension P] :
-    (G.sheafPushforwardCocontinuous (Type w) J K).IsEquivalence := sorry
-
-/-- The direct-image comparison theorem specialized to a special cocontinuous
-functor. -/
-theorem IsSpecialCocontinuous.directImage_isEquivalence
-    {J : GrothendieckTopology C} {K : GrothendieckTopology D} (G : C ⥤ D)
-    [G.IsSpecialCocontinuous J K]
-    [∀ P : Cᵒᵖ ⥤ Type w, G.op.HasPointwiseRightKanExtension P] :
-    (G.sheafPushforwardCocontinuous (Type w) J K).IsEquivalence := sorry
-
 namespace IsSpecialCocontinuous
 
 variable {J : GrothendieckTopology C} {K : GrothendieckTopology D}
 
-/-- The source-local faithfulness condition of a special cocontinuous functor. -/
-theorem equalizer_mem (G : C ⥤ D) [G.IsSpecialCocontinuous J K]
-    {U' U : C} (a b : U' ⟶ U) (h : G.map a = G.map b) :
-    Sieve.equalizer a b ∈ J U' := sorry
-
-/-- The source-local fullness condition of a special cocontinuous functor. -/
-theorem imageSieve_mem (G : C ⥤ D) [G.IsSpecialCocontinuous J K]
-    {U' U : C} (c : G.obj U' ⟶ G.obj U) : G.imageSieve c ∈ J U' := sorry
-
 end IsSpecialCocontinuous
-
-/-- Special cocontinuity is equivalent to its five source-facing comparison conditions. -/
-theorem isSpecialCocontinuous_iff
-    (G : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D) :
-    G.IsSpecialCocontinuous J K ↔
-      G.IsContinuous J K ∧ G.IsCocontinuous J K ∧
-        (∀ {U' U : C} (a b : U' ⟶ U),
-          G.map a = G.map b → Sieve.equalizer a b ∈ J U') ∧
-        (∀ {U' U : C} (c : G.obj U' ⟶ G.obj U), G.imageSieve c ∈ J U') ∧
-        G.IsCoverDense K := sorry
 
 namespace IsDenseSubsite
 
 variable {J : GrothendieckTopology C} {K : GrothendieckTopology D}
 
-/-- A dense subsite is a canonical strengthening of special cocontinuity. -/
-theorem isSpecialCocontinuous (G : C ⥤ D) [G.IsDenseSubsite J K] :
-    G.IsSpecialCocontinuous J K := sorry
-
 end IsDenseSubsite
-
-attribute [instance] IsDenseSubsite.isSpecialCocontinuous
 
 end CategoryTheory.Functor

@@ -29,15 +29,6 @@ universe u v w z
 
 namespace RingedSite.Hom
 
-variable (X : RingedSite.{u, v, w}) (U : X.carrier) [UnivLE.{max u v, z}]
-variable [SheafOfModules.Localization.HasLowerShriek.{z} X.structureSheaf]
-
-/-- Restriction to a localized ringed site preserves K-injective cochain complexes. -/
-@[stacks 08FI "localized restriction preserves K-injectives", instance]
-theorem localizedRestrictionComplex_isKInjective
-    (I : CochainComplex (ModuleCat.{z} X) ℤ)
-    [I.IsKInjective] :
-    CochainComplex.IsKInjective
-      ((localizedRestrictionComplex.{z} X U).obj I) := sorry
+variable   [UnivLE.{max u v, z}]
 
 end RingedSite.Hom

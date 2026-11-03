@@ -39,25 +39,6 @@ variable [HasPullbacks C] [HasEqualizers C]
 variable [PreservesLimitsOfShape WalkingCospan u]
 variable [PreservesLimitsOfShape WalkingParallelPair u]
 
-/-- Lemma 8.12.10 (tag 04WK): the canonical functor from morphisms out of a chosen inverse-image
-stack `I` to morphisms from `S` into the pullback of `T` along `u`. -/
-@[stacks 04WK]
-noncomputable def homFunctor
-    [u.IsContinuous J K]
-    {S : StackOver.{uC, vC,
-      max w₀ (max uC (max uD (max vC vD))),
-      max w₁ (max w₀ (max uC (max uD (max vC vD))))} J}
-    (I : StackOver.InverseImage K u S)
-    (T : StackOver.{uD, vD,
-      max w₀ (max uC (max uD (max vC vD))),
-      max w₁ (max w₀ (max uC (max uD (max vC vD))))} K) :
-    (I.target ⟶ T) ⥤
-      (S ⟶ StackOver.pullback (J := J) (K := K) u T) :=
-  StackOver.Hom.precomp T I.comparisonHom ⋙
-    FiberedCategoryOver.Pushforward.homFunctor u I.sourceChoice
-      T.toFiberedCategoryOver ⋙
-      (StackOver.Hom.ambientEquivalence S (StackOver.pullback u T)).functor
-
 end StackOver.InverseImage
 
 end CategoryTheory

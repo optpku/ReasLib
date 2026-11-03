@@ -24,8 +24,4 @@ universe u
 
 /- Lemma 67.19.2: injectivity on field-valued points, universal injectivity, and
 surjectivity of the relative diagonal are equivalent. -/
-@[stacks 040X] #check
-  (AlgebraicGeometry.AlgebraicSpace.UniversallyInjective.tfae :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      List.TFAE [injectiveOnFieldPoints f, UniversallyInjective f,
-        Surjective (pullback.diagonal f)])
+

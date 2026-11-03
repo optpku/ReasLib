@@ -28,10 +28,5 @@ namespace AlgebraicGeometry.AlgebraicStack.Separated
 /- Lemma 101.41.2: If `f : X ⟶ Y` is a quasi-separated morphism of algebraic
 stacks and `f` satisfies the uniqueness part of the valuative criterion, then
 `f` is separated. -/
-@[stacks 0CLT] #check
-  (AlgebraicGeometry.AlgebraicStack.Separated.of_valuativeCriterion :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-      [QuasiSeparated f] [ValuativeCriterion.Uniqueness f], Separated f)
 
 end AlgebraicGeometry.AlgebraicStack.Separated

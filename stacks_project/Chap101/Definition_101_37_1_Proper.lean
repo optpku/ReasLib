@@ -29,36 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-#check (AlgebraicGeometry.AlgebraicStack.Proper :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y], (X ⟶ Y) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.proper_iff :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y),
-    Proper f ↔ Separated f ∧ FiniteType f ∧ UniversallyClosed f)
-
-#check (AlgebraicGeometry.AlgebraicStack.Proper.spec :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [Proper f],
-    Separated f ∧ FiniteType f ∧ UniversallyClosed f)
-
-#check (AlgebraicGeometry.AlgebraicStack.Proper.id :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X],
-    Proper (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicStack.Proper.of_isIso :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [IsIso f],
-    Proper f)
-
-#check (AlgebraicGeometry.AlgebraicStack.Proper.instOfSeparatedFiniteTypeUniversallyClosed :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [Separated f] [FiniteType f] [UniversallyClosed f], Proper f)
-
-#check (AlgebraicGeometry.AlgebraicStack.Proper.of_toGroupoids :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [AlgebraicSpace.Proper f], Proper (AlgebraicSpace.toGroupoids.map f))
-
 end AlgebraicGeometry.AlgebraicStack

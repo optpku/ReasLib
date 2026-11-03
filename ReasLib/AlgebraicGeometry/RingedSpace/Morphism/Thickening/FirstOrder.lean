@@ -42,19 +42,4 @@ noncomputable def sourceIdealMap {T U : Thickening.{u}}
       (RingedSpace.Hom.kernelIdealSheaf U.hom) ≫
     (T.hom ^*).map (idealMap g)
 
-/-- The first-order comparison map is the composite of pullback composition isomorphisms,
-the square identification, and the induced map on kernel ideals. -/
-theorem sourceIdealMap_spec {T U : Thickening.{u}}
-    [IsFirstOrderThickening T.hom] [IsFirstOrderThickening U.hom] (g : T ⟶ U) :
-    sourceIdealMap g =
-      (RingedSpace.Hom.pullbackCompIso g.left U.hom).inv.app
-          (RingedSpace.Hom.kernelIdealSheaf U.hom) ≫
-        (eqToIso
-            (congrArg (fun h : T.left ⟶ U.right ↦ RingedSpace.Hom.pullback h)
-              (MorphismProperty.Arrow.w g))).hom.app
-          (RingedSpace.Hom.kernelIdealSheaf U.hom) ≫
-        (RingedSpace.Hom.pullbackCompIso T.hom g.right).hom.app
-          (RingedSpace.Hom.kernelIdealSheaf U.hom) ≫
-        (T.hom ^*).map (idealMap g) := sorry
-
 end AlgebraicGeometry.RingedSpace.Thickening.Hom

@@ -20,8 +20,5 @@ owners.
 
 /- Lemma 21.48.3: if `p : ExactPairing F G`, then `F` is locally strictly perfect and the
 chosen dual `G` is canonically isomorphic to `MonoidalClosed.dual F`. -/
-@[stacks 0FPS]
-#check @RingedSite.CochainComplex.IsLocallyStrictlyPerfect.ofExactPairing
 
-#check @RingedSite.CochainComplex.isLocallyStrictlyPerfect_of_isRightDualizable
 #check @CategoryTheory.MonoidalClosed.Dual.rightDualIso

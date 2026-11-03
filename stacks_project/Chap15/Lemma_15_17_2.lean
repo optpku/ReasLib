@@ -24,13 +24,8 @@ shared under `Ideal.FlatQuotient`.
 
 /- Lemma 15.17.2 (Stacks `0525`): flatness after base change is equivalent to vanishing of the
 image of the least flat-quotient ideal. -/
-@[stacks 0525 "flat base change detects the least flat-quotient ideal"]
-#check @Ideal.flat_baseChange_iff_map_eq_bot
 
-@[stacks 0525 "quotient factorization data"]
-#check @Ideal.FlatQuotient.factorAlgHom
 #check @Ideal.FlatQuotient.kernelAlgHom
 #check @Ideal.FlatQuotient.factorTensor
-#check @Ideal.FlatQuotient.baseTensor
 
 end

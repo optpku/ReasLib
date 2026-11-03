@@ -49,19 +49,10 @@ def ofPolynomial (f : MvPolynomial (ULift (Fin 2)) ℂ) :
   (SpecIso (ULift (Fin 2)) (CommRingCat.of ℂ)).hom.appTop
     ((Scheme.ΓSpecIso (.of (MvPolynomial (ULift (Fin 2)) ℂ))).inv f)
 
-/-- The global section associated to a coordinate polynomial is the corresponding affine coordinate. -/
-theorem ofPolynomial_X (i : ULift (Fin 2)) :
-    ofPolynomial (X i) = coord (Spec (CommRingCat.of ℂ)) i := sorry
-
 /-- The closed subscheme of the complex affine plane cut out by one polynomial equation. -/
 def vanishing (f : MvPolynomial (ULift (Fin 2)) ℂ) :
     (𝔸(ULift (Fin 2); Spec (CommRingCat.of ℂ))).IdealSheafData :=
   Scheme.IdealSheafData.ofIdealTop (Ideal.span {ofPolynomial f})
-
-/-- The support of a polynomial vanishing subscheme is its global-section zero locus. -/
-theorem vanishing_support (f : MvPolynomial (ULift (Fin 2)) ℂ) :
-    ((vanishing f).support : Set (𝔸(ULift (Fin 2); Spec (CommRingCat.of ℂ)))) =
-      (𝔸(ULift (Fin 2); Spec (CommRingCat.of ℂ))).zeroLocus {ofPolynomial f} := sorry
 
 /-- The linear polynomial `a * x + b * y + c` on the complex affine plane. -/
 def linearPolynomial (a b c : ℂ) : MvPolynomial (ULift (Fin 2)) ℂ :=
@@ -139,11 +130,6 @@ theorem meets_iff
       ((I.support : Set (𝔸(ULift (Fin 2); Spec (CommRingCat.of ℂ)))) ∩ J.support).Nonempty := by
   rfl
 
-/-- Two closed subschemes meet exactly when the infimum of their supports is nonempty. -/
-theorem meets_iff_support_inf
-    (I J : (𝔸(ULift (Fin 2); Spec (CommRingCat.of ℂ))).IdealSheafData) :
-    Meets I J ↔ I.support ⊓ J.support ≠ ⊥ := sorry
-
 /-- The polynomial defining the graph of the square map. -/
 def graphSquarePolynomial : MvPolynomial (ULift (Fin 2)) ℂ :=
   yCoord - xCoord ^ 2
@@ -157,9 +143,6 @@ theorem graphSquare_eq_vanishing :
     graphSquare = vanishing (yCoord - xCoord ^ 2) := by
   rfl
 
-/-- The graph of the square map is a plane curve. -/
-theorem graphSquare_isPlaneCurve : IsPlaneCurve graphSquare := sorry
-
 /-- The polynomial defining the graph of the cube map. -/
 def graphCubePolynomial : MvPolynomial (ULift (Fin 2)) ℂ :=
   yCoord - xCoord ^ 3
@@ -172,24 +155,5 @@ def graphCube : (𝔸(ULift (Fin 2); Spec (CommRingCat.of ℂ))).IdealSheafData 
 theorem graphCube_eq_vanishing :
     graphCube = vanishing (yCoord - xCoord ^ 3) := by
   rfl
-
-/-- The graph of the cube map is a plane curve. -/
-theorem graphCube_isPlaneCurve : IsPlaneCurve graphCube := sorry
-
-/-- The square graph is a plane curve meeting every line in the complex affine plane. -/
-theorem graphSquare_meets_every_line :
-    IsPlaneCurve graphSquare ∧ ∀ I, IsLine I → Meets graphSquare I := sorry
-
-/-- The cube graph is a plane curve meeting every line and every quadric. -/
-theorem graphCube_meets_every_line_and_quadric :
-    IsPlaneCurve graphCube ∧
-      ∀ I, (IsLine I ∨ IsQuadric I) → Meets graphCube I := sorry
-
-/-- Every plane curve has another plane curve with disjoint support. -/
-theorem exists_disjoint_planeCurve
-    (I : (𝔸(ULift (Fin 2); Spec (CommRingCat.of ℂ))).IdealSheafData)
-    (hI : IsPlaneCurve I) :
-    ∃ J : (𝔸(ULift (Fin 2); Spec (CommRingCat.of ℂ))).IdealSheafData,
-      IsPlaneCurve J ∧ I.support ⊓ J.support = ⊥ := sorry
 
 end AlgebraicGeometry.AffineSpace

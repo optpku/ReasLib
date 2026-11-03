@@ -34,16 +34,4 @@ def ofZero (ψ : X ⟶ X) : TwoPeriodicEndomorphism C where
   d₀_d₁ := zero_comp
   d₁_d₀ := comp_zero
 
-/-- The underlying object of `ofZero ψ` is the domain of `ψ`. -/
-@[simp]
-theorem ofZero_X (ψ : X ⟶ X) : (ofZero ψ).X = X := sorry
-
-/-- The first differential of `ofZero ψ` is zero. -/
-@[simp]
-theorem ofZero_d₀ (ψ : X ⟶ X) : (ofZero ψ).d₀ = 0 := sorry
-
-/-- The second differential of `ofZero ψ` is `ψ`. -/
-@[simp]
-theorem ofZero_d₁ (ψ : X ⟶ X) : (ofZero ψ).d₁ = ψ := sorry
-
 end CategoryTheory.TwoPeriodicEndomorphism

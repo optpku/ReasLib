@@ -25,18 +25,4 @@ namespace AlgebraicGeometry
 
 variable (A : Type u) [CommRing A]
 
-/-- An affine spectrum with finitely many irreducible components is weakly normal exactly when
-its ring is seminormal and satisfies prime divisibility by nonzerodivisors. -/
-@[stacks 0H3T]
-theorem weaklyNormal_Spec_iff_seminormalRing_and_primeDivisibility
-    [Finite (irreducibleComponents (Spec (CommRingCat.of A)))] :
-    Scheme.WeaklyNormal (Spec (CommRingCat.of A)) ↔
-      SeminormalRing A ∧
-        ∀ p : ℕ, Nat.Prime p →
-          ∀ z w : A,
-            z ∈ nonZeroDivisors A →
-            z ^ p ∣ w ^ p →
-            z ∣ (p : A) * w →
-            z ∣ w := sorry
-
 end AlgebraicGeometry

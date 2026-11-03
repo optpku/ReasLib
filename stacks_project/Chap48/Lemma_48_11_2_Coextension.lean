@@ -25,8 +25,5 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat]
 variable {𝒪 𝒪' : Sheaf J CommRingCat.{max u v}}
 
 /- Compatibility surface for existing chapter consumers. -/
-#check (restriction : (α : 𝒪 ⟶ 𝒪') →
-  DerivedCategory (ringedSiteModuleCategory J 𝒪') ⥤
-    DerivedCategory (ringedSiteModuleCategory J 𝒪))
 
 end SheafOfModules.RingedSite.DerivedCoextension

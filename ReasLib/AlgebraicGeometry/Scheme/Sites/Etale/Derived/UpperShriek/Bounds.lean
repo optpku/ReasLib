@@ -46,12 +46,7 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -64,35 +59,8 @@ variable [HasRightDerivedFunctor
     (Sheaf P.obj.right.left.smallEtaleTopology (ModuleCat.{u} Λ))
     (ComplexShape.up ℤ))]
 variable [CompactSpace X.left] [QuasiSeparatedSpace X.left]
-variable [((etaleDerivedLowerShriek X P :
-    DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤
-      DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))).IsLeftAdjoint]
 
 namespace etaleDerivedUpperShriek
-
-/-- A torsion coefficient ring gives a uniform lower t-structure displacement for
-étale derived upper shriek associated to a finite-type separated morphism. -/
-theorem exists_mapsGE (hΛ : AddMonoid.IsTorsion Λ) :
-    ∃ N : ℕ, Functor.TStructure.MapsGE (etaleDerivedUpperShriek X Λ P) t t
-      (-(N : ℤ)) :=
-  sorry
-
-/-- A uniform lower t-structure displacement for étale derived upper shriek,
-expressed on each derived object and integer degree. -/
-theorem exists_isGE (hΛ : AddMonoid.IsTorsion Λ) :
-    ∃ N : ℕ, ∀ (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))
-      (a : ℤ),
-      IsGE K a →
-        IsGE ((etaleDerivedUpperShriek X Λ P).obj K) (a - N) :=
-  sorry
-
-/-- Étale derived upper shriek sends bounded-below derived objects to
-bounded-below derived objects over a torsion coefficient ring. -/
-theorem isBoundedBelow (hΛ : AddMonoid.IsTorsion Λ)
-    (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    DerivedCategory.IsBoundedBelow K →
-      DerivedCategory.IsBoundedBelow ((etaleDerivedUpperShriek X Λ P).obj K) :=
-  sorry
 
 end etaleDerivedUpperShriek
 

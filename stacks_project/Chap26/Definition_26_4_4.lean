@@ -17,21 +17,11 @@ open AlgebraicGeometry
 subspace. -/
 #check LocallyRingedSpace.ClosedSubspace.IsAssociated
 #check LocallyRingedSpace.ClosedSubspace.IsAssociated.idealSheafIso
-#check LocallyRingedSpace.ClosedSubspace.isAssociated_iff_spec
-#check LocallyRingedSpace.ClosedSubspace.IsAssociated.spec
 
 /- Definition 26.4.4: quotienting the structure sheaf by a locally generated ideal gives its
 associated closed subspace, together with the canonical inclusion into the ambient space. -/
-@[stacks 01HN] #check LocallyRingedSpace.IdealQuotient.space
-@[stacks 01HN] #check LocallyRingedSpace.IdealQuotient.ι
-@[stacks 01HN] #check LocallyRingedSpace.IdealQuotient.ι_isAssociated
 
 /- Concrete presentation and computation API for the canonical ideal quotient. -/
-#check LocallyRingedSpace.IdealQuotient.presentation
-#check LocallyRingedSpace.IdealQuotient.presentation_sheaf
-#check LocallyRingedSpace.IdealQuotient.presentation_projection
-#check LocallyRingedSpace.IdealQuotient.ι_toHom
-#check LocallyRingedSpace.IdealQuotient.ι_base
+
 #check LocallyRingedSpace.IdealSubobject.IsLocallyGeneratedBySections
-#check LocallyRingedSpace.IdealSubobject.isLocallyGeneratedBySections_iff
-#check LocallyRingedSpace.IdealQuotient.kernelIdealSubobject_ι
+

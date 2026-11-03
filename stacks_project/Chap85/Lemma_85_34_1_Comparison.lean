@@ -24,19 +24,3 @@ open AlgebraicGeometry.AlgebraicSpace
 open AlgebraicGeometry.AlgebraicSpace.Simplicial
 open CategoryTheory.SimplicialObject
 
-#check (AlgebraicGeometry.AlgebraicSpace.Simplicial.fppfEtaleRingedComparison :
-  ∀ {S : Scheme.{u}} (U : SimplicialObject (AlgebraicSpace S)),
-    RingedSite.ToposHom (fppfTotalRingedSite U) (etaleTotalRingedSite U))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Simplicial.spacesEtaleAugmentationRinged :
-  ∀ {S : Scheme.{u}} (U : SimplicialObject (AlgebraicSpace S))
-    {X : AlgebraicSpace S} (a : U ⟶ (Functor.const SimplexCategoryᵒᵖ).obj X),
-    RingedSite.ToposHom (etaleTotalRingedSite U) (spacesRingedSite X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Simplicial.spacesEtaleAugmentationRinged_structureSheafMap :
-  ∀ {S : Scheme.{u}} (U : SimplicialObject (AlgebraicSpace S))
-    {X : AlgebraicSpace S} (a : U ⟶ (Functor.const SimplexCategoryᵒᵖ).obj X),
-    (spacesRingedSite X).structureSheaf ⟶
-      ((augmentationFunctor U a).sheafPushforwardContinuous RingCat.{u}
-        (spacesEtaleTopology X) (spacesEtaleTotalTopology U)).obj
-          (etaleTotalRingedSite U).structureSheaf)

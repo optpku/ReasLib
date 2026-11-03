@@ -82,11 +82,6 @@ theorem UnitSeed.mk_spec (unitObj : C) (mul : tensorObj unitObj unitObj ≅ unit
     (tensorLeft unitObj).IsEquivalence ∧ (tensorRight unitObj).IsEquivalence :=
   ⟨rfl, rfl, leftEquivalence, rightEquivalence⟩
 
-/-- The triangle identity expressed using the inverse associator. -/
-theorem triangle_stacks (unit : Unit C) (X Y : C) :
-    (associator X unit.obj Y).inv ≫ whiskerRight (unit.rightUnitor.hom.app X) Y =
-      whiskerLeft X (unit.leftUnitor.hom.app Y) := sorry
-
 /-- An explicit equivalence property supplies fully faithful morphism preimages. -/
 private noncomputable def fullyFaithfulOf (functor : C ⥤ C)
     (equivalence : functor.IsEquivalence) : functor.FullyFaithful :=
@@ -103,36 +98,6 @@ private noncomputable def fullyFaithfulOf (functor : C ⥤ C)
     tensorObj X seed.obj ≅ X := by
   exact (fullyFaithfulOf (tensorRight seed.obj) seed.tensorRight_isEquivalence).preimageIso
     (associator X seed.obj seed.obj ≪≫ whiskerLeftIso X seed.mul)
-
-/-- The reconstructed left unitor components are natural in the object. -/
-theorem UnitSeed.leftUnitor_naturality (seed : UnitSeed C) {X Y : C} (morphism : X ⟶ Y) :
-    (tensorLeft seed.obj).map morphism ≫ (seed.leftUnitorIso Y).hom =
-      (seed.leftUnitorIso X).hom ≫ morphism := sorry
-
-/-- The reconstructed right unitor components are natural in the object. -/
-theorem UnitSeed.rightUnitor_naturality (seed : UnitSeed C) {X Y : C} (morphism : X ⟶ Y) :
-    (tensorRight seed.obj).map morphism ≫ (seed.rightUnitorIso Y).hom =
-      (seed.rightUnitorIso X).hom ≫ morphism := sorry
-
-/-- The natural left unitor recovered from a cancellable idempotent. -/
-noncomputable def UnitSeed.leftUnitor (seed : UnitSeed C) : tensorLeft seed.obj ≅ 𝟭 C :=
-  NatIso.ofComponents seed.leftUnitorIso seed.leftUnitor_naturality
-
-/-- The natural right unitor recovered from a cancellable idempotent. -/
-noncomputable def UnitSeed.rightUnitor (seed : UnitSeed C) : tensorRight seed.obj ≅ 𝟭 C :=
-  NatIso.ofComponents seed.rightUnitorIso seed.rightUnitor_naturality
-
-/-- Left tensoring the recovered left unitor gives the inverse associator
-followed by multiplication tensored on the right. -/
-theorem leftUnitor_char (seed : UnitSeed C) (X : C) :
-    (tensorLeft seed.obj).mapIso (seed.leftUnitor.app X) =
-      (associator seed.obj seed.obj X).symm ≪≫ whiskerRightIso seed.mul X := sorry
-
-/-- Right tensoring the recovered right unitor gives the associator
-followed by multiplication tensored on the left. -/
-theorem rightUnitor_char (seed : UnitSeed C) (X : C) :
-    (tensorRight seed.obj).mapIso (seed.rightUnitor.app X) =
-      associator X seed.obj seed.obj ≪≫ whiskerLeftIso X seed.mul := sorry
 
 /-- A unit gives a cancellable idempotent whose multiplication is its right unitor
 evaluated at the unit object. -/
@@ -151,12 +116,6 @@ end CategoryTheory.SemigroupalCategory
 
 open CategoryTheory CategoryTheory.SemigroupalCategory
 
-/-- The reconstructed left and right unitors satisfy the triangle identity. -/
-theorem CategoryTheory.SemigroupalCategory.Unit.ofSeed_triangle
-    {C : Type u} [Category.{v} C] [SemigroupalCategory C] (seed : UnitSeed C) (X Y : C) :
-    (associator X seed.obj Y).hom ≫ whiskerLeft X (seed.leftUnitor.hom.app Y) =
-      whiskerRight (seed.rightUnitor.hom.app X) Y := sorry
-
 namespace CategoryTheory.SemigroupalCategory
 
 variable {C : Type u} [Category.{v} C]
@@ -164,45 +123,6 @@ variable {C : Type u} [Category.{v} C]
 section
 
 variable [SemigroupalCategory C]
-
-/-- A cancellable idempotent gives a unit with the reconstructed natural unitors. -/
-noncomputable def Unit.ofSeed (seed : UnitSeed C) : Unit C where
-  obj := seed.obj
-  leftUnitor := seed.leftUnitor
-  rightUnitor := seed.rightUnitor
-  triangle := Unit.ofSeed_triangle seed
-
-/-- Reconstructing a unit from a cancellable idempotent preserves the object. -/
-theorem Unit.ofSeed_obj (seed : UnitSeed C) : (Unit.ofSeed seed).obj = seed.obj := rfl
-
-/-- Reconstructing the unit associated to a unit's cancellable idempotent recovers that unit. -/
-theorem Unit.ofSeed_ofUnit (unit : Unit C) : Unit.ofSeed (UnitSeed.ofUnit unit) = unit := sorry
-
-/-- Taking the cancellable idempotent of a reconstructed unit recovers its object
-and specified multiplication. -/
-theorem UnitSeed.ofUnit_ofSeed (seed : UnitSeed C) : UnitSeed.ofUnit (Unit.ofSeed seed) = seed :=
-  sorry
-
-/-- Units correspond bijectively to cancellable idempotents with specified multiplication. -/
-noncomputable def unitEquiv (C : Type u) [Category.{v} C] [SemigroupalCategory C] :
-    Unit C ≃ UnitSeed C where
-  toFun := UnitSeed.ofUnit
-  invFun := Unit.ofSeed
-  left_inv := Unit.ofSeed_ofUnit
-  right_inv := UnitSeed.ofUnit_ofSeed
-
-/-- The forward correspondence takes a unit to its cancellable idempotent. -/
-theorem unitEquiv_apply (unit : Unit C) : unitEquiv C unit = UnitSeed.ofUnit unit := rfl
-
-/-- The inverse correspondence reconstructs a unit from a cancellable idempotent. -/
-theorem unitEquiv_symm_apply (seed : UnitSeed C) :
-    (unitEquiv C).symm seed = Unit.ofSeed seed := rfl
-
-/-- The correspondence preserves the object in the forward direction. -/
-theorem unitEquiv_obj (unit : Unit C) : (unitEquiv C unit).obj = unit.obj := rfl
-
-/-- The correspondence preserves the object in the inverse direction. -/
-theorem unitEquiv_symm_obj (seed : UnitSeed C) : ((unitEquiv C).symm seed).obj = seed.obj := rfl
 
 end
 

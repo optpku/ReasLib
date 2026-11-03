@@ -18,10 +18,3 @@ covering conditions of Lemma 38.34.1. -/
   ∀ {T : AlgebraicGeometry.Scheme.{u}} {ι : Type v},
     (ι → CategoryTheory.Over T) → Prop)
 
-#check (AlgebraicGeometry.Scheme.hCovering_iff :
-  ∀ {T : AlgebraicGeometry.Scheme.{u}} {ι : Type v}
-    (family : ι → CategoryTheory.Over T),
-    AlgebraicGeometry.Scheme.HCovering family ↔
-      (∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (family i).hom) ∧
-        AlgebraicGeometry.PhCovering
-          (fun i ↦ (family i).left) (fun i ↦ (family i).hom))

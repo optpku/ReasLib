@@ -70,17 +70,9 @@ def of (K : Type u) [Field K] [IsAlgClosed K]
   toFieldValuedPoint := FieldValuedPoint.of K s
   isAlgClosed := inferInstance
 
-/-- The morphism of a geometric point constructed by `of` is the supplied morphism. -/
-theorem of_hom (K : Type u) [Field K] [IsAlgClosed K]
-    (s : Spec (.of K) ⟶ S) : (of K s).hom = s := sorry
-
 /-- The image in `S` of the distinguished point of a geometric point. -/
 @[reducible] def image (s : GeometricPoint S) : S :=
   s.hom default
-
-/-- The image of a geometric point is defined by evaluating its scheme morphism at the unique
-point of the spectrum of its field. -/
-theorem image_def (s : GeometricPoint S) : s.image = s.hom default := sorry
 
 /-- The étale neighborhoods of a geometric point, represented by the category of elements of
 the lift functor over its scheme morphism. -/
@@ -96,20 +88,11 @@ abbrev toEtale {s : GeometricPoint S} (U : EtaleNeighborhood s) : S.Etale := U.1
 abbrev lift {s : GeometricPoint S} (U : EtaleNeighborhood s) :
     Spec (.of s.toFieldValuedPoint.K) ⟶ U.toEtale.left := U.2.left
 
-/-- The chosen lift of a geometric point commutes with the étale structure morphism. -/
-theorem lift_fac {s : GeometricPoint S} (U : EtaleNeighborhood s) :
-    U.lift ≫ U.toEtale.hom = s.hom := sorry
-
 /-- Construct an étale neighborhood from an étale scheme and a lift of the geometric point. -/
 def of {s : GeometricPoint S} (U : S.Etale)
     (u : Spec (.of s.toFieldValuedPoint.K) ⟶ U.left)
     (hu : u ≫ U.hom = s.hom) : EtaleNeighborhood s :=
   Functor.elementsMk _ U (Over.homMk u hu)
-
-/-- The chosen lift of the neighborhood constructed by `of` is the supplied lift. -/
-theorem of_lift {s : GeometricPoint S} (U : S.Etale)
-    (u : Spec (.of s.toFieldValuedPoint.K) ⟶ U.left)
-    (hu : u ≫ U.hom = s.hom) : (of U u hu).lift = u := sorry
 
 /-- A morphism of étale neighborhoods is a morphism in the category of elements, hence an
 `S`-morphism preserving the chosen lifts. -/
@@ -125,14 +108,6 @@ abbrev toEtaleHom {s : GeometricPoint S} {V U : EtaleNeighborhood s}
 abbrev schemeHom {s : GeometricPoint S} {V U : EtaleNeighborhood s}
     (f : Hom V U) : V.toEtale.left ⟶ U.toEtale.left := f.toEtaleHom.left
 
-/-- A morphism of étale neighborhoods preserves the selected lifts. -/
-theorem lift_fac {s : GeometricPoint S} {V U : EtaleNeighborhood s} (f : Hom V U) :
-    V.lift ≫ f.schemeHom = U.lift := sorry
-
-/-- The underlying scheme map of a morphism of étale neighborhoods is an `S`-morphism. -/
-theorem over_fac {s : GeometricPoint S} {V U : EtaleNeighborhood s} (f : Hom V U) :
-    f.schemeHom ≫ U.toEtale.hom = V.toEtale.hom := sorry
-
 /-- Construct a morphism of étale neighborhoods from an étale morphism preserving the selected
 lifts. -/
 def of {s : GeometricPoint S} {V U : EtaleNeighborhood s}
@@ -140,12 +115,6 @@ def of {s : GeometricPoint S} {V U : EtaleNeighborhood s}
   CategoryOfElements.homMk V U f (by
     apply Over.OverMorphism.ext
     exact hf)
-
-/-- The underlying scheme map of the neighborhood morphism constructed by `of` is the supplied
-étale morphism. -/
-theorem of_schemeHom {s : GeometricPoint S} {V U : EtaleNeighborhood s}
-    (f : V.toEtale ⟶ U.toEtale) (hf : V.lift ≫ f.left = U.lift) :
-    (of f hf).schemeHom = f.left := sorry
 
 end Hom
 

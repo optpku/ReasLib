@@ -31,22 +31,6 @@ variable {J : GrothendieckTopology C} {pX : X ⥤ C} {pY : Y ⥤ C}
 
 namespace IsGerbe
 
-/-- A based equivalence transports the gerbe condition from its source projection to its target
-projection. -/
-@[stacks 06P0 "forward"]
-theorem of_isEquivalence
-    (F : BasedCategory.ofFunctor pX ⥤ᵇ BasedCategory.ofFunctor pY)
-    (hF : F.IsEquivalence) (hX : IsGerbe J pX) :
-    IsGerbe J pY := sorry
-
-/-- Lemma 8.11.2 (tag 06P0): the gerbe condition is invariant under equivalence over the base
-category. -/
-@[stacks 06P0]
-theorem iff_of_isEquivalence
-    (F : BasedCategory.ofFunctor pX ⥤ᵇ BasedCategory.ofFunctor pY)
-    (hF : F.IsEquivalence) :
-    IsGerbe J pX ↔ IsGerbe J pY := sorry
-
 end IsGerbe
 
 end CategoryTheory

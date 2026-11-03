@@ -31,14 +31,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
-/-- A perfect object of `D(𝒪_W)` on a quasi-compact open subspace of a quasi-compact
-quasi-separated algebraic space is a direct summand of the restriction of a perfect
-object of `D(𝒪_X)`. -/
-theorem exists_retract_extension_of_isPerfect {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X] (W : OpenSubspace X)
-    [IsQuasiCompact W.X] (P : ModuleDerived W.X) (hP : ModuleDerived.IsPerfect P) :
-    ∃ R : ModuleDerived X,
-      ModuleDerived.IsPerfect R ∧
-        Nonempty (Retract P ((ModuleDerived.pullback W.ι).obj R)) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

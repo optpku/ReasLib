@@ -30,18 +30,11 @@ namespace CategoryTheory.Limits
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Finite coproducts and colimits of sequential diagrams provide all countable coproducts. -/
-@[stacks 0949 "countable coproducts from sequential colimits"]
-theorem hasCountableCoproducts_of_sequentialColimits
-    [HasFiniteCoproducts C] [HasColimitsOfShape ℕ C] :
-    HasCountableCoproducts C := sorry
-
 namespace CountableFromSequential
 
 -- This existing theorem is an instance only when the scope is explicitly
 -- activated; registering it globally would create a search cycle with the
 -- standard implication from countable to finite coproducts.
-attribute [scoped instance] hasCountableCoproducts_of_sequentialColimits
 
 end CountableFromSequential
 

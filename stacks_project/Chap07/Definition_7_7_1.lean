@@ -26,6 +26,3 @@ axioms; the condition itself needs no other site axioms. -/
 @[stacks 00VM]
 #check (CategoryTheory.Precoverage.IsSheafOfTypes J P : Prop)
 
-#check (CategoryTheory.Precoverage.isSheafOfTypes_iff_isSheafFor J P :
-  CategoryTheory.Precoverage.IsSheafOfTypes J P ↔
-    ∀ {B : C} (R : Presieve B), R ∈ J B → R.IsSheafFor P)

@@ -26,17 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.QCoh
 
-/-- The coherator from all module sheaves on a scheme to quasicoherent module sheaves. -/
-noncomputable def coherator (X : Scheme.{u}) : X.Modules ⥤ QCoh X :=
-  (inclusion X).rightAdjoint
-
-/-- Quasicoherent inclusion is left adjoint to the coherator. -/
-noncomputable def coheratorAdjunction (X : Scheme.{u}) :
-    inclusion X ⊣ coherator X :=
-  Adjunction.ofIsLeftAdjoint (inclusion X)
-
-/-- The coherator is additive. -/
-instance coherator.additive (X : Scheme.{u}) : (coherator X).Additive :=
-  (coheratorAdjunction X).right_adjoint_additive
-
 end AlgebraicGeometry.Scheme.QCoh

@@ -31,16 +31,4 @@ namespace TopCat.Counterexample.DiscreteTwoPoint
 noncomputable def pushforward : space.Sheaf Type ⥤ point.Sheaf Type :=
   TopCat.Sheaf.pushforward Type collapse
 
-/-- Example 7.41.3 (1) (04D8): direct image along the discrete two-point
-collapse does not preserve coequalizers. -/
-@[stacks 04D8 "(1)"]
-theorem not_preservesCoequalizers :
-    ¬ PreservesColimitsOfShape WalkingParallelPair pushforward := sorry
-
-/-- Example 7.41.3 (2) (04D8): direct image along the discrete two-point
-collapse does not preserve pushouts. -/
-@[stacks 04D8 "(2)"]
-theorem not_preservesPushouts :
-    ¬ PreservesColimitsOfShape WalkingSpan pushforward := sorry
-
 end TopCat.Counterexample.DiscreteTwoPoint

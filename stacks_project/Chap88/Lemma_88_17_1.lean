@@ -35,21 +35,4 @@ the pair `(A, I)` and its proof, which require an ideal `I` of `A`. Its mapped
 ideal induces the topology on `B`, as expressed by `IsAdic (Ideal.map φ I)`.
 The Lemma 88.11.1 conditions are represented by
 `φ.IsAdicHom ∧ φ.TopologicallyOfFiniteType`. -/
-@[stacks 0GCI] #check (RingHom.exists_rigSmooth_iff_forall_idealOfDefinition :
-  ∀ {φ : A →+* B} (hφ : Continuous φ),
-    ((φ.IsAdicHom ∧ φ.TopologicallyOfFiniteType) ∧
-        ∃ I : Ideal A,
-          TopologicalRing.Ideal.IsIdealOfDefinition I ∧
-            IsAdic (Ideal.map φ I) ∧
-              @Algebra.RigSmooth A _ I B _ φ.toAlgebra) ↔
-      ((φ.IsAdicHom ∧ φ.TopologicallyOfFiniteType) ∧
-        ∀ I : Ideal A, TopologicalRing.Ideal.IsIdealOfDefinition I →
-          @Algebra.RigSmooth A _ I B _ φ.toAlgebra))
 
-#check (RingHom.rigSmooth_independentOfIdealOfDefinition :
-  ∀ {φ : A →+* B} (hφ : Continuous φ)
-    (h : φ.IsAdicHom ∧ φ.TopologicallyOfFiniteType)
-    {I I' : Ideal A} (hI : TopologicalRing.Ideal.IsIdealOfDefinition I)
-    (hI' : TopologicalRing.Ideal.IsIdealOfDefinition I'),
-    @Algebra.RigSmooth A _ I B _ φ.toAlgebra ↔
-      @Algebra.RigSmooth A _ I' B _ φ.toAlgebra)

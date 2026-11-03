@@ -39,17 +39,4 @@ structure InjectiveCoseparator where
 
 attribute [instance] InjectiveCoseparator.injective
 
-/-- A complete abelian category with enough injectives and a separator admits an injective
-coseparator. -/
-@[stacks 01DQ "existence from a separator"]
-theorem nonempty_injectiveCoseparator [Abelian C] [HasLimits C] [EnoughInjectives C]
-    (G : C) (hG : IsSeparator G) :
-    Nonempty (InjectiveCoseparator C) := sorry
-
-/-- A complete abelian category with enough injectives and a chosen separator admits an
-injective coseparator. -/
-theorem nonempty_injectiveCoseparator_of_hasSeparator [Abelian C] [HasLimits C]
-    [EnoughInjectives C] [HasSeparator C] :
-    Nonempty (InjectiveCoseparator C) := sorry
-
 end CategoryTheory

@@ -24,9 +24,3 @@ it satisfies a monic equation with coefficients in the prescribed powers. -/
 @[stacks 00H2]
 #check @RingHom.IsIntegralOverIdeal
 
-@[stacks 00H2 "monotonicity in the ideal"]
-#check @RingHom.IsIntegralOverIdeal.mono
-@[stacks 00H2 "top ideal specialization"]
-#check @RingHom.isIntegralOverIdeal_top_iff
-@[stacks 00H2 "bottom ideal specialization"]
-#check @RingHom.isIntegralOverIdeal_bot_iff

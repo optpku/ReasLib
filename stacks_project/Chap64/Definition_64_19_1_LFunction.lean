@@ -39,28 +39,11 @@ variable [∀ {X Y : Scheme.{u}} (f : X ⟶ Y) (F : Y.Etaleᵒᵖ ⥤ ModuleCat.
 variable [∀ {Y : Scheme.{u}},
     (Y.smallEtaleTopology.W (A := ModuleCat.{u} Λ)).IsMonoidal]
 
-#check (AlgebraicGeometry.SchemeOverField.lFunction :
-  ∀ (X : SchemeOverField k) [Scheme.Hom.FiniteType X.hom],
-    Nat.Coprime (Nat.card Λ) p →
-    (F : Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) →
-    Sheaf.IsConstructibleEtaleModule
-      (fun {Y} f ↦ (Sheaf.smallEtaleInverseImage f (ModuleCat.{u} Λ)).obj)
-      (fun {Y} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G) F →
-    [IsFlat F] → PowerSeries Λ)
-
 variable [∀ {Y : Scheme.{u}} (U : Y.Etale),
     Abelian (Sheaf (Y.smallEtaleTopology.over U) (ModuleCat.{u} Λ))]
 variable [∀ {Y : Scheme.{u}} (U : Y.Etale),
     HasDerivedCategory (Sheaf (Y.smallEtaleTopology.over U) (ModuleCat.{u} Λ))]
 variable [∀ {Y : Scheme.{u}} (U : Y.Etale),
     ((Y.smallEtaleTopology.over U).W (A := ModuleCat.{u} Λ)).IsMonoidal]
-
-#check (AlgebraicGeometry.SchemeOverField.lFunctionDerived :
-  ∀ (X : SchemeOverField k) [Scheme.Hom.FiniteType X.hom],
-    Nat.Coprime (Nat.card Λ) p →
-    (K : Scheme.Etale.Derived.ConstructibleTorFinite X.left Λ) →
-    (∀ x : closedPoints X.left,
-      DerivedCategory.IsPerfect (geometricDerivedStalkClosed K.obj x)) →
-    PowerSeries Λ)
 
 end AlgebraicGeometry.SchemeOverField

@@ -15,15 +15,4 @@ open AlgebraicGeometry.IsBlowup
 open AlgebraicGeometry.IsBlowup.DeRham
 
 /- Compatibility check for the canonical blowup comparison. -/
-#check
-  (@AlgebraicGeometry.IsBlowup.DeRham.toBlowup :
-    ∀ {S X X' : Scheme} (f : X ⟶ S) (I : X.IdealSheafData) (b : X' ⟶ X)
-      [IsBlowup b I]
-      [Functor.HasRightDerivedFunctor
-        (modulePushforwardToDerived
-          (coefficientHom (relativeStructureSquare f I b)))
-        (ModuleQis (RingedSpace.DeRham.coefficientSite (b ≫ f).toLRSHom.toShHom))],
-      Scheme.DeRham.DerivedPushforward.derivedComplex f ⟶
-        (modulePushforwardDerived
-          (coefficientHom (relativeStructureSquare f I b))).obj
-          (Scheme.DeRham.DerivedPushforward.derivedComplex (b ≫ f)))
+

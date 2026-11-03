@@ -30,20 +30,6 @@ variable {J : GrothendieckTopology C}
 
 namespace StackOver.Groupoids.TwoFibreProduct
 
-variable
-  {S : StackOver.Groupoids.{u, v, max w (max u (max v vB)), max v vB} J}
-  {S₁ S₂ : StackOver.Setoids.{u, v, max w (max u (max v vB)), max v vB} J}
-
-/-- Lemma 8.6.8 (tag 05UJ): the ambient groupoid two-fibre product of two setoid-stack
-sources is a stack in setoids. This is the source-facing specialization bridge for the
-generic `isStackInSetoids_of_left` closure theorem; the generic theorem owns the proof. -/
-@[stacks 05UJ]
-theorem isStackInSetoids_of_sources
-    (F₁ : S₁.toGroupoids ⟶ S)
-    (F₂ : S₂.toGroupoids ⟶ S) :
-    IsStack.InSetoids J
-      (StackOver.Groupoids.TwoFibreProduct.apex F₁ F₂).p := sorry
-
 end StackOver.Groupoids.TwoFibreProduct
 
 end CategoryTheory

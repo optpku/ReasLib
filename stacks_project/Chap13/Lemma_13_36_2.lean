@@ -20,7 +20,6 @@ open scoped CategoryTheory.ObjectProperty.GeneratedNotation
 @[stacks 0ATG] #check @CategoryTheory.ObjectProperty.triangEnvelope
 #check @CategoryTheory.ObjectProperty.Generated.property
 #check @CategoryTheory.ObjectProperty.Generated.Property.eq_triangEnvelope
-#check @CategoryTheory.ObjectProperty.Generated.Property.eq_iSup_stage
-#check @CategoryTheory.ObjectProperty.Generated.Property.mem_iff
+
 #check @CategoryTheory.ObjectProperty.Generated.Property.le_iff
 #check @CategoryTheory.ObjectProperty.Generated.Property.le_of_mem

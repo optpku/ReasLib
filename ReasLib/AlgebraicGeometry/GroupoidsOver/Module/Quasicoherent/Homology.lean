@@ -23,22 +23,4 @@ namespace AlgebraicGeometry.GroupoidsOver.QCoh
 
 variable {S : Scheme.{u}}
 
-/-- The canonical functor from quasi-coherent modules to modules on an associated
-site preserves zero morphisms. -/
-instance toAssociatedModules_preservesZeroMorphisms
-    (X : GroupoidsOver S) (τ : StandardTopology) :
-    (toAssociatedModules X τ).PreservesZeroMorphisms := sorry
-
-/-- The homology of a short complex of quasi-coherent modules, computed in the
-category of modules on the associated `τ`-site. -/
-def associatedHomology (X : GroupoidsOver S) (τ : StandardTopology)
-    (sc : ShortComplex (QCoh X)) : associatedModules X τ :=
-  (sc.map (toAssociatedModules X τ)).homology
-
-/-- Associated homology is the homology of the short complex obtained by applying
-the canonical associated-module functor. -/
-theorem associatedHomology_eq (X : GroupoidsOver S) (τ : StandardTopology)
-    (sc : ShortComplex (QCoh X)) :
-    associatedHomology X τ sc = (sc.map (toAssociatedModules X τ)).homology := rfl
-
 end AlgebraicGeometry.GroupoidsOver.QCoh

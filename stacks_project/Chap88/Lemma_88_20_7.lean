@@ -19,9 +19,4 @@ universe u
 morphisms of locally Noetherian formal algebraic spaces over `S`. If `g ∘ f`
 and `g` are rig-étale, then so is `f`. In Lean composition this is: if
 `f ≫ g` and `g` are rig-étale, then so is `f`. -/
-@[stacks 0GD3] #check (AlgebraicGeometry.FormalAlgebraicSpace.RigEtale.of_comp :
-  ∀ {S : Scheme.{u}} {X Y Z : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    [IsFormalAlgebraicSpace Z]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsLocallyNoetherian Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [RigEtale (f ≫ g)] [RigEtale g], RigEtale f)
+

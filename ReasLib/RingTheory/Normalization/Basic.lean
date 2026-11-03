@@ -36,21 +36,9 @@ abbrev normalizationRing : Subalgebra R (Localization.totalQuotientRing R) :=
 abbrev quotient : Type u :=
   normalizationRing R ⧸ (Algebra.linearMap R (normalizationRing R)).range
 
-/-- Compute the normalization quotient as the quotient of the integral closure in the total
-quotient ring by the image of `R`. -/
-@[simp]
-theorem quotient_def :
-    quotient R =
-      (normalizationRing R ⧸ (Algebra.linearMap R (normalizationRing R)).range) := sorry
-
 /-- The length of the normalization quotient of a commutative ring. This invariant is defined
 without hypotheses that ensure finiteness or give it a geometric interpretation. -/
 @[stacks 0C3T]
 noncomputable abbrev deltaInvariant : ℕ∞ := Module.length R (quotient R)
-
-/-- Compute the normalization `δ`-invariant as the length of the normalization quotient. -/
-@[simp]
-theorem deltaInvariant_def :
-    deltaInvariant R = Module.length R (quotient R) := sorry
 
 end Normalization

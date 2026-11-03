@@ -14,9 +14,4 @@ namespace CategoryTheory
 
 universe u v w
 
-/-- The category of sheaves is the full subcategory of presheaves satisfying the sheaf condition. -/
-theorem sheaf_eq_fullSubcategory {C : Type u} [Category.{v} C]
-    (J : GrothendieckTopology C) (A : Type w) [Category A] :
-    Sheaf J A = ObjectProperty.FullSubcategory (Presheaf.IsSheaf J (A := A)) := sorry
-
 end CategoryTheory

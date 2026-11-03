@@ -26,14 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The residue-field map of the inclusion of an open scheme subspace is an
-isomorphism when the ambient algebraic space is quasi-separated and locally of
-finite type over a quasi-separated algebraic space. -/
-theorem isIso_residueFieldHom_of_isScheme_openSubspace {S : Scheme.{u}}
-    {B X : AlgebraicSpace S} [IsQuasiSeparated B] (f : X ⟶ B)
-    [QuasiSeparated f] [LocallyOfFiniteType f] [IsDecent X]
-    (U : OpenSubspace X) [IsScheme U.X] [IsDecent U.X] (y : Points U.X) :
-    IsIso (Hom.residueFieldMap U.ι y) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

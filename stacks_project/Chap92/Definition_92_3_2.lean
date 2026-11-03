@@ -15,13 +15,4 @@ universe u
 the complex of `B`-modules associated to the simplicial `B`-module
 `Ω_{P_•/A} ⊗_{P_•, ε} B`, where `ε : P_• ⟶ B` is the standard resolution of `B`
 over `A`. -/
-@[stacks 08PN]
-#check (RingHom.cotangentComplex :
-  ∀ {R S : Type u} [CommRing R] [CommRing S],
-    (R →+* S) → CochainComplex (ModuleCat.{u} S) ℤ)
 
-#check Algebra.cotangentComplex
-#check CategoryTheory.CommRingCat.Under.CotangentComplex.obj
-#check CategoryTheory.CommRingCat.Under.CotangentComplex.simplicialModule
-#check CategoryTheory.CommRingCat.Under.CotangentComplex.obj_X
-#check CategoryTheory.CommRingCat.Under.CotangentComplex.isZero_obj_X_of_pos

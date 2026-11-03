@@ -29,16 +29,3 @@ noncomputable section
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.HasProperSupportOver :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (F : X.Modules), Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.hasProperSupportOver_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType],
-    Modules.HasProperSupportOver f F ↔
-      Proper ((Modules.schemeTheoreticSupport F).ι ≫ f))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.coherentProperSupportCompletionFunctor :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (I : IdealSubobject X)
-    [IsNoetherian X] [LocallyOfFiniteType f] [IsQuasiCoherent I],
-    Modules.CoherentProperSupportOver f ⥤ Modules.CoherentFormalProperSupportOver f I)

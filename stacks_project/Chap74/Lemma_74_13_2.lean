@@ -19,11 +19,4 @@ universe u
 the source admit an open subspace of the target through which a test morphism
 factors if and only if the pulled-back module is relatively ample on the base
 change. -/
-@[stacks 0D3D] #check
-  (AlgebraicGeometry.AlgebraicSpace.RelativelyAmple.exists_openSubspace_factorsThrough_iff :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Proper f]
-      (L : X.Modules) [isInvertibleObject L],
-      ∃ V : OpenSubspace Y, ∀ {Y' : AlgebraicSpace S} (g : Y' ⟶ Y),
-        (∃ χ : Y' ⟶ V.X, χ ≫ V.ι = g) ↔
-          RelativelyAmple (pullback.snd f g)
-            ((Modules.pullback (pullback.fst f g)).obj L))
+

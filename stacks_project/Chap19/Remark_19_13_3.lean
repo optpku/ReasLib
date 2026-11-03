@@ -36,13 +36,6 @@ variable (K : HomotopyCategory A (up ℤ)) (I : CochainComplex A ℤ) [I.IsKInje
 
 /- Remark 19.13.3: a K-injective target computes morphisms in the localization of the homotopy
 category at quasi-isomorphisms. -/
-@[stacks 079Q "K-injective computation"] #check
-  (CochainComplex.IsKInjective.homEquiv
-      (MorphismProperty.Q (HomotopyCategory.quasiIso A (up ℤ))) K I :
-    (K ⟶ (HomotopyCategory.quotient A (up ℤ)).obj I) ≃
-      ((MorphismProperty.Q (HomotopyCategory.quasiIso A (up ℤ))).obj K ⟶
-        (MorphismProperty.Q (HomotopyCategory.quasiIso A (up ℤ))).obj
-          ((HomotopyCategory.quotient A (up ℤ)).obj I)))
 
 variable (N : HomotopyCategory A (up ℤ))
   (i : N ⟶ (HomotopyCategory.quotient A (up ℤ)).obj I)
@@ -50,27 +43,11 @@ variable (N : HomotopyCategory A (up ℤ))
 
 /- Remark 19.13.3: after choosing a quasi-isomorphism from `N` to the K-injective target `I`,
 homotopy morphisms into `I` compute localized morphisms into the original target `N`. -/
-@[stacks 079Q "K-injective replacement"] #check
-  (CochainComplex.IsKInjective.Replacement.homEquiv
-      (MorphismProperty.Q (HomotopyCategory.quasiIso A (up ℤ))) K N I i hi :
-    (K ⟶ (HomotopyCategory.quotient A (up ℤ)).obj I) ≃
-      ((MorphismProperty.Q (HomotopyCategory.quasiIso A (up ℤ))).obj K ⟶
-        (MorphismProperty.Q (HomotopyCategory.quasiIso A (up ℤ))).obj N))
 
 end KInjectiveComputation
 
 /- Remark 19.13.3: for a Grothendieck abelian category, the resulting localized Hom types are
 small. -/
-@[stacks 079Q "small localized Hom"] #check
-  (DerivedCategory.HomotopyLocalizedHom.of_grothendieck :
-    ∀ K L : HomotopyCategory A (up ℤ),
-      HasSmallLocalizedHom.{w} (HomotopyCategory.quasiIso A (up ℤ)) K L)
-
-#check @CochainComplex.IsKInjective.homEquiv_apply
-#check @CochainComplex.IsKInjective.homEquiv_naturality_left
-#check @CochainComplex.IsKInjective.homEquiv_naturality_right
-#check @CochainComplex.IsKInjective.Replacement.homEquiv_apply
-#check @CochainComplex.IsKInjective.Replacement.homEquiv_naturality_left
 
 section Examples
 

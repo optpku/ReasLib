@@ -32,12 +32,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
-/-- Positive-degree higher direct images of a quasi-coherent module along an affine morphism of
-algebraic spaces vanish. -/
-theorem higherDirectImage_isZero_of_affine (f : X ⟶ Y) [Affine f]
-    [Abelian X.Modules] [Abelian Y.Modules] [HasInjectiveResolutions X.Modules]
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent] (i : ℕ) (hi : 0 < i) :
-    IsZero (higherDirectImage f ℱ i) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

@@ -27,9 +27,6 @@ variable [Functor.IsFibered.InGroupoids S₀.p]
 /- Lemma 4.35.7 (1): the pseudo-pullback projection of categories fibred in groupoids is again
 fibred in groupoids. The reusable instance is
 `BasedCategory.PseudoPullback.Projection.inGroupoids`. -/
-@[stacks 0041 "(1)"]
-#check (BasedCategory.PseudoPullback.Projection.inGroupoids F₀ G₀ :
-  Functor.IsFibered.InGroupoids (BasedCategory.PseudoPullback F₀ G₀).p)
 
 namespace FiberedCategoryOver.Groupoids
 
@@ -38,9 +35,6 @@ variable (F : X ⟶ S) (G : Y ⟶ S)
 
 /- Lemma 4.35.7 (2): the shared cone on the explicit two-fibre product is a bicategorical
 two-fibre product in categories fibred in groupoids over `C`. -/
-@[stacks 0041 "(2)"]
-#check (CategoryTheory.TwoFibreProduct.cone.isBilimit F G :
-  (CategoryTheory.TwoFibreProduct.cone F G).IsBilimit)
 
 end FiberedCategoryOver.Groupoids
 

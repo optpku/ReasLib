@@ -36,34 +36,4 @@ variable (Λ k : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
   [Module.Finite Λ k]
 variable (X : Scheme.{u}) (hX : X ⟶ Spec (CommRingCat.of k))
 
-/-- The functor sending an Artinian local algebra to the isomorphism classes of
-deformations of a scheme over that algebra. -/
-abbrev isoClassFunctor : ArtinianLocalAlgCat Λ k ⥤ Type (u + 1) :=
-  fiberIsoClassFunctor (deformationForget Λ k X hX)
-
-/-- Over a classical complete local base, the functor of isomorphism classes of
-deformations of a proper scheme has a hull: a smooth transformation from a
-prorepresentable functor that is bijective on dual-number points. -/
-theorem isoClassFunctor_exists_isHull [IsProper hX] [ArtinianLocalAlgCat.IsClassical Λ k] :
-    ∃ R : CompleteLocalAlgCat Λ k,
-      ∃ η : CompleteLocalAlgCat.restrictedCoyoneda R ⋙ uliftFunctor.{u + 1, u} ⟶
-          isoClassFunctor Λ k X hX,
-        NatTrans.IsSmooth η ∧
-          Function.Bijective (η.app (ArtinianLocalAlgCat.dualNumber Λ k)) :=
-  sorry
-
-/-- Over a classical complete local base, the functor of isomorphism classes of
-deformations of a proper scheme is prorepresentable if the scheme has vanishing
-global derivations over the residue field. -/
-theorem isoClassFunctor_isProrepresentable [IsProper hX]
-    [ArtinianLocalAlgCat.IsClassical Λ k]
-    (h_der : Subsingleton
-      (AlgebraicGeometry.RingedSpace.Hom.derivations hX.toShHom
-        (SheafOfModules.unit X.toRingedSpace.ringCatSheaf))) :
-    ∃ R : CompleteLocalAlgCat Λ k,
-      Nonempty
-        ((CompleteLocalAlgCat.restrictedCoyoneda R ⋙ uliftFunctor.{u + 1, u}) ≅
-          isoClassFunctor Λ k X hX) :=
-  sorry
-
 end FlatSchemeCat

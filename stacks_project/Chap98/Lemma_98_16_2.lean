@@ -20,18 +20,5 @@ open Scheme.Over
 over a locally Noetherian scheme with G-ring stalks at finite-type points is an
 algebraic space if it admits a monomorphism into an algebraic space locally of
 finite type over the base. -/
-@[stacks 07Y2] #check (AlgebraicGeometry.AlgebraicSpace.IsAlgebraicSpace.of_mono :
-    ∀ {S : Scheme.{u}} [IsLocallyNoetherian S]
-    {F : (Over S)ᵒᵖ ⥤ Type u} {G : AlgebraicSpace S}
-    (a : F ⟶ G.functorOfPoints) [Mono a]
-    [LocallyOfFiniteType (SchemeRealization.toBase G)]
-    (h0 : Presheaf.IsSheaf (Scheme.etaleTopology.over S) F)
-    (h1 : PreservesDirectedAffineLimits S F)
-    (hRS : GroupoidsOver.HasRimSchlessinger (toGroupoidsOver F))
-    (h_eff : ∀ ξ : GroupoidsOver.FormalObject (toGroupoidsOver F),
-      GroupoidsOver.FormalObject.IsEffective ξ)
-    (h_open : GroupoidsOver.OpennessOfVersality (toGroupoidsOver F))
-    (hG : ∀ s : S, IsFiniteTypePoint s → IsGRing (S.presheaf.stalk s)),
-    IsAlgebraicSpace F)
 
 end AlgebraicGeometry.AlgebraicSpace

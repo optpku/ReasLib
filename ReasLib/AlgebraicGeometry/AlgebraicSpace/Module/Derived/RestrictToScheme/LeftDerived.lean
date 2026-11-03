@@ -28,33 +28,11 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Restriction of modules from `ofOver U` to the underlying scheme is additive. -/
-instance instAdditive_restrictToScheme {S : Scheme.{u}} (U : Over S) :
-    (Modules.restrictToScheme U).Additive :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace
 
 namespace AlgebraicGeometry.AlgebraicSpace.ModuleDerived
 
 variable {S : Scheme.{u}}
-
-/-- Derived restriction of `D(𝒪_{ofOver U})` to the Zariski derived category of the
-underlying scheme. -/
-def restrictToSchemeDerived (U : Over S)
-    [(Functor.Homotopy.toDerived (Modules.restrictToScheme U)).HasLeftDerivedFunctor
-      (HomotopyCategory.quasiIso (Modules (ofOver U)) (ComplexShape.up ℤ))] :
-    ModuleDerived (ofOver U) ⥤ DerivedCategory U.left.Modules :=
-  Functor.LeftDerived.Homotopy.functor (Modules.restrictToScheme U)
-
-/-- Derived restriction to the underlying scheme is the total left derived functor of
-`Modules.restrictToScheme`. -/
-theorem restrictToSchemeDerived_eq (U : Over S)
-    [(Functor.Homotopy.toDerived (Modules.restrictToScheme U)).HasLeftDerivedFunctor
-      (HomotopyCategory.quasiIso (Modules (ofOver U)) (ComplexShape.up ℤ))] :
-    restrictToSchemeDerived U =
-      Functor.LeftDerived.Homotopy.functor (Modules.restrictToScheme U) := rfl
-
 
 /-- The Zariski derived category of a scheme agrees with the derived category of modules
 on the underlying ringed space. -/

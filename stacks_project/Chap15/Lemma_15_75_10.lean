@@ -22,5 +22,3 @@ For a flat map `A → B`, ordinary extension of scalars sends a perfect `A`-modu
 
 open CategoryTheory
 
-@[stacks 066X "Lemma 15.75.10"]
-#check @ModuleCat.IsPerfect.extendScalars

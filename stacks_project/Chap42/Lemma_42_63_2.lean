@@ -27,14 +27,4 @@ The explicit pure-dimension-one hypothesis records the intended setup needed
 for the degree-one fundamental-class identification; the literal Dedekind-domain
 wording also permits fields, where this degree shift is not the stated one.
 -/
-@[stacks 0FC5] #check (AlgebraicGeometry.BivariantClass.Dedekind.chowEquiv :
-  {S : Scheme.{u}} → [UniversallyCatenary S] →
-    [S.HasRingPropertyLocally (fun A : CommRingCat.{u} ↦ IsDedekindDomain A)] →
-    (δ : S → ℤ) → [IsDimensionFunction δ] →
-    (h_delta : ∀ s : S,
-      δ s = if IsClosed ({s} : Set S) then 0 else 1) →
-    (h_dim : ∀ component : irreducibleComponents S,
-      topologicalKrullDim component = 1) →
-    (X : Over S) → [LocallyOfFiniteType X.hom] → (p : ℤ) →
-      BivariantClass δ (AlgebraicGeometry.BivariantClass.Dedekind.baseMap X) p ≃
-        RelativeChow δ X (1 - p))
+

@@ -70,14 +70,6 @@ abbrev fromRight (F : RightSingularControl fLeft fRight) :
 abbrev toTarget (F : RightSingularControl fLeft fRight) :
     F.mid →ₐ[R] Λ := F.base.toTarget
 
-/-- The left triangle carried by a right-controlled common factorisation. -/
-theorem factorLeft (F : RightSingularControl fLeft fRight) :
-    F.toTarget.comp F.fromLeft = fLeft := sorry
-
-/-- The right triangle carried by a right-controlled common factorisation. -/
-theorem factorRight (F : RightSingularControl fLeft fRight) :
-    F.toTarget.comp F.fromRight = fRight := sorry
-
 /-- Attach the two singular-ideal comparisons to a finite common
 factorisation. -/
 def of (F : AlgHom.CommonFactorisation.Finite fLeft fRight)
@@ -87,21 +79,6 @@ def of (F : AlgHom.CommonFactorisation.Finite fLeft fRight)
   { base := F
     relative_le := relative_le
     absolute_le := absolute_le }
-
-/-- The two singular-ideal comparisons carried by a right-controlled common
-factorisation. -/
-theorem control (F : RightSingularControl fLeft fRight) :
-    F.base.rightSingularIdeal ≤ AlgHom.singularIdeal F.fromRight ∧
-      F.base.rightSingularIdeal ≤ Algebra.singularIdeal R F.mid := sorry
-
-/-- The finite-presentation, triangle, and singular-control properties carried
-by a controlled common factorisation. -/
-theorem spec (F : RightSingularControl fLeft fRight) :
-    Algebra.FinitePresentation R F.mid ∧
-      F.toTarget.comp F.fromLeft = fLeft ∧
-      F.toTarget.comp F.fromRight = fRight ∧
-      F.base.rightSingularIdeal ≤ AlgHom.singularIdeal F.fromRight ∧
-      F.base.rightSingularIdeal ≤ Algebra.singularIdeal R F.mid := sorry
 
 end RightSingularControl
 

@@ -30,20 +30,6 @@ surjective étale morphism `V ⟶ Y` with `V` a scheme, the fibres of `X_V ⟶ V
 are Cohen–Macaulay algebraic spaces; and `f` is flat and for any étale
 morphism `V ⟶ Y` with `V` a scheme, the fibres of `X_V ⟶ V` are Cohen–Macaulay
 algebraic spaces. -/
-@[stacks 0E0W]
-#check (AlgebraicGeometry.AlgebraicSpace.cohenMacaulay_tfae :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyNoetherianFibers f],
-    List.TFAE
-      [ CohenMacaulay f
-      , Flat f ∧
-          ∃ (V : Over S) (b : ofOver V ⟶ Y),
-            (over (@AlgebraicGeometry.Etale)).presheaf b ∧
-              Surjective b ∧ fibersCohenMacaulay f b
-      , Flat f ∧
-          ∀ (V : Over S) (b : ofOver V ⟶ Y),
-            (over (@AlgebraicGeometry.Etale)).presheaf b →
-              fibersCohenMacaulay f b ])
 
 /- Lemma 76.26.3 (2): Let `S` be a scheme. Let `f : X ⟶ Y` be a morphism of
 algebraic spaces over `S`. Assume the fibres of `f` are locally Noetherian.
@@ -52,13 +38,5 @@ Cohen–Macaulay at `x` if and only if
 `etaleLocalRingMap f xbar : 𝒪_{Y, ȳ} ⟶ 𝒪_{X, x̄}` is flat and
 `fiberEtaleLocalRing f xbar` is a Cohen–Macaulay ring, for a geometric point
 `xbar` lying over `x`. -/
-@[stacks 0E0W]
-#check (AlgebraicGeometry.AlgebraicSpace.cohenMacaulayAt_iff_etaleLocalRing :
-  ∀ {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyNoetherianFibers f]
-    (xbar : GeometricPoint X) (x : Points X) (hx : xbar.liesOver x),
-    CohenMacaulayAt f x ↔
-      (etaleLocalRingMap f xbar).Flat ∧
-        CohenMacaulayRing (fiberEtaleLocalRing f xbar))
 
 end AlgebraicGeometry.AlgebraicSpace

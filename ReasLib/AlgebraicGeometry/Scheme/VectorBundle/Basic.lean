@@ -28,17 +28,4 @@ namespace AlgebraicGeometry.Scheme
 
 variable {S : Scheme.{u}} (ℱ : S.Modules) [ℱ.IsQuasicoherent]
 
-/-- The vector bundle associated to `ℱ`, represented by the explicit relative-spectrum model
-`P` of its symmetric algebra. -/
-noncomputable def associatedVectorBundle
-    (P : RelativeSpectrumOver (SymmetricAlgebra.qcAlgebra ℱ))
-    [IsRelativeSpectrumOver P] : Scheme.{u} :=
-  relativeSpec P
-
-/-- The structural morphism from the vector bundle associated to `ℱ` to its base scheme. -/
-noncomputable def associatedVectorBundleπ
-    (P : RelativeSpectrumOver (SymmetricAlgebra.qcAlgebra ℱ))
-    [IsRelativeSpectrumOver P] : associatedVectorBundle ℱ P ⟶ S :=
-  relativeSpecπ P
-
 end AlgebraicGeometry.Scheme

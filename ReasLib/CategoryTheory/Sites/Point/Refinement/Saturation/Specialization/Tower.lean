@@ -44,69 +44,9 @@ variable {x y : (EssentiallySmallFiber.presheafFiber S).obj P}
 
 namespace forget
 
-/-- Forgetting a saturation-tower step preserves its all-request realization
-property. -/
-theorem realizes
-    (T : Tower.{u, v, q, r, r'} (J := J) (S := S) (P := P) (x := x) (y := y))
-    (n : ℕ) :
-    ((T.step n).toRefinementStage).realizesAll (J := J) := sorry
-
 end forget
 
-/-- Forget separation and solved-request scheduling from every stage and step
-of a sequential saturation tower. -/
-noncomputable def forget
-    (T : Tower.{u, v, q, r, r'} (J := J) (S := S) (P := P) (x := x) (y := y)) :
-    RefinementStage.Tower.{u, v, q, r, r'} (J := J) (S := S) where
-  stage := fun n => (T.stage n).toRefinementStage
-  step := fun n => (T.step n).toRefinementStage
-  realizes := forget.realizes T
-
 namespace forget
-
-/-- Forgetting a tower retains each stage through the stage-level forgetful
-map. -/
-@[simp]
-theorem stage
-    (T : Tower.{u, v, q, r, r'} (J := J) (S := S) (P := P) (x := x) (y := y))
-    (n : ℕ) :
-    T.forget.stage n = (T.stage n).toRefinementStage := sorry
-
-/-- Forgetting a tower retains each successor map through the morphism-level
-forgetful map. -/
-@[simp]
-theorem step
-    (T : Tower.{u, v, q, r, r'} (J := J) (S := S) (P := P) (x := x) (y := y))
-    (n : ℕ) :
-    T.forget.step n = (T.step n).toRefinementStage := sorry
-
-/-- The natural-number diagram of a forgotten tower is obtained by applying
-the stage forgetful functor to the original natural-number diagram. -/
-theorem natDiagram
-    (T : Tower.{u, v, q, r, r'} (J := J) (S := S) (P := P) (x := x) (y := y)) :
-    T.forget.natDiagram =
-      T.natDiagram ⋙ Stage.forget (J := J) (S := S) (P := P) (x := x) (y := y) := sorry
-
-/-- Forgetting a derived tower comparison agrees with deriving the comparison
-after forgetting the tower. -/
-@[simp]
-theorem hom
-    (T : Tower.{u, v, q, r, r'} (J := J) (S := S) (P := P) (x := x) (y := y))
-    {n m : ℕ} (hnm : n ≤ m) :
-    T.forget.hom hnm = (T.hom hnm).toRefinementStage := sorry
-
-/-- The lifted diagram of a forgotten tower is the refinement-stage diagram
-obtained by forgetting the original based tower diagram. -/
-theorem toDiagram
-    (T : Tower.{u, v, q, r, r'} (J := J) (S := S) (P := P) (x := x) (y := y)) :
-    T.forget.toDiagram = T.toDiagram.toRefinementDiagram := sorry
-
-/-- Passing a forgotten tower to target diagrams agrees with forgetting the
-original based tower diagram directly to targets. -/
-theorem toTargetDiagram
-    (T : Tower.{u, v, q, r, r'} (J := J) (S := S) (P := P) (x := x) (y := y)) :
-    RefinementStage.Diagram.toTargetDiagram T.forget.toDiagram =
-      T.toDiagram.toTargetDiagram := sorry
 
 end forget
 

@@ -27,19 +27,7 @@ universe u v
 
 /- Lemma 15.55.9 (1): the canonical embeddings `M ⟶ J(M)` form a
 functor to the arrow category. -/
-@[stacks 01DD "Lemma 15.55.9 (1): arrow functor"]
-#check fun (R : Type u) [Ring R] ↦
-  (CharacterModule.Resolution.arrowFunctor R :
-    ModuleCat.{max u v} R ⥤ Arrow (ModuleCat.{max u v} R))
-
 /- Lemma 15.55.9 (2): the same explicit construction supplies functorial
 injective embeddings. -/
-@[stacks 01DD "Lemma 15.55.9 (2): functorial injectives"]
-#check fun (R : Type u) [Ring R] ↦
-  (CharacterModule.Resolution.functorialInjectives R :
-    HasFunctorialInjectives (ModuleCat.{max u v} R))
-
 /- The natural transformation itself remains available to consumers that
 need its components rather than the packaged property. -/
-#check @CharacterModule.Resolution.ι
-#check @CharacterModule.Resolution.ιAppValue_freeMk

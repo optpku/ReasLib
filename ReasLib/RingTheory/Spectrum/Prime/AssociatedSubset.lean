@@ -23,23 +23,4 @@ def associatedSubset (I J : Ideal A) : Set (PrimeSpectrum A) :=
     zeroLocus p.asIdeal ∩ zeroLocus (I : Set A) ⊆
       zeroLocus (J : Set A) ∩ zeroLocus (I : Set A)}
 
-/-- Membership in `associatedSubset I J` is the corresponding inclusion of zero loci. -/
-theorem mem_associatedSubset (I J : Ideal A) (p : PrimeSpectrum A) :
-    p ∈ associatedSubset I J ↔
-      zeroLocus p.asIdeal ∩ zeroLocus (I : Set A) ⊆
-        zeroLocus (J : Set A) ∩ zeroLocus (I : Set A) := sorry
-
-/-- The subset `associatedSubset I J` is stable under specialization. -/
-theorem stableUnderSpecialization_associatedSubset (I J : Ideal A) :
-    StableUnderSpecialization (associatedSubset I J) := sorry
-
-/-- For ideals `I` and `J` of a Noetherian ring, `associatedSubset I J` is the set of
-primes `p` for which `zeroLocus p.asIdeal ∩ zeroLocus I` is contained in
-`zeroLocus J ∩ zeroLocus I`. -/
-theorem associatedSubset_eq_setOf [IsNoetherianRing A] (I J : Ideal A) :
-    associatedSubset I J =
-      {p |
-        zeroLocus p.asIdeal ∩ zeroLocus (I : Set A) ⊆
-          zeroLocus (J : Set A) ∩ zeroLocus (I : Set A)} := sorry
-
 end PrimeSpectrum

@@ -20,10 +20,4 @@ up to a unique compatible isomorphism, under overlap generation and negative sel
 The finite index type is universe-polymorphic and carries no unnecessary ordering.
 -/
 
-@[stacks 0D6A "Lemma 20.45.6: derived gluing over a finite open cover"]
-#check @OpenFamily.FiniteCover.existsUnique
-
-@[stacks 0D6A "finite-cover derived realization"]
-#check @OpenFamily.FiniteCover.existsRealization
-
 end

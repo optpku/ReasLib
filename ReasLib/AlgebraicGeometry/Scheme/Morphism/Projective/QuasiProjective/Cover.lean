@@ -27,12 +27,4 @@ namespace AlgebraicGeometry
 
 variable {X S : Scheme.{u}}
 
-/-- A scheme morphism is locally quasi-projective exactly when it is H-quasi-projective after
-restriction to every member of some open cover of its target. -/
-theorem locallyQuasiProjective_iff_exists_openCover_hQuasiProjective
-    (f : X ⟶ S) :
-    LocallyQuasiProjective f ↔
-      ∃ 𝒰 : Scheme.OpenCover.{u} S,
-        ∀ i : 𝒰.I₀, HQuasiProjective (f ∣_ ((𝒰.f i).opensRange)) := sorry
-
 end AlgebraicGeometry

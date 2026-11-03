@@ -23,15 +23,6 @@ Base-change stability for relative dimensions is maintained in
 -/
 
 /- Lemma 29.29.2 (1): fixed relative dimension is preserved by arbitrary base change. -/
-@[stacks 02NK] #check
-  (AlgebraicGeometry.Scheme.Hom.relativeDimension_baseChange :
-    ∀ {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) {d : ℕ}
-      [AlgebraicGeometry.Scheme.Hom.RelativeDimension f d],
-      AlgebraicGeometry.Scheme.Hom.RelativeDimension (pullback.snd f g) d)
 
 /- Lemma 29.29.2 (2): relative dimension at most `d` is preserved by arbitrary base change. -/
-@[stacks 02NK] #check
-  (AlgebraicGeometry.Scheme.Hom.relativeDimensionLE_baseChange :
-    ∀ {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) {d : ℕ}
-      [AlgebraicGeometry.Scheme.Hom.RelativeDimensionLE f d],
-      AlgebraicGeometry.Scheme.Hom.RelativeDimensionLE (pullback.snd f g) d)
+

@@ -17,11 +17,3 @@ open scoped Bicategory
 
 universe u
 
-#check (AlgebraicGeometry.EllipticCurve.moduli :
-  GroupoidsOver AlgebraicGeometry.EllipticCurve.Moduli.specInt.{u})
-
-#check (AlgebraicGeometry.EllipticCurve.Moduli.classifying :
-  ∀ (U : Over AlgebraicGeometry.EllipticCurve.Moduli.specInt.{u})
-    (E : Over U.left) (zero : U.left ⟶ E.left)
-    [AlgebraicGeometry.EllipticCurve.IsEllipticCurve E zero],
-    GroupoidsOver.slice U ⟶ AlgebraicGeometry.EllipticCurve.moduli.{u})

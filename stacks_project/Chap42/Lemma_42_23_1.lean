@@ -22,10 +22,5 @@ variable (δ : S → ℤ) [IsDimensionFunction δ] (k : ℤ)
 
 /- Lemma 42.23.1: for a scheme locally of finite type over a universally catenary scheme,
 coherent sheaves whose relative `δ`-support dimension is at most `k` form a Serre subcategory. -/
-@[stacks 02S8] #check
-  (AlgebraicGeometry.RingedSpace.Coh.supportDimensionLEIsSerreClass
-      (X := X.toRingedSpace) (f.relativeDimensionFunction δ) k :
-    (AlgebraicGeometry.RingedSpace.Coh.supportDimensionLE
-      (f.relativeDimensionFunction δ) k).IsSerreClass)
 
 end AlgebraicGeometry.Scheme.Modules

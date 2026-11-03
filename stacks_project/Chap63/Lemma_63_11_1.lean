@@ -42,12 +42,7 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -60,16 +55,10 @@ variable [HasRightDerivedFunctor
     (Sheaf P.obj.right.left.smallEtaleTopology (ModuleCat.{u} Λ))
     (ComplexShape.up ℤ))]
 
-
 variable [CompactSpace X.left] [QuasiSeparatedSpace X.left]
 variable (hΛ : AddMonoid.IsTorsion Λ)
 
 /- Lemma 63.11.1 -/
-@[stacks 0G2C] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.isLeftAdjoint X P hΛ :
-    (etaleDerivedLowerShriek X P :
-      DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤
-        DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))).IsLeftAdjoint)
 
 end AlgebraicGeometry.Scheme.Etale
 

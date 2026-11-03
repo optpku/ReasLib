@@ -27,9 +27,4 @@ namespace AlgebraicGeometry.SchemeOverField
 
 variable {k : Type u} [Field k]
 
-/-- The first projection from a product over a field is proper when the second factor is
-proper over the field. -/
-theorem prodFstIsProper (X Y : SchemeOverField k) [IsProper Y.hom] :
-    IsProper (Over.Hom.left (prod.fst : X ⨯ Y ⟶ X)) := sorry
-
 end AlgebraicGeometry.SchemeOverField

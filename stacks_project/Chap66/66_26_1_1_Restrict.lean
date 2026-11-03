@@ -17,18 +17,3 @@ universe u
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 open CategoryTheory.Sheaf.InternalModule
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.restrictFunctor :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Etale f],
-      Y.Modules ⥤ X.Modules)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.restrictFunctorIsoPullback :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Etale f],
-      Modules.restrictFunctor f ≅ Modules.pullback f)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.restrictFunctorIsoInverseImage :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Etale f],
-      Modules.restrictFunctor f ⋙ ToInternal.underlying (structureSheaf X) ≅
-        ToInternal.underlying (structureSheaf Y) ⋙ etaleRestrictionSheaf f (Type u))

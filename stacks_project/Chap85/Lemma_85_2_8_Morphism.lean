@@ -26,16 +26,7 @@ universe u
 
 namespace CategoryTheory.SimplicialObject
 
-/-- Constant-space geometric inverse image agrees with continuous precomposition. -/
-def constInverseImageIso {X : TopCat.{u}} :
-    (constMorphism X)⁻¹ ≅
-      (constProjection X).sheafPushforwardContinuous (Type u)
-        (zariskiTopology (constSpace X)) (Opens.grothendieckTopology X) :=
-  constMorphism_inverseImage_iso X
-
 end CategoryTheory.SimplicialObject
 
 variable {Y : SimplicialObject TopCat.{u}} {X : TopCat.{u}} (a : Y ⟶ constSpace X)
 
-#check (CategoryTheory.SimplicialObject.augmentationMorphism a :
-  MorphismOfTopoiIn (Opens.grothendieckTopology X) (zariskiTopology Y))

@@ -36,22 +36,4 @@ variable {D : OrderDual I ⥤ Scheme.{u}}
 variable [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
 variable [∀ {i i' : I} (h : i ≤ i'), IsAffineHom (D.map (homOfLE h))]
 
-/-- For a directed inverse limit of qcqs schemes with affine transition maps, the canonical
-cocone of direct-stage derived Hom types is colimiting when the target has quasi-coherent
-cohomology and either the source is perfect or the source is pseudo-coherent while the target
-has finite Tor dimension. -/
-theorem diagram_isColimit
-    (s : Scheme.Limit.QcqsAffineLimit D)
-    [DerivedCategory.DerivedTensor.Right.Has
-      (C := RingedSpace.Modules (D.obj (OrderDual.toDual s.base)).toRingedSpace)]
-    (E₀ K₀ : RingedSpace.ModuleDerived
-      (D.obj (OrderDual.toDual s.base)).toRingedSpace)
-    (hK₀qc : DerivedCategory.cohomologyIn
-      (RingedSpace.quasiCoherentModuleProperty
-        (D.obj (OrderDual.toDual s.base)).toRingedSpace) K₀)
-    (h_finite : RingedSpace.ModuleDerived.IsPerfect E₀ ∨
-      (RingedSpace.ModuleDerived.IsPseudoCoherent E₀ ∧
-        RingedSpace.HasFiniteTorDimension K₀)) :
-    Nonempty (IsColimit (diagram s E₀ K₀).cocone) := sorry
-
 end AlgebraicGeometry.Scheme.Limit.QcqsAffineLimit.DerivedHom

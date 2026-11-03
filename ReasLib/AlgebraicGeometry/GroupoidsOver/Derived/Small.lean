@@ -27,46 +27,7 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}} (X : GroupoidsOver S)
 
-/-- Comparison-map quasi-coherence together with sectionwise `u`-small cohomology
-on the chaotic affine site. -/
-abbrev smallQCProperty : ObjectProperty
-    (RingedSite.Hom.ModuleDerived.{u + 1}
-      (RingedSite.ofCommRingSheaf ⊥ (affineStructureSheaf X))) :=
-  fun K ↦ qcProperty X K ∧
-    ∀ (n : ℤ) (U : (affineSite X)ᵒᵖ),
-      Small.{u} (((@DerivedCategory.homologyFunctor
-        (RingedSite.ModuleCat.{u + 1}
-          (RingedSite.ofCommRingSheaf ⊥ (affineStructureSheaf X))) _ _
-        (RingedSite.Hom.moduleCat_hasDerivedCategory.{u + 1}
-          (RingedSite.ofCommRingSheaf ⊥ (affineStructureSheaf X))) n).obj K).val.obj U)
-
-/-- The full subcategory of comparison-map quasi-coherent derived objects with
-sectionwise `u`-small cohomology. -/
-abbrev SmallQC := (smallQCProperty X).FullSubcategory
-
-/-- Membership in the small quasi-coherent subcategory is comparison-map
-quasi-coherence together with smallness of every cohomology section. -/
-theorem mem_smallQC_iff
-    (K : RingedSite.Hom.ModuleDerived.{u + 1}
-      (RingedSite.ofCommRingSheaf ⊥ (affineStructureSheaf X))) :
-    smallQCProperty X K ↔ qcProperty X K ∧
-      ∀ (n : ℤ) (U : (affineSite X)ᵒᵖ),
-        Small.{u} (((@DerivedCategory.homologyFunctor
-          (RingedSite.ModuleCat.{u + 1}
-            (RingedSite.ofCommRingSheaf ⊥ (affineStructureSheaf X))) _ _
-          (RingedSite.Hom.moduleCat_hasDerivedCategory.{u + 1}
-            (RingedSite.ofCommRingSheaf ⊥ (affineStructureSheaf X))) n).obj K).val.obj U) := sorry
-
-/-- Comparison-map quasi-coherence with sectionwise small cohomology is a
-triangulated object property. -/
-instance smallQCPropertyIsTriangulated : (smallQCProperty X).IsTriangulated := sorry
-
 namespace SmallQC
-
-/-- The inclusion of small quasi-coherent derived objects into the unrestricted
-quasi-coherent derived category. -/
-def inclusion : SmallQC X ⥤ QC X :=
-  ObjectProperty.ιOfLE (fun _ h ↦ h.1)
 
 end SmallQC
 

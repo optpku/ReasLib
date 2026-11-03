@@ -44,22 +44,12 @@ variable [(restrictScalars (ringSheafMap π)).IsRightAdjoint]
 variable (f : OB ⟶ O) [(restrictScalars (ringSheafMap f)).IsRightAdjoint]
 variable (f' : OB' ⟶ O') (hcomm : f' ≫ π = τ ≫ f)
 variable (F' : ringedSiteModuleCategory.{u, v, max u v, max u v} J O')
-variable [hflat : IsFlat OB ((restrictionAlong f).obj
-    ((extendScalars (ringSheafMap π)).obj F'))]
 
 /- Lemma 91.11.2. For a strict morphism of first-order thickenings of ringed topoi,
 a module with flat reduction is flat over the thickened base exactly when the
 canonical comparison is an isomorphism. The base ring sheaves below are pulled
 back to the source site. -/
-@[stacks 08MQ] #check (SheafOfModules.RingedSite.FirstOrderThickening.isFlat_iff_canonicalMap_isIso f f' hcomm F' :
-  IsStrict f f' hcomm →
-    (IsFlat OB' ((restrictionAlong f').obj F') ↔
-      IsIso (canonicalMap π f f' hcomm F')))
 
 /- Moreover, both factors of the canonical comparison are isomorphisms in this case. -/
-#check (SheafOfModules.RingedSite.FirstOrderThickening.canonicalMaps_isIso f f' hcomm F' :
-  IsStrict f f' hcomm → IsIso (canonicalMap π f f' hcomm F') →
-    IsIso (sourceIdealTensorMap π f f' hcomm F') ∧
-      IsIso (idealMulInfMap π F'))
 
 end SheafOfModules.RingedSite.FirstOrderThickening

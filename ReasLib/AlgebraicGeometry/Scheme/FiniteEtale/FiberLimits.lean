@@ -31,24 +31,4 @@ namespace AlgebraicGeometry.Scheme.FiniteEtale
 variable {X : Scheme.{u}}
 variable {K : Type u} [Field K] [IsAlgClosed K]
 
-/-- Geometric fibres over any scheme preserve finite limits through the
-native finite étale slice inclusion and the representable point functor. -/
-instance finiteFiber_preservesFiniteLimits (point : Spec (.of K) ⟶ X) :
-    PreservesFiniteLimits (finiteFiber point) := by
-  letI : MorphismProperty.HasOfPostcompProperty
-      finiteEtaleMorphism finiteEtaleMorphism :=
-    { of_postcomp := by
-        intro Y Z W f g hg hfg
-        letI : IsFinite g := hg.1
-        letI : IsFinite (f ≫ g) := hfg.1
-        exact ⟨IsFinite.of_comp f g,
-          MorphismProperty.of_postcomp (W := @Etale) f g hg.2 hfg.2⟩ }
-  letI : PreservesFiniteLimits (finiteFiber point ⋙ FintypeCat.incl) := by
-    change PreservesFiniteLimits
-      (MorphismProperty.Over.forget finiteEtaleMorphism ⊤ X ⋙
-        coyoneda.obj (Opposite.op (Over.mk point)))
-    infer_instance
-  exact preservesFiniteLimits_of_reflects_of_preserves
-    (finiteFiber point) FintypeCat.incl
-
 end AlgebraicGeometry.Scheme.FiniteEtale

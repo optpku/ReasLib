@@ -30,28 +30,10 @@ universe u
 
 /- Lemma 97.17.1 (1): the canonical atlas of a flat locally finitely presented
 groupoid in algebraic spaces is flat. -/
-@[stacks 06FH] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.SmallQuotient.flat_atlas :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-      (hFlat : GroupoidAlgebraicSpace.Flat G)
-      (hLfp : GroupoidAlgebraicSpace.LocallyOfFinitePresentation G),
-      Groupoids.Hom.Flat (GroupoidAlgebraicSpace.SmallQuotient.atlas G))
 
 /- Lemma 97.17.1 (2): the canonical atlas of a flat locally finitely presented
 groupoid in algebraic spaces is locally of finite presentation. -/
-@[stacks 06FH] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.SmallQuotient.locallyOfFinitePresentation_atlas :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-      (hFlat : GroupoidAlgebraicSpace.Flat G)
-      (hLfp : GroupoidAlgebraicSpace.LocallyOfFinitePresentation G),
-      Groupoids.Hom.LocallyOfFinitePresentation
-        (GroupoidAlgebraicSpace.SmallQuotient.atlas G))
 
 /- Lemma 97.17.1 (3): the canonical atlas of a flat locally finitely presented
 groupoid in algebraic spaces is surjective. -/
-@[stacks 06FH] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.SmallQuotient.surjective_atlas_of_flat :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-      (hFlat : GroupoidAlgebraicSpace.Flat G)
-      (hLfp : GroupoidAlgebraicSpace.LocallyOfFinitePresentation G),
-      Groupoids.Hom.Surjective (GroupoidAlgebraicSpace.SmallQuotient.atlas G))
+

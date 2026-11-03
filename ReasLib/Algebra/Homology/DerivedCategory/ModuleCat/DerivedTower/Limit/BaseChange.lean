@@ -50,23 +50,4 @@ noncomputable def map (T : DerivedTower A) (s : Cone A)
     obj s K n E ⟶ T.obj n :=
   E.transpose (P.stageProjection n)
 
-/-- The presented base-change map transposes back to the corresponding stage projection. -/
-@[simp]
-theorem map_untranspose (T : DerivedTower A) (s : Cone A)
-    {K : DerivedCategory (ModuleCat.{u, u} (s.pt : Type u))}
-    (P : HomotopyLimit.Presentation (T.restrict s) K) (n : ℕ)
-    (E : DerivedExtension (s.stageMap n).hom) :
-    E.untranspose (map T s P n E) = P.stageProjection n := sorry
-
-/-- If every presented stage base-change map is invertible, an intrinsic homotopy limit is
-nonemptily isomorphic after base change to the corresponding stage. -/
-@[stacks 0CQF "presentation-independent stage base change"]
-theorem nonemptyIso_of_isIso (T : DerivedTower A) (s : Cone A)
-    {K : DerivedCategory (ModuleCat.{u, u} (s.pt : Type u))}
-    (hK : HomotopyLimit.IsOf (T.restrict s) K) (n : ℕ)
-    (E : DerivedExtension (s.stageMap n).hom)
-    (h_map : ∀ P : HomotopyLimit.Presentation (T.restrict s) K,
-      IsIso (map T s P n E)) :
-    Nonempty (obj s K n E ≅ T.obj n) := sorry
-
 end CategoryTheory.ModuleCat.DerivedTower.Limit.BaseChange

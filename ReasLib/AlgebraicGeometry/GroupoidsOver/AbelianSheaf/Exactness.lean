@@ -30,16 +30,4 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}} {U X : GroupoidsOver S} (f : U ⟶ X) (τ : StandardTopology)
 
-/-- Exactness of a complex of abelian sheaves descends along a morphism whose
-underlying functor is cover dense on the associated site. -/
-@[stacks 06XD]
-theorem exact_of_inverseImage_exact
-    [HasWeakSheafify (U.associatedTopology τ) AddCommGrpCat.{w}]
-    (C : ShortComplex (Sheaf (X.associatedTopology τ) AddCommGrpCat.{w}))
-    (hf : coversByEssentialImage f τ)
-    (hC : (C.map ((toFunctor f).sheafPullbackCocontinuous AddCommGrpCat.{w}
-            (U.associatedTopology τ) (X.associatedTopology τ))).Exact) :
-    C.Exact :=
-  sorry
-
 end AlgebraicGeometry.GroupoidsOver

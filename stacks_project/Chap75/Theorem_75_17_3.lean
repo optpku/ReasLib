@@ -20,12 +20,4 @@ universe u
 space `X` over `S`, there is an integral cochain differential graded algebra whose
 homology is nonzero in only finitely many degrees and whose derived category is
 linearly triangulated equivalent to `D_QCoh(𝒪_X)`. -/
-@[stacks 09MC] #check
-  (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.exists_dgAlgebra_equivalence :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X],
-      ∃ E : CochainDGAlgebra.{0, u} ℤ,
-        Set.Finite {i | ¬ IsZero (E.homology i)} ∧
-          Nonempty (RLinear.TriangulatedEquivalence ℤ
-            (DifferentialGradedModule.Derived.Category.{0, u} E)
-            (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh X)))
+

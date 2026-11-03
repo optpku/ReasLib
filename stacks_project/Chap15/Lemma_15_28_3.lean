@@ -19,9 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.28.3: a compatible linear map induces a morphism of the corresponding
 commutative Koszul differential graded algebras. -/
-@[stacks 0624 "Lemma 15.28.3"]
-#check @KoszulComplex.commMonMap
 
-#check @KoszulComplex.map
-#check @KoszulComplex.commMonMap_hom
-#check @KoszulComplex.commMonMap_hom_f

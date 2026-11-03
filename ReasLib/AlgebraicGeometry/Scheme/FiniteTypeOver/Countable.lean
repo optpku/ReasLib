@@ -17,9 +17,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The skeleton of finite-type schemes over a countable Noetherian affine base is countable. -/
-instance countableCategory_finiteTypeOver
-    (R : Type u) [CommRing R] [Countable R] [IsNoetherianRing R] :
-    CountableCategory (Skeleton (Scheme.FiniteTypeOver (Spec (CommRingCat.of R)))) := sorry
-
 end AlgebraicGeometry.Scheme

@@ -20,9 +20,3 @@ open scoped Bicategory
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicStack.IsThickening.comp :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [IsThickening f] [IsThickening g],
-    IsThickening (f ≫ g))

@@ -26,19 +26,15 @@ namespace SheafOfModules.RingedSite.DifferentialGradedModule
 
 section
 
-
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 variable [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
 variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [HasSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪 : Sheaf J CommRingCat.{max u v}}
-variable (𝒜 : DGA(𝒪))
 
 /- Lemma 24.25.8 (tag 0FSV): a product of K-injective DG `𝒜`-modules is K-injective. -/
-@[stacks 0FSV] #check Module.IsKInjective.product (𝒜 := 𝒜)
 
 end
-
 
 end SheafOfModules.RingedSite.DifferentialGradedModule

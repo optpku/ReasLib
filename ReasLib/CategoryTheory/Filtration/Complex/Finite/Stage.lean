@@ -38,17 +38,6 @@ noncomputable abbrev functor (p : ℤ) :
 
 namespace functor
 
-/-- Objectwise computation for the finite filtered stage functor. -/
-@[simp, stacks 05RZ "finite filtered stage computation"]
-theorem obj (p : ℤ) (X : FilteredObject.Finite.category C) :
-    (functor C p).obj X = X.obj.stage p := sorry
-
-/-- Morphismwise computation for the finite filtered stage functor. -/
-@[simp, stacks 05RZ "finite filtered stage computation"]
-theorem map (p : ℤ) {X Y : FilteredObject.Finite.category C} (f : X ⟶ Y) :
-    (functor C p).map f =
-      ((FilteredObject.Finite.inclusion C).map f).stageMap p := sorry
-
 end functor
 
 /-- Evaluate the `p`-th filtration stage degreewise on bounded-below complexes of finite
@@ -60,18 +49,6 @@ noncomputable abbrev cochain (p : ℤ) :
 
 namespace cochain
 
-/-- Objectwise computation for the bounded-below finite filtered stage cochain functor. -/
-@[simp, stacks 05RZ "bounded-below finite filtered stage cochain computation"]
-theorem obj (p : ℤ)
-    (K : CochainComplex.Plus (FilteredObject.Finite.category C)) :
-    (cochain C p).obj K = (functor C p).mapCochainComplexPlus.obj K := sorry
-
-/-- Morphismwise computation for the bounded-below finite filtered stage cochain functor. -/
-@[simp, stacks 05RZ "bounded-below finite filtered stage cochain computation"]
-theorem map (p : ℤ)
-    {K L : CochainComplex.Plus (FilteredObject.Finite.category C)} (f : K ⟶ L) :
-    (cochain C p).map f = (functor C p).mapCochainComplexPlus.map f := sorry
-
 end cochain
 
 /-- Evaluate the `p`-th stage of a bounded-below finite filtered complex and pass to the
@@ -82,20 +59,6 @@ noncomputable abbrev homotopy (p : ℤ) :
   cochain C p ⋙ HomotopyCategory.Plus.quotient C
 
 namespace homotopy
-
-/-- Objectwise computation for the bounded-below finite filtered stage homotopy functor. -/
-@[simp, stacks 05RZ "bounded-below finite filtered stage homotopy computation"]
-theorem obj (p : ℤ)
-    (K : CochainComplex.Plus (FilteredObject.Finite.category C)) :
-    (homotopy C p).obj K =
-      (HomotopyCategory.Plus.quotient C).obj ((cochain C p).obj K) := sorry
-
-/-- Morphismwise computation for the bounded-below finite filtered stage homotopy functor. -/
-@[simp, stacks 05RZ "bounded-below finite filtered stage homotopy computation"]
-theorem map (p : ℤ)
-    {K L : CochainComplex.Plus (FilteredObject.Finite.category C)} (f : K ⟶ L) :
-    (homotopy C p).map f =
-      (HomotopyCategory.Plus.quotient C).map ((cochain C p).map f) := sorry
 
 end homotopy
 

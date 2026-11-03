@@ -32,12 +32,4 @@ variable {S : Type v} [CommRing S] [Algebra R S]
 variable {N : Type w} [AddCommGroup N] [Module S N] [Module R N]
 variable [IsScalarTower R S N]
 
-/-- An exact associated prime of `N / pN` contracts to `p` when `N` is flat over the base. -/
-@[stacks 05C2 "contraction from a flat prime quotient"]
-theorem under_eq_of_mem_quotient [Module.Flat R N]
-    {p : Ideal R} [p.IsPrime] {q : Ideal S}
-    (hq : q ∈ associatedPrimesOfModule S
-      (N ⧸ (p.map (algebraMap R S) • (⊤ : Submodule S N)))) :
-    q.under R = p := sorry
-
 end associatedPrimesOfModule.BaseChange.Flat

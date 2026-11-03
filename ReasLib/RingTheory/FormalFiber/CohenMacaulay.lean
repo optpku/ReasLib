@@ -30,9 +30,4 @@ namespace FieldAlgebraProperty
 abbrev cohenMacaulay : FieldAlgebraProperty.{u, v} :=
   fun k A ↦ fun [Field k] [CommRing A] [Algebra k A] ↦ CohenMacaulayRing A
 
-/-- Cohen-Macaulayness satisfies the five formal-fiber permanence laws. -/
-@[stacks 0BJ9 "Cohen-Macaulay formal-fiber laws"]
-instance cohenMacaulay.formalFiberLaws :
-    (cohenMacaulay : FieldAlgebraProperty.{u, u}).FormalFiberLaws := sorry
-
 end FieldAlgebraProperty

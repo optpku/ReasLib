@@ -41,12 +41,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
-/-- The étale-local lift of `P` holds exactly when `P` holds for the scheme
-morphism of every bundled étale square over `f`. -/
-theorem etaleLocal_iff_forall_etaleSquare (P : MorphismProperty Scheme.{u}) (f : X ⟶ Y) :
-    etaleLocal P f ↔ ∀ square : EtaleSquare f, P square.map.left :=
-  sorry
-
 /-- Flatness of a morphism of algebraic spaces is the étale-local lift of
 flatness of scheme morphisms. -/
 theorem flat_iff_etaleLocal (f : X ⟶ Y) :
@@ -65,15 +59,6 @@ theorem syntomic_iff_etaleLocal (f : X ⟶ Y) :
 unramifiedness of scheme morphisms. -/
 theorem unramified_iff_etaleLocal (f : X ⟶ Y) :
     Unramified f ↔ etaleLocal @AlgebraicGeometry.Unramified f :=
-  ⟨fun h => (etaleLocal_iff f).2 fun a b g ha hb w => h.of_etale a b g ha hb w,
-    fun h => ⟨fun a b g ha hb w => (etaleLocal_iff f).1 h a b g ha hb w⟩⟩
-
-/-- A morphism of algebraic spaces is a local complete intersection exactly
-when it has the étale-local lift of the scheme local-complete-intersection
-property. -/
-theorem isLocalCompleteIntersection_iff_etaleLocal (f : X ⟶ Y) :
-    IsLocalCompleteIntersection f ↔
-      etaleLocal (@AlgebraicGeometry.LocallyOfType.{u} RingHom.IsLocalCompleteIntersection) f :=
   ⟨fun h => (etaleLocal_iff f).2 fun a b g ha hb w => h.of_etale a b g ha hb w,
     fun h => ⟨fun a b g ha hb w => (etaleLocal_iff f).1 h a b g ha hb w⟩⟩
 

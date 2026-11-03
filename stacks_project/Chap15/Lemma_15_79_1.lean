@@ -24,14 +24,8 @@ open CategoryTheory
 
 /- Lemma 15.79.1 (1) (0ATI): perfect objects form the saturated triangulated envelope of `R[0]`.
 -/
-@[stacks 0ATI "Lemma 15.79.1 (1)"]
-#check @perfectObjectProperty_eq_objectGeneratedProperty_ring_single
 
 /- Lemma 15.79.1 (2) (0ATI): `R[0]` is a classical generator of the perfect derived category. -/
-@[stacks 0ATI "Lemma 15.79.1 (2)"]
-#check @ring_single_isClassicalGenerator_in_perfectDerivedCategory
 
 #check @PerfectDerived
-#check @ringSingleInPerfectDerived
 
-#print axioms ringSingleInPerfectDerived

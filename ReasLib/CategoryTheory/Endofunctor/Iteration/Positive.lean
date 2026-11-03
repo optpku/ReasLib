@@ -36,11 +36,6 @@ scoped[CategoryTheory.IteratedEndofunctor]
 
 open scoped CategoryTheory.IteratedEndofunctor
 
-/-- A positive iterate agrees with repeated postcomposition starting from `Y`. -/
-@[stacks 0G5M "positive iterate comparison"]
-theorem obj.eq_natIterate (Y : C ⥤ C) (n : ℕ) :
-    Y ⁺⦋n⦌ = Nat.iterate (fun F : C ⥤ C ↦ F ⋙ Y) n Y := sorry
-
 /-- Prepending one copy of an endofunctor to a positive iterate canonically gives the next
 positive iterate. -/
 @[stacks 0G5M "prepending an endofunctor to a positive iterate"]

@@ -29,10 +29,4 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}} {X Y : GroupoidsOver S}
 
-/-- Inverse image along a morphism of categories fibred in groupoids preserves
-locally quasi-coherent étale modules. -/
-instance moduleInverseImage_isLocallyQuasiCoherent (f : X ⟶ Y)
-    (G : etaleModules Y) [IsLocallyQuasiCoherent G] :
-    IsLocallyQuasiCoherent ((etaleModuleInverseImage f).obj G) := sorry
-
 end AlgebraicGeometry.GroupoidsOver

@@ -23,16 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.ChowGroup
 
-/-- Flat pullback along the associated line-bundle projection is bijective on Chow
-groups in every integer degree, raising degree by one. -/
-theorem flatPullback_bijective_associatedVectorBundle {S : Scheme.{u}}
-    {B X : AlgebraicSpace S} [UniversallyCatenary B]
-    (pX : X ⟶ B) [QuasiSeparated pX] [LocallyOfFiniteType pX]
-    (δ : Points B → ℤ) [IsDimensionFunction δ]
-    (L : X.Modules) [isInvertibleObject L] (k : ℤ) :
-    Function.Bijective
-      (flatPullback pX (associatedVectorBundleπ L ≫ pX) δ
-        (associatedVectorBundleπ L) 1 rfl k) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.ChowGroup

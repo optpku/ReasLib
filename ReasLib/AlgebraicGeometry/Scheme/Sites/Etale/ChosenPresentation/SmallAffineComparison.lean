@@ -26,27 +26,4 @@ universe u v
 
 namespace AlgebraicGeometry.ChosenBigEtaleSite.SmallAffineComparison
 
-/-- The inclusion from the affine objects of a chosen small étale site to the
-whole small site is special cocontinuous. -/
-theorem isSpecialCocontinuous (X : ChosenBigEtaleSite.{u, v}) (S : X.carrier) :
-    (smallAffineInclusion X S).IsSpecialCocontinuous
-      (smallAffineTopology X S) (smallTopology X S) := sorry
-
-/-- The affine inclusion in a chosen small étale site carries its canonical
-special-cocontinuity instance. -/
-instance inclusionIsSpecialCocontinuous
-    (X : ChosenBigEtaleSite.{u, v}) (S : X.carrier) :
-    (smallAffineInclusion X S).IsSpecialCocontinuous
-      (smallAffineTopology X S) (smallTopology X S) :=
-  isSpecialCocontinuous X S
-
-/-- The cocontinuous direct image from the chosen small affine étale site to
-the chosen small étale site is an equivalence on sheaves of types. -/
-noncomputable instance directImageIsEquivalence
-    (X : ChosenBigEtaleSite.{u, v}) (S : X.carrier) :
-    ((smallAffineInclusion X S).sheafPushforwardCocontinuous (Type (max u v))
-      (smallAffineTopology X S) (smallTopology X S)).IsEquivalence :=
-  CategoryTheory.Functor.IsSpecialCocontinuous.directImage_isEquivalence
-    (smallAffineInclusion X S)
-
 end AlgebraicGeometry.ChosenBigEtaleSite.SmallAffineComparison

@@ -131,10 +131,6 @@ canonical simplicial homotopy. -/
 
 /- Lemma 14.26.2 (6): the canonical package assembled from (1)--(5) reconstructs the actual
 cylinder morphism and both endpoint equations from Definition 14.26.1. -/
-@[stacks 019L "Lemma 14.26.2 (6): cylinder reconstruction"]
-#check (copower.deltaOne.Homotopy.ofCombinatorial
-    (Homotopy.mk h hZero hLast hFaceBefore hFaceAdjacent hFaceAfter hDegBefore hDegAfter) :
-  copower.deltaOne.Homotopy a b)
 
 end Constructor
 

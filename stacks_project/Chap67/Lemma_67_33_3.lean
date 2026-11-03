@@ -25,8 +25,4 @@ algebraic spaces over `S`. Let `x` be a point of `X`, and write `y` and `z`
 for the images `Points.map f x` and `Points.map (f ≫ g) x`. If `f` is locally
 quasi-finite and `g` is locally of finite type, then the transcendence degree
 of `x` over `z` equals the transcendence degree of `y` over `z`. -/
-@[stacks 06RX] #check
-  (AlgebraicGeometry.AlgebraicSpace.residueFieldTrdegAt.comp_eq_of_locallyQuasiFinite :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (g : Y ⟶ Z)
-      [LocallyQuasiFinite f] [LocallyOfFiniteType g] (x : Points X),
-      residueFieldTrdegAt (f ≫ g) x = residueFieldTrdegAt g (Points.map f x))
+

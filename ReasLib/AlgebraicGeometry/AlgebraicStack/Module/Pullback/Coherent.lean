@@ -28,8 +28,7 @@ universe u
 namespace AlgebraicGeometry.AlgebraicStack
 
 variable {S : Scheme.{u}} {X Y : GroupoidsOver S}
-variable [AlgebraicStack X] [AlgebraicStack Y]
-variable [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
+
 variable [∀ x : X.total, HasWeakSheafify
     ((inheritedFppfTopology X).over x) AddCommGrpCat.{u}]
 variable [∀ x : X.total,
@@ -38,14 +37,5 @@ variable [∀ y : Y.total, HasWeakSheafify
     ((inheritedFppfTopology Y).over y) AddCommGrpCat.{u}]
 variable [∀ y : Y.total,
     ((inheritedFppfTopology Y).over y).WEqualsLocallyBijective AddCommGrpCat.{u}]
-
-/-- Pullback along a morphism of locally Noetherian algebraic stacks sends coherent
-modules on the target to coherent modules on the source. -/
-@[stacks 0GR8]
-instance pullback_isCoherent (f : X ⟶ Y)
-    (G : SheafOfModules.{u} (structureSheaf Y))
-    [AlgebraicStack.IsCoherent G] :
-    AlgebraicStack.IsCoherent ((modulePullback f).obj G) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicStack

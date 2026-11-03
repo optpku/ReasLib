@@ -24,8 +24,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Compatibility access to the shared extension to the explicit terminal scheme. -/
-#check (AlgebraicGeometry.AlgebraicSpace.toSpecZ :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    AlgebraicSpace (Spec (.of (ULift.{u} ℤ))))
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -23,15 +23,4 @@ universe u
 
 namespace IsNormalRing
 
-/-- Normality of commutative rings is invariant under isomorphisms. -/
-@[instance]
-theorem isClosedUnderIsomorphisms :
-    CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms
-      (fun A : CommRingCat.{u} ↦ _root_.IsNormalRing A) := sorry
-
-/-- The normal-ring property is local for finite principal-open covers. -/
-@[instance]
-theorem ringPropertyIsLocal :
-    RingPropertyIsLocal (fun A : CommRingCat.{u} ↦ _root_.IsNormalRing A) := sorry
-
 end IsNormalRing

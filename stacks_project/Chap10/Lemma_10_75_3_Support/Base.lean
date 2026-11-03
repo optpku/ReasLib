@@ -51,16 +51,6 @@ abbrev rowCokernelObject
     (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ)) (j : ℕ) : ModuleCat R :=
   cokernel ((A.d 1 0).f j)
 
-/-- The canonical augmentation from the `j`-th row of `A` to the corresponding term of
-`R(A)_•`. -/
-noncomputable def rowAugmentation
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ)) (j : ℕ) :
-    rowComplex A j ⟶ moduleSingle[rowCokernelObject A j] where
-  f i := match i with
-    | 0 => cokernel.π ((A.d 1 0).f j)
-    | _ + 1 => 0
-  comm' := sorry
-
 /-- The differential on the row-cokernel complex `R(A)_•`. -/
 noncomputable def rowCokernelDifferential
     (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ)) (j : ℕ) :
@@ -101,21 +91,6 @@ noncomputable def rowCokernelComplex
     (rowCokernelObject A)
     (rowCokernelDifferential A)
     (rowCokernelDifferential_sq A)
-
-/-- Each row of `A` is a resolution of the corresponding term of `R(A)_•` in the canonical
-Chapter `10.71` sense: the row augmentation is a quasi-isomorphism. -/
-def RowsResolve (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ)) : Prop :=
-  ∀ j, QuasiIso (rowAugmentation A j)
-
-/-- Each column of `A` is a resolution of the corresponding term of `U(A)_•`. -/
-abbrev ColumnsResolve (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ)) : Prop :=
-  RowsResolve A.flip
-
-/-- `ColumnsResolve` is definitionally the row-resolution condition on the flipped bicomplex. -/
-@[simp] theorem columnsResolve_iff
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ)) :
-    ColumnsResolve A ↔ RowsResolve A.flip :=
-  Iff.rfl
 
 /-- The degree-`i` term of the column-cokernel complex `U(A)_•`. -/
 abbrev columnCokernelObject
@@ -167,24 +142,6 @@ theorem rowCokernelMapComponent_comm
   -- The induced square on cokernels is defined precisely so that this reduces to
   -- compatibility of `f` with the vertical differentials.
   simp [rowCokernelMapComponent, rowCokernelDifferential, Category.assoc]
-
-/-- The component commutativity law in the differential form expected by `ChainComplex.ofHom`. -/
-theorem rowCokernelMapComponent_comm_chain
-    {A B : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ)} (f : A ⟶ B) (j : ℕ) :
-    rowCokernelMapComponent f (j + 1) ≫ (rowCokernelComplex B).d (j + 1) j =
-      (rowCokernelComplex A).d (j + 1) j ≫ rowCokernelMapComponent f j := sorry
-
-/-- The morphism `R(A)_• ⟶ R(B)_•` induced by a morphism of double complexes. -/
-noncomputable def rowCokernelMap
-    {A B : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ)} (f : A ⟶ B) :
-    rowCokernelComplex A ⟶ rowCokernelComplex B :=
-  ChainComplex.ofHom (rowCokernelMapComponent f) (rowCokernelMapComponent_comm_chain f)
-
-/-- The morphism `U(A)_• ⟶ U(B)_•` induced by a morphism of double complexes. -/
-noncomputable abbrev columnCokernelMap
-    {A B : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ)} (f : A ⟶ B) :
-    columnCokernelComplex A ⟶ columnCokernelComplex B :=
-  rowCokernelMap ((flipFunctor (ModuleCat R) (down ℕ) (down ℕ)).map f)
 
 /-- The degree-`n` component of the canonical map from the total complex of `A` to the rowwise
 cokernel complex `R(A)_•`. -/
@@ -413,66 +370,5 @@ noncomputable def totalToRowCokernel
     A.total (down ℕ) ⟶ rowCokernelComplex A where
   f := totalToRowCokernelComponent A
   comm' := totalToRowCokernel_comm A
-
-/-- Helper for Chap10 Lemma 10 75 3: the row comparison map is natural in the bicomplex. -/
-private theorem totalToRowCokernel_naturality
-    {A B : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ)} (f : A ⟶ B) :
-    HomologicalComplex₂.total.map f (down ℕ) ≫ totalToRowCokernel B =
-      totalToRowCokernel A ≫ rowCokernelMap f := sorry
-
-/-- Helper for Chap10 Lemma 10 75 3: the degree-zero row augmentation kills the incoming
-horizontal differential. -/
-private theorem rowAugmentation_comp_zero
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ)) (j : ℕ) :
-    (rowComplex A j).d 1 0 ≫ (rowAugmentation A j).f 0 = 0 := sorry
-
-/-- Helper for Chap10 Lemma 10 75 3: row resolutions are exact in every positive horizontal
-degree. -/
-private theorem rowAugmentation_exactAt_succ
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ))
-    (hrows : RowsResolve A) (j i : ℕ) :
-    (rowComplex A j).ExactAt (i + 1) := by
-  -- A row augmentation is a quasi-isomorphism, and the target single complex is exact away from
-  -- degree zero, so the source row is exact in the matching positive degree.
-  have hAt : QuasiIsoAt (rowAugmentation A j) (i + 1) :=
-    (quasiIso_iff (rowAugmentation A j)).1 (hrows j) (i + 1)
-  exact
-    (quasiIsoAt_iff_exactAt' (rowAugmentation A j) (i + 1)
-      (ChainComplex.exactAt_succ_single_obj (rowCokernelObject A j) i)).1 hAt
-
-/-- Helper for Chap10 Lemma 10 75 3: row resolutions identify horizontal degree-zero homology
-with the row cokernel and make the augmentation epimorphic. -/
-private theorem rowAugmentation_exactAndEpi_zero
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ))
-    (hrows : RowsResolve A) (j : ℕ) :
-    (ShortComplex.mk ((rowComplex A j).d 1 0) ((rowAugmentation A j).f 0)
-      (rowAugmentation_comp_zero A j)).Exact ∧ Epi ((rowAugmentation A j).f 0) := sorry
-
-/-- Helper for Chap10 Lemma 10 75 3: the row-cokernel projection is surjective up to
-refinements in horizontal degree `0`. -/
-theorem rowCokernelProjection_refinement
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ))
-    (hrows : RowsResolve A) (j : ℕ) {T : ModuleCat R}
-    (y : T ⟶ rowCokernelObject A j) :
-    ∃ (T' : ModuleCat R) (π : T' ⟶ T) (_ : Epi π)
-      (z : T' ⟶ (A.X 0).X j), π ≫ y = z ≫ cokernel.π ((A.d 1 0).f j) := sorry
-
-/-- Helper for Chap10 Lemma 10 75 3: a degree-zero row cycle killed by the cokernel
-projection is a horizontal boundary up to refinements. -/
-theorem rowZeroBoundary_refinement
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ))
-    (hrows : RowsResolve A) (j : ℕ) {T : ModuleCat R}
-    (z : T ⟶ (A.X 0).X j) (hz : z ≫ cokernel.π ((A.d 1 0).f j) = 0) :
-    ∃ (T' : ModuleCat R) (π : T' ⟶ T) (_ : Epi π)
-      (w : T' ⟶ (A.X 1).X j), π ≫ z = w ≫ (A.d 1 0).f j := sorry
-
-/-- Helper for Chap10 Lemma 10 75 3: every positive horizontal row cycle is a boundary up to
-refinements. -/
-theorem rowPositiveBoundary_refinement
-    (A : HomologicalComplex₂ (ModuleCat R) (down ℕ) (down ℕ))
-    (hrows : RowsResolve A) (j i : ℕ) {T : ModuleCat R}
-    (z : T ⟶ (A.X (i + 1)).X j) (hz : z ≫ (A.d (i + 1) i).f j = 0) :
-    ∃ (T' : ModuleCat R) (π : T' ⟶ T) (_ : Epi π)
-      (w : T' ⟶ (A.X (i + 2)).X j), π ≫ z = w ≫ (A.d (i + 2) (i + 1)).f j := sorry
 
 end

@@ -37,19 +37,6 @@ abbrev baseChangeOpenFamily
     ι → (pullback f g : Scheme.{u}).Opens :=
   fun i ↦ (Opens.map (pullback.fst f g).base).obj (U i)
 
-/-- The inverse-image of an indexed open cover is an indexed open cover of the base-changed
-scheme. -/
-theorem isOpenCover_baseChangeOpenFamily
-    (f : X ⟶ S) (g : S' ⟶ S)
-    (U : ι → X.Opens) (hU : IsOpenCover U) :
-    IsOpenCover (baseChangeOpenFamily f g U) := sorry
-
-/-- Pulling an affine open family back along an affine base morphism again gives affine opens. -/
-theorem isAffineOpen_baseChangeOpenFamily_of_isAffineHom
-    (f : X ⟶ S) (g : S' ⟶ S) [IsAffineHom g]
-    (U : ι → X.Opens) (hU_affine : ∀ i, IsAffineOpen (U i)) :
-    ∀ i, IsAffineOpen (baseChangeOpenFamily f g U i) := sorry
-
 namespace Modules
 
 /-- The pullback of a scheme module along the first projection of an arbitrary scheme base

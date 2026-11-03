@@ -28,14 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
 
-/-- Every local ring of the arrow scheme of a groupoid scheme over a field has a unique minimal
-prime ideal. -/
-theorem existsUniqueMinimalPrime_stalk {S : Scheme.{u}} (G : GroupoidScheme S)
-    {k : Type u} [Field k] (uIso : G.U.left ≅ Spec (CommRingCat.of k))
-    (r : G.R.left) :
-    let R := G.R.left
-    ∃! p : Ideal (R.presheaf.stalk r),
-      p ∈ minimalPrimes (R.presheaf.stalk r) := by
-  sorry
-
 end AlgebraicGeometry.GroupoidScheme

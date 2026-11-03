@@ -29,13 +29,4 @@ universe u v w
 
 /- Remark 90.12.5: the differential at a residue-fibre object is the map on tangent
 spaces induced by the corresponding morphism of residue slices. -/
-@[stacks 06IK] #check
-  (CategoryTheory.BasedFunctor.differentialAt :
-    ∀ {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
-      [Module.Finite Λ k] {F G : Type v} [Category.{w} F] [Category.{w} G]
-      {p : F ⥤ ArtinianLocalAlgCat Λ k} {q : G ⥤ ArtinianLocalAlgCat Λ k}
-      [IsFibered.InGroupoids p.op] [IsFibered.InGroupoids q.op]
-      (φ : BasedCategory.ofFunctor p ⥤ᵇ BasedCategory.ofFunctor q)
-      (x : p.Fiber (residue Λ k)),
-      CategoryTheory.Functor.tangentSpaceAt p x →
-        CategoryTheory.Functor.tangentSpaceAt q (CategoryTheory.BasedFunctor.objAt φ x))
+

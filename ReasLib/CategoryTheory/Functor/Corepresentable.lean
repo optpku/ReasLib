@@ -24,12 +24,6 @@ universe w v u uI
 
 namespace CategoryTheory.Functor
 
-/-- A type-valued functor is corepresentable if its category of elements has an initial object. -/
-theorem isCorepresentable_of_hasInitial_elements
-    {C : Type u} [Category.{v} C] {F : C ⥤ Type w}
-    [HasInitial F.Elements] :
-    F.IsCorepresentable := sorry
-
 section
 
 variable {C : Type u} [Category.{v} C]
@@ -37,15 +31,6 @@ variable {C : Type u} [Category.{v} C]
 variable (F : C ⥤ Type w) [PreservesLimitsOfSize.{v, v} F]
 variable {I : Type uI} [Small.{v} I]
 variable (X : I → C) (x : ∀ i : I, F.obj (X i))
-
-/-- A limit-preserving type-valued functor is corepresentable if a small family of elements
-jointly generates every element under functorial images. -/
-@[stacks 0AHN]
-theorem isCorepresentable_of_preservesLimits_of_generating_family
-    (h_generate :
-      ∀ ⦃Y : C⦄ (g : F.obj Y),
-        ∃ i : I, ∃ φ : X i ⟶ Y, F.map φ (x i) = g) :
-    F.IsCorepresentable := sorry
 
 end
 

@@ -32,6 +32,5 @@ The Frobenius subfield, its compositum with the base field, restricted monomials
 #check @FieldExtension.Frobenius.subfield
 #check @FieldExtension.Frobenius.compositum
 #check @FieldExtension.PBasis.monomial
-#check @FieldExtension.PBasis.isBasis_iff_monomial_span
 
 end

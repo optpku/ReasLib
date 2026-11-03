@@ -29,31 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidAlgebraicSpace.Hom
 
-/-- If the iso-comma structure map `U ×_{f, U', t'} R' ⟶ U'` is an fppf
-covering, then it is locally surjective for the fppf topology. -/
-theorem isoCommaToTargetObject_isLocallySurjective_of_fppfCovering
-    {S : Scheme.{u}} {B : AlgebraicSpace S} {G H : GroupoidAlgebraicSpace B}
-    (f : Hom G H)
-    [FppfCovering (fun _ : PUnit ↦ (isoComma f).U.left)
-      (fun _ ↦ (isoCommaToTargetObject f).left)] :
-    Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S)
-      (isoCommaToTargetObject f).left := sorry
-
-/-- If the object map of a morphism of groupoids is locally surjective for the
-fppf topology, then its iso-comma structure map is locally surjective. -/
-theorem isoCommaToTargetObject_isLocallySurjective_of_obj {S : Scheme.{u}}
-    {B : AlgebraicSpace S} {G H : GroupoidAlgebraicSpace B} (f : Hom G H)
-    (h_obj : Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S) f.obj.left) :
-    Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S)
-      (isoCommaToTargetObject f).left := sorry
-
-/-- If the object map of a morphism of groupoids is an fppf covering, then its
-iso-comma structure map is locally surjective for the fppf topology. -/
-theorem isoCommaToTargetObject_isLocallySurjective_of_obj_fppfCovering
-    {S : Scheme.{u}} {B : AlgebraicSpace S} {G H : GroupoidAlgebraicSpace B}
-    (f : Hom G H)
-    [FppfCovering (fun _ : PUnit ↦ G.U.left) (fun _ ↦ f.obj.left)] :
-    Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S)
-      (isoCommaToTargetObject f).left := sorry
-
 end AlgebraicGeometry.GroupoidAlgebraicSpace.Hom

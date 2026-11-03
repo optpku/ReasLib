@@ -185,153 +185,27 @@ def splitFiniteZeroFiber : Prop :=
 
 end QuasiFinite
 
-/-- Stacks Lemma 10.153.3 (tag `04GG`): henselianity, arbitrary simple-root
-lifting, coprime-factorization lifting, etale-neighborhood retractions, and
-the finite and finite-type splitting criteria are equivalent. -/
-@[stacks 04GG "henselian local ring criteria"]
-theorem tfae :
-    List.TFAE
-      [ HenselianLocalRing R
-      , Root.simpleLift R
-      , Factorization.monicCoprimeLift R
-      , Factorization.monicCoprimeLiftWithDegree R
-      , Factorization.coprimeLift R
-      , Factorization.coprimeLiftWithDegree R
-      , Etale.hasRetraction R
-      , Etale.hasUniqueRetraction R
-      , Finite.localProduct R
-      , Finite.finiteLocalProduct R
-      , FiniteType.splitFiniteNonQuasiFinite R
-      , FiniteType.splitFinitePositiveFiber R
-      , QuasiFinite.splitFiniteZeroFiber R
-      ] := sorry
-
 namespace Root
-
-/-- The arbitrary simple-root lifting criterion is equivalent to henselianity. -/
-@[stacks 04GG "henselianity and arbitrary simple-root lifting"]
-theorem henselian_iff_simpleLift :
-    HenselianLocalRing R ↔ simpleLift R := sorry
 
 end Root
 
 namespace Factorization
 
-/-- The monic coprime-factorization lifting criterion is equivalent to
-henselianity. -/
-@[stacks 04GG "henselianity and monic coprime factorization lifting"]
-theorem henselian_iff_monicCoprimeLift :
-    HenselianLocalRing R ↔ monicCoprimeLift R := sorry
-
-/-- The degree-preserving monic coprime-factorization lifting criterion is
-equivalent to henselianity. -/
-@[stacks 04GG "henselianity and monic coprime factorization lifting with degree"]
-theorem henselian_iff_monicCoprimeLiftWithDegree :
-    HenselianLocalRing R ↔ monicCoprimeLiftWithDegree R := sorry
-
-/-- The arbitrary coprime-factorization lifting criterion is equivalent to
-henselianity. -/
-@[stacks 04GG "henselianity and coprime factorization lifting"]
-theorem henselian_iff_coprimeLift :
-    HenselianLocalRing R ↔ coprimeLift R := sorry
-
-/-- The degree-preserving arbitrary coprime-factorization lifting criterion
-is equivalent to henselianity. -/
-@[stacks 04GG "henselianity and coprime factorization lifting with degree"]
-theorem henselian_iff_coprimeLiftWithDegree :
-    HenselianLocalRing R ↔ coprimeLiftWithDegree R := sorry
-
 end Factorization
 
 namespace Etale
-
-/-- The etale-neighborhood retraction criterion is equivalent to henselianity. -/
-@[stacks 04GG "henselianity and etale neighborhood retractions"]
-theorem henselian_iff_hasRetraction :
-    HenselianLocalRing R ↔ hasRetraction R := sorry
-
-/-- The unique etale-neighborhood retraction criterion is equivalent to
-henselianity. -/
-@[stacks 04GG "henselianity and unique etale neighborhood retractions"]
-theorem henselian_iff_hasUniqueRetraction :
-    HenselianLocalRing R ↔ hasUniqueRetraction R := sorry
 
 end Etale
 
 namespace Finite
 
-/-- The local-product criterion for finite algebras is equivalent to
-henselianity. -/
-@[stacks 04GG "henselianity and finite algebra local products"]
-theorem henselian_iff_localProduct :
-    HenselianLocalRing R ↔ localProduct R := sorry
-
-/-- The finite-local-product criterion for finite algebras is equivalent to
-henselianity. -/
-@[stacks 04GG "henselianity and finite algebra finite local products"]
-theorem henselian_iff_finiteLocalProduct :
-    HenselianLocalRing R ↔ finiteLocalProduct R := sorry
-
 end Finite
 
 namespace FiniteType
 
-/-- The finite-type splitting criterion with no quasi-finite closed-fiber
-points is equivalent to henselianity. -/
-@[stacks 04GG "henselianity and finite-type non-quasi-finite splitting"]
-theorem henselian_iff_splitFiniteNonQuasiFinite :
-    HenselianLocalRing R ↔ splitFiniteNonQuasiFinite R := sorry
-
-omit [IsLocalRing R] in
-/-- A henselian local base splits any finite-type algebra into a module-finite
-part and a residual source-universe algebra without quasi-finite points over
-the closed point. -/
-@[stacks 04GG "finite-type non-quasi-finite split from henselianity"]
-theorem existsNonQuasiFiniteSplit_of_henselian
-    {S : Type v} [CommRing S] [Algebra R S] [Algebra.FiniteType R S]
-    [HenselianLocalRing R] :
-    ∃ D : Algebra.FinitePartDecomposition R S,
-      D.noQuasiFinitePoints
-        (@IsLocalRing.closedPoint R _ HenselianLocalRing.toIsLocalRing) := sorry
-
-/-- The finite-type splitting criterion with positive-dimensional closed
-fiber is equivalent to henselianity. -/
-@[stacks 04GG "henselianity and finite-type positive-fiber splitting"]
-theorem henselian_iff_splitFinitePositiveFiber :
-    HenselianLocalRing R ↔ splitFinitePositiveFiber R := sorry
-
-omit [IsLocalRing R] in
-/-- A henselian local base splits any finite-type algebra into a module-finite
-part and a residual algebra whose closed fiber has positive-dimensional
-minimal-prime components. -/
-@[stacks 04GG "finite-type positive-fiber split from henselianity"]
-theorem existsPositiveFiberSplit_of_henselian
-    {S : Type v} [CommRing S] [Algebra R S] [Algebra.FiniteType R S]
-    [HenselianLocalRing R] :
-    ∃ D : Algebra.FinitePartDecomposition R S,
-      D.positiveDimensionalFiber
-        (@IsLocalRing.closedPoint R _ HenselianLocalRing.toIsLocalRing) := sorry
-
 end FiniteType
 
 namespace QuasiFinite
-
-/-- The quasi-finite splitting criterion with subsingleton closed fiber is
-equivalent to henselianity. -/
-@[stacks 04GG "henselianity and quasi-finite zero-fiber splitting"]
-theorem henselian_iff_splitFiniteZeroFiber :
-    HenselianLocalRing R ↔ splitFiniteZeroFiber R := sorry
-
-omit [IsLocalRing R] in
-/-- A henselian local base splits a finite-type quasi-finite algebra into a
-module-finite part and a residual algebra with subsingleton closed fiber. -/
-@[stacks 04GG "quasi-finite zero-fiber split from henselianity"]
-theorem existsZeroFiberSplit_of_henselian
-    {S : Type v} [CommRing S] [Algebra R S]
-    [HenselianLocalRing R] (hquasiFinite : Algebra.FiniteType.QuasiFinite R S) :
-    ∃ D : Algebra.FinitePartDecomposition R S,
-      D.subsingletonFiber
-        (@IsLocalRing.closedPoint R _ HenselianLocalRing.toIsLocalRing) := sorry
 
 end QuasiFinite
 

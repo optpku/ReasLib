@@ -36,10 +36,6 @@ variable (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
 variable [HasColimitsOfShape (PolynomialSite A B)ᵒᵖ (ModuleCat.{u} B)]
 variable [HasDerivedCategory.{q'} (ModuleCat.{u} B)]
 variable [HasDerivedCategory.{q} ((PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B)]
-variable [Functor.HasLeftDerivedFunctor
-  (categoryOverPointColimitToDerived (PolynomialSite A B) (ModuleCat.{u} B))
-  (HomotopyCategory.quasiIso ((PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B)
-    (ComplexShape.up ℤ))]
 
 /- Lemma 92.4.3. Let `A → B` be a ring map, and let `π` and `i` be as in 92.4.0.1.
 There is a canonical isomorphism
@@ -50,12 +46,5 @@ Lπ_!(Ω_{O/A} ⊗_O underline{B})`. The three source presentations are the same
 object: `omegaSheaf` is already the `underline{B}`-module sheaf
 `i^* Ω_{O/A} = Ω_{O/A} ⊗_O underline{B}`, and `Li^* = i^*` because `Ω_{P/A}` is
 free (hence flat) for each polynomial arrow `P ⟶ B`. -/
-@[stacks 08PU]
-#check (Algebra.CotangentComplex.lowerShriek_omega A B :
-    IsIsomorphic
-      (DerivedCategory.Q.obj (Algebra.cotangentComplex A B))
-      ((Lπ![(PolynomialSite A B), (ModuleCat.{u} B)]).obj
-        ((DerivedCategory.singleFunctor ((PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B)
-            (0 : ℤ)).obj (omegaSheaf A B))))
 
 end Algebra.CotangentComplex

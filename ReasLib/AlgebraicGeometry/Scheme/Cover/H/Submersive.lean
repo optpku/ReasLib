@@ -26,13 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- For a finite family of finite type morphisms to a Noetherian scheme, the
-coproduct morphism is universally submersive exactly when the family is an h
-covering. -/
-theorem universallySubmersive_sigmaDesc_iff_hCovering
-    {X : Scheme.{u}} {ι : Type u} [Finite ι] [IsNoetherian X]
-    (family : ι → Over X) [∀ i, Scheme.Hom.FiniteType (family i).hom] :
-    UniversallySubmersive (Limits.Sigma.desc (fun i ↦ (family i).hom)) ↔
-      HCovering family := sorry
-
 end AlgebraicGeometry.Scheme

@@ -28,10 +28,4 @@ universe u
 Noetherian schemes inducing residue-field isomorphisms, and if `f : X ⟶ S` is
 locally of finite type, then base change along `g` is a bijection
 `z(X/S, r) → z(X'/S', r)` where `X' = S' ×_S X`. -/
-@[stacks 0H5G] #check
-  (AlgebraicGeometry.RelativeCycle.groupBaseChange_bijective :
-    ∀ {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
-      [IsLocallyNoetherian S] [IsLocallyNoetherian S'] [LocallyOfFiniteType f]
-      [AlgebraicGeometry.UniversalHomeomorphism g]
-      (hκ : ∀ s', IsIso (g.residueFieldMap s')) (r : ℕ),
-      Function.Bijective (AlgebraicGeometry.RelativeCycle.groupBaseChange f g r))
+

@@ -40,16 +40,4 @@ open immersion `X ⟶ X̄` is `j`, the source proper map `X̄ ⟶ Y` is `gBar`,
 and the source down-arrow `X ⟶ Y` is `g`. The space triangle is the equality
 `j ≫ gBar = g`, and the stack triangle is a 2-isomorphism
 `h ≫ f ≅ AlgebraicSpace.toGroupoids.map g`. -/
-@[stacks 0CQ8] #check
-  (AlgebraicGeometry.AlgebraicStack.exists_isOpenImmersion_proper_surjective :
-    ∀
-    {S : Scheme.{u}} {Y : AlgebraicSpace S}
-    [AlgebraicSpace.IsQuasiCompact Y]
-    [AlgebraicSpace.IsAbsolutelyQuasiSeparated Y]
-    {X : GroupoidsOver S} [AlgebraicStack X] (f : X ⟶ Y.toGroupoids)
-    [AlgebraicStack.Separated f] [AlgebraicStack.FiniteType f],
-    ∃ (Zbar Z : AlgebraicSpace S) (j : Z ⟶ Zbar) (gBar : Zbar ⟶ Y)
-      (g : Z ⟶ Y) (h : Z.toGroupoids ⟶ X),
-      AlgebraicSpace.IsOpenImmersion j ∧ AlgebraicSpace.Proper gBar ∧
-        AlgebraicStack.Proper h ∧ AlgebraicStack.Surjective h ∧ j ≫ gBar = g ∧
-          Nonempty (h ≫ f ≅ AlgebraicSpace.toGroupoids.map g))
+

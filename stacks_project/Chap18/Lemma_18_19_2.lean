@@ -71,9 +71,5 @@ variable (G : PresheafOfModules ((Over.forget U).op ⋙ R)) (V : C)
 /- Lemma 18.19.2 (2), explicit formula: before sheafification, lower shriek at `V` is the
 coproduct indexed by arrows `V ⟶ U`; the shared API states this as invertibility of the
 canonical summandwise map. -/
-@[stacks 03DI "(2), coproduct formula"]
-#check
-  (coproductToLowerShriek_isIso R U G V :
-    IsIso (coproductToLowerShriek R U G V))
 
 end PresheafOfModules.Localization

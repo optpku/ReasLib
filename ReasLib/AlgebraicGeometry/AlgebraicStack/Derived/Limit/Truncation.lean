@@ -22,27 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- A derived fppf module on an algebraic stack whose cohomology sheaves are locally
-quasi-coherent and satisfy flat base change admits a distinguished homotopy-limit
-presentation compatible with its canonical lower-truncation projections. -/
-theorem lowerTruncationComparison_id
-    {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    (K : ModuleDerived X)
-    (hK : DerivedCategory.cohomologyIn (FppfModules.lqcohFbc X) K) :
-    Nonempty (HomotopyLimit.Comparison (DerivedCategory.Truncation.Lower.cone K)
-      (𝟙 K)) := sorry
-
-/-- A morphism from a derived fppf module on an algebraic stack to a homotopy limit
-of its canonical lower truncations is an isomorphism if it respects the canonical
-projections and the cohomology sheaves are locally quasi-coherent and satisfy flat
-base change. -/
-theorem lowerTruncationComparison_isIso
-    {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    (K : ModuleDerived X)
-    (hK : DerivedCategory.cohomologyIn (FppfModules.lqcohFbc X) K)
-    {L : ModuleDerived X} (c : K ⟶ L)
-    (hc : Nonempty (HomotopyLimit.Comparison
-      (DerivedCategory.Truncation.Lower.cone K) c)) :
-    IsIso c := sorry
-
 end AlgebraicGeometry.AlgebraicStack

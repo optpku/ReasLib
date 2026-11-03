@@ -28,12 +28,6 @@ namespace PrimeSpectrum
 
 variable {R : Type u} [CommSemiring R]
 
-/-- The principal nonmembership subsets of a prime spectrum form a basis for
-the Zariski topology of every commutative ring. -/
-theorem isTopologicalBasis_notMem :
-    ∀ {A : Type u} [CommRing A], TopologicalSpace.IsTopologicalBasis
-      (Set.range fun f : A => {p : PrimeSpectrum A | f ∉ p.asIdeal}) := sorry
-
 /-- A point outside a zero locus lies in a principal basic open defined by an
 element of the defining set, and that basic open is disjoint from the zero
 locus. -/

@@ -73,13 +73,6 @@ theorem projectiveDet_comp (f g : M →ₗ[A] M) :
   rw [projectiveDet_of_presentation p, projectiveDet_of_presentation p,
     projectiveDet_of_presentation p, hlift, det_comp]
 
-/-- Rectangular composites have equal determinants when their finite-projective
-modules have equal rank at every prime. -/
-theorem projectiveDet_comp_comm
-    (h_rank : ∀ p : PrimeSpectrum A, Module.rankAtStalk M p = Module.rankAtStalk N p)
-    (φ : M →ₗ[A] N) (ψ : N →ₗ[A] M) :
-    projectiveDet (φ ∘ₗ ψ) = projectiveDet (ψ ∘ₗ φ) := sorry
-
 /-- The determinant of a finite-projective endomorphism commutes with extension of scalars. -/
 theorem projectiveDet_baseChange {A' : Type w} [CommRing A'] [Algebra A A']
     (φ : M →ₗ[A] M) :

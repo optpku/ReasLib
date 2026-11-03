@@ -21,13 +21,5 @@ chapter deliberately recalls the derived comparison rather than claiming a direc
 open CategoryTheory
 open SheafOfModules.RingedSite.Cech
 
-@[stacks 01EN] #check @deltaFunctor_isUniversal_of_coversTop
-@[stacks 01EN] #check @degreeZero
-@[stacks 01EN] #check @rightDerived
-@[stacks 01EN] #check @derivedDeltaFunctor
-@[stacks 01EN] #check @canonicalZeroIso
-@[stacks 01EN] #check @canonicalDeltaIso
-@[stacks 01EN] #check @canonicalDegreeIso
-
 /- The injective-resolution computation remains the generic owner used by the total-complex roof. -/
 #check @CategoryTheory.InjectiveResolution.isoRightDerivedObj

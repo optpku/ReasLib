@@ -27,11 +27,4 @@ universe u
 morphism of algebraic spaces over `S`. Then `f` is quasi-affine in the sense of
 Section 67.3 if and only if for all affine schemes `Z` and morphisms `Z ⟶ Y`
 the scheme `X ×_Y Z` is quasi-affine. -/
-@[stacks 03WK] #check
-  (AlgebraicGeometry.AlgebraicSpace.quasiAffineHom_presheaf_iff_isQuasiAffine :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
-      (hf : yoneda.relativelyRepresentable f),
-        (over (@QuasiAffineHom : MorphismProperty Scheme.{u})).presheaf f ↔
-          ∀ {Z : Over S} [IsAffine Z.left]
-            (g : yoneda.obj Z ⟶ Y.functorOfPoints),
-            (hf.pullback g).left.IsQuasiAffine)
+

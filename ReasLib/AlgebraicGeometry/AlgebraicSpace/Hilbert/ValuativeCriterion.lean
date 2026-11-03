@@ -19,9 +19,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Hilbert
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- The Hilbert functor of a proper morphism of finite presentation satisfies
-the existence part of the valuative criterion. -/
-instance instExistence (f : X ⟶ B) [FinitePresentation f] [Proper f] :
-    SchemeOver.ValuativeCriterion.Existence (hilbert f) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Hilbert

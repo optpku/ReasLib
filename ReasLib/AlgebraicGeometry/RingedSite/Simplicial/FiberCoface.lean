@@ -37,29 +37,4 @@ variable [∀ n, ∀ P : (F.obj (op n))ᵒᵖ ⥤ Type w,
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ ⥤ Type w),
     ((F.map φ.op).toFunctor).op.HasPointwiseRightKanExtension P]
 
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (fiberStageMorphism F J O n).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w}
-      (fiberRingedToposMap F J O φ).structureMap).IsRightAdjoint]
-variable [∀ n, ToposHom.HasModulePullbackDerived (fiberStageMorphism F J O n)]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    ToposHom.HasModulePullbackDerived (fiberRingedToposMap F J O φ)]
-
-/-- A module sheaf on a fiberwise simplicial total ringed site is cartesian if and only if every
-coface comparison is an isomorphism. -/
-theorem Module.isCartesian_iff_delta
-    (M : SheafOfModules.{w} (fiberTotalRingedSite F J O).structureSheaf) :
-    Grothendieck.Module.IsCartesian F J O M ↔
-      ∀ {n : ℕ} (j : Fin (n + 2)),
-        IsIso (Grothendieck.moduleTransition F J O (SimplexCategory.δ j) M) := sorry
-
-/-- An unbounded derived module on a fiberwise simplicial total ringed site is cartesian if and
-only if every derived coface comparison is an isomorphism. -/
-theorem ModuleDerived.isCartesian_iff_delta
-    (K : Hom.ModuleDerived.{w} (fiberTotalRingedSite F J O)) :
-    Grothendieck.ModuleDerived.IsCartesian F J O K ↔
-      ∀ {n : ℕ} (j : Fin (n + 2)),
-        IsIso (Grothendieck.moduleDerivedTransition F J O (SimplexCategory.δ j) K) := sorry
-
 end CategoryTheory.Grothendieck

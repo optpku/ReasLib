@@ -70,38 +70,6 @@ Source/core/bridge triage:
 -- inverse systems are eventually constant in each total degree because the alternating Čech
 -- complex is finite. Applying the Milnor-type limit comparison then shows that `τ.app F` is an
 -- isomorphism in `D(Ab)`.
-/-- A compatible alternating Čech comparison is invertible at a complex satisfying the canonical
-basiswise acyclicity predicate. -/
-theorem isIso_app_of_basiswise_acyclicity
-    (F : CochainComplex (RingedSpace.Modules X) ℤ)
-    {𝓑 : Set (Opens X.carrier)}
-    (h𝓑 : Opens.IsBasis 𝓑)
-    (τ : moduleAlternatingCechToDerivedFunctor X 𝒰 ⟶
-      (DerivedCategory.Q : CochainComplex (RingedSpace.Modules X) ℤ ⥤
-        DerivedCategory (RingedSpace.Modules X)) ⋙ toAbelian X)
-    (hτ : IsModuleAlternatingCechToDerivedGlobalSectionsComparison X 𝒰 τ)
-    (hacyclic : ModuleCech.BasiswiseAcyclic 𝒰 F 𝓑) :
-    IsIso (τ.app F) := sorry
-
-/-- Lemma 20.40.2: for a finite open covering `𝒰` with `iSup 𝒰 = ⊤` of a ringed space
-`(X, 𝒪_X)`, assume `𝓑` is a basis of opens of `X`, every finite intersection of members of `𝒰`
-lies in `𝓑`, and for every `U ∈ 𝓑`, every `p > 0`, and every `q : ℤ`, the higher cohomology
-groups of the underlying abelian sheaves of `F.X q`, `cokernel (F.d (q - 1) q)`, and
-`F.homology q` vanish on `U`. Then there exists a comparison morphism of Lemma `20.40.1` from the
-total alternating Čech complex of `F` to `RΓ(X, F)` whose component at `F` is an isomorphism in
-`D(AddCommGrpCat)`. -/
-@[stacks 08C2]
-theorem exists_moduleAlternatingCechToDerivedGlobalSections_isIso_of_basiswise_acyclicity
-    (h𝒰 : iSup 𝒰 = ⊤)
-    (F : CochainComplex (RingedSpace.Modules X) ℤ)
-    {𝓑 : Set (Opens X.carrier)}
-    (h𝓑 : Opens.IsBasis 𝓑)
-    (hacyclic : ModuleCech.UnderlyingBasiswiseAcyclic 𝒰 F 𝓑) :
-    ∃ τ : moduleAlternatingCechToDerivedFunctor X 𝒰 ⟶
-        (DerivedCategory.Q : CochainComplex (RingedSpace.Modules X) ℤ ⥤
-          DerivedCategory (RingedSpace.Modules X)) ⋙ toAbelian X,
-      IsModuleAlternatingCechToDerivedGlobalSectionsComparison X 𝒰 τ ∧
-        IsIso (τ.app F) := sorry
 
 end
 

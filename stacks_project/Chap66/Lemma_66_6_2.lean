@@ -17,6 +17,4 @@ universe u
 Zariski covering `X = ⋃ X_i` such that each algebraic space `X_i` has a surjective étale
 covering by an affine scheme. We may in addition assume each `X_i` maps into an affine
 open of `S`. -/
-@[stacks 03FY] #check (AlgebraicGeometry.AlgebraicSpace.exists_affineEtaleZariskiCover :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S),
-    Nonempty (AlgebraicGeometry.AlgebraicSpace.AffineEtaleZariskiCover.{u} X))
+

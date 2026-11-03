@@ -32,24 +32,6 @@ variable {X : RingedSpace.{u}}
 variable [HasSheafify (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}]
 variable [HasExt.{u} (Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u})]
 
-/-- Lemma 20.12.3 (09SY), module-valued form: a flasque module sheaf has zero positive-degree
-cohomology over every open, retaining the `sectionsRingOnOpen`-module structure. -/
-@[stacks 09SY "module-valued cohomology of a flasque sheaf"]
-theorem isZero_module_of_flasque
-    (ℱ : X.Modules)
-    [TopCat.Sheaf.IsFlasque ((moduleUnderlyingSheaf X).obj ℱ)]
-    (U : Opens X.carrier) {p : ℕ} (hp : 0 < p) :
-    IsZero (moduleCohomologyAtOpen U ℱ p) := sorry
-
-/-- Source-facing bridge from explicit underlying-sheaf flasqueness to the module-valued result. -/
-@[stacks 09SY "explicit module flasque-cohomology bridge"]
-theorem isZero_module_of_flasque'
-    (ℱ : X.Modules)
-    (hℱ : TopCat.Sheaf.IsFlasque ((moduleUnderlyingSheaf X).obj ℱ))
-    (U : Opens X.carrier) (p : ℕ) (hp : 0 < p) :
-    IsZero (moduleCohomologyAtOpen U ℱ p) := sorry
-
-
 end AlgebraicGeometry.RingedSpace.ModuleCohomology
 
 end

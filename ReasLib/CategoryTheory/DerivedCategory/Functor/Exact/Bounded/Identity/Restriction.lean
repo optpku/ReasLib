@@ -34,16 +34,4 @@ namespace CategoryTheory.ExactFunctor.Derived.Restriction
 variable (A : Type u) [Category.{v} A] [Abelian A]
   [HasDerivedCategory.{w} A]
 
-/-- Restrict the ambient exact-derived identity comparison to an arbitrary
-object property preserved by the bundled exact identity. -/
-@[stacks 015F "identity comparison for property-restricted exact derived functors"]
-noncomputable def idFunctorIso
-    (P : ObjectProperty (DerivedCategory A))
-    (h : P ≤ P.inverseImage (ExactFunctor.id A).mapDerivedCategory) :
-    restrict (ExactFunctor.id A).mapDerivedCategory h ≅
-      Functor.id P.FullSubcategory :=
-  restrict.natIso h (restrict.mapsToId P)
-      (ExactFunctor.MapDerivedCategory.idFunctorIso A) ≪≫
-    restrict.idIso P
-
 end CategoryTheory.ExactFunctor.Derived.Restriction

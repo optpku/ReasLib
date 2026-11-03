@@ -59,53 +59,12 @@ def locallyConstantPresheaf : (Opens X)ᵒᵖ ⥤ AddCommGrpCat.{max u v} where
   map_id _ := by ext; rfl
   map_comp _ _ := by ext; rfl
 
-/-- Locally constant functions satisfy the sheaf condition for open covers. -/
-theorem isSheaf_locallyConstantPresheaf :
-    Presheaf.IsSheaf (Opens.grothendieckTopology X) (locallyConstantPresheaf X A) := sorry
-
-/-- The abelian sheaf of locally constant `A`-valued functions on `X`. -/
-def locallyConstantSheaf : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max u v} :=
-  ⟨locallyConstantPresheaf X A, isSheaf_locallyConstantPresheaf X A⟩
-
-/-- Sections of the locally constant sheaf over `U` are locally constant functions on `U`. -/
-theorem locallyConstantSheaf_obj_obj (U : (Opens X)ᵒᵖ) :
-    (locallyConstantSheaf X A).obj.obj U = AddCommGrpCat.of (LocallyConstant U.unop A) := rfl
-
 end Presheaf
 
 section Comparison
 
 variable (X : Type u) [TopologicalSpace X] (A : Type v) [AddCommGroup A]
   [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{max u v}]
-
-/-- The morphism from the constant sheaf on `B` to the locally constant `A`-valued sheaf which
-is adjoint to `b ↦ const (φ b)` on global sections. For a bijective `φ` this is the
-identification of the constant sheaf with the sheaf of locally constant functions. -/
-noncomputable def constantSheafToLocallyConstantSheaf {B : Type (max u v)} [AddCommGroup B]
-    (φ : B →+ A) :
-    (constantSheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max u v}).obj
-        (AddCommGrpCat.of B) ⟶ locallyConstantSheaf X A :=
-  ((constantSheafAdj (Opens.grothendieckTopology X) AddCommGrpCat.{max u v}
-      (Limits.isTerminalTop (α := Opens X))).homEquiv _ _).symm
-    (AddCommGrpCat.ofHom
-      ((LocallyConstant.constAddMonoidHom : A →+ LocallyConstant (⊤ : Opens X) A).comp φ))
-
-/-- On global sections, `constantSheafToLocallyConstantSheaf φ` corresponds under the
-constant-sheaf adjunction to `b ↦ const (φ b)`. -/
-theorem constantSheafAdj_homEquiv_constantSheafToLocallyConstantSheaf
-    {B : Type (max u v)} [AddCommGroup B] (φ : B →+ A) :
-    (constantSheafAdj (Opens.grothendieckTopology X) AddCommGrpCat.{max u v}
-        (Limits.isTerminalTop (α := Opens X))).homEquiv _ _
-        (constantSheafToLocallyConstantSheaf X A φ) =
-      AddCommGrpCat.ofHom
-        ((LocallyConstant.constAddMonoidHom : A →+ LocallyConstant (⊤ : Opens X) A).comp φ) :=
-  Equiv.apply_symm_apply _ _
-
-/-- For a bijective `φ`, the comparison from the constant sheaf to the sheaf of locally
-constant functions is an isomorphism. -/
-theorem isIso_constantSheafToLocallyConstantSheaf {B : Type (max u v)} [AddCommGroup B]
-    {φ : B →+ A} (hφ : Function.Bijective φ) :
-    IsIso (constantSheafToLocallyConstantSheaf X A φ) := sorry
 
 end Comparison
 

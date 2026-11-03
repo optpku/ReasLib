@@ -66,13 +66,6 @@ class IsCompatible (J : ∀ n, Precoverage (C.obj n)) (J' : ∀ n, Precoverage (
   /-- The presenting functors satisfy `a'₀ ∘ h₀ = h₋₁ ∘ a₀` as morphisms of sites. -/
   comp_eq : u0' ⋙ (α.app ⦋0⦌).toFunctor = v ⋙ u0
 
-/-- Compatibility is exactness of `v` together with the degree-zero presenting-functor square. -/
-theorem IsCompatible.iff :
-    IsCompatible J J' K K' u0 u0' α v ↔
-      IsExactMorphismOfSites K'.toGrothendieck K.toGrothendieck v ∧
-        u0' ⋙ (α.app ⦋0⦌).toFunctor = v ⋙ u0 :=
-  sorry
-
 variable [h : IsCompatible J J' K K' u0 u0' α v]
 include h
 
@@ -81,13 +74,6 @@ def IsCompatible.topos : MorphismOfTopoiIn K'.toGrothendieck K.toGrothendieck :=
   @Functor.morphismOfTopoiInOfContinuous _ _ _ _ v
     K'.toGrothendieck K.toGrothendieck h.isExact.toIsContinuous _ _
     h.isExact.preservesFiniteLimits_sheafPullback
-
-/-- Inverse image of `IsCompatible.topos` is sheaf pullback along `v`. -/
-theorem IsCompatible.topos_inverseImage :
-    (IsCompatible.topos J J' K K' u0 u0' α v).inverseImage =
-      @Functor.sheafPullback _ _ _ _ v (Type w) _ K'.toGrothendieck K.toGrothendieck
-        h.isExact.toIsContinuous _ :=
-  sorry
 
 /-- Inverse images of `a'₀ ∘ h₀` and `h₋₁ ∘ a₀` are canonically isomorphic as morphisms of
 topoi, by the comparison associated to their commutative square of continuous functors. -/
@@ -101,20 +87,5 @@ def IsCompatible.inverseImage_comp :
     _ _ h.isExact.toIsContinuous _ (Type w) _ _ _ _ _ _ _ _ h.comp_eq.symm
 
 end
-
-/-- The identity functor is compatible with the identity morphism of simplicial sites and
-equal augmentations. -/
-instance IsCompatible.id {C : SimplexCategory ⥤ Cat.{v, u}}
-    (J : ∀ n, Precoverage (C.obj n)) {D : Type u} [Category.{v} D] (K : Precoverage D)
-    (u0 : D ⥤ C.obj ⦋0⦌)
-    [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
-    [HasWeakSheafify K.toGrothendieck (Type w)]
-    [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Type w),
-        ((C.map φ).toFunctor).op.HasLeftKanExtension P]
-    [∀ P : Dᵒᵖ ⥤ Type w, u0.op.HasLeftKanExtension P]
-    [∀ P : Dᵒᵖ ⥤ Type w, (𝟭 D).op.HasLeftKanExtension P]
-    [IsMorphismDiagram C J] [IsMorphism J J (𝟙 C)] [IsAugmentation C J K u0] :
-    IsCompatible J J K K u0 u0 (𝟙 C) (𝟭 D) :=
-  sorry
 
 end CategoryTheory.SimplicialSites

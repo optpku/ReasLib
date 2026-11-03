@@ -24,5 +24,4 @@ This file recalls Lemma 15.12.8 and its concrete natural comparison map from the
 #check @RingPairCat.henselizationIntersectionToPi
 
 -- Lemma 15.12.8: the map is an isomorphism for a finite nonempty pairwise-comaximal family.
-@[stacks 0H7Q "Lemma 15.12.8"]
-#check @RingPairCat.henselizationIntersectionToPi_bijective
+

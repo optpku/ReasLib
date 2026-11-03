@@ -39,9 +39,4 @@ abbrev ofAction {B : Scheme.{u}} (G : Grp (Over B))
     (X : GroupScheme.Action G) : Groupoid B :=
   AlgebraicGeometry.GroupoidScheme.ofAction G X
 
-/-- Compatibility spelling for an action groupoid regarded over an ambient base scheme. -/
-abbrev action {S : Scheme.{u}} (Y : Over S) (G : Grp (Over Y.left))
-    (X : GroupScheme.Action G) : Groupoid S :=
-  AlgebraicGeometry.GroupoidScheme.action Y G X
-
 end AlgebraicGeometry.Scheme.Groupoid

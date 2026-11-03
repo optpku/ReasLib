@@ -28,21 +28,4 @@ variable {F : Type v} [Category.{w} F]
 
 namespace CategoryTheory.Functor
 
-/-- A deformation category is a predeformation category satisfying the
-Rim-Schlessinger condition. -/
-class IsDeformationCategory (p : F ⥤ ArtinianLocalAlgCat Λ k) : Prop
-    extends IsPredeformationCategory p where
-  [hasRimSchlessinger : HasRimSchlessinger p]
-
-attribute [instance] IsDeformationCategory.hasRimSchlessinger
-
-/-- The identity functor on `ArtinianLocalAlgCat Λ k` is a deformation category. -/
-instance instIsDeformationCategoryId :
-    IsDeformationCategory (𝟭 (ArtinianLocalAlgCat Λ k)) := sorry
-
-/-- A functor is a deformation category iff it is a predeformation category and satisfies
-the Rim-Schlessinger condition (RS). -/
-theorem isDeformationCategory_iff (p : F ⥤ ArtinianLocalAlgCat Λ k) :
-    IsDeformationCategory p ↔ IsPredeformationCategory p ∧ HasRimSchlessinger p := sorry
-
 end CategoryTheory.Functor

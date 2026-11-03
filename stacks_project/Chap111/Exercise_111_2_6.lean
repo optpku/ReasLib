@@ -28,6 +28,3 @@ subextensions. -/
     (_ : Algebra.IsIntegral R S) (s : Finset S),
     Module.Finite R (Algebra.FiniteAdjoin.stage R S s))
 
-#check (Algebra.FiniteAdjoin.toRing_bijective :
-  ∀ (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S],
-    Function.Bijective (Algebra.FiniteAdjoin.toRing R S))

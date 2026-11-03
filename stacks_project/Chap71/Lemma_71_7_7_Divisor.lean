@@ -24,17 +24,3 @@ noncomputable section
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.zeroScheme_isLocallyPrincipalClosedSubspace :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (L : X.Modules)
-    [isInvertibleObject L] (s : L.sections),
-    IsLocallyPrincipal (zeroSchemeι L s))
-
-#check (AlgebraicGeometry.AlgebraicSpace.zeroScheme_isEffectiveCartierDivisor_iff_isRegularSection :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (L : X.Modules)
-    [isInvertibleObject L] (s : L.sections),
-    IsEffectiveCartierDivisor (zeroSchemeι L s) ↔ IsRegularSection L s)
-
-#check (AlgebraicGeometry.AlgebraicSpace.instIsEffectiveCartierDivisor_zeroSchemeι :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (L : X.Modules)
-    [isInvertibleObject L] (s : L.sections) [IsRegularSection L s],
-    IsEffectiveCartierDivisor (zeroSchemeι L s))

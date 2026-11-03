@@ -39,24 +39,7 @@ variable (c : ComplexShape I) [c.TensorSigns]
 def termwiseFlat : ObjectProperty (HomologicalComplex C c) :=
   fun K ↦ K.IsKFlat ∧ K.IsTermwiseFlat
 
-/-- Membership in `HomologicalComplex.KFlat.termwiseFlat` is exactly the conjunction of
-K-flatness and termwise flatness. -/
-theorem termwiseFlat_iff (K : HomologicalComplex C c) :
-    termwiseFlat c K ↔ K.IsKFlat ∧ K.IsTermwiseFlat := sorry
-
-/-- A K-flat termwise-flat homological complex is K-flat. -/
-theorem termwiseFlat.isKFlat {K : HomologicalComplex C c}
-    (hK : termwiseFlat c K) : K.IsKFlat := sorry
-
-/-- A K-flat termwise-flat homological complex is termwise flat. -/
-theorem termwiseFlat.isTermwiseFlat {K : HomologicalComplex C c}
-    (hK : termwiseFlat c K) : K.IsTermwiseFlat := sorry
-
 namespace termwiseFlat
-
-/-- K-flat termwise-flat complexes are invariant under isomorphisms. -/
-instance isClosedUnderIsomorphisms :
-    (termwiseFlat (C := C) c).IsClosedUnderIsomorphisms := sorry
 
 end termwiseFlat
 

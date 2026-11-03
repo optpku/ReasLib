@@ -29,12 +29,4 @@ namespace AlgebraicGeometry.GroupoidsOver
 variable {S : Scheme.{u}} [IsLocallyNoetherian S]
 variable {X Y Z : GroupoidsOver S}
 
-/-- The canonical two-fibre product of a cospan of categories fibred in groupoids
-over a locally Noetherian scheme satisfies the Rim-Schlessinger condition when
-all three categories satisfy it. -/
-instance instHasRimSchlessinger_twoFibreProduct
-    (p : X ⟶ Y) (q : Z ⟶ Y)
-    [HasRimSchlessinger X] [HasRimSchlessinger Y] [HasRimSchlessinger Z] :
-    HasRimSchlessinger (TwoFibreProduct.apex.{u + 1, u, u + 1, u} p q) := sorry
-
 end AlgebraicGeometry.GroupoidsOver

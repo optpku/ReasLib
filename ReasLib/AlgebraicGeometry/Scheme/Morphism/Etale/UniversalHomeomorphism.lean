@@ -18,11 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.Etale
 
-/-- Base change along a universal homeomorphism induces a bijection on morphisms
-into an étale scheme over the base. -/
-theorem overPullbackMap_bijective_of_universalHomeomorphism
-    {S' S : Scheme.{u}} (i : S' ⟶ S) [UniversalHomeomorphism i]
-    (X Y : Over S) [Etale X.hom] :
-    Function.Bijective (fun g : Y ⟶ X ↦ (Over.pullback i).map g) := sorry
-
 end AlgebraicGeometry.Etale

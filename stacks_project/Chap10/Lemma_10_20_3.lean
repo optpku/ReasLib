@@ -21,10 +21,6 @@ the underlying library APIs; the chapter file only records their use and the
 textbook specialization.
 -/
 
-@[stacks 0E8M]
-#check @IsLocalRing.CotangentSpace.algebraMap_surjective
-
 #check @IsLocalRing.CotangentSpace.map
-#check @IsLocalRing.CotangentSpace.map_maximalIdeal_eq
 
 end

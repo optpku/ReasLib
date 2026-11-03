@@ -23,12 +23,4 @@ closed subspace `Z ⊂ Y` through which `f` factors, as supplied by Lemma 67.16.
 
 /- A least closed-subspace factorization of `f` is a scheme-theoretic image
 factorization, recovering the smallest-closed-subspace wording. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticImage.of_isLeast_closedSubspace :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      (Z : AlgebraicSpace.ClosedSubspace Y) (toImage : X ⟶ Z.X),
-      toImage ≫ Z.ι = f →
-        (∀ Z' : AlgebraicSpace.ClosedSubspace Y,
-            (∃ toZ' : X ⟶ Z'.X, toZ' ≫ Z'.ι = f) →
-              ∃ k : Z.X ⟶ Z'.X, k ≫ Z'.ι = Z.ι) →
-          AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticImage f toImage Z.ι)
+

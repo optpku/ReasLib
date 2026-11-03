@@ -30,15 +30,6 @@ def LowerInitialSegment (kappa : Cardinal.{z}) :=
 
 namespace LowerInitialSegment
 
-/-- Membership in a lower cardinal initial segment supplies the defining lifted inequality. -/
-theorem lift_le {kappa : Cardinal.{z}} (c : LowerInitialSegment.{w, z} kappa) :
-    Cardinal.lift.{z} c.1 ≤ Cardinal.lift.{w} kappa := sorry
-
-/-- A lower cardinal initial segment is small in its lower universe when the upper bound has a
-small model there. -/
-instance small (kappa : Cardinal.{z}) [Small.{w} kappa.out] :
-    Small.{w} (LowerInitialSegment.{w, z} kappa) := sorry
-
 end LowerInitialSegment
 
 end Cardinal

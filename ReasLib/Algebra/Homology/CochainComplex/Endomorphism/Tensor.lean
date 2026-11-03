@@ -31,15 +31,4 @@ namespace CochainComplex.Endomorphism
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasColimits C]
 
-/-- Lemma 22.35.1 (09LV): for a cochain complex `K` in a cocomplete abelian category,
-tensoring with `K` defines a differential graded functor from modules over `End(K)`.  It sends
-the represented regular module to `K` and preserves set-indexed coproducts. -/
-@[stacks 09LV]
-theorem exists_tensorFunctor (K : CochainComplex C ℤ) :
-    ∃ F : DgFunctor ℤ
-        (DifferentialGradedModule (endomorphismDGA (R := ℤ) K))
-        (CochainComplex C ℤ),
-      Nonempty (F.obj (representableModule (R := ℤ) K K) ≅ K) ∧
-        ∀ ι : Type w, PreservesColimitsOfShape (Discrete ι) F.mapComp := sorry
-
 end CochainComplex.Endomorphism

@@ -22,13 +22,3 @@ import StacksCheckRecall
 same derived object, the integer-indexed degree decomposition ideals agree.  The first block is
 the source-level owner; the second records its nonnegative extension-by-zero specialization. -/
 
-#check @CochainComplex.BerthelotOgus.Int.Reduction.Decomposition.degreeIdeal
-#check @CochainComplex.BerthelotOgus.Int.Reduction.Decomposition.degreeIdeal_le_ker_iff
-#check @CochainComplex.BerthelotOgus.Int.Reduction.Decomposition.degreeIdeal_fg
-@[stacks 0GSW "derived invariance of integer eta decomposition ideals"]
-#check @CochainComplex.BerthelotOgus.Int.Reduction.Decomposition.degreeIdeal_eq_of_isIsomorphic
-
-#check @CochainComplex.BerthelotOgus.Nat.Reduction.Decomposition.degreeIdeal
-#check @CochainComplex.BerthelotOgus.Nat.Reduction.Decomposition.degreeIdeal_le_ker_iff
-#check @CochainComplex.BerthelotOgus.Nat.Reduction.Decomposition.degreeIdeal_fg
-#check @CochainComplex.BerthelotOgus.Nat.Reduction.Decomposition.degreeIdeal_eq_of_isIsomorphic

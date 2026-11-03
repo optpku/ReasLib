@@ -29,19 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
-/-- On a quasi-compact and quasi-separated algebraic space, a finite-type quasi-coherent
-subobject of the restriction of a quasi-coherent module along a quasi-compact open immersion
-extends to a finite-type quasi-coherent subobject of the ambient module, identified after
-restriction by an isomorphism commuting with the subobject inclusions. -/
-theorem exists_finiteTypeQuasiCoherentSubsheafExtension
-    {S : Scheme.{u}} {X U : AlgebraicSpace S} [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    (j : U ⟶ X) [IsOpenImmersion j] [QuasiCompact j]
-    (F : X.Modules) [F.IsQuasicoherent] (G : Subobject (restrict F j))
-    [(G : U.Modules).IsQuasicoherent] [(G : U.Modules).IsFiniteType] :
-    ∃ H : Subobject F,
-      (H : X.Modules).IsQuasicoherent ∧ (H : X.Modules).IsFiniteType ∧
-        ∃ e : restrict (H : X.Modules) j ≅ (G : U.Modules),
-          e.hom ≫ G.arrow = (restrictFunctor j).map H.arrow :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

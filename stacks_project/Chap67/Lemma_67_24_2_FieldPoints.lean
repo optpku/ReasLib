@@ -25,26 +25,7 @@ open CategoryTheory AlgebraicGeometry Opposite CategoryTheory.Limits
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-export SchemeRealization (toBase eq_toBase)
-
-#check (AlgebraicGeometry.AlgebraicSpace.toBase_app :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) (T : (Over S)ᵒᵖ)
-    (x : X.functorOfPoints.obj T),
-    (SchemeRealization.toBase X).app T x = Over.homMk T.unop.hom)
-
 namespace Points
-
-#check (AlgebraicGeometry.AlgebraicSpace.Points.base :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (x : Points X),
-    S)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Points.base_mk :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (p : FieldValuedPoint X),
-    base (mk p) = p.structureHom default)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Points.base_map :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (x : Points X),
-    base (map f x) = base x)
 
 end Points
 
@@ -57,44 +38,5 @@ end Points
   ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {K : Type u}
     [Field K] (σ : Spec (.of K) ⟶ S) (p : ofOver (Over.mk σ) ⟶ X),
     fieldPointsToPoints σ p = Points.mk (FieldValuedPoint.of K σ p))
-
-#check (AlgebraicGeometry.AlgebraicSpace.fieldPointsToPoints_base :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {K : Type u}
-    [Field K] (σ : Spec (.of K) ⟶ S) (p : ofOver (Over.mk σ) ⟶ X),
-    Points.base (fieldPointsToPoints σ p) = σ default)
-
-#check (AlgebraicGeometry.AlgebraicSpace.pullbackFieldPoints :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    {K : Type u} [Field K] (σ : Spec (.of K) ⟶ S),
-    Type (u + 1))
-
-#check (AlgebraicGeometry.AlgebraicSpace.pullbackFieldPoints_condition :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) {K : Type u} [Field K] (σ : Spec (.of K) ⟶ S)
-    (p : pullbackFieldPoints f σ),
-    Points.map f p.1.1 = fieldPointsToPoints σ p.1.2)
-
-#check (AlgebraicGeometry.AlgebraicSpace.toPullbackFieldPoints :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    {K : Type u} [Field K] (σ : Spec (.of K) ⟶ S) (p : ofOver (Over.mk σ) ⟶ X),
-    pullbackFieldPoints f σ)
-
-#check (AlgebraicGeometry.AlgebraicSpace.toPullbackFieldPoints_apply :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) {K : Type u} [Field K] (σ : Spec (.of K) ⟶ S)
-    (p : ofOver (Over.mk σ) ⟶ X),
-    (toPullbackFieldPoints f σ p).1 = (fieldPointsToPoints σ p, p ≫ f))
-
-#check (AlgebraicGeometry.AlgebraicSpace.toPullbackFieldPoints_fst :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) {K : Type u} [Field K] (σ : Spec (.of K) ⟶ S)
-    (p : ofOver (Over.mk σ) ⟶ X),
-    (toPullbackFieldPoints f σ p).1.1 = fieldPointsToPoints σ p)
-
-#check (AlgebraicGeometry.AlgebraicSpace.toPullbackFieldPoints_snd :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) {K : Type u} [Field K] (σ : Spec (.of K) ⟶ S)
-    (p : ofOver (Over.mk σ) ⟶ X),
-    (toPullbackFieldPoints f σ p).1.2 = p ≫ f)
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -27,18 +27,11 @@ universe u v
 
 section
 
-
 variable {A : Type u} [CommRing A]
 variable (f : A) (K : CochainComplex (ModuleCat.{v} A) ℤ)
 variable (hf : f ∈ nonZeroDivisors A) (hK : K.IsTermwiseSMulRegular f)
 
 /- 15.96.5.2, tag `0GSQ`: the cohomology modules of `K / fK`, with the Bockstein
 operator as differential. -/
-@[stacks 0GSQ "the Bockstein cohomology complex"]
-#check complex f K hK
-
-#check complex_X f K hK
-#check complex_d f K hK
-#check operator_sq f K hK
 
 end

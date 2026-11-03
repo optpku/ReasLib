@@ -21,13 +21,3 @@ open scoped Bicategory
 
 universe u v uT vT w
 
-#check (CategoryTheory.FiberedCategoryOver.Groupoids.presheafInverseImage_twoFibreIso :
-  ∀ {C : Type u} [Category.{v} C]
-    {X Y Y' : FiberedCategoryOver.Groupoids.{u, v, max uT (max u (max v vT)), max v vT} C}
-    (f : X ⟶ Y) (g : Y' ⟶ Y),
-    Functor.presheafInverseImage (toFunctor g) (Type w) ⋙
-      Functor.presheafInverseImage
-        (toFunctor (TwoFibreProduct.fst.{u, v, uT, vT} g f)) (Type w) ≅
-    Functor.presheafInverseImage (toFunctor f) (Type w) ⋙
-      Functor.presheafInverseImage
-        (toFunctor (TwoFibreProduct.snd.{u, v, uT, vT} g f)) (Type w))

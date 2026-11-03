@@ -46,30 +46,4 @@ noncomputable def pushforwardRestrictIso (α : S ⟶ T)
   (pushforward ψ).isoWhiskerLeft (ChangeOfRings.pushforwardIso α).symm ≪≫
     pushforwardComp (ChangeOfRings.homOverId α) ψ
 
-/-- The identity-site presentation of restriction of scalars is compatible with the right
-unitor for continuous direct image. -/
-theorem restrictPushforward_rightUnitor (α : R ⟶ R')
-    (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{w} J K).obj R)
-    (φ' : S ⟶ (F.sheafPushforwardContinuous RingCat.{w} J K).obj R')
-    (h : φ ≫ (F.sheafPushforwardContinuous RingCat.{w} J K).map α = φ') :
-    (φ ≫ (F.sheafPushforwardContinuous RingCat.{w} J K).map
-        (ChangeOfRings.homOverId α)) ≫
-      (Functor.sheafPushforwardContinuousNatTrans
-        (Functor.rightUnitor F).inv _ _ _).app R' = φ' := sorry
-
-/-- Restricting scalars before a module direct image is canonically the direct image obtained by
-postcomposing its coefficient map. -/
-noncomputable def restrictPushforwardIso (α : R ⟶ R')
-    (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{w} J K).obj R)
-    (φ' : S ⟶ (F.sheafPushforwardContinuous RingCat.{w} J K).obj R')
-    (h : φ ≫ (F.sheafPushforwardContinuous RingCat.{w} J K).map α = φ') :
-    restrictScalars α ⋙ pushforward φ ≅ pushforward φ' :=
-  Functor.isoWhiskerRight (ChangeOfRings.pushforwardIso α).symm (pushforward φ) ≪≫
-    pushforwardComp φ (ChangeOfRings.homOverId α) ≪≫
-    pushforwardCongr₂
-      (φ ≫ (F.sheafPushforwardContinuous RingCat.{w} J K).map
-        (ChangeOfRings.homOverId α))
-      (Functor.rightUnitor F).symm
-      (restrictPushforward_rightUnitor α φ φ' h)
-
 end SheafOfModules

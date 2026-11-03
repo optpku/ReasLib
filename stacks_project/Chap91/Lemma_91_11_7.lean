@@ -47,7 +47,7 @@ variable [(restrictScalars (ringSheafMap π)).IsRightAdjoint]
 variable (f : OB ⟶ O) [(restrictScalars (ringSheafMap f)).IsRightAdjoint]
 variable (f' : OB' ⟶ O') (hcomm : f' ≫ π = τ ≫ f)
 variable (F : ringedSiteModuleCategory.{u, v, max u v, max u v} J O)
-variable [IsFlat OB ((restrictionAlong f).obj F)]
+
 variable [HasExt.{w} (ringedSiteModuleCategory.{u, v, max u v, max u v} J O)]
 
 /- Lemma 91.11.7: Let `(f, f')` be a morphism of first-order thickenings as in
@@ -61,20 +61,10 @@ The Baer-sum action has unique translation between any two lift classes. Its
 extension-class group is canonically identified with this Ext¹ group by the
 additive bijection `ExtensionClass.toExt`, checked below. Together with
 `vadd_zero` and `vadd_add`, unique translation expresses principal homogeneity. -/
-@[stacks 08MU] #check
-  (SheafOfModules.RingedSite.FirstOrderThickening.FlatLift.existsUnique_vadd :
-    ∀ (hstrict : IsStrict f f' hcomm) (h_exists : Nonempty (FlatLift π f' F))
-      (E E' : IsoClass π f' F),
-      ∃! ξ : ExtensionClass (moduleTensor (ideal π) F) F, vadd hstrict ξ E = E')
 
 /- The canonical comparison with Ext¹ is additive. -/
-#check (CategoryTheory.ExtensionClass.toExtAddHom :
-  ExtensionClass (moduleTensor (ideal π) F) F →+ Ext F (moduleTensor (ideal π) F) 1)
 
 /- The same canonical comparison with Ext¹ is bijective. -/
-#check (CategoryTheory.ExtensionClass.toExt_bijective :
-  Function.Bijective (CategoryTheory.ExtensionClass.toExt :
-    ExtensionClass (moduleTensor (ideal π) F) F → Ext F (moduleTensor (ideal π) F) 1))
 
 end FlatLift
 end SheafOfModules.RingedSite.FirstOrderThickening

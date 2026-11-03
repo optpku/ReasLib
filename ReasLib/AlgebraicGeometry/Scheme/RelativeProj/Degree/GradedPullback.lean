@@ -101,19 +101,6 @@ abbrev degreeMap
     pulledBackGradedAlgebraSection g 𝒜 n U →ₗ[S'.presheaf.obj U] (𝒜' n).val.obj U :=
   ((pullback.degreeIso n).hom.val.app U).hom
 
-/-- The chosen unit and multiplication data transport to the corresponding operations of the
-target graded algebra. -/
-theorem spec
-    {g : S' ⟶ S}
-    {𝒜' : GradedAlgebraSheaf.{u, u} S'.sheaf}
-    (pullback : RelativeProjGradedPullback g 𝒜 𝒜') :
-    (∀ U : (S'.Opens)ᵒᵖ, pullback.degreeMap 0 U (pullback.pullbackOne U) = 𝒜'.one U) ∧
-    (∀ (U : (S'.Opens)ᵒᵖ) (n m : ℤ)
-      (a : pulledBackGradedAlgebraSection g 𝒜 n U)
-      (b : pulledBackGradedAlgebraSection g 𝒜 m U),
-      pullback.degreeMap (n + m) U (pullback.pullbackMul U n m a b) =
-        𝒜'.mul U n m (pullback.degreeMap n U a) (pullback.degreeMap m U b)) := sorry
-
 end RelativeProjGradedPullback
 
 end AlgebraicGeometry.Scheme

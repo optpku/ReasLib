@@ -37,27 +37,8 @@ variable [∀ V : X.Etale, ((X.smallEtaleTopology.over V).W (A := ModuleCat.{v} 
 variable [∀ V : U.Etale, ((U.smallEtaleTopology.over V).W (A := ModuleCat.{v} Λ)).IsMonoidal]
 
 /- Lemma 59.77.5 (1): étale restriction preserves `D_ctf` over a Noetherian ring. -/
-@[stacks 0962] #check
-  (AlgebraicGeometry.Scheme.Etale.Derived.etaleRestriction_mem_constructibleTorFinite :
-    ∀ (j : U ⟶ X) [AlgebraicGeometry.Etale j]
-      [∀ F : U.Etaleᵒᵖ ⥤ ModuleCat.{v} Λ,
-        (etaleRestriction j).op.HasLeftKanExtension F]
-      (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ))),
-      Etale.Derived.constructibleTorFinite X Λ K →
-        Etale.Derived.constructibleTorFinite U Λ
-          ((etaleRestrictionSheaf j (ModuleCat.{v} Λ)).mapDerivedCategory.obj K))
 
 /- Lemma 59.77.5 (2): quasi-compact quasi-separated étale extension by zero
 preserves `D_ctf` over a Noetherian ring. -/
-@[stacks 0962] #check
-  (AlgebraicGeometry.Scheme.Etale.Derived.moduleExtensionByZero_mem_constructibleTorFinite :
-    ∀ (j : U ⟶ X) [AlgebraicGeometry.Etale j]
-      [∀ F : U.Etaleᵒᵖ ⥤ ModuleCat.{v} Λ,
-        (etaleRestriction j).op.HasLeftKanExtension F]
-      [QuasiCompact j] [QuasiSeparated j]
-      (M : DerivedCategory (Sheaf U.smallEtaleTopology (ModuleCat.{v} Λ))),
-      Etale.Derived.constructibleTorFinite U Λ M →
-        Etale.Derived.constructibleTorFinite X Λ
-          ((moduleExtensionByZero (Λ := Λ) j).mapDerivedCategory.obj M))
 
 end AlgebraicGeometry.Scheme

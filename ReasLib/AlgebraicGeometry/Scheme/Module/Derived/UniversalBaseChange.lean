@@ -72,14 +72,4 @@ theorem IsUniversalDerivedPushforwardComplex.pullback_isomorphic
           (Scheme.Modules.baseChangeModule f g ℱ))) :=
   hK.2 g
 
-/-- For a quasi-compact quasi-separated morphism to a quasi-compact separated scheme, every
-quasicoherent module admits a universal bounded-below derived-pushforward complex. -/
-@[stacks 01XN "existence of a universal derived-pushforward complex"]
-theorem exists_universalDerivedPushforwardComplex
-    (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
-    [CompactSpace S.carrier] [S.IsSeparated]
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent] :
-    ∃ K : CochainComplex.Plus S.Modules,
-      IsUniversalDerivedPushforwardComplex f ℱ K := sorry
-
 end AlgebraicGeometry.Scheme

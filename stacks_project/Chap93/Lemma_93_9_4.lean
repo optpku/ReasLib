@@ -31,11 +31,8 @@ variable [AlgebraicGeometry.Flat hX] [IsProper hX]
 /- Lemma 93.9.4 (1)
 In Lemma 93.9.3, if `X` is proper over `k`, then `Inf(Def_X)` is a finite-dimensional
 `k`-vector space. -/
-@[stacks 0DYA] #check (FlatSchemeCat.instFiniteDimensional_inf Λ k X hX :
-  FiniteDimensional k (FlatSchemeCat.inf Λ k X hX))
 
 /- Lemma 93.9.4 (2)
 In Lemma 93.9.3, if `X` is proper over `k`, then `T Def_X` is a finite-dimensional
 `k`-vector space. -/
-@[stacks 0DYA] #check (FlatSchemeCat.instFiniteDimensional_tangentSpace Λ k X hX :
-  FiniteDimensional k (FlatSchemeCat.tangentSpace Λ k X hX))
+

@@ -23,7 +23,5 @@ variable [Functor.IsFibered.InGroupoids F] [Functor.IsFibered.InGroupoids G]
 /- Lemma 4.35.14 (Stacks 09WW): the composite of two functors fibred in groupoids is fibred in
 groupoids. The canonical reusable instance is
 `Functor.IsFibered.InGroupoids.Comp.inGroupoids`. -/
-@[stacks 09WW]
-#check (Comp.inGroupoids F G : Functor.IsFibered.InGroupoids (F ⋙ G))
 
 end CategoryTheory.Functor.IsFibered.InGroupoids

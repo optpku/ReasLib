@@ -36,19 +36,4 @@ instance (X : DiscreteContAction FintypeCat.{u} G) :
     MulAction G ((forgetFintype G).obj X) :=
   inferInstanceAs (MulAction G X.obj.obj.V)
 
-/-- The canonical action on the fibers of `forgetFintype` is natural. -/
-instance forgetFintypeIsNaturalSMul :
-    PreGaloisCategory.IsNaturalSMul (forgetFintype G) G := sorry
-
-/-- The continuous action homomorphism from `G` to the automorphism group of its finite
-discrete continuous fiber functor. -/
-def toAut [IsTopologicalGroup G] : G →ₜ* Aut (forgetFintype G) :=
-  { PreGaloisCategory.toAut (forgetFintype G) G with
-    continuous_toFun := sorry }
-
-/-- The component of `toAut` at a finite discrete continuous action is its given `G`-action. -/
-theorem toAut_hom_app_apply [IsTopologicalGroup G] (g : G)
-    (X : DiscreteContAction FintypeCat.{u} G) (x : (forgetFintype G).obj X) :
-    (toAut G g).hom.app X x = g • x := sorry
-
 end CategoryTheory.DiscreteContAction

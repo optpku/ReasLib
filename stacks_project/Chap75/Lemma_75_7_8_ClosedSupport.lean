@@ -27,6 +27,3 @@ noncomputable section
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.closedSupport :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S},
-    X.Modules → Closeds (AlgebraicSpace.Points X))

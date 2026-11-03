@@ -58,44 +58,4 @@ def inverseImageStructurePresheafComm : (category Λ X)ᵒᵖ ⥤ CommRingCat.{u
 theorem inverseImageStructurePresheafComm_obj (P : category Λ X) :
     (inverseImageStructurePresheafComm Λ X).obj (op P) = Γ(P.left.left, ⊤) := rfl
 
-/-- Affine-target global functions with coefficients in the successor universe. -/
-def structurePresheafCommLift : (category Λ X)ᵒᵖ ⥤ CommRingCat.{u + 1} :=
-  structurePresheafComm Λ X ⋙ CommRingCat.universeLift.{u, u + 1}
-
-/-- Open-vertex global functions with coefficients in the successor universe. -/
-def inverseImageStructurePresheafCommLift : (category Λ X)ᵒᵖ ⥤ CommRingCat.{u + 1} :=
-  inverseImageStructurePresheafComm Λ X ⋙ CommRingCat.universeLift.{u, u + 1}
-
-/-- The associated sheaf of the lifted affine-target global-functions presheaf. -/
-def structureSheafComm : Sheaf (topology Λ X) CommRingCat.{u + 1} :=
-  (presheafToSheaf (topology Λ X) CommRingCat.{u + 1}).obj
-    (structurePresheafCommLift Λ X)
-
-/-- The associated sheaf of the lifted open-vertex global-functions presheaf. -/
-def inverseImageStructureSheafComm : Sheaf (topology Λ X) CommRingCat.{u + 1} :=
-  (presheafToSheaf (topology Λ X) CommRingCat.{u + 1}).obj
-    (inverseImageStructurePresheafCommLift Λ X)
-
-/-- The unit from lifted affine-target functions to their associated sheaf. -/
-def structureSheafUnit :
-    structurePresheafCommLift Λ X ⟶ (structureSheafComm Λ X).obj :=
-  toSheafify (topology Λ X) (structurePresheafCommLift Λ X)
-
-/-- The unit from lifted open-vertex functions to their associated sheaf. -/
-def inverseImageStructureSheafUnit :
-    inverseImageStructurePresheafCommLift Λ X ⟶ (inverseImageStructureSheafComm Λ X).obj :=
-  toSheafify (topology Λ X) (inverseImageStructurePresheafCommLift Λ X)
-
-/-- The canonical identification of associated open-vertex functions with the
-continuous pullback of the lifted small Zariski structure sheaf. -/
-def inverseImageStructureSheafCommIso :
-    inverseImageStructureSheafComm Λ X ≅
-      ((forgetZariski Λ X).sheafPushforwardContinuous CommRingCat.{u + 1}
-        (topology Λ X) X.smallZariskiTopology).obj
-          (Scheme.AssociatedModule.smallCommStructureSheaf .zariski X) :=
-  (sheafificationIso
-    (((forgetZariski Λ X).sheafPushforwardContinuous CommRingCat.{u + 1}
-      (topology Λ X) X.smallZariskiTopology).obj
-        (Scheme.AssociatedModule.smallCommStructureSheaf .zariski X))).symm
-
 end AlgebraicGeometry.Scheme.CotangentSite

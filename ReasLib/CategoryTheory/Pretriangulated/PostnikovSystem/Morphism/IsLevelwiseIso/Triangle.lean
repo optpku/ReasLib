@@ -29,11 +29,4 @@ namespace CategoryTheory.PostnikovSystem.Morphism.IsLevelwiseIso
 variable {D : Type u} [Category.{v} D] [Limits.HasZeroObject D] [HasShift D ℤ] [Preadditive D]
   [∀ m : ℤ, Functor.Additive (shiftFunctor D m)] [Pretriangulated D]
 
-/-- Every stage-triangle morphism of a levelwise Postnikov-system isomorphism is invertible. -/
-@[stacks 0D83]
-theorem triangleMorphism {n : ℕ} {X X' : ComposableArrows D n} {P : PostnikovSystem X}
-    {P' : PostnikovSystem X'} {φ : X ⟶ X'} {ψ : PostnikovSystem.Morphism P P' φ}
-    (hψ : ψ.IsLevelwiseIso) (i : Fin n) :
-    IsIso (ψ.triangleMorphism i) := sorry
-
 end CategoryTheory.PostnikovSystem.Morphism.IsLevelwiseIso

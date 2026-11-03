@@ -28,17 +28,4 @@ namespace CategoryTheory.Functor.FullyFaithful
 variable {C : Type uC} {D : Type uD}
 variable [Category.{vC} C] [Category.{vD} D]
 
-/-- A functor whose map on every Hom set is bijective has a concrete fully faithful
-structure.  The inverse map is the inverse of the corresponding bundled equivalence. -/
-@[stacks 09R9 "fully faithful functor from bijective Hom maps"]
-noncomputable def ofMapBijective {F : C ⥤ D}
-    (hF : ∀ X Y : C,
-      Function.Bijective (F.map : (X ⟶ Y) → (F.obj X ⟶ F.obj Y))) :
-    F.FullyFaithful where
-  preimage {X Y} :=
-    (Equiv.ofBijective
-      (F.map : (X ⟶ Y) → (F.obj X ⟶ F.obj Y)) (hF X Y)).symm
-  map_preimage := sorry
-  preimage_map := sorry
-
 end CategoryTheory.Functor.FullyFaithful

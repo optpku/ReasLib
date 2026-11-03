@@ -28,7 +28,5 @@ uniformizer or representative is stored in the public API.
 namespace Section_15_113_5_1
 
 /- 15.113.5.1: the tame inertia character induced by the branch action. -/
-@[stacks 0BU3 "15.113.5.1: tame inertia character"]
-#check (@integralClosure.Tame.character)
 
 end Section_15_113_5_1

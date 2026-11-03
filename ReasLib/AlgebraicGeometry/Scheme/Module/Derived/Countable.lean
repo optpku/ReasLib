@@ -22,23 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The bounded derived category with coherent cohomology on a finite-type scheme over a
-countable Noetherian ring has a countable skeleton. -/
-instance countableCategory_boundedCoherent
-    {R : Type u} [CommRing R] [Countable R] [IsNoetherianRing R]
-    (X : Scheme.FiniteTypeOver (Spec (CommRingCat.of R))) :
-    CountableCategory
-      (Skeleton
-        (DerivedCategory.Bounded.CohomologyIn
-          (SheafOfModules.isCoherent (Over.left X.obj).ringCatSheaf))) := sorry
-
-/-- The perfect derived category of a finite-type scheme over a countable Noetherian ring has a
-countable skeleton. -/
-instance countableCategory_perfect
-    {R : Type u} [CommRing R] [Countable R] [IsNoetherianRing R]
-    (X : Scheme.FiniteTypeOver (Spec (CommRingCat.of R))) :
-    CountableCategory
-      (Skeleton
-        (@ModuleDerived.Perfect (Over.left X.obj).toRingedSpace)) := sorry
-
 end AlgebraicGeometry.Scheme

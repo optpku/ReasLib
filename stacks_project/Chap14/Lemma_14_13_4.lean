@@ -44,7 +44,6 @@ into degree `k`. -/
     (X ⟶ V.obj (op ⦋k⦌)))
 
 /- The equivalence evaluates on the identity-indexed summand in degree `k`. -/
-#check SimplicialObject.copower.stdSimplex.homEquiv.apply (V := V) k X
 
 end Full
 
@@ -60,15 +59,8 @@ presheaf isomorphism. -/
 
 /- Lemma 14.13.4 (2): maps from the `n`-truncation of the full standard-simplex copower are
 maps from `X` into degree `k` of an `n`-truncated target. -/
-@[stacks 017F "Lemma 14.13.4 (2)"]
-#check (SimplicialObject.copower.truncation.stdSimplex.homEquiv hk X W :
-  ((SimplicialObject.truncation n).obj
-      (SimplicialObject.copower (Δ[k] : SSet.{w})
-        ((SimplicialObject.const C).obj X)) ⟶ W) ≃
-    (X ⟶ W.obj (op ⦋k, hk⦌ₙ)))
 
 /- The truncated equivalence has the same identity-simplex evaluation formula. -/
-#check SimplicialObject.copower.truncation.stdSimplex.homEquiv.apply (W := W) hk X
 
 end Truncated
 

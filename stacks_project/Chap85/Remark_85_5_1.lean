@@ -49,9 +49,7 @@ morphisms of sites `h_n : C.obj n ⟶ C'.obj n` presented by functors
 The same square commutes as morphisms of topoi, see Sites Definition 7.14.5. -/
 @[stacks 0D95] #check
   (CategoryTheory.SimplicialSites.IsMorphism J J' : (C' ⟶ C) → Prop)
-#check (CategoryTheory.SimplicialSites.IsMorphism.naturality_toFunctor J J' α φ :
-  (C'.map φ).toFunctor ⋙ (α.app n).toFunctor =
-    (α.app m).toFunctor ⋙ (C.map φ).toFunctor)
+
 #check (CategoryTheory.SimplicialSites.IsMorphism.topos J J' α n :
   MorphismOfTopoiIn (J' n).toGrothendieck (J n).toGrothendieck)
 #check (CategoryTheory.SimplicialSites.IsMorphism.inverseImage_naturality J J' α φ :
@@ -89,15 +87,5 @@ cocontinuous functors `v_n : C_n ⥤ C'_n` inducing morphisms of topoi
 Lemma 7.21.2. -/
 @[stacks 0D95] #check
   (CategoryTheory.Grothendieck.IsFiberwiseMorphism J J' : (F ⟶ F') → Prop)
-#check (CategoryTheory.Grothendieck.IsFiberwiseMorphism.naturality_toFunctor J J' α φ :
-  (F.map φ.op).toFunctor ⋙ (α.app (op m)).toFunctor =
-    (α.app (op n)).toFunctor ⋙ (F'.map φ.op).toFunctor)
-#check (CategoryTheory.Grothendieck.IsFiberwiseMorphism.topos J J' α n :
-  MorphismOfTopoiIn (J' (op n)).toGrothendieck (J (op n)).toGrothendieck)
-#check (CategoryTheory.Grothendieck.IsFiberwiseMorphism.inverseImage_naturality J J' α φ :
-  (CategoryTheory.Grothendieck.toposMap F' J' φ).inverseImage ⋙
-      (CategoryTheory.Grothendieck.IsFiberwiseMorphism.topos J J' α n).inverseImage ≅
-    (CategoryTheory.Grothendieck.IsFiberwiseMorphism.topos J J' α m).inverseImage ⋙
-      (CategoryTheory.Grothendieck.toposMap F J φ).inverseImage)
 
 end

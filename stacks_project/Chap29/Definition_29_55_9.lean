@@ -19,7 +19,4 @@ variable [AlgebraicGeometry.Scheme.HasFiniteIrreducibleComponentsOnCompactOpens 
 Let `X` be a scheme such that every quasi-compact open has finitely many irreducible components.
 We say `X` is weakly normal if the weak normalization `X^{wn} ⟶ X` is an isomorphism.
 -/
-@[stacks 0H3S] #check
-  (AlgebraicGeometry.Scheme.weaklyNormal_iff (X := X) :
-    AlgebraicGeometry.Scheme.WeaklyNormal X ↔
-      ∀ W : AlgebraicGeometry.Scheme.WeakNormalization X, CategoryTheory.IsIso W.toScheme)
+

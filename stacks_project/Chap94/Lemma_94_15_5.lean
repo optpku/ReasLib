@@ -29,21 +29,11 @@ namespace AlgebraicGeometry
 `(Sch/S)_fppf`. Assume `f` is representable by algebraic spaces
 (`hf : relativelyRepresentableByAlgebraicSpaces f`). If `Y` is a stack in
 groupoids, then so is `X`. -/
-@[stacks 05UN] #check
-  (AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces.source_isStack :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y)
-      (hf : relativelyRepresentableByAlgebraicSpaces f)
-      [IsStack.InGroupoids (Scheme.fppfTopology.over S) Y.p],
-      IsStack.InGroupoids (Scheme.fppfTopology.over S) X.p)
 
 /- Lemma 94.15.5 (2): let `S` be a scheme contained in `Sch_fppf`. Let
 `f : X ⟶ Y` be a 1-morphism of categories fibred in groupoids over
 `(Sch/S)_fppf`. Assume `f` is representable by algebraic spaces
 (`hf : relativelyRepresentableByAlgebraicSpaces f`). If `Y` is an algebraic
 stack (`[AlgebraicStack Y]`), then `X` is an algebraic stack over `S`. -/
-@[stacks 05UN] #check
-  (AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces.source_isAlgebraicStack :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack Y] (f : X ⟶ Y)
-      (hf : relativelyRepresentableByAlgebraicSpaces f), AlgebraicStack X)
 
 end AlgebraicGeometry

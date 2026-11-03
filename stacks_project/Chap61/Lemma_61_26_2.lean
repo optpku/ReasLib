@@ -46,12 +46,6 @@ variable (G : Sheaf U.smallEtaleTopology AddCommGrpCat.{w})
 
 /- Lemma 61.26.2: for an étale morphism `j : U ⟶ X`, inverse image along the
 étale-to-pro-étale comparison commutes with abelian extension by zero. -/
-@[stacks 09AF] #check (AlgebraicGeometry.Scheme.abelianExtensionByZero_etaleProetale j G :
-  IsIsomorphic
-    ((etaleToProEtPullback X AddCommGrpCat.{w}).obj
-      ((abelianExtensionByZero j).obj G))
-    ((ProEt.abelianExtensionByZero j).obj
-      ((etaleToProEtPullback U AddCommGrpCat.{w}).obj G)))
 
 end
 

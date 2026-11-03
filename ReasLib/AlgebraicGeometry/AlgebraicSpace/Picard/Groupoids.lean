@@ -25,16 +25,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Picard
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- The Picard category of a morphism of algebraic spaces, bundled as a category
-fibred in groupoids over `Over S`, with Hom-universe `u + 1`. -/
-def toGroupoids (f : X ⟶ B) :
-    FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S) :=
-  FiberedCategoryOver.Groupoids.ofFunctor.{u + 1, u, u + 1, u + 1} (p f)
-
-/-- The projection of the Picard groupoid fibration is the Picard projection. -/
-theorem toGroupoids_p (f : X ⟶ B) : (toGroupoids f).p = p f := sorry
-
-/-- The total category of the Picard groupoid fibration is the category of Picard objects. -/
-theorem toGroupoids_total (f : X ⟶ B) : (toGroupoids f).total = Obj f := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Picard

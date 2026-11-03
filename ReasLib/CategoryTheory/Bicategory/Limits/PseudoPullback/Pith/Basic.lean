@@ -47,38 +47,6 @@ def toPith (P : PseudoPullbackCone f g) :
   snd := Core.mk P.snd
   iso := Core.isoMk P.iso
 
-/-- The apex of the pith restriction of a pseudopullback cone. -/
-@[simp]
-theorem toPith.pt (P : PseudoPullbackCone f g) :
-    P.toPith.pt = Pith.mk P.pt := sorry
-
-/-- The left leg of the pith restriction of a pseudopullback cone. -/
-@[simp]
-theorem toPith.fst (P : PseudoPullbackCone f g) :
-    P.toPith.fst = Core.mk P.fst := sorry
-
-/-- The right leg of the pith restriction of a pseudopullback cone. -/
-@[simp]
-theorem toPith.snd (P : PseudoPullbackCone f g) :
-    P.toPith.snd = Core.mk P.snd := sorry
-
-/-- The comparison isomorphism of the pith restriction of a pseudopullback cone. -/
-@[simp]
-theorem toPith.iso (P : PseudoPullbackCone f g) :
-    P.toPith.iso = Core.isoMk P.iso := sorry
-
-/-- The forward comparison cell of the pith restriction is the core image of the source
-comparison isomorphism's forward cell. -/
-@[simp]
-theorem toPith.iso.hom (P : PseudoPullbackCone f g) :
-    P.toPith.iso.hom = (Core.isoMk P.iso).hom := sorry
-
-/-- The inverse comparison cell of the pith restriction is the core image of the source
-comparison isomorphism's inverse cell. -/
-@[simp]
-theorem toPith.iso.inv (P : PseudoPullbackCone f g) :
-    P.toPith.iso.inv = (Core.isoMk P.iso).inv := sorry
-
 /- Data audit (mathlib 4.32): `toPith` reports only `propext`, `Classical.choice`, and
 `Quot.sound`. Its apex, legs, and comparison isomorphism are stored explicitly and do not
 depend on `sorryAx`. -/

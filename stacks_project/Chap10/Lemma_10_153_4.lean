@@ -30,32 +30,3 @@ closed point become henselian and module-finite after localization. -/
 @[stacks 04GH "(1) finite product decomposition data"]
 #check @HenselianLocalRing.FiniteProduct
 
-@[stacks 04GH "(1) finite product decomposition"]
-#check @HenselianLocalRing.FiniteProduct.nonempty
-
-@[stacks 04GH "(2) local factor of a finite product"]
-#check @HenselianLocalRing.FiniteProduct.henselian
-
-@[stacks 04GH "(2) finite local ring map has henselian target"]
-#check @HenselianLocalRing.of_finite
-
-@[stacks 04GH "(2) finite map between local rings is local"]
-#check @RingHom.isLocalHom_of_finite
-
-@[stacks 04GH "(2) canonical finite local algebra is henselian"]
-#check @HenselianLocalRing.of_moduleFinite
-
-@[stacks 04GH "(2) canonical finite local algebra map"]
-#check @Algebra.isLocalHom_of_moduleFinite
-
-@[stacks 04GH "(3) henselian localization at a quasi-finite point"]
-#check @HenselianLocalRing.QuasiFiniteAt.localizationAtPrime_henselian
-
-@[stacks 04GH "(3) finite localization at a quasi-finite point"]
-#check @HenselianLocalRing.QuasiFiniteAt.localizationAtPrime_moduleFinite
-
-@[stacks 04GH "(4) henselian localization of a quasi-finite algebra"]
-#check @HenselianLocalRing.QuasiFinite.localizationAtPrime_henselian
-
-@[stacks 04GH "(4) finite localization of a quasi-finite algebra"]
-#check @HenselianLocalRing.QuasiFinite.localizationAtPrime_moduleFinite

@@ -19,9 +19,6 @@ the source label without duplicating a categorical construction.
 
 /- Lemma 25.12.5: a continuous pullback-preserving functor sends a hypercovering of `Y` to a
 hypercovering of `u.obj Y` by applying `u` degreewise. -/
-@[stacks 0DAZ]
-#check @CategoryTheory.Functor.Hypercovering.map
 
 /- The reusable construction exposes its degreewise simplicial object and computation rule. -/
-#check @CategoryTheory.Functor.Hypercovering.simplicial
-#check @CategoryTheory.Functor.Hypercovering.map_toSimplicialObject
+

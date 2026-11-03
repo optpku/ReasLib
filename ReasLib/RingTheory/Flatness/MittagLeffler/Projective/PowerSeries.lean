@@ -26,12 +26,4 @@ variable {R : Type u} [CommRing R] [IsNoetherianRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 variable {n : ℕ} {f : M →ₗ[R] MvPowerSeries (Fin n) R}
 
-/-- Lemma 10.93.5, tag `05A1`: a universally injective map to a finite-variable power-series
-module has projective source when the source is a direct sum of countably generated submodules. -/
-@[stacks 05A1]
-theorem projective_to_mvPowerSeries
-    (hf : UniversallyInjective.{u, v, u, max u v} f)
-    (hM : Module.IsDirectSumOfCountablyGenerated R M) :
-    Module.Projective R M := sorry
-
 end LinearMap.UniversallyInjective

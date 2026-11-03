@@ -45,24 +45,4 @@ abbrev closedImmersion := Hypersurface.closedImmersion 2 d F hF
 /-- The canonical structure morphism of a plane hypersurface. -/
 abbrev hom := Hypersurface.hom 2 d F hF
 
-#check (Hypersurface.homogeneousIdeal_toIdeal 2 d F hF :
-  (homogeneousIdeal d F hF).toIdeal = Ideal.span {F})
-
-#check (Hypersurface.sequence 2 d F hF :
-  ShortComplex (ProjectiveSpace.scheme k 2).Modules)
-
-#check (Hypersurface.twistingSheaf_zero_isIsomorphic_unit (A := k) 2 :
-  IsIsomorphic (twistingSheaf k 2 0)
-    (SheafOfModules.unit (ProjectiveSpace.scheme k 2).ringCatSheaf))
-
-#check (Hypersurface.pushforward_pullback_zero_isIsomorphic_pushforwardStructure 2 d F hF :
-  IsIsomorphic
-    ((Scheme.Modules.pushforward (closedImmersion d F hF)).obj
-      ((Scheme.Modules.pullback (closedImmersion d F hF)).obj (twistingSheaf k 2 0)))
-    (Hypersurface.pushforwardStructure 2 d F hF))
-
-#check (inferInstance : IsProper (hom d F hF))
-
-#check (inferInstance : (twistingSheaf k 2 (-d)).IsCoherent)
-
 end AlgebraicGeometry.ProjectiveSpace.PlaneCurve

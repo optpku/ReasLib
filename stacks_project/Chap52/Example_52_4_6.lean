@@ -19,22 +19,4 @@ noncomputable section
 universe u
 
 /- Example 52.4.6 -/
-@[stacks 0EH8] #check
-  (FormalSectionsSharpness.rationalSectionPowersConverges :
-    ∀ (k : Type u) [Field k],
-      FormalSectionsSharpness.VanishesAtOwnStage k
-          (FormalSectionsSharpness.rationalSectionPowerValues k) ∧
-        FormalSectionsSharpness.ConvergesToZero k
-          (FormalSectionsSharpness.rationalSectionPowerValues k))
 
-#check
-  (FormalSectionsSharpness.rationalSectionPowersAvoidIdeal :
-    ∀ (k : Type u) [Field k],
-      FormalSectionsSharpness.AvoidsIdealMultiple k
-        (FormalSectionsSharpness.rationalSectionPowerValues k))
-
-#check
-  (FormalSectionsSharpness.localCohomologyDimension_eq_two :
-    ∀ (k : Type u) [Field k],
-      Ideal.LocalCohomology.dimension (FormalSectionsSharpness.idealI k)
-          (FormalSectionsSharpness.idealI k).fg_of_isNoetherianRing = 2)

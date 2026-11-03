@@ -18,8 +18,6 @@ tensorator of the canonical lax monoidal structure on derived pushforward. -/
 
 namespace RingedSite.Hom.modulePushforwardDerived
 
-#check @cupProduct
-#check @laxMonoidal
 @[stacks 0FP4] #check @Functor.LaxMonoidal.associativity
 
 end RingedSite.Hom.modulePushforwardDerived

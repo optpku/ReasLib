@@ -41,10 +41,5 @@ variable (F : ringedSiteModuleCategory.{u, v, w, w}
 
 /- Lemma 18.24.3 (0GZN): F is quasicoherent exactly when
 F(V) ⊗[O(V)] O(U) ⟶ F(U) is an isomorphism for every U ⟶ V. -/
-@[stacks 0GZN]
-#check
-  (IsQuasicoherent.iff_isIso_map O F :
-    F.IsQuasicoherent ↔
-      ∀ ⦃U V : C⦄ (f : U ⟶ V), IsIso (BaseChange.map O F f))
 
 end SheafOfModules

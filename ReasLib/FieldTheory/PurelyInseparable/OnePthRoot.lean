@@ -40,44 +40,6 @@ noncomputable def onePthRootSubfield : Subfield (AlgebraicClosure k) :=
     expChar_of_injective_algebraMap (algebraMap k (AlgebraicClosure k)).injective p
   Subfield.comap (frobenius (AlgebraicClosure k) p) ((algebraMap k (AlgebraicClosure k)).fieldRange)
 
-/-- The image of `k` belongs to its first Frobenius-root subfield. -/
-@[stacks 030W "first Frobenius-root subfield"]
-theorem algebraMap_mem_onePthRootSubfield (x : k) :
-    algebraMap k (AlgebraicClosure k) x ∈ onePthRootSubfield k p := sorry
-
-/-- The intermediate field of `AlgebraicClosure k` formed by adjoining first Frobenius roots. -/
-@[stacks 030W]
-noncomputable def onePthRootExtension : IntermediateField k (AlgebraicClosure k) :=
-  (onePthRootSubfield k p).toIntermediateField (algebraMap_mem_onePthRootSubfield k p)
-
-/-- An element of `AlgebraicClosure k` lies in `onePthRootExtension k p` exactly when its `p`th
-power belongs to the image of `k`. -/
-@[stacks 030W]
-theorem mem_onePthRootExtension_iff {x : AlgebraicClosure k} :
-    x ∈ onePthRootExtension k p ↔
-      x ^ p ∈ (algebraMap k (AlgebraicClosure k)).fieldRange := sorry
-
 variable {k p}
-
-/-- The first Frobenius-root extension is contained in the relative perfect closure inside an
-algebraic closure. -/
-@[stacks 030V]
-theorem onePthRootExtension_le_perfectClosure :
-    onePthRootExtension k p ≤ perfectClosure k (AlgebraicClosure k) := sorry
-
-/-- An intermediate field of the first Frobenius-root extension is purely inseparable over the
-base field.  This is the reusable subextension form; it does not require a finite-dimensionality
-assumption. -/
-@[stacks 030V "subextension of first Frobenius-root extension"]
-theorem isPurelyInseparable_of_le_onePthRootExtension
-    {K : IntermediateField k (AlgebraicClosure k)}
-    (hK : K ≤ onePthRootExtension k p) :
-    IsPurelyInseparable k K := sorry
-
-/-- The canonical first Frobenius-root extension is purely inseparable over its base field. -/
-@[stacks 030V "first Frobenius-root extension is purely inseparable"]
-instance onePthRootExtension.isPurelyInseparable :
-    IsPurelyInseparable k (onePthRootExtension k p) :=
-  sorry
 
 end IntermediateField

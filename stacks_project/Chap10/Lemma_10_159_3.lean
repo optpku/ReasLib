@@ -20,5 +20,3 @@ prime, and the residue-field `AlgEquiv`.
 
 @[expose] public section
 
-@[stacks 07NE "finite-free residue-field realization"]
-#check @Ideal.ResidueField.exists_finiteFree_realization

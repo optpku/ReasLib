@@ -22,7 +22,5 @@ import the owner directly.
 -/
 
 /- Lemma 15.125.6: every elementary divisor domain is Bézout. -/
-@[stacks 0ASS "Lemma 15.125.6, elementary divisor domains are Bezout"]
-#check @isBezout_of_isElementaryDivisorDomain
 
 #check @IsElementaryDivisorDomain.hasElementaryDivisorDiagonal

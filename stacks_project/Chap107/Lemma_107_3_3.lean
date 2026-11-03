@@ -28,11 +28,5 @@ Closure equality implies the image-containment condition stored in
 `ComponentChart`; conversely, `ComponentChart.closure_image_eq` gives closure
 equality under the retained smoothness, local Noetherianity, and canonical
 point-topology hypotheses. -/
-@[stacks 0DR7]
-#check (AlgebraicGeometry.AlgebraicStack.irreducibleComponentMultiplicity_independent :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X] [IsLocallyNoetherian X]
-    {τ : TopologicalSpace (Points X)} (hτ : IsPointsTopology X τ)
-    {T : @irreducibleComponents (Points X) τ} (c₁ c₂ : ComponentChart T),
-    c₁.multiplicity = c₂.multiplicity)
 
 end AlgebraicGeometry.AlgebraicStack

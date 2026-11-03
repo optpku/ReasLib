@@ -25,13 +25,4 @@ morphism `q : yoneda.obj V ⟶ G.functorOfPoints`, there exist a scheme `U` over
 a morphism `α : U ⟶ V`, and a surjective étale morphism
 `p : yoneda.obj U ⟶ F.functorOfPoints` making the square commute:
 `p ≫ a = yoneda.map α ≫ q`. -/
-@[stacks 02X1] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_etale_atlas_lift :
-    ∀ {S : Scheme.{u}} {F G : AlgebraicSpace S} (a : F ⟶ G)
-      {V : Over S} (q : yoneda.obj V ⟶ G.functorOfPoints)
-      (hq_etale : (over (@Etale)).presheaf q)
-      (hq_surj : Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) q),
-      ∃ (U : Over S) (α : U ⟶ V) (p : yoneda.obj U ⟶ F.functorOfPoints),
-        (over (@Etale)).presheaf p ∧
-          Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) p ∧
-            p ≫ a = yoneda.map α ≫ q)
+

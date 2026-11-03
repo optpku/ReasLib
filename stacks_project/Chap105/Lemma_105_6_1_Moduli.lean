@@ -26,17 +26,7 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- The moduli stack M11 of elliptic curves, as a category fibred in groupoids over
-Sch / Spec ℤ. -/
-abbrev M11 : GroupoidsOver EllipticCurve.Moduli.specInt :=
-  EllipticCurve.moduli
-
 namespace M11
-
-/-- The classifying 1-morphism W to M11 of the universal Weierstrass family
-(E_W, f_W, 0_W). -/
-def weierstrassCover : GroupoidsOver.slice WeierstrassScheme.overInt ⟶ M11.{u} :=
-  WeierstrassScheme.classifying
 
 end M11
 

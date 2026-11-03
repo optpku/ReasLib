@@ -26,6 +26,3 @@ variable {S : Scheme.{u}} {B : Type u} [CommRing B] [TopologicalSpace B]
   [TopologicalRing.IsWeaklyAdmissibleRing B] (hB : Spec (.of B) ⟶ S)
   [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)]
 
-#check (AlgebraicGeometry.FormalAlgebraicSpace.spfAffineEtaleOppEquiv hB :
-  ∀ (R : FormalAlgebraicSpace.ReductionData (spf B hB).obj),
-    Nonempty ((AlgebraicSpace.affineEtaleSite R.space)ᵒᵖ ≌ CommAlgCat.EtaleCompletion B))

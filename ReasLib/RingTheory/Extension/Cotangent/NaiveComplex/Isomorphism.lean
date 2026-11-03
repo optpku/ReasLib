@@ -46,39 +46,4 @@ noncomputable def cotangentBaseChangeIso (P : Algebra.Extension.{w} R S) :
     _root_.TensorProduct.lidOfCompatibleSMul P.Ring S P.Cotangent ≪≫ₗ
     (liftEquiv P).symm).toModuleIso
 
-/-- Chain maps induced by inverse extension morphisms compose to the identity on the source
-complex. -/
-theorem chainMap_hom_inv_id (f : P.Hom Q) (g : Q.Hom P)
-    (hgf : g.comp f = .id P) :
-    chainMap f ≫ chainMap g = 𝟙 (complex P) := sorry
-
-/-- Chain maps induced by inverse extension morphisms compose to the identity on the target
-complex. -/
-theorem chainMap_inv_hom_id (f : P.Hom Q) (g : Q.Hom P)
-    (hfg : f.comp g = .id Q) :
-    chainMap g ≫ chainMap f = 𝟙 (complex Q) := sorry
-
-/-- Mutually inverse morphisms of algebra extensions induce a canonical isomorphism of their
-naive cotangent complexes. -/
-@[stacks 07BN "naive cotangent complex isomorphism from extension morphisms"]
-noncomputable def isoOfHom (f : P.Hom Q) (g : Q.Hom P)
-    (hgf : g.comp f = .id P) (hfg : f.comp g = .id Q) :
-    complex P ≅ complex Q where
-  hom := chainMap f
-  inv := chainMap g
-  hom_inv_id := chainMap_hom_inv_id f g hgf
-  inv_hom_id := chainMap_inv_hom_id f g hfg
-
-/-- The forward morphism of `isoOfHom` is the chain map induced by the forward extension
-morphism. -/
-theorem isoOfHom_hom (f : P.Hom Q) (g : Q.Hom P)
-    (hgf : g.comp f = .id P) (hfg : f.comp g = .id Q) :
-    (isoOfHom f g hgf hfg).hom = chainMap f := sorry
-
-/-- The inverse morphism of `isoOfHom` is the chain map induced by the inverse extension
-morphism. -/
-theorem isoOfHom_inv (f : P.Hom Q) (g : Q.Hom P)
-    (hgf : g.comp f = .id P) (hfg : f.comp g = .id Q) :
-    (isoOfHom f g hgf hfg).inv = chainMap g := sorry
-
 end Algebra.Extension.NaiveCotangent

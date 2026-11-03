@@ -23,11 +23,4 @@ universe v u uI
 
 namespace CategoryTheory.HasExactLimitsOfShape
 
-/-- Exact countable products remain exact after transporting a countable indexing type between
-universes. -/
-instance (priority := 100) of_countableAB4Star
-    {C : Type u} [Category.{v} C] [HasCountableProducts C] [CountableAB4Star C]
-    (I : Type uI) [Countable I] :
-    HasExactLimitsOfShape (Discrete I) C := sorry
-
 end CategoryTheory.HasExactLimitsOfShape

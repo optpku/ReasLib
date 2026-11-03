@@ -24,12 +24,4 @@ namespace RingHom.Etale
 
 universe u v
 
-/-- An étale local homomorphism between Noetherian local rings preserves and reflects normality. -/
-@[stacks 025P]
-theorem isNormalRing_iff
-    {A : Type u} {B : Type v} [CommRing A] [CommRing B]
-    [IsLocalRing A] [IsLocalRing B] [IsNoetherianRing A] [IsNoetherianRing B]
-    {f : A →+* B} [IsLocalHom f] (hf : f.Etale) :
-    IsNormalRing A ↔ IsNormalRing B := sorry
-
 end RingHom.Etale

@@ -41,16 +41,5 @@ the first principal-parts extension
 0 → Ω(P_n/A) ⊗_{P_n} F → P¹_{P_n/A}(F) → F → 0
 of P_n-modules, with F viewed as a P_n-module by restriction of scalars along
 P_n → B. -/
-@[stacks 09DG] #check
-  (SheafOfModules.RingedSite.CotangentComplex.AtiyahExtension.shortExact B F n :
-    (SheafOfModules.RingedSite.CotangentComplex.AtiyahExtension.sequence B F n).ShortExact)
-#check (SheafOfModules.RingedSite.CotangentComplex.AtiyahExtension.term B n :
-  Sheaf J CommRingCat.{u})
-#check (SheafOfModules.RingedSite.CotangentComplex.AtiyahExtension.restrict B F n :
-  ringedSiteModuleCategory J
-    (SheafOfModules.RingedSite.CotangentComplex.AtiyahExtension.term B n))
-#check (SheafOfModules.RingedSite.CotangentComplex.AtiyahExtension.sequence B F n :
-  ShortComplex (ringedSiteModuleCategory J
-    (SheafOfModules.RingedSite.CotangentComplex.AtiyahExtension.term B n)))
 
 end

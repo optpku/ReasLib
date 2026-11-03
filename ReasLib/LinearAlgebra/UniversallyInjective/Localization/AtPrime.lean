@@ -73,43 +73,4 @@ an `S`-linear map at a maximal ideal of `S`. -/
 noncomputable def atMaximalOver (f : M →ₗ[S] M') (m : MaximalSpectrum S) : Prop :=
   atPrimeOver.{u, v, w, x, z} (R := R) f m.toPrimeSpectrum
 
-/-- Universal injectivity over the base ring is detected after localization at every prime. -/
-@[stacks 05CL "universal injectivity is local at primes"]
-theorem iff_forall_atPrime (f : M →ₗ[S] M') :
-    overBase.{u, v, w, x, z} (R := R) f ↔
-      ∀ q : PrimeSpectrum S, atPrime.{u, v, w, x, z} (R := R) f q := sorry
-
-/-- Universal injectivity over the base ring is detected after localization at every maximal
-ideal. -/
-@[stacks 05CL "universal injectivity is local at maximal ideals"]
-theorem iff_forall_atMaximal (f : M →ₗ[S] M') :
-    overBase.{u, v, w, x, z} (R := R) f ↔
-      ∀ m : MaximalSpectrum S, atMaximal.{u, v, w, x, z} (R := R) f m := sorry
-
-/-- Universal injectivity over the base ring is detected over the local base rings at all
-contracted primes. -/
-@[stacks 05CL "universal injectivity at contracted primes"]
-theorem iff_forall_atPrimeOver (f : M →ₗ[S] M') :
-    overBase.{u, v, w, x, z} (R := R) f ↔
-      ∀ q : PrimeSpectrum S, atPrimeOver.{u, v, w, x, z} (R := R) f q := sorry
-
-/-- Universal injectivity over the base ring is detected over the local base rings at all
-contracted maximal ideals. -/
-@[stacks 05CL "universal injectivity at contracted maximal ideals"]
-theorem iff_forall_atMaximalOver (f : M →ₗ[S] M') :
-    overBase.{u, v, w, x, z} (R := R) f ↔
-      ∀ m : MaximalSpectrum S, atMaximalOver.{u, v, w, x, z} (R := R) f m := sorry
-
-/-- Universal injectivity over `R` is equivalent to each prime-local and
-maximal-local criterion, both over `R` and over the corresponding contracted local base rings. -/
-@[stacks 05CL]
-theorem tfae_local (f : M →ₗ[S] M') :
-    List.TFAE [
-      overBase.{u, v, w, x, z} (R := R) f,
-      ∀ q : PrimeSpectrum S, atPrime.{u, v, w, x, z} (R := R) f q,
-      ∀ m : MaximalSpectrum S, atMaximal.{u, v, w, x, z} (R := R) f m,
-      ∀ q : PrimeSpectrum S, atPrimeOver.{u, v, w, x, z} (R := R) f q,
-      ∀ m : MaximalSpectrum S, atMaximalOver.{u, v, w, x, z} (R := R) f m
-    ] := sorry
-
 end LinearMap.UniversallyInjective

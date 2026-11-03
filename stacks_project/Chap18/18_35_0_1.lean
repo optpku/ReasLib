@@ -15,8 +15,6 @@ open CategoryTheory.Sheaf
 
 /- Equation 18.35.0.1: the canonical presentation `𝒜[𝒝] ⟶ 𝒝`
 evaluates the bracket generator `[b]` at the section `b`. -/
-@[stacks 08TU]
-#check @FreeAlgebra.Presentation.generator_map
 
 #check @FreeAlgebra.Presentation.obj
 #check @FreeAlgebra.Presentation.hom

@@ -38,18 +38,6 @@ def ofDiagram (S : ιᵒᵖ ⥤ C) [IsDirected ι (· ≤ ·)] :
 
 namespace ofDiagram
 
-/-- The index of the directed preorder system associated to a diagram is its
-original index. -/
-@[simp]
-theorem index (S : ιᵒᵖ ⥤ C) [IsDirected ι (· ≤ ·)] :
-    (ofDiagram S).index = Preord.of ι := sorry
-
-/-- The diagram of the directed preorder system associated to a diagram is the
-original diagram. -/
-@[simp]
-theorem diagram (S : ιᵒᵖ ⥤ C) [IsDirected ι (· ≤ ·)] :
-    (ofDiagram S).diagram = S := sorry
-
 /-- Essential smallness of a diagram index is available through the associated
 directed preorder system. -/
 instance instEssentiallySmall (S : ιᵒᵖ ⥤ C)

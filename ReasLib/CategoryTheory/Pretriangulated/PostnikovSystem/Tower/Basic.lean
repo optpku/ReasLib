@@ -69,10 +69,5 @@ def baseIso (T : Tower D) : T.Y 0 ≅ T.X 0 :=
 theorem baseIso_hom (T : Tower D) : T.baseIso.hom = T.toX 0 :=
   rfl
 
-/-- Consecutive differentials of a sequential Postnikov tower compose to zero. -/
-@[reassoc]
-theorem d_comp (T : Tower D) (n : ℕ) :
-    T.d (n + 1) ≫ T.d n = 0 := sorry
-
 end Tower
 end CategoryTheory.PostnikovSystem

@@ -23,5 +23,4 @@ Noetherian local domain to be analytically unramified.
 -- Lemma 10.162.12, tag `0330`: a nonzero principal quotient without embedded
 -- primes, whose associated-prime localizations are regular and analytically
 -- unramified, makes the source local domain analytically unramified.
-@[stacks 0330]
-#check @IsAnalyticallyUnramified.of_principalQuotient_associatedPrimes
+

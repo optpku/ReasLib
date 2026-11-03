@@ -33,13 +33,4 @@ finite interval. -/
 def IsBounded (A : CochainDGAlgebra.{u, v} R) : Prop :=
   CochainComplex.bounded (ModuleCat.{v} R) A.toCochainComplex
 
-/-- DGA boundedness is the canonical bounded object property of its underlying cochain complex. -/
-theorem isBounded_iff (A : CochainDGAlgebra.{u, v} R) :
-    A.IsBounded ↔ CochainComplex.bounded (ModuleCat.{v} R) A.toCochainComplex := sorry
-
-/-- A bounded cochain differential graded algebra admits lower and upper bounds for its nonzero
-graded pieces. -/
-theorem IsBounded.exists_bounds {A : CochainDGAlgebra.{u, v} R} (hA : A.IsBounded) :
-    ∃ a b : ℤ, ∀ n : ℤ, n < a ∨ b < n → IsZero (A.X n) := sorry
-
 end CochainDGAlgebra

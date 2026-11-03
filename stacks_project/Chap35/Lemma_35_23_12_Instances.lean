@@ -12,8 +12,3 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocalAtTarget.LocallyOfF
 
 universe u
 
-#check (AlgebraicGeometry.LocallyOfFiniteType.isLocalAtTargetFpqc :
-    CategoryTheory.MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.LocallyOfFiniteType :
-        CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage)

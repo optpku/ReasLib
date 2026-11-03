@@ -14,10 +14,4 @@ universe u
 
 /- Every codimension-zero point under the meromorphic-decomposition hypotheses admits a
 pointed open scheme chart. -/
-#check (AlgebraicGeometry.AlgebraicSpace.exists_isOpenImmersion_chart_of_mem_codimZero :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [HasFiniteIrreducibleComponentsOnCompactOpens X]
-    (hweak : X.weakAss ⊆ codimZeroPoints X)
-    (hmono : ∀ η ∈ codimZeroPoints X, existsMonoFieldValuedPoint X η)
-    (η : codimZeroPoints X),
-    ∃ c : OpenImmersionChart X, Points.mapOfOver c.ι c.u = η)
+

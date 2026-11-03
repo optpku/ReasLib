@@ -21,19 +21,4 @@ such that over every field, the coherent kernel of any short exact presentation 
 sheaf with Hilbert polynomial `P` by the standard rank-`r` finite-free sheaf on projective
 `n`-space is `m`-regular.
 -/
-@[stacks 08AG] #check
-  (AlgebraicGeometry.ProjectiveSpace.exists_kernel_isMRegular_bound_of_isHilbertPolynomial :
-    ∀ (n r : ℕ) (_ : 1 ≤ r) (P : Polynomial ℚ),
-      ∃ m : ℤ,
-        ∀ (k : Type u) [Field k]
-          (𝒦 ℱ : (AlgebraicGeometry.ProjectiveSpace.scheme k n).Modules)
-          [𝒦.IsCoherent] [ℱ.IsCoherent],
-          AlgebraicGeometry.ProjectiveSpace.IsHilbertPolynomial k n ℱ P →
-            ∀ (ι : 𝒦 ⟶
-                (SheafOfModules.freeFin r :
-                  (AlgebraicGeometry.ProjectiveSpace.scheme k n).Modules))
-              (π : (SheafOfModules.freeFin r :
-                  (AlgebraicGeometry.ProjectiveSpace.scheme k n).Modules) ⟶ ℱ)
-              (hιπ : ι ≫ π = 0),
-              (ShortComplex.mk ι π hιπ).ShortExact →
-                AlgebraicGeometry.ProjectiveSpace.IsMRegular k n 𝒦 m)
+

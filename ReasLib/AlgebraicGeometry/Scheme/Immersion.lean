@@ -43,20 +43,6 @@ private theorem surjectiveOnStalks_of_locallySurjective_structureMap
       (TopCat.Presheaf.stalkFunctor CommRingCat (f x)).map f.toPshHom.c)
   exact (ConcreteCategory.bijective_of_isIso _).2.comp hstalk
 
-/-- A scheme morphism is a closed immersion exactly when its locally ringed-space morphism is. -/
-@[stacks 01IO "scheme closed immersion bridge"]
-theorem isClosedImmersion_iff_toLRSHom_isClosedImmersion
-    {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    IsClosedImmersion f ↔ LocallyRingedSpace.IsClosedImmersion f.toLRSHom := sorry
-
-/-- A scheme closed immersion remains a closed immersion after forgetting to locally ringed
-spaces. -/
-@[stacks 01IO "scheme closed immersion forgetful instance"]
-instance Scheme.Hom.isClosedImmersion_toLRSHom
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsClosedImmersion f] :
-    LocallyRingedSpace.IsClosedImmersion f.toLRSHom :=
-  (isClosedImmersion_iff_toLRSHom_isClosedImmersion f).mp inferInstance
-
 /-- A locally ringed-space closed immersion underlying a scheme morphism is a scheme closed
 immersion. -/
 @[stacks 01IO "scheme closed immersion converse bridge"]
@@ -67,14 +53,6 @@ theorem Scheme.Hom.isClosedImmersion_of_toLRSHom
   letI := surjectiveOnStalks_of_locallySurjective_structureMap
     f hclosed.isEmbedding hf.toIsLocallySurjective
   exact ⟨hclosed⟩
-
-/-- The canonical closed-subscheme inclusion remains a closed immersion after forgetting to
-locally ringed spaces. -/
-@[stacks 01IO "closed subscheme forgetful bridge"]
-theorem closedSubscheme_ι_toLRSHom_isClosedImmersion
-    {X : Scheme.{u}} (I : X.IdealSheafData) :
-    LocallyRingedSpace.IsClosedImmersion I.subschemeι.toLRSHom :=
-  inferInstance
 
 namespace Scheme.Hom
 
@@ -133,11 +111,5 @@ theorem isOpenThenClosed_iff {X Y : Scheme.{u}} (f : X ⟶ Y) :
     exact ⟨h.Z, h.i, h.p, h.hi, h.hp, h.fac⟩
   · rintro ⟨Z, openMap, closedMap, hopen, hclosed, hfac⟩
     exact ⟨{ Z := Z, i := openMap, p := closedMap, hi := hopen, hp := hclosed, fac := hfac }⟩
-
-/-- Some immersion of schemes does not factor as an open immersion followed by a closed
-immersion. -/
-@[stacks 01IP]
-theorem exists_isImmersion_not_isOpenThenClosed :
-    ∃ (X Y : Scheme.{u}) (f : X ⟶ Y), IsImmersion f ∧ ¬ IsOpenThenClosed f := sorry
 
 end AlgebraicGeometry

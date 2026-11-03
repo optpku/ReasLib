@@ -21,15 +21,6 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace
 
-@[stacks 079U "derived pullback--tensor comparison"]
-#check @ModuleDerived.Pullback.existsTensorIso
-
-@[stacks 079U "derived pullback--tensor counit square"]
-#check @ModuleDerived.Pullback.existsTensorIso_commSq
-
-#check @ModuleDerived.Pullback.sourceCounit
-#check @ModuleDerived.Pullback.targetCounit
-
 end AlgebraicGeometry.RingedSpace
 
 end

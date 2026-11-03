@@ -27,18 +27,4 @@ universe u
 
 namespace IsStrictHenselizationOf
 
-/-- A chosen separable closure of the residue field is realized by a strict
-henselization, compatibly with a henselization of the base. -/
-@[stacks 04GP "strict henselization with specified residue field"]
-theorem exists_with_henselization_and_residueFieldEquiv
-    (R : Type u) [CommRing R] [IsLocalRing R]
-    (Ksep : Type u) [Field Ksep] [Algebra (ResidueField R) Ksep]
-    [IsSepClosure (ResidueField R) Ksep] :
-    ∃ (Rh : Type u) (_ : CommRing Rh) (_ : Algebra R Rh) (_ : IsHenselizationOf R Rh)
-      (Rsh : Type u) (_ : CommRing Rsh) (_ : Algebra R Rsh)
-      (_ : IsStrictHenselizationOf R Rsh) (_ : Algebra Rh Rsh) (_ : IsScalarTower R Rh Rsh)
-      (_ : IsLocalHom (algebraMap Rh Rsh)) (φ : ResidueField Rsh ≃+* Ksep),
-      φ.toRingHom.comp (ResidueField.map (algebraMap R Rsh)) =
-        algebraMap (ResidueField R) Ksep := sorry
-
 end IsStrictHenselizationOf

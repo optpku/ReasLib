@@ -77,44 +77,9 @@ def w (i : ℕ) : Ring k :=
 def maximalIdeal : Ideal (Ring k) :=
   Ideal.span (Set.insert (x k) (Set.insert (y k) (Set.range (w k))))
 
-/-- The displayed ideal `(x,y,w_i)` is maximal. -/
-theorem maximalIdeal_isMaximal : (maximalIdeal k).IsMaximal := sorry
-
-/-- The closed point determined by `(x,y,w_i)`. -/
-def closedPoint : MaximalSpectrum (Ring k) :=
-  ⟨maximalIdeal k, maximalIdeal_isMaximal k⟩
-
-/-- The prime-spectrum view of the distinguished closed point. -/
-abbrev prime : PrimeSpectrum (Ring k) := (closedPoint k).toPrimeSpectrum
-
-/-- The local ring at the distinguished closed point. -/
-abbrev LocalRing : Type u := Localization.AtPrime (prime k).asIdeal
-
-/-- The image of `x` in the local ring. -/
-def localizedX : LocalRing k := algebraMap (Ring k) (LocalRing k) (x k)
-
-/-- The image of `y` in the local ring. -/
-def localizedY : LocalRing k := algebraMap (Ring k) (LocalRing k) (y k)
-
-/-- Example 10.68.3 (1): in the displayed quotient ring, `x,y` is a regular
-sequence although `y` is a zerodivisor. -/
-@[stacks 00LH "(1)"]
-theorem regularSequence_and_y_zeroDivisor :
-    RingTheory.Sequence.IsRegular (M := Ring k) [x k, y k] ∧
-      y k ∉ nonZeroDivisors (Ring k) := sorry
-
-/-- Example 10.68.3 (2): localizing at `(x,y,w_i)` preserves both the regular
-sequence `x,y` and the fact that `y` is a zerodivisor. -/
-@[stacks 00LH "(2)"]
-theorem localized_regularSequence_and_y_zeroDivisor :
-    RingTheory.Sequence.IsRegular (M := LocalRing k) [localizedX k, localizedY k] ∧
-      localizedY k ∉ nonZeroDivisors (LocalRing k) := sorry
-
 #check @MaximalSpectrum.toPrimeSpectrum
-#check @Algebra.Example_10_68_3.closedPoint
 
 #print axioms Algebra.Example_10_68_3.relations
 #print axioms Algebra.Example_10_68_3.ideal
-#print axioms Algebra.Example_10_68_3.closedPoint
 
 end Algebra.Example_10_68_3

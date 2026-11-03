@@ -59,19 +59,6 @@ structure IsSet (S : Set D) : Prop where
       ∃ (β : ∀ n : ℕ, E' n ⟶ X n) (γ : E ⟶ ∐ E'),
         γ ≫ Limits.Sigma.map β = α
 
-/-- Stacks 0GYG, Lemma 13.39.1: the set condition split into its detecting and
-factorization clauses.  This is the componentwise interface used by downstream
-constructions instead of rebuilding an `IsSet` structure literal. -/
-@[stacks 0GYG "componentwise criterion"]
-theorem isSet_iff (S : Set D) :
-    IsSet S ↔
-      (∀ {X : D}, ¬ IsZero X →
-        ∃ E : D, E ∈ S ∧ ∃ f : E ⟶ X, f ≠ 0) ∧
-      (∀ (X : ℕ → D) {E : D}, E ∈ S → (α : E ⟶ ∐ X) →
-        ∃ (E' : ℕ → D), (∀ n : ℕ, E' n ∈ S) ∧
-          ∃ (β : ∀ n : ℕ, E' n ⟶ X n) (γ : E ⟶ ∐ E'),
-            γ ≫ Limits.Sigma.map β = α) := sorry
-
 end
 
 section
@@ -79,89 +66,6 @@ section
 variable {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [IsTriangulated D]
   [HasCoproducts.{max u v} D]
-
-/-- Stacks 0GYG, Lemma 13.39.1: a contravariant homological functor that sends direct sums to
-products is represented when the source triangulated category has a Brown-representability set. -/
-@[stacks 0GYG, stacks 0GZB "generic representability criterion"]
-theorem existsRepresentation
-    (S : Set D) (hS : IsSet S) (H : Dᵒᵖ ⥤ AddCommGrpCat.{v})
-    (hH : H.rightOp.IsHomological)
-    [∀ J : Type (max u v), PreservesLimitsOfShape (Discrete J) H] :
-    ∃ X : D, Nonempty (preadditiveYoneda.obj X ≅ H) := sorry
-
-/-- Explicit-preservation bridge for `existsRepresentation`; the canonical entry point uses
-typeclass search for product preservation. -/
-@[stacks 0GYG, stacks 0GZB "explicit preservation bridge"]
-theorem existsRepresentation_of
-    (S : Set D) (hS : IsSet S) (H : Dᵒᵖ ⥤ AddCommGrpCat.{v})
-    (hH : H.rightOp.IsHomological)
-    (hprod : ∀ J : Type (max u v), PreservesLimitsOfShape (Discrete J) H) :
-    ∃ X : D, Nonempty (preadditiveYoneda.obj X ≅ H) := sorry
-
-/-- The Brown-representability criterion also yields representability of the underlying
-`Type`-valued functor, the standard form used by adjoint-functor arguments. -/
-@[stacks 0GYG, stacks 0GZB "underlying representability"]
-theorem isRepresentable
-    (S : Set D) (hS : IsSet S) (H : Dᵒᵖ ⥤ AddCommGrpCat.{v})
-    (hH : H.rightOp.IsHomological)
-    [∀ J : Type (max u v), PreservesLimitsOfShape (Discrete J) H] :
-    (H ⋙ forget AddCommGrpCat).IsRepresentable := sorry
-
-/-- Explicit-preservation bridge for `isRepresentable`. -/
-@[stacks 0GYG, stacks 0GZB "explicit representability bridge"]
-theorem isRepresentable_of
-    (S : Set D) (hS : IsSet S) (H : Dᵒᵖ ⥤ AddCommGrpCat.{v})
-    (hH : H.rightOp.IsHomological)
-    (hprod : ∀ J : Type (max u v), PreservesLimitsOfShape (Discrete J) H) :
-    (H ⋙ forget AddCommGrpCat).IsRepresentable := sorry
-
-/-- Universe-lifted bridge from Brown representability for consumers whose target `Type`
-universe is fixed one level higher. -/
-@[stacks 0GYG, stacks 0GZB "universe-lifted representability"]
-theorem isRepresentableUlift
-    (S : Set D) (hS : IsSet S) (H : Dᵒᵖ ⥤ AddCommGrpCat.{v})
-    (hH : H.rightOp.IsHomological)
-    [∀ J : Type (max u v), PreservesLimitsOfShape (Discrete J) H] :
-    ((H ⋙ forget AddCommGrpCat) ⋙ uliftFunctor.{v}).IsRepresentable := sorry
-
-/-- Explicit-preservation bridge for `isRepresentableUlift`. -/
-@[stacks 0GYG, stacks 0GZB "explicit universe-lifted representability bridge"]
-theorem isRepresentableUlift_of
-    (S : Set D) (hS : IsSet S) (H : Dᵒᵖ ⥤ AddCommGrpCat.{v})
-    (hH : H.rightOp.IsHomological)
-    (hprod : ∀ J : Type (max u v), PreservesLimitsOfShape (Discrete J) H) :
-    ((H ⋙ forget AddCommGrpCat) ⋙ uliftFunctor.{v}).IsRepresentable := sorry
-
-/-- Stacks 0A8F, Lemma 13.38.1: a contravariant homological functor that sends coproducts to
-products is represented on a compactly generated triangulated category. -/
-@[stacks 0A8F]
-theorem ofCompactGeneration (H : Dᵒᵖ ⥤ AddCommGrpCat.{v})
-    (hD : IsCompactlyGenerated D) (hH : H.rightOp.IsHomological)
-    [∀ J : Type (max u v), PreservesLimitsOfShape (Discrete J) H] :
-    ∃ X : D, Nonempty (preadditiveYoneda.obj X ≅ H) := sorry
-
-/-- Explicit-preservation bridge for compact-generation Brown representability. -/
-@[stacks 0A8F "explicit preservation bridge"]
-theorem ofCompactGeneration_of (H : Dᵒᵖ ⥤ AddCommGrpCat.{v})
-    (hD : IsCompactlyGenerated D) (hH : H.rightOp.IsHomological)
-    (hprod : ∀ J : Type (max u v), PreservesLimitsOfShape (Discrete J) H) :
-    ∃ X : D, Nonempty (preadditiveYoneda.obj X ≅ H) := sorry
-
-/-- The compactly generated Brown theorem also gives representability of the underlying
-`Type`-valued functor, the form used by adjoint-functor arguments. -/
-@[stacks 0A8F]
-theorem isRepresentable_ofCompactGeneration (H : Dᵒᵖ ⥤ AddCommGrpCat.{v})
-    (hD : IsCompactlyGenerated D) (hH : H.rightOp.IsHomological)
-    [∀ J : Type (max u v), PreservesLimitsOfShape (Discrete J) H] :
-    (H ⋙ forget AddCommGrpCat).IsRepresentable := sorry
-
-/-- Explicit-preservation bridge for the `Type`-valued compact-generation theorem. -/
-@[stacks 0A8F "explicit representability bridge"]
-theorem isRepresentable_ofCompactGeneration_of
-    (H : Dᵒᵖ ⥤ AddCommGrpCat.{v})
-    (hD : IsCompactlyGenerated D) (hH : H.rightOp.IsHomological)
-    (hprod : ∀ J : Type (max u v), PreservesLimitsOfShape (Discrete J) H) :
-    (H ⋙ forget AddCommGrpCat).IsRepresentable := sorry
 
 end
 
@@ -186,45 +90,9 @@ variable [_root_.CategoryTheory.IsTriangulated D]
 
 namespace Compact
 
-/-- Stacks 0A8G: an exact coproduct-preserving functor out of a compactly generated
-triangulated category is a left adjoint. -/
-@[stacks 0A8G]
-theorem isLeftAdjoint (hD : IsCompactlyGenerated D)
-    (F : D ⥤ D') [LocallySmall.{v₁} D'] [F.CommShift ℤ] [F.IsTriangulated]
-    [∀ J : Type (max u₁ v₁), PreservesColimitsOfShape (Discrete J) F] :
-    F.IsLeftAdjoint := sorry
-
-/-- The right adjoint supplied by compact-generation Brown representability is triangulated for
-the canonical shift comparison induced by its adjunction. -/
-@[stacks 0A8G]
-theorem hasTriangulatedRightAdjoint (hD : IsCompactlyGenerated D)
-    (F : D ⥤ D') [LocallySmall.{v₁} D'] [F.CommShift ℤ] [F.IsTriangulated]
-    [∀ J : Type (max u₁ v₁), PreservesColimitsOfShape (Discrete J) F] :
-    ∃ (G : D' ⥤ D) (adj : F ⊣ G),
-      G.IsTriangulatedWith (adj.rightAdjointCommShift ℤ) := sorry
-
 end Compact
 
 namespace Set
-
-/-- A Brown-representability set makes every exact coproduct-preserving functor out of the
-source category a left adjoint. -/
-@[stacks 0GZB "generic left-adjoint criterion"]
-theorem isLeftAdjoint
-    (F : D ⥤ D') [LocallySmall.{v₁} D'] [F.CommShift ℤ] [F.IsTriangulated]
-    [∀ J : Type (max u₁ v₁), PreservesColimitsOfShape (Discrete J) F]
-    (hD : ∃ S : _root_.Set D, BrownRepresentability.IsSet S) :
-    F.IsLeftAdjoint := sorry
-
-/-- Stacks 0GYH: under the Brown-set hypothesis, an exact coproduct-preserving functor has a
-triangulated right adjoint. -/
-@[stacks 0GYH, stacks 0GZB "generic triangulated-right-adjoint criterion"]
-theorem hasTriangulatedRightAdjoint
-    (F : D ⥤ D') [LocallySmall.{v₁} D'] [F.CommShift ℤ] [F.IsTriangulated]
-    [∀ J : Type (max u₁ v₁), PreservesColimitsOfShape (Discrete J) F]
-    (hD : ∃ S : _root_.Set D, BrownRepresentability.IsSet S) :
-    ∃ (G : D' ⥤ D) (adj : F ⊣ G),
-      G.IsTriangulatedWith (adj.rightAdjointCommShift ℤ) := sorry
 
 end Set
 

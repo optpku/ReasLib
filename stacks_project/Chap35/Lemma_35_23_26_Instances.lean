@@ -12,16 +12,3 @@ universe u
 
 open CategoryTheory
 
-#check
-  (AlgebraicGeometry.Scheme.Hom.FiniteType.locallyQuasiFinite_isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      ((@AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.LocallyQuasiFinite) :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage)
-
-#check
-  (AlgebraicGeometry.Scheme.Hom.QuasiFinite.isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.Scheme.Hom.QuasiFinite :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage)

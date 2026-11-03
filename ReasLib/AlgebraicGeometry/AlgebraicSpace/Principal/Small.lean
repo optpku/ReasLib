@@ -20,10 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupAlgebraicSpace.Principal
 
-/-- Each fiber of the principal-homogeneous-space projection is essentially small. -/
-instance fibers_essentiallySmall {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupAlgebraicSpace B) (U : Over S) :
-    ObjectProperty.EssentiallySmall.{u}
-      (⊤ : ObjectProperty ((forget G).Fiber U)) := sorry
-
 end AlgebraicGeometry.GroupAlgebraicSpace.Principal

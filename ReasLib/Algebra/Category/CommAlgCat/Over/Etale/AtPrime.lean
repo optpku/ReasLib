@@ -48,19 +48,4 @@ noncomputable abbrev sourceDiagram (p : Ideal R) [p.IsPrime] :
     category p ⥤ CommAlgCat R :=
   CommAlgCat.Over.Etale.diagram R p.ResidueField
 
-/-- The diagram obtained by localizing every pointed etale algebra at its
-selected prime over `p`. -/
-@[stacks 04GV "localized diagram of prime-indexed pointed etale algebras"]
-noncomputable abbrev localizedDiagram (p : Ideal R) [p.IsPrime] :
-    category p ⥤ CommAlgCat (Localization.AtPrime p) :=
-  CommAlgCat.Over.Etale.Localization.diagram
-    (Ideal.ker_algebraMap_residueField (I := p))
-
-/-- The geometric etale neighborhood represented by a pointed etale algebra
-at the prime `p`. -/
-@[stacks 04GV "prime-indexed pointed etale neighborhood"]
-noncomputable def neighborhood (p : Ideal R) [p.IsPrime] (A : category p) :
-    PrimeSpectrum.EtaleNeighborhood (point p) :=
-  CommAlgCat.Over.Etale.toNeighborhood (point p) A
-
 end CommAlgCat.Over.Etale.AtPrime

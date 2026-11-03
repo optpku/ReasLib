@@ -34,22 +34,6 @@ variable {A : CochainDGAlgebra.{u, w} R}
 
 namespace IsKFlat
 
-/-- K-flatness transports from the source to the target of an isomorphism of differential
-graded modules; on underlying complexes the isomorphism is `(forgetToComplex A).mapIso e`. -/
-theorem of_iso {M N : DifferentialGradedModule.{u, v} A}
-    (hM : M.IsKFlat) (e : M ≅ N) : N.IsKFlat := sorry
-
-/-- Isomorphic differential graded modules are simultaneously K-flat over the ground ring. -/
-theorem iff_of_iso {M N : DifferentialGradedModule.{u, v} A} (e : M ≅ N) :
-    M.IsKFlat ↔ N.IsKFlat := sorry
-
 end IsKFlat
-
-/-- The object property of K-flat differential graded modules is closed under isomorphisms. -/
-@[stacks 06XZ "isomorphism stability of K-flat differential graded modules"]
-instance kFlatIsClosedUnderIsomorphisms :
-    (kFlat (A := A)).IsClosedUnderIsomorphisms := sorry
-
-#synth (kFlat (A := A)).IsClosedUnderIsomorphisms
 
 end DifferentialGradedModule

@@ -26,9 +26,4 @@ namespace CategoryTheory.MorphismProperty.RightFraction.Localization
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The explicit right-fraction quotient functor preserves finite limits. -/
-instance Q_preservesFiniteLimits
-    (W : MorphismProperty C) [W.HasRightCalculusOfFractions] :
-    PreservesFiniteLimits (Q W) := sorry
-
 end CategoryTheory.MorphismProperty.RightFraction.Localization

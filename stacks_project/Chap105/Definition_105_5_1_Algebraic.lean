@@ -18,12 +18,3 @@ open scoped Bicategory
 
 universe u
 
-#check (AlgebraicGeometry.EllipticCurve.Moduli.IsAlgebraicStack.{u} : Prop)
-
-#check (AlgebraicGeometry.EllipticCurve.Moduli.surjectiveOnSchemes_iff :
-  ∀ {U : Over Moduli.specInt.{u}} (p : GroupoidsOver.slice U ⟶ moduli.{u}),
-    Moduli.surjectiveOnSchemes p ↔
-      ∀ ⦃S' : Over Moduli.specInt.{u}⦄ (g : GroupoidsOver.slice S' ⟶ moduli.{u})
-        (W : Over Moduli.specInt.{u}) (π : W ⟶ S'),
-        Groupoids.Hom.RepresentsSchemeBaseChange p g W π →
-          AlgebraicGeometry.Surjective π.left)

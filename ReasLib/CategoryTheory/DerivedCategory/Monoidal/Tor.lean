@@ -88,42 +88,6 @@ variable [MonoidalCategory C] [MonoidalPreadditive C]
 variable [∀ (K L : CochainComplex C ℤ),
   HomologicalComplex.HasMapBifunctor K L (curriedTensor C) (up ℤ)]
 
-/-- The fixed-right Tor functor, deriving the first tensor factor. -/
-@[stacks 08BP "fixed-right Tor functor"]
-noncomputable abbrev torRightFunctor (p : ℕ) (L : DerivedCategory C)
-    [Right.Has (C := C)] : DerivedCategory C ⥤ C :=
-  Right.functor L ⋙ DerivedCategory.homologyFunctor C (-(p : ℤ))
-
-/-- Tor computed with the first variable derived and the second variable fixed. -/
-@[stacks 08BP "fixed-right Tor presentation"]
-noncomputable abbrev torRightObj (p : ℕ) (K L : DerivedCategory C)
-    [Right.Has (C := C)] : C :=
-  (torRightFunctor p L).obj K
-
-/-- Degree-zero Tor in the fixed-right presentation. -/
-@[stacks 08BP "degree-zero fixed-right Tor presentation"]
-noncomputable abbrev torRight (p : ℕ) (F G : C) [Right.Has (C := C)] : C :=
-  torRightObj p ((DerivedCategory.singleFunctor C (0 : ℤ)).obj F)
-    ((DerivedCategory.singleFunctor C (0 : ℤ)).obj G)
-
-/-- The fixed-left Tor functor, deriving the second tensor factor. -/
-@[stacks 08BP "fixed-left Tor functor"]
-noncomputable abbrev torLeftFunctor (p : ℕ) (K : DerivedCategory C)
-    [Left.Has (C := C)] : DerivedCategory C ⥤ C :=
-  Left.functor K ⋙ DerivedCategory.homologyFunctor C (-(p : ℤ))
-
-/-- Tor computed with the second variable derived and the first variable fixed. -/
-@[stacks 08BP "fixed-left Tor presentation"]
-noncomputable abbrev torLeftObj (p : ℕ) (K L : DerivedCategory C)
-    [Left.Has (C := C)] : C :=
-  (torLeftFunctor p K).obj L
-
-/-- Degree-zero Tor in the fixed-left presentation. -/
-@[stacks 08BP "degree-zero fixed-left Tor presentation"]
-noncomputable abbrev torLeft (p : ℕ) (F G : C) [Left.Has (C := C)] : C :=
-  torLeftObj p ((DerivedCategory.singleFunctor C (0 : ℤ)).obj F)
-    ((DerivedCategory.singleFunctor C (0 : ℤ)).obj G)
-
 end OneSided
 
 end CategoryTheory.DerivedCategory.DerivedTensor

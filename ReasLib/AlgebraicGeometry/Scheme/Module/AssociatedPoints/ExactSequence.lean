@@ -31,22 +31,4 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} {S : ShortComplex X.Modules}
 
-/-- In a short exact complex of quasi-coherent modules on a scheme, every associated point of
-the middle term belongs to the associated-point set of one of the outer terms. -/
-theorem associatedPoints_middle_subset_union_of_shortExact
-    [S.X₁.IsQuasicoherent] [S.X₂.IsQuasicoherent] [S.X₃.IsQuasicoherent]
-    (hS : S.ShortExact) :
-    associatedPoints S.X₂ ⊆ associatedPoints S.X₁ ∪ associatedPoints S.X₃ := sorry
-
-/-- In a short exact complex of quasi-coherent modules on a scheme, every associated point of
-the left term is an associated point of the middle term. -/
-theorem associatedPoints_left_subset_of_shortExact
-    [S.X₁.IsQuasicoherent] [S.X₂.IsQuasicoherent] [S.X₃.IsQuasicoherent]
-    (hS : S.ShortExact) :
-    associatedPoints S.X₁ ⊆ associatedPoints S.X₂ := by
-  intro x hx
-  rw [mem_associatedPoints_iff] at hx ⊢
-  exact associatedPrimesOfModule.subset_of_injective
-    (RingedSpace.moduleStalkShortComplex_shortExact S x hS).moduleCat_injective_f hx
-
 end AlgebraicGeometry.Scheme.Modules

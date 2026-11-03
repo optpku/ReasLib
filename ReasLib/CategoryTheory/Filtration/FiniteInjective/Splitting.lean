@@ -29,11 +29,4 @@ namespace CategoryTheory.FilteredObject.Finite.FilteredInjective
 
 variable {C : Type u} [_root_.CategoryTheory.Category.{v} C] [Abelian C]
 
-/-- A strict monomorphism from a finite filtered-injective object is a split monomorphism. -/
-@[stacks 05TQ]
-theorem splitMono {I : FilteredObject.Finite.category C}
-    [FilteredObject.IsFilteredInjective I.obj]
-    {A : FilteredObject C} (u : I.obj ⟶ A) [Mono u.hom]
-    (hu : FilteredObject.Hom.Strict u) : IsSplitMono u := sorry
-
 end CategoryTheory.FilteredObject.Finite.FilteredInjective

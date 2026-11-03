@@ -24,16 +24,4 @@ universe u v
 
 namespace AlgebraicGeometry.Scheme.Modules.AmpleFamily
 
-/-- A quasi-affine morphism of schemes transfers the existence of an ample family of
-invertible modules from its target to its source. -/
-theorem exists_of_quasiAffineHom {X Y : Scheme.{u}} {ι : Type v}
-    (f : X ⟶ Y) (M : ι → Y.Modules) (hM : AmpleFamily M) (hf : QuasiAffineHom f) :
-    ∃ (κ : Type (max u v)) (N : κ → X.Modules), AmpleFamily N := sorry
-
-/-- An affine morphism of schemes transfers the existence of an ample family of
-invertible modules from its target to its source. -/
-theorem exists_of_isAffineHom {X Y : Scheme.{u}} {ι : Type v}
-    (f : X ⟶ Y) [IsAffineHom f] (M : ι → Y.Modules) (hM : AmpleFamily M) :
-    ∃ (κ : Type (max u v)) (N : κ → X.Modules), AmpleFamily N := sorry
-
 end AlgebraicGeometry.Scheme.Modules.AmpleFamily

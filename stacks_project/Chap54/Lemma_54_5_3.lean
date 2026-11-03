@@ -19,13 +19,5 @@ universe u
 namespace AlgebraicGeometry.Scheme.Hom
 
 /- Lemma 54.5.3 -/
-@[stacks 0BBT]
-#check
-  (AlgebraicGeometry.Scheme.Hom.exists_normalizedBlowupSequence_lift :
-    ∀ {X Y : Scheme.{u}} (f : Y ⟶ X),
-      [IsNoetherian X] → [Scheme.Nagata X] → [IsProper f] → [IsBirational f] →
-        topologicalKrullDim X = 2 →
-          ∃ (Z : Scheme.{u}) (s : Scheme.NormalizedBlowupSequence X.normalization Z)
-            (g : Z ⟶ Y), g ≫ f = s.toSource ≫ X.normalizationTo)
 
 end AlgebraicGeometry.Scheme.Hom

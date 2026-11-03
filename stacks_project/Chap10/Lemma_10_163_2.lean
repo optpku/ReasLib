@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.163.2 [stacks 0337]: canonical recall of the closed-fiber depth formula
 for a flat local homomorphism. -/
-@[stacks 0337]
-#check @Algebra.Fiber.moduleDepth_target_eq_add_closed
+

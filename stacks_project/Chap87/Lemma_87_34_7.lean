@@ -23,10 +23,4 @@ universe u
 
 /- Lemma 87.34.7: affine formal domains representably étale over a formal algebraic space
 are equivalent to affine étale charts of its reduction. -/
-@[stacks 0DEH] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.ReductionData.affineEtaleEquiv :
-    ∀ {S : Scheme.{u}} {X : (Over S)ᵒᵖ ⥤ Type u}
-      [AlgebraicGeometry.FormalAlgebraicSpace.IsFormalAlgebraicSpace X]
-      (R : AlgebraicGeometry.FormalAlgebraicSpace.ReductionData X),
-      AlgebraicGeometry.AffineFormalAlgebraicSpace.AffineEtaleOver X ≌
-        AlgebraicGeometry.AlgebraicSpace.affineEtaleSite R.space)
+

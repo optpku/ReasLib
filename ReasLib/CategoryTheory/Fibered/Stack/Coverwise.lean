@@ -42,21 +42,6 @@ section
 variable {S : Type u₂} [Category.{v₂} S]
 variable (J : GrothendieckTopology C) (p : S ⥤ C) [p.IsFibered]
 
-/-- The stack condition on a covering sieve is equivalent to the descent functor for the
-cover's arrow family being an equivalence. -/
-@[stacks 02ZF "fixed-cover descent equivalence criterion"]
-theorem IsStack.OnSite.Descent.isStackFor_iff {U : C} (T : J.Cover U) :
-    (Functor.fiberPseudofunctor p).IsStackFor ((T : Sieve U).arrows) ↔
-      (GrothendieckTopology.Cover.Descent.functor T p).IsEquivalence := sorry
-
-/-- A fibered category over `(C, J)` is a stack iff for every cover, the canonical descent
-functor is an equivalence. -/
-@[stacks 02ZF]
-theorem IsStack.OnSite.iff_coverwise :
-    IsStack.OnSite J p ↔
-      ∀ (U : C) (T : J.Cover U),
-        (GrothendieckTopology.Cover.Descent.functor T p).IsEquivalence := sorry
-
 end
 
 /-! ## Effective descent over a fixed cover -/
@@ -64,14 +49,7 @@ end
 section
 
 variable {S : Type u₂} [Category.{v₂} S]
-variable {J : GrothendieckTopology C} {p : S ⥤ C} [IsStack.OnSite J p]
-
-/-- The descent functor attached to any cover of a stack is canonically registered as an
-equivalence. -/
-@[stacks 02ZF "fixed-cover descent equivalence instance"]
-instance IsStack.OnSite.Descent.isEquivalence
-    {U : C} (T : J.Cover U) :
-    (GrothendieckTopology.Cover.Descent.functor T p).IsEquivalence := sorry
+variable {J : GrothendieckTopology C} {p : S ⥤ C} 
 
 end
 

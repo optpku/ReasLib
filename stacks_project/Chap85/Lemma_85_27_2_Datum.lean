@@ -26,7 +26,6 @@ construct explicit simplicial descent data. -/
       cocycleLeft X e = cocycleRight X e → CartesianDatum X)
 
 /- Descent data reconstruct to cartesian simplicial objects over the base. -/
-#check (CartesianDatum.ofDatum : CartesianDatum X ⥤ CartesianOver X)
 
 /- Cartesian simplicial objects yield their canonical degree-zero descent data. -/
-#check (CartesianDatum.toDatum : CartesianOver X ⥤ CartesianDatum X)
+

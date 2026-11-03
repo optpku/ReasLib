@@ -23,22 +23,4 @@ universe u
 
 /- Lemma 31.13.8: if `D` and `D'` are effective Cartier divisors and `D` is a closed
 subscheme of `D'`, then `D'` is the sum of `D` and another effective Cartier divisor. -/
-@[stacks 02ON] #check
-  (AlgebraicGeometry.Scheme.IdealSheafData.exists_eq_effectiveCartierDivisorSum_of_le :
-    ∀ {X : AlgebraicGeometry.Scheme.{u}} (D D' : X.IdealSheafData)
-      [AlgebraicGeometry.IsEffectiveCartierDivisor D.subschemeι]
-      [AlgebraicGeometry.IsEffectiveCartierDivisor D'.subschemeι],
-      D' ≤ D →
-        ∃ D'' : X.IdealSheafData,
-          AlgebraicGeometry.IsEffectiveCartierDivisor D''.subschemeι ∧
-            D' = AlgebraicGeometry.effectiveCartierDivisorSum D D'')
 
-#check
-  (AlgebraicGeometry.Scheme.IdealSheafData.exists_ideal_eq_mul_of_le :
-    ∀ {X : AlgebraicGeometry.Scheme.{u}} (D D' : X.IdealSheafData)
-      [AlgebraicGeometry.IsEffectiveCartierDivisor D.subschemeι]
-      [AlgebraicGeometry.IsEffectiveCartierDivisor D'.subschemeι],
-      D' ≤ D →
-        ∃ D'' : X.IdealSheafData,
-          AlgebraicGeometry.IsEffectiveCartierDivisor D''.subschemeι ∧
-            D'.ideal = D.ideal * D''.ideal)

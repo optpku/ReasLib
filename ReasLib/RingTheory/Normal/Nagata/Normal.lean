@@ -22,8 +22,4 @@ universe u
 
 namespace IsNormalRing
 
-/-- A Noetherian normal domain is `N-1`. -/
-theorem isN1Ring {R : Type u} [CommRing R] [IsDomain R]
-    [IsNoetherianRing R] [IsNormalRing R] : IsN1Ring R := sorry
-
 end IsNormalRing

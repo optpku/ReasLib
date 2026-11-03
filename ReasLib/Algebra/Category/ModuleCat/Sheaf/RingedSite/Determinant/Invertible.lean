@@ -43,18 +43,4 @@ variable [∀ U : C, ∀ V : Over U,
 variable [∀ U : C, ∀ V : Over U,
   ((J.over U).over V).WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
-/-- The annihilator determinant of a module sheaf which is locally a retract of finite free
-module sheaves is tensor-invertible. -/
-@[stacks 0FJN "local finite-free-retract form", instance]
-theorem isInvertible_of_isLocal
-    (F : ringedSiteModuleCategory J 𝒪) [FiniteFreeRetract.IsLocal F] :
-    isInvertibleObject (sheaf F) := sorry
-
-/-- The annihilator determinant of a flat finitely presented module sheaf is
-tensor-invertible. -/
-@[stacks 0FJN "ringed-site form", instance]
-theorem isInvertible
-    (F : ringedSiteModuleCategory J 𝒪) [F.IsFinitePresentation] [IsFlat 𝒪 F] :
-    isInvertibleObject (sheaf F) := sorry
-
 end SheafOfModules.RingedSite.Determinant

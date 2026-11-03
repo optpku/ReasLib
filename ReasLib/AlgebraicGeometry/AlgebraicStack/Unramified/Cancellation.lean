@@ -24,12 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.Unramified
 
-/-- If a composite morphism of algebraic stacks is unramified and the second
-factor is DM, then the first factor is unramified. -/
-theorem of_comp {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z)
-    [Unramified (f ≫ g)] [DM g] : Unramified f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.Unramified

@@ -40,13 +40,6 @@ variable [∀ X Y Z W : GradedObject ℤ C, GradedObject.HasTensor₄ObjExt X Y 
 variable [∀ X, PreservesColimit (Functor.empty.{0} C) ((curriedTensor C).obj X)]
 variable [∀ X, PreservesColimit (Functor.empty.{0} C) ((curriedTensor C).flip.obj X)]
 
-/-- Lemma 21.34.8 (0A96): a K-flat source and a K-injective target have a K-injective
-canonical cochain internal-Hom complex. -/
-@[stacks 0A96 "canonical K-injective internal-Hom criterion"]
-theorem isKInjective_of_isKFlat
-    (L I : CochainComplex C ℤ) (hL : L.IsKFlat) [I.IsKInjective] :
-    (obj L I).IsKInjective := sorry
-
 end CategoryTheory.CochainComplex.InternalHom
 
 end

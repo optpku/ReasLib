@@ -57,18 +57,5 @@ theorem nonnegative_one : nonnegative L E h 1 =
 end TensorAction
 
 variable {S X : Scheme.{u}} (f : X ⟶ S) (ℒ : X.Modules)
-variable [Scheme.Modules.Invertible ℒ]
-variable (P : Scheme.RelativeSpectrumOver (Scheme.SymmetricAlgebra.qcAlgebra ℒ))
-variable [Scheme.IsRelativeSpectrumOver P]
-
-/-- Integer powers of geometric multiplication, including inverse powers only on the
-punctured bundle where its tautological section is invertible. -/
-def puncturedPowerAction (p : ℕ) (n : ℤ) :
-    Scheme.Modules.twistByTensorPower ℒ (puncturedAmbientForm f ℒ P p).obj n ≅
-      (puncturedAmbientForm f ℒ P p).obj :=
-  (Iso.refl _ ⊗ᵢ RingedSpace.InvertiblePower.categoricalIso ℒ n) ≪≫
-    (evalTensorIso ℒ (puncturedAmbientForm f ℒ P p).obj n).symm ≪≫
-    TensorAction.orbit ℒ (puncturedAmbientForm f ℒ P p).obj
-      (asIso (tautologicalMultiplication f ℒ P p)) n
 
 end AlgebraicGeometry.RingedSpace.DeRham.PuncturedLineBundle

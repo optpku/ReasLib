@@ -29,9 +29,6 @@ variable (O : Sheaf J CommRingCat.{w})
 
 /- Lemma 21.17.5 (07A2): the totalized tensor product of two K-flat cochain complexes of
 `O`-modules on the ringed site `(C, J, O)` is K-flat. -/
-@[stacks 07A2]
-#check CochainComplex.IsKFlat.tensor
-  (C := ringedSiteModuleCategory.{u, v, w, w} J O)
 
 end
 

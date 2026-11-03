@@ -27,17 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- For a finite-type quasicoherent module flat over an irreducible base, a bound on
-the dimension of the support of the generic fiber bounds the support dimension of every fiber. -/
-@[stacks 0H3X]
-theorem topologicalKrullDim_moduleSupport_fiber_le {X S : Scheme.{u}} (f : X ⟶ S)
-    (ℱ : X.Modules) [LocallyOfFiniteType f] [ℱ.IsQuasicoherent] [ℱ.IsFiniteType]
-    [IrreducibleSpace S] (hflat : flatOver ℱ f) {r : ℕ}
-    (hη : topologicalKrullDim
-      (moduleSupport ((Scheme.Modules.pullback (f.fiberι (genericPoint S))).obj ℱ)) ≤
-        (r : WithBot ℕ∞)) (s : S) :
-    topologicalKrullDim
-      (moduleSupport ((Scheme.Modules.pullback (f.fiberι s)).obj ℱ)) ≤
-        (r : WithBot ℕ∞) := sorry
-
 end AlgebraicGeometry.Scheme.Modules

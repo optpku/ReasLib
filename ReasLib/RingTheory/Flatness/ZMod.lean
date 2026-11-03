@@ -25,11 +25,6 @@ open scoped TensorProduct
 
 namespace ZMod
 
-/-- Multiplication by a nonzero natural number is injective on the integers. -/
-@[stacks 00DI "integer scalar map is injective"]
-theorem modulus_linearMap_injective (n : ℕ) (hn : n ≠ 0) :
-    Function.Injective ((n : ℤ) • LinearMap.id : ℤ →ₗ[ℤ] ℤ) := sorry
-
 /-- Tensoring multiplication by `n` with `ZMod n` is not injective when `n > 1`. -/
 @[stacks 00DI "integer scalar map is not injective after tensoring"]
 theorem modulus_rTensor_not_injective (n : ℕ) (hn : 1 < n) :

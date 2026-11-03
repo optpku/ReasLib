@@ -45,23 +45,4 @@ def IsKFlatFor (K : HomologicalComplex C₂ c₂) (F : C₁ ⥤ C₂ ⥤ D)
   ∀ ⦃M : HomologicalComplex C₁ c₁⦄ [HasMapBifunctor M K F c],
     M.Acyclic → (mapBifunctor M K F c).Acyclic
 
-/-- Applying a bifunctor to an acyclic complex and a complex K-flat for that bifunctor gives an
-acyclic total complex. -/
-lemma IsKFlatFor.acyclic_mapBifunctor {K : HomologicalComplex C₂ c₂}
-    {F : C₁ ⥤ C₂ ⥤ D} [TotalComplexShape c₁ c₂ c] [DecidableEq J]
-    [F.PreservesZeroMorphisms]
-    [∀ X : C₁, (F.obj X).PreservesZeroMorphisms] (hK : K.IsKFlatFor F c₁ c)
-    {M : HomologicalComplex C₁ c₁} [HasMapBifunctor M K F c]
-    (hM : M.Acyclic) : (mapBifunctor M K F c).Acyclic := sorry
-
-/-- Relative K-flatness is exactly preservation of acyclicity by the associated totalized
-bifunctor. -/
-theorem isKFlatFor_iff (K : HomologicalComplex C₂ c₂) (F : C₁ ⥤ C₂ ⥤ D)
-    (c₁ : ComplexShape I₁) (c : ComplexShape J)
-    [TotalComplexShape c₁ c₂ c] [DecidableEq J]
-    [F.PreservesZeroMorphisms] [∀ X : C₁, (F.obj X).PreservesZeroMorphisms] :
-    K.IsKFlatFor F c₁ c ↔
-      ∀ ⦃M : HomologicalComplex C₁ c₁⦄ [HasMapBifunctor M K F c],
-        M.Acyclic → (mapBifunctor M K F c).Acyclic := sorry
-
 end HomologicalComplex

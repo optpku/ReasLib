@@ -39,30 +39,13 @@ attribute [instance] Regular.isGeometricallyRegular_fiber
 
 namespace Regular
 
-/-- Unfold a regular ring map into flatness and geometric regularity of all its fibers. -/
-@[stacks 07BZ "regular ring map characterization"]
-theorem iff_flat_and_geometricallyRegular_fiber
-    {R : Type u} {S : Type v} [CommRing R] [CommRing S] (f : R →+* S) :
-    f.Regular ↔ f.Flat ∧ ∀ p : PrimeSpectrum R,
-      Algebra.IsGeometricallyRegular p.asIdeal.ResidueField (f.Fiber p.asIdeal) := sorry
-
 section
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] {f : R →+* S}
 
 namespace Fiber
 
-/-- Every fiber of a regular ring map is a regular ring. -/
-@[stacks 07BZ "regularity of fibers"]
-instance instIsRegularRing (p : PrimeSpectrum R) [h : f.Regular] :
-    IsRegularRing (f.Fiber p.asIdeal) := sorry
-
 end Fiber
-
-/-- The fiber of a regular ring map over any source prime is a regular ring. -/
-@[stacks 07BZ "explicit regularity proof for a fiber"]
-theorem isRegularRing_fiber (h : f.Regular) (p : PrimeSpectrum R) :
-    IsRegularRing (f.Fiber p.asIdeal) := sorry
 
 end
 

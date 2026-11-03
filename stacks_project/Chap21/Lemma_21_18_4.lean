@@ -23,7 +23,4 @@ terms.
 /- Lemma 21.18.4 (07A4): in the commutative ringed-site presentation of a morphism of ringed
 topoi, derived pullback carries a derived tensor product canonically to the derived tensor product
 of the pullbacks. -/
-@[stacks 07A4 "canonical derived pullback tensor comparison"]
-#check @RingedSite.Hom.modulePullbackDerived.TensorPreservation.natIso
 
-#check @RingedSite.Hom.modulePullbackDerived.TensorPreservation.iso

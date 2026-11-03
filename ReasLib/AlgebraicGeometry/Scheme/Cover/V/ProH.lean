@@ -55,25 +55,5 @@ def IsDirectedHCover {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
         π ≫ t = (Functor.const _).map f ∧
           ∀ i, Scheme.HCovering (fun _ : Unit ↦ Over.mk (t.app i))
 
-/-- For a morphism between affine schemes, being a singleton standard `V`
-covering is equivalent to being a directed inverse limit of affine singleton
-`ph` coverings over the base, and to the same with singleton `h` coverings. -/
-theorem isStandardVCover_singleton_tfae
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y) :
-    List.TFAE [IsStandardVCover (singleton f inferInstance),
-      IsDirectedPhCover f, IsDirectedHCover f] := sorry
-
-/-- A morphism between affine schemes is a singleton standard `V` covering if
-and only if it is a directed inverse limit of affine singleton `ph` coverings. -/
-theorem isStandardVCover_iff_isDirectedPhCover
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y) :
-    IsStandardVCover (singleton f inferInstance) ↔ IsDirectedPhCover f := sorry
-
-/-- A morphism between affine schemes is a singleton standard `V` covering if
-and only if it is a directed inverse limit of affine singleton `h` coverings. -/
-theorem isStandardVCover_iff_isDirectedHCover
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y) :
-    IsStandardVCover (singleton f inferInstance) ↔ IsDirectedHCover f := sorry
-
 end AffineFamilyOver
 end AlgebraicGeometry

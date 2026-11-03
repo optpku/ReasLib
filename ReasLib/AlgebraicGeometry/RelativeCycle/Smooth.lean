@@ -22,25 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.RelativeCycle
 
-/-- The component coefficient function of a relative `r`-cycle on a smooth
-morphism of relative dimension `r` over a locally Noetherian base is locally constant. -/
-theorem isLocallyConstant_componentCoeff {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f] {r : ℕ}
-    [SmoothOfRelativeDimension r f] (α : CyclesOnFibers f r) (hα : IsRelative α) :
-    IsLocallyConstant (CyclesOnFibers.componentCoeff f α) := sorry
-
-/-- The geometric support of a relative `r`-cycle on a smooth morphism of relative
-dimension `r` is the function support of its component coefficient function. -/
-theorem support_eq_componentCoeff_support {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f] {r : ℕ}
-    [SmoothOfRelativeDimension r f] (α : CyclesOnFibers f r) (hα : IsRelative α) :
-    CyclesOnFibers.support α = Function.support (CyclesOnFibers.componentCoeff f α) := sorry
-
-/-- The support of a relative `r`-cycle on a smooth morphism of relative dimension
-`r` over a locally Noetherian base is open and closed in the total space. -/
-theorem isClopen_support {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f] {r : ℕ}
-    [SmoothOfRelativeDimension r f] (α : CyclesOnFibers f r) (hα : IsRelative α) :
-    IsClopen (CyclesOnFibers.support α) := sorry
-
 end AlgebraicGeometry.RelativeCycle

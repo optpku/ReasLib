@@ -31,24 +31,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.RelativeHom
 
 variable {S : Scheme.{u}} {Y B X : AlgebraicSpace S}
 
-/-- For proper finitely presented families with flat source, a relative morphism
-over a test scheme determines an open such that a test morphism factors through
-this open precisely when the base-changed relative morphism is invertible. -/
-theorem exists_opens_isIso_iff (y : Y ⟶ B) (x : X ⟶ B)
-    [Flat y] [Proper y] [FinitePresentation y]
-    [FinitePresentation x] [Proper x]
-    (σ : SchemeOver B) (b : (mor y x).obj (op σ)) :
-    ∃ U : (σ.left.left).Opens,
-      ∀ {τ : SchemeOver B} (h : τ ⟶ σ),
-        Nonempty (Over.mk h.left.left ⟶ Over.mk U.ι) ↔
-          IsIso (restrict y x h b) := sorry
-
-/-- For proper finitely presented families with flat source, the inclusion of
-the relative isomorphism functor into the relative morphism functor is an open
-immersion. -/
-theorem isOpenImmersion_isomι (y : Y ⟶ B) (x : X ⟶ B)
-    [Flat y] [Proper y] [FinitePresentation y]
-    [FinitePresentation x] [Proper x] :
-    Quot.IsOpenImmersionOnSchemesOver (isomSubfunctor y x).ι := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.RelativeHom

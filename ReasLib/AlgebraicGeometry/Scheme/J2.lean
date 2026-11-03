@@ -48,14 +48,6 @@ theorem isJ2_iff_forall_regularLocus_isOpen_of_locallyOfFiniteType [IsLocallyNoe
       { toIsLocallyNoetherian := inferInstance
         regularLocus_isOpen_of_locallyOfFiniteType := fun f ↦ h f }⟩
 
-/-- A scheme locally of finite type over a J-2 scheme is J-2. -/
-theorem isJ2_of_locallyOfFiniteType {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsJ2 X] [LocallyOfFiniteType f] : IsJ2 Y := sorry
-
-/-- Every open subscheme of a J-2 scheme is J-2. -/
-instance instIsJ2ToScheme {X : Scheme.{u}} [IsJ2 X] (U : X.Opens) : IsJ2 U.toScheme := by
-  simpa using isJ2_of_locallyOfFiniteType U.ι
-
 namespace IsJ2
 
 /-- The regular locus of a J-2 scheme is open. -/

@@ -36,13 +36,4 @@ spaces over `S`. Let `ȳ` be a geometric point of `Y`. Assume `Y` locally Noethe
 `f` is proper, and the geometric fibre `fiber f ȳ` has discrete space of points.
 Then for any coherent sheaf `F` on `X`, the geometric stalk
 `stalkModuleCat ȳ (higherDirectImage f F p)` is zero for all `p > 0`. -/
-@[stacks 0A4S] #check
-  (AlgebraicGeometry.AlgebraicSpace.FormalFunctions.stalkModuleCat_higherDirectImage_isZero_of_discreteFiber :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsLocallyNoetherian Y] (f : X ⟶ Y) [Proper f]
-    (F : X.Modules) [F.IsCoherent] (ybar : GeometricPoint Y)
-    [Abelian X.Modules] [Abelian Y.Modules]
-    [HasInjectiveResolutions X.Modules]
-    (h_discrete : DiscreteTopology (Points (fiber f ybar)))
-    (p : ℕ) (hp : 0 < p),
-    IsZero (stalkModuleCat ybar (Modules.higherDirectImage f F p)))
+

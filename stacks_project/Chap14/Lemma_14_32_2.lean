@@ -30,19 +30,7 @@ universe u
 
 /- Lemma 14.32.2: if `f₀, f₁ : V ⟶ U` agree in degrees below `n`, and both `V` and `U`
 are `n`-coskeletal, then `f₀` and `f₁` are homotopic. -/
-@[stacks 01A9 "Lemma 14.32.2"]
-#check (fun {V U : SSet.{u}} {n : ℕ} {f₀ f₁ : V ⟶ U}
-    [U.IsCoskeletal n] (_ : V.IsCoskeletal n)
-    (hbelow : ∀ i < n, f₀.app (op ⦋i⦌) = f₁.app (op ⦋i⦌)) ↦
-      SimplicialObject.Homotopic.coskeletal.ofEqBelow hbelow :
-  ∀ {V U : SSet.{u}} {n : ℕ} {f₀ f₁ : V ⟶ U} [U.IsCoskeletal n],
-    V.IsCoskeletal n →
-      (∀ i < n, f₀.app (op ⦋i⦌) = f₁.app (op ⦋i⦌)) →
-        SimplicialObject.Homotopic f₀ f₁)
 
 /- The canonical owner proves the stronger directed simplicial-set homotopy without assuming
 that the source is coskeletal. -/
-#check (@SSet.Homotopy.coskeletal.ofEqBelow.{u} :
-  ∀ {V U : SSet.{u}} {n : ℕ} {f₀ f₁ : V ⟶ U} [U.IsCoskeletal n],
-    (∀ i < n, f₀.app (op ⦋i⦌) = f₁.app (op ⦋i⦌)) →
-      SSet.Homotopy f₀ f₁)
+

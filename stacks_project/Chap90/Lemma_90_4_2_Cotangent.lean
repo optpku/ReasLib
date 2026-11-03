@@ -25,7 +25,3 @@ universe u
 variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
 
-#check (CompleteLocalAlgCat.Hom.mapRelative :
-  ∀ {R S : CompleteLocalAlgCat Λ k} (f : CompleteLocalAlgCat.Hom R S),
-    (R.maximalIdeal ⧸ CompleteLocalAlgCat.relativeSubmodule R) →ₗ[Λ]
-      (S.maximalIdeal ⧸ CompleteLocalAlgCat.relativeSubmodule S))

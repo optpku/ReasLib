@@ -20,27 +20,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.fiberDimensionLELocus :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) (n : ℕ), Set (Points X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.mem_fiberDimensionLELocus :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) (n : ℕ) (x : Points X),
-    x ∈ fiberDimensionLELocus f n ↔
-      fiberDimensionAt f x ≤ (n : WithBot ℕ∞))
-
-#check (AlgebraicGeometry.AlgebraicSpace.mem_fiberDimensionLELocus_iff_relativeDimensionLEAt :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (n : ℕ)
-    (x : Points X),
-    x ∈ fiberDimensionLELocus f n ↔ RelativeDimensionLEAt f n x)
-
-#check (AlgebraicGeometry.AlgebraicSpace.mapOfOver_preimage_fiberDimensionLELocus :
-  ∀ {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) (n : ℕ) {U V : Over S}
-    (a : ofOver U ⟶ X) (b : ofOver V ⟶ Y) (h : U ⟶ V)
-    (ha : (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf a)
-    (hb : (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf b)
-    (w : a ≫ f = ofOverMap h ≫ b),
-    Points.mapOfOver a ⁻¹' fiberDimensionLELocus f n =
-      Scheme.Hom.fiberDimensionLELocus h.left n)

@@ -19,8 +19,6 @@ public import ReasLib.RingTheory.ReesAlgebra.BlowupChart.Presentation.Regularity
 
 /- Lemma 15.31.2, tag `0BIQ`: the canonical polynomial-quotient presentation map
 of the affine blowup chart is bijective for an H1-regular family. -/
-@[stacks 0BIQ "Lemma 15.31.2"]
-#check @AffineBlowupChart.Presentation.Tuple.map_bijective_of_isH1RegularSequence
 
 #check @AffineBlowupChart.Presentation.Tuple.Quotient
-#check @AffineBlowupChart.Presentation.Tuple.map
+

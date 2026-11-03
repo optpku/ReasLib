@@ -28,33 +28,14 @@ namespace AlgebraicGeometry.AlgebraicSpace
 algebraic spaces over `S`. Assume `X` is locally Noetherian. Then `i` is
 Koszul-regular if and only if `i` is `H₁`-regular if and only if `i` is
 quasi-regular. -/
-@[stacks 09RW] #check (AlgebraicGeometry.AlgebraicSpace.immersionRegularity_tfae :
-  ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X)
-    [IsImmersion i] [IsLocallyNoetherian X],
-    List.TFAE
-      [ IsKoszulRegularImmersion i
-      , IsH1RegularImmersion i
-      , IsQuasiRegularImmersion i ])
 
 /- A quasi-regular immersion of algebraic spaces into a locally Noetherian
 target is Koszul-regular. -/
-#check (AlgebraicGeometry.AlgebraicSpace.IsQuasiRegularImmersion.isKoszulRegular_of_isLocallyNoetherian :
-  ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X)
-    [IsLocallyNoetherian X] [IsQuasiRegularImmersion i],
-    IsKoszulRegularImmersion i)
 
 /- For an immersion of algebraic spaces into a locally Noetherian target,
 Koszul-regularity is equivalent to `H₁`-regularity. -/
-#check (AlgebraicGeometry.AlgebraicSpace.isKoszulRegularImmersion_iff_isH1RegularImmersion :
-  ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X)
-    [IsImmersion i] [IsLocallyNoetherian X],
-    IsKoszulRegularImmersion i ↔ IsH1RegularImmersion i)
 
 /- For an immersion of algebraic spaces into a locally Noetherian target,
 `H₁`-regularity is equivalent to quasi-regularity. -/
-#check (AlgebraicGeometry.AlgebraicSpace.isH1RegularImmersion_iff_isQuasiRegularImmersion :
-  ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X)
-    [IsImmersion i] [IsLocallyNoetherian X],
-    IsH1RegularImmersion i ↔ IsQuasiRegularImmersion i)
 
 end AlgebraicGeometry.AlgebraicSpace

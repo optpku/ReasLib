@@ -27,20 +27,6 @@ namespace ProperDualizingComplex
 coherent modules. If `F` is torsion free, `moduleSupport Q` has topological
 Krull dimension zero, and `H⁰(X, Q)` has dimension at least two over `k`, then
 `F` is globally generated. -/
-@[stacks 0B5G] #check
-  (AlgebraicGeometry.Scheme.DerivedQCoh.ProperDualizingComplex.isGloballyGenerated_of_torsionFree :
-    ∀ {k : Type u} [Field k] (X : SchemeOverField k) [IsProper X.hom]
-    [IsIntegral X.left]
-    (h_dimension : topologicalKrullDim X.left = 1)
-    (hΓ : Function.Bijective (Scheme.Hom.globalSectionsMap X.hom))
-    (F Q : X.left.Modules) [F.IsCoherent] [Q.IsCoherent]
-    [Scheme.Modules.IsTorsionFree F]
-    (ι : curveDualizingModule X.hom ⟶ F) (π : F ⟶ Q)
-    (h_zero : ι ≫ π = 0)
-    (h_short : (ShortComplex.mk ι π h_zero).ShortExact)
-    (h_support : topologicalKrullDim (RingedSpace.moduleSupport Q) = 0)
-    (h_sections : 2 ≤ Scheme.Hom.cohomologyFinrank X.hom Q 0),
-    SheafOfModules.IsGloballyGenerated F)
 
 end ProperDualizingComplex
 end DerivedQCoh

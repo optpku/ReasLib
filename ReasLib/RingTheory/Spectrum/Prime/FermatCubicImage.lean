@@ -47,8 +47,3 @@ def fermatImagePoly : MvPolynomial (Fin 2) ℂ :=
 
 end FermatCubic
 
-/-- The image of the Fermat parametrization is the zero locus of `fermatImagePoly`. -/
-theorem fermatHom_comap_range :
-    Set.range (comap FermatCubic.fermatHom.toRingHom) =
-      PrimeSpectrum.zeroLocus
-        ({FermatCubic.fermatImagePoly} : Set (MvPolynomial (Fin 2) ℂ)) := sorry

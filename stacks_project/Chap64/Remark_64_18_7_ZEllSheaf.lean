@@ -38,18 +38,4 @@ variable [∀ (Y : Scheme.{u}) (V : Y.Etale),
 #check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.constructible :
   ∀ F : ZEllSheaf X ℓ, F.IsConstructible)
 
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.isAdic (constant X ℓ) :
-  ∀ n : ℕ,
-    IsIso (cokernel.desc ((ℓ ^ (n + 1)) • 𝟙 ((constant X ℓ).stage (n + 1)))
-      ((constant X ℓ).stepMap n) ((constant X ℓ).step_comp_nsmul n)))
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.stalk_isTorsion_iff :
-  ∀ (F : ZEllSheaf X ℓ) (x : GeometricPoint X),
-    Module.IsTorsion ℤ_[ℓ] (F.stalk x) ↔
-      ∃ n : ℕ, Module.IsTorsionBy ℤ_[ℓ] (F.stalk x) (ℓ ^ n : ℤ_[ℓ]))
-
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.IsTorsion.stalk_isTorsion :
-  ∀ {F : ZEllSheaf X ℓ}, F.IsTorsion →
-    ∀ x : GeometricPoint X, Module.IsTorsion ℤ_[ℓ] (F.stalk x))
-
 end AlgebraicGeometry.Scheme.Etale.ZEllSheaf

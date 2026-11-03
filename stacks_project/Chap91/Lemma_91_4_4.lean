@@ -21,10 +21,4 @@ universe u
 its degree-two existence obstruction vanishes. The equivalence
 `infinitesimalComparisonEquiv` identifies these comparisons with all intrinsic maps
 `idealModule i ⊗ F ⟶ K`. -/
-@[stacks 08L8] #check
-  (AlgebraicGeometry.RingedSpace.Modules.InfinitesimalExtension.existenceObstruction_eq_zero_iff :
-    ∀ {X X' : RingedSpace.{u}} (i : X ⟶ X') [IsFirstOrderThickening i]
-      (F K : X.Modules) [HasExt.{u} X.Modules]
-      (c : kernelIdealSheaf i ⊗ (i _*).obj F ⟶ (i _*).obj K),
-      InfinitesimalExtension.existenceObstruction i F K c = 0 ↔
-        Nonempty (InfinitesimalExtension i F K c))
+

@@ -27,32 +27,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
 variable {S : Scheme.{u}}
 
-/-- The canonical comparison from derived pullback of the structure sheaf to the
-structure sheaf on the source. -/
-def pullbackStructureSheafMap {X Y : AlgebraicSpace S} (h : X ⟶ Y) :
-    (pullback h).obj (structureSheaf Y) ⟶ structureSheaf X :=
-  ObjectProperty.homMk <|
-    (pullback.cellModelInclusionIso h).hom.app (structureSheaf Y) ≫
-      (ModuleDerived.pullback h).map (structureSheafUnitIso Y).hom ≫
-        ModuleDerived.singlePullbackComparison h (tensorUnit (Modules Y)) 0 ≫
-          (DerivedCategory.singleFunctor (Modules X) 0).map
-            ((Modules.pullback h).map (Modules.structureModuleIsoTensorUnit Y).inv ≫
-              IdealSubobject.pullbackUnit h ≫
-                (Modules.structureModuleIsoTensorUnit X).hom) ≫
-            (structureSheafUnitIso X).inv
-
-/-- The structure-sheaf pullback comparison is the single-sheaf comparison followed by
-the degree-zero image of the ordinary structure-module pullback map. -/
-theorem pullbackStructureSheafMap_spec {X Y : AlgebraicSpace S} (h : X ⟶ Y) :
-    (pullbackStructureSheafMap h).hom =
-      (pullback.cellModelInclusionIso h).hom.app (structureSheaf Y) ≫
-        (ModuleDerived.pullback h).map (structureSheafUnitIso Y).hom ≫
-          ModuleDerived.singlePullbackComparison h (tensorUnit (Modules Y)) 0 ≫
-            (DerivedCategory.singleFunctor (Modules X) 0).map
-              ((Modules.pullback h).map (Modules.structureModuleIsoTensorUnit Y).inv ≫
-                IdealSubobject.pullbackUnit h ≫
-                  (Modules.structureModuleIsoTensorUnit X).hom) ≫
-              (structureSheafUnitIso X).inv :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

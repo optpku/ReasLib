@@ -27,18 +27,5 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology
 universe u
 
 /- Lemma 84.6.6: inverse image from the small étale site to the big fppf slice. -/
-#check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.aInverseAb :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1} ⥤
-      Sheaf ((fppfTopology S).over X) AddCommGrpCat.{u + 1})
-
-#check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.aInverseAbPlus :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    DerivedCategory.Plus (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1}) ⥤
-      DerivedCategory.Plus (Sheaf ((fppfTopology S).over X) AddCommGrpCat.{u + 1}))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FppfEtale.sheafPushforwardAdjunction :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    sheafInverseImage AddCommGrpCat.{u + 1} f ⊣ sheafPushforward AddCommGrpCat.{u + 1} f)
 
 end

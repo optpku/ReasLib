@@ -58,17 +58,4 @@ noncomputable def functionFieldCommAlg
     (X : SchemeOverField k) [Variety X] : CommAlgCat k :=
   @CommAlgCat.of k _ X.left.functionField _ (functionFieldAlgebra X)
 
-/-- The function field of a variety over `k` is essentially of finite type over `k`. -/
-@[instance]
-theorem functionField_essFiniteType (X : SchemeOverField k) [Variety X] :
-    Algebra.EssFiniteType k (functionFieldCommAlg X) := sorry
-
-/-- The dimension of a variety over a field equals the transcendence degree of its
-function field with the canonical scalar structure. -/
-@[stacks 06A1]
-theorem topologicalKrullDim_eq_trdeg_functionField
-    {k : Type u} [Field k] (X : SchemeOverField k) [Variety X] :
-    topologicalKrullDim X.left =
-      (Cardinal.toNat (Algebra.trdeg k (functionFieldCommAlg X)) : WithBot ℕ∞) := sorry
-
 end AlgebraicGeometry.SchemeOverField

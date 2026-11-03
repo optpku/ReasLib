@@ -42,54 +42,7 @@ variable {F F' : A ⥤ᵖ C} {G G' : B ⥤ᵖ C}
 
 namespace Implementation
 
-/-- The left endpoint comparison for the composition constraint of changing
-pseudo comma legs. -/
-private noncomputable def mapComp.leftIso
-    (α : Pseudofunctor.StrongTrans F' F)
-    (β : Pseudofunctor.StrongTrans G G')
-    {S T U : PseudoComma F G} (u : S ⟶ T) (v : T ⟶ U) :
-    left (F := F') (G := G') (changeLegs.map α β (u ≫ v)) ≅
-      left (F := F') (G := G')
-        (changeLegs.map α β u ≫ changeLegs.map α β v) :=
-  Iso.refl _
-
-/-- The right endpoint comparison for the composition constraint of changing
-pseudo comma legs. -/
-private noncomputable def mapComp.rightIso
-    (α : Pseudofunctor.StrongTrans F' F)
-    (β : Pseudofunctor.StrongTrans G G')
-    {S T U : PseudoComma F G} (u : S ⟶ T) (v : T ⟶ U) :
-    right (F := F') (G := G') (changeLegs.map α β (u ≫ v)) ≅
-      right (F := F') (G := G')
-        (changeLegs.map α β u ≫ changeLegs.map α β v) :=
-  Iso.refl _
-
-/-- Compatibility of the composition endpoint comparisons with the changed
-pseudo comma structural cells. -/
-private theorem mapComp.w
-    (α : Pseudofunctor.StrongTrans F' F)
-    (β : Pseudofunctor.StrongTrans G G')
-    {S T U : PseudoComma F G} (u : S ⟶ T) (v : T ⟶ U) :
-    (F'.map₂ (mapComp.leftIso α β u v).hom ▷
-        ColaxComma.hom (changeLegs.obj α β U)) ≫
-        cell (F := F') (G := G')
-          (changeLegs.map α β u ≫ changeLegs.map α β v) =
-      cell (F := F') (G := G') (changeLegs.map α β (u ≫ v)) ≫
-        (ColaxComma.hom (changeLegs.obj α β S) ◁
-          G'.map₂ (mapComp.rightIso α β u v).hom) := sorry
-
 end Implementation
-
-/-- The composition comparison for changing two pseudo comma legs. -/
-noncomputable def changeLegs.mapComp
-    (α : Pseudofunctor.StrongTrans F' F)
-    (β : Pseudofunctor.StrongTrans G G')
-    {S T U : PseudoComma F G} (u : S ⟶ T) (v : T ⟶ U) :
-    changeLegs.map α β (u ≫ v) ≅
-      changeLegs.map α β u ≫ changeLegs.map α β v :=
-  isoMk (Implementation.mapComp.leftIso α β u v)
-    (Implementation.mapComp.rightIso α β u v)
-    (Implementation.mapComp.w α β u v)
 
 /- Data and axiom audit (mathlib 4.32):
 

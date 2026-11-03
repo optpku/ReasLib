@@ -26,32 +26,6 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X S : Scheme.{u}} (f : X ⟶ S)
 
-/-- A morphism is quasi-compact exactly when its pullbacks to a fixed affine open cover are
-compact schemes. -/
-@[stacks 01K4 "fixed affine-cover criterion for quasi-compactness"]
-theorem quasiCompact_iff_pullback_compactSpace
-    (𝒰 : S.OpenCover) [∀ i, IsAffine (𝒰.X i)] :
-    QuasiCompact f ↔ ∀ i, CompactSpace ((𝒰.pullback₁ f).X i) := sorry
-
-/-- A morphism is quasi-compact exactly when this holds on some affine open cover of the target. -/
-@[stacks 01K4]
-theorem quasiCompact_iff_exists_affineOpenCover :
-    QuasiCompact f ↔
-      ∃ 𝒰 : Scheme.AffineOpenCover.{v} S,
-        ∀ i : 𝒰.I₀, CompactSpace ((𝒰.openCover.pullback₁ f).X i) := sorry
-
-/-- The image of a quasi-compact scheme morphism is closed when stable under specialization. -/
-@[stacks 05JL "closed image from stability under specialization"]
-theorem isClosed_range_of_stableUnderSpecialization [QuasiCompact f]
-    (h : StableUnderSpecialization (Set.range f.base)) :
-    IsClosed (Set.range f.base) := sorry
-
-/-- For a quasi-compact scheme morphism, its image is closed exactly when stable under
-specialization. -/
-@[stacks 05JL]
-theorem isClosed_range_iff_stableUnderSpecialization [QuasiCompact f] :
-    IsClosed (Set.range f.base) ↔ StableUnderSpecialization (Set.range f.base) := sorry
-
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.QuasiCompact

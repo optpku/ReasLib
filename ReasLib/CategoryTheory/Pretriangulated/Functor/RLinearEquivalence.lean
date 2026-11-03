@@ -106,85 +106,9 @@ def ofEquivalence (e : DA ≌ DB)
 /- The adjunction-based constructor below is intentionally the canonical owner for equivalences
 whose right adjoint is mathematically meaningful (for example, derived tensor--Hom pairs). -/
 
-/-- Bundle an `R`-linear triangulated adjunction whose left functor is an equivalence.  The
-resulting categorical equivalence keeps the specified right adjoint as its inverse, rather than
-choosing an unrelated quasi-inverse via `Functor.asEquivalence`.  The right-adjoint shift,
-triangulated, and linear structures are induced canonically from the adjunction. -/
-@[stacks 09S7 "adjunction-based linear triangulated equivalence"]
-noncomputable def ofAdjunction
-    {F : DA ⥤ DB} {G : DB ⥤ DA} (adj : F ⊣ G) (hF : F.IsEquivalence)
-    [F.CommShift ℤ] [F.IsTriangulated] [F.Linear R] :
-    TriangulatedEquivalence R DA DB := by
-  -- Local instance justification (proof-local temporary data): expose the supplied equivalence
-  -- certificate only while `Adjunction.toEquivalence` packages the unit and counit.
-  letI : F.IsEquivalence := hF
-  exact
-    { toEquivalence := adj.toEquivalence
-      functor_commShift := by
-        change F.CommShift ℤ
-        infer_instance
-      inverse_commShift := adj.rightAdjointCommShift ℤ
-      functor_isTriangulated := by
-        change F.IsTriangulated
-        infer_instance
-      inverse_isTriangulated := by
-        -- Local instance justification (proof-local temporary data): the right-adjoint
-        -- triangulation theorem consumes the adjunction-induced shift comparison.
-        letI : G.CommShift ℤ := adj.rightAdjointCommShift ℤ
-        change G.IsTriangulated
-        exact adj.isTriangulatedWith_rightAdjoint
-      functor_linear := by
-        change F.Linear R
-        infer_instance
-      inverse_linear := by
-        change G.Linear R
-        exact adj.right_adjoint_linear }
-
 /- The projections below are kept as named rewrite points for downstream functor calculations. -/
 
-/-- The forward functor of `ofAdjunction` is the specified left adjoint. -/
-@[simp]
-theorem ofAdjunction_functor
-    {F : DA ⥤ DB} {G : DB ⥤ DA} (adj : F ⊣ G) (hF : F.IsEquivalence)
-    [F.CommShift ℤ] [F.IsTriangulated] [F.Linear R] :
-    (ofAdjunction R adj hF).functor = F := sorry
-
 /- The inverse projection is equally important because it preserves the chosen right adjoint. -/
-
-/-- The inverse functor of `ofAdjunction` is the specified right adjoint. -/
-@[simp]
-theorem ofAdjunction_inverse
-    {F : DA ⥤ DB} {G : DB ⥤ DA} (adj : F ⊣ G) (hF : F.IsEquivalence)
-    [F.CommShift ℤ] [F.IsTriangulated] [F.Linear R] :
-    (ofAdjunction R adj hF).inverse = G := sorry
-
-/-- Bundle an `R`-linear triangulated functor known to be an equivalence. The categorical
-quasi-inverse is the canonical one selected by `Functor.asEquivalence`; its shift structure is
-then induced from the forward shift structure. -/
-noncomputable def ofFunctor (F : DA ⥤ DB) (hF : F.IsEquivalence)
-    [F.CommShift ℤ] [F.IsTriangulated] [F.Linear R] :
-    TriangulatedEquivalence R DA DB where
-  toEquivalence := @Functor.asEquivalence DA _ DB _ F hF
-  functor_commShift :=
-    Functor.CommShift.ofIso
-      (eqToIso (@Functor.asEquivalence_functor DA _ DB _ F hF)).symm ℤ
-  inverse_commShift :=
-    -- Local instance justification (instance diamond): the forward shift structure is
-    -- transported only to construct mathlib's canonical inverse shift structure.
-    letI : (@Functor.asEquivalence DA _ DB _ F hF).functor.CommShift ℤ :=
-      Functor.CommShift.ofIso
-        (eqToIso (@Functor.asEquivalence_functor DA _ DB _ F hF)).symm ℤ
-    (@Functor.asEquivalence DA _ DB _ F hF).commShiftInverse ℤ
-  functor_isTriangulated := sorry
-  inverse_isTriangulated := sorry
-  functor_linear := sorry
-  inverse_linear := sorry
-
-/-- The forward functor of `ofFunctor` is the original functor. -/
-@[simp]
-theorem ofFunctor_functor (F : DA ⥤ DB) (hF : F.IsEquivalence)
-    [F.CommShift ℤ] [F.IsTriangulated] [F.Linear R] :
-    (ofFunctor R F hF).functor = F := sorry
 
 /-- Reverse a linear triangulated equivalence. -/
 @[symm]
@@ -198,64 +122,10 @@ def symm (e : TriangulatedEquivalence R DA DB) :
   functor_linear := e.inverse_linear
   inverse_linear := e.functor_linear
 
-/-- The identity linear triangulated equivalence. -/
-@[refl]
-def refl : TriangulatedEquivalence R DA DA where
-  toEquivalence := Equivalence.refl
-  functor_commShift := inferInstance
-  inverse_commShift := inferInstance
-  functor_isTriangulated := sorry
-  inverse_isTriangulated := sorry
-  functor_linear := sorry
-  inverse_linear := sorry
-
 variable {DC : Type uDC} [Category.{vDC} DC]
 variable [HasZeroObject DC] [Preadditive DC] [Linear R DC]
 variable [HasShift DC ℤ] [∀ n : ℤ, (shiftFunctor DC n).Additive]
 variable [Pretriangulated DC]
-
-/-- Compose linear triangulated equivalences. -/
-@[trans]
-def trans (e : TriangulatedEquivalence R DA DB)
-    (e' : TriangulatedEquivalence R DB DC) :
-    TriangulatedEquivalence R DA DC where
-  toEquivalence := e.toEquivalence.trans e'.toEquivalence
-  functor_commShift :=
-    @Functor.CommShift.comp _ _ _ _ _ _ e.functor e'.functor ℤ _ _ _ _
-      e.functor_commShift e'.functor_commShift
-  inverse_commShift :=
-    @Functor.CommShift.comp _ _ _ _ _ _ e'.inverse e.inverse ℤ _ _ _ _
-      e'.inverse_commShift e.inverse_commShift
-  functor_isTriangulated := sorry
-  inverse_isTriangulated := sorry
-  functor_linear := sorry
-  inverse_linear := sorry
-
-/-- Reversing an equivalence exchanges its forward and inverse functors. -/
-@[simp]
-theorem symm_functor (e : TriangulatedEquivalence R DA DB) :
-    (symm R e).functor = e.inverse := sorry
-
-/-- The inverse functor of the reversed equivalence is the original forward functor. -/
-@[simp]
-theorem symm_inverse (e : TriangulatedEquivalence R DA DB) :
-    (symm R e).inverse = e.functor := sorry
-
-/-- The forward functor of the identity equivalence is the identity functor. -/
-@[simp]
-theorem refl_functor : (refl R (DA := DA)).functor = 𝟭 DA := sorry
-
-/-- The forward functor of a composite equivalence is the composite of the forward functors. -/
-@[simp]
-theorem trans_functor (e : TriangulatedEquivalence R DA DB)
-    (e' : TriangulatedEquivalence R DB DC) :
-    (trans R e e').functor = e.functor ⋙ e'.functor := sorry
-
-/-- The inverse functor of a composite equivalence is the reverse composite of the inverses. -/
-@[simp]
-theorem trans_inverse (e : TriangulatedEquivalence R DA DB)
-    (e' : TriangulatedEquivalence R DB DC) :
-    (trans R e e').inverse = e'.inverse ⋙ e.inverse := sorry
 
 end TriangulatedEquivalence
 

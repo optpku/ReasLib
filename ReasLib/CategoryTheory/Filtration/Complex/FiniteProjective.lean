@@ -42,28 +42,6 @@ class IsBoundedFilteredFiniteProjective
   filteredFiniteProjective (n : ℤ) :
     FilteredObject.IsFilteredFiniteProjective (P.X n).obj
 
-/-- A cochain complex is bounded filtered finite projective exactly when it is bounded
-and every term is filtered finite projective. -/
-theorem isBoundedFilteredFiniteProjective_iff
-    (P : CochainComplex (Filᶠ(ModuleCat.{u} Λ)) ℤ) :
-    IsBoundedFilteredFiniteProjective P ↔
-      (∃ a b : ℤ, P.IsStrictlyGE a ∧ P.IsStrictlyLE b) ∧
-        ∀ n : ℤ, FilteredObject.IsFilteredFiniteProjective (P.X n).obj :=
-  sorry
-
-/-- The zero complex of finite filtered modules is bounded filtered finite projective. -/
-noncomputable instance instIsBoundedFilteredFiniteProjectiveZero :
-    IsBoundedFilteredFiniteProjective (0 : CochainComplex (Filᶠ(ModuleCat.{u} Λ)) ℤ) :=
-  sorry
-
-/-- Forgetting the finite filtration of a bounded filtered finite-projective complex
-yields a bounded finite-projective cochain complex. -/
-instance instIsBoundedFiniteProjective_forget
-    (P : CochainComplex (Filᶠ(ModuleCat.{u} Λ)) ℤ)
-    [IsBoundedFilteredFiniteProjective P] :
-    ((FilteredObject.Finite.Forget.cochain (ModuleCat.{u} Λ)).obj P).IsBoundedFiniteProjective :=
-  sorry
-
 end CochainComplex
 
 namespace CategoryTheory.FilteredObject.Finite.GradedPiece
@@ -81,14 +59,6 @@ end CategoryTheory.FilteredObject.Finite.GradedPiece
 namespace CochainComplex
 
 variable {Λ : Type u} [Ring Λ]
-
-/-- Each associated-graded piece of a bounded filtered finite-projective complex is a
-bounded finite-projective cochain complex. -/
-instance instIsBoundedFiniteProjective_gradedPiece
-    (P : CochainComplex (Filᶠ(ModuleCat.{u} Λ)) ℤ)
-    [IsBoundedFilteredFiniteProjective P] (p : ℤ) :
-    ((FilteredObject.Finite.GradedPiece.cochain p).obj P).IsBoundedFiniteProjective :=
-  sorry
 
 end CochainComplex
 

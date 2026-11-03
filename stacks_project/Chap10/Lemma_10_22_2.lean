@@ -17,11 +17,5 @@ import StacksCheckRecall
 
 @[expose] public section
 
-@[stacks 00EG "connected component as an idempotent-generated zero locus"]
-#check @PrimeSpectrum.exists_isGeneratedByIdempotents_connectedComponent_eq_zeroLocus
-
-@[stacks 00EG "idempotents in a connected-component quotient"]
-#check @PrimeSpectrum.idempotent_quotient_eq_zero_or_one_of_connectedComponent_eq_zeroLocus
-
 @[stacks 00EG "idempotent-generated ideal predicate"]
 #check @Ideal.IsGeneratedByIdempotents

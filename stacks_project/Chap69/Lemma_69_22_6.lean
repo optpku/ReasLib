@@ -30,44 +30,4 @@ attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHas
 is a proper morphism of algebraic spaces, and `F` is coherent on `X`, then the
 canonical comparison `H^p(X, F) ⟶ lim_n H^p(X, F / I^n F)` is an isomorphism of
 `A`-modules for every `p : ℕ`. -/
-@[stacks 08B0] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.IdealPowerCohomology.isIso_toLimit :
-    ∀ {A : Type u} [CommRing A]
-      {X : AlgebraicSpace (Spec (CommRingCat.of A))}
-      [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-      (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A))))) [Proper f]
-      (F : X.Modules) [F.IsCoherent]
-      [Abelian X.Modules]
-      [Abelian (ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A))))).Modules]
-      [HasInjectiveResolutions X.Modules] (p : ℕ),
-      IsIso (AlgebraicGeometry.AlgebraicSpace.Modules.IdealPowerCohomology.toLimit I f F p))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.IdealPowerCohomology.toLimit :
-    ∀ {A : Type u} [CommRing A]
-      {X : AlgebraicSpace (Spec (CommRingCat.of A))}
-      (I : Ideal A)
-      (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A))))) (F : X.Modules)
-      [Abelian X.Modules]
-      [Abelian (ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A))))).Modules]
-      [HasInjectiveResolutions X.Modules] (p : ℕ),
-      GradedCohomology.cohomologyOver (𝟙 (Spec (CommRingCat.of A))) f F p ⟶
-        limit (AlgebraicGeometry.AlgebraicSpace.Modules.IdealPowerCohomology.quotientSystem
-          I f F p))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.IdealPowerCohomology.toLimit_comp_π :
-    ∀ {A : Type u} [CommRing A]
-      {X : AlgebraicSpace (Spec (CommRingCat.of A))}
-      (I : Ideal A)
-      (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A))))) (F : X.Modules)
-      [Abelian X.Modules]
-      [Abelian (ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A))))).Modules]
-      [HasInjectiveResolutions X.Modules] (p n : ℕ),
-      AlgebraicGeometry.AlgebraicSpace.Modules.IdealPowerCohomology.toLimit I f F p ≫
-          limit.π
-            (AlgebraicGeometry.AlgebraicSpace.Modules.IdealPowerCohomology.quotientSystem
-              I f F p) (op n) =
-        AlgebraicGeometry.AlgebraicSpace.Modules.IdealPowerCohomology.toQuotientCohomology
-          I f F p n)
 

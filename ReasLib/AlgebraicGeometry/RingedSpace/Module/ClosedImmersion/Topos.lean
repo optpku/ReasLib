@@ -30,24 +30,4 @@ namespace AlgebraicGeometry.RingedSpace.Hom.ClosedImmersion
 
 variable {X Z : RingedSpace.{u}} (i : Z ⟶ X)
 
-/-- A closed embedding of the underlying spaces induces a closed immersion of the topoi
-presented by their opens sites. -/
-theorem of_isClosedEmbedding
-    (hi : Topology.IsClosedEmbedding i.hom.base) :
-    CategoryTheory.MorphismOfTopoiIn.IsClosedImmersion
-      (RingedSpace.opensMorphismOfTopoi i) := sorry
-
-/-- The topos morphism presented by a closed immersion of ringed spaces is canonically a closed
-immersion. -/
-theorem of_isClosedImmersion
-    [RingedSpace.IsClosedImmersion i] :
-    CategoryTheory.MorphismOfTopoiIn.IsClosedImmersion
-      (RingedSpace.opensMorphismOfTopoi i) := sorry
-
-/-- A locally surjective structure-sheaf map is an epimorphism after forgetting from
-commutative-ring sheaves to ring sheaves. -/
-theorem structureSheafMap_epi
-    [Sheaf.IsLocallySurjective (RingedSpace.Hom.commRingSheafPushforwardMap i)] :
-    Epi (RingedSpace.opensRingedSiteHom i).structureSheafMap := sorry
-
 end AlgebraicGeometry.RingedSpace.Hom.ClosedImmersion

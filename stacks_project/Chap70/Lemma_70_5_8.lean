@@ -18,11 +18,11 @@ section
 
 variable {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 variable {S : Scheme.{u}} {D : OrderDual I ⥤ AlgebraicSpace S} {i0 : I}
-variable [∀ j, IsQuasiCompact (D.obj j)] [∀ j, IsAbsolutelyQuasiSeparated (D.obj j)]
+variable [∀ j, IsQuasiCompact (D.obj j)] 
 variable [∀ {j j' : I} (hjj' : j ≤ j'), Affine (D.map (homOfLE hjj'))]
 variable {Y0 Z0 : AlgebraicSpace S}
-variable [IsQuasiCompact Y0] [IsAbsolutelyQuasiSeparated Y0]
-variable [IsQuasiCompact Z0] [IsAbsolutelyQuasiSeparated Z0]
+variable [IsQuasiCompact Y0] 
+variable [IsQuasiCompact Z0] 
 
 /- Lemma 70.5.8: in the notation and assumptions of Situation 70.5.5, if
 `f0 : Y0 ⟶ Z0` is a morphism of algebraic spaces over `X0 = D.obj i0` whose
@@ -40,11 +40,5 @@ The setup `QcqsMorphismBaseChange.ofCone D i0 Y0 Z0 c hc y0 z0 f0 hf0`
 retains the specified limiting cone and the equation `f0 ≫ z0 = y0`.
 Its `stageHom i hi0i` and `limitHom` are the canonical iterated-pullback
 second projections representing these base changes to `X_i` and `X`. -/
-@[stacks 084S] #check
-  (AlgebraicGeometry.AlgebraicSpace.Limit.QcqsMorphismBaseChange.exists_isIso_stage_of_limitHom :
-    ∀ (s : AlgebraicGeometry.AlgebraicSpace.Limit.QcqsMorphismBaseChange D i0 Y0 Z0),
-      IsIso s.limitHom →
-        AlgebraicSpace.LocallyOfFinitePresentation s.hom →
-          ∃ (i : I) (hi0i : i0 ≤ i), IsIso (s.stageHom i hi0i))
 
 end

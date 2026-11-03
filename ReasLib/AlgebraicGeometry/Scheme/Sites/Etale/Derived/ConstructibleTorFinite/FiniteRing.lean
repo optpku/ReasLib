@@ -92,14 +92,6 @@ variable [∀ U : X.Etale,
   HasDerivedCategory (Sheaf (X.smallEtaleTopology.over U) (ModuleCat.{u} Λ))]
 variable [∀ U : X.Etale, ((X.smallEtaleTopology.over U).W (A := ModuleCat.{u} Λ)).IsMonoidal]
 
-/-- Over a finite commutative Noetherian ring on a quasi-compact quasi-separated
-scheme, the projective-stalk representative criterion agrees with constructible
-cohomology and covering-local finite Tor dimension. -/
-theorem constructibleTorFinite_iff_of_commRing
-    (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    constructibleTorFinite K ↔
-      AlgebraicGeometry.Scheme.Etale.Derived.constructibleTorFinite X Λ K := sorry
-
 end CommutativeCoefficients
 
 end AlgebraicGeometry.Scheme.Etale.Derived.FiniteRing

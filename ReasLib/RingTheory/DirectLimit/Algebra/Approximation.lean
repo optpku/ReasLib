@@ -103,12 +103,6 @@ namespace FiniteType
 
 variable {f : R →+* S}
 
-/-- The two finite-type conditions attached to one approximation stage. -/
-@[stacks 00R0 "finite-type ring-hom approximation"]
-theorem stage_spec (A : FiniteType f) (i : A.index) :
-    (Int.castRingHom (A.source i)).FiniteType ∧
-      (A.map i).FiniteType := sorry
-
 end FiniteType
 
 namespace Hom
@@ -128,56 +122,6 @@ ring. -/
 noncomputable def targetToLimit (A : Hom f) (i : A.index) : A.target i →+* S :=
   Ring.DirectLimit.toLimitHom
     A.target (fun i j h ↦ A.targetMap i j h) A.targetColimit i
-
-/-- The source transition at a stage is the identity ring homomorphism. -/
-@[simp, stacks 00R0 "directed ring-hom approximation transition"]
-theorem sourceMap_id (A : Hom f) (i : A.index) :
-    A.sourceMap i i le_rfl = RingHom.id (A.source i) := sorry
-
-/-- Source transitions compose as the transition at the transitive order
-relation.  This bundled form is the naturality API for composing stage maps. -/
-@[simp, stacks 00R0 "directed ring-hom approximation transition"]
-theorem sourceMap_comp (A : Hom f) {i j k : A.index}
-    (hij : i ≤ j) (hjk : j ≤ k) :
-    (A.sourceMap j k hjk).comp (A.sourceMap i j hij) =
-      A.sourceMap i k (hij.trans hjk) := sorry
-
-/-- The source transition identity law in pointwise form. -/
-@[simp, stacks 00R0 "directed ring-hom approximation transition"]
-theorem sourceMap_id_apply (A : Hom f) (i : A.index) (x : A.source i) :
-    A.sourceMap i i le_rfl x = x := sorry
-
-/-- The source transition composition law in pointwise form. -/
-@[simp, stacks 00R0 "directed ring-hom approximation transition"]
-theorem sourceMap_comp_apply (A : Hom f) {i j k : A.index}
-    (hij : i ≤ j) (hjk : j ≤ k) (x : A.source i) :
-    A.sourceMap j k hjk (A.sourceMap i j hij x) =
-      A.sourceMap i k (hij.trans hjk) x := sorry
-
-/-- The target transition at a stage is the identity ring homomorphism. -/
-@[simp, stacks 00R0 "directed ring-hom approximation transition"]
-theorem targetMap_id (A : Hom f) (i : A.index) :
-    A.targetMap i i le_rfl = RingHom.id (A.target i) := sorry
-
-/-- Target transitions compose as the transition at the transitive order
-relation. -/
-@[simp, stacks 00R0 "directed ring-hom approximation transition"]
-theorem targetMap_comp (A : Hom f) {i j k : A.index}
-    (hij : i ≤ j) (hjk : j ≤ k) :
-    (A.targetMap j k hjk).comp (A.targetMap i j hij) =
-      A.targetMap i k (hij.trans hjk) := sorry
-
-/-- The target transition identity law in pointwise form. -/
-@[simp, stacks 00R0 "directed ring-hom approximation transition"]
-theorem targetMap_id_apply (A : Hom f) (i : A.index) (x : A.target i) :
-    A.targetMap i i le_rfl x = x := sorry
-
-/-- The target transition composition law in pointwise form. -/
-@[simp, stacks 00R0 "directed ring-hom approximation transition"]
-theorem targetMap_comp_apply (A : Hom f) {i j k : A.index}
-    (hij : i ≤ j) (hjk : j ≤ k) (x : A.target i) :
-    A.targetMap j k hjk (A.targetMap i j hij x) =
-      A.targetMap i k (hij.trans hjk) x := sorry
 
 end Hom
 

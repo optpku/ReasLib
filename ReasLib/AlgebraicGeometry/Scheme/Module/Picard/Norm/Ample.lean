@@ -30,13 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- If a finite morphism admits a norm and its source has an ample invertible module, then its
-target has an ample invertible module. -/
-@[stacks 0BD0]
-theorem hasAmpleInvertibleModule_target_of_finiteMorphismNorm
-    {X Y : Scheme.{u}} (π : X ⟶ Y) [IsFinite π] (d : ℕ)
-    (hX : Scheme.Modules.HasAmpleInvertibleModule X)
-    (hnorm : ∃ N : FiniteMorphismNorm π, IsFiniteMorphismNorm π d N) :
-    Scheme.Modules.HasAmpleInvertibleModule Y := sorry
-
 end AlgebraicGeometry.Scheme

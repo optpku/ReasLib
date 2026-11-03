@@ -35,30 +35,4 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable (O : Sheaf J CommRingCat.{max u v})
 
-/-- The multiplicative unit of the symmetric-algebra sheaf. -/
-@[stacks 01CF "unit of a symmetric-algebra sheaf"]
-noncomputable def one (F : ringedSiteModuleCategory J O) :
-    𝟙_ (ringedSiteModuleCategory J O) ⟶ sheaf O F :=
-  Functor.LaxMonoidal.ε (moduleSheafification O) ≫
-    (moduleSheafification O).map
-      (PresheafOfModules.SymmetricAlgebra.oneHom O.obj F.val)
-
-/-- Multiplication on the symmetric-algebra sheaf. -/
-@[stacks 01CF "multiplication on a symmetric-algebra sheaf"]
-noncomputable def mul (F : ringedSiteModuleCategory J O) :
-    tensorObj (sheaf O F) (sheaf O F) ⟶ sheaf O F :=
-  (ModuleSheafification.tensorIso O (presheaf O F) (presheaf O F)).hom ≫
-    (moduleSheafification O).map
-      (PresheafOfModules.SymmetricAlgebra.mulHom O.obj F.val)
-
-/-- Symmetric-algebra sheaf units are natural in the module sheaf. -/
-@[reassoc, stacks 01CF "naturality of symmetric-algebra sheaf units"]
-theorem one_naturality {F G : ringedSiteModuleCategory J O} (f : F ⟶ G) :
-    one O F ≫ map O f = one O G := sorry
-
-/-- Symmetric-algebra sheaf multiplication is natural in the module sheaf. -/
-@[reassoc, stacks 01CF "naturality of symmetric-algebra sheaf multiplication"]
-theorem mul_naturality {F G : ringedSiteModuleCategory J O} (f : F ⟶ G) :
-    tensorHom (map O f) (map O f) ≫ mul O G = mul O F ≫ map O f := sorry
-
 end SheafOfModules.RingedSite.SymmetricAlgebra

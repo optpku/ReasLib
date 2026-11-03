@@ -26,7 +26,4 @@ presentation, Jacobian, and scalar-tower choices internally.
 /- Lemma 10.137.19, tag 04B1: a smooth algebra over `R ⧸ I` has a
 standard-open cover whose charts are reductions of standard-smooth
 `R`-algebras. -/
-@[stacks 04B1 "standard-smooth lift cover of a smooth quotient algebra"]
-#check @Algebra.Smooth.QuotientLift.exists_standardCover_of_quotient
 
-#check @Algebra.IsStandardSmooth.exists_lift_of_quotient

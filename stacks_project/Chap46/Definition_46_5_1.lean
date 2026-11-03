@@ -23,13 +23,5 @@ variable {S : Scheme.{u}} {τ : StandardTopology}
 
 /- Definition 46.5.1 - a sheaf of modules is adequate when one affine `τ`-cover
 of the base has adequate affine-evaluation functors. -/
-@[stacks 06VG] #check
-  (SheafOfModules.IsAdequate (S := S) (τ := τ) :
-    ((A : CommRingCat.{u}) →
-      ModuleCat.{u} A ⥤ (Under A ⥤ AddCommGrpCat.{u})) →
-      (RingedSite.ModuleCat.{u} (StandardTopology.Big.ringedSite τ S) →
-        (A : CommRingCat.{u}) → (Scheme.Spec.obj (op A) ⟶ S) →
-          Under A ⥤ AddCommGrpCat.{u}) →
-      RingedSite.ModuleCat.{u} (StandardTopology.Big.ringedSite τ S) → Prop)
 
 end SheafOfModules

@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.38.2, tag `07EI`: maximal-ideal-adic formal smoothness of a Noetherian local
 algebra over a field implies that the local ring is regular. -/
-@[stacks 07EI]
-#check @isRegularLocalRing_of_formallySmooth_for_maximalIdeal_adic
+

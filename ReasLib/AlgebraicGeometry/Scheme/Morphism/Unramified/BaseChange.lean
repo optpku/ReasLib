@@ -55,38 +55,6 @@ instance gUnramified_pullback_snd (f : X ⟶ S) [GUnramified f] (g : S' ⟶ S) :
 
 namespace Scheme.Hom
 
-/-- Unramifiedness at a point is preserved and reflected by arbitrary base change for a locally
-finite-type scheme morphism. -/
-theorem unramifiedAt_iff_of_pullback_snd
-    (f : X ⟶ S) (g : S' ⟶ S) [LocallyOfFiniteType f]
-    (x' : (pullback f g : Scheme)) :
-    (pullback.snd f g).UnramifiedAt x' ↔
-      f.UnramifiedAt ((pullback.fst f g) x') := sorry
-
-/-- The unramified locus of a locally finite-type scheme morphism commutes with arbitrary base
-change. -/
-@[stacks 0475]
-theorem unramifiedAt_locus_pullback_snd
-    (f : X ⟶ S) (g : S' ⟶ S) [LocallyOfFiniteType f] :
-    {x' : (pullback f g : Scheme) | (pullback.snd f g).UnramifiedAt x'} =
-      (pullback.fst f g) ⁻¹' {x : X | f.UnramifiedAt x} := sorry
-
-/-- G-unramifiedness at a point is preserved and reflected by arbitrary base change for a locally
-finite-presentation scheme morphism. -/
-theorem gUnramifiedAt_iff_of_pullback_snd
-    (f : X ⟶ S) (g : S' ⟶ S) [LocallyOfFinitePresentation f]
-    (x' : (pullback f g : Scheme)) :
-    (pullback.snd f g).GUnramifiedAt x' ↔
-      f.GUnramifiedAt ((pullback.fst f g) x') := sorry
-
-/-- The G-unramified locus of a locally finite-presentation scheme morphism commutes with
-arbitrary base change. -/
-@[stacks 0475]
-theorem gUnramifiedAt_locus_pullback_snd
-    (f : X ⟶ S) (g : S' ⟶ S) [LocallyOfFinitePresentation f] :
-    {x' : (pullback f g : Scheme) | (pullback.snd f g).GUnramifiedAt x'} =
-      (pullback.fst f g) ⁻¹' {x : X | f.GUnramifiedAt x} := sorry
-
 end Scheme.Hom
 
 end AlgebraicGeometry

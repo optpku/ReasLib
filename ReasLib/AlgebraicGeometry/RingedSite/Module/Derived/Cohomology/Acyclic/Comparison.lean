@@ -31,21 +31,7 @@ universe z u v w
 
 namespace RingedSite.Hom.ModuleDerived.CohomologySheaves
 
-variable (X : RingedSite.{u, v, w})
 variable [UnivLE.{max u v, z}]
-variable [IsGrothendieckAbelian (RingedSite.ModuleCat.{z} X)]
-
-/-- Lemma 21.23.11 (0BKZ): on a covering family of objects over which all cohomology sheaves
-are acyclic, hypercohomology is concentrated in the degree-zero cohomology of the corresponding
-cohomology sheaf. -/
-@[stacks 0BKZ "cohomology from acyclic cohomology sheaves"]
-theorem cohomologyOverObject_isomorphic_zeroDegree
-    (K : RingedSite.Hom.ModuleDerived.{z} X) (B : Set X)
-    (hcover : X.siteTopology.HasEnoughObjectsWithProperty (· ∈ B))
-    (hacyclic : IsAcyclicOn X B K) {U : X} (hU : U ∈ B) (q : ℤ) :
-    IsIsomorphic
-      (RingedSite.Hom.ModuleDerived.cohomologyOverObject.{z} X U K q)
-      (RingedSite.Hom.ModuleDerived.cohomologyOverObject.{z} X U (asDerived X K q) 0) := sorry
 
 end RingedSite.Hom.ModuleDerived.CohomologySheaves
 

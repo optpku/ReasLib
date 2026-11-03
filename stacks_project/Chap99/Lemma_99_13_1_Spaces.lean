@@ -27,10 +27,3 @@ open CategoryTheory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.pFtGroupoids :
-  ∀ S : AlgebraicGeometry.Scheme.{u},
-    AlgebraicGeometry.AlgebraicSpace.Spaces.FtGroupoids S ⥤ CategoryTheory.Over S)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.pFpFlatProperGroupoids :
-  ∀ S : AlgebraicGeometry.Scheme.{u},
-    AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProperGroupoids S ⥤ CategoryTheory.Over S)

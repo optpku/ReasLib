@@ -34,9 +34,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.CohStack
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- The structure morphism of the coherent-sheaf stack of a proper morphism of
-finite presentation satisfies the existence part of the valuative criterion. -/
-instance instExistence_forget (f : X ⟶ B) [FinitePresentation f] [Proper f] :
-    Existence (forget f) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.CohStack

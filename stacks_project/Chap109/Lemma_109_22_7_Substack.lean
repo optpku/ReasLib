@@ -36,23 +36,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 namespace Spaces
 namespace Curves
 
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.stableOfGenus_le_stable :
-  ∀ (g : ℕ) (S : Scheme.{u}), stableOfGenus g S ≤ stable S)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.eq_of_mem_stableOfGenus :
-  ∀ {S : Scheme.{u}} {P : Obj S}
-    [Nonempty (base P).left] {g g' : ℕ}
-    (hg : stableOfGenus g S P) (hg' : stableOfGenus g' S P), g = g')
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instIsClosedUnderIsomorphisms_stableOfGenus :
-  ∀ (g : ℕ) (S : Scheme.{u}), (stableOfGenus g S).IsClosedUnderIsomorphisms)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instIsOpenDMSubstack_stable :
-  ∀ (S : Scheme.{u}), IsOpenDMSubstack (stable S))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instIsOpenDMSubstack_stableOfGenus :
-  ∀ (g : ℕ) (S : Scheme.{u}), IsOpenDMSubstack (stableOfGenus g S))
-
 end Curves
 end Spaces
 end AlgebraicGeometry.AlgebraicSpace

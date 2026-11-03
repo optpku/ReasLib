@@ -39,20 +39,8 @@ namespace FiberedCategoryOver.TwoFibreProduct
 variable
   {X₁ Y₁ S₁ X₂ Y₂ S₂ :
     FiberedCategoryOver.{u, v, max w (max u (max v vB)), max v vB} C}
-  {F₁ : X₁ ⟶ S₁} {G₁ : Y₁ ⟶ S₁}
-  {F₂ : X₂ ⟶ S₂} {G₂ : Y₂ ⟶ S₂}
 
 namespace map
-
-/-- The fixed-universe bicategorical specialization of heterogeneous pseudo-pullback
-local-equivalence closure. -/
-@[stacks 04Y1 "fixed-universe two-fibre-product local-equivalence closure"]
-theorem isLocalEquivalence
-    (ψ : CospanTransform F₁ G₁ F₂ G₂)
-    (hleft : Hom.IsLocalEquivalence J ψ.left)
-    (hright : Hom.IsLocalEquivalence J ψ.right)
-    (hbase : Hom.IsLocalEquivalence J ψ.base) :
-    Hom.IsLocalEquivalence J (map ψ) := sorry
 
 end map
 

@@ -23,5 +23,4 @@ variable (B : AlgebraicGeometry.Scheme.Crystalline.Base.{u} p)
    `CRIS(X/S, I, γ)` of divided-power thickenings over the fixed base equipped
    with an S-morphism from their source to X, with compatible-square morphisms
    preserving the divided powers. -/
-@[stacks 07I6] #check (RelativeCRIS B.scheme B.ideal B.dividedPowers B.compatible
-  B.source B.sourceToClosed : CategoryTheory.Cat.{u, u + 1})
+

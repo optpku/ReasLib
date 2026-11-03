@@ -25,11 +25,5 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace.ClosedSubset
 
-/-- Forgetting commutativity preserves sheafification on the topology of a closed subspace. -/
-noncomputable instance preservesSheafificationForgetCommRing (X : RingedSpace.{u})
-    (Z : Closeds X) :
-    (Opens.grothendieckTopology (TopCat.of Z)).PreservesSheafification
-      (forget₂ CommRingCat RingCat.{u}) := sorry
-
 end AlgebraicGeometry.RingedSpace.ClosedSubset
 

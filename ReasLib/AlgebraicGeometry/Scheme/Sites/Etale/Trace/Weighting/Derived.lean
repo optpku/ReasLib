@@ -54,38 +54,6 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 
-/-- Derived natural transformation of the weighting trace, obtained by
-`ExactFunctor.MapDerivedCategory.map` of the sheaf-level module trace and
-reassociating the composite `f_! ∘ f⁻¹`. -/
-def weightingTraceDerivedNatTrans {w : X → ℤ} (hw : f.IsWeighting w) :
-    etaleModuleDerivedInverseImage f Λ ⋙ lowerShriekModuleDerived f Λ ⟶
-      𝟭 (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) :=
-  (ExactFunctor.MapDerivedCategory.compFunctorIso
-        (ExactFunctor.of (Sheaf.smallEtaleInverseImage f (ModuleCat.{u} Λ)))
-        (ExactFunctor.of (lowerShriekModule f Λ))).inv ≫
-    ExactFunctor.MapDerivedCategory.map
-      (ObjectProperty.homMk (weightingTraceModuleNatTrans f Λ hw) :
-        (ExactFunctor.of (Sheaf.smallEtaleInverseImage f (ModuleCat.{u} Λ))).comp
-            (ExactFunctor.of (lowerShriekModule f Λ)) ⟶
-          ExactFunctor.id (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) ≫
-    (ExactFunctor.MapDerivedCategory.idFunctorIso
-      (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))).hom
-
-/-- Objectwise derived weighting trace `Tr_{f, w, K} : f_! f⁻¹ K ⟶ K`. -/
-def weightingTraceDerived {w : X → ℤ} (hw : f.IsWeighting w)
-    (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    (lowerShriekModuleDerived f Λ).obj
-        ((etaleModuleDerivedInverseImage f Λ).obj K) ⟶ K :=
-  (weightingTraceDerivedNatTrans f Λ hw).app K
-
-/-- Functoriality of the derived weighting trace in `K`. -/
-theorem weightingTraceDerived_natural {w : X → ℤ} (hw : f.IsWeighting w)
-    {K L : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))} (φ : K ⟶ L) :
-    (lowerShriekModuleDerived f Λ).map
-          ((etaleModuleDerivedInverseImage f Λ).map φ) ≫
-        weightingTraceDerived f Λ hw L =
-      weightingTraceDerived f Λ hw K ≫ φ := sorry
-
 variable {X' Y' : Scheme.{u}} (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
 variable (h_cart : IsPullback g' f' f g)
 variable [LocallyQuasiFinite f'] [LocallyOfFiniteType f']
@@ -131,54 +99,6 @@ variable [∀ U : Y'.Etale,
   HasWeakSheafify (Y'.smallEtaleTopology.over U) (ModuleCat.{u} Λ)]
 variable [HasDerivedCategory (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [HasDerivedCategory (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ))]
-
-/-- Derived left-vertical identification of the weighting-trace base-change
-square, obtained by `ExactFunctor.MapDerivedCategory` of the sheaf-level
-module identification after reassociating composites of exact functors. -/
-def weightingTraceDerivedBaseChangeIso (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    (etaleModuleDerivedInverseImage g Λ).obj
-        ((lowerShriekModuleDerived f Λ).obj
-          ((etaleModuleDerivedInverseImage f Λ).obj K)) ≅
-      (lowerShriekModuleDerived f' Λ).obj
-        ((etaleModuleDerivedInverseImage f' Λ).obj
-          ((etaleModuleDerivedInverseImage g Λ).obj K)) :=
-  (etaleModuleDerivedInverseImage g Λ).mapIso
-      ((ExactFunctor.MapDerivedCategory.compFunctorIso
-          (ExactFunctor.of (Sheaf.smallEtaleInverseImage f (ModuleCat.{u} Λ)))
-          (ExactFunctor.of (lowerShriekModule f Λ))).symm.app K) ≪≫
-    (ExactFunctor.MapDerivedCategory.compFunctorIso
-        (ExactFunctor.of
-          (Sheaf.smallEtaleInverseImage f (ModuleCat.{u} Λ) ⋙ lowerShriekModule f Λ))
-        (ExactFunctor.of (Sheaf.smallEtaleInverseImage g (ModuleCat.{u} Λ)))).symm.app K ≪≫
-    Functor.MapDerivedCategory.objIso
-      (weightingTraceModuleBaseChangeNatIso f Λ g f' g' h_cart) K ≪≫
-    (ExactFunctor.MapDerivedCategory.compFunctorIso
-        (ExactFunctor.of
-          (Sheaf.smallEtaleInverseImage g (ModuleCat.{u} Λ) ⋙ Sheaf.smallEtaleInverseImage f' (ModuleCat.{u} Λ)))
-        (ExactFunctor.of (lowerShriekModule f' Λ))).app K ≪≫
-    (lowerShriekModuleDerived f' Λ).mapIso
-      ((ExactFunctor.MapDerivedCategory.compFunctorIso
-          (ExactFunctor.of (Sheaf.smallEtaleInverseImage g (ModuleCat.{u} Λ)))
-          (ExactFunctor.of (Sheaf.smallEtaleInverseImage f' (ModuleCat.{u} Λ)))).app K)
-
-/-- The derived weighting trace on a cartesian base change, for the
-pulled-back weighting `w ∘ g'`. -/
-def weightingTraceDerived_isPullback {w : X → ℤ} (hw : f.IsWeighting w)
-    (K : DerivedCategory (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    (lowerShriekModuleDerived f' Λ).obj
-        ((etaleModuleDerivedInverseImage f' Λ).obj K) ⟶ K :=
-  weightingTraceDerived f' Λ (w := fun x' ↦ w (g' x'))
-    (IsWeighting.of_isPullback hw h_cart) K
-
-/-- Derived weighting traces are compatible with arbitrary cartesian base
-change: `g⁻¹ Tr_{f, w, K} = iso.hom ≫ Tr_{f', w ∘ g', g⁻¹ K}`. -/
-theorem weightingTraceDerived_baseChange {w : X → ℤ} (hw : f.IsWeighting w)
-    (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    (etaleModuleDerivedInverseImage g Λ).map
-        (weightingTraceDerived f Λ hw K) =
-      (weightingTraceDerivedBaseChangeIso f Λ g f' g' h_cart K).hom ≫
-        weightingTraceDerived_isPullback f Λ g f' g' h_cart hw
-          ((etaleModuleDerivedInverseImage g Λ).obj K) := sorry
 
 end AlgebraicGeometry.Scheme.Etale
 

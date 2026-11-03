@@ -29,15 +29,4 @@ Let `B` be an object of (88.2.0.2). Assume given an integer `c ≥ 0` such that
 on `C`. Let `n > 2c`. For any `A`-algebra map `ψn : B →ₐ[A] C ⧸ a^n C` there
 exists an `A`-algebra map `φ : B →ₐ[A] C` such that `ψn` and `φ` agree as maps
 into `C ⧸ a^{n-c} C`. -/
-@[stacks 0AK6] #check (Algebra.NaiveCotangent.Adic.exists_hom_of_nonzerodivisor :
-    ∀ {A B C : Type u}
-    [CommRing A] [IsNoetherianRing A] [CommRing B] [CommRing C]
-    [Algebra A B] [Algebra A C] {I : Ideal A} {a : A} (hI : I = Ideal.span {a})
-    [Algebra.TopologicallyFiniteType I B] (c : ℕ)
-    (hann : Algebra.annihilatesExt1NaiveCotangent I B c)
-    [IsAdicComplete (I.map (algebraMap A C)) C] (ha : IsSMulRegular C a)
-    {n : ℕ} (hn : 2 * c < n)
-    (ψn : B →ₐ[A] C ⧸ (I.map (algebraMap A C)) ^ n),
-    ∃ φ : B →ₐ[A] C,
-      (Ideal.Quotient.factorₐ A (Ideal.pow_le_pow_right (Nat.sub_le n c))).comp ψn =
-        (Ideal.Quotient.mkₐ A ((I.map (algebraMap A C)) ^ (n - c))).comp φ)
+

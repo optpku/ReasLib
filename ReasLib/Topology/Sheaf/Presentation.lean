@@ -40,14 +40,6 @@ abbrev IsFinite (B : Set (Opens X)) :
   CategoryTheory.GrothendieckTopology.Basis.finiteSheafPresentation
     (Opens.grothendieckTopology X) B
 
-/-- Lemma 17.19.2 (0CAI): if `B` is a basis of compact opens, every set-valued sheaf is a
-filtered colimit of sheaves with finite `B`-presentations. -/
-@[stacks 0CAI]
-theorem ind {B : Set (Opens X)} (hB : Opens.IsBasis B)
-    (hcompact : ∀ U, U ∈ B → IsCompact (U : Set X))
-    (F : X.Sheaf (Type u)) :
-    (IsFinite B).ind F := sorry
-
 end TopCat.Sheaf.BasisPresentation
 
 namespace TopCat.Sheaf.CompactOpenPresentation

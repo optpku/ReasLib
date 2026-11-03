@@ -26,19 +26,4 @@ point of its source. -/
 @[stacks 045R] #check (AlgebraicGeometry.CohenMacaulay :
   {X Y : Scheme.{u}} → (X ⟶ Y) → Prop)
 
-#check (AlgebraicGeometry.Scheme.Hom.cohenMacaulayAt_iff :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X),
-    f.CohenMacaulayAt x ↔
-      f.flatAt x ∧ CohenMacaulayRing (Scheme.Hom.fiberStalkAt f x))
-
-#check (AlgebraicGeometry.cohenMacaulay_iff_forall_cohenMacaulayAt :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y),
-    CohenMacaulay f ↔ ∀ x : X, f.CohenMacaulayAt x)
-
-#check (AlgebraicGeometry.cohenMacaulay_iff_flat_and_fibers :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y)
-      [∀ y : Y, IsLocallyNoetherian (f.fiber y)],
-    CohenMacaulay f ↔
-      Flat f ∧ ∀ y : Y, Scheme.CohenMacaulay (f.fiber y))
-
 end AlgebraicGeometry

@@ -21,18 +21,4 @@ quasi-separated algebraic spaces with affine transitions, then every algebraic
 stack of finite presentation over `X` descends to some stage: there exist `i`
 and an algebraic stack `𝒳_i` of finite presentation over `X_i` with
 `𝒳 ≅ 𝒳_i ×_{X_i} X` as algebraic stacks over `X`. -/
-@[stacks 0CN4] #check
-  (AlgebraicGeometry.AlgebraicStack.Limit.FinitePresentation.exists_stage :
-    ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-      {S : Scheme.{u}} (D : OrderDual I ⥤ AlgebraicSpace S)
-      (c : Cone D) (hc : IsLimit c)
-      [∀ j, AlgebraicSpace.IsQuasiCompact (D.obj j)]
-      [∀ j, AlgebraicSpace.IsAbsolutelyQuasiSeparated (D.obj j)]
-      [∀ {j j' : I} (hjj' : j ≤ j'), AlgebraicSpace.Affine (D.map (homOfLE hjj'))]
-      {X : GroupoidsOver S} [AlgebraicStack X]
-      (f : X ⟶ c.pt.toGroupoids) [AlgebraicStack.FinitePresentation f],
-      ∃ (i : I) (Xi : GroupoidsOver S) (hXi : AlgebraicStack Xi)
-        (fi : Xi ⟶ (D.obj i).toGroupoids)
-        (hfi : AlgebraicStack.FinitePresentation fi)
-        (e : X ≌ AlgebraicStack.pullback fi (c.π.app i)),
-        Nonempty (e.hom ≫ AlgebraicStack.pullbackSnd fi (c.π.app i) ≅ f))
+

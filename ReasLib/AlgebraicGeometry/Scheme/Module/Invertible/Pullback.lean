@@ -32,16 +32,6 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 namespace Invertible
 
-/-- Pullback along a scheme morphism preserves tensor-invertibility. -/
-@[stacks 0B8P "pullback of an invertible module"]
-theorem pullback {L : Y.Modules} (hL : Invertible L) :
-    Invertible ((Scheme.Modules.pullback f).obj L) := sorry
-
 end Invertible
-
-/-- Pullback automatically transports the canonical invertibility instance. -/
-@[stacks 0B8P "canonical pullback instance"]
-instance pullback_isInvertible (L : Y.Modules) [Invertible L] :
-    Invertible ((Scheme.Modules.pullback f).obj L) := sorry
 
 end AlgebraicGeometry.Scheme.Modules

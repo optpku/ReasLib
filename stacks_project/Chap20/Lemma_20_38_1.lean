@@ -25,14 +25,4 @@ The canonical owner uses module-valued open cohomology; `SheafNegative` and
 source.
 -/
 
-@[stacks 071B "Lemma 20.38.1: convergence of an injective lower-truncation resolution"]
-#check @intoLimit_quasiIso_ofSheaves
-
-@[stacks 071B "basiswise negative cohomology condition for sheaves"]
-#check @Basis.SheafNegative
-@[stacks 071B "module and underlying-sheaf negative conditions"]
-#check @Basis.negative_iff_sheafNegative
-@[stacks 071B "lower-truncation resolution comparison"]
-#check @intoLimit_quasiIso
-
 end

@@ -30,52 +30,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace FiniteType
 
-#check (AlgebraicGeometry.AlgebraicSpace.FiniteType.locallyQuasiFinite_iff :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y),
-    LocallyOfFiniteType f ∧ LocallyQuasiFinite f ↔
-      ∀ {U V : Over S} (a : yoneda.obj U ⟶ X.functorOfPoints)
-        (b : yoneda.obj V ⟶ Y.functorOfPoints) (h : U ⟶ V),
-        (over (@AlgebraicGeometry.Etale)).presheaf a →
-          (over (@AlgebraicGeometry.Etale)).presheaf b →
-            a ≫ f = yoneda.map h ≫ b →
-              AlgebraicGeometry.LocallyOfFiniteType h.left ∧
-                AlgebraicGeometry.LocallyQuasiFinite h.left)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FiniteType.locallyQuasiFinite_spec :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [LocallyQuasiFinite f] {U V : Over S}
-    (a : yoneda.obj U ⟶ X.functorOfPoints) (b : yoneda.obj V ⟶ Y.functorOfPoints)
-    (h : U ⟶ V) (ha : (over (@AlgebraicGeometry.Etale)).presheaf a)
-    (hb : (over (@AlgebraicGeometry.Etale)).presheaf b)
-    (w : a ≫ f = yoneda.map h ≫ b),
-    AlgebraicGeometry.LocallyOfFiniteType h.left ∧
-      AlgebraicGeometry.LocallyQuasiFinite h.left)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FiniteType.QuasiFiniteAt :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (x : Points X), Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FiniteType.quasiFiniteAt_iff :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) (x : Points X),
-    QuasiFiniteAt f x ↔
-      ∃ (X' : AlgebraicSpace S) (i : X' ⟶ X),
-        IsOpenImmersion i ∧ x ∈ Set.range (Points.map i) ∧
-          LocallyOfFiniteType (i ≫ f) ∧ LocallyQuasiFinite (i ≫ f))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FiniteType.QuasiFiniteAt.of :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
-    {x : Points X} {X' : AlgebraicSpace S} {i : X' ⟶ X}
-    [IsOpenImmersion i] (hx : x ∈ Set.range (Points.map i))
-    [LocallyOfFiniteType (i ≫ f)] [LocallyQuasiFinite (i ≫ f)],
-    QuasiFiniteAt f x)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FiniteType.quasiFiniteAt_of_locallyQuasiFinite :
-    ∀ {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyOfFiniteType f]
-    [LocallyQuasiFinite f] (x : Points X), QuasiFiniteAt f x)
-
 end FiniteType
 
 end AlgebraicGeometry.AlgebraicSpace

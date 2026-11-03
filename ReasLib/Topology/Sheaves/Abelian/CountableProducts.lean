@@ -31,13 +31,4 @@ noncomputable instance realLineAddCommGrpHasSheafify :
     HasSheafify (Opens.grothendieckTopology (TopCat.of ℝ)) AddCommGrpCat.{u} :=
   TopCat.addCommGrpHasSheafify (TopCat.of ℝ)
 
-/-- Countable products of abelian sheaves on the real line are not exact. -/
-@[stacks 0AMH]
-theorem realLine_not_countableAB4Star :
-    ¬ CountableAB4Star (TopCat.Sheaf AddCommGrpCat.{u} (TopCat.of ℝ)) := sorry
-
-/-- Countable coproducts in the opposite of abelian sheaves on the real line are not exact. -/
-theorem realLineOpposite_not_countableAB4 :
-    ¬ CountableAB4 ((TopCat.Sheaf AddCommGrpCat.{u} (TopCat.of ℝ))ᵒᵖ) := sorry
-
 end TopCat.Sheaf

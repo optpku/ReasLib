@@ -23,20 +23,7 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The structure sheaf of an algebraic space, placed in degree zero in `D(𝒪_X)`. -/
-abbrev structureSheafDerived {S : Scheme.{u}} (X : AlgebraicSpace S) : ModuleDerived X :=
-  (DerivedCategory.singleFunctor (Modules X) 0).obj
-    (SheafOfModules.unit (structureSheaf X))
-
-/-- The structure sheaf placed in degree zero has quasi-coherent cohomology. -/
-theorem structureSheafDerived_mem {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    derivedQuasiCoherentModuleProperty X (structureSheafDerived X) := sorry
-
 namespace ModuleDerived
-
-/-- The structure sheaf concentrated in degree zero is a perfect derived module. -/
-theorem isPerfect_structureSheafDerived {S : Scheme.{u}} {X : AlgebraicSpace S} :
-    IsPerfect (structureSheafDerived X) := sorry
 
 end ModuleDerived
 

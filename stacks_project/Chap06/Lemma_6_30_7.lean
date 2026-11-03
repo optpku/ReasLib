@@ -20,5 +20,4 @@ variable (hB : Opens.IsBasis B)
 
 /- Lemma 6.30.7: restriction from sheaves of sets on `X` to sheaves on the topological basis `B`
 is an equivalence of categories. -/
-@[stacks 009O]
-#check (BasisSheaf.restriction_isEquivalence (X := X) hB)
+

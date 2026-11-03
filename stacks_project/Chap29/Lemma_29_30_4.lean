@@ -21,8 +21,4 @@ syntomic scheme morphisms.
 -/
 
 /- Lemma 29.30.4: The base change of a morphism which is syntomic is syntomic. -/
-@[stacks 01UI] #check
-  (AlgebraicGeometry.syntomic_pullback_snd :
-    ∀ {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S),
-      AlgebraicGeometry.Syntomic f → ∀ (g : S' ⟶ S),
-        AlgebraicGeometry.Syntomic (CategoryTheory.Limits.pullback.snd f g))
+

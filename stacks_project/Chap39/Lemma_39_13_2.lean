@@ -13,7 +13,4 @@ universe u
 
 /- Lemma 39.13.2: the map to `G.U ⨯ G.U` underlying a groupoid scheme induces a
 pre-equivalence relation on points over the base scheme. -/
-@[stacks 0232] #check
-  (AlgebraicGeometry.GroupoidScheme.toPreRelation_isPreEquivalence :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} (G : AlgebraicGeometry.GroupoidScheme S),
-      G.toPreRelation.IsPreEquivalence)
+

@@ -67,13 +67,6 @@ instance instCommRing : CommRing (Completion A A) :=
     (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
     (fun _ _ ↦ rfl) (fun _ ↦ rfl) (fun _ ↦ rfl)
 
-/-- Addition, multiplication, and negation are continuous on the inverse-limit completion. -/
-instance instIsTopologicalRing : IsTopologicalRing (Completion A A) := sorry
-
-/-- The inverse-limit completion is linearly topologized as a module over itself. -/
-instance instIsLinearTopology_self : IsLinearTopology (Completion A A) (Completion A A) :=
-  sorry
-
 /-- The canonical ring homomorphism from a linearly topologized ring to its inverse-limit
 completion. -/
 def coeRingHom : A →+* Completion A A where
@@ -83,12 +76,6 @@ def coeRingHom : A →+* Completion A A where
   map_zero' := rfl
   map_add' := fun _ _ ↦ rfl
 
-/-- The canonical map `coeRingHom` is continuous. -/
-theorem continuous_coeRingHom : Continuous (coeRingHom : A → Completion A A) := sorry
-
-/-- The underlying function of `coeRingHom` is the canonical module map `of`. -/
-theorem coeRingHom_eq_of (a : A) : coeRingHom a = of a := sorry
-
 /-- Projection from the completion onto the discrete quotient ring `A ⧸ I`. -/
 def πRingHom (I : Ideal A) (hI : IsOpen (I : Set A)) : Completion A A →+* A ⧸ I where
   toFun := π I hI
@@ -96,13 +83,5 @@ def πRingHom (I : Ideal A) (hI : IsOpen (I : Set A)) : Completion A A →+* A �
   map_mul' := fun _ _ ↦ rfl
   map_zero' := rfl
   map_add' := fun _ _ ↦ rfl
-
-/-- Stage projection of the canonical map `A → Completion A A` is the quotient map. -/
-theorem π_coeRingHom (I : Ideal A) (hI : IsOpen (I : Set A)) (a : A) :
-    πRingHom I hI (coeRingHom a) = Ideal.Quotient.mk I a := sorry
-
-/-- The kernel of a stage projection is the closure of the corresponding extended ideal. -/
-theorem ker_πRingHom (I : Ideal A) (hI : IsOpen (I : Set A)) :
-    RingHom.ker (πRingHom I hI) = (Ideal.map coeRingHom I).closure := sorry
 
 end IsLinearTopology.Completion

@@ -53,24 +53,6 @@ instance ofComponents (p : S ⥤ C)
 
 end IsFibered.Split.InGroupoids
 
-/-- The canonical property-level definition agrees with the source presentation by a strict
-groupoid-valued co-Grothendieck model, including heterogeneous total-category universes.
-
-Proof strategy: from a model `F`, forget `Grpd` to `Cat` for splitness and transport
-groupoidality across the strict based-category isomorphism. Conversely, unpack the strict
-`Cat`-valued model supplied by `IsFibered.Split`; transport groupoidality from the fibers
-of `p` to every value category, equip those categories with `Groupoid.ofIsGroupoid`, and package
-the same object and map data as a functor to `Grpd`. Its forgotten co-Grothendieck projection is
-definitionally the original model, so the existing based isomorphism finishes the comparison. -/
-@[stacks 04TL "strict groupoid-valued model characterization"]
-theorem IsFibered.Split.InGroupoids.iff_existsPresheafModel
-    (p : S ⥤ C) :
-    Functor.IsFibered.Split.InGroupoids p ↔
-      ∃ F : Cᵒᵖ ⥤ Grpd.{v₂, u₂},
-        Nonempty
-          (BasedCategory.StrictIso (BasedCategory.ofFunctor p)
-            (BasedCategory.ofFunctor (groupoidPresheafProjection F))) := sorry
-
 end Functor
 
 end CategoryTheory

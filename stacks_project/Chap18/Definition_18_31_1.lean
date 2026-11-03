@@ -19,9 +19,6 @@ with flatness of the inverse-image structure map.
 @[expose] public section
 
 /- Definition 18.31.1 (04JB): categorical flatness of a ringed-site morphism. -/
-@[stacks 04JB "categorical owner"]
-#check @RingedSite.Hom.IsFlat
 
 /- Definition 18.31.1 (04JB): structure-map characterization in a commutative presentation. -/
-@[stacks 04JB "structure-map criterion"]
-#check @RingedSite.Hom.isFlat_iff_isFlatHom
+

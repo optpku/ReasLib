@@ -39,34 +39,4 @@ variable [Algebra (G i0) B] [Algebra (G i0) C]
 
 local notation "G∞" => Ring.DirectLimit G (fun i j h ↦ f i j h)
 
-/-- Stacks tag `07RG`: after choosing a base stage, finiteness of a
-finite-type base change to the full direct limit is witnessed on its cofinal
-tail.  The displayed local algebra actions are the canonical, necessarily
-stage-selected actions from `Tail.stageAlgebra`. -/
-@[stacks 07RG "finite-type tail base-change descent"]
-theorem exists_finite
-    (φ : B →ₐ[G i0] C)
-    (hfinite :
-      letI : Algebra (G i0) G∞ := Ring.DirectLimit.Algebra.stageAlgebra f i0
-      (Algebra.TensorProduct.map φ (AlgHom.id (G i0) G∞)).Finite)
-    (hfiniteType : φ.FiniteType) :
-    ∃ j : Set.Ici i0,
-      letI : Algebra (G i0) (G j.1) := Ring.DirectLimit.Algebra.Tail.stageAlgebra f i0 j
-      (Algebra.TensorProduct.map φ (AlgHom.id (G i0) (G j.1))).Finite := sorry
-
-/-- Stacks tag `07RH`: after choosing a base stage, surjectivity of a
-finite-type base change to the full direct limit is witnessed on its cofinal
-tail.  The displayed local algebra actions are the canonical, necessarily
-stage-selected actions from `Tail.stageAlgebra`. -/
-@[stacks 07RH "finite-type tail base-change descent"]
-theorem exists_surjective
-    (φ : B →ₐ[G i0] C)
-    (hsurjective :
-      letI : Algebra (G i0) G∞ := Ring.DirectLimit.Algebra.stageAlgebra f i0
-      Function.Surjective (Algebra.TensorProduct.map φ (AlgHom.id (G i0) G∞)))
-    (hfiniteType : φ.FiniteType) :
-    ∃ j : Set.Ici i0,
-      letI : Algebra (G i0) (G j.1) := Ring.DirectLimit.Algebra.Tail.stageAlgebra f i0 j
-      Function.Surjective (Algebra.TensorProduct.map φ (AlgHom.id (G i0) (G j.1))) := sorry
-
 end Ring.DirectLimit.Algebra.Tail.BaseChange.FiniteType

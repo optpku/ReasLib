@@ -43,59 +43,6 @@ variable {𝒪 : Sheaf J CommRingCat.{w}}
 local notation "ModO" => moduleCategory (J := J) (𝒪 := 𝒪)
 local notation "GrdO" => GradedObject ℤ ModO
 
-/-- Assemble the degree-zero unit of a differential graded algebra as a morphism of graded
-objects. -/
-noncomputable def gradedOneHom (A : DGA(𝒪)) : 𝟙_ GrdO ⟶ A.toComplex.X :=
-  CategoryTheory.GradedObject.Monoidal.oneHom A.toGradedObject A.one
-
-/-- Assemble homogeneous multiplication of a differential graded algebra as a morphism of
-graded objects. -/
-noncomputable def gradedMulHom (A : DGA(𝒪)) :
-    A.toGradedObject ⊗ A.toGradedObject ⟶ A.toGradedObject :=
-  CategoryTheory.GradedObject.Monoidal.mulHom A.toGradedObject A.mul
-
-/-- The underlying graded monoid of a differential graded algebra sheaf. -/
-noncomputable def toGradedMon (A : DGA(𝒪)) : Mon GrdO where
-  X := A.toGradedObject
-  mon :=
-    { one := gradedOneHom A
-      mul := gradedMulHom A
-      one_mul := sorry
-      mul_one := sorry
-      mul_assoc := sorry }
-
-/-- A differential graded algebra map as a morphism of underlying graded monoids. -/
-noncomputable def toGradedMonMap {A B : DGA(𝒪)} (f : A ⟶ B) :
-    A.toGradedMon ⟶ B.toGradedMon :=
-  Mon.Hom.mk' f.hom.f sorry sorry
-
-/-- Forgetting differentials gives a functor from differential graded algebras to graded monoid
-objects. -/
-noncomputable def toGradedMonFunctor : DGA(𝒪) ⥤ Mon GrdO where
-  obj := toGradedMon
-  map := toGradedMonMap
-  map_id := sorry
-  map_comp := sorry
-
-/-- The carrier of the underlying graded monoid is the graded object of homogeneous pieces. -/
-@[simp]
-theorem toGradedMon_X (A : DGA(𝒪)) : A.toGradedMon.X = A.toComplex.X := sorry
-
-/-- The unit of the underlying graded monoid is the assembled degree-zero unit. -/
-@[simp]
-theorem toGradedMon_one (A : DGA(𝒪)) :
-    A.toGradedMon.mon.one = gradedOneHom A := sorry
-
-/-- Multiplication of the underlying graded monoid is assembled from homogeneous products. -/
-@[simp]
-theorem toGradedMon_mul (A : DGA(𝒪)) :
-    A.toGradedMon.mon.mul = gradedMulHom A := sorry
-
-/-- The underlying map of a graded-monoid bridge is the degreewise algebra map. -/
-@[simp]
-theorem toGradedMonMap_hom {A B : DGA(𝒪)} (f : A ⟶ B) :
-    (toGradedMonMap f).hom = f.hom.f := sorry
-
 end
 
 end SheafOfModules.RingedSite.DifferentialGradedAlgebra

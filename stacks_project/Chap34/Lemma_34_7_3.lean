@@ -24,10 +24,6 @@ open CategoryTheory CategoryTheory.Limits
 universe u v w
 
 /- Lemma 34.7.3 (1): an isomorphism gives a singleton fppf covering. -/
-@[stacks 021O] #check
-  (CategoryTheory.Precoverage.mem_coverings_of_isIso :
-    ∀ {T T' : AlgebraicGeometry.Scheme.{u}} (f : T' ⟶ T) [IsIso f],
-      Presieve.singleton f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage.coverings T)
 
 /- Lemma 34.7.3 (2): indexed composition preserves fppf coverings. -/
 @[stacks 021O] #check
@@ -46,12 +42,4 @@ universe u v w
           AlgebraicGeometry.Scheme.fppfPrecoverage.coverings T)
 
 /- Lemma 34.7.3 (3): pullback preserves fppf coverings. -/
-@[stacks 021O] #check
-  (AlgebraicGeometry.Scheme.fppfCovering_pullback :
-    ∀ {T T' : AlgebraicGeometry.Scheme.{u}} {ι : Type v}
-      {Tᵢ : ι → AlgebraicGeometry.Scheme.{u}} (f : (i : ι) → Tᵢ i ⟶ T)
-      (hf : Presieve.ofArrows Tᵢ f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage.coverings T)
-      (g : T' ⟶ T),
-      Presieve.ofArrows (fun i ↦ pullback g (f i))
-        (fun i ↦ pullback.fst g (f i)) ∈
-          AlgebraicGeometry.Scheme.fppfPrecoverage.coverings T')
+

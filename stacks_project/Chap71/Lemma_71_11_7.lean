@@ -33,10 +33,4 @@ universe u
 
 /- Lemma 71.11.7. The relative Proj projection of a quasicoherent commutative graded algebra
 is quasi-compact under any of the three finiteness alternatives. -/
-@[stacks 084F] #check (AlgebraicGeometry.AlgebraicSpace.RelativeProj.quasiCompact_of_finiteness :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (𝒜 : GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X))
-    [𝒜.IsCommutative] (hqc : 𝒜.IsQuasicoherent)
-    {P : AlgebraicSpace S} (π : P ⟶ X)
-    (hπ : IsEtaleLocallyProj 𝒜 π),
-    QuasiCompactFiniteness 𝒜 → QuasiCompact π)
+

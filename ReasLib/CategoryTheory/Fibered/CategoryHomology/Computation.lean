@@ -37,42 +37,12 @@ variable [∀ V : C,
 variable [∀ V : C,
   HasColimitsOfShape (X.p.Fiber V)ᵒᵖ AddCommGrpCat.{w}]
 
-/-- Derived-colimit homology on one fiber is represented by the bar complex. -/
-@[stacks 08PG "derived and bar fiber category homology comparison"]
-theorem homology_isomorphic_bar
-    (F : X.totalᵒᵖ ⥤ AddCommGrpCat.{w}) (V : C) (n : ℕ) :
-    IsIsomorphic (Derived.homology X F V n) (Bar.homology X F V n) := sorry
-
 section Presheaf
-
-variable [Presheaf.PreservesProjectiveReindex X AddCommGrpCat.{w}]
-
-/-- The derived-colimit and bar constructions give isomorphic fiber-homology presheaves. -/
-@[stacks 08PG "derived and bar fiber homology presheaf comparison"]
-theorem presheaf_isomorphic_bar
-    (F : X.totalᵒᵖ ⥤ AddCommGrpCat.{w}) (n : ℕ) :
-    IsIsomorphic (Derived.presheaf X F n) (Bar.presheaf X F n) := sorry
-
-/-- The derived and bar constructions are isomorphic as functors in the coefficient presheaf. -/
-@[stacks 08PG "derived and bar fiber homology presheaf functor comparison"]
-theorem presheafFunctor_isomorphic_bar (n : ℕ) :
-    IsIsomorphic (Derived.presheafFunctor X n) (Bar.presheafFunctor X n) := sorry
 
 section Sheaf
 
 variable (J : GrothendieckTopology C)
 variable [HasWeakSheafify J AddCommGrpCat.{w}]
-
-/-- Sheafifying the derived-colimit and bar fiber-homology presheaves gives isomorphic sheaves. -/
-@[stacks 08PG "derived and bar fiber homology sheaf comparison"]
-theorem sheaf_isomorphic_bar
-    (F : X.totalᵒᵖ ⥤ AddCommGrpCat.{w}) (n : ℕ) :
-    IsIsomorphic (Derived.sheaf J X F n) (Bar.sheaf J X F n) := sorry
-
-/-- The derived and bar constructions are isomorphic as sheaf-valued coefficient functors. -/
-@[stacks 08PG "derived and bar fiber homology sheaf functor comparison"]
-theorem sheafFunctor_isomorphic_bar (n : ℕ) :
-    IsIsomorphic (Derived.sheafFunctor J X n) (Bar.sheafFunctor J X n) := sorry
 
 end Sheaf
 end Presheaf

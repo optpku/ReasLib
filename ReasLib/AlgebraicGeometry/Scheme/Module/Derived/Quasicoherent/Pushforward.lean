@@ -28,13 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.QCoh.Derived
 
-/-- For a flat quasi-compact, quasi-separated morphism of schemes, ambient derived
-pushforward followed by the derived coherator is naturally isomorphic to the derived
-coherator followed by right-derived quasicoherent pushforward. -/
-theorem pushforwardCoherator_isomorphic {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f] [Flat f] :
-    IsIsomorphic
-      (RingedSpace.moduleDerivedPushforward f.toShHom ⋙ coherator Y)
-      (coherator X ⋙ pushforward f) := sorry
-
 end AlgebraicGeometry.Scheme.QCoh.Derived

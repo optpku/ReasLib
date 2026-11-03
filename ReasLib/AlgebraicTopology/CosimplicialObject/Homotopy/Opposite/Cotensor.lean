@@ -38,13 +38,6 @@ section
 
 variable [HasCotensor (Δ[1] : SSet.{0}) V]
 
-/-- The cotensor-valued cosimplicial homotopy relation agrees with the opposite simplicial
-homotopy relation through the product-free comparison. -/
-@[stacks 019X "cotensor and opposite simplicial homotopy relation"]
-theorem Homotopic.iff_op (a b : U ⟶ V) :
-    Homotopic a b ↔
-      SimplicialObject.Homotopic (NatTrans.op a) (NatTrans.op b) := sorry
-
 end
 
 end CategoryTheory.CosimplicialObject

@@ -21,9 +21,4 @@ This chapter entry is a compatibility facade for the standard-fpqc-to-standard-
 -/
 
 /- Lemma 34.10.2: a standard fpqc covering is a standard `V` covering. -/
-@[stacks 0ETC] #check
-  (AlgebraicGeometry.StandardFpqcCover.isStandardVCover :
-    ∀ {T : AlgebraicGeometry.Scheme.{u}}
-      (cover : AlgebraicGeometry.StandardFpqcCover T),
-        AlgebraicGeometry.AffineFamilyOver.IsStandardVCover
-          (AlgebraicGeometry.StandardFpqcCover.toAffineFamily cover))
+

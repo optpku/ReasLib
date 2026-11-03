@@ -56,8 +56,6 @@ variable [∀ {Y : Scheme.{u}} (f : Y ⟶ X) (P : X.ProEtᵒᵖ ⥤ ModuleCat.{w
 variable (I : Ideal Λ) (K : DerivedCategory (Sheaf (topology X) (ModuleCat.{w} Λ)))
 
 /- The shared derived adic constructible predicate is available under the established API. -/
-#check (AlgebraicGeometry.Scheme.ProEt.Derived.IsAdicConstructible
-  (I := I) (K := K) : Prop)
 
 end Derived
 

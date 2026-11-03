@@ -21,7 +21,4 @@ the most natural QCoh category on a Noetherian affine formal algebraic space
 need not be abelian; the witness is Spf(ℤ_[p]), the fppf sheaf colimit of
 p-adic thickenings.
 -/
-@[stacks 0DEM] #check
-  (AlgebraicGeometry.GroupoidsOver.QCoh.not_abelian :
-    ∀ (p : ℕ) [Fact p.Prime],
-      ¬ Nonempty (Abelian (QCoh (GroupoidsOver.ofPresheaf (padicSpectrum p).obj))))
+

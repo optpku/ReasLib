@@ -30,26 +30,4 @@ open CategoryTheory.Limits
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
 
-/-- Stacks 05QU: an isomorphism of arrows transports existence of a kernel to
-the source arrow. -/
-@[stacks 05QU]
-theorem hasKernel_of_iso {f g : Arrow C} (e : f ≅ g) (hg : HasKernel g.hom) :
-    HasKernel f.hom := sorry
-
-/-- Stacks 05QU: an isomorphism of arrows transports existence of a cokernel
-to the source arrow. -/
-@[stacks 05QU]
-theorem hasCokernel_of_iso {f g : Arrow C} (e : f ≅ g) (hg : HasCokernel g.hom) :
-    HasCokernel f.hom := sorry
-
-/-- Stacks 05QU: arrow-isomorphism classes preserve the existence of kernels. -/
-@[stacks 05QU]
-theorem hasKernel_of_isIsomorphic {f g : Arrow C} (e : IsIsomorphic f g)
-    (hg : HasKernel g.hom) : HasKernel f.hom := sorry
-
-/-- Stacks 05QU: arrow-isomorphism classes preserve the existence of cokernels. -/
-@[stacks 05QU]
-theorem hasCokernel_of_isIsomorphic {f g : Arrow C} (e : IsIsomorphic f g)
-    (hg : HasCokernel g.hom) : HasCokernel f.hom := sorry
-
 end CategoryTheory.Arrow

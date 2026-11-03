@@ -26,11 +26,6 @@ universe u
 algebraic space over `S`. The diagonal morphism
 `diag F : F.functorOfPoints ⟶ F.functorOfPoints ⨯ F.functorOfPoints` is locally of
 finite type in the sense of Definition 65.5.1. -/
-@[stacks 02X4]
-#check (AlgebraicGeometry.AlgebraicSpace.locallyOfFiniteType_diag :
-  ∀ {S : Scheme.{u}} (F : AlgebraicSpace S),
-    (MorphismProperty.over (@AlgebraicGeometry.LocallyOfFiniteType :
-        MorphismProperty Scheme.{u})).presheaf (diag F))
 
 /- Lemma 65.13.1 (2): let `S` be a scheme contained in `Sch_fppf` and let `F` be an
 algebraic space over `S`. The diagonal morphism `diag F` is a monomorphism in the
@@ -52,8 +47,4 @@ Definition 65.5.1. -/
 /- Lemma 65.13.1 (4): let `S` be a scheme contained in `Sch_fppf` and let `F` be an
 algebraic space over `S`. The diagonal morphism `diag F` is locally quasi-finite in
 the sense of Definition 65.5.1. -/
-@[stacks 02X4]
-#check (AlgebraicGeometry.AlgebraicSpace.locallyQuasiFinite_diag :
-  ∀ {S : Scheme.{u}} (F : AlgebraicSpace S),
-    (MorphismProperty.over (@AlgebraicGeometry.LocallyOfFiniteType ⊓
-      @AlgebraicGeometry.LocallyQuasiFinite : MorphismProperty Scheme.{u})).presheaf (diag F))
+

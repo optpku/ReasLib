@@ -55,10 +55,6 @@ namespace TwoStepSemiFreeCover
 abbrev complex {M : ModuleCat.DGMod A} (C : TwoStepSemiFreeCover M) : ModuleCat.DGMod A :=
   C.sequence.X₂
 
-/-- The source of a two-step semi-free cover has a semi-free filtration. -/
-theorem hasSemiFreeFiltration {M : ModuleCat.DGMod A} (C : TwoStepSemiFreeCover M) :
-    HasSemiFreeFiltration C.complex := sorry
-
 /-- The degree components of a two-step semi-free cover are epic. -/
 instance {M : ModuleCat.DGMod A} (C : TwoStepSemiFreeCover M) (n : ℤ) : Epi (C.π.f n) :=
   C.degreewiseEpi n
@@ -67,10 +63,6 @@ instance {M : ModuleCat.DGMod A} (C : TwoStepSemiFreeCover M) (n : ℤ) : Epi (C
 instance {M : ModuleCat.DGMod A} (C : TwoStepSemiFreeCover M) (n : ℤ) :
     Epi (cyclesMap C.π n) :=
   C.cyclesEpi n
-
-/-- The cover map of a two-step semi-free cover is epic as a morphism of differential graded
-modules. -/
-instance {M : ModuleCat.DGMod A} (C : TwoStepSemiFreeCover M) : Epi C.π := sorry
 
 end TwoStepSemiFreeCover
 

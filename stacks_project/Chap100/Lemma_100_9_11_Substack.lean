@@ -28,7 +28,3 @@ universe u
 #check (AlgebraicGeometry.Groupoids.Hom.FactorsThrough :
   ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}, (Y ⟶ X) → (Z ⟶ X) → Prop)
 
-#check (AlgebraicGeometry.Groupoids.Hom.factorsThrough_iff :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S} (f : Y ⟶ X) (ι : Z ⟶ X),
-    AlgebraicGeometry.Groupoids.Hom.FactorsThrough f ι ↔
-      ∃ g : Y ⟶ Z, Nonempty (g ≫ ι ≅ f))

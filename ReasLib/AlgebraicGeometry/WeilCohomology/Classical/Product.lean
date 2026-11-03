@@ -32,23 +32,4 @@ variable {cyclePullback : ∀ {X Y : V}, (X ⟶ Y) → CHgrade Y →ₐᵍ[ℤ] 
 variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 variable {pointCycle : CHgrade point 0}
 
-/-- For a classical Weil cohomology theory, integration on a product is the
-tensor-product trace transported through the Künneth isomorphism. -/
-theorem integral_product
-    (T : ClassicalTheory k F V dimension product fst snd point H CH Hgrade CHgrade
-      cyclePullback cyclePushforward pointCycle)
-    (X Y : V) :
-    T.integral (product X Y) =
-      tensorProductTrace (T.kunnethMap X Y) (T.kunnethMap_bijective X Y)
-        (T.integral X) (T.integral Y) := sorry
-
-/-- Evaluating product integration on a pure Künneth tensor gives the product
-of the two factor integrals. -/
-theorem integral_kunnethMap_tmul
-    (T : ClassicalTheory k F V dimension product fst snd point H CH Hgrade CHgrade
-      cyclePullback cyclePushforward pointCycle)
-    (X Y : V) (a : H X) (b : H Y) :
-    T.integral (product X Y) (T.kunnethMap X Y (a ⊗ₜ[F] b)) =
-      T.integral X a * T.integral Y b := sorry
-
 end WeilCohomology.ClassicalTheory

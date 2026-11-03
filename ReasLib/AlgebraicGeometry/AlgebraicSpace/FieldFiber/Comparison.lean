@@ -62,13 +62,6 @@ theorem fiberOver_mapSquare_spec {S : Scheme.{u}} {Y Y' V W : AlgebraicSpace S}
   · exact pullback.lift_fst _ _ _
   · exact pullback.lift_snd _ _ _
 
-/-- The fibre comparison along a cartesian square is an isomorphism. -/
-theorem isIso_fiberOver_mapSquare {S : Scheme.{u}} {Y Y' V W : AlgebraicSpace S}
-    (f : Y ⟶ W) (a : V ⟶ W) (fst : Y' ⟶ Y) (g : Y' ⟶ V) (p : FieldValuedPoint V)
-    (hw : fst ≫ f = g ≫ a)
-    (h : IsPullback fst g f a) : IsIso (fiberOver_mapSquare f a fst g p hw) :=
-  sorry
-
 /-- A factorization of field-valued points induces a cone over a morphism
 and the target field-valued point. -/
 theorem fiberOver_factor_condition {S : Scheme.{u}} {X Y : AlgebraicSpace S}
@@ -102,12 +95,5 @@ theorem fiberOver_factor_spec {S : Scheme.{u}} {X Y : AlgebraicSpace S}
   constructor
   · exact pullback.lift_fst _ _ _
   · exact pullback.lift_snd _ _ _
-
-/-- A factorization that is an isomorphism on representative spectra induces
-an isomorphism of fibres. -/
-theorem isIso_fiberOver_factor {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : Y ⟶ X) {p q : FieldValuedPoint X} (φ : p.Factorization q)
-    [IsIso φ.schemeHom] : IsIso (fiberOver_factor f φ) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

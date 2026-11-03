@@ -181,19 +181,4 @@ noncomputable def pointClosureSetCone (s : c.pt) :
     Cone (pointClosureSetDiagram D c s) :=
   Scheme.forget.mapCone (pointClosureSchemeCone D c s)
 
-/-- The stagewise residue fields form a colimit with vertex the residue field of the limiting
-point. -/
-theorem nonempty_isColimit_pointResidueFieldCocone (hc : IsLimit c) (s : c.pt) :
-    Nonempty (IsColimit (pointResidueFieldCocone D c s)) := sorry
-
-/-- The closure of a point in the limiting scheme is the limit of the stagewise point closures
-as underlying sets. -/
-theorem nonempty_isLimit_pointClosureSetCone (hc : IsLimit c) (s : c.pt) :
-    Nonempty (IsLimit (pointClosureSetCone D c s)) := sorry
-
-/-- The reduced induced scheme on the closure of a point in the limiting scheme is the limit
-of the stagewise reduced point-closure schemes. -/
-theorem nonempty_isLimit_pointClosureSchemeCone (hc : IsLimit c) (s : c.pt) :
-    Nonempty (IsLimit (pointClosureSchemeCone D c s)) := sorry
-
 end AlgebraicGeometry.Scheme.Limit.DirectedAffine

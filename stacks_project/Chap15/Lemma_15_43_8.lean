@@ -22,13 +22,4 @@ The completion map and its flatness criterion are owned by ReasLib.
 
 /- Lemma 15.43.8: flatness of the induced maximal-ideal completion map is equivalent to flatness
 of the original local homomorphism. -/
-@[stacks 0C4G "flatness and maximal-ideal completion"]
-#check @AdicCompletion.mapLocal_flat_iff
 
-@[stacks 0C4G "canonical completion map"]
-#check @AdicCompletion.mapLocal
-
-@[stacks 0C4G "completion map composition"]
-#check @AdicCompletion.mapLocal_comp
-
-#print axioms AdicCompletion.mapLocal

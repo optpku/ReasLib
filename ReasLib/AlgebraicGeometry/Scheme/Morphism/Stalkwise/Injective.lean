@@ -15,11 +15,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- Injectivity on stalks is local on the source for the fpqc precoverage. -/
-instance stalkwiseInjective_isLocalAtSourceFpqc :
-    CategoryTheory.MorphismProperty.IsLocalAtSource
-      (stalkwise (Function.Injective ·) :
-        CategoryTheory.MorphismProperty Scheme.{u})
-      Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry

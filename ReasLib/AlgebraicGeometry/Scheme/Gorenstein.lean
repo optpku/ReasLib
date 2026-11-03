@@ -31,11 +31,4 @@ instance instIsLocallyNoetherian (X : Scheme.{u}) [h : Gorenstein X] :
 
 end Gorenstein
 
-/-- Gorenstein schemes are exactly the locally Noetherian schemes whose local rings are
-Gorenstein. -/
-theorem gorenstein_iff (X : Scheme.{u}) :
-    Gorenstein X ↔
-      IsLocallyNoetherian X ∧
-        ∀ x : X, IsGorensteinLocalRing (X.presheaf.stalk x) := sorry
-
 end AlgebraicGeometry.Scheme

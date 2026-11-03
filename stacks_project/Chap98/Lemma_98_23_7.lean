@@ -30,8 +30,4 @@ category fibred in groupoids over `(Sch/S)_fppf`. Assume that `X` satisfies
 holds for `X` provided the complexes `E_x` of Definition 98.23.5 have finitely
 generated cohomology groups for pairs `(A, x)` where `A` is of finite type over
 `S`. -/
-@[stacks 07YU] #check
-  (AlgebraicGeometry.GroupoidsOver.OpennessOfVersality.ofNaiveObstructionTheory :
-    ∀ {S : Scheme.{u}} [IsLocallyNoetherian S] {X : GroupoidsOver S}
-      [HasStrongRimSchlessinger X] (𝒪 : NaiveObstructionTheory X),
-      𝒪.hasFiniteCohomology → OpennessOfVersality X)
+

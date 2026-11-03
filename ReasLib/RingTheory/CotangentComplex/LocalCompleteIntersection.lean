@@ -27,39 +27,10 @@ universe u
 
 namespace RingHom.CotangentComplex
 
-/-- The full cotangent complex of a local complete intersection ring map is perfect
-in the derived category of modules over the codomain, with Tor-amplitude in `[-1, 0]`. -/
-theorem isPerfect_and_hasTorAmplitudeIn_of_lci {A B : Type u}
-    [CommRing A] [CommRing B] {f : A →+* B} (hf : f.IsLocalCompleteIntersection) :
-    DerivedCategory.IsPerfect (DerivedCategory.Q.obj (RingHom.cotangentComplex f)) ∧
-      HasTorAmplitudeIn (DerivedCategory.Q.obj (RingHom.cotangentComplex f)) (-1) 0 :=
-  sorry
-
 end RingHom.CotangentComplex
 
 namespace Algebra.CotangentComplex
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-
-/-- The full cotangent complex of a local complete intersection algebra is perfect
-in the derived category of modules over the algebra, with Tor-amplitude in `[-1, 0]`. -/
-@[stacks 08SL]
-theorem isPerfect_and_hasTorAmplitudeIn_of_lci
-    (hf : (algebraMap A B).IsLocalCompleteIntersection) :
-    DerivedCategory.IsPerfect (DerivedCategory.Q.obj (Algebra.cotangentComplex A B)) ∧
-      HasTorAmplitudeIn (DerivedCategory.Q.obj (Algebra.cotangentComplex A B)) (-1) 0 :=
-  RingHom.CotangentComplex.isPerfect_and_hasTorAmplitudeIn_of_lci hf
-
-/-- The full cotangent complex of a local complete intersection algebra is perfect
-in the derived category of modules over the algebra. -/
-theorem isPerfect_of_lci (hf : (algebraMap A B).IsLocalCompleteIntersection) :
-    DerivedCategory.IsPerfect (DerivedCategory.Q.obj (Algebra.cotangentComplex A B)) :=
-  (isPerfect_and_hasTorAmplitudeIn_of_lci hf).1
-
-/-- The full cotangent complex of a local complete intersection algebra has
-Tor-amplitude in `[-1, 0]`. -/
-theorem hasTorAmplitudeIn_of_lci (hf : (algebraMap A B).IsLocalCompleteIntersection) :
-    HasTorAmplitudeIn (DerivedCategory.Q.obj (Algebra.cotangentComplex A B)) (-1) 0 :=
-  (isPerfect_and_hasTorAmplitudeIn_of_lci hf).2
 
 end Algebra.CotangentComplex

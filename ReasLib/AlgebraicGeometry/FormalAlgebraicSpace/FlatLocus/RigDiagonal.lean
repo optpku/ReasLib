@@ -23,19 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.FormalAlgebraicSpace
 
-/-- For a locally Noetherian formal algebraic space locally of finite type over
-a complete discrete valuation ring, if its relative diagonal is rig-étale and
-rig-surjective, the canonical structural map from its flat locus to the formal
-spectrum is an isomorphism, or the flat locus is empty: every test scheme
-admitting a section of it is empty. -/
-theorem flatLocus_eq_spf_or_empty {S : Scheme.{u}} {A : Type u} [CommRing A]
-    [IsDomain A] [IsDiscreteValuationRing A] [IsCompleteLocalRing A]
-    (hA : Spec (.of A) ⟶ S) {X : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsLocallyNoetherian X] (p : X ⟶ spf A hA)
-    [LocallyOfFiniteType p] [RigEtale (pullback.diagonal p)]
-    [RigSurjective (pullback.diagonal p)] :
-    IsIso (flatLocusι p ≫ p) ∨
-      ∀ T : Over S, (flatLocus p).obj (Opposite.op T) → IsEmpty T.left :=
-  sorry
-
 end AlgebraicGeometry.FormalAlgebraicSpace

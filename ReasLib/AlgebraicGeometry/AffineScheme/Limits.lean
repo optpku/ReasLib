@@ -25,13 +25,6 @@ universe u
 
 namespace AlgebraicGeometry.AffineScheme
 
-/-- Limits of affine schemes are computed by the underlying locally ringed
-spaces. -/
-@[stacks 01I4]
-noncomputable instance forgetToLocallyRingedSpace_preservesLimits :
-    PreservesLimits
-      (AffineScheme.forgetToScheme ⋙ Scheme.forgetToLocallyRingedSpace) := sorry
-
 end AlgebraicGeometry.AffineScheme
 
 namespace AlgebraicGeometry.SpecProduct
@@ -57,19 +50,5 @@ spectrum of their tensor product over `ℤ`. -/
 noncomputable def prodSpecIso (R S : CommRingCat.{u}) :
     Spec R ⨯ Spec S ≅ Spec (CommRingCat.coproductCocone R S).pt :=
   limit.isoLimitCone (SpecProduct.limitCone R S)
-
-/-- The first projection from the affine product is induced by the left
-tensor-factor inclusion. -/
-@[reassoc (attr := simp), stacks 01I4 "first projection from a product of affine spectra"]
-theorem prodSpecIso_inv_fst (R S : CommRingCat.{u}) :
-    (prodSpecIso R S).inv ≫ prod.fst =
-      Spec.map (CommRingCat.coproductCocone R S).inl := sorry
-
-/-- The second projection from the affine product is induced by the right
-tensor-factor inclusion. -/
-@[reassoc (attr := simp), stacks 01I4 "second projection from a product of affine spectra"]
-theorem prodSpecIso_inv_snd (R S : CommRingCat.{u}) :
-    (prodSpecIso R S).inv ≫ prod.snd =
-      Spec.map (CommRingCat.coproductCocone R S).inr := sorry
 
 end AlgebraicGeometry

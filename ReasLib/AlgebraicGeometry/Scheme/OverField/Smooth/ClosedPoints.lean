@@ -20,12 +20,4 @@ namespace AlgebraicGeometry.SchemeOverField
 
 variable {k : Type u} [Field k]
 
-/-- On a smooth scheme over a field, the closed points with finite-dimensional separable
-residue field are dense. -/
-theorem dense_closedPoints_finiteSeparableResidueField_of_smooth
-    (X : SchemeOverField k) [Smooth X.hom] :
-    Dense ({x : X.left | x ∈ closedPoints X.left ∧
-      FiniteDimensional k (X.left.residueField x) ∧
-        Algebra.IsSeparable k (X.left.residueField x)} : Set X.left) := sorry
-
 end AlgebraicGeometry.SchemeOverField

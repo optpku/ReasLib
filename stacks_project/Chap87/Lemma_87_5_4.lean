@@ -28,8 +28,5 @@ variable [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsLinearTopolo
 
 /- Lemma 87.5.4: Let `A → B` and `B → C` be continuous homomorphisms of linearly
 topologized rings. If `A → B` and `B → C` are taut, then `A → C` is taut. -/
-@[stacks 0GX3] #check (RingHom.IsTaut.comp :
-  ∀ {φ : A →+* B} {ψ : B →+* C}, Continuous φ → Continuous ψ →
-    φ.IsTaut → ψ.IsTaut → (ψ.comp φ).IsTaut)
 
 end RingHom

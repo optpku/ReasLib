@@ -65,7 +65,6 @@ theorem toCompletion_apply
         (toAdjoin p lam x) :=
   rfl
 
-
 /-- The image of `Polynomial.X` in `D'`. -/
 noncomputable def z {D : Type u} [CommRing D] (p : ℕ) (lam : D) :
     completion p lam :=
@@ -100,9 +99,5 @@ noncomputable def xiPow {D : Type u} [CommRing D] (p : ℕ) (lam : D) (n : ℕ) 
     completion p lam :=
   algebraMap (adjoin p lam) (completion p lam)
     (Ideal.Quotient.mk _ (DPPolynomial.dp (Polynomial D) n PUnit.unit))
-
-/-- The polynomial coordinate satisfies the defining inseparable divided-power relation. -/
-theorem z_pow_sub_eq_xi {D : Type u} [CommRing D] (p : ℕ) (lam : D) :
-    z p lam ^ p - toCompletion p lam lam = xiPow p lam 1 := sorry
 
 end DividedPowers.Inseparable

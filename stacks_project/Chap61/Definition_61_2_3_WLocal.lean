@@ -18,10 +18,6 @@ universe u v
   [TopologicalSpace X] [TopologicalSpace Y] [WLocalSpace X] [WLocalSpace Y],
   (X → Y) → Prop)
 
-#check (WLocalSpace.iff_of_spectral : ∀ {X : Type u}
-  [TopologicalSpace X] [SpectralSpace X], WLocalSpace X ↔
-  IsClosed (closedPoints X) ∧ ∀ x : X, ∃! y ∈ closedPoints X, x ⤳ y)
-
 #check (isWLocalMap_iff : ∀ {X : Type u} {Y : Type v}
   [TopologicalSpace X] [TopologicalSpace Y] [WLocalSpace X] [WLocalSpace Y]
   (f : X → Y), IsWLocalMap f ↔

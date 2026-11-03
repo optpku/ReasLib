@@ -28,8 +28,4 @@ namespace SheafOfModules.IsLocallyFree
 
 variable {X : RingedSpace.{u}}
 
-/-- A locally free module sheaf on a ringed space is flat. -/
-@[stacks 05ND "locally free module sheaves are flat", instance]
-theorem isFlat (ℱ : X.Modules) [ℱ.IsLocallyFree] : ℱ.IsFlat := sorry
-
 end SheafOfModules.IsLocallyFree

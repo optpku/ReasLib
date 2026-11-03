@@ -49,31 +49,4 @@ noncomputable def milnorCochainDifferential
         eqToHom (by subst n; simp [milnorCochainTerm])
   else 0
 
-/-- The Milnor cochain differential squares to zero. -/
-theorem milnorCochainDifferential_sq_zero
-    (K : SequentialInverseSystem C) (n : ℤ) :
-    milnorCochainDifferential K n ≫ milnorCochainDifferential K (n + 1) = 0 := sorry
-
-/-- Lemma 15.87.1 [07KW]: the explicit cochain complex with the Milnor difference map from
-degree `0` to degree `1`. -/
-@[stacks 07KW]
-noncomputable def milnorCochainComplex (K : SequentialInverseSystem C) : CochainComplex C ℤ :=
-  CochainComplex.of
-    (milnorCochainTerm K)
-    (milnorCochainDifferential K)
-    (milnorCochainDifferential_sq_zero K)
-
-/-- The terms of `milnorCochainComplex` are the advertised two-term Milnor term function. -/
-@[simp]
-theorem milnorCochainComplex_X
-    (K : SequentialInverseSystem C) (n : ℤ) :
-    (milnorCochainComplex K).X n = milnorCochainTerm K n := sorry
-
-/-- The only nonzero differential of `milnorCochainComplex` is its degree-`0` Milnor difference
-map. -/
-@[simp]
-theorem milnorCochainComplex_d_zero
-    (K : SequentialInverseSystem C) :
-    (milnorCochainComplex K).d 0 1 = K.milnorDifferenceMap := sorry
-
 end CategoryTheory.SequentialInverseSystem

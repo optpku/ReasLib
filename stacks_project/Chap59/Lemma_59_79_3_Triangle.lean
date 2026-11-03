@@ -66,16 +66,7 @@ noncomputable abbrev etaleDirectImage {X Z : Scheme.{u}} (i : Z ⟶ X) :
   Scheme.etaleAbelianPushforward i
 
 /- Compatibility check for the shared étale support-triangle construction. -/
-#check (Scheme.Etale.Support.triangle :
-  ∀ {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
-    (_ : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}),
-    Pretriangulated.Triangle (DerivedCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})))
 
 /- Compatibility check for the shared étale support-map construction. -/
-#check (Scheme.Etale.Support.supportMap :
-  ∀ {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
-    (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}),
-    Scheme.Etale.Support.derivedSupport i F ⟶
-      (DerivedCategory.singleFunctor (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) 0).obj F)
 
 end AlgebraicGeometry

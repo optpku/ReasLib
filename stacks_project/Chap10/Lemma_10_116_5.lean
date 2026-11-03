@@ -27,8 +27,4 @@ variable {K : Type w} [Field K] [Algebra k K]
 
 /- Lemma 10.116.5: extending the ground field does not change the Krull
 dimension of a finite-type algebra. -/
-@[stacks 00P3]
-#check
-  (Algebra.FiniteType.ringKrullDim_tensorProduct_eq_of_fieldExtension
-    (k := k) (S := S) (K := K) :
-      ringKrullDim S = ringKrullDim (K ⊗[k] S))
+

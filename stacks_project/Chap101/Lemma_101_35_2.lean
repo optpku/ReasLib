@@ -29,13 +29,6 @@ namespace Etale
 /- Lemma 101.35.2: The composition of étale morphisms is étale.
 
 Stacks writes the composition as `g ∘ f`; the Lean composite is `f ≫ g`. -/
-@[stacks 0CIM] #check (AlgebraicGeometry.AlgebraicStack.Etale.comp :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z)
-    [AlgebraicGeometry.AlgebraicStack.Etale f]
-    [AlgebraicGeometry.AlgebraicStack.Etale g],
-    AlgebraicGeometry.AlgebraicStack.Etale (f ≫ g))
 
 end Etale
 

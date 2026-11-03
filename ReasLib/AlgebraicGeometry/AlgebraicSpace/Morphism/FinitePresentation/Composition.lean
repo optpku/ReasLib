@@ -24,25 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Finite presentation morphisms of algebraic spaces are stable under
-composition. -/
-instance finitePresentation_isStableUnderComposition {S : Scheme.{u}} :
-    MorphismProperty.IsStableUnderComposition
-      (@FinitePresentation S : MorphismProperty (AlgebraicSpace S)) where
-  comp_mem f g hf hg :=
-    { toLocallyOfFinitePresentation :=
-        MorphismProperty.comp_mem (@LocallyOfFinitePresentation S) f g
-          hf.toLocallyOfFinitePresentation hg.toLocallyOfFinitePresentation
-      toQuasiCompact :=
-        MorphismProperty.comp_mem (@QuasiCompact S) f g hf.toQuasiCompact hg.toQuasiCompact
-      toQuasiSeparated :=
-        MorphismProperty.comp_mem (@QuasiSeparated S) f g hf.toQuasiSeparated hg.toQuasiSeparated }
-
-/-- The composition of finite presentation morphisms of algebraic spaces is of
-finite presentation. -/
-instance finitePresentation_comp {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Y ⟶ Z) [FinitePresentation f] [FinitePresentation g] :
-    FinitePresentation (f ≫ g) :=
-  MorphismProperty.comp_mem (@FinitePresentation S) f g inferInstance inferInstance
-
 end AlgebraicGeometry.AlgebraicSpace

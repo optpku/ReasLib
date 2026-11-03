@@ -32,11 +32,3 @@ every ambient point has an open neighborhood with that property. -/
 def IsLocallyUnionOfLocallyClosed (T : Set X) : Prop :=
   ∀ x, ∃ U ∈ 𝓝 x, IsOpen U ∧ IsUnionOfLocallyClosed (U ↓∩ T)
 
-/-- A locally closed subset is locally a union of locally closed subsets. -/
-theorem IsLocallyClosed.isLocallyUnionOfLocallyClosed {T : Set X} (hT : IsLocallyClosed T) :
-    IsLocallyUnionOfLocallyClosed T := sorry
-
-/-- An arbitrary union of locally closed subsets is locally a union of locally
-closed subsets. -/
-theorem IsUnionOfLocallyClosed.isLocallyUnionOfLocallyClosed {T : Set X}
-    (hT : IsUnionOfLocallyClosed T) : IsLocallyUnionOfLocallyClosed T := sorry

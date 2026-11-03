@@ -28,11 +28,4 @@ universe u
 presentation over `Y`. Let `F` be a quasi-coherent `𝒪_X`-module of finite
 presentation. Let `U ⊂ X` be an open subspace such that `U → Y` is quasi-compact.
 Then `E = {y ∈ Y | Ass_{X_y}(F_y) ⊆ |U_y|}` is locally constructible in `Y`. -/
-@[stacks 0CVV] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.associatedPoints_fiber_subset_isLocallyConstructible :
-    ∀ {Y : Scheme.{u}} {X : AlgebraicSpace Y} (f : X ⟶ ofOver (Over.mk (𝟙 Y)))
-      [FinitePresentation f] (F : X.Modules) [F.IsFinitePresentation]
-      (U : OpenSubspace X) [QuasiCompact (U.ι ≫ f)],
-      Topology.IsLocallyConstructible
-        (AlgebraicGeometry.AlgebraicSpace.Modules.associatedPointsFiberSubset f F U))
 

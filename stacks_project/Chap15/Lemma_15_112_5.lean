@@ -23,5 +23,4 @@ by the reusable DVR-extension and adic-smoothness modules.  The repository path 
 
 /- Lemma 15.112.5 (09E7; current Stacks Lemma 15.113.5): the source-facing equivalence is owned
 by the reusable extension leaf. -/
-@[stacks 09E7 "formal smoothness and weak unramifiedness"]
-#check @formally_smooth_for_maximalIdeal_adic_iff_weakly_unramified_and_separable_residueField
+

@@ -20,8 +20,3 @@ consumers should import `ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.Loc
 @stack 08JZ
 -/
 
-@[stacks 08JZ "canonical localization comparison"]
-#check @Algebra.NaiveCotangent.LocalizationAway.comparison
-
-@[stacks 08JZ "canonical localization comparison is an isomorphism"]
-#check @Algebra.NaiveCotangent.LocalizationAway.comparison_isIso

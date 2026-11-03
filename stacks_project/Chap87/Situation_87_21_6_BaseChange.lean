@@ -32,22 +32,7 @@ variable (P : ∀ {A B : Type u}
 
 namespace IsLocalMorphismProperty
 
-#check (TopologicalRing.IsLocalMorphismProperty.IsStableUnderBaseChange :
-    (∀ {A B : Type u}
-      [CommRing A] [TopologicalSpace A] [IsWeaklyAdmissibleRing A] [IsCountablyIndexed A]
-      [CommRing B] [TopologicalSpace B] [IsWeaklyAdmissibleRing B] [IsCountablyIndexed B],
-      (B →+* A) → Prop) → Prop)
-
 namespace IsStableUnderBaseChange
-
-#check (TopologicalRing.IsLocalMorphismProperty.IsStableUnderBaseChange.iff P :
-    IsStableUnderBaseChange P ↔
-      ∀ {A B C : Type u}
-        [CommRing A] [TopologicalSpace A] [IsWeaklyAdmissibleRing A] [IsCountablyIndexed A]
-        [CommRing B] [TopologicalSpace B] [IsWeaklyAdmissibleRing B] [IsCountablyIndexed B]
-        [CommRing C] [TopologicalSpace C] [IsWeaklyAdmissibleRing C] [IsCountablyIndexed C]
-        [Algebra B A] [Algebra B C] [ContinuousSMul B A] [ContinuousSMul B C],
-        P (algebraMap B A) → P (includeRight B A C))
 
 variable {P}
 variable {A B C : Type u}
@@ -55,9 +40,6 @@ variable [CommRing A] [TopologicalSpace A] [IsWeaklyAdmissibleRing A] [IsCountab
 variable [CommRing B] [TopologicalSpace B] [IsWeaklyAdmissibleRing B] [IsCountablyIndexed B]
 variable [CommRing C] [TopologicalSpace C] [IsWeaklyAdmissibleRing C] [IsCountablyIndexed C]
 variable [Algebra B A] [Algebra B C] [ContinuousSMul B A] [ContinuousSMul B C]
-
-#check (TopologicalRing.IsLocalMorphismProperty.IsStableUnderBaseChange.of_includeRight :
-    IsStableUnderBaseChange P → P (algebraMap B A) → P (includeRight B A C))
 
 end IsStableUnderBaseChange
 

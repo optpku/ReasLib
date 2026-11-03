@@ -29,10 +29,4 @@ given by `f : X ⟶ Y` and `q : Y ⟶ Z`. Assume that `p = f ≫ q` is locally o
 finite type and closed. Then a morphism `g : Z' ⟶ Z` factors through the open
 subspace `baseLocus f q ⊂ Z` if and only if the base change
 `overBaseChange f q g : X_{Z'} ⟶ Y_{Z'}` is unramified. -/
-@[stacks 05X8] #check (AlgebraicGeometry.AlgebraicSpace.Unramified.exists_lift_iff_overBaseChange :
-    ∀ {S : Scheme.{u}} {X Y Z Z' : AlgebraicSpace S}
-      (f : X ⟶ Y) (q : Y ⟶ Z) (g : Z' ⟶ Z)
-      [LocallyOfFiniteType (f ≫ q)] [Closed (f ≫ q)],
-      (∃ ℓ : Z' ⟶ (Unramified.baseLocus f q).X,
-        ℓ ≫ (Unramified.baseLocus f q).ι = g) ↔
-        Unramified (Unramified.overBaseChange f q g))
+

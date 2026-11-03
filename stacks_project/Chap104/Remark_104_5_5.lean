@@ -32,42 +32,24 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-variable {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
+variable {S : Scheme.{u}} (X : GroupoidsOver S) 
 
 /- Remark 104.5.5: the parasitic cohomology subcategory of
 `D_{LQCoh^{fbc}}(𝒪_X)` is left admissible. Its left orthogonal `A` is right
 admissible, and the composite `A ⥤ D_{LQCoh^{fbc}}(𝒪_X) ⥤ D_QCoh(𝒪_X)` is an
 equivalence. Hence `D_QCoh(𝒪_X)` is realized as a strictly full saturated
 triangulated subcategory of both `D_{LQCoh^{fbc}}(𝒪_X)` and `D(X_fppf, 𝒪_X)`. -/
-@[stacks 0H11]
-#check (AlgebraicGeometry.AlgebraicStack.derivedParasitic_isLeftAdmissible :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X],
-    (derivedParasitic X).IsLeftAdmissible)
 
 /- The left orthogonal `A` is right admissible in
 `D_{LQCoh^{fbc}}(𝒪_X)`. -/
-#check (AlgebraicGeometry.AlgebraicStack.derivedParasitic_leftOrthogonal_isRightAdmissible :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X],
-    (derivedParasitic X).leftOrthogonal.IsRightAdmissible)
 
 /- The composition `A ⥤ D_{LQCoh^{fbc}}(𝒪_X) ⥤ D_QCoh(𝒪_X)`
 is an equivalence. -/
-#check (AlgebraicGeometry.AlgebraicStack.DerivedQCoh.leftOrthogonalComparison.instIsEquivalence :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X],
-    (leftOrthogonalComparison X).IsEquivalence)
 
 /- `A` is a strictly full saturated triangulated
 subcategory of `D_{LQCoh^{fbc}}(𝒪_X)`. -/
-#check (inferInstance : (derivedParasitic X).leftOrthogonal.IsTriangulated)
-#check (inferInstance : (derivedParasitic X).leftOrthogonal.IsClosedUnderIsomorphisms)
-#check (inferInstance : (derivedParasitic X).leftOrthogonal.IsStableUnderRetracts)
 
 /- The same subcategory view of `D_QCoh(𝒪_X)` is strictly
 full, saturated, and triangulated in `D(X_fppf, 𝒪_X)`. -/
-#check (inferInstance : (leftOrthogonalInclusion X).essImage.IsTriangulated)
-#check (inferInstance : (leftOrthogonalInclusion X).essImage.IsClosedUnderIsomorphisms)
-#check (AlgebraicGeometry.AlgebraicStack.DerivedQCoh.leftOrthogonalInclusion.essImage_isStableUnderRetracts :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X],
-    (leftOrthogonalInclusion X).essImage.IsStableUnderRetracts)
 
 end AlgebraicGeometry.AlgebraicStack

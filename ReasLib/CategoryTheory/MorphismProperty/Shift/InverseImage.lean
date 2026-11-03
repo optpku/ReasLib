@@ -27,12 +27,4 @@ variable {C : Type u₁} {D : Type u₂}
   [Category.{v₁} C] [Category.{v₂} D]
   {A : Type w} [AddMonoid A] [HasShift C A] [HasShift D A]
 
-/-- the inverse image of a shift-compatible morphism property along a functor
-commuting with shifts is shift-compatible. -/
-@[stacks 0GSL "shift compatibility under inverse image"]
-instance inverseImage (W : MorphismProperty D) (F : C ⥤ D)
-    [W.IsCompatibleWithShift A] [W.RespectsIso] [F.CommShift A] :
-    (W.inverseImage F).IsCompatibleWithShift A := sorry
-
-
 end CategoryTheory.MorphismProperty.IsCompatibleWithShift

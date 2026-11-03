@@ -26,10 +26,4 @@ variable [Module B Ω'] [IsScalarTower B B' Ω']
 variable {M : Type v} [AddCommGroup M] [Module B M]
 variable {D : Derivation A B Ω} {D' : Derivation A' B' Ω'}
 
-/-- Base change of a connection along a compatible linear map of one-forms. -/
-noncomputable def baseChange (conn : Connection D M) (φ : Ω →ₗ[B] Ω')
-    (hφD : ∀ b : B, φ (D b) = D' (algebraMap B B' b)) :
-    Connection D' (M ⊗[B] B') :=
-  scalarExtension conn φ hφD
-
 end Connection

@@ -17,10 +17,4 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} (ℱ : X.Modules) [ℱ.IsQuasicoherent]
 
-/-- Restriction of sections of a quasicoherent module to an open containing all of its weakly
-associated points is injective. -/
-theorem injective_restrictionToOpen_of_weakAss_subset
-    (U : X.Opens) (hU : ℱ.weakAss ⊆ (U : Set X)) :
-    Function.Injective (ℱ.val.map (TopologicalSpace.Opens.leTop U).op) := sorry
-
 end AlgebraicGeometry.Scheme.Modules

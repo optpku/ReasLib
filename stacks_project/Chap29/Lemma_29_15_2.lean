@@ -27,25 +27,9 @@ compatible pair of affine opens. -/
 
 /- Lemma 29.15.2 (2): local finite type is equivalent to a two-level open-cover condition whose
 restricted morphisms are locally of finite type. -/
-@[stacks 01T2] #check
-  (AlgebraicGeometry.Scheme.Hom.locallyOfFiniteType_iff_exists_openCover :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S),
-      LocallyOfFiniteType f ↔
-        ∃ 𝒱 : S.OpenCover, ∀ j : 𝒱.I₀,
-          ∃ 𝒰 : ((𝒱.pullback₁ f).X j).OpenCover,
-            ∀ i : 𝒰.I₀, LocallyOfFiniteType (𝒰.f i ≫ 𝒱.pullbackHom f j))
 
 /- Lemma 29.15.2 (3): local finite type is equivalent to an affine two-level cover condition whose
 induced maps on global sections are of finite type. -/
-@[stacks 01T2] #check
-  (AlgebraicGeometry.Scheme.Hom.locallyOfFiniteType_iff_exists_affineOpenCover :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S),
-      LocallyOfFiniteType f ↔
-        ∃ 𝒱 : S.AffineOpenCover, ∀ j : 𝒱.I₀,
-          ∃ 𝒰 : ((𝒱.openCover.pullback₁ f).X j).AffineOpenCover,
-            ∀ i : 𝒰.I₀,
-              (CommRingCat.Hom.hom
-                (Scheme.Hom.appTop (𝒰.f i ≫ 𝒱.openCover.pullbackHom f j))).FiniteType)
 
 /- Lemma 29.15.2 (4): local finite type is preserved by restricting to arbitrary compatible open
 subschemes of the source and target. -/

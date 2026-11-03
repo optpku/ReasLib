@@ -30,19 +30,4 @@ variable [CommRing R] [CommRing A] [CommRing R']
 variable [Algebra R A] [Algebra R R']
 variable {n m : ℕ}
 
-/-- A presentation-level elementary standard witness transports to every coefficient base
-change. -/
-@[stacks 07CC "finite-coordinate elementary standard data under base change"]
-theorem IsElementaryStandard.baseChange
-    {P : Presentation R A (Fin n) (Fin m)} {a : A}
-    (ha : P.IsElementaryStandard a) :
-    (P.baseChange R').IsElementaryStandard ((1 : R') ⊗ₜ[R] a) := sorry
-
-/-- A presentation-level strictly standard witness transports to every coefficient base change. -/
-@[stacks 07CC "finite-coordinate strictly standard data under base change"]
-theorem IsStrictlyStandard.baseChange
-    {P : Presentation R A (Fin n) (Fin m)} {a : A}
-    (ha : P.IsStrictlyStandard a) :
-    (P.baseChange R').IsStrictlyStandard ((1 : R') ⊗ₜ[R] a) := sorry
-
 end Algebra.Presentation

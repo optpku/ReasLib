@@ -28,13 +28,7 @@ variable (n : ℕ)
 variable (components : Fin n ≃ irreducibleComponents (f.fiber (IsLocalRing.closedPoint R)))
 
 /- The normalized special-fibre divisor is Cartier on a regular model. -/
-#check
-  (AlgebraicGeometry.Scheme.Hom.isEffectiveCartierDivisorPrimitiveSpecialFiber f n components :
-    IsEffectiveCartierDivisor (primitiveSpecialFiberDivisor f n components).subschemeι)
 
 /- Its conormal sheaf is invertible. -/
-#check (AlgebraicGeometry.Scheme.Hom.invertibleConormalPrimitiveSpecialFiber f n components :
-  Scheme.Modules.Invertible
-    (Scheme.Hom.conormalSheaf (primitiveSpecialFiberDivisor f n components).subschemeι))
 
 end AlgebraicGeometry.Scheme.Hom

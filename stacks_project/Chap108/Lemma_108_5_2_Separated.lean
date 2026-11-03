@@ -26,8 +26,4 @@ variable {S : Scheme.{u}} {B : AlgebraicSpace S}
 #check (AlgebraicGeometry.AlgebraicSpace.Quot.IsSeparatedOver :
   ((SchemeOver B)ᵒᵖ ⥤ Type (u + 1)) → Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Quot.isSeparatedOver_iff :
-  ∀ (F : (SchemeOver B)ᵒᵖ ⥤ Type (u + 1)),
-    IsSeparatedOver F ↔ SchemeOver.IsClosedImmersion (Limits.diag F))
-
 end AlgebraicGeometry.AlgebraicSpace.Quot

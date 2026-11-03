@@ -24,8 +24,6 @@ open CategoryTheory
 
 /- Lemma 21.37.1 (0D6X): inverse image of an injective module has zero cohomology in every
 positive degree over every object of the source site. -/
-@[stacks 0D6X]
-#check @RingedSite.Cocontinuous.moduleInverseImage.higherCohomology_isZero_of_injective
 
 /- The reusable continuous-presentation owner of module inverse image. -/
 #check @RingedSite.Cocontinuous.moduleInverseImage

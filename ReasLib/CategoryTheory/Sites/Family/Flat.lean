@@ -30,14 +30,6 @@ variable {D : Type uD} [Category.{vD} D]
 
 namespace RepresentablyFlat
 
-/-- For any Grothendieck topology, a representably flat functor supplies a covering family whose
-members each map to an object in the functor's image. -/
-theorem existsCoveringFamily
-    (u : C ⥤ D) [RepresentablyFlat u] (K : GrothendieckTopology D) (V : D) :
-    ∃ 𝒱 : SemiRepresentableFamily.Over V,
-      IsCovering K.toPrecoverage 𝒱 ∧
-        ∀ i : 𝒱.index, Nonempty (StructuredArrow (𝒱.obj i).left u) := sorry
-
 end RepresentablyFlat
 
 end CategoryTheory

@@ -21,10 +21,4 @@ fixed-cover bridge used to formulate the criterion.
 
 namespace CategoryTheory
 
-@[stacks 02ZF]
-#check @IsStack.OnSite.iff_coverwise
-
-#check @IsStack.OnSite.Descent.isStackFor_iff
-#check @IsStack.OnSite.Descent.isEquivalence
-
 end CategoryTheory

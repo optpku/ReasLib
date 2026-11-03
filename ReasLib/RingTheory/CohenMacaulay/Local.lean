@@ -23,15 +23,4 @@ universe u
 
 namespace CohenMacaulayRing
 
-/-- The Cohen-Macaulay property of commutative rings is invariant under isomorphisms. -/
-@[instance]
-theorem isClosedUnderIsomorphisms :
-    CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms
-      (fun A : CommRingCat.{u} ↦ CohenMacaulayRing A) := sorry
-
-/-- The Cohen-Macaulay property is local for finite principal-open covers. -/
-@[stacks 01OT, instance]
-theorem ringPropertyIsLocal :
-    RingPropertyIsLocal (fun A : CommRingCat.{u} ↦ CohenMacaulayRing A) := sorry
-
 end CohenMacaulayRing

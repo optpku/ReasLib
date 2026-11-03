@@ -29,11 +29,3 @@ open AlgebraicGeometry.AlgebraicSpace AlgebraicGeometry.AlgebraicSpace.Modules
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.moduleDerivedGlobalSectionsAb :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-    ModuleDerived X ⥤ DerivedCategory AddCommGrpCat.{u})
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.derivedGammaPushforwardIso :
-  ∀ {S : Scheme.{u}} {W X : AlgebraicSpace S} (h : W ⟶ X) [Etale h],
-    moduleDerivedPushforward h ⋙ moduleDerivedGlobalSectionsAb X ≅
-      moduleDerivedGlobalSectionsAb W)

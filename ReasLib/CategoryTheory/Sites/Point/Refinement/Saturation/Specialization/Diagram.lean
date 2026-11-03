@@ -42,100 +42,18 @@ variable [EssentiallySmall.{q} ιᵒᵖ]
 variable [HasColimitsOfShape (EssentiallySmallFiber.fiber S).Elementsᵒᵖ (Type q)]
 variable {P : Cᵒᵖ ⥤ Type q}
 variable {x y : (EssentiallySmallFiber.presheafFiber S).obj P}
-variable {A : Stage.{u, v, q, r, r'} (J := J) S P x y}
-variable {κ : Type z} [Preorder κ]
 
-/-- Forget solved-request scheduling from every component of a based saturation-stage diagram
-while retaining its separating data. -/
-noncomputable def toSeparatingDiagram (D : Diagram (J := J) A κ) :
-    κ ⥤ SeparatingStage.{u, v, q, r, r'} S P x y :=
-  D.functor ⋙ Stage.forgetSolved
+variable {κ : Type z} [Preorder κ]
 
 namespace toSeparatingDiagram
 
-/-- A component of the scheduling-forgetful diagram is the separating stage underlying the
-corresponding scheduled stage. -/
-@[simp]
-theorem obj (D : Diagram (J := J) A κ) (i : κ) :
-    D.toSeparatingDiagram.obj i = (D.stage i).toSeparatingStage := rfl
-
-/-- A transition of the scheduling-forgetful diagram is the separating-stage morphism underlying
-the corresponding scheduled-stage transition. -/
-@[simp]
-theorem map (D : Diagram (J := J) A κ)
-    {i j : κ} (hij : i ≤ j) :
-    D.toSeparatingDiagram.map (homOfLE hij) = (D.hom hij).toSeparatingStage := rfl
-
 end toSeparatingDiagram
-
-/-- Forget the separating pair and solved-request data from every component of a based
-saturation-stage diagram.  The construction factors through the separating-stage diagram. -/
-noncomputable def toRefinementDiagram (D : Diagram (J := J) A κ) :
-    κ ⥤ RefinementStage.{u, v, q, r, r'} S :=
-  SeparatingStage.Diagram.toRefinementDiagram D.toSeparatingDiagram
 
 namespace toRefinementDiagram
 
-/-- The generic component of a forgotten saturation-stage diagram is the forgotten component
-stage. -/
-@[simp]
-theorem obj (D : Diagram (J := J) A κ) (i : κ) :
-    D.toRefinementDiagram.obj i = (D.stage i).toRefinementStage := rfl
-
-/-- The generic transition of a forgotten saturation-stage diagram is the forgotten transition
-morphism. -/
-@[simp]
-theorem map (D : Diagram (J := J) A κ)
-    {i j : κ} (hij : i ≤ j) :
-    D.toRefinementDiagram.map (homOfLE hij) = (D.hom hij).toRefinementStage := rfl
-
-/-- Forgetting a scheduled diagram to refinement stages factors through the intermediate diagram
-of separating stages. -/
-theorem factorization (D : Diagram (J := J) A κ) :
-    D.toRefinementDiagram =
-      SeparatingStage.Diagram.toRefinementDiagram D.toSeparatingDiagram := rfl
-
 end toRefinementDiagram
 
-/-- Forget a based saturation-stage diagram directly to its neutral diagram of finite-cover
-targets.  This factors through the generic refinement-stage diagram rather than rebuilding the
-target functor. -/
-noncomputable def toTargetDiagram (D : Diagram (J := J) A κ) :
-    κ ⥤ Target.{u, v, q, r'} C :=
-  SeparatingStage.Diagram.toTargetDiagram D.toSeparatingDiagram
-
 namespace toTargetDiagram
-
-/-- The target component of a forgotten saturation-stage diagram is the target of the original
-stage. -/
-@[simp]
-theorem obj (D : Diagram (J := J) A κ) (i : κ) :
-    D.toTargetDiagram.obj i = (D.stage i).target := rfl
-
-/-- A transition in the neutral target diagram is the fully forgotten saturation-stage
-transition. -/
-@[simp]
-theorem map (D : Diagram (J := J) A κ)
-    {i j : κ} (hij : i ≤ j) :
-    D.toTargetDiagram.map (homOfLE hij) =
-      (D.hom hij).toRefinementStage.toTarget := rfl
-
-/-- Forgetting a saturation-stage transition to the neutral target diagram retains its ordered
-refinement. -/
-@[simp]
-theorem map.toRefinement (D : Diagram (J := J) A κ)
-    {i j : κ} (hij : i ≤ j) :
-    (D.toTargetDiagram.map (homOfLE hij)).toRefinement = (D.hom hij).toRefinement := rfl
-
-/-- Forgetting a scheduled diagram to targets factors through its diagram of separating stages. -/
-theorem factorization (D : Diagram (J := J) A κ) :
-    D.toTargetDiagram =
-      SeparatingStage.Diagram.toTargetDiagram D.toSeparatingDiagram := rfl
-
-/-- Forgetting a scheduled diagram to targets also factors through its neutral
-refinement-stage diagram. -/
-theorem throughRefinement (D : Diagram (J := J) A κ) :
-    D.toTargetDiagram = D.toRefinementDiagram ⋙ RefinementStage.forget := rfl
 
 end toTargetDiagram
 

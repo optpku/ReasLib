@@ -83,41 +83,7 @@ set_option backward.privateInPublic.warn false
 
 namespace iso.Implementation
 
-/-- Coherence of the two projected isomorphisms defining the diagonal comparison attached to
-the left leg of `P`. -/
-private theorem coherence (P : CatCommSqOver F G U) :
-    Functor.whiskerRight (Functor.isoWhiskerLeft (Δₚ P.snd)
-      (map.fstIso P)).hom F ≫
-        (Functor.associator _ _ _).hom ≫
-        Functor.whiskerLeft (P.fst ⋙ Δₚ F)
-          (CatCommSq.iso (π₁ F F) (π₂ F F) F F).hom ≫
-        (Functor.associator _ _ _).inv =
-      (Functor.associator _ _ _).hom ≫
-        Functor.whiskerLeft (Δₚ P.snd ⋙ LeftLegDiagonal.map P)
-          (CatCommSq.iso (π₁ F F) (π₂ F F) F F).hom ≫
-        (Functor.associator _ _ _).inv ≫
-        Functor.whiskerRight (Functor.isoWhiskerLeft (Δₚ P.snd)
-          (map.sndIso P)).hom F := sorry
-
 end iso.Implementation
-
-/-- The comparison isomorphism making the square induced by the left leg of `P`
-`2`-commutative. -/
-def iso (P : CatCommSqOver F G U) :
-    Δₚ P.snd ⋙ LeftLegDiagonal.map P ≅ P.fst ⋙ Δₚ F :=
-  mkNatIso
-    (Functor.isoWhiskerLeft (Δₚ P.snd) (map.fstIso P))
-    (Functor.isoWhiskerLeft (Δₚ P.snd) (map.sndIso P))
-    (iso.Implementation.coherence P)
-
-/-- The diagonal square over the cospan
-`U ×[V] U ⥤ X ×[Y] X ← X` attached to the left leg of `P`. -/
-@[stacks 04YR "left-leg diagonal pullback square"]
-def square (P : CatCommSqOver F G U) :
-    CatCommSqOver (LeftLegDiagonal.map P) (Δₚ F) U :=
-  { fst := Δₚ P.snd
-    snd := P.fst
-    iso := LeftLegDiagonal.iso P }
 
 end LeftLegDiagonal
 

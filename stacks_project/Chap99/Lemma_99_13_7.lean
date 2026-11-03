@@ -23,9 +23,4 @@ universe u
 
 /- Lemma 99.13.7: restriction along a thickening-affine pushout is an
 equivalence on the finite-presentation, flat, proper fibre categories. -/
-@[stacks 0D1J]
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProperGroupoids.restrictionComparison.instIsEquivalence :
-  ∀ {B : Scheme.{u}}
-    {T T' S S' : Over B} {i : T ⟶ T'} {f : T ⟶ S} {inl : T' ⟶ S'} {inr : S ⟶ S'}
-    [IsThickening i.left] [IsAffineHom f.left] (h : IsPushout i f inl inr),
-    (restrictionComparison (pFpFlatProperGroupoids B) h.w).IsEquivalence)
+

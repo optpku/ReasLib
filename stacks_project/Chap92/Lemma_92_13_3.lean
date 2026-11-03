@@ -20,14 +20,4 @@ truncation `τ_{≥ -2} L_{B/A}`.
 universe u
 
 /- Lemma 92.13.3. -/
-@[stacks 09CG] #check (Algebra.Presentation.LichtenbaumSchlessinger.toComplex_truncGE_quasiIso :
-  ∀ {A B ι σ : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    (P : Algebra.Presentation A B ι σ),
-    QuasiIso (CochainComplex.truncGEMap
-      (Algebra.Presentation.LichtenbaumSchlessinger.toComplex P) (-2)))
 
-#check (Algebra.Presentation.LichtenbaumSchlessinger.toComplex :
-  ∀ {A B ι σ : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    (P : Algebra.Presentation A B ι σ),
-    Algebra.cotangentComplex A B ⟶
-      Algebra.Presentation.LichtenbaumSchlessinger.complex P)

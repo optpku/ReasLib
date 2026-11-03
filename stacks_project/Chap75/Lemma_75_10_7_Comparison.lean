@@ -29,6 +29,3 @@ noncomputable section
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.restrictPushforwardDerivedAdjunction :
-  ∀ {S : Scheme.{u}} {V X : AlgebraicSpace S} (f : V ⟶ X) [Etale f],
-    restrictFunctorDerived f ⊣ moduleDerivedPushforward f)

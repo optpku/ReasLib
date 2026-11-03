@@ -147,24 +147,6 @@ end Frobenius
 
 namespace SeparableRoot
 
-/-- Lemma 9.28.2 (Tag 031V): if a root of a separable polynomial over a characteristic-`p` field
-has coefficientwise `p`th-power coefficients, then the root is a `p`th power in the extension. -/
-theorem existsPthRootOfCoefficientsArePthPowers
-    {α : L} {P : K[X]} (hPsep : P.Separable) (hPα : aeval α P = 0)
-    (hcoeff : ∀ n : ℕ, ∃ b : K, P.coeff n = b ^ p) :
-    ∃ β : L, β ^ p = α := by
-  have hmap : P ∈ Polynomial.Frobenius.range K p :=
-    (Polynomial.Frobenius.mem_range_iff_coeff_eq_pow).2 hcoeff
-  exact Frobenius.existsPthRootOfIsRoot hPsep hPα hmap
-
-/-- If every coefficient of the minimal polynomial of a separable element is a `p`th power, then
-the element itself is a `p`th power. -/
-theorem existsPthRootOfMinpolyCoefficientsArePthPowers {α : L} (hα : IsSeparable K α)
-    (hcoeff : ∀ n : ℕ, ∃ b : K, (minpoly K α).coeff n = b ^ p) :
-    ∃ β : L, β ^ p = α := by
-  exact existsPthRootOfCoefficientsArePthPowers hα (minpoly.aeval K α)
-    hcoeff
-
 end SeparableRoot
 
 end

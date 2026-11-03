@@ -19,10 +19,7 @@ import StacksCheckRecall
 
 -- Lemma 10.161.3 (1), tag `032G`: a localization of an `N-1` domain that is a domain is
 -- again `N-1`.
-@[stacks 032G "(1)"]
-#check @IsN1Ring.of_isLocalization
 
 -- Lemma 10.161.3 (2), tag `032G`: a localization of an `N-2` domain that is a domain is
 -- again `N-2`.
-@[stacks 032G "(2)"]
-#check @IsN2Ring.of_isLocalization
+

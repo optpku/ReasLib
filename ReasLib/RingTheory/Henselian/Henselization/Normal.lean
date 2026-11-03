@@ -32,12 +32,6 @@ variable [CommRing R] [IsLocalRing R]
 variable [CommRing Rh] [Algebra R Rh] [IsHenselizationOf R Rh]
 variable [CommRing Rsh] [Algebra R Rsh] [IsStrictHenselizationOf R Rsh]
 
-/-- Lemma 15.45.6 (06DI): normality of a local ring, a henselization,
-and a strict henselization are equivalent. -/
-@[stacks 06DI "normality under henselization and strict henselization"]
-theorem isNormalRing_tfae :
-    List.TFAE [IsNormalRing R, IsNormalRing Rh, IsNormalRing Rsh] := sorry
-
 end IsHenselizationOf
 
 namespace IsHenselizationOf
@@ -46,10 +40,6 @@ variable {R : Type u} {S : Type v}
 variable [CommRing R] [IsLocalRing R]
 variable [CommRing S] [Algebra R S] [IsHenselizationOf R S]
 
-/-- A local ring is normal if and only if a henselization is normal. -/
-@[stacks 06DI "normality under henselization"]
-theorem isNormalRing_iff : IsNormalRing R ↔ IsNormalRing S := sorry
-
 end IsHenselizationOf
 
 namespace IsStrictHenselizationOf
@@ -57,9 +47,5 @@ namespace IsStrictHenselizationOf
 variable {R : Type u} {S : Type v}
 variable [CommRing R] [IsLocalRing R]
 variable [CommRing S] [Algebra R S] [IsStrictHenselizationOf R S]
-
-/-- A local ring is normal if and only if a strict henselization is normal. -/
-@[stacks 06DI "normality under strict henselization"]
-theorem isNormalRing_iff : IsNormalRing R ↔ IsNormalRing S := sorry
 
 end IsStrictHenselizationOf

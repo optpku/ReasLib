@@ -54,14 +54,6 @@ noncomputable def stalkCoproductIso (x : X) :
   PreservesCoproduct.iso
     (forget AddCommGrpCat.{u} X ⋙ TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x) F
 
-/-- The stalk coproduct comparison carries each coproduct inclusion to the corresponding stalk
-coproduct inclusion. -/
-theorem stalkCoproductIso_ι (x : X) (i : I) :
-    (forget AddCommGrpCat.{u} X ⋙
-        TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map (Sigma.ι F i) ≫
-      (stalkCoproductIso F x).hom =
-    Sigma.ι (fun j ↦ (F j).presheaf.stalk x) i := sorry
-
 end TopCat.Sheaf
 
 end

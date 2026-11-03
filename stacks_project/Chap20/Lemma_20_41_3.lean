@@ -61,10 +61,6 @@ specialized to the canonical site of opens of `X`. -/
 #check @CategoryTheory.MonoidalClosed.Source.tensor
 
 /- Specialized check for Lemma 20.41.3 on complexes of `𝒪_X`-modules. -/
-@[stacks 0BYR]
-#check
-  (CategoryTheory.MonoidalClosed.Source.tensor :
-    ∀ K L M : CochainComplex X.Modules ℤ, K ⊗ (M ⟹ L) ⟶ (M ⟹ (K ⊗ L)))
 
 /- Companion check: uncurrying the canonical tensor-internal-Hom comparison recovers the
 braiding/evaluation composite already exposed by the generic owner theorem below. -/

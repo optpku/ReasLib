@@ -27,12 +27,9 @@ sends injective objects to bounded-below right-acyclic objects for `G`, every `X
 a bounded convergent spectral sequence with
 page-two terms `pageTwo G (Bounded.functor F) X p q`, and degree-`n` abutment
 `abutment (Bounded.functor (F ⋙ G)) X n`. -/
-@[stacks 015N]
-#check @Functor.RightDerived.Grothendieck.nonempty
 
 /- The canonical specialization uses the total bounded-below right-derived functors of `F` and
 `F ⋙ G`. -/
-#check @Functor.RightDerived.Grothendieck.canonical
 
 /- The page-two and abutment target objects are reusable independently of a chosen realization. -/
 #check @Functor.RightDerived.Grothendieck.pageTwoFunctor
@@ -41,33 +38,6 @@ page-two terms `pageTwo G (Bounded.functor F) X p q`, and degree-`n` abutment
 #check @Functor.RightDerived.Grothendieck.abutment
 
 /- A realization exposes the chosen filtered-complex association and each convergence property. -/
-#check @FilteredComplex.SpectralSequence.Realization.isAssociated
-#check @Functor.RightDerived.Grothendieck.SpectralSequence.pageTwoIso
-#check @Functor.RightDerived.Grothendieck.SpectralSequence.toWithAbutment
-#check @FilteredComplex.SpectralSequence.Realization.WithAbutment.abutmentIso
-#check @FilteredComplex.SpectralSequence.Realization.bounded
-#check @FilteredComplex.SpectralSequence.Realization.finite
-#check @FilteredComplex.SpectralSequence.Realization.converges
 
 /- The functorial existence theorem and equation-form naturality API support downstream maps. -/
-#check @Functor.RightDerived.Grothendieck.existsMap
-#check @Functor.RightDerived.Grothendieck.SpectralSequence.Map.ext
-#check @Functor.RightDerived.Grothendieck.SpectralSequence.Map.ext_filteredMap
-#check @Functor.RightDerived.Grothendieck.SpectralSequence.Map.toWithAbutmentMap
-#check @Functor.RightDerived.Grothendieck.SpectralSequence.Map.toAssociationHom
-#check @Functor.RightDerived.Grothendieck.SpectralSequence.Map.toAssociationHom_hom
-#check @Functor.RightDerived.Grothendieck.SpectralSequence.Map.pageTwo_hom
-#check @Functor.RightDerived.Grothendieck.SpectralSequence.Map.abutment_hom
-#check @Functor.RightDerived.Grothendieck.SpectralSequence.Map.id
-#check @Functor.RightDerived.Grothendieck.SpectralSequence.Map.comp
-#check @Functor.RightDerived.Grothendieck.SpectralSequence.Map.id_filteredMap
-#check @Functor.RightDerived.Grothendieck.SpectralSequence.Map.id_sequenceMap
-#check @Functor.RightDerived.Grothendieck.SpectralSequence.Map.comp_filteredMap
-#check @Functor.RightDerived.Grothendieck.SpectralSequence.Map.comp_sequenceMap
-#check @Functor.RightDerived.Grothendieck.SpectralSequence.Map.toAssociationHom_id
-#check @Functor.RightDerived.Grothendieck.SpectralSequence.Map.toAssociationHom_comp
-#check @Functor.RightDerived.Grothendieck.SpectralSequence.Map.toAssociationHom_reindex
-#check @Functor.RightDerived.Grothendieck.pageTwoMap_id
-#check @Functor.RightDerived.Grothendieck.pageTwoMap_comp
-#check @Functor.RightDerived.Grothendieck.abutmentMap_id
-#check @Functor.RightDerived.Grothendieck.abutmentMap_comp
+

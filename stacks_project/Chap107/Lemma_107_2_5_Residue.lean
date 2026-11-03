@@ -20,18 +20,6 @@ open scoped Bicategory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicStack.FieldValuedPoint.restrict :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    (x0 : AlgebraicGeometry.AlgebraicStack.FieldValuedPoint X)
-    (l : Type u) [Field l] [Algebra x0.K l],
-    AlgebraicGeometry.AlgebraicStack.FieldValuedPoint X)
-
-#check (AlgebraicGeometry.AlgebraicStack.FieldValuedPoint.restrictFactorization :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    (x0 : AlgebraicGeometry.AlgebraicStack.FieldValuedPoint X)
-    (l : Type u) [Field l] [Algebra x0.K l],
-    AlgebraicGeometry.AlgebraicStack.FieldValuedPoint.Factorization (x0.restrict l) x0)
-
 #check (AlgebraicGeometry.CompleteLocalSAlgebra.Hom.InducesResidueExtension :
   ∀ {S : Scheme.{u}} {A A' : CompleteLocalSAlgebra S}
     (φ : CompleteLocalSAlgebra.Hom A' A)

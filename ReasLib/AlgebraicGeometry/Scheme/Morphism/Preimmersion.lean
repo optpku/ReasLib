@@ -24,9 +24,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- An explicit preimmersion certificate determines the canonical monomorphism property. -/
-@[stacks 01L9 "preimmersion implies monomorphism"]
-theorem IsPreimmersion.mono {X Y : Scheme.{u}} {f : X ⟶ Y}
-    (h : IsPreimmersion f) : Mono f := sorry
-
 end AlgebraicGeometry

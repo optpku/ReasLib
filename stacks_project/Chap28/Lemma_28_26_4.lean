@@ -24,9 +24,4 @@ universe u
 
 /- Lemma 28.26.4: if `U` is affine and `s` is a global section of an invertible
 `𝒪_X`-module `L`, then `U ⊓ X_s` is affine. -/
-@[stacks 01PV] #check
-  (AlgebraicGeometry.IsAffineOpen.inf_sectionNonvanishingOpen :
-    ∀ {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
-      (hU : AlgebraicGeometry.IsAffineOpen U) (L : X.Modules)
-      [hL : AlgebraicGeometry.Scheme.Modules.Invertible L] (s : Γ(L, ⊤)),
-      AlgebraicGeometry.IsAffineOpen (U ⊓ hL.sectionNonvanishingOpen s))
+

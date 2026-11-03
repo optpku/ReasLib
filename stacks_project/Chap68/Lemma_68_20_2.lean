@@ -35,20 +35,5 @@ Here `|X|` is `Points X`, an irreducible closed subset is
 `T : IrreducibleCloseds (Points X)`, the generic point is `IsGenericPoint ξ T`,
 `codim(T, |X|)` is `Order.coheight T`, and the dimension of the local ring is
 `localRingDimAt`. -/
-@[stacks 0ED1] #check (AlgebraicGeometry.AlgebraicSpace.localRingDimAt_eq_coheight :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X]
-    (T : IrreducibleCloseds (Points X)) (ξ : Points X), IsGenericPoint ξ T →
-    localRingDimAt ξ = Order.coheight T)
-
-#check (AlgebraicGeometry.AlgebraicSpace.localRingDimAt_genericPoint_eq_coheight :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X]
-    (T : IrreducibleCloseds (Points X)),
-    localRingDimAt T.isIrreducible.genericPoint = Order.coheight T)
-
-#check (AlgebraicGeometry.AlgebraicSpace.localRingDimAt_eq_coheight_mk :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X] {T : Set (Points X)}
-    (hT_irred : IsIrreducible T) (hT_closed : IsClosed T) (ξ : Points X),
-    IsGenericPoint ξ T →
-    localRingDimAt ξ = Order.coheight (IrreducibleCloseds.mk T hT_irred hT_closed))
 
 end AlgebraicGeometry.AlgebraicSpace

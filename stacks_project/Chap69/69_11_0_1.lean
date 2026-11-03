@@ -22,7 +22,6 @@ universe u
 
 variable {S : Scheme.{u}} {X X' Y Y' : AlgebraicSpace S}
 variable (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
-variable (ℱ : X.Modules) [ℱ.IsQuasicoherent]
 
 /- 69.11.0.1: over a scheme `S`, a morphism `f : X ⟶ Y` of algebraic spaces, a
 quasi-coherent `𝒪_X`-module `ℱ`, and a morphism `g : Y' ⟶ Y`, the fibre product
@@ -31,10 +30,5 @@ and the diagram records `ℱ' = (g')^* ℱ` together with the derived pushforwar
 `Rf'_* ℱ'` and `Rf_* ℱ`. -/
 @[stacks 073J] #check (CategoryTheory.IsPullback g' f' f g : Prop)
 
-#check (Modules.pullback :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → Y.Modules ⥤ X.Modules)
-#check (Modules.pushforward :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → X.Modules ⥤ Y.Modules)
 #check CategoryTheory.Functor.rightDerived
 
-#check ((Modules.pullback g').obj ℱ : X'.Modules)

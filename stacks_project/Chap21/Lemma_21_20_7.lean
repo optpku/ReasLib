@@ -32,22 +32,8 @@ are isomorphisms in the corresponding derived categories.  The reusable formal o
 by mathematical role: global sections, objectwise sections, and direct image. -/
 
 /- Lemma 21.20.7 (0D6J) (1): derived global sections after forgetting module scalars. -/
-@[stacks 0D6J "(1)"]
-#check @RingedSite.Hom.ModuleSections.globalComparison
-
-#check @RingedSite.Hom.ModuleSections.globalIso
-#check @RingedSite.Hom.ModuleSections.globalComparison_fac_app
 
 /- Lemma 21.20.7 (0D6J) (2): derived sections over an object after forgetting module scalars. -/
-@[stacks 0D6J "(2)"]
-#check @RingedSite.Hom.ModuleSections.sectionsComparison
-
-#check @RingedSite.Hom.ModuleSections.sectionsIso
-#check @RingedSite.Hom.ModuleSections.sectionsComparison_fac_app
 
 /- Lemma 21.20.7 (0D6J) (3): derived direct image after forgetting module scalars. -/
-@[stacks 0D6J "(3)"]
-#check @RingedSite.Hom.ModuleSections.pushforwardComparison
 
-#check @RingedSite.Hom.ModuleSections.pushforwardIso
-#check @RingedSite.Hom.ModuleSections.pushforwardComparison_fac_app

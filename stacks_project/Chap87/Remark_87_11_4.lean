@@ -37,25 +37,5 @@ formal algebraic space charts `(sheafOfPoints 𝒮 S).obj Xᵢ` whose maps into
 `(sheafOfPoints 𝒮 S).obj X` is a formal algebraic space. Thus EGA formal
 schemes are equivalent to a full subcategory of formal algebraic spaces, not
 to all of them. -/
-@[stacks 0AIR] #check
-  (AlgebraicGeometry.FormalScheme.formalAlgebraicSpaceOfPoints_toEssImage_isEquivalence :
-    ∀ (𝒮 : ChosenBigFppfSite.{u, v}) (S : 𝒮.carrier)
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-    (hS : IsTerminal (𝒮.toScheme.obj S))
-    (h𝒮 : Scheme.IsSmallBoundClosed
-      (fun T : Scheme.{u} ↦ ∃ U : 𝒮.carrier, Nonempty (T ≅ 𝒮.toScheme.obj U))),
-    (formalAlgebraicSpaceOfPoints 𝒮 S hS h𝒮).toEssImage.IsEquivalence)
-
-#check (AlgebraicGeometry.FormalScheme.isFormalAlgebraicSpace_sheafOfPoints :
-    ∀ (𝒮 : ChosenBigFppfSite.{u, v}) (S : 𝒮.carrier)
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-    (hS : IsTerminal (𝒮.toScheme.obj S))
-    (h𝒮 : Scheme.IsSmallBoundClosed
-      (fun T : Scheme.{u} ↦ ∃ U : 𝒮.carrier, Nonempty (T ≅ 𝒮.toScheme.obj U)))
-    (X : FormalScheme.{u})
-    (hsize : ∃ T : 𝒮.carrier, X.size ≤ (𝒮.toScheme.obj T).size),
-    IsFormalAlgebraicSpace ((sheafOfPoints 𝒮 S).obj X))
 
 end AlgebraicGeometry.FormalScheme

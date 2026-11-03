@@ -35,18 +35,4 @@ universe u v
 
 namespace ModuleCat.BoundedAbove
 
-/-- Bounded-above tensoring with a fixed module admits a total left derived functor. -/
-@[stacks 064G "bounded-above fixed-factor derived tensor existence"]
-theorem tensorRight_hasLeftDerived
-    {R : Type u} [CommRing R] (M : ModuleCat R) :
-    (tensorRight M).toBoundedAboveDerived.HasLeftDerivedFunctor
-      (HomotopyCategory.Minus.quasiIso (ModuleCat R)) := sorry
-
-/-- Bounded-above extension of scalars admits a total left derived functor. -/
-@[stacks 064H "bounded-above derived extension-of-scalars existence"]
-theorem extendScalars_hasLeftDerived
-    {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A] :
-    (ModuleCat.extendScalars (algebraMap R A)).toBoundedAboveDerived.HasLeftDerivedFunctor
-      (HomotopyCategory.Minus.quasiIso (ModuleCat R)) := sorry
-
 end ModuleCat.BoundedAbove

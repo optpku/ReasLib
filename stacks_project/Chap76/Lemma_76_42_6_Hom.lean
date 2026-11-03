@@ -20,12 +20,3 @@ open AlgebraicGeometry.AlgebraicSpace.Modules.IdealPowerCohomology
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.CoherentCompletion.homMap_bijective :
-  ∀ {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {X : AlgebraicSpace (Spec (CommRingCat.of A))}
-    [FiniteType (SchemeRealization.toBase X)] [Separated (SchemeRealization.toBase X)],
-    ∀ (ℱ 𝒢 : Coh X),
-      ClosedSubset.ProperOver (SchemeRealization.toBase X)
-        (closedSupport ℱ.obj ⊓ closedSupport 𝒢.obj) →
-      Function.Bijective (fun f : ℱ ⟶ 𝒢 ↦
-        (CoherentCompletion.functor (pullbackIdeal I (SchemeRealization.toBase X))).map f))

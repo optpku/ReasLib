@@ -39,27 +39,5 @@ variable {ι : Type u} [Finite ι]
 variable (f : ι → R) {t n : ℕ}
 variable (h_t : 1 ≤ t) (h_tn : t ≤ n)
 
-@[stacks 0GZ7 "derived factorization through a powered Koszul ground tensor"]
-#check (KoszulComplex.Derived.existsFactorization f h_t h_tn :
-  ∃ (N : ℕ) (hN : n < N)
-    (α : KoszulComplex.Derived.stage f (h_tn.trans hN.le) ⟶
-      KoszulComplex.Derived.tensor f t hN.le),
-    α ≫ KoszulComplex.Derived.multiplication f h_tn hN.le =
-      KoszulComplex.Derived.transition f h_tn hN.le)
-
 end
-#check @KoszulComplex.Derived.Factorization
-#check @KoszulComplex.Derived.nonemptyFactorization
 
-#check @KoszulComplex.Derived.powDGA
-#check @KoszulComplex.Derived.powDGAHom
-#check @KoszulComplex.Derived.stage
-#check @KoszulComplex.Derived.restrictedStage
-#check @KoszulComplex.Derived.tensor
-#check @KoszulComplex.Derived.tensorDGA
-#check @KoszulComplex.Derived.transition
-#check @KoszulComplex.Derived.multiplication
-#check @KoszulComplex.Derived.multiplicationMap
-#check @KoszulComplex.Derived.tensorDGAIso
-#check @KoszulComplex.Derived.multiplicationMap_eq
-#check @KoszulComplex.powTensorMul

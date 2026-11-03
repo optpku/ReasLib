@@ -24,11 +24,4 @@ universe u
 
 namespace CommRingCat
 
-/-- A smooth morphism of commutative rings is finitely presentable as a
-morphism in `CommRingCat`. -/
-theorem isFinitelyPresentable_hom_of_smooth
-    {X Y : CommRingCat.{u}} (f : X ⟶ Y)
-    (hf : (RingHom.toMorphismProperty RingHom.Smooth) f) :
-    CategoryTheory.MorphismProperty.isFinitelyPresentable CommRingCat f := sorry
-
 end CommRingCat

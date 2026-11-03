@@ -34,25 +34,9 @@ def IsIsoOnStrictHenselizations (φ : R →+* S) [IsLocalHom φ] : Prop :=
 
 namespace IsIsoOnStrictHenselizations
 
-/-- A compatible local comparison of strict henselizations is bijective when the base map
-induces isomorphisms on strict henselizations. -/
-theorem bijective {φ : R →+* S} [IsLocalHom φ]
-    (hφ : φ.IsIsoOnStrictHenselizations)
-    {Rsh : Type u} {Ssh : Type v}
-    [CommRing Rsh] [Algebra R Rsh] [IsStrictHenselizationOf R Rsh]
-    [CommRing Ssh] [Algebra S Ssh] [IsStrictHenselizationOf S Ssh]
-    (comparison : Rsh →+* Ssh) (hcomparisonLocal : IsLocalHom comparison)
-    (hcomparison : comparison.comp (algebraMap R Rsh) =
-      (algebraMap S Ssh).comp φ) : Function.Bijective comparison := sorry
-
 end IsIsoOnStrictHenselizations
 
 namespace WeaklyEtale
-
-/-- A local ring homomorphism is weakly étale exactly when it induces isomorphisms on
-strict henselizations. -/
-theorem iff_isIsoOnStrictHenselizations (φ : R →+* S) [IsLocalHom φ] :
-    φ.WeaklyEtale ↔ φ.IsIsoOnStrictHenselizations := sorry
 
 end WeaklyEtale
 

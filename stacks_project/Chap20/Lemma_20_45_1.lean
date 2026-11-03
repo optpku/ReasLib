@@ -24,25 +24,4 @@ The reusable owner keeps the direct-versus-iterated restriction transport explic
 morphism types.
 -/
 
-@[stacks 08DG "Lemma 20.45.1 (1): existence of a two-open derived gluing"]
-#check @TwoOpen.existsObj
-
-@[stacks 08DG "Lemma 20.45.1 (2): extension of compatible local morphisms"]
-#check @TwoOpen.existsHom
-
-@[stacks 08DG "two-open overlap restriction isomorphism"]
-#check @TwoOpen.overlapIso
-@[stacks 08DG "two-open derived gluing datum"]
-#check @TwoOpen.IsGluing
-@[stacks 08DG "two-open gluing commutative square"]
-#check @TwoOpen.IsGluing.commSq
-@[stacks 08DG "two-open gluing object"]
-#check @TwoOpen.IsGluing.w
-@[stacks 08DG "two-open morphism compatibility"]
-#check @TwoOpen.Compatible
-@[stacks 08DG "two-open compatible morphism square"]
-#check @TwoOpen.Compatible.commSq
-@[stacks 08DG "two-open compatible morphism"]
-#check @TwoOpen.Compatible.w
-
 end

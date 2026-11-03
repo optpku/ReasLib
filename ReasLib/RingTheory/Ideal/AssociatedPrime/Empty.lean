@@ -37,12 +37,6 @@ namespace associatedPrimes
 variable {R : Type u} [CommSemiring R] [IsNoetherianRing R]
 variable {M : Type v} [AddCommMonoid M] [Module R M]
 
-/-- Over a Noetherian commutative semiring, the associated-prime set is empty exactly when the
-module is subsingleton. -/
-@[stacks 0587 "associated primes detect the zero module"]
-theorem eq_empty_iff_subsingleton :
-    associatedPrimes R M = ∅ ↔ Subsingleton M := sorry
-
 end associatedPrimes
 
 namespace associatedPrimesOfModule
@@ -50,23 +44,6 @@ namespace associatedPrimesOfModule
 variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- A subsingleton module has no exact-annihilator associated primes.  No Noetherian hypothesis
-is needed in this direction. -/
-@[stacks 0587 "exact associated primes of the zero module"]
-theorem eq_empty_of_subsingleton [Subsingleton M] :
-    associatedPrimesOfModule R M = ∅ := sorry
-
 variable [IsNoetherianRing R]
-
-/-- A nontrivial module over a Noetherian ring has an exact-annihilator associated prime. -/
-@[stacks 0587 "existence of an exact associated prime"]
-theorem nonempty [Nontrivial M] :
-    (associatedPrimesOfModule R M).Nonempty := sorry
-
-/-- The exact-annihilator associated-prime set of a module over a Noetherian ring is empty
-exactly when the module is subsingleton. -/
-@[stacks 0587 "exact associated primes detect the zero module"]
-theorem eq_empty_iff_subsingleton :
-    associatedPrimesOfModule R M = ∅ ↔ Subsingleton M := sorry
 
 end associatedPrimesOfModule

@@ -59,38 +59,6 @@ def HasTermwiseCompletedConstantModel
             Module.Projective (AdicCompletion I Λ) M ∧
               Nonempty (P.obj.X n ≅ constantAdicCompletionSheaf J I M)
 
-/-- Unfolding `HasTermwiseCompletedConstantModel` recovers a bounded termwise
-completed-constant witness. -/
-theorem hasTermwiseCompletedConstantModel_iff
-    (K : DerivedCategory (Sheaf J (ModuleCat.{w} Λ))) :
-    HasTermwiseCompletedConstantModel J I K ↔
-      ∃ P : CochainComplex.Bounded (Sheaf J (ModuleCat.{w} Λ)),
-        ∃ _ : DerivedCategory.Q.obj P.obj ≅ K,
-          ∀ n : ℤ,
-            ∃ M : ModuleCat.{w} (AdicCompletion I Λ),
-              Module.Finite (AdicCompletion I Λ) M ∧
-                Module.Projective (AdicCompletion I Λ) M ∧
-                  Nonempty (P.obj.X n ≅ constantAdicCompletionSheaf J I M) :=
-  sorry
-
-/-- Termwise completed-constant models transport along derived isomorphisms. -/
-theorem hasTermwiseCompletedConstantModel_of_iso
-    {K L : DerivedCategory (Sheaf J (ModuleCat.{w} Λ))}
-    (e : K ≅ L) (h : HasTermwiseCompletedConstantModel J I K) :
-    HasTermwiseCompletedConstantModel J I L :=
-  sorry
-
-/-- The completed constant complex of a bounded finite projective `Λ^∧`-complex,
-with constant differentials, is a termwise completed-constant model. This is
-`Q` of `constantAdicCompletionComplex`, i.e. the same derived object as
-`ofConstantAdicCompletionComplex`. -/
-theorem hasTermwiseCompletedConstantModel_of_constantAdicCompletionComplex
-    (M : CochainComplex (ModuleCat.{w} (AdicCompletion I Λ)) ℤ)
-    [M.IsBoundedFiniteProjective] :
-    HasTermwiseCompletedConstantModel J I
-      (DerivedCategory.Q.obj ((constantAdicCompletionComplex J I).obj M)) :=
-  sorry
-
 end Derived
 
 end AlgebraicGeometry.Scheme.ProEt

@@ -22,5 +22,3 @@ open CategoryTheory
 
 universe u
 
-#check (AlgebraicGeometry.Scheme.Hom.cotangentComplex :
-  ∀ {X Y : AlgebraicGeometry.Scheme.{u}}, (X ⟶ Y) → CochainComplex X.Modules ℤ)

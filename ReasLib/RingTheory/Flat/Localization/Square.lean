@@ -45,33 +45,9 @@ variable [IsScalarTower R S M]
 
 namespace Module.Flat.LocalizationSquare
 
-/-- Lemma 10.100.1 (1): flatness ascends across a localized tensor-product square. -/
-@[stacks 00MQ "(1), module flatness ascent"]
-theorem baseChange (hM : Module.Flat R M) :
-    Module.Flat R' (S' ⊗[S] M) := sorry
-
-/-- Lemma 10.100.1 (2): flatness descends across a localized tensor-product square when its
-vertical target map is a local homomorphism of local rings and the base change is flat. -/
-@[stacks 00MQ "(2), module flatness descent"]
-theorem descend [IsLocalRing S] [IsLocalRing S'] [IsLocalHom (algebraMap S S')]
-    (hM : Module.Flat R' (S' ⊗[S] M)) (hbase : (algebraMap R R').Flat) :
-    Module.Flat R M := sorry
-
 end Module.Flat.LocalizationSquare
 
 namespace RingHom.Flat.LocalizationSquare
-
-/-- Lemma 10.100.1 (3): algebra flatness ascends across a localized tensor-product square. -/
-@[stacks 00MQ "(3), algebra flatness ascent"]
-theorem baseChange (hsource : (algebraMap R S).Flat) :
-    (algebraMap R' S').Flat := sorry
-
-/-- Lemma 10.100.1 (4): algebra flatness descends across a localized tensor-product square when
-its vertical target map is a local homomorphism of local rings and the base change is flat. -/
-@[stacks 00MQ "(4), algebra flatness descent"]
-theorem descend [IsLocalRing S] [IsLocalRing S'] [IsLocalHom (algebraMap S S')]
-    (htarget : (algebraMap R' S').Flat) (hbase : (algebraMap R R').Flat) :
-    (algebraMap R S).Flat := sorry
 
 end RingHom.Flat.LocalizationSquare
 

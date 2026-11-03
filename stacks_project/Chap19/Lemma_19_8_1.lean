@@ -29,9 +29,4 @@ variable (𝒥 : Sheaf J AddCommGrpCat.{max u v z}) [Injective 𝒥]
 
 /- Lemma 19.8.1: `ℱ ↦ Hom_Ab(ℱ, 𝒥)`, with its `𝒪`-action by precomposition,
 is exact for the injective abelian sheaf fixed in the preceding construction. -/
-@[stacks 01DR] #check
-  (AbelianDual.exact 𝒪 𝒥 :
-    exactFunctor
-      (ringedSiteModuleCategory.{u, v, max u v z, w} J 𝒪)ᵒᵖ
-      (ringedSiteModuleCategory.{u, v, max u v z, w} J 𝒪)
-      (AbelianDual.functor 𝒪 𝒥))
+

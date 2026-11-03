@@ -27,16 +27,4 @@ noncomputable section
 
 namespace AlgebraicGeometry.GroupoidScheme.QCoh
 
-/-- If the source and target morphisms of a groupoid scheme are flat, its category of
-equivariant quasi-coherent modules is abelian. -/
-@[reducible]
-def abelian {S : Scheme.{u}} (G : GroupoidScheme S)
-    [Flat G.s.left] [Flat G.t.left] : Abelian G.QCoh where
-  toPreadditive := preadditive G
-  toIsNormalMonoCategory := sorry
-  toIsNormalEpiCategory := sorry
-  has_finite_products := sorry
-  has_kernels := sorry
-  has_cokernels := sorry
-
 end AlgebraicGeometry.GroupoidScheme.QCoh

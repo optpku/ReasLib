@@ -18,5 +18,4 @@ import StacksCheckRecall
 @[expose] public section
 
 /- Lemma 15.50.15, tag `0AH3`: a henselization along an ideal of a G-ring is again a G-ring. -/
-@[stacks 0AH3]
-#check @IsPairHenselization.isGRing
+

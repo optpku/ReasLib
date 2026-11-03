@@ -37,36 +37,6 @@ namespace StackOver.Sets.TwoFibreProduct
 
 variable (J : GrothendieckTopology C)
 
-/-- The ambient setoid-stack two-fibre-product pseudofunctor on bundled cospans of stacks in
-sets. -/
-@[stacks 0434 "ambient set-stack two-fibre-product pseudofunctor"]
-noncomputable def ambientPseudofunctor :
-    Pseudofunctor
-      (Bicategory.Cospan
-        (StackOver.Sets.{u, v, max w (max u (max v vB)), max v vB} J))
-      (StackOver.Setoids.{u, v, max w (max u (max v vB)), max v vB} J) :=
-  (Bicategory.Cospan.map
-      (StackOver.Sets.forget J).toPseudofunctor).comp
-    (StackOver.Setoids.TwoFibreProduct.pseudofunctor J)
-
-/-- Every ambient two-fibre-product object has a discrete projection. This is the sole
-Sets-specific closure input to the full-subbicategory lift. -/
-@[stacks 0434 "set-stack two-fibre-product closure witness"]
-theorem ambientPseudofunctor.isFiberedInSets
-    (S : Bicategory.Cospan
-      (StackOver.Sets.{u, v, max w (max u (max v vB)), max v vB} J)) :
-    IsStack.InSets.objectProperty J ((ambientPseudofunctor J).obj S) := sorry
-
-/-- The canonical bundled-cospan two-fibre-product pseudofunctor on stacks in sets. -/
-@[stacks 0434 "set-stack two-fibre-product pseudofunctor"]
-noncomputable def pseudofunctor :
-    Pseudofunctor
-      (Bicategory.Cospan
-        (StackOver.Sets.{u, v, max w (max u (max v vB)), max v vB} J))
-      (StackOver.Sets.{u, v, max w (max u (max v vB)), max v vB} J) :=
-  ObjectProperty.FullSubbicategory.liftPseudofunctor
-    (ambientPseudofunctor J) (ambientPseudofunctor.isFiberedInSets J)
-
 end StackOver.Sets.TwoFibreProduct
 
 end CategoryTheory

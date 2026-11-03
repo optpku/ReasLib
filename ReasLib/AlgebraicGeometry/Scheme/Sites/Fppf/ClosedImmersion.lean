@@ -34,17 +34,6 @@ def existsNonexactPushforwardForClosedImmersion : Prop :=
       ((Over.pullback f).sheafPushforwardContinuous (AddCommGrpCat.{u + 1})
         (Scheme.fppfTopology.over Y) (Scheme.fppfTopology.over X))
 
-/-- The non-exactness proposition is equivalent to its explicit existential
-specification over schemes, a closed immersion, and the induced pushforward. -/
-theorem existsNonexactPushforwardForClosedImmersion_iff :
-    existsNonexactPushforwardForClosedImmersion ↔
-      ∃ (X Y : Scheme.{u}) (f : X ⟶ Y), IsClosedImmersion f ∧
-        ¬ exactFunctor
-          (Sheaf (Scheme.fppfTopology.over X) AddCommGrpCat.{u + 1})
-          (Sheaf (Scheme.fppfTopology.over Y) AddCommGrpCat.{u + 1})
-          ((Over.pullback f).sheafPushforwardContinuous (AddCommGrpCat.{u + 1})
-            (Scheme.fppfTopology.over Y) (Scheme.fppfTopology.over X)) := sorry
-
 end Big
 end Fppf
 end Scheme

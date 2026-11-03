@@ -63,40 +63,10 @@ def pr {S : Scheme.{u}} {X Y T : AlgebraicSpace S} {f : X ⟶ Y}
     (p : FinitePart f T) : p.Z.X ⟶ T :=
   p.Z.ι ≫ pullback.fst p.a f
 
-/-- The restricted projection is the open inclusion followed by `pr₀`. -/
-theorem pr_eq {S : Scheme.{u}} {X Y T : AlgebraicSpace S} {f : X ⟶ Y}
-    (p : FinitePart f T) : p.pr = p.Z.ι ≫ pullback.fst p.a f :=
-  sorry
-
-/-- A finite-part pair consists of an open immersion into `T ×_Y X` whose
-restricted first projection is finite. -/
-theorem spec {S : Scheme.{u}} {X Y T : AlgebraicSpace S} {f : X ⟶ Y}
-    (p : FinitePart f T) : IsOpenImmersion p.Z.ι ∧ IsFinite p.pr :=
-  sorry
-
 /-- The type of finite-part pairs for a scheme `T` over `S`, recovered as an
 algebraic space via `ofOver`. -/
 abbrev over {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (T : Over S) :=
   FinitePart f (ofOver T)
-
-/-- Base change of a pair `(a, Z)` along `h : T' ⟶ T`, sending `a` to `h ≫ a`
-and `Z` to the inverse image `(h × id_X)⁻¹(Z)`. -/
-def map {S : Scheme.{u}} {X Y T T' : AlgebraicSpace S} {f : X ⟶ Y}
-    (p : FinitePart f T) (h : T' ⟶ T) : FinitePart f T' where
-  a := h ≫ p.a
-  Z :=
-    { X := pullback p.Z.ι (overBaseChange h p.a f)
-      ι := pullback.snd p.Z.ι (overBaseChange h p.a f)
-      isOpenImmersion :=
-        IsOpenImmersion.pullback_snd p.Z.isOpenImmersion (overBaseChange h p.a f) }
-  finite_pr := sorry
-
-/-- For a separated morphism, the open inclusion of a finite-part pair is a closed
-immersion. -/
-theorem closedImmersion {S : Scheme.{u}} {X Y T : AlgebraicSpace S}
-    {f : X ⟶ Y} [Separated f] (p : FinitePart f T) :
-    IsClosedImmersion p.Z.ι :=
-  sorry
 
 end FinitePart
 

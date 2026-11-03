@@ -28,8 +28,4 @@ namespace AlgebraicGeometry.RingedSpace.GradedSections
 
 variable {X : RingedSpace.{u}}
 
-/-- The natural internal degree-`n` subgroup of the tensor-power section ring of `L`. -/
-abbrev grading (L : X.Modules) (n : ℕ) : AddSubgroup (ring L) :=
-  DirectSum.InternalGrading.summand (degree L) n
-
 end AlgebraicGeometry.RingedSpace.GradedSections

@@ -29,20 +29,4 @@ namespace CategoryTheory.Generator.HasSubobjectExtension
 variable {C : Type u} [Category.{v} C] [Abelian C] [IsGrothendieckAbelian.{w} C]
 variable {U I : C}
 
-/-- For a separator in a Grothendieck abelian category, subobject extension is equivalent to the
-right lifting property against all monomorphisms. -/
-theorem iff_rlp_monomorphisms_zero (hU : IsSeparator U) :
-    Generator.HasSubobjectExtension U I ↔
-      (monomorphisms C).rlp (0 : I ⟶ 0) := sorry
-
-/-- Extension from all subobjects of a separator implies injectivity. -/
-theorem to_injective (h : Generator.HasSubobjectExtension U I) (hU : IsSeparator U) :
-    Injective I := sorry
-
-/-- Lemma 19.11.6: an object is injective exactly when maps from subobjects of a separator extend
-to the separator. -/
-@[stacks 079G "injectivity tested on generator subobjects"]
-theorem injective_iff (hU : IsSeparator U) :
-    Injective I ↔ Generator.HasSubobjectExtension U I := sorry
-
 end CategoryTheory.Generator.HasSubobjectExtension

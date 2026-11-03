@@ -36,20 +36,6 @@ noncomputable abbrev isTerminal_app {A : Type w} [Category A] {J : GrothendieckT
     IsTerminal (F.obj.obj (op U)) :=
   F.isTerminalOfBotCover U hU
 
-/-- A type-valued sheaf has a unique section over a sheaf-theoretically empty object. -/
-theorem uniqueSections {J : GrothendieckTopology C} {U : C}
-    (hU : J.IsSheafTheoreticallyEmpty U) (F : Sheaf J (Type w)) :
-    Nonempty (Unique (F.obj.obj (op U))) := sorry
-
-/-- Type-valued sheaves have unique sections on sheaf-theoretically empty objects. -/
-instance hasUniqueSectionsOn {J : GrothendieckTopology C} (F : Sheaf J (Type w)) :
-    Presheaf.HasUniqueSectionsOn F.obj J.IsSheafTheoreticallyEmpty := sorry
-
-/-- An abelian-group-valued sheaf has a unique section over a sheaf-theoretically empty object. -/
-theorem uniqueAddCommGrpSections {J : GrothendieckTopology C} {U : C}
-    (hU : J.IsSheafTheoreticallyEmpty U) (F : Sheaf J AddCommGrpCat.{w}) :
-    Nonempty (Unique (F.obj.obj (op U))) := sorry
-
 end IsSheafTheoreticallyEmpty
 
 end CategoryTheory.GrothendieckTopology

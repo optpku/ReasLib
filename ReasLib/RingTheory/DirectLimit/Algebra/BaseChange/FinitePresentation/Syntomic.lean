@@ -36,14 +36,4 @@ variable [DirectedSystem R (fun i j h ↦ (f i j h : R i →+* R j))]
 
 local notation "R∞" => Ring.DirectLimit R (fun i j h ↦ (f i j h : R i →+* R j))
 
-/-- Stacks tag `0C33` (2): syntomicity of the base change of a finitely
-presented algebra map to a directed colimit is witnessed at one stage. -/
-@[stacks 0C33 "syntomic algebra-map descent"]
-theorem exists_stage
-    {B C : Type x} [CommRing B] [CommRing C] [Algebra A B] [Algebra A C]
-    (φ : B →ₐ[A] C)
-    (hfinitePresentation : φ.FinitePresentation)
-    (hsyntomic : (Algebra.TensorProduct.map φ (AlgHom.id A R∞)).toRingHom.Syntomic) :
-    ∃ i : I, (Algebra.TensorProduct.map φ (AlgHom.id A (R i))).toRingHom.Syntomic := sorry
-
 end Ring.DirectLimit.Algebra.BaseChange.FinitePresentation.Syntomic

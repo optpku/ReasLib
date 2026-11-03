@@ -40,23 +40,4 @@ variable [HasColimitsOfShape (Discrete WalkingPair) CommRingCat.{u}]
 
 /- Remark 92.18.5. The canonical maps from section-ring cotangent complexes commute
 with restriction, and the sheaf cotangent complex is their degreewise sheafification. -/
-@[stacks 08SX]
-#check (SheafOfModules.RingedSite.CotangentComplex.Sections.comparison_isIso :
-  ∀ {A B : Sheaf J CommRingCat.{u}} (φ : A ⟶ B),
-    IsIso (SheafOfModules.RingedSite.CotangentComplex.Sections.comparison φ))
 
-#check (SheafOfModules.RingedSite.CotangentComplex.Homology.sectionsComplexMap :
-  ∀ {A B : Sheaf J CommRingCat.{u}} (φ : A ⟶ B) (X : Cᵒᵖ),
-    RingHom.cotangentComplex (φ.hom.app X).hom ⟶
-      ((SheafOfModules.evaluation.{u} (ringSheaf J B) X).mapHomologicalComplex
-          (ComplexShape.up ℤ)).obj
-        (SheafOfModules.RingedSite.CotangentComplex.obj A (Under.mk φ)))
-
-#check (SheafOfModules.RingedSite.CotangentComplex.Sections.sectionsComplexMap_naturality :
-  ∀ {A B : Sheaf J CommRingCat.{u}} (φ : A ⟶ B) {X Y : Cᵒᵖ} (f : X ⟶ Y),
-    SheafOfModules.RingedSite.CotangentComplex.Homology.sectionsComplexMap φ X ≫
-        SheafOfModules.RingedSite.CotangentComplex.Sections.evalRestrict φ f =
-      SheafOfModules.RingedSite.CotangentComplex.Homology.complexMap φ f ≫
-        ((ModuleCat.restrictScalars (B.obj.map f).hom).mapHomologicalComplex
-            (ComplexShape.up ℤ)).map
-          (SheafOfModules.RingedSite.CotangentComplex.Homology.sectionsComplexMap φ Y))

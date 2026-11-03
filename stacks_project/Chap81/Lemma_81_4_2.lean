@@ -33,16 +33,5 @@ is an equivalence, and for each `i, j` the corresponding functor for
 `{Limits.pullback.snd f (Limits.pullback.fst (g i) (g j) ≫ g i)}` is an
 equivalence, then the functor from sheaves on the small étale site of `Y` to
 descent data for étale sheaves with respect to `{f}` is an equivalence. -/
-@[stacks 0GFT] #check
-  (AlgebraicGeometry.AlgebraicSpace.EtaleSheaf.descentIsEquivalenceOfBaseChangeOfEtaleCovering :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    {ι : Type u} {Yᵢ : ι → AlgebraicSpace S} (g : ∀ i, Yᵢ i ⟶ Y) [∀ i, Etale (g i)]
-    (h_cover : (⋃ i, Set.range (Points.map (g i))) = Set.univ)
-    (h_i : ∀ i, (pseudofunctor.toDescentData
-      (fun _ : PUnit ↦ Limits.pullback.snd f (g i))).IsEquivalence)
-    (h_ij : ∀ i j, (pseudofunctor.toDescentData
-      (fun _ : PUnit ↦ Limits.pullback.snd f
-        (Limits.pullback.fst (g i) (g j) ≫ g i))).IsEquivalence),
-    (pseudofunctor.toDescentData (fun _ : PUnit ↦ f)).IsEquivalence)
 
 end AlgebraicGeometry.AlgebraicSpace.EtaleSheaf

@@ -37,10 +37,4 @@ namespace CategoryTheory.Functor
 variable {A : Type u₁} [Category.{v₁} A]
 variable {B : Type u₂} [Category.{v₂} B]
 
-/-- Companion to Definition 4.2.17 (001J): a functor is an equivalence exactly when it admits a
-quasi-inverse with unit and counit natural isomorphisms. -/
-theorem isEquivalence_iff_exists_quasiInverse (F : A ⥤ B) :
-    F.IsEquivalence ↔
-      ∃ G : B ⥤ A, Nonempty (𝟭 A ≅ F ⋙ G) ∧ Nonempty (G ⋙ F ≅ 𝟭 B) := sorry
-
 end CategoryTheory.Functor

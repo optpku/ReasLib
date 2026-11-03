@@ -56,28 +56,4 @@ def chosenTripleOverlap [HasPullbacks C]
     (T.chosenOverlap I I') (T.chosenOverlap I' I'') (T.chosenOverlap I I'')
     (T.chosenMiddleOverlap I I' I'') outerLift
 
-/-- The threefold chosen-overlap type for three cover arrows is nonempty. -/
-theorem chosenTripleOverlapNonempty [HasPullbacks C]
-    (T : J.Cover U) (I I' I'' : T.Arrow) :
-    Nonempty
-      (ChosenPullback₃ (T.chosenOverlap I I') (T.chosenOverlap I' I'')
-        (T.chosenOverlap I I'')) := sorry
-
-/-- The image chosen overlap of two cover arrows under a pullback-preserving functor. -/
-noncomputable def imageChosenOverlap [HasPullbacks C]
-    (T : J.Cover U) (u : C ⥤ D) [PreservesLimitsOfShape WalkingCospan u]
-    (I I' : T.Arrow) : ChosenPullback (u.map I.f) (u.map I'.f) :=
-  ChosenPullback.map u (T.chosenOverlap I I')
-
-/-- The image chosen threefold overlap of cover arrows under a pullback-preserving functor. -/
-noncomputable def imageChosenTripleOverlap [HasPullbacks C]
-    (T : J.Cover U) (u : C ⥤ D) [PreservesLimitsOfShape WalkingCospan u]
-    (I I' I'' : T.Arrow)
-    (outerLift : ChosenPullback₃.MiddleLift
-      (T.chosenOverlap I I') (T.chosenOverlap I' I'') (T.chosenOverlap I I'')
-      (T.chosenMiddleOverlap I I' I'')) :
-    ChosenPullback₃ (T.imageChosenOverlap u I I') (T.imageChosenOverlap u I' I'')
-      (T.imageChosenOverlap u I I'') :=
-  ChosenPullback₃.map u (T.chosenTripleOverlap I I' I'' outerLift)
-
 end CategoryTheory.GrothendieckTopology.Cover

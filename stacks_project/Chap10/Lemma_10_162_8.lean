@@ -21,5 +21,4 @@ Nagata API.
 -/
 
 -- Lemma 10.162.8, tag `032W`: a Noetherian complete local ring is Nagata.
-@[stacks 032W]
-#check @IsCompleteLocalRing.nagataRing
+

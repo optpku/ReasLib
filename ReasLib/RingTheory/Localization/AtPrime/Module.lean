@@ -38,13 +38,6 @@ noncomputable def mapEquiv (p : Ideal R) [p.IsPrime] (e : M ≃ₗ[R] N) :
     LocalizedModule.AtPrime p M ≃ₗ[R] LocalizedModule.AtPrime p N :=
   (LocalizedModule.mapEquiv p.primeCompl e).restrictScalars R
 
-/-- The prime-localized equivalence sends a canonical numerator to the localized image of that
-numerator. -/
-@[simp, stacks 0523 "prime-localized linear equivalence on generators"]
-theorem mapEquiv_apply_mk (p : Ideal R) [p.IsPrime] (e : M ≃ₗ[R] N) (m : M) :
-    mapEquiv p e (LocalizedModule.mkLinearMap p.primeCompl M m) =
-      LocalizedModule.mkLinearMap p.primeCompl N (e m) := sorry
-
 end LocalizedModule.AtPrime
 
 namespace Ideal.AtPrime
@@ -58,12 +51,5 @@ noncomputable abbrev mapEquiv (p : Ideal R) [p.IsPrime] (I : Ideal R) :
     LocalizedModule.AtPrime p I ≃ₗ[R]
       Ideal.map (algebraMap R (Localization.AtPrime p)) I :=
   Ideal.localizationMapEquiv p.primeCompl I
-
-/-- The prime-localized ideal comparison sends a canonical numerator to its mapped ideal
-generator. -/
-@[simp, stacks 0523 "prime-localized ideal comparison on generators"]
-theorem mapEquiv_apply_mk (p : Ideal R) [p.IsPrime] (I : Ideal R) (x : I) :
-    mapEquiv p I (LocalizedModule.mkLinearMap p.primeCompl I x) =
-      Algebra.idealMap I (S := Localization.AtPrime p) x := sorry
 
 end Ideal.AtPrime

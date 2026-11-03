@@ -19,12 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupAlgebraicSpace.Classifying
 
-/-- For a flat locally finitely presented group algebraic space, the canonical
-comparison from fppf torsors to principal homogeneous spaces is an equivalence. -/
-instance toPrincipal_isEquivalence {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupAlgebraicSpace B) [AlgebraicSpace.Flat G.X.hom]
-    [AlgebraicSpace.LocallyOfFinitePresentation G.X.hom] :
-    CategoryTheory.BasedFunctor.IsEquivalence
-      (GroupAlgebraicSpace.toPrincipalBasedFunctor G) := sorry
-
 end AlgebraicGeometry.GroupAlgebraicSpace.Classifying

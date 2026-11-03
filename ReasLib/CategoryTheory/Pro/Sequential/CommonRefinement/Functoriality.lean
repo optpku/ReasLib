@@ -29,8 +29,4 @@ variable {C : Type uC} [Category.{vC} C]
 variable {D : Type uD} [Category.{vD} D]
 variable {X Y : ℕᵒᵖ ⥤ C}
 
-/-- Common-refinement equivalence of sequential representatives is preserved by postcomposition. -/
-theorem map {r s : Pro.SequentialHom X Y} (h : Equivalent r s) (F : C ⥤ D) :
-    Equivalent (r.map F) (s.map F) := sorry
-
 end CategoryTheory.Pro.SequentialHom.Equivalent

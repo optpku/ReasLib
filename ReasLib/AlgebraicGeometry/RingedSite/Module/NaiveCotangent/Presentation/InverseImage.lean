@@ -84,44 +84,6 @@ noncomputable def adjoint (f : O₁ ⟶ O₂) :
     (FreeAlgebra.Presentation.generators (Under.mk f))
     (generatorAdjoint (J := J) (K := K) F f)).right
 
-/-- On bracket generators, the adjoint-side presentation map is the map used in its free-algebra
-construction. -/
-theorem adjoint_generator (f : O₁ ⟶ O₂) :
-    FreeAlgebra.Presentation.generator O₁ (Under.mk f) ≫
-        (sheafForget J).map (adjoint (J := J) (K := K) F f) =
-      generatorAdjoint (J := J) (K := K) F f := sorry
-
-/-- The adjoint-side presentation map is compatible with the coefficient morphisms. -/
-theorem adjoint_base (f : O₁ ⟶ O₂) :
-    FreeAlgebra.Presentation.base O₁ (Under.mk f) ≫
-        adjoint (J := J) (K := K) F f =
-      ringUnit (J := J) (K := K) F O₁ ≫
-        (F.sheafPushforwardContinuous CommRingCat.{u} J K).map
-          (FreeAlgebra.Presentation.base
-            ((ringPullback (J := J) (K := K) F).obj O₁)
-            (inverseImageUnder (J := J) (K := K) F f)) := sorry
-
-/-- The adjoint-side presentation map commutes with evaluation to the presented ring sheaf. -/
-theorem adjoint_target (f : O₁ ⟶ O₂) :
-    adjoint (J := J) (K := K) F f ≫
-        (F.sheafPushforwardContinuous CommRingCat.{u} J K).map
-          (FreeAlgebra.Presentation.map
-            ((ringPullback (J := J) (K := K) F).obj O₁)
-            (inverseImageUnder (J := J) (K := K) F f)) =
-      FreeAlgebra.Presentation.map O₁ (Under.mk f) ≫
-        ringUnit (J := J) (K := K) F O₂ := sorry
-
-/-- The adjoint-side presentation map and inverse-image unit form a commutative evaluation
-square. -/
-theorem adjoint_square (f : O₁ ⟶ O₂) :
-    CommSq (adjoint (J := J) (K := K) F f)
-      (FreeAlgebra.Presentation.map O₁ (Under.mk f))
-      ((F.sheafPushforwardContinuous CommRingCat.{u} J K).map
-        (FreeAlgebra.Presentation.map
-          ((ringPullback (J := J) (K := K) F).obj O₁)
-          (inverseImageUnder (J := J) (K := K) F f)))
-      (ringUnit (J := J) (K := K) F O₂) := ⟨adjoint_target F f⟩
-
 /-- The canonical comparison from the inverse image of the original polynomial presentation to
 the canonical polynomial presentation of the inverse-image ring map. -/
 @[stacks 08TM "polynomial-presentation comparison"]
@@ -133,24 +95,6 @@ noncomputable def comparison (f : O₁ ⟶ O₂) :
         (inverseImageUnder (J := J) (K := K) F f) :=
   ((F.sheafAdjunctionContinuous CommRingCat.{u} J K).homEquiv _ _).symm
     (adjoint (J := J) (K := K) F f)
-
-/-- The presentation comparison commutes with the coefficient morphisms. -/
-theorem comparison_base (f : O₁ ⟶ O₂) :
-    (ringPullback (J := J) (K := K) F).map
-          (FreeAlgebra.Presentation.base O₁ (Under.mk f)) ≫
-        comparison (J := J) (K := K) F f =
-      FreeAlgebra.Presentation.base
-        ((ringPullback (J := J) (K := K) F).obj O₁)
-        (inverseImageUnder (J := J) (K := K) F f) := sorry
-
-/-- The presentation comparison commutes with evaluation to the presented ring sheaves. -/
-theorem comparison_target (f : O₁ ⟶ O₂) :
-    comparison (J := J) (K := K) F f ≫
-        FreeAlgebra.Presentation.map
-          ((ringPullback (J := J) (K := K) F).obj O₁)
-          (inverseImageUnder (J := J) (K := K) F f) =
-      (ringPullback (J := J) (K := K) F).map
-        (FreeAlgebra.Presentation.map O₁ (Under.mk f)) := sorry
 
 /-- The inverse-image generator map obtained by transporting the original bracket map
 through inverse image of the underlying sheaves of sets. -/
@@ -177,32 +121,6 @@ bracket inclusion, with coefficients given by the pulled-back base map. -/
       (FreeAlgebra.Presentation.base O₁ (Under.mk f))))
     (FreeAlgebra.Presentation.generators (inverseImageUnder (J := J) (K := K) F f))
     (inverseGenerator (J := J) (K := K) F f)).right
-
-/-- The reverse polynomial comparison respects the coefficient map and evaluation. -/
-theorem comparisonInv_laws [RepresentablyFlat F] (f : O₁ ⟶ O₂) :
-    FreeAlgebra.Presentation.base
-        ((ringPullback (J := J) (K := K) F).obj O₁)
-        (inverseImageUnder (J := J) (K := K) F f) ≫ comparisonInv (J := J) (K := K) F f =
-      (ringPullback (J := J) (K := K) F).map
-        (FreeAlgebra.Presentation.base O₁ (Under.mk f)) ∧
-    comparisonInv (J := J) (K := K) F f ≫ (ringPullback (J := J) (K := K) F).map
-        (FreeAlgebra.Presentation.map O₁ (Under.mk f)) =
-      FreeAlgebra.Presentation.map
-        ((ringPullback (J := J) (K := K) F).obj O₁)
-        (inverseImageUnder (J := J) (K := K) F f) := sorry
-
-/-- The polynomial comparison followed by its reverse is the identity. -/
-theorem comparison_hom_inv_id [RepresentablyFlat F] (f : O₁ ⟶ O₂) :
-    comparison (J := J) (K := K) F f ≫ comparisonInv (J := J) (K := K) F f = 𝟙 _ := sorry
-
-/-- The reverse polynomial comparison followed by the comparison is the identity. -/
-theorem comparison_inv_hom_id [RepresentablyFlat F] (f : O₁ ⟶ O₂) :
-    comparisonInv (J := J) (K := K) F f ≫ comparison (J := J) (K := K) F f = 𝟙 _ := sorry
-
-/-- A representably flat inverse image identifies the two canonical polynomial presentations. -/
-instance comparison_isIso [RepresentablyFlat F] (f : O₁ ⟶ O₂) :
-    IsIso (comparison (J := J) (K := K) F f) :=
-  ⟨⟨comparisonInv (J := J) (K := K) F f, comparison_hom_inv_id (J := J) (K := K) F f, comparison_inv_hom_id (J := J) (K := K) F f⟩⟩
 
 /-- Transposing the presentation comparison recovers its explicit adjoint-side map. -/
 @[simp]

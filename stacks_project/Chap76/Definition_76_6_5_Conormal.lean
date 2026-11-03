@@ -19,4 +19,3 @@ universe u
 
 variable {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsImmersion i]
 
-#check (AlgebraicGeometry.AlgebraicSpace.ConormalAlgebra.total i : Z.QcAlgebraUnder)

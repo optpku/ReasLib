@@ -44,21 +44,6 @@ abbrev moduleSectionsEvaluationFunctor
     RingedSpace.Modules X ⥤ ModuleCat (sectionsRingOnOpen X U) :=
   SheafOfModules.evaluation (RingedSpace.ringCatSheaf X) (op U)
 
-/-- Evaluation of `𝒪_X`-modules on an open subset is additive. -/
-instance moduleSectionsEvaluation_additive (X : RingedSpace.{u}) (U : Opens X.carrier) :
-    (moduleSectionsEvaluationFunctor X U).Additive := sorry
-
-/-- Evaluation of `𝒪_X`-modules on an open subset preserves monomorphisms. -/
-instance moduleSectionsEvaluation_preservesMonomorphisms
-    (X : RingedSpace.{u}) (U : Opens X.carrier) :
-    (moduleSectionsEvaluationFunctor X U).PreservesMonomorphisms := sorry
-
-/-- Evaluation of module sheaves on an open subset preserves finite limits.  This is the
-domain-abbreviation bridge to `SheafOfModules.Finite.evaluationPreservesFiniteLimits`. -/
-noncomputable instance moduleSectionsEvaluation_preservesFiniteLimits
-    (X : RingedSpace.{u}) (U : Opens X.carrier) :
-    PreservesFiniteLimits (moduleSectionsEvaluationFunctor X U) := sorry
-
 /-- Evaluation on an open subset, after forgetting its section-module structure. -/
 abbrev moduleSectionsAsAbelianFunctor (X : RingedSpace.{u}) (U : Opens X.carrier) :
     X.Modules ⥤ AddCommGrpCat.{u} :=
@@ -122,16 +107,6 @@ noncomputable abbrev moduleGlobalSectionsModule
     (M : X.Modules) : Module R (M.val.obj (op (⊤ : Opens X.carrier))) :=
   moduleSectionsModuleOnOpen R X ⊤ M
 
-/-- The abelian-group-valued sections functor on an open subset is additive. -/
-instance moduleSectionsAsAbelianFunctor_additive (X : RingedSpace.{u}) (U : Opens X.carrier) :
-    (moduleSectionsAsAbelianFunctor X U).Additive := sorry
-
-/-- Evaluation of module sheaves on an open subset preserves zero morphisms. -/
-instance moduleSectionsEvaluation_preservesZeroMorphisms
-    (X : RingedSpace.{u}) (U : Opens X.carrier) :
-    (SheafOfModules.evaluation (RingedSpace.ringCatSheaf X) (op U)).PreservesZeroMorphisms :=
-  sorry
-
 /-- The map `Γ(V, 𝒪_Y) → Γ(f⁻¹(V), 𝒪_X)` induced by a morphism of ringed spaces. -/
 abbrev sectionsMapOnOpen (f : X ⟶ Y) (V : Opens Y.carrier) :
     sectionsRingOnOpen Y V ⟶ sectionsRingOnOpen X (preimageOpen f V) :=
@@ -146,7 +121,6 @@ abbrev moduleSectionsRestrictionFunctor (f : X ⟶ Y) (V : Opens Y.carrier) :
 section
 
 variable (X : RingedSpace.{u}) (U : Opens X.carrier)
-
 
 end
 

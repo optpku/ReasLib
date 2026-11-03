@@ -33,7 +33,5 @@ list. -/
 
 /- Lemma 12.3.2 [00ZZ] (2): factorization through a fixed zero object is owned by the reusable
 zero-object bridge. -/
-@[stacks 00ZZ]
-#check @IsZero.factors_through_iff_eq_zero
 
 end CategoryTheory.Limits

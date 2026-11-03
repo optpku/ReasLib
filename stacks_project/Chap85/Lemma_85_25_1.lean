@@ -26,13 +26,6 @@ universe u
 
 variable {U : SimplicialObject LCCat.{u}} {X : LCCat.{u}}
 variable (a : U ⟶ (SimplicialObject.const LCCat.{u}).obj X)
-variable [HasWeakSheafify (qcTopology.over X) (Type u)]
-variable [HasSheafify (sliceTotalTopology qcTopology U) (Type u)]
-variable [∀ P : (Opens X.obj)ᵒᵖ ⥤ Type u, (opensOver X).op.HasLeftKanExtension P]
-variable [∀ P : (zariskiSite (forgetToTop.obj U))ᵒᵖ ⥤ Type u,
-  (qcOpensOverTotal U).op.HasLeftKanExtension P]
-variable [∀ P : (sliceTotalSite U)ᵒᵖ ⥤ Type u,
-  (sliceForget U a).op.HasPointwiseRightKanExtension P]
 
 /- Lemma 85.25.1
 Let `U` be a simplicial object of `LCCat` and let `a : U ⟶ X` be an
@@ -43,7 +36,4 @@ whose right vertical arrow `a` is the Lemma 85.2.8 Zariski augmentation
 `augmentationMorphism (toTopCatAugmentation a)`, and whose horizontal arrows are
 `h = qcOpensOverTotalTopos` presented by `V ↦ V / U_n` and
 `h₋₁ = opensOverQcTopos` presented by `V ↦ V / X`. -/
-@[stacks 0DAF] #check (LCCat.qcOpensOver_inverseImage_comp a :
-    Nonempty
-      ((augmentationMorphism (toTopCatAugmentation a))⁻¹ ⋙ (qcOpensOverTotalTopos U)⁻¹ ≅
-        (opensOverQcTopos X)⁻¹ ⋙ (sliceAugmentationTopos qcTopology U a)⁻¹))
+

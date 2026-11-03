@@ -39,14 +39,4 @@ variable {X : TopCat.{u}}
 abbrev presheaf (A : X → Type v) : X.Presheaf TopCat.{max u v} :=
   X.presheafToTypes A ⋙ TopCat.discrete
 
-/-- After forgetting topology, the sectionwise-discrete presheaf is a sheaf of types. -/
-theorem underlying_isSheaf (A : X → Type v) :
-    TopCat.Presheaf.IsSheaf (presheaf A ⋙ CategoryTheory.forget TopCat) := sorry
-
-/-- On an infinite discrete space, a sectionwise-discrete presheaf with nontrivial fibers is not
-a sheaf of topological spaces. -/
-theorem not_isSheaf_of_infinite_discrete (A : X → Type v)
-    [DiscreteTopology X] [Infinite X] [∀ x, Nontrivial (A x)] :
-    ¬ (presheaf A).IsSheaf := sorry
-
 end TopCat.Presheaf.SectionwiseDiscrete

@@ -34,24 +34,10 @@ namespace CategoryTheory.ModuleCat
 
 variable {A B : Type u} [CommRing A] [CommRing B]
 
-/-- A finite flat resolution remains a finite flat resolution of the same length after extension
-along a flat ring homomorphism. -/
-@[stacks 066M "finite flat resolutions after flat scalar extension"]
-theorem HasFiniteFlatResolutionLengthLE.extendScalars
-    (f : A →+* B) (hf : f.Flat) {M : ModuleCat A} {d : ℕ}
-    (hM : HasFiniteFlatResolutionLengthLE M d) :
-    HasFiniteFlatResolutionLengthLE ((ModuleCat.extendScalars f).obj M) d := sorry
 /- Proof strategy: extend every term and differential of the finite resolution along `f`;
 flatness of `f` preserves exactness, while scalar extension carries flat modules to flat
 modules and leaves the length bound unchanged. -/
 
-/-- Lemma 15.67.14 (Stacks `066M`): scalar extension along a flat ring homomorphism preserves a
-module Tor-dimension bound. -/
-@[stacks 066M "module Tor dimension after flat scalar extension"]
-theorem HasTorDimensionLE.extendScalars
-    (f : A →+* B) (hf : f.Flat) {M : ModuleCat A} {d : ℕ}
-    (hM : HasTorDimensionLE (R := A) M d) :
-    HasTorDimensionLE (R := B) ((ModuleCat.extendScalars f).obj M) d := sorry
 /- Proof strategy: convert `hM` to a finite flat resolution, apply
 `HasFiniteFlatResolutionLengthLE.extendScalars`, and convert the resulting resolution back to
 the Tor-dimension predicate. -/

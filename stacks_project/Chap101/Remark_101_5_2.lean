@@ -25,7 +25,4 @@ satisfying `f(α) = id`. Multiplication
 `I_{X/Y} ×_X I_{X/Y} ⟶ I_{X/Y}` is given on objects by
 `((x, α), (x', α'), β) ↦ (x, α ∘ β⁻¹ ∘ α' ∘ β)`, and the unit
 `X ⟶ I_{X/Y}` is `x ↦ (x, id_x)`. -/
-@[stacks 050R] #check (AlgebraicGeometry.AlgebraicStack.RelativeInertia.instGrpObj :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y),
-    GrpObj (AlgebraicGeometry.AlgebraicStack.RelativeInertia.asHomotopy f))
+

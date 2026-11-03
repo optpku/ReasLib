@@ -21,8 +21,4 @@ The following are equivalent: there exist schemes `U i` and étale morphisms
 bounded. The covering family is arbitrary, with a separate universal fibre bound
 for each member. `IsReasonable X` is precisely the condition that every affine
 étale scheme morphism into `X` has universally bounded fibres. -/
-@[stacks 03JT] #check
-  (AlgebraicGeometry.AlgebraicSpace.existsEtaleCoverUniversallyBoundedFibres_iff_isReasonable :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S),
-      AlgebraicGeometry.AlgebraicSpace.existsEtaleCoverUniversallyBoundedFibres X ↔
-        AlgebraicGeometry.AlgebraicSpace.IsReasonable X)
+

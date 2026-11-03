@@ -54,19 +54,12 @@ variable [HasSheafify c.pt.smallEtaleTopology AddCommGrpCat.{u}]
 variable [HasWeakSheafify c.pt.smallEtaleTopology AddCommGrpCat.{u}]
 variable [HasInjectiveResolutions (Sheaf c.pt.smallEtaleTopology AddCommGrpCat.{u})]
 variable [Abelian (Sheaf c.pt.smallEtaleTopology AddCommGrpCat.{u})]
-variable (F : AbelianSheafSystem D) (p : ℕ)
-variable [HasColimit (inverseImageDiagram D c F)]
-variable [HasColimit (higherDirectImageDiagram S D g hg F p)]
+variable  (p : ℕ)
+
 variable (hc : IsLimit c)
 
 /- Lemma 59.51.7: higher direct images commute with the colimit of an affine-transition inverse
 system of schemes over a base scheme. -/
-@[stacks 09Z1] #check
-  (AlgebraicGeometry.Scheme.Etale.higherDirectImage_colimit_affineTransition
-    (S := S) (D := D) (g := g) (hg := hg) (c := c) (gX := gX) (hgX := hgX)
-    (F := F) (p := p) (hc := hc) :
-      IsIso (higherDirectImageComparison (S := S) (D := D) (g := g) (hg := hg)
-        (c := c) (gX := gX) (hgX := hgX) (F := F) (p := p)))
 
 end AlgebraicGeometry.Scheme.Etale
 

@@ -31,10 +31,4 @@ variable {J : GrothendieckTopology C} {K : GrothendieckTopology D}
 variable {F : C ⥤ D} {S : Sheaf J RingCat.{u}} {R : Sheaf K RingCat.{u}}
 variable [F.IsContinuous J K]
 
-/-- Pushforward of sheaves of modules along a continuous morphism of ring
-sheaves is additive. -/
-instance pushforward_additive
-    (phi : S ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R) :
-    (pushforward.{v} phi).Additive := sorry
-
 end SheafOfModules

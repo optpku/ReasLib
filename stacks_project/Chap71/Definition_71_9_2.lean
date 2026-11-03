@@ -21,12 +21,4 @@ universe u
 algebraic spaces over `S`. A relative effective Cartier divisor on `X/Y` is an
 effective Cartier divisor `D ⊂ X` such that `D ⟶ Y` is a flat morphism of
 algebraic spaces. -/
-@[stacks 0EPP] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsRelativeEffectiveCartierDivisor :
-    {S : Scheme.{u}} → {D X Y : AlgebraicSpace S} → (X ⟶ Y) → (D ⟶ X) → Prop)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.isRelativeEffectiveCartierDivisor_iff :
-    ∀ {S : Scheme.{u}} {D X Y : AlgebraicSpace S} (f : X ⟶ Y) (i : D ⟶ X),
-      IsRelativeEffectiveCartierDivisor f i ↔
-        IsEffectiveCartierDivisor i ∧ Flat (i ≫ f))

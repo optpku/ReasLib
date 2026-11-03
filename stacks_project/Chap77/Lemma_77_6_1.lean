@@ -33,26 +33,4 @@ locally of finite type over `S`. Let `ℱ` be a finite type, quasi-coherent
 `|X_s|`, then the closure meets `Ass_{X/S}(ℱ) ∩ |X_s|`.
 Here `Ass_{X/S}(ℱ)` is `relativeAssassin (SchemeRealization.toBase X) ℱ` and `|X_s|` is
 `Points.base ⁻¹' {s}`. -/
-@[stacks 0CW1]
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.relativeAssassin.exists_mem_fiber_of_specializes :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsDecent X] [LocallyOfFiniteType (SchemeRealization.toBase X)] (ℱ : X.Modules)
-    [ℱ.IsQuasicoherent] [ℱ.IsFiniteType] (s : S) {x' : Points X}
-    (hx' : x' ∈ relativeAssassin (SchemeRealization.toBase X) ℱ)
-    (hflat : ∀ z : Points X, Points.base z = s →
-      flatOverAt ℱ (SchemeRealization.toBase X) z)
-    (hmeets : ∃ t : Points X, Points.base t = s ∧ Specializes x' t),
-    ∃ x : Points X,
-      Points.base x = s ∧ x ∈ relativeAssassin (SchemeRealization.toBase X) ℱ ∧
-        Specializes x' x)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.relativeAssassin.exists_mem_fiber_of_closure_meets :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsDecent X] [LocallyOfFiniteType (SchemeRealization.toBase X)] (ℱ : X.Modules)
-    [ℱ.IsQuasicoherent] [ℱ.IsFiniteType] (s : S) {x' : Points X}
-    (hx' : x' ∈ relativeAssassin (SchemeRealization.toBase X) ℱ)
-    (hflat : ∀ z : Points X, Points.base z = s →
-      flatOverAt ℱ (SchemeRealization.toBase X) z)
-    (hmeets : (closure {x'} ∩ Points.base ⁻¹' {s}).Nonempty),
-    (closure {x'} ∩ relativeAssassin (SchemeRealization.toBase X) ℱ ∩
-      Points.base ⁻¹' {s}).Nonempty)

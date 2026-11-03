@@ -26,4 +26,4 @@ relation `~_R` on `U(k)` given by a field extension `K/k` and `r ∈ R(K)` with
 /- Definition 83.5.13 (2): a pre-relation `j : R ⟶ U ⨯ U` over `B` is a set-theoretic
 equivalence relation if `j` is universally injective and a set-theoretic
 pre-equivalence relation. -/
-@[stacks 0490] #check (AlgebraicGeometry.AlgebraicSpace.PreRelation.IsSetTheoreticEquivalence P : Prop)
+

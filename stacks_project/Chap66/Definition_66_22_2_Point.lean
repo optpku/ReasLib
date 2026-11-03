@@ -29,10 +29,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.GeometricPoint
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
 
-/-- The fiber of `toSmallEtalePoint xbar` at an étale scheme `U` over `X` is the type of
-scheme-over-`S` lifts of `xbar` through `U`. -/
-theorem toSmallEtalePoint_fiber_obj (xbar : GeometricPoint X) (U : smallEtaleSite X) :
-    (toSmallEtalePoint xbar).fiber.obj U = OverLift xbar U :=
-  rfl
-
 end AlgebraicGeometry.AlgebraicSpace.GeometricPoint

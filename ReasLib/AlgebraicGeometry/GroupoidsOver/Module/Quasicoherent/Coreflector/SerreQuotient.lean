@@ -21,13 +21,4 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}}
 
-/-- Parasitic objects of `LQCohFbc X` form a Serre class. -/
-instance LQCohFbc.parasitic_isSerreClass (X : GroupoidsOver S) [AlgebraicStack X] :
-    IsSerreClass (LQCohFbc.parasitic X) := sorry
-
-/-- The quasi-coherent coreflector is a localization at the morphisms that are
-isomorphisms modulo parasitic objects. -/
-instance LQCohFbc.toQCoh_isLocalization (X : GroupoidsOver S) [AlgebraicStack X] :
-    (LQCohFbc.toQCoh X).IsLocalization (LQCohFbc.parasitic X).isoModSerre := sorry
-
 end AlgebraicGeometry.GroupoidsOver

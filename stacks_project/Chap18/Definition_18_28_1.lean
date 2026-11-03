@@ -29,5 +29,4 @@ by it is exact.  Presheaves and sheaves of modules expose thin specializations o
 #check @PresheafOfModules.IsFlat
 
 /- Definition 18.28.1 (03ER): specialization to sheaves of modules on a ringed site. -/
-@[stacks 03ER "sheaves of modules"]
-#check @SheafOfModules.RingedSite.IsFlat
+

@@ -26,14 +26,6 @@ def SyntomicOnComplement {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
 namespace SyntomicOnComplement
 
-/-- Syntomicity on the complement of `V(I)` is equivalent to syntomicity of
-`R → S_g` for every `g ∈ I`. -/
-theorem iff_forall_away {R : Type u} {S : Type v} [CommRing R] [CommRing S]
-    (f : R →+* S) (I : Ideal S) :
-    f.SyntomicOnComplement I ↔
-      ∀ g ∈ I, ((algebraMap S (Localization.Away g)).comp f).Syntomic :=
-  sorry
-
 end SyntomicOnComplement
 
 end RingHom

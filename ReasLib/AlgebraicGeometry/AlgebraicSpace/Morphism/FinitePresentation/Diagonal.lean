@@ -29,21 +29,9 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace LocallyOfFinitePresentation
 
-/-- The relative diagonal of a locally of finite type morphism of algebraic
-spaces is locally of finite presentation. -/
-instance diagonal {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] :
-    LocallyOfFinitePresentation (pullback.diagonal f) := sorry
-
 end LocallyOfFinitePresentation
 
 namespace FinitePresentation
-
-/-- The relative diagonal of a quasi-separated locally of finite type morphism
-of algebraic spaces is of finite presentation. -/
-instance diagonal {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [QuasiSeparated f] [LocallyOfFiniteType f] :
-    FinitePresentation (pullback.diagonal f) := sorry
 
 end FinitePresentation
 

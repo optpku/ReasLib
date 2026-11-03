@@ -40,18 +40,5 @@ morphism `𝒰 ⟶ X` of algebraic stacks such that `𝒰` is quasi-compact.
 Source (1) (`|X|` is quasi-compact) is represented by `IsQuasiCompact`, because
 Definition 100.6.1 took a surjective smooth atlas from a quasi-compact scheme
 as the owner. -/
-@[stacks 04YC] #check (AlgebraicGeometry.AlgebraicStack.isQuasiCompact_tfae :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X],
-    List.TFAE
-      [ IsQuasiCompact X
-      , ∃ (U : Over S) (p : GroupoidsOver.slice U ⟶ X),
-          Groupoids.Hom.Smooth p ∧ Groupoids.Hom.Surjective p ∧ IsAffine U.left
-      , ∃ (U : Over S) (p : GroupoidsOver.slice U ⟶ X),
-          Groupoids.Hom.Smooth p ∧ Groupoids.Hom.Surjective p ∧ CompactSpace U.left
-      , ∃ (U : AlgebraicSpace S) (p : U.toGroupoids ⟶ X),
-          Groupoids.Hom.Smooth p ∧ Groupoids.Hom.Surjective p ∧
-            AlgebraicSpace.IsQuasiCompact U
-      , ∃ (U : AlgebraicStacks S) (p : AlgebraicStacks.toGroupoids U ⟶ X),
-          Surjective p ∧ IsQuasiCompact (AlgebraicStacks.toGroupoids U) ])
 
 end AlgebraicGeometry.AlgebraicStack

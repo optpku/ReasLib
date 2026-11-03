@@ -29,19 +29,4 @@ variable {A : Type u} {B : Type v} {M : Type w}
 variable [CommRing A] [Ring B] [Algebra A B]
 variable [AddCommGroup M] [Module A M] [Module B M] [IsScalarTower A B M]
 
-/-- One step of a composition series adds the base-ring length of its factor. -/
-@[stacks 02M0 "one composition-series step under restriction of scalars"]
-theorem stepLength_eq_add_factorLength
-    (s : CompositionSeries (Submodule B M)) (i : Fin s.length) :
-    Module.length A ((s i.succ).restrictScalars A) =
-      Module.length A ((s i.castSucc).restrictScalars A) +
-        Module.length A (factor s i) := sorry
-
-/-- The base-ring length of a module is the sum of the base-ring lengths of the factors in any
-composition series from `⊥` to `⊤`. -/
-@[stacks 02M0 "composition-series length under restriction of scalars"]
-theorem length_eq_sum_factorLength
-    (s : CompositionSeries (Submodule B M)) (h₀ : s.head = ⊥) (h₁ : s.last = ⊤) :
-    Module.length A M = ∑ i : Fin s.length, Module.length A (factor s i) := sorry
-
 end Module.CompositionSeries

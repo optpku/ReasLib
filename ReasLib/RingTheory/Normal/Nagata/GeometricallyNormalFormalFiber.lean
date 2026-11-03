@@ -25,13 +25,6 @@ universe u
 
 namespace NagataRing
 
-/-- Lemma 15.109.8 (1): a Noetherian local ring with geometrically normal formal fibers is
-Nagata. -/
-@[stacks 0C2E "Lemma 15.109.8 (1)"]
-theorem of_geometricallyNormalFormalFibers
-    (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    (hA : FieldAlgebraProperty.geometricallyNormal.HoldsOnFormalFibers A) :
-    NagataRing A := sorry
 -- Proof strategy: geometric normality implies geometric reducedness for every formal fiber;
 -- apply the canonical constructor `NagataRing.of_geometricallyReducedFormalFibers`.
 

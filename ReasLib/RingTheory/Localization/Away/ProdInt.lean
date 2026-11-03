@@ -26,26 +26,4 @@ def ideal : Ideal (ℤ × ℤ) :=
 def submonoid : Submonoid (ℤ × ℤ) :=
   Submonoid.powers idempotent
 
-/-- The element `idempotent` is idempotent. -/
-theorem isIdempotentElem_idempotent : IsIdempotentElem idempotent :=
-  sorry
-
-/-- The exhibited ideal is nonzero. -/
-theorem ideal_ne_bot : ideal ≠ ⊥ :=
-  sorry
-
-/-- The exhibited ideal is proper. -/
-theorem ideal_ne_top : ideal ≠ ⊤ :=
-  sorry
-
-/-- Localizing `ℤ × ℤ` away from `idempotent` is realized by the quotient by `ideal`. -/
-instance isLocalization_quotient : IsLocalization.Away idempotent ((ℤ × ℤ) ⧸ ideal) :=
-  IsLocalization.Away.quotient_of_isIdempotentElem isIdempotentElem_idempotent
-
-/-- The quotient by `ideal` is algebra-equivalent over `ℤ × ℤ` to localization away from
-`idempotent`. -/
-noncomputable def algEquiv :
-    ((ℤ × ℤ) ⧸ ideal) ≃ₐ[ℤ × ℤ] Localization.Away idempotent :=
-  IsLocalization.algEquiv (Submonoid.powers idempotent) _ _
-
 end Localization.ProdInt

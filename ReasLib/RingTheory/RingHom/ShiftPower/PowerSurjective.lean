@@ -25,10 +25,4 @@ namespace RingHom.ShiftPower
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
-/-- Shift-power generation implies the canonical positive-power-surjectivity property. -/
-@[stacks 09EF "shift-power generation is power-surjective"]
-theorem isPowerSurjective
-    (f : R →+* S) (hgen : IsGenerated f) :
-    f.IsPowerSurjective := sorry
-
 end RingHom.ShiftPower

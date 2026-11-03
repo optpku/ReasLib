@@ -36,10 +36,4 @@ noncomputable def toTypeSheaf (R : Sheaf J RingCat.{w}) :
     SheafOfModules.{z} R ⥤ Sheaf J (Type z) :=
   toSheaf R ⋙ sheafCompose J (CategoryTheory.forget AddCommGrpCat.{z})
 
-/-- Forgetting a sheaf of modules to its underlying type-valued sheaf reflects isomorphisms.
-Unlike the existing sheafification-leaf instance, this form does not impose a
-`WEqualsLocallyBijective` assumption on the site. -/
-instance toTypeSheaf_reflectsIsomorphisms (R : Sheaf J RingCat.{w}) :
-    (toTypeSheaf.{u, v, w, z} R).ReflectsIsomorphisms := sorry
-
 end SheafOfModules

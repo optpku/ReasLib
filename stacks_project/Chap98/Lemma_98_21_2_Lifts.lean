@@ -22,18 +22,3 @@ open AlgebraicGeometry.GroupoidsOver
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidsOver.trivialDeformationLift :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    {A : CommRingCat.{u}} {σA : Spec A ⟶ S}
-    (x : X.p.Fiber (Over.mk σA)) (M : ModuleCat.{u} A),
-    liftCat x (trivSqZeroHom A M) (trivSqZeroHom_comp σA M))
-
-#check (AlgebraicGeometry.GroupoidsOver.infTypeFunctor :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    {A : CommRingCat.{u}} {σA : Spec A ⟶ S}
-    (x : X.p.Fiber (Over.mk σA)), ModuleCat.{u} A ⥤ Type u)
-
-#check (AlgebraicGeometry.GroupoidsOver.tangentTypeFunctor :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    {A : CommRingCat.{u}} {σA : Spec A ⟶ S}
-    (x : X.p.Fiber (Over.mk σA)), ModuleCat.{u} A ⥤ Type (u + 1))

@@ -23,9 +23,6 @@ the second check exposes the corresponding canonical colimit instance.
 -/
 
 /- Lemma 10.39.3 (Tag 05UT), filtered colimit cocone. -/
-@[stacks 05UT]
-#check @ModuleCat.FilteredColimits.flat_of_isColimit
 
 /- Lemma 10.39.3 (Tag 05UT), canonical filtered colimit. -/
-@[stacks 05UT]
-#check @ModuleCat.FilteredColimits.flatColimit
+

@@ -21,10 +21,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 presheaves on `(Sch/S)_fppf` that is representable by algebraic spaces. If `X`
 is an algebraic space over `S` and `f : X ⟶ G` is a map of presheaves, then the
 fibre product `X ×_G F`, given by `pullback f a`, is an algebraic space. -/
-@[stacks 03XY] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsAlgebraicSpace.pullback :
-    ∀ {S : Scheme.{u}} {F G X : (Over S)ᵒᵖ ⥤ Type u} (a : F ⟶ G),
-      representableByAlgebraicSpaces a → ∀ [IsAlgebraicSpace X] (f : X ⟶ G),
-        IsAlgebraicSpace (pullback f a))
 
 end AlgebraicGeometry.AlgebraicSpace

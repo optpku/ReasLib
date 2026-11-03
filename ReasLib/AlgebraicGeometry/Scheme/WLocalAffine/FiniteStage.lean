@@ -41,10 +41,6 @@ noncomputable abbrev ring (E : Finset A) : Type u :=
 noncomputable abbrev scheme (E : Finset A) : Scheme.{u} :=
   ProductSpectrum.family fun p : VanishingPattern E ↦ componentRingCat p
 
-/-- The scheme `X_E` is definitionally `Spec` of the product ring `A_E`. -/
-theorem scheme_eq_spec (E : Finset A) :
-    scheme E = Spec (CommRingCat.of (ring E)) := sorry
-
 /-- The affine scheme `X_{E', E''}` of a single component localization. -/
 noncomputable abbrev componentScheme {E : Finset A} (p : VanishingPattern E) :
     Scheme.{u} :=
@@ -55,12 +51,6 @@ spectra `X_{E', E''}`. -/
 noncomputable def sigmaIso (E : Finset A) :
     (∐ fun p : VanishingPattern E ↦ componentScheme p) ≅ scheme E :=
   ProductSpectrum.sigmaSpecIso fun p ↦ componentRingCat p
-
-/-- Coproduct inclusions into `X_E` are the spectra of the product projections. -/
-theorem ι_comp_sigmaIso (E : Finset A) (p : VanishingPattern E) :
-    Sigma.ι (fun q : VanishingPattern E ↦ componentScheme q) p ≫ (sigmaIso E).hom =
-      Spec.map (CommRingCat.ofHom
-        (Pi.evalRingHom (fun q : VanishingPattern E ↦ componentAlgebra q) p)) := sorry
 
 /-- The scheme `X_E` is affine. -/
 instance instIsAffineScheme (E : Finset A) : IsAffine (scheme E) :=

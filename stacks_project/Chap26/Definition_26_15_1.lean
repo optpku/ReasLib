@@ -24,7 +24,6 @@ functor is the canonical predicate `Functor.IsRepresentable`. -/
 @[stacks 01JG] #check Functor.IsRepresentable.iff_exists_isRepresentedBy
 
 /- Same-universe Yoneda-isomorphism presentation, retained as a convenient bridge. -/
-#check isRepresentable_iff_exists_yoneda_obj_iso
 
 section Scheme
 
@@ -34,6 +33,5 @@ variable (F : Scheme.{u}ᵒᵖ ⥤ Type u)
 
 /- Source-facing specialization: the functor in Definition 26.15.1 is a presheaf on schemes. -/
 @[stacks 01JG] #check F.IsRepresentable
-@[stacks 01JG] #check isRepresentable_iff_exists_yoneda_obj_iso F
 
 end Scheme

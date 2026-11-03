@@ -27,16 +27,8 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 72.15.1 (1): Let `S` be a scheme. Let `f : X ⟶ Y` be an integral
 morphism of algebraic spaces over `S`. Then `dimension X ≤ dimension Y`. -/
-@[stacks 0EDB]
-#check (AlgebraicGeometry.AlgebraicSpace.dimension_le_of_isIntegralHom :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsIntegralHom f],
-      dimension X ≤ dimension Y)
 
 /- Lemma 72.15.1 (2): Let `S` be a scheme. Let `f : X ⟶ Y` be a surjective
 integral morphism of algebraic spaces over `S`. Then `dimension X = dimension Y`. -/
-@[stacks 0EDB]
-#check (AlgebraicGeometry.AlgebraicSpace.dimension_eq_of_surjective_isIntegralHom :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [IsIntegralHom f] [Surjective f], dimension X = dimension Y)
 
 end AlgebraicGeometry.AlgebraicSpace

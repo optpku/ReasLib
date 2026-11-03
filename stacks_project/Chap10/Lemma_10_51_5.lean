@@ -22,12 +22,7 @@ canonical Mathlib recall.
 @stack 00IQ
 -/
 
-@[stacks 00IQ "(1), prime-local companion"]
-#check @Ideal.iInf_pow_smul_localized_eq_bot_of_le
-
 /- Lemma 10.51.5 (1): the principal-open vanishing statement is owned directly by ReasLib. -/
-@[stacks 00IQ "(1), principal-open vanishing"]
-#check @Ideal.exists_notMem_iInf_pow_smul_localized_eq_bot
 
 /- Lemma 10.51.5 (2): if `I` is contained in the Jacobson radical of `R`, then the `I`-adic
 intersection `⋂ n, I^n M` is zero. This is exactly the canonical mathlib theorem

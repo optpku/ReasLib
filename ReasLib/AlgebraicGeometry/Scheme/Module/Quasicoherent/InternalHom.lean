@@ -27,11 +27,4 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
-/-- The internal Hom from a finitely presented module sheaf to a quasicoherent module sheaf is
-quasicoherent. -/
-@[instance]
-theorem isQuasicoherent_internalHom (ℱ 𝒢 : X.Modules)
-    [ℱ.IsFinitePresentation] [𝒢.IsQuasicoherent] :
-    (internalHom ℱ 𝒢).IsQuasicoherent := sorry
-
 end AlgebraicGeometry.Scheme.Modules

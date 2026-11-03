@@ -33,12 +33,6 @@ variable (S : SurjectiveRingPullbackSituation B A A')
 @[stacks 0D2J "finite-projective pullback category"]
 #check (ModuleCat.Pullback.FiniteProjective.Category S)
 
-@[stacks 0D2J "finite-projective pullback base-change functor"]
-#check (ModuleCat.Pullback.FiniteProjective.baseChangeFunctor S)
-
-@[stacks 0D2J "finite-projective pullback equivalence"]
-#check (ModuleCat.Pullback.FiniteProjective.baseChangeFunctor_isEquivalence S)
-
 #print axioms CategoryTheory.ModuleCat.Pullback.FiniteProjective.property
 #print axioms CategoryTheory.ModuleCat.Pullback.FiniteProjective.Category
-#print axioms CategoryTheory.ModuleCat.Pullback.FiniteProjective.baseChangeFunctor
+

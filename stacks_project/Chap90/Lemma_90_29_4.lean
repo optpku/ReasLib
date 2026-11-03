@@ -32,10 +32,7 @@ variable (Λ k l : Type u) [CommRing Λ] [IsNoetherianRing Λ]
   [Field k] [Algebra Λ k] [Module.Finite Λ k]
   [Field l] [Algebra Λ l] [Module.Finite Λ l]
   [Algebra k l] [IsScalarTower Λ k l] [Module.Finite k l]
-variable {F : Type v} [Category.{w} F] (p : F ⥤ ArtinianLocalAlgCat Λ k)
-variable [IsDeformationCategory p]
+variable {F : Type v} [Category.{w} F] 
+
 
 /- Lemma 90.29.4 -/
-@[stacks 07WC] #check
-  (ArtinianLocalAlgCat.residueChangeOver.bijective_infAutTensor Λ k l p :
-    Function.Bijective (ArtinianLocalAlgCat.residueChangeOver.infAutTensor Λ k l p))

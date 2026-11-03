@@ -27,14 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Separated
 
-/-- A morphism `g : X ⟶ Y` of algebraic spaces over a scheme is separated if
-`(j : U ⟶ X, f : V ⟶ X)` is an elementary distinguished square, both `j ≫ g` and
-`f ≫ g` are separated, and the canonical comparison `U ×_X V ⟶ U ×_Y V` is closed. -/
-@[stacks 0F45]
-theorem of_isElementaryDistinguishedSquare {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (g : X ⟶ Y) {U V : AlgebraicSpace S} (j : U ⟶ X) (f : V ⟶ X)
-    [IsElementaryDistinguishedSquare j f] [Separated (j ≫ g)] [Separated (f ≫ g)]
-    [Closed (pullback.mapDesc j f g)] : Separated g :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Separated

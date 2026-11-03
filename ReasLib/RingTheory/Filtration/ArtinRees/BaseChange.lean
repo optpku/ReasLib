@@ -32,23 +32,10 @@ variable [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
 
 namespace LinearMap.IsArtinReesBound
 
-/-- Flat extension of scalars preserves an Artin-Rees bound and its constant. -/
-theorem baseChange {f : M →ₗ[A] N} {I : Ideal A} {c : ℕ}
-    (hc : f.IsArtinReesBound I c) :
-    (f.baseChange B).IsArtinReesBound (I.map (algebraMap A B)) c := sorry
-
 section Source
 
 variable [hA : IsNoetherianRing A] [hB : IsNoetherianRing B]
 variable [hM : Module.Finite A M] [hN : Module.Finite A N]
-
-include hA hB hM hN in
-/-- Lemma 15.4.3: for a flat map of Noetherian rings and finite source and target modules, the
-same Artin-Rees constant works after base change. -/
-@[stacks 07VG]
-theorem baseChange_of_finite {f : M →ₗ[A] N} {I : Ideal A} {c : ℕ}
-    (hc : f.IsArtinReesBound I c) :
-    (f.baseChange B).IsArtinReesBound (I.map (algebraMap A B)) c := sorry
 
 end Source
 

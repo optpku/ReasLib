@@ -37,64 +37,7 @@ def fiberObj {U : C} (a : Over U) :
     (Over.forget U).Fiber a.left :=
   ⟨a, rfl⟩
 
-/-- The total-category value of the canonical slice fiber object is the original slice object. -/
-@[simp, stacks 0GWI "slice fiber object readout"]
-theorem fiberObj.val {U : C} (a : Over U) :
-    (fiberObj a).1 = a := sorry
-
-/-- A cartesian based functor sends the canonical arrow from a slice object to the identity slice
-to a strongly cartesian arrow over the slice structure map. -/
-@[stacks 0GWI "arbitrary-slice cartesian map"]
-theorem map.isStronglyCartesian (p : S ⥤ C) {U : C}
-    (F : CartesianBasedFunctor.Yoneda.hom p U) (a : Over U) :
-    p.IsStronglyCartesian a.hom
-      (F.toFunctor.map (Over.mkIdTerminal.from a)) := sorry
-
-/-- Evaluation on the canonical slice arrow, with codomain normalized to the neutral Yoneda
-evaluation object. -/
-@[stacks 0GWI "arbitrary-slice evaluation arrow"]
-noncomputable def evaluationHom (p : S ⥤ C) {U : C}
-    (F : CartesianBasedFunctor.Yoneda.hom p U) (a : Over U) :
-    ((F.fiberFunctor a.left).obj (fiberObj a)).1 ⟶
-      ((CartesianBasedFunctor.Yoneda.evaluation p U).obj F).1 :=
-  F.toFunctor.map (Over.mkIdTerminal.from a) ≫
-    eqToHom (CartesianBasedFunctor.Yoneda.evaluation.obj p U F).symm
-
 namespace evaluationHom
-
-/-- The codomain-normalized arbitrary-slice evaluation arrow remains strongly cartesian over the
-slice structure map. -/
-@[stacks 0GWI "arbitrary-slice evaluation cartesianness"]
-theorem isStronglyCartesian (p : S ⥤ C) {U : C}
-    (F : CartesianBasedFunctor.Yoneda.hom p U) (a : Over U) :
-    p.IsStronglyCartesian a.hom (evaluationHom p F a) := sorry
-
-/-- Undoing the codomain normalization recovers the image of the canonical slice arrow. -/
-@[reassoc]
-theorem comp_transport (p : S ⥤ C) {U : C}
-    (F : CartesianBasedFunctor.Yoneda.hom p U) (a : Over U) :
-    evaluationHom p F a ≫
-        eqToHom (CartesianBasedFunctor.Yoneda.evaluation.obj p U F) =
-      F.toFunctor.map (Over.mkIdTerminal.from a) := sorry
-
-/-- The codomain-normalized arbitrary-slice evaluation arrow is natural in the cartesian based
-functor. -/
-@[reassoc]
-theorem naturality (p : S ⥤ C) {U : C}
-    {F G : CartesianBasedFunctor.Yoneda.hom p U} (eta : F ⟶ G)
-    (a : Over U) :
-    (BasedNatTrans.fiberApp eta.hom a.left (fiberObj a)).1 ≫
-        evaluationHom p G a =
-      evaluationHom p F a ≫
-        ((CartesianBasedFunctor.Yoneda.evaluation p U).map eta).1 := sorry
-
-/-- Evaluation on canonical slice arrows is contravariantly compatible with restriction along a
-slice morphism. -/
-@[reassoc]
-theorem restrict (p : S ⥤ C) {U : C}
-    (F : CartesianBasedFunctor.Yoneda.hom p U) {a b : Over U}
-    (phi : a ⟶ b) :
-    F.toFunctor.map phi ≫ evaluationHom p F b = evaluationHom p F a := sorry
 
 end evaluationHom
 

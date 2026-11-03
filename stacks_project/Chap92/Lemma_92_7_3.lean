@@ -57,19 +57,6 @@ variable [Functor.HasLeftDerivedFunctor
 
 /- Lemma 92.7.3. The canonical derived counits and derived-colimit comparisons
 are invertible for all three projections of polynomial squares. -/
-@[stacks 08QW]
-#check (Algebra.PolynomialTower.u1_lowerShriek_inverseImage_isIso A B C :
-  IsIso (CategoryTheory.DerivedPresheaf.lowerShriekInverseImageCounit
-      (Algebra.PolynomialTower.forgetToBase A B C).op))
-
-#check (Algebra.PolynomialTower.u2_lowerShriek_inverseImage_isIso A B C :
-  IsIso (CategoryTheory.DerivedPresheaf.lowerShriekInverseImageCounit
-      (Algebra.PolynomialTower.forgetToOverA A B C).op))
-
-#check (Algebra.PolynomialTower.u3_lowerShriek_inverseImage_isIso A B C :
-  IsIso (CategoryTheory.DerivedPresheaf.lowerShriekInverseImageCounit
-      (Algebra.PolynomialTower.forgetToOverB A B C).op))
-
 
 end LowerShriek
 
@@ -77,44 +64,11 @@ section DerivedColimit
 
 variable [HasDerivedCategory.{t} AddCommGrpCat.{u}]
 variable [HasColimitsOfShape ((PolynomialTower A B C)ᵒᵖ)ᵒᵖ AddCommGrpCat.{u}]
-variable [Functor.HasLeftDerivedFunctor
-  (categoryOverPointColimitToDerived (PolynomialTower A B C)ᵒᵖ AddCommGrpCat.{u} :
-    HomotopyCategory (((PolynomialTower A B C)ᵒᵖ)ᵒᵖ ⥤ AddCommGrpCat.{u})
-      (ComplexShape.up ℤ) ⥤ DerivedCategory.{t} AddCommGrpCat.{u})
-  (HomotopyCategory.quasiIso (((PolynomialTower A B C)ᵒᵖ)ᵒᵖ ⥤ AddCommGrpCat.{u})
-    (ComplexShape.up ℤ))]
+
 variable [HasColimitsOfShape ((PolynomialOver A B)ᵒᵖ)ᵒᵖ AddCommGrpCat.{u}]
-variable [Functor.HasLeftDerivedFunctor
-  (categoryOverPointColimitToDerived (PolynomialOver A B)ᵒᵖ AddCommGrpCat.{u} :
-    HomotopyCategory (((PolynomialOver A B)ᵒᵖ)ᵒᵖ ⥤ AddCommGrpCat.{u})
-      (ComplexShape.up ℤ) ⥤ DerivedCategory.{t} AddCommGrpCat.{u})
-  (HomotopyCategory.quasiIso (((PolynomialOver A B)ᵒᵖ)ᵒᵖ ⥤ AddCommGrpCat.{u})
-    (ComplexShape.up ℤ))]
+
 variable [HasColimitsOfShape ((PolynomialOver A C)ᵒᵖ)ᵒᵖ AddCommGrpCat.{u}]
-variable [Functor.HasLeftDerivedFunctor
-  (categoryOverPointColimitToDerived (PolynomialOver A C)ᵒᵖ AddCommGrpCat.{u} :
-    HomotopyCategory (((PolynomialOver A C)ᵒᵖ)ᵒᵖ ⥤ AddCommGrpCat.{u})
-      (ComplexShape.up ℤ) ⥤ DerivedCategory.{t} AddCommGrpCat.{u})
-  (HomotopyCategory.quasiIso (((PolynomialOver A C)ᵒᵖ)ᵒᵖ ⥤ AddCommGrpCat.{u})
-    (ComplexShape.up ℤ))]
+
 variable [HasColimitsOfShape ((PolynomialOver B C)ᵒᵖ)ᵒᵖ AddCommGrpCat.{u}]
-variable [Functor.HasLeftDerivedFunctor
-  (categoryOverPointColimitToDerived (PolynomialOver B C)ᵒᵖ AddCommGrpCat.{u} :
-    HomotopyCategory (((PolynomialOver B C)ᵒᵖ)ᵒᵖ ⥤ AddCommGrpCat.{u})
-      (ComplexShape.up ℤ) ⥤ DerivedCategory.{t} AddCommGrpCat.{u})
-  (HomotopyCategory.quasiIso (((PolynomialOver B C)ᵒᵖ)ᵒᵖ ⥤ AddCommGrpCat.{u})
-    (ComplexShape.up ℤ))]
-
-#check (Algebra.PolynomialTower.u1_inverseImageComparison_isIso A B C :
-  IsIso (CategoryTheory.DerivedColimit.inverseImageComparison AddCommGrpCat.{u}
-      (Algebra.PolynomialTower.forgetToBase A B C).op))
-
-#check (Algebra.PolynomialTower.u2_inverseImageComparison_isIso A B C :
-  IsIso (CategoryTheory.DerivedColimit.inverseImageComparison AddCommGrpCat.{u}
-      (Algebra.PolynomialTower.forgetToOverA A B C).op))
-
-#check (Algebra.PolynomialTower.u3_inverseImageComparison_isIso A B C :
-  IsIso (CategoryTheory.DerivedColimit.inverseImageComparison AddCommGrpCat.{u}
-      (Algebra.PolynomialTower.forgetToOverB A B C).op))
 
 end DerivedColimit

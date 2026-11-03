@@ -18,5 +18,4 @@ variable [LocallyOfFiniteType f] [ℱ.IsQuasicoherent] [ℱ.IsFiniteType] (n : �
 
 /- Definition 38.20.10: `ℱ` is flat over `S` in dimensions at least `n` when the
 equivalent conditions of Lemma 38.20.9 hold. -/
-@[stacks 0CWG] #check
-  (AlgebraicGeometry.Scheme.Modules.flatOverInDimensionsGE ℱ f n : Prop)
+

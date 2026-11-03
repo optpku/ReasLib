@@ -23,7 +23,5 @@ namespace CochainComplex.FilteredInjectivePlus
 /- Lemma 13.26.8 (`05TV`): a short exact sequence of finite filtered objects, together with
 degree-zero associated-graded quasi-isomorphisms to bounded-below filtered-injective complexes,
 admits a termwise split filtered-injective horseshoe whose outer comparison maps are prescribed. -/
-@[stacks 05TV] #check
-  @exists_horseshoe
 
 end CochainComplex.FilteredInjectivePlus

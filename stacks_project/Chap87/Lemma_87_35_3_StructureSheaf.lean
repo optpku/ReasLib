@@ -26,10 +26,5 @@ open AlgebraicGeometry.FormalAlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.FormalAlgebraicSpace.IsStructureSheaf :
-  ∀ {S : Scheme.{u}} {X : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [AlgebraicGeometry.FormalAlgebraicSpace.Reduction X],
-    Sheaf (AlgebraicGeometry.FormalAlgebraicSpace.smallEtaleTopology X) RingCat.{u} → Prop)
-
 #check (AlgebraicGeometry.FormalAlgebraicSpace.stageLimitRing :
   ∀ {S : Scheme.{u}} {Λ : Type u} [Preorder Λ], (Λ ⥤ Over S) → RingCat.{u})

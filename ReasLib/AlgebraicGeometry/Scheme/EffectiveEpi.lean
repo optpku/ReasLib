@@ -24,11 +24,4 @@ universe u v
 
 namespace CategoryTheory.SemiRepresentableFamily.Over.IsUniversalEffectiveEpiFamily
 
-/-- A family of scheme morphisms is universally effective epimorphic if every base change
-to an affine scheme is effective epimorphic. -/
-theorem of_affine {X : Scheme.{u}} (K : Over.{v} X)
-    (h_affine : ∀ (Y : Scheme.{u}) [IsAffine Y] (f : Y ⟶ X),
-      IsEffectiveEpiFamily (K.baseChange f)) :
-    IsUniversalEffectiveEpiFamily K := sorry
-
 end CategoryTheory.SemiRepresentableFamily.Over.IsUniversalEffectiveEpiFamily

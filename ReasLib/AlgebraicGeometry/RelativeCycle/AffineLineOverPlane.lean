@@ -89,20 +89,6 @@ def fiberIso (k : Type u) [Field k] (s : base k) :
     𝔸(ULift.{u} (Fin 1); Spec ((base k).residueField s)) ≅ (hom k).fiber s :=
   (AffineSpace.isPullback_map ((base k).fromSpecResidueField s)).isoPullback
 
-/-- The comparison isomorphism identifies the fibre inclusion with the
-base-change map from the affine line over `κ(s)`. -/
-theorem fiberIso_spec (k : Type u) [Field k] (s : base k) :
-    (fiberIso k s).hom ≫ (hom k).fiberι s =
-      AffineSpace.map (ULift.{u} (Fin 1)) ((base k).fromSpecResidueField s) :=
-  sorry
-
-/-- The comparison isomorphism is a morphism over `Spec κ(s)`. -/
-theorem fiberIso_hom_over (k : Type u) [Field k] (s : base k) :
-    (fiberIso k s).hom ≫ (hom k).fiberToSpecResidueField s =
-      𝔸(ULift.{u} (Fin 1); Spec ((base k).residueField s)) ↘
-        Spec ((base k).residueField s) :=
-  sorry
-
 /-- The rational point of the affine line with the given coordinate. -/
 def affineLinePoint (K : Type u) [Field K] (c : K) :
     𝔸(ULift.{u} (Fin 1); Spec (.of K)) :=
@@ -123,91 +109,5 @@ def pointQ (k : Type u) [Field k] (s : base k) (h : evalY k s ≠ 0) :
   (fiberIso k s).hom
     (affineLinePoint _
       ((evalX k s + evalY k s ^ 2) * (Units.mk0 (evalY k s) h).val⁻¹))
-
-/-- The origin of the affine plane evaluates the `x`-coordinate to `0`. -/
-theorem evalX_origin (k : Type u) [Field k] : evalX k (origin k) = 0 := sorry
-
-/-- The origin of the affine plane evaluates the `y`-coordinate to `0`. -/
-theorem evalY_origin (k : Type u) [Field k] : evalY k (origin k) = 0 := sorry
-
-/-- The point `p` is zero-dimensional on the scheme-theoretic fibre. -/
-theorem pointP_fiberCycleDimension (k : Type u) [Field k] (s : base k)
-    (h : evalY k s ≠ 0) :
-    (hom k).fiberCycleDimension s (pointP k s h) = 0 :=
-  sorry
-
-/-- The point `q` is zero-dimensional on the scheme-theoretic fibre. -/
-theorem pointQ_fiberCycleDimension (k : Type u) [Field k] (s : base k)
-    (h : evalY k s ≠ 0) :
-    (hom k).fiberCycleDimension s (pointQ k s h) = 0 :=
-  sorry
-
-open scoped Classical in
-/-- The family of zero-cycles on fibres with value zero if `b = 0` and
-value `[p] - [q]` otherwise. -/
-def family (k : Type u) [Field k] : CyclesOnFibers (hom k) (0 : ℕ) :=
-  fun s ↦
-    if h : evalY k s = 0 then 0
-    else
-      CycleGroup.point ((hom k).fiberCycleDimension s) 0 (pointP k s h)
-          (pointP_fiberCycleDimension k s h) -
-        CycleGroup.point ((hom k).fiberCycleDimension s) 0 (pointQ k s h)
-          (pointQ_fiberCycleDimension k s h)
-
-open scoped Classical in
-/-- Evaluating the family recovers the piecewise formula `0` or `[p] - [q]`. -/
-theorem family_apply (k : Type u) [Field k] (s : base k) :
-    family k s =
-      if h : evalY k s = 0 then 0
-      else
-        CycleGroup.point ((hom k).fiberCycleDimension s) 0 (pointP k s h)
-            (pointP_fiberCycleDimension k s h) -
-          CycleGroup.point ((hom k).fiberCycleDimension s) 0 (pointQ k s h)
-            (pointQ_fiberCycleDimension k s h) :=
-  rfl
-
-/-- The family vanishes on a fibre if and only if the image of `y` is zero. -/
-theorem family_eq_zero_iff (k : Type u) [Field k] (s : base k) :
-    family k s = 0 ↔ evalY k s = 0 :=
-  sorry
-
-/-- Off the locus `b = 0`, the coefficient of `p` is `1`. -/
-theorem family_coeff_pointP (k : Type u) [Field k] (s : base k)
-    (h : evalY k s ≠ 0) :
-    CyclesOnFibers.toAlgebraicCycle (family k) s (pointP k s h) = 1 :=
-  sorry
-
-/-- Off the locus `b = 0`, the coefficient of `q` is `-1`. -/
-theorem family_coeff_pointQ (k : Type u) [Field k] (s : base k)
-    (h : evalY k s ≠ 0) :
-    CyclesOnFibers.toAlgebraicCycle (family k) s (pointQ k s h) = -1 :=
-  sorry
-
-/-- Off the locus `b = 0`, every point other than `p` and `q` has coefficient
-`0`. -/
-theorem family_coeff_eq_zero_of_ne (k : Type u) [Field k] (s : base k)
-    (h : evalY k s ≠ 0) {x : (hom k).fiber s}
-    (hxP : x ≠ pointP k s h) (hxQ : x ≠ pointQ k s h) :
-    CyclesOnFibers.toAlgebraicCycle (family k) s x = 0 :=
-  sorry
-
-/-- The family of zero-cycles is compatible with specializations and hence is
-a relative zero-cycle. -/
-theorem family_isRelative (k : Type u) [Field k] :
-    RelativeCycle.IsRelative (family k) :=
-  sorry
-
-/-- The closure of the support of the family contains the whole fibre over
-the origin of the affine plane. -/
-theorem closure_support_contains_originFiber (k : Type u) [Field k] :
-    Set.range ((hom k).fiberι (origin k)) ⊆
-      closure (CyclesOnFibers.support (family k)) :=
-  sorry
-
-/-- The family is not equidimensional: its support is not contained in a
-closed subscheme of relative dimension at most zero over the affine plane. -/
-theorem not_equidimensional (k : Type u) [Field k] :
-    ¬ Equidimensional (family k) :=
-  sorry
 
 end AlgebraicGeometry.AffineLineOverPlane

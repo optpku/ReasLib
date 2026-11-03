@@ -23,5 +23,4 @@ exposing the residue-field and local-complete-intersection proof plumbing.
 
 /- Lemma 10.136.3, tag 00SN: if `R → S` is syntomic and `R → R'` is any map of commutative
 rings, then the canonical base-change map `R' → R' ⊗[R] S` is syntomic. -/
-@[stacks 00SN "syntomic base change"]
-#check @RingHom.Syntomic.baseChange
+

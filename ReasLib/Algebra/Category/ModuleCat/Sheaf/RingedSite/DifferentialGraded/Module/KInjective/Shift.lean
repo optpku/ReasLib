@@ -43,12 +43,6 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [HasSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪 : Sheaf J CommRingCat.{max u v}}
-variable {𝒜 : DGA(𝒪)}
-
-/-- Every integer shift of a K-injective DG module is K-injective. -/
-noncomputable instance shift (I : Mod(𝒜, d)) [IsKInjective I] (n : ℤ) :
-    IsKInjective
-      ((CategoryTheory.shiftFunctor (Mod(𝒜, d)) n).obj I) := sorry
 
 end
 

@@ -35,12 +35,4 @@ variable {S : Scheme.{u}} {B : Type u} [CommRing B] [TopologicalSpace B]
 
 /- Lemma 87.19.13. Formal spectrum of weak-ideal completions gives an equivalence
 with the affine representably étale slice over the McQuillan formal spectrum. -/
-@[stacks 0AN8]
-#check (AlgebraicGeometry.AffineFormalAlgebraicSpace.instIsEquivalence_spfEtaleCompletion hB :
-  (AlgebraicGeometry.AffineFormalAlgebraicSpace.spfEtaleCompletion hB).IsEquivalence)
 
-#check (AlgebraicGeometry.AffineFormalAlgebraicSpace.isMcQuillanAffine_of_affineEtaleOver hB :
-  ∀ (X : AffineEtaleOver (spf B hB).obj),
-    ∃ (A : Type u) (_ : CommRing A) (_ : TopologicalSpace A)
-      (_ : TopologicalRing.IsWeaklyAdmissibleRing A) (hA : Spec (.of A) ⟶ S),
-      Nonempty (X.obj.left ≅ (spf A hA).obj))

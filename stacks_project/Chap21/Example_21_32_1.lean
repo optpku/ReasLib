@@ -24,18 +24,8 @@ open CategoryTheory
 
 /- Example 21.32.1 (07AA) (1): the cohomology filtration gives the renumbered spectral sequence
 with `E₂^{i,j} = Extⁱ(H⁻ʲ(K), F)`. -/
-@[stacks 07AA "(1) source cohomology spectral sequence"] #check
-  @DerivedCategory.Ext.Source.Cohomology.existsSpectralSequence
-
-#check @DerivedCategory.Ext.Source.Cohomology.IsSpectralSequence.pageTwo
-#check @DerivedCategory.Ext.Source.Cohomology.IsSpectralSequence.convergesAfterRenumbering
 
 /- Example 21.32.1 (07AA) (2): the stupid filtration gives the spectral sequence with
 `E₁^{i,j} = Extʲ(K⁻ⁱ, F)`. -/
-@[stacks 07AA "(2) source stupid-filtration spectral sequence"] #check
-  @DerivedCategory.Ext.Source.Stupid.existsSpectralSequence
-
-#check @DerivedCategory.Ext.Source.Stupid.IsSpectralSequence.pageOne
-#check @DerivedCategory.Ext.Source.Stupid.IsSpectralSequence.converges
 
 end

@@ -48,30 +48,11 @@ abbrev IsHomotopyEquivalence {U V : SimplicialObject C} (a : U ⟶ V) : Prop :=
 
 namespace IsHomotopyEquivalence
 
-/-- A simplicial morphism is a homotopy equivalence exactly when it is the forward map of
-structured simplicial homotopy-equivalence data. -/
-@[stacks 019N "structured witness criterion for a simplicial homotopy equivalence"]
-theorem iff_exists_equiv {U V : SimplicialObject C} (f : U ⟶ V) :
-    IsHomotopyEquivalence f ↔ ∃ e : HomotopyEquiv U V, e.hom = f := sorry
-
-/-- A simplicial morphism is a homotopy equivalence exactly when it admits a morphism in the
-opposite direction whose two composites are homotopic to the corresponding identities. -/
-@[stacks 019N "homotopy-equivalence inverse criterion"]
-theorem iff_exists_inverse {U V : SimplicialObject C} (f : U ⟶ V) :
-    IsHomotopyEquivalence f ↔
-      ∃ g : V ⟶ U, Homotopic (f ≫ g) (𝟙 U) ∧ Homotopic (g ≫ f) (𝟙 V) := sorry
-
 end IsHomotopyEquivalence
 
 namespace HomotopyEquiv
 
 variable {U V : SimplicialObject C}
-
-/-- The forward map of a simplicial homotopy equivalence is a simplicial homotopy-equivalence
-morphism. -/
-@[stacks 019N "forward map of a simplicial homotopy equivalence"]
-theorem isHomotopyEquivalence (e : HomotopyEquiv U V) :
-    IsHomotopyEquivalence e.hom := sorry
 
 end HomotopyEquiv
 

@@ -36,41 +36,6 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ �
 
 namespace AbelianDerived
 
-/-- The canonical derived inverse-image composition comparisons are associative. -/
-theorem inverseImageCompIso_isAssociative :
-    CategoryTheory.SimplicialSites.DerivedSystem.IsAssociative (fun n ↦ (J (op n)).toGrothendieck)
-      (fun φ ↦ (abelianInverseImageExact F J φ).obj) (inverseImageCompIso F J) := sorry
-
 end AbelianDerived
-
-/-- A coface cocycle on the degree-zero derived abelian sheaf determines a system
-on fiber sites, with last-vertex inverse images and canonical edge-pullback transitions. -/
-def ofCocycle
-    (K0 : DerivedCategory (Sheaf (J (op ⦋0⦌)).toGrothendieck AddCommGrpCat.{w}))
-    (α : ((abelianInverseImageExact F J (SimplexCategory.δ (1 : Fin 2))).obj).mapDerivedCategory.obj K0 ≅
-      ((abelianInverseImageExact F J (SimplexCategory.δ (0 : Fin 2))).obj).mapDerivedCategory.obj K0)
-    (h : CategoryTheory.SimplicialSites.DerivedSystem.cocycleLeft (fun n ↦ (J (op n)).toGrothendieck)
-        (fun φ ↦ (abelianInverseImageExact F J φ).obj) (AbelianDerived.inverseImageCompIso F J) α =
-      CategoryTheory.SimplicialSites.DerivedSystem.cocycleRight (fun n ↦ (J (op n)).toGrothendieck)
-        (fun φ ↦ (abelianInverseImageExact F J φ).obj) (AbelianDerived.inverseImageCompIso F J) α) :
-    CategoryTheory.SimplicialSites.DerivedSystem (fun n ↦ (J (op n)).toGrothendieck)
-      (fun φ ↦ (abelianInverseImageExact F J φ).obj) (AbelianDerived.inverseImageCompIso F J) :=
-  CategoryTheory.SimplicialSites.DerivedSystem.ofCocycle (fun n ↦ (J (op n)).toGrothendieck)
-    (fun φ ↦ (abelianInverseImageExact F J φ).obj) (AbelianDerived.inverseImageCompIso F J)
-    (AbelianDerived.inverseImageCompIso_isAssociative F J) K0 α h
-
-/-- The system constructed from a coface cocycle on fiber sites is cartesian. -/
-theorem ofCocycle_isCartesian
-    (K0 : DerivedCategory (Sheaf (J (op ⦋0⦌)).toGrothendieck AddCommGrpCat.{w}))
-    (α : ((abelianInverseImageExact F J (SimplexCategory.δ (1 : Fin 2))).obj).mapDerivedCategory.obj K0 ≅
-      ((abelianInverseImageExact F J (SimplexCategory.δ (0 : Fin 2))).obj).mapDerivedCategory.obj K0)
-    (h : CategoryTheory.SimplicialSites.DerivedSystem.cocycleLeft (fun n ↦ (J (op n)).toGrothendieck)
-        (fun φ ↦ (abelianInverseImageExact F J φ).obj) (AbelianDerived.inverseImageCompIso F J) α =
-      CategoryTheory.SimplicialSites.DerivedSystem.cocycleRight (fun n ↦ (J (op n)).toGrothendieck)
-        (fun φ ↦ (abelianInverseImageExact F J φ).obj) (AbelianDerived.inverseImageCompIso F J) α) :
-    CategoryTheory.SimplicialSites.DerivedSystem.IsCartesian (ofCocycle F J K0 α h) :=
-  CategoryTheory.SimplicialSites.DerivedSystem.ofCocycle_isCartesian (fun n ↦ (J (op n)).toGrothendieck)
-    (fun φ ↦ (abelianInverseImageExact F J φ).obj) (AbelianDerived.inverseImageCompIso F J)
-    (AbelianDerived.inverseImageCompIso_isAssociative F J) K0 α h
 
 end CategoryTheory.Grothendieck

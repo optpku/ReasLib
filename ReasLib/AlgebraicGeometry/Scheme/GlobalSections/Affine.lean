@@ -21,10 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- A scheme whose canonical morphism to the spectrum of its global sections is
-a split monomorphism is affine. -/
-@[instance]
-theorem isAffine_of_isSplitMono_toSpecΓ (X : Scheme.{u})
-    [CategoryTheory.IsSplitMono X.toSpecΓ] : AlgebraicGeometry.IsAffine X := sorry
-
 end AlgebraicGeometry.Scheme

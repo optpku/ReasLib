@@ -29,11 +29,4 @@ variable {C : Type u₁} {D : Type u₂}
   [Category.{v₁} C] [Category.{v₂} D]
   [Preadditive C] [Preadditive D]
 
-/-- A functor preserving finite colimits between preadditive categories with
-zero objects and binary coproducts is additive. -/
-@[stacks 0794]
-instance (priority := 90) additive_of_preservesFiniteColimits
-    [HasZeroObject C] [HasBinaryCoproducts C] [HasZeroObject D]
-    (F : C ⥤ D) [PreservesFiniteColimits F] : F.Additive := sorry
-
 end CategoryTheory.Functor

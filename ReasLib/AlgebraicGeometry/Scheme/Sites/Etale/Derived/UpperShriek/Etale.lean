@@ -47,27 +47,8 @@ variable [∀ V : X.Etale,
   HasWeakSheafify (X.smallEtaleTopology.over V) (ModuleCat.{u} Λ)]
 variable [HasDerivedCategory (Sheaf U.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))]
-variable [(etaleExtensionByZero j (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero j (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits (etaleExtensionByZero j (ModuleCat.{u} Λ))]
-variable [(etaleRestrictionSheaf j (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleRestrictionSheaf j (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits (etaleRestrictionSheaf j (ModuleCat.{u} Λ))]
+
 variable [IsGrothendieckAbelian (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))]
-
-/-- Derived module upper shriek along an étale morphism is naturally
-isomorphic to derived restriction, by uniqueness of right adjoints. -/
-def upperShriekModuleDerivedIsoRestriction :
-    upperShriekModuleDerived j Λ ≅ etaleDerivedRestriction j Λ :=
-  conjugateIsoEquiv (lowerShriekModuleDerivedAdjunction j Λ)
-    (etaleDerivedExtensionByZeroAdjunction j Λ)
-    (lowerShriekModuleDerivedIsoExtensionByZero j Λ).symm
-
-/-- The component of the derived upper-shriek identification at a derived module sheaf. -/
-def upperShriekModuleDerivedIsoRestriction_app
-    (K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    (upperShriekModuleDerived j Λ).obj K ≅ (etaleDerivedRestriction j Λ).obj K :=
-  (upperShriekModuleDerivedIsoRestriction j Λ).app K
 
 end ExtensionByZero
 
@@ -91,12 +72,7 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -129,37 +105,11 @@ variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction X.hom).op.HasLeftKanExtension F]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
   (etaleRestriction X.hom).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero X.hom (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero X.hom (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits (etaleExtensionByZero X.hom (ModuleCat.{u} Λ))]
-variable [(etaleRestrictionSheaf X.hom (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleRestrictionSheaf X.hom (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits (etaleRestrictionSheaf X.hom (ModuleCat.{u} Λ))]
+
 variable [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (etaleRestriction X.hom).op]
 
 variable [Fact (AddMonoid.IsTorsion Λ)]
-
-/-- For a separated étale morphism between quasi-compact quasi-separated
-schemes and torsion coefficients, compactification-derived upper shriek is
-naturally isomorphic to derived restriction. -/
-def etaleDerivedUpperShriekIsoRestriction :
-    etaleDerivedUpperShriek X Λ P ≅ etaleDerivedRestriction X.hom Λ :=
-  etaleDerivedUpperShriekIso X Λ P ≪≫ upperShriekModuleDerivedIsoRestriction X.hom Λ
-
-/-- The component of the compactification-derived upper-shriek identification. -/
-def etaleDerivedUpperShriekIsoRestriction_app
-    (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    (etaleDerivedUpperShriek X Λ P).obj K ≅ (etaleDerivedRestriction X.hom Λ).obj K :=
-  (etaleDerivedUpperShriekIsoRestriction X Λ P).app K
-
-/-- The derived upper-shriek identification is the mate of the inverse
-lower-shriek identification under the two derived adjunctions. -/
-theorem etaleDerivedUpperShriekIsoRestriction_spec :
-    etaleDerivedUpperShriekIsoRestriction X Λ P =
-      conjugateIsoEquiv (etaleDerivedLowerShriekAdjunction X Λ P)
-        (etaleDerivedExtensionByZeroAdjunction X.hom Λ)
-        (etaleDerivedLowerShriekIsoExtensionByZero X Λ P).symm := sorry
 
 end AlgebraicGeometry.Scheme.Etale
 

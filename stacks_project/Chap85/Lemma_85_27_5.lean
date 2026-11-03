@@ -16,7 +16,4 @@ universe u v
 /- Lemma 85.27.5: The degree-zero descent construction is an equivalence between
 cartesian simplicial schemes over the Čech nerve and descent data relative to a
 morphism of schemes. -/
-@[stacks 024C] #check (AlgebraicGeometry.Scheme.DescentData.ofCartesianOverEquivalence :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S),
-    CategoryTheory.SimplicialObject.CartesianOver f.simplicialScheme ≌
-      AlgebraicGeometry.Scheme.DescentData (fun _ : PUnit.{v + 1} ↦ X) (fun _ ↦ f))
+

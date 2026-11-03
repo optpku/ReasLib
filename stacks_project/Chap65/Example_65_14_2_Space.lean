@@ -17,7 +17,4 @@ open AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent
 universe u
 
 /- The concrete quotient sheaf. -/
-#check (AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent.sheafOfPoints :
-    ∀ (k k' : Type u) [Field k] [Field k'] [Algebra k k'] [IsGalois k k']
-    (hdeg : Module.finrank k k' = 2),
-    Sheaf (Scheme.fppfTopology.over (base k)) (Type (u + 1)))
+

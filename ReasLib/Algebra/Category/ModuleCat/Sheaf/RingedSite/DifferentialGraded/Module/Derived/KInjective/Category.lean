@@ -44,27 +44,7 @@ variable [HasSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪 : Sheaf J CommRingCat.{max u v}}
 
-/-- The canonical functor from K-injective DG homotopy objects to the DG derived category. -/
-def toDerived (𝒜 : DGA(𝒪)) :
-    Homotopy.KInjective 𝒜 ⥤ DerivedCategory 𝒜 :=
-  Homotopy.KInjective.ι 𝒜 ⋙ DerivedCategory.Qh 𝒜
-
 namespace toDerived
-
-/-- Passage to the derived category is bijective on morphisms between K-injective DG
-homotopy objects. -/
-theorem map_bijective (𝒜 : DGA(𝒪))
-    (I I' : Homotopy.KInjective 𝒜) :
-    Function.Bijective
-      ((KInjective.toDerived 𝒜).map : (I ⟶ I') → _) := sorry
-
-/-- The canonical functor from K-injective DG homotopy objects is full. -/
-instance full (𝒜 : DGA(𝒪)) :
-    (KInjective.toDerived 𝒜).Full := sorry
-
-/-- The canonical functor from K-injective DG homotopy objects is faithful. -/
-instance faithful (𝒜 : DGA(𝒪)) :
-    (KInjective.toDerived 𝒜).Faithful := sorry
 
 end toDerived
 

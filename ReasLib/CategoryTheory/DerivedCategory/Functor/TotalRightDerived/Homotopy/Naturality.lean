@@ -42,28 +42,6 @@ variable [RF'.IsRightDerivedFunctor α' W]
 noncomputable def natIsoOfIso (e : F ≅ F') : RF ≅ RF' :=
   RF.rightDerivedNatIso RF' α α' W e
 
-/-- The forward map of `natIsoOfIso` is the derived map induced by the forward transformation. -/
-@[simp, stacks 05T2 "forward derived map induced by a natural isomorphism"]
-theorem natIsoOfIso_hom (e : F ≅ F') :
-    (natIsoOfIso L W α α' e).hom =
-      RF.rightDerivedNatTrans RF' α α' W e.hom := sorry
-
-/-- The inverse map of `natIsoOfIso` is the derived map induced by the inverse transformation. -/
-@[simp, stacks 05T2 "inverse derived map induced by a natural isomorphism"]
-theorem natIsoOfIso_inv (e : F ≅ F') :
-    (natIsoOfIso L W α α' e).inv =
-      RF'.rightDerivedNatTrans RF α' α W e.inv := sorry
-
-/-- An isomorphism class of underived functors transports to an isomorphism class of their
-specified total right-derived models.  The proposition-valued interface avoids exposing a public
-choice of a representative isomorphism. -/
-@[stacks 05T2 "isomorphism classes of total right-derived functors"]
-theorem isIsomorphic_of_isIsomorphic
-    (L : C ⥤ D) (W : MorphismProperty C)
-    (α : F ⟶ L ⋙ RF) (α' : F' ⟶ L ⋙ RF')
-    (h : IsIsomorphic F F') : IsIsomorphic RF RF' := sorry
-
-
 -- The isomorphism data are Mathlib's right-derived uniqueness construction; only its
 -- naturality/specification laws remain deferred.
 

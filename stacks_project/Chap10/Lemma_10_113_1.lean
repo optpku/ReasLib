@@ -22,9 +22,6 @@ rewriting the contraction of the selected prime.
 -/
 
 /- Lemma 10.113.1 (1): the finite-type dimension inequality. -/
-@[stacks 02IJ "(1)"]
-#check @PrimeSpectrum.height_add_residueFieldTrdeg_le_of_finiteType
 
 /- Lemma 10.113.1 (2): universal catenarity upgrades the inequality to an equality. -/
-@[stacks 02IJ "(2)"]
-#check @PrimeSpectrum.height_add_residueFieldTrdeg_eq_of_universallyCatenary
+

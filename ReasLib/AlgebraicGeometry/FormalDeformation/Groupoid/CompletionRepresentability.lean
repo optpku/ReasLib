@@ -27,11 +27,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace CategoryTheory.GroupoidInFunctors
 
-/-- A groupoid in functors on Artinian local algebras is prorepresentable exactly when
-its completion is representable as a groupoid in functors on complete local algebras. -/
-theorem isProrepresentable_iff_isRepresentable_completion
-    (G : GroupoidInFunctors.{u + 1, u, u} (ArtinianLocalAlgCat Λ k)) :
-    IsProrepresentable G ↔ IsRepresentable (completion G) :=
-  sorry
-
 end CategoryTheory.GroupoidInFunctors

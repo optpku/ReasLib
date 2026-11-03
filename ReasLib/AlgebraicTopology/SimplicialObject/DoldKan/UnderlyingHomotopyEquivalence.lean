@@ -45,37 +45,13 @@ abbrev homotopyEquivalences :
     MorphismProperty (SimplicialObject AddCommGrpCat.{u}) :=
   Underlying.homotopyEquivalences (forget AddCommGrpCat)
 
-/-- A simplicial additive-group map is an underlying homotopy equivalence exactly when its
-underlying simplicial-set map is a simplicial homotopy equivalence. -/
-@[simp, stacks 08P2 "membership in underlying homotopy equivalences"]
-theorem homotopyEquivalences_iff {X Y : SimplicialObject AddCommGrpCat.{u}}
-    (f : X ⟶ Y) :
-    AddCommGrp.underlying.homotopyEquivalences f ↔
-      IsHomotopyEquivalence (Functor.whiskerRight f (forget AddCommGrpCat)) := sorry
-
 namespace homotopyEquivalences
 
 namespace alternatingFace
 
-/-- Underlying simplicial-set homotopy equivalences of simplicial abelian groups induce
-alternating-face quasi-isomorphisms. -/
-@[stacks 08P2 "associated chain complex"]
-theorem le_quasiIso :
-    AddCommGrp.underlying.homotopyEquivalences ≤
-      (HomologicalComplex.quasiIso AddCommGrpCat.{u} (ComplexShape.down ℕ)).inverseImage
-        (alternatingFaceMapComplex AddCommGrpCat.{u}) := sorry
-
 end alternatingFace
 
 namespace normalizedMoore
-
-/-- Underlying simplicial-set homotopy equivalences of simplicial abelian groups induce
-normalized-Moore quasi-isomorphisms. -/
-@[stacks 08P2]
-theorem le_quasiIso :
-    AddCommGrp.underlying.homotopyEquivalences ≤
-      (HomologicalComplex.quasiIso AddCommGrpCat.{u} (ComplexShape.down ℕ)).inverseImage
-        (normalizedMooreComplex AddCommGrpCat.{u}) := sorry
 
 end normalizedMoore
 end homotopyEquivalences

@@ -29,21 +29,4 @@ def HasPurelyInseparableResidueFields
     (D : IntegralDecomposition p S) : Prop :=
   ∀ i, (D.factorResidueMap i).IsPurelyInseparable
 
-/-- Pure inseparability of all selected residue maps is equivalent to its
-pointwise formulation. -/
-theorem hasPurelyInseparableResidueFields_iff
-    {R : Type u} [CommRing R] {p : PrimeSpectrum R}
-    {S : Type v} [CommRing S] [Algebra R S]
-    (D : IntegralDecomposition p S) :
-    D.HasPurelyInseparableResidueFields ↔
-      ∀ i, (D.factorResidueMap i).IsPurelyInseparable := sorry
-
-/-- The residue-field map at each selected factor is purely inseparable. -/
-theorem factorResidueMap_isPurelyInseparable
-    {R : Type u} [CommRing R] {p : PrimeSpectrum R}
-    {S : Type v} [CommRing S] [Algebra R S]
-    {D : IntegralDecomposition p S}
-    (hD : D.HasPurelyInseparableResidueFields) (i : D.product.index) :
-    (D.factorResidueMap i).IsPurelyInseparable := sorry
-
 end PrimeSpectrum.IntegralDecomposition

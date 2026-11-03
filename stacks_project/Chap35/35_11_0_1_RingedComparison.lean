@@ -20,8 +20,4 @@ comparison.
 universe u
 
 /- The canonical comparison has the expected affine-to-big direction. -/
-#check (AlgebraicGeometry.StandardTopology.Affine.comparison :
-  ∀ (τ : AlgebraicGeometry.StandardTopology) (S : AlgebraicGeometry.Scheme.{u}),
-    RingedSite.ToposHom
-      (AlgebraicGeometry.StandardTopology.Affine.ringedSite τ S)
-      (AlgebraicGeometry.StandardTopology.Big.liftedRingedSite τ S))
+

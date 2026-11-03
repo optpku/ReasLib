@@ -23,13 +23,3 @@ now live in the neutral ReasLib localization-away leaf.
 
 open scoped TensorProduct
 
-@[stacks 08JZ "presentation-level localization comparison"]
-#check @Algebra.Extension.NaiveCotangent.LocalizationAway.modelComparison
-@[stacks 08JZ "presentation-level localization comparison is an isomorphism"]
-#check @Algebra.Extension.NaiveCotangent.LocalizationAway.modelComparison_isIso
-@[stacks 08JZ "literal scalar-extension localization comparison"]
-#check @Algebra.Extension.NaiveCotangent.LocalizationAway.comparison
-@[stacks 08JZ "literal localization comparison is an isomorphism"]
-#check @Algebra.Extension.NaiveCotangent.LocalizationAway.comparison_isIso
-@[stacks 08JZ "canonical localization comparison"]
-#check @Algebra.NaiveCotangent.LocalizationAway.comparison

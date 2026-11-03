@@ -20,10 +20,4 @@ cohomology presheaf; after sheafification this recovers the target cohomology sh
 
 /- Lemma 21.20.6 (0D6I): the sheaf associated to `V ↦ H^q(f(V), K)` is the underlying
 additive sheaf of `𝓗^q(Rf_*K)`. -/
-@[stacks 0D6I]
-#check @RingedSite.Hom.modulePushforwardDerived.cohomologySheafification_isomorphic
 
-#check @RingedSite.Hom.modulePushforwardDerived.cohomologyPresheaf_isomorphic
-#check @RingedSite.Hom.ModuleDerived.cohomologyPresheaf
-#check @RingedSite.Hom.ModuleDerived.underlyingCohomologySheaf
-#check @RingedSite.Hom.modulePushforwardDerived

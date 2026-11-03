@@ -16,10 +16,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicSpace Opposite
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.finitePartSheaf :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    Sheaf (Scheme.fppfTopology.over S) (Type (u + 1)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.finitePartSheaf_obj :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (T : Over S),
-    (finitePartSheaf f).obj.obj (op T) = FinitePart.Point f T)

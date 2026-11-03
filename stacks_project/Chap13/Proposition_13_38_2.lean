@@ -21,9 +21,7 @@ neutral functor-level API.
 namespace CategoryTheory.Functor.Brown.Compact
 
 /- Proposition 13.38.2 (`0A8G`): the left-adjoint criterion. -/
-@[stacks 0A8G] #check @isLeftAdjoint
 
 /- Exactness of a Brown right adjoint. -/
-#check @hasTriangulatedRightAdjoint
 
 end CategoryTheory.Functor.Brown.Compact

@@ -25,12 +25,5 @@ variable (X : SchemeOverField k)
       (specFieldGeometricPoint (X.left.residueField v.1)
         (AlgebraicClosure (X.left.residueField v.1)))
       (X.left.fromSpecResidueField v.1))
-#check (localGeometricFrobenius X : ∀ [Finite k] [ConnectedSpace X.left]
-  [LocallyOfFiniteType X.hom] (v : closedPoints X.left),
-  Aut (GeometricPoint.finiteFiber (geometricPointOverClosedPoint X v)))
-#check (etaleGeometricFrobenius X : ∀ [Finite k] [ConnectedSpace X.left]
-  [LocallyOfFiniteType X.hom] (xbar : GeometricPoint X.left) (v : closedPoints X.left),
-  (GeometricPoint.finiteFiber (geometricPointOverClosedPoint X v) ≅ GeometricPoint.finiteFiber xbar) →
-    Aut (GeometricPoint.finiteFiber xbar))
 
 end AlgebraicGeometry.SchemeOverField

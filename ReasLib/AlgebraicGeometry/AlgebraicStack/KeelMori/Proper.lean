@@ -30,19 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- If an algebraic stack with finite inertia maps properly to a locally
-Noetherian algebraic space, the induced morphism from any uniform categorical
-moduli space is proper. The induced morphism is specified by an invertible
-comparison 2-cell identifying its composite with the original morphism. -/
-@[stacks 0DUZ]
-theorem proper_of_isUniformCategoricalModuliSpace
-    {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    {Y M : AlgebraicSpace S} [IsFinite (forget.{u + 1, u, u, u + 1} X)]
-    [AlgebraicSpace.IsLocallyNoetherian Y] (p : X ⟶ Y.toGroupoids)
-    [Proper p] (f : X ⟶ M.toGroupoids)
-    [IsUniformCategoricalModuliSpace f] (q : M ⟶ Y)
-    (α : f ≫ AlgebraicSpace.toGroupoids.map q ≅ p) :
-    AlgebraicSpace.Proper q :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

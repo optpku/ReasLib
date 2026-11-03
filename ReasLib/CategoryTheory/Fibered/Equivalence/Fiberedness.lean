@@ -31,10 +31,6 @@ namespace BasedFunctor.IsEquivalence
 
 variable {X : BasedCategory.{vX, uX} C} {Y : BasedCategory.{vY, uY} C}
 
-/-- If `F : X ⥤ᵇ Y` is an equivalence over `C`, then `X` is fibred over `C` if and
-only if `Y` is fibred over `C`. -/
-theorem isFibered_iff (F : X ⥤ᵇ Y) [F.IsEquivalence] :
-    X.p.IsFibered ↔ Y.p.IsFibered := sorry
 /- Proof strategy: rewrite fibredness on both sides with
 `Functor.IsFibered.iff_exists_isStronglyCartesian`. For the forward implication, choose
 `e := F.asQuasiInverse`; lift a target base arrow at `e.inverse.obj y` in `X`, map that lift with
@@ -50,10 +46,6 @@ namespace BasedCategory.Equivalence
 
 variable {X Y : BasedCategory.{vS, uS} C}
 
-/-- Fibredness is invariant under equivalence in the bicategory `BasedCategory C`. -/
-@[stacks 042G "fibredness invariant under equivalence over a base"]
-theorem isFibered_iff (e : X ≌ Y) :
-    X.p.IsFibered ↔ Y.p.IsFibered := sorry
 /- Proof strategy: apply `BasedCategory.Equivalence.isStronglyCartesian_map` to `e` in one
 direction and to `e.symm` in the other, using the existence characterization of fibredness by
 strongly cartesian lifts. -/

@@ -34,11 +34,6 @@ rather than routing through a parallel resolution-level public wrapper. -/
 
 /- Lemma 10.71.8: if `x : R` annihilates either `N` or `M`, then it annihilates the Ext module
 `Ext^i_R(M, N)` for every `i`. -/
-@[stacks 00LV]
-#check @CategoryTheory.Abelian.Ext.mem_annihilator_of_mem_target_or_source
-
-@[stacks 00LV "pointwise form"]
-#check @CategoryTheory.Abelian.Ext.smul_eq_zero_of_annihilates_target_or_source
 
 @[stacks 00LV "target scalar action on Ext"]
 #check @CategoryTheory.Abelian.Ext.smul_eq_comp_mk₀

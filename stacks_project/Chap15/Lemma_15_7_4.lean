@@ -21,7 +21,5 @@ API.
 -/
 
 /- Lemma 15.7.4: finite components have a finite relative fibre-product module. -/
-@[stacks 08IH "Lemma 15.7.4: finite relative fibre-product module"]
-#check @FiberProductBaseChangeSituation.relativeRightAdjoint_finite
 
 end

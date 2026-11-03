@@ -23,5 +23,3 @@ shared positive inverse-system API.
 @[stacks 09B8 "quotient of the inverse-limit projection"]
 #check @CategoryTheory.PNatInverseSystem.limitProjectionQuotient
 
-@[stacks 09B8 "quotient projection comparison"]
-#check @CategoryTheory.PNatInverseSystem.limitProjectionQuotient_comp_mkQ

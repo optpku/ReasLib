@@ -48,24 +48,6 @@ def pullbackComp {X Y Z : TopCat.{w}} (f : X ⟶ Y) (g : Y ⟶ Z) :
     (pullbackPushforwardAdjunction A (f ≫ g))
     (Iso.refl _)
 
-/-- The canonical pullback-composition comparisons for sheaves satisfy the associativity
-coherence law. -/
-theorem pullback_assoc {W X Y Z : TopCat.{w}}
-    (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
-    Functor.isoWhiskerLeft _ (pullbackComp (A := A) f g) ≪≫
-        pullbackComp (A := A) (f ≫ g) h =
-      (Functor.associator _ _ _).symm ≪≫
-        Functor.isoWhiskerRight (pullbackComp (A := A) g h) _ ≪≫
-          pullbackComp (A := A) f (g ≫ h) := sorry
-
-/-- Componentwise hom form of associativity coherence for sheaf pullback. -/
-theorem pullback_assoc_hom_app {W X Y Z : TopCat.{w}}
-    (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) (F : Z.Sheaf A) :
-    (pullback A f).map ((pullbackComp (A := A) g h).hom.app F) ≫
-        (pullbackComp (A := A) f (g ≫ h)).hom.app F =
-      (pullbackComp (A := A) f g).hom.app ((pullback A h).obj F) ≫
-        (pullbackComp (A := A) (f ≫ g) h).hom.app F := sorry
-
 end TopCat.Sheaf
 
 namespace TopCat.Presheaf

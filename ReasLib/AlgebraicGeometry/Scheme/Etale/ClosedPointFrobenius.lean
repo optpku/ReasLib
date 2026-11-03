@@ -62,25 +62,6 @@ instance residueFieldAlgebra_zmod (X : SchemeOverField k) (x : X.left) :
     Algebra (ZMod p) (X.left.residueField x) :=
   ((algebraMap k (X.left.residueField x)).comp (algebraMap (ZMod p) k)).toAlgebra
 
-/-- The residue field at a point of a scheme in characteristic `p` has
-characteristic `p`. -/
-theorem charP_residueField (X : SchemeOverField k) (x : X.left) :
-    CharP (X.left.residueField x) p := sorry
-
-/-- The residue field at a closed point of a finite-type scheme over a finite
-field is finite-dimensional over the prime field. -/
-instance instFiniteDimensional_closedPointResidueField_zmod [Fintype k]
-    (X : SchemeOverField k) [Scheme.Hom.FiniteType X.hom]
-    (x : closedPoints X.left) :
-    FiniteDimensional (ZMod p) (X.left.residueField x.1) := sorry
-
-/-- Arithmetic Frobenius of `AlgebraicClosure κ(x)`, as the `#κ(x)`-power
-automorphism. -/
-def arithmeticFrobeniusEquivClosed [Fintype k] (X : SchemeOverField k)
-    [Scheme.Hom.FiniteType X.hom] (x : closedPoints X.left) :
-    Gal(AlgebraicClosure (X.left.residueField x.1)/X.left.residueField x.1) :=
-  FiniteField.arithmeticFrobenius (X.left.residueField x.1)
-
 /-- The canonical geometric point over a closed point, with source field the
 algebraic closure of the residue field. -/
 def geometricPointOverClosedPoint (X : SchemeOverField k)
@@ -90,12 +71,6 @@ def geometricPointOverClosedPoint (X : SchemeOverField k)
         (algebraMap (X.left.residueField x.1)
           (AlgebraicClosure (X.left.residueField x.1)))) ≫
       X.left.fromSpecResidueField x.1)
-
-/-- The image of the canonical geometric point over a closed point is that
-closed point. -/
-theorem geometricPointOverClosedPoint_image (X : SchemeOverField k)
-    (x : closedPoints X.left) :
-    (geometricPointOverClosedPoint X x).image = x.1 := sorry
 
 /-- Galois conjugation of the canonical geometric point over a closed point. -/
 def geometricPointGaloisIsoClosed [Fintype k] (X : SchemeOverField k)
@@ -119,182 +94,11 @@ def geometricStalkFunctorClosed {X : SchemeOverField k}
     Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ) ⥤ ModuleCat.{u} Λ :=
   (GeometricPoint.toSmallEtalePoint (geometricPointOverClosedPoint X x)).sheafFiber
 
-/-- Unfolding of `geometricStalkFunctorClosed` as the small-étale sheaf fibre at
-the canonical geometric point over `x`. -/
-theorem geometricStalkFunctorClosed_eq {X : SchemeOverField k}
-    (x : closedPoints X.left) :
-    geometricStalkFunctorClosed (Λ := Λ) x =
-      (GeometricPoint.toSmallEtalePoint
-        (geometricPointOverClosedPoint X x)).sheafFiber := sorry
-
 /-- The geometric stalk of a small-étale sheaf of `Λ`-modules at the canonical
 geometric point over a closed point. -/
 def geometricStalkClosed {X : SchemeOverField k}
     (F : Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))
     (x : closedPoints X.left) : ModuleCat.{u} Λ :=
   (geometricStalkFunctorClosed x).obj F
-
-/-- Unfolding of `geometricStalkClosed` as evaluation of the closed-point stalk
-functor. -/
-theorem geometricStalkClosed_eq {X : SchemeOverField k}
-    (F : Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))
-    (x : closedPoints X.left) :
-    geometricStalkClosed F x = (geometricStalkFunctorClosed x).obj F := sorry
-
-/-- Geometric Frobenius `π_x` on a geometric stalk at a closed point, as the
-Galois action of the inverse of residue-field arithmetic Frobenius. -/
-def geometricFrobeniusClosedStalk [Fintype k] {X : SchemeOverField k}
-    [Scheme.Hom.FiniteType X.hom]
-    (F : Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))
-    (x : closedPoints X.left) :
-    geometricStalkClosed F x →ₗ[Λ] geometricStalkClosed F x :=
-  ModuleCat.Hom.hom
-    ((Hom.sheafFiber
-        ⟨geometricPointFiberMap (Ω := AlgebraicClosure (X.left.residueField x.1))
-          (geometricPointOverClosedPoint X x).hom
-          (geometricPointGaloisIsoClosed X x
-            (arithmeticFrobeniusEquivClosed X x)⁻¹)⟩).app F)
-
-/-- Evaluating geometric Frobenius on a closed-point geometric stalk recovers
-the Galois action of the inverse of residue-field arithmetic Frobenius. -/
-theorem geometricFrobeniusClosedStalk_spec [Fintype k] {X : SchemeOverField k}
-    [Scheme.Hom.FiniteType X.hom]
-    (F : Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))
-    (x : closedPoints X.left) :
-    geometricFrobeniusClosedStalk F x =
-      ModuleCat.Hom.hom
-        ((Hom.sheafFiber
-            ⟨geometricPointFiberMap (Ω := AlgebraicClosure (X.left.residueField x.1))
-              (geometricPointOverClosedPoint X x).hom
-              (geometricPointGaloisIsoClosed X x
-                (arithmeticFrobeniusEquivClosed X x)⁻¹)⟩).app F) := sorry
-
-/-- The closed point underlying a `k`-rational point. -/
-def closedPointOfRationalPoint {X : SchemeOverField k}
-    [Scheme.Hom.FiniteType X.hom] (x : 𝟙_ (SchemeOverField k) ⟶ X) :
-    closedPoints X.left :=
-  ⟨x.left (IsLocalRing.closedPoint k), by
-    -- Local instance justification (proof-local temporary data): the slice equation identifies this composite with the identity solely inside the closed-point witness proof.
-    haveI : LocallyOfFiniteType (x.left ≫ X.hom) := by
-      rw [Over.w x]
-      change LocallyOfFiniteType (𝟙 (Spec (CommRingCat.of k)))
-      infer_instance
-    -- Local instance justification (proof-local temporary data): cancellation of the section equation gives finite type of the section, used only by the theorem mapping closed points to closed points below.
-    haveI : LocallyOfFiniteType x.left := locallyOfFiniteType_of_comp x.left X.hom
-    -- Local instance justification (proof-local temporary data): the finite-type structure morphism makes the scheme Jacobson, used only to construct this closed-point witness.
-    haveI : JacobsonSpace X.left := LocallyOfFiniteType.jacobsonSpace X.hom
-    exact (Scheme.jacobsonSpace_iff_mapsTo_closedPoints_of_locallyOfFiniteType
-      X.left).mp inferInstance x.left (IsLocalRing.isClosed_singleton_closedPoint k)⟩
-
-/-- The canonical geometric point over a `k`-rational closed point has the same
-image as the geometric point attached to that rational point. -/
-theorem geometricPointOverClosedPoint_of_rationalPoint
-    {X : SchemeOverField k} [Scheme.Hom.FiniteType X.hom]
-    (x : 𝟙_ (SchemeOverField k) ⟶ X) :
-    (geometricPointOverClosedPoint X (closedPointOfRationalPoint x)).image =
-      (geometricPointOfHomSpec x).image := sorry
-
-/-- Small-étale module stalks at a closed geometric point are additive. -/
-instance instAdditive_geometricStalkFunctorClosed {X : SchemeOverField k}
-    (x : closedPoints X.left) :
-    ((geometricStalkFunctorClosed (Λ := Λ) x :
-        Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ) ⥤
-          ModuleCat.{u} Λ)).Additive := sorry
-
-/-- Small-étale module stalks at a closed geometric point preserve finite
-limits. -/
-instance instPreservesFiniteLimits_geometricStalkFunctorClosed
-    {X : SchemeOverField k} (x : closedPoints X.left) :
-    PreservesFiniteLimits
-      (geometricStalkFunctorClosed (Λ := Λ) x :
-        Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ) ⥤
-          ModuleCat.{u} Λ) := sorry
-
-/-- Small-étale module stalks at a closed geometric point preserve finite
-colimits. -/
-instance instPreservesFiniteColimits_geometricStalkFunctorClosed
-    {X : SchemeOverField k} (x : closedPoints X.left) :
-    PreservesFiniteColimits
-      (geometricStalkFunctorClosed (Λ := Λ) x :
-        Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ) ⥤
-          ModuleCat.{u} Λ) := sorry
-
-/-- Derived geometric stalk `K_x̄` of an étale `Λ`-module complex at the
-canonical geometric point over a closed point. -/
-def geometricDerivedStalkClosed {X : SchemeOverField k}
-    (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))) (x : closedPoints X.left) :
-    DerivedCategory (ModuleCat.{u} Λ) :=
-  (ExactFunctor.of (geometricStalkFunctorClosed (Λ := Λ) x)).mapDerivedCategory.obj K
-
-/-- Unfolding of `geometricDerivedStalkClosed` as `mapDerivedCategory` of the
-closed-point stalk functor. -/
-theorem geometricDerivedStalkClosed_spec {X : SchemeOverField k}
-    (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))) (x : closedPoints X.left) :
-    geometricDerivedStalkClosed K x =
-      (ExactFunctor.of (geometricStalkFunctorClosed (Λ := Λ) x)).mapDerivedCategory.obj
-        K := sorry
-
-/-- Geometric Frobenius `π_x` on a derived geometric stalk at a closed point,
-as the Galois action of the inverse of residue-field arithmetic Frobenius. -/
-def geometricFrobeniusDerivedStalkClosed [Fintype k] {X : SchemeOverField k}
-    [Scheme.Hom.FiniteType X.hom] (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))
-    (x : closedPoints X.left) :
-    End (geometricDerivedStalkClosed K x) :=
-  let τ : geometricStalkFunctorClosed (Λ := Λ) x ⟶
-      geometricStalkFunctorClosed (Λ := Λ) x :=
-    Hom.sheafFiber
-      ⟨geometricPointFiberMap (Ω := AlgebraicClosure (X.left.residueField x.1))
-        (geometricPointOverClosedPoint X x).hom
-        (geometricPointGaloisIsoClosed X x
-          (arithmeticFrobeniusEquivClosed X x)⁻¹)⟩
-  (ExactFunctor.MapDerivedCategory.map
-      (⟨τ⟩ : ExactFunctor.of (geometricStalkFunctorClosed (Λ := Λ) x) ⟶
-        ExactFunctor.of (geometricStalkFunctorClosed (Λ := Λ) x))).app K
-
-/-- Evaluating geometric Frobenius on a derived closed-point stalk recovers the
-derived Galois action of the inverse of residue-field arithmetic Frobenius. -/
-theorem geometricFrobeniusDerivedStalkClosed_spec [Fintype k]
-    {X : SchemeOverField k} [Scheme.Hom.FiniteType X.hom]
-    (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))) (x : closedPoints X.left) :
-    geometricFrobeniusDerivedStalkClosed K x =
-      (ExactFunctor.MapDerivedCategory.map
-          (⟨Hom.sheafFiber
-              ⟨geometricPointFiberMap (Ω := AlgebraicClosure (X.left.residueField x.1))
-                (geometricPointOverClosedPoint X x).hom
-                (geometricPointGaloisIsoClosed X x
-                  (arithmeticFrobeniusEquivClosed X x)⁻¹)⟩⟩ :
-            ExactFunctor.of (geometricStalkFunctorClosed (Λ := Λ) x) ⟶
-              ExactFunctor.of (geometricStalkFunctorClosed (Λ := Λ) x))).app K :=
-  sorry
-
-/-- Geometric stalks of a constructible étale sheaf of finite type at closed
-points are finite modules. -/
-theorem finite_geometricStalkClosed {X : SchemeOverField k}
-    [Scheme.Hom.FiniteType X.hom]
-    (F : Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))
-    (hcons : Sheaf.IsConstructibleEtaleModule
-      (fun {Y} f ↦ (Sheaf.smallEtaleInverseImage f (ModuleCat.{u} Λ)).obj)
-      (fun {Y} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G) F)
-    (x : closedPoints X.left) :
-    Module.Finite Λ (geometricStalkClosed F x) := sorry
-
-/-- Geometric stalks of a constructible flat étale sheaf at closed points are
-projective modules. -/
-theorem projective_geometricStalkClosed {X : SchemeOverField k}
-    [Scheme.Hom.FiniteType X.hom]
-    [(X.left.smallEtaleTopology.W (A := ModuleCat.{u} Λ)).IsMonoidal]
-    (F : Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))
-    (hcons : Sheaf.IsConstructibleEtaleModule
-      (fun {Y} f ↦ (Sheaf.smallEtaleInverseImage f (ModuleCat.{u} Λ)).obj)
-      (fun {Y} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G) F)
-    [MonoidalCategory.IsFlat F] (x : closedPoints X.left) :
-    Module.Projective Λ (geometricStalkClosed F x) := sorry
-
-/-- A geometric point lying over a closed point has that closed point as its
-image. -/
-theorem geometricPoint_image_of_closedPoint {X : SchemeOverField k}
-    (x : closedPoints X.left) (s : GeometricPoint X.left)
-    (hs : s.image = x.1) :
-    s.image = (geometricPointOverClosedPoint X x).image := sorry
 
 end AlgebraicGeometry.SchemeOverField

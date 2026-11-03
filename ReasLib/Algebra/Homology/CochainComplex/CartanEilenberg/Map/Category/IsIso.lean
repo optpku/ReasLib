@@ -28,21 +28,9 @@ namespace CochainComplex.CartanEilenbergResolution.Bundled
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
-/-- The double-complex component of a bundled resolution isomorphism is an isomorphism. -/
-@[stacks 015J "double-complex component of a Cartan-Eilenberg isomorphism"]
-instance hom_isIso {X Y : Bundled A} (f : X ⟶ Y) [IsIso f] : IsIso f.hom := sorry
-
-/-- The source-complex component of a bundled resolution isomorphism is an isomorphism. -/
-@[stacks 015J "source component of a Cartan-Eilenberg isomorphism"]
-instance base_isIso {X Y : Bundled A} (f : X ⟶ Y) [IsIso f] : IsIso f.base := sorry
-
 section
 
-variable {X Y : Bundled A} (f : X ⟶ Y) [IsIso f]
-
-#synth IsIso f.hom
-#synth IsIso f.base
-#synth IsIso f.base.hom
+variable {X Y : Bundled A}  
 
 end
 

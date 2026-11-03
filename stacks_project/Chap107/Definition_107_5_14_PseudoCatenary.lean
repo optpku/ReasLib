@@ -12,6 +12,3 @@ public import ReasLib.AlgebraicGeometry.AlgebraicStack.PseudoCatenary
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicStack.IsPseudoCatenary :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.GroupoidsOver S)
-    [AlgebraicGeometry.AlgebraicStack X], Prop)

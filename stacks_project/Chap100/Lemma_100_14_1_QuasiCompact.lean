@@ -19,11 +19,3 @@ open AlgebraicGeometry AlgebraicGeometry.AlgebraicStack
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicStack.FieldValuedPoint.quasiCompact :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}, FieldValuedPoint X → Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.existsQuasiCompactFieldValuedPoint :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X], Points X → Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.forallFieldValuedPointQuasiCompact :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X], Points X → Prop)

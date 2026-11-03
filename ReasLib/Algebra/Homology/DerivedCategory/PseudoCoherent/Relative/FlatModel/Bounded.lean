@@ -33,21 +33,6 @@ namespace CategoryTheory.DerivedCategory.IsPerfectOver
 
 variable {A : Type u} [CommRing A]
 
-/-- Lemma 15.84.4 (Stacks `0DHV`): for a flat finitely presented map `R → A`, an object
-`K : D(A)` is perfect over `R` if and only if it is isomorphic to a bounded complex of
-`R`-flat, finitely presented `A`-modules. -/
-@[stacks 0DHV "bounded relative-flat representative criterion"]
-theorem iff_exists_bounded_flat_finitePresentation_representative
-    (R : Type u) [CommRing R] [Algebra R A]
-    [Module.Flat R A] [Algebra.FinitePresentation R A]
-    (K : DerivedCategory (ModuleCat A)) :
-    IsPerfectOver R K ↔
-      ∃ P : Compᵇ((ModuleCat A)),
-        CochainComplex.IsTermwiseFlat
-          (((ModuleCat.restrictScalars (algebraMap R A)).mapHomologicalComplex (up ℤ)).obj
-            P.obj) ∧
-          (∀ i : ℤ, Module.FinitePresentation A (P.obj.X i)) ∧
-          IsIsomorphic K (DerivedCategory.Q.obj P.obj) := sorry
 /- Proof strategy: translate between `Compᵇ(ModuleCat A)` and an explicitly bounded cochain
 complex using the bounded homotopy-category owner, rewrite the termwise conditions through
 restriction of scalars, and apply `IsPerfectOver.iff_exists_flat_finitePresentation_model` in both

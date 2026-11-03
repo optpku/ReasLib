@@ -19,8 +19,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.CohStack
 The stack of coherent sheaves for a finitely presented, separated, flat morphism
 of algebraic spaces over a scheme is algebraic.
 -/
-@[stacks 08WC] #check (AlgebraicGeometry.AlgebraicSpace.CohStack.instAlgebraicStackOfFlat :
-    ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-      [FinitePresentation f] [Separated f] [Flat f], AlgebraicStack (toGroupoids f))
 
 end AlgebraicGeometry.AlgebraicSpace.CohStack

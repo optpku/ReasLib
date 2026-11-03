@@ -26,14 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidsOver
 
-/-- The canonical two-fibre product of a cospan of categories fibred in groupoids
-over a scheme satisfies the strong Rim-Schlessinger condition when all three
-categories satisfy it. -/
-instance instHasStrongRimSchlessinger_twoFibreProduct
-    {S : Scheme.{u}} {X Y Z : GroupoidsOver S} (p : X ⟶ Y) (q : Z ⟶ Y)
-    [HasStrongRimSchlessinger X] [HasStrongRimSchlessinger Y]
-    [HasStrongRimSchlessinger Z] :
-    HasStrongRimSchlessinger (TwoFibreProduct.apex.{u + 1, u, u + 1, u} p q) :=
-  sorry
-
 end AlgebraicGeometry.GroupoidsOver

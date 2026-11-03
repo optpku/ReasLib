@@ -36,35 +36,4 @@ variable [sheafAbelian : ∀ {Y : Scheme.{u}},
 variable [∀ {Y : Scheme.{u}},
     HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 
-/-- Derived geometric stalk of an étale module complex at a rational point. -/
-abbrev geometricDerivedStalk {X : SchemeOverField k}
-    (K : EtaleDerived X.left Λ) (x : 𝟙_ (SchemeOverField k) ⟶ X) :
-    DerivedCategory (ModuleCat.{u} Λ) :=
-  by
-  cases funext (fun Y : Scheme.{u} ↦
-    Abelian.structure_eq (sheafAbelian (Y := Y))
-      (CategoryTheory.sheafIsAbelian (J := Y.smallEtaleTopology) (D := ModuleCat.{u} Λ)))
-  exact CompactSupportTrace.geometricDerivedStalk K x
-
-/-- Geometric Frobenius on the derived geometric stalk at a rational point. -/
-abbrev geometricFrobeniusDerivedStalk {X : SchemeOverField k}
-    (K : EtaleDerived X.left Λ) (x : 𝟙_ (SchemeOverField k) ⟶ X) :
-    End (geometricDerivedStalk K x) :=
-  by
-  cases funext (fun Y : Scheme.{u} ↦
-    Abelian.structure_eq (sheafAbelian (Y := Y))
-      (CategoryTheory.sheafIsAbelian (J := Y.smallEtaleTopology) (D := ModuleCat.{u} Λ)))
-  exact CompactSupportTrace.geometricFrobeniusDerivedStalk K x
-
-/-- Sum of geometric Frobenius traces on the geometric stalks at rational points. -/
-def traceGeometricFrobeniusStalks (X : SchemeOverField k)
-    (K : EtaleDerived X.left Λ)
-    (hK : ∀ x : (𝟙_ (SchemeOverField k) ⟶ X),
-      DerivedCategory.IsPerfect (geometricDerivedStalk K x)) : Λ♮ :=
-  by
-  cases funext (fun Y : Scheme.{u} ↦
-    Abelian.structure_eq (sheafAbelian (Y := Y))
-      (CategoryTheory.sheafIsAbelian (J := Y.smallEtaleTopology) (D := ModuleCat.{u} Λ)))
-  exact CompactSupportTrace.traceGeometricFrobeniusStalks K hK
-
 end AlgebraicGeometry.SchemeOverField

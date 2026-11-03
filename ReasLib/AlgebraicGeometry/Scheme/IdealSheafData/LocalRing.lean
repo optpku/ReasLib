@@ -22,11 +22,4 @@ noncomputable abbrev subschemeLocalRingAt {X : Scheme.{u}} (Y : X.IdealSheafData
   let Z := Y.subscheme.toLocallyRingedSpace
   stalk Z.presheaf ⟨p, hp⟩
 
-/-- The closed-subscheme local ring is the stalk at the corresponding supported point. -/
-theorem subschemeLocalRingAt_def {X : Scheme.{u}} (Y : X.IdealSheafData) (p : X)
-    (hp : p ∈ Y.support) :
-    Y.subschemeLocalRingAt p hp =
-      let Z := Y.subscheme.toLocallyRingedSpace
-      stalk Z.presheaf ⟨p, hp⟩ := sorry
-
 end AlgebraicGeometry.Scheme.IdealSheafData

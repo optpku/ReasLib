@@ -36,12 +36,6 @@ variable [IsFlat.Coproducts C]
 variable {I : Type w} [AddMonoid I] [DecidableEq I]
 variable {c : ComplexShape I} [c.TensorSigns]
 
-/-- The totalized tensor product of two termwise-flat complexes is termwise flat. -/
-@[stacks 06YY "termwise-flat tensor closure"]
-theorem tensor {K L : HomologicalComplex C c} [HasTensor K L]
-    (hK : IsTermwiseFlat K) (hL : IsTermwiseFlat L) :
-    IsTermwiseFlat (tensorObj K L) := sorry
-
 end Tensor
 
 section Unit
@@ -50,11 +44,6 @@ variable (C : Type u) [Category.{v} C] [Abelian C]
 variable [MonoidalCategory C] [MonoidalPreadditive C]
 variable {I : Type w} [AddMonoid I] [DecidableEq I]
 variable (c : ComplexShape I) [c.TensorSigns]
-
-/-- The tensor unit complex is termwise flat. -/
-@[stacks 06YY "termwise-flat tensor unit"]
-theorem tensorUnit :
-    IsTermwiseFlat (HomologicalComplex.tensorUnit C c) := sorry
 
 end Unit
 

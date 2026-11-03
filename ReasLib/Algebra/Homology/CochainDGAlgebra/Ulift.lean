@@ -199,56 +199,6 @@ theorem uliftHomEquiv_symm_apply (A : CochainDGAlgebra.{u, v} R)
     (f : CochainDGAlgebra.Hom (ulift.{u, v, l} A) (ulift.{u, w, l} B)) :
     (uliftHomEquiv.{u, v, w, l} A B).symm f = downHom.{u, v, w, l} f := rfl
 
-/-- Universe lifting is functorial on cochain differential graded algebras. -/
-@[stacks 061X "universe-lift functor on cochain DGAs"]
-def uliftFunctor :
-    CochainDGAlgebra.{u, v} R ⥤ CochainDGAlgebra.{u, max v l} R where
-  obj := ulift
-  map f := uliftHom f
-  map_id := by
-    intro A
-    apply ulift_hom_ext
-    intro n x
-    rfl
-  map_comp := by
-    intro A B C f g
-    apply ulift_hom_ext
-    intro n x
-    rfl
-
-/-- The DGA universe-lift functor uses `ulift` on objects. -/
-@[simp, stacks 061X "cochain-DGA universe-lift functor on objects"]
-theorem uliftFunctor_obj (A : CochainDGAlgebra.{u, v} R) :
-    (uliftFunctor.{u, v, l} (R := R)).obj A = ulift.{u, v, l} A := rfl
-
-/-- The DGA universe-lift functor uses `uliftHom` on morphisms. -/
-@[simp, stacks 061X "cochain-DGA universe-lift functor on morphisms"]
-theorem uliftFunctor_map {A B : CochainDGAlgebra.{u, v} R}
-    (f : CochainDGAlgebra.Hom A B) :
-    (uliftFunctor.{u, v, l} (R := R)).map f = uliftHom.{u, v, v, l} f := rfl
-
-/-- The DGA universe-lift functor is fully faithful on morphisms. -/
-@[stacks 061X "full faithfulness of the cochain-DGA universe lift"]
-def fullyFaithfulUliftFunctor :
-    (uliftFunctor.{u, v, l} (R := R)).FullyFaithful where
-  preimage f := downHom f
-  map_preimage := by
-    intro A B f
-    exact uliftHom_downHom f
-  preimage_map := by
-    intro A B f
-    exact downHom_uliftHom f
-
-/-- The cochain-DGA universe-lift functor is full. -/
-@[stacks 061X "full instance for the cochain-DGA universe lift"]
-instance uliftFunctorFull : (uliftFunctor.{u, v, l} (R := R)).Full :=
-  (fullyFaithfulUliftFunctor.{u, v, l} (R := R)).full
-
-/-- The cochain-DGA universe-lift functor is faithful. -/
-@[stacks 061X "faithful instance for the cochain-DGA universe lift"]
-instance uliftFunctorFaithful : (uliftFunctor.{u, v, l} (R := R)).Faithful :=
-  (fullyFaithfulUliftFunctor.{u, v, l} (R := R)).faithful
-
 /-- Degreewise carrier of a universe-lifted cochain DGA. -/
 @[simp, stacks 061V "degreewise carrier of a lifted cochain DGA"]
 theorem ulift_X (A : CochainDGAlgebra.{u, v} R) (n : ℤ) :

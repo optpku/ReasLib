@@ -38,35 +38,15 @@ variable [Preadditive A] [CategoryWithHomology A]
 
 namespace homotopyEquivalences.alternatingFace
 
-/-- Simplicial homotopy equivalences lie in the inverse image of chain-complex
-quasi-isomorphisms under the alternating-face complex functor. -/
-@[stacks 019T "alternating-face complexes send homotopy equivalences to quasi-isomorphisms"]
-theorem le_quasiIso :
-    homotopyEquivalences A ≤
-      (HomologicalComplex.quasiIso A (ComplexShape.down ℕ)).inverseImage
-        (alternatingFaceMapComplex A) := sorry
-
 end homotopyEquivalences.alternatingFace
 
 namespace HomotopyEquiv
 
 namespace alternatingFace
 
-/-- A structured simplicial homotopy equivalence induces a quasi-isomorphism on alternating-face
-complexes. -/
-@[stacks 019T "structured alternating-face homotopy-equivalence quasi-isomorphism"]
-instance quasiIso (e : HomotopyEquiv U V) :
-    QuasiIso ((alternatingFaceMapComplex A).map e.hom) := sorry
-
 end alternatingFace
 
 end HomotopyEquiv
-
-/-- A simplicial homotopy-equivalence morphism induces a quasi-isomorphism on alternating-face
-complexes. -/
-@[stacks 019T "alternating-face homotopy-equivalence quasi-isomorphism"]
-theorem IsHomotopyEquivalence.alternatingFace.quasiIso (hf : IsHomotopyEquivalence f) :
-    QuasiIso ((alternatingFaceMapComplex A).map f) := sorry
 
 end AlternatingFace
 
@@ -76,35 +56,15 @@ variable [Abelian A]
 
 namespace homotopyEquivalences.normalizedMoore
 
-/-- Simplicial homotopy equivalences lie in the inverse image of chain-complex
-quasi-isomorphisms under the normalized Moore complex functor. -/
-@[stacks 019T "normalized Moore complexes send homotopy equivalences to quasi-isomorphisms"]
-theorem le_quasiIso :
-    homotopyEquivalences A ≤
-      (HomologicalComplex.quasiIso A (ComplexShape.down ℕ)).inverseImage
-        (normalizedMooreComplex A) := sorry
-
 end homotopyEquivalences.normalizedMoore
 
 namespace HomotopyEquiv
 
 namespace normalizedMoore
 
-/-- A structured simplicial homotopy equivalence induces a quasi-isomorphism on normalized Moore
-complexes. -/
-@[stacks 019T "structured homotopy-equivalence quasi-isomorphism"]
-instance quasiIso (e : HomotopyEquiv U V) :
-    QuasiIso ((normalizedMooreComplex A).map e.hom) := sorry
-
 end normalizedMoore
 
 end HomotopyEquiv
-
-/-- A simplicial homotopy-equivalence morphism induces a quasi-isomorphism on normalized Moore
-complexes. -/
-@[stacks 019T "homotopy-equivalence quasi-isomorphism"]
-theorem IsHomotopyEquivalence.normalizedMoore.quasiIso (hf : IsHomotopyEquivalence f) :
-    QuasiIso ((normalizedMooreComplex A).map f) := sorry
 
 end NormalizedMoore
 

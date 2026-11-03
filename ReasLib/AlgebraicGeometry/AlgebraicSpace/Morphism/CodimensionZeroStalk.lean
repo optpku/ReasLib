@@ -58,15 +58,4 @@ theorem stalkMap_eq {S : Scheme.{u}} {X : AlgebraicSpace S} (c : OpenImmersionCh
 
 end OpenImmersionChart
 
-/-- If weakly associated points have codimension zero, irreducible components are finite on
-compact étale opens, and codimension-zero points have monomorphic field representatives,
-then every codimension-zero point lies on a pointed open scheme chart. -/
-theorem exists_isOpenImmersion_chart_of_mem_codimZero {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [HasFiniteIrreducibleComponentsOnCompactOpens X]
-    (hweak : X.weakAss ⊆ codimZeroPoints X)
-    (hmono : ∀ η ∈ codimZeroPoints X, existsMonoFieldValuedPoint X η)
-    (η : codimZeroPoints X) :
-    ∃ c : OpenImmersionChart X, Points.mapOfOver c.ι c.u = η :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

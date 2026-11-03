@@ -39,18 +39,5 @@ let `F` be a coherent `𝒪_X`-module, and let `L 1, …, L r` be invertible
 `𝒪_X`-modules. The map `n ↦ χ(X, F ⊗ L 1^{⊗ n 1} ⊗ ⋯ ⊗ L r^{⊗ n r})` is a
 numerical polynomial in `n 1, …, n r` of total degree at most the dimension of
 the scheme-theoretic support of `F`. -/
-@[stacks 0DN4] #check
-  (AlgebraicGeometry.AlgebraicSpace.eulerCharacteristic_multiTwist_isMvNumericalPolynomialOfTotalDegreeLE :
-    ∀ {k : Type u} [Field k] {X : AlgebraicSpace (Spec (CommRingCat.of k))}
-    [Proper (SchemeRealization.toBase X)] [IsLocallyNoetherian X]
-    [Abelian X.Modules]
-    [Abelian (ofOver (Over.mk (𝟙 (Spec (CommRingCat.of k))))).Modules]
-    [HasInjectiveResolutions X.Modules]
-    (F : X.Modules) [F.IsCoherent] {r : ℕ} (L : Fin r → X.Modules)
-    [∀ j : Fin r, isInvertibleObject (L j)],
-    IsMvNumericalPolynomialOfTotalDegreeLE
-      (fun n ↦ eulerCharacteristic (𝟙 (Spec (CommRingCat.of k))) (SchemeRealization.toBase X)
-        (multiTwist F L n))
-      (dimension (schemeTheoreticSupport F).X))
 
 end AlgebraicGeometry.AlgebraicSpace

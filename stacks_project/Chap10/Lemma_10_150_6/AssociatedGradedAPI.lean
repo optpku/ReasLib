@@ -17,4 +17,3 @@ public import ReasLib.RingTheory.Ideal.AssociatedGraded.Basic
 -- pieces, ...) are owned by `ReasLib.RingTheory.Ideal.AssociatedGraded.Basic`.
 -- This file only keeps the helper unique to Lemma 10.150.6.
 
-#check @ReesAlgebra.Grading.map_mem_grade

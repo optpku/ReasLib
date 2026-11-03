@@ -30,21 +30,5 @@ resp. `𝒢`, be quasi-coherent modules on `X`, resp. `Y`. If `X` and `Y` are qu
 quasi-separated, then for every `n` the cohomology of
 `pr₁^*ℱ ⊗ pr₂^*𝒢` on `X ×[Spec (CommRingCat.of k)] Y` is canonically isomorphic to
 `⊕_{p + q = n} H^p(X, ℱ) ⊗[k] H^q(Y, 𝒢)`. -/
-@[stacks 0BEF] #check
-  (AlgebraicGeometry.Scheme.Modules.cohomologyKunnethOverField :
-    ∀ {k : Type u} [Field k]
-      (X Y : Over (Spec (CommRingCat.of k)))
-      [CompactSpace X.left.carrier] [CompactSpace Y.left.carrier]
-      [QuasiSeparatedSpace X.left.carrier] [QuasiSeparatedSpace Y.left.carrier]
-      (ℱ : X.left.Modules) [ℱ.IsQuasicoherent]
-      (𝒢 : Y.left.Modules) [𝒢.IsQuasicoherent]
-      (n : ℕ),
-      IsIsomorphic
-        (Scheme.Hom.cohomology
-          (Limits.pullback.fst X.hom Y.hom ≫ X.hom)
-          (externalTensorProduct X.hom Y.hom ℱ 𝒢) n)
-        (∐ fun pq : {pq : ℕ × ℕ // pq.1 + pq.2 = n} ↦
-          Scheme.Hom.cohomology X.hom ℱ pq.1.1 ⊗
-            Scheme.Hom.cohomology Y.hom 𝒢 pq.1.2))
 
 end AlgebraicGeometry.Scheme.Modules

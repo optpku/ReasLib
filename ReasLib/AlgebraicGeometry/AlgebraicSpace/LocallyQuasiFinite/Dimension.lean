@@ -24,19 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The local-ring dimension at a point of an algebraic space is at most the
-local-ring dimension at its image under a locally quasi-finite morphism. -/
-theorem localRingDimAt_le_of_locallyQuasiFinite {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyQuasiFinite f] (x : Points X) :
-    localRingDimAt x ≤ localRingDimAt (Points.map f x) :=
-  sorry
-
-/-- The dimension of an algebraic space is at most the dimension of the target
-of a locally quasi-finite morphism. -/
-@[stacks 0ED0]
-theorem dimension_le_of_locallyQuasiFinite {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [LocallyQuasiFinite f] :
-    dimension X ≤ dimension Y :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

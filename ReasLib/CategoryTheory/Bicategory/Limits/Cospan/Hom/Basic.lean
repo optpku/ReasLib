@@ -30,16 +30,6 @@ variable {x y z x' y' z' x'' y'' z'' : B}
 variable {f : x ⟶ z} {g : y ⟶ z} {f' : x' ⟶ z'} {g' : y' ⟶ z'}
 variable {f'' : x'' ⟶ z''} {g'' : y'' ⟶ z''}
 
-/-- The identity strong transformation of a bicategorical cospan. -/
-def id (f : x ⟶ z) (g : y ⟶ z) : CospanTransform f g f g :=
-  Pseudofunctor.StrongTrans.id (cospan f g)
-
-/-- Vertical composition of bicategorical cospan transformations. -/
-def comp
-    (ψ : CospanTransform f g f' g') (φ : CospanTransform f' g' f'' g'') :
-    CospanTransform f g f'' g'' :=
-  Pseudofunctor.StrongTrans.vcomp ψ φ
-
 /- Data audit (mathlib 4.32): `id` and `comp` delegate to the canonical strong-transformation
 operations. They introduce no new non-`Prop` choices; deferred coherence is inherited from the
 ambient pseudofunctor API. -/

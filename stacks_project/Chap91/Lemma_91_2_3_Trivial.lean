@@ -30,10 +30,6 @@ def trivFstRingHom (B N : Type u) [CommRing B] [AddCommGroup N] [Module B N]
     TrivSqZeroExt B N →+* B :=
   (TrivSqZeroExt.fstHom B B N).toRingHom
 
-#check (trivialSolution : ∀ (A B N : Type u) [CommRing A] [CommRing B] [Algebra A B]
-  [AddCommGroup N] [Module B N] [Module A N] [IsScalarTower A B N],
-  Solution (B := B) (N := N) (RingHom.id A) (zeroKernelMap A B N))
-
 end SquareZeroExtension
 
 end RingHom

@@ -36,13 +36,4 @@ variable {C : Type u₁} {D : Type u₂}
   [∀ n : ℤ, (shiftFunctor D n).Additive]
   [Pretriangulated C] [Pretriangulated D]
 
-/-- the inverse image of a triangulation-compatible morphism property along a full
-and faithful triangulated functor is triangulation-compatible. -/
-@[stacks 0GSL "triangulation compatibility under inverse image"]
-instance inverseImage (W : MorphismProperty D) (F : C ⥤ D)
-    [W.IsCompatibleWithTriangulation] [W.RespectsIso]
-    [F.CommShift ℤ] [F.IsTriangulated] [F.Full] [F.Faithful] :
-    (W.inverseImage F).IsCompatibleWithTriangulation := sorry
-
-
 end CategoryTheory.MorphismProperty.IsCompatibleWithTriangulation

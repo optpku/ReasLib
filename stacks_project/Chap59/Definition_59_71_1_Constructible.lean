@@ -26,6 +26,5 @@ namespace CategoryTheory.Sheaf
     Sheaf X.smallEtaleTopology D → Prop)
 
 /- The affine finite-stratification specification is available to source-facing chapter consumers. -/
-#check @isConstructibleEtale_iff
 
 end CategoryTheory.Sheaf

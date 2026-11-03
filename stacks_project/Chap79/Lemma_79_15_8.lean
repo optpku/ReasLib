@@ -28,33 +28,5 @@ separated étale morphism `g : U' ⟶ U`, and a point `u'` of `U'` lying over
 to `U'` is strongly split over `u'`. The space `U'` may be taken to be
 `(finitePart (ofScheme G)).U.left`, the map `g` to be `finitePartToU`, and
 the point `u'` to arise from `strongSplittingHom`. -/
-@[stacks 04RX] #check (AlgebraicGeometry.GroupoidScheme.exists_separatedEtale_scheme_isStronglySplitOver :
-  ∀ {S : Scheme.{u}}
-    (G : GroupoidScheme S) (u : G.U.left) [StrongSplitting G u]
-    [AlgebraicGeometry.Flat G.s.left] [AlgebraicGeometry.Flat G.t.left]
-    [AlgebraicGeometry.LocallyOfFinitePresentation G.s.left]
-    [AlgebraicGeometry.LocallyOfFinitePresentation G.t.left],
-    ∃ (U' : Over S) (g : U' ⟶ G.U) (u' : U'.left),
-      IsSeparated g.left ∧ AlgebraicGeometry.Etale g.left ∧ g.left u' = u ∧
-        IsIso (g.left.residueFieldMap u') ∧
-          GroupoidAlgebraicSpace.IsStronglySplitOver
-            (GroupoidAlgebraicSpace.pullback (GroupoidAlgebraicSpace.ofScheme G)
-              (objectRestrictionHom G (ofOverMap g)))
-            (ofOver.pointsEquiv U' u'))
-
-#check (AlgebraicGeometry.GroupoidScheme.exists_separatedEtale_residueMap_isStronglySplitOver :
-  ∀ {S : Scheme.{u}}
-    (G : GroupoidScheme S) (u : G.U.left) [StrongSplitting G u]
-    [AlgebraicGeometry.Flat G.s.left] [AlgebraicGeometry.Flat G.t.left]
-    [AlgebraicGeometry.LocallyOfFinitePresentation G.s.left]
-    [AlgebraicGeometry.LocallyOfFinitePresentation G.t.left],
-    ∃ (U' : Over S) (g : U' ⟶ G.U)
-      (u' : ofOver (residueOver G u) ⟶ ofOver U'),
-      IsSeparated g.left ∧ AlgebraicGeometry.Etale g.left ∧
-        u' ≫ ofOverMap g = residueMap G u ∧
-          GroupoidAlgebraicSpace.IsStronglySplitOver
-            (GroupoidAlgebraicSpace.pullback (GroupoidAlgebraicSpace.ofScheme G)
-              (objectRestrictionHom G (ofOverMap g)))
-            (residueFieldPoint G u u'))
 
 end AlgebraicGeometry.GroupoidScheme

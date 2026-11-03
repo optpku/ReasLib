@@ -18,7 +18,4 @@ universe u
 (equivalently `(m, x₁, …, xₙ)`) satisfies
 `ringKrullDim (Localization.AtPrime m') = ringKrullDim R + n`.
 The identity also holds for `n = 0`. -/
-@[stacks 02LU] #check (MvPolynomial.ringKrullDim_localizationAtPrime_spanMapCX :
-  ∀ {R : Type u} [CommRing R] [IsNoetherianRing R] [IsLocalRing R] (n : ℕ),
-    ringKrullDim (Localization.AtPrime
-      (MvPolynomial.spanMapCX (Fin n) (IsLocalRing.maximalIdeal R))) = ringKrullDim R + n)
+

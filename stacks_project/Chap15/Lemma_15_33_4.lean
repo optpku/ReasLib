@@ -19,5 +19,4 @@ public import ReasLib.RingTheory.CompleteIntersection.RelativeGlobal.KoszulRegul
 
 /- Lemma 15.33.4, tag `07D2`: the displayed relations of a relative global
 complete-intersection quotient presentation form a Koszul-regular sequence. -/
-@[stacks 07D2 "Lemma 15.33.4"]
-#check @Algebra.Presentation.IsRelativeGlobalCompleteIntersection.naive_relations_isKoszulRegularSequence
+

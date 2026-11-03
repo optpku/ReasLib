@@ -26,12 +26,4 @@ universe u
 open AlgebraicGeometry.AlgebraicStack
 
 /- Lemma 101.49.1: The space of points of a decent algebraic stack is Kolmogorov. -/
-@[stacks 0GW7] #check (AlgebraicGeometry.AlgebraicStack.IsDecent.t0Space :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X] [IsDecent X]
-    (τ : TopologicalSpace (Points X)), IsPointsTopology X τ → @T0Space (Points X) τ)
 
-#check (AlgebraicGeometry.AlgebraicStack.IsDecent.eq_of_specializes_specializes :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X] [IsDecent X]
-    {τ : TopologicalSpace (Points X)}, IsPointsTopology X τ →
-    ∀ {x x' : Points X}, @Specializes (Points X) τ x x' →
-      @Specializes (Points X) τ x' x → x = x')

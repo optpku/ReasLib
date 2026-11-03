@@ -41,34 +41,6 @@ noncomputable def baseChangeRight (t : Cofork f g) {T : C} (p : T ⟶ t.pt)
   pullback.map (f ≫ t.π) p t.π p g (𝟙 T) (𝟙 t.pt)
     (by simpa using t.condition) (by simp)
 
-/-- The left base-changed arrow has the expected first projection. -/
-@[reassoc (attr := simp)]
-theorem baseChangeLeft_fst (t : Cofork f g) {T : C} (p : T ⟶ t.pt)
-    [HasPullback (f ≫ t.π) p] [HasPullback t.π p] :
-    t.baseChangeLeft p ≫ pullback.fst t.π p =
-      pullback.fst (f ≫ t.π) p ≫ f := sorry
-
-/-- The left base-changed arrow has the expected second projection. -/
-@[reassoc (attr := simp)]
-theorem baseChangeLeft_snd (t : Cofork f g) {T : C} (p : T ⟶ t.pt)
-    [HasPullback (f ≫ t.π) p] [HasPullback t.π p] :
-    t.baseChangeLeft p ≫ pullback.snd t.π p =
-      pullback.snd (f ≫ t.π) p := sorry
-
-/-- The right base-changed arrow has the expected first projection. -/
-@[reassoc (attr := simp)]
-theorem baseChangeRight_fst (t : Cofork f g) {T : C} (p : T ⟶ t.pt)
-    [HasPullback (f ≫ t.π) p] [HasPullback t.π p] :
-    t.baseChangeRight p ≫ pullback.fst t.π p =
-      pullback.fst (f ≫ t.π) p ≫ g := sorry
-
-/-- The right base-changed arrow has the expected second projection. -/
-@[reassoc (attr := simp)]
-theorem baseChangeRight_snd (t : Cofork f g) {T : C} (p : T ⟶ t.pt)
-    [HasPullback (f ≫ t.π) p] [HasPullback t.π p] :
-    t.baseChangeRight p ≫ pullback.snd t.π p =
-      pullback.snd (f ≫ t.π) p := sorry
-
 /-- The cofork obtained by base changing a cofork along a morphism to its point. -/
 noncomputable def baseChange (t : Cofork f g) {T : C} (p : T ⟶ t.pt)
     [HasPullback (f ≫ t.π) p] [HasPullback t.π p] :
@@ -77,11 +49,5 @@ noncomputable def baseChange (t : Cofork f g) {T : C} (p : T ⟶ t.pt)
     (by
       dsimp only [baseChangeLeft, baseChangeRight, pullback.map]
       rw [pullback.lift_snd, pullback.lift_snd])
-
-/-- The leg of the base-changed cofork is the second pullback projection. -/
-@[simp]
-theorem baseChange_π (t : Cofork f g) {T : C} (p : T ⟶ t.pt)
-    [HasPullback (f ≫ t.π) p] [HasPullback t.π p] :
-    (t.baseChange p).π = pullback.snd t.π p := sorry
 
 end CategoryTheory.Limits.Cofork

@@ -33,12 +33,6 @@ source-open neighborhood of that point is a regular immersion. -/
 def IsRegularImmersionNear {X Z : Scheme.{u}} (i : Z ⟶ X) (z : Z) : Prop :=
   ∃ U : Z.Opens, z ∈ U ∧ IsRegularImmersion (U.ι ≫ i)
 
-/-- Regularity of a scheme morphism near a source point is characterized by a source-open
-neighborhood on which its restriction is a regular immersion. -/
-theorem isRegularImmersionNear_iff {X Z : Scheme.{u}} (i : Z ⟶ X) (z : Z) :
-    IsRegularImmersionNear i z ↔
-      ∃ U : Z.Opens, z ∈ U ∧ IsRegularImmersion (U.ι ≫ i) := sorry
-
 section
 
 variable {X Y Z : Scheme.{u}}
@@ -60,18 +54,6 @@ variable [HasWeakSheafify (Opens.grothendieckTopology ↥Y) AddCommGrpCat.{u}]
 variable [(Opens.grothendieckTopology ↥Y).WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable [Limits.HasBinaryCoproducts
   (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥Y) CommRingCat.{u})]
-
-/-- For two composable immersions into a locally Noetherian scheme, regularity of both factors,
-regularity of the first factor and the composite, and regularity of the composite together with
-a neighborhood splitting of the conormal transitivity complex are equivalent. -/
-theorem isRegularImmersionNear_tfae_of_comp_and_conormal
-    [IsLocallyNoetherian X] (i : Z ⟶ Y) (j : Y ⟶ X) [IsImmersion i] [IsImmersion j]
-    (z : Z) :
-    List.TFAE
-      [ IsRegularImmersionNear i z ∧ IsRegularImmersionNear j (i.base z),
-        IsRegularImmersionNear i z ∧ IsRegularImmersionNear (i ≫ j) z,
-        IsRegularImmersionNear (i ≫ j) z ∧
-          Scheme.Hom.Conormal.Transitivity.IsSplitExactNear i j z ] := sorry
 
 end
 

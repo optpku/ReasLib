@@ -24,14 +24,4 @@ universe u v
 
 namespace AlgebraicGeometry.FppfCover
 
-/-- Every fppf cover of a scheme admits an fppf refinement whose component
-morphisms are locally quasi-finite. -/
-@[stacks 0572]
-theorem exists_locallyQuasiFiniteRefinement
-    {S : Scheme.{u}} (𝒰 : FppfCover.{u, v} S) :
-    ∃ (𝒱 : FppfCover.{u, max u v} S)
-      (φ : Precoverage.ZeroHypercover.Hom
-        Scheme.fppfPrecoverage 𝒱 𝒰),
-      ∀ j : 𝒱.I₀, LocallyQuasiFinite (𝒱.f j) := sorry
-
 end AlgebraicGeometry.FppfCover

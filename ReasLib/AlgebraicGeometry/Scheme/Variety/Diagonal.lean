@@ -30,20 +30,4 @@ namespace AlgebraicGeometry.SchemeOverField
 
 variable {k : Type u} [Field k] [IsAlgClosed k]
 
-/-- The diagonal of a regular variety over an algebraically closed field is a regular
-immersion. -/
-@[instance]
-theorem diagonal_isRegularImmersion (X : SchemeOverField k) [Variety X]
-    [Scheme.Regular X.left] :
-    IsRegularImmersion (pullback.diagonal X.hom) := sorry
-
-/-- The conormal sheaf of the diagonal of a regular variety over an algebraically closed
-field is finite locally free of rank equal to the dimension of the variety. -/
-@[instance]
-theorem diagonal_conormal_isFiniteLocallyFreeOfRank
-    (X : SchemeOverField k) [Variety X] [Scheme.Regular X.left] :
-    Scheme.Modules.IsFiniteLocallyFreeOfRank
-      (baseFieldTrdegAt X (genericPoint X.left))
-      (Scheme.Hom.conormalSheaf (pullback.diagonal X.hom)) := sorry
-
 end AlgebraicGeometry.SchemeOverField

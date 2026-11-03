@@ -32,22 +32,7 @@ universe u z
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-variable {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
+variable {S : Scheme.{u}} (X : GroupoidsOver S) 
 variable [UnivLE.{u + 1, z}]
-
-/-- The object property of abelian sheaves on the fppf site whose values
-vanish at every object with flat 2-Yoneda morphism. -/
-def vanishesOnFlat :
-    ObjectProperty (Sheaf (inheritedFppfTopology X) AddCommGrpCat.{z}) :=
-  fun F ↦ PresheafWithValues.vanishesOn (isFlat X) F.obj
-
-/-- An unbounded derived object of fppf abelian sheaves whose cohomology
-sheaves vanish on flat objects has zero derived sections at every flat object. -/
-theorem isZero_rGamma_of_parasitic_cohomology
-    (K : DerivedCategory (Sheaf (inheritedFppfTopology X) AddCommGrpCat.{z}))
-    (hK : DerivedCategory.cohomologyIn (vanishesOnFlat X) K)
-    {x : X.total} (hx : isFlat X x) :
-    IsZero ((siteAbelianSectionsDerived (inheritedFppfTopology X) x).obj K) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicStack

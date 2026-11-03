@@ -164,111 +164,10 @@ noncomputable def homologyExtIso
 
 variable [HasInjectiveResolutions (Sheaf J AddCommGrpCat.{max u v})]
 
-/-- The right derived Hom functor is canonically the homology of Hom applied to a chosen
-injective resolution. -/
-noncomputable def rightDerivedHomologyIso
-    (U : C) {F : Sheaf J AddCommGrpCat.{max u v}} (I : InjectiveResolution F) (p : ℕ) :
-    ((homFunctor J U).rightDerived p).obj F ≅
-      mappedHomology J U I p :=
-  (InjectiveResolution.RightDerived.homologyIso I (homFunctor J U) p).symm
-
-/-- The right derived Hom functor from the sheafified free abelian representable evaluates to
-the corresponding `Ext` object. -/
-noncomputable def rightDerivedHomIsoExt
-    (U : C) {F : Sheaf J AddCommGrpCat.{max u v}}
-    (I : InjectiveResolution F) (p : ℕ) :
-    ((homFunctor J U).rightDerived p).obj F ≅
-      AddCommGrpCat.of (Ext (generator J U) F p) :=
-  rightDerivedHomologyIso J U I p ≪≫ homologyExtIso J U I p
-
-/-- Evaluating the derived sheaf inclusion is canonically the derived sections functor. -/
-noncomputable def derivedEvaluationIsoSections (U : C) (p : ℕ) :
-    (sheafToPresheaf J AddCommGrpCat.{max u v}).rightDerived p ⋙
-        (evaluation Cᵒᵖ AddCommGrpCat.{max u v}).obj (op U) ≅
-      (siteAbelianSectionsFunctor J U).rightDerived p :=
-  (Functor.RightDerived.postcompIso
-      (sheafToPresheaf J AddCommGrpCat.{max u v})
-      ((evaluation Cᵒᵖ AddCommGrpCat.{max u v}).obj (op U)) p).symm ≪≫
-    NatIso.rightDerived
-      (sheafSectionsNatIsoEvaluation
-        (J := J) (A := AddCommGrpCat.{max u v}) (X := U)).symm p
-
-/-- Derived sections are canonically derived Hom from the sheafified free abelian
-representable. -/
-noncomputable def derivedSectionsIsoHom
-    (U : C) (p : ℕ) :
-    (siteAbelianSectionsFunctor J U).rightDerived p ≅
-      (homFunctor J U).rightDerived p :=
-  (NatIso.rightDerived (homSectionsIso J U) p).symm
-
-/-- Evaluation of the derived sheaf inclusion is canonically derived Hom from the sheafified free
-abelian representable. -/
-noncomputable def derivedValueIso
-    (U : C) (p : ℕ) :
-    (sheafToPresheaf J AddCommGrpCat.{max u v}).rightDerived p ⋙
-        (evaluation Cᵒᵖ AddCommGrpCat.{max u v}).obj (op U) ≅
-      (homFunctor J U).rightDerived p :=
-  derivedEvaluationIsoSections J U p ≪≫ derivedSectionsIsoHom J U p
-
-/-- The explicit comparison at one coefficient sheaf and one object of the site. -/
-noncomputable def appIso
-    (F : Sheaf J AddCommGrpCat.{max u v}) (U : C) (p : ℕ) :
-    ((((sheafToPresheaf J AddCommGrpCat.{max u v}).rightDerived p).obj F).obj
-      (op U)) ≅
-      (F.cohomologyPresheaf p).obj (op U) :=
-  (derivedValueIso J U p).app F ≪≫
-    rightDerivedHomIsoExt J U (injectiveResolution F) p
-
-/-- On one coefficient sheaf, the derived inclusion is canonically its cohomology presheaf. -/
-noncomputable def objIso
-    (F : Sheaf J AddCommGrpCat.{max u v}) (p : ℕ) :
-    ((sheafToPresheaf J AddCommGrpCat.{max u v}).rightDerived p).obj F ≅
-      (cohomologyPresheafFunctor J p :
-        Sheaf J AddCommGrpCat.{max u v} ⥤ Cᵒᵖ ⥤ AddCommGrpCat.{max u v}).obj F :=
-  NatIso.ofComponents (fun U ↦ appIso J F U.unop p) sorry
-
-/-- The component of the objectwise presheaf comparison at `U`. -/
-@[simp]
-theorem objIso_app
-    (F : Sheaf J AddCommGrpCat.{max u v}) (U : C) (p : ℕ) :
-    (objIso J F p).app (op U) = appIso J F U p := by
-  rfl
-
 end CohomologyPresheaf
 
 variable [HasExt (Sheaf J AddCommGrpCat.{max u v})]
 variable [HasInjectiveResolutions (Sheaf J AddCommGrpCat.{max u v})]
-
-/-- The degree-`p` right derived functor of additive sheaf
-inclusion is canonically the cohomology-presheaf functor. -/
-@[stacks 03AY "derived sheaf inclusion as a cohomology presheaf"]
-noncomputable def cohomologyPresheafIso (p : ℕ) :
-    (sheafToPresheaf J AddCommGrpCat.{max u v}).rightDerived p ≅
-      (cohomologyPresheafFunctor J p :
-        Sheaf J AddCommGrpCat.{max u v} ⥤ Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) :=
-  NatIso.ofComponents (fun F ↦ CohomologyPresheaf.objIso.{u, v} J F p) sorry
-
-/-- Evaluating the forward comparison gives the canonical objectwise comparison. -/
-theorem cohomologyPresheafIso_hom_app_app
-    (p : ℕ) (F : Sheaf J AddCommGrpCat.{max u v}) (U : C) :
-    ((cohomologyPresheafIso J p).hom.app F).app (op U) =
-      (CohomologyPresheaf.appIso J F U p).hom := by
-  rfl
-
-/-- Evaluating the inverse comparison gives the inverse canonical objectwise comparison. -/
-theorem cohomologyPresheafIso_inv_app_app
-    (p : ℕ) (F : Sheaf J AddCommGrpCat.{max u v}) (U : C) :
-    ((cohomologyPresheafIso J p).inv.app F).app (op U) =
-      (CohomologyPresheaf.appIso J F U p).inv := by
-  rfl
-
-/-- Compatibility view of `cohomologyPresheafIso`. -/
-theorem cohomologyPresheafComparison (p : ℕ) :
-    IsIsomorphic
-      ((sheafToPresheaf J AddCommGrpCat.{max u v}).rightDerived p)
-      (cohomologyPresheafFunctor J p :
-        Sheaf J AddCommGrpCat.{max u v} ⥤ Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) := by
-  exact ⟨cohomologyPresheafIso J p⟩
 
 namespace CohomologyPresheaf.Heterogeneous
 
@@ -316,39 +215,6 @@ noncomputable def sectionsComplexIso
 
 variable [HasInjectiveResolutions (Sheaf K AddCommGrpCat.{v})]
 variable [HasExt.{v} (Sheaf K AddCommGrpCat.{v})]
-
-/-- Derived sections identify with objectwise sheaf cohomology without changing the
-coefficient universe, via the Hom complex of an injective resolution. -/
-noncomputable def derivedSectionsIsoHPrime
-    (U : D) (F : Sheaf K AddCommGrpCat.{v}) (degree : ℕ) :
-    ((siteAbelianSectionsFunctor K U).rightDerived degree).obj F ≅ F.H' degree U :=
-  let resolution := injectiveResolution F
-  let sections := ((siteAbelianSectionsFunctor K U).mapHomologicalComplex (up ℤ)).obj
-    resolution.cochainComplex
-  let homologyComparison :=
-    (sections.mapHomologyIso AddCommGrpCat.uliftFunctor.{u, v} (Int.ofNat degree)).symm ≪≫
-      HomologicalComplex.homologyMapIso (sectionsComplexIso K U resolution)
-        (Int.ofNat degree)
-  ((InjectiveResolution.RightDerived.homologyIso resolution
-      (siteAbelianSectionsFunctor K U) degree).symm.addCommGroupIsoToAddEquiv.trans
-    (AddEquiv.ulift.symm.trans
-      (homologyComparison.addCommGroupIsoToAddEquiv.trans
-        ((CochainComplex.HomComplex.homologyAddEquiv
-          ((CochainComplex.singleFunctor _ 0).obj
-            (GrothendieckTopology.FreeAbelianYoneda.obj K U))
-          resolution.cochainComplex (Int.ofNat degree)).trans
-          (resolution.extAddEquivCohomologyClass
-            (X := GrothendieckTopology.FreeAbelianYoneda.obj K U)
-            (n := degree)).symm)))).toAddCommGrpIso
-
-/-- The injective-resolution comparison between derived sections and objectwise cohomology
-commutes with morphisms of coefficient sheaves. -/
-theorem derivedSectionsIsoHPrime_naturality
-    (U : D) {F G : Sheaf K AddCommGrpCat.{v}} (morphism : F ⟶ G) (degree : ℕ) :
-    ((siteAbelianSectionsFunctor K U).rightDerived degree).map morphism ≫
-        (derivedSectionsIsoHPrime K U G degree).hom =
-      (derivedSectionsIsoHPrime K U F degree).hom ≫
-        ((cohomologyPresheafFunctor K degree).map morphism).app (op U) := sorry
 
 end CohomologyPresheaf.Heterogeneous
 

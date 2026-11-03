@@ -39,49 +39,4 @@ variable (φ : A ⟶ B)
 variable (G : SheafOfModules (ringSheaf J (Under.mk φ).right))
 variable [derivedCategory : HasDerivedCategory (SheafOfModules (ringSheaf J (Under.mk φ).right))]
 
-/-- Incoming differentials into degree `-1` of a presentation model vanish after composing with
-a map out of the conormal source. -/
-theorem ofGenerators_d_comp_conormalHom
-    (E : Sheaf J (Type w))
-    (α : E ⟶ FreeAlgebra.Presentation.generators (Under.mk φ))
-    (f : (Presentation.ofGenerators E α).X (-1) ⟶ G)
-    (i : ℤ) (hi : (ComplexShape.up ℤ).Rel i (-1)) :
-    (Presentation.ofGenerators E α).d i (-1) ≫ f = 0 := sorry
-
-/-- The derived `Ext⁽1⁾` class of a `B`-linear map from the conormal source of a polynomial
-presentation of `B`. -/
-def conormalHomClass
-    (E : Sheaf J (Type w))
-    (α : E ⟶ FreeAlgebra.Presentation.generators (Under.mk φ))
-    (f : (Presentation.ofGenerators E α).X (-1) ⟶ G) :
-    Ext⁽(1 : ℤ)⁾(DerivedCategory.Q.obj (Presentation.ofGenerators E α),
-      DerivedCategory.Q.obj ((CochainComplex.singleFunctor _ 0).obj G)) :=
-  DerivedCategory.Q.map
-      (HomologicalComplex.mkHomToSingle f (ofGenerators_d_comp_conormalHom φ G E α f)) ≫
-    ((DerivedCategory.singleFunctors _).shiftIso (1 : ℤ) (-1) 0
-      (add_neg_cancel (1 : ℤ))).inv.app G
-
-/-- `conormalHomClass` is `DerivedCategory.Q.map` of `HomologicalComplex.mkHomToSingle`, composed
-with the canonical identification of `G` in degree `-1` with the shift of `G` in degree `0`. -/
-theorem conormalHomClass_def
-    (E : Sheaf J (Type w))
-    (α : E ⟶ FreeAlgebra.Presentation.generators (Under.mk φ))
-    (f : (Presentation.ofGenerators E α).X (-1) ⟶ G) :
-    conormalHomClass φ G E α f =
-      DerivedCategory.Q.map
-          (HomologicalComplex.mkHomToSingle f (ofGenerators_d_comp_conormalHom φ G E α f)) ≫
-        ((DerivedCategory.singleFunctors _).shiftIso (1 : ℤ) (-1) 0
-          (add_neg_cancel (1 : ℤ))).inv.app G := sorry
-
-/-- Every derived extension class of the naive cotangent complex admits a locally surjective
-polynomial presentation on which it is the class of a map out of the conormal source. -/
-theorem exists_conormalHomClass
-    (ξ : Ext⁽(1 : ℤ)⁾(DerivedCategory.Q.obj (obj A (Under.mk φ)),
-      DerivedCategory.Q.obj ((CochainComplex.singleFunctor _ 0).obj G))) :
-    ∃ (E : Sheaf J (Type w))
-      (α : E ⟶ FreeAlgebra.Presentation.generators (Under.mk φ)),
-      IsLocallySurjective (FreeAlgebra.evaluation (Under.mk φ) E α).right ∧
-        ∃ (f : (Presentation.ofGenerators E α).X (-1) ⟶ G),
-          Presentation.derivedComparison E α ≫ ξ = conormalHomClass φ G E α f := sorry
-
 end SheafOfModules.RingedSite.NaiveCotangent

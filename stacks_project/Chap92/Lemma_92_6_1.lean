@@ -37,25 +37,10 @@ variable [HasColimitsOfShape (polynomialSite β)ᵒᵖ AddCommGrpCat.{u}]
 variable [HasDerivedCategory.{t} AddCommGrpCat.{u}]
 variable [HasDerivedCategory.{q} ((polynomialSite α)ᵒᵖ ⥤ AddCommGrpCat.{u})]
 variable [HasDerivedCategory.{q'} ((polynomialSite β)ᵒᵖ ⥤ AddCommGrpCat.{u})]
-variable [Functor.HasLeftDerivedFunctor
-  (categoryOverPointColimitToDerived (polynomialSite α) AddCommGrpCat.{u})
-  (HomotopyCategory.quasiIso ((polynomialSite α)ᵒᵖ ⥤ AddCommGrpCat.{u}) (up ℤ))]
-variable [Functor.HasLeftDerivedFunctor
-  (categoryOverPointColimitToDerived (polynomialSite β) AddCommGrpCat.{u})
-  (HomotopyCategory.quasiIso ((polynomialSite β)ᵒᵖ ⥤ AddCommGrpCat.{u}) (up ℤ))]
 
 /- Lemma 92.6.1. Assume (92.6.0.1) induces a quasi-isomorphism `B ⊗[A]^L A' = B'`.
 Then, with notation as in (92.6.0.2) and `F'` in `Ab(C')`, one has
 `Lπ_!(g⁻¹ F') = Lπ'_!(F')` in `D(Ab)`. Here `g⁻¹` is
 `presheafInverseImage (mapOp sq)`, `π` is `Lπ![polynomialSite α, AddCommGrpCat]`,
 and `π'` is `Lπ![polynomialSite β, AddCommGrpCat]`. -/
-@[stacks 08QP] #check (RingedSite.Cotangent.Functoriality.inverseImage_lowerShriek :
-  ∀ (sq : CommSq ρ α β φ) (h : InducesDerivedTensorQuasiIso sq),
-    IsIsomorphic
-      ((DerivedCategory.singleFunctor
-          ((polynomialSite β)ᵒᵖ ⥤ AddCommGrpCat.{u}) (0 : ℤ)) ⋙
-        (Functor.presheafInverseImage (mapOp sq) AddCommGrpCat.{u}).mapDerivedCategory ⋙
-        Lπ![(polynomialSite α), AddCommGrpCat.{u}])
-      ((DerivedCategory.singleFunctor
-          ((polynomialSite β)ᵒᵖ ⥤ AddCommGrpCat.{u}) (0 : ℤ)) ⋙
-        Lπ![(polynomialSite β), AddCommGrpCat.{u}]))
+

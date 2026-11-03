@@ -23,9 +23,4 @@ open AlgebraicGeometry
   (AlgebraicGeometry.Scheme.Hom.gorensteinLocus :
     ∀ {X Y : Scheme.{u}}, (X ⟶ Y) → Set X)
 
-#check
-  (AlgebraicGeometry.Scheme.Hom.mem_gorensteinLocus :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X),
-      x ∈ f.gorensteinLocus ↔ f.gorensteinAt x)
-
 end AlgebraicGeometry.Scheme.Hom

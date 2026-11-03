@@ -46,42 +46,7 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 72.5.1 (1) -/
-@[stacks 0AD5] #check
-  (AlgebraicGeometry.AlgebraicSpace.genericallyFinite_tfae :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, [IsIntegral X] → [IsIntegral Y] →
-      (f : X ⟶ Y) → [LocallyOfFiniteType f] → [Dominant f] → {x : Points X} →
-      x ∈ genericPoints X →
-      List.TFAE
-        [ residueFieldTrdegAt f x = 0
-        , FiniteDimensional (Y.residueField (Points.map f x)) (X.residueField x)
-        , ∃ (U : OpenSubspace X) (V : OpenSubspace Y) (g : U.X ⟶ V.X),
-            U.pointsSet.Nonempty ∧ V.pointsSet.Nonempty ∧ IsAffine U.X ∧
-              IsAffine V.X ∧ g ≫ V.ι = U.ι ≫ f ∧ IsFinite g
-        , QuasiFiniteAt f x
-        , Points.map f ⁻¹' {Points.map f x} = {x} ])
 
 /- Lemma 72.5.1 (2) -/
-@[stacks 0AD5] #check
-  (AlgebraicGeometry.AlgebraicSpace.genericallyFinite_tfae_of_quasiCompact_or_separated :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, [IsIntegral X] → [IsIntegral Y] →
-      (f : X ⟶ Y) → [LocallyOfFiniteType f] → [Dominant f] → {x : Points X} →
-      x ∈ genericPoints X → (QuasiCompact f ∨ Separated f) →
-      List.TFAE
-        [ residueFieldTrdegAt f x = 0
-        , FiniteDimensional (Y.residueField (Points.map f x)) (X.residueField x)
-        , ∃ (U : OpenSubspace X) (V : OpenSubspace Y) (g : U.X ⟶ V.X),
-            U.pointsSet.Nonempty ∧ V.pointsSet.Nonempty ∧ IsAffine U.X ∧
-              IsAffine V.X ∧ g ≫ V.ι = U.ι ≫ f ∧ IsFinite g
-        , QuasiFiniteAt f x
-        , Points.map f ⁻¹' {Points.map f x} = {x}
-        , ∃ V : OpenSubspace Y,
-            V.pointsSet.Nonempty ∧ IsAffine V.X ∧
-              IsFinite (pullback.snd f V.ι) ])
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.map_mem_genericPoints_of_isDominant :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, [IsDecent X] → [IsDecent Y] →
-      [IsIrreducible X] → [IsIrreducible Y] → (f : X ⟶ Y) → [Dominant f] →
-      {x : Points X} → x ∈ genericPoints X → Points.map f x ∈ genericPoints Y)
 
 end AlgebraicGeometry.AlgebraicSpace

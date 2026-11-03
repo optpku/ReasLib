@@ -49,18 +49,4 @@ variable {S : Type v} [CommRing S] [Algebra R S]
 variable {N : Type w} [AddCommGroup N] [Module S N] [Module R N]
 variable [IsScalarTower R S N]
 
-/-- Membership in the relative assassin in its defining residue-field form. -/
-@[simp]
-theorem mem_relativeAssassin_iff (q : PrimeSpectrum S) :
-    q ∈ relativeAssassin R S N ↔
-      q.asIdeal ∈
-        associatedPrimesOfModule S (N ⊗[R] (q.asIdeal.under R).ResidueField) := sorry
-
-/-- Membership in the relative assassin in the equivalent fiber-module form. -/
-@[stacks 05GC "relative assassin in fiber-module form"]
-theorem mem_relativeAssassin_iff_fiber (q : PrimeSpectrum S) :
-    q ∈ relativeAssassin R S N ↔
-      q.asIdeal ∈ associatedPrimesOfModule S
-        (((q.asIdeal.under R).Fiber S) ⊗[S] N) := sorry
-
 end

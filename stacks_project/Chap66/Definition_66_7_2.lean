@@ -27,14 +27,8 @@ if any of the equivalent conditions of Lemma 66.7.1 hold. -/
 
 /- If `P` is étale-local, then `X` has property `P` if and only if every étale morphism from a
 scheme to `X` has property `P` on the source. -/
-#check (AlgebraicGeometry.AlgebraicSpace.existsSurjectiveEtale_iff_forallEtale :
-  ∀ {S : Scheme.{u}} (P : ObjectProperty Scheme.{u}) [P.IsLocal Scheme.etalePrecoverage]
-    (X : AlgebraicSpace S), hasEtaleLocal P X ↔ forallEtale P X)
 
 /- If `T` is a scheme over `S`, then `ofOver T` has an étale-local scheme property `P` if and
 only if `T.left` has property `P`. -/
-#check (AlgebraicGeometry.AlgebraicSpace.existsSurjectiveEtale_ofOver :
-  ∀ {S : Scheme.{u}} (P : ObjectProperty Scheme.{u}) [P.IsLocal Scheme.etalePrecoverage]
-    (T : Over S), hasEtaleLocal P (ofOver T) ↔ P T.left)
 
 end AlgebraicGeometry.AlgebraicSpace

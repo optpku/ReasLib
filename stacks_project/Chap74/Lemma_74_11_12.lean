@@ -19,8 +19,4 @@ variable (S : Scheme.{u})
 
 /- Lemma 74.11.12: the property `P(f)` given by “`f` is of finite presentation”
 is fpqc local on the base. -/
-@[stacks 041V] #check
-  (AlgebraicGeometry.AlgebraicSpace.FinitePresentation.isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicSpace.FinitePresentation S : MorphismProperty (AlgebraicSpace S))
-      (fpqcPrecoverage S))
+

@@ -49,32 +49,12 @@ structure Presentation.Hom {S T : ℕ ⥤ D} (α : S ⟶ T)
 
 namespace Presentation.Hom
 
-/-- Two morphisms of telescope presentations are equal when their maps between the
-presented objects are equal. -/
-@[ext]
-theorem ext {S T : ℕ ⥤ D} {α : S ⟶ T} {X Y : D}
-    {P : Presentation S X} {Q : Presentation T Y} {φ ψ : Hom α P Q}
-    (h : φ.hom = ψ.hom) : φ = ψ := sorry
-
 /-- Reindex a morphism of telescope presentations along an equality of the underlying
 diagram morphisms. -/
 def rebase {S T : ℕ ⥤ D} {α β : S ⟶ T} {X Y : D}
     {P : Presentation S X} {Q : Presentation T Y}
     (h : α = β) (φ : Hom α P Q) : Hom β P Q :=
   h ▸ φ
-
-/-- Rebasing does not change the map between the presented objects. -/
-@[simp]
-theorem rebase_hom {S T : ℕ ⥤ D} {α β : S ⟶ T} {X Y : D}
-    {P : Presentation S X} {Q : Presentation T Y}
-    (h : α = β) (φ : Hom α P Q) :
-    (rebase h φ).hom = φ.hom := sorry
-
-/-- Rebasing along reflexivity is the identity operation. -/
-@[simp]
-theorem rebase_rfl {S T : ℕ ⥤ D} {α : S ⟶ T} {X Y : D}
-    {P : Presentation S X} {Q : Presentation T Y} (φ : Hom α P Q) :
-    rebase rfl φ = φ := sorry
 
 end Presentation.Hom
 

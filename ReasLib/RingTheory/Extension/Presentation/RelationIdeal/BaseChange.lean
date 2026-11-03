@@ -31,21 +31,9 @@ variable {ι : Type t} {σ : Type x}
 
 namespace RelationIdeal
 
-/-- A relation ideal commutes with coefficient base change. -/
-theorem baseChange (P : Presentation R A ι σ) (s : Set σ) :
-    (P.baseChange R').relationIdeal s =
-      Ideal.map (MvPolynomial.map (algebraMap R R')) (P.relationIdeal s) := sorry
-
 end RelationIdeal
 
 namespace RelationCondition
-
-/-- The intrinsic relation condition is preserved by coefficient base
-change. -/
-theorem baseChange
-    (P : Presentation R A ι σ) {a : A} {s : Set σ}
-    (h : P.relationCondition a s) :
-    (P.baseChange R').relationCondition ((1 : R') ⊗ₜ[R] a) s := sorry
 
 end RelationCondition
 

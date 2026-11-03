@@ -29,13 +29,5 @@ universe u
 
 namespace AlgebraicGeometry.Polarized
 
-#check (AlgebraicGeometry.Polarized.instIsFiberedInGroupoids_toOverSpecZ.{u} :
-  Functor.IsFibered.InGroupoids (p ⋙ toOverSpecZ))
-
-#check (AlgebraicGeometry.Polarized.toGroupoidsOverSpecZ.{u} : GroupoidsOver specZ)
-
-#check (AlgebraicGeometry.Polarized.toGroupoidsOverSpecZ_p.{u} :
-  toGroupoidsOverSpecZ.p = p ⋙ toOverSpecZ)
-
 end AlgebraicGeometry.Polarized
 

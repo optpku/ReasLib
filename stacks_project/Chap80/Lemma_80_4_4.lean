@@ -31,13 +31,5 @@ and assume `P` is stable under composition. For maps `a₁ : F₁ ⟶ G₁` and
 `a₂ : F₂ ⟶ G₂` of presheaves on `(Sch/S)_fppf` that are representable by
 algebraic spaces and have `P`, the product morphism
 `prod.map a₁ a₂ : F₁ ⨯ F₂ ⟶ G₁ ⨯ G₂` (Stacks `a₁ × a₂`) also has `P`. -/
-@[stacks 046H]
-#check (AlgebraicGeometry.AlgebraicSpace.relativeAlgebraicSpaces.prod_map :
-    ∀ {S : Scheme.{u}}
-    {P : MorphismProperty (AlgebraicSpace S)} [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget (fppfPrecoverage S)] [P.IsStableUnderComposition]
-    {F₁ F₂ G₁ G₂ : (Over S)ᵒᵖ ⥤ Type u} (a₁ : F₁ ⟶ G₁) (a₂ : F₂ ⟶ G₂)
-    (ha₁ : relativeAlgebraicSpaces P a₁) (ha₂ : relativeAlgebraicSpaces P a₂),
-    relativeAlgebraicSpaces P (prod.map a₁ a₂))
 
 end AlgebraicGeometry.AlgebraicSpace

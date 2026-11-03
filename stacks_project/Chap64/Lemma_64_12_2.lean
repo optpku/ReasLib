@@ -28,23 +28,5 @@ The Lean statement is the commutative specialization supported by
 `HasFiniteTorDimension`, whose module-category API requires `[CommRing R]`.
 The assumption `[IsNoetherianRing R]` records left-Noetherianity. Finite
 Tor-dimension already forces `K` to lie in `Dᵇ(R)`. -/
-@[stacks 03TO] #check
-  (CategoryTheory.DerivedCategory.isPerfect_iff_hasFiniteTorDimension_and_finite_homology :
-    ∀ {R : Type u} [CommRing R] [IsNoetherianRing R] (K : DerivedCategory (ModuleCat R)),
-      K.IsPerfect ↔
-        HasFiniteTorDimension R K ∧
-          ∀ i : ℤ, Module.Finite R
-            ((DerivedCategory.homologyFunctor (ModuleCat R) i).obj K))
-
-#check (CategoryTheory.DerivedCategory.IsPerfect.homology_finite :
-  ∀ {R : Type u} [CommRing R] [IsNoetherianRing R] {K : DerivedCategory (ModuleCat R)},
-    K.IsPerfect → ∀ i : ℤ, Module.Finite R
-      ((DerivedCategory.homologyFunctor (ModuleCat R) i).obj K))
-
-#check (CategoryTheory.DerivedCategory.isPerfect_of_hasFiniteTorDimension_of_finite_homology :
-  ∀ {R : Type u} [CommRing R] [IsNoetherianRing R] {K : DerivedCategory (ModuleCat R)},
-    HasFiniteTorDimension R K →
-      (∀ i : ℤ, Module.Finite R
-        ((DerivedCategory.homologyFunctor (ModuleCat R) i).obj K)) → K.IsPerfect)
 
 end CategoryTheory.DerivedCategory

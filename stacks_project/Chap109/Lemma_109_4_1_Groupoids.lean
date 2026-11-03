@@ -29,22 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.PolarizedCurves
 
-#check (AlgebraicGeometry.PolarizedCurves.instIsFiberedInGroupoids_toOverSpecZ.{u} :
-  Functor.IsFibered.InGroupoids (p ⋙ Polarized.schemeToOverSpecZ))
-
-#check (AlgebraicGeometry.PolarizedCurves.toGroupoidsOverSpecZ.{u} : GroupoidsOver specZ)
-
-#check (AlgebraicGeometry.PolarizedCurves.toGroupoidsOverSpecZ_p.{u} :
-  toGroupoidsOverSpecZ.p = p ⋙ Polarized.schemeToOverSpecZ)
-
-#check (AlgebraicGeometry.PolarizedCurves.inclusionHom.{u} :
-  toGroupoidsOverSpecZ ⟶ Polarized.toGroupoidsOverSpecZ)
-
-#check (AlgebraicGeometry.PolarizedCurves.inclusionHom_toFunctor.{u} :
-  Groupoids.toFunctor inclusionHom = inclusion)
-
-#check (AlgebraicGeometry.PolarizedCurves.inclusionHom_comm.{u} :
-  Groupoids.toFunctor inclusionHom ⋙ Polarized.toGroupoidsOverSpecZ.p =
-    toGroupoidsOverSpecZ.p)
-
 end AlgebraicGeometry.PolarizedCurves

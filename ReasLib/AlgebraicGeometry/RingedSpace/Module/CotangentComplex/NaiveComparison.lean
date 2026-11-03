@@ -32,22 +32,4 @@ namespace AlgebraicGeometry.RingedSpace
 
 variable {X Y : RingedSpace.{u}}
 
-/-- The canonical cochain map from the cotangent complex of a morphism of ringed spaces
-to its naive cotangent complex. -/
-noncomputable abbrev toNaive (f : X ⟶ Y) :
-    cotangentComplex f ⟶ naiveCotangent f :=
-  CotangentComplex.toNaive _ (inverseImageStructureSheafUnder f)
-
-/-- The canonical comparison of cotangent complexes is a quasi-isomorphism after good
-truncation in degrees at least `-1`. -/
-instance toNaive_truncGE_quasiIso (f : X ⟶ Y) :
-    QuasiIso (CochainComplex.truncGEMap (toNaive f) (-1)) :=
-  CotangentComplex.toNaive_truncGE_quasiIso _ (inverseImageStructureSheafUnder f)
-
-/-- The naive cotangent complex of a morphism of ringed spaces is concentrated in degrees
-at least `-1`. -/
-instance naiveCotangent_isGE_negOne (f : X ⟶ Y) :
-    (naiveCotangent f).IsGE (-1) :=
-  CotangentComplex.naiveObj_isGE_negOne _ (inverseImageStructureSheafUnder f)
-
 end AlgebraicGeometry.RingedSpace

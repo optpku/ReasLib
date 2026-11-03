@@ -17,10 +17,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.SupportedOn
 
-/-- Derived quasi-coherent modules supported on a subset are stable under shifts. -/
-instance instIsStableUnderShift {S : Scheme.{u}} (X : AlgebraicSpace S)
-    (T : Set (Points X)) :
-    (quasiCoherentSupportedOn X T).IsStableUnderShift ℤ where
-  isStableUnderShiftBy n := by sorry
-
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.SupportedOn

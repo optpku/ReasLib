@@ -23,14 +23,4 @@ namespace Algebra.Fiber
 
 universe u v
 
-/-- A flat algebra over a reduced Noetherian ring is reduced if all of its
-residue-field fibers are reduced. -/
-@[stacks 0C21]
-theorem isReduced_of_flat
-    {R : Type u} {S : Type v}
-    [CommRing R] [CommRing S] [Algebra R S]
-    [IsNoetherianRing R] [IsNoetherianRing S] [Module.Flat R S] [IsReduced R]
-    (hfiber : (algebraMap R S).HasReducedFibers) :
-    IsReduced S := sorry
-
 end Algebra.Fiber

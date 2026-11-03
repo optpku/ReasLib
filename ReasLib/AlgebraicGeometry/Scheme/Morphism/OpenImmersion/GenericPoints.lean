@@ -21,12 +21,4 @@ namespace AlgebraicGeometry.IsOpenImmersion
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
-/-- A separated morphism which is locally an open immersion on its source and is injective on
-the generic points of its source is an open immersion. -/
-theorem of_openCover_source_of_injOn_genericPoints
-    [IsSeparated f]
-    (hcov : ∃ 𝒰 : X.OpenCover, ∀ i, IsOpenImmersion (𝒰.f i ≫ f))
-    (hgen : Set.InjOn f.base (genericPoints X)) :
-    IsOpenImmersion f := sorry
-
 end AlgebraicGeometry.IsOpenImmersion

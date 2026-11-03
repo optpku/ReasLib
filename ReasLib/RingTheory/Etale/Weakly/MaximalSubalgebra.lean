@@ -37,29 +37,6 @@ def maximalWeaklyEtale : Subalgebra K A :=
 
 namespace maximalWeaklyEtale
 
-/-- `maximalWeaklyEtale K A` is the greatest weakly etale `K`-subalgebra of `A`. -/
-@[stacks 0CKS "greatest weakly etale subalgebra"]
-theorem isGreatest :
-    IsGreatest {B : Subalgebra K A | Algebra.WeaklyEtale K B}
-      (Subalgebra.maximalWeaklyEtale K A) := sorry
-
-/-- The maximal weakly etale subalgebra carries its canonical weakly etale instance. -/
-@[stacks 0CKS "maximal weakly etale subalgebra instance"]
-instance weaklyEtale :
-    Algebra.WeaklyEtale K (Subalgebra.maximalWeaklyEtale K A) := sorry
-
-/-- Every weakly etale `K`-subalgebra of `A` lies in `maximalWeaklyEtale K A`. -/
-@[stacks 0CKS "weakly etale subalgebras lie in the maximal one"]
-theorem le (B : Subalgebra K A) (hB : Algebra.WeaklyEtale K B) :
-    B ≤ Subalgebra.maximalWeaklyEtale K A := sorry
-
-/-- An element lies in the maximal weakly etale subalgebra exactly when it lies in some weakly
-etale subalgebra. -/
-@[stacks 0CKS "membership in the maximal weakly etale subalgebra"]
-theorem mem_iff {x : A} :
-    x ∈ Subalgebra.maximalWeaklyEtale K A ↔
-      ∃ B : Subalgebra K A, Algebra.WeaklyEtale K B ∧ x ∈ B := sorry
-
 end maximalWeaklyEtale
 
 end Subalgebra

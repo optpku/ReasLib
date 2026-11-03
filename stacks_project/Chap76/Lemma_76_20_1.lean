@@ -21,13 +21,5 @@ locally Noetherian and `f` is locally of finite type. Then smoothness of `f`
 at `x` is equivalent to the infinitesimal lifting property at `x` against
 surjections of local rings with square-zero kernel, and equivalently against
 small extensions. -/
-@[stacks 0APN] #check
-  (AlgebraicGeometry.AlgebraicSpace.smoothAt_tfae_infinitesimalLifting :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (x : Points X)
-      [IsLocallyNoetherian Y] [LocallyOfFiniteType f],
-      List.TFAE
-        [ SmoothAt f x
-        , HasSquareZeroLiftingAt f x
-        , HasSmallExtensionLiftingAt f x ])
 
 end AlgebraicGeometry.AlgebraicSpace

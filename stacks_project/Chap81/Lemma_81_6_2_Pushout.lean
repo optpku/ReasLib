@@ -30,7 +30,4 @@ universe u
 
 /- Lemma 81.6.2: a thickening and an affine morphism of algebraic spaces over a
 scheme admit a pushout. -/
-@[stacks 07VX] #check
-  (AlgebraicGeometry.AlgebraicSpace.PushoutAlongThickening.instHasPushout :
-    ∀ {S : Scheme.{u}} {X X' Y : AlgebraicSpace S} (i : X ⟶ X') (f : X ⟶ Y)
-      [IsThickening i] [Affine f], HasPushout i f)
+

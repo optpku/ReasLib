@@ -21,11 +21,4 @@ two-out-of-three argument.
 
 open CategoryTheory.Pretriangulated
 
-@[stacks 0EWP]
-#check @CategoryTheory.Pretriangulated.TriangleMorphism.quasiIso_two_out_of_three
-
-#check @CategoryTheory.Pretriangulated.TriangleMorphism.quasiIso₃_of_quasiIso₁₂
-#check @CategoryTheory.Pretriangulated.TriangleMorphism.quasiIso₂_of_quasiIso₁₃
-#check @CategoryTheory.Pretriangulated.TriangleMorphism.quasiIso₁_of_quasiIso₂₃
-
 end

@@ -35,10 +35,6 @@ satisfies `P`. -/
 def termsIn (P : ObjectProperty C) : ObjectProperty (HomologicalComplex C c) :=
   fun K => ∀ i : I, P (K.X i)
 
-/-- Membership in `termsIn c P` is exactly the degreewise condition. -/
-theorem mem_termsIn_iff (P : ObjectProperty C) (K : HomologicalComplex C c) :
-    termsIn c P K ↔ ∀ i : I, P (K.X i) := sorry
-
 /-- Homological complexes whose terms all satisfy `P`, as a full
 subcategory. -/
 abbrev TermsIn (P : ObjectProperty C) :=
@@ -53,19 +49,9 @@ complexes of the same shape. -/
 abbrev ι : TermsIn c P ⥤ HomologicalComplex C c :=
   ObjectProperty.ι _
 
-/-- Every term of a complex in `TermsIn c P` satisfies `P`. -/
-theorem term_mem (K : TermsIn c P) (i : I) : P (K.obj.X i) := sorry
-
 end TermsIn
 
-/-- A termwise object property is closed under isomorphisms when the original
-object property is. -/
-instance termsIn_isClosedUnderIsomorphisms
-    (P : ObjectProperty C) [P.IsClosedUnderIsomorphisms] :
-    (termsIn c P).IsClosedUnderIsomorphisms := sorry
-
 end HomologicalComplex
-
 
 namespace ChainComplex
 
@@ -81,19 +67,12 @@ abbrev TermsIn (I : Type w) [AddRightCancelSemigroup I] [One I]
     (P : ObjectProperty C) :=
   (termsIn (I := I) P).FullSubcategory
 
-/-- Membership in `ChainComplex.termsIn P` is the degreewise condition. -/
-theorem mem_termsIn_iff (P : ObjectProperty C) (K : ChainComplex C I) :
-    termsIn P K ↔ ∀ i : I, P (K.X i) := sorry
-
 namespace TermsIn
 
 variable {P : ObjectProperty C}
 
 /-- The canonical inclusion of termwise-`P` chain complexes. -/
 abbrev ι : TermsIn I P ⥤ ChainComplex C I := ObjectProperty.ι _
-
-/-- Every term of a chain complex in `TermsIn P` satisfies `P`. -/
-theorem term_mem (K : TermsIn I P) (i : I) : P (K.obj.X i) := sorry
 
 end TermsIn
 
@@ -113,19 +92,12 @@ abbrev TermsIn (I : Type w) [AddRightCancelSemigroup I] [One I]
     (P : ObjectProperty C) :=
   (termsIn (I := I) P).FullSubcategory
 
-/-- Membership in `CochainComplex.termsIn P` is the degreewise condition. -/
-theorem mem_termsIn_iff (P : ObjectProperty C) (K : CochainComplex C I) :
-    termsIn P K ↔ ∀ i : I, P (K.X i) := sorry
-
 namespace TermsIn
 
 variable {P : ObjectProperty C}
 
 /-- The canonical inclusion of termwise-`P` cochain complexes. -/
 abbrev ι : TermsIn I P ⥤ CochainComplex C I := ObjectProperty.ι _
-
-/-- Every term of a cochain complex in `TermsIn P` satisfies `P`. -/
-theorem term_mem (K : TermsIn I P) (i : I) : P (K.obj.X i) := sorry
 
 end TermsIn
 

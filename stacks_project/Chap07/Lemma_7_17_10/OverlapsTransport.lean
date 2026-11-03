@@ -19,6 +19,3 @@ generic cofinality owner rather than a chapter-specific restriction lemma.
 
 @[expose] public section
 
-@[stacks 0GS0] #check @Ordinal.ToType.exists_upperBound_of_lift_mk_lt_cof
-
-#check @CategoryTheory.Precoverage.FilteredColimitSections.isIso_of_ordinal

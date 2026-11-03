@@ -26,14 +26,3 @@ universe u
 
 open AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.IsOpenImmersion.exists_lift_iff_range_subset :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (i : Z ⟶ X) [IsOpenImmersion i] (f : Y ⟶ X),
-    (∃ g : Y ⟶ Z, g ≫ i = f) ↔ Set.range (Points.map f) ⊆ Set.range (Points.map i))
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsOpenImmersion.existsUnique_lift_iff_range_subset :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (i : Z ⟶ X) [IsOpenImmersion i] (f : Y ⟶ X),
-    (∃! g : Y ⟶ Z, g ≫ i = f) ↔ Set.range (Points.map f) ⊆ Set.range (Points.map i))
-
-#check (AlgebraicGeometry.AlgebraicSpace.OpenSubspace.exists_lift_iff_range_subset :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (X' : OpenSubspace X) (f : Y ⟶ X),
-    (∃ g : Y ⟶ X'.X, g ≫ X'.ι = f) ↔ Set.range (Points.map f) ⊆ X'.pointsSet)

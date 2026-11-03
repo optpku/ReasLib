@@ -42,33 +42,6 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   [HasCountableProducts C] [HasExactLimitsOfShape (Discrete ℕ) C]
   [HasLimitsOfShape ℕᵒᵖ C]
 
-/-- The cohomology of a sequential homotopy limit fits into the Milnor short exact sequence,
-whose left term is the canonical first derived inverse limit of the preceding cohomology tower. -/
-@[stacks 07KY]
-theorem cohomologyShortExact
-    {Ksys : SequentialInverseSystem (DerivedCategory C)} {Klim : DerivedCategory C}
-    (hKlim : HomotopyLimit.IsOf Ksys Klim) (p : ℤ) :
-    ∃ (ι : SequentialInverseSystem.Milnor.ProductCone.canonicalR1
-        (Ksys ⋙ DerivedCategory.homologyFunctor C (p - 1)) ⟶
-        (DerivedCategory.homologyFunctor C p).obj Klim)
-      (π : (DerivedCategory.homologyFunctor C p).obj Klim ⟶
-        limit (Ksys ⋙ DerivedCategory.homologyFunctor C p))
-      (h : ι ≫ π = 0),
-      (ShortComplex.mk ι π h).ShortExact := sorry
-
-/-- If the preceding cohomology tower is Mittag-Leffler, the Milnor short exact sequence
-identifies the cohomology of a sequential homotopy limit with the inverse limit of the cohomology
-tower. -/
-@[stacks 0EGS "Mittag-Leffler degeneration of the cohomology Milnor sequence"]
-theorem cohomologyIsIsomorphicLimit
-    {Ksys : SequentialInverseSystem (DerivedCategory C)} {Klim : DerivedCategory C}
-    (hKlim : HomotopyLimit.IsOf Ksys Klim) (p : ℤ)
-    (hML : SequentialInverseSystem.IsMittagLeffler
-      (Ksys ⋙ DerivedCategory.homologyFunctor C (p - 1))) :
-    IsIsomorphic
-      ((DerivedCategory.homologyFunctor C p).obj Klim)
-      (limit (Ksys ⋙ DerivedCategory.homologyFunctor C p)) := sorry
-
 end CategoryTheory.HomotopyLimit.IsOf
 
 end

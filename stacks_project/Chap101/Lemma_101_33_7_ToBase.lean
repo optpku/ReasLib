@@ -28,8 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidAlgebraicSpace
 
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.SmallQuotient.toBase :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B),
-    SmallQuotient.quotientStack G ⟶ B.toGroupoids)
-
 end AlgebraicGeometry.GroupoidAlgebraicSpace

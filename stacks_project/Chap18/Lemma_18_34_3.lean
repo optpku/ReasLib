@@ -37,9 +37,5 @@ variable (φ : O₁ ⟶ O₂) (F : ringedSiteModuleCategory J O₂) (k : ℕ)
 
 /- Lemma 18.34.3 (09CT): there exists an `O₂`-module sheaf whose Hom functor is naturally
 isomorphic to the functor of order-`k` differential operators out of `F`. -/
-@[stacks 09CT]
-#check
-  (DifferentialOperators.isCorepresentable φ F k :
-    (DifferentialOperators.functor φ F k).IsCorepresentable)
 
 end SheafOfModules.RingedSite

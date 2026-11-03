@@ -22,15 +22,8 @@ variable [IsNoetherianRing A] [IsNoetherianRing B]
 variable (f : A →+* B) (hfinite : f.FiniteType) (hflat : f.Flat)
 variable (hdiag : f.DiagonalHasFiniteTorDimension)
 
-@[stacks 0FCX]
-#check (RingHom.Smooth.of_diagonal_hasFiniteTorDimension f hfinite hflat hdiag :
-  f.Smooth)
-
 end
 
 #check @RingHom.DiagonalHasFiniteTorDimension
 #check @RingHom.DiagonalIsPerfect
-#check @RingHom.DiagonalIsPerfect.iff_hasFiniteTorDimension
-#check @RingHom.Smooth.of_diagonal_isPerfect
-#check @Algebra.Smooth.of_diagonal_isPerfect
-#check @Algebra.Smooth.of_diagonal_hasFiniteTorDimension
+

@@ -34,38 +34,6 @@ variable {X Y : FiberedCategoryOver.Groupoids.{u, v, max w (max u v), v} C}
 
 namespace Hom.diagonal
 
-/-- The forward first-projection comparison is the left-vertex component of the universal
-comparison modification. -/
-@[simp]
-theorem fstIso.hom (F : X ⟶ Y) :
-    (fstIso F).hom =
-      (comparisonIso F).hom.as.app
-        (LocallyDiscrete.mk Limits.WalkingCospan.left) := sorry
-
-/-- The inverse first-projection comparison is the left-vertex component of the inverse
-universal comparison modification. -/
-@[simp]
-theorem fstIso.inv (F : X ⟶ Y) :
-    (fstIso F).inv =
-      (comparisonIso F).inv.as.app
-        (LocallyDiscrete.mk Limits.WalkingCospan.left) := sorry
-
-/-- The forward second-projection comparison is the right-vertex component of the universal
-comparison modification. -/
-@[simp]
-theorem sndIso.hom (F : X ⟶ Y) :
-    (sndIso F).hom =
-      (comparisonIso F).hom.as.app
-        (LocallyDiscrete.mk Limits.WalkingCospan.right) := sorry
-
-/-- The inverse second-projection comparison is the right-vertex component of the inverse
-universal comparison modification. -/
-@[simp]
-theorem sndIso.inv (F : X ⟶ Y) :
-    (sndIso F).inv =
-      (comparisonIso F).inv.as.app
-        (LocallyDiscrete.mk Limits.WalkingCospan.right) := sorry
-
 end Hom.diagonal
 
 end FiberedCategoryOver.Groupoids

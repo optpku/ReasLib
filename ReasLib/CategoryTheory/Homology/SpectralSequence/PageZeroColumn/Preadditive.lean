@@ -29,9 +29,4 @@ namespace CategoryTheory.CohomologicalSpectralSequence.PageZeroColumn
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-/-- A fixed zeroth-page column is an additive functor of spectral sequences. -/
-@[stacks 012M "additivity of a fixed zeroth-page column"]
-noncomputable instance functor_additive (p : ℤ) :
-    (functor (C := C) p).Additive := sorry
-
 end CategoryTheory.CohomologicalSpectralSequence.PageZeroColumn

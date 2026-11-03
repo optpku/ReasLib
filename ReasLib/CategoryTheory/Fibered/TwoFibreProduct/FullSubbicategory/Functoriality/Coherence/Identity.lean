@@ -34,36 +34,8 @@ namespace TwoFibreProduct
 variable
   {P : ObjectProperty
     (BasedCategory.{max v vB, max w (max u (max v vB))} C)}
-variable [BasedCategory.PseudoPullback.ObjectProperty.IsClosedUnder P]
+
 variable {X₁ Y₁ S₁ : P.FullSubbicategory}
-
-/-- Canonical componentwise isomorphism for identity preservation. It combines the generic
-forgetful identity comparison with the explicit pseudo-pullback identity coherence. -/
-@[stacks 0040 "identity comparison for full-subbicategory two-fibre-product maps"]
-noncomputable def map.idIso (F : X₁ ⟶ S₁) (G : Y₁ ⟶ S₁) :
-    map (CospanTransform.id F G) ≅ 𝟙 (apex F G) :=
-  Bicategory.InducedBicategory.isoMk
-    (BasedCategory.PseudoPullback.map.iso
-        (CospanTransform.forget.idIso F G) ≪≫
-      BasedCategory.PseudoPullback.map.idIso F.hom G.hom)
-
-/-- Forgetting the forward identity comparison recovers the composite of the generic
-forgetful comparison with the explicit pseudo-pullback identity coherence. -/
-@[simp]
-theorem map.idIso.hom (F : X₁ ⟶ S₁) (G : Y₁ ⟶ S₁) :
-    (map.idIso F G).hom.hom =
-      (BasedCategory.PseudoPullback.map.iso
-          (CospanTransform.forget.idIso F G) ≪≫
-        BasedCategory.PseudoPullback.map.idIso F.hom G.hom).hom := sorry
-
-/-- Forgetting the inverse identity comparison recovers the inverse composite of the generic
-forgetful comparison with the explicit pseudo-pullback identity coherence. -/
-@[simp]
-theorem map.idIso.inv (F : X₁ ⟶ S₁) (G : Y₁ ⟶ S₁) :
-    (map.idIso F G).inv.hom =
-      (BasedCategory.PseudoPullback.map.iso
-          (CospanTransform.forget.idIso F G) ≪≫
-        BasedCategory.PseudoPullback.map.idIso F.hom G.hom).inv := sorry
 
 end TwoFibreProduct
 

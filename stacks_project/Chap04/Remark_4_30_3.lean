@@ -50,8 +50,5 @@ already have only invertible `2`-morphisms use their direct canonical owners bel
 
 /- The canonical full-object bicategory of groupoids induced from `Cat` is itself locally
 groupoidal; no `Pith` carrier is needed. -/
-@[stacks 003M "(2,1)-category of groupoids"]
-#check (inferInstance :
-  IsLocallyGroupoid (InducedBicategory Cat.{v, u} Grpd.forgetToCat.obj))
 
 end CategoryTheory

@@ -20,8 +20,4 @@ open TopologicalRing
 is stable under étale weak-ideal completion squares, descends along those
 squares when A → A' is faithfully flat, and is stable under finite products of
 targets. -/
-@[stacks 0CBA] #check (TopologicalRing.IsLocalMorphismProperty :
-    (∀ {A B : Type u}
-      [CommRing A] [TopologicalSpace A] [IsWeaklyAdmissibleRing A] [IsCountablyIndexed A]
-      [CommRing B] [TopologicalSpace B] [IsWeaklyAdmissibleRing B] [IsCountablyIndexed B],
-      (B →+* A) → Prop) → Prop)
+

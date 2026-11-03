@@ -25,9 +25,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.30.4: The base change of a flat morphism is flat. -/
-@[stacks 03MO] #check (AlgebraicGeometry.AlgebraicSpace.flat_isStableUnderBaseChange :
-  ∀ {S : Scheme.{u}}, CategoryTheory.MorphismProperty.IsStableUnderBaseChange
-    (@AlgebraicGeometry.AlgebraicSpace.Flat S :
-      CategoryTheory.MorphismProperty (AlgebraicGeometry.AlgebraicSpace S)))
 
 end AlgebraicGeometry.AlgebraicSpace

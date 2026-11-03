@@ -38,19 +38,6 @@ def HasIsomorphicNonemptyOpenSubschemesOver
 
 namespace Scheme
 
-/-- Two irreducible schemes are birational if and only if they have isomorphic nonempty open
-subschemes. -/
-theorem birational_iff_hasIsomorphicNonemptyOpenSubschemes
-    (X Y : Scheme) [IrreducibleSpace X] [IrreducibleSpace Y] :
-    Scheme.Birational X Y ↔ HasIsomorphicNonemptyOpenSubschemes X Y := sorry
-
-/-- Two irreducible schemes over `S` are birational over `S` if and only if they have nonempty open
-subschemes that are isomorphic over `S`. -/
-theorem birationalOver_iff_hasIsomorphicNonemptyOpenSubschemesOver
-    (S X Y : Scheme) [X.Over S] [Y.Over S] [IrreducibleSpace X] [IrreducibleSpace Y] :
-    Scheme.BirationalOver (X ↘ S) (Y ↘ S) ↔
-      HasIsomorphicNonemptyOpenSubschemesOver S X Y := sorry
-
 end Scheme
 
 end AlgebraicGeometry

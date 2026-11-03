@@ -22,8 +22,5 @@ Lemma 15.100.1 (Stacks `0E1W`) recalls the canonical mixed base-change identific
 scalars, while the right side restricts the canonical `R'`-linear `RHom` object.
 -/
 
-@[stacks 0E1W "Lemma 15.100.1"]
-#check @CategoryTheory.DerivedCategory.InternalHom.RHom.BaseChange.Restriction.comparisonIso
-
 /- The corresponding natural isomorphism in the variable `M`. -/
-#check @CategoryTheory.DerivedCategory.InternalHom.RHom.BaseChange.Restriction.comparisonNatIso
+

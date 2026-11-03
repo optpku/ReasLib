@@ -32,12 +32,4 @@ end AlgebraicGeometry.AlgebraicSpace
 
 /- 67.11.1.1: For a representable quasi-compact quasi-separated morphism and an étale surjective
 scheme atlas, pushforward of a quasi-coherent module commutes with restriction to the atlas. -/
-@[stacks 04CF] #check (AlgebraicGeometry.AlgebraicSpace.Modules.representablePushforwardIso :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y} (hf : yoneda.relativelyRepresentable f)
-    [QuasiCompact f] [QuasiSeparated f] {V : Over S} (g : ofOver V ⟶ Y)
-    [Etale g] [Surjective g]
-    (F : X.Modules) [F.IsQuasicoherent],
-    (restrictFunctor g).obj ((pushforward f).obj F) ≅
-      (pushforward (representablePullbackSnd hf g)).obj
-        (restrict F (representablePullbackFst hf g)))
 

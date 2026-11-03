@@ -27,13 +27,4 @@ universe u
 
 namespace RingHom.IsPseudoCoherentRingMap
 
-/-- A pseudo-coherent commutative ring map remains pseudo-coherent after tensor-product base
-change along a flat commutative algebra. -/
-theorem baseChange_of_flat
-    {R A R' : Type u} [CommRing R] [CommRing A] [CommRing R']
-    [Algebra R A] [Algebra R R']
-    (hA : (algebraMap R A).IsPseudoCoherentRingMap)
-    (hR' : (algebraMap R R').Flat) :
-    (algebraMap R' (A ⊗[R] R')).IsPseudoCoherentRingMap := sorry
-
 end RingHom.IsPseudoCoherentRingMap

@@ -47,16 +47,6 @@ include noetherianR' noetherianS' towerRSM finiteM
 
 namespace Module.Flat.LocalSquare
 
-/-- Lemma 10.100.2: in a commutative square of local homomorphisms, flat horizontal maps
-transport a finite module that is flat over the lower-left ring to a module flat over the
-lower-right ring, provided the lower maximal ideal extends to the lower-right maximal ideal. -/
-@[stacks 0GEB]
-theorem baseChange_of_maximalIdeal_eq
-    (hbase : (algebraMap R R').Flat) (htarget : (algebraMap S S').Flat)
-    (hM : Module.Flat R M)
-    (hmax : Ideal.map (algebraMap R R') (maximalIdeal R) = maximalIdeal R') :
-    Module.Flat R' (S' ⊗[S] M) := sorry
-
 end Module.Flat.LocalSquare
 
 end

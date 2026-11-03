@@ -56,10 +56,6 @@ namespace Hom
 
 variable {X Y Z : FilteredObject C}
 
-/-- A zero composite of filtered morphisms remains zero after forgetting the filtrations. -/
-theorem hom_comp_eq_zero (f : X ⟶ Y) (g : Y ⟶ Z) (hfg : f ≫ g = 0) :
-    f.hom ≫ g.hom = 0 := sorry
-
 end Hom
 
 end FilteredObject

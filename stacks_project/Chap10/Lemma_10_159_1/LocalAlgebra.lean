@@ -22,7 +22,6 @@ chapter-local copy of the API.
 #check @Polynomial.Local.reduction
 #check @Polynomial.Local.exists_monic_lift_of_residueField
 #check @AdjoinRoot.Local.quotientEquiv
-#check @AdjoinRoot.Local.isLocalRing
-#check @AdjoinRoot.Local.mapsMaximalIdeal
+
 #check @AdjoinRoot.Local.residueFieldEquiv
-#check @AdjoinRoot.Local.residueFieldEquiv_comp_residueFieldMap
+

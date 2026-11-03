@@ -42,10 +42,4 @@ abbrev reduction (I : Ideal A) :
     CommAlgCat.FiniteEtale.{max u v} A ⥤ CommAlgCat.FiniteEtale.{max u v} (A ⧸ I) :=
   CommAlgCat.FiniteEtale.baseChange A (A ⧸ I)
 
-/-- Lemma 15.13.2: reduction modulo an ideal in a henselian pair is the canonical equivalence on
-finite etale algebras. Lemma 10.153.7 is its henselian-local-ring specialization. -/
-@[stacks 09ZL "finite-etale reduction over a henselian pair"]
-instance reduction_isEquivalence (I : Ideal A) [HenselianRing A I] :
-    Functor.IsEquivalence (reduction.{u, v} I) := sorry
-
 end CommAlgCat.FiniteEtale

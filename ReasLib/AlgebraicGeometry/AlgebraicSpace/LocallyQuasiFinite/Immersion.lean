@@ -21,9 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An immersion of algebraic spaces is locally quasi-finite. -/
-instance locallyQuasiFinite_of_isImmersion {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [IsImmersion f] : LocallyQuasiFinite f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

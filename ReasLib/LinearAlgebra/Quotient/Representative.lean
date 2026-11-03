@@ -31,9 +31,4 @@ variable {M : Type v} [AddCommGroup M] [Module R M]
 noncomputable def quotientRepresentative (N : Submodule R M) (x : M ⧸ N) : M :=
   Classical.choose (Submodule.mkQ_surjective N x)
 
-/-- The chosen quotient representative maps back to the class from which it was selected. -/
-@[simp]
-theorem mkQ_quotientRepresentative (N : Submodule R M) (x : M ⧸ N) :
-    N.mkQ (quotientRepresentative N x) = x := sorry
-
 end Submodule

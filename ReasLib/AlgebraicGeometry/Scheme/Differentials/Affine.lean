@@ -30,17 +30,4 @@ namespace AlgebraicGeometry.Scheme.RelativeDifferentials
 
 variable {X S : Scheme.{u}}
 
-/-- On compatible affine opens, sections of the relative differential sheaf are uniquely
-linearly equivalent to the Kähler differentials of the induced map on section rings, compatibly
-with the universal derivations. -/
-theorem existsUnique_affineSectionsLinearEquiv
-    (f : X ⟶ S) (U : X.Opens) (V : S.Opens)
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
-    ∃! eΩ :
-      Γ(Ω[f.toShHom], U) ≃ₗ[Γ(X, U)]
-        CommRingCat.KaehlerDifferential (f.appLE V U hUV),
-      ∀ a : Γ(X, U),
-        eΩ (((d[f.toShHom]).app (op U)).d a) =
-          CommRingCat.KaehlerDifferential.d a := sorry
-
 end AlgebraicGeometry.Scheme.RelativeDifferentials

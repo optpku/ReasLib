@@ -20,9 +20,3 @@ entry is only a tagged canonical recall.
 
 open CategoryTheory
 
-#check @CategoryTheory.SequentialDiagram.toSubsequence
-#check @CategoryTheory.SequentialDiagram.toSubsequence_app
-#check @CategoryTheory.HomotopyColimit.Presentation.Subsequence.Comparison.selectedStage_naturality
-#check @CategoryTheory.HomotopyColimit.Presentation.Subsequence.Comparison.selectedStage_naturality_inv
-@[stacks 0CRJ] #check @CategoryTheory.HomotopyColimit.IsOf.nonemptyIsoOfSubsequence
-@[stacks 0CRJ] #check @CategoryTheory.HomotopyColimit.IsOf.subsequence_iff

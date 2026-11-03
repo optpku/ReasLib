@@ -31,13 +31,4 @@ namespace CategoryTheory.HomotopyLimit.IsOf
 variable {D : Type u} [Category.{v} D] [Limits.HasZeroObject D] [Preadditive D]
   [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
 
-/-- Stacks `08TC`: a sequential homotopy-limit object vanishes exactly when the Milnor
-difference on any explicitly supplied product cone is an isomorphism. -/
-@[stacks 08TC "vanishing criterion for a sequential homotopy limit"]
-theorem isZero_iff_difference_isIso {K : SequentialInverseSystem D} {X : D}
-    (hX : HomotopyLimit.IsOf K X)
-    (P : LimitCone (Discrete.functor K.family)) :
-    IsZero X ↔
-      IsIso (ProductCone.difference K P) := sorry
-
 end CategoryTheory.HomotopyLimit.IsOf

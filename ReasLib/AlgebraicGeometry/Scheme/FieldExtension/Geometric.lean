@@ -29,9 +29,4 @@ abbrev geometricToArithmeticHom {k : Type u} [Field k] (X : SchemeOverField k) :
     geometricBaseChange X ⟶ X.left :=
   FieldExtension.toSource k (AlgebraicClosure k) X.hom
 
-/-- Connectedness descends from the algebraic-closure base change of a scheme over a field. -/
-instance connectedSpace_of_geometricBaseChange {k : Type u} [Field k]
-    (X : SchemeOverField k) [ConnectedSpace (geometricBaseChange X)] :
-    ConnectedSpace X.left := sorry
-
 end AlgebraicGeometry.SchemeOverField

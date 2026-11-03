@@ -141,19 +141,4 @@ theorem componentHom_eq (𝒰 : AffineEtaleCover X) (i : 𝒰.I) :
 
 end AffineEtaleCover
 
-/-- A surjective étale atlas from a scheme yields an affine étale cover, by Zariski-refining so
-that each piece maps into an affine open of `S` and passing to the disjoint union. -/
-theorem exists_of_etaleAtlas {X : AlgebraicSpace S} {V : Over S} (f : ofOver V ⟶ X)
-    (hetale : (MorphismProperty.over (@Etale)).presheaf f)
-    (hsurj : Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) f) :
-    Nonempty (AffineEtaleCover.{u, u} X) :=
-  sorry
-
-/-- Every algebraic space over a scheme `S` admits a surjective étale atlas from a coproduct of
-affine schemes over `S`, each of which maps into an affine open of `S`. -/
-theorem exists_affineEtaleCover (X : AlgebraicSpace S) :
-    Nonempty (AffineEtaleCover.{u, u} X) := by
-  obtain ⟨V, f, hetale, hsurj⟩ := X.atlas
-  exact exists_of_etaleAtlas f hetale hsurj
-
 end AlgebraicGeometry.AlgebraicSpace

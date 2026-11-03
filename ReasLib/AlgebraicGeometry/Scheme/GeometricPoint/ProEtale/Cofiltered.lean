@@ -18,10 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.GeometricPoint.ProetaleNeighborhood
 
-/-- The category of weakly étale neighborhoods equipped with a lift of an
-algebraically closed field-valued point of a scheme is cofiltered. -/
-instance instIsCofiltered {S : Scheme.{u}} {K : Type u} [Field K] [IsAlgClosed K]
-    (point : Spec (.of K) ⟶ S) :
-    IsCofiltered ((ProEt.forget S ⋙ coyoneda.obj (op (Over.mk point))).Elements) := sorry
-
 end AlgebraicGeometry.Scheme.GeometricPoint.ProetaleNeighborhood

@@ -29,29 +29,7 @@ variable (P : ∀ {A B : Type u}
     [CommRing B] [TopologicalSpace B] [IsAdicStarRing B],
     (B →+* A) → Prop)
 
-/-- A morphism property of `WAdm^{adic*}` is stable under base change if
-`P (algebraMap B A)` implies `P (includeRight B A C)` for algebras `A` and
-`C` over `B`. -/
-def IsStableUnderBaseChange : Prop :=
-  ∀ {A B C : Type u}
-    [CommRing A] [TopologicalSpace A] [IsAdicStarRing A]
-    [CommRing B] [TopologicalSpace B] [IsAdicStarRing B]
-    [CommRing C] [TopologicalSpace C] [IsAdicStarRing C]
-    [Algebra B A] [Algebra B C] [ContinuousSMul B A] [ContinuousSMul B C],
-    P (algebraMap B A) → P (includeRight B A C)
-
 namespace IsStableUnderBaseChange
-
-/-- A morphism property of `WAdm^{adic*}` is stable under base change iff it
-passes from `algebraMap B A` to `includeRight B A C`. -/
-theorem iff :
-    IsStableUnderBaseChange P ↔
-      ∀ {A B C : Type u}
-        [CommRing A] [TopologicalSpace A] [IsAdicStarRing A]
-        [CommRing B] [TopologicalSpace B] [IsAdicStarRing B]
-        [CommRing C] [TopologicalSpace C] [IsAdicStarRing C]
-        [Algebra B A] [Algebra B C] [ContinuousSMul B A] [ContinuousSMul B C],
-        P (algebraMap B A) → P (includeRight B A C) := sorry
 
 variable {P}
 variable {A B C : Type u}
@@ -59,11 +37,6 @@ variable [CommRing A] [TopologicalSpace A] [IsAdicStarRing A]
 variable [CommRing B] [TopologicalSpace B] [IsAdicStarRing B]
 variable [CommRing C] [TopologicalSpace C] [IsAdicStarRing C]
 variable [Algebra B A] [Algebra B C] [ContinuousSMul B A] [ContinuousSMul B C]
-
-/-- Stability under base change applies to the canonical inclusion
-`includeRight B A C`. -/
-theorem of_includeRight (hP : IsStableUnderBaseChange P) (hφ : P (algebraMap B A)) :
-    P (includeRight B A C) := sorry
 
 end IsStableUnderBaseChange
 

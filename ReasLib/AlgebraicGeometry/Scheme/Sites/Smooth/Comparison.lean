@@ -15,12 +15,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- Every étale covering family of schemes is a smooth covering family. -/
-theorem etalePrecoverage_le_bigSmoothPrecoverage :
-    etalePrecoverage.{u} ≤ bigSmoothPrecoverage.{u} := sorry
-
-/-- Every Zariski covering family of schemes is a smooth covering family. -/
-theorem zariskiPrecoverage_le_bigSmoothPrecoverage :
-    zariskiPrecoverage.{u} ≤ bigSmoothPrecoverage.{u} := sorry
-
 end AlgebraicGeometry.Scheme

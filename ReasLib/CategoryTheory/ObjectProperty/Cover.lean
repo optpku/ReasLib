@@ -51,24 +51,6 @@ another object of `P`. -/
 
 namespace top
 
-/-- The maximal object property covers every object by an epimorphism. -/
-theorem existsEpi (X : C) :
-    ∃ Y : C, (⊤ : ObjectProperty C) Y ∧ ∃ f : Y ⟶ X, Epi f := sorry
-
-/-- The maximal object property has epi covers. -/
-instance hasEpiCover : HasEpiCover (⊤ : ObjectProperty C) := sorry
-
-/-- Every object embeds monomorphically into the maximal object property. -/
-theorem existsMono (X : C) :
-    ∃ Y : C, (⊤ : ObjectProperty C) Y ∧ ∃ f : X ⟶ Y, Mono f := sorry
-
-/-- The maximal object property has mono embeddings. -/
-instance hasMonoEmbedding : HasMonoEmbedding (⊤ : ObjectProperty C) := sorry
-
-/-- Epimorphisms onto objects of the maximal property admit tautological epi
-lifts. -/
-instance hasEpiLift : HasEpiLift (⊤ : ObjectProperty C) := sorry
-
 end top
 
 end CategoryTheory.ObjectProperty

@@ -23,9 +23,5 @@ p-basis, Epp, and integral-closure infrastructure.
 -/
 
 /- Proposition 15.117.8: an essentially finite-type DVR extension admits a finite solution. -/
-@[stacks 09II "Proposition 15.117.8: existence of a solution for an essentially finite-type DVR extension"]
-#check @IsSolutionFor.exists_of_essFiniteType
-
-#check @IsSolutionFor
 
 end

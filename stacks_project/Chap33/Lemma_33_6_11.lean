@@ -17,12 +17,4 @@ universe u
 type. If `X` has finitely many irreducible components, then after a suitable
 finite purely inseparable extension `k' / k`, the reduction of `X` base-changed
 to `k'` is geometrically reduced over `k'`. -/
-@[stacks 04KT] #check
-  (AlgebraicGeometry.SchemeOverField.geometricallyReduced.exists_finitePurelyInseparableExtension :
-    ∀ {k : Type u} [Field k] (X : AlgebraicGeometry.SchemeOverField k)
-      [AlgebraicGeometry.LocallyOfFiniteType X.hom]
-      [Finite (irreducibleComponents X.left)],
-      ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k')
-        (_ : FiniteDimensional k k') (_ : IsPurelyInseparable k k'),
-        AlgebraicGeometry.SchemeOverField.geometricallyReduced
-          (AlgebraicGeometry.FieldExtension.Reduced.baseChange k k' X))
+

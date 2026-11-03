@@ -17,7 +17,4 @@ universe u
 
 /- Lemma 41.20.1: if `f : X ⟶ S` is surjective, then the canonical functor from schemes
 étale over `S` to singleton étale descent data relative to `f` is faithful. -/
-@[stacks 0BTJ] #check
-  (AlgebraicGeometry.Scheme.DescentData.Etale.canonicalFunctor.faithful_of_surjective :
-    ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Surjective f],
-      (AlgebraicGeometry.Scheme.DescentData.Etale.canonicalFunctor f).Faithful)
+

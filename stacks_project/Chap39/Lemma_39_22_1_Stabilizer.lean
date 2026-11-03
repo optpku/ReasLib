@@ -25,14 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Groupoid
 
-/-- Compatibility spelling for the structure morphism of the canonical stabilizer. -/
-noncomputable abbrev stabilizerMap {S : Scheme.{u}} (G : Groupoid S) :
-    G.stabilizer.X.left ⟶ G.U :=
-  AlgebraicGeometry.GroupoidScheme.stabilizerMap G
-
-/-- Compatibility spelling for the groupoid identity section into the stabilizer. -/
-noncomputable abbrev unitSection {S : Scheme.{u}} (G : Groupoid S) :
-    G.U ⟶ G.stabilizer.X.left :=
-  AlgebraicGeometry.GroupoidScheme.stabilizerOneLift G
-
 end AlgebraicGeometry.Scheme.Groupoid

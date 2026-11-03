@@ -72,12 +72,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
     (φ : Y ⟶ X) (ι : U ⟶ X) [IsOpenImmersion ι],
     IsPullback (openInverseImageι φ ι) (openInverseImageTo φ ι) φ ι)
 
-#check (AlgebraicGeometry.AlgebraicSpace.IsOpenImmersion.of_isPullback :
-  ∀ {S : Scheme.{u}} {X Y U P : AlgebraicSpace S}
-    {f : Y ⟶ X} {ι : U ⟶ X} {pY : P ⟶ Y} {pU : P ⟶ U} [IsOpenImmersion ι]
-    (h : IsPullback pY pU f ι),
-    IsOpenImmersion pY)
-
 #check (AlgebraicGeometry.AlgebraicSpace.instIsOpenImmersion_openInverseImageι :
   ∀ {S : Scheme.{u}}
     {X Y U : AlgebraicSpace S} (φ : Y ⟶ X) (ι : U ⟶ X) [IsOpenImmersion ι],

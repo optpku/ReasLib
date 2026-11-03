@@ -33,27 +33,6 @@ variable [IsStrictHenselizationOf (S.presheaf.stalk sbar.image) RshS]
     (_ : iS ≫ strictHenselizationMap S sbar RshS = sbar.hom),
     pullback f sbar.hom ⟶ henselizedFiber f sbar RshS)
 
-#check (AlgebraicGeometry.Scheme.Etale.geometricFiberToHenselized_comp_toX f sbar RshS :
-  ∀ (iS : Spec (.of sbar.K) ⟶ strictHenselizationScheme S sbar RshS)
-    (hiS : iS ≫ strictHenselizationMap S sbar RshS = sbar.hom),
-    geometricFiberToHenselized f sbar RshS iS hiS ≫
-        henselizedFiberToX f sbar RshS =
-      pullback.fst f sbar.hom)
-
-#check (AlgebraicGeometry.Scheme.Etale.geometricFiberToHenselized_comp_toBase f sbar RshS :
-  ∀ (iS : Spec (.of sbar.K) ⟶ strictHenselizationScheme S sbar RshS)
-    (hiS : iS ≫ strictHenselizationMap S sbar RshS = sbar.hom),
-    geometricFiberToHenselized f sbar RshS iS hiS ≫
-        pullback.snd f (strictHenselizationMap S sbar RshS) =
-      pullback.snd f sbar.hom ≫ iS)
-
-#check (AlgebraicGeometry.Scheme.Etale.isPullback_geometricFiberToHenselized f sbar RshS :
-  ∀ (iS : Spec (.of sbar.K) ⟶ strictHenselizationScheme S sbar RshS)
-    (hiS : iS ≫ strictHenselizationMap S sbar RshS = sbar.hom),
-    IsPullback (geometricFiberToHenselized f sbar RshS iS hiS)
-      (pullback.snd f sbar.hom)
-      (pullback.snd f (strictHenselizationMap S sbar RshS)) iS)
-
 end AlgebraicGeometry.Scheme.Etale
 
 end

@@ -26,12 +26,7 @@ pretriangulated category by the relations `[Y] - [X] - [Z]` from distinguished t
 
 #check @CategoryTheory.TriangulatedK0.relation
 #check @CategoryTheory.TriangulatedK0.relations
-#check @CategoryTheory.TriangulatedK0.relation_mem_relations
+
 #check @CategoryTheory.TriangulatedK0.of
 #check @CategoryTheory.TriangulatedK0.lift
-#check @CategoryTheory.TriangulatedK0.lift_of
-#check @CategoryTheory.TriangulatedK0.of_distinguished
-#check @CategoryTheory.TriangulatedK0.map
-#check @CategoryTheory.TriangulatedK0.map_of
-#check @CategoryTheory.TriangulatedK0.map_id
-#check @CategoryTheory.TriangulatedK0.map_comp
+

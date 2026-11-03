@@ -61,37 +61,7 @@ noncomputable abbrev modulePullback
       ringedSiteModuleCategory.{uY, vY, z, w} JY OY :=
   SheafOfModules.pullback.{z} (moduleStructureMap F φ)
 
-/-- Module pullback from a continuous presentation is additive. -/
-instance modulePullback_additive
-    [HasWeakSheafify JY AddCommGrpCat.{z}]
-    [JY.WEqualsLocallyBijective AddCommGrpCat.{z}]
-    [(SheafOfModules.pushforward.{z} (moduleStructureMap F φ)).IsRightAdjoint] :
-    (modulePullback F φ :
-      ringedSiteModuleCategory.{uX, vX, z, w} JX OX ⥤
-        ringedSiteModuleCategory.{uY, vY, z, w} JY OY).Additive := sorry
-
-/-- Module pullback from a continuous presentation applied degreewise to unbounded cochain
-complexes. -/
-@[stacks 0G7E "continuous presentation"]
-noncomputable abbrev modulePullbackComplex
-    [HasWeakSheafify JY AddCommGrpCat.{z}]
-    [JY.WEqualsLocallyBijective AddCommGrpCat.{z}]
-    [(SheafOfModules.pushforward.{z} (moduleStructureMap F φ)).IsRightAdjoint] :
-    CochainComplex (ringedSiteModuleCategory.{uX, vX, z, w} JX OX) ℤ ⥤
-      CochainComplex (ringedSiteModuleCategory.{uY, vY, z, w} JY OY) ℤ :=
-  (modulePullback F φ).mapHomologicalComplex (up ℤ)
-
 namespace modulePullbackComplex
-
-/-- In each degree, continuous-presentation pullback is the corresponding module pullback. -/
-@[simp]
-theorem obj_X
-    [HasWeakSheafify JY AddCommGrpCat.{z}]
-    [JY.WEqualsLocallyBijective AddCommGrpCat.{z}]
-    [(SheafOfModules.pushforward.{z} (moduleStructureMap F φ)).IsRightAdjoint]
-    (K : CochainComplex (ringedSiteModuleCategory.{uX, vX, z, w} JX OX) ℤ) (n : ℤ) :
-    ((modulePullbackComplex F φ).obj K).X n =
-      (modulePullback F φ).obj (K.X n) := sorry
 
 end modulePullbackComplex
 end SheafOfModules.RingedSite

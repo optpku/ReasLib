@@ -37,40 +37,6 @@ variable {Y : BasedCategory.{v₂, u₂} C}
 variable {Z : BasedCategory.{v₃, u₃} C}
 variable {F G : X ⥤ᵇ Y}
 
-/-- The inertia action is compatible with left whiskering. -/
-@[stacks 04Z4 "based inertia two-cell left whiskering"]
-theorem whiskerLeft
-    (F : X ⥤ᵇ Y) {G H : Y ⥤ᵇ Z} (η : G ⟶ H) :
-    Inertia.map₂ (BasedCategory.whiskerLeft F η) =
-      eqToHom (Inertia.map.comp F G) ≫
-        BasedCategory.whiskerLeft (Inertia.map F) (Inertia.map₂ η) ≫
-          eqToHom (Inertia.map.comp F H).symm := sorry
-
-/-- The inertia action is compatible with right whiskering. -/
-@[stacks 04Z4 "based inertia two-cell right whiskering"]
-theorem whiskerRight
-    {F G : X ⥤ᵇ Y} (η : F ⟶ G) (H : Y ⥤ᵇ Z) :
-    Inertia.map₂ (BasedCategory.whiskerRight η H) =
-      eqToHom (Inertia.map.comp F H) ≫
-        BasedCategory.whiskerRight (Inertia.map₂ η) (Inertia.map H) ≫
-          eqToHom (Inertia.map.comp G H).symm := sorry
-
-/-- Forgetting automorphisms is `2`-natural for inertia. -/
-@[stacks 04Z4 "based inertia forgetful two-naturality"]
-theorem whiskerRight.forget (η : F ⟶ G) :
-    BasedCategory.whiskerRight (Inertia.map₂ η) (Inertia.forget Y) =
-      eqToHom (Inertia.map.comp_forget F) ≫
-        BasedCategory.whiskerLeft (Inertia.forget X) η ≫
-          eqToHom (Inertia.map.comp_forget G).symm := sorry
-
-/-- The identity-automorphism section is `2`-natural for inertia. -/
-@[stacks 04Z4 "based inertia identity-section two-naturality"]
-theorem identitySection.naturality (η : F ⟶ G) :
-    BasedCategory.whiskerLeft (Inertia.identitySection X) (Inertia.map₂ η) =
-      eqToHom (Inertia.identitySection.comp_map F) ≫
-        BasedCategory.whiskerRight η (Inertia.identitySection Y) ≫
-          eqToHom (Inertia.identitySection.comp_map G).symm := sorry
-
 end Inertia.map₂
 
 end BasedCategory

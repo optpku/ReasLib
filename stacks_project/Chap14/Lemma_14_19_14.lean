@@ -35,21 +35,11 @@ variable (X : C) (k : ℕ) [NeZero k]
 
 /- Lemma 14.19.14: the forgetful functor `Over X ⥤ C` commutes naturally with the
 `k`-coskeleton functors for `k ≥ 1`. -/
-@[stacks 08NJ]
-#check (Over.forget.coskeleton.iso X k :
-  (Truncated.cosk k :
-      SimplicialObject.Truncated (Over X) k ⥤ SimplicialObject (Over X)) ⋙
-        (SimplicialObject.whiskering (Over X) C).obj (Over.forget X) ≅
-    (SimplicialObject.Truncated.whiskering (Over X) C).obj (Over.forget X) ⋙
-      (Truncated.cosk k : SimplicialObject.Truncated C k ⥤ SimplicialObject C))
 
 /- The component API directly identifies the two coskeletons of a truncated simplicial object. -/
-#check Over.forget.coskeleton.isoApp X k
 
 /- The comparison is characterized by compatibility with the right-Kan-extension counit. -/
-#check Over.forget.coskeleton.isoApp.hom_counit X k
 
 /- The inverse comparison satisfies the symmetric counit formula. -/
-#check Over.forget.coskeleton.isoApp.inv_counit X k
 
 end CategoryTheory

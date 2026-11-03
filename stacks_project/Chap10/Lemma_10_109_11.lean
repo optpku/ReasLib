@@ -30,12 +30,4 @@ variable (M_ : ι → Submodule R M) (hmono : Monotone M_) (hcover : iSup M_ = �
 every quotient of `M_ e` by the supremum of its strictly earlier stages has projective dimension
 at most `n`, then `M` has projective dimension at most `n`. The deterministic lower-stage
 quotient is the canonical `Submodule.successiveQuotient M_ e`. -/
-@[stacks 0D1U]
-#check (HasProjectiveDimensionLE.of_wellOrdered_union M_ hmono hcover n :
-  (∀ e : ι,
-    HasProjectiveDimensionLE
-      (ModuleCat.of R (Submodule.successiveQuotient M_ e)) n) →
-    HasProjectiveDimensionLE (ModuleCat.of R M) n)
 
-@[stacks 0D1U "well-ordered union owner"]
-#check @HasProjectiveDimensionLE.of_wellOrdered_union

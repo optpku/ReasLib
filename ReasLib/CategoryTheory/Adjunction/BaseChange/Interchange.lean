@@ -31,17 +31,4 @@ variable {L₁ : A₁ ⥤ B₁} {R₁ : B₁ ⥤ A₁}
   {L₅ : B₂ ⥤ C₂} {R₅ : C₂ ⥤ B₂}
   {L₆ : B₃ ⥤ C₃} {R₆ : C₃ ⥤ B₃}
 
-/-- The four inverse mates in a commutative `2 × 2` grid of right-adjoint squares satisfy
-interchange: row-wise pasting followed by column-wise pasting equals column-wise pasting followed
-by row-wise pasting. -/
-public theorem mapOfRight_interchange
-    (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (adj₃ : L₃ ⊣ R₃)
-    (adj₄ : L₄ ⊣ R₄) (adj₅ : L₅ ⊣ R₅) (adj₆ : L₆ ⊣ R₆)
-    (s₁ : TwoSquare R₁ H₁ G₁ R₂) (s₂ : TwoSquare R₂ H₂ G₂ R₃)
-    (s₃ : TwoSquare R₄ K₁ H₁ R₅) (s₄ : TwoSquare R₅ K₂ H₂ R₆) :
-    (mapOfRight adj₁ adj₂ s₁ ≫ₕ mapOfRight adj₂ adj₃ s₂) ≫ᵥ
-        (mapOfRight adj₄ adj₅ s₃ ≫ₕ mapOfRight adj₅ adj₆ s₄) =
-      (mapOfRight adj₁ adj₂ s₁ ≫ᵥ mapOfRight adj₄ adj₅ s₃) ≫ₕ
-        (mapOfRight adj₂ adj₃ s₂ ≫ᵥ mapOfRight adj₅ adj₆ s₄) := sorry
-
 end CategoryTheory.DerivedBaseChange

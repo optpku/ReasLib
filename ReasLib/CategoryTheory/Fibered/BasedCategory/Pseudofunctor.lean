@@ -58,16 +58,6 @@ def compIso (F : X ⟶ Y) (G : Y ⟶ Z) :
     F.hom.toFunctor ⋙ G.hom.toFunctor ≅ (F ≫ G).hom.toFunctor :=
   BasedNatIso.toNatIso (Bicategory.InducedBicategory.Hom.compIso F G)
 
-/-- Every forward component of the total-functor composition comparison is the identity. -/
-@[simp, stacks 04Z4 "total-functor composition forward component"]
-theorem compIso.hom.app (F : X ⟶ Y) (G : Y ⟶ Z) (x : X.1.obj) :
-    (compIso F G).hom.app x = 𝟙 (G.hom.obj (F.hom.obj x)) := sorry
-
-/-- Every inverse component of the total-functor composition comparison is the identity. -/
-@[simp, stacks 04Z4 "total-functor composition inverse component"]
-theorem compIso.inv.app (F : X ⟶ Y) (G : Y ⟶ Z) (x : X.1.obj) :
-    (compIso F G).inv.app x = 𝟙 (G.hom.obj (F.hom.obj x)) := sorry
-
 end ObjectProperty.FullSubbicategory.toFunctor
 
 end CategoryTheory

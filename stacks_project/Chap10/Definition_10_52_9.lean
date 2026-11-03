@@ -25,5 +25,4 @@ its source-facing submodule-lattice characterization are shared through
 `ReasLib.Algebra.Module.Simple`. -/
 @[stacks 00J1 "simple module"]
 #check @IsSimpleModule
-@[stacks 00J1 "simple module lattice criterion"]
-#check @isSimpleModule_iff_nontrivial_and_submodule_eq_bot_or_eq_top
+

@@ -26,16 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A representable morphism of algebraic spaces over a scheme has finite locally
-free pullbacks to all schemes if and only if it is affine and the direct image
-of its structure sheaf is a finite locally free module on the target. -/
-theorem finiteLocallyFree_presheaf_iff
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
-    (hf : yoneda.relativelyRepresentable f) :
-    (over (@AlgebraicGeometry.IsFiniteLocallyFree :
-      MorphismProperty Scheme.{u})).presheaf f ↔
-      Affine f ∧ SheafOfModules.IsFiniteLocallyFree
-        (Modules.pushforwardStructureModule f) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -28,6 +28,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 /- Lemma 90.4.6: if `f : R ⟶ S` is a morphism in `Ĉ_Λ = CompleteLocalAlgCat Λ k` and the
 restriction map `mapDerivation f : Derivation Λ S.carrier k → Derivation Λ R.carrier k` is
 injective, then the underlying algebra map of `f` is surjective. -/
-@[stacks 06SD] #check (CompleteLocalAlgCat.Hom.surjective_of_mapDerivation_injective :
-  ∀ {R S : CompleteLocalAlgCat Λ k} (f : R ⟶ S),
-    Function.Injective (CompleteLocalAlgCat.Hom.mapDerivation f) → Function.Surjective f.hom)
+

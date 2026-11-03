@@ -27,12 +27,6 @@ open AlgebraicGeometry.ChosenBigFppfSite TopologicalRing RingHom
 
 namespace AlgebraicGeometry.IsLocallyAdicStar
 
-variable {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-variable [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-variable [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-variable {X Y : Sheaf (𝒮.bigTopology S) (Type (max u v))}
-variable [IsLocallyAdicStar X] [IsLocallyAdicStar Y]
-
 /- Lemma 88.11.5: Let `S` be a scheme. Let `f : X ⟶ Y` be a morphism of
 locally adic* formal algebraic spaces over `S`. The following are equivalent:
 `etaleAffineLocally (fun φ ↦ φ.IsAdicHom ∧ φ.TopologicallyOfFiniteType) f`,
@@ -50,28 +44,5 @@ that some covering `{X_ i ⟶ X}` as in Definition 87.11.1 factors as
 `Y_ i ⟶ Y` representable by algebraic spaces and étale, and each
 `X_ i ⟶ Y_ i` corresponding to an adic topologically finite-type map of
 `WAdm^{adic*}`; and `IsLocallyCountablyIndexed.LocallyOfFiniteType f`. -/
-@[stacks 0GC0]
-#check (AlgebraicGeometry.IsLocallyAdicStar.locallyOfFiniteType_tfae :
-  ∀ (f : X ⟶ Y) [Fact (ChosenBigSite.IsSizeClosed 𝒮)],
-    List.TFAE
-      [etaleAffineLocally (fun φ ↦ φ.IsAdicHom ∧ φ.TopologicallyOfFiniteType) f,
-        existsCoverOnTarget (fun φ ↦ φ.IsAdicHom ∧ φ.TopologicallyOfFiniteType) f,
-        existsCoverOnSource (fun φ ↦ φ.IsAdicHom ∧ φ.TopologicallyOfFiniteType) f,
-        IsLocallyCountablyIndexed.LocallyOfFiniteType f])
-
-#check (AlgebraicGeometry.IsLocallyAdicStar.etaleAffineLocally_iff_locallyOfFiniteType :
-  ∀ (f : X ⟶ Y) [Fact (ChosenBigSite.IsSizeClosed 𝒮)],
-    etaleAffineLocally (fun φ ↦ φ.IsAdicHom ∧ φ.TopologicallyOfFiniteType) f ↔
-      IsLocallyCountablyIndexed.LocallyOfFiniteType f)
-
-#check (AlgebraicGeometry.IsLocallyAdicStar.existsCoverOnTarget_iff_locallyOfFiniteType :
-  ∀ (f : X ⟶ Y) [Fact (ChosenBigSite.IsSizeClosed 𝒮)],
-    existsCoverOnTarget (fun φ ↦ φ.IsAdicHom ∧ φ.TopologicallyOfFiniteType) f ↔
-      IsLocallyCountablyIndexed.LocallyOfFiniteType f)
-
-#check (AlgebraicGeometry.IsLocallyAdicStar.existsCoverOnSource_iff_locallyOfFiniteType :
-  ∀ (f : X ⟶ Y) [Fact (ChosenBigSite.IsSizeClosed 𝒮)],
-    existsCoverOnSource (fun φ ↦ φ.IsAdicHom ∧ φ.TopologicallyOfFiniteType) f ↔
-      IsLocallyCountablyIndexed.LocallyOfFiniteType f)
 
 end AlgebraicGeometry.IsLocallyAdicStar

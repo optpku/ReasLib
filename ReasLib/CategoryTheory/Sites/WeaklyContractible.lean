@@ -48,28 +48,6 @@ variable [HasWeakSheafify J (Type (max u v))]
 
 namespace IsWeaklyContractible
 
-/-- An object is weakly contractible exactly when every canonical sheafified cover
-map onto its representable sheaf is split epic. -/
-@[stacks 090K]
-theorem iff_isSplitEpi_coverMap (U : C) :
-    J.IsWeaklyContractible U <->
-      forall S : J.Cover U, IsSplitEpi (J.sheafifiedRepresentableCoverMap S) := sorry
-
-/-- A weakly contractible object splits every canonical sheafified cover map onto its
-representable sheaf. -/
-theorem isSplitEpi_coverMap {U : C} [J.IsWeaklyContractible U] (S : J.Cover U) :
-    IsSplitEpi (J.sheafifiedRepresentableCoverMap S) := sorry
-
-/-- Splittings of all canonical sheafified cover maps imply weak contractibility. -/
-theorem of_isSplitEpi_coverMap {U : C}
-    (hU : forall S : J.Cover U, IsSplitEpi (J.sheafifiedRepresentableCoverMap S)) :
-    J.IsWeaklyContractible U := sorry
-
-/-- An object whose canonical sheafified cover maps are all split epic is weakly contractible. -/
-instance instOfSplitCoverMaps {U : C}
-    [∀ cover : J.Cover U, IsSplitEpi (J.sheafifiedRepresentableCoverMap cover)] :
-    J.IsWeaklyContractible U := sorry
-
 end IsWeaklyContractible
 
 end

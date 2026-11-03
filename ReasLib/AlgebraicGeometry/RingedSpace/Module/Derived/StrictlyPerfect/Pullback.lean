@@ -32,13 +32,4 @@ namespace AlgebraicGeometry.RingedSpace.CochainComplex
 
 variable {X Y : RingedSpace.{u}}
 
-/-- Lemma 20.46.4: pullback along a morphism of ringed spaces preserves strictly perfect
-complexes of modules. -/
-@[stacks 09U6]
-theorem isStrictlyPerfect_pullback (f : X ⟶ Y)
-    (E : _root_.CochainComplex Y.Modules ℤ)
-    (hE : SheafOfModules.CochainComplex.IsStrictlyPerfect E) :
-    SheafOfModules.CochainComplex.IsStrictlyPerfect
-      (((RingedSpace.Hom.pullback f).mapHomologicalComplex (up ℤ)).obj E) := sorry
-
 end AlgebraicGeometry.RingedSpace.CochainComplex

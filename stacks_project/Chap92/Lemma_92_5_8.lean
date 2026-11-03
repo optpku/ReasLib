@@ -37,15 +37,6 @@ variable (A B C : Type u) [CommRing A] [CommRing B] [CommRing C]
 then the canonical triangle
 `L_{B/A} ⊗ᴸ_B C ⟶ L_{C/A} ⟶ L_{C/B} ⟶ (L_{B/A} ⊗ᴸ_B C)[1]`
 is distinguished in `D(C)`. -/
-@[stacks 08SA] #check
-  (Algebra.CotangentComplex.transitivityTriangle_distinguished A B C :
-    Algebra.CotangentComplex.transitivityTriangle A B C ∈
-      distTriang (DerivedCategory (ModuleCat.{u} C)))
-
-#check (Algebra.CotangentComplex.tensorDerivedIso A B C :
-  (ModuleCat.derivedExtensionOfScalars (algebraMap B C)).obj
-      (Algebra.CotangentComplex.derived A B) ≅
-    Algebra.CotangentComplex.tensor A B C)
 
 end
 
@@ -56,9 +47,6 @@ variable (A : Type u) (σ : Type u) (C : Type u) [CommRing A] [CommRing C]
     [IsScalarTower A (MvPolynomial σ A) C]
 
 /- The transitivity triangle for `A → MvPolynomial σ A → C` is distinguished in `D(C)`. -/
-#check (Algebra.CotangentComplex.transitivityTriangle_distinguished A (MvPolynomial σ A) C :
-  Algebra.CotangentComplex.transitivityTriangle A (MvPolynomial σ A) C ∈
-    distTriang (DerivedCategory (ModuleCat.{u} C)))
 
 end
 

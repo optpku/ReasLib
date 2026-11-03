@@ -32,15 +32,4 @@ following are equivalent. (1) For a geometric point `xbar` of `X` over `x`, writ
 pullback of `F` to `X_z`, the sheaf `F_z` is flat at `x` over `Y_z`. (3) For schemes `U, V, W`
 étale over `X, Y, Z` fitting in a commutative diagram, and a point `u ∈ U` mapping to `x` with
 image `w ∈ W`, the pullback of `F` to the fibre `U_w` is flat over `V_w` at `u`. -/
-@[stacks 05WY] #check (AlgebraicGeometry.AlgebraicSpace.Modules.flatOnFiberAt_tfae :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-      (F : X.Modules) [F.IsQuasicoherent] (f : X ⟶ Y) (h : Y ⟶ Z)
-      (x : Points X) (xbar : GeometricPoint X), xbar.liesOver x →
-      ∀ (p : FieldValuedPoint X), Points.mk p = x →
-      ∀ (U V W : Over S) (a : ofOver U ⟶ X) (b : ofOver V ⟶ Y) (c : ofOver W ⟶ Z)
-        (toV : U ⟶ V) (toW : V ⟶ W) [Etale a] [Etale b] [Etale c] (u : U.left),
-        a ≫ f = ofOverMap toV ≫ b →
-        b ≫ h = ofOverMap toW ≫ c →
-        Points.map a (ofOver.pointsEquiv U u) = x →
-        List.TFAE [stalkFiberFlatAlong F f h xbar, fieldFiberFlatOverAt F f h p,
-          etaleFiberFlatOverAt F a toV toW u])
+

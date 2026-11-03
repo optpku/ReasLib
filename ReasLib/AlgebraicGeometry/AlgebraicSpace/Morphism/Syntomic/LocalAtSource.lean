@@ -25,19 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Syntomic
 
-/-- Syntomicity of morphisms of algebraic spaces is local on the source for the
-syntomic precoverage. -/
-instance isLocalAtSourceSyntomic {S : Scheme.{u}} :
-    MorphismProperty.IsLocalAtSource
-      (@Syntomic S : MorphismProperty (AlgebraicSpace S))
-      (precoverage (@Syntomic S)) :=
-  sorry
-
-/-- A morphism of algebraic spaces is syntomic if and only if it remains so after
-precomposition with every member of a syntomic covering of the source. -/
-theorem iff_forall_comp {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) (𝒰 : (precoverage (@Syntomic S)).ZeroHypercover X) :
-    Syntomic f ↔ ∀ i, Syntomic (𝒰.f i ≫ f) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Syntomic

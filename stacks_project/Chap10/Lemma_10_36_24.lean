@@ -67,31 +67,9 @@ noncomputable abbrev sum (x y : R) :
   LinearMap.coprod (Subalgebra.inclusion le_sup_left).toLinearMap
     (Subalgebra.inclusion le_sup_right).toLinearMap
 
-/-- The negative diagonal has image contained in the kernel of the sum map. -/
-theorem range_negDiagonal_le_ker_sum (x y : R) :
-    LinearMap.range (negDiagonal x y) ≤ LinearMap.ker (sum x y) := sorry
-
-/-- The short complex
-`0 → R → R[x / y] ⊕ R[y / x] → R[x / y, y / x] → 0`. -/
-noncomputable def shortComplex (x y : R) : ShortComplex (ModuleCat R) :=
-  ShortComplex.moduleCatMkOfKerLERange
-    (ModuleCat.ofHom (negDiagonal x y)) (ModuleCat.ofHom (sum x y))
-    (range_negDiagonal_le_ker_sum x y)
-
-/-- Lemma 10.36.24: if `x` and `y` are nonzerodivisors and `R` is integrally closed in
-`R_x` or `R_y`, then
-`0 → R → R[x / y] ⊕ R[y / x] → R[x / y, y / x] → 0`
-is a short exact sequence of `R`-modules. -/
-@[stacks 052J]
-theorem shortExact_of_isIntegrallyClosedIn (x y : R) (hx : x ∈ R⁰) (hy : y ∈ R⁰)
-    (hclosed : IsIntegrallyClosedIn R (Localization.Away x) ∨
-      IsIntegrallyClosedIn R (Localization.Away y)) :
-    (shortComplex x y).ShortExact := sorry
-
 #print axioms xDivY
 #print axioms yDivX
 #print axioms negDiagonal
 #print axioms sum
-#print axioms shortComplex
 
 end Localization.AwayPair

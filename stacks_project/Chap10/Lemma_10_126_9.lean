@@ -22,8 +22,4 @@ base-ideal quotient projection is surjective.  The source-facing shape is owned 
 `AlgHom.BaseIdeal.surjective_of_quotient_mk_surjective`; the bundled quotient form remains
 available as `surjective_of_quotient_surjective`, so callers can choose the abstraction level
 without duplicating quotient data. -/
-@[stacks 07RD]
-#check @AlgHom.BaseIdeal.surjective_of_quotient_mk_surjective
 
-@[stacks 07RD]
-#check @AlgHom.BaseIdeal.surjective_of_quotient_surjective

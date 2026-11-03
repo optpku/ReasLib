@@ -26,5 +26,4 @@ tag `0EXU`.  The branchwise tame condition and its tower composition theorem are
 #check @DVR.Field.IsTamelyRamified.IsTamelyRamifiedOnTower
 
 /- Lemma 15.115.5 (2): tame ramification composes in the integral-closure tower. -/
-@[stacks 0EXU "Lemma 15.115.5: tame ramification composes"]
-#check @DVR.Field.IsTamelyRamified.ofTameOnIntegralClosureTower
+

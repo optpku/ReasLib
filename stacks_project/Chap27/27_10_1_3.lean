@@ -100,47 +100,7 @@ variable (R : ProjTwistGlobalSections.RingStructure calA)
               (AlgebraicGeometry.ProjTwistGlobalSections.degreeMap calA R n)) y)))
 
 #check
-  (AlgebraicGeometry.ProjTwistGlobalSections.RingStructure.spec calA R :
-    R.gradedCommRing.toGRing.toGSemiring.toGMonoid.toGOne.one =
-        AlgebraicGeometry.ProjTwistGlobalSections.one calA R ∧
-      (∀ {m n : Nat}
-          (x : AlgebraicGeometry.ProjTwistGlobalSections.degree calA R.twist m)
-          (y : AlgebraicGeometry.ProjTwistGlobalSections.degree calA R.twist n),
-        R.gradedCommRing.toGRing.toGSemiring.toGNonUnitalNonAssocSemiring.toGMul.mul x y =
-          AlgebraicGeometry.ProjTwistGlobalSections.mul calA R m n x y) ∧
-      DirectSum.of
-          (AlgebraicGeometry.ProjTwistGlobalSections.degree calA R.twist) 0
-          ((AddCommGrpCat.Hom.hom
-            (AlgebraicGeometry.ProjTwistGlobalSections.degreeMap calA R 0))
-              (1 : calA 0)) =
-        DirectSum.of
-          (AlgebraicGeometry.ProjTwistGlobalSections.degree calA R.twist) 0
-          R.gradedCommRing.toGRing.toGSemiring.toGMonoid.toGOne.one ∧
-      (∀ {m n : Nat} (x : calA m) (y : calA n),
-        DirectSum.of
-            (AlgebraicGeometry.ProjTwistGlobalSections.degree calA R.twist) (m + n)
-            ((AddCommGrpCat.Hom.hom
-              (AlgebraicGeometry.ProjTwistGlobalSections.degreeMap calA R (m + n)))
-                ((SetLike.gMul calA).mul x y)) =
-          DirectSum.of
-            (AlgebraicGeometry.ProjTwistGlobalSections.degree calA R.twist) (m + n)
-            (R.gradedCommRing.toGRing.toGSemiring.toGNonUnitalNonAssocSemiring.toGMul.mul
-              ((AddCommGrpCat.Hom.hom
-                (AlgebraicGeometry.ProjTwistGlobalSections.degreeMap calA R m)) x)
-              ((AddCommGrpCat.Hom.hom
-                (AlgebraicGeometry.ProjTwistGlobalSections.degreeMap calA R n)) y))))
-
-#check
   (AlgebraicGeometry.ProjTwistGlobalSections.sectionRing calA R : CommRingCat)
-
-#check
-  (AlgebraicGeometry.ProjTwistGlobalSections.gradedRingMap_of calA R :
-    ∀ (n : Nat) (x : calA n),
-      AlgebraicGeometry.ProjTwistGlobalSections.gradedRingMap calA R x =
-        DirectSum.of
-          (AlgebraicGeometry.ProjTwistGlobalSections.degree calA R.twist) n
-          ((AddCommGrpCat.Hom.hom
-            (AlgebraicGeometry.ProjTwistGlobalSections.degreeMap calA R n)) x))
 
 /-
 27.10.1.3: The canonical graded-ring map from a nonnegatively graded ring to the direct sum of

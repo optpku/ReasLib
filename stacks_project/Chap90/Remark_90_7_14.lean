@@ -21,8 +21,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 variable {F : Type v} [Category.{v} F]
 
 /- Remark 90.7.14 -/
-@[stacks 06HD] #check (FormalObject.fromProrepresentableHom_isEquivalence :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [Functor.IsFibered.InGroupoids p.op]
-    (U : ArtinianLocalAlgCat Λ k ⥤ Type u) (R : CompleteLocalAlgCat Λ k)
-    (e : U ≅ restrictedCoyoneda R),
-    (FormalObject.fromProrepresentableHom p e).IsEquivalence)
+

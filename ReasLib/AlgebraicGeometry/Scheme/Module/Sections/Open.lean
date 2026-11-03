@@ -36,11 +36,4 @@ noncomputable def globalSectionsRestrict (U : X.Opens) (F : X.Modules) :
   globalSectionsPullback U.ι F ≫
     globalSectionsMap ((restrictFunctorIsoPullback U.ι).inv.app F)
 
-/-- Restriction of global sections to an open subscheme is natural in the
-module sheaf. -/
-theorem globalSectionsRestrict_naturality
-    (U : X.Opens) {F G : X.Modules} (φ : F ⟶ G) :
-    globalSectionsMap φ ≫ globalSectionsRestrict U G =
-      globalSectionsRestrict U F ≫ globalSectionsMap ((restrictFunctor U.ι).map φ) := sorry
-
 end AlgebraicGeometry.Scheme.Modules

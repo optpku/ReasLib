@@ -30,17 +30,4 @@ namespace AlgebraicGeometry.RingedSpace.ModuleDerived
 
 variable {X : RingedSpace.{u}} [CompactSpace X.carrier]
 
-/-- On a quasi-compact ringed space, a perfect derived module is cohomologically bounded. -/
-@[stacks 09J7 "perfect objects are bounded"]
-theorem IsPerfect.bounded {K : ModuleDerived X} (hK : IsPerfect K) :
-    (t.bounded : ObjectProperty (ModuleDerived X)) K := sorry
-
-/-- On a quasi-compact ringed space, a perfect derived module is bounded above. -/
-theorem IsPerfect.boundedAbove {K : ModuleDerived X} (hK : IsPerfect K) :
-    (t.minus : ObjectProperty (ModuleDerived X)) K := sorry
-
-/-- On a quasi-compact ringed space, a perfect derived module is bounded below. -/
-theorem IsPerfect.boundedBelow {K : ModuleDerived X} (hK : IsPerfect K) :
-    (t.plus : ObjectProperty (ModuleDerived X)) K := sorry
-
 end AlgebraicGeometry.RingedSpace.ModuleDerived

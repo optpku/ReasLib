@@ -29,8 +29,3 @@ This is the source-order `List.TFAE` view of the canonical locality criteria in
 `IsLocalCompleteIntersection.iff_forall_maximal`.
 -/
 
-@[stacks 00SH "(1) iff (2), prime-local criterion"]
-#check @IsLocalCompleteIntersection.iff_forall_prime
-
-@[stacks 00SH "(1) iff (3), maximal-local criterion"]
-#check @IsLocalCompleteIntersection.iff_forall_maximal

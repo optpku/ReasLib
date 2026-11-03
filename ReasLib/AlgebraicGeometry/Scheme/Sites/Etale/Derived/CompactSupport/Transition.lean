@@ -67,15 +67,6 @@ variable [hP_preservesKan : (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).Pre
   (etaleRestriction (Of.ι P)).op]
 variable [hQ_preservesKan : (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (etaleRestriction (Of.ι Q)).op]
-variable [(etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-variable [(etaleExtensionByZero (Of.ι Q) (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero (Of.ι Q) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Of.ι Q) (ModuleCat.{u} Λ))]
-
 
 variable [HasDerivedCategory (ModuleCat.{u} Λ)]
 variable [((sheafSections (Spec (CommRingCat.of k)).smallEtaleTopology
@@ -91,22 +82,6 @@ variable [HasRightDerivedFunctor
     (ComplexShape.up ℤ))]
 variable [CompactSpace (Spec (CommRingCat.of k))]
 variable [QuasiSeparatedSpace (Spec (CommRingCat.of k))]
-
-/-- A morphism of compactifications induces the contravariant transition of compact-support models. -/
-@[irreducible]
-def etaleDerivedGammaCompactSupportTransition :
-    etaleDerivedGammaCompactSupport (Λ := Λ) Q ⟶ etaleDerivedGammaCompactSupport (Λ := Λ) P :=
-  whiskerRight (etaleDerivedLowerShriek.isoOfHom X Λ φ)
-    (etaleDerivedGamma (Spec (CommRingCat.of k)) Λ)
-
-/-- Compact-support transitions apply derived global sections to the lower-shriek transition. -/
-theorem etaleDerivedGammaCompactSupportTransition_app
-    (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    (etaleDerivedGammaCompactSupportTransition X Λ φ).app K =
-      (etaleDerivedGamma (Spec (CommRingCat.of k)) Λ).map
-        (etaleDerivedLowerShriek.isoOfHom_app X Λ φ K) := by
-  unfold etaleDerivedGammaCompactSupportTransition etaleDerivedLowerShriek.isoOfHom_app
-  rfl
 
 end AlgebraicGeometry.Scheme.Etale
 

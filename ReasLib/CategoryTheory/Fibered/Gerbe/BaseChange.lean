@@ -46,29 +46,6 @@ namespace StackOver.Groupoids.Hom.IsGerbeMorphism
 
 variable {C : Type u} [Category.{v} C]
 variable {J : GrothendieckTopology C}
-variable {X Y Y' : StackOver.Groupoids J}
-
-/-- Lemma 8.11.5: in a bilimit pseudopullback square of stacks in groupoids, the projection to
-the changed base is a relative gerbe whenever the original right-hand map is one.  This is the
-stack specialization of `FiberedCategoryOver.Hom.IsGerbeMorphism.baseChange`. -/
-@[stacks 06P3]
-theorem baseChange
-    {F : X ⟶ Y} {G : Y' ⟶ Y}
-    (S : Bicategory.PseudoPullbackCone F G) [S.IsBilimit]
-    (hF : StackOver.Groupoids.Hom.IsGerbeMorphism F) :
-    StackOver.Groupoids.Hom.IsGerbeMorphism S.snd := sorry
-
-/-- Lemma 8.11.7: a relative gerbe can be detected after a bilimit pseudopullback base change
-whose base-change map is locally essentially surjective on fiber objects.  This specializes
-`FiberedCategoryOver.Groupoids.Hom.IsGerbeMorphism.ofBaseChange`; the groupoid-fibre hypothesis is
-provided by the bundled stack objects. -/
-@[stacks 06P4]
-theorem ofBaseChange
-    {F : X ⟶ Y} {G : Y' ⟶ Y}
-    (S : Bicategory.PseudoPullbackCone F G) [S.IsBilimit]
-    (hG : StackOver.Groupoids.Hom.LocallyEssentiallySurjective G)
-    (hSsnd : StackOver.Groupoids.Hom.IsGerbeMorphism S.snd) :
-    StackOver.Groupoids.Hom.IsGerbeMorphism F := sorry
 
 end StackOver.Groupoids.Hom.IsGerbeMorphism
 

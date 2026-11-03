@@ -31,14 +31,6 @@ variable [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
 variable [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
 variable [Algebra A B] [IsExtensionOfDiscreteValuationRings A B]
 
-/-- Lemma 15.112.5 (09E7; current Stacks Lemma 15.113.5): an extension of discrete valuation
-rings is formally smooth for the `maximalIdeal B`-adic topology exactly when it is weakly
-unramified and its residue-field map is separable. -/
-@[stacks 09E7 "formal smoothness and weak unramifiedness"]
-theorem formally_smooth_for_maximalIdeal_adic_iff_weakly_unramified_and_separable_residueField :
-    (algebraMap A B).formally_smooth_for_adic (maximalIdeal B) ↔
-      IsExtensionOfDiscreteValuationRings.WeaklyUnramified A B ∧
-        Algebra.IsSeparable (ResidueField A) (ResidueField B) := sorry
 -- Proof strategy: specialize the adic formal-smoothness/special-fiber criterion to the local map
 -- `A → B`; use torsion-freeness of a DVR extension for flatness and identify the closed fiber with
 -- `ResidueField B`; translate geometric regularity of this field extension to

@@ -32,7 +32,3 @@ universe u v w
 variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
   [Module.Finite Λ k]
 
-#check (ArtinianLocalAlgCat.Hom.mapRelative :
-  ∀ {A B : ArtinianLocalAlgCat Λ k} (f : ArtinianLocalAlgCat.Hom A B),
-    (maximalIdeal A.carrier ⧸ ArtinianLocalAlgCat.relativeSubmodule A) →ₗ[Λ]
-      (maximalIdeal B.carrier ⧸ ArtinianLocalAlgCat.relativeSubmodule B))

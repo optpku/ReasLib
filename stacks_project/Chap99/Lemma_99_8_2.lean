@@ -19,7 +19,4 @@ universe u
 
 /- Lemma 99.8.2: in Situation 99.8.1 the functor `Quot_{F/X/B}` on `(Sch/B)ᵒᵖ`
 satisfies the sheaf property for the fpqc topology. -/
-@[stacks 09TT] #check (AlgebraicGeometry.AlgebraicSpace.Quot.quot_isSheaf_fpqc :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B) [FinitePresentation f]
-    (F : X.Modules) [F.IsQuasicoherent],
-    Presheaf.IsSheaf (SchemeOver.fpqcTopology B) (AlgebraicGeometry.AlgebraicSpace.Quot.quot f F))
+

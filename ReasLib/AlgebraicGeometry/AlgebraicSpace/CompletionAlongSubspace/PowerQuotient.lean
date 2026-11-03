@@ -62,33 +62,6 @@ def closedStructureHom (R : Type u) [CommRing R] :
   Spec.map
     (CommRingCat.ofHom (algebraMap R (MvPolynomial ℕ+ R ⧸ MvPolynomial.idealOfVars ℕ+ R)))
 
-/-- The closed immersion `Spec(A ⧸ I) ⟶ Spec A` is a morphism over `Spec R`. -/
-theorem closedImmersion_comp (R : Type u) [CommRing R] :
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (MvPolynomial.idealOfVars ℕ+ R))) ≫
-        structureHom R =
-      closedStructureHom R :=
-  sorry
-
-/-- The closed immersion `Spec(A ⧸ I) ⟶ Spec A` as a morphism of algebraic spaces. -/
-def closedImmersion (R : Type u) [CommRing R] :
-    ofOver (Over.mk (closedStructureHom R)) ⟶ space R :=
-  ofOverHomMk (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (MvPolynomial.idealOfVars ℕ+ R))))
-    (closedImmersion_comp R)
-
-/-- The morphism `closedImmersion R` is a closed immersion of algebraic spaces. -/
-instance instIsClosedImmersion_closedImmersion (R : Type u) [CommRing R] :
-    IsClosedImmersion (closedImmersion R) :=
-  sorry
-
-/-- The closed subspace of `space R` cut out by the variable ideal. -/
-def closedSubspace (R : Type u) [CommRing R] : ClosedSubspace (space R) :=
-  ClosedSubspace.ofι (closedImmersion R)
-
-/-- The inclusion of `closedSubspace R` is `closedImmersion R`. -/
-theorem closedSubspace_ι (R : Type u) [CommRing R] :
-    (closedSubspace R).ι = closedImmersion R :=
-  rfl
-
 /-- The structure morphism of `Spec(A ⧸ (X n ^ n))` over `Spec R`. -/
 def testStructureHom (R : Type u) [CommRing R] :
     Spec (.of (MvPolynomial ℕ+ R ⧸ powerIdeal R)) ⟶ Spec (.of R) :=
@@ -98,50 +71,8 @@ def testStructureHom (R : Type u) [CommRing R] :
 def testOver (R : Type u) [CommRing R] : Over (Spec (.of R)) :=
   Over.mk (testStructureHom R)
 
-/-- The closed immersion `Spec(A ⧸ (X n ^ n)) ⟶ Spec A` is a morphism over `Spec R`. -/
-theorem testHom_comp (R : Type u) [CommRing R] :
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (powerIdeal R))) ≫
-        structureHom R =
-      testStructureHom R :=
-  sorry
-
-/-- The test morphism `Spec(A ⧸ (X n ^ n)) ⟶ Spec A` of algebraic spaces over `Spec R`. -/
-def testHom (R : Type u) [CommRing R] : ofOver (testOver R) ⟶ space R :=
-  ofOverHomMk (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (powerIdeal R))))
-    (testHom_comp R)
-
-/-- The Yoneda section of `space R` classified by `testHom R`. -/
-def testSection (R : Type u) [CommRing R] :
-    (space R).functorOfPoints.obj (op (testOver R)) :=
-  yonedaEquiv
-    (testHom R : yoneda.obj (testOver R) ⟶ (space R).functorOfPoints)
-
-/-- The test section maps into `T = |Z|`, hence factors through `completionAlong`. -/
-theorem testSection_mapsInto (R : Type u) [CommRing R] :
-    mapsInto ((closedSubspace R).pointsCloseds : Set (Points (space R)))
-      (testSection R) :=
-  sorry
-
-/-- The test section does not fppf-locally factor through an infinitesimal
-neighbourhood of `Z`, hence does not lift to `completionAlongSubspace`, when
-the coefficient ring `R` is nontrivial. -/
-theorem testSection_not_mem_completionAlongSubspace (R : Type u) [CommRing R]
-    [Nontrivial R] :
-    ¬ fppfLocallyFactorsThroughNeighbourhood (closedImmersion R)
-      (testSection R) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.completionAlongSubspace.counterexample
 
 namespace AlgebraicGeometry.AlgebraicSpace
-
-/-- For a nontrivial coefficient ring, completion of the infinite-variable
-polynomial spectrum along its variable ideal differs from completion along
-the closed support. -/
-theorem not_isIso_toCompletionAlong_counterexample {R : Type u} [CommRing R]
-    [Nontrivial R] :
-    ¬ IsIso (completionAlongSubspace.toCompletionAlong
-      (completionAlongSubspace.counterexample.closedImmersion R)) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

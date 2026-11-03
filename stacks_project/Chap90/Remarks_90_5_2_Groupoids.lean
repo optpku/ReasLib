@@ -32,9 +32,5 @@ variable (p : F ⥤ C) [Functor.IsFibered.InGroupoids p.op]
 variable {X Y : CofiberedCategoryOver.Groupoids.{u, v, w, vS} C} (φ : X ⟶ Y)
 #check (CategoryTheory.CofiberedCategoryOver.Groupoids.toBasedFunctor φ :
   X.toBasedCategory ⥤ᵇ Y.toBasedCategory)
-#check (CategoryTheory.CofiberedCategoryOver.Groupoids.product :
-  CofiberedCategoryOver.Groupoids.{u, v, max w (max u (max v vB)), max v vB} C →
-    CofiberedCategoryOver.Groupoids.{u, v, max w (max u (max v vB)), max v vB} C →
-      CofiberedCategoryOver.Groupoids.{u, v, max w (max u (max v vB)), max v vB} C)
 
 end CategoryTheory

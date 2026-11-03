@@ -21,8 +21,3 @@ Definition 15.116.1.
 @stack 09EP
 -/
 
-@[stacks 09EP "weak solutions are inseparable"]
-#check @DVR.UniformizerRoot.PowerSeries.not_isSeparable_of_isWeakSolutionFor
-
-@[stacks 09EP "finite inseparable extensions are solutions"]
-#check @DVR.UniformizerRoot.PowerSeries.isSolutionFor_of_not_isSeparable

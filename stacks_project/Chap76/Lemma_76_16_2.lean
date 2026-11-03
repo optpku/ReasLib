@@ -18,16 +18,6 @@ open CategoryTheory AlgebraicGeometry
 universe u
 
 /- Lemma 76.16.2 (1) -/
-@[stacks 04GD] #check (AlgebraicGeometry.AlgebraicSpace.FormallyEtale.iff_etaleLocal :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S}
-      (f : X ⟶ Y),
-      AlgebraicGeometry.AlgebraicSpace.FormallyEtale f ↔
-        AlgebraicGeometry.AlgebraicSpace.etaleLocal
-          @AlgebraicGeometry.FormallyEtale f)
 
 /- Lemma 76.16.2 (2) -/
-@[stacks 04GD] #check (AlgebraicGeometry.AlgebraicSpace.FormallyEtale.iff_existsSurjectiveEtaleSchemeSquare :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S}
-      (f : X ⟶ Y),
-      AlgebraicGeometry.AlgebraicSpace.FormallyEtale f ↔
-        AlgebraicGeometry.AlgebraicSpace.FormallyEtale.existsSurjectiveEtaleSchemeSquare f)
+

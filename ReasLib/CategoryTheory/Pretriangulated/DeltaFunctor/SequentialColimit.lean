@@ -59,27 +59,4 @@ noncomputable def connecting :
 noncomputable def triangle : Triangle D :=
   Triangle.mk (telescopeMap (S ⋙ F.toFunctor)) (toCocone F S) (connecting F S)
 
-/-- The telescope triangle associated to an exact sequential colimit is distinguished. -/
-theorem distinguished :
-    Triangle.mk (telescopeMap (S ⋙ F.toFunctor))
-      (toCocone F S) (connecting F S) ∈ distTriang D := sorry
-
-/-- The canonical telescope presentation of the image of an exact sequential colimit. -/
-@[stacks 0FTC "delta functors preserve sequential colimits as homotopy colimits"]
-noncomputable def presentation :
-    HomotopyColimit.Presentation (S ⋙ F.toFunctor) (F.obj (colimit S)) :=
-  HomotopyColimit.Presentation.ofCoproductTriangle
-    (toCocone F S) (connecting F S) (distinguished F S)
-
-/-- The `n`th leg of the canonical presentation is the image of the termwise colimit map. -/
-@[simp]
-theorem presentation.ι (n : ℕ) :
-    (presentation F S).ι n = F.map (colimit.ι S n) := sorry
-
-/-- Lemma 24.27.2 (0FTC): an exact sequential colimit is sent by a coproduct-preserving delta
-functor to a homotopy colimit. -/
-@[stacks 0FTC "exact sequential colimits under a delta functor"]
-theorem isOf :
-    HomotopyColimit.IsOf (S ⋙ F.toFunctor) (F.obj (colimit S)) := sorry
-
 end CategoryTheory.DeltaFunctor.SequentialColimit

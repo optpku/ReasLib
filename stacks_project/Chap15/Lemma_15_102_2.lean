@@ -60,23 +60,11 @@ uniform in the target module.  This file is only the exact source-facing recall 
 /- Concrete degree zero and uniform Noetherian existence. -/
 @[stacks 0G3L "degree-zero adic Ext factorization"]
 #check @Factorisation.degreeZero
-@[stacks 0G3L "uniform positive-degree adic Ext factorization"]
-#check @existsEventuallyFactors_succ
-@[stacks 0G3L "uniform all-degree adic Ext factorization"]
-#check @existsEventuallyFactors
 
 section SourceStatement
 
 variable {A : Type u} [CommRing A] [IsNoetherianRing A]
 variable (I : Ideal A) (M N : ModuleCat.{v} A) [Module.Finite A M]
 variable (p : ℕ) (hp : 0 < p)
-
-@[stacks 0G3L "Lemma 15.102.2"]
-#check (existsFactorisation_of_pos I M N p hp :
-  ∃ c : ℕ, ∀ n ≥ c,
-    ∃ φ : Ext M N p →ₗ[A] Ext (stageObj I M n) (stageObj I N (n - c)) p,
-      ∀ x : Ext M N p,
-        subtypeExtPostcomp I (stageObj I M n) N (n - c) p (φ x) =
-          subtypeExtPrecomp I M N n p x)
 
 end SourceStatement

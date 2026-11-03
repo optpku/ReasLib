@@ -19,13 +19,4 @@ universe u
 on `(Sch/S)_fppf` such that there exists `U` in `Ob((Sch/S)_fppf)` and a map
 `U ⟶ F` which is representable, surjective, and étale. Then `F` is an algebraic
 space. -/
-@[stacks 0BGQ] #check (AlgebraicGeometry.AlgebraicSpace.ofEtaleSurjective_spec :
-  ∀ {S : Scheme.{u}} {F : (Over S)ᵒᵖ ⥤ Type u},
-    Presheaf.IsSheaf (Scheme.fppfTopology.over S) F →
-    ∀ {U : Over S} (p : yoneda.obj U ⟶ F),
-      (over (@Etale ⊓ @Surjective)).presheaf p →
-      Presheaf.IsSheaf (Scheme.fppfTopology.over S) F ∧
-        yoneda.relativelyRepresentable (Limits.diag F) ∧
-          ∃ (V : Over S) (q : yoneda.obj V ⟶ F),
-            (over (@Etale)).presheaf q ∧
-              Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) q)
+

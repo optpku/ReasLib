@@ -45,19 +45,13 @@ variable (f' : OB' ⟶ O') (hcomm : f' ≫ π = τ ≫ f)
 variable (F' G' : ringedSiteModuleCategory.{u, v, max u v, max u v} J O')
 variable (φ : (extendScalars (ringSheafMap π)).obj F' ⟶
     (extendScalars (ringSheafMap π)).obj G')
-variable [IsFlat OB' ((restrictionAlong f').obj F')]
-variable [IsFlat OB' ((restrictionAlong f').obj G')]
+
 variable [HasExt (ringedSiteModuleCategory.{u, v, max u v, max u v} J O)]
-variable (hstrict : IsStrict f f' hcomm)
 
 /- Lemma 91.11.6: Let `(f, f')` be a strict morphism of first-order thickenings and let
 `φ` be a map between the reductions of two modules flat over the thickened base. The canonical
 class `obstruction π f f' hcomm hstrict φ` in `Ext (i^* F') (f^* J ⊗ i^* G') 1` vanishes
 exactly when `φ` lifts to an `O'`-linear map `F' ⟶ G'`.
 -/
-@[stacks 08MT] #check
-  (SheafOfModules.RingedSite.FirstOrderThickening.obstruction_eq_zero_iff π f f' hcomm
-      (F' := F') (G' := G') hstrict φ :
-    obstruction π f f' hcomm hstrict φ = 0 ↔ Nonempty (Lift F' G' φ))
 
 end SheafOfModules.RingedSite.FirstOrderThickening

@@ -42,21 +42,6 @@ noncomputable def subobjectIso (n : ℕ)
 
 namespace subobjectIso
 
-/-- The forward counit-subobject comparison followed by the subobject arrow is the counit. -/
-@[reassoc, stacks 018U "counit-subobject comparison over the ambient simplicial object"]
-theorem hom_arrow (n : ℕ) [SimplicialObject.Truncated.HasSkeletons A n]
-    (U : SimplicialObject A) [Mono ((skAdj n).counit.app U)] :
-    (subobjectIso n U).hom ≫
-        (Subobject.mk ((skAdj n).counit.app U)).arrow =
-      (skAdj n).counit.app U := sorry
-
-/-- The inverse counit-subobject comparison followed by the counit is the subobject arrow. -/
-@[reassoc, stacks 018U "inverse counit-subobject comparison over the ambient object"]
-theorem inv_counit (n : ℕ) [SimplicialObject.Truncated.HasSkeletons A n]
-    (U : SimplicialObject A) [Mono ((skAdj n).counit.app U)] :
-    (subobjectIso n U).inv ≫ (skAdj n).counit.app U =
-      (Subobject.mk ((skAdj n).counit.app U)).arrow := sorry
-
 end subobjectIso
 
 end CategoryTheory.SimplicialObject.Skeleton.counit

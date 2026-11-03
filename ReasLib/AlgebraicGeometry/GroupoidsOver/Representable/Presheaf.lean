@@ -27,14 +27,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- A morphism of set-valued presheaves on schemes over `S` is representable by
-algebraic spaces if and only if its canonical associated morphism of categories
-fibred in sets, viewed in groupoids, is representable by algebraic spaces. -/
-@[stacks 0458]
-theorem relativelyRepresentableByAlgebraicSpaces.iff_ofPresheaf
-    {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type u} (a : F ⟶ G) :
-    AlgebraicSpace.representableByAlgebraicSpaces a ↔
-      relativelyRepresentableByAlgebraicSpaces
-        ((Sets.toGroupoids (Over S)).map ((Sets.ofPresheaf (Over S)).map a)) := sorry
-
 end AlgebraicGeometry

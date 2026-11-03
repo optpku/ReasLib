@@ -41,19 +41,6 @@ noncomputable def quotientEquiv (f : Polynomial A) :
         (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A)) f)
   exact (AdjoinRoot.quotEquivQuotMap f (IsLocalRing.maximalIdeal A)).toRingEquiv
 
-/-- A monic polynomial whose residue-field reduction is irreducible defines a
-local `AdjoinRoot` algebra. -/
-theorem isLocalRing (f : Polynomial A) (hf : f.Monic)
-    (hred : Irreducible (Polynomial.Local.reduction f)) :
-    IsLocalRing (AdjoinRoot f) := sorry
-
-/-- The extended maximal ideal of a local `AdjoinRoot` algebra is its
-maximal ideal when the reduced polynomial is irreducible. -/
-theorem mapsMaximalIdeal (f : Polynomial A)
-    (hred : Irreducible (Polynomial.Local.reduction f))
-    [IsLocalRing (AdjoinRoot f)] :
-    RingHom.MapsMaximalIdeal (algebraMap A (AdjoinRoot f)) := sorry
-
 /-- The residue field of a local `AdjoinRoot` algebra is the monogenic algebra
 defined by the reduced polynomial. -/
 noncomputable def residueFieldEquiv (f : Polynomial A)
@@ -82,16 +69,5 @@ noncomputable def residueFieldEquiv (f : Polynomial A)
     (AdjoinRoot f ⧸ IsLocalRing.maximalIdeal (AdjoinRoot f)) ≃+*
       AdjoinRoot (Polynomial.Local.reduction f)
   exact (Ideal.quotEquivOfEq hJ_of).symm.trans (quotientEquiv f)
-
-/-- The residue-field equivalence sends the residue map of the coefficient
-ring to the canonical coefficient map into the reduced `AdjoinRoot`. -/
-theorem residueFieldEquiv_comp_residueFieldMap (f : Polynomial A)
-    (hred : Irreducible (Polynomial.Local.reduction f))
-    [IsLocalRing (AdjoinRoot f)]
-    [IsLocalHom (algebraMap A (AdjoinRoot f))] :
-    (residueFieldEquiv f hred).toRingHom.comp
-        (IsLocalRing.ResidueField.map (algebraMap A (AdjoinRoot f))) =
-      algebraMap (IsLocalRing.ResidueField A)
-        (AdjoinRoot (Polynomial.Local.reduction f)) := sorry
 
 end AdjoinRoot.Local

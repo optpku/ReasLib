@@ -34,24 +34,6 @@ namespace AlgebraicGeometry.ProjectiveSpace
 
 namespace FieldExtension
 
-/-- A module sheaf is `m`-regular after extending the ground field when the cohomology of the
-field-extension pullback of every required canonical twist vanishes. -/
-abbrev IsMRegular
-    (k k' : Type u) [Field k] [Field k'] [Algebra k k']
-    (n : ℕ) (ℱ : (scheme k n).Modules) (m : ℤ) : Prop :=
-  ∀ i : ℕ, 0 < i → i ≤ n →
-    IsZero
-      (RingedSpace.moduleCohomology
-        (Scheme.Modules.FieldExtension.baseChange k k' (toSpec k n)
-          (twist k n ℱ (m - i))) i)
-
 end FieldExtension
-
-/-- Regularity with respect to the canonical twists on projective space is preserved and
-reflected by every extension of the ground field. -/
-theorem isMRegular_iff_fieldExtension
-    (k k' : Type u) [Field k] [Field k'] [Algebra k k']
-    (n : ℕ) (ℱ : (scheme k n).Modules) [ℱ.IsCoherent] (m : ℤ) :
-    IsMRegular k n ℱ m ↔ FieldExtension.IsMRegular k k' n ℱ m := sorry
 
 end AlgebraicGeometry.ProjectiveSpace

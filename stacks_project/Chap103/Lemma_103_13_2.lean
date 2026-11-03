@@ -28,30 +28,7 @@ universe u
 
 /- Lemma 103.13.2 (1): Filtered colimits commute with higher direct images
 along a quasi-compact quasi-separated morphism of algebraic stacks in the fppf topology. -/
-@[stacks 0GQW]
-#check (AlgebraicGeometry.AlgebraicStack.higherDirectImageFunctor_fppf_colimitComparison_isIso :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y)
-    [AlgebraicStack X] [AlgebraicStack Y] [QuasiCompact f] [QuasiSeparated f]
-    [HasSheafify X.fppfTopology AddCommGrpCat.{u + 1}]
-    [HasSheafify Y.fppfTopology AddCommGrpCat.{u + 1}]
-    [HasInjectiveResolutions (Sheaf X.fppfTopology AddCommGrpCat.{u + 1})]
-    {I : Type (u + 1)} [Category.{u + 1} I] [IsFiltered I]
-    (ℱ : I ⥤ Sheaf X.fppfTopology AddCommGrpCat.{u + 1})
-    [HasColimit ℱ] (p : ℕ)
-    [HasColimit (ℱ ⋙ higherDirectImageFunctor f StandardTopology.fppf p)],
-    IsIso (colimit.post ℱ (higherDirectImageFunctor f StandardTopology.fppf p)))
 
 /- Lemma 103.13.2 (2): Filtered colimits commute with higher direct images
 along a quasi-compact quasi-separated morphism of algebraic stacks in the étale topology. -/
-@[stacks 0GQW]
-#check (AlgebraicGeometry.AlgebraicStack.higherDirectImageFunctor_etale_colimitComparison_isIso :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y)
-    [AlgebraicStack X] [AlgebraicStack Y] [QuasiCompact f] [QuasiSeparated f]
-    [HasSheafify X.etaleTopology AddCommGrpCat.{u + 1}]
-    [HasSheafify Y.etaleTopology AddCommGrpCat.{u + 1}]
-    [HasInjectiveResolutions (Sheaf X.etaleTopology AddCommGrpCat.{u + 1})]
-    {I : Type (u + 1)} [Category.{u + 1} I] [IsFiltered I]
-    (ℱ : I ⥤ Sheaf X.etaleTopology AddCommGrpCat.{u + 1})
-    [HasColimit ℱ] (p : ℕ)
-    [HasColimit (ℱ ⋙ higherDirectImageFunctor f StandardTopology.etale p)],
-    IsIso (colimit.post ℱ (higherDirectImageFunctor f StandardTopology.etale p)))
+

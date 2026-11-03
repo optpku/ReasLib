@@ -20,12 +20,4 @@ subgroup. -/
 def IsFinitelyGenerated (G : Type u) [Group G] [TopologicalSpace G] : Prop :=
   ∃ H : Subgroup G, H.FG ∧ Dense (H : Set G)
 
-/-- A topological group is finitely generated precisely when the closure of a finite tuple is
-dense. -/
-theorem isFinitelyGenerated_iff
-    (G : Type u) [Group G] [TopologicalSpace G] :
-    IsFinitelyGenerated G ↔
-      ∃ r : ℕ, ∃ g : Fin r → G,
-        Dense (Subgroup.closure (Set.range g) : Set G) := sorry
-
 end TopologicalGroup

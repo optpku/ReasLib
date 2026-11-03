@@ -43,11 +43,6 @@ def resize (P : CatCommSqOver F G X) :
 
 namespace Resized
 
-/-- The universe-independent bilimit predicate for a categorical commutative square: resize the
-square canonically and apply the ordinary `Cat`-bilimit predicate. -/
-abbrev IsBilimit (P : CatCommSqOver F G X) : Prop :=
-  P.resize.IsBilimit
-
 end Resized
 
 end CategoryTheory.Limits.CategoricalPullback.CatCommSqOver

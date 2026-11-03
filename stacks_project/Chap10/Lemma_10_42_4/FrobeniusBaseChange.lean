@@ -22,5 +22,4 @@ inseparable lift API.
 
 /- Lemma 10.42.4, tag `04KM`: every essentially finite-type field extension admits a finite
 purely inseparable lift whose top extension is separably generated. -/
-@[stacks 04KM "finite purely inseparable lift"]
-#check @FieldExtension.PurelyInseparable.Lift.existsOfEssFiniteType
+

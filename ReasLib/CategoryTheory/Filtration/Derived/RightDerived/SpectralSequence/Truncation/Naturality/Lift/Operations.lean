@@ -31,9 +31,6 @@ variable {A : Type uA} [Category.{vA} A] [Abelian A] [HasDerivedCategory.{wA} A]
 
 namespace Realization.Lift
 
-export _root_.CategoryTheory.DerivedCategory.Preimage.Lift
-  (id comp reindex id_hom comp_hom reindex_hom ext)
-
 end Realization.Lift
 
 end CategoryTheory.FilteredComplex.RightDerived.SpectralSequence.Truncation

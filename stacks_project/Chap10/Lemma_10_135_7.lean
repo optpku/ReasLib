@@ -20,9 +20,6 @@ The five local presentation criteria are owned by the field-relative complete-in
 comparison API.
 -/
 
-@[stacks 00SF "local complete-intersection presentation criteria over a field"]
-#check @Algebra.IsCompleteIntersectionOver.local_tfae
-
 /- Canonical predicates appearing in the five source clauses. -/
 #check @Algebra.IsCompleteIntersectionOver
 #check @RingHom.KernelIsGeneratedByRegularSequence

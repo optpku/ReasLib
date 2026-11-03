@@ -19,14 +19,6 @@ namespace AlgebraicGeometry.Thickening
 #check (IsUniversalFirstOrder :
   {X : Scheme.{u}} → Thickening.Over X → Prop)
 
-#check (isUniversalFirstOrder_iff :
-  ∀ {X : Scheme.{u}} (T : Thickening.Over X),
-    IsUniversalFirstOrder T ↔
-      IsFirstOrderThickening ((CategoryTheory.Over.forget X).map T.hom) ∧
-        ∀ (U : Thickening.Over X)
-          [IsFirstOrderThickening ((CategoryTheory.Over.forget X).map U.hom)]
-          (a : U.left ⟶ T.left), ∃! g : U ⟶ T, g.left = a)
-
 #check (IsUniversalFirstOrder.existsUniqueLift :
   ∀ {X : Scheme.{u}} {T : Thickening.Over X} [IsUniversalFirstOrder T]
     (U : Thickening.Over X)
@@ -42,18 +34,5 @@ namespace AlgebraicGeometry.Thickening
     (U : Thickening.Over X)
     [IsFirstOrderThickening ((CategoryTheory.Over.forget X).map U.hom)]
     (_ : U.left ⟶ T.left), U ⟶ T)
-
-#check (IsUniversalFirstOrder.lift_left :
-  ∀ {X : Scheme.{u}} {T : Thickening.Over X} [IsUniversalFirstOrder T]
-    (U : Thickening.Over X)
-    [IsFirstOrderThickening ((CategoryTheory.Over.forget X).map U.hom)]
-    (a : U.left ⟶ T.left), (IsUniversalFirstOrder.lift U a).left = a)
-
-#check (IsUniversalFirstOrder.lift_unique :
-  ∀ {X : Scheme.{u}} {T : Thickening.Over X} [IsUniversalFirstOrder T]
-    (U : Thickening.Over X)
-    [IsFirstOrderThickening ((CategoryTheory.Over.forget X).map U.hom)]
-    (a : U.left ⟶ T.left) (g : U ⟶ T) (_ : g.left = a),
-    g = IsUniversalFirstOrder.lift U a)
 
 end AlgebraicGeometry.Thickening

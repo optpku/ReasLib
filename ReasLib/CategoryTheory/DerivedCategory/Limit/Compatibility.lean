@@ -149,36 +149,6 @@ abbrev hasProduct {K : SequentialInverseSystem D} {X : D}
     (P : Presentation K X) : HasProduct K.family :=
   HasLimit.mk P.product
 
-/-- The presentation transported along the identity tower isomorphism to the canonical product
-selected by `P.hasProduct`. -/
-@[stacks 08TC]
-def canonicalPresentation {K : SequentialInverseSystem D} {X : D}
-    (P : Presentation K X) : Presentation K X :=
-  letI := P.hasProduct
-  P.ofTowerIso (CategoryTheory.Iso.refl K) (getLimitCone (Discrete.functor K.family))
-
-/-- The identity-transported presentation stores the product cone selected by `P.hasProduct`. -/
-@[simp]
-theorem canonicalPresentation_product {K : SequentialInverseSystem D} {X : D}
-    (P : Presentation K X) :
-    letI := P.hasProduct
-    P.canonicalPresentation.product = getLimitCone (Discrete.functor K.family) := by
-  letI := P.hasProduct
-  change getLimitCone (Discrete.functor K.family) = getLimitCone (Discrete.functor K.family)
-  rfl
-
-/-- Transport to the product selected by `P.hasProduct` preserves every stage projection. -/
-@[simp, stacks 08TC]
-theorem canonicalPresentation_stageProjection
-    {K : SequentialInverseSystem D} {X : D}
-    (P : Presentation K X) (n : ℕ) :
-    P.canonicalPresentation.stageProjection n = P.stageProjection n := by
-  letI := P.hasProduct
-  change (P.ι ≫ Pi.lift (f := K.family)
-    (fun m ↦ SequentialInverseSystem.Milnor.ProductCone.projection P.product m ≫ 𝟙 _)) ≫
-    Pi.π K.family n = P.ι ≫ SequentialInverseSystem.Milnor.ProductCone.projection P.product n
-  simp only [Category.assoc, Pi.lift_π, Category.comp_id]
-
 private theorem compatibility_changeProduct_distinguished
     {K : SequentialInverseSystem D} {X : D} (P : Presentation K X)
     (Q : LimitCone (Discrete.functor K.family)) :
@@ -230,53 +200,6 @@ private theorem compatibility_changeProduct_distinguished
       rw [Functor.map_id, Category.comp_id, e.hom_inv_id_assoc]
   rw [hmap, hmapInv]
   exact hdist
-
-/-- The canonical presentation associated to `P.hasProduct` is distinguished when its explicit
-difference is written as the legacy `milnorDifferenceMap`. -/
-@[stacks 08TC]
-theorem canonicalPresentation_mem_distTriang
-    {K : SequentialInverseSystem D} {X : D} (P : Presentation K X) :
-    letI := P.hasProduct
-    Triangle.mk P.canonicalPresentation.ι K.milnorDifferenceMap
-      P.canonicalPresentation.connecting ∈ distTriang D := by
-  letI := P.hasProduct
-  let Q := getLimitCone (Discrete.functor K.family)
-  change Triangle.mk (P.ι ≫ SequentialInverseSystem.Milnor.ProductCone.map P.product Q (𝟙 K))
-    K.milnorDifferenceMap
-    (SequentialInverseSystem.Milnor.ProductCone.map Q P.product (𝟙 K) ≫ P.connecting) ∈
-      distTriang D
-  rw [← compatibility_difference_getLimitCone]
-  exact compatibility_changeProduct_distinguished P Q
-
-/-- The legacy Milnor triangle obtained from the canonical presentation associated to
-`P.hasProduct`. -/
-@[stacks 08TC]
-def toMilnorTriangle {K : SequentialInverseSystem D} {X : D}
-    (P : Presentation K X) :
-    letI := P.hasProduct
-    HasMilnorTriangle K X :=
-  letI := P.hasProduct
-  { ι := P.canonicalPresentation.ι
-    δ := P.canonicalPresentation.connecting
-    mem_distTriang := P.canonicalPresentation_mem_distTriang }
-
-/-- Stacks 08TC: an explicit homotopy-limit presentation determines a legacy
-`IsDerivedLimit` witness without making a presentation-dependent product instance global. -/
-@[stacks 08TC]
-def toIsDerivedLimit {K : SequentialInverseSystem D} {X : D}
-    (P : Presentation K X) : IsDerivedLimit K X where
-  hasProduct := P.hasProduct
-  milnor := letI := P.hasProduct; P.toMilnorTriangle
-
-/-- Passing an explicit presentation to the legacy derived-limit structure preserves every
-stage projection. -/
-@[simp, stacks 08TC]
-theorem toIsDerivedLimit_stageProjection
-    {K : SequentialInverseSystem D} {X : D}
-    (P : Presentation K X) (n : ℕ) :
-    P.toIsDerivedLimit.stageProjection n = P.stageProjection n := by
-  change P.canonicalPresentation.stageProjection n = P.stageProjection n
-  exact P.canonicalPresentation_stageProjection n
 
 end HomotopyLimit.Presentation
 

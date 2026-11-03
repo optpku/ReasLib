@@ -32,11 +32,4 @@ namespace AlgebraicGeometry.RingedSpace.CochainComplex
 
 variable {X : RingedSpace.{u}}
 
-/-- For complexes of `O_X`-modules, canonical termwise flatness is equivalent to stalkwise
-flatness of every term. -/
-@[stacks 08CH "termwise-flat bridge"]
-theorem isTermwiseFlat_iff (K : CochainComplex (Modules X) ℤ) :
-    HomologicalComplex.IsTermwiseFlat K ↔
-      ∀ n : ℤ, SheafOfModules.IsFlat (K.X n) := sorry
-
 end AlgebraicGeometry.RingedSpace.CochainComplex

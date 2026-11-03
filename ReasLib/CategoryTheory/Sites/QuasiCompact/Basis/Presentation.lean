@@ -34,29 +34,11 @@ sheafified representables attached to objects of `B`. -/
 abbrev finiteSheafPresentation : ObjectProperty (Sheaf J (Type (max u v))) :=
   J.sheafifiedRepresentableFunctor.finiteCoequalizerPresentation B
 
-/-- Lemma 18.30.7 (093C) (1), sieve-saturated specialization: enough basis objects and
-Grothendieck-topology quasi-compactness generate every sheaf by finite `B`-presentations. -/
-@[stacks 093C "(1), sieve-saturated specialization"]
-theorem finiteSheafPresentation_ind
-    (h_enough : J.HasEnoughObjectsWithProperty (fun U ↦ U ∈ B))
-    (h_compact : IsQuasiCompact J B) (F : Sheaf J (Type (max u v))) :
-    (finiteSheafPresentation J B).ind F := sorry
-
 end CategoryTheory.GrothendieckTopology.Basis
 
 namespace CategoryTheory.Coverage.Basis
 
 variable {C : Type u} [Category.{v} C] (K : Coverage C) (B : Set C)
 variable [HasWeakSheafify K.toGrothendieck (Type (max u v))]
-
-/-- Lemma 18.30.7 (093C) (1): if a chosen-cover site has enough objects in `B` and those
-objects are quasi-compact, every sheaf of sets is a filtered colimit of finite
-`B`-presentations. -/
-@[stacks 093C "(1)"]
-theorem finiteSheafPresentationInd
-    (hEnough : K.HasEnoughObjectsWithProperty (fun U ↦ U ∈ B))
-    (hCompact : IsQuasiCompact K B)
-    (F : Sheaf K.toGrothendieck (Type (max u v))) :
-    (GrothendieckTopology.Basis.finiteSheafPresentation K.toGrothendieck B).ind F := sorry
 
 end CategoryTheory.Coverage.Basis

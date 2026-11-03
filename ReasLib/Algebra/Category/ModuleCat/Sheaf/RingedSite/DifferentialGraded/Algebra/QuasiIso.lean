@@ -37,34 +37,7 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [UnivLE.{max u v, w}]
 variable {𝒪 : Sheaf J CommRingCat.{w}}
 
-/-- A morphism of differential graded algebra sheaves is a quasi-isomorphism when its underlying
-cochain map is a quasi-isomorphism. -/
-@[stacks 0FTZ "quasi-isomorphisms of differential graded algebra sheaves"]
-def quasiIso : MorphismProperty DGA(𝒪) :=
-  fun _ _ f ↦ _root_.QuasiIso f.hom
-
 namespace QuasiIso
-
-/-- Membership in the DGA quasi-isomorphism property is the canonical quasi-isomorphism predicate
-on the underlying cochain map. -/
-theorem iff_underlying {A B : DGA(𝒪)} (f : A ⟶ B) :
-    quasiIso f ↔ _root_.QuasiIso f.hom := sorry
-
-/-- DGA quasi-isomorphisms contain identity morphisms. -/
-instance containsIdentities :
-    (quasiIso (𝒪 := 𝒪)).ContainsIdentities := sorry
-
-/-- DGA quasi-isomorphisms are closed under composition. -/
-instance isMultiplicative :
-    (quasiIso (𝒪 := 𝒪)).IsMultiplicative := sorry
-
-/-- DGA quasi-isomorphisms satisfy the two-out-of-three property. -/
-instance hasTwoOutOfThree :
-    (quasiIso (𝒪 := 𝒪)).HasTwoOutOfThreeProperty := sorry
-
-/-- DGA quasi-isomorphisms are stable under retracts. -/
-instance isStableUnderRetracts :
-    (quasiIso (𝒪 := 𝒪)).IsStableUnderRetracts := sorry
 
 end QuasiIso
 

@@ -58,16 +58,6 @@ abbrev TensorDescends : Prop :=
   (HomologicalComplex.homotopyEquivalences C (up ℤ) :
     MorphismProperty (CochainComplex C ℤ)).IsMonoidal
 
-/-- Homotopy equivalences of cochain complexes are closed under identities, composition, and
-tensoring on either side. -/
-@[stacks 0FP8 "homotopy equivalences are monoidal"]
-theorem homotopyEquivalencesIsMonoidal : TensorDescends (C := C) := sorry
-
-/-- The canonical tensor-descends fact supplies the localization instances for the homotopy
-category. -/
-@[stacks 0FP8 "canonical tensor-descends instance"]
-instance tensorDescends : TensorDescends (C := C) := sorry
-
 section Descends
 
 variable [TensorDescends (C := C)]
@@ -93,18 +83,6 @@ noncomputable instance quotientMonoidal :
       (HomotopyCategory.quotient C (up ℤ))
       (HomologicalComplex.homotopyEquivalences C (up ℤ) :
         MorphismProperty (CochainComplex C ℤ)) quotientUnitIso).Monoidal)
-
-/-- The symmetric structure on the homotopy category induced by the Koszul symmetry on cochain
-complexes. -/
-@[stacks 0FP8 "homotopy-category symmetric structure",
-  stacks 0GWP "symmetric structure", implicit_reducible]
-noncomputable instance symmetricCategory :
-    SymmetricCategory (HomotopyCategory C (up ℤ)) :=
-  inferInstanceAs
-    (SymmetricCategory
-      (LocalizedMonoidal (HomotopyCategory.quotient C (up ℤ))
-        (HomologicalComplex.homotopyEquivalences C (up ℤ) :
-          MorphismProperty (CochainComplex C ℤ)) quotientUnitIso))
 
 end Descends
 

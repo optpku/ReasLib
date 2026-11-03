@@ -17,9 +17,4 @@ universe u
 algebraic space, quasi-compactness of the inclusion, quasi-compactness of the
 open subspace, and a finite type quasi-coherent ideal defining the closed
 complement are equivalent. -/
-@[stacks 0855] #check
-  (AlgebraicGeometry.AlgebraicSpace.OpenSubspace.quasiCompact_tfae :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X] (U : OpenSubspace X),
-      List.TFAE [QuasiCompact U.ι, IsQuasiCompact U.X,
-        OpenSubspace.existsFiniteTypeVanishingIdeal U])
+

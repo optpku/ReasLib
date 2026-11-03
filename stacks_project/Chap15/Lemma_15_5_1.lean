@@ -22,7 +22,4 @@ in which finite type of the common target is derived from surjectivity.
 @[expose] public section
 
 /- @stack 00IT -/
-@[stacks 00IT "Lemma 15.5.1"]
-#check @AlgHom.finiteType_fiberProduct_of_surjective_of_finiteType
 
-#check @AlgHom.finiteType_fiberProduct_of_surjective_of_finite

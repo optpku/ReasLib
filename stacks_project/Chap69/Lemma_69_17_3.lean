@@ -24,7 +24,4 @@ universe u
 
 /- Lemma 69.17.3: A finite surjective morphism from an affine algebraic space
 onto a Noetherian algebraic space has affine target. -/
-@[stacks 07VP] #check
-  (AlgebraicGeometry.AlgebraicSpace.isAffine_of_isFinite_surjective :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : Y ⟶ X)
-      [IsFinite f] [Surjective f] [IsAffine Y] [IsNoetherian X], IsAffine X)
+

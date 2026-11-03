@@ -35,20 +35,9 @@ variable (gamma : DividedPowers I) (a : Ideal A)
 
 /- Lemma 23.4.3 (2) (07H2): preservation of the intersection with an ideal is equivalent to
 extension along the quotient map. -/
-@[stacks 07H2 "(2)"]
-#check (DividedPowers.isSubDPIdeal_inf_iff_extendsAlong_quotientMk gamma a :
-  gamma.IsSubDPIdeal (a ⊓ I) ↔ gamma.extendsAlong (Ideal.Quotient.mk a))
 
 /- Lemma 23.4.3 (3) (07H2): the same condition is equivalent to the existence of a generating
 set stable under all positive divided powers. -/
-@[stacks 07H2 "(3)"]
-#check (DividedPowers.isSubDPIdeal_inf_iff_exists_generatingSet gamma a :
-  gamma.IsSubDPIdeal (a ⊓ I) ↔
-    ∃ S : Set A,
-      Ideal.span S = a ⊓ I ∧
-        ∀ n : ℕ, n ≠ 0 → ∀ s : A, s ∈ S → gamma.dpow n s ∈ Ideal.span S)
 
 end Quotient
 
-#check @DividedPowers.isSubDPIdeal_inf_iff_exists_quotientDividedPowers
-#check @DividedPowers.isSubDPIdeal_inf_iff_span_eq

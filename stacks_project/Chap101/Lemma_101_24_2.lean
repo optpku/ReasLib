@@ -26,9 +26,4 @@ universe u
 /- Lemma 101.24.2: A composition of quasi-finite morphisms is quasi-finite.
 
 Stacks writes the composition as `g ∘ f`; the Lean composite is `f ≫ g`. -/
-@[stacks 0G2N] #check (AlgebraicGeometry.AlgebraicStack.QuasiFinite.comp :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z)
-    [AlgebraicStack.QuasiFinite f] [AlgebraicStack.QuasiFinite g],
-    AlgebraicStack.QuasiFinite (f ≫ g))
+

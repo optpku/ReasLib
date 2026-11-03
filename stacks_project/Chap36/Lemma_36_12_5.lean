@@ -25,16 +25,6 @@ namespace IsMPseudoCoherent
 continuous map is a closed embedding and `i_* 𝒪_Z` is pseudo-coherent as an
 `𝒪_X`-module, then `E ∈ D(𝒪_Z)` is `m`-pseudo-coherent if and only if `R(i)_* E` is
 `m`-pseudo-coherent. -/
-@[stacks 09VA] #check
-  (AlgebraicGeometry.RingedSpace.ModuleDerived.IsMPseudoCoherent.iff_derivedPushforward_of_isClosedEmbedding :
-    {X Z : RingedSpace.{u}} → (i : Z ⟶ X) →
-      Topology.IsClosedEmbedding i.hom.base →
-      SheafOfModules.IsPseudoCoherent
-        ((RingedSpace.Hom.pushforward i).obj
-          (SheafOfModules.unit Z.ringCatSheaf : Z.Modules)) →
-      (E : ModuleDerived Z) → (m : ℤ) →
-        (IsMPseudoCoherent E m ↔
-          IsMPseudoCoherent ((RingedSpace.moduleDerivedPushforward i).obj E) m))
 
 end IsMPseudoCoherent
 

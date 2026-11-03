@@ -30,18 +30,6 @@ namespace AlgebraicGeometry.AlgebraicStack
 
 namespace automorphismGroup
 
-#check (AlgebraicGeometry.AlgebraicStack.automorphismGroup.IsIsoMap :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X]
-    [AlgebraicStack Y], (X ⟶ Y) → FieldValuedPoint X → Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.automorphismGroup.IsIsoMap_iff :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    (p : FieldValuedPoint X),
-    IsIsoMap f p ↔
-      Groupoids.Hom.has (MorphismProperty.isomorphisms (AlgebraicSpace S))
-        (isomComparison f p.toHom p.toHom))
-
 end automorphismGroup
 
 end AlgebraicGeometry.AlgebraicStack

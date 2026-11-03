@@ -40,18 +40,10 @@ instance (priority := 2000) etaleSheaf_hasZeroMorphisms {S : Scheme.{u}}
 end AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}} {X Z : AlgebraicSpace S} (i : Z ⟶ X) [IsClosedImmersion i]
-variable [Etale (closedImmersionComplementι i)]
+
 variable [Abelian (EtaleSheaf X)] [Abelian (EtaleSheaf Z)]
-variable [Abelian (EtaleSheaf (closedImmersionComplement i))]
+
 variable [HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u + 1}]
 variable [HasSheafify (smallEtaleTopology Z) AddCommGrpCat.{u + 1}]
 variable [HasDerivedCategory (EtaleSheaf X)] [HasDerivedCategory (EtaleSheaf Z)]
 
-#check (AlgebraicGeometry.AlgebraicSpace.etaleDerivedSupportedOn_mem_iff i :
-  ∀ K : EtaleDerived X,
-    etaleDerivedSupportedOn i K ↔
-      ∀ n : ℤ, etaleSheafSupportedOn i
-        ((DerivedCategory.homologyFunctor (EtaleSheaf X) n).obj K))
-
-#check (AlgebraicGeometry.AlgebraicSpace.EtaleDerivedSupported.inclusion i :
-  EtaleDerivedSupported i ⥤ EtaleDerived X)

@@ -85,28 +85,13 @@ private def forwardMap {X Y : LeftAssociated} (f : X ⟶ Y) :
       w := f.w }
   w := f.fst.w
 
-/-- `forwardMap` preserves identity morphisms. -/
-private theorem forwardMapId (X : LeftAssociated) :
-    forwardMap F G H I (𝟙 X) = 𝟙 (forwardObj F G H I X) := sorry
 /- Proof strategy: apply nested `CategoricalPullback.hom_ext`; the three visible components are
 identity morphisms, so each remaining equality is reflexive. -/
 
-/-- `forwardMap` preserves composition of morphisms. -/
-private theorem forwardMapComp {X Y Z : LeftAssociated} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    forwardMap F G H I (f ≫ g) =
-      forwardMap F G H I f ≫ forwardMap F G H I g := sorry
 /- Proof strategy: apply nested `CategoricalPullback.hom_ext`; all three components reduce to
 composition in `A`, `C`, and `E`. -/
 
 end Implementation
-
-/-- The canonical forward functor rebracketing an iterated categorical pullback from left to
-right. -/
-def forward : LeftAssociated ⥤ RightAssociated where
-  obj := Implementation.forwardObj F G H I
-  map := Implementation.forwardMap F G H I
-  map_id := Implementation.forwardMapId F G H I
-  map_comp := Implementation.forwardMapComp F G H I
 
 namespace Implementation
 
@@ -130,29 +115,13 @@ private def inverseMap {X Y : RightAssociated} (f : X ⟶ Y) :
   snd := f.snd.snd
   w := f.snd.w
 
-/-- `inverseMap` preserves identity morphisms. -/
-private theorem inverseMapId (X : RightAssociated) :
-    inverseMap F G H I (𝟙 X) =
-      𝟙 (inverseObj F G H I X) := sorry
 /- Proof strategy: apply nested `CategoricalPullback.hom_ext`; all three component equalities are
 reflexive. -/
 
-/-- `inverseMap` preserves composition of morphisms. -/
-private theorem inverseMapComp {X Y Z : RightAssociated} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    inverseMap F G H I (f ≫ g) =
-      inverseMap F G H I f ≫ inverseMap F G H I g := sorry
 /- Proof strategy: apply nested `CategoricalPullback.hom_ext`; every component reduces to
 composition in its ambient category. -/
 
 end Implementation
-
-/-- The canonical inverse functor rebracketing an iterated categorical pullback from right to
-left. -/
-def inverse : RightAssociated ⥤ LeftAssociated where
-  obj := Implementation.inverseObj F G H I
-  map := Implementation.inverseMap F G H I
-  map_id := Implementation.inverseMapId F G H I
-  map_comp := Implementation.inverseMapComp F G H I
 
 end AssociativityImplementation
 

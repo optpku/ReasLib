@@ -34,11 +34,5 @@ namespace AlgebraicGeometry
 then for every point `y` of `Y _⦋0⦌` the set `relatedPoints y` of points `y'`
 of `Y _⦋0⦌` for which some `y1` of `Y _⦋1⦌` satisfies `Y.δ 1 y1 = y` and
 `Y.δ 0 y1 = y'` is a quasi-compact subset of `Y _⦋0⦌`. -/
-@[stacks 024H]
-#check (AlgebraicGeometry.isCompact_relatedPoints :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f]
-    (Y : SimplicialObject Scheme.{u}) (π : Y ⟶ f.simplicialScheme)
-    [SimplicialObject.IsCartesian π] (y : Y _⦋0⦌),
-    IsCompact (AlgebraicGeometry.relatedPoints y))
 
 end AlgebraicGeometry

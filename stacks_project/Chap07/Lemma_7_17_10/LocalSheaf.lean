@@ -19,6 +19,3 @@ condition with a chapter-specific name.
 
 @[expose] public section
 
-@[stacks 0GS0] #check @CategoryTheory.Precoverage.FilteredColimitSections.isIso_of_ordinal
-
-#check @CategoryTheory.Precoverage.FilteredColimitSections.bijective_of_ordinal

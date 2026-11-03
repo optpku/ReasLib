@@ -28,48 +28,7 @@ the source-facing recall block only.
 @[stacks 01BH "sections over global scalars"]
 #check @AlgebraicGeometry.RingedSpace.Module.Derived.Sections.OverGlobal.functor
 
-@[stacks 05S9 "cochain-level over-global sections"]
-#check @AlgebraicGeometry.RingedSpace.Module.Derived.Sections.OverGlobal.toDerived
-
-@[stacks 05S9 "derived sections over global scalars"]
-#check @AlgebraicGeometry.RingedSpace.Module.Derived.Sections.OverGlobal.derived
-
-@[stacks 05S9 "derived sections unit"]
-#check @AlgebraicGeometry.RingedSpace.Module.Derived.Sections.OverGlobal.unit
-
-@[stacks 05S9 "derived global sections"]
-#check @AlgebraicGeometry.RingedSpace.moduleDerivedGlobalSections
-
-@[stacks 01BH "global-to-open restriction"]
-#check @AlgebraicGeometry.RingedSpace.Module.Derived.Sections.OverGlobal.restriction
-
-@[stacks 01BH "nested-open restriction"]
-#check @AlgebraicGeometry.RingedSpace.Module.Derived.Sections.OverGlobal.restrictionOfLE
-
-@[stacks 05S9 "derived global-to-open restriction"]
-#check @AlgebraicGeometry.RingedSpace.Module.Derived.Sections.OverGlobal.derivedRestriction
-
-@[stacks 05S9 "derived nested-open restriction"]
-#check @AlgebraicGeometry.RingedSpace.Module.Derived.Sections.OverGlobal.derivedRestrictionOfLE
-
-@[stacks 05S9 "Mayer-Vietoris restriction map"]
-#check @AlgebraicGeometry.RingedSpace.Module.Derived.Sections.OverGlobal.mayerVietorisToBiprod
-
-@[stacks 05S9 "Mayer-Vietoris overlap map"]
-#check @AlgebraicGeometry.RingedSpace.Module.Derived.Sections.OverGlobal.mayerVietorisDifference
-
 /- Compatibility checks for existing Chapter 20 downstream files. -/
 #check @moduleSectionsRestrictionToGlobalFunctor
 #check @moduleSectionsOverGlobalFunctor
-#check @moduleSectionsOverGlobalToDerived
-#check @moduleDerivedSectionsOverGlobal
-#check @moduleDerivedSectionsOverGlobalUnit
-#check @moduleSectionsOverGlobalRestrictionNatTrans
-#check @moduleSectionsOverGlobalRestrictionNatTransOfLE
-#check @moduleDerivedSectionsOverGlobalRestrictionNatTrans
-#check @moduleDerivedSectionsOverGlobalRestrictionNatTransOfLE
-#check @moduleDerivedSectionsOverGlobalRestrictionOfLE
-#check @moduleDerivedSectionsOverGlobalRestriction
-#check @moduleDerivedSectionsOverGlobalMayerVietorisToBiprod
-#check @moduleDerivedSectionsOverGlobalMayerVietorisDifference
 

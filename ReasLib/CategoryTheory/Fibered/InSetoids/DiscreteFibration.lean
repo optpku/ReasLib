@@ -24,8 +24,4 @@ namespace CategoryTheory.Functor.IsDiscreteFibration
 variable {C : Type u₁} [Category.{v₁} C]
 variable {S : Type u₂} [Category.{v₂} S]
 
-/-- Every discrete fibration is canonically fibred in setoids. -/
-instance inSetoids (p : S ⥤ C) [Functor.IsDiscreteFibration p] :
-    Functor.IsFibered.InSetoids p := sorry
-
 end CategoryTheory.Functor.IsDiscreteFibration

@@ -34,16 +34,6 @@ def mk {S : Scheme.{u}} {Y X : Over S} (f : Y ⟶ X)
     (hf : finiteEtaleMorphism f.left) : Covers S :=
   MorphismProperty.Arrow.mk f hf
 
-/-- The structure morphism of `mk f hf` is `f`. -/
-theorem mk_hom {S : Scheme.{u}} {Y X : Over S} (f : Y ⟶ X)
-    (hf : finiteEtaleMorphism f.left) : (mk f hf).hom = f := sorry
-
-/-- A morphism of `S`-schemes satisfies the defining property of `Covers S` if and only if its
-underlying scheme morphism is finite étale. -/
-theorem mem_iff {S : Scheme.{u}} {Y X : Over S} (f : Y ⟶ X) :
-    (finiteEtaleMorphism.inverseImage (Over.forget S)) f ↔
-      finiteEtaleMorphism f.left := sorry
-
 /-- The forgetful functor from finite étale arrows over `S` to `Arrow (Over S)`. -/
 abbrev toArrow (S : Scheme.{u}) : Covers S ⥤ CategoryTheory.Arrow (Over S) :=
   MorphismProperty.Arrow.forget _ ⊤ ⊤
@@ -51,9 +41,5 @@ abbrev toArrow (S : Scheme.{u}) : Covers S ⥤ CategoryTheory.Arrow (Over S) :=
 /-- The target projection sending a finite étale morphism `Y ⟶ X` over `S` to `X`. -/
 abbrev p (S : Scheme.{u}) : Covers S ⥤ Over S :=
   toArrow S ⋙ CategoryTheory.Arrow.rightFunc
-
-/-- The projection `p` sends `mk f hf` to the target `S`-scheme. -/
-theorem p_obj {S : Scheme.{u}} {Y X : Over S} (f : Y ⟶ X)
-    (hf : finiteEtaleMorphism f.left) : (p S).obj (mk f hf) = X := sorry
 
 end AlgebraicGeometry.Scheme.FiniteEtale

@@ -46,42 +46,6 @@ def compιIso (F : C ⥤ D) (hF : P ≤ Q.inverseImage F) :
     restrict F hF ⋙ Q.ι ≅ P.ι ⋙ F :=
   Q.liftCompιIso (P.ι ⋙ F) (fun X => hF X.obj X.property)
 
-/-- Restricting a full functor to full subcategories remains full. -/
-@[stacks 001D "fullness of a restricted functor"]
-instance full (F : C ⥤ D) (hF : P ≤ Q.inverseImage F) [F.Full] :
-    (restrict F hF).Full := sorry
-
-/-- Restricting a faithful functor to full subcategories remains faithful. -/
-@[stacks 001D "faithfulness of a restricted functor"]
-instance faithful (F : C ⥤ D) (hF : P ≤ Q.inverseImage F) [F.Faithful] :
-    (restrict F hF).Faithful := sorry
-
-/-- The underlying object of a restricted functor is obtained by applying the
-ambient functor. -/
-@[simp]
-theorem obj_obj (F : C ⥤ D) (hF : P ≤ Q.inverseImage F)
-    (X : P.FullSubcategory) :
-    ((restrict F hF).obj X).obj = F.obj X.obj := sorry
-
-/-- The underlying morphism of a restricted functor is obtained by applying
-the ambient functor. -/
-@[simp]
-theorem map_hom (F : C ⥤ D) (hF : P ≤ Q.inverseImage F)
-    {X Y : P.FullSubcategory} (f : X ⟶ Y) :
-    ((restrict F hF).map f).hom = F.map f.hom := sorry
-
-/-- The forward inclusion comparison is componentwise the identity. -/
-@[simp]
-theorem compιIso_hom_app (F : C ⥤ D) (hF : P ≤ Q.inverseImage F)
-    (X : P.FullSubcategory) :
-    (compιIso F hF).hom.app X = 𝟙 (F.obj X.obj) := sorry
-
-/-- The inverse inclusion comparison is componentwise the identity. -/
-@[simp]
-theorem compιIso_inv_app (F : C ⥤ D) (hF : P ≤ Q.inverseImage F)
-    (X : P.FullSubcategory) :
-    (compιIso F hF).inv.app X = 𝟙 (F.obj X.obj) := sorry
-
 end restrict
 
 end CategoryTheory.ObjectProperty.FullSubcategory

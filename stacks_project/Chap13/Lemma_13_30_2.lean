@@ -39,18 +39,11 @@ variable {𝒜 : Type u₁} {ℬ : Type u₂}
 
 /- Lemma 13.30.2 (Stacks 0DVC) (1): the pointwise derived Hom-equivalence for cochain
 complexes and quasi-isomorphism localizations. -/
-@[stacks 0DVC]
-#check CategoryTheory.Adjunction.Pointwise.homEquiv (mapHomotopyCategoryAdjunction adj)
-  (HomotopyCategory.quasiIso 𝒜 (up ℤ)) (HomotopyCategory.quasiIso ℬ (up ℤ))
 
 /- Lemma 13.30.2 (Stacks 0DVC) (2): the cochain pointwise derived Hom-equivalence is functorial
 in the variable on which the left-derived functor is defined. -/
-@[stacks 0DVC]
-#check @CategoryTheory.Adjunction.Pointwise.HomEquiv.naturality_left
 
 /- Lemma 13.30.2 (Stacks 0DVC) (3): the cochain pointwise derived Hom-equivalence is functorial
 in the variable on which the right-derived functor is defined. -/
-@[stacks 0DVC]
-#check @CategoryTheory.Adjunction.Pointwise.HomEquiv.naturality_right
 
 end CategoryTheory.Adjunction

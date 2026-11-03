@@ -30,14 +30,4 @@ namespace AlgebraicGeometry.RingedSpace.Thickening.Hom
 def IsStrict {T U : Thickening.{u}} (g : T ⟶ U) : Prop :=
   Epi (idealMap g)
 
-/-- Strictness is equivalent to epimorphicity of the ideal comparison map. -/
-theorem isStrict_iff {T U : Thickening.{u}} (g : T ⟶ U) :
-    IsStrict g ↔ Epi (idealMap g) := sorry
-
-/-- For first-order thickenings, strictness is equivalent to epimorphicity of the
-source ideal comparison map. -/
-theorem isStrict_iff_sourceIdealMap {T U : Thickening.{u}}
-    [IsFirstOrderThickening T.hom] [IsFirstOrderThickening U.hom] (g : T ⟶ U) :
-    IsStrict g ↔ Epi (sourceIdealMap g) := sorry
-
 end AlgebraicGeometry.RingedSpace.Thickening.Hom

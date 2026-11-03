@@ -41,16 +41,4 @@ jointly-surjective precoverage. -/
 abbrev jointlySurjectiveTopology : GrothendieckTopology (Action (Type u) G) :=
   (jointlySurjectivePrecoverage G).toGrothendieck
 
-/-- Example 7.6.5 (00VK) (3): a sieve is covering for the jointly-surjective topology exactly
-when its arrows are jointly surjective on the underlying set. -/
-@[stacks 00VK "(3)"]
-theorem mem_jointlySurjectiveTopology_iff
-    {X : Action (Type u) G} {R : Sieve X} :
-    R ∈ jointlySurjectiveTopology G X ↔
-      ∀ x : X.V, ∃ (Y : Action (Type u) G) (f : Y ⟶ X), R f ∧ x ∈ Set.range f.hom := sorry
-
-/-- The jointly-surjective topology on `G`-sets is subcanonical. -/
-instance jointlySurjectiveTopology_subcanonical :
-    (jointlySurjectiveTopology G).Subcanonical := sorry
-
 end Action

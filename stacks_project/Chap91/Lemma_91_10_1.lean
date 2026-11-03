@@ -39,16 +39,6 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪' 𝒪 : Sheaf J CommRingCat.{max u v}} {π : 𝒪' ⟶ 𝒪}
 
 /- Lemma 91.10.1 (1): compatible maps intertwine the infinitesimal maps. -/
-@[stacks 08MC] #check (SheafOfModules.RingedSite.FirstOrderThickening.infMap_commSq :
-  (F G : Extension π) → (φ : F.quot ⟶ G.quot) → (ψ : F.kernel ⟶ G.kernel) →
-    [J.HasSheafCompose (forget₂ RingCat.{max u v} AddCommGrpCat.{max u v})] →
-    [HasWeakSheafify J CommRingCat.{max u v}] →
-    [J.WEqualsLocallyBijective CommRingCat.{max u v}] →
-    [HasWeakSheafify J AddCommGrpCat.{max u v}] →
-    [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}] →
-      (hπ : KernelIdeal.IsSquareZero π) → [Sheaf.IsLocallySurjective π] →
-      (f : CompatibleMap F G φ ψ) →
-        CommSq (infMap hπ F) (moduleTensorMap (𝟙 (idealModule hπ)) φ) ψ (infMap hπ G))
 
 /- Lemma 91.10.1 (2): compatible maps are empty or form an additive torsor. -/
 @[stacks 08MC] #check

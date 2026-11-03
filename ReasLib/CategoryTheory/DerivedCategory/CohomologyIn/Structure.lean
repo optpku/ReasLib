@@ -61,69 +61,17 @@ instance stableUnderShift (P : ObjectProperty A) [P.IsClosedUnderIsomorphisms] :
         (((DerivedCategory.homologyFunctor A 0).shiftIso n i (n + i) rfl).symm.app K)
         (hK (n + i)) }
 
-/-- The zero derived object has cohomology in `P` whenever `P` contains zero. -/
-@[stacks 06UQ "zero cohomology-in object"]
-theorem zero_mem (P : ObjectProperty A) [P.ContainsZero]
-    [P.IsClosedUnderIsomorphisms] :
-    DerivedCategory.cohomologyIn P (0 : DerivedCategory A) := sorry
-
-/-- Integral shifts preserve and reflect the property of having cohomology in `P`. -/
-@[simp, stacks 06UQ "cohomology-in membership after a shift"]
-theorem shift_iff (P : ObjectProperty A) [P.IsClosedUnderIsomorphisms]
-    (K : DerivedCategory A) (n : ℤ) :
-    DerivedCategory.cohomologyIn P (K⟦n⟧) ↔
-      DerivedCategory.cohomologyIn P K := sorry
-
 end DerivedCategory.CohomologyIn
 
 namespace DerivedCategory.Plus.CohomologyIn
-
-/-- The zero bounded-below derived object has cohomology in `P`. -/
-@[simp, stacks 06UQ "zero bounded-below cohomology-in object"]
-theorem zero_mem (P : ObjectProperty A) [P.ContainsZero]
-    [P.IsClosedUnderIsomorphisms] :
-    DerivedCategory.Plus.cohomologyIn P (0 : DerivedCategory.Plus A) := sorry
-
-/-- Integral shifts preserve and reflect bounded-below cohomology-in membership. -/
-@[simp, stacks 06UQ "bounded-below cohomology-in membership after a shift"]
-theorem shift_iff (P : ObjectProperty A) [P.IsClosedUnderIsomorphisms]
-    (K : DerivedCategory.Plus A) (n : ℤ) :
-    DerivedCategory.Plus.cohomologyIn P (K⟦n⟧) ↔
-      DerivedCategory.Plus.cohomologyIn P K := sorry
 
 end DerivedCategory.Plus.CohomologyIn
 
 namespace DerivedCategory.Minus.CohomologyIn
 
-/-- The zero bounded-above derived object has cohomology in `P`. -/
-@[simp, stacks 06UQ "zero bounded-above cohomology-in object"]
-theorem zero_mem (P : ObjectProperty A) [P.ContainsZero]
-    [P.IsClosedUnderIsomorphisms] :
-    DerivedCategory.Minus.cohomologyIn P (0 : DerivedCategory.Minus A) := sorry
-
-/-- Integral shifts preserve and reflect bounded-above cohomology-in membership. -/
-@[simp, stacks 06UQ "bounded-above cohomology-in membership after a shift"]
-theorem shift_iff (P : ObjectProperty A) [P.IsClosedUnderIsomorphisms]
-    (K : DerivedCategory.Minus A) (n : ℤ) :
-    DerivedCategory.Minus.cohomologyIn P (K⟦n⟧) ↔
-      DerivedCategory.Minus.cohomologyIn P K := sorry
-
 end DerivedCategory.Minus.CohomologyIn
 
 namespace DerivedCategory.Bounded.CohomologyIn
-
-/-- The zero bounded derived object has cohomology in `P`. -/
-@[simp, stacks 06UQ "zero bounded cohomology-in object"]
-theorem zero_mem (P : ObjectProperty A) [P.ContainsZero]
-    [P.IsClosedUnderIsomorphisms] :
-    DerivedCategory.Bounded.cohomologyIn P (0 : DerivedCategory.Bounded A) := sorry
-
-/-- Integral shifts preserve and reflect bounded cohomology-in membership. -/
-@[simp, stacks 06UQ "bounded cohomology-in membership after a shift"]
-theorem shift_iff (P : ObjectProperty A) [P.IsClosedUnderIsomorphisms]
-    (K : DerivedCategory.Bounded A) (n : ℤ) :
-    DerivedCategory.Bounded.cohomologyIn P (K⟦n⟧) ↔
-      DerivedCategory.Bounded.cohomologyIn P K := sorry
 
 end DerivedCategory.Bounded.CohomologyIn
 

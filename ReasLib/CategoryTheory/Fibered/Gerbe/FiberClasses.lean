@@ -30,28 +30,6 @@ variable {J : GrothendieckTopology C} {p : S ⥤ C}
 
 namespace IsGerbe.FiberClasses
 
-/-- Definition 8.11.1 (tag 06NZ): for a stack in groupoids, the gerbe condition is equivalent
-to local surjectivity and local injectivity of the canonical map from fiberwise isomorphism
-classes to the terminal presheaf. -/
-@[stacks 06NZ "gerbe fiber-class criterion"]
-theorem iff [IsStack.InGroupoids J p] :
-    IsGerbe J p ↔
-      Presheaf.IsLocallySurjective J
-          (terminal.from (Functor.fiberIsoClassPresheaf p)) ∧
-        Presheaf.IsLocallyInjective J
-          (terminal.from (Functor.fiberIsoClassPresheaf p)) := sorry
-
-/-- Local inhabitedness and local connectedness of fiberwise isomorphism classes construct the
-gerbe condition for a projection already known to be a stack in groupoids. -/
-@[stacks 06NZ "gerbe fiber-class constructor"]
-theorem of
-    [IsStack.InGroupoids J p]
-    (h_surjective : Presheaf.IsLocallySurjective J
-      (terminal.from (Functor.fiberIsoClassPresheaf p)))
-    (h_injective : Presheaf.IsLocallyInjective J
-      (terminal.from (Functor.fiberIsoClassPresheaf p))) :
-    IsGerbe J p := sorry
-
 end IsGerbe.FiberClasses
 
 end CategoryTheory

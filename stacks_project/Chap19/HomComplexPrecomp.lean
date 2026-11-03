@@ -27,11 +27,4 @@ namespace CategoryTheory.CochainComplex
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 variable {L M I : CochainComplex C ℤ}
 
-@[stacks 079L] #check
-  fun (f : L ⟶ M) ↦
-    (homComplexPrecomp (I := I) f : M.HomComplex I ⟶ L.HomComplex I)
-
-#check @CategoryTheory.CochainComplex.homComplexPrecomp_f
-#check @CategoryTheory.CochainComplex.homComplexPrecomp_comp
-
 end CategoryTheory.CochainComplex

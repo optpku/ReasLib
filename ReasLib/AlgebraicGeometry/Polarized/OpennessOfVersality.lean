@@ -27,15 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.Polarized
 
-/-- The category fibred in groupoids of polarized proper schemes satisfies
-openness of versality over `Spec ℤ`. -/
-instance instOpennessOfVersality : OpennessOfVersality toGroupoidsOverSpecZ :=
-  sorry
-
-/-- The category fibred in groupoids of polarized proper schemes after base
-change to any Noetherian scheme satisfies openness of versality. -/
-instance instOpennessOfVersality_over {S : Scheme.{u}} [IsNoetherian S] :
-    OpennessOfVersality (toGroupoidsOver S) :=
-  sorry
-
 end AlgebraicGeometry.Polarized

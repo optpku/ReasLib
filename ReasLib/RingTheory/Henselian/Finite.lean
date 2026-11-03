@@ -87,57 +87,11 @@ def factorObj (D : FiniteProduct R S) (i : D.index) : CommAlgCat.Finite.{max u v
 instance factorObj_henselian (D : FiniteProduct R S) (i : D.index) :
     HenselianLocalRing (D.factorObj i) := D.factorHenselian i
 
-/-- A finite henselian-local product presentation has finitely many factors,
-each henselian local and module-finite over the base ring. -/
-theorem spec (D : FiniteProduct R S) :
-    Finite D.index ∧ ∀ i : D.index,
-      HenselianLocalRing (D.factorObj i) ∧ Module.Finite R (D.factorObj i) := sorry
-
-/-- A finite algebra over a henselian local ring has a finite product
-presentation by henselian local algebras that are finite over the base. -/
-@[stacks 04GH "finite henselian local algebra decomposition exists"]
-theorem nonempty
-    [HenselianLocalRing R] [Module.Finite R S] :
-    Nonempty (FiniteProduct R S) := sorry
-
-/-- A local algebra with a finite henselian-local product presentation is
-henselian local. -/
-@[stacks 04GH "local factor of finite henselian product"]
-theorem henselian (D : FiniteProduct R S) [IsLocalRing S] :
-    HenselianLocalRing S := sorry
-
 end FiniteProduct
-
-/-- A local target of a finite map from a henselian local ring is henselian
-local.  The map is explicit so this applies to arbitrary finite ring maps,
-not only to a preselected algebra structure. -/
-@[stacks 04GH "finite local algebra over henselian local ring"]
-theorem of_finite
-    {R : Type u} {S : Type v} [CommRing R] [CommRing S]
-    [HenselianLocalRing R] [IsLocalRing S] (f : R →+* S) (hf : f.Finite) :
-    HenselianLocalRing S := sorry
-
-/-- A module-finite local algebra over a henselian local ring is henselian
-local.  This is the direct algebra-map interface for downstream use. -/
-@[stacks 04GH "finite local algebra over henselian local ring"]
-theorem of_moduleFinite
-    {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
-    [HenselianLocalRing R] [IsLocalRing S] [Module.Finite R S] :
-    HenselianLocalRing S := sorry
 
 namespace FiniteType
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
-
-/-- A finite-type algebra over a henselian local ring has a finite
-part presented as a finite product of henselian local finite algebras, with a
-remainder having no quasi-finite point over the closed point. -/
-@[stacks 04GJ "henselian finite-type decomposition"]
-theorem existsFinitePartDecomposition
-    [HenselianLocalRing R] [Algebra.FiniteType R S] :
-    ∃ D : Algebra.FinitePartDecomposition R S,
-      ∃ E : FiniteProduct R D.finitePart,
-        D.noQuasiFinitePoints (closedPoint R) := sorry
 
 end FiniteType
 

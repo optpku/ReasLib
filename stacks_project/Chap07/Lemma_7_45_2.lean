@@ -21,8 +21,4 @@ as tagged recalls, while ReasLib owns the terminal and sheafified-Yoneda data.
 
 /- Lemma 7.45.2 (0792): the canonical terminal cofork of
 `h[V]^# ⇉ h[U]^#` supplies the source-side coequalizer datum. -/
-@[stacks 0792] #check @CategoryTheory.GrothendieckTopology.SheafifiedRepresentable.terminalCofork
 
-@[stacks 0792] #check @CategoryTheory.Sheaf.ΓObjEquivCompatibleHom
-
-@[stacks 0792] #check @CategoryTheory.Sheaf.existsUnique_globalSection_of_coequalizer

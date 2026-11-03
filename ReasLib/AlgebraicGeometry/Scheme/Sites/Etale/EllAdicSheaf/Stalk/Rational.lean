@@ -25,15 +25,4 @@ variable [HasSheafify X.smallEtaleTopology AddCommGrpCat.{u}]
 variable [∀ (Y : Scheme.{u}) (V : Y.Etale),
     HasWeakSheafify (Y.smallEtaleTopology.over V) AddCommGrpCat.{u}]
 
-/-- Constructible geometric stalks become finite-dimensional after extending
-scalars from `ℤ_[ℓ]` to `ℚ_[ℓ]`. -/
-theorem finiteDimensional_qellStalk
-    (F : ZEllSheaf X ℓ) (hF : F.IsConstructible) (x : GeometricPoint X) :
-    FiniteDimensional ℚ_[ℓ] (F.qellStalk x) := sorry
-
-/-- Rational geometric stalks of integral ℓ-adic sheaves are finite-dimensional. -/
-instance instFiniteDimensionalQellStalk (F : ZEllSheaf X ℓ) (x : GeometricPoint X) :
-    FiniteDimensional ℚ_[ℓ] (F.qellStalk x) :=
-  finiteDimensional_qellStalk F F.constructible x
-
 end AlgebraicGeometry.Scheme.Etale.ZEllSheaf

@@ -45,17 +45,4 @@ noncomputable abbrev cohomology
     (SheafOfModules.isCoherent X.ringCatSheaf) p) ⋙
     (SheafOfModules.isCoherent X.ringCatSheaf).ι
 
-/-- A stage of the degree-`p` cohomology system is the cohomology of the corresponding
-bounded-derived stage. -/
-theorem cohomology_stage
-    (K : PNatInverseSystem
-      (@DerivedCategory.Bounded.CohomologyIn X.Modules _ _
-        (AlgebraicGeometry.Scheme.Modules.schemeModulesHasDerivedCategory X)
-        (SheafOfModules.isCoherent X.ringCatSheaf)))
-    (p : ℤ) (n : ℕ+) :
-    (cohomology K p).stage n =
-      ((@DerivedCategory.Bounded.CohomologyIn.Homology.functor X.Modules _ _
-        (AlgebraicGeometry.Scheme.Modules.schemeModulesHasDerivedCategory X)
-        (SheafOfModules.isCoherent X.ringCatSheaf) p).obj (K.stage n)).obj := sorry
-
 end AlgebraicGeometry.Scheme.ModuleDerived.BoundedSystem

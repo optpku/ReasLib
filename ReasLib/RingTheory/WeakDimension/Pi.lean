@@ -28,9 +28,4 @@ namespace HasWeakDimensionLE
 variable {J : Type u} {A : J → Type v}
 variable [∀ j, CommRing (A j)]
 
-/-- A dependent product of Bezout domains has weak dimension at most one. -/
-@[stacks 092T "products of Bezout domains have weak dimension at most one"]
-instance piOfIsBezout [∀ j, IsDomain (A j)] [∀ j, IsBezout (A j)] :
-    HasWeakDimensionLE ((j : J) → A j) 1 := sorry
-
 end HasWeakDimensionLE

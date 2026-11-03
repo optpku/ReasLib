@@ -32,15 +32,7 @@ shared theorem allows `Type (max u v)`, matching the universe-polymorphic
 existence APIs in ReasLib; choosing `v = 0` recovers the source-level carrier
 up to universe normalization, while downstream extensions can use a larger
 ambient universe without rebuilding the root-adjoining stages. -/
-/-- Lemma 15.14.6, tag `0DCR`: every commutative ring admits an injective
-free ind-finite-free extension that is absolutely integrally closed. -/
-@[stacks 0DCR "free absolutely integrally closed extension"]
-theorem exists_freeExtension (A : Type u) [CommRing A] :
-    ∃ (B : Type (max u v)) (_ : CommRing B) (_ : Algebra A B),
-      Function.Injective (algebraMap A B) ∧
-      Module.Free A B ∧
-      (algebraMap A B).IndFiniteFree ∧
-      IsAbsolutelyIntegrallyClosed B := sorry
+
 -- Proof strategy: build directed finite root-adjoining stages with `Polynomial.Monic` and
 -- `AdjoinRoot`, pass to their colimit via `MorphismProperty.ind`, and iterate until
 -- `IsAbsolutelyIntegrallyClosed.of_exists_root` applies.

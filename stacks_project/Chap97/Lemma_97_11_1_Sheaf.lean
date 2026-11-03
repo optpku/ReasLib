@@ -26,19 +26,7 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The restriction-of-scalars fppf sheaf. -/
-abbrev restrictionOfScalarsSheaf {S : Scheme.{u}} {X Z B : AlgebraicSpace S}
-    (f : X ⟶ Z) (g : Z ⟶ B) :
-    Sheaf (Scheme.fppfTopology.over S) (Type (u + 1)) :=
-  RestrictionOfScalars.sheaf f g
-
 namespace RestrictionOfScalars
-
-/-- The structure morphism of restriction of scalars to its base sheaf. -/
-abbrev toUliftSheaf {S : Scheme.{u}} {X Z B : AlgebraicSpace S}
-    (f : X ⟶ Z) (g : Z ⟶ B) :
-    restrictionOfScalarsSheaf f g ⟶ uliftSheaf B :=
-  toBase f g
 
 /-- The explicit fibre product is canonically isomorphic to the categorical pullback. -/
 abbrev fiberIsoPullback {S : Scheme.{u}} {Z B : AlgebraicSpace S} (g : Z ⟶ B)

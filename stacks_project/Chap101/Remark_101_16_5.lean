@@ -32,11 +32,4 @@ lifts of `P` and `P'` to morphisms of algebraic stacks from Definition 101.16.2
 satisfy the same implication. In particular, if `f : X ⟶ Y` has
 `hasSmoothLocalAtSourceAndTarget P`, then it has
 `hasSmoothLocalAtSourceAndTarget P'`. -/
-@[stacks 06PS]
-#check (AlgebraicGeometry.AlgebraicStack.hasSmoothLocalAtSourceAndTarget.of_le :
-    ∀ {S : Scheme.{u}} {P P' : MorphismProperty (AlgebraicSpace S)}
-    [AlgebraicSpace.IsSmoothLocalAtSourceAndTarget P]
-    [AlgebraicSpace.IsSmoothLocalAtSourceAndTarget P'] (h : P ≤ P')
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    {f : X ⟶ Y} (hf : AlgebraicStack.hasSmoothLocalAtSourceAndTarget P f),
-    AlgebraicStack.hasSmoothLocalAtSourceAndTarget P' f)
+

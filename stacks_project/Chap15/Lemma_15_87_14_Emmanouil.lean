@@ -23,8 +23,5 @@ Mittag-Leffler exactly when the canonical Milnor `R¹ lim` object vanishes both 
 for its stagewise countable coproduct.
 -/
 
-@[stacks 0CQA] #check
-  @CategoryTheory.SequentialInverseSystem.IsMittagLeffler.iff_r1Vanishing_of_countableCoproduct
-
 #check @CategoryTheory.SequentialInverseSystem.countableCoproduct
 #check @CategoryTheory.SequentialInverseSystem.Milnor.ProductCone.canonicalR1

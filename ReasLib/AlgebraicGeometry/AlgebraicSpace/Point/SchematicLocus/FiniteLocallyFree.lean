@@ -26,14 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A point of the target of a surjective finite locally free morphism of
-algebraic spaces lies in the schematic locus if and only if an affine open
-subspace of the source contains its entire fibre. -/
-theorem mem_schematicLocus_iff_exists_affineOpen {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Surjective f] [FiniteLocallyFree f]
-    (y : Points Y) :
-    y ∈ (schematicLocus Y).pointsSet ↔
-      ∃ U : OpenSubspace X, IsAffine U.X ∧ Points.map f ⁻¹' {y} ⊆ U.pointsSet :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

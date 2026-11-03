@@ -34,56 +34,6 @@ namespace CategoryTheory.DerivedCategory
 
 variable {R : Type u} [Ring R]
 
-/-- Lemma 15.65.8 (1): `m`-pseudo-coherence is stable under retracts in `D(R)`. -/
-@[stacks 064X "m-pseudo-coherence is stable under retracts"]
-instance isMPseudoCoherent_isStableUnderRetracts (m : ℤ) :
-    ObjectProperty.IsStableUnderRetracts
-      (fun K : DerivedCategory (ModuleCat R) ↦ K.IsMPseudoCoherent m) := sorry
-
-/-- Lemma 15.65.8 (2): pseudo-coherence is stable under retracts in `D(R)`. -/
-@[stacks 064X "pseudo-coherence is stable under retracts"]
-instance isPseudoCoherent_isStableUnderRetracts :
-    ObjectProperty.IsStableUnderRetracts
-      (IsPseudoCoherent : ObjectProperty (DerivedCategory (ModuleCat R))) := sorry
-
-/-- Lemma 15.65.8 (1): the left summand of an `m`-pseudo-coherent biproduct is
-`m`-pseudo-coherent. -/
-@[stacks 064X "(1), left biproduct summand"]
-theorem isMPseudoCoherent_left_of_biprod
-    (K L : DerivedCategory (ModuleCat R)) (m : ℤ)
-    (hKL : (K ⊞ L).IsMPseudoCoherent m) :
-    K.IsMPseudoCoherent m :=
-  ObjectProperty.IsStableUnderRetracts.of_biprod_left
-    (fun X : DerivedCategory (ModuleCat R) ↦ X.IsMPseudoCoherent m) hKL
-
-/-- Lemma 15.65.8 (2): the right summand of an `m`-pseudo-coherent biproduct is
-`m`-pseudo-coherent. -/
-@[stacks 064X "(2), right biproduct summand"]
-theorem isMPseudoCoherent_right_of_biprod
-    (K L : DerivedCategory (ModuleCat R)) (m : ℤ)
-    (hKL : (K ⊞ L).IsMPseudoCoherent m) :
-    L.IsMPseudoCoherent m :=
-  ObjectProperty.IsStableUnderRetracts.of_biprod_right
-    (fun X : DerivedCategory (ModuleCat R) ↦ X.IsMPseudoCoherent m) hKL
-
-/-- Lemma 15.65.8 (3): the left summand of a pseudo-coherent biproduct is pseudo-coherent. -/
-@[stacks 064X "(3), left biproduct summand"]
-theorem isPseudoCoherent_left_of_biprod
-    (K L : DerivedCategory (ModuleCat R))
-    (hKL : (K ⊞ L).IsPseudoCoherent) :
-    K.IsPseudoCoherent :=
-  ObjectProperty.IsStableUnderRetracts.of_biprod_left
-    (fun X : DerivedCategory (ModuleCat R) ↦ X.IsPseudoCoherent) hKL
-
-/-- Lemma 15.65.8 (4): the right summand of a pseudo-coherent biproduct is pseudo-coherent. -/
-@[stacks 064X "(4), right biproduct summand"]
-theorem isPseudoCoherent_right_of_biprod
-    (K L : DerivedCategory (ModuleCat R))
-    (hKL : (K ⊞ L).IsPseudoCoherent) :
-    L.IsPseudoCoherent :=
-  ObjectProperty.IsStableUnderRetracts.of_biprod_right
-    (fun X : DerivedCategory (ModuleCat R) ↦ X.IsPseudoCoherent) hKL
-
 end CategoryTheory.DerivedCategory
 
 end

@@ -28,14 +28,4 @@ variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasImages C] [HasPu
   [HasEqualizers C] [HasBinaryBiproducts C] [Balanced C]
 variable {A B D : FilteredObject C}
 
-/-- A biproduct descent is epic on underlying objects when its first component is epic. -/
-instance epi_biprodDesc_hom_of_epi_left (f : A ⟶ D) (g : B ⟶ D) [Epi f.hom] :
-    Epi (biprod.desc f g).hom := sorry
-
-/-- If `f : A ⟶ D` is a strict epimorphism and `g : B ⟶ D` is arbitrary, the induced
-biproduct descent `A ⊞ B ⟶ D` is strict. -/
-@[stacks 05SL]
-theorem strict_biprodDesc (f : A ⟶ D) (g : B ⟶ D) [Epi f.hom] (hf : Strict f) :
-    Strict (biprod.desc f g) := sorry
-
 end CategoryTheory.FilteredObject.Hom

@@ -25,10 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An algebraic space smooth over a field is regular. -/
-instance isRegular_of_smooth_over_field {k : Type u} [Field k]
-    {X : AlgebraicSpace (Spec (CommRingCat.of k))}
-    [Smooth (SchemeRealization.toBase X)] : IsRegular X :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

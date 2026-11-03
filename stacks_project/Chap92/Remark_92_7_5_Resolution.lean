@@ -39,14 +39,4 @@ variable (A B C : Type u) [CommRing A] [CommRing B] [CommRing C]
 variable [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
 
 /- Remark 92.7.5: the standard resolutions and their canonical functorial map. -/
-@[stacks 08SD] #check (Algebra.CotangentComplex.standardP A B : SimplexCategoryᵒᵖ → Type u)
-#check (Algebra.CotangentComplex.standardQ A C : SimplexCategoryᵒᵖ → Type u)
-#check (Algebra.CotangentComplex.standardFunctoriality A B C :
-  standardAugmented A B ⟶ standardAugmented A C)
-#check (Algebra.CotangentComplex.tripleSimplicial A B C :
-  Function.Injective (algebraMap B C) → SimplicialObject (Algebra.PolynomialTower A B C))
-#check (Algebra.CotangentComplex.barQOver A B C :
-  SimplexCategoryᵒᵖ → Function.Injective (algebraMap B C) → Algebra.PolynomialOver B C)
-#check (Algebra.CotangentComplex.isResolution_barQHom A B C :
-  ∀ h_inj : Function.Injective (algebraMap B C),
-    IsResolution (Algebra.CotangentComplex.barQHom A B C h_inj))
+

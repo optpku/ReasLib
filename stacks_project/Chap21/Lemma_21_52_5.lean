@@ -21,12 +21,4 @@ object.  The reusable statement is phrased through `ModuleCohomology.HasFiniteDi
 
 open CategoryTheory
 
-@[stacks 094D]
-#check @RingedSite.Hom.ModuleDerived.LocalizedGenerator.isCompactObject_of_finiteDimension
-
-#check @RingedSite.Hom.ModuleDerived.localizedGenerator
-#check @RingedSite.Hom.ModuleCohomology.HasFiniteDimension
-#check @RingedSite.Hom.ModuleCohomology.PreservesCoproducts
-#check @CategoryTheory.isCompactObjectOn_top_iff
-
 end

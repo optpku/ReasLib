@@ -17,12 +17,3 @@ open SheafOfModules.RingedSite
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeProj.canonicalBaseChangeIso :
-    ∀ {S : Scheme.{u}} {X X' : AlgebraicSpace S} (g : X' ⟶ X)
-    {𝒜 : GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X)}
-    {𝒜' : GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X')}
-    {deg : DegreePieces 𝒜} {deg' : DegreePieces 𝒜'} (hAlg : AlgebraPullback g deg deg')
-    {F : ProjFunctor X 𝒜} (hF : F.IsAssociatedToQuadruples deg)
-    {F' : ProjFunctor X' 𝒜'} (hF' : F'.IsAssociatedToQuadruples deg'),
-    toAlgebraicSpace F' hF' ≅ fibreProduct g hF)
-

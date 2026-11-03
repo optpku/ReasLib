@@ -34,14 +34,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The étale covering families of schemes over an algebraic space satisfy the site axioms. -/
-instance smallEtalePrecoverage.instIsSite {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    (smallEtalePrecoverage X).IsSite where
-  mem_coverings_of_isIso := Precoverage.mem_coverings_of_isIso
-  hasPullbacks_of_mem := smallEtalePrecoverage.hasPullbacks_of_mem
-  bind_mem := smallEtalePrecoverage.bind_mem
-  pullbackArrows_mem := smallEtalePrecoverage.pullbackArrows_mem
-
 end AlgebraicGeometry.AlgebraicSpace
 
 #check (AlgebraicGeometry.AlgebraicSpace.smallEtaleTopology :

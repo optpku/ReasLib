@@ -28,10 +28,4 @@ noncomputable def dimension (A : SchemeOverField k) [GrpObj A]
     [AlgebraicGeometry.AbelianVariety A] : ℕ :=
   ENat.toNat ((topologicalKrullDim A.left).unbotD 0)
 
-/-- The natural-number dimension of an abelian variety agrees with its topological Krull
-dimension. -/
-theorem topologicalKrullDim_eq_dimension (A : SchemeOverField k) [GrpObj A]
-    [AlgebraicGeometry.AbelianVariety A] :
-    topologicalKrullDim A.left = dimension A := sorry
-
 end AlgebraicGeometry.AbelianVariety

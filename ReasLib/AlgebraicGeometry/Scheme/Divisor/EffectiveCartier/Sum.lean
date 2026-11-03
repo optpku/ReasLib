@@ -31,14 +31,6 @@ def effectiveCartierDivisorSum {X : Scheme.{u}}
     effectiveCartierDivisorSum D₁ D₂ = D₁ * D₂ :=
   rfl
 
-/-- The sum of two effective Cartier divisors is their product as ideal-sheaf data. -/
-theorem effectiveCartierDivisorSum_spec {X : Scheme.{u}}
-    (D₁ D₂ : X.IdealSheafData)
-    [IsEffectiveCartierDivisor D₁.subschemeι]
-    [IsEffectiveCartierDivisor D₂.subschemeι] :
-    effectiveCartierDivisorSum D₁ D₂ = D₁ * D₂ :=
-  effectiveCartierDivisorSum_eq D₁ D₂
-
 /-- The ideal sheaf of a divisor sum is the product ideal sheaf. -/
 @[simp] theorem ideal_effectiveCartierDivisorSum {X : Scheme.{u}}
     (D₁ D₂ : X.IdealSheafData) :

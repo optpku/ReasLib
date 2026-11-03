@@ -26,15 +26,4 @@ namespace CategoryTheory.Functor
 variable {A : Type uA} {B : Type uB} {C : Type uC}
 variable [Category.{vA} A] [Category.{vB} B] [Category.{vC} C]
 
-/-- The composite of two fibered functors is fibered. -/
-@[stacks 09WV]
-theorem IsFibered.compFunctor
-    (F : A ⥤ B) (G : B ⥤ C) [F.IsFibered] [G.IsFibered] :
-    (F ⋙ G).IsFibered := sorry
-
-/-- Fiberedness of functors is available under composition through typeclass search. -/
-instance isFibered_comp
-    (F : A ⥤ B) (G : B ⥤ C) [F.IsFibered] [G.IsFibered] :
-    (F ⋙ G).IsFibered := sorry
-
 end CategoryTheory.Functor

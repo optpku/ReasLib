@@ -34,41 +34,5 @@ Defining the action by `compHom` exposes the canonical additive map and avoids a
 instance natInt : AddAction ℕ ℤ :=
   AddAction.compHom ℤ Int.ofNatHom.toAddMonoidHom
 
-/-- Natural translation on integers is cancellative in both the scalar and point arguments. -/
-@[stacks 01CV "cancellative natural-to-integer translation"]
-instance natIntIsCancel : IsCancelVAdd ℕ ℤ := sorry
-
-/-- Natural translation is injective in the integer point. -/
-@[stacks 01CV "integer-point injectivity of natural translation"]
-theorem nat_vadd_int_point_injective (n : ℕ) :
-    Function.Injective (fun i : ℤ => n +ᵥ i) := sorry
-
-/-- Natural translation is injective in the natural scalar. -/
-@[stacks 01CV "natural-scalar injectivity of translation"]
-theorem nat_vadd_int_scalar_injective (i : ℤ) :
-    Function.Injective (fun n : ℕ => n +ᵥ i) := sorry
-
-/-- Natural-number translation on integers is ordinary addition after casting. -/
-@[stacks 01CV "natural-to-integer translation formula", simp]
-theorem nat_vadd_int (n : ℕ) (i : ℤ) :
-    n +ᵥ i = (n : ℤ) + i := sorry
-
-/-- Casting a natural number to an integer commutes with natural translation. -/
-@[stacks 01CV "equivariance of the natural-to-integer cast"]
-theorem ofNat_vadd (m n : ℕ) :
-    Int.ofNat (m +ᵥ n) = m +ᵥ Int.ofNat n := sorry
-
-/-- The natural-number cast into `ℤ`, bundled as a map equivariant for natural translation. -/
-@[stacks 01CV "equivariant natural-number inclusion into integers"]
-def natIntHom : AddActionHom (id : ℕ → ℕ) ℕ ℤ where
-  toFun := Int.ofNat
-  map_vadd' := ofNat_vadd
-
-/-- The equivariant natural-number inclusion evaluates to the usual integer cast. -/
-@[stacks 01CV "equivariant natural-number inclusion formula", simp]
-theorem natIntHom_apply (n : ℕ) :
-    natIntHom n = (n : ℤ) := sorry
-
 end AddAction
-
 

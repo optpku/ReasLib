@@ -35,30 +35,4 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable (O : Sheaf J CommRingCat.{max u v})
 
-/-- The multiplicative unit of the tensor-algebra sheaf. -/
-@[stacks 01CF "unit of a tensor-algebra sheaf"]
-noncomputable def one (F : ringedSiteModuleCategory J O) :
-    𝟙_ (ringedSiteModuleCategory J O) ⟶ sheaf O F :=
-  Functor.LaxMonoidal.ε (moduleSheafification O) ≫
-    (moduleSheafification O).map
-      (PresheafOfModules.TensorAlgebra.oneHom O.obj F.val)
-
-/-- Multiplication on the tensor-algebra sheaf. -/
-@[stacks 01CF "multiplication on a tensor-algebra sheaf"]
-noncomputable def mul (F : ringedSiteModuleCategory J O) :
-    tensorObj (sheaf O F) (sheaf O F) ⟶ sheaf O F :=
-  (ModuleSheafification.tensorIso O (presheaf O F) (presheaf O F)).hom ≫
-    (moduleSheafification O).map
-      (PresheafOfModules.TensorAlgebra.mulHom O.obj F.val)
-
-/-- Tensor-algebra sheaf units are natural in the module sheaf. -/
-@[reassoc, stacks 01CF "naturality of tensor-algebra sheaf units"]
-theorem one_naturality {F G : ringedSiteModuleCategory J O} (f : F ⟶ G) :
-    one O F ≫ map O f = one O G := sorry
-
-/-- Tensor-algebra sheaf multiplication is natural in the module sheaf. -/
-@[reassoc, stacks 01CF "naturality of tensor-algebra sheaf multiplication"]
-theorem mul_naturality {F G : ringedSiteModuleCategory J O} (f : F ⟶ G) :
-    tensorHom (map O f) (map O f) ≫ mul O G = mul O F ≫ map O f := sorry
-
 end SheafOfModules.RingedSite.TensorAlgebra

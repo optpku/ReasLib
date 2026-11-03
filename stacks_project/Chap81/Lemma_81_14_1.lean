@@ -29,9 +29,4 @@ open AlgebraicGeometry.AlgebraicSpace
 spaces over `S`. If `(j : U ⟶ X, f : V ⟶ X)` is an elementary distinguished
 square such that `U ⟶ Y` and `V ⟶ Y` are separated and
 `U ×_X V ⟶ U ×_Y V` is closed, then `X ⟶ Y` is separated. -/
-@[stacks 0F45] #check
-  (AlgebraicGeometry.AlgebraicSpace.Separated.of_isElementaryDistinguishedSquare :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (g : X ⟶ Y) {U V : AlgebraicSpace S} (j : U ⟶ X) (f : V ⟶ X)
-    [IsElementaryDistinguishedSquare j f] [Separated (j ≫ g)] [Separated (f ≫ g)]
-    [Closed (pullback.mapDesc j f g)], Separated g)
+

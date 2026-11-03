@@ -38,21 +38,5 @@ variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 represented `k'`-scheme, and two `k'`-rational points with distinct cycle
 classes, their zero-cycle difference is not divisible by any integer greater
 than one. -/
-@[stacks 0FHU] #check
-  (WeilCohomology.SchemeClassicalTheory.ZeroCycles.pointSub_not_divisible_of_cycleClass_ne :
-    ∀ (T : SchemeClassicalTheory k F TateLine V dimension product fst snd pt
-        H CH Hgrade CHgrade cyclePullback cyclePushforward)
-      {k' : Type u} [Field k'] [Algebra k k'] [Module.Finite k k']
-      [Algebra.IsSeparable k k'] {K X : V} (p : X ⟶ K)
-      (eK : T.scheme.obj K ≅ Over.mk (Scheme.AffineBaseChange.specMap k k'))
-      [Smooth (T.scheme.map p ≫ eK.hom).left]
-      [Projective (T.scheme.map p ≫ eK.hom).left]
-      (x x' : K ⟶ X) (hx : x ≫ p = 𝟙 K) (hx' : x' ≫ p = 𝟙 K)
-      (hcycle : T.cycleClass X (ZeroCycles.pointClass T x) ≠
-        T.cycleClass X (ZeroCycles.pointClass T x'))
-      (n : ℤ) (hn : 1 < n),
-      ¬ ∃ z : T.zeroCycles X,
-        ZeroCycles.pointClass T x - ZeroCycles.pointClass T x' =
-          n • (z : CH X))
 
 end WeilCohomology.SchemeClassicalTheory

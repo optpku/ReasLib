@@ -21,7 +21,3 @@ cuts.  It replaces the former node-by-node Chapter-specific structure.
 open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
-@[stacks 00YP "recursive saturation node"] #check @OrderedRefinement.Saturation.Stage.Scheduled.OpenTower
-#check @OrderedRefinement.Saturation.Stage.Scheduled.OpenTower.ofDiagram
-#check @OrderedRefinement.Saturation.Stage.Scheduled.OpenTower.toTopPrefix
-#check @OrderedRefinement.Saturation.Stage.Scheduled.OpenTower.toTerminal

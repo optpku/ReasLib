@@ -21,6 +21,4 @@ variable {S S' X : RingedSpace.{u}} {t : S ⟶ S'} [IsFirstOrderThickening t] {f
 variable {G : X.Modules} {c : Hom.idealModule t ⟶ (f _*).obj G}
 
 /- Representative translation is determined by the Ext¹ action on compatible classes. -/
-#check (AlgebraicGeometry.RingedSpace.Thickening.Solution.translate :
-  (Ext⁽(1 : ℤ)⁾((DerivedCategory.Q (C := X.Modules)).obj NL[f],
-      (DerivedCategory.Q (C := X.Modules)).obj ((CochainComplex.singleFunctor X.Modules 0).obj G))) → Solution t f G c → Solution t f G c)
+

@@ -22,9 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- A smooth morphism of algebraic stacks is locally of finite presentation. -/
-instance locallyOfFinitePresentation_of_smooth {S : Scheme.{u}}
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    (f : X ⟶ Y) [Smooth f] : LocallyOfFinitePresentation f := sorry
-
 end AlgebraicGeometry.AlgebraicStack

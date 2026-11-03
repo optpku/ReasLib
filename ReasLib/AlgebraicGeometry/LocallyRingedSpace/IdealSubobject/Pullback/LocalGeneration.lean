@@ -23,11 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.LocallyRingedSpace
 
-/-- Pullback along a locally ringed-space morphism preserves local generation by sections. -/
-@[stacks 01HQ "locally ringed-space local generation under pullback"]
-theorem IdealSubobject.pullback_isLocallyGenerated
-    {X Y : LocallyRingedSpace.{u}} (I : IdealSubobject X) (f : Y ⟶ X)
-    (hI : I.IsLocallyGeneratedBySections) :
-    (I.pullback f).IsLocallyGeneratedBySections := sorry
-
 end AlgebraicGeometry.LocallyRingedSpace

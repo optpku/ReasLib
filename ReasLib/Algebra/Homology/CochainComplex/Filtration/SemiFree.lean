@@ -115,16 +115,6 @@ abbrev hasColimit {P : CochainComplex (ModuleCat.{u, u} A) ℤ}
     (F : SemiFreeFiltration P) : HasColimit (Functor.ofSequence F.inclusion) :=
   F.instHasColimit
 
-/-- Every consecutive inclusion in a semi-free filtration is monic. -/
-theorem mono {P : CochainComplex (ModuleCat.{u, u} A) ℤ} (F : SemiFreeFiltration P) (n : ℕ) :
-    Mono (F.inclusion n) := sorry
-
-/-- Every consecutive inclusion in a semi-free filtration is split monic in each cochain degree.
--/
-theorem stepTermwiseSplitMono {P : CochainComplex (ModuleCat.{u, u} A) ℤ}
-    (F : SemiFreeFiltration P) (k : ℕ) (n : ℤ) :
-    IsSplitMono ((F.inclusion k).f n) := sorry
-
 /-- The canonical comparison from the sequential colimit of the stages of a semi-free
 filtration to its ambient cochain complex. -/
 noncomputable def colimitComparison {P : CochainComplex (ModuleCat.{u, u} A) ℤ}
@@ -146,52 +136,14 @@ noncomputable def transport {P Q : CochainComplex (ModuleCat.{u, u} A) ℤ}
   ofColimitIso F.stage F.inclusion F.stageZero (e.symm ≪≫ F.colimitIso) F.admissible
     F.pieceIndex F.pieceDegree F.pieceHasCoproduct F.pieceIso
 
-/-- Transport preserves every filtration stage. -/
-theorem transport_stage {P Q : CochainComplex (ModuleCat.{u, u} A) ℤ}
-    (F : SemiFreeFiltration P) (e : P ≅ Q) (n : ℕ) :
-    (F.transport e).stage n = F.stage n := sorry
-
-/-- Transport preserves every consecutive filtration map. -/
-theorem transport_inclusion {P Q : CochainComplex (ModuleCat.{u, u} A) ℤ}
-    (F : SemiFreeFiltration P) (e : P ≅ Q) (n : ℕ) :
-    (F.transport e).inclusion n = F.inclusion n := sorry
-
 /-- The cocone map from a specified semi-free filtration stage to the ambient cochain complex. -/
 abbrev coconeApp {P : CochainComplex (ModuleCat.{u, u} A) ℤ} (F : SemiFreeFiltration P)
     (n : ℕ) : F.stage n ⟶ P :=
   F.toCocone.app n
 
-/-- The selected cocone map is the canonical colimit inclusion followed by the inverse of the
-chosen colimit comparison. -/
-theorem coconeApp_eq_colimitι_comp_colimitIso_inv
-    {P : CochainComplex (ModuleCat.{u, u} A) ℤ} (F : SemiFreeFiltration P) (n : ℕ) :
-    F.coconeApp n =
-      colimit.ι (Functor.ofSequence F.inclusion) n ≫ F.colimitIso.inv :=
-  (F.toSequentialColimitFiltration.colimit_ι_comp_colimitComparison_hom n).symm
-
-/-- The cocone leg of a transported filtration is the original leg followed by the ambient
-isomorphism. -/
-theorem transport_coconeApp {P Q : CochainComplex (ModuleCat.{u, u} A) ℤ}
-    (F : SemiFreeFiltration P) (e : P ≅ Q) (n : ℕ) :
-    (F.transport e).coconeApp n = F.coconeApp n ≫ e.hom := sorry
-
-/-- A semi-free filtration exhibits the ambient cochain complex as semi-free. -/
-theorem hasSemiFreeFiltration {P : CochainComplex (ModuleCat.{u, u} A) ℤ}
-    (F : SemiFreeFiltration P) :
-    HasSemiFreeFiltration P := sorry
-
 end SemiFreeFiltration
 
 namespace HasSemiFreeFiltration
-
-/-- Semi-free filtrations are invariant under isomorphisms of cochain complexes. -/
-theorem ofIso {P Q : CochainComplex (ModuleCat.{u, u} A) ℤ}
-    (e : P ≅ Q) (hP : HasSemiFreeFiltration P) :
-    HasSemiFreeFiltration Q := sorry
-
-/-- Semi-free filtration existence is invariant under isomorphisms of cochain complexes. -/
-theorem iff_ofIso {P Q : CochainComplex (ModuleCat.{u, u} A) ℤ} (e : P ≅ Q) :
-    HasSemiFreeFiltration P ↔ HasSemiFreeFiltration Q := sorry
 
 end HasSemiFreeFiltration
 

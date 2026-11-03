@@ -26,23 +26,8 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.IsFiniteLocallyFree
 
-/-- Finite locally free morphisms of schemes are local on the target for the fpqc
-precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.IsFiniteLocallyFree : MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.IsFiniteLocallyFree
 
 namespace AlgebraicGeometry.IsFiniteLocallyFreeOfRank
-
-/-- Finite locally free morphisms of fixed rank are local on the target for the fpqc
-precoverage. -/
-instance isLocalAtTargetFpqc (d : ℕ) :
-    MorphismProperty.IsLocalAtTarget
-      ((fun _ _ f ↦ AlgebraicGeometry.IsFiniteLocallyFreeOfRank f d) :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
 
 end AlgebraicGeometry.IsFiniteLocallyFreeOfRank

@@ -22,5 +22,4 @@ commutative-ring specialization.  The textbook states the result for rings; the 
 @[expose] public section
 
 /- Lemma 15.59.3 (06Y1): extension of scalars sends a K-flat complex to a K-flat complex. -/
-@[stacks 06Y1 "extension of scalars preserves K-flat complexes"]
-#check @CochainComplex.IsKFlat.extendScalars
+

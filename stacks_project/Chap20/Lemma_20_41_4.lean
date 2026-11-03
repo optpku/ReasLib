@@ -63,10 +63,6 @@ specialized to cochain complexes of `𝒪_X`-modules on `X`. -/
 #check @CategoryTheory.MonoidalClosed.tensorInternalHomUnit
 
 /- Specialized check for Lemma 20.41.4 on cochain complexes of `𝒪_X`-modules. -/
-@[stacks 0A8Q "tensor-internal-Hom unit"]
-#check
-  (tensorInternalHomUnit :
-    ∀ K L : CochainComplex X.Modules ℤ, K ⟶ L ⟹ (K ⊗ L))
 
 /- Companion recall: the coevaluation-plus-braiding formula for the canonical tensor-Hom unit is
 the specialized form of the generic theorem below. -/

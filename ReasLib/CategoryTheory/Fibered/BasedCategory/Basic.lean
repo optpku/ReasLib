@@ -56,10 +56,6 @@ def ofIsoCat (e : IsoCat X.obj Y.obj) (h : e.functor ⋙ Y.p = X.p) :
   toIsoCat := e
   functor_w := h
 
-/-- The inverse functor automatically commutes strictly with the projections. This is derived
-from `functor_w` and the strict counit equation rather than stored as duplicate structure data. -/
-theorem inverse_w (e : BasedCategory.StrictIso X Y) :
-    e.toIsoCat.inverse ⋙ X.p = Y.p := sorry
 /- Proof strategy: whisker `e.functor_w` on the left by `e.toIsoCat.inverse`, reassociate, and
 rewrite `e.toIsoCat.inverse ⋙ e.toIsoCat.functor` using `e.toIsoCat.counit_eq`. -/
 
@@ -68,40 +64,17 @@ def hom (e : BasedCategory.StrictIso X Y) : X ⥤ᵇ Y where
   toFunctor := e.toIsoCat.functor
   w := e.functor_w
 
-/-- The inverse based functor of a heterogeneous strict isomorphism over the base. -/
-def inv (e : BasedCategory.StrictIso X Y) : Y ⥤ᵇ X where
-  toFunctor := e.toIsoCat.inverse
-  w := e.inverse_w
-
 end BasedCategory.StrictIso
 
 namespace BasedCategory
 
-/-- Two based categories over the same base are equal when their carrier types, category
-structures, and projection functors agree. -/
-@[ext]
-theorem ext
-    {X Y : BasedCategory.{vX, uX} C}
-    (hobj : X.obj = Y.obj) (hcategory : HEq X.category Y.category) (hp : HEq X.p Y.p) :
-    X = Y := sorry
 /- Proof strategy: destruct `X` and `Y`, eliminate the carrier equality and the two
 heterogeneous field equalities, and conclude by reflexivity. -/
 
 variable {X : BasedCategory.{vX, uX} C}
 
-/-- The projection of a based category commutes strictly with the identity projection on its
-base. -/
-theorem toBase_w (X : BasedCategory.{vX, uX} C) : X.p ⋙ 𝟭 C = X.p := sorry
 /- Proof strategy: this is exactly `Functor.comp_id X.p`; reduce the projection of
 `BasedCategory.ofFunctor (𝟭 C)` only when the theorem is used to build `toBase`. -/
-
-/-- The canonical morphism in `Cat/C` from a category over `C` to the base object `(C, 𝟭 C)`.
-
-This is a data owner rather than an `abbrev`: downstream statements should read through the
-based-functor projections, not depend on reducibility of its structure literal. -/
-def toBase (X : BasedCategory.{vX, uX} C) : X ⥤ᵇ ofFunctor (𝟭 C) where
-  toFunctor := X.p
-  w := toBase_w X
 
 end BasedCategory
 
@@ -109,23 +82,11 @@ namespace BasedFunctor
 
 variable {X : BasedCategory.{vX, uX} C} {Y : BasedCategory.{vY, uY} C}
 
-/-- A based functor is faithful whenever the projection of its source is faithful. This is the
-canonical instance obtained by applying the target projection to an equality after mapping. -/
-instance faithfulOfSource (F : X ⥤ᵇ Y) [X.p.Faithful] : F.Faithful := sorry
 /- Proof strategy: apply `X.p.map_injective`, rewrite the strict projection equation of `F`, and
 use the assumed equality after `F.map`. -/
 
-/-- Two based functors are equal when their underlying functors are equal; their strict
-base-commutativity fields are proof-valued. -/
-@[ext]
-theorem ext {F G : X ⥤ᵇ Y} (h : F.toFunctor = G.toFunctor) : F = G := sorry
 /- Proof strategy: destruct `F` and `G`; the underlying-functor equality identifies their data
 fields, and proof irrelevance identifies the strict base-commutativity fields. -/
-
-/-- Composing a based functor with the projection of its target gives the projection of its
-source. -/
-theorem comp_toBase (φ : X ⥤ᵇ Y) :
-    φ ⋙ BasedCategory.toBase Y = BasedCategory.toBase X := sorry
 
 /-- Bundle a functor between the total categories together with a strict commutativity equation
 over `C`. This is the unbundled-input constructor complementary to `BasedCategory.ofFunctor`. -/

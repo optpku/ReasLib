@@ -46,13 +46,6 @@ structure Lift {K L : DerivedCategory A} (f : K ⟶ L) where
 
 namespace Lift
 
-/-- The localization specification carried by a lift between selected cochain representatives. -/
-@[stacks 0BKM "localization specification of a selected-preimage lift"]
-theorem map_eq {K L : DerivedCategory A} {f : K ⟶ L} (l : Lift f) :
-    (DerivedCategory.Q : CochainComplex A ℤ ⥤ DerivedCategory A).map l.hom =
-      (DerivedCategory.Q.objObjPreimageIso K).hom ≫ f ≫
-        (DerivedCategory.Q.objObjPreimageIso L).inv := sorry
-
 end Lift
 
 end CategoryTheory.DerivedCategory.Preimage

@@ -27,10 +27,7 @@ direct image of a presentation of the slice at a subterminal sheaf. -/
 
 @[stacks 08LX] #check @CategoryTheory.GrothendieckTopology.OpenSubtoposPresentation
 
-@[stacks 08LX] #check @CategoryTheory.GrothendieckTopology.OpenSubtoposPresentation.presentsSlice
-
 @[stacks 08LX] #check @CategoryTheory.GrothendieckTopology.OpenSubtoposPresentation.toSubtoposPresentation
 
 @[stacks 08LX] #check @CategoryTheory.GrothendieckTopology.IsOpenSubtopos
 
-@[stacks 08LX] #check @CategoryTheory.GrothendieckTopology.IsOpenSubtopos.isSubtopos

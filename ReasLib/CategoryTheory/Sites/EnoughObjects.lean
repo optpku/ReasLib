@@ -37,14 +37,6 @@ def HasEnoughObjectsWithProperty (P : ObjectProperty C) : Prop :=
 
 namespace HasEnoughObjectsWithProperty
 
-/-- A site has enough objects with property `P` exactly when every object admits an explicit
-covering family all of whose members satisfy `P`. -/
-theorem iff_existsCoveringFamily (P : ObjectProperty C) :
-    J.HasEnoughObjectsWithProperty P ↔
-      ∀ U : C, ∃ families : Limits.FormalCoproduct.{max u v} (CategoryTheory.Over U),
-        Sieve.ofArrows (fun i => (families.obj i).left) (fun i => (families.obj i).hom) ∈ J U ∧
-          ∀ i : families.index, P (families.obj i).left := sorry
-
 end HasEnoughObjectsWithProperty
 
 end CategoryTheory.GrothendieckTopology
@@ -61,20 +53,6 @@ def HasEnoughObjectsWithProperty (P : ObjectProperty C) : Prop :=
     R ∈ K U ∧ ∀ {V : C} (f : V ⟶ U), R f → P V
 
 namespace HasEnoughObjectsWithProperty
-
-/-- The explicit fixed-target-family characterization of having enough objects with a property
-for a chosen coverage. -/
-theorem iff_existsCoveringFamily (P : ObjectProperty C) :
-    K.HasEnoughObjectsWithProperty P ↔
-      ∀ U : C, ∃ families : Limits.FormalCoproduct.{max u v} (CategoryTheory.Over U),
-        Presieve.ofArrows (fun i => (families.obj i).left) (fun i => (families.obj i).hom) ∈ K U ∧
-          ∀ i : families.index, P (families.obj i).left := sorry
-
-/-- A chosen-cover family is covering for the generated Grothendieck topology, so enough
-objects for a coverage give enough objects for its associated topology. -/
-theorem toGrothendieck {P : ObjectProperty C}
-    (hP : K.HasEnoughObjectsWithProperty P) :
-    K.toGrothendieck.HasEnoughObjectsWithProperty P := sorry
 
 end HasEnoughObjectsWithProperty
 

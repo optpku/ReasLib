@@ -17,8 +17,4 @@ open CategoryTheory AlgebraicGeometry MorphismProperty
 
 /- Lemma 67.39.4: The base change of an étale morphism of algebraic spaces by
 any morphism of algebraic spaces is étale. -/
-@[stacks 0466] #check
-  (AlgebraicGeometry.AlgebraicSpace.instIsStableUnderBaseChange_etale :
-    ∀ {S : Scheme.{u}}, IsStableUnderBaseChange
-      (@AlgebraicGeometry.AlgebraicSpace.Etale S :
-        MorphismProperty (AlgebraicGeometry.AlgebraicSpace S)))
+

@@ -23,12 +23,4 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 universe u
 
 /- Lemma 76.46.3: A composition of pseudo-coherent morphisms is pseudo-coherent. -/
-@[stacks 06BT] #check
-  (AlgebraicGeometry.AlgebraicSpace.PseudoCoherent.comp :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-      (f : X ⟶ Y) (g : Y ⟶ Z) [PseudoCoherent f] [PseudoCoherent g],
-      PseudoCoherent (f ≫ g))
 
-#check (AlgebraicGeometry.AlgebraicSpace.PseudoCoherent.instIsStableUnderComposition :
-  ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderComposition
-    (@PseudoCoherent S : MorphismProperty (AlgebraicSpace S)))

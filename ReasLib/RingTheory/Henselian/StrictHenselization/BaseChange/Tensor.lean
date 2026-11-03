@@ -67,32 +67,4 @@ noncomputable abbrev algebra
   (Algebra.TensorProduct.includeLeftRingHom (R := Ah) (A := Bh) (B := Ash)).comp
       (algebraMap B Bh) |>.toAlgebra
 
-include hAB hAh hAsh hBh hTower in
-/-- The map-level strict-henselization tensor theorem: when the residue-field
-map of the explicit local comparison is bijective, its tensor carrier is a
-strict henselization of the target base.  This is the fine-grained owner; the
-base-map formulation below is a source-facing bridge. -/
-@[stacks 0C2Z "strict henselization after residue-field base change"]
-theorem isStrict
-    (comparison : AlgHom.Local (R := A) (A := Ah) (B := Bh))
-    (hκ : Function.Bijective
-      comparison.residueFieldMap) :
-    letI : Algebra Ah Bh := comparison.toAlgebra
-    @IsStrictHenselizationOf B _ _ (Bh ⊗[Ah] Ash) _
-      (algebra comparison) := sorry
-
-include hAB hAh hAsh hBh hTower in
-/-- The source-level 0C2Z bridge: bijectivity of the residue-field map of the
-local base map is enough for the tensor theorem.  The comparison-level form
-`isStrict` is the preferred reusable owner when that map is already available.
--/
-@[stacks 0C2Z "strict henselization base-map bridge"]
-theorem isStrict_of_baseResidueField
-    (comparison : AlgHom.Local (R := A) (A := Ah) (B := Bh))
-    (hκ : Function.Bijective
-      (IsLocalRing.ResidueField.map (algebraMap A B))) :
-    letI : Algebra Ah Bh := comparison.toAlgebra
-    @IsStrictHenselizationOf B _ _ (Bh ⊗[Ah] Ash) _
-      (algebra comparison) := sorry
-
 end IsStrictHenselizationOf.BaseChange.Tensor

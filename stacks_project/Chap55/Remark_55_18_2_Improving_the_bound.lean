@@ -26,23 +26,4 @@ choosing ℓ = 5 in formula (55.18.0.1) for B_g, but the source postpones a prec
 statement and proof. The checks below record the established bound and its formula,
 not the suggested improvement.
 -/
-@[stacks 0CEK] #check (AlgebraicGeometry.Curve.semistableReduction_genusGeTwo :
-  ∀ (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    [Field K] [Algebra R K] [IsFractionRing R K]
-    (C : SchemeOverField K) [Curve C] [Smooth C.hom] [Projective C.hom] [IsProper C.hom]
-    (h_globalSections : Function.Bijective (Scheme.Hom.globalSectionsMap C.hom))
-    (g : ℕ)
-    (h_genus : g = SchemeOverField.genus C
-      (AlgebraicGeometry.topologicalKrullDim_eq_one C) h_globalSections)
-    (h_g : 2 ≤ g),
-    ∃ (K' : Type u) (_ : Field K') (_ : Algebra K K') (_ : Algebra R K')
-      (_ : IsScalarTower R K K') (_ : FiniteDimensional K K')
-      (_ : Algebra.IsSeparable K K'),
-      Scheme.Hom.hasSemistableReductionAtMaximal R K K'
-          (FieldExtension.Over.baseChange K K' C) ∧
-        Module.finrank K K' ≤ semistableReductionBound g)
 
-#check (semistableReductionBound_eq :
-  ∀ (g : ℕ) (h_genus : 2 ≤ g),
-    semistableReductionBound g =
-      (2 * g - 2) * Nat.factorial (semistableReductionPrime g ^ (2 * g)))

@@ -30,13 +30,5 @@ and let `G` be a finite group acting freely on `X`. Set `Y = X/G` as in
 Properties of Spaces, Lemma 66.34.1. For `y ∈ |Y|` the following are
 equivalent: `y` is in the schematic locus of `Y`, and there exists an affine
 open `U ⊂ X` containing the preimage of `y`. -/
-@[stacks 0B87] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsFreeQuotient.mem_schematicLocus_iff_exists_affineOpen :
-    ∀ {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} {G : Type u} [Group G] [Finite G]
-    (ρ : G →* Aut X) (q : X ⟶ Y) [IsFree ρ] [IsFreeQuotient ρ q]
-    (y : Points Y),
-    y ∈ (schematicLocus Y).pointsSet ↔
-      ∃ U : OpenSubspace X, IsAffine U.X ∧ Points.map q ⁻¹' {y} ⊆ U.pointsSet)
 
 end AlgebraicGeometry.AlgebraicSpace.IsFreeQuotient

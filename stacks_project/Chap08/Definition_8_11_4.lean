@@ -24,20 +24,5 @@ namespace CategoryTheory
 
 /- Definition 8.11.4: a relative gerbe is a morphism of stacks in groupoids that is locally
 essentially surjective on objects and locally lifts fiber morphisms. -/
-#check @CartesianBasedFunctor.IsGerbeMorphism
-#check @CartesianBasedFunctor.isGerbeMorphism_iff
-#check @CartesianBasedFunctor.isGerbeMorphism_iff_localConditions
-#check @CartesianBasedFunctor.LocallyEssentiallySurjective
-#check @CartesianBasedFunctor.Homwise.IsLocallySurjective
-#check @CartesianBasedFunctor.LocallyLifts
-#check @CartesianBasedFunctor.LocallyLifts.iff_forall_cover
-#check @FiberedCategoryOver.Hom.IsGerbeMorphism
-@[stacks 06P2 "gerbes over a stack"]
-#check @StackOver.Groupoids.Hom.IsGerbeMorphism
-#check @StackOver.Groupoids.Hom.IsGerbeMorphism.iff_localConditions
-#check @StackOver.Groupoids.Hom.IsGerbeMorphism.locallyEssentiallySurjective
-#check @StackOver.Groupoids.Hom.IsGerbeMorphism.homwiseLocallySurjective
-#check @StackOver.Groupoids.Hom.IsGerbeMorphism.locallyLifts
-#check @StackOver.Groupoids.Hom.IsGerbeMorphism.iff_factorization
 
 end CategoryTheory

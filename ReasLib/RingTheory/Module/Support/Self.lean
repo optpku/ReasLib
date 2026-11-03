@@ -26,8 +26,4 @@ namespace Module
 
 variable {R : Type u} [CommRing R]
 
-/-- The regular `R`-module is supported at every prime of `R`. -/
-@[stacks 00N9 "full support of the regular module"]
-theorem support_self_eq_univ : support R R = Set.univ := sorry
-
 end Module

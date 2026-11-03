@@ -29,27 +29,4 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X : Scheme.{u}}
 
-/-- An isomorphism from the tensor product of two associated sheaves to the associated sheaf
-of their sum is compatible when it carries the pure tensor of the canonical sections to the
-canonical section of the sum. -/
-abbrev IsAssociatedSheafSumIso
-    (D₁ D₂ : X.IdealSheafData)
-    [IsEffectiveCartierDivisor D₁.subschemeι]
-    [IsEffectiveCartierDivisor D₂.subschemeι]
-    (e : associatedSheaf D₁ ⊗ associatedSheaf D₂ ≅
-      associatedSheaf (effectiveCartierDivisorSum D₁ D₂)) : Prop :=
-  SheafOfModules.sectionsMap e.hom
-      (RingedSpace.tensorSection (canonicalSection D₁) (canonicalSection D₂)) =
-    canonicalSection (effectiveCartierDivisorSum D₁ D₂)
-
-/-- For two effective Cartier divisors, there is a unique compatible isomorphism from the
-tensor product of their associated sheaves to the associated sheaf of their sum. -/
-theorem existsUnique_associatedSheafSumIso
-    (D₁ D₂ : X.IdealSheafData)
-    [IsEffectiveCartierDivisor D₁.subschemeι]
-    [IsEffectiveCartierDivisor D₂.subschemeι] :
-    ∃! e : associatedSheaf D₁ ⊗ associatedSheaf D₂ ≅
-      associatedSheaf (effectiveCartierDivisorSum D₁ D₂),
-      IsAssociatedSheafSumIso D₁ D₂ e := sorry
-
 end AlgebraicGeometry.Scheme.IdealSheafData

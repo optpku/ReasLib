@@ -25,11 +25,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- A finite-type quasi-coherent ideal sheaf on a quasi-compact and quasi-separated scheme is the
-center of an almost blowup square. -/
-theorem exists_isAlmostBlowupSquare {X : Scheme.{u}} [CompactSpace X]
-    [QuasiSeparatedSpace X] (I : X.IdealSheafData) [I.toModule.IsQuasicoherent]
-    (hI : I.IsFiniteType) :
-    ∃ (X' : Scheme.{u}) (b : X' ⟶ X), IsAlmostBlowupSquare b I := sorry
-
 end AlgebraicGeometry

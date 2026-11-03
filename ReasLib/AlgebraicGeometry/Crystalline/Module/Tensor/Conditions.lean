@@ -28,15 +28,4 @@ variable {p : ℕ} [Fact (Nat.Prime p)]
 variable {h_I_quasiCoherent : I.toModule.IsQuasicoherent}
 variable (s : S ⟶ Spec (.of (ULift.{u} (Int.LocalizationAtPrime p))))
 variable (h_p : ∀ U : X.affineOpens, IsNilpotent (p : Γ(X, U)))
-variable (Ω : CrystallineDifferentials p S I γ h_compatible h_I_quasiCoherent s X x₀ h_p)
 
-/-- Every exterior power of the universal crystalline differentials is locally
-quasi-coherent. -/
-theorem crystallineOmegaPower_isLocallyQuasiCoherent (i : ℕ) :
-    ModuleSheaf.IsLocallyQuasiCoherent (crystallineOmegaPower Ω i) := sorry
-
-/-- Every exterior power of the universal crystalline differentials has
-epimorphic comparisons along closed immersions of thickenings. -/
-theorem crystallineOmegaPower_comparison_epi_of_closedImmersion (i : ℕ) :
-    comparison_epi_of_closedImmersion S I γ h_compatible X x₀
-      (crystallineOmegaPower Ω i) := sorry

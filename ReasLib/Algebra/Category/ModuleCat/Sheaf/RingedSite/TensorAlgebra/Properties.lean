@@ -37,14 +37,4 @@ variable [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{max u v}]
 variable [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable (F : ringedSiteModuleCategory J 𝒪)
 
-/-- Lemma 17.21.6 (1), tensor algebra: tensor algebras preserve quasi-coherence. -/
-@[stacks 01CL "(1), tensor algebra"]
-instance isQuasicoherent [F.IsQuasicoherent] :
-    (sheaf 𝒪 F).IsQuasicoherent := sorry
-
-/-- Lemma 17.21.6 (2), tensor algebra: tensor algebras preserve local freeness. -/
-@[stacks 01CL "(2), tensor algebra"]
-instance isLocallyFree [F.IsLocallyFree] :
-    (sheaf 𝒪 F).IsLocallyFree := sorry
-
 end SheafOfModules.RingedSite.TensorAlgebra

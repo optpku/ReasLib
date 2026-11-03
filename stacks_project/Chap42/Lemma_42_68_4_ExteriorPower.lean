@@ -21,14 +21,5 @@ variable [AddCommGroup M] [Module R M]
 
 /- The promoted comparison has its original complete public type through this compatibility
 module. -/
-#check (Module.FiniteLengthDeterminant.toExteriorPower R M :
-  (hM : IsFiniteLength R M) →
-  (hAnn : Module.IsTorsionBySet R M (IsLocalRing.maximalIdeal R)) →
-  (hl :
-    letI : Module (IsLocalRing.ResidueField R) M := hAnn.module
-    length R M hM = Module.finrank (IsLocalRing.ResidueField R) M) →
-  letI : Module (IsLocalRing.ResidueField R) M := hAnn.module
-  Module.FiniteLengthDeterminant R M hM →ₗ[IsLocalRing.ResidueField R]
-    ⋀[IsLocalRing.ResidueField R]^(Module.finrank (IsLocalRing.ResidueField R) M) M)
 
 end Module.FiniteLengthDeterminant

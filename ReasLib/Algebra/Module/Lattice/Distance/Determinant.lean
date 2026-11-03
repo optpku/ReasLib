@@ -32,21 +32,4 @@ variable [Field K] [Algebra R K] [IsFractionRing R K]
 variable [AddCommGroup V] [Module R V] [Module K V] [IsScalarTower R K V]
 variable [FiniteDimensional K V] [Ring.KrullDimLE 1 R]
 
-/-- Multiplicative companion to Lemma 10.121.7: exponentiating the lattice distance gives the
-canonical multiplicative order of the determinant. -/
-@[stacks 02MI "multiplicative companion"]
-theorem exp_latticeDistance_map_eq_ordFrac_det
-    (φ : V ≃ₗ[K] V) (M : Submodule R V) [IsLattice K M] :
-    WithZero.exp (latticeDistance M
-      (M.map ((φ.restrictScalars R) : V →ₗ[R] V))) =
-      Ring.ordFrac R (LinearEquiv.det φ : K) := sorry
-
-/-- Lemma 10.121.7: the lattice distance from `M` to its image under `φ` is the additive order
-of vanishing of `LinearEquiv.det φ`. -/
-@[stacks 02MI]
-theorem latticeDistance_map_eq_log_ordFrac_det
-    (φ : V ≃ₗ[K] V) (M : Submodule R V) [IsLattice K M] :
-    latticeDistance M (M.map ((φ.restrictScalars R) : V →ₗ[R] V)) =
-      WithZero.log (Ring.ordFrac R (LinearEquiv.det φ : K)) := sorry
-
 end Submodule

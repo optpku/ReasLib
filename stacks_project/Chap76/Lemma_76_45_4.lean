@@ -17,11 +17,4 @@ universe u
 spaces over `S`. Let `E` in `D_QCoh(𝒪_X)`. If `f` is flat and locally of finite
 presentation, then `E` is pseudo-coherent relative to `Y` if and only if `E` is
 pseudo-coherent on `X`. -/
-@[stacks 0DII] #check
-  (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.isPseudoCoherentOver_iff_isPseudoCoherent :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [AlgebraicGeometry.AlgebraicSpace.Flat f]
-      [AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation f]
-      {E : ModuleDerived X}, derivedQuasiCoherentModuleProperty X E →
-        (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.IsPseudoCoherentOver f E ↔
-          AlgebraicGeometry.AlgebraicSpace.IsPseudoCoherent X E))
+

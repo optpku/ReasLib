@@ -16,9 +16,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Etale
 
-/-- Continuous small-étale pushforward of module sheaves is additive. -/
-instance etaleModulePushforward_additive
-    {S T : Scheme.{u}} (f : S ⟶ T) (Λ : Type u) [Ring Λ] :
-    (etaleModulePushforward f Λ).Additive := sorry
-
 end AlgebraicGeometry.Scheme.Etale

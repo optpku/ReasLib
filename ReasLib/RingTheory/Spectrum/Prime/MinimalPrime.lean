@@ -28,11 +28,4 @@ namespace PrimeSpectrum
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
-/-- A minimal point in the image of `Spec S → Spec R` lifts to a minimal point
-of `Spec S`. -/
-@[stacks 0CAN "minimal point lifting along a spectrum map"]
-theorem exists_isMin_comap_eq_of_mem_range (f : R →+* S) (p : PrimeSpectrum R)
-    (hp : IsMin p) (hp_range : p ∈ Set.range (comap f)) :
-    ∃ q : PrimeSpectrum S, IsMin q ∧ comap f q = p := sorry
-
 end PrimeSpectrum

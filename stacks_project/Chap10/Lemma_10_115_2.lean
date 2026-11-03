@@ -21,9 +21,6 @@ also implies the source's explicit nonvanishing condition on the leading
 coefficient, so no `Fin`-specific chapter wrapper is needed.
 -/
 
-@[stacks 051N "triangular substitution with constant leading coefficient"]
-#check @MvPolynomial.NoetherNormalization.exists_positive_natDegree_and_constant_leadingCoeff
-
 #check @MvPolynomial.NoetherNormalization.DominatingWeights
 #check @MvPolynomial.NoetherNormalization.addShear
 #check @MvPolynomial.NoetherNormalization.lastVariablePolynomial

@@ -25,17 +25,4 @@ spaces over `S` with vertical arrows `X.normalizationTo` and
 is birational. The normalization-existence premise of finitely many irreducible
 components on compact opens follows from decency and finite irreducible
 components, as checked below. -/
-@[stacks 0BBG] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsBirational.exists_normalizationMap :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-      [IsDecent X] [IsDecent Y]
-      [HasFiniteIrreducibleComponents X] [HasFiniteIrreducibleComponents Y]
-      (f : X ⟶ Y) [IsBirational f],
-      ∃ g : X.normalization ⟶ Y.normalization,
-        g ≫ Y.normalizationTo = X.normalizationTo ≫ f ∧ IsBirational g)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.HasFiniteIrreducibleComponentsOnCompactOpens.of_isDecent :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-      [IsDecent X] [HasFiniteIrreducibleComponents X],
-      HasFiniteIrreducibleComponentsOnCompactOpens X)

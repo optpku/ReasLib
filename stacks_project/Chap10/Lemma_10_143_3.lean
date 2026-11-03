@@ -81,19 +81,12 @@ canonical owner-level locality theorem `RingHom.Etale.ofLocalizationSpanTarget`.
 /- Lemma 10.143.3 (00U2), clause (5): after a flat base change `R → R'`,
 the etale locus of `R' ⊗[R] S` is the inverse image of the etale locus of
 `S`.  The reusable owner supplies both the pointwise and set-theoretic forms. -/
-@[stacks 00U2 "flat base change of etale loci"]
-#check @Algebra.etaleLocus_preimage_includeRight_eq_baseChange
-
-@[stacks 00U2 "pointwise flat base change of etale loci"]
-#check @Algebra.mem_etaleLocus_baseChange_iff
 
 section Syntomic
 
 /- Lemma 10.143.3 (00U2), clause (6): an etale algebra is syntomic.  The
 source-facing consequence is the existing smooth-to-syntomic bridge, together
 with Mathlib's canonical `Etale` to `Smooth` instance. -/
-@[stacks 00U2 "etale maps are syntomic"]
-#check @Algebra.Smooth.syntomic
 
 /- The same clause's ``in particular flat'' conclusion is exposed by the
 canonical ring-map characterization; specialize it to `algebraMap R S` and
@@ -106,8 +99,6 @@ end Syntomic
 /- Lemma 10.143.3 (00U2), clause (7): over a field, etaleness is equivalent
 to vanishing Kähler differentials.  The shared owner uses the more general
 `EssFiniteType` hypothesis. -/
-@[stacks 00U2 "etale criterion by Kahler differentials over a field"]
-#check @Algebra.Etale.iff_subsingleton_kaehlerDifferential
 
 /- Companion recall, clause (8): every étale algebra descends to an étale model over a finitely
 generated `ℤ`-subalgebra of the base. This is exactly
@@ -118,21 +109,15 @@ generated `ℤ`-subalgebra of the base. This is exactly
 /- Lemma 10.143.3 (00U2), clause (9): an etale algebra over a filtered
 colimit of rings descends to an etale algebra at one stage.  The neutral leaf
 also exposes the canonical cocone-leg `stageAlgebra` used by the tensor form. -/
-@[stacks 00U2 "etale filtered-colimit descent"]
-#check @CommRingCat.FilteredColimit.Etale.exists_stage
 
 #check @CommRingCat.FilteredColimit.stageAlgebra
 
 /- Lemma 10.143.3 (00U2), clause (10): an etale algebra over an arbitrary
 localization descends to an etale algebra over the original base.  The shared
 owner retains the explicit `Aₛ`-base-change algebra equivalence. -/
-@[stacks 00U2 "etale localization descent"]
-#check @Algebra.Etale.exists_model_of_localization
 
 /- Lemma 10.143.3 (00U2), clause (11): a binary product of `R`-algebras is
 etale over `R` exactly when each factor is etale.  The shared owner is the
 more reusable finite-index family criterion, whose binary case is immediate. -/
-@[stacks 00U2 "finite products of etale algebras"]
-#check @Algebra.Etale.pi_iff
 
 end Algebra

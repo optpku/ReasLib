@@ -33,41 +33,4 @@ namespace CategoryTheory.Functor.KInjective.Bounded
 variable {A : Type u₁} {D : Type u₂}
   [Category.{v₁} A] [Abelian A] [Category.{v₂} D]
 
-/-- Stacks 05TI: if every bounded-below cochain complex admits an injective
-resolution, then the right-derived indexing diagrams of a functor out of `K⁺(A)`
-are essentially constant everywhere. -/
-@[stacks 05TI "objectwise-resolution globalization"]
-theorem everywhereDefinedOfResolutions
-    (T : HomotopyCategory.Plus A ⥤ D)
-    (h_resolution : ∀ K : CochainComplex.Plus A,
-      Nonempty (CochainComplex.InjectiveResolution K.obj)) :
-    RightDerived.EverywhereDefined T (HomotopyCategory.Plus.quasiIso A) := sorry
-
-/-- Stacks 05TI: the everywhere-definedness criterion supplies a pointwise right-derived
-functor at quasi-isomorphisms. -/
-@[stacks 05TI "objectwise-resolution globalization"]
-theorem hasPointwiseOfResolutions
-    (T : HomotopyCategory.Plus A ⥤ D)
-    (h_resolution : ∀ K : CochainComplex.Plus A,
-      Nonempty (CochainComplex.InjectiveResolution K.obj)) :
-    T.HasPointwiseRightDerivedFunctor (HomotopyCategory.Plus.quasiIso A) := sorry
-
-/-- Stacks 05TI: enough injectives make the right-derived indexing diagram of every functor out
-of `K⁺(A)` essentially constant at every source object. -/
-@[stacks 05TI "enough-injectives globalization"]
-instance everywhereDefinedOfEnoughInjectives
-    [EnoughInjectives A] (T : HomotopyCategory.Plus A ⥤ D) :
-    RightDerived.EverywhereDefined T (HomotopyCategory.Plus.quasiIso A) := sorry
-
-/-- If every bounded-below cochain complex admits an injective resolution, the right-derived
-indexing diagram is essentially constant at every object.  This retains the source-definedness
-data forgotten by `HasPointwiseRightDerivedFunctor`. -/
-@[stacks 05TI "objectwise-resolution source-definedness"]
-theorem definedAtOfResolutions
-    (T : HomotopyCategory.Plus A ⥤ D)
-    (h_resolution : ∀ K : CochainComplex.Plus A,
-      Nonempty (CochainComplex.InjectiveResolution K.obj))
-    (X : HomotopyCategory.Plus A) :
-    RightDerived.DefinedAt T (HomotopyCategory.Plus.quasiIso A) X := sorry
-
 end CategoryTheory.Functor.KInjective.Bounded

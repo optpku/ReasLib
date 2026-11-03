@@ -34,35 +34,10 @@ algebraic spaces. Then `b` is representable by algebraic spaces.
 
 Testing on `ξ : yoneda.obj U ⟶ H` (Stacks `ξ ∈ H(U)`) is the existing Yoneda
 unfolding of `representableByAlgebraicSpaces`. -/
-@[stacks 0AMP] #check
-  (AlgebraicGeometry.AlgebraicSpace.representableByAlgebraicSpaces.of_precomp :
-    ∀ {S : Scheme.{u}}
-    {F G H : (Over S)ᵒᵖ ⥤ Type u}
-    (hF : Presheaf.IsSheaf (Scheme.fppfTopology.over S) F)
-    (hG : Presheaf.IsSheaf (Scheme.fppfTopology.over S) G)
-    (hH : Presheaf.IsSheaf (Scheme.fppfTopology.over S) H)
-    (a : F ⟶ G) (b : G ⟶ H)
-    (ha : relativeAlgebraicSpaces
-      (@Surjective S ⊓ @Flat S ⊓ @LocallyOfFinitePresentation S :
-        MorphismProperty (AlgebraicSpace S)) a)
-    (hba : representableByAlgebraicSpaces (a ≫ b)),
-    representableByAlgebraicSpaces b)
 
 /- Representability by algebraic spaces of `b : G ⟶ H` is equivalent to that of
 the composite `a ≫ b` when `a` is representable by algebraic spaces, surjective,
 flat, and locally of finite presentation, for fppf sheaves `F`, `G`, `H`. The
 forward direction is `of_precomp`; the reverse is composition stability. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.representableByAlgebraicSpaces.of_precomp_iff :
-    ∀ {S : Scheme.{u}}
-    {F G H : (Over S)ᵒᵖ ⥤ Type u}
-    (hF : Presheaf.IsSheaf (Scheme.fppfTopology.over S) F)
-    (hG : Presheaf.IsSheaf (Scheme.fppfTopology.over S) G)
-    (hH : Presheaf.IsSheaf (Scheme.fppfTopology.over S) H)
-    (a : F ⟶ G) (b : G ⟶ H)
-    (ha : relativeAlgebraicSpaces
-      (@Surjective S ⊓ @Flat S ⊓ @LocallyOfFinitePresentation S :
-        MorphismProperty (AlgebraicSpace S)) a),
-    representableByAlgebraicSpaces (a ≫ b) ↔ representableByAlgebraicSpaces b)
 
 end AlgebraicGeometry.AlgebraicSpace

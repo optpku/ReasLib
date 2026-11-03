@@ -50,18 +50,6 @@ noncomputable def depth (I : Ideal R) (M : Type v) [AddCommGroup M] [Module R M]
   if I • (⊤ : Submodule R M) = ⊤ then ⊤
   else sSup (regularSequenceLengths I M)
 
-/-- If `IM = M`, then the `I`-depth of `M` is infinite. -/
-@[simp]
-theorem depth_eq_top_of_smul_top (I : Ideal R) (M : Type v)
-    [AddCommGroup M] [Module R M]
-    (hIM : I • (⊤ : Submodule R M) = ⊤) : depth I M = ⊤ := sorry
-
-/-- If `IM ≠ M`, then the `I`-depth is the supremum of regular sequence lengths. -/
-theorem depth_eq_sSup_lengths_of_smul_top_ne_top (I : Ideal R) (M : Type v)
-    [AddCommGroup M] [Module R M]
-    (hIM : I • (⊤ : Submodule R M) ≠ ⊤) :
-    depth I M = sSup (regularSequenceLengths I M) := sorry
-
 end Ideal
 
 section
@@ -75,11 +63,5 @@ variable {R : Type u} [CommRing R] [IsLocalRing R]
 noncomputable abbrev moduleDepth (R : Type u) [CommRing R] [IsLocalRing R]
     (M : Type v) [AddCommGroup M] [Module R M] : ℕ∞ :=
   Ideal.depth (maximalIdeal R) M
-
-/-- A subsingleton module over a local ring has infinite depth. -/
-@[stacks 00LI "depth of a subsingleton module"]
-theorem moduleDepth_eq_top_of_subsingleton
-    {M : Type v} [AddCommGroup M] [Module R M] [Subsingleton M] :
-    moduleDepth R M = ⊤ := sorry
 
 end

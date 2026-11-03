@@ -31,18 +31,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace HasCompactification
 
-/-- If the legs of a dense elementary distinguished square are compactifiable
-over a finite-type base, then its vertex is compactifiable over that base. -/
-@[stacks 0F4B]
-theorem of_isElementaryDistinguishedSquare
-    {B U U1 U2 : AlgebraicSpace (Spec (.of (ULift.{u} ℤ)))}
-    [FiniteType (SchemeRealization.toBase B)] (fU : U ⟶ B) [FiniteType fU] [Separated fU]
-    (j : U2 ⟶ U) (f : U1 ⟶ U) [IsElementaryDistinguishedSquare j f]
-    [HasCompactification (j ≫ fU)] [HasCompactification (f ≫ fU)]
-    (h_dense : Dense (Set.range (Points.map (pullback.fst j f ≫ j)))) :
-    HasCompactification fU :=
-  sorry
-
 end HasCompactification
 
 end AlgebraicGeometry.AlgebraicSpace

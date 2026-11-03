@@ -32,14 +32,6 @@ namespace IsPseudoCoherent
 
 variable {A : Type u} [CommRing A]
 
-/-- Lemma 15.92.8 (Stacks `0A05`): if the ring module `A[0]` is derived complete with respect to
-`I`, then every pseudo-coherent object of `D(A)` is derived complete with respect to `I`. -/
-@[stacks 0A05 "pseudo-coherent objects inherit derived completeness"]
-theorem isDerivedComplete (I : Ideal A) {K : DerivedCategory (ModuleCat A)}
-    (hA : (ModuleCat.of A A).IsDerivedCompleteWithRespectTo I)
-    (hK : CategoryTheory.DerivedCategory.IsPseudoCoherent K) :
-    K.IsDerivedCompleteWithRespectTo I := sorry
-
 end IsPseudoCoherent
 end DerivedCategory
 end CategoryTheory

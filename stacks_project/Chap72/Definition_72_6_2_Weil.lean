@@ -13,11 +13,3 @@ public import stacks_project.Chap72.Definition_72_6_2_Prime
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.WeilDivisor :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S),
-    [AlgebraicGeometry.AlgebraicSpace.IsDecent X] → Type (u + 1))
-
-#check (AlgebraicGeometry.AlgebraicSpace.instAddCommGroupWeilDivisor :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S),
-    [AlgebraicGeometry.AlgebraicSpace.IsDecent X] →
-    AddCommGroup (AlgebraicGeometry.AlgebraicSpace.WeilDivisor X))

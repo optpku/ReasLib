@@ -24,12 +24,6 @@ universe u
 
 /- Lemma 33.14.1 (1): if `X` is locally of finite type over the field `k`, then for every closed
 point `x ∈ X` the residue field extension `κ(x) / k` induced by `f` is algebraic. -/
-@[stacks 0478]
-#check (AlgebraicGeometry.LocallyOfFiniteType.residueField_isAlgebraic_of_closedPoint :
-  ∀ {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
-    (x : X), x ∈ closedPoints X →
-      Scheme.Hom.ResidueField.IsAlgebraicOverSpec f x)
 
 section
 

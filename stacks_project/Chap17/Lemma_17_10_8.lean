@@ -27,11 +27,5 @@ open RingedSpace.Module
 
 /- Lemma 17.10.8 (01BK): a quasi-coherent `O_X`-module is associated on some open neighborhood
 of any point having a basis of compact neighborhoods. -/
-@[stacks 01BK] #check @Associated.IsAssociatedAt.ofIsQuasicoherent
-
-#check @Associated.IsAssociatedOn
-#check @Associated.IsAssociatedOn.mono
-#check @Associated.IsAssociatedAt
-#check @Associated.IsLocallyAssociated.ofIsQuasicoherent
 
 end AlgebraicGeometry

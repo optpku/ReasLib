@@ -33,9 +33,8 @@ namespace SheafOfModules.RingedSite.FirstOrderThickening
 namespace Solution
 
 -- Local instance justification (defeq pin): `moduleCat_hasDerivedCategory` is reducible to `HasDerivedCategory.standard` and is not global; `ModuleDerived`, `singleFunctor`, and Ext must share that same derived-category instance.
-attribute [local instance] RingedSite.Hom.moduleCat_hasDerivedCategory
+
 -- Local instance justification (defeq pin): the commutative-sheaf presentation uses the same standard derived-category owner, exposed through the site-level spelling.
-attribute [local instance] SheafOfModules.RingedSite.moduleCategoryHasDerivedCategory
 
 variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
 variable [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -49,18 +48,6 @@ variable (π : O_B' ⟶ O_B) [Sheaf.IsLocallySurjective π]
 variable (hπ : KernelIdeal.IsSquareZero π)
 variable (fSharp : O_B ⟶ O)
 variable (G : SheafOfModules (ringSheaf J O))
-variable (c :
-    hπ.targetModule (KernelIdeal.quotientComparison_isIso π) ⟶
-      (restrictionAlong fSharp).obj G)
-
-#check (extendCoeff π hπ fSharp G c :
-  (extendAlong fSharp).obj
-    (hπ.targetModule (KernelIdeal.quotientComparison_isIso π)) ⟶ G)
-
-#check (selfExtensionClass π hπ :
-  Ext⁽(1 : ℤ)⁾(DerivedCategory.Q.obj (NaiveCotangent.obj O_B' (Under.mk π)),
-    DerivedCategory.Q.obj ((CochainComplex.singleFunctor _ 0).obj
-      (hπ.targetModule (KernelIdeal.quotientComparison_isIso π)))))
 
 end Solution
 end SheafOfModules.RingedSite.FirstOrderThickening

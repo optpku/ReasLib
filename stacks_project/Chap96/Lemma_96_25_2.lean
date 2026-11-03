@@ -17,11 +17,4 @@ universe u
 étale base-change compatibility, étale sheafhood with quasi-coherent small
 affine étale restrictions, and correspondence to a locally quasi-coherent
 module under the canonical affine étale comparison are equivalent. -/
-@[stacks 0H0F] #check
-  (AlgebraicGeometry.GroupoidsOver.locallyQuasicoherentAffine_tfae :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}}
-      {X : AlgebraicGeometry.GroupoidsOver S}
-      (F : AlgebraicGeometry.GroupoidsOver.AffineModule X),
-      List.TFAE
-        [F.EtaleCompatible, F.IsEtaleSheafWithQuasicoherentRestrictions,
-          F.CorrespondsToLocallyQuasicoherent])
+

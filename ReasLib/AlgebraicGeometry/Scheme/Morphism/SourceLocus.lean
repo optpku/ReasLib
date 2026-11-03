@@ -71,32 +71,6 @@ theorem sourceLocus_eq_top_iff [IsZariskiLocalAtSource P] (f : X ⟶ Y) :
     exact top_unique (P.sourceLocus_maximal f ⊤
       ((P.cancel_left_of_respectsIso X.topIso.hom f).mpr hf))
 
-/-- For a source property local in a non-Zariski standard topology,
-`P.sourceLocus f` is the greatest source open on which `f` has property `P`. -/
-theorem sourceLocus_isGreatest_nonZariski
-    (tau : StandardTopology) (h_tau : tau ≠ .zariski)
-    [P.IsLocalAtSource tau.precoverage] (f : X ⟶ Y) :
-    IsGreatest {U : X.Opens | P (U.ι ≫ f)} (P.sourceLocus f) := by
-  have hle : Scheme.zariskiPrecoverage ≤ tau.precoverage := by
-    cases tau with
-    | zariski => exact (h_tau rfl).elim
-    | etale =>
-      apply Scheme.precoverage_mono
-      intro A B a ha
-      letI : IsOpenImmersion a := ha
-      exact HasRingHomProperty.of_isOpenImmersion RingHom.Etale.containsIdentities
-    | smooth =>
-      apply Scheme.precoverage_mono
-      intro A B a ha
-      letI : IsOpenImmersion a := ha
-      infer_instance
-    | syntomic =>
-      -- This needs the complete-intersection-fiber theory for open immersions.
-      sorry
-    | fppf => exact Scheme.zariskiPrecoverage_le_fppfPrecoverage
-  letI : IsZariskiLocalAtSource P := IsLocalAtSource.of_le hle
-  exact P.sourceLocus_isGreatest f
-
 /-- Source locality preserves precomposition with any member of the covering property. -/
 private theorem precomp_of_source_local
     (P Q : MorphismProperty Scheme.{u})
@@ -166,13 +140,6 @@ theorem sourceLocus_preimage_fppf
   · letI : Flat a := ha.1
     letI : LocallyOfFinitePresentation a := ha.2
     exact a.isOpenMap
-
-/-- The source locus of a syntomic-local property commutes with preimage along
-a syntomic morphism. -/
-theorem sourceLocus_preimage_syntomic
-    [P.IsLocalAtSource Scheme.bigSyntomicPrecoverage]
-    (f : X ⟶ Y) (g : X' ⟶ X) [Syntomic g] :
-    g ⁻¹ᵁ P.sourceLocus f = P.sourceLocus (g ≫ f) := sorry
 
 /-- The source locus of a smooth-local property commutes with preimage along a
 smooth morphism. -/

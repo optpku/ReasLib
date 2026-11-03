@@ -32,7 +32,7 @@ universe u
 namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}} [IsLocallyNoetherian S]
-variable {X : GroupoidsOver S} [HasStrongRimSchlessinger X]
+variable {X : GroupoidsOver S} 
 
 namespace DualObstruction
 
@@ -40,18 +40,6 @@ namespace DualObstruction
 holds and that `K` is a perfect object of `D(A)`. If `x` is versal at a
 closed point `u0 ∈ U`, then there exists an open neighbourhood
 `u0 ∈ U' ⊂ U` such that `x` is versal at every finite type point of `U'`. -/
-@[stacks 07YZ]
-#check (AlgebraicGeometry.GroupoidsOver.DualObstruction.exists_isVersalAt_nhd_of_closed :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S] {X : GroupoidsOver S}
-    [HasStrongRimSchlessinger X] (𝒟 : DualObstruction X)
-    (h_connecting : IsConnectingCompatible 𝒟)
-    (h_perfect : DerivedCategory.IsPerfect 𝒟.derivedObject)
-    (u0 : Spec (CommRingCat.of 𝒟.carrier)) [IsFiniteTypePoint u0]
-    [𝒟.IsVersalAt u0] (h_closed : IsClosed {u0}),
-    ∃ U' : Opens (Spec (CommRingCat.of 𝒟.carrier)),
-      u0 ∈ U' ∧
-        ∀ u, u ∈ U' → IsFiniteTypePoint u →
-          𝒟.IsVersalAt u)
 
 end DualObstruction
 

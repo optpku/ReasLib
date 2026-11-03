@@ -24,9 +24,4 @@ entry is only the source-label recall of that owner theorem.
 -/
 
 /- Lemma 15.44.3: regularity is equivalent on the two prime localizations of an etale map. -/
-@[stacks 0AH0]
-#check fun {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
-    [Algebra.Etale A B] (q : PrimeSpectrum B) ↦
-  (Algebra.Etale.localizationAtPrime_isRegularLocalRing_iff q :
-    IsRegularLocalRing (Localization.AtPrime (q.asIdeal.under A)) ↔
-      IsRegularLocalRing (Localization.AtPrime q.asIdeal))
+

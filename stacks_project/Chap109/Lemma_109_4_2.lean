@@ -29,14 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.PolarizedCurves
 
-/-- Lemma 109.4.2 (1): the 1-morphism PolarizedCurves ⟶ Curves is smooth. -/
-@[stacks 0DQ0]
-instance instSmooth_toCurvesHom : CohStack.Hom.Smooth (toCurvesHom.{u}) :=
-  sorry
-
-/-- Lemma 109.4.2 (2): the 1-morphism PolarizedCurves ⟶ Curves is surjective. -/
-@[stacks 0DQ0]
-instance instSurjective_toCurvesHom : CohStack.Hom.Surjective (toCurvesHom.{u}) :=
-  sorry
-
 end AlgebraicGeometry.PolarizedCurves

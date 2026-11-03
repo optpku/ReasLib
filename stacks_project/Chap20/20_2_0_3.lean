@@ -22,15 +22,6 @@ universe u
 
 namespace CategoryTheory.Sheaf
 
-@[stacks 0714 "sheaf cohomology from an injective resolution"]
-#check fun {C : Type u} [Category.{u} C] (J : GrothendieckTopology C)
-    [HasSheafify J AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf J AddCommGrpCat.{u})]
-    [HasInjectiveResolutions (Sheaf J AddCommGrpCat.{u})]
-    {F : Sheaf J AddCommGrpCat.{u}} (I : InjectiveResolution F) (X : C) (i : ℕ) =>
-  (CohomologyPresheaf.appIso J F X i).symm ≪≫
-    rightDerivedInclusion_app_obj_iso_homology_sections_complex J I X i
-
 #check @CategoryTheory.InjectiveResolution.isoRightDerivedObj
 
 end CategoryTheory.Sheaf

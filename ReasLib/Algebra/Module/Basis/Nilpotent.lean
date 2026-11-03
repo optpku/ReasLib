@@ -36,19 +36,6 @@ section Tensor
 
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- Stacks `051H`, ideal-tensor form: a family whose image is a basis modulo a nilpotent ideal is
-a basis upstairs when multiplication `I ⊗[R] M → M` is injective.  This is the canonical
-universe-polymorphic owner of the lifting criterion. -/
-@[stacks 051H "ideal tensor form"]
-theorem of_quotient_basis
-    (I : Ideal R) (x : A → M)
-    (hI : IsNilpotent I)
-    (bbar : Module.Basis A (R ⧸ I)
-      (M ⧸ (I • (⊤ : Submodule R M))))
-    (hbasis : ∀ a, bbar a = Submodule.mkQ (I • (⊤ : Submodule R M)) (x a))
-    (hinj : Function.Injective (I.tensorMul M)) :
-    ∃ b : Module.Basis A R M, ∀ a, b a = x a := sorry
-
 end Tensor
 
 section Tor
@@ -57,18 +44,6 @@ open CategoryTheory CategoryTheory.Limits
 open scoped Pointwise
 
 variable {M : Type u} [AddCommGroup M] [Module R M]
-
-/-- Lemma 10.101.3 (Stacks `051H`): a family whose image is a basis modulo a nilpotent ideal is
-a basis upstairs when the quotient-first degree-one `Tor` obstruction vanishes. -/
-@[stacks 051H]
-theorem of_quotient_basis_of_tor_one
-    (I : Ideal R) (x : A → M)
-    (hI : IsNilpotent I)
-    (bbar : Module.Basis A (R ⧸ I)
-      (M ⧸ (I • (⊤ : Submodule R M))))
-    (hbasis : ∀ a, bbar a = Submodule.mkQ (I • (⊤ : Submodule R M)) (x a))
-    (htor : IsZero (Tor₁[R](R ⧸ I, M))) :
-    ∃ b : Module.Basis A R M, ∀ a, b a = x a := sorry
 
 end Tor
 

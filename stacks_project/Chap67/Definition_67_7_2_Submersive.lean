@@ -24,10 +24,3 @@ open CategoryTheory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Submersive :
-  {S : AlgebraicGeometry.Scheme.{u}} → {X Y : AlgebraicGeometry.AlgebraicSpace S} →
-    (X ⟶ Y) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.UniversallySubmersive :
-  {S : AlgebraicGeometry.Scheme.{u}} → {X Y : AlgebraicGeometry.AlgebraicSpace S} →
-    (X ⟶ Y) → Prop)

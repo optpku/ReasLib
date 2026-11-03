@@ -25,8 +25,5 @@ variable (h_pC : IsNilpotent (p : C))
 
 variable {X Y : DividedPowerThickening p A I γ C f hIC h_pC}
 
-#check (DividedPowerThickening.Hom γ f X Y : Type _)
 #check (DividedPowerThickening.CRIS γ f hIC h_pC : Type _)
-#check (DividedPowerThickening.Cris γ f hIC h_pC : Type _)
-#check (DividedPowerThickening.crisCategory γ f hIC h_pC :
-  Category (DividedPowerThickening.CRIS γ f hIC h_pC))
+

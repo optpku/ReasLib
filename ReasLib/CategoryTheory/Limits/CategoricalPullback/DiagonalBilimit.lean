@@ -36,12 +36,6 @@ variable {D : Type (max u v)} [Category.{v} D]
 
 namespace CategoricalPullback.diagonalSquareOver
 
-/-- The canonical square comparing a categorical pullback before and after postcomposition is a
-bicategorical pseudo-pullback bilimit. -/
-@[stacks 04Z1 "postcomposition diagonal pullback bilimit"]
-instance isBilimit
-    (F : A ⥤ C) (G : B ⥤ C) (H : C ⥤ D) :
-    (diagonalSquareOver F G H).IsBilimit := sorry
 /- Proof strategy: apply `CatCommSqOver.isBilimit_iff_comparisonIsEquivalence`. The comparison
 functor is `diagonalComparison F G H`, whose explicit equivalence is constructed in
 `DiagonalComparison.equivalence`. -/

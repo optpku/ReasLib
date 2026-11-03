@@ -21,9 +21,3 @@ open AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.BaseChange.map :
-  ∀ {S : Scheme.{u}} {X' X Y' Y : AlgebraicSpace S}
-    (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f] [QuasiCompact f'] [QuasiSeparated f']
-    (sq : CommSq g' f' f g),
-    pushforwardCohomologyIn f ⋙ pullback g ⟶ pullback g' ⋙ pushforwardCohomologyIn f')

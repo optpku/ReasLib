@@ -49,8 +49,4 @@ theorem biprodDifferenceSum_g :
 
 variable [HasZeroObject C]
 
-/-- The difference-sum short complex associated to a binary biproduct is short exact. -/
-theorem biprodDifferenceSum_shortExact :
-    (biprodDifferenceSum M).ShortExact := sorry
-
 end CategoryTheory.ShortComplex

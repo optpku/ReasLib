@@ -47,27 +47,4 @@ variable [LocallySmall.{0} (ModuleCat R)] [WellPowered.{0} (ModuleCat R)]
 local notation "Mod" => ModuleCat R
 local notation "DbMod" => Dᵇ(Mod)
 
-/-- For sufficiently high indices, the truncation-filtration stage of a bounded derived module
-is acyclic. -/
-@[stacks 0H7Z "eventual acyclicity of the bounded truncation filtration"]
-theorem eventuallyAcyclic (K : DbMod) :
-    ∃ p0 : ℤ, ∀ ⦃p : ℤ⦄, p0 ≤ p →
-      ((truncationFilteredPreimage K.obj).stage p).Acyclic := sorry
-
-/-- For sufficiently low indices, the stage inclusion of the truncation filtration of a bounded
-derived module is a quasi-isomorphism. -/
-@[stacks 0H7Z "eventual quasi-isomorphism of bounded truncation stages"]
-theorem eventuallyQuasiIsoStageInclusion (K : DbMod) :
-    ∃ p1 : ℤ, ∀ ⦃p : ℤ⦄, p ≤ p1 →
-      QuasiIso ((truncationFilteredPreimage K.obj).stageInclusion p) := sorry
-
-/-- The two eventual stage-control properties of the truncation filtration of a bounded derived
-module. -/
-@[stacks 0H7Z "bounded truncation-filtration stage control"]
-theorem stageControl (K : DbMod) :
-    (∃ p0 : ℤ, ∀ ⦃p : ℤ⦄, p0 ≤ p →
-      ((truncationFilteredPreimage K.obj).stage p).Acyclic) ∧
-    (∃ p1 : ℤ, ∀ ⦃p : ℤ⦄, p ≤ p1 →
-      QuasiIso ((truncationFilteredPreimage K.obj).stageInclusion p)) := sorry
-
 end CategoryTheory.DerivedCategory.TruncationFilteredPreimage

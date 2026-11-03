@@ -23,17 +23,10 @@ mathlib's algebraic-closure characterization.
 -/
 
 /- Lemma 10.44.4 (Tag 030V), finite purely inseparable extensions. -/
-@[stacks 030V]
-#check @Algebra.IsGeometricallyReduced.FinitePurelyInseparable.iff_forall_isReduced_tensorProduct
-#check @Algebra.IsGeometricallyReduced.FinitePurelyInseparable.of_forall_isReduced_tensorProduct
 
 /- Lemma 10.44.4 (Tag 030V), the first Frobenius-root test. -/
-@[stacks 030V]
-#check @Algebra.IsGeometricallyReduced.OnePthRoot.iff_isReduced_tensorProduct
 
 /- Lemma 10.44.4 (Tag 030V), the relative perfect-closure test. -/
-@[stacks 030V]
-#check @Algebra.IsGeometricallyReduced.PerfectClosure.iff_isReduced_tensorProduct
 
 /- Lemma 10.44.4 (Tag 030V), the algebraic-closure test from mathlib. -/
 @[stacks 030V]

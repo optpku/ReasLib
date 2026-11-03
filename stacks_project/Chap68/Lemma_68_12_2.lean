@@ -20,16 +20,4 @@ universe u
 `x'`. Then for every étale morphism `φ : ofOver U ⟶ X` from a scheme `U` and any
 `u : U.left` with `Points.mapOfOver φ u = x`, there exists a point `u' : U.left`
 with `u' ⤳ u` and `Points.mapOfOver φ u' = x'`. -/
-@[stacks 03IL] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_specializes_of_isDecent :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      [IsDecent X] {x x' : Points X} (hspec : Specializes x' x) {U : Over S}
-      (φ : ofOver U ⟶ X) [Etale φ] {u : U.left}
-      (hu : Points.mapOfOver φ u = x),
-      ∃ u' : U.left, Specializes u' u ∧ Points.mapOfOver φ u' = x')
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.generalizingMap_mapOfOver :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      [IsDecent X] {U : Over S} (φ : ofOver U ⟶ X) [Etale φ],
-      GeneralizingMap (Points.mapOfOver φ))

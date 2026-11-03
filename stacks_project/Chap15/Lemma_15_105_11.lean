@@ -22,5 +22,4 @@ Let `A` be a ring and let `B ⟶ C` be a map of `A`-algebras. If `A ⟶ B` and
 
 /- Lemma 15.105.11: an algebra map between weakly-etale algebras over a common base is weakly
 etale. -/
-@[stacks 092L "Lemma 15.105.11"]
-#check @Algebra.WeaklyEtale.of_tower
+

@@ -47,13 +47,6 @@ noncomputable def presentation {F : D ⥤ D'} {S : MorphismProperty D} {X : D}
     Cone (StructuredArrow.proj (S.Q.obj X) S.Q ⋙ F) :=
   IsCofiltered.IsEssentiallyConstant.cone hX.isEssentiallyConstant
 
-/-- The selected left-derived presentation is essentially constant. -/
-@[stacks 05S9 "left-derived presentation specification"]
-theorem presentation_isEssentiallyConstant
-    {F : D ⥤ D'} {S : MorphismProperty D} {X : D}
-    (hX : LeftDerived.DefinedAt F S X) :
-    hX.presentation.IsEssentiallyConstant := sorry
-
 /-- The selected stage of a source-defined left-derived presentation. -/
 @[stacks 05S9 "left-derived selected stage"]
 noncomputable def stage {F : D ⥤ D'} {S : MorphismProperty D} {X : D}
@@ -93,13 +86,6 @@ noncomputable def presentation {F : D ⥤ D'} {S : MorphismProperty D} {X : D}
     (hX : RightDerived.DefinedAt F S X) :
     Cocone (CostructuredArrow.proj S.Q (S.Q.obj X) ⋙ F) :=
   IsFiltered.IsEssentiallyConstant.cocone hX.isEssentiallyConstant
-
-/-- The selected right-derived presentation is essentially constant. -/
-@[stacks 05S9 "right-derived presentation specification"]
-theorem presentation_isEssentiallyConstant
-    {F : D ⥤ D'} {S : MorphismProperty D} {X : D}
-    (hX : RightDerived.DefinedAt F S X) :
-    hX.presentation.IsEssentiallyConstant := sorry
 
 /-- The selected stage of a source-defined right-derived presentation. -/
 @[stacks 05S9 "right-derived selected stage"]

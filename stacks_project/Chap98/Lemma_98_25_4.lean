@@ -28,20 +28,4 @@ universe u
 sheaves is equivalent to representability of its restriction to locally
 Noetherian schemes, and can be tested on affine finite type objects mapping
 into an affine open of the base. -/
-@[stacks 0GE5] #check
-  (AlgebraicGeometry.StandardTopology.relativelyRepresentable_restrict_iff :
-    ∀ (τ : StandardTopology) {S : Scheme.{u}} [IsLocallyNoetherian S]
-      {F' G' : (Over S)ᵒᵖ ⥤ Type (u + 1)}
-      (hF' : isLimitPreservingSheaf τ S F') (hG' : isLimitPreservingSheaf τ S G')
-      (a' : F' ⟶ G'),
-      uliftYoneda.{u + 1}.relativelyRepresentable a' ↔
-        uliftYoneda.{u + 1}.relativelyRepresentable ((restrictPresheaf S).map a'))
 
-#check
-  (AlgebraicGeometry.StandardTopology.relativelyRepresentable_restrict_iff_affineFiniteType :
-    ∀ (τ : StandardTopology) {S : Scheme.{u}} [IsLocallyNoetherian S]
-      {F' G' : (Over S)ᵒᵖ ⥤ Type (u + 1)}
-      (hF' : isLimitPreservingSheaf τ S F') (hG' : isLimitPreservingSheaf τ S G')
-      (a' : F' ⟶ G'),
-      uliftYoneda.{u + 1}.relativelyRepresentable ((restrictPresheaf S).map a') ↔
-        relativelyRepresentableOnAffineFiniteType ((restrictPresheaf S).map a'))

@@ -82,19 +82,6 @@ def toLeft (M : Bimodule.{x, y, w, v, u} 𝒜 𝒝) : Left.{x, y, v, u} 𝒜 whe
   decomposition := M.toRight.decomposition
   gradedSMul := M.gradedSMulLeft
 
-/-- Forgetting the right action preserves every homogeneous piece. -/
-@[simp] theorem toLeft_grading (M : Bimodule.{x, y, w, v, u} 𝒜 𝒝) (i : ι) :
-    M.toLeft.grading i = M.grading i := sorry
-
-/-- Left multiplication by homogeneous elements adds their degrees. -/
-theorem left_smul_mem (M : Bimodule.{x, y, w, v, u} 𝒜 𝒝) {i j : ι} {a : A} {x : M}
-    (ha : a ∈ 𝒜 i) (hx : x ∈ M.grading j) : M.leftAction a x ∈ M.grading (i + j) := sorry
-
-/-- Right multiplication by homogeneous elements adds their degrees. -/
-theorem right_smul_mem (M : Bimodule.{x, y, w, v, u} 𝒜 𝒝) {i j : ι} {x : M} {b : B}
-    (hx : x ∈ M.grading i) (hb : b ∈ 𝒝 j) :
-    M.rightAction x b ∈ M.grading (i + j) := sorry
-
 end Bimodule
 
 end GradedModule

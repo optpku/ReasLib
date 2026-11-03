@@ -37,28 +37,9 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
 section FilteredExactness
 
-/-- Filtered colimits of sheaves of sets commute with finite limits.
-This is the key exactness property that makes sites behave like topological spaces. -/
-theorem Sites.sheaf_filteredColimit_exact
-    {I : Type w} [SmallCategory I] [IsFiltered I]
-    -- The colimit is no longer automatic here, so require it.
-    (F : I ⥤ Sheaf J (Type w)) [HasColimit F] :
-    PreservesFiniteLimits (colimit F).val := sorry
-
-/-- Filtered colimits in sheaf categories are computed presheaf-wise (objectwise). -/
-theorem Sites.sheaf_filteredColimit_objectwise :
-    -- `PreservesFilteredColimits` is a standalone class, not a `Functor` field.
-    PreservesFilteredColimits (sheafToPresheaf J (Type w)) := sorry
-
 end FilteredExactness
 
 section LocallyPresentable
-
-/-- The sheaf category on a small site is locally presentable
-(hence both complete and cocomplete). -/
-theorem Sites.sheafCategory_locallyPresentable [HasSheafify J (Type w)]
-    [Small.{w} C] :
-    HasLimitsOfSize.{w, w} (Sheaf J (Type w)) := sorry
 
 end LocallyPresentable
 

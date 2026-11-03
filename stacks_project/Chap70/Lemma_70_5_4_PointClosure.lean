@@ -24,7 +24,3 @@ open AlgebraicGeometry AlgebraicSpace
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.PointClosure.closedSubset :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S},
-      Points X → TopologicalSpace.Closeds (Points X))

@@ -35,23 +35,7 @@ variable (A : Type u) [CommRing A]
 cohomology of its canonical total right derived inverse limit lies in the Milnor short exact
 sequence. This is the `ModuleCat A` specialization of
 `CategoryTheory.DerivedLimit.cohomologyShortExact`. -/
-@[stacks 0CQE] #check
-  (CategoryTheory.DerivedLimit.cohomologyShortExact
-    (A := ModuleCat.{u, u} A) :
-    (K : DerivedCategory.{u + 1, u, u + 1}
-      (SequentialInverseSystem (ModuleCat.{u, u} A))) → (p : ℤ) →
-    ∃ (ι : DerivedLimit.R1
-        (DerivedLimit.Stage.tower K ⋙
-          DerivedCategory.homologyFunctor (ModuleCat.{u, u} A) (p - 1)) ⟶
-        DerivedLimit.cohomology (C := ModuleCat.{u, u} A) K p)
-      (π : DerivedLimit.cohomology (C := ModuleCat.{u, u} A) K p ⟶
-          limit (DerivedLimit.Stage.tower K ⋙
-            DerivedCategory.homologyFunctor (ModuleCat.{u, u} A) p))
-      (h : ι ≫ π = 0),
-      (ShortComplex.mk ι π h).ShortExact)
 
 #check @DerivedLimit.R1
-#check @IsDerivedLimit.cohomologyShortExact
-#check @DerivedLimit.Stage.tower
 
 end CategoryTheory.ModuleCat

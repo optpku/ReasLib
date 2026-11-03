@@ -115,42 +115,6 @@ noncomputable def ofPullback
   pullbackAlgebra := pullbackAlgebra
   pullbackData := pullbackData
 
-/-- The canonical coherent twist algebra built from the Serre twisting sheaves. -/
-noncomputable def canonical
-    {A : Type u} [CommRing A] (calA : Nat → Submodule ℤ A) [GradedAlgebra calA] :
-    ProjTwistAlgebra calA := by
-  let algebra := Proj.AssociatedModule.CanonicalAlgebra.algebra calA
-  let pullbackAlgebra : ∀ {X : Scheme.{u}} (_ : X ⟶ Proj calA),
-      SheafOfModules.RingedSite.GradedAlgebraSheaf.{u, u} X.sheaf Int :=
-    fun {X} r ↦ Scheme.Modules.GradedAlgebra.pullback r algebra
-  let sectionMap : ∀ d : Nat,
-      AddCommGrpCat.of (calA d) ⟶ globalSections (algebra.obj d) :=
-    fun d ↦ AddCommGrpCat.ofHom
-      { toFun := fun a ↦
-          Proj.AssociatedModule.degreeZeroToGlobalSections calA
-            (GradedModule.shiftGrading
-              (DirectSum.Decomposition.natToIntGrading calA) (d : Int))
-            ⟨a, by simpa⟩
-        map_zero' := by sorry
-        map_add' := by sorry }
-  exact
-    { algebra := algebra
-      isQuasicoherent := by
-        intro d
-        exact Proj.AssociatedModule.CanonicalAlgebra.algebra_isQuasicoherent calA d
-      twist_zero := (asIso (Proj.AssociatedModule.CanonicalAlgebra.unitHom calA)).symm
-      twist_zero_one := by sorry
-      sectionMap := sectionMap
-      sectionMap_one := by sorry
-      sectionMap_mul := by sorry
-      pullbackAlgebra := pullbackAlgebra
-      pullbackData := fun {X} r ↦
-        { degreeIso := fun d ↦ Iso.refl _
-          pullbackOne := Scheme.Modules.GradedAlgebra.pullbackOne r algebra
-          pullbackMul := Scheme.Modules.GradedAlgebra.pullbackMul r algebra
-          map_one := by sorry
-          map_mul := by sorry } }
-
 /-- The actual integral twist family underlying a coherent twist algebra. -/
 abbrev actualTwist (P : ProjTwistAlgebra calA) : Int -> (Proj calA).Modules :=
   P.algebra.obj
@@ -180,21 +144,6 @@ noncomputable def actualMul (P : ProjTwistAlgebra calA)
     projTwistPullbackSection P.actualTwist r (a + b) U :=
   (P.pullbackData r).pullbackMul U a b
     x y
-
-/-- Transport to the coherent pullback model identifies the chosen unit and multiplication with
-the graded algebra operations. -/
-theorem spec (P : ProjTwistAlgebra calA) :
-    (forall d : Int, (P.actualTwist d).IsQuasicoherent) /\
-    (forall {X : Scheme.{u}} (r : X ⟶ Proj calA) (U : (X.Opens)ᵒᵖ),
-      (((P.pullbackIso r 0).hom.val.app U).hom) (P.actualOne r U) =
-        (P.pullbackAlgebra r).one U) /\
-    forall {X : Scheme.{u}} (r : X ⟶ Proj calA) (U : (X.Opens)ᵒᵖ) (a b : Int)
-      (x : projTwistPullbackSection P.actualTwist r a U)
-      (y : projTwistPullbackSection P.actualTwist r b U),
-      (((P.pullbackIso r (a + b)).hom.val.app U).hom) (P.actualMul r U a b x y) =
-        (P.pullbackAlgebra r).mul U a b
-          ((((P.pullbackIso r a).hom.val.app U).hom) x)
-          ((((P.pullbackIso r b).hom.val.app U).hom) y) := sorry
 
 end ProjTwistAlgebra
 
@@ -343,15 +292,6 @@ noncomputable def ofTwistAlgebra
 abbrev actualTwist (P : ProjTwistPresentation calA) : Int -> (Proj calA).Modules :=
   P.twistAlgebra.actualTwist
 
-/-- The tensor twist of a module by an actual integral twist from `P`. -/
-abbrev tensorTwist (P : ProjTwistPresentation calA) (F : (Proj calA).Modules) (d : Int) :
-    (Proj calA).Modules :=
-  tensorObj F (P.actualTwist d)
-
-/-- The defining tensor expression for `ProjTwistPresentation.tensorTwist`. -/
-theorem tensorTwist_def (P : ProjTwistPresentation calA) (F : (Proj calA).Modules) (d : Int) :
-    P.tensorTwist F d = tensorObj F (P.actualTwist d) := sorry
-
 /-- The canonical section map recorded by a chosen actual-twist presentation. -/
 abbrev actualSectionMap (P : ProjTwistPresentation calA) :
     forall d : Nat, AddCommGrpCat.of (calA d) ⟶ globalSections (P.actualTwist d) :=
@@ -370,30 +310,6 @@ abbrev actualMul (P : ProjTwistPresentation calA) :
         projTwistPullbackSection P.actualTwist r b U ->
           projTwistPullbackSection P.actualTwist r (a + b) U :=
   P.twistAlgebra.actualMul
-
-/-- The universal comparison preserves sections, the degree-zero unit, and graded
-multiplication for one coherent target twist algebra. -/
-theorem spec (P : ProjTwistPresentation calA)
-    {B : Type u} {tau : Type u} [CommRing B] [SetLike tau B] [AddSubgroupClass tau B]
-    {calB : Nat -> tau} [GradedRing calB] (target : ProjTwistAlgebra calB)
-    (psi : calA →+*ᵍ calB) :
-    (forall d : Nat,
-      P.actualSectionMap d ≫ globalSectionsPullback (projMapMap psi) (P.actualTwist d) ≫
-          globalSectionsMap (P.presentationMap target psi d) =
-        AddCommGrpCat.ofHom (psi.gradedAddHom d) ≫ target.actualSectionMap d ≫
-          globalSectionsPullback (projMapDomain psi).ι (target.actualTwist d)) /\
-    (forall U : ((projMapDomain psi).toScheme.Opens)ᵒᵖ,
-      (((P.presentationMap target psi 0).val.app U).hom)
-          (P.actualOne (projMapMap psi) U) =
-        target.actualOne (projMapDomain psi).ι U) /\
-    forall (U : ((projMapDomain psi).toScheme.Opens)ᵒᵖ) (a b : Int)
-      (x : projTwistPullbackSection P.actualTwist (projMapMap psi) a U)
-      (y : projTwistPullbackSection P.actualTwist (projMapMap psi) b U),
-      (((P.presentationMap target psi (a + b)).val.app U).hom)
-          (P.actualMul (projMapMap psi) U a b x y) =
-        target.actualMul (projMapDomain psi).ι U a b
-          ((((P.presentationMap target psi a).val.app U).hom) x)
-          ((((P.presentationMap target psi b).val.app U).hom) y) := sorry
 
 end ProjTwistPresentation
 

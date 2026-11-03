@@ -23,4 +23,4 @@ construction used to prove it.
 
 /- Lemma 10.77.6 (0D47): a finite projective `R ⧸ I`-module lifts across a locally nilpotent
 ideal of a commutative ring to a finite projective `R`-module. -/
-@[stacks 0D47] #check @Module.Projective.exists_finite_lift_of_isLocallyNilpotent
+

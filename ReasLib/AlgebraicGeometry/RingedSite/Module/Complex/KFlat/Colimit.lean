@@ -37,14 +37,6 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪 : Sheaf J CommRingCat.{max u v}}
 
-/-- Lemma 21.17.9: the sequential colimit of K-flat cochain complexes of modules on a ringed
-site is K-flat. -/
-@[stacks 06YR]
-theorem sequentialColimit
-    (F : ℕ ⥤ CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ)
-    (hF : ∀ i, (F.obj i).IsKFlat) :
-    (colimit F).IsKFlat := sorry
-
 end
 
 end SheafOfModules.RingedSite.CochainComplex.IsKFlat

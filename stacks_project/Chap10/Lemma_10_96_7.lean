@@ -21,10 +21,7 @@ The reusable finite-generator statements are owned by
 
 /- Lemma 10.96.7 (1): precompleteness for each principal generator implies
 precompleteness for the finitely generated ideal. -/
-@[stacks 090S "(1)"]
-#check @IsPrecomplete.of_span_eq_of_generatorwise
 
 /- Lemma 10.96.7 (2): generatorwise surjectivity of the completion maps implies
 surjectivity for the finitely generated ideal. -/
-@[stacks 090S "(2)"]
-#check @AdicCompletion.surjective_of_span_eq_of_generatorwise
+

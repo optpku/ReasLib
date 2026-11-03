@@ -32,17 +32,4 @@ variable {I : Type wI} [Category I]
 variable {κ : Cardinal.{wκ}} [Fact κ.IsRegular] [IsCardinalFiltered I κ]
 variable [HasWeakSheafify K.toGrothendieck (Type (max u v z))]
 
-/-- A cardinal-filtered colimit of `Type`-valued sheaves is computed objectwise when every
-covering presieve has raw arrow type of cardinality `< κ`.  The generating-family formulation is
-available through `Precoverage.hasCardinalLTGeneratingFamilies_iff`; the two colimit assumptions
-for sheaves and sections, together with the underlying presheaf colimit, are exactly the data
-needed by the comparison construction. -/
-theorem isIso_of_cardinalFiltered
-    (F : I ⥤ Sheaf K.toGrothendieck (Type (max u v z))) (U : C)
-    [HasColimit F]
-    [HasColimit (F ⋙ (sheafSections K.toGrothendieck (Type (max u v z))).obj (op U))]
-    [HasColimit (F ⋙ sheafToPresheaf K.toGrothendieck (Type (max u v z)))]
-    (hK : K.hasCardinalLTCoveringPresieves κ) :
-    IsIso (comparison F U) := sorry
-
 end CategoryTheory.Sites.FilteredColimitSections

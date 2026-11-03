@@ -81,32 +81,4 @@ noncomputable def toBaseChange
           simp only [Category.assoc, FieldExtension.specMap,
             Scheme.AffineBaseChange.specMap_comp])
 
-/-- The comparison `Z_{K'} ⟶ X_K` projects to `X` as the composite through `Z` and `X_{k'}`. -/
-theorem toBaseChange_comp_toSource
-    {k k' : Type u} (K K' : Type u)
-    [Field k] [Field k'] [Field K] [Field K']
-    [Algebra k k'] [Algebra k K] [Algebra k' K'] [Algebra K K']
-    [Algebra k K'] [IsScalarTower k k' K'] [IsScalarTower k K K']
-    (X : SchemeOverField k)
-    (Z : Scheme.FiniteEtale (FieldExtension.Over.baseChange k k' X).left) :
-    toBaseChange K K' X Z ≫ FieldExtension.toSource k K X.hom =
-      FieldExtension.toSource k' K'
-          (Z.hom ≫ (FieldExtension.Over.baseChange k k' X).hom) ≫
-        Z.hom ≫ FieldExtension.toSource k k' X.hom :=
-  sorry
-
-/-- The comparison `Z_{K'} ⟶ X_K` projects to `Spec K` as `Z_{K'} ⟶ Spec K' ⟶ Spec K`. -/
-theorem toBaseChange_comp_toBase
-    {k k' : Type u} (K K' : Type u)
-    [Field k] [Field k'] [Field K] [Field K']
-    [Algebra k k'] [Algebra k K] [Algebra k' K'] [Algebra K K']
-    [Algebra k K'] [IsScalarTower k k' K'] [IsScalarTower k K K']
-    (X : SchemeOverField k)
-    (Z : Scheme.FiniteEtale (FieldExtension.Over.baseChange k k' X).left) :
-    toBaseChange K K' X Z ≫ FieldExtension.toBase k K X.hom =
-      FieldExtension.toBase k' K'
-          (Z.hom ≫ (FieldExtension.Over.baseChange k k' X).hom) ≫
-        FieldExtension.specMap K K' :=
-  sorry
-
 end AlgebraicGeometry.Scheme.FiniteEtale

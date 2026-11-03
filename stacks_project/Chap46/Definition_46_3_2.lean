@@ -20,14 +20,7 @@ variable {A : CommRingCat.{u}}
 
 /- Definition 46.3.2 (1): a module-valued functor is adequate when it has a kernel
 presentation by a morphism of `A`-modules. -/
-@[stacks 06UT] #check
-  (ModuleValuedFunctor.Adequate (A := A) :
-    (ModuleCat.{u} A ⥤ ModuleValuedFunctor.{u, v} A) →
-      ModuleValuedFunctor.{u, v} A → Prop)
 
 /- Definition 46.3.2 (2): a module-valued functor is linearly adequate when its kernel
 presentation uses finite free powers of `A`. -/
-@[stacks 06UT] #check
-  (ModuleValuedFunctor.LinearlyAdequate (A := A) :
-    (ModuleCat.{u} A ⥤ ModuleValuedFunctor.{u, v} A) →
-      ModuleValuedFunctor.{u, v} A → Prop)
+

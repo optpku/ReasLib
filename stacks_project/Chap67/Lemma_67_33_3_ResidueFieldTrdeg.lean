@@ -14,6 +14,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.residueFieldTrdegAt :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    [LocallyOfFiniteType f] → Points X → ℕ)

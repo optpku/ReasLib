@@ -17,8 +17,4 @@ universe u
 A DM, locally Noetherian, reduced algebraic stack whose space of points is a
 singleton admits a surjective étale morphism from the spectrum of a field.
 -/
-@[stacks 06N0] #check
-  (AlgebraicGeometry.AlgebraicStack.existsSurjectiveEtaleSpecField_of_isDM :
-    ∀ {S : Scheme.{u}} (Z : GroupoidsOver S) [AlgebraicStack Z] [IsDM Z]
-      [IsLocallyNoetherian Z] [IsReduced Z] [Nonempty (Points Z)]
-      [Subsingleton (Points Z)], existsSurjectiveEtaleSpecField Z)
+

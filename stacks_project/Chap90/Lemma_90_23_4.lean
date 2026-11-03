@@ -33,22 +33,5 @@ namespace CategoryTheory.GroupoidInFunctors
 smooth; the source morphism `s : R ⟶ U` is smooth; the target morphism
 `t : R ⟶ U` is smooth; and the quotient morphism `quotientMorphism G` is
 smooth. -/
-@[stacks 06KL]
-#check (CategoryTheory.GroupoidInFunctors.isSmooth_tfae :
-    ∀ G : GroupoidInFunctors.{u + 1, u, v} (ArtinianLocalAlgCat Λ k),
-      List.TFAE [IsSmooth G.s G.t, NatTrans.IsSmooth G.s, NatTrans.IsSmooth G.t,
-        BasedFunctor.IsSmooth (quotientMorphism G)])
-
-#check (CategoryTheory.GroupoidInFunctors.isSmooth_iff_source :
-    ∀ G : GroupoidInFunctors.{u + 1, u, v} (ArtinianLocalAlgCat Λ k),
-      IsSmooth G.s G.t ↔ NatTrans.IsSmooth G.s)
-
-#check (CategoryTheory.GroupoidInFunctors.isSmooth_iff_target :
-    ∀ G : GroupoidInFunctors.{u + 1, u, v} (ArtinianLocalAlgCat Λ k),
-      IsSmooth G.s G.t ↔ NatTrans.IsSmooth G.t)
-
-#check (CategoryTheory.GroupoidInFunctors.isSmooth_iff_quotientMorphism :
-    ∀ G : GroupoidInFunctors.{u + 1, u, v} (ArtinianLocalAlgCat Λ k),
-      IsSmooth G.s G.t ↔ BasedFunctor.IsSmooth (quotientMorphism G))
 
 end CategoryTheory.GroupoidInFunctors

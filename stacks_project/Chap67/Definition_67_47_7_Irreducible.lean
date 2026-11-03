@@ -12,5 +12,3 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Irreducible
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.IsIrreducible :
-  {S : AlgebraicGeometry.Scheme.{u}} → AlgebraicGeometry.AlgebraicSpace S → Prop)

@@ -34,12 +34,6 @@ namespace Functor.IsFibered.InGroupoids
 variable {C : Type uC} {S : Type uS}
 variable [Category.{vC} C] [Category.{vS} S]
 
-/-- Lemma 8.10.4 (tag 0CN0): if `p` is fibred in groupoids, postcomposition with `p` induces an
-equivalence from the slice category `S/x` to the slice category `C/p(x)`. -/
-@[stacks 0CN0]
-theorem overPost.isEquivalence (p : S ⥤ C) [Functor.IsFibered.InGroupoids p] (x : S) :
-    (Over.post p : Over x ⥤ Over (p.obj x)).IsEquivalence := sorry
-
 end Functor.IsFibered.InGroupoids
 
 end CategoryTheory

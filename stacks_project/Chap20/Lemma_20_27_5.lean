@@ -31,14 +31,6 @@ cochain-representative specialization of the reusable comparison square.
 
 variable (K M : CochainComplex (Modules Y) ℤ)
 
-@[stacks 0FP0 "Lemma 20.27.5: pullback--tensor comparison on cochain representatives"]
-#check ModuleDerived.Pullback.existsTensorIso_commSq f
-  ((HomotopyCategory.quotient (Modules Y) (up ℤ)).obj K) (DerivedCategory.Q.obj M)
-
-#check @ModuleDerived.Pullback.existsTensorIso_commSq
-#check @ModuleDerived.Pullback.sourceCounit
-#check @ModuleDerived.Pullback.targetCounit
-
 end AlgebraicGeometry.RingedSpace
 
 end

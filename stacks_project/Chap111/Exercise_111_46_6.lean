@@ -33,19 +33,5 @@ smooth projective curve over `k`, and let `r ≥ s` be natural numbers. There is
 natural closed subset `Z ⊂ X^r × X^s` whose closed points
 `(x 1, …, x r, y 1, …, y s)` are exactly those for which the divisor
 `x 1 + ⋯ + x r - y 1 - ⋯ - y s` is linearly equivalent to an effective divisor. -/
-@[stacks 0EGE] #check (AlgebraicGeometry.Curve.exists_differenceEffectiveLocus :
-  ∀ {k : Type u} [Field k] [IsAlgClosed k]
-    (X : SchemeOverField k) [Curve X] [Projective X.hom] [Smooth X.hom]
-    (r s : ℕ) (hs : s ≤ r),
-    ∃ Z : (tensorPower X r ⊗ tensorPower X s).left.IdealSheafData,
-      ∀ {x : Fin r → X.left} (hx : ∀ i, x i ∈ closedPoints X.left)
-        {y : Fin s → X.left} (hy : ∀ j, y j ∈ closedPoints X.left)
-        {z : (tensorPower X r ⊗ tensorPower X s).left}
-        (hz : z ∈ closedPoints (tensorPower X r ⊗ tensorPower X s).left),
-        (∀ i, (fst (tensorPower X r) (tensorPower X s) ≫ coord X r i).left.base z = x i) →
-          (∀ j, (snd (tensorPower X r) (tensorPower X s) ≫ coord X s j).left.base z = y j) →
-            (z ∈ Z.support ↔
-              differenceLinearlyEquivalentToEffective
-                (pointSumDivisor X x hx) (pointSumDivisor X y hy)))
 
 end AlgebraicGeometry.Curve

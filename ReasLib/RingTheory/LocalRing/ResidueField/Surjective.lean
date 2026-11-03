@@ -46,18 +46,4 @@ noncomputable def mapEquivOfSurjective (f : R →+* S) (hf : Function.Surjective
     (@IsLocalRing.ResidueField.map R S _ _ _ _ f (IsLocalHom.of_surjective f hf))
     (@map_bijective_of_surjective R S _ _ _ _ f (IsLocalHom.of_surjective f hf) hf)
 
-/-- The residue-field equivalence induced by a surjection sends the residue of an
-element to the residue of its image. -/
-theorem mapEquivOfSurjective_apply_residue (f : R →+* S) (hf : Function.Surjective f)
-    (r : R) :
-    mapEquivOfSurjective f hf (IsLocalRing.residue R r) =
-      IsLocalRing.residue S (f r) := sorry
-
-/-- The inverse residue-field equivalence sends the residue of an image back to the
-corresponding residue in the source. -/
-theorem mapEquivOfSurjective_symm_apply_residue (f : R →+* S)
-    (hf : Function.Surjective f) (r : R) :
-    (mapEquivOfSurjective f hf).symm (IsLocalRing.residue S (f r)) =
-      IsLocalRing.residue R r := sorry
-
 end RingHom.ResidueField

@@ -90,63 +90,6 @@ def coveringMapFunctor {f : U ⟶ X} {g : V ⟶ Y} {h : V ⟶ U} {e : Y ⟶ X}
       exact (toFunctor h).map_comp _ _
     · exact (toFunctor e).map_comp _ _
 
-/-- The 1-morphism `V_n ⟶ U_n` induced by a 2-commutative square. -/
-def coveringMap {f : U ⟶ X} {g : V ⟶ Y} {h : V ⟶ U} {e : Y ⟶ X}
-    (t : h ≫ f ≅ g ≫ e) (n : SimplexCategory) :
-    covering g n ⟶ covering f n :=
-  ofBasedFunctor
-    { toFunctor := coveringMapFunctor t n
-      w := by
-        change apexFunctor g n ⋙ (toFunctor e ⋙ X.p) = apexFunctor g n ⋙ Y.p
-        rw [comm e] }
-
-/-- If `h` and `e` are equivalences, then `V_n ⟶ U_n` is an equivalence. -/
-instance coveringMap_isEquivalence {f : U ⟶ X} {g : V ⟶ Y} {h : V ⟶ U} {e : Y ⟶ X}
-    (t : h ≫ f ≅ g ≫ e) (n : SimplexCategory)
-    [hh : BasedFunctor.IsEquivalence (toBasedFunctor h)]
-    [he : BasedFunctor.IsEquivalence (toBasedFunctor e)] :
-    BasedFunctor.IsEquivalence (toBasedFunctor (coveringMap t n)) := sorry
-
-/-- The cosimplicial comparison induced by a 2-commutative square. -/
-def cosimplicialMap {f : U ⟶ X} {g : V ⟶ Y} {h : V ⟶ U} {e : Y ⟶ X}
-    (t : h ≫ f ≅ g ≫ e) (F : X.totalᵒᵖ ⥤ AddCommGrpCat.{wA}) :
-    cosimplicial f F ⟶ cosimplicial g (inverseImage e F) where
-  app n := globalSectionsMap (coveringMapFunctor t n) ((apexFunctor f n).op ⋙ F)
-  naturality := by
-    intro m n φ
-    ext s
-    rfl
-
-/-- The morphism of Čech complexes induced by a 2-commutative square of categories
-fibred in groupoids. -/
-def map {f : U ⟶ X} {g : V ⟶ Y} {h : V ⟶ U} {e : Y ⟶ X}
-    (t : h ≫ f ≅ g ≫ e) (F : X.totalᵒᵖ ⥤ AddCommGrpCat.{wA}) :
-    complex f F ⟶ complex g (inverseImage e F) :=
-  (alternatingCofaceMapComplex _).map (cosimplicialMap t F)
-
-/-- Degree `n` of `Cech.map` is pullback of global sections along `V_n ⟶ U_n`. -/
-theorem map_app {f : U ⟶ X} {g : V ⟶ Y} {h : V ⟶ U} {e : Y ⟶ X}
-    (t : h ≫ f ≅ g ≫ e) (F : X.totalᵒᵖ ⥤ AddCommGrpCat.{wA}) (n : ℕ) :
-    (map t F).f n =
-      globalSectionsMap (coveringMapFunctor t ⦋n⦌) ((apexFunctor f ⦋n⦌).op ⋙ F) := rfl
-
-/-- If `h` and `e` are equivalences, the Čech comparison is an isomorphism. -/
-instance map_isIso {f : U ⟶ X} {g : V ⟶ Y} {h : V ⟶ U} {e : Y ⟶ X}
-    (t : h ≫ f ≅ g ≫ e) (F : X.totalᵒᵖ ⥤ AddCommGrpCat.{wA})
-    [hh : BasedFunctor.IsEquivalence (toBasedFunctor h)]
-    [he : BasedFunctor.IsEquivalence (toBasedFunctor e)] :
-    IsIso (map t F) := by
-  haveI : ∀ n, IsIso ((map t F).f n) := by
-    intro n
-    haveI : (coveringMapFunctor t ⦋n⦌).IsEquivalence := by
-      obtain ⟨q⟩ := (coveringMap_isEquivalence t ⦋n⦌).nonempty
-      exact Functor.IsEquivalence.mk' q.inverse.toFunctor
-        (BasedNatIso.toNatIso q.unitIso) (BasedNatIso.toNatIso q.counitIso)
-    apply (ConcreteCategory.isIso_iff_bijective _).mpr
-    exact (coveringMapFunctor t ⦋n⦌).op.bijective_sectionsPrecomp
-      (((apexFunctor f ⦋n⦌).op ⋙ F) ⋙ forget AddCommGrpCat)
-  exact HomologicalComplex.Hom.isIso_of_components (map t F)
-
 /-- Reindexing of covering simplices along a 2-isomorphism of 1-morphisms. -/
 def twoIsoReindex {f f' : U ⟶ X} (t : f ≅ f') (n : SimplexCategory) :
     Simplex.Obj f' n ⥤ Simplex.Obj f n := by
@@ -188,46 +131,5 @@ theorem twoIsoReindex_sections_cancel {f f' : U ⟶ X} (t : f ≅ f')
   change (F.map (𝟙 P.apex).op) (s.val (Opposite.op P)) = _ at hs
   simp only [op_id, Functor.map_id, ConcreteCategory.id_apply] at hs
   exact hs.symm
-
-/-- Degreewise isomorphism of Čech terms induced by a 2-isomorphism of 1-morphisms. -/
-def isoOfTwoIsoX {f f' : U ⟶ X} (t : f ≅ f') (F : X.totalᵒᵖ ⥤ AddCommGrpCat.{wA})
-    (n : ℕ) : (complex f F).X n ≅ (complex f' F).X n := by
-  refine {
-    hom := globalSectionsMap (twoIsoReindex t ⦋n⦌) ((apexFunctor f ⦋n⦌).op ⋙ F)
-    inv := globalSectionsMap (twoIsoReindex t.symm ⦋n⦌) ((apexFunctor f' ⦋n⦌).op ⋙ F)
-    hom_inv_id := ?_
-    inv_hom_id := ?_
-  }
-  · apply AddCommGrpCat.ext
-    intro s
-    apply Subtype.ext
-    funext P
-    exact twoIsoReindex_sections_cancel t ⦋n⦌ F s P.unop
-  · apply AddCommGrpCat.ext
-    intro s
-    apply Subtype.ext
-    funext P
-    exact twoIsoReindex_sections_cancel t.symm ⦋n⦌ F s P.unop
-
-/-- If `f, f' : U ⟶ X` are 2-isomorphic, the associated Čech complexes are
-canonically isomorphic. -/
-def isoOfTwoIso {f f' : U ⟶ X} (t : f ≅ f') (F : X.totalᵒᵖ ⥤ AddCommGrpCat.{wA}) :
-    complex f F ≅ complex f' F :=
-  HomologicalComplex.Hom.isoOfComponents (fun n ↦ isoOfTwoIsoX t F n) (by
-    let τ : cosimplicial f F ⟶ cosimplicial f' F :=
-      { app n := globalSectionsMap (twoIsoReindex t n) ((apexFunctor f n).op ⋙ F)
-        naturality := by
-          intro m n φ
-          ext s
-          rfl }
-    intro i j hij
-    exact ((alternatingCofaceMapComplex _).map τ).comm i j)
-
-/-- The forward component of the two-isomorphism comparison is pullback along
-its explicit reindexing of covering simplices. -/
-theorem isoOfTwoIso_hom_app {f f' : U ⟶ X} (t : f ≅ f')
-    (F : X.totalᵒᵖ ⥤ AddCommGrpCat.{wA}) (n : ℕ) :
-    (isoOfTwoIso t F).hom.f n =
-      globalSectionsMap (twoIsoReindex t ⦋n⦌) ((apexFunctor f ⦋n⦌).op ⋙ F) := rfl
 
 end CategoryTheory.FiberedCategoryOver.Groupoids.Cech

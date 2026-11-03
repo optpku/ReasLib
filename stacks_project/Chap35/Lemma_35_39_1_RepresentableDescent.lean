@@ -31,8 +31,5 @@ variable {S : C} {I : Type (max u v)} {X : I → C} (p : ∀ i, X i ⟶ S)
 
 /- The explicit gluing functor sends slice descent data to sheaves locally representable
 along the covering family. -/
-#check (glue J p :
-  (hcover : Sieve.ofArrows X p ∈ J S) →
-    Over.pseudofunctor.DescentData p ⥤ LocallyRepresentableAlong J p)
 
 end CategoryTheory.GrothendieckTopology.RepresentableDescent

@@ -27,15 +27,6 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.MeromorphicSection
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
-variable [IsLocallyNoetherian X] [IsIntegral X]
-
-/-- The henselian order of a tensor of regular meromorphic sections along a prime
-divisor is the sum of their orders, independently of the local generators. -/
-theorem ord_tensor {L N : X.Modules} [isInvertibleObject L] [isInvertibleObject N]
-    (s : meromorphicSections X L) (t : meromorphicSections X N)
-    (hs : IsRegularMeromorphicSection X L s)
-    (ht : IsRegularMeromorphicSection X N t) (Z : PrimeDivisor X) :
-    ord (meromorphicSectionTensor s t) (isRegularMeromorphicSection_tensor s t hs ht) Z =
-      ord s hs Z + ord t ht Z := sorry
+variable [IsLocallyNoetherian X] 
 
 end AlgebraicGeometry.AlgebraicSpace.MeromorphicSection

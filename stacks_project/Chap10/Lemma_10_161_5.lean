@@ -22,5 +22,4 @@ This source file recalls the textbook formulation; the reusable declaration is
 
 -- Lemma 10.161.5, tag `032I`: an injective quasi-finite extension of a Noetherian `N-2`
 -- domain is `N-2`.
-@[stacks 032I]
-#check @IsN2Ring.of_quasiFinite
+

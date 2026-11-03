@@ -23,7 +23,4 @@ universe u
 
 /- Lemma 98.25.2: restriction to locally Noetherian schemes over a locally
 Noetherian base is an equivalence for each of the five standard topologies. -/
-@[stacks 0GE3] #check
-  (AlgebraicGeometry.StandardTopology.restrictLimitPreservingSheaf_isEquivalence :
-    ∀ (τ : StandardTopology) (S : Scheme.{u}) [IsLocallyNoetherian S],
-      (AlgebraicGeometry.StandardTopology.restrictLimitPreservingSheaf τ S).IsEquivalence)
+

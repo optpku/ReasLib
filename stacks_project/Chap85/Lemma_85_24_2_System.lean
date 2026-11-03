@@ -21,7 +21,3 @@ open CategoryTheory RingedSite
 
 universe u v w uB vB
 
-#check (RingedSite.ModuleDerived.LocallyGiven.negativeSelfExt :
-  ∀ {X : RingedSite.{u, v, w}} {B : Type uB} [Category.{vB} B],
-    (h_le : UnivLE.{max u v, w}) →
-    @RingedSite.ModuleDerived.LocallyGiven.{u, v, w, w, uB, vB} h_le X B inferInstance → Prop)

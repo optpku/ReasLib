@@ -57,14 +57,6 @@ instance of_indiscreteTopology (R : Type u) [CommRing R] :
 noncomputable abbrev ringCatSheaf (R : Type u) [CommRing R] :=
   RingedSpace.ringCatSheaf (of R)
 
-/-- The structure ring on the top open of `RingedPoint.of R` is `R`. -/
-theorem ringCatSheaf_obj_top (R : Type u) [CommRing R] :
-    (ringCatSheaf R).obj.obj (op (⊤ : Opens carrier)) = RingCat.of R := sorry
-
-/-- The commutative-ring-valued structure sheaf on the top open of `RingedPoint.of R` is `R`. -/
-theorem presheaf_obj_top (R : Type u) [CommRing R] :
-    (of R).presheaf.obj (op (⊤ : Opens carrier)) = CommRingCat.of R := sorry
-
 /-- The canonical identification of the top-open structure ring with the coefficient ring. -/
 noncomputable def topRingIso (R : Type u) [CommRing R] :
     (ringCatSheaf R).obj.obj (op (⊤ : Opens carrier)) ≅ RingCat.of R :=
@@ -116,36 +108,5 @@ noncomputable def structureMapTop {X : RingedSpace.{u}} {R : Type u} [CommRing R
     (of R).presheaf.obj (op (⊤ : Opens carrier)) ⟶
       ((baseMap X) _* X.presheaf).obj (op ⊤) :=
   (topCommRingIso R).hom ≫ CommRingCat.ofHom alpha ≫ (pushforwardTopIso X).inv
-
-/-- The structure-sheaf morphism underlying the map to a ringed point classified by a map into
-global sections. -/
-@[stacks 01BH "structure map to a ringed point"]
-noncomputable def structureMap {X : RingedSpace.{u}} {R : Type u} [CommRing R]
-    (alpha : R →+* X.presheaf.obj (op ⊤)) :
-    (of R).presheaf ⟶ (baseMap X) _* X.presheaf :=
-  (TopCat.Sheaf.Indiscrete.homOfTop (structureSheaf R)
-    ((TopCat.Sheaf.pushforward CommRingCat (baseMap X)).obj X.sheaf)
-    (structureMapTop alpha)).hom
-
-/-- The morphism `X ⟶ RingedPoint.of R` classified by
-`alpha : R →+* Γ(X, O_X)`. -/
-@[stacks 01BH "morphism classified by a map to global sections"]
-noncomputable def fromGlobalSections {X : RingedSpace.{u}} {R : Type u} [CommRing R]
-    (alpha : R →+* X.presheaf.obj (op ⊤)) : X ⟶ of R :=
-  InducedCategory.homMk
-    { base := baseMap X
-      c := structureMap alpha }
-
-/-- The underlying continuous map of `fromGlobalSections alpha` is the unique map to the point. -/
-@[simp]
-theorem fromGlobalSections_base {X : RingedSpace.{u}} {R : Type u} [CommRing R]
-    (alpha : R →+* X.presheaf.obj (op ⊤)) :
-    (fromGlobalSections alpha).hom.base = baseMap X := sorry
-
-/-- The structure map of `fromGlobalSections alpha` on the top open is `alpha`. -/
-@[simp]
-theorem fromGlobalSections_app_top {X : RingedSpace.{u}} {R : Type u} [CommRing R]
-    (alpha : R →+* X.presheaf.obj (op ⊤)) :
-    (fromGlobalSections alpha).hom.c.app (op ⊤) = structureMapTop alpha := sorry
 
 end AlgebraicGeometry.RingedPoint

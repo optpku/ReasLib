@@ -29,11 +29,4 @@ namespace AlgebraicGeometry.FieldExtension
 variable {k k' : Type u} [Field k] [Field k'] [Algebra k k']
 variable {X : Scheme.{u}}
 
-/-- Extending the base field preserves a topological Krull dimension bound of one for schemes
-locally of finite type over the original field. -/
-theorem topologicalKrullDim_baseChange_le_one
-    (f : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType f]
-    (hdim : topologicalKrullDim X ≤ 1) :
-    topologicalKrullDim (baseChange k k' f) ≤ 1 := sorry
-
 end AlgebraicGeometry.FieldExtension

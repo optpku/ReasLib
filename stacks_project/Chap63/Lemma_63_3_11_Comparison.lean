@@ -59,32 +59,6 @@ variable [IsSeparated f] [LocallyOfFiniteType f]
       (abelianPullbackAlong (pullback.snd ybar.hom f) F).obj.obj
         (op (globalEtale (pullback ybar.hom f))))
 
-#check (AlgebraicGeometry.Scheme.Etale.etaleAbelianPushforwardStalkToGeometricFiberSections f ybar :
-  ∀ (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}),
-    ((toSmallEtalePoint ybar).sheafFiber : _ ⥤ AddCommGrpCat.{u}).obj ((etaleAbelianPushforward f).obj F) ⟶
-      (abelianPullbackAlong (pullback.snd ybar.hom f) F).obj.obj
-        (op (globalEtale (pullback ybar.hom f))))
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleLowerShriekStalkToCompactSupport f ybar :
-  ∀ (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}),
-    ((toSmallEtalePoint ybar).sheafFiber : _ ⥤ AddCommGrpCat.{u}).obj ((etaleLowerShriek f).obj F) ⟶
-      AddCommGrpCat.of
-        (globalSectionsCompactSupportSubgroup (geometricFiberOverField f ybar)
-          (abelianPullbackAlong (pullback.snd ybar.hom f) F)))
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleLowerShriekStalkToCompactSupport_comp f ybar :
-  ∀ (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}),
-    etaleLowerShriekStalkToCompactSupport f ybar F ≫
-        AddCommGrpCat.ofHom
-          (globalSectionsCompactSupportSubgroup (geometricFiberOverField f ybar)
-            (abelianPullbackAlong (pullback.snd ybar.hom f) F)).subtype =
-      ((toSmallEtalePoint ybar).sheafFiber : _ ⥤ AddCommGrpCat.{u}).map ((etaleLowerShriekι f).app F) ≫
-        etaleAbelianPushforwardStalkToGeometricFiberSections f ybar F)
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleLowerShriekStalkToCompactSupport_isIso f ybar :
-  ∀ (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}),
-    IsIso (etaleLowerShriekStalkToCompactSupport f ybar F))
-
 end AlgebraicGeometry.Scheme.Etale
 
 end

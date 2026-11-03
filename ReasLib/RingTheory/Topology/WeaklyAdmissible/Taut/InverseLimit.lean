@@ -79,18 +79,4 @@ theorem spec {φ : A →+* B} {J : ℕ → Ideal A} (h : φ.IsTautInverseLimit J
 
 end IsTautInverseLimit
 
-/-- A continuous homomorphism of countably indexed weakly admissible rings is
-taut if and only if a nested fundamental sequence of weak ideals of definition
-in its source satisfies the sequential inverse-limit criterion. The canonical
-stages are `B ⧸ (Ideal.map φ (J n)).closure`, with maps induced by `φ` and
-canonical quotient transitions. The ideal equality gives the successive
-quotients, while completeness, separatedness, and the neighborhood basis
-recover `B` as the topological inverse limit. -/
-theorem isTaut_iff_isTautInverseLimit {φ : A →+* B} (hφ : Continuous φ)
-    {J : ℕ → Ideal A} (hJ : ∀ n, IsWeakIdealOfDefinition (J n))
-    (hJnested : ∀ n, J (n + 1) ≤ J n)
-    (hJbasis : (nhds (0 : A)).HasBasis (fun _ : ℕ ↦ True) (fun n ↦ (J n : Set A))) :
-    φ.IsTaut ↔ φ.IsTautInverseLimit J :=
-  sorry
-
 end RingHom

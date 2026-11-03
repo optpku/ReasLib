@@ -46,42 +46,9 @@ variable (f' : OB' ⟶ O') (hcomm : f' ≫ π = τ ≫ f)
 section ReducedFlatness
 
 variable (F' : ringedSiteModuleCategory.{u, v, max u v, max u v} J O')
-variable [hflat : IsFlat OB ((restrictionAlong f).obj
-    ((extendScalars (ringSheafMap π)).obj F'))]
-
-include hflat in
-/-- For a strict square of first-order thickenings and a module with flat reduction,
-flatness over the thickened base is equivalent to invertibility of the canonical comparison. -/
-theorem isFlat_iff_canonicalMap_isIso (hstrict : IsStrict f f' hcomm) :
-    IsFlat OB' ((restrictionAlong f').obj F') ↔
-      IsIso (canonicalMap π f f' hcomm F') := sorry
-
-include hflat in
-/-- For a strict square of first-order thickenings and a module with flat reduction,
-invertibility of the canonical comparison implies invertibility of both its factors. -/
-theorem canonicalMaps_isIso (hstrict : IsStrict f f' hcomm)
-    (h : IsIso (canonicalMap π f f' hcomm F')) :
-    IsIso (sourceIdealTensorMap π f f' hcomm F') ∧
-      IsIso (idealMulInfMap π F') := sorry
 
 end ReducedFlatness
 
 variable (G' : ringedSiteModuleCategory.{u, v, max u v, max u v} J O')
-variable [hflatThickened : IsFlat OB' ((restrictionAlong f').obj G')]
-
-include hflatThickened in
-/-- For a strict square of first-order thickenings, flatness of a module over the
-thickened base makes the comparison from the pulled-back base ideal tensored with
-its reduction to its ideal multiple an isomorphism. -/
-theorem canonicalMap_isIso_of_isFlat (hstrict : IsStrict f f' hcomm) :
-    IsIso (canonicalMap π f f' hcomm G') := sorry
-
-include hflatThickened in
-/-- The canonical comparison for a module flat over the thickened base is invertible
-when the pulled-back base ideal maps epimorphically to the source ideal. -/
-instance instIsIso_canonicalMap_of_isFlat
-    [hstrict : Epi (kernelPullbackMap f f' hcomm)] :
-    IsIso (canonicalMap π f f' hcomm G') :=
-  canonicalMap_isIso_of_isFlat f f' hcomm G' hstrict
 
 end SheafOfModules.RingedSite.FirstOrderThickening

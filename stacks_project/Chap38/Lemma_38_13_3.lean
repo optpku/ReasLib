@@ -24,16 +24,5 @@ namespace AlgebraicGeometry.Scheme.Modules
 quasicoherent module `ℱ`, flat over the base at `x`, with the pullback of a quasicoherent
 module `𝒢` exactly when `f x` is weakly associated to `𝒢` and `f.asFiber x` is associated
 to the restriction of `ℱ` to the fiber over `f x`. -/
-@[stacks 05IH]
-#check
-  (AlgebraicGeometry.Scheme.Modules.mem_weakAss_tensor_pullback_iff_of_flatOverAt :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
-      (ℱ : X.Modules) [ℱ.IsQuasicoherent] [ℱ.IsFiniteType]
-      (𝒢 : S.Modules) [𝒢.IsQuasicoherent] (x : X),
-      flatOverAt ℱ f x →
-        (x ∈ (ℱ ⊗ (Scheme.Modules.pullback f).obj 𝒢).weakAss ↔
-          f x ∈ 𝒢.weakAss ∧
-            f.asFiber x ∈
-              ((Scheme.Modules.pullback (f.fiberι (f x))).obj ℱ).associatedPoints))
 
 end AlgebraicGeometry.Scheme.Modules

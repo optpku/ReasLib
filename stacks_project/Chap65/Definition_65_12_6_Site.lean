@@ -33,12 +33,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The Zariski covering families on open subspaces of an algebraic space satisfy the site
-axioms. -/
-instance smallZariskiPrecoverage.instIsSite {S : Scheme.{u}} (F : AlgebraicSpace S) :
-    (smallZariskiPrecoverage F).IsSite := by
-  let h := smallZariskiPrecoverage_site_axioms F
-  exact @Precoverage.IsSite.mk _ _ (smallZariskiPrecoverage F)
-    h.1 h.2.1 ⟨h.2.2.1⟩ ⟨h.2.2.2⟩
-
 end AlgebraicGeometry.AlgebraicSpace

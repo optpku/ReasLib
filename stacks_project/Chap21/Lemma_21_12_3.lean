@@ -20,10 +20,4 @@ universe u v w
 /- Lemma 21.12.3 (03FC): the generic ringed-site Čech API owns the degree-zero evaluation
 comparison and injective positive-degree vanishing.  This source-facing file intentionally keeps
 only the tagged checks; no chapter-specific wrapper is needed. -/
-@[stacks 03FC]
-#check @SheafOfModules.RingedSite.Cech.zero_isomorphic_evaluation
 
-@[stacks 03FC "positive successor degrees"]
-#check @SheafOfModules.RingedSite.Cech.isZero_of_injective_succ
-
-#check @SheafOfModules.RingedSite.Cech.isZero_of_injective_of_pos

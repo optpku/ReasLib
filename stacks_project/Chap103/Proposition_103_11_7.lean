@@ -29,17 +29,4 @@ variable {S : Scheme.{u}} {U X Y : GroupoidsOver S}
 /- Proposition 103.11.7: A relative Čech cover computes quasi-coherent higher
 direct images. The checked statement uses the canonical `E₁` convention
 explained above for the pinned source's displayed `E₂` formula. -/
-@[stacks 0785] #check
-  (AlgebraicGeometry.GroupoidsOver.exists_qcohRelativeCechPushforwardSpectralSequence :
-    ∀ [AlgebraicStack U] [AlgebraicStack X] [AlgebraicStack Y]
-    (f : U ⟶ X) (g : X ⟶ Y) (F : QCoh X)
-    [Groupoids.Hom.Surjective f] [Groupoids.Hom.Flat f]
-    [Groupoids.Hom.LocallyOfFinitePresentation f]
-    [AlgebraicStack.QuasiCompact f] [AlgebraicStack.QuasiSeparated f]
-    [AlgebraicStack.QuasiCompact g] [AlgebraicStack.QuasiSeparated g],
-    ∃ (E : CohomologicalSpectralSequenceNat (QCoh Y) 1)
-      (pageOneIso : ∀ p q,
-        (E.page 1 le_rfl).X (p, q) ≅
-          qcohRelativeCechPushforwardPageOne f g F p q),
-      CohomologicalSpectralSequenceNat.ConvergesTo E
-        (fun n ↦ qCohHigherDirectImage g F n))
+

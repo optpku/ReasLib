@@ -29,44 +29,9 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-variable {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
+variable {S : Scheme.{u}} {X : GroupoidsOver S} 
 
 namespace ClosedSubstackStructure
-
-variable {Z : Closeds (Points X)}
-
-/-- The algebraic stack structure on `Z` determined by a closed substack with that
-point-set. -/
-def ofSubstack (W : ClosedSubstack X) (h : W.pointsSet = Z.carrier) :
-    ClosedSubstackStructure Z :=
-  ofProperty (toFunctor W.ι).essImage
-    (@image_isClosed S W.Y X W.isAlgebraicStack inferInstance W.ι W.isClosedImmersion)
-    ((@Substack.pointsSet_essImage S X W.Y inferInstance W.isAlgebraicStack
-      W.ι W.isClosedImmersion).trans h)
-
-/-- The closed substack presented by a canonical closed-substack structure. -/
-def substack (T : ClosedSubstackStructure Z) : ClosedSubstack X where
-  Y := T.Y
-  ι := T.ι
-  isAlgebraicStack := inferInstance
-  isClosedImmersion := (spec T).1
-  isStrictlyFull :=
-    { full := by
-        change T.val.ι.Full
-        infer_instance
-      faithful := by
-        change T.val.ι.Faithful
-        infer_instance }
-
-/-- The underlying stack of a closed-substack structure is the stack of its realizing
-closed substack. -/
-theorem Y_eq (T : ClosedSubstackStructure Z) : T.Y = T.substack.Y :=
-  rfl
-
-/-- The inclusion of a closed-substack structure is the inclusion of its realizing
-closed substack. -/
-theorem ι_eq (T : ClosedSubstackStructure Z) : T.ι = T.substack.ι :=
-  rfl
 
 end ClosedSubstackStructure
 

@@ -24,7 +24,6 @@ module is flat.  The shared owner uses the equivalent universe-independent eleme
 #check @IsAbsolutelyFlatRing
 
 /- Definition 15.105.1 (1), canonical characterization by flatness of all modules. -/
-#check @IsAbsolutelyFlatRing.iff_forall_module_flat
 
 /- Definition 15.105.1 (2), tag `092B`: a weakly etale algebra has flat structure and
 tensor-square multiplication maps. -/

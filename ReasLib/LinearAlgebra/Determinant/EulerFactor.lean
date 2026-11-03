@@ -235,16 +235,4 @@ theorem eulerFactor_spec {K : DerivedCategory (ModuleCat R)}
       @CochainComplex.IsBoundedFiniteProjective.eulerFactor _ _ P instFP fP d :=
   rfl
 
-/-- For positive exponent, the derived Euler factor is independent of the
-bounded finite-projective representative and of any cochain lift of the
-derived endomorphism. -/
-theorem eulerFactor_independent {K : DerivedCategory (ModuleCat R)}
-    (hK : DerivedCategory.IsPerfect K) (f : End K) (d : ℕ) (hd : 0 < d)
-    {P : CochainComplex (ModuleCat R) ℤ} [P.IsBoundedFiniteProjective]
-    (e : DerivedCategory.Q.obj P ≅ K) (fP : P ⟶ P)
-    (hfP : DerivedCategory.Q.map fP = e.hom ≫ f ≫ e.inv) :
-    eulerFactor hK f d =
-      CochainComplex.IsBoundedFiniteProjective.eulerFactor fP d :=
-  sorry
-
 end DerivedCategory.IsPerfect

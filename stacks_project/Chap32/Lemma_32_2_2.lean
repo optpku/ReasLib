@@ -31,9 +31,6 @@ variable (i0 : OrderDual I) (U0 : (D.obj i0).Opens)
 
 /- Lemma 32.2.2: A directed inverse diagram of schemes with affine transition
 morphisms admits a limit cone. -/
-@[stacks 01YX] #check
-  (AlgebraicGeometry.Scheme.Limit.DirectedAffine.nonemptyCone D :
-    Nonempty (LimitCone D))
 
 /- Every projection from a limiting cone of a cofiltered diagram with affine
 transition morphisms is affine. -/

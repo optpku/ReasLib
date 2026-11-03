@@ -32,21 +32,7 @@ variable {C : Type u} [Category.{v} C]
 namespace RelativeInertia
 namespace pseudoComma
 
-variable
-    {S T : Bicategory.PseudoComma
-      (Pseudofunctor.id (BasedCategory.{v₁, u₁} C))
-      (Pseudofunctor.id (BasedCategory.{v₁, u₁} C))}
-
 noncomputable section
-
-/-- The map on relative inertia induced by an invertibly commuting square represented by a
-`1`-morphism of the pseudo-comma bicategory. -/
-@[stacks 04Z4 "pseudo-comma relative-inertia map"]
-def map (f : S ⟶ T) :
-    relativeInertia S.hom ⥤ᵇ relativeInertia T.hom :=
-  RelativeInertia.map
-    (Bicategory.PseudoComma.left f) (Bicategory.PseudoComma.right f)
-    (Bicategory.PseudoComma.cellIso f).symm
 
 end
 

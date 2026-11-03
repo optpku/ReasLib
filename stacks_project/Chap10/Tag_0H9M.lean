@@ -43,13 +43,6 @@ to S_q / pS_q. -/
 /- The first comparison identifies the localization map
 with the canonical tensor map, sending k ⊗ₜ[R] s to the localized image of s
 tensored with k over R_p. -/
-#check (Ideal.Fiber.localizationEquivTensor_algebraMap_tmul p qbar :
-  ∀ (k : p.ResidueField) (s : S),
-    Ideal.Fiber.localizationEquivTensor p qbar
-      (algebraMap (p.Fiber S) (Localization.AtPrime qbar) (k ⊗ₜ[R] s)) =
-        algebraMap S (Localization.AtPrime
-          (qbar.comap (Algebra.TensorProduct.includeRight : S →ₐ[R] p.Fiber S))) s
-            ⊗ₜ[Localization.AtPrime p] k)
 
 /- Primes q of S lying over p correspond uniquely to primes qbar
 of p.Fiber S. The inverse correspondence contracts qbar along

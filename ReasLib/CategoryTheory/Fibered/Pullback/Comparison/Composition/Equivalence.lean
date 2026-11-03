@@ -32,17 +32,4 @@ variable [Category.{v} C] [Category.{v} D] [Category.{v} E]
 variable (u₀ : C ⥤ D) (v₀ : D ⥤ E)
 variable (X : FiberedCategoryOver.{u, v, w, vS} E)
 
-/-- Pullback along `u₀` after pullback along `v₀` is canonically equivalent, as a fibred
-category over `C`, to pullback along `u₀ ⋙ v₀`. The supplied ambient based equivalence is
-retained literally; no inverse data are selected from an existence proposition. -/
-def equivalence :
-    FiberedCategoryOver.pullback u₀ (FiberedCategoryOver.pullback v₀ X) ≌
-      FiberedCategoryOver.pullback (u₀ ⋙ v₀) X :=
-  Bicategory.LocallyInducedBicategory.equivalenceMk
-    (basedEquivalence u₀ v₀ X)
-    (BasedFunctor.IsEquivalence.preservesStronglyCartesian
-      (basedEquivalence u₀ v₀ X).hom)
-    (BasedFunctor.IsEquivalence.preservesStronglyCartesian
-      (basedEquivalence u₀ v₀ X).inv)
-
 end CategoryTheory.FiberedCategoryOver.Pullback.Comp

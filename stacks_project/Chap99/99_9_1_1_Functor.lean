@@ -32,6 +32,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace Opposite
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Hilbert.hilbert :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B) [FinitePresentation f],
-    (SchemeOver B)ᵒᵖ ⥤ Type (u + 1))

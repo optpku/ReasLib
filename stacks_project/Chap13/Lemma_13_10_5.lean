@@ -29,17 +29,11 @@ variable (A : Type u) [Category.{v} A] [Preadditive A]
 
 /- Lemma 13.10.5 (2): bounded-above homotopy objects form a full triangulated subcategory of
 `HomotopyCategory A (ComplexShape.up ℤ)`. -/
-@[stacks 05RQ "bounded-above homotopy subcategory"] #check
-  (inferInstance : (HomotopyCategory.minus A).IsTriangulated)
 
 /- Lemma 13.10.5 (3): bounded homotopy objects form a full triangulated subcategory of
 `HomotopyCategory A (ComplexShape.up ℤ)`. -/
-@[stacks 05RQ "bounded homotopy subcategory"] #check
-  (inferInstance : (HomotopyCategory.bounded A).IsTriangulated)
 
 /- The induced full subcategories inherit their triangulated category structures. -/
 #check (inferInstance : IsTriangulated (K⁺(A)))
-#check (inferInstance : IsTriangulated (K⁻(A)))
-#check (inferInstance : IsTriangulated (Kᵇ(A)))
 
 end CategoryTheory

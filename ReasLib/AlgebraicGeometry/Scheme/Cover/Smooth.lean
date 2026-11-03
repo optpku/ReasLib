@@ -41,41 +41,4 @@ abbrev SmoothCovering (family : ι → Over T) : Prop :=
   Presieve.ofArrows (fun i ↦ (family i).left) (fun i ↦ (family i).hom) ∈
     (Scheme.precoverage @Smooth).coverings T
 
-/-- A smooth covering is precisely a covering presieve for the canonical smooth precoverage. -/
-theorem smoothCovering_iff_mem_precoverage (family : ι → Over T) :
-    SmoothCovering family ↔
-      Presieve.ofArrows (fun i ↦ (family i).left) (fun i ↦ (family i).hom) ∈
-        (Scheme.precoverage @Smooth).coverings T := sorry
-
-/-- The pointwise characterization of a smooth covering: memberwise smoothness and joint
-surjectivity. -/
-theorem smoothCovering_iff (family : ι → Over T) :
-    SmoothCovering family ↔
-      (∀ i : ι, Smooth (family i).hom) ∧
-        Function.Surjective (smoothCoveringPointMap family) := sorry
-
-/-- A smooth covering consists of smooth members whose total point map is surjective. -/
-theorem SmoothCovering.source_spec {family : ι → Over T} (h : SmoothCovering family) :
-    (∀ i : ι, Smooth (family i).hom) ∧
-      Function.Surjective (smoothCoveringPointMap family) := sorry
-
-/-- Every member of a smooth covering family is smooth. -/
-theorem SmoothCovering.smooth {family : ι → Over T} (h : SmoothCovering family) (i : ι) :
-    Smooth (family i).hom := sorry
-
-/-- The point map of a smooth covering family is surjective. -/
-theorem SmoothCovering.surjective_pointMap {family : ι → Over T} (h : SmoothCovering family) :
-    Function.Surjective (smoothCoveringPointMap family) := sorry
-
-/-- Every point of the target has a preimage in a smooth covering family. -/
-theorem SmoothCovering.exists_preimage
-    {family : ι → Over T} (h : SmoothCovering family) (x : T) :
-    ∃ p : Σ i, (family i).left, smoothCoveringPointMap family p = x := sorry
-
-/-- The arrows of a smooth covering family generate a covering presieve in the smooth
-precoverage. -/
-theorem SmoothCovering.mem_smooth_precoverage {family : ι → Over T} (h : SmoothCovering family) :
-    Presieve.ofArrows (fun i ↦ (family i).left) (fun i ↦ (family i).hom) ∈
-      (precoverage @Smooth).coverings T := sorry
-
 end AlgebraicGeometry.Scheme

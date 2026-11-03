@@ -48,17 +48,6 @@ abbrev IndSmooth (f : R →+* A) : Prop :=
 
 namespace IndSmooth
 
-/-- An arbitrary-size categorical presentation induces the canonical
-ind-smooth predicate. -/
-theorem ofRaw (f : R →+* A) (h : IndSmooth.Raw.{u, v, w} f) :
-    f.IndSmooth := sorry
-
-/-- A smooth ring map is ind-smooth. -/
-theorem ofSmooth (f : R →+* A) (hf : f.Smooth) : f.IndSmooth := sorry
-
-/-- An ind-smooth ring map is flat. -/
-theorem flat {f : R →+* A} (hf : f.IndSmooth) : f.Flat := sorry
-
 end IndSmooth
 
 end RingHom

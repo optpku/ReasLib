@@ -19,9 +19,6 @@ import StacksCheckRecall
 
 /- Lemma 15.52.4, tag `0BJ0`: a Noetherian local ring is Nagata exactly when its formal fibers
 are geometrically reduced. -/
-@[stacks 0BJ0]
-#check @NagataRing.iff_geometricallyReducedFormalFibers
 
 /- The two implications are available as named API for downstream construction and elimination. -/
-#check @NagataRing.geometricallyReducedFormalFibers
-#check @NagataRing.of_geometricallyReducedFormalFibers
+

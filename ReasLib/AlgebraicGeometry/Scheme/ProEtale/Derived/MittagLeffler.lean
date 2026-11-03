@@ -73,15 +73,7 @@ variable {X : Scheme.{u}} {Λ : Type w} [CommRing Λ] [IsNoetherianRing Λ]
       (proEtModuleExtendScalars (Ideal.Quotient.mk (I ^ (n + 1))) X)).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso
         (Sheaf (ProEt.topology X) (ModuleCat.{w} Λ)) (ComplexShape.up ℤ))]
-    [∀ U : X.ProEt, @DerivedTensor.Right.Has
-      (SheafOfModules.RingedSite.ringedSiteModuleCategory.{u + 1, u, w, w}
-        ((ProEt.topology X).over U)
-        ((constantCoefficientRing X (Λ ⧸ I ^ (1 : ℕ))).over U)) _ _
-      (RingedSite.Hom.CommRingPresentation.moduleHasDerivedCategory
-        ((ProEt.topology X).over U)
-        ((constantCoefficientRing X (Λ ⧸ I ^ (1 : ℕ))).over U)) _ _
-      (SheafOfModules.RingedSite.moduleCategoryHasMapBifunctor
-        ((constantCoefficientRing X (Λ ⧸ I ^ (1 : ℕ))).over U))]
+    
     [∀ {Y : Scheme.{u}} (f : Y ⟶ X)
       (P : X.ProEtᵒᵖ ⥤ ModuleCat.{w} (Λ ⧸ I ^ (1 : ℕ))),
       (ProEt.baseChange f).op.HasLeftKanExtension P]
@@ -91,33 +83,7 @@ variable {X : Scheme.{u}} {Λ : Type w} [CommRing Λ] [IsNoetherianRing Λ]
       HasWeakSheafify ((ProEt.topology Y).over U)
         (ModuleCat.{w} (Λ ⧸ I ^ (1 : ℕ)))]
 
-variable [((topology X).W : MorphismProperty (X.ProEtᵒᵖ ⥤ ModuleCat.{w} Λ)).IsMonoidal]
-variable [MonoidalPreadditive (Sheaf (topology X) (ModuleCat.{w} Λ))]
-variable [∀ (K L : CochainComplex (Sheaf (topology X) (ModuleCat.{w} Λ)) ℤ),
-  HomologicalComplex.HasMapBifunctor K L
-    (curriedTensor (Sheaf (topology X) (ModuleCat.{w} Λ))) (ComplexShape.up ℤ)]
-variable [DerivedTensor.Left.Has (C := Sheaf (topology X) (ModuleCat.{w} Λ))]
-variable [∀ n : ℕ, (constantSheaf (topology X) (ModuleCat.{w} (Λ ⧸ I ^ (n + 1)))).Additive]
-variable [∀ n : ℕ, PreservesFiniteLimits
-  (constantSheaf (topology X) (ModuleCat.{w} (Λ ⧸ I ^ (n + 1))))]
-variable [∀ n : ℕ, PreservesFiniteColimits
-  (constantSheaf (topology X) (ModuleCat.{w} (Λ ⧸ I ^ (n + 1))))]
-
 attribute [instance] ObjectProperty.instHasZeroMorphismsFullSubcategory Preadditive.fullSubcategory
-
-attribute [-instance] ObjectProperty.instHasZeroMorphismsFullSubcategory Preadditive.fullSubcategory in
-/-- On a weakly contractible affine scheme over a Noetherian coefficient ring,
-the degree-zero sections of the canonical ideal-power derived reductions of a
-constructible complex form a Mittag-Leffler system if every positive reduction
-is a complex of constant sheaves over its quotient coefficient ring. The tensor
-on module sheaves is induced by the canonical monoidal sheafification. -/
-theorem degreeZeroSectionsSystem_isMittagLeffler
-    [IsAffine X]
-    [(topology X).IsWeaklyContractible (ProEt.mk (𝟙 X))]
-    (K : ProetaleDerived X Λ)
-    [ProetaleDerived.IsConstructible I K]
-    (hconst : ∀ n : ℕ, IsConstantComplex (proEtReduction I (n + 1) K)) :
-    SequentialInverseSystem.IsMittagLeffler (degreeZeroSectionsSystem I K) := sorry
 
 end AlgebraicGeometry.Scheme.ProEt
 

@@ -41,9 +41,5 @@ variable [∀ {Y : Scheme.{u}} (f : Y ⟶ X) (P : X.ProEtᵒᵖ ⥤ ModuleCat.{w
     (ProEt.baseChange f).op.HasLeftKanExtension P]
 variable [∀ F : X.Etaleᵒᵖ ⥤ ModuleCat.{w} Λ, (etaleToProEt X).op.HasLeftKanExtension F]
 
-#check (AlgebraicGeometry.Scheme.etaleToProEtPullback_constructibleModule X Λ :
-  (AlgebraicGeometry.Scheme.constructibleEtaleModule X Λ).FullSubcategory ⥤
-    (AlgebraicGeometry.Scheme.constructibleProEtaleModule X Λ).FullSubcategory)
-
 end AlgebraicGeometry.Scheme
 

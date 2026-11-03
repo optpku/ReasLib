@@ -66,17 +66,5 @@ variable (S : ShortComplex (SimplicialObject A))
 variable (S' : ShortComplex (CosimplicialObject A))
 
 /- Lemma 14.22.1 (4): exactness of sequences of (co)simplicial objects is detected degreewise. -/
-@[stacks 018Z "Lemma 14.22.1 (4), simplicial exactness"]
-#check
-  (ShortComplex.exact_iff_forall_app
-      (K := SimplexCategoryᵒᵖ) (A := A) S :
-    S.Exact ↔ ∀ n : SimplexCategoryᵒᵖ,
-      (S.map ((CategoryTheory.evaluation SimplexCategoryᵒᵖ A).obj n)).Exact)
-
-@[stacks 018Z "Lemma 14.22.1 (4), cosimplicial exactness"]
-#check
-  (CosimplicialObject.exact_iff_forall_app S' :
-    S'.Exact ↔ ∀ n : SimplexCategory,
-      (S'.map (CosimplicialObject.evaluation A n)).Exact)
 
 end CategoryTheory

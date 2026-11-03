@@ -25,17 +25,5 @@ variable [IsNoetherianRing A] [IsNoetherianRing B]
 variable {f : A →+* B}
 variable (hperfect : f.IsPerfectRingMap)
 
-@[stacks 0FJT "(1) iff (2)"]
-#check (RingHom.IsPerfectRingMap.NaiveCotangent.hasTorAmplitudeIn_iff_isPerfect_and hperfect :
-  HasTorAmplitudeIn f.naiveCotangentObject (-1) 0 ↔
-    DerivedCategory.IsPerfect f.naiveCotangentObject ∧
-      HasTorAmplitudeIn f.naiveCotangentObject (-1) 0)
-
-@[stacks 0FJT "(1) iff (3)"]
-#check (RingHom.IsPerfectRingMap.NaiveCotangent.hasTorAmplitudeIn_iff_lci hperfect :
-  HasTorAmplitudeIn f.naiveCotangentObject (-1) 0 ↔
-    f.IsLocalCompleteIntersection)
-
 end
 
-#check @RingHom.IsPerfectRingMap.NaiveCotangent.isPerfect_and_hasTorAmplitudeIn_iff_lci

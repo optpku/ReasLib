@@ -30,6 +30,4 @@ limit of affine schemes over `S` to a colimit of sets. -/
 is limit preserving, or locally of finite presentation, when for every scheme `T`
 over `S` and every section `y : G.obj (op T)` the fiber functor over `y` is limit
 preserving over `T`. -/
-@[stacks 049J] #check
-  (AlgebraicGeometry.Scheme.Over.IsLimitPreserving :
-    ∀ {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type v}, (F ⟶ G) → Prop)
+

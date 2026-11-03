@@ -19,6 +19,4 @@ universe u
 along a morphism `f : X ⟶ B` of algebraic spaces over a scheme `S`. It sends a scheme
 `T` over `B` to the set of quotients `F_T ⟶ Q` with `Q` quasi-coherent on
 `X_T = X ×_B T` and flat over `T`, identifying quotients with the same kernel. -/
-@[stacks 082N] #check (AlgebraicGeometry.AlgebraicSpace.Quot.functor :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B) (F : X.Modules)
-    [F.IsQuasicoherent], (SchemeOver B)ᵒᵖ ⥤ Type (u + 1))
+

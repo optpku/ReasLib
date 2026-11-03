@@ -27,35 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Points
 
-#check (AlgebraicGeometry.AlgebraicSpace.Points.fibre :
-  ∀ {S : Scheme.{u}} {W X Z : AlgebraicSpace S},
-    (W ⟶ X) → (W ⟶ Z) → Points X → Points Z → Set (Points W))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Points.mem_fibre_iff :
-  ∀ {S : Scheme.{u}} {W X Z : AlgebraicSpace S}
-    (p : W ⟶ X) (q : W ⟶ Z) (x : Points X) (z : Points Z) (w : Points W),
-    w ∈ fibre p q x z ↔ map p w = x ∧ map q w = z)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Points.fibre_eq :
-  ∀ {S : Scheme.{u}} {W X Z : AlgebraicSpace S}
-    (p : W ⟶ X) (q : W ⟶ Z) (x : Points X) (z : Points Z),
-    fibre p q x z = { w | map p w = x ∧ map q w = z })
-
-#check (AlgebraicGeometry.AlgebraicSpace.Points.fibre_eq_inter :
-  ∀ {S : Scheme.{u}} {W X Z : AlgebraicSpace S}
-    (p : W ⟶ X) (q : W ⟶ Z) (x : Points X) (z : Points Z),
-    fibre p q x z = map p ⁻¹' {x} ∩ map q ⁻¹' {z})
-
-#check (AlgebraicGeometry.AlgebraicSpace.Points.fibre_eq_pullbackComparison_preimage :
-  ∀ {S : Scheme.{u}} {W X Z Y : AlgebraicSpace S}
-    {p : W ⟶ X} {q : W ⟶ Z} {f : X ⟶ Y} {g : Z ⟶ Y}
-    (h : IsPullback p q f g) (x : Points X) (z : Points Z) (hy : map f x = map g z),
-    fibre p q x z = pullbackComparison h ⁻¹' {⟨(x, z), hy⟩})
-
-#check (AlgebraicGeometry.AlgebraicSpace.Points.nonempty_fibre_iff :
-  ∀ {S : Scheme.{u}} {W X Z Y : AlgebraicSpace S}
-    {p : W ⟶ X} {q : W ⟶ Z} {f : X ⟶ Y} {g : Z ⟶ Y}
-    (h : IsPullback p q f g) (x : Points X) (z : Points Z),
-    (fibre p q x z).Nonempty ↔ map f x = map g z)
-
 end AlgebraicGeometry.AlgebraicSpace.Points

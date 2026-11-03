@@ -25,27 +25,3 @@ noncomputable section
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.ofClosedPoint :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X]
-      (x : Points X) (hx : x ∈ closedPoints (Points X)), ClosedSubspace X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.ofClosedPoint_ι :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X]
-      (x : Points X) (hx : x ∈ closedPoints (Points X)),
-      (ClosedSubspace.ofClosedPoint x hx).ι = X.fromSpecResidueField x)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.ofClosedPoint_spec :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X]
-      (x : Points X) (hx : x ∈ closedPoints (Points X)),
-      IsClosedImmersion (ClosedSubspace.ofClosedPoint x hx).ι ∧
-        (ClosedSubspace.ofClosedPoint x hx).ι = X.fromSpecResidueField x ∧
-        Points.mk (FieldValuedPoint.residuePoint x) = x)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Blowup.atPoint :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X]
-      (x : Points X) (hx : x ∈ closedPoints (Points X)), Type (u + 2))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Blowup.atPoint_eq :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X]
-      (x : Points X) (hx : x ∈ closedPoints (Points X)),
-      Blowup.atPoint x hx = Blowup.along (ClosedSubspace.ofClosedPoint x hx))

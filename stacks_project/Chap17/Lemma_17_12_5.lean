@@ -21,7 +21,4 @@ variable [(SheafOfModules.unit X.ringCatSheaf : X.Modules).IsCoherent]
 
 /- Lemma 17.12.5 (01BZ): if the structure module is coherent, an `𝒪_X`-module is coherent
 exactly when it is finitely presented. -/
-@[stacks 01BZ]
-#check
-  (SheafOfModules.IsCoherent.iff_finitePresentation (R := X.ringCatSheaf) :
-    ∀ F : X.Modules, F.IsCoherent ↔ F.IsFinitePresentation)
+

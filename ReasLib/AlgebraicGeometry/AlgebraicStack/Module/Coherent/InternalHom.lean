@@ -26,12 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- Internal Hom of coherent `𝒪_X`-modules on a locally Noetherian algebraic stack
-is coherent. -/
-@[instance]
-theorem isCoherent_internalHomFP {S : Scheme.{u}} {X : GroupoidsOver S}
-    [AlgebraicStack X] [IsLocallyNoetherian X] {F : fppfModules X} {G : QCoh X}
-    [AlgebraicStack.IsCoherent F] [AlgebraicStack.IsCoherent G.obj] :
-    AlgebraicStack.IsCoherent (QCoh.internalHomFP F G).obj := sorry
-
 end AlgebraicGeometry.AlgebraicStack

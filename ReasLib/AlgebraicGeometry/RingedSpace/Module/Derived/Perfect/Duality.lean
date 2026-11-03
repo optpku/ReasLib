@@ -27,15 +27,5 @@ universe u
 namespace AlgebraicGeometry.RingedSpace.ModuleDerived
 
 variable {X : RingedSpace.{u}}
-variable [KFlat.HomotopyTensorDescends X] [KFlat.TensorDescends X]
-variable [KFlat.IsLocalization X]
-
-/-- For any closed structure on the canonical derived tensor product, the closed-monoidal
-dual of a perfect derived `𝒪_X`-module is perfect. -/
-@[stacks 08DQ "dual perfectness"]
-theorem IsPerfect.dual
-    [MonoidalClosed (ModuleDerived X)]
-    {K : ModuleDerived X} (hK : IsPerfect K) :
-    IsPerfect (MonoidalClosed.dual K) := sorry
 
 end AlgebraicGeometry.RingedSpace.ModuleDerived

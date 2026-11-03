@@ -20,6 +20,5 @@ are recalled from `ReasLib`; the intermediate shift structure is exposed as
 part of the same reusable API.
 -/
 
-@[stacks 05R7] #check @CategoryTheory.Localization.lift_isHomological
 @[stacks 05R7] #check @CategoryTheory.Localization.liftCommShift
-@[stacks 05R7] #check @CategoryTheory.Localization.lift_isTriangulated
+

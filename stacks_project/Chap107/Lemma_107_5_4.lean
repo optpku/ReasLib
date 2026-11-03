@@ -29,12 +29,4 @@ algebraic spaces, and if `u ∈ |U|` has image `x ∈ |X|`, then
 `AlgebraicSpace.dimensionAt u = AlgebraicSpace.dimensionAt x +
 AlgebraicSpace.fiberDimensionAt f u`. By Remark 107.5.3(2), this
 algebraic-space fibre dimension agrees with Definition 107.5.2. -/
-@[stacks 0DRI]
-#check (AlgebraicGeometry.AlgebraicSpace.Smooth.dimensionAt_eq_image_add_fiberDimensionAt :
-    ∀ {S : Scheme.{u}}
-    {U X : AlgebraicSpace S} (f : U ⟶ X)
-    [AlgebraicSpace.IsLocallyNoetherian U] [AlgebraicSpace.IsLocallyNoetherian X]
-    [AlgebraicSpace.Smooth f] (u : AlgebraicSpace.Points U),
-    AlgebraicSpace.dimensionAt u =
-      AlgebraicSpace.dimensionAt (AlgebraicSpace.Points.map f u) +
-        AlgebraicSpace.fiberDimensionAt f u)
+

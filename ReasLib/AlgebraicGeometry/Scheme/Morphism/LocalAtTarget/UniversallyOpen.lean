@@ -17,11 +17,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.UniversallyOpen
 
-/-- Universal openness of scheme morphisms is local on the target for the fpqc
-precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.UniversallyOpen : MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.UniversallyOpen

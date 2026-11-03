@@ -24,14 +24,4 @@ Here `pr₀` is `(pullback.fst G.s G.t).left`, `pr₁` is
 `(pullback.snd G.s G.t).left`, `c` is `G.c.left`, and left whiskering is
 `CartesianBasedFunctor.precomp.map`. The factorization has a triangle
 `(fppfAtlas G).comp hom ≅ f` compatible with `β` and the canonical atlas cell. -/
-@[stacks 044U] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.existsCoequalizerLift :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-      (X : StackOver.Groupoids.{u + 1, u, uX, vX} (Scheme.fppfTopology.over S))
-      (f : CartesianBasedFunctor (stackInSets G.U.left).p X.p)
-      (β : (stackInSets.map G.s.left).comp f ⟶
-        (stackInSets.map G.t.left).comp f),
-      IsCoequalizerCocycle G f β →
-        ∃ hom : CartesianBasedFunctor (fppfQuotientStack G).p X.p,
-          ∃ triangle : (fppfAtlas G).comp hom ≅ f,
-            IsCoequalizerCompat G f β hom triangle)
+

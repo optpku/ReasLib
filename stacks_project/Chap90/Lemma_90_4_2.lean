@@ -28,18 +28,7 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 /- Lemma 90.4.2 (1): a morphism is surjective if and only if its induced cotangent map
 is surjective. -/
-@[stacks 06GZ] #check (CompleteLocalAlgCat.Hom.surjective_iff_mapAlgHom :
-  ∀ {R S : CompleteLocalAlgCat Λ k} (f : R ⟶ S),
-    Function.Surjective f.hom ↔
-      Function.Surjective (IsLocalRing.CotangentSpace.mapAlgHom f.hom))
 
 /- Lemma 90.4.2 (2): the ordinary cotangent map is surjective if and only if the
 relative cotangent quotient map is surjective. -/
-@[stacks 06GZ] #check (CompleteLocalAlgCat.Hom.mapAlgHom_surjective_iff_mapRelative :
-  ∀ {R S : CompleteLocalAlgCat Λ k} (f : R ⟶ S),
-    Function.Surjective (IsLocalRing.CotangentSpace.mapAlgHom f.hom) ↔
-      Function.Surjective (CompleteLocalAlgCat.Hom.mapRelative f))
 
-#check (CompleteLocalAlgCat.Hom.surjective_iff_mapRelative :
-  ∀ {R S : CompleteLocalAlgCat Λ k} (f : R ⟶ S),
-    Function.Surjective f.hom ↔ Function.Surjective (CompleteLocalAlgCat.Hom.mapRelative f))

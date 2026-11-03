@@ -19,7 +19,4 @@ universe u
 `T` to `Quot_{F/X/B}` correspond to pairs `(h, F_T ⟶ Q)`, identified by kernels,
 where `h : T ⟶ B` and `Q` is quasi-coherent, finitely presented, flat over `T`,
 and has support proper over `T`. -/
-@[stacks 0D3V] #check (AlgebraicGeometry.AlgebraicSpace.Quot.quotSheafHom_bijective :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B) [FinitePresentation f]
-    (F : X.Modules) [F.IsQuasicoherent] (T : AlgebraicSpace S),
-    Function.Bijective (AlgebraicGeometry.AlgebraicSpace.Quot.toQuotSheafHom f F T))
+

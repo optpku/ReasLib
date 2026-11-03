@@ -27,21 +27,9 @@ universe u
 namespace AlgebraicGeometry
 namespace Gorenstein
 
-/-- A flat morphism from a Gorenstein scheme to a locally Noetherian scheme is
-Gorenstein. -/
-instance of_flat_of_source {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Scheme.Gorenstein X] [IsLocallyNoetherian Y] [Flat f] :
-    Gorenstein f := sorry
-
 end Gorenstein
 
 namespace Scheme.Gorenstein
-
-/-- For a flat morphism from a Gorenstein scheme to a locally Noetherian scheme,
-every target stalk at a point in the image is a Gorenstein local ring. -/
-instance instTargetStalkOfFlat {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Scheme.Gorenstein X] [IsLocallyNoetherian Y] [Flat f] (x : X) :
-    IsGorensteinLocalRing (Y.presheaf.stalk (f x)) := sorry
 
 end Scheme.Gorenstein
 end AlgebraicGeometry

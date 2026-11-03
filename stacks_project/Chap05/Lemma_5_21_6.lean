@@ -20,13 +20,7 @@ variable {f : X → Y} {T : Set Y}
 
 /- Lemma 5.21.6 (1): under a continuous open map, the preimage of a closed nowhere dense set is
 closed and nowhere dense. -/
-@[stacks 03HR "preimages under continuous open maps"]
-#check fun (hf : IsOpenMap f) (hcont : Continuous f)
-    (hT : IsClosed T ∧ IsNowhereDense T) ↦
-  hf.isClosed_isNowhereDense_preimage hcont hT
 
 /- Lemma 5.21.6 (2): under a surjective continuous open map, a set is closed and nowhere dense
 if and only if its preimage is closed and nowhere dense. -/
-@[stacks 03HR "closed nowhere dense sets under surjective continuous open maps"]
-#check fun (hf : IsOpenQuotientMap f) ↦
-  hf.isClosed_isNowhereDense_iff_preimage (T := T)
+

@@ -37,7 +37,7 @@ variable {D : Type u} [Category.{v} D] (K : Precoverage D)
 variable (u0 : D ⥤ C.obj ⦋0⦌)
 variable [HasWeakSheafify K.toGrothendieck (Type w)]
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
-variable [HasWeakSheafify (topology C J) (Type w)]
+
 variable [∀ P : Dᵒᵖ ⥤ Type w, u0.op.HasLeftKanExtension P]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Type w),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
@@ -46,79 +46,35 @@ variable [h_aug : IsAugmentation C J K u0]
 variable [∀ (n : SimplexCategory) (P : Dᵒᵖ ⥤ Type w),
     (IsAugmentation.stageFunctor C u0 n).op.HasLeftKanExtension P]
 variable [HasEqualizers (Sheaf K.toGrothendieck (Type w))]
-variable (O : Sheaf (topology C J) RingCat.{w})
+
 variable (O_D : Sheaf K.toGrothendieck RingCat.{w})
-variable [(topology C J).HasSheafCompose (CategoryTheory.forget RingCat.{w})]
+
 variable [∀ n, ((J n).toGrothendieck).HasSheafCompose (CategoryTheory.forget RingCat.{w})]
 variable [K.toGrothendieck.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
-variable [(topology C J).HasSheafCompose (CategoryTheory.forget₂ RingCat.{w} AddCommGrpCat.{w})]
+
 variable [∀ n, ((J n).toGrothendieck).HasSheafCompose (CategoryTheory.forget₂ RingCat.{w} AddCommGrpCat.{w})]
 variable [K.toGrothendieck.HasSheafCompose (CategoryTheory.forget₂ RingCat.{w} AddCommGrpCat.{w})]
 variable [∀ n, HasSheafify ((J n).toGrothendieck) (Type w)]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w,
-    (ofStage C n).op.HasPointwiseRightKanExtension P]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (stageMorphism C J O n).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w} (ringedToposMap C J O φ).structureMap).IsRightAdjoint]
+
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
-variable [HasWeakSheafify (topology C J) AddCommGrpCat.{w}]
+
 variable [HasWeakSheafify K.toGrothendieck AddCommGrpCat.{w}]
 variable [∀ n, HasSheafify ((J n).toGrothendieck) AddCommGrpCat.{w}]
-variable [HasSheafify (topology C J) AddCommGrpCat.{w}]
+
 variable [HasSheafify K.toGrothendieck AddCommGrpCat.{w}]
 variable [∀ n, ((J n).toGrothendieck).WEqualsLocallyBijective AddCommGrpCat.{w}]
-variable [(topology C J).WEqualsLocallyBijective AddCommGrpCat.{w}]
+
 variable [K.toGrothendieck.WEqualsLocallyBijective AddCommGrpCat.{w}]
-variable (aSharp : O_D ⟶
-    (IsAugmentation.totalTopos C J K u0).ringDirectImage.obj O)
-variable [(SheafOfModules.restrictScalars.{w}
-    (IsAugmentation.ringedHom C J K u0 O O_D aSharp).structureMap).IsRightAdjoint]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    ((stageMorphism C J O n).comp
-      (IsAugmentation.ringedHom C J K u0 O O_D aSharp)).structureMap).IsRightAdjoint]
+
 variable [UnivLE.{max u v, w}]
 include h_morphism
 include h_aug
-
-#check (CategoryTheory.SimplicialSites.exists_moduleAugmentationSpectralSequence C J K u0 O O_D aSharp :
-    ∀ X : DerivedCategory.Plus (SheafOfModules.{w} O),
-    ∃ (S : WithAbutment (fun n ↦ moduleAugmentationAbutmentFunctor C J K u0 O O_D aSharp n) X)
-      (pageOneIso : ∀ p q : ℤ,
-        (S.sequence.page 1).X (p, q) ≅
-          (moduleAugmentationPageOneFunctor C J K u0 O O_D aSharp p q).obj X),
-      ∀ p q : ℤ,
-        (pageOneIso p q).hom ≫
-            (moduleAugmentationPageOneDifferential C J K u0 O O_D aSharp p q).app X =
-          (S.sequence.page 1).d (p, q) (p + 1, q) ≫
-            (pageOneIso (p + 1) q).hom)
 
 /- Lemma 85.11.4
 
 For an augmented morphism diagram of sites, the module-valued spectral
 sequences exist simultaneously and are functorial in the bounded-below derived module.
 -/
-@[stacks 0D7F] #check (CategoryTheory.SimplicialSites.moduleAugmentationSpectralSequence_functorial C J K u0 O O_D aSharp :
-    ∃ (S : ∀ X : DerivedCategory.Plus (SheafOfModules.{w} O),
-        WithAbutment (fun n ↦ moduleAugmentationAbutmentFunctor C J K u0 O O_D aSharp n) X)
-      (pageOneIso : ∀ (X : DerivedCategory.Plus (SheafOfModules.{w} O)) (p q : ℤ),
-        ((S X).sequence.page 1).X (p, q) ≅
-          (moduleAugmentationPageOneFunctor C J K u0 O O_D aSharp p q).obj X)
-      (m : ∀ {X Y : DerivedCategory.Plus (SheafOfModules.{w} O)} (f : X ⟶ Y),
-        WithAbutment.Map (fun n ↦ moduleAugmentationAbutmentFunctor C J K u0 O O_D aSharp n) f (S X) (S Y)),
-      (∀ (X : DerivedCategory.Plus (SheafOfModules.{w} O)) (p q : ℤ),
-        (pageOneIso X p q).hom ≫
-            (moduleAugmentationPageOneDifferential C J K u0 O O_D aSharp p q).app X =
-          ((S X).sequence.page 1).d (p, q) (p + 1, q) ≫
-            (pageOneIso X (p + 1) q).hom) ∧
-      (∀ {X Y : DerivedCategory.Plus (SheafOfModules.{w} O)} (f : X ⟶ Y) (p q : ℤ),
-        ((m f).sequenceMap.hom 1).f (p, q) ≫ (pageOneIso Y p q).hom =
-          (pageOneIso X p q).hom ≫
-            (moduleAugmentationPageOneFunctor C J K u0 O O_D aSharp p q).map f) ∧
-      (∀ X : DerivedCategory.Plus (SheafOfModules.{w} O),
-        (m (𝟙 X)).sequenceMap = 𝟙 (S X).sequence) ∧
-      (∀ {X Y Z : DerivedCategory.Plus (SheafOfModules.{w} O)} (f : X ⟶ Y) (g : Y ⟶ Z),
-        (m (f ≫ g)).sequenceMap = (m f).sequenceMap ≫ (m g).sequenceMap))
 
 end CategoryTheory.SimplicialSites
 
@@ -151,11 +107,7 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ �
 variable [∀ (n : SimplexCategory) (P : (F.obj (op n))ᵒᵖ ⥤ Type w),
     (IsAugmentation.stageFunctor F u0 n).op.HasPointwiseRightKanExtension P]
 variable [HasEqualizers (Sheaf K.toGrothendieck (Type w))]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (fiberStageMorphism F J O n).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w}
-      (fiberRingedToposMap F J O φ).structureMap).IsRightAdjoint]
+
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [HasWeakSheafify (topology F J) AddCommGrpCat.{w}]
 variable [HasWeakSheafify K.toGrothendieck AddCommGrpCat.{w}]
@@ -165,53 +117,13 @@ variable [HasSheafify K.toGrothendieck AddCommGrpCat.{w}]
 variable [∀ n, ((J n).toGrothendieck).WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [(topology F J).WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable [K.toGrothendieck.WEqualsLocallyBijective AddCommGrpCat.{w}]
-variable (aSharp : O_D ⟶
-    (IsAugmentation.totalTopos F J K u0).ringDirectImage.obj O)
-variable [(SheafOfModules.restrictScalars.{w}
-    (IsAugmentation.ringedHom F J K u0 O O_D aSharp).structureMap).IsRightAdjoint]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    ((fiberStageMorphism F J O n).comp
-      (IsAugmentation.ringedHom F J K u0 O O_D aSharp)).structureMap).IsRightAdjoint]
-variable [UnivLE.{max u v, w}]
 
-#check (CategoryTheory.Grothendieck.exists_fiberModuleAugmentationSpectralSequence F J K u0 O O_D aSharp :
-    ∀ X : DerivedCategory.Plus (SheafOfModules.{w} O),
-    ∃ (S : WithAbutment
-        (fun n ↦ fiberModuleAugmentationAbutmentFunctor F J K u0 O O_D aSharp n) X)
-      (pageOneIso : ∀ p q : ℤ,
-        (S.sequence.page 1).X (p, q) ≅
-          (fiberModuleAugmentationPageOneFunctor F J K u0 O O_D aSharp p q).obj X),
-      ∀ p q : ℤ,
-        (pageOneIso p q).hom ≫
-            (fiberModuleAugmentationPageOneDifferential F J K u0 O O_D aSharp p q).app X =
-          (S.sequence.page 1).d (p, q) (p + 1, q) ≫
-            (pageOneIso (p + 1) q).hom)
+variable [UnivLE.{max u v, w}]
 
 /- Lemma 85.11.4
 
 For a fiberwise augmented simplicial site, the module-valued spectral
 sequences exist simultaneously and are functorial in the bounded-below derived module.
 -/
-@[stacks 0D7F] #check (CategoryTheory.Grothendieck.fiberModuleAugmentationSpectralSequence_functorial F J K u0 O O_D aSharp :
-    ∃ (S : ∀ X : DerivedCategory.Plus (SheafOfModules.{w} O),
-        WithAbutment (fun n ↦ fiberModuleAugmentationAbutmentFunctor F J K u0 O O_D aSharp n) X)
-      (pageOneIso : ∀ (X : DerivedCategory.Plus (SheafOfModules.{w} O)) (p q : ℤ),
-        ((S X).sequence.page 1).X (p, q) ≅
-          (fiberModuleAugmentationPageOneFunctor F J K u0 O O_D aSharp p q).obj X)
-      (m : ∀ {X Y : DerivedCategory.Plus (SheafOfModules.{w} O)} (f : X ⟶ Y),
-        WithAbutment.Map (fun n ↦ fiberModuleAugmentationAbutmentFunctor F J K u0 O O_D aSharp n) f (S X) (S Y)),
-      (∀ (X : DerivedCategory.Plus (SheafOfModules.{w} O)) (p q : ℤ),
-        (pageOneIso X p q).hom ≫
-            (fiberModuleAugmentationPageOneDifferential F J K u0 O O_D aSharp p q).app X =
-          ((S X).sequence.page 1).d (p, q) (p + 1, q) ≫
-            (pageOneIso X (p + 1) q).hom) ∧
-      (∀ {X Y : DerivedCategory.Plus (SheafOfModules.{w} O)} (f : X ⟶ Y) (p q : ℤ),
-        ((m f).sequenceMap.hom 1).f (p, q) ≫ (pageOneIso Y p q).hom =
-          (pageOneIso X p q).hom ≫
-            (fiberModuleAugmentationPageOneFunctor F J K u0 O O_D aSharp p q).map f) ∧
-      (∀ X : DerivedCategory.Plus (SheafOfModules.{w} O),
-        (m (𝟙 X)).sequenceMap = 𝟙 (S X).sequence) ∧
-      (∀ {X Y Z : DerivedCategory.Plus (SheafOfModules.{w} O)} (f : X ⟶ Y) (g : Y ⟶ Z),
-        (m (f ≫ g)).sequenceMap = (m f).sequenceMap ≫ (m g).sequenceMap))
 
 end CategoryTheory.Grothendieck

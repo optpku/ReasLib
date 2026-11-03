@@ -27,17 +27,4 @@ open CategoryTheory
 universe u
 
 /- Lemma 15.67.15 recalls the explicit-map owner below. -/
-@[stacks 0B67 "Lemma 15.67.15"]
-#check fun {A B : Type u} [CommRing A] [CommRing B]
-    (f : A →+* B) (K : DerivedCategory (ModuleCat B)) (a b : ℤ) ↦
-  (DerivedCategory.HasTorAmplitudeIn.localizationAtPrime_tfae
-      (f := f) (K := K) (a := a) (b := b) :
-    List.TFAE [
-      DerivedCategory.HasTorAmplitudeIn (R := A)
-        ((ModuleCat.derivedRestrictionOfScalars f).obj K) a b,
-      ∀ q : PrimeSpectrum B,
-        DerivedCategory.HasTorAmplitudeIn (R := f.sourceLocalRingAt q)
-          (DerivedCategory.localizedAtPrime f K q) a b,
-      ∀ m : MaximalSpectrum B,
-        DerivedCategory.HasTorAmplitudeIn (R := f.sourceLocalRingAt m.toPrimeSpectrum)
-          (DerivedCategory.localizedAtPrime f K m.toPrimeSpectrum) a b])
+

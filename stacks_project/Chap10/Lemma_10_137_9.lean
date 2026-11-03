@@ -31,8 +31,4 @@ principal-open standard-smooth localizations. -/
 #check @Algebra.Smooth.exists_span_eq_top_isStandardSmooth
 
 /- A smooth commutative ring map is syntomic. -/
-@[stacks 00TA "smooth ring homomorphisms are syntomic"]
-#check @RingHom.Smooth.syntomic
 
-@[stacks 00TA "smooth algebra maps are syntomic"]
-#check @Algebra.Smooth.syntomic

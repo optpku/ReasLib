@@ -43,7 +43,6 @@ namespace AlgebraicGeometry.AlgebraicSpace.CoordinateAxesQuotient
 def originIdeal (k : Type u) [Field k] : Ideal Γ((affineLine k).left, ⊤) :=
   Ideal.span {affineLineCoord k}
 
-
 /-- The ideal sheaf on `𝔸¹_k` cut out by the coordinate `t`. -/
 def originIdealSheaf (k : Type u) [Field k] : (affineLine k).left.IdealSheafData :=
   IdealSheafData.ofIdealTop (originIdeal k)
@@ -92,7 +91,6 @@ private theorem isIntegral_originIdealSheaf_subscheme (k : Type u) [Field k] :
   letI : Nonempty (originIdealSheaf k).subscheme :=
     Nonempty.map (originIdealSheaf k).subscheme.isoSpec.inv inferInstance
   exact isIntegral_of_isAffine_of_isDomain _
-
 
 /-- The support of the origin ideal sheaf is irreducible. -/
 private theorem isIrreducible_originIdealSheaf_support (k : Type u) [Field k] :
@@ -152,7 +150,6 @@ private theorem coheight_originIdealSheaf_support (k : Type u) [Field k] :
   rw [← hsupport]
   exact ((affineLine k).left.isoSpec.inv.isOpenEmbedding.coheight_map z).trans hz
 
-
 /-- The prime divisor of `𝔸¹_k` cut out by the origin, identified with the unique
 closed point of `X` lying over `0`. -/
 def originPrimeDivisor (k : Type u) [Field k] :
@@ -165,32 +162,6 @@ def originPrimeDivisor (k : Type u) [Field k] :
 /-- The ideal sheaf of the origin prime divisor is the coordinate ideal sheaf. -/
 theorem originPrimeDivisor_ideal (k : Type u) [Field k] :
     (originPrimeDivisor k).ideal = originIdealSheaf k := rfl
-
-/-- There is a unique point of `X` lying above the origin of `𝔸¹_k`. -/
-theorem unique_point_over_origin (k : Type u) [Field k]
-    (K : Type u) [Field K] (σ : Spec (CommRingCat.of K) ⟶ base k) :
-    Nonempty
-        ((pullback (toAffineLine k)
-            ((Scheme.fppfTopology.over (base k)).uliftYoneda.{u + 1}.map
-              (affineLineOriginToAffineLine k))).obj.obj
-          (op (Over.mk σ))) ∧
-      Subsingleton
-        ((pullback (toAffineLine k)
-            ((Scheme.fppfTopology.over (base k)).uliftYoneda.{u + 1}.map
-              (affineLineOriginToAffineLine k))).obj.obj
-          (op (Over.mk σ))) :=
-  sorry
-
-/-- The Weil divisor `[x]` of the unique closed point of `X` over `0`. -/
-abbrev originWeilDivisor (k : Type u) [Field k] :
-    AlgebraicGeometry.WeilDivisor (affineLine k).left :=
-  WeilDivisor.single (originPrimeDivisor k)
-
-/-- The origin Weil divisor has coefficient `1` along the origin prime divisor. -/
-theorem originWeilDivisor_coeff_self (k : Type u) [Field k] :
-    (originWeilDivisor k).coeff (originPrimeDivisor k) = 1 := by
-  rw [originWeilDivisor, WeilDivisor.coeff_single]
-  simp
 
 /-- Coefficients of a Weil divisor after doubling the origin coefficient. -/
 def doubleOriginCoeff (k : Type u) [Field k]
@@ -256,7 +227,6 @@ theorem affineLineCoord_ne_zero (k : Type u) [Field k] :
   exact (Scheme.germToFunctionField_injective (affineLine k).left ⊤)
     (h.trans ((affineLine k).left.germToFunctionField ⊤).hom.map_zero.symm)
 
-
 /-- The rational function `t` on `𝔸¹_k`. -/
 def coordinate (k : Type u) [Field k] : (affineLine k).left.functionFieldˣ :=
   Units.mk0 ((affineLine k).left.germToFunctionField ⊤ (affineLineCoord k))
@@ -265,12 +235,6 @@ def coordinate (k : Type u) [Field k] : (affineLine k).left.functionFieldˣ :=
 /-- `coordinate` is the image of the affine-line coordinate in the function field. -/
 theorem coordinate_spec (k : Type u) [Field k] :
     (coordinate k).val = (affineLine k).left.germToFunctionField ⊤ (affineLineCoord k) := rfl
-
-/-- The principal divisor map of `X`, obtained by doubling the origin coefficient of the
-principal divisor on `𝔸¹_k`. -/
-def principalWeilDivisor (k : Type u) [Field k] (f : (affineLine k).left.functionFieldˣ) :
-    AlgebraicGeometry.WeilDivisor (affineLine k).left :=
-  doubleOrigin k (Scheme.principalWeilDivisor (affineLine k).left f)
 
 /-- Every target prime divisor has a point above its generic point in the nodal cover. -/
 theorem primeDivisor_exists_above (k : Type u) [Field k]
@@ -354,109 +318,6 @@ theorem primeDivisor_exists_above (k : Type u) [Field k]
   refine ⟨s W.genericPoint, ?_⟩
   exact congrArg (fun f : (affineLine k).left ⟶ (affineLine k).left ↦ f W.genericPoint) hs
 
-
-/-- Principal-divisor coefficients are differences of quotient lengths in atlas stalks. -/
-theorem principalWeilDivisor_atlas_coeff (k : Type u) [Field k]
-    (f : (affineLine k).left.functionFieldˣ)
-    (p q : Γ((affineLine k).left, ⊤))
-    (hp : (affineLine k).left.germToFunctionField ⊤ p ≠ 0)
-    (hq : (affineLine k).left.germToFunctionField ⊤ q ≠ 0)
-    (hf : (f : (affineLine k).left.functionField) =
-      (affineLine k).left.germToFunctionField ⊤ p /
-        (affineLine k).left.germToFunctionField ⊤ q)
-    (u : (cover k).left) (W : AlgebraicGeometry.PrimeDivisor (affineLine k).left)
-    (huW : (sumOver k).left u = W.genericPoint) :
-    (principalWeilDivisor k f).coeff W =
-      ((Ring.ord ((cover k).left.presheaf.stalk u)
-        ((cover k).left.presheaf.germ ⊤ u (Set.mem_univ u)
-          ((sumOver k).left.appTop p))).toNat : ℤ) -
-      ((Ring.ord ((cover k).left.presheaf.stalk u)
-        ((cover k).left.presheaf.germ ⊤ u (Set.mem_univ u)
-          ((sumOver k).left.appTop q))).toNat : ℤ) := sorry
-
-/-- The target coordinate has principal divisor twice the origin divisor on the quotient. -/
-theorem principalWeilDivisor_coordinate (k : Type u) [Field k] :
-    principalWeilDivisor k (coordinate k) = 2 • originWeilDivisor k := sorry
-
-/-- The subgroup of principal Weil divisors on `X`, as the image of `Prin(𝔸¹_k)` under
-doubling at the origin. -/
-def principalDivisors (k : Type u) [Field k] :
-    AddSubgroup (AlgebraicGeometry.WeilDivisor (affineLine k).left) :=
-  AddSubgroup.map (doubleOriginHom k) (principalWeilDivisors (affineLine k).left)
-
-/-- Membership in `principalDivisors` is the image of a principal divisor under `doubleOrigin`. -/
-theorem mem_principalDivisors_iff (k : Type u) [Field k]
-    (D : AlgebraicGeometry.WeilDivisor (affineLine k).left) :
-    D ∈ principalDivisors k ↔
-      ∃ E ∈ principalWeilDivisors (affineLine k).left, doubleOrigin k E = D :=
-  Iff.rfl
-
-/-- A divisor is principal exactly when its coefficients are orders of one represented
-rational unit at all atlas points above target prime divisors. -/
-theorem principalDivisors_atlas_iff (k : Type u) [Field k]
-    (D : AlgebraicGeometry.WeilDivisor (affineLine k).left) :
-    D ∈ principalDivisors k ↔
-      ∃ (f : (affineLine k).left.functionFieldˣ) (p q : Γ((affineLine k).left, ⊤)),
-        (affineLine k).left.germToFunctionField ⊤ p ≠ 0 ∧
-        (affineLine k).left.germToFunctionField ⊤ q ≠ 0 ∧
-        (f : (affineLine k).left.functionField) =
-          (affineLine k).left.germToFunctionField ⊤ p /
-            (affineLine k).left.germToFunctionField ⊤ q ∧
-        ∀ (u : (cover k).left) (W : AlgebraicGeometry.PrimeDivisor (affineLine k).left),
-          (sumOver k).left u = W.genericPoint →
-            D.coeff W =
-              ((Ring.ord ((cover k).left.presheaf.stalk u)
-                ((cover k).left.presheaf.germ ⊤ u (Set.mem_univ u)
-                  ((sumOver k).left.appTop p))).toNat : ℤ) -
-              ((Ring.ord ((cover k).left.presheaf.stalk u)
-                ((cover k).left.presheaf.germ ⊤ u (Set.mem_univ u)
-                  ((sumOver k).left.appTop q))).toNat : ℤ) := by
-  constructor
-  · intro hD
-    obtain ⟨E, ⟨f, hf⟩, rfl⟩ := (mem_principalDivisors_iff k D).mp hD
-    have hE : E = Scheme.principalWeilDivisor (affineLine k).left f := by
-      apply WeilDivisor.ext
-      intro W
-      exact hf W
-    letI : IsAffine (affineLine k).left :=
-      inferInstanceAs (IsAffine 𝔸(ULift.{u} (Fin 1); base k))
-    letI := functionField_isFractionRing_of_isAffineOpen (affineLine k).left ⊤
-      (isAffineOpen_top _)
-    obtain ⟨p, q, hq, hpq⟩ :=
-      IsFractionRing.div_surjective Γ((affineLine k).left, ⊤)
-        (f : (affineLine k).left.functionField)
-    have hq' : (affineLine k).left.germToFunctionField ⊤ q ≠ 0 :=
-      IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hq
-    have hp' : (affineLine k).left.germToFunctionField ⊤ p ≠ 0 := by
-      intro hp
-      apply f.ne_zero
-      rw [← hpq]
-      change (affineLine k).left.germToFunctionField ⊤ p /
-        (affineLine k).left.germToFunctionField ⊤ q = 0
-      rw [hp, zero_div]
-    refine ⟨f, p, q, hp', hq', hpq.symm, ?_⟩
-    intro u W huW
-    rw [hE]
-    exact principalWeilDivisor_atlas_coeff k f p q hp' hq' hpq.symm u W huW
-  · rintro ⟨f, p, q, hp, hq, hf, hcoeff⟩
-    apply (mem_principalDivisors_iff k D).mpr
-    refine ⟨Scheme.principalWeilDivisor (affineLine k).left f,
-      principalWeilDivisor_mem_principalWeilDivisors _ f, ?_⟩
-    apply WeilDivisor.ext
-    intro W
-    obtain ⟨u, huW⟩ := primeDivisor_exists_above k W
-    exact (principalWeilDivisor_atlas_coeff k f p q hp hq hf u W huW).trans
-      (hcoeff u W huW).symm
-
-/-- The Weil divisor class group of the coordinate-axes quotient space. -/
-abbrev classGroup (k : Type u) [Field k] : Type u :=
-  AlgebraicGeometry.WeilDivisor (affineLine k).left ⧸ principalDivisors k
-
-/-- The canonical quotient map from Weil divisors to the class group of `X`. -/
-abbrev classGroupMk (k : Type u) [Field k] :
-    AlgebraicGeometry.WeilDivisor (affineLine k).left →+ classGroup k :=
-  QuotientAddGroup.mk' (principalDivisors k)
-
 /-- The homomorphism recording the origin coefficient of a Weil divisor. -/
 def originCoeffHom (k : Type u) [Field k] :
     AlgebraicGeometry.WeilDivisor (affineLine k).left →+ ℤ where
@@ -468,64 +329,5 @@ def originCoeffHom (k : Type u) [Field k] :
 def originCoeffModTwoHom (k : Type u) [Field k] :
     AlgebraicGeometry.WeilDivisor (affineLine k).left →+ ZMod 2 :=
   (Int.castAddHom (ZMod 2)).comp (originCoeffHom k)
-
-/-- Principal divisors of `X` lie in the kernel of the origin-coefficient map modulo `2`. -/
-theorem originCoeffModTwoHom_ker (k : Type u) [Field k] :
-    principalDivisors k ≤ (originCoeffModTwoHom k).ker := by
-  classical
-  intro D hD
-  obtain ⟨E, _, rfl⟩ := (mem_principalDivisors_iff k D).mp hD
-  change ((doubleOriginCoeff k E (originPrimeDivisor k) : ℤ) : ZMod 2) = 0
-  simp [doubleOriginCoeff, Int.cast_mul, show (2 : ZMod 2) = 0 from rfl]
-
-/-- The descended origin-coefficient map on the class group of `X`. -/
-def classGroupHomZMod (k : Type u) [Field k] : classGroup k →+ ZMod 2 :=
-  QuotientAddGroup.lift (principalDivisors k) (originCoeffModTwoHom k)
-    (originCoeffModTwoHom_ker k)
-
-/-- Taking the origin class with the residue coefficient inverts the class-group map. -/
-theorem classGroupHomZMod_leftInverse (k : Type u) [Field k] :
-    Function.LeftInverse
-      (fun n : ZMod 2 ↦ classGroupMk k (n.val • originWeilDivisor k))
-      (classGroupHomZMod k) := sorry
-
-/-- The origin-coefficient map recovers each residue modulo two from its origin class. -/
-theorem classGroupHomZMod_rightInverse (k : Type u) [Field k] :
-    Function.RightInverse
-      (fun n : ZMod 2 ↦ classGroupMk k (n.val • originWeilDivisor k))
-      (classGroupHomZMod k) := by
-  classical
-  intro n
-  change (((n.val • originWeilDivisor k).coeff (originPrimeDivisor k) : ℤ) : ZMod 2) = n
-  rw [WeilDivisor.coeff_nsmul]
-  have hcoeff : (originWeilDivisor k).coeff (originPrimeDivisor k) = 1 := by
-    change (if originPrimeDivisor k = originPrimeDivisor k then (1 : ℤ) else 0) = 1
-    simp
-  simp [hcoeff]
-
-/-- The identification `Cl(X) ≃ ℤ/2ℤ` sending the class of `[x]` to `1`. -/
-def classGroupEquivZMod (k : Type u) [Field k] :
-    classGroup k ≃+ ZMod 2 where
-  toFun := classGroupHomZMod k
-  invFun n := classGroupMk k (n.val • originWeilDivisor k)
-  left_inv := classGroupHomZMod_leftInverse k
-  right_inv := classGroupHomZMod_rightInverse k
-  map_add' := (classGroupHomZMod k).map_add
-
-/-- The class-group equivalence evaluates by the origin coefficient modulo `2`. -/
-theorem classGroupEquivZMod_apply (k : Type u) [Field k]
-    (D : AlgebraicGeometry.WeilDivisor (affineLine k).left) :
-    classGroupEquivZMod k (classGroupMk k D) = originCoeffModTwoHom k D := rfl
-
-/-- The class of the origin prime divisor is the generator `1` of `ℤ/2ℤ`. -/
-theorem classGroupEquivZMod_origin (k : Type u) [Field k] :
-    classGroupEquivZMod k (classGroupMk k (originWeilDivisor k)) = 1 := by
-  classical
-  rw [classGroupEquivZMod_apply]
-  change (((originWeilDivisor k).coeff (originPrimeDivisor k) : ℤ) : ZMod 2) = 1
-  have hcoeff : (originWeilDivisor k).coeff (originPrimeDivisor k) = 1 := by
-    change (if originPrimeDivisor k = originPrimeDivisor k then (1 : ℤ) else 0) = 1
-    simp
-  rw [hcoeff, Int.cast_one]
 
 end AlgebraicGeometry.AlgebraicSpace.CoordinateAxesQuotient

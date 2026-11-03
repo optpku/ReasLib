@@ -33,12 +33,4 @@ variable {J : GrothendieckTopology C} {K : GrothendieckTopology D}
 variable {F : C ⥤ D} [F.IsContinuous J K]
 variable {S : Sheaf J RingCat.{w}} {R : Sheaf K RingCat.{w}}
 
-/-- A locally surjective coefficient map induces an epimorphism from the unit module to the
-pushed-forward unit module. -/
-@[stacks 01C2 "structure module quotient"]
-instance unitMap_epi
-    (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{w} J K).obj R)
-    [Sheaf.IsLocallySurjective φ] :
-    Epi (SheafOfModules.unitToPushforwardObjUnit φ) := sorry
-
 end SheafOfModules.PushforwardContinuous

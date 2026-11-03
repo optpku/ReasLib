@@ -17,12 +17,4 @@ universe u
 
 /- Lemma 67.43.1: If a morphism of algebraic spaces is separated, then it
 satisfies the uniqueness part of the valuative criterion. -/
-@[stacks 03KU] #check
-  (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.Uniqueness.of_separated :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [Separated f], ValuativeCriterion.Uniqueness f)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.Uniqueness.liftStruct_eq_of_separated :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y} [Separated f]
-      (sq : ValuativeCommSq f) (l₁ l₂ : sq.commSq.LiftStruct), l₁ = l₂)

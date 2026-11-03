@@ -17,12 +17,4 @@ closed subset.  This full subcategory is coreflective, with coreflector `i_* ∘
 
 #check @AlgebraicGeometry.RingedSpace.ClosedSubset.SupportedDerived
 #check @AlgebraicGeometry.RingedSpace.ModuleDerived.SupportedOn.inclusion
-#check @SheafOfModules.ClosedSubset.Derived.Pushforward.mem_essImage_iff_supported
-#check @SheafOfModules.ClosedSubset.Derived.Pushforward.obj_supported
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.Derived.Pushforward.toSupported
-#check @SheafOfModules.ClosedSubset.Derived.Pushforward.toSupportedCompιIso
-#check @SheafOfModules.ClosedSubset.Derived.Pushforward.toSupported_isEquivalence
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.SupportedDerived.coreflector
-@[stacks 0AEF]
-#check @AlgebraicGeometry.RingedSpace.ClosedSubset.SupportedDerived.adjunction
-#check @SheafOfModules.ClosedSubset.SupportedDerived.inclusionCoreflective
+

@@ -37,23 +37,6 @@ variable (ι : Type v)
 noncomputable abbrev coeffMap : (ι →₀ R) →ₗ[R] ι →₀ (R ⧸ I) :=
   Finsupp.mapRange.linearMap (I.mkQ : R →ₗ[R] R ⧸ I)
 
-/-- Coefficientwise reduction sends the `i`-th coefficient to its quotient
-class modulo `I`. -/
-@[simp, stacks 07LV "finsupp coefficient quotient on coefficients"]
-theorem coeffMap_apply (x : ι →₀ R) (i : ι) :
-    coeffMap I ι x i = Ideal.Quotient.mk I (x i) := sorry
-
-/-- Coefficientwise reduction on a free `Finsupp` module is surjective. -/
-@[stacks 07LV "finsupp coefficient quotient surjective"]
-theorem coeffMap_surjective :
-    Function.Surjective (coeffMap I ι) := sorry
-
-/-- The kernel of coefficientwise reduction is the ideal multiple of the
-free source module. -/
-@[stacks 07LV "finsupp coefficient quotient kernel"]
-theorem ker_coeffMap :
-    LinearMap.ker (coeffMap I ι) = I • (⊤ : Submodule R (ι →₀ R)) := sorry
-
 /-- Quotienting a free `Finsupp` module by `I • ⊤` is canonically the free
 module over `R ⧸ I`.  The equivalence is constructed directly from
 coefficientwise reduction; its non-Prop data does not depend on deferred
@@ -93,18 +76,5 @@ noncomputable def quotientLinearEquiv :
     exact Finsupp.mapRange_surjective I.mkQ I.mkQ.map_zero I.mkQ_surjective
   (Submodule.quotEquivOfEq _ _ hker.symm).trans <|
     LinearMap.quotKerEquivOfSurjective (coeffMap I ι) hsurj
-
-/-- `quotientLinearEquiv` sends a quotient representative to the
-coefficientwise reduced finitely supported vector. -/
-@[simp, stacks 07LV "finsupp free quotient equivalence on representatives"]
-theorem quotientLinearEquiv_apply_mk (x : ι →₀ R) :
-    quotientLinearEquiv I ι (Submodule.Quotient.mk x) = coeffMap I ι x := sorry
-
-/-- The inverse of `quotientLinearEquiv` sends a coefficientwise quotient
-of a finitely supported vector back to its quotient class. -/
-@[simp, stacks 07LV "finsupp free quotient inverse on representatives"]
-theorem quotientLinearEquiv_symm_apply_coeffMap (x : ι →₀ R) :
-    (quotientLinearEquiv I ι).symm (coeffMap I ι x) =
-      Submodule.Quotient.mk x := sorry
 
 end Ideal.Quotient.Finsupp

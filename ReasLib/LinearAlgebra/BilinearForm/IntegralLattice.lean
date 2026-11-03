@@ -518,14 +518,4 @@ theorem rightMap_injective (C : IntegralLatticePair V) :
   rw [← projection_add_projection C x]
   exact Submodule.add_mem_sup hA hB
 
-/-- The cokernel of the map to the sublattice discriminant group is a quotient
-of the ambient discriminant group via the induced cokernel map. -/
-theorem leftCokernelMap_surjective (C : IntegralLatticePair V) :
-    Function.Surjective C.leftCokernelMap := sorry
-
-/-- The cokernel of the map to the orthogonal lattice discriminant group is a
-quotient of the ambient discriminant group via the induced cokernel map. -/
-theorem rightCokernelMap_surjective (C : IntegralLatticePair V) :
-    Function.Surjective C.rightCokernelMap := sorry
-
 end IntegralLatticePair

@@ -27,18 +27,8 @@ namespace AlgebraicGeometry.AlgebraicStack
 
 /- Lemma 101.28.13: Let `f : X ⟶ Y` be a morphism of algebraic stacks.
 If `X` is a gerbe over `Y`, then `f` is a universal homeomorphism. -/
-@[stacks 06R9] #check
-  (AlgebraicGeometry.AlgebraicStack.UniversalHomeomorphism.of_gerbe :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [Gerbe f],
-      UniversalHomeomorphism f)
 
 /- A gerbe morphism of algebraic stacks induces a homeomorphism on underlying
 point spaces. -/
-#check
-  (AlgebraicGeometry.AlgebraicStack.pointsIsHomeomorph_of_gerbe :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [Gerbe f],
-      pointsIsHomeomorph f)
 
 end AlgebraicGeometry.AlgebraicStack

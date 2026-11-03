@@ -25,8 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Groupoid
 
-/-- The stabilizer of a groupoid scheme as a bundled group object over its object scheme. -/
-noncomputable abbrev stabilizer {S : Scheme.{u}} (G : Groupoid S) : Grp (Over G.U) :=
-  AlgebraicGeometry.GroupoidScheme.stabilizer G
-
 end AlgebraicGeometry.Scheme.Groupoid

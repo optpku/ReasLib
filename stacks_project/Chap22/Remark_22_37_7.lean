@@ -33,8 +33,4 @@ variable {Z : C} (hZ : P.coneOfMap Z)
 /- Remark 22.37.7 (09SB): a natural comparison between two triangulated functors on the full
 subcategory of graded-projective differential graded modules induces an isomorphism on every
 object that is a cone of a morphism between such modules. -/
-@[stacks 09SB] #check
-  (CategoryTheory.Functor.ConeComparison.nonempty_objIso P e hZ :
-    Nonempty (F.obj Z ≅ G.obj Z))
 
-#check @CategoryTheory.Functor.ConeComparison.coneIso

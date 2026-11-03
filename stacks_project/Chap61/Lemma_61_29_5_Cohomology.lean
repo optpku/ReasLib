@@ -37,16 +37,7 @@ variable [MonoidalPreadditive (Sheaf (topology X) (ModuleCat.{w} Λ))]
 variable [∀ (K L : CochainComplex (Sheaf (topology X) (ModuleCat.{w} Λ)) ℤ),
   HomologicalComplex.HasMapBifunctor K L
     (curriedTensor (Sheaf (topology X) (ModuleCat.{w} Λ))) (ComplexShape.up ℤ)]
-variable [DerivedCategory.DerivedTensor.Right.Has
-  (C := Sheaf (topology X) (ModuleCat.{w} Λ))]
-variable [DerivedCategory.DerivedTensor.Left.Has
-  (C := Sheaf (topology X) (ModuleCat.{w} Λ))]
 
 attribute [instance] ObjectProperty.instHasZeroMorphismsFullSubcategory Preadditive.fullSubcategory
-
-attribute [-instance] ObjectProperty.instHasZeroMorphismsFullSubcategory Preadditive.fullSubcategory in
-#check (AlgebraicGeometry.Scheme.ProEt.idealPowerTensorSystem :
-  ∀ (I : Ideal Λ) (K : DerivedCategory (Sheaf (topology X) (ModuleCat.{w} Λ))),
-    SequentialInverseSystem (DerivedCategory (Sheaf (topology X) (ModuleCat.{w} Λ))))
 
 end

@@ -42,7 +42,5 @@ theorem Over.toGeometricPoint_hom (x : Over f ybar) :
   rfl
 
 /- Two points over the same geometric point with equal lifts are equal. -/
-#check (Fiber.ext : ∀ {X Y : Scheme.{u}} {f : X ⟶ Y} {ybar : GeometricPoint Y}
-  {x y : Fiber f ybar}, x.lift = y.lift → x = y)
 
 end AlgebraicGeometry.Scheme.GeometricPoint

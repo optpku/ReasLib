@@ -28,9 +28,4 @@ namespace Module.FinitePresentation
 variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- Every Fitting ideal of a finitely presented module is finitely generated. -/
-@[stacks 07ZA "finite generation of Fitting ideals"]
-theorem fittingIdeal_fg [Module.FinitePresentation R M] (k : ℕ) :
-    (fittingIdeal R M k).FG := sorry
-
 end Module.FinitePresentation

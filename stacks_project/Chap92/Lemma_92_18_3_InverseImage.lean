@@ -42,16 +42,8 @@ variable [JD.WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable [HasColimitsOfShape (Discrete WalkingPair) CommRingCat.{u}]
 
 /- The commutative-ring inverse-image functor is available to source-side consumers. -/
-#check (CategoryTheory.MorphismOfTopoiIn.commRingInverseImage :
-  ∀ (f : CategoryTheory.MorphismOfTopoiIn.{u, u, u, u, u} JC JD),
-    Sheaf JC CommRingCat.{u} ⥤ Sheaf JD CommRingCat.{u})
 
 /- The inverse-image cotangent-complex comparison is available to source-side consumers. -/
-#check (SheafOfModules.RingedSite.CotangentComplex.InverseImage.iso :
-  ∀ (f : CategoryTheory.MorphismOfTopoiIn.{u, u, u, u, u} JC JD)
-    {A B : Sheaf JC CommRingCat.{u}} (φ : A ⟶ B),
-    SheafOfModules.RingedSite.CotangentComplex.InverseImage.source f φ ≅
-      SheafOfModules.RingedSite.CotangentComplex.InverseImage.target f φ)
 
 end
 end

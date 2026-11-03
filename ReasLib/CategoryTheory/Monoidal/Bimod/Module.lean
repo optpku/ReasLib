@@ -57,15 +57,6 @@ def IsFlat (M : RightModule A) : Prop :=
 abbrev flatObjects (A : Mon C) : ObjectProperty (RightModule A) :=
   fun M ↦ IsFlat M
 
-/-- Relative flatness is exactly exactness of the balanced tensor functor. -/
-theorem isFlat_iff (M : RightModule A) :
-    IsFlat M ↔ exactFunctor (LeftModule A) C (tensorFunctor M) := sorry
-
-/-- The generic relative tensor is Mathlib's coequalizer-based bimodule tensor. -/
-@[simp]
-theorem tensor_eq (M : RightModule A) (N : LeftModule A) :
-    tensor M N = (M.tensorBimod N).X := sorry
-
 namespace LeftModule
 
 /-- Balanced tensor with a fixed left `A`-module, as a functor on right `A`-modules. -/
@@ -87,16 +78,6 @@ def IsFlat (N : LeftModule A) : Prop :=
 @[stacks 0FSA "generic flat left module object property"]
 abbrev flatObjects (A : Mon C) : ObjectProperty (LeftModule A) :=
   fun N ↦ IsFlat N
-
-/-- Left relative flatness is exactly exactness of the balanced tensor functor on right modules. -/
-@[stacks 0FSA "generic left relative flatness criterion"]
-theorem isFlat_iff (N : LeftModule A) :
-    IsFlat N ↔ exactFunctor (RightModule A) C (tensorFunctor N) := sorry
-
-/-- The left-oriented relative tensor is Mathlib's coequalizer-based bimodule tensor. -/
-@[stacks 0FSA "generic left relative tensor comparison", simp]
-theorem tensor_eq (N : LeftModule A) (M : RightModule A) :
-    tensor N M = (M.tensorBimod N).X := sorry
 
 end LeftModule
 

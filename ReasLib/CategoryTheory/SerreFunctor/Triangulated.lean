@@ -21,16 +21,6 @@ namespace CategoryTheory.SerreFunctor
 
 variable {T : Type u} [Category.{v} T] [Preadditive T]
 
-/-- The underlying functor of a Serre functor on a Hom-finite triangulated category admits
-an explicit triangulated structure. -/
-theorem hasTriangulatedStructure
-    {k : Type w} [Field k] [Linear k T]
-    [Limits.HasZeroObject T] [HasShift T ℤ]
-    [∀ n : ℤ, (shiftFunctor T n).Additive] [Pretriangulated T] [IsTriangulated T]
-    (hfinite : ∀ X Y : T, FiniteDimensional k (X ⟶ Y))
-    (S : SerreFunctor k T) :
-    Functor.HasTriangulatedStructure S.toEquivalence.functor := sorry
-
 end CategoryTheory.SerreFunctor
 
 end

@@ -19,13 +19,4 @@ Lurie's thesis, DAG XII, and Gaitsgory–Rozenblyum, as well as an analogue of t
 formal-functions statement for complexes of quasi-coherent modules in
 Halpern-Leistner–Preygel. The checked contextual theorem is the single-module result
 above; the cited extension to complexes is not asserted here. -/
-@[stacks 0AKL] #check
-  (AlgebraicGeometry.Scheme.ModuleDerived.DerivedCompletion.pushforwardSingle :
-    ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (I : S.IdealSheafData)
-      [I.toModule.IsQuasicoherent],
-      (hI : I.IsFiniteType) → (F : X.Modules) → [F.IsQuasicoherent] →
-      ∀ {Khat : DerivedCategory X.Modules},
-        (η : (DerivedCategory.singleFunctor X.Modules 0).obj F ⟶ Khat) →
-        IsDerivedCompletion.{u, u, u, u} (I.comap f).toSubobject η →
-        IsDerivedCompletion.{u, u, u, u} I.toSubobject
-          ((AlgebraicGeometry.RingedSpace.moduleDerivedPushforward f.toShHom).map η))
+

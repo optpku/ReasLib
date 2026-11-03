@@ -29,4 +29,3 @@ quasi-compact test set for filtered global sections. -/
 
 @[stacks 0GMS "generators"] #check @CategoryTheory.GrothendieckTopology.QuasiCompact.TestSet.GeneratorHypotheses
 
-@[stacks 0GMS "test set"] #check @CategoryTheory.GrothendieckTopology.QuasiCompact.TestSet.exists_of_cases

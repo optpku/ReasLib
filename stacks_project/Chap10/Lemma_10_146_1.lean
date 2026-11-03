@@ -37,25 +37,8 @@ variable [IsLocalRing R] [IsLocalRing S] [IsLocalHom (algebraMap R S)]
 
 #check @Algebra.Etale.formallyEtale
 #check @Algebra.IsEtaleAt.exists_isStandardEtale
-#check @RingHom.FormallyEtale.quotientMap_pow_bijective
-#check @Ideal.span_singleton_pow
 
-/-- Lemma 10.146.1 (0GSD): if a local map `R → S` is a localization of an
-étale `R`-algebra and induces a bijection on residue fields, then some
-`t ∈ maximalIdeal R` makes every positive-power quotient map bijective. -/
-@[stacks 0GSD]
-theorem exists_maximalIdealElement_forall_bijective_powQuotientMap
-    (het : ∃ (T : Type (max u v)) (_ : CommRing T) (_ : Algebra R T) (_ : Algebra T S)
-      (_ : IsScalarTower R T S) (_ : Etale R T) (M : Submonoid T),
-        IsLocalization M S)
-    (hres : Function.Bijective (ResidueField.map (algebraMap R S))) :
-    ∃ t ∈ maximalIdeal R, ∀ n : ℕ+,
-      Function.Bijective
-        ((Ideal.quotientMap
-            (Ideal.map (algebraMap R S) (Ideal.span ({t ^ (n : ℕ)} : Set R)))
-            (algebraMap R S) Ideal.le_comap_map) :
-          R ⧸ Ideal.span ({t ^ (n : ℕ)} : Set R) →+*
-            S ⧸ Ideal.map (algebraMap R S) (Ideal.span ({t ^ (n : ℕ)} : Set R))) := sorry
+#check @Ideal.span_singleton_pow
 
 end
 

@@ -177,41 +177,4 @@ def extendHom {I : FilteredObject.Finite.category C} [FilteredObject.IsFilteredI
     exact I.obj.filtration.stage_mono (min_le_left a b)
   exact extendAtBoundsHom A B (min a b) b (min_le_right _ _) hmin f u
 
-/-- The total underlying formula preserves the filtration on the source-faithful inputs. -/
-theorem extendHom_preserves {A B : FilteredObject C} {I : FilteredObject.Finite.category C}
-    [FilteredObject.IsFilteredInjective I.obj] (f : A ⟶ I.obj) (u : A ⟶ B)
-    [Mono u.hom] (hu : FilteredObject.Hom.Strict u) (p : ℤ) :
-    (I.obj.filtration.stage p).Factors
-      ((B.filtration.stage p).arrow ≫ extendHom A B f.hom u.hom) := sorry
-
-/-- The specified objectwise extension. Its underlying map is the explicit total recursion;
-filtration preservation is a separate proof law and cannot influence any extension choice. -/
-@[stacks 05TR "explicit extension across a strict monomorphism"]
-def extend {A B : FilteredObject C} {I : FilteredObject.Finite.category C}
-    [FilteredObject.IsFilteredInjective I.obj] (f : A ⟶ I.obj) (u : A ⟶ B)
-    [Mono u.hom] (hu : FilteredObject.Hom.Strict u) : B ⟶ I.obj :=
-  FilteredObject.Hom.mk (extendHom A B f.hom u.hom) (extendHom_preserves f u hu)
-
-/-- Computation of the actual ambient extension map. -/
-@[simp]
-theorem extend_hom {A B : FilteredObject C} {I : FilteredObject.Finite.category C}
-    [FilteredObject.IsFilteredInjective I.obj] (f : A ⟶ I.obj) (u : A ⟶ B)
-    [Mono u.hom] (hu : FilteredObject.Hom.Strict u) :
-    (extend f u hu).hom = extendHom A B f.hom u.hom := rfl
-
-/-- The explicit extension restricts to the given map. -/
-@[reassoc, stacks 05TR "restriction of the explicit filtered-injective extension"]
-theorem extend_fac {A B : FilteredObject C} {I : FilteredObject.Finite.category C}
-    [FilteredObject.IsFilteredInjective I.obj] (f : A ⟶ I.obj) (u : A ⟶ B)
-    [Mono u.hom] (hu : FilteredObject.Hom.Strict u) : u ≫ extend f u hu = f := sorry
-
-/-- A map to a finite filtered-injective object extends across a strict monomorphism.  The witness
-is the explicit finite recursion `extend`. -/
-@[stacks 05TR]
-theorem factors {A B : FilteredObject C} {I : FilteredObject.Finite.category C}
-    [FilteredObject.IsFilteredInjective I.obj] (f : A ⟶ I.obj) (u : A ⟶ B)
-    [Mono u.hom] (hu : FilteredObject.Hom.Strict u) :
-    ∃ g : B ⟶ I.obj, u ≫ g = f :=
-  ⟨extend f u hu, extend_fac f u hu⟩
-
 end CategoryTheory.FilteredObject.Finite.FilteredInjective

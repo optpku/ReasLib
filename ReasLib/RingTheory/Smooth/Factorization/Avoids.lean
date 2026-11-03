@@ -57,13 +57,6 @@ def of (F : AlgHom.Factorisation.Finite φ)
   { base := F
     not_le := not_le }
 
-/-- The finite presentation, triangle law, and avoidance condition carried
-by an avoiding factorisation. -/
-theorem spec (F : Avoids φ J) :
-    Algebra.FinitePresentation R F.mid ∧
-      F.toTarget.comp F.fromSource = φ ∧
-      ¬ F.toTarget.singularIdealIn ≤ J := sorry
-
 end Avoids
 
 end AlgHom.Factorisation.Finite

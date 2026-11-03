@@ -28,34 +28,4 @@ variable {B : Type uB} [Category.{vB} B] [Preadditive B]
 variable {F G : CohomologicalDeltaFunctor A B} (τ : Hom F G)
 variable {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ)
 
-/-- The `Fⁿ(X₁)` component of an exact-window model map. -/
-@[simp]
-theorem app_zero :
-    (exactWindowMap τ hS n).app 0 = (τ.app n).app S.X₁ := sorry
-
-/-- The `Fⁿ(X₂)` component of an exact-window model map. -/
-@[simp]
-theorem app_one :
-    (exactWindowMap τ hS n).app 1 = (τ.app n).app S.X₂ := sorry
-
-/-- The `Fⁿ(X₃)` component of an exact-window model map. -/
-@[simp]
-theorem app_two :
-    (exactWindowMap τ hS n).app 2 = (τ.app n).app S.X₃ := sorry
-
-/-- The `Fⁿ⁺¹(X₁)` component of an exact-window model map. -/
-@[simp]
-theorem app_three :
-    (exactWindowMap τ hS n).app 3 = (τ.app (n + 1)).app S.X₁ := sorry
-
-/-- The `Fⁿ⁺¹(X₂)` component of an exact-window model map. -/
-@[simp]
-theorem app_four :
-    (exactWindowMap τ hS n).app 4 = (τ.app (n + 1)).app S.X₂ := sorry
-
-/-- The `Fⁿ⁺¹(X₃)` component of an exact-window model map. -/
-@[simp]
-theorem app_five :
-    (exactWindowMap τ hS n).app 5 = (τ.app (n + 1)).app S.X₃ := sorry
-
 end CategoryTheory.CohomologicalDeltaFunctor.exactWindowMap

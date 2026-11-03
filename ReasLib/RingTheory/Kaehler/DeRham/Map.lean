@@ -135,7 +135,6 @@ theorem relations_map (a : A →+* A') (b : B →+* B')
   change E' (freeMap b p y) = 0
   rw [heval, hy, map_zero]
 
-
 /-- The map on relative differential forms, semilinear along the total-ring map. -/
 @[stacks 0FKF]
 def formMap (a : A →+* A') (b : B →+* B')
@@ -187,28 +186,6 @@ private theorem quotient_single (p : ℕ) (x : Generator B p) (c : B) :
     (Finsupp.single x c - Finsupp.single (c * x.1, x.2) 1) = 0
   simp [DifferentialOperator.DeRham.basicForm, mul_smul]
 
-/-- Maps induced by commuting ring squares intertwine the de Rham differentials. -/
-theorem map_d (a : A →+* A') (b : B →+* B')
-    (h : (algebraMap A' B').comp a = b.comp (algebraMap A B))
-    (p : ℕ) (x : Form A B p) :
-    map a b h (p + 1) (d A B p x) = d A' B' p (map a b h p x) := by
-  let δ : Form A B p →+ Form A B (p + 1) := (d A B p).hom.toAddMonoidHom
-  let δ' : Form A' B' p →+ Form A' B' (p + 1) := (d A' B' p).hom.toAddMonoidHom
-  change map a b h (p + 1) (δ x) = δ' (map a b h p x)
-  refine Submodule.Quotient.induction_on _ x fun y ↦ ?_
-  induction y using Finsupp.induction_linear with
-  | zero => simp
-  | add y z hy hz => simp [Submodule.Quotient.mk_add, map_add, hy, hz]
-  | single y c =>
-      change map a b h (p + 1) (d A B p ((relations A B p).mkQ
-        (Finsupp.single y c))) = d A' B' p (map a b h p
-          ((relations A B p).mkQ (Finsupp.single y c)))
-      rw [quotient_single]
-      simp only [d_basic, exact, map_basic, map_one]
-      congr 1
-      funext i
-      cases i using Fin.cases <;> rfl
-
 end KaehlerDifferential.DeRham
 
 namespace CommRingCat.DeRham
@@ -232,24 +209,6 @@ noncomputable def term (f : A ⟶ B) (p : ℕ) : ModuleCat.{u} A :=
 noncomputable def basic (f : A ⟶ B) (p : ℕ) (b₀ : B) (bs : Fin p → B) : form f p :=
   letI := f.hom.toAlgebra
   KaehlerDifferential.DeRham.basic A B p b₀ bs
-
-/-- The degree-raising differential on scalar-restricted categorical de Rham terms. -/
-@[stacks 0FKF]
-noncomputable def d (f : A ⟶ B) (p : ℕ) : term f p ⟶ term f (p + 1) :=
-  letI := f.hom.toAlgebra
-  KaehlerDifferential.DeRham.d A B p
-
-/-- Consecutive categorical de Rham differentials compose to zero. -/
-theorem d_sq (f : A ⟶ B) (p : ℕ) :
-    d f p ≫ d f (p + 1) = 0 := by
-  letI := f.hom.toAlgebra
-  exact KaehlerDifferential.DeRham.d_sq A B p
-
-/-- The algebraic de Rham complex attached to a morphism of commutative rings. -/
-@[stacks 0FKF]
-noncomputable def complex (f : A ⟶ B) : CochainComplex (ModuleCat.{u} A) ℕ :=
-  letI := f.hom.toAlgebra
-  KaehlerDifferential.DeRham.complex A B
 
 /-- The ring-homomorphism equality supplied by a commutative categorical square. -/
 theorem hom_comm {a : A ⟶ A'} {f : A ⟶ B} {f' : A' ⟶ B'} {b : B ⟶ B'}
@@ -293,45 +252,9 @@ theorem mapApp_basic {a : A ⟶ A'} {f : A ⟶ B} {f' : A' ⟶ B'} {b : B ⟶ B'
       basic f' p (b b₀) (fun i ↦ b (bs i)) :=
   formMapApp_basic sq p b₀ bs
 
-/-- The categorical square map commutes with consecutive de Rham differentials. -/
-theorem mapApp_d {a : A ⟶ A'} {f : A ⟶ B} {f' : A' ⟶ B'} {b : B ⟶ B'}
-    (sq : CommSq a f f' b) (p : ℕ) :
-    d f p ≫ mapApp sq (p + 1) =
-      mapApp sq p ≫ (ModuleCat.restrictScalars a.hom).map (d f' p) := by
-  letI := f.hom.toAlgebra
-  letI := f'.hom.toAlgebra
-  ext x
-  exact KaehlerDifferential.DeRham.map_d a.hom b.hom (hom_comm sq) p x
-
 /-- Restriction of scalars on cochain complexes along a ring morphism. -/
 abbrev restriction (a : A ⟶ A') :=
   (ModuleCat.restrictScalars a.hom).mapHomologicalComplex (ComplexShape.up ℕ)
-
-/-- The degreewise square maps satisfy the full complex commutativity relation. -/
-theorem mapApp_comm {a : A ⟶ A'} {f : A ⟶ B} {f' : A' ⟶ B'} {b : B ⟶ B'}
-    (sq : CommSq a f f' b) (i j : ℕ) (hij : (ComplexShape.up ℕ).Rel i j) :
-    mapApp sq i ≫ ((restriction a).obj (complex f')).d i j =
-      (complex f).d i j ≫ mapApp sq j := by
-  have h : i + 1 = j := hij
-  subst j
-  change mapApp sq i ≫ (ModuleCat.restrictScalars a.hom).map
-      ((complex f').d i (i + 1)) = (complex f).d i (i + 1) ≫ mapApp sq (i + 1)
-  simpa only [complex, KaehlerDifferential.DeRham.complex, CochainComplex.of_d, d, term]
-    using (mapApp_d sq i).symm
-
-/-- The morphism of de Rham complexes induced by a commutative square of rings. -/
-@[stacks 0FKF]
-noncomputable def map {a : A ⟶ A'} {f : A ⟶ B} {f' : A' ⟶ B'} {b : B ⟶ B'}
-    (sq : CommSq a f f' b) :
-    complex f ⟶ (restriction a).obj (complex f') where
-  f p := mapApp sq p
-  comm' i j hij := mapApp_comm sq i j hij
-
-/-- The degree-`p` component of the algebraic de Rham map is the corresponding term map. -/
-@[simp, stacks 0FKF "degreewise component of algebraic de Rham maps"]
-theorem map_f {a : A ⟶ A'} {f : A ⟶ B} {f' : A' ⟶ B'} {b : B ⟶ B'}
-    (sq : CommSq a f f' b) (p : ℕ) :
-    (map sq).f p = mapApp sq p := rfl
 
 /-- The commutative square with identity horizontal maps and vertical map `f`. -/
 @[stacks 0FKF "identity square for algebraic de Rham maps"]
@@ -456,30 +379,6 @@ theorem mapApp_comp
       DeRham.mapApp (CommSq.horiz_comp sq sq') p := by
   ext x
   exact DeRham.mapApp_comp_apply sq sq' p x
-
-/-- The complex map of an identity square is the canonical identity-restriction isomorphism. -/
-@[simp, stacks 0FKF "identity law for algebraic de Rham complexes"]
-theorem map_id (f : A ⟶ B) :
-    DeRham.map (DeRham.idSquare f) =
-      (idIso A).hom.app (DeRham.complex f) := by
-  apply HomologicalComplex.Hom.ext
-  funext p
-  exact mapApp_id f p
-
-/-- Algebraic de Rham complex maps preserve horizontal composition after scalar-restriction
-coherence. -/
-@[stacks 0FKF "composition law for algebraic de Rham complexes"]
-theorem map_comp
-    {a : A ⟶ A'} {a' : A' ⟶ A''}
-    {f : A ⟶ B} {f' : A' ⟶ B'} {f'' : A'' ⟶ B''}
-    {b : B ⟶ B'} {b' : B' ⟶ B''}
-    (sq : CommSq a f f' b) (sq' : CommSq a' f' f'' b') :
-    DeRham.map sq ≫ (DeRham.restriction a).map (DeRham.map sq') ≫
-        (compIso a a').hom.app (DeRham.complex f'') =
-      DeRham.map (CommSq.horiz_comp sq sq') := by
-  apply HomologicalComplex.Hom.ext
-  funext p
-  exact mapApp_comp sq sq' p
 
 end Restriction
 

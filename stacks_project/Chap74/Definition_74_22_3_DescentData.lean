@@ -18,17 +18,5 @@ universe u v
 
 variable {I : Type v} {S : Scheme.{u}} {X : AlgebraicSpace S}
 
-#check (AlgebraicGeometry.AlgebraicSpace.DescentData :
-  (Xᵢ : I → AlgebraicSpace S) → (∀ i, Xᵢ i ⟶ X) → Type (max (u + 1) v))
-
 variable (Xᵢ : I → AlgebraicSpace S) (f : ∀ i, Xᵢ i ⟶ X)
 
-#check (AlgebraicGeometry.AlgebraicSpace.DescentData.overlap Xᵢ f :
-  (i j : I) → ChosenPullback (f i) (f j))
-
-#check (AlgebraicGeometry.AlgebraicSpace.DescentData.tripleOverlap Xᵢ f :
-  (i j k : I) → ChosenPullback₃ (DescentData.overlap Xᵢ f i j)
-    (DescentData.overlap Xᵢ f j k) (DescentData.overlap Xᵢ f i k))
-
-#check (CategoryTheory.Pseudofunctor.DescentData.hom_ext :
-  ∀ {D E : DescentData Xᵢ f} {a b : D ⟶ E}, (∀ i, a.hom i = b.hom i) → a = b)

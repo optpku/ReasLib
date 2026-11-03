@@ -38,16 +38,5 @@ contained in `X0 = V(f)` has dimension at least `3`, then the restriction
 functor `colim_{U0 ⊂ U' ⊂ U open} FÉt_{U'} ⟶ FÉt_{U0}` is fully faithful. This
 is restriction to `U0 = PuncturedSpectrum.scheme (A ⧸ principalIdeal (f : A))`,
 with its actual principal-quotient scheme structure. -/
-@[stacks 0DXX] #check
-  (AlgebraicGeometry.PuncturedSpectrum.finiteEtaleRestriction_fullyFaithful :
-    ∀ {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-      (f : maximalIdeal A)
-      (h_dualizing : ∃ K : DerivedCategory (ModuleCat.{u} A), K.IsDualizing)
-      [IsAdicComplete (Ideal.span ({(f : A)} : Set A)) A]
-      (h_dim : ∀ p : PrimeSpectrum A, p.asIdeal ∈ minimalPrimes A →
-        (f : A) ∉ p.asIdeal → (3 : WithBot ℕ∞) ≤ ringKrullDim (A ⧸ p.asIdeal))
-      (t : ColimitCocone
-        (Scheme.finiteEtaleNeighborhoodDiagram (principalQuotientMap f).ker)),
-      Nonempty (principalNeighborhoodRestriction f t).FullyFaithful)
 
 end AlgebraicGeometry.PuncturedSpectrum

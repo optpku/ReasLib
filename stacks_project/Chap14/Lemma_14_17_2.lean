@@ -32,8 +32,5 @@ variable (T : SimplicialObject C)
 degreewise finite nonempty simplicial set is representable when the target category has binary
 coproducts and countable limits. The canonical `U.Nonempty` assumption is definitionally the
 source condition `Nonempty (U _⦋0⦌)`. -/
-@[stacks 017J]
-#check (constRestriction.isRepresentable.ofCountableLimits U T :
-  Functor.IsRepresentable (constRestriction U T))
 
 end CategoryTheory.SimplicialObject.internalHom

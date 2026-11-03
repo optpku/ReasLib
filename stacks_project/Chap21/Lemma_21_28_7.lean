@@ -23,27 +23,6 @@ open CategoryTheory.ObjectProperty
 
 namespace RingedSite.Hom.moduleDerivedCohomologyIn
 
-@[stacks 0D7W]
-#check @mapsPushforwardDerived_of_pullbackBasis
-
-@[stacks 0D7W]
-#check @pushforwardDerived_of_pullbackBasis
-
-@[stacks 0D7W]
-#check @unit_isIso_of_pullbackBasis
-
-@[stacks 0D7W]
-#check @counit_isIso_of_pullbackBasis
-
-@[stacks 0D7W]
-#check @unitCounit_isIso_of_pullbackBasis
-
-@[stacks 0D7W]
-#check @pullback_isEquivalence_of_pullbackBasis
-
 end RingedSite.Hom.moduleDerivedCohomologyIn
-
-@[stacks 0D7W]
-#check @RingedSite.Hom.PullbackBasis
 
 end

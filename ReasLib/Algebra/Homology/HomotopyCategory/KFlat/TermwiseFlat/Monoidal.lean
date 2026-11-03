@@ -38,9 +38,4 @@ variable [∀ G₁ G₂ G₃ G₄ : GradedObject ℤ C,
   GradedObject.HasTensor₄ObjExt G₁ G₂ G₃ G₄]
 variable [HomotopyCategory.Koszul.TensorDescends (C := C)]
 
-/-- K-flat homotopy objects with flat terms contain the tensor unit and are closed under tensor
-products. -/
-@[stacks 07A4 "monoidal good flat models", instance]
-theorem isMonoidal : (HomotopyCategory.KFlat.termwiseFlat C).IsMonoidal := sorry
-
 end CategoryTheory.HomotopyCategory.KFlat.TermwiseFlat

@@ -25,11 +25,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.RelativeHom
 
 variable {S : Scheme.{u}} {Y B X : AlgebraicSpace S}
 
-/-- The relative-Hom functor `mor y x` is separated over `B` when `y` is flat,
-proper, and of finite presentation and `x` is separated and of finite presentation. -/
-instance instIsSeparatedOver (y : Y ⟶ B) (x : X ⟶ B)
-    [Flat y] [Proper y] [FinitePresentation y]
-    [Separated x] [FinitePresentation x] :
-    Quot.IsSeparatedOver (mor y x) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.RelativeHom

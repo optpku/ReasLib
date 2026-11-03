@@ -30,21 +30,6 @@ universe u
 namespace AlgebraicGeometry.GroupoidsOver.QCoh
 
 variable {S : Scheme.{u}} {X Y : GroupoidsOver S}
-  [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [AlgebraicStack.Flat f]
-
-/-- Quasi-coherent pullback along a flat morphism of algebraic stacks is exact. -/
-theorem pullback_exact : exactFunctor (QCoh Y) (QCoh X) (pullback f) :=
-  sorry
-
-/-- Quasi-coherent pullback along a flat morphism of algebraic stacks preserves
-finite limits. -/
-instance pullback_preservesFiniteLimits : PreservesFiniteLimits (pullback f) :=
-  (pullback_exact f).1
-
-/-- Quasi-coherent pullback along a flat morphism of algebraic stacks preserves
-finite colimits. -/
-instance pullback_preservesFiniteColimits :
-    PreservesFiniteColimits (pullback f) :=
-  (pullback_exact f).2
+    (f : X ⟶ Y) 
 
 end AlgebraicGeometry.GroupoidsOver.QCoh

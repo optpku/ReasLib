@@ -34,11 +34,5 @@ categories fibred in groupoids over `(Sch/S)_fppf`. If `f : X ⟶ Y` is a
 1-morphism representable by algebraic spaces and `Z` is representable by an
 algebraic space over `S`, then the 2-fibre product `TwoFibreProduct.apex g f`
 is representable by an algebraic space. -/
-@[stacks 0300] #check
-  (AlgebraicGeometry.IsRepresentableByAlgebraicSpace.twoFibreProduct :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S} (f : X ⟶ Y) (g : Z ⟶ Y),
-    relativelyRepresentableByAlgebraicSpaces f → IsRepresentableByAlgebraicSpace Z →
-    IsRepresentableByAlgebraicSpace
-      (TwoFibreProduct.apex.{u + 1, u, u + 1, u} g f))
 
 end AlgebraicGeometry

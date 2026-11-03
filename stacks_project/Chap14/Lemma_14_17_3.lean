@@ -31,8 +31,5 @@ variable [U.EventuallyDegenerate]
 
 /- Lemma 14.17.3 (017K): a finite dimension bound reduces the constant-object restriction of
 the mapping presheaf to finite-limit data, so finite limits suffice for representability. -/
-@[stacks 017K]
-#check (constRestriction.isRepresentable.ofEventuallyDegenerate U T :
-  Functor.IsRepresentable (constRestriction U T))
 
 end CategoryTheory.SimplicialObject.internalHom

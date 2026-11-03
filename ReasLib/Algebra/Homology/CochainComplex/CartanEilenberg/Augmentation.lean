@@ -81,44 +81,4 @@ abbrev Homology.Augmentation.zero (I : CartanEilenbergResolution K) (p : ℤ) :
     K.obj.homology p ⟶ (I.homologyColumn p).X 0 :=
   (Homology.Augmentation.map I p).f 0
 
-/-- The zero-degree column augmentation is the corresponding component of the global
-Cartan--Eilenberg augmentation. -/
-@[simp]
-theorem Column.Augmentation.zero_eq_component
-    (I : CartanEilenbergResolution K) (p : ℤ) :
-    Column.Augmentation.zero I p = Augmentation.component I p := sorry
-
-/-- The zero-degree cycles augmentation is the map on cycles induced by the global
-Cartan--Eilenberg augmentation. -/
-@[simp]
-theorem Cycles.Augmentation.zero_eq_rowMap
-    (I : CartanEilenbergResolution K) (p : ℤ) :
-    Cycles.Augmentation.zero I p = I.bicomplex.rowCyclesMap I.augmentation p := sorry
-
-/-- The zero-degree image augmentation is the map on differential images induced by the global
-Cartan--Eilenberg augmentation. -/
-@[simp]
-theorem Image.Augmentation.zero_eq_rowMap
-    (I : CartanEilenbergResolution K) (p : ℤ) :
-    Image.Augmentation.zero I p = I.bicomplex.rowImageMap I.augmentation p (p + 1) := sorry
-
-/-- The zero-degree homology augmentation is the map on homology induced by the global
-Cartan--Eilenberg augmentation. -/
-@[simp]
-theorem Homology.Augmentation.zero_eq_rowMap
-    (I : CartanEilenbergResolution K) (p : ℤ) :
-    Homology.Augmentation.zero I p = I.bicomplex.rowHomologyMap I.augmentation p := sorry
-
-/-- Every zero-degree column augmentation lands in cycles of its vertical column. -/
-@[reassoc (attr := simp)]
-theorem Column.Augmentation.zero_comp_d
-    (I : CartanEilenbergResolution K) (p : ℤ) :
-    Column.Augmentation.zero I p ≫ (I.column p).d 0 1 = 0 := sorry
-
-/-- The global Cartan--Eilenberg augmentation lands in vertical cycles in bidegree `(p, 0)`. -/
-@[reassoc (attr := simp)]
-theorem Augmentation.component_comp_d
-    (I : CartanEilenbergResolution K) (p : ℤ) :
-    Augmentation.component I p ≫ (I.column p).d 0 1 = 0 := sorry
-
 end CochainComplex.CartanEilenbergResolution

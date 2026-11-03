@@ -17,12 +17,10 @@ noncomputable section
 
 universe u
 
-variable {S : Scheme.{u}} (X : AlgebraicSpace S) [IsNoetherian X]
-variable (I : IdealSubobject X) [IsQuasiCoherent I]
+variable {S : Scheme.{u}} (X : AlgebraicSpace S) 
 
 /- 76.42.2.1: the completion functor
 `Coh(𝒪_X) ⟶ Coh(X, I)`,
 `F ↦ completion F`.
 -/
-@[stacks 08B4] #check (AlgebraicGeometry.AlgebraicSpace.CoherentCompletion.functor I :
-  Coh X ⥤ CoherentFormalModules X I)
+

@@ -19,7 +19,7 @@ open AlgebraicGeometry
 open AlgebraicGeometry.RingedSpace.ModuleDerived.Tensor
 open AlgebraicGeometry.RingedSpace.ClosedSubset.GlobalSectionsWithSupport
 open scoped RingedSpaceTensor
-open scoped RingedSpaceDerivedGlobalSections
+
 open scoped RingedSpaceClosedSupport
 
 noncomputable section
@@ -31,7 +31,6 @@ namespace AlgebraicGeometry.RingedSpace
 section
 
 variable {X : RingedSpace.{u}} {Z : TopologicalSpace.Closeds X}
-variable [ModuleDerived.Tensor.Has X]
 
 namespace ClosedSubset.CupProduct
 
@@ -39,10 +38,6 @@ namespace ClosedSubset.CupProduct
 `i` and `j`.  The reusable family-level owner stores the ambient realization and its
 forget-support square, while `SupportedCupProduct.cohomologyCommSq` exposes the source-facing
 graded square. -/
-@[stacks 0G77 "Lemma 20.34.11 supported cohomology square"]
-#check @SupportedCupProduct.cohomologyCommSq
-
-#check @SupportedCupProduct.derivedCommSq
 
 end ClosedSubset.CupProduct
 

@@ -32,12 +32,4 @@ variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 variable {ι : Type w} {ι' : Type w'}
 variable {P : Generators R S ι} {P' : Generators R S ι'}
 
-/-- Lemma 10.134.2 [stacks 00S1]: the canonical comparison from the first
-cotangent homology of a presentation to `Algebra.H1Cotangent R S` is natural
-under morphisms of presentations. -/
-@[stacks 00S1 "naturality of the canonical H1 cotangent comparison"]
-theorem equivH1Cotangent_naturality (f : P.Hom P') :
-    P'.equivH1Cotangent.toLinearMap ∘ₗ Extension.H1Cotangent.map f.toExtensionHom =
-      P.equivH1Cotangent.toLinearMap := sorry
-
 end Algebra.Generators

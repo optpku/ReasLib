@@ -23,7 +23,4 @@ along `Z` is the integer
 `Z.ord f = length (O_{X,ξ}^h ⧸ a) - length (O_{X,ξ}^h ⧸ b)`
 where `a, b ∈ O_{X,ξ}^h` are nonzerodivisors such that the image of `f` in
 `Q(O_{X,ξ}^h)` equals `a / b`. This is well defined by Algebra, Lemma 10.121.1. -/
-@[stacks 0ENL] #check (AlgebraicGeometry.AlgebraicSpace.PrimeDivisor.ord :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      [IsLocallyNoetherian X] [IsIntegral X]
-      (Z : PrimeDivisor X) (f : (RationalFunction X)ˣ), ℤ)
+

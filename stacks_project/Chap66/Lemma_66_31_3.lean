@@ -17,18 +17,4 @@ universe u
 
 /- Lemma 66.31.3: pullback along any morphism of algebraic spaces over a scheme preserves
 local projectivity of quasi-coherent modules. -/
-@[stacks 060S] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.pullback_isLocallyProjective :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S}
-      (f : X ⟶ Y) (𝒢 : Y.Modules) [𝒢.IsQuasicoherent]
-      [AlgebraicGeometry.AlgebraicSpace.Modules.IsLocallyProjective 𝒢],
-      AlgebraicGeometry.AlgebraicSpace.Modules.IsLocallyProjective
-        ((AlgebraicGeometry.AlgebraicSpace.Modules.pullback f).obj 𝒢))
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.IsLocallyProjective.pullback :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S}
-      (f : X ⟶ Y) {𝒢 : Y.Modules} [𝒢.IsQuasicoherent],
-      AlgebraicGeometry.AlgebraicSpace.Modules.IsLocallyProjective 𝒢 →
-        AlgebraicGeometry.AlgebraicSpace.Modules.IsLocallyProjective
-          ((AlgebraicGeometry.AlgebraicSpace.Modules.pullback f).obj 𝒢))

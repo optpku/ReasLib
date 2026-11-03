@@ -37,10 +37,6 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 variable [HasLimitsOfShape ℕᵒᵖ A]
 variable [HasInjectiveResolutions (SequentialInverseSystem A)]
 
-/-- The `p`th ordinary right-derived functor of sequential inverse limit. -/
-noncomputable abbrev rightDerived (p : ℕ) : SequentialInverseSystem A ⥤ A :=
-  (lim : SequentialInverseSystem A ⥤ A).rightDerived p
-
 end DerivedLimit
 
 end CategoryTheory

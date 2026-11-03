@@ -25,10 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The small étale abelian direct image along a closed immersion of algebraic spaces
-preserves injective objects. -/
-instance sheafPushforward_preservesInjectiveObjects_of_isClosedImmersion
-    {S : Scheme.{u}} {X Z : AlgebraicSpace S} (i : Z ⟶ X) [IsClosedImmersion i] :
-    (sheafPushforward AddCommGrpCat.{u + 1} i).PreservesInjectiveObjects := sorry
-
 end AlgebraicGeometry.AlgebraicSpace

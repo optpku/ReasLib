@@ -55,23 +55,6 @@ scoped[DerivedCategory.CohomologyIn] notation:max "D[" P "]" =>
 
 namespace DerivedCategory.CohomologyIn
 
-/-- Membership in the cohomology-in property is the degreewise cohomology condition. -/
-@[simp, stacks 06UQ "cohomology-in membership"]
-theorem mem_iff (P : ObjectProperty A) (K : DerivedCategory A) :
-    DerivedCategory.cohomologyIn P K ↔
-      ∀ n : ℤ, P ((DerivedCategory.homologyFunctor A n).obj K) := sorry
-
-/-- Every cohomology object of an object of `DerivedCategory.CohomologyIn P` belongs to `P`. -/
-@[stacks 06UQ "cohomology of a cohomology-in object"]
-theorem homology_mem (P : ObjectProperty A)
-    (X : DerivedCategory.CohomologyIn P) (n : ℤ) :
-    P ((DerivedCategory.homologyFunctor A n).obj X.obj) := sorry
-
-/-- Enlarging the coefficient object property enlarges the associated cohomology-in property. -/
-@[stacks 06UQ "monotonicity of the cohomology-in construction"]
-theorem monotone {P Q : ObjectProperty A} (h : P ≤ Q) :
-    DerivedCategory.cohomologyIn P ≤ DerivedCategory.cohomologyIn Q := sorry
-
 end DerivedCategory.CohomologyIn
 
 end CategoryTheory

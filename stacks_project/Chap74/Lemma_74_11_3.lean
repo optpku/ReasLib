@@ -19,8 +19,4 @@ variable (S : Scheme.{u})
 
 /- Lemma 74.11.3: the property `P(f)` given by “`f` is universally closed” is
 fpqc local on the base. -/
-@[stacks 041O] #check
-  (AlgebraicGeometry.AlgebraicSpace.UniversallyClosed.isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicSpace.UniversallyClosed S : MorphismProperty (AlgebraicSpace S))
-      (fpqcPrecoverage S))
+

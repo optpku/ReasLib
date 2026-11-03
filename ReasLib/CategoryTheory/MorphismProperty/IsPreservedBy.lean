@@ -44,32 +44,9 @@ abbrev IsPreservedBy (W : MorphismProperty C) (F : C ⥤ C) : Prop :=
 
 namespace IsMappedBy
 
-/-- The identity functor maps every morphism property into itself. -/
-instance id (W : MorphismProperty C) : W.IsMappedBy (𝟭 C) W := sorry
-
-/-- Mapping morphism properties is closed under composition of functors. The
-intermediate property is explicit because it cannot be inferred from the
-composite functor and the endpoint properties alone. -/
-theorem comp (W : MorphismProperty C) (W' : MorphismProperty D)
-    (W'' : MorphismProperty E) (F : C ⥤ D) (G : D ⥤ E)
-    (hF : W.IsMappedBy F W') (hG : W'.IsMappedBy G W'') :
-    W.IsMappedBy (F ⋙ G) W'' := sorry
-
-/-- Mapping is contravariant in the source property and covariant in the
-target property. -/
-theorem of_le {W₀ W : MorphismProperty C} {W' W'₀ : MorphismProperty D}
-    {F : C ⥤ D} (h : W.IsMappedBy F W') (h₀ : W₀ ≤ W) (h' : W' ≤ W'₀) :
-    W₀.IsMappedBy F W'₀ := sorry
-
 end IsMappedBy
 
 namespace IsPreservedBy
-
-/-- A composite of endofunctors preserving the same morphism property again
-preserves that property. -/
-instance comp (W : MorphismProperty C) (F G : C ⥤ C)
-    [W.IsPreservedBy F] [W.IsPreservedBy G] :
-    W.IsPreservedBy (F ⋙ G) := sorry
 
 end IsPreservedBy
 

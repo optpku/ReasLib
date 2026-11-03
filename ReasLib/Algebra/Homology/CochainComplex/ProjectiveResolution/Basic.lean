@@ -89,10 +89,6 @@ abbrev complex {K : CochainComplex 𝒜 ℤ} (P : ProjectiveResolution K) :
 instance instIsKProjective {K : CochainComplex 𝒜 ℤ} (P : ProjectiveResolution K) :
     IsKProjective P.complex := Minus.TermsIn.instIsKProjective P.model
 
-/-- Forgetting the bundled projective model gives the resolving cochain complex. -/
-theorem model_coe {K : CochainComplex 𝒜 ℤ} (P : ProjectiveResolution K) :
-    (P.model : CochainComplex 𝒜 ℤ) = P.complex := sorry
-
 /-- The comparison map from a projective model to the original complex. -/
 abbrev π {K : CochainComplex 𝒜 ℤ} (P : ProjectiveResolution K) :
     P.complex ⟶ K :=
@@ -109,118 +105,10 @@ abbrev modelHom {K : CochainComplex 𝒜 ℤ} {P Q : ProjectiveResolution K} (f 
     P.model ⟶ Q.model :=
   Minus.TermsIn.QuasiIsoFrom.modelHom f
 
-/-- Morphisms of projective resolutions are determined by their morphisms of bundled models. -/
-@[ext]
-theorem hom_ext {K : CochainComplex 𝒜 ℤ} {P Q : ProjectiveResolution K}
-    {f g : P ⟶ Q} (h : modelHom f = modelHom g) : f = g := sorry
-
 /-- The cochain map underlying a morphism of projective resolutions. -/
 abbrev hom {K : CochainComplex 𝒜 ℤ} {P Q : ProjectiveResolution K} (f : P ⟶ Q) :
     P.complex ⟶ Q.complex :=
   Minus.TermsIn.QuasiIsoFrom.hom f
-
-/-- The cochain map of a resolution morphism is induced by its projective-model morphism. -/
-@[simp]
-theorem hom_eq_map_modelHom {K : CochainComplex 𝒜 ℤ}
-    {P Q : ProjectiveResolution K} (f : P ⟶ Q) :
-    hom f = (ProjectiveMinus.ι 𝒜).map (modelHom f) := sorry
-
-/-- The identity resolution morphism induces the identity projective-model morphism. -/
-@[simp]
-theorem id_modelHom {K : CochainComplex 𝒜 ℤ} (P : ProjectiveResolution K) :
-    modelHom (𝟙 P) = 𝟙 P.model := sorry
-
-/-- Composition of resolution morphisms induces composition of projective-model morphisms. -/
-@[simp]
-theorem comp_modelHom {K : CochainComplex 𝒜 ℤ} {P Q R : ProjectiveResolution K}
-    (f : P ⟶ Q) (g : Q ⟶ R) :
-    modelHom (f ≫ g) = modelHom f ≫ modelHom g := sorry
-
-/-- The identity resolution morphism induces the identity cochain map. -/
-@[simp]
-theorem id_hom {K : CochainComplex 𝒜 ℤ} (P : ProjectiveResolution K) :
-    hom (𝟙 P) = 𝟙 P.complex := sorry
-
-/-- Composition of resolution morphisms induces composition of cochain maps. -/
-@[simp]
-theorem comp_hom {K : CochainComplex 𝒜 ℤ} {P Q R : ProjectiveResolution K}
-    (f : P ⟶ Q) (g : Q ⟶ R) :
-    hom (f ≫ g) = hom f ≫ hom g := sorry
-
-/-- A morphism of projective resolutions commutes with the comparison maps. -/
-@[reassoc]
-theorem π_naturality {K : CochainComplex 𝒜 ℤ} {P Q : ProjectiveResolution K} (f : P ⟶ Q) :
-    hom f ≫ Q.π = P.π := sorry
-
-/-- The functor selecting the bounded-above projective model of a resolution. -/
-abbrev modelFunctor (K : CochainComplex 𝒜 ℤ) :
-    ProjectiveResolution K ⥤ ProjectiveMinus 𝒜 :=
-  Minus.TermsIn.QuasiIsoFrom.modelFunctor (isProjective 𝒜) K
-
-/-- The projective-model functor returns the bundled model of a resolution. -/
-@[simp]
-theorem modelFunctor_obj {K : CochainComplex 𝒜 ℤ} (P : ProjectiveResolution K) :
-    (modelFunctor K).obj P = P.model := sorry
-
-/-- The projective-model functor returns the model morphism of a resolution morphism. -/
-@[simp]
-theorem modelFunctor_map {K : CochainComplex 𝒜 ℤ}
-    {P Q : ProjectiveResolution K} (f : P ⟶ Q) :
-    (modelFunctor K).map f = modelHom f := sorry
-
-/-- The functor selecting the underlying cochain complex of a projective resolution. -/
-abbrev complexFunctor (K : CochainComplex 𝒜 ℤ) :
-    ProjectiveResolution K ⥤ CochainComplex 𝒜 ℤ :=
-  Minus.TermsIn.QuasiIsoFrom.complexFunctor (isProjective 𝒜) K
-
-/-- The underlying-complex functor returns the resolving complex. -/
-@[simp]
-theorem complexFunctor_obj {K : CochainComplex 𝒜 ℤ} (P : ProjectiveResolution K) :
-    (complexFunctor K).obj P = P.complex := sorry
-
-/-- The underlying-complex functor returns the cochain map of a resolution morphism. -/
-@[simp]
-theorem complexFunctor_map {K : CochainComplex 𝒜 ℤ}
-    {P Q : ProjectiveResolution K} (f : P ⟶ Q) :
-    (complexFunctor K).map f = hom f := sorry
-
-/-- Forgetting the bundled projective models identifies the model and complex functors. -/
-theorem modelFunctor_comp_ι (K : CochainComplex 𝒜 ℤ) :
-    modelFunctor K ⋙ ProjectiveMinus.ι 𝒜 = complexFunctor K := sorry
-
-/-- The projective-resolution comparisons form a natural transformation. -/
-abbrev πNatTrans (K : CochainComplex 𝒜 ℤ) :
-    complexFunctor K ⟶ (Functor.const (ProjectiveResolution K)).obj K :=
-  Minus.TermsIn.QuasiIsoFrom.comparisonNatTrans (isProjective 𝒜) K
-
-/-- Evaluating the projective-resolution comparison transformation gives its comparison map. -/
-@[simp]
-theorem πNatTrans_app {K : CochainComplex 𝒜 ℤ} (P : ProjectiveResolution K) :
-    (πNatTrans K).app P = P.π := sorry
-
-/-- The named constructor retains the supplied bundled projective model. -/
-@[simp]
-theorem mk_model {K : CochainComplex 𝒜 ℤ} (P : ProjectiveMinus 𝒜)
-    (f : (P : CochainComplex 𝒜 ℤ) ⟶ K) (hf : QuasiIso f) :
-    (mk P f hf).model = P := sorry
-
-/-- The named constructor retains the underlying complex of the supplied model. -/
-@[simp]
-theorem mk_complex {K : CochainComplex 𝒜 ℤ} (P : ProjectiveMinus 𝒜)
-    (f : (P : CochainComplex 𝒜 ℤ) ⟶ K) (hf : QuasiIso f) :
-    (mk P f hf).complex = (P : CochainComplex 𝒜 ℤ) := sorry
-
-/-- The named constructor retains the supplied comparison map. -/
-@[simp]
-theorem mk_π {K : CochainComplex 𝒜 ℤ} (P : ProjectiveMinus 𝒜)
-    (f : (P : CochainComplex 𝒜 ℤ) ⟶ K) (hf : QuasiIso f) :
-    (mk P f hf).π = f := sorry
-
-/-- Projective resolutions exist exactly when explicit bounded-above projective comparison data
-exist. -/
-theorem nonempty_iff {K : CochainComplex 𝒜 ℤ} :
-    Nonempty (ProjectiveResolution K) ↔
-      ∃ (P : ProjectiveMinus 𝒜) (f : (P : CochainComplex 𝒜 ℤ) ⟶ K), QuasiIso f := sorry
 
 end ProjectiveResolution
 
@@ -267,21 +155,6 @@ theorem projective {K : CochainComplex 𝒜 ℤ} (P : ProjectiveResolution K) (n
     Projective (P.complex.X n) := P.model.property n
 
 attribute [instance] ProjectiveResolution.projective
-
-/-- A cochain complex admitting a bounded-above projective
-resolution has zero homology in all sufficiently positive degrees. -/
-@[stacks 0645]
-theorem eventually_isZero_homology {K : CochainComplex 𝒜 ℤ}
-    (P : ProjectiveResolution K) :
-    ∃ b : ℤ, ∀ n : ℤ, b < n → IsZero (K.homology n) := sorry
-
-/-- A cochain complex with homology zero in sufficiently
-positive degrees admits a bounded-above projective resolution. -/
-@[stacks 0646]
-theorem nonempty_of_eventually_isZero_homology [EnoughProjectives 𝒜]
-    {K : CochainComplex 𝒜 ℤ}
-    (hK : ∃ b : ℤ, ∀ n : ℤ, b < n → IsZero (K.homology n)) :
-    Nonempty (ProjectiveResolution K) := sorry
 
 private theorem mono_at_lower_bound_of_quasiIso
     {Source Target : CochainComplex 𝒜 ℤ} (comparison : Source ⟶ Target)

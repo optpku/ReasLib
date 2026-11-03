@@ -15,13 +15,4 @@ universe u
 elements with the same image in the product of minimal-prime localizations have
 equal positive powers.
 -/
-@[stacks 0AB2] #check
-  (IsLocalRing.DimensionOne.MinimalPrime.exists_pow_eq_of_equal_localizations :
-    ∀ {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R],
-      ringKrullDim R = 1 →
-      ∀ {a₁ a₂ : R},
-        a₁ ∈ IsLocalRing.maximalIdeal R →
-        a₂ ∈ IsLocalRing.maximalIdeal R →
-        algebraMap R (IsLocalRing.DimensionOne.MinimalPrime.localizations R) a₁ =
-            algebraMap R (IsLocalRing.DimensionOne.MinimalPrime.localizations R) a₂ →
-          ∃ n : ℕ, 0 < n ∧ a₁ ^ n = a₂ ^ n)
+

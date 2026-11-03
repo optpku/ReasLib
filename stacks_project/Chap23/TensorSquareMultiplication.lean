@@ -31,11 +31,9 @@ variable (A : Type u) (B : Type v) [CommRing A] [CommRing B] [Algebra A B]
 #check @Algebra.tensorSquareMultiplication.smul_tmul
 #check @RingHom.DiagonalIsPerfect
 #check @RingHom.DiagonalHasFiniteTorDimension
-#check @RingHom.diagonalIsPerfect_algebraMap
-#check @RingHom.diagonalHasFiniteTorDimension_algebraMap
+
 #check @RingHom.HasTorDimensionLE
 #check @RingHom.HasFiniteTorDimension
-#check @RingHom.HasFiniteTorDimension.exists_bound
-#check @RingHom.HasTorDimensionLE.id
+
 #check @RingHom.HasTorDimensionLE.comp
 #check @RingHom.HasFiniteTorDimension.comp

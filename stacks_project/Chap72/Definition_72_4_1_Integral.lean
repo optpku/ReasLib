@@ -16,5 +16,3 @@ public import stacks_project.Chap68.Lemma_68_12_8_Decent
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.IsIntegral :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}, AlgebraicGeometry.AlgebraicSpace S → Prop)

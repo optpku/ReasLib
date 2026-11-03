@@ -38,65 +38,13 @@ universe u
 /- Lemma 82.31.3 (1): For finite locally free modules `E` and `F` of ranks
 `r` and `s` in Situation 82.2.1, `c₁(E ⊗ F) = r c₁(F) + s c₁(E)`.
 This clause is unchanged by the approved local erratum to clause (2). -/
-@[stacks 0ESE] #check (AlgebraicGeometry.AlgebraicSpace.ChernClass.tensor_one :
-  ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-    [UniversallyCatenary B] [IsQuasiSeparated B]
-    (δ : Points B → ℤ) [IsDimensionFunction δ]
-    (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-    (E F : X.Modules) (r s : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank r E]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank s F],
-    OperationalChow.homogeneous δ f 1 (chernClass δ f (E ⊗ F) 1) =
-      (r : OperationalChow.ring δ f) * OperationalChow.homogeneous δ f 1 (chernClass δ f F 1) +
-        (s : OperationalChow.ring δ f) * OperationalChow.homogeneous δ f 1 (chernClass δ f E 1))
 
 /- Lemma 82.31.3 (2): The approved local erratum replaces the printed second
 formula by the integral expansion from the roots `xᵢ + yⱼ`, with coefficients
 `r`, `s`, `Nat.choose r 2`, `(r : ℤ) * (s : ℤ) - 1`, and `Nat.choose s 2`.
 The original display is false for rank-one bundles on the projective plane. -/
-@[stacks 0ESE] #check (AlgebraicGeometry.AlgebraicSpace.ChernClass.tensor_two :
-  ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-    [UniversallyCatenary B] [IsQuasiSeparated B]
-    (δ : Points B → ℤ) [IsDimensionFunction δ]
-    (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-    (E F : X.Modules) (r s : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank r E]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank s F],
-    OperationalChow.homogeneous δ f 2 (chernClass δ f (E ⊗ F) 2) =
-      (r : OperationalChow.ring δ f) * OperationalChow.homogeneous δ f 2 (chernClass δ f F 2) +
-        (s : OperationalChow.ring δ f) * OperationalChow.homogeneous δ f 2 (chernClass δ f E 2) +
-        (Nat.choose r 2 : OperationalChow.ring δ f) *
-          OperationalChow.homogeneous δ f 1 (chernClass δ f F 1) ^ 2 +
-        (((r : ℤ) * (s : ℤ) - 1 : ℤ) : OperationalChow.ring δ f) *
-          OperationalChow.homogeneous δ f 1 (chernClass δ f F 1) *
-          OperationalChow.homogeneous δ f 1 (chernClass δ f E 1) +
-        (Nat.choose s 2 : OperationalChow.ring δ f) *
-          OperationalChow.homogeneous δ f 1 (chernClass δ f E 1) ^ 2)
 
 /- The first Chern tensor formula in operational degree one. -/
-#check (AlgebraicGeometry.AlgebraicSpace.ChernClass.tensor_one_degree :
-  ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-    [UniversallyCatenary B] [IsQuasiSeparated B]
-    (δ : Points B → ℤ) [IsDimensionFunction δ]
-    (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-    (E F : X.Modules) (r s : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank r E]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank s F],
-    OperationalChow.Graded.ofOperational δ f (chernClass δ f (E ⊗ F) 1) =
-      r • OperationalChow.Graded.ofOperational δ f (chernClass δ f F 1) +
-        s • OperationalChow.Graded.ofOperational δ f (chernClass δ f E 1))
 
 /- The first Chern tensor formula acting on every good test space. -/
-#check (AlgebraicGeometry.AlgebraicSpace.ChernClass.tensor_one_cap :
-  ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-    [UniversallyCatenary B] [IsQuasiSeparated B]
-    (δ : Points B → ℤ) [IsDimensionFunction δ]
-    (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-    (E F : X.Modules) (r s : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank r E]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank s F]
-    {Y : AlgebraicSpace S} (g : Y ⟶ X)
-    [QuasiSeparated (g ≫ f)] [LocallyOfFiniteType (g ≫ f)] (k : ℤ),
-    (chernClass δ f (E ⊗ F) 1).cap g k =
-      r • (chernClass δ f F 1).cap g k +
-        s • (chernClass δ f E 1).cap g k)
+

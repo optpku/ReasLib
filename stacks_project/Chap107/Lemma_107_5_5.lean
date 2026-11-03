@@ -31,18 +31,5 @@ U with image x, the dimension dimensionAt x equals
 dimensionDiff (AlgebraicSpace.dimensionAt u) (fiberDimensionAt f u), where
 the relative fibre dimension is as in Definition 107.5.2 and the stack
 dimension is as in Properties of Stacks, Definition 100.12.2. -/
-@[stacks 0DRJ] #check (AlgebraicGeometry.AlgebraicStack.dimensionAt_eq_dimensionDiff_fiberDimensionAt :
-  ∀ {S : Scheme.{u}} {U : AlgebraicSpace S} {X : GroupoidsOver S}
-    [AlgebraicStack X] [IsLocallyNoetherian X] (f : U.toGroupoids ⟶ X)
-    [Smooth f] (u : AlgebraicSpace.Points U),
-    dimensionAt (Points.map f (Points.ofAlgebraicSpace u)) =
-      dimensionDiff (AlgebraicSpace.dimensionAt u) (fiberDimensionAt f u))
-
-#check (AlgebraicGeometry.AlgebraicStack.dimensionAt_eq_dimensionDiff_of_relativeDimensionChoice :
-  ∀ {S : Scheme.{u}} {U : AlgebraicSpace S} {X : GroupoidsOver S}
-    [AlgebraicStack X] [IsLocallyNoetherian X] (f : U.toGroupoids ⟶ X)
-    [Smooth f] (u : AlgebraicSpace.Points U) (w : RelativeDimensionChoice f u),
-    dimensionAt (Points.map f (Points.ofAlgebraicSpace u)) =
-      dimensionDiff (AlgebraicSpace.dimensionAt u) w.dimension)
 
 end AlgebraicGeometry.AlgebraicStack

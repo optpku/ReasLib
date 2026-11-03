@@ -31,37 +31,4 @@ universe u
 
 namespace CategoryTheory.ModuleCat.Tor.IsIndependent
 
-/-- Lemma 15.61.6, Stacks `08HX`: Tor independence of two commutative algebras is equivalent both
-to Tor independence at every compatible triple of prime localizations and to vanishing of every
-positive Tor module after localization at each prime of the tensor-product algebra. -/
-@[stacks 08HX "Tor independence is local on compatible primes"]
-theorem tfae_localization
-    {R A B : Type u} [CommRing R] [CommRing A] [CommRing B]
-    [Algebra R A] [Algebra R B] :
-    List.TFAE
-      [ IsIndependent (ModuleCat.of R A) (ModuleCat.of R B)
-      , ∀ r : PrimeSpectrum R,
-          ∀ p : r.asIdeal.primesOver A,
-            ∀ q : r.asIdeal.primesOver B,
-              -- Local instance justification (instance diamond): orient the localization map
-              -- from the common base prime to the chosen prime of `A`.
-              letI : Algebra (Localization.AtPrime r.asIdeal)
-                  (Localization.AtPrime p.1) :=
-                Localization.AtPrime.algebraOfLiesOver r.asIdeal p.1
-              -- Local instance justification (instance diamond): orient the localization map
-              -- from the common base prime to the chosen prime of `B`.
-              letI : Algebra (Localization.AtPrime r.asIdeal)
-                  (Localization.AtPrime q.1) :=
-                Localization.AtPrime.algebraOfLiesOver r.asIdeal q.1
-              IsIndependent
-                (ModuleCat.of (Localization.AtPrime r.asIdeal) (Localization.AtPrime p.1))
-                (ModuleCat.of (Localization.AtPrime r.asIdeal) (Localization.AtPrime q.1))
-      , ∀ s : PrimeSpectrum (A ⊗[R] B),
-          ∀ i : ℕ, 0 < i →
-            IsZero
-              (ModuleCat.of (Localization.AtPrime s.asIdeal)
-                (LocalizedModule.AtPrime s.asIdeal
-                  (ModuleCat.Tor.TensorAction.obj (R := R) (A := A) (B := B) i)))
-      ] := sorry
-
 end CategoryTheory.ModuleCat.Tor.IsIndependent

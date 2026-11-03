@@ -23,14 +23,3 @@ source-facing recall surface.
 
 open CategoryTheory
 
-@[stacks 0BC7 "Lemma 15.75.18"]
-#check @CategoryTheory.DerivedCategory.Perfect.FilteredColimit.exists_stage_of_isPerfect
-
-@[stacks 0BC7 "Lemma 15.75.18 (Hom colimit)"]
-#check @CategoryTheory.DerivedCategory.Perfect.FilteredColimit.homDiagram_isColimit
-
-@[stacks 0BC7 "Lemma 15.75.18 (Hom factorization)"]
-#check @CategoryTheory.DerivedCategory.Perfect.FilteredColimit.exists_stage_factorization_of_isPerfect
-
-@[stacks 0BC7 "Lemma 15.75.18 (Hom eventual equality)"]
-#check @CategoryTheory.DerivedCategory.Perfect.FilteredColimit.eventually_eq_of_stage_morphisms_with_equal_colimit_images_of_isPerfect

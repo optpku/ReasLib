@@ -58,15 +58,6 @@ abbrev target (I : Ideal R) : ModuleCat R' :=
       (ModuleCat.of R' (baseChangedModule (S := S) (S' := S') (M := M)))).obj
     (ModuleCat.of R' (R' ⧸ extendedIdeal (R := R) (R' := R') I)))
 
-/-- The natural map
-`Tor_1^R(M, R / I) -> Tor_1^{R'}(S' ⊗[S] M, R' / IR')`
-attached to the tensor-product square. -/
-@[stacks 00MO "Tor comparison"]
-noncomputable def comparison (I : Ideal R) :
-    source (R := R) (M := M) I ⟶
-      (ModuleCat.restrictScalars (algebraMap R R')).obj
-        (target (R := R) (S := S) (R' := R') (S' := S') (M := M) I) := sorry
-
 end CategoryTheory.ModuleCat.Tor.LocalizedTensorSquare
 
 section
@@ -86,25 +77,7 @@ variable [IsLocalHom (algebraMap S S')] [IsLocalHom (algebraMap R' S')]
 variable [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
 variable [Module.Finite S M]
 
-/-- **Lemma 10.99.14** ([Stacks tag 00MO](https://stacks.math.columbia.edu/tag/00MO)):
-in a localized tensor-product square, flatness modulo `I` together with vanishing of the
-natural first-Tor comparison implies flatness of the base-changed module. -/
-@[stacks 00MO]
-theorem Module.Flat.of_localizedTensorSquare
-    (W : Submonoid (S ⊗[R] R')) [IsLocalization W S']
-    (I : Ideal R) (hI : I ≠ ⊤)
-    (hflat : Module.Flat (R ⧸ I) (M ⧸ (I • ⊤ : Submodule R M)))
-    (hzero :
-      CategoryTheory.ModuleCat.Tor.LocalizedTensorSquare.comparison
-        (R := R) (S := S) (R' := R') (S' := S') (M := M) I = 0) :
-    Module.Flat R'
-      (CategoryTheory.ModuleCat.Tor.LocalizedTensorSquare.baseChangedModule
-        (S := S) (S' := S') (M := M)) := sorry
-
 end
-
-@[stacks 00MO "change-of-rings comparison"]
-#check @CategoryTheory.ModuleCat.Tor.QuotientBaseChange.comparison
 
 @[stacks 00MO "flatness conclusion"]
 #check @Module.Flat

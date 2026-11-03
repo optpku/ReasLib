@@ -49,56 +49,7 @@ theorem maximalIdealResidueFieldUnramifiedAtCriterion_iff :
         Algebra.IsSeparable (S.residueField (f x)) (X.residueField x) :=
   Iff.rfl
 
-/-- For a locally finite type morphism, unramifiedness at a point is equivalent to
-unramifiedness of the residue-field fibre, vanishing of the global and fibre differential
-stalks, vanishing of the cotangent space, and the maximal-ideal and finite separable
-residue-field criterion. -/
-theorem unramifiedAt_tfae_differentials_fiber_residueField
-    [LocallyOfFiniteType f] :
-    List.TFAE [
-      f.UnramifiedAt x,
-      (f.fiberToSpecResidueField (f x)).UnramifiedAt (f.asFiber x),
-      IsZero (RingedSpace.stalkModuleCat (Ω[f.toShHom]) x),
-      IsZero
-        (RingedSpace.stalkModuleCat
-          (Ω[(f.fiberToSpecResidueField (f x)).toShHom]) (f.asFiber x)),
-      Subsingleton
-        ((IsLocalRing.ResidueField (X.presheaf.stalk x)) ⊗[(X.presheaf.stalk x)]
-          (RingedSpace.stalkModuleCat (Ω[f.toShHom]) x)),
-      MaximalIdealResidueFieldUnramifiedAtCriterion f x] := sorry
-
-/-- For a locally finite presentation morphism, G-unramifiedness at a point is equivalent to
-ordinary unramifiedness of the residue-field fibre, vanishing of the global and fibre
-differential stalks, vanishing of the cotangent space, and the maximal-ideal and finite
-separable residue-field criterion. -/
-theorem gUnramifiedAt_tfae_differentials_fiber_residueField
-    [LocallyOfFinitePresentation f] :
-    List.TFAE [
-      f.GUnramifiedAt x,
-      (f.fiberToSpecResidueField (f x)).UnramifiedAt (f.asFiber x),
-      IsZero (RingedSpace.stalkModuleCat (Ω[f.toShHom]) x),
-      IsZero
-        (RingedSpace.stalkModuleCat
-          (Ω[(f.fiberToSpecResidueField (f x)).toShHom]) (f.asFiber x)),
-      Subsingleton
-        ((IsLocalRing.ResidueField (X.presheaf.stalk x)) ⊗[(X.presheaf.stalk x)]
-          (RingedSpace.stalkModuleCat (Ω[f.toShHom]) x)),
-      MaximalIdealResidueFieldUnramifiedAtCriterion f x] := sorry
-
 namespace Scheme.Hom
-
-/-- For a locally finite-type morphism to a locally Noetherian scheme, unramifiedness at a
-point is equivalent to the maximal-ideal and finite separable residue-field criterion. -/
-theorem unramifiedAt_iff_localRingCriterion
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian Y] [LocallyOfFiniteType f]
-    (x : X) :
-    f.UnramifiedAt x ↔ MaximalIdealResidueFieldUnramifiedAtCriterion f x := sorry
-
-/-- A locally finite-type morphism to a locally Noetherian scheme is unramified exactly when
-the maximal-ideal and finite separable residue-field criterion holds at every source point. -/
-theorem unramified_iff_forall_localRingCriterion
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian Y] [LocallyOfFiniteType f] :
-    Unramified f ↔ ∀ x : X, MaximalIdealResidueFieldUnramifiedAtCriterion f x := sorry
 
 end Scheme.Hom
 

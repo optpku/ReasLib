@@ -28,19 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The coimage-image comparison in coherent formal modules is an isomorphism. Affine locally,
-both objects are the ideal-power quotient system of the same finite module over the completion. -/
-instance coherentFormalModules_isIso_coimageImageComparison
-    {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData)
-    {F G : CoherentFormalModules X I} (f : F ⟶ G) :
-    IsIso (Abelian.coimageImageComparison f) := sorry
-
-/-- Coherent formal modules over a Noetherian scheme form an abelian category. -/
-@[stacks 087X "(1)", implicit_reducible]
-noncomputable def coherentFormalModules_abelian {X : Scheme.{u}} [IsNoetherian X]
-    (I : X.IdealSheafData) : Abelian (CoherentFormalModules X I) :=
-  Abelian.ofCoimageImageComparisonIsIso
-
-attribute [instance] coherentFormalModules_abelian
-
 end AlgebraicGeometry.Scheme

@@ -25,13 +25,6 @@ namespace IdealComplement
 ideal `I`, and an `A`-module `M`, the cohomology of the ordered Čech complex of
 localizations of `M` away from products of the entries of `f` computes
 `H^n(U, tilde M)`, where `U` is the complement of `V(I)` in `Spec A`. -/
-@[stacks 0DAK] #check
-  (AlgebraicGeometry.Scheme.Modules.IdealComplement.orderedCechHomology_iso :
-    ∀ {A : Type u} [CommRing A] {t : ℕ}
-      (f : Fin t → A) (M : ModuleCat A) (n : ℕ),
-      IsIsomorphic ((Ordered.complex f M).homology n)
-        (cohomology (Ideal.span (Set.range f))
-          ((tilde M).restrict (idealComplementOpens (Ideal.span (Set.range f))).ι) n))
 
 end IdealComplement
 

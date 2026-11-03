@@ -26,11 +26,4 @@ open scoped Bicategory
 
 namespace AlgebraicGeometry.Groupoids.Hom.LimitPreservingOnObjects
 
-/-- If `p : X ⟶ Y` is limit preserving on objects, then so is its base change
-`TwoFibreProduct.fst q p : X ×_Y Z ⟶ Z` along any `q : Z ⟶ Y`. -/
-instance pullback_fst {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    (p : X ⟶ Y) (q : Z ⟶ Y) [LimitPreservingOnObjects p] :
-    LimitPreservingOnObjects (TwoFibreProduct.fst.{u + 1, u, u + 1, u} q p) :=
-  sorry
-
 end AlgebraicGeometry.Groupoids.Hom.LimitPreservingOnObjects

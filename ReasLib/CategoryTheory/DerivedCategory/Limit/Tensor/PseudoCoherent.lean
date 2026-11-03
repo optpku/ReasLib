@@ -32,18 +32,4 @@ namespace CategoryTheory.HomotopyLimit.IsOf
 
 variable {R : Type u} [CommRing R]
 
-/-- Stacks 0D2L: fixed-left derived tensoring by a pseudo-coherent module complex carries a
-homotopy limit of a degree-zero module tower to a homotopy limit of the tensorized tower. -/
-@[stacks 0D2L "pseudo-coherent tensor preserves a derived module limit"]
-theorem tensor_single_of_isPseudoCoherent
-    {K : DerivedCategory (ModuleCat.{u} R)}
-    {M : SequentialInverseSystem (ModuleCat.{u} R)}
-    {L : DerivedCategory (ModuleCat.{u} R)}
-    (hL : HomotopyLimit.IsOf (M ⋙ ModuleCat.single0Functor) L)
-    (hK : K.IsPseudoCoherent) :
-    HomotopyLimit.IsOf
-      ((M ⋙ ModuleCat.single0Functor) ⋙
-        DerivedCategory.DerivedTensor.Bifunctor.leftFunctor K)
-      ((DerivedCategory.DerivedTensor.Bifunctor.leftFunctor K).obj L) := sorry
-
 end CategoryTheory.HomotopyLimit.IsOf

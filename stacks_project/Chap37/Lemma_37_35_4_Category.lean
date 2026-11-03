@@ -45,11 +45,4 @@ variable {S : Scheme.{u}} {s : S}
   ∀ {S : Scheme.{u}} {s : S} (U : EtaleNeighborhood S s),
     U.IsElementary → Elementary S s)
 
-#check (Elementary.isElementary :
-  ∀ {S : Scheme.{u}} {s : S} (U : Elementary S s), U.obj.IsElementary)
-
-#check (Elementary.of_obj :
-  ∀ {S : Scheme.{u}} {s : S} (U : EtaleNeighborhood S s) (hU : U.IsElementary),
-    (Elementary.of U hU).obj = U)
-
 end AlgebraicGeometry.Scheme.EtaleNeighborhood

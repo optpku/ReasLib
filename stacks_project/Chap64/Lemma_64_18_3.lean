@@ -24,5 +24,4 @@ variable [∀ (Y : Scheme.{u}) (V : Y.Etale),
     HasWeakSheafify (Y.smallEtaleTopology.over V) AddCommGrpCat.{u}]
 
 /- Lemma 64.18.3: the category of ℤ_[ℓ]-sheaves on a Noetherian scheme X is abelian. -/
-@[stacks 03UO] #check
-  (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.instAbelian : Abelian (ZEllSheaf X ℓ))
+

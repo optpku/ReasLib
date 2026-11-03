@@ -33,18 +33,6 @@ variable (Λ k : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 variable {ι : Type u}
 variable {R : ι → Type u} [∀ i, CommRing (R i)] [∀ i, Algebra k (R i)]
 
-variable (R) in
-/-- The projection of equibased deformation families is a predeformation category. -/
-instance instIsPredeformationCategory_deformationPiForget :
-    IsPredeformationCategory (deformationPiForget Λ k R) := sorry
-
-/-- The tangent space of `deformationPi` is the product of the tangent spaces of
-the factors `Def_{R i}`. -/
-theorem tangentSpace_deformationPi :
-    Function.Bijective fun v : Functor.tangentSpace (deformationPiForget Λ k R) ↦
-      fun i ↦ BasedFunctor.differential (evalBasedFunctor Λ k R i) v :=
-  sorry
-
 end FlatAlgebraCat
 
 end

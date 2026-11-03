@@ -18,5 +18,4 @@ import StacksCheckRecall
 @[expose] public section
 
 /- Lemma 15.43.1 (07NV): Krull dimension is preserved by maximal-ideal completion. -/
-@[stacks 07NV]
-#check @AdicCompletion.ringKrullDim_eq
+

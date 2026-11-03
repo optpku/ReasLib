@@ -37,13 +37,4 @@ theorem isSmoothOverComplement_iff {A B : Type u} [CommRing A] [CommRing B]
       (zeroLocus (I.map (algebraMap A B) : Set B))ᶜ ⊆ smoothLocus A B :=
   by rfl
 
-/-- A finitely presented algebra is smooth over the complement of `V(I)` if and
-only if its principal localization at every element of `I B` is smooth. -/
-theorem isSmoothOverComplement_iff_forall_mem_map_smooth
-    {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    [Algebra.FinitePresentation A B] (I : Ideal A) :
-    IsSmoothOverComplement I B ↔
-      ∀ g ∈ I.map (algebraMap A B), Smooth A (Localization.Away g) :=
-  sorry
-
 end Algebra

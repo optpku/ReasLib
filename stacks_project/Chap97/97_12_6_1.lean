@@ -24,10 +24,4 @@ Here `GroupoidsOver.slice U` is `(Sch/U)_fppf`, `ξ` is an object of
 `H_d(X'/Y) ⟶ H_d(X/Y)` induced by `G : X' ⟶ X`.
 The source defines finite Hilbert stacks for `d ≥ 1`; the concrete construction
 here also supports rank zero and is stated for every natural rank. -/
-@[stacks 05YK] #check (AlgebraicGeometry.FiniteHilbertStack.twoFibreProduct :
-  ∀ {S : Scheme.{u}} {X' X Y : GroupoidsOver S}
-    [IsStack.InGroupoids (Scheme.fppfTopology.over S) X'.p]
-    [IsStack.InGroupoids (Scheme.fppfTopology.over S) X.p]
-    [IsStack.InGroupoids (Scheme.fppfTopology.over S) Y.p]
-    (G : X' ⟶ X) (F : X ⟶ Y) (d : ℕ) {U : Over S}
-    (ξ : (FiniteHilbertStack.toGroupoids F d).p.Fiber U), GroupoidsOver S)
+

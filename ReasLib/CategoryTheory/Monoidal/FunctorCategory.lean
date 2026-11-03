@@ -27,9 +27,4 @@ namespace CategoryTheory.Monoidal.FunctorCategory
 variable {J : Type uJ} [Category.{vJ} J]
 variable {C : Type uC} [Category.{vC} C] [Preadditive C] [MonoidalCategory C]
 
-/-- Pointwise tensor product makes `J ⥤ C` monoidal-preadditive whenever `C` is
-monoidal-preadditive. -/
-instance monoidalPreadditive [MonoidalPreadditive C] :
-    MonoidalPreadditive (J ⥤ C) := sorry
-
 end CategoryTheory.Monoidal.FunctorCategory

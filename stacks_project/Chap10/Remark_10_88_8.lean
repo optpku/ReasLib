@@ -18,9 +18,3 @@ directed system of finite free modules.
 @stack 059G
 -/
 
-@[stacks 059G]
-#check @Module.MittagLeffler.of_dualPresentation
-
-#check @Module.MittagLeffler.Presentation.ofDual
-#check @Module.IsMittagLefflerDirectedSystem.iff_dual
-#check @Module.MittagLeffler.of_dualColimit

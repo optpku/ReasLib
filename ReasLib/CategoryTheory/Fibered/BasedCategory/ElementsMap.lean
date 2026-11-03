@@ -33,9 +33,5 @@ def basedMap {U V : C ⥤ Type w} (α : U ⟶ V) :
   toFunctor := map α
   w := map_π α
 
-/-- The underlying functor of `basedMap` is the category-of-elements map. -/
-theorem basedMap_toFunctor {U V : C ⥤ Type w} (α : U ⟶ V) :
-    (basedMap α).toFunctor = map α := sorry
-
 end CategoryTheory.CategoryOfElements
 

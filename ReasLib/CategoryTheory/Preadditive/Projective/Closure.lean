@@ -27,11 +27,4 @@ namespace CategoryTheory.Projective
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Projective objects are stable under isomorphism. -/
-@[stacks 0A5N "projective objects are invariant under isomorphism"]
-instance closedUnderIsomorphisms :
-    (isProjective C).IsClosedUnderIsomorphisms := sorry
-
-#synth (isProjective C).IsClosedUnderIsomorphisms
-
 end CategoryTheory.Projective

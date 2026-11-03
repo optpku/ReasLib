@@ -38,38 +38,6 @@ variable {A : Type u₁} {B : Type u₂}
 
 namespace Realization.Map
 
-/-- The spectral-sequence component of an isomorphic finite right-derived realization map is an
-isomorphism. -/
-@[stacks 015W "isomorphism transport for finite right-derived realization maps"]
-noncomputable instance sequenceMap_isIso {T : A ⥤ₗ B} [EnoughInjectives A]
-    {K L : CochainComplex.Plus (FilteredObject.Finite.category A)} {f : K ⟶ L}
-    {S : Realization T K} {R : Realization T L} (m : Map f S R)
-    [IsIso m.filteredMap] : IsIso m.sequenceMap := sorry
-
-/-- Every page component of an isomorphic finite right-derived realization map is an isomorphism. -/
-@[stacks 015W "page-component isomorphism transport for finite right-derived realization maps"]
-noncomputable instance sequenceMap_f_isIso {T : A ⥤ₗ B} [EnoughInjectives A]
-    {K L : CochainComplex.Plus (FilteredObject.Finite.category A)} {f : K ⟶ L}
-    {S : Realization T K} {R : Realization T L} (m : Map f S R)
-    (r : ℤ) (hr : 0 ≤ r) (p q : ℤ) [IsIso m.filteredMap] :
-    IsIso ((m.sequenceMap.hom r hr).f (p, q)) := sorry
-
-/-- The degree-`(p, q)` first-page target map is an isomorphism whenever it is induced by an
-isomorphic finite filtered model. -/
-@[stacks 015W "first-page target isomorphism for finite right-derived realization maps"]
-theorem pageOneMap_isIso_of_filteredMap {T : A ⥤ₗ B} [EnoughInjectives A]
-    {K L : CochainComplex.Plus (FilteredObject.Finite.category A)} {f : K ⟶ L}
-    {S : Realization T K} {R : Realization T L} (m : Map f S R) (p q : ℤ)
-    [IsIso m.filteredMap] : IsIso (PageOne.map T f p q) := sorry
-
-/-- The degree-`n` abutment target map is an isomorphism whenever it is induced by an isomorphic
-finite filtered model. -/
-@[stacks 015W "abutment target isomorphism for finite right-derived realization maps"]
-theorem abutmentMap_isIso_of_filteredMap {T : A ⥤ₗ B} [EnoughInjectives A]
-    {K L : CochainComplex.Plus (FilteredObject.Finite.category A)} {f : K ⟶ L}
-    {S : Realization T K} {R : Realization T L} (m : Map f S R) (n : ℤ)
-    [IsIso m.filteredMap] : IsIso (Abutment.map T f n) := sorry
-
 /- Axiom audit: the registered instances are proposition-valued transport; all concrete
 resolution, filtered-model, and association data remain owned by `Map.Definition`. -/
 

@@ -114,30 +114,16 @@ noncomputable abbrev targetStageToLimitHom (i : A.Λ) : A.SStage i →+* S :=
 abbrev targetStageBaseChange {i j : A.Λ} (h : i ≤ j) : Type _ :=
   Ring.DirectLimit.Algebra.Approximation.Hom.baseChange A.toApproximation h
 
-/-- The canonical base-change map `Sᵢ ⊗[Rᵢ] Rⱼ → Sⱼ` attached to a transition `i ≤ j`. -/
-@[stacks 00QT "legacy approximation base-change map"]
-noncomputable abbrev stageBaseChangeMap {i j : A.Λ} (h : i ≤ j) :
-    A.targetStageBaseChange h →+* A.SStage j :=
-  Ring.DirectLimit.Algebra.Approximation.Hom.baseChangeMap A.toApproximation h
-
 end DirectedLocalHomApproximation
 
 #check @DirectedLocalHomApproximation.toApproximation
 #check @DirectedLocalHomApproximation.targetStageToLimitHom
 #check @DirectedLocalHomApproximation.targetStageBaseChange
-#check @DirectedLocalHomApproximation.stageBaseChangeMap
+
 #print axioms DirectedLocalHomApproximation.toApproximation
 
 section
 
 variable [IsLocalRing R] [IsLocalRing S]
-
-/-- Lemma 10.127.9: a local homomorphism `f : R →+* S` of local rings admits a directed
-approximation by local homomorphisms `R_λ → S_λ` of local rings such that each `R_λ` is
-essentially of finite type over `ℤ`, each `S_λ` is essentially of finite type over `R_λ`, and the
-induced map on direct limits identifies with `f`. -/
-@[stacks 00QT]
-theorem exists_directedLocalHomApproximation (f : R →+* S) [IsLocalHom f] :
-    Nonempty (DirectedLocalHomApproximation.{u, v, max u v} f) := sorry
 
 end

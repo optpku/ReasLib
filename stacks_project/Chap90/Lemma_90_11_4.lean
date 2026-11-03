@@ -29,17 +29,8 @@ variable {R : Type u} [CommRing R]
 /- Lemma 90.11.4 (1): a functor `L : FGModuleCat R ⥤ Type` with `L.obj 0` a singleton
 that preserves finite products lifts uniquely to an `R`-linear functor
 `FGModuleCat R ⥤ ModuleCat R` whose composite with `forget` is `L`. -/
-@[stacks 06I6] #check (FGModuleCat.existsUnique_linearLift (R := R) :
-  ∀ (L : FGModuleCat.{v} R ⥤ Type v),
-    ∀ [PreservesFiniteProducts L] [Unique (L.obj 0)],
-      ∃! F : FGModuleCat.{v} R ⥤ ModuleCat.{v} R,
-        F.ModuleLinear R ∧ F ⋙ forget (ModuleCat.{v} R) = L)
 
 /- Lemma 90.11.4 (2): a functor `L : ModuleCat R ⥤ Type` with `L.obj 0` a singleton
 that preserves finite products lifts uniquely to an `R`-linear functor
 `ModuleCat R ⥤ ModuleCat R` whose composite with `forget` is `L`. -/
-@[stacks 06I6] #check (ModuleCat.existsUnique_linearLift (R := R) :
-  ∀ (L : ModuleCat.{v} R ⥤ Type v),
-    ∀ [PreservesFiniteProducts L] [Unique (L.obj 0)],
-      ∃! F : ModuleCat.{v} R ⥤ ModuleCat.{v} R,
-        F.ModuleLinear R ∧ F ⋙ forget (ModuleCat.{v} R) = L)
+

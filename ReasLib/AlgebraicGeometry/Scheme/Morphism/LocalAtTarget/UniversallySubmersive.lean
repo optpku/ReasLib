@@ -17,12 +17,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.UniversallySubmersive
 
-/-- Universal submersiveness of scheme morphisms is local on the target for the fpqc
-precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.UniversallySubmersive :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.UniversallySubmersive

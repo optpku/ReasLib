@@ -25,9 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The global-sections ring of an integral algebraic space is a domain. -/
-instance instIsDomain_globalSectionsRing {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsIntegral X] : IsDomain (globalSectionsRing X) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

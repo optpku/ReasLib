@@ -24,5 +24,3 @@ recalled alongside it.
 @[stacks 05G7 "canonical finite-module Cayley-Hamilton theorem"]
 #check @LinearMap.exists_monic_and_natDegree_eq_and_coeff_mem_pow_and_aeval_eq_zero
 
-@[stacks 05G7 "source-order ideal-power coefficient bridge"]
-#check @LinearMap.exists_monic_coeff_pow_of_range

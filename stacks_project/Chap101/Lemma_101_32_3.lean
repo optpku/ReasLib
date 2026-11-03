@@ -22,11 +22,4 @@ exists a morphism of algebraic stacks `𝒰 ⟶ X` hitting `x`, representable by
 algebraic spaces and étale, where `𝒰 = [U/R]` for a groupoid scheme
 `(U, R, s, t, c)` with `U`, `R` affine and `s`, `t` finite, flat, and locally
 of finite presentation. -/
-@[stacks 0DU3] #check
-  (AlgebraicGeometry.AlgebraicStack.existsEtaleLocalAffineFiniteGroupoidAt_of_isQuasiDM :
-    ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X]
-      [AlgebraicStack.IsQuasiDM X],
-      Groupoids.Hom.has (@AlgebraicSpace.Separated S)
-        (diagonal.{u + 1, u, u + 1} X) →
-      ∀ (x : AlgebraicStack.Points X),
-        AlgebraicStack.existsEtaleLocalAffineFiniteGroupoidAt X x)
+

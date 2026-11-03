@@ -36,18 +36,6 @@ variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 
 namespace DerivedCategory.CohomologyIn
 
-/-- Retract stability of the coefficient property implies retract stability of the associated
-cohomology-in property. -/
-@[stacks 06UQ "retract-stable cohomology-in construction"]
-instance stableUnderRetractsOf (P : ObjectProperty A)
-    [P.IsStableUnderRetracts] :
-    (DerivedCategory.cohomologyIn P).IsStableUnderRetracts := sorry
-
-/-- The cohomology-in property of a weak Serre class is triangulated. -/
-@[stacks 06UQ "triangulated weak-Serre cohomology-in subcategory"]
-instance triangulated (P : ObjectProperty A) [IsWeakSerreClass P] :
-    (DerivedCategory.cohomologyIn P).IsTriangulated := sorry
-
 end DerivedCategory.CohomologyIn
 
 end CategoryTheory

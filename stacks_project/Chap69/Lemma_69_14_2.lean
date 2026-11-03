@@ -35,16 +35,4 @@ support of `F` with `Z` reduced and `|Z|` irreducible, then there exist an integ
 `r > 0`, a nonzero ideal sheaf `I ⊂ 𝒪_Z`, and a monomorphism
 `(pushforward i).obj (∐ fun _ : Fin r ↦ I.toModule) ⟶ F` of coherent sheaves whose
 cokernel is supported on a proper closed subspace of `Z`. -/
-@[stacks 07UQ] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.exists_coherentIdeal_coproduct_pushforward_mono :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsNoetherian X]
-    (F : X.Modules) [F.IsCoherent]
-    {Z : AlgebraicSpace S} (i : Z ⟶ X)
-    [IsSchemeTheoreticSupport F i] [IsReduced Z] [IsIrreducible Z],
-    ∃ (r : ℕ) (I : IdealSubobject Z)
-      (φ : (pushforward i).obj (∐ fun _ : Fin r ↦ I.toModule) ⟶ F)
-      (W : TopologicalSpace.Closeds (Points X)),
-      0 < r ∧ I ≠ ⊥ ∧ I.toModule.IsCoherent ∧
-        ((pushforward i).obj (∐ fun _ : Fin r ↦ I.toModule)).IsCoherent ∧
-        Mono φ ∧ moduleSupport (cokernel φ) ⊆ (W : Set (Points X)) ∧
-          (W : Set (Points X)) ⊂ Set.range (Points.map i))
+

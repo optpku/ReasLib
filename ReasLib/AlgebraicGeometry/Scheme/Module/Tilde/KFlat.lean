@@ -23,10 +23,4 @@ universe u
 
 namespace CochainComplex.IsKFlat
 
-/-- The degreewise tilde complex associated to a K-flat cochain complex of modules over a
-commutative ring is K-flat. -/
-theorem tilde {R : CommRingCat.{u}} {K : CochainComplex (ModuleCat R) ℤ}
-    (hK : K.IsKFlat) :
-    (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (up ℤ)).obj K).IsKFlat := sorry
-
 end CochainComplex.IsKFlat

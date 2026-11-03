@@ -15,8 +15,6 @@ open DifferentialGradedCategory
 
 /- Lemma 22.27.7 (09QN): a finite composable row has an admissibly monic replacement whose
 vertical comparison is componentwise a homotopy equivalence. -/
-@[stacks 09QN]
-#check Comp.HomotopyReplacement.exists_admissibleMono
 
 /- The witness-refined replacement retaining every homotopy retract. -/
-#check Comp.HomotopyReplacement.exists_withRetracts
+

@@ -31,8 +31,6 @@ variable [Bicategory.IsLocallyGroupoid B]
 /- Definition 4.31.2: a `2`-fibre product square over `f : x ⟶ z` and `g : y ⟶ z` is the
 biterminal object among `2`-commutative squares over this cospan. The locally groupoidal hypothesis
 records the source assumption that the ambient bicategory is a `(2,1)`-category. -/
-@[stacks 003Q "2-fibre product as a final 2-commutative square"]
-#check (Bicategory.IsBiterminal P : Prop)
 
 end Source
 

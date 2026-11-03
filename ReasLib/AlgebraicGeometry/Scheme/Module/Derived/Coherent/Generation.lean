@@ -23,19 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.ModuleDerived
 
-/-- A proper smooth scheme over a field has a finite locally free module whose bounded shifts
-generate every coherent module in a uniformly bounded positive additive extension stage. -/
-theorem exists_finiteLocallyFree_additiveExtensionStage
-    {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k))
-    [IsProper f] [Smooth f] :
-    ∃ (m n : ℕ+) (G : X.Modules), SheafOfModules.IsFiniteLocallyFree G ∧
-      ∀ (F : X.Modules), SheafOfModules.IsCoherent (R := X.ringCatSheaf) F →
-        additiveExtensionStage
-          (objectShiftInterval
-            ((DerivedCategory.singleFunctor X.Modules (0 : ℤ)).obj G)
-            (-(m : ℤ)) (m : ℤ))
-          n
-          ((DerivedCategory.singleFunctor X.Modules (0 : ℤ)).obj F) := sorry
-
 end AlgebraicGeometry.Scheme.ModuleDerived

@@ -28,8 +28,4 @@ universe u
 categories fibred in groupoids over `(Sch/S)_fppf`. If `f` is limit
 preserving (Definition 102.3.1), then `f` is limit preserving on objects
 (Criteria for Representability, Section 97.5). -/
-@[stacks 0CMS]
-#check (AlgebraicGeometry.Groupoids.Hom.LimitPreserving.toLimitPreservingOnObjects :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.GroupoidsOver S}
-    (f : X ⟶ Y) [AlgebraicGeometry.Groupoids.Hom.LimitPreserving f],
-    AlgebraicGeometry.Groupoids.Hom.LimitPreservingOnObjects f)
+

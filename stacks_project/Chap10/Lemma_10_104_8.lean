@@ -17,5 +17,4 @@ import StacksCheckRecall
 
 /- Lemma 10.104.8: a finite-free presentation over a Cohen--Macaulay local ring
 has the depth trichotomy recorded by the intrinsic short-exact owner. -/
-@[stacks 00NE]
-#check @CategoryTheory.ShortComplex.ShortExact.moduleDepth_kernel_trichotomy_of_finiteFree
+

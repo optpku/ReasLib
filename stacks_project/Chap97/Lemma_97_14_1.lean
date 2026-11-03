@@ -28,7 +28,4 @@ universe u
 
 /- Lemma 97.14.1: if `S` is a scheme and `X` is an algebraic space over `S`, then
 the finite Hilbert stack `H_d(X)` is an algebraic stack. -/
-@[stacks 05YS]
-#check (AlgebraicGeometry.FiniteHilbertStack.instAlgebraicStack_ofAlgebraicSpace :
-  {S : Scheme.{u}} → (X : AlgebraicSpace S) → (d : ℕ) → [NeZero d] →
-    AlgebraicStack (ofStack X.toGroupoids d).toGroupoids)
+

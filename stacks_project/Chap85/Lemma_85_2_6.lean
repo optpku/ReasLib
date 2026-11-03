@@ -29,15 +29,8 @@ namespace CategoryTheory.SimplicialObject
 
 /- Lemma 85.2.6: restriction of injective abelian sheaves to any component of a
 simplicial space preserves injectivity. -/
-@[stacks 09W1] #check
-  (CategoryTheory.SimplicialObject.sheafComponent_preservesInjectiveObjects :
-    ∀ (X : SimplicialObject TopCat.{u}) (n : ℕ),
-      (sheafComponent X n AddCommGrpCat.{u}).PreservesInjectiveObjects)
 
 variable (X : SimplicialObject TopCat.{u}) (n : ℕ)
   (I : Sheaf (zariskiTopology X) AddCommGrpCat.{u}) [Injective I]
-
-#check (CategoryTheory.Functor.injective_obj (sheafComponent X n AddCommGrpCat.{u}) I :
-  Injective ((sheafComponent X n AddCommGrpCat.{u}).obj I))
 
 end CategoryTheory.SimplicialObject

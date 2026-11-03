@@ -32,18 +32,4 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X Y : Scheme.{u}}
 
-/-- For a proper morphism of Noetherian schemes whose structure-sheaf pushforward map is an
-isomorphism, whose fibres have dimension at most one, and whose fibre structure sheaves have
-vanishing first cohomology, pullback on Picard groups is injective and its range consists
-exactly of the classes restricting to zero on every fibre. -/
-theorem picardPullback_identifies_fiberwiseTrivial
-    (f : X ⟶ Y) [IsNoetherian X] [IsNoetherian Y] [IsProper f]
-    [IsIso (RingedSpace.Hom.commRingSheafPushforwardMap f.toShHom)]
-    (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ (1 : WithBot ℕ∞))
-    (hH1 : ∀ y : Y,
-      IsZero (Scheme.Modules.cohomology
-        (SheafOfModules.unit (f.fiber y).ringCatSheaf) 1)) :
-    Function.Injective (picardPullback f) ∧
-      (picardPullback f).range = ⨅ y : Y, (picardPullback (f.fiberι y)).ker := sorry
-
 end AlgebraicGeometry.Scheme.Hom

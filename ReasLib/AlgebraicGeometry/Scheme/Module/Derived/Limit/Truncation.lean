@@ -24,15 +24,6 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X : Scheme.{u}}
 
-/-- A compatible map from a derived module with quasi-coherent cohomology to the limit of its
-canonical lower-truncation tower is an isomorphism. -/
-theorem lowerTruncationComparison_isIso
-    (E : DerivedCategory.CohomologyIn
-      (RingedSpace.quasiCoherentModuleProperty X.toRingedSpace))
-    {K : RingedSpace.ModuleDerived X.toRingedSpace} {c : E.obj ⟶ K}
-    (hc : Lower.Comparison.Exists E.obj c) :
-    IsIso c := sorry
-
 end AlgebraicGeometry.Scheme
 
 end

@@ -48,35 +48,9 @@ noncomputable def StandardEtalePair.toAffineOpen
 
 namespace Scheme.Hom.UnramifiedAt
 
-/-- An unramified morphism at a point admits, over any fixed affine target neighborhood, an
-affine source neighborhood immersed into a standard étale presentation whose localization
-polynomial is the derivative of its monic defining polynomial. -/
-theorem exists_affineOpen_immersion_standardEtale
-    (x : X) (V : S.affineOpens) (hxV : f x ∈ (V : S.Opens)) (hx : f.UnramifiedAt x) :
-    ∃ U : X.affineOpens, x ∈ (U : X.Opens) ∧
-      ∃ e : (U : X.Opens) ≤ f ⁻¹ᵁ (V : S.Opens),
-        ∃ P : StandardEtalePair Γ(S, (V : S.Opens)),
-          P.g = P.f.derivative ∧
-            ∃ j : (U : X.Opens).toScheme ⟶ Spec (CommRingCat.of P.Ring),
-              IsImmersion j ∧
-                j ≫ P.toAffineOpen V = f.resLE (V : S.Opens) (U : X.Opens) e := sorry
-
 end Scheme.Hom.UnramifiedAt
 
 namespace Scheme.Hom.EtaleAt
-
-/-- An étale morphism at a point admits, over any fixed affine target neighborhood, an affine
-source neighborhood openly immersed into a standard étale presentation whose localization
-polynomial is the derivative of its monic defining polynomial. -/
-theorem exists_affineOpen_openImmersion_standardEtale
-    (x : X) (V : S.affineOpens) (hxV : f x ∈ (V : S.Opens)) (hx : f.EtaleAt x) :
-    ∃ U : X.affineOpens, x ∈ (U : X.Opens) ∧
-      ∃ e : (U : X.Opens) ≤ f ⁻¹ᵁ (V : S.Opens),
-        ∃ P : StandardEtalePair Γ(S, (V : S.Opens)),
-          P.g = P.f.derivative ∧
-            ∃ j : (U : X.Opens).toScheme ⟶ Spec (CommRingCat.of P.Ring),
-              IsOpenImmersion j ∧
-                j ≫ P.toAffineOpen V = f.resLE (V : S.Opens) (U : X.Opens) e := sorry
 
 end Scheme.Hom.EtaleAt
 

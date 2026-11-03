@@ -28,20 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.SchemeOverField
 
-/-- For a point of a scheme over a field, geometric normality at the point, normality of every
-stalk above it after a finite purely inseparable field extension, and geometric normality of the
-original stalk are equivalent. -/
-@[stacks 038N]
-theorem geometricallyNormalAt_tfae {k : Type u} [Field k]
-    (X : Over (Spec (CommRingCat.of k))) (x : X.left) :
-    List.TFAE
-      [ geometricallyNormalAt X x
-      , ∀ (K : Type u) [Field K] [Algebra k K] [FiniteDimensional k K]
-          [IsPurelyInseparable k K],
-          ∀ x' : FieldExtension.baseChange k K X.hom,
-            FieldExtension.toSource k K X.hom x' = x →
-              IsNormalRing ((FieldExtension.baseChange k K X.hom).presheaf.stalk x')
-      , Algebra.IsGeometricallyNormal k (X.left.presheaf.stalk x)
-      ] := sorry
-
 end AlgebraicGeometry.SchemeOverField

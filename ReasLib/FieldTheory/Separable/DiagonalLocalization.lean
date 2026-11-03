@@ -30,13 +30,4 @@ universe u v
 
 namespace Algebra.IsSeparable
 
-/-- Lemma 10.43.8, tag `0C2X`: for a separable algebraic field extension
-`K / k`, tensor-square multiplication `K ⊗[k] K → K` is a localization at a
-submonoid of its source. -/
-@[stacks 0C2X]
-theorem exists_lmul_isLocalization
-    {k : Type u} {K : Type v} [Field k] [Field K] [Algebra k K]
-    [Algebra.IsSeparable k K] :
-    ∃ S : Submonoid (K ⊗[k] K), S.IsLocalizationMap (TensorProduct.lmul' k) := sorry
-
 end Algebra.IsSeparable

@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Chap10 Lemma 10 88 11: restriction of scalars along a finite, finitely presented ring map
 preserves Mittag-Leffler modules. -/
-@[stacks 05CQ]
-#check @Module.MittagLeffler.restrictScalars
+

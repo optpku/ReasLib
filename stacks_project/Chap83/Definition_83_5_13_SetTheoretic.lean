@@ -31,7 +31,4 @@ namespace AlgebraicGeometry.AlgebraicSpace
 #check (AlgebraicGeometry.AlgebraicSpace.PreRelation.IsSetTheoreticPreEquivalence :
   ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U : Over B}, PreRelation U → Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.IsSetTheoreticEquivalence :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U : Over B}, PreRelation U → Prop)
-
 end AlgebraicGeometry.AlgebraicSpace

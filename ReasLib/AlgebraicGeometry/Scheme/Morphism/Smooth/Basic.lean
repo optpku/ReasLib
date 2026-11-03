@@ -35,18 +35,6 @@ def SmoothAt (f : X ⟶ S) (x : X) : Prop :=
     x ∈ (U : X.Opens) ∧ ∃ e : (U : X.Opens) ≤ f ⁻¹ᵁ (V : S.Opens),
       (f.appLE (V : S.Opens) (U : X.Opens) e).hom.Smooth
 
-/-- A scheme morphism is smooth at a point exactly when compatible affine neighborhoods exist
-for which the induced map on coordinate rings is smooth. -/
-theorem smoothAt_iff (f : X ⟶ S) (x : X) :
-    f.SmoothAt x ↔
-      ∃ V : S.affineOpens, ∃ U : X.affineOpens,
-        x ∈ (U : X.Opens) ∧ ∃ e : (U : X.Opens) ≤ f ⁻¹ᵁ (V : S.Opens),
-          (f.appLE (V : S.Opens) (U : X.Opens) e).hom.Smooth := sorry
-
-/-- A scheme morphism is smooth exactly when it is smooth at every point of its source. -/
-theorem smooth_iff_forall_smoothAt (f : X ⟶ S) :
-    Smooth f ↔ ∀ x : X, f.SmoothAt x := sorry
-
 end Scheme.Hom
 
 variable {X S : Scheme.{u}}
@@ -55,11 +43,5 @@ variable {X S : Scheme.{u}}
 homomorphism is standard smooth. -/
 abbrev StandardSmooth (f : X ⟶ S) [IsAffine X] [IsAffine S] : Prop :=
   RingHom.IsStandardSmooth (CommRingCat.Hom.hom (Scheme.Hom.appTop f))
-
-/-- Standard smoothness of an affine scheme morphism is exactly standard smoothness of its
-global-sections ring homomorphism. -/
-theorem standardSmooth_iff (f : X ⟶ S) [IsAffine X] [IsAffine S] :
-    StandardSmooth f ↔
-      RingHom.IsStandardSmooth (CommRingCat.Hom.hom (Scheme.Hom.appTop f)) := sorry
 
 end AlgebraicGeometry

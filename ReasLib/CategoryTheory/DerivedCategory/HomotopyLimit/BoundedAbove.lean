@@ -37,16 +37,4 @@ variable [HasLimitsOfShape ℕᵒᵖ C]
 variable {Ksys : SequentialInverseSystem (DerivedCategory C)}
 variable {K : DerivedCategory C}
 
-/-- A homotopy limit of objects uniformly in `D^{≤ b}` belongs to `D^{≤ b + 1}`. -/
-@[stacks 09AU "coarse upper bound for a sequential homotopy limit"]
-theorem isLE_add_one (hK : HomotopyLimit.IsOf Ksys K) {b : ℤ}
-    (h_bound : ∀ n : ℕ, (Ksys.obj (Opposite.op n)).IsLE b) :
-    K.IsLE (b + 1) := sorry
-
-/-- A uniform stagewise upper bound makes every sequential homotopy limit bounded above. -/
-@[stacks 09AU "bounded-above sequential homotopy limit"]
-theorem isBoundedAbove (hK : HomotopyLimit.IsOf Ksys K)
-    (h_bound : ∃ b : ℤ, ∀ n : ℕ, (Ksys.obj (Opposite.op n)).IsLE b) :
-    K.IsBoundedAbove := sorry
-
 end CategoryTheory.HomotopyLimit.IsOf

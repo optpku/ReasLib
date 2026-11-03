@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.Substack
 
-/-- A closed substack of a locally Noetherian algebraic stack is locally Noetherian. -/
-instance instIsLocallyNoetherian_closedCategory {S : Scheme.{u}}
-    (X : GroupoidsOver S) [AlgebraicStack X] [IsLocallyNoetherian X]
-    (P : ObjectProperty X.total) (hP : IsClosed X P) :
-    IsLocallyNoetherian (closedCategory X P hP) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.Substack

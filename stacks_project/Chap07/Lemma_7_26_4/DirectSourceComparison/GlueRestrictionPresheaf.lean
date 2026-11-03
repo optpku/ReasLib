@@ -20,5 +20,5 @@ not retained as an API.
 @[expose] public section
 
 #check @CategoryTheory.GrothendieckTopology.LocalizedHom.Compatible
-#check @CategoryTheory.GrothendieckTopology.LocalizedHom.existsUnique_of_compatible
+
 #check @CategoryTheory.GrothendieckTopology.Cover.Relation.mapOver

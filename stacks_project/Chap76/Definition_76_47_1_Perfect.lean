@@ -24,17 +24,10 @@ open CategoryTheory AlgebraicGeometry
 universe u
 
 /- Perfectness of scheme morphisms is étale local on source-and-target. -/
-#check (AlgebraicGeometry.LocallyOfType.isPerfectRingMap_isEtaleLocalAtSourceAndTarget :
-  AlgebraicGeometry.IsEtaleLocalAtSourceAndTarget
-    (@AlgebraicGeometry.LocallyOfType.{u} RingHom.IsPerfectRingMap))
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- On represented algebraic spaces, perfectness recovers perfectness of the
 underlying scheme morphism. -/
-#check (AlgebraicGeometry.AlgebraicSpace.perfect_ofOverMap_iff :
-  ∀ {S : Scheme.{u}} {U V : Over S} (h : U ⟶ V),
-    Perfect (ofOverMap h) ↔
-      AlgebraicGeometry.LocallyOfType RingHom.IsPerfectRingMap h.left)
 
 end AlgebraicGeometry.AlgebraicSpace

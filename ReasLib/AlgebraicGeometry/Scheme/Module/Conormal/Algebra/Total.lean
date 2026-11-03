@@ -31,33 +31,4 @@ namespace AlgebraicGeometry.Scheme.ConormalAlgebra
 
 variable {X Z : Scheme.{u}}
 
-/-- The module underlying the total conormal algebra of an immersion is quasi-coherent. -/
-theorem total_isQuasicoherent (i : Z ⟶ X) [IsImmersion i] :
-    ((restrictionAlong
-        (@GradedAlgebraSheaf.totalAlgebra _ _ _ _ _ _ Z.sheaf (ConormalAlgebra i)
-          (KernelIdeal.AssociatedGraded.algebra_isCommutative.{u, u}
-            (RingedSpace.Hom.inverseImageStructureSheafHomComm i.toShHom))).hom).obj
-      (unitModule (Opens.grothendieckTopology Z)
-        (@GradedAlgebraSheaf.totalAlgebra _ _ _ _ _ _ Z.sheaf (ConormalAlgebra i)
-          (KernelIdeal.AssociatedGraded.algebra_isCommutative.{u, u}
-            (RingedSpace.Hom.inverseImageStructureSheafHomComm i.toShHom))).right)).IsQuasicoherent :=
-  sorry
-
-/-- The total conormal algebra of an immersion, as a quasi-coherent algebra over its source. -/
-noncomputable def total (i : Z ⟶ X) [IsImmersion i] : Z.QcAlgebraUnder :=
-  ⟨@GradedAlgebraSheaf.totalAlgebra _ _ _ _ _ _ Z.sheaf (ConormalAlgebra i)
-      (KernelIdeal.AssociatedGraded.algebra_isCommutative.{u, u}
-        (RingedSpace.Hom.inverseImageStructureSheafHomComm i.toShHom)),
-    total_isQuasicoherent i⟩
-
-/-- The module underlying the total conormal algebra is the coproduct of its homogeneous
-conormal pieces. -/
-noncomputable def totalUnderlyingModuleIso (i : Z ⟶ X) [IsImmersion i] :
-    (CategoryTheory.GradedObject.Total.functor (I := ℕ) (C := Z.Modules)).obj
-        (ConormalAlgebra i).toGradedObject ≅
-      QcAlgebraUnder.underlyingModule Z (total i) :=
-  @GradedAlgebraSheaf.totalUnderlyingModuleIso _ _ _ _ _ _ Z.sheaf (ConormalAlgebra i)
-    (KernelIdeal.AssociatedGraded.algebra_isCommutative.{u, u}
-      (RingedSpace.Hom.inverseImageStructureSheafHomComm i.toShHom))
-
 end AlgebraicGeometry.Scheme.ConormalAlgebra

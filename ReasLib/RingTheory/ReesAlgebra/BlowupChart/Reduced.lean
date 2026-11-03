@@ -27,9 +27,4 @@ namespace AffineBlowupChart
 
 variable {R : Type u} [CommRing R]
 
-/-- Every affine chart of the blowup of a reduced commutative ring is reduced. -/
-@[stacks 052S "reduced affine blowup chart"]
-instance instIsReduced (I : Ideal R) [IsReduced R] (a : I) :
-    IsReduced (affineBlowupChart I a) := sorry
-
 end AffineBlowupChart

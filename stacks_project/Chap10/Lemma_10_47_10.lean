@@ -22,11 +22,7 @@ chapter entry does not depend on a scoped `Algebra (RatFunc k) (RatFunc K)` inst
 -/
 
 /- Lemma 10.47.10 (Tag 0G31): geometric irreducibility is invariant under `RatFunc`. -/
-@[stacks 0G31]
-#check @AlgebraicGeometry.FieldExtension.GeometricallyIrreducible.RatFunc.iff
 
 /- Lemma 10.47.10 (Tag 0G31): explicit named-algebra `Spec.map` spelling. -/
-@[stacks 0G31]
-#check @AlgebraicGeometry.FieldExtension.GeometricallyIrreducible.RatFunc.iff_algebraMap
 
 end

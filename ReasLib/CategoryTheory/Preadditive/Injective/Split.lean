@@ -28,17 +28,9 @@ variable {C : Type u} [Category.{v} C]
 
 namespace Injective
 
-/-- A monomorphism whose source is injective is split monic. -/
-theorem isSplitMono {X Y : C} [Injective X] (f : X ⟶ Y) [Mono f] :
-    IsSplitMono f := sorry
-
 end Injective
 
 namespace Projective
-
-/-- An epimorphism whose target is projective is split epic. -/
-theorem isSplitEpi {X Y : C} [Projective Y] (f : X ⟶ Y) [Epi f] :
-    IsSplitEpi f := sorry
 
 end Projective
 

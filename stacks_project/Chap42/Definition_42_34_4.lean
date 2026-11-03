@@ -17,8 +17,4 @@ universe u
 dimensioned base `(S, δ)` and an invertible `𝒪_X`-module `ℒ`, the first Chern class
 `firstChernClass δ p ℒ : ChowCohomology.degree δ p 1` is the bivariant class constructed
 in Lemma 42.34.3. -/
-@[stacks 0FDW] #check (@AlgebraicGeometry.ChowCohomology.firstChernClass :
-  ∀ {S X : Scheme.{u}} (δ : S → ℤ) (p : X ⟶ S)
-    [UniversallyCatenary S] [IsDimensionFunction δ] [LocallyOfFiniteType p]
-    (ℒ : X.Modules) [Scheme.Modules.Invertible ℒ],
-    AlgebraicGeometry.ChowCohomology.degree δ p 1)
+

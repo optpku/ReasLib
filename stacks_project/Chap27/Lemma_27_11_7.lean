@@ -36,21 +36,9 @@ variable (n : Int)
     AlgebraicGeometry.projMapDomain psi = ⊤)
 
 /- Lemma 27.11.7 (2): the induced map on projective spectra is an open immersion. -/
-@[stacks 01N3] #check
-  (AlgebraicGeometry.projMapMap_isOpenImmersion_of_isIso_awayMap psi g hpsig :
-    AlgebraicGeometry.IsOpenImmersion
-      ((AlgebraicGeometry.projMap PcalA PcalB psi).map))
 
 /- Lemma 27.11.7 (3): the range is the inverse image of the degree-zero basic open. -/
-@[stacks 01N3] #check
-  (AlgebraicGeometry.projMapMap_range_eq_preimage_basicOpen_toSpecZero_of_isIso_awayMap
-      psi g hpsig :
-    Set.range ((AlgebraicGeometry.projMap PcalA PcalB psi).map) =
-      ((Proj.toSpecZero calA) ⁻¹ᵁ PrimeSpectrum.basicOpen g : Set (Proj calA)))
 
 /- Lemma 27.11.7 (4): every degreewise twist comparison is an isomorphism. -/
-@[stacks 01N3] #check
-  (AlgebraicGeometry.projMapTheta_isIso_of_isIso_awayMap PcalA PcalB psi g hpsig n :
-    IsIso ((AlgebraicGeometry.projMap PcalA PcalB psi).theta n))
 
 end

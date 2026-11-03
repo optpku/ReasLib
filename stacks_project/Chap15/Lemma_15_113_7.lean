@@ -25,7 +25,5 @@ namespace Lemma_15_113_7
 
 /- Lemma 15.113.7: the tame inertia character intertwines decomposition conjugation with the
 induced action on roots of unity. -/
-@[stacks 0BU5 "Lemma 15.113.7: tame inertia character conjugation"]
-#check (@integralClosure.Tame.character_conj_compatible)
 
 end Lemma_15_113_7

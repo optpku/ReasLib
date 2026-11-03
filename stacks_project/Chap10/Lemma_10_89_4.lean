@@ -23,5 +23,4 @@ presented module, the factor map into it, and the map onward to the original tar
 /- Lemma 10.89.4: if a tensor element dies under a map from a finitely presented
 module, the map factors through another finitely presented module where that element already
 dies. -/
-@[stacks 059L "tensor-kernel factorization"]
-#check @LinearMap.exists_finitePresentation_factorization_of_mem_ker_rTensor
+

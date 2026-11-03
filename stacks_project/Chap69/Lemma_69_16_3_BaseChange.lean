@@ -27,6 +27,3 @@ universe u
     Spec.map φ ≫ specULiftZIsTerminal.from (Spec R) =
       specULiftZIsTerminal.from (Spec R'))
 
-#check (AlgebraicGeometry.AlgebraicSpace.baseChangeSpec :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) {A' : CommRingCat.{u}},
-    (globalSectionsRing X ⟶ A') → AlgebraicSpace S)

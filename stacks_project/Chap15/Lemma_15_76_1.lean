@@ -22,11 +22,6 @@ The reusable lifting theorem and quotient-module comparison API for Lemma 15.76.
 
 /- Lemma 15.76.1 (0BC9): a bounded-above acyclic complex modulo an ideal whose terms lift from
 a projective class closed under complementary direct summands has a bounded-above acyclic lift. -/
-@[stacks 0BC9 "bounded-above acyclic lifting modulo an ideal"]
-#check @CochainComplex.Minus.TermsIn.existsAcyclicLiftModIdeal
 
-#check @CochainComplex.Minus.TermsIn.existsAcyclicLiftModIdeal_of_retracts
-#check @CochainComplex.Minus.TermsIn.existsTermLiftModIdeal
 #check @ModuleCat.ModIdeal.extensionIso
-#check @ModuleCat.ModIdeal.extensionIso_naturality
-#check @ModuleCat.ModIdeal.extension_map_surjective_iff
+

@@ -78,97 +78,11 @@ def ofFamily (cover : ZariskiCover X) (affine : cover.I₀ → Over S)
   isAffineOpen_targetOpen := isAffineOpen_targetOpen
   range_subset_targetOpen := range_subset_targetOpen
 
-/-- The underlying Zariski covering of `ofFamily` is the given covering. -/
-@[simp]
-theorem ofFamily_cover (cover : ZariskiCover X) (affine : cover.I₀ → Over S)
-    (isAffine : ∀ i, IsAffine (affine i).left)
-    (atlas : ∀ i, ofOver (affine i) ⟶ cover.X i)
-    (etale : ∀ i, (MorphismProperty.over (@Etale)).presheaf (atlas i))
-    (locallySurjective :
-      ∀ i, Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) (atlas i))
-    (targetOpen : cover.I₀ → S.Opens)
-    (isAffineOpen_targetOpen : ∀ i, IsAffineOpen (targetOpen i))
-    (range_subset_targetOpen : ∀ i, Set.range (affine i).hom ⊆ targetOpen i) :
-    (ofFamily cover affine isAffine atlas etale locallySurjective
-        targetOpen isAffineOpen_targetOpen range_subset_targetOpen).cover =
-      cover :=
-  sorry
-
-/-- The affine family of `ofFamily` is the given family of schemes over `S`. -/
-@[simp]
-theorem ofFamily_affine (cover : ZariskiCover X) (affine : cover.I₀ → Over S)
-    (isAffine : ∀ i, IsAffine (affine i).left)
-    (atlas : ∀ i, ofOver (affine i) ⟶ cover.X i)
-    (etale : ∀ i, (MorphismProperty.over (@Etale)).presheaf (atlas i))
-    (locallySurjective :
-      ∀ i, Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) (atlas i))
-    (targetOpen : cover.I₀ → S.Opens)
-    (isAffineOpen_targetOpen : ∀ i, IsAffineOpen (targetOpen i))
-    (range_subset_targetOpen : ∀ i, Set.range (affine i).hom ⊆ targetOpen i) :
-    (ofFamily cover affine isAffine atlas etale locallySurjective
-        targetOpen isAffineOpen_targetOpen range_subset_targetOpen).affine =
-      affine :=
-  sorry
-
-/-- The atlas family of `ofFamily` is the given family of morphisms. -/
-@[simp]
-theorem ofFamily_atlas (cover : ZariskiCover X) (affine : cover.I₀ → Over S)
-    (isAffine : ∀ i, IsAffine (affine i).left)
-    (atlas : ∀ i, ofOver (affine i) ⟶ cover.X i)
-    (etale : ∀ i, (MorphismProperty.over (@Etale)).presheaf (atlas i))
-    (locallySurjective :
-      ∀ i, Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) (atlas i))
-    (targetOpen : cover.I₀ → S.Opens)
-    (isAffineOpen_targetOpen : ∀ i, IsAffineOpen (targetOpen i))
-    (range_subset_targetOpen : ∀ i, Set.range (affine i).hom ⊆ targetOpen i) :
-    (ofFamily cover affine isAffine atlas etale locallySurjective
-        targetOpen isAffineOpen_targetOpen range_subset_targetOpen).atlas =
-      atlas :=
-  sorry
-
-/-- An affine étale Zariski cover is a Zariski covering whose members each admit a single
-affine étale locally surjective atlas mapping into an affine open of `S`. -/
-theorem spec (𝒰 : AffineEtaleZariskiCover X) :
-    (∀ i, IsOpenImmersion (𝒰.cover.f i)) ∧
-      Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S) 𝒰.cover.coverSheafHom ∧
-      ∀ i,
-        IsAffine (𝒰.affine i).left ∧
-          (MorphismProperty.over (@Etale)).presheaf (𝒰.atlas i) ∧
-          Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) (𝒰.atlas i) ∧
-          IsAffineOpen (𝒰.targetOpen i) ∧
-          Set.range (𝒰.affine i).hom ⊆ 𝒰.targetOpen i :=
-  sorry
-
 /-- The composite atlas of the `i`-th affine scheme into `X`. -/
 def atlasHom (𝒰 : AffineEtaleZariskiCover X) (i : 𝒰.cover.I₀) :
     ofOver (𝒰.affine i) ⟶ X :=
   𝒰.atlas i ≫ 𝒰.cover.f i
 
-/-- `atlasHom 𝒰 i` is the composite of the piece atlas with the open immersion. -/
-theorem atlasHom_eq (𝒰 : AffineEtaleZariskiCover X) (i : 𝒰.cover.I₀) :
-    𝒰.atlasHom i = 𝒰.atlas i ≫ 𝒰.cover.f i :=
-  sorry
-
-/-- Every `T`-point of the `i`-th open subspace has structure morphism landing in the chosen
-affine open of `S`. -/
-theorem mapsInto_targetOpen (𝒰 : AffineEtaleZariskiCover X) (i : 𝒰.cover.I₀) {T : Over S}
-    (x : (𝒰.cover.X i).functorOfPoints.obj (op T)) :
-    Set.range T.hom ⊆ 𝒰.targetOpen i :=
-  sorry
-
 end AffineEtaleZariskiCover
-
-/-- Every algebraic space over a scheme `S` admits a Zariski covering by open subspaces each
-having a surjective étale atlas from a single affine scheme over `S`, which may be taken to
-map into an affine open of `S`. -/
-theorem exists_affineEtaleZariskiCover (X : AlgebraicSpace S) :
-    Nonempty (AffineEtaleZariskiCover.{u} X) :=
-  sorry
-
-/-- From a coproduct affine étale atlas, the étale images of the summands yield an affine
-étale Zariski covering. -/
-theorem exists_of_affineEtaleCover {X : AlgebraicSpace S} (𝒰 : AffineEtaleCover X) :
-    Nonempty (AffineEtaleZariskiCover.{u} X) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

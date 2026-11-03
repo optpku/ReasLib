@@ -39,21 +39,10 @@ variable [instLeftKan : ∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
 variable [instMorphismDiagram : IsMorphismDiagram C J]
 include instMorphismDiagram instWeakSheafify instLeftKan
-variable [HasSheafify (topology C J) AddCommGrpCat.{w}]
+
 variable [∀ n, HasSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ AddCommGrpCat.{w}),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
-
-/-- Restriction of an object of `D(C_total)` to the degree-`n` site. -/
-def derivedComponent (n : SimplexCategory) :
-    DerivedCategory (Sheaf (topology C J) AddCommGrpCat.{w}) ⥤
-      DerivedCategory (Sheaf ((J n).toGrothendieck) AddCommGrpCat.{w}) :=
-  derivedRestrict C J n
-
-/-- `derivedComponent n` is `mapDerivedCategory` of abelian stage restriction. -/
-theorem derivedComponent_eq (n : SimplexCategory) :
-    derivedComponent C J n = (component C J AddCommGrpCat.{w} n).mapDerivedCategory :=
-  rfl
 
 end CategoryTheory.SimplicialSites

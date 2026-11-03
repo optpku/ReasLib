@@ -48,34 +48,4 @@ abbrev tower
     SequentialInverseSystem (ModuleCat A) :=
   F ⋙ Sheaf.Γ J (ModuleCat A)
 
-/-- Lemma 20.36.3 (1) (0BLB): if the base ring is Noetherian and complete for `(f)`, and
-the first global-sections module is finite, then the global-sections limit of a principal torsion
-tower is finite. -/
-@[stacks 0BLB "finite global-sections limit"]
-theorem limit_finite
-    (f : A) (F : SequentialInverseSystem (Sheaf J (ModuleCat A)))
-    [IsNoetherianRing A]
-    [IsAdicComplete ((f) : Ideal A) A]
-    (h₁ : Module.Finite A
-      ((Sheaf.Γ J (ModuleCat A)).obj (F.obj (op 1))))
-    (hF : PrincipalTorsion.IsPresented f F) :
-    Module.Finite A (limit (tower F) : ModuleCat A) := sorry
-
-/-- Lemma 20.36.3 (2) (0BLB): multiplication by `f` on the global-sections limit of a
-principal torsion tower is regular. -/
-@[stacks 0BLB "regular scalar on the global-sections limit"]
-theorem limit_isSMulRegular
-    (f : A) (F : SequentialInverseSystem (Sheaf J (ModuleCat A)))
-    (hF : PrincipalTorsion.IsPresented f F) :
-    IsSMulRegular (limit (tower F) : ModuleCat A) f := sorry
-
-/-- Lemma 20.36.3 (3) (0BLB): the kernel of projection from the global-sections limit to
-the first stage is the principal submodule `(f) • ⊤`. -/
-@[stacks 0BLB "first-stage projection kernel"]
-theorem projectionKernel_eq_smul_top
-    (f : A) (F : SequentialInverseSystem (Sheaf J (ModuleCat A)))
-    (hF : PrincipalTorsion.IsPresented f F) :
-    Functor.limitKernel (tower F) (op 1) =
-      ((f) : Ideal A) • (⊤ : Submodule A (limit (tower F) : ModuleCat A)) := sorry
-
 end CategoryTheory.SequentialInverseSystem.PrincipalTorsion.GlobalSections

@@ -37,16 +37,4 @@ variable [∀ U : D, (K.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable (f : S ⟶ (F.sheafPushforwardContinuous RingCat.{w} K J).obj R)
 variable [(SheafOfModules.pushforward f).IsRightAdjoint]
 
-/-- The inverse image along a continuous final functor preserves locally free sheaves of modules. -/
-@[stacks 03DO "(1)", stacks 01C8]
-instance pullback_isLocallyFree
-    [F.Final] (M : SheafOfModules.{w} S) [M.IsLocallyFree] :
-    ((SheafOfModules.pullback f).obj M).IsLocallyFree := sorry
-
-/-- The inverse image along a continuous final functor preserves finite locally free sheaves of modules. -/
-@[stacks 03DO "(2)"]
-instance pullback_isFiniteLocallyFree
-    [F.Final] (M : SheafOfModules.{w} S) [IsFiniteLocallyFree M] :
-    IsFiniteLocallyFree ((SheafOfModules.pullback f).obj M) := sorry
-
 end SheafOfModules

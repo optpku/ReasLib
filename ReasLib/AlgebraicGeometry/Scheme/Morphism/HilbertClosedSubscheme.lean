@@ -54,20 +54,6 @@ def ofIdeal {f : X ⟶ S} {r : ℕ} (Z : X.IdealSheafData)
   finitePresentation := hfp
   relativeDimensionLE := hdim
 
-/-- `ofIdeal` retains the given ideal sheaf. -/
-theorem ideal_ofIdeal {f : X ⟶ S} {r : ℕ} (Z : X.IdealSheafData)
-    (hflat : Flat (Z.subschemeι ≫ f))
-    (hfp : FinitePresentation (Z.subschemeι ≫ f))
-    (hdim : RelativeDimensionLE (Z.subschemeι ≫ f) r) :
-    (ofIdeal Z hflat hfp hdim).ideal = Z := sorry
-
-/-- Membership in `Hilb(X/S, r)` is flatness, finite presentation, and relative
-dimension at most `r` for `Z ⟶ S`. -/
-theorem spec {f : X ⟶ S} {r : ℕ} (Z : HilbertClosedSubscheme f r) :
-    Flat (Z.ideal.subschemeι ≫ f) ∧
-      FinitePresentation (Z.ideal.subschemeι ≫ f) ∧
-      RelativeDimensionLE (Z.ideal.subschemeι ≫ f) r := sorry
-
 end HilbertClosedSubscheme
 
 /-- Unbundled recognition of a closed subscheme of `X` as an element of
@@ -76,12 +62,5 @@ def IsHilbertClosedSubscheme (f : X ⟶ S) (r : ℕ) (Z : X.IdealSheafData) : Pr
   Flat (Z.subschemeι ≫ f) ∧
     FinitePresentation (Z.subschemeι ≫ f) ∧
     RelativeDimensionLE (Z.subschemeι ≫ f) r
-
-/-- A closed subscheme arises from `HilbertClosedSubscheme` if and only if its
-structure morphism to `S` is flat, of finite presentation, and of relative
-dimension at most `r`. -/
-theorem isHilbertClosedSubscheme_iff (f : X ⟶ S) (r : ℕ) (Z : X.IdealSheafData) :
-    (∃ Z' : HilbertClosedSubscheme f r, Z'.ideal = Z) ↔
-      IsHilbertClosedSubscheme f r Z := sorry
 
 end AlgebraicGeometry.Scheme.Hom

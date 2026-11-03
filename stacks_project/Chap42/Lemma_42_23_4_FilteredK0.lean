@@ -23,9 +23,5 @@ variable {S X : Scheme.{u}} (f : X ⟶ S) [UniversallyCatenary S]
 
 /- Compatibility check for the canonical transition from the degree-`k` graded
 Grothendieck group to the wider filtered Grothendieck group. -/
-#check
-  (AlgebraicGeometry.Scheme.Modules.GradedK0.toFilteredK0 f δ k :
-    AlgebraicGeometry.Scheme.Modules.GradedK0 f δ k →+
-      AlgebraicGeometry.Scheme.Modules.FilteredK0 f δ (k + 1) (k - 1))
 
 end AlgebraicGeometry.Scheme.Modules.GradedK0

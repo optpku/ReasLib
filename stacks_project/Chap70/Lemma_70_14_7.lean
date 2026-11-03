@@ -30,15 +30,5 @@ quasi-coherent `𝒪_X`-module, and let `F' ⊂ F` be the subsheaf of sections s
 of `|f|⁻¹ T` is the support of the open subspace `U = f⁻¹ V ⊂ X`, presented by a cartesian
 square over `V ⟶ Y`.
 -/
-@[stacks 085B]
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.range_pushforward_sectionsWithSupportInι_app_eq :
-  ∀ {S : Scheme.{u}} {X Y U V : AlgebraicSpace S}
-    (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
-    (ιV : V ⟶ Y) [IsOpenImmersion ιV] [QuasiCompact ιV]
-    (ιU : U ⟶ X) [IsOpenImmersion ιU] (f' : U ⟶ V)
-    (h_cart : IsPullback ιU f' f ιV)
-    (F : X.Modules) [F.IsQuasicoherent] (W : smallEtaleSite Y),
-    Set.range (((pushforward f).map (sectionsWithSupportInι ιU F)).val.app (op W)) =
-      Set.range ((sectionsWithSupportInι ιV ((pushforward f).obj F)).val.app (op W)))
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

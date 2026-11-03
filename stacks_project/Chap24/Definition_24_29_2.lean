@@ -26,10 +26,3 @@ installing chapter-local stand-ins.
 
 open SheafOfModules.RingedSite.DifferentialGradedModule
 
-@[stacks 0FTP "derived internal Hom"]
-#check @DifferentialGradedBimodule.InternalHom.derivedFunctor
-#check @DifferentialGradedBimodule.InternalHom.derivedUnit
-
-@[stacks 0FTP "derived pushforward"] #check @Functor.RightDerived.functor
-#check @Functor.RightDerived.unit
-#check @Functor.RightDerived.isRightDerived

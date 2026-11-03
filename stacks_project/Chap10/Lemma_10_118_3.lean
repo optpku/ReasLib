@@ -23,5 +23,4 @@ The source theorem is recalled through the canonical generic-flatness owner.
 is finite over `S`, some nonzero principal localization makes `S` and `M`
 free over the localized base and finitely presented over the indicated rings.
 These four conclusions are recorded by `GenericFlatness.LocalizationCondition`. -/
-@[stacks 051T]
-#check @GenericFlatness.exists_nonzero_away_of_finiteType
+

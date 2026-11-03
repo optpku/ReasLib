@@ -48,27 +48,4 @@ instance algebra_splitLineAway (k : Type u) [Field k] : Algebra k[X] (splitLineA
     ((algebraMap (k[X][Y]) (Away (splitLineAwayDenom k))).comp
       (algebraMap k[X] k[X][Y]))).toAlgebra
 
-/-- The image of `splitLineAwayDenom k` is a unit in `splitLineAway k`. -/
-theorem isUnit_xy_sub_one_splitLineAway (k : Type u) [Field k] :
-    IsUnit
-      (Ideal.Quotient.mk (splitLineAwayIdeal k)
-        (algebraMap (k[X][Y]) (Away (splitLineAwayDenom k)) (splitLineAwayDenom k))) :=
-  sorry
-
-/-- The image of `splitLineAwayIdempotent k` vanishes in `splitLineAway k`. -/
-theorem splitLineAway_y_mul_y_sub_one (k : Type u) [Field k] :
-    Ideal.Quotient.mk (splitLineAwayIdeal k)
-      (algebraMap (k[X][Y]) (Away (splitLineAwayDenom k)) (splitLineAwayIdempotent k)) = 0 :=
-  sorry
-
-/-- The map on spectra induced by the split-line quotient over an algebraically closed field is not specializing. -/
-theorem not_specializingMap_comap_splitLineAway {k : Type u} [Field k] [IsAlgClosed k] :
-    ¬ SpecializingMap (comap (algebraMap k[X] (splitLineAway k))) :=
-  sorry
-
-/-- The split-line quotient over an algebraically closed field has the going-down property. -/
-instance hasGoingDown_splitLineAway {k : Type u} [Field k] [IsAlgClosed k] :
-    Algebra.HasGoingDown k[X] (splitLineAway k) :=
-  sorry
-
 end GoingUpDown.SplitLine

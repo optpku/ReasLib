@@ -20,6 +20,5 @@ namespace CategoryTheory
 `MorphismOfTopoiIn` statement below. A specialization to ringed topoi belongs with the genuine
 `RingedSite` owner and its structure-sheaf data in Chapter 18, rather than introducing a
 site-only surrogate here. -/
-@[stacks 0F6Y] #check @MorphismOfTopoiIn.baseChange_hcomp
 
 end CategoryTheory

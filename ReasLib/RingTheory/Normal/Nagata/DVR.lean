@@ -26,23 +26,8 @@ universe u
 
 namespace IsN2Ring
 
-/-- Example 10.162.17 (1), tag `09E1`: an `N-2` discrete valuation ring is
-Nagata. -/
-@[stacks 09E1 "N-2 DVRs are Nagata"]
-theorem nagataRing_of_discreteValuationRing
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    [IsN2Ring R] :
-    NagataRing R := sorry
-
 end IsN2Ring
 
 namespace NagataRing
-
-/-- Example 10.162.17 (1), tag `09E1`: a discrete valuation ring is Nagata
-exactly when it is `N-2`. -/
-@[stacks 09E1]
-theorem iff_isN2Ring_of_discreteValuationRing
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] :
-    NagataRing R ↔ IsN2Ring R := sorry
 
 end NagataRing

@@ -32,14 +32,6 @@ namespace Hom
 moreover locally of finite presentation, the factorization `X ⟶ T ⟶ Y` may be
 chosen so that `j` is a quasi-compact open immersion and `π : T ⟶ Y` is finite
 and of finite presentation. -/
-@[stacks 0874] #check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.QuasiFinite.exists_openImmersion_finitePresentationFactorization :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [QuasiFinite f] [Separated f] [LocallyOfFinitePresentation f]
-      [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y],
-    ∃ (T : AlgebraicSpace S) (j : X ⟶ T) (π : T ⟶ Y),
-      QuasiCompact j ∧ IsOpenImmersion j ∧ IsFinite π ∧
-        FinitePresentation π ∧ j ≫ π = f)
 
 end Hom
 

@@ -22,8 +22,3 @@ upstream owner API; the source-facing root criterion is in `PerfectField`.
 #check @PerfectField.toPerfectRing
 #check @PerfectRing.toPerfectField
 
-@[stacks 030Z]
-#check @PerfectField.iff_surjective_frobenius
-
-@[stacks 030Z]
-#check @PerfectField.iff_charZero_or_exists_pthRoot

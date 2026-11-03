@@ -28,35 +28,3 @@ universe u v
 
 variable {T : AlgebraicGeometry.Scheme.{u}} {ι : Type v}
 
-/-- Every fppf-covering indexed family of schemes is fpqc-covering. -/
-theorem AlgebraicGeometry.Scheme.FppfCovering.fpqcCovering
-    {family : ι → CategoryTheory.Over T}
-    (hfamily : AlgebraicGeometry.Scheme.FppfCovering family) :
-    AlgebraicGeometry.Scheme.FpqcCovering family := sorry
-
-/-- Every syntomic-covering indexed family of schemes is fpqc-covering. -/
-theorem AlgebraicGeometry.Scheme.SyntomicCovering.fpqcCovering
-    {family : ι → CategoryTheory.Over T}
-    (hfamily : AlgebraicGeometry.Scheme.SyntomicCovering family) :
-    AlgebraicGeometry.Scheme.FpqcCovering family := sorry
-
-/-- Every smooth-covering indexed family of schemes is fpqc-covering. -/
-theorem AlgebraicGeometry.Scheme.SmoothCovering.fpqcCovering
-    {family : ι → CategoryTheory.Over T}
-    (hfamily : AlgebraicGeometry.Scheme.SmoothCovering family) :
-    AlgebraicGeometry.Scheme.FpqcCovering family := sorry
-
-/-- An étale cover of a scheme is fpqc-covering as an indexed family in the
-slice category. -/
-theorem AlgebraicGeometry.Scheme.Cover.fpqcCovering_of_etale
-    (cover : AlgebraicGeometry.Scheme.Cover
-      AlgebraicGeometry.Scheme.etalePrecoverage T) :
-    AlgebraicGeometry.Scheme.FpqcCovering
-      (fun i : cover.I₀ ↦ CategoryTheory.Over.mk (cover.f i)) := sorry
-
-/-- A Zariski open cover of a scheme is fpqc-covering as an indexed family in
-the slice category. -/
-theorem AlgebraicGeometry.Scheme.OpenCover.fpqcCovering
-    (cover : AlgebraicGeometry.Scheme.OpenCover T) :
-    AlgebraicGeometry.Scheme.FpqcCovering
-      (fun i : cover.I₀ ↦ CategoryTheory.Over.mk (cover.f i)) := sorry

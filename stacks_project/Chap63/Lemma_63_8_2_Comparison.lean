@@ -63,45 +63,17 @@ variable [HasRightDerivedFunctor
 
 section
 
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedPushforwardComp_iteratedUnit f g Λ :
-  RightDerived.Cochain.toDerived
-        (etaleModulePushforward f Λ ⋙ etaleModulePushforward g Λ) ⟶
-      (DerivedCategory.Q :
-          CochainComplex (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)) ℤ ⥤
-            DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))) ⋙
-        ((etaleDerivedPushforward f : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤
-          DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) ⋙
-          (etaleDerivedPushforward g : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤
-            DerivedCategory (Sheaf Z.smallEtaleTopology (ModuleCat.{u} Λ)))))
+end
+
+section
 
 end
 
 section
 
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedPushforwardComp_iso f g Λ :
-  RightDerived.Cochain.functor (etaleModulePushforward (f ≫ g) Λ) ≅
-      RightDerived.Cochain.functor
-        (etaleModulePushforward f Λ ⋙ etaleModulePushforward g Λ))
-
 end
 
 section
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedPushforwardComp f g Λ :
-  (etaleDerivedPushforward (f ≫ g) :
-        DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤
-          DerivedCategory (Sheaf Z.smallEtaleTopology (ModuleCat.{u} Λ))) ⟶
-      (etaleDerivedPushforward f : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤
-        DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) ⋙
-        (etaleDerivedPushforward g : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤
-          DerivedCategory (Sheaf Z.smallEtaleTopology (ModuleCat.{u} Λ))))
-
-end
-
-section
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedPushforwardComp_isIso f g Λ :
-  IsIso (etaleDerivedPushforwardComp f g Λ))
 
 end
 
@@ -180,10 +152,7 @@ variable
     [(etaleModulePushforward f' Λ).Additive]
     [(etaleModulePushforward g Λ).Additive]
     [(etaleModulePushforward g' Λ).Additive]
-    [(etaleModulePushforward f' Λ ⋙ lowerShriekModule l Λ).Additive]
-    [(lowerShriekModule k Λ ⋙ etaleModulePushforward f Λ).Additive]
-    [(etaleModulePushforward g' Λ ⋙ lowerShriekModule m Λ).Additive]
-    [(lowerShriekModule l Λ ⋙ etaleModulePushforward g Λ).Additive]
+
     [HasRightDerivedFunctor
       (RightDerived.Cochain.toDerived (etaleModulePushforward f Λ))
       (HomologicalComplex.quasiIso
@@ -200,32 +169,6 @@ variable
       (RightDerived.Cochain.toDerived (etaleModulePushforward g' Λ))
       (HomologicalComplex.quasiIso
         (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (etaleModulePushforward f' Λ ⋙ lowerShriekModule l Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (lowerShriekModule k Λ ⋙ etaleModulePushforward f Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (etaleModulePushforward g' Λ ⋙ lowerShriekModule m Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (lowerShriekModule l Λ ⋙ etaleModulePushforward g Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekPushforward_vcomp_whisker f f' g g' k l m h_top h_bot Λ :
-  etaleDerivedPushforward f' ⋙ etaleDerivedPushforward g' ⋙
-        lowerShriekModuleDerived m Λ ⟶
-      lowerShriekModuleDerived k Λ ⋙ etaleDerivedPushforward f ⋙
-        etaleDerivedPushforward g)
 
 end
 
@@ -238,10 +181,7 @@ variable
     [(etaleModulePushforward g' Λ).Additive]
     [(etaleModulePushforward (f' ≫ g') Λ).Additive]
     [(etaleModulePushforward f' Λ ⋙ etaleModulePushforward g' Λ).Additive]
-    [(etaleModulePushforward f' Λ ⋙ lowerShriekModule l Λ).Additive]
-    [(lowerShriekModule k Λ ⋙ etaleModulePushforward f Λ).Additive]
-    [(etaleModulePushforward g' Λ ⋙ lowerShriekModule m Λ).Additive]
-    [(lowerShriekModule l Λ ⋙ etaleModulePushforward g Λ).Additive]
+
     [HasRightDerivedFunctor
       (RightDerived.Cochain.toDerived (etaleModulePushforward f Λ))
       (HomologicalComplex.quasiIso
@@ -267,31 +207,6 @@ variable
         (etaleModulePushforward f' Λ ⋙ etaleModulePushforward g' Λ))
       (HomologicalComplex.quasiIso
         (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (etaleModulePushforward f' Λ ⋙ lowerShriekModule l Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (lowerShriekModule k Λ ⋙ etaleModulePushforward f Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (etaleModulePushforward g' Λ ⋙ lowerShriekModule m Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (lowerShriekModule l Λ ⋙ etaleModulePushforward g Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekPushforward_vcomp_inner f f' g g' k l m h_top h_bot Λ :
-  etaleDerivedPushforward (f' ≫ g') ⋙ lowerShriekModuleDerived m Λ ⟶
-      lowerShriekModuleDerived k Λ ⋙ etaleDerivedPushforward f ⋙
-        etaleDerivedPushforward g)
 
 end
 
@@ -305,8 +220,7 @@ variable
     [(etaleModulePushforward (f ≫ g) Λ).Additive]
     [(etaleModulePushforward (f' ≫ g') Λ).Additive]
     [(etaleModulePushforward f Λ ⋙ etaleModulePushforward g Λ).Additive]
-    [(etaleModulePushforward (f' ≫ g') Λ ⋙ lowerShriekModule m Λ).Additive]
-    [(lowerShriekModule k Λ ⋙ etaleModulePushforward (f ≫ g) Λ).Additive]
+
     [HasRightDerivedFunctor
       (RightDerived.Cochain.toDerived (etaleModulePushforward f Λ))
       (HomologicalComplex.quasiIso
@@ -336,21 +250,6 @@ variable
         (etaleModulePushforward f Λ ⋙ etaleModulePushforward g Λ))
       (HomologicalComplex.quasiIso
         (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (etaleModulePushforward (f' ≫ g') Λ ⋙ lowerShriekModule m Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (lowerShriekModule k Λ ⋙ etaleModulePushforward (f ≫ g) Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekPushforward_vcomp_outer f f' g g' k l m h_top h_bot Λ :
-  etaleDerivedPushforward (f' ≫ g') ⋙ lowerShriekModuleDerived m Λ ⟶
-      lowerShriekModuleDerived k Λ ⋙ etaleDerivedPushforward f ⋙
-        etaleDerivedPushforward g)
 
 end
 
@@ -365,12 +264,7 @@ variable
     [(etaleModulePushforward (f' ≫ g') Λ).Additive]
     [(etaleModulePushforward f Λ ⋙ etaleModulePushforward g Λ).Additive]
     [(etaleModulePushforward f' Λ ⋙ etaleModulePushforward g' Λ).Additive]
-    [(etaleModulePushforward f' Λ ⋙ lowerShriekModule l Λ).Additive]
-    [(lowerShriekModule k Λ ⋙ etaleModulePushforward f Λ).Additive]
-    [(etaleModulePushforward g' Λ ⋙ lowerShriekModule m Λ).Additive]
-    [(lowerShriekModule l Λ ⋙ etaleModulePushforward g Λ).Additive]
-    [(etaleModulePushforward (f' ≫ g') Λ ⋙ lowerShriekModule m Λ).Additive]
-    [(lowerShriekModule k Λ ⋙ etaleModulePushforward (f ≫ g) Λ).Additive]
+
     [HasRightDerivedFunctor
       (RightDerived.Cochain.toDerived (etaleModulePushforward f Λ))
       (HomologicalComplex.quasiIso
@@ -405,43 +299,8 @@ variable
         (etaleModulePushforward f' Λ ⋙ etaleModulePushforward g' Λ))
       (HomologicalComplex.quasiIso
         (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (etaleModulePushforward f' Λ ⋙ lowerShriekModule l Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (lowerShriekModule k Λ ⋙ etaleModulePushforward f Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (etaleModulePushforward g' Λ ⋙ lowerShriekModule m Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (lowerShriekModule l Λ ⋙ etaleModulePushforward g Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (etaleModulePushforward (f' ≫ g') Λ ⋙ lowerShriekModule m Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-    [HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived
-        (lowerShriekModule k Λ ⋙ etaleModulePushforward (f ≫ g) Λ))
-      (HomologicalComplex.quasiIso
-        (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
+
     (K : DerivedCategory (Sheaf X'.smallEtaleTopology (ModuleCat.{u} Λ)))
-
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriekPushforward_vcomp_app f f' g g' k l m h_top h_bot Λ K :
-  (etaleDerivedLowerShriekPushforward_vcomp_inner f f' g g' k l m
-        h_top h_bot Λ).app K =
-      (etaleDerivedLowerShriekPushforward_vcomp_outer f f' g g' k l m
-        h_top h_bot Λ).app K)
 
 end
 

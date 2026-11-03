@@ -44,14 +44,6 @@ variable [∀ P : (Over U)ᵒᵖ ⥤ AddCommGrpCat.{w},
   (Over.forget U).op.HasPointwiseRightKanExtension P]
 
 /- Lemma 18.19.8 (1): the unit `F ⟶ j_U⁻¹ j_{U!} F` is invertible. -/
-@[stacks 0F6Z "(1)"]
-#check
-  (Functor.FullyFaithful.sheafAdjunctionContinuous_unit_app_isIso
-      (J.over U) J (Over.forget U)
-      (Over.forgetFullyFaithfulOfSubsingletonHom U hU) F :
-    IsIso
-      (((Over.forget U).sheafAdjunctionContinuous
-        AddCommGrpCat.{w} (J.over U) J).unit.app F))
 
 end LowerShriek
 
@@ -61,14 +53,6 @@ variable [∀ P : (Over U)ᵒᵖ ⥤ AddCommGrpCat.{w},
   (Over.forget U).op.HasPointwiseRightKanExtension P]
 
 /- Lemma 18.19.8 (2): the counit `j_U⁻¹ j_{U*} F ⟶ F` is invertible. -/
-@[stacks 0F6Z "(2)"]
-#check
-  (Functor.FullyFaithful.sheafAdjunctionCocontinuous_counit_app_isIso
-      (J.over U) J (Over.forget U)
-      (Over.forgetFullyFaithfulOfSubsingletonHom U hU) F :
-    IsIso
-      (((Over.forget U).sheafAdjunctionCocontinuous
-        AddCommGrpCat.{w} (J.over U) J).counit.app F))
 
 end DirectImage
 

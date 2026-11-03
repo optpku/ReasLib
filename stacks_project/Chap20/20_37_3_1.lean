@@ -19,7 +19,4 @@ open AlgebraicGeometry.RingedSpace.ModuleDerived.Sections.Limit
 statement `cohomologyShortExact`.
 -/
 
-@[stacks 0BKR "20.37.3.1: Milnor short exact sequence for open hypercohomology"]
-#check @cohomologyShortExact
-
 end

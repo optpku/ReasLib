@@ -37,19 +37,9 @@ variable (F' : Sheaf K AddCommGrpCat.{u}) (F : Sheaf J AddCommGrpCat.{u}) (U : C
 
 /- Lemma 59.20.6 (1) (03YY): cohomology over an object of a contained big site agrees with
 cohomology computed in the larger site for a sheaf restricted along `u`. -/
-@[stacks 03YY]
-#check (CategoryTheory.SiteAbelianSectionsDerived.HPrime.objIso
-  (u := u) p U F' :
-    ((u.sheafPushforwardContinuous AddCommGrpCat.{u} J K).obj F').H' p U ≅
-      F'.H' p (u.obj U))
 
 /- Lemma 59.20.6 (2) (03YY): every abelian sheaf on the contained big site extends to an abelian
 sheaf on the larger big site. -/
-@[stacks 03YY]
-#check (CategoryTheory.Functor.FullyFaithful.exists_sheaf_extension
-  (J := J) (K := K) (u := u) hfull F :
-    ∃ F' : Sheaf K AddCommGrpCat.{u},
-      Nonempty ((u.sheafPushforwardContinuous AddCommGrpCat.{u} J K).obj F' ≅ F))
 
 end
 

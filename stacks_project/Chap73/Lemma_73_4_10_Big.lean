@@ -25,7 +25,4 @@ namespace AlgebraicGeometry
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : Y ⟶ X)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Etale.Big.morphismOfTopoi f :
-  MorphismOfTopoiIn (AlgebraicSpace.overEtaleTopology X) (AlgebraicSpace.overEtaleTopology Y))
-
 end AlgebraicGeometry

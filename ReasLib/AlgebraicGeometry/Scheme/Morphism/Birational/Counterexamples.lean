@@ -103,36 +103,6 @@ abbrev toBase : ThickeningScheme k ⟶ BaseScheme k :=
 abbrev toThickening : BaseScheme k ⟶ ThickeningScheme k :=
   Spec.map (CommRingCat.ofHom (retraction k))
 
-/-- The quotient retraction is a left inverse of the canonical inclusion. -/
-theorem retraction_leftInverse :
-    Function.LeftInverse (retraction k) (inclusion k) := sorry
-
-/-- The canonical map from the polynomial base ring to the thickening ring is injective. -/
-theorem inclusion_injective : Function.Injective (inclusion k) :=
-  (retraction_leftInverse k).injective
-
-/-- The morphism from the affine line to its thickening is birational. -/
-instance instIsBirationalToThickening
-    (k' : Type u) [Field k'] [Infinite k'] : IsBirational (toThickening k') := sorry
-
-/-- The morphism from the thickening to the affine line is birational. -/
-instance instIsBirationalToBase
-    (k' : Type u) [Field k'] [Infinite k'] : IsBirational (toBase k') := sorry
-
-/-- The morphism from the thickening to the affine line is not an isomorphism after restriction
-to any nonempty open of the affine line. -/
-theorem not_isIso_restrict_toBase
-    (k' : Type u) [Field k'] [Infinite k']
-    (U : (BaseScheme k').Opens) (hU : Nonempty U) :
-    ¬ IsIso (toBase k' ∣_ U) := sorry
-
-/-- The morphism from the affine line to its thickening is not an isomorphism after restriction
-to any nonempty open of the thickening. -/
-theorem not_isIso_restrict_toThickening
-    (k' : Type u) [Field k'] [Infinite k']
-    (U : (ThickeningScheme k').Opens) (hU : Nonempty U) :
-    ¬ IsIso (toThickening k' ∣_ U) := sorry
-
 end AffineLineThickening
 
 namespace OddLocalization
@@ -150,14 +120,8 @@ def submonoid : Submonoid ℤ where
 theorem zero_not_mem : (0 : ℤ) ∉ submonoid := by
   simp [submonoid]
 
-/-- The localization of the integers at the odd integers is not an isomorphism over any nonempty
-open of the integer spectrum. -/
-theorem not_isIso_restrict (U : (Spec (CommRingCat.of ℤ)).Opens) (hU : Nonempty U) :
-    ¬ IsIso (LocalizationMorphism.hom ℤ submonoid ∣_ U) := sorry
-
 end OddLocalization
 
 end
-
 
 end AlgebraicGeometry.BirationalCounterexample

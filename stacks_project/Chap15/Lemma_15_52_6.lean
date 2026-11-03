@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.52.6: a normal Noetherian local ring with normal formal fibers has normal
 maximal-ideal completion. -/
-@[stacks 0C23]
-#check @IsNormalRing.adicCompletion_of_formalFibers
+

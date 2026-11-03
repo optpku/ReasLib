@@ -26,11 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.IsBlowup
 
-/-- A morphism that is a blowup in `I` is also a blowup in `I * D` when `D` is an effective
-Cartier divisor. -/
-theorem mul_effectiveCartier {S S' : Scheme.{u}} (I D : S.IdealSheafData)
-    [IsEffectiveCartierDivisor D.subschemeι]
-    (b : S' ⟶ S) [IsBlowup b I] :
-    IsBlowup b (I * D) := sorry
-
 end AlgebraicGeometry.IsBlowup

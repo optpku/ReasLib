@@ -56,21 +56,6 @@ abbrev isCoherent : ObjectProperty (SheafOfModules.{w} R) :=
 
 namespace IsCoherent
 
-/-- Transport coherence from the source of a module-sheaf isomorphism to its target. -/
-theorem of_iso {M N : SheafOfModules.{w} R} (e : M ≅ N) [IsCoherent M] :
-    IsCoherent N := sorry
-
-/-- Coherence is equivalent on isomorphic module sheaves. -/
-theorem iff_of_iso {M N : SheafOfModules.{w} R} (e : M ≅ N) :
-    IsCoherent M ↔ IsCoherent N := sorry
-
-/-- A coherent sheaf of modules is finitely presented. Registering this canonical implication
-lets downstream APIs consume coherence without rebuilding a local finite presentation. -/
-@[stacks 01BW "coherent modules are finitely presented"]
-instance isFinitePresentation
-    (M : SheafOfModules.{w} R) [IsCoherent M] : M.IsFinitePresentation := sorry
-
 end IsCoherent
-
 
 end SheafOfModules

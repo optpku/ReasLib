@@ -35,14 +35,4 @@ namespace CochainComplex
 
 variable {R : Type u} [CommRing R]
 
-/-- Lemma 15.59.9 (0E8F), in the commutative-ring setting: if tensoring `K` with every finitely
-presented module in degree zero is acyclic, then `K` is K-flat. -/
-@[stacks 0E8F "detecting K-flatness on finitely presented modules"]
-theorem isKFlat_of_tensor_finitelyPresented_acyclic
-    (K : CochainComplex (ModuleCat R) ℤ)
-    (hfp : ∀ (M : ModuleCat R) [Module.FinitePresentation R M],
-      (HomologicalComplex.tensorObj K
-        ((singleFunctor (ModuleCat R) (0 : ℤ)).obj M)).Acyclic) :
-    K.IsKFlat := sorry
-
 end CochainComplex

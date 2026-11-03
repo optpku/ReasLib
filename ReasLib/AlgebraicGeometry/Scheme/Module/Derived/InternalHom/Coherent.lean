@@ -31,28 +31,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.ModuleDerived.InternalHom
 
-/-- On a locally Noetherian scheme, derived internal Hom from an object with bounded-above
-coherent cohomology to an object with bounded-below coherent cohomology has bounded-below
-coherent cohomology. -/
-theorem boundedBelowCoherentCohomology {X : Scheme.{u}}
-    [IsLocallyNoetherian X]
-    [KFlat.HomotopyTensorDescends X.toRingedSpace]
-    [KFlat.TensorDescends X.toRingedSpace]
-    [KFlat.IsLocalization X.toRingedSpace]
-    (H : MonoidalClosed (RingedSpace.ModuleDerived X.toRingedSpace))
-    (K L : RingedSpace.ModuleDerived X.toRingedSpace)
-    (hK_coherent : DerivedCategory.cohomologyIn
-      (SheafOfModules.isCoherent X.toRingedSpace.ringCatSheaf) K)
-    (hK_boundedAbove :
-      (t.minus : ObjectProperty (RingedSpace.ModuleDerived X.toRingedSpace)) K)
-    (hL_coherent : DerivedCategory.cohomologyIn
-      (SheafOfModules.isCoherent X.toRingedSpace.ringCatSheaf) L)
-    (hL_boundedBelow :
-      (t.plus : ObjectProperty (RingedSpace.ModuleDerived X.toRingedSpace)) L) :
-    DerivedCategory.cohomologyIn
-        (SheafOfModules.isCoherent X.toRingedSpace.ringCatSheaf)
-        ((ihomOf H K).obj L) ∧
-      (t.plus : ObjectProperty (RingedSpace.ModuleDerived X.toRingedSpace))
-        ((ihomOf H K).obj L) := sorry
-
 end AlgebraicGeometry.Scheme.ModuleDerived.InternalHom

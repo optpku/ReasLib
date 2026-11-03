@@ -47,22 +47,6 @@ private instance forgetGrp_preservesFilteredColimitsSmallHoms {I : Type (u + 1)}
   preservesColimitsOfShape_of_equiv
     (ULiftHom.equiv : I ≌ ULiftHom.{u + 1} I).symm _
 
-/-- The opposite comma categories of the étale-to-pro-étale inclusion are filtered. -/
-private instance (X : Scheme.{u}) (U : X.ProEtᵒᵖ) :
-    IsFiltered (CostructuredArrow (etaleToProEt X).op U) :=
-  IsFiltered.of_equivalence (structuredArrowOpEquivalence (etaleToProEt X) U.unop)
-
-/-- Group-valued presheaves have pointwise left Kan extension along the inclusion of sites. -/
-private instance groupPointwiseKanExtension (X : Scheme.{u})
-    (F : X.Etaleᵒᵖ ⥤ GrpCat.{u + 1}) :
-    (etaleToProEt X).op.HasPointwiseLeftKanExtension F :=
-  fun _ ↦ inferInstance
-
-/-- Group-valued presheaves have left Kan extension along the étale-to-pro-étale inclusion. -/
-instance etaleToProEt_groupLeftKanExtension (X : Scheme.{u})
-    (F : X.Etaleᵒᵖ ⥤ GrpCat.{u + 1}) :
-    (etaleToProEt X).op.HasLeftKanExtension F := by infer_instance
-
 /-- Group-valued presheaves on the small pro-étale site have left exact sheafification. -/
 instance proEtale_groupHasSheafify (X : Scheme.{u}) :
     HasSheafify (ProEt.topology X) GrpCat.{u + 1} := by infer_instance
@@ -70,12 +54,6 @@ instance proEtale_groupHasSheafify (X : Scheme.{u}) :
 /-- Forgetting groups preserves sheafification on the small pro-étale site. -/
 instance proEtale_forgetGrp_preservesSheafification (X : Scheme.{u}) :
     (ProEt.topology X).PreservesSheafification (CategoryTheory.forget GrpCat.{u + 1}) := by
-  infer_instance
-
-/-- Forgetting groups preserves left Kan extensions along the opposite comparison of sites. -/
-instance etaleToProEt_forgetGrp_preservesLeftKanExtensions (X : Scheme.{u}) :
-    (CategoryTheory.forget GrpCat.{u + 1}).PreservesLeftKanExtensions (etaleToProEt X).op := by
-  intro F
   infer_instance
 
 set_option backward.isDefEq.respectTransparency false in
@@ -113,41 +91,5 @@ private def typeLanEvaluationIso (X : Scheme.{u}) (Y : X.ProEtᵒᵖ) :
       colimit.ι _ T ≫ colimMap (Functor.whiskerLeft (CostructuredArrow.proj _ Y) φ)
     rw [Functor.ι_leftKanExtensionObjIsoColimit_hom, ι_colimMap]
     rfl)
-
-
-/-- Left Kan extension of set-valued presheaves along the comparison preserves finite limits. -/
-private instance typeLan_preservesFiniteLimits (X : Scheme.{u}) :
-    PreservesFiniteLimits
-      ((etaleToProEt X).op.lan :
-        (X.Etaleᵒᵖ ⥤ Type (u + 1)) ⥤ X.ProEtᵒᵖ ⥤ Type (u + 1)) := by
-  apply preservesFiniteLimits_of_preservesFiniteLimitsOfSize.{u + 1}
-  intro I _ _
-  apply preservesLimitsOfShape_of_evaluation _ I
-  intro Y
-  exact preservesLimitsOfShape_of_natIso (typeLanEvaluationIso X Y).symm
-
-/-- Inverse image of sheaves of sets along the comparison of small sites is left exact. -/
-instance etaleToProEtPullback_type_preservesFiniteLimits (X : Scheme.{u}) :
-    PreservesFiniteLimits (etaleToProEtPullback X (Type (u + 1))) := by
-  exact Functor.sheafPullbackConstruction.preservesFiniteLimits _ _ _ _
-
-/-- Inverse image induces a map from étale torsor classes to pro-étale torsor classes. -/
-def etaleToProEt_torsorIsoClasses (X : Scheme.{u})
-    (G : Sheaf X.smallEtaleTopology GrpCat.{u + 1}) :
-    Torsor.IsoClasses G →
-      Torsor.IsoClasses ((etaleToProEtPullback X GrpCat.{u + 1}).obj G) :=
-  Torsor.pullbackIsoClasses (ProEt.topology X) (etaleToProEt X) G
-
-/-- The étale-to-pro-étale comparison sends the class of a torsor to its inverse-image class. -/
-theorem etaleToProEt_torsorIsoClasses_mk (X : Scheme.{u})
-    (G : Sheaf X.smallEtaleTopology GrpCat.{u + 1}) (P : Torsor G) :
-    etaleToProEt_torsorIsoClasses X G (_root_.Quotient.mk'' P) =
-      _root_.Quotient.mk'' (Torsor.pullback (ProEt.topology X) (etaleToProEt X) G P) := rfl
-
-/-- Inverse image from the small étale site to the small pro-étale site induces a bijection
-on isomorphism classes of torsors under every sheaf of possibly noncommutative groups. -/
-theorem etaleToProEt_torsorIsoClasses_bijective (X : Scheme.{u})
-    (G : Sheaf X.smallEtaleTopology GrpCat.{u + 1}) :
-    Function.Bijective (etaleToProEt_torsorIsoClasses X G) := sorry
 
 end AlgebraicGeometry.Scheme

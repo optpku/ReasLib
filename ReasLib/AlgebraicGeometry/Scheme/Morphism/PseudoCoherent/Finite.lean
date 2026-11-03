@@ -27,12 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.PseudoCoherent
 
-/-- A finite morphism of schemes is pseudo-coherent if and only if the pushforward of its
-structure sheaf is pseudo-coherent as a module. -/
-theorem iff_pushforward_of_isFinite {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f] :
-    PseudoCoherent f ↔
-      SheafOfModules.IsPseudoCoherent
-        ((Scheme.Modules.pushforward f).obj
-          (SheafOfModules.unit X.ringCatSheaf : X.Modules)) := sorry
-
 end AlgebraicGeometry.PseudoCoherent

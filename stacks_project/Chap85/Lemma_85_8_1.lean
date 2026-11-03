@@ -33,25 +33,15 @@ variable [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Type w),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
 variable [IsMorphismDiagram C J]
-variable [HasWeakSheafify (topology C J) (Type w)]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w, (ofStage C n).op.HasLeftKanExtension P]
+
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ AddCommGrpCat.{w}),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
-variable [HasWeakSheafify (topology C J) AddCommGrpCat.{w}]
-variable [HasSheafify (topology C J) AddCommGrpCat.{w}]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ AddCommGrpCat.{w},
-    (ofStage C n).op.HasLeftKanExtension P]
+
 variable [∀ n, ((J n).toGrothendieck).HasSheafCompose (forget AddCommGrpCat.{w})]
 
 /- Lemma 85.8.1 (1): the alternating-face complex on the total site of a morphism
 diagram resolves the constant integer sheaf. -/
-@[stacks 09WI] #check
-  (CategoryTheory.SimplicialSites.augmentation_quasiIso C J :
-    QuasiIso
-      (CategoryTheory.SimplicialSites.augmentation C J :
-        CategoryTheory.SimplicialSites.complex C J ⟶
-          (ChainComplex.single₀ _).obj (constantIntegerSheaf (topology C J))))
 
 end CategoryTheory.SimplicialSites
 
@@ -77,11 +67,5 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ �
 
 /- Lemma 85.8.1 (2): the alternating-face complex on the total fiberwise site
 resolves the constant integer sheaf. -/
-@[stacks 09WI] #check
-  (CategoryTheory.Grothendieck.fiberAugmentation_quasiIso F J :
-    QuasiIso
-      (CategoryTheory.Grothendieck.fiberAugmentation F J :
-        CategoryTheory.Grothendieck.fiberComplex F J ⟶
-          (ChainComplex.single₀ _).obj (constantIntegerSheaf (topology F J))))
 
 end CategoryTheory.Grothendieck

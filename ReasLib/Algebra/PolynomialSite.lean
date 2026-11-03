@@ -33,11 +33,6 @@ class IsPolynomial (A P : Type u) [CommRing A] [CommRing P] [Algebra A P] : Prop
   variables. -/
   exists_repr : ∃ σ : Type u, Nonempty (P ≃ₐ[A] MvPolynomial σ A)
 
-/-- Being a polynomial `A`-algebra is equivalent to the existence of a multivariate
-polynomial presentation. -/
-theorem IsPolynomial.iff (A P : Type u) [CommRing A] [CommRing P] [Algebra A P] :
-    IsPolynomial A P ↔ ∃ σ : Type u, Nonempty (P ≃ₐ[A] MvPolynomial σ A) := sorry
-
 end Algebra
 
 namespace MvPolynomial
@@ -57,11 +52,6 @@ abbrev isPolynomialOver (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] :
     ObjectProperty (Over (CommAlgCat.of A B)) :=
   fun X ↦ IsPolynomial A X.left
 
-/-- Unfolding `isPolynomialOver` recovers the polynomial-source property. -/
-theorem isPolynomialOver_iff {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    (X : Over (CommAlgCat.of A B)) :
-    isPolynomialOver A B X ↔ IsPolynomial A X.left := sorry
-
 /-- The category of `A`-algebra maps `P ⟶ B` with `P` a polynomial algebra over `A`. -/
 abbrev PolynomialOver (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] :=
   (isPolynomialOver A B).FullSubcategory
@@ -79,34 +69,9 @@ noncomputable def ofGenerators (A : Type u) {B : Type u} [CommRing A] [CommRing 
   obj := Over.mk (CommAlgCat.ofHom (MvPolynomial.aeval f))
   property := MvPolynomial.instIsPolynomial
 
-/-- The underlying arrow of `ofGenerators A f` is evaluation of polynomials at `f`. -/
-theorem ofGenerators_obj (A : Type u) {B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    {σ : Type u} (f : σ → B) :
-    (ofGenerators A f).obj = Over.mk (CommAlgCat.ofHom (MvPolynomial.aeval f)) := sorry
-
-/-- Membership in `PolynomialOver A B` is the polynomial-source property on the over
-category of `B`. -/
-theorem mem_iff {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    (X : Over (CommAlgCat.of A B)) :
-    IsPolynomial A X.left ↔ ∃ Y : PolynomialOver A B, Y.obj = X := sorry
-
-/-- Every polynomial algebra map to `B` factors in the over category through a polynomial
-algebra on a generating set of cardinality at most that of `B`, as a retraction. -/
-theorem exists_generating_set_cardinal_le {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    {σ : Type u} (f : σ → B) :
-    ∃ (ι : Type u) (g : ι → B)
-      (r : (ofGenerators A f).obj ⟶ (ofGenerators A g).obj)
-      (s : (ofGenerators A g).obj ⟶ (ofGenerators A f).obj),
-      Cardinal.mk ι ≤ Cardinal.mk B ∧ s ≫ r = 𝟙 (ofGenerators A g).obj := sorry
-
 end PolynomialOver
 
 namespace PolynomialSite
-
-/-- The underlying source of an object of `PolynomialSite A B` is a polynomial `A`-algebra. -/
-theorem unop_isPolynomial {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    (X : PolynomialSite A B) :
-    IsPolynomial A X.unop.obj.left := sorry
 
 end PolynomialSite
 
@@ -122,10 +87,5 @@ noncomputable def ofMvPolynomial (ι : Type u) (aug : MvPolynomial ι A →ₐ[A
     Algebra.PolynomialOver A B where
   obj := Over.mk (CommAlgCat.ofHom aug)
   property := MvPolynomial.instIsPolynomial
-
-/-- The underlying over-object of the polynomial algebra specified by an augmentation
-is that augmentation. -/
-theorem ofMvPolynomial_obj (ι : Type u) (aug : MvPolynomial ι A →ₐ[A] B) :
-    (ofMvPolynomial A B ι aug).obj = Over.mk (CommAlgCat.ofHom aug) := sorry
 
 end CommAlgCat.Over.Polynomial

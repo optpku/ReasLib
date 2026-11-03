@@ -22,10 +22,7 @@ surjective-transition finite-type refinement available outside Chapter 10.
 
 /- Lemma 10.127.2 (Tag 00QN) (1): every algebra is a directed colimit of finitely presented
 algebras over its base. -/
-@[stacks 00QN "(1)"]
-#check @CommAlgCat.Over.FinitePresentation.exists_directedSystem
 
 /- Lemma 10.127.2 (Tag 00QN) (2): for a finite-type algebra, the transition maps may all be
 chosen surjective. -/
-@[stacks 00QN "(2)"]
-#check @CommAlgCat.Over.FinitePresentation.exists_surjectiveSystem_of_finiteType
+

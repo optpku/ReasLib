@@ -31,5 +31,3 @@ open CategoryTheory
       AlgebraicGeometry.Scheme.RelativeHom.BaseChangeMorphism Z X T ≃
         (AlgebraicGeometry.Scheme.RelativeHom.functor Z X).obj (.op T))
 
-#check AlgebraicGeometry.Scheme.RelativeHom.functor_obj
-#check AlgebraicGeometry.Scheme.RelativeHom.functor_map

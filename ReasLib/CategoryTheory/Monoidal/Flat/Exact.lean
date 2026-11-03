@@ -56,28 +56,6 @@ variable [MonoidalCategory C] [MonoidalPreadditive C]
 variable [EnoughFlatObjects C]
 variable [∀ X : C, PreservesFiniteColimits (tensorRight X)]
 
-/-- If the quotient in a short exact sequence is flat, tensoring that sequence on the right by
-an arbitrary object preserves short exactness. -/
-@[stacks 03EX]
-theorem shortExact_map_tensorRight_of_flat_quotient
-    (S : ShortComplex C) (hS : S.ShortExact) (G : C) [IsFlat S.X₃] :
-    (S.map (tensorRight G)).ShortExact := sorry
-
-/-- If the quotient in a short exact sequence is flat, tensoring on the left by an arbitrary
-object preserves short exactness in a braided monoidal category. -/
-@[stacks 03EX "braided left-tensor form"]
-theorem shortExact_map_tensorLeft_of_flat_quotient
-    [BraidedCategory C]
-    (S : ShortComplex C) (hS : S.ShortExact) (G : C) [IsFlat S.X₃] :
-    (S.map (tensorLeft G)).ShortExact := sorry
-
-/-- In a short exact sequence with flat quotient, the left term is flat exactly when the middle
-term is flat. -/
-@[stacks 03EY]
-theorem isFlat_left_iff_middle_of_shortExact
-    (S : ShortComplex C) (hS : S.ShortExact) [IsFlat S.X₃] :
-    IsFlat S.X₁ ↔ IsFlat S.X₂ := sorry
-
 end MonoidalCategory
 
 namespace RightAugmentedExact
@@ -89,19 +67,6 @@ variable [MonoidalCategory C] [MonoidalPreadditive C]
 variable [EnoughFlatObjects C]
 variable [∀ X : C, PreservesFiniteColimits (tensorRight X)]
 
-/-- Tensoring an exact right-augmented sequence of flat objects by an arbitrary object preserves
-right-augmented exactness. -/
-@[stacks 03EZ]
-theorem map_tensorRight
-    {F : ℕ → C} {d : ∀ n, F (n + 1) ⟶ F n}
-    {Q : C} {q : F 0 ⟶ Q}
-    (h : RightAugmentedExact F d Q q) (G : C)
-    [IsFlat Q] [∀ n, IsFlat (F n)] :
-    RightAugmentedExact
-      (fun n ↦ (tensorRight G).obj (F n))
-      (fun n ↦ (tensorRight G).map (d n))
-      ((tensorRight G).obj Q) ((tensorRight G).map q) := sorry
-
 end RightAugmentedExact
 
 namespace ShortComplex
@@ -111,14 +76,6 @@ open MonoidalCategory
 variable {C : Type u} [Category.{v} C] [Abelian C]
 variable [MonoidalCategory C] [BraidedCategory C] [MonoidalPreadditive C]
 variable [∀ X : C, PreservesFiniteColimits (tensorRight X)]
-
-/-- If all three terms of a short complex are flat and tensoring the complex by every object is
-exact at its middle term, then the cokernel of its second map is flat. -/
-@[stacks 08G0 "abstract short-complex criterion"]
-theorem isFlat_cokernel_g
-    (S : ShortComplex C) [IsFlat S.X₁] [IsFlat S.X₂] [IsFlat S.X₃]
-    (hExact : ∀ G : C, (S.map (tensorRight G)).Exact) :
-    IsFlat (cokernel S.g) := sorry
 
 end ShortComplex
 

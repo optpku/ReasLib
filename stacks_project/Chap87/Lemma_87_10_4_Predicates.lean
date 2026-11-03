@@ -19,23 +19,3 @@ open AlgebraicGeometry AlgebraicGeometry.ChosenBigFppfSite
 
 universe u
 
-#check (AlgebraicGeometry.IsAffineFormalAlgebraicSpace.isColimitOfCountablyGeneratedSpf :
-  ∀ {S : Scheme.{u}}
-    [HasWeakSheafify (full.bigTopology S) (Type (u + 1))],
-    ((full.bigSite S)ᵒᵖ ⥤ Type (u + 1)) → Prop)
-
-#check (AlgebraicGeometry.IsAffineFormalAlgebraicSpace.isColimitOfWeakIdealSequence :
-  ∀ {S : Scheme.{u}}
-    [HasWeakSheafify (full.bigTopology S) (Type (u + 1))],
-    ((full.bigSite S)ᵒᵖ ⥤ Type (u + 1)) → Prop)
-
-#check (AlgebraicGeometry.IsAffineFormalAlgebraicSpace.isColimitOfCompleteLocallyNilpotentSequence :
-  ∀ {S : Scheme.{u}}
-    [HasWeakSheafify (full.bigTopology S) (Type (u + 1))],
-    ((full.bigSite S)ᵒᵖ ⥤ Type (u + 1)) → Prop)
-
-#check (AlgebraicGeometry.IsAffineFormalAlgebraicSpace.isColimitOfQuotientInverseLimit :
-  ∀ {S : Scheme.{u}}
-    [HasWeakSheafify (full.bigTopology S) (Type (u + 1))],
-    ((full.bigSite S)ᵒᵖ ⥤ Type (u + 1)) → Prop)
-

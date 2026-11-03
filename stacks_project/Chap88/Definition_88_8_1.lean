@@ -26,11 +26,4 @@ universe u
 Let `B` be an object of (88.2.0.2). We say `B` is rig-étale over `(A, I)` if
 there exists an integer `c ≥ 0` such that for all `a ∈ I ^ c` multiplication
 by `a` on `NL_{B/A}^∧` is zero in `D(B)`. -/
-@[stacks 0GAY] #check (Algebra.RigEtale.iff_exists_pow_smul_id :
-  ∀ {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A) (B : Type u)
-    [CommRing B] [Algebra A B] [Algebra.TopologicallyFiniteType I B],
-    Algebra.RigEtale I B ↔
-      ∃ (c : ℕ) (ι : Type u) (_ : Fintype ι)
-          (P : Algebra.NaiveCotangent.Adic.Presentation A B I ι),
-        ∀ a ∈ I ^ c,
-          (algebraMap A B a) • 𝟙 (Algebra.NaiveCotangent.Adic.naiveCotangentObject I P) = 0)
+

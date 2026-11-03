@@ -34,16 +34,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.ModuleDerived
 
-/-- On a quasi-compact quasi-separated algebraic space, a derived module is pseudo-coherent
-exactly when it has a sequential homotopy-colimit presentation by perfect objects whose
-canonical maps become isomorphisms after successively lower truncations. -/
-theorem isPseudoCoherent_iff_exists_perfect_homotopyColimit {S : Scheme.{u}}
-    {X : AlgebraicSpace S} [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-    (K : ModuleDerived X) :
-    IsPseudoCoherent X K ↔
-      ∃ (Kseq : ℕ ⥤ ModuleDerived X) (P : HomotopyColimit.Presentation Kseq K),
-        ∀ n : ℕ,
-          IsPerfect (Kseq.obj n) ∧
-            IsIso ((t.truncGE (-((n : ℤ) + 1))).map (P.ι n)) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived

@@ -51,44 +51,6 @@ The cup product itself is already owned by the canonical categorical declaration
 should keep only a theorem-level source-facing bridge to that owner, not a second morphism-valued
 API. -/
 
-/-- Remark 20.31.2: a representative `ξ : Γ(X, 𝒪_X)[-i] ⟶ RΓ(X, K)` determines the composite
-`RΓ(X, M)[-i] ⟶ RΓ(X, K ⊗^L_{𝒪_X} M)` obtained from the chosen shift-tensor identification, the
-tensor image of `ξ`, and the canonical relative derived cup product. Transposing that composite
-across `leftDerivedPullback ⊣ derivedGlobalSections` recovers the same three ingredients on the
-pullback side. Its induced map on cohomology is cup product by `ξ`. -/
-@[stacks 0G6W]
-theorem derivedGlobalSections_leftCupBy_spec
-    (derivedGlobalSections : DModX ⥤ DΓX)
-    (leftDerivedPullback : DΓX ⥤ DModX)
-    (globalSectionsAdj : Adjunction leftDerivedPullback derivedGlobalSections)
-    (derivedTensorX : DModX ⥤ DModX ⥤ DModX)
-    (derivedTensorΓ : DΓX ⥤ DΓX ⥤ DΓX)
-    (pullbackTensorIso :
-      ∀ (A B : DΓX),
-        leftDerivedPullback.obj ((derivedTensorΓ.obj B).obj A) ≅
-          ((derivedTensorX.obj (leftDerivedPullback.obj B)).obj (leftDerivedPullback.obj A)))
-    (K M : DModX)
-    (i : ℤ)
-    (shiftTensorIso :
-      (derivedGlobalSections.obj M)⟦-i⟧ ≅
-        (derivedTensorΓ.obj (derivedGlobalSections.obj M)).obj
-          ((singleΓX (-i)).obj ΓOX))
-    (ξ :
-      ((singleΓX (-i)).obj ΓOX) ⟶
-        derivedGlobalSections.obj K) :
-    ((globalSectionsAdj.homEquiv
-        ((derivedGlobalSections.obj M)⟦-i⟧)
-        ((derivedTensorX.obj M).obj K)).symm
-      (shiftTensorIso.hom ≫
-        (derivedTensorΓ.obj (derivedGlobalSections.obj M)).map ξ ≫
-          globalSectionsAdj.relativeDerivedCupProduct derivedTensorΓ derivedTensorX
-            (fun A B ↦ (pullbackTensorIso B A).hom) M K)) =
-      leftDerivedPullback.map shiftTensorIso.hom ≫
-        leftDerivedPullback.map
-          ((derivedTensorΓ.obj (derivedGlobalSections.obj M)).map ξ) ≫
-        globalSectionsAdj.relativeDerivedCupProductAdjointMap derivedTensorΓ derivedTensorX
-          (fun A B ↦ (pullbackTensorIso B A).hom) M K := sorry
-
 end
 
 end AlgebraicGeometry.RingedSpace

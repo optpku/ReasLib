@@ -29,12 +29,6 @@ namespace IsLocalCompleteIntersection
 
 /- Lemma 101.44.2: The composition of local complete intersection morphisms is
 a local complete intersection. -/
-@[stacks 0CJ4] #check (AlgebraicGeometry.AlgebraicStack.IsLocalCompleteIntersection.comp :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z)
-    [IsLocalCompleteIntersection f] [IsLocalCompleteIntersection g],
-    IsLocalCompleteIntersection (f ≫ g))
 
 end IsLocalCompleteIntersection
 

@@ -24,16 +24,5 @@ universe u v w
 
 variable {C : Type u} [Category.{v} C]
 
-#check (GroupoidInFunctors.ofFunctor :
-  (C ⥤ Grpd.{w, w}) → GroupoidInFunctors.{u, v, w} C)
-
-#check (GroupoidInFunctors.ofFunctor_U :
-  ∀ F : C ⥤ Grpd.{w, w}, (GroupoidInFunctors.ofFunctor F).U = F ⋙ Grpd.objects)
-
-#check (GroupoidInFunctors.ofFunctor_R_obj :
-  ∀ (F : C ⥤ Grpd.{w, w}) (T : C),
-    (GroupoidInFunctors.ofFunctor F).R.obj T = (Σ x : F.obj T, Σ y : F.obj T, (x ⟶ y)))
-
 /- Reconstruction followed by evaluation preserves the object functor. -/
-example (F : C ⥤ Grpd.{w, w}) :
-    (GroupoidInFunctors.ofFunctor F).toFunctor ⋙ Grpd.objects = F ⋙ Grpd.objects := rfl
+

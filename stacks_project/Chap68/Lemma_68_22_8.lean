@@ -30,12 +30,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.IsBirational
 algebraic spaces over `S`. Assume `X` and `Y` are decent and have finitely many
 irreducible components, `f` is integral and birational, `Y` is normal, and `X`
 is reduced. Then `f` is an isomorphism. -/
-@[stacks 0B4E] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsBirational.isIso_of_isIntegralHom_of_isNormal :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsDecent X] [IsDecent Y]
-    [HasFiniteIrreducibleComponents X] [HasFiniteIrreducibleComponents Y]
-    [IsReduced X] [IsNormal Y] (f : X ⟶ Y) [IsBirational f] [IsIntegralHom f],
-    IsIso f)
 
 end AlgebraicGeometry.AlgebraicSpace.IsBirational

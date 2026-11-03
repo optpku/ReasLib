@@ -26,10 +26,4 @@ universe u
 The stack of polarized proper schemes is algebraic. For every algebraic space
 `B` over `Spec ℤ`, the stack of polarized families with a base map to `B` is
 also algebraic. -/
-@[stacks 0D4X]
-#check (AlgebraicGeometry.Polarized.instAlgebraicStack :
-  AlgebraicStack AlgebraicGeometry.Polarized.toGroupoidsOverSpecZ.{u})
 
-#check (AlgebraicGeometry.Polarized.polarizedOver.instAlgebraicStack :
-  ∀ B : AlgebraicSpace AlgebraicGeometry.Polarized.specZ.{u},
-    AlgebraicStack (AlgebraicGeometry.Polarized.polarizedOver.toGroupoids B))

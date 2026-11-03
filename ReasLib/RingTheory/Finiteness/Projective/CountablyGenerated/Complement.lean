@@ -33,13 +33,4 @@ def HasFiniteFreeComplementSummandProperty
   ∀ ⦃N N' : Submodule R M⦄, IsCompl N N' → Module.Finite R N' → Module.Free R N' →
     ∀ x : N, ∃ F F' : Submodule R N, x ∈ F ∧ Module.Free R F ∧ IsCompl F F'
 
-/-- Lemma 10.85.2: a countably generated module with the finite-free complement summand property
-is free. -/
-@[stacks 0591 "countably generated complement criterion for freeness"]
-theorem free_of_countablyGenerated_of_hasFiniteFreeComplementSummandProperty
-    {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M]
-    (hcg : CountablyGenerated R M)
-    (hM : HasFiniteFreeComplementSummandProperty R M) :
-    Module.Free R M := sorry
-
 end Module

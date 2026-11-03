@@ -35,8 +35,4 @@ Let S be a scheme. Let X be an algebraic space over S. Let U be a simplicial
 algebraic space over S. Let a : U ⟶ X be an augmentation. The morphisms of
 topoi h, a_fppf, a and h₋₁ form a commutative square of inverse images
 (a)⁻¹ ⋙ h⁻¹ ≅ (h₋₁)⁻¹ ⋙ (a_fppf)⁻¹. -/
-@[stacks 0DH5] #check (AlgebraicGeometry.AlgebraicSpace.Simplicial.fppfEtaleCommSq :
-  ∀ {S : Scheme.{u}} (U : SimplicialObject (AlgebraicSpace S)) {X : AlgebraicSpace S}
-    (a : U ⟶ (Functor.const SimplexCategoryᵒᵖ).obj X),
-    (spacesEtaleAugmentation U a)⁻¹ ⋙ (fppfEtaleComparison U)⁻¹ ≅
-      (spacesFppfComparison X)⁻¹ ⋙ (fppfAugmentation U a)⁻¹)
+

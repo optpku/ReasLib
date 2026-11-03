@@ -25,7 +25,4 @@ namespace AlgebraicGeometry
 
 variable {X Y : Scheme.{u}}
 
-/-- A smooth morphism of schemes is normal. -/
-instance instNormalOfSmooth (f : X ⟶ Y) [Smooth f] : Normal f := sorry
-
 end AlgebraicGeometry

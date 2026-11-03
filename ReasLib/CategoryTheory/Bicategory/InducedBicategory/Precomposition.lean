@@ -38,30 +38,6 @@ noncomputable abbrev precompToAmbient
     (Y ⟶ Z) ⥤ (X ⟶ F Z) :=
   (homEquivalence Y Z).inverse ⋙ Bicategory.precomp (F Z) i
 
-/-- On objects, induced-to-ambient precomposition forgets the induced morphism and composes it
-with the given ambient morphism. -/
-@[simp]
-theorem precompToAmbient.obj
-    (Z : InducedBicategory D F) {X : D} {Y : InducedBicategory D F}
-    (i : X ⟶ F Y) (G : Y ⟶ Z) :
-    (precompToAmbient Z i).obj G = i ≫ G.hom := sorry
-
-/-- On morphisms, induced-to-ambient precomposition is left whiskering of the underlying
-ambient `2`-morphism. -/
-@[simp]
-theorem precompToAmbient.map
-    (Z : InducedBicategory D F) {X : D} {Y : InducedBicategory D F}
-    (i : X ⟶ F Y) {G H : Y ⟶ Z} (η : G ⟶ H) :
-    (precompToAmbient Z i).map η = i ◁ η.hom := sorry
-
-/-- The induced-to-ambient precomposition functor is an equivalence whenever ambient
-precomposition by the same morphism is an equivalence. -/
-theorem precompToAmbient.isEquivalence
-    (Z : InducedBicategory D F) {X : D} {Y : InducedBicategory D F}
-    (i : X ⟶ F Y)
-    (hprecomp : (Bicategory.precomp (F Z) i).IsEquivalence) :
-    (precompToAmbient Z i).IsEquivalence := sorry
-
 end Bicategory.InducedBicategory
 
 end CategoryTheory

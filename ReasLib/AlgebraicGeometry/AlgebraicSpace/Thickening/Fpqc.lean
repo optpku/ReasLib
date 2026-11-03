@@ -25,24 +25,8 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsThickening
 
-/-- Thickenings of algebraic spaces are local on the target for the fpqc
-precoverage. -/
-instance isLocalAtTargetFpqc {S : Scheme.{u}} :
-    MorphismProperty.IsLocalAtTarget
-      (@IsThickening S : MorphismProperty (AlgebraicSpace S))
-      (fpqcPrecoverage S) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.IsThickening
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsFirstOrderThickening
-
-/-- First-order thickenings of algebraic spaces are local on the target for the
-fpqc precoverage. -/
-instance isLocalAtTargetFpqc {S : Scheme.{u}} :
-    MorphismProperty.IsLocalAtTarget
-      (@IsFirstOrderThickening S : MorphismProperty (AlgebraicSpace S))
-      (fpqcPrecoverage S) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace.IsFirstOrderThickening

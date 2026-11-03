@@ -27,9 +27,4 @@ variable {R : Type u} [CommRing R]
 variable {M : Type v} {N : Type w}
 variable [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- A positive exterior power sends the zero linear map to the zero map. -/
-@[stacks 00MV "positive exterior power of a zero map"]
-theorem map_zero_of_pos {r : ℕ} (hr : 0 < r) :
-    map r (0 : M →ₗ[R] N) = 0 := sorry
-
 end exteriorPower

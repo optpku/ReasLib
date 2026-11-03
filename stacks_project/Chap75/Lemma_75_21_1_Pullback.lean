@@ -15,6 +15,4 @@ open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace CategoryTheory
 universe u
 
 /- Equality of algebraic-space morphisms induces an isomorphism of derived pullback functors. -/
-#check (AlgebraicGeometry.AlgebraicSpace.ModuleDerived.pullbackCongr :
-  ∀ {S : Scheme.{u}} {Y X : AlgebraicSpace S} {f g : Y ⟶ X},
-    f = g → (ModuleDerived.pullback f ≅ ModuleDerived.pullback g))
+

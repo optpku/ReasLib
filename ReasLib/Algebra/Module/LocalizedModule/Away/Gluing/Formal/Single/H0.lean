@@ -150,126 +150,14 @@ noncomputable abbrev overlapTensorToAway (φ : R →+* S) (f : R)
       Away (φ f) ↑X.fst :=
   (equivTensorProduct (Submonoid.powers (φ f)) ↑X.fst).symm
 
-/-- The localized-side component transported into the localized global module. -/
-@[stacks 0BP3 "single-principal-open localized-side map"]
-noncomputable def localizedSideMap (φ : R →+* S) (f : R)
-    (X : Pullback φ f) :
-    ↑(localModuleCat φ f X) →ₗ[R] ↑(localizedGlobalR φ f X) :=
-  let overlap : ModuleCat (Localization.Away (φ f)) := localizedGlobal φ f X
-  let tensorToAway :
-      (ModuleCat.extendScalars (algebraMap S (Localization.Away (φ f)))).obj X.fst ⟶ overlap :=
-    (extendToOverlapIso φ f X).hom ≫
-      ModuleCat.ofHom (overlapTensorToAway φ f X)
-  let sideMap : X.snd ⟶ (ModuleCat.restrictScalars (overlapMap φ f)).obj overlap :=
-    ((ModuleCat.extendRestrictScalarsAdj (overlapMap φ f)).homEquiv X.snd overlap)
-      (X.iso.inv ≫ tensorToAway)
-  let mapR : (localModuleCat φ f X) ⟶ (localizedGlobalR φ f X) :=
-    (ModuleCat.restrictScalars (algebraMap R (Localization.Away f))).map sideMap ≫
-      ((ModuleCat.restrictScalarsComp'
-        (algebraMap R (Localization.Away f))
-        (overlapMap φ f)
-        (baseToOverlap φ f)
-        (square_comm φ f)).symm.app overlap).hom
-  ModuleCat.Hom.hom mapR
-
 /- The localization map is S-linear by construction; the following two laws
 record its explicit R-linear view against `baseToOverlap`. -/
-/-- Additivity of the base-ring view of the global localization map. -/
-theorem globalLocalizationMap_add (φ : R →+* S) (f : R) (X : Pullback φ f)
-    (x y : ↑X.fst) :
-    (mkLinearMap (Submonoid.powers (φ f)) ↑X.fst) (x + y) =
-      (mkLinearMap (Submonoid.powers (φ f)) ↑X.fst) x +
-        (mkLinearMap (Submonoid.powers (φ f)) ↑X.fst) y := sorry
-
-/-- Compatibility with base scalars of the global localization map. -/
-theorem globalLocalizationMap_smul (φ : R →+* S) (f : R) (X : Pullback φ f)
-    (r : R) (x : ↑X.fst) :
-    (mkLinearMap (Submonoid.powers (φ f)) ↑X.fst) (r • x) =
-      r • (mkLinearMap (Submonoid.powers (φ f)) ↑X.fst) x := sorry
-
-/-- The global localization map viewed over the base ring. -/
-noncomputable def globalLocalizationMap (φ : R →+* S) (f : R)
-    (X : Pullback φ f) :
-    ↑(global φ f X) →ₗ[R] ↑(localizedGlobalR φ f X) :=
-  { toFun := fun x => (mkLinearMap (Submonoid.powers (φ f)) ↑X.fst) x
-    map_add' := globalLocalizationMap_add φ f X
-    map_smul' := globalLocalizationMap_smul φ f X }
-
-/-- The Cech differential of a single-principal-open pullback datum. -/
-@[stacks 0BP3 "single-principal-open Cech differential"]
-noncomputable def differential (φ : R →+* S) (f : R) (X : Pullback φ f) :
-  (↑(global φ f X) × ↑(localModuleCat φ f X)) →ₗ[R] ↑(localizedGlobalR φ f X) :=
-  (globalLocalizationMap φ f X).coprod
-    (-(localizedSideMap φ f X))
-
-/-- The degree-zero module, as the kernel of `differential`. -/
-@[stacks 0BP3 "single-principal-open H0 kernel"]
-abbrev h0 (φ : R →+* S) (f : R) (X : Pullback φ f) :
-    Submodule R (↑(global φ f X) × ↑(localModuleCat φ f X)) :=
-  (differential φ f X).ker
-
-/-- The principal-power torsion submodule of the degree-zero kernel. -/
-@[stacks 0BP4 "single-principal-open H0 principal-power torsion"]
-abbrev h0Torsion (φ : R →+* S) (f : R) (X : Pullback φ f) :
-    Submodule R (h0 φ f X) :=
-  (Submodule.torsion' R (h0 φ f X) (Submonoid.powers f) : Submodule R (h0 φ f X))
 
 /-- The image of the global component in the localized global module. -/
 @[stacks 0BP4 "single-principal-open localized base range"]
 abbrev localizedBaseRange (φ : R →+* S) (f : R) (X : Pullback φ f) :
     Submodule S (Away (φ f) ↑X.fst) :=
   LinearMap.range (mkLinearMap (Submonoid.powers (φ f)) ↑X.fst)
-
-/-- The localized global range is stable under the base-ring action. -/
-theorem localizedBaseRange_smul_mem (φ : R →+* S) (f : R) (X : Pullback φ f)
-    (r : R) {x : Away (φ f) ↑X.fst} (hx : x ∈ localizedBaseRange φ f X) :
-    r • x ∈ localizedBaseRange φ f X := sorry
-
-/-- The global image viewed as an `R`-submodule for the mod-torsion quotient. -/
-@[stacks 0BP4 "single-principal-open localized base range over the base ring"]
-abbrev localizedBaseRangeR (φ : R →+* S) (f : R) (X : Pullback φ f) :
-    Submodule R (↑(localizedGlobalR φ f X)) :=
-  { carrier := (localizedBaseRange φ f X).carrier
-    zero_mem' := (localizedBaseRange φ f X).zero_mem
-    add_mem' := fun hx hy => (localizedBaseRange φ f X).add_mem hx hy
-    smul_mem' := fun r _ hx => localizedBaseRange_smul_mem φ f X r hx }
-
-/-- The `f`-power torsion of `H⁰` lies in the kernel of its second projection. -/
-theorem h0Torsion_le_ker_snd (φ : R →+* S) (f : R) (X : Pullback φ f) :
-    h0Torsion φ f X ≤
-      LinearMap.ker
-        ((LinearMap.snd R (↑(global φ f X)) (↑(localModuleCat φ f X))).comp
-          (h0 φ f X).subtype) := sorry
-
-/-- The left map in the mod-torsion sequence, induced by the second projection of `H⁰`. -/
-@[stacks 0BP4 "single-principal-open mod-torsion left map"]
-noncomputable def h0TorsionLeftMap (φ : R →+* S) (f : R) (X : Pullback φ f) :
-    (h0 φ f X) ⧸ h0Torsion φ f X →ₗ[R] ↑(localModuleCat φ f X) :=
-  (h0Torsion φ f X).liftQ
-    ((LinearMap.snd R (↑(global φ f X)) (↑(localModuleCat φ f X))).comp
-      (h0 φ f X).subtype)
-    (h0Torsion_le_ker_snd φ f X)
-
-/-- The right map in the mod-torsion sequence, induced by the localized-side map. -/
-@[stacks 0BP4 "single-principal-open mod-torsion right map"]
-noncomputable abbrev h0TorsionRightMap (φ : R →+* S) (f : R) (X : Pullback φ f) :
-    ↑(localModuleCat φ f X) →ₗ[R]
-      (↑(localizedGlobalR φ f X)) ⧸ localizedBaseRangeR φ f X :=
-  (localizedBaseRangeR φ f X).mkQ.comp (localizedSideMap φ f X)
-
-/-- The quotient maps in the mod-torsion sequence form a complex. -/
-@[stacks 0BP4 "single-principal-open mod-torsion complex"]
-theorem h0Torsion_comp_eq_zero (φ : R →+* S) (f : R) (X : Pullback φ f) :
-    (h0TorsionRightMap φ f X).comp (h0TorsionLeftMap φ f X) = 0 := sorry
-
-/-- The canonical mod-torsion short complex. -/
-@[stacks 0BP4 "single-principal-open mod-torsion sequence"]
-noncomputable def h0TorsionSequence (φ : R →+* S) (f : R) (X : Pullback φ f) :
-    ShortComplex (ModuleCat R) :=
-  ModuleCat.shortComplexOfCompEqZero
-    (h0TorsionLeftMap φ f X)
-    (h0TorsionRightMap φ f X)
-    (h0Torsion_comp_eq_zero φ f X)
 
 namespace BaseChange
 
@@ -280,32 +168,6 @@ abbrev Pullback (f : R) :=
   @LocalizedModule.Away.FormalGluing.Single.Pullback R S _ _
     (algebraMap R S) f
 
-/-- The localized first component carries the canonical `R`--`S` scalar tower. -/
-@[stacks 0BP5 "scalar tower on the base-changed localized component"]
-instance localizedGlobalTower (f : R)
-    (X : @LocalizedModule.Away.FormalGluing.Single.Pullback R S _ _
-      (algebraMap R S) f) :
-    IsScalarTower R S (LocalizedModule.Away (algebraMap R S f) ↑X.fst) := sorry
-
-/-- The quotient `H⁰/H⁰[f^∞]` maps canonically to the localized first component. -/
-@[stacks 0BP5 "base-changed mod-torsion comparison map"]
-noncomputable abbrev quotientToLocalizedGlobal (f : R)
-    (X : Pullback (R := R) (S := S) f) :
-    (h0 (algebraMap R S) f X) ⧸ h0Torsion (algebraMap R S) f X →ₗ[R]
-      Away (algebraMap R S f) ↑X.fst :=
-  (localizedSideMap (algebraMap R S) f X).comp
-    (h0TorsionLeftMap (algebraMap R S) f X)
-
-/-- The left map
-`S ⊗[R] (H⁰/H⁰[f^∞]) → (X.fst)_f` in the base-changed sequence. -/
-@[stacks 0BP5 "base-changed mod-torsion left map"]
-noncomputable abbrev leftMap (f : R) (X : Pullback (R := R) (S := S) f) :
-    S ⊗[R] ((h0 (algebraMap R S) f X) ⧸ h0Torsion (algebraMap R S) f X) →ₗ[S]
-      Away (algebraMap R S f) ↑X.fst :=
-  TensorProduct.AlgebraTensorModule.lift
-    ((LinearMap.id : S →ₗ[S] S).smulRight
-      (quotientToLocalizedGlobal f X))
-
 /-- The quotient map `(X.fst)_f → (X.fst)_f/X.fst`. -/
 @[stacks 0BP5 "base-changed mod-torsion right map"]
 noncomputable abbrev rightMap (f : R) (X : Pullback (R := R) (S := S) f) :
@@ -314,36 +176,6 @@ noncomputable abbrev rightMap (f : R) (X : Pullback (R := R) (S := S) f) :
         localizedBaseRange (R := R) (S := S) (algebraMap R S) f X :=
   (localizedBaseRange (R := R) (S := S) (algebraMap R S) f X).mkQ
 
-/-- The two base-changed quotient maps form a complex. -/
-@[stacks 0BP5 "base-changed mod-torsion complex"]
-theorem comp_eq_zero (f : R) (X : Pullback (R := R) (S := S) f) :
-    (rightMap f X).comp (leftMap f X) = 0 := sorry
-
-/-- The canonical base-changed mod-torsion short complex. -/
-@[stacks 0BP5 "base-changed mod-torsion sequence"]
-noncomputable def sequence (f : R) (X : Pullback (R := R) (S := S) f) :
-    ShortComplex (ModuleCat S) :=
-  ModuleCat.shortComplexOfCompEqZero
-    (leftMap f X) (rightMap f X) (comp_eq_zero f X)
-
 end BaseChange
-
-/-- The canonical kernel short complex for the single-principal-open
-differential. -/
-@[stacks 0BP3 "single-principal-open H0 kernel sequence"]
-noncomputable abbrev h0Sequence (φ : R →+* S) (f : R) (X : Pullback φ f) :
-    ShortComplex (ModuleCat R) :=
-  (differential φ f X).shortComplexKer
-
-/-- Surjectivity of the Cech differential makes the canonical kernel sequence
-short exact. -/
-@[stacks 0BP3 "single-principal-open H⁰ short exact sequence"]
-theorem h0Sequence_shortExact_of_surjective
-    (φ : R →+* S) (f : R)
-    (X : CategoricalPullback
-      (ModuleCat.extendScalars (algebraMap S (Localization.Away (φ f))))
-      (ModuleCat.extendScalars (overlapMap φ f)))
-    (hsurj : Function.Surjective (differential φ f X)) :
-    (h0Sequence φ f X).ShortExact := sorry
 
 end LocalizedModule.Away.FormalGluing.Single

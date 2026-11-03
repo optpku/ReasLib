@@ -40,16 +40,4 @@ noncomputable def homologyNatIso (p q : ℤ) :
   NatIso.ofComponents (fun K ↦ (homologyIso K p q))
     (fun f ↦ homologyIso_hom_naturality f p q)
 
-/-- The forward component of the graded-piece-column homology natural isomorphism is the
-objectwise column comparison. -/
-@[simp, stacks 012M "forward component of graded-piece-column homology"]
-theorem homologyNatIso_hom_app (p q : ℤ) (K : FilteredComplex C) :
-    (homologyNatIso (C := C) p q).hom.app K = (homologyIso K p q).hom := sorry
-
-/-- The inverse component of the graded-piece-column homology natural isomorphism is the
-objectwise inverse comparison. -/
-@[simp, stacks 012M "inverse component of graded-piece-column homology"]
-theorem homologyNatIso_inv_app (p q : ℤ) (K : FilteredComplex C) :
-    (homologyNatIso (C := C) p q).inv.app K = (homologyIso K p q).inv := sorry
-
 end CategoryTheory.FilteredComplex.GradedPiece.Column

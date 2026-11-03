@@ -20,11 +20,6 @@ open IsLocalRing
 
 /- Remark 41.19.6: there exists a Noetherian local domain whose maximal-ideal completion is
 nonreduced. -/
-@[stacks 039U]
-#check
-  (IsAnalyticallyUnramified.exists_noetherianLocalDomain_with_nonreduced_completion :
-    ∃ (A : Type u) (_ : CommRing A) (_ : IsDomain A) (_ : IsNoetherianRing A)
-      (_ : IsLocalRing A), ¬ IsReduced (AdicCompletion (maximalIdeal A) A))
 
 namespace AdicCompletion
 

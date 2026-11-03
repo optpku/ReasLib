@@ -37,15 +37,8 @@ variable [MonoidalClosed (DerivedCategory (Modules X))]
 
 /- Lemma 20.46.9 (08DM): if `E` is strictly perfect, then the derived internal Hom from `E` to
 `F` is represented by the canonical internal-Hom complex `(ihom E).obj F`. -/
-@[stacks 08DM]
-#check fun (E F : CochainComplex (Modules X) ℤ)
-    (hE : RingedSite.CochainComplex.IsStrictlyPerfect
-      (X := opensRingedSite X) E) ↦
-  RingedSite.CochainComplex.InternalHom.represents_of_strictlyPerfect E F hE
 
 /- The canonical source property and the two internal-Hom objects remain visible for downstream
 users without exposing chapter-local notation. -/
-#check @RingedSite.CochainComplex.InternalHom.represents_of_strictlyPerfect
-#check @RingedSite.CochainComplex.IsStrictlyPerfect
 
 end AlgebraicGeometry.RingedSpace

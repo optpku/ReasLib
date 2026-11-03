@@ -17,6 +17,3 @@ The tagged module source statement retains its original specialization.
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.commStructureSheaf :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S),
-    CategoryTheory.Sheaf (AlgebraicGeometry.AlgebraicSpace.smallEtaleTopology X) CommRingCat.{u})

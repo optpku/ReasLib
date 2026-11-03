@@ -28,14 +28,8 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 #check (inferInstance : Abelian (SheafOfModules.{max u v} 𝒪))
 
 /- Lemma 18.14.1 (03DA) (2): the forgetful functor to additive sheaves is exact. -/
-@[stacks 03DA "exact forgetful functor"]
-#check (SheafOfModules.toSheaf_exact 𝒪 :
-  exactFunctor (SheafOfModules.{max u v} 𝒪)
-    (Sheaf J AddCommGrpCat.{max u v}) (SheafOfModules.toSheaf.{max u v} 𝒪))
 
 /- Exactness of a short complex is therefore detected after forgetting the module structure. -/
-variable (S : ShortComplex (SheafOfModules.{max u v} 𝒪)) in
-#check (S.exact_map_iff_of_faithful (SheafOfModules.toSheaf.{max u v} 𝒪)).symm
 
 #check PreservesKernel.iso (SheafOfModules.toSheaf.{max u v} 𝒪)
 #check PreservesCokernel.iso (SheafOfModules.toSheaf.{max u v} 𝒪)

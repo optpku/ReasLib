@@ -30,31 +30,6 @@ universe u
 #check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Existence :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Existence.id :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S},
-    AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Existence (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Existence.spec :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Existence f ↔
-      ∀ sq : AlgebraicGeometry.AlgebraicSpace.ValuativeCommSq f,
-        IsDiscreteValuationRing sq.R → Nonempty sq.commSq.LiftStruct)
-
 #check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.id :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S},
-    AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR f ↔
-      AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Uniqueness f ∧
-        AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.Existence f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR.unique_liftStruct :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.DVR f]
-    (sq : AlgebraicGeometry.AlgebraicSpace.ValuativeCommSq f)
-    (hR : IsDiscreteValuationRing sq.R), Nonempty (Unique sq.commSq.LiftStruct))

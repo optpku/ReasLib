@@ -45,23 +45,4 @@ abbrev qcAlgebraStructureMap (A : S.QcAlgebraUnder) (U : S.Opens) :
     S.presheaf.obj (op U) ⟶ qcAlgebraSectionRing A U :=
   (InducedCategory.Hom.hom A.obj.hom).app (op U)
 
-/-- The affine spectra of the section rings over nested affine opens form a pullback square. -/
-theorem isPullback_specMap_qcAlgebraSectionRestrict
-    (A : S.QcAlgebraUnder) {U U' : S.Opens}
-    (hU : IsAffineOpen U) (hU' : IsAffineOpen U') (h : U ≤ U') :
-    IsPullback
-      (Spec.map (qcAlgebraSectionRestrict A h))
-      (Spec.map (qcAlgebraStructureMap A U) ≫ hU.isoSpec.inv)
-      (Spec.map (qcAlgebraStructureMap A U') ≫ hU'.isoSpec.inv)
-      (S.homOfLE h) := sorry
-
-/-- Affine-spectrum maps induced by successive section restrictions compose as expected. -/
-theorem specMap_qcAlgebraSectionRestrict_comp
-    (A : S.QcAlgebraUnder) {U U' U'' : S.Opens}
-    (hU : IsAffineOpen U) (hU' : IsAffineOpen U') (hU'' : IsAffineOpen U'')
-    (h : U ≤ U') (h' : U' ≤ U'') :
-    Spec.map (qcAlgebraSectionRestrict A h) ≫
-        Spec.map (qcAlgebraSectionRestrict A h') =
-      Spec.map (qcAlgebraSectionRestrict A (h.trans h')) := sorry
-
 end AlgebraicGeometry.Scheme

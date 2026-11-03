@@ -25,11 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.FiniteType
 
-/-- If the generic fiber of a finite-type morphism to an irreducible scheme is geometrically
-irreducible, then the morphism is geometrically irreducible over some nonempty open subscheme. -/
-theorem exists_open_geometricallyIrreducible
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [FiniteType f] [IrreducibleSpace Y]
-    [GeometricallyIrreducible (f.fiberToSpecResidueField (genericPoint Y))] :
-    ∃ V : Y.Opens, Nonempty V ∧ GeometricallyIrreducible (f ∣_ V) := sorry
-
 end AlgebraicGeometry.Scheme.Hom.FiniteType

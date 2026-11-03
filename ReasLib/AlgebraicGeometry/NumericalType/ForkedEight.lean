@@ -62,59 +62,6 @@ public structure IsForkedEightConfiguration (T : NumericalType)
 
 namespace IsForkedEightConfiguration
 
-set_option linter.defProp false in
-/-- Construct an eight-vertex forked configuration from its displayed conditions. -/
-public def ofConditions {T : NumericalType} {v : Fin 8 ↪ Fin T.n}
-    (weight_eq : T.weight ∘ v =
-      ![T.weight (v 0), T.weight (v 0), T.weight (v 0), T.weight (v 0),
-        T.weight (v 0), T.weight (v 0), T.weight (v 0), T.weight (v 0)])
-    (intersection_eq : T.intersection.submatrix v v =
-      ![![-(2 * (T.weight (v 0) : ℤ)), T.weight (v 0), 0, 0, 0, 0, 0, 0],
-        ![(T.weight (v 0) : ℤ), -(2 * (T.weight (v 0) : ℤ)),
-          T.weight (v 0), 0, 0, 0, 0, 0],
-        ![0, (T.weight (v 0) : ℤ), -(2 * (T.weight (v 0) : ℤ)),
-          T.weight (v 0), 0, 0, 0, 0],
-        ![0, 0, (T.weight (v 0) : ℤ), -(2 * (T.weight (v 0) : ℤ)),
-          T.weight (v 0), 0, 0, 0],
-        ![0, 0, 0, (T.weight (v 0) : ℤ), -(2 * (T.weight (v 0) : ℤ)),
-          T.weight (v 0), 0, T.weight (v 0)],
-        ![0, 0, 0, 0, (T.weight (v 0) : ℤ),
-          -(2 * (T.weight (v 0) : ℤ)), T.weight (v 0), 0],
-        ![0, 0, 0, 0, 0, (T.weight (v 0) : ℤ),
-          -(2 * (T.weight (v 0) : ℤ)), 0],
-        ![0, 0, 0, 0, (T.weight (v 0) : ℤ), 0, 0,
-          -(2 * (T.weight (v 0) : ℤ))]])
-    (leftEndpoint_le : T.multiplicity (v 1) ≤ 2 * T.multiplicity (v 0))
-    (leftInner_le : T.multiplicity (v 0) + T.multiplicity (v 2) ≤
-      2 * T.multiplicity (v 1))
-    (leftMiddle_le : T.multiplicity (v 1) + T.multiplicity (v 3) ≤
-      2 * T.multiplicity (v 2))
-    (leftBranch_le : T.multiplicity (v 2) + T.multiplicity (v 4) ≤
-      2 * T.multiplicity (v 3))
-    (branch_le : T.multiplicity (v 3) + T.multiplicity (v 5) +
-      T.multiplicity (v 7) ≤ 2 * T.multiplicity (v 4))
-    (rightInner_le : T.multiplicity (v 4) + T.multiplicity (v 6) ≤
-      2 * T.multiplicity (v 5))
-    (rightEndpoint_le : T.multiplicity (v 5) ≤ 2 * T.multiplicity (v 6))
-    (branchEndpoint_le : T.multiplicity (v 4) ≤ 2 * T.multiplicity (v 7)) :
-    IsForkedEightConfiguration T v := sorry
-
 end IsForkedEightConfiguration
-
-/-- Eight distinct `(-2)`-indices forming a forked configuration in a numerical type
-with more than eight indices have the displayed common weight, intersection matrix,
-and multiplicity inequalities. -/
-public theorem forkedEightClassification (T : NumericalType) (hn : 8 < T.n)
-    (v : Fin 8 ↪ Fin T.n)
-    (hminusTwo : ∀ r,
-      IsMinusTwoIndex T.componentGenus T.weight T.intersection (v r))
-    (h₁₂ : T.intersection (v 0) (v 1) ≠ 0)
-    (h₂₃ : T.intersection (v 1) (v 2) ≠ 0)
-    (h₃₄ : T.intersection (v 2) (v 3) ≠ 0)
-    (h₄₅ : T.intersection (v 3) (v 4) ≠ 0)
-    (h₅₆ : T.intersection (v 4) (v 5) ≠ 0)
-    (h₆₇ : T.intersection (v 5) (v 6) ≠ 0)
-    (h₅₈ : T.intersection (v 4) (v 7) ≠ 0) :
-    IsForkedEightConfiguration T v := sorry
 
 end NumericalType

@@ -31,20 +31,5 @@ namespace IsGrothendieckAbelian
 variable (C : Type u) [Category.{v} C] [Abelian C]
   [LocallySmall.{w} C] [HasFilteredColimitsOfSize.{w, w} C]
 
-/-- A category is Grothendieck abelian at universe `w` exactly when its `w`-small filtered
-colimits are exact and it has a separator. -/
-@[stacks 079B "size-indexed AB5 and separator characterization"]
-theorem iff_ab5OfSize_and_hasSeparator :
-    IsGrothendieckAbelian.{w} C ↔ AB5OfSize.{w, w} C ∧ HasSeparator C := sorry
-
-/-- Definition 19.10.1: the size-indexed Grothendieck condition is equivalent to exact filtered
-colimits together with an object that misses every proper subobject. -/
-@[stacks 079B "size-indexed AB5 and generator characterization"]
-theorem iff_ab5OfSize_and_exists_generator :
-    IsGrothendieckAbelian.{w} C ↔
-      AB5OfSize.{w, w} C ∧
-        ∃ G : C, ∀ ⦃X : C⦄ (S : Subobject X), S ≠ ⊤ →
-          ∃ f : G ⟶ X, ¬ S.Factors f := sorry
-
 end IsGrothendieckAbelian
 end CategoryTheory

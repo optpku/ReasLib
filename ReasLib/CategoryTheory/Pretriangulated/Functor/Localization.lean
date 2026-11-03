@@ -36,26 +36,4 @@ variable {D : Type u₁} {D' : Type u₂} [Category.{v₁} D] [Category.{v₂} D
   [∀ n : ℤ, (shiftFunctor D' n).Additive]
   [Pretriangulated D] [Pretriangulated D']
 
-/-- the cone-defined system of an exact functor's kernel consists exactly of the
-morphisms the functor sends to isomorphisms. -/
-@[stacks 05R4]
-theorem kernel_trW_eq_inverseImage_isomorphisms
-    (F : D ⥤ D') [F.CommShift ℤ] [F.IsTriangulated] :
-    F.kernel.trW = (isomorphisms D').inverseImage F := sorry
-
-/-- the cone-defined system associated to the kernel of an exact functor is a
-saturated multiplicative system. -/
-@[stacks 05R4]
-instance kernel_trW_isSaturatedMultiplicativeSystem
-    (F : D ⥤ D') [F.CommShift ℤ] [F.IsTriangulated] :
-    F.kernel.trW.IsSaturatedMultiplicativeSystem := sorry
-
-/-- morphisms sent to isomorphisms by an exact functor form a saturated
-multiplicative system. -/
-@[stacks 05R4]
-instance inverseImage_isomorphisms_isSaturatedMultiplicativeSystem
-    (F : D ⥤ D') [F.CommShift ℤ] [F.IsTriangulated] :
-    ((isomorphisms D').inverseImage F).IsSaturatedMultiplicativeSystem := sorry
-
-
 end CategoryTheory.Functor

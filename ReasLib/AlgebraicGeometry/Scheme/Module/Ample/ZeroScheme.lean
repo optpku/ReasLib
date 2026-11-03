@@ -30,17 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules.IsAmple
 
-/-- The zero scheme of a regular global section of an ample invertible module on a connected
-scheme proper over a field is connected when all closed-point local rings have depth at least
-two. -/
-theorem connectedSpace_zeroScheme
-    {k : Type u} [Field k] {X : Scheme.{u}} [ConnectedSpace X]
-    (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f]
-    (L : X.Modules) [L.Invertible] [IsAmple L]
-    (s : L.sections)
-    (hs : RingedSpace.IsRegularSection L s)
-    (hdepth : ∀ x : X, x ∈ closedPoints X →
-      (2 : ℕ∞) ≤ moduleDepth (X.presheaf.stalk x) (X.presheaf.stalk x)) :
-    ConnectedSpace (Scheme.zeroScheme L s) := sorry
-
 end AlgebraicGeometry.Scheme.Modules.IsAmple

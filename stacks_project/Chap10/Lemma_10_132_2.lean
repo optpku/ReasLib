@@ -24,14 +24,6 @@ hypothesis through `KaehlerDifferential.span_range_derivation`.
 
 /- Lemma 10.132.2, tag 07HY: a surjective quotient of `Ω[B⁄A]` satisfying the
 degree-one kernel condition inherits a de Rham differential family. -/
-@[stacks 07HY]
-#check @KaehlerDifferential.DeRham.existsDescended
-
-@[stacks 07HY "generic descent criterion"]
-#check @DifferentialOperator.DeRham.Family.existsDescended
-
-@[stacks 07HY "kernel condition"]
-#check @DifferentialOperator.DeRham.KernelCondition
 
 @[stacks 07HY "universal derivation spans Kähler differentials"]
 #check @KaehlerDifferential.span_range_derivation

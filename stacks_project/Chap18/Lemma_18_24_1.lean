@@ -43,9 +43,5 @@ variable [G.IsFiniteType] [F.IsFinitePresentation]
 
 /- Lemma 18.24.1 (0H98): the cokernel of a map from a finite-type module sheaf to a finitely
 presented module sheaf is finitely presented. -/
-@[stacks 0H98]
-#check
-  (IsFinitePresentation.cokernel φ :
-    (cokernel φ).IsFinitePresentation)
 
 end SheafOfModules

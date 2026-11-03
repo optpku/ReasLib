@@ -38,22 +38,9 @@ variable {ι : Type v}
 def intersection (A : ι → Subring K) : Subring K :=
   sInf (Set.range A)
 
-/-- Membership in the family intersection is membership in every component subring. -/
-theorem mem_intersection_iff (A : ι → Subring K) {x : K} :
-    x ∈ intersection A ↔ ∀ i, x ∈ A i := sorry
-
 /-- The canonical inclusion of the family intersection into a component subring. -/
 def toComponent (A : ι → Subring K) (i : ι) : intersection A →+* A i :=
   Subring.inclusion (sInf_le (Set.mem_range_self i))
-
-/-- The family intersection is contained in each component subring. -/
-theorem intersection_le_component (A : ι → Subring K) (i : ι) :
-    intersection A ≤ A i := sorry
-
-/-- A component inclusion preserves its element in the ambient field. -/
-@[simp]
-theorem coe_toComponent (A : ι → Subring K) (i : ι) (x : intersection A) :
-    ((toComponent A i x : A i) : K) = x := sorry
 
 /-- The family intersection acts on each component through the canonical inclusion. -/
 instance instAlgebraIntersectionComponent (A : ι → Subring K) (i : ι) :
@@ -77,12 +64,6 @@ def pairTensorToAmbient (A : ι → Subring K) (i j : ι) :
     (IsScalarTower.toAlgHom (pairIntersection A i j) (A i) K)
     (IsScalarTower.toAlgHom (pairIntersection A i j) (A j) K)
 
-/-- The pairwise tensor comparison sends a pure tensor to the product of its ambient images. -/
-theorem pairTensorToAmbient_apply_tmul
-    (A : ι → Subring K) (i j : ι) (x : A i) (y : A j) :
-    pairTensorToAmbient A i j (x ⊗ₜ[pairIntersection A i j] y) =
-      algebraMap (A i) K x * algebraMap (A j) K y := sorry
-
 /-- The condition that every component has Krull dimension one. -/
 def componentsKrullDim_eq_one (A : ι → Subring K) : Prop :=
   ∀ i, ringKrullDim (A i) = 1
@@ -90,49 +71,5 @@ def componentsKrullDim_eq_one (A : ι → Subring K) : Prop :=
 /-- The condition that every comparison between distinct component pairs is surjective. -/
 def pairwiseTensorSurjective (A : ι → Subring K) : Prop :=
   ∀ i j, i ≠ j → Function.Surjective (pairTensorToAmbient A i j)
-
-/-- Under the pairwise-surjective tensor hypothesis, the family intersection
-is a domain and is contained in every component. -/
-@[stacks 09N4]
-theorem intersection_isDomain_and_le_components
-    (A : ι → Subring K) [Finite ι] [Nonempty ι]
-    (hFraction : ∀ i, IsFractionRing (A i) K)
-    (hNoetherian : ∀ i, IsNoetherianRing (A i))
-    (hSemilocal : ∀ i, Finite (MaximalSpectrum (A i)))
-    (hdim : componentsKrullDim_eq_one A) (hSurj : pairwiseTensorSurjective A) :
-    IsDomain (intersection A) ∧ ∀ i, intersection A ≤ A i := sorry
-
-/-- Under the pairwise-surjective tensor hypothesis, the family intersection
-is Noetherian. -/
-@[stacks 09N4]
-theorem intersection_isNoetherian_of_pairwiseTensorSurjective
-    (A : ι → Subring K) [Finite ι] [Nonempty ι]
-    (hFraction : ∀ i, IsFractionRing (A i) K)
-    (hNoetherian : ∀ i, IsNoetherianRing (A i))
-    (hSemilocal : ∀ i, Finite (MaximalSpectrum (A i)))
-    (hdim : componentsKrullDim_eq_one A) (hSurj : pairwiseTensorSurjective A) :
-    IsNoetherianRing (intersection A) := sorry
-
-/-- Under the pairwise-surjective tensor hypothesis, the family intersection
-has finite maximal spectrum. -/
-@[stacks 09N4]
-theorem intersection_finiteMaximalSpectrum_of_pairwiseTensorSurjective
-    (A : ι → Subring K) [Finite ι] [Nonempty ι]
-    (hFraction : ∀ i, IsFractionRing (A i) K)
-    (hNoetherian : ∀ i, IsNoetherianRing (A i))
-    (hSemilocal : ∀ i, Finite (MaximalSpectrum (A i)))
-    (hdim : componentsKrullDim_eq_one A) (hSurj : pairwiseTensorSurjective A) :
-    Finite (MaximalSpectrum (intersection A)) := sorry
-
-/-- Under the pairwise-surjective tensor hypothesis, the family intersection
-has Krull dimension one. -/
-@[stacks 09N4]
-theorem intersection_krullDim_eq_one_of_pairwiseTensorSurjective
-    (A : ι → Subring K) [Finite ι] [Nonempty ι]
-    (hFraction : ∀ i, IsFractionRing (A i) K)
-    (hNoetherian : ∀ i, IsNoetherianRing (A i))
-    (hSemilocal : ∀ i, Finite (MaximalSpectrum (A i)))
-    (hdim : componentsKrullDim_eq_one A) (hSurj : pairwiseTensorSurjective A) :
-    ringKrullDim (intersection A) = 1 := sorry
 
 end FractionRing.SubringFamily

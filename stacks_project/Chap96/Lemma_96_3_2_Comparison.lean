@@ -40,10 +40,4 @@ variable [∀ F : C ⥤ H, (L ⋙ K).HasRightKanExtension F]
   ((L ⋙ K).ran : (C ⥤ H) ⥤ (E ⥤ H)) ≅
     (L.ran ⋙ K.ran : (C ⥤ H) ⥤ (E ⥤ H)))
 
-#check (CategoryTheory.Functor.ranCompIso_homEquiv L K :
-  ∀ {F : E ⥤ H} {G : C ⥤ H}
-    (α : ((whiskeringLeft C E H).obj (L ⋙ K)).obj F ⟶ G),
-    ((L ⋙ K).ranAdjunction H).homEquiv F G α ≫ (L.ranCompIso K).hom.app G =
-      (L.ranCompAdjunction K).homEquiv F G α)
-
 end

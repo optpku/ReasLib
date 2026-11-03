@@ -32,11 +32,6 @@ namespace Algebra
 
 variable (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Unramifiedness is equivalently formal unramifiedness together with finite type. -/
-@[stacks 00UU "unramifiedness as formally unramified finite type"]
-theorem Unramified.iff_formallyUnramified_and_finiteType :
-    Unramified R S ↔ FormallyUnramified R S ∧ FiniteType R S := sorry
-
 /-- An `R`-algebra is G-unramified when it is unramified and finitely presented over `R`. -/
 @[stacks 00UT]
 class GUnramified : Prop extends Unramified R S, FinitePresentation R S
@@ -49,16 +44,6 @@ instance instOfFormalFp
     [FormallyUnramified R S] [FinitePresentation R S] : Algebra.GUnramified R S where
   toUnramified := {}
   toFinitePresentation := inferInstance
-
-/-- G-unramifiedness is equivalently unramifiedness together with finite presentation. -/
-@[stacks 00UT "G-unramifiedness as unramified finite presentation"]
-theorem iff_unramified_and_finitePresentation :
-    GUnramified R S ↔ Unramified R S ∧ FinitePresentation R S := sorry
-
-/-- G-unramifiedness is equivalently formal unramifiedness together with finite presentation. -/
-@[stacks 00UU "G-unramifiedness as formally unramified finite presentation"]
-theorem iff_formallyUnramified_and_finitePresentation :
-    GUnramified R S ↔ FormallyUnramified R S ∧ FinitePresentation R S := sorry
 
 end GUnramified
 
@@ -76,18 +61,7 @@ def GUnramified (f : R →+* S) : Prop :=
 
 namespace GUnramified
 
-/-- The intrinsic ring-hom predicate recovers G-unramifiedness for the
-algebra structure induced by the map. -/
-theorem toAlgebra {f : R →+* S} (hf : f.GUnramified) :
-    @Algebra.GUnramified R S _ _ f.toAlgebra := sorry
-
 end GUnramified
-
-/-- The intrinsic ring-hom predicate on an algebra map is equivalent to the
-ambient algebra-level G-unramified predicate. -/
-@[stacks 00UT "G-unramified algebra maps"]
-theorem gUnramified_algebraMap [Algebra R S] :
-    (algebraMap R S).GUnramified ↔ Algebra.GUnramified R S := sorry
 
 end RingHom
 
@@ -109,35 +83,9 @@ def GUnramifiedAt (q : PrimeSpectrum S) : Prop :=
 
 namespace UnramifiedAt
 
-/-- `UnramifiedAt R S q` holds exactly when `S` is unramified over `R` on some
-principal open neighborhood of `q`. -/
-@[stacks 00UT "unramified on a principal-open neighborhood of a prime"]
-theorem iff_exists_away (q : PrimeSpectrum S) :
-    Algebra.UnramifiedAt R S q ↔
-      ∃ g : S, g ∉ q.asIdeal ∧ Unramified R (Localization.Away g) := sorry
-
-/-- For a finite-type algebra, the basic-open unramified-at condition is equivalent to
-Mathlib's canonical pointwise predicate. -/
-@[stacks 00UT "unramified basic-open and pointwise criteria"]
-theorem iff_isUnramifiedAt [FiniteType R S] (q : PrimeSpectrum S) :
-    Algebra.UnramifiedAt R S q ↔ IsUnramifiedAt R q.asIdeal := sorry
-
 end UnramifiedAt
 
 namespace GUnramifiedAt
-
-/-- `GUnramifiedAt R S q` holds exactly when `S` is G-unramified over `R` on some
-principal open neighborhood of `q`. -/
-@[stacks 00UT "G-unramified on a principal-open neighborhood of a prime"]
-theorem iff_exists_away (q : PrimeSpectrum S) :
-    Algebra.GUnramifiedAt R S q ↔
-      ∃ g : S, g ∉ q.asIdeal ∧ GUnramified R (Localization.Away g) := sorry
-
-/-- For a finitely presented algebra, the basic-open G-unramified-at condition is equivalent to
-Mathlib's canonical pointwise unramified predicate. -/
-@[stacks 00UT "G-unramified basic-open and pointwise criteria"]
-theorem iff_isUnramifiedAt [FinitePresentation R S] (q : PrimeSpectrum S) :
-    Algebra.GUnramifiedAt R S q ↔ IsUnramifiedAt R q.asIdeal := sorry
 
 end GUnramifiedAt
 

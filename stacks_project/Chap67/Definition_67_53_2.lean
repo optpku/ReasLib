@@ -18,6 +18,4 @@ universe u
 `S` is a universal homeomorphism iff for every morphism `Z ⟶ Y` of algebraic
 spaces the base change `Z ×_Y X ⟶ Z` induces a homeomorphism
 `|Z ×_Y X| ⟶ |Z|`. -/
-@[stacks 05Z5] #check (AlgebraicGeometry.AlgebraicSpace.UniversalHomeomorphism :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}},
-    CategoryTheory.MorphismProperty (AlgebraicGeometry.AlgebraicSpace S))
+

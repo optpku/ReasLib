@@ -44,10 +44,4 @@ instance app_isLocal (f : 𝒪₁ ⟶ 𝒪₂) [IsLocal f] (U : Cᵒᵖ) :
 def UnitsSquareCartesian (f : 𝒪₁ ⟶ 𝒪₂) : Prop :=
   ∀ U : Cᵒᵖ, Units.Square.IsCartesian (f.hom.app U).hom.toMonoidHom
 
-/-- Objectwise cartesianness of the units square is
-equivalent to locality of the morphism. -/
-@[stacks 04H9 "objectwise units-square criterion"]
-theorem unitsSquareCartesian_iff_isLocal (f : 𝒪₁ ⟶ 𝒪₂) :
-    UnitsSquareCartesian f ↔ IsLocal f := sorry
-
 end CategoryTheory.Sheaf.LocalHom

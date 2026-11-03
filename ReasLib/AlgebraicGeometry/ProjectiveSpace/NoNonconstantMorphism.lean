@@ -17,12 +17,4 @@ open Scheme.Hom
 
 namespace AlgebraicGeometry.ProjectiveSpace
 
-/-- There is no nonconstant morphism from the complex projective plane to the complex projective line. -/
-theorem not_exists_isNonconstant :
-    ¬ ∃ f : schemeOver ℂ 2 ⟶ schemeOver ℂ 1, f.left.IsNonconstant := sorry
-
-/-- Every morphism from the complex projective plane to the complex projective line has singleton range. -/
-theorem range_eq_singleton (f : schemeOver ℂ 2 ⟶ schemeOver ℂ 1) :
-    ∃ y : scheme ℂ 1, Set.range f.left = {y} := sorry
-
 end AlgebraicGeometry.ProjectiveSpace

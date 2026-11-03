@@ -30,33 +30,4 @@ namespace AlgebraicGeometry.RingedSpace.Hom.HigherDirectImage.Presheaf
 
 variable {X Y : RingedSpace.{u}}
 
-/-- The functorial underlying-additive comparison for all coefficient modules. -/
-@[stacks 01E4 "functorial underlying higher direct image from the cohomology presheaf"]
-theorem functor_isomorphic_sheafification
-    (f : X ⟶ Y) (p : ℕ) :
-    IsIsomorphic
-      (higherDirectImageModuleFunctor f p ⋙ moduleUnderlyingSheaf Y)
-      (moduleUnderlyingSheaf X ⋙
-        TopCat.Sheaf.HigherDirectImage.Presheaf.sheafifiedCohomologyFunctor
-          f.hom.base p) := sorry
-
-/-- Lemma 20.7.3 (01E4): the underlying additive sheaf of a module higher direct image is
-isomorphic to the sheafification of the pushed-forward cohomology presheaf. -/
-@[stacks 01E4 "underlying higher direct image from the cohomology presheaf"]
-theorem underlying_isomorphic_sheafification
-    (f : X ⟶ Y) (F : X.Modules) (p : ℕ) :
-    IsIsomorphic
-      ((moduleUnderlyingSheaf Y).obj (higherDirectImageModule f F p))
-      ((presheafToSheaf (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u}).obj
-        ((Opens.map f.hom.base).op ⋙
-          ((moduleUnderlyingSheaf X).obj F).cohomologyPresheaf p)) := sorry
-
-/-- Positive cohomology presheaves become zero after sheafification. -/
-@[stacks 03BA "positive cohomology presheaf sheafification vanishing"]
-theorem isZero_sheafification_of_pos
-    (X : RingedSpace.{u}) (F : X.Modules) {p : ℕ} (hp : 0 < p) :
-    IsZero
-      ((presheafToSheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}).obj
-        (((moduleUnderlyingSheaf X).obj F).cohomologyPresheaf p)) := sorry
-
 end AlgebraicGeometry.RingedSpace.Hom.HigherDirectImage.Presheaf

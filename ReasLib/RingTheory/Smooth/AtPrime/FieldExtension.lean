@@ -34,27 +34,9 @@ variable [Algebra k K] [Algebra k S] [Algebra.FiniteType k S]
 
 namespace SmoothAtPrime
 
-/-- Lemma 10.137.18, tag `02UQ`: smoothness on a principal-open neighbourhood
-of a prime is preserved and reflected by tensoring a finite-type algebra with
-a field extension. -/
-@[stacks 02UQ "smoothness at a prime under field extension"]
-theorem iff_tensorProduct_fieldExtension
-    (qK : PrimeSpectrum (K ⊗[k] S)) :
-    let q := PrimeSpectrum.comap
-      (Algebra.TensorProduct.includeRight : S →ₐ[k] K ⊗[k] S).toRingHom qK
-    SmoothAtPrime k S q ↔ SmoothAtPrime K (K ⊗[k] S) qK := sorry
-
 end SmoothAtPrime
 
 namespace IsSmoothAt
-
-/-- The canonical local-predicate form of
-`SmoothAtPrime.iff_tensorProduct_fieldExtension`. -/
-theorem iff_tensorProduct_fieldExtension
-    (qK : PrimeSpectrum (K ⊗[k] S)) :
-    let q := PrimeSpectrum.comap
-      (Algebra.TensorProduct.includeRight : S →ₐ[k] K ⊗[k] S).toRingHom qK
-    IsSmoothAt k q.asIdeal ↔ IsSmoothAt K qK.asIdeal := sorry
 
 end IsSmoothAt
 

@@ -22,16 +22,3 @@ open AlgebraicGeometry.GroupoidsOver
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidsOver.infinitesimalAut :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    {A A' : CommRingCat.{u}} {σA : Spec A ⟶ S} {σA' : Spec A' ⟶ S}
-    {x : X.p.Fiber (Over.mk σA)} {fA : A' ⟶ A}
-    {hfA : Spec.map fA ≫ σA' = σA} (x' : liftCat x fA hfA),
-    Subgroup (Aut x'.codomain))
-
-#check (AlgebraicGeometry.GroupoidsOver.restrictAut :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    {A A' : CommRingCat.{u}} {σA : Spec A ⟶ S} {σA' : Spec A' ⟶ S}
-    {x : X.p.Fiber (Over.mk σA)} {fA : A' ⟶ A}
-    {hfA : Spec.map fA ≫ σA' = σA} (x' : liftCat x fA hfA),
-    Aut x'.codomain →* Aut x)

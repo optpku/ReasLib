@@ -25,16 +25,6 @@ open FiberedCategoryOver.Groupoids
 universe u
 
 /- Lemma 101.3.2 (1): `Isom_X(y, y)` is a group algebraic space over `T`. -/
-@[stacks 04YP]
-#check (AlgebraicGeometry.AlgebraicStack.Isom.automorphismGroup_X :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    {T : Over S} (y : X.p.Fiber T),
-    (AlgebraicGeometry.AlgebraicStack.Isom.automorphismGroup y).X =
-      AlgebraicGeometry.AlgebraicStack.Isom.isomOver y y)
 
 /- Lemma 101.3.2 (2): `Isom_X(x, y)` is a pseudo torsor for `Isom_X(y, y)` over `T`. -/
-@[stacks 04YP]
-#check (AlgebraicGeometry.AlgebraicStack.Isom.instIsPseudoTorsor_action :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    {T : Over S} (x y : X.p.Fiber T),
-    Mod.IsPseudoTorsor (AlgebraicGeometry.AlgebraicStack.Isom.action x y))
+

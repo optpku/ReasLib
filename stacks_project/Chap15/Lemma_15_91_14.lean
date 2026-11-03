@@ -19,5 +19,3 @@ The canonical owner writes `R[f^∞]` as
 @stack 0BP0
 -/
 
-@[stacks 0BP0 "Lemma 15.91.14"]
-#check @CategoryTheory.ModuleCat.Tor.isZero_one_extension_quotientByPowerTorsion_of_glueingPair

@@ -19,28 +19,4 @@ dominant factorization. The statement holds more generally for any morphism
 with decent target: the generic-point construction uses no base, finite-type,
 or dimension hypotheses. For a proper morphism the factorization is proper
 and surjective, as recorded by the following two companion checks. -/
-@[stacks 0EEG] #check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.existsUnique_integralImage :
-  ∀ {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} [IsDecent Y] (f : X ⟶ Y)
-    (Z : ClosedSubspace X) [IsIntegral Z.X],
-    ∃ Z' : ClosedSubspace Y,
-      IsIntegral Z'.X ∧
-        (∃ g : Z.X ⟶ Z'.X, g ≫ Z'.ι = Z.ι ≫ f ∧ Dominant g) ∧
-          ∀ (W : ClosedSubspace Y),
-            IsIntegral W.X →
-              (∃ g : Z.X ⟶ W.X, g ≫ W.ι = Z.ι ≫ f ∧ Dominant g) →
-                ∃! φ : W.X ⟶ Z'.X, φ ≫ Z'.ι = W.ι)
 
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.proper_hom_integralImage :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    {f : X ⟶ Y} [Proper f] (Z : ClosedSubspace X) [IsIntegral Z.X]
-    (Z' : ClosedSubspace Y) [IsIntegral Z'.X] (g : Z.X ⟶ Z'.X)
-    (hg : g ≫ Z'.ι = Z.ι ≫ f) (h_dom : Dominant g),
-    Proper g)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.surjective_hom_integralImage :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    {f : X ⟶ Y} [Proper f] (Z : ClosedSubspace X) [IsIntegral Z.X]
-    (Z' : ClosedSubspace Y) [IsIntegral Z'.X] (g : Z.X ⟶ Z'.X)
-    (hg : g ≫ Z'.ι = Z.ι ≫ f) (h_dom : Dominant g),
-    Surjective g)

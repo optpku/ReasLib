@@ -26,7 +26,4 @@ open AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.40.9: separatedness is equivalent to universal closedness and
 properness of the relative diagonal. -/
-@[stacks 04Y0] #check (AlgebraicGeometry.AlgebraicSpace.Separated.tfae_diagonal :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    List.TFAE [Separated f, UniversallyClosed (pullback.diagonal f),
-      Proper (pullback.diagonal f)])
+

@@ -49,24 +49,4 @@ private abbrev pullbackModelFst (f : B ⟶ A) (g : D ⟶ A) : pullbackModel f g 
 private abbrev pullbackModelSnd (f : B ⟶ A) (g : D ⟶ A) : pullbackModel f g ⟶ D :=
   kernelι (pullbackDifference f g) ≫ biprod.snd
 
-/-- The filtered-kernel model satisfies the pullback universal property. -/
-private theorem pullbackModel_isPullback (f : B ⟶ A) (g : D ⟶ A) :
-    IsPullback (pullbackModelFst f g) (pullbackModelSnd f g) f g := sorry
-
-/-- Filtered objects in an abelian category have pullbacks. -/
-noncomputable instance hasPullback (f : B ⟶ A) (g : D ⟶ A) : HasPullback f g :=
-  (pullbackModel_isPullback f g).hasPullback
-
-/-- In any pullback square of filtered objects, pulling back a strict left leg produces a strict
-right leg. -/
-@[stacks 05SN]
-theorem strict_snd_of_isPullback_of_strict
-    (f : B ⟶ A) (g : D ⟶ A) {P : FilteredObject C} {g' : P ⟶ B} {f' : P ⟶ D}
-    (sq : IsPullback g' f' f g) (hf : Strict f) : Strict f' := sorry
-
-/-- In the canonical pullback square, the pullback of a strict morphism is strict. -/
-@[stacks 05SN]
-theorem strict_pullback_snd_of_strict (f : B ⟶ A) (g : D ⟶ A) (hf : Strict f) :
-    Strict (pullback.snd f g : pullback f g ⟶ D) := sorry
-
 end CategoryTheory.FilteredObject.Hom

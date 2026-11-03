@@ -37,31 +37,5 @@ variable [∀ n, ∀ P : (F.obj (op n))ᵒᵖ ⥤ Type w,
     (ι F (op n)).op.HasPointwiseRightKanExtension P]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ ⥤ Type w),
     ((F.map φ.op).toFunctor).op.HasPointwiseRightKanExtension P]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (fiberStageMorphism F J O n).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w}
-      (fiberRingedToposMap F J O φ).structureMap).IsRightAdjoint]
-
-/-- Cartesian modules over a ring sheaf on a fiberwise simplicial total site
-form a weak Serre subcategory if every coface morphism of ringed topoi is flat. -/
-theorem cartesianProperty_isWeakSerreClass
-    [HasSheafify (topology F J) AddCommGrpCat.{w}]
-    [(topology F J).WEqualsLocallyBijective AddCommGrpCat.{w}]
-    [∀ {n : ℕ} (j : Fin (n + 2)),
-      ToposHom.IsFlat (fiberRingedToposMap F J O (SimplexCategory.δ j))] :
-    IsWeakSerreClass
-      (fun M : SheafOfModules.{w} (fiberTotalRingedSite F J O).structureSheaf ↦
-        IsCartesian F J O M) :=
-  sorry
-
-/-- A colimit of cartesian modules over a ring sheaf on a fiberwise simplicial
-total site is cartesian whenever that colimit exists. -/
-instance cartesianProperty_isClosedUnderColimitsOfShape
-    (ι : Type u') [Category.{v'} ι] :
-    ObjectProperty.IsClosedUnderColimitsOfShape
-      (fun M : SheafOfModules.{w} (fiberTotalRingedSite F J O).structureSheaf ↦
-        IsCartesian F J O M) ι :=
-  sorry
 
 end CategoryTheory.Grothendieck.Module

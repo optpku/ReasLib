@@ -40,12 +40,6 @@ def IsPerfect (K : DerivedCategory (ModuleCat R)) : Prop :=
   ∃ (L : CochainComplex (ModuleCat R) ℤ) (_ : K ≅ DerivedCategory.Q.obj L),
     CochainComplex.IsBoundedFiniteProjective L
 
-/-- Perfectness of derived objects is invariant under isomorphism. -/
-@[stacks 0657 "perfect derived objects are closed under isomorphisms"]
-instance isPerfect_isClosedUnderIsomorphisms :
-    ObjectProperty.IsClosedUnderIsomorphisms
-      (IsPerfect : ObjectProperty (DerivedCategory (ModuleCat R))) := sorry
-
 end DerivedCategory
 
 namespace ModuleCat

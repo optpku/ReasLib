@@ -26,13 +26,6 @@ namespace AlgebraicGeometry.FormalAlgebraicSpace
 
 namespace LocallyOfFiniteType
 
-/-- If a composite morphism of formal algebraic spaces is locally of finite type,
-then so is the first factor. -/
-theorem of_comp {S : Scheme.{u}} {X Y Z : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y] [IsFormalAlgebraicSpace Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z)
-    [LocallyOfFiniteType (f ≫ g)] : LocallyOfFiniteType f := sorry
-
 end LocallyOfFiniteType
 
 end AlgebraicGeometry.FormalAlgebraicSpace

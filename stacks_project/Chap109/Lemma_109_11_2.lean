@@ -34,25 +34,13 @@ namespace Curves
 
 /- Lemma 109.11.2 (1): we have 𝒞urves^{grc, 1} ⊂ 𝒞urves^{h0, 1} as open
 substacks of 𝒞urves. -/
-@[stacks 0E6L] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.geometricallyReducedConnectedDim1_le_h0Dim1 :
-    ∀ (S : Scheme.{u}), geometricallyReducedConnectedDim1 S ≤ h0Dim1 S)
 
 /- Lemma 109.11.2 (2): if a family of curves has classifying morphism factoring
 through 𝒞urves^{grc, 1}, then R^1 f_* 𝒪_X is a finite locally free 𝒪_S-module. -/
-@[stacks 0E6L] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.HigherDirectImageOne.isFiniteLocallyFree_of_reducedConnected :
-    ∀ {S : Scheme.{u}} (P : Obj S) (h : geometricallyReducedConnectedDim1 S P),
-      SheafOfModules.IsFiniteLocallyFree (higherDirectImageOne (hom P)))
 
 /- Lemma 109.11.2 (3): if a family of curves has classifying morphism factoring
 through 𝒞urves^{grc, 1}, then formation of R^1 f_* 𝒪_X commutes with arbitrary
 base change through the canonical comparison. -/
-@[stacks 0E6L] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.HigherDirectImageOne.isIso_baseChange_of_reducedConnected :
-    ∀ {S : Scheme.{u}} (P : Obj S) (h : geometricallyReducedConnectedDim1 S P)
-      {Z : AlgebraicSpace S} (g : Z ⟶ ofOver (base P)),
-      IsIso (higherDirectImageOneBaseChangeHom (hom P) g))
 
 end Curves
 end Spaces

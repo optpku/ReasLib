@@ -65,23 +65,6 @@ variable {𝒜 : Type u₁} {ℬ : Type u₂}
   (α : F.toBoundedBelowDerived ⟶ DerivedCategory.Plus.Qh ⋙ RF)
   [RF.IsRightDerivedFunctor α (HomotopyCategory.Plus.quasiIso 𝒜)]
 
-/-- Stacks 015C: an object is bounded-below right acyclic precisely when its
-degree-zero comparison is invertible and all positive derived degrees vanish. -/
-@[stacks 015C]
-theorem RightAcyclic.Bounded.iff_zero_and_vanishes
-    (A : 𝒜) :
-    RightAcyclic.Bounded F A ↔
-      IsIso ((Functor.RightDerived.zero F RF α).app A) ∧
-        RightDerived.Bounded.Vanishes.aboveZero RF A := sorry
-
-/-- Stacks 015C: for a left exact additive functor, bounded-below right
-acyclicity is precisely positive-degree derived vanishing. -/
-@[stacks 015C]
-theorem RightAcyclic.Bounded.iff_vanishes
-    [PreservesFiniteLimits F] (A : 𝒜) :
-    RightAcyclic.Bounded F A ↔
-      RightDerived.Bounded.Vanishes.aboveZero RF A := sorry
-
 end BoundedBelow
 
 section RightDerivedVanishes
@@ -107,25 +90,6 @@ variable {𝒜 : Type u₁} {ℬ : Type u₂}
   [Abelian 𝒜] [Abelian ℬ]
   [HasDerivedCategory.{w} 𝒜] [HasDerivedCategory.{w} ℬ]
   (F : 𝒜 ⥤ ℬ) [F.Additive] [HasInjectiveResolutions 𝒜]
-
-/-- Stacks 015C: ordinary right acyclicity is characterized by its degree-zero
-comparison and vanishing in all positive degrees. -/
-@[stacks 015C]
-theorem RightAcyclic.iff_zero_and_vanishes
-    [(Functor.Homotopy.toDerived F).HasRightDerivedFunctor
-      (HomotopyCategory.quasiIso 𝒜 (up ℤ))]
-    (A : 𝒜) :
-    RightAcyclic F A ↔
-      IsIso (F.toRightDerivedZero.app A) ∧ RightDerived.Vanishes.aboveZero F A := sorry
-
-/-- Stacks 015C: for a left exact additive functor, ordinary right acyclicity
-is precisely positive-degree right-derived vanishing. -/
-@[stacks 015C]
-theorem RightAcyclic.iff_vanishes
-    [(Functor.Homotopy.toDerived F).HasRightDerivedFunctor
-      (HomotopyCategory.quasiIso 𝒜 (up ℤ))]
-    [PreservesFiniteLimits F] (A : 𝒜) :
-    RightAcyclic F A ↔ RightDerived.Vanishes.aboveZero F A := sorry
 
 end Unbounded
 

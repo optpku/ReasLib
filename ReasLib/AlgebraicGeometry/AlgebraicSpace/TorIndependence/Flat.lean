@@ -19,9 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.TorIndependentOver
 
-/-- A flat morphism is Tor independent of every morphism to the same base. -/
-theorem of_flat_left {S : Scheme.{u}} {X Y Y' : AlgebraicSpace S}
-    (f : X ⟶ Y) (g : Y' ⟶ Y) [Flat f] :
-    TorIndependentOver (Over.mk f) (Over.mk g) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.TorIndependentOver

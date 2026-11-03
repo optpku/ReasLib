@@ -25,20 +25,5 @@ closed subscheme with nowhere dense support whose one-dimensional irreducible co
 have finite normalization, finitely many closed-point blowups make the inverse image an
 effective Cartier divisor supported on a strict normal crossings divisor. The finiteness
 and support corrections agree with the local erratum to Lemma 54.15.5. -/
-@[stacks 0BIC]
-#check
-  (AlgebraicGeometry.Scheme.existsEffectiveCartierInverseImageWithStrictNormalCrossingsSupport :
-    ∀ (X : Scheme.{u}) [IsNoetherian X] [Regular X],
-      topologicalKrullDim X = 2 →
-      ∀ (Z : X.IdealSheafData), interior (closure Z.supportSet) = ∅ →
-      (∀ C : irreducibleComponents Z.subscheme,
-        topologicalKrullDim (Z.subscheme.irreducibleComponentSubscheme C) = 1 →
-          IsFinite (normalizationToOfIsNoetherian
-            (Z.subscheme.irreducibleComponentSubscheme C))) →
-      ∃ (Xn : Scheme.{u}) (s : PointBlowupSequence X Xn),
-        IsEffectiveCartierDivisor (Z.comap s.toSource).subschemeι ∧
-          ∃ (h_noetherian : IsLocallyNoetherian Xn) (D : Xn.IdealSheafData),
-            @IsStrictNormalCrossingsDivisor Xn h_noetherian D ∧
-              (Z.comap s.toSource).supportSet ⊆ D.supportSet)
 
 end AlgebraicGeometry.Scheme

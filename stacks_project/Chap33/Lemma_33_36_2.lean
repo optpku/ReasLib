@@ -22,6 +22,4 @@ variable {X Y : Scheme.{u}} {p : ℕ} [Fact p.Prime]
 
 /- Lemma 33.36.2: Absolute Frobenius commutes with every morphism of schemes in
 characteristic `p`. -/
-@[stacks 0CC7]
-#check (AlgebraicGeometry.absoluteFrobenius_commSq f :
-  CommSq (Scheme.absoluteFrobenius p X) f f (Scheme.absoluteFrobenius p Y))
+

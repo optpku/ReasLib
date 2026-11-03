@@ -43,10 +43,6 @@ namespace KFlat
 
 variable [Koszul.TensorDescends (C := C)]
 
-/-- The K-flat object property contains the tensor unit and is closed under tensor products. -/
-@[stacks 0FPB "K-flat objects are monoidal", instance]
-theorem isMonoidal : (kFlat C).IsMonoidal := sorry
-
 end KFlat
 
 end CategoryTheory.HomotopyCategory

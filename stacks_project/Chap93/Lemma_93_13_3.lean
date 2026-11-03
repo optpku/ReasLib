@@ -30,19 +30,5 @@ universe u
 multiplicative subset `S` induces a smooth functor on deformation categories
 and an isomorphism on tangent spaces if `Spec P ⟶ Spec k` is smooth at every
 point of `zeroLocus {g}` for every `g ∈ S`. -/
-@[stacks 0DZ9] #check (FlatAlgebraCat.isSmooth_localizationBasedFunctor :
-  ∀ {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
-    [Module.Finite Λ k] {P : Type u} [CommRing P] [Algebra k P]
-    [Algebra.FiniteType k P] (S : Submonoid P)
-    (hS : ∀ g ∈ S, zeroLocus ({g} : Set P) ⊆ smoothLocus k P),
-    BasedFunctor.IsSmooth (FlatAlgebraCat.localizationBasedFunctor Λ k S))
-
-#check (FlatAlgebraCat.bijective_differential_localizationBasedFunctor :
-  ∀ {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
-    [Module.Finite Λ k] {P : Type u} [CommRing P] [Algebra k P]
-    [Algebra.FiniteType k P] (S : Submonoid P)
-    (hS : ∀ g ∈ S, zeroLocus ({g} : Set P) ⊆ smoothLocus k P),
-    Function.Bijective
-      (BasedFunctor.differential (FlatAlgebraCat.localizationBasedFunctor Λ k S)))
 
 end

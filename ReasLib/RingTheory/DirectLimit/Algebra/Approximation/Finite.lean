@@ -47,12 +47,6 @@ def of (A : FiniteType f) (h : ∀ i : A.index, (A.map i).Finite) :
   toFiniteType := A
   mapFinite := h
 
-/-- Stacks 0BTG: an integral commutative-ring homomorphism admits a directed
-finite approximation. -/
-@[stacks 0BTG]
-theorem nonempty_of_integral (f : R →+* S) (h_integral : f.IsIntegral) :
-    Nonempty (Finite.{u, v, max u v, u, v} f) := sorry
-
 end Finite
 
 end Ring.DirectLimit.Algebra.Approximation

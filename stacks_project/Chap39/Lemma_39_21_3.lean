@@ -19,11 +19,4 @@ universe u
 The category of groupoid schemes cartesian over the Čech groupoid
 `pullback (discrete Y) f` is equivalent to the category of descent data relative to
 `X/Y`. -/
-@[stacks 0APF] #check
-  (AlgebraicGeometry.GroupoidScheme.CartesianOver.descentEquivalence :
-    {S : AlgebraicGeometry.Scheme.{u}} → {X Y : Over S} → (f : X ⟶ Y) →
-      AlgebraicGeometry.GroupoidScheme.CartesianOver
-          (AlgebraicGeometry.GroupoidScheme.pullback
-            (AlgebraicGeometry.GroupoidScheme.discrete Y) f) ≌
-        AlgebraicGeometry.Scheme.DescentData
-          (fun _ : PUnit.{1} ↦ X.left) (fun _ : PUnit.{1} ↦ f.left))
+

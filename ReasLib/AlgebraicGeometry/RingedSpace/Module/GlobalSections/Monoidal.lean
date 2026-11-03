@@ -27,13 +27,6 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace
 
-/-- Global sections with scalars restricted along `alpha` are canonically lax monoidal. -/
-noncomputable instance moduleGlobalSectionsRestrictionFunctorLaxMonoidal
-    {R : Type u} [CommRing R] (X : RingedSpace.{u})
-    (alpha : R →+* X.globalSectionsRing) :
-    (moduleGlobalSectionsRestrictionFunctor X alpha).LaxMonoidal :=
-  (Module.Associated.adjunction alpha).rightAdjointLaxMonoidal
-
 end AlgebraicGeometry.RingedSpace
 
 end

@@ -34,20 +34,6 @@ noncomputable abbrev embeddingDimensionAt {X : Scheme.{u}} (x : X) : ℕ :=
   Module.finrank (IsLocalRing.ResidueField (X.presheaf.stalk x))
     (IsLocalRing.CotangentSpace (X.presheaf.stalk x))
 
-/-- The embedding dimension is computed by the residue-field finrank of the local cotangent
-space. -/
-@[stacks 0C2H]
-theorem embeddingDimensionAt_eq_finrank_cotangentSpace {X : Scheme.{u}} (x : X) :
-    embeddingDimensionAt x =
-      Module.finrank (IsLocalRing.ResidueField (X.presheaf.stalk x))
-        (IsLocalRing.CotangentSpace (X.presheaf.stalk x)) := sorry
-
-/-- At a point of a locally Noetherian scheme, the embedding dimension is the minimal number of
-generators of the maximal ideal of the local ring. -/
-theorem embeddingDimensionAt_eq_spanFinrank {X : Scheme.{u}} [IsLocallyNoetherian X] (x : X) :
-    embeddingDimensionAt x =
-      (IsLocalRing.maximalIdeal (X.presheaf.stalk x)).spanFinrank := sorry
-
 end
 
 end AlgebraicGeometry.Scheme

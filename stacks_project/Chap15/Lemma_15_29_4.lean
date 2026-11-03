@@ -19,9 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.29.4: if one member of the family is a unit, the extended alternating Cech complex is
 homotopy equivalent to zero. -/
-@[stacks 0G6J "Lemma 15.29.4"]
-#check @LocalizedModule.Away.Cech.Alternating.extended.homotopyEquivalent_zero_of_isUnit_at
 
-#check @LocalizedModule.Away.Cech.Alternating.familyMap.isSplitMono_of_isUnit_at
-#check @LocalizedModule.Away.Cech.Alternating.extended.isContractible_of_isUnit_at
-#check @LocalizedModule.Away.Cech.Alternating.extended.homotopyEquivalent_zero_of_exists_isUnit

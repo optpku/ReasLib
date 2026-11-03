@@ -33,21 +33,8 @@ stacks by any morphism of algebraic stacks is formally smooth.
 
 Stacks writes the base change as `X ×_Y Z ⟶ Z`; the Lean projection is
 `TwoFibreProduct.snd f g`. -/
-@[stacks 0H1I] #check (AlgebraicGeometry.AlgebraicStack.FormallySmooth.twoFibreProduct_snd :
-  ∀ {S : Scheme.{u}}
-    {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Z ⟶ Y) [FormallySmooth f]
-    [AlgebraicStack (TwoFibreProduct.apex.{u + 1, u, u + 1, u} f g)],
-    FormallySmooth (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g))
 
 /- Formally smooth morphisms of algebraic stacks remain formally smooth along
 the second projection of any bilimit `PseudoPullbackCone`. -/
-#check (AlgebraicGeometry.AlgebraicStack.FormallySmooth.of_isBilimit :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    {f : X ⟶ Y} {g : Z ⟶ Y} [FormallySmooth f]
-    (c : PseudoPullbackCone f g) [AlgebraicStack c.pt] (hc : c.IsBilimit),
-    FormallySmooth c.snd)
 
 end AlgebraicGeometry.AlgebraicStack

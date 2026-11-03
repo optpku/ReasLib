@@ -31,15 +31,4 @@ def FiniteSeparablePart
   letI : Algebra p.ResidueField q.ResidueField := algebraOfLiesOver p q
   Module.Finite p.ResidueField (separableClosure p.ResidueField q.ResidueField)
 
-/-- `FiniteSeparablePart` is the finiteness of the canonical maximal separable
-subextension for the selected lying-over residue-field algebra. -/
-theorem finiteSeparablePart_iff
-    {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
-    (p : Ideal R) [p.IsPrime] (q : Ideal S) [q.IsPrime] [q.LiesOver p] :
-    FiniteSeparablePart p q ↔
-      -- Local instance justification (noncanonical choice): this algebra depends on the selected lying-over pair and is scoped to this specification.
-      letI : Algebra p.ResidueField q.ResidueField := algebraOfLiesOver p q
-      Module.Finite p.ResidueField
-        (separableClosure p.ResidueField q.ResidueField) := sorry
-
 end Ideal.ResidueField

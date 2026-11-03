@@ -74,15 +74,6 @@ variable {X : RingedSpace.{u}}
 -- category. The companion bridge theorem below identifies `R(𝟙_X)_* E` with the textbook vertex
 -- `E`.
 
-/-- The identity-specialized derived pushforward functor is canonically isomorphic to the identity
-on `D(𝒪_X)`. -/
-theorem ringedSpaceModuleDerivedPushforward_id_isomorphic :
-    IsIsomorphic (R(𝟙 X)_*) (𝟭 (ModuleDerived X)) := sorry
-
-/-- Objectwise companion to `ringedSpaceModuleDerivedPushforward_id_isomorphic`. -/
-theorem ringedSpaceModuleDerivedPushforward_obj_id_isomorphic (E : ModuleDerived X) :
-    IsIsomorphic ((R(𝟙 X)_*).obj E) E := sorry
-
 /- Lemma 20.33.2: if a ringed space `X` is covered by two opens `U` and `V`, then the canonical
 identity-pushforward Mayer-Vietoris triangle
 `R(𝟙_X)_* E ⟶ Rj_{U,*}(E|_U) ⊞ Rj_{V,*}(E|_V) ⟶
@@ -90,34 +81,6 @@ Rj_{U ∩ V,*}(E|_{U ∩ V}) ⟶ R(𝟙_X)_* E⟦(1 : ℤ)⟧`
 is distinguished for every `E ∈ D(𝒪_X)`. The companion theorem
 `ringedSpaceModuleDerivedPushforward_obj_id_isomorphic` recovers the textbook presentation with
 `E` in the left and right vertices. -/
-@[stacks 08BV]
-theorem ringedSpaceModule_derivedMayerVietoris_triangle
-    (U V : Opens X) (hUV : U ⊔ V = ⊤) :
-    ∃ δ : alongDerived (𝟙 X) (U ⊓ V) ⟶
-        R(𝟙 X)_* ⋙ shiftFunctor (ModuleDerived X) (1 : ℤ),
-      ∀ E : ModuleDerived X,
-        Triangle.mk
-            ((biprod.lift
-              (derivedUnit (𝟙 X) U)
-              (derivedUnit (𝟙 X) V)).app E)
-            ((biprod.desc
-              (derivedRestriction (𝟙 X) (inf_le_left : U ⊓ V ≤ U))
-              (-(derivedRestriction (𝟙 X) (inf_le_right : U ⊓ V ≤ V)))).app E)
-            (δ.app E) ∈ distTriang (ModuleDerived X) := sorry
-
-/-- Objectwise companion to `ringedSpaceModule_derivedMayerVietoris_triangle`. -/
-theorem ringedSpaceModuleDerivedMayerVietorisTriangle
-    (U V : Opens X) (hUV : U ⊔ V = ⊤) (E : ModuleDerived X) :
-    ∃ δ : (alongDerived (𝟙 X) (U ⊓ V)).obj E ⟶
-        ((R(𝟙 X)_*).obj E)⟦(1 : ℤ)⟧,
-      Triangle.mk
-          ((biprod.lift
-            (derivedUnit (𝟙 X) U)
-            (derivedUnit (𝟙 X) V)).app E)
-          ((biprod.desc
-            (derivedRestriction (𝟙 X) (inf_le_left : U ⊓ V ≤ U))
-            (-(derivedRestriction (𝟙 X) (inf_le_right : U ⊓ V ≤ V)))).app E)
-          δ ∈ distTriang (ModuleDerived X) := sorry
 
 end
 

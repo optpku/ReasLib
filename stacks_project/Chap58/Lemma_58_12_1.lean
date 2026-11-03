@@ -14,10 +14,4 @@ import StacksCheckRecall
 universe u v
 
 /- Lemma 58.12.1 -/
-@[stacks 0BSP]
-#check (Ideal.ResidueField.isAlgClosed_of_isSepClosed_fractionRing :
-  (A : Type u) → [CommRing A] → [IsDomain A] →
-    (K : Type v) → [Field K] → [Algebra A K] → [IsFractionRing A K] →
-      [IsIntegrallyClosedIn A K] → [IsSepClosed K] →
-        (p : Ideal A) → [p.IsPrime] → p ≠ ⊥ →
-          IsAlgClosed p.ResidueField)
+

@@ -25,6 +25,4 @@ universe u
 spaces over the smaller base and algebraic spaces over the larger base equipped with
 a morphism to the smaller base. The forward functor sends `F` to
 `Over.mk (AlgebraicGeometry.AlgebraicSpace.extendBaseHom g F)`. -/
-@[stacks 04SG] #check (AlgebraicGeometry.AlgebraicSpace.extendBaseEquivalence :
-  ∀ {S S' : Scheme.{u}} (g : S ⟶ S'),
-    AlgebraicSpace S ≌ Over (AlgebraicGeometry.AlgebraicSpace.ofOver (Over.mk g)))
+

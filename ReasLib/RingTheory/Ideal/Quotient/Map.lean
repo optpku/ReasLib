@@ -34,12 +34,4 @@ noncomputable abbrev mapAlgebra (f : A →+* B) (I : Ideal A) :
     Algebra (A ⧸ I) (B ⧸ I.map f) :=
   (Ideal.quotientMap (I.map f) f Ideal.le_comap_map).toAlgebra
 
-/-- Under `mapAlgebra`, the quotient algebra map sends a representative to the representative of
-its image under the chosen ring homomorphism. -/
-@[stacks 051T "explicit mapped-ideal quotient representative"]
-theorem mapAlgebra_apply_mk (f : A →+* B) (I : Ideal A) (x : A) :
-    letI : Algebra (A ⧸ I) (B ⧸ I.map f) := mapAlgebra f I
-    algebraMap (A ⧸ I) (B ⧸ I.map f) (Ideal.Quotient.mk I x) =
-      Ideal.Quotient.mk (I.map f) (f x) := sorry
-
 end Ideal.Quotient

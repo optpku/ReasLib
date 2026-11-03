@@ -32,15 +32,4 @@ variable {B : Type uB} [Category.{vB} B] [Abelian B] [HasDerivedCategory.{wB} B]
 variable (F : A ⥤ B) [F.Additive] [F.PreservesMonomorphisms]
   [Functor.RightDerived.KInjective.HasDerived F]
 
-/-- Grothendieck-source existence of a total stupid-filtration map over a prescribed cochain map.
-
-The returned total objects are constructed by `of`, and the returned total morphism has base
-component exactly `f`.
--/
-@[stacks 0FLK "existence of total stupid-filtration realization maps"]
-theorem existsMap [IsGrothendieckAbelian.{w} A]
-    {K L : CochainComplex A ℤ} (f : K ⟶ L) :
-    ∃ (S : Realization F K) (T : Realization F L)
-      (m : of F S ⟶ of F T), m.base = f := sorry
-
 end CategoryTheory.FilteredComplex.RightDerived.SpectralSequence.Stupid.Realization.Total

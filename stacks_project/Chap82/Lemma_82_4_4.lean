@@ -39,20 +39,6 @@ there exists an étale morphism `φ : ofOver U ⟶ X` from a scheme and a point 
 mapping to `x` which is a generic point of an irreducible component of
 `Scheme.Modules.moduleSupport (etaleSchemeModule φ F)`; this holds for every such étale chart
 and point over `x`; and `hasFiniteNonzeroLengthAt F x`. -/
-@[stacks 0EE4]
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.hasFiniteNonzeroLengthAt_tfae :
-  ∀ (F : X.Modules) [F.IsCoherent] (x : Points X),
-    List.TFAE
-      [∃ (U : Over S) (φ : ofOver U ⟶ X),
-          Etale φ ∧ ∃ u : U.left,
-            Points.mapOfOver φ u = x ∧
-              IsGenericPoint.ofIrreducibleComponent u
-                (Scheme.Modules.moduleSupport (etaleSchemeModule φ F)),
-        ∀ (U : Over S) (φ : ofOver U ⟶ X) [Etale φ] (u : U.left),
-          Points.mapOfOver φ u = x →
-            IsGenericPoint.ofIrreducibleComponent u
-              (Scheme.Modules.moduleSupport (etaleSchemeModule φ F)),
-        hasFiniteNonzeroLengthAt F x])
 
 /- Lemma 82.4.4 (2): Let `S` be a scheme and let `X` be a locally Noetherian algebraic space
 over `S`. Let `F` be a coherent `𝒪_X`-module. Let `x ∈ |X|`. If `X` is decent, then the three
@@ -61,21 +47,5 @@ of an irreducible component of `moduleSupport F`. In this locally Noetherian set
 equivalent to (absolutely) quasi-separated, by
 `IsAbsolutelyQuasiSeparated.of_isLocallyNoetherian_isDecent` and
 `instIsDecent_of_isQuasiSeparated`. -/
-@[stacks 0EE4]
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.hasFiniteNonzeroLengthAt_tfae_of_isDecent :
-  ∀ [IsDecent X] (F : X.Modules) [F.IsCoherent]
-    (x : Points X),
-    List.TFAE
-      [∃ (U : Over S) (φ : ofOver U ⟶ X),
-          Etale φ ∧ ∃ u : U.left,
-            Points.mapOfOver φ u = x ∧
-              IsGenericPoint.ofIrreducibleComponent u
-                (Scheme.Modules.moduleSupport (etaleSchemeModule φ F)),
-        ∀ (U : Over S) (φ : ofOver U ⟶ X) [Etale φ] (u : U.left),
-          Points.mapOfOver φ u = x →
-            IsGenericPoint.ofIrreducibleComponent u
-              (Scheme.Modules.moduleSupport (etaleSchemeModule φ F)),
-        hasFiniteNonzeroLengthAt F x,
-        IsGenericPoint.ofIrreducibleComponent x (moduleSupport F)])
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

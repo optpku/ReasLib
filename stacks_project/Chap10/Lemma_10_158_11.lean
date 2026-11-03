@@ -20,8 +20,3 @@ separability, smooth subalgebras.
 @stack 07BV
 -/
 
-@[stacks 07BV "(1)"]
-#check @IsGlobalCompleteIntersection.exists_directed_subalgebra_family
-
-@[stacks 07BV "(2)"]
-#check @Algebra.IsSeparableOver.exists_directed_smooth_subalgebra_family

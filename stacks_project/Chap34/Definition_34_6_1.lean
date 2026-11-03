@@ -24,5 +24,5 @@ cover owner; `AlgebraicGeometry.Scheme.SyntomicCovering` is its indexed-family
 counterpart. -/
 @[stacks 0225] #check (AlgebraicGeometry.SyntomicCover.{u, v} :
   (T : AlgebraicGeometry.Scheme.{u}) → Type (max (u + 1) (v + 1)))
-#check AlgebraicGeometry.SyntomicCover.source_spec
+
 #check AlgebraicGeometry.Scheme.SyntomicCovering

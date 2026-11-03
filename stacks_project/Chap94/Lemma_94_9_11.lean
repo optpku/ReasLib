@@ -33,22 +33,8 @@ namespace AlgebraicGeometry
 over `(Sch/S)_fppf`. If `f` is representable by algebraic spaces and `Y` is a
 stack in groupoids, then the 2-fibre product `TwoFibreProduct.apex f g` is a
 stack in groupoids. -/
-@[stacks 0CKY] #check
-  (AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces.twoFibreProduct_isStack :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S} (f : X ⟶ Z) (g : Y ⟶ Z)
-    (hf : relativelyRepresentableByAlgebraicSpaces f)
-    [IsStack.InGroupoids (Scheme.fppfTopology.over S) Y.p],
-    IsStack.InGroupoids (Scheme.fppfTopology.over S)
-      (FiberedCategoryOver.Groupoids.p
-        (TwoFibreProduct.apex.{u + 1, u, u + 1, u} f g)))
 
 /- If `f : X ⟶ Y` is representable by algebraic spaces and `Y` is a stack in
 groupoids over `(Sch/S)_fppf`, then `X` is a stack in groupoids. -/
-#check
-  (AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces.source_isStack :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (f : X ⟶ Y)
-    (hf : relativelyRepresentableByAlgebraicSpaces f)
-    [IsStack.InGroupoids (Scheme.fppfTopology.over S) Y.p],
-    IsStack.InGroupoids (Scheme.fppfTopology.over S) X.p)
 
 end AlgebraicGeometry

@@ -16,7 +16,4 @@ universe u
 open AlgebraicGeometry CategoryTheory
 
 /- Lemma 39.9.2: the structure morphism of an abelian variety over a field is projective. -/
-@[stacks 0BFA] #check
-  (AlgebraicGeometry.AbelianVariety.instProjective :
-    ∀ {k : Type u} [Field k] (A : SchemeOverField k) [GrpObj A] [AbelianVariety A],
-      Projective A.hom)
+

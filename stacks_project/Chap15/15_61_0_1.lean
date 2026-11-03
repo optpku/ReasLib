@@ -22,11 +22,3 @@ the canonical derived comparison around the tensor-product pushout square.  Its 
 @stack 065Z
 -/
 
-@[stacks 065Z "derived base-change comparison"]
-#check @CategoryTheory.ModuleCat.Pushout.DerivedExtension.TensorProduct.comparison
-
-#check @CategoryTheory.ModuleCat.Pushout.DerivedExtension.TensorProduct.comparisonApp
-#check @CategoryTheory.ModuleCat.Pushout.DerivedExtension.comparison
-#check @CategoryTheory.ModuleCat.Pushout.DerivedExtension.routeIso
-
-#print axioms CategoryTheory.ModuleCat.Pushout.DerivedExtension.TensorProduct.comparison

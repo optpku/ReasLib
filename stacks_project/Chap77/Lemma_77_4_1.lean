@@ -22,20 +22,4 @@ Let `y ∈ |Y|` be a point. There exists an étale morphism `(Y', y') → (Y, y)
 such that for each `i` there exists a complete dévissage of `F_i / W_i / Y'` over
 `y'`, where `F_i` is the pullback of `F` to `W_i`, and such that
 `|(X_{Y'})_{y'}| ⊆ ⋃ h_i(W_i)`. -/
-@[stacks 0CWJ] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.existsEtaleCoverWithCompleteDevissages :
-    {S : Scheme.{u}} → {X Y : AlgebraicSpace S} → (f : X ⟶ Y) →
-      [AlgebraicSpace.FiniteType f] → (F : X.Modules) → [F.IsQuasicoherent] →
-        [F.IsFiniteType] → (y : Points Y) →
-          ∃ (Y' : smallEtaleSite Y) (y' : Y'.left.left),
-            IsAffine Y'.left.left ∧ Points.mapOfOver Y'.hom y' = y ∧
-              ∃ (n : ℕ) (W : Fin n → smallEtaleSite (Limits.pullback f Y'.hom))
-                (D : ∀ i, Scheme.Modules.CompleteDevissageOver
-                  (schemeHomToBase f Y' (W i))
-                  (Modules.pullbackToEtaleChart f Y' (W i) F) y'),
-                Set.range
-                    (Points.map
-                      (fieldFiberι (Limits.pullback.snd f Y'.hom)
-                        (FieldValuedPoint.ofScheme
-                          (Scheme.FieldValuedPoint.residuePoint y')))) ⊆
-                  ⋃ i, Set.range (Points.mapOfOver (W i).hom))
+

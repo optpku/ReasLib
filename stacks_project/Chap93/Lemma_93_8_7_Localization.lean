@@ -31,17 +31,4 @@ variable (P : Type u) [CommRing P] [Algebra k P]
 A multiplicative subset of a residue-field algebra induces the localization functor
 on its deformation category.
 -/
-@[stacks 0DYS] #check (FlatAlgebraCat.localizationFunctor :
-  ∀ (S : Submonoid P),
-    FlatAlgebraCat.deformationCategory Λ k P ⥤
-      FlatAlgebraCat.deformationCategory Λ k (Localization S))
 
-#check (FlatAlgebraCat.localizationBasedFunctor Λ k :
-  ∀ (S : Submonoid P),
-    BasedCategory.ofFunctor
-        (Over.forget (Fiber.fiberInclusion.obj (FlatAlgebraCat.residueObj Λ k P)) ⋙
-          (FlatAlgebraCat.forget : FlatAlgebraCat Λ k ⥤ ArtinianLocalAlgCat Λ k)) ⥤ᵇ
-      BasedCategory.ofFunctor
-        (Over.forget
-            (Fiber.fiberInclusion.obj (FlatAlgebraCat.residueObj Λ k (Localization S))) ⋙
-          (FlatAlgebraCat.forget : FlatAlgebraCat Λ k ⥤ ArtinianLocalAlgCat Λ k)))

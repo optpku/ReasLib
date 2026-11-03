@@ -51,13 +51,6 @@ noncomputable abbrev pageTwo
     (X : DerivedCategory.Plus A) (p : ℕ) (q : ℤ) : C :=
   (pageTwoFunctor G RF p q).obj X
 
-/-- Evaluation of `pageTwoFunctor` recovers the page-two target. -/
-@[simp, stacks 015N "Grothendieck spectral-sequence page-two functor"]
-theorem pageTwoFunctor_obj
-    (G : B ⥤ C) [G.Additive] (RF : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B)
-    (p : ℕ) (q : ℤ) (X : DerivedCategory.Plus A) :
-    (pageTwoFunctor G RF p q).obj X = pageTwo G RF X p q := sorry
-
 /-- The degreewise abutment as a functor of the bounded-below derived object. -/
 @[stacks 015N "Grothendieck spectral-sequence abutment functor"]
 noncomputable def abutmentFunctor
@@ -72,30 +65,5 @@ noncomputable abbrev abutment
     (RGF : DerivedCategory.Plus A ⥤ DerivedCategory.Plus C)
     (X : DerivedCategory.Plus A) (n : ℤ) : C :=
   (abutmentFunctor RGF n).obj X
-
-/-- Evaluation of `abutmentFunctor` recovers the abutment target. -/
-@[simp, stacks 015N "Grothendieck spectral-sequence abutment functor"]
-theorem abutmentFunctor_obj
-    (RGF : DerivedCategory.Plus A ⥤ DerivedCategory.Plus C) (n : ℤ)
-    (X : DerivedCategory.Plus A) :
-    (abutmentFunctor RGF n).obj X = abutment RGF X n := sorry
-
-/-- A chosen Grothendieck spectral-sequence realization with its page-two and abutment
-comparisons. The associated filtered-complex, boundedness, finite-filtration, and convergence
-data are inherited from the neutral filtered spectral-sequence realization. -/
-@[stacks 015N "Grothendieck spectral-sequence realization"]
-structure SpectralSequence
-    (G : B ⥤ C) [G.Additive] (RF : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B)
-    (RGF : DerivedCategory.Plus A ⥤ DerivedCategory.Plus C)
-    (X : DerivedCategory.Plus A)
-    extends toWithAbutment :
-      FilteredComplex.SpectralSequence.Realization.WithAbutment
-        (abutmentFunctor RGF) X where
-  /-- The canonical identification of the second page. -/
-  pageTwoIso : ∀ (p : ℕ) (q : ℤ),
-    (sequence.page 2).X (Int.ofNat p, q) ≅ pageTwo G RF X p q
-  /-- The actual second page has no terms in negative first degree. -/
-  pageTwo_isZero_of_neg : ∀ (p q : ℤ), p < 0 →
-    IsZero ((sequence.page 2).X (p, q))
 
 end CategoryTheory.Functor.RightDerived.Grothendieck

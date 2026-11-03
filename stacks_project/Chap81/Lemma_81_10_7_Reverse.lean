@@ -20,23 +20,3 @@ open AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.QCoh.FormalGlueing.reverse :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : Y ⟶ X) (i : Z ⟶ X),
-    [IsClosedImmersion i] → [QuasiCompact f] → [QuasiSeparated f] →
-    [FinitePresentation i] →
-    AlgebraicGeometry.AlgebraicSpace.QCoh.FormalGlueing.category f i ⥤ QCoh X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.QCoh.FormalGlueing.unit :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : Y ⟶ X) (i : Z ⟶ X),
-    [IsClosedImmersion i] → [QuasiCompact f] → [QuasiSeparated f] →
-    [FinitePresentation i] →
-    𝟭 (QCoh X) ⟶ AlgebraicGeometry.AlgebraicSpace.QCoh.FormalGlueing.functor f i ⋙
-      AlgebraicGeometry.AlgebraicSpace.QCoh.FormalGlueing.reverse f i)
-
-#check (AlgebraicGeometry.AlgebraicSpace.QCoh.FormalGlueing.counit :
-  ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : Y ⟶ X) (i : Z ⟶ X),
-    [IsClosedImmersion i] → [QuasiCompact f] → [QuasiSeparated f] →
-    [FinitePresentation i] →
-    AlgebraicGeometry.AlgebraicSpace.QCoh.FormalGlueing.reverse f i ⋙
-      AlgebraicGeometry.AlgebraicSpace.QCoh.FormalGlueing.functor f i ⟶
-        𝟭 (AlgebraicGeometry.AlgebraicSpace.QCoh.FormalGlueing.category f i))

@@ -54,30 +54,4 @@ noncomputable def galoisHom (σ : L ≃ₐ[X.functionField] L) :
     (map X L).fromNormalization
     (galoisHom_factor X L σ)
 
-/-- The inertia subgroup at a point of the normalization consists of automorphisms fixing the
-point and acting trivially on its residue field. -/
-noncomputable def inertia (y : (map X L).normalization) :
-    Subgroup (L ≃ₐ[X.functionField] L) where
-  carrier :=
-    {σ | galoisHom X L σ y = y ∧
-      ∀ hy : galoisHom X L σ y = y,
-        (galoisHom X L σ).residueFieldMap y =
-          eqToHom (congrArg (Scheme.residueField (map X L).normalization) hy)}
-  one_mem' := sorry
-  mul_mem' := sorry
-  inv_mem' := sorry
-
-/-- Membership in the inertia subgroup is equivalent to fixed-point and residue-field conditions. -/
-theorem mem_inertia_iff (y : (map X L).normalization) (σ : L ≃ₐ[X.functionField] L) :
-    σ ∈ inertia X L y ↔
-      galoisHom X L σ y = y ∧
-        ∀ hy : galoisHom X L σ y = y,
-          (galoisHom X L σ).residueFieldMap y =
-            eqToHom (congrArg (Scheme.residueField (map X L).normalization) hy) := sorry
-
-/-- The inertia subgroup at a point is trivial exactly when every one of its elements is the
-identity automorphism. -/
-theorem inertia_eq_bot_iff (y : (map X L).normalization) :
-    inertia X L y = ⊥ ↔ ∀ σ : L ≃ₐ[X.functionField] L, σ ∈ inertia X L y → σ = 1 := sorry
-
 end AlgebraicGeometry.Scheme.FunctionFieldExtension

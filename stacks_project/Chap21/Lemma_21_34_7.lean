@@ -26,5 +26,4 @@ target. -/
 
 /- Lemma 21.34.7 (0A95): quasi-isomorphisms in both variables induce a quasi-isomorphism between
 internal-Hom complexes when both targets are K-injective. -/
-@[stacks 0A95 "quasi-isomorphism of internal-Hom complexes"] #check
-  @SheafOfModules.RingedSite.IHom.quasiIso_map
+

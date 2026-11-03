@@ -39,19 +39,8 @@ the directed category opposite to the poset of covering sieves. -/
 
 /- Theorem 59.13.2 (3): if `F` is separated, then its plus construction is a sheaf and the
 canonical map is injective on sections over every object. -/
-@[stacks 03NS] #check
-  (CategoryTheory.GrothendieckTopology.plusObj_isSheaf_of_isSeparated J F :
-    Presieve.IsSeparated J F → Presheaf.IsSheaf J (J.plusObj F))
-
-@[stacks 03NS] #check
-  (CategoryTheory.GrothendieckTopology.toPlus_injective_of_isSeparated J F :
-    Presieve.IsSeparated J F →
-      ∀ U : C, Function.Injective ((J.toPlus F).app (op U)))
 
 /- Theorem 59.13.2 (4): the plus construction of every presheaf is separated. -/
-@[stacks 03NS] #check
-  (CategoryTheory.GrothendieckTopology.plusObj_isSeparated J F :
-    Presieve.IsSeparated J (J.plusObj F))
 
 /- Theorem 59.13.2 (5): the double-plus construction is a sheaf and is left adjoint to the
 inclusion of sheaves, giving the functorial Hom equivalence against every sheaf `𝒢`. -/

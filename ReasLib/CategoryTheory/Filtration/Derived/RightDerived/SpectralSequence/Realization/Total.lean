@@ -28,39 +28,7 @@ namespace CategoryTheory.FilteredComplex.RightDerived.SpectralSequence.Realizati
 variable {A : Type uA} [Category.{vA} A] [Abelian A] [HasDerivedCategory.{wA} A]
 variable {B : Type uB} [Category.{vB} B] [Abelian B] [HasDerivedCategory.{wB} B]
 
-/-- The total category of filtered complexes equipped with unbounded right-derived
-spectral-sequence realizations. -/
-@[stacks 0BKK "total category of unbounded right-derived realizations"]
-abbrev Total
-    (F : A ⥤ B) [F.Additive] [F.PreservesMonomorphisms]
-    [Functor.RightDerived.KInjective.HasDerived F] :=
-  DisplayedCategory.Total (SpectralSequence.displayedCategory F)
-
 namespace Total
-
-/-- Forget a total unbounded right-derived realization to its source filtered complex. -/
-@[stacks 0BKK "base of a total unbounded right-derived realization"]
-abbrev forgetBase
-    (F : A ⥤ B) [F.Additive] [F.PreservesMonomorphisms]
-    [Functor.RightDerived.KInjective.HasDerived F] :
-    Realization.Total F ⥤ FilteredComplex A :=
-  DisplayedCategory.Total.forget (SpectralSequence.displayedCategory F)
-
-/-- The base of a total unbounded right-derived realization is its stored filtered complex. -/
-@[simp, stacks 0BKK "base of a total unbounded right-derived realization"]
-theorem forgetBase_obj
-    (F : A ⥤ B) [F.Additive] [F.PreservesMonomorphisms]
-    [Functor.RightDerived.KInjective.HasDerived F]
-    (S : Realization.Total F) :
-    (forgetBase F).obj S = S.base := sorry
-
-/-- The base map of a total unbounded right-derived realization morphism is its stored map. -/
-@[simp, stacks 0BKK "base map of a total unbounded right-derived realization"]
-theorem forgetBase_map
-    (F : A ⥤ B) [F.Additive] [F.PreservesMonomorphisms]
-    [Functor.RightDerived.KInjective.HasDerived F]
-    {S T : Realization.Total F} (m : S ⟶ T) :
-    (forgetBase F).map m = m.base := sorry
 
 end Total
 

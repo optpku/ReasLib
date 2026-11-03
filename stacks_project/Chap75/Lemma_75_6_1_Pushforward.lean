@@ -35,10 +35,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
-/-- Ambient derived pushforward `Rf_*`, restricted to complexes with quasi-coherent
-cohomology. -/
-noncomputable abbrev pushforward (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f] :
-    DerivedQCoh X ⥤ DerivedQCoh Y :=
-  pushforwardCohomologyIn f
-
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

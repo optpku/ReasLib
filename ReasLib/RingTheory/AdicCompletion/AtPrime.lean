@@ -36,51 +36,16 @@ abbrev CompletedLocalRing {R : Type u} [CommRing R] (p : PrimeSpectrum R) : Type
 
 notation:max "R̂[" p "]" => PrimeSpectrum.CompletedLocalRing p
 
-/-- Equality of bundled primes gives the ideal equality needed for the local
-map between their localizations. -/
-theorem comap_asIdeal_eq {R : Type u} {S : Type v} [CommRing R] [CommRing S]
-    [Algebra R S] (p : PrimeSpectrum R) (q : PrimeSpectrum S)
-    (hq : PrimeSpectrum.comap (algebraMap R S) q = p) :
-    p.asIdeal = Ideal.comap (algebraMap R S) q.asIdeal := sorry
-
-/-- The canonical map on completed local rings induced by a ring map and a
-prime of the target lying over the chosen source prime. -/
-@[stacks 0CAR "map on completed local rings at primes"]
-noncomputable abbrev completedLocalMap
-    {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
-    (p : PrimeSpectrum R) (q : PrimeSpectrum S)
-    (hq : PrimeSpectrum.comap (algebraMap R S) q = p) :
-    CompletedLocalRing p →+* CompletedLocalRing q :=
-  AdicCompletion.mapLocal
-    (Localization.localRingHom p.asIdeal q.asIdeal (algebraMap R S)
-      (comap_asIdeal_eq p q hq))
-
 end PrimeSpectrum
 
 namespace RingHom
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
-/-- The map on completed local rings induced by an explicit ring homomorphism and a target
-prime. This is the map-first adapter to `PrimeSpectrum.completedLocalMap`. -/
-@[stacks 0CAR "map-first completed local map"]
-noncomputable abbrev completedLocalMap (f : R →+* S) (q : PrimeSpectrum S) :
-    PrimeSpectrum.CompletedLocalRing (PrimeSpectrum.comap f q) →+*
-      PrimeSpectrum.CompletedLocalRing q :=
-  AdicCompletion.mapLocal
-    (Localization.localRingHom (PrimeSpectrum.comap f q).asIdeal q.asIdeal f rfl)
-
 end RingHom
 
 namespace AdicCompletion
 
 variable {R : Type u} [CommRing R]
-
-/-- An element outside a prime maps to a unit in the completion of the local ring
-at that prime. -/
-@[stacks 0CAR "unit in a completed local ring"]
-theorem algebraMap_isUnit_atPrime_of_notMem (p : Ideal R) [p.IsPrime] {r : R} (hr : r ∉ p) :
-    IsUnit (algebraMap R
-      (AdicCompletion (maximalIdeal (Localization.AtPrime p)) (Localization.AtPrime p)) r) := sorry
 
 end AdicCompletion

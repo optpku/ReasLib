@@ -31,18 +31,4 @@ universe u
 
 namespace AlgebraicGeometry.Groupoids.Hom
 
-/-- A morphism of set-valued presheaves over a scheme that is representable by
-algebraic spaces has a base-change-stable, fppf-target-local morphism property
-if and only if its canonical associated morphism of categories fibred in
-groupoids has that property. -/
-@[stacks 045A]
-theorem has_iff_ofPresheaf {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type u}
-    (P : MorphismProperty (AlgebraicSpace S))
-    [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget (AlgebraicSpace.fppfPrecoverage S)]
-    {a : F ⟶ G} (ha : AlgebraicSpace.representableByAlgebraicSpaces a) :
-    ha.has P ↔
-      has P ((Sets.toGroupoids (Over S)).map ((Sets.ofPresheaf (Over S)).map a)) :=
-  sorry
-
 end AlgebraicGeometry.Groupoids.Hom

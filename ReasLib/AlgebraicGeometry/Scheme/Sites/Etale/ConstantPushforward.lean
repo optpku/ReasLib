@@ -22,28 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- On an integral normal scheme, the small-étale direct image of the constant
-sheaf on `E` along the inclusion of the function-field generic point is
-isomorphic to the constant sheaf on `E`. -/
-theorem pushforward_constantSheaf_genericPoint {X : Scheme.{u}} [IsIntegral X]
-    (hX : X.isNormal) (E : Type u)
-    [HasWeakSheafify X.smallEtaleTopology (Type u)]
-    [HasWeakSheafify (Spec X.functionField).smallEtaleTopology (Type u)] :
-    Nonempty
-      ((smallEtaleDirectImage (X.fromSpecStalk (genericPoint X))).obj
-          ((constantSheaf (Spec X.functionField).smallEtaleTopology (Type u)).obj E) ≅
-        (constantSheaf X.smallEtaleTopology (Type u)).obj E) := sorry
-
-/-- On an integral normal scheme, the small-étale direct image of the constant
-sheaf on `E` along the inclusion of a nonempty open subscheme is isomorphic to
-the constant sheaf on `E`. -/
-theorem pushforward_constantSheaf_opensι {X : Scheme.{u}} [IsIntegral X]
-    (hX : X.isNormal) (U : X.Opens) [Nonempty U] (E : Type u)
-    [HasWeakSheafify X.smallEtaleTopology (Type u)]
-    [HasWeakSheafify U.toScheme.smallEtaleTopology (Type u)] :
-    Nonempty
-      ((smallEtaleDirectImage U.ι).obj
-          ((constantSheaf U.toScheme.smallEtaleTopology (Type u)).obj E) ≅
-        (constantSheaf X.smallEtaleTopology (Type u)).obj E) := sorry
-
 end AlgebraicGeometry.Scheme

@@ -27,21 +27,4 @@ attribute [local reducible] Scheme.Opens.toScheme
 finite open cover `W` of `X`, the pro-object presented by `K` is isomorphic to that of a
 Deligne system for `j` if and only if this holds after restriction to every `W i`, with
 respect to the restricted open immersion `j ∣_ W i`. -/
-@[stacks 0G4T] #check
-  (@AlgebraicGeometry.Scheme.ModuleDerived.exists_proIso_deligne_iff_restrict :
-    ∀ {X U : Scheme.{v}} {j : U ⟶ X} [IsNoetherian X] [IsNoetherian U]
-      [IsOpenImmersion j]
-      (K : PNatInverseSystem Dᵇ[SheafOfModules.isCoherent X.ringCatSheaf])
-      {r : ℕ} (W : Fin r → X.Opens) (hW : TopologicalSpace.IsOpenCover W),
-      (∃ S : DeligneSystem j,
-        Nonempty (boundedProObject K ≅ S.proObject)) ↔
-        ∀ i : Fin r,
-          ∃ S : DeligneSystem
-            (j ∣_ W i : U.restrict (j ⁻¹ᵁ W i).isOpenEmbedding ⟶
-              X.restrict (W i).isOpenEmbedding),
-          Nonempty
-            ((@Pro.lim (DerivedCategory (X.restrict (W i).isOpenEmbedding).Modules) _
-                (OrderDual ℕ+) _ _ _ _).obj
-                  (K ⋙ ambient (SheafOfModules.isCoherent X.ringCatSheaf) ⋙
-                    RingedSpace.modulePullbackDerived (W i).ι.toShHom) ≅
-              S.proObject))
+

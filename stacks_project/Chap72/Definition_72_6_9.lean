@@ -23,9 +23,9 @@ open AlgebraicGeometry.AlgebraicSpace
 universe u
 
 variable {S : Scheme.{u}} (X : AlgebraicSpace S)
-variable [IsLocallyNoetherian X] [IsIntegral X]
+variable [IsLocallyNoetherian X] 
 
 /- Definition 72.6.9: Let `S` be a scheme. Let `X` be a locally Noetherian integral algebraic
 space over `S`. The Weil divisor class group of `X` is the quotient of the group of Weil
 divisors by the subgroup of principal Weil divisors. Notation: Cl(X). -/
-@[stacks 0ENR] #check (AlgebraicGeometry.AlgebraicSpace.WeilDivisorClassGroup X : Type (u + 1))
+

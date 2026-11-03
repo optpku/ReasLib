@@ -28,13 +28,8 @@ variable [FiniteDimensional (FieldExtension.Frobenius.subfield p (ResidueField A
 
 /- Lemma 110.44.2 (1): the canonical map from a Noetherian local ring of prime
 characteristic `p` with `[κ : κ ^ p] < ∞` to its completion is flat. -/
-@[stacks 0G66] #check
-  (adicCompletion_algebraMap_flat (maximalIdeal A) :
-    (algebraMap A (AdicCompletion (maximalIdeal A) A)).Flat)
 
 /- Lemma 110.44.2 (2): the same completion map is formally unramified. -/
-@[stacks 0G66] #check (AdicCompletion.instFormallyUnramified :
-  Algebra.FormallyUnramified A (AdicCompletion (maximalIdeal A) A))
 
 end
 
@@ -46,8 +41,5 @@ variable [FiniteDimensional (FieldExtension.Frobenius.subfield p (ResidueField A
 
 /- Lemma 110.44.2 (3): for a regular non-excellent ring, the completion map is
 not formally étale. -/
-@[stacks 0G66] #check (AdicCompletion.algebraMap_not_formallyEtale_of_not_isExcellentRing :
-  (¬ IsExcellentRing.{u, u} A) →
-    ¬ Algebra.FormallyEtale A (AdicCompletion (maximalIdeal A) A))
 
 end

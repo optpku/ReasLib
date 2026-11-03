@@ -50,7 +50,5 @@ pullback/pushforward adjunction `Lf^* ⊣ Rf_*`, the relative cup product of Rem
 compatible with the braidings on source and target, provided the pullback-tensor comparison
 intertwines those braidings. -/
 @[stacks 0FP5] #check @CategoryTheory.Adjunction.relativeDerivedCupProduct
-#check @CategoryTheory.Adjunction.relativeDerivedCupProduct_spec
-#check @CategoryTheory.relativeDerivedCupProduct_commutative_commSq
 
 end AlgebraicGeometry.RingedSpace

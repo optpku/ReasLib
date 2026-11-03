@@ -19,9 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.InvertibleQuotient
 
-/-- Module pullback of algebraic spaces preserves zero morphisms. -/
-instance preservesZeroMorphisms_modulesPullback {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    (Modules.pullback f).PreservesZeroMorphisms := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.InvertibleQuotient

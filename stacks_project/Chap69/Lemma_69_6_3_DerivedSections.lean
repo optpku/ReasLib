@@ -41,10 +41,3 @@ universe u
     [Preadditive (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})],
     (globalSections X).Additive)
 
-#check (AlgebraicGeometry.AlgebraicSpace.globalSections_isomorphic_gamma :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [HasWeakSheafify (smallEtaleTopology X) AddCommGrpCat.{u + 1}]
-    [HasGlobalSectionsFunctor (smallEtaleTopology X) AddCommGrpCat.{u + 1}]
-    [Preadditive (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})],
-    IsIsomorphic (globalSections X) (Sheaf.Γ (smallEtaleTopology X) AddCommGrpCat.{u + 1}))
-

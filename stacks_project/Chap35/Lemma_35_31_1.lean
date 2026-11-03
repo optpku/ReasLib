@@ -15,9 +15,4 @@ universe u
 
 /- Lemma 35.31.1: étaleness of scheme morphisms is local on the source for the
 étale precoverage. -/
-@[stacks 036W] #check
-  (AlgebraicGeometry.Etale.isLocalAtSourceEtale :
-    CategoryTheory.MorphismProperty.IsLocalAtSource
-      (@AlgebraicGeometry.Etale :
-        CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.etalePrecoverage)
+

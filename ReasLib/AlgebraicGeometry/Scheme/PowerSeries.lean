@@ -46,15 +46,6 @@ def constantAbelianScheme {k : Type u} [Field k] (A0 : SchemeOverField k) [GrpOb
   GroupScheme.baseChange (Grp.mk A0)
     (Spec.map (CommRingCat.ofHom (algebraMap k (PowerSeries k))))
 
-/-- The underlying object of `constantAbelianScheme A0` is the pullback of `A0`
-along `Spec(k⟦t⟧) ⟶ Spec k`. -/
-theorem constantAbelianScheme_X {k : Type u} [Field k]
-    (A0 : SchemeOverField k) [GrpObj A0] :
-    (constantAbelianScheme A0).X =
-      (Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap k (PowerSeries k))))).obj A0 :=
-  GroupScheme.baseChange_X (Grp.mk A0)
-    (Spec.map (CommRingCat.ofHom (algebraMap k (PowerSeries k))))
-
 /-- The special fibre of a scheme over `Spec(k⟦t⟧)`, obtained by pullback along
 `Spec k ⟶ Spec(k⟦t⟧)` induced by the constant-coefficient map. -/
 def specialFiber {k : Type u} [Field k] (X : Over (specPowerSeries k)) :

@@ -20,11 +20,4 @@ universe u
 scheme `S` is quasi-compact if the equivalent conditions of Lemma 87.17.3 hold,
 equivalently if `mapReduction f` is a quasi-compact morphism of algebraic
 spaces. -/
-@[stacks 0AJC] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.ReductionData.QuasiCompact :
-    ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-      [FormalAlgebraicSpace.IsFormalAlgebraicSpace X]
-      [FormalAlgebraicSpace.IsFormalAlgebraicSpace Y]
-      (RX : FormalAlgebraicSpace.ReductionData X)
-      (RY : FormalAlgebraicSpace.ReductionData Y) (f : X ⟶ Y), Prop)
 

@@ -16,10 +16,4 @@ universe u
 
 namespace AlgebraicGeometry.LocallyOfType
 
-/-- Perfectness of scheme morphisms is local on the target for the fpqc precoverage. -/
-instance isPerfectRingMap_isLocalAtTargetFpqc :
-    CategoryTheory.MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.LocallyOfType.{u} RingHom.IsPerfectRingMap)
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.LocallyOfType

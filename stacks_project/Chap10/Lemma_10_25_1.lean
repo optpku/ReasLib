@@ -20,12 +20,6 @@ minimal-prime-localization API in `ReasLib.RingTheory.Ideal.MinimalPrime.Localiz
 -/
 
 /- (1) -/
-@[stacks 00EU]
-#check @IsMinimalPrime.krullDimLE_zero_localizationAtPrime
-#check @IsMinimalPrime.isNilpotent_iff_mem_maximalIdeal_localizationAtPrime
-#check @minimalPrimes.isNilpotent_of_mem_maximalIdeal_localizationAtPrime
 
 /- (2) -/
-@[stacks 00EU]
-#check @IsMinimalPrime.isField_localizationAtPrime
-#check @minimalPrimes.isField_localizationAtPrime
+

@@ -32,16 +32,10 @@ variable [@CompleteSpace A (IsTopologicalAddGroup.rightUniformSpace A)]
 be a finitely generated ideal such that the closure of `I ^ n` is open for all
 `n ≥ 0` and these closures form a fundamental system of open ideals. Then `A`
 is adic. -/
-@[stacks 0GXG] #check (TopologicalRing.Ideal.IsWeaklyAdic.isAdicRing :
-    ∀ {I : Ideal A}, I.FG → TopologicalRing.Ideal.IsWeaklyAdic I →
-      TopologicalRing.IsAdicRing A)
 
 /- Lemma 87.7.3 (2): Let `A` be a complete linearly topologized ring. Let `I`
 be a finitely generated ideal such that the closure of `I ^ n` is open for all
 `n ≥ 0` and these closures form a fundamental system of open ideals. Then `A`
 has a finitely generated ideal of definition. -/
-@[stacks 0GXG] #check (TopologicalRing.Ideal.IsWeaklyAdic.exists_fg_isIdealOfDefinition :
-    ∀ {I : Ideal A}, I.FG → TopologicalRing.Ideal.IsWeaklyAdic I →
-      ∃ J : Ideal A, J.FG ∧ TopologicalRing.Ideal.IsIdealOfDefinition J)
 
 end TopologicalRing.Ideal.IsWeaklyAdic

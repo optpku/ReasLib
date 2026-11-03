@@ -45,13 +45,6 @@ noncomputable def cotangentDimensionAt (X : SchemeOverField k) (x : X.left) : â„
   @Module.finrank k (IsLocalRing.CotangentSpace (X.left.presheaf.stalk x)) _ _
     (cotangentSpaceModuleAt X x)
 
-/-- At a closed point of a locally algebraic scheme over an algebraically closed field, the
-intrinsic embedding dimension equals the base-field dimension of the local cotangent space. -/
-theorem embeddingDimensionAt_eq_cotangentDimensionAt_of_closedPoint
-    [IsAlgClosed k] (X : SchemeOverField k) [LocallyAlgebraic X]
-    (x : X.left) (hx : IsClosed {x}) :
-    Scheme.embeddingDimensionAt x = cotangentDimensionAt X x := sorry
-
 end
 
 end AlgebraicGeometry.SchemeOverField

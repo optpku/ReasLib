@@ -17,5 +17,3 @@ import StacksCheckRecall
 
 @[expose] public section
 
-@[stacks 00QQ "faithfully flat descent of finite presentation"]
-#check @Algebra.FinitePresentation.iff_tensorProduct_of_faithfullyFlat

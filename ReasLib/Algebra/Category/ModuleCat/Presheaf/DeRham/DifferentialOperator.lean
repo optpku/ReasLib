@@ -29,10 +29,4 @@ namespace PresheafOfModules.DeRham
 variable {C : Type u} [Category.{v} C]
 variable {O₁ O₂ : Cᵒᵖ ⥤ CommRingCat.{max u v}}
 
-/-- Every differential in the relative de Rham complex of commutative-ring
-presheaves is a differential operator of order at most one. -/
-@[stacks 0G3Y "presheaf de Rham differentials are first order"]
-theorem d_isOrderOne (φ : O₁ ⟶ O₂) (p : ℕ) :
-    PresheafOfModules.IsDifferentialOperatorOfOrder φ (d φ p) 1 := sorry
-
 end PresheafOfModules.DeRham

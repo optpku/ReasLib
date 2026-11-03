@@ -33,16 +33,8 @@ variable
 
 /- 4.34.2.3 (1): an invertibly commuting square in `Cat/C` induces a map on relative
 inertia. -/
-@[stacks 04Z4 "(1)"]
-#check (RelativeInertia.map :
-  {F₁ : S₁ ⥤ᵇ S₁'} → {F₂ : S₂ ⥤ᵇ S₂'} →
-    (G : S₁ ⥤ᵇ S₂) → (G' : S₁' ⥤ᵇ S₂') →
-      (comm : F₁ ⋙ G' ≅ G ⋙ F₂) →
-        relativeInertia F₁ ⥤ᵇ relativeInertia F₂)
 
 /- 4.34.2.3 (2): a morphism in `Cat/C` induces a map on absolute inertia. -/
-@[stacks 04Z4 "(2)"]
-#check (Inertia.map : (G : S₁ ⥤ᵇ S₂) → inertia S₁ ⥤ᵇ inertia S₂)
 
 end BasedCategory
 end CategoryTheory

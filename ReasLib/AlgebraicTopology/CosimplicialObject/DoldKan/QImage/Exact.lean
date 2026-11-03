@@ -30,10 +30,4 @@ namespace CategoryTheory.CosimplicialObject.DoldKan.degenerate.normalized
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
-/-- The canonical normalized image-quotient functor, bundled as an exact functor. -/
-@[stacks 019I "bundled exact canonical normalized image quotient"]
-noncomputable def exactFunctor :
-    CosimplicialObject A ⥤ₑ CochainComplex A ℕ :=
-  ExactFunctor.of (functor (A := A))
-
 end CategoryTheory.CosimplicialObject.DoldKan.degenerate.normalized

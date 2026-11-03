@@ -26,10 +26,5 @@ universe u v
 
 variable (A : Type u) [CommRing A]
 variable (B : Type v) [CommRing B] [Algebra A B]
-variable (d : ℕ) [HasWeakDimensionLE A d]
+variable (d : ℕ) 
 
-/-- Lemma 15.105.4 (092E): weak dimension does not increase along a weakly etale ring map. -/
-@[stacks 092E "weak dimension under weakly etale maps"]
-theorem hasWeakDimensionLE_of_isWeaklyEtale
-    (hAB : Algebra.WeaklyEtale A B) :
-    HasWeakDimensionLE B d := sorry

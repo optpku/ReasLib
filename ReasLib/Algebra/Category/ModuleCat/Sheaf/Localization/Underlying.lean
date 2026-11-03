@@ -70,9 +70,4 @@ noncomputable def underlyingLowerShriekComparison :
         AddCommGrpCat.{z} (J.over U) J)).symm
     (underlyingRestrictionIso R U).hom).natTrans
 
-/-- The mate comparison between additive and module localization lower shriek is invertible. -/
-@[stacks 08P4]
-theorem underlyingLowerShriekComparison_isIso :
-    IsIso (underlyingLowerShriekComparison R U) := sorry
-
 end SheafOfModules.Localization

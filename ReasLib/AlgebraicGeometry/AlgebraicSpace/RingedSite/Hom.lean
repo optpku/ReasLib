@@ -55,40 +55,8 @@ open MorphismProperty
 
 variable {S : Scheme.{u}}
 
-/-- Injective resolutions exist for module sheaves on the small étale site. -/
-instance modules_hasInjectiveResolutions (X : AlgebraicSpace S) :
-    HasInjectiveResolutions (Modules X) := sorry
-
-/-- The type-valued sheaf underlying the structure module `𝒪_X` compares with the
-underlying structure sheaf of the small étale ringed site. -/
-def unitUnderlyingIso (X : AlgebraicSpace S) :
-    (Sheaf.InternalModule.ToInternal.underlying (structureSheaf X)).obj
-      (SheafOfModules.unit (structureSheaf X)) ≅
-      RingedSite.Hom.underlyingStructureSheaf (ringedSite X) :=
-  Iso.refl _
-
 namespace Modules
 
-/-- The canonical morphism `𝒪_Y ⟶ f_* 𝒪_X` of `𝒪_Y`-modules associated to a
-morphism of algebraic spaces. -/
-def unitToPushforwardObjUnit {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    SheafOfModules.unit (structureSheaf Y) ⟶
-      (ringedToposHom f).modulePushforward.obj (SheafOfModules.unit (structureSheaf X)) :=
-  Sheaf.InternalModule.homOfUnderlying (structureSheaf Y)
-    ((unitUnderlyingIso Y).hom ≫
-      (ringedToposHom f).underlyingDirectImageMap ≫
-      (ringedToposHom f).toTopos.pushforward.map (unitUnderlyingIso X).inv ≫
-      (RingedSite.ToposHom.ModulePushforward.forgetIso (ringedToposHom f)).inv.app
-        (SheafOfModules.unit (structureSheaf X)))
-    sorry sorry
-
 end Modules
-
-/-- The first higher direct image `R¹ f_* 𝒪_X` of the structure sheaf. -/
-def higherDirectImageOne {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    Modules Y :=
-  (@Functor.rightDerived _ _ _ _ _ _ _ (ringedToposHom f).modulePushforward
-      (RingedSite.ToposHom.modulePushforward_additive (ringedToposHom f)) 1).obj
-    (SheafOfModules.unit (structureSheaf X))
 
 end AlgebraicGeometry.AlgebraicSpace

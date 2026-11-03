@@ -20,11 +20,7 @@ variable {X Y : C} [HasLeftDual Y]
 
 /- Lemma 12.17.3: a retract of a left-dualizable object is left dualizable.  The existence
 statement keeps the noncanonical idempotent splitting out of typeclass inference. -/
-@[stacks 0FFU] #check
-  (Retract.existsHasLeftDual : Retract X Y → Nonempty (HasLeftDual X))
 
 /- An explicit splitting of the mate projector gives concrete pairing and left-dual data. -/
-#check Retract.LeftDualSplit.exactPairing
-#check Retract.LeftDualSplit.hasLeftDual
 
 end CategoryTheory

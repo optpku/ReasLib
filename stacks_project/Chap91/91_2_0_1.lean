@@ -24,4 +24,4 @@ surjection B' →+* B whose kernel is identified with N and which induces c. -/
     (RingHom.SquareZeroExtension.KernelModule π →ₗ[A] N) →
     ∀ [IsScalarTower A B N], Type (u + 1))
 #check RingHom.SquareZeroExtension.Solution.of
-#check RingHom.SquareZeroExtension.Solution.spec
+

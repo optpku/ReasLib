@@ -29,13 +29,4 @@ namespace CategoryTheory.MorphismProperty
 
 variable {C : Type u} [Category.{v} C]
 
-/-- For a countable inverse tower whose transition maps lie in `T.rlp`, every limit projection
-also lies in `T.rlp`. -/
-@[stacks 08NQ "right lifting properties of inverse-sequence projections"]
-theorem rlp.limitProjection (T : MorphismProperty C)
-    {X : ℕ → C} (f : ∀ n : ℕ, X (n + 1) ⟶ X n)
-    (i : ℕ) [HasLimit (Functor.ofOpSequence f)]
-    (hf : ∀ n : ℕ, T.rlp (f n)) :
-    T.rlp (limit.π (Functor.ofOpSequence f) (Opposite.op i)) := sorry
-
 end CategoryTheory.MorphismProperty

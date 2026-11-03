@@ -48,49 +48,6 @@ noncomputable abbrev map
     ((Category.comp_id _).trans (Category.id_comp _).symm)
     ((Category.comp_id _).trans hg.symm)
 
-/-- The composite of two endomorphisms of `Spec K` lying over `Spec k` again lies over `Spec k`. -/
-theorem specMap_comp
-    (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (g₁ g₂ : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of K))
-    (hg₁ : g₁ ≫ FieldExtension.specMap k K = FieldExtension.specMap k K)
-    (hg₂ : g₂ ≫ FieldExtension.specMap k K = FieldExtension.specMap k K) :
-    (g₁ ≫ g₂) ≫ FieldExtension.specMap k K = FieldExtension.specMap k K := sorry
-
-/-- The lifted identity endomorphism is the identity on the field-extension base change. -/
-theorem map_id
-    (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) :
-    map (k := k) (K := K) f (𝟙 (Spec (CommRingCat.of K)))
-        (Category.id_comp _) = 𝟙 _ := sorry
-
-/-- Lifting endomorphisms over the base preserves composition. -/
-theorem map_comp
-    (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    (g₁ g₂ : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of K))
-    (hg₁ : g₁ ≫ FieldExtension.specMap k K = FieldExtension.specMap k K)
-    (hg₂ : g₂ ≫ FieldExtension.specMap k K = FieldExtension.specMap k K) :
-    map f g₁ hg₁ ≫ map f g₂ hg₂ =
-      map f (g₁ ≫ g₂) (specMap_comp k K g₁ g₂ hg₁ hg₂) := sorry
-
-/-- The lifted endomorphism commutes with the projection to the source scheme. -/
-theorem map_toSource
-    (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    (g : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of K))
-    (hg : g ≫ FieldExtension.specMap k K = FieldExtension.specMap k K) :
-    map f g hg ≫ FieldExtension.toSource k K f =
-      FieldExtension.toSource k K f := sorry
-
-/-- The lifted endomorphism commutes with the projection to the extension base. -/
-theorem map_toBase
-    (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    (g : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of K))
-    (hg : g ≫ FieldExtension.specMap k K = FieldExtension.specMap k K) :
-    map f g hg ≫ FieldExtension.toBase k K f =
-      FieldExtension.toBase k K f ≫ g := sorry
-
 end FieldExtension.Equivariance
 
 end AlgebraicGeometry

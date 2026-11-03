@@ -26,17 +26,4 @@ universe u v
 
 namespace IsLocalRing.ResidueField
 
-/-- Lemma 10.159.2: every separable algebraic extension of a residue field is
-realized by the residue field of a local ind-etale algebra. -/
-@[stacks 09E0 "ind-etale local extension realizing a residue field"]
-theorem exists_indEtale_localExtension
-    {R : Type u} [CommRing R] [IsLocalRing R]
-    (K : Type v) [Field K] [Algebra (IsLocalRing.ResidueField R) K]
-    [Algebra.IsSeparable (IsLocalRing.ResidueField R) K]
-    [Algebra.IsAlgebraic (IsLocalRing.ResidueField R) K] :
-    ∃ (R' : Type (max u v)) (_ : CommRing R') (_ : IsLocalRing R') (_ : Algebra R R')
-      (_ : IsLocalHom (algebraMap R R'))
-      (_ : IsLocalRing.ResidueField R' ≃ₐ[IsLocalRing.ResidueField R] K),
-      (algebraMap R R').IndEtale := sorry
-
 end IsLocalRing.ResidueField

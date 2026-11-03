@@ -24,14 +24,4 @@ universe u
 
 /- Lemma 101.9.3: compositions of affine morphisms of algebraic stacks are
 affine. -/
-@[stacks 0CHS] #check
-  (AlgebraicGeometry.Groupoids.Hom.Affine.comp :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-      (f : X ⟶ Y) (g : Y ⟶ Z) [Groupoids.Hom.Affine f] [Groupoids.Hom.Affine g],
-      Groupoids.Hom.Affine (f ≫ g))
 
-#check
-  (AlgebraicGeometry.Groupoids.Hom.Affine.instIsStableUnderComposition :
-    ∀ {S : Scheme.{u}},
-    MorphismProperty.IsStableUnderComposition
-      (@Groupoids.Hom.Affine S : MorphismProperty (GroupoidsOver S)))

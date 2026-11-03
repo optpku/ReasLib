@@ -33,19 +33,4 @@ universe u
 
 namespace AlgebraicGeometry.Groupoids.Hom
 
-/-- If a property of algebraic-space morphisms is stable under base change and
-composition and fppf local on the target, the binary product of two 1-morphisms
-of groupoid fibrations representable by algebraic spaces having that property
-also has that property. -/
-theorem has.prod_map {S : Scheme.{u}} {X₁ X₂ Y₁ Y₂ : GroupoidsOver S}
-    (P : MorphismProperty (AlgebraicSpace S))
-    [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget (AlgebraicSpace.fppfPrecoverage S)]
-    [P.IsStableUnderComposition]
-    (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂)
-    (hf₁ : relativelyRepresentableByAlgebraicSpaces f₁)
-    (hf₂ : relativelyRepresentableByAlgebraicSpaces f₂)
-    (hf₁P : has P f₁) (hf₂P : has P f₂) : has P (prodMap f₁ f₂) :=
-  sorry
-
 end AlgebraicGeometry.Groupoids.Hom

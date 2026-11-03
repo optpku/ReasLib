@@ -24,11 +24,7 @@ field extension.
 -/
 
 /- Lemma 10.47.13 (Tag 037Q): geometric irreducibility over the relative separable closure. -/
-@[stacks 037Q]
-#check @AlgebraicGeometry.FieldExtension.GeometricallyIrreducible.of_separableClosure
 
 /- Lemma 10.47.13 (Tag 037Q): finite-dimensionality of the relative separable closure. -/
-@[stacks 037Q]
-#check @FieldExtension.SeparableClosure.finiteDimensional_of_essFiniteType
 
 end

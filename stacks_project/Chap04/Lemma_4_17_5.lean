@@ -24,7 +24,5 @@ variable (hlift : ∀ ⦃X Y : J⦄ (f : X ⟶ Y),
 
 /- Lemma 4.17.5: connected strict fibers together with lifts of all base morphisms imply
 finality. -/
-@[stacks 05US "finality from connected fibres and lifts of base morphisms"]
-#check (Functor.Final.of_connectedFibers_and_homLifts F hfiber hlift : F.Final)
 
 end CategoryTheory.Functor

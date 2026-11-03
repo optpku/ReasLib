@@ -28,14 +28,6 @@ namespace Over
 
 variable {C : Type u} [Category.{v} C]
 
-/-- A slice category has binary products whenever the ambient category has pullbacks. -/
-instance instHasBinaryProductsOfHasPullbacks [HasPullbacks C] (X : C) :
-    HasBinaryProducts (Over X) := sorry
-
-/-- A slice category has all finite products whenever the ambient category has pullbacks. -/
-instance instHasFiniteProductsOfHasPullbacks [HasPullbacks C] (X : C) :
-    HasFiniteProducts (Over X) := sorry
-
 end Over
 
 end CategoryTheory

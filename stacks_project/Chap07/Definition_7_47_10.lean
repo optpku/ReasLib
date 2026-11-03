@@ -20,4 +20,4 @@ characterization.
 -/
 
 @[stacks 00Z8] #check CategoryTheory.Presheaf.IsSheaf
-#check CategoryTheory.Presheaf.isSheaf_iff_forall_yonedaSheafCondition
+

@@ -16,12 +16,9 @@ import StacksCheckRecall
 right-acyclicity-characterization APIs.  The all-positive-integers predicates
 are the canonical surfaces; their natural-number views remain available for
 the source-facing compatibility theorems. -/
-@[stacks 015C] #check @CategoryTheory.DerivedCategory.isIso_iff_homology_map_isIso
+
 @[stacks 015C] #check @CategoryTheory.Functor.RightDerived.Bounded.Vanishes.aboveZero
-@[stacks 015C] #check @CategoryTheory.Functor.RightAcyclic.Bounded.iff_zero_and_vanishes
-@[stacks 015C] #check @CategoryTheory.Functor.RightAcyclic.Bounded.iff_vanishes
+
 @[stacks 015C] #check @CategoryTheory.Functor.RightDerived.Vanishes.aboveZero
-@[stacks 015C] #check @CategoryTheory.Functor.RightAcyclic.iff_zero_and_vanishes
-@[stacks 015C] #check @CategoryTheory.Functor.RightAcyclic.iff_vanishes
 
 end

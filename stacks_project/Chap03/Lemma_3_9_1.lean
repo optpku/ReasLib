@@ -20,6 +20,4 @@ open scoped Cardinal AlgebraicGeometry
 
 /- Lemma 3.9.1. For every cardinal `κ`, there exists a set `A` of schemes such that every
 scheme `S` with `size S ≤ κ` is isomorphic to some member of `A`. -/
-@[stacks 000I] #check (AlgebraicGeometry.Scheme.exists_small_of_size_le :
-  ∀ (κ : Cardinal.{u}), ∃ (A : Type u) (X : A → Scheme.{u}),
-    ∀ S : Scheme.{u}, S.size ≤ κ → ∃ a, Nonempty (X a ≅ S))
+

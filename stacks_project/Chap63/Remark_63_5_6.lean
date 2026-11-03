@@ -58,11 +58,6 @@ variable [HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))]
 /- Remark 63.5.6: For an étale morphism `j : U ⟶ X`, the trace of
 Example 63.5.5 on derived étale `Λ`-module sheaves equals the counit of
 `j_! ⊣ j⁻¹`. Section 59.66 already used the terminology "trace" for this counit. -/
-@[stacks 0GL4] #check
-  (AlgebraicGeometry.Scheme.Etale.fiberWeightTraceDerivedHom_eq_counit j Λ :
-    ∀ K : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)),
-      fiberWeightTraceDerivedHom j Λ K =
-        (lowerShriekModuleDerivedEtaleAdjunction j Λ).counit.app K)
 
 end AlgebraicGeometry.Scheme.Etale
 

@@ -10,4 +10,3 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.TorDimension.
 
 @[expose] public section
 
-#check AlgebraicGeometry.RingedSpace.hasTorAmplitudeIn_iff_opensRingedSiteHasTorAmplitudeIn

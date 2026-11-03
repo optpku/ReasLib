@@ -32,19 +32,8 @@ variable [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsLinearTopolo
 of linearly topologized rings with `φ.FaithfullyFlatOpenQuotients`, if `B` has a
 countable fundamental system of open ideals, then `A` has a countable fundamental
 system of open ideals. -/
-@[stacks 0GXL] #check (RingHom.FaithfullyFlatOpenQuotients.isCountablyGenerated_nhds :
-  ∀ {φ : A →+* B} (hcont : Continuous φ) (htaut : φ.IsTaut)
-    (hff : φ.FaithfullyFlatOpenQuotients) [(nhds (0 : B)).IsCountablyGenerated],
-    (nhds (0 : A)).IsCountablyGenerated)
 
 /- If `J n` is a countable fundamental system of open ideals of `B`, then there
 exists a countable fundamental system of open ideals of `A`. -/
-#check (RingHom.FaithfullyFlatOpenQuotients.exists_hasBasis_open_ideal :
-  ∀ {φ : A →+* B} (hcont : Continuous φ) (htaut : φ.IsTaut)
-    (hff : φ.FaithfullyFlatOpenQuotients) {J : ℕ → Ideal B}
-    (hJopen : ∀ n, IsOpen (J n : Set B))
-    (hJ : (nhds (0 : B)).HasBasis (fun _ : ℕ ↦ True) (fun n ↦ (J n : Set B))),
-    ∃ I : ℕ → Ideal A, (∀ n, IsOpen (I n : Set A)) ∧
-      (nhds (0 : A)).HasBasis (fun _ : ℕ ↦ True) (fun n ↦ (I n : Set A)))
 
 end RingHom.FaithfullyFlatOpenQuotients

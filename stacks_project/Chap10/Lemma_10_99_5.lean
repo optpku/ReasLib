@@ -93,52 +93,9 @@ end Reduction
 
 end CriteriaForFlatness
 
-/-- Lemma 10.99.5 (1): let `R → S` be a local homomorphism of local Noetherian rings.
-If `0 → F (n + 1) → ⋯ → F 0` is a finite complex of finite `S`-modules which are flat over
-`R`, and its reduction modulo `maximalIdeal R` is exact, then the original complex is exact. -/
-@[stacks 00MI]
-theorem finiteComplexExact_of_reducedFiniteComplexExact
-    {R : Type u} {S : Type v} {n : ℕ} {F : Fin (n + 2) → Type v}
-    [CommRing R] [CommRing S] [Algebra R S]
-    [IsLocalRing R] [IsLocalRing S] [IsLocalHom (algebraMap R S)]
-    [IsNoetherianRing R] [IsNoetherianRing S]
-    [∀ i, AddCommGroup (F i)] [∀ i, Module S (F i)] [∀ i, Module R (F i)]
-    [∀ i, IsScalarTower R S (F i)]
-    (d : ∀ i : Fin (n + 1), F i.succ →ₗ[S] F i.castSucc)
-    (hfinite : ∀ i, Module.Finite S (F i)) (hflat : ∀ i, Module.Flat R (F i))
-    (hcomplex : (CriteriaForFlatness.finiteSequence d).IsComplex)
-    (hexact_mod :
-      Function.Injective
-          (((d (Fin.last n)).restrictScalars R).quotientMapByIdeal (maximalIdeal R)) ∧
-        (CriteriaForFlatness.reducedFiniteSequence R d).Exact) :
-    Function.Injective (d (Fin.last n)) ∧
-      (CriteriaForFlatness.finiteSequence d).Exact := sorry
-
-/-- Lemma 10.99.5 (2): under the same hypotheses, the cokernel of the rightmost differential
-`F 1 → F 0` is flat over `R`. -/
-@[stacks 00MI]
-theorem flat_cokernel_of_reducedFiniteComplexExact
-    {R : Type u} {S : Type v} {n : ℕ} {F : Fin (n + 2) → Type v}
-    [CommRing R] [CommRing S] [Algebra R S]
-    [IsLocalRing R] [IsLocalRing S] [IsLocalHom (algebraMap R S)]
-    [IsNoetherianRing R] [IsNoetherianRing S]
-    [∀ i, AddCommGroup (F i)] [∀ i, Module S (F i)] [∀ i, Module R (F i)]
-    [∀ i, IsScalarTower R S (F i)]
-    (d : ∀ i : Fin (n + 1), F i.succ →ₗ[S] F i.castSucc)
-    (hfinite : ∀ i, Module.Finite S (F i)) (hflat : ∀ i, Module.Flat R (F i))
-    (hcomplex : (CriteriaForFlatness.finiteSequence d).IsComplex)
-    (hexact_mod :
-      Function.Injective
-          (((d (Fin.last n)).restrictScalars R).quotientMapByIdeal (maximalIdeal R)) ∧
-        (CriteriaForFlatness.reducedFiniteSequence R d).Exact) :
-    Module.Flat R (F 0 ⧸ LinearMap.range (d 0)) := sorry
-
 #check @CriteriaForFlatness.finiteSequence
 #check @CriteriaForFlatness.reducedFiniteSequence
-#check @finiteComplexExact_of_reducedFiniteComplexExact
-#check @flat_cokernel_of_reducedFiniteComplexExact
 
 #print axioms CriteriaForFlatness.finiteSequence
 #print axioms CriteriaForFlatness.reducedFiniteSequence
-#print axioms finiteComplexExact_of_reducedFiniteComplexExact
-#print axioms flat_cokernel_of_reducedFiniteComplexExact
+

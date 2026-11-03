@@ -21,8 +21,4 @@ universe u
 homeomorphism from `X'` onto its image; or (4) `X'` is quasi-compact and `i` induces such a
 homeomorphism. These four alternatives are equivalent to `IsEmbedding i` together with
 `QuasiCompact i ∨ CompactSpace X'`. Then the pullback of `L` along `i` is ample. -/
-@[stacks 0B3E] #check (AlgebraicGeometry.Scheme.Modules.IsAmple.pullback_of_isEmbedding :
-    ∀ {X X' : Scheme.{u}} {L : X.Modules} [AlgebraicGeometry.Scheme.Modules.Invertible L],
-      AlgebraicGeometry.Scheme.Modules.IsAmple L → ∀ (i : X' ⟶ X), IsEmbedding i →
-        (QuasiCompact i ∨ CompactSpace X') →
-          AlgebraicGeometry.Scheme.Modules.IsAmple ((Scheme.Modules.pullback i).obj L))
+

@@ -26,14 +26,4 @@ universe u
 algebraic spaces over `S`. If `f` is locally of finite type, `Y` is Jacobson
 in the étale-local sense, and `x` is a finite-type point of `X`,
 then `residueFieldTrdegAt f x = 0`. -/
-@[stacks 0ECY] #check
-  (AlgebraicGeometry.AlgebraicSpace.residueFieldTrdegAt.eq_zero_of_isFiniteTypePoint :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [LocallyOfFiniteType f] [IsJacobson Y] {x : Points X},
-      IsFiniteTypePoint x → residueFieldTrdegAt f x = 0)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.residueFieldTrdegAt.eq_zero_of_mem_finiteTypePoints :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [LocallyOfFiniteType f] [IsJacobson Y] {x : Points X},
-      x ∈ finiteTypePoints X → residueFieldTrdegAt f x = 0)

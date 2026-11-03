@@ -30,28 +30,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace Hom
 
-/-- A morphism `f : X ⟶ Y` has affine-space fibre of dimension `r` at `y` if
-the field-valued fibre `X_y` is isomorphic over `κ(y)` to affine `r`-space. -/
-def IsAffineSpaceFiber {S : Scheme.{u}} {X Y : AlgebraicSpace S} [IsDecent Y]
-    (f : X ⟶ Y) (r : ℕ) (y : Points Y) : Prop :=
-  Nonempty
-    (Over.mk (fieldFiberToSpec f (FieldValuedPoint.residuePoint y)) ≅
-      Over.mk
-        (AffineSpace.toBase (ULift.{u} (Fin r))
-          (ofOver (FieldValuedPoint.residuePoint y).overObj)))
-
-/-- Affine-space fibres are Over-isomorphisms to affine `r`-space over
-`Spec(κ(y))`. -/
-theorem isAffineSpaceFiber_iff {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsDecent Y] (f : X ⟶ Y) (r : ℕ) (y : Points Y) :
-    IsAffineSpaceFiber f r y ↔
-      Nonempty
-        (Over.mk (fieldFiberToSpec f (FieldValuedPoint.residuePoint y)) ≅
-          Over.mk
-            (AffineSpace.toBase (ULift.{u} (Fin r))
-              (ofOver (FieldValuedPoint.residuePoint y).overObj))) :=
-  Iff.rfl
-
 end Hom
 
 end AlgebraicGeometry.AlgebraicSpace

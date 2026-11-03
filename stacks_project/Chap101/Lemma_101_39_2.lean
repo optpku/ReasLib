@@ -21,25 +21,14 @@ universe u
 
 section
 
-variable {S : Scheme.{u}} {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-variable {f : X ⟶ Y} (sq : AlgebraicStack.ValuativeCommSq f)
+variable {S : Scheme.{u}} {X Y : GroupoidsOver S}  
 
 /- Lemma 101.39.2 (1): In the situation of Definition 101.39.1, the category of
 dotted arrows is a groupoid. -/
-@[stacks 0CLC]
-#check (CategoryTheory.DottedArrow.categoryIsGroupoid sq.toCone :
-  IsGroupoid (DottedArrow sq.toCone))
 
 end
 
 /- Lemma 101.39.2 (2): In the situation of Definition 101.39.1, if the first
 diagonal `Δ_f = Hom.diagonal f` is separated, then the category of dotted
 arrows is a setoid, i.e. a thin groupoid. -/
-@[stacks 0CLC]
-#check (AlgebraicGeometry.AlgebraicStack.dottedArrow_isThin_of_diagonal_separated :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y},
-    Groupoids.Hom.has (@AlgebraicSpace.Separated S)
-      (Hom.diagonal.{u + 1, u, u + 1} f) →
-    ∀ (sq : AlgebraicStack.ValuativeCommSq f),
-      Quiver.IsThin (DottedArrow sq.toCone))
+

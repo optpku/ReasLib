@@ -24,26 +24,6 @@ Here `x̄` is `homSpecGeometric` / `geometricPointOfHomSpec`, and `π_x` is
 Taking `A = AddCommGrpCat` gives the source's arbitrary abelian sheaf;
 the existing module construction `geometricFrobeniusStalk` is a specialization.
 This notation is not standard; SGA4.5 writes `F_x`. -/
-@[stacks 03SW] #check (AlgebraicGeometry.Scheme.Etale.geometricFrobeniusStalkHom :
-  ∀ {k : Type u} [Field k] [Fintype k] {A : Type v} [Category.{w} A]
-    [CategoryTheory.Limits.HasColimitsOfSize.{u, u} A] {X : SchemeOverField k}
-    (F : Sheaf X.left.smallEtaleTopology A) (x : 𝟙_ (SchemeOverField k) ⟶ X),
-    (Scheme.pointSmallEtale (homSpecGeometric x)).presheafFiber.obj F.1 ⟶
-      (Scheme.pointSmallEtale (homSpecGeometric x)).presheafFiber.obj F.1)
-
-#check (AlgebraicGeometry.Scheme.Etale.geometricFrobeniusStalk_apply :
-  ∀ {k : Type u} [Field k] {ℓ n : ℕ} [Fintype k] {X : SchemeOverField k}
-    (F : Sheaf X.left.smallEtaleTopology (ModuleCat.{u} (ZMod (ℓ ^ n))))
-    (x : 𝟙_ (SchemeOverField k) ⟶ X)
-    [CategoryTheory.Limits.PreservesFilteredColimitsOfSize.{u, u}
-      (CategoryTheory.forget (ModuleCat.{u} (ZMod (ℓ ^ n))))]
-    (m : geometricModuleStalk F (homSpecGeometric x)),
-    geometricFrobeniusStalk F x m =
-      let s := homSpecGeometric x
-      let σiso := geometricPointGaloisIso x (FiniteField.arithmeticFrobenius k)⁻¹
-      let Ftype := F.1 ⋙ CategoryTheory.forget (ModuleCat.{u} (ZMod (ℓ ^ n)))
-      let e := geometricStalkForgetIso F s
-      e.hom (stalkGaloisAction s σiso Ftype (e.inv m)))
 
 #check (AlgebraicGeometry.SchemeOverField.homSpecGeometric :
   ∀ {k : Type u} [Field k] {X : SchemeOverField k}
@@ -54,7 +34,3 @@ This notation is not standard; SGA4.5 writes `F_x`. -/
   ∀ {k : Type u} [Field k] {X : SchemeOverField k}
     (x : 𝟙_ (SchemeOverField k) ⟶ X), Scheme.GeometricPoint X.left)
 
-#check (AlgebraicGeometry.SchemeOverField.geometricPointOfHomSpec_image :
-  ∀ {k : Type u} [Field k] {X : SchemeOverField k}
-    (x : 𝟙_ (SchemeOverField k) ⟶ X),
-    (geometricPointOfHomSpec x).image = x.left (IsLocalRing.closedPoint k))

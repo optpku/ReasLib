@@ -48,9 +48,7 @@ abbrev RightDerived.Cochain.toDerived (F : A ⥤ B) [F.Additive] :
     CochainComplex A ℤ ⥤ DerivedCategory B :=
   Derived.Cochain.toDerived F
 
-
 end
-
 
 section
 
@@ -84,19 +82,6 @@ abbrev RightDerived.Cochain.unit
   (RightDerived.Cochain.toDerived F).totalRightDerivedUnit
     (DerivedCategory.Q : CochainComplex A ℤ ⥤ DerivedCategory A)
     (HomologicalComplex.quasiIso A (up ℤ))
-
-/-- The total right derived functor of the cochain-level functor induced by `F` satisfies the
-canonical right-derived universal property with respect to quasi-isomorphisms. -/
-@[stacks 05TH "cochain-level total right derived universal property"]
-noncomputable instance RightDerived.Cochain.isRightDerived
-    (F : A ⥤ B) [F.Additive]
-    [Functor.HasRightDerivedFunctor
-      (RightDerived.Cochain.toDerived F)
-      (HomologicalComplex.quasiIso A (up ℤ))] :
-    (RightDerived.Cochain.functor F).IsRightDerivedFunctor
-      (RightDerived.Cochain.unit F)
-      (HomologicalComplex.quasiIso A (up ℤ)) := sorry
-
 
 end
 

@@ -43,21 +43,4 @@ def locallyBoundedFiniteLocallyFreeRepresentative : ObjectProperty (ModuleDerive
 abbrev HasLocallyBoundedFiniteLocallyFreeRepresentative (M : ModuleDerived X) : Prop :=
   locallyBoundedFiniteLocallyFreeRepresentative M
 
-/-- The expanded characterization of a derived module admitting a locally bounded finite locally
-free representative. -/
-theorem hasLocallyBoundedFiniteLocallyFreeRepresentative_iff (M : ModuleDerived X) :
-    HasLocallyBoundedFiniteLocallyFreeRepresentative M ↔
-      ∃ P : CochainComplex X.Modules ℤ,
-        IsIsomorphic (DerivedCategory.Q.obj P) M ∧
-          CochainComplex.IsLocallyBoundedAbove P ∧
-          CochainComplex.IsLocallyBoundedBelow P ∧
-          ∀ i : ℤ,
-            (SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) :
-              ObjectProperty X.Modules) (P.X i) := sorry
-
-/-- Admitting a locally bounded finite locally free representative is invariant under
-isomorphisms of derived modules. -/
-instance locallyBoundedFiniteLocallyFreeRepresentative_isClosedUnderIsomorphisms :
-    (locallyBoundedFiniteLocallyFreeRepresentative (X := X)).IsClosedUnderIsomorphisms := sorry
-
 end AlgebraicGeometry.RingedSpace.ModuleDerived

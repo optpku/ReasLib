@@ -30,17 +30,4 @@ variable
 
 include h_noetherian h_finite h_regular h_etale
 
-/-- The affine ideal-sheaf datum of the generalized trace different agrees with
-the ideal-sheaf datum associated to the ideal-valued Dedekind different. -/
-theorem traceDifferentIdealSheaf_eq_dedekindDifferent
-    (h_one : (1 : B ⊗[A] FractionRing A) ∈
-      Submodule.dedekindComplementary A (FractionRing A) B
-        (B ⊗[A] FractionRing A)) :
-    Scheme.idealSheafDataOfIdealOnSpec
-        (Module.annihilator B
-          (Module.Dual A B ⧸ Submodule.span B
-            {dedekindComparison A B ⟨1, h_one⟩})) =
-      Scheme.idealSheafDataOfIdealOnSpec
-        (dedekindDifferentIdeal A B) := sorry
-
 end Algebra.RelativeDualizingModule

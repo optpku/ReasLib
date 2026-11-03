@@ -37,16 +37,6 @@ def IsCoeffaceable (F : A ⥤ B) : Prop :=
 
 namespace IsCoeffaceable
 
-/-- A functor is coeffaceable if it vanishes on an object property from which every object admits
-an epimorphic cover. -/
-theorem of_vanishesOn {F : A ⥤ B} {P : ObjectProperty A} [P.HasEpiCover]
-    (hP : ∀ ⦃Y : A⦄, P Y → IsZero (F.obj Y)) :
-    F.IsCoeffaceable := sorry
-
-/-- Naturally isomorphic functors are simultaneously coeffaceable. -/
-theorem iff_of_iso {F G : A ⥤ B} (e : F ≅ G) :
-    F.IsCoeffaceable ↔ G.IsCoeffaceable := sorry
-
 end IsCoeffaceable
 
 end Functor
@@ -55,13 +45,6 @@ namespace HomologicalDeltaFunctor
 
 variable {A : Type uA} [Category.{vA} A] [Abelian A]
 variable {B : Type uB} [Category.{vB} B] [Abelian B]
-
-/-- Degree-zero maps into a homological delta functor extend uniquely when every positive
-degree is coeffaceable. -/
-@[stacks 010T "universal homological delta functor from coeffaceability"]
-theorem isUniversal_of_coeffaceable (F : HomologicalDeltaFunctor A B)
-    (hF : ∀ n : ℕ, n > 0 → (F n).obj.IsCoeffaceable) :
-    F.IsUniversal := sorry
 
 end HomologicalDeltaFunctor
 

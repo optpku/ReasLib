@@ -24,9 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- Compatibility spelling for a scheme admitting an ample invertible module. -/
-abbrev HasAmpleInvertibleSheaf
-    (X : Scheme.{u}) [MonoidalCategory X.Modules] : Prop :=
-  Modules.HasAmpleInvertibleModule X
-
 end AlgebraicGeometry.Scheme

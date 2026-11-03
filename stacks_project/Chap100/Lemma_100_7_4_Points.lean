@@ -20,7 +20,3 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicStack.Points.mapSpace :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    {F : AlgebraicSpace S} (p : F.toGroupoids ⟶ X) (u : AlgebraicSpace.Points F),
-    AlgebraicGeometry.AlgebraicStack.Points X)

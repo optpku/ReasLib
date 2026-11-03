@@ -22,7 +22,6 @@ owned by ReasLib. This file retains the source label as a thin recall.
 /- Lemma 7.5.1 (00X4): a pullback- and equalizer-preserving functor gives
 `(StructuredArrow V u)ᵒᵖ` span cocones and parallel-pair cocones, the latter
 being the formal version of postcomposition equalizers. -/
-@[stacks 00X4] #check @CategoryTheory.StructuredArrow.Op.hasCocones
 
 /- The two reusable weak-cocone owners remain available independently to
 downstream filtered-colimit arguments. -/

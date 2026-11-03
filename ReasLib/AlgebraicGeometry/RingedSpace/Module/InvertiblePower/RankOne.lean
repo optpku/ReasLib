@@ -30,20 +30,4 @@ namespace AlgebraicGeometry.RingedSpace.InvertiblePower
 
 variable {X : RingedSpace.{u}}
 
-/-- Every integral tensor power of a finite locally free rank-one module sheaf again has finite
-local rank one. -/
-@[stacks 01CU "rank one for integral tensor powers", stacks 0GTA "rank-one ideal powers", instance]
-instance isFiniteLocallyFreeOfRankOne
-    (L : X.Modules) [SheafOfModules.IsFiniteLocallyFreeOfRank 1 L] (n : ℤ) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank 1 (L ^⊗ n) := sorry
-
-/-- Every stalk of an integral tensor power of a rank-one module sheaf is free of rank one,
-without a chosen generator. -/
-@[stacks 0GTA "rank-one stalk of an integral tensor power"]
-theorem stalk_freeRankOne
-    (L : X.Modules) [SheafOfModules.IsFiniteLocallyFreeOfRank 1 L]
-    (n : ℤ) (x : X) :
-    ModuleCat.freeRankOne (X.presheaf.stalk x)
-      (stalkModuleCat (L ^⊗ n) x) := sorry
-
 end AlgebraicGeometry.RingedSpace.InvertiblePower

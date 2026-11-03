@@ -22,5 +22,4 @@ systems.
 
 /- Lemma 10.86.3 (Tag 0597): a countable Mittag-Leffler inverse system of nonempty sets has a
 nonempty inverse limit. -/
-@[stacks 0597]
-#check @CategoryTheory.Functor.IsMittagLeffler.nonempty_sections_of_countable
+

@@ -36,14 +36,5 @@ scalars to `S` carries the descent-pushforward equalizer fork to a limiting fork
 Under the canonical tensor identifications, this is the displayed diagram whose
 arrows are induced by the descent datum `θ` and the coface maps `δ₀¹`, `δ₁¹`,
 `δ₀²`, `δ₁²`, and `δ₂²`. -/
-@[stacks 08X7] #check
-  (ModuleCat.DescentPushforward.baseChangeIsLimit :
-    ∀ {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
-      (_ : LinearMap.UniversallyInjective (Algebra.linearMap R S))
-      (D : (ModuleCat.extendRestrictScalarsAdj.{u}
-        (algebraMap R S)).toComonad.Coalgebra),
-      Nonempty (IsLimit (Fork.ofCone
-        ((ModuleCat.extendScalars (algebraMap R S)).mapCone
-          (equalizerFork (algebraMap R S) D)))))
 
 end ModuleCat.DescentPushforward

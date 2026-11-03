@@ -33,21 +33,4 @@ namespace AlgebraicGeometry.RingedSpace.Module.Associated
 
 variable {X : RingedSpace.{u}} {R : Type u} [CommRing R]
 
-/-- Lemma 17.10.5 (3) (01BH): every associated module sheaf is quasi-coherent. -/
-@[stacks 01BH "(3)"]
-instance obj_isQuasicoherent (alpha : R →+* X.globalSectionsRing) (M : ModuleCat.{u} R) :
-    (obj alpha M).IsQuasicoherent := sorry
-
-/-- The associated-module functor with codomain restricted to quasi-coherent module sheaves. -/
-@[stacks 01BH "quasi-coherent functor"]
-noncomputable def qcFunctor (alpha : R →+* X.globalSectionsRing) :
-    ModuleCat.{u} R ⥤ X.QCoh :=
-  ObjectProperty.lift _ (functor alpha) (fun M ↦ obj_isQuasicoherent alpha M)
-
-/-- Lemma 17.10.5 (4) (01BH): the quasi-coherent lift of the associated-module functor preserves
-arbitrary colimits. -/
-@[stacks 01BH "(4)"]
-noncomputable instance qcFunctor_preservesColimits (alpha : R →+* X.globalSectionsRing) :
-    PreservesColimits (qcFunctor alpha) := sorry
-
 end AlgebraicGeometry.RingedSpace.Module.Associated

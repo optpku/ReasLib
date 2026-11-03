@@ -59,20 +59,6 @@ def of {R : Type u} [CommRing R] {p : PrimeSpectrum R}
   point := q
   over := hq
 
-/-- The selected point maps to the base point on prime spectra. -/
-@[stacks 00UL "point of a pointed etale extension"]
-theorem comap_point {R : Type u} [CommRing R] {p : PrimeSpectrum R}
-    (U : EtalePoint.{u, v} p) :
-    PrimeSpectrum.comap (algebraMap R U.carrier) U.point = p := sorry
-
-/-- The etale and lying-over conditions carried by a pointed etale
-extension. -/
-@[stacks 00UL "pointed etale extension specification"]
-theorem spec {R : Type u} [CommRing R] {p : PrimeSpectrum R}
-    (U : EtalePoint.{u, v} p) :
-    Algebra.Etale R U.carrier ∧
-      PrimeSpectrum.comap (algebraMap R U.carrier) U.point = p := sorry
-
 /-- The canonical residue-field map of a pointed etale extension. -/
 @[stacks 00UL "residue field map of a pointed etale extension"]
 noncomputable def residueFieldMap {R : Type u} [CommRing R]

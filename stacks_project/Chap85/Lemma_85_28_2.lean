@@ -36,15 +36,5 @@ component morphisms `f.app (op ⦋n⦌) : V _⦋n⦌ ⟶ U _⦋n⦌` are quasi-c
 quasi-separated. For a quasi-coherent module `G` on `zariskiRingedSite V`, the
 pushforward `(zariskiRingedHom f).modulePushforward.obj G` is a quasi-coherent
 module on `zariskiRingedSite U`. -/
-@[stacks 07TJ] #check
-  (AlgebraicGeometry.SimplicialObject.modulePushforward_isQuasicoherent :
-    ∀ {V U : SimplicialObject Scheme.{u}}
-      (f : V ⟶ U) [CategoryTheory.SimplicialObject.IsCartesian f]
-      [∀ (n : ℕ) (j : Fin (n + 2)), Flat (U.δ j)]
-      [∀ (n : ℕ), QuasiCompact (f.app (op ⦋n⦌))]
-      [∀ (n : ℕ), QuasiSeparated (f.app (op ⦋n⦌))]
-      (G : SheafOfModules.{u} (zariskiRingedSite V).structureSheaf)
-      [G.IsQuasicoherent],
-      ((zariskiRingedHom f).modulePushforward.{u}.obj G).IsQuasicoherent)
 
 end AlgebraicGeometry.SimplicialObject

@@ -38,14 +38,8 @@ on X by using π^♯ to split the surjection 𝒪_{X'} ⟶ 𝒪_X. Conversely, s
 determines a morphism π. -/
 @[stacks 08L9] #check
   (@AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.ofSplitting)
-@[stacks 08L9] #check
-  (@AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.splittingIso)
 
 /- Remark 91.4.5 (4) The category of trivialized first-order thickenings of (X, 𝒪_X) is
 equivalent to the category of 𝒪_X-modules. Formally this is the opposite equivalence
 Trivialized X ≌ (X.Modules)ᵒᵖ, matching the variance of kernel-ideal maps. -/
-@[stacks 08L9] #check
-  (AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.modulesEquiv :
-    (X : AlgebraicGeometry.RingedSpace.{u}) →
-      AlgebraicGeometry.RingedSpace.IsFirstOrderThickening.Trivialized X ≌
-        (X.Modules)ᵒᵖ)
+

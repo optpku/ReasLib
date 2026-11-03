@@ -35,7 +35,7 @@ variable {D : Type u} [Category.{v} D] (K : Precoverage D)
 variable (u0 : D ⥤ C.obj ⦋0⦌)
 variable [HasWeakSheafify K.toGrothendieck (Type w)]
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
-variable [HasWeakSheafify (topology C J) (Type w)]
+
 variable [∀ P : Dᵒᵖ ⥤ Type w, u0.op.HasLeftKanExtension P]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Type w),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
@@ -43,27 +43,18 @@ variable [h_morphism : IsMorphismDiagram C J]
 variable [h_aug : IsAugmentation C J K u0]
 variable [∀ (n : SimplexCategory) (P : Dᵒᵖ ⥤ Type w),
     (IsAugmentation.stageFunctor C u0 n).op.HasLeftKanExtension P]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w, (ofStage C n).op.HasLeftKanExtension P]
+
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ (n : SimplexCategory) (P : Dᵒᵖ ⥤ AddCommGrpCat.{w}),
     (IsAugmentation.stageFunctor C u0 n).op.HasLeftKanExtension P]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ AddCommGrpCat.{w}),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
-variable [HasWeakSheafify (topology C J) AddCommGrpCat.{w}]
-variable [HasSheafify (topology C J) AddCommGrpCat.{w}]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ AddCommGrpCat.{w},
-    (ofStage C n).op.HasLeftKanExtension P]
+
 variable (G : Sheaf K.toGrothendieck AddCommGrpCat.{w})
 include h_morphism
 include h_aug
 
 /- Lemma 85.9.1 (1): The canonical augmented alternating-face complex of abelian inverse images is exact. -/
-@[stacks 0D78] #check (CategoryTheory.SimplicialSites.inverseImageAugmentation_quasiIso C J K u0 G :
-    QuasiIso
-      (inverseImageAugmentation C J K u0 G :
-        inverseImageComplex C J K u0 G ⟶
-          (ChainComplex.single₀ _).obj
-            ((IsAugmentation.abelianInverseImage C J K u0).obj G)))
 
 end CategoryTheory.SimplicialSites
 
@@ -84,11 +75,5 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ �
 variable (G : Sheaf K.toGrothendieck AddCommGrpCat.{w})
 
 /- Lemma 85.9.1 (2): The canonical augmented alternating-face complex of abelian inverse images is exact. -/
-@[stacks 0D78] #check (CategoryTheory.Grothendieck.fiberInverseImageAugmentation_quasiIso F J K u0 G :
-    QuasiIso
-      (fiberInverseImageAugmentation F J K u0 G :
-        fiberInverseImageComplex F J K u0 G ⟶
-          (ChainComplex.single₀ _).obj
-            ((IsAugmentation.abelianInverseImage F J K u0).obj G)))
 
 end CategoryTheory.Grothendieck

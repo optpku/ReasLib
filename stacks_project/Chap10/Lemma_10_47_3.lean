@@ -26,22 +26,13 @@ convenience specializations.
 
 /- Lemma 10.47.3 (1) (Tag 037K): geometric irreducibility is the condition on
 all field-valued affine base changes. -/
-@[stacks 037K]
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyIrreducible.Spectrum.iff_baseChange
 
 /- Lemma 10.47.3 (2) (Tag 037K): it is enough to test finite separable field
 extensions. -/
-@[stacks 037K]
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyIrreducible.Spectrum.iff_finiteSeparableBaseChange
 
 /- Lemma 10.47.3 (3) (Tag 037K): any separable closure, and in particular the
 canonical `SeparableClosure k`, suffices. -/
-@[stacks 037K]
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyIrreducible.Spectrum.iff_of_isSepClosure
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyIrreducible.Spectrum.iff_separableClosure
 
 /- Lemma 10.47.3 (4) (Tag 037K): any algebraic closure, and in particular the
 canonical `AlgebraicClosure k`, suffices. -/
-@[stacks 037K]
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyIrreducible.Spectrum.iff_of_isAlgClosure
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyIrreducible.Spectrum.iff_algebraicClosure
+

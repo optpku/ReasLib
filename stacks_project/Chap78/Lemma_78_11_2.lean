@@ -14,8 +14,4 @@ universe u
 
 /- Lemma 78.11.2: given a groupoid in algebraic spaces over `B`, the morphism
 `j = (t, s) : R ⟶ U ⨯ U` is a pre-equivalence relation. -/
-@[stacks 043X] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.toPreRelation_isPreEquivalence :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {B : AlgebraicGeometry.AlgebraicSpace S}
-      (G : AlgebraicGeometry.GroupoidAlgebraicSpace B),
-      G.toPreRelation.IsPreEquivalence)
+

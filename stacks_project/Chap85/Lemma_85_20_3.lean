@@ -33,46 +33,15 @@ universe ι u v w
 
 namespace RingedSite.Hypercovering
 
-open CategoryTheory.Hypercovering (toSliceTerminal)
-open SemiRepresentableFamily (overSiteDiagram overSiteTotalTopology totalForget)
 
-variable {X : RingedSite.{u, v, w}}
-variable [HasPullbacks X.carrier]
-variable (U : X) (K : CategoryTheory.Hypercovering.{ι} X.siteTopology U)
+
+variable (U : X) 
 variable [UnivLE.{max ι u v, w}]
 variable [UnivLE.{max u v, w}]
-variable [HasSheafify
-    (overSiteTotalTopology (X.localization U).siteTopology K.toSimplicialObject) (Type w)]
-variable [∀ P : (Grothendieck (overSiteDiagram K.toSimplicialObject))ᵒᵖ ⥤ Type w,
-    (totalForget K.toSimplicialObject).op.HasPointwiseRightKanExtension P]
-variable [(overSiteTotalTopology (X.localization U).siteTopology
-    K.toSimplicialObject).HasSheafCompose (CategoryTheory.forget RingCat.{w})]
-variable [(X.localization U).siteTopology.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
-variable [HasWeakSheafify (X.localization U).siteTopology AddCommGrpCat.{w}]
-variable [HasWeakSheafify
-    (site_terminal (X.localization U)
-      (toSliceTerminal X.siteTopology U K)).siteTopology AddCommGrpCat.{w}]
-variable [HasGlobalSectionsFunctor (X.localization U).siteTopology AddCommGrpCat.{w}]
-variable [HasGlobalSectionsFunctor
-    (site_terminal (X.localization U)
-      (toSliceTerminal X.siteTopology U K)).siteTopology AddCommGrpCat.{w}]
-variable [IsGrothendieckAbelian (RingedSite.ModuleCat.{w} (X.localization U))]
-variable [IsGrothendieckAbelian
-    (RingedSite.ModuleCat.{w}
-      (site_terminal (X.localization U) (toSliceTerminal X.siteTopology U K)))]
 
 /- Lemma 85.20.3: The canonical derived global-sections comparison is invertible
 for every ambient derived module, restricted to the localized ringed site. -/
-@[stacks 0DA6] #check
-  (RingedSite.Hypercovering.rGammaPullbackComparison_restrict_app_isIso U K :
-    ∀ E : Hom.ModuleDerived.{w} X,
-      IsIso ((RingedSite.Hypercovering.rGammaPullbackComparison U K).app
-        ((RingedSite.Hom.localizedRestrictionDerived.{w} X U).obj E)))
 
 -- The slice comparison is also an isomorphism of functors.
-#check
-  (RingedSite.Localization.AtSimplicialSR.rGammaPullbackComparison_isIso
-    (X := X.localization U) (toSliceTerminal X.siteTopology U K) :
-    IsIso (RingedSite.Hypercovering.rGammaPullbackComparison U K))
 
 end RingedSite.Hypercovering

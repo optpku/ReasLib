@@ -44,14 +44,4 @@ variable [MonoidalCategory
 variable [MonoidalCategory
   (ringedSiteModuleCategory.{uC, vC, z, w} JC OC)]
 
-/-- A strong monoidal module-sheaf pullback preserves invertible objects. -/
-@[stacks 0B8P]
-theorem pullback_isInvertible
-    [(SheafOfModules.pullback.{z} phi).Monoidal]
-    (L : ringedSiteModuleCategory.{uD, vD, z, w} JD OD)
-    [MonoidalCategory.isInvertibleObject L] :
-    MonoidalCategory.isInvertibleObject
-      ((SheafOfModules.pullback.{z} phi).obj L :
-        ringedSiteModuleCategory.{uC, vC, z, w} JC OC) := sorry
-
 end SheafOfModules.RingedSite

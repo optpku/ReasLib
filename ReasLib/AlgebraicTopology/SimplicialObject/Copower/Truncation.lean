@@ -79,36 +79,12 @@ abbrev indexHom.app
       ((truncation n).obj (copower W V)).obj Delta :=
   Functor.indexedCoprod.indexHomApp ((truncation n).obj V) a Delta
 
-/-- Reindexing maps between restricted full copowers commute with truncated structure maps. -/
-@[stacks 018V "restricted copower reindexing naturality"]
-theorem indexHom.naturality
-    (a : (SSet.truncation n).obj U ⟶ (SSet.truncation n).obj W)
-    {Delta Delta' : (SimplexCategory.Truncated n)ᵒᵖ} (f : Delta ⟶ Delta') :
-    ((truncation n).obj (copower U V)).map f ≫ indexHom.app n V a Delta' =
-      indexHom.app n V a Delta ≫
-        ((truncation n).obj (copower W V)).map f := sorry
-
 /-- Reindex truncations of full simplicial copowers by a map of truncated indexing objects. -/
 @[stacks 018V "restricted copower reindexing"]
 abbrev indexHom
     (a : (SSet.truncation n).obj U ⟶ (SSet.truncation n).obj W) :
     (truncation n).obj (copower U V) ⟶ (truncation n).obj (copower W V) :=
   Functor.indexedCoprod.indexHom ((truncation n).obj V) a
-
-/-- Reindexing a restricted full copower sends each coproduct injection to the injection with the
-reindexed label. -/
-@[stacks 018V "restricted copower reindexing injection formula"]
-theorem indexHom.ι
-    (a : (SSet.truncation n).obj U ⟶ (SSet.truncation n).obj W)
-    (Delta : (SimplexCategory.Truncated n)ᵒᵖ)
-    (x : ((SSet.truncation n).obj U).obj Delta) :
-    Sigma.ι
-        (fun _ : U.obj ((SimplexCategory.Truncated.inclusion n).op.obj Delta) ↦
-          V.obj ((SimplexCategory.Truncated.inclusion n).op.obj Delta)) x ≫
-      (indexHom n V a).app Delta =
-    Sigma.ι
-      (fun _ : W.obj ((SimplexCategory.Truncated.inclusion n).op.obj Delta) ↦
-        V.obj ((SimplexCategory.Truncated.inclusion n).op.obj Delta)) (a.app Delta x) := sorry
 
 end IndexHom
 

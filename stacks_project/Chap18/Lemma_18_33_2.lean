@@ -27,10 +27,6 @@ variable {O₁ O₂ : Sheaf J CommRingCat.{max u v}} (phi : O₁ ⟶ O₂)
 variable (F : ringedSiteModuleCategory J O₂) (D : Der[phi ; F])
 
 /- Lemma 18.33.2 (04BL): `Ω(phi)` represents relative derivations. -/
-@[stacks 04BL]
-#check (relativeDifferentials_representsDerivations phi F D :
-  ∃! f : Ω(phi) ⟶ F, (relativeDifferential phi).postcomp f.val = D)
 
 #check relativeDifferentialDesc phi D
-#check relativeDifferentialDesc_fac phi D
-#check relativeDifferential_postcomp_injective phi
+

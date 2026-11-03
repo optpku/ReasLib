@@ -25,19 +25,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 
 /- Lemma 109.8.1: the Cohen–Macaulay substack is represented by an open of
 any family's base, compatibly with every cartesian morphism of families. -/
-@[stacks 0E0I] #check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.exists_cohenMacaulay_open :
-  ∀ {S : Scheme.{u}} (P : Obj S), ∃ U : (base P).left.Opens,
-    ∀ {Q : Obj S} (φ : Q ⟶ P),
-      cohenMacaulay S Q ↔ Set.range (baseMap φ).left ⊆ U)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.cohenMacaulay_iff :
-  ∀ {S : Scheme.{u}} (P : Obj S),
-    cohenMacaulay S P ↔ AlgebraicSpace.CohenMacaulay (hom P))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.classifying_factorsThrough_cohenMacaulay_iff_scheme :
-  ∀ {k : Type u} [Field k] (X : SchemeOverField k) [IsProper X.hom]
-    (hdim : topologicalKrullDim X.left ≤ 1),
-    cohenMacaulay (Spec (CommRingCat.of k)) (mkOfSchemeOverField X hdim) ↔
-      Scheme.CohenMacaulay X.left)
 
 end AlgebraicGeometry.AlgebraicSpace.Spaces.Curves

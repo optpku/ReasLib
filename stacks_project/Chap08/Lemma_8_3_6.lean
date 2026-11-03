@@ -20,11 +20,4 @@ arbitrary chosen-pullback owner and the literal chosen-presentation morphism use
 
 namespace CategoryTheory
 
-#check @DescentDatum.Canonical.overlapIso
-
-@[stacks 026D "chosen-presentation overlap comparison"]
-#check @DescentDatum.Canonical.presentationHom
-
-#check @DescentDatum.Canonical.chosenOverlapIso
-
 end CategoryTheory

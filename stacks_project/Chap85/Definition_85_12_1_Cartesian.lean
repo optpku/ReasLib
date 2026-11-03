@@ -35,10 +35,4 @@ variable [instLeftKan : ∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m
 variable [instMorphismDiagram : IsMorphismDiagram C J]
 include instMorphismDiagram instWeakSheafify instLeftKan
 
-#check (CategoryTheory.SimplicialSites.isCartesian_iff C J :
-  ∀ F : Sheaf (SimplicialSites.topology C J) (Type w),
-    SimplicialSites.IsCartesian C J F ↔
-      ∀ {m n : SimplexCategory} (φ : m ⟶ n),
-        IsIso (SimplicialSites.transition C J φ F))
-
 end CategoryTheory.SimplicialSites

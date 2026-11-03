@@ -23,16 +23,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace IsoOverOpen
 
-/-- A separated étale morphism of algebraic spaces that is an isomorphism over a closed
-subspace induces an equivalence, by base change, between the categories of morphisms
-that are isomorphisms over the complementary open and its inverse image. -/
-@[stacks 0BGY, instance]
-instance baseChange_isEquivalence {S : Scheme.{u}}
-    {V W T : AlgebraicSpace S} (f : V ⟶ W) [Etale f] [Separated f]
-    (i : T ⟶ W) [IsClosedImmersion i] [IsIso (inverseImageTo f i)] :
-    (baseChange f (closedImmersionComplementι i)).IsEquivalence :=
-  sorry
-
 end IsoOverOpen
 
 end AlgebraicGeometry.AlgebraicSpace

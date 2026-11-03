@@ -34,11 +34,4 @@ variable {X : RingedSpace.{u}}
 
 open scoped Annihilator
 
-/-- If the structure module and `F` are coherent, then the annihilator sheaf of `F` is
-coherent. -/
-@[stacks 0H2L, instance]
-theorem isCoherent (F : X.Modules)
-    [(SheafOfModules.unit X.ringCatSheaf : X.Modules).IsCoherent]
-    [F.IsCoherent] : (Ann(F)).IsCoherent := sorry
-
 end SheafOfModules.Annihilator

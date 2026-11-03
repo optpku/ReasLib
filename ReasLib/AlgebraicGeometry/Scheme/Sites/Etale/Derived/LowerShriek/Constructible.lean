@@ -56,12 +56,7 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -87,64 +82,6 @@ variable [Y.smallEtaleTopology.HasSheafCompose
 variable (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))
 
 namespace etaleDerivedLowerShriek
-
-/-- Derived lower shriek along a separated morphism of finite presentation between
-quasi-compact quasi-separated schemes sends bounded-below complexes with torsion
-constructible cohomology over a Noetherian ring to complexes with constructible
-cohomology. -/
-theorem cohomologyIn_constructible_of_plusTorsionConstructible
-    (h_cons :
-      DerivedCategory.cohomologyIn
-        (Sheaf.IsConstructibleEtaleModule
-          (fun {Z} g ↦
-            ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-              X.left.smallEtaleTopology Z.smallEtaleTopology).obj)
-          (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G)) K)
-    (h_tors : etaleDerivedIsTorsion K) (n : ℤ) [DerivedCategory.IsGE K n] :
-    DerivedCategory.cohomologyIn
-      (Sheaf.IsConstructibleEtaleModule
-        (fun {Z} g ↦
-          ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-            Y.smallEtaleTopology Z.smallEtaleTopology).obj)
-        (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G))
-      ((etaleDerivedLowerShriek X P).obj K) :=
-  sorry
-
-/-- Over a Noetherian torsion ring, derived lower shriek along a separated morphism
-of finite presentation between quasi-compact quasi-separated schemes preserves
-constructible cohomology of arbitrary complexes. -/
-theorem cohomologyIn_constructible_of_isTorsion
-    (hΛ : AddMonoid.IsTorsion Λ)
-    (h_cons :
-      DerivedCategory.cohomologyIn
-        (Sheaf.IsConstructibleEtaleModule
-          (fun {Z} g ↦
-            ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-              X.left.smallEtaleTopology Z.smallEtaleTopology).obj)
-          (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G)) K) :
-    DerivedCategory.cohomologyIn
-      (Sheaf.IsConstructibleEtaleModule
-        (fun {Z} g ↦
-          ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-            Y.smallEtaleTopology Z.smallEtaleTopology).obj)
-        (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G))
-      ((etaleDerivedLowerShriek X P).obj K) :=
-  sorry
-
-/-- Derived lower shriek along a separated morphism of finite presentation between
-quasi-compact quasi-separated schemes sends bounded-below complexes with torsion
-constructible cohomology over a Noetherian ring to complexes with torsion cohomology. -/
-theorem etaleDerivedIsTorsion_obj_of_plusTorsionConstructible
-    (h_cons :
-      DerivedCategory.cohomologyIn
-        (Sheaf.IsConstructibleEtaleModule
-          (fun {Z} g ↦
-            ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-              X.left.smallEtaleTopology Z.smallEtaleTopology).obj)
-          (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G)) K)
-    (h_tors : etaleDerivedIsTorsion K) (n : ℤ) [DerivedCategory.IsGE K n] :
-    etaleDerivedIsTorsion ((etaleDerivedLowerShriek X P).obj K) :=
-  sorry
 
 end etaleDerivedLowerShriek
 

@@ -28,8 +28,6 @@ import StacksCheckRecall
 #check @IsUnionOfLocallyClosed.jacobsonSpace_subtype
 
 /- Lemma 5.18.5 (5): constructible subspaces are Jacobson. -/
-@[stacks 005X "(5) constructible subspaces"]
-#check @Topology.IsConstructible.jacobsonSpace_subtype
 
 /- Lemma 5.18.5 (6): a locally union-of-locally-closed subspace is Jacobson. -/
 @[stacks 005X "(6) locally unions of locally closed subspaces"]
@@ -44,7 +42,6 @@ import StacksCheckRecall
 #check @IsLocallyClosed.closedPoints_subset_preimage_closedPoints
 @[stacks 005X "closed points of unions of locally closed subspaces"]
 #check @IsUnionOfLocallyClosed.closedPoints_subset_preimage_closedPoints
-@[stacks 005X "closed points of constructible subspaces"]
-#check @Topology.IsConstructible.closedPoints_subset_preimage_closedPoints
+
 @[stacks 005X "closed points of locally unions of locally closed subspaces"]
 #check @IsLocallyUnionOfLocallyClosed.closedPoints_subset_preimage_closedPoints

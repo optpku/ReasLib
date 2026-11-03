@@ -33,37 +33,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}}
 
-/-- Cohomology `H^i(X, ℱ)` as an `A`-module, realized as global sections of the scheme-module
-image of `R^i f_* ℱ` on `Spec A`. -/
-def cohomologyOver {A : Type u} [CommRing A] {X : AlgebraicSpace S}
-    (σA : Spec (CommRingCat.of A) ⟶ S) (f : X ⟶ ofOver (Over.mk σA))
-    [Abelian X.Modules] [Abelian (ofOver (Over.mk σA)).Modules]
-    [HasInjectiveResolutions X.Modules] (ℱ : X.Modules) (i : ℕ) :
-    ModuleCat A :=
-  (moduleSpecΓFunctor (R := CommRingCat.of A)).obj
-    ((toScheme (Over.mk σA)).obj (higherDirectImage f ℱ i))
-
-/-- `cohomologyOver` is global sections of `toScheme` of the higher direct image. -/
-theorem cohomologyOver_eq {A : Type u} [CommRing A] {X : AlgebraicSpace S}
-    (σA : Spec (CommRingCat.of A) ⟶ S) (f : X ⟶ ofOver (Over.mk σA))
-    [Abelian X.Modules] [Abelian (ofOver (Over.mk σA)).Modules]
-    [HasInjectiveResolutions X.Modules] (ℱ : X.Modules) (i : ℕ) :
-    cohomologyOver σA f ℱ i =
-      (moduleSpecΓFunctor (R := CommRingCat.of A)).obj
-        ((toScheme (Over.mk σA)).obj (higherDirectImage f ℱ i)) :=
-  rfl
-
-/-- Affine-base cohomology, after forgetting scalars, is étale sheaf cohomology for a
-quasi-coherent module under a quasi-compact and quasi-separated structure morphism. -/
-theorem cohomologyOver_forget_isIsomorphic {A : Type u} [CommRing A]
-    {X : AlgebraicSpace S} (σA : Spec (CommRingCat.of A) ⟶ S)
-    (f : X ⟶ ofOver (Over.mk σA)) [QuasiCompact f] [QuasiSeparated f]
-    [Abelian X.Modules] [Abelian (ofOver (Over.mk σA)).Modules]
-    [HasInjectiveResolutions X.Modules]
-    [HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u})]
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent] (i : ℕ) :
-    IsIsomorphic ((forget₂ (ModuleCat A) AddCommGrpCat).obj (cohomologyOver σA f ℱ i))
-      (AlgebraicGeometry.AlgebraicSpace.cohomology X ℱ i) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

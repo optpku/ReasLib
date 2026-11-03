@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- A coherent module on a regular scheme of topological Krull dimension at most two is reflexive
-if and only if it is finite locally free. -/
-@[stacks 0B3N]
-theorem isReflexive_iff_isFiniteLocallyFree_of_topologicalKrullDim_le_two
-    {X : Scheme.{u}} [Scheme.Regular X] (ℱ : X.Modules) [ℱ.IsCoherent]
-    (hdim : topologicalKrullDim X ≤ 2) :
-    IsReflexive ℱ ↔ SheafOfModules.IsFiniteLocallyFree ℱ := sorry
-
 end AlgebraicGeometry.Scheme.Modules

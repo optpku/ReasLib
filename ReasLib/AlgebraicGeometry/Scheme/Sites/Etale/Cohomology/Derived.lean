@@ -34,28 +34,12 @@ abbrev abelianDirectImage {X Z : Scheme.{u}} (i : Z ⟶ X) :
   (smallEtalePullback i).sheafPushforwardContinuous AddCommGrpCat.{u}
     X.smallEtaleTopology Z.smallEtaleTopology
 
-/-- The affine-presented inverse image of abelian étale sheaves is additive. -/
-instance abelianInverseImage_additive {X Z : Scheme.{u}} (i : Z ⟶ X) :
-    (abelianInverseImage i).Additive :=
-  (abelianAdjunctionDirectImage i).left_adjoint_additive
-
 /-- Inverse image of abelian étale sheaves preserves finite colimits. -/
 instance abelianInverseImage_preservesFiniteColimits {X Z : Scheme.{u}} (i : Z ⟶ X) :
     PreservesFiniteColimits (abelianInverseImage i) :=
   @PreservesColimitsOfSize.preservesFiniteColimits _ _ _ _ (abelianInverseImage i)
     ((abelianAdjunctionDirectImage i).leftAdjoint_preservesColimits :
       PreservesColimitsOfSize.{u, u} (abelianInverseImage i))
-
-/-- The affine-presented inverse image of abelian étale sheaves preserves finite limits. -/
-instance abelianInverseImage_preservesFiniteLimits {X Z : Scheme.{u}} (i : Z ⟶ X) :
-    PreservesFiniteLimits (abelianInverseImage i) :=
-  @preservesFiniteLimits_of_natIso _ _ _ _ _ _
-    ((abelianAdjunctionDirectImage i).leftAdjointUniq
-      (@Adjunction.ofIsRightAdjoint _ _ _ _ _
-        (abelianAdjunctionDirectImage i).isRightAdjoint)).symm
-    (@smallEtalePullbackAbelian_preservesFiniteLimits.{u}
-      (fun {_ _} morphism ↦ (abelianAdjunctionDirectImage morphism).isRightAdjoint)
-      _ _ i inferInstance inferInstance)
 
 /-- A total right-derived model of an additive functor between abelian étale sheaf categories. -/
 abbrev RightDerivedModel {X Z : Scheme.{u}}

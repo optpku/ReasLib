@@ -29,32 +29,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 morphism of algebraic spaces over `S`. Then `f` is quasi-compact in the
 sense of Section 67.3 if and only if for every quasi-compact algebraic space
 `Z` and any morphism `Z ⟶ Y` the algebraic space `Z ×_Y X` is quasi-compact. -/
-@[stacks 03HD] #check
-  (AlgebraicGeometry.AlgebraicSpace.quasiCompact_presheaf_iff_quasiCompact :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y},
-      yoneda.relativelyRepresentable f →
-        ((over (@AlgebraicGeometry.QuasiCompact : MorphismProperty Scheme.{u})).presheaf f ↔
-          QuasiCompact f))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.quasiCompact_of_presheaf :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y},
-      yoneda.relativelyRepresentable f →
-        (over (@AlgebraicGeometry.QuasiCompact : MorphismProperty Scheme.{u})).presheaf f →
-          QuasiCompact f)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.quasiCompact_presheaf_of_quasiCompact :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y},
-      yoneda.relativelyRepresentable f → QuasiCompact f →
-        (over (@AlgebraicGeometry.QuasiCompact : MorphismProperty Scheme.{u})).presheaf f)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.quasiCompact_presheaf_iff_isQuasiCompact_of_isPullback :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y},
-      yoneda.relativelyRepresentable f →
-        ((over (@AlgebraicGeometry.QuasiCompact : MorphismProperty Scheme.{u})).presheaf f ↔
-          ∀ {Z P : AlgebraicSpace S} {g : Z ⟶ Y} {pZ : P ⟶ Z} {pX : P ⟶ X}
-            [IsQuasiCompact Z], IsPullback pZ pX g f → IsQuasiCompact P))
 
 end AlgebraicGeometry.AlgebraicSpace

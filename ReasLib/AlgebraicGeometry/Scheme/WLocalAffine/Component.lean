@@ -64,26 +64,6 @@ def nonvanishing {E : Finset A} (p : VanishingPattern E) : Finset A :=
 def vanishing {E : Finset A} (p : VanishingPattern E) : Finset A :=
   (E.attach.filter fun x => p x = false).map (Function.Embedding.subtype _)
 
-/-- Reconstructing a complementary decomposition recovers the nonvanishing part. -/
-theorem nonvanishing_ofComplementary (E E' E'' : Finset A)
-    (hdisj : Disjoint (E' : Set A) (E'' : Set A))
-    (hunion : (E' : Set A) ∪ (E'' : Set A) = (E : Set A)) :
-    nonvanishing (ofComplementary E E' E'' hdisj hunion) = E' := sorry
-
-/-- Reconstructing a complementary decomposition recovers the vanishing part. -/
-theorem vanishing_ofComplementary (E E' E'' : Finset A)
-    (hdisj : Disjoint (E' : Set A) (E'' : Set A))
-    (hunion : (E' : Set A) ∪ (E'' : Set A) = (E : Set A)) :
-    vanishing (ofComplementary E E' E'' hdisj hunion) = E'' := sorry
-
-/-- The nonvanishing and vanishing parts of a pattern are complementary in `E`. -/
-theorem nonvanishing_union_vanishing {E : Finset A} (p : VanishingPattern E) :
-    (nonvanishing p : Set A) ∪ (vanishing p : Set A) = (E : Set A) := sorry
-
-/-- The nonvanishing and vanishing parts of a pattern are disjoint. -/
-theorem disjoint_nonvanishing_vanishing {E : Finset A} (p : VanishingPattern E) :
-    Disjoint (nonvanishing p : Set A) (vanishing p : Set A) := sorry
-
 /-- The basic-open generator `f = ∏ E'` of the stratum associated to a vanishing
 pattern. -/
 def stratumF {E : Finset A} (p : VanishingPattern E) : A :=
@@ -108,10 +88,6 @@ noncomputable instance instAlgebraStratumSections {E : Finset A}
 /-- The multiplicative set `S ⊆ A` of elements mapping to units of `(A / I)_f`. -/
 noncomputable def unitsPreimage {E : Finset A} (p : VanishingPattern E) : Submonoid A :=
   (IsUnit.submonoid (stratumSections p)).comap (algebraMap A (stratumSections p))
-
-/-- Membership in `unitsPreimage p` is invertibility in `(A / I)_f`. -/
-theorem mem_unitsPreimage_iff {E : Finset A} (p : VanishingPattern E) (a : A) :
-    a ∈ unitsPreimage p ↔ IsUnit (algebraMap A (stratumSections p) a) := sorry
 
 /-- The component localization `A_{Z(E', E'')}^~ = S⁻¹A` at the elements
 mapping to units in the stratum sections. -/

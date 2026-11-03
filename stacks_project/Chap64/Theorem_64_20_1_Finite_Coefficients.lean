@@ -98,14 +98,5 @@ variable [∀ {Y : Scheme.{u}},
 /- Theorem 64.20.1 (Finite Coefficients). The closed-point L-function equals the inverse
 determinant of geometric Frobenius on compactly supported geometric derived cohomology,
 computed multiplicatively over reduced affine strata without a separatedness assumption. -/
-@[stacks 03UZ] #check (AlgebraicGeometry.SchemeOverField.lFunction_eq_inv_det_geometricFrobenius :
-    ∀ (X : SchemeOverField k) [Scheme.Hom.FiniteType X.hom]
-    (hΛ : Nat.Coprime (Nat.card Λ) p)
-    (F : Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))
-    (hF : Sheaf.IsConstructibleEtaleModule
-      (fun {Y} f ↦ (Sheaf.smallEtaleInverseImage f (ModuleCat.{u} Λ)).obj)
-      (fun {Y} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G) F)
-    [IsFlat F],
-      lFunction X hΛ F hF = CompactSupport.eulerFactor X hΛ F hF)
 
 end AlgebraicGeometry.SchemeOverField

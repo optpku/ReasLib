@@ -55,14 +55,6 @@ abbrev stageMap (s : Limits.Cone F) (n : ℕ+) :
     s.pt ⟶ F.stage n :=
   s.π.app (OrderDual.toDual n)
 
-/-- The stage maps of a cone over a positive inverse system commute with every transition map. -/
-theorem stageMap_naturality (s : Limits.Cone F) {i j : ℕ+} (hij : i ≤ j) :
-    stageMap s j ≫ F.transitionMap hij = stageMap s i := sorry
-
-/-- The stage maps of a cone over a positive inverse system commute with each successor map. -/
-theorem stageMap_step (s : Limits.Cone F) (n : ℕ+) :
-    stageMap s (n + 1) ≫ F.stepMap n = stageMap s n := sorry
-
 end Cone
 
 end CategoryTheory.PNatInverseSystem

@@ -18,6 +18,4 @@ the library surface remains the ordinal section comparison.
 
 @[expose] public section
 
-@[stacks 0GS0] #check @CategoryTheory.Sites.FilteredColimitSections.isIso_of_ordinal
-
 #check @CategoryTheory.Presieve.ofArrows_uncurry_eq

@@ -15,10 +15,4 @@ universe u
 
 namespace Algebra.RigEtale
 
-/-- A rig-étale algebra over a Noetherian ring is rig-smooth with respect to the
-same ideal. -/
-instance toRigSmooth {A : Type u} [CommRing A] [IsNoetherianRing A]
-    {I : Ideal A} {B : Type u} [CommRing B] [Algebra A B] [RigEtale I B] :
-    RigSmooth I B := sorry
-
 end Algebra.RigEtale

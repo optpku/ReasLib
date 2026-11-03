@@ -22,5 +22,4 @@ API for geometric normality.
 
 /- Lemma 10.165.6, tag `0C31`: geometric normality is unchanged after
 restricting scalars along a separable algebraic field extension. -/
-@[stacks 0C31]
-#check @Algebra.IsGeometricallyNormal.iff_of_isSeparable
+

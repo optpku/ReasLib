@@ -29,17 +29,4 @@ variable (S R : Type u) [CommRing S] [CommRing R] [Algebra S R]
 
 namespace TrivSqZeroExt
 
-/-- The canonical product comparison `R[M × N] ⟶ R[M] ×_R R[N]` is an isomorphism. -/
-instance isIso_prodComparison (M N : ModuleCat.{u} R) :
-    IsIso (prodComparison (overFunctor S R) M N) := sorry
-
-/-- The canonical empty-product comparison `R[0] ⟶ R` is an isomorphism. -/
-instance isIso_terminalComparison :
-    IsIso (terminalComparison (overFunctor S R)) := sorry
-
-/-- The square-zero extension functor from `R`-modules to `S`-algebras over `R`
-preserves all finite products. -/
-instance overFunctor_preservesFiniteProducts :
-    PreservesFiniteProducts (overFunctor S R) := sorry
-
 end TrivSqZeroExt

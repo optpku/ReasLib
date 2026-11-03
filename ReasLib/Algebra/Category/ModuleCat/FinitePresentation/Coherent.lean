@@ -18,10 +18,4 @@ universe u v
 
 namespace ModuleCat
 
-/-- Finitely presented modules over a coherent commutative ring form a category with finite
-limits. -/
-instance instHasFiniteLimits_isFinitePresentation_of_isCoherentRing
-    {A : Type u} [CommRing A] [IsCoherentRing A] :
-    HasFiniteLimits (isFinitePresentation.{u, max u v} A).FullSubcategory := sorry
-
 end ModuleCat

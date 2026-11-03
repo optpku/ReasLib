@@ -15,10 +15,4 @@ import StacksCheckRecall
 open neighbourhoods, the canonical map from the colimit of cohomology over open neighbourhoods
 to the cohomology of the restricted sheaf is an isomorphism.  Compactness is bundled by
 `Compacts`, and the ambient separation hypothesis is Mathlib's `Set.PairwiseDisjoint 𝓝`. -/
-@[stacks 09V3]
-#check @TopCat.Sheaf.Cohomology.CompactSubset.comparison_isIso
 
-#check @TopCat.Sheaf.Cohomology.CompactSubset.diagram
-#check @TopCat.Sheaf.Cohomology.CompactSubset.stageMap
-#check @TopCat.Sheaf.Cohomology.CompactSubset.comparison
-#check @TopCat.Sheaf.Cohomology.CompactSubset.ι_comp_comparison

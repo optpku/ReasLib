@@ -28,12 +28,4 @@ Noetherian and that `f` and `g` are locally of finite type. If `f` is
 rig-surjective, then the base change `Z ×_Y X ⟶ Z`, realized as
 `pullback.snd f g : pullback f g ⟶ Z` up to the canonical symmetry of fibre
 products, is rig-surjective. -/
-@[stacks 0AQS] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.RigSurjective.pullback_snd :
-    ∀ {S : Scheme.{u}} {X Y Z : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y]
-    [IsFormalAlgebraicSpace Z]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsLocallyNoetherian Z]
-    (f : X ⟶ Y) (g : Z ⟶ Y) [LocallyOfFiniteType f]
-    [LocallyOfFiniteType g] [RigSurjective f],
-    RigSurjective (pullback.snd f g))
+

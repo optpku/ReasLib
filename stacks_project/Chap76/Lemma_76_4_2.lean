@@ -28,20 +28,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 monomorphism of algebraic spaces over `S` such that for every `T ⟶ Y` the map
 `𝒪_T ⟶ f_{T,*} 𝒪_{X ×_Y T}` is injective. Then `f` is an isomorphism
 (and hence representable by schemes). -/
-@[stacks 0B8B] #check
-  (AlgebraicGeometry.AlgebraicSpace.Monomorphisms.isIso_of_universallyInjectiveStructureSheaf :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [QuasiCompact f] [Mono f]
-    (h_injective : ∀ {T : AlgebraicSpace S} (g : T ⟶ Y),
-      Mono (Modules.unitToPushforwardObjUnit (pullback.snd f g))),
-    IsIso f)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Monomorphisms.relativelyRepresentable_of_universallyInjectiveStructureSheaf :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [QuasiCompact f] [Mono f]
-    (h_injective : ∀ {T : AlgebraicSpace S} (g : T ⟶ Y),
-      Mono (Modules.unitToPushforwardObjUnit (pullback.snd f g))),
-    yoneda.relativelyRepresentable f)
 
 end AlgebraicGeometry.AlgebraicSpace

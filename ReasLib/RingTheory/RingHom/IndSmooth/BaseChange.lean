@@ -25,17 +25,4 @@ universe u
 
 namespace RingHom.IndSmooth
 
-/-- Ind-smooth ring maps are stable under base change. -/
-theorem isStableUnderBaseChange :
-    RingHom.IsStableUnderBaseChange
-      (fun {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) ↦
-        f.IndSmooth) := sorry
-
-/-- The tensor-product base change of an ind-smooth algebra map is
-ind-smooth. -/
-theorem baseChange
-    {R A R' : Type u} [CommRing R] [CommRing A] [CommRing R']
-    [Algebra R A] [Algebra R R'] (hA : (algebraMap R A).IndSmooth) :
-    (algebraMap R' (R' ⊗[R] A)).IndSmooth := sorry
-
 end RingHom.IndSmooth

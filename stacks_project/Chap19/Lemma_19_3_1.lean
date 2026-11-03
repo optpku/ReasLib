@@ -29,10 +29,7 @@ variable (G : Type v) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /- Lemma 19.3.1: `DiscreteModuleCat R G`, the category of discrete `R`-modules with continuous
 `G`-action, has functorial injective embeddings. -/
-@[stacks 04JF "discrete R-G modules"]
-#check (inferInstance : HasFunctorialInjectives (DiscreteModuleCat R G))
 
 /- Lemma 19.3.1, in particular: the category of discrete `G`-modules has functorial injective
 embeddings, by specializing to `R = ℤ`. -/
-@[stacks 04JF "discrete G-modules"]
-#check (inferInstance : HasFunctorialInjectives (DiscreteModuleCat ℤ G))
+

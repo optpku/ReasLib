@@ -54,13 +54,8 @@ variable {k : Type u} [Field k] (V : SchemeOverField k)
 
 #check (SchemeOverField k : Type (u + 1))
 
-#check (variety_iff V :
-  Variety V ↔ IsIntegral V.left ∧ IsSeparated V.hom ∧ Scheme.Hom.FiniteType V.hom)
-
 /- Canonical companion (5): a curve over a field `k`. -/
 #check (Curve V : Prop)
-
-#check (curve_iff V : Curve V ↔ Variety V ∧ topologicalKrullDim V.left = 1)
 
 end
 

@@ -23,8 +23,4 @@ proof-local `letI`. -/
 
 variable {X : RingedSpace.{u}} (U : Opens X.carrier)
 
-@[stacks 08BS "restriction to an open preserves K-injectives"]
-#check
-  moduleRestrictionToOpen_isKInjective (X := X) U
-
 end AlgebraicGeometry.RingedSpace

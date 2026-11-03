@@ -71,13 +71,4 @@ def SchemeAsDisjointUnionOfSpecFiniteSeparable.toSpec
   Limits.Sigma.desc fun i : D.ι ↦
     Spec.map (CommRingCat.ofHom (algebraMap k (D.algebra i)))
 
-/-- A finite-separable spectral coproduct presentation exposes field, finite-dimensional,
-separable, and over-base isomorphism conditions on all of its components. -/
-theorem SchemeAsDisjointUnionOfSpecFiniteSeparable.spec
-    {k : Type u} [Field k] {X : SchemeOverField k}
-    (D : SchemeAsDisjointUnionOfSpecFiniteSeparable k X) :
-    (∀ i : D.ι, IsField (D.algebra i) ∧ FiniteDimensional k (D.algebra i) ∧
-      Algebra.IsSeparable k (D.algebra i)) ∧
-      Nonempty (Over.mk X.hom ≅ Over.mk D.toSpec) := sorry
-
 end AlgebraicGeometry

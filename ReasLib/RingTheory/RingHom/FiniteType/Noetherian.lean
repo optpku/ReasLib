@@ -24,12 +24,4 @@ universe u v
 
 namespace RingHom.FiniteType
 
-/-- The target of a finite-type map from a Noetherian commutative ring is
-Noetherian. -/
-@[stacks 034Z "Noetherian target of a finite-type map"]
-theorem isNoetherianRing
-    {R : Type u} {A : Type v} [CommRing R] [IsNoetherianRing R] [CommRing A]
-    {f : R →+* A} (hf : f.FiniteType) :
-    IsNoetherianRing A := sorry
-
 end RingHom.FiniteType

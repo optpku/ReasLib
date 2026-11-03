@@ -36,16 +36,4 @@ variable [HasExt (Sheaf J AddCommGrpCat.{v})]
 variable [HasSheafify (localizationTopology K) AddCommGrpCat.{v}]
 variable [HasExt (Sheaf (localizationTopology K) AddCommGrpCat.{v})]
 
-/-- Global cohomology after inverse image to the category-of-elements localization of `K`. -/
-@[stacks 07A0 "(2), cohomology on the category-of-elements localization"]
-abbrev cohomology (F : Sheaf J AddCommGrpCat.{v}) (p : ℕ) : AddCommGrpCat.{v} :=
-  AddCommGrpCat.of (((inverseImage K AddCommGrpCat.{v}).obj F).H p)
-
-/-- Lemma 21.13.3 (2): cohomology over `K` is isomorphic to global cohomology after inverse
-image to the category-of-elements localization of `K`. -/
-@[stacks 07A0 "(2), cohomology comparison"]
-theorem cohomologyOverSheaf_isomorphic
-    (F : Sheaf J AddCommGrpCat.{v}) (p : ℕ) :
-    IsIsomorphic (cohomologyOverSheaf K F p) (cohomology K F p) := sorry
-
 end CategoryTheory.Sheaf.Localization

@@ -28,9 +28,4 @@ variable [Group G] [MulAction G N]
 def weightPiece (t : G) (k : ℤ) (mapP mapA : M → N) : Set M :=
   { ξ | t ^ k • mapP ξ = mapA ξ }
 
-/-- Membership in a weight piece is equivalent to the defining weight equation. -/
-@[simp]
-theorem mem_weightPiece (t : G) (k : ℤ) (mapP mapA : M → N) (ξ : M) :
-    ξ ∈ weightPiece t k mapP mapA ↔ t ^ k • mapP ξ = mapA ξ := sorry
-
 end MulAction

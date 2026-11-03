@@ -23,7 +23,5 @@ variable {A B D : FilteredObject C} (f : A ⟶ D) (g : B ⟶ D) [Epi f.hom]
 
 /- Lemma 12.19.6 [05SL]: adjoining an arbitrary summand map to a strict epimorphism preserves
 strictness. -/
-@[stacks 05SL]
-#check (strict_biprodDesc f g : Strict f → Strict (biprod.desc f g))
 
 end CategoryTheory.FilteredObject.Hom

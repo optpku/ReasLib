@@ -21,5 +21,4 @@ divided powers making that map a divided-power morphism. -/
 @[stacks 07H0] #check (gamma.extendsAlong f : Prop)
 
 #check @DividedPowers.Extension
-#check @DividedPowers.extendsAlong_iff
-#check @DividedPowers.extendsAlong_iff_nonempty_extension
+

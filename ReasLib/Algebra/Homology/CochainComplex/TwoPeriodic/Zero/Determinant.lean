@@ -29,21 +29,4 @@ namespace CategoryTheory.TwoPeriodicEndomorphism
 
 variable {R : Type u} [CommRing R] [IsLocalRing R]
 
-/-- The periodic determinant of the complex with differentials `(φ, 0)` is the finite-length
-determinant of the isomorphism `φ`. -/
-theorem determinant_swap_ofZero {M : ModuleCat.{v} R} (hM : IsFiniteLength R M)
-    (φ : M ⟶ M) [IsIso φ] :
-    (determinant (swap (ofZero φ)) hM
-        ((swap_acyclic_iff (ofZero φ)).2 (ofZero_acyclic_of_isIso φ)) :
-      IsLocalRing.ResidueField R) =
-      Module.End.finiteLengthDeterminant φ.hom hM := sorry
-
-/-- The periodic determinant of the complex with differentials `(0, ψ)` is the inverse of the
-finite-length determinant of the isomorphism `ψ`. -/
-theorem determinant_ofZero {M : ModuleCat.{v} R} (hM : IsFiniteLength R M)
-    (ψ : M ⟶ M) [IsIso ψ] :
-    (determinant (ofZero ψ) hM (ofZero_acyclic_of_isIso ψ) :
-      IsLocalRing.ResidueField R) =
-      (Module.End.finiteLengthDeterminant ψ.hom hM)⁻¹ := sorry
-
 end CategoryTheory.TwoPeriodicEndomorphism

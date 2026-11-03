@@ -19,6 +19,3 @@ downstream surface is the common-upper-bound and ordinal comparison APIs.
 
 @[expose] public section
 
-@[stacks 0GS0] #check @Ordinal.ToType.exists_upperBound_of_lift_mk_lt_cof
-
-#check @CategoryTheory.Sites.FilteredColimitSections.isIso_of_ordinal

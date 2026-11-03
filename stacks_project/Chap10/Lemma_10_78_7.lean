@@ -24,7 +24,4 @@ ring.
 @[stacks 02M9 "constant-rank criterion"]
 #check @Module.free_of_flat_of_finrank_eq
 
-@[stacks 02M9 "source-facing specialization"]
-#check @Module.free_of_semilocal_of_connected_spectrum
-
 end

@@ -49,9 +49,4 @@ noncomputable def extension (I : Subobject (unitModule J O)) (alpha : O ⟶ O') 
     Subobject (unitModule J O') :=
   imageSubobject (extensionMap I alpha)
 
-/-- The canonical scalar-extended ideal map factors through the extended ideal sheaf. -/
-theorem extensionMap_factorization (I : Subobject (unitModule J O)) (alpha : O ⟶ O') :
-    factorThruImageSubobject (extensionMap I alpha) ≫ (extension I alpha).arrow =
-      extensionMap I alpha := sorry
-
 end SheafOfModules.RingedSite.IdealSheaf

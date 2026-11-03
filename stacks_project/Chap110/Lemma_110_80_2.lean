@@ -17,6 +17,4 @@ universe u
 `Sheaf.canonicalTopology Scheme`. This is the site-object property
 `GrothendieckTopology.QuasiCompactObject`, not topological quasi-compactness of
 the underlying space of `Spec ℤ`. -/
-@[stacks 0EUG] #check (AlgebraicGeometry.specInt_not_quasiCompactObject :
-    ¬ (CategoryTheory.Sheaf.canonicalTopology AlgebraicGeometry.Scheme.{u}).QuasiCompactObject
-      (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))
+

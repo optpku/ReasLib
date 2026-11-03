@@ -67,46 +67,13 @@ def ofStandard : StandardTopology → DescentTopology
   | .syntomic => .syntomic
   | .fppf => .fppf
 
-/-- The standard-topology embedding preserves the associated scheme precoverage. -/
-theorem precoverageOfStandard (τ : StandardTopology) :
-    (ofStandard τ).precoverage = τ.precoverage := sorry
-
 end AlgebraicGeometry.DescentTopology
 
 namespace CategoryTheory.MorphismProperty
 
 open AlgebraicGeometry
 
-/-- A property of scheme morphisms satisfies descent for `τ` when every descent datum on a
-`τ`-cover whose component structure morphisms have the property is effective. -/
-def SatisfiesDescent
-    (P : MorphismProperty Scheme.{u}) (τ : DescentTopology) : Prop :=
-  ∀ (S : Scheme.{u}) (𝒰 : Scheme.Cover.{u} τ.precoverage S)
-      (D : Scheme.DescentData 𝒰.X 𝒰.f),
-    (∀ i, P (D.obj i).hom) → D.IsEffective
-
-/-- A morphism property satisfies descent exactly when every componentwise instance over
-every cover has effective descent data. -/
-theorem satisfiesDescent_iff
-    (P : MorphismProperty Scheme.{u}) (τ : DescentTopology) :
-    P.SatisfiesDescent τ ↔
-      ∀ (S : Scheme.{u}) (𝒰 : Scheme.Cover.{u} τ.precoverage S)
-        (D : Scheme.DescentData 𝒰.X 𝒰.f),
-          (∀ i, P (D.obj i).hom) → D.IsEffective := sorry
-
 namespace SatisfiesDescent
-
-/-- Apply descent to a specified cover and componentwise morphism property. -/
-theorem effective
-    {P : MorphismProperty Scheme.{u}} {τ : DescentTopology}
-    (h : P.SatisfiesDescent τ) {S : Scheme.{u}}
-    (𝒰 : Scheme.Cover.{u} τ.precoverage S) (D : Scheme.DescentData 𝒰.X 𝒰.f)
-    (hD : ∀ i, P (D.obj i).hom) : D.IsEffective := sorry
-
-/-- A stronger morphism property inherits descent from a weaker one. -/
-theorem of_le
-    {P Q : MorphismProperty Scheme.{u}} {τ : DescentTopology}
-    (hPQ : P ≤ Q) (hQ : Q.SatisfiesDescent τ) : P.SatisfiesDescent τ := sorry
 
 end SatisfiesDescent
 

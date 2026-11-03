@@ -36,33 +36,6 @@ namespace AlgebraicGeometry.Scheme
 -- inherited HasZeroMorphisms/Preadditive instances conflict with the Abelian-induced
 -- structures used by DerivedCategory.Q; suppression must cover prerequisite binder
 -- elaboration as well as the tensor conclusion.
-attribute [-instance] ObjectProperty.instHasZeroMorphismsFullSubcategory
-  Preadditive.fullSubcategory in
-/-- The derived tensor product of bounded-above constructible complexes of
-`Λ`-modules on a scheme's pro-étale site is bounded above and constructible. -/
-theorem constructibleProEtaleModule_derivedTensor
-    {X : Scheme.{u}} {Λ : Type w} [CommRing Λ] [IsNoetherianRing Λ]
-    [∀ Y : Scheme.{u}, HasWeakSheafify (ProEt.topology Y) (ModuleCat.{w} Λ)]
-    [∀ (Y : Scheme.{u}) (U : Y.ProEt),
-      HasWeakSheafify ((ProEt.topology Y).over U) (ModuleCat.{w} Λ)]
-    [∀ {Y : Scheme.{u}} (f : Y ⟶ X) (P : X.ProEtᵒᵖ ⥤ ModuleCat.{w} Λ),
-      (ProEt.baseChange f).op.HasLeftKanExtension P]
-    [Abelian (Sheaf (ProEt.topology X) (ModuleCat.{w} Λ))]
-    [HasDerivedCategory (Sheaf (ProEt.topology X) (ModuleCat.{w} Λ))]
-    [(((ProEt.topology X).W : MorphismProperty (X.ProEtᵒᵖ ⥤ ModuleCat.{w} Λ))).IsMonoidal]
-    [MonoidalPreadditive (Sheaf (ProEt.topology X) (ModuleCat.{w} Λ))]
-    [∀ (K L : CochainComplex (Sheaf (ProEt.topology X) (ModuleCat.{w} Λ)) ℤ),
-      HomologicalComplex.HasMapBifunctor K L
-        (curriedTensor (Sheaf (ProEt.topology X) (ModuleCat.{w} Λ))) (ComplexShape.up ℤ)]
-    [h_derivedTensor :
-      @DerivedTensor.Right.Has (Sheaf (ProEt.topology X) (ModuleCat.{w} Λ)) _ _ _ _ _ _]
-    (K L : DerivedCategory (Sheaf (ProEt.topology X) (ModuleCat.{w} Λ)))
-    (hK : DerivedCategory.IsBoundedAbove K) (hL : DerivedCategory.IsBoundedAbove L)
-    (hK_c : DerivedCategory.cohomologyIn (constructibleProEtaleModule X Λ) K)
-    (hL_c : DerivedCategory.cohomologyIn (constructibleProEtaleModule X Λ) L) :
-    DerivedCategory.IsBoundedAbove (K ⊗ᴸ L) ∧
-      DerivedCategory.cohomologyIn (constructibleProEtaleModule X Λ) (K ⊗ᴸ L) :=
-  sorry
 
 end AlgebraicGeometry.Scheme
 

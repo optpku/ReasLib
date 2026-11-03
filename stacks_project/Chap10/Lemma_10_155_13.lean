@@ -31,8 +31,3 @@ henselization of the source is a strict henselization of the target. -/
 #check @IsStrictHenselizationOf.BaseChange.Tensor.carrier
 #check @IsStrictHenselizationOf.BaseChange.Tensor.algebra
 
-@[stacks 0C2Z]
-#check @IsStrictHenselizationOf.BaseChange.Tensor.isStrict
-#check @IsStrictHenselizationOf.BaseChange.Tensor.isStrict_of_baseResidueField
-#check @IsStrictHenselizationOf.BaseChange.AtPrime.Tensor.isStrict
-#check @IsStrictHenselizationOf.BaseChange.AtPrime.Tensor.isStrict_of_bijectiveComparison

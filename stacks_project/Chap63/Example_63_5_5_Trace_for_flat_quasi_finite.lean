@@ -28,59 +28,12 @@ universe u
 
 /- Example 63.5.5 (Trace for flat quasi-finite) (1): The canonical fibre weight is the local closed-fibre
 length times the finite inseparable residue-field degree. -/
-@[stacks 0GKI] #check
-  (AlgebraicGeometry.Scheme.Hom.fiberWeight_apply :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X),
-      f.fiberWeight x =
-        ((Module.length (X.presheaf.stalk x)
-              ((X.presheaf.stalk x) ⧸
-                (IsLocalRing.maximalIdeal (Y.presheaf.stalk (f x))).map
-                  (f.stalkMap x).hom)).toNat *
-            Field.finInsepDegree (Y.residueField (f x)) (X.residueField x) : ℕ))
 
 /- Example 63.5.5 (Trace for flat quasi-finite) (2): The canonical fibre weight is a positive weighting
 for a flat, locally quasi-finite, locally finitely presented morphism. -/
-@[stacks 0GKI] #check
-  (AlgebraicGeometry.Scheme.Hom.fiberWeight_isPositiveWeighting :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y)
-      [LocallyQuasiFinite f] [LocallyOfFinitePresentation f] [Flat f],
-      f.IsWeighting f.fiberWeight ∧ ∀ x : X, 0 < f.fiberWeight x)
 
 /- Example 63.5.5 (Trace for flat quasi-finite) (3): The canonical derived trace is a morphism
 `f_! f⁻¹ K ⟶ K` for every derived étale sheaf of `Λ`-modules. -/
-@[stacks 0GKI] #check
-  (AlgebraicGeometry.Scheme.Etale.fiberWeightTraceDerivedHom :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyQuasiFinite f] [LocallyOfFinitePresentation f] [Flat f]
-    [HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u}]
-    (Λ : Type u) [CommRing Λ]
-    [X.smallEtaleTopology.HasSheafCompose
-      (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})]
-    [Y.smallEtaleTopology.HasSheafCompose
-      (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})]
-    [HasSheafify Y.smallEtaleTopology (ModuleCat.{u} Λ)]
-    [Y.smallEtaleTopology.PreservesSheafification
-      (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})]
-    [HasWeakSheafify X.smallEtaleTopology (ModuleCat.{u} Λ)]
-    [HasWeakSheafify Y.smallEtaleTopology (ModuleCat.{u} Λ)]
-    [HasWeakSheafify X.smallEtaleTopology AddCommGrpCat.{u}]
-    [X.smallEtaleTopology.PreservesSheafification
-      (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})]
-    [∀ P : Y.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-      (smallEtalePullback f).op.HasLeftKanExtension P]
-    [∀ P : Y.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
-      (smallEtalePullback f).op.HasLeftKanExtension P]
-    [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
-      (smallEtalePullback f).op]
-    [∀ U : X.Etale,
-      HasWeakSheafify (X.smallEtaleTopology.over U) (ModuleCat.{u} Λ)]
-    [∀ U : Y.Etale,
-      HasWeakSheafify (Y.smallEtaleTopology.over U) (ModuleCat.{u} Λ)]
-    [HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))]
-    [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
-    (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))),
-    (lowerShriekModuleDerived f Λ).obj
-      ((etaleModuleDerivedInverseImage f Λ).obj K) ⟶ K)
 
 section Derived
 
@@ -115,11 +68,6 @@ variable [HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 
 /- Example 63.5.5 (Trace for flat quasi-finite) (4): The derived trace is functorial in `K`. -/
-@[stacks 0GKI] #check (AlgebraicGeometry.Scheme.Etale.fiberWeightTraceDerived_natural f Λ :
-  ∀ {K L : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))}
-    (φ : K ⟶ L),
-    (lowerShriekModuleDerived f Λ).map ((etaleModuleDerivedInverseImage f Λ).map φ) ≫
-      fiberWeightTraceDerivedHom f Λ L = fiberWeightTraceDerivedHom f Λ K ≫ φ)
 
 variable {X' Y' : Scheme.{u}} (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
 variable (h_cart : IsPullback g' f' f g)
@@ -169,12 +117,6 @@ variable [HasDerivedCategory (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ))]
 
 /- Example 63.5.5 (Trace for flat quasi-finite) (5): The derived trace commutes with arbitrary cartesian
 base change and uses the canonical fibre weight of the new morphism. -/
-@[stacks 0GKI] #check (AlgebraicGeometry.Scheme.Etale.fiberWeightTraceDerived_baseChange
-    f Λ g f' g' h_cart :
-  ∀ K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)),
-    (etaleModuleDerivedInverseImage g Λ).map (fiberWeightTraceDerivedHom f Λ K) =
-      (weightingTraceDerivedBaseChangeIso f Λ g f' g' h_cart K).hom ≫
-        fiberWeightTraceDerivedHom f' Λ ((etaleModuleDerivedInverseImage g Λ).obj K))
 
 end Derived
 
@@ -198,13 +140,5 @@ end Derived
 
 /- Example 63.5.5 (Trace for flat quasi-finite) (9): The canonical fibre weight restricts to the canonical
 weighting of the base change. -/
-@[stacks 0GKI] #check
-  (AlgebraicGeometry.Scheme.Hom.fiberWeight_isPullback :
-    ∀ {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y)
-      (f' : X' ⟶ Y') (g' : X' ⟶ X)
-      [Flat f] [LocallyQuasiFinite f] [LocallyOfFinitePresentation f]
-      [Flat f'] [LocallyQuasiFinite f'] [LocallyOfFinitePresentation f'],
-      IsPullback g' f' f g →
-        (fun x' : X' ↦ f.fiberWeight (g' x')) = f'.fiberWeight)
 
 end

@@ -47,12 +47,6 @@ global instance, this Prop does not choose noncanonical `CommShift` data. -/
 def HasTriangulatedStructure (F : C ⥤ D) : Prop :=
   ∃ h : F.CommShift ℤ, F.IsTriangulatedWith h
 
-/-- The explicit view of `IsTriangulatedWith` is Mathlib's triangulated
-functor class applied to its specified shift comparison. -/
-theorem isTriangulatedWith_iff (F : C ⥤ D) (h : F.CommShift ℤ) :
-    F.IsTriangulatedWith h ↔
-      @Functor.IsTriangulated C D _ _ _ _ F h _ _ _ _ _ _ _ _ := sorry
-
 section Precomposition
 
 variable {C₁ : Type u₁} {C₂ : Type u₂} {C₃ : Type u₃}
@@ -64,25 +58,6 @@ variable {C₁ : Type u₁} {C₂ : Type u₂} {C₃ : Type u₃}
   [∀ n : ℤ, (shiftFunctor C₂ n).Additive]
   [∀ n : ℤ, (shiftFunctor C₃ n).Additive]
   [Pretriangulated C₁] [Pretriangulated C₂] [Pretriangulated C₃]
-
-/-- Triangulated structures compose.  The existential presentation keeps the comparison data
-out of global typeclass search while exposing the standard closure property to downstream APIs. -/
-@[stacks 014W "composition of triangulated functors"]
-theorem HasTriangulatedStructure.comp
-    (F : C₁ ⥤ C₂) (G : C₂ ⥤ C₃)
-    (hF : F.HasTriangulatedStructure) (hG : G.HasTriangulatedStructure) :
-    (F ⋙ G).HasTriangulatedStructure := sorry
-
-/-- Exactness of a functor is reflected by precomposition with
-an exact functor whose induced map on arrows is essentially surjective. The
-factorization is deliberately expressed by a natural isomorphism, since a
-universal lift rarely gives a definitional equality of functors. -/
-@[stacks 05R7]
-theorem hasTriangulatedStructure_of_precomp_iso
-    (P : C₁ ⥤ C₂) [P.CommShift ℤ] [P.IsTriangulated] [P.mapArrow.EssSurj]
-    (F : C₁ ⥤ C₃) (hF : F.HasTriangulatedStructure)
-    (G : C₂ ⥤ C₃) (hfac : P ⋙ G ≅ F) :
-    G.HasTriangulatedStructure := sorry
 
 end Precomposition
 
@@ -98,12 +73,5 @@ variable {C : Type u} {D : Type v} [Category C] [Category D]
   [∀ n : ℤ, (shiftFunctor D n).Additive]
   [Pretriangulated C] [Pretriangulated D]
   {F : C ⥤ D} {G : D ⥤ C}
-
-/-- The explicit-parameter form of exactness for the right adjoint of an exact functor.
-The shift comparison is the canonical one induced by the adjunction. -/
-@[stacks 0A8D]
-theorem isTriangulatedWith_rightAdjoint (adj : F ⊣ G)
-    [F.CommShift ℤ] [F.IsTriangulated] :
-    G.IsTriangulatedWith (adj.rightAdjointCommShift ℤ) := sorry
 
 end CategoryTheory.Adjunction

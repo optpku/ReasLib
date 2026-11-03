@@ -24,18 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DescentData.Pullback
 
-/-- Pullback on singleton-family descent data is faithful when the top morphism of the
-commutative square is flat and surjective. -/
-instance instFaithfulFunctorOfFlatSurjective {X X' S S' : Scheme.{u}}
-    (a : X ⟶ S) (a' : X' ⟶ S') (h : S' ⟶ S) (f : X' ⟶ X)
-    (sq : CommSq f a' a h) [Flat f] [Surjective f] :
-    (functor a a' h f sq).Faithful := sorry
-
-/-- Pullback on singleton-family descent data along a morphism over a fixed base is faithful
-when the source structure morphism is flat and surjective. -/
-instance instFaithfulFunctorOfFlatSurjectiveDomain {X X' S : Scheme.{u}}
-    (a : X ⟶ S) (a' : X' ⟶ S) (f : X ⟶ X') (sq : CommSq f a a' (𝟙 S))
-    [Flat a] [Surjective a] :
-    (functor a' a (𝟙 S) f sq).Faithful := sorry
-
 end AlgebraicGeometry.Scheme.DescentData.Pullback

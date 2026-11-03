@@ -32,31 +32,11 @@ namespace IsHenselizationOf
 variable {R : Type u} {S : Type v} [CommRing R] [IsLocalRing R]
 variable [CommRing S] [Algebra R S] [IsHenselizationOf R S]
 
-/-- Lemma 15.45.2: the structural map of a henselization is formally etale. -/
-@[stacks 07QN "formally etale henselization map"]
-theorem formallyEtale : (algebraMap R S).FormallyEtale := sorry
-
-/-- Lemma 15.45.2: the structural map of a henselization is formally smooth for the target
-maximal-ideal-adic topology. -/
-@[stacks 07QN "adic formal smoothness of a henselization map"]
-theorem formallySmoothForMaximalIdeal :
-    (algebraMap R S).formally_smooth_for_adic (maximalIdeal S) := sorry
-
 end IsHenselizationOf
 
 namespace IsStrictHenselizationOf
 
 variable {R : Type u} {S : Type v} [CommRing R] [IsLocalRing R]
 variable [CommRing S] [Algebra R S] [IsStrictHenselizationOf R S]
-
-/-- Lemma 15.45.2: the structural map of a strict henselization is formally etale. -/
-@[stacks 07QN "formally etale strict-henselization map"]
-theorem formallyEtale : (algebraMap R S).FormallyEtale := sorry
-
-/-- Lemma 15.45.2: the structural map of a strict henselization is formally smooth for the
-target maximal-ideal-adic topology. -/
-@[stacks 07QN "adic formal smoothness of a strict-henselization map"]
-theorem formallySmoothForMaximalIdeal :
-    (algebraMap R S).formally_smooth_for_adic (maximalIdeal S) := sorry
 
 end IsStrictHenselizationOf

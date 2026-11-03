@@ -45,50 +45,20 @@ variable [IsScalarTower B C M] [IsScalarTower B L M]
 variable [Field K1] [Algebra A K1] [Algebra K K1] [IsScalarTower A K K1]
 variable [FiniteDimensional K K1]
 
-/-- Lemma 15.116.4 (1): a weak solution for `A ⟶ C` descends to `A ⟶ B`. -/
-@[stacks 09ES "Lemma 15.116.4 (1)"]
-theorem weakSolutionFor_of_weakSolutionFor_comp
-    (hK1 : IsWeakSolutionFor A C K M K1) :
-    IsWeakSolutionFor A B K L K1 := sorry
 -- Proof strategy: for a branch `p ⊂ q` of the intermediate normalization, use lying over to
 -- choose a maximal branch `r` of the top normalization above `q`; identify the localized maps as
 -- the tower `(A₁)_p ⟶ (B₁)_q ⟶ (C₁)_r`, then descend ramification index one from
 -- `hK1.branch_spec` by multiplicativity of ramification indices.
 
-/-- Lemma 15.116.4 (2): a solution for `A ⟶ C` descends to `A ⟶ B`. -/
-@[stacks 09ES "Lemma 15.116.4 (2)"]
-theorem solutionFor_of_solutionFor_comp
-    (hK1 : IsSolutionFor A C K M K1) :
-    IsSolutionFor A B K L K1 := sorry
 -- Proof strategy: choose the same lifted branch chain `p ⊂ q ⊂ r`; use the adic formal-smooth
 -- characterization by weak unramifiedness and separable residue fields, descend both conditions
 -- from the composite localized map, and conclude with `IsSolutionFor.iff_forall_ideals`.
 
-/-- Lemma 15.116.4 (3): weak solutions compose when every reduced tensor-product factor is a weak
-solution for `B ⟶ C`. -/
-@[stacks 09ES "Lemma 15.116.4 (3)"]
-theorem weakSolutionFor_comp_of_weakSolutionFor_of_reducedTensorProductFactors
-    (hAB : IsWeakSolutionFor A B K L K1)
-    (hBC :
-      ∀ m : MaximalSpectrum (reduced K L K1),
-        DVR.BaseChange.IsWeakSolutionOnFactor (B := B) (C := C) (K := K) (L := L) (M := M)
-          (K1 := K1) m) :
-    IsWeakSolutionFor A C K M K1 := sorry
 -- Proof strategy: contract a chosen top branch `r` to a maximal intermediate branch `q`, then to
 -- its coordinate `m : MaximalSpectrum (reduced K L K1)` under the finite-product decomposition.
 -- Apply `hAB` on `p ⊂ q`, transport `hBC m` to `q ⊂ r`, and compose the two localized weakly
 -- unramified maps by ramification-index multiplicativity.
 
-/-- Lemma 15.116.4 (4): solutions compose when every reduced tensor-product factor is a solution
-for `B ⟶ C`. -/
-@[stacks 09ES "Lemma 15.116.4 (4)"]
-theorem solutionFor_comp_of_solutionFor_of_reducedTensorProductFactors
-    (hAB : IsSolutionFor A B K L K1)
-    (hBC :
-      ∀ m : MaximalSpectrum (reduced K L K1),
-        DVR.BaseChange.IsSolutionOnFactor (B := B) (C := C) (K := K) (L := L) (M := M)
-          (K1 := K1) m) :
-    IsSolutionFor A C K M K1 := sorry
 -- Proof strategy: use the same branch contraction and factor-coordinate transport as in the weak
 -- theorem; obtain formal smoothness on `p ⊂ q` from `hAB` and on `q ⊂ r` from `hBC m`, then
 -- compose weak ramification and residue-field separability through the localized DVR tower.

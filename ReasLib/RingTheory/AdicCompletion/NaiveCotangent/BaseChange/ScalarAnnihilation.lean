@@ -38,13 +38,4 @@ variable [Algebra.TopologicallyFiniteType I1 B1]
 variable [Fintype ι]
 variable (P : Presentation A1 B1 I1 ι)
 
-/-- For a continuous map of Noetherian ideal pairs and a finite completed
-presentation of a topologically finite type algebra, a scalar acting by zero on
-the completed naive cotangent object in the derived category continues to act
-by zero after canonical completed base change. -/
-theorem smul_id_naiveCotangentObject_eq_zero_of_baseChange (f1 : B1)
-    (hf : f1 • 𝟙 (naiveCotangentObject I1 P) = 0) :
-    (includeLeftToCompletion I2 B1 f1 : completedBaseChange A1 I2 B1) •
-      𝟙 (naiveCotangentObject I2 (Presentation.baseChange I1 I2 hc hI hI2 P)) = 0 := sorry
-
 end Algebra.NaiveCotangent.Adic

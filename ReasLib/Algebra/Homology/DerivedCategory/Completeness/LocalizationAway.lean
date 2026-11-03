@@ -60,32 +60,6 @@ noncomputable abbrev localizationAwayT
     ((DerivedCategory.singleFunctor (ModuleCat A) (0 : ℤ)).obj
       (ModuleCat.of A (Localization.Away f))) K
 
-/-- Lemma 15.92.1 (Stacks `091P`): `T(K, f)` has the presentation-independent homotopy-limit
-property for the multiplication-by-`f` tower. -/
-@[stacks 091P "the homotopy-limit presentation of T(K, f)"]
-theorem localizationAwayT_isHomotopyLimit
-    (H : MonoidalClosed (DerivedCategory (ModuleCat A)))
-    (f : A) (K : DerivedCategory (ModuleCat A)) :
-    HomotopyLimit.IsOf (localizationAwayTower f K) (localizationAwayT H f K) := sorry
-
-/-- Lemma 15.92.1 (Stacks `091P`): `T(K, f)` vanishes exactly when every derived morphism from
-an `A_f`-complex to `K` vanishes after restriction of scalars. -/
-@[stacks 091P "vanishing of the localization-away object"]
-theorem localizationAwayT_isZero_iff
-    (H : MonoidalClosed (DerivedCategory (ModuleCat A)))
-    (f : A) (K : DerivedCategory (ModuleCat A)) :
-    IsZero (localizationAwayT H f K) ↔
-      _root_.DerivedCategory.localizationAwayDerivedHomVanishingCondition f K := sorry
-
-/-- Lemma 15.92.1 (Stacks `091P`): the localization-away derived-Hom condition rewritten as
-vanishing of `T(K, f)`. -/
-@[stacks 091P "the derived localization vanishing criterion"]
-theorem localizationAwayDerivedHomVanishingCondition_iff
-    (H : MonoidalClosed (DerivedCategory (ModuleCat A)))
-    (f : A) (K : DerivedCategory (ModuleCat A)) :
-    _root_.DerivedCategory.localizationAwayDerivedHomVanishingCondition f K ↔
-      IsZero (localizationAwayT H f K) := sorry
-
 end Closed
 
 end CategoryTheory.DerivedCategory
@@ -104,16 +78,6 @@ def moduleLocalizationAwayTVanishing (M : ModuleCat A) (f : A) : Prop :=
 section Closed
 
 variable [MonoidalCategory (DerivedCategory (ModuleCat A))]
-
-/-- Lemma 15.92.1 (Stacks `091P`): module localization-away vanishing is the vanishing of the
-degree-zero specialization of `T(K, f)`. -/
-@[stacks 091P "the module localization-away vanishing criterion"]
-theorem moduleLocalizationAwayTVanishing_iff
-    (H : MonoidalClosed (DerivedCategory (ModuleCat A)))
-    (M : ModuleCat A) (f : A) :
-    moduleLocalizationAwayTVanishing M f ↔
-      IsZero (CategoryTheory.DerivedCategory.localizationAwayT H f
-        ((DerivedCategory.singleFunctor (ModuleCat A) (0 : ℤ)).obj M)) := sorry
 
 end Closed
 

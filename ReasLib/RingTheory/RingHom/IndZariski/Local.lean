@@ -22,10 +22,4 @@ universe u
 
 namespace RingHom.IndZariski
 
-/-- An ind-Zariski ring homomorphism induces an isomorphism on every target
-local ring. -/
-theorem isIsoOnLocalRings {R A : Type u} [CommRing R] [CommRing A]
-    {f : R →+* A} (hf : f.IndZariski) : f.IsIsoOnLocalRings :=
-  sorry
-
 end RingHom.IndZariski

@@ -29,10 +29,5 @@ groupoids over `Over S`. If `f : X ⟶ Y` is a representable 1-morphism and
 `g : Z ⟶ Y` is any 1-morphism, then the base-change projection
 `TwoFibreProduct.fst g f : TwoFibreProduct.apex g f ⟶ Z` is a representable
 1-morphism. -/
-@[stacks 02ZT]
-#check (CategoryTheory.Bicategory.HomProperty.twoFibreProduct_fst
-    (relativelyRepresentable.homProperty (C := Over S)) g f :
-    relativelyRepresentable f →
-      relativelyRepresentable (TwoFibreProduct.fst.{u + 1, u, u + 1, u} g f))
 
 end CategoryTheory.FiberedCategoryOver.Groupoids

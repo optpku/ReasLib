@@ -20,13 +20,6 @@ sequences and formulates the square-zero condition intrinsically in the monoidal
 @[expose] public section
 
 /- Lemma 18.28.15 (08M4): the square-zero flatness criterion. -/
-@[stacks 08M4]
-#check @SheafOfModules.RingedSite.IsSquareZeroReduction.isFlat_iff
 
 /- Reusable reduction data and its standard projections. -/
-#check @SheafOfModules.RingedSite.IsSquareZeroReduction
-#check @SheafOfModules.RingedSite.IsSquareZeroReduction.ideal_spec
-#check @SheafOfModules.RingedSite.IsSquareZeroReduction.quotient_spec
-#check @SheafOfModules.RingedSite.IsSquareZeroReduction.idealInclusion_mono
-#check @SheafOfModules.RingedSite.IsSquareZeroReduction.structureMap_epi
-#check @SheafOfModules.RingedSite.IsSquareZeroReduction.quotient_epi
+

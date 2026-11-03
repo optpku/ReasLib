@@ -23,16 +23,8 @@ universe u
 
 namespace AlgebraicGeometry.QuasiAffineHom
 
-/-- Every quasi-affine scheme morphism is ind-quasi-affine. -/
-theorem indQuasiAffineHom {X Y : Scheme.{u}} {f : X ⟶ Y}
-    (hf : QuasiAffineHom f) : IndQuasiAffineHom f := sorry
-
 end AlgebraicGeometry.QuasiAffineHom
 
 namespace AlgebraicGeometry.IsImmersion
-
-/-- Every immersion of schemes is ind-quasi-affine. -/
-theorem indQuasiAffineHom {X Y : Scheme.{u}} {f : X ⟶ Y}
-    (hf : IsImmersion f) : IndQuasiAffineHom f := sorry
 
 end AlgebraicGeometry.IsImmersion

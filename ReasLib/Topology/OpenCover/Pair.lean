@@ -35,9 +35,4 @@ def pair (U V : Opens X) : Bool → Opens X
   | false => U
   | true => V
 
-/-- Two opens form an open cover when their supremum is the top open. -/
-@[stacks 05EV "two-member open-cover criterion"]
-theorem pair_isOpenCover {U V : Opens X} (hcover : U ⊔ V = ⊤) :
-    IsOpenCover (pair U V) := sorry
-
 end TopologicalSpace.OpenCover

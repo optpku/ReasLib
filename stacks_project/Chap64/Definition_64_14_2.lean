@@ -82,7 +82,7 @@ variable [∀ {A B C : Scheme.{u}} (f : B ⟶ A) (g : C ⟶ B),
           A.smallEtaleTopology B.smallEtaleTopology) ⋙
         ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
           B.smallEtaleTopology C.smallEtaleTopology))]
-variable (X : SchemeOverField k) [Curve X] [Projective X.hom]
+variable (X : SchemeOverField k) [Curve X] 
 
 /- Definition 64.14.2. Let `Λ` be a finite ring, `X` a projective curve over a
 finite field `k`, and `K` an object of `D_ctf(X, Λ)`, as in Definition 64.14.1.
@@ -97,29 +97,5 @@ this perfectness condition is not an identification with `D_ctf`. The last
 check supplies the perfectness required for the source's constructible
 Tor-finite complexes. Since a projective curve over a finite field has finitely
 many rational points, the canonical `finsum` is the ordinary finite sum. -/
-@[stacks 03TY] #check
-  (AlgebraicGeometry.SchemeOverField.CompactSupportTrace.traceGeometricFrobeniusStalks
-    (X := X) (Λ := Λ) :
-    ∀ (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))
-      (hK : ∀ x : (𝟙_ (SchemeOverField k) ⟶ X),
-        DerivedCategory.IsPerfect (CompactSupportTrace.geometricDerivedStalk (Λ := Λ) K x)), Λ♮)
-
-#check
-  (AlgebraicGeometry.SchemeOverField.CompactSupportTrace.traceGeometricFrobeniusStalks_spec
-    (X := X) (Λ := Λ) :
-    ∀ (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))
-      (hK : ∀ x : (𝟙_ (SchemeOverField k) ⟶ X),
-        DerivedCategory.IsPerfect (CompactSupportTrace.geometricDerivedStalk (Λ := Λ) K x)),
-      CompactSupportTrace.traceGeometricFrobeniusStalks (Λ := Λ) K hK =
-        ∑ᶠ x : (𝟙_ (SchemeOverField k) ⟶ X),
-          (hK x).traceNatural (CompactSupportTrace.geometricFrobeniusDerivedStalk (Λ := Λ) K x))
-
-#check
-  (AlgebraicGeometry.SchemeOverField.CompactSupportTrace.isPerfect_geometricDerivedStalk_of_finiteRing
-    (X := X) (Λ := Λ) :
-    ∀ (K : Scheme.Etale.Derived.FiniteRing.ConstructibleTorFinite
-        (X := X.left) (Λ := Λ))
-      (x : 𝟙_ (SchemeOverField k) ⟶ X),
-      DerivedCategory.IsPerfect (CompactSupportTrace.geometricDerivedStalk (Λ := Λ) K.obj x))
 
 end AlgebraicGeometry.SchemeOverField

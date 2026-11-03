@@ -23,10 +23,5 @@ algebraic stack `Z` whose underlying topological space is a singleton and a
 locally-of-finite-type morphism `f : Z ⟶ X` with image `{x}` on points; and
 the residual gerbe of `X` at `x` exists and its canonical inclusion into `X`
 is locally of finite type. -/
-@[stacks 06G3] #check (AlgebraicGeometry.AlgebraicStack.isFiniteTypePoint_tfae :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X] (x : Points X),
-    List.TFAE
-      [IsFiniteTypePoint x, existsSingletonLocallyOfFiniteType x,
-        existsResidualGerbeLocallyOfFiniteType x])
 
 end AlgebraicGeometry.AlgebraicStack

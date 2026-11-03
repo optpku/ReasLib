@@ -37,33 +37,4 @@ instance algebra_parabolaAdjoin (k : Type u) [Field k] :
   ((Ideal.Quotient.mk (parabolaIdeal k)).comp
     (MvPolynomial.rename Fin.castSucc).toRingHom).toAlgebra
 
-/-- In `parabolaAdjoin k`, the square of the image of `X 0` equals the image of `X 1`. -/
-theorem parabolaAdjoin_X0_sq (k : Type u) [Field k] :
-    algebraMap (MvPolynomial (Fin 2) k) (parabolaAdjoin k) (MvPolynomial.X 0) ^ 2 =
-      algebraMap (MvPolynomial (Fin 2) k) (parabolaAdjoin k) (MvPolynomial.X 1) :=
-  sorry
-
-/-- In `parabolaAdjoin k`, the square of the image of `X 2` equals the image of `X 0`. -/
-theorem parabolaAdjoin_X2_sq (k : Type u) [Field k] :
-    Ideal.Quotient.mk (parabolaIdeal k) (MvPolynomial.X 2) ^ 2 =
-      Ideal.Quotient.mk (parabolaIdeal k) (MvPolynomial.X 0) :=
-  sorry
-
-/-- The algebra map sends `X i` to the class of `X i.castSucc` in `parabolaAdjoin k`. -/
-theorem algebraMap_parabolaAdjoin_X (k : Type u) [Field k] (i : Fin 2) :
-    algebraMap (MvPolynomial (Fin 2) k) (parabolaAdjoin k) (MvPolynomial.X i) =
-      Ideal.Quotient.mk (parabolaIdeal k) (MvPolynomial.X i.castSucc) :=
-  sorry
-
-/-- The map on spectra induced by the parabola quotient over an algebraically closed field is specializing. -/
-theorem specializingMap_comap_parabolaAdjoin {k : Type u} [Field k] [IsAlgClosed k] :
-    SpecializingMap
-      (comap (algebraMap (MvPolynomial (Fin 2) k) (parabolaAdjoin k))) :=
-  sorry
-
-/-- The parabola quotient over an algebraically closed field does not have going down. -/
-theorem not_hasGoingDown_parabolaAdjoin {k : Type u} [Field k] [IsAlgClosed k] :
-    ¬ Algebra.HasGoingDown (MvPolynomial (Fin 2) k) (parabolaAdjoin k) :=
-  sorry
-
 end GoingUpDown.Parabola

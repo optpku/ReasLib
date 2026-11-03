@@ -32,22 +32,8 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.Hom
 
 variable {S : Scheme.{u}} {B X : AlgebraicSpace S}
-  [UniversallyCatenary B] [IsQuasiSeparated B]
+   [IsQuasiSeparated B]
 variable (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-variable (δ : Points B → ℤ) [IsDimensionFunction δ]
-
-/-- For a closed subspace of relative dimension at most `k + 1`, first-Chern
-intersection of its degree-`k + 1` associated cycle with an invertible module
-is the Chow class of the degree-`k` zero-subspace cycle of any regular section
-of that module restricted to the closed subspace. -/
-theorem firstChernClassCap_closedSubspace_eq_zeroSchemeCycle
-    (L : X.Modules) [isInvertibleObject L] (Y : ClosedSubspace X)
-    (s : ((Modules.pullback Y.ι).obj L).sections)
-    [IsRegularSection ((Modules.pullback Y.ι).obj L) s] (k : ℤ)
-    (hY : closedSubspaceDeltaDimension f δ Y ≤ ((k + 1 : ℤ) : EInt)) :
-    firstChernClassCap f δ L k (closedSubspaceCycleInDegree f δ Y (k + 1)) =
-      chowMk f δ k
-        (closedSubspaceCycleInDegree f δ (ClosedSubspace.zeroSchemeRestrict Y L s) k) :=
-  sorry
+variable (δ : Points B → ℤ) 
 
 end AlgebraicGeometry.AlgebraicSpace.Hom

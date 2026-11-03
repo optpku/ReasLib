@@ -8,7 +8,6 @@ module
 
 public import ReasLib.CategoryTheory.Sites.Grothendieck.AugmentationCech
 
-
 /-! Construction bridge for the augmented Čech cochain of abelian sheaves. -/
 
 @[expose] public section
@@ -40,9 +39,5 @@ variable [∀ (n : SimplexCategory) (P : (F.obj (op n))ᵒᵖ ⥤ AddCommGrpCat.
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ ⥤ AddCommGrpCat.{w}),
     ((F.map φ.op).toFunctor).op.HasPointwiseRightKanExtension P]
 variable [HasEqualizers (Sheaf K.toGrothendieck AddCommGrpCat.{w})]
-
-#check (CategoryTheory.Grothendieck.fiberAugmentationCechCochain F J K u0 :
-  Sheaf (topology F J) AddCommGrpCat.{w} →
-    CochainComplex (Sheaf K.toGrothendieck AddCommGrpCat.{w}) ℤ)
 
 end CategoryTheory.Grothendieck

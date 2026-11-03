@@ -32,20 +32,4 @@ namespace AlgebraicGeometry.FormalAlgebraicSpace
 
 variable {S : Scheme.{u}}
 
-/-- If `X` is a countably indexed affine formal algebraic space,
-then `H^n(X_étale, 𝒪_X) = 0` for every `n > 0`. Here `𝒪_X` is a sheaf of rings
-on the small étale site whose value on each `U_red` is the inverse-limit ring of
-stage global sections of a directed affine thickening presentation of `U`. -/
-theorem isZero_cohomology_structureSheaf (X : (Over S)ᵒᵖ ⥤ Type u)
-    [AffineFormalAlgebraicSpace.IsCountablyIndexedAffine X] [Reduction X]
-    (𝒪 : Sheaf (AlgebraicSpace.smallEtaleTopology (reduction X)) RingCat.{u})
-    [IsStructureSheaf 𝒪] (n : ℕ) (hn : 0 < n)
-    [HasSheafify (AlgebraicSpace.smallEtaleTopology (reduction X)) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (AlgebraicSpace.smallEtaleTopology (reduction X)) AddCommGrpCat.{u})] :
-    IsZero
-      ((Sheaf.functorH (AlgebraicSpace.smallEtaleTopology (reduction X)) n).obj
-        ((sheafCompose (AlgebraicSpace.smallEtaleTopology (reduction X))
-            (forget₂ RingCat.{u} AddCommGrpCat.{u})).obj 𝒪)) :=
-  sorry
-
 end AlgebraicGeometry.FormalAlgebraicSpace

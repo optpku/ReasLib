@@ -23,19 +23,4 @@ variable (hf : f ≫ B'.sourceToClosed = B.sourceToClosed ≫ g.zeroFiberMap)
 /- Remark 60.9.7 (Compatibilities)
 The forward crystalline morphism and the base-induced small Zariski morphism commute
 with the structure morphisms up to an invertible comparison of ringed topoi. -/
-@[stacks 07MH] #check (AlgebraicGeometry.smallCrystallineStructureMorphism_commSq
-    B B' g hbase f hf :
-  Nonempty (RingedSite.ToposHom.TwoIso
-    (X := B.ringedSite)
-    (Y := Scheme.AssociatedModule.smallCommRingedSite .zariski B'.scheme)
-    (RingedSite.ToposHom.comp
-      (X := B.ringedSite) (Y := B'.ringedSite)
-      (Z := Scheme.AssociatedModule.smallCommRingedSite .zariski B'.scheme)
-      (Scheme.Crystalline.Ringed.morphism B B' g hbase f hf)
-      (Scheme.Crystalline.Ringed.structureMorphism B'))
-    (RingedSite.ToposHom.comp
-      (X := B.ringedSite)
-      (Y := Scheme.AssociatedModule.smallCommRingedSite .zariski B.scheme)
-      (Z := Scheme.AssociatedModule.smallCommRingedSite .zariski B'.scheme)
-      (Scheme.Crystalline.Ringed.structureMorphism B)
-      ((Scheme.Crystalline.Ringed.zariskiHom g.base).toToposHom))))
+

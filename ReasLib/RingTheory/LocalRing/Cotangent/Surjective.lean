@@ -73,30 +73,6 @@ private theorem quotientMap_surjective_of_map_surjective
   change (maximalIdeal B).toCotangent ⟨algebraMap A B a, _⟩ = x
   simpa using himage
 
-/-- If the target maximal ideal is finitely generated, surjectivity on
-cotangent spaces forces the source maximal ideal to generate the target
-maximal ideal. -/
-@[stacks 0E8M "cotangent surjectivity controls the maximal ideal"]
-theorem map_maximalIdeal_eq (hfg : (maximalIdeal B).FG)
-    (hcot : Function.Surjective (map A B)) :
-    Ideal.map (algebraMap A B) (maximalIdeal A) = maximalIdeal B := by
-  let ι : Ideal.map (algebraMap A B) (maximalIdeal A) →ₗ[B] maximalIdeal B :=
-    Submodule.inclusion (IsLocalRing.map_maximalIdeal_le (algebraMap A B))
-  have hquot : Function.Surjective (ι.quotientMapByIdeal (maximalIdeal B)) :=
-    quotientMap_surjective_of_map_surjective (A := A) (B := B) hcot
-  -- Local instance justification (proof-local temporary data): Nakayama consumes finite
-  -- generation of the target maximal ideal through the standard `Module.Finite` interface.
-  letI : Module.Finite B (maximalIdeal B) := Module.Finite.of_fg hfg
-  have hsurj : Function.Surjective ι := by
-    refine LinearMap.surjective_of_quotientMapByIdeal_surjective_of_le_jacobson
-      ι (maximalIdeal B) hquot ?_
-    simp [IsLocalRing.ringJacobson_eq_maximalIdeal]
-  apply le_antisymm (IsLocalRing.map_maximalIdeal_le (algebraMap A B))
-  intro x hx
-  obtain ⟨y, hy⟩ := hsurj ⟨x, hx⟩
-  have hy_val : y.1 = x := congrArg Subtype.val hy
-  simpa [hy_val] using y.2
-
 private theorem quotientMap_surjective_of_residueFieldMap_surjective
     (hres : Function.Surjective (ResidueField.map (algebraMap A B)))
     (hmap : Ideal.map (algebraMap A B) (maximalIdeal A) = maximalIdeal B) :
@@ -158,24 +134,5 @@ private theorem quotientMap_surjective_of_residueFieldMap_surjective
   refine ⟨Submodule.Quotient.mk a, ?_⟩
   apply e₁.injective
   exact he₂inj hy'
-
-/-- A finite local algebra map is surjective when it is surjective on residue
-fields and cotangent spaces and the target maximal ideal is finitely
-generated. -/
-@[stacks 0E8M "finite local algebra surjectivity criterion"]
-theorem algebraMap_surjective (hf : Module.Finite A B) (hfg : (maximalIdeal B).FG)
-    (hres : Function.Surjective (ResidueField.map (algebraMap A B)))
-    (hcot : Function.Surjective (map A B)) :
-    Function.Surjective (algebraMap A B) := by
-  have hmap := map_maximalIdeal_eq (A := A) (B := B) hfg hcot
-  have hquot :
-      Function.Surjective ((Algebra.linearMap A B).quotientMapByIdeal (maximalIdeal A)) :=
-    quotientMap_surjective_of_residueFieldMap_surjective (A := A) (B := B) hres hmap
-  -- Local instance justification (proof-local temporary data): the explicit finiteness
-  -- hypothesis is passed to Nakayama through its canonical typeclass interface.
-  letI : Module.Finite A B := hf
-  refine LinearMap.surjective_of_quotientMapByIdeal_surjective_of_le_jacobson
-    (Algebra.linearMap A B) (maximalIdeal A) hquot ?_
-  simp [IsLocalRing.ringJacobson_eq_maximalIdeal]
 
 end IsLocalRing.CotangentSpace

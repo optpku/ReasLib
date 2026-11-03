@@ -26,16 +26,4 @@ universe u v
 
 namespace CategoryTheory.ShortComplex.ShortExact
 
-/-- Lemma 10.104.8 (00NE): in a short exact sequence with finite-free middle
-term over a `d`-dimensional Cohen--Macaulay local ring, either the cokernel is
-zero, the kernel has greater depth, or both endpoint depths equal `d`. -/
-@[stacks 00NE]
-theorem moduleDepth_kernel_trichotomy_of_finiteFree
-    {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-    [Module.CohenMacaulay R R] {S : ShortComplex (ModuleCat.{v} R)}
-    [Module.Free R S.X₂] [Module.Finite R S.X₂]
-    {d : ℕ} (hdim : ringKrullDim R = d) (hS : S.ShortExact) :
-    Subsingleton S.X₃ ∨ moduleDepth R S.X₁ > moduleDepth R S.X₃ ∨
-      moduleDepth R S.X₁ = d ∧ moduleDepth R S.X₃ = d := sorry
-
 end CategoryTheory.ShortComplex.ShortExact

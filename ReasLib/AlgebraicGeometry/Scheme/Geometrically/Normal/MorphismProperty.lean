@@ -27,10 +27,4 @@ namespace AlgebraicGeometry.SchemeOverField
 
 variable {k : Type u} [Field k]
 
-/-- A scheme over a field is geometrically normal exactly when its structure morphism
-has the geometric form of the normal-scheme property. -/
-theorem geometricallyNormal_iff_geometrically
-    (X : Over (Spec (CommRingCat.of k))) :
-    geometricallyNormal X ↔ geometrically Scheme.isNormal X.hom := sorry
-
 end AlgebraicGeometry.SchemeOverField

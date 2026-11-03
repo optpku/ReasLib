@@ -31,12 +31,4 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 variable [HasDerivedCategory.{wA} A]
 variable [HasDerivedCategory.{wSys} (SequentialInverseSystem A)]
 
-/-- A derived morphism is a stagewise pro-isomorphism exactly when its
-canonical sequential representative admits a representative inverse. -/
-@[stacks 091B]
-theorem iff_hasRepresentativeInverse
-    {K L : DerivedCategory (SequentialInverseSystem A)} (f : K ⟶ L) :
-    DerivedLimit.Pro.isomorphisms A f ↔
-      (DerivedLimit.Pro.representative f).HasRepresentativeInverse := sorry
-
 end CategoryTheory.DerivedLimit.Pro.isomorphisms

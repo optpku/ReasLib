@@ -20,10 +20,5 @@ The retract and binary-biproduct APIs for perfect derived module sheaves are own
 
 /- Lemma 21.47.8 (08GA): if a binary biproduct of derived `𝒪_X`-modules is perfect, then both
 summands are perfect. -/
-@[stacks 08GA] #check @RingedSite.Hom.ModuleDerived.isPerfect_summands_of_biprod
-
-#check @RingedSite.Hom.ModuleDerived.isPerfect_isStableUnderRetracts
-#check @RingedSite.Hom.ModuleDerived.isPerfect_left_of_biprod
-#check @RingedSite.Hom.ModuleDerived.isPerfect_right_of_biprod
 
 end

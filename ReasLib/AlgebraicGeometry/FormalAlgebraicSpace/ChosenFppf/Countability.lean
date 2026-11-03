@@ -30,19 +30,5 @@ universe u v
 namespace AlgebraicGeometry
 namespace IsAffineFormalAlgebraicSpace
 
-/-- An affine formal algebraic space has a sequential affine-thickening
-presentation if and only if it has a countable directed affine-thickening
-presentation. -/
-theorem exists_natDirectedAffineThickeningColimit_iff
-    {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-    (X : Sheaf (𝒮.bigTopology S) (Type (max u v)))
-    [IsAffineFormalAlgebraicSpace X] :
-    (∃ D : ℕ ⥤ 𝒮.bigAffineSite S, IsNatDirectedAffineThickeningColimit D X) ↔
-      (∃ (Λ : Type (max u v)) (_ : Preorder Λ) (_ : IsDirected Λ (· ≤ ·))
-          (_ : Countable Λ) (D : Λ ⥤ 𝒮.bigAffineSite S),
-        IsDirectedAffineThickeningColimit D X) := sorry
-
 end IsAffineFormalAlgebraicSpace
 end AlgebraicGeometry

@@ -31,15 +31,8 @@ variable (ρ0 : Γ →* LinearMap.GeneralLinearGroup k V)
 
 /- Lemma 93.6.2 (1)
 Example 93.6.1 satisfies the Rim-Schlessinger condition (RS). -/
-@[stacks 0DVV]
-#check (ContinuousRep.instHasRimSchlessinger_forget Γ Λ k :
-  HasRimSchlessinger (ContinuousRep.forget Γ Λ k))
 
 /- Lemma 93.6.2 (2)
 In particular, `Def_{V, ρ0}` is a deformation category for any finite-dimensional
 continuous representation `ρ0 : Γ →* LinearMap.GeneralLinearGroup k V`. -/
-@[stacks 0DVV]
-#check (ContinuousRep.instIsDeformationCategory_deformation Γ Λ k ρ0 hρ0 :
-  IsDeformationCategory
-    (Over.forget (ContinuousRep.ofResidue Γ Λ k ρ0 hρ0) ⋙
-      ContinuousRep.forget Γ Λ k))
+

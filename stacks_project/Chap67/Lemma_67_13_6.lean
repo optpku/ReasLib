@@ -33,10 +33,5 @@ small étale site of `Z`, the stalk of `i_small,* F` at `zbar.map i` is
 identified with the stalk of `F` at `zbar` by the canonical comparison.
 These are the correctly typed stalk locations in the source proof: the direct image
 is a sheaf on `X`, while `F` is a sheaf on `Z`. -/
-@[stacks 0DK1] #check
-  (AlgebraicGeometry.AlgebraicSpace.stalk_pushforward_closedImmersion :
-    ∀ {S : Scheme.{u}} {X Z : AlgebraicSpace S} (i : Z ⟶ X) [IsClosedImmersion i]
-      (F : Sheaf (smallEtaleTopology Z) (Type (u + 1))) (zbar : GeometricPoint Z),
-      Function.Bijective (GeometricPoint.stalkPushforwardClosedImmersion i F zbar))
 
 end AlgebraicGeometry.AlgebraicSpace

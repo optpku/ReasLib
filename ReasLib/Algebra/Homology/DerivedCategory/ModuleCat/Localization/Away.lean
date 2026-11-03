@@ -43,29 +43,4 @@ abbrev homology (f : R) (i : ℤ) (M : DerivedCategory (ModuleCat R)) :
   ModuleCat.of (Localization.Away f)
     (LocalizedModule.Away f ((DerivedCategory.homologyFunctor (ModuleCat R) i).obj M))
 
-/-- Stacks `0H84`, in arbitrary degree: if the homology of `M` below `n`
-vanishes after localization away from `f`, and the cone of multiplication by
-`f` lies in degrees `≥ n - 1`, then `M` lies in degrees `≥ n`. -/
-@[stacks 0H84 "principal-localization criterion for a derived lower bound"]
-theorem isGE_of_smul_cone
-    {M X : DerivedCategory (ModuleCat R)} {f : R} {g : M ⟶ X}
-    {δ : X ⟶ M⟦(1 : ℤ)⟧} {n : ℤ}
-    (hT : Triangle.mk (f • 𝟙 M) g δ ∈
-      distTriang (DerivedCategory (ModuleCat R)))
-    (hAway : ∀ i : ℤ, i < n → IsZero (homology f i M))
-    (hX : X.IsGE (n - 1)) :
-    M.IsGE n := sorry
-
-/-- The degree-zero specialization of `isGE_of_smul_cone`, kept as the direct
-source-facing bridge for the principal-localization criterion. -/
-@[stacks 0H84 "degree-zero principal-localization criterion"]
-theorem isGE_zero_of_smul_cone
-    {M X : DerivedCategory (ModuleCat R)} {f : R} {g : M ⟶ X}
-    {δ : X ⟶ M⟦(1 : ℤ)⟧}
-    (hT : Triangle.mk (f • 𝟙 M) g δ ∈
-      distTriang (DerivedCategory (ModuleCat R)))
-    (hAway : ∀ i : ℤ, i < 0 → IsZero (homology f i M))
-    (hX : X.IsGE (-1)) :
-    M.IsGE 0 := sorry
-
 end CategoryTheory.DerivedCategory.LocalizationAway

@@ -27,11 +27,4 @@ namespace PrimeSpectrum
 
 variable {A : Type u} [CommRing A]
 
-/-- Lemma 15.11.16 (Stacks `09Y6`): if `(A, I)` is a henselian pair and `p` is a prime of
-`A`, then `V(p + I)` is connected. -/
-@[stacks 09Y6]
-theorem connectedSpace_zeroLocus_prime_add_of_henselianRing
-    (I : Ideal A) [HenselianRing A I] (p : PrimeSpectrum A) :
-    ConnectedSpace (zeroLocus (((p.asIdeal + I : Ideal A) : Set A))) := sorry
-
 end PrimeSpectrum

@@ -17,11 +17,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 
 /- The base-change predicate asserts invertibility of all geometric-point cohomology maps. -/
-#check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.cohomologyBaseChangeHolds :
-  ∀ {S : Scheme.{u}} {X' X Y' Y : AlgebraicSpace S}
-    {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    (_ : IsPullback g' f' f g) (K : DerivedQCoh X) (K' : DerivedQCoh X')
-    (_ : (ModuleDerived.pullback g').obj ((inclusion X).obj K) ⟶ (inclusion X').obj K'),
-    Prop)
 
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

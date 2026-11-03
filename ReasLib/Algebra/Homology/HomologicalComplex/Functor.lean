@@ -29,11 +29,4 @@ variable {I : Type uI} {C : Type uC} {D : Type uD}
   [Category.{vC} C] [Category.{vD} D]
   [HasZeroMorphisms C] [HasZeroMorphisms D]
 
-/-- Applying a zero-morphism-preserving functor to a complex commutes with its canonical
-degree-indexed short complex. -/
-@[simp]
-theorem mapHomologicalComplex_obj_sc (F : C ⥤ D) [F.PreservesZeroMorphisms]
-    (c : ComplexShape I) (K : HomologicalComplex C c) (i : I) :
-    ((F.mapHomologicalComplex c).obj K).sc i = (K.sc i).map F := sorry
-
 end CategoryTheory.Functor

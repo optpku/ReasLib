@@ -42,38 +42,6 @@ variable [Algebra R A] [Algebra R R']
 
 local notation "Aprime" => A ⊗[R] R'
 
-/-- Lemma 15.82.12 (067A): the explicit derived base-change object. -/
-@[stacks 067A "derived tensor base-change object"]
-noncomputable abbrev torIndependentBaseChange (K : DerivedCategory (ModuleCat A)) :
-    DerivedCategory (ModuleCat Aprime) :=
-  (ModuleCat.derivedExtensionOfScalars (algebraMap A Aprime)).obj K
-
-/-- Lemma 15.82.12 (067A), bounded clause: Tor-independent base change preserves relative
-`m`-pseudo-coherence. -/
-@[stacks 067A "Tor-independent base change of relative m-pseudo-coherence"]
-theorem isMPseudoCoherentRelativeTo_torIndependentBaseChange
-    [Algebra.FiniteType R A]
-    (K : DerivedCategory (ModuleCat A)) (m : ℤ)
-    (hTor : ModuleCat.Tor.IsIndependent (ModuleCat.of R A) (ModuleCat.of R R'))
-    (hK : K.IsMPseudoCoherentRelativeTo R m) :
-    letI : Algebra.FiniteType R' Aprime :=
-      Algebra.FiniteType.equiv (Algebra.FiniteType.baseChange R')
-        (Algebra.TensorProduct.commRight R R' A)
-    (torIndependentBaseChange (R := R) (A := A) (R' := R') K).IsMPseudoCoherentRelativeTo R' m := sorry
-
-/-- Lemma 15.82.12 (067A), unbounded clause: Tor-independent base change preserves relative
-pseudo-coherence. -/
-@[stacks 067A "Tor-independent base change of relative pseudo-coherence"]
-theorem isPseudoCoherentRelativeTo_torIndependentBaseChange
-    [Algebra.FiniteType R A]
-    (K : DerivedCategory (ModuleCat A))
-    (hTor : ModuleCat.Tor.IsIndependent (ModuleCat.of R A) (ModuleCat.of R R'))
-    (hK : K.IsPseudoCoherentRelativeTo R) :
-    letI : Algebra.FiniteType R' Aprime :=
-      Algebra.FiniteType.equiv (Algebra.FiniteType.baseChange R')
-        (Algebra.TensorProduct.commRight R R' A)
-    (torIndependentBaseChange (R := R) (A := A) (R' := R') K).IsPseudoCoherentRelativeTo R' := sorry
-
 end CategoryTheory.DerivedCategory
 
 end

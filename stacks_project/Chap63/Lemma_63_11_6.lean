@@ -43,14 +43,7 @@ variable {Λ : Type u} [CommRing Λ]
   [HasDerivedCategory (Sheaf (smallEtaleTopology Y) (ModuleCat.{u} Λ))]
   [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-  [((@etaleExtensionByZero _ _ (Compactification.Of.ι P) inferInstance
-    (ModuleCat.{u} Λ) inferInstance inferInstance sP.isRightAdjoint)).Additive]
-  [PreservesFiniteLimits
-  ((@etaleExtensionByZero _ _ (Compactification.Of.ι P) inferInstance
-    (ModuleCat.{u} Λ) inferInstance inferInstance sP.isRightAdjoint))]
-  [PreservesFiniteColimits
-  ((@etaleExtensionByZero _ _ (Compactification.Of.ι P) inferInstance
-    (ModuleCat.{u} Λ) inferInstance inferInstance sP.isRightAdjoint))]
+
   [aP : (etaleModulePushforward (Over.hom P.obj.right) Λ).Additive]
   [HasRightDerivedFunctor
   (@RightDerived.Cochain.toDerived
@@ -72,12 +65,7 @@ variable {Λ : Type u} [CommRing Λ]
   (HomologicalComplex.quasiIso
     (Sheaf (smallEtaleTopology X.left) (ModuleCat.{u} Λ))
     (ComplexShape.up ℤ))]
-  [(etaleRestrictionSheaf (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-  [PreservesFiniteLimits
-  (etaleRestrictionSheaf (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-  [PreservesFiniteColimits
-  (etaleRestrictionSheaf (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
   [aJ : (etaleModulePushforward (Compactification.Of.ι P) Λ).Additive]
   [PreservesFiniteLimits
   (((smallEtalePullback (Compactification.Of.ι P)).sheafPushforwardContinuous (ModuleCat.{u} Λ) (smallEtaleTopology (Over.left P.obj.right)) (smallEtaleTopology X.left)))]
@@ -102,13 +90,8 @@ variable {Λ : Type u} [CommRing Λ]
   (HomologicalComplex.quasiIso
     (Sheaf (smallEtaleTopology X.left) (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
 
-variable [rp : (etaleModulePushforward (Over.hom P.obj.right) Λ).IsRightAdjoint]
-  [(@etaleModuleInverseImage Λ inferInstance _ _ (Over.hom P.obj.right) rp).Additive]
-  [PreservesFiniteLimits (@etaleModuleInverseImage Λ inferInstance _ _ (Over.hom P.obj.right) rp)]
-  [PreservesFiniteColimits (@etaleModuleInverseImage Λ inferInstance _ _ (Over.hom P.obj.right) rp)]
+variable 
 
-  [mX : MonoidalCategory (DerivedCategory (Sheaf (smallEtaleTopology X.left) (ModuleCat.{u} Λ)))]
-  [MonoidalClosed (DerivedCategory (Sheaf (smallEtaleTopology X.left) (ModuleCat.{u} Λ)))]
   [mP : MonoidalCategory (DerivedCategory (Sheaf (smallEtaleTopology (Over.left P.obj.right)) (ModuleCat.{u} Λ)))]
   [MonoidalClosed (DerivedCategory (Sheaf (smallEtaleTopology (Over.left P.obj.right)) (ModuleCat.{u} Λ)))]
   [mY : MonoidalCategory (DerivedCategory (Sheaf (smallEtaleTopology Y) (ModuleCat.{u} Λ)))]
@@ -133,10 +116,7 @@ variable [rp : (etaleModulePushforward (Over.hom P.obj.right) Λ).IsRightAdjoint
   @GradedObject.HasTensor₄ObjExt ℤ inferInstance _ inferInstance
     (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology X.left) Λ
     inferInstance sX.isRightAdjoint inferInstance) A B C D]
-  [@DerivedCategory.DerivedTensor.Bifunctor.Has (Sheaf (smallEtaleTopology X.left) (ModuleCat.{u} Λ))
-    inferInstance inferInstance inferInstance (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology X.left) Λ
-    inferInstance sX.isRightAdjoint inferInstance)
-    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance]
+  
   [((smallEtaleTopology (Over.left P.obj.right)).W (A := ModuleCat.{u} Λ)).IsMonoidal]
   [@MonoidalPreadditive (Sheaf (smallEtaleTopology (Over.left P.obj.right)) (ModuleCat.{u} Λ))
     inferInstance inferInstance (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology (Over.left P.obj.right)) Λ
@@ -157,10 +137,7 @@ variable [rp : (etaleModulePushforward (Over.hom P.obj.right) Λ).IsRightAdjoint
   @GradedObject.HasTensor₄ObjExt ℤ inferInstance _ inferInstance
     (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology (Over.left P.obj.right)) Λ
     inferInstance sP.isRightAdjoint inferInstance) A B C D]
-  [@DerivedCategory.DerivedTensor.Bifunctor.Has (Sheaf (smallEtaleTopology (Over.left P.obj.right)) (ModuleCat.{u} Λ))
-    inferInstance inferInstance inferInstance (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology (Over.left P.obj.right)) Λ
-    inferInstance sP.isRightAdjoint inferInstance)
-    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance]
+  
   [((smallEtaleTopology Y).W (A := ModuleCat.{u} Λ)).IsMonoidal]
   [@MonoidalPreadditive (Sheaf (smallEtaleTopology Y) (ModuleCat.{u} Λ))
     inferInstance inferInstance (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology Y) Λ
@@ -181,134 +158,6 @@ variable [rp : (etaleModulePushforward (Over.hom P.obj.right) Λ).IsRightAdjoint
   @GradedObject.HasTensor₄ObjExt ℤ inferInstance _ inferInstance
     (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology Y) Λ
     inferInstance sY.isRightAdjoint inferInstance) A B C D]
-  [@DerivedCategory.DerivedTensor.Bifunctor.Has (Sheaf (smallEtaleTopology Y) (ModuleCat.{u} Λ))
-    inferInstance inferInstance inferInstance (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology Y) Λ
-    inferInstance sY.isRightAdjoint inferInstance)
-    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance]
-  [@Functor.Monoidal _ inferInstance (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology Y) Λ
-    inferInstance sY.isRightAdjoint inferInstance)
-    _ inferInstance (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology (Over.left P.obj.right)) Λ
-    inferInstance sP.isRightAdjoint inferInstance) (@etaleModuleInverseImage Λ inferInstance _ _ (Over.hom P.obj.right) rp)]
-  [@Functor.Monoidal _ inferInstance mY _ inferInstance mP
-    (@etaleModuleInverseImage Λ inferInstance _ _ (Over.hom P.obj.right) rp).mapDerivedCategory]
-  [@Functor.Cochain.HasMappedTensorTotals
-    (Sheaf (smallEtaleTopology Y) (ModuleCat.{u} Λ)) (Sheaf (smallEtaleTopology (Over.left P.obj.right)) (ModuleCat.{u} Λ))
-    inferInstance inferInstance inferInstance inferInstance (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology Y) Λ
-    inferInstance sY.isRightAdjoint inferInstance)
-    inferInstance (@etaleModuleInverseImage Λ inferInstance _ _ (Over.hom P.obj.right) rp) inferInstance]
-  [@Functor.Monoidal _ inferInstance (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology (Over.left P.obj.right)) Λ
-    inferInstance sP.isRightAdjoint inferInstance)
-    _ inferInstance (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology X.left) Λ
-    inferInstance sX.isRightAdjoint inferInstance) (etaleRestrictionSheaf (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-  [@Functor.Monoidal _ inferInstance mP _ inferInstance mX
-    (etaleDerivedRestriction (Compactification.Of.ι P) Λ)]
-  [@Functor.Cochain.HasMappedTensorTotals
-    (Sheaf (smallEtaleTopology (Over.left P.obj.right)) (ModuleCat.{u} Λ)) (Sheaf (smallEtaleTopology X.left) (ModuleCat.{u} Λ))
-    inferInstance inferInstance inferInstance inferInstance (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology (Over.left P.obj.right)) Λ
-    inferInstance sP.isRightAdjoint inferInstance)
-    inferInstance (etaleRestrictionSheaf (Compactification.Of.ι P) (ModuleCat.{u} Λ)) inferInstance]
-
-
-
-
-variable [((etaleDerivedLowerShriek X P :
-    DerivedCategory (Sheaf (smallEtaleTopology X.left) (ModuleCat.{u} Λ)) ⥤
-      DerivedCategory (Sheaf (smallEtaleTopology Y) (ModuleCat.{u} Λ)))).IsLeftAdjoint]
-
-variable [∀ K L : CochainComplex (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)) ℤ,
-  IsIso (@Functor.Cochain.tensorComparison
-    (Sheaf (smallEtaleTopology Y) (ModuleCat.{u} Λ)) (Sheaf (smallEtaleTopology (Over.left P.obj.right)) (ModuleCat.{u} Λ))
-    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
-    (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology Y) Λ
-    inferInstance sY.isRightAdjoint inferInstance) (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology (Over.left P.obj.right)) Λ
-    inferInstance sP.isRightAdjoint inferInstance)
-    inferInstance inferInstance (@etaleModuleInverseImage Λ inferInstance _ _ (Over.hom P.obj.right) rp) inferInstance inferInstance K L
-    inferInstance inferInstance inferInstance)]
-    [∀ K L : CochainComplex
-    (Sheaf (smallEtaleTopology (Over.left P.obj.right)) (ModuleCat.{u} Λ)) ℤ,
-  IsIso (@Functor.Cochain.tensorComparison
-    (Sheaf (smallEtaleTopology (Over.left P.obj.right)) (ModuleCat.{u} Λ)) (Sheaf (smallEtaleTopology X.left) (ModuleCat.{u} Λ))
-    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
-    (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology (Over.left P.obj.right)) Λ
-    inferInstance sP.isRightAdjoint inferInstance) (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology X.left) Λ
-    inferInstance sX.isRightAdjoint inferInstance)
-    inferInstance inferInstance (etaleRestrictionSheaf (Compactification.Of.ι P) (ModuleCat.{u} Λ)) inferInstance inferInstance K L
-    inferInstance inferInstance inferInstance)]
-
-
-variable [HasDerivedCategory (ModuleCat.{u} Λ)]
-variable [((sheafSections Y.smallEtaleTopology (ModuleCat.{u} Λ)).obj
-    (op (globalEtale Y))).Additive]
-variable [HasRightDerivedFunctor
-  (RightDerived.Cochain.toDerived
-    ((sheafSections Y.smallEtaleTopology (ModuleCat.{u} Λ)).obj
-      (op (globalEtale Y))))
-  (HomologicalComplex.quasiIso
-    (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-variable [((sheafSections X.left.smallEtaleTopology (ModuleCat.{u} Λ)).obj
-    (op (globalEtale X.left))).Additive]
-variable [HasRightDerivedFunctor
-  (RightDerived.Cochain.toDerived
-    ((sheafSections X.left.smallEtaleTopology (ModuleCat.{u} Λ)).obj
-      (op (globalEtale X.left))))
-  (HomologicalComplex.quasiIso
-    (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-variable [HasRightDerivedFunctor
-  (RightDerived.Cochain.toDerived
-    (etaleModulePushforward X.hom Λ ⋙
-      (sheafSections Y.smallEtaleTopology (ModuleCat.{u} Λ)).obj
-        (op (globalEtale Y))))
-  (HomologicalComplex.quasiIso
-    (Sheaf (smallEtaleTopology X.left) (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))]
-
-variable (TX : tensor (DerivedCategory (Sheaf (smallEtaleTopology X.left) (ModuleCat.{u} Λ))) ≅ (@DerivedCategory.DerivedTensor.Bifunctor.functor (Sheaf (smallEtaleTopology X.left) (ModuleCat.{u} Λ))
-      inferInstance inferInstance inferInstance (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology X.left) Λ
-    inferInstance sX.isRightAdjoint inferInstance)
-      inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance))
-    (TP : tensor (DerivedCategory (Sheaf (smallEtaleTopology (Over.left P.obj.right)) (ModuleCat.{u} Λ))) ≅
-      (@DerivedCategory.DerivedTensor.Bifunctor.functor (Sheaf (smallEtaleTopology (Over.left P.obj.right)) (ModuleCat.{u} Λ))
-      inferInstance inferInstance inferInstance (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology (Over.left P.obj.right)) Λ
-    inferInstance sP.isRightAdjoint inferInstance)
-      inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance))
-    (TY : tensor (DerivedCategory (Sheaf (smallEtaleTopology Y) (ModuleCat.{u} Λ))) ≅ (@DerivedCategory.DerivedTensor.Bifunctor.functor (Sheaf (smallEtaleTopology Y) (ModuleCat.{u} Λ))
-      inferInstance inferInstance inferInstance (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology Y) Λ
-    inferInstance sY.isRightAdjoint inferInstance)
-      inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance))
-    (hj : @DerivedCategory.DerivedTensor.Presentation.Pullback
-      (Sheaf (smallEtaleTopology (Over.left P.obj.right)) (ModuleCat.{u} Λ)) inferInstance inferInstance inferInstance (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology (Over.left P.obj.right)) Λ
-    inferInstance sP.isRightAdjoint inferInstance)
-      inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance mP
-      (Sheaf (smallEtaleTopology X.left) (ModuleCat.{u} Λ)) inferInstance inferInstance inferInstance (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology X.left) Λ
-    inferInstance sX.isRightAdjoint inferInstance)
-      inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance mX (etaleRestrictionSheaf (Compactification.Of.ι P) (ModuleCat.{u} Λ))
-      inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
-      TP TX
-      (modulePullbackTensor (Compactification.Of.ι P)
-        (etaleInteriorSheafPushforwardAdjunction X P)))
-    (hp : @DerivedCategory.DerivedTensor.Presentation.Pullback
-      (Sheaf (smallEtaleTopology Y) (ModuleCat.{u} Λ)) inferInstance inferInstance inferInstance (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology Y) Λ
-    inferInstance sY.isRightAdjoint inferInstance)
-      inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance mY
-      (Sheaf (smallEtaleTopology (Over.left P.obj.right)) (ModuleCat.{u} Λ)) inferInstance inferInstance inferInstance (@Sheaf.moduleSheafMonoidalCategory _ _ (smallEtaleTopology (Over.left P.obj.right)) Λ
-    inferInstance sP.isRightAdjoint inferInstance)
-      inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance mP (@etaleModuleInverseImage Λ inferInstance _ _ (Over.hom P.obj.right) rp)
-      inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
-      TY TP
-      (modulePullbackTensor (Over.hom P.obj.right)
-        (@etaleModuleInverseImageAdjunction Λ inferInstance _ _ (Over.hom P.obj.right) rp)))
-    (hΛ : AddMonoid.IsTorsion Λ)
-    (L : DerivedCategory (Sheaf (smallEtaleTopology X.left) (ModuleCat.{u} Λ)))
-    (K : DerivedCategory (Sheaf (smallEtaleTopology Y) (ModuleCat.{u} Λ)))
-
-set_option maxHeartbeats 2000000 in
-/- Lemma 63.11.6. For a separated finite-type morphism of quasi-compact
-quasi-separated schemes and torsion coefficients, the sheafy trace induces
-an isomorphism of global derived Homs for every pair of derived objects. -/
-@[stacks 0GLD] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedGlobalTrace_isIso
-      X P TX TP TY hj hp hΛ L K :
-    IsIso (AlgebraicGeometry.Scheme.Etale.etaleDerivedGlobalTrace
-      X P TX TP TY hj hp hΛ L K))
 
 end AlgebraicGeometry.Scheme.Etale
 

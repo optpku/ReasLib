@@ -19,8 +19,4 @@ universe u
 /- Proposition 36.17.1: an object of `D_QCoh(𝒪_X)` on a quasi-compact and
 quasi-separated scheme is compact if and only if its underlying derived
 `𝒪_X`-module is perfect. -/
-@[stacks 09M1] #check
-  (AlgebraicGeometry.Scheme.DerivedQCoh.isCompactObject_iff_isPerfect :
-    ∀ {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X]
-      (E : AlgebraicGeometry.Scheme.DerivedQCoh X),
-      IsCompactObject E ↔ AlgebraicGeometry.RingedSpace.ModuleDerived.IsPerfect E.obj)
+

@@ -19,8 +19,4 @@ This file records that regularity is a local property of commutative ring homomo
 
 namespace RingHom.Regular
 
-/-- Regularity is a local property of commutative ring homomorphisms. -/
-theorem propertyIsLocal :
-    RingHom.PropertyIsLocal RingHom.Regular := sorry
-
 end RingHom.Regular

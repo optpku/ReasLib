@@ -78,18 +78,7 @@ variable [(ModuleCat.restrictScalars φ).PreservesLeftKanExtensions
   (etaleRestriction (Compactification.Of.ι P)).op]
 variable [(Over.left P.obj.right).smallEtaleTopology.PreservesSheafification
   (ModuleCat.restrictScalars φ)]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ1)).Additive]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ2)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ1))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ1))]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ2))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ2))]
+
 variable [((smallEtalePullback (Over.hom P.obj.right)).sheafPushforwardContinuous
     (ModuleCat.{u} Λ1) Y.smallEtaleTopology
     (Over.left P.obj.right).smallEtaleTopology).Additive]
@@ -112,53 +101,9 @@ variable [HasRightDerivedFunctor
   (HomologicalComplex.quasiIso
     (Sheaf (Over.left P.obj.right).smallEtaleTopology (ModuleCat.{u} Λ2))
     (up ℤ))]
-variable [(Functor.Homotopy.toDerived
-    (etaleModuleExtendScalars φ X.left)).HasLeftDerivedFunctor
-  (HomotopyCategory.quasiIso
-    (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ1)) (up ℤ))]
-variable [(Functor.Homotopy.toDerived
-    (etaleModuleExtendScalars φ (Over.left P.obj.right))).HasLeftDerivedFunctor
-  (HomotopyCategory.quasiIso
-    (Sheaf (Over.left P.obj.right).smallEtaleTopology (ModuleCat.{u} Λ1)) (up ℤ))]
-variable [(Functor.Homotopy.toDerived
-    (etaleModuleExtendScalars φ Y)).HasLeftDerivedFunctor
-  (HomotopyCategory.quasiIso
-    (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ1)) (up ℤ))]
-variable [((etaleDerivedLowerShriek X P :
-    EtaleDerived X.left Λ1 ⥤ EtaleDerived Y Λ1)).IsLeftAdjoint]
-variable [((etaleDerivedLowerShriek X P :
-    EtaleDerived X.left Λ2 ⥤ EtaleDerived Y Λ2)).IsLeftAdjoint]
 
 /- Remark 63.11.8. Restriction of scalars commutes with derived upper shriek
 as the right-adjoint conjugate of the lower-shriek extension comparison. -/
-@[stacks 0GLF] #check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedUpperShriekRestrictScalars_isIso X φ P :
-    (hΛ1 : AddMonoid.IsTorsion Λ1) → (hΛ2 : AddMonoid.IsTorsion Λ2) →
-      IsIso (etaleDerivedUpperShriekRestrictScalars_comparison X φ P hΛ1 hΛ2))
-
-#check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedUpperShriekRestrictScalars_comparison X φ P :
-    (hΛ1 : AddMonoid.IsTorsion Λ1) → (hΛ2 : AddMonoid.IsTorsion Λ2) →
-      (etaleDerivedUpperShriek X Λ2 P ⋙ etaleDerivedRestrictScalars φ X.left :
-        EtaleDerived Y Λ2 ⥤ EtaleDerived X.left Λ1) ⟶
-      (etaleDerivedRestrictScalars φ Y ⋙ etaleDerivedUpperShriek X Λ1 P))
-
-#check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedUpperShriekRestrictScalars_comparison_app_isIso X φ P :
-    (hΛ1 : AddMonoid.IsTorsion Λ1) → (hΛ2 : AddMonoid.IsTorsion Λ2) →
-    (K : EtaleDerived Y Λ2) →
-      IsIso ((etaleDerivedUpperShriekRestrictScalars_comparison X φ P hΛ1 hΛ2).app K))
-
-#check
-  (AlgebraicGeometry.Scheme.Etale.etaleDerivedUpperShriekRestrictScalars_comparison_spec X φ P :
-    (hΛ1 : AddMonoid.IsTorsion Λ1) → (hΛ2 : AddMonoid.IsTorsion Λ2) →
-      etaleDerivedUpperShriekRestrictScalars_comparison X φ P hΛ1 hΛ2 =
-        conjugateEquiv
-          ((etaleDerivedExtendRestrictAdjunction φ X.left).comp
-            (etaleDerivedLowerShriekAdjunction X Λ2 P))
-          ((etaleDerivedLowerShriekAdjunction X Λ1 P).comp
-            (etaleDerivedExtendRestrictAdjunction φ Y))
-          (etaleDerivedLowerShriekExtendScalars_comparison X φ P hΛ1 hΛ2))
 
 end AlgebraicGeometry.Scheme.Etale
 

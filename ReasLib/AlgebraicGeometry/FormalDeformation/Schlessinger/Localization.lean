@@ -28,20 +28,4 @@ variable {F : Type v} [Category.{w} F]
 
 namespace CategoryTheory.Functor
 
-/-- Slicing a functor satisfying Schlessinger's condition (S1) at a residue-fibre
-object preserves condition (S1). -/
-instance instHasSchlessingerS1_overForget
-    (p : F ⥤ ArtinianLocalAlgCat Λ k)
-    [IsFibered.InGroupoids p.op] [HasSchlessingerS1 p]
-    (x : p.Fiber (ArtinianLocalAlgCat.residue Λ k)) :
-    HasSchlessingerS1 (Over.forget (Fiber.fiberInclusion.obj x) ⋙ p) := sorry
-
-/-- Slicing a functor satisfying Schlessinger's condition (S2) at a residue-fibre
-object preserves condition (S2). -/
-instance instHasSchlessingerS2_overForget
-    (p : F ⥤ ArtinianLocalAlgCat Λ k)
-    [IsFibered.InGroupoids p.op] [HasSchlessingerS2 p]
-    (x : p.Fiber (ArtinianLocalAlgCat.residue Λ k)) :
-    HasSchlessingerS2 (Over.forget (Fiber.fiberInclusion.obj x) ⋙ p) := sorry
-
 end CategoryTheory.Functor

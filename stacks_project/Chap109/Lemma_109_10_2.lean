@@ -24,12 +24,4 @@ open AlgebraicGeometry
 universe u
 
 /- Lemma 109.10.2: we have 𝒞urves^{geomred} ⊂ 𝒞urves^{CM} as open substacks of 𝒞urves. -/
-@[stacks 0E1G]
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.geometricallyReduced_le_cohenMacaulay :
-  ∀ S : Scheme.{u},
-    AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.geometricallyReduced S ≤
-      AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.cohenMacaulay S)
 
-#check (AlgebraicGeometry.Scheme.CohenMacaulay.of_isReduced_of_topologicalKrullDim_le_one :
-  ∀ (X : Scheme.{u}) [IsReduced X] [IsLocallyNoetherian X],
-    topologicalKrullDim X ≤ 1 → Scheme.CohenMacaulay X)

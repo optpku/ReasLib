@@ -145,63 +145,6 @@ theorem degreeLT.congr {f g : ℤ → A} {n : ℕ}
 
 namespace degreeLT
 
-private theorem multichoose_sub_of_pos (d e : ℕ) (_hd : 1 < d) (_he : 0 < e) :
-    IsNumericalPolynomial.degreeLT
-      (fun n : ℤ ↦ (d.multichoose n.toNat : ℤ) -
-        (d.multichoose (n.toNat - e) : ℤ)) (d - 1) := sorry
-
-/-- A fixed finite difference of a multichoose function has degree strictly
-below the degree of the original multichoose function. -/
-@[stacks 00K3 "degree of a multichoose finite difference"]
-theorem multichoose_sub (d e : ℕ) :
-    IsNumericalPolynomial.degreeLT
-      (fun n : ℤ ↦ (d.multichoose n.toNat : ℤ) -
-        (d.multichoose (n.toNat - e) : ℤ)) (d - 1) := by
-  by_cases he : e = 0
-  · subst e
-    left
-    filter_upwards [] with n
-    simp
-  by_cases hd0 : d = 0
-  · subst d
-    left
-    filter_upwards [eventually_ge_atTop (e + 1 : ℤ)] with n hn
-    have hnpos : 0 < n.toNat := by omega
-    have hsubpos : 0 < n.toNat - e := by omega
-    obtain ⟨a, ha⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hnpos)
-    obtain ⟨b, hb⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hsubpos)
-    rw [hb, ha, Nat.multichoose_zero_succ, Nat.multichoose_zero_succ]
-    simp
-  by_cases hd1 : d = 1
-  · subst d
-    left
-    filter_upwards [] with n
-    simp only [Nat.multichoose_one, Nat.cast_one, sub_self]
-  exact multichoose_sub_of_pos d e (by omega) (by omega)
-
-/-- An eventually nonnegative numerical polynomial bounded above by a
-strictly lower-degree numerical polynomial satisfies the same degree bound. -/
-private theorem of_eventually_nonneg_le_of_hasExpansion
-    {f g : ℤ → ℤ} {n r : ℕ}
-    (hf : IsNumericalPolynomial f) (hr : r < n)
-    (hg : IsNumericalPolynomial.hasExpansion g r)
-    (hfg : ∀ᶠ x : ℤ in atTop, 0 ≤ f x ∧ f x ≤ g x) :
-    IsNumericalPolynomial.degreeLT f n := sorry
-
-/-- An eventually nonnegative numerical polynomial bounded above by a
-strictly lower-degree numerical polynomial satisfies the same degree bound. -/
-@[stacks 00K3 "degree bound from eventual nonnegative domination"]
-theorem of_eventually_nonneg_le {f g : ℤ → ℤ} {n : ℕ}
-    (hf : IsNumericalPolynomial f) (hg : IsNumericalPolynomial.degreeLT g n)
-    (hfg : ∀ᶠ x : ℤ in atTop, 0 ≤ f x ∧ f x ≤ g x) :
-    IsNumericalPolynomial.degreeLT f n := by
-  rcases hg with hzero | ⟨r, hr, hExpansion⟩
-  · left
-    filter_upwards [hzero, hfg] with x hxg hx
-    rw [hxg] at hx
-    omega
-  · exact of_eventually_nonneg_le_of_hasExpansion hf hr hExpansion hfg
-
 end degreeLT
 
 end IsNumericalPolynomial

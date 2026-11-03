@@ -31,28 +31,7 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-variable {ℱ 𝒢 : X.Modules} [ℱ.IsQuasicoherent] [𝒢.IsQuasicoherent]
-variable {T : Over S} (a : ofOver T ⟶ B) (u : ℱ ⟶ 𝒢)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.baseChangeSpace f a : AlgebraicSpace S)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.baseChangeProj f a :
-  baseChangeSpace f a ⟶ X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.baseChangeModule f a ℱ :
-  (baseChangeSpace f a).Modules)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.baseChangeModule_eq f a ℱ :
-  baseChangeModule f a ℱ = (pullback (Limits.pullback.fst f a)).obj ℱ)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.baseChangeMap f a u :
-  baseChangeModule f a ℱ ⟶ baseChangeModule f a 𝒢)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.baseChangeMap_eq f a u :
-  baseChangeMap f a u = (pullback (Limits.pullback.fst f a)).map u)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.baseChangeMap_isIso_of_over f a :
-  ∀ {T' : Over S} (φ : T' ⟶ T) (u : ℱ ⟶ 𝒢),
-    IsIso (baseChangeMap f a u) → IsIso (baseChangeMap f (ofOverMap φ ≫ a) u))
+variable {T : Over S} (a : ofOver T ⟶ B) 
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

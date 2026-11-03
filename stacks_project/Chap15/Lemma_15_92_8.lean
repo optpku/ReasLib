@@ -22,7 +22,5 @@ only the source-facing implication; the reusable statement lives in ReasLib.
 
 /- Lemma 15.92.8 (Stacks `0A05`): derived completeness of `A[0]` implies derived completeness of
 every pseudo-coherent object of `D(A)`. -/
-@[stacks 0A05 "pseudo-coherent objects inherit derived completeness"]
-#check @CategoryTheory.DerivedCategory.IsPseudoCoherent.isDerivedComplete
 
 end

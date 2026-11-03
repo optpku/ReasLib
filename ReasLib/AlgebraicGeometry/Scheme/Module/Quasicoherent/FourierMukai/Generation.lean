@@ -29,14 +29,4 @@ variable (x : X ⟶ Spec (CommRingCat.of R)) (y : Y ⟶ Spec (CommRingCat.of R))
 variable [CompactSpace X] [IsAffineHom (prod.lift (𝟙 X) (𝟙 X))]
 variable [HasInjectiveResolutions (Limits.pullback x y).Modules]
 
-/-- An exact Fourier–Mukai kernel over an affine base, with quasi-compact source
-having affine diagonal and separated flat structure morphism, is a quotient of
-the external product of the structure sheaf with its Fourier–Mukai transform. -/
-theorem exists_epi_boxProduct_fourierMukai
-    [IsSeparated x] [Flat x]
-    (K : Scheme.QCoh (Limits.pullback x y)) [IsExactFourierMukaiKernel x y K] :
-    ∃ φ : boxProduct x y (structureSheaf X)
-        ((fourierMukai x y K).obj (structureSheaf X)) ⟶ K,
-      Epi φ := sorry
-
 end AlgebraicGeometry.Scheme.QCoh

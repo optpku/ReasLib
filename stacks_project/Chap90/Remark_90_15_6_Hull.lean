@@ -23,9 +23,4 @@ open CategoryTheory
 universe u
 
 /- Remark 90.15.6: a hull is a versal formal object whose differential is bijective. -/
-@[stacks 06IY] #check (FormalObject.IsHull :
-  ∀ {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
-    [Module.Finite Λ k]
-    {F : Type (u + 1)} [Category.{u + 1} F]
-    {p : F ⥤ ArtinianLocalAlgCat Λ k}
-    (ξ : FormalObject p) [Functor.IsPredeformationCategory p], Prop)
+

@@ -19,14 +19,5 @@ universe u
 namespace ModuleValuedFunctor
 
 /- Lemma 46.4.9 -/
-@[stacks 06ZH] #check
-  (ModuleValuedFunctor.TensorLinearlyAdequate.ext_tensorExtension_subsingleton :
-    {A : CommRingCat.{u}} → {L : ModuleValuedFunctor.bundled.{u, u} A} →
-      ModuleValuedFunctor.TensorLinearlyAdequate L →
-      (M : ModuleCat.{u} A) → (i : ℕ) → 0 < i →
-      Subsingleton (@Abelian.Ext _ (ModuleValuedFunctor.bundled.{u, u} A).str
-        (ModuleValuedFunctor.bundledAbelian A)
-        (ModuleValuedFunctor.bundledHasExt A) L
-        ((ModuleValuedFunctor.tensorExtensionFunctor A).obj M) i))
 
 end ModuleValuedFunctor

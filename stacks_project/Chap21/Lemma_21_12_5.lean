@@ -20,8 +20,3 @@ The low-degree product comparison for sheaf cohomology is already owned by
 
 open CategoryTheory.Sheaf.Cohomology
 
-@[stacks 060L "degree-zero cohomology of a product"]
-#check @productComparison_isIso_zero
-
-@[stacks 060L "degree-one cohomology of a product"]
-#check @productComparison_injective_one

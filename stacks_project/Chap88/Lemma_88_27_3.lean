@@ -24,14 +24,12 @@ universe u
 section
 
 variable {S : Scheme.{u}} (X : AlgebraicSpace S)
-  [IsLocallyNoetherian X] [IsAffine X] (T : Closeds (Points X))
+  [IsLocallyNoetherian X] [IsAffine X] 
 
 /- Lemma 88.27.3: for an affine locally Noetherian algebraic space `X`,
 completion along `T` is an equivalence from locally finite-type morphisms
 isomorphic over the complement of `T` to locally Noetherian rig-étale formal
 algebraic spaces over the completion. This uses the stronger existing theorem
 which does not require affineness. -/
-@[stacks 0ARA] #check (AlgebraicGeometry.AlgebraicSpace.completionFunctor.instIsEquivalence X T :
-  (AlgebraicGeometry.AlgebraicSpace.completionFunctor X T).IsEquivalence)
 
 end

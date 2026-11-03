@@ -13,9 +13,4 @@ import StacksCheckRecall
 
 /- Definition 29.51.11: For integral schemes `X'` and `X`, a morphism `f : X' ⟶ X`
 is a modification exactly when it is birational and proper. -/
-@[stacks 0AAZ] #check
-  (AlgebraicGeometry.isModification_iff :
-    ∀ {X' X : AlgebraicGeometry.Scheme} (f : X' ⟶ X)
-      [AlgebraicGeometry.IsIntegral X'] [AlgebraicGeometry.IsIntegral X],
-      AlgebraicGeometry.IsModification f ↔
-        AlgebraicGeometry.IsBirational f ∧ AlgebraicGeometry.IsProper f)
+

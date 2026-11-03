@@ -35,18 +35,6 @@ variable [completeSpace : @CompleteSpace M (IsTopologicalAddGroup.rightUniformSp
 
 include addGroup topologicalAddGroup countablyGenerated completeSpace
 
-/-- A complete topological additive group with countably generated `nhds 0` is a Baire space. -/
-theorem baireSpace_of_complete_countablyGenerated_nhds_zero_topologicalAddGroup :
-    BaireSpace M := sorry
-
-attribute [instance 100] baireSpace_of_complete_countablyGenerated_nhds_zero_topologicalAddGroup
-
-/-- In a complete topological additive group with countably generated `nhds 0`, a countable
-intersection of open dense subsets is dense. -/
-theorem dense_iInter_open_of_complete_countablyGenerated_nhds_zero_topologicalAddGroup
-    {U : ℕ+ → Set M} (hU_open : ∀ n, IsOpen (U n)) (hU_dense : ∀ n, Dense (U n)) :
-    Dense (⋂ n, U n) := sorry
-
 end TopologicalAddGroup
 
 section LinearTopology
@@ -59,24 +47,7 @@ variable [completeSpace : @CompleteSpace M (IsTopologicalAddGroup.rightUniformSp
 
 include addCommGroup topologicalAddGroup linearTopology countablyGenerated completeSpace
 
-/-- Lemma 15.36.3 (Baire category theorem) (0CQU): in a complete linearly topologized
-abelian group with a countable fundamental system of neighborhoods of zero, the intersection of
-countably many open dense subsets is dense. -/
-@[stacks 0CQU "Baire category theorem"]
-theorem dense_iInter_open_of_complete_linearlyTopologizedAddGroup
-    {U : ℕ+ → Set M} (hU_open : ∀ n, IsOpen (U n)) (hU_dense : ∀ n, Dense (U n)) :
-    Dense (⋂ n, U n) := sorry
-
 namespace AddSubgroup
-
-/-- Lemma 15.36.4 (0CQV): if a complete linearly topologized abelian group with a
-countable fundamental system of neighborhoods of zero is covered by countably many closed
-additive subgroups, then one of those subgroups is open. -/
-@[stacks 0CQV]
-theorem exists_isOpen_of_iUnion_eq_univ
-    (N : ℕ+ → AddSubgroup M) (hN_closed : ∀ n, IsClosed (N n : Set M))
-    (hcover : (⋃ n, (N n : Set M)) = Set.univ) :
-    ∃ n, IsOpen (N n : Set M) := sorry
 
 end AddSubgroup
 

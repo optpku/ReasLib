@@ -28,14 +28,6 @@ variable {C : Type u} [Category.{v} C]
 
 namespace FiberedCategoryOver.Sets
 
-/-- The transport equivalences for `toSetoids` commute with the canonical fiber-object
-presheaf restrictions. -/
-theorem toSetoids.fiberEquiv.naturality
-    (X : FiberedCategoryOver.Sets C) {U V : Cᵒᵖ} (f : U ⟶ V) :
-    ((toSetoids C).obj X).toBasedCategory.p.fiberObjectPresheaf.map f ≫
-        (Equiv.toIso (toSetoids.fiberEquiv X (unop V))).hom =
-      (Equiv.toIso (toSetoids.fiberEquiv X (unop U))).hom ≫
-        X.p.fiberObjectPresheaf.map f := sorry
 /- Proof strategy: transport the canonical pullback action through
 `toSetoids.obj.toBasedCategory`; both projections are the same functor over the base. -/
 

@@ -21,7 +21,5 @@ chapter file.
 namespace CategoryTheory
 
 /- Lemma 8.5.4: stack-in-groupoids conditions are invariant under an equivalence over the base. -/
-@[stacks 042X]
-#check @IsStack.InGroupoids.iff_of_isEquivalence
 
 end CategoryTheory

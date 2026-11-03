@@ -34,28 +34,13 @@ variable {κ : Type*} {c : ℤ → ComplexShape κ}
 
 namespace Page.One
 
-/-- Forgetting the zeroth page is additive on spectral-sequence morphisms. -/
-@[stacks 0BDU "additivity of the page-one view functor"]
-noncomputable instance functor_additive :
-    (functor (C := C) c).Additive := sorry
-
 end Page.One
 
 namespace PositivePageFunctor
 
-/-- Evaluation at a fixed positive page is additive in spectral-sequence morphisms. -/
-@[stacks 011O "additivity of positive-page evaluation"]
-noncomputable instance additive (r : ℕ+) :
-    (positivePageFunctor (C := C) c r).Additive := sorry
-
 end PositivePageFunctor
 
 namespace PageObjectFunctor
-
-/-- Evaluation at a fixed positive-page entry is additive in spectral-sequence morphisms. -/
-@[stacks 011O "additivity of positive-page entry evaluation"]
-noncomputable instance additive (r : ℕ+) (pq : κ) :
-    (pageObjectFunctor (C := C) c r pq).Additive := sorry
 
 end PageObjectFunctor
 

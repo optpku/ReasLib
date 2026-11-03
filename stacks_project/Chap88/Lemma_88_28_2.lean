@@ -30,10 +30,4 @@ universe u
 then `AlgebraicSpace.QuasiSeparated f` if and only if
 `FormalAlgebraicSpace.QuasiSeparated g`. The corresponding morphism is the
 canonical `completionAlong.map f T`. -/
-@[stacks 0ARV] #check
-  (AlgebraicGeometry.AlgebraicSpace.completionFunctor.quasiSeparated_hom_iff :
-    ∀ {S : Scheme.{u}} {X X' : AlgebraicSpace S} [IsLocallyNoetherian X]
-      (f : X' ⟶ X) [LocallyOfFiniteType f] (T : Closeds (Points X))
-      [IsIso (openInverseImageTo f (openComplementι X T))],
-      AlgebraicSpace.QuasiSeparated f ↔
-        FormalAlgebraicSpace.QuasiSeparated (completionAlong.map f T))
+

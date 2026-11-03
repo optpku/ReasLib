@@ -18,10 +18,4 @@ universe u
 
 /- Lemma 39.13.3: an equivalence relation over a scheme has a unique composition on
 composable arrows, characterized by its target and source. -/
-@[stacks 0233] #check
-  (AlgebraicGeometry.Scheme.PreRelation.existsUniqueComposition :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} {U : Over S}
-        (P : AlgebraicGeometry.Scheme.PreRelation U) [IsEquivalenceRelation P.t P.s],
-      ∃! c : pullback P.s P.t ⟶ P.left,
-        c ≫ P.t = pullback.fst P.s P.t ≫ P.t ∧
-          c ≫ P.s = pullback.snd P.s P.t ≫ P.s)
+

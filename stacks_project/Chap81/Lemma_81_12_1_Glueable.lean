@@ -24,15 +24,3 @@ noncomputable section
 
 universe u
 
-#check (Scheme.Hom.glueableGlobalSections :
-  {R : Type u} → [CommRing R] →
-    (R' : Type u) → [CommRing R'] → [Algebra R R'] →
-    (f : R) → (T : Over (Spec (CommRingCat.of R))) → Prop)
-
-#check (Scheme.Hom.glueableGlobalSections_iff :
-  {R : Type u} → [CommRing R] →
-    (R' : Type u) → [CommRing R'] → [Algebra R R'] →
-    (f : R) → (T : Over (Spec (CommRingCat.of R))) →
-      (Scheme.Hom.glueableGlobalSections R' f T ↔
-        (beauvilleLaszloModuleCechSequence R'
-          (Scheme.Hom.globalSectionsAlg T.hom) f).ShortExact))

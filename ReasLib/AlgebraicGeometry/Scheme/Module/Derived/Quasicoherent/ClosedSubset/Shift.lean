@@ -17,8 +17,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DerivedQCoh.SupportedOn
 
-/-- Derived quasi-coherent modules supported on a closed subset are stable under shifts. -/
-instance instIsStableUnderShift (X : Scheme.{u}) (T : TopologicalSpace.Closeds X) :
-    (quasiCoherentOnSupport X T).IsStableUnderShift ℤ := sorry
-
 end AlgebraicGeometry.Scheme.DerivedQCoh.SupportedOn

@@ -13,14 +13,3 @@ public import ReasLib.RingTheory.LocalRing.ResidueField.NonFlat
 
 universe u
 
-#check (Ideal.Quotient.formallyEtale_mk_iff :
-  ∀ {R : Type u} [CommRing R] (J : Ideal R),
-    (Ideal.Quotient.mk J).FormallyEtale ↔ IsIdempotentElem J)
-
-#check (Ideal.Quotient.not_flat_mk_of_isLocalRing :
-  ∀ {R : Type u} [CommRing R] [IsLocalRing R] {J : Ideal R},
-    J ≠ ⊥ → J ≠ ⊤ → ¬ (Ideal.Quotient.mk J).Flat)
-
-#check (IsLocalRing.residue_not_flat :
-  ∀ {R : Type u} [CommRing R] [IsLocalRing R],
-    ¬ IsField R → ¬ (IsLocalRing.residue R).Flat)

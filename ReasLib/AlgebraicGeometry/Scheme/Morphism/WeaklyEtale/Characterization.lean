@@ -22,8 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.WeaklyEtale
 
-/-- A scheme morphism is weakly étale if and only if it and its diagonal are flat. -/
-theorem iff_flat_and_flat_diagonal {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    WeaklyEtale f ↔ Flat f ∧ Flat (CategoryTheory.Limits.pullback.diagonal f) := sorry
-
 end AlgebraicGeometry.WeaklyEtale

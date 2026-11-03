@@ -21,4 +21,3 @@ reusable form.
 
 @[stacks 014B] #check @CategoryTheory.Pretriangulated.distinguished_cocone_triangle
 
-@[stacks 014B] #check @CategoryTheory.Pretriangulated.Triangle.existsIsoOfSameMor₁

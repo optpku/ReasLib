@@ -28,25 +28,6 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}} (X : AlgebraicSpace S)
-variable [IsLocallyNoetherian X] [IsIntegral X]
-
-/-- The comparison homomorphism from the Picard group to the Weil divisor class
-group of a normal locally Noetherian integral algebraic space is injective. -/
-theorem injective_picardToWeilDivisorClassGroup [IsNormal X] :
-    Function.Injective (picardToWeilDivisorClassGroup X) :=
-  sorry
-
-/-- The comparison homomorphism from the Picard group to the Weil divisor class
-group of a normal locally Noetherian integral algebraic space has trivial kernel. -/
-theorem picardToWeilDivisorClassGroup_eq_zero_iff [IsNormal X] (x : X.PicardGroup) :
-    picardToWeilDivisorClassGroup X x = 0 ↔ x = 0 :=
-  sorry
-
-/-- An invertible module on a normal locally Noetherian integral algebraic space
-has trivial Weil divisor class if and only if its Picard class is trivial. -/
-theorem invertibleModuleWeilDivisorClass_eq_zero_iff [IsNormal X]
-    (L : X.Modules) [isInvertibleObject L] :
-    invertibleModuleWeilDivisorClass L = 0 ↔ Modules.picardClass L = 0 :=
-  sorry
+variable [IsLocallyNoetherian X] 
 
 end AlgebraicGeometry.AlgebraicSpace

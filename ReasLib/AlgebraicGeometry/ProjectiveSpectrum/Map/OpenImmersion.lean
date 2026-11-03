@@ -103,36 +103,6 @@ theorem projMapDomain_eq_top_of_isIso_awayMap
   change x ∈ I at hxI
   exact hxI
 
-/-- Under the localization-isomorphism hypothesis, the canonical projective-spectrum map
-associated to a graded map is an open immersion. -/
-theorem projMapMap_isOpenImmersion_of_isIso_awayMap
-    (psi : calA →+*ᵍ calB) (g : calA 0)
-    (hpsig : IsUnit (psi g))
-    [IsIso (CommRingCat.ofHom
-      (Localization.awayLift psi.toRingHom (g : A) hpsig))] :
-    IsOpenImmersion (projMapMap psi) := sorry
-
-/-- The range of the canonical projective-spectrum map is the inverse image of the degree-zero
-basic open when the homogeneous localization map is an isomorphism. -/
-theorem projMapMap_range_eq_preimage_basicOpen_toSpecZero_of_isIso_awayMap
-    (psi : calA →+*ᵍ calB) (g : calA 0)
-    (hpsig : IsUnit (psi g))
-    [IsIso (CommRingCat.ofHom
-      (Localization.awayLift psi.toRingHom (g : A) hpsig))] :
-    Set.range (projMapMap psi) =
-      ((Proj.toSpecZero calA) ⁻¹ᵁ PrimeSpectrum.basicOpen g : Set (Proj calA)) := sorry
-
-/-- The degreewise twist comparison of an induced projective-spectrum map is an isomorphism
-when the homogeneous localization map is an isomorphism. -/
-theorem projMapTheta_isIso_of_isIso_awayMap
-    (PcalA : ProjTwistPresentation calA)
-    (PcalB : ProjTwistPresentation calB)
-    (psi : calA →+*ᵍ calB) (g : calA 0)
-    (hpsig : IsUnit (psi g))
-    [IsIso (CommRingCat.ofHom
-      (Localization.awayLift psi.toRingHom (g : A) hpsig))] (n : Int) :
-    IsIso (projMapTheta PcalA PcalB psi n) := sorry
-
 end
 
 end AlgebraicGeometry

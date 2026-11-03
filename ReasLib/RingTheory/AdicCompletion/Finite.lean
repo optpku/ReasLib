@@ -47,62 +47,10 @@ namespace IsAdicComplete
    `IsHausdorff.iInf_pow_smul` has the opposite direction, so the two APIs stay
    explicitly paired rather than hiding a directional cast. -/
 
-/-- If `R` is `I`-adically precomplete and `M` is finite and `I`-adically
-Hausdorff, then `M` is `I`-adically complete. -/
-@[stacks 031B "finite-module completeness from a Hausdorff hypothesis"]
-theorem of_finite_of_isHausdorff
-    {I : Ideal R} [IsPrecomplete I R] [Module.Finite R M] [IsHausdorff I M] :
-    IsAdicComplete I M := sorry
-
-/-- If `R` is `I`-adically precomplete and `M` is finite with vanishing
-intersection of its `I`-power submodules, then `M` is `I`-adically complete. -/
-@[stacks 031B "finite-module completeness from vanishing adic intersection"]
-theorem of_finite_of_iInf_pow_smul_eq_bot
-    {I : Ideal R} [IsPrecomplete I R] [Module.Finite R M]
-    (hM : (⨅ n : ℕ, I ^ n • (⊤ : Submodule R M) : Submodule R M) = ⊥) :
-    IsAdicComplete I M := sorry
-
-/-- If `R` is `I`-adically complete and `M` is finite with vanishing
-intersection of its `I`-power submodules, then `M` is `I`-adically complete. -/
-@[stacks 031B "complete-ring source specialization"]
-theorem of_finite_of_ringComplete_of_iInf_pow_smul_eq_bot
-    {I : Ideal R} [IsAdicComplete I R] [Module.Finite R M]
-    (hM : (⨅ n : ℕ, I ^ n • (⊤ : Submodule R M) : Submodule R M) = ⊥) :
-    IsAdicComplete I M := sorry
-
 end IsAdicComplete
 
 /- The quotient-finiteness criterion belongs to the module-finiteness layer,
    even though its proof uses adic completion.  Keeping it here gives later
    callers a chapter-independent entry point alongside the source specialization. -/
-
-/-- If `R` is `I`-adically precomplete, `M / I • ⊤` is finite over `R ⧸ I`,
-and `M` is `I`-adically Hausdorff, then `M` is finite over `R`. -/
-@[stacks 031D "finite generation from a finite quotient and Hausdorffness"]
-theorem Module.Finite.of_quotient_of_isHausdorff
-    {I : Ideal R} [IsPrecomplete I R]
-    [Module.Finite (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M))]
-    [IsHausdorff I M] :
-    Module.Finite R M := sorry
-
-/-- If `R` is `I`-adically precomplete, `M / I • ⊤` is finite over `R ⧸ I`,
-and the intersection of the `I`-power submodules of `M` vanishes, then `M` is
-finite over `R`. -/
-@[stacks 031D "finite generation from vanishing adic intersection"]
-theorem Module.Finite.of_quotient_of_iInf_pow_smul_eq_bot
-    {I : Ideal R} [IsPrecomplete I R]
-    [Module.Finite (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M))]
-    (hM : (⨅ n : ℕ, I ^ n • (⊤ : Submodule R M) : Submodule R M) = ⊥) :
-    Module.Finite R M := sorry
-
-/-- If `R` is `I`-adically complete, `M / I • ⊤` is finite over `R ⧸ I`, and
-the intersection of the `I`-power submodules of `M` vanishes, then `M` is
-finite over `R`. -/
-@[stacks 031D "complete-ring source specialization"]
-theorem Module.Finite.of_quotient_of_ringComplete_of_iInf_pow_smul_eq_bot
-    {I : Ideal R} [IsAdicComplete I R]
-    [Module.Finite (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M))]
-    (hM : (⨅ n : ℕ, I ^ n • (⊤ : Submodule R M) : Submodule R M) = ⊥) :
-    Module.Finite R M := sorry
 
 end

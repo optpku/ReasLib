@@ -26,24 +26,4 @@ universe u
 
 namespace Algebra.RigSmooth
 
-/-- The completion of a finite-type algebra over a Noetherian ring is rig-smooth
-over `(A, I)` if the algebra is smooth over the complement of `V(I)`. -/
-@[stacks 0GAK]
-theorem of_isSmoothOverComplement {A B : Type u} [CommRing A]
-    [IsNoetherianRing A] [CommRing B] [Algebra A B] [Algebra.FiniteType A B]
-    (I : Ideal A) (h : IsSmoothOverComplement I B) :
-    RigSmooth I (AdicCompletion (I.map (algebraMap A B)) B) :=
-  sorry
-
-/-- If the completion of a finite-type algebra over a Noetherian ring is
-rig-smooth over `(A, I)`, there is an element of `1 + I B` whose principal
-localization is smooth over the complement of `V(I)`. -/
-@[stacks 0GAK]
-theorem exists_mem_oneAdd_isSmoothOverComplement {A B : Type u} [CommRing A]
-    [IsNoetherianRing A] [CommRing B] [Algebra A B] [Algebra.FiniteType A B]
-    (I : Ideal A) [RigSmooth I (AdicCompletion (I.map (algebraMap A B)) B)] :
-    ∃ g : B, g ∈ (I.map (algebraMap A B)).oneAdd ∧
-      IsSmoothOverComplement I (Localization.Away g) :=
-  sorry
-
 end Algebra.RigSmooth

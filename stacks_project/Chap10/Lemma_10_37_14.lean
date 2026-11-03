@@ -21,8 +21,4 @@ records the textbook entry point.
 -/
 
 -- Lemma 10.37.14, tag `00H1`: a polynomial ring over a normal ring is normal.
-@[stacks 00H1 "polynomial rings over normal rings are normal"]
-#check @IsNormalRing.polynomial
 
-@[stacks 00H1 "polynomial normality instance"]
-#check @Polynomial.instIsNormalRing

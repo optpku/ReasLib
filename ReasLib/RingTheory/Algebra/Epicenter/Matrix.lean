@@ -56,89 +56,11 @@ structure MatrixExpr (g : S) where
 def HasMatrixExpr (g : S) : Prop :=
   Nonempty (MatrixExpr (R := R) g)
 
-/-- The finite matrix condition is equivalent to equality of the two
-canonical tensors attached to `g`. -/
-@[stacks 04VY]
-theorem hasMatrixExpr_iff_tmul (g : S) :
-    HasMatrixExpr (R := R) g ↔
-      g ⊗ₜ[R] (1 : S) = (1 : S) ⊗ₜ[R] g := sorry
-
-/-- Epicenter membership is equivalent to admitting a finite matrix
-expression over the base ring. -/
-@[stacks 04VY "epicenter finite matrix criterion"]
-theorem mem_iff_hasMatrixExpr (g : S) :
-    g ∈ Algebra.epicenter (R := R) (S := S) ↔ HasMatrixExpr (R := R) g := by
-  simpa only [Algebra.mem_epicenter] using
-    (hasMatrixExpr_iff_tmul (R := R) g).symm
-
 namespace MatrixExpr
-
-/-- A chosen finite matrix expression certifies epicenter membership. -/
-@[stacks 04VY "matrix expression gives epicenter membership"]
-theorem mem {g : S} (E : MatrixExpr (R := R) g) :
-    g ∈ Algebra.epicenter (R := R) (S := S) :=
-  (mem_iff_hasMatrixExpr (R := R) g).mpr ⟨E⟩
 
 end MatrixExpr
 
-/-- Scalars from the base ring admit a finite matrix expression. -/
-@[stacks 04VY "scalar finite matrix expression"]
-theorem hasMatrixExpr_algebraMap (r : R) :
-    HasMatrixExpr (R := R) (algebraMap R S r) :=
-  (mem_iff_hasMatrixExpr (R := R) _).mp
-    ((Algebra.epicenter (R := R) (S := S)).algebraMap_mem r)
-
 namespace HasMatrixExpr
-
-/-- Zero admits a finite matrix expression. -/
-@[stacks 04VY "zero finite matrix expression"]
-theorem zero : HasMatrixExpr (R := R) (0 : S) :=
-  (mem_iff_hasMatrixExpr (R := R) _).mp
-    (Algebra.epicenter (R := R) (S := S)).zero_mem
-
-/-- One admits a finite matrix expression. -/
-@[stacks 04VY "one finite matrix expression"]
-theorem one : HasMatrixExpr (R := R) (1 : S) :=
-  (mem_iff_hasMatrixExpr (R := R) _).mp
-    (Algebra.epicenter (R := R) (S := S)).one_mem
-
-/-- Matrix expressions are closed under addition. -/
-@[stacks 04VY "addition of finite matrix expressions"]
-theorem add {x y : S} (hx : HasMatrixExpr (R := R) x)
-    (hy : HasMatrixExpr (R := R) y) :
-    HasMatrixExpr (R := R) (x + y) :=
-  (mem_iff_hasMatrixExpr (R := R) _).mp
-    ((Algebra.epicenter (R := R) (S := S)).add_mem
-      ((mem_iff_hasMatrixExpr (R := R) x).mpr hx)
-      ((mem_iff_hasMatrixExpr (R := R) y).mpr hy))
-
-/-- Matrix expressions are closed under multiplication. -/
-@[stacks 04VY "multiplication of finite matrix expressions"]
-theorem mul {x y : S} (hx : HasMatrixExpr (R := R) x)
-    (hy : HasMatrixExpr (R := R) y) :
-    HasMatrixExpr (R := R) (x * y) :=
-  (mem_iff_hasMatrixExpr (R := R) _).mp
-    ((Algebra.epicenter (R := R) (S := S)).mul_mem
-      ((mem_iff_hasMatrixExpr (R := R) x).mpr hx)
-      ((mem_iff_hasMatrixExpr (R := R) y).mpr hy))
-
-/-- Matrix expressions are closed under negation. -/
-@[stacks 04VY "negation of finite matrix expressions"]
-theorem neg {x : S} (hx : HasMatrixExpr (R := R) x) :
-    HasMatrixExpr (R := R) (-x) :=
-  (mem_iff_hasMatrixExpr (R := R) _).mp
-    ((Algebra.epicenter (R := R) (S := S)).neg_mem
-      ((mem_iff_hasMatrixExpr (R := R) x).mpr hx))
-
-/-- Matrix expressions are closed under subtraction. -/
-@[stacks 04VY "subtraction of finite matrix expressions"]
-theorem sub {x y : S} (hx : HasMatrixExpr (R := R) x)
-    (hy : HasMatrixExpr (R := R) y) :
-    HasMatrixExpr (R := R) (x - y) :=
-  (mem_iff_hasMatrixExpr (R := R) _).mp
-    ((Algebra.epicenter (R := R) (S := S)).sub_mem
-      ((mem_iff_hasMatrixExpr (R := R) x).mpr hx)
-      ((mem_iff_hasMatrixExpr (R := R) y).mpr hy))
 
 end HasMatrixExpr
 

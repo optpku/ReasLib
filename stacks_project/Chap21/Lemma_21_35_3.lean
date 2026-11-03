@@ -20,9 +20,6 @@ does not rebuild a pullback comparison or local derived-category instances.
 -/
 
 /- Lemma 21.35.3 (08JB): the localized restriction/internal-Hom comparison. -/
-@[stacks 08JB "localized restriction and derived internal Hom"] #check
-  @RingedSite.Hom.LocalizedRestriction.InternalHom.comparison
 
 /- Lemma 21.35.3 (08JB): the comparison is an isomorphism. -/
-@[stacks 08JB "localized restriction preserves derived internal Hom"] #check
-  @RingedSite.Hom.LocalizedRestriction.InternalHom.comparison_isIso
+

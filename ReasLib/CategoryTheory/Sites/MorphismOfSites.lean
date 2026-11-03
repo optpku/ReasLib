@@ -69,57 +69,12 @@ attribute [stacks 04WJ "site-morphism continuity field"]
 attribute [stacks 04WJ "site-morphism representable-flatness field"]
   IsMorphismOfSites.toRepresentablyFlat
 
-/-- A functor is a morphism of sites iff it is continuous and representably flat. -/
-@[simp, stacks 04WJ "morphism-of-sites defining conditions"]
-theorem isMorphismOfSites_iff
-    (J : GrothendieckTopology C) (K : GrothendieckTopology D) (u : C ⥤ D) :
-    IsMorphismOfSites J K u ↔ u.IsContinuous J K ∧ RepresentablyFlat u := sorry
-
-/-- The ReasLib morphism-of-sites condition is equivalently preservation of covering sieves
-together with representable flatness.  This is the direct bridge to the common cover-preserving
-formulation, while keeping the weaker covering-flat convention outside this owner. -/
-@[stacks 04WJ "cover-preserving characterization of a morphism of sites"]
-theorem IsMorphismOfSites.iff_coverPreserving
-    (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-    (u : C ⥤ D) :
-    IsMorphismOfSites J K u ↔ CoverPreserving J K u ∧ RepresentablyFlat u := sorry
-
-/-- A site morphism exposes the cover-preserving half of its Mathlib characterization. -/
-@[stacks 04WJ "cover-preserving readout of a morphism of sites"]
-theorem IsMorphismOfSites.coverPreserving
-    {J : GrothendieckTopology C} {K : GrothendieckTopology D} {u : C ⥤ D}
-    [IsMorphismOfSites J K u] :
-    CoverPreserving J K u := sorry
-
-/-- Construct the ReasLib site-morphism condition from cover preservation and representable
-flatness.  The flatness assumption remains a typeclass input because it supplies the canonical
-left-exactness infrastructure used by Mathlib. -/
-@[stacks 04WJ "construct a morphism of sites from cover preservation"]
-theorem IsMorphismOfSites.of_coverPreserving
-    (J : GrothendieckTopology C) (K : GrothendieckTopology D) (u : C ⥤ D)
-    [RepresentablyFlat u] (h : CoverPreserving J K u) :
-    IsMorphismOfSites J K u := sorry
-
 /-- Constructor: a continuous representably flat functor is a morphism of sites. -/
 @[stacks 04WJ "construct a morphism of sites from continuity and flatness"]
 instance IsMorphismOfSites.mk'
     (J : GrothendieckTopology C) (K : GrothendieckTopology D)
     (u : C ⥤ D) [u.IsContinuous J K] [RepresentablyFlat u] :
     IsMorphismOfSites J K u where
-
-/-- The identity functor is a morphism of sites. -/
-@[stacks 04WJ "identity morphism of sites"]
-instance IsMorphismOfSites.id (J : GrothendieckTopology C) :
-    IsMorphismOfSites J J (𝟭 C) := sorry
-
-/-- Composition of morphisms of sites with an explicitly supplied middle topology. The middle
-topology cannot be recovered from the composite alone, so this is a theorem rather than a global
-typeclass instance. -/
-@[stacks 04WJ "composition of morphisms of sites"]
-theorem IsMorphismOfSites.comp {E : Type*} [Category E]
-    {J : GrothendieckTopology C} (K : GrothendieckTopology D) {L : GrothendieckTopology E}
-    (u : C ⥤ D) (v : D ⥤ E) [IsMorphismOfSites J K u] [IsMorphismOfSites K L v] :
-    IsMorphismOfSites J L (u ⋙ v) := sorry
 
 /-- The key theorem: a morphism of sites induces a morphism of topoi `Sh(K) → Sh(J)`.
 The inverse image is the sheaf pullback `u.sheafPullback`, which is left-exact
@@ -135,6 +90,5 @@ noncomputable def IsMorphismOfSites.toMorphismOfTopoiIn
 
 attribute [stacks 04WJ "site-morphism topos morphism bridge"]
   IsMorphismOfSites.toMorphismOfTopoiIn
-
 
 end CategoryTheory

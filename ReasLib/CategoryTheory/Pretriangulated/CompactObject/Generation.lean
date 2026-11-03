@@ -46,12 +46,6 @@ def IsWeakGeneratorOfCompacts (E : D) : Prop :=
 
 namespace IsCompactObject
 
-/-- A compact weak generator makes the ambient category compactly generated. -/
-@[stacks 09SQ]
-theorem isCompactlyGenerated {E : D} (hE : IsCompactObject E)
-    (hweak : IsWeakGenerator E) :
-    IsCompactlyGenerated D := sorry
-
 end IsCompactObject
 
 end
@@ -69,43 +63,7 @@ without a universe lift of the bundled compact full subcategory. -/
 def IsClassicalGeneratorOfCompacts (E : D) : Prop :=
   (IsCompactObject : ObjectProperty D) ≤ (ObjectProperty.singleton E).triangEnvelope
 
-/-- The ambient classical-generation predicate agrees with Mathlib's classical-generator
-predicate in the compact full subcategory. -/
-theorem isClassicalGeneratorOfCompacts_iff {E : D} (hE : IsCompactObject E) :
-    IsClassicalGeneratorOfCompacts E ↔
-      (ObjectProperty.singleton
-        (⟨E, hE⟩ : compactObjectSubcategory D)).IsClassicalTriangulatedGenerator := sorry
-
-/-- The ambient weak-generation predicate agrees with weak generation inside the compact full
-subcategory. -/
-theorem isWeakGeneratorOfCompacts_iff {E : D} (hE : IsCompactObject E) :
-    IsWeakGeneratorOfCompacts E ↔
-      IsWeakGenerator (⟨E, hE⟩ : compactObjectSubcategory D) := sorry
-
 namespace IsCompactObject
-
-/-- A compact weak generator classically generates the compact full subcategory. -/
-@[stacks 09SR]
-theorem isClassicalTriangulatedGenerator {E : D} (hE : IsCompactObject E)
-    (hweak : IsWeakGenerator E) :
-    (ObjectProperty.singleton (⟨E, hE⟩ : compactObjectSubcategory D)).IsClassicalTriangulatedGenerator := sorry
-
-/-- Classical generation of the compact full subcategory by a compact object, together with
-ambient compact generation, implies weak generation in the ambient category. -/
-@[stacks 09SR]
-theorem isWeakGenerator {E : D} (hE : IsCompactObject E)
-    (hclass :
-      (ObjectProperty.singleton (⟨E, hE⟩ : compactObjectSubcategory D)).IsClassicalTriangulatedGenerator)
-    (hD : IsCompactlyGenerated D) :
-    IsWeakGenerator E := sorry
-
-/-- For a compact object, weak generation is equivalent to classical generation of the compact
-full subcategory together with ambient compact generation. -/
-@[stacks 09SR]
-theorem isWeakGenerator_iff {E : D} (hE : IsCompactObject E) :
-    IsWeakGenerator E ↔
-      ((ObjectProperty.singleton (⟨E, hE⟩ : compactObjectSubcategory D)).IsClassicalTriangulatedGenerator ∧
-        IsCompactlyGenerated D) := sorry
 
 end IsCompactObject
 

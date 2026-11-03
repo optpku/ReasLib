@@ -20,7 +20,4 @@ Global representability of the relative-spectrum functor is owned by ReasLib.
 universe u
 
 /- Lemma 27.4.3: global representability of the relative-spectrum functor. -/
-@[stacks 01LU] #check
-  (AlgebraicGeometry.Scheme.relativeSpectrumFunctor.instIsRepresentable :
-    {S : AlgebraicGeometry.Scheme.{u}} → (A : S.QcAlgebraUnder) →
-      (AlgebraicGeometry.Scheme.relativeSpectrumFunctor A).IsRepresentable)
+

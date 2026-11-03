@@ -32,20 +32,6 @@ variable [Abelian A] [Abelian B] [Abelian C]
 variable [HasDerivedCategory.{wA} A] [HasDerivedCategory.{wB} B]
 variable [HasInjectiveResolutions B]
 
-/-- The action of `pageTwoFunctor` on a morphism is `pageTwoMap`. -/
-@[simp, stacks 015N "Grothendieck spectral-sequence page-two functor"]
-theorem pageTwoFunctor_map
-    (G : B ⥤ C) [G.Additive] (RF : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B)
-    (p : ℕ) (q : ℤ) {X Y : DerivedCategory.Plus A} (f : X ⟶ Y) :
-    (pageTwoFunctor G RF p q).map f = pageTwoMap G RF f p q := sorry
-
 variable [HasDerivedCategory.{wC} C]
-
-/-- The action of `abutmentFunctor` on a morphism is `abutmentMap`. -/
-@[simp, stacks 015N "Grothendieck spectral-sequence abutment functor"]
-theorem abutmentFunctor_map
-    (RGF : DerivedCategory.Plus A ⥤ DerivedCategory.Plus C) (n : ℤ)
-    {X Y : DerivedCategory.Plus A} (f : X ⟶ Y) :
-    (abutmentFunctor RGF n).map f = abutmentMap RGF f n := sorry
 
 end CategoryTheory.Functor.RightDerived.Grothendieck

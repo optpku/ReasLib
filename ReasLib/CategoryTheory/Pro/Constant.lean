@@ -56,12 +56,6 @@ namespace IsConstant
 
 variable {P Q : Pro C} {X Y : C}
 
-/-- Constantness transports along an isomorphism of pro-objects. -/
-theorem of_iso (h : IsConstant P X) (e : P ≅ Q) : IsConstant Q X := sorry
-
-/-- Constantness transports along an isomorphism of value objects. -/
-theorem of_value_iso (h : IsConstant P X) (e : X ≅ Y) : IsConstant P Y := sorry
-
 /-- Any two constant values of the same pro-object are isomorphic, via `constantValueIso`. -/
 theorem nonempty_value_iso (hX : IsConstant P X) (hY : IsConstant P Y) :
     Nonempty (X ≅ Y) :=

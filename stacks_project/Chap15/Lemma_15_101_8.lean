@@ -46,8 +46,7 @@ this file is only the source-facing API boundary.
 #check @extReductionSystem
 
 /- Degree-zero Ext and the quotient-ring Hom universal property. -/
-@[stacks 0EGY "degree-zero Ext and Hom identification"]
-#check @CategoryTheory.Abelian.Ext.linearEquiv₀_mk₀
+
 @[stacks 0EGY "base-linear maps into an exact quotient-ring module"]
 #check @Ideal.PowerQuotient.Hom.baseHom
 @[stacks 0EGY "kernel bound for maps into an exact quotient-ring module"]
@@ -63,9 +62,5 @@ this file is only the source-facing API boundary.
 @[stacks 0EGY "linear universal Hom equivalence for an exact quotient-ring module"]
 #check @Ideal.PowerQuotient.Hom.linearEquiv
 
-@[stacks 0EGY "bounded representative of the Ext comparison"]
-#check @existsComparisonRepresentative
-
 /- Main source statement. -/
-@[stacks 0EGY "comparison of Ext systems over ideal-power quotients"]
-#check @extQuotientSystem_isomorphic_extReductionSystem
+

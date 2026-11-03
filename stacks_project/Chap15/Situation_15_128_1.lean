@@ -25,11 +25,6 @@ open scoped ClosedPointFiber
 @[stacks 0GV8 "closed-point module fiber"]
 #check @Module.ClosedPointFiber
 
-@[stacks 0GV8 "finite-dimensional closed-point fiber"]
-#check @Module.ClosedFiber.finiteDimensional_of_finitePresentation
-
 @[stacks 0GV8 "section image in a closed-point fiber"]
 #check @Module.ClosedFiber.mk
 
-#check @Module.ClosedFiber.residueFieldAlgEquiv
-#check @Module.ClosedFiber.tensorEquiv

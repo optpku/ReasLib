@@ -64,20 +64,6 @@ variable {D : Type u} [Category.{v} D] [HasZeroObject D] [Preadditive D]
   [HasCountableCoproducts D] [HasShift D ℤ]
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [IsTriangulated D]
 
-/-- Lemma 22.38.3 (0CRM), compact-generator form: suppose `G` is a compact weak generator and
-all shifted endomorphism types `G ⟶ G⟦n⟧` are countable. An object `X` has countable
-shifted Hom types `G ⟶ X⟦n⟧` if and only if it is a sequential homotopy colimit of compact
-objects.
-
-For the derived category of a differential graded algebra, take `G` to be the regular module;
-then these shifted represented Hom types compute the cohomology of the algebra and of `X`. -/
-@[stacks 0CRM "countable compact-generator criterion"]
-theorem sequentialHomotopyColimits_iff_countableShiftedHom
-    (G X : D) (hG_compact : IsCompactObject G) (hG_generator : IsWeakGenerator G)
-    (hG_countable : countableShiftedHomFrom G G) :
-    sequentialHomotopyColimits (IsCompactObject : ObjectProperty D) X ↔
-      countableShiftedHomFrom G X := sorry
-
 end IsCompactObject
 
 end CategoryTheory

@@ -54,28 +54,4 @@ def IsPureOfWeight (f : Module.End K M) (q : ℕ) (w : ℤ) : Prop :=
       ∀ (τ : E →+* ℂ) (α : ℂ), (p.map τ).IsRoot α →
         IsAlgebraic ℚ α ∧ ‖α‖ = (q : ℝ) ^ ((w : ℝ) / 2)
 
-/-- Mixed weights unpack as a number-field characteristic polynomial together with
-the complex absolute-value bound `q^{w/2}` for some `w ≤ wmax`. -/
-theorem isMixedOfWeightsLE_iff (f : Module.End K M) (q : ℕ) (wmax : ℤ) :
-    f.IsMixedOfWeightsLE q wmax ↔
-      ∃ (E : Type u) (_ : Field E) (_ : NumberField E) (σ : E →+* K) (p : E[X]),
-        p.map σ = LinearMap.charpoly f ∧
-          ∀ (τ : E →+* ℂ) (α : ℂ), (p.map τ).IsRoot α →
-            IsAlgebraic ℚ α ∧ ∃ w : ℤ, w ≤ wmax ∧ ‖α‖ = (q : ℝ) ^ ((w : ℝ) / 2) :=
-  sorry
-
-/-- Purity unpacks as a number-field characteristic polynomial together with the
-single complex absolute value `q^{w/2}`. -/
-theorem isPureOfWeight_iff (f : Module.End K M) (q : ℕ) (w : ℤ) :
-    f.IsPureOfWeight q w ↔
-      ∃ (E : Type u) (_ : Field E) (_ : NumberField E) (σ : E →+* K) (p : E[X]),
-        p.map σ = LinearMap.charpoly f ∧
-          ∀ (τ : E →+* ℂ) (α : ℂ), (p.map τ).IsRoot α →
-            IsAlgebraic ℚ α ∧ ‖α‖ = (q : ℝ) ^ ((w : ℝ) / 2) :=
-  sorry
-
-/-- Purity of weight `w` implies mixed weights `≤ w`. -/
-theorem IsPureOfWeight.isMixedOfWeightsLE {f : Module.End K M} {q : ℕ} {w : ℤ}
-    (hf : f.IsPureOfWeight q w) : f.IsMixedOfWeightsLE q w := sorry
-
 end Module.End

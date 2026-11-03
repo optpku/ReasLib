@@ -40,47 +40,8 @@ class Unramified {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) : Prop 
       (w : a ≫ f = yoneda.map h ≫ b) :
     AlgebraicGeometry.Unramified h.left
 
-/-- A morphism of algebraic spaces is unramified if and only if every commutative
-square with étale vertical arrows from schemes has unramified top arrow. -/
-theorem unramified_iff {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    Unramified f ↔
-      ∀ {U V : Over S} (a : yoneda.obj U ⟶ X.functorOfPoints)
-        (b : yoneda.obj V ⟶ Y.functorOfPoints) (h : U ⟶ V),
-        (over (@AlgebraicGeometry.Etale)).presheaf a →
-          (over (@AlgebraicGeometry.Etale)).presheaf b →
-            a ≫ f = yoneda.map h ≫ b → AlgebraicGeometry.Unramified h.left :=
-  sorry
-
 namespace Unramified
 
-/-- An étale scheme square over an unramified morphism of algebraic spaces has
-unramified top arrow. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Unramified f] {U V : Over S} (a : yoneda.obj U ⟶ X.functorOfPoints)
-    (b : yoneda.obj V ⟶ Y.functorOfPoints) (h : U ⟶ V)
-    (ha : (over (@AlgebraicGeometry.Etale)).presheaf a)
-    (hb : (over (@AlgebraicGeometry.Etale)).presheaf b)
-    (w : a ≫ f = yoneda.map h ≫ b) : AlgebraicGeometry.Unramified h.left :=
-  sorry
-
-/-- The identity morphism of an algebraic space is unramified. -/
-instance id {S : Scheme.{u}} {X : AlgebraicSpace S} : Unramified (𝟙 X) :=
-  sorry
-
-/-- A representable morphism of algebraic spaces with the relative unramified
-property is unramified. -/
-theorem of_presheaf {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
-    (hf : (over
-        (@AlgebraicGeometry.Unramified :
-          MorphismProperty Scheme.{u})).presheaf f) :
-    Unramified f :=
-  sorry
-
 end Unramified
-
-/-- An immersion of algebraic spaces is unramified. -/
-instance unramified_of_isImmersion {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [IsImmersion f] : Unramified f :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

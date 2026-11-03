@@ -26,7 +26,4 @@ def shortComplex : ShortComplex (ModuleCat ℤ) :=
     (LinearMap.range (LinearMap.mulLeft ℤ (2 : ℤ))).mkQ
     (LinearMap.range_mkQ_comp (LinearMap.mulLeft ℤ (2 : ℤ)))
 
-/-- Multiplication by `2` on `ℤ` gives a nonsplit short exact sequence. -/
-theorem nonsplit : shortComplex.ShortExact ∧ ¬ Nonempty shortComplex.Splitting := sorry
-
 end Int.MulTwo

@@ -60,14 +60,4 @@ noncomputable def stalk (k : Type u) [Field k] :
             (PuncturedAffineSpace.coordinateOrigin (Fin 2) k))))
       i
 
-/-- The coordinate basic opens together with the formal power-series spectrum
-form an fpqc covering family of the affine plane. -/
-theorem powerSeries_fpqcCovering (k : Type u) [Field k] :
-    Scheme.FpqcCovering (powerSeries k) := sorry
-
-/-- The coordinate basic opens together with the origin stalk spectrum form
-an fpqc covering family of the affine plane. -/
-theorem stalk_fpqcCovering (k : Type u) [Field k] :
-    Scheme.FpqcCovering (stalk k) := sorry
-
 end AlgebraicGeometry.Scheme.Fpqc.AffinePlaneFamily

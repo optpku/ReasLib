@@ -58,14 +58,6 @@ variable [HasExt.{u} (X.Sheaf AddCommGrpCat.{u})]
 -- Lemma `20.20.4` to extension-by-zero constant sheaves on opens, where the standard short exact
 -- sequence with the constant sheaf on `X` and the induction hypothesis on the closed complement
 -- gives the vanishing in degrees `p > d`.
-/-- Proposition 20.20.7 (Grothendieck): if `X` is a Noetherian topological space of Krull
-dimension at most `d`, then every abelian sheaf on `X` has vanishing global cohomology in degrees
-strictly larger than `d`. -/
-@[stacks 02UZ]
-theorem isZero_higherCohomology_of_noetherianSpace_of_topologicalKrullDim_le
-    (d : ℕ) (hXdim : topologicalKrullDim X ≤ d)
-    (F : X.Sheaf AddCommGrpCat.{u}) {p : ℕ} (hp : d < p) :
-    IsZero (F.H' p (⊤ : Opens X)) := sorry
 
 end Sheaf
 end CategoryTheory

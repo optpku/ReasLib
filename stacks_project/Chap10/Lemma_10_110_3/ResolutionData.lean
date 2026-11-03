@@ -39,56 +39,6 @@ lemma residueField_module_not_isZero :
   have hnontrivial : Nontrivial (ResidueField R) := inferInstance
   exact (not_subsingleton_iff_nontrivial.mpr hnontrivial) hsub
 
-/-- Helper for Lemma 10.110.3: a successor projective-dimension bound on the residue field
-produces a bounded finite free resolution of the preceding length. -/
-lemma residueField_hasFiniteFreeResolutionLengthLE_of_hasProjectiveDimensionLT_succ
-    {d : ℕ}
-    (hpd : HasProjectiveDimensionLT (ModuleCat.of R (ResidueField R)) (d + 1)) :
-    ChainComplex.FiniteFreeResolution.HasLengthLE R (ResidueField R) d := by
-  -- Rewrite `< d + 1` as `≤ d`, then invoke the shared finite-free-resolution bridge.
-  have hle : HasProjectiveDimensionLE (ModuleCat.of R (ResidueField R)) d := by
-    simpa [CategoryTheory.HasProjectiveDimensionLE] using hpd
-  exact
-    (ChainComplex.FiniteFreeResolution.hasProjectiveDimensionLE_iff_hasLengthLE
-      (R := R) (M := ResidueField R) d).1 hle
-
-omit [IsNoetherianRing R] in
-/-- Helper for Lemma 10.110.3: unpack a bounded finite free resolution of the residue field into a
-chosen augmented chain complex with termwise free and finite modules. -/
-lemma exists_residueField_finiteFreeResolution_data
-    {d : ℕ}
-    (hres : ChainComplex.FiniteFreeResolution.HasLengthLE R (ResidueField R) d) :
-    ∃ (F : ChainComplex (ModuleCat R) ℕ) (π : F ⟶ moduleSingle[R] (ResidueField R)),
-      ChainComplex.IsFiniteFreeResolution π ∧
-        ChainComplex.IsTermwiseFree F ∧
-        ChainComplex.IsTermwiseFinite F ∧
-        ∀ n : ℕ, d < n → Limits.IsZero (F.X n) := by
-  rcases hres with ⟨F, π, hπ, hbound⟩
-  refine ⟨F, π, hπ, ?_, ?_, hbound⟩
-  · -- Forget the finiteness decoration and read termwise freeness from the resolution owner.
-    intro n
-    exact ChainComplex.IsFreeResolution.free (R := R) (M := ResidueField R) π n
-  · -- The finite-free-resolution owner also records finiteness of every term.
-    intro n
-    exact ChainComplex.IsFiniteFreeResolution.finite π n
-
-omit [IsNoetherianRing R] in
-/-- Helper for Lemma 10.110.3: a bounded finite free resolution of the residue field already
-vanishes in the first degree strictly above its length bound. -/
-lemma residueField_finiteFreeResolution_succ_isZero
-    {d : ℕ}
-    (hres : ChainComplex.FiniteFreeResolution.HasLengthLE R (ResidueField R) d) :
-    ∃ (F : ChainComplex (ModuleCat R) ℕ) (π : F ⟶ moduleSingle[R] (ResidueField R)),
-      ChainComplex.IsFiniteFreeResolution π ∧
-        ChainComplex.IsTermwiseFree F ∧
-        ChainComplex.IsTermwiseFinite F ∧
-        Limits.IsZero (F.X (d + 1)) := by
-  obtain ⟨F, π, hπ, hFfree, hFfinite, hbound⟩ :=
-    exists_residueField_finiteFreeResolution_data (R := R) hres
-  refine ⟨F, π, hπ, hFfree, hFfinite, ?_⟩
-  -- Apply the stored bound in the first degree above the allowed resolution length.
-  exact hbound (d + 1) (Nat.lt_succ_self d)
-
 /-- Helper for Lemma 10.110.3: once the cotangent space has dimension `d + 1`, we can choose a
 `Fin (d + 1)`-indexed basis and lift it to generators of the maximal ideal. -/
 lemma cotangent_basis_lift_generates_maximalIdeal

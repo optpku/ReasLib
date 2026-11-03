@@ -25,14 +25,3 @@ universe u
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-#check (AlgebraicGeometry.AlgebraicSpace.Picard.toGroupoids :
-  (f : X ⟶ B) → FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Picard.WithSection.toGroupoids :
-  (f : X ⟶ B) → (σ : B ⟶ X) → (hσ : σ ≫ f = 𝟙 B) →
-    FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Picard.WithSection.forgetHom :
-  (f : X ⟶ B) → (σ : B ⟶ X) → (hσ : σ ≫ f = 𝟙 B) →
-    AlgebraicGeometry.AlgebraicSpace.Picard.WithSection.toGroupoids f σ hσ ⟶
-      AlgebraicGeometry.AlgebraicSpace.Picard.toGroupoids f)

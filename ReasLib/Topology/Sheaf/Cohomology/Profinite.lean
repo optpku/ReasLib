@@ -32,29 +32,4 @@ universe u
 
 namespace TopCat.Sheaf.Cohomology.Profinite
 
-/-- Positive-degree objectwise cohomology on the top open vanishes on a compact Hausdorff totally
-disconnected space. -/
-@[stacks 0A3F "class-based profinite cohomology vanishing"]
-theorem isZero_atTop {X : TopCat.{u}} [CompactSpace X] [T2Space X]
-    [TotallyDisconnectedSpace X] (F : X.Sheaf AddCommGrpCat.{u})
-    {q : ℕ} (hq : 0 < q) :
-    IsZero (F.H' q (⊤ : Opens X)) := sorry
-
-/-- Positive-degree canonical global cohomology vanishes on a compact Hausdorff totally
-disconnected space. -/
-@[stacks 0A3F "class-based profinite global cohomology vanishing"]
-theorem isZero_global {X : TopCat.{u}} [CompactSpace X] [T2Space X]
-    [TotallyDisconnectedSpace X] (F : X.Sheaf AddCommGrpCat.{u})
-    {q : ℕ} (hq : 0 < q) :
-    IsZero ((CategoryTheory.Sheaf.functorH
-      (Opens.grothendieckTopology X) q).obj F) := sorry
-
-/-- Lemma 20.22.3 (0A3F): every abelian sheaf on a profinite space has vanishing global
-cohomology in positive degree. -/
-@[stacks 0A3F]
-theorem isZero_higherCohomology
-    {X : _root_.Profinite.{u}} (F : X.toTop.Sheaf AddCommGrpCat.{u})
-    {q : ℕ} (hq : 0 < q) :
-    IsZero (F.H' q (⊤ : Opens X.toTop)) := sorry
-
 end TopCat.Sheaf.Cohomology.Profinite

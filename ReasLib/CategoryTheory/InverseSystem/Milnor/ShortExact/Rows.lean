@@ -129,45 +129,6 @@ noncomputable def milnorDifferenceHom
   comm₁₂ := milnorDifferenceHom_comm₁₂ S
   comm₂₃ := milnorDifferenceHom_comm₂₃ S
 
-/-- The maps induced on canonical Milnor cokernels by a short complex compose to zero. -/
-theorem r1Row_zero
-    (S : ShortComplex (SequentialInverseSystem AddCommGrpCat.{v})) :
-    canonicalR1.map S.f ≫ canonicalR1.map S.g = 0 := by
-  apply (cancel_epi (canonicalR1.π S.X₁)).1
-  simp only [canonicalR1.π, canonicalR1.map, cokernel.map, cokernel.π_desc_assoc,
-    cokernel.π_desc, Category.assoc, comp_zero]
-  rw [← Category.assoc, productRow_zero S, zero_comp]
-
-/-- The row formed by the canonical Milnor cokernels of the three systems. -/
-noncomputable def r1Row
-    (S : ShortComplex (SequentialInverseSystem AddCommGrpCat.{v})) :
-    ShortComplex AddCommGrpCat.{v} :=
-  ShortComplex.mk (canonicalR1.map S.f) (canonicalR1.map S.g) (r1Row_zero S)
-
-/-- Canonical Milnor quotients commute with the left map from the product row. -/
-theorem productToR1Hom_comm₁₂
-    (S : ShortComplex (SequentialInverseSystem AddCommGrpCat.{v})) :
-    canonicalR1.π S.X₁ ≫ (r1Row S).f =
-      (productRow S).f ≫ canonicalR1.π S.X₂ := by
-  exact cokernel.π_desc _ _ _
-
-/-- Canonical Milnor quotients commute with the right map from the product row. -/
-theorem productToR1Hom_comm₂₃
-    (S : ShortComplex (SequentialInverseSystem AddCommGrpCat.{v})) :
-    canonicalR1.π S.X₂ ≫ (r1Row S).g =
-      (productRow S).g ≫ canonicalR1.π S.X₃ := by
-  exact cokernel.π_desc _ _ _
-
-/-- The quotient morphism from the Milnor product row to the canonical Milnor-cokernel row. -/
-noncomputable def productToR1Hom
-    (S : ShortComplex (SequentialInverseSystem AddCommGrpCat.{v})) :
-    productRow S ⟶ r1Row S where
-  τ₁ := canonicalR1.π S.X₁
-  τ₂ := canonicalR1.π S.X₂
-  τ₃ := canonicalR1.π S.X₃
-  comm₁₂ := productToR1Hom_comm₁₂ S
-  comm₂₃ := productToR1Hom_comm₂₃ S
-
 /-- The limit-to-product morphism followed by the Milnor difference morphism is zero. -/
 theorem limitToProductHom_comp_milnorDifferenceHom
     (S : ShortComplex (SequentialInverseSystem AddCommGrpCat.{v})) :
@@ -185,14 +146,5 @@ theorem limitToProductHom_comp_milnorDifferenceHom
   · exact h S.X₁
   · exact h S.X₂
   · exact h S.X₃
-
-/-- The Milnor difference morphism followed by the quotient to the `R1` row is zero. -/
-theorem milnorDifferenceHom_comp_productToR1Hom
-    (S : ShortComplex (SequentialInverseSystem AddCommGrpCat.{v})) :
-    milnorDifferenceHom S ≫ productToR1Hom S = 0 := by
-  apply ShortComplex.hom_ext
-  · exact cokernel.condition S.X₁.milnorDifferenceMap
-  · exact cokernel.condition S.X₂.milnorDifferenceMap
-  · exact cokernel.condition S.X₃.milnorDifferenceMap
 
 end CategoryTheory.ShortComplex.ShortExact

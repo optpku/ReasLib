@@ -27,10 +27,4 @@ namespace IsLocalCompleteIntersection
 variable {k : Type u} [Field k]
 variable {S : Type v} [CommRing S] [Algebra k S]
 
-/-- Lemma 10.135.3, tag `00SB`: a local complete intersection over a field is
-a Cohen-Macaulay ring. -/
-@[stacks 00SB "local complete intersections over a field are Cohen-Macaulay"]
-theorem cohenMacaulayRing (hS : IsLocalCompleteIntersection k S) :
-    CohenMacaulayRing S := sorry
-
 end IsLocalCompleteIntersection

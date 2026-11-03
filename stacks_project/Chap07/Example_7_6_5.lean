@@ -21,4 +21,4 @@ are owned by the shared leaf rather than by this chapter-facing recall module.
 
 @[stacks 00VK "(1)"] #check Action.jointlySurjectivePrecoverage
 @[stacks 00VK "(2)"] #check Action.jointlySurjectiveTopology
-@[stacks 00VK "(3)"] #check Action.mem_jointlySurjectiveTopology_iff
+

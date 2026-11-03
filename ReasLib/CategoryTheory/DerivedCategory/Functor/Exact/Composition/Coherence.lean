@@ -37,36 +37,6 @@ variable {D : Type u₄} [Category.{v₄} D] [Abelian D] [HasDerivedCategory.{w�
 
 namespace compFunctorIso
 
-/-- The exact-derived composition comparison satisfies the associativity
-coherence law. -/
-@[stacks 015F "associativity coherence for exact derived functors"]
-theorem associativity (F : A ⥤ₑ B) (G : B ⥤ₑ C) (H : C ⥤ₑ D) :
-    compFunctorIso (F.comp G) H ≪≫
-        Functor.isoWhiskerRight (compFunctorIso F G) H.mapDerivedCategory ≪≫
-        Functor.associator F.mapDerivedCategory G.mapDerivedCategory
-          H.mapDerivedCategory =
-      mapIso (ExactFunctor.associator F G H) ≪≫
-        compFunctorIso F (G.comp H) ≪≫
-        Functor.isoWhiskerLeft F.mapDerivedCategory (compFunctorIso G H) := sorry
-
-/-- The exact-derived identity and composition comparisons satisfy the left
-unit coherence law. -/
-@[stacks 015F "left unit coherence for exact derived functors"]
-theorem left_unit (F : A ⥤ₑ B) :
-    compFunctorIso (ExactFunctor.id A) F ≪≫
-        Functor.isoWhiskerRight (idFunctorIso A) F.mapDerivedCategory ≪≫
-        Functor.leftUnitor F.mapDerivedCategory =
-      mapIso (ExactFunctor.leftUnitor F) := sorry
-
-/-- The exact-derived identity and composition comparisons satisfy the right
-unit coherence law. -/
-@[stacks 015F "right unit coherence for exact derived functors"]
-theorem right_unit (F : A ⥤ₑ B) :
-    compFunctorIso F (ExactFunctor.id B) ≪≫
-        Functor.isoWhiskerLeft F.mapDerivedCategory (idFunctorIso B) ≪≫
-        Functor.rightUnitor F.mapDerivedCategory =
-      mapIso (ExactFunctor.rightUnitor F) := sorry
-
 end compFunctorIso
 
 end CategoryTheory.ExactFunctor.MapDerivedCategory

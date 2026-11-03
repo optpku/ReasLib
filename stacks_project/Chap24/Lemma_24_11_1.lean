@@ -23,10 +23,6 @@ open SheafOfModules.RingedSite
 open scoped SheafOfModules.RingedSite.GradedModuleSheaf
 
 /- Lemma 24.11.1 (0FRD): graded module sheaves form a Grothendieck abelian category. -/
-@[stacks 0FRD]
-#check @GradedModuleSheaf.instIsGrothendieckAbelian
-#check @GradedModuleSheaf.hasSeparator
-#check @GradedModuleSheaf.instAbelian
 
 noncomputable section
 
@@ -43,9 +39,6 @@ variable [HasSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪 : Sheaf J CommRingCat.{max u v}} {ι : Type} [AddMonoid ι]
 variable (𝒜 : GradedAlgebraSheaf 𝒪 ι)
-
-#synth IsGrothendieckAbelian.{max u v} (Mod(𝒜))
-#synth HasSeparator (Mod(𝒜))
 
 end
 

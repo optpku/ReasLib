@@ -24,11 +24,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.RelativePicard
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- The relative Picard functor of a flat, finitely presented, proper morphism
-preserving the structure sheaf after every scheme-valued base change is smooth
-over the base when the morphism has relative dimension at most one. -/
-theorem isSmoothOver (f : X ⟶ B) [Flat f] [FinitePresentation f] [Proper f]
-    [Hom.IsIsoBaseChangeStructurePushforward f] [RelativeDimensionLE f 1] :
-    IsSmoothOver (picardFunctor f).obj := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.RelativePicard

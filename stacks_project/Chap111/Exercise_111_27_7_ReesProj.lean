@@ -29,7 +29,5 @@ variable (I : Ideal A)
 abbrev grading (I : Ideal A) := ReesAlgebra.Grading.grade I
 
 #check (ReesAlgebra.Grading.grade I : ℕ → Submodule A (reesAlgebra I))
-#check (AlgebraicGeometry.ReesProj.toSpec I :
-  Proj (ReesAlgebra.Grading.grade I) ⟶ Spec (.of A))
 
 end AlgebraicGeometry.ReesProj

@@ -32,43 +32,8 @@ universe u
 
 namespace AlgebraicGeometry.Groupoids.Hom
 
-/-- The relative 2-diagonal of a morphism of algebraic stacks representable by
-algebraic spaces is representable by schemes. -/
-theorem relativelyRepresentable_diagonal {S : Scheme.{u}}
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y}
-    (hf : relativelyRepresentableByAlgebraicSpaces f) :
-    FiberedCategoryOver.Groupoids.relativelyRepresentable
-      (Hom.diagonal.{u + 1, u, u + 1} f) :=
-  sorry
-
 namespace Mono
 
-/-- The relative 2-diagonal of a morphism of algebraic stacks representable by
-algebraic spaces is a monomorphism in the scheme-slice sense. -/
-instance diagonal {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y}
-    (hf : relativelyRepresentableByAlgebraicSpaces f) :
-    let _ := hf
-    Mono (Hom.diagonal.{u + 1, u, u + 1} f) :=
-  sorry
-
 end Mono
-
-/-- The relative 2-diagonal of a morphism of algebraic stacks representable by
-algebraic spaces is separated on scheme-slice tests. -/
-theorem has_separated_diagonal {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y}
-    (hf : relativelyRepresentableByAlgebraicSpaces f) :
-    has (@AlgebraicSpace.Separated S) (Hom.diagonal.{u + 1, u, u + 1} f) :=
-  sorry
-
-/-- The relative 2-diagonal of a morphism of algebraic stacks representable by
-algebraic spaces is locally quasi-finite on scheme-slice tests. -/
-theorem has_locallyQuasiFinite_diagonal {S : Scheme.{u}}
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y}
-    (hf : relativelyRepresentableByAlgebraicSpaces f) :
-    has (@AlgebraicSpace.LocallyQuasiFinite S)
-      (Hom.diagonal.{u + 1, u, u + 1} f) :=
-  sorry
 
 end AlgebraicGeometry.Groupoids.Hom

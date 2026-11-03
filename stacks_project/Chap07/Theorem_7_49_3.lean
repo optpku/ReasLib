@@ -43,20 +43,16 @@ variable (F : Cᵒᵖ ⥤ Type (max u v))
 
 /- Theorem 7.49.3 (1): the plus construction `L F` is separated. This is the same statement as
 Theorem 7.10.10 (1), already recorded in the chapter API. -/
-@[stacks 00ZJ] #check GrothendieckTopology.plusObj_isSeparated J F
 
 /- Theorem 7.49.3 (2), first assertion: if `F` is separated, then `L F` is a sheaf. This is the
 same statement as Theorem 7.10.10 (2), first assertion. -/
-@[stacks 00ZJ "(2) sheaf"] #check GrothendieckTopology.plusObj_isSheaf_of_isSeparated J F
 
 /- Theorem 7.49.3 (2), second assertion: if `F` is separated, then the canonical map
 `F ⟶ L F` is injective on sections over every object. This is the same statement as
 Theorem 7.10.10 (2), second assertion. -/
-@[stacks 00ZJ "(2) injective"] #check GrothendieckTopology.toPlus_injective_of_isSeparated J F
 
 /- Companion bridge for Theorem 7.49.3 (2), second assertion: via Definition 7.3.1 and
 Lemma 7.3.2, the same map is a monomorphism. -/
-#check GrothendieckTopology.toPlus_mono_of_isSeparated J F
 
 /- Theorem 7.49.3 (3): if `F` is a sheaf, then the canonical map `F ⟶ L F` is an isomorphism.
 This is the same statement as Theorem 7.10.10 (3), now exposed by direct recall of the canonical

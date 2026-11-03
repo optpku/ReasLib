@@ -28,16 +28,4 @@ abbrev etaleRestriction (j : U ⟶ X) [Etale j] : U.Etale ⥤ X.Etale :=
   MorphismProperty.Over.map (P := @Etale) (Q := (⊤ : MorphismProperty Scheme))
     (f := j) (inferInstance : Etale j)
 
-/-- The étale site restriction functor is induced by composition with the
-étale morphism. -/
-theorem etaleRestriction_def (j : U ⟶ X) [Etale j] :
-    etaleRestriction j =
-      MorphismProperty.Over.map (P := @Etale) (Q := (⊤ : MorphismProperty Scheme))
-        (f := j) (inferInstance : Etale j) := sorry
-
-/-- Composition with an étale morphism is continuous for the small étale
-topologies. -/
-instance etaleRestriction_isContinuous (j : U ⟶ X) [Etale j] :
-    Functor.IsContinuous (etaleRestriction j) U.smallEtaleTopology X.smallEtaleTopology := sorry
-
 end AlgebraicGeometry.Scheme

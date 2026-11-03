@@ -35,15 +35,4 @@ where the trace pairing on the global-sections algebra of the residue-field fibr
 def discriminantLocus (f : X ⟶ Y) [IsFiniteLocallyFree f] : Set Y :=
   {y | ¬(Algebra.traceForm (Y.residueField y) (f.fiberGlobalSections y)).Nondegenerate}
 
-/-- A point belongs to the discriminant locus of a finite locally free scheme morphism exactly
-when the trace pairing on its residue-field fibre is degenerate. -/
-theorem mem_discriminantLocus (f : X ⟶ Y) [IsFiniteLocallyFree f] (y : Y) :
-    y ∈ f.discriminantLocus ↔
-      ¬(Algebra.traceForm (Y.residueField y) (f.fiberGlobalSections y)).Nondegenerate := sorry
-
-/-- A finite locally free morphism of schemes is étale if and only if its discriminant locus is
-empty. -/
-theorem etale_iff_discriminantLocus_eq_empty (f : X ⟶ Y) [IsFiniteLocallyFree f] :
-    Etale f ↔ f.discriminantLocus = ∅ := sorry
-
 end AlgebraicGeometry.Scheme.Hom

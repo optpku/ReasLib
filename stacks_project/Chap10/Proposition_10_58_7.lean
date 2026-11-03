@@ -28,11 +28,8 @@ were removed because they added proof scaffolding rather than reusable semantics
 
 /- Proposition 10.58.7 (Tag 00K1): if the irrelevant ideal is generated in degree one, the
 degree-wise K0 class function of a finite graded module is a numerical polynomial. -/
-@[stacks 00K1]
-#check @CategoryTheory.ModuleCat.K0.gradedPieceClass_of_isNoetherian_isNumericalPolynomial
 
 /- Proposition 10.58.7 support: the source class function is the canonical Noetherian K0 owner. -/
-#check @CategoryTheory.ModuleCat.K0.gradedPieceClass_of_isNoetherian
 
 /- Proposition 10.58.7 support: restriction of scalars is a generic additive K0 map. -/
-#check @CategoryTheory.ModuleCat.K0.restrictScalars
+

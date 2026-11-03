@@ -23,13 +23,4 @@ namespace AlgebraicGeometry.GroupoidScheme.QCoh
 
 open Scheme.Hom
 
-/-- If the object and arrow schemes of a groupoid scheme are affine and global sections
-on the arrow scheme are free over global sections on the object scheme via the source map,
-then every equivariant quasi-coherent module is a small filtered colimit of equivariant
-quasi-coherent modules whose underlying module sheaves are of finite type. -/
-theorem isFiniteType_ind_of_sourceFree {S : Scheme.{u}} (G : GroupoidScheme S)
-    [IsAffine G.U.left] [IsAffine G.R.left] (h_free : (appTop G.s.left).hom.Free)
-    (F : G.QCoh) :
-    ObjectProperty.ind.{u} (fun E : G.QCoh ↦ IsFiniteType E.obj.obj) F := sorry
-
 end AlgebraicGeometry.GroupoidScheme.QCoh

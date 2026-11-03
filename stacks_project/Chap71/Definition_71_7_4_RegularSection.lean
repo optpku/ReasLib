@@ -19,8 +19,3 @@ Stacks 0843 is its invertible-module specialization.
 
 @[expose] public section
 
-@[stacks 0843] #check @AlgebraicGeometry.AlgebraicSpace.IsRegularSection
-#check @AlgebraicGeometry.AlgebraicSpace.regularSectionHom
-#check @AlgebraicGeometry.AlgebraicSpace.unitHomEquiv_regularSectionHom
-#check @AlgebraicGeometry.AlgebraicSpace.isRegularSection_iff_mono
-#check @AlgebraicGeometry.AlgebraicSpace.instIsRegularSection_unit

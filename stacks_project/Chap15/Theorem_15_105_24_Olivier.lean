@@ -21,10 +21,7 @@ henselian weakly etale owner.
 @[expose] public section
 
 -- The epimorphism step used in Olivier's theorem.
-@[stacks 092Z "Theorem 15.105.24 (Olivier), epimorphism step"]
-#check @Algebra.WeaklyEtale.isEpi_of_isLocalHom_of_strictHenselianLocalRing
 
 -- Theorem 15.105.24 (Olivier): a weakly etale local homomorphism from a strictly henselian local
 -- ring to a local ring is bijective.
-@[stacks 092Z "Theorem 15.105.24 (Olivier)"]
-#check @Algebra.WeaklyEtale.algebraMap_bijective_of_isLocalHom_of_strictHenselianLocalRing
+

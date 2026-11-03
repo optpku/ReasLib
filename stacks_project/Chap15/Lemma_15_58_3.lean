@@ -22,8 +22,6 @@ are owned by `CategoryTheory.HomotopyCategory.Koszul`.
 
 /- Lemma 15.58.3, tag `0GWP`: the homotopy category of cochain complexes is symmetric monoidal
 for the totalized tensor product. -/
-@[stacks 0GWP]
-#check @CategoryTheory.HomotopyCategory.Koszul.symmetricCategory
 
 /- The corresponding canonical monoidal structure. -/
 #check @CategoryTheory.HomotopyCategory.Koszul.monoidalCategory

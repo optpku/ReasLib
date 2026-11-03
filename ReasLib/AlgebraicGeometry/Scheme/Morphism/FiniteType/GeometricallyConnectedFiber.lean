@@ -25,11 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.FiniteType
 
-/-- If the generic fiber of a finite-type morphism to an irreducible scheme is geometrically
-connected, then the morphism is geometrically connected over some nonempty open subscheme. -/
-theorem exists_open_geometricallyConnected
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [FiniteType f] [IrreducibleSpace Y]
-    [GeometricallyConnected (f.fiberToSpecResidueField (genericPoint Y))] :
-    ∃ V : Y.Opens, Nonempty V ∧ GeometricallyConnected (f ∣_ V) := sorry
-
 end AlgebraicGeometry.Scheme.Hom.FiniteType

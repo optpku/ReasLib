@@ -18,12 +18,7 @@ open DifferentialGradedBimodule
 
 variable {R : Type u} [CommRing R]
 variable {A : CochainDGAlgebra.{u, v} R} {B : CochainDGAlgebra.{u, w} R}
-variable {P : DifferentialGradedBimodule.{u, max v w, v, w} A B}
-variable (F : PropertyP.Filtration A B P)
 
 /- Lemma 22.28.5 (0FQL): the telescope sequence of a property P DG bimodule filtration is
 admissibly short exact, hence split exact after forgetting to graded bimodules. -/
-@[stacks 0FQL] #check
-  (DifferentialGradedModule.PropertyP.Filtration.telescopeIsAdmissibleShortExact F :
-    DifferentialGradedModule.IsAdmissibleShortExact
-      (DifferentialGradedModule.PropertyP.Filtration.telescopeShortComplex F))
+

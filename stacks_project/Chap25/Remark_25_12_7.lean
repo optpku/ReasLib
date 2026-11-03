@@ -26,10 +26,7 @@ their realized coproduct objects. -/
   (K ⟶ L) → ((∐ K.obj) ⟶ ∐ L.obj))
 
 /- Coproduct inclusions recover the component maps. -/
-#check @FormalCoproduct.ι_coproductMap
 
 /- The construction respects identities and composition. -/
-#check @FormalCoproduct.coproductMap_id
-#check @FormalCoproduct.coproductMap_comp
 
 end CategoryTheory.Limits.FormalCoproduct

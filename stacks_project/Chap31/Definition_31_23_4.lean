@@ -28,13 +28,11 @@ section pulls back to a canonical denominator section on each nested open. -/
     {X Y : AlgebraicGeometry.LocallyRingedSpace} → (X ⟶ Y) → Prop)
 
 #check @AlgebraicGeometry.LocallyRingedSpace.meromorphicFunctionDenominators
-#check @AlgebraicGeometry.LocallyRingedSpace.mem_meromorphicFunctionDenominators_iff
 
 @[stacks 02OT "section pullback on nested opens"]
 #check @AlgebraicGeometry.LocallyRingedSpace.Hom.pullbackSection
 
 #check @AlgebraicGeometry.LocallyRingedSpace.Hom.pullbacksMeromorphicFunctionsDefined
 
-#check @AlgebraicGeometry.LocallyRingedSpace.Hom.pullbacksRegularMeromorphicFunctionsDefined_iff
 #check @AlgebraicGeometry.LocallyRingedSpace.Hom.pullbackSection_mem_regularSections
 #check @AlgebraicGeometry.LocallyRingedSpace.Hom.pullbackSection_mem_meromorphicFunctionDenominators

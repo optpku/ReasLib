@@ -61,12 +61,4 @@ variable [∀ Z : Scheme.{u},
     HasInjectiveResolutions (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u})]
 variable (X : SchemeOverField k)
 
-#check (AlgebraicGeometry.SchemeOverField.geometricFrobeniusComparison X :
-  ∀ (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))),
-    (etaleModuleSheafPullback Λ (geometricFrobenius_ofFiniteField X)).mapDerivedCategory.obj K ⟶ K)
-
-#check (AlgebraicGeometry.SchemeOverField.geometricFrobeniusRGamma X :
-  ∀ (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))),
-    geometricRGamma X K ⟶ geometricRGamma X K)
-
 end

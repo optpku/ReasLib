@@ -30,24 +30,4 @@ namespace AlgebraicGeometry.RingedSpace.ModuleDerived
 
 variable {X : RingedSpace.{u}}
 
-/-- Lemma 20.49.9: if a binary biproduct of derived `𝒪_X`-modules is perfect, then both
-summands are perfect. -/
-@[stacks 08CS]
-theorem isPerfect_summands_of_biprod
-    (K L : ModuleDerived X)
-    (hKL : IsPerfect (K ⊞ L)) :
-    IsPerfect K ∧ IsPerfect L := sorry
-
-/-- The left summand of a perfect binary biproduct in `D(𝒪_X)` is perfect. -/
-theorem isPerfect_left_of_biprod
-    (K L : ModuleDerived X)
-    (hKL : IsPerfect (K ⊞ L)) :
-    IsPerfect K := sorry
-
-/-- The right summand of a perfect binary biproduct in `D(𝒪_X)` is perfect. -/
-theorem isPerfect_right_of_biprod
-    (K L : ModuleDerived X)
-    (hKL : IsPerfect (K ⊞ L)) :
-    IsPerfect L := sorry
-
 end AlgebraicGeometry.RingedSpace.ModuleDerived

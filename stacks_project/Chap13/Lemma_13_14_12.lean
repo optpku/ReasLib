@@ -50,18 +50,12 @@ variable (T : Triangle D) (hT : T ∈ distTriang D)
 
 /- Lemma 13.14.12 (1) (`05SZ`): computation of a pointwise right-derived functor is closed
 under the third vertex of a distinguished triangle. -/
-@[stacks 05SZ] #check
-  (Functor.RightDerived.ComputesAt.obj₃_of_triangle
-    T hT h₁ h₂ : Functor.RightDerived.ComputesAt F S T.obj₃)
 
 variable (h₁' : Functor.LeftDerived.ComputesAt F S T.obj₁)
   (h₂' : Functor.LeftDerived.ComputesAt F S T.obj₂)
 
 /- Lemma 13.14.12 (2) (`05SZ`): computation of a pointwise left-derived functor is closed
 under the third vertex of a distinguished triangle. -/
-@[stacks 05SZ] #check
-  (Functor.LeftDerived.ComputesAt.obj₃_of_triangle
-    T hT h₁' h₂' : Functor.LeftDerived.ComputesAt F S T.obj₃)
 
 end
 

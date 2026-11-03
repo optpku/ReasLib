@@ -22,7 +22,4 @@ version in which finite type of the common quotient factors is derived from surj
 @[expose] public section
 
 /- @stack 08NI -/
-@[stacks 08NI "Lemma 15.5.2"]
-#check @CategoryTheory.IsPullback.finiteType_pi_of_surjective_of_finiteType
 
-#check @CategoryTheory.IsPullback.finiteType_pi_of_surjective

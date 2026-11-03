@@ -29,6 +29,4 @@ variable {C : Type u} [Category.{v} C]
 /- Definition 90.25.1: a presentation of a category cofibered in groupoids `F` by a
 groupoid in functors `G = (U, R, s, t, c)` is an equivalence `φ : G.quotient ⟶ F` of
 categories cofibered in groupoids over `C`. -/
-@[stacks 06KX] #check (CategoryTheory.GroupoidInFunctors.IsPresentation :
-  (G : GroupoidInFunctors.{u, v, w} C) →
-    (F : CofiberedCategoryOver.Groupoids C) → (G.quotient ⟶ F) → Prop)
+

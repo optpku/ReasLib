@@ -22,8 +22,4 @@ is the labeled chapter recall.
 
 /- Lemma 15.11.11: a product pair is henselian if and only if every component pair is
 henselian. -/
-@[stacks 0ATD]
-#check @henselianRing_pi_iff
 
-#check @HenselianRing.of_pi
-#check @pi_henselianRing

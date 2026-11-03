@@ -21,15 +21,6 @@ conditions of Lemma 101.46.1, recorded as
 `HasFiniteIrreducibleComponentsOnCompactOpens X`, the normalization of `X`
 is the morphism `ν = normalizationTo X : normalization X ⟶ X` constructed in
 Lemma 101.46.2. -/
-@[stacks 0GMK] #check
-  (AlgebraicGeometry.AlgebraicStack.normalizationTo :
-    {S : Scheme.{u}} → (X : GroupoidsOver S) →
-      [AlgebraicStack X] → [HasFiniteIrreducibleComponentsOnCompactOpens X] →
-      normalization X ⟶ X)
 
 /- The domain `X^ν` of the absolute normalization morphism. -/
-@[stacks 0GMK] #check
-  (AlgebraicGeometry.AlgebraicStack.normalization :
-    {S : Scheme.{u}} → (X : GroupoidsOver S) →
-      [AlgebraicStack X] → [HasFiniteIrreducibleComponentsOnCompactOpens X] →
-      GroupoidsOver S)
+

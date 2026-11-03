@@ -26,4 +26,4 @@ variable (A : C) (B : J ⥤ C) [HasColimit B]
     colimit (B ⋙ coyoneda.obj (op A)) ⟶ (A ⟶ colimit B))
 
 /- The reusable stage computation for the comparison map. -/
-#check @CategoryTheory.Limits.colimit_post_coyoneda_ι_app
+

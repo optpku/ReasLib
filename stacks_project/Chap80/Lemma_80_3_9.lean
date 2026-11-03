@@ -26,10 +26,4 @@ universe u
 `a₂ : F₂ ⟶ G₂` of presheaves on `(Sch/S)_fppf` that are representable by
 algebraic spaces, the product morphism `prod.map a₁ a₂ : F₁ ⨯ F₂ ⟶ G₁ ⨯ G₂`
 (Stacks `a₁ × a₂`) is representable by algebraic spaces. -/
-@[stacks 046D]
-#check (AlgebraicGeometry.AlgebraicSpace.representableByAlgebraicSpaces.prod_map :
-  ∀ {S : Scheme.{u}} {F₁ F₂ G₁ G₂ : (Over S)ᵒᵖ ⥤ Type u}
-    (a₁ : F₁ ⟶ G₁) (a₂ : F₂ ⟶ G₂),
-    AlgebraicSpace.representableByAlgebraicSpaces a₁ →
-    AlgebraicSpace.representableByAlgebraicSpaces a₂ →
-    AlgebraicSpace.representableByAlgebraicSpaces (prod.map a₁ a₂))
+

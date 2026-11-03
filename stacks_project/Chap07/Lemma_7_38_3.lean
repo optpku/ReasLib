@@ -16,6 +16,5 @@ namespace CategoryTheory.GrothendieckTopology
 /- Lemma 7.38.3 (00YM): an indexed family of points is conservative exactly when germs at its
 points separate unequal local sections.  This is the indexed specialization of the reusable
 separating-sections criterion. -/
-@[stacks 00YM] #check @PointFamily.isConservative_iff_separatingSections
 
 end CategoryTheory.GrothendieckTopology

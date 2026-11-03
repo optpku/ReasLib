@@ -29,22 +29,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
-/-- A quasi-coherent module is relatively flat at a point if and only if its étale stalk at
-any specified geometric point lying over that point is flat along the induced map of étale
-local rings. -/
-@[stacks 05VU]
-theorem flatOverAt_iff_stalk_flatAlong (F : X.Modules) [F.IsQuasicoherent] (f : X ⟶ Y)
-    (xbar : GeometricPoint X) (x : Points X) (hx : xbar.liesOver x) :
-    flatOverAt F f x ↔
-      Module.FlatAlong (etaleLocalRingMap f xbar) (stalkModuleCat xbar F) :=
-  sorry
-
-/-- Relative flatness at the image of a geometric point is equivalent to flatness of the étale
-stalk along the induced étale local ring map. -/
-theorem flatOverAt_iff_stalk_flatAlong_image (F : X.Modules) [F.IsQuasicoherent]
-    (f : X ⟶ Y) (xbar : GeometricPoint X) :
-    flatOverAt F f xbar.image ↔
-      Module.FlatAlong (etaleLocalRingMap f xbar) (stalkModuleCat xbar F) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

@@ -68,16 +68,4 @@ def etaleH1Kernel_basicOpen_add
     Prop :=
   ∀ f g : R, IsZero (kernel (etaleH1RestrictBiproduct F f g))
 
-/-- If every local ring of `R` is strictly henselian and the basic-open degree-one
-kernel vanishes for every pair of elements, then all positive-degree étale
-cohomology of the sheaf vanishes. -/
-theorem etaleCohomology_isZero_of_h1Kernel_on_basicOpens
-    [HasStrictlyHenselianStalks (Spec (.of R))]
-    (F : Sheaf (Spec (.of R)).smallEtaleTopology AddCommGrpCat.{u})
-    [HasSheafify (Spec (.of R)).smallEtaleTopology AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (Spec (.of R)).smallEtaleTopology AddCommGrpCat.{u})]
-    (h_kernel : etaleH1Kernel_basicOpen_add F) :
-    ∀ q : ℕ, 0 < q → IsZero ((Sheaf.functorH (Spec (.of R)).smallEtaleTopology q).obj F) :=
-  sorry
-
 end AlgebraicGeometry.Scheme

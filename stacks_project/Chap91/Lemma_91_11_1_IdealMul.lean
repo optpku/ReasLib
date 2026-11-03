@@ -45,13 +45,4 @@ variable [(SheafOfModules.restrictScalars (ringSheafMap π)).IsRightAdjoint]
   (M : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪') →
     ShortComplex (ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪'))
 
-#check (SheafOfModules.RingedSite.FirstOrderThickening.unitShortComplex_shortExact π :
-  ∀ M : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪',
-    (unitShortComplex π M).ShortExact)
-
-#check (SheafOfModules.RingedSite.FirstOrderThickening.map_kernel_bijective π :
-  ∀ F' G' : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪',
-    Function.Bijective fun β : F' ⟶ idealMulO' π G' ↦
-      (SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).map β)
-
 end SheafOfModules.RingedSite.FirstOrderThickening

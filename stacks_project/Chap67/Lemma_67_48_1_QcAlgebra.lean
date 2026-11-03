@@ -29,26 +29,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The commutative structure sheaf `𝒪_X` on the small étale site of an algebraic space. -/
-abbrev commRingStructureSheaf {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    Sheaf (smallEtaleTopology X) CommRingCat.{u} :=
-  commStructureSheaf X
-
-/-- Forgetting commutativity in `commRingStructureSheaf X` recovers the ring-valued structure
-sheaf `𝒪_X`. -/
-theorem forget₂_commRingStructureSheaf {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    (sheafCompose (smallEtaleTopology X) (forget₂ CommRingCat.{u} RingCat.{u})).obj
-      (commRingStructureSheaf X) =
-      structureSheaf X :=
-  rfl
-
 /- The source's quasi-coherent algebra category uses the public canonical structure sheaf. -/
-#check (QcAlgebraUnder : ∀ {S : Scheme.{u}}, AlgebraicSpace S → Type _)
-#check (QcAlgebraUnder.structureQcAlgebra :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S), X.QcAlgebraUnder)
-#check (QcAlgebraUnder.isQuasicoherent_restrictedUnit :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (A : X.QcAlgebraUnder),
-    ((restrictionAlong A.obj.hom).obj
-      (unitModule (smallEtaleTopology X) (QcAlgebraUnder.sheaf A))).IsQuasicoherent)
 
 end AlgebraicGeometry.AlgebraicSpace

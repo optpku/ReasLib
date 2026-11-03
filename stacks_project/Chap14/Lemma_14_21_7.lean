@@ -33,18 +33,5 @@ variable (h : Degreewise U n x)
 
 /- Lemma 14.21.7: the degreewise hypotheses exhibit `V` as the canonical pushout obtained by
 adjoining `x` to `U` along its boundary. -/
-@[stacks 018R]
-#check (h.isPushout :
-  IsPushout ∂Δ[n].ι (h.simplex.boundaryMap h.boundary)
-    (yonedaEquiv.symm x) U.ι)
-
-#check h.spec
-#check h.nonDegenerate
-#check h.simplex
-#check h.simplex_eq
-#check h.boundary
-#check h.adjoin_eq_top
-#check h.attachment
-#check h.attachment.isPushout
 
 end SSet.Subcomplex.singleSimplex

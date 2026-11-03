@@ -22,5 +22,4 @@ for Japanese domains.
 
 -- Lemma 10.161.12, tag `032N`: an `N-2` domain in positive characteristic can be tested on
 -- finite purely inseparable extensions of its fraction field.
-@[stacks 032N]
-#check @IsN2Ring.iff_forall_finitePurelyInseparable
+

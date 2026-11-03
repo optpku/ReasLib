@@ -102,25 +102,6 @@ namespace IsAbsolutelyQuasiSeparated
 
 variable {S : Scheme.{u}} (X : AlgebraicSpace S)
 
-/-- Absolute quasi-separatedness of an algebraic space is equivalent to quasi-compactness of
-all fibre products of morphisms from quasi-compact schemes, equivalently from affine schemes. -/
-theorem tfae :
-    List.TFAE [IsAbsolutelyQuasiSeparated X, forallQuasiCompactPullback X,
-      forallAffineQuasiCompactPullback X] :=
-  sorry
-
-/-- An algebraic space is absolutely quasi-separated iff fibre products of morphisms from
-quasi-compact schemes are quasi-compact. -/
-theorem iff_forallQuasiCompactPullback :
-    IsAbsolutelyQuasiSeparated X ↔ forallQuasiCompactPullback X :=
-  (tfae X).out 0 1
-
-/-- An algebraic space is absolutely quasi-separated iff fibre products of morphisms from affine
-schemes are quasi-compact. -/
-theorem iff_forallAffineQuasiCompactPullback :
-    IsAbsolutelyQuasiSeparated X ↔ forallAffineQuasiCompactPullback X :=
-  (tfae X).out 0 2
-
 end IsAbsolutelyQuasiSeparated
 
 end AlgebraicGeometry.AlgebraicSpace

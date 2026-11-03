@@ -38,11 +38,6 @@ def relation (S : { S : ShortComplex A // S.ShortExact }) : FreeAbelianGroup A :
 def relations : AddSubgroup (FreeAbelianGroup A) :=
   AddSubgroup.closure (Set.range (relation A))
 
-/-- The relation of a short exact sequence belongs to `relations A`. -/
-theorem sub_mem_relations_of_shortExact (S : ShortComplex A) (hS : S.ShortExact) :
-    FreeAbelianGroup.of S.X₂ - FreeAbelianGroup.of S.X₁ - FreeAbelianGroup.of S.X₃ ∈
-      relations A := sorry
-
 end AbelianK0
 
 /-- The Grothendieck group of an abelian category. -/
@@ -64,12 +59,6 @@ def lift {M : Type*} [AddCommGroup M] (f : A → M)
     (hf : relations A ≤ (FreeAbelianGroup.lift f).ker) : AbelianK0 A →+ M :=
   QuotientAddGroup.lift (relations A) (FreeAbelianGroup.lift f) hf
 
-/-- The descended invariant evaluates on an object class as the original invariant. -/
-@[simp]
-theorem lift_of {M : Type*} [AddCommGroup M] (f : A → M)
-    (hf : relations A ≤ (FreeAbelianGroup.lift f).ker) (X : A) :
-    lift f hf (of X) = f X := sorry
-
 /-- Notation for the class of an object in an abelian Grothendieck group. -/
 notation:max "K₀[" X "]" => AbelianK0.of X
 
@@ -77,10 +66,6 @@ notation:max "K₀[" X "]" => AbelianK0.of X
 noncomputable def alternatingSum {ι : Type*} (X : ι → A) (degree : ι → ℤ)
     (support : Finset ι) : AbelianK0 A :=
   Finset.sum support fun i ↦ (Int.negOnePow (degree i) : ℤ) • K₀[X i]
-
-/-- Object classes are additive on short exact sequences. -/
-theorem of_shortExact (S : ShortComplex A) (hS : S.ShortExact) :
-    K₀[S.X₂] = K₀[S.X₁] + K₀[S.X₃] := sorry
 
 end AbelianK0
 

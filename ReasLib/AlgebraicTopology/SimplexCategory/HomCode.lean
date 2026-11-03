@@ -38,27 +38,6 @@ def targetGap? {Delta : SimplexCategory} {n : ℕ}
   (List.finRange (n + 1)).find? (fun i =>
     decide (∀ j : Fin (Delta.len + 1), f.toOrderHom j ≠ i))
 
-/-- A target vertex returned by `targetGap?` is not in the image of the simplex morphism. -/
-@[stacks 0G5N "omitted target vertex specification"]
-theorem targetGap_spec {Delta : SimplexCategory} {n : ℕ}
-    (f : Delta ⟶ SimplexCategory.mk n)
-    {i : Fin (n + 1)} (hi : targetGap? f = some i) :
-    ∀ j : Fin (Delta.len + 1), f.toOrderHom j ≠ i := sorry
-
-/-- Every target vertex before the one returned by `targetGap?` lies in the image. -/
-@[stacks 0G5N "minimality of the first omitted target vertex"]
-theorem targetGap_minimal {Delta : SimplexCategory} {n : ℕ}
-    (f : Delta ⟶ SimplexCategory.mk n)
-    {i : Fin (n + 1)} (hi : targetGap? f = some i) :
-    ∀ j : Fin (n + 1), j < i →
-      ∃ k : Fin (Delta.len + 1), f.toOrderHom k = j := sorry
-
-/-- The target-gap scan succeeds exactly for nonsurjective simplex morphisms. -/
-@[simp, stacks 0G5N "omitted target vertex existence criterion"]
-theorem targetGap_isSome_iff {Delta : SimplexCategory} {n : ℕ}
-    (f : Delta ⟶ SimplexCategory.mk n) :
-    (targetGap? f).isSome ↔ ¬Function.Surjective f.toOrderHom := sorry
-
 /-- The first adjacent pair on which a simplex morphism has equal values, when one exists. -/
 @[stacks 0G5N "first adjacent repetition of a simplex morphism"]
 def domainRepeat? {m : ℕ} {Delta : SimplexCategory}
@@ -66,27 +45,6 @@ def domainRepeat? {m : ℕ} {Delta : SimplexCategory}
     Option (Fin (m + 1)) :=
   (List.finRange (m + 1)).find? (fun i =>
     decide (f.toOrderHom i.castSucc = f.toOrderHom i.succ))
-
-/-- An index returned by `domainRepeat?` is an adjacent repeated value of the morphism. -/
-@[stacks 0G5N "adjacent repeated value specification"]
-theorem domainRepeat_spec {m : ℕ} {Delta : SimplexCategory}
-    (f : SimplexCategory.mk (m + 1) ⟶ Delta)
-    {i : Fin (m + 1)} (hi : domainRepeat? f = some i) :
-    f.toOrderHom i.castSucc = f.toOrderHom i.succ := sorry
-
-/-- No domain index before the one returned by `domainRepeat?` has an adjacent repeated value. -/
-@[stacks 0G5N "minimality of the first adjacent repetition"]
-theorem domainRepeat_minimal {m : ℕ} {Delta : SimplexCategory}
-    (f : SimplexCategory.mk (m + 1) ⟶ Delta)
-    {i : Fin (m + 1)} (hi : domainRepeat? f = some i) :
-    ∀ j : Fin (m + 1), j < i →
-      f.toOrderHom j.castSucc ≠ f.toOrderHom j.succ := sorry
-
-/-- The adjacent-repeat scan succeeds exactly for noninjective simplex morphisms. -/
-@[simp, stacks 0G5N "adjacent repeated value existence criterion"]
-theorem domainRepeat_isSome_iff {m : ℕ} {Delta : SimplexCategory}
-    (f : SimplexCategory.mk (m + 1) ⟶ Delta) :
-    (domainRepeat? f).isSome ↔ ¬Function.Injective f.toOrderHom := sorry
 
 end Hom
 
@@ -96,13 +54,6 @@ def factor_σ {m : ℕ} {Delta : SimplexCategory}
     (f : SimplexCategory.mk (m + 1) ⟶ Delta)
     (i : Fin (m + 1)) : SimplexCategory.mk m ⟶ Delta :=
   δ i.succ ≫ f
-
-/-- Factoring at an adjacent repeated source value recovers the original simplex morphism. -/
-@[reassoc, stacks 0G5N "codegeneracy factorization at an adjacent repetition"]
-theorem factor_σ_spec {m : ℕ} {Delta : SimplexCategory}
-    (f : SimplexCategory.mk (m + 1) ⟶ Delta)
-    (i : Fin (m + 1)) (hi : f.toOrderHom i.castSucc = f.toOrderHom i.succ) :
-    σ i ≫ factor_σ f i = f := sorry
 
 /-- A typed word in coface and codegeneracy generators for a morphism from `⦋m⦌` to `⦋n⦌`. -/
 @[stacks 0G5N "simplex generator words"]
@@ -200,11 +151,6 @@ coface or codegeneracy factor at every recursive step. -/
 @[stacks 0G5N "finite ordinal generator code"]
 def ofHom (m n : ℕ) (f : SimplexCategory.mk m ⟶ SimplexCategory.mk n) : HomCode m n :=
   build m n f
-
-/-- The deterministic generator word evaluates back to the original simplex morphism. -/
-theorem ofHom.toHom (m n : ℕ)
-    (f : SimplexCategory.mk m ⟶ SimplexCategory.mk n) :
-    (ofHom m n f).toHom = f := sorry
 
 end HomCode
 

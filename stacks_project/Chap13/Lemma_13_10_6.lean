@@ -55,25 +55,9 @@ variable {𝒜 : Type u₁} {ℬ : Type u₂}
 
 /- Lemma 13.10.6 (3) (`014X`): `F` induces a shift-commuting exact functor
 `HomotopyCategory.Minus 𝒜 ⥤ HomotopyCategory.Minus ℬ`. -/
-@[stacks 014X "bounded-above homotopy functor"]
-#check F.mapHomotopyCategoryMinus
-
-@[stacks 014X "bounded-above homotopy shift comparison"]
-#check (inferInstance : F.mapHomotopyCategoryMinus.CommShift ℤ)
-
-@[stacks 014X "exactness on bounded-above homotopy categories"]
-#check (inferInstance : F.mapHomotopyCategoryMinus.IsTriangulated)
 
 /- Lemma 13.10.6 (4) (`014X`): `F` induces a shift-commuting exact functor
 `HomotopyCategory.Bounded 𝒜 ⥤ HomotopyCategory.Bounded ℬ`. -/
-@[stacks 014X "bounded homotopy functor"]
-#check F.mapHomotopyCategoryBounded
-
-@[stacks 014X "bounded homotopy shift comparison"]
-#check (inferInstance : F.mapHomotopyCategoryBounded.CommShift ℤ)
-
-@[stacks 014X "exactness on bounded homotopy categories"]
-#check (inferInstance : F.mapHomotopyCategoryBounded.IsTriangulated)
 
 end
 

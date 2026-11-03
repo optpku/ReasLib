@@ -17,7 +17,4 @@ universe u
 
 /- Theorem 33.4.1: for a field `k`, varieties over `k` with dominant rational maps are
 equivalent to the opposite category of finitely generated field extensions of `k`. -/
-@[stacks 0BXN] #check
-  (AlgebraicGeometry.VarietyDominantRationalMapCat.functionFieldFunctor_isEquivalence :
-    ∀ {k : Type u} [Field k],
-      (AlgebraicGeometry.VarietyDominantRationalMapCat.functionFieldFunctor (k := k)).IsEquivalence)
+

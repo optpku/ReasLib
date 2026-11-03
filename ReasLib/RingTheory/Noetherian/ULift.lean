@@ -26,14 +26,4 @@ universe u v
 
 namespace ULift
 
-/-- A universe lift of a Noetherian semiring is canonically Noetherian. -/
-@[stacks 0523 "Noetherian rings under universe lift"]
-instance instIsNoetherianRing {R : Type u} [Semiring R] [IsNoetherianRing R] :
-    IsNoetherianRing (ULift.{v} R) := sorry
-
-/-- The Noetherian-ring property is invariant under universe lift. -/
-@[stacks 0523 "Noetherian rings invariant under universe lift"]
-theorem isNoetherianRing_iff {R : Type u} [Semiring R] :
-    IsNoetherianRing (ULift.{v} R) ↔ IsNoetherianRing R := sorry
-
 end ULift

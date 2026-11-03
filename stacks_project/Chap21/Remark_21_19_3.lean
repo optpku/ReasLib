@@ -20,10 +20,4 @@ categorical mate construction.
 
 /- Remark 21.19.3 (07A7): a square of derived pullback functors induces the canonical mate
 `L g^* (R f_* K) ⟶ R f'_* (L g'^* K)`. -/
-@[stacks 07A7]
-#check @RingedSite.Hom.DerivedBaseChange.map
 
-#check @RingedSite.Hom.DerivedBaseChange.IsMap
-#check @RingedSite.Hom.DerivedBaseChange.map_isMap
-#check @RingedSite.Hom.DerivedBaseChange.map_spec
-#check @RingedSite.Hom.DerivedBaseChange.IsMap.eq_map

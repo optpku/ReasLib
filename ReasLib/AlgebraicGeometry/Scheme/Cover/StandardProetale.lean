@@ -55,14 +55,6 @@ def StandardProetaleCover.ofAffineFamily {T : Scheme.{u}} [IsAffine T]
   weaklyEtale := weaklyEtale
   cover := cover
 
-/-- The chart maps of `ofAffineFamily` are the original affine-family maps. -/
-@[simp]
-theorem StandardProetaleCover.ofAffineFamily_map {T : Scheme.{u}} [IsAffine T]
-    (family : AffineFamilyOver T) (weaklyEtale : ∀ j, WeaklyEtale (family.map j))
-    (cover : ∀ t : T, ∃ j, t ∈ Set.range (family.map j)) (j : Fin family.n) :
-    (StandardProetaleCover.ofAffineFamily family weaklyEtale cover).map j =
-      family.map j := sorry
-
 /-- The finite affine family underlying a standard pro-étale cover. -/
 def StandardProetaleCover.toAffineFamily {T : Scheme.{u}} [IsAffine T]
     (𝒰 : StandardProetaleCover T) : AffineFamilyOver T where
@@ -71,55 +63,11 @@ def StandardProetaleCover.toAffineFamily {T : Scheme.{u}} [IsAffine T]
   map := 𝒰.map
   isAffine := 𝒰.isAffine
 
-/-- The chart maps of `toAffineFamily` are the original chart maps. -/
-@[simp]
-theorem StandardProetaleCover.toAffineFamily_map {T : Scheme.{u}} [IsAffine T]
-    (𝒰 : StandardProetaleCover T) (j : Fin 𝒰.n) :
-    𝒰.toAffineFamily.map j = 𝒰.map j := sorry
-
-/-- The affine, weakly étale, and joint-cover conditions defining a standard
-pro-étale cover. -/
-theorem StandardProetaleCover.source_spec {T : Scheme.{u}} [IsAffine T]
-    (𝒰 : StandardProetaleCover T) :
-    (∀ j, IsAffine (𝒰.U j)) ∧
-      (∀ j, WeaklyEtale (𝒰.map j)) ∧
-        (∀ t : T, ∃ j, t ∈ Set.range (𝒰.map j)) := sorry
-
 /-- The finite chart family of a standard pro-étale cover as a canonical weakly
 étale cover of the target. -/
 def StandardProetaleCover.toWeaklyEtaleCover {T : Scheme.{u}} [IsAffine T]
     (𝒰 : StandardProetaleCover T) :
     Scheme.Cover (Scheme.precoverage (@WeaklyEtale)) T :=
   Scheme.Cover.mkOfCovers (Fin 𝒰.n) 𝒰.U 𝒰.map 𝒰.cover 𝒰.weaklyEtale
-
-/-- The schemes of `toWeaklyEtaleCover` are the original chart sources. -/
-@[simp]
-theorem StandardProetaleCover.toWeaklyEtaleCover_X {T : Scheme.{u}} [IsAffine T]
-    (𝒰 : StandardProetaleCover T) (j : Fin 𝒰.n) :
-    𝒰.toWeaklyEtaleCover.X j = 𝒰.U j := sorry
-
-/-- The maps of `toWeaklyEtaleCover` are the original chart maps. -/
-@[simp]
-theorem StandardProetaleCover.toWeaklyEtaleCover_f {T : Scheme.{u}} [IsAffine T]
-    (𝒰 : StandardProetaleCover T) (j : Fin 𝒰.n) :
-    𝒰.toWeaklyEtaleCover.f j = 𝒰.map j := sorry
-
-/-- The chart images of a standard pro-étale cover jointly cover the target. -/
-theorem StandardProetaleCover.iUnion_range_eq_univ {T : Scheme.{u}} [IsAffine T]
-    (𝒰 : StandardProetaleCover T) :
-    (⋃ j, Set.range (𝒰.map j)) = Set.univ := sorry
-
-/-- A standard pro-étale cover generates a covering presieve for the weakly
-étale precoverage. -/
-theorem StandardProetaleCover.mem_weaklyEtale_precoverage {T : Scheme.{u}} [IsAffine T]
-    (𝒰 : StandardProetaleCover T) :
-    Presieve.ofArrows 𝒰.U 𝒰.map ∈
-      (Scheme.precoverage (@WeaklyEtale)).coverings T := sorry
-
-/-- A standard pro-étale cover generates a covering presieve for the canonical
-pro-étale precoverage. -/
-theorem StandardProetaleCover.mem_proetale_precoverage {T : Scheme.{u}} [IsAffine T]
-    (𝒰 : StandardProetaleCover T) :
-    Presieve.ofArrows 𝒰.U 𝒰.map ∈ Scheme.proetalePrecoverage.coverings T := sorry
 
 end AlgebraicGeometry

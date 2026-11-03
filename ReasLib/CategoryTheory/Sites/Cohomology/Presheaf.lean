@@ -33,14 +33,6 @@ namespace CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The Mathlib cohomology-presheaf functor is additive in its coefficient sheaf. -/
-@[stacks 03AY "additivity of the cohomology-presheaf functor"]
-noncomputable instance cohomologyPresheafFunctor_additive
-    {J : GrothendieckTopology C} (n : ℕ)
-    [HasSheafify J AddCommGrpCat.{v}]
-    [HasExt.{z} (Sheaf J AddCommGrpCat.{v})] :
-    (Sheaf.cohomologyPresheafFunctor.{z, v, u} J n).Additive := sorry
-
 /-- Cohomology over a type-valued presheaf, functorially in the abelian coefficient sheaf. -/
 @[stacks 03AY "cohomology over a presheaf",
   stacks 09VX "presheaf-target cohomology"]
@@ -52,20 +44,6 @@ abbrev cohomologyOverPresheafFunctor
     Sheaf J AddCommGrpCat.{max w v} ⥤ AddCommGrpCat.{z} :=
   Abelian.extFunctorObj
     (J.freeAbelianSheaf G : Sheaf J AddCommGrpCat.{max w v}) i
-
-/-- Evaluating `cohomologyOverPresheafFunctor` is `Ext` from the free abelian sheaf generated
-by the target presheaf. -/
-@[stacks 03AY "cohomology over a presheaf evaluation",
-  stacks 09VX "presheaf-target cohomology evaluation"]
-theorem cohomologyOverPresheafFunctor_obj
-    (J : GrothendieckTopology C)
-    [HasSheafify J AddCommGrpCat.{max w v}]
-    [HasExt.{z} (Sheaf J AddCommGrpCat.{max w v})]
-    (G : Cᵒᵖ ⥤ Type (max w v)) (i : ℕ)
-    (I : Sheaf J AddCommGrpCat.{max w v}) :
-    (cohomologyOverPresheafFunctor J G i).obj I =
-      (Abelian.extFunctorObj
-        (J.freeAbelianSheaf G : Sheaf J AddCommGrpCat.{max w v}) i).obj I := sorry
 
 namespace CohomologyOverPresheaf
 
@@ -105,16 +83,5 @@ abbrev uliftCohomologyPresheaf
     (I : Sheaf J AddCommGrpCat.{max w v}) (i : ℕ) :
     Cᵒᵖ ⥤ AddCommGrpCat.{z} :=
   (uliftCohomologyPresheafFunctor J i).obj I
-
-/-- Evaluating the universe-raised cohomology presheaf at `X` is cohomology over the
-universe-raised representable of `X`. -/
-@[stacks 03AY "universe-raised cohomology presheaf evaluation"]
-theorem uliftCohomologyPresheaf_obj
-    (J : GrothendieckTopology C)
-    [HasSheafify J AddCommGrpCat.{max w v}]
-    [HasExt.{z} (Sheaf J AddCommGrpCat.{max w v})]
-    (I : Sheaf J AddCommGrpCat.{max w v}) (i : ℕ) (X : C) :
-    (uliftCohomologyPresheaf J I i).obj (Opposite.op X) =
-      (cohomologyOverPresheafFunctor J (uliftYoneda.{w}.obj X) i).obj I := sorry
 
 end CategoryTheory.Sheaf

@@ -19,8 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- A scheme is quasi-affine if and only if its structure sheaf is ample. -/
-theorem isQuasiAffine_iff_structureSheaf_isAmple (X : Scheme.{u}) :
-    X.IsQuasiAffine ↔ Modules.isAmpleObject (SheafOfModules.unit X.ringCatSheaf) := sorry
-
 end AlgebraicGeometry.Scheme

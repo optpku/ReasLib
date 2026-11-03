@@ -17,12 +17,4 @@ in the global sections of `X`, if `k` is algebraically closed in the function fi
 the closed points of `X`, then the global units of `X` modulo scalar units form a finitely
 generated abelian group.
 -/
-@[stacks 04L8] #check
-  (AlgebraicGeometry.SchemeOverField.GlobalUnits.moduleFinite_of_varietyBaseFieldCondition :
-    ∀ {k : Type u} [Field k] (X : AlgebraicGeometry.SchemeOverField k)
-      [AlgebraicGeometry.Variety X],
-      (AlgebraicGeometry.SchemeOverField.BaseField.GlobalSections.isIntegrallyClosed X ∨
-        AlgebraicGeometry.SchemeOverField.BaseField.FunctionField.isAlgebraicallyClosed X ∨
-        AlgebraicGeometry.GeometricallyIntegral X.hom ∨
-        AlgebraicGeometry.SchemeOverField.BaseField.ClosedPointResidues.intersection_eq_base X) →
-      Module.Finite ℤ (Additive (AlgebraicGeometry.Scheme.Hom.unitsQuotient X.hom)))
+

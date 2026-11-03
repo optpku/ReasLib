@@ -27,23 +27,6 @@ variable [Module.Finite (ResidueField A) (ResidueField B)]
 
 namespace Algebra.EssFiniteType
 
-/-- For a local essentially finite-type map from a Noetherian local ring with
-finite residue-field extension, an open subset containing a point away from
-the closed fibre contains a prime whose quotient is a localization of a
-finite-type quasi-finite algebra. -/
-@[stacks 05GT]
-theorem exists_prime_mem_open_localization_quasiFinite
-    (V : TopologicalSpace.Opens (PrimeSpectrum B))
-    (hV : ∃ p : PrimeSpectrum B,
-      p ∈ V ∧ IsLocalRing.maximalIdeal A ≠
-        p.asIdeal.comap (algebraMap A B)) :
-    ∃ q : PrimeSpectrum B,
-      q ∈ V ∧ IsLocalRing.maximalIdeal A ≠
-        q.asIdeal.comap (algebraMap A B) ∧
-      ∃ (C : Subalgebra A (B ⧸ q.asIdeal)) (M : Submonoid C),
-        Algebra.FiniteType.QuasiFinite A C ∧
-          IsLocalization M (B ⧸ q.asIdeal) := sorry
-
 end Algebra.EssFiniteType
 
 end

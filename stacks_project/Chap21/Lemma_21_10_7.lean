@@ -20,9 +20,3 @@ is an isomorphism. -/
 @[stacks 03F7 "acyclic intersections for a Cech covering"]
 #check @CategoryTheory.HasAcyclicCechIntersections
 
-#check @CategoryTheory.HasAcyclicCechIntersections.isZero
-
-@[stacks 03F7 "Cech comparison isomorphism from acyclic intersections"]
-#check @CategoryTheory.cechCohomology_iso_siteCohomology_of_acyclic_intersections
-
-#check @CategoryTheory.Cech.IsComparison.isIso_of_acyclic_intersections

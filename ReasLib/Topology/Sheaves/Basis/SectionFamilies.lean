@@ -52,61 +52,6 @@ structure BasisPushforwardHomFamily where
 
 namespace BasisPushforwardHomFamily
 
-/-- Two compatible two-basis section families are equal when all of their section components
-are equal. -/
-@[ext]
-theorem ext (η θ : BasisPushforwardHomFamily f BX BY G F)
-    (h : ∀ (U : BasisOpen BX) (V : BasisOpen BY)
-      (hUV : U.obj ≤ (Opens.map f).obj V.obj), η.app U V hUV = θ.app U V hUV) :
-    η = θ := sorry
-
-/-- The restriction to two chosen bases of the section family induced by a morphism into a
-presheaf pushforward. -/
-def ofPresheafHom
-    {X Y : TopCat.{w}} {C : Type u} [Category.{v} C]
-    (f : X ⟶ Y) {BX : Set (Opens X)} {BY : Set (Opens Y)}
-    {G : (Opens Y)ᵒᵖ ⥤ C} {F : (Opens X)ᵒᵖ ⥤ C}
-    (ξ : G ⟶ (TopCat.Presheaf.pushforward C f).obj F) :
-    BasisPushforwardHomFamily f BX BY G F where
-  app U V h := (TopCat.Presheaf.PushforwardHomFamily.ofHom ξ).app U.obj V.obj h
-  source_naturality := sorry
-  target_naturality := sorry
-
-/-- A component of `ofPresheafHom` is the usual restriction of the corresponding pushforward
-morphism. -/
-@[simp]
-theorem ofPresheafHom_app
-    {X Y : TopCat.{w}} {C : Type u} [Category.{v} C]
-    (f : X ⟶ Y) {BX : Set (Opens X)} {BY : Set (Opens Y)}
-    {G : (Opens Y)ᵒᵖ ⥤ C} {F : (Opens X)ᵒᵖ ⥤ C}
-    (ξ : G ⟶ (TopCat.Presheaf.pushforward C f).obj F)
-    (U : BasisOpen BX) (V : BasisOpen BY)
-    (h : U.obj ≤ (Opens.map f).obj V.obj) :
-    (ofPresheafHom f ξ).app U V h =
-      ξ.app (op V.obj) ≫ F.map (homOfLE h).op := sorry
-
-/-- The two-basis family obtained by restricting a morphism of sheaves into a pushforward. -/
-def ofHom
-    {X Y : TopCat.{w}} {D : Type u} [Category.{v} D]
-    (f : X ⟶ Y) {BX : Set (Opens X)} {BY : Set (Opens Y)}
-    {𝒢 : Y.Sheaf D} {ℱ : X.Sheaf D}
-    (Φ : 𝒢 ⟶ (TopCat.Sheaf.pushforward D f).obj ℱ) :
-    BasisPushforwardHomFamily f BX BY 𝒢.presheaf ℱ.presheaf :=
-  ofPresheafHom f Φ.hom
-
-/-- The components of `ofHom` are the section maps obtained by restricting the pushforward
-morphism. -/
-@[simp]
-theorem ofHom_app
-    {X Y : TopCat.{w}} {D : Type u} [Category.{v} D]
-    (f : X ⟶ Y) {BX : Set (Opens X)} {BY : Set (Opens Y)}
-    {𝒢 : Y.Sheaf D} {ℱ : X.Sheaf D}
-    (Φ : 𝒢 ⟶ (TopCat.Sheaf.pushforward D f).obj ℱ)
-    (U : BasisOpen BX) (V : BasisOpen BY)
-    (h : U.obj ≤ (Opens.map f).obj V.obj) :
-    (ofHom f Φ).app U V h =
-      Φ.hom.app (op V.obj) ≫ ℱ.presheaf.map (homOfLE h).op := sorry
-
 end BasisPushforwardHomFamily
 
 end TopCat.Presheaf

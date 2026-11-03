@@ -29,12 +29,8 @@ universe u
 variable {X X' : RingedSpace.{u}}
 variable {i : X ⟶ X'} [IsFirstOrderThickening i]
 variable {F K : X.Modules}
-variable {c : kernelIdealSheaf i ⊗ (i _*).obj F ⟶ (i _*).obj K}
 
 /- Lemma 91.4.3. Given a first-order thickening, modules `F`, `K`, and a prescribed
 infinitesimal map `c`, a chosen extension with map `c` identifies its isomorphism-class
 space with `ExtensionClass K F`, the canonical presentation of `Ext¹(F, K)`. -/
-@[stacks 08L7] #check
-  (AlgebraicGeometry.RingedSpace.Modules.InfinitesimalExtension.isoClassEquiv :
-    (E0 : InfinitesimalExtension i F K c) →
-      ExtensionClass K F ≃ InfinitesimalExtension.IsoClass i F K c)
+

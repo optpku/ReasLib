@@ -25,5 +25,4 @@ the chapter.
 
 /- Lemma 15.11.5: a finite component of `B ⧸ I B` lifts to a compatible component of the
 reduction of `integralClosure A B`, selected by an element whose away map is an isomorphism. -/
-@[stacks 09XH]
-#check @exists_integralClosure_product_decomposition_mod_ideal_with_localization
+

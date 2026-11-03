@@ -35,11 +35,4 @@ def IsGlobalCompleteIntersection (f : R →+* S) (p : Ideal R) [p.IsPrime] : Pro
   @_root_.IsGlobalCompleteIntersection p.ResidueField (f.Fiber p) inferInstance inferInstance
     (residueFieldAlgebra f p)
 
-/-- The global complete-intersection condition on a ring-map fiber unfolds to the corresponding
-global condition for its residue-field algebra. -/
-theorem isGlobalCompleteIntersection_iff (f : R →+* S) (p : Ideal R) [p.IsPrime] :
-    IsGlobalCompleteIntersection f p ↔
-      @_root_.IsGlobalCompleteIntersection p.ResidueField (f.Fiber p) inferInstance inferInstance
-        (residueFieldAlgebra f p) := sorry
-
 end RingHom.Fiber

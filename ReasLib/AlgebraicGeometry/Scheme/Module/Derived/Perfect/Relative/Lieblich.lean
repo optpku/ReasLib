@@ -29,70 +29,8 @@ noncomputable section
 
 universe u
 
-attribute [local instance] SheafOfModules.RingedSite.moduleCategoryHasMapBifunctor
-
 namespace AlgebraicGeometry.Scheme.ModuleDerived
 
 variable {X S : Scheme.{u}}
-
-/-- The local bounded-model condition for relative perfectness: locally on the source there is
-a bounded complex of modules which are flat over the base and finitely presented over the
-source, representing the given derived module up to isomorphism. -/
-def lieblichPerfectOver (f : X ⟶ S) [LocallyOfFiniteType f] :
-    ObjectProperty (RingedSpace.ModuleDerived X.toRingedSpace) :=
-  fun E ↦
-    ∃ 𝒰 : X.AffineOpenCover.{u}, ∀ i : 𝒰.I₀,
-      ∃ P : Compᵇ((Spec (𝒰.X i)).toRingedSpace.Modules),
-        (∀ n : ℤ, SheafOfModules.IsFlatOver (P.obj.X n) (𝒰.f i ≫ f).toShHom) ∧
-          (∀ n : ℤ, (P.obj.X n).IsFinitePresentation) ∧
-          IsIsomorphic
-            (((RingedSpace.Hom.IsFlat.exactPullback (𝒰.f i).toShHom).mapDerivedCategory).obj E)
-            (DerivedCategory.Q.obj P.obj)
-
-/-- Object-level membership in the Lieblich local bounded-model condition. -/
-abbrev IsLieblichPerfectOver (f : X ⟶ S) [LocallyOfFiniteType f]
-    (E : RingedSpace.ModuleDerived X.toRingedSpace) : Prop :=
-  lieblichPerfectOver f E
-
-/-- The Lieblich local-model condition unfolds to its affine cover, bounded representatives,
-termwise relative flatness, finite presentation, and derived isomorphisms. -/
-theorem lieblichPerfectOver_iff_affineOpenCover (f : X ⟶ S) [LocallyOfFiniteType f]
-    (E : RingedSpace.ModuleDerived X.toRingedSpace) :
-    IsLieblichPerfectOver f E ↔
-      ∃ 𝒰 : X.AffineOpenCover.{u}, ∀ i : 𝒰.I₀,
-        ∃ P : Compᵇ((Spec (𝒰.X i)).toRingedSpace.Modules),
-          (∀ n : ℤ, SheafOfModules.IsFlatOver (P.obj.X n) (𝒰.f i ≫ f).toShHom) ∧
-            (∀ n : ℤ, (P.obj.X n).IsFinitePresentation) ∧
-            IsIsomorphic
-              (((RingedSpace.Hom.IsFlat.exactPullback
-                (𝒰.f i).toShHom).mapDerivedCategory).obj E)
-              (DerivedCategory.Q.obj P.obj) := sorry
-
-/-- The Lieblich local-model condition is invariant under isomorphisms of derived modules. -/
-instance lieblichPerfectOver_isClosedUnderIsomorphisms (f : X ⟶ S)
-    [LocallyOfFiniteType f] :
-    (lieblichPerfectOver f).IsClosedUnderIsomorphisms := sorry
-
-/-- For a flat, locally finitely presented morphism, relative perfectness agrees with the
-Lieblich local bounded-model condition. -/
-theorem isPerfectRelativeTo_iff_lieblichPerfectOver (f : X ⟶ S)
-    [Flat f] [LocallyOfFinitePresentation f]
-    [∀ U : TopologicalSpace.Opens (RingedSpace.Hom.inverseImageBase f.toShHom).carrier,
-      DerivedCategory.DerivedTensor.Right.Has
-        (C := RingedSpace.Modules
-          ((RingedSpace.Hom.inverseImageBase f.toShHom).restrict U.isOpenEmbedding))]
-    (E : RingedSpace.ModuleDerived X.toRingedSpace) :
-    IsPerfectRelativeTo f E ↔ IsLieblichPerfectOver f E := sorry
-
-/-- For a flat, locally finitely presented morphism, relative perfectness defined using
-relative pseudo-coherence agrees with the standard scheme-relative predicate. -/
-theorem isPerfectOver_iff_isPerfectRelativeTo (f : X ⟶ S)
-    [Flat f] [LocallyOfFinitePresentation f]
-    [∀ U : TopologicalSpace.Opens (RingedSpace.Hom.inverseImageBase f.toShHom).carrier,
-      DerivedCategory.DerivedTensor.Right.Has
-        (C := RingedSpace.Modules
-          ((RingedSpace.Hom.inverseImageBase f.toShHom).restrict U.isOpenEmbedding))]
-    (E : RingedSpace.ModuleDerived X.toRingedSpace) :
-    IsPerfectOver f E ↔ IsPerfectRelativeTo f E := sorry
 
 end AlgebraicGeometry.Scheme.ModuleDerived

@@ -20,5 +20,3 @@ open AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.DevissageShortExactClosed :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (P : X.Modules → Prop), Prop)

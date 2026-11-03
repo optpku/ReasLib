@@ -32,10 +32,7 @@ ideal-sheaf data. -/
 /- Definition 26.12.5 (3): reduction is the nilradical closed subscheme. -/
 @[stacks 01J4] #check reduction
 #check reductionι
-#check ClosedSubschemeStructure.reduced_top_ideal X
-#check ClosedSubschemeStructure.reduced_top_subscheme X
-#check ClosedSubschemeStructure.reduced_top_ι X
+
 #check IdealSheafData.vanishingIdeal_top
-#check (inferInstance : IsReduced (reduction X))
 
 end AlgebraicGeometry.Scheme

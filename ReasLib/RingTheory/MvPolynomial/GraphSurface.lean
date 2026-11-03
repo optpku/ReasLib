@@ -71,39 +71,4 @@ def reducedEval (k : Type u) [CommRing k] :
     Ideal.Quotient.mk (planeIdeal k) (X 0 ^ 2),
     Ideal.Quotient.mk (planeIdeal k) (X 1 ^ 5)]
 
-/-- Evaluation of a variable under `reducedEval` is its corresponding graph coordinate. -/
-theorem reducedEval_X (k : Type u) [CommRing k] (i : Fin 5) :
-    reducedEval k (X i) =
-      Ideal.Quotient.mk (planeIdeal k) (![X (0 : Fin 3), X 1, X 2, X 0 ^ 2, X 1 ^ 5] i) := sorry
-
-/-- The graph-surface ideal is contained in the kernel of the elimination map. -/
-theorem ideal_le_ker_reducedEval (k : Type u) [CommRing k] :
-    ideal k ≤ RingHom.ker (reducedEval k).toRingHom := sorry
-
-/-- Classical points of the graph-surface ideal are exactly the solutions of
-`x 0 ^ 2 = x 3`, `x 1 ^ 5 = x 4`, and `x 2 ^ 2 + x 2 + x 3 + x 4 = 0`. -/
-theorem mem_classicalZeroLocus_iff {k : Type u} [Field k] (x : Fin 5 → k) :
-    x ∈ MvPolynomial.zeroLocus k (ideal k) ↔
-      x 0 ^ 2 = x 3 ∧ x 1 ^ 5 = x 4 ∧ x 2 ^ 2 + x 2 + x 3 + x 4 = 0 := sorry
-
-/-- Over an algebraically closed field, projection of the classical graph surface
-onto its first two coordinates is surjective. -/
-theorem exists_classicalPoint_of_plane {k : Type u} [Field k] [IsAlgClosed k] (a b : k) :
-    ∃ x : Fin 5 → k, x ∈ MvPolynomial.zeroLocus k (ideal k) ∧ x 0 = a ∧ x 1 = b := sorry
-
-/-- The coordinate ring of the eliminated hypersurface over a field has Krull dimension `2`. -/
-theorem ringKrullDim_planeCoordinateRing (k : Type u) [Field k] :
-    ringKrullDim (PlaneCoordinateRing k) = 2 := sorry
-
-/-- The coordinate ring of the graph surface over a field has Krull dimension `2`. -/
-theorem ringKrullDim_coordinateRing (k : Type u) [Field k] :
-    ringKrullDim (CoordinateRing k) = 2 := sorry
-
-/-- Over an algebraically closed field, the classical solution space defined by
-`X 0 ^ 2 - X 3`, `X 1 ^ 5 - X 4`, and `X 2 ^ 2 + X 2 + X 3 + X 4`
-has topological Krull dimension `2`. -/
-@[stacks 0EEM]
-theorem topologicalKrullDim_zeroLocus (k : Type u) [Field k] [IsAlgClosed k] :
-    topologicalKrullDim (MvPolynomial.ClassicalZeroLocus (ideal k)) = 2 := sorry
-
 end MvPolynomial.GraphSurface

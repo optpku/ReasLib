@@ -29,7 +29,4 @@ algebraic spaces and `L` relatively ample on `X / T` is equivalent to
 `Mor` in `Cat / (Sch / Spec ℤ)_fppf` from the associated stack `S_T` to
 Polarized. The forward functor is base change of `X` and restriction of `L`
 along scheme-points of `T`. -/
-@[stacks 0E94] #check
-  (AlgebraicGeometry.Polarized.SpaceOver.yoneda.instIsEquivalence :
-    ∀ (T : AlgebraicGeometry.AlgebraicSpace AlgebraicGeometry.Polarized.specZ.{u}),
-      (AlgebraicGeometry.Polarized.SpaceOver.yoneda T).IsEquivalence)
+

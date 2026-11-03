@@ -15,12 +15,4 @@ universe u
 
 namespace Ideal
 
-/-- An element of the square of an ideal is a finite sum of products of two
-elements of that ideal. -/
-theorem exists_sum_mul_of_mem_sq {R : Type u} [CommRing R] {I : Ideal R} {x : R}
-    (hx : x ∈ I ^ 2) :
-    ∃ (t : ℕ) (f g : Fin t → R),
-      (∀ i, f i ∈ I) ∧ (∀ i, g i ∈ I) ∧ x = ∑ i, f i * g i :=
-  sorry
-
 end Ideal

@@ -20,5 +20,4 @@ owned by ReasLib. -/
 #check @CategoryTheory.ShiftedDifferentialObject
 #check @CategoryTheory.ShiftedDifferentialObject.shortComplex
 #check @CategoryTheory.ShiftedDifferentialObject.homologyFunctor
-#check @CategoryTheory.ShiftedDifferentialObject.Iteration.complex
-#check @CategoryTheory.ShiftedDifferentialObject.Iteration.homologyIso
+

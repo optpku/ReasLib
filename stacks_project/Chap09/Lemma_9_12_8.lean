@@ -16,5 +16,4 @@ generator tuple gives a bijection with tuples satisfying the successive transpor
 conditions. -/
 #check FieldExtension.IsSuccessiveRootTuple
 #check FieldExtension.adjoinStage_emb
-@[stacks 09H7]
-#check FieldExtension.algHom_successiveRootTuple_bijective
+

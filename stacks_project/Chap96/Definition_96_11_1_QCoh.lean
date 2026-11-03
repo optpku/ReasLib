@@ -32,23 +32,4 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}} (X : GroupoidsOver S)
 
-/-- The fppf ringed site `(𝒳_fppf, 𝒪_𝒳)` of a category fibred in groupoids. -/
-abbrev fppfRingedSite : RingedSite.{u + 1, u, u} :=
-  X.ringedSite
-
-#check (AlgebraicGeometry.GroupoidsOver.ringedSite_structureSheaf :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S),
-    (fppfRingedSite X).structureSheaf = structureSheaf X)
-
-#check (AlgebraicGeometry.GroupoidsOver.quasiCoherentModuleProperty :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S),
-    ObjectProperty (RingedSite.ModuleCat.{u} (fppfRingedSite X)))
-
-#check (AlgebraicGeometry.GroupoidsOver.QCoh :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S), Type (u + 1))
-
-#check (AlgebraicGeometry.GroupoidsOver.QCoh.inclusion :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S),
-    QCoh X ⥤ RingedSite.ModuleCat.{u} (fppfRingedSite X))
-
 end AlgebraicGeometry.GroupoidsOver

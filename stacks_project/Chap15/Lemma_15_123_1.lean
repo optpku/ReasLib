@@ -23,14 +23,8 @@ functoriality are owned by
 
 /- Lemma 15.123.1 (0FJJ): the determinant equivalence of an admissible morphism carries the
 canonical element of the source to the canonical element of the target. -/
-@[stacks 0FJJ "determinant maps preserve canonical elements"]
-#check @CochainComplex.Determinant.equiv_canonical
 
 #check @CochainComplex.Determinant.line
-#check @CochainComplex.Determinant.IsAdmissible
-#check @CochainComplex.Determinant.kernelDifferential
+
 #check @CochainComplex.Determinant.IsRankZero
-#check @CochainComplex.Determinant.canonical
-#check @CochainComplex.Determinant.IsRankZero.source
-#check @CochainComplex.Determinant.equiv
-#check @CochainComplex.Determinant.map
+

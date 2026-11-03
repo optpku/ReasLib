@@ -67,27 +67,6 @@ instance instModuleRight : Module Bᵐᵒᵖ
     (TensorProductModule (R := R) (A := A) (B := B) K) :=
   Module.compHom _ (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := Bᵐᵒᵖ)).toRingHom
 
-/-- The scalar tower from `R` through `A` on a restricted tensor-product module carrier. -/
-instance instIsScalarTowerLeft : IsScalarTower R A
-    (TensorProductModule (R := R) (A := A) (B := B) K) := sorry
-
-/-- The scalar tower from `R` through `Bᵐᵒᵖ` on a restricted tensor-product module carrier. -/
-instance instIsScalarTowerRight : IsScalarTower R Bᵐᵒᵖ
-    (TensorProductModule (R := R) (A := A) (B := B) K) := sorry
-
-/-- The left and right actions on a restricted tensor-product module commute. -/
-instance instSMulCommClass : SMulCommClass A Bᵐᵒᵖ
-    (TensorProductModule (R := R) (A := A) (B := B) K) := sorry
-
-/-- The left action on a restricted tensor-product module is induced by the tensor-product action. -/
-theorem smul_left (a : A) (k : TensorProductModule (R := R) (A := A) (B := B) K) :
-    a • k = (Algebra.TensorProduct.includeLeft (R := R) (S := R)
-      (A := A) (B := Bᵐᵒᵖ) a) • k := sorry
-
-/-- The right action on a restricted tensor-product module is induced by the tensor-product action. -/
-theorem smul_right (b : Bᵐᵒᵖ) (k : TensorProductModule (R := R) (A := A) (B := B) K) :
-    b • k = (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := Bᵐᵒᵖ) b) • k := sorry
-
 variable {K' : Type max v w u} [AddCommGroup K'] [Module (A ⊗[R] Bᵐᵒᵖ) K']
 
 /-- The additive map induced on the restricted carriers by a tensor-product-linear map. -/
@@ -97,32 +76,6 @@ def mapAddHom (f : K →ₗ[A ⊗[R] Bᵐᵒᵖ] K') :
   ((Equiv.ulift : TensorProductModule (R := R) (A := A) (B := B) K' ≃ K').addEquiv.symm.toAddMonoidHom.comp
       f.toAddMonoidHom).comp
     (Equiv.ulift : TensorProductModule (R := R) (A := A) (B := B) K ≃ K).addEquiv.toAddMonoidHom
-
-/-- Lifting a tensor-product-linear map preserves the restricted left action. -/
-theorem map_smul_left (f : K →ₗ[A ⊗[R] Bᵐᵒᵖ] K') (a : A)
-    (k : TensorProductModule (R := R) (A := A) (B := B) K) :
-    mapAddHom f (a • k) = a • mapAddHom f k := sorry
-
-/-- Lifting a tensor-product-linear map preserves the restricted right action. -/
-theorem map_smul_right (f : K →ₗ[A ⊗[R] Bᵐᵒᵖ] K') (b : Bᵐᵒᵖ)
-    (k : TensorProductModule (R := R) (A := A) (B := B) K) :
-    mapAddHom f (b • k) = b • mapAddHom f k := sorry
-
-/-- A tensor-product-linear map restricts to a bimodule morphism on the lifted carriers. -/
-def toHom (f : K →ₗ[A ⊗[R] Bᵐᵒᵖ] K') :
-    Hom (R := R) (A := A) (B := B)
-      (N := TensorProductModule (R := R) (A := A) (B := B) K)
-      (N' := TensorProductModule (R := R) (A := A) (B := B) K') :=
-  let g : TensorProductModule (R := R) (A := A) (B := B) K →ₗ[Bᵐᵒᵖ]
-      TensorProductModule (R := R) (A := A) (B := B) K' :=
-    { __ := mapAddHom f
-      map_smul' := map_smul_right f }
-  ⟨g, map_smul_left f⟩
-
-/-- The underlying function of the restricted bimodule map is the original map on lifted inputs. -/
-@[simp]
-theorem toHom_apply (f : K →ₗ[A ⊗[R] Bᵐᵒᵖ] K') (k : K) :
-    toHom (R := R) (A := A) (B := B) f ⟨k⟩ = ⟨f k⟩ := sorry
 
 end TensorProductModule
 

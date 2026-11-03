@@ -37,10 +37,7 @@ variable {O₁ O₂ : Cᵒᵖ ⥤ CommRingCat.{max u v}} (phi : O₁ ⟶ O₂)
 /- Lemma 18.33.4 (08TP): the canonical comparison from the module
 sheafification of sectionwise relative differentials to the relative
 differentials of the sheafified ring map is invertible. -/
-@[stacks 08TP]
-#check (inferInstance : IsIso (comparison J phi))
 
 /- The reusable owner exposes the canonical comparison morphism itself. -/
-#check (comparison J phi : ofPresheaf J phi ⟶ afterSheafification J phi)
 
 end SheafOfModules.RingedSite.RelativeDifferentials.Sheafification

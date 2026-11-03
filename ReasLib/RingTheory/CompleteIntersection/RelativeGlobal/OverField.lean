@@ -32,12 +32,6 @@ namespace IsRelativeGlobalCompleteIntersection
 variable {k : Type u} [Field k]
 variable {S : Type v} [CommRing S] [Algebra k S]
 
-/-- Lemma 10.137.4, tag `00T5`: over a field, a relative global complete
-intersection is a global complete intersection. -/
-@[stacks 00T5 "relative global complete intersection over a field"]
-theorem isGlobalCompleteIntersection (hS : IsRelativeGlobalCompleteIntersection k S) :
-    IsGlobalCompleteIntersection k S := sorry
-
 end IsRelativeGlobalCompleteIntersection
 
 end Algebra

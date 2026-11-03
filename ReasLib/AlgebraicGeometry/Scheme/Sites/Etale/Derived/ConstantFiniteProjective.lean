@@ -45,25 +45,4 @@ variable [∀ U : X.Etale,
 variable [∀ U : X.Etale,
   PreservesFiniteColimits (X.smallEtaleTopology.overPullback (ModuleCat.{v} Λ) U)]
 
-/-- A bounded constructible Tor-finite derived object on a connected scheme with
-finite-type locally constant cohomology is represented on an étale cover by one
-bounded complex of finite projective modules over the Noetherian coefficient ring. -/
-theorem exists_finiteProjective_constant_model
-    (K : Etale.Derived.ConstructibleTorFinite X Λ)
-    (hKbounded :
-      (t.bounded : ObjectProperty
-        (DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)))) K.obj)
-    (hKcohomology :
-      DerivedCategory.cohomologyIn
-        (CategoryTheory.Sheaf.finiteTypeLocallyConstantModule X.smallEtaleTopology Λ)
-        K.obj) :
-    ∃ M : CochainComplex (ModuleCat.{v} Λ) ℤ,
-      M.IsBoundedFiniteProjective ∧
-        ∃ T : X.smallEtaleTopology.Cover (⊤_ X.Etale),
-          ∀ I : T.Arrow,
-            Nonempty
-              (DerivedRestriction.obj K.obj I.Y ≅
-                DerivedRestriction.ofComplex
-                  (DerivedRestriction.restrictConstantComplex M I.Y)) := sorry
-
 end AlgebraicGeometry.Scheme

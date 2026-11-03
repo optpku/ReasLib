@@ -31,28 +31,6 @@ variable [∀ a, AddCommGroup (M a)] [∀ a, Module R (M a)]
 
 namespace IsCoherentRing
 
-/-- Products of flat modules over a coherent commutative ring are flat. -/
-@[stacks 05CZ "product flatness over a coherent ring"]
-instance piFlat [IsCoherentRing R]
-    [∀ a, Module.Flat R (M a)] :
-    Module.Flat R (∀ a, M a) := sorry
-
-/-- A commutative ring is coherent exactly when every sufficiently large power of the ring is
-flat. -/
-theorem iff_piSelf_flat :
-    IsCoherentRing R ↔ ∀ A : Type (max u v), Module.Flat R (A → R) := sorry
-
-/-- Proposition 10.90.6, tag `05CZ`: coherence, flatness of arbitrary products of flat modules,
-and flatness of arbitrary powers of the ring are equivalent. -/
-@[stacks 05CZ]
-theorem tfae_flat_products :
-    List.TFAE
-      [ IsCoherentRing R,
-        ∀ (A : Type (max u v)) (M : A → Type (max u w))
-          [∀ a, AddCommGroup (M a)] [∀ a, Module R (M a)],
-          (∀ a, Module.Flat R (M a)) → Module.Flat R (∀ a, M a),
-        ∀ A : Type (max u v), Module.Flat R (A → R) ] := sorry
-
 end IsCoherentRing
 
 end

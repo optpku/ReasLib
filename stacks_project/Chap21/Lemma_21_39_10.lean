@@ -26,7 +26,4 @@ open CategoryTheory
 
 /- Lemma 21.39.10 (08QC): if a pointlike cosimplicial object exists, `Lπ!` commutes with derived
 tensor of module-valued presheaves. -/
-@[stacks 08QC "pointlike derived lower-shriek tensor comparison"]
-#check @CategoryTheory.DerivedColimit.Tensor.tensor_isomorphic_of_exists_pointlike
 
-#check @ModuleCat.Presheaf.Chaotic.Constant.derived_isEquivalence

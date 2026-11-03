@@ -29,11 +29,4 @@ namespace CategoryTheory.HomologicalComplex
 variable {A : Type u} [Category.{v} A] [Abelian A]
 variable {ι : Type w} {c : ComplexShape ι}
 
-/-- The cokernel of a degreewise monomorphic quasi-isomorphism of homological complexes is
-acyclic. -/
-@[stacks 013Q "acyclic cokernel of a degreewise monomorphic quasi-isomorphism"]
-theorem cokernel_acyclic_of_quasiIso_of_mono {K L : HomologicalComplex A c} (f : K ⟶ L)
-    (hquasi : QuasiIso f) (hmono : ∀ i : ι, Mono (f.f i)) :
-    (cokernel f).Acyclic := sorry
-
 end CategoryTheory.HomologicalComplex

@@ -19,8 +19,3 @@ sheafification of the corresponding quotient presheaf.
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.AffineLineInvolution.sheafOfPoints :
-    ∀ (k : Type u) [Field k], CategoryTheory.Sheaf
-      (AlgebraicGeometry.Scheme.fppfTopology.over
-        (AlgebraicGeometry.AlgebraicSpace.AffineLineInvolution.base k)) (Type (u + 1)))

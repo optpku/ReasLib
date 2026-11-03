@@ -29,9 +29,4 @@ variable [Category.{vC} C] [Category.{vD} D]
 variable {J : GrothendieckTopology C} {K : GrothendieckTopology D}
 variable {U : C}
 
-/-- The image arrows of a cover under a continuous functor generate a covering sieve. -/
-theorem imageArrows_mem
-    (T : J.Cover U) (u : C ⥤ D) [u.IsContinuous J K] :
-    Sieve.ofArrows (fun I : T.Arrow ↦ u.obj I.Y) (fun I ↦ u.map I.f) ∈ K (u.obj U) := sorry
-
 end CategoryTheory.GrothendieckTopology.Cover

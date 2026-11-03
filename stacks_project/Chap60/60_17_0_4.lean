@@ -25,29 +25,6 @@ import StacksCheckRecall
 
 universe u
 
-/-- The `p`-adic completion of the divided-power envelope attached
-to the `(n + 1)`-fold tensor-power stage `tensorPowerCarrier A ι n` and its kernel ideal, representing
-the inverse limit of the quotients by powers of `p`, under the localization,
-vanishing, nilpotence, and universal-envelope hypotheses of Situation 60.5.1. -/
-noncomputable abbrev crystallineDn
-    {A : Type u} [CommRing A]
-    (p : ℕ) [Fact (Nat.Prime p)]
-    [Algebra (Localization.AtPrime (Ideal.span ({(p : ℤ)} : Set ℤ))) A]
-    (I : Ideal A) (γ : DividedPowers I)
-    {C : Type u} [CommRing C] [Algebra A C]
-    {ι : Type u} (π : MvPolynomial ι A →ₐ[A] C)
-    (hπ : Function.Surjective π) (n : ℕ)
-    (hIC : Ideal.map (algebraMap A C) I = (⊥ : Ideal C))
-    (hpnil : IsNilpotent (p : C))
-    (J : Ideal (tensorPowerCarrier A ι n))
-    (hJ : J = RingHom.ker (tensorPowerAlgHom π n).toRingHom)
-    (hIJ : Ideal.map (algebraMap A (tensorPowerCarrier A ι n)) I ≤ J)
-    (E : DividedPowerEnvelope I γ
-      (algebraMap A (tensorPowerCarrier A ι n)) J hIJ)
-    (hE : DividedPowerEnvelope.IsUniversal γ
-      (algebraMap A (tensorPowerCarrier A ι n)) hIJ E) : Type u :=
-  principalAdicCompletion (p : E.D)
-
 section CrystallineSetup
 
 variable {A : Type u} [CommRing A] (p : ℕ) [Fact (Nat.Prime p)]
@@ -63,8 +40,6 @@ variable {A : Type u} [CommRing A] (p : ℕ) [Fact (Nat.Prime p)]
   (hIJ : Ideal.map (algebraMap A (tensorPowerCarrier A ι n)) I ≤ J)
   (E : DividedPowerEnvelope I γ
     (algebraMap A (tensorPowerCarrier A ι n)) J hIJ)
-  (hE : DividedPowerEnvelope.IsUniversal γ
-    (algebraMap A (tensorPowerCarrier A ι n)) hIJ E)
 
 /- 60.17.0.4 -/
 @[stacks 07JF] #check (principalAdicCompletion (p : E.D) : Type u)

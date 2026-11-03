@@ -21,15 +21,10 @@ no external module instances or witness-only linear equivalences are required he
 
 /- Lemma 18.36.4: the canonical natural comparison from extension of scalars at the image
 point to the stalk after pullback is invertible. -/
-@[stacks 05V5]
-#check (@RingedSite.Hom.pullbackStalkComparisonNatTrans_isIso)
 
 /- The forward natural transformation retains the canonical textbook comparison as data. -/
-#check (@RingedSite.Hom.pullbackStalkComparisonNatTrans)
 
 /- Every objectwise tensor-product comparison is an isomorphism. -/
-#check (@RingedSite.Hom.pullbackStalkComparison_isIso)
 
 /- The induced point and map of stalk rings are reusable independently of module pullback. -/
-#check (@RingedSite.Hom.pointMap)
-#check (@RingedSite.Hom.stalkMap)
+

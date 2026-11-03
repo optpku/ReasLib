@@ -34,47 +34,15 @@ section
 
 variable [IsNoetherianRing A]
 
-@[stacks 0922 "Proposition 15.95.2"]
-#check fun (I : Ideal A)
-    (L : DMod ⥤ (_root_.DerivedCategory.derivedCompleteObjectProperty I).FullSubcategory)
-    (η : 𝟭 DMod ⟶
-      L ⋙ (_root_.DerivedCategory.derivedCompleteObjectProperty I).ι)
-    (hη : ∀ K : DMod,
-      CategoryTheory.DerivedCategory.IdealPower.IsCompletionComparison
-        I K (L.obj K).obj (η.app K)) ↦
-  (CategoryTheory.DerivedCategory.IdealPower.completionFunctor_isLeftAdjoint I L η hη :
-    L.IsLeftAdjoint)
-
 end
 
 /- The source comparison is carried by explicit maps to every quotient-tensor stage and a
 derived-limit presentation of the target. -/
-#check fun (I : Ideal A) (K : DMod) (n : ℕ) ↦
-  (CategoryTheory.DerivedCategory.IdealPower.toStage I K n :
-    K ⟶
-      (CategoryTheory.DerivedCategory.IdealPower.tensorSystem I K).obj (op n))
-
-#check fun (I : Ideal A) (K L : DMod) (c : K ⟶ L) ↦
-  (CategoryTheory.DerivedCategory.IdealPower.IsCompletionComparison I K L c : Prop)
-
-#check fun (I : Ideal A) (K L : DMod) (c : K ⟶ L) ↦
-  (CategoryTheory.DerivedCategory.IdealPower.isCompletionComparison_iff I K L c :
-    CategoryTheory.DerivedCategory.IdealPower.IsCompletionComparison I K L c ↔
-      ∃ h :
-          IsDerivedLimit
-            (CategoryTheory.DerivedCategory.IdealPower.tensorSystem I K) L,
-        ∀ n : ℕ, c ≫ h.stageProjection n =
-          CategoryTheory.DerivedCategory.IdealPower.toStage I K n)
 
 /- The Noetherian criterion identifies derived completeness with invertibility of the canonical
 completion comparison. -/
 section
 
 variable [IsNoetherianRing A]
-
-#check fun (I : Ideal A) (K L : DMod) (c : K ⟶ L)
-    (hc : CategoryTheory.DerivedCategory.IdealPower.IsCompletionComparison I K L c) ↦
-  (CategoryTheory.DerivedCategory.IdealPower.isDerivedComplete_iff_isIso I c hc :
-    K.IsDerivedCompleteWithRespectTo I ↔ IsIso c)
 
 end

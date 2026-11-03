@@ -29,9 +29,4 @@ def HasFiniteOpenDecomposition (X : Scheme.{u}) : Prop :=
       (j : ∀ i, V i ⟶ X),
       (∀ i, IsOpenImmersion (j i)) ∧ e.hom ≫ Sigma.desc j = U.hom
 
-/-- A normal integral scheme with separably closed function field has finite affine étale open decompositions. -/
-theorem hasFiniteOpenDecomposition_of_normalIntegral
-    (X : Scheme.{u}) [IsIntegral X] (hX : X.isNormal) [IsSepClosed X.functionField] :
-    HasFiniteOpenDecomposition X := sorry
-
 end AlgebraicGeometry.Scheme.Etale

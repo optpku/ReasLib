@@ -30,12 +30,6 @@ namespace Module
 variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- Lemma 15.89.6 (0953): for a finitely generated ideal `I`, an `R`-module is
-`I`-power torsion exactly when its support is contained in `V(I)`. -/
-@[stacks 0953 "ideal-power torsion and support"]
-theorem isIdealPowerTorsion_iff_support_subset_zeroLocus
-    (I : Ideal R) (hI : I.FG) :
-    IsIdealPowerTorsion I M ↔ support R M ⊆ zeroLocus I := sorry
 -- Proof strategy: apply the finite-module support criterion to every cyclic submodule.
 -- The forward direction localizes an elementwise power-annihilation witness; the reverse
 -- direction uses `hI` to obtain a uniform power on each cyclic submodule.

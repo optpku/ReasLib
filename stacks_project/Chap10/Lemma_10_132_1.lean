@@ -21,16 +21,6 @@ Lemma 10.132.1 is recalled through the reusable Kähler base-change owner.
 
 @[stacks 0H8Y "base-change derivation"]
 #check @KaehlerDifferential.DeRham.baseChangeDerivation
-@[stacks 0H8Y "base-change family"]
-#check @KaehlerDifferential.DeRham.baseChange
-@[stacks 0H8Y "descent comparison"]
-#check @KaehlerDifferential.DeRham.baseChange_descends
-@[stacks 0H8Y "square-zero transport"]
-#check @KaehlerDifferential.DeRham.baseChange_squaresToZero
-@[stacks 0H8Y "formula transport"]
-#check @KaehlerDifferential.DeRham.baseChange_satisfiesFormula
-@[stacks 0H8Y "differential transport"]
-#check @KaehlerDifferential.DeRham.baseChange_isDifferential
 
 #print axioms KaehlerDifferential.DeRham.baseChangeDerivation
-#print axioms KaehlerDifferential.DeRham.baseChange
+

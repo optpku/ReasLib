@@ -78,59 +78,9 @@ abbrev restrictionIso (A : RefinementStage.{u, v, q, r, r'} S) :
     S ≅ (A.embedding.toOrderHom.toFunctor).op ⋙ A.diagram :=
   A.toRefinement.restrictionIso
 
-/-- Refinement stages are determined by their target and underlying ordered refinement;
-the latter is heterogeneous because its codomain depends on the target. -/
-@[ext]
-theorem ext {A B : RefinementStage.{u, v, q, r, r'} S}
-    (h_target : A.target = B.target)
-    (h_refinement : HEq A.toRefinement B.toRefinement) :
-    A = B := sorry
-
-/-- Transport a finite-cover request from the original system to a refinement-stage target. -/
-noncomputable def mapRequest (A : RefinementStage.{u, v, q, r, r'} S)
-    (request : EssentiallySmallFiber.CoverLift.Request J S) : A.target.Request J :=
-  A.toRefinement.mapRequest request
-
 namespace mapRequest
 
-/-- A realized source request remains realized after transport to a refinement-stage target. -/
-theorem isRealized (A : RefinementStage.{u, v, q, r, r'} S)
-    (request : EssentiallySmallFiber.CoverLift.Request J S) :
-    request.is_realized → (A.mapRequest request).is_realized := sorry
-
 end mapRequest
-
-/-- A finite-cover refinement stage solves a source request when its transported request is
-realized at the target. -/
-def solves (A : RefinementStage.{u, v, q, r, r'} S)
-    (request : EssentiallySmallFiber.CoverLift.Request J S) : Prop :=
-  A.toRefinement.solves request
-
-/-- The source-facing solved predicate is realization after transport to the target. -/
-@[simp]
-theorem solves_iff (A : RefinementStage.{u, v, q, r, r'} S)
-    (request : EssentiallySmallFiber.CoverLift.Request J S) :
-    A.solves request ↔ (A.mapRequest request).is_realized := sorry
-
-/-- Source completion means that the refinement solves every finite-cover request from the
-original inverse-system fiber. -/
-def sourceComplete (A : RefinementStage.{u, v, q, r, r'} S)
-    (J : GrothendieckTopology C) : Prop :=
-  ∀ request : EssentiallySmallFiber.CoverLift.Request J S, A.solves request
-
-/-- Source completion is finite-cover lifting by the stage refinement. -/
-theorem sourceComplete_iff_finiteCoverLifts
-    (A : RefinementStage.{u, v, q, r, r'} S)
-    (J : GrothendieckTopology C) :
-    A.sourceComplete J ↔
-      NatTrans.FiniteCoverLifts.{u, v, q, w'}
-        (OrderedRefinement.EssentiallySmall.fiberMap A.toRefinement) J := sorry
-
-/-- Target completion propagates to source completion along a refinement stage. -/
-theorem sourceComplete_of_targetComplete
-    (A : RefinementStage.{u, v, q, r, r'} S)
-    (J : GrothendieckTopology C) :
-    A.target.complete J → A.sourceComplete J := sorry
 
 end RefinementStage
 

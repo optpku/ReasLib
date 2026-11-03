@@ -25,9 +25,3 @@ target given by id : U ⟶ U, α : J → I, and Vⱼ ⟶ U_{α(j)} (see Definiti
 Precoverage.QuasiCompactObject. -/
 @[stacks 090H] #check (CategoryTheory.Precoverage.QuasiCompactObject K U : Prop)
 
-#check (CategoryTheory.Precoverage.quasiCompactObject_iff_finite_image_refinement K U :
-  K.QuasiCompactObject U ↔
-    ∀ (𝒰 : SemiRepresentableFamily.Over.{max u v} U), 𝒰.toPresieve ∈ K U →
-      ∃ (𝒱 : SemiRepresentableFamily.Over.{max u v} U), 𝒱.toPresieve ∈ K U ∧
-        ∃ (φ : SemiRepresentableFamily.Over.Hom 𝒱 𝒰),
-          Set.Finite (Set.range φ.α))

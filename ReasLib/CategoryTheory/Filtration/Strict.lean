@@ -38,13 +38,4 @@ def Strict (f : A ⟶ B) : Prop :=
   ∀ i : ℤ, imageSubobject ((A.filtration i).arrow ≫ f.hom) =
     imageSubobject f.hom ⊓ B.filtration i
 
-/-- Strictness is equivalently the statement that the quotient filtration of the source agrees
-with the intersection of the total image and the target filtration at every stage. -/
-theorem strict_iff_quotient_eq_inf (f : A ⟶ B) :
-    Strict f ↔ ∀ i : ℤ, A.filtration.quotient f.hom i =
-      imageSubobject f.hom ⊓ B.filtration i := sorry
-
-/-- The identity morphism of a filtered object is strict. -/
-@[simp] theorem strict_id (A : FilteredObject C) : Strict (𝟙 A) := sorry
-
 end CategoryTheory.FilteredObject.Hom

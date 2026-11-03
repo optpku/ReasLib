@@ -18,16 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
-/-- Every quasi-compact quasi-separated scheme has an integral cochain differential graded
-algebra with only finitely many nonzero homology objects whose derived module category is
-ℤ-linearly triangulated equivalent to the derived category of modules with quasicoherent
-cohomology. -/
-theorem exists_dgAlgebra_equivalence {X : Scheme.{u}} [CompactSpace X]
-    [QuasiSeparatedSpace X] :
-    ∃ E : CochainDGAlgebra.{0, u} ℤ,
-      Set.Finite {i : ℤ | ¬ IsZero (E.homology i)} ∧
-        Nonempty (RLinear.TriangulatedEquivalence ℤ
-          (DifferentialGradedModule.Derived.Category.{0, u} E)
-          (Scheme.ModuleDerived.Quasicoherent X)) := sorry
-
 end AlgebraicGeometry.Scheme.DerivedQCoh

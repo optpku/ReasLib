@@ -91,26 +91,6 @@ abbrev mul (R : RingStructure calA) (m n : Nat) :
         degree calA R.twist (m + n) :=
   R.sectionMul m n
 
-/-- The compatibility conditions supplied by explicit projective-twist section-ring data. -/
-theorem RingStructure.spec (R : RingStructure calA) :
-    R.gradedCommRing.toGRing.toGSemiring.toGMonoid.toGOne.one = one calA R ∧
-      (∀ {m n : Nat} (x : degree calA R.twist m)
-          (y : degree calA R.twist n),
-        R.gradedCommRing.toGRing.toGSemiring.toGNonUnitalNonAssocSemiring.toGMul.mul x y =
-          mul calA R m n x y) ∧
-      DirectSum.of (degree calA R.twist) 0
-          ((AddCommGrpCat.Hom.hom (degreeMap calA R 0)) (1 : calA 0)) =
-        DirectSum.of (degree calA R.twist) 0
-          R.gradedCommRing.toGRing.toGSemiring.toGMonoid.toGOne.one ∧
-      (∀ {m n : Nat} (x : calA m) (y : calA n),
-        DirectSum.of (degree calA R.twist) (m + n)
-            ((AddCommGrpCat.Hom.hom (degreeMap calA R (m + n)))
-              ((SetLike.gMul calA).mul x y)) =
-          DirectSum.of (degree calA R.twist) (m + n)
-            (R.gradedCommRing.toGRing.toGSemiring.toGNonUnitalNonAssocSemiring.toGMul.mul
-              ((AddCommGrpCat.Hom.hom (degreeMap calA R m)) x)
-              ((AddCommGrpCat.Hom.hom (degreeMap calA R n)) y))) := sorry
-
 /-- The commutative ring of nonnegative-degree global sections determined by explicit graded
 ring data on an integral twist family. -/
 noncomputable def sectionRing (R : RingStructure calA) : CommRingCat :=
@@ -135,12 +115,5 @@ noncomputable def gradedRingMap (R : RingStructure calA) :
               ((AddCommGrpCat.Hom.hom (degreeMap calA R m)) x)
               ((AddCommGrpCat.Hom.hom (degreeMap calA R n)) y)).symm)).comp
       (DirectSum.decomposeRingEquiv calA).toRingHom
-
-/-- The canonical graded-ring map sends a pure homogeneous element to its canonical global
-section in the same degree. -/
-theorem gradedRingMap_of (R : RingStructure calA) (n : Nat) (x : calA n) :
-    gradedRingMap calA R x =
-      DirectSum.of (degree calA R.twist) n
-        ((AddCommGrpCat.Hom.hom (degreeMap calA R n)) x) := sorry
 
 end AlgebraicGeometry.ProjTwistGlobalSections

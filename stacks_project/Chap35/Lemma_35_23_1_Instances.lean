@@ -14,7 +14,3 @@ universe u
 
 open CategoryTheory
 
-#check (AlgebraicGeometry.QuasiCompact.isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage)

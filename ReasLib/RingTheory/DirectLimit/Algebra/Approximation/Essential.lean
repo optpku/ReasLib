@@ -45,14 +45,6 @@ class EssFiniteType (A : Hom f) : Prop where
 
 namespace EssFiniteType
 
-/-- The stagewise specification of essential finite type, grouped by stage so
-downstream constructions can unpack both conditions at once. -/
-@[stacks 00R0 "essential-finite-type approximation"]
-theorem spec (A : Hom f) [A.EssFiniteType] :
-    ∀ i : A.index,
-      (Int.castRingHom (A.source i)).EssFiniteType ∧
-        (A.map i).EssFiniteType := sorry
-
 end EssFiniteType
 
 end Hom
@@ -60,11 +52,6 @@ end Hom
 namespace FiniteType
 
 variable {f : R →+* S}
-
-/-- A finite-type approximation carries the corresponding
-essential-finite-type property bundle on its underlying approximation. -/
-@[stacks 00R0 "essential-finite-type approximation"]
-instance essFiniteType (A : FiniteType f) : A.toHom.EssFiniteType := sorry
 
 end FiniteType
 

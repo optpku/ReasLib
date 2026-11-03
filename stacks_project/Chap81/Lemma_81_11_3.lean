@@ -19,11 +19,4 @@ universe u
 faithful on algebraic spaces separated over `X`. More precisely, it induces a
 bijection `Mor_X(X'_1, X'_2) ⟶ Mor_{category f i}(F(X'_1), F(X'_2))` whenever
 `X'_2 → X` is separated. -/
-@[stacks 0AF6] #check
-  (AlgebraicGeometry.AlgebraicSpace.FormalGlueing.functor_map_bijective :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : Y ⟶ X) (i : Z ⟶ X)
-      [QuasiCompact f] [QuasiSeparated f] [IsClosedImmersion i] [FinitePresentation i]
-      [IsFormalGlueing f i] {X₁ X₂ : Over X} [Separated X₂.hom],
-      Function.Bijective
-        ((AlgebraicGeometry.AlgebraicSpace.FormalGlueing.functor f i).map :
-          (X₁ ⟶ X₂) → ((AlgebraicGeometry.AlgebraicSpace.FormalGlueing.functor f i).obj X₁ ⟶ (AlgebraicGeometry.AlgebraicSpace.FormalGlueing.functor f i).obj X₂)))
+

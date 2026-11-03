@@ -22,21 +22,4 @@ namespace AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections.SpectralSe
 hypercohomology. On a bounded-below complex representative it compares, from `E₂` onward, with
 the second Cartan--Eilenberg spectral sequence. -/
 
-#check @DerivedCategory.TruncationFilteredPreimage.stageIso
-#check @Realization
-#check @Realization.filtered
-#check @Realization.originalSequence
-#check @Realization.sequence
-#check @Realization.gradedPieceIso
-#check @CohomologicalSpectralSequence.Renumber.entryIso
-#check @Realization.pageTwoIso
-#check @Realization.targetIso
-#check @Realization.isAssociated
-#check @Realization.isRenumbering
-@[stacks 0BKM] #check @Realization.nonempty
-#check @Realization.isBounded
-#check @Realization.finite
-#check @Realization.converges
-#check @Realization.cartanEilenbergComparison
-
 end AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections.SpectralSequence.Truncation

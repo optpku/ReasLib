@@ -36,7 +36,4 @@ open AlgebraicGeometry.AlgebraicSpace.RelativeProj SheafOfModules.RingedSite
 universe u
 
 /- Lemma 71.11.11: triple presentation. -/
-#check (AlgebraicGeometry.AlgebraicSpace.RelativeProj.DegreeOneTriple :
-    {S : Scheme.{u}} → {X : AlgebraicSpace S} →
-    (𝒜 : GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X)) →
-    DegreePieces 𝒜 → Over S → Type (u + 1))
+

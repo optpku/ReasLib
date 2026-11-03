@@ -38,18 +38,4 @@ def hasCorepresentableSectionsOn (f : MorphismOfTopoiIn J K) (E : ObjectProperty
   ∀ V : D, E V →
     (f.inverseImage ⋙ (sheafSections K (Type (max uD vD))).obj (op V)).IsCorepresentable
 
-/-- Unfold the local corepresentability condition for inverse-image sections. -/
-theorem hasCorepresentableSectionsOn_iff (f : MorphismOfTopoiIn J K) (E : ObjectProperty D) :
-    f.hasCorepresentableSectionsOn E ↔
-      ∀ V : D, E V →
-        (f.inverseImage ⋙ (sheafSections K (Type (max uD vD))).obj (op V)).IsCorepresentable := sorry
-
-/-- Local corepresentability of inverse-image sections on a covering family implies that the
-inverse-image functor has a left adjoint. -/
-theorem isRightAdjoint_of_corepresentableSections
-    (f : MorphismOfTopoiIn J K) {E : ObjectProperty D}
-    (hsections : f.hasCorepresentableSectionsOn E)
-    (hcover : K.HasEnoughObjectsWithProperty E) :
-    f.inverseImage.IsRightAdjoint := sorry
-
 end CategoryTheory.MorphismOfTopoiIn

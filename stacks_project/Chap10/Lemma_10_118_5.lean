@@ -22,5 +22,4 @@ identification `Spec(R_f) = D(f)`.
 
 /- Lemma 10.118.5: under `Spec(R_f) = D(f)`, the good locus of the localized
 algebra-module pair is the restriction of the original good locus to `D(f)`. -/
-@[stacks 051X]
-#check @GenericFlatness.goodLocusAway_image_eq_restrict
+

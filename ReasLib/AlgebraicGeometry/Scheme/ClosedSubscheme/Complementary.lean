@@ -53,12 +53,6 @@ instance complementaryClosure_isClosedImmersion {X Y : Scheme.{u}} (i : Y ⟶ X)
   inferInstanceAs (IsClosedImmersion
     (schemeTheoreticClosureIdeal (i.ker.openComplement)).subschemeι)
 
-/-- In a reduced ambient scheme, the defining ideals of a closed subscheme and its
-complementary closure have zero intersection. -/
-theorem complementaryClosure_ideal_inf_eq_bot {X Y : Scheme.{u}} (i : Y ⟶ X)
-    [IsClosedImmersion i] [IsReduced X] :
-    i.ker ⊓ (complementaryClosureι i).ker = ⊥ := sorry
-
 end AlgebraicGeometry.Scheme
 
 end

@@ -32,73 +32,35 @@ namespace AlgebraicGeometry.AlgebraicSpace
 `h : Z ⟶ T` be morphisms of algebraic spaces over `S`. The induced morphism
 `pullback.mapDesc f g h : pullback f g ⟶ pullback (f ≫ h) (g ≫ h)` is
 representable. -/
-@[stacks 03KN] #check (AlgebraicGeometry.AlgebraicSpace.relativelyRepresentable_mapDesc :
-  ∀ {S : Scheme.{u}} {X Y Z T : AlgebraicSpace S}
-    (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T),
-    yoneda.relativelyRepresentable (pullback.mapDesc f g h))
 
 /- Lemma 67.4.5 (2): let `S` be a scheme and let `f : X ⟶ Z`, `g : Y ⟶ Z`, and
 `h : Z ⟶ T` be morphisms of algebraic spaces over `S`. The induced morphism
 `pullback.mapDesc f g h` is locally of finite type in the sense of
 Definition 65.5.1. -/
-@[stacks 03KN] #check (AlgebraicGeometry.AlgebraicSpace.locallyOfFiniteType_mapDesc :
-  ∀ {S : Scheme.{u}} {X Y Z T : AlgebraicSpace S}
-    (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T),
-    (MorphismProperty.over (@AlgebraicGeometry.LocallyOfFiniteType :
-        MorphismProperty Scheme.{u})).presheaf (pullback.mapDesc f g h))
 
 /- Lemma 67.4.5 (3): let `S` be a scheme and let `f : X ⟶ Z`, `g : Y ⟶ Z`, and
 `h : Z ⟶ T` be morphisms of algebraic spaces over `S`. The induced morphism
 `pullback.mapDesc f g h` is locally quasi-finite in the sense of
 Definition 65.5.1. -/
-@[stacks 03KN] #check (AlgebraicGeometry.AlgebraicSpace.locallyQuasiFinite_mapDesc :
-  ∀ {S : Scheme.{u}} {X Y Z T : AlgebraicSpace S}
-    (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T),
-    (MorphismProperty.over (@AlgebraicGeometry.LocallyOfFiniteType ⊓
-      @AlgebraicGeometry.LocallyQuasiFinite : MorphismProperty Scheme.{u})).presheaf
-      (pullback.mapDesc f g h))
 
 /- Lemma 67.4.5 (4): let `S` be a scheme and let `f : X ⟶ Z`, `g : Y ⟶ Z`, and
 `h : Z ⟶ T` be morphisms of algebraic spaces over `S`. The induced morphism
 `pullback.mapDesc f g h` is separated in the sense of Definition 65.5.1. -/
-@[stacks 03KN] #check (AlgebraicGeometry.AlgebraicSpace.isSeparated_mapDesc :
-  ∀ {S : Scheme.{u}} {X Y Z T : AlgebraicSpace S}
-    (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T),
-    (MorphismProperty.over (@AlgebraicGeometry.IsSeparated :
-        MorphismProperty Scheme.{u})).presheaf (pullback.mapDesc f g h))
 
 /- Lemma 67.4.5 (5): let `S` be a scheme and let `f : X ⟶ Z`, `g : Y ⟶ Z`, and
 `h : Z ⟶ T` be morphisms of algebraic spaces over `S`. The induced morphism
 `pullback.mapDesc f g h` is a monomorphism in the sense of Definition 65.5.1. -/
-@[stacks 03KN] #check (AlgebraicGeometry.AlgebraicSpace.monomorphisms_mapDesc :
-  ∀ {S : Scheme.{u}} {X Y Z T : AlgebraicSpace S}
-    (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T),
-    (MorphismProperty.over (MorphismProperty.monomorphisms Scheme.{u})).presheaf
-      (pullback.mapDesc f g h))
 
 /- Lemma 67.4.5 (6): let `S` be a scheme and let `f : X ⟶ Z`, `g : Y ⟶ Z`, and
 `h : Z ⟶ T` be morphisms of algebraic spaces over `S`. If `h` is locally
 separated, then `pullback.mapDesc f g h` is an immersion. -/
-@[stacks 03KN] #check (AlgebraicGeometry.AlgebraicSpace.isImmersion_mapDesc :
-  ∀ {S : Scheme.{u}} {X Y Z T : AlgebraicSpace S}
-    (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T) [LocallySeparated h],
-    IsImmersion (pullback.mapDesc f g h))
 
 /- Lemma 67.4.5 (7): let `S` be a scheme and let `f : X ⟶ Z`, `g : Y ⟶ Z`, and
 `h : Z ⟶ T` be morphisms of algebraic spaces over `S`. If `h` is separated, then
 `pullback.mapDesc f g h` is a closed immersion. -/
-@[stacks 03KN] #check (AlgebraicGeometry.AlgebraicSpace.isClosedImmersion_mapDesc :
-  ∀ {S : Scheme.{u}} {X Y Z T : AlgebraicSpace S}
-    (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T) [Separated h],
-    IsClosedImmersion (pullback.mapDesc f g h))
 
 /- Lemma 67.4.5 (8): let `S` be a scheme and let `f : X ⟶ Z`, `g : Y ⟶ Z`, and
 `h : Z ⟶ T` be morphisms of algebraic spaces over `S`. If `h` is quasi-separated,
 then `pullback.mapDesc f g h` is quasi-compact in the sense of Definition 65.5.1. -/
-@[stacks 03KN] #check (AlgebraicGeometry.AlgebraicSpace.quasiCompact_mapDesc :
-  ∀ {S : Scheme.{u}} {X Y Z T : AlgebraicSpace S}
-    (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T) [QuasiSeparated h],
-    (MorphismProperty.over (@AlgebraicGeometry.QuasiCompact :
-        MorphismProperty Scheme.{u})).presheaf (pullback.mapDesc f g h))
 
 end AlgebraicGeometry.AlgebraicSpace

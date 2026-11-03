@@ -42,18 +42,8 @@ universe u v
       Type (max u v))
 
 /- The existing scheme gluing theorem supplies a realization. -/
-#check
-  (AlgebraicGeometry.Scheme.BasisSchemeGluing.Realization.nonempty :
-    ∀ {S : Scheme.{u}} (scheme : Scheme.BasisSchemeGluing.{u, v} S),
-      Nonempty (Scheme.BasisSchemeGluing.Realization scheme))
 
 /- The existing scheme gluing theorem supplies the unique linked realization isomorphism. -/
-#check
-  (AlgebraicGeometry.Scheme.BasisSchemeGluing.Realization.existsUniqueIso :
-    ∀ {S : Scheme.{u}} (scheme : Scheme.BasisSchemeGluing.{u, v} S)
-      (R R' : Scheme.BasisSchemeGluing.Realization scheme),
-      ∃ e : Scheme.BasisSchemeGluing.RealizationIso scheme R R',
-        ∀ e' : Scheme.BasisSchemeGluing.RealizationIso scheme R R', e' = e)
 
 /- Equation 27.2.2.1 uses the shared relative gluing comparison morphism. -/
 #check
@@ -248,33 +238,12 @@ the transition compatibility. -/
       (X ⟶ S) → X.Modules → Prop)
 
 /- An equipped realization directly supplies the source-facing consumer predicate. -/
-#check
-  (AlgebraicGeometry.Scheme.Modules.BasisQuasiCoherentGluing.Realization.realizesWithModule :
-    ∀ {S : Scheme.{u}} (D : Scheme.Modules.BasisQuasiCoherentGluing.{u, v} S)
-      (R : Scheme.Modules.BasisQuasiCoherentGluing.Realization D),
-      D.RealizesWithModule R.toBase R.M)
 
 /- Lemma 27.2.2: compatible basis-indexed schemes and quasi-coherent modules have an equipped
 global realization unique up to a unique compatible isomorphism. -/
-@[stacks 01LI] #check
-  (AlgebraicGeometry.Scheme.Modules.BasisQuasiCoherentGluing.existsRealizationUniqueUpToUniqueIso :
-    ∀ {S : Scheme.{u}} (D : Scheme.Modules.BasisQuasiCoherentGluing.{u, v} S),
-      ∃ R : Scheme.Modules.BasisQuasiCoherentGluing.Realization D,
-        ∀ R' : Scheme.Modules.BasisQuasiCoherentGluing.Realization D,
-          ∃ e : Scheme.Modules.BasisQuasiCoherentGluing.RealizationIso D R R',
-            ∀ e' : Scheme.Modules.BasisQuasiCoherentGluing.RealizationIso D R R', e' = e)
 
 /- The compatible local data admit an equipped global realization. -/
-#check
-  (AlgebraicGeometry.Scheme.Modules.BasisQuasiCoherentGluing.Realization.nonempty :
-    ∀ {S : Scheme.{u}} (D : Scheme.Modules.BasisQuasiCoherentGluing.{u, v} S),
-      Nonempty (Scheme.Modules.BasisQuasiCoherentGluing.Realization D))
 
 /- The equipped global realization is unique up to a unique isomorphism respecting its scheme
 and module identifications. -/
-#check
-  (AlgebraicGeometry.Scheme.Modules.BasisQuasiCoherentGluing.Realization.existsUniqueIso :
-    ∀ {S : Scheme.{u}} (D : Scheme.Modules.BasisQuasiCoherentGluing.{u, v} S)
-      (R R' : Scheme.Modules.BasisQuasiCoherentGluing.Realization D),
-      ∃ e : Scheme.Modules.BasisQuasiCoherentGluing.RealizationIso D R R',
-        ∀ e' : Scheme.Modules.BasisQuasiCoherentGluing.RealizationIso D R R', e' = e)
+

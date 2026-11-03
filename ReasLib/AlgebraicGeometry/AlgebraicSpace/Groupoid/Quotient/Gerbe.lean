@@ -36,28 +36,6 @@ namespace AlgebraicGeometry.GroupoidAlgebraicSpace
 
 namespace Hom
 
-/-- A morphism of groupoids in algebraic spaces induces a gerbe morphism of
-fppf quotient stacks if its object map and its canonical comparison to the
-target arrow space restricted along the object map are locally surjective
-for the fppf topology. -/
-@[stacks 06PE]
-theorem quotientStackMap_isGerbeMorphism {S : Scheme.{u}} {B : AlgebraicSpace S}
-    {G H : GroupoidAlgebraicSpace B} (f : Hom G H)
-    (h_obj : Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S) f.obj.left)
-    (h_arrow : Presheaf.IsLocallySurjective (Scheme.fppfTopology.over S)
-      f.restrictionArrow.left) :
-    CartesianBasedFunctor.IsGerbeMorphism (Scheme.fppfTopology.over S) f.quotientStackMap :=
-  sorry
-
 end Hom
-
-/-- For a group algebraic space `G` over `B`, the canonical morphism from the
-quotient stack of the trivial action on `B` to the stack of points of `B` is a
-gerbe morphism for the fppf topology. -/
-theorem toBase_trivialAction_isGerbeMorphism {S : Scheme.{u}} {B : AlgebraicSpace S}
-    (G : GroupAlgebraicSpace B) :
-    CartesianBasedFunctor.IsGerbeMorphism (Scheme.fppfTopology.over S)
-      (toBase (ofAction G (trivialAction G))) :=
-  sorry
 
 end AlgebraicGeometry.GroupoidAlgebraicSpace

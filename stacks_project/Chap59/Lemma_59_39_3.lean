@@ -17,9 +17,4 @@ open AlgebraicGeometry AlgebraicGeometry.Scheme
 universe u
 
 /- Lemma 59.39.3 -/
-@[stacks 0A3H] #check
-  (AlgebraicGeometry.Scheme.Etale.restrictGlobalSection_bijective_of_flat_geometricallyConnected :
-    ∀ {T S : Scheme.{u}} (f : T ⟶ S) [Flat f] [QuasiCompact f]
-      [GeometricallyConnected f]
-      (F : Sheaf S.smallEtaleTopology (Type (u + 1))),
-      Function.Bijective (AlgebraicGeometry.Scheme.Etale.restrictGlobalSection f F))
+

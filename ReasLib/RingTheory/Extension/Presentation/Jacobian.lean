@@ -51,19 +51,6 @@ noncomputable def jacobianIdeal (P : Presentation R A ι σ)
   Ideal.span (Set.range fun cols : Fin c ↪ ι ↦
     algebraMap P.Ring A (P.jacobianMinor cols rows))
 
-/-- Containment of the Jacobian ideal is equivalent to containment of every
-minor selected by a variable embedding. -/
-theorem jacobianIdeal_le_iff (P : Presentation R A ι σ)
-    (rows : Fin c ↪ σ) (J : Ideal A) :
-    P.jacobianIdeal rows ≤ J ↔
-      ∀ cols : Fin c ↪ ι, algebraMap P.Ring A (P.jacobianMinor cols rows) ∈ J := sorry
-
-/-- The Jacobian ideal depends only on the selected set of relation rows, not
-on their enumeration by `Fin c`. -/
-theorem jacobianIdeal_eq_of_range_eq (P : Presentation R A ι σ)
-    {rows rows' : Fin c ↪ σ} (h : Set.range rows = Set.range rows') :
-    P.jacobianIdeal rows = P.jacobianIdeal rows' := sorry
-
 namespace Jacobian
 
 /-- The full Jacobian matrix evaluated in the target algebra. -/

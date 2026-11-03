@@ -23,26 +23,5 @@ universe u
 type over `K`, then
 `cohomologicalDimension X.left ≤ (topologicalKrullDim X.left).unbotD 0 +
   cohomologicalDimension (Spec (CommRingCat.of K))`. -/
-@[stacks 0F0V] #check (AlgebraicGeometry.Scheme.cohomologicalDimension_le_dim_add :
-  ∀ {K : Type u} [Field K] (X : SchemeOverField K)
-    [IsAffine X.left] [Algebraic X]
-    [HasSheafify X.left.smallEtaleTopology AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf X.left.smallEtaleTopology AddCommGrpCat.{u})]
-    [HasSheafify (Spec (CommRingCat.of K)).smallEtaleTopology AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (Spec (CommRingCat.of K)).smallEtaleTopology AddCommGrpCat.{u})],
-    Scheme.cohomologicalDimension X.left ≤
-      ((topologicalKrullDim X.left).unbotD 0 : WithTop ℕ) +
-        Scheme.cohomologicalDimension (Spec (CommRingCat.of K)))
-
-#check (AlgebraicGeometry.Scheme.cohomologicalDimensionBound_dim_add :
-  ∀ {K : Type u} [Field K] (X : SchemeOverField K)
-    [IsAffine X.left] [Algebraic X]
-    [HasSheafify X.left.smallEtaleTopology AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf X.left.smallEtaleTopology AddCommGrpCat.{u})]
-    [HasSheafify (Spec (CommRingCat.of K)).smallEtaleTopology AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (Spec (CommRingCat.of K)).smallEtaleTopology AddCommGrpCat.{u})],
-    Scheme.cohomologicalDimensionBound X.left
-      (((topologicalKrullDim X.left).unbotD 0 : WithTop ℕ) +
-        Scheme.cohomologicalDimension (Spec (CommRingCat.of K))))
 
 end

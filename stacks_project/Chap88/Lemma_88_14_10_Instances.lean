@@ -19,12 +19,3 @@ remain Noetherian and adic, so primes of `A{x₁, …, xₙ}` may carry `IsRigCl
 
 universe u
 
-#check (RestrictedPowerSeries.instIsAdicRing :
-  ∀ (n : ℕ) {A : Type u} [CommRing A] [TopologicalSpace A]
-    [TopologicalRing.IsAdicRing A] [IsNoetherianRing A],
-    TopologicalRing.IsAdicRing (RestrictedPowerSeries (Fin n) A))
-
-#check (RestrictedPowerSeries.instIsNoetherianRing :
-  ∀ (n : ℕ) {A : Type u} [CommRing A] [TopologicalSpace A]
-    [TopologicalRing.IsAdicRing A] [IsNoetherianRing A],
-    IsNoetherianRing (RestrictedPowerSeries (Fin n) A))

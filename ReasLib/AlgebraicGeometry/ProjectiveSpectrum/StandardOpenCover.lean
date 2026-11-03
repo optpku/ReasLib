@@ -87,34 +87,6 @@ def opens (𝒰 : StandardOpenCoverOf 𝒜 f) :
     𝒰.index → TopologicalSpace.Opens (Proj 𝒜) :=
   fun i ↦ Proj.basicOpen 𝒜 (𝒰.generator i)
 
-/-- Evaluation of the standard-open family underlying a cover. -/
-@[simp, stacks 01M5 "projective standard-open cover family evaluation"]
-theorem opens_apply (𝒰 : StandardOpenCoverOf 𝒜 f) (i : 𝒰.index) :
-    𝒰.opens i = Proj.basicOpen 𝒜 (𝒰.generator i) := sorry
-
-/-- Each member of a standard open cover is defined by a homogeneous element of positive degree. -/
-@[stacks 01M5 "projective standard-open generator specification"]
-theorem generator_spec (𝒰 : StandardOpenCoverOf 𝒜 f) (i : 𝒰.index) :
-    𝒰.generator i ∈ 𝒜 (𝒰.degree i) ∧ 0 < 𝒰.degree i := sorry
-
-/-- The standard-open family of a cover has supremum `D₊(f)`. -/
-@[stacks 01M5 "projective standard-open cover supremum"]
-theorem iSup_eq (𝒰 : StandardOpenCoverOf 𝒜 f) :
-    (⨆ i, 𝒰.opens i) = Proj.basicOpen 𝒜 f := sorry
-
-/-- Each member of a standard open cover of `D₊(f)` is contained in `D₊(f)`. -/
-@[stacks 01M5 "projective standard-open cover containment"]
-theorem le (𝒰 : StandardOpenCoverOf 𝒜 f) (i : 𝒰.index) :
-    𝒰.opens i ≤ Proj.basicOpen 𝒜 f := sorry
-
-/-- The target and every generator are homogeneous of positive degree, and the corresponding
-standard opens cover the target standard open. -/
-@[stacks 01M5]
-theorem spec (𝒰 : StandardOpenCoverOf 𝒜 f) :
-    (f ∈ 𝒜 𝒰.fDegree ∧ 0 < 𝒰.fDegree) ∧
-      (∀ i : 𝒰.index, 𝒰.generator i ∈ 𝒜 (𝒰.degree i) ∧ 0 < 𝒰.degree i) ∧
-      Proj.basicOpen 𝒜 f = ⨆ i : 𝒰.index, Proj.basicOpen 𝒜 (𝒰.generator i) := sorry
-
 end StandardOpenCoverOf
 
 end AlgebraicGeometry.Proj

@@ -19,8 +19,4 @@ and proves it invertible from the quasi-isomorphism hypothesis.  The correspondi
 tensor functor is not yet implemented; this check records the exact reusable tensor API rather
 than weakening the conclusion to a generic underived natural isomorphism.
 -/
-@[stacks 0FTJ "quasi-isomorphic bimodules induce isomorphic derived tensor functors"]
-#check @DifferentialGradedBimodule.Tensor.derivedNatTrans_isIso_of_quasiIso
-#check @DifferentialGradedBimodule.Tensor.derivedNatTrans
-#check @DifferentialGradedBimodule.Tensor.derivedNatTrans_fac
-#check @DifferentialGradedBimodule.Tensor.derivedNatIso
+

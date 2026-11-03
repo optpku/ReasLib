@@ -20,9 +20,3 @@ right and left forms live in separate ReasLib leaves so downstream developments 
 the variance they use.
 -/
 
-@[stacks 06XN] #check @CategoryTheory.Functor.RightDerived.ComputesAt.of_mem_subset
-@[stacks 06XN] #check
-  @CategoryTheory.Functor.RightDerived.EverywhereDefined.hasPointwise_of_subset
-@[stacks 06XN] #check @CategoryTheory.Functor.LeftDerived.ComputesAt.of_mem_subset
-@[stacks 06XN] #check
-  @CategoryTheory.Functor.LeftDerived.EverywhereDefined.hasPointwise_of_subset

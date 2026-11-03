@@ -30,43 +30,5 @@ functors `(Over S)ᵒᵖ ⥤ Type`. The following are equivalent: `a` is limit
 preserving, and for every affine scheme `T` over `S` which is a directed inverse
 limit `T = lim T_i` of affine schemes `T_i` over `S`, the diagram of sets with
 maps `colim F(T_i) ⟶ F(T)` and `colim G(T_i) ⟶ G(T)` is a fibre product. -/
-@[stacks 06BC] #check
-  (AlgebraicGeometry.Scheme.Over.isLimitPreserving_iff_isPullback :
-    ∀ {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type (max u v)} (a : F ⟶ G),
-    IsLimitPreserving a ↔
-      ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-        (D : OrderDual I ⥤ Over S) (c : Cone D),
-        IsLimit c →
-          (∀ i : I, IsAffine (D.obj i).left) →
-          IsAffine c.pt.left →
-          IsPullback (colimit.desc (D.op ⋙ F) (F.mapCocone c.op))
-            (colimMap (Functor.whiskerLeft D.op a)) (a.app (op c.pt))
-            (colimit.desc (D.op ⋙ G) (G.mapCocone c.op)))
-
-#check
-  (AlgebraicGeometry.Scheme.Over.IsLimitPreserving.isPullback :
-    ∀ {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type (max u v)}
-    {a : F ⟶ G}, IsLimitPreserving a →
-    ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    (D : OrderDual I ⥤ Over S) (c : Cone D),
-    IsLimit c → (∀ i : I, IsAffine (D.obj i).left) →
-    IsAffine c.pt.left →
-    IsPullback (colimit.desc (D.op ⋙ F) (F.mapCocone c.op))
-      (colimMap (Functor.whiskerLeft D.op a)) (a.app (op c.pt))
-      (colimit.desc (D.op ⋙ G) (G.mapCocone c.op)))
-
-#check
-  (AlgebraicGeometry.Scheme.Over.isLimitPreserving_of_isPullback :
-    ∀ {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type (max u v)}
-    {a : F ⟶ G},
-    (∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-      (D : OrderDual I ⥤ Over S) (c : Cone D),
-      IsLimit c →
-        (∀ i : I, IsAffine (D.obj i).left) →
-        IsAffine c.pt.left →
-        IsPullback (colimit.desc (D.op ⋙ F) (F.mapCocone c.op))
-          (colimMap (Functor.whiskerLeft D.op a)) (a.app (op c.pt))
-          (colimit.desc (D.op ⋙ G) (G.mapCocone c.op))) →
-    IsLimitPreserving a)
 
 end AlgebraicGeometry.Scheme.Over

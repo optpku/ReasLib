@@ -18,11 +18,3 @@ for ind-etale ring maps.
 @stack 0BSJ
 -/
 
-@[stacks 0BSJ]
-#check @RingHom.IndEtale.Raw.under_presentation
-
-@[stacks 0BSJ "filtered-colimit closure"]
-#check @RingHom.IndEtale.Raw.of_isColimit
-
-@[stacks 0BSJ "filtered-colimit algebra map"]
-#check @RingHom.IndEtale.Raw.algebraMap_of_isColimit

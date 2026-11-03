@@ -51,12 +51,6 @@ local notation "Nfiber" => (p.Fiber S) ⊗[S] N
 specialization of the owner theorem
 `associatedPrimesOfModule.Quotient.image_comap_eq` to the ideal `pS = p.map (algebraMap R S)` and
 the `S`-module `Nfiber`. -/
-@[stacks 05E0 "(1) quotient comparison"]
-#check
-  (associatedPrimesOfModule.Quotient.image_comap_eq (p.map (algebraMap R S)) :
-    Ideal.comap (Ideal.Quotient.mk (p.map (algebraMap R S))) ''
-        associatedPrimesOfModule Sbar Nfiber =
-      associatedPrimesOfModule S Nfiber)
 
 /- Remark 10.65.6, second equality: for the same fiber module, the textbook associated primes
 over `S ⧸ pS` agree with those over the fiber ring `κ(p) ⊗[R] S` after transporting them back to

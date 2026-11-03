@@ -29,11 +29,4 @@ universe u
 /- Lemma 99.5.10: in Situation 99.5.1, if `S` is locally Noetherian and
 `f : X ⟶ B` is separated, the approximation functor for coherent sheaves is
 an equivalence. -/
-@[stacks 08W9] #check
-  (AlgebraicGeometry.AlgebraicSpace.CohStack.instApproximationIsEquivalence :
-    ∀ {S : Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
-      {X B : AlgebraicGeometry.AlgebraicSpace S} (f : X ⟶ B),
-      [AlgebraicGeometry.AlgebraicSpace.FinitePresentation f] →
-      [AlgebraicGeometry.AlgebraicSpace.Separated f] →
-      (AlgebraicGeometry.GroupoidsOver.approximation
-        (AlgebraicGeometry.AlgebraicSpace.CohStack.toGroupoids f)).IsEquivalence)
+

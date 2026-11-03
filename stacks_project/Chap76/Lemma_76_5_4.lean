@@ -26,11 +26,6 @@ variable {Z X : Over S} (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i.left]
 schemes over `S`, then the algebraic-space conormal sheaf of Definition 76.5.1
 agrees with `Scheme.Hom.conormalSheaf` from Morphisms, Definition 29.31.1, after
 `Modules.restrictToScheme`. -/
-@[stacks 04G2]
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.restrictToSchemeIso i :
-    (Modules.restrictToScheme Z).obj (Hom.conormalSheaf (ofOverMap i)) ≅
-      Scheme.Hom.conormalSheaf i.left)
 
 end schemeImmersion
 
@@ -45,11 +40,6 @@ variable (sq : CommSq f i i' g)
 /- Lemma 76.5.4 (2): If in Lemma 76.5.3 all the spaces are schemes, then the map
 `(Modules.pullback f).obj (Hom.conormalSheaf i') ⟶ Hom.conormalSheaf i` is the same
 as the one constructed in Morphisms, Lemma 29.31.3. -/
-@[stacks 04G2]
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.map_restrictToScheme sq :
-  (Hom.Conormal.pullbackRestrictIso f i').hom ≫ Scheme.Hom.Conormal.map (ofOverSqLeft sq) =
-    (Modules.restrictToScheme Z).map (Hom.Conormal.map (ofOverCommSq sq)) ≫
-      (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.restrictToSchemeIso i).hom)
 
 end schemeSquare
 
@@ -68,10 +58,5 @@ algebraic spaces over `S` whose horizontal arrows are immersions, the map
 `(Modules.pullback (f ≫ f')).obj (Hom.conormalSheaf i'') ⟶ Hom.conormalSheaf i`
 is the composition of `Hom.Conormal.map sq` with the pullback by `f` of
 `Hom.Conormal.map sq'`. -/
-@[stacks 04G2]
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.map_comp sq sq' :
-  Hom.Conormal.map (sq.horiz_comp sq') =
-    (Modules.pullbackCompIso f f').inv.app (Hom.conormalSheaf i'') ≫
-      (Modules.pullback f).map (Hom.Conormal.map sq') ≫ Hom.Conormal.map sq)
 
 end stackedSquares

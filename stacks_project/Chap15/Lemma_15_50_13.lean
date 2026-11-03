@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 15.50.13: a henselian local ring is a filtered colimit of a directed system of
 henselian local G-rings with local transition maps. -/
-@[stacks 0A41]
-#check @HenselianLocalRing.exists_filteredColimit_isGRing
+

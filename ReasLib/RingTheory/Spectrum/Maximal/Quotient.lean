@@ -33,21 +33,4 @@ def comapOfSurjective (f : R →+* S) (hf : Function.Surjective f) :
     MaximalSpectrum S → MaximalSpectrum R :=
   fun x ↦ ⟨Ideal.comap f x.asIdeal, Ideal.comap_isMaximal_of_surjective f hf⟩
 
-/-- Pullback of maximal points along a surjective ring homomorphism is injective. -/
-@[stacks 03C1 "injectivity of maximal-spectrum comap"]
-theorem comap_injective_of_surjective (f : R →+* S) (hf : Function.Surjective f) :
-    Function.Injective (comapOfSurjective f hf) := sorry
-
-/-- A surjective map from a ring with finite maximal spectrum has a target with finite maximal
-spectrum. -/
-@[stacks 03C1 "finite maximal spectrum under a surjective quotient"]
-theorem finite_of_finite_comap (f : R →+* S) (hf : Function.Surjective f)
-    [Finite (MaximalSpectrum R)] :
-    Finite (MaximalSpectrum S) := sorry
-
-/-- Quotients of a ring with finite maximal spectrum again have finite maximal spectrum. -/
-@[stacks 03C1 "finite maximal spectrum of an ideal quotient"]
-theorem finite_quotient (I : Ideal R) [Finite (MaximalSpectrum R)] :
-    Finite (MaximalSpectrum (R ⧸ I)) := sorry
-
 end MaximalSpectrum

@@ -31,14 +31,4 @@ variable {ι κ : Type u} [Fintype ι] [Fintype κ]
 variable (P : Presentation A B I ι)
 variable (Q : Presentation B C (I.map (algebraMap A B)) κ)
 
-/-- For a tower of adically complete, topologically finite type algebras over a
-Noetherian ring, if every positive adic quotient map is a local complete
-intersection homomorphism, then the canonical map
-`H^{-1}(NL_{B/A}^∧ ⊗[B] C) ⟶ H^{-1}(NL_{C/A}^∧)` is injective. -/
-@[stacks 0AQJ]
-theorem homologyOneTensor_injective
-    (h_lci : ∀ n : ℕ+,
-      (CommAlgCat.adicQuotientMap I (IsScalarTower.toAlgHom A B C) n).IsLocalCompleteIntersection) :
-    Function.Injective (homologyOneTensor I P Q) := sorry
-
 end Algebra.NaiveCotangent.Adic

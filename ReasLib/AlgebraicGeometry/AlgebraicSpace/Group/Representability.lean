@@ -31,29 +31,4 @@ open AlgebraicGeometry.AlgebraicSpace
 
 namespace AlgebraicGeometry.GroupAlgebraicSpace
 
-/-- A separated group algebraic space over a field becomes a scheme after base
-change to the algebraic closure of the field. -/
-@[stacks 0B8E, instance]
-theorem isScheme_baseChange_algebraicClosure {k : Type u} [Field k]
-    (G : GroupAlgebraicSpace (ofOver (Over.mk (𝟙 (Spec (CommRingCat.of k))))))
-    [AlgebraicSpace.IsSeparated G.X.left] :
-    AlgebraicSpace.IsScheme
-      (AlgebraicSpace.baseChange (FieldExtension.specMap k (AlgebraicClosure k)) G.X.left) := sorry
-
-/-- A separated group algebraic space locally of finite type over a field is a
-scheme. -/
-@[stacks 0B8F, instance]
-theorem isScheme_of_isSeparated_locallyOfFiniteType {k : Type u} [Field k]
-    (G : GroupAlgebraicSpace (ofOver (Over.mk (𝟙 (Spec (CommRingCat.of k))))))
-    [AlgebraicSpace.IsSeparated G.X.left]
-    [AlgebraicSpace.LocallyOfFiniteType (SchemeRealization.toBase G.X.left)] :
-    AlgebraicSpace.IsScheme G.X.left := sorry
-
-/-- A separated group algebraic space over a field is a scheme. -/
-@[stacks 0B8G, instance]
-theorem isScheme_of_isSeparated {k : Type u} [Field k]
-    (G : GroupAlgebraicSpace (ofOver (Over.mk (𝟙 (Spec (CommRingCat.of k))))))
-    [AlgebraicSpace.IsSeparated G.X.left] :
-    AlgebraicSpace.IsScheme G.X.left := sorry
-
 end AlgebraicGeometry.GroupAlgebraicSpace

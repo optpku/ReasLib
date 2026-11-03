@@ -24,10 +24,4 @@ namespace DenseRange
 
 variable {X : Type u} {Y : Type v} [TopologicalSpace Y] [T2Space Y] {f : X → Y}
 
-/-- A dense map into a Hausdorff space bounds the cardinality of the codomain by the double
-powerset of the domain. -/
-@[stacks 0909 "Hausdorff cardinal bound from a dense map"]
-theorem cardinalMk_le_doublePowerset (h : DenseRange f) :
-    lift.{u} #Y ≤ lift.{v} #(Set (Set X)) := sorry
-
 end DenseRange

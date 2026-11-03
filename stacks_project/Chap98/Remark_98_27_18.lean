@@ -35,29 +35,10 @@ quasi-separated by Remark 76.43.4. Thus if `S` is locally Noetherian with
 G-ring stalks at finite type points, a contraction situation `σ` with `X'`
 and `W` quasi-separated over `S` admits an algebraic space `X` locally of
 finite type over `S` together with a `SolutionFor σ X`. -/
-@[stacks 0GIC] #check
-  (AlgebraicGeometry.AlgebraicSpace.ContractionSituation.exists_solutionFor_of_quasiSeparated :
-    ∀ {S : Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
-      (σ : ContractionSituation S)
-      [QuasiSeparated (toBase σ.X')] [FormalAlgebraicSpace.QuasiSeparated (toBaseW σ)]
-      (hG : ∀ s : S, IsFiniteTypePoint s → IsGRing (S.presheaf.stalk s)),
-    ∃ (X : AlgebraicSpace S) (_ : LocallyOfFiniteType (toBase X)),
-      Nonempty (SolutionFor σ X))
 
 /- Unpacking of `exists_solutionFor_of_quasiSeparated`: there is an algebraic
 space `X` locally of finite type over `S` and a solution `sol : SolutionFor σ X`
 with `Proper sol.f`, `IsIso sol.a`, inverse image of `sol.T` equal to `σ.T'`,
 isomorphism over the open complement of `sol.T`, and
 `sol.mapCompletion ≫ sol.a = σ.g`. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.ContractionSituation.exists_solutionFor_of_quasiSeparated_spec :
-    ∀ {S : Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
-      (σ : ContractionSituation S)
-      [QuasiSeparated (toBase σ.X')] [FormalAlgebraicSpace.QuasiSeparated (toBaseW σ)]
-      (hG : ∀ s : S, IsFiniteTypePoint s → IsGRing (S.presheaf.stalk s)),
-    ∃ (X : AlgebraicSpace S) (_ : LocallyOfFiniteType (toBase X))
-      (sol : SolutionFor σ X),
-      Proper sol.f ∧ IsIso sol.a ∧
-        σ.T' = sol.T.preimage (Points.continuous_map sol.f) ∧
-        IsIsoOverOpen sol.f (AlgebraicSpace.openComplementι X sol.T) ∧
-        sol.mapCompletion ≫ sol.a = σ.g)
+

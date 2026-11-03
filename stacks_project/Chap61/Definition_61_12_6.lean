@@ -25,5 +25,5 @@ finite family of affine weakly étale maps whose images cover the target. -/
 @[stacks 098E] #check
   (AlgebraicGeometry.StandardProetaleCover :
     ∀ (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T], Type (u + 1))
-#check AlgebraicGeometry.StandardProetaleCover.source_spec
+
 #check AlgebraicGeometry.StandardProetaleCover.ofAffineFamily

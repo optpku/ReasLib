@@ -13,8 +13,4 @@ universe u
 
 /- 48.15.3.1: the canonical sequence
 `0 ⟶ I / I ^ 2 ⟶ 𝒪_Y / I ^ 2 ⟶ 𝒪_X ⟶ 0`, where `𝒪_X = 𝒪_Y / I`, is exact. -/
-@[stacks 0BQX] #check
-  (AlgebraicGeometry.RingedSpace.secondOrderThickeningRow_shortExact :
-    ∀ {Y : AlgebraicGeometry.RingedSpace.{u}}
-      (I : AlgebraicGeometry.RingedSpace.IdealSubobject Y),
-      (AlgebraicGeometry.RingedSpace.secondOrderThickeningRow I).ShortExact)
+

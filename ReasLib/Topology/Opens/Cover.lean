@@ -29,23 +29,5 @@ namespace TopologicalSpace.Opens.Cover
 
 variable {X : Type u} [TopologicalSpace X]
 
-/-- Every member of an indexed family whose supremum is `U` is contained in `U`. -/
-theorem le_of_iSup_eq
-    (U : Opens X) {ι : Type v} (𝒰 : ι → Opens X) (h𝒰 : iSup 𝒰 = U) (i : ι) :
-    𝒰 i ≤ U := sorry
-
-/-- An indexed family of opens covering `U`, viewed as a family in `Over U`. -/
-def overFamily
-    (U : Opens X) {ι : Type v} (𝒰 : ι → Opens X) (h𝒰 : iSup 𝒰 = U) :
-    ι → Over U :=
-  fun i ↦ Over.mk (homOfLE (le_of_iSup_eq U 𝒰 h𝒰 i))
-
-/-- The slice family associated with an indexed cover of `U` covers the terminal object of the
-slice site. -/
-theorem coversTop_overFamily
-    (U : Opens X) {ι : Type v} (𝒰 : ι → Opens X) (h𝒰 : iSup 𝒰 = U) :
-    ((Opens.grothendieckTopology X).over U).CoversTop (overFamily U 𝒰 h𝒰) := sorry
-
 end TopologicalSpace.Opens.Cover
-
 

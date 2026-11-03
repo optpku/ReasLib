@@ -27,10 +27,4 @@ universe u v
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
-/-- Lemma 10.164.4, tag `07NG`: regularity descends along a faithfully flat
-ring homomorphism. -/
-@[stacks 07NG]
-theorem isRegularRing {f : R →+* S} (hff : f.FaithfullyFlat) [IsRegularRing S] :
-    IsRegularRing R := sorry
-
 end RingHom.FaithfullyFlat

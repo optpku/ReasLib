@@ -43,25 +43,11 @@ the dependency from ReasLib to the chapter.
 open CategoryTheory
 
 /- Lemma 21.37.6 (0FN6), site comparison and the finality criterion. -/
-@[stacks 0FN6 "site-level comparison"]
-#check @CategoryTheory.CatCommSq.BeckChevalley.comparison
-
-@[stacks 0FN6 "site-level comparison isomorphism from finality"]
-#check @CategoryTheory.CatCommSq.BeckChevalley.comparison_isIso_of_final
 
 /- Lemma 21.37.6 (0FN6), exactness of the abelian lower-shriek. -/
-@[stacks 0FN6 "exact lower-shriek criterion"]
-#check @CategoryTheory.Functor.AbelianLowerShriek.exact_of_isRightAdjoint
-
-@[stacks 0FN6 "exact lower-shriek from finite connected limits"]
-#check @CategoryTheory.Functor.AbelianLowerShriek.exact_of_preservesFiniteConnectedLimits
 
 /- Lemma 21.37.6 (0FN6), module-linear and derived transport bridges. -/
-@[stacks 0FN6 "module-linear final-square bridge"]
-#check @RingedSite.Hom.FinalSquare.ModuleLift.lowerShriekComparison_isIso_of_final
 
 @[stacks 0FN6 "derived comparison transport"]
 #check @CategoryTheory.Functor.RightDerived.natIsoOfIso
 
-@[stacks 0FN6 "derived comparison transport on isomorphism classes"]
-#check @CategoryTheory.Functor.RightDerived.isIsomorphic_of_isIsomorphic

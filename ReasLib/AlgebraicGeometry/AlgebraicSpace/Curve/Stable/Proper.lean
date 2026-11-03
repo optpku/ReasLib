@@ -19,18 +19,11 @@ The canonical structure morphism of stable genus-`g` curves is proper over
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
-open AlgebraicGeometry.AlgebraicSpace.CohStack.Hom renaming Proper → GroupoidProper
+
 open scoped Bicategory
 
 noncomputable section
 
 namespace AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
-
-/-- For `g ≥ 2`, the canonical structure morphism of the stack of stable
-genus-`g` curves to `Spec ℤ` is proper. -/
-instance instProper_stableOfGenus (g : ℕ) [Nat.AtLeastTwo g] :
-    GroupoidProper
-      (CohStack.toIdentitySlice (ofObjectProperty (stableOfGenus g specZ))) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace.Spaces.Curves

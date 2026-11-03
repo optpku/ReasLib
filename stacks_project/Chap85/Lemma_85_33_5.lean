@@ -32,25 +32,4 @@ denote the weak Serre subcategory of cartesian abelian sheaves on `U_étale`. If
 an fppf hypercovering of `X`, then `a⁻¹` defines an equivalence
 `D⁺(X_étale) ≌ D_A⁺(U_étale)` with quasi-inverse `Ra_*`. Here
 `a : Sh(U_étale) ⟶ Sh(X_étale)` is the Section 85.32 spaces-étale augmentation. -/
-@[stacks 0DH9] #check
-  (AlgebraicGeometry.AlgebraicSpace.Simplicial.EtaleDerived.plusCartesianEquivalence :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      {U : SimplicialObject (AlgebraicSpace S)}
-      (a : U ⟶ (Functor.const SimplexCategoryᵒᵖ).obj X) (ha : IsFppfHypercovering a),
-      DerivedCategory.Plus (Sheaf (spacesEtaleTopology X) AddCommGrpCat.{u + 1}) ≌
-        DerivedCategory.Plus.CohomologyIn (EtaleCartesian.IsCartesianAbelian U))
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Simplicial.EtaleDerived.plusCartesianEquivalence_functor :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      {U : SimplicialObject (AlgebraicSpace S)}
-      (a : U ⟶ (Functor.const SimplexCategoryᵒᵖ).obj X) (ha : IsFppfHypercovering a),
-      (EtaleDerived.plusCartesianEquivalence a ha).functor = EtaleDerived.plusCartesianFunctor a)
-
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Simplicial.EtaleDerived.plusCartesianEquivalence_inverse :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      {U : SimplicialObject (AlgebraicSpace S)}
-      (a : U ⟶ (Functor.const SimplexCategoryᵒᵖ).obj X) (ha : IsFppfHypercovering a),
-      (EtaleDerived.plusCartesianEquivalence a ha).inverse = EtaleDerived.plusCartesianInverse a)
 

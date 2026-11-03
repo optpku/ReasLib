@@ -29,12 +29,6 @@ universe u
 namespace AlgebraicGeometry.RingedSpace.ModuleDerived.Tensor
 
 variable {X : RingedSpace.{u}}
-variable [Has X]
-
-/-- The bifunctorial derived tensor is compatible with fixed-right derivation. -/
-@[stacks 06YH "ringed-space fixed-right derived tensor compatibility", instance]
-noncomputable instance rightCompatible (L : ModuleDerived X) :
-    DerivedCategory.DerivedTensor.Bifunctor.Right.Compatible L := sorry
 
 end AlgebraicGeometry.RingedSpace.ModuleDerived.Tensor
 

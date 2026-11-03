@@ -33,21 +33,4 @@ a scheme. -/
 noncomputable def lambda (T : Scheme.{u}) : Cardinal.{u} :=
   ℵ₀ ⊔ ⨆ t : T, #(T.residueField t)
 
-/-- `lambda T` is the supremum of `ℵ₀` and the cardinalities of the residue fields
-of `T`. -/
-theorem lambda_def (T : Scheme.{u}) :
-    lambda T = ℵ₀ ⊔ ⨆ t : T, #(T.residueField t) :=
-  sorry
-
-/-- Countable infinite cardinals are bounded by `lambda T`. -/
-theorem aleph0_le_lambda (T : Scheme.{u}) : ℵ₀ ≤ lambda T := sorry
-
-/-- The cardinality of a residue field is bounded by `lambda T`. -/
-theorem cardinalMk_residueField_le_lambda (T : Scheme.{u}) (t : T) :
-    #(T.residueField t) ≤ lambda T :=
-  sorry
-
-/-- `lambda T` is bounded by the Stacks size of `T`. -/
-theorem lambda_le_size (T : Scheme.{u}) : lambda T ≤ T.size := sorry
-
 end AlgebraicGeometry.Scheme

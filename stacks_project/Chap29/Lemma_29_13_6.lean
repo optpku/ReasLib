@@ -16,7 +16,4 @@ open AlgebraicGeometry
 universe u
 
 /- Lemma 29.13.6: a quasi-compact immersion is a quasi-affine morphism. -/
-@[stacks 02JR] #check
-  (AlgebraicGeometry.IsImmersion.quasiAffineHom_of_quasiCompact :
-    ∀ {X S : Scheme.{u}} {f : X ⟶ S},
-      IsImmersion f → QuasiCompact f → QuasiAffineHom f)
+

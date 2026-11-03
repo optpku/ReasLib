@@ -22,5 +22,4 @@ file retains the textbook entry point.
 
 -- Lemma 10.127.1, tag `0BUF`: finitely presented `R`-algebras over `A`
 -- form a filtered category, and their canonical cocone has colimit `A`.
-@[stacks 0BUF]
-#check @CommAlgCat.Over.FinitePresentation.isFilteredColimit
+

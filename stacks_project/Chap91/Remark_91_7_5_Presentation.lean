@@ -38,10 +38,5 @@ namespace Solution
 
 variable {S X : RingedSpace.{u}} {f : X ⟶ S} {G : X.Modules}
 
-#check (AlgebraicGeometry.RingedSpace.Thickening.Solution.structureMap :
-    (sol : Solution (𝟙 S) f G (zeroKernelMap f G)) →
-      (TopCat.Sheaf.pullback CommRingCat.{u} f.hom.base).obj S.sheaf ⟶
-        inverseImageX' sol)
-
 end Solution
 end AlgebraicGeometry.RingedSpace.Thickening

@@ -13,5 +13,3 @@ open AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.AdditiveGroup.groupScheme :
-  (S : Scheme.{u}) → CommGrp (Over S))

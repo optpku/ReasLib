@@ -76,31 +76,6 @@ theorem meromorphicSectionSheaf_eq_pullback
     X.meromorphicSectionSheaf ℱ =
       (SheafOfModules.pullback.{u} (toMeromorphicFunctionRingSheafMap X)).obj ℱ := rfl
 
-/-- The canonical map from the stalk of an `𝒪_X`-module to the stalk of its
-meromorphic scalar extension. -/
-noncomputable def meromorphicSectionStalkMap
-    (ℱ : ringedSiteModuleCategory (Opens.grothendieckTopology X.toTopCat) X.𝒪)
-    (x : X) :
-    (SheafOfModules.stalkFunctorOfCommRing X.𝒪 x).obj ℱ →
-      (SheafOfModules.stalkFunctorOfCommRing (meromorphicFunctionSheaf X) x).obj
-        (X.meromorphicSectionSheaf ℱ) :=
-  let adjunction :
-      SheafOfModules.ChangeOfRings.extendScalars.{u, u, u, u}
-          (ringSheafMap.{u, u, u} X.toMeromorphicFunctionSheafHom) ⊣
-        restrictionAlong.{u, u, u, u} X.toMeromorphicFunctionSheafHom :=
-    SheafOfModules.ChangeOfRings.extendRestrictAdjunction.{u, u, u, u}
-      (ringSheafMap.{u, u, u} X.toMeromorphicFunctionSheafHom)
-  let comparison :
-      SheafOfModules.pullback (toMeromorphicFunctionRingSheafMap X) ≅
-        SheafOfModules.ChangeOfRings.extendScalars.{u, u, u, u}
-          (ringSheafMap.{u, u, u} X.toMeromorphicFunctionSheafHom) :=
-    SheafOfModules.ChangeOfRings.pullbackIso.{u, u, u, u}
-      (ringSheafMap.{u, u, u} X.toMeromorphicFunctionSheafHom)
-  ((SheafOfModules.stalkFunctorOfCommRing X.𝒪 x).map
-    (adjunction.unit.app ℱ ≫
-      (restrictionAlong.{u, u, u, u} X.toMeromorphicFunctionSheafHom).map
-        (comparison.inv.app ℱ))).hom
-
 set_option maxHeartbeats 800000 in
 /-- A meromorphic section of an `𝒪_X`-module sheaf is a global section of its
 meromorphic-section sheaf. -/

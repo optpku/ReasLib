@@ -52,45 +52,11 @@ noncomputable def underlyingFiberComparison
         ((toSheaf R).obj ((lowerShriek R U).obj G)) :=
   p.sheafFiber.map ((underlyingLowerShriekComparison R U).app G)
 
-/-- The stalkwise underlying lower-shriek comparison is invertible. -/
-@[stacks 0710 "underlying comparison isomorphism", instance]
-theorem underlyingFiberComparison_isIso
-    (p : J.Point.{z})
-    (G : SheafOfModules.{z} (R.over U)) :
-    IsIso (underlyingFiberComparison R U p G) := sorry
-
 variable [LocallySmall.{z} C]
-
-/-- After forgetting module structure, the stalk at `p` of localization
-lower shriek is isomorphic to the coproduct of the stalks at the localized points `p.over x`.
-The coefficient rings of the summands vary with `x`, so the canonical common target is
-`AddCommGrpCat`. -/
-@[stacks 0710]
-theorem underlyingFiber_isomorphic_coproduct
-    (p : J.Point.{z})
-    (G : SheafOfModules.{z} (R.over U)) :
-    IsIsomorphic
-      (((lowerShriek R U) ⋙ toSheaf R ⋙ p.sheafFiber).obj G)
-      (∐ fun x : p.fiber.obj U ↦
-        ((toSheaf (R.over U) ⋙ (p.over x).sheafFiber).obj G)) := sorry
 
 end lowerShriek
 
 namespace directImage
-
-/-- Localization direct image of module sheaves admits no uniform
-coproduct formula over the localized points analogous to localization lower shriek. -/
-@[stacks 0711]
-theorem not_forall_underlyingFiber_isomorphic_coproduct :
-    ¬ ∀ {C : Type u} [Category.{v} C] [HasBinaryProducts C]
-        {J : GrothendieckTopology C} [LocallySmall.{z} C]
-        (R : Sheaf J RingCat.{w}) (U : C)
-        (p : J.Point.{z})
-        (G : SheafOfModules.{z} (R.over U)),
-      IsIsomorphic
-        (((directImage R U) ⋙ toSheaf R ⋙ p.sheafFiber).obj G)
-        (∐ fun x : p.fiber.obj U ↦
-          ((toSheaf (R.over U) ⋙ (p.over x).sheafFiber).obj G)) := sorry
 
 end directImage
 

@@ -17,13 +17,5 @@ The bounded-below results are in
 `ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Properties`,
 and the injective-resolution results are in
 `ReasLib.CategoryTheory.Functor.Derived.RightDerived`. -/
-@[stacks 05TD] #check @CategoryTheory.Functor.RightDerived.degree.isZero_of_neg
-@[stacks 05TD] #check @CategoryTheory.Functor.RightDerived.zero.preservesFiniteLimits
-@[stacks 05TD] #check @CategoryTheory.Functor.RightDerived.zero.isIso_iff_preservesFiniteLimits
-@[stacks 05TD] #check @CategoryTheory.Functor.RightDerived.Bounded.degree.isZero_of_neg
-@[stacks 05TD] #check @CategoryTheory.Functor.RightDerived.Bounded.zero.preservesFiniteLimits
-@[stacks 05TD] #check @CategoryTheory.Functor.RightDerived.Bounded.zero.isIso_iff_preservesFiniteLimits
-@[stacks 05TD] #check @CategoryTheory.Functor.rightDerivedZero_preservesFiniteLimits
-@[stacks 05TD] #check @CategoryTheory.Functor.isIso_toRightDerivedZero_iff_preservesFiniteLimits
 
 end

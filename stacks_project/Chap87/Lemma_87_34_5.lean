@@ -30,7 +30,4 @@ variable {S : Scheme.{u}} {B : Type u} [CommRing B] [TopologicalSpace B]
 
 /- Lemma 87.34.5. The opposite affine étale site of the reduction is equivalent
 to completed étale algebras, with all continuous algebra homomorphisms. -/
-@[stacks 0DEF]
-#check (AlgebraicGeometry.FormalAlgebraicSpace.spfAffineEtaleOppEquiv hB :
-  ∀ (R : FormalAlgebraicSpace.ReductionData (spf B hB).obj),
-    Nonempty ((AlgebraicSpace.affineEtaleSite R.space)ᵒᵖ ≌ CommAlgCat.EtaleCompletion B))
+

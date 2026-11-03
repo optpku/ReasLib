@@ -25,13 +25,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules.Flattening
 
-variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (ℱ : X.Modules)
-variable [ℱ.IsQuasicoherent]
-
-/-- The flattening functor of a quasi-coherent module is an fpqc sheaf on
-schemes over `Y`. -/
-theorem functor_isSheaf_fpqc :
-    Presheaf.IsSheaf (SchemeOver.fpqcTopology Y) (functor f ℱ) :=
-  sorry
+variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) 
 
 end AlgebraicGeometry.AlgebraicSpace.Modules.Flattening

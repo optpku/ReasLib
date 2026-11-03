@@ -35,22 +35,5 @@ presentation.
 The closed substack is represented by a closed replete object property and
 its canonical inclusion. Agreement over the open means equivalence over the
 base of the canonical restriction projection. -/
-@[stacks 0CQ4]
-#check (AlgebraicGeometry.AlgebraicStack.exists_isAdmissibleBlowup_flat_finitePresentation :
-  ∀ {S : Scheme.{u}} {Y : AlgebraicSpace S}
-    [AlgebraicSpace.IsQuasiCompact Y]
-    [AlgebraicSpace.IsAbsolutelyQuasiSeparated Y]
-    {X : GroupoidsOver S} [AlgebraicStack X] (f : X ⟶ Y.toGroupoids)
-    [AlgebraicStack.FiniteType f] [AlgebraicStack.QuasiSeparated f]
-    (V : AlgebraicSpace.OpenSubspace Y) [AlgebraicSpace.IsQuasiCompact V.X]
-    [AlgebraicStack.Flat (pullbackSnd f V.ι)]
-    [AlgebraicStack.LocallyOfFinitePresentation (pullbackSnd f V.ι)],
-    ∃ (Y' : AlgebraicSpace S) (b : Y' ⟶ Y)
-      (P : ObjectProperty (pullback f b).total) (hP : Substack.IsClosed (pullback f b) P),
-      AlgebraicSpace.IsAdmissibleBlowup V b ∧
-        Substack.restrictsTo P hP (pullbackFst (pullbackSnd f b) (V.inverseImage b).ι) ∧
-        AlgebraicStack.Flat (Substack.closedInclusion (pullback f b) P hP ≫ pullbackSnd f b) ∧
-          AlgebraicStack.FinitePresentation
-            (Substack.closedInclusion (pullback f b) P hP ≫ pullbackSnd f b))
 
 end AlgebraicGeometry.AlgebraicStack

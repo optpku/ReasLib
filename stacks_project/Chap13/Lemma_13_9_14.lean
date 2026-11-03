@@ -21,9 +21,4 @@ split-monomorphic factorization specialization.
 
 namespace CochainComplex
 
-@[stacks 014L]
-#check @DegreewiseSplit.MappingCone.triangleIso
-@[stacks 014L]
-#check @DegreewiseSplit.MappingCone.SplitMono.triangleIso
-
 end CochainComplex

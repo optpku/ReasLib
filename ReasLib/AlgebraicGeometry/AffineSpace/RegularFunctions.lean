@@ -206,12 +206,6 @@ def affineLinePoint (x : k) : Fin 1 → k := fun _ ↦ x
 theorem affineLinePoint_apply (x : k) (i : Fin 1) : affineLinePoint x i = x :=
   rfl
 
-/-- Over an algebraically closed field, every regular function on affine space is polynomial. -/
-theorem isPolynomial_of_isRegular_univ {k : Type u} [Field k] [IsAlgClosed k]
-    {n : ℕ} (φ : ∀ (x : (Set.univ : Set (Fin n → k))), k) (hφ : IsRegular φ) :
-    IsPolynomial φ :=
-  sorry
-
 /-- Every function on a locally closed affine subset over a finite field is regular. -/
 theorem isRegular_of_finite {k : Type u} [Field k] [Finite k] {n : ℕ}
     {Z : Set (Fin n → k)} (hZ : IsZariskiLocallyClosed Z) (φ : Z → k) :

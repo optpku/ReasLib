@@ -32,27 +32,6 @@ variable [HasWeakSheafify J AddCommGrpCat.{w}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable {𝒪 : Sheaf J CommRingCat.{w}}
 
-/-- The underlying complex of a transported differential graded algebra is the target complex. -/
-@[simp]
-theorem transport_toComplex (A : DifferentialGradedAlgebra (𝒪 := 𝒪))
-    (K : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ)
-    (e : A.toComplex ≅ K) : (transport A K e).toComplex = K := rfl
-
-/-- The unit of a transported differential graded algebra is the image of its original unit. -/
-@[simp]
-theorem transport_one (A : DifferentialGradedAlgebra (𝒪 := 𝒪))
-    (K : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ)
-    (e : A.toComplex ≅ K) : (transport A K e).one = A.one ≫ e.hom.f 0 := rfl
-
-/-- Transported homogeneous multiplication is conjugation by the components of the complex
-isomorphism. -/
-@[simp]
-theorem transport_mul (A : DifferentialGradedAlgebra (𝒪 := 𝒪))
-    (K : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ)
-    (e : A.toComplex ≅ K) (n m : ℤ) :
-    (transport A K e).mul n m =
-      (e.inv.f n ⊗ₘ e.inv.f m) ≫ A.mul n m ≫ e.hom.f (n + m) := rfl
-
 end SheafOfModules.RingedSite.DifferentialGradedAlgebra
 
 end

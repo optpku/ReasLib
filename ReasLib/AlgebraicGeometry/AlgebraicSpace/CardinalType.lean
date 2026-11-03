@@ -43,14 +43,6 @@ theorem coveredByCardinalAffines_iff {S : Scheme.{u}} (X : AlgebraicSpace S)
       ∃ 𝒰 : AffineEtaleCover.{u, u} X, Cardinal.mk 𝒰.I ≤ κ :=
   Iff.rfl
 
-/-- An affine algebraic space is covered by at most `κ` affine schemes étale
-over it whenever `ℵ₀ ≤ κ`. -/
-theorem coveredByCardinalAffines_of_isAffine {S : Scheme.{u}}
-    {X : AlgebraicSpace S} {κ : Cardinal.{u}} [IsAffine X]
-    (hκ : Cardinal.aleph0 ≤ κ) :
-    CoveredByCardinalAffines X κ :=
-  sorry
-
 /-- An algebraic space is covered by countably many affine schemes étale over
 it. -/
 def CoveredByCountablyManyAffines {S : Scheme.{u}} (X : AlgebraicSpace S) :
@@ -64,19 +56,6 @@ theorem coveredByCountablyManyAffines_iff {S : Scheme.{u}}
     CoveredByCountablyManyAffines X ↔
       ∃ 𝒰 : AffineEtaleCover.{u, u} X, Countable 𝒰.I :=
   Iff.rfl
-
-/-- An affine algebraic space is covered by countably many affines. -/
-theorem coveredByCountablyManyAffines_of_isAffine {S : Scheme.{u}}
-    {X : AlgebraicSpace S} [IsAffine X] : CoveredByCountablyManyAffines X :=
-  sorry
-
-/-- An affine étale cover of cardinality at most `ℵ₀` is a countable affine
-étale cover. -/
-theorem coveredByCountablyManyAffines_of_cardinal {S : Scheme.{u}}
-    {X : AlgebraicSpace S} {κ : Cardinal.{u}}
-    (h : CoveredByCardinalAffines X κ) (hκ : κ ≤ Cardinal.aleph0) :
-    CoveredByCountablyManyAffines X :=
-  sorry
 
 /-- The inverse image in `X` of an open of `U` along `f : X ⟶ ofOver U`. -/
 def inverseImageAlongOpen {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S}
@@ -116,19 +95,6 @@ theorem spec_of_affineOpen {S : Scheme.{u}} {X : AlgebraicSpace S}
     {W : U.left.Opens} (hW : IsAffineOpen W) :
     CoveredByCountablyManyAffines (inverseImageAlongOpen f W) :=
   of_affineOpen hW
-
-/-- The identity of `ofOver U` is locally of finite type with countable affine
-inverse images. -/
-instance id {S : Scheme.{u}} {U : Over S} :
-    CountablyAffineLocallyOfFiniteType (𝟙 (ofOver U)) :=
-  sorry
-
-/-- A finite type morphism `X ⟶ ofOver U` satisfies the countable affine
-locally finite type cut. -/
-instance of_finiteType {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S}
-    (f : X ⟶ ofOver U) [FiniteType f] :
-    CountablyAffineLocallyOfFiniteType f :=
-  sorry
 
 end CountablyAffineLocallyOfFiniteType
 
@@ -194,11 +160,6 @@ theorem spec_of_affine {κ : Cardinal.{u}} {S : Scheme.{u}}
     [AlgebraicGeometry.IsAffine Z.left] (g : ofOver Z ⟶ Y) :
     CoveredByCardinalAffines (pullbackAlongScheme f g) κ :=
   of_affine g
-
-/-- The identity morphism is of `κ`-type whenever `ℵ₀ ≤ κ`. -/
-instance id {κ : Cardinal.{u}} {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [hκ : Fact (Cardinal.aleph0 ≤ κ)] : OfCardinalType κ (𝟙 X) :=
-  sorry
 
 end OfCardinalType
 

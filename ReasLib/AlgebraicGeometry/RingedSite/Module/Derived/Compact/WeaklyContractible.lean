@@ -28,23 +28,7 @@ universe u v w
 
 namespace RingedSite.Hom.ModuleDerived.LocalizedGenerator
 
-variable {X : RingedSite.{u, v, w}} [UnivLE.{max u v, w}]
-variable [IsGrothendieckAbelian.{w} (RingedSite.ModuleCat.{w} X)]
-variable [HasWeakSheafify X.siteTopology AddCommGrpCat.{w}]
-variable [HasSheafify X.siteTopology AddCommGrpCat.{w}]
-variable [X.siteTopology.WEqualsLocallyBijective AddCommGrpCat.{w}]
-variable [HasExt (Sheaf X.siteTopology AddCommGrpCat.{w})]
-
-/-- Lemma 21.52.6 (094E): a quasi-compact weakly contractible object has a compact degree-zero
-localized generator. -/
-@[stacks 094E]
-theorem isCompactObject_of_quasiCompact_weaklyContractible
-    (U : X) (hUqc : X.siteTopology.QuasiCompactObject U)
-    [X.siteTopology.IsWeaklyContractible U]
-    [(SheafOfModules.Localization.restriction X.structureSheaf U :
-      RingedSite.ModuleCat.{w} X ⥤
-        SheafOfModules.{w} (X.structureSheaf.over U)).IsRightAdjoint] :
-    IsCompactObject (localizedGenerator X U) := sorry
+variable  [UnivLE.{max u v, w}]
 
 end RingedSite.Hom.ModuleDerived.LocalizedGenerator
 

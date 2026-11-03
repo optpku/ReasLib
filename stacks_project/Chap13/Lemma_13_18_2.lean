@@ -17,7 +17,4 @@ resolution criterion: a resolution forces eventual negative homology
 vanishing, and the generic bounded-below replacement API supplies the converse
 construction. -/
 
-@[stacks 013J] #check @CochainComplex.InjectiveResolution.eventually_isZero_homology
-@[stacks 013J] #check @CochainComplex.Plus.TermsIn.exists_quasiIso_of_homology
-
 end

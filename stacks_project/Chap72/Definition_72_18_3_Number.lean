@@ -31,20 +31,7 @@ attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHas
 
 variable {k : Type u} [Field k]
 variable {X Z : AlgebraicSpace (Spec (CommRingCat.of k))}
-variable (i : Z ⟶ X) [IsClosedImmersion i] [Proper (SchemeRealization.toBase X)]
+variable (i : Z ⟶ X) [IsClosedImmersion i] 
 variable [IsLocallyNoetherian X] [IsLocallyNoetherian Z] {d : ℕ}
-variable (hZdim : dimension Z = d)
-variable [Abelian X.Modules] [Abelian Z.Modules]
-variable [Abelian (ofOver (Over.mk (𝟙 (Spec (CommRingCat.of k))))).Modules]
-variable [HasInjectiveResolutions X.Modules] [HasInjectiveResolutions Z.Modules]
-variable (L : Fin d → X.Modules) [∀ j : Fin d, isInvertibleObject (L j)]
-variable (L0 : X.Modules) [isInvertibleObject L0]
-
-#check (number i hZdim L : ℚ)
-#check (existsUniqueNumericalPolynomial i hZdim L :
-  ∃! P : MvPolynomial (Fin d) ℚ,
-    MvPolynomial.totalDegree P ≤ d ∧ ∀ n : Fin d → ℤ,
-      MvPolynomial.eval (fun j : Fin d ↦ (n j : ℚ)) P = (eulerCharacteristic i L n : ℚ))
-#check (selfNumber i hZdim L0 : ℚ)
 
 end AlgebraicGeometry.AlgebraicSpace.Modules.Intersection

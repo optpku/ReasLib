@@ -24,7 +24,4 @@ over `S`. Then there is a canonical exact sequence
 where the maps are `Hom.Conormal.Transitivity.baseChange` and
 `Hom.Conormal.Transitivity.projection` coming from `Hom.Conormal.map` (Lemma 76.5.3)
 and `i : Z ⟶ Y` is the first morphism. -/
-@[stacks 06BD] #check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.Transitivity.exact_and_epi i j :
-    (Hom.Conormal.Transitivity.complex i j).Exact ∧
-      Epi (Hom.Conormal.Transitivity.projection i j))
+

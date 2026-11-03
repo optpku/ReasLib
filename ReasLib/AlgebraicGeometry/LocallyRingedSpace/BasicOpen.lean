@@ -30,20 +30,4 @@ namespace AlgebraicGeometry.LocallyRingedSpace
 
 variable {X : LocallyRingedSpace.{u}}
 
-/-- A point of an open set lies in the basic open of a section exactly when its germ avoids the
-maximal ideal of the local stalk ring. -/
-@[stacks 01HZ]
-theorem mem_basicOpen_iff_notMem_maximalIdeal
-    {U : Opens X} (f : X.presheaf.obj (op U)) (x : U) :
-    (x : X) ∈ X.toRingedSpace.basicOpen f ↔
-      X.presheaf.germ U (x : X) x.2 f ∉
-        IsLocalRing.maximalIdeal (X.presheaf.stalk (x : X)) := sorry
-
-/-- The global-section specialization of `mem_basicOpen_iff_notMem_maximalIdeal`. -/
-@[stacks 01HZ "global-section basic-open membership"]
-theorem mem_basicOpen_top_iff_notMem_maximalIdeal
-    (f : X.presheaf.obj (op ⊤)) (x : X) :
-    x ∈ X.toRingedSpace.basicOpen f ↔
-      X.presheaf.Γgerm x f ∉ IsLocalRing.maximalIdeal (X.presheaf.stalk x) := sorry
-
 end AlgebraicGeometry.LocallyRingedSpace

@@ -19,10 +19,5 @@ namespace Polynomial
 localizations of `A[X]` at `(m, X)` and `(m, X - 1)` are isomorphic.
 These are `Polynomial.evaluationIdeal m 0` and `Polynomial.evaluationIdeal m 1`,
 so the exercise is the case `a = 0` and `b = 1` of the following theorem. -/
-@[stacks 02CG]
-#check (Polynomial.nonempty_localizationAt_evaluationIdeal :
-  ∀ {A : Type u} [CommRing A] (m : Ideal A) (a b : A) [m.IsMaximal],
-    Nonempty (Localization.AtPrime (Polynomial.evaluationIdeal m a) ≃+*
-      Localization.AtPrime (Polynomial.evaluationIdeal m b)))
 
 end Polynomial

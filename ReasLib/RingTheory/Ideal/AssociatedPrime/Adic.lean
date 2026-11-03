@@ -24,10 +24,4 @@ variable {N : Type w} [AddCommGroup N] [Module S N] [Module R N]
 variable [IsScalarTower R S N]
 variable {M : Type x} [AddCommGroup M] [Module R M]
 
-/-- If `N` is `I`-adically complete, then every exact associated prime of `N ⊗[R] M`
-remains proper after adding the extension of `I` to `S`. -/
-theorem add_map_ne_top (I : Ideal R) [IsAdicComplete I N] {q : Ideal S}
-    (hq : q ∈ associatedPrimesOfModule S (N ⊗[R] M)) :
-    q + I.map (algebraMap R S) ≠ ⊤ := sorry
-
 end associatedPrimesOfModule.Adic

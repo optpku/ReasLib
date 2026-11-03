@@ -23,9 +23,7 @@ the ring-level power-generation formulation where it is useful.
 
 /- Lemma 10.46.6 (Tag 0BR9): field generation by prime-power/scalar-image elements is
 equivalent to triviality or purely inseparable characteristic-`p` extension. -/
-@[stacks 0BR9]
-#check @FieldExtension.PowerGeneration.iff_surjective_or_charP_isPurelyInseparable
 
 #check @FieldExtension.PowerGeneration.IsGenerated
-#check @FieldExtension.PowerGeneration.isGenerated_iff_ringHom
+
 #check @RingHom.PowerGeneration.IsGenerated

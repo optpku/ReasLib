@@ -29,35 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-#check (AlgebraicGeometry.AlgebraicStack.LocallyOfFiniteType :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y], (X ⟶ Y) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.locallyOfFiniteType_iff :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y),
-    LocallyOfFiniteType f ↔
-      ∃ (U V : AlgebraicSpace S) (a : U.toGroupoids ⟶ X) (b : V.toGroupoids ⟶ Y)
-        (h : U ⟶ V),
-        IsSmoothSurjectivePresentation f a b h ∧
-          AlgebraicSpace.LocallyOfFiniteType h)
-
-#check (AlgebraicGeometry.AlgebraicStack.LocallyOfFiniteType.id :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X],
-    LocallyOfFiniteType (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicStack.LocallyOfFiniteType.spec :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [LocallyOfFiniteType f],
-    ∃ (U V : AlgebraicSpace S) (a : U.toGroupoids ⟶ X) (b : V.toGroupoids ⟶ Y)
-      (h : U ⟶ V),
-      IsSmoothSurjectivePresentation f a b h ∧
-        AlgebraicSpace.LocallyOfFiniteType h)
-
-#check (AlgebraicGeometry.AlgebraicStack.LocallyOfFiniteType.of_toGroupoids :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [AlgebraicSpace.LocallyOfFiniteType f],
-    LocallyOfFiniteType (AlgebraicSpace.toGroupoids.map f))
-
 end AlgebraicGeometry.AlgebraicStack

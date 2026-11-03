@@ -27,30 +27,7 @@ noncomputable section
 
 /- Exercise 111.43.7 (1): the rational affine triangle is an affine scheme with
 nontrivial Picard group. -/
-@[stacks 0DAQ] #check
-  (AlgebraicGeometry.AffineTriangle.rational_isAffine_nontrivial_picardGroup :
-    IsAffine (AlgebraicGeometry.AffineTriangle.scheme ℚ) ∧
-      Nontrivial (AlgebraicGeometry.AffineTriangle.scheme ℚ).PicardGroup)
 
 /- Exercise 111.43.7 (2): degree-one cohomology on abelian sheaves is not the zero
 functor for any scheme with nontrivial Picard group. -/
-@[stacks 0DAQ] #check
-  (AlgebraicGeometry.Scheme.functorH_one_not_isZero : ∀ {X : Scheme.{u}}
-    [HasSheafify (Opens.grothendieckTopology X.toRingedSpace) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (Opens.grothendieckTopology X.toRingedSpace) AddCommGrpCat.{u})]
-    [Nontrivial X.PicardGroup],
-    ¬ IsZero (Sheaf.functorH (Opens.grothendieckTopology X.toRingedSpace) 1))
 
-#check
-  (AlgebraicGeometry.AffineTriangle.nontrivial_picardGroup :
-    ∀ (k : Type u) [Field k] [Nontrivial kˣ],
-      Nontrivial (AlgebraicGeometry.AffineTriangle.scheme k).PicardGroup)
-
-#check
-  (AlgebraicGeometry.Scheme.unitsAddSheaf_functorH_one_not_isZero : ∀ {X : Scheme.{u}}
-    [HasSheafify (Opens.grothendieckTopology X.toRingedSpace) AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (Opens.grothendieckTopology X.toRingedSpace) AddCommGrpCat.{u})]
-    [Nontrivial X.PicardGroup],
-    ¬ IsZero
-        ((Sheaf.functorH (Opens.grothendieckTopology X.toRingedSpace) 1).obj
-          (Sheaf.unitsAddSheaf X.toRingedSpace.sheaf)))

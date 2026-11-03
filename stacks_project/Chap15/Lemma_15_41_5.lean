@@ -18,4 +18,4 @@ The canonical theorem is owned by the reusable `RingHom.IndSmooth` API.
 @[expose] public section
 
 /- Lemma 15.41.5: an ind-smooth ring map with Noetherian fibers is regular. -/
-@[stacks 07EP] #check @RingHom.IndSmooth.regular_of_noetherianFibers
+

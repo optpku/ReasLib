@@ -51,47 +51,4 @@ noncomputable section
 universe u
 
 /- Remark 62.8.8: representability of effective relative cycles and its obstructions. -/
-@[stacks 0H5Y] #check (AlgebraicGeometry.RelativeCycle.effectiveFunctor_not_isRepresentable :
-  ∃ (X S : Scheme.{u}) (f : X ⟶ S) (_ : IsLocallyNoetherian S)
-      (_ : LocallyOfFiniteType f) (r : ℕ),
-      ¬ (effectiveFunctor f r).IsRepresentable)
 
-#check (AlgebraicGeometry.RelativeCycle.effectiveFunctorSeminormal_isRepresentable :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f]
-    [S.Over (Spec (CommRingCat.of (ULift.{u} ℚ)))] [Scheme.Nagata S] [Projective f]
-    (r : ℕ),
-    (effectiveFunctorSeminormal f r).IsRepresentable)
-
-#check (AlgebraicGeometry.RelativeCycle.exists_isRepresentable_hSheafification_iso :
-  ∀ {X S : Scheme.{u}}
-    (f : X ⟶ S) [IsLocallyNoetherian S] [LocallyOfFiniteType f] [Projective f]
-    (r : ℕ),
-    ∃ (G H : (LocallyOfFiniteTypeOver S)ᵒᵖ ⥤ Type u)
-      (η : effectiveFunctor f r ⟶ H) (θ : G ⟶ H),
-        G.IsRepresentable ∧
-          Presheaf.IsSheafification (locallyOfFiniteTypeOverHTopology S) η ∧
-          Presheaf.IsSheafification (locallyOfFiniteTypeOverHTopology S) θ)
-
-#check (AlgebraicGeometry.Scheme.weaklyNormal_iff_section_of_birational_universalHomeomorphism :
-  ∀ (T : Scheme.{u}) [IsLocallyNoetherian T] [IsReduced T],
-    Scheme.WeaklyNormal T ↔
-      ∀ {T' : Scheme.{u}} (g : T' ⟶ T) [UniversalHomeomorphism g] [IsBirational g],
-        ∃ s : T ⟶ T', s ≫ g = 𝟙 T)
-
-#check (AlgebraicGeometry.AffinePlaneDegreeTwo.not_exists_descentCycle_of_char_two :
-  ∀ (k : Type u) [Field k] [CharP k 2],
-    ¬ ∃ β : RelativeCycle.effective
-          (pullback.snd (planeHom k) (symmetricSquareToBase k)) 0,
-        (RelativeCycle.effectiveMapOfIsoOver (descentIso k).hom
-            (descentIso_hom_over k) 0
-            (RelativeCycle.effectiveBaseChange
-              (pullback.snd (planeHom k) (symmetricSquareToBase k))
-              (toSymmetricSquare k) 0 β) :
-            (totalOnSquareHom k).FiberCycleFamily 0) =
-          canonicalPairCycle k)
-
-#check (AlgebraicGeometry.AffinePlaneDegreeTwo.effectiveFunctorWeaklyNormal_not_isRepresentable :
-  ∀ (k : Type u) [Field k]
-    [CharP k 2],
-    ¬ (RelativeCycle.effectiveFunctorWeaklyNormal (planeHom k) 0).IsRepresentable)

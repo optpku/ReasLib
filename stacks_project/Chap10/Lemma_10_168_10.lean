@@ -21,8 +21,6 @@ import StacksCheckRecall
 `RingHom.FaithfullyFlat.exists_quasiFiniteRefinement`; it is stated for an
 arbitrary faithfully flat finitely presented commutative ring map, while this
 chapter leaf supplies the source label. -/
-@[stacks 034Z]
-#check @RingHom.FaithfullyFlat.exists_quasiFiniteRefinement
 
 @[stacks 034Z "explicit quasi-finite refinement constructor"]
 #check @RingHom.QuasiFiniteRefinement.of

@@ -32,16 +32,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Hilbert
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- The diagonal of `hilbert f` over `B` is a closed immersion when `f` is
-separated and of finite presentation. -/
-theorem isClosedImmersion_diagonal (f : X ⟶ B) [FinitePresentation f]
-    [Separated f] :
-    SchemeOver.IsClosedImmersion (Limits.diag (hilbert f)) := sorry
-
-/-- The diagonal of `hilbert f` over `B` is of finite presentation when `f` is
-separated and of finite presentation. -/
-theorem finitePresentation_diagonal (f : X ⟶ B) [FinitePresentation f]
-    [Separated f] :
-    SchemeOver.IsFinitePresentation (Limits.diag (hilbert f)) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Hilbert

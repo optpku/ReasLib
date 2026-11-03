@@ -24,10 +24,4 @@ universe u
 locally quasi-coherent sheaves with the flat base change property on `X`, then
 the canonical map `∐ shiftSingle F ⟶ ∏ᶜ shiftSingle F` is an isomorphism in
 `D(𝒪_X)`. -/
-@[stacks 08IZ]
-#check (AlgebraicGeometry.AlgebraicStack.shiftSingle_coproductToProduct_isIso :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    (F : ℕ → fppfModules X) (hF : ∀ n, FppfModules.lqcohFbc X (F n))
-    [HasCoproduct (shiftSingle F)] [HasProduct (shiftSingle F)],
-    IsIso (coproductToProduct (shiftSingle F)))
 

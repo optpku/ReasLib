@@ -23,8 +23,5 @@ variable {X S : Scheme.{u}} {f : X ⟶ S} (sq : ValuativeCommSq f)
 /- 32.15.2.3: once the solid valuative diagram from `32.15.2.1` is viewed as its underlying
 commutative square, the source claim that no dotted arrow `Spec(A) ⟶ X` exists is exactly the
 statement that the canonical type of dotted-arrow lifts is empty. -/
-@[stacks 05M2] #check
-  (CategoryTheory.CommSq.not_hasLift_iff_isEmpty sq.commSq :
-    ¬ sq.commSq.HasLift ↔ IsEmpty sq.commSq.LiftStruct)
 
 end

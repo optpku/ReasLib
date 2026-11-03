@@ -32,17 +32,4 @@ namespace DerivedCategory
 
 variable {R : Type u} [Ring R]
 
-/-- Proposition 15.79.3 (07LT): an object of `D(R)` is perfect if and only if it is compact. -/
-@[stacks 07LT "perfect complexes are compact"]
-theorem isPerfect_iff_isCompactObject (K : DerivedCategory (ModuleCat R)) :
-    K.IsPerfect ↔ IsCompactObject K := sorry
-
-/-- A perfect object of `D(R)` is compact. -/
-theorem IsPerfect.isCompactObject {K : DerivedCategory (ModuleCat R)}
-    (hK : K.IsPerfect) : IsCompactObject K := sorry
-
-/-- A compact object of `D(R)` is perfect. -/
-theorem isPerfect_of_isCompactObject {K : DerivedCategory (ModuleCat R)}
-    (hK : IsCompactObject K) : K.IsPerfect := sorry
-
 end DerivedCategory

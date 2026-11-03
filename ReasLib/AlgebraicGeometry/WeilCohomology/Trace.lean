@@ -28,7 +28,6 @@ open scoped TensorProduct DirectSum
 
 namespace WeilCohomology
 
-
 namespace Tate
 
 /-- The external Tate line F(n), formed from tensor powers of L or its dual. -/
@@ -296,16 +295,6 @@ noncomputable def tensorProductTrace
     (traceM : M →ₗ[F] F) (traceN : N →ₗ[F] F) : P →ₗ[F] F :=
   (TensorProduct.lift ((LinearMap.mul F F).compl₁₂ traceM traceN)).comp
     (LinearEquiv.ofBijective kunnethMap h_kunneth).symm.toLinearMap
-
-/-- The tensor-product trace evaluates on an exterior product as the product of traces. -/
-theorem tensorProductTrace_kunnethMap_tmul
-    {F : Type u} [Field F] {M : Type v} {N : Type w} {P : Type max v w}
-    [AddCommGroup M] [Module F M] [AddCommGroup N] [Module F N]
-    [AddCommGroup P] [Module F P]
-    (kunnethMap : M ⊗[F] N →ₗ[F] P) (h_kunneth : Function.Bijective kunnethMap)
-    (traceM : M →ₗ[F] F) (traceN : N →ₗ[F] F) (x : M) (y : N) :
-    tensorProductTrace kunnethMap h_kunneth traceM traceN (kunnethMap (x ⊗ₜ[F] y)) =
-      traceM x * traceN y := sorry
 
 /-- Contract the right tensor factor against a linear functional. -/
 noncomputable def contractRight

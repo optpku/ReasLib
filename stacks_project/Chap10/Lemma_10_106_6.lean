@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.106.6: over a regular local ring, every maximal Cohen--Macaulay module
 is free. -/
-@[stacks 00NT]
-#check @Module.MaximalCohenMacaulay.free_of_isRegularLocalRing
+

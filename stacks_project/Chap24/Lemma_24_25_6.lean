@@ -36,14 +36,10 @@ variable [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
 variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪 : Sheaf J CommRingCat.{max u v}}
-variable (𝒜 : DGA(𝒪))
 
 /- Lemma 24.25.6 (tag 0FST): a set-sized family of acyclic DG `𝒜`-modules detects every
 nonzero acyclic DG `𝒜`-module by a monomorphism from one family member. -/
-@[stacks 0FST] #check Module.KInjective.AcyclicTestFamily 𝒜
-#check Module.KInjective.AcyclicTestFamily.nonempty 𝒜
 
 end
-
 
 end SheafOfModules.RingedSite.DifferentialGradedModule

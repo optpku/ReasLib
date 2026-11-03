@@ -34,21 +34,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace DerivedQCoh
 
-/-- If `X` is a quasi-compact and quasi-separated algebraic space over a scheme `S`,
-then `D_QCoh(𝒪_X)` has a perfect weak generator. -/
-theorem exists_isPerfect_isWeakGenerator {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X] :
-    ∃ P : DerivedQCoh X, ModuleDerived.IsPerfect P.obj ∧ IsWeakGenerator P := sorry
-
-/-- A perfect weak generator of the derived category of modules with quasi-coherent
-cohomology on a quasi-compact and quasi-separated algebraic space classically generates
-its compact objects. -/
-theorem isClassicalGeneratorOfCompacts {S : Scheme.{u}} {X : AlgebraicSpace S}
-    [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X] (G : DerivedQCoh X)
-    (hG_perfect : ModuleDerived.IsPerfect G.obj)
-    (hG_generator : IsWeakGenerator G) :
-    IsClassicalGeneratorOfCompacts G := sorry
-
 end DerivedQCoh
 
 end AlgebraicGeometry.AlgebraicSpace

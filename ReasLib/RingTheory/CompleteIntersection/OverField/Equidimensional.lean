@@ -26,9 +26,4 @@ namespace IsGlobalCompleteIntersection
 variable {k : Type u} [Field k]
 variable {S : Type v} [CommRing S] [Algebra k S]
 
-/-- The prime spectrum of a global complete-intersection algebra over a field is
-equidimensional. -/
-theorem equidimensionalSpace (hS : IsGlobalCompleteIntersection k S) :
-    TopologicalSpace.EquidimensionalSpace (PrimeSpectrum S) := sorry
-
 end IsGlobalCompleteIntersection

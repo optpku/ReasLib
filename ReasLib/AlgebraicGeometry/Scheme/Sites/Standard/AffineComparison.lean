@@ -26,16 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.StandardTopology.Affine
 
-/-- The inclusion of the affine standard site in the big `τ`-site is special
-cocontinuous. -/
-instance inclusionIsSpecialCocontinuous (τ : StandardTopology) (S : Scheme.{u}) :
-    (Scheme.AffineOver.forget S).IsSpecialCocontinuous
-      (topology τ S) (τ.overTopology S) := sorry
-
-/-- Direct image along the affine inclusion is an equivalence on sheaves of types. -/
-noncomputable instance directImageIsEquivalence
-    (τ : StandardTopology) (S : Scheme.{u}) :
-    ((Scheme.AffineOver.forget S).sheafPushforwardCocontinuous (Type (u + 1))
-      (topology τ S) (τ.overTopology S)).IsEquivalence := sorry
-
 end AlgebraicGeometry.StandardTopology.Affine

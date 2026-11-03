@@ -32,17 +32,4 @@ namespace AlgebraicGeometry.Scheme.OpenComplement
 
 variable {X : Scheme.{u}} [IsIntegral X] [X.IsSeparated]
 
-/-- On an integral separated scheme, a nonempty affine open with finite complement and
-one-dimensional Noetherian stalks along the complement is the nonvanishing open of a global
-section of a globally generated invertible module. -/
-@[stacks 09NB]
-theorem exists_globallyGenerated_invertibleModule_sectionNonvanishingOpen
-    (U : X.Opens) (hU_affine : IsAffineOpen U) (hU_nonempty : Nonempty U)
-    (hFinite : Set.Finite {x : X | x ∉ (U : Set X)})
-    (hNoeth : ∀ x : X, x ∉ (U : Set X) → IsNoetherianRing (X.presheaf.stalk x))
-    (hDim : ∀ x : X, x ∉ (U : Set X) → ringKrullDim (X.presheaf.stalk x) = 1) :
-    ∃ (L : X.Modules) (hL : Modules.Invertible L),
-      SheafOfModules.IsGloballyGenerated L ∧
-        ∃ s : Γ(L, ⊤), U = hL.sectionNonvanishingOpen s := sorry
-
 end AlgebraicGeometry.Scheme.OpenComplement

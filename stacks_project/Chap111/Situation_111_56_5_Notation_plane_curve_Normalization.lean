@@ -31,5 +31,3 @@ variable {k : Type u} [Field k] [IsAlgClosed k] (d : ℕ)
 #check (AlgebraicGeometry.ProjectiveSpace.PlaneCurve.toVanishing d F hF :
   (abstractCurve d F hF).left ⟶ ProjectiveSpace.Hypersurface.scheme 2 d F hF)
 
-#check (AlgebraicGeometry.ProjectiveSpace.PlaneCurve.canonicalDivisor_spec d F hF :
-  IsZerosPolesDivisor d F hF (canonicalDivisor d F hF))

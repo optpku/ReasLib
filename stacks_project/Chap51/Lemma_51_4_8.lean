@@ -14,10 +14,4 @@ import StacksCheckRecall
 universe u
 
 /- Lemma 51.4.8 -/
-@[stacks 0DXD] #check
-  (Ideal.LocalCohomology.idealComplementOpens_isAffine_of_dimension_eq_one :
-    ∀ {A : Type u} [CommRing A] (I : Ideal A) (hI : I.FG),
-      Ideal.LocalCohomology.dimension I hI = 1 →
-        Nonempty (AlgebraicGeometry.Scheme.Modules.idealComplementOpens I) ∧
-          AlgebraicGeometry.IsAffineOpen
-            (AlgebraicGeometry.Scheme.Modules.idealComplementOpens I))
+

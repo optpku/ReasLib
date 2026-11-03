@@ -29,15 +29,4 @@ universe u v w
 
 namespace Algebra.H1Cotangent
 
-/-- Lemma 15.34.2 (1), tag `07E2`: for a tower of
-fields `K → L → M`, the left edge
-`M ⊗[L] H1Cotangent K L ⟶ H1Cotangent K M` of the Jacobi-Zariski
-sequence is injective. -/
-@[stacks 07E2 "(1)"]
-theorem liftBaseChange_map_injective
-    {K : Type u} {L : Type v} {M : Type w}
-    [Field K] [Field L] [Field M]
-    [Algebra K L] [Algebra K M] [Algebra L M] [IsScalarTower K L M] :
-    Function.Injective (LinearMap.liftBaseChange M (map K K L M)) := sorry
-
 end Algebra.H1Cotangent

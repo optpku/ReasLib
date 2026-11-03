@@ -53,46 +53,13 @@ variable [Limits.HasBinaryCoproducts
 
 namespace IsQuasiRegularImmersion
 
-/-- If the conormal transitivity complex is short exact and locally split, quasi-regularity of
-the composite immersion descends to the first immersion. -/
-theorem of_comp_of_split_conormal
-    (i : Z ⟶ Y) (j : Y ⟶ X) [IsImmersion i] [IsImmersion j]
-    [LocallyOfFinitePresentation j]
-    (hconormal : Scheme.Hom.Conormal.Transitivity.IsShortExactLocallySplit i j)
-    [IsQuasiRegularImmersion (i ≫ j)] :
-    IsQuasiRegularImmersion i := sorry
-
 end IsQuasiRegularImmersion
 
 namespace IsH1RegularImmersion
 
-/-- The canonical conormal transitivity complex of an `H₁`-regular immersion followed by an
-immersion is short exact and locally split. -/
-theorem conormalTransitivity_isShortExactLocallySplit
-    (i : Z ⟶ Y) (j : Y ⟶ X) [IsH1RegularImmersion i] [IsImmersion j] :
-    Scheme.Hom.Conormal.Transitivity.IsShortExactLocallySplit i j := sorry
-
-/-- If the conormal transitivity complex is short exact and locally split, `H₁`-regularity of
-the composite immersion descends to the first immersion. -/
-theorem of_comp_of_split_conormal
-    (i : Z ⟶ Y) (j : Y ⟶ X) [IsImmersion i] [IsImmersion j]
-    [LocallyOfFinitePresentation j]
-    (hconormal : Scheme.Hom.Conormal.Transitivity.IsShortExactLocallySplit i j)
-    [IsH1RegularImmersion (i ≫ j)] :
-    IsH1RegularImmersion i := sorry
-
 end IsH1RegularImmersion
 
 namespace IsKoszulRegularImmersion
-
-/-- If the conormal transitivity complex is short exact and locally split, Koszul-regularity of
-the second and composite immersions implies Koszul-regularity of the first immersion. -/
-theorem of_comp_of_split_conormal
-    (i : Z ⟶ Y) (j : Y ⟶ X) [IsImmersion i]
-    [LocallyOfFinitePresentation j] [IsKoszulRegularImmersion j]
-    (hconormal : Scheme.Hom.Conormal.Transitivity.IsShortExactLocallySplit i j)
-    [IsKoszulRegularImmersion (i ≫ j)] :
-    IsKoszulRegularImmersion i := sorry
 
 end IsKoszulRegularImmersion
 

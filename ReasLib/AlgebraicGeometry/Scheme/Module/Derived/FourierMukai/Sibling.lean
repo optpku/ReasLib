@@ -35,19 +35,4 @@ variable [Abelian (RingedSpace.Coh Y.toRingedSpace)]
 variable [HasDerivedCategory.{u} (RingedSpace.Coh X.toRingedSpace)]
 variable [HasDerivedCategory.{u} (RingedSpace.Coh Y.toRingedSpace)]
 
-/-- Over a field, a base-linear exact functor between bounded coherent derived categories
-of finite-type schemes with separated source that preserves the coherent heart has a sibling
-represented by a coherent kernel flat over the source with support finite over the target.
-For Noetherian schemes the canonical coherent comparison equivalence identifies this model
-with bounded complexes of ambient modules having coherent cohomology. -/
-theorem exists_sibling_coherentFourierMukai
-    (F : DerivedCategory.Bounded (RingedSpace.Coh X.toRingedSpace) ⥤
-      DerivedCategory.Bounded (RingedSpace.Coh Y.toRingedSpace))
-    [LinearOverBoundedCoh x y F] [F.CommShift ℤ] [F.IsTriangulated]
-    (hF : mapsHeartToHeart F) :
-    ∃ K : coherentFourierMukaiKernel x y,
-      @Functor.areSiblings _ _ _ _ _ _ _ _ _ _ _
-        F (boundedCoherentFunctor x y K.obj) _ _ _
-        (isTriangulated_boundedCoherentFunctor x y K.obj) := sorry
-
 end AlgebraicGeometry.Scheme.FourierMukai

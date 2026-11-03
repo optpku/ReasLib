@@ -23,8 +23,4 @@ universe u
 /- Lemma 100.4.9. Every point of an algebraic stack has a fundamental system of
 quasi-compact open neighbourhoods. In particular, its point space is locally
 quasi-compact, by the generic instance for prespectral spaces. -/
-@[stacks 04Y9] #check
-  (AlgebraicGeometry.AlgebraicStack.instPrespectralSpacePoints :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.GroupoidsOver S)
-      [AlgebraicGeometry.AlgebraicStack X],
-      PrespectralSpace (AlgebraicGeometry.AlgebraicStack.Points X))
+

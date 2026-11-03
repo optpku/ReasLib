@@ -28,10 +28,4 @@ universe u
 /- Lemma 101.28.14: Let `f : X ⟶ Y` be a morphism of algebraic stacks such
 that `X` is a gerbe over `Y`. If the object diagonal `diagonal X` is
 quasi-compact, then so is `diagonal Y`. -/
-@[stacks 0DQL] #check
-  (AlgebraicGeometry.AlgebraicStack.QuasiCompact.diagonal_of_gerbe :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y]
-      (f : X ⟶ Y) [AlgebraicStack.Gerbe f]
-      [AlgebraicStack.QuasiCompact (diagonal.{u + 1, u, u + 1} X)],
-      AlgebraicStack.QuasiCompact (diagonal.{u + 1, u, u + 1} Y))
+

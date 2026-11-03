@@ -20,4 +20,4 @@ open CategoryTheory
 
 /- Lemma 25.8.2 (01GN): restriction in degree zero along an inclusion of finite nonempty
 simplicial sets is a covering morphism for every hypercovering. -/
-@[stacks 01GN] #check @Hypercovering.InternalHom.PrecompZero.isCovering
+

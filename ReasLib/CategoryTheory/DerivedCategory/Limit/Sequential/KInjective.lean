@@ -38,14 +38,6 @@ variable [HasDerivedCategory.{wSys} (SequentialInverseSystem A)]
 
 namespace DerivedLimit.Stage.TowerFunctor
 
-/-- Lemma 15.87.11 (0CQ9), enough-injectives specialization: stagewise derived evaluation is
-essentially surjective when the ambient category has enough injectives and exact countable
-products. -/
-@[stacks 0CQ9, stacks 0CQD, stacks 08U5]
-theorem essSurj_of_enoughInjectives
-    [EnoughInjectives A] [HasCountableProducts A] [CountableAB4Star A] :
-    (DerivedLimit.Stage.towerFunctor A).EssSurj := sorry
-
 end DerivedLimit.Stage.TowerFunctor
 
 end

@@ -26,15 +26,4 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X : Scheme.{u}}
 
-/-- A scheme normal at a point is geometrically unibranch at that point. -/
-theorem isNormalAt.isGeometricallyUnibranchAt {x : X}
-    (hx : X.isNormalAt x) :
-    X.isGeometricallyUnibranchAt x := sorry
-
-/-- A normal scheme is geometrically unibranch. -/
-theorem isGeometricallyUnibranch_of_isNormal
-    (hX : X.isNormal) :
-    X.isGeometricallyUnibranch := fun x ↦
-  (Scheme.isNormal.isNormalAt X hX x).isGeometricallyUnibranchAt
-
 end AlgebraicGeometry.Scheme

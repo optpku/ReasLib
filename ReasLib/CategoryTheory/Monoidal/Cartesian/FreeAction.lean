@@ -19,15 +19,6 @@ namespace CategoryTheory.ModObj
 
 variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C]
 
-/-- The shear morphism of a group object action is a monomorphism if and only if
-the induced action on every type of generalized points is free. -/
-theorem mono_leftSMul_iff (M X : C) [GrpObj M] [ModObj M X] :
-    Mono (leftSMul M X) ↔ ∀ Z : C, IsCancelSMul (Z ⟶ M) (Z ⟶ X) := sorry
-
-/-- Monicity of the shear morphism gives freeness on generalized points. -/
-instance instIsCancelSMulOfMonoLeftSMul (M X Z : C) [GrpObj M] [ModObj M X]
-    [Mono (leftSMul M X)] : IsCancelSMul (Z ⟶ M) (Z ⟶ X) := sorry
-
 end CategoryTheory.ModObj
 
 namespace CategoryTheory.Mod
@@ -57,15 +48,5 @@ theorem isFree_iff (X : Mod C G) :
     exact hX.isCancelSMul Z
   · intro hX
     exact ⟨hX⟩
-
-/-- Freeness is equivalent to monicity of the shear morphism. -/
-theorem isFree_iff_mono_leftSMul (X : Mod C G) :
-    IsFree X ↔ Mono (ModObj.leftSMul G X.X) :=
-  (isFree_iff X).trans (ModObj.mono_leftSMul_iff G X.X).symm
-
-/-- A free action has monic shear morphism. -/
-instance instMonoLeftSMul (X : Mod C G) [IsFree X] :
-    Mono (ModObj.leftSMul G X.X) :=
-  (isFree_iff_mono_leftSMul X).mp inferInstance
 
 end CategoryTheory.Mod

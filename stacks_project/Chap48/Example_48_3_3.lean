@@ -25,12 +25,5 @@ namespace CategoryTheory.ModuleCat.DerivedCoextension
 `RHom_k(k[X], k[0])`, viewed as a `k[X]`-module via derived coextension of scalars,
 is not finite. Thus the right adjoint to affine derived pushforward need not preserve
 coherent cohomology. -/
-@[stacks 0A9G] #check (CategoryTheory.ModuleCat.DerivedCoextension.polynomialHomologyNotFinite :
-  ∀ (k : Type u) [Field k],
-    ¬ Module.Finite (Polynomial k)
-      ((DerivedCategory.homologyFunctor (ModuleCat.{u, u} (Polynomial k)) 0).obj
-        ((derivedCoextensionOfScalars (algebraMap k (Polynomial k))).obj
-          ((DerivedCategory.singleFunctor (ModuleCat.{u, u} k) 0).obj
-            (ModuleCat.of k k)))))
 
 end CategoryTheory.ModuleCat.DerivedCoextension

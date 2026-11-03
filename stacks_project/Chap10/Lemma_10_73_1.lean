@@ -31,10 +31,6 @@ variable (hflat : (algebraMap R S).Flat) (i : ℕ)
 
 /- Lemma 10.73.1: for a flat ring map `R → S`, the natural map
 `Ext^i_S(S ⊗_R M, N) → Ext^i_R(M, N|_R)` is an isomorphism. -/
-@[stacks 087N]
-#check (ModuleCat.Ext.FlatBaseChange.equiv (algebraMap R S) M N hflat i :
-  Ext ((ModuleCat.extendScalars (algebraMap R S)).obj M) N i ≃+
-    Ext M ((ModuleCat.restrictScalars (algebraMap R S)).obj N) i)
 
 #check (ModuleCat.Ext.FlatBaseChange.comparison (algebraMap R S) M N i :
   Ext ((ModuleCat.extendScalars (algebraMap R S)).obj M) N i →+

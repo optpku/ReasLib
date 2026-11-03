@@ -18,27 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.SchemeOverField
 
-/-- A proper one-dimensional scheme over a field with only constant global sections is connected. -/
-theorem connectedSpace_of_dim_one_of_globalSectionsMap_bijective
-    {k : Type u} [Field k] (X : SchemeOverField k) [IsProper X.hom]
-    (h_dimension : topologicalKrullDim X.left = 1)
-    (hΓ : Function.Bijective (Scheme.Hom.globalSectionsMap X.hom)) :
-    ConnectedSpace X.left := sorry
-
-/-- A proper one-dimensional scheme over a field with only constant global sections is
-Cohen–Macaulay. -/
-theorem cohenMacaulay_of_dim_one_of_globalSectionsMap_bijective
-    {k : Type u} [Field k] (X : SchemeOverField k) [IsProper X.hom]
-    (h_dimension : topologicalKrullDim X.left = 1)
-    (hΓ : Function.Bijective (Scheme.Hom.globalSectionsMap X.hom)) :
-    Scheme.CohenMacaulay X.left := sorry
-
-/-- A proper one-dimensional scheme over a field with only constant global sections is
-equidimensional. -/
-theorem equidimensionalSpace_of_dim_one_of_globalSectionsMap_bijective
-    {k : Type u} [Field k] (X : SchemeOverField k) [IsProper X.hom]
-    (h_dimension : topologicalKrullDim X.left = 1)
-    (hΓ : Function.Bijective (Scheme.Hom.globalSectionsMap X.hom)) :
-    TopologicalSpace.EquidimensionalSpace X.left := sorry
-
 end AlgebraicGeometry.SchemeOverField

@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.163.10 [stacks 07NF]: canonical recall that a smooth algebra over a regular ring is
 regular. -/
-@[stacks 07NF]
-#check @Algebra.Smooth.isRegularRing_of_regular
+

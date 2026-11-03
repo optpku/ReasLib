@@ -22,21 +22,12 @@ universe u
 
 namespace TopCat.Presheaf.PointwiseProduct
 
-/-- The pointwise product presheaf of abelian groups is a sheaf. -/
-theorem isSheaf_addCommGrp {X : TopCat.{u}} (A : X → AddCommGrpCat.{u}) :
-    (presheaf A).IsSheaf := sorry
-
 /-- The indiscrete two-point topological space. -/
 abbrev twoPointTrivial : TopCat.{0} := trivial.obj (Fin 2)
 
 /-- The constant family of integer additive commutative groups on the indiscrete two-point space. -/
 def constantInt : twoPointTrivial → AddCommGrpCat.{0} :=
   fun _ ↦ AddCommGrpCat.of ℤ
-
-/-- The stalk of the pointwise product sheaf is not isomorphic to its integer fibre on the
-indiscrete two-point space. -/
-theorem not_isIsomorphic_stalk (x : twoPointTrivial) :
-    ¬ IsIsomorphic ((presheaf constantInt).stalk x) (constantInt x) := sorry
 
 end TopCat.Presheaf.PointwiseProduct
 

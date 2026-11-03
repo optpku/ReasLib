@@ -16,6 +16,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Etale.Big.morphismOfTopoi :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S},
-    (Y ⟶ X) → MorphismOfTopoiIn (overEtaleTopology X) (overEtaleTopology Y))

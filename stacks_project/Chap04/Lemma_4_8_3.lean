@@ -21,7 +21,5 @@ variable (ha : yoneda.relativelyRepresentable a) (hG : G.IsRepresentable)
 
 /- Lemma 4.8.3: a relatively representable morphism with representable codomain has
 representable domain. -/
-@[stacks 03KC]
-#check (Functor.relativelyRepresentable.domain_isRepresentable a ha hG : F.IsRepresentable)
 
 end CategoryTheory

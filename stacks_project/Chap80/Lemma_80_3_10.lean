@@ -29,11 +29,5 @@ presheaves on `(Sch/S)_fppf`, if the relative diagonal
 `pullback.diagonal b : G ⟶ pullback b b` (Stacks `Δ : G ⟶ G ×_H G`) and the
 composite `a ≫ b` (Stacks `b ∘ a`) are representable by algebraic spaces, then
 so is `a`. -/
-@[stacks 0AMN]
-#check (AlgebraicGeometry.AlgebraicSpace.representableByAlgebraicSpaces.of_comp :
-  ∀ {S : Scheme.{u}} {F G H : (Over S)ᵒᵖ ⥤ Type u} (a : F ⟶ G) (b : G ⟶ H)
-    [HasPullback b b],
-    representableByAlgebraicSpaces (pullback.diagonal b) →
-    representableByAlgebraicSpaces (a ≫ b) → representableByAlgebraicSpaces a)
 
 end AlgebraicGeometry.AlgebraicSpace

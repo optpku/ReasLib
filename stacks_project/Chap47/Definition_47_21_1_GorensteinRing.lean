@@ -22,15 +22,3 @@ universe u
       (p : Ideal R) → [p.IsPrime] →
         IsGorensteinLocalRing (Localization.AtPrime p))
 
-#check
-  (IsGorensteinRing.of_localizationAtPrime :
-    (R : Type u) → [CommRing R] → [IsNoetherianRing R] →
-      (∀ (p : Ideal R) [p.IsPrime], IsGorensteinLocalRing (Localization.AtPrime p)) →
-        IsGorensteinRing R)
-
-#check
-  (isGorensteinRing_iff :
-    (R : Type u) → [CommRing R] →
-      IsGorensteinRing R ↔
-        IsNoetherianRing R ∧
-          ∀ (p : Ideal R) [p.IsPrime], IsGorensteinLocalRing (Localization.AtPrime p))

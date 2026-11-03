@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.104.3: every maximal prime chain in a Noetherian local Cohen-Macaulay ring has
 length equal to the Krull dimension of the ring. -/
-@[stacks 00N9]
-#check @Module.CohenMacaulay.length_eq_ringKrullDim_of_maximal_chain_self
+

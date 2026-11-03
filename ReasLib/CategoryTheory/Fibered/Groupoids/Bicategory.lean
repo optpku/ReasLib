@@ -100,10 +100,6 @@ abbrev total (X : FiberedCategoryOver.Groupoids C) :=
 abbrev p (X : FiberedCategoryOver.Groupoids C) :=
   X.toBasedCategory.p
 
-/-- The canonical projection of `ofFunctor p` is the supplied functor `p`. -/
-@[simp]
-theorem ofFunctor.p {S : Type w} [Category.{vS} S] (p : S ⥤ C)
-    [Functor.IsFibered.InGroupoids p] : (ofFunctor p).p = p := sorry
 /- Proof strategy: unfold `ofFunctor`, `FiberedCategoryOver.Groupoids.p`, and
 `BasedCategory.ofFunctor`; the stored projection is definitionally `p`. -/
 
@@ -142,35 +138,6 @@ representations. -/
 abbrev toBased : StrictPseudofunctor
     (FiberedCategoryOver.Groupoids C) (BasedCategory.{vS, w} C) :=
   ObjectProperty.FullSubbicategory.ι _
-
-variable (C) in
-/-- Forget the groupoid-fibre condition while retaining the underlying fibred category.
-The square of forgetful pseudofunctors is
-
-```text
- FiberedCategoryOver.Groupoids C ────────────── toFibered ─────────────▶ FiberedCategoryOver C
-                 │                                                               │
-         toBased │                                                               │ FiberedCategoryOver.toBased
-                 ▼                                                               ▼
-          BasedCategory C ─────────────────────── 𝟭 ─────────────────────▶ BasedCategory C
-```
-
-The two vertical maps are `toBased` and `FiberedCategoryOver.toBased`.
-
-The object implication forgets only the `IsFibered.InGroupoids` refinement. On `1`-morphisms,
-`BasedFunctor.PreservesStronglyCartesian.ofTargetInGroupoids` supplies the hom
-property that is automatic in the groupoid-fibred target; `2`-morphisms are unchanged.
-The generic locally-induced lift is applied to the canonical inclusion between the two object
-properties and owns all strict pseudofunctor coherence. -/
-@[stacks 0040 "forget groupoid-fibred categories to fibred categories"]
-def toFibered : StrictPseudofunctor
-    (FiberedCategoryOver.Groupoids C) (FiberedCategoryOver C) :=
-  LocallyInducedBicategory.lift
-    (FullSubbicategory.ιOfLE
-      (fun (_ : BasedCategory.{vS, w} C)
-        (h : Functor.IsFibered.InGroupoids _) ↦ h.toIsFibered))
-    (fun F ↦
-      BasedFunctor.PreservesStronglyCartesian.ofTargetInGroupoids F.hom)
 
 /- Axiom audit: `#print axioms` reports `sorryAx` for `toFibered` only through the
 Prop-valued object-membership witness in `FullSubbicategory.ιOfLE`, the

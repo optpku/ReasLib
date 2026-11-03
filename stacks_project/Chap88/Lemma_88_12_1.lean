@@ -23,9 +23,4 @@ open TopologicalRing RingHom
 that the induced ring homomorphism
 `A ⧸ topologicalNilradical A →+* B ⧸ topologicalNilradical B` is of finite
 type is a local property as defined in Situation 87.21.2. -/
-@[stacks 0GC2] #check (TopologicalRing.isLocalMorphismProperty_isFiniteTypeOnReduction :
-    TopologicalRing.IsLocalMorphismProperty
-      fun {A B : Type u}
-        [CommRing A] [TopologicalSpace A] [IsWeaklyAdmissibleRing A] [IsCountablyIndexed A]
-        [CommRing B] [TopologicalSpace B] [IsWeaklyAdmissibleRing B] [IsCountablyIndexed B]
-        (φ : B →+* A) ↦ φ.IsFiniteTypeOnReduction)
+

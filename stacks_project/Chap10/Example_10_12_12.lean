@@ -17,9 +17,6 @@ import StacksCheckRecall
 
 @[expose] public section
 
-@[stacks 00DI "the integer scalar map is injective"]
-#check ZMod.modulus_linearMap_injective 2 (by decide)
-
 @[stacks 00DI "tensoring the integer scalar map is not injective"]
 #check ZMod.modulus_rTensor_not_injective 2 (by decide)
 

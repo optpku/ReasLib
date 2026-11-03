@@ -22,10 +22,4 @@ the finite-part assignment `T ↦ {(a, Z)}` is a functor
 `a : ofOver T ⟶ Y` over `S` together with an open `Z ⊂ |T ×_Y X|` such that
 `pr₀|_Z : Z ⟶ T` is finite. Functoriality is `a' = a ∘ h` and
 `Z' = (h × id_X)⁻¹(Z) = T' ×_T Z`. -/
-@[stacks 04PD] #check (AlgebraicGeometry.AlgebraicSpace.finitePart :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    (Over S)ᵒᵖ ⥤ Type u)
 
-#check (AlgebraicGeometry.AlgebraicSpace.finitePart_obj_equiv :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (T : Over S),
-    (finitePart f).obj (op T) ≃ FinitePart.Point f T)

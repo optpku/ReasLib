@@ -38,24 +38,6 @@ def Hom.IsLevelwiseIso (f : T ⟶ T') : Prop :=
 
 namespace Hom.IsLevelwiseIso
 
-/-- A levelwise-isomorphism certificate makes every row-object component invertible. -/
-theorem xMap {f : T ⟶ T'} (hf : f.IsLevelwiseIso) (n : ℕ) :
-    IsIso (f.xMap n) := sorry
-
-/-- A levelwise-isomorphism certificate makes every auxiliary-object component invertible. -/
-theorem yMap {f : T ⟶ T'} (hf : f.IsLevelwiseIso) (n : ℕ) :
-    IsIso (f.yMap n) := sorry
-
-/-- The identity morphism of a sequential Postnikov tower is levelwise invertible. -/
-@[stacks 0D8Z]
-theorem id (T : Tower D) : (𝟙 T : T ⟶ T).IsLevelwiseIso := sorry
-
-/-- A composite of levelwise-invertible tower morphisms is levelwise invertible. -/
-@[stacks 0D8Z]
-theorem comp {T'' : Tower D} {f : T ⟶ T'} {g : T' ⟶ T''}
-    (hf : f.IsLevelwiseIso) (hg : g.IsLevelwiseIso) :
-    (f ≫ g).IsLevelwiseIso := sorry
-
 end Hom.IsLevelwiseIso
 
 end CategoryTheory.PostnikovSystem.Tower

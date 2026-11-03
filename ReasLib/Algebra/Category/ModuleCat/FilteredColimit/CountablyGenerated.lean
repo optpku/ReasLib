@@ -31,13 +31,4 @@ variable {R : Type u} [Ring R]
 variable {I : Type w} [Preorder I] [Nonempty I] [IsDirectedOrder I]
 variable {F : I ⥤ ModuleCat.{v} R} [HasColimit F]
 
-/-- A tail-factorizing module diagram with countably generated colimit has a countable directed
-subsystem with the same colimit. -/
-@[stacks 059W "tail factorization"]
-theorem exists_countable_subpresentation (hF : F.HasTailFactorization)
-    (hcg : Module.CountablyGenerated R
-      (colimit F : ModuleCat.{v} R)) :
-    ∃ (S : Set I) (_ : Countable S) (_ : Nonempty S) (_ : IsDirectedOrder S),
-      (ColimitPresentation.colimit F).IsColimitRestriction S := sorry
-
 end CategoryTheory.Functor.HasTailFactorization

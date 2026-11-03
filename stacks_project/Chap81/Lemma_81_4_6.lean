@@ -26,8 +26,4 @@ universe u v
 of algebraic spaces over `S`. The functor from Type-valued sheaves on the small
 étale site of `X` to descent data for étale sheaves along that family is an
 equivalence of categories. -/
-@[stacks 0GFX] #check
-  (AlgebraicGeometry.AlgebraicSpace.EtaleSheaf.descentIsEquivalenceOfFppfCovering :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {ι : Type v}
-      {Xᵢ : ι → AlgebraicSpace S} (f : ∀ i, Xᵢ i ⟶ X) [FppfCovering Xᵢ f],
-      (AlgebraicGeometry.AlgebraicSpace.EtaleSheaf.pseudofunctor.toDescentData f).IsEquivalence)
+

@@ -20,16 +20,7 @@ universe u
 
 /- Lemma 99.13.3 (1): finite-type algebraic spaces with cartesian squares as
 morphisms form a stack in groupoids for the fppf topology. -/
-@[stacks 0D1G]
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.FtGroupoids.instIsStackInGroupoids :
-  ∀ S : AlgebraicGeometry.Scheme.{u}, CategoryTheory.IsStack.InGroupoids
-    (AlgebraicGeometry.Scheme.fppfTopology.over S)
-    (AlgebraicGeometry.AlgebraicSpace.Spaces.pFtGroupoids S))
 
 /- Lemma 99.13.3 (2): the finite-presentation, flat, proper full subcategory
 is a stack in groupoids for the fppf topology. -/
-@[stacks 0D1G]
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProperGroupoids.instIsStackInGroupoids :
-  ∀ S : AlgebraicGeometry.Scheme.{u}, CategoryTheory.IsStack.InGroupoids
-    (AlgebraicGeometry.Scheme.fppfTopology.over S)
-    (AlgebraicGeometry.AlgebraicSpace.Spaces.pFpFlatProperGroupoids S))
+

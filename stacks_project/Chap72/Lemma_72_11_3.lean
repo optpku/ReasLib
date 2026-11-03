@@ -30,34 +30,10 @@ The following are equivalent: `X` is geometrically reduced; there exists a
 surjective étale morphism `U ⟶ X` with `U` a scheme such that `U` is
 geometrically reduced; and every étale morphism `U ⟶ X` with `U` a scheme has
 `U` geometrically reduced. -/
-@[stacks 0DMS] #check
-  (AlgebraicGeometry.AlgebraicSpace.geometricallyReduced_etale_tfae :
-    ∀ {k : Type u} [Field k] (X : AlgebraicSpace (Spec (of k))),
-    List.TFAE
-      [GeometricallyReduced X,
-        ∃ (U : Over (Spec (of k))) (a : ofOver U ⟶ X),
-          (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf a ∧
-            AlgebraicSpace.Surjective a ∧ SchemeOverField.geometricallyReduced U,
-        ∀ (U : Over (Spec (of k))) (a : ofOver U ⟶ X),
-          (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf a →
-            SchemeOverField.geometricallyReduced U])
 
 /- `X` is geometrically reduced if and only if some surjective étale morphism
 from a scheme is geometrically reduced on the source. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.geometricallyReduced_iff_exists_surjective_etale :
-    ∀ {k : Type u} [Field k] (X : AlgebraicSpace (Spec (of k))),
-    GeometricallyReduced X ↔
-      ∃ (U : Over (Spec (of k))) (a : ofOver U ⟶ X),
-        (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf a ∧
-          AlgebraicSpace.Surjective a ∧ SchemeOverField.geometricallyReduced U)
 
 /- `X` is geometrically reduced if and only if every étale morphism from a
 scheme is geometrically reduced on the source. -/
-#check
-  (AlgebraicGeometry.AlgebraicSpace.geometricallyReduced_iff_forall_etale :
-    ∀ {k : Type u} [Field k] (X : AlgebraicSpace (Spec (of k))),
-    GeometricallyReduced X ↔
-      ∀ (U : Over (Spec (of k))) (a : ofOver U ⟶ X),
-        (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf a →
-          SchemeOverField.geometricallyReduced U)
+

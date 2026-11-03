@@ -22,7 +22,3 @@ and the forgetful functor to `Over S` presents the category over `Sch_fppf`.
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.p :
-  ∀ S : AlgebraicGeometry.Scheme.{u},
-    CategoryTheory.Functor (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.Obj S)
-      (CategoryTheory.Over S))

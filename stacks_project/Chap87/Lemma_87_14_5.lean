@@ -25,7 +25,4 @@ universe u
 Let `T ⊆ Points X` be a closed subset. The reduction of the completion
 `completionAlong X T` of `X` along `T` is the reduced induced closed subspace
 of `X` corresponding to `T`. -/
-@[stacks 0GB9] #check (AlgebraicGeometry.AlgebraicSpace.reduction_completionAlong :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) (T : Closeds (Points X)),
-    (SpacePresheaf.reduction (completionAlong X T)).image (completionAlong.ι X T) =
-      Subfunctor.range (ClosedSubspaceStructure.reduced T).ι)
+

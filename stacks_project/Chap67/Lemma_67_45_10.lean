@@ -27,15 +27,7 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.45.10 (1): A closed immersion of algebraic spaces is finite. -/
-@[stacks 081Y] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsFinite.of_isClosedImmersion :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsClosedImmersion f],
-      IsFinite f)
 
 /- Lemma 67.45.10 (2): A closed immersion of algebraic spaces is integral. -/
-@[stacks 081Y] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsIntegralHom.of_isClosedImmersion :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsClosedImmersion f],
-      IsIntegralHom f)
 
 end AlgebraicGeometry.AlgebraicSpace

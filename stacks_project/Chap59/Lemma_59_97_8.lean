@@ -55,52 +55,9 @@ variable [∀ G₁ G₂ G₃ G₄ : GradedObject ℤ (Sheaf Y.smallEtaleTopology
 variable [HomotopyCategory.Koszul.TensorDescends (C := (Sheaf Y.smallEtaleTopology (ModuleCat.{u} (ZMod n))))]
 variable [DerivedTensor.Bifunctor.Has (C := (Sheaf Y.smallEtaleTopology (ModuleCat.{u} (ZMod n))))]
 
-
 /- Lemma 59.97.8. The canonical derived étale tensor base-change map is an
 isomorphism for arbitrary unbounded complexes on finite-type schemes over a field
 with positive invertible coefficients. -/
-@[stacks 0F1N] #check
-  (AlgebraicGeometry.Scheme.Hom.etaleDerivedTensorBaseChangeHom_isIso_of_finiteType_overField
-    p f' g h e h_right n :
-    ∀ {k : Type u} [Field k] (x : X ⟶ Spec (CommRingCat.of k))
-      (s : S' ⟶ Spec (CommRingCat.of k))
-      [AlgebraicGeometry.Scheme.Hom.FiniteType x]
-      [AlgebraicGeometry.Scheme.Hom.FiniteType s]
-      [AlgebraicGeometry.Scheme.Hom.FiniteType (g ≫ s)]
-      [AlgebraicGeometry.Scheme.Hom.FiniteType (p ≫ x)]
-      [AlgebraicGeometry.Scheme.Hom.FiniteType (e ≫ g ≫ s)],
-      0 < n → IsUnit (n : k) → IsPullback p f' x s →
-      ∀ (E : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} (ZMod n))))
-        (F : DerivedCategory (Sheaf T.smallEtaleTopology (ModuleCat.{u} (ZMod n)))),
-        IsIso (AlgebraicGeometry.Scheme.Etale.derivedTensorBaseChangeHom
-          p f' g h e h_right n E F))
-
-#check (AlgebraicGeometry.Scheme.Etale.derivedTensorBaseChangeHom p f' g h e h_right n :
-  ∀ (E : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} (ZMod n))))
-    (F : DerivedCategory (Sheaf T.smallEtaleTopology (ModuleCat.{u} (ZMod n)))),
-    DerivedTensor.Bifunctor.obj
-      ((zmodDerivedInverseImage p n).obj E)
-      ((zmodDerivedInverseImage f' n).obj ((zmodDerivedPushforward g n).obj F)) ⟶
-    (zmodDerivedPushforward h n).obj
-      (DerivedTensor.Bifunctor.obj
-        ((zmodDerivedInverseImage h n).obj ((zmodDerivedInverseImage p n).obj E))
-        ((zmodDerivedInverseImage e n).obj F)))
-
-#check (AlgebraicGeometry.Scheme.Etale.derivedTensorBaseChangeHom_eq p f' g h e h_right n :
-  ∀ (E : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} (ZMod n))))
-    (F : DerivedCategory (Sheaf T.smallEtaleTopology (ModuleCat.{u} (ZMod n)))),
-    derivedTensorBaseChangeHom p f' g h e h_right n E F =
-      (KInjective.adjunction (zmodPullbackExact h n)
-        (zmodSheafPushforward h n) (zmodSheafAdjunction h n)).homEquiv _ _
-        (zmodDerivedInverseImageTensorHom h n
-            ((zmodDerivedInverseImage p n).obj E)
-            ((zmodDerivedInverseImage f' n).obj ((zmodDerivedPushforward g n).obj F)) ≫
-          DerivedTensor.Bifunctor.functor.map (Prod.mkHom (𝟙 _)
-            ((zmodDerivedInverseImage h n).map
-                (zmodDerivedBaseChangeHom g f' h e h_right.flip n F) ≫
-              (KInjective.adjunction (zmodPullbackExact h n)
-                (zmodSheafPushforward h n) (zmodSheafAdjunction h n)).counit.app
-                  ((zmodDerivedInverseImage e n).obj F)))))
 
 end
 
@@ -140,24 +97,5 @@ variable [∀ G₁ G₂ G₃ G₄ : GradedObject ℤ (Sheaf (pullback (pullback.
   GradedObject.HasTensor₄ObjExt G₁ G₂ G₃ G₄]
 variable [HomotopyCategory.Koszul.TensorDescends (C := (Sheaf (pullback (pullback.snd x s) g).smallEtaleTopology (ModuleCat.{u} (ZMod n))))]
 variable [DerivedTensor.Bifunctor.Has (C := (Sheaf (pullback (pullback.snd x s) g).smallEtaleTopology (ModuleCat.{u} (ZMod n))))]
-
-
-#check
-  (AlgebraicGeometry.Scheme.Hom.etaleDerivedTensorBaseChangeHom_isIso_of_finiteType_overField_pullback
-    x s g n :
-    ∀ [AlgebraicGeometry.Scheme.Hom.FiniteType x]
-      [AlgebraicGeometry.Scheme.Hom.FiniteType s]
-      [AlgebraicGeometry.Scheme.Hom.FiniteType (g ≫ s)]
-      [AlgebraicGeometry.Scheme.Hom.FiniteType (pullback.fst x s ≫ x)]
-      [AlgebraicGeometry.Scheme.Hom.FiniteType
-        (pullback.snd (pullback.snd x s) g ≫ g ≫ s)],
-      0 < n → IsUnit (n : k) →
-      ∀ (E : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{u} (ZMod n))))
-        (F : DerivedCategory (Sheaf T.smallEtaleTopology (ModuleCat.{u} (ZMod n)))),
-        IsIso
-          (AlgebraicGeometry.Scheme.Etale.derivedTensorBaseChangeHom
-            (pullback.fst x s) (pullback.snd x s) g
-            (pullback.fst (pullback.snd x s) g) (pullback.snd (pullback.snd x s) g)
-            (IsPullback.of_hasPullback (pullback.snd x s) g) n E F))
 
 end

@@ -31,7 +31,4 @@ variable {X Y : DividedPowerThickening p A I γ C f hIC h_pC}
     (quotient : C →+* (B ⧸ B.ideal)),
     (Ideal.Quotient.mk B.ideal).comp base.toRingHom = quotient.comp f →
       DividedPowerThickening p A I γ C f hIC h_pC)
-#check (DividedPowerThickening.spec γ f hIC h_pC :
-  ∀ T : DividedPowerThickening p A I γ C f hIC h_pC,
-    IsNilpotent (p : T.B) ∧
-      (Ideal.Quotient.mk T.B.ideal).comp T.base.toRingHom = T.quotient.comp f)
+

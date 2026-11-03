@@ -25,17 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An algebraic space locally of finite type over an analytically unramified
-Noetherian local ring has finite absolute normalization if its structural morphism
-is étale at every point of codimension zero. -/
-@[stacks 0BHR]
-theorem isFinite_normalizationTo_of_analyticallyUnramified_of_codimZeroEtale
-    (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    [IsAnalyticallyUnramified A] (X : AlgebraicSpace (Spec (.of A)))
-    [LocallyOfFiniteType (SchemeRealization.toBase X)]
-    (h_etale : ∀ x : Points X, x ∈ codimZeroPoints X →
-      EtaleAt (SchemeRealization.toBase X) x) :
-    IsFinite X.normalizationTo :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

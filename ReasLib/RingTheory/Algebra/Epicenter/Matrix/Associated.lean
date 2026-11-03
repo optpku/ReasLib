@@ -81,15 +81,4 @@ namespace Algebra.Epicenter
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Every epicenter element admits a finite matrix expression together with
-associated base-ring row and column matrices. -/
-@[stacks 04VZ "associated matrices for an epicenter element"]
-theorem exists_associated (g : Algebra.epicenter (R := R) (S := S)) :
-    ∃ E : MatrixExpr (R := R) (g : S),
-      ∃ U : Matrix (Fin 1) (Fin E.size) R,
-        ∃ V : Matrix (Fin E.size) (Fin 1) R, E.IsAssociated U V := by
-  rcases (mem_iff_hasMatrixExpr (R := R) (g : S)).mp g.property with ⟨E⟩
-  exact ⟨E, E.associated.row, E.associated.column,
-    E.associated.isAssociated⟩
-
 end Algebra.Epicenter

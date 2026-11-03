@@ -39,9 +39,4 @@ def coordinate (i : Fin 2) : Ring k :=
 def axisIdeal (i : Fin 2) : Ideal (Ring k) :=
   Ideal.span {coordinate k i}
 
-/-- The sum of the two coordinates is a non-zero-divisor in the nodal quotient over a
-nontrivial coefficient ring. -/
-theorem branchSum_mem_nonZeroDivisors [Nontrivial k] :
-    coordinate k 0 + coordinate k 1 ∈ nonZeroDivisors (Ring k) := sorry
-
 end NodeCoordinateRing

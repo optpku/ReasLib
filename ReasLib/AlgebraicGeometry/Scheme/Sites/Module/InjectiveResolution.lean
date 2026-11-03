@@ -29,21 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.StandardTopology.Big
 
-/-- Module sheaves on a standard big site have injective resolutions at the
-site's carrier universe. -/
-theorem moduleCatHasInjectiveResolutions
-    (τ : StandardTopology) (S : Scheme.{u}) :
-    HasInjectiveResolutions
-      (RingedSite.ModuleCat.{u + 1} (ringedSite τ S)) := sorry
-
-/-- The degree-`i` higher direct image of a module sheaf along the standard
-big-site morphism induced by a scheme morphism. -/
-noncomputable def higherDirectImageModule (τ : StandardTopology)
-    {S T : Scheme.{u}} (f : T ⟶ S)
-    (ℱ : RingedSite.ModuleCat.{u + 1} (ringedSite τ T)) (i : ℕ) :
-    RingedSite.ModuleCat.{u + 1} (ringedSite τ S) :=
-  @RingedSite.Hom.higherDirectImageModule
-    (ringedSite τ T) (ringedSite τ S) (pullbackRingedHom τ f)
-    inferInstance inferInstance (moduleCatHasInjectiveResolutions τ T) ℱ i
-
 end AlgebraicGeometry.StandardTopology.Big

@@ -28,11 +28,6 @@ namespace CochainComplex.Plus.TermsIn
 
 variable {A : Type u} [Category.{v} A] [Preadditive A] [CategoryWithHomology A]
 
-/-- The functor underlying the variable-lower-bound termwise localizer is additive. -/
-@[stacks 05T6 "additivity of the variable-lower-bound localizer"]
-instance localizerFunctorAdditive (P : ObjectProperty A) :
-    (localizer P).functor.Additive := sorry
-
 variable (P : ObjectProperty A)
 
 end CochainComplex.Plus.TermsIn

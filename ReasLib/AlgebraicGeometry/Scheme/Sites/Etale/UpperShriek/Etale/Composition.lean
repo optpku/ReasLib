@@ -32,29 +32,6 @@ variable [HasSheafify X.smallEtaleTopology AddCommGrpCat.{u}]
 variable [HasSheafify U.smallEtaleTopology AddCommGrpCat.{u}]
 variable [HasCoproducts.{u} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})]
 
-/-- For composable étale morphisms, the canonical composition isomorphism for
-upper shriek agrees with restriction composition under the canonical
-identifications of upper shriek with restriction. -/
-theorem upperShriekCompIso_restriction :
-    (upperShriekCompIso j' j).hom ≫
-        whiskerRight (upperShriekIsoRestriction j).hom (upperShriek j') ≫
-        whiskerLeft (etaleRestrictionSheaf j AddCommGrpCat.{u})
-          (upperShriekIsoRestriction j').hom =
-      (upperShriekIsoRestriction (j' ≫ j)).hom ≫
-        (AlgebraicGeometry.Scheme.etaleRestrictionSheafCompIso j j' AddCommGrpCat.{u}).hom := sorry
-
-/-- The canonical upper-shriek and restriction composition maps agree on every
-abelian étale sheaf under the canonical identifications with restriction. -/
-theorem upperShriekCompIso_restriction_app
-    (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) :
-    ((upperShriekCompIso j' j).hom ≫
-        whiskerRight (upperShriekIsoRestriction j).hom (upperShriek j') ≫
-        whiskerLeft (etaleRestrictionSheaf j AddCommGrpCat.{u})
-          (upperShriekIsoRestriction j').hom).app G =
-      ((upperShriekIsoRestriction (j' ≫ j)).hom ≫
-        (AlgebraicGeometry.Scheme.etaleRestrictionSheafCompIso j j'
-          AddCommGrpCat.{u}).hom).app G := sorry
-
 end AlgebraicGeometry.Scheme.Etale
 
 end

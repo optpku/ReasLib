@@ -20,8 +20,4 @@ recalls the source-facing specialization.
 
 /- Lemma 21.17.16 (0G7C): the cycles of an acyclic, termwise-flat K-flat complex of module
 sheaves on a ringed site are flat. -/
-@[stacks 0G7C]
-#check @SheafOfModules.RingedSite.CochainComplex.IsKFlat.isFlat_cycles
 
-#check @SheafOfModules.RingedSite.CochainComplex.IsKFlat.isFlat_kernel_dFrom
-#check @HomologicalComplex.IsKFlat.isFlat_cycles

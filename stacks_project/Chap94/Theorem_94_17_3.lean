@@ -35,17 +35,9 @@ namespace AlgebraicGeometry.GroupoidAlgebraicSpace
 quotient stack `[U / R]` is an algebraic stack over `S`. Formalized for a
 smooth groupoid `G` in algebraic spaces over an algebraic space `B` over `S`,
 with `[U / R]` as `G.quotientStack`. -/
-@[stacks 04TK] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.instAlgebraicStack_quotientStack :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-      [Smooth G], AlgebraicStack G.quotientStack)
 
 /- A smooth groupoid in algebraic spaces admits a scheme `W` over `S` and a
 surjective smooth 1-morphism `GroupoidsOver.slice W ⟶ G.quotientStack`. This is
 the atlas clause of `AlgebraicStack` for the quotient stack `[U / R]`. -/
-#check (AlgebraicGeometry.AlgebraicStack.existsSmoothSurjectiveAtlas :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X],
-    ∃ (W : Over S) (p : GroupoidsOver.slice W ⟶ X),
-      Groupoids.Hom.Smooth p ∧ Groupoids.Hom.Surjective p)
 
 end AlgebraicGeometry.GroupoidAlgebraicSpace

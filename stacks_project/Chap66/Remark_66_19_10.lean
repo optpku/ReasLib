@@ -15,12 +15,4 @@ universe u
 
 /- Remark 66.19.10. The stalk at a geometric point is geometric inverse image
 followed by global sections on the source-field spectrum. -/
-@[stacks 04K3] #check
-  (AlgebraicGeometry.AlgebraicSpace.GeometricPoint.stalkFunctorIsoPullback :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}}
-      {X : AlgebraicGeometry.AlgebraicSpace S}
-      (xbar : AlgebraicGeometry.AlgebraicSpace.GeometricPoint X),
-      ((AlgebraicGeometry.AlgebraicSpace.GeometricPoint.toSmallEtalePoint xbar).sheafFiber :
-        CategoryTheory.Sheaf (AlgebraicGeometry.AlgebraicSpace.smallEtaleTopology X)
-          (Type (u + 1)) ⥤ Type (u + 1)) ≅
-        AlgebraicGeometry.AlgebraicSpace.GeometricPoint.pullbackThenSections xbar)
+

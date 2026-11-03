@@ -50,18 +50,6 @@ noncomputable def total (F : A ⥤ B) (G : B ⥤ C)
     (DerivedCategory.Qh : HomotopyCategory A (up ℤ) ⥤ DerivedCategory A)
     (HomotopyCategory.quasiIso A (up ℤ))
 
-/-- Unfolding `total` gives the total left derived functor of the corresponding
-homotopy-to-derived composite. -/
-@[stacks 05S3 "total derived functor of a composite"]
-theorem total_def (F : A ⥤ B) (G : B ⥤ C)
-    [F.Additive] [G.Additive]
-    [HasLeftDerivedFunctor (Homotopy.Comp.toDerived F G)
-      (HomotopyCategory.quasiIso A (up ℤ))] :
-    total F G =
-      (Homotopy.Comp.toDerived F G).totalLeftDerived
-        (DerivedCategory.Qh : HomotopyCategory A (up ℤ) ⥤ DerivedCategory A)
-        (HomotopyCategory.quasiIso A (up ℤ)) := sorry
-
 /-- The canonical counit of `total`. -/
 @[stacks 05S3 "total derived functor of a composite"]
 noncomputable def counit (F : A ⥤ B) (G : B ⥤ C)
@@ -73,17 +61,6 @@ noncomputable def counit (F : A ⥤ B) (G : B ⥤ C)
   (Homotopy.Comp.toDerived F G).totalLeftDerivedCounit
     (DerivedCategory.Qh : HomotopyCategory A (up ℤ) ⥤ DerivedCategory A)
     (HomotopyCategory.quasiIso A (up ℤ))
-
-/-- The derived counit of `total` has the expected source and target. -/
-@[stacks 05S3 "total derived functor of a composite"]
-theorem counit_def (F : A ⥤ B) (G : B ⥤ C)
-    [F.Additive] [G.Additive]
-    [HasLeftDerivedFunctor (Homotopy.Comp.toDerived F G)
-      (HomotopyCategory.quasiIso A (up ℤ))] :
-    counit F G =
-      (Homotopy.Comp.toDerived F G).totalLeftDerivedCounit
-        (DerivedCategory.Qh : HomotopyCategory A (up ℤ) ⥤ DerivedCategory A)
-        (HomotopyCategory.quasiIso A (up ℤ)) := sorry
 
 end Homotopy.LeftDerived
 

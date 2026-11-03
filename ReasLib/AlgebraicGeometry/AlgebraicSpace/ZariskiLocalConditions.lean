@@ -32,65 +32,29 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace HasPropertyAlpha
 
-/-- Property (α) descends along a Zariski covering of an algebraic space. -/
-theorem of_zariskiCover {S : Scheme.{u}} {X : AlgebraicSpace S} (𝒰 : ZariskiCover X)
-    [∀ i, HasPropertyAlpha (𝒰.X i)] : HasPropertyAlpha X :=
-  sorry
-
 end HasPropertyAlpha
 
 namespace HasPropertyBeta
-
-/-- Property (β) descends along a Zariski covering of an algebraic space. -/
-theorem of_zariskiCover {S : Scheme.{u}} {X : AlgebraicSpace S} (𝒰 : ZariskiCover X)
-    [∀ i, HasPropertyBeta (𝒰.X i)] : HasPropertyBeta X :=
-  sorry
 
 end HasPropertyBeta
 
 namespace IsDecent
 
-/-- Decency descends along a Zariski covering of an algebraic space. -/
-theorem of_zariskiCover {S : Scheme.{u}} {X : AlgebraicSpace S} (𝒰 : ZariskiCover X)
-    [∀ i, IsDecent (𝒰.X i)] : IsDecent X :=
-  sorry
-
 end IsDecent
 
 namespace IsReasonable
-
-/-- Reasonableness descends along a Zariski covering of an algebraic space. -/
-theorem of_zariskiCover {S : Scheme.{u}} {X : AlgebraicSpace S} (𝒰 : ZariskiCover X)
-    [∀ i, IsReasonable (𝒰.X i)] : IsReasonable X :=
-  sorry
 
 end IsReasonable
 
 namespace IsVeryReasonable
 
-/-- Very reasonableness descends along a Zariski covering of an algebraic space. -/
-theorem of_zariskiCover {S : Scheme.{u}} {X : AlgebraicSpace S} (𝒰 : ZariskiCover X)
-    [∀ i, IsVeryReasonable (𝒰.X i)] : IsVeryReasonable X :=
-  sorry
-
 end IsVeryReasonable
 
 namespace IsAbsolutelyZariskiLocallyQuasiSeparated
 
-/-- Absolute Zariski-local quasi-separatedness descends along a Zariski covering. -/
-theorem of_zariskiCover {S : Scheme.{u}} {X : AlgebraicSpace S} (𝒰 : ZariskiCover X)
-    [∀ i, IsAbsolutelyZariskiLocallyQuasiSeparated (𝒰.X i)] :
-    IsAbsolutelyZariskiLocallyQuasiSeparated X :=
-  sorry
-
 end IsAbsolutelyZariskiLocallyQuasiSeparated
 
 namespace IsScheme
-
-/-- Being a scheme descends along a Zariski covering of an algebraic space. -/
-theorem of_zariskiCover {S : Scheme.{u}} {X : AlgebraicSpace S} (𝒰 : ZariskiCover X)
-    [∀ i, IsScheme (𝒰.X i)] : IsScheme X :=
-  sorry
 
 end IsScheme
 

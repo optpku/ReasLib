@@ -92,32 +92,6 @@ def ofDiagram
   basePoint := basePoint
   residueExtension := residueExtension
 
-/-- Reconstructing a one-step dévissage at `x` from all of its fields returns the
-original chosen dévissage. -/
-theorem ofDiagram_self (D : OneStepDevissageAt X ℱ x) :
-    ofDiagram D.toOneStepDevissage D.supportPoint D.z D.y D.supportPoint_eq
-      D.maximalSupportDimension D.i_z D.π_z D.distinguishedFiber D.basePoint
-      D.residueExtension = D := sorry
-
-/-- The distinguished support point realizes the full dimension of the fibre support. -/
-theorem maximalSupportDimension_eq (D : OneStepDevissageAt X ℱ x) :
-    topologicalKrullDimAt D.supportPoint =
-      fiberSupportDimension X.hom ℱ (X.hom x) := sorry
-
-/-- The two distinguished-point equations in a one-step dévissage at `x`. -/
-theorem mapsDistinguishedPoint (D : OneStepDevissageAt X ℱ x) :
-    D.toOneStepDevissage.i.left D.z = x ∧
-      D.toOneStepDevissage.π.left D.z = D.y := sorry
-
-/-- The fibre of the finite map over the distinguished point is a singleton. -/
-theorem distinguishedFiber_eq (D : OneStepDevissageAt X ℱ x) :
-    D.toOneStepDevissage.π.left ⁻¹' {D.y} = {D.z} := sorry
-
-/-- The residue-field extension at the distinguished point is purely transcendental. -/
-theorem residueExtension_isPurelyTranscendental (D : OneStepDevissageAt X ℱ x) :
-    ((S.residueFieldCongr D.basePoint).inv ≫
-      D.toOneStepDevissage.Y.hom.residueFieldMap D.y).hom.IsPurelyTranscendental := sorry
-
 end OneStepDevissageAt
 
 end AlgebraicGeometry.Scheme.Modules

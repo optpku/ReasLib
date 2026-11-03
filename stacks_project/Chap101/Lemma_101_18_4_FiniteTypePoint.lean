@@ -28,31 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-#check (AlgebraicGeometry.AlgebraicStack.IsFiniteTypePoint :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X], Points X → Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.isFiniteTypePoint_iff :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    [AlgebraicStack X] (x : Points X),
-    IsFiniteTypePoint x ↔
-      ∃ p : FieldValuedPoint X, LocallyOfFiniteType p.hom ∧ Points.mk p = x)
-
-#check (AlgebraicGeometry.AlgebraicStack.IsFiniteTypePoint.of_fieldValuedPoint :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    [AlgebraicStack X] (p : FieldValuedPoint X) [LocallyOfFiniteType p.hom],
-    IsFiniteTypePoint (Points.mk p))
-
-#check (AlgebraicGeometry.AlgebraicStack.IsFiniteTypePoint.exists_fieldValuedPoint :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    [AlgebraicStack X] {x : Points X} (hx : IsFiniteTypePoint x),
-    ∃ p : FieldValuedPoint X, LocallyOfFiniteType p.hom ∧ Points.mk p = x)
-
-#check (AlgebraicGeometry.AlgebraicStack.finiteTypePoints :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X], Set (Points X))
-
-#check (AlgebraicGeometry.AlgebraicStack.mem_finiteTypePoints_iff :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    [AlgebraicStack X] {x : Points X},
-    x ∈ finiteTypePoints X ↔ IsFiniteTypePoint x)
-
 end AlgebraicGeometry.AlgebraicStack

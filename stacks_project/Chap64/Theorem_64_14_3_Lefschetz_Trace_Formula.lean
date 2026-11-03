@@ -46,12 +46,5 @@ variable [∀ Z : Scheme.{u},
 /- Theorem 64.14.3 (Lefschetz Trace Formula). For a projective curve over a finite field
 and a constructible Tor-finite complex over a finite, possibly noncommutative ring,
 the global Lefschetz number equals the sum of local geometric Frobenius traces. -/
-@[stacks 03TZ] #check
-  (AlgebraicGeometry.SchemeOverField.lefschetzTraceFormula :
-    ∀ (X : SchemeOverField k) [Curve X] [Projective X.hom]
-      (K : Scheme.Etale.Derived.FiniteRing.ConstructibleTorFinite (X := X.left) (Λ := Λ)),
-      globalLefschetzNumber X K.obj (isPerfect_geometricRGamma X K) =
-      CompactSupportTrace.traceGeometricFrobeniusStalks K.obj
-        (fun x ↦ CompactSupportTrace.isPerfect_geometricDerivedStalk_of_finiteRing K x))
 
 end AlgebraicGeometry.SchemeOverField

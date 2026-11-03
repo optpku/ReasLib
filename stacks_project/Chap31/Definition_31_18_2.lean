@@ -25,13 +25,4 @@ universe u
 
 /- Definition 31.18.2: A relative effective Cartier divisor on `X/S` is an effective Cartier
 divisor `D` on `X` whose induced morphism to `S` is flat. -/
-@[stacks 062T] #check
-  (AlgebraicGeometry.IsRelativeEffectiveCartierDivisor :
-    {X S : AlgebraicGeometry.Scheme.{u}} → (X ⟶ S) → X.IdealSheafData → Prop)
 
-#check
-  (AlgebraicGeometry.isRelativeEffectiveCartierDivisor_iff :
-    ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (D : X.IdealSheafData),
-      AlgebraicGeometry.IsRelativeEffectiveCartierDivisor f D ↔
-        AlgebraicGeometry.IsEffectiveCartierDivisor D.subschemeι ∧
-          AlgebraicGeometry.Flat (D.subschemeι ≫ f))

@@ -22,11 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.LocallyOfFiniteType
 
-/-- Local finite type of scheme morphisms is local on the source for the fppf precoverage. -/
-instance isLocalAtSourceFppf :
-    CategoryTheory.MorphismProperty.IsLocalAtSource
-      (@AlgebraicGeometry.LocallyOfFiniteType :
-        CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fppfPrecoverage := sorry
-
 end AlgebraicGeometry.LocallyOfFiniteType

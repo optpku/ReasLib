@@ -17,9 +17,4 @@ equivalence of categories `FP_S ⥤ FP_U ×_{FP_V} FP_{Spec(𝒪_{S,s})}`, where
 `FP_T` is the category of algebraic spaces of finite presentation over `T`.
 Here `V` is `(S.fromSpecStalk s) ⁻¹ᵁ U` when `U = S \ {s}`, and the functor is
 `AlgebraicGeometry.AlgebraicSpace.FinitePresentationOver.stalkGlueFunctor U s`. -/
-@[stacks 0E90] #check
-  (AlgebraicGeometry.AlgebraicSpace.FinitePresentationOver.stalkGlueFunctor_isEquivalence :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} (U : S.Opens)
-      [AlgebraicGeometry.QuasiCompact U.ι] (s : S),
-      s ∈ closedPoints S → (U : Set S) = ({s} : Set S)ᶜ →
-      (AlgebraicGeometry.AlgebraicSpace.FinitePresentationOver.stalkGlueFunctor U s).IsEquivalence)
+

@@ -31,17 +31,4 @@ namespace DerivedCategory
 
 variable {R : Type u} [Ring R]
 
-/-- Lemma 15.75.5: perfect objects of `DerivedCategory (ModuleCat R)` are stable under
-retracts. -/
-@[stacks 066S "perfect derived objects are stable under retracts"]
-instance isPerfect_isStableUnderRetracts :
-    ObjectProperty.IsStableUnderRetracts
-      (IsPerfect : ObjectProperty (DerivedCategory (ModuleCat R))) := sorry
-
-/-- Lemma 15.75.5: both summands of a perfect binary biproduct are perfect. -/
-@[stacks 066S "perfect binary biproduct summands"]
-theorem isPerfect_summands_of_biprod
-    (K L : DerivedCategory (ModuleCat R)) (hKL : (K ⊞ L).IsPerfect) :
-    K.IsPerfect ∧ L.IsPerfect := sorry
-
 end DerivedCategory

@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.164.2 [stacks 033F]: canonical recall of reducedness descent along
 a faithfully flat ring homomorphism. -/
-@[stacks 033F]
-#check @RingHom.FaithfullyFlat.isReduced
+

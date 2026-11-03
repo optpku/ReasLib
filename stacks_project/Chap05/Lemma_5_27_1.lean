@@ -28,9 +28,6 @@ variable {X : Type u} [TopologicalSpace X]
   U.isCompact.isRetrocompact U.isOpen)
 
 /- Lemma 5.27.1 (3): the reusable finite compact-open refinement includes compact overlaps. -/
-@[stacks 0069 "finite subordinate compact-open coverings with compact overlaps"]
-#check CompactOpens.FiniteCoverRefinement.exists_withCompactIntersections
-#check CompactOpens.FiniteCoverRefinement.nonempty_of_cover
 
 /- A refinement witness exposes its finite family, cover equation, subordination data, and the
 optional compact-intersection property without repeated conjunction elimination. -/

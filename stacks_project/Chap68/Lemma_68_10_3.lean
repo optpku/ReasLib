@@ -29,12 +29,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 locally free morphism of algebraic spaces over `S`. For `y ∈ |Y|` the following
 are equivalent: `y` is in the schematic locus of `Y`, and there exists an affine
 open `U ⊂ X` containing the preimage of `y`. -/
-@[stacks 0BA1] #check
-  (AlgebraicGeometry.AlgebraicSpace.mem_schematicLocus_iff_exists_affineOpen :
-    ∀ {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Surjective f] [FiniteLocallyFree f]
-    (y : Points Y),
-    y ∈ (schematicLocus Y).pointsSet ↔
-      ∃ U : OpenSubspace X, IsAffine U.X ∧ Points.map f ⁻¹' {y} ⊆ U.pointsSet)
 
 end AlgebraicGeometry.AlgebraicSpace

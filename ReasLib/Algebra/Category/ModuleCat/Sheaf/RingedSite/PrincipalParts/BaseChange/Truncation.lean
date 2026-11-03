@@ -37,10 +37,4 @@ variable {F : ringedSiteModuleCategory J O₂}
 variable {F' : ringedSiteModuleCategory J O₂'}
 variable (alpha : F ⟶ (restrictionAlong b).obj F')
 
-/-- Base change of principal-parts sheaves commutes with truncation of the order bound. -/
-@[stacks 0G3W "sheaf base change commutes with truncation"]
-theorem map_truncate {k l : ℕ} (h : k ≤ l) :
-    map sq alpha l ≫ (restrictionAlong b).map (PrincipalParts.truncate phi' F' h) =
-      PrincipalParts.truncate phi F h ≫ map sq alpha k := sorry
-
 end SheafOfModules.RingedSite.PrincipalParts.BaseChange

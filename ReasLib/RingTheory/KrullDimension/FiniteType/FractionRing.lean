@@ -29,18 +29,4 @@ variable {k : Type u} [Field k]
 variable {S : Type v} [CommRing S] [IsDomain S] [Algebra k S]
   [Algebra.FiniteType k S]
 
-/-- The Krull dimension of a finite-type domain over a field is the
-transcendence degree of its fraction field. -/
-@[stacks 00P0 "(1), global fraction-field dimension"]
-theorem ringKrullDim_eq_trdeg_fractionRing :
-    ringKrullDim S = Cardinal.toNat (Algebra.trdeg k (FractionRing S)) := sorry
-
-/-- Every maximal localization of a finite-type domain has dimension equal to
-the transcendence degree of its fraction field. -/
-@[stacks 00P0 "(2), maximal-local dimension"]
-theorem ringKrullDim_localizationAtMaximal_eq_trdeg_fractionRing
-    (m : MaximalSpectrum S) :
-    ringKrullDim (Localization.AtPrime m.asIdeal) =
-      Cardinal.toNat (Algebra.trdeg k (FractionRing S)) := sorry
-
 end Algebra.FiniteType

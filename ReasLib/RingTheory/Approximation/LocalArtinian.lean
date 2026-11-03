@@ -207,42 +207,6 @@ variable {m : ℕ} {f : MvPolynomial (Fin m) k →ₐ[k] A}
 variable {q : PrimeSpectrum A} {n : ℕ+}
 variable {F : Factorisation f q n} {a : A}
 
-/-- Refining the intermediate ring preserves the complete quotient
-factorisation from the polynomial source to the target. -/
-@[stacks 07FI "source factorisation refinement specification"]
-theorem sourceFactor (P : PowerRefinement F a) :
-    P.toTarget.comp (P.fromSource.comp F.fromSource) =
-      quotientMap f q (n := n) := by
-  apply AlgHom.ext
-  intro x
-  exact (DFunLike.congr_fun P.toRingHom.factor (F.fromSource x)).trans
-    (DFunLike.congr_fun F.base.factor x)
-
-/-- The defining and derived properties of an algebra-level power refinement. -/
-@[stacks 07FI "source factorisation refinement specification"]
-theorem spec (P : PowerRefinement F a) :
-    IsArtinianRing P.mid ∧
-      IsLocalRing P.mid ∧
-      IsLocalHom P.fromSource.toRingHom ∧
-      IsLocalHom P.toTarget.toRingHom ∧
-      P.toTarget.comp P.fromSource = F.toTarget ∧
-      P.toTarget.comp (P.fromSource.comp F.fromSource) =
-        quotientMap f q (n := n) ∧
-      P.fromSource.toRingHom.EssSmooth ∧
-      P.toTarget.toRingHom.Flat ∧
-      RingHom.PowerImage.InRange P.toTarget.toRingHom
-        (targetClass q n a) P.exponent := by
-  have hsource : IsLocalHom P.fromSource.toRingHom := by
-    apply ((IsLocalRing.local_hom_TFAE _).out 4 0).mp
-    exact IsLocalRing.eq_maximalIdeal (IsArtinianRing.isMaximal_of_isPrime _)
-  have htarget : IsLocalHom P.toTarget.toRingHom := by
-    apply ((IsLocalRing.local_hom_TFAE _).out 4 0).mp
-    exact IsLocalRing.eq_maximalIdeal (IsArtinianRing.isMaximal_of_isPrime _)
-  have hfactor : P.toTarget.comp P.fromSource = F.toTarget :=
-    AlgHom.ext fun x => DFunLike.congr_fun P.toRingHom.factor x
-  exact ⟨inferInstance, inferInstance, hsource, htarget, hfactor, P.sourceFactor,
-    P.toRingHom.smooth, P.toRingHom.flat, P.toRingHom.power_mem⟩
-
 end PowerRefinement
 
 end
@@ -254,18 +218,6 @@ section
 variable [Field k] [CommRing A] [Algebra k A]
 variable {m : ℕ} {f : MvPolynomial (Fin m) k →ₐ[k] A}
 variable {q : PrimeSpectrum A} {n : ℕ+}
-
-/-- Every intermediate factorisation in positive characteristic admits an
-algebra-level power refinement for every ambient element. -/
-@[stacks 07FI "existence of a source factorisation power refinement"]
-theorem nonempty [IsNoetherianRing A]
-    {p : ℕ} [Fact p.Prime] [CharP k p]
-    (F : Factorisation f q n) (a : A) :
-    Nonempty (PowerRefinement F a) := by
-  letI : CharP F.mid p :=
-    CharP.of_ringHom_of_ne_zero (algebraMap k F.mid) p (Fact.out : p.Prime).ne_zero
-  exact AlgHom.Artinian.PowerRefinement.nonempty (p := p)
-    F.toTarget F.flat (targetClass q n a)
 
 end
 
@@ -404,16 +356,6 @@ section
 variable [Field k] [CommRing A] [Algebra k A]
 
 namespace PolynomialFactorisation
-
-/-- Lemma 16.11.2: a finite subset of a positive maximal-ideal-power
-quotient of a geometrically regular local algebra is captured by a flat
-local Artinian factorization from a localized polynomial algebra. -/
-@[stacks 07FH]
-theorem Capture.nonempty
-    {p : ℕ} [Fact p.Prime] [CharP k p] [Algebra.IsGeometricallyRegular k A]
-    [IsNoetherianRing A] (q : PrimeSpectrum A) (n : ℕ+)
-    (E : Finset (TargetQuotient q n)) :
-    Nonempty (Capture.{u, v, max u v} (k := k) (A := A) q n E) := sorry
 
 end PolynomialFactorisation
 

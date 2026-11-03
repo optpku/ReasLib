@@ -38,8 +38,6 @@ variable (f' : OB' ⟶ O')
 variable (F : ringedSiteModuleCategory.{u, v, max u v, max u v} J O)
 
 /- Flat-lift isomorphism classes use compatible isomorphisms of middle modules. -/
-#check (SheafOfModules.RingedSite.FirstOrderThickening.FlatLift.IsoClass π f' F :
-  Type (max u v + 1))
 
 end FlatLift
 end SheafOfModules.RingedSite.FirstOrderThickening

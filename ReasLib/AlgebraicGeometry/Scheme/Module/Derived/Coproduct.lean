@@ -20,17 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
-/-- Derived modules on a scheme whose cohomology is quasi-coherent admit coproducts indexed
-by types in the scheme's universe. -/
-instance hasCoproducts (X : Scheme.{u}) :
-    HasCoproducts.{u}
-      (DerivedCategory.CohomologyIn
-        (RingedSpace.quasiCoherentModuleProperty X.toRingedSpace)) := sorry
-
-/-- The inclusion of derived modules with quasi-coherent cohomology into all derived modules
-preserves coproducts indexed by types in the scheme's universe. -/
-instance inclusionPreservesCoproducts (X : Scheme.{u}) (I : Type u) :
-    PreservesColimitsOfShape (Discrete I)
-      (Scheme.ModuleDerived.Quasicoherent.inclusion X) := sorry
-
 end AlgebraicGeometry.Scheme.DerivedQCoh

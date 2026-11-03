@@ -29,21 +29,4 @@ variable {R : Type u} [CommRing R]
 
 namespace IsReduced
 
-/-- A reduced Noetherian ring satisfies Serre's condition `(R₀)`. -/
-@[stacks 031R "reduced rings satisfy R₀"]
-instance serreConditionR_zero [IsNoetherianRing R] [IsReduced R] : R ⊧ (R₀) := sorry
-
-/-- A reduced Noetherian ring satisfies Serre's condition `(S₁)`. -/
-@[stacks 031R "reduced rings satisfy S₁"]
-instance serreConditionS_one [IsNoetherianRing R] [IsReduced R] : R ⊧ (S₁) := sorry
-
-/-- Serre's conditions `(R₀)` and `(S₁)` imply reducedness for a Noetherian ring. -/
-@[stacks 031R "reducedness from R₀ and S₁"]
-theorem of_serre (hR : R ⊧ (R₀)) (hS : R ⊧ (S₁)) : IsReduced R := sorry
-
-/-- A Noetherian commutative ring is reduced exactly when it satisfies `(R₀)` and `(S₁)`. -/
-@[stacks 031R "reducedness and Serre conditions"]
-theorem iff_serre [IsNoetherianRing R] :
-    IsReduced R ↔ R ⊧ (R₀) ∧ R ⊧ (S₁) := sorry
-
 end IsReduced

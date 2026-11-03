@@ -32,16 +32,4 @@ def projection (n d : ℕ) : familyScheme n d ⟶ baseScheme n d :=
   AlgebraicGeometry.Spec.map
     (CommRingCat.ofHom (algebraMap (CoefficientRing n d) (CoordinateRing n d)))
 
-/-- The open locus of the universal family where the projection is finite type and
-quasi-finite at each point. -/
-def quasiFiniteOpen (n d : ℕ+) : (familyScheme n d).Opens :=
-  quasiFiniteLocus (projection n d)
-
-/-- An open of the universal family is contained in the quasi-finite locus exactly when each
-of its points is a point where the universal projection is quasi-finite. -/
-theorem le_quasiFiniteOpen_iff (n d : ℕ+) (U : (familyScheme n d).Opens) :
-    U ≤ quasiFiniteOpen n d ↔
-      ∀ x : familyScheme n d, x ∈ U →
-        AlgebraicGeometry.Scheme.Hom.FiniteType.QuasiFiniteAt (projection n d) x := sorry
-
 end UniversalPolynomialSystem

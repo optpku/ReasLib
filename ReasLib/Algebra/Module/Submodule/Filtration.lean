@@ -70,21 +70,9 @@ namespace Representative
 
 namespace Cycle
 
-/-- Intrinsic cycles lie in every eventual cycle stage. -/
-@[stacks 012F "intrinsic cycles lie in the eventual cycle representative"]
-theorem kernel_le_eventual
-    (d : M →ₗ[R] N) (F : ℤ → Submodule R M) (G : ℤ → Submodule R N) (p : ℤ) :
-    kernelRepresentative d F p ≤ eventualCycleRepresentative d F G p := sorry
-
 end Cycle
 
 namespace Boundary
-
-/-- Eventual boundaries lie in the intrinsic boundary stage. -/
-@[stacks 012F "eventual boundaries lie in the intrinsic boundary representative"]
-theorem eventual_le_range
-    (d : M →ₗ[R] N) (F : ℤ → Submodule R M) (G : ℤ → Submodule R N) (p : ℤ) :
-    eventualBoundaryRepresentative d F G p ≤ rangeRepresentative d G p := sorry
 
 end Boundary
 
@@ -102,24 +90,6 @@ def weakConvergenceCriterion (d : M →ₗ[R] M) (F : ℤ → Submodule R M) : P
       kernelRepresentative d F p = eventualCycleRepresentative d F F p
 
 namespace WeakConvergence
-
-/-- Extract the eventual-boundary equality in one filtration degree. -/
-theorem eventualBoundary_eq {d : M →ₗ[R] M} {F : ℤ → Submodule R M}
-    (h : weakConvergenceCriterion d F) (p : ℤ) :
-    eventualBoundaryRepresentative d F F p = rangeRepresentative d F p := sorry
-
-/-- Extract the eventual-cycle equality in one filtration degree. -/
-theorem kernel_eq_eventualCycle {d : M →ₗ[R] M} {F : ℤ → Submodule R M}
-    (h : weakConvergenceCriterion d F) (p : ℤ) :
-    kernelRepresentative d F p = eventualCycleRepresentative d F F p := sorry
-
-/-- Build weak convergence from the two pointwise representative equalities. -/
-theorem of_equalities {d : M →ₗ[R] M} {F : ℤ → Submodule R M}
-    (hB : ∀ p : ℤ,
-      eventualBoundaryRepresentative d F F p = rangeRepresentative d F p)
-    (hZ : ∀ p : ℤ,
-      kernelRepresentative d F p = eventualCycleRepresentative d F F p) :
-    weakConvergenceCriterion d F := sorry
 
 end WeakConvergence
 

@@ -38,36 +38,4 @@ variable [HasWeakSheafify J AddCommGrpCat.{w}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable {O : Sheaf J CommRingCat.{w}}
 
-/-- Lemma 21.18.6 (1): a K-flat complex has K-flat module-stalk complexes. -/
-@[stacks 0DEN "(1)"]
-theorem IsKFlat.stalk
-    {K : CochainComplex (ringedSiteModuleCategory.{u, v, w, w} J O) ℤ}
-    (hK : K.IsKFlat) (p : GrothendieckTopology.Point.{w} J) :
-    ((p.moduleStalkComplex O).obj K).IsKFlat := sorry
-
-/-- K-flatness is detected by any conservative indexed family of module-stalk functors. -/
-@[stacks 0DEN "conservative family"]
-theorem isKFlat_iff_forall_stalk_of_isConservativeFamily
-    {I : Type t} (points : I → GrothendieckTopology.Point.{w} J)
-    (hpoints : (ofObj points).IsConservativeFamilyOfPoints)
-    (K : CochainComplex (ringedSiteModuleCategory.{u, v, w, w} J O) ℤ) :
-    K.IsKFlat ↔ ∀ i : I, (((points i).moduleStalkComplex O).obj K).IsKFlat := sorry
-
-/-- Lemma 21.18.6 (2): on a site with enough points, stalkwise K-flatness implies K-flatness. -/
-theorem isKFlat_of_forall_stalk_of_hasEnoughPoints
-    [GrothendieckTopology.HasEnoughPoints.{w} J]
-    {K : CochainComplex (ringedSiteModuleCategory.{u, v, w, w} J O) ℤ}
-    (hK : ∀ p : GrothendieckTopology.Point.{w} J,
-      ((p.moduleStalkComplex O).obj K).IsKFlat) :
-    K.IsKFlat := sorry
-
-/-- On a site with enough points, K-flatness is equivalent to K-flatness of all module-stalk
-complexes. -/
-@[stacks 0DEN "(2)"]
-theorem isKFlat_iff_forall_stalk_of_hasEnoughPoints
-    [GrothendieckTopology.HasEnoughPoints.{w} J]
-    (K : CochainComplex (ringedSiteModuleCategory.{u, v, w, w} J O) ℤ) :
-    K.IsKFlat ↔ ∀ p : GrothendieckTopology.Point.{w} J,
-      ((p.moduleStalkComplex O).obj K).IsKFlat := sorry
-
 end SheafOfModules.RingedSite.CochainComplex

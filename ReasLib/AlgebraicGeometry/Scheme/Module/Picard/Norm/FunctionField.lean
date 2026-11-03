@@ -30,13 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- A finite surjective morphism between integral schemes with normal target admits a norm whose
-degree is the degree of its induced extension of function fields. -/
-@[stacks 0BD3]
-theorem exists_norm_of_isFinite_of_surjective_of_isNormal
-    {X Y : Scheme.{u}} (π : X ⟶ Y) [IsIntegral X] [IsIntegral Y]
-    [IsFinite π] [Surjective π] (hY : Y.isNormal) :
-    ∃ N : FiniteMorphismNorm π,
-      IsFiniteMorphismNorm π π.inducedFunctionFieldDegree N := sorry
-
 end AlgebraicGeometry.Scheme

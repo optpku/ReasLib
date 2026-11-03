@@ -132,10 +132,4 @@ theorem infiniteMaximalSpectrum_of_pos_ringKrullDim (hdim : 0 < ringKrullDim S) 
   exact not_lt_of_ge
     (ringKrullDimZero_iff_ringKrullDim_eq_zero.mp hdim_zero).le hdim
 
-/-- Lemma 10.63.20 (Tag 0GEC): a positive-dimensional finite-type algebra over a field contains
-a non-zero-divisor that is not a unit. -/
-@[stacks 0GEC]
-theorem exists_nonZeroDivisor_nonunit_of_pos_ringKrullDim (hdim : 0 < ringKrullDim S) :
-    ∃ f : S, f ∈ nonZeroDivisors S ∧ ¬ IsUnit f := sorry
-
 end Algebra.FiniteType

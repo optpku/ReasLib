@@ -123,37 +123,9 @@ theorem HasFiniteRefinement.quasiCompact
 
 namespace HasFiniteRefinement.Counterexample
 
-/-- There are chosen-cover sites where quasi-compactness does not imply the finite-refinement
-property. The category and pullback structures are existential data, so their `letI` binders are
-scoped to the chosen counterexample rather than installed as ambient instances. -/
-theorem quasiCompact :
-    ∃ (D : Type u) (categoryD : Category.{v} D)
-      (pullbacksD : Limits.HasPullbacks D),
-      -- Local instance justification (noncanonical choice): The chosen category types the witness.
-      letI : Category.{v} D := categoryD
-      -- Local instance justification (noncanonical choice): The chosen pullbacks type the witness.
-      letI : Limits.HasPullbacks D := pullbacksD
-      ∃ (K : Pretopology D) (V : D),
-        K.toPrecoverage.QuasiCompactObject V ∧
-          ¬ K.toPrecoverage.HasFiniteRefinement V := sorry
-
 end HasFiniteRefinement.Counterexample
 
 namespace HasFiniteSubcover.Counterexample
-
-/-- There are chosen-cover sites where the finite-refinement property does not imply the finite
-selected-subcover property. The category and pullback structures are existential data, so their
-`letI` binders are scoped to the chosen counterexample rather than installed globally. -/
-theorem finiteRefinement :
-    ∃ (D : Type u) (categoryD : Category.{v} D)
-      (pullbacksD : Limits.HasPullbacks D),
-      -- Local instance justification (noncanonical choice): The chosen category types the witness.
-      letI : Category.{v} D := categoryD
-      -- Local instance justification (noncanonical choice): The chosen pullbacks type the witness.
-      letI : Limits.HasPullbacks D := pullbacksD
-      ∃ (K : Pretopology D) (V : D),
-        K.toPrecoverage.HasFiniteRefinement V ∧
-          ¬ K.toPrecoverage.HasFiniteSubcover V := sorry
 
 end HasFiniteSubcover.Counterexample
 
@@ -218,14 +190,6 @@ theorem HasFiniteRefinement.quasiCompact
   exact Sieve.ofArrows_mk _ _ (⟨α i, Set.mem_range_self i⟩ : Set.range α)
 
 namespace HasFiniteRefinement
-
-/-- A site with finite limits and a finite refinement for every covering sieve has enough
-points.  The site-wide hypothesis is explicit rather than an ambient instance so that local
-applications do not need to install a noncanonical typeclass. -/
-theorem hasEnoughPoints
-    {J : GrothendieckTopology C} [Limits.HasFiniteLimits C]
-    (hJ : ∀ X : C, HasFiniteRefinement J X) :
-    HasEnoughPoints.{max (u + 1) (v + 1)} J := sorry
 
 end HasFiniteRefinement
 

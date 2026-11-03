@@ -33,13 +33,4 @@ variable {ι : Type v} {U : ι → Opens X}
 def subordinateOpens (U : ι → Opens X) : Set (Opens X) :=
   { W | ∃ i, W ≤ U i }
 
-/-- Membership in the subordinate opens is exactly containment in one member of the indexed
-family. -/
-@[simp] theorem mem_subordinateOpens_iff {W : Opens X} :
-    W ∈ subordinateOpens U ↔ ∃ i, W ≤ U i := sorry
-
-/-- If an indexed family covers `X`, its subordinate opens form a topological basis. -/
-theorem subordinateOpens_isBasis (hU : IsOpenCover U) :
-    Opens.IsBasis (subordinateOpens U) := sorry
-
 end TopologicalSpace.OpenCover

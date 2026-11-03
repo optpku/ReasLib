@@ -65,25 +65,6 @@ noncomputable def restrictTensorComplexIso
     restrictedComplex (S := S) K ≅ tensorComplex (S := S) K :=
   (restrictTensorComplexNatIso (R := R) (S := S) c).app K
 
-/-- The component in degree `i` of the complex comparison is the module-level restricted
-scalar-extension comparison. -/
-@[simp, stacks 09PQ "degreewise restricted scalar extension comparison"]
-theorem restrictTensorComplexIso_app
-    (K : HomologicalComplex (ModuleCat R) c) (i : ι) :
-    HomologicalComplex.Hom.isoApp
-        (restrictTensorComplexIso (S := S) K) i =
-      restrictTensorIso (R := R) (S := S) (K.X i) := sorry
-
-/-- The restricted scalar-extension complex comparison is natural in the complex. -/
-@[reassoc]
-theorem restrictTensorComplexIso_hom_naturality
-    {K L : HomologicalComplex (ModuleCat R) c} (f : K ⟶ L) :
-    ((ModuleCat.restrictScalars (algebraMap R S)).mapHomologicalComplex c).map
-          (((ModuleCat.extendScalars (algebraMap R S)).mapHomologicalComplex c).map f) ≫
-        (restrictTensorComplexIso (S := S) L).hom =
-      (restrictTensorComplexIso (S := S) K).hom ≫
-        ((tensorLeft (ModuleCat.of R S)).mapHomologicalComplex c).map f := sorry
-
 /-- Tag 09PQ: homology after restricting an extended complex is canonically the homology of
 the degreewise tensor complex. -/
 @[stacks 09PQ "homology of restricted scalar extension"]
@@ -92,17 +73,5 @@ noncomputable def restrictTensorHomologyIso
     (restrictedComplex (S := S) K).homology i ≅
       (tensorComplex (S := S) K).homology i :=
   HomologicalComplex.homologyMapIso (restrictTensorComplexIso (S := S) K) i
-
-/-- The restricted scalar-extension homology comparison is natural in maps of complexes. -/
-@[reassoc]
-theorem restrictTensorHomologyIso_hom_naturality
-    {K L : HomologicalComplex (ModuleCat R) c} (f : K ⟶ L) (i : ι) :
-    HomologicalComplex.homologyMap
-          (((ModuleCat.restrictScalars (algebraMap R S)).mapHomologicalComplex c).map
-            (((ModuleCat.extendScalars (algebraMap R S)).mapHomologicalComplex c).map f)) i ≫
-        (restrictTensorHomologyIso (S := S) L i).hom =
-      (restrictTensorHomologyIso (S := S) K i).hom ≫
-        HomologicalComplex.homologyMap
-          (((tensorLeft (ModuleCat.of R S)).mapHomologicalComplex c).map f) i := sorry
 
 end ModuleCat.ExtendScalars

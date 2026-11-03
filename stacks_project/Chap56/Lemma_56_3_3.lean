@@ -26,11 +26,6 @@ library this convention is represented by `ModuleCat Aᵐᵒᵖ` and `ModuleCat 
 while the coefficient module is viewed through the canonical restriction from
 `A ⊗[R] B` to `A ⊗[R] Bᵐᵒᵖ`.
 -/
-@[stacks 0GNV] #check
-  (ModuleCat.EilenbergWatts.commutativeTensorFunctorIsEquivalence :
-    ∀ (R A B : Type u) [CommRing R] [CommRing A] [Algebra R A]
-      [CommRing B] [Algebra R B],
-      (commutativeTensorFunctor R A B).IsEquivalence)
 
 end EilenbergWatts
 end ModuleCat

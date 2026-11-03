@@ -29,18 +29,6 @@ variable [FinitePresentation R A]
 
 namespace SingularIdeal
 
-/-- Elkik's description of the singular ideal using strictly standard
-elements. -/
-@[stacks 07CA "Elkik's singular ideal theorem"]
-theorem eq_radical_span_strictlyStandard :
-    singularIdeal R A = (Ideal.span { a | IsStrictlyStandard R a }).radical := sorry
-
-/-- Elkik's description of the singular ideal using elementary standard
-elements. -/
-@[stacks 07CA "Elkik's singular ideal theorem"]
-theorem eq_radical_span_elementaryStandard :
-    singularIdeal R A = (Ideal.span { a | IsElementaryStandard R a }).radical := sorry
-
 end SingularIdeal
 
 end Algebra

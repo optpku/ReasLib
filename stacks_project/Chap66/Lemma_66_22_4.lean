@@ -25,24 +25,4 @@ point of `|X|`, and let `d : WithBot ℕ∞`. The following are equivalent: the 
 local ring of `X` at `x` is `d`; `ringKrullDim (etaleLocalRing X xbar) = d` for some geometric
 point `xbar` lying over `x`; and `ringKrullDim (etaleLocalRing X xbar) = d` for every geometric
 point `xbar` lying over `x`. -/
-@[stacks 04N9] #check
-  (AlgebraicGeometry.AlgebraicSpace.etaleLocalRing_ringKrullDim_tfae :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (x : Points X) (d : WithBot ℕ∞),
-    List.TFAE
-      [localRingDimAt x = d,
-        ∃ xbar : GeometricPoint X, xbar.liesOver x ∧ ringKrullDim (etaleLocalRing X xbar) = d,
-        ∀ xbar : GeometricPoint X, xbar.liesOver x → ringKrullDim (etaleLocalRing X xbar) = d])
 
-#check (AlgebraicGeometry.AlgebraicSpace.ringKrullDim_etaleLocalRing_eq :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (xbar : GeometricPoint X),
-    ringKrullDim (etaleLocalRing X xbar) = localRingDimAt xbar.image)
-
-#check (AlgebraicGeometry.AlgebraicSpace.localRingDimAt_eq_iff_exists_etaleLocalRing :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (x : Points X) (d : WithBot ℕ∞),
-    localRingDimAt x = d ↔
-      ∃ xbar : GeometricPoint X, xbar.liesOver x ∧ ringKrullDim (etaleLocalRing X xbar) = d)
-
-#check (AlgebraicGeometry.AlgebraicSpace.localRingDimAt_eq_iff_forall_etaleLocalRing :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (x : Points X) (d : WithBot ℕ∞),
-    localRingDimAt x = d ↔
-      ∀ xbar : GeometricPoint X, xbar.liesOver x → ringKrullDim (etaleLocalRing X xbar) = d)

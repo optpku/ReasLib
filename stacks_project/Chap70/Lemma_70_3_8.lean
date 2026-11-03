@@ -25,26 +25,8 @@ namespace AlgebraicGeometry.Scheme.Over
 `Scheme.fppfTopology.over S` and `{U_j ⟶ S}` is an fppf covering such that each
 restriction `(Over.map (U_j ⟶ S)).op ⋙ F` preserves directed affine limits,
 then `F` preserves directed affine limits. -/
-@[stacks 049P] #check
-  (AlgebraicGeometry.Scheme.Over.preservesDirectedAffineLimits_of_fppfCover :
-    ∀ {S : Scheme.{u}}
-    {F : (Over S)ᵒᵖ ⥤ Type v}
-    (hF : Presheaf.IsSheaf (Scheme.fppfTopology.over S) F)
-    (𝒰 : FppfCover.{u, w} S)
-    (h𝒰 : ∀ j : 𝒰.I₀,
-      PreservesDirectedAffineLimits (𝒰.X j) ((Over.map (𝒰.f j)).op ⋙ F)),
-      PreservesDirectedAffineLimits S F)
 
 /- An fppf sheaf on `Over S` that is limit preserving after restriction along
 an indexed fppf covering family `{U_j ⟶ S}` is limit preserving. -/
-#check
-  (AlgebraicGeometry.Scheme.Over.preservesDirectedAffineLimits_of_fppfCovering :
-    ∀ {S : Scheme.{u}}
-    {F : (Over S)ᵒᵖ ⥤ Type v}
-    (hF : Presheaf.IsSheaf (Scheme.fppfTopology.over S) F)
-    {J : Type w} (U : J → Over S) (hU : Scheme.FppfCovering U)
-    (h : ∀ j : J,
-      PreservesDirectedAffineLimits (U j).left ((Over.map (U j).hom).op ⋙ F)),
-      PreservesDirectedAffineLimits S F)
 
 end AlgebraicGeometry.Scheme.Over

@@ -27,23 +27,9 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.FieldExtension
 
-/-- The projection from the field-extension base change back to `X`. -/
-abbrev toSource (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : AlgebraicSpace (Spec (CommRingCat.of k))) :
-    baseChange k K X ⟶ X :=
-  baseChangeSnd k K X
-
 end AlgebraicGeometry.AlgebraicSpace.FieldExtension
 
 #check (AlgebraicGeometry.AlgebraicSpace.FieldExtension.specOver :
   ∀ (k K : Type u) [Field k] [Field K] [Algebra k K],
     AlgebraicSpace (Spec (CommRingCat.of k)))
 
-#check (AlgebraicGeometry.AlgebraicSpace.FieldExtension.baseChange :
-  ∀ (k K : Type u) [Field k] [Field K] [Algebra k K],
-    AlgebraicSpace (Spec (CommRingCat.of k)) → AlgebraicSpace (Spec (CommRingCat.of k)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.FieldExtension.baseChange :
-  ∀ (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X : AlgebraicSpace (Spec (CommRingCat.of k))},
-    X.Modules → (GenericFiber.baseChange k K X).Modules)

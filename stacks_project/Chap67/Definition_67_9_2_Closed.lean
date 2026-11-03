@@ -17,10 +17,3 @@ open CategoryTheory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Closed :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S},
-    (X ⟶ Y) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.UniversallyClosed :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S},
-    (X ⟶ Y) → Prop)

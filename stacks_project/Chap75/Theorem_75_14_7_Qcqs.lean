@@ -21,8 +21,3 @@ open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.HasApproximationByPerfectComplexes.of_qcqs :
-    ∀ {S : Scheme.{u}} (X : AlgebraicSpace S)
-      [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X],
-      HasApproximationByPerfectComplexes X)

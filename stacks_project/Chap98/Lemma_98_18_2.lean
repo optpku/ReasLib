@@ -27,9 +27,5 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 /- Lemma 98.18.2: if `X` is an algebraic stack over a scheme `S`, then the
 category fibred in groupoids `X` satisfies condition (RS*). -/
-@[stacks 0CXP]
-#check (AlgebraicGeometry.GroupoidsOver.instHasStrongRimSchlessinger_algebraicStack :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X],
-    HasStrongRimSchlessinger X)
 
 end AlgebraicGeometry.GroupoidsOver

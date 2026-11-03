@@ -15,9 +15,4 @@ open DifferentialGradedCategory
 
 /- Lemma 22.27.6 (09QM): every closed morphism factors through an admissibly monic map followed
 by a homotopy-retract projection. -/
-@[stacks 09QM]
-#check CompBoundaryAssignment.AdmissibleCones.exists_admissibleMonoFactorization
 
-#check HomotopyRetract
-#check HomotopyRetract.toHomotopyEquiv
-#check HomotopyRetract.homotopyEquivalences_projection

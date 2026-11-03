@@ -23,19 +23,7 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 universe u
 
 /- Lemma 67.45.6 (1): A finite morphism of algebraic spaces is integral. -/
-@[stacks 0414] #check
-  (AlgebraicGeometry.AlgebraicSpace.instIsIntegralHom_of_isFinite :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsFinite f],
-      IsIntegralHom f)
 
 /- Lemma 67.45.6 (2): An integral morphism of algebraic spaces which is locally of
 finite type is finite. -/
-@[stacks 0414] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsFinite.of_isIntegralHom :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [IsIntegralHom f] [LocallyOfFiniteType f], IsFinite f)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsFinite.iff_isIntegralHom :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [LocallyOfFiniteType f], IsFinite f ↔ IsIntegralHom f)

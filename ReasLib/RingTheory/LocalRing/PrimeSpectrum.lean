@@ -16,11 +16,4 @@ universe u
 
 namespace IsLocalRing
 
-/-- A quotient of a commutative local ring has a singleton prime spectrum
-exactly when the radical of the quotient ideal is the maximal ideal. -/
-theorem unique_primeSpectrum_quotient_iff {R : Type u} [CommRing R] [IsLocalRing R]
-    (J : Ideal R) :
-    Nonempty (Unique (PrimeSpectrum (R ⧸ J))) ↔ J.radical = maximalIdeal R :=
-  sorry
-
 end IsLocalRing

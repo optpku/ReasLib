@@ -25,10 +25,6 @@ The source's multiplication is `(λ_ (𝟙_ C)).hom`, and ψ is `β_.hom`. -/
 /- Lemma (0HB0) (2). Removing the middle unit agrees with braiding it to the
 left and then removing it. The source's φ is `α_.inv`, so both composites
 start at `X ⊗ (𝟙_ C ⊗ Y)`. -/
-@[stacks 0HB0] #check
-  (CategoryTheory.MonoidalCategory.tensor_leftUnitor_braiding : ∀ (X Y : C),
-    X ◁ (λ_ Y).hom =
-      (α_ X (𝟙_ C) Y).inv ≫ ((β_ X (𝟙_ C)).hom ▷ Y) ≫ ((λ_ X).hom ▷ Y))
 
 variable (W X Y Z : C)
 

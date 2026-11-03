@@ -27,6 +27,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 /- Lemma 80.3.3: let `S` be a scheme. For a fibre square of presheaves on
 `(Sch/S)_fppf`, if `a : F ⟶ G` is representable by algebraic spaces then so is
 its base change `a' : G' ×_G F ⟶ G'`. -/
-@[stacks 03Y0] #check (AlgebraicGeometry.AlgebraicSpace.representableByAlgebraicSpaces.isStableUnderBaseChange : ∀ {S : AlgebraicGeometry.Scheme.{u}}, CategoryTheory.MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.AlgebraicSpace.representableByAlgebraicSpaces S))
 
 end AlgebraicGeometry.AlgebraicSpace

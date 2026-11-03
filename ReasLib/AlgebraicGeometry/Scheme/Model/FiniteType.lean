@@ -64,13 +64,6 @@ def of {R K : Type u} [CommRing R] [IsDomain R]
     finiteType := h_finiteType
     genericFiberIso := genericFiberIso }
 
-/-- A model of `V` is a flat finite-type morphism to `Spec R` whose generic
-fibre is identified with `V`. -/
-theorem spec {R K : Type u} [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] [Field K] [Algebra R K] [IsFractionRing R K]
-    {V : SchemeOverField K} [FiniteType V.hom] (M : Model R K V) :
-    Flat M.base ∧ FiniteType M.base := sorry
-
 /-- A morphism of models is a morphism over the discrete valuation ring that
 induces the identity on the generic fibre under the chosen identifications. -/
 def IsMorphism {R K : Type u} [CommRing R] [IsDomain R]
@@ -82,35 +75,7 @@ def IsMorphism {R K : Type u} [CommRing R] [IsDomain R]
       (Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap R K)))).map f =
     target.genericFiberIso.hom
 
-/-- The model-morphism predicate is exactly compatibility with the chosen
-generic-fibre identifications. -/
-theorem isMorphism_iff {R K : Type u} [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] [Field K] [Algebra R K] [IsFractionRing R K]
-    {V : SchemeOverField K} [FiniteType V.hom]
-    {source target : Model R K V}
-    {f : Over.mk source.base ⟶ Over.mk target.base} :
-    IsMorphism source target f ↔
-      source.genericFiberIso.hom ≫
-          (Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap R K)))).map f =
-        target.genericFiberIso.hom := sorry
-
-/-- The identity over a model is a morphism of models. -/
-theorem isMorphism_id {R K : Type u} [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] [Field K] [Algebra R K] [IsFractionRing R K]
-    {V : SchemeOverField K} [FiniteType V.hom] (model : Model R K V) :
-    IsMorphism model model (𝟙 (Over.mk model.base)) := sorry
-
 namespace IsMorphism
-
-/-- The composite of two morphisms of models is a morphism of models. -/
-theorem comp {R K : Type u} [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] [Field K] [Algebra R K] [IsFractionRing R K]
-    {V : SchemeOverField K} [FiniteType V.hom]
-    {source middle target : Model R K V}
-    {f : Over.mk source.base ⟶ Over.mk middle.base}
-    {g : Over.mk middle.base ⟶ Over.mk target.base}
-    (hf : IsMorphism source middle f) (hg : IsMorphism middle target g) :
-    IsMorphism source target (f ≫ g) := sorry
 
 end IsMorphism
 

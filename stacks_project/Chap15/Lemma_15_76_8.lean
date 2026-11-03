@@ -26,5 +26,4 @@ stable-isomorphism theorem are owned by `CochainComplex.LocalizationAwayStable`.
 #check @CategoryTheory.CochainComplex.LocalizationAwayStable.elementaryDisk
 @[stacks 0F9V "Lemma 15.76.8 finite disk sums owner"]
 #check @CategoryTheory.CochainComplex.LocalizationAwayStable.finiteDiskSums
-@[stacks 0F9V "Lemma 15.76.8"]
-#check @CategoryTheory.CochainComplex.LocalizationAwayStable.exists_stableIso
+

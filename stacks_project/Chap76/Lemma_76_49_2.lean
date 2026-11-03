@@ -34,14 +34,5 @@ morphism `g : Z' ⟶ Z` factors through the open subspace
 `baseLocus f q ⊂ Z` if and only if the base change
 `Unramified.overBaseChange f q g : X_{Z'} ⟶ Y_{Z'}` is unramified and
 universally injective. -/
-@[stacks 05X9] #check
-  (AlgebraicGeometry.AlgebraicSpace.UnramifiedUniversallyInjective.exists_lift_iff_overBaseChange :
-    ∀ {S : Scheme.{u}}
-    {X Y Z Z' : AlgebraicSpace S} (f : X ⟶ Y) (q : Y ⟶ Z) (g : Z' ⟶ Z)
-    [LocallyOfFiniteType (f ≫ q)] [Closed (f ≫ q)]
-    [Closed (selfFiberToBase f q)],
-    (∃ ℓ : Z' ⟶ (baseLocus f q).X, ℓ ≫ (baseLocus f q).ι = g) ↔
-      Unramified (Unramified.overBaseChange f q g) ∧
-        UniversallyInjective (Unramified.overBaseChange f q g))
 
 end AlgebraicGeometry.AlgebraicSpace.UnramifiedUniversallyInjective

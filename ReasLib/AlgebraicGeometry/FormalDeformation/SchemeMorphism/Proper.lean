@@ -26,14 +26,4 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 variable (hX : X ⟶ Spec (CommRingCat.of k)) (hY : Y ⟶ Spec (CommRingCat.of k))
 variable (hf : f ≫ hY = hX)
 
-/-- The infinitesimal automorphism space of a morphism between proper schemes over a field
-is finite-dimensional over that field. -/
-instance instFiniteDimensional_inf [IsProper hX] [IsProper hY] :
-    FiniteDimensional k (inf Λ k f hX hY hf) := sorry
-
-/-- The tangent space of the deformation category of a morphism between proper schemes
-over a field is finite-dimensional over that field. -/
-instance instFiniteDimensional_tangentSpace [IsProper hX] [IsProper hY] :
-    FiniteDimensional k (tangentSpace Λ k f hX hY hf) := sorry
-
 end FlatSchemeMorphismCat

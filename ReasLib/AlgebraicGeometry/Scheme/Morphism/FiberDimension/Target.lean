@@ -30,16 +30,4 @@ dimension of the corresponding scheme-theoretic fibre. -/
 noncomputable def fiberDimension {X Y : Scheme.{u}} (f : X ⟶ Y) : Y → WithBot ℕ∞ :=
   fun y ↦ topologicalKrullDim (f.fiber y)
 
-/-- Evaluating `fiberDimension` gives the topological Krull dimension of the
-corresponding scheme-theoretic fibre. -/
-theorem fiberDimension_apply {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y) :
-    f.fiberDimension y = topologicalKrullDim (f.fiber y) := sorry
-
-/-- The target-indexed Krull dimension of fibres is preserved by a pullback
-square of finite-type scheme morphisms. -/
-theorem fiberDimension_baseChange {Y X Y' X' : Scheme.{u}}
-    (f : X ⟶ Y) [FiniteType f] (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
-    (sq : IsPullback g' f' f g) :
-    f'.fiberDimension = f.fiberDimension ∘ g := sorry
-
 end AlgebraicGeometry.Scheme.Hom

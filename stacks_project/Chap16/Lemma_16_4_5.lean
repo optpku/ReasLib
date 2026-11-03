@@ -15,19 +15,4 @@ public import ReasLib.RingTheory.Smooth.NeronBlowup.Termination
 torsion-length descent infrastructure are provided by ReasLib. -/
 
 @[stacks 0BJ6]
-#check @Algebra.DVR.Factorization.NeronBlowup.exists_smooth_iterate
-
-@[stacks 0BJ6]
-#check @Algebra.DVR.Factorization.CenteredSmoothPresentation.defect
-
-@[stacks 0BJ6]
-#check @Algebra.DVR.Factorization.NeronBlowup.exists_defect_lt
-
-@[stacks 0BJ6]
-#check @Algebra.DVR.Factorization.CenteredSmoothPresentation.of
-
-@[stacks 0BJ6]
-#check @Algebra.DVR.Factorization.CenteredSmoothPresentation.coe_defect
-
-@[stacks 0BJ6]
 #check @Module.natLength

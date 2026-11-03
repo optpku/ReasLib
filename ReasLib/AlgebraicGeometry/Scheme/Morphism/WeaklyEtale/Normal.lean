@@ -26,9 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.WeaklyEtale
 
-/-- The source of a weakly étale morphism with normal target is normal. -/
-@[stacks 0950]
-theorem isNormal {X Y : Scheme.{u}} (f : X ⟶ Y) [WeaklyEtale f]
-    (hY : Y.isNormal) : X.isNormal := sorry
-
 end AlgebraicGeometry.WeaklyEtale

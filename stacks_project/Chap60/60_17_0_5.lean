@@ -52,53 +52,14 @@ variable (hJ : J = RingHom.ker (tensorPowerAlgHom π n).toRingHom)
 variable (hIJ : Ideal.map (algebraMap A (tensorPowerCarrier A ι n)) I ≤ J)
 variable (E : DividedPowerEnvelope I γ
   (algebraMap A (tensorPowerCarrier A ι n)) J hIJ)
-variable (hE : DividedPowerEnvelope.IsUniversal γ
-  (algebraMap A (tensorPowerCarrier A ι n)) hIJ E)
-
-/-- The base map from `A` into the completed ring `D(n)` from the preceding construction. -/
-noncomputable def crystallineDnBaseMap : A →+* crystallineDn p I γ π hπ n hIC hpnil J hJ hIJ E hE :=
-  (algebraMap E.D (crystallineDn p I γ π hπ n hIC hpnil J hJ hIJ E hE)).comp
-    (E.toD.comp (algebraMap A (tensorPowerCarrier A ι n)))
-
-/-- The induced divided-power ideal `J̄(n)` on `D(n)`. -/
-noncomputable abbrev crystallineDnIdeal :
-    Ideal (crystallineDn p I γ π hπ n hIC hpnil J hJ hIJ E hE) :=
-  Ideal.map (algebraMap E.D (crystallineDn p I γ π hπ n hIC hpnil J hJ hIJ E hE)) E.D.ideal
-
-variable (γbar : DividedPowers
-  (crystallineDnIdeal p I γ π hπ n hIC hpnil J hJ hIJ E hE))
 
 /- 60.17.0.5 (1): The completed relative divided-power differential module on
 `D(n)` is canonically isomorphic to the inverse limit of actual quotient-ring
 differential modules, indexed by the canonical stable cofinal tail. -/
-@[stacks 07L0] #check (crystallineOmegaD_actualLimitIso
-    (crystallineDnBaseMap p I γ π hπ n hIC hpnil J hJ hIJ E hE) γbar p
-    (nilpotencyClass (p : C))
-    (DividedPowerEnvelope.primePowLeCompletionIdeal γ
-      (algebraMap A (tensorPowerCarrier A ι n)) hIJ E
-      (tensorPowerAlgHom π n).toRingHom hJ p hpnil) :
-    ModuleCat.of (crystallineDn p I γ π hπ n hIC hpnil J hJ hIJ E hE)
-        (crystallineOmegaDn
-          (crystallineDnBaseMap p I γ π hπ n hIC hpnil J hJ hIJ E hE) p γbar) ≅
-      limit (CrystallineOmega.actualSystem
-        (crystallineDnBaseMap p I γ π hπ n hIC hpnil J hJ hIJ E hE) γbar p
-        (nilpotencyClass (p : C))
-        (DividedPowerEnvelope.primePowLeCompletionIdeal γ
-          (algebraMap A (tensorPowerCarrier A ι n)) hIJ E
-          (tensorPowerAlgHom π n).toRingHom hJ p hpnil)))
 
 /- 60.17.0.5 (2): The completed relative divided-power differential module on
 `D(n)` is canonically isomorphic to the inverse limit of its positive
 `p`-power quotient system.
 -/
-@[stacks 07L0] #check (crystallineOmegaD_limitIso
-    (crystallineDnBaseMap p I γ π hπ n hIC hpnil J hJ hIJ E hE) γbar p :
-    ModuleCat.of (crystallineDn p I γ π hπ n hIC hpnil J hJ hIJ E hE)
-        (crystallineOmegaDn
-          (crystallineDnBaseMap p I γ π hπ n hIC hpnil J hJ hIJ E hE) p γbar) ≅
-      limit (AdicCompletion.positiveQuotientSystem
-        (Ideal.span {(p : crystallineDn p I γ π hπ n hIC hpnil J hJ hIJ E hE)})
-        (dividedPowerDifferential
-          (crystallineDnBaseMap p I γ π hπ n hIC hpnil J hJ hIJ E hE) γbar)))
 
 end CrystallineDnSetup

@@ -33,21 +33,4 @@ namespace DerivedCategory.DerivedCompletion
 
 variable {A : Type u} [CommRing A]
 
-/-- Lemma 15.92.12: if some `f ∈ I` acts invertibly on a derived `A`-module `K`, then the
-derived completion of `K` with respect to the finitely generated ideal `I` is zero. -/
-@[stacks 0A6D "derived completion vanishes after inverting an ideal element"]
-theorem isZero_of_isIso_smul (I : Ideal A) (hI : I.FG) {f : A} (hf : f ∈ I)
-    (K : DerivedCategory (ModuleCat A)) [IsIso (f • 𝟙 K)] :
-    IsZero (derivedCompletionOf I hI K) := sorry
-
-/-- The localization-away essential-image form of `isZero_of_isIso_smul`: an object obtained by
-derived restriction from `A_f` has zero derived completion whenever `f ∈ I`. -/
-@[stacks 0A6D "localization-away form of derived-completion vanishing"]
-theorem isZero_of_mem_localizationAway_essImage
-    (I : Ideal A) (hI : I.FG) {f : A} (hf : f ∈ I)
-    {K : DerivedCategory (ModuleCat A)}
-    (hK : (CategoryTheory.ModuleCat.derivedRestrictionOfScalars
-      (algebraMap A (Localization.Away f))).essImage K) :
-    IsZero (derivedCompletionOf I hI K) := sorry
-
 end DerivedCategory.DerivedCompletion

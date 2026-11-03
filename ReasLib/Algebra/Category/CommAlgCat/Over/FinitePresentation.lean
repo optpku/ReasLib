@@ -59,47 +59,4 @@ abbrev cocone (R : Type u) [CommRing R]
     (A : Type v) [CommRing A] [Algebra R A] :=
   CategoryTheory.ObjectProperty.Over.forgetCocone (property R A)
 
-/-- Stacks `0BUF`: finitely presented `R`-algebras over `A` form a filtered
-category and their canonical cocone has colimit `A`. -/
-@[stacks 0BUF]
-theorem isFilteredColimit (R : Type u) [CommRing R]
-    (A : Type v) [CommRing A] [Algebra R A] :
-    IsFiltered (category R A) ∧ Nonempty (IsColimit (cocone R A)) := sorry
-
-/-- Finitely presented `R`-algebras equipped with a map to `A` form a
-filtered category. -/
-@[stacks 0BUF "finitely presented algebras over a target form a filtered category"]
-theorem isFiltered (R : Type u) [CommRing R]
-    (A : Type v) [CommRing A] [Algebra R A] :
-    IsFiltered (category R A) := sorry
-
-/-- Typeclass form of `isFiltered` for the canonical category of finitely
-presented algebras over a target. -/
-@[stacks 0BUF "finitely presented algebras over a target form a filtered category"]
-instance instIsFiltered (R : Type u) [CommRing R]
-    (A : Type v) [CommRing A] [Algebra R A] :
-    IsFiltered (category R A) := sorry
-
-/-- The canonical cocone of finitely presented `R`-algebras over `A` admits a
-colimit witness. -/
-@[stacks 0BUF]
-theorem cocone_hasColimit (R : Type u) [CommRing R]
-    (A : Type v) [CommRing A] [Algebra R A] :
-    Nonempty (IsColimit (cocone R A)) := sorry
-
-/-- Stacks `07C3`: a family of finitely presented `R`-algebras over `A`
-forms a filtered colimit presentation precisely when every finitely presented
-`R`-algebra over `A` factors through one member of the family. -/
-@[stacks 07C3]
-theorem isFilteredColimit_iff_factorization
-    {R : Type u} [CommRing R] {A : Type v} [CommRing A] [Algebra R A]
-    (P : ObjectProperty (CategoryTheory.Over (CommAlgCat.of R A)))
-    (hfinitePresentation : ∀ B : CategoryTheory.Over (CommAlgCat.of R A),
-      P B → Algebra.FinitePresentation R B.left) :
-    (IsFiltered P.FullSubcategory ∧
-      Nonempty (IsColimit (CategoryTheory.ObjectProperty.Over.forgetCocone P))) ↔
-      ∀ (B : CategoryTheory.Over (CommAlgCat.of R A)),
-        Algebra.FinitePresentation R B.left →
-          ∃ D : P.FullSubcategory, Nonempty (B ⟶ D.obj) := sorry
-
 end CommAlgCat.Over.FinitePresentation

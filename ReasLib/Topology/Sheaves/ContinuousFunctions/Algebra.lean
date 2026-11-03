@@ -48,62 +48,6 @@ def restriction (X : TopCat.{v}) {U V : Opens X} (i : V ⟶ U) :
   CommAlgCat.ofHom <|
     ContinuousMap.compRightAlgHom R R (((Opens.toTopCat X).map i).hom)
 
-/-- Restriction along the identity is the identity. -/
-theorem restriction_id (X : TopCat.{v}) (U : Opens X) :
-    restriction R X (𝟙 U) = 𝟙 _ := sorry
-
-/-- Restriction is compatible with composition. -/
-theorem restriction_comp (X : TopCat.{v})
-    {U V W : Opens X} (i : V ⟶ U) (j : W ⟶ V) :
-    restriction R X (j ≫ i) = restriction R X i ≫ restriction R X j := sorry
-
-/-- The presheaf `U ↦ C(U, R)` of continuous `R`-valued functions. -/
-def presheaf (X : TopCat.{v}) : X.Presheaf (CommAlgCat.{max u v} R) where
-  obj U := section' R X U.unop
-  map i := restriction R X i.unop
-  map_id U := restriction_id R X U.unop
-  map_comp i j := restriction_comp R X i.unop j.unop
-
-/-- The presheaf of continuous `R`-valued functions is a sheaf. -/
-theorem presheaf_isSheaf (X : TopCat.{v}) : (presheaf R X).IsSheaf := sorry
-
-/-- The sheaf of continuous `R`-valued functions. -/
-abbrev sheaf (X : TopCat.{v}) : X.Sheaf (CommAlgCat.{max u v} R) :=
-  ⟨presheaf R X, presheaf_isSheaf R X⟩
-
-/-- The component of the pushforward map at one open. -/
-def pushforwardMapApp {X Y : TopCat.{v}} (f : X ⟶ Y) (V : (Opens Y)ᵒᵖ) :
-    (sheaf R Y).presheaf.obj V ⟶
-      ((TopCat.Sheaf.pushforward (CommAlgCat.{max u v} R) f).obj (sheaf R X)).presheaf.obj V :=
-  CommAlgCat.ofHom <|
-    ContinuousMap.compRightAlgHom R R (f.hom.restrictPreimage (V.unop : Set Y))
-
-/-- The pushforward map commutes with restriction. -/
-theorem pushforwardMapApp_naturality {X Y : TopCat.{v}} (f : X ⟶ Y)
-    {U V : (Opens Y)ᵒᵖ} (i : U ⟶ V) :
-    (sheaf R Y).presheaf.map i ≫ pushforwardMapApp R f V =
-      pushforwardMapApp R f U ≫
-        ((TopCat.Sheaf.pushforward (CommAlgCat.{max u v} R) f).obj (sheaf R X)).presheaf.map i := sorry
-
-/-- The presheaf morphism pulling continuous functions back along `f`. -/
-def presheafPushforwardMap {X Y : TopCat.{v}} (f : X ⟶ Y) :
-    (sheaf R Y).presheaf ⟶
-      ((TopCat.Sheaf.pushforward (CommAlgCat.{max u v} R) f).obj (sheaf R X)).presheaf where
-  app := pushforwardMapApp R f
-  naturality := fun {U V} i ↦ pushforwardMapApp_naturality R f (U := U) (V := V) i
-
-/-- The sheaf morphism pulling continuous functions back along `f`. -/
-def pushforwardMap {X Y : TopCat.{v}} (f : X ⟶ Y) :
-    sheaf R Y ⟶ (TopCat.Sheaf.pushforward (CommAlgCat.{max u v} R) f).obj (sheaf R X) :=
-  ObjectProperty.homMk (presheafPushforwardMap R f)
-
-/-- The pushforward map at `V` is precomposition with the restriction of `f`. -/
-theorem pushforwardMap_app {X Y : TopCat.{v}} (f : X ⟶ Y) (V : (Opens Y)ᵒᵖ) :
-    (pushforwardMap R f).1.app V =
-      CommAlgCat.ofHom
-        (ContinuousMap.compRightAlgHom R R
-          (f.hom.restrictPreimage (V.unop : Set Y))) := sorry
-
 end TopCat.ContinuousFunctions
 
 end

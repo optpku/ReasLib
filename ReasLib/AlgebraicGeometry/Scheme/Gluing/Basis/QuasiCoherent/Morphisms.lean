@@ -153,18 +153,4 @@ def IsRealizationMap {S : Scheme.{u}}
             localSchemeAgreement globalModuleMap i =
           localModuleMap i
 
-/-- Compatible local scheme and pullback-linear module maps between basis-indexed
-quasi-coherent gluing data induce global maps between arbitrary equipped realizations that
-recover all prescribed local maps. -/
-theorem existsRealizationMap {S : Scheme.{u}}
-    (D E : BasisQuasiCoherentGluing.{u, v} S) (indexEquiv : D.ι ≃ E.ι)
-    (localSchemeMap : ∀ i : D.ι, D.X i ⟶ E.X (indexEquiv i))
-    (localModuleMap : ∀ i : D.ι,
-      (pullback (localSchemeMap i)).obj (E.F (indexEquiv i)) ⟶ D.F i)
-    (compatible : D.IsMorphismCompatible E indexEquiv localSchemeMap localModuleMap)
-    (R : D.Realization) (R' : E.Realization) :
-    ∃ (globalMap : R.Y ⟶ R'.Y) (globalModuleMap : (pullback globalMap).obj R'.M ⟶ R.M),
-      D.IsRealizationMap E indexEquiv localSchemeMap localModuleMap compatible R R' globalMap
-        globalModuleMap := sorry
-
 end AlgebraicGeometry.Scheme.Modules.BasisQuasiCoherentGluing

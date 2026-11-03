@@ -31,10 +31,4 @@ variable {Y : SimplicialObject TopCat.{u}}
 variable [HasSheafify (zariskiTopology Y) AddCommGrpCat.{u}]
 variable [∀ n : ℕ, HasSheafify (Opens.grothendieckTopology (Y.obj (op ⦋n⦌))) AddCommGrpCat.{u}]
 
-/-- Cartesian abelian sheaves on `Y_Zar` form a weak Serre subcategory of
-`Ab(Y_Zar)`. -/
-instance cartesianProperty_isWeakSerreClass :
-    IsWeakSerreClass (cartesianProperty Y AddCommGrpCat.{u}) :=
-  sorry
-
 end CategoryTheory.SimplicialObject

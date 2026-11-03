@@ -42,14 +42,6 @@ noncomputable section
 
 variable {k : Type u} [Field k] [IsAlgClosed k]
 
-/-- At a closed point of a locally algebraic scheme over an algebraically closed field, the
-relative tangent dimension equals the intrinsic embedding dimension. -/
-theorem tangentDimensionAt_eq_embeddingDimensionAt_of_closedPoint
-    (X : SchemeOverField k) [LocallyAlgebraic X]
-    (x : X.left) (hx : IsClosed {x}) :
-    Scheme.Hom.tangentDimensionAt X.hom x = Scheme.embeddingDimensionAt x := sorry
-
 end
-
 
 end AlgebraicGeometry.SchemeOverField

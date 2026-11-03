@@ -51,10 +51,6 @@ abbrev obj (G : Cᵒᵖ ⥤ Type w) : Cᵒᵖ ⥤ AddCommGrpCat.{w} :=
 abbrev map {G H : Cᵒᵖ ⥤ Type w} (f : G ⟶ H) : obj G ⟶ obj H :=
   functor.map f
 
-/-- The free abelian presheaf evaluates objectwise as a free abelian group. -/
-theorem obj_obj (G : Cᵒᵖ ⥤ Type w) (U : Cᵒᵖ) :
-    (obj G).obj U = AddCommGrpCat.of (FreeAbelianGroup (G.obj U)) := sorry
-
 /-- Morphisms from a free abelian presheaf correspond to morphisms from its generators to
 the underlying type-valued presheaf. -/
 @[stacks 03A8 "free-forgetful adjunction"]

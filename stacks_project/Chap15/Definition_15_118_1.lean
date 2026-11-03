@@ -39,8 +39,6 @@ variable (M : ModuleCat R)
 @[stacks 0B8H "Definition 15.118.1 (2): a trivial invertible module"]
 #check isUnitObject M
 
-#check @ModuleCat.isInvertibleObject_iff_invertible
-#check @ModuleCat.isUnitObject_iff_linearEquiv
 #check @ModuleCat.Invertible
 #check @ModuleCat.Invertible.Core
 

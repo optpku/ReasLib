@@ -35,21 +35,6 @@ namespace Bicategory
 def eqToEquivalence {x y : B} (h : x = y) : x ≌ y :=
   h ▸ Equivalence.id x
 
-/-- Reflexive equality induces the identity bicategorical equivalence. -/
-@[simp]
-theorem eqToEquivalence.refl (x : B) :
-    eqToEquivalence (rfl : x = x) = Equivalence.id x := sorry
-
-/-- The forward morphism of `eqToEquivalence h` is `eqToHom h`. -/
-@[simp]
-theorem eqToEquivalence.hom {x y : B} (h : x = y) :
-    (eqToEquivalence h).hom = eqToHom h := sorry
-
-/-- The inverse morphism of `eqToEquivalence h` is `eqToHom h.symm`. -/
-@[simp]
-theorem eqToEquivalence.inv {x y : B} (h : x = y) :
-    (eqToEquivalence h).inv = eqToHom h.symm := sorry
-
 end Bicategory
 
 end CategoryTheory

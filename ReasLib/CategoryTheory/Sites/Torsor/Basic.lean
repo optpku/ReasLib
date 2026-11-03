@@ -93,48 +93,6 @@ instance instTrivialMulAction (G : Sheaf J GrpCat.{w}) (U : C) :
     MulAction (G.1.obj (op U)) (((sheafForget J).obj G).1.obj (op U)) :=
   inferInstanceAs (MulAction (G.1.obj (op U)) (G.1.obj (op U)))
 
-/-- Restriction maps of the trivial torsor are equivariant for left multiplication. -/
-theorem trivial_act_naturality (G : Sheaf J GrpCat.{w})
-    {U V : C} (f : V ⟶ U) (g : G.1.obj (op U))
-    (x : ((sheafForget J).obj G).1.obj (op U)) :
-    ((sheafForget J).obj G).1.map f.op (g • x) =
-      (G.1.map f.op g) • ((sheafForget J).obj G).1.map f.op x := sorry
-
-/-- The regular action of a group on itself is pretransitive. -/
-theorem trivial_isPretransitive (G : Sheaf J GrpCat.{w}) (U : C) :
-    MulAction.IsPretransitive (G.1.obj (op U)) (((sheafForget J).obj G).1.obj (op U)) := sorry
-
-/-- The regular action of a group on itself is free. -/
-theorem trivial_isCancelSMul (G : Sheaf J GrpCat.{w}) (U : C) :
-    IsCancelSMul (G.1.obj (op U)) (((sheafForget J).obj G).1.obj (op U)) := sorry
-
-/-- The trivial torsor has locally nonempty fibers on every covering sieve. -/
-theorem trivial_locallyNonempty (G : Sheaf J GrpCat.{w}) (U : C) :
-    ∃ S : Sieve U, S ∈ J U ∧
-      ∀ ⦃V : C⦄ (f : V ⟶ U), S f →
-        Nonempty (((sheafForget J).obj G).1.obj (op V)) := sorry
-
-/-- The trivial torsor associated to `G`, with `G` acting on itself by left multiplication. -/
-noncomputable def trivial (G : Sheaf J GrpCat.{w}) : Torsor G where
-  carrier := (sheafForget J).obj G
-  mulAction U := instTrivialMulAction G U
-  act_naturality := trivial_act_naturality G
-  isPretransitive := trivial_isPretransitive G
-  isCancelSMul := trivial_isCancelSMul G
-  locallyNonempty := trivial_locallyNonempty G
-
-/-- The canonical section of the trivial torsor over an object of the site. -/
-def trivialSection (G : Sheaf J GrpCat.{w}) (U : C) : (trivial G).Sections U :=
-  (1 : G.1.obj (op U))
-
-/-- Restricting the canonical section of the trivial torsor gives the canonical section. -/
-theorem res_trivialSection (G : Sheaf J GrpCat.{w}) {U V : C} (f : V ⟶ U) :
-    (trivial G).res f (trivialSection G U) = trivialSection G V := sorry
-
-/-- A torsor is trivial if it is isomorphic to the canonical trivial torsor. -/
-abbrev IsTrivial (P : Torsor G) : Prop :=
-  Nonempty (Iso P (trivial G))
-
 end Torsor
 
 end CategoryTheory.Sheaf

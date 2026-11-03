@@ -26,29 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (cover_presieve_mem :
-  ∀ {S : Scheme.{u}} {K : Precoverage (AlgebraicSpace S)}
-    {X : AlgebraicSpace S} (U : X.Cover K),
-    U.presieve₀ ∈ K X)
-
-#check (standardPrecoverage_zariski :
-  ∀ (S : Scheme.{u}),
-    standardPrecoverage S .zariski = zariskiPrecoverage S)
-
-#check (standardPrecoverage_etale :
-  ∀ (S : Scheme.{u}),
-    standardPrecoverage S .etale = etalePrecoverage)
-
-#check (standardPrecoverage_smooth :
-  ∀ (S : Scheme.{u}),
-    standardPrecoverage S .smooth = precoverage (@Smooth S))
-
-#check (standardPrecoverage_syntomic :
-  ∀ (S : Scheme.{u}),
-    standardPrecoverage S .syntomic = precoverage (@Syntomic S))
-
-#check (standardPrecoverage_fppf :
-  ∀ (S : Scheme.{u}),
-    standardPrecoverage S .fppf = fppfPrecoverage S)
-
 end AlgebraicGeometry.AlgebraicSpace

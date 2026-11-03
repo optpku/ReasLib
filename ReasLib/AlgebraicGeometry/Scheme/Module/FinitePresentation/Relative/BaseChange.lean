@@ -27,22 +27,7 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- Pulling a quasi-coherent scheme module across a cartesian base change preserves finite
-presentation relative to the base. -/
-theorem isFinitePresentationOver_pullback_fst
-    {S X S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) [LocallyOfFiniteType f]
-    (F : X.Modules) [F.IsQuasicoherent] (hF : F.IsFinitePresentationOver f) :
-    ((Scheme.Modules.pullback (pullback.fst f g)).obj F).IsFinitePresentationOver
-      (pullback.snd f g) := sorry
-
 namespace IsFinitePresentationOver
-
-/-- Pullback along a locally finitely presented morphism preserves relative finite
-presentation of a quasi-coherent scheme module. -/
-theorem pullback {X Y S : Scheme.{u}} {g : Y ⟶ S} [LocallyOfFiniteType g]
-    {G : Y.Modules} [G.IsQuasicoherent] (hG : G.IsFinitePresentationOver g)
-    (f : X ⟶ Y) [LocallyOfFinitePresentation f] :
-    ((Scheme.Modules.pullback f).obj G).IsFinitePresentationOver (f ≫ g) := sorry
 
 end IsFinitePresentationOver
 

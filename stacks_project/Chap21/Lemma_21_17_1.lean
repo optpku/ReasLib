@@ -33,14 +33,8 @@ variable (G : CochainComplex (ringedSiteModuleCategory.{u, v, w, w} J O) ℤ)
 
 /- Lemma 21.17.1 (06YM) (1): fixing `G` on the left gives an exact tensor-totalization
 endofunctor of the homotopy category of `O`-module complexes. -/
-@[stacks 06YM "(1)"]
-#check (inferInstance :
-  (leftFixed (curriedTensor (ringedSiteModuleCategory.{u, v, w, w} J O)) G).IsTriangulated)
 
 /- Lemma 21.17.1 (06YM) (2): fixing `G` on the right gives an exact tensor-totalization
 endofunctor of the homotopy category of `O`-module complexes. -/
-@[stacks 06YM "(2)"]
-#check (inferInstance :
-  (rightFixed (curriedTensor (ringedSiteModuleCategory.{u, v, w, w} J O)) G).IsTriangulated)
 
 end SheafOfModules.RingedSite

@@ -37,12 +37,6 @@ section Abelian
 
 variable [Abelian A] [Abelian B]
 
-/-- The isomorphism-component locus of a natural transformation between exact functors is a weak
-Serre class. -/
-theorem isIsoApp_isWeakSerreClass (α : F ⟶ G)
-    (hF : exactFunctor A B F) (hG : exactFunctor A B G) :
-    IsWeakSerreClass (isIsoApp α) := sorry
-
 end Abelian
 
 end CategoryTheory.ObjectProperty

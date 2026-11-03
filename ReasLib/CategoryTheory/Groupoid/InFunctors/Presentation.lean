@@ -27,11 +27,4 @@ variable {C : Type u} [Category.{v} C]
 
 namespace CategoryTheory.GroupoidInFunctors
 
-/-- A morphism from the quotient of `G` to a category cofibered in groupoids `F` is
-a presentation if its associated based functor is an equivalence over the base. -/
-abbrev IsPresentation (G : GroupoidInFunctors.{u, v, w} C)
-    (F : CofiberedCategoryOver.Groupoids C)
-    (φ : G.quotient ⟶ F) : Prop :=
-  BasedFunctor.IsEquivalence (CofiberedCategoryOver.Groupoids.toBasedFunctor φ)
-
 end CategoryTheory.GroupoidInFunctors

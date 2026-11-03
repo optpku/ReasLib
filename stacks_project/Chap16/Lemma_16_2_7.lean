@@ -25,20 +25,5 @@ namespace Algebra
 
 /- Lemma 16.2.7: base change preserves elementary and strictly standard
 elements, with the presentation-level transport lemmas available for reuse. -/
-#check Presentation.BaseChange.ker
-#check Presentation.BaseChange.algebraMap_map
-#check Presentation.RelationIdeal.baseChange
-#check Presentation.RelationCondition.baseChange
-#check Presentation.JacobianMinor.baseChange
-#check Presentation.JacobianIdeal.baseChange
-#check Presentation.IsElementaryFor.baseChange
-#check Presentation.IsStrictlyFor.baseChange
-#check Presentation.IsElementaryStandard.baseChange
-#check Presentation.IsStrictlyStandard.baseChange
-@[stacks 07CC "elementary standard elements under base change"]
-#check IsElementaryStandard.baseChange
-
-@[stacks 07CC "strictly standard elements under base change"]
-#check IsStrictlyStandard.baseChange
 
 end Algebra

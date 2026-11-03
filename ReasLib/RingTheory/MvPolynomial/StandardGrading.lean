@@ -43,24 +43,5 @@ noncomputable def degreeZeroC (σ : Type u) (R : Type v) [CommRing R] (r : R) :
     change IsHomogeneous (MvPolynomial.C r : MvPolynomial σ R) 0
     exact @MvPolynomial.isHomogeneous_C σ R _ r⟩
 
-/-- Constant coefficient and the degree-zero constant embedding are inverse on the degree-zero
-graded piece. -/
-theorem degreeZero_leftInverse (σ : Type u) (R : Type v) [CommRing R] :
-    Function.LeftInverse (degreeZeroC σ R)
-      (fun p : standardGrading σ R 0 ↦ MvPolynomial.constantCoeff p.1) := sorry
-
-/-- The degree-zero piece of the standard grading is canonically equivalent to the coefficient
-ring. -/
-noncomputable def degreeZeroRingEquiv (σ : Type u) (R : Type v) [CommRing R] :
-    standardGrading σ R 0 ≃+* R where
-  toFun p := MvPolynomial.constantCoeff p.1
-  invFun := degreeZeroC σ R
-  left_inv := degreeZero_leftInverse σ R
-  right_inv := fun r ↦ MvPolynomial.constantCoeff_C σ r
-  map_mul' p q :=
-    map_mul (MvPolynomial.constantCoeff : MvPolynomial σ R →+* R) p.1 q.1
-  map_add' p q :=
-    map_add (MvPolynomial.constantCoeff : MvPolynomial σ R →+* R) p.1 q.1
-
 end standardGrading
 end MvPolynomial

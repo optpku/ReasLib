@@ -27,10 +27,4 @@ namespace AlgebraicGeometry.Scheme
 
 variable {S : Scheme.{u}}
 
-/-- Isomorphic finite-type quasi-coherent scheme modules have equal Fitting ideal sheaves. -/
-theorem fittingIdealSheaf_eq_of_iso
-    (ℱ ℱ' : S.Modules) [ℱ.IsFiniteType] [ℱ.IsQuasicoherent]
-    (e : ℱ ≅ ℱ') (i : ℕ) :
-    fittingIdealSheaf ℱ i = fittingIdealSheaf ℱ' i := sorry
-
 end AlgebraicGeometry.Scheme

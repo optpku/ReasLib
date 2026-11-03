@@ -29,14 +29,6 @@ universe u
 namespace AlgebraicGeometry.RingedSpace
 
 variable {X : RingedSpace.{u}}
-variable [DerivedCategory.DerivedTensor.Right.Has (C := Modules X)]
-
-/-- Stacks 09J4: Tor-amplitude intervals add under the canonical derived tensor product. -/
-@[stacks 09J4 "ringed-space Tor-amplitude tensor closure"]
-theorem HasTorAmplitudeIn.tensor
-    {K L : ModuleDerived X} {a b c d : ℤ}
-    (hK : HasTorAmplitudeIn K a b) (hL : HasTorAmplitudeIn L c d) :
-    HasTorAmplitudeIn (K ⊗ᴸ L) (a + c) (b + d) := sorry
 
 end AlgebraicGeometry.RingedSpace
 

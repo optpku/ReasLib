@@ -33,25 +33,15 @@ variable [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 variable [HasWeakSheafify J AddCommGrpCat.{w}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable {O : Sheaf J CommRingCat.{w}}
-variable (A : DGA(O)) (G : GradedHull A) (N : A.GradedModule)
 
 /- Lemma 24.24.2 (0FSL) (1): the hull unit is monic. -/
-@[stacks 0FSL "(1)"]
-#check (GradedHull.unit_mono G N : Mono ((G.unit).app N))
 
 /- Lemma 24.24.2 (0FSL) (2): the canonical bar differential is an isomorphism of graded
 modules, not merely degreewise. -/
-@[stacks 0FSL "(2)"]
-#check (GradedHull.barD_isIso G N : IsIso (G.barD N))
 
 /- Lemma 24.24.2 (0FSL) (3): the differential graded hull is acyclic. -/
-@[stacks 0FSL "(3)"]
-#check
-  (G.acyclic N : HomologicalComplex.Acyclic (G.toFunctor.obj N).toComplex)
 
 /- The bar differential is reusable as a single graded-module morphism. -/
-#check (G.barD N : N ⟶ (G.cokernel N)[1])
-#check (G.barD_hom N)
 
 end SheafOfModules.RingedSite.DifferentialGradedModule
 

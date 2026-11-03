@@ -32,11 +32,5 @@ attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHas
 
 /- Lemma 69.8.2: let `S` be a scheme. Let `f : X ⟶ Y` be an affine morphism of algebraic
 spaces over `S`. Then `R^i f_* F = 0` for `i > 0` and any quasi-coherent `𝒪_X`-module `F`. -/
-@[stacks 073H] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.higherDirectImage_isZero_of_affine :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [Affine f]
-      [Abelian X.Modules] [Abelian Y.Modules] [HasInjectiveResolutions X.Modules]
-      (F : X.Modules) [F.IsQuasicoherent] (i : ℕ), 0 < i →
-        IsZero (higherDirectImage f F i))
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

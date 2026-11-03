@@ -31,25 +31,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace ValuativeCriterion.DVR.Along
 
-/-- A separated finite-type morphism to a locally Noetherian algebraic space is
-proper if every DVR valuative square whose generic arrow factors through a
-dense finite-type morphism admits a dotted lift over the original DVR. -/
-theorem proper_of_separated {S : Scheme.{u}} {U X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) (h : U ⟶ X) [IsLocallyNoetherian Y] [FiniteType f]
-    [FiniteType h] [Separated f] [Dominant h]
-    (h_existence : Existence h f) : Proper f :=
-  sorry
-
-/-- A finite-type quasi-separated morphism to a locally Noetherian algebraic
-space is proper if every DVR valuative square whose generic arrow factors
-through a dense finite-type morphism admits a unique dotted lift over the
-original DVR. -/
-theorem proper {S : Scheme.{u}} {U X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (h : U ⟶ X) [IsLocallyNoetherian Y] [FiniteType f] [FiniteType h]
-    [QuasiSeparated f] [Dominant h] (h_valuative : ExistsUnique h f) :
-    Proper f :=
-  sorry
-
 end ValuativeCriterion.DVR.Along
 
 end AlgebraicGeometry.AlgebraicSpace

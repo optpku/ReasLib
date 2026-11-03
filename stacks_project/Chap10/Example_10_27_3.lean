@@ -52,36 +52,11 @@ inductive IrreduciblePairIdealForm (I : Ideal k[X][Y]) : Prop
 
 namespace IrreduciblePrincipalIdealForm
 
-/-- Ideals in irreducible principal form are prime. -/
-theorem isPrime {I : Ideal k[X][Y]} (hI : IrreduciblePrincipalIdealForm I) : I.IsPrime := sorry
-
 end IrreduciblePrincipalIdealForm
 
 namespace IrreduciblePairIdealForm
 
-/-- Ideals in irreducible pair form are prime. -/
-theorem isPrime {I : Ideal k[X][Y]} (hI : IrreduciblePairIdealForm I) : I.IsPrime := sorry
-
 end IrreduciblePairIdealForm
-
-/-- **Example 10.27.3** ([Stacks tag 00F0](https://stacks.math.columbia.edu/tag/00F0)):
-every point of `Spec(k[x, y])` is the zero ideal, an irreducible principal ideal, or an
-irreducible pair ideal. -/
-@[stacks 00F0]
-theorem prime_spectrum_polynomial_polynomial_eq_bot_or_principal_or_pair
-    (𝔭 : PrimeSpectrum k[X][Y]) :
-    𝔭.asIdeal = ⊥ ∨
-      IrreduciblePrincipalIdealForm 𝔭.asIdeal ∨
-      IrreduciblePairIdealForm 𝔭.asIdeal := sorry
-
-/-- Ideal-level reformulation of Example 10.27.3. -/
-@[stacks 00F0 "ideal-level classification"]
-theorem prime_ideal_polynomial_polynomial_eq_bot_or_principal_or_pair
-    (I : Ideal k[X][Y]) :
-    I.IsPrime ↔
-      I = ⊥ ∨
-        IrreduciblePrincipalIdealForm I ∨
-        IrreduciblePairIdealForm I := sorry
 
 @[stacks 00F0 "canonical point object"]
 #check @PrimeSpectrum

@@ -23,12 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.FormallySmooth
 
-/-- A scheme morphism is formally smooth exactly when its degree `-1` naive-cotangent
-homology is zero and its relative differentials are locally projective. -/
-@[stacks 0D0L]
-theorem iff_naiveCotangent {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    FormallySmooth f ↔
-      IsZero ((NL[f.toShHom]).homology (-1)) ∧
-        Scheme.Modules.IsLocallyProjective Ω[f.toShHom] := sorry
-
 end AlgebraicGeometry.FormallySmooth

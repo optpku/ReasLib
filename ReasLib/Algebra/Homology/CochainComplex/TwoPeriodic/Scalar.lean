@@ -30,19 +30,4 @@ def ofZeroScalar (M : Type v) [AddCommGroup M] [Module R M]
     (x : R) : TwoPeriodicEndomorphism (ModuleCat R) :=
   ofZero (ModuleCat.ofHom (LinearMap.lsmul R M x))
 
-/-- The underlying module of `ofZeroScalar M x` is `M`. -/
-@[simp]
-theorem ofZeroScalar_X (M : Type v) [AddCommGroup M] [Module R M] (x : R) :
-    (ofZeroScalar M x).X = ModuleCat.of R M := sorry
-
-/-- The first differential of `ofZeroScalar M x` is zero. -/
-@[simp]
-theorem ofZeroScalar_d₀ (M : Type v) [AddCommGroup M] [Module R M] (x : R) :
-    (ofZeroScalar M x).d₀ = 0 := sorry
-
-/-- The second differential of `ofZeroScalar M x` is multiplication by `x`. -/
-@[simp]
-theorem ofZeroScalar_d₁ (M : Type v) [AddCommGroup M] [Module R M] (x : R) :
-    (ofZeroScalar M x).d₁ = ModuleCat.ofHom (LinearMap.lsmul R M x) := sorry
-
 end CategoryTheory.TwoPeriodicEndomorphism

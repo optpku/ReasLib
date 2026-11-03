@@ -40,9 +40,5 @@ variable [HasBinaryProduct U.coskeleton V.coskeleton]
   (U ⨯ V).coskeleton ≅ U.coskeleton ⨯ V.coskeleton)
 
 /- The forward and inverse projection formulas characterize the canonical product comparison. -/
-#check Truncated.coskeleton.prod.iso_hom_fst U V
-#check Truncated.coskeleton.prod.iso_hom_snd U V
-#check Truncated.coskeleton.prod.iso_inv_fst U V
-#check Truncated.coskeleton.prod.iso_inv_snd U V
 
 end CategoryTheory

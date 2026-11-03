@@ -65,27 +65,6 @@ noncomputable abbrev rightModule
     (IsLocalization.Away.awayToAwayRight
       (P := Localization.Away (a * b)) a b)
 
-/-- Tag `051T`: the named right-handed module action on
-`LocalizedModule.Away (a * b) M` is compatible with its existing `R`-module
-structure. This theorem is a certificate companion and is not used to build
-concrete comparison data. -/
-@[stacks 051T "iterated principal localized module right scalar tower"]
-theorem rightModule_isScalarTower
-    (a b : R) (M : Type v) [AddCommMonoid M] [Module R M] :
-    letI : Module (Localization.Away a) (LocalizedModule.Away (a * b) M) :=
-      rightModule a b M
-    IsScalarTower R (Localization.Away a) (LocalizedModule.Away (a * b) M) := sorry
-
-/-- Tag `051T`: under `rightModule a b M`, the image of `b` and all of its
-powers act invertibly on `LocalizedModule.Away (a * b) M`. This is a
-certificate companion for `toMulOfUnits`, not an input to its concrete data. -/
-@[stacks 051T "iterated principal localized module right unit criterion"]
-theorem rightModule_isUnitOn
-    (a b : R) (M : Type v) [AddCommMonoid M] [Module R M] :
-    letI : Module (Localization.Away a) (LocalizedModule.Away (a * b) M) :=
-      rightModule a b M
-    IsUnitOn a b (LocalizedModule.Away (a * b) M) := sorry
-
 /-- Tag `051T`: the second canonical localization map from
 `LocalizedModule.Away a M` to its localization away from the image of `b`. -/
 @[stacks 051T "iterated principal localized module generator"]
@@ -111,17 +90,6 @@ noncomputable def lift
     (Submonoid.powers (Localization.Away.Iterated.coefficient a b))
     ((LocalizedModule.isBaseChange (Submonoid.powers a) M).lift g) h_units
 
-/-- The universal iterated-localization map agrees on a second-stage
-canonical generator with the scalar extension of its original map. -/
-@[simp, stacks 051T "iterated principal localized module lift application"]
-theorem lift_apply_mk
-    (a b : R) {M : Type v} [AddCommMonoid M] [Module R M]
-    {P : Type w} [AddCommMonoid P] [Module R P]
-    [Module (Localization.Away a) P] [IsScalarTower R (Localization.Away a) P]
-    (g : M →ₗ[R] P) (h_units : IsUnitOn a b P) (x : LocalizedModule.Away a M) :
-    lift a b g h_units (mk a b M x) =
-      (LocalizedModule.isBaseChange (Submonoid.powers a) M).lift g x := sorry
-
 /-- Tag `051T`: a comparison from the correctly based iterated principal
 localization to `LocalizedModule.Away (a * b) M`, under a supplied
 `Localization.Away a`-module action and second-stage unit criterion. The
@@ -136,19 +104,6 @@ noncomputable def toMulOfUnits
     Iterated a b M →ₗ[Localization.Away a] LocalizedModule.Away (a * b) M :=
   lift a b (LocalizedModule.mkLinearMap (Submonoid.powers (a * b)) M) h_units
 
-/-- The supplied-unit product comparison sends the canonical iterated image of
-an original module element to its canonical image in
-`LocalizedModule.Away (a * b) M`. -/
-@[simp, stacks 051T "iterated principal localized module product comparison application"]
-theorem toMulOfUnits_apply_mk
-    (a b : R) {M : Type v} [AddCommMonoid M] [Module R M]
-    [Module (Localization.Away a) (LocalizedModule.Away (a * b) M)]
-    [IsScalarTower R (Localization.Away a) (LocalizedModule.Away (a * b) M)]
-    (h_units : IsUnitOn a b (LocalizedModule.Away (a * b) M)) (m : M) :
-    toMulOfUnits a b h_units
-        (mk a b M (LocalizedModule.mkLinearMap (Submonoid.powers a) M m)) =
-      LocalizedModule.mkLinearMap (Submonoid.powers (a * b)) M m := sorry
-
 /-- Tag `051T`: a supplied bijectivity certificate upgrades the supplied-unit
 product comparison to a linear equivalence. The certificates remain explicit
 so the equivalence data never depends on an unfinished project theorem. -/
@@ -161,31 +116,6 @@ noncomputable def toMulEquiv
     (h_bijective : Function.Bijective (toMulOfUnits a b h_units)) :
     Iterated a b M ≃ₗ[Localization.Away a] LocalizedModule.Away (a * b) M :=
   LinearEquiv.ofBijective (toMulOfUnits a b h_units) h_bijective
-
-/-- The forward linear map of `toMulEquiv` is the supplied-unit
-comparison from which it is constructed. -/
-@[simp, stacks 051T "iterated principal localized module product equivalence map"]
-theorem toMulEquiv_toLinearMap
-    (a b : R) {M : Type v} [AddCommMonoid M] [Module R M]
-    [Module (Localization.Away a) (LocalizedModule.Away (a * b) M)]
-    [IsScalarTower R (Localization.Away a) (LocalizedModule.Away (a * b) M)]
-    (h_units : IsUnitOn a b (LocalizedModule.Away (a * b) M))
-    (h_bijective : Function.Bijective (toMulOfUnits a b h_units)) :
-    (toMulEquiv a b h_units h_bijective).toLinearMap =
-      toMulOfUnits a b h_units := sorry
-
-/-- The supplied-unit product equivalence sends a canonical iterated image to
-the corresponding canonical image in `LocalizedModule.Away (a * b) M`. -/
-@[simp, stacks 051T "iterated principal localized module product equivalence application"]
-theorem toMulEquiv_apply_mk
-    (a b : R) {M : Type v} [AddCommMonoid M] [Module R M]
-    [Module (Localization.Away a) (LocalizedModule.Away (a * b) M)]
-    [IsScalarTower R (Localization.Away a) (LocalizedModule.Away (a * b) M)]
-    (h_units : IsUnitOn a b (LocalizedModule.Away (a * b) M))
-    (h_bijective : Function.Bijective (toMulOfUnits a b h_units)) (m : M) :
-    toMulEquiv a b h_units h_bijective
-        (mk a b M (LocalizedModule.mkLinearMap (Submonoid.powers a) M m)) =
-      LocalizedModule.mkLinearMap (Submonoid.powers (a * b)) M m := sorry
 
 end Iterated
 

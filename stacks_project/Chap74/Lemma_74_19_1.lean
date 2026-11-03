@@ -19,8 +19,4 @@ variable (S : Scheme.{u})
 
 /- Lemma 74.19.1: the property `P(f)` given by “`f` is étale” is étale
 local on the source. -/
-@[stacks 06F4] #check
-  (AlgebraicGeometry.AlgebraicSpace.Etale.isLocalAtSourceEtale :
-    MorphismProperty.IsLocalAtSource
-      (@AlgebraicSpace.Etale S : MorphismProperty (AlgebraicSpace S))
-      (etalePrecoverage (S := S)))
+

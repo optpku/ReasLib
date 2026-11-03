@@ -158,10 +158,6 @@ theorem twoPointDivisor_spec :
   rw [coe_support_vanishingIdeal]
   exact ⟨Or.inl hz, Or.inr hi⟩
 
-/-- The two-point closed subscheme is an effective Cartier divisor on `ℙ¹_k`. -/
-instance instIsEffectiveCartierDivisor_twoPointDivisor :
-    IsEffectiveCartierDivisor (twoPointDivisor k).subschemeι := sorry
-
 /-- The invertible sheaf `L = I_Z` associated to the ideal sheaf of `{0, ∞}`. -/
 @[reducible]
 def lineBundle : (scheme k).Modules :=
@@ -170,53 +166,6 @@ def lineBundle : (scheme k).Modules :=
 /-- `lineBundle k` is the module sheaf of the ideal of `{0, ∞}`. -/
 theorem lineBundle_def : lineBundle k = (twoPointDivisor k).toModule := by
   rfl
-
-/-- The canonical complex `0 → I_Z → 𝒪 → i_* 𝒪_Z → 0` on `ℙ¹_k`. -/
-def idealSequence : ShortComplex (scheme k).Modules :=
-  ShortComplex.mk (twoPointDivisor k).toSubobject.arrow
-    (SheafOfModules.unitToPushforwardObjUnit (twoPointDivisor k).subschemeι.toRingCatSheafHom)
-    (twoPointDivisor k).toSubobject_arrow_comp_quotient
-
-/-- The first term of `idealSequence k` is `lineBundle k`. -/
-theorem idealSequence_X₁ : (idealSequence k).X₁ = lineBundle k := by
-  rfl
-
-/-- The middle term of `idealSequence k` is the structure module of `ℙ¹_k`. -/
-theorem idealSequence_X₂ :
-    (idealSequence k).X₂ = (SheafOfModules.unit (scheme k).ringCatSheaf : (scheme k).Modules) := by
-  rfl
-
-/-- The third term of `idealSequence k` is the pushforward `i_* 𝒪_Z`. -/
-theorem idealSequence_X₃ :
-    (idealSequence k).X₃ = closedSubschemeStructureSheafOn (twoPointDivisor k) := by
-  rfl
-
-/-- The ideal sequence of `{0, ∞}` is short exact. -/
-theorem idealSequence_shortExact : (idealSequence k).ShortExact := by
-  haveI : Mono (idealSequence k).f := by
-    change Mono (twoPointDivisor k).toSubobject.arrow
-    infer_instance
-  haveI : Epi (idealSequence k).g := by
-    apply Functor.epi_of_epi_map (SheafOfModules.toSheaf (scheme k).ringCatSheaf)
-    haveI : Sheaf.IsLocallySurjective
-        ((SheafOfModules.toSheaf (scheme k).ringCatSheaf).map (idealSequence k).g) := by
-      apply (TopCat.Presheaf.isLocallySurjective_iff _).2
-      intro U t z hz
-      obtain ⟨_, ⟨V, hV, rfl⟩, hzV, hVU⟩ :=
-        (scheme k).isBasis_affineOpens.exists_subset_of_mem_open hz U.isOpen
-      obtain ⟨s, hs⟩ := (twoPointDivisor k).subschemeι.app_surjective V hV
-        (((SheafOfModules.toSheaf (scheme k).ringCatSheaf).obj
-          (closedSubschemeStructureSheafOn (twoPointDivisor k))).obj.map
-          (homOfLE hVU).op t)
-      exact ⟨V, hVU, ⟨s, hs⟩, hzV⟩
-    exact Sheaf.epi_of_isLocallySurjective _
-  refine { exact := ?_ }
-  apply ShortComplex.exact_of_f_is_kernel
-  change IsLimit (KernelFork.ofι (kernelSubobject (idealSequence k).g).arrow _)
-  apply KernelFork.IsLimit.ofι'
-  intro A a ha
-  refine ⟨factorThruKernelSubobject (C := (scheme k).Modules) (idealSequence k).g a ha, ?_⟩
-  exact factorThruKernelSubobject_comp_arrow (C := (scheme k).Modules) (idealSequence k).g a ha
 
 /-- The standard affine charts `D₊(x)` and `D₊(y)` of `ℙ¹_k`. -/
 private abbrev twoPointChart : Fin 2 → (scheme k).Opens :=
@@ -323,30 +272,6 @@ private theorem indicatorZeroOnChartHom_compatible
     ext m
     exact Subsingleton.elim _ _
 
-/-- The global section of `i_* 𝒪_Z` obtained by gluing value `1` on `chartX ∩ Z` and
-value `0` on `chartY ∩ Z`. -/
-@[no_expose]
-def indicatorZero : Hom.globalSectionsMod (toSpec k) (idealSequence k).X₃ :=
-  ((twoPointSheaf k).property.amalgamateOfArrows (twoPointChartι k)
-      (twoPointChart_cover_mem k) (indicatorZeroOnChartHom k)
-      (indicatorZeroOnChartHom_compatible k)).hom
-    (ULift.up (1 : ℤ))
-
-/-- The glued indicator has its prescribed value on each standard chart. -/
-private theorem indicatorZero_restrict (i : Fin 2) :
-    (twoPointSheaf k).obj.map (twoPointChartι k i).op (indicatorZero k) =
-      indicatorZeroOnChart k i := by
-  have h := (twoPointSheaf k).property.amalgamateOfArrows_map (twoPointChartι k)
-    (twoPointChart_cover_mem k) (indicatorZeroOnChartHom k)
-    (indicatorZeroOnChartHom_compatible k) i
-  have h' := congrArg (fun f : AddCommGrpCat.of (ULift.{u} ℤ) ⟶ _ ↦
-    f.hom (ULift.up (1 : ℤ))) h
-  change (twoPointSheaf k).obj.map (twoPointChartι k i).op (indicatorZero k) =
-    (indicatorZeroOnChartHom k i).hom (ULift.up (1 : ℤ)) at h'
-  rw [h']
-  change (1 : ℤ) • indicatorZeroOnChart k i = indicatorZeroOnChart k i
-  exact one_zsmul _
-
 /-- Restriction to a closed component preserves the unit section. -/
 private theorem closedSubschemeStructureSheafMap_one {S : Scheme.{u}}
     {I J : S.IdealSheafData} (h : I ≤ J) (U : S.Opens) :
@@ -408,100 +333,5 @@ private theorem vanishingIdeal_sections_subsingleton {S : Scheme.{u}}
     exact Set.disjoint_left.mp h hZ hz
   rw [hU]
   infer_instance
-
-/-- The restrictions of `indicatorZero k` along the two closed points are `1` on `V(y)`
-and `0` on `V(x)`. -/
-theorem indicatorZero_spec :
-    (closedSubschemeStructureSheafMap
-          (inf_le_left : twoPointDivisor k ≤ vanishingIdeal (zeroLocus k))).val.app (op ⊤)
-        (indicatorZero k) =
-      unitOnZero k ∧
-    (closedSubschemeStructureSheafMap
-          (inf_le_right : twoPointDivisor k ≤ vanishingIdeal (infinityLocus k))).val.app (op ⊤)
-        (indicatorZero k) =
-      0 := by
-  let q₀ := closedSubschemeStructureSheafMap
-    (inf_le_left : twoPointDivisor k ≤ vanishingIdeal (zeroLocus k))
-  let qInf := closedSubschemeStructureSheafMap
-    (inf_le_right : twoPointDivisor k ≤ vanishingIdeal (infinityLocus k))
-  let F₀ := (SheafOfModules.toSheaf (scheme k).ringCatSheaf).obj
-    (closedSubschemeStructureSheafOn (vanishingIdeal (zeroLocus k)))
-  let FInf := (SheafOfModules.toSheaf (scheme k).ringCatSheaf).obj
-    (closedSubschemeStructureSheafOn (vanishingIdeal (infinityLocus k)))
-  have hfin : ∀ i : Fin 2, i = 0 ∨ i = 1 :=
-    Fin.forall_fin_two.mpr ⟨Or.inl rfl, Or.inr rfl⟩
-  constructor
-  · change q₀.val.app (op ⊤) (indicatorZero k) = unitOnZero k
-    apply twoPointSections_ext k F₀
-    intro i
-    change (closedSubschemeStructureSheafOn (vanishingIdeal (zeroLocus k))).val.map
-        (twoPointChartι k i).op (q₀.val.app (op ⊤) (indicatorZero k)) = _
-    rw [← PresheafOfModules.naturality_apply]
-    change q₀.val.app (op (twoPointChart k i))
-        ((twoPointSheaf k).obj.map (twoPointChartι k i).op (indicatorZero k)) = _
-    rw [indicatorZero_restrict]
-    rcases hfin i with rfl | rfl
-    · rw [unitOnZero_eq_one]
-      have h₁ : indicatorZeroOnChart k 0 =
-          (1 : Γ((twoPointDivisor k).subscheme,
-            (twoPointDivisor k).subschemeι ⁻¹ᵁ twoPointChart k 0)) := by
-        change (twoPointDivisor k).subschemeι.app (chartX k) 1 = 1
-        exact map_one _
-      rw [h₁]
-      change q₀.val.app (op (twoPointChart k 0))
-          (1 : Γ((twoPointDivisor k).subscheme,
-            (twoPointDivisor k).subschemeι ⁻¹ᵁ twoPointChart k 0)) =
-        ((vanishingIdeal (zeroLocus k)).subscheme.presheaf.map _).hom 1
-      calc
-        _ = (1 : Γ((vanishingIdeal (zeroLocus k)).subscheme,
-            (vanishingIdeal (zeroLocus k)).subschemeι ⁻¹ᵁ twoPointChart k 0)) :=
-          closedSubschemeStructureSheafMap_one
-            (inf_le_left : twoPointDivisor k ≤ vanishingIdeal (zeroLocus k)) _
-        _ = _ := (map_one _).symm
-    · letI : Subsingleton (F₀.obj.obj (op (twoPointChart k 1))) :=
-        vanishingIdeal_sections_subsingleton (zeroLocus k) (twoPointChart k 1) (by
-          rw [Set.disjoint_left]
-          intro p hp hU
-          exact hU (hp (Set.mem_singleton _)))
-      exact @Subsingleton.elim (F₀.obj.obj (op (twoPointChart k 1))) inferInstance _ _
-  · change qInf.val.app (op ⊤) (indicatorZero k) = 0
-    apply twoPointSections_ext k FInf
-    intro i
-    change (closedSubschemeStructureSheafOn (vanishingIdeal (infinityLocus k))).val.map
-        (twoPointChartι k i).op (qInf.val.app (op ⊤) (indicatorZero k)) = _
-    rw [← PresheafOfModules.naturality_apply]
-    change qInf.val.app (op (twoPointChart k i))
-        ((twoPointSheaf k).obj.map (twoPointChartι k i).op (indicatorZero k)) = _
-    rw [indicatorZero_restrict]
-    rcases hfin i with rfl | rfl
-    · letI : Subsingleton (FInf.obj.obj (op (twoPointChart k 0))) :=
-        vanishingIdeal_sections_subsingleton (infinityLocus k) (twoPointChart k 0) (by
-          rw [Set.disjoint_left]
-          intro p hp hU
-          exact hU (hp (Set.mem_singleton _)))
-      exact @Subsingleton.elim (FInf.obj.obj (op (twoPointChart k 0))) inferInstance _ _
-    · change (qInf.val.app (op (twoPointChart k 1))).hom 0 =
-        (FInf.obj.map (twoPointChartι k 1).op).hom 0
-      exact (map_zero (qInf.val.app (op (twoPointChart k 1))).hom).trans
-        (map_zero (FInf.obj.map (twoPointChartι k 1).op).hom).symm
-
-/-- The connecting class `ξ ∈ H¹(ℙ¹_k, L)` of the indicator section of `i_* 𝒪_Z`. -/
-def xi : Hom.cohomology (toSpec k) (lineBundle k) 1 :=
-  Hom.cohomologyBoundaryFromExt (toSpec k) (idealSequence_shortExact k) (indicatorZero k)
-
-/-- `xi k` is the Ext connecting class of `indicatorZero k`. -/
-theorem xi_eq :
-    xi k = Hom.cohomologyBoundaryFromExt (toSpec k) (idealSequence_shortExact k)
-      (indicatorZero k) := by
-  rfl
-
-/-- The connecting class on `ℙ¹_k` is already nonzero. -/
-theorem xi_ne_zero : xi k ≠ 0 := sorry
-
-/-- The connecting class of the zero-component indicator on the projective line remains
-nonzero after every finite surjective scheme morphism. -/
-theorem cohomologyPullback_ne_zero {Y : Scheme.{u}} (π : Y ⟶ scheme k)
-    [IsFinite π] [Surjective π] :
-    Hom.cohomologyPullback (toSpec k) π (lineBundle k) 1 (xi k) ≠ 0 := sorry
 
 end AlgebraicGeometry.ProjectiveLine.NonkillableClass

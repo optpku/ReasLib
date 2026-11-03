@@ -38,8 +38,4 @@ def homToAffine (x : category Λ X) :
 theorem homToAffine_eq_hom_left (x : category Λ X) :
     homToAffine Λ X x = x.hom.left := rfl
 
-/-- The chart-to-affine morphism commutes with the structure morphisms to `Spec Λ`. -/
-theorem homToAffine_over (x : category Λ X) :
-    homToAffine Λ X x ≫ x.right.obj.hom = ((smallEtaleToOver X).obj x.left).hom := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Cotangent

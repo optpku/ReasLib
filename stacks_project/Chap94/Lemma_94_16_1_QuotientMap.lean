@@ -30,21 +30,9 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- A point of an algebraic space as an object in its presheaf fibration. -/
-def pointAsPresentedFiber {S : Scheme.{u}} {F : AlgebraicSpace S} {T : Over S}
-    (x : F.functorOfPoints.obj (op T)) : F.toGroupoids.p.Fiber T :=
-  FiberedCategoryOver.Sets.ofPresheaf.valueToFiber F.functorOfPoints T x
-
 end AlgebraicGeometry.AlgebraicStack
 
 /- Lemma 94.16.1 (5): the canonical map from the quotient stack. -/
-@[stacks 04T4] #check (AlgebraicGeometry.AlgebraicStack.fCan :
-  ∀ {S : Scheme.{u}} {X U : GroupoidsOver S} (f : U ⟶ X) [AlgebraicStack X]
-    (hU : IsRepresentableByAlgebraicSpace U),
-    SmallQuotient.quotientStack (groupoid f hU) ⟶ X)
 
 /- Lemma 94.16.1 (6): full faithfulness of the canonical map. -/
-@[stacks 04T4] #check (AlgebraicGeometry.AlgebraicStack.fCan_fullyFaithful :
-  ∀ {S : Scheme.{u}} {X U : GroupoidsOver S} (f : U ⟶ X) [AlgebraicStack X]
-    (hU : IsRepresentableByAlgebraicSpace U),
-    Nonempty (toBasedFunctor (fCan f hU)).FullyFaithful)
+

@@ -21,11 +21,5 @@ variable {R : Type u} [CommRing R] [IsRegularRing R]
 variable (p : PrimeSpectrum R) (fs : List p.asIdeal)
 variable (hfs : RingTheory.Sequence.IsRegular R (fs.map p.asIdeal.subtype))
 
-@[stacks 09Q0]
-#check (Ideal.AtPrime.RegularQuotient.isCompleteIntersection p fs hfs :
-  IsCompleteIntersectionLocalRing
-    ((Ideal.ofList (fs.map p.asIdeal.subtype)).quotientAtPrime p))
-
 end
 
-#check @Ideal.AtPrime.RegularQuotient.isGeneratedByRegularSequence

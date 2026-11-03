@@ -30,12 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- In prime characteristic, the reduction of a Noetherian scheme admits a finite-morphism
-norm of positive prime-power degree. -/
-@[stacks 0BDZ]
-theorem exists_norm_reduction (X : Scheme.{u}) (p : ℕ) [IsNoetherian X]
-    [Fact p.Prime] [IsCharP X p] :
-    ∃ e : ℕ, 0 < e ∧ ∃ N : FiniteMorphismNorm (reductionι X),
-      IsFiniteMorphismNorm (reductionι X) (p ^ e) N := sorry
-
 end AlgebraicGeometry.Scheme

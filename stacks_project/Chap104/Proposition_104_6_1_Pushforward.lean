@@ -21,13 +21,6 @@ universe u
 namespace AlgebraicGeometry.AlgebraicStack
 
 variable {S : Scheme.{u}} {X Y : GroupoidsOver S}
-variable [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-
-variable [AlgebraicStack.QuasiCompact f] [AlgebraicStack.QuasiSeparated f]
-
-#check (AlgebraicGeometry.AlgebraicStack.moduleDerivedPushforward f :
-  ModuleDerived X ⥤ ModuleDerived Y)
-#check (AlgebraicGeometry.AlgebraicStack.DerivedQCoh.pushforward f :
-  DerivedQCoh.Plus X ⥤ DerivedQCoh.Plus Y)
+variable   (f : X ⟶ Y)
 
 end AlgebraicGeometry.AlgebraicStack

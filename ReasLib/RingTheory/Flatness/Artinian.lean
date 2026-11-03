@@ -30,12 +30,4 @@ variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 variable [Algebra R S] [IsArtinianRing R]
 variable {M : Type w} [AddCommGroup M] [Module R M]
 
-/-- Lemma 10.101.7 (Stacks `051L`): over an Artinian base, an injective algebra map whose tensor
-base change of an `R`-module is flat forces the original module to be flat. -/
-@[stacks 051L]
-theorem of_injective_algebraMap
-    (hinj : Function.Injective (algebraMap R S))
-    (hflat : Module.Flat S (S ⊗[R] M)) :
-    Module.Flat R M := sorry
-
 end Module.Flat.Artinian

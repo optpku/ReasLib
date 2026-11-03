@@ -21,10 +21,5 @@ namespace AlgebraicGeometry.Scheme.EtaleSheaf
 presentation morphism of schemes, then the functor from Type-valued sheaves on
 `Y.smallEtaleTopology` to singleton descent data along `{X → Y}`, sending a sheaf
 to its canonical descent datum, is an equivalence of categories. -/
-@[stacks 0GF2] #check
-  (AlgebraicGeometry.Scheme.EtaleSheaf.descentIsEquivalenceOfSurjectiveFlatLocallyOfFinitePresentation :
-    {X Y : Scheme.{u}} → (f : X ⟶ Y) →
-      [Surjective f] → [Flat f] → [LocallyOfFinitePresentation f] →
-      (pseudofunctor.toDescentData (fun _ : PUnit.{1} ↦ f)).IsEquivalence)
 
 end AlgebraicGeometry.Scheme.EtaleSheaf

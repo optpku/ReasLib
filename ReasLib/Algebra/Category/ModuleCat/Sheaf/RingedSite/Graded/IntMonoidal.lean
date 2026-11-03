@@ -50,33 +50,10 @@ theorem hasTensor
 
 section Closed
 
-/-- Left tensoring commutes with the coproducts used to totalize the last two factors. -/
-@[stacks 0FP8 "right-associated totalization coherence", instance]
-theorem hasGoodTensorTensor₂₃
-    [MonoidalClosed (ringedSiteModuleCategory.{u, v, z, w} J O)]
-    (X Y Z : GradedObject ℤ (ringedSiteModuleCategory.{u, v, z, w} J O)) :
-    GradedObject.HasGoodTensorTensor₂₃ X Y Z := sorry
-
-/-- Left tensoring commutes with the coproducts used in fourfold totalization. -/
-@[stacks 0FP8 "fourfold totalization coherence", instance]
-theorem hasTensor₄ObjExt
-    [MonoidalClosed (ringedSiteModuleCategory.{u, v, z, w} J O)]
-    (X Y Z W : GradedObject ℤ (ringedSiteModuleCategory.{u, v, z, w} J O)) :
-    GradedObject.HasTensor₄ObjExt X Y Z W := sorry
-
 end Closed
 
 section BraidedClosed
 
-/-- Right tensoring commutes with the coproducts used to totalize the first two factors. -/
-@[stacks 0FP8 "left-associated totalization coherence", instance]
-theorem hasGoodTensor₁₂Tensor
-    [BraidedCategory (ringedSiteModuleCategory.{u, v, z, w} J O)]
-    [MonoidalClosed (ringedSiteModuleCategory.{u, v, z, w} J O)]
-    (X Y Z : GradedObject ℤ (ringedSiteModuleCategory.{u, v, z, w} J O)) :
-    GradedObject.HasGoodTensor₁₂Tensor X Y Z := sorry
-
 end BraidedClosed
-
 
 end SheafOfModules.RingedSite.IntGraded

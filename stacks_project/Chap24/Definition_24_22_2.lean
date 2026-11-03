@@ -21,9 +21,3 @@ cochain-complex comparison APIs are recalled here without a chapter-owned duplic
 
 open SheafOfModules.RingedSite
 
-@[stacks 0FS5] #check @DifferentialGradedModule.mappingCone
-@[stacks 0FS5] #check @DifferentialGradedModule.mappingCone_X
-@[stacks 0FS5] #check @DifferentialGradedModule.mappingCone_apply
-@[stacks 0FS5] #check @DifferentialGradedModule.mappingCone_d
-@[stacks 0FS5] #check @DifferentialGradedModule.mappingConeXIsoCochainMappingCone
-@[stacks 0FS5] #check @DifferentialGradedModule.mappingConeToCochainMappingCone

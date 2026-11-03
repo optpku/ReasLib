@@ -30,11 +30,6 @@ variable {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
 
 namespace Modules
 
-/-- The restriction of `F` to the fibre of `X` over the image of `x` in `|Z|` is flat at
-`x` over the fibre of `Y`, tested on the field-valued fibre product. -/
-abbrev flatOnFiberAt (F : X.Modules) (f : X ⟶ Y) (h : Y ⟶ Z) (x : Points X) : Prop :=
-  flatOnFiberAt_field F f h x
-
 end Modules
 
 end AlgebraicGeometry.AlgebraicSpace

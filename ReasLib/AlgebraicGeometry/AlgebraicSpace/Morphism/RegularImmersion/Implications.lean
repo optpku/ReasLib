@@ -25,22 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A Koszul-regular immersion of algebraic spaces is `H₁`-regular. -/
-@[instance]
-theorem IsKoszulRegularImmersion.isH1Regular {S : Scheme.{u}}
-    {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsKoszulRegularImmersion i] :
-    IsH1RegularImmersion i := sorry
-
-/-- An `H₁`-regular immersion of algebraic spaces is quasi-regular. -/
-@[instance]
-theorem IsH1RegularImmersion.isQuasiRegular {S : Scheme.{u}}
-    {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsH1RegularImmersion i] :
-    IsQuasiRegularImmersion i := sorry
-
-/-- A quasi-regular immersion of algebraic spaces is an immersion. -/
-@[instance]
-theorem IsQuasiRegularImmersion.isImmersion {S : Scheme.{u}}
-    {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsQuasiRegularImmersion i] :
-    IsImmersion i := sorry
-
 end AlgebraicGeometry.AlgebraicSpace

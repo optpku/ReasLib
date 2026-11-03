@@ -48,14 +48,6 @@ def forgetIso :
       (Split.forget A)).symm ≪≫
     Abelian.DoldKan.equivalence.unitIso.symm
 
-/-- The distinguished degree-`n` summand in Mathlib's packaged splitting is its normalized Moore
-subobject. -/
-@[simp, stacks 017U "normalized Moore splitting summand",
-  stacks 017V "normalized Moore splitting summand"]
-theorem functor.obj.summand (U : SimplicialObject A) (n : ℕ) :
-    ((functor (A := A)).obj U).s.N n =
-      (NormalizedMooreComplex.objX U n : A) := sorry
-
 end normalizedMoore.split
 
 end CategoryTheory.SimplicialObject

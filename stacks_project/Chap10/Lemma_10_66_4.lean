@@ -23,9 +23,6 @@ a second chapter-local implementation.
 -/
 
 /- Lemma 10.66.4 (0548), clause (1): the injective-map form. -/
-@[stacks 0548 "(1)"]
-#check @weaklyAssociatedPrimes.subset_of_injective
 
 /- Lemma 10.66.4 (0548), clause (2): the exact-pair form. -/
-@[stacks 0548 "(2)"]
-#check @weaklyAssociatedPrimes.subset_union_of_exact
+

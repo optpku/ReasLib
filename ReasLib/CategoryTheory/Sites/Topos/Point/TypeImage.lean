@@ -45,23 +45,4 @@ abbrev typeAdjunction (p : MorphismOfTopoiIn J typesGrothendieckTopology.{w}) :
     p.typeInverseImage ⊣ p.typePushforward :=
   p.adjunction.comp typeEquiv.{w}.symm.toAdjunction
 
-/-- The `Type`-valued inverse image of a topos point preserves finite limits.
-
-This is the transport of the left exactness built into `MorphismOfTopoiIn`
-through the canonical equivalence with `Type`; terminal preservation is then
-available to typeclass search as a special case. -/
-instance typeInverseImage_preservesFiniteLimits
-    (p : MorphismOfTopoiIn J typesGrothendieckTopology.{w}) :
-    PreservesFiniteLimits p.typeInverseImage := sorry
-
-/-- Lemma 7.32.10 (05UY) (1): the `Type`-valued direct image of a point is a
-right adjoint, hence preserves arbitrary limits and is left exact.
-
-The concrete adjunction remains `p.typeAdjunction`; this instance exposes
-only the reusable Prop-valued right-adjoint interface. -/
-@[stacks 05UY "(1)"]
-noncomputable instance typePushforward_isRightAdjoint
-    (p : MorphismOfTopoiIn J typesGrothendieckTopology.{w}) :
-    p.typePushforward.IsRightAdjoint := sorry
-
 end CategoryTheory.MorphismOfTopoiIn

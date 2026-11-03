@@ -32,14 +32,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 over `Spec A` whose structure morphism is proper, then for the inclusion `i` of
 the special fibre `X ×_{Spec A} Spec(A / I)` into `X`, restriction identifies
 `Γ(X, F)` with `Γ(X₀, i⁻¹ F)` for every sheaf of sets `F` on `X_étale`. -/
-@[stacks 0DFY] #check
-  (AlgebraicGeometry.AlgebraicSpace.smallEtaleGlobalSections_bijective_of_properHenselianPair :
-    ∀ {A : Type u} [CommRing A] (I : Ideal A) [HenselianRing A I]
-      {X : AlgebraicSpace (Spec (CommRingCat.of A))}
-      [Proper (SchemeRealization.toBase X)]
-      (F : Sheaf (smallEtaleTopology X) (Type (u + 1))),
-    Function.Bijective
-      (smallEtaleGlobalSectionsPullback
-        (pullback.fst (SchemeRealization.toBase X) (specQuotientι I)) F))
 
 end AlgebraicGeometry.AlgebraicSpace

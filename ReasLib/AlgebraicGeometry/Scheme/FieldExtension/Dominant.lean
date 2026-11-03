@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.IsDominant
 
-/-- A morphism of schemes over `Spec k` is dominant if and only if its base change along a field
-extension `E/k` is dominant. -/
-theorem iff_fieldExtension
-    {k E : Type u} [Field k] [Field E] [Algebra k E]
-    {X Y : Over (Spec (CommRingCat.of k))} (f : X ⟶ Y) :
-    IsDominant f.left ↔
-      IsDominant (((FieldExtension.Over.functor k E).map f).left) := sorry
-
 end AlgebraicGeometry.IsDominant

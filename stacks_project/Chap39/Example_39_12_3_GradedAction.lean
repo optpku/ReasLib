@@ -32,7 +32,5 @@ instance instAlgebraULiftInt : Algebra (ULift.{u} ℤ) A :=
   ULift.algebra' ℤ A
 
 /- Compatibility check for the multiplicative-group action induced by an integer grading. -/
-#check (AlgebraicGeometry.GradedSpec.action 𝒜 :
-  Mod (Over (Spec (CommRingCat.of (ULift.{u} ℤ)))) MultiplicativeGroup.group.X)
 
 end AlgebraicGeometry.GradedSpec

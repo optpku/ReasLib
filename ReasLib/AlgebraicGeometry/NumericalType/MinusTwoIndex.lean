@@ -33,25 +33,6 @@ public def ofEquations {n : ℕ} {componentGenus weight : Fin n → ℕ}
     IsMinusTwoIndex componentGenus weight intersection i :=
   ⟨genus_eq_zero, diag_eq_neg_two_mul_weight⟩
 
-/-- The `(-2)`-index property is preserved when all numerical data are reindexed by
-a permutation. -/
-public theorem reindex_iff {n : ℕ} (componentGenus weight : Fin n → ℕ)
-    (intersection : Matrix (Fin n) (Fin n) ℤ) (e : Equiv.Perm (Fin n)) (i : Fin n) :
-    IsMinusTwoIndex (componentGenus ∘ e) (weight ∘ e)
-        (intersection.submatrix e e) i ↔
-      IsMinusTwoIndex componentGenus weight intersection (e i) := sorry
-
 end IsMinusTwoIndex
-
-/-- A zero contribution of an index to the rational genus expression forces the
-index to have component genus zero and diagonal intersection equal to negative
-twice its weight. -/
-public theorem isMinusTwoIndex_of_contribution_eq_zero (T : NumericalType) (hn : 1 < T.n)
-    (i : Fin T.n)
-    (hcontribution :
-      (T.multiplicity i : ℚ) *
-          ((T.weight i : ℚ) * ((T.componentGenus i : ℚ) - 1) -
-            (T.intersection i i : ℚ) / 2) = 0) :
-    IsMinusTwoIndex T.componentGenus T.weight T.intersection i := sorry
 
 end NumericalType

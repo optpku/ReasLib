@@ -187,12 +187,6 @@ section
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A]
 
-/-- An arbitrary-size categorical presentation induces the canonical
-ind-(Zariski localization) predicate. -/
-theorem ofRaw (f : R →+* A) (h : IndZariskiLocalization.Raw.{u, v, w} f) :
-    f.IndZariskiLocalization :=
-  sorry
-
 /-- An ind-(Zariski localization) is ind-Zariski. -/
 theorem indZariski (f : R →+* A) (h : f.IndZariskiLocalization) : f.IndZariski := by
   obtain ⟨J, hJ, hfiltered, D, t, s, hc, hD⟩ := h

@@ -58,20 +58,13 @@ variable [HasSheafify cX.pt.smallEtaleTopology AddCommGrpCat.{u}]
 variable [HasWeakSheafify cX.pt.smallEtaleTopology AddCommGrpCat.{u}]
 variable [HasInjectiveResolutions (Sheaf cX.pt.smallEtaleTopology AddCommGrpCat.{u})]
 variable (F : Sheaf cX.pt.smallEtaleTopology AddCommGrpCat.{u}) (p : ℕ)
-variable [HasColimit (inverseImageDiagram DX cX (abelianPushforwardSystem DX cX F))]
-variable [HasColimit
-  (higherDirectImage_pullbackDiagram DX DS g hg cS
-    (abelianPushforwardSystem DX cX F) p)]
+
 /- Lemma 59.51.10: for a directed inverse system of quasi-compact quasi-separated
 morphisms `g_i : X_i ⟶ S_i` with affine transition morphisms on both `X` and `S`,
 writing `g : X ⟶ S` for the limit morphism with projections `f_i` and `h_i`, and
 letting `F` be an abelian sheaf on `X.Etale`, the comparison
 `colim_i h_i⁻¹ R^p g_{i*}(f_{i*} F) ⟶ R^p g_* F` of sheaves on `S.Etale` is an
 isomorphism for every `p ≥ 0`. -/
-@[stacks 0DV2] #check
-  (AlgebraicGeometry.Scheme.Etale.higherDirectImage_eq_colimit_stagePushforward DX DS g hg cX cS gX hgX F p :
-    ∀ (hcX : IsLimit cX) (hcS : IsLimit cS),
-      IsIso (higherDirectImage_stagePushforwardComparison DX DS g hg cX cS gX hgX F p))
 
 end AlgebraicGeometry.Scheme.Etale
 

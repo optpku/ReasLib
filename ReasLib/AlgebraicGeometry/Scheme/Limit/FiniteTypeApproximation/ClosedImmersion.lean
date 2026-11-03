@@ -43,35 +43,7 @@ def IsClosedImmersionFinitePresentationApproximation {I : Type u} [Preorder I]
     (∀ {j k : I} (hjk : j ≤ k), IsClosedImmersion (D.map (homOfLE hjk))) ∧
     ∀ j : I, IsClosedImmersion (π.app j)
 
-/-- A closed-immersion finite-presentation approximation is equivalently a limiting compatible
-system over the base whose stages are quasi-compact and quasi-separated and of finite
-presentation, and whose transition maps and limit projections are closed immersions. -/
-theorem isClosedImmersionFinitePresentationApproximation_iff {I : Type u} [Preorder I]
-    {X S : Scheme.{u}} (f : X ⟶ S) (D : OrderDual I ⥤ Scheme.{u})
-    (π : (Functor.const (OrderDual I)).obj X ⟶ D)
-    (σ : ∀ j : I, D.obj j ⟶ S) :
-    IsClosedImmersionFinitePresentationApproximation f D π σ ↔
-      Nonempty (IsLimit (⟨X, π⟩ : Cone D)) ∧
-        (∀ {j k : I} (hjk : j ≤ k), D.map (homOfLE hjk) ≫ σ j = σ k) ∧
-        (∀ j : I, π.app j ≫ σ j = f) ∧
-        (∀ j : I, Scheme.Hom.FinitePresentation (σ j)) ∧
-        (∀ j : I, CompactSpace (D.obj j)) ∧
-        (∀ j : I, QuasiSeparatedSpace (D.obj j)) ∧
-        (∀ {j k : I} (hjk : j ≤ k), IsClosedImmersion (D.map (homOfLE hjk))) ∧
-        ∀ j : I, IsClosedImmersion (π.app j) := sorry
-
 namespace IsClosedImmersionFinitePresentationApproximation
-
-/-- A locally finite type morphism from a quasi-compact, quasi-separated scheme to a
-quasi-separated scheme admits a directed closed-immersion finite-presentation approximation. -/
-theorem exists_of_locallyOfFiniteType
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
-    [CompactSpace X] [QuasiSeparatedSpace X] [QuasiSeparatedSpace S] :
-    ∃ (I : Type u), ∃ (_ : Preorder I), ∃ (_ : Nonempty I),
-      ∃ (_ : IsDirected I (· ≤ ·)), ∃ (D : OrderDual I ⥤ Scheme.{u}),
-        ∃ (π : (Functor.const (OrderDual I)).obj X ⟶ D),
-          ∃ (σ : ∀ j : I, D.obj j ⟶ S),
-            IsClosedImmersionFinitePresentationApproximation f D π σ := sorry
 
 end IsClosedImmersionFinitePresentationApproximation
 

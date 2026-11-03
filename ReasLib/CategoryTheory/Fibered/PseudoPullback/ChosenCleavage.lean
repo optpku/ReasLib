@@ -27,16 +27,4 @@ namespace CategoryTheory.FiberedCategoryOver.PseudoPullback
 variable {C : Type u} [Category.{v} C]
 variable {X Y S : FiberedCategoryOver.{u, v, w, vT} C}
 
-/-- The cleavage selected from the canonical fibredness instance of an explicit
-pseudo-pullback. This is the shared choice boundary for its `Functor.Chosen` reindexing API. -/
-@[stacks 0040 "selected cleavage of an explicit pseudo-pullback"]
-noncomputable def chosenCleavage (F : X ⟶ S) (G : Y ⟶ S)
-    [h_fibered : (BasedCategory.PseudoPullback
-      (toBasedFunctor F) (toBasedFunctor G)).p.IsFibered] :
-    (BasedCategory.PseudoPullback
-      (toBasedFunctor F) (toBasedFunctor G)).p.Cleavage :=
-  Functor.Cleavage.ofIsFibered
-    (BasedCategory.PseudoPullback
-      (toBasedFunctor F) (toBasedFunctor G)).p
-
 end CategoryTheory.FiberedCategoryOver.PseudoPullback

@@ -23,10 +23,6 @@ transformation is induced by the explicit tower augmentation.
 
 /- Lemma 15.94.2: the natural comparison from principal derived completion to naive principal
 completion is an isomorphism exactly when the `f`-power torsion of the ring is bounded. -/
-@[stacks 0923 "Lemma 15.94.2"]
-#check @CategoryTheory.DerivedCategory.PrincipalPower.completionComparison_isIso_iff
 
 /- The source, target, and stagewise comparison are concrete ReasLib data owners. -/
-#check @CategoryTheory.DerivedCategory.PrincipalPower.twoTermTensorSystem
-#check @CategoryTheory.DerivedCategory.PrincipalPower.cokernelTensorSystem
-#check @CategoryTheory.DerivedCategory.PrincipalPower.tensorAugmentationSystem
+

@@ -30,7 +30,4 @@ retaining the same ideal-sheaf and pullback owners. -/
 variable {Z : Closeds Y} (T : Scheme.ClosedSubschemeStructure Z)
 
 #check Scheme.ClosedSubschemeStructure.ofIdeal I
-#check T.comap f
-#check T.comapIso f
-#check T.comapIso_hom_fst f
-#check T.comapIso_inv_ι f
+

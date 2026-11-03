@@ -36,29 +36,13 @@ variable {κ : Type*} {c : ℤ → ComplexShape κ}
 
 namespace Cycle
 
-/-- The fixed cycle-stage functor preserves addition of spectral-sequence morphisms. -/
-@[stacks 011O "additivity of spectral-sequence cycle stages"]
-noncomputable instance functor_additive (pq : κ) (r : ℕ+) :
-    (functor (C := C) (c := c) pq r).Additive := sorry
-
 end Cycle
 
 namespace Boundary
 
-/-- The fixed boundary-stage functor preserves addition of spectral-sequence morphisms. -/
-@[stacks 011O "additivity of spectral-sequence boundary stages"]
-noncomputable instance functor_additive (pq : κ) (r : ℕ+) :
-    (functor (C := C) (c := c) pq r).Additive := sorry
-
 end Boundary
 
 namespace HomologyTower
-
-/-- The fixed-grading homology-page-tower functor preserves addition of spectral-sequence
-morphisms. -/
-@[stacks 011O "additivity of homology-page tower construction"]
-noncomputable instance functor_additive (pq : κ) :
-    (functor (C := C) (c := c) pq).Additive := sorry
 
 end HomologyTower
 

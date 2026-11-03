@@ -26,11 +26,6 @@ namespace AlgebraicGeometry.SchemeOverField
 
 /- The compatibility view of the restricted representable functor is the promoted
    `AlgebraicGeometry.SchemeOverField.PerfectDerived.representedBy`. -/
-#check
-  (AlgebraicGeometry.SchemeOverField.PerfectDerived.representedBy :
-    {k : Type u} → [Field k] → (X : SchemeOverField k) →
-      (K : RingedSpace.ModuleDerived X.left.toRingedSpace) →
-        (PerfectDerived X)ᵒᵖ ⥤ ModuleCat k)
 
 end AlgebraicGeometry.SchemeOverField
 

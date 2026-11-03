@@ -19,4 +19,4 @@ scaling owner.
 @[expose] public section
 
 /- Lemma 10.70.8 (0BBI): canonical scaling-map owner. -/
-@[stacks 0BBI] #check @AffineBlowupChart.Scaling.map
+

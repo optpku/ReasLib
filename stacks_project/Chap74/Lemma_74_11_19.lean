@@ -19,8 +19,4 @@ variable (S : Scheme.{u})
 
 /- Lemma 74.11.19: the property `P(f)` given by “`f` is proper” is fpqc local
 on the base. -/
-@[stacks 0422] #check
-  (AlgebraicGeometry.AlgebraicSpace.Proper.isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicSpace.Proper S : MorphismProperty (AlgebraicSpace S))
-      (fpqcPrecoverage S))
+

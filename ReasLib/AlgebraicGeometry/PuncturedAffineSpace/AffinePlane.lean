@@ -180,11 +180,6 @@ noncomputable abbrev globalSectionsComparison :
 
 namespace globalSectionsComparison
 
-/-- The two-coordinate specialization of the punctured-affine global-sections comparison is an
-isomorphism. -/
-@[stacks 01IL "punctured affine-plane global sections"]
-theorem isIso : IsIso (globalSectionsComparison k) := sorry
-
 end globalSectionsComparison
 
 private theorem coordinateModelIso_preimage_coordinate (i : ULift.{u} (Fin 2)) :
@@ -309,32 +304,6 @@ theorem coe_eq_compl_origin :
   exact not_congr e.hom.homeomorph.injective.eq_iff
 
 end puncturedOpen
-
-/-- The punctured affine plane over a field is not affine. -/
-@[stacks 01IL "nonaffineness"]
-theorem not_isAffine : ¬ IsAffine (puncturedOpen k).toScheme := by
-  intro h
-  letI := h
-  letI := PuncturedAffinePlane.globalSectionsComparison.isIso k
-  haveI : IsIso (PuncturedAffinePlane.puncturedOpen k).ι.appTop :=
-    (isIso_comp_left_iff
-      (PuncturedAffineSpace.coordinateRingToGlobalSections (ULift.{u} (Fin 2)) k)
-      (PuncturedAffinePlane.puncturedOpen k).ι.appTop).mp
-        (PuncturedAffinePlane.globalSectionsComparison.isIso k)
-  haveI : IsIso ((PuncturedAffinePlane.puncturedOpen k).ι ≫
-      (PuncturedAffinePlane.affinePlane k).toSpecΓ) := by
-    rw [Scheme.toSpecΓ_naturality]
-    infer_instance
-  haveI : IsIso (PuncturedAffinePlane.puncturedOpen k).ι :=
-    IsIso.of_isIso_comp_right
-      (PuncturedAffinePlane.puncturedOpen k).ι (PuncturedAffinePlane.affinePlane k).toSpecΓ
-  obtain ⟨z, hz⟩ := (PuncturedAffinePlane.puncturedOpen k).ι.homeomorph.surjective
-    (PuncturedAffinePlane.origin k)
-  have hz' : PuncturedAffinePlane.origin k ∈ PuncturedAffinePlane.puncturedOpen k := by
-    rw [← hz]
-    exact z.property
-  rw [← SetLike.mem_coe, PuncturedAffinePlane.puncturedOpen.coe_eq_compl_origin] at hz'
-  exact hz' (Set.mem_singleton _)
 
 end Field
 end PuncturedAffinePlane

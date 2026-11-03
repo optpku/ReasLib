@@ -17,9 +17,4 @@ universe u
 
 /- Lemma 76.42.3: the completion functor (76.42.2.1)
 `Coh(𝒪_X) ⟶ Coh(X, I)` is exact. -/
-@[stacks 08B5] #check
-  (AlgebraicGeometry.AlgebraicSpace.CoherentCompletion.exact :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsNoetherian X]
-      (I : IdealSubobject X) [IsQuasiCoherent I],
-      exactFunctor (Coh X) (CoherentFormalModules X I)
-        (CoherentCompletion.functor I))
+

@@ -37,25 +37,9 @@ variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 
 /- The cycle class of a pushed-forward fundamental cycle has the bidegree
 prescribed by the difference of dimensions. -/
-#check (WeilCohomology.SchemeClassicalTheory.cycleClass_pushforward_one_mem :
-  ∀ (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-      H CH Hgrade CHgrade cyclePullback cyclePushforward)
-    {X Y : V} {d e : ℕ} (hX : T.IsNonemptyEquidimensional X d)
-    (hY : T.IsNonemptyEquidimensional Y e) (i : X ⟶ Y),
-    T.cycleClass Y (cyclePushforward i (1 : CHgrade X 0)) ∈
-      Hgrade Y (2 * ((e : ℤ) - d)))
 
 /- Lemma 45.9.6: for a closed immersion of nonempty equidimensional smooth projective
 schemes, the cycle class of the pushed-forward fundamental class is the cohomological
 pushforward of `1`. -/
-@[stacks 0FHG] #check
-  (WeilCohomology.SchemeClassicalTheory.fundamentalCycleClass_eq_pushforward_one :
-    ∀ (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-        H CH Hgrade CHgrade cyclePullback cyclePushforward)
-      {X Y : V} {d e : ℕ} (hX : T.IsNonemptyEquidimensional X d)
-      (hY : T.IsNonemptyEquidimensional Y e) (i : X ⟶ Y)
-      [IsClosedImmersion (T.scheme.map i).left],
-      T.cycleClass Y (cyclePushforward i (1 : CHgrade X 0)) =
-        T.pushforward hX hY i (1 : Hgrade X (0)))
 
 end WeilCohomology

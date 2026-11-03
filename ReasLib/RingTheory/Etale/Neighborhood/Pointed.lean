@@ -36,28 +36,4 @@ noncomputable def toBaseResidueField {R : Type u} [CommRing R]
   U.residueFieldAlgEquiv.symm.toAlgHom.comp
     (IsScalarTower.toAlgHom R U.carrier U.point.asIdeal.ResidueField)
 
-/-- The base residue-field projection restricts to the canonical map from the
-base ring to its residue field. -/
-@[stacks 04GV "base compatibility of an etale neighborhood residue projection"]
-theorem toBaseResidueField_comp_algebraMap {R : Type u} [CommRing R]
-    {p : PrimeSpectrum R} (U : EtaleNeighborhood.{u, v} p) :
-    U.toBaseResidueField.comp (Algebra.ofId R U.carrier) =
-      Algebra.ofId R p.asIdeal.ResidueField := sorry
-
-/-- The kernel of the base residue-field projection is exactly the selected
-point of the etale neighborhood. -/
-@[stacks 04GV "kernel of the base residue-field projection"]
-theorem ker_toBaseResidueField {R : Type u} [CommRing R]
-    {p : PrimeSpectrum R} (U : EtaleNeighborhood.{u, v} p) :
-    RingHom.ker U.toBaseResidueField.toRingHom = U.point.asIdeal := sorry
-
-/-- The base residue-field projection is characterized by its scalar
-compatibility and its kernel. -/
-@[stacks 04GV "specification of the base residue-field projection"]
-theorem toBaseResidueField_spec {R : Type u} [CommRing R]
-    {p : PrimeSpectrum R} (U : EtaleNeighborhood.{u, v} p) :
-    U.toBaseResidueField.comp (Algebra.ofId R U.carrier) =
-        Algebra.ofId R p.asIdeal.ResidueField ∧
-      RingHom.ker U.toBaseResidueField.toRingHom = U.point.asIdeal := sorry
-
 end PrimeSpectrum.EtaleNeighborhood

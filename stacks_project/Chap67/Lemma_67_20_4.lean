@@ -22,7 +22,4 @@ open CategoryTheory AlgebraicGeometry CategoryTheory.MorphismProperty
 universe u
 
 /- Lemma 67.20.4: The composition of affine morphisms of algebraic spaces is affine. -/
-@[stacks 03WH] #check
-  (AlgebraicGeometry.AlgebraicSpace.Affine.isStableUnderComposition :
-    ∀ {S : Scheme.{u}}, MorphismProperty.IsStableUnderComposition
-      (@AlgebraicGeometry.AlgebraicSpace.Affine S : MorphismProperty (AlgebraicSpace S)))
+

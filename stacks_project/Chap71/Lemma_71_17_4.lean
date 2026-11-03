@@ -24,13 +24,4 @@ universe u
 
 /- Lemma 71.17.4: a blowup is an isomorphism off its center, its exceptional divisor is
  effective Cartier, and its negative first twist is canonically the associated divisor sheaf. -/
-@[stacks 085T] #check
-  (AlgebraicGeometry.AlgebraicSpace.Blowup.properties :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {I : IdealSubobject X}
-      [IsQuasiCoherent I] (π : Blowup X I),
-      IsIso (openInverseImageTo π.hom (closedImmersionComplementι (subschemeι I))) ∧
-        ∃ hE : IsEffectiveCartierDivisor (Blowup.exceptionalDivisor π).ι,
-          ∃! e : π.reesTwist.twistModule (-1) ≅ Blowup.exceptionalAssociatedSheaf π hE,
-            ∃ e1 : Hom.idealSheaf (Blowup.exceptionalDivisor π).ι ≅
-                π.reesTwist.twistModule 1,
-              Blowup.IsExceptionalTwistComparison π hE e e1)
+

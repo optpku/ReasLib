@@ -25,9 +25,5 @@ variable (t : M ⟶ H ⋙ N)
 
 /- Lemma 4.14.8: a transformation `M ⟶ H ⋙ N` induces a unique comparison
 `colimit M ⟶ colimit N` with the prescribed coprojection composites. -/
-@[stacks 002K]
-#check (colimitComparison.existsUnique t :
-  ∃! θ : colimit M ⟶ colimit N,
-    ∀ i : I, colimit.ι M i ≫ θ = t.app i ≫ colimit.ι N (H.obj i))
 
 end CategoryTheory.Limits

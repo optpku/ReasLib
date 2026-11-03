@@ -26,27 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- A morphism of algebraic stacks has a scheme-theoretic image if it admits
-a scheme-theoretic image factorization through an algebraic stack. -/
-def HasSchemeTheoreticImage {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) : Prop :=
-  ∃ (Z : AlgebraicStacks S) (toImage : X ⟶ Z.toGroupoids)
-    (ι : Z.toGroupoids ⟶ Y), IsSchemeTheoreticImage f toImage ι
-
-/-- Existence of a scheme-theoretic image is equivalent to existence of an
-algebraic-stack carrier and morphisms satisfying its universal property. -/
-theorem HasSchemeTheoreticImage.iff {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) :
-    HasSchemeTheoreticImage f ↔
-      ∃ (Z : AlgebraicStacks S) (toImage : X ⟶ Z.toGroupoids)
-        (ι : Z.toGroupoids ⟶ Y), IsSchemeTheoreticImage f toImage ι :=
-  Iff.rfl
-
-/-- Every morphism of algebraic stacks has a scheme-theoretic image. -/
-@[stacks 0CPU]
-theorem hasSchemeTheoreticImage {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) :
-    HasSchemeTheoreticImage f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

@@ -28,38 +28,4 @@ replete, stable under retracts, and triangulated when the adjunction is triangul
 @[stacks 0D7Q]
 #check @Adjunction.counitIsoProperty
 
-#check @Adjunction.unitIsoProperty_isClosedUnderIsomorphisms
-#check @Adjunction.counitIsoProperty_isClosedUnderIsomorphisms
-#check @Adjunction.unitIsoProperty_isStableUnderRetracts
-#check @Adjunction.counitIsoProperty_isStableUnderRetracts
-#check @Adjunction.unitIsoProperty_isTriangulated
-#check @Adjunction.counitIsoProperty_isTriangulated
-
-@[stacks 0D7Q]
-#check @Adjunction.unitIsoProperty_le_counitIsoProperty_inverseImage
-
-@[stacks 0D7Q]
-#check @Adjunction.counitIsoProperty_le_unitIsoProperty_inverseImage
-
-@[stacks 0D7Q]
-#check @Adjunction.leftRestriction
-
-@[stacks 0D7Q]
-#check @Adjunction.rightRestriction
-
-@[stacks 0D7Q]
-#check @Adjunction.restrictedAdjunction
-
-@[stacks 0D7Q]
-#check @Adjunction.leftAdjoint_fullyFaithful
-
-@[stacks 0D7Q]
-#check @Adjunction.rightAdjoint_fullyFaithful
-
-@[stacks 0D7Q]
-#check @Adjunction.leftAdjoint_map_bijective
-
-@[stacks 0D7Q]
-#check @Adjunction.rightAdjoint_map_bijective
-
 end

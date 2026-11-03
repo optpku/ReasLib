@@ -25,16 +25,4 @@ universe u
 
 namespace Localization.AtPrime
 
-/-- If `R` is a domain, Noetherian, or reduced with finitely many minimal primes, then for every
-prime ideal `p` some canonical map `R_f → R_p`, with `f ∉ p`, is injective. -/
-@[stacks 0BX1]
-theorem exists_awayMap_injective
-    {R : Type u} [CommRing R] (p : Ideal R) [p.IsPrime]
-    (h : IsDomain R ∨ IsNoetherianRing R ∨
-      (IsReduced R ∧ (minimalPrimes R).Finite)) :
-    ∃ f : p.primeCompl,
-      Function.Injective
-        (awayLift (algebraMap R (Localization.AtPrime p)) f.1
-          (IsLocalization.map_units (Localization.AtPrime p) f)) := sorry
-
 end Localization.AtPrime

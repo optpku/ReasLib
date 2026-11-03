@@ -17,12 +17,5 @@ universe u
 
 /- Lemma 59.91.9: torsion abelian étale cohomology commutes with arbitrary
 base change in every degree for a finite morphism of schemes. -/
-@[stacks 0A4E]
-#check (AlgebraicGeometry.Scheme.Hom.cohomologyCommutesWithBaseChange_of_isFinite :
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f]
-    [∀ Z : Scheme.{u}, HasSheafify Z.smallEtaleTopology AddCommGrpCat.{u}]
-    [∀ Z : Scheme.{u},
-      HasInjectiveResolutions (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u})],
-    AlgebraicGeometry.Scheme.Hom.CohomologyCommutesWithBaseChange f)
 
 end

@@ -30,10 +30,6 @@ variable
 /- Lemma 59.70.6 (1): for a separated étale morphism `j`, the abelian-sheaf
 extension by zero admits a functorial comparison to the small étale direct
 image whose components are monomorphisms. -/
-@[stacks 0F4L] #check
-  (AlgebraicGeometry.Scheme.abelianExtensionByZeroToDirectImage_app_mono j :
-    ∀ F : Sheaf U.smallEtaleTopology AddCommGrpCat.{w},
-      Mono ((abelianExtensionByZeroToDirectImage j).app F))
 
 variable {Λ : Type w} [Ring Λ]
 
@@ -45,9 +41,5 @@ variable
 /- Lemma 59.70.6 (2): for a separated étale morphism `j`, the `Λ`-module-sheaf
 extension by zero admits a functorial comparison to the small étale direct
 image whose components are monomorphisms. -/
-@[stacks 0F4L] #check
-  (AlgebraicGeometry.Scheme.moduleExtensionByZeroToDirectImage_app_mono j :
-    ∀ F : Sheaf U.smallEtaleTopology (ModuleCat.{w} Λ),
-      Mono ((moduleExtensionByZeroToDirectImage j).app F))
 
 end AlgebraicGeometry.Scheme

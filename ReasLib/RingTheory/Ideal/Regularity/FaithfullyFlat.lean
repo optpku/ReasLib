@@ -27,11 +27,4 @@ namespace Ideal.IsH1RegularIdeal
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B]
 
-/-- Lemma 15.32.4 (2), tag `068N`: `H_1`-regularity of an extended ideal
-descends along a faithfully flat ring map. -/
-@[stacks 068N "faithfully flat descent of H1-regular ideals"]
-theorem of_faithfullyFlat {f : A →+* B} {I : Ideal A}
-    (hff : f.FaithfullyFlat) (hIB : (I.map f).IsH1RegularIdeal) :
-    I.IsH1RegularIdeal := sorry
-
 end Ideal.IsH1RegularIdeal

@@ -18,5 +18,4 @@ universe u
 variable {S T : Scheme.{u}}
 
 /- This compatibility bridge re-exports the ringed-site morphism API from its mathematical owner. -/
-#check (AlgebraicGeometry.StandardTopology.Big.pullbackProjection :
-  ∀ f : T ⟶ S, Over.pullback f ⋙ Over.forget T ⟶ Over.forget S)
+

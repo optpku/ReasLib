@@ -27,21 +27,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
 
-/-- The set of weakly associated points of an `𝒪_X`-module. -/
-def weakAss (F : X.Modules) : Set (Points X) :=
-  etaleStalkWeakAss F
-
-/-- Membership in the weakly associated locus is the étale-stalk weak-association
-predicate. -/
-theorem mem_weakAss_iff (F : X.Modules) (x : Points X) :
-    x ∈ F.weakAss ↔ etaleStalkWeakAss F x :=
-  Iff.rfl
-
-/-- For a quasi-coherent module, membership in the weakly associated locus is equivalent to weak
-association on some étale scheme chart. -/
-theorem mem_weakAss_iff_existsEtaleWeakAss (F : X.Modules) [F.IsQuasicoherent]
-    (x : Points X) :
-    x ∈ F.weakAss ↔ existsEtaleWeakAss F x :=
-  (existsEtaleWeakAss_iff_etaleStalkWeakAss F x).symm
-
 end AlgebraicGeometry.AlgebraicSpace.Modules

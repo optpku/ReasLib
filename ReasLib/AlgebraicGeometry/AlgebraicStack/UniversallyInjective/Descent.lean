@@ -28,31 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.UniversallyInjective
 
-/-- A morphism of algebraic stacks is universally injective if its base
-change along a surjective, flat, locally of finite presentation morphism from
-an algebraic space is universally injective. -/
-@[stacks 0DTP]
-theorem of_covering {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    {W : AlgebraicSpace S} (g : W.toGroupoids ⟶ Y)
-    [Groupoids.Hom.Surjective g] [Groupoids.Hom.Flat g]
-    [Groupoids.Hom.LocallyOfFinitePresentation g]
-    [UniversallyInjective (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g)] :
-    UniversallyInjective f :=
-  sorry
-
-/-- Universal injectivity of a morphism of algebraic stacks follows from
-universal injectivity of the second projection of a bilimit
-`PseudoPullbackCone` against a surjective, flat, locally of finite
-presentation morphism from an algebraic space. -/
-theorem of_isBilimit_covering {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y}
-    {W : AlgebraicSpace S} {g : W.toGroupoids ⟶ Y}
-    [Groupoids.Hom.Surjective g] [Groupoids.Hom.Flat g]
-    [Groupoids.Hom.LocallyOfFinitePresentation g]
-    (c : PseudoPullbackCone f g) [AlgebraicStack c.pt] (hc : c.IsBilimit)
-    [UniversallyInjective c.snd] :
-    UniversallyInjective f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.UniversallyInjective

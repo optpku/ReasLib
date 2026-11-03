@@ -23,10 +23,6 @@ variable (X : C)
 precomposition along morphisms is the representable presheaf
 `CategoryTheory.yoneda.obj X : Cᵒᵖ ⥤ Type v`.
 Representable presheaves need not be sheaves for every topology. -/
-@[stacks 03ND] #check (CategoryTheory.Yoneda.obj_spec X :
-  (∀ U : C, (CategoryTheory.yoneda.obj X).obj (Opposite.op U) = (U ⟶ X)) ∧
-    (∀ {U V : C} (φ : V ⟶ U) (ψ : U ⟶ X),
-      (CategoryTheory.yoneda.obj X).map φ.op ψ = φ ≫ ψ))
 
 #check (CategoryTheory.yoneda.obj X : Cᵒᵖ ⥤ Type v)
 

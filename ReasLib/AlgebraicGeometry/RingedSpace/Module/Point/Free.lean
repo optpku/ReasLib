@@ -63,25 +63,4 @@ noncomputable def freeToPointFree (I : Type u) :
     RingedSpace.sectionFromTop ((functor R).obj ((ModuleCat.free R).obj I))
       ((topValueIso R ((ModuleCat.free R).obj I)).inv (ModuleCat.freeMk i)))
 
-/-- The two free comparison morphisms compose to the identity on the associated point sheaf. -/
-theorem pointFreeToFree_comp_freeToPointFree (I : Type u) :
-    pointFreeToFree R I ≫ freeToPointFree R I =
-      𝟙 ((functor R).obj ((ModuleCat.free R).obj I)) := sorry
-
-/-- The two free comparison morphisms compose to the identity on the free module sheaf. -/
-theorem freeToPointFree_comp_pointFreeToFree (I : Type u) :
-    freeToPointFree R I ≫ pointFreeToFree R I =
-      𝟙 (SheafOfModules.free I : (RingedPoint.of R).Modules) := sorry
-
-/-- The ordinary free `R`-module on `I`, viewed as a module sheaf on the ringed point, is
-canonically isomorphic to the free module sheaf on `I`. -/
-@[stacks 01BH "free modules on a ringed point"]
-noncomputable def freeIso (I : Type u) :
-    (functor R).obj ((ModuleCat.free R).obj I) ≅
-      (SheafOfModules.free I : (RingedPoint.of R).Modules) where
-  hom := pointFreeToFree R I
-  inv := freeToPointFree R I
-  hom_inv_id := pointFreeToFree_comp_freeToPointFree R I
-  inv_hom_id := freeToPointFree_comp_pointFreeToFree R I
-
 end AlgebraicGeometry.RingedPoint.Module

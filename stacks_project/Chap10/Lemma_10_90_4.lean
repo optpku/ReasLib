@@ -25,5 +25,4 @@ Lemma 10.90.4 is the finite-presentation characterization in the neutral coheren
 
 /- Lemma 10.90.4 (Tag 05CX): over a coherent ring, `Module.Coherent R M` is equivalent to
 `Module.FinitePresentation R M`. -/
-@[stacks 05CX]
-#check @module_coherent_iff_finitePresentation
+

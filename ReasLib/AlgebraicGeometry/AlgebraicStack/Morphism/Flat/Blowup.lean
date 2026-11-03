@@ -35,27 +35,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- A finite-type quasi-separated morphism from an algebraic stack to a
-quasi-compact quasi-separated algebraic space, flat and locally of finite
-presentation over a quasi-compact open, admits an admissible blowup and a
-closed substack of its base change that agrees with the original stack over
-that open and is flat and of finite presentation over the blown-up space. -/
-theorem exists_isAdmissibleBlowup_flat_finitePresentation
-    {S : Scheme.{u}} {Y : AlgebraicSpace S}
-    [AlgebraicSpace.IsQuasiCompact Y]
-    [AlgebraicSpace.IsAbsolutelyQuasiSeparated Y]
-    {X : GroupoidsOver S} [AlgebraicStack X] (f : X ⟶ Y.toGroupoids)
-    [AlgebraicStack.FiniteType f] [AlgebraicStack.QuasiSeparated f]
-    (V : AlgebraicSpace.OpenSubspace Y) [AlgebraicSpace.IsQuasiCompact V.X]
-    [AlgebraicStack.Flat (pullbackSnd f V.ι)]
-    [AlgebraicStack.LocallyOfFinitePresentation (pullbackSnd f V.ι)] :
-    ∃ (Y' : AlgebraicSpace S) (b : Y' ⟶ Y)
-      (P : ObjectProperty (pullback f b).total) (hP : Substack.IsClosed (pullback f b) P),
-      AlgebraicSpace.IsAdmissibleBlowup V b ∧
-        Substack.restrictsTo P hP (pullbackFst (pullbackSnd f b) (V.inverseImage b).ι) ∧
-        AlgebraicStack.Flat (Substack.closedInclusion (pullback f b) P hP ≫ pullbackSnd f b) ∧
-          AlgebraicStack.FinitePresentation
-            (Substack.closedInclusion (pullback f b) P hP ≫ pullbackSnd f b) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

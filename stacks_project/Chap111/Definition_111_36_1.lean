@@ -19,7 +19,4 @@ universe u
 and only if for every affine open `U : X.affineOpens` the restriction of `F` along
 `U.property.fromSpec : Spec Γ(X, U) ⟶ X` is of the form `tilde M` for some
 `Γ(X, U)`-module `M`, equivalently `IsIso (F.restrict U.property.fromSpec).fromTildeΓ`. -/
-@[stacks 029O] #check (AlgebraicGeometry.Scheme.Modules.isQuasicoherent_iff_forall_affineOpen_isTilde :
-  ∀ {X : Scheme.{u}} (F : X.Modules),
-    F.IsQuasicoherent ↔
-      ∀ U : X.affineOpens, IsIso (F.restrict U.property.fromSpec).fromTildeΓ)
+

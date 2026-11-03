@@ -27,10 +27,4 @@ namespace CategoryTheory.AbelianSheaf
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Abelian sheaves on a site admit an injective coseparator. -/
-@[stacks 01DQ "injective abelian-sheaf coseparator"]
-theorem nonempty_injectiveCoseparator (J : GrothendieckTopology C) :
-    Nonempty
-      (InjectiveCoseparator (Sheaf J AddCommGrpCat.{max u v})) := sorry
-
 end CategoryTheory.AbelianSheaf

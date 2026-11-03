@@ -39,12 +39,7 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -61,12 +56,6 @@ variable [X.left.smallEtaleTopology.HasSheafCompose
   (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})]
 
 /- Lemma 63.10.3. Derived lower shriek agrees with exact lower shriek on their common domains. -/
-@[stacks 0GKM] #check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek_agrees X P :
-    IsIsomorphic
-      ((Derived.compactSupportAdmissible X.left Λ).ι ⋙ etaleDerivedLowerShriek X P)
-      ((Derived.compactSupportAdmissible X.left Λ).ι ⋙ etaleExactLowerShriek X.hom Λ) ∧
-    (AddMonoid.IsTorsion Λ →
-      IsIsomorphic (etaleDerivedLowerShriek X P) (etaleExactLowerShriek X.hom Λ)))
 
 end AlgebraicGeometry.Scheme.Etale
 

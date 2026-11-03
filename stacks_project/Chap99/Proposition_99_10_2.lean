@@ -24,9 +24,4 @@ universe u
 
 /- Proposition 99.10.2: the Picard stack of a flat, finitely presented, proper
 morphism of algebraic spaces over a scheme is an algebraic stack. -/
-@[stacks 0D04] #check
-  (AlgebraicGeometry.AlgebraicSpace.Picard.instAlgebraicStack :
-    ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B),
-      [Flat f] → [FinitePresentation f] → [Proper f] →
-        CohStack.AlgebraicStack (Picard.toGroupoids f))
 

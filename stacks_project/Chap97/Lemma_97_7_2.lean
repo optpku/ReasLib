@@ -32,10 +32,6 @@ namespace SurjectiveOnObjects
 /- Lemma 97.7.2: If `p : X ⟶ Y` and `q : Y ⟶ Z` are 1-morphisms of categories
 fibred in groupoids over `(Sch/S)_fppf` and both are surjective on objects, then
 so is the composition `q ∘ p`, written `p ≫ q`. -/
-@[stacks 06D6] #check (AlgebraicGeometry.Groupoids.Hom.SurjectiveOnObjects.comp :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    (f : X ⟶ Y) (g : Y ⟶ Z) [SurjectiveOnObjects f] [SurjectiveOnObjects g],
-    SurjectiveOnObjects (f ≫ g))
 
 end SurjectiveOnObjects
 

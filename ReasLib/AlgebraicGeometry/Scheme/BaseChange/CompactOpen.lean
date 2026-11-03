@@ -25,14 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.AffineBaseChange
 
-/-- A compact open after affine base change descends through a finitely generated subalgebra. -/
-theorem exists_fgSubalgebra_compactOpen_preimage_eq
-    {k A : Type u} [Field k] [CommRing A] [Algebra k A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-    (V : CompactOpens (Scheme.AffineBaseChange.baseChange k A f).carrier) :
-    ∃ (A' : Subalgebra k A) (_ : A'.FG),
-      ∃ V' : CompactOpens (Scheme.AffineBaseChange.baseChange k A' f).carrier,
-        (Opens.map (Scheme.AffineBaseChange.Subalgebra.map f A').base).obj V'.toOpens =
-          V.toOpens := sorry
-
 end AlgebraicGeometry.Scheme.AffineBaseChange

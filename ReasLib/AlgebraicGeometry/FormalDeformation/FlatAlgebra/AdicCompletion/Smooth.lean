@@ -35,42 +35,4 @@ variable {P : Type u} [CommRing P] [Algebra k P]
 
 namespace FlatAlgebraCat
 
-variable (Λ k) in
-/-- Adic completion of deformations of a finite-type residue-field algebra as a
-based functor over the category of Artinian local algebras. -/
-noncomputable def adicCompletionBasedFunctorOfFiniteType [Algebra.FiniteType k P]
-    (J : Ideal P) :
-    BasedCategory.ofFunctor (deformationForget Λ k P) ⥤ᵇ
-      BasedCategory.ofFunctor (deformationForget Λ k (AdicCompletion J P)) :=
-  -- Local instance justification (noncanonical choice): the field k supplies Noetherianity of P through Algebra.FiniteType.isNoetherianRing k P, but k cannot be inferred from the instance target IsNoetherianRing P.
-  letI := Algebra.FiniteType.isNoetherianRing k P
-  adicCompletionBasedFunctor Λ k P J
-
-/-- Completing a finite-type deformation preserves its Artinian local base. -/
-theorem adicCompletionBasedFunctorOfFiniteType_obj_base [Algebra.FiniteType k P]
-    (J : Ideal P) (ξ : deformationCategory Λ k P) :
-    ((adicCompletionBasedFunctorOfFiniteType Λ k J).toFunctor.obj ξ).left.base =
-      ξ.left.base := rfl
-
-/-- Adic completion of deformations of a finite-type algebra is smooth if the
-algebra is smooth outside the vanishing locus of the completion ideal. -/
-theorem isSmooth_adicCompletionBasedFunctor [Algebra.FiniteType k P] (J : Ideal P)
-    (hsmooth : (zeroLocus (J : Set P))ᶜ ⊆ smoothLocus k P) :
-    BasedFunctor.IsSmooth (adicCompletionBasedFunctorOfFiniteType Λ k J) := sorry
-
-/-- Adic completion induces a bijection on tangent spaces for a finite-type
-algebra smooth outside the vanishing locus of the completion ideal. -/
-theorem bijective_differential_adicCompletionBasedFunctor [Algebra.FiniteType k P]
-    (J : Ideal P) (hsmooth : (zeroLocus (J : Set P))ᶜ ⊆ smoothLocus k P) :
-    Function.Bijective
-      (BasedFunctor.differential (adicCompletionBasedFunctorOfFiniteType Λ k J)) :=
-  sorry
-
-/-- Adic completion of deformations is smooth under a registered assertion of
-smoothness outside the vanishing locus of the completion ideal. -/
-instance instIsSmooth_adicCompletionBasedFunctorOfFiniteType [Algebra.FiniteType k P]
-    (J : Ideal P) [Fact ((zeroLocus (J : Set P))ᶜ ⊆ smoothLocus k P)] :
-    BasedFunctor.IsSmooth (adicCompletionBasedFunctorOfFiniteType Λ k J) :=
-  isSmooth_adicCompletionBasedFunctor J Fact.out
-
 end FlatAlgebraCat

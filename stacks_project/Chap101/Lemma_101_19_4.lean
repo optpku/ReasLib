@@ -32,13 +32,5 @@ namespace AlgebraicGeometry.AlgebraicStack
 `Spec(k) ⟶ X` in the class of `x`, setting `y = f ∘ x`, the map `G_x ⟶ G_y`
 of automorphism group algebraic spaces is an isomorphism; and for any such
 morphism the map of automorphism group algebraic spaces is an isomorphism. -/
-@[stacks 0DTV] #check
-  (AlgebraicGeometry.AlgebraicStack.automorphismGroup_isIsoMap_exists_iff_forall :
-    ∀ {S : Scheme.{u}}
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    (f : X ⟶ Y) (x : |X|),
-    (∃ p : FieldValuedPoint X, Points.mk p = x ∧ automorphismGroup.IsIsoMap f p) ↔
-      (∀ p : FieldValuedPoint X, Points.mk p = x →
-        automorphismGroup.IsIsoMap f p))
 
 end AlgebraicGeometry.AlgebraicStack

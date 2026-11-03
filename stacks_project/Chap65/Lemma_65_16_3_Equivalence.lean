@@ -33,12 +33,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.extendBaseOver :
-  ∀ {S S' : Scheme.{u}} (g : S ⟶ S'),
-    AlgebraicSpace S ⥤ Over (ofOver (Over.mk g)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.restrictOverFunctor :
-  ∀ {S S' : Scheme.{u}} (g : S ⟶ S'),
-    Over (ofOver (Over.mk g)) ⥤ AlgebraicSpace S)
-
 end AlgebraicGeometry.AlgebraicSpace

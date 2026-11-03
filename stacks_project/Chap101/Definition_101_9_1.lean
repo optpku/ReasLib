@@ -18,6 +18,4 @@ universe u
 /- Definition 101.9.1: a morphism `f : X ⟶ Y` of algebraic stacks is affine
 if it is representable by algebraic spaces and affine in the sense of
 Section 100.3, i.e. `has (@AlgebraicSpace.Affine S) f`. -/
-@[stacks 0CHQ] #check (AlgebraicGeometry.Groupoids.Hom.Affine :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.GroupoidsOver S},
-    (X ⟶ Y) → Prop)
+

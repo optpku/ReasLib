@@ -18,11 +18,4 @@ namespace Ideal.HilbertSamuel
 variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- The length of `M ⧸ I^n M` is the sum of the lengths of the first `n` associated-graded
-pieces of the `I`-adic filtration. -/
-theorem length_quotient_eq_sum (I : Ideal R) (n : ℕ) :
-    Module.length R (M ⧸ (I ^ n • ⊤ : Submodule R M)) =
-      ∑ p ∈ Finset.range n,
-        Module.length R (Ideal.AssociatedGraded.piece I M p) := sorry
-
 end Ideal.HilbertSamuel

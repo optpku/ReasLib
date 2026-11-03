@@ -29,9 +29,4 @@ equivalence of ringed sites
 `(𝒳_τ / x, 𝒪_𝒳|_x) ≃ ((Sch/U)_τ, 𝒪)`, as the morphism
 `GroupoidsOver.overPostSchemeRingedSiteHom 𝒳 τ x`, whose base is
 `CategoryTheory.Functor.overPostScheme 𝒳.p x`. -/
-@[stacks 06W9]
-#check (AlgebraicGeometry.GroupoidsOver.overPostSchemeRingedSiteHom_isEquivalence :
-  ∀ {S : Scheme.{u}} (𝒳 : GroupoidsOver S) (τ : StandardTopology) (x : 𝒳.total),
-    RingedSiteMap.IsEquivalence
-      (AlgebraicGeometry.GroupoidsOver.overPostSchemeRingedSiteHom 𝒳 τ x))
 

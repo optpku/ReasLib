@@ -29,23 +29,11 @@ namespace AlgebraicGeometry.Scheme.Over
 
 /- Lemma 76.13.3 (1): A composition of formally smooth transformations of
 functors is formally smooth. -/
-@[stacks 049T]
-#check (AlgebraicGeometry.Scheme.Over.FormallySmooth.comp :
-  ∀ {S : Scheme.{u}} {F G H : (Over S)ᵒᵖ ⥤ Type u} (a : F ⟶ G) (b : G ⟶ H)
-    [FormallySmooth a] [FormallySmooth b], FormallySmooth (a ≫ b))
 
 /- Lemma 76.13.3 (2): A composition of formally étale transformations of
 functors is formally étale. -/
-@[stacks 049T]
-#check (AlgebraicGeometry.Scheme.Over.FormallyEtale.comp :
-  ∀ {S : Scheme.{u}} {F G H : (Over S)ᵒᵖ ⥤ Type u} (a : F ⟶ G) (b : G ⟶ H)
-    [FormallyEtale a] [FormallyEtale b], FormallyEtale (a ≫ b))
 
 /- Lemma 76.13.3 (3): A composition of formally unramified transformations of
 functors is formally unramified. -/
-@[stacks 049T]
-#check (AlgebraicGeometry.Scheme.Over.FormallyUnramified.comp :
-  ∀ {S : Scheme.{u}} {F G H : (Over S)ᵒᵖ ⥤ Type u} (a : F ⟶ G) (b : G ⟶ H)
-    [FormallyUnramified a] [FormallyUnramified b], FormallyUnramified (a ≫ b))
 
 end AlgebraicGeometry.Scheme.Over

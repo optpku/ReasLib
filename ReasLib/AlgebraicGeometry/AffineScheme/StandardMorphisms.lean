@@ -47,44 +47,4 @@ def standardEtale : MorphismProperty AffineScheme.{u} :=
       (Scheme.Γ.obj (Opposite.op (forgetToScheme.obj _))) _ _
       (CommRingCat.Hom.hom (Scheme.Hom.appTop (forgetToScheme.map f))).toAlgebra
 
-/-- An affine morphism satisfies `standardSmooth` exactly when its underlying scheme map is
-standard smooth. -/
-theorem standardSmooth_iff {X Y : AffineScheme.{u}} (f : X ⟶ Y) :
-    standardSmooth f ↔
-      @StandardSmooth _ _ (forgetToScheme.map f)
-        (AlgebraicGeometry.isAffine_affineScheme X)
-        (AlgebraicGeometry.isAffine_affineScheme Y) := sorry
-
-/-- An affine morphism satisfies `standardSyntomic` exactly when its underlying scheme map is
-standard syntomic. -/
-theorem standardSyntomic_iff {X Y : AffineScheme.{u}} (f : X ⟶ Y) :
-    standardSyntomic f ↔
-      @StandardSyntomic _ _ (forgetToScheme.map f)
-        (AlgebraicGeometry.isAffine_affineScheme X)
-        (AlgebraicGeometry.isAffine_affineScheme Y) := sorry
-
-/-- An affine morphism satisfies `standardEtale` exactly when its global-sections algebra is
-standard étale. -/
-theorem standardEtale_iff {X Y : AffineScheme.{u}} (f : X ⟶ Y) :
-    standardEtale f ↔
-      @Algebra.IsStandardEtale
-        (Scheme.Γ.obj (Opposite.op (forgetToScheme.obj Y)))
-        (Scheme.Γ.obj (Opposite.op (forgetToScheme.obj X))) _ _
-        (CommRingCat.Hom.hom (Scheme.Hom.appTop (forgetToScheme.map f))).toAlgebra := sorry
-
-/-- A standard smooth affine morphism is smooth after forgetting to schemes. -/
-theorem standardSmooth_le_smooth :
-    standardSmooth.{u} ≤
-      MorphismProperty.inverseImage (@Smooth : MorphismProperty Scheme.{u}) forgetToScheme := sorry
-
-/-- A standard syntomic affine morphism is syntomic after forgetting to schemes. -/
-theorem standardSyntomic_le_syntomic :
-    standardSyntomic.{u} ≤
-      MorphismProperty.inverseImage (@Syntomic : MorphismProperty Scheme.{u}) forgetToScheme := sorry
-
-/-- A standard étale affine morphism is étale after forgetting to schemes. -/
-theorem standardEtale_le_etale :
-    standardEtale.{u} ≤
-      MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u}) forgetToScheme := sorry
-
 end AlgebraicGeometry.AffineScheme

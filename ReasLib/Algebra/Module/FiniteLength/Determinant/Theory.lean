@@ -145,72 +145,6 @@ theorem restriction_obj (D : Theory.{u, v} R) (M : ResidueCore.{u, v} R) :
 theorem restriction_map (D : Theory.{u, v} R) {M N : ResidueCore.{u, v} R}
     (f : M ⟶ N) : D.restriction.map f = D.toFunctor.map f.hom := rfl
 
-/-- The canonical determinant line attached to a finite-length module-core object. -/
-def canonicalObj (X : ModuleCore.{u, v} R) :
-    LineCore.{u, max u v} (IsLocalRing.ResidueField R) :=
-  ⟨⟨ModuleCat.of (IsLocalRing.ResidueField R)
-      (Module.FiniteLengthDeterminant R X.of.obj X.of.property),
-    finrank_eq_one X.of.obj X.of.property⟩⟩
-
-/-- The canonical determinant-line morphism induced by a module-core morphism. -/
-def canonicalMap (R : Type u) [CommRing R] [IsLocalRing R]
-    {X Y : ModuleCore.{u, v} R} (f : X ⟶ Y) :
-    canonicalObj X ⟶ canonicalObj Y :=
-  ⟨ObjectProperty.isoMk (lineProperty (IsLocalRing.ResidueField R))
-    (Module.FiniteLengthDeterminant.mapEquiv X.of.property Y.of.property
-      ((moduleProperty R).ι.mapIso f.iso).toLinearEquiv).toModuleIso⟩
-
-/-- The canonical determinant-line map preserves identity morphisms. -/
-theorem canonicalMap_id (X : ModuleCore.{u, v} R) :
-    canonicalMap R (𝟙 X) = 𝟙 (canonicalObj X) := by
-  apply Core.hom_ext
-  apply ObjectProperty.hom_ext
-  apply ModuleCat.hom_ext
-  exact congrArg LinearEquiv.toLinearMap
-    (Module.FiniteLengthDeterminant.mapEquiv_refl X.of.property)
-
-/-- The canonical determinant-line map preserves composition. -/
-theorem canonicalMap_comp {X Y Z : ModuleCore.{u, v} R} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    canonicalMap R (f ≫ g) = canonicalMap R f ≫ canonicalMap R g := by
-  apply Core.hom_ext
-  apply ObjectProperty.hom_ext
-  apply ModuleCat.hom_ext
-  exact congrArg LinearEquiv.toLinearMap
-    (Module.FiniteLengthDeterminant.mapEquiv_trans X.of.property Y.of.property Z.of.property
-      ((moduleProperty R).ι.mapIso f.iso).toLinearEquiv
-      ((moduleProperty R).ι.mapIso g.iso).toLinearEquiv).symm
-
-/-- The concrete determinant functor on finite-length modules and isomorphisms. -/
-def canonicalFunctor : ModuleCore.{u, v} R ⥤
-    LineCore.{u, max u v} (IsLocalRing.ResidueField R) where
-  obj := canonicalObj
-  map := canonicalMap R
-  map_id := canonicalMap_id
-  map_comp := canonicalMap_comp
-
-/-- The canonical functor sends an object to its explicitly bundled determinant line. -/
-theorem canonicalFunctor_obj (X : ModuleCore.{u, v} R) :
-    canonicalFunctor.obj X = canonicalObj X := rfl
-
-/-- The canonical functor sends a core morphism to determinant-symbol transport. -/
-theorem canonicalFunctor_map {X Y : ModuleCore.{u, v} R} (f : X ⟶ Y) :
-    canonicalFunctor.map f = canonicalMap R f := rfl
-
-/-- The canonical determinant theory built from determinant symbols and short-exact
-concatenation. -/
-def canonical (R : Type u) [CommRing R] [IsLocalRing R] : Theory.{u, v} R where
-  toFunctor := canonicalFunctor
-  comparison := fun S h₁ h₂ h₃ hS ↦ exactEquiv S h₁ h₂ h₃ hS
-
-/-- The functor field of the canonical theory is `canonicalFunctor`. -/
-theorem canonical_toFunctor : (canonical R).toFunctor = canonicalFunctor := rfl
-
-/-- The comparison field of the canonical theory is the concrete `exactEquiv`. -/
-theorem canonical_comparison (S : ShortComplex (ModuleCat.{v} R))
-    (h₁ : IsFiniteLength R S.X₁) (h₂ : IsFiniteLength R S.X₂)
-    (h₃ : IsFiniteLength R S.X₃) (hS : S.ShortExact) :
-    (canonical R).comparison S h₁ h₂ h₃ hS = exactEquiv S h₁ h₂ h₃ hS := rfl
-
 /-- The row-first comparison map of a determinant theory on a three-by-three diagram. -/
 def viaRows (D : Theory.{u, v} R) (T : ThreeByThree.{u, v} R) :
     ((D.value T.top.X₁ T.topFiniteLeft ⊗[IsLocalRing.ResidueField R]
@@ -296,46 +230,6 @@ def normalizationEquiv {D E : Theory.{u, v} R} (e : D.restriction ≅ E.restrict
     (D.restriction.obj X).of.obj ≃ₗ[IsLocalRing.ResidueField R]
       (E.restriction.obj X).of.obj :=
   ((lineProperty (IsLocalRing.ResidueField R)).ι.mapIso (e.app X).hom.iso).toLinearEquiv
-
-/-- Compatibility of a residue normalization with the comparison for one short exact
-sequence annihilated by the maximal ideal. -/
-def ResidueCompatibleAt (D : Theory.{u, v} R)
-    (e : D.restriction ≅ (canonical R).restriction)
-    (S : ShortComplex (ModuleCat.{v} R))
-    (h₁ : IsFiniteLength R S.X₁) (h₂ : IsFiniteLength R S.X₂)
-    (h₃ : IsFiniteLength R S.X₃) (hS : S.ShortExact)
-    (hAnn₁ : Module.IsTorsionBySet R S.X₁ (IsLocalRing.maximalIdeal R))
-    (hAnn₂ : Module.IsTorsionBySet R S.X₂ (IsLocalRing.maximalIdeal R))
-    (hAnn₃ : Module.IsTorsionBySet R S.X₃ (IsLocalRing.maximalIdeal R)) : Prop :=
-  ((canonical R).comparison S h₁ h₂ h₃ hS).toLinearMap.comp
-      (TensorProduct.congr
-        (normalizationEquiv e (ofResidueModule R S.X₁ h₁ hAnn₁))
-        (normalizationEquiv e (ofResidueModule R S.X₃ h₃ hAnn₃))).toLinearMap =
-    (normalizationEquiv e (ofResidueModule R S.X₂ h₂ hAnn₂)).toLinearMap.comp
-      (D.comparison S h₁ h₂ h₃ hS).toLinearMap
-
-/-- Agreement of a residue normalization with all short-exact comparison equivalences. -/
-def AgreesOnResidue (D : Theory.{u, v} R)
-    (e : D.restriction ≅ (canonical R).restriction) : Prop :=
-  ∀ (S : ShortComplex (ModuleCat.{v} R))
-    (h₁ : IsFiniteLength R S.X₁) (h₂ : IsFiniteLength R S.X₂)
-    (h₃ : IsFiniteLength R S.X₃) (hS : S.ShortExact)
-    (hAnn₁ : Module.IsTorsionBySet R S.X₁ (IsLocalRing.maximalIdeal R))
-    (hAnn₂ : Module.IsTorsionBySet R S.X₂ (IsLocalRing.maximalIdeal R))
-    (hAnn₃ : Module.IsTorsionBySet R S.X₃ (IsLocalRing.maximalIdeal R)),
-    ResidueCompatibleAt D e S h₁ h₂ h₃ hS hAnn₁ hAnn₂ hAnn₃
-
-/-- The residue-agreement predicate unfolded as its comparison square. -/
-theorem agreesOnResidue_iff (D : Theory.{u, v} R)
-    (e : D.restriction ≅ (canonical R).restriction) :
-    D.AgreesOnResidue e ↔
-      ∀ (S : ShortComplex (ModuleCat.{v} R))
-        (h₁ : IsFiniteLength R S.X₁) (h₂ : IsFiniteLength R S.X₂)
-        (h₃ : IsFiniteLength R S.X₃) (hS : S.ShortExact)
-        (hAnn₁ : Module.IsTorsionBySet R S.X₁ (IsLocalRing.maximalIdeal R))
-        (hAnn₂ : Module.IsTorsionBySet R S.X₂ (IsLocalRing.maximalIdeal R))
-        (hAnn₃ : Module.IsTorsionBySet R S.X₃ (IsLocalRing.maximalIdeal R)),
-        ResidueCompatibleAt D e S h₁ h₂ h₃ hS hAnn₁ hAnn₂ hAnn₃ := Iff.rfl
 
 /-- Compatibility of a functor isomorphism with every short-exact comparison equivalence. -/
 def Compatible (D E : Theory.{u, v} R) (e : D.toFunctor ≅ E.toFunctor) : Prop :=
@@ -430,26 +324,6 @@ theorem restrict_app {D E : Theory.{u, v} R} (e : Iso D E)
     (e.restrict.app X).hom.iso = (e.functorIso.app X.obj).hom.iso := rfl
 
 end Iso
-
-/-- The canonical determinant theory satisfies naturality. -/
-theorem canonical_isNatural : (canonical R).IsNatural := by
-  intro S T hS₁ hS₂ hS₃ hT₁ hT₂ hT₃ hS e
-  exact exactEquiv_naturality hS₁ hS₂ hS₃ hT₁ hT₂ hT₃ hS e
-
-/-- The canonical determinant theory satisfies signed three-by-three coherence. -/
-theorem canonical_isCoherent : (canonical R).IsCoherent := by
-  intro T
-  exact ThreeByThree.commutes T
-
-/-- The canonical determinant theory agrees with itself on the residue subcategory. -/
-theorem canonical_agreesOnResidue :
-    (canonical R).AgreesOnResidue
-      (CategoryTheory.Iso.refl (canonical R).restriction) := by
-  intro S h₁ h₂ h₃ hS hAnn₁ hAnn₂ hAnn₃
-  apply TensorProduct.ext'
-  intro x y
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
-  rfl
 
 end Theory
 

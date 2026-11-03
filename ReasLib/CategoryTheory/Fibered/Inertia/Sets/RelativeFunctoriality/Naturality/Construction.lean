@@ -37,22 +37,6 @@ namespace RelativeInertia
 
 namespace toInertia
 
-/-- Mapping relative inertia and then retaining the automorphism is naturally isomorphic to
-first retaining the automorphism and then applying absolute inertia to the source-side functor. -/
-@[stacks 04Z5 "set-fibred relative-to-absolute inertia naturality"]
-def naturalityIso
-    {X₁ X₁' X₂ X₂' : FiberedCategoryOver.Sets.{u, v, w, vS} C}
-    {F₁ : X₁ ⟶ X₁'} {F₂ : X₂ ⟶ X₂'}
-    (G : X₁ ⟶ X₂) (G' : X₁' ⟶ X₂')
-    (comm : F₁ ≫ G' ≅ G ≫ F₂) :
-    RelativeInertia.map G G' comm ≫ toInertia F₂ ≅
-      toInertia F₁ ≫ (Inertia.pseudofunctor C).map G :=
-  Bicategory.InducedBicategory.isoMk
-    (BasedCategory.RelativeInertia.toInertia.naturalityIso
-      (FiberedCategoryOver.Sets.toBasedFunctor G)
-      (FiberedCategoryOver.Sets.toBasedFunctor G')
-      (Bicategory.InducedBicategory.Iso.toAmbient comm))
-
 end toInertia
 
 end RelativeInertia

@@ -22,6 +22,3 @@ universe u
     [IsHenselizationOf (S.presheaf.stalk s) Rh],
     AlgebraicGeometry.Spec (CommRingCat.of Rh) ⟶ S)
 
-#check (AlgebraicGeometry.Scheme.Modules.Impurity.Over :
-  ∀ {X S T : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (f : X ⟶ S)
-    (s : S) (g : T ⟶ S) (t : T), Type u)

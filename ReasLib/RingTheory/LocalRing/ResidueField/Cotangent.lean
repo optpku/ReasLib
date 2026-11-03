@@ -45,10 +45,6 @@ noncomputable abbrev presentation : Extension B (ResidueField B) where
   algebraMap_σ := Function.rightInverse_surjInv <|
     (IsLocalRing.ResidueField.algebraMap_eq B).symm ▸ IsLocalRing.residue_surjective
 
-/-- The kernel of the residue-field presentation is the maximal ideal. -/
-@[simp, stacks 0DYH "residue presentation kernel"]
-theorem presentation_ker : (presentation B).ker = maximalIdeal B := sorry
-
 /- The B-linear version is useful before extending scalars to the residue field. -/
 /-- The cotangent module of the maximal ideal identified with the cotangent module of the
 kernel of the residue quotient. -/

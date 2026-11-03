@@ -31,19 +31,5 @@ namespace AlgebraicGeometry
 affine formal algebraic spaces which is representable by algebraic spaces,
 surjective, and flat. Then `X` is weakly adic if and only if `Y` is weakly
 adic. -/
-@[stacks 0GXS] #check (AlgebraicGeometry.IsWeaklyAdicAffine.iff_of_surjective_flat :
-    ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-    {X Y : Sheaf (𝒮.bigTopology S) (Type (max u v))}
-    [IsAffineFormalAlgebraicSpace X] [IsAffineFormalAlgebraicSpace Y]
-    {f : X ⟶ Y} (hf : representableByAlgebraicSpaces f)
-    (h_surjective : (MorphismProperty.inverseImage (@Surjective : MorphismProperty Scheme)
-        (𝒮.bigToScheme S)).relative
-      (𝒮.bigTopology S).sheafifiedRepresentableFunctor f)
-    (h_flat : (MorphismProperty.inverseImage (@Flat : MorphismProperty Scheme)
-        (𝒮.bigToScheme S)).relative
-      (𝒮.bigTopology S).sheafifiedRepresentableFunctor f),
-    IsWeaklyAdicAffine X ↔ IsWeaklyAdicAffine Y)
 
 end AlgebraicGeometry

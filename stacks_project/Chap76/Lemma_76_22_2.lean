@@ -32,24 +32,9 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 locally of finite presentation, and `F` is locally of finite presentation.
 Then `flatOverLocus ((pullback g').obj F) f'` is the inverse image of
 `flatOverLocus F f` under the continuous map `Points.map g'`. -/
-@[stacks 05WW] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.flatOverLocus_eq_preimage :
-    ∀ {S : Scheme.{u}} {X' X Y' Y : AlgebraicSpace S}
-    (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
-    (hcart : IsPullback g' f' f g) [Flat g] [LocallyOfFinitePresentation f]
-    (F : X.Modules) [F.IsFinitePresentation],
-    flatOverLocus ((pullback g').obj F) f' = Points.map g' ⁻¹' flatOverLocus F f)
 
 /- A point of `|X'|` lies in the relative-flatness locus of `(pullback g').obj F`
 over `Y'` if and only if its image under `Points.map g'` lies in
 `flatOverLocus F f`. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mem_flatOverLocus_eq_preimage :
-    ∀ {S : Scheme.{u}}
-    {X' X Y' Y : AlgebraicSpace S} (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y)
-    (g : Y' ⟶ Y) (hcart : IsPullback g' f' f g) [Flat g]
-    [LocallyOfFinitePresentation f] (F : X.Modules) [F.IsFinitePresentation]
-    (x' : Points X'),
-    x' ∈ flatOverLocus ((pullback g').obj F) f' ↔
-      Points.map g' x' ∈ flatOverLocus F f)
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

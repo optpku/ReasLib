@@ -20,26 +20,3 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FinitePart.Opens
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace Limits Opposite
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.Point :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → Over S → Type (u + 1))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.Point.of :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y} {T : Over S}
-    (a : ofOver T ⟶ Y) (Z : TopologicalSpace.Opens (Points (pullback a f))),
-    IsFinite ((OpenSubspace.fromOpens Z).ι ≫ pullback.fst a f) → FinitePart.Point f T)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.Point.spec :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y} {T : Over S}
-    (p : FinitePart.Point f T),
-    IsOpenImmersion (OpenSubspace.fromOpens p.Z).ι ∧ IsFinite p.pr0)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.Point.restrict :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y} {T T' : Over S},
-    FinitePart.Point f T → (T' ⟶ T) → FinitePart.Point f T')
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.pointsFunctor :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}, (X ⟶ Y) → (Over S)ᵒᵖ ⥤ Type u)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.pointsFunctor_obj_equiv :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (T : Over S),
-    (FinitePart.pointsFunctor f).obj (op T) ≃ FinitePart.Point f T)

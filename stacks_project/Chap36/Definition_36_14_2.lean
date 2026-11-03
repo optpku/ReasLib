@@ -15,5 +15,4 @@ universe u
 closed subset `T` with retrocompact complement admits an integer `r` such that every
 `(m - r)`-pseudo-coherent `E ∈ D_QCoh(𝒪_X)` whose cohomology in degrees at least `m - r` is
 supported on `T` has a perfect approximation supported on `T` through degree `m`. -/
-@[stacks 08EN] #check (AlgebraicGeometry.Scheme.HasApproximationByPerfectComplexes :
-  AlgebraicGeometry.Scheme.{u} → Prop)
+

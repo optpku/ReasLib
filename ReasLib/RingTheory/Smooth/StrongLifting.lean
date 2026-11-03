@@ -23,27 +23,6 @@ class HasStrongLifting (R S : Type u) [CommRing R] [CommRing S] [Algebra R S] : 
 
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Smooth algebras lift maps through quotients by locally nilpotent ideals. -/
-instance HasStrongLifting.ofSmooth [Smooth R S] : HasStrongLifting R S where
-  exists_lift I hI f := Smooth.exists_lift_of_quotient_by_isLocallyNilpotent I hI f
-
-/-- The strong lifting property supplies a lift of any map across a locally
-nilpotent quotient. -/
-theorem HasStrongLifting.exists_lift_comp [HasStrongLifting R S]
-    {B : Type u} [CommRing B] [Algebra R B]
-    (I : Ideal B) (hI : I.IsLocallyNilpotent) (f : S →ₐ[R] B ⧸ I) :
-    ∃ f' : S →ₐ[R] B, (Ideal.Quotient.mkₐ R I).comp f' = f :=
-  sorry
-
-/-- An `R`-algebra has the strong lifting property if and only if every map into
-a locally nilpotent quotient lifts through the quotient map. -/
-theorem HasStrongLifting.spec (R S : Type u) [CommRing R] [CommRing S] [Algebra R S] :
-    HasStrongLifting R S ↔
-      ∀ {B : Type u} [CommRing B] [Algebra R B] (I : Ideal B),
-        I.IsLocallyNilpotent → ∀ (f : S →ₐ[R] B ⧸ I),
-          ∃ f' : S →ₐ[R] B, (Ideal.Quotient.mkₐ R I).comp f' = f :=
-  sorry
-
 end Algebra
 
 end

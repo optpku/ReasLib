@@ -140,24 +140,6 @@ variable (S : Type uS) [CommRing S]
 variable {D : Type u} [Category.{v} D] [Preadditive D] [CategoryTheory.Linear S D]
   [HasShift D ℤ]
 
-/-- The module-valued shifted-Hom bifunctor is `S`-linear in its source variable. -/
-@[stacks 0G1X "linearity of the linear shifted Hom bifunctor"]
-noncomputable instance linearCoyonedaLinear (n : ℤ) :
-    Functor.Linear S (linearCoyoneda S D n) where
-  map_smul {X Y} f r := by
-    ext Z h
-    change (r • f.unop) ≫ h = r • (f.unop ≫ h)
-    exact Linear.smul_comp _ _ _ _ _ _
-
-/-- Shifted Hom into a fixed target is `S`-linear in the source. -/
-@[stacks 0G1X "linearity of shifted Hom in the source"]
-noncomputable instance sourceFunctorLinear (Y : D) (n : ℤ) :
-    Functor.Linear S (sourceFunctor S Y n) where
-  map_smul {X X'} f r := by
-    ext h
-    change (r • f.unop) ≫ h = r • (f.unop ≫ h)
-    exact Linear.smul_comp _ _ _ _ _ _
-
 /-- Shifted Hom from a fixed source is `S`-linear in the target. -/
 @[stacks 0G1X "linearity of shifted Hom in the target"]
 noncomputable instance targetFunctorLinear (X : D) (n : ℤ)

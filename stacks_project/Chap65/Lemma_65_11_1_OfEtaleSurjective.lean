@@ -21,8 +21,3 @@ open CategoryTheory AlgebraicGeometry Limits MorphismProperty
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.ofEtaleSurjective :
-  ∀ {S : Scheme.{u}} {F : (Over S)ᵒᵖ ⥤ Type u},
-    Presheaf.IsSheaf (Scheme.fppfTopology.over S) F →
-    ∀ {U : Over S} (p : yoneda.obj U ⟶ F),
-      (over (@Etale ⊓ @Surjective)).presheaf p → AlgebraicSpace S)

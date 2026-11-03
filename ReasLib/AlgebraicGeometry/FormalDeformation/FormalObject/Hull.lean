@@ -33,76 +33,18 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace CategoryTheory.Functor
 
-/-- The identity projection of a complete local algebra has the residue-fibre
-properties required of a predeformation category. -/
-instance instIsPredeformationCategory_identityProjection
-    (R : CompleteLocalAlgCat Λ k) :
-    IsPredeformationCategory (CompleteLocalAlgCat.identityProjection R) := by
-  sorry
-
 end CategoryTheory.Functor
 
 namespace FormalObject
 
 variable {F : Type (u + 1)} [Category.{u + 1} F]
-variable {p : F ⥤ ArtinianLocalAlgCat Λ k}
-
-/-- Hullhood combines versality with bijectivity of the canonical differential. -/
-class IsHull (ξ : FormalObject p) [Functor.IsPredeformationCategory p] : Prop
-    extends IsVersal ξ where
-  /-- The differential of a hull is bijective. -/
-  bijective_differential : BijectiveDifferential ξ
-
-/-- A formal object is a hull precisely when it is versal and has bijective differential. -/
-theorem isHull_iff (ξ : FormalObject p) [Functor.IsPredeformationCategory p] :
-    IsHull ξ ↔ IsVersal ξ ∧ BijectiveDifferential ξ := by
-  constructor
-  · intro h
-    exact ⟨h.toIsVersal, h.bijective_differential⟩
-  · rintro ⟨h_versal, h_bijective⟩
-    exact { toIsVersal := h_versal, bijective_differential := h_bijective }
-
-/-- The canonical differential of a hull is bijective. -/
-theorem IsHull.spec (ξ : FormalObject p) [Functor.IsPredeformationCategory p]
-    [IsHull ξ] : BijectiveDifferential ξ :=
-  IsHull.bijective_differential
 
 end FormalObject
 
 namespace CompleteLocalAlgCat
 
-/-- The identity formal object of a complete local algebra is a hull. -/
-instance instIsHullIdentityFormalObject (R : CompleteLocalAlgCat Λ k) :
-    FormalObject.IsHull (identityFormalObject R) := by
-  sorry
-
 end CompleteLocalAlgCat
 
 namespace CategoryTheory.Functor
-
-/-- A predeformation functor satisfying Schlessinger's conditions and having a
-finite-dimensional canonical tangent space admits a hull in the classical case. -/
-theorem exists_isHull (F : ArtinianLocalAlgCat Λ k ⥤ Type u)
-    [IsPredeformationCategory (FormalObject.elementsProjectionULift F)]
-    [HasSchlessingerS1 (FormalObject.elementsProjectionULift F)]
-    [HasSchlessingerS2 (FormalObject.elementsProjectionULift F)]
-    [FiniteDimensional k
-      ((fiberIsoClassFunctor (FormalObject.elementsProjectionULift F)).obj
-        (ArtinianLocalAlgCat.dualNumber Λ k))]
-    [ArtinianLocalAlgCat.IsClassical Λ k] :
-    ∃ ξ : FormalObject (FormalObject.elementsProjectionULift F), FormalObject.IsHull ξ := by
-  sorry
-
-/-- If the residue-image extension is separable, the same hypotheses admit a hull. -/
-theorem exists_isHull_of_isSeparable (F : ArtinianLocalAlgCat Λ k ⥤ Type u)
-    [IsPredeformationCategory (FormalObject.elementsProjectionULift F)]
-    [HasSchlessingerS1 (FormalObject.elementsProjectionULift F)]
-    [HasSchlessingerS2 (FormalObject.elementsProjectionULift F)]
-    [FiniteDimensional k
-      ((fiberIsoClassFunctor (FormalObject.elementsProjectionULift F)).obj
-        (ArtinianLocalAlgCat.dualNumber Λ k))]
-    [Algebra.IsSeparable (Algebra.residueImage Λ k) k] :
-    ∃ ξ : FormalObject (FormalObject.elementsProjectionULift F), FormalObject.IsHull ξ := by
-  sorry
 
 end CategoryTheory.Functor

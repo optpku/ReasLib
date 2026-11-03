@@ -36,10 +36,6 @@ def HasSubobjectExtension (U I : C) : Prop :=
 
 namespace HasSubobjectExtension
 
-/-- Injectivity implies extension from subobjects of every test object. -/
-theorem of_injective {U I : C} (hI : Injective I) :
-    HasSubobjectExtension U I := sorry
-
 end HasSubobjectExtension
 
 end CategoryTheory.Generator

@@ -71,25 +71,6 @@ abbrev cechTerm (𝒰 : ι → Opens X) (F : X.Presheaf AddCommGrpCat.{max u v})
   AddCommGrpCat.of
     (∀ σ : Fin (p + 1) → ι, F.obj (op (cechIntersection 𝒰 σ)))
 
-/-- The finite product in `Opens X` indexed by a Čech tuple is the corresponding intersection. -/
-private theorem cechTupleProduct_eq_intersection (𝒰 : ι → Opens X) {n : ℕ}
-    (σ : Fin n → ι) :
-    ∏ᶜ (fun a : Fin n ↦ 𝒰 (σ a)) = cechIntersection 𝒰 σ := sorry
-
-/-- The degree-`p` term of `cechComplex 𝒰 F`, rewritten as the product over the tuplewise Čech
-intersections. -/
-theorem cechComplex_obj_X_eq_product (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) :
-    (cechComplex 𝒰 F).X p =
-      ∏ᶜ fun σ : Fin (p + 1) → ι ↦ F.obj (op (cechIntersection 𝒰 σ)) := by
-  change ((FormalCoproduct.cosimplicialObjectFunctor (FormalCoproduct.mk _ 𝒰).cech).obj F).obj
-      (SimplexCategory.mk p) = _
-  simp only [FormalCoproduct.cosimplicialObjectFunctor_obj_obj, FormalCoproduct.cech_obj,
-    FormalCoproduct.power_I, FormalCoproduct.power_obj]
-  congr
-  ext σ
-  exact congrArg (fun U : Opens X ↦ F.obj (op U)) (cechTupleProduct_eq_intersection 𝒰 σ)
-
 /-- The evaluation morphism from the tuplewise Čech term to one chosen Čech intersection factor. -/
 noncomputable def cechTermEval (𝒰 : ι → Opens X)
     (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) (σ : Fin (p + 1) → ι) :
@@ -141,13 +122,6 @@ noncomputable def cechTermProductIso (𝒰 : ι → Opens X)
         Pi.π (fun τ : Fin (p + 1) → ι ↦ F.obj (op (cechIntersection 𝒰 τ))) σ) x) = x σ
     rw [Pi.lift_π]
     rfl
-
-/-- The canonical bridge between the owner degree of the Čech complex and the tuplewise function
-model used in the explicit coordinate formulas. -/
-noncomputable abbrev cechTermIso (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) :
-    (cechComplex 𝒰 F).X p ≅ cechTerm 𝒰 F p :=
-  eqToIso (cechComplex_obj_X_eq_product 𝒰 F p) ≪≫ cechTermProductIso 𝒰 F p
 
 /-- The restriction map associated to omitting one index from a Čech multi-index. -/
 abbrev cechRestriction (𝒰 : ι → Opens X) (F : X.Presheaf AddCommGrpCat.{max u v}) {n : ℕ}
@@ -233,112 +207,6 @@ private theorem cast_cechSection_eq (𝒰 : ι → Opens X)
   cases h
   rfl
 
-/-- Helper for Lemma 20.9.3: evaluating the tuplewise comparison isomorphism is just the
-corresponding product projection after transporting to the product presentation. -/
-@[reassoc]
-private theorem cechTermIso_hom_comp_cechTermEval (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) (σ : Fin (p + 1) → ι) :
-    (cechTermIso 𝒰 F p).hom ≫ cechTermEval 𝒰 F p σ =
-      eqToHom (cechComplex_obj_X_eq_product 𝒰 F p) ≫
-        Pi.π (fun τ : Fin (p + 1) → ι ↦ F.obj (op (cechIntersection 𝒰 τ))) σ := by
-  -- Proof comment: after replacing the owner degree with its product model, the remaining map is
-  -- exactly evaluation at the `σ`-component.
-  ext s
-  rfl
-
-/-- Helper for Lemma 20.9.3: the deleted-tuple projection on tuplewise product opens agrees with
-the canonical inclusion of the corresponding Čech intersections. -/
-private theorem cechTupleProductRestrictionTransport (𝒰 : ι → Opens X) {p : ℕ}
-    (σ : Fin (p + 2) → ι) (j : Fin (p + 2)) :
-    eqToHom (cechTupleProduct_eq_intersection 𝒰 σ).symm ≫
-        Pi.lift
-          (fun a : Fin (p + 1) ↦
-            Pi.π (fun b : Fin (p + 2) ↦ 𝒰 (σ b)) (j.succAbove a)) =
-      homOfLE (cechIntersection_le_succAbove 𝒰 σ j) ≫
-        eqToHom (cechTupleProduct_eq_intersection 𝒰 (σ ∘ j.succAboveEmb)).symm := by
-  -- Proof comment: `Opens X` is a thin category, so both composites are the unique morphism
-  -- from the full tuple intersection to the deleted tuple intersection.
-  exact Subsingleton.elim _ _
-
-/-- Helper for Lemma 20.9.3: after applying the presheaf to the deleted-tuple projection square,
-the two resulting composites on sections agree. -/
-private theorem cechTupleProductRestrictionTransport_map (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) {p : ℕ}
-    (σ : Fin (p + 2) → ι) (j : Fin (p + 2)) :
-    F.map
-        (Pi.lift
-          (fun a : Fin (p + 1) ↦
-            Pi.π (fun b : Fin (p + 2) ↦ 𝒰 (σ b)) (j.succAbove a))).op ≫
-      F.map (eqToHom (cechTupleProduct_eq_intersection 𝒰 σ).symm).op =
-        F.map (eqToHom (cechTupleProduct_eq_intersection 𝒰 (σ ∘ j.succAboveEmb)).symm).op ≫
-          F.map (homOfLE (cechIntersection_le_succAbove 𝒰 σ j)).op := by
-  -- Proof comment: `F.map` turns the thin-category transport square on opens into the matching
-  -- equality of section restriction composites.
-  rw [← F.map_comp, ← F.map_comp]
-  exact congrArg F.map <|
-    congrArg Quiver.Hom.op (cechTupleProductRestrictionTransport 𝒰 σ j)
-
-/-- Helper for Lemma 20.9.3: after projecting to the deleted tuple component, the transport square
-on tuple products becomes the corresponding equality on sections. -/
-private theorem cechTupleProductRestrictionTransport_map_apply (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) {p : ℕ}
-    (σ : Fin (p + 2) → ι) (j : Fin (p + 2))
-    (t : ↑(∏ᶜ fun τ : Fin (p + 1) → ι ↦ F.obj (op (∏ᶜ fun a : Fin (p + 1) ↦ 𝒰 (τ a))))) :
-    F.map (eqToHom (cechTupleProduct_eq_intersection 𝒰 σ).symm).op
-        (F.map
-          (Pi.lift
-            (fun a : Fin (p + 1) ↦
-              Pi.π (fun b : Fin (p + 2) ↦ 𝒰 (σ b)) (j.succAbove a))).op
-          ((Pi.π
-                (fun τ : Fin (p + 1) → ι ↦
-                  F.obj (op (∏ᶜ fun a : Fin (p + 1) ↦ 𝒰 (τ a))))
-                (σ ∘ j.succAbove)) t)) =
-      F.map (homOfLE (cechIntersection_le_succAbove 𝒰 σ j)).op
-        (F.map (eqToHom (cechTupleProduct_eq_intersection 𝒰 (σ ∘ j.succAbove)).symm).op
-          ((Pi.π
-                (fun τ : Fin (p + 1) → ι ↦
-                  F.obj (op (∏ᶜ fun a : Fin (p + 1) ↦ 𝒰 (τ a))))
-                (σ ∘ j.succAbove)) t)) := sorry
-
-/-- Helper for Lemma 20.9.3: the formal-coproduct coface component at a tuple `σ` is the usual
-restriction from the deleted tuple `(σ ∘ j.succAboveEmb)` to `σ`. -/
-private theorem formalCechCofaceComponent_eq_cechRestriction (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) {p : ℕ} (s : (cechComplex 𝒰 F).X p)
-    (σ : Fin (p + 2) → ι) (j : Fin (p + 2)) :
-    (cechTermIso 𝒰 F (p + 1)).hom
-        (((FormalCoproduct.cosimplicialObjectFunctor (FormalCoproduct.mk _ 𝒰).cech).obj F).δ j
-          s) σ =
-      cechRestriction 𝒰 F σ j ((cechTermIso 𝒰 F p).hom s (σ ∘ j.succAboveEmb)) := sorry
-
-/-- Helper for Lemma 20.9.3: evaluating the owner Čech differential in tuplewise coordinates gives
-the explicit alternating-sum formula. -/
-private theorem cechTermIso_hom_d_apply_aux (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) (s : (cechComplex 𝒰 F).X p)
-    (σ : Fin (p + 2) → ι) :
-    (cechTermIso 𝒰 F (p + 1)).hom ((cechComplex 𝒰 F).d p (p + 1) s) σ =
-      cechDifferentialToFun 𝒰 F p ((cechTermIso 𝒰 F p).hom s) σ := sorry
-
-/-- The canonical bridge `cechTermIso` identifies the owner Čech differential with the explicit
-tuplewise alternating-sum differential. -/
-theorem cechTermIso_comm_d (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) :
-    (cechComplex 𝒰 F).d p (p + 1) ≫ (cechTermIso 𝒰 F (p + 1)).hom =
-      (cechTermIso 𝒰 F p).hom ≫ cechDifferential 𝒰 F p := sorry
-
-/-- Evaluating `cechTermIso_comm_d` on a cochain and a tuple recovers the explicit alternating-sum
-formula for the owner Čech differential. -/
-@[simp] theorem cechTermIso_hom_d_apply (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) (s : (cechComplex 𝒰 F).X p)
-    (σ : Fin (p + 2) → ι) :
-    (cechTermIso 𝒰 F (p + 1)).hom ((cechComplex 𝒰 F).d p (p + 1) s) σ =
-      cechDifferentialToFun 𝒰 F p ((cechTermIso 𝒰 F p).hom s) σ := sorry
-
-/-- Transporting the owner square-zero relation through `cechTermIso` shows that the explicit
-tuplewise Čech differential also squares to zero. -/
-theorem cechDifferential_comp_cechDifferential (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (p : ℕ) :
-    cechDifferential 𝒰 F p ≫ cechDifferential 𝒰 F (p + 1) = 0 := sorry
-
 -- Proof sketch: every member `𝒰 i` of the family lies below `iSup 𝒰`; rewriting along the cover
 -- equality gives the desired inclusion `𝒰 i ≤ U`.
 /-- Any member of a cover `U = iSup 𝒰` is contained in `U`. -/
@@ -400,24 +268,6 @@ theorem cechAugmentationToFun_map_add (U : Opens X) (𝒰 : ι → Opens X)
   funext σ
   simp [cechAugmentationToFun, map_add]
 
-/-- The canonical map from `F(U)` to degree `0` of the Čech complex of the covering `𝒰`. -/
-abbrev cechAugmentationMap (U : Opens X) (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (hcover : U = iSup 𝒰) :
-    F.obj (op U) ⟶ (cechComplex 𝒰 F).X 0 :=
-  AddCommGrpCat.ofHom
-      (AddMonoidHom.mk' (cechAugmentationToFun U 𝒰 F hcover)
-        (cechAugmentationToFun_map_add U 𝒰 F hcover)) ≫
-    (cechTermIso 𝒰 F 0).inv
-
-@[simp] theorem cechTermIso_hom_cechAugmentationMap_apply (U : Opens X) (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (hcover : U = iSup 𝒰)
-    (s : F.obj (op U)) (σ : Fin 1 → ι) :
-    (cechTermIso 𝒰 F 0).hom (cechAugmentationMap U 𝒰 F hcover s) σ =
-      F.map (homOfLE (cechIntersection_le_of_iSup_eq U 𝒰 hcover σ)).op s := by
-  change ((cechAugmentationMap U 𝒰 F hcover ≫ (cechTermIso 𝒰 F 0).hom) s) σ =
-    F.map (homOfLE (cechIntersection_le_of_iSup_eq U 𝒰 hcover σ)).op s
-  simp [cechAugmentationMap, cechAugmentationToFun]
-
 /-- Helper for Lemma 20.9.3: the one-term Čech intersection at a chosen cover member `i` with
 `𝒰 i = U` is exactly `U`. -/
 private theorem cechIntersection_single_eq_of_eq_at (U : Opens X) (𝒰 : ι → Opens X)
@@ -426,71 +276,9 @@ private theorem cechIntersection_single_eq_of_eq_at (U : Opens X) (𝒰 : ι →
   -- Proof comment: a singleton infimum in `Opens X` is just the chosen open itself.
   simpa [cechIntersection, hi]
 
-/-- Helper for Lemma 20.9.3: evaluating the degree-zero Čech augmentation at the chosen cover
-member `i` and transporting back along `𝒰 i = U` recovers the original section of `F(U)`. -/
-private theorem cechAugmentationAtChosenIndex_apply (U : Opens X) (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (hcover : U = iSup 𝒰) (i : ι) (hi : 𝒰 i = U)
-    (s : F.obj (op U)) :
-    F.map
-        (eqToHom (cechIntersection_single_eq_of_eq_at U 𝒰 i hi).symm).op
-        ((cechTermIso 𝒰 F 0).hom (cechAugmentationMap U 𝒰 F hcover s) (fun _ ↦ i)) =
-      s := by
-  let hσ : cechIntersection 𝒰 (fun _ : Fin 1 ↦ i) = U :=
-    cechIntersection_single_eq_of_eq_at U 𝒰 i hi
-  let α : cechIntersection 𝒰 (fun _ : Fin 1 ↦ i) ⟶ U :=
-    homOfLE (cechIntersection_le_of_iSup_eq U 𝒰 hcover (fun _ ↦ i))
-  have hα : α = eqToHom hσ := by
-    -- Proof comment: `Opens X` is thin, so the cover inclusion is the equality transport.
-    apply Subsingleton.elim
-  have hop : α.op ≫ (eqToHom hσ.symm).op = 𝟙 (op U) := by
-    simpa [hα] using congrArg Quiver.Hom.op (eqToHom_trans hσ hσ.symm)
-  -- Proof comment: after rewriting the augmentation component with the chosen tuple, the
-  -- restriction and the transport are inverse equalities.
-  rw [cechTermIso_hom_cechAugmentationMap_apply]
-  have hcomp :
-      (ConcreteCategory.hom (F.map (α.op ≫ (eqToHom hσ.symm).op))) s =
-        (ConcreteCategory.hom (F.map (eqToHom hσ.symm).op))
-          ((ConcreteCategory.hom (F.map α.op)) s) := by
-    simpa using
-      congrArg (fun f ↦ (ConcreteCategory.hom f) s) (F.map_comp α.op (eqToHom hσ.symm).op)
-  rw [← hcomp, hop]
-  simp
-
 -- Proof sketch: expanding the degree-zero differential shows that each component is the
 -- alternating sum of two identical restrictions from `F(U)` to a double intersection, so the two
 -- terms cancel.
-/-- The canonical augmentation is a cocycle in degree `0` of the Čech complex. -/
-theorem cechAugmentationMap_comp_d_zero_one (U : Opens X) (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (hcover : U = iSup 𝒰) :
-    cechAugmentationMap U 𝒰 F hcover ≫ (cechComplex 𝒰 F).d 0 1 = 0 := sorry
-
-/-- Specialized source-facing form of `cechAugmentationMap_comp_d_zero_one` for the cover
-`iSup 𝒰`. -/
-theorem cechAugmentationMap_comp_d_zero_one_of_iSup
-    (𝒰 : ι → Opens X) (F : X.Presheaf AddCommGrpCat.{max u v}) :
-    cechAugmentationMap (iSup 𝒰) 𝒰 F rfl ≫ (cechComplex 𝒰 F).d 0 1 = 0 := by
-  simpa using cechAugmentationMap_comp_d_zero_one (iSup 𝒰) 𝒰 F rfl
-
-/-- The ordinary Čech augmentation, viewed as a morphism from `F(U)[0]` to the Čech complex. -/
-def extendedCechComplexAugmentation (U : Opens X) (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (hcover : U = iSup 𝒰) :
-    (CochainComplex.single₀ AddCommGrpCat.{max u v}).obj (F.obj (op U)) ⟶ cechComplex 𝒰 F :=
-  (CochainComplex.fromSingle₀Equiv (cechComplex 𝒰 F) (F.obj (op U))).symm
-    ⟨cechAugmentationMap U 𝒰 F hcover, cechAugmentationMap_comp_d_zero_one U 𝒰 F hcover⟩
-
-/-- The extended ordinary Čech complex obtained by adjoining `F(U)` in degree `-1`. -/
-def extendedCechComplex (U : Opens X) (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (hcover : U = iSup 𝒰) :
-    CochainComplex AddCommGrpCat.{max u v} ℕ :=
-  CochainComplex.fromSingle₀AsComplex (cechComplex 𝒰 F) (F.obj (op U))
-    (extendedCechComplexAugmentation U 𝒰 F hcover)
-
-/-- Helper for Lemma 20.9.3: `extendedCechComplex U 𝒰 F hcover` viewed with its explicit
-`CochainComplex AddCommGrpCat.{max u v} ℕ` target universe. -/
-private abbrev extendedCechComplexTyped (U : Opens X) (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (hcover : U = iSup 𝒰) :
-    CochainComplex AddCommGrpCat.{max u v} ℕ :=
-  extendedCechComplex U 𝒰 F hcover
 
 /-- Helper for Lemma 20.9.3: a contracting homotopy of the identity packages directly into a
 homotopy equivalence with the zero complex. -/
@@ -509,50 +297,7 @@ private theorem homotopyEquivalences_zero_of_contractingHomotopy
 
 -- Proof sketch: choose the index `i` with `𝒰 i = U`, define the contracting homotopy by inserting
 -- `i` at the front of every multi-index, and check componentwise that `dh + hd = 𝟙`.
-/-- If one member of the covering family equals `U`, the extended Čech complex is homotopy
-equivalent to the zero complex. -/
-theorem extendedCechComplex_homotopyEquivalent_zero_of_eq_at (U : Opens X)
-    (𝒰 : ι → Opens X)
-    (F : X.Presheaf AddCommGrpCat.{max u v}) (hcover : U = iSup 𝒰) (i : ι) (hi : 𝒰 i = U) :
-    homotopyEquivalences AddCommGrpCat.{max u v} (ComplexShape.up ℕ)
-      (0 : extendedCechComplex U 𝒰 F hcover ⟶ 0) := by
-  -- TODO: use `cechAugmentationAtChosenIndex_apply` for the degree-zero left inverse, define the
-  -- positive-degree front-insertion maps through `cechTermIso` and
-  -- `cechIntersection_cons_eq_of_eq_at`, prove the owner-side identity `dh + hd = 𝟙` via
-  -- `cechTermIso_hom_d_apply`, and then package the contracting homotopy with
-  -- `homotopyEquivalences_zero_of_contractingHomotopy`.
-  sorry
-
-/-- Companion bridge: the homotopy-equivalence witness of
-`extendedCechComplex_homotopyEquivalent_zero_of_eq_at` packages into an actual
-`HomotopyEquiv`. -/
-theorem extendedCechComplex_nonempty_homotopyEquiv_zero_of_eq_at (U : Opens X)
-    (𝒰 : ι → Opens X) (F : X.Presheaf AddCommGrpCat.{max u v}) (hcover : U = iSup 𝒰)
-    (i : ι) (hi : 𝒰 i = U) :
-    Nonempty (HomotopyEquiv (extendedCechComplex U 𝒰 F hcover) 0) := by
-  rcases extendedCechComplex_homotopyEquivalent_zero_of_eq_at U 𝒰 F hcover i hi with ⟨e, -⟩
-  exact ⟨e⟩
 
 -- Proof sketch: choose an index `i` with `𝒰 i = U` and apply the explicit contracting-homotopy
 -- construction from the indexed version of the lemma.
-/-- Lemma 20.9.3: if an open cover of `U` contains `U` itself as one of its members, then the
-extended Čech complex of an abelian presheaf `F` on `X`, obtained by placing `F(U)` in degree `-1`,
-is homotopy equivalent to the zero complex. -/
-@[stacks 0G6S]
-theorem extendedCechComplex_homotopyEquivalent_zero_of_exists_eq
-    (U : Opens X) (𝒰 : ι → Opens X) (F : X.Presheaf AddCommGrpCat.{max u v})
-    (hcover : U = iSup 𝒰) (htrivial : ∃ i : ι, 𝒰 i = U) :
-    homotopyEquivalences AddCommGrpCat.{max u v} (ComplexShape.up ℕ)
-      (0 : extendedCechComplex U 𝒰 F hcover ⟶ 0) := by
-  rcases htrivial with ⟨i, hi⟩
-  simpa using extendedCechComplex_homotopyEquivalent_zero_of_eq_at U 𝒰 F hcover i hi
 
-/-- Companion bridge: Lemma `20.9.3` yields an actual `HomotopyEquiv` from the extended Čech
-complex to `0`. -/
-theorem extendedCechComplex_nonempty_homotopyEquiv_zero_of_exists_eq
-    (U : Opens X) (𝒰 : ι → Opens X) (F : X.Presheaf AddCommGrpCat.{max u v})
-    (hcover : U = iSup 𝒰) (htrivial : ∃ i : ι, 𝒰 i = U) :
-    Nonempty (HomotopyEquiv (extendedCechComplex U 𝒰 F hcover) 0) := by
-  rcases extendedCechComplex_homotopyEquivalent_zero_of_exists_eq U 𝒰 F hcover htrivial with
-    ⟨e, -⟩
-  exact ⟨e⟩

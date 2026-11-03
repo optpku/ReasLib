@@ -27,9 +27,6 @@ open CategoryTheory.DerivedCategory.Perfect
 
 namespace CategoryTheory.DerivedCategory.Perfect.Duality
 
-@[stacks 0H81 "Remark 15.75.16: Tor-amplitude of the perfect derived dual"]
-#check @dual_hasTorAmplitudeIn_neg_swap
-
 end CategoryTheory.DerivedCategory.Perfect.Duality
 
 end

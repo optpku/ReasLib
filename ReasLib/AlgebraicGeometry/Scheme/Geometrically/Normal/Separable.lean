@@ -24,13 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.SchemeOverField
 
-/-- A normal scheme over a field remains normal after base change along a
-separable field extension. -/
-@[stacks 0C3M]
-theorem isNormal_baseChange_of_isSeparableOver
-    {k K : Type u} [Field k] [Field K] [Algebra k K]
-    [Algebra.IsSeparableOver k K]
-    (X : Over (Spec (CommRingCat.of k))) (hX : Scheme.isNormal X.left) :
-    Scheme.isNormal (FieldExtension.baseChange k K X.hom) := sorry
-
 end AlgebraicGeometry.SchemeOverField

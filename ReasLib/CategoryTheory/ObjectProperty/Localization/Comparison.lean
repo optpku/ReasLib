@@ -45,33 +45,7 @@ noncomputable abbrev facIso :
 
 namespace facIso
 
-/-- Naturality of the forward full-subcategory localization comparison on an underlying
-subcategory morphism. -/
-@[reassoc (attr := simp), stacks 0GSL]
-theorem hom_naturality {X Y : P.FullSubcategory} (f : X ⟶ Y) :
-    S.Q.map f.hom ≫ (facIso P S).hom.app Y =
-      (facIso P S).hom.app X ≫
-        (fullSubcategoryLocalizationFunctor P S).map
-          ((fullSubcategoryLocalizationSystem P S).Q.map f) := sorry
-
-/-- Naturality of the inverse full-subcategory localization comparison on an underlying
-subcategory morphism. -/
-@[reassoc (attr := simp), stacks 0GSL]
-theorem inv_naturality {X Y : P.FullSubcategory} (f : X ⟶ Y) :
-    (fullSubcategoryLocalizationFunctor P S).map
-          ((fullSubcategoryLocalizationSystem P S).Q.map f) ≫
-        (facIso P S).inv.app Y =
-      (facIso P S).inv.app X ≫ S.Q.map f.hom := sorry
-
 end facIso
-
-/-- Stacks 0GSL: the induced localization functor maps an arrow from the restricted quotient by
-conjugating the ambient localized arrow with the canonical comparison. -/
-@[simp, reassoc (attr := simp), stacks 0GSL]
-theorem map_Q {X Y : P.FullSubcategory} (f : X ⟶ Y) :
-    (fullSubcategoryLocalizationFunctor P S).map
-        ((fullSubcategoryLocalizationSystem P S).Q.map f) =
-      (facIso P S).inv.app X ≫ S.Q.map f.hom ≫ (facIso P S).hom.app Y := sorry
 
 end fullSubcategoryLocalizationFunctor
 

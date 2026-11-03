@@ -50,28 +50,11 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ �
     ((F.map φ.op).toFunctor).op.HasPointwiseRightKanExtension P]
 
 /- Lemma 85.8.2: the canonical augmented section complex on the total site. -/
-@[stacks 0D77] #check (CategoryTheory.Grothendieck.fiberSectionsExtended F J :
-  Sheaf (topology F J) AddCommGrpCat.{w} →
-    CochainComplex AddCommGrpCat.{max u w} ℤ)
-
-#check (CategoryTheory.Grothendieck.fiberSectionsComplexFunctor F J :
-  Sheaf (topology F J) AddCommGrpCat.{w} ⥤
-    CochainComplex AddCommGrpCat.{max u w} ℕ)
-
-#check (CategoryTheory.Grothendieck.fiberSectionsStage_addEquivRestrict F J :
-  ∀ (G : Sheaf (topology F J) AddCommGrpCat.{w}) (n : SimplexCategory),
-    ((fiberLowerShriekConstant F J).obj (op n) ⟶ G) ≃+
-      (fiberConstantInteger F J n ⟶ (fiberRestrict F J AddCommGrpCat.{w} n).obj G))
 
 section
 
 variable [HasGlobalSectionsFunctor (topology F J) AddCommGrpCat.{w}]
 variable (G : Sheaf (topology F J) AddCommGrpCat.{w})
-
-#check (CategoryTheory.Sheaf.globalSectionsAddEquivConstantIntegerSheafHomOnSite
-    (topology F J) G :
-  (Sheaf.Γ (topology F J) AddCommGrpCat.{w}).obj G ≃+
-    (constantIntegerSheaf (topology F J) ⟶ G))
 
 end
 
@@ -81,13 +64,6 @@ variable (n : SimplexCategory)
 variable [HasSheafify (J (op n)).toGrothendieck AddCommGrpCat.{w}]
 variable [HasGlobalSectionsFunctor (J (op n)).toGrothendieck AddCommGrpCat.{w}]
 variable (G : Sheaf (topology F J) AddCommGrpCat.{w})
-
-#check (CategoryTheory.Sheaf.globalSectionsAddEquivConstantIntegerSheafHomOnSite
-    (J (op n)).toGrothendieck
-    ((fiberRestrict F J AddCommGrpCat.{w} n).obj G) :
-  (Sheaf.Γ (J (op n)).toGrothendieck AddCommGrpCat.{w}).obj
-      ((fiberRestrict F J AddCommGrpCat.{w} n).obj G) ≃+
-    (fiberConstantInteger F J n ⟶ (fiberRestrict F J AddCommGrpCat.{w} n).obj G))
 
 end
 

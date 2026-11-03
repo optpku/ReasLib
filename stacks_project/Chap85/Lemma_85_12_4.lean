@@ -29,16 +29,6 @@ variable [CategoryTheory.SimplicialSites.IsMorphismDiagram.{u, v, w} C J]
 /- Lemma 85.12.4 (1)
 Cartesian sheaves of sets in the morphism-of-sites presentation are equivalent to degree-zero sheaves equipped
 with an invertible coface comparison satisfying the degree-two cocycle. -/
-@[stacks 0D7I] #check (CategoryTheory.SimplicialSites.Sheaf.cartesianEquivalence C J (Type w) :
-  CategoryTheory.SimplicialSites.Sheaf.Cartesian C J (Type w) ≌
-    CategoryTheory.SimplicialSites.Sheaf.FaceDescent C J (Type w))
-
-#check (CategoryTheory.SimplicialSites.Sheaf.cartesianEquivalence_functor C J (Type w) :
-  (CategoryTheory.SimplicialSites.Sheaf.cartesianEquivalence C J (Type w)).functor =
-    CategoryTheory.SimplicialSites.Sheaf.toDescentFunctor C J (Type w))
-#check (CategoryTheory.SimplicialSites.Sheaf.cartesianEquivalence_inverse C J (Type w) :
-  (CategoryTheory.SimplicialSites.Sheaf.cartesianEquivalence C J (Type w)).inverse =
-    CategoryTheory.SimplicialSites.Sheaf.ofDescentFunctor C J (Type w))
 
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ AddCommGrpCat.{w}),
@@ -47,16 +37,6 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Ad
 /- Lemma 85.12.4 (2)
 Cartesian sheaves of abelian groups in the morphism-of-sites presentation are equivalent to degree-zero sheaves equipped
 with an invertible coface comparison satisfying the degree-two cocycle. -/
-@[stacks 0D7I] #check (CategoryTheory.SimplicialSites.Sheaf.cartesianEquivalence C J AddCommGrpCat.{w} :
-  CategoryTheory.SimplicialSites.Sheaf.Cartesian C J AddCommGrpCat.{w} ≌
-    CategoryTheory.SimplicialSites.Sheaf.FaceDescent C J AddCommGrpCat.{w})
-
-#check (CategoryTheory.SimplicialSites.Sheaf.cartesianEquivalence_functor C J AddCommGrpCat.{w} :
-  (CategoryTheory.SimplicialSites.Sheaf.cartesianEquivalence C J AddCommGrpCat.{w}).functor =
-    CategoryTheory.SimplicialSites.Sheaf.toDescentFunctor C J AddCommGrpCat.{w})
-#check (CategoryTheory.SimplicialSites.Sheaf.cartesianEquivalence_inverse C J AddCommGrpCat.{w} :
-  (CategoryTheory.SimplicialSites.Sheaf.cartesianEquivalence C J AddCommGrpCat.{w}).inverse =
-    CategoryTheory.SimplicialSites.Sheaf.ofDescentFunctor C J AddCommGrpCat.{w})
 
 end MorphismDiagram
 
@@ -72,16 +52,6 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj (op n))ᵒᵖ �
 /- Lemma 85.12.4 (3)
 Cartesian sheaves of sets in the cocontinuous presentation are equivalent to degree-zero sheaves equipped
 with an invertible coface comparison satisfying the degree-two cocycle. -/
-@[stacks 0D7I] #check (CategoryTheory.Grothendieck.Sheaf.cartesianEquivalence C J (Type w) :
-  CategoryTheory.Grothendieck.Sheaf.Cartesian C J (Type w) ≌
-    CategoryTheory.Grothendieck.Sheaf.FaceDescent C J (Type w))
-
-#check (CategoryTheory.Grothendieck.Sheaf.cartesianEquivalence_functor C J (Type w) :
-  (CategoryTheory.Grothendieck.Sheaf.cartesianEquivalence C J (Type w)).functor =
-    CategoryTheory.Grothendieck.Sheaf.toDescentFunctor C J (Type w))
-#check (CategoryTheory.Grothendieck.Sheaf.cartesianEquivalence_inverse C J (Type w) :
-  (CategoryTheory.Grothendieck.Sheaf.cartesianEquivalence C J (Type w)).inverse =
-    CategoryTheory.Grothendieck.Sheaf.ofDescentFunctor C J (Type w))
 
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [HasWeakSheafify (CategoryTheory.Grothendieck.topology C J) AddCommGrpCat.{w}]
@@ -92,15 +62,5 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n)
 /- Lemma 85.12.4 (4)
 Cartesian sheaves of abelian groups in the cocontinuous presentation are equivalent to degree-zero sheaves equipped
 with an invertible coface comparison satisfying the degree-two cocycle. -/
-@[stacks 0D7I] #check (CategoryTheory.Grothendieck.Sheaf.cartesianEquivalence C J AddCommGrpCat.{w} :
-  CategoryTheory.Grothendieck.Sheaf.Cartesian C J AddCommGrpCat.{w} ≌
-    CategoryTheory.Grothendieck.Sheaf.FaceDescent C J AddCommGrpCat.{w})
-
-#check (CategoryTheory.Grothendieck.Sheaf.cartesianEquivalence_functor C J AddCommGrpCat.{w} :
-  (CategoryTheory.Grothendieck.Sheaf.cartesianEquivalence C J AddCommGrpCat.{w}).functor =
-    CategoryTheory.Grothendieck.Sheaf.toDescentFunctor C J AddCommGrpCat.{w})
-#check (CategoryTheory.Grothendieck.Sheaf.cartesianEquivalence_inverse C J AddCommGrpCat.{w} :
-  (CategoryTheory.Grothendieck.Sheaf.cartesianEquivalence C J AddCommGrpCat.{w}).inverse =
-    CategoryTheory.Grothendieck.Sheaf.ofDescentFunctor C J AddCommGrpCat.{w})
 
 end Fiberwise

@@ -27,7 +27,5 @@ variable (phi : O₁ ⟶ O₂) (F P : ringedSiteModuleCategory J O₂) (k : ℕ)
 /- Definition 18.34.4 (09CU): an `O₂`-module sheaf `P` is a module of principal parts of
 order `k` of `F` relative to `phi` precisely when it corepresents the functor of order-`k`
 differential operators out of `F`. -/
-@[stacks 09CU]
-#check (DifferentialOperators.functor phi F k).CorepresentableBy P
 
 end SheafOfModules.RingedSite

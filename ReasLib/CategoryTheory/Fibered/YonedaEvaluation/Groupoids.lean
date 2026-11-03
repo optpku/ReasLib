@@ -30,63 +30,6 @@ variable {Y : FiberedCategoryOver.Groupoids C}
 
 namespace FiberedCategoryOver.Groupoids.YonedaSlice
 
-/-- The canonical slice morphism representing `y : Y.p.Fiber U`, built from the cleavage
-selected by the bundled fibredness witness of `Y`. -/
-@[stacks 0GWI "groupoid-fibred Yoneda representative"]
-noncomputable def representative {U : C} (y : Y.p.Fiber U) :
-    FiberedCategoryOver.Groupoids.slice U ⟶ Y :=
-  FiberedCategoryOver.Groupoids.ofBasedFunctor
-    ((CartesianBasedFunctor.Yoneda.Chosen.functor Y.p U).obj y).toBasedFunctor
-
-/-- Forgetting a canonical groupoid-fibred representative recovers its selected-cleavage based
-slice section. -/
-@[simp]
-theorem representative.toBasedFunctor {U : C} (y : Y.p.Fiber U) :
-    FiberedCategoryOver.Groupoids.toBasedFunctor (representative y) =
-      ((CartesianBasedFunctor.Yoneda.Chosen.functor Y.p U).obj y).toBasedFunctor := sorry
-
-/-- Every morphism out of the groupoid-fibred slice is canonically isomorphic to the
-representative of its value at the identity slice object. -/
-@[stacks 0GWI "groupoid-fibred Yoneda unit"]
-noncomputable def representative.unitIso {U : C}
-    (G : FiberedCategoryOver.Groupoids.slice U ⟶ Y) :
-    G ≅ representative
-      ((FiberedCategoryOver.Groupoids.fiberFunctor G U).obj
-        (BasedCategory.Yoneda.Identity.fiberObj U)) :=
-  FiberedCategoryOver.Groupoids.BasedFunctorIso.lift
-    ((CartesianBasedFunctor.forget (Over.forget U) Y.p).mapIso
-      ((CartesianBasedFunctor.Yoneda.Chosen.quasiInverse Y.p U).unitIso.app
-        (CartesianBasedFunctor.ofTargetInGroupoids
-          (FiberedCategoryOver.Groupoids.toBasedFunctor G))))
-
-/-- The forward component of the groupoid-fibred Yoneda unit is the canonical cleavage
-comparison at the given slice object. -/
-@[simp]
-theorem representative.unitIso.hom.app {U : C}
-    (G : FiberedCategoryOver.Groupoids.slice U ⟶ Y) (a : Over U) :
-    (representative.unitIso G).hom.hom.app a =
-      ((CartesianBasedFunctor.Yoneda.Chosen.quasiInverse Y.p U).unitIso.app
-        (CartesianBasedFunctor.ofTargetInGroupoids
-          (FiberedCategoryOver.Groupoids.toBasedFunctor G))).hom.hom.app a := sorry
-
-/-- The inverse component of the groupoid-fibred Yoneda unit is the inverse canonical cleavage
-comparison at the given slice object. -/
-@[simp]
-theorem representative.unitIso.inv.app {U : C}
-    (G : FiberedCategoryOver.Groupoids.slice U ⟶ Y) (a : Over U) :
-    (representative.unitIso G).inv.hom.app a =
-      ((CartesianBasedFunctor.Yoneda.Chosen.quasiInverse Y.p U).unitIso.app
-        (CartesianBasedFunctor.ofTargetInGroupoids
-          (FiberedCategoryOver.Groupoids.toBasedFunctor G))).inv.hom.app a := sorry
-
-/-- Evaluating the canonical representative at the identity slice object recovers the fiber
-object. The isomorphism is the explicit identity-reindexing comparison. -/
-@[stacks 0GWI "groupoid-fibred Yoneda counit"]
-noncomputable def representative.fiberObjIso {U : C} (y : Y.p.Fiber U) :
-    (FiberedCategoryOver.Groupoids.fiberFunctor (representative y) U).obj
-        (BasedCategory.Yoneda.Identity.fiberObj U) ≅ y :=
-  (CartesianBasedFunctor.Yoneda.Chosen.quasiInverse Y.p U).counitIso.app y
-
 end FiberedCategoryOver.Groupoids.YonedaSlice
 
 end CategoryTheory

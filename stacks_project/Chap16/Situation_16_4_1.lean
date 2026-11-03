@@ -21,11 +21,7 @@ condition on the composite DVR map `R → L`. -/
 #check @IsExtensionOfDiscreteValuationRings
 #check @IsExtensionOfDiscreteValuationRings.WeaklyUnramified
 #check @AlgHom.Factorisation.FlatFiniteType
-#check @AlgHom.Factorisation.FlatFiniteType.ofId
-#check @Algebra.DVR.Factorization.of
-#check @Algebra.DVR.Factorization.spec
 
 #check @Algebra.DVR.Factorization.genericIdeal
 #check @Algebra.DVR.Factorization.closedIdeal
-#check @Algebra.DVR.Factorization.genericPoint
-#check @Algebra.DVR.Factorization.closedPoint
+

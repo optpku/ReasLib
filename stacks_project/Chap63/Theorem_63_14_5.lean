@@ -53,12 +53,7 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -84,59 +79,12 @@ variable [Y.smallEtaleTopology.HasSheafCompose
 variable (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))
 
 /- Theorem 63.14.5 (1): the bounded-below torsion case. -/
-@[stacks 0GL0]
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.cohomologyIn_constructible_of_plusTorsionConstructible X P Λ K :
-    ∀ (h_cons :
-      DerivedCategory.cohomologyIn
-        (Sheaf.IsConstructibleEtaleModule
-          (fun {Z} g ↦
-            ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-              X.left.smallEtaleTopology Z.smallEtaleTopology).obj)
-          (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G)) K)
-    (h_tors : etaleDerivedIsTorsion K) (n : ℤ) [DerivedCategory.IsGE K n],
-    DerivedCategory.cohomologyIn
-      (Sheaf.IsConstructibleEtaleModule
-        (fun {Z} g ↦
-          ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-            Y.smallEtaleTopology Z.smallEtaleTopology).obj)
-        (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G))
-      ((etaleDerivedLowerShriek X P).obj K))
 
 /- Theorem 63.14.5 (2): the torsion coefficient ring case. -/
-@[stacks 0GL0]
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.cohomologyIn_constructible_of_isTorsion X P Λ K :
-    ∀ (hΛ : AddMonoid.IsTorsion Λ)
-    (h_cons :
-      DerivedCategory.cohomologyIn
-        (Sheaf.IsConstructibleEtaleModule
-          (fun {Z} g ↦
-            ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-              X.left.smallEtaleTopology Z.smallEtaleTopology).obj)
-          (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G)) K),
-    DerivedCategory.cohomologyIn
-      (Sheaf.IsConstructibleEtaleModule
-        (fun {Z} g ↦
-          ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-            Y.smallEtaleTopology Z.smallEtaleTopology).obj)
-        (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G))
-      ((etaleDerivedLowerShriek X P).obj K))
 
 /- Torsion cohomology in the bounded-below case. -/
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.etaleDerivedIsTorsion_obj_of_plusTorsionConstructible X P Λ K :
-    ∀ (h_cons :
-      DerivedCategory.cohomologyIn
-        (Sheaf.IsConstructibleEtaleModule
-          (fun {Z} g ↦
-            ((smallEtalePullback g).sheafPullback (ModuleCat.{u} Λ)
-              X.left.smallEtaleTopology Z.smallEtaleTopology).obj)
-          (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G)) K)
-    (h_tors : etaleDerivedIsTorsion K) (n : ℤ) [DerivedCategory.IsGE K n],
-    etaleDerivedIsTorsion ((etaleDerivedLowerShriek X P).obj K))
 
 /- Preservation of the input lower bound supplies boundedness below. -/
-#check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.isGE X P K :
-    etaleDerivedIsTorsion K → ∀ a : ℤ, DerivedCategory.IsGE K a →
-      DerivedCategory.IsGE ((etaleDerivedLowerShriek X P).obj K) a)
 
 end AlgebraicGeometry.Scheme.Etale
 

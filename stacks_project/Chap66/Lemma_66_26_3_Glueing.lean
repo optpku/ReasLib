@@ -13,8 +13,3 @@ are owned by the canonical public gluing module. -/
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.SmallEtaleModuleGlueing.fromModules_isEquivalence :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S),
-      CategoryTheory.Functor.IsEquivalence
-        (AlgebraicGeometry.AlgebraicSpace.SmallEtaleModuleGlueing.fromModules X))

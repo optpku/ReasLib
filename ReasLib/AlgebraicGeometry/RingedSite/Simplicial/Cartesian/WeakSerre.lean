@@ -30,38 +30,9 @@ variable [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Type w),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
 variable [IsMorphismDiagram C J]
-variable (O : Sheaf (topology C J) RingCat.{w})
-variable [(topology C J).HasSheafCompose (forget RingCat.{w})]
+
 variable [∀ n, ((J n).toGrothendieck).HasSheafCompose (forget RingCat.{w})]
 variable [UnivLE.{max u v, w}]
 variable [∀ n, HasSheafify (J n).toGrothendieck (Type w)]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w,
-    (ofStage C n).op.HasPointwiseRightKanExtension P]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (stageMorphism C J O n).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w}
-      (ringedToposMap C J O φ).structureMap).IsRightAdjoint]
-
-/-- Cartesian modules over a ring sheaf on a simplicial total site form a weak
-Serre subcategory if every coface morphism of ringed topoi is flat. -/
-theorem cartesianProperty_isWeakSerreClass
-    [HasSheafify (topology C J) AddCommGrpCat.{w}]
-    [(topology C J).WEqualsLocallyBijective AddCommGrpCat.{w}]
-    [∀ {n : ℕ} (j : Fin (n + 2)),
-      ToposHom.IsFlat (ringedToposMap C J O (SimplexCategory.δ j))] :
-    IsWeakSerreClass
-      (fun M : SheafOfModules.{w} (totalRingedSite C J O).structureSheaf ↦
-        IsCartesian C J O M) :=
-  sorry
-
-/-- A colimit of cartesian modules over a ring sheaf on a simplicial total site
-is cartesian whenever that colimit exists. -/
-instance cartesianProperty_isClosedUnderColimitsOfShape
-    (ι : Type u') [Category.{v'} ι] :
-    ObjectProperty.IsClosedUnderColimitsOfShape
-      (fun M : SheafOfModules.{w} (totalRingedSite C J O).structureSheaf ↦
-        IsCartesian C J O M) ι :=
-  sorry
 
 end CategoryTheory.SimplicialSites.Module

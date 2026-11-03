@@ -26,12 +26,4 @@ variable (sq : CommSq f i i' g)
 over `S` whose horizontal arrows `i : Z ⟶ X` and `i' : Z' ⟶ X'` are immersions
 induces a canonical morphism of `𝒪_Z`-modules
 `(Modules.pullback f).obj (Hom.conormalSheaf i') ⟶ Hom.conormalSheaf i`. -/
-@[stacks 04CP]
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.map sq :
-    (Modules.pullback f).obj (Hom.conormalSheaf i') ⟶ Hom.conormalSheaf i)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.map_spec sq :
-    AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.IsMap sq
-      (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.map sq))

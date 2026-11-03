@@ -72,9 +72,4 @@ instance instFiniteTypeHomOfVariety (X : Over (Spec (CommRingCat.of k))) [h : Va
     FiniteType X.hom :=
   h.toFiniteType
 
-/-- Unfold `Variety X` into integrality of `X` together with separatedness and finite type of the
-structure morphism `X ⟶ Spec k`. -/
-theorem variety_iff (X : Over (Spec (CommRingCat.of k))) :
-    Variety X ↔ IsIntegral X.left ∧ IsSeparated X.hom ∧ Scheme.Hom.FiniteType X.hom := sorry
-
 end AlgebraicGeometry

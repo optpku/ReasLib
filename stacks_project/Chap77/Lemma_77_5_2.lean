@@ -35,22 +35,5 @@ is flat over `Y` at every point of the fibre `fiberOver f y`. Then there
 exists a commutative étale square covering that fibre by affine algebraic spaces
 `X'` and `Y'`, together with a point of `Y'` mapping to `y`, such that
 `Γ(X', g^* F)` is a projective `Γ(Y', ⊤)`-module. -/
-@[stacks 0CVZ] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.existsAffineEtaleCoverWithProjectiveSections :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [FinitePresentation f] (F : X.Modules) [F.IsFinitePresentation]
-    (y : Points Y) (h_flat : ∀ x ∈ fiberOver f y, flatOverAt F f x),
-    ∃ sq : EtaleSquare f,
-      let U := sq.left
-      let V := sq.right
-      let X' := U.left.left
-      let Y' := V.left.left
-      let F' := (restrictFunctor sq.left.hom ⋙ restrictToScheme sq.left.left).obj F
-      ∃ y' : Y',
-        IsAffine X' ∧ IsAffine Y' ∧
-          Points.map V.hom (ofOver.pointsEquiv V.left y') = y ∧
-            fiberOver f y ⊆ Set.range (Points.map U.hom) ∧
-              Module.Projective Γ(Y', ⊤)
-                (Scheme.Hom.sectionsMod sq.map.left ⊤ ⊤ le_top F'))
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

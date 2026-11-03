@@ -26,16 +26,3 @@ morphisms.
     {X S : AlgebraicGeometry.Scheme.{u}} → (f : X ⟶ S) →
       [AlgebraicGeometry.IsAffine X] → [AlgebraicGeometry.IsAffine S] → Prop)
 
-#check
-  (AlgebraicGeometry.standardSyntomic_appTop_syntomic :
-    ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
-      [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S],
-      AlgebraicGeometry.StandardSyntomic f →
-        RingHom.Syntomic
-          (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.appTop f)))
-
-#check
-  (AlgebraicGeometry.standardSyntomic_syntomic :
-    ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
-      [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S],
-      AlgebraicGeometry.StandardSyntomic f → AlgebraicGeometry.Syntomic f)

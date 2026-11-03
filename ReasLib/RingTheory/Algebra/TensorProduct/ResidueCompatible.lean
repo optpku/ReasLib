@@ -88,43 +88,6 @@ def toRingHomSquare
   rightTarget := square.rightTarget.toLocal.hom.toRingHom
   comm := square.comm
 
-/-- The diagonal residue-compatible comparison from `X` to `W`, defined by the
-`X → Y → W` route of a coherent square.  The other route agrees after the
-respective residue maps are identified by `Square.residueFieldMaps_comm`. -/
-def diagonal (square : Square (R := R) (S := S) (T := T) (X := X) (Y := Y) (Z := Z) (W := W)) :
-    AlgHom.Local.ResidueCompatible (R := R) (A := X) (B := W)
-      (square.residueLeftTarget.comp square.residueSourceLeft) :=
-  (square.leftTarget.restrictScalars (R := R)).comp square.sourceLeft
-
-/-- The explicit local map underlying the derived diagonal is the left route
-of the coherent square after scalar restriction. -/
-@[simp]
-theorem diagonal_toLocal
-    (square : Square (R := R) (S := S) (T := T) (X := X) (Y := Y) (Z := Z) (W := W)) :
-    square.diagonal.toLocal =
-      (square.leftTarget.toLocal.restrictScalars (R := R)).comp square.sourceLeft.toLocal := sorry
-
-/-- The residue-field map of the derived diagonal is the composite of the
-prescribed residue-field maps on its two defining edges. -/
-@[simp]
-theorem diagonal_residueFieldMap
-    (square : Square (R := R) (S := S) (T := T) (X := X) (Y := Y) (Z := Z) (W := W)) :
-    square.diagonal.toLocal.residueFieldMap = square.residueLeftTarget.comp square.residueSourceLeft := sorry
-
-/-- The two prescribed residue-field composites in a coherent square agree.
-This is derived from the equality of the explicit local composites, rather
-than imposed as a second coherence field. -/
-theorem residueFieldMaps_comm
-    (square : Square (R := R) (S := S) (T := T) (X := X) (Y := Y) (Z := Z) (W := W)) :
-    square.residueLeftTarget.comp square.residueSourceLeft = square.residueRightTarget.comp square.residueSourceRight := sorry
-
-/-- The diagonal local comparison may equivalently be computed through the
-`X → Z → W` route. -/
-theorem diagonal_eq_right
-    (square : Square (R := R) (S := S) (T := T) (X := X) (Y := Y) (Z := Z) (W := W)) :
-    square.diagonal.toLocal =
-      (square.rightTarget.toLocal.restrictScalars (R := R)).comp square.sourceRight.toLocal := sorry
-
 end Square
 
 end

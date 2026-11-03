@@ -18,38 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- The relative-Proj module obtained in degree zero from a pulled-back graded module,
-its pulled-back graded algebra, and the integral tensor powers of an invertible module. -/
-noncomputable def relativeProjTilde
-    {Y T : Scheme.{u}} (f : T ⟶ Y)
-    (𝒜d ℳd : CategoryTheory.GradedObject ℤ Y.Modules)
-    (ℒ : T.Modules) [Invertible ℒ]
-    (relativeTensorOver :
-      CategoryTheory.GradedObject ℤ T.Modules →
-        CategoryTheory.GradedObject ℤ T.Modules →
-        CategoryTheory.GradedObject ℤ T.Modules →
-        CategoryTheory.GradedObject ℤ T.Modules) : T.Modules :=
-  (CategoryTheory.GradedObject.eval (0 : ℤ)).obj
-    (relativeTensorOver
-      (fun n => (pullback f).obj (ℳd n))
-      (fun n => (pullback f).obj (𝒜d n))
-      (fun n => tensorPowerInt ℒ n))
-
-/-- The defining degree-zero relative-tensor formula for `relativeProjTilde`. -/
-theorem relativeProjTilde_def
-    {Y T : Scheme.{u}} (f : T ⟶ Y)
-    (𝒜d ℳd : CategoryTheory.GradedObject ℤ Y.Modules)
-    (ℒ : T.Modules) [Invertible ℒ]
-    (relativeTensorOver :
-      CategoryTheory.GradedObject ℤ T.Modules →
-        CategoryTheory.GradedObject ℤ T.Modules →
-        CategoryTheory.GradedObject ℤ T.Modules →
-        CategoryTheory.GradedObject ℤ T.Modules) :
-    relativeProjTilde f 𝒜d ℳd ℒ relativeTensorOver =
-      (CategoryTheory.GradedObject.eval (0 : ℤ)).obj
-        (relativeTensorOver
-          (fun n => (pullback f).obj (ℳd n))
-          (fun n => (pullback f).obj (𝒜d n))
-          (fun n => tensorPowerInt ℒ n)) := sorry
-
 end AlgebraicGeometry.Scheme.Modules

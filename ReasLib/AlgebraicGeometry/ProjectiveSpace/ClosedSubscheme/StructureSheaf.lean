@@ -33,10 +33,4 @@ theorem pushforwardStructureSheaf_spec
       (Scheme.Modules.pushforward C.subschemeι).obj
         (SheafOfModules.unit C.subscheme.ringCatSheaf : C.subscheme.Modules) := rfl
 
-/-- The pushforward of the structure sheaf of a closed subscheme of standard projective
-space is coherent. -/
-instance instIsCoherent_pushforwardStructureSheaf
-    (k : Type u) [Field k] (n : ℕ) (C : (scheme k n).IdealSheafData) :
-    (pushforwardStructureSheaf k n C).IsCoherent := sorry
-
 end AlgebraicGeometry.ProjectiveSpace

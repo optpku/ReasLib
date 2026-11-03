@@ -34,11 +34,4 @@ is cofibered in groupoids, evaluation gives an equivalence from based morphisms
 `R ⟶ R ⧸ maximalIdeal R ^ (n + 1)` yields `FormalObject.fromRestrictedHom p R`, a functor
 `RestrictedHom p R ⥤ Functor.Fiber (Functor.completion p) R` from
 `Mor_{C_Λ}(underline R |_{C_Λ}, F)` to `hat F(R)`. -/
-@[stacks 06SK]
-#check (FormalObject.fromRestrictedHom : ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k)
-  [Functor.IsFibered.InGroupoids p.op] (R : CompleteLocalAlgCat Λ k),
-  FormalObject.RestrictedHom p R ⥤ Functor.Fiber (Functor.completion p) R)
 
-#check (FormalObject.fromRestrictedHom_isEquivalence :
-  ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [Functor.IsFibered.InGroupoids p.op]
-    (R : CompleteLocalAlgCat Λ k), (FormalObject.fromRestrictedHom p R).IsEquivalence)

@@ -32,12 +32,4 @@ namespace DerivedCategory.ShiftedCohomology.Split
 open CategoryTheory
 open CategoryTheory.Limits
 
-/-- A bounded derived object over a ring of global dimension at most one is a finite biproduct of
-its shifted cohomology objects over a suitable interval. -/
-@[stacks 0EWX "global-dimension-one specialization"]
-theorem ofGlobalDimensionLEOne
-    {R : Type u} [Ring R] [HasGlobalDimensionLE R 1]
-    (K : DerivedCategory.Bounded (ModuleCat.{u} R)) :
-    ∃ a b : ℤ, Nonempty (K.obj ≅ ⨁ on (ModuleCat.{u} R) K.obj a b) := sorry
-
 end DerivedCategory.ShiftedCohomology.Split

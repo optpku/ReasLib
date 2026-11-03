@@ -64,69 +64,6 @@ noncomputable instance moduleStalkModule (ℱ : X.Modules) (x : X) :
 /- Notation for the canonical restriction morphism `SheafOfModules.Hom.over`. -/
 scoped[ModuleRestriction] notation:max φ " |_ " U => SheafOfModules.Hom.over φ U
 
-/-- The stalk of an `X.Modules` object at `x`, bundled as a module over the stalk of the
-structure sheaf. -/
-noncomputable abbrev stalkModuleCat (ℱ : X.Modules) (x : X) :
-    ModuleCat (X.presheaf.stalk x) :=
-  (SheafOfModules.stalkFunctorOfCommRing X.sheaf x).obj ℱ
-
-/-- Taking the stalk at `x` defines a functor from sheaves of modules on `X` to modules over the
-stalk ring `𝒪_{X,x}`. -/
-noncomputable abbrev stalkModuleFunctor (x : X) :
-    X.Modules ⥤ ModuleCat (X.presheaf.stalk x) :=
-  SheafOfModules.stalkFunctorOfCommRing X.sheaf x
-
-/-- The stalk functor on a ringed space preserves all small colimits whenever additive
-sheafification is available. -/
-@[stacks 01AH "stalks preserve colimits", instance]
-theorem stalkModuleFunctor_preservesColimits
-    (x : X)
-    [HasWeakSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
-    [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{u}] :
-    PreservesColimits (stalkModuleFunctor x) := sorry
-
-/-- The morphism of stalk modules induced by a morphism of sheaves of modules on a ringed
-space. -/
-noncomputable abbrev moduleStalkHom
-    (x : X) {ℱ 𝒢 : X.Modules} (φ : ℱ ⟶ 𝒢) :
-    stalkModuleCat ℱ x ⟶ stalkModuleCat 𝒢 x :=
-  (stalkModuleFunctor x).map φ
-
-/-- The underlying function of the morphism induced on stalk modules. -/
-noncomputable abbrev moduleStalkMap
-    (x : X) {ℱ 𝒢 : X.Modules} (φ : ℱ ⟶ 𝒢) :
-    stalkModuleCat ℱ x → stalkModuleCat 𝒢 x :=
-  ConcreteCategory.hom (moduleStalkHom x φ)
-
-/-- The short complex of modules over `𝒪_{X,x}` obtained by taking the stalk at `x` of every
-term and morphism of a short complex of `X.Modules`. -/
-noncomputable abbrev moduleStalkShortComplex
-    (S : ShortComplex X.Modules) (x : X) :
-    ShortComplex (ModuleCat (X.presheaf.stalk x)) :=
-  SheafOfModules.stalkShortComplexOfCommRing X.sheaf S x
-
-/-- The ringed-space specialization of the canonical linear equivalence between the stalk of a
-unit module sheaf and its coefficient-ring stalk. -/
-noncomputable abbrev unitStalkLinearEquiv (x : X) :
-    stalkModuleCat (SheafOfModules.unit X.ringCatSheaf) x ≃ₗ[X.presheaf.stalk x]
-      X.presheaf.stalk x :=
-  SheafOfModules.unitStalkLinearEquiv X.sheaf x
-
-/-- The ringed-space specialization of the canonical linear map from the stalk of a unit module
-sheaf to its coefficient-ring stalk. -/
-noncomputable abbrev unitStalkLinearMap (x : X) :
-    stalkModuleCat (SheafOfModules.unit X.ringCatSheaf) x ⟶
-      ModuleCat.of (X.presheaf.stalk x) (X.presheaf.stalk x) :=
-  SheafOfModules.unitStalkLinearMap X.sheaf x
-
-/-- A morphism of module sheaves sends the germ of a section to the germ of its sectionwise
-image. -/
-theorem moduleStalkMap_germ
-    (x : X) {ℱ 𝒢 : X.Modules} (φ : ℱ ⟶ 𝒢)
-    (U : Opens X) (hx : x ∈ U) (m : ℱ.val.obj (Opposite.op U)) :
-    moduleStalkMap x φ (TopCat.Presheaf.germ ℱ.val.presheaf U x hx m) =
-      TopCat.Presheaf.germ 𝒢.val.presheaf U x hx (φ.val.app (Opposite.op U) m) := sorry
-
 end
 
 end RingedSpace

@@ -33,16 +33,6 @@ section induced
 variable {R : Type u} {M : Type v}
 variable [Ring R] [AddCommGroup M] [Module R M] [TopologicalSpace M] [IsLinearTopology R M]
 
-/-- The induced topology on a submodule of a linearly topologized module is linear. -/
-instance instIsLinearTopology_subtype (N : Submodule R M) [IsLinearTopology R M] : IsLinearTopology R N where
-  hasBasis_submodule' := sorry
-
-/-- The quotient topology on a module by a submodule is linearly topologized when the
-   quotient map is open. -/
-instance instIsLinearTopology_quotient (N : Submodule R M) [ContinuousAdd M] [IsLinearTopology R M] :
-    IsLinearTopology R (M ⧸ N) where
-  hasBasis_submodule' := sorry
-
 end induced
 
 /-- The completion of a linearly topologized module, as the compatible families in its
@@ -117,20 +107,6 @@ instance instTopologicalSpace : TopologicalSpace (Completion R M) :=
     ⨅ U : {U : Submodule R M // IsOpen (U : Set M)},
       TopologicalSpace.induced (fun f ↦ f U) (⊥ : TopologicalSpace (M ⧸ U.1))
 
-/-- Addition and negation are continuous on the completion. -/
-instance instIsTopologicalAddGroup : IsTopologicalAddGroup (Completion R M) := sorry
-
-/-- Scalar multiplication is continuous on the completion under the corresponding hypotheses. -/
-instance instContinuousSMul [TopologicalSpace R] [IsTopologicalAddGroup M]
-    [ContinuousSMul R M] : ContinuousSMul R (Completion R M) := sorry
-
-/-- The induced topology on the completion is linearly topologized. -/
-instance instIsLinearTopology : IsLinearTopology R (Completion R M) where
-  hasBasis_submodule' := sorry
-
-/-- The completion is separated in the `T₀` sense. -/
-instance instT0Space : T0Space (Completion R M) := sorry
-
 /-- The canonical map sends an element to its compatible family of quotient classes. -/
 def of : M →ₗ[R] Completion R M where
   toFun x := ⟨fun U ↦ U.1.mkQ x, fun _ _ h ↦ Submodule.factor_mk h x⟩
@@ -142,15 +118,6 @@ def π (U : Submodule R M) (hU : IsOpen (U : Set M)) : Completion R M →ₗ[R] 
   toFun f := f.1 ⟨U, hU⟩
   map_add' := fun _ _ ↦ rfl
   map_smul' := fun _ _ ↦ rfl
-
-/-- Evaluating the canonical map at a stage gives the corresponding quotient map. -/
-theorem π_of (U : Submodule R M) (hU : IsOpen (U : Set M)) (x : M) :
-    π U hU (of x) = U.mkQ x := sorry
-
-/-- Every completed family is compatible with the transition maps between quotient stages. -/
-theorem compatible (x : Completion R M) {U U' : Submodule R M}
-    (hU : IsOpen (U : Set M)) (hU' : IsOpen (U' : Set M)) (h : U ≤ U') :
-    Submodule.factor h (π U hU x) = π U' hU' x := sorry
 
 section mapBetween
 variable {N : Type w}
@@ -188,77 +155,8 @@ def map (f : M →ₗ[R] N) (hf : Continuous f) : Completion R M →ₗ[R] Compl
     funext V
     exact (Submodule.mapQ (Submodule.comap f V.1) V.1 f le_rfl).map_smul r _
 
-/-- The induced map commutes with the canonical maps from the original modules. -/
-theorem map_of (f : M →ₗ[R] N) (hf : Continuous f) (x : M) :
-    map f hf (of x) = of (f x) := sorry
-
 end mapBetween
 
-/-- The inclusion of a submodule induces a map between its completion and the ambient completion. -/
-def map_subtype (N : Submodule R M) : Completion R N →ₗ[R] Completion R M :=
-  map N.subtype continuous_subtype_val
-
-/-- The quotient map induces a map from the ambient completion to the quotient completion. -/
-def map_mkQ (N : Submodule R M) [ContinuousAdd M] :
-    Completion R M →ₗ[R] Completion R (M ⧸ N) :=
-  map N.mkQ N.continuous_mkQ
-
-/-- The completed inclusion agrees with the canonical map on elements of the submodule. -/
-theorem map_subtype_of (N : Submodule R M) (x : N) :
-    map_subtype N (of x) = of (x : M) := sorry
-
-/-- The canonical map into the completion has dense range. -/
-theorem denseRange_of : DenseRange (of : M → Completion R M) := sorry
-
 end Completion
-
-/-- Completion is exact at the ambient term for the inclusion of a submodule and its quotient. -/
-theorem exact_completion_subtype_mkQ
-    [Ring R] [TopologicalSpace R] [IsTopologicalRing R]
-    [AddCommGroup M] [Module R M] [TopologicalSpace M]
-    [IsTopologicalAddGroup M] [ContinuousSMul R M] [IsLinearTopology R M]
-    (N : Submodule R M) :
-    Function.Injective (Completion.map_subtype N) ∧
-      Function.Exact (Completion.map_subtype N) (Completion.map_mkQ N) := sorry
-
-/-- The range of the completed inclusion is the closure of the original submodule image. -/
-theorem range_map_subtype_eq_topologicalClosure
-    [Ring R] [TopologicalSpace R] [IsTopologicalRing R]
-    [AddCommGroup M] [Module R M] [TopologicalSpace M]
-    [IsTopologicalAddGroup M] [ContinuousSMul R M] [IsLinearTopology R M]
-    (N : Submodule R M) :
-    LinearMap.range (Completion.map_subtype N) =
-      (N.map (Completion.of : M →ₗ[R] Completion R M)).topologicalClosure := sorry
-
-/-- A closed quotient of a complete linearly topologized module with a countable
-neighborhood basis at zero is complete: its canonical map to its completion is bijective. -/
-theorem bijective_completion_of_quotient {R : Type u} {M : Type v}
-    [Ring R] [TopologicalSpace R] [IsTopologicalRing R]
-    [AddCommGroup M] [Module R M] [TopologicalSpace M]
-    [IsTopologicalAddGroup M] [ContinuousSMul R M] [IsLinearTopology R M]
-    (N : Submodule R M) [IsClosed (N : Set M)]
-    (hcomplete : Function.Bijective (Completion.of : M → Completion R M))
-    [(nhds (0 : M)).IsCountablyGenerated] :
-    Function.Bijective (Completion.of : M ⧸ N → Completion R (M ⧸ N)) := sorry
-
-/-- Completion preserves the short exact sequence of a submodule and its quotient
-when the ambient module has a countable neighborhood basis at zero. -/
-theorem shortExact_completion_subtype_mkQ {R : Type u} {M : Type v}
-    [Ring R] [TopologicalSpace R] [IsTopologicalRing R]
-    [AddCommGroup M] [Module R M] [TopologicalSpace M]
-    [IsTopologicalAddGroup M] [ContinuousSMul R M] [IsLinearTopology R M]
-    (N : Submodule R M) [(nhds (0 : M)).IsCountablyGenerated] :
-    Function.Injective (Completion.map_subtype N) ∧
-      Function.Exact (Completion.map_subtype N) (Completion.map_mkQ N) ∧
-      Function.Surjective (Completion.map_mkQ N) := sorry
-
-/-- The completed quotient map is open when the ambient module has a countable
-neighborhood basis at zero. -/
-theorem isOpenMap_map_mkQ {R : Type u} {M : Type v}
-    [Ring R] [TopologicalSpace R] [IsTopologicalRing R]
-    [AddCommGroup M] [Module R M] [TopologicalSpace M]
-    [IsTopologicalAddGroup M] [ContinuousSMul R M] [IsLinearTopology R M]
-    (N : Submodule R M) [(nhds (0 : M)).IsCountablyGenerated] :
-    IsOpenMap (Completion.map_mkQ N) := sorry
 
 end IsLinearTopology

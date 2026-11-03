@@ -43,11 +43,6 @@ def tensorEquiv : (∀ i, A i) ⊗[R] (∀ j, B j) ≃ₐ[R] ∀ i, ∀ j, A i �
 theorem tensorEquiv_tmul (s : ∀ i, A i) (t : ∀ j, B j) (i : I) (j : J) :
     tensorEquiv R A B (s ⊗ₜ[R] t) i j = s i ⊗ₜ[R] t j := rfl
 
-/-- The inverse sends a single pair of coordinates to the tensor of the two coordinate insertions. -/
-theorem tensorEquiv_symm_single (i : I) (j : J) (x : A i) (y : B j) :
-    (tensorEquiv R A B).symm (Pi.single i (Pi.single j (x ⊗ₜ[R] y))) =
-      Pi.single i x ⊗ₜ[R] Pi.single j y := by sorry
-
 variable (n : J → ℕ)
 
 /-- The tensor product with finite local label algebras has actual overlap-label coordinates. -/
@@ -64,10 +59,5 @@ def labelTensorEquiv :
 theorem labelTensorEquiv_tmul (s : ∀ i, A i) (t : ∀ j, Fin (n j) → B j)
     (i : I) (j : J) (k : Fin (n j)) :
     labelTensorEquiv R A B n (s ⊗ₜ[R] t) i j k = s i ⊗ₜ[R] t j k := rfl
-
-/-- The inverse inserts an overlap-label tensor into the corresponding two input factors. -/
-theorem labelTensorEquiv_symm_single (i : I) (j : J) (k : Fin (n j)) (x : A i) (y : B j) :
-    (labelTensorEquiv R A B n).symm (Pi.single i (Pi.single j (Pi.single k (x ⊗ₜ[R] y)))) =
-      Pi.single i x ⊗ₜ[R] Pi.single j (Pi.single k y) := by sorry
 
 end Algebra.FiniteProductDescent

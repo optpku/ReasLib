@@ -23,12 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.AssociatedModule
 
-/-- The lifted global-functions sheaf on every standard big scheme site is locally ringed. -/
-instance bigCommStructureSheafIsLocallyRinged (τ : StandardTopology) (X : Scheme.{u}) :
-    (bigCommStructureSheaf τ X).IsLocallyRinged := sorry
-
-/-- The commutative structure sheaf on the small étale site of a scheme is locally ringed. -/
-instance smallCommStructureSheaf_etale_isLocallyRinged (S : Scheme.{u}) :
-    (smallCommStructureSheaf .etale S).IsLocallyRinged := sorry
-
 end AlgebraicGeometry.Scheme.AssociatedModule

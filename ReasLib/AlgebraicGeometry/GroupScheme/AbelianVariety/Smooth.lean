@@ -15,8 +15,4 @@ universe u
 
 namespace AlgebraicGeometry.AbelianVariety
 
-/-- The structure morphism of an abelian variety over a field is smooth. -/
-instance instSmooth {k : Type u} [Field k] (A : SchemeOverField k)
-    [CategoryTheory.GrpObj A] [AlgebraicGeometry.AbelianVariety A] : Smooth A.hom := sorry
-
 end AlgebraicGeometry.AbelianVariety

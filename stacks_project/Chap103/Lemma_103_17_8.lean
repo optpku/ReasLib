@@ -18,12 +18,4 @@ universe u
 /- Lemma 103.17.8: In the situation discussed above, the equivalence
 QCoh(𝒪_X) ≅ QCoh(U, R, s, t, c) sends coherent sheaves to coherent sheaves and
 vice versa, i.e., induces an equivalence Coh(𝒪_X) ≅ Coh(U, R, s, t, c). -/
-@[stacks 0GRC]
-#check (AlgebraicGeometry.AlgebraicStack.Coh.groupoidEquivalence :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    [AlgebraicStack.IsLocallyNoetherian X] (U : AlgebraicSpace S)
-    (f : U.toGroupoids ⟶ X) [Groupoids.Hom.Surjective f] [Groupoids.Hom.Flat f]
-    [Groupoids.Hom.LocallyOfFinitePresentation f],
-    AlgebraicStack.Coh X ≌
-      GroupoidAlgebraicSpace.Coh
-        (groupoid f (IsRepresentableByAlgebraicSpace.of_toGroupoids U)))
+

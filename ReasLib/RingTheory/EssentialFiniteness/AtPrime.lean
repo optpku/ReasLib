@@ -36,20 +36,7 @@ def FinitePresentationAt (q : PrimeSpectrum S) : Prop :=
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- The algebra-side finite-presentation-at-a-prime predicate is exactly the
-principal-open neighborhood condition. -/
-@[stacks 00TF "finite presentation near a prime"]
-theorem finitePresentationAt_iff (q : PrimeSpectrum S) :
-    FinitePresentationAt R S q ↔
-      ∃ g : S, g ∉ q.asIdeal ∧ Algebra.FinitePresentation R (Localization.Away g) := sorry
-
 namespace FinitePresentationAt
-
-/-- A finitely presented algebra is of finite presentation near every target
-prime. -/
-@[stacks 00TF "finite presentation near a prime"]
-theorem of_finitePresentation [Algebra.FinitePresentation R S] (q : PrimeSpectrum S) :
-    FinitePresentationAt R S q := sorry
 
 end FinitePresentationAt
 

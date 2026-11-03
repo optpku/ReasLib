@@ -31,19 +31,4 @@ namespace AlgebraicGeometry.Scheme.ModuleDerived.CompactSupport
 variable {S : Scheme.{u}} [IsNoetherian S]
 variable {X Y : Scheme.FiniteTypeSeparatedOver S}
 
-/-- A distinguished triangle of bounded coherent derived objects admits a positive inverse
-system of distinguished triangles whose vertex systems present its compactly supported
-pushforwards. -/
-theorem existsTriangle (f : X ⟶ Y)
-    (T : Pretriangulated.Triangle
-      Dᵇ[SheafOfModules.isCoherent (Over.left X.obj).ringCatSheaf])
-    (hT : T ∈ Pretriangulated.distinguishedTriangles) :
-    ∃ T_Y : PNatInverseSystem (Pretriangulated.Triangle
-        Dᵇ[SheafOfModules.isCoherent (Over.left Y.obj).ringCatSheaf]),
-      (∀ n : ℕ+, T_Y.stage n ∈
-        distTriang Dᵇ[SheafOfModules.isCoherent (Over.left Y.obj).ringCatSheaf]) ∧
-        IsPresentation f T.obj₁ (T_Y ⋙ Pretriangulated.Triangle.π₁) ∧
-        IsPresentation f T.obj₂ (T_Y ⋙ Pretriangulated.Triangle.π₂) ∧
-        IsPresentation f T.obj₃ (T_Y ⋙ Pretriangulated.Triangle.π₃) := sorry
-
 end AlgebraicGeometry.Scheme.ModuleDerived.CompactSupport

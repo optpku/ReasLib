@@ -28,16 +28,4 @@ namespace RingHom.FormallyEtale
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
-/-- Lemma 10.150.6 (Stacks tag `0H1D`): a formally étale map whose reduction modulo `J` is
-surjective induces bijections on all powers of the quotient map. -/
-@[stacks 0H1D "formally étale quotient maps on ideal powers"]
-theorem quotientMap_pow_bijective
-    (f : R →+* S) (J : Ideal S)
-    (h_etale : f.FormallyEtale)
-    (h_surj : Function.Surjective ((Ideal.Quotient.mk J).comp f))
-    (n : ℕ) :
-    Function.Bijective
-      ((Ideal.quotientMap (J ^ n) f (J.le_comap_pow f n)) :
-        R ⧸ ((Ideal.comap f J) ^ n) →+* S ⧸ (J ^ n)) := sorry
-
 end RingHom.FormallyEtale

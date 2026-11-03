@@ -29,14 +29,6 @@ components. -/
       [GeometricallyIrreducible f],
       irreducibleComponents (pullback f g : Scheme.{u}) ≃ irreducibleComponents Y)
 
-#check
-  (@AlgebraicGeometry.GeometricallyIrreducible.pullbackSndComponentsEquiv_def :
-    ∀ {k : Type u} [Field k] {X Y : Scheme.{u}}
-      (f : X ⟶ Spec (CommRingCat.of k)) (g : Y ⟶ Spec (CommRingCat.of k))
-      [GeometricallyIrreducible f],
-      AlgebraicGeometry.GeometricallyIrreducible.pullbackSndComponentsEquiv f g =
-        (pullback.snd f g).irreducibleComponentsEquiv (pullback.snd f g).isOpenMap)
-
 end
 
 end AlgebraicGeometry

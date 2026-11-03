@@ -34,18 +34,5 @@ at-worst-nodal top arrow; some étale scheme square over `f` with surjective
 vertical source arrow has at-worst-nodal top arrow; and there are Zariski
 coverings of `Y` and of the inverse images in `X` on which the pieces of `f`
 are at worst nodal of relative dimension 1. -/
-@[stacks 0DSG]
-#check (AlgebraicGeometry.AlgebraicSpace.atWorstNodal_tfae.{u, v} :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    List.TFAE
-      [ AtWorstNodal f
-      , AtWorstNodal.baseChangeOnSchemes f
-      , AtWorstNodal.baseChangeOnAffineSchemes f
-      , AtWorstNodal.existsSurjectiveEtaleTarget f
-      , AtWorstNodal.existsSurjectiveEtaleSource f
-      , etaleLocal
-          (@AlgebraicGeometry.AtWorstNodal : MorphismProperty Scheme.{u}) f
-      , AtWorstNodal.existsEtaleSquare f
-      , AtWorstNodal.existsZariskiCover.{u, v} f ])
 
 end AlgebraicGeometry.AlgebraicSpace

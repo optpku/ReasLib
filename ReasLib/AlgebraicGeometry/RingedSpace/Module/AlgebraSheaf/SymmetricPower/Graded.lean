@@ -28,12 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace.SymmetricPower
 
-/-- Symmetric powers form their canonical ordinarily commutative graded algebra sheaf. -/
-@[stacks 01CF "symmetric algebra sheaf"]
-noncomputable abbrev graded {X : RingedSpace.{u}} (F : X.Modules) :
-    SheafOfModules.RingedSite.GradedAlgebraSheaf
-      (J := Opens.grothendieckTopology X) X.sheaf ℕ :=
-  SheafOfModules.RingedSite.SymmetricPower.graded
-    (J := Opens.grothendieckTopology X) X.sheaf F
-
 end AlgebraicGeometry.RingedSpace.SymmetricPower

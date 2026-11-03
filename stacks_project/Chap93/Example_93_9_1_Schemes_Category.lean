@@ -28,9 +28,4 @@ variable (Λ k : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
   ∀ (A : ArtinianLocalAlgCat Λ k) (X : Scheme.{u})
     (structureHom : X ⟶ Spec (CommRingCat.of A.carrier)),
     AlgebraicGeometry.Flat structureHom → FlatSchemeCat Λ k)
-#check (FlatSchemeCat.Hom.of (Λ := Λ) (k := k) :
-  ∀ {src tgt : FlatSchemeCat Λ k} (baseHom : src.base ⟶ tgt.base)
-    (schemeHom : tgt.scheme ⟶ src.scheme),
-    IsPullback schemeHom tgt.structureHom src.structureHom (FlatSchemeCat.specMap baseHom) →
-      FlatSchemeCat.Hom src tgt)
-#check (FlatSchemeCat.forget Λ k : FlatSchemeCat Λ k ⥤ ArtinianLocalAlgCat Λ k)
+

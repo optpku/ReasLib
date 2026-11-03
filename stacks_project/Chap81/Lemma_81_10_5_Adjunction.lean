@@ -22,12 +22,3 @@ open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace CategoryTheory
 
 universe u
 
-/-- Unbounded derived module pullback is left adjoint to derived module pushforward. -/
-noncomputable def AlgebraicGeometry.AlgebraicSpace.modulePullbackDerivedPushforwardAdjunction
-    {S : Scheme.{u}} {Y X : AlgebraicSpace S} (f : Y ⟶ X) :
-    modulePullbackDerived f ⊣ Modules.pushforwardDerived f :=
-  Modules.derivedPullbackPushforwardAdjunction f
-
-#check (AlgebraicGeometry.AlgebraicSpace.modulePullbackDerivedPushforwardAdjunction :
-  ∀ {S : Scheme.{u}} {Y X : AlgebraicSpace S} (f : Y ⟶ X),
-    modulePullbackDerived f ⊣ Modules.pushforwardDerived f)

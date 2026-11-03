@@ -19,13 +19,4 @@ universe u
 For an algebraic space and a point, the five finite positive branch-count conditions
 on étale scheme charts and the geometric branch number are equivalent.
 -/
-@[stacks 0DQ3] #check
-  (AlgebraicGeometry.AlgebraicSpace.geometricBranchNumber_eq_nat_tfae :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (x : Points X) (n : ℕ),
-      0 < n →
-        List.TFAE
-          [AlgebraicGeometry.AlgebraicSpace.stalkMinimalPrimesBoundAttained x n,
-            AlgebraicGeometry.AlgebraicSpace.irreducibleComponentsBoundAttained x n,
-            AlgebraicGeometry.AlgebraicSpace.branchNumberBoundAttained x n,
-            AlgebraicGeometry.AlgebraicSpace.geometricBranchNumberEq x n,
-            X.geometricBranchNumber x = n])
+

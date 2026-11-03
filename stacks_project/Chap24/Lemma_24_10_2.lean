@@ -23,20 +23,14 @@ open CategoryTheory
 
 /- Lemma 24.10.2 (0FRB): extension by zero commutes with relative tensor against an ambient
 bimodule, functorially in both module variables. -/
-@[stacks 0FRB] #check @Adjunction.RelativeTensor.natIso
 
 /- The objectwise component is a specified isomorphism of right modules, not merely a
 proposition asserting that two independently supplied objects are isomorphic. -/
-@[stacks 0FRB "objectwise relative tensor projection formula"]
-#check @Adjunction.RelativeTensor.iso
 
 /- Its forward map is induced from the balanced-tensor coequalizer and the projection-formula
 isomorphism. -/
-#check @Adjunction.RelativeTensor.comparison
 
 /- Its inverse is the adjoint transpose of the map induced by the projection-formula mate. -/
-#check @Adjunction.RelativeTensor.inverse
 
 /- The two sides are exposed as reusable curried bifunctors. -/
-#check @Adjunction.RelativeTensor.sourceFunctor
-#check @Adjunction.RelativeTensor.targetFunctor
+

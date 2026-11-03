@@ -29,12 +29,6 @@ namespace AlgebraicGeometry.RingedSpace.Hom
 namespace ModuleExtension
 
 #check
-  (AlgebraicGeometry.RingedSpace.Hom.ModuleExtension.infinitesimalMap_restrict :
-    ∀ {X X' : RingedSpace.{u}} {i : X ⟶ X'} [IsFirstOrderThickening i]
-      (E : ModuleExtension i),
-      idealModule i ⊗ E.cokernel ⟶ E.kernel)
-
-#check
   (AlgebraicGeometry.RingedSpace.Hom.ModuleExtension.CompatibleMap :
     ∀ {X X' : RingedSpace.{u}} {i : X ⟶ X'} [IsFirstOrderThickening i]
       (E E' : ModuleExtension i)

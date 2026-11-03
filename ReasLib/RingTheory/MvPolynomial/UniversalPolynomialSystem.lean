@@ -20,17 +20,9 @@ abbrev MultiIndex (n d : ℕ) :=
 
 namespace MultiIndex
 
-/-- The total-degree bound carried by a bounded multi-index. -/
-theorem sum_le {n d : ℕ} (e : MultiIndex n d) :
-    (∑ i, (e.1 i : ℕ)) ≤ d := sorry
-
 /-- The finitely supported exponent vector underlying a bounded multi-index. -/
 def toFinsupp {n d : ℕ} (e : MultiIndex n d) : Fin n →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun i ↦ e.1 i
-
-/-- Evaluation of the exponent vector underlying a bounded multi-index. -/
-theorem toFinsupp_apply {n d : ℕ} (e : MultiIndex n d) (i : Fin n) :
-    toFinsupp e i = e.1 i := sorry
 
 end MultiIndex
 

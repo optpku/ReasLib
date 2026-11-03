@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.106.5: a regular element in the maximal ideal lifts freeness from the
 principal quotient of a finite module over a Noetherian local ring. -/
-@[stacks 00NS]
-#check @Module.Free.LocalRing.of_regular_quotient
+

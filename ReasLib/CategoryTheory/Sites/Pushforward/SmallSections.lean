@@ -42,38 +42,4 @@ theorem pointwiseRightKanExtension_isSheaf
   exact ⟨RanIsSheafOfIsCocontinuous.isLimitMultifork F.property
     (pointwiseRightKanExtensionIsPointwiseRightKanExtension G.op F.obj) S⟩
 
-/-- Type-valued sheaf direct image with a size condition only on genuine sheaf sections. -/
-def sheafPushforwardOfSmallSections
-    (G : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-    [G.IsCocontinuous J K]
-    [∀ F : Sheaf J (Type w), ∀ Y : Dᵒᵖ,
-      Small.{w} (StructuredArrow.proj Y G.op ⋙ F.obj).sections] :
-    Sheaf J (Type w) ⥤ Sheaf K (Type w) where
-  obj F := ⟨pointwiseRightKanExtension G.op F.obj,
-    pointwiseRightKanExtension_isSheaf G J K F⟩
-  map {F F'} η := ObjectProperty.homMk
-    ((pointwiseRightKanExtension G.op F'.obj).liftOfIsRightKanExtension
-      (pointwiseRightKanExtensionCounit G.op F'.obj)
-      (pointwiseRightKanExtension G.op F.obj)
-      (pointwiseRightKanExtensionCounit G.op F.obj ≫ η.hom))
-  map_id := sorry
-  map_comp := sorry
-
-/-- Ring-valued sheaf direct image uses the actual native compatible-section ring limits. -/
-def sheafPushforwardRingOfSmallSections
-    (G : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-    [G.IsCocontinuous J K]
-    [∀ F : Sheaf J RingCat.{w}, ∀ Y : Dᵒᵖ,
-      Small.{w} ((StructuredArrow.proj Y G.op ⋙ F.obj) ⋙ forget RingCat.{w}).sections] :
-    Sheaf J RingCat.{w} ⥤ Sheaf K RingCat.{w} where
-  obj F := ⟨pointwiseRightKanExtension G.op F.obj,
-    pointwiseRightKanExtension_isSheaf G J K F⟩
-  map {F F'} η := ObjectProperty.homMk
-    ((pointwiseRightKanExtension G.op F'.obj).liftOfIsRightKanExtension
-      (pointwiseRightKanExtensionCounit G.op F'.obj)
-      (pointwiseRightKanExtension G.op F.obj)
-      (pointwiseRightKanExtensionCounit G.op F.obj ≫ η.hom))
-  map_id := sorry
-  map_comp := sorry
-
 end CategoryTheory.Functor

@@ -36,11 +36,6 @@ namespace CommRingCat
 abbrev finiteTypeQuasiFinite : MorphismProperty CommRingCat.{u} :=
   RingHom.toMorphismProperty RingHom.FiniteType.QuasiFinite
 
-/-- Finite-type quasi-finite morphisms of commutative rings are invariant
-under isomorphisms. -/
-instance finiteTypeQuasiFinite_respectsIso :
-    CommRingCat.finiteTypeQuasiFinite.RespectsIso := sorry
-
 end CommRingCat
 
 namespace RingHom.FiniteType
@@ -70,20 +65,6 @@ section
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A]
 
-/-- An arbitrary-size finite-type ind-quasi-finite presentation induces the
-canonical endpoint-universe predicate. -/
-theorem ofRaw (f : R →+* A) (h : RingHom.FiniteType.IndQuasiFinite.Raw.{u, v, w} f) :
-    RingHom.FiniteType.IndQuasiFinite f := sorry
-
-/-- A finite-type quasi-finite ring map is finite-type ind-quasi-finite. -/
-theorem ofQuasiFinite (f : R →+* A) (hf : RingHom.FiniteType.QuasiFinite f) :
-    RingHom.FiniteType.IndQuasiFinite f := sorry
-
-/-- Forgetting the finite-type condition on every stage gives Mathlib's core
-ind-quasi-finite predicate. -/
-theorem toIndQuasiFinite (f : R →+* A) (h : RingHom.FiniteType.IndQuasiFinite f) :
-    RingHom.IndQuasiFinite f := sorry
-
 end
 
 end IndQuasiFinite
@@ -94,11 +75,6 @@ section
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A]
 
-/-- A finite-type quasi-finite ring map has an arbitrary-size finite-type
-ind-quasi-finite presentation. -/
-theorem ofQuasiFinite (f : R →+* A) (hf : RingHom.FiniteType.QuasiFinite f) :
-    RingHom.FiniteType.IndQuasiFinite.Raw f := sorry
-
 end
 
 end IndQuasiFinite.Raw
@@ -108,20 +84,6 @@ namespace IndQuasiFinite.Raw
 section
 
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
-
-/-- The unlifted categorical finite-type ind-quasi-finite condition on an
-algebra map is equivalent to the representation-level ring-map predicate. -/
-theorem algebraMap_iff :
-    ind.{v, u, u + 1} CommRingCat.finiteTypeQuasiFinite
-        (CommRingCat.ofHom (algebraMap R A)) ↔
-      RingHom.FiniteType.IndQuasiFinite.Raw.{u, u, v} (algebraMap R A) := sorry
-
-/-- An unlifted categorical finite-type ind-quasi-finite presentation of an
-algebra map induces the arbitrary-size ring-map presentation. -/
-theorem of_ind
-    (h : ind.{v, u, u + 1} CommRingCat.finiteTypeQuasiFinite
-      (CommRingCat.ofHom (algebraMap R A))) :
-    RingHom.FiniteType.IndQuasiFinite.Raw.{u, u, v} (algebraMap R A) := sorry
 
 end
 

@@ -22,7 +22,4 @@ recovers the sequential-system clause.
 @[expose] public section
 
 /- Lemma 15.59.8 (06Y3): filtered colimits, including sequential colimits, preserve K-flatness. -/
-@[stacks 06Y3 "filtered colimits of K-flat complexes are K-flat"]
-#check @CochainComplex.isKFlat_colimit_of_isFiltered
 
-#check @CochainComplex.IsKFlat.colimit_of_isFiltered

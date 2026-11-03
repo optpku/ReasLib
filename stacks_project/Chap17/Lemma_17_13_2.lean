@@ -15,8 +15,6 @@ open AlgebraicGeometry
 
 /- Lemma 17.13.2 (01C3): the pushforward of a quasicoherent module sheaf along a closed
 immersion is locally a cokernel of a morphism between quasicoherent module sheaves. -/
-@[stacks 01C3]
-#check @RingedSpace.IsClosedImmersion.pushforward_mem_localCokernels
 
 /- The reusable target is an isomorphism-invariant `ObjectProperty`, not a chapter-specific
 standalone proposition. -/

@@ -35,11 +35,4 @@ noncomputable def latticeDistance (M M' : Submodule R V) : ℤ :=
   ((Module.length R (M ⧸ (M ⊓ M').submoduleOf M)).toNat : ℤ) -
     ((Module.length R (M' ⧸ (M ⊓ M').submoduleOf M')).toNat : ℤ)
 
-/-- The defining quotient-length formula for `Submodule.latticeDistance`. -/
-@[stacks 02MG "defining formula"]
-theorem latticeDistance_def (M M' : Submodule R V) :
-    latticeDistance M M' =
-      ((Module.length R (M ⧸ (M ⊓ M').submoduleOf M)).toNat : ℤ) -
-        ((Module.length R (M' ⧸ (M ⊓ M').submoduleOf M')).toNat : ℤ) := sorry
-
 end Submodule

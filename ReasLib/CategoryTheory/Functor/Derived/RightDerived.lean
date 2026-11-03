@@ -37,17 +37,6 @@ variable {𝒜 : Type u₁} {ℬ : Type u₂}
   [Abelian 𝒜] [Abelian ℬ]
   (F : 𝒜 ⥤ ℬ) [F.Additive] [HasInjectiveResolutions 𝒜]
 
-/-- Stacks 05TD: the zero-th ordinary right derived functor is left exact. -/
-@[stacks 05TD]
-theorem rightDerivedZero_preservesFiniteLimits :
-    PreservesFiniteLimits (F.rightDerived 0) := sorry
-
-/-- Stacks 05TD: the ordinary degree-zero comparison is invertible exactly
-when the original additive functor is left exact. -/
-@[stacks 05TD]
-theorem isIso_toRightDerivedZero_iff_preservesFiniteLimits :
-    IsIso F.toRightDerivedZero ↔ PreservesFiniteLimits F := sorry
-
 end Functor
 
 end CategoryTheory

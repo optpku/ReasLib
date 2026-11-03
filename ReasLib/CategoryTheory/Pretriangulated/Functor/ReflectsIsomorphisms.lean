@@ -32,10 +32,4 @@ variable [∀ n : ℤ, (shiftFunctor C n).Additive]
 variable [∀ n : ℤ, (shiftFunctor D n).Additive]
 variable [Pretriangulated C] [Pretriangulated D]
 
-/-- An exact shift-compatible functor reflects zero objects if and only if it reflects
-isomorphisms. -/
-theorem reflectsZero_iff_reflectsIsomorphisms (F : C ⥤ D)
-    [F.CommShift ℤ] [F.IsTriangulated] :
-    (∀ X : C, IsZero (F.obj X) ↔ IsZero X) ↔ F.ReflectsIsomorphisms := sorry
-
 end CategoryTheory.Functor

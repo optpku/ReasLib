@@ -22,11 +22,4 @@ namespace Algebra.Smooth
 
 universe u v
 
-/-- A smooth algebra over a reduced commutative ring is reduced. -/
-@[stacks 033B]
-theorem isReduced_of_reduced
-    {R : Type u} {S : Type v}
-    [CommRing R] [CommRing S] [Algebra R S] [Algebra.Smooth R S] [IsReduced R] :
-    IsReduced S := sorry
-
 end Algebra.Smooth

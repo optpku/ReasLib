@@ -25,14 +25,4 @@ noncomputable section
 
 namespace RingedSite.Hom
 
-/-- The direct-image functor on module sheaves attached to a morphism of
-ringed sites. -/
-@[stacks 03D6 "(1)"]
-abbrev modulePushforward.{z, uX, vX, uY, vY, w}
-    {X : RingedSite.{uX, vX, w}} {Y : RingedSite.{uY, vY, w}}
-    (f : Hom X Y) :
-    ModuleCat.{z} X ⥤ ModuleCat.{z} Y :=
-  @SheafOfModules.pushforward.{z} _ _ _ _ Y.siteTopology X.siteTopology f.base
-    Y.structureSheaf X.structureSheaf f.base_isContinuous f.structureSheafMap
-
 end RingedSite.Hom

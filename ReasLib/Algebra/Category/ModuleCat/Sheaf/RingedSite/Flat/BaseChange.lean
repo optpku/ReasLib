@@ -37,17 +37,4 @@ variable [HasWeakSheafify J CommRingCat.{u}]
 variable [J.WEqualsLocallyBijective CommRingCat.{u}]
 variable {O O' : Sheaf J CommRingCat.{u}}
 
-/-- Lemma 18.28.16 (0GLY): flat base change is an isomorphism on module sheaves uniformly
-annihilated by a power of an ideal whenever the induced quotient-sheaf map is an isomorphism. -/
-@[stacks 0GLY]
-theorem baseChangeUnit_isIso
-    (alpha : O ⟶ O') (hflat : IsFlatHom alpha)
-    (I : Subobject (unitModule J O))
-    (F : ringedSiteModuleCategory J O)
-    [IsIso (IdealSheaf.TargetQuotient.ringMap alpha I)]
-    (hF : IdealPower.IsAnnihilated I F) :
-    IsIso
-      ((SheafOfModules.pullbackPushforwardAdjunction
-        (ringedSiteStructureMap alpha)).unit.app F) := sorry
-
 end SheafOfModules.RingedSite.IdealPower.IsAnnihilated

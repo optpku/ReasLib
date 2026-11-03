@@ -42,19 +42,6 @@ variable {K : CochainComplex C ℤ}
 variable [∀ X : CochainComplex C ℤ,
   CochainComplex.HasMapBifunctor X K (curriedTensor C)]
 
-/-- Tensoring a quasi-isomorphism on the right by a fixed K-flat complex preserves
-quasi-isomorphisms in an abelian coefficient category.
-
-The abelian hypothesis supplies the kernel/cokernel cone criterion used by the
-Stacks argument; `CategoryWithHomology` alone also permits non-abelian coefficient
-categories where this implication can fail.  The homology interface remains explicit
-because `QuasiIso` is defined from it. -/
-@[stacks 06Y0 "fixed K-flat tensor factor preserves quasi-isomorphisms",
-  stacks 06YP "K-flat tensor invariance"]
-theorem quasiIso_tensorHom_left {L M : CochainComplex C ℤ}
-    (hK : K.IsKFlat) (f : L ⟶ M) [QuasiIso f] :
-    QuasiIso (HomologicalComplex.tensorHom f (𝟙 K)) := sorry
-
 end FixedRight
 
 section VaryingRight
@@ -77,15 +64,6 @@ variable [∀ X : C,
 variable [∀ X : C,
   PreservesColimit (Functor.empty.{0} C) ((curriedTensor C).flip.obj X)]
 variable [HomotopyCategory.KFlat.HasResolutions C]
-
-/-- If K-flat resolutions exist, tensoring an arbitrary complex with a quasi-isomorphism
-between K-flat complexes preserves quasi-isomorphisms. -/
-@[stacks 06YT "quasi-isomorphisms between K-flat complexes"]
-theorem quasiIso_tensorHom_right
-    (F : CochainComplex C ℤ) {P Q : CochainComplex C ℤ}
-    (hP : P.IsKFlat) (hQ : Q.IsKFlat)
-    (f : P ⟶ Q) [QuasiIso f] :
-    QuasiIso (HomologicalComplex.tensorHom (𝟙 F) f) := sorry
 
 end VaryingRight
 end CochainComplex.IsKFlat

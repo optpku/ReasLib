@@ -32,26 +32,11 @@ variable {S₁ : Type uS₁} {S₂ : Type uS₂}
 variable [Category.{vS₁} S₁] [Category.{vS₂} S₂]
 variable {p₁ : S₁ ⥤ C} {p₂ : S₂ ⥤ C} [p₁.IsFibered]
 
-/-- A heterogeneous local equivalence into a stack is a stackification. -/
-@[stacks 02ZN "construct a stackification from the two local conditions"]
-theorem IsLocalEquivalence.isStackification
-    {J : GrothendieckTopology C} {F : CartesianBasedFunctor p₁ p₂}
-    [IsStack.OnSite J p₂] (hF : IsLocalEquivalence J F) :
-    IsStackification J F := sorry
-
 end CartesianBasedFunctor
 
 namespace FiberedCategoryOver.Hom
 
 variable {X Y : FiberedCategoryOver.{u, v, w, vS} C}
-
-/-- The fixed-universe specialization of the heterogeneous local-equivalence criterion for
-stackification. -/
-@[stacks 02ZN "fixed-universe stackification constructor"]
-theorem IsLocalEquivalence.isStackification
-    {J : GrothendieckTopology C} {F : X ⟶ Y}
-    (hF : IsLocalEquivalence J F) [IsStack.OnSite J Y.p] :
-    IsStackification J F := sorry
 
 end FiberedCategoryOver.Hom
 

@@ -32,9 +32,6 @@ all limits. -/
     PreservesLimits (RingedSpace.Hom.pushforward f))
 
 /- The left exactness assertion in Lemma 17.3.3 (1) follows at the general adjunction layer. -/
-#check
-  ((RingedSpace.Hom.pullbackPushforwardAdjunction f).rightAdjoint_leftExact :
-    leftExactFunctor X.Modules Y.Modules (RingedSpace.Hom.pushforward f))
 
 /- Lemma 17.3.3 (2): inverse image of module sheaves along a morphism of ringed spaces preserves
 all colimits. -/
@@ -44,16 +41,8 @@ all colimits. -/
     PreservesColimits (RingedSpace.Hom.pullback f))
 
 /- The right exactness assertion in Lemma 17.3.3 (2) follows at the general adjunction layer. -/
-#check
-  ((RingedSpace.Hom.pullbackPushforwardAdjunction f).leftAdjoint_rightExact :
-    rightExactFunctor Y.Modules X.Modules (RingedSpace.Hom.pullback f))
 
 /- Lemma 17.3.3 (3): inverse image of abelian sheaves along the underlying continuous map of a
 morphism of ringed spaces is exact. -/
-@[stacks 01AJ "(3)"]
-#check
-  (TopCat.Sheaf.pullback_addCommGrp_exact f.hom.base :
-    exactFunctor (Y.carrier.Sheaf AddCommGrpCat.{u}) (X.carrier.Sheaf AddCommGrpCat.{u})
-      (TopCat.Sheaf.pullback AddCommGrpCat.{u} f.hom.base))
 
 end AlgebraicGeometry

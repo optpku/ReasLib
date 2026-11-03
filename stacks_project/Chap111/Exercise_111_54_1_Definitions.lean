@@ -26,11 +26,6 @@ variable {K : Type u} [Field K] (A B : LocalSubring K)
 `A` dominates `B` means `B ≤ A`: `B` is contained in `A` and the maximal ideal of
 `A` contracts to the maximal ideal of `B`. The companion checks below give the
 other four definitions requested in the exercise. -/
-@[stacks 06A0]
-#check (LocalSubring.le_iff_maximalIdeal_comap B A :
-  B ≤ A ↔ ∃ h : B.toSubring ≤ A.toSubring,
-    (IsLocalRing.maximalIdeal A.toSubring).comap (Subring.inclusion h) =
-      IsLocalRing.maximalIdeal B.toSubring)
 
 /- Equivalently, the inclusion of `B` into `A` is a local ring homomorphism. -/
 #check (LocalSubring.le_def :

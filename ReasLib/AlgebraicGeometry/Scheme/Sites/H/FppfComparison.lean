@@ -31,19 +31,6 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.H
 
-/-- Every big fppf covering sieve over `S` is a covering sieve for the big h topology. -/
-theorem fppf_le (S : Scheme.{u}) :
-    Scheme.fppfTopology.over S ≤ (Scheme.hPrecoverage.toGrothendieck).over S :=
-  sorry
-
-/-- The h-to-fppf direct image admits its canonical unbounded right-derived functor. -/
-instance hasRightDerivedPushforward (S : Scheme.{u}) :
-    Functor.HasRightDerivedFunctor
-      (Functor.Homotopy.toDerived
-        (Absolute.pushforward (fppf_le S)))
-      (Absolute.qis ((Scheme.hPrecoverage.toGrothendieck).over S)) :=
-  sorry
-
 end AlgebraicGeometry.Scheme.H
 
 end

@@ -32,11 +32,7 @@ variable {R : Type u} [CommRing R]
 variable (K L : CochainComplex (ModuleCat R) ℤ)
 
 /- Lemma 15.72.5: the canonical map `K ⟶ (L ⟶[Cpx] (K ⊗ L))`. -/
-@[stacks 0A62 "tensor/internal-Hom unit for module cochain complexes"]
-#check Module.tensorUnit (R := R) K L
 
-#check @Module.tensorUnit_natural_left
-#check @Module.tensorUnit_natural_right
 #check @tensorInternalHomUnit
 #check @tensorInternalHomUnit_spec
 #check @tensorInternalHomUnit_natural_left

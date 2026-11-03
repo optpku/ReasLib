@@ -40,40 +40,4 @@ noncomputable def forgetIso {T : A ⥤+ B} (E : Extension T) :
   Functor.Cochain.Plus.compIso E.forgetIso ≪≫
     (Functor.Cochain.Plus.compIso (Iso.refl (forget A ⋙ T.obj))).symm
 
-/-- The forward component of the bounded-below cochain forgetful comparison. -/
-@[simp, stacks 05U1 "bounded-below cochain forgetful comparison computation"]
-theorem forgetIso_hom_app {T : A ⥤+ B} (E : Extension T)
-    (K : CochainComplex.Plus (category A)) :
-    (forgetIso E).hom.app K =
-      (Functor.Cochain.Plus.compIso E.forgetIso).hom.app K ≫
-        (Functor.Cochain.Plus.compIso (Iso.refl (forget A ⋙ T.obj))).inv.app K := sorry
-
-/-- The inverse component of the bounded-below cochain forgetful comparison. -/
-@[simp, stacks 05U1 "bounded-below cochain forgetful comparison computation"]
-theorem forgetIso_inv_app {T : A ⥤+ B} (E : Extension T)
-    (K : CochainComplex.Plus (category A)) :
-    (forgetIso E).inv.app K =
-      (Functor.Cochain.Plus.compIso (Iso.refl (forget A ⋙ T.obj))).hom.app K ≫
-        (Functor.Cochain.Plus.compIso E.forgetIso).inv.app K := sorry
-
-/-- Forward naturality of the bounded-below cochain forgetful comparison. -/
-@[reassoc (attr := simp), stacks 05U1 "bounded-below cochain forgetful comparison naturality"]
-theorem forgetIso_hom_naturality {T : A ⥤+ B} (E : Extension T)
-    {K L : CochainComplex.Plus (category A)} (f : K ⟶ L) :
-    (E.cochain ⋙
-          (FilteredObject.Finite.Forget.functor B).mapCochainComplexPlus).map f ≫
-        (forgetIso E).hom.app L =
-      (forgetIso E).hom.app K ≫
-        ((forget A).mapCochainComplexPlus ⋙ T.obj.mapCochainComplexPlus).map f := sorry
-
-/-- Inverse naturality of the bounded-below cochain forgetful comparison. -/
-@[reassoc (attr := simp), stacks 05U1 "bounded-below cochain forgetful comparison naturality"]
-theorem forgetIso_inv_naturality {T : A ⥤+ B} (E : Extension T)
-    {K L : CochainComplex.Plus (category A)} (f : K ⟶ L) :
-    ((forget A).mapCochainComplexPlus ⋙ T.obj.mapCochainComplexPlus).map f ≫
-        (forgetIso E).inv.app L =
-      (forgetIso E).inv.app K ≫
-        (E.cochain ⋙
-          (FilteredObject.Finite.Forget.functor B).mapCochainComplexPlus).map f := sorry
-
 end CategoryTheory.FilteredObject.Finite.FilteredInjective.Extension.Cochain

@@ -19,10 +19,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.IsLocallyNoetherian
 
-/-- Local Noetherianity of schemes is local for the smooth precoverage. -/
-instance smoothLocal :
-    ObjectProperty.IsLocal
-      (AlgebraicGeometry.IsLocallyNoetherian : ObjectProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.bigSmoothPrecoverage := sorry
-
 end AlgebraicGeometry.IsLocallyNoetherian

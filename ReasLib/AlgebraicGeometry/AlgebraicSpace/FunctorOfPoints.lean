@@ -193,21 +193,5 @@ theorem isAlgebraicSpace_iff {S : Scheme.{u}} (F : (Over S)ᵒᵖ ⥤ Type u) :
               Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) p :=
   ⟨fun h ↦ ⟨h.isSheaf, h.representableDiagonal, h.atlas⟩, fun ⟨h₁, h₂, h₃⟩ ↦ ⟨h₁, h₂, h₃⟩⟩
 
-/-- A functor of points is an algebraic space if and only if it is an fppf sheaf with
-representable diagonal and admits a scheme atlas `yoneda.obj U ⟶ F` that is representable,
-étale and surjective. -/
-theorem isAlgebraicSpace_iff_etale_surjective {S : Scheme.{u}} (F : (Over S)ᵒᵖ ⥤ Type u) :
-    IsAlgebraicSpace F ↔
-      Presheaf.IsSheaf (Scheme.fppfTopology.over S) F ∧
-        yoneda.relativelyRepresentable (Limits.diag F) ∧
-          ∃ (U : Over S) (p : yoneda.obj U ⟶ F),
-            MorphismProperty.presheaf (MorphismProperty.over (@Etale ⊓ @Surjective)) p := sorry
-
-/-- If two functors on schemes over a base are isomorphic and the second is an algebraic
-space, then the first is an algebraic space. -/
-theorem IsAlgebraicSpace.of_iso {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type u}
-    (e : F ≅ G) [IsAlgebraicSpace G] : IsAlgebraicSpace F :=
-  sorry
-
 end AlgebraicSpace
 end AlgebraicGeometry

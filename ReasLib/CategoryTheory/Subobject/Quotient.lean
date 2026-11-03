@@ -104,11 +104,6 @@ theorem of_iso {X X' Y : C} (e : X ≅ X') :
   rintro ⟨Y₁, Y₂, hY₁Y₂, ⟨i⟩⟩
   exact ⟨Y₁, Y₂, hY₁Y₂, ⟨e ≪≫ i⟩⟩
 
-/-- Transport `IsSubquotient` along an isomorphism of the ambient object. -/
-@[stacks 012Q "subquotients under isomorphic ambient objects"]
-theorem of_iso_right {X Y Y' : C} (e : Y ≅ Y') :
-    IsSubquotient X Y → IsSubquotient X Y' := sorry
-
 end IsSubquotient
 
 /-- Every subobject arrow is the kernel of its quotient projection. -/
@@ -354,19 +349,6 @@ noncomputable def subobjectToSubquotient_isCokernel {A : C} {X Y : Subobject A}
   exact (subobjectToSubquotient_shortExact hXY).gIsCokernel
 
 namespace Subobject.Subquotient
-
-/-- The kernel-subobject representative of `Y / X` is isomorphic to the direct cokernel of the
-inclusion `X ⟶ Y`. -/
-@[stacks 012M "subquotient direct-cokernel comparison"]
-theorem isIsomorphicCokernel {A : C} {X Y : Subobject A} (hXY : X ≤ Y) :
-    IsIsomorphic (subobjectSubquotient hXY) (cokernel (Subobject.ofLE X Y hXY)) := sorry
-
-/-- There is a comparison isomorphism from the kernel-subobject representative of `Y / X` to
-the direct cokernel which carries the canonical quotient map to the cokernel projection. -/
-@[stacks 012M "subquotient comparison projection"]
-theorem exists_isoCokernel {A : C} {X Y : Subobject A} (hXY : X ≤ Y) :
-    ∃ e : subobjectSubquotient hXY ≅ cokernel (Subobject.ofLE X Y hXY),
-      subobjectToSubquotient hXY ≫ e.hom = cokernel.π (Subobject.ofLE X Y hXY) := sorry
 
 end Subobject.Subquotient
 

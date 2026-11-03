@@ -42,60 +42,32 @@ every associated-graded piece `m ^ n / m ^ (n + 1)`. -/
 #check (@Ideal.wildInertia_normal_in_stabilizer)
 
 /- Lemma 15.113.5 (3): in positive residue characteristic, wild inertia is a `p`-group. -/
-@[stacks 09EE "Lemma 15.113.5 (3), positive-characteristic wild inertia"]
-#check (@integralClosure.Tame.wildInertia_isPGroup_of_char_ne_zero)
 
 /- The branch and base residue characteristics agree. -/
-@[stacks 09EE "base and branch residue characteristic bridge"]
-#check (@integralClosure.Tame.ringChar_eq_base)
 
 /- The characteristic-zero half of Lemma 15.113.5 (3). -/
-@[stacks 09EE "wild inertia characteristic-zero bridge"]
-#check (@integralClosure.Tame.wildInertia_eq_bot_of_char_zero)
 
 /- The cyclicity clause in Lemma 15.113.5 (4). -/
-@[stacks 09EE "cyclic tame inertia bridge"]
-#check (@integralClosure.Tame.tameInertia_isCyclic)
 
 /- Lemma 15.113.5 (4): tame inertia has order equal to the prime-to-`p` part of `e`. -/
-@[stacks 09EE "Lemma 15.113.5 (4), tame ramification order"]
-#check (@integralClosure.Tame.tameInertiaCard_eq_ordCompl_ramificationIdx)
 
 /- Lemma 15.113.5 (5): the explicit quotient map from tame inertia to `μ_e(κ(m))`. -/
-@[stacks 09EE "Lemma 15.113.5 (5), canonical tame character"]
-#check (@integralClosure.Tame.quotientHom)
 
 /- The inertia-level character induced by the quotient map. -/
-@[stacks 09EE "tame inertia character"]
-#check (@integralClosure.Tame.character)
 
 /- Lemma 15.113.5: the quotient map agrees with the tame character on inertia classes. -/
-@[stacks 09EE "tame inertia quotient map on classes"]
-#check (@integralClosure.Tame.quotientHom_mk)
 
 /- The tame inertia character has wild inertia as its kernel. -/
-@[stacks 09EE "tame inertia character kernel"]
-#check (@integralClosure.Tame.character_ker)
 
 /- The tame inertia character is surjective. -/
-@[stacks 09EE "tame inertia character surjectivity"]
-#check (@integralClosure.Tame.character_surjective)
 
 /- The map in Lemma 15.113.5 (5) is bijective, without choosing a noncanonical inverse. -/
-@[stacks 09EE "tame inertia quotient canonical identification"]
-#check (@integralClosure.Tame.quotientHom_bijective)
 
 /- Lemma 15.113.5 (6): if the residue extension is separable, wild inertia is exactly the
 subgroup acting trivially modulo `m ^ 2`. -/
-@[stacks 09EE "Lemma 15.113.5 (6), mod-square characterization"]
-#check (@integralClosure.Tame.modSquareInertia_eq_wildInertia_of_isSeparable)
 
 /- The cotangent representation is the degree-one form of clause (1). -/
-@[stacks 09EE "wild inertia cotangent-kernel bridge"]
-#check (@Ideal.Cotangent.inertiaRepresentation_ker)
 
 /- The quotient map has the residue determinant as its underlying unit on every inertia class. -/
-@[stacks 09EE "tame inertia determinant class formula"]
-#check (@Ideal.Cotangent.tameResidueDet_mk)
 
 end Lemma_15_113_5

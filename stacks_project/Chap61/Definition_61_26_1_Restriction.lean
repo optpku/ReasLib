@@ -20,7 +20,5 @@ namespace AlgebraicGeometry.Scheme.ProEt
 variable {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j]
 
 #check (restriction j : U.ProEt ⥤ X.ProEt)
-#check (restriction_isContinuous j :
-  Functor.IsContinuous (restriction j) (topology U) (topology X))
 
 end AlgebraicGeometry.Scheme.ProEt

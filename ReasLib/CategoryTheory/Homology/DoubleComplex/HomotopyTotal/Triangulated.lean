@@ -32,12 +32,4 @@ namespace HomologicalComplex₂.HomotopyTotal
 variable (C : Type u) [Category.{v} C] [Preadditive C] [HasCountableCoproducts C]
   [HasZeroObject C] [HasBinaryBiproducts C]
 
-/-- Direct totalization is an exact functor between homotopy categories. -/
-@[stacks 0G6D "exactness of direct totalization"]
-noncomputable instance directIsTriangulated : (direct C).IsTriangulated := sorry
-
-/-- Flipped totalization is an exact functor between homotopy categories. -/
-@[stacks 0G6D "exactness of flipped totalization"]
-noncomputable instance flippedIsTriangulated : (flipped C).IsTriangulated := sorry
-
 end HomologicalComplex₂.HomotopyTotal

@@ -24,5 +24,3 @@ Jacobi-Zariski exactness map. -/
 /- Lemma 10.134.7 [stacks 065V] (2): canonical recall of surjectivity of the
 connecting map when the outside algebra map is surjective. -/
 
-@[stacks 065V "(2)"]
-#check @Algebra.H1Cotangent.delta_surjective_of_algebraMap_surjective

@@ -31,18 +31,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- For a proper algebraic space over a Noetherian scheme, an invertible module
-that is ample on a fibre represented by a scheme is relatively ample after
-restriction to an open neighbourhood of the corresponding base point. -/
-theorem RelativelyAmple.exists_morphismRestrict_of_isAmple_fiber
-    {Y : Scheme.{u}} [IsNoetherian Y] {X : AlgebraicSpace Y}
-    (f : X ⟶ ofOver (Over.mk (𝟙 Y))) [Proper f]
-    (L : X.Modules) [isInvertibleObject L] (y : Y)
-    {T : Over Y} (e : fiber f y ≅ ofOver T)
-    [Scheme.Modules.IsAmple (moduleOnScheme f y e L)] :
-    ∃ V : Y.Opens, y ∈ V ∧
-      RelativelyAmple (morphismRestrict f V)
-        (Modules.restrictToBasePreimage f L V) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

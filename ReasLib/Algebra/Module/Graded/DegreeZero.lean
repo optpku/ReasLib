@@ -71,11 +71,4 @@ def zeroPieceModule (𝒜 : ι → σ) [GradedRing 𝒜]
     change (0 : S) • (x : M) = 0
     exact zero_smul S (x : M)
 
-/-- Coercing the degree-zero action on a piece recovers the ambient scalar action. -/
-@[simp, stacks 052N "degree-zero graded piece scalar formula"]
-theorem coe_zeroPieceModule_smul (𝒜 : ι → σ) [GradedRing 𝒜]
-    (ℳ : κ → τ) [SetLike.GradedSMul 𝒜 ℳ]
-    (j : κ) (a : 𝒜 0) (x : ℳ j) :
-    ((a • x : ℳ j) : M) = ((a : S) • (x : M) : M) := sorry
-
 end GradedModule

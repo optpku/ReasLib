@@ -30,14 +30,4 @@ namespace KaehlerDifferential.Frobenius
 variable {k : Type u} {K : Type v} [Field k] [Field K] [Algebra k K]
 variable {p n : ℕ} [Fact p.Prime] [CharP k p] [Algebra (ZMod p) k]
 
-/-- Lemma 10.158.3: adjoining chosen `p`-th roots of elements with linearly independent absolute
-differentials gives an extension of relative degree `p ^ n`. -/
-@[stacks 07DZ "degree of an independent p-th-root extension"]
-theorem relfinrank_adjoin_pthRoots_eq_pow
-    (a : Fin n → k) (roots : Fin n → K)
-    (hroots : ∀ i, roots i ^ p = algebraMap k K (a i))
-    (hd : LinearIndependent k (fun i ↦ KaehlerDifferential.D (ZMod p) k (a i))) :
-    (⊥ : IntermediateField k K).relfinrank (IntermediateField.adjoin k (Set.range roots)) =
-      p ^ n := sorry
-
 end KaehlerDifferential.Frobenius

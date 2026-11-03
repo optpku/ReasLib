@@ -24,10 +24,4 @@ namespace CategoryTheory.Functor
 variable {A : Type uA} {B : Type uB} {C : Type uC}
 variable [Category.{vA} A] [Category.{vB} B] [Category.{vC} C]
 
-/-- A composite of discrete fibrations is a discrete fibration. -/
-instance IsDiscreteFibration.comp
-    (F : A ⥤ B) (G : B ⥤ C)
-    [F.IsDiscreteFibration] [G.IsDiscreteFibration] :
-    (F ⋙ G).IsDiscreteFibration := sorry
-
 end CategoryTheory.Functor

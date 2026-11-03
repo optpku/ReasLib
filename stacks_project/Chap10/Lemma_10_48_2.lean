@@ -24,5 +24,4 @@ applications.
 
 /- Lemma 10.48.2 (Tag 037S): a `k`-algebra is geometrically connected if and only if
 `Spec (R ⊗[k] K)` is connected for every finite separable field extension `K / k`. -/
-@[stacks 037S "finite-separable criterion"]
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyConnected.Spectrum.iff_finiteSeparable
+

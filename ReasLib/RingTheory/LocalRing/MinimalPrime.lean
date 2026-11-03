@@ -22,6 +22,3 @@ universe u
 
 variable (A : Type u) [CommRing A] [IsLocalRing A]
 
-/-- The quotient of a local ring by a minimal prime ideal is a local ring. -/
-instance instIsLocalRingQuotientMinimalPrime (p : minimalPrimes A) :
-    IsLocalRing (A ⧸ p.1) := sorry

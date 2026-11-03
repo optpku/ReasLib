@@ -21,11 +21,4 @@ universe u
 where the transition maps are surjective with locally nilpotent kernels. A locally finite
 type monomorphism `f : T ⟶ Spec A_lim.cone.pt` is an isomorphism if every finite-stage
 spectrum factors through `f`. -/
-@[stacks 0CTJ] #check
-  (AlgebraicGeometry.Scheme.Limit.isIso_of_stageSpectrum_factorizations :
-    ∀ (A : SequentialInverseSystem CommRingCat.{u}) (A_lim : LimitCone A)
-      (h_surjective : A.Surjective) (h_kernel : A.KernelLocallyNilpotent)
-      (T : Scheme.{u}) (f : T ⟶ Spec A_lim.cone.pt) [Mono f] [LocallyOfFiniteType f]
-      (h_factor : ∀ n, ∃ g : Spec (A.obj (Opposite.op n)) ⟶ T,
-        g ≫ f = Spec.map (A_lim.cone.stageMap n)),
-      IsIso f)
+

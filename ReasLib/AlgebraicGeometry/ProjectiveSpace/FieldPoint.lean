@@ -82,11 +82,6 @@ theorem homOf_isOver {R k : Type u} [CommRing R] [Field k] {n : ℕ} (φ : R →
   rw [h, Spec.map_comp, ← Category.assoc,
     toSpecΓ_SpecMap_ΓSpecIso_inv, Category.id_comp]
 
-/-- Scaling a nonzero tuple by a unit of `k` does not change the associated morphism. -/
-theorem homOf_smul {R k : Type u} [CommRing R] [Field k] {n : ℕ} (φ : R →+* k)
-    {v : Fin (n + 1) → k} (hv : v ≠ 0) (t : kˣ) :
-    homOf φ ((smul_ne_zero_iff_ne t).mpr hv) = homOf φ hv := sorry
-
 /-- The slice morphism `Spec k ⟶ P^n_R` over `Spec R` attached to a class in
 `ℙ k (Fin (n + 1) → k)`. -/
 def homMk {R k : Type u} [CommRing R] [Field k] (φ : R →+* k) (n : ℕ)
@@ -94,16 +89,6 @@ def homMk {R k : Type u} [CommRing R] [Field k] (φ : R →+* k) (n : ℕ)
     Over.mk (Spec.map (CommRingCat.ofHom φ)) ⟶ schemeOver R n :=
   Over.homMk (homOf φ (Projectivization.rep_nonzero x))
     (homOf_isOver φ (Projectivization.rep_nonzero x))
-
-/-- On a standard representative, `homMk` recovers the tuple-level constructor. -/
-theorem homMk_mk {R k : Type u} [CommRing R] [Field k] (φ : R →+* k) (n : ℕ)
-    {v : Fin (n + 1) → k} (hv : v ≠ 0) :
-    homMk φ n (Projectivization.mk k v hv) =
-      Over.homMk (homOf φ hv) (homOf_isOver φ hv) := by
-  obtain ⟨t, ht⟩ := Projectivization.exists_smul_eq_mk_rep k v hv
-  apply Over.OverMorphism.ext
-  change homOf φ (Projectivization.rep_nonzero (Projectivization.mk k v hv)) = homOf φ hv
-  simpa only [ht] using homOf_smul φ hv t
 
 /-- The underlying scheme morphism of `homMk` is the tuple-level map of a representative. -/
 theorem homMk_left {R k : Type u} [CommRing R] [Field k] (φ : R →+* k) (n : ℕ)
@@ -121,16 +106,5 @@ theorem fieldPoint_toSpec {k : Type u} [Field k] (n : ℕ)
     fieldPoint n x ≫ toSpec k n = 𝟙 (Spec (CommRingCat.of k)) := by
   change homOf (RingHom.id k) (Projectivization.rep_nonzero x) ≫ toSpec k n = _
   simpa using homOf_isOver (RingHom.id k) (Projectivization.rep_nonzero x)
-
-/-- On a standard representative, `fieldPoint` recovers the identity-base tuple morphism. -/
-theorem fieldPoint_mk {k : Type u} [Field k] (n : ℕ) {v : Fin (n + 1) → k}
-    (hv : v ≠ 0) :
-    fieldPoint n (Projectivization.mk k v hv) = homOf (RingHom.id k) hv := by
-  exact congrArg (fun f ↦ f.left) (homMk_mk (RingHom.id k) n hv)
-
-/-- Nonzero homogeneous coordinate tuples modulo unit scaling classify the morphisms
-`Spec k ⟶ P^n_R` over `Spec R`. -/
-theorem homMk_bijective {R k : Type u} [CommRing R] [Field k] (φ : R →+* k) (n : ℕ) :
-    Function.Bijective (homMk φ n) := sorry
 
 end AlgebraicGeometry.ProjectiveSpace

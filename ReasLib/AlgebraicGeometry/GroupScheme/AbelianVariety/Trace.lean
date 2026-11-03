@@ -46,35 +46,4 @@ instance instModule_rationalTorsion (ℓ : ℕ) [NeZero ℓ] :
       (AddSubgroup.torsionBy (SchemeOverField.rationalPoints A) (ℓ : ℤ)) :=
   AddSubgroup.torsionBy.zmodModule
 
-/-- The linear action induced on rational `ℓ`-torsion by an abelian-variety endomorphism. -/
-def rationalTorsionMap (f : A ⟶ A) [IsMonHom f] (ℓ : ℕ) [NeZero ℓ] :
-    Module.End (ZMod ℓ)
-      (AddSubgroup.torsionBy (SchemeOverField.rationalPoints A) (ℓ : ℤ)) :=
-  AddMonoidHom.toZModLinearMap ℓ
-    ((rationalPointsMap f).torsionByMap (ℓ : ℤ))
-
-/-- On rational points, the torsion action is induced by postcomposition. -/
-theorem rationalTorsionMap_apply (f : A ⟶ A) [IsMonHom f] (ℓ : ℕ) [NeZero ℓ]
-    (p : AddSubgroup.torsionBy (SchemeOverField.rationalPoints A) (ℓ : ℤ)) :
-    (rationalTorsionMap f ℓ p).val = rationalPointsMap f p.val := sorry
-
-/-- The integer trace characterized by all invertible modular torsion traces. -/
-def endomorphismTrace (f : A ⟶ A) [IsMonHom f] [IsAlgClosed k] : ℤ :=
-  Classical.epsilon fun t : ℤ ↦
-    ∀ (ℓ : ℕ) [NeZero ℓ], IsUnit (ℓ : k) →
-      LinearMap.trace (ZMod ℓ) _
-          (rationalTorsionMap f ℓ) = (t : ZMod ℓ)
-
-/-- The integer trace reduces modulo every unit `ℓ` in the field. -/
-theorem endomorphismTrace_spec (f : A ⟶ A) [IsMonHom f] [IsAlgClosed k]
-    (ℓ : ℕ) [NeZero ℓ] (hℓ : IsUnit (ℓ : k)) :
-    LinearMap.trace (ZMod ℓ) _ (rationalTorsionMap f ℓ) =
-      (endomorphismTrace f : ZMod ℓ) := sorry
-
-/-- An integer with all modular torsion traces equals the integer trace. -/
-theorem endomorphismTrace_unique (f : A ⟶ A) [IsMonHom f] [IsAlgClosed k] (t : ℤ)
-    (ht : ∀ (ℓ : ℕ) [NeZero ℓ], IsUnit (ℓ : k) →
-      LinearMap.trace (ZMod ℓ) _ (rationalTorsionMap f ℓ) = (t : ZMod ℓ)) :
-    t = endomorphismTrace f := sorry
-
 end AlgebraicGeometry.AbelianVariety

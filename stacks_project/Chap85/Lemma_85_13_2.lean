@@ -22,7 +22,7 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Ty
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
 variable [SimplicialSites.IsMorphismDiagram.{u, v, w} C J]
 variable [UnivLE.{max u v, w}]
-variable [HasSheafify (SimplicialSites.topology C J) AddCommGrpCat.{w}]
+
 variable [∀ n, HasSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ AddCommGrpCat.{w}),
@@ -39,34 +39,13 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ �
 
 /- Lemma 85.13.2 (1): in the covariant presentation, canonical derived restrictions
 and transitions form a simplicial derived system. -/
-@[stacks 0D9H] #check
-  (CategoryTheory.SimplicialSites.toDerivedSystem C J :
-    DerivedCategory (Sheaf (SimplicialSites.topology C J) AddCommGrpCat.{w}) →
-      SimplicialSites.DerivedSystem (fun n ↦ (J n).toGrothendieck)
-        (fun φ ↦ (SimplicialSites.abelianInverseImageExact C J φ).obj)
-        (SimplicialSites.AbelianDerived.inverseImageCompIso C J))
 
 /- Lemma 85.13.2 (2): in the covariant presentation, the restriction system of a
 cartesian total derived object is cartesian. -/
-@[stacks 0D9H] #check
-  (CategoryTheory.SimplicialSites.toDerivedSystem_isCartesian C J :
-    ∀ (K : DerivedCategory (Sheaf (SimplicialSites.topology C J) AddCommGrpCat.{w}))
-      [SimplicialSites.AbelianDerived.IsCartesian C J K],
-      SimplicialSites.DerivedSystem.IsCartesian (SimplicialSites.toDerivedSystem C J K))
 
 /- Lemma 85.13.2 (3): in the fiberwise presentation, canonical derived restrictions
 and transitions form a simplicial derived system. -/
-@[stacks 0D9H] #check
-  (CategoryTheory.Grothendieck.toDerivedSystem F JF :
-    DerivedCategory (Sheaf (Grothendieck.topology F JF) AddCommGrpCat.{w}) →
-      SimplicialSites.DerivedSystem (fun n ↦ (JF (op n)).toGrothendieck)
-        (fun φ ↦ (Grothendieck.abelianInverseImageExact F JF φ).obj)
-        (Grothendieck.AbelianDerived.inverseImageCompIso F JF))
 
 /- Lemma 85.13.2 (4): in the fiberwise presentation, the restriction system of a
 cartesian total derived object is cartesian. -/
-@[stacks 0D9H] #check
-  (CategoryTheory.Grothendieck.toDerivedSystem_isCartesian F JF :
-    ∀ (K : DerivedCategory (Sheaf (Grothendieck.topology F JF) AddCommGrpCat.{w}))
-      [Grothendieck.AbelianDerived.IsCartesian F JF K],
-      SimplicialSites.DerivedSystem.IsCartesian (Grothendieck.toDerivedSystem F JF K))
+

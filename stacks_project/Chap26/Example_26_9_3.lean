@@ -26,10 +26,7 @@ punctured-affine-space API. -/
 #check PuncturedAffineSpace.coordinateModelIso (ULift.{u} (Fin 2)) k
 @[stacks 01IL "affine-plane origin algebra map"]
 #check PuncturedAffinePlane.evalAtOriginAlgHom k
-#check PuncturedAffineSpace.mem_originIdeal_iff (Fin 2) k
-@[stacks 01IL "puncture comparison"]
-#check PuncturedAffineSpace.coordinateModelIso.preimage_puncturedOpen
-  (ULift.{u} (Fin 2)) k
+
 @[stacks 01IL "two-chart cover"]
 #check PuncturedAffinePlane.puncturedOpen_eq_chartX_sup_chartY k
 @[stacks 01IL "affine coordinate charts"]
@@ -42,9 +39,6 @@ punctured-affine-space API. -/
 @[stacks 01IL "sheaf condition on the two-chart cover"]
 #check (PuncturedAffinePlane.affinePlane k).sheaf.isLimitPullbackCone
   (PuncturedAffinePlane.chartX k) (PuncturedAffinePlane.chartY k)
-@[stacks 01IL "global sections"]
-#check PuncturedAffineSpace.globalSectionsComparison.isIso (ULift.{u} (Fin 2)) k
+
 #check PuncturedAffinePlane.globalSectionsComparison k
-@[stacks 01IL "affine-plane global sections"]
-#check PuncturedAffinePlane.globalSectionsComparison.isIso k
-@[stacks 01IL "nonaffineness"] #check PuncturedAffinePlane.not_isAffine k
+

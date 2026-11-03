@@ -36,13 +36,8 @@ come from the inclusions among the indexed opens. -/
 /- Cohomological descent for a specified total-cohomology construction is a reusable property,
 separate from the open-hypercovering existence theorem. -/
 #check @CategoryTheory.SimplicialObject.Augmented.IsCohomologicalDescent
-#check @CategoryTheory.CohomologicalSpectralSequenceNat.AbutsTo
-#check @CategoryTheory.SimplicialObject.Augmented.IsDescentSpectralSequence
-#check @CategoryTheory.SimplicialObject.Augmented.IsDescentSpectralSequence.pageOne
-#check @CategoryTheory.SimplicialObject.Augmented.IsDescentSpectralSequence.abutsTo
 
 /- Remark 25.11.2 (Tag 02N9): the resulting `E₁` spectral sequence is represented by the
 canonical descent predicate; existence is supplied only after the later cohomological-descent
 comparison data are available. -/
-@[stacks 02N9 "E1 spectral sequence interface"]
-#check @SSet.OpenHypercovering.simplicialSpace.descentPredicate
+

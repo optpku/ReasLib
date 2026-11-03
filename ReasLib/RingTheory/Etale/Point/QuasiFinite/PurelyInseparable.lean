@@ -28,16 +28,6 @@ namespace PrimeSpectrum.EtalePoint
 
 namespace QuasiFiniteDecomposition
 
-/-- Stacks 00UL: after a pointed etale extension, a finite-type algebra has a
-quasi-finite product decomposition whose selected residue-field maps are
-purely inseparable. -/
-@[stacks 00UL]
-theorem exists_purelyInseparable
-    {R : Type u} [CommRing R] {S : Type v} [CommRing S] [Algebra R S]
-    [Algebra.FiniteType R S] (p : PrimeSpectrum R) :
-    ∃ D : QuasiFiniteDecomposition.{u, v, u} p (S := S),
-      D.decomposition.HasPurelyInseparableResidueFields := sorry
-
 end QuasiFiniteDecomposition
 
 end PrimeSpectrum.EtalePoint

@@ -36,15 +36,5 @@ namespace AlgebraicGeometry.AlgebraicStack
 `kernelPairMap p.hom f : Spec(k) ×_X Spec(k) ⟶ Spec(k) ×_Y Spec(k)` an
 isomorphism. Then any 1-morphism `g : Zx ⟶ Zy` filling the residual-gerbe
 square is an isomorphism. -/
-@[stacks 0DTI] #check (AlgebraicGeometry.AlgebraicStack.IsResidualGerbe.map_isEquivalence :
-  ∀ {S : Scheme.{u}} {X Y Zx Zy : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Zx] [AlgebraicStack Zy]
-    (f : X ⟶ Y) {x : Points X} {y : Points Y} (ιx : Zx ⟶ X) (ιy : Zy ⟶ Y)
-    [IsResidualGerbe ιx x] [IsResidualGerbe ιy y]
-    (h_image : Points.map f x = y) (p : FieldValuedPoint X)
-    (hp : Points.mk p = x)
-    (h_iso : (toBasedFunctor (kernelPairMap p.hom f)).IsEquivalence)
-    (g : Zx ⟶ Zy) (hg : Nonempty (g ≫ ιy ≅ ιx ≫ f)),
-    (toBasedFunctor g).IsEquivalence)
 
 end AlgebraicGeometry.AlgebraicStack

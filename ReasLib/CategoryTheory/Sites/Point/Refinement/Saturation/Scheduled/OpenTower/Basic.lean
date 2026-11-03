@@ -43,48 +43,7 @@ variable {M : Type z} [Preorder M]
 local notation "Ω" => WithBot M
 local notation "Cut" => WithTop Ω
 
-/-- A coherent open tower of scheduled saturation stages over all
-cuts.  Request `m` is realized at every cut strictly after its scheduling
-index. -/
-structure OpenTower
-    (A : Stage.{u, v, q, r, r'} (J := J) S P x y)
-    (request : M → A.target.Request J)
-    extends Stage.Diagram (J := J) A Cut where
-  /-- Every request is realized at each cut strictly after its schedule. -/
-  realizesBefore : ∀ (cut : Cut) (m : M), ((m : Ω) : Cut) < cut →
-    ((toDiagram.fromBase cut).mapRequest (request m)).is_realized
-
 namespace OpenTower
-
-variable {A : Stage.{u, v, q, r, r'} (J := J) S P x y}
-variable {request : M → A.target.Request J}
-
-/-- Add the open-tower realization invariant to a coherent based diagram. -/
-def ofDiagram (D : Stage.Diagram (J := J) A Cut)
-    (hreal : ∀ (cut : Cut) (m : M), ((m : Ω) : Cut) < cut →
-      ((D.fromBase cut).mapRequest (request m)).is_realized) :
-    OpenTower (J := J) A request where
-  toDiagram := D
-  realizesBefore := hreal
-
-/-- A constant tower realizes every scheduled request when its chosen base
-leg already realizes every request. -/
-theorem constant.realizes
-    (B : Stage.{u, v, q, r, r'} (J := J) S P x y) (f : A ⟶ B)
-    (hreal : ∀ m : M, (f.mapRequest (request m)).is_realized) :
-    ∀ (cut : Cut) (m : M), ((m : Ω) : Cut) < cut →
-      (((Stage.Diagram.constant (J := J) (A := A) (κ := Cut) B f).fromBase cut).mapRequest
-        (request m)).is_realized := sorry
-
-/-- The constant open tower induced by one compatible stage that realizes
-every scheduled request. -/
-noncomputable def constant
-    (B : Stage.{u, v, q, r, r'} (J := J) S P x y) (f : A ⟶ B)
-    (hreal : ∀ m : M, (f.mapRequest (request m)).is_realized) :
-    OpenTower (J := J) A request :=
-  ofDiagram (J := J) (A := A) (request := request)
-    (Stage.Diagram.constant (J := J) (A := A) (κ := Cut) B f)
-    (constant.realizes B f hreal)
 
 end OpenTower
 

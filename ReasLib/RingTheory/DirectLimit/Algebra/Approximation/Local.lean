@@ -56,53 +56,10 @@ attribute [instance] Local.source Local.sourceMap Local.target Local.map Local.t
 
 namespace Local
 
-/-- The defining locality conditions, grouped into stage, transition, and
-stage-map bundles for source-facing arguments. -/
-@[stacks 00R1 "directed approximation locality"]
-theorem spec (A : Hom f) [A.Local] :
-    (∀ i : A.index,
-        IsLocalRing (A.source i) ∧ IsLocalRing (A.target i)) ∧
-      (∀ {i j : A.index} (h : i ≤ j),
-        IsLocalHom (A.sourceMap i j h) ∧
-          IsLocalHom (A.targetMap i j h)) ∧
-      (∀ i : A.index, IsLocalHom (A.map i)) := sorry
-
-/-- The chosen source colimit equivalence transports the canonical local-ring
-structure on the source direct limit to the limiting source ring. -/
-@[stacks 00R1 "directed approximation locality"]
-theorem sourceColimit (A : Hom f) [A.Local] : IsLocalRing R := sorry
-
-/-- The chosen target colimit equivalence transports the canonical local-ring
-structure on the target direct limit to the limiting target ring. -/
-@[stacks 00R1 "directed approximation locality"]
-theorem targetColimit (A : Hom f) [A.Local] : IsLocalRing S := sorry
-
-/-- The canonical source-stage map to the limiting source ring is local. -/
-@[stacks 00R1 "directed approximation locality"]
-theorem sourceToLimit (A : Hom f) [A.Local] (i : A.index) :
-    IsLocalHom (A.sourceToLimit i) := sorry
-
-/-- The canonical target-stage map to the limiting target ring is local. -/
-@[stacks 00R1 "directed approximation locality"]
-theorem targetToLimit (A : Hom f) [A.Local] (i : A.index) :
-    IsLocalHom (A.targetToLimit i) := sorry
-
-/-- The stage map into the limiting target, obtained by composing the stage
-map with the canonical target-stage map, is local. -/
-@[stacks 00R1 "directed approximation locality"]
-theorem mapToLimit (A : Hom f) [A.Local] (i : A.index) :
-    IsLocalHom (A.mapToLimit i) := sorry
-
-/-- The limiting ring homomorphism represented by a local directed
-approximation is local. -/
-@[stacks 00R1 "directed approximation locality"]
-theorem limitMap (A : Hom f) [A.Local] : IsLocalHom f := sorry
-
 /- The stage-to-limit maps are canonical local homomorphisms determined by the
 approximation and stage, so typeclass search may use them directly.  The
 colimit and limiting-map results above are intentionally left as explicit
 theorems because their conclusions do not retain the approximation parameter. -/
-attribute [instance] Local.sourceToLimit Local.targetToLimit Local.mapToLimit
 
 end Local
 

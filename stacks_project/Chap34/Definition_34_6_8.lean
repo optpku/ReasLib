@@ -28,12 +28,6 @@ infrastructure.  They are recalled directly from their neutral owners.
 #check (AlgebraicGeometry.Scheme.AffineOver :
   AlgebraicGeometry.Scheme.{u} → Type (u + 1))
 
-#check (AlgebraicGeometry.Scheme.Syntomic.StandardAffine.topology :
-  (S : AlgebraicGeometry.Scheme.{u}) →
-    CategoryTheory.GrothendieckTopology S.AffineOver)
-
 /- Definition 34.6.8: the big affine syntomic site over `S` has affine
 `S`-schemes as objects and finite standard syntomic covering families. -/
-@[stacks 03X3] #check
-  (AlgebraicGeometry.Scheme.Syntomic.StandardAffine.pretopology :
-    (S : AlgebraicGeometry.Scheme.{u}) → CategoryTheory.Pretopology S.AffineOver)
+

@@ -29,32 +29,9 @@ variable {C : Type u} [Category.{v} C]
 variable (J : GrothendieckTopology C)
 variable [h_eq : HasEqualizers C] [h_pb : HasPullbacks C]
 include h_eq h_pb
-variable (K : HypercoveringOf.Terminal.{w} J)
+
 variable [HasSheafify J AddCommGrpCat.{max w u v}]
-variable [HasSheafify (overSiteTotalTopology J K.simplicial) AddCommGrpCat.{max w u v}]
+
 variable [HasGlobalSectionsFunctor J AddCommGrpCat.{max w u v}]
-variable [HasGlobalSectionsFunctor (overSiteTotalTopology J K.simplicial)
-    AddCommGrpCat.{max w u v}]
-variable [(RightDerived.Cochain.toDerived
-    (Sheaf.Γ J AddCommGrpCat.{max w u v})).HasRightDerivedFunctor
-    (HomologicalComplex.quasiIso (Sheaf J AddCommGrpCat.{max w u v}) (up ℤ))]
-variable [(RightDerived.Cochain.toDerived
-    (Sheaf.Γ (overSiteTotalTopology J K.simplicial) AddCommGrpCat.{max w u v})).HasRightDerivedFunctor
-    (HomologicalComplex.quasiIso
-      (Sheaf (overSiteTotalTopology J K.simplicial) AddCommGrpCat.{max w u v}) (up ℤ))]
-variable [∀ P : (Grothendieck (overSiteDiagram K.simplicial))ᵒᵖ ⥤ AddCommGrpCat.{max w u v},
-    (totalForget K.simplicial).op.HasPointwiseRightKanExtension P]
-
-#check (CategoryTheory.SemiRepresentableFamily.rGammaDirectImageIso J K :
-    directImageDerived J K ⋙
-      RightDerived.Cochain.functor (Sheaf.Γ J AddCommGrpCat.{max w u v}) ≅
-    RightDerived.Cochain.functor
-      (Sheaf.Γ (overSiteTotalTopology J K.simplicial) AddCommGrpCat.{max w u v}))
-
-#check (CategoryTheory.SemiRepresentableFamily.rGammaInverseImageComparison J K :
-    RightDerived.Cochain.functor (Sheaf.Γ J AddCommGrpCat.{max w u v}) ⟶
-      inverseImageDerived J K ⋙
-        RightDerived.Cochain.functor
-          (Sheaf.Γ (overSiteTotalTopology J K.simplicial) AddCommGrpCat.{max w u v}))
 
 end CategoryTheory.SemiRepresentableFamily

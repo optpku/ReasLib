@@ -28,18 +28,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.FppfEtale
 
-/-- For a finite morphism of algebraic spaces, the canonical derived base-change map
-from the inverse image of small-étale derived direct image to big-fppf derived
-direct image of the inverse image is an isomorphism for every bounded-below
-complex of abelian small-étale sheaves. -/
-theorem finite_derivedPushforward {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [IsFinite f]
-    (K : DerivedCategory.Plus (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})) :
-    IsIso (derivedBaseChangeApp f K) := sorry
-
-
-attribute [instance] finite_derivedPushforward
-
 end AlgebraicGeometry.AlgebraicSpace.FppfEtale
 
 end

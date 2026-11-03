@@ -30,26 +30,9 @@ namespace PerfectClosure
 
 universe w
 
-/-- A perfect purely inseparable field extension is uniquely `k`-isomorphic to the relative
-perfect closure inside `AlgebraicClosure k`. -/
-@[stacks 046W]
-theorem existsUnique_algEquiv
-    {k : Type u} [Field k]
-    (k' : Type w) [Field k'] [Algebra k k'] [PerfectField k']
-    [IsPurelyInseparable k k'] :
-    ∃ e : perfectClosure k (AlgebraicClosure k) ≃ₐ[k] k', ∀ e', e' = e := sorry
-
 end PerfectClosure
 
 namespace PurelyInseparable
-
-/-- A purely inseparable extension of `k` admits a `k`-algebra homomorphism into the relative
-perfect closure of `k` inside `AlgebraicClosure k`. -/
-@[stacks 030V]
-theorem existsAlgHom_to_perfectClosure
-    {k : Type u} [Field k]
-    (K : Type v) [Field K] [Algebra k K] [IsPurelyInseparable k K] :
-    Nonempty (K →ₐ[k] perfectClosure k (AlgebraicClosure k)) := sorry
 
 end PurelyInseparable
 

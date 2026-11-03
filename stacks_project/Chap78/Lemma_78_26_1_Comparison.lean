@@ -30,11 +30,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicSpace GroupoidAlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.preInertiaComparison :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B),
-    CartesianBasedFunctor (FiberedCategoryOver.Groupoids.inertia (preQuotient G)).p
-      (preQuotient (inertiaPresentation G)).p)
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.inertia_preQuotient :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B),
-    (preInertiaComparison G).toBasedFunctor.IsEquivalence)

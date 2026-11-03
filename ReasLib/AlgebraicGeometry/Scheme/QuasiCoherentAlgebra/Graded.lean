@@ -147,48 +147,7 @@ def IsGradedHom {A B : GradedQcAlgebra S} (f : A.algebra ⟶ B.algebra) : Prop :
         A.underlyingToDegreePiece n ≫ degreeMap S f n) ∧
     (degreeMap S f 0 ≫ B.degreeZeroIso.hom = A.degreeZeroIso.hom)
 
-/-- The complete specification of an explicit nonnegative grading of a quasi-coherent algebra. -/
-theorem spec (A : GradedQcAlgebra S) :
-    (∀ {U V : (Opens S)ᵒᵖ} (f : U ⟶ V),
-      ((A.degreePiece 0).val.map f).hom (A.one U) = A.one V) ∧
-      (∀ {U V : (Opens S)ᵒᵖ} (f : U ⟶ V) (n m : ℕ)
-        (a : (A.degreePiece n).val.obj U) (b : (A.degreePiece m).val.obj U),
-        ((A.degreePiece (n + m)).val.map f).hom (A.mul U n m a b) =
-          A.mul V n m (((A.degreePiece n).val.map f).hom a)
-            (((A.degreePiece m).val.map f).hom b)) ∧
-      (∀ (U : (Opens S)ᵒᵖ) (i j k : ℕ)
-        (a : (A.degreePiece i).val.obj U) (b : (A.degreePiece j).val.obj U)
-        (c : (A.degreePiece k).val.obj U),
-        HEq (A.mul U (i + j) k (A.mul U i j a b) c)
-          (A.mul U i (j + k) a (A.mul U j k b c))) ∧
-      (∀ (U : (Opens S)ᵒᵖ) (n : ℕ) (a : (A.degreePiece n).val.obj U),
-        HEq (A.mul U 0 n (A.one U) a) a) ∧
-      (∀ (U : (Opens S)ᵒᵖ) (n : ℕ) (a : (A.degreePiece n).val.obj U),
-        HEq (A.mul U n 0 a (A.one U)) a) ∧
-      (∃ degreeZeroIso : A.degreePiece 0 ≅ SheafOfModules.unit S.ringCatSheaf,
-        degreeZeroIso = A.degreeZeroIso) ∧
-      (∀ n : ℕ,
-        A.degreePieceToUnderlying n ≫ A.underlyingToDegreePiece n =
-          𝟙 (A.degreePiece n)) ∧
-      (∀ {n m : ℕ}, n ≠ m →
-        A.degreePieceToUnderlying n ≫ A.underlyingToDegreePiece m = 0) ∧
-      (∀ (U : (Opens S)ᵒᵖ)
-        (a : (QcAlgebraUnder.underlyingModule S A.algebra).val.obj U),
-        ∃ s : Finset ℕ,
-          a = Finset.sum s fun n ↦
-            (((A.degreePieceToUnderlying n).val.app U).hom)
-              ((((A.underlyingToDegreePiece n).val.app U).hom) a)) ∧
-      algebraRespectsGradingProp S A ∧ degreeZeroUnitCompatibleProp S A := sorry
-
 namespace IsGradedHom
-
-/-- The identity algebra morphism preserves an explicit grading. -/
-theorem id (A : GradedQcAlgebra S) : IsGradedHom S (𝟙 A.algebra) := sorry
-
-/-- A composite of grading-preserving algebra morphisms preserves the grading. -/
-theorem comp {A B C : GradedQcAlgebra S} {f : A.algebra ⟶ B.algebra}
-    {g : B.algebra ⟶ C.algebra} (hf : IsGradedHom S f) (hg : IsGradedHom S g) :
-    IsGradedHom S (f ≫ g) := sorry
 
 end IsGradedHom
 

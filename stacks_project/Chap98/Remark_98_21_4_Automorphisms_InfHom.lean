@@ -19,10 +19,3 @@ open AlgebraicGeometry.GroupoidsOver
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidsOver.infHomComp :
-  ∀ {S : Scheme.{u}} {X : GroupoidsOver S}
-    {A A' : CommRingCat.{u}} {σA : Spec A ⟶ S} {σA' : Spec A' ⟶ S}
-    {fA : A' ⟶ A} {hfA : Spec.map fA ≫ σA' = σA}
-    {x : X.p.Fiber (Over.mk σA)} (x' x'' : liftCat x fA hfA)
-    (α : infinitesimalAut x') (φ : x' ⟶ x'') (β : infinitesimalAut x''),
-    x' ⟶ x'')

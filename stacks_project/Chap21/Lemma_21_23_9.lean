@@ -21,7 +21,4 @@ open RingedSite.Hom.ModuleDerived.Limit
 
 /- Lemma 21.23.9 (08U3): a uniform basiswise eventual-vanishing bound makes a compatible
 lower-truncation comparison an isomorphism. -/
-@[stacks 08U3]
-#check @Comparison.isIso_of_uniform
 
-#check @Basis.eventual.of_uniform

@@ -34,30 +34,6 @@ class IsNormal {S : Scheme.{u}} (X : AlgebraicSpace S) : Prop where
 
 namespace IsNormal
 
-/-- A normal algebraic space admits a representable étale locally-surjective atlas from a
-normal scheme. -/
-theorem spec {S : Scheme.{u}} (X : AlgebraicSpace S) [IsNormal X] :
-    existsSurjectiveEtale (Scheme.isNormal : ObjectProperty Scheme.{u}) X :=
-  sorry
-
-/-- A representable étale locally-surjective atlas from a normal scheme witnesses that the
-algebraic space is normal. -/
-theorem of {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (h : existsSurjectiveEtale (Scheme.isNormal : ObjectProperty Scheme.{u}) X) :
-    IsNormal X :=
-  sorry
-
-/-- A normal scheme over `S`, viewed as an algebraic space, is normal. -/
-theorem ofOver {S : Scheme.{u}} {T : Over S} (h : Scheme.isNormal T.left) :
-    IsNormal (ofOver T) :=
-  sorry
-
 end IsNormal
-
-/-- An algebraic space is normal if and only if every étale morphism from a scheme to it has
-normal source. -/
-theorem isNormal_iff_forallEtale {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    IsNormal X ↔ forallEtale (Scheme.isNormal : ObjectProperty Scheme.{u}) X :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

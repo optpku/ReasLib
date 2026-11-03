@@ -16,9 +16,4 @@ namespace CategoryTheory.GrothendieckTopology
 
 variable {C : Type u} [Category.{v} C]
 
-/-- One Grothendieck topology is below another exactly when its covering sieves are
-contained in those of the other topology at every object. -/
-theorem le_iff_forall_subset {J₁ J₂ : GrothendieckTopology C} :
-    J₁ ≤ J₂ ↔ ∀ U : C, J₁ U ⊆ J₂ U := sorry
-
 end CategoryTheory.GrothendieckTopology

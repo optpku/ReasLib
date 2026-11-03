@@ -24,11 +24,4 @@ namespace RingHom.Regular
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
-/-- Lemma 15.42.2 (0BFK): a regular ring map with Noetherian normal source and Noetherian
-target has normal target. -/
-@[stacks 0BFK "normality along a regular ring map"]
-theorem isNormalRing {f : R →+* S} (h : f.Regular)
-    [IsNoetherianRing R] [IsNoetherianRing S] [IsNormalRing R] :
-    IsNormalRing S := sorry
-
 end RingHom.Regular

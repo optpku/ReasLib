@@ -34,31 +34,6 @@ universe u
 
 namespace AlgebraicGeometry.RingedSpace.Module.Derived.Sections.Bounded
 
-/-- The bounded-below total right-derived sections functor on an open subset. -/
-@[stacks 0717 "bounded-below derived sections on an open subset"]
-abbrev functor (X : RingedSpace.{u}) (U : Opens X.carrier) :
-    DerivedCategory.Plus X.Modules ⥤
-      DerivedCategory.Plus (ModuleCat (sectionsRingOnOpen X U)) :=
-  Functor.RightDerived.Bounded.functor (moduleSectionsEvaluationFunctor X U)
-
-/-- The canonical localization unit for bounded-below derived sections. -/
-noncomputable abbrev unit (X : RingedSpace.{u}) (U : Opens X.carrier) :
-    (moduleSectionsEvaluationFunctor X U).toBoundedBelowDerived ⟶
-      DerivedCategory.Plus.Qh ⋙ functor X U :=
-  Functor.RightDerived.Bounded.unit (moduleSectionsEvaluationFunctor X U)
-
-/-- Degree-`n` cohomology after bounded-below derived sections. -/
-abbrev cohomologyFunctor (X : RingedSpace.{u}) (U : Opens X.carrier) (n : ℤ) :
-    DerivedCategory.Plus X.Modules ⥤ ModuleCat (sectionsRingOnOpen X U) :=
-  functor X U ⋙
-    DerivedCategory.Plus.homologyFunctor (ModuleCat (sectionsRingOnOpen X U)) n
-
-/-- The degree-`n` cohomology object of bounded-below derived sections. -/
-abbrev cohomology (X : RingedSpace.{u}) (U : Opens X.carrier)
-    (K : DerivedCategory.Plus X.Modules) (n : ℤ) :
-    ModuleCat (sectionsRingOnOpen X U) :=
-  (cohomologyFunctor X U n).obj K
-
 end AlgebraicGeometry.RingedSpace.Module.Derived.Sections.Bounded
 
 end

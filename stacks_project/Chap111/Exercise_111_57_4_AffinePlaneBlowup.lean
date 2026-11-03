@@ -23,10 +23,5 @@ open scoped AlgebraicGeometry
 
 namespace AlgebraicGeometry.AffinePlaneBlowup
 
-#check (AlgebraicGeometry.AffinePlaneBlowup.hom :
-  ∀ (k : Type u) [Field k],
-    AlgebraicGeometry.AffinePlaneBlowup.scheme k ⟶
-      AlgebraicGeometry.AffinePlaneBlowup.affinePlane k)
-
 end AlgebraicGeometry.AffinePlaneBlowup
 

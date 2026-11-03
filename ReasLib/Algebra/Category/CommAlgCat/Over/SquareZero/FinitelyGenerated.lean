@@ -62,58 +62,6 @@ theorem fgOverFunctor_comp_eq :
     fgOverFunctor S R = forget₂ (FGModuleCat.{u} R) (ModuleCat.{u} R) ⋙ overFunctor S R :=
   rfl
 
-/-- The square-zero extension functor on finitely generated modules preserves finite products. -/
-instance fgOverFunctor_preservesFiniteProducts :
-    PreservesFiniteProducts (fgOverFunctor S R) := sorry
-
-/-- The canonical algebra map `R ⟶ R[0]` as a morphism of `S`-algebras over `R`. -/
-def overSelfToFgOverFunctorZero : overSelf S R ⟶ (fgOverFunctor S R).obj 0 :=
-  Over.homMk
-    (CommAlgCat.ofHom
-      (inlAlgHom S R ((forget₂ (FGModuleCat.{u} R) (ModuleCat.{u} R)).obj 0)))
-    sorry
-
-/-- The inverse of `overSelfToFgOverFunctorZero`, as the empty-product comparison
-`R[0] ⟶ R` of `overFunctor` transported along `fgOverFunctor_obj`. -/
-def fgOverFunctorZeroToOverSelf : (fgOverFunctor S R).obj 0 ⟶ overSelf S R :=
-  (eqToIso (fgOverFunctor_obj S R 0)).hom ≫
-    (overFunctor S R).map
-      (terminal.from ((forget₂ (FGModuleCat.{u} R) (ModuleCat.{u} R)).obj 0)) ≫
-    terminalComparison (overFunctor S R) ≫ (terminalIsoIsTerminal Over.mkIdTerminal).hom
-
-/-- `fgOverFunctorZeroToOverSelf` is the transported empty-product comparison. -/
-theorem fgOverFunctorZeroToOverSelf_eq :
-    fgOverFunctorZeroToOverSelf S R =
-      (eqToIso (fgOverFunctor_obj S R 0)).hom ≫
-        (overFunctor S R).map
-          (terminal.from ((forget₂ (FGModuleCat.{u} R) (ModuleCat.{u} R)).obj 0)) ≫
-        terminalComparison (overFunctor S R) ≫
-          (terminalIsoIsTerminal Over.mkIdTerminal).hom :=
-  rfl
-
-/-- The canonical inclusion followed by the zero-extension projection is the identity on `R`. -/
-theorem overSelfToFgOverFunctorZero_comp_inverse :
-    overSelfToFgOverFunctorZero S R ≫ fgOverFunctorZeroToOverSelf S R =
-      𝟙 (overSelf S R) := sorry
-
-/-- The zero-extension projection followed by the canonical inclusion is the identity on `R[0]`. -/
-theorem fgOverFunctorZeroToOverSelf_comp_inverse :
-    fgOverFunctorZeroToOverSelf S R ≫ overSelfToFgOverFunctorZero S R =
-      𝟙 ((fgOverFunctor S R).obj 0) := sorry
-
-/-- The canonical isomorphism `R ≅ R[0]` in `S`-Alg/`R`. -/
-def overSelf_iso_fgOverFunctor_zero : overSelf S R ≅ (fgOverFunctor S R).obj 0 where
-  hom := overSelfToFgOverFunctorZero S R
-  inv := fgOverFunctorZeroToOverSelf S R
-  hom_inv_id := overSelfToFgOverFunctorZero_comp_inverse S R
-  inv_hom_id := fgOverFunctorZeroToOverSelf_comp_inverse S R
-
-/-- The forward map of `overSelf_iso_fgOverFunctor_zero` is the canonical algebra
-map `R ⟶ R[0]`. -/
-theorem overSelf_iso_fgOverFunctor_zero_hom :
-    (overSelf_iso_fgOverFunctor_zero S R).hom = overSelfToFgOverFunctorZero S R :=
-  rfl
-
 end TrivSqZeroExt
 
 namespace CategoryTheory.ObjectProperty
@@ -141,12 +89,6 @@ instance instIs_fgOverFunctor {P : ObjectProperty (Over (CommAlgCat.of S R))}
     P.Is ((fgOverFunctor S R).obj M) :=
   ⟨ContainsFGTrivSqZeroExt.obj_fgOverFunctor M⟩
 
-/-- The identity object `R` satisfies a strictly full property that contains every
-`R[M]`. -/
-instance instIs_overSelf {P : ObjectProperty (Over (CommAlgCat.of S R))}
-    [P.IsClosedUnderIsomorphisms] [P.ContainsFGTrivSqZeroExt] :
-    P.Is (overSelf S R) := sorry
-
 end CategoryTheory.ObjectProperty
 
 namespace TrivSqZeroExt
@@ -155,19 +97,6 @@ open CategoryTheory.ObjectProperty
 
 variable {S R : Type u} [CommRing S] [CommRing R] [Algebra S R]
 variable {P : ObjectProperty (Over (CommAlgCat.of S R))}
-
-/-- The object `R` of a strictly full subcategory of `S`-Alg/`R` containing every
-`R[M]`. -/
-def overSelfObj (P : ObjectProperty (Over (CommAlgCat.of S R)))
-    [P.IsClosedUnderIsomorphisms] [P.ContainsFGTrivSqZeroExt] :
-    P.FullSubcategory where
-  obj := overSelf S R
-  property := P.prop_of_is (overSelf S R)
-
-/-- The underlying object of `overSelfObj` is `R`. -/
-theorem overSelfObj_obj (P : ObjectProperty (Over (CommAlgCat.of S R)))
-    [P.IsClosedUnderIsomorphisms] [P.ContainsFGTrivSqZeroExt] :
-    (overSelfObj P).obj = overSelf S R := rfl
 
 /-- The restriction `Mod^{fg}_R ⥤ C` of `M ↦ R[M]` through a subcategory containing
 every `R[M]`. -/
@@ -183,12 +112,5 @@ theorem fgLift_obj (P : ObjectProperty (Over (CommAlgCat.of S R))) [P.ContainsFG
 /-- Composing `fgLift` with the inclusion of `C` recovers `fgOverFunctor`. -/
 theorem fgLift_comp_ι (P : ObjectProperty (Over (CommAlgCat.of S R))) [P.ContainsFGTrivSqZeroExt] :
     fgLift P ⋙ P.ι = fgOverFunctor S R := rfl
-
-/-- The canonical morphism `R ⟶ R[0]` in a strictly full subcategory containing every
-`R[M]`. -/
-def overSelfObjToFgLiftZero (P : ObjectProperty (Over (CommAlgCat.of S R)))
-    [P.IsClosedUnderIsomorphisms] [P.ContainsFGTrivSqZeroExt] :
-    overSelfObj P ⟶ (fgLift P).obj 0 :=
-  homMk (overSelfToFgOverFunctorZero S R)
 
 end TrivSqZeroExt

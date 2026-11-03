@@ -25,9 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- For a proper morphism of schemes, the target-indexed fibre-dimension function is upper
-semicontinuous. -/
-theorem upperSemicontinuous_fiberDimension {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsProper f] : UpperSemicontinuous f.fiberDimension := sorry
-
 end AlgebraicGeometry.Scheme.Hom

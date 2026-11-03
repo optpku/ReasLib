@@ -22,16 +22,11 @@ shared high-order perturbation API.
 
 /- Lemma 15.126.4, clauses (a)-(b): the same witnesses give a two-element parameter system and
 stability under every sufficiently high-order head perturbation. -/
-@[stacks 0BWV "Lemma 15.126.4, clauses (a)-(b)"]
-#check @IsLocalRing.IsSystemOfParameters.exists_cons_singleton_stable
 
 #check @IsLocalRing.IsSystemOfParameters.StableUnderHeadPerturbation
 
 /- Lemma 15.126.4 (b), parameter clause: every allowed perturbation remains a system of
 parameters. -/
-@[stacks 0BWV "Lemma 15.126.4 (b), parameter clause"]
-#check @IsLocalRing.IsSystemOfParameters.StableUnderHeadPerturbation.isSystemOfParameters
 
 /- Lemma 15.126.4 (b), length clause: the corresponding parameter quotients have equal length. -/
-@[stacks 0BWV "Lemma 15.126.4 (b), length clause"]
-#check @IsLocalRing.IsSystemOfParameters.StableUnderHeadPerturbation.length_eq
+

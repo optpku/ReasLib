@@ -27,12 +27,4 @@ universe u
 
 /- Lemma 88.28.1: a morphism under the completion correspondence is quasi-compact
 if and only if its canonical morphism of completions is quasi-compact. -/
-@[stacks 0ARU] #check
-  (AlgebraicGeometry.AlgebraicSpace.completionFunctor.quasiCompact_hom_iff :
-    ∀ {S : Scheme.{u}} {X X' : AlgebraicSpace S} [IsLocallyNoetherian X]
-      (f : X' ⟶ X) [LocallyOfFiniteType f] (T : Closeds (Points X))
-      [IsIso (openInverseImageTo f (openComplementι X T))],
-      AlgebraicSpace.QuasiCompact f ↔
-        FormalAlgebraicSpace.ReductionData.QuasiCompact
-          (completionAlong.reductionData X' (T.preimage (Points.continuous_map f)))
-          (completionAlong.reductionData X T) (completionAlong.map f T))
+

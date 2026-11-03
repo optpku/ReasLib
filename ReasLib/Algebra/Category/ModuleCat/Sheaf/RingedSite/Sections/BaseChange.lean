@@ -78,32 +78,11 @@ noncomputable abbrev map
     (functor O f).obj M ⟶ (evaluation O U).obj M :=
   PresheafOfModules.BaseChange.map O.obj M.val f.op
 
-/-- The natural module-sheaf base-change comparison associated to
-`f : U ⟶ V`. -/
-@[stacks 0GZN "natural module-sheaf base-change comparison"]
-noncomputable abbrev natTrans {U V : C} (f : U ⟶ V) :
-    functor O f ⟶ evaluation O U :=
-  Functor.whiskerLeft (forget O)
-    (PresheafOfModules.BaseChange.natTrans O.obj f.op)
-
-/-- The component of the sheaf-level natural transformation is its base-change map. -/
-theorem natTrans_app
-    (M : ringedSiteModuleCategory.{u, v, max w z, w} J O)
-    {U V : C} (f : U ⟶ V) :
-    (natTrans O f).app M = map O M f := sorry
-
 /-- Base-change compatibility of a module sheaf, pulled back from the
 canonical property of its underlying module presheaf. -/
 @[stacks 0GZN "module-sheaf base-change compatibility"]
 abbrev compatible :
     ObjectProperty (ringedSiteModuleCategory.{u, v, max w z, w} J O) :=
   (PresheafOfModules.BaseChange.compatible O.obj).inverseImage (forget O)
-
-/-- A module sheaf is base-change compatible exactly when the comparison associated to every
-arrow of the site is an isomorphism. -/
-theorem compatible_iff
-    (M : ringedSiteModuleCategory.{u, v, max w z, w} J O) :
-    compatible O M ↔
-      ∀ ⦃U V : C⦄ (f : U ⟶ V), IsIso (map O M f) := sorry
 
 end SheafOfModules.RingedSite.BaseChange

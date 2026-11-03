@@ -53,10 +53,6 @@ namespace FiniteFractionModel
 
 attribute [instance] commRing algebra finite algebraToField fractionRing j0
 
-/-- A finite fraction-field model has a domain as its carrier. -/
-instance instIsDomain {R : Type u} [CommRing R] {L : Type v} [Field L]
-    {f : R →+* L} (M : FiniteFractionModel f) : IsDomain M.carrier := sorry
-
 /-- Build a finite fraction-field model from an explicit algebra and compatible embedding into
 its prescribed fraction field. -/
 def of {R : Type u} [CommRing R] {L : Type v} [Field L] {f : R →+* L}
@@ -72,21 +68,6 @@ def of {R : Type u} [CommRing R] {L : Type v} [Field L] {f : R →+* L}
   fractionRing := inferInstance
   algebraMap_comp := h_comp
   j0 := inferInstance
-
-/-- Elementwise form of compatibility between the base map and the model's fraction-field
-embedding. -/
-@[simp]
-theorem algebraMap_comp_apply {R : Type u} [CommRing R] {L : Type v} [Field L]
-    {f : R →+* L} (M : FiniteFractionModel f) (r : R) :
-    algebraMap M.carrier L (algebraMap R M.carrier r) = f r := sorry
-
-/-- The finiteness, domain, fraction-field, `J-0`, and map-compatibility properties carried by a
-finite fraction-field model. -/
-theorem spec {R : Type u} [CommRing R] {L : Type v} [Field L]
-    {f : R →+* L} (M : FiniteFractionModel f) :
-    Module.Finite R M.carrier ∧ IsDomain M.carrier ∧
-      IsFractionRing M.carrier L ∧ IsJ0Ring M.carrier ∧
-        (algebraMap M.carrier L).comp (algebraMap R M.carrier) = f := sorry
 
 end FiniteFractionModel
 

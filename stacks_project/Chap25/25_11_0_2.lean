@@ -30,4 +30,4 @@ The canonical owner is `SSet.OpenHypercovering.PairwiseIntersection`. -/
 
 /- The source-facing pairwise supremum formula is
 `SSet.OpenHypercovering.PairwiseIntersection.inf_eq_iSup`. -/
-#check @SSet.OpenHypercovering.PairwiseIntersection.inf_eq_iSup
+

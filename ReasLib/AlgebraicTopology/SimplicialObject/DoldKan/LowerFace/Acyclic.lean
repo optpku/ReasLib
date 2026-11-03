@@ -32,15 +32,4 @@ namespace AlgebraicTopology.normalizedMooreComplex.lowerFace.inclusion
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
-/-- The source-signed normalized inclusion into the alternating-face complex is a quasi-isomorphism.
--/
-@[stacks 019C "source-signed normalized Moore inclusion quasi-isomorphism"]
-theorem quasiIso (U : SimplicialObject A) :
-    QuasiIso (normalizedMooreComplex.lowerFace.inclusion.app U) := sorry
-
-/-- The cokernel of the source-signed normalized inclusion is acyclic. -/
-@[stacks 019C "acyclic cokernel of the source-signed normalized Moore inclusion"]
-theorem cokernel.acyclic (U : SimplicialObject A) :
-    (cokernel (normalizedMooreComplex.lowerFace.inclusion.app U)).Acyclic := sorry
-
 end AlgebraicTopology.normalizedMooreComplex.lowerFace.inclusion

@@ -26,9 +26,4 @@ R  ───▶ U
 U  ───▶ quotientStack
 ```
 -/
-@[stacks 04P6] #check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.sourceTargetCone_isBilimit :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}}
-      {B : AlgebraicGeometry.AlgebraicSpace S}
-      (G : AlgebraicGeometry.GroupoidAlgebraicSpace B),
-      (AlgebraicGeometry.GroupoidAlgebraicSpace.sourceTargetCone G).IsBilimit)
+

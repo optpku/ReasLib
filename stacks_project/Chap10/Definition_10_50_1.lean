@@ -33,8 +33,6 @@ shared valuation library. -/
 #check @LocalSubring.isMax_iff
 
 /- Definition 10.50.1 (Tag 00I9): reusable maximality criterion. -/
-@[stacks 00I9]
-#check @ValuationRing.iff_isMax_range_fractionRing
 
 section
 

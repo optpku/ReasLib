@@ -39,29 +39,5 @@ absolutely irreducible continuous representation
 `ρ' : etaleFundamentalGroup X.left xbar →ₜ* SL(2, μ.adicCompletion E')`
 compatible with `ρ` in the sense that the characteristic polynomials of all
 geometric Frobenii are the same. -/
-@[stacks 03VY] #check
-  (AlgebraicGeometry.SchemeOverField.exists_compatible_specialLinearRepresentation :
-    ∀ {k : Type u} [Field k] [Finite k] {p : ℕ} [Fact p.Prime] [CharP k p]
-    (X : SchemeOverField k) [Curve X] [Smooth X.hom] [Projective X.hom]
-    [GeometricallyIrreducible X.hom] [ConnectedSpace X.left]
-    (xbar : GeometricPoint X.left) (E : Type u) [Field E] [NumberField E]
-    (ℓ ℓ' : HeightOneSpectrum (𝓞 E))
-    (hℓ : ringChar (𝓞 E ⧸ ℓ.asIdeal) ≠ p)
-    (hℓ' : ringChar (𝓞 E ⧸ ℓ'.asIdeal) ≠ p)
-    (ρ : etaleFundamentalGroup X.left xbar →ₜ* SL(2, ℓ.adicCompletion E))
-    (hρ : GeneralLinearGroup.IsAbsolutelyIrreducible
-      (SpecialLinearGroup.toGL.comp ρ.toMonoidHom)),
-    ∃ (E' : Type u) (_ : Field E') (_ : NumberField E') (ι : E →+* E')
-      (μ : HeightOneSpectrum (𝓞 E'))
-      (σ : ℓ'.adicCompletion E →+* μ.adicCompletion E')
-      (τ : E' →+* ℓ.adicCompletion E)
-      (ρ' : etaleFundamentalGroup X.left xbar →ₜ*
-        SL(2, μ.adicCompletion E')),
-      ι.Finite ∧ σ.Finite ∧
-        σ.comp (FinitePlace.embedding ℓ') =
-          (FinitePlace.embedding μ).comp ι ∧
-        GeneralLinearGroup.IsAbsolutelyIrreducible
-          (SpecialLinearGroup.toGL.comp ρ'.toMonoidHom) ∧
-        IsFrobeniusCharpolyCompatible ι ℓ μ τ ρ ρ')
 
 end AlgebraicGeometry.SchemeOverField

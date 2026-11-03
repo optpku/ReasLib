@@ -16,6 +16,3 @@ universe u
 
 open AlgebraicGeometry
 
-#check (AlgebraicGeometry.IsKoszulRegularImmersion.isPerfect :
-  ∀ {X Z : Scheme.{u}} (i : Z ⟶ X) [IsKoszulRegularImmersion i],
-    LocallyOfType RingHom.IsPerfectRingMap i)

@@ -52,40 +52,7 @@ def IsFiniteProjectiveIn (L : CochainComplex (ModuleCat R) ℤ) (a b : ℤ) : Pr
 
 namespace IsFiniteProjectiveIn
 
-/-- A complex finite projective in `[a, b]` vanishes below `a`. -/
-theorem isStrictlyGE {L : CochainComplex (ModuleCat R) ℤ} {a b : ℤ}
-    (hL : L.IsFiniteProjectiveIn a b) :
-    L.IsStrictlyGE a := sorry
-
-/-- A complex finite projective in `[a, b]` vanishes above `b`. -/
-theorem isStrictlyLE {L : CochainComplex (ModuleCat R) ℤ} {a b : ℤ}
-    (hL : L.IsFiniteProjectiveIn a b) :
-    L.IsStrictlyLE b := sorry
-
-/-- Every term of a complex finite projective in a fixed interval is finite. -/
-theorem finite {L : CochainComplex (ModuleCat R) ℤ} {a b : ℤ}
-    (hL : L.IsFiniteProjectiveIn a b) (n : ℤ) :
-    Module.Finite R (L.X n) := sorry
-
-/-- Every term of a complex finite projective in a fixed interval is projective. -/
-theorem projective {L : CochainComplex (ModuleCat R) ℤ} {a b : ℤ}
-    (hL : L.IsFiniteProjectiveIn a b) (n : ℤ) :
-    Module.Projective R (L.X n) := sorry
-
-/-- A complex finite projective in a fixed interval is bounded finite projective. -/
-theorem isBoundedFiniteProjective {L : CochainComplex (ModuleCat R) ℤ} {a b : ℤ}
-    (hL : L.IsFiniteProjectiveIn a b) :
-    L.IsBoundedFiniteProjective := sorry
-
 end IsFiniteProjectiveIn
-
-/-- A bounded finite-projective complex is exactly a bounded complex with termwise finite
-projective terms. -/
-theorem isBoundedFiniteProjective_iff (L : CochainComplex (ModuleCat R) ℤ) :
-    IsBoundedFiniteProjective L ↔
-      (∃ a b : ℤ, L.IsStrictlyGE a ∧ L.IsStrictlyLE b) ∧
-        (∀ n : ℤ, Module.Finite R (L.X n)) ∧
-          ∀ n : ℤ, Module.Projective R (L.X n) := sorry
 
 /-- Terms of a bounded finite-projective complex are finite modules. -/
 instance (L : CochainComplex (ModuleCat R) ℤ) [h : IsBoundedFiniteProjective L] (n : ℤ) :
@@ -131,12 +98,6 @@ theorem isFiniteGraded {P : CochainComplex (ModuleCat R) ℤ} (hP : P.IsFiniteGr
 theorem projective {P : CochainComplex (ModuleCat R) ℤ} (hP : P.IsFiniteGradedProjective) (n : ℤ) :
     Module.Projective R (P.X n) :=
   hP.2 n
-
-/-- A finite graded projective complex has finite support and is therefore bounded finite
-projective. -/
-theorem isBoundedFiniteProjective {P : CochainComplex (ModuleCat R) ℤ}
-    (hP : P.IsFiniteGradedProjective) :
-    P.IsBoundedFiniteProjective := sorry
 
 end IsFiniteGradedProjective
 

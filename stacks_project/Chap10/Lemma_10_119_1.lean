@@ -20,5 +20,3 @@ finite-type overring; Noetherianity is a standard consequence.
 
 @[expose] public section
 
-@[stacks 00P8 "one-dimensional local overring"]
-#check @FractionRing.exists_local_dimOne_overring_of_not_isField

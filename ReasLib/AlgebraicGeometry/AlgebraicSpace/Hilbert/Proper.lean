@@ -18,13 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Hilbert
 
-/-- For a proper morphism of finite presentation of algebraic spaces and a relatively
-ample invertible module, the Hilbert-polynomial locus is proper over the base. -/
-theorem hilbertPolynomial_isProperOver {S : Scheme.{u}} {X B : AlgebraicSpace S}
-    (f : X ⟶ B) [Proper f] [FinitePresentation f] (L : X.Modules)
-    [CategoryTheory.MonoidalCategory.isInvertibleObject L]
-    [AlgebraicGeometry.AlgebraicSpace.RelativelyAmple f L] (P : ℤ → ℤ) :
-    IsProperOver
-      (Quot.quotHilbert f (SheafOfModules.unit (structureSheaf X)) L P).toFunctor := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Hilbert

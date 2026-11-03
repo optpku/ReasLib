@@ -24,10 +24,4 @@ universe u
 
 namespace IsGRing
 
-/-- Proposition 15.50.6: every Noetherian complete local ring is a G-ring. -/
-@[stacks 07PS "complete local rings are G-rings",
-  stacks 07PX "Proposition 15.50.12 (2)"]
-instance completeLocal (R : Type u) [CommRing R] [IsNoetherianRing R]
-    [IsCompleteLocalRing R] : IsGRing R := sorry
-
 end IsGRing

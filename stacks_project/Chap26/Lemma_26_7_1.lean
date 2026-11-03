@@ -23,7 +23,7 @@ adjunction with global sections are the canonical tilde API. -/
 @[stacks 01I7] #check tilde
 @[stacks 01I7] #check tilde.map
 @[stacks 01I7] #check (inferInstance : (tilde M).IsQuasicoherent)
-@[stacks 01I7] #check tilde.associatedFunctorIso
+
 @[stacks 01I7] #check tilde.adjunction
 #check tilde.isoTop
-@[stacks 01I7] #check tilde.adjunction_homEquiv_apply
+

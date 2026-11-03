@@ -23,8 +23,6 @@ chapter-local one-way wrapper.
 
 /- Lemma 10.99.8 support: injectivity of `I.tensorMul M` is equivalent to vanishing of
 `Tor₁[A](A ⧸ I, M)`. -/
-@[stacks 051C "quotient-first Tor criterion"]
-#check @CategoryTheory.ModuleCat.Tor.isZero_oneQuotientFirst_iff
 
 /- The canonical ideal tensor multiplication map used by the criterion. -/
 #check @Ideal.tensorMul

@@ -44,21 +44,6 @@ variable [HasSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪 : Sheaf J CommRingCat.{max u v}}
 
-/-- The kernel of the homotopy-to-derived localization is exactly the acyclic subcategory. -/
-@[stacks 0FT6]
-theorem Qh_kernel_eq (𝒜 : DGA(𝒪)) :
-    Functor.kernel (Qh 𝒜) = Homotopy.acyclic 𝒜 := sorry
-
-/-- A DG homotopy object becomes zero in the derived category exactly when it is acyclic. -/
-theorem Qh_obj_isZero_iff (𝒜 : DGA(𝒪)) (X : K ℤ Mod(𝒜, d)) :
-    IsZero ((Qh 𝒜).obj X) ↔ Homotopy.acyclic 𝒜 X := sorry
-
-/-- A DG module becomes zero in the derived category exactly when its underlying cochain complex
-is acyclic. -/
-theorem Q_obj_isZero_iff (𝒜 : DGA(𝒪)) (X : Mod(𝒜, d)) :
-    IsZero ((Q 𝒜).obj X) ↔ X.toComplex.Acyclic := sorry
-
 end
-
 
 end SheafOfModules.RingedSite.DifferentialGradedModule.DerivedCategory

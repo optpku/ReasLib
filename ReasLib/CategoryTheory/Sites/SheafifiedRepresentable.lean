@@ -76,11 +76,4 @@ abbrev sheafifiedRepresentableMap [HasWeakSheafify J (Type (max u v))]
     J.sheafifiedRepresentable V ⟶ J.sheafifiedRepresentable U :=
   J.sheafifiedRepresentableFunctor.map f
 
-/-- A sheafified representable map is locally surjective (the sheafification unit
-covers it). -/
-theorem isLocallySurjective_sheafifiedRepresentableMap
-    [HasWeakSheafify J (Type (max u v))] {U V : C} (f : V ⟶ U)
-    (hf : Sieve.generate (Presieve.ofArrows (fun _ : Unit ↦ V) (fun _ ↦ f)) ∈ J U) :
-    Sheaf.IsLocallySurjective (J.sheafifiedRepresentableMap f) := sorry
-
 end CategoryTheory.GrothendieckTopology

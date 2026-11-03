@@ -29,14 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.Smooth
 
-/-- For a finite-type morphism of locally Noetherian schemes, smoothness is equivalent to
-flatness together with the diagonal being a regular immersion, a local complete-intersection
-morphism, or a perfect morphism. -/
-theorem diagonal_tfae {X Y : Scheme.{u}} (f : X ⟶ Y) [Scheme.Hom.FiniteType f]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] :
-    List.TFAE [Smooth f,
-      Flat f ∧ IsRegularImmersion (pullback.diagonal f),
-      Flat f ∧ LocallyOfType RingHom.IsLocalCompleteIntersection (pullback.diagonal f),
-      Flat f ∧ LocallyOfType RingHom.IsPerfectRingMap (pullback.diagonal f)] := sorry
-
 end AlgebraicGeometry.Smooth

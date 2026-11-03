@@ -30,9 +30,4 @@ open RingHom.SquareZeroExtension
 The set of isomorphism classes of extensions of A-algebras
 0 ⟶ N ⟶ B' ⟶ B ⟶ 0 where N is an ideal of square zero is canonically
 bijective to Ext¹_B(NL_{B/A}, N). -/
-@[stacks 0GPT] #check (RingHom.SquareZeroExtension.algebraExtensionEquiv :
-  ∀ (A B N : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    [AddCommGroup N] [Module B N] [Module A N] [IsScalarTower A B N],
-    extOneNaiveCotangent A B N ≃
-      RingHom.SquareZeroExtension.IsoClass (RingHom.id A) B
-        (RingHom.SquareZeroExtension.zeroKernelMap A B N))
+

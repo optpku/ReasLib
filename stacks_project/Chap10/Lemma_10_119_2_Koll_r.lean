@@ -23,5 +23,4 @@ extension described by `IsLocalRing.Kollar.HasExceptionalExtension`.
 
 /- Lemma 10.119.2 (Kollár): exactly one of the Artinian, regular dimension-one,
 depth-at-least-two, and exceptional finite-extension alternatives holds. -/
-@[stacks 0BHZ]
-#check @IsLocalRing.Kollar.exactlyOne
+

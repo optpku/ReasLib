@@ -36,55 +36,7 @@ variable {A sigma : Type u} [CommRing A] [SetLike sigma A] [AddSubgroupClass sig
 variable {calA : Nat -> sigma} [GradedRing calA]
 variable [MonoidalCategory (Proj calA).Modules]
 
-/-- A module is `m`-regular through degree `cohomologicalBound` for the supplied integral
-twist family when its required positive-degree twisted cohomology vanishes. This is the
-common predicate underlying presentation regularity and canonical projective-space regularity. -/
-abbrev ProjTwistFamily.IsMRegular
-    (P : ProjTwistFamily calA) (F : (Proj calA).Modules)
-    (cohomologicalBound : Nat) (m : Int) : Prop :=
-  ∀ i : Nat, 0 < i → i ≤ cohomologicalBound →
-    IsZero
-      (RingedSpace.moduleCohomology (X := (Proj calA).toRingedSpace)
-        (P.tensorTwist F (m - i)) i)
-
 namespace ProjTwistPresentation
-
-/-- A module `F` is `m`-regular through cohomological degree `cohomologicalBound` with respect
-to the actual twists recorded by `P`. This specializes `ProjTwistFamily.IsMRegular` to
-`P.actualTwist`. -/
-abbrev IsMRegular
-    (P : ProjTwistPresentation calA) (F : (Proj calA).Modules)
-    (cohomologicalBound : Nat) (m : Int) : Prop :=
-  ProjTwistFamily.IsMRegular P.actualTwist F cohomologicalBound m
-
-/-- The cohomological vanishing formulation of `P.IsMRegular F cohomologicalBound m`. -/
-theorem isMRegular_iff
-    (P : ProjTwistPresentation calA) (F : (Proj calA).Modules)
-    (cohomologicalBound : Nat) (m : Int) :
-    P.IsMRegular F cohomologicalBound m ↔
-      ∀ i : Nat, 0 < i → i ≤ cohomologicalBound →
-        IsZero
-          (RingedSpace.moduleCohomology (X := (Proj calA).toRingedSpace)
-            (P.tensorTwist F (m - i)) i) := sorry
-
-/-- Regularity through a given cohomological degree restricts to every smaller degree. -/
-theorem IsMRegular.mono
-    {P : ProjTwistPresentation calA} {F : (Proj calA).Modules}
-    {cohomologicalBound cohomologicalBound' : Nat} {m : Int}
-    (hF : P.IsMRegular F cohomologicalBound m)
-    (hBound : cohomologicalBound' ≤ cohomologicalBound) :
-    P.IsMRegular F cohomologicalBound' m := sorry
-
-/-- An `m`-regular module has the required cohomology vanishing in every positive degree at most
-its specified cohomological bound. -/
-theorem isMRegular_isZero
-    (P : ProjTwistPresentation calA) (F : (Proj calA).Modules)
-    (cohomologicalBound : Nat) {m : Int}
-    (hF : P.IsMRegular F cohomologicalBound m)
-    {i : Nat} (hi : 0 < i) (hi_bound : i ≤ cohomologicalBound) :
-    IsZero
-      (RingedSpace.moduleCohomology (X := (Proj calA).toRingedSpace)
-        (P.tensorTwist F (m - i)) i) := sorry
 
 end ProjTwistPresentation
 

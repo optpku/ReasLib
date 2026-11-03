@@ -20,13 +20,4 @@ universe u
 L(g')^* K ⟶ K' induce at every geometric point and degree the canonical map
 from H^i(K_{x̄} ⊗ᴸ_{𝒪_{Y,ȳ}} 𝒪_{Y',ȳ'}), extended from
 𝒪_{X,x̄} ⊗[𝒪_{Y,ȳ}] 𝒪_{Y',ȳ'} to 𝒪_{X',x̄'}, to H^i(K'_{x̄'}). -/
-@[stacks 0DKF] #check (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.pointCohomologyMap :
-  ∀ {S : Scheme.{u}} {X' X Y' Y : AlgebraicSpace S}
-    (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
-    (h_comm : g' ≫ f = f' ≫ g) (K : DerivedQCoh X) (K' : DerivedQCoh X')
-    (α : (ModuleDerived.pullback g').obj ((inclusion X).obj K) ⟶ (inclusion X').obj K')
-    (xbar' : GeometricPoint X') (i : ℤ),
-    (ModuleCat.extendScalars (pointTensorMap g' f' f g h_comm xbar').hom).obj
-        (pointBaseChangeHomology g' f' f g h_comm K xbar' i) ⟶
-      (DerivedCategory.homologyFunctor (ModuleCat (etaleLocalRing X' xbar')) i).obj
-        (ModuleDerived.stalkDerived xbar' ((inclusion X').obj K')))
+

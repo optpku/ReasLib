@@ -28,10 +28,4 @@ universe u
 /- Lemma 88.23.4: If `f : X' ⟶ X` is proper, then the induced morphism
 `completionAlong.map f T` of completions along a closed subset `T` of
 `Points X` is proper. -/
-@[stacks 0GDD] #check
-  (AlgebraicGeometry.AlgebraicSpace.proper_completionAlongMap :
-    ∀ {S : Scheme.{u}} {X X' : AlgebraicSpace S} (f : X' ⟶ X)
-      [AlgebraicGeometry.AlgebraicSpace.Proper f]
-      (T : Closeds (AlgebraicGeometry.AlgebraicSpace.Points X)),
-      AlgebraicGeometry.FormalAlgebraicSpace.Proper
-        (AlgebraicGeometry.AlgebraicSpace.completionAlong.map f T))
+

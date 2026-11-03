@@ -93,42 +93,6 @@ noncomputable def lift {F : ringedSiteModuleCategory J O}
     obj S F ⟶ G :=
   (homEquiv S F G).symm f
 
-/-- The adjoint transpose factors the original map through the localization unit. -/
-@[reassoc]
-theorem lift_fac {F : ringedSiteModuleCategory J O}
-    {G : ringedSiteModuleCategory J S.localizationSheaf}
-    (f : F ⟶ (restrictionAlong S.toLocalizationSheaf).obj G) :
-    unit S F ≫ (restrictionAlong S.toLocalizationSheaf).map (lift S f) = f := sorry
-
-/-- A map from the localized module with the prescribed restriction is the adjoint
-transpose. -/
-theorem lift_unique {F : ringedSiteModuleCategory J O}
-    {G : ringedSiteModuleCategory J S.localizationSheaf}
-    (f : F ⟶ (restrictionAlong S.toLocalizationSheaf).obj G)
-    (g : obj S F ⟶ G)
-    (hg : unit S F ≫ (restrictionAlong S.toLocalizationSheaf).map g = f) :
-    g = lift S f := sorry
-
-/-- Morphisms from a localized module sheaf agree when their restrictions agree after the
-localization unit. -/
-@[stacks 01D1 "extensionality for localized module sheaves",
-  stacks 0EMD "extensionality for localized module sheaves"]
-theorem hom_ext {F : ringedSiteModuleCategory J O}
-    {G : ringedSiteModuleCategory J S.localizationSheaf}
-    {f g : obj S F ⟶ G}
-    (h : unit S F ≫ (restrictionAlong S.toLocalizationSheaf).map f =
-      unit S F ≫ (restrictionAlong S.toLocalizationSheaf).map g) :
-    f = g := sorry
-
-/-- Lemma 18.44.2 (0EMD) (1): maps from a module sheaf to a module over the localized
-coefficient sheaf factor uniquely through its localized module. -/
-@[stacks 0EMD "universal property of localized module sheaves"]
-theorem existsUnique_lift {F : ringedSiteModuleCategory J O}
-    {G : ringedSiteModuleCategory J S.localizationSheaf}
-    (f : F ⟶ (restrictionAlong S.toLocalizationSheaf).obj G) :
-    ∃! g : obj S F ⟶ G,
-      unit S F ≫ (restrictionAlong S.toLocalizationSheaf).map g = f := sorry
-
 /-- Lemma 17.27.2 (01D1) (2) and Lemma 18.44.2 (0EMD) (2): localization of
 module sheaves is canonically extension of scalars along the localized coefficient sheaf,
 the categorical form of `S⁻¹O ⊗_O F`. -/
@@ -156,70 +120,6 @@ noncomputable def extensionInv (F : ringedSiteModuleCategory J O) :
     (SheafOfModules.ChangeOfRings.extendScalars
         (ringSheafMap S.toLocalizationSheaf)).obj F ⟶ obj S F :=
   (extensionIso S).inv.app F
-
-/-- The forward component of `extensionIso` is the named pointwise comparison. -/
-@[simp]
-theorem extensionIso_hom_app (F : ringedSiteModuleCategory J O) :
-    (extensionIso S).hom.app F = extensionHom S F := sorry
-
-/-- The inverse component of `extensionIso` is the named inverse pointwise comparison. -/
-@[simp]
-theorem extensionIso_inv_app (F : ringedSiteModuleCategory J O) :
-    (extensionIso S).inv.app F = extensionInv S F := sorry
-
-/-- The forward extension comparison followed by its inverse is the identity. -/
-@[simp]
-theorem extensionHom_comp_extensionInv (F : ringedSiteModuleCategory J O) :
-    extensionHom S F ≫ extensionInv S F = 𝟙 (obj S F) := sorry
-
-/-- The inverse extension comparison followed by the forward comparison is the identity. -/
-@[simp]
-theorem extensionInv_comp_extensionHom (F : ringedSiteModuleCategory J O) :
-    extensionInv S F ≫ extensionHom S F =
-      𝟙 ((SheafOfModules.ChangeOfRings.extendScalars
-        (ringSheafMap S.toLocalizationSheaf)).obj F) := sorry
-
-/-- The forward extension comparison is an isomorphism. -/
-instance extensionHom_isIso (F : ringedSiteModuleCategory J O) :
-    IsIso (extensionHom S F) := sorry
-
-/-- The inverse extension comparison is an isomorphism. -/
-instance extensionInv_isIso (F : ringedSiteModuleCategory J O) :
-    IsIso (extensionInv S F) := sorry
-
-/-- The forward extension comparison is natural in the module sheaf. -/
-@[reassoc]
-theorem extensionHom_naturality {F G : ringedSiteModuleCategory J O} (f : F ⟶ G) :
-    (functor S).map f ≫ extensionHom S G =
-      extensionHom S F ≫
-        (SheafOfModules.ChangeOfRings.extendScalars
-          (ringSheafMap S.toLocalizationSheaf)).map f := sorry
-
-/-- The inverse extension comparison is natural in the module sheaf. -/
-@[reassoc]
-theorem extensionInv_naturality {F G : ringedSiteModuleCategory J O} (f : F ⟶ G) :
-    (SheafOfModules.ChangeOfRings.extendScalars
-        (ringSheafMap S.toLocalizationSheaf)).map f ≫ extensionInv S G =
-      extensionInv S F ≫ (functor S).map f := sorry
-
-/-- The forward extension comparison identifies the localization unit with the canonical
-extension-restriction unit. -/
-@[reassoc, stacks 01D1 "localized module comparison preserves the unit",
-  stacks 0EMD "localized module comparison preserves the unit"]
-theorem unit_extensionHom (F : ringedSiteModuleCategory J O) :
-    unit S F ≫ (restrictionAlong S.toLocalizationSheaf).map (extensionHom S F) =
-      (SheafOfModules.ChangeOfRings.extendRestrictAdjunction
-        (ringSheafMap S.toLocalizationSheaf)).unit.app F := sorry
-
-/-- The inverse extension comparison identifies the canonical extension-restriction unit with
-the localization unit. -/
-@[reassoc, stacks 01D1 "inverse localized module comparison preserves the unit",
-  stacks 0EMD "inverse localized module comparison preserves the unit"]
-theorem extendUnit_extensionInv (F : ringedSiteModuleCategory J O) :
-    (SheafOfModules.ChangeOfRings.extendRestrictAdjunction
-        (ringSheafMap S.toLocalizationSheaf)).unit.app F ≫
-      (restrictionAlong S.toLocalizationSheaf).map (extensionInv S F) =
-        unit S F := sorry
 
 -- These constructions use only the canonical localization map, the selected adjoint supplied by
 -- `IsRightAdjoint`, and the existing change-of-rings comparison. Any inherited `sorryAx` is in

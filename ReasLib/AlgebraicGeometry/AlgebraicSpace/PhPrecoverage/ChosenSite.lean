@@ -31,9 +31,4 @@ covering class. -/
 abbrev ChosenBigPhSite (S : Scheme.{u}) :=
   ChosenBigSite (phPrecoverage : Precoverage (AlgebraicSpace S))
 
-/-- A chosen big ph site of algebraic spaces exists over every scheme. -/
-theorem ChosenBigPhSite.exists (S : Scheme.{u}) :
-    Nonempty (ChosenBigPhSite S) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

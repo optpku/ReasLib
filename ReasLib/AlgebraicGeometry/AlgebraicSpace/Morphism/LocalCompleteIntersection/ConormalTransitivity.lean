@@ -29,23 +29,10 @@ namespace Transitivity
 variable {S : Scheme.{u}} {X Y Z Z' Y' : AlgebraicSpace S}
 variable (iZ : Z ⟶ Z') (fZ : Z' ⟶ X) (iY : Y ⟶ Y') (fY : Y' ⟶ X)
 variable (i : Z ⟶ Y)
-variable [IsUniversalFirstOrder iZ fZ] [IsUniversalFirstOrder iY fY]
+
 variable [FormallyUnramified (iZ ≫ fZ)] [FormallyUnramified (iY ≫ fY)]
-variable [FormallyUnramified i] [IsLocalCompleteIntersection i]
+variable [FormallyUnramified i] 
 variable (sq : CommSq i (iZ ≫ fZ) (iY ≫ fY) (𝟙 X))
-
-/-- For formally unramified morphisms `Z ⟶ Y ⟶ X` of algebraic spaces over a
-scheme, if `Z ⟶ Y` is a local complete intersection, the canonical conormal
-transitivity sequence `0 ⟶ i^* C_{Y/X} ⟶ C_{Z/X} ⟶ C_{Z/Y} ⟶ 0`, with maps
-`baseChange` and `projection`, is short exact. -/
-theorem shortExact_of_isLocalCompleteIntersection :
-    (complex iZ fZ iY fY i sq).ShortExact :=
-  sorry
-
-/-- For formally unramified `Z ⟶ Y ⟶ X` with `Z ⟶ Y` a local complete
-intersection, the comparison `baseChange` is a monomorphism. -/
-instance mono_baseChange : Mono (baseChange iZ fZ iY fY i sq) :=
-  (shortExact_of_isLocalCompleteIntersection iZ fZ iY fY i sq).mono_f
 
 end Transitivity
 end AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder

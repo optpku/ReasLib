@@ -29,8 +29,6 @@ through `K⁺(A) ⥤ D⁺(A)`, the composite through bounded-below injective hom
 objects is a right derived functor.  Taking
 `G = F.toBoundedBelowDerived` gives the textbook triangle for an additive
 functor `F : A ⥤ B`. -/
-@[stacks 05TN] #check
-  @HomotopyCategory.Plus.InjectiveResolutionFunctor.lift_comp_isRightDerivedFunctor
 
 #check @HomotopyCategory.Plus.InjectiveResolutionFunctor.liftComparison
 #check @Functor.toBoundedBelowDerived

@@ -41,11 +41,3 @@ Self-presentation conormal support for Lemma 10.149.5.
 @[stacks 04EF "quotient-linear conormal map"]
 #check @KaehlerDifferential.Quotient.conormalToQuotient
 
-@[stacks 04EF "quotient-linear conormal map on generators"]
-#check @KaehlerDifferential.Quotient.conormalToQuotient_toCotangent
-
-@[stacks 04EF "quotient-linear conormal exactness"]
-#check @KaehlerDifferential.Quotient.conormalToQuotient_exact
-
-@[stacks 04EF "cotangent-section generator differential in the conormal range"]
-#check @Algebra.Extension.SectionQuotient.generator_differential_mem_range

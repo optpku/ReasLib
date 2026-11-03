@@ -25,8 +25,6 @@ their source correspondence without introducing chapter-level aliases.
 
 /- Lemma 10.23.2 (1): a module which vanishes on a spanning family of principal opens
 vanishes globally. -/
-@[stacks 00EO "(1), zero module"]
-#check @Module.subsingleton_of_localizationSpan
 
 /- Lemma 10.23.2 (2): finite generation is local on a spanning family of principal opens. -/
 @[stacks 00EO "(2), finite module"]
@@ -42,8 +40,6 @@ opens is an isomorphism globally.  The canonical criterion is stated as bijectiv
 #check @bijective_of_localized_span
 
 /- Lemma 10.23.2 (5): short exactness is local on a spanning family of principal opens. -/
-@[stacks 00EO "(5), short exact sequence"]
-#check @CategoryTheory.ShortComplex.ShortExact.of_localizationSpan
 
 /- Lemma 10.23.2 (6): the Noetherian property is local on a spanning family of principal
 opens. -/

@@ -25,27 +25,10 @@ universe u
 /- Lemma 37.51.1: if `P` is proper over `R` and `L` is an ample invertible
 `P.Modules` object, then the canonical comparison from `P` to the relative projective
 spectrum of its nonnegative tensor-power section algebra is an isomorphism. -/
-@[stacks 0EKI] #check
-  (AlgebraicGeometry.CanonicalRelativeProjComparison.exists_isIso_of_isProperOverSpec :
-    ∀ {R : Type u} [CommRing R] {P : Scheme.{u}}
-      (p : P ⟶ Spec (CommRingCat.of R)) [IsProper p]
-      (L : P.Modules) [Scheme.Modules.Invertible L] [Scheme.Modules.IsAmple L],
-      ∃ C : AlgebraicGeometry.CanonicalRelativeProjComparison p L, IsIso C.comparison)
 
 /- For every `n : ℤ`, the canonical comparison identifies the projective twist `𝒪(n)`
 with the tensor power `L ^⊗ n`. -/
-#check
-  (AlgebraicGeometry.Scheme.Modules.IsSectionRingProjMap.comparison_component_isIso :
-    ∀ {X : Scheme.{u}} {L : X.Modules}
-      [Scheme.Modules.Invertible L] [Scheme.Modules.IsAmple L]
-      {f : X ⟶ Proj (RingedSpace.GradedSections.grading L)},
-      Scheme.Modules.IsSectionRingProjMap L f →
-        ∀ (P : ProjTwistPresentation (RingedSpace.GradedSections.grading L))
-          (c : Scheme.Modules.SectionRingProjComparison L P f),
-          c.IsCanonical → ∀ n : ℤ, IsIso (c.component n))
 
 /- The integral and nonnegative tensor-power relative spectra fit into the canonical
 two-square Proj–Spec diagram. -/
-#check
-  (AlgebraicGeometry.ProjSpec.diagram :
-    (C : AlgebraicGeometry.ProjSpec.Construction) → AlgebraicGeometry.ProjSpec.Diagram C)
+

@@ -20,15 +20,6 @@ presheaf of sets `ℱ` is separated if for every object `U` and every covering s
 the canonical map `ℱ(U) ⟶ Mor_PSh(C)(S, ℱ)` is injective. Canonical sieve morphisms
 are determined by their restrictions `ℱ.map f.op t`; these restriction families are
 compatible. Passing to generated sieves gives the equivalent covering-presieve criterion. -/
-@[stacks 00ZI] #check (CategoryTheory.Presieve.isSeparated_iff_injective_restriction :
-  ∀ {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
-    (F : Cᵒᵖ ⥤ Type w),
-    CategoryTheory.Presieve.IsSeparated J F ↔
-      ∀ (U : C) (R : Presieve U), Sieve.generate R ∈ J U →
-        Function.Injective
-          (fun sectionValue : F.obj (Opposite.op U) =>
-            fun (V : C) (arrow : V ⟶ U) (_ : R arrow) =>
-              F.map arrow.op sectionValue))
 
 #check (CategoryTheory.Presieve.IsSeparated :
   ∀ {C : Type u} [Category.{v} C],

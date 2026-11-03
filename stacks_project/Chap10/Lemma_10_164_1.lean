@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.164.1 [stacks 033E]: canonical recall of Noetherian descent along
 a faithfully flat ring homomorphism. -/
-@[stacks 033E]
-#check @RingHom.FaithfullyFlat.isNoetherianRing
+

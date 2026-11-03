@@ -55,9 +55,4 @@ theorem stableSubsetInclusion_apply (U : Action (Type u) G) (O : Set U.V)
     (hO : ∀ g : G, Set.MapsTo (fun x : U.V ↦ U.ρ g x) O O) (x : O) :
     (stableSubsetInclusion U O hO).hom x = x.1 := rfl
 
-/-- The inclusion of a `G`-stable subset is a monomorphism. -/
-theorem stableSubsetInclusion_mono (U : Action (Type u) G) (O : Set U.V)
-    (hO : ∀ g : G, Set.MapsTo (fun x : U.V ↦ U.ρ g x) O O) :
-    Mono (stableSubsetInclusion U O hO) := sorry
-
 end Action

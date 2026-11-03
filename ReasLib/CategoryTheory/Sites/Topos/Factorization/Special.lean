@@ -93,65 +93,6 @@ attribute [instance] SpecialSite.sourceSpecial
 
 namespace SpecialSite
 
-/-- The source-facing conditions carried by a special-site factorization. -/
-theorem spec
-    {f : MorphismOfTopoiIn.{u₂, u₁, v₂, v₁, max (max u₁ v₁) (max u₂ v₂)} K J}
-    (F : SpecialSite (J := J) (K := K) f) :
-    F.source.IsSpecialCocontinuous J F.topology ∧
-      Functor.Precoverage.IsContinuous F.target K.toPrecoverage F.topology.toPrecoverage ∧
-      PreservesLimitsOfShape WalkingCospan F.target ∧
-      (∀ X : D, Limits.IsTerminal X → Nonempty (Limits.IsTerminal (F.target.obj X))) ∧
-      (Limits.HasPullbacks D → F.target.IsContinuous K F.topology) ∧
-      Nonempty
-        (CatCommSq
-          (𝟭 (Sheaf K (Type (max (max u₁ v₁) (max u₂ v₂)))))
-          F.lower.inverseImageFunctor.obj
-          f.inverseImageFunctor.obj
-          (F.source.sheafPushforwardContinuous
-            (Type (max (max u₁ v₁) (max u₂ v₂))) J F.topology)) := sorry
-
-/-- Lemma 7.29.6 (03A2): a morphism of topoi admits a special-site
-factorization in the representable universe. -/
-@[stacks 03A2]
-theorem exists_of_morphism
-    [HasWeakSheafify K (Type (max (max u₁ v₁) (max u₂ v₂)))]
-    [HasSheafify J (Type (max (max u₁ v₁) (max u₂ v₂)))]
-    (f : MorphismOfTopoiIn.{u₂, u₁, v₂, v₁, max (max u₁ v₁) (max u₂ v₂)} K J) :
-    Nonempty (SpecialSite (J := J) (K := K) f) := sorry
-
-/-- A selected cover of the target maps to a selected cover of a replacement
-site when the displayed Yoneda comparison is available. -/
-theorem target_cover_mem
-    [HasWeakSheafify K (Type (max (max u₁ v₁) (max u₂ v₂)))]
-    [HasSheafify J (Type (max (max u₁ v₁) (max u₂ v₂)))]
-    (f : MorphismOfTopoiIn.{u₂, u₁, v₂, v₁, max (max u₁ v₁) (max u₂ v₂)} K J)
-    {C0 : Type (max (max u₁ v₁) (max u₂ v₂))}
-    [Category.{max (max (max u₁ u₂) v₁) v₂} C0]
-    {J0 : GrothendieckTopology C0}
-    (a : C ⥤ C0) [a.IsDenseSubsite J J0]
-    {C' : Type (max (max u₁ v₁) (max u₂ v₂))}
-    [Category.{max (max (max u₁ u₂) v₁) v₂} C']
-    {J' : GrothendieckTopology C'} [J'.Subcanonical]
-    (v0 : C0 ⥤ C') [v0.IsDenseSubsite J0 J']
-    (hcover :
-      ∀ ⦃X : C'⦄ (R : Presieve X),
-        R ∈ J'.toPrecoverage X ↔
-          ∃ (ι : Type (max (max u₁ v₁) (max u₂ v₂))) (Y : ι → C') (π : ∀ i, Y i ⟶ X),
-            R = Presieve.ofArrows Y π ∧
-              Presheaf.IsLocallySurjective J'
-                (Limits.Sigma.desc (fun i ↦ (J'.yoneda.map (π i)).hom)))
-    (u : D ⥤ C')
-    (ρ :
-      u ⋙ J'.yoneda ≅
-        (GrothendieckTopology.uliftSheafifiedRepresentableFunctor.{max u₁ v₁, v₂, u₂} K ⋙
-            f.inverseImageFunctor.obj) ⋙
-          (sheafEquiv J J0 a (Type (max (max u₁ v₁) (max u₂ v₂)))).functor ⋙
-            (sheafEquiv J0 J' v0
-              (Type (max (max u₁ v₁) (max u₂ v₂)))).functor)
-    {V : D} (S : K.Cover V) :
-    Presieve.ofArrows (fun I : S.Arrow ↦ u.obj I.Y) (fun I ↦ u.map I.f) ∈
-      J'.toPrecoverage (u.obj V) := sorry
-
 end SpecialSite
 
 /-- Remark 7.29.8 (03CK): a common replacement site for an equivalence of
@@ -194,31 +135,6 @@ attribute [instance] CommonSite.targetSpecial
 
 namespace CommonSite
 
-/-- The source-level conditions carried by a common-site factorization. -/
-theorem spec
-    {f : MorphismOfTopoiIn.{u₂, u₁, v₂, v₁, max (max u₁ v₁) (max u₂ v₂)} K J}
-    (F : CommonSite (J := J) (K := K) f) :
-    F.source.IsSpecialCocontinuous J F.topology ∧
-      F.target.IsSpecialCocontinuous K F.topology ∧
-      Nonempty
-        (CatCommSq
-          (F.target.sheafPushforwardContinuous
-            (Type (max (max u₁ v₁) (max u₂ v₂))) K F.topology)
-          (MorphismOfTopoiIn.id F.topology).inverseImageFunctor.obj
-          f.inverseImageFunctor.obj
-          (F.source.sheafPushforwardContinuous
-            (Type (max (max u₁ v₁) (max u₂ v₂))) J F.topology)) := sorry
-
-/-- Remark 7.29.8 (03CK): an equivalence of topoi admits a common special-site
-factorization. -/
-@[stacks 03CK]
-theorem exists_of_equivalence
-    [HasWeakSheafify K (Type (max (max u₁ v₁) (max u₂ v₂)))]
-    [HasSheafify J (Type (max (max u₁ v₁) (max u₂ v₂)))]
-    (f : MorphismOfTopoiIn.{u₂, u₁, v₂, v₁, max (max u₁ v₁) (max u₂ v₂)} K J)
-    [f.inverseImageFunctor.obj.IsEquivalence] :
-    Nonempty (CommonSite (J := J) (K := K) f) := sorry
-
 section Comparison
 
 variable {C' : Type u₂} [Category.{v₂} C'] {J' : GrothendieckTopology C'}
@@ -243,32 +159,6 @@ noncomputable def cocontinuousComparison :
     (source.sheafAdjunctionCocontinuous (Type w) J J')
     (CatCommSq.iso (self := sq) _ _ _ _).inv).natTrans
 
-/-- Remark 7.29.8 (03CK): a common-site inverse-image square identifies the two cocontinuous
-direct images. Both cocontinuous direct images are equivalences (Lemma 7.29.1, 03A0), so the unit
-and counit of the two pushforward adjunctions are invertible; the comparison is obtained by
-conjugating the square with them. Its inverse is `cocontinuousComparison`. -/
-noncomputable def cocontinuousComparisonIso :
-    f.inverseImageFunctor.obj ⋙ source.sheafPushforwardCocontinuous (Type w) J J' ≅
-      target.sheafPushforwardCocontinuous (Type w) K J' :=
-  haveI : (target.sheafPushforwardCocontinuous (Type w) K J').IsEquivalence :=
-    Functor.IsSpecialCocontinuous.directImage_isEquivalence target
-  haveI : (source.sheafPushforwardCocontinuous (Type w) J J').IsEquivalence :=
-    Functor.IsSpecialCocontinuous.directImage_isEquivalence source
-  (Functor.leftUnitor _).symm ≪≫
-    Functor.isoWhiskerRight
-      (asIso (target.sheafAdjunctionCocontinuous (Type w) K J').counit).symm _ ≪≫
-    Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft _ ((Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight (CatCommSq.iso (self := sq) _ _ _ _) _ ≪≫
-      Functor.isoWhiskerRight (Functor.leftUnitor _) _ ≪≫
-      (asIso (source.sheafAdjunctionCocontinuous (Type w) J J').unit).symm) ≪≫
-    Functor.rightUnitor _
-
-/-- The inverse of the common-site comparison is the base-change transformation of the square. -/
-theorem cocontinuousComparisonIso_inv :
-    (cocontinuousComparisonIso f source target sq).inv =
-      cocontinuousComparison f source target sq := sorry
-
 end Comparison
 
 end CommonSite
@@ -276,17 +166,6 @@ end CommonSite
 end MorphismOfTopoiIn.Factorization
 
 namespace Functor.IsDenseSubsite
-
-/-- Dense subsite presentations compose on the right with a dense subsite
-after an equivalence on the source side. -/
-theorem comp_of_equivalence_left
-    {C0 : Type*} [Category* C0]
-    {C' : Type*} [Category* C']
-    {J0 : GrothendieckTopology C0} {J' : GrothendieckTopology C'}
-    (a : C ⥤ C0) (v0 : C0 ⥤ C')
-    [a.IsDenseSubsite J J0] [a.IsEquivalence]
-    [v0.IsDenseSubsite J0 J'] :
-    (a ⋙ v0).IsDenseSubsite J J' := sorry
 
 end Functor.IsDenseSubsite
 

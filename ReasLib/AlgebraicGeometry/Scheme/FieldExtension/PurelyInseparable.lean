@@ -18,11 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.FieldExtension
 
-/-- The projection from base change along a purely inseparable field extension is a universal
-homeomorphism. -/
-instance instToSourceUniversalHomeomorphism
-    {k K : Type u} [Field k] [Field K] [Algebra k K] [IsPurelyInseparable k K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) :
-    UniversalHomeomorphism (toSource k K f) := sorry
-
 end AlgebraicGeometry.FieldExtension

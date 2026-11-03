@@ -60,35 +60,6 @@ def objIso {Y : C ⥤ C} {d : Y ⟶ 𝟭 C} {s : Y ⟶ Y ⋙ Y}
     U _⦋n⦌ ≅ Y ⁺⦋n⦌ :=
   eqToIso (hU.obj_eq n)
 
-/-- The forward map of `objIso` is the transport supplied by the realization witness. -/
-@[simp, stacks 0G5N "forward degree transport of a realization"]
-theorem objIso.hom_eqToHom {Y : C ⥤ C} {d : Y ⟶ 𝟭 C} {s : Y ⟶ Y ⋙ Y}
-    {U : SimplicialObject (C ⥤ C)} (hU : Realization d s U) (n : ℕ) :
-    (objIso hU n).hom = eqToHom (hU.obj_eq n) := sorry
-
-/-- The inverse map of `objIso` is the reverse transport supplied by the realization witness. -/
-@[simp, stacks 0G5N "inverse degree transport of a realization"]
-theorem objIso.inv_eqToHom {Y : C ⥤ C} {d : Y ⟶ 𝟭 C} {s : Y ⟶ Y ⋙ Y}
-    {U : SimplicialObject (C ⥤ C)} (hU : Realization d s U) (n : ℕ) :
-    (objIso hU n).inv = eqToHom (hU.obj_eq n).symm := sorry
-
-/-- The degree isomorphisms identify realization faces with insertion of the counit-like map. -/
-@[stacks 0G5N "face formula through the realization degree isomorphism"]
-theorem objIso.δ {Y : C ⥤ C} {d : Y ⟶ 𝟭 C} {s : Y ⟶ Y ⋙ Y}
-    {U : SimplicialObject (C ⥤ C)} (hU : Realization d s U)
-    {n : ℕ} (i : Fin (n + 2)) :
-    (objIso hU (n + 1)).hom ≫ IteratedEndofunctor.face d n i =
-      U.δ i ≫ (objIso hU n).hom := sorry
-
-/-- The degree isomorphisms identify realization degeneracies with insertion of the
-comultiplication-like map. -/
-@[stacks 0G5N "degeneracy formula through the realization degree isomorphism"]
-theorem objIso.σ {Y : C ⥤ C} {d : Y ⟶ 𝟭 C} {s : Y ⟶ Y ⋙ Y}
-    {U : SimplicialObject (C ⥤ C)} (hU : Realization d s U)
-    {n : ℕ} (i : Fin (n + 1)) :
-    (objIso hU n).hom ≫ IteratedEndofunctor.degeneracy s n i =
-      U.σ i ≫ (objIso hU (n + 1)).hom := sorry
-
 /-- Split degree `n + 1` of an iterated-endofunctor realization into the two consecutive
 degree blocks selected by `i`. -/
 @[stacks 0G5R "factorization of a realization degree"]
@@ -101,60 +72,6 @@ def splitIso {Y : C ⥤ C} {d : Y ⟶ 𝟭 C} {s : Y ⟶ Y ⋙ Y}
     NatIso.hcomp
       (hX.objIso (n - i.1)).symm
       (hX.objIso i.1).symm
-
-/-- The degree-zero counit-like map of a realization equalizes its two faces. -/
-@[stacks 0G5N "realization zero-face compatibility"]
-theorem zero_face {Y : C ⥤ C} {d : Y ⟶ 𝟭 C} {s : Y ⟶ Y ⋙ Y}
-    {U : SimplicialObject (C ⥤ C)}
-    (hU : Realization d s U) :
-    U.δ 0 ≫ (hU.objIso 0).hom ≫ d =
-      U.δ 1 ≫ (hU.objIso 0).hom ≫ d := sorry
-
-/-- The augmentation of a realization induced by its counit-like map. -/
-@[stacks 0G5N "iterated-endofunctor augmentation"]
-def augmentation {Y : C ⥤ C} {d : Y ⟶ 𝟭 C} {s : Y ⟶ Y ⋙ Y}
-    {U : SimplicialObject (C ⥤ C)}
-    (hU : Realization d s U) :
-    U ⟶ (const (C ⥤ C)).obj (𝟭 C) :=
-  ofZeroSimplex
-    ⟨(hU.objIso 0).hom ≫ d,
-      zero_face hU⟩
-
-/-- The induced augmentation has the specified degree-zero component. -/
-@[simp, stacks 0G5N "realization augmentation degree-zero component"]
-theorem augmentation.app_zero {Y : C ⥤ C} {d : Y ⟶ 𝟭 C} {s : Y ⟶ Y ⋙ Y}
-    {U : SimplicialObject (C ⥤ C)}
-    (hU : Realization d s U) :
-    (augmentation hU).app (op ⦋0⦌) =
-      (hU.objIso 0).hom ≫ d := sorry
-
-/-- A realization together with its counit-induced augmentation, as a bundled augmented
-simplicial object. -/
-@[stacks 0G5N "augmented iterated-endofunctor realization"]
-def augmented {Y : C ⥤ C} {d : Y ⟶ 𝟭 C} {s : Y ⟶ Y ⋙ Y}
-    {U : SimplicialObject (C ⥤ C)} (hU : Realization d s U) :
-    SimplicialObject.Augmented (C ⥤ C) where
-  left := U
-  right := 𝟭 C
-  hom := augmentation hU
-
-/-- The simplicial-object component of a bundled realization is the realized object. -/
-@[simp, stacks 0G5N "simplicial component of an augmented realization"]
-theorem augmented.left {Y : C ⥤ C} {d : Y ⟶ 𝟭 C} {s : Y ⟶ Y ⋙ Y}
-    {U : SimplicialObject (C ⥤ C)} (hU : Realization d s U) :
-    hU.augmented.left = U := sorry
-
-/-- The augmentation point of a bundled realization is the identity endofunctor. -/
-@[simp, stacks 0G5N "point of an augmented realization"]
-theorem augmented.right {Y : C ⥤ C} {d : Y ⟶ 𝟭 C} {s : Y ⟶ Y ⋙ Y}
-    {U : SimplicialObject (C ⥤ C)} (hU : Realization d s U) :
-    hU.augmented.right = 𝟭 C := sorry
-
-/-- The structure map of a bundled realization is its counit-induced augmentation. -/
-@[simp, stacks 0G5N "map of an augmented realization"]
-theorem augmented.hom {Y : C ⥤ C} {d : Y ⟶ 𝟭 C} {s : Y ⟶ Y ⋙ Y}
-    {U : SimplicialObject (C ⥤ C)} (hU : Realization d s U) :
-    hU.augmented.hom = augmentation hU := sorry
 
 end Realization
 

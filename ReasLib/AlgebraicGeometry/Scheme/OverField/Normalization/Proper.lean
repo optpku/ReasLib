@@ -31,14 +31,4 @@ namespace AlgebraicGeometry.SchemeOverField.Normalization
 
 variable {k : Type u} [Field k]
 
-/-- The normalization of a proper scheme over a field is proper over the same field. -/
-instance instIsProperNormalization
-    (X : SchemeOverField k) [IsProper X.hom] :
-    IsProper (SchemeOverField.normalization X).hom := sorry
-
-/-- The normalization of a projective scheme over a field is projective over the same field. -/
-instance instProjectiveNormalization
-    (X : SchemeOverField k) [Projective X.hom] :
-    Projective (SchemeOverField.normalization X).hom := sorry
-
 end AlgebraicGeometry.SchemeOverField.Normalization

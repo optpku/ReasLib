@@ -49,7 +49,3 @@ open scoped MorphismOfTopoiIn
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Etale.SmallToBig.smallBigInverseImageSquare :
-  {S : Scheme.{u}} → {X Y : AlgebraicSpace S} → (f : Y ⟶ X) →
-    (SmallToBig.siteMorphismOfTopoi X)⁻¹ ⋙ (Big.morphismOfTopoi f)⁻¹ ≅
-      (smallEtaleMorphismOfTopoi f)⁻¹ ⋙ (SmallToBig.siteMorphismOfTopoi Y)⁻¹)

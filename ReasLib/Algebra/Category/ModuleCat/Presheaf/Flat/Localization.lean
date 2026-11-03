@@ -40,12 +40,6 @@ noncomputable abbrev structureModule
       (𝟙 ((Over.forget U).op ⋙ ringPresheaf 𝒪))).obj
     (PresheafOfModules.unit ((Over.forget U).op ⋙ ringPresheaf 𝒪))
 
-/-- A localized structure module represented by an object is flat. -/
-@[stacks 03EV "presheaf", instance]
-theorem structureModule_isFlat
-    (𝒪 : Cᵒᵖ ⥤ CommRingCat.{u}) (U : C) :
-    PresheafOfModules.IsFlat (structureModule 𝒪 U) := sorry
-
 end PresheafOfModules.Localization
 
 namespace SheafOfModules.RingedSite
@@ -70,22 +64,5 @@ scoped notation:max "j![" 𝒪:max ", " U:max "]" =>
   localizedStructureModuleExtensionByZero 𝒪 U
 
 end LocalizedStructureModuleExtensionByZero
-
-/-- Flatness is preserved by restriction to a slice site. -/
-@[stacks 0E8J, instance]
-theorem isFlat_over
-    (𝒪 : Sheaf J CommRingCat.{max u v}) (U : C)
-    [HasWeakSheafify (J.over U) AddCommGrpCat]
-    [(J.over U).WEqualsLocallyBijective AddCommGrpCat]
-    (ℱ : ringedSiteModuleCategory J 𝒪)
-    [IsFlat 𝒪 ℱ] :
-    IsFlat (𝒪.over U) (ℱ.over U) := sorry
-
-/-- The structure module represented by an object of a ringed site is flat. -/
-@[stacks 03EV "sheaf", stacks 05NH, instance]
-theorem localizedStructureModuleExtensionByZero_isFlat
-    (𝒪 : Sheaf J CommRingCat.{max u v}) (U : C)
-    [(SheafOfModules.Localization.restriction (ringSheaf J 𝒪) U).IsRightAdjoint] :
-    IsFlat 𝒪 (localizedStructureModuleExtensionByZero 𝒪 U) := sorry
 
 end SheafOfModules.RingedSite

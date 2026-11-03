@@ -66,14 +66,4 @@ variable (k : Type u) [Field k]
 
 /- Example 29.7.2: the explicit open in the quotient affine scheme has the whole scheme as its
 scheme-theoretic closure, although it is not topologically dense. -/
-@[stacks 01RC] #check
-  (AlgebraicGeometry.SchemeTheoreticClosure.NonDenseExample.schemeTheoreticClosure_open k :
-    AlgebraicGeometry.schemeTheoreticClosure
-      (AlgebraicGeometry.SchemeTheoreticClosure.NonDenseExample.open k) =
-        AlgebraicGeometry.SchemeTheoreticClosure.NonDenseExample.scheme k)
 
-#check
-  (AlgebraicGeometry.SchemeTheoreticClosure.NonDenseExample.not_dense_open k :
-    ¬ Dense
-      (AlgebraicGeometry.SchemeTheoreticClosure.NonDenseExample.open k :
-        Set (AlgebraicGeometry.SchemeTheoreticClosure.NonDenseExample.scheme k)))

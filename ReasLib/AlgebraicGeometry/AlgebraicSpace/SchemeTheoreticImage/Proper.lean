@@ -27,22 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticImage
 
-/-- In a commutative triangle of algebraic spaces over a scheme, if the source
-is proper over the base and the target is separated and locally of finite type
-over the base, the comparison to the scheme-theoretic image is surjective. -/
-theorem surjective_toImage {S : Scheme.{u}} {X Y B Z : AlgebraicSpace S}
-    (h : X ⟶ Y) (f : X ⟶ B) (g : Y ⟶ B) (toImage : X ⟶ Z) (ι : Z ⟶ Y)
-    (hcomm : h ≫ g = f) [Proper f] [Separated g] [LocallyOfFiniteType g]
-    [IsSchemeTheoreticImage h toImage ι] : Surjective toImage :=
-  sorry
-
-/-- In a commutative triangle of algebraic spaces over a scheme, if the source
-is proper over the base and the target is separated and locally of finite type
-over the base, the scheme-theoretic image is proper over the base. -/
-theorem proper_comp {S : Scheme.{u}} {X Y B Z : AlgebraicSpace S}
-    (h : X ⟶ Y) (f : X ⟶ B) (g : Y ⟶ B) (toImage : X ⟶ Z) (ι : Z ⟶ Y)
-    (hcomm : h ≫ g = f) [Proper f] [Separated g] [LocallyOfFiniteType g]
-    [IsSchemeTheoreticImage h toImage ι] : Proper (ι ≫ g) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticImage

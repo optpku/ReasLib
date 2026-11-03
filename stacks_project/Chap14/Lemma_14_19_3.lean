@@ -45,12 +45,5 @@ variable [U.HasPointwiseCoskeleton]
 
 /- The reusable compatibility bridge identifies this limit coordinate with the component of the
 objectwise right-Kan-extension counit. -/
-@[stacks 0184 "Lemma 14.19.3: compatibility with the right Kan extension counit"]
-#check
-  (SimplicialObject.Truncated.coskeleton.degree.inRange.iso.counit U hn :
-    (SimplicialObject.Truncated.coskeleton.degree.isoLimit U ⦋n⦌).hom ≫
-        (SimplicialObject.Truncated.coskeleton.degree.inRange.iso U hn).hom =
-      ((SimplexCategory.Truncated.inclusion m).op.rightKanExtensionCounit U).app
-        (op ⦋n, hn⦌ₘ))
 
 end CategoryTheory

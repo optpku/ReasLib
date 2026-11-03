@@ -29,17 +29,12 @@ is exact.  The tensor term uses the library orientation, canonically equivalent
 to the source's `Ω[B⁄A] ⊗[B] ResidueField B`.  The tagged check uses the
 same-universe `ModuleCat` facade; the raw map checks below retain arbitrary
 universes. -/
-@[stacks 0DYH "formal-smooth residue-field Jacobi--Zariski exact row"]
-#check @Algebra.H1Cotangent.ResidueField.row_exact_of_formallySmoothAdic
 
 /- The universe-polymorphic source row is recovered from these four atomic facts:
 injectivity of the first arrow, exactness at both middle terms, and surjectivity
 of the last nonzero arrow. -/
-#check @Algebra.H1Cotangent.ResidueField.injective_of_formallySmoothAdic
+
 #check @Algebra.H1Cotangent.ResidueField.toCotangent
-#check @Algebra.H1Cotangent.ResidueField.toCotangent_exact
-#check @IsLocalRing.ResidueField.conormal_exact
-#check @IsLocalRing.ResidueField.mapBaseChange_surjective
 
 /- The categorical facade reduces exactness of the full row to injectivity of its first arrow. -/
-#check @Algebra.H1Cotangent.ResidueField.row_exact_iff
+

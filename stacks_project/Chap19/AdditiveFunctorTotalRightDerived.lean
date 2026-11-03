@@ -33,6 +33,5 @@ variable (F : A ⥤ B) [F.Additive] [IsGrothendieckAbelian.{w} A] [HasDerived F]
   (functor F : DerivedCategory A ⥤ DerivedCategory B)
 
 #check @CategoryTheory.Functor.RightDerived.KInjective.unit
-#check @CategoryTheory.Functor.RightDerived.KInjective.isRightDerived
 
 end CategoryTheory.Functor.RightDerived.KInjective

@@ -48,62 +48,6 @@ variable {X Y : C}
 
 namespace postcompose
 
-/-- The contravariant costructured-arrow component induced by a target
-`2`-morphism.
-
-For `η : f ⟶ g`, the source map is `𝟙 S.left`. Its normalized comparison
-continues the comparison of `𝟙 (postcompose.obj f S)` with the structural cell
-`postcompose.cell η S`. -/
-def cellComponent
-    {f g : X ⟶ Y} (η : f ⟶ g)
-    (S : ColaxCostructuredArrow K X) :
-    obj g S ⟶ obj f S :=
-  ColaxCostructuredArrow.homMk (K := K) (X := Y)
-    (𝟙 S.left)
-    (ColaxCostructuredArrow.fac (K := K) (X := Y)
-        (𝟙 (obj f S)) ≫
-      cell η S)
-
-/-- A component induced by a target `2`-morphism acts by the identity on the
-source object. -/
-@[simp]
-theorem cellComponent.map
-    {f g : X ⟶ Y} (η : f ⟶ g)
-    (S : ColaxCostructuredArrow K X) :
-    ColaxCostructuredArrow.map (K := K) (X := Y)
-        (cellComponent η S) =
-      𝟙 S.left := sorry
-
-/-- The normalized comparison of a component induced by a target cell is the
-identity comparison followed by the postcomposed structural cell. -/
-@[simp]
-theorem cellComponent.fac
-    {f g : X ⟶ Y} (η : f ⟶ g)
-    (S : ColaxCostructuredArrow K X) :
-    ColaxCostructuredArrow.fac (K := K) (X := Y)
-        (cellComponent η S) =
-      ColaxCostructuredArrow.fac (K := K) (X := Y)
-          (𝟙 (obj f S)) ≫
-        cell η S := sorry
-
-/-- The component induced by an identity target cell is the identity
-costructured-arrow morphism. -/
-@[simp]
-theorem cellComponent.id
-    (f : X ⟶ Y) (S : ColaxCostructuredArrow K X) :
-    cellComponent (𝟙 f) S =
-      𝟙 (obj f S) := sorry
-
-/-- Components reverse vertical composition of target cells, as forced by the
-colax orientation of costructured-arrow morphisms. -/
-@[simp]
-theorem cellComponent.comp
-    {f g h : X ⟶ Y} (η : f ⟶ g) (θ : g ⟶ h)
-    (S : ColaxCostructuredArrow K X) :
-    cellComponent (η ≫ θ) S =
-      cellComponent θ S ≫
-        cellComponent η S := sorry
-
 /- Data and axiom audit (mathlib 4.32):
 
 `postcompose.cellComponent` has the explicit source map `𝟙 S.left`. Its

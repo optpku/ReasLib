@@ -45,56 +45,6 @@ variable (α : L ⋙ F₁ ⟶ F₀)
 
 namespace RightExtension.precomp₂
 
-/-- The canonical instance form of right Kan extension pasting. The `precomp₂` namespace
-keeps the downstream name short while retaining the full mathematical owner. -/
-@[stacks 002L "canonical instance for pasting right Kan extensions"]
-instance isKan
-    [F₁.IsRightKanExtension α] {b : L'.RightExtension F₁}
-    [b.left.IsRightKanExtension b.hom] :
-    ((RightExtension.precomp₂ L' α).obj b).left.IsRightKanExtension
-      ((RightExtension.precomp₂ L' α).obj b).hom := sorry
-
-/-- Cancel the first right Kan extension from a pasted right Kan extension. This remains an
-explicit theorem rather than an instance, avoiding a typeclass-search cycle with `isKan`. -/
-@[stacks 002L "explicit cancellation for pasted right Kan extensions"]
-theorem isKanOf
-    [F₁.IsRightKanExtension α] {b : L'.RightExtension F₁}
-    [((RightExtension.precomp₂ L' α).obj b).left.IsRightKanExtension
-      ((RightExtension.precomp₂ L' α).obj b).hom] :
-    b.left.IsRightKanExtension b.hom := sorry
-
-/-- Under a right Kan extension along the first functor, universality before and after
-`precomp₂` is equivalent. -/
-@[stacks 002L "right Kan extension criterion in the precomp₂ namespace"]
-theorem isKan_iff
-    [F₁.IsRightKanExtension α] (b : L'.RightExtension F₁) :
-    b.left.IsRightKanExtension b.hom ↔
-      ((RightExtension.precomp₂ L' α).obj b).left.IsRightKanExtension
-        ((RightExtension.precomp₂ L' α).obj b).hom := sorry
-
-/-- Canonical pasting criterion after replacing the composite indexing functor by an
-isomorphic functor. The pasted counit is displayed explicitly, so callers need not supply a
-separate morphism and coherence proof. -/
-@[stacks 002L "right Kan extension criterion with a canonical pasted counit"]
-theorem isKan_iff_iso
-    [F₁.IsRightKanExtension α]
-    (L'' : C ⥤ D') (e : L ⋙ L' ≅ L'') (β : L' ⋙ F₂ ⟶ F₁) :
-    F₂.IsRightKanExtension β ↔
-      F₂.IsRightKanExtension
-        (whiskerRight e.inv F₂ ≫
-          (Functor.associator _ _ _).hom ≫ whiskerLeft L β ≫ α) := sorry
-
-/-- Right Kan extension is stable under pasting and cancellation, allowing the composite
-indexing functor to be replaced by a naturally isomorphic functor. -/
-@[stacks 002L "right Kan extension pasting and cancellation"]
-theorem isKan_iff_of_eq
-    [F₁.IsRightKanExtension α]
-    (L'' : C ⥤ D') (e : L ⋙ L' ≅ L'')
-    (β : L' ⋙ F₂ ⟶ F₁) (γ : L'' ⋙ F₂ ⟶ F₀)
-    (hγ : whiskerRight e.inv F₂ ≫
-      (Functor.associator _ _ _).hom ≫ whiskerLeft L β ≫ α = γ) :
-    F₂.IsRightKanExtension β ↔ F₂.IsRightKanExtension γ := sorry
-
 end RightExtension.precomp₂
 
 end CategoryTheory.Functor

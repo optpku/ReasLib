@@ -26,24 +26,6 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 namespace qCohHigherDirectImageFunctor
 
-/-- Quasi-coherent higher direct image along a quasi-compact quasi-separated
-morphism of algebraic stacks preserves coproducts indexed by a type in the
-ambient universe. -/
-instance preservesCoproducts {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [AlgebraicStack.QuasiCompact f] [AlgebraicStack.QuasiSeparated f]
-    (i : ℕ) (I : Type u) :
-    PreservesColimitsOfShape (Discrete I) (qCohHigherDirectImageFunctor f i) := sorry
-
-/-- Quasi-coherent higher direct image along a quasi-compact quasi-separated
-morphism of algebraic stacks preserves filtered colimits of shape `J : Type u`
-with `[Category.{u} J]`. -/
-instance preservesFilteredColimits {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    [AlgebraicStack.QuasiCompact f] [AlgebraicStack.QuasiSeparated f]
-    (i : ℕ) :
-    PreservesFilteredColimitsOfSize.{u, u} (qCohHigherDirectImageFunctor f i) := sorry
-
 end qCohHigherDirectImageFunctor
 
 end AlgebraicGeometry.GroupoidsOver

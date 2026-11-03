@@ -29,11 +29,3 @@ open SheafOfModules
 @[stacks 06YK "cohomology evaluated at an object of the site"]
 #check @cohomologyAtObjectFunctor
 
-@[stacks 06YK "underlying additive cohomology presheaf comparison"]
-#check @cohomologyPresheafFunctor_toPresheaf_isomorphic
-
-@[stacks 06YK "objectwise underlying additive cohomology presheaf comparison"]
-#check @cohomologyPresheaf_toPresheaf_isomorphic
-
-@[stacks 06YK "cohomology comparison after evaluation at a site object"]
-#check @cohomologyAtObject_isomorphic

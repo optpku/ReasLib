@@ -158,42 +158,6 @@ section Equiv
 variable [PreservesFiniteLimits L]
 variable [PreservesFiniteColimits R]
 
-/-- Applying the two exact adjoints and then the adjunction unit and counit is
-the identity on Ext in the left-adjoint category. -/
-@[simp, stacks 087N "Ext adjunction left inverse"]
-theorem adjoint_comparison (adj : L ⊣ R) (X : C) (Y : D) (n : ℕ)
-    (x : Ext.{w'} (L.obj X) Y n) :
-    adjoint adj X Y n (comparison adj X Y n x) = x := sorry
-
-/-- Applying the two exact adjoints and then the adjunction unit and counit is
-the identity on Ext in the right-adjoint category. -/
-@[simp, stacks 087N "Ext adjunction right inverse"]
-theorem comparison_adjoint (adj : L ⊣ R) (X : C) (Y : D) (n : ℕ)
-    (x : Ext.{w} X (R.obj Y) n) :
-    comparison adj X Y n (adjoint adj X Y n x) = x := sorry
-
-/-- An exact adjunction induces an additive equivalence on Ext groups. -/
-@[stacks 087N "Ext equivalence of an exact adjunction"]
-noncomputable def equiv (adj : L ⊣ R) (X : C) (Y : D) (n : ℕ) :
-    Ext.{w'} (L.obj X) Y n ≃+ Ext.{w} X (R.obj Y) n where
-  toFun := comparison adj X Y n
-  invFun := adjoint adj X Y n
-  left_inv := adjoint_comparison adj X Y n
-  right_inv := comparison_adjoint adj X Y n
-  map_add' := (comparison adj X Y n).map_add
-
-/-- The forward map of the Ext equivalence is the unit comparison. -/
-@[simp, stacks 087N "Ext equivalence forward map"]
-theorem equiv_apply (adj : L ⊣ R) (X : C) (Y : D) (n : ℕ)
-    (x : Ext.{w'} (L.obj X) Y n) :
-    equiv adj X Y n x = comparison adj X Y n x := rfl
-
-/-- The inverse map of the Ext equivalence is the counit comparison. -/
-@[simp, stacks 087N "Ext equivalence inverse map"]
-theorem equiv_symm_apply (adj : L ⊣ R) (X : C) (Y : D) (n : ℕ)
-    (x : Ext.{w} X (R.obj Y) n) :
-    (equiv adj X Y n).symm x = adjoint adj X Y n x := rfl
-
 end Equiv
 
 end CategoryTheory.Adjunction.Ext

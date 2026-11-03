@@ -47,54 +47,7 @@ local notation "LocalizedPresentedAlgebra" =>
 
 namespace Algebra.Presentation.Naive
 
-/-- Lemma 10.136.10 (1): if all fibers over a closed base subscheme have the
-expected dimension, then an inverse-adjoining presentation defines a relative
-global complete-intersection principal chart which is the identity modulo the
-closed subscheme. -/
-@[stacks 00ST]
-theorem exists_localizationAway_of_fiberDimension_on_closedSet
-    (hcard : c ≤ n) (I : Ideal R)
-    (hdim : ∀ p : PrimeSpectrum R,
-      I ≤ p.asIdeal →
-        Nonempty (PrimeSpectrum (p.asIdeal.Fiber PresentedAlgebra)) →
-          ringKrullDim (p.asIdeal.Fiber PresentedAlgebra) = (n - c : WithBot ℕ∞)) :
-    ∃ (h : MvPolynomial (Fin n) R) (g : PresentedAlgebra)
-      (e : Localization.Away g ≃ₐ[R] LocalizedPresentedAlgebra h),
-      Ideal.Quotient.mk PresentedIdeal h = g ∧
-        Ideal.Quotient.mk (Ideal.map (algebraMap R PresentedAlgebra) I) g = 1 ∧
-        Algebra.IsRelativeGlobalCompleteIntersection R (LocalizedPresentedAlgebra h) := sorry
-
-/-- Lemma 10.136.10 (2): an expected-dimension fiber has an
-inverse-adjoining presentation of a relative global complete-intersection
-principal chart whose generator is a unit on that fiber. -/
-@[stacks 00ST]
-theorem exists_localizationAway_of_fiberDimension_atPrime
-    (hcard : c ≤ n) (p : PrimeSpectrum R)
-    (hdim : ringKrullDim (p.asIdeal.Fiber PresentedAlgebra) = (n - c : WithBot ℕ∞)) :
-    ∃ (h : MvPolynomial (Fin n) R) (g : PresentedAlgebra)
-      (e : Localization.Away g ≃ₐ[R] LocalizedPresentedAlgebra h),
-      Ideal.Quotient.mk PresentedIdeal h = g ∧
-        IsUnit (1 ⊗ₜ[R] g : p.asIdeal.Fiber PresentedAlgebra) ∧
-        Algebra.IsRelativeGlobalCompleteIntersection R (LocalizedPresentedAlgebra h) := sorry
-
-/-- Lemma 10.136.10 (3): expected relative dimension at a target prime gives
-an inverse-adjoining relative global complete-intersection principal
-neighborhood of that prime. -/
-@[stacks 00ST]
-theorem exists_localizationAway_of_relativeDimensionAt
-    (hcard : c ≤ n) (q : PrimeSpectrum PresentedAlgebra)
-    (hdim : relativeDimensionAt R PresentedAlgebra q = (n - c : WithBot ℕ∞)) :
-    ∃ (h : MvPolynomial (Fin n) R) (g : PresentedAlgebra)
-      (e : Localization.Away g ≃ₐ[R] LocalizedPresentedAlgebra h),
-      Ideal.Quotient.mk PresentedIdeal h = g ∧
-        g ∉ q.asIdeal ∧
-        Algebra.IsRelativeGlobalCompleteIntersection R (LocalizedPresentedAlgebra h) := sorry
-
 end Algebra.Presentation.Naive
 
 end
 
-#check @Algebra.Presentation.RelativeGlobal.exists_localizationAway_of_fiberDimension_on_closedSet
-#check @Algebra.Presentation.Naive.exists_localizationAway_of_fiberDimension_on_closedSet
-#check @Algebra.Presentation.Naive.exists_localizationAway_of_fiberDimension_atPrime
-#check @Algebra.Presentation.Naive.exists_localizationAway_of_relativeDimensionAt

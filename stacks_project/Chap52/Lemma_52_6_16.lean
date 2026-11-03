@@ -30,10 +30,5 @@ variable {O O' : Sheaf J CommRingCat.{u}} {r : ℕ}
 
 /- Lemma 52.6.16: a flat morphism inducing an isomorphism on the quotients by a finite
 family of global sections induces a quasi-isomorphism of extended alternating Čech complexes. -/
-@[stacks 099H] #check (SheafOfModules.RingedSite.ExtendedCech.map_quasiIso :
-  ∀ (alpha : O ⟶ O') (h_flat : IsFlatHom alpha)
-    (f : Fin r → (unitModule J O).sections)
-    [IsIso (IdealSheaf.TargetQuotient.ringMap alpha (generatedIdeal f))],
-    QuasiIso (map alpha f))
 
 end SheafOfModules.RingedSite.ExtendedCech

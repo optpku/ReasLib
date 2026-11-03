@@ -22,5 +22,4 @@ file records the textbook entry point.
 
 -- Lemma 10.162.4, tag `032S`: an essentially finite-type algebra over a
 -- universally Japanese ring is universally Japanese.
-@[stacks 032S]
-#check @UniversallyJapaneseRing.of_essFiniteType
+

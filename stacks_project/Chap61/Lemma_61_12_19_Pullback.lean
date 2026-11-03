@@ -19,8 +19,3 @@ universe u
 #check (AlgebraicGeometry.Scheme.smallProetalePullback :
   ∀ {S T : Scheme.{u}}, (T ⟶ S) → S.ProEt ⥤ T.ProEt)
 
-#check (AlgebraicGeometry.Scheme.smallProetalePullback_isContinuous :
-  ∀ {S T : Scheme.{u}} (f : T ⟶ S),
-    Functor.IsContinuous (AlgebraicGeometry.Scheme.smallProetalePullback f)
-      (AlgebraicGeometry.Scheme.ProEt.topology S)
-      (AlgebraicGeometry.Scheme.ProEt.topology T))

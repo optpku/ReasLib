@@ -27,10 +27,4 @@ namespace AlgebraicGeometry
 
 variable {X S : Scheme.{u}}
 
-/-- The relative differential sheaf of a locally finite type morphism of schemes is a finite-type
-module sheaf. -/
-instance isFiniteType_differentials_of_locallyOfFiniteType
-    (f : X ⟶ S) [LocallyOfFiniteType f] :
-    (Ω[f.toShHom]).IsFiniteType := sorry
-
 end AlgebraicGeometry

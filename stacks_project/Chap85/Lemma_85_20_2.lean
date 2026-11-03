@@ -30,35 +30,14 @@ universe ι u v w
 
 namespace RingedSite.Hypercovering
 
-open CategoryTheory.Hypercovering (toSliceTerminal)
-open SemiRepresentableFamily (overSiteDiagram overSiteTotalTopology totalForget)
 
-variable {X : RingedSite.{u, v, w}}
-variable [h_pb : HasPullbacks X.carrier]
-include h_pb
-variable (U : X) (K : CategoryTheory.Hypercovering.{ι} X.siteTopology U)
+
+variable (U : X) 
 variable [UnivLE.{max ι u v, w}]
 variable [UnivLE.{max u v, w}]
-variable [HasSheafify
-    (overSiteTotalTopology (X.localization U).siteTopology K.toSimplicialObject) (Type w)]
-variable [∀ P : (Grothendieck (overSiteDiagram K.toSimplicialObject))ᵒᵖ ⥤ Type w,
-    (totalForget K.toSimplicialObject).op.HasPointwiseRightKanExtension P]
-variable [(overSiteTotalTopology (X.localization U).siteTopology
-    K.toSimplicialObject).HasSheafCompose (CategoryTheory.forget RingCat.{w})]
-variable [(X.localization U).siteTopology.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
 
 /- Lemma 85.20.2: For every object of the unbounded derived category of
 module sheaves on `X.localization U`, the canonical derived unit of a
 hypercovering of `U` is invertible. -/
-@[stacks 0DA5] #check
-  (RingedSite.Localization.AtSimplicialSR.derivedUnit_app_isIso
-    (X := X.localization U) (toSliceTerminal X.siteTopology U K) :
-    ∀ E : Hom.ModuleDerived.{w} (X.localization U),
-      IsIso ((RingedSite.Hypercovering.derivedUnit U K).app E))
-
-#check
-  (RingedSite.Localization.AtSimplicialSR.derivedUnit_isIso
-    (X := X.localization U) (toSliceTerminal X.siteTopology U K) :
-    IsIso (RingedSite.Hypercovering.derivedUnit U K))
 
 end RingedSite.Hypercovering

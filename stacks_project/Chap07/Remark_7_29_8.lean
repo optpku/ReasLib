@@ -22,6 +22,3 @@ API owned by `MorphismOfTopoiIn.Factorization.CommonSite`.
 finite-limit site with special-cocontinuous presentations from both sides. -/
 @[stacks 03CK "common site"] #check @CategoryTheory.MorphismOfTopoiIn.Factorization.CommonSite
 
-@[stacks 03CK "existence"] #check @CategoryTheory.MorphismOfTopoiIn.Factorization.CommonSite.exists_of_equivalence
-
-@[stacks 03CK "comparison"] #check @CategoryTheory.MorphismOfTopoiIn.Factorization.CommonSite.cocontinuousComparisonIso

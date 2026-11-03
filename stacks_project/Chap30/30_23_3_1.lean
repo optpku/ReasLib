@@ -22,6 +22,4 @@ variable (X : Scheme.{u}) [IsNoetherian X] (I : X.IdealSheafData)
 `Coh(𝒪_X) ⟶ Coh(X, 𝓘)`,
 `ℱ ↦ completion ℱ`.
 -/
-@[stacks 0880] #check
-  (Scheme.CoherentCompletion.functor I :
-    RingedSpace.Coh X.toRingedSpace ⥤ Scheme.CoherentFormalModules X I)
+

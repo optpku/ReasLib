@@ -92,36 +92,6 @@ def of {R : Type u} {S : Type v} [CommRing R] [CommRing S]
   base_residueField_bijective := base_residueField_bijective
   total_residueField_bijective := total_residueField_bijective
 
-/-- Both horizontal maps of an elementary étale localization are étale. -/
-theorem etale_spec {R : Type u} {S : Type v} [CommRing R] [CommRing S]
-    {f : R →+* S} {p : PrimeSpectrum R} {q : PrimeSpectrum S}
-    {hq : p.asIdeal = q.asIdeal.comap f} (L : ElementaryEtaleLocalization f p q hq) :
-    L.base.Etale ∧ L.total.Etale := sorry
-
-/-- Both canonical residue-field maps of an elementary étale localization are bijective. -/
-theorem residueField_spec {R : Type u} {S : Type v} [CommRing R] [CommRing S]
-    {f : R →+* S} {p : PrimeSpectrum R} {q : PrimeSpectrum S}
-    {hq : p.asIdeal = q.asIdeal.comap f} (L : ElementaryEtaleLocalization f p q hq) :
-    Function.Bijective
-        (Ideal.ResidueField.map p.asIdeal L.p'.asIdeal L.base L.base_comap) ∧
-      Function.Bijective
-        (Ideal.ResidueField.map q.asIdeal L.q'.asIdeal L.total L.total_comap) := sorry
-
-/-- The ring-map square, prime contractions, étaleness conditions, and canonical
-residue-field maps satisfy all defining properties of an elementary étale localization. -/
-theorem spec {R : Type u} {S : Type v} [CommRing R] [CommRing S]
-    {f : R →+* S} {p : PrimeSpectrum R} {q : PrimeSpectrum S}
-    {hq : p.asIdeal = q.asIdeal.comap f} (L : ElementaryEtaleLocalization f p q hq) :
-    L.right.comp L.base = L.total.comp f ∧
-      p.asIdeal = L.p'.asIdeal.comap L.base ∧
-      q.asIdeal = L.q'.asIdeal.comap L.total ∧
-      L.p'.asIdeal = L.q'.asIdeal.comap L.right ∧
-      L.base.Etale ∧ L.total.Etale ∧
-      Function.Bijective
-          (Ideal.ResidueField.map p.asIdeal L.p'.asIdeal L.base L.base_comap) ∧
-        Function.Bijective
-          (Ideal.ResidueField.map q.asIdeal L.q'.asIdeal L.total L.total_comap) := sorry
-
 end ElementaryEtaleLocalization
 
 end RingHom

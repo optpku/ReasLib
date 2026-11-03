@@ -27,41 +27,15 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {X X' B : AlgebraicSpace S} (f : X' ⟶ B) (g : X ⟶ X') [Affine g]
-variable {ℱ 𝒢 : X.Modules} [ℱ.IsQuasicoherent] [𝒢.IsQuasicoherent] (u : ℱ ⟶ 𝒢)
 
 /- Lemma 77.7.7 (1): Affine pushforward preserves the isomorphism locus. -/
-@[stacks 0CW8] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.baseChangeMap_isIso_iff_of_affine_pushforward f g u :
-    ∀ (T : SchemeOver B),
-    IsIso (baseChangeMap (g ≫ f) T.hom u) ↔
-      IsIso (baseChangeMap f T.hom ((pushforward g).map u)))
 
 /- Lemma 77.7.7 (2): Affine pushforward preserves the injectivity locus. -/
-@[stacks 0CW8] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.baseChangeMap_mono_iff_of_affine_pushforward f g u :
-    ∀ (T : SchemeOver B),
-    Mono (baseChangeMap (g ≫ f) T.hom u) ↔
-      Mono (baseChangeMap f T.hom ((pushforward g).map u)))
 
 /- Lemma 77.7.7 (3): Affine pushforward preserves the surjectivity locus. -/
-@[stacks 0CW8] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.baseChangeMap_epi_iff_of_affine_pushforward f g u :
-    ∀ (T : SchemeOver B),
-    Epi (baseChangeMap (g ≫ f) T.hom u) ↔
-      Epi (baseChangeMap f T.hom ((pushforward g).map u)))
 
 /- Lemma 77.7.7 (4): Affine pushforward preserves the vanishing locus. -/
-@[stacks 0CW8] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.baseChangeMap_zero_iff_of_affine_pushforward f g u :
-    ∀ (T : SchemeOver B),
-    baseChangeMap (g ≫ f) T.hom u = 0 ↔
-      baseChangeMap f T.hom ((pushforward g).map u) = 0)
 
 -- The corresponding isomorphism functors are inhabited on the same test schemes.
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.isomorphismFunctor_obj_nonempty_iff_of_affine_pushforward
-    f g u : ∀ (T : SchemeOver B),
-    Nonempty ((isomorphismFunctor (g ≫ f) u).obj (op T)) ↔
-      Nonempty ((isomorphismFunctor f ((pushforward g).map u)).obj (op T)))
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

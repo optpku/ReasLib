@@ -37,17 +37,6 @@ variable [HasSheafify (J.over X) AddCommGrpCat.{max u v}]
 variable [HasSheafify (J.over Y') AddCommGrpCat.{max u v}]
 variable [HasSheafify (J.over Y) AddCommGrpCat.{max u v}]
 
-/-- The derived inverse-image square associated to a commutative square in the base category. -/
-@[stacks 015F "derived inverse-image square on slice sites"]
-noncomputable def squareIso (hcomm : i ≫ f = p ≫ g) :
-    Over.pullback J g ⋙ Over.pullback J p ≅
-      Over.pullback J f ⋙ Over.pullback J i :=
-  ExactFunctor.MapDerivedCategory.squareIso
-    (Over.pullbackExact J g) (Over.pullbackExact J p)
-    (Over.pullbackExact J f) (Over.pullbackExact J i)
-    ((exactFunctor _ _).isoMk
-      (J.overMapPullbackSquare AddCommGrpCat.{max u v} i p f g hcomm).symm)
-
 end CategoryTheory.GrothendieckTopology.Derived.Over.Pullback
 
 end

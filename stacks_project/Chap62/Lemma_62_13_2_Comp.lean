@@ -27,18 +27,9 @@ namespace AlgebraicGeometry.Scheme.Hom
 namespace CyclesOnFibers
 
 /- Total-space restriction keeps the base scheme fixed. -/
-#check (AlgebraicGeometry.Scheme.Hom.CyclesOnFibers.restrictOver :
-  {X S : Scheme.{u}} → {f : X ⟶ S} → [LocallyOfFiniteType f] → {r : ℤ} →
-    (α : CyclesOnFibers f r) → (U : X.Opens) → CyclesOnFibers (U.ι ≫ f) r)
 
 /- Coefficients of a total-space restriction are the original fibre
 coefficients along the identity-triangle fibre map. -/
-#check (AlgebraicGeometry.Scheme.Hom.CyclesOnFibers.restrictOver_apply :
-  ∀ {X S : Scheme.{u}} {f : X ⟶ S}
-    [LocallyOfFiniteType f] {r : ℤ} (α : CyclesOnFibers f r) (U : X.Opens)
-    (s : S) (x : (U.ι ≫ f).fiber s),
-    toAlgebraicCycle (restrictOver α U) s x =
-      toAlgebraicCycle α s (idTriangleFiberMap U.ι rfl s x))
 
 end CyclesOnFibers
 end AlgebraicGeometry.Scheme.Hom

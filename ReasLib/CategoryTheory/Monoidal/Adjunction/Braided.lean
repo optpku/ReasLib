@@ -30,20 +30,6 @@ variable {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D] [BraidedCatego
 variable {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
 variable [L.Braided]
 
-/-- The canonical lax braided structure on a right adjoint of a braided monoidal functor.
-Its lax monoidal data are exactly `Adjunction.rightAdjointLaxMonoidal`; only compatibility with
-the braidings is additional proof data. -/
-@[stacks 0B6C "braided right-adjoint tensor structure", implicit_reducible]
-noncomputable def rightAdjointLaxBraided : R.LaxBraided where
-  toLaxMonoidal := adj.rightAdjointLaxMonoidal
-  braided := sorry
-
-/-- Forgetting braiding from `rightAdjointLaxBraided` recovers Mathlib's canonical right-adjoint
-lax monoidal structure. -/
-@[simp]
-theorem rightAdjointLaxBraided_toLaxMonoidal :
-    adj.rightAdjointLaxBraided.toLaxMonoidal = adj.rightAdjointLaxMonoidal := sorry
-
 end CategoryTheory.Adjunction
 
 -- The only local proof debt is the Prop-valued braiding law; the unit and tensorator are

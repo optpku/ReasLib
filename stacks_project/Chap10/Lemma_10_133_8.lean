@@ -25,8 +25,3 @@ The reusable construction is owned by
 textbook label without retaining a chapter-local tensor-presentation model.
 -/
 
-@[stacks 0H8Z "principal-parts tensor base change"]
-#check @PrincipalParts.BaseChange.TensorProduct.isBaseChange
-
-@[stacks 0H8Z "principal-parts tensor lift bijectivity"]
-#check @PrincipalParts.BaseChange.TensorProduct.lift_bijective

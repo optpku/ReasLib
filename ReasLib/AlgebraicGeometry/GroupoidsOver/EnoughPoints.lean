@@ -24,11 +24,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidsOver
 
-/-- The associated `τ`-site of a category fibred in groupoids over `(Sch/S)_fppf`
-has enough points. -/
-instance hasEnoughPoints {S : Scheme.{u}} (X : GroupoidsOver S)
-    (τ : StandardTopology) :
-    GrothendieckTopology.HasEnoughPoints.{u + 1} (X.associatedTopology τ) :=
-  sorry
-
 end AlgebraicGeometry.GroupoidsOver

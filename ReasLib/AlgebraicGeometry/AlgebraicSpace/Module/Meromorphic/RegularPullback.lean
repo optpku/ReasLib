@@ -23,14 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Canonical pullback along a morphism preserving meromorphic denominators sends a regular
-meromorphic section of an invertible module sheaf to a regular meromorphic section. -/
-theorem isRegularMeromorphicSection_pullback {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [PullbacksMeromorphicFunctionsDefined f] (L : Y.Modules)
-    [isInvertibleObject L] {s : meromorphicSections Y L}
-    (hs : IsRegularMeromorphicSection Y L s) :
-    IsRegularMeromorphicSection X ((Modules.pullback f).obj L)
-      (MeromorphicConstruction.Pullback.pullback f L s) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

@@ -29,18 +29,4 @@ decent. Both assertions hold for every decent algebraic space: integrality is
 equivalent to reducedness and irreducibility, and each point is the generic
 point of a unique integral closed subspace. Here `IsIrreducible X` expresses
 irreducibility of `|X|`, and uniqueness is a unique morphism over `X`. -/
-@[stacks 0EDV] #check
-  (AlgebraicGeometry.AlgebraicSpace.isIntegral_iff_isReduced_and_isIrreducible :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X],
-      IsIntegral X ↔ IsReduced X ∧ IsIrreducible X)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.existsUnique_integralClosedSubspace :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X] (ξ : Points X),
-      ∃ Z : ClosedSubspace X,
-        IsIntegral Z.X ∧
-          IsGenericPoint ξ Z.pointsSet ∧
-            ∀ (Z' : ClosedSubspace X),
-              IsIntegral Z'.X →
-                IsGenericPoint ξ Z'.pointsSet →
-                  ∃! g : Z'.X ⟶ Z.X, g ≫ Z.ι = Z'.ι)

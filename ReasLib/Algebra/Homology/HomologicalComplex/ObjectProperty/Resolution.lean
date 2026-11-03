@@ -78,29 +78,6 @@ abbrev comparison (R : QuasiIsoTo c P K) : K ⟶ R.complex :=
 instance : CoeOut (QuasiIsoTo c P K) (HomologicalComplex C c) where
   coe R := R.complex
 
-/-- Every term of a property-indexed right model satisfies the chosen object property. -/
-theorem term_mem (R : QuasiIsoTo c P K) (i : I) : P (R.complex.X i) := sorry
-
-/-- The comparison of a property-indexed right model is a quasi-isomorphism. -/
-instance comparison_quasiIso (R : QuasiIsoTo c P K) : QuasiIso R.comparison := sorry
-
-/-- Right models are nonempty exactly when an explicit termwise-`P` target and
-quasi-isomorphism to it exist. -/
-theorem nonempty_iff :
-    Nonempty (QuasiIsoTo c P K) ↔
-      ∃ (M : HomologicalComplex.TermsIn c P) (f : K ⟶ M.obj), QuasiIso f := sorry
-
-/-- The model selected by `mk` is the supplied termwise-`P` complex. -/
-@[simp]
-theorem mk_model (M : HomologicalComplex.TermsIn c P) (f : K ⟶ M.obj) (hf : QuasiIso f) :
-    (mk M f hf).model = M := sorry
-
-/-- The comparison selected by `mk` is the supplied quasi-isomorphism. -/
-@[simp]
-theorem mk_comparison (M : HomologicalComplex.TermsIn c P) (f : K ⟶ M.obj)
-    (hf : QuasiIso f) :
-    (mk M f hf).comparison = f := sorry
-
 end QuasiIsoTo
 
 namespace QuasiIsoFrom
@@ -129,29 +106,6 @@ abbrev comparison (R : QuasiIsoFrom c P K) : R.complex ⟶ K :=
 /-- A left model coerces to its underlying homological complex. -/
 instance : CoeOut (QuasiIsoFrom c P K) (HomologicalComplex C c) where
   coe R := R.complex
-
-/-- Every term of a property-indexed left model satisfies the chosen object property. -/
-theorem term_mem (R : QuasiIsoFrom c P K) (i : I) : P (R.complex.X i) := sorry
-
-/-- The comparison of a property-indexed left model is a quasi-isomorphism. -/
-instance comparison_quasiIso (R : QuasiIsoFrom c P K) : QuasiIso R.comparison := sorry
-
-/-- Left models are nonempty exactly when an explicit termwise-`P` source and
-quasi-isomorphism from it exist. -/
-theorem nonempty_iff :
-    Nonempty (QuasiIsoFrom c P K) ↔
-      ∃ (M : HomologicalComplex.TermsIn c P) (f : M.obj ⟶ K), QuasiIso f := sorry
-
-/-- The model selected by `mk` is the supplied termwise-`P` complex. -/
-@[simp]
-theorem mk_model (M : HomologicalComplex.TermsIn c P) (f : M.obj ⟶ K) (hf : QuasiIso f) :
-    (mk M f hf).model = M := sorry
-
-/-- The comparison selected by `mk` is the supplied quasi-isomorphism. -/
-@[simp]
-theorem mk_comparison (M : HomologicalComplex.TermsIn c P) (f : M.obj ⟶ K)
-    (hf : QuasiIso f) :
-    (mk M f hf).comparison = f := sorry
 
 end QuasiIsoFrom
 

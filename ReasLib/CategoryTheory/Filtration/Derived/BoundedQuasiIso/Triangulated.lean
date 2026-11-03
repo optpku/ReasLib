@@ -33,43 +33,13 @@ variable (C : Type u) [Category.{v} C] [Abelian C]
 
 namespace Plus.QuasiIso
 
-/-- Bounded-below finite filtered quasi-isomorphisms form a saturated multiplicative system. -/
-@[stacks 05S6 "bounded-below finite filtered quasi-isomorphism"]
-instance isSaturated :
-    (Plus.QuasiIso C).IsSaturatedMultiplicativeSystem := sorry
-
-/-- Bounded-below finite filtered quasi-isomorphisms are compatible with triangulation. -/
-@[stacks 05S6 "bounded-below finite filtered quasi-isomorphism"]
-instance compatibleWithTriangulation :
-    (Plus.QuasiIso C).IsCompatibleWithTriangulation := sorry
-
 end Plus.QuasiIso
 
 namespace Minus.QuasiIso
 
-/-- Bounded-above finite filtered quasi-isomorphisms form a saturated multiplicative system. -/
-@[stacks 05S6 "bounded-above finite filtered quasi-isomorphism"]
-instance isSaturated :
-    (Minus.QuasiIso C).IsSaturatedMultiplicativeSystem := sorry
-
-/-- Bounded-above finite filtered quasi-isomorphisms are compatible with triangulation. -/
-@[stacks 05S6 "bounded-above finite filtered quasi-isomorphism"]
-instance compatibleWithTriangulation :
-    (Minus.QuasiIso C).IsCompatibleWithTriangulation := sorry
-
 end Minus.QuasiIso
 
 namespace Bounded.QuasiIso
-
-/-- Bounded finite filtered quasi-isomorphisms form a saturated multiplicative system. -/
-@[stacks 05S6 "bounded finite filtered quasi-isomorphism"]
-instance isSaturated :
-    (Bounded.QuasiIso C).IsSaturatedMultiplicativeSystem := sorry
-
-/-- Bounded finite filtered quasi-isomorphisms are compatible with triangulation. -/
-@[stacks 05S6 "bounded finite filtered quasi-isomorphism"]
-instance compatibleWithTriangulation :
-    (Bounded.QuasiIso C).IsCompatibleWithTriangulation := sorry
 
 end Bounded.QuasiIso
 

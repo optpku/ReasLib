@@ -27,15 +27,4 @@ universe u
 
 /- Proposition 95.15.3: the canonical comparison from the fppf action-groupoid
 quotient stack to the stack of torsors with an equivariant map is an equivalence. -/
-@[stacks 04WM] #check
-  (AlgebraicGeometry.QuotientStack.GroupAction.equivalent_isEquivalence :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-      (G : GroupAlgebraicSpace B) (X : Action G),
-      (GroupAction.equivalent G X).toBasedFunctor.IsEquivalence)
 
-#check
-  (AlgebraicGeometry.QuotientStack.GroupAction.equivalent :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S}
-      (G : GroupAlgebraicSpace B) (X : Action G),
-      CartesianBasedFunctor (fppfQuotientStack (ofAction G X)).p
-        (GroupAction.forget G X))

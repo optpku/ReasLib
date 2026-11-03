@@ -25,9 +25,4 @@ variable (K : Complex (J := J) (O := O))
 
 /- Lemma 22.35.2 (09LW): the concrete DG tensor functor associated to `K` induces a
 triangulated functor to the standard homotopy category of complexes of module sheaves. -/
-@[stacks 09LW] #check
-  (homotopyFunctor_isTriangulated K :
-    (homotopyFunctor K).IsTriangulatedWith (homotopyFunctor_commShift K))
 
-#check @homotopyFunctor
-#check @homotopyCommShiftIso

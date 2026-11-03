@@ -33,24 +33,7 @@ variable {J : GrothendieckTopology C}
 
 namespace StackOver.Groupoids.TwoFibreProduct
 
-variable {X Y Z :
-  StackOver.Groupoids.{u, v, max w (max u (max v vB)), max v vB} J}
-
-/-- The two-fibre product of groupoid stacks with discrete source projections again has a
-discrete projection.  No discreteness assumption is required on the common target. -/
-@[stacks 0047 "discrete closure of a groupoid-stack two-fibre product"]
-instance isDiscreteFibration
-    (F : X ⟶ Z) (G : Y ⟶ Z)
-    [Functor.IsDiscreteFibration X.p] [Functor.IsDiscreteFibration Y.p] :
-    Functor.IsDiscreteFibration (apex F G).p := sorry
-
 section
-
-variable (F : X ⟶ Z) (G : Y ⟶ Z)
-variable [Functor.IsDiscreteFibration X.p] [Functor.IsDiscreteFibration Y.p]
-
-#synth Functor.IsDiscreteFibration (apex F G).p
-#synth IsStack.InSets J (apex F G).p
 
 end
 

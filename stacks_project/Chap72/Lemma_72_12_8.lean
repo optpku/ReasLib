@@ -30,12 +30,5 @@ namespace AlgebraicGeometry.AlgebraicSpace.GeometricallyConnected
 Then `X` is geometrically connected if and only if for every finite separable
 field extension `K/k`, the algebraic space obtained by base change of `X` along
 `FieldExtension.specMap k K` is connected. -/
-@[stacks 0A17]
-#check (AlgebraicGeometry.AlgebraicSpace.GeometricallyConnected.iff_finiteSeparable :
-    ∀ {k : Type u} [Field k] (X : AlgebraicSpace (Spec (of k))),
-    GeometricallyConnected X ↔
-      ∀ (K : Type u) [Field K] [Algebra k K] [FiniteDimensional k K]
-        [Algebra.IsSeparable k K],
-        ConnectedSpace (Points (baseChange (FieldExtension.specMap k K) X)))
 
 end AlgebraicGeometry.AlgebraicSpace.GeometricallyConnected

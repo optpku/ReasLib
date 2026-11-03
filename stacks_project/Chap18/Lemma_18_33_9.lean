@@ -32,20 +32,9 @@ variable (s s' : SquareZeroExtension.Section φ ψ π)
 
 /- Lemma 18.33.9 (04BP): relative to one compatible algebra section, perturbation identifies
 relative derivations into the square-zero kernel ideal with all compatible algebra sections. -/
-@[stacks 04BP]
-#check (SquareZeroExtension.Lift.perturbEquiv s :
-  ∀ _ : KernelIdeal.IsSquareZero π,
-    Der[φ ; KernelIdeal.restrict π s.hom] ≃ SquareZeroExtension.Section φ ψ π)
 
 /- The inverse chart chooses the unique difference derivation between two sections. -/
-#check (SquareZeroExtension.Lift.difference s s' :
-  ∀ _ : KernelIdeal.IsSquareZero π,
-    Der[φ ; KernelIdeal.restrict π s.hom])
 
 /- Its specification, uniqueness criterion, and inverse laws are available independently. -/
-#check @SquareZeroExtension.Lift.difference_spec
-#check @SquareZeroExtension.Lift.difference_eq_iff
-#check @SquareZeroExtension.Lift.perturb_difference
-#check @SquareZeroExtension.Lift.difference_perturb
 
 end

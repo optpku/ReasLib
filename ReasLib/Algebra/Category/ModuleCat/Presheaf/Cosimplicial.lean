@@ -60,11 +60,6 @@ scalar-extension comparisons are isomorphisms. -/
 def IsCartesian {A : CosimplicialObject (CommAlgCat.{u} R)} (M : Module A) : Prop :=
   PresheafOfModules.BaseChange.compatible (commRingPresheaf A) M
 
-/-- Cartesianness is the pointwise isomorphism condition for the named base-change maps. -/
-theorem isCartesian_iff {A : CosimplicialObject (CommAlgCat.{u} R)} (M : Module A) :
-    IsCartesian M ↔
-      ∀ {n m : SimplexCategory} (f : n ⟶ m), IsIso (baseChangeMap M f) := sorry
-
 end Module
 
 /-- The category of cartesian modules over a cosimplicial commutative algebra. -/
@@ -91,11 +86,6 @@ noncomputable def baseChangeIso {A : CosimplicialObject (CommAlgCat.{u} R)}
     (PresheafOfModules.BaseChange.functor (commRingPresheaf A) f.op.op).obj M.obj ≅
       Module.eval M.obj m :=
   asIso (Module.baseChangeMap M.obj f)
-
-/-- The forward map of `baseChangeIso` is the canonical base-change comparison. -/
-theorem baseChangeIso_hom {A : CosimplicialObject (CommAlgCat.{u} R)}
-    (M : CartesianModule A) {n m : SimplexCategory} (f : n ⟶ m) :
-    (baseChangeIso M f).hom = Module.baseChangeMap M.obj f := sorry
 
 end CartesianModule
 

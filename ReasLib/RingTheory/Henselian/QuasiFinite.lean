@@ -36,24 +36,6 @@ variable [hR : HenselianLocalRing R]
 
 include hCommR hCommS hRS hR
 
-/-- Tag 04GH: a finite-type quasi-finite point above the closed point of a
-henselian local base has henselian local prime localization. -/
-@[stacks 04GH "henselian quasi-finite localization"]
-theorem localizationAtPrime_henselian
-    (q : Ideal S) [q.IsPrime]
-    (hq : Ideal.comap (algebraMap R S) q = maximalIdeal R)
-    (hqf : Algebra.FiniteType.QuasiFiniteAt R S q) :
-    HenselianLocalRing (Localization.AtPrime q) := sorry
-
-/-- Tag 04GH: a finite-type quasi-finite point above the closed point of a
-henselian local base is module-finite after localization. -/
-@[stacks 04GH "finite quasi-finite localization"]
-theorem localizationAtPrime_moduleFinite
-    (q : Ideal S) [q.IsPrime]
-    (hq : Ideal.comap (algebraMap R S) q = maximalIdeal R)
-    (hqf : Algebra.FiniteType.QuasiFiniteAt R S q) :
-    Module.Finite R (Localization.AtPrime q) := sorry
-
 end QuasiFiniteAt
 
 namespace QuasiFinite
@@ -63,24 +45,6 @@ variable [hCommR : CommRing R] [hCommS : CommRing S] [hRS : Algebra R S]
 variable [hR : HenselianLocalRing R]
 
 include hCommR hCommS hRS hR
-
-/-- Tag 04GH: a point above the closed point of a finite-type quasi-finite
-algebra over a henselian local ring has henselian local prime localization. -/
-@[stacks 04GH "henselian quasi-finite localization"]
-theorem localizationAtPrime_henselian
-    (q : Ideal S) [q.IsPrime]
-    (hq : Ideal.comap (algebraMap R S) q = maximalIdeal R)
-    (hS : Algebra.FiniteType.QuasiFinite R S) :
-    HenselianLocalRing (Localization.AtPrime q) := sorry
-
-/-- Tag 04GH: a point above the closed point of a finite-type quasi-finite
-algebra over a henselian local ring is module-finite after localization. -/
-@[stacks 04GH "finite quasi-finite localization"]
-theorem localizationAtPrime_moduleFinite
-    (q : Ideal S) [q.IsPrime]
-    (hq : Ideal.comap (algebraMap R S) q = maximalIdeal R)
-    (hS : Algebra.FiniteType.QuasiFinite R S) :
-    Module.Finite R (Localization.AtPrime q) := sorry
 
 end QuasiFinite
 

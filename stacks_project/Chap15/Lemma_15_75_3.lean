@@ -23,7 +23,5 @@ projective modules.
 
 /- Lemma 15.75.3: an `R`-module is perfect if and only if it admits a resolution
 `0 ⟶ F_d ⟶ ⋯ ⟶ F_0 ⟶ M ⟶ 0` with every `F_i` finite projective. -/
-@[stacks 066Q "Lemma 15.75.3"]
-#check @CategoryTheory.ModuleCat.isPerfect_iff_exists_finiteProjectiveResolution
 
 #check @CategoryTheory.ModuleCat.FiniteProjective.HasResolutionLE

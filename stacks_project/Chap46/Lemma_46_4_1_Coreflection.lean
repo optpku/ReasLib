@@ -17,8 +17,4 @@ universe u
 
 namespace ModuleValuedFunctor.Adequate
 
-/-- The inclusion of adequate module-valued functors on `Alg_A` has a right adjoint. -/
-instance inclusionIsLeftAdjoint (A : CommRingCat.{u}) :
-    (ObjectProperty.ι (Adequate (tensorExtension A))).IsLeftAdjoint := sorry
-
 end ModuleValuedFunctor.Adequate

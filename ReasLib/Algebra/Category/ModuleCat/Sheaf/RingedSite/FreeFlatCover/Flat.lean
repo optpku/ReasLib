@@ -40,47 +40,4 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
 variable {O : Sheaf J CommRingCat.{max u v w}}
 variable [SheafOfModules.Localization.HasLowerShriek.{max u v w} (ringSheaf J O)]
 
-/-- Every localized structure-module summand in the canonical cover is flat. -/
-theorem summand_isFlat
-    (M : ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O)
-    (i : Index M) :
-    MonoidalCategory.IsFlat (summand M i) := sorry
-
-/-- The canonical free object is flat. -/
-@[stacks 01DQ "canonical flat replacement", instance]
-theorem obj_isFlat
-    (M : ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O) :
-    MonoidalCategory.IsFlat (obj M) := sorry
-
-/-- The canonical coproduct and its evaluation map give a flat presentation of `M`. -/
-@[stacks 01DQ "canonical flat presentation"]
-noncomputable def presentation
-    (M : ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O) :
-    FlatPresentation M where
-  source := obj M
-  isFlat := obj_isFlat M
-  map := πApp M
-  epi_map := epi_πApp M
-
-/-- The source of the canonical flat presentation is the canonical free flat object. -/
-@[simp]
-theorem presentation_source
-    (M : ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O) :
-    (presentation M).source = obj M := sorry
-
-/-- The map of the canonical flat presentation is the canonical free flat cover. -/
-@[simp]
-theorem presentation_map
-    (M : ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O) :
-    (presentation M).map = πApp M := sorry
-
-/-- Module sheaves on a ringed site have enough flat objects. -/
-@[stacks 01DQ "enough flat module sheaves"]
-noncomputable instance enoughFlatObjects
-    (O : Sheaf J CommRingCat.{max u v w})
-    [SheafOfModules.Localization.HasLowerShriek.{max u v w} (ringSheaf J O)] :
-  EnoughFlatObjects
-    (ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O) where
-  presentation M := ⟨presentation M⟩
-
 end SheafOfModules.RingedSite.FreeFlatCover

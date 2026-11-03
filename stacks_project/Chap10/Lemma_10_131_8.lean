@@ -21,9 +21,6 @@ import StacksCheckRecall
 /- Lemma 10.131.8 (1) [stacks 00RT]: canonical recall of source-localization
 invariance of the Kähler-differential comparison map. -/
 
-@[stacks 00RT]
-#check @KaehlerDifferential.map_bijective_of_isLocalization_source
-
 /- Lemma 10.131.8 (2) [stacks 00RT]: canonical recall of the localization
 description of `Ω`. -/
 

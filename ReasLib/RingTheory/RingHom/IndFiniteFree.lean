@@ -59,16 +59,9 @@ section
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A]
 
-/-- An arbitrary-size filtered presentation induces the canonical
-ind-finite-free predicate. -/
-theorem ofRaw (f : R →+* A) (h : IndFiniteFree.Raw.{u, v, w} f) :
-    f.IndFiniteFree := sorry
 /- Proof strategy: use the universe-lowering comparison for `RingHom.ulift` and
 the canonical endpoint specialization of `MorphismProperty.ind`. -/
 
-/-- A finite-free ring map is ind-finite-free. -/
-theorem ofFiniteFree (f : R →+* A) (hf : f.FiniteFree) :
-    f.IndFiniteFree := sorry
 /- Proof strategy: apply `MorphismProperty.le_ind` to the one-stage filtered
 presentation and transport `hf` through `RingHom.toMorphismProperty`. -/
 

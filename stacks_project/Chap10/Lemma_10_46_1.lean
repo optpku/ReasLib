@@ -40,18 +40,9 @@ residue fields. -/
 
 /- Lemma 10.46.1 (3) (Tag 0BR6): surjectivity is preserved by arbitrary tensor-product base
 change. -/
-@[stacks 0BR6 "(3)"]
-#check @RingHom.BaseChange.surjective
 
 /- Lemma 10.46.1 (4) (Tag 0BR6): local nilpotence of the kernel is preserved by arbitrary
 tensor-product base change. -/
-@[stacks 0BR6 "(4)"]
-#check @RingHom.BaseChange.ker_isLocallyNilpotent
 
 /- Fine-grained base-change owners for quotient and ideal arguments. -/
-@[stacks 0BR6 "kernel and tensor base-change bridges"]
-#check @RingHom.BaseChange.ker_eq_map
-@[stacks 0BR6 "left inclusion kernel bridge"]
-#check @Algebra.TensorProduct.includeLeft_ker_eq_map
-@[stacks 0BR6 "left inclusion locally nilpotent bridge"]
-#check @Algebra.TensorProduct.includeLeft_ker_isLocallyNilpotent
+

@@ -17,10 +17,4 @@ universe u
 quasi-compact and separated, then every quasicoherent `𝒪_X`-module admits a
 bounded-below complex of quasicoherent `𝒪_S`-modules whose pullback along every
 `g : S' ⟶ S` represents the derived pushforward of the base-changed module. -/
-@[stacks 01XN] #check
-  (AlgebraicGeometry.Scheme.exists_universalDerivedPushforwardComplex :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
-      [CompactSpace S.carrier] [S.IsSeparated]
-      (ℱ : X.Modules) [ℱ.IsQuasicoherent],
-      ∃ K : CochainComplex.Plus S.Modules,
-        AlgebraicGeometry.Scheme.IsUniversalDerivedPushforwardComplex f ℱ K)
+

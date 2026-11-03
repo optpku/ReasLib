@@ -29,18 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.Inertia
 
-/-- In a cartesian square of algebraic stacks, equivalence over the base of
-the canonical inertia comparison for `f` implies equivalence over the base of
-the canonical inertia comparison for the second projection. -/
-@[stacks 0DUB]
-theorem comparison_isEquivalence_of_isBilimit {S : Scheme.{u}}
-    {X Y Y' : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    [AlgebraicStack Y'] {f : X ⟶ Y} {g : Y' ⟶ Y}
-    (c : PseudoPullbackCone f g) [AlgebraicStack c.pt] (hc : c.IsBilimit)
-    (hf : (CategoryTheory.FiberedCategoryOver.Groupoids.toBasedFunctor
-      (comparison f)).IsEquivalence) :
-    (CategoryTheory.FiberedCategoryOver.Groupoids.toBasedFunctor
-      (comparison c.snd)).IsEquivalence :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.Inertia

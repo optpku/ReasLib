@@ -30,9 +30,4 @@ variable {C₁ : Type u₁} [Category.{v₁} C₁] [Preadditive C₁] [HasZeroOb
 variable {C₂ : Type u₂} [Category.{v₂} C₂] [Preadditive C₂] [HasZeroObject C₂]
   [HasShift C₂ ℤ] [∀ n : ℤ, Functor.Additive (shiftFunctor C₂ n)] [Pretriangulated C₂]
 
-/-- The homomorphism on triangulated zeroth Grothendieck groups induced by an
-exact equivalence is bijective. -/
-theorem map_bijective (F : C₁ ⥤ C₂) [F.CommShift ℤ] [F.IsTriangulated]
-    [F.IsEquivalence] : Function.Bijective (map F) := sorry
-
 end CategoryTheory.TriangulatedK0

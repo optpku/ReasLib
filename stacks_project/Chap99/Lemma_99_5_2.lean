@@ -17,9 +17,4 @@ universe u
 
 /- Lemma 99.5.2: in Situation 99.5.1 the projection from coherent sheaves on
 `X/B` to schemes over `S` is fibred in groupoids. -/
-@[stacks 08W5] #check (AlgebraicGeometry.AlgebraicSpace.CohStack.instIsFiberedInGroupoids :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicGeometry.AlgebraicSpace S} (f : X ⟶ B),
-    [AlgebraicGeometry.AlgebraicSpace.FinitePresentation f] →
-      CategoryTheory.Functor.IsFibered.InGroupoids
-        (AlgebraicGeometry.AlgebraicSpace.CohStack.p f))
 

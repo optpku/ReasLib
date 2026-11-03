@@ -21,7 +21,5 @@ uses `FieldExtension.specMap`, avoiding a chapter-local copy of the affine `Spec
 -/
 
 /- Lemma 10.47.8 (Tag 037P). -/
-@[stacks 037P]
-#check @AlgebraicGeometry.FieldExtension.GeometricallyIrreducible.of_algebraicClosure_eq_bot
 
 end

@@ -26,17 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.ValuativeCriterion.DVR
 
-/-- For a finite-type morphism to a locally Noetherian scheme, properness is equivalent to the
-valuative criterion, the DVR-valuative criterion, and the DVR exists-unique criterion at the
-generic points of irreducible components. -/
-@[stacks 0208 "Noetherian DVR-valuative criterion for properness"]
-theorem isProper_tfae {X S : Scheme.{u}} (f : X ⟶ S)
-    [Scheme.Hom.FiniteType f] [IsLocallyNoetherian S] :
-    List.TFAE
-      [ IsProper f
-      , ValuativeCriterion f
-      , ValuativeCriterion.DVR f
-      , GenericPointDvrValuativeCriterionExistsUnique f
-      ] := sorry
-
 end AlgebraicGeometry.ValuativeCriterion.DVR

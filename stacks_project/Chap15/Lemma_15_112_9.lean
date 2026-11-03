@@ -26,9 +26,6 @@ tag `0EXS`.  Its integral-closure tower condition and branchwise composition the
 #check @DVR.Field.IsUnramified.IsUnramifiedOnTower
 
 /- Lemma 15.112.9 (branch conclusion): compose the two local unramified branches. -/
-@[stacks 0EXS "Lemma 15.112.9: branchwise unramifiedness composes"]
-#check @DVR.Field.IsUnramified.atIntegralClosureTower
 
 /- Lemma 15.112.9 (field conclusion): the finite separable tower remains unramified. -/
-@[stacks 0EXS "Lemma 15.112.9: unramifiedness composes in a finite separable tower"]
-#check @DVR.Field.IsUnramified.ofIntegralClosureTower
+

@@ -31,60 +31,6 @@ variable {C : Type u₁} {D : Type u₂}
 
 namespace RightDerived.Value.totalNatIso
 
-/-- The total-to-pointwise comparison intertwines the universal right-derived transformation
-with the pointwise transformation induced by the same natural transformation. -/
-@[stacks 05SA, reassoc (attr := simp)]
-theorem mapNatTrans
-    (S : MorphismProperty C) {F G : C ⥤ D} (τ : F ⟶ G)
-    [F.HasPointwiseRightDerivedFunctor S] [G.HasPointwiseRightDerivedFunctor S] :
-    whiskerLeft S.Q (RightDerived.mapNatTrans S.Q S τ) ≫
-        (RightDerived.Value.totalNatIso G S).hom =
-      (RightDerived.Value.totalNatIso F S).hom ≫
-        RightDerived.Value.mapNatTrans S τ := sorry
-
-/-- Objectwise form of compatibility between the total and pointwise right-derived
-transformations. -/
-@[stacks 05SA, reassoc (attr := simp)]
-theorem mapNatTrans_app
-    (S : MorphismProperty C) {F G : C ⥤ D} (τ : F ⟶ G)
-    [F.HasPointwiseRightDerivedFunctor S] [G.HasPointwiseRightDerivedFunctor S] (X : C) :
-    (RightDerived.mapNatTrans S.Q S τ).app (S.Q.obj X) ≫
-        (RightDerived.Value.totalIso G S X).hom =
-      (RightDerived.Value.totalIso F S X).hom ≫
-        RightDerived.Value.mapNatTrans.component S τ X := sorry
-
-/-- Inverse form of compatibility between the total and pointwise right-derived
-transformations. -/
-@[stacks 05SA, reassoc (attr := simp)]
-theorem mapNatTrans_inv
-    (S : MorphismProperty C) {F G : C ⥤ D} (τ : F ⟶ G)
-    [F.HasPointwiseRightDerivedFunctor S] [G.HasPointwiseRightDerivedFunctor S] :
-    RightDerived.Value.mapNatTrans S τ ≫
-        (RightDerived.Value.totalNatIso G S).inv =
-      (RightDerived.Value.totalNatIso F S).inv ≫
-        whiskerLeft S.Q (RightDerived.mapNatTrans S.Q S τ) := sorry
-
-/-- Objectwise inverse form of compatibility between the total and pointwise right-derived
-transformations. -/
-@[stacks 05SA, reassoc (attr := simp)]
-theorem mapNatTrans_inv_app
-    (S : MorphismProperty C) {F G : C ⥤ D} (τ : F ⟶ G)
-    [F.HasPointwiseRightDerivedFunctor S] [G.HasPointwiseRightDerivedFunctor S] (X : C) :
-    RightDerived.Value.mapNatTrans.component S τ X ≫
-        (RightDerived.Value.totalIso G S X).inv =
-      (RightDerived.Value.totalIso F S X).inv ≫
-        (RightDerived.mapNatTrans S.Q S τ).app (S.Q.obj X) := sorry
-
-/-- Iso-level naturality of the total-to-pointwise right-derived comparison. -/
-@[stacks 05SA]
-theorem mapNatIso
-    (S : MorphismProperty C) {F G : C ⥤ D} (e : F ≅ G)
-    [F.HasPointwiseRightDerivedFunctor S] [G.HasPointwiseRightDerivedFunctor S] :
-    Functor.isoWhiskerLeft S.Q (RightDerived.mapNatIso S.Q S e) ≪≫
-        RightDerived.Value.totalNatIso G S =
-      RightDerived.Value.totalNatIso F S ≪≫
-        RightDerived.Value.mapNatIso S e := sorry
-
 end RightDerived.Value.totalNatIso
 
 end CategoryTheory.Functor

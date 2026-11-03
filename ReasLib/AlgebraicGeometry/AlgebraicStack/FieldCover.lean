@@ -28,16 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- If an algebraic stack over a scheme admits a surjective flat morphism from
- the spectrum of a field, then every morphism from the spectrum of a field into
- that algebraic stack is surjective and flat. -/
-theorem surjective_and_flat_of_specField_cover {S : Scheme.{u}} {Z : GroupoidsOver S}
-    [AlgebraicStack Z] {k : Type u} [Field k] {σ : Spec (.of k) ⟶ S}
-    (cover : GroupoidsOver.slice (Over.mk σ) ⟶ Z)
-    [Groupoids.Hom.Surjective cover] [Groupoids.Hom.Flat cover]
-    {k' : Type u} [Field k'] {σ' : Spec (.of k') ⟶ S}
-    (f : GroupoidsOver.slice (Over.mk σ') ⟶ Z) :
-    Groupoids.Hom.Surjective f ∧ Groupoids.Hom.Flat f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

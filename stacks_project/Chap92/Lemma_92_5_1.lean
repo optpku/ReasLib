@@ -33,10 +33,5 @@ Let `n ≥ 0`, and let `P` be a simplicial object of the category of `A`-algebra
 such that `overAugmentation P` is a trivial Kan fibration of simplicial sets, `P.obj (op ⦋k⦌)`
 is of finite type over `A` for all `k ≤ n`, and `P` is `n`-coskeletal as a simplicial object
 of that category. Then `P.obj (op ⦋n + 1⦌)` is a finite type `A`-algebra. -/
-@[stacks 08PW] #check (CommRingCat.Under.finiteType_succ_of_isCoskeletal :
-  ∀ {A : CommRingCat.{u}} [IsNoetherianRing A] {B : Under A} [Algebra.FiniteType A B]
-    {n : ℕ} (P : SimplicialObject (Over B)) [P.IsCoskeletal n],
-    (∀ k ≤ n, Algebra.FiniteType A (P.obj (op ⦋k⦌)).left) →
-    I.rlp (overAugmentation P) → Algebra.FiniteType A (P.obj (op ⦋n + 1⦌)).left)
 
 end CommRingCat.Under

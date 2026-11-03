@@ -21,12 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.FormalAlgebraicSpace.LocallyOfFiniteType
 
-/-- The source of a locally of finite type morphism of formal algebraic spaces
-over a scheme is locally Noetherian if its target is locally Noetherian. -/
-theorem isLocallyNoetherian {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}
-    [IsFormalAlgebraicSpace X] [IsFormalAlgebraicSpace Y] (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [IsLocallyNoetherian Y] :
-    IsLocallyNoetherian X :=
-  sorry
-
 end AlgebraicGeometry.FormalAlgebraicSpace.LocallyOfFiniteType

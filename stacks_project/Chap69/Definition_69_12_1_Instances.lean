@@ -15,7 +15,3 @@ The canonical coherent-module category owns the double-slice sheafification prer
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Coh.inclusion :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S),
-    CategoryTheory.Functor (AlgebraicGeometry.AlgebraicSpace.Coh X)
-      (AlgebraicGeometry.AlgebraicSpace.Modules X))

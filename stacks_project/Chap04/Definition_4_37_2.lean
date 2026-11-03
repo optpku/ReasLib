@@ -26,7 +26,5 @@ the intrinsic split-fibration and fibered-in-groupoids properties. -/
 
 /- Definition 4.37.2: the strict groupoid-valued presheaf model supplied by the canonical
 split-fibration owner. -/
-@[stacks 04TL "strict groupoid-valued model characterization"]
-#check (Functor.IsFibered.Split.InGroupoids.iff_existsPresheafModel p)
 
 end CategoryTheory

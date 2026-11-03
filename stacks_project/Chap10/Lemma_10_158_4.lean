@@ -18,5 +18,3 @@ Kähler criterion for Stacks-separable field extensions.
 @stack 031X
 -/
 
-@[stacks 031X]
-#check @Algebra.IsSeparableOver.CharP.iff_mapBaseChange_injective

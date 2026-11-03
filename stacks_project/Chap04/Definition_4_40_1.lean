@@ -22,9 +22,6 @@ namespace FiberedCategoryOver.Groupoids
 /- Definition 4.40.1: a category fibred in groupoids over `C` is representable when it is
 bicategorically equivalent over `C` to the canonical slice fibration for some `U : C`.
 The main statement lives in the ordinary fixed `FiberedCategoryOver.Groupoids C` bicategory. -/
-@[stacks 0046 "representable categories fibred in groupoids"]
-#check (IsRepresentable (C := C) :
-  ObjectProperty (FiberedCategoryOver.Groupoids C))
 
 end FiberedCategoryOver.Groupoids
 

@@ -28,9 +28,4 @@ algebraic spaces over `S`. If `i : Z ⟶ Z'` is a universal first-order
 thickening of `Z` over `Y` via `g : Z' ⟶ Y` and `f : Y ⟶ X` is formally
 étale, then `i` is a universal first-order thickening of `Z` over `X`
 via `g ≫ f`. -/
-@[stacks 0604] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder.of_formallyEtale :
-    ∀ {S : Scheme.{u}} {X Y Z Z' : AlgebraicSpace S}
-      (i : Z ⟶ Z') (g : Z' ⟶ Y) (f : Y ⟶ X),
-      [AlgebraicSpace.IsUniversalFirstOrder i g] → [AlgebraicSpace.FormallyEtale f] →
-        AlgebraicSpace.IsUniversalFirstOrder i (g ≫ f))
+

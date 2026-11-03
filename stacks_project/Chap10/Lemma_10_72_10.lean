@@ -18,5 +18,4 @@ import StacksCheckRecall
 -/
 
 -- Lemma 10.72.10 (0FCC): depth is bounded by localized depth plus quotient dimension.
-@[stacks 0FCC]
-#check @Module.moduleDepth_le_atPrime_add_quotientDim
+

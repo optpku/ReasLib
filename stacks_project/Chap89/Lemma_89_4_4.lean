@@ -27,15 +27,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 morphism of algebraic spaces which is an isomorphism over `U = X \ T`. Then there
 exists a sequence `X_n ⟶ ⋯ ⟶ X_0 = X` of blowups at closed points lying over `T`
 and a factorization `X_n ⟶ Y ⟶ X` of the composition. -/
-@[stacks 0BHH] #check (AlgebraicGeometry.AlgebraicSpace.exists_pointBlowupSequence_lift :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsNoetherian X] (T : Set (Points X)) (hT_finite : T.Finite)
-    (hT_closed : T ⊆ closedPoints (Points X))
-    (hT_regular : ∀ x, x ∈ T → RegularAt X x)
-    (hT_dimension : ∀ x, x ∈ T → localRingDimAt x = 2)
-    (U : OpenSubspace X) (hU : U.pointsSet = Tᶜ) (f : Y ⟶ X) [Proper f]
-    (h_iso : IsIso (restrictTo f U)),
-    ∃ (Xn : AlgebraicSpace S) (s : PointBlowupSequence X Xn) (g : Xn ⟶ Y),
-      s.EveryCenterOver T ∧ g ≫ f = s.toSource)
 
 end AlgebraicGeometry.AlgebraicSpace

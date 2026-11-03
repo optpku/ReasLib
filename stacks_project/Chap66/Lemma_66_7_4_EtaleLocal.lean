@@ -34,10 +34,4 @@ noncomputable section
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.existsEtaleAt :
-  ∀ {S : Scheme.{u}} (P : GermProperty.{u}) (X : AlgebraicSpace S) (x : Points X), Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.forallEtaleAt :
-  ∀ {S : Scheme.{u}} (P : GermProperty.{u}) (X : AlgebraicSpace S) (x : Points X), Prop)
-
 end AlgebraicGeometry.AlgebraicSpace

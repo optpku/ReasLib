@@ -33,23 +33,11 @@ variable [TopologicalSpace B] [TopologicalSpace A] [TopologicalSpace C]
 variable [IsTopologicalRing B] [IsLinearTopology B B]
 variable [ContinuousSMul B A] [ContinuousSMul B C]
 
-#check (Algebra.TensorProduct.Completed.instIsWeaklyAdmissibleRing :
-    ∀ [TopologicalRing.IsWeaklyPreadmissibleRing A]
-      [TopologicalRing.IsWeaklyPreadmissibleRing C],
-      TopologicalRing.IsWeaklyAdmissibleRing (Completed B A C))
-
 #check (Algebra.TensorProduct.Completed.instNhdsZeroIsCountablyGenerated :
     ∀ [IsTopologicalRing A] [IsLinearTopology A A]
       [IsTopologicalRing C] [IsLinearTopology C C]
       [(nhds (0 : A)).IsCountablyGenerated]
       [(nhds (0 : C)).IsCountablyGenerated],
       (nhds (0 : Completed B A C)).IsCountablyGenerated)
-
-#check (Algebra.TensorProduct.Completed.instIsCountablyIndexed :
-    ∀ [IsTopologicalRing A] [IsLinearTopology A A]
-      [IsTopologicalRing C] [IsLinearTopology C C]
-      [TopologicalRing.IsCountablyIndexed A]
-      [TopologicalRing.IsCountablyIndexed C],
-      TopologicalRing.IsCountablyIndexed (Completed B A C))
 
 end Algebra.TensorProduct.Completed

@@ -43,31 +43,4 @@ theorem forgetToPresheaf_map {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X �
     forgetToPresheaf.map f = f :=
   rfl
 
-/-- The functor of points of an algebraic space is a sheaf for the fppf topology. -/
-theorem toSheaf_isSheaf {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    Presheaf.IsSheaf (Scheme.fppfTopology.over S)
-      (X.functorOfPoints ⋙ uliftFunctor.{u + 1, u}) :=
-  sorry
-
-/-- The functor sending an algebraic space to its universe-raised sheaf of points. -/
-def toSheaf {S : Scheme.{u}} :
-    AlgebraicSpace S ⥤ Sheaf (Scheme.fppfTopology.over S) (Type (u + 1)) where
-  obj X := ⟨X.functorOfPoints ⋙ uliftFunctor.{u + 1, u}, toSheaf_isSheaf X⟩
-  map f := ObjectProperty.homMk (Functor.whiskerRight f uliftFunctor.{u + 1, u})
-
-/-- The underlying presheaf of `toSheaf.obj X` is the universe-raised functor of points. -/
-theorem toSheaf_obj {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    (toSheaf.obj X).obj = X.functorOfPoints ⋙ uliftFunctor.{u + 1, u} :=
-  rfl
-
-/-- The action of `toSheaf` on morphisms is universe-raising of the transformation. -/
-theorem toSheaf_map {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    (toSheaf.map f).hom = Functor.whiskerRight f uliftFunctor.{u + 1, u} :=
-  rfl
-
-/-- The atlas of a presentation, viewed as a morphism of fppf sheaves. -/
-def atlasToSheaf {S : Scheme.{u}} {F : AlgebraicSpace S} (P : Presentation F) :
-    (Scheme.fppfTopology.over S).uliftYoneda.{u + 1}.obj P.U ⟶ toSheaf.obj F :=
-  ObjectProperty.homMk (Functor.whiskerRight P.atlas uliftFunctor.{u + 1, u})
-
 end AlgebraicGeometry.AlgebraicSpace

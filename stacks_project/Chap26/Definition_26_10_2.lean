@@ -30,12 +30,9 @@ end
 
 /- Definition 26.10.2 (3): closed immersions agree before and after forgetting to locally
 ringed spaces. -/
-@[stacks 01IO] #check isClosedImmersion_iff_toLRSHom_isClosedImmersion
 
 /- Definition 26.10.2 (4): the canonical closed subscheme is the closed subspace associated to
 its defining ideal. -/
-@[stacks 01IO] #check Scheme.IdealSheafData.isAssociated_subschemeι
-#check closedSubscheme_ι_toLRSHom_isClosedImmersion
 
 /- Definition 26.10.2 (5): an immersion is a closed immersion followed by an open immersion. -/
 @[stacks 01IO] #check IsImmersion.isImmersion_iff_exists

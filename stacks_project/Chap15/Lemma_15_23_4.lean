@@ -25,8 +25,6 @@ universe u v
 
 /- Lemma 15.23.4: reflexivity of a finite module over a Noetherian domain can be checked at all
 prime localizations or only at all maximal localizations. -/
-@[stacks 0AV1 "Lemma 15.23.4"]
-#check @Module.IsReflexive.localization_tfae
 
 /- The canonical bridge identifying localized reflexivity with the localized evaluation map. -/
-#check @Module.IsReflexive.atPrime_iff_bijective_eval
+

@@ -22,9 +22,3 @@ universe u
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.idealTorsionSubsheaf :
-  IdealSubobject X → X.Modules → X.Modules)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.idealTorsionSubsheafι :
-  ∀ (I : IdealSubobject X) (ℱ : X.Modules),
-    AlgebraicGeometry.AlgebraicSpace.Modules.idealTorsionSubsheaf I ℱ ⟶ ℱ)

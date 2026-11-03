@@ -42,20 +42,6 @@ class Automorphism.IsAbelian
 variable (p : S ⥤ C) [Functor.IsFibered.InGroupoids p]
 variable [Automorphism.IsAbelian p]
 
-/-- The canonical multiplicative commutative-group structure on the
-automorphisms of an object of a fiber. -/
-@[stacks 0CJY "commutative automorphism group instance"]
-noncomputable instance Automorphism.endCommGroup {U : C} (x : p.Fiber U) :
-    CommGroup (End x) :=
-  End.commGroupOfCompComm x
-    (fun f g ↦ Automorphism.IsAbelian.comm x f g)
-
-/-- The automorphism group of a fiber object, packaged as an object of
-`CommGrpCat`. -/
-@[stacks 0CJY "commutative automorphism group object"]
-noncomputable def Automorphism.commGrp {U : C} (x : p.Fiber U) : CommGrpCat :=
-  CommGrpCat.of (End x)
-
 end Functor.IsFibered.InGroupoids
 
 end CategoryTheory

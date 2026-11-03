@@ -30,13 +30,4 @@ variable [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsLinearTopolo
 variable [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsLinearTopology C C]
 variable [Algebra A B] [Algebra A C]
 
-/-- Let `algebraMap A B` and `algebraMap A C` be continuous
-homomorphisms of linearly topologized rings. If `algebraMap A B` is taut, then
-`Completed.includeRight A B C` is taut. -/
-theorem IsTaut.completedTensor_includeRight
-    (hB_cont : Continuous (algebraMap A B))
-    (hC_cont : Continuous (algebraMap A C))
-    (hB : (algebraMap A B).IsTaut) :
-    (Completed.includeRight A B C).IsTaut := sorry
-
 end RingHom

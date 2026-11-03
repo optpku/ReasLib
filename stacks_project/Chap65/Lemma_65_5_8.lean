@@ -19,13 +19,4 @@ universe u
 base-change stability and fppf-locality conditions from Definition 65.5.1,
 `P ≤ Q` induces the same implication for representable transformations of
 presheaves over any scheme `S`. -/
-@[stacks 02YO] #check
-  (AlgebraicGeometry.Scheme.representableMorphismProperty_mono :
-    ∀ {S : Scheme.{u}} {P Q : MorphismProperty Scheme.{u}},
-      [P.IsStableUnderBaseChange] →
-      [P.IsLocalAtTarget Scheme.fppfPrecoverage] →
-      [Q.IsStableUnderBaseChange] →
-      [Q.IsLocalAtTarget Scheme.fppfPrecoverage] →
-      P ≤ Q →
-      AlgebraicGeometry.Scheme.representableMorphismProperty S P ≤
-        AlgebraicGeometry.Scheme.representableMorphismProperty S Q)
+

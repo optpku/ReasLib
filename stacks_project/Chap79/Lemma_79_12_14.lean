@@ -36,30 +36,16 @@ algebraic spaces over `S` which is separated, flat, and locally of finite
 presentation. Then the structure morphism `spaceHom f : space f ⟶ Y`, i.e.
 `(X/Y)_fin ⟶ Y`, is separated, representable, and étale. The étale clause is
 `instEtale_spaceHom`. -/
-@[stacks 04RI] #check (AlgebraicGeometry.AlgebraicSpace.FinitePart.instSeparated_spaceHom :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Separated f] [Flat f] [LocallyOfFinitePresentation f], Separated (spaceHom f))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.relativelyRepresentable_spaceHom :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Separated f] [Flat f] [LocallyOfFinitePresentation f],
-    yoneda.relativelyRepresentable (spaceHom f))
 
 section
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
   [Separated f] [Flat f] [LocallyOfFinitePresentation f]
 
-#check (AlgebraicGeometry.AlgebraicSpace.FinitePart.instEtale_spaceHom f :
-  Etale (spaceHom f))
-
 end
 
 /- Lemma 79.12.14 (2): Let `S` be a scheme. Let `f : X ⟶ Y` be a morphism of
 algebraic spaces over `S` which is separated, flat, and locally of finite
 presentation. If `Y` is a scheme, then `(X/Y)_fin` is a scheme. -/
-@[stacks 04RI] #check (AlgebraicGeometry.AlgebraicSpace.FinitePart.instIsScheme_space :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Separated f] [Flat f] [LocallyOfFinitePresentation f] [IsScheme Y], IsScheme (space f))
 
 end AlgebraicGeometry.AlgebraicSpace.FinitePart

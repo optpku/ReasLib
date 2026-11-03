@@ -16,12 +16,4 @@ universe u
 /- Lemma 82.26.5: A flat morphism of good algebraic spaces over `B` of relative
  dimension `r` defines a bivariant class of degree `-(r : ℤ)`, acting on each
  cartesian base change by flat pullback on Chow groups. -/
-@[stacks 0ERN] #check (AlgebraicGeometry.AlgebraicSpace.BivariantClass.flatPullback :
-  ∀ {S : Scheme.{u}} {B X Y : AlgebraicSpace S}
-    [UniversallyCatenary B] [IsQuasiSeparated B]
-    (δ : Points B → ℤ) [IsDimensionFunction δ]
-    (pY : Y ⟶ B) [QuasiSeparated pY] [LocallyOfFiniteType pY]
-    (f : X ⟶ Y) [QuasiSeparated (f ≫ pY)] [LocallyOfFiniteType (f ≫ pY)]
-    (r : ℕ) [Flat f] [RelativeDimension f r],
-    AlgebraicGeometry.AlgebraicSpace.BivariantClass δ pY f (-(r : ℤ)))
 

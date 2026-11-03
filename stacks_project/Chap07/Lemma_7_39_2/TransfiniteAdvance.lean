@@ -23,11 +23,3 @@ than exposing a Chapter-local chain of transports and local instances.
 open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
-@[stacks 00YP "legacy transfinite saturation advance"] #check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.CutExtension
-#check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.CutExtension.toPrefix
-#check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.CutExtension.toTerminal
-
-@[stacks 00YP "legacy compatible transfinite saturation tower"] #check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.SuccExtension
-#check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.SuccExtension.toPrefix.restrict
-
-@[stacks 00YP "legacy terminal refinement stage"] #check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.toTerminal

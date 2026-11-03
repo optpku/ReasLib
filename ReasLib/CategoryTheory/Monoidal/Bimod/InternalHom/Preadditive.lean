@@ -39,20 +39,7 @@ variable {A B : Mon C}
 
 include monoidalPreadditive hasEqualizers hasCoequalizers preservesTensorLeft preservesTensorRight
 
-/-- Relative internal Hom with fixed source is additive in its target module. -/
-@[stacks 0FR6 "additive relative internal Hom functor"]
-instance functorAdditive (H : RightInternalHom C) (N : Bimod A B) :
-    (functor H N).Additive := sorry
-
-/-- Relative internal-Hom postcomposition preserves sums of module morphisms. -/
-@[simp]
-theorem map_add (H : RightInternalHom C) (N : Bimod A B)
-    {L L' : RightModule B} (f g : L ⟶ L') :
-    map H N (f + g) = map H N f + map H N g := sorry
-
 variable (H : RightInternalHom C) (N : Bimod A B)
-
-#synth (functor H N).Additive
 
 end CategoryTheory.Bimod.InternalHom
 

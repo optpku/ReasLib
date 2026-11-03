@@ -21,10 +21,5 @@ universe u
 `s = ∑ i, FreeAbelianGroup.of (t i)`, where each `t i : FiniteSupportTerm f F V`
 is a pair `(Z_i, s_i)` with `Z_i ⊂ X_V` a locally closed subscheme finite over
 `V` and `s_i ∈ H_{Z_i}(F)`. -/
-@[stacks 0F6J] #check (AlgebraicGeometry.Scheme.Etale.FiniteSupportFormalSum.sum :
-  ∀ {X Y : Scheme.{u}} {f : X ⟶ Y} [LocallyQuasiFinite f]
-    {F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}} {V : Y.Etale} {n : ℕ},
-    (Fin n → AlgebraicGeometry.Scheme.Etale.FiniteSupportTerm f F V) →
-      AlgebraicGeometry.Scheme.Etale.FiniteSupportFormalSum f F V)
 
 end

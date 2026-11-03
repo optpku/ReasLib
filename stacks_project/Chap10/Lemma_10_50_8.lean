@@ -20,9 +20,6 @@ The algebraic-extension statement is owned by `ValuationSubring`; contraction
 itself remains the canonical bundled `ValuationSubring.comap` construction.
 -/
 
-@[stacks 0AAV]
-#check @ValuationSubring.not_isField_comap_algebraMap_of_isAlgebraic
-
 @[stacks 0AAV "valuation-subring contraction"]
 #check @ValuationSubring.comap
 

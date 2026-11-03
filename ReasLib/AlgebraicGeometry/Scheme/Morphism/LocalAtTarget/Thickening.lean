@@ -25,21 +25,8 @@ universe u
 
 namespace AlgebraicGeometry.IsThickening
 
-/-- Being a thickening is local on the target for the fpqc precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.IsThickening
 
 namespace AlgebraicGeometry.IsFirstOrderThickening
-
-/-- Being a first-order thickening is local on the target for the fpqc precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.IsFirstOrderThickening :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
 
 end AlgebraicGeometry.IsFirstOrderThickening

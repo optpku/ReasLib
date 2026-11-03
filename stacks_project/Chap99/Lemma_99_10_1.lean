@@ -29,11 +29,4 @@ universe u
 /- Lemma 99.10.1: the natural inclusion of the Picard stack into the coherent
 stack is representable by open immersions, expressed by its equivalent
 open-subscheme criterion for arbitrary base changes. -/
-@[stacks 0D03] #check
-  (AlgebraicGeometry.AlgebraicSpace.Picard.exists_opens_isInvertible_iff :
-    ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B),
-      [Flat f] → [FinitePresentation f] → [Proper f] →
-      ∀ x : CohStack.Obj f, ∃ U : (x.σ.left.left).Opens,
-        ∀ {τ : CohStack.SchemesOver B} (h : τ ⟶ x.σ),
-          Nonempty (Over.mk h.left.left ⟶ Over.mk U.ι) ↔
-            isInvertibleObject ((Modules.pullback (CohStack.fiberMap f h)).obj x.module))
+

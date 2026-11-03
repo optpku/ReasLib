@@ -18,9 +18,3 @@ The pointwise and global predicates are provided by the canonical mathematical o
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.GeometricallyUnibranchAt :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S),
-    AlgebraicGeometry.AlgebraicSpace.Points X → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsGeometricallyUnibranch :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}}, AlgebraicGeometry.AlgebraicSpace S → Prop)

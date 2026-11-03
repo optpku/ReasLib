@@ -31,10 +31,4 @@ given any commutative solid diagram `Spec(K) ⟶ X` over `Spec(A) ⟶ Y` where `
 is a valuation ring with field of fractions `K`, there exists a unique dotted
 arrow `Spec(A) ⟶ X`, i.e., `f` satisfies the valuative criterion as in Schemes,
 Definition 26.20.3. -/
-@[stacks 0A40] #check
-  (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.proper_tfae :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [AlgebraicSpace.FiniteType f] [AlgebraicSpace.QuasiSeparated f],
-      List.TFAE [AlgebraicSpace.Proper f, AlgebraicSpace.ValuativeCriterion f,
-        ∀ sq : AlgebraicSpace.ValuativeCommSq f,
-          sq.commSq.HasLift ∧ Subsingleton sq.commSq.LiftStruct])
+

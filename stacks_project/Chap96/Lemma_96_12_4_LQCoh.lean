@@ -24,18 +24,3 @@ universe u
 
 variable {S : Scheme.{u}}
 
-#check (AlgebraicGeometry.GroupoidsOver.isLocallyQuasiCoherent_iff :
-  ∀ {X : GroupoidsOver S} (F : etaleModules X),
-    IsLocallyQuasiCoherent F ↔
-      ∀ x : X.total, ((restrictModulesToSmallEtale X x).obj F).IsQuasicoherent)
-
-#check (AlgebraicGeometry.GroupoidsOver.isLocallyQuasiCoherent_iff_isLocallyQuasicoherent :
-  ∀ {X : GroupoidsOver S} (F : etaleModules X),
-    IsLocallyQuasiCoherent F ↔ IsLocallyQuasicoherent (etaleModulePresheaf F))
-
-#check (AlgebraicGeometry.GroupoidsOver.isLocallyQuasiCoherentLift_iff :
-  ∀ {X : GroupoidsOver S}
-    (F : ringedSiteModuleCategory.{u + 1, u, u + 1, u + 1}
-      X.etaleTopology (commEtaleStructureSheafLift X)),
-    IsLocallyQuasiCoherentLift F ↔
-      ∀ x : X.total, ((restrictToSmallEtaleLift X x).obj F).IsQuasicoherent)

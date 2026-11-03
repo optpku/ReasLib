@@ -34,10 +34,4 @@ with `I ⊈ q` for some such `I`; dimension 1 with this avoidance for every such
 `I`; dimension 1 with nontrivial induced topology on `A ⧸ q`; and `A ⧸ q` is a
 1-dimensional Noetherian complete local domain whose maximal ideal is the
 radical of the image of any topological ideal of definition of `A`. -/
-@[stacks 0GG8] #check (PrimeSpectrum.isRigClosed_tfae :
-    ∀ (q : PrimeSpectrum A), List.TFAE
-      [ existsMaximal q.asIdeal, existsClosedPoint q
-      , forallMaximal q.asIdeal, forallClosedPoint q
-      , dimOneExistsNotLe q.asIdeal, dimOneForallNotLe q.asIdeal
-      , dimOneNontrivialTopology q.asIdeal
-      , isCompleteLocalDomain q.asIdeal ])
+

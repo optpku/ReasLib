@@ -32,11 +32,4 @@ separable over `k`. -/
 def functionFieldIsSeparableOver (X : SchemeOverField k) [Variety X] : Prop :=
   @Algebra.IsSeparableOver k X.left.functionField _ _ (functionFieldAlgebra X)
 
-/-- A variety over a field is geometrically reduced exactly when its function field is
-separable over the base field. -/
-@[stacks 04KS]
-theorem geometricallyReduced_iff_functionField_isSeparableOver
-    (X : SchemeOverField k) [Variety X] :
-    geometricallyReduced X ↔ functionFieldIsSeparableOver X := sorry
-
 end AlgebraicGeometry.SchemeOverField

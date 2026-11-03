@@ -32,14 +32,5 @@ variable {A : Type u₁} {B : Type u₂}
   [RF.CommShift ℤ] [RF.IsTriangulated]
 
 @[stacks 0159] #check @DerivedCategory.Plus.Qh.compInclusionIso
-@[stacks 0159] #check @DerivedCategory.Plus.Delta.connecting
-
-@[stacks 0159] #check
-  ((DerivedCategory.Plus.Delta.functor A).postcomposeExactFunctor RF :
-    DeltaFunctor (CochainComplex.Plus A) (DerivedCategory.Plus B))
-
-@[stacks 0159] #check
-  ((DerivedCategory.Plus.singleFunctor.delta A).postcomposeExactFunctor RF :
-    DeltaFunctor A (DerivedCategory.Plus B))
 
 end CategoryTheory

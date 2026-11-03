@@ -12,7 +12,3 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocalCompleteIntersectio
 
 universe u
 
-#check (AlgebraicGeometry.LocallyOfType.instHasRingHomPropertyIsLocalCompleteIntersection :
-  AlgebraicGeometry.HasRingHomProperty
-    (@AlgebraicGeometry.LocallyOfType.{u} RingHom.IsLocalCompleteIntersection)
-    RingHom.IsLocalCompleteIntersection)

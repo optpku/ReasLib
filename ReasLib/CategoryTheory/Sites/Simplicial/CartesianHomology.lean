@@ -38,37 +38,7 @@ variable [∀ (m n : SimplexCategory) (f : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Add
 
 section AbelianDerived
 
-variable [HasSheafify (topology C J) AddCommGrpCat.{w}]
 variable [∀ n, HasSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
-
-/-- An object `K` of `D(C_total)` is cartesian if and only if
-every homology sheaf `(DerivedCategory.homologyFunctor _ q).obj K` is a
-cartesian abelian sheaf. -/
-theorem AbelianDerived.isCartesian_iff_homology
-    (K : DerivedCategory (Sheaf (topology C J) AddCommGrpCat.{w})) :
-    AbelianDerived.IsCartesian C J K ↔
-      ∀ q : ℤ, Abelian.IsCartesian C J
-        ((DerivedCategory.homologyFunctor
-          (Sheaf (topology C J) AddCommGrpCat.{w}) q).obj K) :=
-  sorry
-
-/-- The degree-`q` homology sheaf of a cartesian object of `D(C_total)` is cartesian. -/
-instance AbelianDerived.instHomology_isCartesian
-    (K : DerivedCategory (Sheaf (topology C J) AddCommGrpCat.{w}))
-    [AbelianDerived.IsCartesian C J K] (q : ℤ) :
-    Abelian.IsCartesian C J
-      ((DerivedCategory.homologyFunctor
-        (Sheaf (topology C J) AddCommGrpCat.{w}) q).obj K) :=
-  sorry
-
-/-- An object of `D(C_total)` whose homology sheaves are all cartesian is cartesian. -/
-instance AbelianDerived.instIsCartesian_of_homology
-    (K : DerivedCategory (Sheaf (topology C J) AddCommGrpCat.{w}))
-    [∀ q : ℤ, Abelian.IsCartesian C J
-      ((DerivedCategory.homologyFunctor
-        (Sheaf (topology C J) AddCommGrpCat.{w}) q).obj K)] :
-    AbelianDerived.IsCartesian C J K :=
-  sorry
 
 end AbelianDerived
 

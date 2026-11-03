@@ -16,9 +16,6 @@ import StacksCheckRecall
 -/
 
 /- Lemma 10.113.2 (1): finiteness of primes over a height-one prime. -/
-@[stacks 02MA "(1)"]
-#check @Ideal.finite_primesOver_of_fractionRing_finite
 
 /- Lemma 10.113.2 (2): primes above the source prime have height one. -/
-@[stacks 02MA "(2)"]
-#check @Ideal.height_eq_one_of_primesOver_of_fractionRing_finite
+

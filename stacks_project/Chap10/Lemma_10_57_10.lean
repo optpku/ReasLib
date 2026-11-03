@@ -23,5 +23,4 @@ A finite module over a finite-type algebra admits a finite graded homogeneous-lo
 finite `R'`-module, then there is an `ℕ`-graded algebra/module model with a degree-one
 homogeneous element whose degree-zero away chart recovers `R'` and `M`; the algebra is generated
 in degree one over degree zero and the graded module is finite. -/
-@[stacks 052N]
-#check @HomogeneousLocalization.Model.exists_of_finiteModule
+

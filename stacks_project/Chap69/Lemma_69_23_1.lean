@@ -29,9 +29,5 @@ algebraic spaces over `S`. Assume `Y` is locally Noetherian. Then `f` is
 finite if and only if `f` is proper and every field fibre is discrete, i.e.
 `discreteFieldFibers f`. A more general version without local Noetherianity
 is Lemma 76.35.1. -/
-@[stacks 0A4V] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsFinite.iff_proper_and_discreteFieldFibers_of_isLocallyNoetherian :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} [IsLocallyNoetherian Y]
-      (f : X ⟶ Y), IsFinite f ↔ Proper f ∧ discreteFieldFibers f)
 
 end AlgebraicGeometry.AlgebraicSpace

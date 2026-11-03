@@ -29,8 +29,5 @@ namespace CategoryTheory.SimplicialObject.Grp
 variable (X : SimplicialObject GrpCat.{u})
 
 /- Lemma 14.31.6: every simplicial group is a Kan complex. -/
-@[stacks 08NZ]
-#check (SimplicialObject.Grp.underlying.kanComplex X :
-  SSet.KanComplex (X ⋙ forget GrpCat))
 
 end CategoryTheory.SimplicialObject.Grp

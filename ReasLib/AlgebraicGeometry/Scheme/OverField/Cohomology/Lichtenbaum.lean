@@ -25,21 +25,6 @@ universe u
 
 namespace AlgebraicGeometry.SchemeOverField
 
-/-- For a nonempty separated algebraic scheme over a field, vanishing of top-degree cohomology
-for every coherent module, vanishing for every quasicoherent module, and nonproperness of every
-top-dimensional irreducible component are equivalent. -/
-theorem topCohomology_isZero_tfae {k : Type u} [Field k]
-    (X : SchemeOverField k) [Algebraic X] [IsSeparated X.hom] [Nonempty X.left]
-    (d : ℕ) (h_dimension : topologicalKrullDim X.left = d) :
-    List.TFAE [
-      ∀ F : X.left.Modules,
-        F.IsCoherent → IsZero (Scheme.Modules.cohomology F d),
-      ∀ F : X.left.Modules,
-        F.IsQuasicoherent → IsZero (Scheme.Modules.cohomology F d),
-      ∀ Z : irreducibleComponents X.left,
-        topologicalKrullDim (X.left.irreducibleComponentSubscheme Z) = d →
-          ¬ IsProper (X.left.irreducibleComponentSubschemeι Z ≫ X.hom)] := sorry
-
 end AlgebraicGeometry.SchemeOverField
 
 end

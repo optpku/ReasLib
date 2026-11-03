@@ -24,16 +24,11 @@ namespace CategoryTheory
 
 /- Lemma 8.2.3: a morphism of fibred categories over `C` induces the canonical morphism between
 the Hom-presheaves of two objects in a fibre. -/
-@[stacks 042V]
-#check @CartesianBasedFunctor.HomPresheaf.Explicit.map
 
 /- The fixed-universe selected-cleavage specialization. -/
-#check @FiberedCategoryOver.Hom.presheafHomMap
 
 /- Its component form. -/
-#check @FiberedCategoryOver.Hom.presheafHomMap.app
 
 /- The same component expressed using the selected reindexing equivalences. -/
-#check @FiberedCategoryOver.Hom.presheafHomMap.app.apply
 
 end CategoryTheory

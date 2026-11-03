@@ -26,6 +26,4 @@ chapter-local wrapper.
 
 /- Lemma 15.87.11: stagewise evaluation from the derived category of sequential inverse systems
 of abelian groups to sequential towers in their derived category is essentially surjective. -/
-@[stacks 0CQ9] #check
-  @CategoryTheory.DerivedLimit.Stage.TowerFunctor.essSurj_of_resolution
-#check @CategoryTheory.DerivedLimit.Stage.TowerFunctor.essSurj_of_enoughInjectives
+

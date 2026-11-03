@@ -42,45 +42,4 @@ theorem affineLocalNonZeroDivisorGenerator_iff (D : S.IdealSheafData) :
               D.ideal U = Ideal.span ({f} : Set (Γ(S, U))) :=
   Iff.rfl
 
-/-- An ideal-sheaf datum defines an effective Cartier divisor exactly when its ideal has an
-affine-local nonzerodivisor generator near every point of its support. -/
-theorem isEffectiveCartierDivisor_iff_affineLocalNonZeroDivisorGenerator
-    (D : S.IdealSheafData) :
-    AlgebraicGeometry.IsEffectiveCartierDivisor D.subschemeι ↔
-      AffineLocalNonZeroDivisorGenerator D := sorry
-
-/-- An affine-local nonzerodivisor generator makes the corresponding closed subscheme an
-effective Cartier divisor. -/
-theorem isEffectiveCartierDivisor_of_affineLocal_nonZeroDivisorGenerator
-    (D : S.IdealSheafData)
-    (hlocal : AffineLocalNonZeroDivisorGenerator D) :
-    AlgebraicGeometry.IsEffectiveCartierDivisor D.subschemeι :=
-  (isEffectiveCartierDivisor_iff_affineLocalNonZeroDivisorGenerator D).2 hlocal
-
-/-- A supplied affine-local nonzerodivisor-generator fact gives the canonical effective
-Cartier-divisor instance. -/
-instance instIsEffectiveCartierDivisorOfFactAffineLocal (D : S.IdealSheafData)
-    [hlocal : Fact (AffineLocalNonZeroDivisorGenerator D)] :
-    AlgebraicGeometry.IsEffectiveCartierDivisor D.subschemeι :=
-  isEffectiveCartierDivisor_of_affineLocal_nonZeroDivisorGenerator D hlocal.out
-
-/-- Every effective Cartier divisor presented by ideal-sheaf data has affine-local
-nonzerodivisor generators. -/
-theorem affineLocalNonZeroDivisorGenerator_of_isEffectiveCartierDivisor
-    (D : S.IdealSheafData) (hD : AlgebraicGeometry.IsEffectiveCartierDivisor D.subschemeι) :
-    AffineLocalNonZeroDivisorGenerator D :=
-  (isEffectiveCartierDivisor_iff_affineLocalNonZeroDivisorGenerator D).1 hD
-
-/-- Near every point in the support of an effective Cartier divisor, its ideal is generated on
-an affine open by a nonzerodivisor. -/
-theorem exists_affineOpen_nonZeroDivisor_generator
-    (D : S.IdealSheafData)
-    (hD : AlgebraicGeometry.IsEffectiveCartierDivisor D.subschemeι) {x : S} (hx : x ∈ D.support) :
-    ∃ U : S.affineOpens, x ∈ (U : S.Opens) ∧
-      ∃ f : Γ(S, U),
-        f ∈ nonZeroDivisors (Γ(S, U)) ∧
-          D.ideal U = Ideal.span ({f} : Set (Γ(S, U))) := by
-  have hlocal := affineLocalNonZeroDivisorGenerator_of_isEffectiveCartierDivisor D hD
-  exact hlocal x hx
-
 end AlgebraicGeometry.Scheme.IdealSheafData

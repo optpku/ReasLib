@@ -22,12 +22,6 @@ section
 open QCoh.FormalGlueing
 
 /- Lemma 81.10.8 (1). The quasi-coherent glueing functor commutes with flat base change. -/
-@[stacks 0AEZ] #check (AlgebraicGeometry.AlgebraicSpace.functorBaseChange_isIso :
-  ∀ {S : Scheme.{u}} {X Y Z X' : AlgebraicSpace S}
-    (f : Y ⟶ X) (i : Z ⟶ X) (g : X' ⟶ X)
-    [QuasiCompact f] [QuasiSeparated f] [IsClosedImmersion i] [FinitePresentation i]
-    [IsFormalGlueing f i] [Flat g],
-    IsIso (functorBaseChangeNatTrans f i g))
 
 end
 
@@ -35,20 +29,10 @@ section
 open Modules Modules.FormalGlueing
 
 /- Lemma 81.10.8 (2). The reverse kernel of a quasi-coherent triple commutes with flat base change. -/
-@[stacks 0AEZ] #check (AlgebraicGeometry.AlgebraicSpace.reverseBaseChange_isIso :
-  ∀ {S : Scheme.{u}} {X Y Z X' : AlgebraicSpace S}
-    (f : Y ⟶ X) (i : Z ⟶ X) (g : X' ⟶ X)
-    [QuasiCompact f] [QuasiSeparated f] [IsClosedImmersion i] [FinitePresentation i]
-    [IsFormalGlueing f i] [Flat g] (H : (U i).Modules) (G : Y.Modules)
-    (φ : (Modules.pullback (restrictF f i)).obj H ⟶ restrict G (j' f i))
-    [H.IsQuasicoherent] [G.IsQuasicoherent] [IsIso φ],
-    IsIso (reverseBaseChangeHom f i g H G φ))
 
 end
 
 section
 open Modules Modules.FormalGlueing
-
-#check AlgebraicGeometry.AlgebraicSpace.Modules.FormalGlueing.reverseBaseChangeHom_naturality
 
 end

@@ -53,26 +53,4 @@ noncomputable def morphismOfTopoiInOfContinuous
   pushforward := u.sheafPushforwardContinuous (Type w) J K
   adjunction := u.sheafAdjunctionContinuous (Type w) J K
 
-/-- The direct image of `morphismOfTopoiInOfContinuous` is continuous sheaf pushforward. -/
-@[simp]
-theorem morphismOfTopoiInOfContinuous_pushforward
-    (u : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-    [u.IsContinuous J K]
-    [HasWeakSheafify K (Type w)]
-    [∀ P : Cᵒᵖ ⥤ Type w, u.op.HasLeftKanExtension P]
-    [PreservesFiniteLimits (u.sheafPullback (Type w) J K)] :
-    (u.morphismOfTopoiInOfContinuous J K).pushforward =
-      u.sheafPushforwardContinuous (Type w) J K := sorry
-
-/-- The inverse image of `morphismOfTopoiInOfContinuous` is sheaf pullback. -/
-@[simp]
-theorem morphismOfTopoiInOfContinuous_inverseImage
-    (u : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-    [u.IsContinuous J K]
-    [HasWeakSheafify K (Type w)]
-    [∀ P : Cᵒᵖ ⥤ Type w, u.op.HasLeftKanExtension P]
-    [PreservesFiniteLimits (u.sheafPullback (Type w) J K)] :
-    (u.morphismOfTopoiInOfContinuous J K).inverseImage =
-      u.sheafPullback (Type w) J K := sorry
-
 end CategoryTheory.Functor

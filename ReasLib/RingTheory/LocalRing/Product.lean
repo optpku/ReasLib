@@ -247,18 +247,6 @@ namespace ProductDecomposition.Finite
 
 variable {R : Type u} [CommRing R]
 
-/-- Forgetting the finite enumeration of a local-product decomposition yields
-the corresponding product-of-local-rings property. -/
-@[stacks 04GG "finite local product is a local product"]
-theorem isProduct (D : Finite R) :
-    isProduct R := sorry
-
 end ProductDecomposition.Finite
-
-/-- Every finite product of local rings is a product of local rings. -/
-@[stacks 04GG "finite product of local rings is a product of local rings"]
-theorem isProduct_of_isFiniteProduct
-    {R : Type u} [CommRing R] (hR : isFiniteProduct R) :
-    isProduct R := sorry
 
 end IsLocalRing

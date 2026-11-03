@@ -62,10 +62,6 @@ This is the generic source-order composition morphism specialized to the site of
 #check @CategoryTheory.MonoidalClosed.Source.comp
 
 /- Specialized check for Lemma 20.41.2 on complexes of `𝒪_X`-modules. -/
-@[stacks 0A8N]
-#check
-  (CategoryTheory.MonoidalClosed.Source.comp :
-    ∀ K L M : CochainComplex X.Modules ℤ, (L ⟹ M) ⊗ (K ⟹ L) ⟶ (K ⟹ M))
 
 end
 

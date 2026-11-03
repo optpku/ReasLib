@@ -52,46 +52,17 @@ noncomputable abbrev facIso (H : D ⥤ A) [H.IsHomological]
     P.trW.Q ⋙ factor P H h_inverts ≅ H :=
   Localization.Lifting.iso P.trW.Q P.trW H (factor P H h_inverts)
 
-/-- The canonical homological factor strictly composes with the quotient functor to the
-original functor. -/
-@[simp, stacks 05RJ "strict factorization of the homological Verdier factor"]
-theorem fac (H : D ⥤ A) [H.IsHomological]
-    (h_inverts : P.trW.IsInvertedBy H) :
-    P.trW.Q ⋙ factor P H h_inverts = H := sorry
-
 section
 
 variable [IsTriangulated D] [P.IsTriangulated]
 
-/-- The canonical factor of a homological functor through a Verdier quotient is homological. -/
-@[stacks 05RJ "homologicality of the canonical Verdier factor"]
-noncomputable instance isHomological (H : D ⥤ A) [H.IsHomological]
-    (h_inverts : P.trW.IsInvertedBy H) :
-    (factor P H h_inverts).IsHomological := sorry
-
 end
-
-/-- The canonical homological factor maps a morphism from the quotient functor by conjugating
-its original image with `facIso`. -/
-@[reassoc, stacks 05RJ "map computation for the homological Verdier factor"]
-theorem map_Q (H : D ⥤ A) [H.IsHomological]
-    (h_inverts : P.trW.IsInvertedBy H) {X Y : D} (f : X ⟶ Y) :
-    (factor P H h_inverts).map (P.trW.Q.map f) =
-      (facIso P H h_inverts).hom.app X ≫ H.map f ≫
-        (facIso P H h_inverts).inv.app Y := sorry
 
 end factor
 
 section
 
 variable [IsTriangulated D] [P.IsTriangulated]
-
-/-- Stacks 05RJ: a homological functor vanishing on `P` has a unique strict homological
-factorization through the Verdier quotient by `P`. -/
-@[stacks 05RJ]
-theorem existsUnique (H : D ⥤ A) [H.IsHomological]
-    (hP : P ≤ H.homologicalKernel) :
-    ∃! H' : D / P ⥤ A, P.trW.Q ⋙ H' = H ∧ H'.IsHomological := sorry
 
 end
 

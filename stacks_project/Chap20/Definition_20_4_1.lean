@@ -33,10 +33,7 @@ local-section API are respectively provided by `ReasLib.CategoryTheory.Sites.Tor
 #check (Torsor.Hom : Torsor G → Torsor G → Type _)
 
 /- The trivial `G`-torsor is the regular left action of `G` on itself. -/
-#check (trivial G : Torsor G)
 
 /- Pointwise local nonemptiness is exposed by the neutral opens-site API. -/
-#check exists_open_nhdsWithin_nonempty_sections
-#check locally_nonempty
 
 end CategoryTheory.Sheaf.Torsor

@@ -21,8 +21,3 @@ compatible module structures.
 
 @[expose] public section
 
-@[stacks 00MP "module clause"]
-#check @Module.Flat.ClosedFiber.of_noetherian
-
-@[stacks 00MP "ring-map clause"]
-#check @RingHom.Flat.ClosedFiber.of_noetherian

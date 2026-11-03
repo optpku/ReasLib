@@ -58,35 +58,4 @@ def frobeniusAffineLineSchemeMap (p : ℕ) :
     affineLineV p ⟶ affineLineU p :=
   Spec.map (CommRingCat.ofHom (frobeniusPolynomialMap p))
 
-/-- The Frobenius polynomial map commutes with the affine-line structure map. -/
-theorem frobeniusAffineLineSchemeMap_over (p : ℕ) :
-    frobeniusAffineLineSchemeMap p ≫ affineLineUProjection p = affineLineVProjection p := sorry
-
-/-- The map of affine lines over `Spec (ZMod p)` induced by `X ↦ X ^ p`. -/
-def frobeniusAffineLineMap (p : ℕ) :
-    Over.mk (affineLineVProjection p) ⟶ Over.mk (affineLineUProjection p) :=
-  Over.homMk (frobeniusAffineLineSchemeMap p) (frobeniusAffineLineSchemeMap_over p)
-
-/-- The singleton p-power family of affine lines is an fpqc covering. -/
-theorem frobeniusAffineLine_fpqcCover (p : ℕ) [Fact p.Prime] :
-    Scheme.FpqcCovering (fun _ : Unit ↦ Over.mk (frobeniusAffineLineMap p).left) := sorry
-
-/-- Restriction along the p-power affine-line map is zero on relative differentials. -/
-theorem frobeniusAffineLine_restriction_zero (p : ℕ) [Fact p.Prime] :
-    (differentialFormsPresheaf (Spec (CommRingCat.of (ZMod p)))).map
-        (frobeniusAffineLineMap p).op = 0 := sorry
-
-/-- The singleton p-power presieve does not satisfy the sheaf condition. -/
-theorem frobeniusAffineLine_not_isSheafFor (p : ℕ) [Fact p.Prime] :
-    ¬ Presieve.IsSheafFor
-      (differentialFormsPresheaf (Spec (CommRingCat.of (ZMod p))) ⋙
-        CategoryTheory.forget AddCommGrpCat)
-      (Presieve.singleton (frobeniusAffineLineMap p)) := sorry
-
-/-- The relative differential presheaf is not a sheaf for the fpqc topology. -/
-theorem differentialFormsPresheaf_not_isSheaf_fpqc (p : ℕ) [Fact p.Prime] :
-    ¬ Presheaf.IsSheaf (Scheme.fpqcTopology.over (Spec (CommRingCat.of (ZMod p))))
-      (differentialFormsPresheaf (Spec (CommRingCat.of (ZMod p))) ⋙
-        CategoryTheory.forget AddCommGrpCat) := sorry
-
 end AlgebraicGeometry.Scheme.RelativeDifferentials

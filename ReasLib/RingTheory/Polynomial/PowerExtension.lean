@@ -52,11 +52,6 @@ def ofPolynomial {R : Type u} [CommRing R] (n : ℕ) :
 theorem ofPolynomial_apply {R : Type u} [CommRing R] (n : ℕ) (p : Polynomial R) :
     ofPolynomial n p = aeval (AdjoinRoot.root (powerRel R n)) p := rfl
 
-/-- The base generator maps to the nth power of the adjoined root. -/
-theorem algebraMap_X {R : Type u} [CommRing R] (n : ℕ) :
-    algebraMap (Polynomial R) (PolynomialPower R n) X =
-      AdjoinRoot.root (powerRel R n) ^ n := sorry
-
 /-- Evaluation from the power extension to a polynomial ring sends the root to `X`
 and the base generator to `X^n`. -/
 def toPolynomial {R : Type u} [CommRing R] (n : ℕ) :
@@ -76,27 +71,6 @@ theorem toPolynomial_algebraMap {R : Type u} [CommRing R] (n : ℕ) (p : Polynom
   change toPolynomial n (AdjoinRoot.of (powerRel R n) p) = _
   simp [toPolynomial]
 
-/-- Evaluation into the power extension followed by evaluation back fixes every polynomial. -/
-theorem toPolynomial_ofPolynomial {R : Type u} [CommRing R] (n : ℕ) (p : Polynomial R) :
-    toPolynomial n (ofPolynomial n p) = p := sorry
-
-/-- Evaluation out of the power extension followed by evaluation back fixes every element. -/
-theorem ofPolynomial_toPolynomial {R : Type u} [CommRing R] (n : ℕ)
-    (element : PolynomialPower R n) :
-    ofPolynomial n (toPolynomial n element) = element := sorry
-
-/-- The explicit algebra equivalence between the power extension and a polynomial ring. -/
-def polynomialEquiv {R : Type u} [CommRing R] (n : ℕ) :
-    PolynomialPower R n ≃ₐ[R] Polynomial R where
-  __ := toPolynomial n
-  invFun := ofPolynomial n
-  left_inv := ofPolynomial_toPolynomial n
-  right_inv := toPolynomial_ofPolynomial n
-
-/-- For nonzero exponents, the polynomial power extension is finite locally free over its base. -/
-instance instFiniteLocallyFree {R : Type u} [CommRing R] (n : ℕ) [NeZero n] :
-    Module.FiniteLocallyFree (Polynomial R) (PolynomialPower R n) := sorry
-
 /-- The powers of the adjoined root form a basis of the nonzero polynomial power extension. -/
 def powerBasis {R : Type u} [CommRing R] (n : ℕ) [NeZero n] :
     PowerBasis (Polynomial R) (PolynomialPower R n) :=
@@ -111,12 +85,5 @@ instance (priority := 1100) instFinite {R : Type u} [CommRing R] (n : ℕ) [NeZe
 instance (priority := 1100) instProjective {R : Type u} [CommRing R] (n : ℕ) [NeZero n] :
     Module.Projective (Polynomial R) (PolynomialPower R n) :=
   Module.Projective.of_basis (powerBasis n).basis
-
-/-- Over the rationals, the norm of `Y - Y^3` for the power extension is
-`-X * (1 - X)^2` for even exponents and `X * (1 - X^2)` for odd exponents. -/
-theorem finiteProjectiveNorm_X_sub_X_pow_three {n : ℕ} [NeZero n] :
-    Algebra.finiteProjectiveNorm (Polynomial ℚ)
-        (ofPolynomial n (X - X ^ 3 : Polynomial ℚ)) =
-      if Even n then -X * (1 - X) ^ 2 else X * (1 - X ^ 2) := sorry
 
 end PolynomialPower

@@ -22,8 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.Flat
 
-/-- A flat morphism between integral schemes is dominant. -/
-instance isDominant_of_isIntegral {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] [Flat f] : IsDominant f := sorry
-
 end AlgebraicGeometry.Flat

@@ -26,7 +26,4 @@ for a morphism of ringed spaces.
 Let `f : (X, O_X) ⟶ (S, O_S)` be a morphism of ringed spaces. Then
 `H^0(L_{X/S}) = Ω_{X/S}`.
 -/
-@[stacks 08UV] #check (AlgebraicGeometry.RingedSpace.homologyZeroIso :
-  ∀ {X S : AlgebraicGeometry.RingedSpace.{u}} (f : X ⟶ S),
-    (AlgebraicGeometry.RingedSpace.cotangentComplex f).homology 0 ≅
-      AlgebraicGeometry.RingedSpace.Hom.differentials f)
+

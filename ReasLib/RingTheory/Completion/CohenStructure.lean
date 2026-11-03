@@ -65,43 +65,8 @@ instance toModuleFinite
     [Algebra A R] [h : Algebra.IsCohenStructure A R] : Module.Finite A R :=
   h.moduleFinite
 
-/-- The defining completeness, regularity, locality, injectivity, residue-field,
-and finiteness conditions of a Cohen structure.
-
-The explicit witness fixes the source complete-local structure only in this
-statement: the target `R` cannot be inferred from `IsCompleteLocalRing A`, so
-that field cannot be exposed as an unambiguous global instance. -/
-@[stacks 032D "Cohen structure specification"]
-theorem spec
-    {A : Type u} {R : Type v} [CommRing A] [CommRing R] [IsLocalRing R]
-    [Algebra A R] (h : Algebra.IsCohenStructure A R) :
-    letI : IsCompleteLocalRing A := h.completeLocal
-    letI : IsLocalHom (algebraMap A R) := h.localHom
-    IsCompleteLocalRing A ∧ IsRegularLocalRing A ∧
-      IsLocalHom (algebraMap A R) ∧ Function.Injective (algebraMap A R) ∧
-        Function.Bijective (ResidueField.map (algebraMap A R)) ∧ Module.Finite A R := sorry
-
-/-- The source of a Cohen structure into a domain is a domain. -/
-theorem isDomain
-    {A : Type u} {R : Type v} [CommRing A] [CommRing R] [IsLocalRing R]
-    [Algebra A R] [IsDomain R] (h : Algebra.IsCohenStructure A R) :
-    IsDomain A := sorry
-
-/-- A Cohen structure is a finite-type algebra. -/
-theorem finiteType
-    {A : Type u} {R : Type v} [CommRing A] [CommRing R] [IsLocalRing R]
-    [Algebra A R] (h : Algebra.IsCohenStructure A R) : Algebra.FiniteType A R := sorry
-
 end Algebra.IsCohenStructure
 
 namespace IsCompleteLocalRing
-
-/-- Lemma 10.160.11, tag `032D`: a Noetherian complete local domain admits a
-finite regular complete-local Cohen structure. -/
-@[stacks 032D]
-theorem exists_cohenStructure
-    {R : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R]
-    [IsCompleteLocalRing R] :
-    ∃ (A : Type u) (_ : CommRing A) (_ : Algebra A R), Algebra.IsCohenStructure A R := sorry
 
 end IsCompleteLocalRing

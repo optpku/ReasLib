@@ -14,6 +14,4 @@ public import ReasLib.CategoryTheory.Fibered.Lifts
 #check CategoryTheory.Functor.ObjectLift
 #check CategoryTheory.Functor.ObjectLift.domain
 #check CategoryTheory.Functor.ObjectLift.ofHom
-#check CategoryTheory.Functor.ObjectLift.forget
-#check CategoryTheory.Functor.lifts
-#check CategoryTheory.Functor.lifts_mk
+

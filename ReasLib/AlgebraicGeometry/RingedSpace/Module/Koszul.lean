@@ -34,38 +34,7 @@ namespace AlgebraicGeometry.RingedSpace.Koszul
 
 variable {X : RingedSpace.{u}} {n : ℕ}
 
-/-- The canonical morphism from the free rank-`n` module sheaf to `𝒪_X` determined by
-a finite family of global sections of the structure sheaf. -/
-@[stacks 062L "section map"]
-noncomputable abbrev sectionMap
-    (f : Fin n → (SheafOfModules.unit X.ringCatSheaf : X.Modules).sections) :=
-  (SheafOfModules.unit X.ringCatSheaf : X.Modules).freeHomEquiv.symm
-    (fun i : ULift.{u} (Fin n) ↦ f i.down)
-
-/-- The Koszul complex associated to a finite family of global sections of the structure
-sheaf of a ringed space. -/
-@[stacks 062L]
-noncomputable abbrev complexOfSections
-    (f : Fin n → (SheafOfModules.unit X.ringCatSheaf : X.Modules).sections) :
-    ChainComplex X.Modules ℕ :=
-  SheafOfModules.RingedSite.Koszul.complex X.sheaf (sectionMap f)
-
 -- Universe-bounded tensor-colimit preservation makes the induced structures larger.
 set_option synthInstance.maxSize 1024
-
-/-- The commutative Koszul algebra attached to a finite family of global sections of the
-structure sheaf. -/
-@[stacks 062L "commutative Koszul algebra of global sections"]
-noncomputable abbrev commMonOfSections
-    (f : Fin n → (SheafOfModules.unit X.ringCatSheaf : X.Modules).sections) :
-    CommMon (ChainComplex X.Modules ℕ) :=
-  SheafOfModules.RingedSite.Koszul.commMon X.sheaf (sectionMap f)
-
-/-- Forgetting the algebra structure on `commMonOfSections f` gives the Koszul complex of the
-family `f`. -/
-@[simp]
-theorem commMonOfSections_X
-    (f : Fin n → (SheafOfModules.unit X.ringCatSheaf : X.Modules).sections) :
-    (commMonOfSections f).X = complexOfSections f := sorry
 
 end AlgebraicGeometry.RingedSpace.Koszul

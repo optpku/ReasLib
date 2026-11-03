@@ -32,10 +32,4 @@ namespace CategoryTheory.DerivedCategory
 
 variable {R : Type u} [CommRing R]
 
-/-- Lemma 15.75.11 (Stacks `0GM0`): the derived tensor product of perfect objects is perfect. -/
-@[stacks 0GM0 "perfectness under derived tensor product"]
-theorem IsPerfect.tensor
-    {K L : DerivedCategory (ModuleCat R)} (hK : K.IsPerfect) (hL : L.IsPerfect) :
-    DerivedCategory.IsPerfect (DerivedTensor.Right.obj K L) := sorry
-
 end CategoryTheory.DerivedCategory

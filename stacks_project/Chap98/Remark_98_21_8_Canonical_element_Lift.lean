@@ -32,18 +32,6 @@ variable {Λ A : CommRingCat.{u}} (v : Λ ⟶ A)
 variable {σΛ : Spec Λ ⟶ S} {σA : Spec A ⟶ S} (hv : Spec.map v ≫ σΛ = σA)
 variable (x : X.p.Fiber (Over.mk σA))
 
-#check (AlgebraicGeometry.GroupoidsOver.canonicalDeformation v hv x :
-  X.p.Fiber (Over.mk (specTrivSqZero σA (kaehlerObj v))))
-
-#check (AlgebraicGeometry.GroupoidsOver.canonicalLift v hv x :
-  liftCat x (trivSqZeroHom A (kaehlerObj v)) (trivSqZeroHom_comp σA (kaehlerObj v)))
-
-variable [HasStrongRimSchlessinger X] (h_open : IsOpenImmersion σΛ)
-
-#check (AlgebraicGeometry.GroupoidsOver.canonicalElement v hv x h_open :
-  (tangentFunctor x).obj (kaehlerObj v))
-
-#check (AlgebraicGeometry.GroupoidsOver.evalCanonical v hv x h_open :
-  {M : ModuleCat.{u} A} → (kaehlerObj v ⟶ M) → (tangentFunctor x).obj M)
+variable  (h_open : IsOpenImmersion σΛ)
 
 end AlgebraicGeometry.GroupoidsOver

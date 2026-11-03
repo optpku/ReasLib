@@ -36,17 +36,4 @@ variable (C : Type u) [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 noncomputable def toDerived : CochainComplex C ℕ ⥤ DerivedCategory C :=
   ComplexShape.embeddingUpNat.extendFunctor C ⋙ DerivedCategory.Q
 
-/-- The derived realization is represented by the canonical extension-by-zero complex. -/
-@[simp]
-theorem toDerived_obj (K : CochainComplex C ℕ) :
-    (toDerived C).obj K =
-      DerivedCategory.Q.obj (K.extend ComplexShape.embeddingUpNat) := sorry
-
-/-- The derived realization sends a cochain map to the localization of its extension by zero. -/
-@[simp]
-theorem toDerived_map {K L : CochainComplex C ℕ} (phi : K ⟶ L) :
-    (toDerived C).map phi =
-      DerivedCategory.Q.map
-        (HomologicalComplex.extendMap phi ComplexShape.embeddingUpNat) := sorry
-
 end CochainComplex.Nat

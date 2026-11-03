@@ -24,4 +24,3 @@ open CategoryTheory
 variable {U : SimplicialObject LCCat.{u}} {X : LCCat.{u}}
 variable (a : U ⟶ (SimplicialObject.const LCCat.{u}).obj X)
 
-#check (LCCat.IsProperHypercovering a : Prop)

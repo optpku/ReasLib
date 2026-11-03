@@ -48,95 +48,6 @@ theorem ofOverSpecMap_eq {S : Scheme.{u}} {B' B : Type u} [CommRing B'] [CommRin
     ofOverSpecMap π σ = ofOverHomMk (Spec.map (CommRingCat.ofHom π)) rfl :=
   rfl
 
-/-- The infinitesimal lifting property of `f` at `x` against surjections of
-local rings with square-zero kernel. -/
-def HasSquareZeroLiftingAt {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) (x : Points X) : Prop :=
-  ∀ (B' B : Type u) [CommRing B'] [CommRing B] [IsLocalRing B'] [IsLocalRing B]
-    (π : B' →+* B) [π.IsSquareZeroExtension]
-    (σ : Spec (CommRingCat.of B') ⟶ S)
-    (α : ofOver (Over.mk (Spec.map (CommRingCat.ofHom π) ≫ σ)) ⟶ X)
-    (β : ofOver (Over.mk σ) ⟶ Y),
-    α ≫ f = ofOverSpecMap π σ ≫ β →
-      Points.mapOfOver α (IsLocalRing.closedPoint B) = x →
-        ∃ γ : ofOver (Over.mk σ) ⟶ X,
-          ofOverSpecMap π σ ≫ γ = α ∧ γ ≫ f = β
-
-/-- Unfolding of `HasSquareZeroLiftingAt`: every solid square against a
-square-zero surjection of local rings whose top arrow sends the closed point of
-`Spec (CommRingCat.of B)` to `x` admits a lift. -/
-theorem hasSquareZeroLiftingAt_iff {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) (x : Points X) :
-    HasSquareZeroLiftingAt f x ↔
-      ∀ (B' B : Type u) [CommRing B'] [CommRing B] [IsLocalRing B'] [IsLocalRing B]
-        (π : B' →+* B) [π.IsSquareZeroExtension]
-        (σ : Spec (CommRingCat.of B') ⟶ S)
-        (α : ofOver (Over.mk (Spec.map (CommRingCat.ofHom π) ≫ σ)) ⟶ X)
-        (β : ofOver (Over.mk σ) ⟶ Y),
-        α ≫ f = ofOverSpecMap π σ ≫ β →
-          Points.mapOfOver α (IsLocalRing.closedPoint B) = x →
-            ∃ γ : ofOver (Over.mk σ) ⟶ X,
-              ofOverSpecMap π σ ≫ γ = α ∧ γ ≫ f = β :=
-  Iff.rfl
-
-/-- The infinitesimal lifting property of `f` at `x` against small extensions. -/
-def HasSmallExtensionLiftingAt {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) (x : Points X) : Prop :=
-  ∀ (B' B : Type u) [CommRing B'] [CommRing B] [IsLocalRing B'] [IsLocalRing B]
-    (π : B' →+* B) [π.IsSmallExtension]
-    (σ : Spec (CommRingCat.of B') ⟶ S)
-    (α : ofOver (Over.mk (Spec.map (CommRingCat.ofHom π) ≫ σ)) ⟶ X)
-    (β : ofOver (Over.mk σ) ⟶ Y),
-    α ≫ f = ofOverSpecMap π σ ≫ β →
-      Points.mapOfOver α (IsLocalRing.closedPoint B) = x →
-        ∃ γ : ofOver (Over.mk σ) ⟶ X,
-          ofOverSpecMap π σ ≫ γ = α ∧ γ ≫ f = β
-
-/-- Unfolding of `HasSmallExtensionLiftingAt`: every solid square against a
-small extension whose top arrow sends the closed point of
-`Spec (CommRingCat.of B)` to `x` admits a lift. -/
-theorem hasSmallExtensionLiftingAt_iff {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) (x : Points X) :
-    HasSmallExtensionLiftingAt f x ↔
-      ∀ (B' B : Type u) [CommRing B'] [CommRing B] [IsLocalRing B'] [IsLocalRing B]
-        (π : B' →+* B) [π.IsSmallExtension]
-        (σ : Spec (CommRingCat.of B') ⟶ S)
-        (α : ofOver (Over.mk (Spec.map (CommRingCat.ofHom π) ≫ σ)) ⟶ X)
-        (β : ofOver (Over.mk σ) ⟶ Y),
-        α ≫ f = ofOverSpecMap π σ ≫ β →
-          Points.mapOfOver α (IsLocalRing.closedPoint B) = x →
-            ∃ γ : ofOver (Over.mk σ) ⟶ X,
-              ofOverSpecMap π σ ≫ γ = α ∧ γ ≫ f = β :=
-  Iff.rfl
-
-/-- For a locally finite-type morphism of algebraic spaces to a locally
-Noetherian target, smoothness at a point is equivalent to the infinitesimal
-lifting property at that point against square-zero local surjections and
-against small extensions. -/
-theorem smoothAt_tfae_infinitesimalLifting {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) (x : Points X)
-    [IsLocallyNoetherian Y] [LocallyOfFiniteType f] :
-    List.TFAE
-      [ SmoothAt f x
-      , HasSquareZeroLiftingAt f x
-      , HasSmallExtensionLiftingAt f x ] :=
-  sorry
-
-/-- Smoothness at a point is equivalent to lifting against square-zero
-surjections of local rings. -/
-theorem smoothAt_iff_hasSquareZeroLiftingAt {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) (x : Points X)
-    [IsLocallyNoetherian Y] [LocallyOfFiniteType f] :
-    SmoothAt f x ↔ HasSquareZeroLiftingAt f x :=
-  (smoothAt_tfae_infinitesimalLifting f x).out 0 1
-
-/-- Smoothness at a point is equivalent to lifting against small extensions. -/
-theorem smoothAt_iff_hasSmallExtensionLiftingAt {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) (x : Points X)
-    [IsLocallyNoetherian Y] [LocallyOfFiniteType f] :
-    SmoothAt f x ↔ HasSmallExtensionLiftingAt f x :=
-  (smoothAt_tfae_infinitesimalLifting f x).out 0 2
-
 /-- The infinitesimal lifting property of `f` against small extensions of
 Artinian local rings whose bottom arrow is of finite type. -/
 def HasFiniteTypeSmallExtensionLifting {S : Scheme.{u}} {X Y : AlgebraicSpace S}
@@ -160,13 +71,5 @@ theorem hasFiniteTypeSmallExtensionLifting_iff {S : Scheme.{u}}
         CommSq α (ofOverSpecMap π σ) f β →
           ∃ γ : ofOver (Over.mk σ) ⟶ X, ofOverSpecMap π σ ≫ γ = α ∧ γ ≫ f = β :=
   Iff.rfl
-
-/-- A locally finite-type morphism of algebraic spaces to a locally Noetherian
-target is smooth if and only if every solid square against a small extension
-whose bottom arrow is of finite type admits a lift. -/
-theorem smooth_iff_smallExtensionLifting {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [IsLocallyNoetherian Y] [LocallyOfFiniteType f] :
-    Smooth f ↔ HasFiniteTypeSmallExtensionLifting f :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

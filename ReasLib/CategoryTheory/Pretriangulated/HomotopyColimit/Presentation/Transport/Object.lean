@@ -100,14 +100,6 @@ theorem Presentation.ofObjectIso.ι {K : ℕ ⥤ D} {X Y : D}
   simp [Presentation.ι, Presentation.coproductInclusion, Presentation.ofObjectIso,
     ObjectIso.toCocone, Category.assoc]
 
-/-- The cocone legs after object transport are postcomposed with the forward isomorphism. -/
-@[simp, reassoc]
-theorem Presentation.ofObjectIso.cocone_ι_app {K : ℕ ⥤ D} {X Y : D}
-    (P : Presentation K X) (e : X ≅ Y) (n : ℕ) :
-    (P.ofObjectIso e).cocone.ι.app n = P.cocone.ι.app n ≫ e.hom := by
-  change (P.ofObjectIso e).ι n = P.ι n ≫ e.hom
-  exact Presentation.ofObjectIso.ι P e n
-
 /-- Transporting a presentation along the identity isomorphism recovers the original
 presentation. -/
 @[simp]

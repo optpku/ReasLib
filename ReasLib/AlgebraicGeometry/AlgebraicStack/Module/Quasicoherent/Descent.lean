@@ -32,31 +32,6 @@ universe u v
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-variable {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-
-/-- An étale module on an algebraic stack is quasi-coherent if its inverse
-images along a jointly point-covering family of smooth morphisms of algebraic
-stacks are quasi-coherent. -/
-@[stacks 07AZ]
-theorem isQuasicoherent_of_smoothCovering
-    {J : Type v} {Xj : J → GroupoidsOver S} [∀ j, AlgebraicStack (Xj j)]
-    (f : ∀ j, Xj j ⟶ X) [∀ j, Smooth (f j)]
-    (h_cover : ∀ x : Points X, ∃ j, x ∈ Set.range (Points.map (f j)))
-    (F : etaleModules X)
-    (h_qc : ∀ j, ((etaleModuleInverseImage (f j)).obj F).IsQuasicoherent) :
-    F.IsQuasicoherent := sorry
-
-/-- An fppf module on an algebraic stack is quasi-coherent if its inverse
-images along a jointly point-covering family of flat and locally finitely
-presented morphisms of algebraic stacks are quasi-coherent. -/
-@[stacks 07AZ]
-theorem isQuasicoherent_of_fppfCovering
-    {J : Type v} {Xj : J → GroupoidsOver S} [∀ j, AlgebraicStack (Xj j)]
-    (f : ∀ j, Xj j ⟶ X) [∀ j, Flat (f j)]
-    [∀ j, LocallyOfFinitePresentation (f j)]
-    (h_cover : ∀ x : Points X, ∃ j, x ∈ Set.range (Points.map (f j)))
-    (F : SheafOfModules.{u} (structureSheaf X))
-    (h_qc : ∀ j, ((modulePullback (f j)).obj F).IsQuasicoherent) :
-    F.IsQuasicoherent := sorry
+variable {S : Scheme.{u}} {X : GroupoidsOver S} 
 
 end AlgebraicGeometry.AlgebraicStack

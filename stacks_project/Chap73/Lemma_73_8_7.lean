@@ -25,9 +25,4 @@ and let `F` be a presheaf on `(Spaces/X)_ph`. Then `F` is a sheaf if and only
 if `F` satisfies the sheaf condition for étale coverings, and if
 `f : V ⟶ U` is a proper surjective morphism of `(Spaces/X)_ph`, then `F(U)`
 maps bijectively to the equalizer of the two maps `F(V) ⟶ F(V ×_U V)`. -/
-@[stacks 0DFM] #check (AlgebraicGeometry.AlgebraicSpace.Ph.Sheaf.iffEtaleAndEqualizer :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : (Over X)ᵒᵖ ⥤ Type v),
-    Presheaf.IsSheaf (bigPhSite X) F ↔
-      Presheaf.IsSheaf
-          ((etalePrecoverage : Precoverage (AlgebraicSpace S)).toGrothendieck.over X) F ∧
-        Ph.Equalizer.IsProperSurjective F)
+

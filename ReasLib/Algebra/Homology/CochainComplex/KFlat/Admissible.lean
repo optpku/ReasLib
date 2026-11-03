@@ -34,31 +34,4 @@ namespace HomologicalComplex.KFlat.termwiseFlat
 variable {C : Type u} [Category.{v} C] [Abelian C]
 variable [MonoidalCategory C] [MonoidalPreadditive C]
 
-/-- In an admissible short exact sequence of cochain complexes, K-flat termwise-flatness of the
-first two terms implies it for the third. -/
-@[stacks 06Y2 "degreewise-split companion, third term"]
-theorem obj₃_of_admissible (S : ShortComplex (CochainComplex C ℤ))
-    (hS : IsAdmissibleShortExact (HomologicalComplex.forget C (up ℤ)) S)
-    (h₁ : HomologicalComplex.KFlat.termwiseFlat (up ℤ) S.X₁)
-    (h₂ : HomologicalComplex.KFlat.termwiseFlat (up ℤ) S.X₂) :
-    HomologicalComplex.KFlat.termwiseFlat (up ℤ) S.X₃ := sorry
-
-/-- In an admissible short exact sequence of cochain complexes, K-flat termwise-flatness of the
-outer terms implies it for the middle term. -/
-@[stacks 06Y2 "degreewise-split companion, middle term"]
-theorem obj₂_of_admissible (S : ShortComplex (CochainComplex C ℤ))
-    (hS : IsAdmissibleShortExact (HomologicalComplex.forget C (up ℤ)) S)
-    (h₁ : HomologicalComplex.KFlat.termwiseFlat (up ℤ) S.X₁)
-    (h₃ : HomologicalComplex.KFlat.termwiseFlat (up ℤ) S.X₃) :
-    HomologicalComplex.KFlat.termwiseFlat (up ℤ) S.X₂ := sorry
-
-/-- In an admissible short exact sequence of cochain complexes, K-flat termwise-flatness of the
-last two terms implies it for the first. -/
-@[stacks 06Y2 "degreewise-split companion, first term"]
-theorem obj₁_of_admissible (S : ShortComplex (CochainComplex C ℤ))
-    (hS : IsAdmissibleShortExact (HomologicalComplex.forget C (up ℤ)) S)
-    (h₂ : HomologicalComplex.KFlat.termwiseFlat (up ℤ) S.X₂)
-    (h₃ : HomologicalComplex.KFlat.termwiseFlat (up ℤ) S.X₃) :
-    HomologicalComplex.KFlat.termwiseFlat (up ℤ) S.X₁ := sorry
-
 end HomologicalComplex.KFlat.termwiseFlat

@@ -91,44 +91,12 @@ def toGradedObject
     GradedObject ι (SheafOfModules.{max u v, v, u, max u v} (ringSheaf J 𝒪)) :=
   M.toRightModule.obj
 
-/-- The degree-`n` term of the underlying graded object is the degree-`n` module sheaf. -/
-@[simp]
-theorem toGradedObject_apply
-    {A B : GradedAlgebraSheaf 𝒪 ι}
-    (M : Mod(A, B)) (n : ι) :
-    M.toGradedObject n = M.toRightModule.obj n := sorry
-
 /-- The degree-`n` local sections of a graded bimodule sheaf. -/
 abbrev sections
     {A B : GradedAlgebraSheaf 𝒪 ι}
     (M : Mod(A, B))
     (U : Cᵒᵖ) (n : ι) : Type (max u v) :=
   (M.toRightModule.obj n).val.obj U
-
-/-- Associativity of the left action as an equality after the degree-index transport. -/
-theorem left_assoc_cast
-    {A B : GradedAlgebraSheaf 𝒪 ι}
-    (M : Mod(A, B)) (i j k : ι) (U : Cᵒᵖ)
-    (a : A.sections U i) (a' : A.sections U j) (x : M.sections U k) :
-    cast (congrArg (M.sections U) (add_assoc i j k))
-      (M.leftMul (i + j) k U (A.mul U i j a a') x) =
-        M.leftMul i (j + k) U a (M.leftMul j k U a' x) := sorry
-
-/-- The left degree-zero unit action as an equality after the degree-index transport. -/
-theorem one_left_cast
-    {A B : GradedAlgebraSheaf 𝒪 ι}
-    (M : Mod(A, B)) (n : ι) (U : Cᵒᵖ) (x : M.sections U n) :
-    cast (congrArg (M.sections U) (zero_add n))
-      (M.leftMul 0 n U (A.one U) x) = x := sorry
-
-/-- Compatibility of the left and right actions as an equality after the degree-index transport. -/
-theorem middle_assoc_cast
-    {A B : GradedAlgebraSheaf 𝒪 ι}
-    (M : Mod(A, B)) (i j k : ι) (U : Cᵒᵖ)
-    (a : A.sections U i) (x : M.sections U j) (b : B.sections U k) :
-    cast (congrArg (M.sections U) (add_assoc i j k))
-      (M.toRightModule.smul (i + j) k U (M.leftMul i j U a x) b) =
-        M.leftMul i (j + k) U a (M.toRightModule.smul j k U x b) := sorry
 
 /-- A homomorphism of graded bimodule sheaves is a homomorphism of the
 underlying right graded modules that also commutes with the left action. -/
@@ -146,77 +114,7 @@ structure Hom
 
 namespace Hom
 
-/-- The identity homomorphism of a graded bimodule sheaf. -/
-def id
-    {A B : GradedAlgebraSheaf 𝒪 ι}
-    (M : Mod(A, B)) : Hom M M where
-  toRightHom := GradedModuleSheaf.Hom.id M.toRightModule
-  left_comm := sorry
-
-/-- The composite of graded bimodule sheaf homomorphisms. -/
-def comp
-    {A B : GradedAlgebraSheaf 𝒪 ι}
-    {M N P : Mod(A, B)}
-    (f : Hom M N) (g : Hom N P) : Hom M P where
-  toRightHom := GradedModuleSheaf.Hom.comp f.toRightHom g.toRightHom
-  left_comm := sorry
-
-/-- The underlying right-module map of the identity bimodule map is the identity. -/
-@[simp]
-theorem id_toRightHom
-    {A B : GradedAlgebraSheaf 𝒪 ι}
-    (M : Mod(A, B)) :
-    (id M).toRightHom = GradedModuleSheaf.Hom.id M.toRightModule := sorry
-
-/-- The underlying right-module map of a composite is the composite of right-module maps. -/
-@[simp]
-theorem comp_toRightHom
-    {A B : GradedAlgebraSheaf 𝒪 ι}
-    {M N P : Mod(A, B)}
-    (f : Hom M N) (g : Hom N P) :
-    (comp f g).toRightHom = GradedModuleSheaf.Hom.comp f.toRightHom g.toRightHom := sorry
-
 end Hom
-
-/-- The degree-`n` component of the identity bimodule map is the identity. -/
-@[simp]
-theorem id_hom
-    {A B : GradedAlgebraSheaf 𝒪 ι}
-    (M : Mod(A, B)) (n : ι) :
-    (Hom.id M).toRightHom.hom n = 𝟙 (M.toRightModule.obj n) := sorry
-
-/-- The degree-`n` component of a composite bimodule map is the composite of components. -/
-@[simp]
-theorem comp_hom
-    {A B : GradedAlgebraSheaf 𝒪 ι}
-    {M N P : Mod(A, B)}
-    (f : Hom M N) (g : Hom N P) (n : ι) :
-    (Hom.comp f g).toRightHom.hom n = f.toRightHom.hom n ≫ g.toRightHom.hom n := sorry
-
-/-- Two graded bimodule homomorphisms are equal when their degreewise components agree. -/
-@[ext]
-theorem hom_ext
-    {A B : GradedAlgebraSheaf 𝒪 ι}
-    {M N : Mod(A, B)} (f g : Hom M N)
-    (h : ∀ n : ι, f.toRightHom.hom n = g.toRightHom.hom n) : f = g := sorry
-
-/-- The underlying right graded-module map determines a graded bimodule homomorphism. -/
-theorem toRightHom_injective
-    {A B : GradedAlgebraSheaf 𝒪 ι}
-    {M N : Mod(A, B)} :
-    Function.Injective (fun f : Hom M N ↦ f.toRightHom) := sorry
-
-/-- Identity and composition make graded bimodule sheaves into a category. -/
-@[reducible, stacks 0FR5]
-def category
-    (A B : GradedAlgebraSheaf 𝒪 ι) :
-    Category (Mod(A, B)) where
-  Hom M N := Hom M N
-  id := Hom.id
-  comp := Hom.comp
-  id_comp := sorry
-  comp_id := sorry
-  assoc := sorry
 
 end GradedBimodule
 

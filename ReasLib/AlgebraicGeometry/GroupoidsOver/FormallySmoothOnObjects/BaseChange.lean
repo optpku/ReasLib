@@ -28,12 +28,4 @@ open scoped Bicategory
 
 namespace AlgebraicGeometry.Groupoids.Hom.FormallySmoothOnObjects
 
-/-- If `p : X ⟶ Y` is formally smooth on objects, then the canonical projection
-`TwoFibreProduct.fst q p` to `Z` is formally smooth on objects for every
-`q : Z ⟶ Y`. -/
-instance pullback_fst {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    (p : X ⟶ Y) (q : Z ⟶ Y) [FormallySmoothOnObjects p] :
-    FormallySmoothOnObjects (TwoFibreProduct.fst.{u + 1, u, u + 1, u} q p) :=
-  sorry
-
 end AlgebraicGeometry.Groupoids.Hom.FormallySmoothOnObjects

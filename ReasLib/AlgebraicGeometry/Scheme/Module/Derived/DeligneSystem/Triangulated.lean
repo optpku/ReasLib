@@ -38,26 +38,4 @@ noncomputable abbrev boundedProObject
   (@Pro.lim (DerivedCategory X.Modules) _ (OrderDual ℕ+) _ _ _ _).obj
     (K ⋙ ambient (SheafOfModules.isCoherent X.ringCatSheaf))
 
-/-- In a positive inverse system of distinguished triangles of bounded coherent complexes,
-if the first and third systems present pro-objects of Deligne systems, then so does the second
-system. -/
-theorem exists_proIso_middle_of_distinguished
-    (K L M : PNatInverseSystem
-      Dᵇ[SheafOfModules.isCoherent X.ringCatSheaf])
-    (T : PNatInverseSystem (Pretriangulated.Triangle (DerivedCategory X.Modules)))
-    (eK : T ⋙ Pretriangulated.Triangle.π₁ ≅
-      K ⋙ ambient (SheafOfModules.isCoherent X.ringCatSheaf))
-    (eL : T ⋙ Pretriangulated.Triangle.π₂ ≅
-      L ⋙ ambient (SheafOfModules.isCoherent X.ringCatSheaf))
-    (eM : T ⋙ Pretriangulated.Triangle.π₃ ≅
-      M ⋙ ambient (SheafOfModules.isCoherent X.ringCatSheaf))
-    (hT : ∀ n : ℕ+, T.stage n ∈
-      Pretriangulated.distinguishedTriangles)
-    (hK : ∃ S : DeligneSystem j,
-      Nonempty (boundedProObject K ≅ S.proObject))
-    (hM : ∃ S : DeligneSystem j,
-      Nonempty (boundedProObject M ≅ S.proObject)) :
-    ∃ S : DeligneSystem j,
-      Nonempty (boundedProObject L ≅ S.proObject) := sorry
-
 end AlgebraicGeometry.Scheme.ModuleDerived

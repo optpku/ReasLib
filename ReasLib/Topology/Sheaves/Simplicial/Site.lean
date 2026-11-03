@@ -41,19 +41,4 @@ def pullbackHom {n m : SimplexCategoryᵒᵖ} (f : n ⟶ m) (V : Opens (X.obj m)
 
 variable (C : Type v) [Category.{w} C]
 
-/-- Restriction of a sheaf on the simplicial Zariski site to the opens of a stage. -/
-def restrictToDegree (n : SimplexCategory) :
-    Sheaf (zariskiTopology X) C ⥤ (X.obj (op n)).Sheaf C where
-  obj F := ⟨(DiagramOpens.fiber X (op n)).op ⋙ F.obj, sorry⟩
-  map {F G} α :=
-    ⟨{ app := fun V ↦ α.hom.app ((DiagramOpens.fiber X (op n)).op.obj V),
-       naturality := sorry }⟩
-  map_id := sorry
-  map_comp := sorry
-
-/-- The underlying restricted presheaf is composition with the canonical stage inclusion. -/
-theorem restrictToDegree_obj (n : SimplexCategory) (F : Sheaf (zariskiTopology X) C) :
-    ((restrictToDegree X C n).obj F).presheaf =
-      (DiagramOpens.fiber X (op n)).op ⋙ F.obj := rfl
-
 end CategoryTheory.SimplicialObject

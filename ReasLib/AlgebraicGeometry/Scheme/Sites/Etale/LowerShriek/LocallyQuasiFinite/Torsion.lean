@@ -24,14 +24,6 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyQuasiFinite f]
   [LocallyOfFiniteType f]
 variable [HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u}]
 
-/-- Compact-support direct image along a locally quasi-finite morphism sends
-locally torsion abelian étale sheaves to locally torsion abelian étale sheaves. -/
-theorem lowerShriek_isLocallyTorsion
-    (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u})
-    (hF : IsLocallyTorsion F) :
-    IsLocallyTorsion ((lowerShriek f).obj F) :=
-  sorry
-
 end AlgebraicGeometry.Scheme.Etale
 
 end

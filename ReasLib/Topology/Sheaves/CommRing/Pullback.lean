@@ -49,18 +49,4 @@ def pullbackSectionMk {A B E : TopCat.Sheaf CommRingCat.{u} Y} (π : A ⟶ E) (�
         (CommRingCat.pullbackConeIsLimit (π.hom.app U) (ρ.hom.app U))).inv.hom
       ⟨(a, b), h⟩)
 
-/-- The fst projection of the section formed from a compatible pair is its corresponding component. -/
-theorem pullbackSectionMk_fst
-    {A B E : TopCat.Sheaf CommRingCat.{u} Y} (π : A ⟶ E) (ρ : B ⟶ E)
-    (U : (Opens Y)ᵒᵖ) (a : A.obj.obj U) (b : B.obj.obj U)
-    (h : π.hom.app U a = ρ.hom.app U b) :
-    (Limits.pullback.fst π ρ).hom.app U (pullbackSectionMk π ρ U a b h) = a := sorry
-
-/-- The snd projection of the section formed from a compatible pair is its corresponding component. -/
-theorem pullbackSectionMk_snd
-    {A B E : TopCat.Sheaf CommRingCat.{u} Y} (π : A ⟶ E) (ρ : B ⟶ E)
-    (U : (Opens Y)ᵒᵖ) (a : A.obj.obj U) (b : B.obj.obj U)
-    (h : π.hom.app U a = ρ.hom.app U b) :
-    (Limits.pullback.snd π ρ).hom.app U (pullbackSectionMk π ρ U a b h) = b := sorry
-
 end TopCat.Sheaf.CommRing

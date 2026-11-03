@@ -23,25 +23,3 @@ open AlgebraicGeometry.AffineFormalAlgebraicSpace IsLocalRing
 
 universe u
 
-#check (AlgebraicGeometry.FormalAlgebraicSpace.spf :
-  ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    [IsCompleteLocalRing R] {S : Scheme.{u}} (structureHom : Spec (.of R) ⟶ S),
-    (Over S)ᵒᵖ ⥤ Type u)
-
-#check (AlgebraicGeometry.FormalAlgebraicSpace.dvrStageι :
-  ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    [IsCompleteLocalRing R] (n : ℕ) {S : Scheme.{u}} (structureHom : Spec (.of R) ⟶ S),
-    yoneda.obj (powerStage structureHom (maximalIdeal R) n) ⟶ spf R structureHom)
-
-#check (AlgebraicGeometry.FormalAlgebraicSpace.spfPresheafToSpf :
-  ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    [IsCompleteLocalRing R] {S : Scheme.{u}} (structureHom : Spec (.of R) ⟶ S),
-    spfAdicCompletion structureHom (maximalIdeal R) ⟶ spf R structureHom)
-
-#check (AlgebraicGeometry.FormalAlgebraicSpace.spfMap :
-  ∀ (R R' : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    [IsCompleteLocalRing R] [CommRing R'] [IsDomain R'] [IsDiscreteValuationRing R']
-    [IsCompleteLocalRing R'] [Algebra R R'] [IsExtensionOfDiscreteValuationRings R R']
-    {S : Scheme.{u}} (structureHom : Spec (.of R) ⟶ S),
-    spf R' (Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ structureHom) ⟶
-      spf R structureHom)

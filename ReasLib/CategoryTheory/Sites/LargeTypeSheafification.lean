@@ -36,20 +36,4 @@ universe u v w
 
 namespace CategoryTheory.GrothendieckTopology
 
-/-- In the Type universe enlarged to contain a site, weak sheafification
-local equivalences are exactly locally bijective maps. -/
-theorem largeType_WEqualsLocallyBijective
-    {E : Type u} [Category.{v} E] (L : GrothendieckTopology E)
-    [HasWeakSheafify L (Type (max w (max u v)))] :
-    L.WEqualsLocallyBijective (Type (max w (max u v))) := sorry
-
-/-- The `Plus` map is a weak equivalence after enlarging the Type universe to
-contain the site.  This is the direct downstream form of the local-bijectivity
-API. -/
-theorem toPlus_mem_W_of_largeType
-    {E : Type u} [Category.{v} E] (L : GrothendieckTopology E)
-    [HasWeakSheafify L (Type (max w (max u v)))]
-    (P : Eᵒᵖ ⥤ Type (max w (max u v))) :
-    L.W (L.toPlus P) := sorry
-
 end CategoryTheory.GrothendieckTopology

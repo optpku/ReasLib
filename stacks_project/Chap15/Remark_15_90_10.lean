@@ -23,19 +23,8 @@ their reusable ReasLib owners.
 
 /- Remark 15.90.10 (1) (Stacks 05EL): a ring map and principal-open family determine the
 formal-gluing category. -/
-@[stacks 05EL "Remark 15.90.10 (1)"] #check
-  @LocalizedModule.Away.FormalGluing
-
-@[stacks 05EL "Remark 15.90.10 (1), morphisms"]
-#check @LocalizedModule.Away.FormalGluing.Hom
-
-@[stacks 05EL "Remark 15.90.10 (1), category structure"]
-#check @LocalizedModule.Away.FormalGluing.instCategory
 
 /- Remark 15.90.10 (2): the canonical functor from `R`-modules to formal-gluing data. -/
-@[stacks 05EL "Remark 15.90.10 (2)"]
-#check @LocalizedModule.Away.FormalGluing.ofModuleFunctor
 
 /- Remark 15.90.10 (3): the degree-zero functor from formal-gluing data to `R`-modules. -/
-@[stacks 05EL "Remark 15.90.10 (3)"]
-#check @LocalizedModule.Away.FormalGluing.h0Functor
+

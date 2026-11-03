@@ -26,10 +26,4 @@ def FaithfullyFlatAlong {R : Type u} {A : Type v} [CommRing R] [CommRing A]
     (f : R →+* A) (M : Type w) [AddCommGroup M] [Module A M] : Prop :=
   @Module.FaithfullyFlat R M _ _ (Module.compHom M f)
 
-/-- Faithful flatness along a ring homomorphism is faithful flatness for the restricted
-scalar action. -/
-theorem faithfullyFlatAlong_iff {R : Type u} {A : Type v} [CommRing R] [CommRing A]
-    (f : R →+* A) (M : Type w) [AddCommGroup M] [Module A M] :
-    FaithfullyFlatAlong f M ↔ @Module.FaithfullyFlat R M _ _ (Module.compHom M f) := sorry
-
 end Module

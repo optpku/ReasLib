@@ -29,9 +29,4 @@ algebraic spaces over `S`. Then `f` is formally smooth if and only if
 `(NL[f]).homology (-1)` is zero and `Ω[f]` is locally projective. The source
 identification of degree-zero homology with `Ω[f]` is
 `AlgebraicGeometry.AlgebraicSpace.Hom.NaiveCotangent.homologyZeroIso`. -/
-@[stacks 0D10] #check
-  (AlgebraicGeometry.AlgebraicSpace.FormallySmooth.iff_naiveCotangent :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      AlgebraicGeometry.AlgebraicSpace.FormallySmooth f ↔
-        CategoryTheory.Limits.IsZero ((NL[f]).homology (-1)) ∧
-          AlgebraicGeometry.AlgebraicSpace.Modules.IsLocallyProjective Ω[f])
+

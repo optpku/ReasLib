@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.164.6 [stacks 0353]: canonical recall of faithfully flat descent
 for Serre's condition `(R_k)`. -/
-@[stacks 0353]
-#check @RingHom.FaithfullyFlat.serreConditionR
+

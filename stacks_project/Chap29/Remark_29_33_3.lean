@@ -25,35 +25,6 @@ product of the additive categories of quasicoherent modules and finite-order rel
 differential operators to the corresponding category on `X ×_S Y`; this functor is bilinear
 on morphisms.
 -/
-@[stacks 0G46] #check
-  (AlgebraicGeometry.Scheme.Hom.existsUnique_externalTensorProductFunctor :
-    ∀ {X S Y : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S),
-      ∃! T : AlgebraicGeometry.Scheme.Hom.FiniteOrderDifferentialOperatorCat a ×
-          AlgebraicGeometry.Scheme.Hom.FiniteOrderDifferentialOperatorCat b ⥤
-        AlgebraicGeometry.Scheme.Hom.FiniteOrderDifferentialOperatorCat
-          (Limits.pullback.fst a b ≫ a),
-        AlgebraicGeometry.Scheme.Hom.IsExternalTensorProductFunctor a b T)
-
-#check
-  (AlgebraicGeometry.Scheme.Hom.FiniteOrderDifferentialOperatorCat.instCategory :
-    ∀ {X S : Scheme.{u}} (a : X ⟶ S),
-      Category (AlgebraicGeometry.Scheme.Hom.FiniteOrderDifferentialOperatorCat a))
-
-#check
-  (AlgebraicGeometry.Scheme.Hom.FiniteOrderDifferentialOperatorCat.instPreadditive :
-    ∀ {X S : Scheme.{u}} (a : X ⟶ S),
-      Preadditive (AlgebraicGeometry.Scheme.Hom.FiniteOrderDifferentialOperatorCat a))
-
-#check
-  (AlgebraicGeometry.Scheme.Hom.FiniteOrderDifferentialOperatorCat.instHasFiniteBiproducts :
-    ∀ {X S : Scheme.{u}} (a : X ⟶ S),
-      HasFiniteBiproducts
-        (AlgebraicGeometry.Scheme.Hom.FiniteOrderDifferentialOperatorCat a))
-
-#check
-  (AlgebraicGeometry.Scheme.Modules.externalTensorProduct :
-    ∀ {X S Y : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
-      (F : X.Modules) (G : Y.Modules), (Limits.pullback a b).Modules)
 
 section Affine
 

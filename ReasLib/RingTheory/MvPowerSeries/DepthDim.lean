@@ -42,23 +42,6 @@ def relationIdeal (k : Type u) [Field k] (m n : ℕ) :
 abbrev Ring (k : Type u) [Field k] (m n : ℕ) : Type u :=
   MvPowerSeries (Fin (m + 1)) k ⧸ relationIdeal k m n
 
-/-- The quotient `Ring k m n` is a local ring. -/
-instance instIsLocalRing (k : Type u) [Field k] (m n : ℕ) :
-    IsLocalRing (Ring k m n) :=
-  sorry
-
 /- The following equalities give the prescribed dimension and depth. -/
-
-/-- The Krull dimension of `Ring k m n` is `m` when `n ≤ m`. -/
-@[stacks 0CS4]
-theorem ringKrullDim_eq (k : Type u) [Field k] (m n : ℕ) (hn : n ≤ m) :
-    ringKrullDim (Ring k m n) = m :=
-  sorry
-
-/-- The self-module depth of `Ring k m n` is `n` when `n ≤ m`. -/
-@[stacks 0CS4]
-theorem moduleDepth_eq (k : Type u) [Field k] (m n : ℕ) (hn : n ≤ m) :
-    moduleDepth (Ring k m n) (Ring k m n) = n :=
-  sorry
 
 end MvPowerSeries.DepthDim

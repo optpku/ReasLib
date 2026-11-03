@@ -39,18 +39,6 @@ universe u v
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.SmoothAt :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (x : Points X),
-    Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.smoothAt_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (x : Points X),
-    SmoothAt f x ↔
-      ∃ (X' : AlgebraicSpace S) (i : X' ⟶ X),
-        IsOpenImmersion i ∧ x ∈ Set.range (Points.map i) ∧ Smooth (i ≫ f))
-
 #check (AlgebraicGeometry.AlgebraicSpace.pullbackAlongSchemeFunctorOfPoints :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
     (f : X ⟶ Y) {V : Over S} (b : ofOver V ⟶ Y),
@@ -106,25 +94,7 @@ namespace AlgebraicGeometry.AlgebraicSpace
     (f : X ⟶ Y),
     Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Smooth.existsSurjectiveEtaleTarget :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y),
-    Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Smooth.existsSurjectiveEtaleSource :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y),
-    Prop)
-
 #check (AlgebraicGeometry.AlgebraicSpace.Smooth.forallEtaleSquare :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Smooth.existsEtaleSquare :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Smooth.existsZariskiCover.{u, v} :
   ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
     Prop)
 

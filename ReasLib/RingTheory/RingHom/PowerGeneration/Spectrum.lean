@@ -36,60 +36,7 @@ namespace Spectrum
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
-/-- Lemma 10.46.7 (Tag 0BRA): at every target prime, prime-power/scalar-image generation gives
-the source-level residue-field alternative.  The purely inseparable branch is owned by the
-canonical induced residue-field map rather than by a locally installed algebra instance. -/
-@[stacks 0BRA "residue-field alternative"]
-theorem residueField_criterion
-    {p : ℕ} [Fact p.Prime] (f : R →+* S) (hgen : IsGenerated f p)
-    (q : PrimeSpectrum S) :
-    Function.Surjective
-        (Ideal.ResidueField.map (comap f q).asIdeal q.asIdeal f rfl) ∨
-      ringChar (comap f q).asIdeal.ResidueField = p ∧
-        ResidueField.IsPurelyInseparableAt f q := sorry
-
-/-- Prime-power and scalar-image generation induces purely inseparable extensions on residue
-fields. -/
-@[stacks 0BRA]
-theorem residueField_isPurelyInseparable
-    {p : ℕ} [Fact p.Prime] (f : R →+* S) (hgen : IsGenerated f p) :
-    ResidueField.MapsPurelyInseparable f := sorry
-
-/-- Prime-power and scalar-image generation with a locally nilpotent kernel induces a
-homeomorphism on prime spectra. -/
-@[stacks 0BRA]
-theorem isHomeomorph_comap
-    {p : ℕ} [Fact p.Prime] (f : R →+* S)
-    (hgen : IsGenerated f p) (hker : (RingHom.ker f).IsLocallyNilpotent) :
-    IsHomeomorph (comap f) := sorry
-
 namespace BaseChange
-
-/-- A locally nilpotent kernel remains locally nilpotent after base change under the
-prime-power generation hypothesis. -/
-@[stacks 0BRA]
-theorem ker_isLocallyNilpotent
-    {p : ℕ} [Fact p.Prime] {R' : Type w} [CommRing R']
-    (f : R →+* S) (g : R →+* R')
-    (hgen : IsGenerated f p) (hker : (RingHom.ker f).IsLocallyNilpotent) :
-    (RingHom.ker (f.baseChange g)).IsLocallyNilpotent := sorry
-
-/-- The spectral homeomorphism persists after base change under the prime-power generation and
-locally nilpotent-kernel hypotheses. -/
-@[stacks 0BRA]
-theorem isHomeomorph_comap
-    {p : ℕ} [Fact p.Prime] {R' : Type w} [CommRing R']
-    (f : R →+* S) (g : R →+* R')
-    (hgen : IsGenerated f p) (hker : (RingHom.ker f).IsLocallyNilpotent) :
-    IsHomeomorph (comap (f.baseChange g)) := sorry
-
-/-- Purely inseparable residue-field extensions persist after base change under the prime-power
-generation hypothesis. -/
-@[stacks 0BRA]
-theorem residueField_isPurelyInseparable
-    {p : ℕ} [Fact p.Prime] {R' : Type w} [CommRing R']
-    (f : R →+* S) (g : R →+* R') (hgen : IsGenerated f p) :
-    ResidueField.MapsPurelyInseparable (f.baseChange g) := sorry
 
 end BaseChange
 

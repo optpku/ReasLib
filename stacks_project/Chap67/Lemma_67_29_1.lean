@@ -18,6 +18,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 67.29.1 -/
-@[stacks 0ECW] #check (AlgebraicGeometry.AlgebraicSpace.IsEtaleLocallyConstructible.preimage : ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) {E : Set (Points Y)}, IsEtaleLocallyConstructible E → IsEtaleLocallyConstructible (Points.map f ⁻¹' E))
 
 end AlgebraicGeometry.AlgebraicSpace

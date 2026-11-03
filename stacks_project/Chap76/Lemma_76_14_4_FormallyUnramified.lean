@@ -26,23 +26,4 @@ namespace AlgebraicGeometry.AlgebraicSpace
 #check (AlgebraicGeometry.AlgebraicSpace.FormallyUnramified :
     {S : Scheme.{u}} → {X Y : AlgebraicSpace S} → (X ⟶ Y) → Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.formallyUnramified_iff :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      FormallyUnramified f ↔ Scheme.Over.FormallyUnramified f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FormallyUnramified.of :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y},
-      Scheme.Over.FormallyUnramified f → FormallyUnramified f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FormallyUnramified.spec :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
-      [FormallyUnramified f], Scheme.Over.FormallyUnramified f)
-
-#check (AlgebraicGeometry.AlgebraicSpace.FormallyUnramified.id :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}, FormallyUnramified (𝟙 X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.FormallyUnramified.toSchemeOver :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
-      [FormallyUnramified f], Scheme.Over.FormallyUnramified f)
-
 end AlgebraicGeometry.AlgebraicSpace

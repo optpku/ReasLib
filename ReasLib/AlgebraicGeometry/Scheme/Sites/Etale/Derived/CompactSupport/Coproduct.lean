@@ -46,12 +46,7 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -70,30 +65,7 @@ variable {I : Type u} (K : I → DerivedCategory (Sheaf X.left.smallEtaleTopolog
 variable [HasCoproductsOfShape I (DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))]
 variable [HasCoproductsOfShape I (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))]
 
-/-- Derived lower shriek along a separated finite-type morphism of quasi-compact,
-quasi-separated schemes commutes with coproducts of uniformly bounded-below
-families with torsion cohomology sheaves. -/
-theorem etaleDerivedLowerShriek_preservesCoproduct
-    [CompactSpace X.left] [QuasiSeparatedSpace X.left]
-    [HasSheafCompose X.left.smallEtaleTopology
-      (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})]
-    (a : ℤ) (hK : ∀ i, DerivedCategory.IsGE (K i) a)
-    (h_tors : ∀ i, etaleDerivedIsTorsion (K i)) :
-    IsIso (CategoryTheory.Limits.sigmaComparison (etaleDerivedLowerShriek X P) K) := sorry
-
 end CoproductComparison
-
-/-- Derived lower shriek along a separated finite-type morphism of quasi-compact,
-quasi-separated schemes preserves arbitrary discrete coproducts when the
-coefficient ring is additively torsion. -/
-theorem etaleDerivedLowerShriek_preservesCoproducts
-    [CompactSpace X.left] [QuasiSeparatedSpace X.left]
-    (hΛ : AddMonoid.IsTorsion Λ) (I : Type u)
-    [HasCoproductsOfShape I (DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))]
-    [HasCoproductsOfShape I (DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)))] :
-    PreservesColimitsOfShape (Discrete I)
-      (etaleDerivedLowerShriek X P :
-        DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤ DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) := sorry
 
 end AlgebraicGeometry.Scheme.Etale
 

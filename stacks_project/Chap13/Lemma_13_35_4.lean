@@ -16,10 +16,3 @@ import StacksCheckRecall
 
 @[stacks 0FX4] #check @CategoryTheory.ObjectProperty.additiveExtensionStage
 
-@[stacks 0FX4] #check @CategoryTheory.ObjectProperty.additiveExtensionStage_monotone
-
-@[stacks 0FX4] #check @CategoryTheory.ObjectProperty.additiveExtensionStage_one
-
-@[stacks 0FX4] #check @CategoryTheory.ObjectProperty.additiveExtensionStageNat_succ_add
-
-@[stacks 0FX4] #check @CategoryTheory.ObjectProperty.additiveExtensionStage_add

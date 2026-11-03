@@ -51,12 +51,7 @@ variable [HasDerivedCategory
   (Sheaf (Spec (CommRingCat.of k)).smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) (Spec (CommRingCat.of k)).smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -87,50 +82,6 @@ variable [∀ (Y : Scheme.{u}) (f : Y ⟶ X.left) (G : X.left.Etaleᵒᵖ ⥤ Mo
   (smallEtalePullback f).op.HasLeftKanExtension G]
 variable [X.left.smallEtaleTopology.HasSheafCompose
   (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})]
-
-/-- Over an algebraically closed field, compactly supported étale cohomology of a
-constructible torsion sheaf over a Noetherian ring on a separated finite-type scheme of
-dimension at most one is a finite module in every integer degree. -/
-@[stacks 0GKR]
-theorem etaleCohomologyCompactSupport_finite_of_constructible
-    (h_dim : topologicalKrullDim X.left ≤ 1)
-    (F : Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))
-    (h_cons :
-      Sheaf.IsConstructibleEtaleModule
-        (fun {Y} f ↦
-          ((smallEtalePullback f).sheafPullback (ModuleCat.{u} Λ)
-            X.left.smallEtaleTopology Y.smallEtaleTopology).obj)
-        (fun {Y} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G) F)
-    (h_torsion :
-      Sheaf.IsLocallyTorsion
-        ((sheafCompose X.left.smallEtaleTopology
-            (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})).obj F))
-    (q : ℤ) :
-    Module.Finite Λ
-      (etaleDerivedCohomologyCompactSupport P q
-        ((DerivedCategory.singleFunctor
-            (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) (0 : ℤ)).obj F)) :=
-  sorry
-
-/-- Constructible torsion coefficients on a separated finite-type curve over an
-algebraically closed field give finite compactly supported étale cohomology modules. -/
-instance instModuleFiniteEtaleCohomologyCompactSupport
-    (F : Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))
-    [Fact (topologicalKrullDim X.left ≤ 1)]
-    [Fact (Sheaf.IsConstructibleEtaleModule
-        (fun {Y} f ↦
-          ((smallEtalePullback f).sheafPullback (ModuleCat.{u} Λ)
-            X.left.smallEtaleTopology Y.smallEtaleTopology).obj)
-        (fun {Y} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G) F)]
-    [Fact (Sheaf.IsLocallyTorsion
-        ((sheafCompose X.left.smallEtaleTopology
-            (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})).obj F))]
-    (q : ℤ) :
-    Module.Finite Λ
-      (etaleDerivedCohomologyCompactSupport P q
-        ((DerivedCategory.singleFunctor
-            (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) (0 : ℤ)).obj F)) :=
-  etaleCohomologyCompactSupport_finite_of_constructible X P Fact.out F Fact.out Fact.out q
 
 end AlgebraicGeometry.Scheme.Etale
 

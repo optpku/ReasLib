@@ -21,8 +21,3 @@ and enough injectives; the module-category statement is a direct
 specialization.
 -/
 
-@[stacks 065R "projective dimension and Ext vanishing"]
-#check @CategoryTheory.HasProjectiveDimensionLE.ext_vanishing_tfae
-
-#check @CategoryTheory.HasProjectiveDimensionLE.iff_ext_eq_zero_of_ge
-#check @CategoryTheory.HasProjectiveDimensionLE.iff_ext_eq_zero_at_succ

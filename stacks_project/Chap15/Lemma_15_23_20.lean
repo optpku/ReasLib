@@ -22,5 +22,4 @@ instance from ReasLib.
 
 /- Lemma 15.23.20: if `A` is a Noetherian normal domain and `L / FractionRing A` is finite, then
 the finite `A`-module `integralClosure A L` is reflexive. -/
-@[stacks 0BM4 "Lemma 15.23.20"]
-#check @integralClosure.instIsReflexiveOfFinite
+

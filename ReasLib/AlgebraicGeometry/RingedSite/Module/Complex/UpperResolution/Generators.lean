@@ -36,13 +36,4 @@ variable [HasWeakSheafify J AddCommGrpCat.{u}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable [J.HasSheafCompose (forget₂ RingCat AddCommGrpCat.{u})]
 
-/-- Lemma 21.17.10 (077J): every module complex admits a localized-generator upper resolution
-whose sequential-colimit comparison is a quasi-isomorphism. -/
-@[stacks 077J "upper resolution by localized generators"]
-theorem exists_upperResolution_of_localizedGenerators
-    (𝒢 : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ) :
-    ∃ S : CochainComplex.UpperTruncation.Resolution
-        (localizedGeneratorCoproducts 𝒪) 𝒢,
-      QuasiIso S.fromColimit := sorry
-
 end SheafOfModules.RingedSite

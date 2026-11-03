@@ -26,21 +26,3 @@ open RingedSite.Hom
 
 universe u
 
-#check (AlgebraicGeometry.Scheme.SiteRestriction.commSmallEtaleToZariskiDerived :
-  ∀ X : Scheme.{u}, ModuleDerived.{u + 1} (smallCommRingedSite .zariski X) ⥤
-    ModuleDerived.{u + 1} (smallCommRingedSite .etale X))
-
-#check (AlgebraicGeometry.Scheme.SiteRestriction.commSmallEtaleToZariskiDerived_eq :
-  ∀ X : Scheme.{u}, commSmallEtaleToZariskiDerived X =
-    @ExactFunctor.mapDerivedCategory
-      (RingedSite.ModuleCat.{u + 1} (smallCommRingedSite .zariski X)) inferInstance
-      (RingedSite.moduleCatAbelian.{u + 1, u + 1, u, u + 1}
-        (smallCommRingedSite .zariski X))
-      (moduleCat_hasDerivedCategory.{u + 1, u + 1, u, u + 1}
-        (smallCommRingedSite .zariski X))
-      (RingedSite.ModuleCat.{u + 1} (smallCommRingedSite .etale X)) inferInstance
-      (RingedSite.moduleCatAbelian.{u + 1, u + 1, u, u + 1}
-        (smallCommRingedSite .etale X))
-      (moduleCat_hasDerivedCategory.{u + 1, u + 1, u, u + 1}
-        (smallCommRingedSite .etale X))
-      (commSmallEtaleToZariskiExactPullback X))

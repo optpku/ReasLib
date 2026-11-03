@@ -31,20 +31,6 @@ variable {f : X → Y} {T : Set Y}
 
 namespace IsOpenMap
 
-/-- Lemma 5.21.6 (1), tag 03HR: a continuous open map pulls back nowhere dense subsets to
-nowhere dense subsets. -/
-@[stacks 03HR "nowhere dense preimages under continuous open maps"]
-theorem isNowhereDense_preimage
-    (hf : IsOpenMap f) (hcont : Continuous f) (hT : IsNowhereDense T) :
-    IsNowhereDense (f ⁻¹' T) := sorry
-
-/-- Lemma 5.21.6 (1), tag 03HR: a continuous open map pulls back closed nowhere dense subsets
-to closed nowhere dense subsets. -/
-@[stacks 03HR "closed nowhere dense preimages under continuous open maps"]
-theorem isClosed_isNowhereDense_preimage
-    (hf : IsOpenMap f) (hcont : Continuous f) (hT : IsClosed T ∧ IsNowhereDense T) :
-    IsClosed (f ⁻¹' T) ∧ IsNowhereDense (f ⁻¹' T) := sorry
-
 end IsOpenMap
 
 end

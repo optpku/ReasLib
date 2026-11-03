@@ -24,7 +24,3 @@ The reusable relative-assassin API lives in
 @[stacks 05GC]
 #check @relativeAssassin
 
-@[stacks 05GC "relative assassin membership"]
-#check @mem_relativeAssassin_iff
-@[stacks 05GC "fiberwise membership"]
-#check @mem_relativeAssassin_iff_fiber

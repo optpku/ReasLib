@@ -20,8 +20,7 @@ fully-faithful site-functor API.
 
 /- Lemma 7.21.8 (00XU) (1): the unit of the continuous sheaf adjunction is an
 isomorphism. -/
-@[stacks 00XU "(1)"] #check @CategoryTheory.Functor.FullyFaithful.sheafAdjunctionContinuous_unit_isIso
 
 /- Lemma 7.21.8 (00XU) (2): the induced lower-shriek sheaf pullback is fully
 faithful. -/
-@[stacks 00XU "(2)"] #check @CategoryTheory.Functor.FullyFaithful.sheafPullback_map_bijective
+

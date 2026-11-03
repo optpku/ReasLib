@@ -51,90 +51,10 @@ variable (O : Sheaf J CommRingCat.{w})
 
 namespace KFlat
 
-/-- The condition that totalized tensoring over `O` descends from cochain complexes of module
-sheaves to their homotopy category. -/
-@[stacks 0FPT "commutative ringed-site homotopy tensor-descends condition"]
-abbrev HomotopyTensorDescends : Prop :=
-  HomotopyCategory.Koszul.TensorDescends
-    (C := ringedSiteModuleCategory.{u, v, w, w} J O)
-
-/-- The condition that tensoring K-flat homotopy objects over `O` preserves the restricted
-quasi-isomorphisms. -/
-@[stacks 0FPT "commutative ringed-site K-flat tensor-descends condition"]
-abbrev TensorDescends [HomotopyTensorDescends O] : Prop :=
-  HomotopyCategory.KFlat.TensorDescends
-    (C := ringedSiteModuleCategory.{u, v, w, w} J O)
-
-/-- The condition that K-flat homotopy objects over `O` localize to the derived category of
-module sheaves. -/
-@[stacks 0FPT "commutative ringed-site K-flat localization condition"]
-abbrev IsLocalization : Prop :=
-  @CategoryTheory.DerivedCategory.KFlat.IsLocalization
-    (ringedSiteModuleCategory.{u, v, w, w} J O) _ _
-    (moduleCat_hasDerivedCategory (RingedSite.ofCommRingSheaf J O)) _ _
-
 namespace TermwiseFlat
-
-/-- The canonical functor from K-flat, termwise-flat homotopy models of `O`-modules to their
-derived category. -/
-@[stacks 06YS "ringed-site good flat model localization"]
-noncomputable abbrev localizationFunctor :
-    HomotopyCategory.KFlat.TermwiseFlat
-        (ringedSiteModuleCategory.{u, v, w, w} J O) ⥤
-      ModuleDerived.{w} (RingedSite.ofCommRingSheaf J O) :=
-  @CategoryTheory.DerivedCategory.KFlat.TermwiseFlat.localizationFunctor
-    (ringedSiteModuleCategory.{u, v, w, w} J O) _ _
-    (moduleCat_hasDerivedCategory (RingedSite.ofCommRingSheaf J O)) _ _
-
-/-- The good-flat-model localization agrees with inclusion in the homotopy category followed by
-the standard localization of module complexes. -/
-@[stacks 06YS "ringed-site good flat model localization comparison"]
-noncomputable def localizationFunctorIso :
-    localizationFunctor O ≅
-      (HomotopyCategory.KFlat.termwiseFlat
-        (ringedSiteModuleCategory.{u, v, w, w} J O)).ι ⋙
-        moduleLocalization.{w} (RingedSite.ofCommRingSheaf J O) :=
-  @CategoryTheory.DerivedCategory.KFlat.TermwiseFlat.localizationFunctorIso
-    (ringedSiteModuleCategory.{u, v, w, w} J O) _ _
-    (moduleCat_hasDerivedCategory (RingedSite.ofCommRingSheaf J O)) _ _
-
-/-- The condition that good flat homotopy models of `O`-modules present their derived
-category. -/
-@[stacks 06YS "ringed-site good flat model localization condition"]
-abbrev IsLocalization : Prop :=
-  @CategoryTheory.DerivedCategory.KFlat.TermwiseFlat.IsLocalization
-    (ringedSiteModuleCategory.{u, v, w, w} J O) _ _
-    (moduleCat_hasDerivedCategory (RingedSite.ofCommRingSheaf J O)) _ _
-
-/-- K-flat complexes of `O`-modules with flat terms form a localization model for the derived
-category. This remains a theorem rather than an instance so its deferred proof cannot select
-downstream localization data. -/
-@[stacks 06YS "ringed-site good flat models present the derived category"]
-theorem localizationIsLocalization : IsLocalization O := sorry
 
 end TermwiseFlat
 
 end KFlat
-
-/-- The derived category of modules over `O` carries the tensor product obtained by localizing
-K-flat complexes. -/
-@[stacks 0FPT "derived tensor product", implicit_reducible]
-noncomputable def monoidalCategory
-    [KFlat.HomotopyTensorDescends O] [KFlat.TensorDescends O]
-    [KFlat.IsLocalization O] :
-    MonoidalCategory (ModuleDerived.{w} (RingedSite.ofCommRingSheaf J O)) :=
-  @CategoryTheory.DerivedCategory.KFlat.monoidalCategory
-    (ringedSiteModuleCategory.{u, v, w, w} J O) _ _
-    (moduleCat_hasDerivedCategory (RingedSite.ofCommRingSheaf J O)) _ _ _ _ _ _ _ _ _ _
-
-/-- The K-flat derived tensor product of module sheaves over `O` is symmetric. -/
-@[stacks 0FPT "symmetric derived tensor product", implicit_reducible]
-noncomputable def symmetricCategory
-    [KFlat.HomotopyTensorDescends O] [KFlat.TensorDescends O]
-    [KFlat.IsLocalization O] :
-    SymmetricCategory (ModuleDerived.{w} (RingedSite.ofCommRingSheaf J O)) :=
-  @CategoryTheory.DerivedCategory.KFlat.symmetricCategory
-    (ringedSiteModuleCategory.{u, v, w, w} J O) _ _
-    (moduleCat_hasDerivedCategory (RingedSite.ofCommRingSheaf J O)) _ _ _ _ _ _ _ _ _ _
 
 end RingedSite.Hom.ModuleDerived

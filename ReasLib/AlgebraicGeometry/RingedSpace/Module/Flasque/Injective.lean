@@ -31,20 +31,4 @@ namespace AlgebraicGeometry.RingedSpace.Modules
 
 variable {X : RingedSpace.{u}}
 
-/-- 20.12.2 / 09SX: an injective module sheaf belongs to the flasque module-sheaf property. -/
-@[stacks 09SX "injective module sheaves are flasque"]
-theorem flasque_of_injective (ℐ : X.Modules) (hℐ : Injective ℐ) :
-    flasque X ℐ := sorry
-
-/-- 20.12.2 / 09SX: the underlying additive sheaf of an injective module sheaf is flasque. -/
-@[stacks 09SX "underlying additive sheaf"]
-theorem underlying_isFlasque_of_injective (ℐ : X.Modules) (hℐ : Injective ℐ) :
-    TopCat.Sheaf.IsFlasque ((moduleUnderlyingSheaf X).obj ℐ) := sorry
-
-/-- The canonical flasque instance on the underlying additive sheaf of an injective module
-sheaf.  No auxiliary `Fact` wrapper is needed because `Injective ℐ` is already a typeclass. -/
-@[stacks 09SX "injective underlying sheaf instance", instance]
-theorem underlyingIsFlasque (ℐ : X.Modules) [Injective ℐ] :
-    TopCat.Sheaf.IsFlasque ((moduleUnderlyingSheaf X).obj ℐ) := sorry
-
 end AlgebraicGeometry.RingedSpace.Modules

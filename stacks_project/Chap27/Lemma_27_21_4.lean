@@ -29,10 +29,5 @@ separated.
 
 The project-local owner `Scheme.ProjectiveBundle.Representation π ℰ` derives this from its
 explicit relative-Proj presentation using dependency 01O2. -/
-@[stacks 01OD] #check
-  (AlgebraicGeometry.Scheme.ProjectiveBundle.Representation.isSeparated :
-    ∀ {S P : Scheme.{u}} {π : P ⟶ S} {ℰ : S.Modules},
-      AlgebraicGeometry.Scheme.ProjectiveBundle.Representation π ℰ →
-        AlgebraicGeometry.IsSeparated π)
 
 end

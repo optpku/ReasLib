@@ -32,22 +32,7 @@ variable {D : Type u₂} [Category.{v₂} D]
 variable (u : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
 variable [HasWeakSheafify J (Type w)] [HasWeakSheafify K (Type w)]
 variable [K.WEqualsLocallyBijective (Type w)]
-variable [u.IsContinuous J K] [u.IsAlmostCocontinuous J K]
-
-/-- The continuous sheafification comparison is an isomorphism at a presheaf whose sections are
-unique on all sheaf-theoretically empty target objects. -/
-@[stacks 04B8]
-theorem continuousSheafificationComparison_app_isIso
-    (G : Dᵒᵖ ⥤ Type w)
-    (hG : ∀ V : D, K.IsSheafTheoreticallyEmpty V → Nonempty (Unique (G.obj (op V)))) :
-    IsIso ((u.continuousSheafificationComparison J K).app G) := sorry
-
-/-- The underlying presheaf map of the almost-cocontinuous sheafification comparison is an
-isomorphism under the same uniqueness hypothesis. -/
-theorem continuousSheafificationComparison_hom_app_isIso
-    (G : Dᵒᵖ ⥤ Type w)
-    (hG : ∀ V : D, K.IsSheafTheoreticallyEmpty V → Nonempty (Unique (G.obj (op V)))) :
-    IsIso (((u.continuousSheafificationComparison J K).app G).hom) := sorry
+variable [u.IsContinuous J K] 
 
 end CategoryTheory.Functor.IsAlmostCocontinuous
 
@@ -59,20 +44,5 @@ variable {D : Type u₂} [Category.{v₂} D]
 variable (u : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
 variable [HasWeakSheafify J (Type w)] [HasWeakSheafify K (Type w)]
 variable [u.IsContinuous J K]
-
-/-- The continuous sheafification comparison is invertible for a presheaf with unique sections
-on the sheaf-theoretically empty target objects. -/
-instance continuousSheafificationComparison_isIso (G : Dᵒᵖ ⥤ Type w)
-    [K.WEqualsLocallyBijective (Type w)] [u.IsAlmostCocontinuous J K]
-    [HasUniqueSectionsOn G K.IsSheafTheoreticallyEmpty] :
-    IsIso ((u.continuousSheafificationComparison J K).app G) := sorry
-
-/-- The underlying presheaf map of the continuous sheafification comparison is invertible under
-the same unique-section instance. -/
-instance continuousSheafificationComparison_hom_isIso (G : Dᵒᵖ ⥤ Type w)
-    [K.WEqualsLocallyBijective (Type w)] [u.IsAlmostCocontinuous J K]
-    [HasUniqueSectionsOn G K.IsSheafTheoreticallyEmpty] :
-    IsIso (((u.continuousSheafificationComparison J K).app G).hom) := sorry
-
 
 end CategoryTheory.Presheaf.HasUniqueSectionsOn

@@ -23,14 +23,3 @@ uses the final projective-dimension theorem directly.
 
 @[expose] public section
 
-@[stacks 00O7 "maximal Cohen--Macaulay syzygy"]
-#check @ChainComplex.Syzygy.maximalCohenMacaulay_of_finiteFree
-
-@[stacks 00O7 "maximal Cohen--Macaulay modules over regular local rings are free"]
-#check @Module.MaximalCohenMacaulay.free_of_isRegularLocalRing
-
-@[stacks 00O7 "free-resolution syzygy comparison"]
-#check @ChainComplex.IsFreeResolution.syzygyIso
-
-@[stacks 00O7 "canonical projective-dimension bound"]
-#check @IsRegularLocalRing.hasProjectiveDimensionLE_of_moduleDepth

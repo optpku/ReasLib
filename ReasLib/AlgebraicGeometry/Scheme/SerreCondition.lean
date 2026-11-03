@@ -48,14 +48,6 @@ theorem satisfiesSerreConditionR.isRegularLocalRing_stalk {X : Scheme.{u}} {k : 
     IsRegularLocalRing (X.presheaf.stalk x) :=
   hX x hx
 
-/-- On a locally Noetherian scheme, `(R_k)` implies the ring-level Serre condition `(R_k)` on
-every stalk. -/
-theorem satisfiesSerreConditionR.serreConditionR_stalk {X : Scheme.{u}} {k : ℕ}
-    [IsLocallyNoetherian X]
-    (hX : satisfiesSerreConditionR X k) (x : X) :
-    SerreConditionR (X.presheaf.stalk x) k := by
-  sorry
-
 /-- On a locally Noetherian scheme, stalkwise ring-level `(R_k)` implies the scheme condition
 `(R_k)`. -/
 theorem satisfiesSerreConditionR.of_stalkwise_serreConditionR {X : Scheme.{u}} {k : ℕ}
@@ -67,16 +59,5 @@ theorem satisfiesSerreConditionR.of_stalkwise_serreConditionR {X : Scheme.{u}} {
   -- Local instance justification (proof-local temporary data): install the explicit stalkwise proof only to invoke the ring-level class API.
   letI : SerreConditionR A k := hX x
   exact SerreConditionR.isRegularLocalRing_of_ringKrullDim_le A hx
-
-/-- On a locally Noetherian scheme, `(R_k)` is equivalent to requiring every stalk to satisfy the
-ring-level Serre condition `(R_k)`. -/
-theorem satisfiesSerreConditionR_iff_stalkwise_serreConditionR
-    [IsLocallyNoetherian X] (k : ℕ) :
-    satisfiesSerreConditionR X k ↔ ∀ x : X, SerreConditionR (X.presheaf.stalk x) k := by
-  constructor
-  · intro hX x
-    exact satisfiesSerreConditionR.serreConditionR_stalk hX x
-  · intro hX
-    exact satisfiesSerreConditionR.of_stalkwise_serreConditionR hX
 
 end AlgebraicGeometry.Scheme

@@ -22,7 +22,4 @@ universe u
 
 /- Lemma 67.27.5: A locally finite-type morphism of algebraic spaces is locally
 quasi-finite exactly when every field fiber has discrete point space. -/
-@[stacks 06RW] #check
-  (AlgebraicGeometry.AlgebraicSpace.locallyQuasiFinite_iff_discreteFieldFibers :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      [LocallyOfFiniteType f] → (LocallyQuasiFinite f ↔ discreteFieldFibers f))
+

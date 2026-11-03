@@ -38,7 +38,6 @@ abbrev Lift {K L : DerivedCategory A} (f : K ⟶ L) :=
 
 namespace Lift
 
-export _root_.CategoryTheory.DerivedCategory.Preimage.Lift (map_eq)
 
 end Lift
 

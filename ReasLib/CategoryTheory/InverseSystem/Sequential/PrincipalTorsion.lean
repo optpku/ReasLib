@@ -75,40 +75,11 @@ abbrev row {r : R} {F : SequentialInverseSystem C}
     (P : Presentation r F) (n : ℕ+) : ShortComplex C :=
   ShortComplex.mk (P.inclusion n) (toFirst F n) (P.inclusion_comp_toFirst n)
 
-/-- The row exposed by a principal torsion presentation is short exact. -/
-theorem Presentation.row_shortExact
-    {r : R} {F : SequentialInverseSystem C}
-    (P : Presentation r F) (n : ℕ+) :
-    (row P n).ShortExact := sorry
-
 /-- A sequential inverse system is a principal `r`-torsion tower when it admits a principal
 torsion presentation. -/
 @[stacks 0H39 "principal torsion sequential inverse system"]
 def IsPresented (r : R) (F : SequentialInverseSystem C) : Prop :=
   Nonempty (Presentation r F)
-
-/-- A principal torsion tower is equivalently a family of short exact extension
-rows whose return maps are multiplication by the chosen scalar. -/
-theorem isPresented_iff
-    (r : R) (F : SequentialInverseSystem C) :
-    IsPresented r F ↔
-      ∀ n : ℕ+, ∃ (ι : F.obj (op (n : ℕ)) ⟶ F.obj (op ((n : ℕ) + 1)))
-        (hι : ι ≫ toFirst F n = 0),
-        (ShortComplex.mk ι (toFirst F n) hι).ShortExact ∧
-          F.stepMap (n : ℕ) ≫ ι = r • 𝟙 (F.obj (op ((n : ℕ) + 1))) := sorry
-
-/-- A principal torsion presentation exists exactly when every stage `n ≥ 1` admits a short
-exact extension row whose return endomorphism is scalar multiplication. -/
-@[stacks 0H39 "one-based principal torsion presentation"]
-theorem isPresented_iff_one_le
-    (r : R) (F : SequentialInverseSystem C) :
-    IsPresented r F ↔
-      ∀ n : ℕ, 1 ≤ n →
-        ∃ (ι : F.obj (op n) ⟶ F.obj (op (n + 1)))
-          (hι : ι ≫ F.transitionMap (Nat.succ_le_succ (Nat.zero_le n)) = 0),
-          (ShortComplex.mk ι
-            (F.transitionMap (Nat.succ_le_succ (Nat.zero_le n))) hι).ShortExact ∧
-            F.stepMap n ≫ ι = r • 𝟙 (F.obj (op (n + 1))) := sorry
 
 end PrincipalTorsion
 

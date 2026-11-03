@@ -44,40 +44,6 @@ noncomputable section
 instance algebra_residue (R : CompleteLocalAlgCat Λ k) : Algebra R.carrier k :=
   (R.residueFieldIso.toAlgHom.toRingHom.comp (residue R.carrier)).toAlgebra
 
-/-- The residue algebra map is the residue quotient followed by the residue identification. -/
-theorem algebra_residue_algebraMap (R : CompleteLocalAlgCat Λ k) :
-    algebraMap R.carrier k = R.residueFieldIso.toAlgHom.toRingHom.comp (residue R.carrier) := sorry
-
-/-- The residue action of a complete local algebra on `k` agrees with its base algebra action. -/
-instance isScalarTower_residue (R : CompleteLocalAlgCat Λ k) :
-    IsScalarTower Λ R.carrier k := sorry
-
-/-- The canonical morphism from a complete local algebra to the identified residue field. -/
-noncomputable def residueHom (R : CompleteLocalAlgCat Λ k) :
-    R ⟶ ArtinianLocalAlgCat.inclusion.obj (ArtinianLocalAlgCat.residue Λ k) :=
-  Hom.of
-    (R.residueFieldIso.toAlgHom.comp
-      (IsScalarTower.toAlgHom Λ R.carrier (ResidueField R.carrier)))
-    sorry sorry
-
-/-- The underlying algebra map of the canonical residue morphism is the residue quotient
-followed by the chosen residue-field identification. -/
-theorem residueHom_hom (R : CompleteLocalAlgCat Λ k) :
-    (residueHom R).hom =
-      R.residueFieldIso.toAlgHom.comp
-        (IsScalarTower.toAlgHom Λ R.carrier (ResidueField R.carrier)) := sorry
-
-/-- Every morphism from a complete local algebra to the identified residue field is canonical. -/
-theorem eq_residueHom (R : CompleteLocalAlgCat Λ k)
-    (f : R ⟶ ArtinianLocalAlgCat.inclusion.obj (ArtinianLocalAlgCat.residue Λ k)) :
-    f = residueHom R := sorry
-
-/-- A complete local algebra has a unique morphism to the identified residue field. -/
-noncomputable instance instUnique_hom_residue (R : CompleteLocalAlgCat Λ k) :
-    Unique (R ⟶ ArtinianLocalAlgCat.inclusion.obj (ArtinianLocalAlgCat.residue Λ k)) where
-  default := residueHom R
-  uniq := sorry
-
 end
 
 end CompleteLocalAlgCat

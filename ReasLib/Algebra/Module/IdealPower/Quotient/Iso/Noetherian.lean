@@ -308,15 +308,6 @@ theorem limitComparison_symm_apply
 
 variable [IsNoetherianRing R]
 
-/-- Lemma 15.101.4 (1) (09BB): for finite modules over a Noetherian ring, the inverse system
-of equivalences between their positive ideal-power quotient stages is Mittag-Leffler. -/
-@[stacks 09BB "Mittag-Leffler property for isomorphisms over ideal-power quotients"]
-theorem system_isMittagLeffler
-    (I : Ideal R)
-    (M : ModuleCat.{v} R) (N : ModuleCat.{w} R)
-    [Module.Finite R M] [Module.Finite R N] :
-    (system I M N).IsMittagLeffler := sorry
-
 /-- Lemma 15.101.4 (4) (09BB): for finite modules over a Noetherian ring, the canonical comparison from compatible
 quotient equivalences to completion equivalences is bijective. -/
 @[stacks 09BB "bijectivity of the quotient-equivalence limit comparison"]
@@ -439,65 +430,5 @@ theorem limit_isIsomorphic_completionEquiv
       (AdicCompletion I M ≃ₗ[AdicCompletion I R] AdicCompletion I N) := by
   exact ⟨(Equiv.ofBijective (limitComparison I M N)
     (limitComparison_bijective I M N)).toIso⟩
-
-/-- A stagewise nonempty quotient-equivalence system has a nonempty inverse limit. -/
-@[stacks 09BC "compatible family from stagewise ideal-power quotient isomorphisms"]
-theorem nonempty_limit_of_stagewise
-    (I : Ideal R)
-    (M : ModuleCat.{v} R) (N : ModuleCat.{w} R)
-    [Module.Finite R M] [Module.Finite R N]
-    (h : ∀ n : ℕ, Nonempty (stage I M N n)) :
-    Nonempty (limit (system I M N)) := by
-  classical
-  let F := system I M N
-  have image_range {A B : Type (max v w)} (f : A ⟶ B) :
-      Set.range (imageSubobject f).arrow = Set.range f := by
-    have hs : Function.Surjective (factorThruImageSubobject f) :=
-      (epi_iff_surjective _).mp inferInstance
-    ext y
-    constructor
-    · rintro ⟨x, rfl⟩
-      obtain ⟨a, rfl⟩ := hs x
-      exact ⟨a, (ConcreteCategory.congr_hom (imageSubobject_arrow_comp f) a).symm⟩
-    · rintro ⟨a, rfl⟩
-      exact ⟨factorThruImageSubobject f a,
-        ConcreteCategory.congr_hom (imageSubobject_arrow_comp f) a⟩
-  have hF : Functor.IsMittagLeffler F := by
-    intro j
-    obtain ⟨c, hjc, hc⟩ := system_isMittagLeffler I M N j.unop
-    refine ⟨op c, (homOfLE hjc).op, ?_⟩
-    intro k g y hy
-    have hr := congrArg (fun s : Subobject (F.obj j) ↦ Set.range s.arrow)
-      (hc (le_max_left c k.unop))
-    rw [image_range, image_range] at hr
-    rw [← hr] at hy
-    obtain ⟨a, rfl⟩ := hy
-    refine ⟨F.map (homOfLE (le_max_right c k.unop)).op a, ?_⟩
-    change F.map g (F.map (homOfLE (le_max_right c k.unop)).op a) =
-      F.map (homOfLE (hjc.trans (le_max_left c k.unop))).op a
-    have hcomp :
-        (homOfLE (hjc.trans (le_max_left c k.unop))).op =
-          (homOfLE (le_max_right c k.unop)).op ≫ g := Subsingleton.elim _ _
-    rw [hcomp, Functor.map_comp]
-    rfl
-  letI : ∀ j : ℕᵒᵖ, Nonempty (F.obj j) := fun j ↦ h j.unop
-  let E := F.toEventualRanges
-  obtain ⟨x⟩ := F.toEventualRanges_nonempty hF (op 0)
-  obtain ⟨z, _⟩ := Types.surjective_π_app_zero_of_surjective_map (limit.isLimit E)
-    (fun n ↦ F.surjective_toEventualRanges hF (homOfLE (Nat.le_succ n)).op) x
-  exact ⟨(Types.limitEquivSections F).symm
-    (F.toEventualRangesSectionsEquiv (Types.limitEquivSections E z))⟩
-
-/-- Lemma 15.101.5 (09BC): if `M / I ^ (n + 1) M` and `N / I ^ (n + 1) N` are linearly
-isomorphic for every `n`, then the `I`-adic completions of `M` and `N` are linearly isomorphic
-over the completed ring. -/
-@[stacks 09BC "isomorphic completions from isomorphic ideal-power quotients"]
-theorem nonempty_completionEquiv_of_stagewise
-    (I : Ideal R)
-    (M : ModuleCat.{v} R) (N : ModuleCat.{w} R)
-    [Module.Finite R M] [Module.Finite R N]
-    (h : ∀ n : ℕ, Nonempty (stage I M N n)) :
-    Nonempty (AdicCompletion I M ≃ₗ[AdicCompletion I R] AdicCompletion I N) := by
-  exact (nonempty_limit_of_stagewise I M N h).map (limitComparison I M N)
 
 end Ideal.PowerQuotient.Iso

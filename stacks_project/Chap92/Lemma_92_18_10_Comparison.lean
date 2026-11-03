@@ -42,12 +42,5 @@ variable [HasColimitsOfShape (Discrete WalkingPair) CommRingCat.{u}]
 
 variable (A : Sheaf J CommRingCat.{u}) (B : Under A)
 
-#check (SheafOfModules.RingedSite.CotangentComplex.toNaive A B :
-  SheafOfModules.RingedSite.CotangentComplex.obj A B ⟶ NaiveCotangent.obj A B)
-
-#check (SheafOfModules.RingedSite.CotangentComplex.toNaive_truncGE_quasiIso A B :
-  QuasiIso (CochainComplex.truncGEMap
-    (SheafOfModules.RingedSite.CotangentComplex.toNaive A B) (-1)))
-
 end
 end

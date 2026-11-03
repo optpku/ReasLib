@@ -127,33 +127,6 @@ noncomputable def comparison (phi : O₁ ⟶ O₂) :
         ((InverseImage.ringPullback (J := J) (K := K) F).map phi) :=
   (comparisonDerivation (J := J) (K := K) F phi).pullbackDesc
 
-/-- The inverse-image comparison is characterized by the pulled universal derivation. -/
-@[stacks 08RR "inverse-image differential comparison specification",
-  stacks 08TQ "inverse-image differential comparison specification"]
-theorem comparison_spec (phi : O₁ ⟶ O₂) :
-    SheafOfModules.RelativeDerivation.IsPullbackDesc
-      (comparisonDerivation (J := J) (K := K) F phi)
-      (comparison (J := J) (K := K) F phi) :=
-  SheafOfModules.RelativeDerivation.pullbackDesc_isPullbackDesc
-    (comparisonDerivation (J := J) (K := K) F phi)
-
-/-- A morphism compatible with the pulled universal derivation is the canonical inverse-image
-comparison. -/
-@[stacks 08RR "inverse-image differential comparison uniqueness",
-  stacks 08TQ "inverse-image differential comparison uniqueness"]
-theorem eq_comparison (phi : O₁ ⟶ O₂)
-    {tau :
-      (InverseImage.modulePullback (J := J) (K := K) F O₂).obj
-          (relativeDifferentials phi) ⟶
-        relativeDifferentials
-          ((InverseImage.ringPullback (J := J) (K := K) F).map phi)}
-    (h_tau :
-      SheafOfModules.RelativeDerivation.IsPullbackDesc
-        (comparisonDerivation (J := J) (K := K) F phi) tau) :
-    tau = comparison (J := J) (K := K) F phi :=
-  SheafOfModules.RelativeDerivation.eq_pullbackDesc
-    (comparisonDerivation (J := J) (K := K) F phi) h_tau
-
 /-- The universal relative derivation followed by the unit of the module
 pullback-pushforward adjunction. -/
 noncomputable def unitDerivation (phi : O₁ ⟶ O₂) :
@@ -186,51 +159,5 @@ noncomputable def comparisonInv (phi : O₁ ⟶ O₂) :
   relativeDifferentialDesc
     ((InverseImage.ringPullback (J := J) (K := K) F).map phi)
     (inverseDerivation (J := J) (K := K) F phi)
-
-/-- The inverse-image relative-differentials comparison followed by its named inverse is the
-identity. -/
-@[simp, stacks 08TQ "inverse-image relative-differentials forward-inverse law"]
-theorem comparison_hom_inv_id (phi : O₁ ⟶ O₂) :
-    comparison (J := J) (K := K) F phi ≫
-        comparisonInv (J := J) (K := K) F phi = 𝟙 _ := sorry
-
-/-- The named inverse followed by the inverse-image relative-differentials comparison is the
-identity. -/
-@[simp, stacks 08TQ "inverse-image relative-differentials inverse-forward law"]
-theorem comparison_inv_hom_id (phi : O₁ ⟶ O₂) :
-    comparisonInv (J := J) (K := K) F phi ≫
-        comparison (J := J) (K := K) F phi = 𝟙 _ := sorry
-
-/-- The inverse-image comparison on relative differentials as explicit Iso data. -/
-@[stacks 08TQ "inverse-image comparison isomorphism"]
-noncomputable def comparisonIso (phi : O₁ ⟶ O₂) :
-    (InverseImage.modulePullback (J := J) (K := K) F O₂).obj
-        (relativeDifferentials phi) ≅
-      relativeDifferentials
-        ((InverseImage.ringPullback (J := J) (K := K) F).map phi) where
-  hom := comparison (J := J) (K := K) F phi
-  inv := comparisonInv (J := J) (K := K) F phi
-  hom_inv_id := comparison_hom_inv_id (J := J) (K := K) F phi
-  inv_hom_id := comparison_inv_hom_id (J := J) (K := K) F phi
-
-/-- The canonical inverse-image comparison on relative differentials is an
-isomorphism. -/
-@[stacks 08TQ]
-instance comparison_isIso (phi : O₁ ⟶ O₂) :
-    IsIso (comparison (J := J) (K := K) F phi) :=
-  (comparisonIso (J := J) (K := K) F phi).isIso_hom
-
-/-- The forward map of the inverse-image comparison isomorphism is the canonical comparison. -/
-@[stacks 08TQ "inverse-image comparison isomorphism hom", simp]
-theorem comparisonIso_hom (phi : O₁ ⟶ O₂) :
-    (comparisonIso (J := J) (K := K) F phi).hom =
-      comparison (J := J) (K := K) F phi := rfl
-
-/-- The inverse projection of the canonical inverse-image isomorphism is the
-explicit comparison inverse. -/
-@[stacks 08TQ "inverse-image comparison isomorphism inverse", simp]
-theorem comparisonIso_inv (phi : O₁ ⟶ O₂) :
-    (comparisonIso (J := J) (K := K) F phi).inv =
-      comparisonInv (J := J) (K := K) F phi := rfl
 
 end SheafOfModules.RingedSite.RelativeDifferentials

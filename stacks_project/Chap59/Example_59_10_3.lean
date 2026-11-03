@@ -15,11 +15,6 @@ open CategoryTheory TopologicalSpace CategoryTheory.Limits
 /- Example 59.10.3: for a topological space `X`, the category of open subsets with inclusion
 morphisms, the usual open-covering families, and pullbacks represented by intersections are
 the canonical opens-site constructions. -/
-@[stacks 03NI] #check
-  (TopologicalSpace.Opens.pullback_coe_eq_intersection :
-    ∀ {T : Type*} [TopologicalSpace T] {U V W : Opens T}
-      (f : U ⟶ W) (g : V ⟶ W),
-      (pullback f g : Set T) = (U : Set T) ∩ (V : Set T))
 
 #check
   (Opens.pretopology : ∀ (T : Type*) [TopologicalSpace T], Pretopology (Opens T))

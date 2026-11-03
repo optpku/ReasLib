@@ -26,9 +26,4 @@ universe u
 /- Lemma 87.14.2: Let `S` be a scheme. Let `X` be an algebraic space over `S`.
 Let `T ⊆ |X|` be a closed subset. Then the functor `(Sch/S)_fppf → Sets`
 sending `U` to `{ f : U ⟶ X | f(|U|) ⊆ T }` is a formal algebraic space. -/
-@[stacks 0AIZ] #check
-  (AlgebraicGeometry.AlgebraicSpace.instIsFormalAlgebraicSpace_completionAlong :
-    {S : Scheme.{u}} → (X : AlgebraicSpace S) →
-      (T : Closeds (AlgebraicGeometry.AlgebraicSpace.Points X)) →
-      AlgebraicGeometry.FormalAlgebraicSpace.IsFormalAlgebraicSpace
-        (AlgebraicGeometry.AlgebraicSpace.completionAlong X T))
+

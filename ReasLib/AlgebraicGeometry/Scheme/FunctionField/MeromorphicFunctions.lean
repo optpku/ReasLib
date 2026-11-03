@@ -42,28 +42,4 @@ def meromorphicGermGenericPoint :
       X.toLocallyRingedSpace.meromorphicFunctionSheaf.presheaf.stalk (genericPoint X) :=
   X.toLocallyRingedSpace.meromorphicFunctionSheaf.presheaf.germ ⊤ (genericPoint X) trivial
 
-/-- The canonical comparison `K(X) ⟶ Γ(X, 𝒦_X)`, sending a rational function to the unique
-global meromorphic section whose germ at the generic point is its image in `𝒦_{X, η}`. -/
-def functionFieldToMeromorphicFunctions :
-    X.functionField ⟶ X.toLocallyRingedSpace.meromorphicFunctions :=
-  functionFieldToMeromorphicStalk X ≫
-    CommRingCat.ofHom
-      { toFun := Function.invFun (meromorphicGermGenericPoint X).hom
-        map_one' := sorry
-        map_mul' := sorry
-        map_zero' := sorry
-        map_add' := sorry }
-
-/-- The germ at the generic point of the meromorphic image of a rational function is the
-canonical stalk map. -/
-theorem functionFieldToMeromorphicFunctions_germ (f : X.functionField) :
-    meromorphicGermGenericPoint X (functionFieldToMeromorphicFunctions X f) =
-      functionFieldToMeromorphicStalk X f :=
-  sorry
-
-/-- The global meromorphic unit associated to a rational function. -/
-def meromorphicUnitOfFunctionField (f : X.functionFieldˣ) :
-    (X.toLocallyRingedSpace.meromorphicFunctions)ˣ :=
-  Units.map (functionFieldToMeromorphicFunctions X).hom.toMonoidHom f
-
 end AlgebraicGeometry.Scheme

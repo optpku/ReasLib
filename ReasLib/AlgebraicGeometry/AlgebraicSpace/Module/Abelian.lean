@@ -27,28 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The specified atlas-site sheafification is left exact. -/
-instance modulesSheafification_preservesFiniteLimits {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    PreservesFiniteLimits (PullbackFactory.AdditiveSheafification.sheafify
-      (AtlasInput.scheme X) (AtlasInput.map X) (AtlasInput.locallySurjective X)) := sorry
-
-/-- Strong sheafification uses the same actual small-atlas adjunction as the module data. -/
-instance modulesHasSheafify {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u} :=
-  HasSheafify.mk' (smallEtaleTopology X) AddCommGrpCat.{u}
-    (PullbackFactory.AdditiveSheafification.adjunction
-    (AtlasInput.scheme X) (AtlasInput.map X) (AtlasInput.locallySurjective X))
-
-/-- The locally bijective characterization transports along the displayed atlas inclusion. -/
-instance modulesWEqualsLocallyBijective {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    (smallEtaleTopology X).WEqualsLocallyBijective AddCommGrpCat.{u} :=
-  PullbackFactory.AdditiveSheafification.additiveW
-    (AtlasInput.scheme X) (AtlasInput.map X) (AtlasInput.locallySurjective X)
-
-/-- Module sheaves carry the native abelian structure from their actual sheafification
-adjunction, including its constructed finite products, kernels and cokernels. -/
-instance modulesAbelian {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    Abelian X.Modules :=
-  SheafOfModules.instAbelian (structureSheaf X)
-
 end AlgebraicGeometry.AlgebraicSpace

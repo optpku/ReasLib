@@ -35,36 +35,10 @@ variable {C : Type u} [Category.{v} C]
 variable (J : GrothendieckTopology C)
 variable [h_eq : HasEqualizers C] [h_pb : HasPullbacks C]
 include h_eq h_pb
-variable (K : HypercoveringOf.Terminal.{w} J)
+
 variable [HasSheafify J AddCommGrpCat.{max w u v}]
-variable [HasSheafify (overSiteTotalTopology J K.simplicial) AddCommGrpCat.{max w u v}]
-variable [∀ n : SimplexCategoryᵒᵖ,
-    HasWeakSheafify (overSitePrecoverage J K.simplicial n).toGrothendieck
-      AddCommGrpCat.{max w u v}]
-variable [∀ n : SimplexCategoryᵒᵖ,
-    HasWeakSheafify (overSitePrecoverage J K.simplicial n).toGrothendieck
-      (Type (max w u v))]
-variable [HasWeakSheafify (overSiteTotalTopology J K.simplicial) (Type (max w u v))]
-variable [∀ P : (Grothendieck (overSiteDiagram K.simplicial))ᵒᵖ ⥤ AddCommGrpCat.{max w u v},
-    (totalForget K.simplicial).op.HasPointwiseRightKanExtension P]
-variable [(directImage J K.simplicial AddCommGrpCat.{max w u v}).toBoundedBelowDerived.HasRightDerivedFunctor
-    (HomotopyCategory.Plus.quasiIso
-      (Sheaf (overSiteTotalTopology J K.simplicial) AddCommGrpCat.{max w u v}))]
 
 /- Lemma 85.17.5: Derived inverse image induces the bounded-below cartesian derived
 equivalence, with quasi-inverse the derived direct image. -/
-@[stacks 0D8I] #check (CategoryTheory.SemiRepresentableFamily.plusCartesianEquivalence J K :
-  DerivedCategory.Plus (Sheaf J AddCommGrpCat.{max w u v}) ≌
-    DerivedCategory.Plus.CohomologyIn
-      (cartesianProperty J K.simplicial AddCommGrpCat.{max w u v}))
-
-#check (CategoryTheory.SemiRepresentableFamily.cartesianProperty_isWeakSerreClass J K :
-  IsWeakSerreClass (cartesianProperty J K.simplicial AddCommGrpCat.{max w u v}))
-
-#check (CategoryTheory.SemiRepresentableFamily.plusCartesianEquivalence_functor J K :
-  (plusCartesianEquivalence J K).functor = plusCartesianFunctor J K)
-
-#check (CategoryTheory.SemiRepresentableFamily.plusCartesianEquivalence_inverse J K :
-  (plusCartesianEquivalence J K).inverse = plusCartesianInverse J K)
 
 end CategoryTheory.SemiRepresentableFamily

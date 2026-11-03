@@ -24,8 +24,3 @@ the direct image of an embedding of a site-presented topos. -/
 
 @[stacks 08LV] #check @CategoryTheory.GrothendieckTopology.IsSubtopos
 
-@[stacks 08LV] #check @CategoryTheory.MorphismOfTopoiIn.isSubtopos_essImage
-
-@[stacks 08LV] #check @CategoryTheory.GrothendieckTopology.IsSubtopos.isClosedUnderIsomorphisms
-
-@[stacks 08LV] #check @CategoryTheory.GrothendieckTopology.isSubtopos_top

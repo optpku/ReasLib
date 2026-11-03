@@ -40,43 +40,6 @@ abbrev restrictEvaluation
     ModuleSystem.{u, v} F ⥤ ModuleCat.{v} (s.pt : Type u) :=
   evaluation F n ⋙ ModuleCat.restrictScalars (s.stageMap n).hom
 
-/-- The successor map between evaluations restricted to a cone vertex. -/
-@[stacks 091D "successor map of a cone-vertex restricted evaluation"]
-noncomputable def restrictEvaluationStep
-    (F : SequentialInverseSystem CommRingCat.{u}) (s : Cone F) (n : ℕ) :
-    restrictEvaluation F s (n + 1) ⟶ restrictEvaluation F s n :=
-  Functor.whiskerRight (evaluationStep F n)
-      (ModuleCat.restrictScalars (s.stageMap (n + 1)).hom) ≫
-    Functor.whiskerLeft (evaluation F n)
-      ((ModuleCat.restrictScalarsComp'
-        (s.stageMap (n + 1)).hom (F.stepMap n).hom (s.stageMap n).hom
-        (congrArg CommRingCat.Hom.hom (s.stageMap_step n)).symm).inv)
-
-/-- The fixed-ring inverse system obtained by restricting a varying-ring module object to a
-cone vertex. -/
-@[stacks 091D "cone-vertex restriction tower of a varying-ring module"]
-noncomputable def restrictTower
-    (F : SequentialInverseSystem CommRingCat.{u}) (s : Cone F)
-    (T : ModuleSystem.{u, v} F) :
-    SequentialInverseSystem (ModuleCat.{v} (s.pt : Type u)) :=
-  @Functor.ofOpSequence (ModuleCat.{v} (s.pt : Type u)) _
-    (fun n ↦ (restrictEvaluation F s n).obj T)
-    (fun n ↦ (restrictEvaluationStep F s n).app T)
-
-/-- The object formula for a cone-vertex restriction tower. -/
-@[simp, stacks 091D "object formula for a cone-vertex restriction tower"]
-theorem restrictTower_obj
-    (F : SequentialInverseSystem CommRingCat.{u}) (s : Cone F)
-    (T : ModuleSystem.{u, v} F) (n : ℕ) :
-    (restrictTower F s T).obj (op n) = (restrictEvaluation F s n).obj T := sorry
-
-/-- The successor-map formula for a cone-vertex restriction tower. -/
-@[stacks 091D "transition formula for a cone-vertex restriction tower"]
-theorem restrictTower_stepMap
-    (F : SequentialInverseSystem CommRingCat.{u}) (s : Cone F)
-    (T : ModuleSystem.{u, v} F) (n : ℕ) :
-    (restrictTower F s T).stepMap n = (restrictEvaluationStep F s n).app T := sorry
-
 end CategoryTheory.SequentialInverseSystem
 
 end

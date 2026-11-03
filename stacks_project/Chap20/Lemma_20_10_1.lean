@@ -18,7 +18,3 @@ owner directly instead of depending on this file. -/
 open CategoryTheory
 open SheafOfModules.RingedSite
 
-@[stacks 01EJ] #check @sectionsOnOverAdditive
-@[stacks 01EJ] #check @sectionsOnOver_exact
-@[stacks 01EJ] #check @cechComplexAdditive
-@[stacks 01EJ] #check @cechComplex_exact

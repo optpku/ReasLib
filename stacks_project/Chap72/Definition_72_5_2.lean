@@ -36,25 +36,5 @@ any of the equivalent conditions (1)–(5) of Lemma 72.5.1. Let `x ∈ Points X`
 and `y ∈ Points Y` be the generic points. Then the positive integer
 `degree f = [κ(x) : κ(y)]` is called the degree of `X` over `Y`, also written
 `deg(X/Y)`. -/
-@[stacks 0AD6] #check (AlgebraicGeometry.AlgebraicSpace.Hom.degree :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsIntegral X] [IsIntegral Y] (f : X ⟶ Y) [LocallyOfFiniteType f]
-    [Dominant f],
-    ℕ)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.degree_eq_finrank :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsIntegral X] [IsIntegral Y] (f : X ⟶ Y) [LocallyOfFiniteType f]
-    [Dominant f] {x : Points X} (hx : x ∈ genericPoints X),
-    degree f =
-      -- Local instance justification (instance diamond): competing morphisms induce competing algebras on the same residue fields
-      letI := (residueFieldMap f x).hom.toAlgebra
-      Module.finrank (Y.residueField (Points.map f x)) (X.residueField x))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.degree_pos :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    [IsIntegral X] [IsIntegral Y] (f : X ⟶ Y) [LocallyOfFiniteType f]
-    [Dominant f] (hf : FiniteResidueFieldExtension f),
-    0 < degree f)
 
 end AlgebraicGeometry.AlgebraicSpace.Hom

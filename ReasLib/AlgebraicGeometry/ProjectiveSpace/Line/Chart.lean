@@ -55,11 +55,6 @@ noncomputable abbrev sectionsComparison :
     CommRingCat.of (ring R) ⟶ Γ(scheme R, chartX R) :=
   (sectionsIso R).hom
 
-/-- The canonical chart comparison agrees with Mathlib's `Proj.awayToSection` map. -/
-@[simp, stacks 01JE "projective-line X-chart sections comparison readout"]
-theorem sectionsComparison_eq_awayToSection :
-    sectionsComparison R = Proj.awayToSection (grading R) (x R) := sorry
-
 end XChart
 
 namespace YChart
@@ -86,11 +81,6 @@ noncomputable abbrev sectionsIso :
 noncomputable abbrev sectionsComparison :
     CommRingCat.of (ring R) ⟶ Γ(scheme R, chartY R) :=
   (sectionsIso R).hom
-
-/-- The canonical chart comparison agrees with Mathlib's `Proj.awayToSection` map. -/
-@[simp, stacks 01JE "projective-line Y-chart sections comparison readout"]
-theorem sectionsComparison_eq_awayToSection :
-    sectionsComparison R = Proj.awayToSection (grading R) (y R) := sorry
 
 end YChart
 end AlgebraicGeometry.ProjectiveLine

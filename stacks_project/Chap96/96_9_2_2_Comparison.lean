@@ -36,23 +36,4 @@ variable [∀ P : (X.p.obj y).left.Etaleᵒᵖ ⥤ Type (u + 1),
 
 variable (F : Sheaf X.etaleTopology (Type (u + 1)))
 
-#check (AlgebraicGeometry.GroupoidsOver.comparison φ F :
-    ((smallEtalePullback (X.p.map φ).left).sheafPullback (Type (u + 1))
-        (X.p.obj y).left.smallEtaleTopology
-        (X.p.obj x).left.smallEtaleTopology).obj
-      (restrictSmallEtaleSheaf F y) ⟶
-    restrictSmallEtaleSheaf F x)
-
-#check (AlgebraicGeometry.GroupoidsOver.comparison_adjunct φ F :
-    comparison φ F =
-      ((smallEtalePullback_sheafAdjunction (X.p.map φ).left (Type (u + 1))).homEquiv
-          (restrictSmallEtaleSheaf F y) (restrictSmallEtaleSheaf F x)).symm
-        (ObjectProperty.homMk (comparisonPush φ F.obj)))
-
-#check (AlgebraicGeometry.GroupoidsOver.comparison_hom φ F :
-    (((smallEtalePullback_sheafAdjunction (X.p.map φ).left (Type (u + 1))).homEquiv
-          (restrictSmallEtaleSheaf F y) (restrictSmallEtaleSheaf F x))
-        (comparison φ F)).hom =
-      comparisonPush φ F.obj)
-
 end AlgebraicGeometry.GroupoidsOver

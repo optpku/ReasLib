@@ -61,13 +61,4 @@ def EventuallyBounded
     (M : ModuleCat A) (p : ℤ) : Prop :=
   ∃ c : ℕ, ∀ n, c ≤ n → ImageBound I K M p c n
 
-/-- Lemma 15.102.4 (0DYI): a pseudo-coherent derived source and a finite module target have an
-eventual adic image bound in every integer Ext degree. -/
-@[stacks 0DYI "Lemma 15.102.4"]
-theorem eventuallyBounded_of_isPseudoCoherent
-    [IsNoetherianRing A] (I : Ideal A)
-    {K : DerivedCategory (ModuleCat A)} (hK : K.IsPseudoCoherent)
-    (M : ModuleCat A) [Module.Finite A M] (p : ℤ) :
-    EventuallyBounded I K M p := sorry
-
 end CategoryTheory.DerivedCategory.IdealPower.ExtImage

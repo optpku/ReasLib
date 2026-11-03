@@ -17,11 +17,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- The relative Frobenius of an étale morphism in prime characteristic is an
-isomorphism. -/
-theorem relativeFrobenius_isIso_of_etale {p : ℕ} [Fact p.Prime] {U X : Scheme.{u}}
-    (f : U ⟶ X) [Scheme.IsCharP X p] [Etale f] :
-    IsIso (relativeFrobenius (p := p) f) :=
-  relativeFrobenius_isIso (p := p) f
-
 end AlgebraicGeometry.Scheme.Hom

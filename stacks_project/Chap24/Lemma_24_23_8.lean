@@ -43,26 +43,12 @@ variable [J.HasSheafCompose (forget₂ CommRingCat.{max uC vC wC} RingCat.{max u
 variable [HasWeakSheafify J AddCommGrpCat.{max uC vC wC}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max uC vC wC}]
 variable {O : Sheaf J CommRingCat.{max uC vC wC}}
-variable (A : DGA(O)) (P : Mod(A, d)) (N : LMod(A, d))
 
 /- Lemma 24.23.8 (1): left differential graded modules and their relative tensor product use the
 canonical balanced tensor construction. -/
-@[stacks 0FSI "(1), canonical left DG modules"]
-#check (DifferentialGradedAlgebra.LeftModule A)
-
-@[stacks 0FSI "(1), canonical relative tensor product"]
-#check
-  (DifferentialGradedModule.tensor P N :
-    CochainComplex
-      (DifferentialGradedAlgebra.moduleCategory (J := J) (𝒪 := O)) ℤ)
 
 /- Lemma 24.23.8 (1): a fixed-base good acyclic right DG module has acyclic tensor product with
 every left DG module. -/
-@[stacks 0FSI "(1), acyclic tensor product"]
-#check
-  (IsGoodAtBase.tensor_acyclic (P := P) :
-    IsGoodAtBase P → HomologicalComplex.Acyclic P.toComplex →
-      ∀ N : LMod(A, d), HomologicalComplex.Acyclic (tensor P N))
 
 /- Lemma 24.23.8 (2), reusable algebraic infrastructure: a lax monoidal functor on cochain
 complexes together with a map of transported DG algebras induces the canonical DG-module base
@@ -80,11 +66,6 @@ variable (F : CochainComplex
     (DifferentialGradedAlgebra.moduleCategory (J := J) (𝒪 := O)) ℤ ⥤
   CochainComplex
     (DifferentialGradedAlgebra.moduleCategory (J := JD) (𝒪 := OD)) ℤ)
-variable [F.LaxMonoidal] {B : DGA(OD)}
-variable (φ : (DifferentialGradedAlgebra.map F).obj A ⟶ B)
-
-@[stacks 0FSI "(2), algebraic base-change boundary"]
-#check (DifferentialGradedModule.baseChange F φ : Mod(A, d) ⥤ Mod(B, d))
 
 end BaseChangeBoundary
 

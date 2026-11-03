@@ -28,6 +28,4 @@ completion functor `completionFunctor X T` of 88.27.0.1, sending a locally
 finite-type morphism `f : X' ⟶ X` that is an isomorphism over `U` to the
 locally Noetherian rig-étale morphism `f_/T : X'_/T' ⟶ X_/T`, is an
 equivalence of categories. -/
-@[stacks 0ARB] #check (AlgebraicGeometry.AlgebraicSpace.completionFunctor.instIsEquivalence :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S) [IsLocallyNoetherian X]
-    (T : Closeds (Points X)), (completionFunctor X T).IsEquivalence)
+

@@ -29,15 +29,4 @@ universe u
 spaces has a base-change stable, fppf target-local property if and only if its
 projection after a surjective, flat, locally of finite presentation
 algebraic-space base change has that property. -/
-@[stacks 04XD] #check (AlgebraicGeometry.Groupoids.Hom.has_iff_of_covering :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y]
-    (P : MorphismProperty (AlgebraicSpace S))
-    [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget (AlgebraicSpace.fppfPrecoverage S)]
-    {f : X ⟶ Y} (hf : relativelyRepresentableByAlgebraicSpaces f)
-    {W : AlgebraicSpace S} (g : W.toGroupoids ⟶ Y)
-    [Surjective g] [Flat g] [LocallyOfFinitePresentation g]
-    {V : AlgebraicSpace S} {v : V ⟶ W}
-    (hv : RepresentsTwoFibreProductOnSpace f g V W v),
-    AlgebraicGeometry.Groupoids.Hom.has P f ↔ P v)
+

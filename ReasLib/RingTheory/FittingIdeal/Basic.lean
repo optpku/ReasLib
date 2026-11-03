@@ -31,11 +31,6 @@ variable (R : Type u) [CommRing R]
 abbrev fittingIdealNegOne : Ideal R :=
   (⊥ : Ideal R)
 
-/-- The negative-one Fitting ideal is the zero ideal. -/
-@[simp]
-theorem fittingIdealNegOne_eq_bot :
-    fittingIdealNegOne R = (⊥ : Ideal R) := sorry
-
 end
 
 section
@@ -74,42 +69,5 @@ open scoped FittingIdeal
 @[stacks 07Z9 "preceding Fitting ideal"]
 abbrev precedingFittingIdeal (r : ℕ) : Ideal R :=
   if r = 0 then fittingIdealNegOne R else Fit[R]_(r - 1)(M)
-
-/-- The predecessor of the zeroth Fitting ideal is the zero ideal. -/
-@[simp]
-theorem precedingFittingIdeal_zero :
-    precedingFittingIdeal R M 0 = ⊥ := sorry
-
-/-- The predecessor of `Fit_{r + 1}(M)` is `Fit_r(M)`. -/
-@[simp]
-theorem precedingFittingIdeal_succ (r : ℕ) :
-    precedingFittingIdeal R M (r + 1) = Fit[R]_(r)(M) := sorry
-
-/-- The intrinsic Fitting ideal agrees with the ideal computed from any
-surjective finite free presentation. -/
-@[stacks 07Z9 "intrinsic and presentation Fitting ideals"]
-theorem fittingIdeal_eq_presentationFittingIdeal (k : ℕ) {n : ℕ}
-    (π : (Fin n → R) →ₗ[R] M) (hπ : Function.Surjective π) :
-    Fit[R]_(k)(M) = presentationFittingIdeal R M k π := sorry
-
-/-- The intrinsic Fitting ideal is the ideal of minors of any relation matrix
-whose columns span the kernel of a surjective finite free presentation. -/
-theorem fittingIdeal_eq_minorIdeal_of_span_eq_ker (k : ℕ) {n : ℕ} {J : Type w}
-    (π : (Fin n → R) →ₗ[R] M) (hπ : Function.Surjective π)
-    (A : Matrix (Fin n) J R)
-    (hA : Submodule.span R (Set.range (fun j => fun i => A i j)) = LinearMap.ker π) :
-    fittingIdeal R M k = Matrix.minorIdeal (n - k) A := sorry
-
-/-- Intrinsic Fitting ideals are preserved by a linear equivalence when both
-modules are given as finite modules. -/
-theorem fittingIdeal_eq_of_linearEquiv_of_finite [Module.Finite R M]
-    {M' : Type w} [AddCommGroup M'] [Module R M'] [Module.Finite R M']
-    (k : ℕ) (e : M ≃ₗ[R] M') :
-    Fit[R]_(k)(M) = Fit[R]_(k)(M') := sorry
-
-/-- Intrinsic Fitting ideals are invariant under linear equivalence of finite modules. -/
-theorem fittingIdeal_eq_of_linearEquiv [Module.Finite R M]
-    {M' : Type w} [AddCommGroup M'] [Module R M'] (k : ℕ) (e : M ≃ₗ[R] M') :
-    Fit[R]_(k)(M) = Fit[R]_(k)(M') := sorry
 
 end

@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.UniversallyOpen
 
-/-- Universal openness of morphisms of algebraic spaces is local on the source
-for the fppf precoverage. -/
-instance isLocalAtSourceFppf {S : Scheme.{u}} :
-    MorphismProperty.IsLocalAtSource
-      (@UniversallyOpen S : MorphismProperty (AlgebraicSpace S))
-      (fppfPrecoverage S) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.UniversallyOpen

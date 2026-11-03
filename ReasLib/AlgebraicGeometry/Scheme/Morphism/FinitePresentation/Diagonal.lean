@@ -23,20 +23,7 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- The diagonal of a locally finite type morphism of schemes is locally of finite presentation. -/
-@[instance]
-theorem locallyOfFinitePresentation_diagonal_of_locallyOfFiniteType
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] :
-    LocallyOfFinitePresentation (pullback.diagonal f) := sorry
-
 namespace Scheme.Hom
-
-/-- The diagonal of a quasi-separated locally finite type morphism of schemes is of finite
-presentation. -/
-@[instance]
-theorem finitePresentation_diagonal_of_quasiSeparated_of_locallyOfFiniteType
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiSeparated f] [LocallyOfFiniteType f] :
-    FinitePresentation (pullback.diagonal f) := sorry
 
 end Scheme.Hom
 end AlgebraicGeometry

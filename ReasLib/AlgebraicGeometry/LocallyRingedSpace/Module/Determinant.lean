@@ -34,13 +34,4 @@ namespace AlgebraicGeometry.LocallyRingedSpace.Determinant
 
 variable {X : LocallyRingedSpace.{u}}
 
-/-- On a locally ringed space, an invertible determinant sheaf is finite locally free of rank
-one.  In particular, the 0FJN flat finitely presented determinant instance supplies this
-hypothesis automatically. -/
-@[stacks 0FJN "locally ringed rank-one consequence"]
-theorem rankOne
-    (F : X.Modules) [isInvertibleObject (RingedSpace.Determinant.sheaf F)] :
-    SheafOfModules.IsFiniteLocallyFreeOfRank 1
-      (RingedSpace.Determinant.sheaf F) := sorry
-
 end AlgebraicGeometry.LocallyRingedSpace.Determinant

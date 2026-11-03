@@ -45,19 +45,4 @@ structure IsHomColimitRepresentative {T : I ⥤ Triangle D} {U : Triangle D} {i 
   third :
     (CostructuredArrow.mk φ.hom₃ : CostructuredArrow (T ⋙ Triangle.π₃) U.obj₃).IsHomColimitRepresentative
 
-/-- The first component of a representing triangle morphism supplies the first pro-value. -/
-theorem hasValue_first {T : I ⥤ Triangle D} {U : Triangle D} {i : I}
-    {φ : T.obj i ⟶ U} (h : IsHomColimitRepresentative φ) :
-    Pro.HasValue (T ⋙ Triangle.π₁) U.obj₁ := sorry
-
-/-- The second component of a representing triangle morphism supplies the second pro-value. -/
-theorem hasValue_second {T : I ⥤ Triangle D} {U : Triangle D} {i : I}
-    {φ : T.obj i ⟶ U} (h : IsHomColimitRepresentative φ) :
-    Pro.HasValue (T ⋙ Triangle.π₂) U.obj₂ := sorry
-
-/-- The third component of a representing triangle morphism supplies the third pro-value. -/
-theorem hasValue_third {T : I ⥤ Triangle D} {U : Triangle D} {i : I}
-    {φ : T.obj i ⟶ U} (h : IsHomColimitRepresentative φ) :
-    Pro.HasValue (T ⋙ Triangle.π₃) U.obj₃ := sorry
-
 end CategoryTheory.Pretriangulated.TriangleMorphism

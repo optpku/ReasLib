@@ -21,5 +21,4 @@ import StacksCheckRecall
 `RingHom.FormallyUnramified.of_isColimit`; its canonical
 `isStableUnderFilteredColimits` instance also supplies the generic morphism-
 property interface. -/
-@[stacks 07QE]
-#check @RingHom.FormallyUnramified.of_isColimit
+

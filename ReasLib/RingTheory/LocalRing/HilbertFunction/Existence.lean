@@ -14,11 +14,4 @@ universe u
 
 namespace IsLocalRing
 
-/-- There exists a commutative Noetherian local ring whose residue-field
-Hilbert function takes the value `n + 1` in every degree `n`. -/
-theorem exists_noetherian_associatedGradedHilbertFn_eq_succ :
-    ∃ (R : Type u) (_ : CommRing R) (_ : IsLocalRing R) (_ : IsNoetherianRing R),
-      ∀ n : ℕ, associatedGradedHilbertFn R n = n + 1 :=
-  sorry
-
 end IsLocalRing

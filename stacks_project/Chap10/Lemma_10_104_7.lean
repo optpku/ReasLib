@@ -23,5 +23,3 @@ ring-level polynomial closure theorem.  The arbitrary finite-variable owner
 is `CohenMacaulayRing.mvPolynomial`; this source view fixes `Fin n`.
 -/
 
-@[stacks 00ND]
-#check @CohenMacaulayRing.mvPolynomial_fin

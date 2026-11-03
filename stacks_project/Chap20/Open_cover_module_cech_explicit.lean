@@ -74,13 +74,6 @@ noncomputable def openCoverModuleCechDifferential
             (σ ∘ j.succAboveEmb) ≫
           openCoverModuleCechRestriction 𝒰 ℱ σ j)
 
-/-- The explicit module-valued Čech differential squares to zero. -/
-theorem openCoverModuleCechDifferential_comp
-    (𝒰 : ι → Opens X.carrier) (ℱ : ModX) (p : ℕ) :
-    openCoverModuleCechDifferential 𝒰 ℱ p ≫
-      openCoverModuleCechDifferential 𝒰 ℱ (p + 1) = 0 := by
-  sorry
-
 /-- The degree-zero Čech augmentation map from `ℱ` to the product of the pushed-forward
 restrictions on the members of the open cover `𝒰`. -/
 noncomputable def openCoverModuleCechAugmentationMap
@@ -90,31 +83,9 @@ noncomputable def openCoverModuleCechAugmentationMap
   Pi.lift fun σ : Fin 1 → ι ↦
     (OpenSubspace.Pushforward.adjunction X (cechIntersection 𝒰 σ)).unit.app ℱ
 
-/-- Each degree-zero component of `openCoverModuleCechAugmentationMap 𝒰 ℱ` is the canonical
-restriction map to the corresponding member of the open cover. -/
-@[simp] theorem openCoverModuleCechAugmentationMap_π
-    (𝒰 : ι → Opens X.carrier) (ℱ : ModX) (σ : Fin 1 → ι) :
-    openCoverModuleCechAugmentationMap 𝒰 ℱ ≫
-        Pi.π (openCoverModuleCechSummand 𝒰 ℱ 0) σ =
-      (OpenSubspace.Pushforward.adjunction X (cechIntersection 𝒰 σ)).unit.app ℱ := sorry
-
 section
 
 variable [HasProducts ModX]
-
-private theorem adjunctionUnit_comp_openCoverModuleCechRestriction
-    {W U : Opens X.carrier} (h : W ≤ U) (ℱ : ModX) :
-    (OpenSubspace.Pushforward.adjunction X U).unit.app ℱ ≫
-      OpenSubspace.Pushforward.restrictionMap h ℱ =
-    (OpenSubspace.Pushforward.adjunction X W).unit.app ℱ := by
-  sorry
-
-/-- The degree-zero Čech augmentation is a cocycle in degree `0` for the explicit term model. -/
-theorem openCoverModuleCechAugmentationMap_comp_d_zero_one
-    (𝒰 : ι → Opens X.carrier) (ℱ : ModX) :
-    openCoverModuleCechAugmentationMap 𝒰 ℱ ≫
-      openCoverModuleCechDifferential 𝒰 ℱ 0 = 0 := by
-  sorry
 
 end
 

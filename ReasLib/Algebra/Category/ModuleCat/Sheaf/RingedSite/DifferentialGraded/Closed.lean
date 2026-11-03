@@ -40,30 +40,10 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {O : Sheaf J CommRingCat.{max u v}}
 
-/-- The canonical closed structure on integer cochain complexes of module sheaves. -/
-@[stacks 0FRS "closed cochain complexes on a ringed site", instance_reducible]
-noncomputable instance monoidalClosed :
-    MonoidalClosed (CochainComplex (ringedSiteModuleCategory J O) ℤ) :=
-  CategoryTheory.CochainComplex.InternalHom.monoidalClosed
-
-/-- The canonical right internal Hom on cochain complexes of module sheaves. -/
-@[stacks 0FRS "right internal Hom for cochain complexes"]
-noncomputable def rightInternalHom :
-    RightInternalHom (CochainComplex (ringedSiteModuleCategory J O) ℤ) :=
-  RightInternalHom.ofBraidedClosed
-
-#synth MonoidalClosed
-  (CochainComplex (ringedSiteModuleCategory J O) ℤ)
-#synth BraidedCategory
-  (CochainComplex (ringedSiteModuleCategory J O) ℤ)
 #synth HasEqualizers
   (CochainComplex (ringedSiteModuleCategory J O) ℤ)
 #synth HasCoequalizers
   (CochainComplex (ringedSiteModuleCategory J O) ℤ)
-#synth ∀ X : CochainComplex (ringedSiteModuleCategory J O) ℤ,
-  PreservesColimitsOfSize.{0, 0} (MonoidalCategory.tensorLeft X)
-#synth ∀ X : CochainComplex (ringedSiteModuleCategory J O) ℤ,
-  PreservesColimitsOfSize.{0, 0} (MonoidalCategory.tensorRight X)
 
 end SheafOfModules.RingedSite.Cochain
 

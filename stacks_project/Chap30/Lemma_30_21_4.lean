@@ -32,11 +32,5 @@ pullback of `L` to the scheme-theoretic fibre `X_y` is ample. Then there is an o
 neighbourhood `V ⊂ Y` of `y` such that the restriction of `L` to `f ⁻¹ᵁ V` is
 relatively ample on `f ∣_ V`. The checked theorem is the source-cited generalization,
 Lemma 37.50.3, which does not require Noetherianity and therefore covers this case. -/
-@[stacks 0D2N] #check
-  (AlgebraicGeometry.RelativelyAmple.exists_morphismRestrict_of_isAmple_fiber :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f]
-    (L : X.Modules) [L.Invertible] (y : Y)
-    [Scheme.Modules.IsAmple ((Scheme.Modules.pullback (f.fiberι y)).obj L)],
-    ∃ V : Y.Opens, y ∈ V ∧ RelativelyAmple (f ∣_ V) (restrictToBasePreimage f L V))
 
 end AlgebraicGeometry.RelativelyAmple

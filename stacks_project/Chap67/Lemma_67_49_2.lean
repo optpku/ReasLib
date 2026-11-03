@@ -31,11 +31,6 @@ namespace HasFiniteIrreducibleComponentsOnCompactOpens
 /- Lemma 67.49.2: let `S` be a scheme. Let `X` be a locally Noetherian algebraic
 space over `S`. Then `X` satisfies the equivalent conditions of Lemma 67.49.1,
 recorded as `HasFiniteIrreducibleComponentsOnCompactOpens X`. -/
-@[stacks 0GMB] #check
-  (AlgebraicGeometry.AlgebraicSpace.HasFiniteIrreducibleComponentsOnCompactOpens.instOfIsLocallyNoetherian :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S),
-      [AlgebraicGeometry.AlgebraicSpace.IsLocallyNoetherian X] →
-        AlgebraicGeometry.AlgebraicSpace.HasFiniteIrreducibleComponentsOnCompactOpens X)
 
 end HasFiniteIrreducibleComponentsOnCompactOpens
 

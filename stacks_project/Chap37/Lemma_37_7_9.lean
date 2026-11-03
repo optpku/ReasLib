@@ -25,13 +25,5 @@ variable {X S : Scheme.{u}} (T : Thickening.Over X) (f : X ⟶ S)
 /- Lemma 37.7.9: for a universal first-order thickening of a formally unramified
 morphism, pulling the canonical relative-differentials comparison back to the closed part
 is an isomorphism. -/
-@[stacks 04FB]
-#check (AlgebraicGeometry.Thickening.IsUniversalFirstOrder.pullbackDifferentialsComparison_isIso
-  T f : IsIso
-    ((pullbackCongr T.hom.w).inv.app Ω[f.toShHom] ≫
-      (pullbackComp T.hom.left T.right.hom).inv.app Ω[f.toShHom] ≫
-        (pullback T.hom.left).map
-          (AlgebraicGeometry.Scheme.Hom.Conormal.Differentials.comparison
-            T.right.hom f)))
 
 end AlgebraicGeometry.Thickening.IsUniversalFirstOrder

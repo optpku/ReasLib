@@ -39,30 +39,4 @@ class IsLocallyProjective (ℱ : X.Modules) : Prop where
   affineOpen_projective (U : X.affineOpens) :
     Module.Projective Γ(X, U) Γ(ℱ, U)
 
-/-- A locally projective module has projective sections over every affine open. -/
-theorem IsLocallyProjective.projective_sections
-    (ℱ : X.Modules) [IsLocallyProjective ℱ]
-    (U : X.Opens) (hU : IsAffineOpen U) :
-    Module.Projective Γ(X, U) Γ(ℱ, U) := sorry
-
-/-- A locally projective module has projective sections on an affine open packaged in
-`X.affineOpens`. -/
-theorem IsLocallyProjective.projective_sections_affineOpen
-    (ℱ : X.Modules) [hℱ : IsLocallyProjective ℱ]
-    (U : X.affineOpens) :
-    Module.Projective Γ(X, U) Γ(ℱ, U) := sorry
-
-/-- Projectivity of sections over an affine open is available to typeclass search from local
-projectivity. -/
-instance instProjectiveSectionsOfIsLocallyProjective
-    (ℱ : X.Modules) [IsLocallyProjective ℱ]
-    (U : X.Opens) [Fact (IsAffineOpen U)] :
-    Module.Projective Γ(X, U) Γ(ℱ, U) := sorry
-
-/-- Local projectivity is equivalent to affine-open sectionwise projectivity. -/
-theorem isLocallyProjective_iff
-    (ℱ : X.Modules) :
-    IsLocallyProjective ℱ ↔
-      ∀ U : X.Opens, IsAffineOpen U → Module.Projective Γ(X, U) Γ(ℱ, U) := sorry
-
 end AlgebraicGeometry.Scheme.Modules

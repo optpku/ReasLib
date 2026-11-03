@@ -33,35 +33,4 @@ namespace CochainDGAlgebra
 variable (R : Type u) [CommRing R]
 variable (A : Type v) [Ring A] [Algebra R A]
 
-/-- Zeroth cohomology of the degree-zero DGA model is canonically the original algebra. -/
-@[stacks 09SC "ordinary algebra recovered from its degree-zero DGA"]
-noncomputable def homologyZeroEquiv :
-    (ofAlgebra R A).homologyZero ≃ₐ[R] A where
-  toFun := fun x ↦ (ofAlgebraZeroIso R A).hom
-    ((IsConcentratedInDegreeZero.homologyZeroIso
-      (A := ofAlgebra R A) (ofAlgebra_isConcentratedInDegreeZero R A)).hom x)
-  invFun := fun x ↦ (IsConcentratedInDegreeZero.homologyZeroIso
-      (A := ofAlgebra R A) (ofAlgebra_isConcentratedInDegreeZero R A)).inv
-    ((ofAlgebraZeroIso R A).inv x)
-  left_inv := sorry
-  right_inv := sorry
-  map_add' := sorry
-  map_mul' := sorry
-  commutes' := sorry
-
-/-- The forward map of `homologyZeroEquiv` is the canonical module isomorphism. -/
-@[simp]
-theorem homologyZeroEquiv_apply (x : (ofAlgebra R A).homologyZero) :
-    homologyZeroEquiv R A x = (ofAlgebraZeroIso R A).hom
-      ((IsConcentratedInDegreeZero.homologyZeroIso
-        (A := ofAlgebra R A) (ofAlgebra_isConcentratedInDegreeZero R A)).hom x) := rfl
-
-/-- The inverse map of `homologyZeroEquiv` is the inverse canonical module isomorphism. -/
-@[simp]
-theorem homologyZeroEquiv_symm_apply (x : A) :
-    (homologyZeroEquiv R A).symm x =
-      (IsConcentratedInDegreeZero.homologyZeroIso
-        (A := ofAlgebra R A) (ofAlgebra_isConcentratedInDegreeZero R A)).inv
-        ((ofAlgebraZeroIso R A).inv x) := rfl
-
 end CochainDGAlgebra

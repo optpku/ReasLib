@@ -36,30 +36,6 @@ noncomputable def tensor_right_map {Q : Type*} [CommRing Q] [Algebra R Q]
     ((Algebra.TensorProduct.map (AlgHom.id T T) (IsScalarTower.toAlgHom R Q S)).comp
       (Algebra.TensorProduct.commRight R T Q).symm.toAlgHom)
 
-/-- Compute `tensor_right_map` on a pure tensor. -/
-@[simp]
-theorem tensor_right_map_tmul {Q : Type*} [CommRing Q] [Algebra R Q]
-    [Algebra Q S] [IsScalarTower R Q S] {T : Type w} [CommRing T] [Algebra R T]
-    (q : Q) (t : T) :
-    tensor_right_map (R := R) (S := S) (Q := Q) (T := T) (q ⊗ₜ[R] t) =
-      (algebraMap Q S q) ⊗ₜ[R] t := sorry
-
-/-- The algebra structure induced by `tensor_right_map` extends the original `Q`-algebra map. -/
-theorem tensor_right_map_q_tower {Q : Type*} [CommRing Q] [Algebra R Q]
-    [Algebra Q S] [IsScalarTower R Q S] {T : Type w} [CommRing T] [Algebra R T] :
-    (letI : Algebra (Q ⊗[R] T) (S ⊗[R] T) :=
-      (tensor_right_map (R := R) (S := S) (Q := Q) (T := T)).toAlgebra
-    (algebraMap (Q ⊗[R] T) (S ⊗[R] T)).comp (algebraMap Q (Q ⊗[R] T)) =
-      algebraMap Q (S ⊗[R] T)) := sorry
-
-/-- The algebra structure induced by `tensor_right_map` fixes the right tensor inclusion. -/
-theorem tensor_right_map_includeRight_comp {Q : Type*} [CommRing Q] [Algebra R Q]
-    [Algebra Q S] [IsScalarTower R Q S] {T : Type w} [CommRing T] [Algebra R T] :
-    (letI : Algebra (Q ⊗[R] T) (S ⊗[R] T) :=
-      (tensor_right_map (R := R) (S := S) (Q := Q) (T := T)).toAlgebra
-    (algebraMap (Q ⊗[R] T) (S ⊗[R] T)).comp Algebra.TensorProduct.includeRight.toRingHom =
-      Algebra.TensorProduct.includeRight.toRingHom) := sorry
-
 end
 
 end Algebra

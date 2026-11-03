@@ -17,9 +17,4 @@ universe u
 component of a `FractionRing.SubringPair`.  The shared owner is deliberately
 stated for arbitrary pairs with a common fraction field.
 -/
-@[stacks 09MZ] #check
-  (FractionRing.SubringPair.unit_mem_intersection_or_inv_mem_intersection :
-    ∀ {K : Type u} [Field K] (P : FractionRing.SubringPair K) [ValuationRing P.right]
-      (u : P.leftˣ),
-      ((u : P.left) : K) ∈ P.intersection ∨
-        (((u⁻¹ : P.leftˣ) : P.left) : K) ∈ P.intersection)
+

@@ -71,37 +71,6 @@ Source/core/bridge triage:
   closed-fiber module after restricting scalars from `S'` to `S`.
 -/
 
-/-- Lemma 10.128.9 (1): if `R → S → S'` are local ring homomorphisms, `R → S'` is essentially of
-finite presentation, `R → S` is essentially of finite type, `M` is a nonzero finitely presented
-`S'`-module, the canonical closed-fiber module
-`ClosedFiberModule = ((maximalIdeal R).Fiber S) ⊗[S] M`, equivalently `M / 𝔪_R M`, is flat over
-the canonical closed-fiber ring `ClosedFiber = (maximalIdeal R).Fiber S`, equivalently
-`S / 𝔪_R S`, and `M` is flat over `R`, then `R → S` is essentially of finite presentation. -/
-@[stacks 05UV "(1) middle map essentially finitely presented"]
-theorem middleRing_essFinitePresentation_of_essFiniteType_of_flat_closedFiber_and_flat_over_base
-    (hM : Nontrivial M) (hRS : Algebra.EssFiniteType R S)
-    (hRS' : Algebra.EssFinitePresentation R S')
-    (hflat_closedFiber : Module.Flat ClosedFiber ClosedFiberModule)
-    (hflat_R : Module.Flat R (RestrictScalars R S' M)) :
-    Algebra.EssFinitePresentation R S := sorry
-
-/-- Under the hypotheses of Lemma 10.128.9, the local homomorphism `R → S` is flat. -/
-@[stacks 05UV "(2) middle map flat"]
-theorem algebraMap_flat_of_essFiniteType_of_flat_closedFiber_and_flat_over_base
-    (hM : Nontrivial M) (hRS : Algebra.EssFiniteType R S)
-    (hRS' : Algebra.EssFinitePresentation R S')
-    (hflat_closedFiber : Module.Flat ClosedFiber ClosedFiberModule)
-    (hflat_R : Module.Flat R (RestrictScalars R S' M)) :
-    (algebraMap R S).Flat := sorry
-
-/-- Under the hypotheses of Lemma 10.128.9, the `S'`-module `M` is flat over `S`. -/
-@[stacks 05UV "(3) module flat over the middle ring"]
-theorem flat_over_middleRing_of_essFiniteType_of_flat_closedFiber_and_flat_over_base
-    (hRS : Algebra.EssFiniteType R S) (hRS' : Algebra.EssFinitePresentation R S')
-    (hflat_closedFiber : Module.Flat ClosedFiber ClosedFiberModule)
-    (hflat_R : Module.Flat R (RestrictScalars R S' M)) :
-    Module.Flat S (RestrictScalars S S' M) := sorry
-
 end
 
 #check @Algebra.EssFiniteType

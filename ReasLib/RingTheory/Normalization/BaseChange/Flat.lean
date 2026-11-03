@@ -32,38 +32,6 @@ section
 variable {R : Type u} {S : Type v}
 variable [CommRing R] [CommRing S] [Algebra R S] [Module.Flat R S]
 
-/-- The normalization of `R` maps canonically to the total quotient ring of a flat `R`-algebra
-`S`. -/
-noncomputable def toTotalQuotient :
-    Normalization.normalizationRing R →ₐ[R] Localization.totalQuotientRing S :=
-  (IsScalarTower.toAlgHom R (integralClosure R (Localization.totalQuotientRing S))
-      (Localization.totalQuotientRing S)).comp
-    ((Localization.totalQuotientAlgMap :
-        Localization.totalQuotientRing R →ₐ[R] Localization.totalQuotientRing S).mapIntegralClosure)
-
-/-- Compute the flat normalization map on an element of the source normalization. -/
-theorem toTotalQuotient_apply (x : Normalization.normalizationRing R) :
-    toTotalQuotient x =
-      (IsScalarTower.toAlgHom R (integralClosure R (Localization.totalQuotientRing S))
-        (Localization.totalQuotientRing S))
-        (((Localization.totalQuotientAlgMap :
-          Localization.totalQuotientRing R →ₐ[R] Localization.totalQuotientRing S).mapIntegralClosure) x) := sorry
-
-/-- The canonical tensor/base-change map from `normalizationRing R ⊗[R] S` to the total quotient
-ring of `S`. -/
-noncomputable def tensorToTotalQuotient :
-    Normalization.normalizationRing R ⊗[R] S →ₐ[R] Localization.totalQuotientRing S :=
-  Algebra.TensorProduct.productMap
-    (toTotalQuotient :
-      Normalization.normalizationRing R →ₐ[R] Localization.totalQuotientRing S)
-    (IsScalarTower.toAlgHom R S (Localization.totalQuotientRing S))
-
-/-- Compute the tensor normalization map on a pure tensor. -/
-theorem tensorToTotalQuotient_tmul
-    (x : Normalization.normalizationRing R) (s : S) :
-    tensorToTotalQuotient (TensorProduct.tmul R x s) =
-      toTotalQuotient x * algebraMap S (Localization.totalQuotientRing S) s := sorry
-
 end
 
 end Normalization.BaseChange

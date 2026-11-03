@@ -34,11 +34,5 @@ strongly cartesian over their image under `p`. -/
 abbrev property (p : S ⥤ C) : MorphismProperty S :=
   fun {_ _} φ ↦ p.IsStronglyCartesian (p.map φ) φ
 
-/-- Strongly cartesian morphisms over their images contain identities
-and are closed under composition. -/
-@[stacks 02XL "strongly cartesian morphisms form a multiplicative property"]
-instance propertyIsMultiplicative (p : S ⥤ C) :
-    (property p).IsMultiplicative := sorry
-
 end Functor.IsStronglyCartesian
 end CategoryTheory

@@ -27,25 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- In a triangle of algebraic spaces, if the source is locally of finite presentation and
-flat over the base, the intermediate space is locally of finite type over the base, and
-every source fibre is flat over the corresponding intermediate fibre, then the morphism
-from the source to the intermediate space is flat. -/
-theorem Flat.of_fiberFlatOver {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-    (f : X ⟶ Y) (h : Y ⟶ Z) [LocallyOfFinitePresentation (f ≫ h)]
-    [Flat (f ≫ h)] [LocallyOfFiniteType h]
-    (h_fiber : ∀ z : Points Z, fiberFlatOver f h z) : Flat f :=
-  sorry
-
-/-- In a triangle of algebraic spaces, if the source is locally of finite presentation and
-flat over the base, the intermediate space is locally of finite type over the base, every
-source fibre is flat over the corresponding intermediate fibre, and the morphism from the
-source to the intermediate space is surjective, then the intermediate space is flat over
-the base. -/
-theorem Flat.base_of_fiberFlatOver_of_surjective {S : Scheme.{u}}
-    {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (h : Y ⟶ Z)
-    [LocallyOfFinitePresentation (f ≫ h)] [Flat (f ≫ h)] [LocallyOfFiniteType h]
-    [Surjective f] (h_fiber : ∀ z : Points Z, fiberFlatOver f h z) : Flat h :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

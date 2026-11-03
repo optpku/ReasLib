@@ -30,31 +30,4 @@ universe u
 variable (R : Type u) [Ring R]
 
 /- Lemma 15.75.4 (066R), in the three source-facing two-out-of-three forms. -/
-@[stacks 066R "third vertex"]
-#check
-  (DerivedCategory.IsPerfect.obj₃ :
-    (T : Triangle (DerivedCategory (ModuleCat R))) →
-      T ∈ distTriang (DerivedCategory (ModuleCat R)) →
-      T.obj₁.IsPerfect → T.obj₂.IsPerfect →
-      T.obj₃.IsPerfect)
 
-@[stacks 066R "second vertex"]
-#check
-  (DerivedCategory.IsPerfect.obj₂ :
-    (T : Triangle (DerivedCategory (ModuleCat R))) →
-      T ∈ distTriang (DerivedCategory (ModuleCat R)) →
-      T.obj₁.IsPerfect → T.obj₃.IsPerfect →
-      T.obj₂.IsPerfect)
-
-@[stacks 066R "first vertex"]
-#check
-  (DerivedCategory.IsPerfect.obj₁ :
-    (T : Triangle (DerivedCategory (ModuleCat R))) →
-      T ∈ distTriang (DerivedCategory (ModuleCat R)) →
-      T.obj₂.IsPerfect → T.obj₃.IsPerfect →
-      T.obj₁.IsPerfect)
-
-#check @DerivedCategory.IsPerfect.isTriangulated
-#check @DerivedCategory.IsPerfect.shift
-#check @CochainComplex.IsBoundedFiniteProjective.shift
-#check @CochainComplex.IsBoundedFiniteProjective.mappingCone

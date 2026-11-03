@@ -39,27 +39,4 @@ abbrev addSingleton {X U' : C}
       | .inl i => (𝒰.obj i).hom
       | .inr _ => f)
 
-/-- Unfolding `addSingleton` gives the disjoint union of the original family and the supplied
-single arrow. -/
-@[simp] theorem addSingleton_def {X U' : C}
-    (𝒰 : FormalCoproduct (Over X)) (f : U' ⟶ X) :
-    𝒰.addSingleton f =
-      ofArrows
-        (fun s : Sum 𝒰.index Unit ↦
-          match s with
-          | .inl i => (𝒰.obj i).left
-          | .inr _ => U')
-        (fun s : Sum 𝒰.index Unit ↦
-          match s with
-          | .inl i => (𝒰.obj i).hom
-          | .inr _ => f) := sorry
-
-/-- The sources of an adjoined family lie in `B` exactly when the original sources do and the
-adjoined source lies in `B`. -/
-@[simp, stacks 0DAV "single-arrow source membership"]
-theorem addSingleton_objectsIn_iff
-    {X U' : C} (𝒰 : FormalCoproduct (Over X)) (f : U' ⟶ X) (B : Set C) :
-    Over.objectsIn (𝒰.addSingleton f) B ↔
-      Over.objectsIn 𝒰 B ∧ U' ∈ B := sorry
-
 end CategoryTheory.Limits.FormalCoproduct

@@ -26,37 +26,7 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Over
 
-/-- The plus construction preserves directed affine limits of a set-valued
-presheaf on schemes over a fixed base scheme. -/
-theorem plusObj_preservesDirectedAffineLimits {S : Scheme.{u}}
-    (F : (Over S)ᵒᵖ ⥤ Type (u + 1))
-    (hF : PreservesDirectedAffineLimits S F) :
-    PreservesDirectedAffineLimits S ((Scheme.fppfTopology.over S).plusObj F) :=
-  sorry
-
-/-- Fppf sheafification preserves directed affine limits of a set-valued
-presheaf on schemes over a fixed base scheme. -/
-theorem sheafify_preservesDirectedAffineLimits {S : Scheme.{u}}
-    (F : (Over S)ᵒᵖ ⥤ Type (u + 1))
-    (hF : PreservesDirectedAffineLimits S F) :
-    PreservesDirectedAffineLimits S ((Scheme.fppfTopology.over S).sheafify F) :=
-  sorry
-
 namespace IsLimitPreserving
-
-/-- The plus construction preserves limit-preserving natural transformations
-of set-valued functors on the big fppf site over a scheme. -/
-theorem plusMap {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type (u + 1)} {a : F ⟶ G}
-    (ha : IsLimitPreserving a) :
-    IsLimitPreserving ((Scheme.fppfTopology.over S).plusMap a) :=
-  sorry
-
-/-- Fppf sheafification preserves limit-preserving natural transformations of
-set-valued functors on the big fppf site over a scheme. -/
-theorem sheafifyMap {S : Scheme.{u}} {F G : (Over S)ᵒᵖ ⥤ Type (u + 1)} {a : F ⟶ G}
-    (ha : IsLimitPreserving a) :
-    IsLimitPreserving ((Scheme.fppfTopology.over S).sheafifyMap a) :=
-  sorry
 
 end IsLimitPreserving
 

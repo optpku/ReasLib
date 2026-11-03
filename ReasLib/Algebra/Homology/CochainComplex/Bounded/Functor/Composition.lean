@@ -44,77 +44,13 @@ def compIso (e : F ⋙ G ≅ H) :
     (Functor.isoWhiskerLeft (CochainComplex.Plus.ι C)
       (Functor.mapHomologicalComplexCompIso e (up ℤ)))
 
-/-- The underlying forward component of the bounded-below composition comparison is the
-ambient termwise comparison. -/
-@[simp]
-theorem compIso_hom_app_hom (e : F ⋙ G ≅ H) (K : CochainComplex.Plus C) :
-    ((compIso e).hom.app K).hom =
-      (Functor.mapHomologicalComplexCompIso e (up ℤ)).hom.app K.obj := sorry
-
-/-- The underlying inverse component of the bounded-below composition comparison is the
-ambient termwise comparison. -/
-@[simp]
-theorem compIso_inv_app_hom (e : F ⋙ G ≅ H) (K : CochainComplex.Plus C) :
-    ((compIso e).inv.app K).hom =
-      (Functor.mapHomologicalComplexCompIso e (up ℤ)).inv.app K.obj := sorry
-
 end Plus
 
 namespace Minus
 
-/-- Composition comparison for bounded-above cochain functors. -/
-def compIso (e : F ⋙ G ≅ H) :
-    map F ⋙ map G ≅ map H :=
-  (ObjectProperty.FullSubcategory.restrict.compIso
-      (F.mapHomologicalComplex (up ℤ)) (G.mapHomologicalComplex (up ℤ))
-      (mapsTo F) (mapsTo G)).symm ≪≫
-    ObjectProperty.FullSubcategory.restrict.natIso
-      (ObjectProperty.FullSubcategory.restrict.mapsToComp
-        (mapsTo F) (mapsTo G))
-      (mapsTo H) (Functor.mapHomologicalComplexCompIso e (up ℤ))
-
-/-- The underlying forward component of the bounded-above composition comparison is the
-ambient termwise comparison. -/
-@[simp]
-theorem compIso_hom_app_hom (e : F ⋙ G ≅ H) (K : CochainComplex.Minus C) :
-    ((compIso e).hom.app K).hom =
-      (Functor.mapHomologicalComplexCompIso e (up ℤ)).hom.app K.obj := sorry
-
-/-- The underlying inverse component of the bounded-above composition comparison is the
-ambient termwise comparison. -/
-@[simp]
-theorem compIso_inv_app_hom (e : F ⋙ G ≅ H) (K : CochainComplex.Minus C) :
-    ((compIso e).inv.app K).hom =
-      (Functor.mapHomologicalComplexCompIso e (up ℤ)).inv.app K.obj := sorry
-
 end Minus
 
 namespace Bounded
-
-/-- Composition comparison for bounded cochain functors. -/
-def compIso (e : F ⋙ G ≅ H) :
-    map F ⋙ map G ≅ map H :=
-  (ObjectProperty.FullSubcategory.restrict.compIso
-      (F.mapHomologicalComplex (up ℤ)) (G.mapHomologicalComplex (up ℤ))
-      (mapsTo F) (mapsTo G)).symm ≪≫
-    ObjectProperty.FullSubcategory.restrict.natIso
-      (ObjectProperty.FullSubcategory.restrict.mapsToComp
-        (mapsTo F) (mapsTo G))
-      (mapsTo H) (Functor.mapHomologicalComplexCompIso e (up ℤ))
-
-/-- The underlying forward component of the bounded composition comparison is the ambient
-termwise comparison. -/
-@[simp]
-theorem compIso_hom_app_hom (e : F ⋙ G ≅ H) (K : CochainComplex.Bounded C) :
-    ((compIso e).hom.app K).hom =
-      (Functor.mapHomologicalComplexCompIso e (up ℤ)).hom.app K.obj := sorry
-
-/-- The underlying inverse component of the bounded composition comparison is the ambient
-termwise comparison. -/
-@[simp]
-theorem compIso_inv_app_hom (e : F ⋙ G ≅ H) (K : CochainComplex.Bounded C) :
-    ((compIso e).inv.app K).hom =
-      (Functor.mapHomologicalComplexCompIso e (up ℤ)).inv.app K.obj := sorry
 
 end Bounded
 

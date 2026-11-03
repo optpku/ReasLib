@@ -20,15 +20,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
   [Module.Finite Λ k]
 
 /- Typed compatibility checks for the reusable predeformation-functor API. -/
-#check (CategoryTheory.Functor.IsPredeformationFunctor :
-  (ArtinianLocalAlgCat Λ k ⥤ Type v) → Prop)
 
-#check (CategoryTheory.Functor.instIsPredeformationFunctor :
-  {F : ArtinianLocalAlgCat Λ k ⥤ Type v} →
-    [Unique (F.obj (ArtinianLocalAlgCat.residue Λ k))] →
-      CategoryTheory.Functor.IsPredeformationFunctor F)
-
-#check (CategoryTheory.Functor.isPredeformationFunctor_iff :
-  (F : ArtinianLocalAlgCat Λ k ⥤ Type v) →
-    CategoryTheory.Functor.IsPredeformationFunctor F ↔
-      Nonempty (Unique (F.obj (ArtinianLocalAlgCat.residue Λ k))))

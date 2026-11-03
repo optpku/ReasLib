@@ -25,8 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.ChowLemmaQcqsModification
 
-/-- The morphism from a qcqs Chow modification to the original scheme is H-projective. -/
-theorem hProjective {X S : Scheme.{u}} {f : X ⟶ S} (M : ChowLemmaQcqsModification f) :
-    HProjective M.π := sorry
-
 end AlgebraicGeometry.ChowLemmaQcqsModification

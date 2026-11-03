@@ -38,13 +38,4 @@ variable [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
 variable [HasSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
-/-- For modules on a ringed site, the canonical map from the sequential
-colimit of an upper-truncation resolution to its target is a
-quasi-isomorphism. -/
-theorem fromColimit_quasiIso_of_ringedSite
-    {P : ObjectProperty (SheafOfModules.RingedSite.ringedSiteModuleCategory J 𝒪)}
-    {K : CochainComplex
-      (SheafOfModules.RingedSite.ringedSiteModuleCategory J 𝒪) ℤ}
-    (S : UpperTruncation.Resolution P K) : QuasiIso S.fromColimit := sorry
-
 end CochainComplex.UpperTruncation.Resolution

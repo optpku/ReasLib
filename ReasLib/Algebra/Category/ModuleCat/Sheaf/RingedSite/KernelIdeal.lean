@@ -83,21 +83,7 @@ noncomputable def additiveLift (π : A ⟶ O₂)
     G ⟶ (SheafOfModules.toSheaf (ringSheaf J A)).obj (sheaf π) :=
   kernel.lift _ g hg ≫ (underlyingKernelIso π).inv
 
-/-- The additive lift followed by the underlying kernel-ideal inclusion is the original map. -/
-@[reassoc, stacks 01UP "additive kernel lift specification",
-  stacks 04BP "additive kernel lift specification"]
-theorem additiveLift_comp_ι (π : A ⟶ O₂)
-    {G : Sheaf J AddCommGrpCat.{w}}
-    (g : G ⟶
-      (SheafOfModules.toSheaf (ringSheaf J A)).obj (unitModule J A))
-    (hg : g ≫ (SheafOfModules.toSheaf (ringSheaf J A)).map (map π) = 0) :
-    additiveLift π g hg ≫
-        (SheafOfModules.toSheaf (ringSheaf J A)).map (ι π) = g := sorry
-
 end Underlying
-
-/-- The inclusion of the kernel ideal followed by `map π` is zero. -/
-theorem ι_comp_map (π : A ⟶ O₂) : ι π ≫ map π = 0 := sorry
 
 /-- The ordinary ideal of sections annihilated by `π` on an object of the site. -/
 abbrev sectionIdeal (π : A ⟶ O₂) (U : Cᵒᵖ) : Ideal (A.obj.obj U) :=
@@ -119,36 +105,6 @@ noncomputable def sectionsIso (π : A ⟶ O₂) (U : Cᵒᵖ) :
 /-- The value of the kernel-ideal inclusion on a section over `U`. -/
 abbrev ιApp (π : A ⟶ O₂) (U : Cᵒᵖ) (x : (sheaf π).val.obj U) : A.obj.obj U :=
   (ι π).val.app U x
-
-/-- The forward kernel-sections equivalence has underlying map the kernel-ideal inclusion. -/
-@[simp]
-theorem sectionsIso_hom_coe (π : A ⟶ O₂) (U : Cᵒᵖ)
-    (x : (sheaf π).val.obj U) :
-    ((sectionsIso π U).hom x : A.obj.obj U) = ιApp π U x := sorry
-
-/-- A local section of `A` belongs to the ordinary kernel ideal exactly when it comes from the
-categorical kernel ideal. -/
-theorem mem_sectionIdeal_iff (π : A ⟶ O₂) (U : Cᵒᵖ) (x : A.obj.obj U) :
-    x ∈ sectionIdeal π U ↔ ∃ y : (sheaf π).val.obj U, ιApp π U y = x := sorry
-
-/-- The section ideal of the categorical kernel subobject is the ordinary ring-homomorphism
-kernel on every object of the site. -/
-@[simp, stacks 04BP "sectionwise kernel ideal"]
-theorem sections_eq_sectionIdeal (π : A ⟶ O₂) (U : Cᵒᵖ) :
-    IdealSheaf.sections (subobject π) U = sectionIdeal π U := sorry
-
-/-- Every section of the categorical kernel maps into the ordinary sectionwise kernel ideal. -/
-theorem ιApp_mem_sectionIdeal (π : A ⟶ O₂) (U : Cᵒᵖ)
-    (x : (sheaf π).val.obj U) : ιApp π U x ∈ sectionIdeal π U := sorry
-
-/-- The sectionwise kernel-ideal inclusion is injective. -/
-theorem ιApp_injective (π : A ⟶ O₂) (U : Cᵒᵖ) :
-    Function.Injective (ιApp π U) := sorry
-
-/-- A section in `RingHom.ker (π.app U)` has a unique preimage in the categorical kernel ideal. -/
-theorem existsUnique_ιApp (π : A ⟶ O₂) (U : Cᵒᵖ) (x : A.obj.obj U)
-    (hx : x ∈ sectionIdeal π U) :
-    ∃! y : (sheaf π).val.obj U, ιApp π U y = x := sorry
 
 end KernelIdeal
 

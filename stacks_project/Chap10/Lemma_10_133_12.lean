@@ -31,4 +31,3 @@ chapter file.
 @[stacks 0G36 "localization of differential operators"]
 #check @LinearMap.IsDifferentialOperatorOfOrder.Localization.IsExtension
 
-#check @LinearMap.IsDifferentialOperatorOfOrder.Localization.existsUnique_extension

@@ -29,16 +29,6 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 
 namespace DegreewiseSplit.Cochain
 
-/-- The cohomology boundary of the triangle associated to a degreewise splitting is the
-canonical boundary of the short exact sequence. -/
-@[stacks 011K]
-theorem boundary_eq_δ
-    {S : ShortComplex (CochainComplex C ℤ)} (hS : S.ShortExact)
-    (σ : ∀ n : ℤ, (S.degreewise n).Splitting) (i : ℤ) :
-    CochainComplex.homologyδOfTriangle
-        (CochainComplex.triangleOfDegreewiseSplit S σ) i (i + 1) rfl =
-      hS.δ i (i + 1) rfl := sorry
-
 end DegreewiseSplit.Cochain
 
 end

@@ -44,14 +44,6 @@ class CohenMacaulay (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing 
     (M : Type v) [AddCommGroup M] [Module R M] : Prop extends Module.Finite R M where
   supportDim_eq_moduleDepth : supportDim R M = .some (moduleDepth R M)
 
-/-- A module is Cohen-Macaulay exactly when it is finite and its support dimension equals its
-depth. -/
-theorem cohenMacaulay_iff :
-    CohenMacaulay R M ↔ Module.Finite R M ∧ supportDim R M = .some (moduleDepth R M) := sorry
-
-/-- Every field is Cohen-Macaulay as a module over itself. -/
-instance CohenMacaulay.selfOfField (K : Type u) [Field K] : CohenMacaulay K K := sorry
-
 end Module
 
 end
@@ -72,19 +64,6 @@ class LocallyCohenMacaulay (R : Type u) [CommRing R] [IsNoetherianRing R]
     ∀ p : PrimeSpectrum R,
       Module.CohenMacaulay (Localization.AtPrime p.asIdeal)
         (LocalizedModule.AtPrime p.asIdeal M)
-
-/-- A module is locally Cohen-Macaulay exactly when it is finite and every prime localization is
-Cohen-Macaulay. -/
-theorem locallyCohenMacaulay_iff :
-    LocallyCohenMacaulay R M ↔
-      Module.Finite R M ∧
-        ∀ p : PrimeSpectrum R,
-          Module.CohenMacaulay (Localization.AtPrime p.asIdeal)
-            (LocalizedModule.AtPrime p.asIdeal M) := sorry
-
-/-- Every field is locally Cohen-Macaulay as a module over itself. -/
-instance LocallyCohenMacaulay.selfOfField (K : Type u) [Field K] :
-    LocallyCohenMacaulay K K := sorry
 
 end Module
 

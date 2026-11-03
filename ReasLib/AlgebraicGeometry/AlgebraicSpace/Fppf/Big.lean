@@ -54,16 +54,6 @@ instance map_op_hasPointwiseRightKanExtension (f : Y ⟶ X)
   change HasLimit (StructuredArrow.proj U (Over.map f).op ⋙ P)
   infer_instance
 
-/-- Lower shriek on big fppf sheaves preserves pullbacks. -/
-instance lowerShriek_preservesPullbacks (f : Y ⟶ X) :
-    PreservesLimitsOfShape WalkingCospan (CategoryTheory.Over.Site.lowerShriek.{u + 1, u + 1, u + 1}
-      (fppfTopology S) f) := sorry
-
-/-- Lower shriek on big fppf sheaves preserves equalizers. -/
-instance lowerShriek_preservesEqualizers (f : Y ⟶ X) :
-    PreservesLimitsOfShape WalkingParallelPair (CategoryTheory.Over.Site.lowerShriek.{u + 1, u + 1, u + 1}
-      (fppfTopology S) f) := sorry
-
 end Big
 end Fppf
 end AlgebraicSpace

@@ -42,30 +42,11 @@ the opposite category. -/
 
 /- The generic product-total projections to a zeroth row or zeroth column require precisely the
 corresponding incoming-differential condition. -/
-#check (HomologicalComplex₂.ProductTotal.ZeroRow.FromTotal.map fRow hfRow :
-  HomologicalComplex₂.ProductTotal.complex A ⟶ K)
-#check (HomologicalComplex₂.ProductTotal.ZeroColumn.FromTotal.map fColumn hfColumn :
-  HomologicalComplex₂.ProductTotal.complex A ⟶ K)
-#check (HomologicalComplex₂.ProductTotal.ZeroRow.FromTotal.map_op fRow hfRow :
-  (HomologicalComplex₂.ProductTotal.ZeroRow.FromTotal.map fRow hfRow).op =
-    (CochainComplex.opEquivalence C).unitIso.hom.app (Opposite.op K) ≫
-      (CochainComplex.opEquivalence C).inverse.map
-        (HomologicalComplex₂.ProductTotal.ZeroRow.FromTotal.op fRow hfRow))
-#check (HomologicalComplex₂.ProductTotal.ZeroColumn.FromTotal.map_op fColumn hfColumn :
-  (HomologicalComplex₂.ProductTotal.ZeroColumn.FromTotal.map fColumn hfColumn).op =
-    (CochainComplex.opEquivalence C).unitIso.hom.app (Opposite.op K) ≫
-      (CochainComplex.opEquivalence C).inverse.map
-        (HomologicalComplex₂.ProductTotal.ZeroColumn.FromTotal.op fColumn hfColumn))
 
 /- The augmentation specialization keeps `A.d 1 0 ≫ augmentation = 0` explicit. -/
 variable {M : CochainComplex C ℤ}
 variable (R : ChainComplex (CochainComplex C ℤ) ℕ)
 variable (augmentation : R.X 0 ⟶ M) (hAugmentation : R.d 1 0 ≫ augmentation = 0)
-
-#check (HomologicalComplex₂.AugmentedResolution.FromProductTotal.map
-  R augmentation hAugmentation :
-  HomologicalComplex₂.ProductTotal.complex
-    (HomologicalComplex₂.AugmentedResolution.bicomplex R) ⟶ M)
 
 section
 
@@ -79,9 +60,5 @@ variable
 
 /- Lemma 12.26.4 [0E1R]: an exact augmented resolution of complexes of abelian groups maps
 quasi-isomorphically from its product total to the augmentation target. -/
-@[stacks 0E1R]
-#check (HomologicalComplex₂.AugmentedResolution.FromProductTotal.quasiIso_of_exact
-  B ε hε hExactZero hExact :
-  QuasiIso (HomologicalComplex₂.AugmentedResolution.FromProductTotal.map B ε hε))
 
 end

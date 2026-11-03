@@ -17,10 +17,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.AtWorstNodal
 
-/-- The étale-local lift of at-worst-nodality of relative dimension one is stable
-under arbitrary base change of morphisms of algebraic spaces. -/
-instance instIsStableUnderBaseChange {S : Scheme.{u}} :
-    (etaleLocal (@AlgebraicGeometry.AtWorstNodal : MorphismProperty Scheme.{u}) :
-      MorphismProperty (AlgebraicSpace S)).IsStableUnderBaseChange := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.AtWorstNodal

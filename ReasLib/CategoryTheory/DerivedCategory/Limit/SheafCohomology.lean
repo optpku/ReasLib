@@ -39,9 +39,6 @@ namespace CategoryTheory.DerivedLimit.NaturalNumbersSite
 
 namespace GlobalSections
 
-#synth IsGrothendieckAbelian (SequentialInverseSystem AddCommGrpCat)
-#synth EnoughInjectives (SequentialInverseSystem AddCommGrpCat)
-#synth HasInjectiveResolutions (SequentialInverseSystem AddCommGrpCat)
 #synth IsGrothendieckAbelian (Sheaf (⊥ : GrothendieckTopology ℕ) AddCommGrpCat)
 #synth HasExt (Sheaf (⊥ : GrothendieckTopology ℕ) AddCommGrpCat)
 
@@ -62,24 +59,6 @@ noncomputable def isoLimit :
 end GlobalSections
 
 namespace Comparison
-
-/-- Remark 15.87.8 (2) (091A): the right-derived inverse-limit functor on sequential abelian
-groups agrees with the sheaf cohomology functor of the associated sheaf on the chaotic site of
-`ℕ`. -/
-@[stacks 091A]
-theorem rightDerived_iso_cohomology (p : ℕ) :
-    IsIsomorphic
-      (DerivedLimit.rightDerived (A := AddCommGrpCat) p)
-      ((sheafBotEquivalence AddCommGrpCat).inverse ⋙
-        Sheaf.functorH (⊥ : GrothendieckTopology ℕ) p) := sorry
-
-/-- Objectwise form of the derived-limit/cohomology comparison. -/
-theorem rightDerived_obj_iso_cohomology
-    (A : SequentialInverseSystem AddCommGrpCat) (p : ℕ) :
-    IsIsomorphic
-      ((DerivedLimit.rightDerived (A := AddCommGrpCat) p).obj A)
-      ((Sheaf.functorH (⊥ : GrothendieckTopology ℕ) p).obj
-        ((sheafBotEquivalence AddCommGrpCat).inverse.obj A)) := sorry
 
 end Comparison
 

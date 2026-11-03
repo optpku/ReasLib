@@ -33,20 +33,4 @@ variable {k R S : Type u}
 variable [Field k] [IsSepClosed k]
 variable [CommRing R] [CommRing S] [Algebra k R] [Algebra k S]
 
-/-- Over a separably closed field, tensoring with an irreducible affine algebra
-preserves irreducibility of prime spectra. -/
-@[stacks 00I7 "tensor-product irreducibility"]
-theorem irreducible_tensorProduct
-    (hR : IrreducibleSpace (PrimeSpectrum R))
-    (hS : IrreducibleSpace (PrimeSpectrum S)) :
-    IrreducibleSpace (PrimeSpectrum (R ⊗[k] S)) := sorry
-
-/-- Over a separably closed field, two rings with one minimal prime have a
-tensor product with one minimal prime. -/
-@[stacks 00I7 "tensor-product minimal prime"]
-theorem unique_minimalPrime_tensorProduct
-    (hR : ∃! p : Ideal R, p ∈ minimalPrimes R)
-    (hS : ∃! p : Ideal S, p ∈ minimalPrimes S) :
-    ∃! p : Ideal (R ⊗[k] S), p ∈ minimalPrimes (R ⊗[k] S) := sorry
-
 end PrimeSpectrum

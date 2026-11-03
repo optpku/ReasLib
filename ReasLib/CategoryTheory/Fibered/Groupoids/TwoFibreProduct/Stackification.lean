@@ -41,45 +41,6 @@ variable
 
 namespace map
 
-/-- A componentwise local equivalence induces a stackification of groupoid-fibred
-two-fibre products when the two target ends are stacks and their common target is a prestack.
-The prestack hypothesis is the exact descent condition needed for two-fibre-product closure. -/
-@[stacks 04Y2 "groupoid two-fibre-product stackification from local equivalences"]
-theorem isStackification_of_isLocalEquivalence
-    (ψ : CospanTransform F₁ G₁ F₂ G₂)
-    (hleft : FiberedCategoryOver.Groupoids.Hom.IsLocalEquivalence J ψ.left)
-    (hright : FiberedCategoryOver.Groupoids.Hom.IsLocalEquivalence J ψ.right)
-    (hbase : FiberedCategoryOver.Groupoids.Hom.IsLocalEquivalence J ψ.base)
-    [IsStack.OnSite J X₂.p] [IsStack.OnSite J Y₂.p]
-    [IsPrestack.OnSite J S₂.p] :
-    FiberedCategoryOver.Groupoids.Hom.IsStackification J
-      (CategoryTheory.TwoFibreProduct.map ψ) := sorry
-
-/-- A componentwise stackification cospan map of groupoid-fibred categories is a
-stackification.  Its target stack condition is supplied by two-fibre-product closure. -/
-@[stacks 04Y2 "two-fibre-products preserve stackifications"]
-theorem isStackification
-    (ψ : CospanTransform F₁ G₁ F₂ G₂)
-    (hleft : FiberedCategoryOver.Groupoids.Hom.IsStackification J ψ.left)
-    (hright : FiberedCategoryOver.Groupoids.Hom.IsStackification J ψ.right)
-    (hbase : FiberedCategoryOver.Groupoids.Hom.IsStackification J ψ.base) :
-    FiberedCategoryOver.Groupoids.Hom.IsStackification J
-      (CategoryTheory.TwoFibreProduct.map ψ) := sorry
-
-/-- Given stackifications of the three groupoid-fibred objects in a cospan, compatible target
-legs exist and their componentwise two-fibre-product map is a stackification. -/
-@[stacks 04Y2 "source-faithful groupoid existence form"]
-theorem exists_of_stackifications
-    (iX : X₁ ⟶ X₂) (iY : Y₁ ⟶ Y₂) (iS : S₁ ⟶ S₂)
-    (hX : FiberedCategoryOver.Groupoids.Hom.IsStackification J iX)
-    (hY : FiberedCategoryOver.Groupoids.Hom.IsStackification J iY)
-    (hS : FiberedCategoryOver.Groupoids.Hom.IsStackification J iS) :
-    ∃ F₂ : X₂ ⟶ S₂, ∃ G₂ : Y₂ ⟶ S₂,
-      ∃ ψ : CospanTransform F₁ G₁ F₂ G₂,
-        ψ.left = iX ∧ ψ.right = iY ∧ ψ.base = iS ∧
-          FiberedCategoryOver.Groupoids.Hom.IsStackification J
-            (CategoryTheory.TwoFibreProduct.map ψ) := sorry
-
 end map
 
 end FiberedCategoryOver.Groupoids.TwoFibreProduct

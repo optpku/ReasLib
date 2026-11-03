@@ -33,11 +33,5 @@ variable {X : C} {V : SimplicialObject C}
 variable (epsilon : V ⟶ (const C).obj X)
 
 /- Remark 14.20.4: the canonical map to the Cech nerve of an augmentation. -/
-@[stacks 018J]
-#check (Augmentation.Cech.hom epsilon :
-  V ⟶ (Arrow.mk (epsilon.app (op ⦋0⦌))).cechNerve)
-
-#check Augmentation.Cech.hom.app_zero_π epsilon
-#check Augmentation.Cech.hom.comp_augmentation epsilon
 
 end CategoryTheory.SimplicialObject

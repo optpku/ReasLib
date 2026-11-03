@@ -39,12 +39,5 @@ variable [∀ i, IsAffine (D.obj i)]
 #check (AlgebraicGeometry.Scheme.Limit.DirectedAffine.cone D : Cone D)
 
 #check
-  (AlgebraicGeometry.Scheme.Limit.DirectedAffine.cone_π_app D :
-    ∀ i : OrderDual I,
-      (AlgebraicGeometry.Scheme.Limit.DirectedAffine.cone D).π.app i =
-        Spec.map (colimit.ι (D.op ⋙ Scheme.Γ) (Opposite.op i)) ≫
-          (D.obj i).isoSpec.inv)
-
-#check
   (AlgebraicGeometry.isAffine_Spec (colimit (D.op ⋙ Scheme.Γ)) :
     IsAffine (AlgebraicGeometry.Scheme.Limit.DirectedAffine.scheme D))

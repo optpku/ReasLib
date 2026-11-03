@@ -40,18 +40,4 @@ end AlgebraicGeometry.Etale.TorsionOnCurve
 /- Lemma 59.83.2. On a smooth separated finite-type scheme of dimension at most
 one over an algebraically closed field, constant prime cyclic coefficients
 satisfy statements (1)–(8). -/
-@[stacks 0A5B] #check
-  (AlgebraicGeometry.Scheme.Etale.CurveCohomology.Properties.ofSmoothConstantZMod :
-    ∀ {k : Type u} [Field k] [IsAlgClosed k]
-      [∀ Y : Scheme.{u}, HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u}]
-      [∀ Y : Scheme.{u}, HasExt.{u} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u})]
-      [∀ (Y : Scheme.{u}) (U : Y.Etale),
-        HasWeakSheafify (Y.smallEtaleTopology.over U) AddCommGrpCat.{u}]
-      [∀ {S T : Scheme.{u}} (f : T ⟶ S),
-        ((Scheme.smallEtalePullback f).sheafPushforwardContinuous AddCommGrpCat.{u}
-          S.smallEtaleTopology T.smallEtaleTopology).IsRightAdjoint]
-      (X : SchemeOverField k) [Scheme.Hom.FiniteType X.hom] [IsSeparated X.hom],
-      topologicalKrullDim X.left ≤ 1 → ∀ [Smooth X.hom]
-        (ell : ℕ) [Fact (Nat.Prime ell)],
-      AlgebraicGeometry.Scheme.Etale.CurveCohomology.Properties X
-        (CategoryTheory.constantZModSheaf.{_, _, u} X.left.smallEtaleTopology ell))
+

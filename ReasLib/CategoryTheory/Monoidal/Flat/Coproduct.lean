@@ -35,10 +35,4 @@ class Coproducts (C : Type u) [Category.{v} C] [MonoidalCategory C] : Prop where
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
-/-- A small coproduct of flat objects is flat whenever flat objects in `C` have coproduct
-closure. -/
-theorem coproduct [Coproducts C] {I : Type} (F : I → C) [HasCoproduct F]
-    (hF : ∀ i, MonoidalCategory.IsFlat (F i)) :
-    MonoidalCategory.IsFlat (∐ F) := sorry
-
 end CategoryTheory.MonoidalCategory.IsFlat

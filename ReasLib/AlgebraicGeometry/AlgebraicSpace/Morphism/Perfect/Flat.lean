@@ -25,10 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A morphism of algebraic spaces is flat and perfect if and only if it is
-flat and locally of finite presentation. -/
-theorem flat_and_perfect_iff_flat_and_locallyOfFinitePresentation
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    (Flat f ∧ Perfect f) ↔ (Flat f ∧ LocallyOfFinitePresentation f) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace

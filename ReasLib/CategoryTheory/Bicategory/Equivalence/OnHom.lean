@@ -67,42 +67,11 @@ def toEquivalence (h : OnHom f) : x ≌ y where
   counit := h.counit
   left_triangle := h.left_triangle
 
-/-- The forward morphism of the assembled equivalence is the fixed morphism. -/
-@[simp]
-theorem toEquivalence.hom (h : OnHom f) :
-    h.toEquivalence.hom = f := sorry
-
-/-- The inverse morphism of the assembled equivalence is the chosen inverse. -/
-@[simp]
-theorem toEquivalence.inv (h : OnHom f) :
-    h.toEquivalence.inv = h.inv := sorry
-
-/-- The unit of the assembled equivalence is the chosen unit. -/
-@[simp]
-theorem toEquivalence.unit (h : OnHom f) :
-    h.toEquivalence.unit = h.unit := sorry
-
-/-- The counit of the assembled equivalence is the chosen counit. -/
-@[simp]
-theorem toEquivalence.counit (h : OnHom f) :
-    h.toEquivalence.counit = h.counit := sorry
-
 /-- Forget invertibility while retaining the chosen right adjoint of the fixed
 forward morphism. -/
 @[stacks 0040 "right adjoint carried by fixed-morphism equivalence data"]
 def toRightAdjoint (h : OnHom f) : Bicategory.RightAdjoint f :=
   ⟨h.inv, h.toEquivalence.toAdjunction⟩
-
-/-- The right adjoint retained by `toRightAdjoint` is the chosen inverse. -/
-@[simp]
-theorem toRightAdjoint.right (h : OnHom f) :
-    h.toRightAdjoint.right = h.inv := sorry
-
-/-- The adjunction retained by `toRightAdjoint` underlies the assembled
-equivalence. -/
-@[simp]
-theorem toRightAdjoint.adj (h : OnHom f) :
-    h.toRightAdjoint.adj = h.toEquivalence.toAdjunction := sorry
 
 /-- The unit obtained by replacing the fixed forward morphism along an
 invertible `2`-cell. -/
@@ -118,41 +87,6 @@ def changeHom.counitIso {f' : x ⟶ y} (h : OnHom f) (i : f ≅ f') :
     h.inv ≫ f' ≅ 𝟙 y :=
   (Bicategory.whiskerLeftIso h.inv i).symm ≪≫ h.counit
 
-/-- Changing the fixed forward morphism preserves the left triangle
-identity. -/
-private theorem Implementation.changeHom.left_triangle
-    {f' : x ⟶ y} (h : OnHom f) (i : f ≅ f') :
-    Bicategory.leftZigzagIso
-        (changeHom.unitIso h i) (changeHom.counitIso h i) =
-      λ_ f' ≪≫ (ρ_ f').symm := sorry
-
-/-- Transport adjoint-equivalence data along an invertible `2`-cell between
-forward morphisms.
-
-This is the bicategorically natural alignment operation: callers provide the
-comparison cell itself rather than an equality between morphisms. -/
-@[stacks 0040 "change the forward morphism of fixed equivalence data"]
-def changeHom {f' : x ⟶ y} (h : OnHom f) (i : f ≅ f') : OnHom f' where
-  inv := h.inv
-  unit := changeHom.unitIso h i
-  counit := changeHom.counitIso h i
-  left_triangle := Implementation.changeHom.left_triangle h i
-
-/-- Changing the forward morphism retains the chosen inverse. -/
-@[simp]
-theorem changeHom.inv {f' : x ⟶ y} (h : OnHom f) (i : f ≅ f') :
-    (h.changeHom i).inv = h.inv := sorry
-
-/-- Changing the forward morphism uses the explicitly conjugated unit. -/
-@[simp]
-theorem changeHom.unit {f' : x ⟶ y} (h : OnHom f) (i : f ≅ f') :
-    (h.changeHom i).unit = changeHom.unitIso h i := sorry
-
-/-- Changing the forward morphism uses the explicitly conjugated counit. -/
-@[simp]
-theorem changeHom.counit {f' : x ⟶ y} (h : OnHom f) (i : f ≅ f') :
-    (h.changeHom i).counit = changeHom.counitIso h i := sorry
-
 /-- Restrict a bicategorical equivalence to adjoint-equivalence data on its
 forward morphism. -/
 @[stacks 0040 "fixed-morphism data of a bicategorical equivalence"]
@@ -162,55 +96,10 @@ def ofEquivalence (e : x ≌ y) : OnHom e.hom where
   counit := e.counit
   left_triangle := e.left_triangle
 
-/-- Restricting an equivalence and then assembling it recovers the original
-equivalence. -/
-@[simp]
-theorem ofEquivalence.toEquivalence (e : x ≌ y) :
-    (ofEquivalence e).toEquivalence = e := sorry
-
-/-- Assembling fixed-morphism data and then restricting it recovers the
-original data. -/
-@[simp]
-theorem toEquivalence.ofEquivalence (h : OnHom f) :
-    ofEquivalence h.toEquivalence = h := sorry
-
 /-- The identity morphism carries its canonical identity equivalence data. -/
 @[stacks 0040 "fixed-morphism identity equivalence data"]
 def id (x : B) : OnHom (𝟙 x) :=
   ofEquivalence (Bicategory.Equivalence.id x)
-
-/-- Reverse fixed-morphism equivalence data, using the chosen inverse as the
-new forward morphism. -/
-@[stacks 0040 "reverse fixed-morphism equivalence data"]
-def symm (h : OnHom f) : OnHom h.inv :=
-  ofEquivalence h.toEquivalence.symm
-
-/-- Compose fixed-morphism equivalence data. -/
-@[stacks 0040 "compose fixed-morphism equivalence data"]
-def trans (hf : OnHom f) (hg : OnHom g) : OnHom (f ≫ g) :=
-  ofEquivalence (hf.toEquivalence.trans hg.toEquivalence)
-
-/-- The inverse chosen for composite fixed-morphism data is the reverse
-composite of the chosen inverses. -/
-@[simp]
-theorem trans.inv (hf : OnHom f) (hg : OnHom g) :
-    (trans hf hg).inv = hg.inv ≫ hf.inv := sorry
-
-/-- The unit chosen for composite fixed-morphism data is the canonical
-composite unit. -/
-@[simp]
-theorem trans.unit (hf : OnHom f) (hg : OnHom g) :
-    (trans hf hg).unit =
-      Bicategory.Equivalence.trans.unitIso
-        hf.toEquivalence hg.toEquivalence := sorry
-
-/-- The counit chosen for composite fixed-morphism data is the canonical
-composite counit. -/
-@[simp]
-theorem trans.counit (hf : OnHom f) (hg : OnHom g) :
-    (trans hf hg).counit =
-      Bicategory.Equivalence.trans.counitIso
-        hf.toEquivalence hg.toEquivalence := sorry
 
 /- Data audit (mathlib 4.32): `OnHom` owns all non-`Prop` inverse, unit, and
 counit data explicitly. `toEquivalence`, `toRightAdjoint`, `ofEquivalence`,

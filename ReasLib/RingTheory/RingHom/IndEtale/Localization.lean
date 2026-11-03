@@ -27,20 +27,11 @@ namespace RingHom.IndEtale
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
 
-/-- A localization at an arbitrary submonoid is ind-etale over its source ring. -/
-theorem of_isLocalization (M : Submonoid R) [IsLocalization M A] :
-    (algebraMap R A).IndEtale := sorry
-
 end RingHom.IndEtale
 
 namespace RingHom.IndEtale.Raw
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
-
-/-- A localization at an arbitrary submonoid has an ind-etale presentation at any
-presentation universe. -/
-theorem of_isLocalization (M : Submonoid R) [IsLocalization M A] :
-    RingHom.IndEtale.Raw.{u, v, w} (algebraMap R A) := sorry
 
 end RingHom.IndEtale.Raw
 
@@ -48,18 +39,10 @@ namespace RingHom.IndEtale
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
 
-/-- An away localization is ind-etale over its source ring. -/
-theorem of_isLocalizationAway (r : R) [IsLocalization.Away r A] :
-    (algebraMap R A).IndEtale := sorry
-
 end RingHom.IndEtale
 
 namespace RingHom.IndEtale.Raw
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
-
-/-- An away localization has an arbitrary-size ind-etale presentation. -/
-theorem of_isLocalizationAway (r : R) [IsLocalization.Away r A] :
-    RingHom.IndEtale.Raw.{u, v, w} (algebraMap R A) := sorry
 
 end RingHom.IndEtale.Raw

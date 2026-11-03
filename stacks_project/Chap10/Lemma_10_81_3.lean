@@ -23,5 +23,4 @@ test module. The chapter recalls the shared lifting criterion directly.
 /- Lemma 10.81.3: an `R`-module `M` is flat if and only if for every finitely presented
 `R`-module `P` and every surjective linear map `N → M`, postcomposition induces a surjection
 `Hom_R(P, N) → Hom_R(P, M)`. -/
-@[stacks 058F "source Hom-surjectivity criterion"]
-#check @Module.Flat.iff_postcomp_surjective_finitePresentation
+

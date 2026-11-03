@@ -30,5 +30,4 @@ canonical site-generic owner `Ω(phi)`. -/
 @[stacks 04BN]
 #check (relativeDifferentials phi : ringedSiteModuleCategory J O₂)
 
-#check relativeDifferentials_def phi
 #check relativeDifferential phi

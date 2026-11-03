@@ -25,9 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.WeaklyEtale
 
-/-- The source of a weakly étale morphism with reduced target is reduced. -/
-@[stacks 094Y]
-theorem isReduced {X Y : Scheme.{u}} (f : X ⟶ Y) [WeaklyEtale f] [IsReduced Y] :
-    IsReduced X := sorry
-
 end AlgebraicGeometry.WeaklyEtale

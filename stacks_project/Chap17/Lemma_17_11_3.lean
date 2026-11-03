@@ -34,9 +34,5 @@ variable [G.IsFiniteType] [F.IsFinitePresentation]
 
 /- Lemma 17.11.3 (0H96): the cokernel of a morphism from a finite-type module sheaf to a
 finitely presented module sheaf is finitely presented. -/
-@[stacks 0H96]
-#check
-  (IsFinitePresentation.cokernel f :
-    (cokernel f).IsFinitePresentation)
 
 end SheafOfModules

@@ -21,8 +21,6 @@ subfamilies. -/
 
 /- Lemma 18.30.9: a map between finite coproducts of basis structure modules admits a finite
 basis refinement inducing an isomorphism on cokernels. -/
-@[stacks 093F]
-#check @SheafOfModules.Localization.Basis.existsFiniteCokernelRefinement
 
 /- Sieve-saturated specialization. -/
-#check @SheafOfModules.Localization.Basis.exists_finiteCokernelRefinement
+

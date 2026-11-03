@@ -23,12 +23,4 @@ extend essentially surjectively over its spectrum. -/
 abbrev HasPurity (A : Type u) [CommRing A] [IsLocalRing A] : Prop :=
   (Scheme.finiteEtaleBaseChange (puncturedOpen A).ι).EssSurj
 
-/-- Purity is equivalent to extending every finite étale cover of the punctured spectrum. -/
-theorem hasPurity_iff
-    (A : Type u) [CommRing A] [IsLocalRing A] :
-    HasPurity A ↔
-      ∀ V : Scheme.FiniteEtale (scheme A),
-        ∃ Y : Scheme.FiniteEtale (Spec (CommRingCat.of A)),
-          Nonempty ((Scheme.finiteEtaleBaseChange (puncturedOpen A).ι).obj Y ≅ V) := sorry
-
 end AlgebraicGeometry.PuncturedSpectrum

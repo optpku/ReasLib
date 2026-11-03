@@ -34,15 +34,7 @@ variable {cyclePullback : ∀ {X Y : V},
   (X ⟶ Y) → CHgrade Y →ₐᵍ[ℤ] CHgrade X}
 variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 
-
 /- Lemma 45.9.9: restriction along the coprojections of a binary coproduct identifies its
 total cohomology algebra with the product of the total cohomology algebras. -/
-@[stacks 0FHJ] #check
-  (WeilCohomology.SchemeClassicalTheory.coproductPullback_bijective :
-    ∀ (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-        H CH Hgrade CHgrade cyclePullback cyclePushforward)
-      {X Y Z : V} (i : X ⟶ Z) (j : Y ⟶ Z)
-      (e : IsColimit (BinaryCofan.mk i j)),
-      Function.Bijective (T.pairedPullback i j))
 
 end WeilCohomology

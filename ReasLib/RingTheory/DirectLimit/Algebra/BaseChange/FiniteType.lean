@@ -40,24 +40,4 @@ variable [DirectedSystem R (fun i j h ↦ (f i j h : R i →+* R j))]
 
 local notation "R∞" => Ring.DirectLimit R (fun i j h ↦ (f i j h : R i →+* R j))
 
-/-- Stacks tag `07RG`: finiteness of the base change of a finite-type
-algebra map to a directed colimit is witnessed at one stage. -/
-@[stacks 07RG "finite-type algebra-map descent"]
-theorem exists_finite
-    {B C : Type x} [CommRing B] [CommRing C] [Algebra A B] [Algebra A C]
-    (φ : B →ₐ[A] C)
-    (hfinite : (Algebra.TensorProduct.map φ (AlgHom.id A R∞)).Finite)
-    (hφ : φ.FiniteType) :
-    ∃ i : I, (Algebra.TensorProduct.map φ (AlgHom.id A (R i))).Finite := sorry
-
-/-- Stacks tag `07RH`: surjectivity of the base change of a finite-type
-algebra map to a directed colimit is witnessed at one stage. -/
-@[stacks 07RH "finite-type algebra-map descent"]
-theorem exists_surjective
-    {B C : Type x} [CommRing B] [CommRing C] [Algebra A B] [Algebra A C]
-    (φ : B →ₐ[A] C)
-    (hsurjective : Function.Surjective (Algebra.TensorProduct.map φ (AlgHom.id A R∞)))
-    (hφ : φ.FiniteType) :
-    ∃ i : I, Function.Surjective (Algebra.TensorProduct.map φ (AlgHom.id A (R i))) := sorry
-
 end Ring.DirectLimit.Algebra.BaseChange.FiniteType

@@ -89,13 +89,6 @@ def code (S : SetPresentation.{u}) : ZFSet.{u} :=
       (ZFSet.range (fun U : S.scheme.Opens ↦ ZFSet.pair (S.openCode U) (S.ringCode U)))
       S.restrictionCode)
 
-/-- The complete set code determines the presentation, including its realized scheme. -/
-theorem code_injective : Function.Injective (code : SetPresentation.{u} → ZFSet.{u}) := sorry
-
-/-- Every native scheme admits an isomorphic presentation on actual sets. -/
-theorem exists_iso (X : Scheme.{u}) :
-    ∃ S : SetPresentation.{u}, Nonempty (X ≅ S.toScheme) := sorry
-
 end SetPresentation
 
 /-- The native full subcategory `Sch_α`: schemes realized by set presentations whose
@@ -107,15 +100,5 @@ def vonNeumannStage (α : Ordinal.{u}) : ObjectProperty Scheme.{u} :=
 theorem mem_vonNeumannStage_iff (α : Ordinal.{u}) (X : Scheme.{u}) :
     vonNeumannStage α X ↔
       ∃ S : SetPresentation.{u}, S.toScheme = X ∧ S.code ∈ V_ α := Iff.rfl
-
-/-- Every small family of set-presented schemes is contained in a limit level `V_α`.
-The full subcategory `vonNeumannStage α` represents all schemes within the prescribed
-size bound and detects countable limits and colimits, with the canonical ambient
-comparison morphisms being isomorphisms. -/
-theorem exists_isSmallBoundClosed {ι : Type u} (S0 : ι → SetPresentation.{u}) :
-    ∃ α : Ordinal.{u}, Order.IsSuccLimit α ∧
-      IsSmallBoundClosed (vonNeumannStage α) ∧
-      (∀ i, (S0 i).code ∈ V_ α) ∧
-      ObjectProperty.ofObj (fun i ↦ (S0 i).toScheme) ≤ vonNeumannStage α := sorry
 
 end AlgebraicGeometry.Scheme

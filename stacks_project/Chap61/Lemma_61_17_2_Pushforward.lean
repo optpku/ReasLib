@@ -24,14 +24,5 @@ universe u
 namespace AlgebraicGeometry.Scheme.ProEt
 
 /- Lemma 61.17.2. Abelian direct images on the small and big pro-étale sites. -/
-#check (AlgebraicGeometry.Scheme.ProEt.smallPushforward :
-  ∀ {S T : Scheme.{u}}, (T ⟶ S) →
-    Sheaf (topology T) AddCommGrpCat.{u + 1} ⥤
-      Sheaf (topology S) AddCommGrpCat.{u + 1})
-
-#check (AlgebraicGeometry.Scheme.ProEt.bigPushforward :
-  ∀ {S T : Scheme.{u}} (f : T ⟶ S) [HasPullbacksAlong f],
-    Sheaf (proetaleTopology.over T) AddCommGrpCat.{u + 1} ⥤
-      Sheaf (proetaleTopology.over S) AddCommGrpCat.{u + 1})
 
 end AlgebraicGeometry.Scheme.ProEt

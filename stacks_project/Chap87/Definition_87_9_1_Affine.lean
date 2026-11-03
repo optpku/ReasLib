@@ -25,18 +25,7 @@ universe u v
 namespace AlgebraicGeometry
 
 /- Definition 87.9.1 affine colimit condition -/
-#check (IsDirectedAffineThickeningColimit :
-  ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-    {Λ : Type (max u v)} [Preorder Λ] [IsDirected Λ (· ≤ ·)]
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    (D : Λ ⥤ 𝒮.bigAffineSite S)
-    (X : Sheaf (𝒮.bigTopology S) (Type (max u v))), Prop)
 
 /- Definition 87.9.1 affine formal algebraic space condition -/
-#check (IsAffineFormalAlgebraicSpace :
-  ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-    (X : Sheaf (𝒮.bigTopology S) (Type (max u v))), Prop)
 
 end AlgebraicGeometry

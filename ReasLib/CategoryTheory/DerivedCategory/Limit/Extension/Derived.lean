@@ -47,45 +47,7 @@ abbrev stage (E : ObjectProperty A) (a b : ℤ) :
     ((E.map (singleFunctor A (0 : ℤ)))[a, b])
     (Nat.succPNat (Int.toNat (b - a)))
 
-/-- Cohomology supported in `[a, b]` with values in `E` puts a derived object in the associated
-interval extension stage. -/
-@[stacks 0FX7]
-theorem mem_of_homology (E : ObjectProperty A)
-    (K : DerivedCategory A) (a b : ℤ) (hGE : K.IsGE a) (hLE : K.IsLE b)
-    (hE : ∀ i : Set.Icc a b, E ((homologyFunctor A i.1).obj K)) :
-    stage E a b K := sorry
-
-/-- A bounded cochain-complex representative whose terms lie in `E` puts its derived object in
-the associated interval extension stage. -/
-@[stacks 0FX7]
-theorem mem_of_representative (E : ObjectProperty A)
-    (K : DerivedCategory A) (a b : ℤ)
-    (hK :
-      ∃ (L : CochainComplex A ℤ) (e : Q.obj L ≅ K),
-        L.IsStrictlyGE a ∧ L.IsStrictlyLE b ∧ ∀ i : Set.Icc a b, E (L.X i)) :
-    stage E a b K := sorry
-
 namespace Closure
-
-/-- The cohomological interval-stage criterion with membership only in the retract closure of
-the additive closure of `E`. -/
-@[stacks 0FX7]
-theorem mem_of_homology (E : ObjectProperty A)
-    (K : DerivedCategory A) (a b : ℤ) (hGE : K.IsGE a) (hLE : K.IsLE b)
-    (hE : ∀ i : Set.Icc a b,
-      E.additiveClosure.retractClosure ((homologyFunctor A i.1).obj K)) :
-    stage E a b K := sorry
-
-/-- The representative-side interval-stage criterion with terms in the retract closure of the
-additive closure of `E`. -/
-@[stacks 0FX7]
-theorem mem_of_representative
-    (E : ObjectProperty A) (K : DerivedCategory A) (a b : ℤ)
-    (hK :
-      ∃ (L : CochainComplex A ℤ) (e : Q.obj L ≅ K),
-        L.IsStrictlyGE a ∧ L.IsStrictlyLE b ∧
-          ∀ i : Set.Icc a b, E.additiveClosure.retractClosure (L.X i)) :
-    stage E a b K := sorry
 
 end Closure
 

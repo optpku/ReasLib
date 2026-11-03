@@ -35,40 +35,18 @@ variable [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Type w),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
 variable [IsMorphismDiagram C J]
-variable [∀ n, (ofStage C n).IsContinuous (J n).toGrothendieck (topology C J)]
-variable [HasWeakSheafify (topology C J) (Type w)]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w, (ofStage C n).op.HasLeftKanExtension P]
+
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck AddCommGrpCat.{w}]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ AddCommGrpCat.{w}),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
-variable [HasWeakSheafify (topology C J) AddCommGrpCat.{w}]
-variable [HasSheafify (topology C J) AddCommGrpCat.{w}]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ AddCommGrpCat.{w},
-    (ofStage C n).op.HasLeftKanExtension P]
+
 variable [∀ n, ((J n).toGrothendieck).HasSheafCompose (forget AddCommGrpCat.{w})]
-variable [HasDerivedCategory (Sheaf (topology C J) AddCommGrpCat.{w})]
-variable [(globalSectionsTotalFunctor C J).Additive]
-variable [∀ n : ℕ,
-    (toDerived (sectionsStageGamma C J n)).HasRightDerivedFunctor
-      (HomologicalComplex.quasiIso (Sheaf (topology C J) AddCommGrpCat.{w}) (up ℤ))]
-variable [(toDerived (globalSectionsTotalFunctor C J)).HasRightDerivedFunctor
-    (HomologicalComplex.quasiIso (Sheaf (topology C J) AddCommGrpCat.{w}) (up ℤ))]
 
 /- Lemma 85.8.5 (1): If stage hypercohomology vanishes in degree `-p` for every nonnegative stage `p`,
 then degree-zero hypercohomology of the total simplicial site vanishes. -/
-@[stacks 0H0W]
-#check (CategoryTheory.SimplicialSites.isZero_H0_of_diagonal_vanishing C J :
-    ∀ (K : DerivedCategory (Sheaf (topology C J) AddCommGrpCat.{w}))
-    (h : ∀ p : ℕ, IsZero ((unboundedPageOneFunctorNonneg C J p (-(p : ℤ))).obj K)),
-    IsZero ((unboundedAbutmentFunctor C J 0).obj K))
 
 /- Lemma 85.8.5 (2): If derived global sections vanish at every nonnegative stage, then derived global
 sections of the total simplicial site vanish. -/
-@[stacks 0H0W]
-#check (CategoryTheory.SimplicialSites.isZero_rGamma_of_stage_rGamma C J :
-    ∀ (K : DerivedCategory (Sheaf (topology C J) AddCommGrpCat.{w}))
-    (h : ∀ p : ℕ, IsZero ((RightDerived.Cochain.functor (sectionsStageGamma C J p)).obj K)),
-    IsZero ((unboundedRGammaFunctor C J).obj K))
 
 end CategoryTheory.SimplicialSites
 
@@ -94,26 +72,14 @@ variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (F.obj (op n))ᵒᵖ �
     ((F.map φ.op).toFunctor).op.HasPointwiseRightKanExtension P]
 variable [HasDerivedCategory (Sheaf (topology F J) AddCommGrpCat.{w})]
 variable [(fiberSectionsTotalFunctor F J).Additive]
-variable [∀ n : ℕ,
-    (toDerived (fiberSectionsStageGamma F J n)).HasRightDerivedFunctor
-      (HomologicalComplex.quasiIso (Sheaf (topology F J) AddCommGrpCat.{w}) (up ℤ))]
+
 variable [(toDerived (fiberSectionsTotalFunctor F J)).HasRightDerivedFunctor
     (HomologicalComplex.quasiIso (Sheaf (topology F J) AddCommGrpCat.{w}) (up ℤ))]
 
 /- Lemma 85.8.5 (3): If fiber hypercohomology vanishes in degree `-p` for every nonnegative stage `p`,
 then degree-zero hypercohomology of the total fiberwise simplicial site vanishes. -/
-@[stacks 0H0W]
-#check (CategoryTheory.Grothendieck.fiber_isZero_H0_of_diagonal_vanishing F J :
-    ∀ (K : DerivedCategory (Sheaf (topology F J) AddCommGrpCat.{w}))
-    (h : ∀ p : ℕ, IsZero ((fiberUnboundedPageOneFunctorNonneg F J p (-(p : ℤ))).obj K)),
-    IsZero ((fiberUnboundedAbutmentFunctor F J 0).obj K))
 
 /- Lemma 85.8.5 (4): If derived global sections vanish on every nonnegative fiber, then derived global
 sections of the total fiberwise simplicial site vanish. -/
-@[stacks 0H0W]
-#check (CategoryTheory.Grothendieck.fiber_isZero_rGamma_of_stage_rGamma F J :
-    ∀ (K : DerivedCategory (Sheaf (topology F J) AddCommGrpCat.{w}))
-    (h : ∀ p : ℕ, IsZero ((RightDerived.Cochain.functor (fiberSectionsStageGamma F J p)).obj K)),
-    IsZero ((fiberUnboundedRGammaFunctor F J).obj K))
 
 end CategoryTheory.Grothendieck

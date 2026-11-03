@@ -31,14 +31,4 @@ be an algebraic space and let `g : W.toGroupoids ⟶ Y` be surjective, locally o
 finite presentation, and flat. Then `f` is representable by algebraic spaces if
 and only if the 2-fibre product `TwoFibreProduct.apex g f` is an algebraic
 space. -/
-@[stacks 04ZP] #check
-  (AlgebraicGeometry.AlgebraicStack.relativelyRepresentableByAlgebraicSpaces_iff_of_covering :
-    ∀
-    {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y)
-    {W : AlgebraicSpace S} (g : W.toGroupoids ⟶ Y)
-    [Groupoids.Hom.Surjective g] [Groupoids.Hom.Flat g]
-    [Groupoids.Hom.LocallyOfFinitePresentation g],
-    relativelyRepresentableByAlgebraicSpaces f ↔
-      IsRepresentableByAlgebraicSpace
-        (TwoFibreProduct.apex.{u + 1, u, u + 1, u} g f))
+

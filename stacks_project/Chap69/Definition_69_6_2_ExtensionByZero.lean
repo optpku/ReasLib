@@ -32,8 +32,4 @@ abbrev constantIntegerSheaf (X : AlgebraicSpace S) :
     Sheaf (smallEtaleTopology U) AddCommGrpCat.{u + 1} ⥤
       Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})
 
-#check (AlgebraicGeometry.AlgebraicSpace.traceMap :
-  ∀ {U X : AlgebraicSpace S} (f : U ⟶ X) [Etale f],
-    (abelianExtensionByZero f).obj (constantIntegerSheaf U) ⟶ constantIntegerSheaf X)
-
 end AlgebraicGeometry.AlgebraicSpace

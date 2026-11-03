@@ -23,8 +23,4 @@ quasi-isomorphisms.  The owner is coefficient-category generic. -/
 
 variable (X : RingedSpace.{u})
 
-@[stacks 06YA "fixed-right K-flat tensoring preserves quasi-isomorphisms"]
-#check
-  CochainComplex.IsKFlat.quasiIso_tensorHom_left (C := Modules X)
-
 end AlgebraicGeometry.RingedSpace

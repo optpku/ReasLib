@@ -23,15 +23,9 @@ variable {X : BasedCategory.{vX, uX} C} {Y : BasedCategory.{vY, uY} C}
 
 /- 4.34.2.2 (1): identity automorphisms define the neutral section
 `X ⥤ᵇ relativeInertia F`. -/
-@[stacks 04Z3 "(1)"]
-#check (RelativeInertia.identitySection :
-  (F : X ⥤ᵇ Y) → X ⥤ᵇ relativeInertia F)
 
 /- 4.34.2.2 (2): identity automorphisms define the neutral section
 `X ⥤ᵇ inertia X`. -/
-@[stacks 04Z3 "(2)"]
-#check (Inertia.identitySection :
-  (X : BasedCategory.{vX, uX} C) → X ⥤ᵇ inertia X)
 
 end BasedCategory
 end CategoryTheory

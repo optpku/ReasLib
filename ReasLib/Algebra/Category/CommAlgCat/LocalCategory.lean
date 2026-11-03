@@ -20,12 +20,5 @@ open CategoryTheory
 
 universe v₁ u₁ u v
 
-/-- The category of local `A`-algebras whose structure maps and morphisms are local. -/
-def LocalAlgCat (A : Type u₁) [CommRing A] :=
-  WideSubcategory (LocalAlgCat.morphismProperty.{u₁, v₁} A)
-
 variable (A : Type u) [CommRing A]
 
-/-- The category structure on local algebras inherited from the ambient wide subcategory. -/
-instance LocalAlgCat.category : Category (LocalAlgCat.{v} A) :=
-  inferInstanceAs (Category (WideSubcategory (LocalAlgCat.morphismProperty.{u, v} A)))

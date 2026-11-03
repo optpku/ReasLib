@@ -36,43 +36,4 @@ variable {S : Scheme.{u}}
 
 variable {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
 
-/-- Restriction of an `𝒪_[U / R]`-module to the small étale site of `U`, as
-`x^* M |_{U_étale}`. -/
-def atlasRestrictModules (M : RingedSite.ModuleCat.{u} (ringedSite (SmallQuotient.quotientStack G))) :
-    SheafOfModules.{u} (AlgebraicSpace.structureSheaf G.U.left) :=
-  (restrictModules (Bicategory.Equivalence.id G.U.left.toGroupoids)).obj
-    ((etaleModuleInverseImage (SmallQuotient.atlas G)).obj ((toEtaleModules (SmallQuotient.quotientStack G)).obj M))
-
-/-- `atlasRestrictModules G M` is restriction of the étale inverse image of `M` along
-the atlas. -/
-theorem atlasRestrictModules_eq
-    (M : RingedSite.ModuleCat.{u} (ringedSite (SmallQuotient.quotientStack G))) :
-    atlasRestrictModules G M =
-      (restrictModules (Bicategory.Equivalence.id G.U.left.toGroupoids)).obj
-        ((etaleModuleInverseImage (SmallQuotient.atlas G)).obj
-          ((toEtaleModules (SmallQuotient.quotientStack G)).obj M)) :=
-  rfl
-
-/-- The map `Hom_{𝒪_𝒳}(ℱ, ℋ) → Hom_{𝒪_U}(x^* ℱ |_{U_étale}, x^* ℋ |_{U_étale})`
-sending `φ` to `x^* φ |_{U_étale}`. -/
-def atlasRestrictHom (F : RingedSite.ModuleCat.{u} (ringedSite (SmallQuotient.quotientStack G)))
-    (H : RingedSite.ModuleCat.{u} (ringedSite (SmallQuotient.quotientStack G))) :
-    (F ⟶ H) →
-      (atlasRestrictModules G F ⟶ atlasRestrictModules G H) :=
-  fun ψ ↦
-    (restrictModules (Bicategory.Equivalence.id G.U.left.toGroupoids)).map
-      ((etaleModuleInverseImage (SmallQuotient.atlas G)).map
-        ((toEtaleModules (SmallQuotient.quotientStack G)).map ψ))
-
-/-- `atlasRestrictHom` is restriction of the étale inverse image of `ψ` along the
-atlas. -/
-theorem atlasRestrictHom_app (F : RingedSite.ModuleCat.{u} (ringedSite (SmallQuotient.quotientStack G)))
-    (H : RingedSite.ModuleCat.{u} (ringedSite (SmallQuotient.quotientStack G)))
-    (ψ : F ⟶ H) :
-    atlasRestrictHom G F H ψ =
-      (restrictModules (Bicategory.Equivalence.id G.U.left.toGroupoids)).map
-        ((etaleModuleInverseImage (SmallQuotient.atlas G)).map
-          ((toEtaleModules (SmallQuotient.quotientStack G)).map ψ)) :=
-  rfl
-
 end AlgebraicGeometry.GroupoidsOver

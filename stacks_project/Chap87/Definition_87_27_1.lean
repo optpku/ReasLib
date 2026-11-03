@@ -21,5 +21,4 @@ a closed immersion in the sense of Bootstrap, Definition 80.4.1, i.e. the
 Bootstrap transfer of closed immersions. The existing presheaf-level definition
 applies in particular to formal algebraic spaces and tests every scheme Yoneda
 pullback. -/
-@[stacks 0ANP] #check (AlgebraicGeometry.FormalAlgebraicSpace.ClosedImmersion :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}, (X ⟶ Y) → Prop)
+

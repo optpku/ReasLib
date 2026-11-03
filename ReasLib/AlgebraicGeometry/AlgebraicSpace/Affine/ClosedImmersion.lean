@@ -27,17 +27,6 @@ namespace AlgebraicSpace
 
 namespace IsClosedImmersion
 
-/-- A closed immersion of algebraic spaces is an affine morphism. -/
-instance affine {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [IsClosedImmersion f] : Affine f :=
-  sorry
-
-/-- The closed-immersion morphism property is contained in the affine morphism property. -/
-theorem le_affine {S : Scheme.{u}} :
-    (@IsClosedImmersion S : MorphismProperty (AlgebraicSpace S)) ≤
-      (@Affine S : MorphismProperty (AlgebraicSpace S)) :=
-  sorry
-
 end IsClosedImmersion
 
 end AlgebraicSpace

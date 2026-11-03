@@ -28,12 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The Fitting ideal sheaf of an associated module sheaf is the ideal-sheaf datum induced by
-the corresponding Fitting ideal of the module. -/
-theorem fittingIdealSheaf_tilde
-    {R : Type u} [CommRing R] (M : ModuleCat (CommRingCat.of R)) [Module.Finite R M]
-    (i : ℕ) :
-    fittingIdealSheaf (tilde M) i =
-      idealSheafDataOfIdealOnSpec (Fit[R]_(i)(M)) := sorry
-
 end AlgebraicGeometry.Scheme

@@ -19,12 +19,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.Scheme.Hom.FinitePresentation
 
-/-- Finite presentation of scheme morphisms is local on the target for the fpqc
-precoverage. -/
-instance isLocalAtTargetFpqc :
-    MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.Scheme.Hom.FinitePresentation :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.Scheme.Hom.FinitePresentation

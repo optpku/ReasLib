@@ -13,8 +13,7 @@ import StacksCheckRecall
 
 /- Lemma 16.11.1: the Artinian local positive-characteristic approximation
 family is owned by `Algebra.ArtinianApproximation`. -/
-@[stacks 07FG]
-#check @Algebra.ArtinianApproximation.System.nonempty
+
 #check @Algebra.ArtinianApproximation.System
 
 /- Each selected stage restores its Artinian, local, flat, and essentially

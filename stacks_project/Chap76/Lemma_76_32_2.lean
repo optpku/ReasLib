@@ -28,10 +28,4 @@ morphism `f : X ⟶ B` is locally of finite type, then
 `(relativeDimensionFunction f) δ`, given by
 `x ↦ δ (Points.map f x) + (residueFieldTrdegAt f x : ℤ)`, is a dimension
 function on `Points X`. -/
-@[stacks 0EDN] #check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.instIsDimensionFunction_relativeDimensionFunction :
-    ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S} [UniversallyCatenary B]
-      (f : X ⟶ B) [IsDecent X] [LocallyOfFiniteType f]
-      (δ : Points B → ℤ) [IsDimensionFunction δ],
-      IsDimensionFunction
-        (AlgebraicGeometry.AlgebraicSpace.Hom.relativeDimensionFunction f δ))
+

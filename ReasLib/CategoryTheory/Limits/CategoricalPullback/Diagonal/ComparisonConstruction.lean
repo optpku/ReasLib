@@ -59,53 +59,7 @@ private def squareBottom
     F ⊡ G ⥤ H ⊡ H :=
   toBase F G ⋙ diagonal H
 
-/-- Compatibility for the objectwise component of the diagonal-square comparison. -/
-private theorem squareComponent_fac
-    (F : A ⥤ C) (G : B ⥤ C) (H : C ⥤ D) (X : F ⊡ G) :
-    H.map (𝟙 (F.obj X.fst)) ≫
-        ((squareBottom F G H).obj X).iso.hom =
-      ((squareTop F G H).obj X).iso.hom ≫ H.map X.iso.inv := sorry
-
-/-- The objectwise component of the diagonal-square comparison is identity on the first
-projection and `X.iso.symm` on the second. -/
-private noncomputable def squareComponentIso
-    (F : A ⥤ C) (G : B ⥤ C) (H : C ⥤ D) (X : F ⊡ G) :
-    (squareTop F G H).obj X ≅ (squareBottom F G H).obj X :=
-  CategoricalPullback.mkIso (.refl _) X.iso.symm
-    (squareComponent_fac F G H X)
-
-/-- The objectwise diagonal-square components are natural. -/
-private theorem squareComponentIso_naturality
-    (F : A ⥤ C) (G : B ⥤ C) (H : C ⥤ D)
-    {X Y : F ⊡ G} (f : X ⟶ Y) :
-    (squareTop F G H).map f ≫ (squareComponentIso F G H Y).hom =
-      (squareComponentIso F G H X).hom ≫ (squareBottom F G H).map f := sorry
-
-/-- The displayed diagonal square is `2`-commutative. -/
-private noncomputable def squareIso
-    (F : A ⥤ C) (G : B ⥤ C) (H : C ⥤ D) :
-    squareTop F G H ≅ squareBottom F G H :=
-  NatIso.ofComponents (squareComponentIso F G H)
-    (squareComponentIso_naturality F G H)
-
 end Implementation
-
-/-- The canonical diagonal square over `toDiagonal F G H` and `Δₚ H`.
-
-Its top route is common-base postcomposition and its bottom route remembers the common base
-object before applying the relative diagonal. -/
-noncomputable def diagonalSquareOver
-    (F : A ⥤ C) (G : B ⥤ C) (H : C ⥤ D) :
-    CatCommSqOver (toDiagonal F G H) (diagonal H) (F ⊡ G) :=
-  { fst := postcompose F G H
-    snd := toBase F G
-    iso := Implementation.squareIso F G H }
-
-/-- The canonical comparison from `F ⊡ G` to the pullback of `toDiagonal F G H` and `Δₚ H`. -/
-noncomputable def diagonalComparison
-    (F : A ⥤ C) (G : B ⥤ C) (H : C ⥤ D) :
-    F ⊡ G ⥤ (toDiagonal F G H) ⊡ (diagonal H) :=
-  (diagonalSquareOver F G H).comparison
 
 end CategoricalPullback
 

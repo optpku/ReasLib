@@ -22,8 +22,3 @@ presentation.
 @stack 034N
 -/
 
-@[stacks 034N]
-#check @Algebra.TensorProduct.isReduced_of_isGeometricallyReduced_right
-
-@[stacks 034N "tensor-product reducedness companion"]
-#check @Algebra.TensorProduct.isReduced_of_isGeometricallyReduced_right_of

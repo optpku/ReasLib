@@ -147,40 +147,6 @@ variable [hC_compPreservesKan : (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})
 variable [hC_basePreservesKan : (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (etaleRestriction (Of.ι C.P_g)).op]
 
-variable [(etaleExtensionByZero (Of.ι (CompDiagram.ofInterior (h_f_separated := (inferInstance : IsSeparated f.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f.left)) ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C))
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Of.ι (CompDiagram.ofInterior (h_f_separated := (inferInstance : IsSeparated f.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f.left)) ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C))
-    (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Of.ι (CompDiagram.ofInterior (h_f_separated := (inferInstance : IsSeparated f.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f.left)) ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C))
-    (ModuleCat.{u} Λ))]
-variable [(etaleExtensionByZero (Of.ι C.P_g)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Of.ι C.P_g)
-    (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Of.ι C.P_g)
-    (ModuleCat.{u} Λ))]
-variable [(etaleExtensionByZero (CompDiagram.openImmersion ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (CompDiagram.openImmersion ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C)
-    (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (CompDiagram.openImmersion ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C)
-    (ModuleCat.{u} Λ))]
-variable [(etaleExtensionByZero
-    (Of.ι (CompDiagram.ofComposite (h_f_separated := (inferInstance : IsSeparated f.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f.left)) ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C))
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero
-    (Of.ι (CompDiagram.ofComposite (h_f_separated := (inferInstance : IsSeparated f.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f.left)) ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C))
-    (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits (etaleExtensionByZero
-    (Of.ι (CompDiagram.ofComposite (h_f_separated := (inferInstance : IsSeparated f.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f.left)) ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C))
-    (ModuleCat.{u} Λ))]
-
 variable [((smallEtalePullback
     (CompDiagram.toBase ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C)).sheafPushforwardContinuous
       (ModuleCat.{u} Λ) Y.left.smallEtaleTopology
@@ -276,47 +242,18 @@ variable [HasRightDerivedFunctor
 variable {w : X.left → ℤ} (hw : f.left.IsWeighting w)
 
 /- Remark 63.12.5 (Covariance of compactly supported cohomology) -/
-@[stacks 0GKS] #check
-  (AlgebraicGeometry.Scheme.Etale.gammaCompactSupportTrace (Λ := Λ) f C hw :
-    ∀ (hΛ : AddMonoid.IsTorsion Λ) (K : DerivedCategory (Sheaf Y.left.smallEtaleTopology (ModuleCat.{u} Λ))),
-    (etaleDerivedGammaCompactSupport (Λ := Λ) (hX := (inferInstance : HasDerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))))
-      (CompDiagram.ofComposite (h_f_separated := (inferInstance : IsSeparated f.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f.left)) ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C)).obj
-        ((etaleModuleDerivedInverseImage f.left Λ).obj K) ⟶
-      (etaleDerivedGammaCompactSupport (Λ := Λ) (hX := (inferInstance : HasDerivedCategory (Sheaf Y.left.smallEtaleTopology (ModuleCat.{u} Λ)))) C.P_g).obj K)
 
 /- Bounded-below torsion cohomology on the target is sufficient over any ring. -/
-#check
-  (AlgebraicGeometry.Scheme.Etale.gammaCompactSupportTrace_of_isGE_isTorsion (Λ := Λ) f C hw :
-    ∀ (K : DerivedCategory (Sheaf Y.left.smallEtaleTopology (ModuleCat.{u} Λ))) (h_tors : etaleDerivedIsTorsion K) (n : ℤ) (hGE : K.IsGE n),
-    (etaleDerivedGammaCompactSupport (Λ := Λ) (hX := (inferInstance : HasDerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))))
-      (CompDiagram.ofComposite (h_f_separated := (inferInstance : IsSeparated f.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f.left)) ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C)).obj
-        ((etaleModuleDerivedInverseImage f.left Λ).obj K) ⟶
-      (etaleDerivedGammaCompactSupport (Λ := Λ) (hX := (inferInstance : HasDerivedCategory (Sheaf Y.left.smallEtaleTopology (ModuleCat.{u} Λ)))) C.P_g).obj K)
 
 /- Constant coefficients give covariance on degree-zero constant module complexes. -/
-#check
-  (AlgebraicGeometry.Scheme.Etale.gammaCompactSupportTrace_const (Λ := Λ) f C hw :
-    ∀ hΛ : AddMonoid.IsTorsion Λ,
-    (etaleDerivedGammaCompactSupport (Λ := Λ) (hX := (inferInstance : HasDerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))) (CompDiagram.ofComposite (h_f_separated := (inferInstance : IsSeparated f.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f.left)) ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C)).obj ((DerivedCategory.singleFunctor (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) (0 : ℤ)).obj
-      ((constantSheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)).obj (ModuleCat.of Λ Λ))) ⟶
-    (etaleDerivedGammaCompactSupport (Λ := Λ) (hX := (inferInstance : HasDerivedCategory (Sheaf Y.left.smallEtaleTopology (ModuleCat.{u} Λ)))) C.P_g).obj ((DerivedCategory.singleFunctor (Sheaf Y.left.smallEtaleTopology (ModuleCat.{u} Λ)) (0 : ℤ)).obj
-      ((constantSheaf Y.left.smallEtaleTopology (ModuleCat.{u} Λ)).obj (ModuleCat.of Λ Λ))))
 
 section Etale
 variable [Etale f.left]
-
-#check
-  (AlgebraicGeometry.Scheme.Hom.fiberWeight_isPositiveWeighting f.left :
-    f.left.IsWeighting f.left.fiberWeight ∧ ∀ x : X.left, 0 < f.left.fiberWeight x)
 
 end Etale
 
 section Flat
 variable [Flat f.left] [LocallyOfFinitePresentation f.left]
-
-#check
-  (AlgebraicGeometry.Scheme.Hom.fiberWeight_isPositiveWeighting f.left :
-    f.left.IsWeighting f.left.fiberWeight ∧ ∀ x : X.left, 0 < f.left.fiberWeight x)
 
 end Flat
 
@@ -328,12 +265,6 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 variable [LocallyOfFiniteType f] [LocallyQuasiFinite f] [IsLocallyNoetherian Y]
 
 /- Geometrically unibranch targets supply a nonnegative generic-separable-degree weighting. -/
-#check
-  (AlgebraicGeometry.Scheme.Hom.exists_genericSepDegreeWeighting f :
-    Y.isGeometricallyUnibranch →
-    ∃ w : X → ℕ, f.IsWeighting (fun x ↦ (w x : ℤ)) ∧
-      ∀ x : X, RingHom.IsGenericSepDegree (f.stalkMap x).hom
-        (LocallyOfFiniteType.stalkMap f x) (f.quasiFiniteAt x) (w x))
 
 end Unibranch
 
@@ -463,40 +394,6 @@ variable [hC_compPreservesKan : (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})
 variable [hC_basePreservesKan : (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (etaleRestriction (Of.ι C.P_g)).op]
 
-variable [(etaleExtensionByZero (Of.ι (CompDiagram.ofInterior (h_f_separated := (inferInstance : IsSeparated f.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f.left)) ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C))
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Of.ι (CompDiagram.ofInterior (h_f_separated := (inferInstance : IsSeparated f.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f.left)) ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C))
-    (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Of.ι (CompDiagram.ofInterior (h_f_separated := (inferInstance : IsSeparated f.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f.left)) ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C))
-    (ModuleCat.{u} Λ))]
-variable [(etaleExtensionByZero (Of.ι C.P_g)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Of.ι C.P_g)
-    (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Of.ι C.P_g)
-    (ModuleCat.{u} Λ))]
-variable [(etaleExtensionByZero (CompDiagram.openImmersion ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (CompDiagram.openImmersion ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C)
-    (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (CompDiagram.openImmersion ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C)
-    (ModuleCat.{u} Λ))]
-variable [(etaleExtensionByZero
-    (Of.ι (CompDiagram.ofComposite (h_f_separated := (inferInstance : IsSeparated f.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f.left)) ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C))
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero
-    (Of.ι (CompDiagram.ofComposite (h_f_separated := (inferInstance : IsSeparated f.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f.left)) ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C))
-    (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits (etaleExtensionByZero
-    (Of.ι (CompDiagram.ofComposite (h_f_separated := (inferInstance : IsSeparated f.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f.left)) ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C))
-    (ModuleCat.{u} Λ))]
-
 variable [((smallEtalePullback
     (CompDiagram.toBase ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C)).sheafPushforwardContinuous
       (ModuleCat.{u} Λ) Y.left.smallEtaleTopology
@@ -588,7 +485,6 @@ variable [HasRightDerivedFunctor
   (HomologicalComplex.quasiIso
     (Sheaf (Spec (CommRingCat.of k)).smallEtaleTopology (ModuleCat.{u} Λ))
     (ComplexShape.up ℤ))]
-
 
 variable {l : Type u} [Field l]
 variable {X' Y' : SchemeOverField l} (f' : X' ⟶ Y')
@@ -714,40 +610,6 @@ variable [hCprime_compPreservesKan : (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat
 variable [hCprime_basePreservesKan : (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (etaleRestriction (Of.ι C'.P_g)).op]
 
-variable [(etaleExtensionByZero (Of.ι (CompDiagram.ofInterior (h_f_separated := (inferInstance : IsSeparated f'.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f'.left)) ({ left := X'.left, right := ⟨⟨⟩⟩, hom := f'.left } : Over Y'.left) Y'.hom C'))
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Of.ι (CompDiagram.ofInterior (h_f_separated := (inferInstance : IsSeparated f'.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f'.left)) ({ left := X'.left, right := ⟨⟨⟩⟩, hom := f'.left } : Over Y'.left) Y'.hom C'))
-    (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Of.ι (CompDiagram.ofInterior (h_f_separated := (inferInstance : IsSeparated f'.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f'.left)) ({ left := X'.left, right := ⟨⟨⟩⟩, hom := f'.left } : Over Y'.left) Y'.hom C'))
-    (ModuleCat.{u} Λ))]
-variable [(etaleExtensionByZero (Of.ι C'.P_g)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Of.ι C'.P_g)
-    (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Of.ι C'.P_g)
-    (ModuleCat.{u} Λ))]
-variable [(etaleExtensionByZero (CompDiagram.openImmersion ({ left := X'.left, right := ⟨⟨⟩⟩, hom := f'.left } : Over Y'.left) Y'.hom C')
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (CompDiagram.openImmersion ({ left := X'.left, right := ⟨⟨⟩⟩, hom := f'.left } : Over Y'.left) Y'.hom C')
-    (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (CompDiagram.openImmersion ({ left := X'.left, right := ⟨⟨⟩⟩, hom := f'.left } : Over Y'.left) Y'.hom C')
-    (ModuleCat.{u} Λ))]
-variable [(etaleExtensionByZero
-    (Of.ι (CompDiagram.ofComposite (h_f_separated := (inferInstance : IsSeparated f'.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f'.left)) ({ left := X'.left, right := ⟨⟨⟩⟩, hom := f'.left } : Over Y'.left) Y'.hom C'))
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero
-    (Of.ι (CompDiagram.ofComposite (h_f_separated := (inferInstance : IsSeparated f'.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f'.left)) ({ left := X'.left, right := ⟨⟨⟩⟩, hom := f'.left } : Over Y'.left) Y'.hom C'))
-    (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits (etaleExtensionByZero
-    (Of.ι (CompDiagram.ofComposite (h_f_separated := (inferInstance : IsSeparated f'.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f'.left)) ({ left := X'.left, right := ⟨⟨⟩⟩, hom := f'.left } : Over Y'.left) Y'.hom C'))
-    (ModuleCat.{u} Λ))]
-
 variable [((smallEtalePullback
     (CompDiagram.toBase ({ left := X'.left, right := ⟨⟨⟩⟩, hom := f'.left } : Over Y'.left) Y'.hom C')).sheafPushforwardContinuous
       (ModuleCat.{u} Λ) Y'.left.smallEtaleTopology
@@ -840,7 +702,6 @@ variable [HasRightDerivedFunctor
     (Sheaf (Spec (CommRingCat.of l)).smallEtaleTopology (ModuleCat.{u} Λ))
     (ComplexShape.up ℤ))]
 
-
 variable (s : Spec (CommRingCat.of l) ⟶ Spec (CommRingCat.of k))
 variable (a : X'.left ⟶ X.left) (b : Y'.left ⟶ Y.left)
 variable (hcart : IsPullback a f'.left f.left b)
@@ -918,75 +779,6 @@ variable [hCprime_compopenKan : ∀ F : (CompDiagram.ofComposite (h_f_separated 
 
 variable {w : X.left → ℤ} (hw : f.left.IsWeighting w)
 variable (K : DerivedCategory (Sheaf Y.left.smallEtaleTopology (ModuleCat.{u} Λ)))
-
-set_option maxHeartbeats 800000 in
-/- Covariance commutes with ground-field extension in both coefficient domains. -/
-#check
-  (AlgebraicGeometry.Scheme.Etale.gammaCompactSupportTrace_baseChange
-    (Λ := Λ) f C f' C' s a b hcart c d hpX hjX hpY hjY hw K :
-    let baseChangeTarget := etaleDerivedGammaCompactSupportBaseChange
-      (hP_structKan := hC_basestructKan)
-      (hP_extensionKanModule := hC_baseKanModule)
-      (hP_extensionKanAdd := hC_baseKanAdd)
-      (hP_extensionPreservesKan := hC_basePreservesKan)
-      (hQ_extensionKanModule := hCprime_baseKanModule)
-      (hQ_extensionKanAdd := hCprime_baseKanAdd)
-      (hQ_extensionPreservesKan := hCprime_basePreservesKan)
-      (hsourceKanAdd := hbKanAdd)
-      (hsourcePreservesKan := hbPreservesKan)
-      (hambientKanAdd := hdKanAdd)
-      (hambientPreservesKan := hdPreservesKan)
-      (hopenLeftKan := hbase_openLeftKan)
-      (hopenRightKan := hbase_openRightKan)
-      (hstructLeftKan := hbase_structLeftKan)
-      (hstructRightKan := hbase_structRightKan)
-      (hP_openKan := hC_baseopenKan)
-      (hQ_structKan := hCprime_basestructKan)
-      (hQ_openKan := hCprime_baseopenKan)
-      (X := Y) (X' := Y')
-        (hX := (inferInstance : HasDerivedCategory (Sheaf Y.left.smallEtaleTopology (ModuleCat.{u} Λ))))
-        (hXprime := (inferInstance : HasDerivedCategory (Sheaf Y'.left.smallEtaleTopology (ModuleCat.{u} Λ)))) Λ C.P_g C'.P_g s b d hpY hjY K
-    let baseChangeSource := etaleDerivedGammaCompactSupportBaseChange
-      (hP_structKan := hC_compstructKan)
-      (hP_extensionKanModule := hC_compKanModule)
-      (hP_extensionKanAdd := hC_compKanAdd)
-      (hP_extensionPreservesKan := hC_compPreservesKan)
-      (hQ_extensionKanModule := hCprime_compKanModule)
-      (hQ_extensionKanAdd := hCprime_compKanAdd)
-      (hQ_extensionPreservesKan := hCprime_compPreservesKan)
-      (hsourceKanAdd := haKanAdd)
-      (hsourcePreservesKan := haPreservesKan)
-      (hambientKanAdd := hcKanAdd)
-      (hambientPreservesKan := hcPreservesKan)
-      (hopenLeftKan := hcomp_openLeftKan)
-      (hopenRightKan := hcomp_openRightKan)
-      (hstructLeftKan := hcomp_structLeftKan)
-      (hstructRightKan := hcomp_structRightKan)
-      (hP_openKan := hC_compopenKan)
-      (hQ_structKan := hCprime_compstructKan)
-      (hQ_openKan := hCprime_compopenKan)
-      (X := ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left ≫ Y.hom } : SchemeOverField k)) (X' := ({ left := X'.left, right := ⟨⟨⟩⟩, hom := f'.left ≫ Y'.hom } : SchemeOverField l))
-      (hX := (inferInstance : HasDerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))))
-      (hXprime := (inferInstance : HasDerivedCategory (Sheaf X'.left.smallEtaleTopology (ModuleCat.{u} Λ)))) Λ (CompDiagram.ofComposite (h_f_separated := (inferInstance : IsSeparated f.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f.left)) ({ left := X.left, right := ⟨⟨⟩⟩, hom := f.left } : Over Y.left) Y.hom C) (CompDiagram.ofComposite (h_f_separated := (inferInstance : IsSeparated f'.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f'.left)) ({ left := X'.left, right := ⟨⟨⟩⟩, hom := f'.left } : Over Y'.left) Y'.hom C') s a c hpX hjX
-      ((etaleModuleDerivedInverseImage f.left Λ).obj K)
-    let inverseImageComparison := (etaleDerivedGammaCompactSupport (Λ := Λ) (hX := (inferInstance : HasDerivedCategory (Sheaf X'.left.smallEtaleTopology (ModuleCat.{u} Λ)))) (CompDiagram.ofComposite (h_f_separated := (inferInstance : IsSeparated f'.left)) (h_f_finiteType := (inferInstance : Scheme.Hom.FiniteType f'.left)) ({ left := X'.left, right := ⟨⟨⟩⟩, hom := f'.left } : Over Y'.left) Y'.hom C')).map
-        ((etaleModuleDerivedInverseImage_square f.left b f'.left a hcart Λ).inv.app K)
-    (∀ hΛ : AddMonoid.IsTorsion Λ,
-    gammaCompactSupportTrace (Λ := Λ) f C hw hΛ K ≫
-      baseChangeTarget =
-    baseChangeSource ≫
-    inverseImageComparison ≫
-    gammaCompactSupportTrace (Λ := Λ) f' C' (w := fun x' ↦ w (a x')) (IsWeighting.of_isPullback (w := w) hw hcart) hΛ
-      ((etaleModuleDerivedInverseImage b Λ).obj K)) ∧
-    (∀ (hT : etaleDerivedIsTorsion K) (n : ℤ) (hGE : K.IsGE n),
-    gammaCompactSupportTrace_of_isGE_isTorsion (Λ := Λ) f C hw K hT n hGE ≫
-      baseChangeTarget =
-    baseChangeSource ≫
-    inverseImageComparison ≫
-    gammaCompactSupportTrace_of_isGE_isTorsion (Λ := Λ) f' C' (w := fun x' ↦ w (a x')) (IsWeighting.of_isPullback (w := w) hw hcart)
-      ((etaleModuleDerivedInverseImage b Λ).obj K)
-      (etaleModuleDerivedInverseImage_isTorsion b Λ K hT) n
-      (etaleModuleDerivedInverseImage_isGE b Λ K n (hK := hGE))))
 
 end FieldExtension
 

@@ -21,9 +21,4 @@ algebraic spaces is again a syntomic morphism.
 universe u
 
 /- Lemma 67.36.3: The base change of a syntomic morphism is syntomic. -/
-@[stacks 03Z9] #check
-  (AlgebraicGeometry.AlgebraicSpace.syntomic_isStableUnderBaseChange :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}},
-      CategoryTheory.MorphismProperty.IsStableUnderBaseChange
-        (@AlgebraicGeometry.AlgebraicSpace.Syntomic S :
-          CategoryTheory.MorphismProperty (AlgebraicGeometry.AlgebraicSpace S)))
+

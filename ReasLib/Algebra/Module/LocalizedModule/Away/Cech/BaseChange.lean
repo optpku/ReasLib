@@ -107,20 +107,6 @@ noncomputable def familyIso (f : Fin r → R) :
       (ModuleCat.of R (∀ i : Fin r, Localization.Away (f i))) ≪≫
     (familyLinearEquiv f).toModuleIso
 
-/-- The regular-module and localization-product comparisons form the base-change square for the
-principal-localization family map. -/
-theorem familyMap_commSq (f : Fin r → R) :
-    CommSq (ringIso (R := R) (S := S)).hom
-      (extendedRingArrow (R := R) (S := S) f).hom
-      (imageRingArrow (R := R) (S := S) f).hom (familyIso f).hom := sorry
-
-/-- The extended ring-valued family arrow is explicitly isomorphic to the family arrow of the
-image family. -/
-@[stacks 0G6I "base change of the principal-localization family arrow"]
-noncomputable def arrowIso (f : Fin r → R) :
-    extendedRingArrow (R := R) (S := S) f ≅ imageRingArrow (R := R) (S := S) f :=
-  Arrow.isoMk (ringIso (R := R) (S := S)) (familyIso f) (familyMap_commSq f).w
-
 /-- At each simplex, extension of scalars commutes with the wide pushout defining the Cech
 conerve. -/
 @[stacks 0G6I "simplexwise base change of the Cech conerve"]
@@ -137,95 +123,6 @@ noncomputable def conerveComponent (f : Fin r → R) (n : SimplexCategory) :
       (WidePushoutShape.wideSpan (ringArrow (R := R) f).left
         (fun _ : Fin (n.len + 1) ↦ (ringArrow (R := R) f).right)
         fun _ ↦ (ringArrow (R := R) f).hom)).symm
-
-/-- The simplexwise scalar-extension/Cech comparison is natural. -/
-theorem conerveComponent_naturality (f : Fin r → R)
-    {n n' : SimplexCategory} (α : n ⟶ n') :
-    (extendedRingArrow (R := R) (S := S) f).cechConerve.map α ≫
-        (conerveComponent f n').hom =
-      (conerveComponent f n).hom ≫
-        ((cosimplicialFunctor (R := R) (S := S)).obj
-          ((ringArrow (R := R) f).cechConerve)).map α := sorry
-
-/-- Extension of scalars of the ring-valued Cech conerve is naturally isomorphic to the
-termwise extension of the source conerve. -/
-@[stacks 0G6I "base change of the Cech conerve"]
-noncomputable def conerveIso (f : Fin r → R) :
-    (extendedRingArrow (R := R) (S := S) f).cechConerve ≅
-      (cosimplicialFunctor (R := R) (S := S)).obj
-        ((ringArrow (R := R) f).cechConerve) :=
-  NatIso.ofComponents (conerveComponent f)
-    (fun α ↦ conerveComponent_naturality f α)
-
-/-- Extension of scalars commutes with the alternating-coface complex functor. -/
-theorem alternatingCofaceMapComplex_comp :
-    alternatingCofaceMapComplex (ModuleCat R) ⋙ complexFunctor (R := R) (S := S) =
-      cosimplicialFunctor (R := R) (S := S) ⋙
-        alternatingCofaceMapComplex (ModuleCat S) := sorry
-
-/-- The ordinary ring-valued alternating Cech complex of the image family is explicitly
-isomorphic to the extension of the source complex. -/
-@[stacks 0G6I "base change of the alternating Cech complex"]
-noncomputable def complexIso (f : Fin r → R) :
-    Alternating.complex (imageFamily f) S ≅
-      (complexFunctor (R := R) (S := S)).obj (Alternating.complex f R) :=
-  (alternatingCofaceMapComplex (ModuleCat S)).mapIso
-      (((CategoryTheory.CosimplicialObject.cechConerve :
-          Arrow (ModuleCat.{u} S) ⥤ CosimplicialObject (ModuleCat.{u} S)).mapIso
-        (arrowIso f).symm) ≪≫ conerveIso f) ≪≫
-    (eqToIso
-      (Functor.congr_obj (alternatingCofaceMapComplex_comp (R := R) (S := S))
-        ((ringArrow (R := R) f).cechConerve))).symm
-
-/-- Degree zero of the target extended complex is the regular `S`-module. -/
-theorem extended_X_zero_source (f : Fin r → R) :
-    (Alternating.extended (imageFamily (R := R) (S := S) f) S).X 0 =
-      ModuleCat.of S S := sorry
-
-/-- Degree zero after scalar extension is the extension of the regular `R`-module. -/
-theorem extended_X_zero_target (f : Fin r → R) :
-    ((complexFunctor (R := R) (S := S)).obj (Alternating.extended f R)).X 0 =
-      (functor (R := R) (S := S)).obj (ModuleCat.of R R) := sorry
-
-/-- Positive degree `n + 1` of the target extended complex is degree `n` of its ordinary
-complex. -/
-theorem extended_X_succ_source (f : Fin r → R) (n : ℕ) :
-    (Alternating.extended (imageFamily (R := R) (S := S) f) S).X (n + 1) =
-      (Alternating.complex (imageFamily (R := R) (S := S) f) S).X n := sorry
-
-/-- Positive degree `n + 1` after scalar extension is degree `n` after extending the ordinary
-complex. -/
-theorem extended_X_succ_target (f : Fin r → R) (n : ℕ) :
-    ((complexFunctor (R := R) (S := S)).obj (Alternating.extended f R)).X (n + 1) =
-      ((complexFunctor (R := R) (S := S)).obj (Alternating.complex f R)).X n := sorry
-
-/-- The explicit degreewise ring-valued base-change comparison. -/
-@[stacks 0G6I "degreewise base change of the extended Cech complex"]
-noncomputable def ringComponentIso (f : Fin r → R) (i : ℕ) :
-    (Alternating.extended (imageFamily (R := R) (S := S) f) S).X i ≅
-      ((complexFunctor (R := R) (S := S)).obj (Alternating.extended f R)).X i :=
-  match i with
-  | 0 =>
-      eqToIso (extended_X_zero_source f) ≪≫ (ringIso (R := R) (S := S)).symm ≪≫
-        eqToIso (extended_X_zero_target f).symm
-  | n + 1 =>
-      eqToIso (extended_X_succ_source f n) ≪≫
-        (HomologicalComplex.eval (ModuleCat S) (up ℕ) n).mapIso (complexIso f) ≪≫
-        eqToIso (extended_X_succ_target f n).symm
-
-/-- The degreewise ring-valued base-change comparisons commute with the differentials. -/
-theorem ringComponentIso_comm (f : Fin r → R)
-    (i j : ℕ) (hij : (ComplexShape.up ℕ).Rel i j) :
-    (ringComponentIso f i).hom ≫
-        ((complexFunctor (R := R) (S := S)).obj (Alternating.extended f R)).d i j =
-      (Alternating.extended (imageFamily f) S).d i j ≫ (ringComponentIso f j).hom := sorry
-
-/-- The ring-valued extended alternating Cech complex commutes with extension of scalars. -/
-@[stacks 0G6I "base change of the ring-valued extended Cech complex"]
-noncomputable def ringExtendedIso (f : Fin r → R) :
-    Alternating.extended (imageFamily (R := R) (S := S) f) S ≅
-      (complexFunctor (R := R) (S := S)).obj (Alternating.extended f R) :=
-  HomologicalComplex.Hom.isoOfComponents (ringComponentIso f) (ringComponentIso_comm f)
 
 /-- Tensoring after termwise scalar extension is the complex associated to the composite
 module functor. -/
@@ -281,21 +178,5 @@ noncomputable def tensorReassociationIso
     tensorExtendScalarsComplexIso M K ≪≫
     tensorCommComplexIso ≪≫
     extendScalarsTensorComplexIso M K
-
-/-- Lemma 15.29.3: the extended alternating Cech complex of the image family with coefficients
-`S ⊗[R] M` is canonically the scalar extension of the source extended complex. -/
-@[stacks 0G6I "Lemma 15.29.3"]
-noncomputable def extendedIso
-    (f : Fin r → R) (M : Type u) [AddCommGroup M] [Module R M] :
-    Alternating.extended (imageFamily f) (S ⊗[R] M) ≅
-      (complexFunctor (R := R) (S := S)).obj (Alternating.extended f M) :=
-  let ringCech := Alternating.extended f R
-  let tensorS :=
-    ((tensorLeft (ModuleCat.of S (S ⊗[R] M))).mapHomologicalComplex (up ℕ) :
-      CochainComplex (ModuleCat S) ℕ ⥤ CochainComplex (ModuleCat S) ℕ)
-  Tensor.extendedIso (imageFamily f) (S ⊗[R] M) ≪≫
-    tensorS.mapIso (ringExtendedIso f) ≪≫
-    tensorReassociationIso M ringCech ≪≫
-    ((complexFunctor (R := R) (S := S)).mapIso (Tensor.extendedIso f M)).symm
 
 end LocalizedModule.Away.Cech.Alternating.BaseChange

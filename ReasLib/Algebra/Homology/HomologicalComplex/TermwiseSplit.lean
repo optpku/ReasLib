@@ -40,36 +40,4 @@ def termwiseSplitMono : MorphismProperty (HomologicalComplex C c) :=
 def termwiseSplitEpi : MorphismProperty (HomologicalComplex C c) :=
   fun _ _ f ↦ ∀ i : ι, IsSplitEpi (f.f i)
 
-/-- Termwise split monomorphisms contain identities and are closed under composition. -/
-instance termwiseSplitMono_isMultiplicative : (termwiseSplitMono C c).IsMultiplicative where
-  id_mem := sorry
-  comp_mem := sorry
-
-/-- Termwise split epimorphisms contain identities and are closed under composition. -/
-instance termwiseSplitEpi_isMultiplicative : (termwiseSplitEpi C c).IsMultiplicative where
-  id_mem := sorry
-  comp_mem := sorry
-
-/-- Membership in `termwiseSplitMono` is the pointwise split-monomorphism condition. -/
-@[simp]
-theorem termwiseSplitMono_iff {K L : HomologicalComplex C c} (f : K ⟶ L) :
-    termwiseSplitMono C c f ↔ ∀ i : ι, IsSplitMono (f.f i) := sorry
-
-/-- Membership in `termwiseSplitEpi` is the pointwise split-epimorphism condition. -/
-@[simp]
-theorem termwiseSplitEpi_iff {K L : HomologicalComplex C c} (f : K ⟶ L) :
-    termwiseSplitEpi C c f ↔ ∀ i : ι, IsSplitEpi (f.f i) := sorry
-
-/-- A composite of termwise split monomorphisms is termwise split monic. -/
-theorem termwiseSplitMono_comp {K L M : HomologicalComplex C c}
-    {f : K ⟶ L} {g : L ⟶ M}
-    (hf : termwiseSplitMono C c f) (hg : termwiseSplitMono C c g) :
-    termwiseSplitMono C c (f ≫ g) := sorry
-
-/-- A composite of termwise split epimorphisms is termwise split epic. -/
-theorem termwiseSplitEpi_comp {K L M : HomologicalComplex C c}
-    {f : K ⟶ L} {g : L ⟶ M}
-    (hf : termwiseSplitEpi C c f) (hg : termwiseSplitEpi C c g) :
-    termwiseSplitEpi C c (f ≫ g) := sorry
-
 end HomologicalComplex

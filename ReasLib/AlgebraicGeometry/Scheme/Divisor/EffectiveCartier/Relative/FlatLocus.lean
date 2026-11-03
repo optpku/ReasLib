@@ -26,13 +26,5 @@ universe u
 namespace AlgebraicGeometry
 namespace IsRelativeEffectiveCartierDivisor
 
-/-- A locally finitely presented morphism is flat on an open neighborhood of the support of a
-relative effective Cartier divisor. -/
-@[stacks 062V]
-theorem exists_flat_openContaining_support_of_locallyOfFinitePresentation
-    {X S : Scheme.{u}} (f : X ⟶ S) (D : X.IdealSheafData)
-    [IsRelativeEffectiveCartierDivisor f D] [LocallyOfFinitePresentation f] :
-    ∃ U : X.Opens, (D.support : Set X) ⊆ (U : Set X) ∧ Flat (U.ι ≫ f) := sorry
-
 end IsRelativeEffectiveCartierDivisor
 end AlgebraicGeometry

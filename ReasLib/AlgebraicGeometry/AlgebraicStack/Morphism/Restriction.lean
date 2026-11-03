@@ -22,18 +22,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- The restricted morphism `W.X ⟶ X` obtained by composing the inclusion of an
-open subspace of `U` with `f : U.toGroupoids ⟶ X`. -/
-def openSubspaceToStack {S : Scheme.{u}} {U : AlgebraicSpace S}
-    {X : GroupoidsOver S} (f : U.toGroupoids ⟶ X)
-    (W : AlgebraicSpace.OpenSubspace U) : W.X.toGroupoids ⟶ X :=
-  AlgebraicSpace.toGroupoids.map W.ι ≫ f
-
-/-- `openSubspaceToStack f W` is `toGroupoids.map W.ι ≫ f`. -/
-theorem openSubspaceToStack_eq {S : Scheme.{u}} {U : AlgebraicSpace S}
-    {X : GroupoidsOver S} (f : U.toGroupoids ⟶ X)
-    (W : AlgebraicSpace.OpenSubspace U) :
-    openSubspaceToStack f W = AlgebraicSpace.toGroupoids.map W.ι ≫ f :=
-  rfl
-
 end AlgebraicGeometry.AlgebraicStack

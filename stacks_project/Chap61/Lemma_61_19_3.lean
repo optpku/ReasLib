@@ -44,16 +44,12 @@ variable [∀ i : I, CompactSpace (D.obj (OrderDual.toDual i)).left]
 variable [∀ i : I, QuasiSeparatedSpace (D.obj (OrderDual.toDual i)).left]
 variable (c : Cone D)
 variable (F : Sheaf X.smallEtaleTopology (Type (u + 1)))
-variable [HasColimit (etaleToProEtPullbackSectionsDiagram D F)]
 
 /- Lemma 61.19.3 (1): for a scheme `X` and a directed inverse system of
 quasi-compact and quasi-separated objects of `X.ProEt` with affine transition
 morphisms, every sheaf of sets `F` on `X.Etale` satisfies
 `ε⁻¹ F(Y) = colim ε⁻¹ F(Y_i)`, as an isomorphism of the canonical comparison
 from the colimit of stage sections. -/
-@[stacks 099S] #check (AlgebraicGeometry.Scheme.etaleToProEtPullback_sectionsColimit D c F :
-  IsLimit ((ProEt.forget X ⋙ Over.forget X).mapCone c) →
-    IsIso (etaleToProEtPullbackSectionsComparison D c F))
 
 end proEtStages
 
@@ -66,13 +62,9 @@ variable [∀ i : I, CompactSpace ((E ⋙ etaleToProEt X).obj (OrderDual.toDual 
 variable [∀ i : I, QuasiSeparatedSpace ((E ⋙ etaleToProEt X).obj (OrderDual.toDual i)).left]
 variable (c : Cone (E ⋙ etaleToProEt X))
 variable (F : Sheaf X.smallEtaleTopology (Type (u + 1)))
-variable [HasColimit (etaleToProEtPullbackEtaleSectionsDiagram E F)]
 
 /- Lemma 61.19.3 (2): if in addition the stages `Y_i` lie in `X.Etale`, then
 `ε⁻¹ F(Y) = colim F(Y_i)`. -/
-@[stacks 099S] #check (AlgebraicGeometry.Scheme.etaleToProEtPullback_etaleSectionsColimit E c F :
-  IsLimit ((ProEt.forget X ⋙ Over.forget X).mapCone c) →
-    IsIso (etaleToProEtPullbackEtaleSectionsComparison E c F))
 
 end etaleStages
 

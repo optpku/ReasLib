@@ -31,29 +31,4 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}} {U X : GroupoidsOver S}
 
-/-- If every object of `𝒳` admits a `τ`-covering lift along `f`, then `f`
-covers by essential image in the associated `τ`-topology. -/
-theorem coversByEssentialImage_of_existsCoveringLift (f : U ⟶ X)
-    (τ : StandardTopology)
-    (hf : ∀ {V : Over S} (y : GroupoidsOver.slice V ⟶ X),
-      Groupoids.Hom.existsCoveringLift τ f y) :
-    coversByEssentialImage f τ :=
-  sorry
-
-/-- A 1-morphism representable by algebraic spaces, surjective, and smooth
-covers by essential image in the associated étale topology. -/
-theorem coversByEssentialImage_etale (f : U ⟶ X)
-    [Groupoids.Hom.Surjective f] [Groupoids.Hom.Smooth f] :
-    coversByEssentialImage f StandardTopology.etale :=
-  sorry
-
-/-- A 1-morphism representable by algebraic spaces, surjective, flat, and
-locally of finite presentation covers by essential image in the associated
-fppf topology. -/
-theorem coversByEssentialImage_fppf (f : U ⟶ X)
-    [Groupoids.Hom.Surjective f] [Groupoids.Hom.Flat f]
-    [Groupoids.Hom.LocallyOfFinitePresentation f] :
-    coversByEssentialImage f StandardTopology.fppf :=
-  sorry
-
 end AlgebraicGeometry.GroupoidsOver

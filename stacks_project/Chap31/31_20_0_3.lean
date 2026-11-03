@@ -33,8 +33,3 @@ classes of their germs in the associated graded ring of the generated stalk idea
         →ₐ[X.presheaf.stalk x ⧸ germIdeal f x hx]
           Ideal.AssociatedGraded.ring (germIdeal f x hx))
 
-#check (AlgebraicGeometry.RingedSpace.SectionSequence.stalkAssociatedGradedMap_X :
-  ∀ {X : AlgebraicGeometry.RingedSpace.{u}} {U : Opens X} {r : ℕ}
-    (f : Fin r → X.presheaf.obj (op U)) (x : X) (hx : x ∈ U) (i : Fin r),
-      stalkAssociatedGradedMap f x hx (MvPolynomial.X i) =
-        Ideal.AssociatedGraded.degreeOne (germGenerator f x hx i))

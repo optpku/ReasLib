@@ -23,5 +23,4 @@ is owned by `ReasLib.Topology.Bases.Generate`.
 
 /- Definition 5.5.4: a family generates the ambient topology exactly when its finite-intersection
 closure is a topological basis. -/
-@[stacks 08ZI]
-#check @TopologicalSpace.eq_generateFrom_iff_isTopologicalBasis_finiteInterClosure
+

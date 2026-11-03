@@ -22,7 +22,4 @@ that `Z ⟶ S` is flat, of finite presentation, and of relative dimension `≤ r
 The group homomorphism
 `FreeAbelianGroup (f.HilbertClosedSubscheme r) →+ f.FiberCycleFamily (r : ℤ)`
 sends `∑ nᵢ [Zᵢ]` to `∑ nᵢ [Zᵢ/X/S]ᵣ`. -/
-@[stacks 0H6V]
-#check (AlgebraicGeometry.Scheme.Hom.hilbertCycleClass f r :
-  FreeAbelianGroup (f.HilbertClosedSubscheme r) →+
-    f.FiberCycleFamily (r : ℤ))
+

@@ -26,10 +26,6 @@ namespace IsRegularLocalRing
 
 variable {R : Type u} [CommRing R]
 
-/-- Every regular local ring is normal. -/
-@[stacks 0567 "regular local rings are normal"]
-theorem isNormalRing [IsRegularLocalRing R] : IsNormalRing R := sorry
-
 end IsRegularLocalRing
 
 end

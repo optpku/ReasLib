@@ -14,7 +14,4 @@ open scoped Bicategory
 universe u
 
 /- Representable flatness for morphisms of lifted groupoid fibrations. -/
-#check (AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.Flat :
-  ∀ {S : Scheme.{u}}
-    {X Y : FiberedCategoryOver.Groupoids.{u + 1, u, u + 1, u + 1} (Over S)},
-    (X ⟶ Y) → Prop)
+

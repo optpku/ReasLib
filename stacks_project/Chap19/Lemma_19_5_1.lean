@@ -24,7 +24,5 @@ variable (X : RingedSpace)
   (inferInstance : EnoughInjectives X.Modules)
 
 /- Lemma 19.5.1: sheaves of `𝒪_X`-modules admit functorial injective embeddings. -/
-@[stacks 01DI "functorial injective embeddings"] #check
-  (inferInstance : HasFunctorialInjectives X.Modules)
 
 end AlgebraicGeometry.RingedSpace

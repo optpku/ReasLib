@@ -21,8 +21,3 @@ universe u
     (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A))))),
     A →+* globalSectionsRing X)
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.baseLinear :
-  ∀ {A : Type u} [CommRing A]
-    {X : AlgebraicSpace (Spec (CommRingCat.of A))}
-    (f : X ⟶ ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A))))),
-    Linear A (Modules X))

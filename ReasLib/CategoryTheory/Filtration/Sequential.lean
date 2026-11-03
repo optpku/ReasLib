@@ -54,11 +54,6 @@ abbrev cocone {P : C} (F : SequentialColimitFiltration P) : Cocone F.diagram :=
 abbrev coconeApp {P : C} (F : SequentialColimitFiltration P) (n : ℕ) : F.stage n ⟶ P :=
   F.toCocone.app n
 
-/-- The stage maps of a sequential colimit filtration commute with its cocone maps. -/
-@[reassoc]
-theorem step_comp_coconeApp {P : C} (F : SequentialColimitFiltration P) (n : ℕ) :
-    F.step n ≫ F.coconeApp (n + 1) = F.coconeApp n := sorry
-
 /-- A sequential colimit filtration supplies the colimit of its stage diagram. -/
 instance instHasColimit {P : C} (F : SequentialColimitFiltration P) : HasColimit F.diagram :=
   HasColimit.mk ⟨F.cocone, F.isColimit⟩
@@ -72,20 +67,6 @@ object presented by the filtration. -/
 noncomputable def colimitComparison {P : C} (F : SequentialColimitFiltration P) :
     colimit F.diagram ≅ P :=
   (colimit.isColimit F.diagram).coconePointUniqueUpToIso F.isColimit
-
-/-- The canonical colimit coprojection followed by the colimit comparison is the supplied stage
-cocone map. -/
-@[reassoc]
-theorem colimit_ι_comp_colimitComparison_hom {P : C} (F : SequentialColimitFiltration P)
-    (n : ℕ) :
-    colimit.ι F.diagram n ≫ F.colimitComparison.hom = F.coconeApp n := sorry
-
-/-- The supplied stage cocone map followed by the inverse colimit comparison is the canonical
-colimit coprojection. -/
-@[reassoc]
-theorem coconeApp_comp_colimitComparison_inv {P : C} (F : SequentialColimitFiltration P)
-    (n : ℕ) :
-    F.coconeApp n ≫ F.colimitComparison.inv = colimit.ι F.diagram n := sorry
 
 /-- Construct a sequential colimit filtration from a stage diagram with a selected colimit
 comparison. -/
@@ -103,17 +84,6 @@ section
 
 variable [Preadditive C] [HasCountableCoproducts C]
 
-/-- The telescope relation of a sequential colimit filtration vanishes after the coproduct map
-induced by its cocone. -/
-theorem telescopeCompDescZero {P : C} (F : SequentialColimitFiltration P) :
-    Limits.Sequential.telescopeMap F.diagram ≫ Limits.Sigma.desc F.toCocone.app = 0 := sorry
-
-/-- The telescope short complex associated to a sequential colimit filtration. -/
-noncomputable abbrev telescopeShortComplex {P : C} (F : SequentialColimitFiltration P) :
-    ShortComplex C :=
-  ShortComplex.mk (Limits.Sequential.telescopeMap F.diagram) (Limits.Sigma.desc F.toCocone.app)
-    F.telescopeCompDescZero
-
 end
 
 section
@@ -122,12 +92,6 @@ variable [Abelian C] [HasColimitsOfShape ℕ C] [HasExactColimitsOfShape ℕ C]
 
 -- Local instance justification (instance diamond): the named sequential-colimit bridge cannot be
 -- global because `HasCountableCoproducts → HasFiniteCoproducts` would create a search cycle.
-local instance hasCountableCoproducts : HasCountableCoproducts C :=
-  hasCountableCoproducts_of_sequentialColimits
-
-/-- The telescope short complex of a sequential colimit filtration is short exact. -/
-theorem telescopeShortExact {P : C} (F : SequentialColimitFiltration P) :
-    F.telescopeShortComplex.ShortExact := sorry
 
 end
 

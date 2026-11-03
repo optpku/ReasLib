@@ -33,17 +33,6 @@ def phPrecoverage : Precoverage Scheme.{u} where
   coverings := fun T ↦ {R | ∃ (ι : Type u) (X : ι → Scheme.{u})
     (π : ∀ i, X i ⟶ T), R = Presieve.ofArrows X π ∧ PhCovering X π}
 
-/-- A presieve belongs to the `ph` precoverage exactly when it is represented
-by an indexed `ph` covering family. -/
-theorem mem_phPrecoverage_iff {T : Scheme.{u}} {R : Presieve T} :
-    R ∈ phPrecoverage T ↔
-      ∃ (ι : Type u) (X : ι → Scheme.{u}) (π : ∀ i, X i ⟶ T),
-        R = Presieve.ofArrows X π ∧ PhCovering X π := sorry
-
 end Scheme
-
-/-- An explicit small presentation of a big `ph` site. -/
-abbrev ChosenBigPhSite : Type (max (u + 1) (v + 1)) :=
-  ChosenBigSite.{u, v} Scheme.phPrecoverage
 
 end AlgebraicGeometry

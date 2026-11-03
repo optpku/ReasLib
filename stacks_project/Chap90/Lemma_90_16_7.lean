@@ -21,7 +21,7 @@ surjectivity of fibre automorphism maps along surjections or small extensions.
 @[expose] public section
 
 open CategoryTheory Functor Limits
-open ArtinianLocalAlgCat (IsSmallExtension)
+
 open Fiber
 open scoped CategoricalPullback
 
@@ -38,21 +38,4 @@ with `f2` surjective, the induced map on isomorphism classes of the 2-fibre prod
 of fibres is injective; `fiberAutHom p f φ` is surjective for every cocartesian lift
 over a surjection; and the same automorphism map is surjective along every small
 extension. -/
-@[stacks 06J8] #check (CategoryTheory.Functor.hasRimSchlessinger_isoClass_tfae :
-    ∀ (p : F ⥤ ArtinianLocalAlgCat Λ k) [HasRimSchlessinger p]
-      (χ : p.op.Cleavage),
-    List.TFAE
-      [HasRimSchlessinger (CategoryOfElements.π (isoClassFunctor p)),
-        ∀ {A A1 A2 : ArtinianLocalAlgCat Λ k} (f1 : A1 ⟶ A) (f2 : A2 ⟶ A),
-          Function.Surjective f2.hom →
-            Function.Injective (fiberProductIsoClassComparison p χ f1 f2),
-        ∀ {A' A : ArtinianLocalAlgCat Λ k} (f : A' ⟶ A)
-          {x' : p.Fiber A'} {x : p.Fiber A}
-          (φ : fiberInclusion.obj x' ⟶ fiberInclusion.obj x)
-          [p.IsHomLift f φ] [p.IsCocartesian f φ],
-          Function.Surjective f.hom → Function.Surjective (fiberAutHom p f φ),
-        ∀ {A' A : ArtinianLocalAlgCat Λ k} (f : A' ⟶ A)
-          {x' : p.Fiber A'} {x : p.Fiber A}
-          (φ : fiberInclusion.obj x' ⟶ fiberInclusion.obj x)
-          [p.IsHomLift f φ] [p.IsCocartesian f φ],
-          IsSmallExtension f → Function.Surjective (fiberAutHom p f φ)])
+

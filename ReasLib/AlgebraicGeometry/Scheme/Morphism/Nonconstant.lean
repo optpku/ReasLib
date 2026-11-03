@@ -20,8 +20,4 @@ namespace AlgebraicGeometry.Scheme.Hom
 def IsNonconstant {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop :=
   ∃ x y : X, f x ≠ f y
 
-/-- A scheme morphism is nonconstant if and only if its map on points is not constant. -/
-theorem isNonconstant_iff_not_isConstant {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    f.IsNonconstant ↔ ¬ ∀ x y : X, f x = f y := sorry
-
 end AlgebraicGeometry.Scheme.Hom

@@ -18,13 +18,4 @@ open scoped DerivedCategory.CohomologyIn
 universe v
 
 /- Lemma 48.31.1 -/
-@[stacks 0G4W]
-#check (AlgebraicGeometry.Scheme.ModuleDerived.DeligneSystem.extensionByZero_pushforwardIso :
-  ∀ {X Y : Scheme.{v}} (f : X ⟶ Y)
-    [IsNoetherian X] [IsNoetherian Y]
-    [IsProper f] (V : Y.Opens)
-    [IsNoetherian V]
-    [IsNoetherian (f ⁻¹ᵁ V)],
-    AlgebraicGeometry.Scheme.ModuleDerived.properPushforward (f ∣_ V) ⋙
-        AlgebraicGeometry.Scheme.ModuleDerived.DeligneSystem.extensionByZero V.ι ≅
-      AlgebraicGeometry.Scheme.ModuleDerived.DeligneSystem.properPushforwardLim f (V := V))
+

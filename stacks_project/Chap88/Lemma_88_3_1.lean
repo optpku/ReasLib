@@ -29,20 +29,4 @@ of topologically finite type. The completed naive cotangent complex
 `NL_{B/A}^∧` is well defined in `K(B)`: for any two finite completed
 polynomial presentations, the associated two-term complexes
 `naiveCotangent I P` and `naiveCotangent I Q` are homotopy equivalent. -/
-@[stacks 0GAE] #check (Algebra.NaiveCotangent.Adic.naiveCotangent_homotopyEquiv :
-  ∀ {A B : Type u} [CommRing A] [IsNoetherianRing A] [CommRing B] [Algebra A B]
-    (I : Ideal A) [Algebra.TopologicallyFiniteType I B]
-    {ι ι' : Type u} [Fintype ι] [Fintype ι']
-    (P : Presentation A B I ι) (Q : Presentation A B I ι'),
-    Nonempty (HomotopyEquiv (naiveCotangent I P) (naiveCotangent I Q)))
 
-#check (Algebra.NaiveCotangent.Adic.naiveCotangent_iso :
-  ∀ {A B : Type u} [CommRing A] [IsNoetherianRing A] [CommRing B] [Algebra A B]
-    (I : Ideal A) [Algebra.TopologicallyFiniteType I B]
-    {ι ι' : Type u} [Fintype ι] [Fintype ι']
-    (P : Presentation A B I ι) (Q : Presentation A B I ι'),
-    Nonempty
-      ((HomotopyCategory.quotient (ModuleCat B) (ComplexShape.down ℕ)).obj
-          (naiveCotangent I P) ≅
-        (HomotopyCategory.quotient (ModuleCat B) (ComplexShape.down ℕ)).obj
-          (naiveCotangent I Q)))

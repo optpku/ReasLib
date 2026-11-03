@@ -36,32 +36,17 @@ variable (ha : IsHomotopyEquivalence a) (e : HomotopyEquiv U V)
 
 /- Lemma 14.27.2 (1): a simplicial homotopy equivalence induces a chain-homotopy equivalence
 on alternating-face chain complexes. -/
-@[stacks 019T "Lemma 14.27.2 (1)"]
-#check (ha.alternatingFace :
-  HomologicalComplex.homotopyEquivalences A (ComplexShape.down ℕ)
-    ((alternatingFaceMapComplex A).map a))
 
 /- The canonical owner also exposes preservation as an assumption-minimal inclusion of
 morphism properties. -/
-#check (homotopyEquivalences.alternatingFace (A := A) :
-  homotopyEquivalences A ≤
-    (HomologicalComplex.homotopyEquivalences A (ComplexShape.down ℕ)).inverseImage
-      (alternatingFaceMapComplex A))
 
 /- The structured companion retains the chosen simplicial homotopy inverse. -/
-#check (e.alternatingFace :
-  HomRel.Equiv (homotopic A (ComplexShape.down ℕ))
-    ((alternatingFaceMapComplex A).obj U) ((alternatingFaceMapComplex A).obj V))
 
 section QuasiIso
 
 variable [CategoryWithHomology A]
 
 /- Canonical quasi-isomorphism consequence at the weaker category-with-homology layer. -/
-#check (homotopyEquivalences.alternatingFace.le_quasiIso (A := A) :
-  homotopyEquivalences A ≤
-    (HomologicalComplex.quasiIso A (ComplexShape.down ℕ)).inverseImage
-      (alternatingFaceMapComplex A))
 
 end QuasiIso
 
@@ -75,27 +60,12 @@ variable (ha : IsHomotopyEquivalence a) (e : HomotopyEquiv U V)
 
 /- Lemma 14.27.2 (2): in an abelian category, a simplicial homotopy equivalence induces a
 chain-homotopy equivalence on normalized Moore complexes. -/
-@[stacks 019T "Lemma 14.27.2 (2)"]
-#check (ha.normalizedMoore :
-  HomologicalComplex.homotopyEquivalences A (ComplexShape.down ℕ)
-    ((normalizedMooreComplex A).map a))
 
 /- The canonical owner also exposes preservation as an inclusion of morphism properties. -/
-#check (homotopyEquivalences.normalizedMoore (A := A) :
-  homotopyEquivalences A ≤
-    (HomologicalComplex.homotopyEquivalences A (ComplexShape.down ℕ)).inverseImage
-      (normalizedMooreComplex A))
 
 /- The structured companion retains the chosen simplicial homotopy inverse. -/
-#check (e.normalizedMoore :
-  HomRel.Equiv (homotopic A (ComplexShape.down ℕ))
-    ((normalizedMooreComplex A).obj U) ((normalizedMooreComplex A).obj V))
 
 /- Canonical quasi-isomorphism consequence for normalized Moore complexes. -/
-#check (homotopyEquivalences.normalizedMoore.le_quasiIso (A := A) :
-  homotopyEquivalences A ≤
-    (HomologicalComplex.quasiIso A (ComplexShape.down ℕ)).inverseImage
-      (normalizedMooreComplex A))
 
 end NormalizedMoore
 

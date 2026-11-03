@@ -17,11 +17,4 @@ universe u
 
 namespace AlgebraicGeometry.Syntomic
 
-/-- Syntomicity of scheme morphisms is local on the source for the syntomic precoverage. -/
-instance isLocalAtSourceSyntomic :
-    CategoryTheory.MorphismProperty.IsLocalAtSource
-      (@AlgebraicGeometry.Syntomic :
-        CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.bigSyntomicPrecoverage := sorry
-
 end AlgebraicGeometry.Syntomic

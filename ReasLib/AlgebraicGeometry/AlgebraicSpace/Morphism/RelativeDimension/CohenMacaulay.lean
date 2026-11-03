@@ -21,17 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A locally finitely presented Cohen–Macaulay morphism of algebraic spaces admits
-a pairwise disjoint clopen cover of its source indexed by natural numbers, with
-relative dimension `d` on the `d`-th open subspace. -/
-theorem exists_clopen_relativeDimension_decomposition
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFinitePresentation f] [CohenMacaulay f] :
-    ∃ U : ℕ → OpenSubspace X,
-      (⋃ d, (U d).pointsSet) = Set.univ ∧
-        Pairwise (fun d e ↦ Disjoint (U d).pointsSet (U e).pointsSet) ∧
-        (∀ d, IsClopen (U d).pointsSet) ∧
-        ∀ d, RelativeDimension ((U d).ι ≫ f) d :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

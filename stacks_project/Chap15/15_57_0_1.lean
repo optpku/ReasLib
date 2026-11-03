@@ -18,5 +18,4 @@ import StacksCheckRecall
 -/
 
 /- 15.57.0.1 (064G): fixed-factor tensoring admits a bounded-above left derived functor. -/
-@[stacks 064G "bounded-above fixed-factor derived tensor existence"]
-#check @ModuleCat.BoundedAbove.tensorRight_hasLeftDerived
+

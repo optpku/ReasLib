@@ -55,9 +55,6 @@ instance (priority := 100) const (X : Type w) [Finite X] :
     ((Functor.const C).obj X).ObjFinite :=
   ⟨fun _ ↦ inferInstanceAs (Finite X)⟩
 
-/-- Objectwise finiteness is invariant under natural isomorphism. -/
-theorem ofIso {F G : C ⥤ Type w} (e : F ≅ G) [F.ObjFinite] : G.ObjFinite := sorry
-
 end ObjFinite
 
 namespace ObjNonempty
@@ -71,9 +68,6 @@ instance (priority := 100) comp {D : Type*} [Category D]
 instance (priority := 100) const (X : Type w) [Nonempty X] :
     ((Functor.const C).obj X).ObjNonempty :=
   ⟨fun _ ↦ inferInstanceAs (Nonempty X)⟩
-
-/-- Objectwise nonemptiness is invariant under natural isomorphism. -/
-theorem ofIso {F G : C ⥤ Type w} (e : F ≅ G) [F.ObjNonempty] : G.ObjNonempty := sorry
 
 end ObjNonempty
 

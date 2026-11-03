@@ -18,8 +18,3 @@ variable {f : Z ⟶ Z'} {i : Z ⟶ X} {i' : Z' ⟶ X'} {g : X ⟶ X'}
 variable [IsImmersion i] [IsImmersion i']
 variable (sq : CommSq f i i' g)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.map sq :
-    (AlgebraicGeometry.AlgebraicSpace.Modules.pullback f).obj
-      (AlgebraicGeometry.AlgebraicSpace.Hom.conormalSheaf i') ⟶
-      AlgebraicGeometry.AlgebraicSpace.Hom.conormalSheaf i)

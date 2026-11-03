@@ -42,11 +42,6 @@ variable {k : Type u} [Field k] {X : Scheme.{u}}
 
 include h_projective hf h_irr h_dim
 
-/-- A reduced projective scheme over a field mapping to the projective line with
-nonempty irreducible fibres of constant dimension `d` has dimension `d + 1`. -/
-theorem topologicalKrullDim_eq_succ_of_irreducibleFibers :
-    topologicalKrullDim X = (d + 1 : WithBot ℕ∞) := sorry
-
 section
 
 variable (X0 : irreducibleComponents X)
@@ -56,32 +51,6 @@ variable (X0 : irreducibleComponents X)
 
 include hX0
 
-/-- Every fibre of the restriction to an irreducible component of dimension `d + 1`
-has dimension `d` when a reduced projective scheme over a field maps to the projective
-line with nonempty irreducible fibres of constant dimension `d`. -/
-theorem fiber_topologicalKrullDim_irreducibleComponent :
-    topologicalKrullDim ((X.irreducibleComponentSubschemeι X0 ≫ f).fiber t) =
-      (d : WithBot ℕ∞) := sorry
-
-/-- For a reduced projective scheme over a field mapping to the projective line with
-nonempty irreducible fibres of constant dimension `d`, the fibre comparison from an
-irreducible component of dimension `d + 1` is surjective. -/
-theorem surjective_compFiberToBaseFiber_irreducibleComponent :
-    Surjective (compFiberToBaseFiber (X.irreducibleComponentSubschemeι X0) f t) := sorry
-
-/-- For a reduced projective scheme over a field mapping to the projective line with
-nonempty irreducible fibres of constant dimension `d`, the fibres of its restriction
-to an irreducible component of dimension `d + 1` have the same underlying subsets
-of the scheme as the original fibres. -/
-theorem range_fiberι_irreducibleComponent_eq :
-    Set.range ((X.irreducibleComponentSubschemeι X0 ≫ f).fiberι t ≫
-      X.irreducibleComponentSubschemeι X0) =
-      Set.range (f.fiberι t) := sorry
-
 end
-
-/-- A reduced projective scheme over a field mapping to the projective line with
-nonempty irreducible fibres of constant finite dimension is irreducible. -/
-theorem irreducibleSpace_of_irreducibleFibers : IrreducibleSpace X := sorry
 
 end AlgebraicGeometry.Scheme.Hom

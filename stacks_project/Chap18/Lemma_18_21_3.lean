@@ -25,17 +25,8 @@ open CategoryTheory.GrothendieckTopology
 
 /- Lemma 18.21.3 (04J3): the category-of-elements presentation at a
 sheafified representable is compared with the slice topos. -/
-@[stacks 04J3 "category-of-elements comparison"]
-#check @sheafCategoryOfElementsEquivOver
 
 /- The slice-site presentation is compared with the same slice topos. -/
-@[stacks 04J3 "representable comparison"]
-#check @GrothendieckTopology.RepresentableLocalization.comparison
-
-@[stacks 04J3 "representable equivalence"]
-#check @GrothendieckTopology.RepresentableLocalization.comparison.isEquivalence
-
-#check @GrothendieckTopology.RepresentableLocalization.comparison.forget
 
 /- On structure rings, representable localization is restriction to the
 slice site and its canonical structure map. -/

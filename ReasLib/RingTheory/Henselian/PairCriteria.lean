@@ -54,59 +54,9 @@ def SatisfiesGabberRootCriterion (I : Ideal A) : Prop :=
 
 namespace HenselianPairCriteria
 
-/-- Lemma 15.11.6: henselianity, etale-section lifting, finite- and integral-algebra idempotent
-lifting, and Gabber's root criterion are equivalent. -/
-@[stacks 09XI "Lemma 15.11.6"]
-theorem tfae (I : Ideal A) :
-    List.TFAE
-      [ HenselianRing A I
-      , I.HasEtaleLiftProperty
-      , Ideal.HasFiniteAlgebraIdempotentLifting.{u, u} (A := A) I
-      , Ideal.HasIntegralAlgebraIdempotentLifting.{u, u} (A := A) I
-      , I.SatisfiesGabberRootCriterion
-      ] := sorry
-
-/-- Henselianity is equivalent to lifting etale sections modulo the ideal. -/
-@[stacks 09XI "henselianity and etale-section lifting"]
-theorem henselian_iff_etaleLift (I : Ideal A) :
-    HenselianRing A I ↔ I.HasEtaleLiftProperty := sorry
-
-/-- Henselianity is equivalent to idempotent lifting for finite algebras. -/
-@[stacks 09XI "henselianity and finite-algebra idempotent lifting"]
-theorem henselian_iff_finiteIdempotentLifting (I : Ideal A) :
-    HenselianRing A I ↔
-      Ideal.HasFiniteAlgebraIdempotentLifting.{u, u} (A := A) I := sorry
-
-/-- Henselianity is equivalent to idempotent lifting for integral algebras. -/
-@[stacks 09XI "henselianity and integral-algebra idempotent lifting"]
-theorem henselian_iff_integralIdempotentLifting (I : Ideal A) :
-    HenselianRing A I ↔
-      Ideal.HasIntegralAlgebraIdempotentLifting.{u, u} (A := A) I := sorry
-
-/-- Henselianity is equivalent to Gabber's Jacobson-plus-root criterion. -/
-@[stacks 09XI "henselianity and the Gabber root criterion"]
-theorem henselian_iff_gabber (I : Ideal A) :
-    HenselianRing A I ↔ I.SatisfiesGabberRootCriterion := sorry
-
-/-- A henselian pair has bijective reduction on idempotents for the identity algebra. -/
-@[stacks 09XI "idempotents modulo a henselian ideal"]
-theorem idempotentMap_bijective (I : Ideal A) [HenselianRing A I] :
-    Function.Bijective (Ideal.Quotient.mk I).idempotentMap := sorry
-
 end HenselianPairCriteria
 
 namespace SatisfiesGabberRootCriterion
-
-/-- Gabber's root criterion implies that the pair is henselian. -/
-@[stacks 09XI "Gabber criterion implies henselianity"]
-theorem henselianRing {I : Ideal A} (hI : I.SatisfiesGabberRootCriterion) :
-    HenselianRing A I := sorry
-
-/-- The root in `1 + I` supplied by Gabber's criterion is unique. -/
-@[stacks 09XI "uniqueness in the Gabber root criterion"]
-theorem existsUnique {I : Ideal A} (hI : I.SatisfiesGabberRootCriterion)
-    {f : A[X]} (hf : I.IsGabberHenselPolynomial f) :
-    ∃! i : I, f.IsRoot (1 + ↑i) := sorry
 
 end SatisfiesGabberRootCriterion
 

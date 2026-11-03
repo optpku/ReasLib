@@ -30,33 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.RelativeCycle
 
-#check (AlgebraicGeometry.RelativeCycle.isEquidimensional_zero :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (r : ℕ),
-    Equidimensional (0 : f.FiberCycleFamily r))
-
-#check (AlgebraicGeometry.RelativeCycle.isEquidimensional_add :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (r : ℕ)
-    {α β : f.FiberCycleFamily r},
-    Equidimensional α → Equidimensional β → Equidimensional (α + β))
-
-#check (AlgebraicGeometry.RelativeCycle.isEquidimensional_neg :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (r : ℕ) {α : f.FiberCycleFamily r},
-    Equidimensional α → Equidimensional (-α))
-
-#check (AlgebraicGeometry.RelativeCycle.equidimensional :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (r : ℕ) [IsLocallyNoetherian S], AddSubgroup (f.FiberCycleFamily r))
-
-#check (AlgebraicGeometry.RelativeCycle.mem_equidimensional :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (r : ℕ) [IsLocallyNoetherian S]
-    (α : f.FiberCycleFamily r),
-    α ∈ equidimensional f r ↔ IsRelative α ∧ Equidimensional α)
-
-#check (AlgebraicGeometry.RelativeCycle.mem_equidimensional_iff_support :
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (r : ℕ) [IsLocallyNoetherian S]
-    (α : f.FiberCycleFamily r),
-    α ∈ equidimensional f r ↔
-      IsRelative α ∧
-        ∃ W : X.IdealSheafData,
-          support α ⊆ W.support ∧ RelativeDimensionLE (W.subschemeι ≫ f) r)
-
 end AlgebraicGeometry.RelativeCycle

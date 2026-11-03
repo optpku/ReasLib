@@ -31,25 +31,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Let `X` be a quasi-compact algebraic space locally of finite presentation over
-a quasi-compact, absolutely quasi-separated algebraic space `B`. A finite-type
-quasi-coherent module on `X` that is finitely presented and flat over a
-quasi-compact open subspace `U` of `B` has a finitely presented strict transform
-flat over the new base after a blowup in a finitely presented closed center
-disjoint from `U`. -/
-theorem exists_isAdmissibleBlowup_flattening
-    {S : Scheme.{u}} {B X : AlgebraicSpace S}
-    [IsQuasiCompact B] [IsAbsolutelyQuasiSeparated B] [IsQuasiCompact X]
-    (f : X ⟶ B) [LocallyOfFinitePresentation f]
-    (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
-    (U : OpenSubspace B) [IsQuasiCompact U.X]
-    [((Modules.pullback (pullback.fst f U.ι)).obj F).IsFinitePresentation]
-    (h_flat : Modules.flatOver
-      ((Modules.pullback (pullback.fst f U.ι)).obj F) (pullback.snd f U.ι)) :
-    ∃ (B' : AlgebraicSpace S) (b : B' ⟶ B) (Z : ClosedSubspace B),
-      IsBlowup b Z ∧ FinitePresentation Z.ι ∧ Disjoint Z.pointsSet U.pointsSet ∧
-        let F' := strictTransformModule b (Z.inverseImageSubspace b) f F
-        F'.IsFinitePresentation ∧ Modules.flatOver F' (pullback.snd f b) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

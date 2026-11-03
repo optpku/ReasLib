@@ -23,10 +23,4 @@ universe u v
 
 namespace Algebra.Smooth
 
-/-- A smooth algebra over a field is a regular ring. -/
-@[stacks 00TT "regularity of smooth algebras over fields"]
-theorem isRegularRing_of_field
-    {k : Type u} {S : Type v} [Field k] [CommRing S] [Algebra k S] [Algebra.Smooth k S] :
-    IsRegularRing S := sorry
-
 end Algebra.Smooth

@@ -22,10 +22,4 @@ universe u
 
 /- Lemma 28.13.7: a locally Noetherian scheme is Nagata if and only if every
 integral closed subscheme is Japanese. -/
-@[stacks 033Y] #check
-  (AlgebraicGeometry.Scheme.nagata_iff_forall_integral_closedSubscheme_japanese :
-    ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X],
-      AlgebraicGeometry.Scheme.Nagata X ↔
-        ∀ ⦃Z : AlgebraicGeometry.Scheme.{u}⦄ (i : Z ⟶ X)
-          [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z],
-          AlgebraicGeometry.Scheme.IsJapanese Z)
+

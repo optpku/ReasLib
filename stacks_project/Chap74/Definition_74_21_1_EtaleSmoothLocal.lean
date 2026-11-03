@@ -18,7 +18,3 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSmoothLocal
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.IsEtaleSmoothLocalAtSourceAndTarget :
-    {S : AlgebraicGeometry.Scheme.{u}} →
-      CategoryTheory.MorphismProperty (AlgebraicGeometry.AlgebraicSpace S) → Prop)

@@ -22,5 +22,4 @@ The reusable quotient compatibility of a chosen henselization is owned by
 
 /- Chap10 Lemma 10 156 2, tag 05WQ: quotienting a henselization by the image
 of a proper base ideal yields a henselization of the base quotient. -/
-@[stacks 05WQ]
-#check @IsHenselizationOf.quotient
+

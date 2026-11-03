@@ -52,27 +52,6 @@ theorem IsProperOver.mono
     ((Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ f)
     inferInstance hZ
 
-/-- Properness of a closed subset over a base is equivalent to properness for some, equivalently
-every, closed-subscheme structure with the same underlying closed subset. -/
-@[stacks 0CYL]
-theorem isProperOver_tfae
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
-    (Z : TopologicalSpace.Closeds X) :
-    List.TFAE [
-      IsProperOver f Z,
-      ∃ T : Scheme.ClosedSubschemeStructure Z, IsProper (T.ι ≫ f),
-      ∀ T : Scheme.ClosedSubschemeStructure Z, IsProper (T.ι ≫ f)
-    ] := sorry
-
-/-- Properness of a closed subset over a base is preserved by inverse image in a cartesian
-square. -/
-theorem IsProperOver.preimage
-    {X' X S' S : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ S'}
-    {f : X ⟶ S} {g : S' ⟶ S} (sq : IsPullback g' f' f g)
-    [LocallyOfFiniteType f] (Z : TopologicalSpace.Closeds X)
-    [IsProperOver f Z] :
-    IsProperOver f' (Z.preimage g'.continuous) := sorry
-
 end ClosedSubset
 
 end AlgebraicGeometry

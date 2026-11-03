@@ -20,17 +20,6 @@ canonically and functorially in `U`. The identification is the isomorphism
 `Hom.Conormal.restrictEtale` of quasi-coherent `𝒪_{Z_U}`-modules, with
 `Z_U` realised as `pullback i φ` and restriction as `Modules.pullback` along
 `Hom.Conormal.toZ`. -/
-@[stacks 04CO]
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.restrictEtale :
-  ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsImmersion i]
-    {U : Over S} (φ : ofOver U ⟶ X) [Etale φ],
-    (Modules.pullback (Hom.Conormal.toZ i φ)).obj (Hom.conormalSheaf i) ≅
-      Hom.conormalSheaf (Hom.Conormal.ι i φ))
-
-
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.instIsScheme_space :
-  ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsImmersion i]
-    {U : Over S} (φ : ofOver U ⟶ X) [Etale φ], IsScheme (Hom.Conormal.space i φ))
 
 section
 
@@ -42,13 +31,3 @@ variable {U : Over S} (φ : ofOver U ⟶ X) [Etale φ]
 
 end
 
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.Conormal.restrictEtale_natural :
-  ∀ {S : Scheme.{u}} {Z X : AlgebraicSpace S} (i : Z ⟶ X) [IsImmersion i]
-    {U : Over S} (φ : ofOver U ⟶ X) [Etale φ]
-    {V : Over S} (ψ : ofOver V ⟶ X) [Etale ψ] (f : ofOver U ⟶ ofOver V)
-    (hf : f ≫ ψ = φ),
-    (Modules.pullback (Hom.Conormal.spaceMap i φ ψ f hf)).map
-        (Hom.Conormal.restrictEtale i ψ).hom ≫
-        Hom.Conormal.map (Hom.Conormal.chartSq i φ ψ f hf) =
-      (Hom.Conormal.restrictEtaleToZReassoc i φ ψ f hf).hom ≫
-        (Hom.Conormal.restrictEtale i φ).hom)

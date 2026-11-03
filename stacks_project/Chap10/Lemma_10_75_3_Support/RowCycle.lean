@@ -16,6 +16,6 @@ declarations. Downstream support uses the canonical antidiagonal and staircase A
 -/
 
 #check @totalAntidiagonalLift_totalToRowCokernelComponent
-#check @totalAntidiagonalLift_cycleOfStaircase
+
 #check @extendAntidiagonalFamily
 #check @staircaseTransport_comm

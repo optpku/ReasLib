@@ -76,9 +76,6 @@ variable {k : Type u} [Field k] (V : SchemeOverField k)
 
 #check (Variety V : Prop)
 
-#check (variety_iff V :
-  Variety V ↔ IsIntegral V.left ∧ IsSeparated V.hom ∧ Scheme.Hom.FiniteType V.hom)
-
 end
 
 section
@@ -107,7 +104,5 @@ variable (K : Type u) [Field K] (i : ℕ)
 
 /- Exercise 111.65.1 (Definitions) (9) -/
 @[stacks 0GY9] #check (Field.IsCr K i : Prop)
-
-#check Field.isCr_iff
 
 end

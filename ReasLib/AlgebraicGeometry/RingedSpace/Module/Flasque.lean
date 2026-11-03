@@ -48,15 +48,4 @@ additive sheaf. -/
 theorem mem_flasque_iff (F : X.Modules) :
     flasque X F ↔ TopCat.Sheaf.IsFlasque ((moduleUnderlyingSheaf X).obj F) := Iff.rfl
 
-/-- The zero module sheaf is flasque. -/
-theorem flasque_zero : flasque X (0 : X.Modules) := sorry
-
-/-- Flasqueness of module sheaves is invariant under isomorphism. -/
-theorem flasque_of_iso {F G : X.Modules} (e : F ≅ G) (hF : flasque X F) :
-    flasque X G := sorry
-
-/-- Finite coproducts of flasque module sheaves are flasque. -/
-theorem flasque_coproduct {J : Type*} [Finite J] (F : J → X.Modules) [HasCoproduct F]
-    (hF : ∀ j, flasque X (F j)) : flasque X (∐ F) := sorry
-
 end AlgebraicGeometry.RingedSpace.Modules

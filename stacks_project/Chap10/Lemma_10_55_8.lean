@@ -27,9 +27,6 @@ finite free. -/
 
 /- Lemma 10.55.8 (2): module rank descends to an additive map
 `K₀(R) →+ ℤ`. -/
-@[stacks 00JJ "rank homomorphism"]
-#check @CategoryTheory.ModuleCat.K0.Projective.rank
 
 /- Lemma 10.55.8 (3): rank identifies `K₀(R)` with `ℤ`. -/
-@[stacks 00JJ "rank equivalence"]
-#check @CategoryTheory.ModuleCat.K0.Projective.rankEquiv
+

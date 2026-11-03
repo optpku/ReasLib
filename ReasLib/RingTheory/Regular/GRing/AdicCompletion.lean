@@ -23,11 +23,4 @@ universe u
 
 namespace IsGRing.AdicCompletion
 
-/-- Remark 15.50.11 (Stacks 07PW): there is a G-ring with an adic completion that is not a
-G-ring. -/
-@[stacks 07PW]
-theorem exists_not_isGRing :
-    ∃ (R : Type u) (_ : CommRing R) (I : Ideal R),
-      IsGRing R ∧ ¬ IsGRing (AdicCompletion I R) := sorry
-
 end IsGRing.AdicCompletion

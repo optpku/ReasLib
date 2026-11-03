@@ -33,38 +33,6 @@ namespace CategoryTheory.Hypercovering
 
 variable {C : Type u} [Category.{v} C]
 variable [HasPullbacks C]
-variable (J : GrothendieckTopology C) (X : C) (K : Hypercovering.{w} J X)
-
-/-- The degree-`0` local-surjectivity condition for a hypercovering of `X`, viewed
-on the slice site `J.over X`. -/
-theorem zero_locallySurjective_slice :
-    HypercoveringOf.Terminal.ZeroLocallySurjective (J.over X) K.toSimplicialObject := sorry
-
-/-- The degree-`1` local-surjectivity condition for a hypercovering of `X`, viewed
-on the slice site `J.over X`. -/
-theorem one_locallySurjective_slice :
-    HypercoveringOf.Terminal.OneLocallySurjective (J.over X) K.toSimplicialObject := sorry
-
-/-- The higher matching-map local-surjectivity conditions for a hypercovering of
-`X`, viewed on the slice site `J.over X`. -/
-theorem higher_locallySurjective_slice :
-    ∀ n : ℕ,
-      HypercoveringOf.Terminal.HigherLocallySurjective (J.over X) K.toSimplicialObject
-        (n + 1) := sorry
-
-/-- The site-level hypercovering of the terminal presheaf on `C / X` associated to a
-hypercovering of an object `X`. -/
-@[reducible] def toSliceTerminal : HypercoveringOf.Terminal.{w} (J.over X) where
-  simplicial := K.toSimplicialObject
-  augmentation := HypercoveringOf.terminalAugmentation K.toSimplicialObject
-  isLocalHypercover :=
-    SimplicialObject.Augmented.IsLocalHypercover.of_zero_one_higher
-      (zero_locallySurjective_slice J X K) (one_locallySurjective_slice J X K)
-      (higher_locallySurjective_slice J X K)
-
-/-- The underlying simplicial object of `toSliceTerminal` is the simplicial object of
-the original hypercovering of `X`. -/
-theorem toSliceTerminal_simplicial :
-    (toSliceTerminal J X K).simplicial = K.toSimplicialObject := sorry
+variable (J : GrothendieckTopology C) (X : C) 
 
 end CategoryTheory.Hypercovering

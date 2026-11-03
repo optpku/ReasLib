@@ -21,6 +21,3 @@ in the reusable ReasLib open-tower API.
 open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
-@[stacks 00YP "terminal-to-open-tower bridge"] #check @OrderedRefinement.Saturation.Stage.Scheduled.OpenTower.equivTopPrefix
-#check @OrderedRefinement.Saturation.Stage.Scheduled.OpenPrefix.toTower
-#check @OrderedRefinement.Saturation.Stage.Scheduled.Terminal.toOpenTower

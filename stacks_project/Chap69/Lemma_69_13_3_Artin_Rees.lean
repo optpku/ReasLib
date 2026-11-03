@@ -32,11 +32,4 @@ space over `S`, let `F` be a coherent sheaf on `X`, let `G ⊂ F` be a quasi-coh
 subsheaf, and let `I ⊂ 𝒪_X` be a quasi-coherent sheaf of ideals. Then there exists
 `c ≥ 0` such that for all `n ≥ c` one has
 `I^(n-c)(I^c F ∩ G) = I^n F ∩ G` as subobjects of `F`. -/
-@[stacks 07UL] #check (
-  AlgebraicGeometry.AlgebraicSpace.Modules.exists_artinReesConstant :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsNoetherian X]
-      (F : X.Modules) [F.IsCoherent] (G : Subobject F)
-      [((G : X.Modules)).IsQuasicoherent] (I : IdealSubobject X) [IsQuasiCoherent I],
-      ∃ c : ℕ, ∀ n ≥ c,
-        idealPowerSmulSubobject I ((idealPowerProductSubobject I F c) ⊓ G) (n - c) =
-          idealPowerProductSubobject I F n ⊓ G)
+

@@ -33,28 +33,10 @@ universe u
     AlgebraicGeometry.AlgebraicSpace.FieldValuedPoint.Factorization p q →
       (Over.mk p.hom ⟶ Over.mk q.hom))
 
-#check (AlgebraicGeometry.AlgebraicSpace.FieldValuedPoint.Factorization.sliceHom_left :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {p q : AlgebraicGeometry.AlgebraicSpace.FieldValuedPoint X}
-    (φ : AlgebraicGeometry.AlgebraicSpace.FieldValuedPoint.Factorization p q),
-    (AlgebraicGeometry.AlgebraicSpace.FieldValuedPoint.Factorization.sliceHom φ).left =
-      AlgebraicGeometry.AlgebraicSpace.ofOverHomMk φ.schemeHom φ.fac_structure)
-
 #check (AlgebraicGeometry.AlgebraicSpace.PreRelation.weaklyEquivalent :
   ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U : Over B},
     AlgebraicGeometry.AlgebraicSpace.PreRelation U →
       (T : Over B) → (x y : T ⟶ U) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.weaklyEquivalent_iff :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U : Over B}
-    (P : AlgebraicGeometry.AlgebraicSpace.PreRelation U) (T : Over B) (x y : T ⟶ U),
-    AlgebraicGeometry.AlgebraicSpace.PreRelation.weaklyEquivalent P T x y ↔
-      _root_.Relation.EqvGen (P.pointRel T) x y)
-
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.weaklyEquivalent_equivalence :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U : Over B}
-    (P : AlgebraicGeometry.AlgebraicSpace.PreRelation U) (T : Over B),
-    Equivalence (AlgebraicGeometry.AlgebraicSpace.PreRelation.weaklyEquivalent P T))
 
 #check (AlgebraicGeometry.AlgebraicSpace.PreRelation.orbitEquivalent :
   ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U : Over B},
@@ -62,28 +44,10 @@ universe u
       (b : AlgebraicGeometry.AlgebraicSpace.GeometricPoint B) →
       (x y : Over.mk b.hom ⟶ U) → Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.orbitEquivalent_iff :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U : Over B}
-    (P : AlgebraicGeometry.AlgebraicSpace.PreRelation U)
-    (b : AlgebraicGeometry.AlgebraicSpace.GeometricPoint B)
-    (x y : Over.mk b.hom ⟶ U),
-    AlgebraicGeometry.AlgebraicSpace.PreRelation.orbitEquivalent P b x y ↔
-      ∃ (q : AlgebraicGeometry.AlgebraicSpace.FieldValuedPoint B)
-        (φ : AlgebraicGeometry.AlgebraicSpace.FieldValuedPoint.Factorization
-          q b.toFieldValuedPoint),
-        AlgebraicGeometry.AlgebraicSpace.PreRelation.weaklyEquivalent P (Over.mk q.hom)
-          (φ.sliceHom ≫ x) (φ.sliceHom ≫ y))
-
 #check (AlgebraicGeometry.AlgebraicSpace.PreRelation.weakOrbit :
   ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U : Over B},
     AlgebraicGeometry.AlgebraicSpace.PreRelation U →
       (T : Over B) → (x : T ⟶ U) → Set (T ⟶ U))
-
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.mem_weakOrbit :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U : Over B}
-    (P : AlgebraicGeometry.AlgebraicSpace.PreRelation U) (T : Over B) (x y : T ⟶ U),
-    y ∈ AlgebraicGeometry.AlgebraicSpace.PreRelation.weakOrbit P T x ↔
-      AlgebraicGeometry.AlgebraicSpace.PreRelation.weaklyEquivalent P T x y)
 
 #check (AlgebraicGeometry.AlgebraicSpace.PreRelation.orbit :
   ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U : Over B},
@@ -91,18 +55,3 @@ universe u
       (b : AlgebraicGeometry.AlgebraicSpace.GeometricPoint B) →
       (x : Over.mk b.hom ⟶ U) → Set (Over.mk b.hom ⟶ U))
 
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.mem_orbit :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U : Over B}
-    (P : AlgebraicGeometry.AlgebraicSpace.PreRelation U)
-    (b : AlgebraicGeometry.AlgebraicSpace.GeometricPoint B)
-    (x y : Over.mk b.hom ⟶ U),
-    y ∈ AlgebraicGeometry.AlgebraicSpace.PreRelation.orbit P b x ↔
-      AlgebraicGeometry.AlgebraicSpace.PreRelation.orbitEquivalent P b x y)
-
-#check (AlgebraicGeometry.AlgebraicSpace.PreRelation.weaklyEquivalent_imp_orbitEquivalent :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U : Over B}
-    (P : AlgebraicGeometry.AlgebraicSpace.PreRelation U)
-    (b : AlgebraicGeometry.AlgebraicSpace.GeometricPoint B)
-    (x y : Over.mk b.hom ⟶ U),
-    AlgebraicGeometry.AlgebraicSpace.PreRelation.weaklyEquivalent P (Over.mk b.hom) x y →
-      AlgebraicGeometry.AlgebraicSpace.PreRelation.orbitEquivalent P b x y)

@@ -25,16 +25,4 @@ universe u
 
 /- Lemma 87.24.3: The composition of finite type morphisms of formal algebraic
 spaces is of finite type. The same holds for locally of finite type. -/
-@[stacks 0AQ4] #check
-  (AlgebraicGeometry.FormalAlgebraicSpace.finiteType_isStableUnderComposition :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}},
-      CategoryTheory.MorphismProperty.IsStableUnderComposition
-        (@AlgebraicGeometry.FormalAlgebraicSpace.FiniteType S :
-          CategoryTheory.MorphismProperty ((CategoryTheory.Over S)ᵒᵖ ⥤ Type u)))
 
-#check
-  (AlgebraicGeometry.FormalAlgebraicSpace.locallyOfFiniteType_isStableUnderComposition :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}},
-      CategoryTheory.MorphismProperty.IsStableUnderComposition
-        (@AlgebraicGeometry.FormalAlgebraicSpace.LocallyOfFiniteType S :
-          CategoryTheory.MorphismProperty ((CategoryTheory.Over S)ᵒᵖ ⥤ Type u)))

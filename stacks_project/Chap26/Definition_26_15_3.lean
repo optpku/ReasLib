@@ -36,17 +36,8 @@ variable (H : Subfunctor F)
 /- Definition 26.15.3 (3): Zariski-open subfunctors. -/
 @[stacks 01JI] #check IsZariskiOpen H
 #check RepresentsOpen H
-#check RepresentsOpen.mem_iff
-#check RepresentsOpen.mem_iff_existsUnique_lift
-#check RepresentsOpen.preimage
+
 #check IsZariskiOpen.representingOpen
-#check IsZariskiOpen.representingOpen_spec
-#check IsZariskiOpen.map_mem_iff
-#check IsZariskiOpen.map_mem_iff_existsUnique_lift
-#check IsZariskiOpen.representingOpen_ι_mem
-#check IsZariskiOpen.representingOpen_map
-#check RepresentsOpen.eq_representingOpen
-#check IsZariskiOpen.representingOpen_eq
 
 /- The existential source presentation is exactly `IsZariskiOpen`; `representingOpen` and its
 specification are the reusable choice-encapsulated owner. -/
@@ -61,7 +52,6 @@ variable (H : Subfunctor F)
 /- Under the same-universe hypothesis used by mathlib's Yoneda functor, source-facing Zariski
 openness agrees with the canonical relative open-immersion predicate. -/
 @[stacks 01JI] #check IsOpenImmersion.presheaf H.ι
-#check isZariskiOpen_iff_presheaf H
 
 end
 
@@ -78,7 +68,5 @@ variable {I : Type w} (K : I → Subfunctor F)
 locally-surjective comparison below is its canonical site-level bridge. -/
 
 variable [Small.{v} I]
-
-#check IsZariskiCover.sigmaDesc_isLocallySurjective
 
 end

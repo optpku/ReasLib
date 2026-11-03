@@ -25,8 +25,4 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X S : Scheme.{u}} (f : X ⟶ S)
 
-/-- The source of a finite type morphism to a Noetherian scheme is Noetherian. -/
-theorem FiniteType.isNoetherian [FiniteType f] [IsNoetherian S] :
-    IsNoetherian X := sorry
-
 end AlgebraicGeometry.Scheme.Hom

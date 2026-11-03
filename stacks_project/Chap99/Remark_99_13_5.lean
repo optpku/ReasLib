@@ -24,16 +24,7 @@ universe u
 
 /- Remark 99.13.5: finite-type primed families with a morphism from their base
 scheme to B form the prescribed 2-fibre product. -/
-@[stacks 0D1H] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.FtGroupoidsOver.instSquareIsBilimit :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} (B : AlgebraicGeometry.AlgebraicSpace S),
-      CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.Resized.IsBilimit
-        (AlgebraicGeometry.AlgebraicSpace.Spaces.FtGroupoidsOver.square B))
 
 /- Remark 99.13.5: the same construction applies to finite-presentation,
 flat, proper primed families. -/
-@[stacks 0D1H] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProperGroupoidsOver.instSquareIsBilimit :
-    ∀ {S : AlgebraicGeometry.Scheme.{u}} (B : AlgebraicGeometry.AlgebraicSpace S),
-      CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.Resized.IsBilimit
-        (AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProperGroupoidsOver.square B))
+

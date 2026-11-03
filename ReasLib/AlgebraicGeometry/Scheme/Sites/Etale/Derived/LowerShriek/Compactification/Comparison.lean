@@ -51,59 +51,6 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [h_interiorLeftKanExtension : ∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
-variable [h_extensionByZero_additive :
-  (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ)).Additive]
-variable [h_extensionByZero_limits : PreservesFiniteLimits
-  (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-variable [h_extensionByZero_colimits : PreservesFiniteColimits
-  (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-
-/-- Transport of `R(j ≫ f̄)_*` to `Rf_*` along the compactification triangle
-`j ≫ f̄ = X.hom`. -/
-def toPushforward_congr :
-    (etaleDerivedPushforward (Of.ι P ≫ P.obj.right.hom) :
-        DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤ DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) ≅
-      (etaleDerivedPushforward X.hom :
-        DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤ DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) :=
-  RightDerived.natIsoOfIso
-    (DerivedCategory.Q :
-      CochainComplex (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) ℤ ⥤
-        DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)))
-    (HomologicalComplex.quasiIso
-      (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))
-    (RightDerived.Cochain.unit
-      (etaleModulePushforward (Of.ι P ≫ P.obj.right.hom) Λ))
-    (RightDerived.Cochain.unit (etaleModulePushforward X.hom Λ))
-    (isoWhiskerRight
-      (NatIso.mapHomologicalComplex
-        (etaleModulePushforwardCongr (Λ := Λ) (Over.w P.obj.hom))
-        (ComplexShape.up ℤ))
-      (DerivedCategory.Q :
-        CochainComplex (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ)) ℤ ⥤
-          DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))))
-
-/-- Canonical comparison `Rf_! ⟶ Rf_*` of compactification models, obtained by
-whiskering `moduleDerivedExtensionByZeroToDirectImage` with `R f̄_*` and inverting derived Leray. -/
-def toPushforward :
-    etaleDerivedLowerShriek X P ⟶
-      (etaleDerivedPushforward X.hom :
-        DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤ DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) :=
-  whiskerRight (moduleDerivedExtensionByZeroToDirectImage (Λ := Λ) (Of.ι P))
-      (etaleDerivedPushforward P.obj.right.hom :
-        DerivedCategory (Sheaf P.obj.right.left.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤ DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) ≫
-    (asIso (etaleDerivedPushforwardComp (Of.ι P) P.obj.right.hom Λ)).inv ≫
-    (toPushforward_congr X P).hom
-
-/-- Unfolding of `toPushforward` as interior whiskering, inverted Leray, and
-transport along `Over.w`. -/
-theorem toPushforward_eq :
-    toPushforward X P =
-      whiskerRight (moduleDerivedExtensionByZeroToDirectImage (Λ := Λ) (Of.ι P))
-          (etaleDerivedPushforward P.obj.right.hom :
-            DerivedCategory (Sheaf P.obj.right.left.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤ DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) ≫
-        (asIso (etaleDerivedPushforwardComp (Of.ι P) P.obj.right.hom Λ)).inv ≫
-        (toPushforward_congr X P).hom :=
-  rfl
 
 variable {Q : Of Y X} (φ : P ⟶ Q)
 variable [HasSheafify Q.obj.right.left.smallEtaleTopology (ModuleCat.{u} Λ)]
@@ -114,11 +61,6 @@ variable [HasDerivedCategory
 
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Of.ι Q)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Of.ι Q) (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Of.ι Q) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Of.ι Q) (ModuleCat.{u} Λ))]
 
 variable [HasSheafCompose X.left.smallEtaleTopology
   (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})]
@@ -141,23 +83,6 @@ variable [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExten
   (etaleRestriction (Of.ι P)).op]
 variable [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (etaleRestriction (Of.ι Q)).op]
-
-/-- On objects of `D⁺_tors(X_étale, Λ)`, the comparison `Rf_! ⟶ Rf_*` is
-independent of the compactification: along a morphism of compactifications
-the two `toPushforward` maps agree after identifying the compactification
-models of `Rf_!`. -/
-theorem toPushforward_isoOfHom_of_isGE_isTorsion
-    (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))) (h_tors : etaleDerivedIsTorsion K) (n : ℤ)
-    [DerivedCategory.IsGE K n] :
-    (isoOfHom X Λ φ).app K ≫ (toPushforward X P).app K = (toPushforward X Q).app K :=
-  sorry
-
-/-- If `Λ` is a torsion ring, the comparison `Rf_! ⟶ Rf_*` is independent of
-the compactification as a natural transformation on `D(X_étale, Λ)`. -/
-theorem toPushforward_isoOfHom_of_isTorsion
-    (hΛ : AddMonoid.IsTorsion Λ) :
-    isoOfHom X Λ φ ≫ toPushforward X P = toPushforward X Q :=
-  sorry
 
 end AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek
 

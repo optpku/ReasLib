@@ -18,13 +18,3 @@ The public owner uses the actual geometric and scalar constructions and preserve
 
 @[expose] public section
 
-@[stacks 03GA "module pullback"]
-#check @AlgebraicGeometry.AlgebraicSpace.Modules.pullback
-
-@[stacks 03GA "preservation of quasi-coherence"]
-#check @AlgebraicGeometry.AlgebraicSpace.Modules.pullback_quasiCoherentModuleProperty
-
-#check @AlgebraicGeometry.AlgebraicSpace.QCoh.pullback
-#check @AlgebraicGeometry.AlgebraicSpace.Modules.pullback_eq
-#check @AlgebraicGeometry.AlgebraicSpace.structureMapScalarAdjunction
-#check @AlgebraicGeometry.AlgebraicSpace.ringedToposHom

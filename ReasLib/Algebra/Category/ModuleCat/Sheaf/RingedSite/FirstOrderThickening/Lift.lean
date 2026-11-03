@@ -61,49 +61,6 @@ def of (hom : F' ⟶ G')
   hom := hom
   comm := h.w
 
-/-- A lift of φ is an 𝒪'-module map whose unit square with φ commutes. -/
-theorem spec (f : Lift F' G' φ) :
-    CommSq f.hom (extendRestrictUnit π F') (extendRestrictUnit π G')
-      ((restrictionAlong π).map φ) := sorry
-
-/-- The unit square for the Hom_{𝒪'}(ℱ', ℐ 𝒢')-translate of a lift. -/
-theorem vadd_comm (β : F' ⟶ idealMulO' π G') (f : Lift F' G' φ) :
-    (f.hom + β ≫ kernel.ι (extendRestrictUnit π G')) ≫ extendRestrictUnit π G' =
-      extendRestrictUnit π F' ≫ (restrictionAlong π).map φ := sorry
-
-/-- Translate a lift of φ by an 𝒪'-module morphism β : ℱ' ⟶ ℐ 𝒢'. -/
-def vadd (β : F' ⟶ idealMulO' π G') (f : Lift F' G' φ) : Lift F' G' φ where
-  hom := f.hom + β ≫ kernel.ι (extendRestrictUnit π G')
-  comm := vadd_comm F' G' φ β f
-
-/-- The underlying map of a Hom_{𝒪'}(ℱ', ℐ 𝒢')-translate. -/
-theorem vadd_hom (β : F' ⟶ idealMulO' π G') (f : Lift F' G' φ) :
-    (vadd F' G' φ β f).hom = f.hom + β ≫ kernel.ι (extendRestrictUnit π G') := sorry
-
-/-- Any two lifts of φ differ by a unique 𝒪-module morphism ℱ ⟶ ℐ 𝒢'. -/
-theorem existsUnique_vsub (f g : Lift F' G' φ) :
-    ∃! α : (SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).obj F' ⟶
-        idealMul π G',
-      ∃ β : F' ⟶ idealMulO' π G',
-        (SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).map β = α ∧
-          vadd F' G' φ β g = f :=
-  sorry
-
 end Lift
-
-/-- Lifts of a map between reductions are empty or form an additive torsor under maps
-from the reduced source to the target's ideal multiple. Translation by the scalar extension
-of a map into the reduction kernel adds that map followed by the kernel inclusion. -/
-theorem lift_isEmpty_or_addTorsor :
-    IsEmpty (Lift F' G' φ) ∨
-      ∃ t : AddTorsor
-          ((SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).obj F' ⟶
-            idealMul π G')
-          (Lift F' G' φ),
-        ∀ (β : F' ⟶ idealMulO' π G') (ℓ : Lift F' G' φ),
-          t.toAddAction.toAddSemigroupAction.toVAdd.vadd
-              ((SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).map β) ℓ =
-            Lift.vadd F' G' φ β ℓ :=
-  sorry
 
 end SheafOfModules.RingedSite.FirstOrderThickening

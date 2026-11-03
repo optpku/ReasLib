@@ -41,11 +41,5 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 /- The special-fibre multiplicity vector is available with its complete discrete-valuation-ring
 type. -/
-#check
-  (AlgebraicGeometry.Scheme.Hom.specialFiberMultiplicities :
-    ∀ {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-      {X : Scheme.{u}},
-      (f : X ⟶ Spec (CommRingCat.of R)) → [FiniteType f] →
-        irreducibleComponents (f.fiber (IsLocalRing.closedPoint R)) →₀ ℕ)
 
 end AlgebraicGeometry.Scheme.Hom

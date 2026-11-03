@@ -30,9 +30,4 @@ noncomputable def etaleKrullDim {S : Scheme.{u}} (X : AlgebraicSpace S) : WithBo
     (_ : (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf f) (t : T.left),
     topologicalKrullDimAt t
 
-/-- The étale Krull dimension of a scheme viewed as an algebraic space equals
-its topological Krull dimension. -/
-theorem etaleKrullDim_ofOver {S : Scheme.{u}} (T : Over S) :
-    etaleKrullDim (ofOver T) = topologicalKrullDim T.left := sorry
-
 end AlgebraicGeometry.AlgebraicSpace

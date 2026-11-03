@@ -23,10 +23,4 @@ module-pullback layer.
 /- Lemma 21.18.2 (06YY), site-presented commutative form: module pullback admits an unbounded
 total left derived functor.  It is exact, is computed by ordinary pullback on K-flat complexes
 with flat terms, and in particular on bounded-above complexes with flat terms. -/
-@[stacks 06YY]
-#check @RingedSite.Hom.modulePullbackToDerived.hasLeftDerived
 
-#check @RingedSite.Hom.modulePullbackDerived.isTriangulated
-#check @RingedSite.Hom.modulePullbackDerived.KFlat.objIso
-#check @RingedSite.Hom.modulePullbackToDerived.isInvertedBy
-#check @RingedSite.Hom.modulePullbackToDerived.computesAt

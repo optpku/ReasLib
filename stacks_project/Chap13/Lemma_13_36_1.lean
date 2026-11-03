@@ -19,8 +19,4 @@ open scoped CategoryTheory.ObjectProperty.GeneratedNotation
 -- owned by the reusable pretriangulated generation API.
 @[stacks 0FX9] #check @CategoryTheory.ObjectProperty.triangEnvelopeIter
 #check @CategoryTheory.ObjectProperty.Generated.stage
-#check @CategoryTheory.ObjectProperty.Generated.Stage.eq_triangEnvelopeIter
-#check @CategoryTheory.ObjectProperty.Generated.Stage.eq_additiveExtensionStage
-#check @CategoryTheory.ObjectProperty.Generated.Stage.eq_retractClosure_extensionProductIter
-#check @CategoryTheory.ObjectProperty.Generated.Stage.eq_iSup_intervalStage
-#check @CategoryTheory.ObjectProperty.Generated.Stage.add
+

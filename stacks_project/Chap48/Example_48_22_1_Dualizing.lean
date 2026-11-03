@@ -18,12 +18,3 @@ noncomputable section
 
 universe u
 
-#check AlgebraicGeometry.Scheme.ExceptionalInverseImage
-
-#check AlgebraicGeometry.Scheme.ExceptionalInverseImage.ofAdjunction
-
-#check AlgebraicGeometry.RingedSpace.ModuleDerived.IsDualizingModule
-
-#check AlgebraicGeometry.RingedSpace.ModuleDerived.IsDualizingModule.ofLeftmostCohomology
-
-#check AlgebraicGeometry.RingedSpace.ModuleDerived.isDualizingModule_iff

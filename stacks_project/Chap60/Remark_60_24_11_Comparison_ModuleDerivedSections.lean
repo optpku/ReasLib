@@ -13,8 +13,8 @@ public import stacks_project.Chap60.Remark_60_24_11_Comparison_AffineGeometry
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 universe u
 namespace CrystallineModuleDerivedSections
-export AlgebraicGeometry.Scheme.Modules.DerivedSections (asSiteSheaf asSiteSheaf_additive liftSheaf liftSheaf_additive
-  sheafDerivedCategory sections_additive ofComplex)
+export AlgebraicGeometry.Scheme.Modules.DerivedSections (asSiteSheaf asSiteSheaf_additive liftSheaf 
+  sheafDerivedCategory  )
 end CrystallineModuleDerivedSections
 variable (A : Type u) [CommRing A]
 #check (CrystallineModuleDerivedSections.baseRestriction A :

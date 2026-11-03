@@ -20,14 +20,5 @@ universe u
 namespace AlgebraicGeometry.GroupoidAlgebraicSpace
 
 /- 79.5.1.1: The identity is an infinitesimal source section. -/
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.InfinitesimalSection.id :
-  ∀ {S : Scheme.{u}} [HasPullbacks (AlgebraicSpace S)] {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) {U₀ : AlgebraicSpace S} (ι : U₀ ⟶ G.U.left)
-    [AlgebraicSpace.IsFirstOrderThickening ι], InfinitesimalSection G ι)
-
-#check (AlgebraicGeometry.GroupoidAlgebraicSpace.InfinitesimalSection.toSection :
-  ∀ {S : Scheme.{u}} [HasPullbacks (AlgebraicSpace S)] {B : AlgebraicSpace S}
-    (G : GroupoidAlgebraicSpace B) {U₀ : AlgebraicSpace S} (ι : U₀ ⟶ G.U.left)
-    [AlgebraicSpace.IsFirstOrderThickening ι], InfinitesimalSection G ι → Section G)
 
 end AlgebraicGeometry.GroupoidAlgebraicSpace

@@ -32,13 +32,6 @@ morphism of algebraic spaces over `S`. Let `ℱ` be a finite type quasi-coherent
 Here `|X|` and `|Y|` are `Points X` and `Points Y`, flatness over `Y` is
 `∀ x : Points X, flatOverAt ℱ f x`, purity relative to `Y` is `ℱ.IsPureOver f`,
 and universal purity relative to `Y` is `ℱ.IsUniversallyPureOver f`. -/
-@[stacks 0CW5] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.IsPureOver.iff_universally_of_flatOver :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-      (f : X ⟶ Y) [FiniteType f] [Decent f] (ℱ : X.Modules)
-      [ℱ.IsQuasicoherent] [ℱ.IsFiniteType]
-      (h_flat : ∀ x : Points X, flatOverAt ℱ f x),
-      ℱ.IsPureOver f ↔ ℱ.IsUniversallyPureOver f)
 
 end IsPureOver
 end AlgebraicGeometry.AlgebraicSpace.Modules

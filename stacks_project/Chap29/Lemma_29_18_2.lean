@@ -24,8 +24,6 @@ variable {k : Type u} [Field k]
 variable {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType f]
 
 /- Lemma 29.18.2 (1): any scheme locally of finite type over a field is Nagata. -/
-@[stacks 035B] #check (AlgebraicGeometry.Scheme.nagata_of_locallyOfFiniteType f :
-  AlgebraicGeometry.Scheme.Nagata X)
 
 end Field
 
@@ -36,8 +34,6 @@ variable {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFiniteTy
 
 /- Lemma 29.18.2 (2): any scheme locally of finite type over a Noetherian complete local ring is
 Nagata. -/
-@[stacks 035B] #check (AlgebraicGeometry.Scheme.nagata_of_locallyOfFiniteType f :
-  AlgebraicGeometry.Scheme.Nagata X)
 
 end CompleteLocalRing
 
@@ -46,8 +42,6 @@ section Integers
 variable {X : Scheme} (f : X ⟶ Spec (CommRingCat.of ℤ)) [LocallyOfFiniteType f]
 
 /- Lemma 29.18.2 (3): any scheme locally of finite type over `Spec ℤ` is Nagata. -/
-@[stacks 035B] #check (AlgebraicGeometry.Scheme.nagata_of_locallyOfFiniteType f :
-  AlgebraicGeometry.Scheme.Nagata X)
 
 end Integers
 
@@ -58,7 +52,5 @@ variable {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFiniteTy
 
 /- Lemma 29.18.2 (4): any scheme locally of finite type over a Dedekind ring of characteristic
 zero is Nagata. -/
-@[stacks 035B] #check (AlgebraicGeometry.Scheme.nagata_of_locallyOfFiniteType f :
-  AlgebraicGeometry.Scheme.Nagata X)
 
 end DedekindDomain

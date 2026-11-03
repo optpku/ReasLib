@@ -19,9 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The étale topology of algebraic spaces over `X` is subcanonical. -/
-instance spacesEtaleTopology.instSubcanonical {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    (spacesEtaleTopology X).Subcanonical :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

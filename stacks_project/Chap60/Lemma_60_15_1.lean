@@ -30,11 +30,5 @@ variable {X : Scheme.{u}} {x₀ : X ⟶ I.subscheme}
 
 /- Lemma 60.15.1: A crystal of modules carries its canonical integrable
 connection with values in divided-power relative differentials. -/
-@[stacks 07J6] #check (canonicalConnection_isIntegrable :
-    ∀ (F : CrisModuleSheaf S I γ h_compatible X x₀) [CrisModuleSheaf.IsCrystal F]
-      (T : smallCrystallineSite S I γ h_compatible X x₀),
-    SheafOfModules.RingedSite.Connection.IsIntegrable.{u, u}
-      (CrystallineModuleSheaf.CrisModuleSheaf.canonicalConnection F T)
-      (CrystallineModuleSheaf.CrisModuleSheaf.exteriorCalculus T))
 
 end

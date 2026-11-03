@@ -24,10 +24,5 @@ with `|f| : |Y| ⟶ |X|` surjective such that `f* F` is quasi-coherent on `Y`; t
 exists a scheme `U` and a surjective étale morphism `φ : U ⟶ X` such that `φ* F` is a
 quasi-coherent `𝒪_U`-module; and for every affine scheme `U` and étale morphism
 `φ : U ⟶ X` the restriction `φ* F` is a quasi-coherent `𝒪_U`-module. -/
-@[stacks 03M0] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.isQuasicoherent_tfae :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules),
-    List.TFAE [F.IsQuasicoherent, IsQuasicoherent.existsEtale F,
-      IsQuasicoherent.existsScheme F, IsQuasicoherent.forallAffine F])
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

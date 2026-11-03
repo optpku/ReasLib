@@ -84,9 +84,4 @@ def of (B : DividedPowerRing.{w})
     DividedPowerThickening p A I γ C f hIC h_pC :=
   DividedPowerThickeningData.mk B base p_nilpotent quotient commutative
 
-/-- The nilpotence and quotient-square conditions of a thickening. -/
-theorem spec (T : DividedPowerThickening p A I γ C f hIC h_pC) :
-    IsNilpotent (p : T.B) ∧
-      (Ideal.Quotient.mk T.B.ideal).comp T.base.toRingHom = T.quotient.comp f := sorry
-
 end DividedPowerThickening

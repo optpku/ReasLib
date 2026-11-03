@@ -71,20 +71,4 @@ noncomputable def cochainCounit (F : A ⥤ B) [F.Additive]
     Functor.whiskerLeft (HomotopyCategory.quotient A (up ℤ)) (counit F) ≫
     (Functor.Homotopy.cochainIso F).hom
 
-/-- The homotopy-level counit exhibits `functor F` as a left derived functor. -/
-@[stacks 05S9]
-theorem isLeftDerived (F : A ⥤ B) [F.Additive]
-    [(Functor.Homotopy.toDerived F).HasLeftDerivedFunctor
-      (HomotopyCategory.quasiIso A (up ℤ))] :
-    (functor F).IsLeftDerivedFunctor (counit F)
-      (HomotopyCategory.quasiIso A (up ℤ)) := sorry
-
-/-- The cochain-level counit exhibits `functor F` as a left derived functor at quasi-isomorphisms. -/
-@[stacks 05S9]
-theorem cochainIsLeftDerived (F : A ⥤ B) [F.Additive]
-    [(Functor.Homotopy.toDerived F).HasLeftDerivedFunctor
-      (HomotopyCategory.quasiIso A (up ℤ))] :
-    (functor F).IsLeftDerivedFunctor (cochainCounit F)
-      (HomologicalComplex.quasiIso A (up ℤ)) := sorry
-
 end CategoryTheory.Functor.LeftDerived.Homotopy

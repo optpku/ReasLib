@@ -38,31 +38,6 @@ def isArtinianSpecCoherentPushforward (S : Scheme.{u}) : ObjectProperty (QCoh S)
 
 namespace isArtinianSpecCoherentPushforward
 
-/-- Membership in `isArtinianSpecCoherentPushforward` unpacks as an isomorphism with the
-pushforward of a coherent module along a morphism from the spectrum of an Artinian ring. -/
-theorem mem_iff {S : Scheme.{u}} {F : QCoh S} :
-    isArtinianSpecCoherentPushforward S F ↔
-      ∃ (A : CommRingCat.{u}) (_ : IsArtinianRing A) (f : Spec A ⟶ S)
-        (G : (Spec A).Modules) (_ : G.IsCoherent),
-        Nonempty (F.obj ≅ (Modules.pushforward f).obj G) :=
-  sorry
-
-/-- A quasi-coherent module isomorphic to the pushforward of a coherent module from the
-spectrum of an Artinian ring satisfies `isArtinianSpecCoherentPushforward`. -/
-theorem of_pushforward {S : Scheme.{u}} {A : CommRingCat.{u}} [IsArtinianRing A]
-    (f : Spec A ⟶ S) (G : (Spec A).Modules) [G.IsCoherent] {F : QCoh S}
-    (e : F.obj ≅ (Modules.pushforward f).obj G) :
-    isArtinianSpecCoherentPushforward S F :=
-  sorry
-
 end isArtinianSpecCoherentPushforward
-
-/-- Every injective quasi-coherent module on a Noetherian affine scheme is a small
-filtered colimit of quasi-coherent modules isomorphic to pushforwards of coherent
-modules from spectra of Artinian rings. -/
-theorem injective_ind_artinianSpecCoherentPushforward
-    {S : Scheme.{u}} [IsAffine S] [IsNoetherian S] (J : QCoh S) [Injective J] :
-    (isArtinianSpecCoherentPushforward S).ind.{u} J :=
-  sorry
 
 end AlgebraicGeometry.Scheme.QCoh

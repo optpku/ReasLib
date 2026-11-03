@@ -19,5 +19,4 @@ import StacksCheckRecall
 
 /- Lemma 10.140.5 [stacks 00TV]: canonical recall that smoothness at a prime with separable
 residue field is equivalent to regularity of its prime localization. -/
-@[stacks 00TV]
-#check @Algebra.IsSmoothAt.iff_isRegularLocalRing_of_separableResidueField
+

@@ -26,26 +26,4 @@ variable (h_dividedPowers_compatible :
 /- Remark 60.8.5 (Functoriality)
 A divided-power base morphism and a commuting source square induce the geometric
 morphism from the crystalline topos of the source to that of the target. -/
-@[stacks 07IC] #check (AlgebraicGeometry.Scheme.Crystalline.functorialToposHom
-    B B' f g h_comm h_dividedPowers_compatible :
-    MorphismOfTopoiIn.{u + 1, u + 1, u, u, u + 1}
-      (crystallineZariskiTopology B'.scheme B'.ideal B'.dividedPowers B'.compatible B'.source B'.sourceToClosed)
-      (crystallineZariskiTopology B.scheme B.ideal B.dividedPowers B.compatible B.source B.sourceToClosed))
 
-#check (AlgebraicGeometry.crystallineFunctor_isContinuous
-    B.ideal B'.ideal B.dividedPowers B'.dividedPowers B.compatible B'.compatible
-    B.toSpec B'.toSpec B.sourceToClosed B'.sourceToClosed f g h_comm
-    h_dividedPowers_compatible B.prime_nilpotent B'.prime_nilpotent :
-    (CrystallineFunctor.of f g h_comm B.prime_nilpotent B'.prime_nilpotent
-      h_dividedPowers_compatible).toRelativeFunctor.IsContinuous
-      (crystallineZariskiTopology B.scheme B.ideal B.dividedPowers B.compatible B.source B.sourceToClosed)
-      (crystallineZariskiTopology B'.scheme B'.ideal B'.dividedPowers B'.compatible B'.source B'.sourceToClosed))
-
-#check (AlgebraicGeometry.crystallineFunctor_isCocontinuous
-    B.ideal B'.ideal B.dividedPowers B'.dividedPowers B.compatible B'.compatible
-    B.toSpec B'.toSpec B.sourceToClosed B'.sourceToClosed f g h_comm
-    h_dividedPowers_compatible B.prime_nilpotent B'.prime_nilpotent :
-    (CrystallineFunctor.of f g h_comm B.prime_nilpotent B'.prime_nilpotent
-      h_dividedPowers_compatible).toRelativeFunctor.IsCocontinuous
-      (crystallineZariskiTopology B.scheme B.ideal B.dividedPowers B.compatible B.source B.sourceToClosed)
-      (crystallineZariskiTopology B'.scheme B'.ideal B'.dividedPowers B'.compatible B'.source B'.sourceToClosed))

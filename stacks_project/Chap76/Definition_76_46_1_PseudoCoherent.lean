@@ -33,6 +33,3 @@ universe u
   ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S},
     (X ⟶ Y) → Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.PseudoCoherentAt :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S}
-    (f : X ⟶ Y), AlgebraicGeometry.AlgebraicSpace.Points X → Prop)

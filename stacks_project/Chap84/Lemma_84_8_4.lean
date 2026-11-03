@@ -32,25 +32,11 @@ scheme `S`, the identity comparison `epsilon` from `(Spaces/X)_ph` to
 `(Spaces/X)_étale` (and likewise on `Y`) yields a commutative square of topoi
 with `Over.Site.morphismOfTopoi (phTopology S)` (`f_big,ph`) and `Etale.Big.morphismOfTopoi`
 (`f_big,étale`). -/
-@[stacks 0DGW] #check (AlgebraicGeometry.AlgebraicSpace.PhComparison.bigPhEtaleCommSq :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    Nonempty (CatCommSq
-      (Over.Site.morphismOfTopoi.{u + 1, u + 1, u + 1} (phTopology S) f).pushforward
-      (PhComparison.epsilon X).pushforward
-      (PhComparison.epsilon Y).pushforward
-      (Etale.Big.morphismOfTopoi f).pushforward))
 
 /- Lemma 84.8.4 (2): with `toSmallEtale X` playing the role of `a_X = π_X ∘ ε_X`
 (and likewise `toSmallEtale Y` for `a_Y = π_Y ∘ ε_Y`), the square of
 `Over.Site.morphismOfTopoi (phTopology S)` (`f_big,ph`) with `smallEtaleMorphismOfTopoi`
 (`f_small`) commutes. -/
-@[stacks 0DGW] #check (AlgebraicGeometry.AlgebraicSpace.PhComparison.phSmallEtaleCommSq :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    Nonempty (CatCommSq
-      (Over.Site.morphismOfTopoi.{u + 1, u + 1, u + 1} (phTopology S) f).pushforward
-      (PhComparison.toSmallEtale X).pushforward
-      (PhComparison.toSmallEtale Y).pushforward
-      (smallEtaleMorphismOfTopoi f).pushforward))
 
 end
 

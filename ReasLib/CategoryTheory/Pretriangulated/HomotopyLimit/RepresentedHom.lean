@@ -49,18 +49,6 @@ abbrev shiftedHomTower (K : SequentialInverseSystem D) (L : D) :
     SequentialInverseSystem (ModuleCat (End L)ᵐᵒᵖ) :=
   (K ⋙ shiftFunctor D (-1 : ℤ)) ⋙ preadditiveCoyonedaObj L
 
-/-- Lemma 15.87.5 (Stacks 0919): the represented Hom modules of a sequential homotopy limit
-fit into the Milnor short exact sequence. -/
-@[stacks 0919]
-theorem homShortExact
-    {Ksys : SequentialInverseSystem D} {K : D}
-    (hK : HomotopyLimit.IsOf Ksys K) (L : D) :
-    ∃ (ι : SequentialInverseSystem.Milnor.ProductCone.canonicalR1
-          (shiftedHomTower Ksys L) ⟶ (preadditiveCoyonedaObj L).obj K)
-      (π : (preadditiveCoyonedaObj L).obj K ⟶ limit (homTower Ksys L))
-      (h : ι ≫ π = 0),
-      (ShortComplex.mk ι π h).ShortExact := sorry
-
 end CategoryTheory.HomotopyLimit.IsOf
 
 end

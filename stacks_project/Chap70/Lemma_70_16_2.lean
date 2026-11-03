@@ -23,13 +23,4 @@ presentation, realises `X` as a directed inverse limit of algebraic spaces
 `Xᵢ` over `Y` whose structure maps `Xᵢ ⟶ Y` are finite and of finite
 presentation and such that each comparison `f⁻¹V ⟶ Xᵢ⁻¹V` is an
 isomorphism. -/
-@[stacks 0GUM] #check
-  (AlgebraicGeometry.AlgebraicSpace.exists_integralFiniteApproximationOverOpen :
-    ∀ {S : Scheme.{u}} {X Y V : AlgebraicSpace S} (f : X ⟶ Y)
-      [AlgebraicSpace.IsIntegralHom f]
-      [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y]
-      (ι : V ⟶ Y)
-      [AlgebraicSpace.IsOpenImmersion ι] [AlgebraicSpace.QuasiCompact ι]
-      [AlgebraicSpace.IsFinite (openInverseImageTo f ι)]
-      [AlgebraicSpace.FinitePresentation (openInverseImageTo f ι)],
-      Nonempty (IntegralFiniteApproximationOverOpen f ι))
+

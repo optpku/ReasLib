@@ -24,12 +24,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- The morphism from a finite coproduct induced by quasi-projective morphisms is
-quasi-projective when the base admits an ample invertible module. -/
-theorem QuasiProjective.sigmaDesc_of_hasAmpleInvertibleModule
-    {ι : Type u} [Finite ι] {S : Scheme.{u}}
-    (hS : Scheme.Modules.HasAmpleInvertibleModule S)
-    (X : ι → Scheme.{u}) (f : ∀ i, X i ⟶ S) (hf : ∀ i, QuasiProjective (f i)) :
-    QuasiProjective (Sigma.desc f) := sorry
-
 end AlgebraicGeometry

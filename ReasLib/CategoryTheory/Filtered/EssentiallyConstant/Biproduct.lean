@@ -37,19 +37,6 @@ namespace IsFiltered.IsEssentiallyConstant
 
 variable [HasZeroMorphisms C] [HasBinaryBiproducts C]
 
-/-- The pointwise binary biproduct of two essentially constant filtered diagrams is essentially
-constant. -/
-theorem biprod {F G : I ⥤ C} (hF : IsFiltered.IsEssentiallyConstant F)
-    (hG : IsFiltered.IsEssentiallyConstant G) :
-    IsFiltered.IsEssentiallyConstant (F ⊞ G) := sorry
-
-/-- A pointwise binary biproduct diagram into an idempotent-complete category is essentially
-constant exactly when both summands are essentially constant. -/
-@[stacks 0A2G "essential constancy and binary biproducts"]
-theorem biprod_iff [IsIdempotentComplete C] (F G : I ⥤ C) :
-    IsFiltered.IsEssentiallyConstant (F ⊞ G) ↔
-      IsFiltered.IsEssentiallyConstant F ∧ IsFiltered.IsEssentiallyConstant G := sorry
-
 end IsFiltered.IsEssentiallyConstant
 
 end Filtered
@@ -62,18 +49,6 @@ variable {C : Type uC} [Category.{vC} C]
 namespace IsCofiltered.IsEssentiallyConstant
 
 variable [HasZeroMorphisms C] [HasBinaryBiproducts C]
-
-/-- The pointwise binary biproduct of two essentially constant cofiltered diagrams is essentially
-constant. -/
-theorem biprod {F G : I ⥤ C} (hF : IsCofiltered.IsEssentiallyConstant F)
-    (hG : IsCofiltered.IsEssentiallyConstant G) :
-    IsCofiltered.IsEssentiallyConstant (F ⊞ G) := sorry
-
-/-- A pointwise binary biproduct diagram into an idempotent-complete category is essentially
-constant exactly when both summands are essentially constant. -/
-theorem biprod_iff [IsIdempotentComplete C] (F G : I ⥤ C) :
-    IsCofiltered.IsEssentiallyConstant (F ⊞ G) ↔
-      IsCofiltered.IsEssentiallyConstant F ∧ IsCofiltered.IsEssentiallyConstant G := sorry
 
 end IsCofiltered.IsEssentiallyConstant
 

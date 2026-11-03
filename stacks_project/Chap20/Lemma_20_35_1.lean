@@ -23,16 +23,10 @@ package.
 
 /- Lemma 20.35.1 (0GYK): Noetherianity of the graded ideal-power cohomology direct sum implies
 the Mittag-Leffler condition for the cohomology tower. -/
-@[stacks 0GYK]
-#check @CategoryTheory.SiteModuleCohomology.IdealPower.isMittagLeffler_of_isNoetherian
 
 #check @CategoryTheory.PNatInverseSystem.IdealPower.Presentation
 #check @CategoryTheory.PNatInverseSystem.IdealPower.terms
 #check @CategoryTheory.PNatInverseSystem.IdealPower.termInclusion
-#check @CategoryTheory.PNatInverseSystem.IdealPower.Presentation.shortExact
-#check @CategoryTheory.PNatInverseSystem.IdealPower.Presentation.isSMulSubobject
+
 #check @CategoryTheory.PNatInverseSystem.IdealPower.Multiplication
-#check @CategoryTheory.SiteModuleCohomology.piece
-#check @CategoryTheory.SiteModuleCohomology.directSum
-#check @CategoryTheory.SiteModuleCohomology.grade
-#check @CategoryTheory.SiteModuleCohomology.IdealPower.Action
+

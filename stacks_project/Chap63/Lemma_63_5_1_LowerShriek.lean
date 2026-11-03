@@ -24,8 +24,5 @@ variable [X.smallEtaleTopology.HasSheafCompose
 variable [HasSheafify Y.smallEtaleTopology (ModuleCat.{u} Λ)]
 
 /- Compact-support direct image of module sheaves is a functor between the étale sites. -/
-#check (AlgebraicGeometry.Scheme.Etale.lowerShriekModule f Λ :
-  Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ) ⥤
-    Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))
 
 end

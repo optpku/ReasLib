@@ -24,10 +24,5 @@ coefficient-witness view when a downstream proof needs it.
 namespace Equation_15_116_16_2
 
 /- Equation 15.116.16.2: the scaled-law correction term is of the predicted order. -/
-@[stacks 09F7 "Equation 15.116.16.2: scaled-law power-lattice congruence"]
-#check @KummerArtinSchreier.PowerLattice.mulLaw_sub_add_mem
-
-#check @KummerArtinSchreier.PowerLattice.associated_pow_mul_mem
-#check @KummerArtinSchreier.PowerLattice.mem_principal_iff
 
 end Equation_15_116_16_2

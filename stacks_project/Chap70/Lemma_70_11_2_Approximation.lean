@@ -14,9 +14,3 @@ open CategoryTheory Limits AlgebraicGeometry AlgebraicSpace
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.exists_integralFiniteApproximation :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [AlgebraicSpace.IsIntegralHom f]
-      [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y],
-      Nonempty (IntegralFiniteApproximation f))

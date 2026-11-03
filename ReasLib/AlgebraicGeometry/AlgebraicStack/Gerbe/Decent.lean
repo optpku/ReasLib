@@ -25,11 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- The target of a gerbe morphism of algebraic stacks with decent source is
-decent. -/
-theorem IsDecent.of_gerbe {S : Scheme.{u}} {X Y : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] (f : X ⟶ Y) [Gerbe f]
-    [IsDecent X] : IsDecent Y :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

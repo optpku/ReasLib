@@ -32,14 +32,10 @@ namespace AlgebraicGeometry.AlgebraicSpace
 section
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [IsLocalCompleteIntersection f]
 
 /- Lemma 76.48.12 (1): Let `S` be a scheme. Let `f : X ⟶ Y` be a local
 complete intersection morphism of algebraic spaces over `S`. Then `f` is
 unramified if and only if `f` is formally unramified. -/
-@[stacks 06CB] #check
-  (AlgebraicGeometry.AlgebraicSpace.Unramified.iff_formallyUnramified :
-    Unramified f ↔ FormallyUnramified f)
 
 end
 
@@ -49,10 +45,5 @@ Then the conormal sheaf `Hom.conormalSheaf i` of any universal first-order
 thickening `i` of `X` over `Y` is finite locally free on `X`. The relative
 conormal sheaf of the composite `i ≫ f` is represented by this sheaf for every
 universal first-order thickening `i` over `Y`. -/
-@[stacks 06CB] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder.conormalSheaf_isFiniteLocallyFree :
-    ∀ {S : Scheme.{u}} {X Y X' : AlgebraicSpace S} (i : X ⟶ X') (f : X' ⟶ Y)
-      [FormallyUnramified (i ≫ f)] [IsLocalCompleteIntersection (i ≫ f)]
-      [IsUniversalFirstOrder i f], (Hom.conormalSheaf i).IsFiniteLocallyFree)
 
 end AlgebraicGeometry.AlgebraicSpace

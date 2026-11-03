@@ -145,40 +145,12 @@ theorem projMapBasicOpenMap_compatible
     Proj.SpecMap_awayMap_awayι]
   rfl
 
-
 /-- The morphism from the natural open domain of a graded map to the source projective spectrum. -/
 noncomputable def projMapMap
     (psi : calA →+*ᵍ calB) :
     (projMapDomain psi).toScheme ⟶ Proj calA :=
   (projMapOpenCover psi).glueMorphisms (projMapBasicOpenMap psi)
     (projMapBasicOpenMap_compatible psi)
-
-/-- The inverse image of a positive homogeneous basic open under the canonical projective-spectrum
-map is the corresponding basic open in the target projective spectrum. -/
-theorem projMapMap_preimage_basicOpen
-    (psi : calA →+*ᵍ calB) {f : A} {d : Nat} (hd : 0 < d) (hf : f ∈ calA d) :
-    (projMapDomain psi).ι ''ᵁ (projMapMap psi ⁻¹ᵁ Proj.basicOpen calA f) =
-      Proj.basicOpen calB (psi f) := sorry
-
-/-- On a positive homogeneous basic open, the canonical projective-spectrum map is induced by
-the corresponding map of homogeneous localizations. -/
-theorem projMapMap_basicOpenIsoSpec_inv_comp
-    (psi : calA →+*ᵍ calB) {f : A} {d : Nat} (hd : 0 < d) (hf : f ∈ calA d) :
-    (Proj.basicOpenIsoSpec calB (psi f) (psi.2 hf) hd).inv ≫
-        (Proj calB).homOfLE (basicOpen_le_projMapDomain psi hd hf) ≫
-          projMapMap psi =
-      Spec.map (CommRingCat.ofHom (Away.map psi f)) ≫
-        Proj.awayι calA f hf hd := sorry
-
-/-- A morphism from the natural domain of a graded map is the canonical projective-spectrum map
-when it has the prescribed homogeneous-localization formula on every positive basic open. -/
-theorem projMapMap_unique
-    (psi : calA →+*ᵍ calB) (map : (projMapDomain psi).toScheme ⟶ Proj calA)
-    (hmap : forall {f : A} {d : Nat} (hd : 0 < d) (hf : f ∈ calA d),
-      (Proj.basicOpenIsoSpec calB (psi f) (psi.2 hf) hd).inv ≫
-          (Proj calB).homOfLE (basicOpen_le_projMapDomain psi hd hf) ≫ map =
-        Spec.map (CommRingCat.ofHom (Away.map psi f)) ≫ Proj.awayι calA f hf hd) :
-    map = projMapMap psi := sorry
 
 end
 

@@ -30,9 +30,5 @@ variable [IsScalarTower A B N]
     (∀ x : RingHom.SquareZeroExtension.KernelModule π,
       kernelEquiv (RingHom.SquareZeroExtension.kerMapOf π fromA' toB comm_right x) = c x) →
     RingHom.SquareZeroExtension.Solution π c)
-#check (RingHom.SquareZeroExtension.Solution.spec π c :
-  ∀ solution : RingHom.SquareZeroExtension.Solution π c,
-    solution.toB.comp solution.fromA' =
-      (algebraMap A B).comp π)
 
 end

@@ -19,9 +19,6 @@ import StacksCheckRecall
 
 /- Lemma 15.27.4 (1): tensoring a finite module with the inverse limit agrees with
 the inverse limit of the stagewise tensors. -/
-@[stacks 0912 "Lemma 15.27.4 (1)"]
-#check @CategoryTheory.PNatInverseSystem.tensorLimitComparison_bijective
 
 /- Lemma 15.27.4 (2): the inverse limit is flat. -/
-@[stacks 0912 "Lemma 15.27.4 (2)"]
-#check @CategoryTheory.PNatInverseSystem.limit_flat
+

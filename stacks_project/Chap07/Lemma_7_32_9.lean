@@ -26,12 +26,3 @@ open CategoryTheory
 `p.typeCounitSection.app E`. The source-tagged specialization is
 `MorphismOfTopoiIn.typeCounitSection_leftInverse`. -/
 
-#check @Adjunction.counitSection
-#check @Adjunction.counitSection_comp
-#check @Adjunction.counit_leftInverse
-#check @Adjunction.counit_isSplitEpi
-#check @Adjunction.reflectsMonomorphisms_of_preservesTerminal
-#check @Adjunction.reflectsEpimorphisms_of_preservesTerminal
-#check @MorphismOfTopoiIn.typeCounitSection
-@[stacks 05UX] #check @MorphismOfTopoiIn.typeCounitSection_leftInverse
-#check @MorphismOfTopoiIn.typeCounit_isSplitEpi

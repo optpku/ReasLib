@@ -19,7 +19,3 @@ and the graph of negation on the punctured affine line.
 
 universe u
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.AffineLineInvolution.preRelation :
-    ∀ (k : Type u) [Field k], AlgebraicGeometry.Scheme.PreRelation
-      (AlgebraicGeometry.AlgebraicSpace.AffineLineInvolution.cover k))

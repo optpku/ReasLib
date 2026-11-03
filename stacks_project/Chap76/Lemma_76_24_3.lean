@@ -23,7 +23,7 @@ neighbourhood of `V(I)`, then the relative-flat locus contains the preimage of
 open CategoryTheory AlgebraicGeometry AlgebraicSpace
 open CategoryTheory.Limits
 open AlgebraicGeometry.AlgebraicSpace.Modules
-open AlgebraicGeometry.AlgebraicSpace.SchemeRealization (toBase)
+
 
 universe u
 
@@ -37,13 +37,4 @@ open locus where `F` is flat over `S` contains the inverse image of `V(I)` under
 The official statement writes “pullback to `X`” and “flat over `X`”; the proof and
 Algebra 10.99.11 show the intended maps are the pullback of `F` to `X_n` and the
 open locus of flatness over `S`. -/
-@[stacks 08VP] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.zeroLocus_preimage_subset_flatOverLocus :
-    ∀ {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-      (X : AlgebraicSpace (Spec (CommRingCat.of A)))
-      [LocallyOfFinitePresentation (toBase X)] (F : X.Modules) [F.IsCoherent]
-      (hflat : ∀ n, 1 ≤ n →
-        flatOver (pullbackIdealPower I F n)
-          (Limits.pullback.fst (idealPowerι I n) (toBase X))),
-      Points.base ⁻¹' PrimeSpectrum.zeroLocus (I : Set A) ⊆
-        flatOverLocus F (toBase X))
+

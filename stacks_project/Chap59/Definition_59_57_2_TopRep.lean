@@ -17,9 +17,3 @@ open CategoryTheory.Action.ModuleCat
 
 variable (G : Type v) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-#check (CategoryTheory.Action.ModuleCat.DiscreteModuleCat.toTopRep G :
-  DiscreteModuleCat ℤ G → TopRep.{v} ℤ G)
-
-#check (CategoryTheory.Action.ModuleCat.DiscreteModuleCat.toTopRepOf_V :
-  ∀ X : DiscreteModuleCat ℤ G,
-    (DiscreteModuleCat.toTopRepOf X).V = X.obj.V)

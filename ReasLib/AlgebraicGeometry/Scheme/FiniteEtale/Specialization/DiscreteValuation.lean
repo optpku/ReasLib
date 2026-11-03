@@ -66,25 +66,4 @@ def dvrInduced {X S : Scheme.{u}} (f : X ⟶ S)
                   exactFunctor (Scheme.FiniteEtale (pullback f sbar.hom))
                     (Scheme.FiniteEtale (pullback f sbar'.hom)) specializationFunctor
 
-/-- For a proper morphism with geometrically connected fibres over a Noetherian scheme,
-every specialization map is induced, up to compatible geometric field-extension
-comparisons, by a strictly henselian discrete valuation ring over the base. -/
-theorem exists_strictHenselianDvr {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [GeometricallyConnected f]
-    (sbar' sbar : Scheme.GeometricPoint S)
-    (hSpec : Specializes sbar'.image sbar.image)
-    (F' : Scheme.FiniteEtale (pullback f sbar'.hom) ⥤ FintypeCat.{w})
-    (F : Scheme.FiniteEtale (pullback f sbar.hom) ⥤ FintypeCat.{w})
-    [GaloisCategory (Scheme.FiniteEtale (pullback f sbar'.hom))]
-    [FiberFunctor F']
-    [GaloisCategory (Scheme.FiniteEtale (pullback f sbar.hom))]
-    [FiberFunctor F]
-    (sp : ContinuousMonoidHom (Aut F') (Aut F))
-    (hsp : IsSpecializationMap f sbar' sbar hSpec F' F sp)
-    [IsNoetherian S] :
-    ∃ (R : Type u) (_ : CommRing R) (_ : IsDomain R)
-      (_ : IsDiscreteValuationRing R) (_ : StrictHenselianLocalRing R)
-      (k : Spec (CommRingCat.of R) ⟶ S),
-      dvrInduced f sbar' sbar F' F sp R k := sorry
-
 end EtaleFundamentalGroup.IsSpecializationMap

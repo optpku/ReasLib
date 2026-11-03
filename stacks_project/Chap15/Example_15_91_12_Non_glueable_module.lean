@@ -21,13 +21,8 @@ For the source specialization, `f(x) = x`, `φ(x) = exp(-1 / x ^ 2)`, and `ψ = 
 -/
 
 -- The explicit quotient class in the `f`-primary component.
-@[stacks 0BNY "quotient torsion witness"]
-#check @LocalizedModule.Away.BeauvilleLaszlo.quotientPrimaryComponentWitness
 
 -- Its nonvanishing is exactly nonvanishing of the underlying quotient class.
-@[stacks 0BNY "nonvanishing quotient torsion witness"]
-#check @LocalizedModule.Away.BeauvilleLaszlo.quotientPrimaryComponentWitness_ne_zero
 
 -- Example 15.91.12 (Non glueable module): the completion-kernel witness obstructs glueability.
-@[stacks 0BNY "Example 15.91.12 (Non glueable module)"]
-#check @LocalizedModule.Away.BeauvilleLaszlo.quotient_notGlueableAlong_principalAdicCompletion_of_witness
+

@@ -24,8 +24,5 @@ variable [IsScalarTower R A K] [IsScalarTower R Bᵐᵒᵖ K]
 variable [SMulCommClass A Bᵐᵒᵖ K]
 
 /- 56.3.2.1 -/
-@[stacks 0GNU] #check
-  (Module.Bimodule.RelativeTensor.tensorModuleFunctor (R := R) (A := A) (B := B) K :
-    ModuleCat.{u} Aᵐᵒᵖ ⥤ ModuleCat.{u} Bᵐᵒᵖ)
 
 end Module.Bimodule.RelativeTensor

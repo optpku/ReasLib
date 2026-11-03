@@ -193,26 +193,4 @@ theorem mem_idealDegree_iff_mem_homogeneousIdeal {k : Type u} [CommRing k] {d : 
       (f : MvPolynomial (Fin (5 + 1)) k) ∈ homogeneousIdeal k := by
   rw [mem_idealDegree_iff, mem_homogeneousIdeal_iff]
 
-/-- Rank-nullity for 2-uple restriction: the dimensions of `idealDegree k d` and of the
-degree-`2 * d` forms on the plane add to the dimension of the degree-`d` forms on
-projective 5-space. -/
-theorem finrank_idealDegree_add {k : Type u} [Field k] (d : ℕ) :
-    Module.finrank k (idealDegree k d) + (2 + 1).multichoose (2 * d) =
-      (5 + 1).multichoose d := by
-  letI : Module.Finite k (ProjectiveSpace.grading k 5 d) :=
-    Module.Finite.of_fg (MvPolynomial.homogeneousSubmodule_fg _ _ d)
-  have h := (restriction k d).finrank_range_add_finrank_ker
-  rw [LinearMap.range_eq_top.mpr (restriction_surjective d), finrank_top,
-    MvPolynomial.homogeneousSubmodule.finrank_fin,
-    MvPolynomial.homogeneousSubmodule.finrank_fin, add_comm] at h
-  exact h
-
-/-- Over an algebraically closed field, the dimension of the degree-`d` piece of the
-homogeneous ideal of the 2-uple image is the number of degree-`d` monomials in six variables
-minus the number of degree-`2 * d` monomials in three variables. -/
-theorem finrank_idealDegree {k : Type u} [Field k] [IsAlgClosed k] (d : ℕ) :
-    Module.finrank k (idealDegree k d) =
-      (5 + 1).multichoose d - (2 + 1).multichoose (2 * d) :=
-  Nat.eq_sub_of_add_eq (finrank_idealDegree_add d)
-
 end AlgebraicGeometry.ProjectiveSpace.TwoUple

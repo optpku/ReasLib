@@ -32,15 +32,4 @@ lying over `u i`. Here `g i` is the underlying structure morphism of the
 `EveryCenterOver`, and Lemma 67.49.1 is
 `HasFiniteIrreducibleComponentsOnCompactOpens X`. Factorizations include an
 isomorphism from the given domain to the terminal space of the sequence. -/
-@[stacks 0BHL] #check (AlgebraicGeometry.AlgebraicSpace.existsNormalizedBlowupSequence_iff :
-  ∀ {ι : Type v} [Finite ι] {S : Scheme.{u}}
-    (X : AlgebraicSpace S) [IsDecent X]
-    [HasFiniteIrreducibleComponentsOnCompactOpens X] (x : ι → Points X)
-    (hx : ∀ i, x i ∈ closedPoints (Points X)) (hx_inj : Function.Injective x)
-    (U : ∀ i, EtaleNeighborhood X (x i)) (hU_affine : ∀ i, IsAffine (U i).scheme)
-    (hU_elem : ∀ i, (U i).IsElementary)
-    (hU : supportedOnRange X x U) (Y : IsoOverClosedPoints X x hx),
-    FactorsAsNormalizedBlowups Y.obj.hom (Set.range x) ↔
-      ∀ i, FactorsAsNormalizedBlowups
-        (((excisionFamilyFunctor X x hx hx_inj U hU_affine hU_elem hU).obj Y i).obj.hom)
-        {ofOver.pointsEquiv (U i).toOver (U i).point})
+

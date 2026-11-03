@@ -49,16 +49,6 @@ attribute [instance] InjectiveTarget.injective
 
 namespace InjectiveTarget
 
-/-- An injective coseparator of abelian sheaves is, in particular, an injective target for
-abelian duality over `O`. -/
-@[stacks 01DQ "coseparator bridge"]
-noncomputable def ofCoseparator
-    (𝒥 : InjectiveCoseparator (Sheaf J AddCommGrpCat.{max u v z})) :
-    InjectiveTarget O where
-  obj := 𝒥.obj
-  injective := 𝒥.injective
-  separates := separates_of_isCoseparator O 𝒥.obj 𝒥.isCoseparator
-
 end InjectiveTarget
 
 end SheafOfModules.RingedSite.AbelianDual

@@ -28,28 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.ClosedSubstack
 
-/-- The underlying set of points of a closed substack, as the image of `|Z| → |X|`. -/
-def pointsSet {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    (Z : ClosedSubstack X) : Set (Points X) :=
-  Set.range (Points.map Z.ι)
-
-/-- `pointsSet Z` is the range of `Points.map Z.ι`. -/
-theorem pointsSet_eq {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    (Z : ClosedSubstack X) :
-    Z.pointsSet = Set.range (Points.map Z.ι) :=
-  rfl
-
-/-- A point of `|X|` lies in `pointsSet Z` if and only if it is the image of a
-point of `|Z|`. -/
-theorem mem_pointsSet {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-    (Z : ClosedSubstack X) {x : Points X} :
-    x ∈ Z.pointsSet ↔ ∃ y : Points Z.Y, Points.map Z.ι y = x :=
-  Iff.rfl
-
-/-- The image `|Z| ⊆ |X|` is closed in the canonical topology on `|X|`. -/
-theorem isClosed_pointsSet {S : Scheme.{u}} {X : GroupoidsOver S}
-    [AlgebraicStack X] (Z : ClosedSubstack X) :
-    IsClosed (Z.pointsSet : Set (Points X)) :=
-  Points.isClosed_range_of_closedImmersion Z.ι
-
 end AlgebraicGeometry.AlgebraicStack.ClosedSubstack

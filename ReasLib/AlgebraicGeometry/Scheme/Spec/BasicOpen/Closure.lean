@@ -196,44 +196,6 @@ noncomputable def schemeTheoreticClosureIso (f : Fin n → A) :
     inv_hom_id := hqMono.right_cancellation _ _ (by
       rw [Category.assoc, hom_fac, inv_fac, Category.id_comp]) }
 
-/-- The closure isomorphism commutes with the closed immersions into the affine spectrum. -/
-theorem schemeTheoreticClosureIso_hom_comp_quotientMap (f : Fin n → A) :
-    (schemeTheoreticClosureIso f).hom ≫
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (closureIdeal f))) =
-        schemeTheoreticClosureι (union f) := by
-  simp [schemeTheoreticClosureIso]
-
-/-- A morphism from the scheme-theoretic closure to the quotient spectrum is uniquely
-determined by compatibility with their closed immersions into the affine spectrum. -/
-theorem schemeTheoreticClosureIso_unique (f : Fin n → A)
-    (g : schemeTheoreticClosure (union f) ⟶
-      Spec (CommRingCat.of (A ⧸ closureIdeal f)))
-    (hg : g ≫ Spec.map
-      (CommRingCat.ofHom (Ideal.Quotient.mk (closureIdeal f))) =
-        schemeTheoreticClosureι (union f)) :
-    g = (schemeTheoreticClosureIso f).hom := by
-  let q : Spec (CommRingCat.of (A ⧸ closureIdeal f)) ⟶ Spec (CommRingCat.of A) :=
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (closureIdeal f)))
-  let hqClosed : IsClosedImmersion q := by
-    dsimp only [q]
-    exact IsClosedImmersion.spec_of_quotient_mk
-      (R := CommRingCat.of A) (closureIdeal f)
-  let hqMono : Mono q :=
-    @SurjectiveOnStalks.mono_of_injective _ _ q hqClosed.toSurjectiveOnStalks
-      hqClosed.isClosedEmbedding.injective
-  exact hqMono.right_cancellation _ _ (by
-    dsimp only [q]
-    rw [hg, schemeTheoreticClosureIso_hom_comp_quotientMap])
-
-/-- The inclusion of a finite union of principal opens into an affine spectrum is
-quasi-compact. -/
-instance quasiCompact_ι (f : Fin n → A) : QuasiCompact (union f).ι := sorry
-
-/-- A finite union of principal opens is scheme-theoretically dense exactly when the kernel
-of the map to the product of the principal localizations is the zero ideal. -/
-theorem schemeTheoreticallyDense_iff_closureIdeal_eq_bot (f : Fin n → A) :
-    schemeTheoreticallyDense (union f) ↔ closureIdeal f = ⊥ := sorry
-
 end
 
 end AlgebraicGeometry.Spec.BasicOpenUnion

@@ -17,10 +17,4 @@ universe u
 and `Z` is flat over `S` in dimensions `≥ r`, then the associated fibrewise
 family `closedSubschemeFiberCycleFamily f Z r hZ` is a relative `r`-cycle on
 `X / S`. -/
-@[stacks 0H57] #check
-  (AlgebraicGeometry.Scheme.Hom.closedSubschemeFiberCycleFamily_isRelative :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S) [IsLocallyNoetherian S] [LocallyOfFiniteType f]
-      (Z : X.IdealSheafData) (r : ℕ)
-      (hZ : f.fiberClosedSubschemeDimensionLE Z r)
-      (hflat : f.closedSubschemeFlatOverInDimensionsGE Z r),
-      RelativeCycle.IsRelative (Scheme.Hom.closedSubschemeFiberCycleFamily f Z r hZ))
+

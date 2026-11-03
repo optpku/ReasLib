@@ -28,10 +28,4 @@ namespace CategoryTheory.FiberedCategoryOver.Groupoids
 variable {C : Type u} [Category.{v} C]
 variable {X₁ X₂ Y₁ Y₂ : FiberedCategoryOver.Groupoids.{u, v, max u v, v} C}
 
-/-- Relative representability of 1-morphisms of categories fibred in groupoids is stable under
-binary products. -/
-theorem relativelyRepresentable.prod_map {f₁ : X₁ ⟶ Y₁} {f₂ : X₂ ⟶ Y₂}
-    (hf₁ : relativelyRepresentable f₁) (hf₂ : relativelyRepresentable f₂) :
-    relativelyRepresentable (prodMap f₁ f₂) := sorry
-
 end CategoryTheory.FiberedCategoryOver.Groupoids

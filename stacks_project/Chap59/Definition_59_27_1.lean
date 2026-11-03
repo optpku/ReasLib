@@ -17,9 +17,3 @@ universe u v
   {T : AlgebraicGeometry.Scheme.{u}} → {ι : Type v} →
     (ι → CategoryTheory.Over T) → Prop)
 
-#check (AlgebraicGeometry.Scheme.etaleCovering_iff.{u, v} :
-  {T : AlgebraicGeometry.Scheme.{u}} → {ι : Type v} →
-    (family : ι → CategoryTheory.Over T) →
-      AlgebraicGeometry.Scheme.EtaleCovering family ↔
-        ((∀ i : ι, AlgebraicGeometry.Etale (family i).hom) ∧
-          ∀ x : T, ∃ i, x ∈ Set.range (family i).hom))

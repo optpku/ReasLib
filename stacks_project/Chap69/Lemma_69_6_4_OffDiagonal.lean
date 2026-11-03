@@ -15,6 +15,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.offDiagonalPermLift :
-  ∀ {S : Scheme.{u}} {U X : AlgebraicSpace S} (f : U ⟶ X) [Separated f] (n : ℕ),
-    ULift.{u} (Equiv.Perm (Fin n)) →* Aut (offDiagonal f n))

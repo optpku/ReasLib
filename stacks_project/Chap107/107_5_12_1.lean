@@ -20,8 +20,4 @@ strictly decreasing chain `Z₀ ⊃ Z₁ ⊃ … ⊃ Z_d` of irreducible closed 
 This is a `RelSeries` of `IrreducibleCloseds X` under `· > ·` of length `d`;
 the hypothesis `topologicalKrullDim X = d` makes the chain longest, so the last
 term is a minimal irreducible closed subset. -/
-@[stacks 0DRS] #check
-  (exists_gtRelSeries_length_eq_topologicalKrullDim :
-    ∀ {X : Type u} [TopologicalSpace X] {d : ℕ}, topologicalKrullDim X = d →
-      ∃ Z : RelSeries {(a, b) : IrreducibleCloseds X × IrreducibleCloseds X | a > b},
-        Z.length = d)
+

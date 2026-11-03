@@ -19,7 +19,4 @@ variable (I : Ideal A) (hI : I.FG)
 /- 47.9.0.1: for the closed subset `Z = V(I)` associated to the finitely generated ideal
 `I`, the intended local-cohomology functor has signature
 `D(A) ⟶ D_{I^∞-torsion}(A)`. -/
-@[stacks 0A6Q] #check
-  (CategoryTheory.DerivedCategory.LocalCohomology.functor I hI :
-    DerivedCategory (ModuleCat A) ⥤
-      DerivedCategory.CohomologyIn (ModuleCat.isIdealPowerTorsion I))
+

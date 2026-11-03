@@ -36,11 +36,4 @@ theorem isFundamentalSystemOfWeakIdeals_iff {A : Type u} [CommRing A]
         (nhds (0 : A)).HasBasis (fun _ : ι ↦ True) (fun i ↦ (I i : Set A)) :=
   Iff.rfl
 
-/-- All weak ideals of definition of a weakly pre-admissible ring form a fundamental system. -/
-theorem isFundamentalSystemOfWeakIdeals_all {A : Type u} [CommRing A]
-    [TopologicalSpace A] [IsWeaklyPreadmissibleRing A] :
-    IsFundamentalSystemOfWeakIdeals
-      (fun J : AlgebraicGeometry.AffineFormalAlgebraicSpace.WeakIdealOfDefinition A ↦ J.ideal) :=
-  sorry
-
 end TopologicalRing

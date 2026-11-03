@@ -29,28 +29,6 @@ variable {J : GrothendieckTopology C}
 
 namespace StackOver.Setoids.TwoFibreProduct
 
-variable
-  {S : StackOver.Setoids.{u, v, max w (max u (max v vB)), max v vB} J}
-  {S₁ S₂ : StackOver.Sets.{u, v, max w (max u (max v vB)), max v vB} J}
-
-/-- The explicit setoid-stack two-fibre product of two set-stack sources is a stack in sets.
-This is the bundled-source specialization of the neutral
-`StackOver.Groupoids.TwoFibreProduct.isStackInSets` closure theorem. -/
-@[stacks 0047 "set-stack-source stack closure"]
-theorem isStackInSets_of_sources
-    (F₁ : S₁.toSetoids ⟶ S) (F₂ : S₂.toSetoids ⟶ S) :
-    IsStack.InSets J
-      (StackOver.Setoids.TwoFibreProduct.apex F₁ F₂).p := sorry
-
-/-- The original source-facing closure owner: the explicit setoid-stack two-fibre product of two
-set-stack sources has a discrete projection. The stronger stack-in-sets companion above is
-separate, so consumers that only need discreteness do not acquire a stronger proposition. -/
-@[stacks 0047 "set-stack-source discrete-fibration closure"]
-theorem isDiscreteFibration_of_sources
-    (F₁ : S₁.toSetoids ⟶ S) (F₂ : S₂.toSetoids ⟶ S) :
-    Functor.IsDiscreteFibration
-      (StackOver.Setoids.TwoFibreProduct.apex F₁ F₂).p := sorry
-
 end StackOver.Setoids.TwoFibreProduct
 
 end CategoryTheory

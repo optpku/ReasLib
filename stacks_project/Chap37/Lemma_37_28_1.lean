@@ -23,12 +23,6 @@ namespace FiniteType
 
 /- Lemma 37.28.1: over some nonempty open subset of an irreducible base, the fibres of a
 finite-type morphism have at least as many connected components as the generic fibre. -/
-@[stacks 055D] #check
-  (AlgebraicGeometry.Scheme.Hom.FiniteType.exists_open_le_natCard_connectedComponents :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [FiniteType f] [IrreducibleSpace Y] {n : ℕ},
-      Nat.card (ConnectedComponents (f.fiber (genericPoint Y))) = n →
-        ∃ V : Y.Opens, Nonempty V ∧ ∀ y : Y, y ∈ V →
-          n ≤ Nat.card (ConnectedComponents (f.fiber y)))
 
 end FiniteType
 end Hom

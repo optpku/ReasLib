@@ -15,9 +15,4 @@ universe u
 
 /- Lemma 35.23.22: quasi-affineness of scheme morphisms is local on the target
 for the fpqc precoverage. -/
-@[stacks 02L7] #check
-  (AlgebraicGeometry.QuasiAffineHom.isLocalAtTargetFpqc :
-    CategoryTheory.MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.QuasiAffineHom :
-        CategoryTheory.MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage)
+

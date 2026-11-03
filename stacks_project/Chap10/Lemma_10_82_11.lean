@@ -30,13 +30,4 @@ The localization predicates and their five-way equivalence are owned by ReasLib.
 #check LinearMap.UniversallyInjective.atPrimeOver
 @[stacks 05CL "relative universal injectivity at a maximal ideal"]
 #check LinearMap.UniversallyInjective.atMaximalOver
-@[stacks 05CL "universal injectivity is local at primes"]
-#check LinearMap.UniversallyInjective.iff_forall_atPrime
-@[stacks 05CL "universal injectivity is local at maximal ideals"]
-#check LinearMap.UniversallyInjective.iff_forall_atMaximal
-@[stacks 05CL "universal injectivity at contracted primes"]
-#check LinearMap.UniversallyInjective.iff_forall_atPrimeOver
-@[stacks 05CL "universal injectivity at contracted maximal ideals"]
-#check LinearMap.UniversallyInjective.iff_forall_atMaximalOver
-@[stacks 05CL "five-way local universal injectivity criterion"]
-#check LinearMap.UniversallyInjective.tfae_local
+

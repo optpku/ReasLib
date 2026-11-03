@@ -43,14 +43,6 @@ section
 -- to the canonical instance instead of making it part of the importing environment.
 set_option maxHeartbeats 800000
 
-/-- Lemma 20.32.9 (0D5Z): direct image along a flat morphism of ringed spaces preserves
-K-injective cochain complexes. -/
-@[stacks 0D5Z "flat direct image preserves K-injective complexes", instance]
-theorem isKInjective
-    (f : X ⟶ Y) [_root_.RingedSpace.Hom.IsFlat f]
-    (I : CochainComplex X.Modules ℤ) [I.IsKInjective] :
-    CochainComplex.IsKInjective (complex f |>.obj I) := sorry
-
 end
 
 end AlgebraicGeometry.RingedSpace.ModuleDerived.Pushforward.KInjective

@@ -35,10 +35,4 @@ noncomputable abbrev functor :
     X.Modules ⥤ RingedSpace.ClosedSubset.Modules X Z :=
   SheafOfModules.ClosedSubset.SectionsWithSupport.functor X.ringCatSheaf Z
 
-/-- Closed-subset module pushforward is left adjoint to the functor of supported sections. -/
-@[stacks 0G6P "ringed-space closed-support adjunction"]
-noncomputable abbrev adjunction :
-    RingedSpace.ClosedSubset.pushforward X Z ⊣ functor X Z :=
-  SheafOfModules.ClosedSubset.SectionsWithSupport.adjunction X.ringCatSheaf Z
-
 end AlgebraicGeometry.RingedSpace.ClosedSubset.SectionsWithSupport

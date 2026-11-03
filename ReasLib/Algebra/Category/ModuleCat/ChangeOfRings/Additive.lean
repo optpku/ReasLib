@@ -49,9 +49,4 @@ end ModuleCat.ExtendScalars
 
 namespace ModuleCat.CoextendScalars
 
-/-- Coextension of scalars along a ring homomorphism is additive. -/
-noncomputable instance additive
-    {R : Type u} {S : Type v} [Ring R] [Ring S] (f : R →+* S) :
-    (ModuleCat.coextendScalars.{u, v, w} f).Additive := sorry
-
 end ModuleCat.CoextendScalars

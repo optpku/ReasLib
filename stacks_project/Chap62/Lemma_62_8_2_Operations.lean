@@ -16,18 +16,9 @@ The reusable family-level operations are owned by
 -/
 
 #check AlgebraicGeometry.RelativeCycle.restrictFiberMap
-#check AlgebraicGeometry.RelativeCycle.restrict_locallyFiniteSupport
-#check AlgebraicGeometry.RelativeCycle.restrictCycle
-#check AlgebraicGeometry.RelativeCycle.restrictCycle_mem_dimensionSubgroup
-#check AlgebraicGeometry.RelativeCycle.restrict
-#check AlgebraicGeometry.RelativeCycle.restrict_apply
+
 #check AlgebraicGeometry.RelativeCycle.flatPullbackFiberMap
-#check AlgebraicGeometry.RelativeCycle.flatPullback_locallyFiniteSupport
-#check AlgebraicGeometry.RelativeCycle.flatPullbackCycle
-#check AlgebraicGeometry.RelativeCycle.flatPullbackCycle_mem_dimensionSubgroup
-#check AlgebraicGeometry.RelativeCycle.flatPullback
-#check AlgebraicGeometry.RelativeCycle.flatPullback_apply
+
 #check AlgebraicGeometry.RelativeCycle.pushforwardFiberMap
 #check AlgebraicGeometry.RelativeCycle.instIsProper_pushforwardFiberMap
-#check AlgebraicGeometry.RelativeCycle.pushforward
-#check AlgebraicGeometry.RelativeCycle.pushforward_apply
+

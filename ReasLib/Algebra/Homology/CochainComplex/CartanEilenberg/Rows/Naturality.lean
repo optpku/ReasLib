@@ -50,72 +50,9 @@ abbrev homologyMap (I : CartanEilenbergResolution K) (p q r : ℤ) :
     Row.homology I q p ⟶ Row.homology I r p :=
   HomologicalComplex.homologyMap (I.bicomplex.flip.d q r) p
 
-/-- Consecutive vertical row-cycle maps compose to zero. -/
-@[stacks 015H "the differential relation for row cycles"]
-theorem cyclesMap_comp (I : CartanEilenbergResolution K) (p q r s : ℤ) :
-    Row.cyclesMap I p q r ≫ Row.cyclesMap I p r s = 0 := sorry
-
-/-- Consecutive vertical row-image maps compose to zero. -/
-@[stacks 015H "the differential relation for row images"]
-theorem imageMap_comp (I : CartanEilenbergResolution K) (p q r s : ℤ) :
-    Row.imageMap I p q r ≫ Row.imageMap I p r s = 0 := sorry
-
-/-- Consecutive vertical row-homology maps compose to zero. -/
-@[stacks 015H "the differential relation for row homology"]
-theorem homologyMap_comp (I : CartanEilenbergResolution K) (p q r s : ℤ) :
-    Row.homologyMap I p q r ≫ Row.homologyMap I p r s = 0 := sorry
-
 end Row
 
 namespace Cycles
-
-/-- The chosen cycles-resolution comparison commutes with vertical differentials. -/
-@[stacks 015J "naturality of the cycles-resolution comparison", reassoc]
-theorem resolutionIso_hom_d (I : CartanEilenbergResolution K) (p q r : ℤ) :
-    (Cycles.resolutionIso I p).hom.f q ≫ (I.cyclesColumn p).d q r =
-      (I.cyclesResolution p).cochainComplex.d q r ≫ (Cycles.resolutionIso I p).hom.f r := sorry
-
-/-- The inverse cycles-resolution comparison commutes with vertical differentials. -/
-@[stacks 015J "inverse naturality of the cycles-resolution comparison", reassoc]
-theorem resolutionIso_inv_d (I : CartanEilenbergResolution K) (p q r : ℤ) :
-    (I.cyclesColumn p).d q r ≫ (Cycles.resolutionIso I p).inv.f r =
-      (Cycles.resolutionIso I p).inv.f q ≫
-        (I.cyclesResolution p).cochainComplex.d q r := sorry
-
-/-- The pointwise cycles comparison is natural for a vertical differential. -/
-@[stacks 015J "pointwise cycles comparison naturality", reassoc]
-theorem resolutionToRow_hom_naturality
-    (I : CartanEilenbergResolution K) (p q r : ℤ) :
-    (Cycles.resolutionToRow I q p).hom ≫ Row.cyclesMap I p q r =
-      (I.cyclesResolution p).cochainComplex.d q r ≫
-        (Cycles.resolutionToRow I r p).hom := sorry
-
-/-- The inverse pointwise cycles comparison is natural for a vertical differential. -/
-@[stacks 015J "inverse pointwise cycles comparison naturality", reassoc]
-theorem resolutionToRow_inv_naturality
-    (I : CartanEilenbergResolution K) (p q r : ℤ) :
-    Row.cyclesMap I p q r ≫ (Cycles.resolutionToRow I r p).inv =
-      (Cycles.resolutionToRow I q p).inv ≫
-        (I.cyclesResolution p).cochainComplex.d q r := sorry
-
-/-- Conjugating the row-cycles map by the pointwise comparison recovers the differential of the
-chosen cycles resolution. -/
-@[stacks 015J "cycles-resolution differential from the row comparison", reassoc]
-theorem resolutionToRow_source_d
-    (I : CartanEilenbergResolution K) (p q r : ℤ) :
-    (Cycles.resolutionToRow I q p).hom ≫ Row.cyclesMap I p q r ≫
-        (Cycles.resolutionToRow I r p).inv =
-      (I.cyclesResolution p).cochainComplex.d q r := sorry
-
-/-- Conjugating the cycles-resolution differential by the inverse pointwise comparison recovers
-the vertical map on row cycles. -/
-@[stacks 015J "row-cycles map from the resolution comparison", reassoc]
-theorem resolutionToRow_target_d
-    (I : CartanEilenbergResolution K) (p q r : ℤ) :
-    (Cycles.resolutionToRow I q p).inv ≫
-        (I.cyclesResolution p).cochainComplex.d q r ≫
-        (Cycles.resolutionToRow I r p).hom =
-      Row.cyclesMap I p q r := sorry
 
 /-- The forward pointwise cycles comparison is the evaluated resolution comparison followed by
 the inverse row comparison. -/
@@ -134,54 +71,6 @@ theorem resolutionToRow_inv (I : CartanEilenbergResolution K) (p q : ℤ) :
 end Cycles
 
 namespace Image
-
-/-- The chosen image-resolution comparison commutes with vertical differentials. -/
-@[stacks 015J "naturality of the image-resolution comparison", reassoc]
-theorem resolutionIso_hom_d (I : CartanEilenbergResolution K) (p q r : ℤ) :
-    (Image.resolutionIso I p).hom.f q ≫ (I.imageColumn p).d q r =
-      (I.imageResolution p).cochainComplex.d q r ≫ (Image.resolutionIso I p).hom.f r := sorry
-
-/-- The inverse image-resolution comparison commutes with vertical differentials. -/
-@[stacks 015J "inverse naturality of the image-resolution comparison", reassoc]
-theorem resolutionIso_inv_d (I : CartanEilenbergResolution K) (p q r : ℤ) :
-    (I.imageColumn p).d q r ≫ (Image.resolutionIso I p).inv.f r =
-      (Image.resolutionIso I p).inv.f q ≫
-        (I.imageResolution p).cochainComplex.d q r := sorry
-
-/-- The pointwise image comparison is natural for a vertical differential. -/
-@[stacks 015J "pointwise image comparison naturality", reassoc]
-theorem resolutionToRow_hom_naturality
-    (I : CartanEilenbergResolution K) (p q r : ℤ) :
-    (Image.resolutionToRow I q p).hom ≫ Row.imageMap I p q r =
-      (I.imageResolution p).cochainComplex.d q r ≫
-        (Image.resolutionToRow I r p).hom := sorry
-
-/-- The inverse pointwise image comparison is natural for a vertical differential. -/
-@[stacks 015J "inverse pointwise image comparison naturality", reassoc]
-theorem resolutionToRow_inv_naturality
-    (I : CartanEilenbergResolution K) (p q r : ℤ) :
-    Row.imageMap I p q r ≫ (Image.resolutionToRow I r p).inv =
-      (Image.resolutionToRow I q p).inv ≫
-        (I.imageResolution p).cochainComplex.d q r := sorry
-
-/-- Conjugating the row-image map by the pointwise comparison recovers the differential of the
-chosen image resolution. -/
-@[stacks 015J "image-resolution differential from the row comparison", reassoc]
-theorem resolutionToRow_source_d
-    (I : CartanEilenbergResolution K) (p q r : ℤ) :
-    (Image.resolutionToRow I q p).hom ≫ Row.imageMap I p q r ≫
-        (Image.resolutionToRow I r p).inv =
-      (I.imageResolution p).cochainComplex.d q r := sorry
-
-/-- Conjugating the image-resolution differential by the inverse pointwise comparison recovers
-the vertical map on row images. -/
-@[stacks 015J "row-image map from the resolution comparison", reassoc]
-theorem resolutionToRow_target_d
-    (I : CartanEilenbergResolution K) (p q r : ℤ) :
-    (Image.resolutionToRow I q p).inv ≫
-        (I.imageResolution p).cochainComplex.d q r ≫
-        (Image.resolutionToRow I r p).hom =
-      Row.imageMap I p q r := sorry
 
 /-- The forward pointwise image comparison is the evaluated resolution comparison followed by
 the inverse row comparison. -/
@@ -202,55 +91,6 @@ theorem resolutionToRow_inv (I : CartanEilenbergResolution K) (p q : ℤ) :
 end Image
 
 namespace Homology
-
-/-- The chosen homology-resolution comparison commutes with vertical differentials. -/
-@[stacks 015J "naturality of the homology-resolution comparison", reassoc]
-theorem resolutionIso_hom_d (I : CartanEilenbergResolution K) (p q r : ℤ) :
-    (Homology.resolutionIso I p).hom.f q ≫ (I.homologyColumn p).d q r =
-      (I.homologyResolution p).cochainComplex.d q r ≫
-        (Homology.resolutionIso I p).hom.f r := sorry
-
-/-- The inverse homology-resolution comparison commutes with vertical differentials. -/
-@[stacks 015J "inverse naturality of the homology-resolution comparison", reassoc]
-theorem resolutionIso_inv_d (I : CartanEilenbergResolution K) (p q r : ℤ) :
-    (I.homologyColumn p).d q r ≫ (Homology.resolutionIso I p).inv.f r =
-      (Homology.resolutionIso I p).inv.f q ≫
-        (I.homologyResolution p).cochainComplex.d q r := sorry
-
-/-- The pointwise homology comparison is natural for a vertical differential. -/
-@[stacks 015J "pointwise homology comparison naturality", reassoc]
-theorem resolutionToRow_hom_naturality
-    (I : CartanEilenbergResolution K) (p q r : ℤ) :
-    (Homology.resolutionToRow I q p).hom ≫ Row.homologyMap I p q r =
-      (I.homologyResolution p).cochainComplex.d q r ≫
-        (Homology.resolutionToRow I r p).hom := sorry
-
-/-- The inverse pointwise homology comparison is natural for a vertical differential. -/
-@[stacks 015J "inverse pointwise homology comparison naturality", reassoc]
-theorem resolutionToRow_inv_naturality
-    (I : CartanEilenbergResolution K) (p q r : ℤ) :
-    Row.homologyMap I p q r ≫ (Homology.resolutionToRow I r p).inv =
-      (Homology.resolutionToRow I q p).inv ≫
-        (I.homologyResolution p).cochainComplex.d q r := sorry
-
-/-- Conjugating the row-homology map by the pointwise comparison recovers the differential of the
-chosen homology resolution. -/
-@[stacks 015J "homology-resolution differential from the row comparison", reassoc]
-theorem resolutionToRow_source_d
-    (I : CartanEilenbergResolution K) (p q r : ℤ) :
-    (Homology.resolutionToRow I q p).hom ≫ Row.homologyMap I p q r ≫
-        (Homology.resolutionToRow I r p).inv =
-      (I.homologyResolution p).cochainComplex.d q r := sorry
-
-/-- Conjugating the homology-resolution differential by the inverse pointwise comparison recovers
-the vertical map on row homology. -/
-@[stacks 015J "row-homology map from the resolution comparison", reassoc]
-theorem resolutionToRow_target_d
-    (I : CartanEilenbergResolution K) (p q r : ℤ) :
-    (Homology.resolutionToRow I q p).inv ≫
-        (I.homologyResolution p).cochainComplex.d q r ≫
-        (Homology.resolutionToRow I r p).hom =
-      Row.homologyMap I p q r := sorry
 
 /-- The forward pointwise homology comparison is the evaluated resolution comparison followed by
 the inverse row comparison. -/

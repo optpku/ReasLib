@@ -48,12 +48,4 @@ end AlgebraicGeometry.RingedSpace
 
 namespace AlgebraicGeometry
 
-/-- An infinite coproduct of quasi-coherent module sheaves need not be
-quasi-coherent. -/
-@[stacks 02CF "infinite coproduct"]
-theorem existsInfiniteCoproductNotQuasicoherent :
-    ∃ (X : RingedSpace.{u}) (I : Type u) (_ : Infinite I)
-      (F : I → RingedSpace.Modules X),
-      (∀ i, (F i).IsQuasicoherent) ∧ ¬ (∐ F).IsQuasicoherent := sorry
-
 end AlgebraicGeometry

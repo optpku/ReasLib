@@ -28,10 +28,4 @@ comparison morphism comparison φ F is the adjunct
 a_small⁻¹(F|_{V_étale}) ⟶ F|_{U_étale} of comparisonPush φ F.obj, obtained via
 (smallEtalePullback a).sheafAdjunctionContinuous.homEquiv.symm of
 ObjectProperty.homMk (comparisonPush φ F.obj). -/
-@[stacks 06W3]
-#check (AlgebraicGeometry.GroupoidsOver.comparison φ F :
-    ((Scheme.smallEtalePullback (X.p.map φ).left).sheafPullback (Type (u + 1))
-        (X.p.obj y).left.smallEtaleTopology
-        (X.p.obj x).left.smallEtaleTopology).obj
-      (GroupoidsOver.restrictSmallEtaleSheaf F y) ⟶
-    GroupoidsOver.restrictSmallEtaleSheaf F x)
+

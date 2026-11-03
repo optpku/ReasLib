@@ -45,19 +45,4 @@ def HasInvertibleQuotientFiltrationOfLength (r : ℕ) (E : C) : Prop :=
   ∃ s : RelSeries (setOf fun p : Subobject E × Subobject E ↦ invertibleQuotientRel E p.1 p.2),
     s.length = r ∧ s.head = ⊥ ∧ s.last = ⊤
 
-/-- A prescribed-length invertible-quotient filtration is exactly a `RelSeries` of that
-length from `⊥` to `⊤` with invertible successive cokernels. -/
-theorem hasInvertibleQuotientFiltrationOfLength_iff (r : ℕ) (E : C) :
-    HasInvertibleQuotientFiltrationOfLength r E ↔
-      ∃ s : RelSeries (setOf fun p : Subobject E × Subobject E ↦ invertibleQuotientRel E p.1 p.2),
-        s.length = r ∧ s.head = ⊥ ∧ s.last = ⊤ :=
-  sorry
-
-/-- Forgetting the length of a prescribed invertible-quotient filtration yields an
-invertible-quotient filtration. -/
-theorem HasInvertibleQuotientFiltrationOfLength.toHasInvertibleQuotientFiltration
-    {r : ℕ} {E : C} (h : HasInvertibleQuotientFiltrationOfLength r E) :
-    HasInvertibleQuotientFiltration E :=
-  sorry
-
 end CategoryTheory

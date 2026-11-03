@@ -23,4 +23,4 @@ variable {S : Scheme.{u}} {X : AlgebraicSpace S} (x : Points X)
 equal to `topologicalKrullDimAt u` for any (equivalently some) étale morphism
 `a : ofOver U ⟶ X` from a scheme with `Points.mapOfOver a u = x`. This is not the
 local topological dimension of `Points X`. -/
-@[stacks 04N5] #check (AlgebraicGeometry.AlgebraicSpace.dimensionAt x : WithBot ℕ∞)
+

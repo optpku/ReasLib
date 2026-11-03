@@ -119,28 +119,6 @@ theorem essentiallySmall_isoClosure :
   letI := B.smallCarrier
   infer_instance
 
-/-- At any universe in which the ambient category is locally small, every small object property
-is contained in a small abelian full subcategory. -/
-@[stacks 05PQ "locally small universe"]
-theorem exists_containingAt (E : ObjectProperty A) [ObjectProperty.Small.{w} E]
-    [LocallySmall.{w} A] :
-    ∃ B : SmallAbelianSubcategory.{w, v, u} A, B.Contains E := sorry
-
-/-- Every small object property in an abelian category is contained in a small abelian full
-subcategory.  The output universe also accommodates the ambient Hom types. -/
-@[stacks 05PQ]
-theorem exists_containing (E : ObjectProperty A) [ObjectProperty.Small.{w} E] :
-    ∃ B : SmallAbelianSubcategory.{max v w, v, u} A, B.Contains E := by
-  letI : ObjectProperty.Small.{max v w} E := small_lift.{u, v, w} (Subtype E)
-  letI : LocallySmall.{max v w} A := locallySmall_max
-  exact exists_containingAt E
-
-/-- A set-sized family of objects lies in a small abelian full subcategory with exact inclusion. -/
-theorem exists_containingFamily {I : Type i} [Small.{w} I] (X : I → A) :
-    ∃ B : SmallAbelianSubcategory.{max v w, v, u} A, ∀ i, B.carrier (X i) := by
-  obtain ⟨B, hB⟩ := exists_containing (ObjectProperty.ofObj X)
-  exact ⟨B, fun i ↦ hB _ (ObjectProperty.ofObj_apply X i)⟩
-
 /-- Construct a small abelian subcategory from its object property, model, abelian structure,
 and exact inclusion data. -/
 def ofProperty (carrier : ObjectProperty A) (objectModel : Type w)

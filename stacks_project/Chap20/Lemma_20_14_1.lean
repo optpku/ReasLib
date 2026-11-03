@@ -19,4 +19,3 @@ ringed spaces, specialize `F` to `f _*`. -/
 @[stacks 01F8]
 #check @Functor.RightDerived.Bounded.fromCochainMap
 
-#check @Functor.RightDerived.Bounded.fromCochainMap_natural

@@ -25,8 +25,3 @@ three-hypothesis spelling is retained as the companion constructor
 @[stacks 00TF "smoothness at a prime from a local smooth fiber"]
 #check @Algebra.SmoothAtPrime.FiberCriterion
 
-@[stacks 00TF "smoothness at a prime from a local smooth fiber"]
-#check @Algebra.SmoothAtPrime.of_fiberCriterion
-
-@[stacks 00TF "smoothness at a prime from a local smooth fiber"]
-#check @Algebra.SmoothAtPrime.of_fiber

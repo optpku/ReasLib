@@ -28,17 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- On `Spec R`, the associated sheaf `M^~` is invertible exactly when `M` is an invertible
-`R`-module. -/
-theorem tilde_invertible_iff_module_invertible {R : CommRingCat.{u}} (M : ModuleCat R) :
-    Invertible (tilde M) ↔ Module.Invertible R M := sorry
-
-/-- The associated sheaf of an invertible module is invertible. -/
-instance instInvertibleTilde {R : CommRingCat.{u}} (M : ModuleCat R)
-    [Module.Invertible R M] : Invertible (tilde M) := sorry
-
-/-- The module of global sections of an invertible module on `Spec R` is invertible. -/
-instance instInvertibleModuleSpecΓ {R : CommRingCat.{u}} (L : (Spec R).Modules)
-    [Invertible L] : Module.Invertible R (moduleSpecΓFunctor.obj L) := sorry
-
 end AlgebraicGeometry.Scheme.Modules

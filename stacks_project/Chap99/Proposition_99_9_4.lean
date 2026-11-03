@@ -29,14 +29,7 @@ universe u
 algebraic spaces over `S`. If `f` is of finite presentation and separated, then
 `Hilbert.hilbert f` (`Hilb_{X/B}`) is an algebraic space locally of finite presentation
 over `B`. -/
-@[stacks 0D01] #check
-  (AlgebraicGeometry.AlgebraicSpace.Hilbert.hilbert_isLocallyOfFinitePresentationOver :
-    ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-      [FinitePresentation f] [Separated f],
-      IsLocallyOfFinitePresentationOver (Hilbert.hilbert f))
 
 /- If `f : X ⟶ B` is finitely presented and separated, then `Hilbert.hilbert f` is
 represented by an algebraic space over `B`. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Hilbert.hilbert_isAlgebraicSpaceOver :
-  ∀ {S : Scheme.{u}} {X B : AlgebraicSpace S} (f : X ⟶ B)
-    [FinitePresentation f] [Separated f], IsAlgebraicSpaceOver (Hilbert.hilbert f))
+

@@ -140,10 +140,4 @@ theorem universallyBoundedFibres_iff (f : ofOver U ⟶ X) :
         IsFinite (fieldValuedPointPullbackSnd f p) ∧ fieldValuedPointPullbackDegree f p ≤ n :=
   Iff.rfl
 
-/-- When the target is a scheme, universal fibre boundedness recovers the scheme-morphism
-predicate. -/
-theorem universallyBoundedFibres_ofOverMap {V : Over S} (φ : U ⟶ V) :
-    universallyBoundedFibres (ofOverMap φ) ↔ Scheme.Hom.universallyBoundedFibres φ.left :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

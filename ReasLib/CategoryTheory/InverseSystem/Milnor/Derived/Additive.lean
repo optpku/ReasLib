@@ -32,18 +32,6 @@ namespace CategoryTheory.SequentialInverseSystem.Milnor.ProductCone.canonicalR1
 variable {C : Type u} [Category.{v} C] [Preadditive C]
   [HasCokernels C] [HasCountableProducts C]
 
-/-- The canonical first-derived-limit map preserves addition of morphisms of sequential
-inverse systems. -/
-@[simp, stacks 08TC]
-theorem map_add {K L : SequentialInverseSystem C} (f g : K ⟶ L) :
-    map (f + g) = map f + map g := sorry
-
-/-- The canonical first-derived-limit functor is additive. -/
-@[stacks 08TC]
-instance functorAdditive : (functor (C := C)).Additive := sorry
-
-#synth (functor (C := C)).Additive
-
 end CategoryTheory.SequentialInverseSystem.Milnor.ProductCone.canonicalR1
 
 end

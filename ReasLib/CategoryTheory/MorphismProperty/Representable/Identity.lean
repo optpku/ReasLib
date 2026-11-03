@@ -29,23 +29,6 @@ variable {C : Type u} [Category.{v} C]
 
 namespace Functor.relativelyRepresentable
 
-/-- Relative representability with respect to the identity functor is equivalent to existence
-of all pullbacks along the represented morphism. -/
-@[stacks 001X]
-theorem id_iff_hasPullbacksAlong {X Y : C} (f : X ⟶ Y) :
-    (𝟭 C).relativelyRepresentable f ↔ HasPullbacksAlong f := sorry
-
-/-- Existence of all pullbacks along a morphism gives its identity-relative-representability
-presentation. -/
-theorem id_of_hasPullbacksAlong {X Y : C} {f : X ⟶ Y}
-    (hf : HasPullbacksAlong f) :
-    (𝟭 C).relativelyRepresentable f := sorry
-
-/-- Identity-relative representability of a morphism gives pullbacks along that morphism. -/
-theorem hasPullbacksAlong_of_id {X Y : C} {f : X ⟶ Y}
-    (hf : (𝟭 C).relativelyRepresentable f) :
-    HasPullbacksAlong f := sorry
-
 end Functor.relativelyRepresentable
 
 end CategoryTheory

@@ -38,19 +38,9 @@ class IsEmbedding (F : C ⥤ D) : Prop extends F.Faithful where
 
 attribute [instance] IsEmbedding.toFaithful
 
-/-- A functor is an embedding exactly when its object map is injective and it is faithful. -/
-theorem isEmbedding_iff (F : C ⥤ D) :
-    F.IsEmbedding ↔ Function.Injective F.obj ∧ F.Faithful := sorry
-
 namespace IsEmbedding
 
-/-- The identity functor is an embedding. -/
-instance id : (𝟭 C).IsEmbedding := sorry
-
 variable {F : C ⥤ D} {G : D ⥤ E}
-
-/-- A composite of embeddings is an embedding. -/
-instance comp [F.IsEmbedding] [G.IsEmbedding] : (F ⋙ G).IsEmbedding := sorry
 
 end IsEmbedding
 

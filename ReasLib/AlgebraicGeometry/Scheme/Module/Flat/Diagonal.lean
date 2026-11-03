@@ -26,9 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules.IsFlat
 
-/-- If the diagonal of a scheme morphism is flat, then a module sheaf flat over its target is
-intrinsically flat over its source. -/
-theorem of_flatOver_of_flat_diagonal {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (ℱ : X.Modules) [Flat (pullback.diagonal f)] (hℱ : flatOver ℱ f) : ℱ.IsFlat := sorry
-
 end AlgebraicGeometry.Scheme.Modules.IsFlat

@@ -26,10 +26,4 @@ universe u
 Dominant pullback between integral schemes preserves the cardinal generic rank
 of every quasi-coherent module.
 -/
-@[stacks 0HAH] #check (AlgebraicGeometry.Scheme.Modules.pullback_rank_eq :
-  ∀ {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
-    (f : X ⟶ Y) [IsDominant f] (𝒢 : Y.Modules) [𝒢.IsQuasicoherent],
-    Module.rank Y.functionField (RingedSpace.stalkModuleCat 𝒢 (genericPoint Y)) =
-      Module.rank X.functionField
-        (RingedSpace.stalkModuleCat
-          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj 𝒢) (genericPoint X)))
+

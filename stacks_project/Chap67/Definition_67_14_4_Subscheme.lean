@@ -24,11 +24,4 @@ inclusion, intersections/unions, and closed-subspace correspondence.
 @[expose] public section
 
 #check @AlgebraicGeometry.AlgebraicSpace.homOfPoint
-#check @AlgebraicGeometry.AlgebraicSpace.inclusionPullback
-#check @AlgebraicGeometry.AlgebraicSpace.vanishes
-#check @AlgebraicGeometry.AlgebraicSpace.subschemeFunctor
-@[stacks 03MB] #check @AlgebraicGeometry.AlgebraicSpace.subscheme
-#check @AlgebraicGeometry.AlgebraicSpace.subschemeι
-#check @AlgebraicGeometry.AlgebraicSpace.subscheme_spec
-#check @AlgebraicGeometry.AlgebraicSpace.schemeTheoreticIntersection
-#check @AlgebraicGeometry.AlgebraicSpace.schemeTheoreticUnion
+

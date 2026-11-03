@@ -26,25 +26,6 @@ universe u
 
 namespace AlgebraicGeometry.Thickening.IsUniversalFirstOrder
 
-/-- Universality to first order is preserved by a cartesian base change of both the closed
-and ambient schemes of a thickening. -/
-theorem of_isPullback {X Y : Scheme.{u}} (g : X ⟶ Y)
-    (T : Thickening.Over X) (U : Thickening.Over Y)
-    (k : (Thickening.Over.map g).obj T ⟶ U)
-    (leftSq : IsPullback k.left.left T.left.hom U.left.hom g)
-    (rightSq : IsPullback k.right.left T.right.hom U.right.hom g)
-    [IsUniversalFirstOrder U] : IsUniversalFirstOrder T := sorry
-
-/-- If the target closed part is formally unramified, the ambient component of the canonical
-comparison between universal first-order thickenings is flat when the base morphism is flat. -/
-instance comparison_flat {X Y : Scheme.{u}} (g : X ⟶ Y)
-    (T : Thickening.Over X) (U : Thickening.Over Y)
-    [FormallyUnramified U.left.hom]
-    [IsUniversalFirstOrder T] [IsUniversalFirstOrder U]
-    (f : T.left.left ⟶ U.left.left)
-    (sq : IsPullback f T.left.hom U.left.hom g) [Flat g] :
-    Flat (comparison g T U f sq.toCommSq).right.left := sorry
-
 variable {X Y : Scheme.{u}} (g : X ⟶ Y)
   (T : Thickening.Over X) (U : Thickening.Over Y)
   (k : (Thickening.Over.map g).obj T ⟶ U)
@@ -54,9 +35,5 @@ variable {X Y : Scheme.{u}} (g : X ⟶ Y)
   [h_universal : IsUniversalFirstOrder U]
 
 include rightSq h_unramified h_universal
-
-/-- For a cartesian base change of a universal first-order thickening along a formally
-unramified closed part, the canonical conormal comparison is an epimorphism. -/
-theorem conormalMap_epi : Epi (Scheme.Hom.Conormal.map leftSq.toCommSq) := sorry
 
 end AlgebraicGeometry.Thickening.IsUniversalFirstOrder

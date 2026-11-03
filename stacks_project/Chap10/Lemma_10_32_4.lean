@@ -19,5 +19,3 @@ import StacksCheckRecall
 Units are detected after quotienting by a locally nilpotent ideal.
 -/
 
-@[stacks 0AMG "units modulo a locally nilpotent ideal"]
-#check @Ideal.IsLocallyNilpotent.isUnit_iff_quotient_mk

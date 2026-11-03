@@ -24,5 +24,3 @@ universe u v
 #check (AlgebraicGeometry.Scheme.hPrecoverage :
   Precoverage AlgebraicGeometry.Scheme.{u})
 
-#check (AlgebraicGeometry.ChosenBigHSite.{u, v} :
-  Type (max (u + 1) (v + 1)))

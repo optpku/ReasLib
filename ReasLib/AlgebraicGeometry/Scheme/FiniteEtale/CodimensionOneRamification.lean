@@ -222,37 +222,9 @@ variable [HasDVRBoundary X' (f ⁻¹ᵁ U)]
 
 namespace IsUnramifiedInCodimensionOne
 
-/-- Unramifiedness in codimension one is preserved by finite-etale base change under boundary
-generic-point compatibility. -/
-theorem baseChange
-    (h_image : ∀ Z' : PrimeDivisor X',
-      Disjoint (Z'.support : Set X') (f ⁻¹ᵁ U : Set X') →
-        ∃ Z : PrimeDivisor X,
-          Disjoint (Z.support : Set X) (U : Set X) ∧
-            f Z'.genericPoint = Z.genericPoint)
-    (Y : Scheme.FiniteEtale U.toScheme)
-    (hY : IsUnramifiedInCodimensionOne U hU Y) :
-    IsUnramifiedInCodimensionOne (f ⁻¹ᵁ U) hU'
-      ((Scheme.finiteEtaleBaseChange
-        (f.resLE U (f ⁻¹ᵁ U) le_rfl)).obj Y) := sorry
-
 end IsUnramifiedInCodimensionOne
 
 namespace IsTamelyRamifiedInCodimensionOne
-
-/-- Tame ramification in codimension one is preserved by finite-etale base change under boundary
-generic-point compatibility. -/
-theorem baseChange
-    (h_image : ∀ Z' : PrimeDivisor X',
-      Disjoint (Z'.support : Set X') (f ⁻¹ᵁ U : Set X') →
-        ∃ Z : PrimeDivisor X,
-          Disjoint (Z.support : Set X) (U : Set X) ∧
-            f Z'.genericPoint = Z.genericPoint)
-    (Y : Scheme.FiniteEtale U.toScheme)
-    (hY : IsTamelyRamifiedInCodimensionOne U hU Y) :
-    IsTamelyRamifiedInCodimensionOne (f ⁻¹ᵁ U) hU'
-      ((Scheme.finiteEtaleBaseChange
-        (f.resLE U (f ⁻¹ᵁ U) le_rfl)).obj Y) := sorry
 
 end IsTamelyRamifiedInCodimensionOne
 

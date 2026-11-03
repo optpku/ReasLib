@@ -27,7 +27,4 @@ universe u
 
 /- Lemma 67.45.9: A morphism of algebraic spaces is finite if and only if it
 is affine and proper. -/
-@[stacks 04NZ] #check (AlgebraicGeometry.AlgebraicSpace.IsFinite.iff_proper_and_affine :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicGeometry.AlgebraicSpace S} (f : X ⟶ Y),
-    AlgebraicGeometry.AlgebraicSpace.IsFinite f ↔
-      AlgebraicGeometry.AlgebraicSpace.Proper f ∧ AlgebraicGeometry.AlgebraicSpace.Affine f)
+

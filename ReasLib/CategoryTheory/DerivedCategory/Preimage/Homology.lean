@@ -39,13 +39,6 @@ noncomputable def homologyIso (K : DerivedCategory 𝒜) (i : ℤ) :
     (DerivedCategory.homologyFunctorFactors 𝒜 i).app
       (DerivedCategory.Q.objPreimage K)
 
-/-- Lemma 21.30.4 (0EZB): a lower cohomological bound on a derived object descends to its
-chosen cochain-complex preimage. -/
-@[stacks 0EZB "lower bound of a chosen derived preimage"]
-theorem isGE_of_isGE (K : DerivedCategory 𝒜) {m : ℤ}
-    (hK : K.IsGE m) :
-    (DerivedCategory.Q.objPreimage K).IsGE m := sorry
-
 end CategoryTheory.DerivedCategory.Preimage
 
 end

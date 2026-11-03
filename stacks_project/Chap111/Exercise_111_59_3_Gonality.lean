@@ -19,7 +19,5 @@ universe u
 namespace AlgebraicGeometry.Curve
 
 /- The gonality of a projective curve is a natural number. -/
-#check (AlgebraicGeometry.Curve.gonality :
-  ∀ {k : Type u} [Field k] (X : SchemeOverField k) [Curve X] [Projective X.hom], ℕ)
 
 end AlgebraicGeometry.Curve

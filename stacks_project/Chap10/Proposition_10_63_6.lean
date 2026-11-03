@@ -21,11 +21,3 @@ give the source statement without a second bundled API.
 
 @[expose] public section
 
-@[stacks 02CE "minimal associated-prime and support points"]
-#check @associatedPrimes.minimal_point_iff_minimal_support
-
-@[stacks 02CE "minimal support points and associated ideals"]
-#check @minimal_support_iff_minimal_associatedPrimes
-
-@[stacks 02CE "minimal filtration factors and associated-prime points"]
-#check @Module.PrimeFiltration.minimal_primeFactor_iff_minimal_associatedPrimePoints

@@ -20,5 +20,4 @@ a filtered colimit of étale `A`-algebras. Canonical owner: `RingHom.IndEtale`. 
 @[stacks 097I] #check (RingHom.IndEtale : (R →+* A) → Prop)
 
 #check RingHom.IndEtale.Raw
-#check RingHom.IndEtale.ofRaw
-#check RingHom.IndEtale.ofEtale
+

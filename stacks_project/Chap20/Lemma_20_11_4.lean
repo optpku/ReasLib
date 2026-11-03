@@ -29,20 +29,8 @@ on a ringed space is left exact. -/
 
 /- Lemma 20.11.4 (2): the degree-p right derived inclusion is the module-valued
 cohomology presheaf; its underlying additive presheaf evaluates on U as H' p U. -/
-@[stacks 01ER] #check
-  (SheafOfModules.cohomologyPresheafFunctor_toPresheaf_isomorphic X.ringCatSheaf p :
-    IsIsomorphic
-      ((SheafOfModules.forget X.ringCatSheaf).rightDerived p ⋙
-        PresheafOfModules.toPresheaf X.ringCatSheaf.obj)
-      (SheafOfModules.toSheaf X.ringCatSheaf ⋙
-        Sheaf.cohomologyPresheafFunctor (Opens.grothendieckTopology X) p))
 
 #check
   (SheafOfModules.cohomologyPresheafFunctor X.ringCatSheaf p :
     X.Modules ⥤ X.PresheafModules)
 
-#check
-  (SheafOfModules.cohomologyAtObject_isomorphic X.ringCatSheaf F p U :
-    IsIsomorphic
-      ((SheafOfModules.cohomologyAtObjectFunctor X.ringCatSheaf p U).obj F)
-      (((SheafOfModules.toSheaf X.ringCatSheaf).obj F).H' p U))

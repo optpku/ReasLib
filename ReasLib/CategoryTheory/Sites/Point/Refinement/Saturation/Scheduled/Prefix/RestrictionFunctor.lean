@@ -41,37 +41,7 @@ variable {P : Cᵒᵖ ⥤ Type q}
 variable {x y : (EssentiallySmallFiber.presheafFiber S).obj P}
 variable {M : Type z} [Preorder M]
 
-/-- Open scheduled prefixes form an inverse system under restriction of cuts. -/
-noncomputable def restrictionFunctor
-    (A : Stage.{u, v, q, r, r'} (J := J) S P x y)
-    (request : M → A.target.Request J) :
-    (WithTop (WithBot M))ᵒᵖ ⥤ Type _ where
-  obj cut := Stage.Scheduled.OpenPrefix (J := J) A request cut.unop
-  map f := ↾fun D => D.restrict (leOfHom f.unop)
-  map_id := sorry
-  map_comp := sorry
-
-variable {A : Stage.{u, v, q, r, r'} (J := J) S P x y}
-variable {request : M → A.target.Request J}
-
 namespace restrictionFunctor
-
-/-- The restriction functor acts on a morphism of cuts by
-`OpenPrefix.restrict`. -/
-@[simp]
-theorem map_apply
-    {cut cut' : (WithTop (WithBot M))ᵒᵖ} (f : cut ⟶ cut')
-    (D : Stage.Scheduled.OpenPrefix (J := J) A request cut.unop) :
-    (restrictionFunctor (J := J) A request).map f D =
-      D.restrict (leOfHom f.unop) := sorry
-
-/-- A section of the restriction functor identifies each later prefix with
-its restriction along every index morphism. -/
-theorem sections_restrict {K : Type t} [Category.{t'} K]
-    (F : K ⥤ (WithTop (WithBot M))ᵒᵖ)
-    (s : (F ⋙ restrictionFunctor (J := J) A request).sections)
-    {i j : K} (f : i ⟶ j) :
-    (s.val i).restrict (leOfHom (F.map f).unop) = s.val j := sorry
 
 end restrictionFunctor
 

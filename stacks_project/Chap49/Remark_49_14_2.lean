@@ -23,12 +23,4 @@ universe u
 without global flatness from a global section of the relative dualizing sheaf, once the flat
 locus contains the associated points of the source and the inverse image of the associated points
 of the target. -/
-@[stacks 0BWM] #check
-  (AlgebraicGeometry.Scheme.Hom.RelativeDualizingSheaf.different :
-    {X Y : Scheme.{u}} → {f : Y ⟶ X} →
-    [IsLocallyNoetherian X] → [IsLocallyNoetherian Y] →
-    [LocallyOfFiniteType f] → [LocallyQuasiFinite f] →
-    (W : f.RelativeDualizingSheaf) → (τ : W.module.obj.sections) → Y.IdealSheafData)
 
-#check AlgebraicGeometry.Scheme.Hom.RelativeDualizingSheaf.associatedPoints_subset_flatOpen
-#check AlgebraicGeometry.Scheme.Hom.RelativeDualizingSheaf.sections_eq_of_restrict_eq

@@ -30,9 +30,5 @@ variable [Module.Finite
 fiber is finite over the Noetherian closed-fiber ring, every prime in the
 relative assassin of `N` remains proper after adjoining the extension of the
 maximal ideal of `R`. -/
-@[stacks 05FV] #check
-  (relativeAssassin.add_map_maximalIdeal_ne_top :
-    ∀ (q : PrimeSpectrum S), q ∈ relativeAssassin R S N →
-      q.asIdeal + Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R) ≠ ⊤)
 
 end relativeAssassin

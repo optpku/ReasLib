@@ -62,11 +62,6 @@ def HasUniformTorsionBound (f : HomRepresentative X Y) : Prop :=
           (levelCokernel f ⟨n, Nat.le_trans hN hn⟩)
           (↑((stageIdeal A I n) ^ c') : Set (stageRing A I n))
 
-/-- The cutoff and representative presentation do not affect the boundedness condition. -/
-@[stacks 0EGX "promotion invariance of representative bounds"]
-theorem hasUniformTorsionBound_congr {f g : HomRepresentative X Y}
-    (h : f ≈ g) : HasUniformTorsionBound f ↔ HasUniformTorsionBound g := sorry
-
 end HomRepresentative
 
 namespace Category
@@ -80,19 +75,6 @@ def HasBound
     (quotient A I).map f₀ = f ∧
       HomRepresentative.HasUniformTorsionBound f₀
 
-/-- Lemma 15.101.7 (0EGX): a morphism in the quotient category of finite ideal-power systems is
-an isomorphism exactly when its representative maps have eventually bounded kernels and cokernels. -/
-@[stacks 0EGX "isomorphism criterion by eventual kernel-cokernel bounds"]
-theorem isIso_iff_hasBound
-    (f : (quotient A I).obj X ⟶ (quotient A I).obj Y) :
-    IsIso f ↔ HasBound f := sorry
-
 end Category
-
-/-- A raw representative becomes an isomorphism in the quotient category exactly when its
-stagewise kernels and cokernels have a uniform eventual torsion bound. -/
-@[stacks 0EGX "representative-level isomorphism criterion"]
-theorem HomRepresentative.isIso_quotientMap_iff (f : HomRepresentative X Y) :
-    IsIso ((Category.quotient A I).map f) ↔ f.HasUniformTorsionBound := sorry
 
 end IadicFiniteModuleSystem

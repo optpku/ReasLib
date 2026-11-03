@@ -36,8 +36,5 @@ to its colimit:
 
 This formulation is independent of the chosen localization model; taking
 `L := W.Q` recovers the presentation in the source. -/
-@[stacks 05Q5 "localized Hom-set as a colimit over source denominators"]
-#check (homColimit.equivTo L W X Y :
-  (colimit (homDiagram W X Y) : Type (max u v)) ≃ (L.obj X ⟶ L.obj Y))
 
 end CategoryTheory.MorphismProperty.RightFraction.Localization

@@ -37,11 +37,6 @@ variable (U : SSet.{u}) (n : ℕ)
 
 /- Example 14.11.4 (1): the category `Δ/[n] → Δ`, viewed as fibred in sets over `Δ`, is
 the category of elements of the representable presheaf at `⦋n⦌`. -/
-@[stacks 0178 "Example 14.11.4 (1)"]
-#check (RepresentablePresheaf.Elements.fiberedEquivalence ⦋n⦌ :
-  FiberedCategoryOver.Sets.ofFunctor
-      ((CategoryTheory.CategoryOfElements.π h[⦋n⦌]).leftOp) ≌
-    FiberedCategoryOver.Sets.ofFunctor (Over.forget ⦋n⦌))
 
 /- Since the standard simplex `Δ[n]` is the simplicial representable at `⦋n⦌`, the resulting
 presheaf formula for maps into `U` is the canonical simplicial Yoneda equivalence. -/

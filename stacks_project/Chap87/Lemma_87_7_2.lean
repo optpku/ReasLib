@@ -34,10 +34,6 @@ existential and universal open-power-closure criteria for ideals of definition.
           ∀ I : Ideal A, Ideal.IsIdealOfDefinition I →
             ∀ n : ℕ, 1 ≤ n → IsOpen ((I ^ n).closure : Set A) ])
 
-#check (TopologicalRing.IsWeaklyAdicRing.instCompletion :
-  ∀ {A : Type u} [CommRing A] [TopologicalSpace A] [IsWeaklyPreadicRing A],
-    IsWeaklyAdicRing (Completion A A))
-
 #check (TopologicalRing.instIsAdmissibleRing_of_isWeaklyAdicRing :
   ∀ {A : Type u} [CommRing A] [TopologicalSpace A] [IsWeaklyAdicRing A],
     IsAdmissibleRing A)

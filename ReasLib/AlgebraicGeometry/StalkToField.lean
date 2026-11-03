@@ -47,32 +47,4 @@ private theorem constSpecBase_preimage_eq_bot {X : Scheme.{u}} (x : X)
   have hp : (constSpecBase x K) p = x := ContinuousMap.const_apply _ _
   simpa [hp] using hx
 
-/-- A field-valued homomorphism from the stalk at `x` determines a morphism of
-ringed spaces from the field's spectrum to the scheme. -/
-def ringedSpaceHomOfStalkHom {X : Scheme.{u}} (x : X) {K : Type u} [Field K]
-    (φ : X.presheaf.stalk x ⟶ CommRingCat.of K) :
-    (Spec (CommRingCat.of K)).toSheafedSpace ⟶ X.toSheafedSpace :=
-  InducedCategory.homMk
-    { base := constSpecBase x K
-      c :=
-        { app := fun U =>
-            @dite _ (x ∈ unop U) (Classical.dec _)
-              (fun hx =>
-                X.presheaf.germ (unop U) x hx ≫ φ ≫
-                  (StructureSheaf.globalSectionsIso K).hom ≫
-                    (Spec (CommRingCat.of K)).presheaf.map
-                      (eqToHom (constSpecBase_preimage_eq_top x hx)).op)
-              (fun hx =>
-                ((Spec (CommRingCat.of K)).sheaf.isTerminalOfEqEmpty
-                    (constSpecBase_preimage_eq_bot x hx)).from
-                  (X.presheaf.obj U))
-          naturality := fun _ _ _ => sorry } }
-
-/-- The morphism induced by a field-valued stalk homomorphism sends every point
-of the field's spectrum to the chosen point. -/
-theorem ringedSpaceHomOfStalkHom_apply {X : Scheme.{u}} (x : X) {K : Type u} [Field K]
-    (φ : X.presheaf.stalk x ⟶ CommRingCat.of K) (p : Spec (CommRingCat.of K)) :
-    (ringedSpaceHomOfStalkHom x φ).hom p = x :=
-  sorry
-
 end AlgebraicGeometry.Scheme

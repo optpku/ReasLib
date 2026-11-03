@@ -34,17 +34,6 @@ variable [AddCommGroup M] [Module B M]
 
 namespace IsFlatAtClosedPoint
 
-/-- Closed-point flatness is unchanged after extending scalars along a flat local map
-`B ⟶ C` of local `A`-algebras. -/
-theorem iff_baseChange (T : LocalAlgCat.{v} A) :
-    IsFlatAtClosedPoint A B M T ↔
-      IsFlatAtClosedPoint A C (C ⊗[B] M) T := sorry
-
 end IsFlatAtClosedPoint
-
-/-- Extending a module along a flat local map `B ⟶ C` of local `A`-algebras does not change
-its flattening functor. -/
-theorem functor_eq_baseChange :
-    functor A B M = functor A C (C ⊗[B] M) := sorry
 
 end LocalAlgCat.Flattening

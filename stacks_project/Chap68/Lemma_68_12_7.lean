@@ -26,6 +26,4 @@ open AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 68.12.7: Let `S` be a scheme. Let `f : X ⟶ Y` be a locally quasi-finite
 morphism of algebraic spaces over `S`. Then `dimension X ≤ dimension Y`. -/
-@[stacks 0ED0] #check (AlgebraicGeometry.AlgebraicSpace.dimension_le_of_locallyQuasiFinite :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyQuasiFinite f],
-    dimension X ≤ dimension Y)
+

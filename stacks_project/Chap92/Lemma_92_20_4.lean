@@ -31,16 +31,8 @@ namespace AlgebraicGeometry.RingedSpace
 
 variable {X Y : RingedSpace.{u}}
 
-#check (AlgebraicGeometry.RingedSpace.toNaive :
-  ∀ (f : X ⟶ Y), cotangentComplex f ⟶ naiveCotangent f)
-
 /- Lemma 92.20.4. The canonical map identifies `NL[f]` with the truncation
 `τ_{≥ -1} L[f]`. -/
-@[stacks 08UW] #check (AlgebraicGeometry.RingedSpace.toNaive_truncGE_quasiIso :
-  ∀ (f : X ⟶ Y), QuasiIso (CochainComplex.truncGEMap (toNaive f) (-1)))
-
-#check (AlgebraicGeometry.RingedSpace.naiveCotangent_isGE_negOne :
-  ∀ (f : X ⟶ Y), (naiveCotangent f).IsGE (-1))
 
 end AlgebraicGeometry.RingedSpace
 

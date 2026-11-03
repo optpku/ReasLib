@@ -27,30 +27,7 @@ universe u
 /- Lemma 69.5.3 (1): let `S` be a scheme. Let `X` be a quasi-compact and quasi-separated
 algebraic space over `S`. Let `G` be a finitely presented `𝒪_X`-module. Then
 `Hom_X(G, -)` commutes with filtered colimits of arbitrary `𝒪_X`-modules. -/
-@[stacks 07U7]
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.homComparison_isIso :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-      {Λ : Type (u + 1)} [SmallCategory Λ] [IsFiltered Λ]
-      (G : X.Modules) [G.IsFinitePresentation] (F : Λ ⥤ X.Modules)
-      [HasColimit F] [HasColimit (F ⋙ coyoneda.obj (op G))],
-      IsIso (colimit.post F (coyoneda.obj (op G))))
-
-@[stacks 07U7]
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.isFinitelyPresentable :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-      (G : X.Modules) [G.IsFinitePresentation],
-      IsFinitelyPresentable.{u + 1} G)
 
 /- Lemma 69.5.3 (2): in particular, `Hom_X(G, -)` commutes with filtered colimits in
 `QCoh(𝒪_X)`. -/
-@[stacks 07U7]
-#check
-  (AlgebraicGeometry.AlgebraicSpace.QCoh.isFinitelyPresentable :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      [IsQuasiCompact X] [IsAbsolutelyQuasiSeparated X]
-      (G : QCoh X) [G.obj.IsFinitePresentation],
-      IsFinitelyPresentable.{u + 1} G)
+

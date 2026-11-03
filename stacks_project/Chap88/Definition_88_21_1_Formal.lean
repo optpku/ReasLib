@@ -24,12 +24,6 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.FormalAlgebraicSpace.IsFormalAlgebraicSpace :
-  ∀ {S : Scheme.{u}}, ((Over S)ᵒᵖ ⥤ Type u) → Prop)
 #check (AlgebraicGeometry.FormalAlgebraicSpace.IsNoetherianAffine :
   ∀ {S : Scheme.{u}}, ((Over S)ᵒᵖ ⥤ Type u) → Prop)
-#check (AlgebraicGeometry.FormalAlgebraicSpace.IsLocallyNoetherian :
-  ∀ {S : Scheme.{u}} (X : (Over S)ᵒᵖ ⥤ Type u) [FormalAlgebraicSpace.IsFormalAlgebraicSpace X],
-    Prop)
-#check (AlgebraicGeometry.FormalAlgebraicSpace.LocallyOfFiniteType :
-  ∀ {S : Scheme.{u}} {X Y : (Over S)ᵒᵖ ⥤ Type u}, (X ⟶ Y) → Prop)
+

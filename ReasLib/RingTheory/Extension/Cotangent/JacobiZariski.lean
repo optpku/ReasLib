@@ -239,15 +239,6 @@ noncomputable def presentationJacobiZariskiLeftSequence
         H1Cotangent A C).toLinearMap)
     (presentationJacobiZariskiLeftSequence_comp_eq_zero C P)
 
-/-- Lemma 15.33.6 (1), tag `07D4`: a finite
-Koszul-regular presentation of `C` over `B` makes the composite-presentation conormal row short
-exact. -/
-@[stacks 07D4 "(1)"]
-theorem comp_presentation_conormal_sequence_exact_of_koszul_regular_kernel
-    [Finite κ] (P : Generators A B ι) (Q : Generators B C κ)
-    (hQ : Ideal.IsKoszulRegularIdeal Q.toExtension.ker) :
-    (compPresentationConormalSequence P Q).ShortExact := sorry
-
 /-- Exactness on presentation cycles follows from short exactness of the conormal row. -/
 theorem tensor_presentation_cotangent_h1_to_comp_generators_h1_exact_of_conormal_shortExact
     (P : Generators A B ι) (Q : Generators B C κ)
@@ -296,56 +287,3 @@ theorem tensor_presentation_cotangent_h1_to_h1_cotangent_exact_of_comp_exact
   · simpa using tensor_presentation_cotangent_h1_to_h1_cotangent_eq_comp P Q
   · exact (equivH1Cotangent_map_naturality _ _ (Q.ofComp P)).symm
 
-/-- The Koszul-regular presentation criterion simultaneously gives injectivity of the left
-Jacobi-Zariski map and exactness at its middle term. -/
-theorem jacobi_zariski_sequence_exact_with_zero_left_of_koszul_regular_kernel
-    [Finite κ] (P : Generators A B ι) (Q : Generators B C κ)
-    (hQ : Ideal.IsKoszulRegularIdeal Q.toExtension.ker) :
-    Function.Injective (tensor_presentation_cotangent_h1_to_h1_cotangent C P) ∧
-      (presentationJacobiZariskiLeftSequence C P).Exact := by
-  have hShort := comp_presentation_conormal_sequence_exact_of_koszul_regular_kernel P Q hQ
-  constructor
-  · rw [tensor_presentation_cotangent_h1_to_h1_cotangent_eq_comp P Q]
-    apply (Q.comp P).equivH1Cotangent.injective.comp
-    intro x y h
-    apply Subtype.ext
-    have h' : compPresentationConormalLeftMap P Q (ULift.up x.1) =
-        compPresentationConormalLeftMap P Q (ULift.up y.1) := by
-      change ULift.up
-        (LinearMap.liftBaseChange C (Extension.Cotangent.map (Q.toComp P).toExtensionHom) x.1) =
-        ULift.up
-        (LinearMap.liftBaseChange C (Extension.Cotangent.map (Q.toComp P).toExtensionHom) y.1)
-      exact congrArg ULift.up (congrArg Subtype.val h)
-    exact congrArg ULift.down (hShort.moduleCat_injective_f h')
-  · have hExact := tensor_presentation_cotangent_h1_to_h1_cotangent_exact_of_comp_exact P Q
-      (tensor_presentation_cotangent_h1_to_comp_generators_h1_exact_of_conormal_shortExact P Q hShort)
-    apply ModuleCat.shortComplex_exact
-    change Function.Exact
-      ((ULift.moduleEquiv : ULift.{max u v, u} (H1Cotangent A C) ≃ₗ[C]
-        H1Cotangent A C).symm.toLinearMap ∘ₗ
-        tensor_presentation_cotangent_h1_to_h1_cotangent C P)
-      ((ULift.moduleEquiv : ULift.{max u v, u} (H1Cotangent B C) ≃ₗ[C]
-        H1Cotangent B C).symm.toLinearMap ∘ₗ
-        (H1Cotangent.map A B C C ∘ₗ
-          (ULift.moduleEquiv : ULift.{max u v, u} (H1Cotangent A C) ≃ₗ[C]
-            H1Cotangent A C).toLinearMap))
-    rw [LinearEquiv.postcomp_exact_iff_exact, LinearEquiv.conj_symm_exact_iff_exact]
-    exact hExact
-
-/-- Lemma 15.33.6 (2), tag `07D4`: the left map in the
-presentation-level Jacobi-Zariski sequence is injective. -/
-@[stacks 07D4 "(2)"]
-theorem presentationJacobiZariskiLeftSequence_injective_f_of_koszul_regular_kernel
-    [Finite κ] (P : Generators A B ι) (Q : Generators B C κ)
-    (hQ : Ideal.IsKoszulRegularIdeal Q.toExtension.ker) :
-    Function.Injective (tensor_presentation_cotangent_h1_to_h1_cotangent C P) := by
-  exact (jacobi_zariski_sequence_exact_with_zero_left_of_koszul_regular_kernel P Q hQ).1
-
-/-- Lemma 15.33.6 (3), tag `07D4`: the left
-presentation-level Jacobi-Zariski short complex is exact. -/
-@[stacks 07D4 "(3)"]
-theorem presentationJacobiZariskiLeftSequence_exact_of_koszul_regular_kernel
-    [Finite κ] (P : Generators A B ι) (Q : Generators B C κ)
-    (hQ : Ideal.IsKoszulRegularIdeal Q.toExtension.ker) :
-    (presentationJacobiZariskiLeftSequence C P).Exact := by
-  exact (jacobi_zariski_sequence_exact_with_zero_left_of_koszul_regular_kernel P Q hQ).2

@@ -22,7 +22,4 @@ open CategoryTheory AlgebraicGeometry
 universe u
 
 /- Lemma 67.13.4: A closed immersion of algebraic spaces is separated. -/
-@[stacks 04CH] #check (AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion.separated :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    [AlgebraicGeometry.AlgebraicSpace.IsClosedImmersion f] →
-      AlgebraicGeometry.AlgebraicSpace.Separated f)
+

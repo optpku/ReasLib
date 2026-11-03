@@ -23,8 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.FiniteAffineStratification
 
-/-- The affine stratification number of standard projective `n`-space over a field is `n`. -/
-theorem number_projectiveSpace_eq (k : Type u) [Field k] (n : ℕ) :
-    number (ProjectiveSpace.scheme k n) = n := sorry
-
 end AlgebraicGeometry.Scheme.FiniteAffineStratification

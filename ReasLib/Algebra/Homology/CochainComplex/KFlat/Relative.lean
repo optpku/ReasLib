@@ -35,24 +35,4 @@ abbrev IsKFlatFor (K : CochainComplex C₂ ℤ) (F : C₁ ⥤ C₂ ⥤ D)
     [F.PreservesZeroMorphisms] [∀ X : C₁, (F.obj X).PreservesZeroMorphisms] : Prop :=
   HomologicalComplex.IsKFlatFor K F (ComplexShape.up ℤ) (ComplexShape.up ℤ)
 
-/-- An acyclic input remains acyclic after totalized application of a bifunctor to a cochain
-complex that is K-flat for that bifunctor. -/
-lemma IsKFlatFor.acyclic_mapBifunctor {K : CochainComplex C₂ ℤ}
-    {F : C₁ ⥤ C₂ ⥤ D} [F.PreservesZeroMorphisms]
-    [∀ X : C₁, (F.obj X).PreservesZeroMorphisms] (hK : K.IsKFlatFor F)
-    {M : CochainComplex C₁ ℤ}
-    [HomologicalComplex.HasMapBifunctor M K F (ComplexShape.up ℤ)]
-    (hM : M.Acyclic) :
-    (HomologicalComplex.mapBifunctor M K F (ComplexShape.up ℤ)).Acyclic := sorry
-
-/-- Relative K-flatness of a cochain complex is preservation of acyclicity by the associated
-totalized bifunctor. -/
-theorem isKFlatFor_iff (K : CochainComplex C₂ ℤ) (F : C₁ ⥤ C₂ ⥤ D)
-    [F.PreservesZeroMorphisms] [∀ X : C₁, (F.obj X).PreservesZeroMorphisms] :
-    K.IsKFlatFor F ↔
-      ∀ ⦃M : CochainComplex C₁ ℤ⦄
-        [HomologicalComplex.HasMapBifunctor M K F (ComplexShape.up ℤ)],
-          M.Acyclic →
-            (HomologicalComplex.mapBifunctor M K F (ComplexShape.up ℤ)).Acyclic := sorry
-
 end CochainComplex

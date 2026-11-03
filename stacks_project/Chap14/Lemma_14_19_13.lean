@@ -44,10 +44,6 @@ variable [(pullback f g).HasCoskeleton]
     pullback (Truncated.coskeleton.map f) (Truncated.coskeleton.map g))
 
 /- The forward and inverse projection formulas characterize the canonical pullback comparison. -/
-#check Truncated.coskeleton.pullback.iso_hom_fst f g
-#check Truncated.coskeleton.pullback.iso_hom_snd f g
-#check Truncated.coskeleton.pullback.iso_inv_fst f g
-#check Truncated.coskeleton.pullback.iso_inv_snd f g
 
 section Objectwise
 

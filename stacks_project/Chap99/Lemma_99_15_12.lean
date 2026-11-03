@@ -32,20 +32,4 @@ universe u
 /- Lemma 99.15.12: the canonical 1-morphism (99.15.1.1) from curves to
 finitely presented, flat, proper families is representable by open and closed
 immersions. -/
-@[stacks 0D5B] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.inclusion_isOpenAndClosedImmersion :
-    ∀ (S : Scheme.{u}),
-    Classifying.relativelyRepresentableByAlgebraicSpaces (Curves.inclusionHom S) ∧
-      ∀ ⦃U : Over S⦄ (y : Classifying.slice U ⟶ FpFlatProperGroupoids.toGroupoids S)
-        (Fy : AlgebraicSpace S) (fy : Fy ⟶ ofOver U),
-        Classifying.RepresentsBaseChange (Curves.inclusionHom S) y Fy fy →
-          AlgebraicSpace.IsOpenImmersion fy ∧ AlgebraicSpace.IsClosedImmersion fy)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.exists_isClopen_relativeDimensionLE :
-    ∀ (S : Scheme.{u}) (P : FpFlatProperGroupoids S),
-    ∃ U : ((pFpFlatProperGroupoids S).obj P).left.Opens,
-      IsClopen (U : Set ((pFpFlatProperGroupoids S).obj P).left) ∧
-        ∀ {T : Over S} (h : T ⟶ (pFpFlatProperGroupoids S).obj P),
-          Nonempty (Over.mk h.left ⟶ Over.mk U.ι) ↔
-            RelativeDimensionLE (pullback.snd P.obj.obj.obj.hom (ofOverMap h)) 1)

@@ -23,5 +23,4 @@ integral ring map.
 
 /- Lemma 15.21.6: if `R ⟶ S` is injective and integral, `M` is finitely presented over
 `R[x_1, ..., x_n]`, and `S ⊗[R] M` is flat over `S`, then `M` is flat over `R`. -/
-@[stacks 0534 "Lemma 15.21.6"]
-#check @Module.Flat.Integral.of_finitePresentation_mvPolynomial
+

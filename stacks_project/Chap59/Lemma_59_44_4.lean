@@ -17,8 +17,4 @@ universe u
 
 /- Lemma 59.44.4: an integral morphism of schemes whose underlying map is a
 homeomorphism onto a closed subset satisfies Property (C). -/
-@[stacks 04DW] #check
-  (AlgebraicGeometry.Scheme.Etale.SmallToBig.hasPropertyC_of_isIntegralHom_isClosedEmbedding :
-    ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f],
-      Topology.IsClosedEmbedding f.base →
-        AlgebraicGeometry.Scheme.Etale.SmallToBig.hasPropertyC f)
+

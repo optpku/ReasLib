@@ -28,9 +28,4 @@ namespace CategoryTheory.Action
 variable {V : Type u} [Category.{v} V] [HasZeroMorphisms V]
 variable {G : Type w} [Monoid G]
 
-/-- If the underlying object of an action is zero, then the action itself is zero. -/
-@[stacks 04JF "action forgetful functor detects zero"]
-theorem isZero_of_forget_obj_isZero (X : Action V G)
-    (hX : IsZero ((Action.forget V G).obj X)) : IsZero X := sorry
-
 end CategoryTheory.Action

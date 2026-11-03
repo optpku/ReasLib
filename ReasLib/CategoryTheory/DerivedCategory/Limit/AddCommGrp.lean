@@ -41,51 +41,17 @@ namespace CategoryTheory.DerivedLimit
 
 namespace RightDerived
 
-/-- Lemma 15.87.1 (1) [07KW]: the ordinary `p`th right-derived functor of sequential inverse
-limit on abelian groups vanishes for every `p > 1`. -/
-@[stacks 07KW]
-theorem isZero_of_one_lt
-    (A : SequentialInverseSystem AddCommGrpCat.{v})
-    (p : ℕ) (hp : 1 < p) :
-    IsZero ((rightDerived (A := AddCommGrpCat.{v}) p).obj A) := sorry
-
 end RightDerived
 
 namespace RightAcyclic
-
-/-- Lemma 15.87.1 (3), together with the finite-prefix Mittag-Leffler envelope: every sequential
-system of abelian groups embeds into one that is bounded right acyclic for inverse limit. -/
-@[stacks 07KW]
-instance hasMonoEmbedding :
-    CategoryTheory.ObjectProperty.HasMonoEmbedding
-      (Functor.RightAcyclic.Bounded
-        (CategoryTheory.Limits.lim :
-          SequentialInverseSystem AddCommGrpCat.{v} ⥤ AddCommGrpCat.{v})) := sorry
 
 end RightAcyclic
 
 namespace Vanishes
 
-/-- The degree-two vanishing bound for sequential inverse limit, packaged in the form consumed by
-the generic unbounded right-acyclic resolution API. -/
-theorem inDegree_two :
-    Functor.RightDerived.Bounded.Vanishes.inDegree
-      (CategoryTheory.Limits.lim :
-        SequentialInverseSystem AddCommGrpCat.{v} ⥤ AddCommGrpCat.{v}) 2 := sorry
-
 end Vanishes
 
 namespace Milnor
-
-/-- Lemma 15.87.1 (2) [07KW]: for a degree-zero inverse system of abelian groups, the canonical
-derived inverse limit is represented by the explicit two-term Milnor cochain complex. -/
-@[stacks 07KW]
-theorem singleIso
-    (A : SequentialInverseSystem AddCommGrpCat.{v}) :
-    Nonempty
-      (DerivedCategory.Q.obj A.milnorCochainComplex ≅
-        (DerivedLimit.functor AddCommGrpCat.{v}).obj
-          ((DerivedCategory.singleFunctor (SequentialInverseSystem AddCommGrpCat.{v}) 0).obj A)) := sorry
 
 end Milnor
 
@@ -95,23 +61,7 @@ namespace CategoryTheory.SequentialInverseSystem.IsMittagLeffler
 
 namespace Limit
 
-/-- Lemma 15.87.1 (3) [07KW]: a Mittag-Leffler tower of abelian groups is right acyclic for the
-ordinary inverse-limit functor. -/
-@[stacks 07KW]
-theorem rightAcyclic
-    (A : SequentialInverseSystem AddCommGrpCat.{v})
-    (hA : A.IsMittagLeffler) :
-    Functor.RightAcyclic.Bounded
-      (CategoryTheory.Limits.lim :
-        SequentialInverseSystem AddCommGrpCat.{v} ⥤ AddCommGrpCat.{v}) A := sorry
-
 end Limit
-
-/-- The first derived inverse limit of a Mittag-Leffler tower of abelian groups is zero. -/
-theorem r1_isZero
-    (A : SequentialInverseSystem AddCommGrpCat.{v})
-    (hA : A.IsMittagLeffler) :
-    IsZero (CategoryTheory.DerivedLimit.R1 A) := sorry
 
 end CategoryTheory.SequentialInverseSystem.IsMittagLeffler
 

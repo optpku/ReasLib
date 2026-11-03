@@ -26,11 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidAlgebraicSpace.Hom
 
-/-- The canonical morphism of fppf quotient stacks induced by a morphism of
- groupoids in algebraic spaces is fully faithful if and only if the source arrow
- space is the restriction of the target arrow space along the object map. -/
-theorem quotientStackMap_fullyFaithful_iff {S : Scheme.{u}} {B : AlgebraicSpace S}
-    {G H : GroupoidAlgebraicSpace B} (f : Hom G H) :
-    Nonempty f.quotientStackMap.toFunctor.FullyFaithful ↔ IsRestriction f := sorry
-
 end AlgebraicGeometry.GroupoidAlgebraicSpace.Hom

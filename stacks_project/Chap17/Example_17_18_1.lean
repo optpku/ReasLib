@@ -36,10 +36,7 @@ monoidal category. -/
 
 /- Example 17.18.1: for module sheaves locally retracting from finite free modules, the
 canonical tensor-to-endomorphism comparison is invertible. -/
-@[stacks 0FNV "local finite-free retract criterion"]
-#check @SheafOfModules.RingedSite.FiniteFreeRetract.IsLocal.isIso_tensorIhomUnitToEnd
 
 /- Example 17.18.1: invertibility of the comparison canonically makes the internal Hom into the
 tensor unit a left dual. -/
-@[stacks 0FNV "canonical left dual"]
-#check @MonoidalClosed.ihomUnitExactPairing
+

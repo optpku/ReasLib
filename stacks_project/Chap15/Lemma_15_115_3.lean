@@ -21,5 +21,3 @@ Stacks entry is Lemma 15.116.3.
 @stack 09EQ
 -/
 
-@[stacks 09EQ "Lemma 15.115.3: formal smoothness after finite DVR base change"]
-#check @DVR.Field.BaseChange.formallySmoothAt

@@ -28,28 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.IsDM
 
-/-- An algebraic stack is DM if and only if it is Deligne-Mumford if and only if
-there exists a scheme with a surjective étale morphism to the stack. -/
-theorem tfae {S : Scheme.{u}} (X : GroupoidsOver S) [AlgebraicStack X] :
-    List.TFAE
-      [IsDM X, DeligneMumfordStack X,
-        ∃ (W : Over S) (p : GroupoidsOver.slice W ⟶ X),
-          Groupoids.Hom.Etale p ∧ Groupoids.Hom.Surjective p] :=
-  sorry
-
-/-- An algebraic stack is DM if and only if it is Deligne-Mumford. -/
-theorem iff_deligneMumford {S : Scheme.{u}} (X : GroupoidsOver S)
-    [AlgebraicStack X] :
-    IsDM X ↔ DeligneMumfordStack X :=
-  sorry
-
-/-- An algebraic stack is DM if and only if there exists a scheme `W` and a
-surjective étale morphism `W ⟶ X`. -/
-theorem iff_exists_etale_surjective {S : Scheme.{u}} (X : GroupoidsOver S)
-    [AlgebraicStack X] :
-    IsDM X ↔
-      ∃ (W : Over S) (p : GroupoidsOver.slice W ⟶ X),
-        Groupoids.Hom.Etale p ∧ Groupoids.Hom.Surjective p :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack.IsDM

@@ -26,11 +26,4 @@ universe u v
 
 /- Lemma 15.55.8 (Stacks `01DC`): for `J(M) = CharacterModule (F (CharacterModule M))`,
 the module `J(M)` is injective. -/
-@[stacks 01DC "Lemma 15.55.8"]
-#check fun (R : Type u) [Ring R] (M : ModuleCat.{max u v} R) ↦
-  (CharacterModule.Resolution.injective R M :
-    Module.Injective R (CharacterModule.Resolution.obj R M))
-
 /- The same target is available as an injective categorical object. -/
-#check @CharacterModule.Resolution.obj_injective
-#check @CharacterModule.Resolution.functor_obj

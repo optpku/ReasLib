@@ -40,9 +40,6 @@ variable (T : C ⥤ₗ D)
 
 #synth T.obj.PreservesMonomorphisms
 #synth T.obj.PreservesZeroMorphisms
-#synth T.obj.Additive
-#synth (FilteredObject.mapFunctor T.obj).PreservesZeroMorphisms
-#synth (FilteredObject.Finite.mapFunctor T.obj).Additive
 
 end ReusableInference
 

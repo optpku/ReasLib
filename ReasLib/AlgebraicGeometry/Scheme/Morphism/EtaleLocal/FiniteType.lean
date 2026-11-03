@@ -18,10 +18,4 @@ universe u
 
 namespace AlgebraicGeometry.LocallyOfFiniteType
 
-/-- Local finite type of scheme morphisms is étale local on the source and target. -/
-instance isEtaleLocalAtSourceAndTarget :
-    AlgebraicGeometry.IsEtaleLocalAtSourceAndTarget
-      (@AlgebraicGeometry.LocallyOfFiniteType :
-        MorphismProperty AlgebraicGeometry.Scheme.{u}) := sorry
-
 end AlgebraicGeometry.LocallyOfFiniteType

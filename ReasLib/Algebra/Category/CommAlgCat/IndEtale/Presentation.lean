@@ -103,30 +103,6 @@ theorem etale (P : Factorization A T) : Algebra.Etale A P.Ring := by
     (Q'.isStandardSmoothOfRelativeDimension
       (show Q'.dimension = 0 by simp [Algebra.Presentation.dimension]))
 
-/-- The identity factorization `A → A → T`. -/
-def ofId (A T : Type u) [CommRing A] [CommRing T] [Algebra A T] :
-    Factorization A T where
-  n := 0
-  relations := isEmptyElim
-  jacobian_isUnit := sorry
-  toTarget :=
-    Ideal.Quotient.liftₐ _
-      (MvPolynomial.aeval (isEmptyElim : Fin 0 → T))
-      (fun a ha ↦
-        Eq.trans
-          (congrArg (MvPolynomial.aeval (isEmptyElim : Fin 0 → T))
-            (Ideal.mem_bot.mp
-              (Eq.mp
-                (congrArg (fun I : Ideal (MvPolynomial (Fin 0) A) ↦ a ∈ I)
-                  (Eq.trans (congrArg Ideal.span (Set.range_eq_empty isEmptyElim))
-                    Ideal.span_empty))
-                ha)))
-          (map_zero _))
-
-/-- The identity factorization has no generators or relations. -/
-theorem ofId_n (A T : Type u) [CommRing A] [CommRing T] [Algebra A T] :
-    (ofId A T).n = 0 := rfl
-
 /-- Package a relative-dimension-zero standard-étale presentation with a map to
 the target as a factorization. -/
 abbrev ofRelations (n : ℕ) (relations : Fin n → MvPolynomial (Fin n) A)
@@ -220,10 +196,6 @@ end FactorizationHom
 def Factorization.category {A T : Type u} [CommRing A] [CommRing T] [Algebra A T] :
     Category (FactorizationIndex A T) := inferInstance
 
-/-- The small category of presented étale factorizations over a target is filtered. -/
-theorem Factorization.isFiltered {A T : Type u} [CommRing A] [CommRing T] [Algebra A T] :
-    IsFiltered (FactorizationIndex A T) := sorry
-
 /-- Postcomposition of targets as a functor on factorization categories. -/
 def Factorization.postcomposeFunctor {A T T' : Type u} [CommRing A] [CommRing T]
     [CommRing T'] [Algebra A T] [Algebra A T'] (f : T →ₐ[A] T') :
@@ -307,29 +279,6 @@ def squarePresentation (A : Type u) (B : Type v) [CommRing A] [CommRing B]
 
 namespace Factorization
 
-/-- The quotient presentation associated to a native square submersive presentation. -/
-def ofSubmersive {A T : Type u} {B : Type v} [CommRing A] [CommRing B] [CommRing T]
-    [Algebra A B] [Algebra A T] {n : ℕ}
-    (P : Algebra.SubmersivePresentation A B (Fin n) (Fin n))
-    (f : B →ₐ[A] T) : Factorization A T where
-  n := n
-  relations := P.relation
-  jacobian_isUnit := sorry
-  toTarget := f.comp (Ideal.Quotient.liftₐ _ (MvPolynomial.aeval P.val) (by
-    sorry))
-
-/-- The polynomial section of a presentation induces the inverse of its
-quotient evaluation map. -/
-def presentationSection {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
-    {n : ℕ} (P : Algebra.SubmersivePresentation A B (Fin n) (Fin n)) :
-    B →ₐ[A] presentationRing n P.relation where
-  toFun b := Ideal.Quotient.mk _ (P.σ b)
-  map_zero' := sorry
-  map_one' := sorry
-  map_add' := sorry
-  map_mul' := sorry
-  commutes' := sorry
-
 end Factorization
 
 /-- A filtered diagram of étale algebras over the lifted base, with compatible
@@ -346,7 +295,6 @@ structure RawPresentation {A : Type u} [CommRing A] (D : IndEtale.{v} A) where
   etale : ∀ i, (fromBase.app i).hom.Etale
   comm : ∀ i, fromBase.app i ≫ toTarget.app i =
     CommRingCat.ofHom (algebraMap A D).ulift
-
 
 /-- The filtered étale diagram, structure maps, and colimit witness supplied by
 an ind-étale algebra. -/
@@ -394,46 +342,6 @@ theorem stageEtale (i : P.Index) : Algebra.Etale A (P.stage i) := by
     (RingHom.Etale.of_bijective (f := (ULift.ringEquiv : ULift.{v} A ≃+* A).symm.toRingHom)
       ULift.ringEquiv.symm.bijective).toAlgebra (P.etale i).toAlgebra
 
-/-- The stage map to the input algebra, with the scalar lift removed. -/
-def stageToTarget (i : P.Index) : P.stage i →ₐ[A] D where
-  toRingHom := ULift.ringEquiv.toRingHom.comp (P.toTarget.app i).hom
-  commutes' := sorry
-
-/-- Descend a compatible family of stage maps to a ring in any universe.
-The range of the polynomial evaluation is small enough for the original
-colimit eliminator; its inclusion then returns the map to the given target. -/
-def descRing {T : Type w} [CommRing T]
-    (maps : ∀ i, P.stage i →+* T)
-    (naturality : ∀ {i j} (f : i ⟶ j),
-      (maps j).comp (P.diagram.map f).hom = maps i) : D →+* T := by
-  let evaluation : MvPolynomial (Σ i : P.Index, P.stage i) ℤ →+* T :=
-    MvPolynomial.eval₂Hom (Int.castRingHom T) (fun x ↦ maps x.1 x.2)
-  -- The supplied colimit eliminates into rings in its own universe. Shrinking the
-  -- range of this fixed evaluation gives such a ring; `Shrink` requires its scoped smallness.
-  letI : Small.{max u v} evaluation.range :=
-    small_of_surjective evaluation.rangeRestrict_surjective
-  let c : Cocone P.diagram :=
-    { pt := CommRingCat.of (Shrink.{max u v} evaluation.range)
-      ι :=
-        { app i := CommRingCat.ofHom
-            { toFun x := (Shrink.ringEquiv evaluation.range).symm
-                ⟨maps i x, ⟨MvPolynomial.X ⟨i, x⟩, by simp [evaluation]⟩⟩
-              map_zero' := sorry
-              map_one' := sorry
-              map_add' := sorry
-              map_mul' := sorry }
-          naturality := sorry } }
-  exact evaluation.range.subtype.comp
-    ((Shrink.ringEquiv evaluation.range).toRingHom.comp
-      ((P.isColimit.desc c).hom.comp ULift.ringEquiv.symm.toRingHom))
-
-/-- The universe-independent descent map recovers its prescribed stage maps. -/
-theorem descRing_comp {T : Type w} [CommRing T]
-    (maps : ∀ i, P.stage i →+* T)
-    (naturality : ∀ {i j} (f : i ⟶ j),
-      (maps j).comp (P.diagram.map f).hom = maps i) (i : P.Index) :
-    (P.descRing maps naturality).comp (P.stageToTarget i).toRingHom = maps i := sorry
-
 end RawPresentation
 
 /-- A compatible family of algebra maps on all étale stages mapping to `D`.
@@ -452,28 +360,6 @@ namespace EtaleStageCocone
 variable {A : Type u} [CommRing A] {D : IndEtale.{u} A}
     {T : Type u} [CommRing T] [Algebra A T] (c : EtaleStageCocone D T)
 
-/-- Restrict the compatible stage maps to the input algebra's original diagram. -/
-def rawCocone : Cocone (rawPresentation D).diagram where
-  pt := CommRingCat.of T
-  ι :=
-    { app i := CommRingCat.ofHom
-        (@EtaleStageCocone.app _ _ _ _ _ _ c ((rawPresentation D).stage i)
-          _ _ ((rawPresentation D).stageEtale i)
-          ((rawPresentation D).stageToTarget i)).toRingHom
-      naturality := sorry }
-
-/-- Descent along the original, supplied ind-étale colimit witness. -/
-def desc : D →ₐ[A] T where
-  toRingHom := ((rawPresentation D).isColimit.desc c.rawCocone).hom.comp
-    ULift.ringEquiv.symm.toRingHom
-  commutes' := sorry
-
-/-- The descended map restricts to the designated map on each étale stage. -/
-theorem desc_comp (B : Type u) [CommRing B] [Algebra A B] [Algebra.Etale A B]
-    (f : B →ₐ[A] D) :
-    c.desc.comp f = c.app B f := sorry
-
 end EtaleStageCocone
-
 
 end CommAlgCat.IndEtale

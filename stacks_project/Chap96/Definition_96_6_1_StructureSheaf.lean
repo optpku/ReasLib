@@ -37,31 +37,4 @@ variable {S : Scheme.{u}}
   ∀ (X : GroupoidsOver S),
     inheritedFppfTopology X = X.p.inheritedTopology (Scheme.fppfTopology.over S))
 
-#check (AlgebraicGeometry.GroupoidsOver.structureSheaf :
-  {S : Scheme.{u}} → (X : GroupoidsOver S) →
-    Sheaf (fppfTopology X) RingCat.{u})
-
-#check (AlgebraicGeometry.GroupoidsOver.structureSheaf_def :
-  ∀ (X : GroupoidsOver S),
-    structureSheaf X =
-      (X.p.sheafPushforwardContinuous RingCat.{u}
-          (fppfTopology X) (Scheme.fppfTopology.over S)).obj
-        (StandardTopology.Big.structureSheaf .fppf S))
-
-#check (AlgebraicGeometry.GroupoidsOver.structureSheaf_obj_eq_big :
-  ∀ {X : GroupoidsOver S} (x : X.total),
-    (structureSheaf X).obj.obj (op x) =
-      (StandardTopology.Big.structureSheaf .fppf S).obj.obj (op (X.p.obj x)))
-
-#check (AlgebraicGeometry.GroupoidsOver.structureSheaf_obj :
-  ∀ {X : GroupoidsOver S} (x : X.total),
-    (structureSheaf X).obj.obj (op x) = RingCat.of Γ((X.p.obj x).left, ⊤))
-
-#check (AlgebraicGeometry.GroupoidsOver.ringedSite :
-  {S : Scheme.{u}} → GroupoidsOver S → RingedSite.{u + 1, u, u})
-
-#check (AlgebraicGeometry.GroupoidsOver.ringedSite_structureSheaf :
-  ∀ (X : GroupoidsOver S),
-    (ringedSite X).structureSheaf = structureSheaf X)
-
 end AlgebraicGeometry.GroupoidsOver

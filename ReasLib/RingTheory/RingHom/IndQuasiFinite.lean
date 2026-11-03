@@ -36,10 +36,6 @@ maps. -/
 abbrev quasiFinite : MorphismProperty CommRingCat.{u} :=
   RingHom.toMorphismProperty RingHom.QuasiFinite
 
-/-- Quasi-finite morphisms of commutative rings are invariant under
-isomorphisms. -/
-instance quasiFinite_respectsIso : CommRingCat.quasiFinite.RespectsIso := sorry
-
 end CommRingCat
 
 namespace RingHom
@@ -68,15 +64,6 @@ section
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A]
 
-/-- An arbitrary-size filtered presentation by quasi-finite maps induces the
-canonical ind-quasi-finite predicate. -/
-theorem ofRaw (f : R →+* A) (h : IndQuasiFinite.Raw.{u, v, w} f) :
-    f.IndQuasiFinite := sorry
-
-/-- A quasi-finite ring map is ind-quasi-finite. -/
-theorem ofQuasiFinite (f : R →+* A) (hf : f.QuasiFinite) :
-    f.IndQuasiFinite := sorry
-
 end
 
 end IndQuasiFinite
@@ -87,11 +74,6 @@ section
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A]
 
-/-- A quasi-finite ring map has an arbitrary-size ind-quasi-finite
-presentation. -/
-theorem ofQuasiFinite (f : R →+* A) (hf : f.QuasiFinite) :
-    RingHom.IndQuasiFinite.Raw f := sorry
-
 end
 
 end IndQuasiFinite.Raw
@@ -101,21 +83,6 @@ namespace IndQuasiFinite.Raw
 section
 
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
-
-/-- The unlifted categorical ind-quasi-finite condition on an algebra map is
-equivalent to `RingHom.IndQuasiFinite.Raw`.  This keeps universe-lift
-bookkeeping out of downstream statements. -/
-theorem algebraMap_iff :
-    ind.{v, u, u + 1} CommRingCat.quasiFinite
-        (CommRingCat.ofHom (algebraMap R A)) ↔
-      RingHom.IndQuasiFinite.Raw.{u, u, v} (algebraMap R A) := sorry
-
-/-- An unlifted categorical ind-quasi-finite presentation of an algebra map
-induces the reusable ring-map predicate. -/
-theorem of_ind
-    (h : ind.{v, u, u + 1} CommRingCat.quasiFinite
-      (CommRingCat.ofHom (algebraMap R A))) :
-    RingHom.IndQuasiFinite.Raw.{u, u, v} (algebraMap R A) := sorry
 
 end
 

@@ -34,22 +34,4 @@ variable {A : Type uA} {B : Type uB}
   [Abelian A] [Abelian B]
   [HasDerivedCategory.{w} A] [HasDerivedCategory.{w} B]
 
-/-- Precomposing a cochain map with an additive natural transformation agrees with
-precomposing its canonical bounded-above left-derived map with the induced transformation. -/
-@[reassoc, stacks 01F8 "functoriality of the bounded left-derived map from a cochain map"]
-theorem fromCochainMap_map
-    {F G : A ⥤ B} [F.Additive] [G.Additive]
-    [F.toBoundedAboveDerived.HasLeftDerivedFunctor
-      (HomotopyCategory.Minus.quasiIso A)]
-    [G.toBoundedAboveDerived.HasLeftDerivedFunctor
-      (HomotopyCategory.Minus.quasiIso A)]
-    (τ : F ⟶ G) {K : CochainComplex.Minus A} {L : CochainComplex.Minus B}
-    (φ : (Functor.Cochain.Minus.map G).obj K ⟶ L) :
-    (map τ).app
-          ((DerivedCategory.Minus.Qh A).obj
-            ((HomotopyCategory.Minus.quotient A).obj K)) ≫
-        fromCochainMap G φ =
-      fromCochainMap F
-        ((Functor.Cochain.Minus.natTrans τ).app K ≫ φ) := sorry
-
 end CategoryTheory.Functor.LeftDerived.Bounded

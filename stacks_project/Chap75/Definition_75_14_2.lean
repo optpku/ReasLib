@@ -17,7 +17,4 @@ open complement immersion `OpenSubspace.ofOpensι T.compl` is quasi-compact admi
 integer `r` such that every triple `(T, E, m)` as in `HasPerfectApproximation` with
 `E` `(m - r)`-pseudo-coherent and `Hⁱ(E)` supported on `T` for `i ≥ m - r` has a
 perfect approximation. -/
-@[stacks 08HJ] #check
-  (AlgebraicGeometry.AlgebraicSpace.HasApproximationByPerfectComplexes :
-    {S : AlgebraicGeometry.Scheme.{u}} →
-      AlgebraicGeometry.AlgebraicSpace S → Prop)
+

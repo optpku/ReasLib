@@ -49,34 +49,6 @@ section StalkTrace
 
 variable (F : ZEllSheaf X.left ℓ)
 
-/-- Geometric Frobenius `π_x` on the `ℚ_[ℓ]`-stalk at a `k`-rational point,
-obtained by specialising closed-point geometric Frobenius along
-`closedPointOfRationalPoint`. -/
-def geometricFrobeniusStalkRational (x : 𝟙_ (SchemeOverField k) ⟶ X) :
-    Module.End ℚ_[ℓ]
-      (F.qellStalk (geometricPointOverClosedPoint X (closedPointOfRationalPoint x))) :=
-  F.geometricFrobeniusStalk (closedPointOfRationalPoint x)
-
-/-- Unfolding of `k`-point geometric Frobenius as closed-point geometric
-Frobenius at `closedPointOfRationalPoint x`. -/
-theorem geometricFrobeniusStalkRational_spec (x : 𝟙_ (SchemeOverField k) ⟶ X) :
-    geometricFrobeniusStalkRational F x =
-      F.geometricFrobeniusStalk (closedPointOfRationalPoint x) :=
-  rfl
-
-/-- Stalk-side Lefschetz trace `∑_{x ∈ X(k)} Tr(π_x | F_x̄)` in `ℚ_[ℓ]`. -/
-def traceGeometricFrobeniusStalksQEll : ℚ_[ℓ] :=
-  ∑ᶠ x : (𝟙_ (SchemeOverField k) ⟶ X),
-    LinearMap.trace ℚ_[ℓ] _ (geometricFrobeniusStalkRational F x)
-
-/-- Unfolding of the stalk-side `ℚ_[ℓ]` trace as a finitely supported sum over
-morphisms `𝟙_ ⟶ X`. -/
-theorem traceGeometricFrobeniusStalksQEll_spec :
-    traceGeometricFrobeniusStalksQEll F =
-      ∑ᶠ x : (𝟙_ (SchemeOverField k) ⟶ X),
-        LinearMap.trace ℚ_[ℓ] _ (geometricFrobeniusStalkRational F x) :=
-  rfl
-
 end StalkTrace
 
 section CohomologyTrace
@@ -91,55 +63,6 @@ variable [HasExt.{u} (Sheaf (Scheme.smallEtaleTopology (Over.left P.obj.right)) 
 variable [∀ Z : Scheme.{u},
     HasInjectiveResolutions (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u})]
 variable (F : ZEllSheaf X.left ℓ)
-
-/-- Cohomological Lefschetz trace
-`∑_i (-1)^i Tr(π_X^* | H_c^i(X_k̄, F))` in `ℚ_[ℓ]`. -/
-def traceGeometricFrobenius_cohomologyCompactSupportQEll : ℚ_[ℓ] :=
-  ∑ᶠ i : ℕ, (-1 : ℚ_[ℓ]) ^ i *
-    LinearMap.trace ℚ_[ℓ] _ (geometricFrobenius_cohomologyCompactSupportQEll P F i)
-
-/-- Unfolding of the cohomological `ℚ_[ℓ]` trace as a signed finitely supported
-sum of traces of `π_X^*` on `H_c^i(X_k̄, F ⊗ ℚ_[ℓ])`. -/
-theorem traceGeometricFrobenius_cohomologyCompactSupportQEll_spec :
-    traceGeometricFrobenius_cohomologyCompactSupportQEll P F =
-      ∑ᶠ i : ℕ, (-1 : ℚ_[ℓ]) ^ i *
-        LinearMap.trace ℚ_[ℓ] _
-          (geometricFrobenius_cohomologyCompactSupportQEll P F i) :=
-  rfl
-
-/-- Nonzero compactly supported geometric rational ℓ-adic cohomology occurs
-only in degrees at most twice the Krull dimension of the scheme. -/
-theorem support_geometricCohomologyCompactSupportQEll (i : ℕ)
-    (h : Module.finrank ℚ_[ℓ] (geometricCohomologyCompactSupportQEll P F i) ≠ 0) :
-    (i : WithBot ℕ∞) ≤ 2 • topologicalKrullDim X.left :=
-  sorry
-
-/-- Compactly supported geometric `ℚ_[ℓ]`-cohomology vanishes in degrees
-strictly larger than twice the Krull dimension. -/
-theorem vanishing_geometricCohomologyCompactSupportQEll (i : ℕ)
-    (h : 2 • topologicalKrullDim X.left < (i : WithBot ℕ∞)) :
-    Module.finrank ℚ_[ℓ] (geometricCohomologyCompactSupportQEll P F i) = 0 :=
-  sorry
-
-/-- If compactly supported geometric `ℚ_[ℓ]`-cohomology vanishes above degree
-`N`, the cohomological Lefschetz trace is the corresponding finite alternating
-sum. -/
-theorem traceGeometricFrobenius_cohomologyCompactSupportQEll_eq_sum (N : ℕ)
-    (hN : ∀ i, N < i →
-      Module.finrank ℚ_[ℓ] (geometricCohomologyCompactSupportQEll P F i) = 0) :
-    traceGeometricFrobenius_cohomologyCompactSupportQEll P F =
-      ∑ i ∈ Finset.range (N + 1), (-1 : ℚ_[ℓ]) ^ i *
-        LinearMap.trace ℚ_[ℓ] _
-          (geometricFrobenius_cohomologyCompactSupportQEll P F i) :=
-  sorry
-
-/-- When ℓ is invertible in the finite base field, the sum of geometric
-Frobenius traces on rational-point stalks equals the alternating trace on
-geometric compactly supported rational ℓ-adic cohomology. -/
-theorem lefschetzTraceFormula_qellSheaf (hℓ : (ℓ : k) ≠ 0) :
-    traceGeometricFrobeniusStalksQEll F =
-      traceGeometricFrobenius_cohomologyCompactSupportQEll P F :=
-  sorry
 
 end CohomologyTrace
 

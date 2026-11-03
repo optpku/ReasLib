@@ -24,5 +24,4 @@ definition.
 /- Definition 10.77.1 (Tag 05CE): the module-theoretic projectivity
 criterion is the reusable `Module.Projective.iff_exact_hom` bridge over the
 generic categorical projectivity criterion. -/
-@[stacks 05CE]
-#check @Module.Projective.iff_exact_hom
+

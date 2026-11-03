@@ -18,10 +18,4 @@ universe u
 projective spectrum of a quasi-coherent graded algebra. If its base-to-degree-zero algebra maps
 are integral and the graded algebra is finite type over degree zero, then `p` is universally
 closed. -/
-@[stacks 07ZZ] #check
-  (AlgebraicGeometry.Scheme.Hom.RelativeProjPresentation.IntegralDegreeZeroAlgebra.universallyClosed :
-    ∀ {S X : Scheme.{u}} {p : X ⟶ S}
-      {P : AlgebraicGeometry.Scheme.Hom.RelativeProjPresentation p},
-      P.IntegralDegreeZeroAlgebra →
-        P.FiniteTypeAsDegreeZeroAlgebra →
-          UniversallyClosed p)
+

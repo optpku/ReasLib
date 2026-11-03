@@ -36,27 +36,11 @@ section Tensor
 
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- Stacks `051K`, ideal-tensor form: over an Artinian local ring, flatness is equivalent to
-quotient flatness and injectivity of multiplication `I ⊗[R] M → M` for any proper ideal `I`. -/
-@[stacks 051K "ideal tensor form"]
-theorem iff_quotient_flat_and_tensorMul_injective (I : Ideal R) (hI : I ≠ ⊤) :
-    Module.Flat R M ↔
-      Module.Flat (R ⧸ I) (M ⧸ (I • (⊤ : Submodule R M))) ∧
-        Function.Injective (I.tensorMul M) := sorry
-
 end Tensor
 
 section Tor
 
 variable {M : Type u} [AddCommGroup M] [Module R M]
-
-/-- Lemma 10.101.6 (Stacks `051K`): for a proper ideal of an Artinian local ring, flatness is
-detected by flatness of the quotient module and vanishing of the first `Tor`. -/
-@[stacks 051K]
-theorem iff_quotient_flat_and_tor_one (I : Ideal R) (hI : I ≠ ⊤) :
-    Module.Flat R M ↔
-      Module.Flat (R ⧸ I) (M ⧸ (I • (⊤ : Submodule R M))) ∧
-        IsZero (Tor₁[R](R ⧸ I, M)) := sorry
 
 end Tor
 

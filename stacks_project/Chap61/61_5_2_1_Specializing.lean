@@ -33,7 +33,3 @@ universe u
 #check (Algebra.WLocalHull.specializingLocalization :
   ∀ (ring : Type u) [CommRing ring], ring → Ideal ring → Type u)
 
-#check (Algebra.WLocalHull.specializingSubmonoid_mem_iff :
-  ∀ (ring : Type u) [CommRing ring] (element : ring) (ideal : Ideal ring)
-    {value : ring}, value ∈ Algebra.WLocalHull.specializingSubmonoid ring element ideal ↔
-      IsUnit (Algebra.WLocalHull.toStratumSections ring element ideal value))

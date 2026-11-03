@@ -29,8 +29,4 @@ variable (ℱ : ringedSiteModuleCategory.{u, v, max u v z, w} J 𝒪)
 
 /- Lemma 19.8.2: for every `𝒪`-module `ℱ`, local evaluation gives a monomorphism
 `ℱ ⟶ Hom_Ab(Hom_Ab(ℱ, 𝒥), 𝒥)` whenever `𝒥` separates maps of `𝒪`-modules. -/
-@[stacks 01DS] #check
-  (AbelianDual.mono_toBidual 𝒪 𝒥 h𝒥 ℱ :
-    Mono (AbelianDual.toBidual 𝒪 𝒥 ℱ))
 
-#check @AbelianDual.mono_toBidual

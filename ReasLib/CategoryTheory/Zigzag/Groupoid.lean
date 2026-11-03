@@ -25,9 +25,4 @@ namespace CategoryTheory.Zigzag
 
 variable {J : Type u} [Category.{v} J] [IsGroupoid J]
 
-/-- In a groupoid, two objects are joined by a zigzag exactly when they are isomorphic. -/
-@[stacks 04SC "zigzags in a groupoid"]
-theorem iff_isomorphic {X Y : J} :
-    CategoryTheory.Zigzag X Y ↔ IsIsomorphic X Y := sorry
-
 end CategoryTheory.Zigzag

@@ -28,5 +28,3 @@ The finite-family view and `KoszulComplex` notation are supplied by the neutral 
 @[stacks 0623 "Koszul complex of a finite family"]
 #check koszulLinearForm
 
-#check @KoszulComplex.family
-#check @KoszulComplex.powerComplex

@@ -18,8 +18,3 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChangeOfBase.Equivalence
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.toSpecGamma :
-  ∀ {S : Scheme.{u}} (X : AlgebraicSpace S), X ⟶ specGamma X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.toScheme :
-  ∀ {S : Scheme.{u}} (U : Over S), (ofOver U).Modules ⥤ U.left.Modules)

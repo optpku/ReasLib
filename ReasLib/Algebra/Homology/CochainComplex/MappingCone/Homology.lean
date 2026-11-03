@@ -30,11 +30,4 @@ namespace CochainComplex.MappingCone.Homology
 variable {A : Type u} [Category.{v} A] [Abelian A]
 variable {E L : CochainComplex A ℤ}
 
-/-- If a cochain map is an isomorphism on cohomology above `n` and an epimorphism at `n`, then its
-mapping cone has zero cohomology in every degree at least `n`. -/
-@[stacks 064E "mapping-cone cohomology vanishing"]
-theorem isZero_of_iso_epi (f : E ⟶ L) (n i : ℤ)
-    (h_iso : HomologyMap.IsIsoAbove f n) (h_epi : HomologyMap.IsEpiAt f n)
-    (hi : n ≤ i) : IsZero ((mappingCone f).homology i) := sorry
-
 end CochainComplex.MappingCone.Homology

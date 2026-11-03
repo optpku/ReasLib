@@ -22,14 +22,3 @@ open AlgebraicGeometry.AlgebraicSpace AlgebraicGeometry.AlgebraicSpace.QcAlgebra
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.QcAlgebraUnder.integralClosure :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}, X.QcAlgebraUnder → X.QcAlgebraUnder)
-
-#check (AlgebraicGeometry.AlgebraicSpace.QcAlgebraUnder.inclusion :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (A : X.QcAlgebraUnder),
-    integralClosure A ⟶ A)
-
-#check (AlgebraicGeometry.AlgebraicSpace.QcAlgebraUnder.locallyIntegral_eq_integralClosure :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (A : X.QcAlgebraUnder) (U : affineEtaleSite X),
-    locallyIntegral A U.obj =
-      _root_.integralClosure Γ(U.obj.left.left, ⊤) (sectionRing A U.obj))

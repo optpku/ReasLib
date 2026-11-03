@@ -18,9 +18,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.Scheme.Nagata
 
-/-- The Nagata property for schemes is local for the étale precoverage. -/
-instance isLocalEtale :
-    ObjectProperty.IsLocal (Scheme.Nagata : ObjectProperty Scheme.{u})
-      Scheme.etalePrecoverage := sorry
-
 end AlgebraicGeometry.Scheme.Nagata

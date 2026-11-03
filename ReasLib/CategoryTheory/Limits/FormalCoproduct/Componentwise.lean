@@ -37,15 +37,6 @@ morphisms is an isomorphism. -/
 def IsIso {K L : FormalCoproduct.{w} C} (f : K ⟶ L) : Prop :=
   ∀ a : K.I, CategoryTheory.IsIso (f.φ a)
 
-/-- Characterization of componentwise-isomorphism morphisms of formal coproducts. -/
-@[simp]
-theorem isIso_iff {K L : FormalCoproduct.{w} C} (f : K ⟶ L) :
-    IsIso f ↔ ∀ a : K.I, CategoryTheory.IsIso (f.φ a) := sorry
-
-/-- Every object morphism of a componentwise-isomorphism morphism is an isomorphism. -/
-theorem IsIso.component {K L : FormalCoproduct.{w} C} {f : K ⟶ L}
-    (hf : IsIso f) (a : K.I) : CategoryTheory.IsIso (f.φ a) := sorry
-
 end Componentwise
 
 /-- The target index selected by an arrow in a contravariant diagram of formal coproducts. -/
@@ -53,12 +44,6 @@ end Componentwise
 abbrev componentIndex (K : Iᵒᵖ ⥤ FormalCoproduct.{w} C) {i j : I} (φ : i ⟶ j)
     (a : (K.obj (op j)).I) : (K.obj (op i)).I :=
   (K.map φ.op).f a
-
-/-- The component index is computed by the reindexing function of the diagram map. -/
-@[simp]
-theorem componentIndex_apply (K : Iᵒᵖ ⥤ FormalCoproduct.{w} C)
-    {i j : I} (φ : i ⟶ j) (a : (K.obj (op j)).I) :
-    componentIndex K φ a = (K.map φ.op).f a := sorry
 
 /-- The object morphism selected by an arrow and an index in a contravariant diagram of formal
 coproducts. -/
@@ -68,12 +53,6 @@ abbrev componentMap (K : Iᵒᵖ ⥤ FormalCoproduct.{w} C) {i j : I} (φ : i �
     (K.obj (op j)).obj a ⟶ (K.obj (op i)).obj (componentIndex K φ a) :=
   (K.map φ.op).φ a
 
-/-- The component map is computed by the corresponding object morphism of the diagram map. -/
-@[simp]
-theorem componentMap_apply (K : Iᵒᵖ ⥤ FormalCoproduct.{w} C)
-    {i j : I} (φ : i ⟶ j) (a : (K.obj (op j)).I) :
-    componentMap K φ a = (K.map φ.op).φ a := sorry
-
 namespace Componentwise
 
 /-- Every epimorphism in the indexing category induces a componentwise isomorphism in the
@@ -81,23 +60,6 @@ contravariant formal-coproduct diagram. -/
 @[stacks 0DAU "componentwise isomorphisms on epimorphisms"]
 def IsoOnEpis (K : Iᵒᵖ ⥤ FormalCoproduct.{w} C) : Prop :=
   ∀ {i j : I} (φ : i ⟶ j) [Epi φ], IsIso (K.map φ.op)
-
-/-- The epi criterion is equivalently the pointwise isomorphism condition on every component
-map induced by an epimorphism. -/
-theorem isoOnEpis_iff (K : Iᵒᵖ ⥤ FormalCoproduct.{w} C) :
-    IsoOnEpis K ↔
-      ∀ {i j : I} (φ : i ⟶ j) [Epi φ] (a : (K.obj (op j)).I),
-        CategoryTheory.IsIso (componentMap K φ a) := sorry
-
-/-- An epimorphism induces a componentwise-isomorphism morphism under the epi criterion. -/
-theorem IsoOnEpis.map {K : Iᵒᵖ ⥤ FormalCoproduct.{w} C}
-    (hK : IsoOnEpis K) {i j : I} (φ : i ⟶ j) [Epi φ] :
-    IsIso (K.map φ.op) := sorry
-
-/-- Under the epi criterion, every component map induced by an epimorphism is an isomorphism. -/
-theorem IsoOnEpis.component {K : Iᵒᵖ ⥤ FormalCoproduct.{w} C}
-    (hK : IsoOnEpis K) {i j : I} (φ : i ⟶ j) [Epi φ]
-    (a : (K.obj (op j)).I) : CategoryTheory.IsIso (componentMap K φ a) := sorry
 
 end Componentwise
 

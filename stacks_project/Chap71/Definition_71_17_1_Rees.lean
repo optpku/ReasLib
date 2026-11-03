@@ -33,33 +33,3 @@ noncomputable section
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.IdealSubobject.pow :
-    {S : Scheme.{u}} → {X : AlgebraicSpace S} → IdealSubobject X → ℕ → IdealSubobject X)
-
-#check (AlgebraicGeometry.AlgebraicSpace.reesAlgebraObj :
-    {S : Scheme.{u}} → {X : AlgebraicSpace S} → IdealSubobject X → ℤ → X.Modules)
-
-#check (AlgebraicGeometry.AlgebraicSpace.reesDegreeMul :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (I : IdealSubobject X) (n m : ℕ),
-      (I.pow n).toModule ⊗ (I.pow m).toModule ⟶ (I.pow (n + m)).toModule)
-
-#check (AlgebraicGeometry.AlgebraicSpace.reesAlgebra :
-    {S : Scheme.{u}} → {X : AlgebraicSpace S} → (I : IdealSubobject X) →
-      [IsQuasiCoherent I] → GradedAlgebraSheaf.{u + 1, u} (commStructureSheafLift X) ℤ)
-
-#check (AlgebraicGeometry.AlgebraicSpace.reesAlgebraDegreePieceIso :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (I : IdealSubobject X)
-      [IsQuasiCoherent I] (n : ℕ),
-      Modules.liftModule (I.pow n).toModule ≅ (reesAlgebra I).obj (Int.ofNat n))
-
-#check (AlgebraicGeometry.AlgebraicSpace.reesDegreePieces :
-    {S : Scheme.{u}} → {X : AlgebraicSpace S} → (I : IdealSubobject X) →
-      [IsQuasiCoherent I] → RelativeProj.DegreePieces (reesAlgebra I))
-
-#check (AlgebraicGeometry.AlgebraicSpace.reesAlgebra_isQuasicoherent :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (I : IdealSubobject X) [IsQuasiCoherent I],
-      GradedAlgebraSheaf.IsQuasicoherent.{u + 1, u} (reesAlgebra I))
-
-#check (AlgebraicGeometry.AlgebraicSpace.reesAlgebra_isCommutative :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (I : IdealSubobject X) [IsQuasiCoherent I],
-      (reesAlgebra I).IsCommutative)

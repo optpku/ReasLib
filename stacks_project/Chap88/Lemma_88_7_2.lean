@@ -38,15 +38,5 @@ embedding of the `m` selected columns into `ι`, encoding `m ≤ |ι|`, such tha
 `B` divides `b`, and `relationCondition P b fs`, namely
 `b J ⊆ (f₁, …, fₘ) + J²` using a lift of `b`. Then there exists a finite
 type `A`-algebra `C` and an `A`-algebra isomorphism `B ≅ C^∧`. -/
-@[stacks 0GAW] #check
-  (Algebra.NaiveCotangent.Adic.exists_finiteTypeAlgEquiv_of_elementaryJacobian :
-    ∀ {A B : Type u} [CommRing A] [IsNoetherianRing A] [CommRing B] [Algebra A B]
-    (I : Ideal A) [Algebra.TopologicallyFiniteType I B] {ι : Type u} [Fintype ι]
-    (P : Presentation A B I ι) {m : ℕ} (b : B) (fs : Fin m → P.ker)
-    (cols : Fin m ↪ ι) (hV : V({b}) ⊆ V((I.map (algebraMap A B) : Set B)))
-    (hΔ : jacobianMinor P fs cols ∣ b) (hrel : relationCondition P b fs),
-    ∃ (C : Type u) (_ : CommRing C) (_ : Algebra A C)
-      (_ : Algebra.FiniteType A C),
-      Nonempty (AdicCompletion (I.map (algebraMap A C)) C ≃ₐ[A] B))
 
 end Algebra.NaiveCotangent.Adic

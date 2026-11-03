@@ -21,5 +21,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicSpace
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Smooth.sourceLocus :
-  {S : Scheme.{u}} → {X Y : AlgebraicSpace S} → (X ⟶ Y) → OpenSubspace X)

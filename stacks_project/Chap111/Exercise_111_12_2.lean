@@ -47,16 +47,7 @@ dimension. -/
 
 /- Exercise 111.12.2 (4): localizing a Noetherian ring at a minimal prime gives module
 depth zero. -/
-@[stacks 0CS2] #check
-  (IsMinimalPrime.moduleDepth_atPrime_eq_zero :
-    ∀ {R : Type u} [CommRing R] [IsNoetherianRing R]
-      {p : Ideal R} [p.IsPrime] (hp : p ∈ minimalPrimes R),
-      moduleDepth (Localization.AtPrime p) (Localization.AtPrime p) = 0)
 
 /- Exercise 111.12.2 (5): localizing a Noetherian ring at a minimal prime gives Krull
 dimension zero. -/
-@[stacks 0CS2] #check
-  (IsMinimalPrime.ringKrullDim_atPrime_eq_zero :
-    ∀ {R : Type u} [CommRing R] [IsNoetherianRing R]
-      {p : Ideal R} [p.IsPrime] (hp : p ∈ minimalPrimes R),
-      ringKrullDim (Localization.AtPrime p) = 0)
+

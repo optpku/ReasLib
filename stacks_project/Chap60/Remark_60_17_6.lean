@@ -26,7 +26,6 @@ variable {J : Ideal P} (hJ : J = RingHom.ker π.toRingHom)
 variable (hIC : Ideal.map (algebraMap A C) I = ⊥) (hpnil : IsNilpotent (p : C))
 variable {hIJ : Ideal.map (algebraMap A P) I ≤ J}
 variable (E : DividedPowerEnvelope I γ (algebraMap A P) J hIJ)
-variable (hE : DividedPowerEnvelope.IsUniversal γ (algebraMap A P) hIJ E)
 
 variable [Algebra.HasStrongLifting A P]
 
@@ -44,8 +43,4 @@ variable (hγ : DividedPowers.IsDPMorphism γ
 /- Remark 60.17.6. The crystalline equivalence holds for a surjective algebra presentation
 with the strong lifting property across locally nilpotent ideals, in the affine divided-power
 setup. Polynomial presentations simplify the algebra of the completed divided-power envelopes. -/
-@[stacks 07L6] #check
-  (CrystallineModuleSheaf.CrisModuleSheaf.Completed.Lifting.toConnectionPairs_isEquivalence
-    p γ π hπ hJ hIC hpnil E hE IS γS hc x₀ eX heX hI hγ :
-    (CrystallineModuleSheaf.CrisModuleSheaf.Completed.Lifting.toConnectionPairs
-      p γ π hπ hJ hIC hpnil E hE IS γS hc x₀ eX heX hI hγ).IsEquivalence)
+

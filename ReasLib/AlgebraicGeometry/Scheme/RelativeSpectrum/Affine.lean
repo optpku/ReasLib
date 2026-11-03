@@ -27,20 +27,4 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X S : Scheme.{u}}
 
-/-- For an affine morphism, the canonical morphism to any relative-spectrum model of its
-pushed-forward structure sheaf is an isomorphism. -/
-theorem isIso_pushforwardStructureSheafRelativeSpectrumHom
-    (f : X ⟶ S) [IsAffineHom f]
-    (P : RelativeSpectrumOver (pushforwardStructureSheafQcAlgebra f))
-    [IsRelativeSpectrumOver P] :
-    IsIso (pushforwardStructureSheafRelativeSpectrumHom f P) := sorry
-
-/-- A scheme morphism is affine if and only if it is isomorphic over its target to an explicit
-relative-spectrum model of a quasi-coherent algebra sheaf. -/
-theorem isAffineHom_iff_exists_iso_relativeSpec (f : X ⟶ S) :
-    IsAffineHom f ↔
-      ∃ (A : S.QcAlgebraUnder) (P : RelativeSpectrumOver A),
-        IsRelativeSpectrumOver P ∧
-          Nonempty (Over.mk f ≅ Over.mk (relativeSpecπ P)) := sorry
-
 end AlgebraicGeometry.Scheme

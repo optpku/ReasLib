@@ -32,18 +32,6 @@ abbrev restriction (j : U ⟶ X) [WeaklyEtale j] : U.ProEt ⥤ X.ProEt :=
   MorphismProperty.Over.map (P := @WeaklyEtale) (Q := (⊤ : MorphismProperty Scheme))
     (f := j) (inferInstance : WeaklyEtale j)
 
-/-- Composition with a weakly étale morphism is continuous for the small
-pro-étale topologies. -/
-instance restriction_isContinuous (j : U ⟶ X) [WeaklyEtale j] :
-    Functor.IsContinuous (restriction j) (topology U) (topology X) :=
-  sorry
-
-/-- Composition with a weakly étale morphism is cocontinuous for the small
-pro-étale topologies. -/
-instance restriction_isCocontinuous (j : U ⟶ X) [WeaklyEtale j] :
-    Functor.IsCocontinuous (restriction j) (topology U) (topology X) :=
-  sorry
-
 end ProEt
 
 end AlgebraicGeometry.Scheme

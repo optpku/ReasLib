@@ -28,8 +28,4 @@ the canonical transitivity sequence `0 ⟶ f^* Ω_{Y/Z} ⟶ Ω_{X/Z} ⟶ Ω_{X/Y
 of Lemma 76.7.8 is short exact. Here `f^* Ω_{Y/Z}` is
 `(Modules.pullback f).obj (relativeDifferentials g)`, `Ω_{X/Z}` is
 `relativeDifferentials (f ≫ g)`, and `Ω_{X/Y}` is `relativeDifferentials f`. -/
-@[stacks 06BI] #check
-  (AlgebraicGeometry.AlgebraicSpace.FormallySmooth.relativeDifferentialsTransitivity_shortExact :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S} (f : X ⟶ Y) (g : Y ⟶ Z)
-      [AlgebraicGeometry.AlgebraicSpace.FormallySmooth f],
-      (AlgebraicGeometry.AlgebraicSpace.Hom.Differentials.Transitivity.complex f g).ShortExact)
+

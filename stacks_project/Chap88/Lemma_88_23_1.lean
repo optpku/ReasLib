@@ -32,10 +32,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 /- Lemma 88.23.1: If `f : X' ⟶ X` is locally of finite type, then the induced
 morphism `completionAlong.map f T` of completions along a closed subset `T` of
 `Points X` is locally of finite type. -/
-@[stacks 0AQ9] #check
-  (AlgebraicGeometry.AlgebraicSpace.locallyOfFiniteType_completionAlongMap :
-    ∀ {S : Scheme.{u}} {X X' : AlgebraicSpace S} (f : X' ⟶ X)
-      [AlgebraicSpace.LocallyOfFiniteType f] (T : Closeds (Points X)),
-      FormalAlgebraicSpace.LocallyOfFiniteType (completionAlong.map f T))
 
 end AlgebraicGeometry.AlgebraicSpace

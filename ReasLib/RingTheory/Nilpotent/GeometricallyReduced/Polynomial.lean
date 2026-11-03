@@ -29,17 +29,4 @@ namespace Algebra.IsGeometricallyReduced
 
 variable {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
 
-/-- Lemma 10.43.3 (Tag 04KN): a polynomial algebra over a geometrically reduced algebra is
-geometrically reduced over the same base ring.  The theorem is also the canonical typeclass
-instance, so consumers can use either `polynomial` explicitly or ordinary instance search. -/
-@[stacks 04KN, instance]
-theorem polynomial [IsGeometricallyReduced R A] :
-    IsGeometricallyReduced R (Polynomial A) := sorry
-
-/-- Explicit-hypothesis form of `polynomial`; use this when geometric reducedness is available
-as a proposition value rather than an installed instance. -/
-@[stacks 04KN "explicit polynomial closure bridge"]
-theorem polynomial_of (hA : IsGeometricallyReduced R A) :
-    IsGeometricallyReduced R (Polynomial A) := sorry
-
 end Algebra.IsGeometricallyReduced

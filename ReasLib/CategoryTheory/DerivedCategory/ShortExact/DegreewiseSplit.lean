@@ -46,27 +46,4 @@ noncomputable def degreewiseSplitImageIso
       (HomotopyCategory.quotient 𝒜 (up ℤ)) _root_.DerivedCategory.Qh).symm.app _ ≪≫
     (Functor.mapTriangleIso (_root_.DerivedCategory.quotientCompQhIso 𝒜)).app _
 
-/-- The image in the derived category of a degreewise split homotopy triangle
-is distinguished. -/
-@[stacks 0154]
-theorem degreewiseSplitImage_distinguished
-    {S : ShortComplex (CochainComplex 𝒜 ℤ)}
-    (σ : ∀ n, (S.map (HomologicalComplex.eval 𝒜 (up ℤ) n)).Splitting) :
-    _root_.DerivedCategory.Qh.mapTriangle.obj
-        (CochainComplex.trianglehOfDegreewiseSplit S σ) ∈
-      distTriang (_root_.DerivedCategory 𝒜) := sorry
-
-/-- Lemma 13.12.3 (`0154`): the derived triangle of a degreewise split short
-exact sequence is isomorphic to the image of its canonical homotopy triangle. -/
-@[stacks 0154]
-theorem triangle_isomorphic_degreewiseSplitImage
-    {S : ShortComplex (CochainComplex 𝒜 ℤ)}
-    (σ : ∀ n, (S.map (HomologicalComplex.eval 𝒜 (up ℤ) n)).Splitting) :
-    IsIsomorphic
-      (_root_.DerivedCategory.triangleOfSES
-        (HomologicalComplex.shortExact_of_degreewise_shortExact S fun n =>
-          (σ n).shortExact))
-      (_root_.DerivedCategory.Qh.mapTriangle.obj
-        (CochainComplex.trianglehOfDegreewiseSplit S σ)) := sorry
-
 end CategoryTheory.DerivedCategory.ShortExact

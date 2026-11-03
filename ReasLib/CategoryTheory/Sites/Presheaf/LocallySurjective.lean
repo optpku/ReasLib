@@ -33,26 +33,7 @@ def locallySurjective (J : GrothendieckTopology C) :
     MorphismProperty (Cᵒᵖ ⥤ Type w) :=
   fun _ _ f ↦ IsLocallySurjective J f
 
-/-- Membership in `locallySurjective J` is local surjectivity for `J`. -/
-@[simp] theorem mem_locallySurjective_iff
-    (J : GrothendieckTopology C) {F G : Cᵒᵖ ⥤ Type w} (f : F ⟶ G) :
-    locallySurjective J f ↔ IsLocallySurjective J f := sorry
-
 namespace locallySurjective
-
-/-- Locally surjective presheaf morphisms contain identities and are closed
-under composition. -/
-instance isMultiplicative (J : GrothendieckTopology C) :
-    (locallySurjective J : MorphismProperty (Cᵒᵖ ⥤ Type w)).IsMultiplicative := sorry
-
-/-- Locally surjective presheaf morphisms are stable under base change. -/
-instance isStableUnderBaseChange (J : GrothendieckTopology C) :
-    (locallySurjective J : MorphismProperty (Cᵒᵖ ⥤ Type w)).IsStableUnderBaseChange := sorry
-
-/-- Enlarging a Grothendieck topology preserves local surjectivity. -/
-theorem monotone {J K : GrothendieckTopology C} (hJK : J ≤ K) :
-    (locallySurjective J : MorphismProperty (Cᵒᵖ ⥤ Type w)) ≤
-      locallySurjective K := sorry
 
 end locallySurjective
 

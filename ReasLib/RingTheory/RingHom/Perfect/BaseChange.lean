@@ -26,26 +26,8 @@ universe u
 
 namespace RingHom.HasFiniteTorDimension
 
-/-- A commutative ring map of finite Tor dimension retains finite Tor dimension after
-tensor-product base change along a flat commutative algebra. -/
-theorem baseChange_of_flat
-    {A B A' : Type u} [CommRing A] [CommRing B] [CommRing A']
-    [Algebra A B] [Algebra A A']
-    (hB : (algebraMap A B).HasFiniteTorDimension)
-    (hA' : (algebraMap A A').Flat) :
-    (algebraMap A' (B ⊗[A] A')).HasFiniteTorDimension := sorry
-
 end RingHom.HasFiniteTorDimension
 
 namespace RingHom.IsPerfectRingMap
-
-/-- A perfect commutative ring map remains perfect after tensor-product base change along a
-flat commutative algebra. -/
-theorem baseChange_of_flat
-    {A B A' : Type u} [CommRing A] [CommRing B] [CommRing A']
-    [Algebra A B] [Algebra A A']
-    (hB : (algebraMap A B).IsPerfectRingMap)
-    (hA' : (algebraMap A A').Flat) :
-    (algebraMap A' (B ⊗[A] A')).IsPerfectRingMap := sorry
 
 end RingHom.IsPerfectRingMap

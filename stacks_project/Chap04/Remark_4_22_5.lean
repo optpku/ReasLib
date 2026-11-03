@@ -45,9 +45,5 @@ variable (F : I ⥤ C) (G : J ⥤ C)
     Limits.limit (G.op.op ⋙ Limits.colimit (F.op ⋙ yoneda)))
 
 /- Remark 4.22.5 (6): essential constancy is equivalent to being a constant pro-object. -/
-@[stacks 05PX "essentially constant diagrams as constant pro-objects"]
-#check (IsCofiltered.isEssentiallyConstant.iff_exists_limIsoYoneda F :
-  IsCofiltered.IsEssentiallyConstant F ↔
-    ∃ X : C, Nonempty ((Pro.lim I).obj F ≅ Pro.yoneda.obj X))
 
 end CategoryTheory

@@ -45,24 +45,6 @@ def IsConstructibleProEtale
             ⟨(s : Set U.toScheme), Q.locallyClosed_of_mem s.property⟩
           locallyConstant (restrict (Scheme.LocallyClosedReduction.ι T ≫ U.ι) F)
 
-/-- The predicate `IsConstructibleProEtale` is equivalent to its affine finite-stratification
-criterion. -/
-theorem isConstructibleProEtale_iff
-    {D : Type w} [Category.{v} D]
-    (restrict : ∀ {Y : Scheme.{u}} (_ : Y ⟶ X),
-      Sheaf (ProEt.topology X) D → Sheaf (ProEt.topology Y) D)
-    (locallyConstant : ∀ {Y : Scheme.{u}},
-      Sheaf (ProEt.topology Y) D → Prop)
-    (F : Sheaf (ProEt.topology X) D) :
-    IsConstructibleProEtale restrict locallyConstant F ↔
-      ∀ (U : X.Opens), IsAffineOpen U →
-        ∃ (Q : LocallyClosedPartition U.toScheme), Q.toSet.Finite ∧
-          ∀ (s : Q.toSet),
-            Topology.IsConstructible (s : Set U.toScheme) ∧
-              let T : LocallyCloseds U.toScheme :=
-                ⟨(s : Set U.toScheme), Q.locallyClosed_of_mem s.property⟩
-              locallyConstant (restrict (Scheme.LocallyClosedReduction.ι T ≫ U.ι) F) := sorry
-
 /-- For a Noetherian ring `Λ`, a module-valued pro-étale sheaf is constructible when its
 restrictions to constructible locally closed strata are of finite type and locally constant. -/
 abbrev IsConstructibleProEtaleModule

@@ -50,46 +50,6 @@ variable [HasLimitsOfShape ℕᵒᵖ A]
 variable [h_lim_additive : (lim : SequentialInverseSystem A ⥤ A).Additive]
 variable [h_derivedFunctor : HasDerivedFunctor A]
 
-/-- The derived constant-diagram functor followed by fixed-right derived tensoring with `E`. -/
-@[stacks 08U1 "fixed-right tensor before derived limit"]
-noncomputable abbrev tensorRightFactor
-    (E : DerivedCategory (SequentialInverseSystem A))
-    [h_tensor : DerivedCategory.DerivedTensor.Right.Has (C := SequentialInverseSystem A)] :
-    DerivedCategory A ⥤ DerivedCategory (SequentialInverseSystem A) :=
-  (((Functor.const ℕᵒᵖ : A ⥤ SequentialInverseSystem A).mapDerivedCategory :
-    DerivedCategory A ⥤ DerivedCategory (SequentialInverseSystem A)) ⋙
-      DerivedCategory.DerivedTensor.Right.functor E)
-
-/-- Tensor a derived object of `A` with a fixed derived sequential inverse system, then take the
-total right derived inverse limit. -/
-@[stacks 08U1, stacks 091J "fixed-right tensor derived limit"]
-noncomputable abbrev tensorRight
-    (E : DerivedCategory (SequentialInverseSystem A))
-    [h_tensor : DerivedCategory.DerivedTensor.Right.Has (C := SequentialInverseSystem A)] :
-    DerivedCategory A ⥤ DerivedCategory A :=
-  tensorRightFactor E ⋙ functor A
-
-/-- Fixed-left derived tensoring after the derived constant-diagram functor on `K`. This is the
-endofunctor of derived sequential inverse systems that precedes the derived inverse limit. -/
-@[stacks 08U1 "fixed-left tensor before derived limit"]
-noncomputable abbrev tensorLeftFactor
-    (K : DerivedCategory A)
-    [h_tensor : DerivedCategory.DerivedTensor.Left.Has (C := SequentialInverseSystem A)] :
-    DerivedCategory (SequentialInverseSystem A) ⥤
-      DerivedCategory (SequentialInverseSystem A) :=
-  DerivedCategory.DerivedTensor.Left.functor
-    (((Functor.const ℕᵒᵖ : A ⥤ SequentialInverseSystem A).mapDerivedCategory :
-      DerivedCategory A ⥤ DerivedCategory (SequentialInverseSystem A)).obj K)
-
-/-- Tensor a fixed derived object of `A` with a variable derived sequential inverse system, then
-take the total right derived inverse limit. -/
-@[stacks 08U1, stacks 091K "fixed-left tensor derived limit"]
-noncomputable abbrev tensorLeft
-    (K : DerivedCategory A)
-    [h_tensor : DerivedCategory.DerivedTensor.Left.Has (C := SequentialInverseSystem A)] :
-    DerivedCategory (SequentialInverseSystem A) ⥤ DerivedCategory A :=
-  tensorLeftFactor K ⋙ functor A
-
 end
 
 end CategoryTheory.DerivedLimit

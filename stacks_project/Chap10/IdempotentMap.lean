@@ -22,5 +22,4 @@ available for the chapter and for downstream files that depend on it.
 -/
 
 @[stacks 00J9] #check RingHom.idempotentMap
-@[stacks 00J9] #check RingHom.idempotentMap_apply
-@[stacks 00J9] #check RingHom.idempotentMap_comp_apply
+

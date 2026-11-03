@@ -22,8 +22,4 @@ variable {X : Type u} [TopologicalSpace X]
 def fiberClopen (d : LocallyConstant X ℕ) (n : ℕ) : Clopens X :=
   ⟨{x : X | d x = n}, d.isLocallyConstant.isClopen_fiber n⟩
 
-/-- Membership in `d.fiberClopen n` is equivalent to equality with `n`. -/
-theorem mem_fiberClopen (d : LocallyConstant X ℕ) (n : ℕ) (x : X) :
-    x ∈ d.fiberClopen n ↔ d x = n := sorry
-
 end LocallyConstant

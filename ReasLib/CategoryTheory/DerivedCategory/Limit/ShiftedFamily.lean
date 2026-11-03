@@ -45,27 +45,4 @@ def comparison (M : ℤ → A)
     (∐ objects M) ⟶ ∏ᶜ objects M :=
   coproductToProduct (objects M)
 
-/-- The `n`-th product component of the shifted-family comparison is the canonical coproduct
-projection. -/
-@[reassoc (attr := simp)]
-theorem comparison_π (M : ℤ → A)
-    [HasCoproduct (objects M)] [HasProduct (objects M)] (n : ℤ) :
-    comparison M ≫ Pi.π (objects M) n = Sigma.π (objects M) n := sorry
-
-/-- The diagonal component of the shifted-family comparison is the identity. -/
-@[reassoc (attr := simp)]
-theorem ι_comparison_π (M : ℤ → A)
-    [HasCoproduct (objects M)] [HasProduct (objects M)] (n : ℤ) :
-    Sigma.ι (objects M) n ≫ comparison M ≫ Pi.π (objects M) n =
-      𝟙 (objects M n) := sorry
-
-/-- In an abelian category with exact countable coproducts and products, the canonical map
-`⨁ M n[-n] ⟶ ∏ M n[-n]` is an isomorphism. This is the assumption-minimal form of
-Remark 19.13.5. -/
-@[stacks 07DA "countable AB4 and AB4-star form", instance]
-theorem comparison_isIso
-    [HasCountableCoproducts A] [CountableAB4 A]
-    [HasCountableProducts A] [CountableAB4Star A]
-    (M : ℤ → A) : IsIso (comparison M) := sorry
-
 end CategoryTheory.DerivedCategory.ShiftedFamily

@@ -21,11 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.QCohStack
 
-/-- The projection from quasi-coherent sheaves over a scheme to its fppf site is fibered,
-its fiber Hom-presheaves are sheaves, and its descent data are effective. -/
-@[stacks 03YM]
-instance instIsStackOnSite (S : Scheme.{u}) :
-    IsStack.OnSite (Scheme.fppfTopology.over S) (p S) :=
-  sorry
-
 end AlgebraicGeometry.QCohStack

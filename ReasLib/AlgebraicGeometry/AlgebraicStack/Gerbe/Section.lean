@@ -35,42 +35,7 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-variable {S : Scheme.{u}} {X : GroupoidsOver S} [AlgebraicStack X]
-variable {U : AlgebraicSpace S} (π : X ⟶ U.toGroupoids)
-variable (x : U.toGroupoids ⟶ X)
-
-/-- For an algebraic-stack gerbe over an algebraic space with a section, the canonical morphism
-from the trivial-action quotient by the automorphism group of the section is an equivalence. -/
-instance instXCanIsEquivalence [Gerbe π]
-    (hx : x ≫ π ≅ 𝟙 U.toGroupoids) :
-    (toBasedFunctor (xCan π x hx)).IsEquivalence := sorry
-
-/-- The automorphism group of a section of an algebraic-stack gerbe is flat over the base
-algebraic space. -/
-theorem flat_autGroup_hom [Gerbe π]
-    (hx : x ≫ π ≅ 𝟙 U.toGroupoids) :
-    AlgebraicSpace.Flat (autGroup x).X.hom := sorry
-
-/-- The automorphism group of a section of an algebraic-stack gerbe is locally of finite
-presentation over the base algebraic space. -/
-theorem locallyOfFinitePresentation_autGroup_hom [Gerbe π]
-    (hx : x ≫ π ≅ 𝟙 U.toGroupoids) :
-    AlgebraicSpace.LocallyOfFinitePresentation (autGroup x).X.hom := sorry
-
-/-- A section of an algebraic-stack gerbe over an algebraic space is surjective. -/
-theorem surjective_section [Gerbe π]
-    (hx : x ≫ π ≅ 𝟙 U.toGroupoids) :
-    AlgebraicStack.Surjective x := sorry
-
-/-- A section of an algebraic-stack gerbe over an algebraic space is flat. -/
-theorem flat_section [Gerbe π]
-    (hx : x ≫ π ≅ 𝟙 U.toGroupoids) :
-    AlgebraicStack.Flat x := sorry
-
-/-- A section of an algebraic-stack gerbe over an algebraic space is locally of finite
-presentation. -/
-theorem locallyOfFinitePresentation_section [Gerbe π]
-    (hx : x ≫ π ≅ 𝟙 U.toGroupoids) :
-    AlgebraicStack.LocallyOfFinitePresentation x := sorry
+variable {S : Scheme.{u}} {X : GroupoidsOver S} 
+variable {U : AlgebraicSpace S} 
 
 end AlgebraicGeometry.AlgebraicStack

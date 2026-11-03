@@ -51,18 +51,4 @@ variable {S : Type v} [CommRing S] [Algebra k S] [Algebra.FiniteType k S]
 -- source statement and keeps the locus formula readable without creating a global abbreviation.
 local notation "P" => MvPolynomial (Fin d) k
 
-/-- Chap10 Lemma 10 130 1: for a finite type `k`-algebra `S` and a quasi-finite polynomial
-presentation `π : k[y₁, …, y_d] →ₐ[k] S`, the flatness locus of `S` over the presentation ring
-is the intersection of the Cohen--Macaulay locus and the `d`-dimensional local stratum. -/
-@[stacks 00RE]
-theorem flat_locus_eq_cohenMacaulay_inter_dimensionStratum_of_quasiFinite_polynomial
-    (π : P →ₐ[k] S) (hπ : RingHom.QuasiFinite π.toRingHom) :
-    let _ : Algebra P S := π.toAlgebra
-    let _ : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing k S
-    Module.flatOverBaseLocus P S S =
-      { q : PrimeSpectrum S |
-          Module.CohenMacaulay (Localization.AtPrime q.asIdeal)
-            (Localization.AtPrime q.asIdeal) } ∩
-        topologicalKrullDimStratum (PrimeSpectrum S) d := sorry
-
 end

@@ -31,20 +31,5 @@ universe u
 namespace AlgebraicGeometry.RingedSpace.ModuleDerived.Pullback
 
 variable {X Y : RingedSpace.{u}}
-variable [DerivedCategory.DerivedTensor.Right.Has (C := Modules X)]
-variable [DerivedCategory.DerivedTensor.Right.Has (C := Modules Y)]
-
-/-- Lemma 20.48.4: derived pullback preserves a fixed Tor-amplitude interval. -/
-@[stacks 09U8]
-theorem hasTorAmplitudeIn
-    (f : X ⟶ Y) (E : ModuleDerived Y) {a b : ℤ}
-    (hE : AlgebraicGeometry.RingedSpace.HasTorAmplitudeIn E a b) :
-    AlgebraicGeometry.RingedSpace.HasTorAmplitudeIn ((L(f)^*).obj E) a b := sorry
-
-/-- A finite Tor-dimension bound is preserved by derived pullback. -/
-theorem hasFiniteTorDimension
-    (f : X ⟶ Y) (E : ModuleDerived Y)
-    (hE : AlgebraicGeometry.RingedSpace.HasFiniteTorDimension E) :
-    AlgebraicGeometry.RingedSpace.HasFiniteTorDimension ((L(f)^*).obj E) := sorry
 
 end AlgebraicGeometry.RingedSpace.ModuleDerived.Pullback

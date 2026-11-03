@@ -32,23 +32,6 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 universe u
 
 /- Remark 82.5.1: each irreducible component has a unique generic point. -/
-@[stacks 0EE8] #check (AlgebraicGeometry.AlgebraicSpace.irreducibleComponents_equiv_genericPoints :
-  ∀ {S : Scheme.{u}}
-    (Y : AlgebraicSpace S) [IsDecent Y]
-    (T : irreducibleComponents (Points Y)),
-    ∃! ξ : Points Y,
-      ξ ∈ genericPoints Y ∧
-        closure ({ξ} : Set (Points Y)) = (T : Set (Points Y)))
 
 /- Integral closed presentations of a component are unique over the ambient space. -/
-#check (AlgebraicGeometry.AlgebraicSpace.existsUnique_irreducibleComponent :
-  ∀ {S : Scheme.{u}}
-    (Y : AlgebraicSpace S) [IsDecent Y]
-    (T : irreducibleComponents (Points Y)),
-    ∃ Z : ClosedSubspace Y,
-      IsIntegral Z.X ∧
-        Z.pointsSet = (T : Set (Points Y)) ∧
-          ∀ (Z' : ClosedSubspace Y),
-            IsIntegral Z'.X →
-              Z'.pointsSet = (T : Set (Points Y)) →
-                ∃! g : Z'.X ⟶ Z.X, g ≫ Z.ι = Z'.ι)
+

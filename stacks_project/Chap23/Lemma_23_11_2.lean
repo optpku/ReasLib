@@ -24,12 +24,5 @@ variable (hpd : CategoryTheory.projectiveDimension (ModuleCat.of R I) ≠ ⊤)
 variable (hFcompl : IsComplemented F)
 variable (hF : Nonempty (F ≃ₗ[R ⧸ I] (Fin r → R ⧸ I)))
 
-@[stacks 0FJR]
-#check (Ideal.Cotangent.exists_regularSequence_lifting hpd hFcompl hF :
-  ∃ x : Fin r → I,
-    RingTheory.Sequence.IsRegular R (List.ofFn fun i ↦ (x i : R)) ∧
-      Submodule.span (R ⧸ I) (Set.range fun i ↦ I.toCotangent (x i)) = F)
-
 end
 
-#check @Ideal.Cotangent.exists_regularSequence_lifting_of_rank

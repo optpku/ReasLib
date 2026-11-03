@@ -30,18 +30,4 @@ namespace CategoryTheory.GrothendieckTopology
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 variable [HasWeakSheafify J (Type w)] [HasWeakSheafify J AddCommGrpCat.{w}]
 
-/-- The type-valued sheafification of an additive-commutative-group-valued presheaf has a unique
-compatible additive commutative group structure for which the sheafification map is additive. -/
-theorem existsUniqueCompatibleAddCommGroupStructure_sheafify
-    [J.HasSheafCompose (forget AddCommGrpCat.{w})]
-    [J.PreservesSheafification (forget AddCommGrpCat.{w})]
-    (ℱ : Cᵒᵖ ⥤ AddCommGrpCat.{w}) :
-    ∃! h : CompatibleAddCommGroupStructure
-        (CategoryTheory.sheafify J (ℱ ⋙ forget AddCommGrpCat.{w})),
-      Presheaf.IsSheaf J h.toAddCommGrpCat ∧
-        ∃ η : ℱ ⟶ h.toAddCommGrpCat,
-          Functor.whiskerRight η (forget AddCommGrpCat.{w}) ≫
-              eqToHom h.toAddCommGrpCat_forget =
-            CategoryTheory.toSheafify J (ℱ ⋙ forget AddCommGrpCat.{w}) := sorry
-
 end CategoryTheory.GrothendieckTopology

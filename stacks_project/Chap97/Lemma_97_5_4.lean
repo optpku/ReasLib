@@ -33,11 +33,6 @@ namespace LimitPreservingOnObjects
 /- Lemma 97.5.4: Let `p : X ⟶ Y` be a 1-morphism of categories fibred in
 groupoids over `(Sch/S)_fppf`. Assume `p` is representable by algebraic spaces
 and an open immersion. Then `p` is limit preserving on objects. -/
-@[stacks 06CY] #check
-  (AlgebraicGeometry.Groupoids.Hom.LimitPreservingOnObjects.of_openImmersion :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (p : X ⟶ Y)
-      [AlgebraicGeometry.Groupoids.Hom.OpenImmersion p],
-      AlgebraicGeometry.Groupoids.Hom.LimitPreservingOnObjects p)
 
 end LimitPreservingOnObjects
 

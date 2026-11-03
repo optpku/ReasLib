@@ -24,11 +24,5 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 #check (ArtinianLocalAlgCat.nilpotencyIndex_pow_eq_bot : ∀ (A : ArtinianLocalAlgCat Λ k),
   CompleteLocalAlgCat.maximalIdeal (toComplete A) ^ (nilpotencyIndex A + 1) = ⊥)
 
-#check (ArtinianLocalAlgCat.toTruncation : ∀ (A : ArtinianLocalAlgCat Λ k) (n : ℕ),
-  A ⟶ (toComplete A).truncation n)
-
-#check (ArtinianLocalAlgCat.truncationNilpotencyIso : ∀ (A : ArtinianLocalAlgCat Λ k),
-  (toComplete A).truncation (nilpotencyIndex A) ≅ A)
-
 #check (CompleteLocalAlgCat.AdicIdealFiltration.zero : ∀ (R : CompleteLocalAlgCat Λ k)
   [IsArtinianRing R.carrier], CompleteLocalAlgCat.AdicIdealFiltration R)

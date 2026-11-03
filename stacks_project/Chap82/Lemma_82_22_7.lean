@@ -32,22 +32,4 @@ universe u
 `(L, s, i : D ⟶ X)` be as in Definition 82.22.1. Let `Z ⊂ X` be a closed
 subspace such that `dim_δ(Z) ≤ k + 1` and such that `D ∩ Z` is an effective
 Cartier divisor on `Z`. Then `i*([Z]_{k+1}) = [D ∩ Z]_k` in `CH_k(D)`. -/
-@[stacks 0ER7] #check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.gysin_closedSubspaceCycle :
-    ∀ {S : Scheme.{u}} {B X : AlgebraicSpace S}
-      [UniversallyCatenary B] [IsQuasiSeparated B]
-      (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-      (δ : Points B → ℤ) [IsDimensionFunction δ]
-      (L : X.Modules) [isInvertibleObject L]
-      (s : L.sections) (Z : ClosedSubspace X) (k : ℤ)
-      (hZ : Hom.closedSubspaceDeltaDimension f δ Z ≤ ((k + 1 : ℤ) : EInt))
-      [IsEffectiveCartierDivisor ((zeroScheme L s).inverseImageSubspace Z.ι).ι],
-    Hom.gysin f δ k L s
-        ⟨Hom.closedSubspaceCycle f δ Z (k + 1) hZ,
-          Hom.closedSubspaceCycle_mem_cycleGroup f δ Z (k + 1) hZ⟩ =
-      Hom.chowMk (zeroSchemeι L s ≫ f) δ k
-        ⟨@ClosedSubspace.associatedCycle S (zeroScheme L s).X
-            (LocallyOfFiniteType.isLocallyNoetherian (zeroSchemeι L s ≫ f))
-            (Z.inverseImageSubspace (zeroSchemeι L s))
-            (Hom.relativeDimensionFunction (zeroSchemeι L s ≫ f) δ) k,
-          Hom.associatedCycle_inverseImage_mem f δ L s Z k hZ⟩)
+

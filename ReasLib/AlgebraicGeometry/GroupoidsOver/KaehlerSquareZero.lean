@@ -55,28 +55,6 @@ theorem trivSqZeroCan_apply (b : B) :
     (trivSqZeroCan v).hom b =
       inl b + inr (CommRingCat.KaehlerDifferential.d b) := rfl
 
-/-- The Kähler square-zero section is a section of the coefficient projection. -/
-theorem trivSqZeroCan_comp_fst :
-    trivSqZeroCan v ≫ trivSqZeroHom B (CommRingCat.KaehlerDifferential v) = 𝟙 B := sorry
-
-/-- The Kähler square-zero section and the first-summand inclusion agree on the base ring. -/
-theorem trivSqZeroCan_comp_algebraMap :
-    v ≫ trivSqZeroCan v = v ≫ trivSqZeroInl B (CommRingCat.KaehlerDifferential v) := sorry
-
 variable {S : Scheme.{u}} {σA : Spec A ⟶ S} {σB : Spec B ⟶ S}
-
-/-- The Kähler square-zero section respects the structure morphism induced from the base ring. -/
-theorem trivSqZeroCan_spec (hv : Spec.map v ≫ σA = σB) :
-    Spec.map (trivSqZeroCan v) ≫ σB =
-      specTrivSqZero σB (CommRingCat.KaehlerDifferential v) := sorry
-
-/-- The morphism over the base scheme induced by the Kähler square-zero section. -/
-def specOverCan (hv : Spec.map v ≫ σA = σB) :
-    Over.mk (specTrivSqZero σB (CommRingCat.KaehlerDifferential v)) ⟶ Over.mk σB :=
-  specOverHom (trivSqZeroCan v) (trivSqZeroCan_spec v hv)
-
-/-- The underlying scheme morphism of the Kähler square-zero section is its spectrum map. -/
-theorem specOverCan_left (hv : Spec.map v ≫ σA = σB) :
-    (specOverCan v hv).left = Spec.map (trivSqZeroCan v) := rfl
 
 end AlgebraicGeometry.GroupoidsOver

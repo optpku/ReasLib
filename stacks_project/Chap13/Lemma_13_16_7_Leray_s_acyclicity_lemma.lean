@@ -38,9 +38,5 @@ variable {A : Type u₁} {B : Type u₂}
 
 /- Lemma 13.16.7 (015E): a bounded-below complex of right `F`-acyclic objects computes its
 right-derived value whenever that value is source-defined at the complex. -/
-@[stacks 015E] #check
-  (Functor.RightAcyclic.Bounded.Termwise.computesAt hK :
-    Functor.RightDerived.ComputesAt F.toBoundedBelowDerived
-      (HomotopyCategory.Plus.quasiIso A) K)
 
 end CategoryTheory

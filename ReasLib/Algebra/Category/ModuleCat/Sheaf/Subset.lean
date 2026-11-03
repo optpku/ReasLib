@@ -54,7 +54,4 @@ abbrev pullback : SheafOfModules 𝒪 ⥤ Modules 𝒪 Z :=
 noncomputable abbrev pushforward : Modules 𝒪 Z ⥤ SheafOfModules 𝒪 :=
   SheafOfModules.pushforward (structureSheafHom 𝒪 Z)
 
-/-- Direct image of module sheaves from a subspace is additive. -/
-noncomputable instance pushforward_additive : (pushforward 𝒪 Z).Additive := sorry
-
 end SheafOfModules.Subset

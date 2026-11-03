@@ -44,35 +44,6 @@ must establish finiteness before using it. -/
 noncomputable abbrev residueFieldTrdegAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X) : ℕ :=
   Cardinal.toNat (Algebra.trdeg (S.residueField (f x)) (X.residueField x))
 
-/-- The ring equivalence induced by a bijective residue-field map commutes
-with the canonical algebra maps from the residue field of the image point. -/
-theorem residueFieldAlgEquivOfBijective_commutes
-    {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
-    (h : Function.Bijective (f.residueFieldMap x).hom)
-    (r : S.residueField (f x)) :
-    (RingEquiv.ofBijective (f.residueFieldMap x).hom h)
-        ((algebraMap (S.residueField (f x)) (S.residueField (f x))) r) =
-      (algebraMap (S.residueField (f x)) (X.residueField x)) r := sorry
-
-/-- A bijective residue-field map induced by a scheme morphism is canonically
-an algebra equivalence over the residue field of the image point. -/
-noncomputable def residueFieldAlgEquivOfBijective
-    {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
-    (h : Function.Bijective (f.residueFieldMap x).hom) :
-    S.residueField (f x) ≃ₐ[S.residueField (f x)] X.residueField x :=
-  let e : S.residueField (f x) ≃+* X.residueField x :=
-    RingEquiv.ofBijective (f.residueFieldMap x).hom h
-  @AlgEquiv.ofRingEquiv (S.residueField (f x)) (S.residueField (f x))
-    (X.residueField x) _ _ _ _ _ e (residueFieldAlgEquivOfBijective_commutes f x h)
-
-/-- Bijectivity of the residue-field maps `κ(g(f(x))) → κ(x)` and
-`κ(f(x)) → κ(x)` implies bijectivity of `κ(g(f(x))) → κ(f(x))`. -/
-theorem residueFieldMap_bijective_of_triangle {X Y S : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y ⟶ S) (x : X)
-    (hκ : Function.Bijective (f.residueFieldMap x).hom)
-    (hκs : Function.Bijective ((f ≫ g).residueFieldMap x).hom) :
-    Function.Bijective (g.residueFieldMap (f x)).hom := sorry
-
 namespace ResidueField
 
 /-- A morphism `f : X ⟶ Spec k` induces the canonical `k`-algebra structure on the residue

@@ -55,20 +55,4 @@ noncomputable def homEquiv {J : GrothendieckTopology C}
   ((sheafificationAdjunction J AddCommGrpCat.{max w v}).homEquiv _ F).trans
     (CategoryTheory.FreeAbelianYoneda.ULift.homEquiv U F.1)
 
-/-- The universe-raised Hom/evaluation equivalence commutes with postcomposition. -/
-theorem homEquiv_comp (U : C) {F G : Sheaf J AddCommGrpCat.{max w v}}
-    (α : obj.{w} J U ⟶ F) (f : F ⟶ G) :
-    homEquiv U G (α ≫ f) = f.hom.app (op U) (homEquiv U F α) := sorry
-
-/-- The universe-raised Hom/evaluation equivalence commutes with restriction in the
-representing object. -/
-theorem homEquiv_naturality {U V : C} (f : U ⟶ V)
-    (F : Sheaf J AddCommGrpCat.{max w v}) (α : obj.{w} J V ⟶ F) :
-    homEquiv U F (map J f ≫ α) = F.obj.map f.op (homEquiv V F α) := sorry
-
-/-- The inverse universe-raised Hom/evaluation equivalence is natural in the target sheaf. -/
-theorem homEquiv_symm_naturality (U : C) {F G : Sheaf J AddCommGrpCat.{max w v}}
-    (f : F ⟶ G) (s : F.obj.obj (op U)) :
-    (homEquiv U G).symm (f.hom.app (op U) s) = (homEquiv U F).symm s ≫ f := sorry
-
 end CategoryTheory.GrothendieckTopology.FreeAbelianYoneda.ULift

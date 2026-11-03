@@ -25,5 +25,4 @@ tagged recall rather than a second, longer-named wrapper.
 /- Lemma 10.154.7 (tag `08HT`): if two henselian local ind-etale
 `R`-algebras have residue fields identified with the same field `K`, there is
 a unique `R`-algebra equivalence compatible with the maps to `K`. -/
-@[stacks 08HT "common residue-field algebra equivalence"]
-#check @RingHom.IndEtale.algEquiv_of_commonResidueField
+

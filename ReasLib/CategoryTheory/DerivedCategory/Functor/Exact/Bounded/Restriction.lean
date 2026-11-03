@@ -35,81 +35,13 @@ variable {B : Type u₂} [Category.{v₂} B] [Abelian B] [HasDerivedCategory.{w�
 
 namespace Plus
 
-/-- An exact derived functor sends bounded-below objects to bounded-below
-objects. -/
-@[stacks 015F "exact derived functors preserve bounded-below objects"]
-theorem objMem (F : A ⥤ₑ B) (X : DerivedCategory.Plus A) :
-    (t.plus : ObjectProperty (DerivedCategory B))
-      (F.mapDerivedCategory.obj X.obj) := sorry
-
-/-- The restriction of an exact derived functor to bounded-below derived
-categories. -/
-@[stacks 015F "exact functors on bounded-below derived categories"]
-noncomputable def functor (F : A ⥤ₑ B) :
-    DerivedCategory.Plus A ⥤ DerivedCategory.Plus B :=
-  ObjectProperty.FullSubcategory.restrict F.mapDerivedCategory (mapsTo F)
-
-/-- Forgetting the bounded-below restriction recovers the ambient exact
-derived functor on bounded-below objects. -/
-@[stacks 015F "bounded-below exact derived inclusion comparison"]
-noncomputable def compιIso (F : A ⥤ₑ B) :
-    functor F ⋙ DerivedCategory.Plus.ι ≅
-      DerivedCategory.Plus.ι ⋙ F.mapDerivedCategory :=
-  ObjectProperty.FullSubcategory.restrict.compιIso
-    F.mapDerivedCategory (mapsTo F)
-
 end Plus
 
 namespace Minus
 
-/-- An exact derived functor sends bounded-above objects to bounded-above
-objects. -/
-@[stacks 015F "exact derived functors preserve bounded-above objects"]
-theorem objMem (F : A ⥤ₑ B) (X : DerivedCategory.Minus A) :
-    (t.minus : ObjectProperty (DerivedCategory B))
-      (F.mapDerivedCategory.obj X.obj) := sorry
-
-/-- The restriction of an exact derived functor to bounded-above derived
-categories. -/
-@[stacks 015F "exact functors on bounded-above derived categories"]
-noncomputable def functor (F : A ⥤ₑ B) :
-    DerivedCategory.Minus A ⥤ DerivedCategory.Minus B :=
-  ObjectProperty.FullSubcategory.restrict F.mapDerivedCategory (mapsTo F)
-
-/-- Forgetting the bounded-above restriction recovers the ambient exact
-derived functor on bounded-above objects. -/
-@[stacks 015F "bounded-above exact derived inclusion comparison"]
-noncomputable def compιIso (F : A ⥤ₑ B) :
-    functor F ⋙ DerivedCategory.Minus.ι ≅
-      DerivedCategory.Minus.ι ⋙ F.mapDerivedCategory :=
-  ObjectProperty.FullSubcategory.restrict.compιIso
-    F.mapDerivedCategory (mapsTo F)
-
 end Minus
 
 namespace Bounded
-
-/-- An exact derived functor sends bounded objects to bounded objects. -/
-@[stacks 015F "exact derived functors preserve bounded objects"]
-theorem objMem (F : A ⥤ₑ B) (X : DerivedCategory.Bounded A) :
-    (t.bounded : ObjectProperty (DerivedCategory B))
-      (F.mapDerivedCategory.obj X.obj) := sorry
-
-/-- The restriction of an exact derived functor to bounded derived
-categories. -/
-@[stacks 015F "exact functors on bounded derived categories"]
-noncomputable def functor (F : A ⥤ₑ B) :
-    DerivedCategory.Bounded A ⥤ DerivedCategory.Bounded B :=
-  ObjectProperty.FullSubcategory.restrict F.mapDerivedCategory (mapsTo F)
-
-/-- Forgetting the bounded restriction recovers the ambient exact derived
-functor on bounded objects. -/
-@[stacks 015F "bounded exact derived inclusion comparison"]
-noncomputable def compιIso (F : A ⥤ₑ B) :
-    functor F ⋙ DerivedCategory.Bounded.ι ≅
-      DerivedCategory.Bounded.ι ⋙ F.mapDerivedCategory :=
-  ObjectProperty.FullSubcategory.restrict.compιIso
-    F.mapDerivedCategory (mapsTo F)
 
 end Bounded
 

@@ -29,18 +29,4 @@ attribute [local instance 2000] Abelian.toPreadditive Preadditive.preadditiveHas
 
 /- Lemma 69.5.2. Higher direct images along quasi-compact quasi-separated morphisms
 of algebraic spaces commute with filtered colimits of abelian étale sheaves. -/
-@[stacks 07U6] #check
-  (AlgebraicGeometry.AlgebraicSpace.higherDirectImageFunctor_colimitComparison_isIso :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [QuasiCompact f] [QuasiSeparated f]
-      [HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u + 1}]
-      [HasSheafify (smallEtaleTopology Y) AddCommGrpCat.{u + 1}]
-      [Abelian (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})]
-      [Abelian (Sheaf (smallEtaleTopology Y) AddCommGrpCat.{u + 1})]
-      [HasInjectiveResolutions (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})]
-      [(sheafPushforward AddCommGrpCat.{u + 1} f).Additive]
-      {I : Type v} [SmallCategory I] [IsFiltered I]
-      (ℱ : I ⥤ Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})
-      [HasColimit ℱ] (p : ℕ)
-      [HasColimit (ℱ ⋙ higherDirectImageFunctor f p)],
-      IsIso (colimit.post ℱ (higherDirectImageFunctor f p)))
+

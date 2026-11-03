@@ -21,8 +21,6 @@ scalar map. The first is owned by ReasLib; the second is already owned by Mathli
 -/
 
 /- Lemma 10.52.5 (1): restriction of scalars cannot decrease module length. -/
-@[stacks 00IX "(1), length inequality"]
-#check @Module.length_le_restrictScalars
 
 /- Lemma 10.52.5 (2): a surjective scalar map preserves module length. -/
 @[stacks 00IX "(2), equality for a surjective scalar map"]

@@ -20,13 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- Every finite flat quasi-coherent module on a scheme is finite locally free if and only if
-every closed subset stable under generalization is open. -/
-@[stacks 053N]
-theorem finiteFlat_finiteLocallyFree_iff_closed_stableUnderGeneralization_isOpen
-    (X : Scheme.{u}) :
-    (∀ (ℱ : X.Modules) [ℱ.IsQuasicoherent] [ℱ.IsFiniteType] [ℱ.IsFlat],
-      ℱ.IsFiniteLocallyFree) ↔
-      ∀ Z : Set X, IsClosed Z → StableUnderGeneralization Z → IsOpen Z := sorry
-
 end AlgebraicGeometry.Scheme.Modules

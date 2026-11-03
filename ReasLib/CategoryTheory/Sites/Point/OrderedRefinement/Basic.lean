@@ -48,13 +48,6 @@ variable {ι' : Type w₁} [Preorder ι']
 variable {ι'' : Type w₂} [Preorder ι'']
 variable {S : ιᵒᵖ ⥤ C} {T : ι'ᵒᵖ ⥤ C} {U : ι''ᵒᵖ ⥤ C}
 
-/-- Ordered refinements are determined by their order embedding and dependent restriction
-isomorphism. -/
-@[ext]
-theorem ext {R Q : OrderedRefinement S T} (h_embedding : R.embedding = Q.embedding)
-    (h_restrictionIso : HEq R.restrictionIso Q.restrictionIso) :
-    R = Q := sorry
-
 /-- Build a pure refinement from an order embedding and its restriction
 isomorphism.  This is the canonical constructor for APIs whose source-facing
 data is presented as `(j, T, e)`. -/
@@ -89,31 +82,6 @@ def IsFactorization (R : OrderedRefinement S T) (Q : OrderedRefinement T U)
         R.restrictionIso Q.restrictionIso)
 
 namespace IsFactorization
-
-/-- The canonical composite refinement has its expected factorization coherence. -/
-theorem comp (R : OrderedRefinement S T) (Q : OrderedRefinement T U) :
-    IsFactorization R Q (R.comp Q) := sorry
-
-/-- Factoring through the identity refinement on the source is canonical. -/
-theorem id_left (R : OrderedRefinement S T) :
-    IsFactorization (id S) R R := sorry
-
-/-- Factoring through the identity refinement on the target is canonical. -/
-theorem id_right (R : OrderedRefinement S T) :
-    IsFactorization R (id T) R := sorry
-
-/-- Factorization is closed under a further refinement of its target.
-
-This is the transitivity rule for coherence diagrams of refinements: if `P` factors as `R`
-followed by `Q`, and `W` factors as `P` followed by `H`, then `W` factors as `R` followed by
-the composite `Q.comp H`. -/
-theorem trans
-    {ι''' : Type w₃} [Preorder ι'''] {V : ι'''ᵒᵖ ⥤ C}
-    {R : OrderedRefinement S T} {Q : OrderedRefinement T U}
-    {P : OrderedRefinement S U} {H : OrderedRefinement U V}
-    {W : OrderedRefinement S V}
-    (hRQ : IsFactorization R Q P) (hPH : IsFactorization P H W) :
-    IsFactorization R (Q.comp H) W := sorry
 
 end IsFactorization
 

@@ -56,15 +56,4 @@ noncomputable def restrict (T : DerivedTower A) (s : Cone A) :
     SequentialInverseSystem (DerivedCategory (ModuleCat.{u, u} (s.pt : Type u))) :=
   Functor.ofOpSequence (X := fun n ↦ T.restrictObj s n) (T.restrictStep s)
 
-/-- Evaluation of the fixed-base restriction tower at stage `n`. -/
-@[simp]
-theorem restrict_obj (T : DerivedTower A) (s : Cone A) (n : ℕ) :
-    (T.restrict s).obj (Opposite.op n) = T.restrictObj s n := sorry
-
-/-- The successor map of the fixed-base restriction tower is the canonical restricted
-transition. -/
-@[simp]
-theorem restrict_stepMap (T : DerivedTower A) (s : Cone A) (n : ℕ) :
-    (T.restrict s).stepMap n = T.restrictStep s n := sorry
-
 end CategoryTheory.ModuleCat.DerivedTower

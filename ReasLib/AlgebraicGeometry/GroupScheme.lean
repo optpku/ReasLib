@@ -25,12 +25,6 @@ public noncomputable def baseChange {S T : Scheme.{u}} (G : GroupScheme S) (f : 
     GroupScheme T :=
   (CategoryTheory.Over.pullback f).mapGrp.obj G
 
-/-- The underlying object of a base-changed group scheme is the pullback of the
-underlying object of the original group scheme. -/
-@[simp]
-public theorem baseChange_X {S T : Scheme.{u}} (G : GroupScheme S) (f : T ⟶ S) :
-    (baseChange G f).X = (CategoryTheory.Over.pullback f).obj G.X := sorry
-
 end GroupScheme
 
 end AlgebraicGeometry

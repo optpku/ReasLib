@@ -35,36 +35,6 @@ variable {J : GrothendieckTopology C}
 
 namespace StackOver.TwoFibreProduct
 
-variable (J) in
-/-- The neutral first-projection transformation after precomposition with componentwise stack
-forgetting. -/
-@[stacks 026G "ambient stack two-fibre-product first projection transformation"]
-noncomputable def pseudofunctor.fst.ambient :
-    Pseudofunctor.StrongTrans (ambientPseudofunctor J)
-      ((Bicategory.Cospan.leftProjection
-        (StackOver.{u, v, max w (max u (max v vB)), max v vB} J)).comp
-          (StackOver.forget J).toPseudofunctor) :=
-  Pseudofunctor.StrongTrans.vcomp
-    ((FiberedCategoryOver.TwoFibreProduct.pseudofunctor.fst (C := C)).precomp
-      (Bicategory.Cospan.map (StackOver.forget J).toPseudofunctor))
-    (Bicategory.Cospan.map.leftProjection
-      (StackOver.forget J).toPseudofunctor)
-
-variable (J) in
-/-- The neutral second-projection transformation after precomposition with componentwise stack
-forgetting. -/
-@[stacks 026G "ambient stack two-fibre-product second projection transformation"]
-noncomputable def pseudofunctor.snd.ambient :
-    Pseudofunctor.StrongTrans (ambientPseudofunctor J)
-      ((Bicategory.Cospan.rightProjection
-        (StackOver.{u, v, max w (max u (max v vB)), max v vB} J)).comp
-          (StackOver.forget J).toPseudofunctor) :=
-  Pseudofunctor.StrongTrans.vcomp
-    ((FiberedCategoryOver.TwoFibreProduct.pseudofunctor.snd (C := C)).precomp
-      (Bicategory.Cospan.map (StackOver.forget J).toPseudofunctor))
-    (Bicategory.Cospan.map.rightProjection
-      (StackOver.forget J).toPseudofunctor)
-
 end StackOver.TwoFibreProduct
 
 end CategoryTheory

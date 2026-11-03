@@ -39,10 +39,4 @@ noncomputable def homologyCycle (A : CochainDGAlgebra.{u, v} R) (k : ℤ)
   (A.toCochainComplex.sc k).moduleCatCyclesIso.inv
     (Quotient.out ((A.toCochainComplex.sc k).moduleCatHomologyIso.hom x))
 
-/-- The chosen cycle projects to the cohomology class that it represents. -/
-@[simp, stacks 09S8 "cohomology class represented by the chosen cycle"]
-theorem homologyπ_homologyCycle (A : CochainDGAlgebra.{u, v} R) (k : ℤ)
-    (x : A.homology k) :
-    ModuleCat.Hom.hom (A.homologyπ k) (A.homologyCycle k x) = x := sorry
-
 end CochainDGAlgebra

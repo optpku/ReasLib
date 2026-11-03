@@ -75,24 +75,8 @@ variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]
 variable {J : GrothendieckTopology C} {K : GrothendieckTopology D}
 
-/-- The essential image of the direct image of an embedding of topoi is a
-subtopos. -/
-theorem isSubtopos_essImage (f : MorphismOfTopoiIn J K) [f.IsEmbedding] :
-    GrothendieckTopology.IsSubtopos.{u₁, u₂, v₁, v₂, w} J f.pushforward.essImage := sorry
-
 end CategoryTheory.MorphismOfTopoiIn
 
 namespace CategoryTheory.GrothendieckTopology
-
-/-- A site-presented subtopos is closed under isomorphisms. -/
-theorem IsSubtopos.isClosedUnderIsomorphisms
-    {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
-    {E : ObjectProperty (Sheaf J (Type w))} (hE : IsSubtopos J E) :
-    E.IsClosedUnderIsomorphisms := sorry
-
-/-- The ambient sheaf topos is a subtopos of itself. -/
-theorem isSubtopos_top
-    {C : Type u₁} [Category.{v₁} C] (J : GrothendieckTopology C) :
-    IsSubtopos.{u₁, u₁, v₁, v₁, w} J (⊤ : ObjectProperty (Sheaf J (Type w))) := sorry
 
 end CategoryTheory.GrothendieckTopology

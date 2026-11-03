@@ -31,21 +31,4 @@ Quantity (1) is `fiberDimension f (Points.mk p)`, equal to `⊥` when
 `d : ℕ` such that `f` has relative dimension at most `d` at every point of `X`
 mapping to `y`. Quantity (2) is `dimension (fieldFiber f p)` for any
 representative `p` of `y`. -/
-@[stacks 0D4M] #check
-  (AlgebraicGeometry.AlgebraicSpace.fiberDimension_eq_dimension_fieldFiber :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [FiniteType f]
-      (p : FieldValuedPoint Y),
-      fiberDimension f (Points.mk p) = dimension (fieldFiber f p))
 
-#check (AlgebraicGeometry.AlgebraicSpace.fiberDimension_eq_bot_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [FiniteType f]
-    (y : Points Y), fiberDimension f y = ⊥ ↔ y ∉ Set.range (Points.map f))
-
-#check (AlgebraicGeometry.AlgebraicSpace.fiberDimension_le_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) (y : Points Y) (d : ℕ),
-    fiberDimension f y ≤ (d : WithBot ℕ∞) ↔
-      ∀ x ∈ fiberOver f y, RelativeDimensionLEAt f d x)
-
-#check (AlgebraicGeometry.AlgebraicSpace.fiberDimension_lt_top :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) [FiniteType f]
-    (y : Points Y), fiberDimension f y < ⊤)

@@ -31,12 +31,4 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 variable [MonoidalCategory C] [MonoidalPreadditive C]
 variable [HasCountableCoproducts C] [CountableAB4 C]
 
-/-- A homotopy object represented by a bounded-above complex with flat terms belongs to the
-canonical full subcategory of K-flat termwise-flat models. -/
-@[stacks 06YQ "bounded-above good models"]
-theorem of_boundedAbove {K : HomotopyCategory C (ComplexShape.up ℤ)}
-    (hFlat : HomologicalComplex.IsTermwiseFlat K.as)
-    (hbounded : CochainComplex.minus C K.as) :
-    HomotopyCategory.KFlat.termwiseFlat C K := sorry
-
 end CategoryTheory.HomotopyCategory.KFlat.TermwiseFlat

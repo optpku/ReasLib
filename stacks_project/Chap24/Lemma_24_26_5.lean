@@ -32,12 +32,8 @@ variable [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
 variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [HasSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-variable {𝒪 : Sheaf J CommRingCat.{max u v}} (𝒜 : DGA(𝒪))
+variable {𝒪 : Sheaf J CommRingCat.{max u v}} 
 
 /- Lemma 24.26.5 (0FT6): the kernel of `Qh` is precisely the acyclic subcategory. -/
-@[stacks 0FT6]
-#check
-  (DerivedCategory.Qh_kernel_eq 𝒜 :
-    Functor.kernel (DerivedCategory.Qh 𝒜) = Homotopy.acyclic 𝒜)
 
 end SheafOfModules.RingedSite.DifferentialGradedModule

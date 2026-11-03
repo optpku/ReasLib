@@ -19,6 +19,4 @@ variable {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 variable [IsAffine X] [IsAffine Y] [S.IsSeparated]
 
 /- Remark 111.33.15: a fibre product of affine schemes over a separated scheme is affine. -/
-@[stacks 02EZ]
-#check (AlgebraicGeometry.Scheme.Pullback.isAffine_of_isSeparated f g :
-  IsAffine (pullback f g))
+

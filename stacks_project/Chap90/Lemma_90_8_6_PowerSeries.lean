@@ -27,20 +27,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace CompleteLocalAlgCat
 
-#check (CompleteLocalAlgCat.IsPowerSeriesOver :
-  ∀ {R S : CompleteLocalAlgCat Λ k} (f : R ⟶ S), Prop)
-
-#check (CompleteLocalAlgCat.isPowerSeriesOver_iff :
-  ∀ {R S : CompleteLocalAlgCat Λ k} (f : R ⟶ S),
-    IsPowerSeriesOver f ↔
-      ∃ n : ℕ, ∃ e : S ≅ R.mvPowerSeries n, f ≫ e.hom = R.mvPowerSeriesC n)
-
-#check (CompleteLocalAlgCat.IsPowerSeriesOver.of_iso :
-  ∀ {R S : CompleteLocalAlgCat Λ k} {n : ℕ} {f : R ⟶ S}
-    (e : S ≅ R.mvPowerSeries n) (h : f ≫ e.hom = R.mvPowerSeriesC n),
-    IsPowerSeriesOver f)
-
-#check (CompleteLocalAlgCat.isPowerSeriesOver_mvPowerSeriesC :
-  ∀ (R : CompleteLocalAlgCat Λ k) (n : ℕ), IsPowerSeriesOver (R.mvPowerSeriesC n))
-
 end CompleteLocalAlgCat

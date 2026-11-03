@@ -27,9 +27,4 @@ namespace CategoryTheory.Cat.Hom
 
 variable {C D : Cat.{v, u}}
 
-/-- An isomorphism in `Cat` induces an equivalence of the underlying categories. -/
-@[stacks 0GZH "categorical endpoint for pro-DGA QC equivalences"]
-instance isEquivalence_toFunctor (F : C ⟶ D) [IsIso F] :
-    F.toFunctor.IsEquivalence := sorry
-
 end CategoryTheory.Cat.Hom

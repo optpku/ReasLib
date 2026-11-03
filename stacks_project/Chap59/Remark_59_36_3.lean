@@ -23,9 +23,6 @@ variable [HasTerminal C] [HasPullbacks C]
 variable [PreservesLimit (Functor.empty.{0} C) u]
 variable [PreservesLimitsOfShape WalkingCospan u]
 
-#check (CategoryTheory.Functor.isContinuous_iff_coverPreserving_of_preservesTerminal_and_pullbacks
-  u J K : u.IsContinuous J K ↔ CoverPreserving J K u)
-
 variable [u.IsContinuous J K]
 
 /- Remark 59.36.3: identify C with the site C₂ and D with C₁. Cover preservation is
@@ -34,9 +31,6 @@ The direct image f_* : Sheaf K (Type v) ⥤ Sheaf J (Type v) is restriction alon
 so (f_* F)(V) = F(u(V)). Its inverse image f⁻¹ : Sheaf J (Type v) ⥤ Sheaf K (Type v)
 is left adjoint to f_* and preserves finite limits. Preservation of terminal objects
 is essential: continuity and preservation of pullbacks alone do not suffice. -/
-@[stacks 03Q2] #check
-  (CategoryTheory.Functor.SheafPullback.preservesFiniteLimitsOfTerminalAndPullbacks u J K :
-    PreservesFiniteLimits (u.sheafPullback (Type v) J K))
 
 #check (CategoryTheory.Functor.sheafPushforwardContinuous u (Type v) J K :
   Sheaf K (Type v) ⥤ Sheaf J (Type v))

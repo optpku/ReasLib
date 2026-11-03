@@ -33,20 +33,9 @@ def WeaklyEtale (φ : R →+* S) : Prop :=
 
 namespace WeaklyEtale
 
-/-- The algebra induced by a weakly étale ring homomorphism is weakly étale. -/
-theorem toAlgebra {φ : R →+* S} (hφ : φ.WeaklyEtale) :
-    @Algebra.WeaklyEtale R S _ _ φ.toAlgebra := sorry
-
 end WeaklyEtale
 
-/-- The algebra map is weakly étale exactly when the corresponding algebra is weakly étale. -/
-theorem weaklyEtale_algebraMap [Algebra R S] :
-    (algebraMap R S).WeaklyEtale ↔ Algebra.WeaklyEtale R S := sorry
-
 namespace WeaklyEtale
-
-/-- Weak étaleness is local as a property of commutative ring homomorphisms. -/
-theorem propertyIsLocal : PropertyIsLocal WeaklyEtale := sorry
 
 end WeaklyEtale
 

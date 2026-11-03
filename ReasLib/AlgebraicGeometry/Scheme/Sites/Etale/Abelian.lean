@@ -43,26 +43,12 @@ noncomputable def adjunction (a : A ⟶ B) : inverseImage a ⊣ directImage a :=
   (Scheme.smallEtalePullback a).sheafAdjunctionContinuous AddCommGrpCat.{u + 1}
     B.smallEtaleTopology A.smallEtaleTopology
 
-/-- The direct image on abelian small étale sheaves is additive. -/
-noncomputable instance directImage_additive (a : A ⟶ B) :
-    (directImage a).Additive := sorry
-
-/-- The inverse image on abelian small étale sheaves preserves finite limits. -/
-noncomputable instance inverseImage_preservesFiniteLimits (a : A ⟶ B) :
-    PreservesFiniteLimits (inverseImage a) := sorry
-
 /-- The inverse image preserves finite colimits because it is a left adjoint. -/
 noncomputable instance inverseImage_preservesFiniteColimits (a : A ⟶ B) :
     PreservesFiniteColimits (inverseImage a) :=
   @PreservesColimitsOfSize.preservesFiniteColimits _ _ _ _ (inverseImage a)
     (Adjunction.leftAdjoint_preservesColimits (adjunction a) :
       PreservesColimitsOfSize.{u + 1, u + 1} (inverseImage a))
-
-/-- The inverse image on abelian small étale sheaves is exact. -/
-noncomputable abbrev inverseImageExact (a : A ⟶ B) :
-    Sheaf B.smallEtaleTopology AddCommGrpCat.{u + 1} ⥤ₑ
-      Sheaf A.smallEtaleTopology AddCommGrpCat.{u + 1} :=
-  ExactFunctor.of (inverseImage a)
 
 /-- Composition of direct images is canonically the direct image of a composite. -/
 noncomputable def directImageCompIso (a : A ⟶ B) (b : B ⟶ C) :

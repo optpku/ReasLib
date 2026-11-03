@@ -74,45 +74,9 @@ theorem number_isLeast (X : Scheme.{u}) [CompactSpace X] :
     IsLeast {t | HasCard X t} (number X) := by
   exact ⟨number_hasCard X, fun _ ht ↦ number_le ht⟩
 
-/-- A finite affine open cover bounds the degree in which global cohomology of a
-quasi-coherent module vanishes when the diagonal is affine. -/
-theorem globalCohomology_isZero_of_cover
-    [IsAffineHom (prod.lift (𝟙 X) (𝟙 X))]
-    (t : ℕ) (𝒰 : Fin t → X.Opens) (h𝒰 : IsOpenCover 𝒰)
-    (hAffine : ∀ i, IsAffineOpen (𝒰 i))
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent] (n : ℕ) (hn : t ≤ n) :
-    IsZero (((SheafOfModules.toSheaf X.ringCatSheaf).obj ℱ).H' n (⊤ : Opens X)) := sorry
-
-/-- The affine-cover cardinality of `X` bounds the vanishing degree of global cohomology. -/
-theorem globalCohomology_isZero_of_hasCard
-    [IsAffineHom (prod.lift (𝟙 X) (𝟙 X))]
-    {t : ℕ} (ht : HasCard X t)
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent] (n : ℕ) (hn : t ≤ n) :
-    IsZero (((SheafOfModules.toSheaf X.ringCatSheaf).obj ℱ).H' n (⊤ : Opens X)) := by
-  obtain ⟨𝒰, h𝒰, hAffine⟩ := ht
-  exact globalCohomology_isZero_of_cover t 𝒰 h𝒰 hAffine ℱ n hn
-
-/-- Stacks 01XI: on a quasi-compact scheme with affine diagonal, global cohomology of every
-quasi-coherent module vanishes in degrees at least `number X`. -/
-@[stacks 01XI] theorem globalCohomology_isZero_of_number
-    (X : Scheme.{u}) [CompactSpace X] [IsAffineHom (prod.lift (𝟙 X) (𝟙 X))]
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent] (n : ℕ) (hn : number X ≤ n) :
-    IsZero (((SheafOfModules.toSheaf X.ringCatSheaf).obj ℱ).H' n (⊤ : Opens X)) := by
-  exact globalCohomology_isZero_of_hasCard (number_hasCard X) ℱ n hn
-
 /-- Stacks 071L: the maximal intersection-wise affine-cover bound for a finite open cover. -/
 @[stacks 071L] def cohomologyBound {m : ℕ} (U : Fin m → X.Opens) : ℕ :=
   Finset.univ.sup (fun I : Finset (Fin m) ↦
     I.card + number ((I.inf U : X.Opens) : Scheme) - 1)
-
-/-- Stacks 071L: on a quasi-compact quasi-separated scheme, global cohomology of every
-quasi-coherent module vanishes in degrees at least the finite-cover intersection bound. -/
-@[stacks 071L] theorem globalCohomology_isZero_of_finiteCover
-    (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
-    {m : ℕ} (U : Fin m → X.Opens) (hcover : IsOpenCover U)
-    (hUcompact : ∀ i, CompactSpace (U i : Scheme))
-    (hUseparated : ∀ i, (U i : Scheme).IsSeparated)
-    (ℱ : X.Modules) [ℱ.IsQuasicoherent] (p : ℕ) (hp : cohomologyBound U ≤ p) :
-    IsZero (((SheafOfModules.toSheaf X.ringCatSheaf).obj ℱ).H' p (⊤ : Opens X)) := sorry
 
 end AlgebraicGeometry.Scheme.AffineOpenCover

@@ -20,5 +20,3 @@ import StacksCheckRecall
 @[stacks 0627 "textbook degreewise coordinates for a mapping cone"]
 #check @HomologicalComplex.homotopyCofiber.Textbook.xIso
 
-@[stacks 0627 "Equation 15.28.6.1"]
-#check @HomologicalComplex.homotopyCofiber.Textbook.d_eq_ofComponents

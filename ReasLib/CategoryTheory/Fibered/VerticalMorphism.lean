@@ -36,24 +36,7 @@ def verticalMorphisms (p : E ⥤ B) : MorphismProperty E :=
 
 namespace verticalMorphisms
 
-/-- A morphism is vertical exactly when its image is an identity transport between equal base
-objects.  This is the equality-based interface to the endpoint-aware `IsHomLift` owner. -/
-theorem iff_map_eqToHom (p : E ⥤ B) {X Y : E} (f : X ⟶ Y) :
-    p.verticalMorphisms f ↔
-      ∃ h : p.obj X = p.obj Y, p.map f = eqToHom h := sorry
-
-/-- Vertical morphisms contain identities and are closed under composition. -/
-instance isMultiplicative (p : E ⥤ B) :
-    (p.verticalMorphisms).IsMultiplicative := sorry
-
 variable {E' : Type uE'} [Category.{vE'} E']
-
-/-- A functor commuting strictly with projections to the same base sends vertical morphisms to
-vertical morphisms. -/
-theorem map_of_comp_eq {p : E ⥤ B} {q : E' ⥤ B}
-    (F : E ⥤ E') (w : F ⋙ q = p) {X Y : E} {f : X ⟶ Y}
-    (hf : p.verticalMorphisms f) :
-    q.verticalMorphisms (F.map f) := sorry
 
 end verticalMorphisms
 

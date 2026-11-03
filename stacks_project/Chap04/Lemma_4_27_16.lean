@@ -30,10 +30,6 @@ canonical `Localization.strictUniversalPropertyFixedTargetQ`. -/
 /- Lemma 4.27.16 (1): for a right multiplicative system `W`, the canonical functor `W.Q` sends
 `f : X ⟶ Y` to the morphism represented by the right fraction with denominator `𝟙 X` and
 numerator `f`. -/
-@[stacks 04VK "canonical functor with its right-fraction formula"]
-#check ((fun {X Y : C} (f : X ⟶ Y) => RightFraction.mapQ_ofHom (W := W) f) :
-  ∀ {X Y : C} (f : X ⟶ Y),
-    (RightFraction.ofHom W f).mapQ = W.Q.map f)
 
 /- Lemma 4.27.16 (2): the canonical localization functor sends every morphism in `W` to an
 isomorphism. -/

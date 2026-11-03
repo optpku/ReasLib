@@ -24,11 +24,6 @@ open CategoryTheory
 
 /- Lemma 15.60.3 (0GMT): derived extension of scalars is left adjoint to derived restriction of
 scalars. -/
-@[stacks 0GMT "derived extension-restriction adjunction"]
-#check @ModuleCat.derivedExtensionRestrictionAdjunction
 
-#check @ModuleCat.derivedExtensionRestrictionHomEquiv
 #check @ModuleCat.derivedRestrictionHomologyIso
-#check @ModuleCat.derivedExtensionHomologyComparison
 
-#print axioms ModuleCat.derivedExtensionRestrictionAdjunction

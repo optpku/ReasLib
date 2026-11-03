@@ -27,8 +27,4 @@ namespace IsRegularRing
 
 variable {R : Type u} [CommRing R]
 
-/-- A regular ring satisfies Serre's condition `(R_k)` for every `k`. -/
-@[stacks 00OD "regular rings satisfy Serre's condition (R_k)"]
-theorem serreConditionR (k : ℕ) [IsRegularRing R] : SerreConditionR R k := sorry
-
 end IsRegularRing

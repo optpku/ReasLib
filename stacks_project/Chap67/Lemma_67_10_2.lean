@@ -16,7 +16,4 @@ open CategoryTheory AlgebraicGeometry Limits
 universe u
 
 /- Lemma 67.10.2 -/
-@[stacks 042M] #check (AlgebraicGeometry.AlgebraicSpace.mono_tfae :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    List.TFAE [∀ (T : (Over S)ᵒᵖ), Function.Injective (f.app T), Mono f,
-      IsIso (pullback.diagonal f)])
+

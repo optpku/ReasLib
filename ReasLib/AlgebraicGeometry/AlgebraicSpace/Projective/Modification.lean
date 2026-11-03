@@ -29,15 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A modification of the spectrum of a complete Noetherian local domain of
-Krull dimension two is represented by an H-projective scheme over the base. -/
-@[stacks 0AGN]
-theorem isScheme_hProjective_of_isModification
-    (A : Type u) [CommRing A] [IsNoetherianRing A] [IsDomain A]
-    [IsCompleteLocalRing A] (hdim : ringKrullDim A = 2)
-    {X : AlgebraicSpace (Spec (.of A))} [IsIntegral X] [IsIntegral (specSpace A)]
-    (f : X ⟶ specSpace A) [IsModification f] :
-    ∃ (T : Over (Spec (.of A))), Nonempty (X ≅ ofOver T) ∧ HProjective T.hom :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

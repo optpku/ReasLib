@@ -17,13 +17,4 @@ universe u
 
 namespace IsJacobsonRing
 
-/-- There exists a Jacobson, universally catenary domain with maximal ideals whose
-localizations have Krull dimensions one and two, respectively. -/
-theorem exists_universallyCatenaryDomain_maximals_ringKrullDim_one_two :
-    ∃ (B : Type u) (_ : CommRing B) (_ : IsDomain B) (_ : IsJacobsonRing B)
-      (_ : UniversallyCatenaryRing.{u, u} B) (m1 m2 : Ideal B)
-      (_ : m1.IsMaximal) (_ : m2.IsMaximal),
-      ringKrullDim (Localization.AtPrime m1) = 1 ∧
-        ringKrullDim (Localization.AtPrime m2) = 2 := sorry
-
 end IsJacobsonRing

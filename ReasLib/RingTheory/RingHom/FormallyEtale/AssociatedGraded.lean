@@ -29,28 +29,4 @@ namespace RingHom.FormallyEtale
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S]
 
-/-- Lemma 10.150.6, degreewise form: a formally etale map whose reduction
-modulo `J` is surjective induces a bijection on the degree-`n` associated
-graded pieces. -/
-@[stacks 0H1D "formally etale associated graded degree maps"]
-theorem associatedGradedGrade_bijective
-    (f : R →+* S) (J : Ideal S)
-    (h_etale : f.FormallyEtale)
-    (h_surj : Function.Surjective ((Ideal.Quotient.mk J).comp f))
-    (n : ℕ) :
-    Function.Bijective
-      (Ideal.AssociatedGraded.mapGrade (Ideal.comap f J) J f le_rfl n) := sorry
-
-/-- Lemma 10.150.6: a formally etale map whose reduction modulo `J` is
-surjective induces a bijection on the associated graded rings. -/
-@[stacks 0H1D "formally etale associated graded ring maps"]
-theorem associatedGradedMap_bijective
-    (f : R →+* S) (J : Ideal S)
-    (h_etale : f.FormallyEtale)
-    (h_surj : Function.Surjective ((Ideal.Quotient.mk J).comp f)) :
-    Function.Bijective
-      ((Ideal.AssociatedGraded.map f le_rfl) :
-        Ideal.AssociatedGraded.ring (Ideal.comap f J) →+*
-          Ideal.AssociatedGraded.ring J) := sorry
-
 end RingHom.FormallyEtale

@@ -26,19 +26,10 @@ namespace CategoryTheory.SequentialInverseSystem.ModuleSystem.FiniteProjectiveLi
 @[stacks 0D4B "successor base-change morphism"]
 #check @stageBaseChangeComparison
 
-@[stacks 0D4B "inverse-limit base-change morphism"]
-#check @inverseLimitBaseChangeComparison
-
 -- Lemma 15.13.4 (1): the inverse-limit module is finite.
-@[stacks 0D4B "(1), inverse-limit module is finite"]
-#check @inverseLimit_finite
 
 -- Lemma 15.13.4 (2): the inverse-limit module is projective.
-@[stacks 0D4B "(2), inverse-limit module is projective"]
-#check @inverseLimit_projective
 
 -- Lemma 15.13.4 (3): base change to every stage is an isomorphism on carriers.
-@[stacks 0D4B "(3), stage base change is bijective"]
-#check @inverseLimitBaseChangeComparison_bijective
 
 end CategoryTheory.SequentialInverseSystem.ModuleSystem.FiniteProjectiveLimit

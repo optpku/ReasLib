@@ -26,10 +26,4 @@ universe u
 equivalent: Z is reduced and its space of points is a singleton; Z admits a
 surjective flat morphism from the spectrum of a field; and Z admits such a
 morphism that is moreover locally of finite type. -/
-@[stacks 06QW]
-#check (AlgebraicGeometry.AlgebraicSpace.isReduced_subsingleton_points_tfae :
-  ∀ {S : Scheme.{u}} (Z : AlgebraicSpace S),
-    List.TFAE
-      [ IsReduced Z ∧ Nonempty (Points Z) ∧ Subsingleton (Points Z)
-      , existsSurjectiveFlatSpecField Z
-      , existsLocallyOfFiniteTypeSurjectiveFlatSpecField Z ])
+

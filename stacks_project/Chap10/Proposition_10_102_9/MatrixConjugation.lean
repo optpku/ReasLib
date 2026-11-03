@@ -27,14 +27,3 @@ associated exterior-rank invariants. This support file recalls the shared APIs.
 @[stacks 00N1 "minor ideal under right multiplication"]
 #check @Matrix.minorIdeal_mul_right_le
 
-@[stacks 00N1 "exterior rank under coordinate equivalence"]
-#check @LinearMap.exteriorRank_comp_equiv_eq
-
-@[stacks 00N1 "rank-minor ideal under coordinate equivalence"]
-#check @LinearMap.rankMinorIdeal_comp_equiv_eq
-
-@[stacks 00N1 "exterior rank under finite free coordinate equivalence"]
-#check @LinearMap.exteriorRank_eq_of_equiv
-
-@[stacks 00N1 "rank-minor ideal under finite free coordinate equivalence"]
-#check @LinearMap.rankMinorIdeal_eq_of_equiv

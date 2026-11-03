@@ -27,15 +27,3 @@ open scoped Bicategory
 
 universe u
 
-#check (AlgebraicGeometry.Groupoids.Hom.FormallySmoothOnObjects :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}, (X ⟶ Y) → Prop)
-
-#check (AlgebraicGeometry.Groupoids.Hom.FormallySmoothOnObjects.restrictionSquare_commSq :
-  ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S} (p : X ⟶ Y)
-    {U U' : Over S} (i : U ⟶ U')
-    {x' : GroupoidsOver.slice U' ⟶ X} {y' : GroupoidsOver.slice U' ⟶ Y}
-    {x : GroupoidsOver.slice U ⟶ X} (β : slice.pullback i x' ≅ x)
-    (γ : x ≫ p ≅ slice.pullback i y') (γ' : x' ≫ p ≅ y'),
-    AlgebraicGeometry.Groupoids.Hom.FormallySmoothOnObjects.restrictionSquare p i β γ γ' ↔
-      CommSq (AlgebraicGeometry.Groupoids.Hom.FormallySmoothOnObjects.restrictHom p i γ')
-        (β.hom ▷ p) (𝟙 (slice.pullback i y')) γ.hom)

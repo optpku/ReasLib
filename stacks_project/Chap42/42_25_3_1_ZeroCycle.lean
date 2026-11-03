@@ -18,8 +18,4 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable (Y : Scheme.{u}) [IsLocallyNoetherian Y]
 
-#check (zeroCycle :
-  ∀ (d : Y → ℤ) (ℒ : Y.Modules) [Invertible ℒ],
-    ℒ.sections → ℤ → AlgebraicCycle Y ℤ)
-
 end AlgebraicGeometry.Scheme.Modules

@@ -16,7 +16,6 @@ import Mathlib.Tactic.CrossRefAttribute
 -- Infer the existing canonical tensor model for this commutative presentation.
 -- Local instance justification (defeq pin): the imported ModuleDerived and localized ModuleCat aliases use the standard homotopy localization; this fallback is definitionally the same quotient as the named moduleCat_hasDerivedCategory and does not choose another derived model.
 attribute [local instance] HasDerivedCategory.standard
-  SheafOfModules.RingedSite.moduleCategoryHasMapBifunctor
 
 /-!
 # Tor-amplitude and the opens ringed site
@@ -35,15 +34,5 @@ universe u
 namespace AlgebraicGeometry.RingedSpace
 
 variable {X : RingedSpace.{u}}
-variable [CategoryTheory.DerivedCategory.DerivedTensor.Right.Has (C := Modules X)]
-
-/-- Tor-amplitude on a ringed space agrees with the shared ringed-site predicate on its
-canonical opens ringed site. -/
-@[stacks 08CG "opens-ringed-site comparison"]
-theorem hasTorAmplitudeIn_iff_opensRingedSiteHasTorAmplitudeIn
-    (E : ModuleDerived X) (a b : ℤ) :
-    HasTorAmplitudeIn E a b ↔
-      RingedSite.Hom.ModuleDerived.HasTorAmplitudeIn
-        (O := X.sheaf) E a b := sorry
 
 end AlgebraicGeometry.RingedSpace

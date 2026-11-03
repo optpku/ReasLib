@@ -18,5 +18,4 @@ import StacksCheckRecall
 @[expose] public section
 
 /- Lemma 15.43.2 (07NW): depth is preserved by maximal-ideal completion. -/
-@[stacks 07NW]
-#check @AdicCompletion.moduleDepth_eq
+

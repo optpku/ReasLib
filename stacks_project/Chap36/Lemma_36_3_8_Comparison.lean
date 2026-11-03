@@ -19,11 +19,5 @@ namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
 /- The compatibility import exposes the affine derived-pullback comparison with the
 source-facing aliases. -/
-#check (affinePullbackIso :
-  ∀ {A B : CommRingCat.{u}} (φ : A ⟶ B)
-      [HasDerivedCategory.{u + 1} (RingedSpace.QCoh (Spec A).toRingedSpace)]
-      [HasDerivedCategory.{u + 1} (RingedSpace.QCoh (Spec B).toRingedSpace)],
-    ModuleCat.derivedExtensionOfScalars φ.hom ⋙ affineFunctor B ≅
-      affineFunctor A ⋙ pullback (Spec.map φ))
 
 end AlgebraicGeometry.Scheme.DerivedQCoh

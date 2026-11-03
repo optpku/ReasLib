@@ -21,9 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.AffineEtale
 
-/-- Pullback along a universal homeomorphism is an equivalence on affine étale sites. -/
-instance pullback_isEquivalence_of_universalHomeomorphism
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [UniversalHomeomorphism f] :
-    (pullback f).IsEquivalence := sorry
-
 end AlgebraicGeometry.Scheme.AffineEtale

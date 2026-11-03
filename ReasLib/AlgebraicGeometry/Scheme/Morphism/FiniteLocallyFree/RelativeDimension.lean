@@ -21,9 +21,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- A finite locally free morphism has relative dimension zero. -/
-instance instRelativeDimensionZeroOfIsFiniteLocallyFree
-    {X Y : Scheme.{u}} {f : X ⟶ Y} [IsFiniteLocallyFree f] :
-    Scheme.Hom.RelativeDimension f 0 := sorry
-
 end AlgebraicGeometry

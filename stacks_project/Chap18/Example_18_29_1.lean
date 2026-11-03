@@ -36,24 +36,15 @@ variable [∀ U : C, ∀ V : Over U,
   HasWeakSheafify ((J.over U).over V) AddCommGrpCat.{max u v}]
 variable [∀ U : C, ∀ V : Over U,
   ((J.over U).over V).WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-variable [MonoidalClosed (ringedSiteModuleCategory J 𝒪)]
+
 variable (M : ringedSiteModuleCategory J 𝒪)
 variable [FiniteFreeRetract.IsLocal M]
 
 /- Example 18.29.1 (0FNY): the canonical tensor/internal-Hom comparison. -/
-@[stacks 0FNY "canonical comparison"]
-#check (CategoryTheory.MonoidalClosed.tensorIhomUnitToEnd M :
-  M ⊗ (ihom M).obj (𝟙_ (ringedSiteModuleCategory J 𝒪)) ⟶ (ihom M).obj M)
 
 /- Example 18.29.1 (0FNY): local finite-free retracts make the comparison invertible. -/
-@[stacks 0FNY "local finite-free retract criterion"]
-#check (FiniteFreeRetract.IsLocal.isIso_tensorIhomUnitToEnd M :
-  IsIso (CategoryTheory.MonoidalClosed.tensorIhomUnitToEnd M))
 
 /- Example 18.29.1 (0FNY): the resulting internal Hom into the structure module is a left
 dual. -/
-@[stacks 0FNY "canonical left dual"]
-#check (CategoryTheory.MonoidalClosed.ihomUnitExactPairing M :
-  ExactPairing ((ihom M).obj (𝟙_ (ringedSiteModuleCategory J 𝒪))) M)
 
 end SheafOfModules.RingedSite

@@ -27,12 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A decent algebraic space locally of finite type over a locally Noetherian
-universally catenary scheme is catenary. -/
-instance instIsCatenary_of_locallyOfFiniteType {S : Scheme.{u}}
-    (X : AlgebraicSpace S) [AlgebraicGeometry.UniversallyCatenary S]
-    [LocallyOfFiniteType (SchemeRealization.toBase X)] [IsDecent X] :
-    IsCatenary X :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

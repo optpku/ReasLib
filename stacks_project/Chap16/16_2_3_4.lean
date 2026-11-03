@@ -18,5 +18,5 @@ relation condition as elementary standardness. -/
 
 #check @Fin.natAdd_castLEEmb
 #check @Algebra.Presentation.leadingRelationIdeal
-#check @Algebra.Presentation.tailRelationCondition_iff_sigma
+
 #check @Algebra.Presentation.IsStrictlyStandard

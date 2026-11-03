@@ -29,38 +29,6 @@ universe u
 
 variable (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
 
-/-- The explicit comparison for the canonical descent datum on `M ⊗[R] A`.
-It sends `(m ⊗ₜ a) ⊗ₜ a'` to `a ⊗ₜ (m ⊗ₜ a')`. -/
-noncomputable def canonicalEquiv (M : ModuleCat.{u} R) :
-    (M ⊗[R] A) ⊗[R] A ≃ₗ[A ⊗[R] A] A ⊗[R] (M ⊗[R] A) :=
-  let e : (M ⊗[R] A) ⊗[R] A ≃ₗ[R] A ⊗[R] (M ⊗[R] A) :=
-    TensorProduct.assoc R M A A ≪≫ₗ TensorProduct.leftComm R M A A
-  { toFun := e
-    invFun := e.symm
-    left_inv := e.left_inv
-    right_inv := e.right_inv
-    map_add' := e.map_add
-    map_smul' := by
-      intro s x
-      change e (s • x) = s • e x
-      induction s using TensorProduct.induction_on with
-      | zero => simp
-      | add s t hs ht => simp only [add_smul, map_add, hs, ht]
-      | tmul a b =>
-        induction x using TensorProduct.induction_on with
-        | zero => simp
-        | add x y hx hy => simp only [smul_add, map_add, hx, hy]
-        | tmul x c =>
-          induction x using TensorProduct.induction_on with
-          | zero => simp
-          | add x y hx hy => simp only [TensorProduct.add_tmul, smul_add, map_add, hx, hy]
-          | tmul m d => rfl }
-
-/-- The canonical descent comparison has the expected value on pure tensors. -/
-theorem canonicalEquiv_tmul (M : ModuleCat.{u} R) (m : M) (a a' : A) :
-    canonicalEquiv R A M ((m ⊗ₜ[R] a) ⊗ₜ[R] a') =
-      a ⊗ₜ[R] (m ⊗ₜ[R] a') := rfl
-
 /-- Commuting the tensor factors identifies the right-oriented scalar extension
 `M ⊗[R] A` with `ModuleCat.extendScalars (algebraMap R A) M`. -/
 noncomputable def canonicalModuleIso (M : ModuleCat.{u} R) :
@@ -100,30 +68,5 @@ noncomputable def canonicalModuleIso (M : ModuleCat.{u} R) :
 theorem canonicalModuleIso_hom_tmul (M : ModuleCat.{u} R) (m : M) (a : A) :
     (canonicalModuleIso R A M).hom (m ⊗ₜ[R] a) =
       a ⊗ₜ[R, algebraMap R A] m := rfl
-
-/-- The canonical descent datum on the scalar extension `M ⊗[R] A`. -/
-noncomputable def canonical (M : ModuleCat.{u} R) :
-    Module.DescentDatum R A (M ⊗[R] A) :=
-  Module.DescentDatum.ofEquiv (canonicalEquiv R A M) (by
-    apply LinearMap.ext
-    intro x
-    change extend12 (canonicalEquiv R A M) (extend01 (canonicalEquiv R A M) x) =
-      extend02 (canonicalEquiv R A M) x
-    induction x using TensorProduct.induction_on with
-    | zero => simp
-    | add x y hx hy => simp only [map_add, hx, hy]
-    | tmul x c =>
-      induction x using TensorProduct.induction_on with
-      | zero => simp
-      | add x y hx hy => simp only [TensorProduct.add_tmul, map_add, hx, hy]
-      | tmul x b =>
-        induction x using TensorProduct.induction_on with
-        | zero => simp
-        | add x y hx hy => simp only [TensorProduct.add_tmul, map_add, hx, hy]
-        | tmul m a => rfl)
-
-/-- The equivalence stored in the canonical descent datum is `canonicalEquiv`. -/
-theorem canonical_equiv (M : ModuleCat.{u} R) :
-    (canonical R A M).equiv = canonicalEquiv R A M := rfl
 
 end Module.DescentDatum

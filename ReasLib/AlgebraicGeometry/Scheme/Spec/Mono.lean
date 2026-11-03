@@ -26,10 +26,4 @@ universe u
 
 namespace AlgebraicGeometry.Spec
 
-/-- The contravariant affine-spectrum map sends an epimorphism of commutative rings to a
-monomorphism of schemes. -/
-@[stacks 01L9 "epi-to-mono variance for affine spectra"]
-theorem map_mono_of_epi {R S : CommRingCat.{u}} (f : R ⟶ S) [Epi f] :
-    Mono (Spec.map f) := sorry
-
 end AlgebraicGeometry.Spec

@@ -55,20 +55,4 @@ noncomputable def isLimitBaseChangeOverCone {C : Type u} [Category C]
   letI : IsConnected (Over i₀) := IsCofiltered.isConnected (Over i₀)
   exact isLimitOfPreserves (Over.pullback t ⋙ Over.forget _) (Over.isLimitConePost i₀ hc)
 
-/-- If the base change of a quasi-compact scheme to the limit of a directed
-inverse system with affine transition maps is empty, then its base changes are
-empty at every stage beyond some threshold. -/
-theorem exists_eventually_isEmpty_baseChangeOverDiagram
-    {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    (D : OrderDual I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ j, CompactSpace (D.obj j)]
-    [∀ {j k : OrderDual I} (f : j ⟶ k), IsAffineHom (D.map f)]
-    (i : I) [QuasiSeparatedSpace (D.obj i)] {T : Scheme.{u}}
-    (t : T ⟶ D.obj i) [CompactSpace T]
-    (hempty : IsEmpty (baseChangeOverCone D c i t).pt) :
-    ∃ (i₀ : I) (hii₀ : i ≤ i₀), ∀ ⦃i' : I⦄, (hi₀i' : i₀ ≤ i') →
-      IsEmpty ((baseChangeOverDiagram D i t).obj
-        (Over.mk (homOfLE ((le_trans hii₀ hi₀i' : i ≤ i') :
-          OrderDual.toDual i' ≤ OrderDual.toDual i)))) := sorry
-
 end AlgebraicGeometry.Scheme

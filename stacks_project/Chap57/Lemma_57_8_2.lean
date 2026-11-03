@@ -24,14 +24,5 @@ namespace AlgebraicGeometry.Scheme.FourierMukai
 
 /- Lemma 57.8.2: the Fourier--Mukai transform preserves quasicoherent cohomology when the
 first structural morphism is quasi-compact and quasi-separated and the kernel is quasicoherent. -/
-@[stacks 0FYR] #check
-  (AlgebraicGeometry.Scheme.FourierMukai.mapsTo :
-    ∀ {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-      [QuasiCompact f] [QuasiSeparated f]
-      (K : RingedSpace.ModuleDerived (Limits.pullback f g).toRingedSpace)
-      (hK : Scheme.ModuleDerived.quasicoherentProperty (Limits.pullback f g) K),
-      Scheme.ModuleDerived.quasicoherentProperty X ≤
-        (Scheme.ModuleDerived.quasicoherentProperty Y).inverseImage
-          (AlgebraicGeometry.Scheme.FourierMukai.functor f g K))
 
 end AlgebraicGeometry.Scheme.FourierMukai

@@ -40,37 +40,6 @@ abbrev IdealPowerTower (I : Ideal A) :=
 
 namespace IdealPowerTower
 
-/-- An explicit derived extension model from `A` to the `n`th positive ideal-power quotient. -/
-@[stacks 09AV "derived extension to an ideal-power quotient",
-  stacks 09AW "derived extension to an ideal-power quotient",
-  stacks 09AU "derived extension to an ideal-power quotient"]
-abbrev Extension (I : Ideal A) (n : ℕ) :=
-  DerivedExtension ((CommRingCat.IdealPower.Positive.cone I).stageMap n).hom
-
-/-- Explicit derived extension models along all stages and transitions of the positive
-ideal-power quotient system. -/
-@[stacks 0CQF "explicit derived extension model for an ideal-power tower"]
-abbrev ExtensionModel (I : Ideal A) :=
-  DerivedExtension.ConeModel (CommRingCat.IdealPower.Positive.cone I)
-
-/-- Restrict every stage of an ideal-power derived tower along `A ⟶ A ⧸ I ^ (n + 1)`. -/
-@[stacks 0CQF "ideal-power derived tower over the base ring"]
-noncomputable abbrev toBase {I : Ideal A} (T : IdealPowerTower I) :
-    SequentialInverseSystem (DerivedCategory (ModuleCat.{u, u} A)) :=
-  T.restrict (CommRingCat.IdealPower.Positive.cone I)
-
-/-- Evaluation of the fixed-base ideal-power tower at stage `n`. -/
-@[simp]
-theorem toBase_obj {I : Ideal A} (T : IdealPowerTower I) (n : ℕ) :
-    T.toBase.obj (Opposite.op n) =
-      (derivedRestrictionOfScalars (Ideal.Quotient.mk (I ^ (n + 1)))).obj (T.obj n) := sorry
-
-/-- The transition of the fixed-base ideal-power tower is the canonical restricted transition. -/
-@[simp]
-theorem toBase_stepMap {I : Ideal A} (T : IdealPowerTower I) (n : ℕ) :
-    T.toBase.stepMap n =
-      T.restrictStep (CommRingCat.IdealPower.Positive.cone I) n := sorry
-
 end IdealPowerTower
 
 end CategoryTheory.ModuleCat

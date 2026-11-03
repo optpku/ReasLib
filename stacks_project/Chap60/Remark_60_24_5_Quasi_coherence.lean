@@ -26,18 +26,6 @@ noncomputable section
 
 universe u
 
-/-- The source crystalline ringed site of a Remark 60.24.1 square. -/
-abbrev HigherDirectImageContext.sourceSite (c : HigherDirectImageContext.{u}) :=
-  RingedSite.ofRingSheaf
-    (smallCrystallineTopology c.p c.S.scheme c.S.ideal c.S.dividedPowers
-      c.S.compatible c.s c.Xsch c.x₀ c.pX) c.𝒪X
-
-/-- The target crystalline ringed site of a Remark 60.24.1 square. -/
-abbrev HigherDirectImageContext.targetSite (c : HigherDirectImageContext.{u}) :=
-  RingedSite.ofRingSheaf
-    (smallCrystallineTopology c.p c.S'.scheme c.S'.ideal c.S'.dividedPowers
-      c.S'.compatible c.s' c.X'sch c.x'₀ c.pX') c.𝒪Y
-
 /- Remark 60.24.5 (Quasi-coherence): in the situation of Remark 60.24.1, assume
 that `S ⟶ S'` and `X ⟶ S₀` are quasi-compact and quasi-separated. Then for a
 crystal `F` in quasi-coherent `𝒪_{X/S}`-modules the sheaves `R^i f_cris,* F` are
@@ -53,19 +41,5 @@ Remark 60.9.6. Lemma 60.9.5 and Mayer–Vietoris (Remark 60.24.2) reduce further
 affine `X` and `S` as in Situation 60.5.1, where Propositions 60.17.4 and 60.21.3
 identify crystalline cohomology with `M ⊗_D Ω_D^*`, which is compatible with
 principal localization on `S` because localization of modules is exact. -/
-@[stacks 07MP] #check (crystallineHigherDirectImage_isLocallyQuasiCoherent :
-  ∀ {p : ℕ} [Fact p.Prime] (B B' : Base.{u} p)
-    (g : DividedPowerScheme.Hom B.dividedPowerScheme B'.dividedPowerScheme)
-    (hbase : g.base ≫ B'.toSpec = B.toSpec)
-    (f : B.source ⟶ B'.source)
-    (hf : f ≫ B'.sourceToClosed = B.sourceToClosed ≫ g.zeroFiberMap)
-    [QuasiCompact g.base] [QuasiSeparated g.base]
-    [QuasiCompact B.sourceToClosed] [QuasiSeparated B.sourceToClosed]
-    (F : RingedSite.ModuleCat.{u + 1} B.ringedSite)
-    [IsCrystalInQuasiCoherentModules F] (i : ℕ),
-    ∀ A' : B'.ringedSite,
-      ((Evaluation.moduleRestriction B' A').obj
-        (RingedSite.ToposHom.higherDirectImageModule.{u + 1, u, u + 1, u, u + 1}
-          (Ringed.morphism B B' g hbase f hf) F i)).IsQuasicoherent)
 
 end

@@ -21,11 +21,5 @@ variable {A : Type u} {B : Type v} [CommRing A] [CommRing B]
 variable [IsNoetherianRing A]
 variable (f : A →+* B) (hfinite : f.FiniteType)
 
-@[stacks 09QE]
-#check (RingHom.isLocalCompleteIntersection_iff_completedLocalMap f hfinite :
-  f.IsLocalCompleteIntersection ↔
-    ∀ q : PrimeSpectrum B, (f.completedLocalMap q).IsLocalCompleteIntersection)
-
 end
 
-#check @RingHom.completedLocalMap

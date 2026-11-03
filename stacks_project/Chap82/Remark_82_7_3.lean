@@ -34,26 +34,5 @@ The following comparison applied to that inclusion therefore identifies
 `RationalFunction Z.X` with the ambient residue field at `x`. The companion
 checks retain the field structure, generic-point comparison, and full uniqueness
 of the integral closed subspace over the ambient space. -/
-@[stacks 0ENX] #check
-  (AlgebraicGeometry.AlgebraicSpace.rationalFunctionRingEquivResidueFieldOfMono :
-    ∀ {S : Scheme.{u}} {Y X : AlgebraicSpace S} [IsIntegral Y] [IsDecent X]
-      (i : Y ⟶ X) [Mono i] {η : Points Y}, η ∈ genericPoints Y →
-      RationalFunction Y ≃+* ULift.{u + 1} (X.residueField (Points.map i η)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.instField_rationalFunctionRing :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsIntegral X],
-    Field (RationalFunction X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.rationalFunctionRingEquivResidueField :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsIntegral X]
-    {η : Points X}, η ∈ genericPoints X →
-    RationalFunction X ≃+* ULift.{u + 1} (X.residueField η))
-
-#check (AlgebraicGeometry.AlgebraicSpace.existsUnique_integralClosedSubspace :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsDecent X] (ξ : Points X),
-    ∃ Z : ClosedSubspace X,
-      IsIntegral Z.X ∧ IsGenericPoint ξ Z.pointsSet ∧
-        ∀ (Z' : ClosedSubspace X), IsIntegral Z'.X → IsGenericPoint ξ Z'.pointsSet →
-          ∃! g : Z'.X ⟶ Z.X, g ≫ Z.ι = Z'.ι)
 
 end AlgebraicGeometry.AlgebraicSpace

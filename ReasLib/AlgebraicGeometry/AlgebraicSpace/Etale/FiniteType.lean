@@ -21,9 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- An étale morphism of algebraic spaces is locally of finite type. -/
-instance locallyOfFiniteType_of_etale {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [Etale f] : LocallyOfFiniteType f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

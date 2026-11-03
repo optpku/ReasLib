@@ -22,13 +22,7 @@ variable (p : S ⥤ C)
 /- Lemma 4.36.3: a split fibred category has a pullback choice whose reindexing functors preserve
 composition on the nose.  In the explicit cleavage model, that equality forgets the chosen
 cartesian arrows, so the reusable formal iff is stated with `Cleavage.IsSplit` instead. -/
-@[stacks 02XX]
-#check (Functor.IsFibered.Split.iff_existsCleavageIsSplit p :
-  Functor.IsFibered.Split p ↔ ∃ χ : p.Cleavage, χ.IsSplit)
 
 /- The strict pullback-functor equality is the reusable consequence of a split cleavage. -/
-@[stacks 02XX "strictly compositional pullback-functor consequence"]
-#check (Functor.IsFibered.Split.existsCleavageReindexComp (p := p) :
-  Functor.IsFibered.Split p → ∃ χ : p.Cleavage, χ.IsStrictlyCompositional)
 
 end CategoryTheory

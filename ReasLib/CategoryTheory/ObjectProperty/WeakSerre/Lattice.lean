@@ -26,9 +26,4 @@ namespace CategoryTheory.ObjectProperty.IsWeakSerreClass
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
-/-- An arbitrary intersection of weak Serre object properties is a weak Serre object property. -/
-instance iInf {ι : Type w} (P : ι → ObjectProperty A)
-    [∀ i, IsWeakSerreClass (P i)] :
-    IsWeakSerreClass (iInf P) := sorry
-
 end CategoryTheory.ObjectProperty.IsWeakSerreClass

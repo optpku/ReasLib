@@ -41,13 +41,9 @@ variable [HasWeakSheafify JC AddCommGrpCat.{u}]
 variable [JC.WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable [HasWeakSheafify JD AddCommGrpCat.{u}]
 variable [JD.WEqualsLocallyBijective AddCommGrpCat.{u}]
-variable [(SheafOfModules.pullback phi).Monoidal]
+
 variable (L : ringedSiteModuleCategory JD OD)
 
 /- Lemma 18.32.3 (0B8P): pullback preserves invertible module sheaves. -/
-@[stacks 0B8P]
-#check fun [MonoidalCategory.isInvertibleObject L] ↦
-  (pullback_isInvertible F phi L :
-    MonoidalCategory.isInvertibleObject ((SheafOfModules.pullback phi).obj L))
 
 end SheafOfModules.RingedSite

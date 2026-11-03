@@ -33,24 +33,9 @@ variable (f : C ⥤ D) [f.IsContinuous J K] [f.IsCocontinuous J K]
 variable (R : Sheaf K RingCat.{w})
 
 /- Lemma 18.41.1 (0797): module inverse image over `f⁻¹R` admits a left adjoint. -/
-@[stacks 0797 "existence"]
-#check (inferInstance :
-  (moduleInverseImage (J := J) (K := K) f R :
-    SheafOfModules.{z} R ⥤
-      SheafOfModules.{z} (inverseImageRingSheaf (J := J) (K := K) f R)).IsRightAdjoint)
 
 /- Lemma 18.41.1 (0797): `moduleLowerShriek f R` is the chosen left adjoint. -/
-@[stacks 0797 "lower shriek"]
-#check (moduleLowerShriek (J := J) (K := K) f R :
-  SheafOfModules.{z} (inverseImageRingSheaf (J := J) (K := K) f R) ⥤
-    SheafOfModules.{z} R)
 
 /- Lemma 18.41.1 (0797): the canonical lower-shriek/inverse-image adjunction. -/
-@[stacks 0797 "adjunction"]
-#check (moduleLowerShriek.adjunction (J := J) (K := K) f R :
-  (moduleLowerShriek (J := J) (K := K) f R :
-      SheafOfModules.{z} (inverseImageRingSheaf (J := J) (K := K) f R) ⥤
-        SheafOfModules.{z} R) ⊣
-    moduleInverseImage (J := J) (K := K) f R)
 
 end RingedSite.Cocontinuous

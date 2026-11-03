@@ -30,8 +30,6 @@ left Kan extensions commutes with the inverse-image construction. -/
 adjoint and commutes with coefficient postcomposition. -/
 @[stacks 00YT "(2)"] #check @CategoryTheory.Functor.sheafAdjunctionContinuous
 
-@[stacks 00YT "(2)"] #check @CategoryTheory.Functor.sheafPushforwardContinuous.compSheafCompose
-
 /- Lemma 7.44.2 (00YT) (3): the constructed and abstract inverse-image
 functors commute with coefficient postcomposition under the canonical
 Kan-extension and sheafification hypotheses. -/

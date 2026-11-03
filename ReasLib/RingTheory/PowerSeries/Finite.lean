@@ -25,9 +25,4 @@ open scoped PowerSeries
 
 namespace Module.Finite
 
-/-- A finite coefficient algebra induces a finite algebra of one-variable
-formal power series. -/
-theorem powerSeries {R : Type u} {S : Type v} [CommSemiring R] [CommSemiring S]
-    [Algebra R S] [Module.Finite R S] : Module.Finite R⟦X⟧ S⟦X⟧ := sorry
-
 end Module.Finite

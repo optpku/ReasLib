@@ -95,21 +95,6 @@ noncomputable def map {M N : ModuleCat.{v} R} (f : M ⟶ N) :
     M.exteriorAlgebra ⟶ N.exteriorAlgebra :=
   ModuleCat.ofHom (algMap f).hom.toLinearMap
 
-/-- The exterior-algebra morphism induced by `f` sends a degree-one generator to the generator
-of its image. -/
-@[simp]
-theorem map_ι {M N : ModuleCat.{v} R} (f : M ⟶ N) (x : M) :
-    map f (ι M x) = ι N (f x) := sorry
-
-/-- Exterior algebras carry identity morphisms to identity morphisms. -/
-@[simp]
-theorem map_id (M : ModuleCat.{v} R) : map (𝟙 M) = 𝟙 M.exteriorAlgebra := sorry
-
-/-- Exterior algebras preserve composition of module morphisms. -/
-@[simp]
-theorem map_comp {M N P : ModuleCat.{v} R} (f : M ⟶ N) (g : N ⟶ P) :
-    map (f ≫ g) = map f ≫ map g := sorry
-
 /-- The module-valued exterior-algebra functor, obtained by forgetting the
 multiplicative structure of `AlgCat.exteriorAlgebra`. -/
 @[stacks 00DQ "module-valued exterior algebra functor"]

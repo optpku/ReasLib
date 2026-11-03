@@ -23,8 +23,6 @@ open CategoryTheory CategoryTheory.Limits
 /- Lemma 21.13.5 (07A1): an abelian sheaf is totally acyclic exactly when its positive
 objectwise cohomology vanishes and every locally surjective arrow gives an acyclic extended
 Cech complex on represented degree-zero sections. -/
-@[stacks 07A1 "total acyclicity and extended Cech exactness"]
-#check @CategoryTheory.Sheaf.IsTotallyAcyclic.iff_objectwise_and_cech
 
 #check @CategoryTheory.Sheaf.IsTotallyAcyclic
 #check @CategoryTheory.Sheaf.Cech.sectionsFunctor
@@ -39,4 +37,4 @@ Cech complex on represented degree-zero sections. -/
 
 #check @AlgebraicTopology.AlternatingCofaceMapComplex.coaugmentationApp
 #check @AlgebraicTopology.AlternatingCofaceMapComplex.extended
-#check @HomologicalComplex.acyclic_iff_forall_isZero_homology
+

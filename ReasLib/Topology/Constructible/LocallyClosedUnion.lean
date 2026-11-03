@@ -27,15 +27,3 @@ open Set TopologicalSpace Topology
 
 variable {X : Type u} [TopologicalSpace X]
 
-/-- A constructible subset is a union of locally closed subsets. -/
-theorem Topology.IsConstructible.isUnionOfLocallyClosed {T : Set X}
-    (hT : IsConstructible T) : IsUnionOfLocallyClosed T := sorry
-
-/-- A locally constructible subset is locally a union of locally closed
-subsets. -/
-theorem Topology.IsLocallyConstructible.isLocallyUnionOfLocallyClosed {T : Set X}
-    (hT : IsLocallyConstructible T) : IsLocallyUnionOfLocallyClosed T := sorry
-
-/-- A constructible subset is locally a union of locally closed subsets. -/
-theorem Topology.IsConstructible.isLocallyUnionOfLocallyClosed {T : Set X}
-    (hT : IsConstructible T) : IsLocallyUnionOfLocallyClosed T := sorry

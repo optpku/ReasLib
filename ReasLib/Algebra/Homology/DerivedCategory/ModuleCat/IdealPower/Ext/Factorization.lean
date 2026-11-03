@@ -169,48 +169,4 @@ theorem eventuallyFactors_zero (I : Ideal A) (M N : ModuleCat.{v} A) :
   simpa using (show FactorsAt I M N 0 n n from
     ⟨Factorisation.degreeZero I M N (Nat.le_refl n)⟩)
 
-/-- For a finite source over a Noetherian ring, one cutoff works in degree `q + 1` for every
-target module. -/
-@[stacks 0G3L "uniform positive-degree adic Ext factorization"]
-theorem existsEventuallyFactors_succ
-    [IsNoetherianRing A] (I : Ideal A) (M : ModuleCat.{v} A) [Module.Finite A M] (q : ℕ) :
-    ∃ c : ℕ, ∀ N : ModuleCat.{v} A, EventuallyFactors I M N (q + 1) c := sorry
-
-/-- For a finite source over a Noetherian ring, one cutoff works in every fixed Ext degree and
-for every target module. -/
-@[stacks 0G3L "uniform all-degree adic Ext factorization"]
-theorem existsEventuallyFactors
-    [IsNoetherianRing A] (I : Ideal A) (M : ModuleCat.{v} A) [Module.Finite A M] (p : ℕ) :
-    ∃ c : ℕ, ∀ N : ModuleCat.{v} A, EventuallyFactors I M N p c := by
-  by_cases hp : p = 0
-  · subst p
-    exact ⟨0, fun N ↦ eventuallyFactors_zero I M N⟩
-  · obtain ⟨c, hc⟩ := existsEventuallyFactors_succ I M (p - 1)
-    have hp' : 1 ≤ p := Nat.one_le_iff_ne_zero.mpr hp
-    have hpeq : p - 1 + 1 = p := Nat.sub_add_cancel hp'
-    refine ⟨c, ?_⟩
-    intro N
-    simpa [hpeq] using hc N
-
-/-- Lemma 15.102.2 (0G3L): in positive degree, Ext restriction from a finite module over a
-Noetherian ring eventually factors through the shifted adic stage of the target. -/
-@[stacks 0G3L "Lemma 15.102.2"]
-theorem existsFactorisation_of_pos
-    [IsNoetherianRing A] (I : Ideal A) (M N : ModuleCat.{v} A) [Module.Finite A M]
-    (p : ℕ) (hp : 0 < p) :
-    ∃ c : ℕ, ∀ n ≥ c,
-      ∃ φ : Ext M N p →ₗ[A] Ext (stageObj I M n) (stageObj I N (n - c)) p,
-        ∀ x : Ext M N p,
-          subtypeExtPostcomp I (stageObj I M n) N (n - c) p (φ x) =
-            subtypeExtPrecomp I M N n p x := by
-  obtain ⟨c, hc⟩ := existsEventuallyFactors_succ I M (p - 1)
-  have hp' : 1 ≤ p := Nat.one_le_iff_ne_zero.mpr (Nat.ne_of_gt hp)
-  have hpeq : p - 1 + 1 = p := Nat.sub_add_cancel hp'
-  refine ⟨c, ?_⟩
-  intro n hn
-  have hF : FactorsAt I M N p n (n - c) := by
-    simpa [hpeq] using hc N n hn
-  rcases hF with ⟨D⟩
-  exact ⟨D.lift, fun x ↦ Factorisation.fac_apply D x⟩
-
 end CategoryTheory.DerivedCategory.IdealPower.ExtRestriction

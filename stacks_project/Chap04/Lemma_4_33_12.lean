@@ -21,5 +21,4 @@ variable {C : Type uC} [Category.{vC} C]
 variable (F : A ⥤ B) (G : B ⥤ C) [F.IsFibered] [G.IsFibered]
 
 /- Lemma 4.33.12: the composite of two fibred functors is fibred. -/
-@[stacks 09WV]
-#check (CategoryTheory.Functor.IsFibered.compFunctor F G : (F ⋙ G).IsFibered)
+

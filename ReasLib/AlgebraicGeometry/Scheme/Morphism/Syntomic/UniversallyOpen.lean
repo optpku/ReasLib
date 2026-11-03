@@ -28,9 +28,6 @@ variable {X S : Scheme.{u}} {f : X ⟶ S}
 
 namespace Syntomic
 
-/-- A syntomic morphism of schemes is universally open. -/
-theorem universallyOpen (hf : Syntomic f) : UniversallyOpen f := sorry
-
 end Syntomic
 
 end AlgebraicGeometry

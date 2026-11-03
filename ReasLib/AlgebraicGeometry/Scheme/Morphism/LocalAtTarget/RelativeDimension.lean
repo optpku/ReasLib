@@ -25,12 +25,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.Scheme.Hom.RelativeDimension
 
-/-- Having a fixed relative dimension is local on the target for the fpqc
-precoverage. -/
-instance isLocalAtTargetFpqc (d : ℕ) :
-    MorphismProperty.IsLocalAtTarget
-      ((fun _ _ f ↦ AlgebraicGeometry.Scheme.Hom.RelativeDimension f d) :
-        MorphismProperty AlgebraicGeometry.Scheme.{u})
-      AlgebraicGeometry.Scheme.fpqcPrecoverage := sorry
-
 end AlgebraicGeometry.Scheme.Hom.RelativeDimension

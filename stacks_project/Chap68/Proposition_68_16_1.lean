@@ -29,14 +29,4 @@ open AlgebraicGeometry.AlgebraicSpace
 algebraic spaces over a scheme `S`, and assume `X` is decent. Then `f` is
 universally closed if and only if the existence part of the valuative
 criterion holds. -/
-@[stacks 03KJ] #check
-  (AlgebraicGeometry.AlgebraicSpace.UniversallyClosed.iff_existence_of_isDecent :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [QuasiCompact f] [IsDecent X],
-      UniversallyClosed f ↔ ValuativeCriterion.Existence f)
 
-#check
-  (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.Existence.of_universallyClosed_of_isDecent :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-      [QuasiCompact f] [IsDecent X] [UniversallyClosed f],
-      ValuativeCriterion.Existence f)

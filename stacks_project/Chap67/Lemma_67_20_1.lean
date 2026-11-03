@@ -27,9 +27,4 @@ universe u
 morphism of algebraic spaces over `S`. Then `f` is affine in the sense of
 Section 67.3 if and only if for all affine schemes `Z` and morphisms `Z ⟶ Y`
 the scheme `X ×_Y Z` is affine. -/
-@[stacks 03WE] #check
-  (AlgebraicGeometry.AlgebraicSpace.isAffineHom_presheaf_iff_isAffineOnAffineSchemes :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y},
-      yoneda.relativelyRepresentable f →
-        ((over (@IsAffineHom : MorphismProperty Scheme.{u})).presheaf f ↔
-          AlgebraicGeometry.AlgebraicSpace.isAffineOnAffineSchemes f))
+

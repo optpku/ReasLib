@@ -33,14 +33,6 @@ variable [AddCommGroup M] [AddCommGroup N]
 variable [Module S M] [Module S N] [Module R M] [Module R N]
 variable [IsScalarTower R S M] [IsScalarTower R S N]
 
-/-- Lemma 10.133.11, tag 0G35: to prove that `D` has order at most `k + 1`, it is enough to
-check its order-`k` scalar commutators on any family generating `S` as an `R`-algebra. -/
-@[stacks 0G35]
-theorem of_generators (g : ι → S) (hgen : Algebra.adjoin R (Set.range g) = ⊤)
-    {D : M →ₗ[R] N} {k : ℕ}
-    (hD : ∀ i : ι, (D.scalarCommutator (g i)).IsDifferentialOperatorOfOrder S k) :
-    D.IsDifferentialOperatorOfOrder S (k + 1) := sorry
-
 end Generators
 
 end LinearMap.IsDifferentialOperatorOfOrder

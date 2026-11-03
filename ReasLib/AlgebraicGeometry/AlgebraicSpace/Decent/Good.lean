@@ -27,12 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Every point of an algebraic space quasi-separated and locally of finite type
-over a quasi-separated algebraic space is represented by a monomorphism from the
-spectrum of a field. -/
-theorem existsMono_fieldValuedPoint_of_good {S : Scheme.{u}} {B X : AlgebraicSpace S}
-    [IsQuasiSeparated B] (f : X ⟶ B) [QuasiSeparated f] [LocallyOfFiniteType f]
-    (x : Points X) : existsMonoFieldValuedPoint X x :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

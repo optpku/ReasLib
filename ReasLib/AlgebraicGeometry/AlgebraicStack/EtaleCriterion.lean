@@ -28,16 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- An étale stack in groupoids over a scheme, whose diagonal is representable
-by algebraic spaces and which admits a smooth surjective scheme atlas, is an
-algebraic stack for the fppf topology. -/
-theorem of_etale_smooth_surjective {S : Scheme.{u}} {X : GroupoidsOver S}
-    [IsStack.InGroupoids (Scheme.etaleTopology.over S) X.p]
-    (hΔ : relativelyRepresentableByAlgebraicSpaces
-      (FiberedCategoryOver.Groupoids.diagonal.{u + 1, u, u + 1} X))
-    {U : Over S} (u : GroupoidsOver.slice U ⟶ X)
-    [Groupoids.Hom.Smooth u] [Groupoids.Hom.Surjective u] :
-    AlgebraicStack X :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicStack

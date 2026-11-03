@@ -34,22 +34,6 @@ variable {D : Type uD} [Category.{vD} D]
 
 namespace postcompose
 
-/-- Postcomposition of both cospan legs is faithful, independently of the common-base functor. -/
-instance faithful (F : A ⥤ C) (G : B ⥤ C) (H : C ⥤ D) :
-    (postcompose F G H).Faithful := sorry
-
-/-- Postcomposition is full when the common-base functor is faithful. -/
-instance full (F : A ⥤ C) (G : B ⥤ C) (H : C ⥤ D) [H.Faithful] :
-    (postcompose F G H).Full := sorry
-
-/-- Postcomposition is essentially surjective when the common-base functor is fully faithful. -/
-instance essSurj (F : A ⥤ C) (G : B ⥤ C) (H : C ⥤ D) [H.Full] [H.Faithful] :
-    (postcompose F G H).EssSurj := sorry
-
-/-- Postcomposition is an equivalence when the common-base functor is fully faithful. -/
-instance isEquivalence (F : A ⥤ C) (G : B ⥤ C) (H : C ⥤ D) [H.Full] [H.Faithful] :
-    (postcompose F G H).IsEquivalence := sorry
-
 end postcompose
 
 end CategoryTheory.Limits.CategoricalPullback

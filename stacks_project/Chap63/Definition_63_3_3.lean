@@ -22,10 +22,5 @@ the base is named `etaleLowerShriek f`, the direct image with compact support.
 The inclusion `etaleLowerShriekι` realizes
 `etaleLowerShriek f ⟶ (smallEtalePullback f).sheafPushforwardContinuous
   AddCommGrpCat.{u} Y.smallEtaleTopology X.smallEtaleTopology`. -/
-@[stacks 0F4Z] #check (AlgebraicGeometry.Scheme.Etale.etaleLowerShriek :
-  ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
-    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsSeparated f],
-    CategoryTheory.Sheaf X.smallEtaleTopology AddCommGrpCat.{u} ⥤
-      CategoryTheory.Sheaf Y.smallEtaleTopology AddCommGrpCat.{u})
 
 end

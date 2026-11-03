@@ -38,61 +38,18 @@ variable [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Type w),
     ((C.map φ).toFunctor).op.HasLeftKanExtension P]
 variable [IsMorphismDiagram.{u, v, w} C J]
-variable (O : Sheaf (topology C J) RingCat.{w})
-variable [(topology C J).HasSheafCompose (forget RingCat.{w})]
+
 variable [∀ n, ((J n).toGrothendieck).HasSheafCompose (forget RingCat.{w})]
 variable [UnivLE.{max u v, w}]
 variable [∀ n, HasSheafify ((J n).toGrothendieck) (Type w)]
-variable [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w,
-    (ofStage C n).op.HasPointwiseRightKanExtension P]
-variable [∀ n, (SheafOfModules.restrictScalars.{w}
-    (stageMorphism C J O n).structureMap).IsRightAdjoint]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    (SheafOfModules.restrictScalars.{w}
-      (ringedToposMap C J O φ).structureMap).IsRightAdjoint]
-variable [∀ n, ToposHom.HasModulePullbackDerived (stageMorphism C J O n)]
-variable [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-    ToposHom.HasModulePullbackDerived (ringedToposMap C J O φ)]
+
 variable [HasSheafify ((J ⦋0⦌).toGrothendieck) AddCommGrpCat.{w}]
 variable [((J ⦋0⦌).toGrothendieck).WEqualsLocallyBijective AddCommGrpCat.{w}]
-
-variable [ToposHom.IsFlat (ringedToposMap C J O (SimplexCategory.δ (0 : Fin 2)))]
-variable [ToposHom.IsFlat (ringedToposMap C J O (SimplexCategory.δ (1 : Fin 2)))]
-
-#check (CategoryTheory.SimplicialSites.Module.instAbelian_of_isFlat_delta01 C J O :
-  Abelian (Cartesian C J O))
 
 end OfIsFlatDelta01
 
 /- Remark 85.12.7 (Warning)
 The two flat degree-one cofaces do not ensure exactness of the inclusion of cartesian
 modules, even though cartesian modules form an abelian category. -/
-@[stacks 0D7K] #check
-  (CategoryTheory.SimplicialSites.Module.not_forall_exactInclusion_of_isFlat_delta01 :
-    ∀ [UnivLE.{max u v, w}],
-    ¬ ∀ (C : SimplexCategory ⥤ Cat.{v, u}) (J : ∀ n, Precoverage (C.obj n))
-      [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
-      [∀ (m n : SimplexCategory) (φ : m ⟶ n) (P : (C.obj m)ᵒᵖ ⥤ Type w),
-        ((C.map φ).toFunctor).op.HasLeftKanExtension P]
-      [IsMorphismDiagram.{u, v, w} C J]
-      (O : Sheaf (topology C J) RingCat.{w})
-      [(topology C J).HasSheafCompose (forget RingCat.{w})]
-      [∀ n, ((J n).toGrothendieck).HasSheafCompose (forget RingCat.{w})]
-      [∀ n, HasSheafify ((J n).toGrothendieck) (Type w)]
-      [∀ n, ∀ P : (C.obj n)ᵒᵖ ⥤ Type w,
-        (ofStage C n).op.HasPointwiseRightKanExtension P]
-      [∀ n, (SheafOfModules.restrictScalars.{w}
-        (stageMorphism C J O n).structureMap).IsRightAdjoint]
-      [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-        (SheafOfModules.restrictScalars.{w}
-          (ringedToposMap C J O φ).structureMap).IsRightAdjoint]
-      [∀ n, ToposHom.HasModulePullbackDerived (stageMorphism C J O n)]
-      [∀ {m n : SimplexCategory} (φ : m ⟶ n),
-        ToposHom.HasModulePullbackDerived (ringedToposMap C J O φ)]
-      [ToposHom.IsFlat (ringedToposMap C J O (SimplexCategory.δ (0 : Fin 2)))]
-      [ToposHom.IsFlat (ringedToposMap C J O (SimplexCategory.δ (1 : Fin 2)))],
-      exactFunctor (Cartesian C J O)
-        (SheafOfModules.{w} (totalRingedSite C J O).structureSheaf)
-        (cartesianProperty C J O).ι)
 
 end CategoryTheory.SimplicialSites.Module

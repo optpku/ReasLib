@@ -57,19 +57,6 @@ noncomputable def restrictScalarsMap (f : ∀ i, M i →ₗ[R] N i) :
           exact (PiTensorProduct.tprod S).map_update_smul m i (algebraMap R S r) x } :
       MultilinearMap R N (RestrictScalars R S (⨂[S] i, N i))).compLinearMap f)
 
-/-- `restrictScalarsMap` acts entrywise on pure tensors. -/
-@[simp, stacks 0H1C "indexed tensor-product scalar restriction on pure tensors"]
-theorem restrictScalarsMap_tprod (f : ∀ i, M i →ₗ[R] N i) (m : ∀ i, M i) :
-    restrictScalarsMap (R := R) (S := S) f (tprod R m) =
-      (tprod S (fun i ↦ f i (m i)) : RestrictScalars R S (⨂[S] i, N i)) := sorry
-
-/-- A pointwise-surjective family induces a surjection on nonempty indexed
-tensor products after changing the coefficient ring. -/
-@[stacks 0H1C "surjective indexed tensor-product scalar restriction"]
-theorem restrictScalarsMap_surjective [Nonempty ι]
-    (f : ∀ i, M i →ₗ[R] N i) (hf : ∀ i, Function.Surjective (f i)) :
-    Function.Surjective (restrictScalarsMap (R := R) (S := S) f) := sorry
-
 namespace RestrictScalars
 
 section Bundled
@@ -94,34 +81,6 @@ noncomputable def map
   exact PiTensorProduct.restrictScalarsMap (R := R) (S := S)
     (N := fun i ↦ _root_.RestrictScalars R S (N i)) f
 
-/-- `map` acts entrywise on pure tensors. -/
-@[simp, stacks 0H1C "bundled tensor restriction on pure tensors"]
-theorem map_tprod
-    (f : ∀ i, M i →ₗ[R] _root_.RestrictScalars R S (N i))
-    (m : ∀ i, M i) :
-    map (R := R) (S := S) f (tprod R m) =
-      (tprod S (fun i ↦ f i (m i)) :
-        _root_.RestrictScalars R S (⨂[S] i, N i)) := by
-  -- Local instance justification (defeq pin): the generator formula must use the original S-actions on the restricted target aliases.
-  letI : ∀ i, Module S (_root_.RestrictScalars R S (N i)) :=
-    fun i ↦ _root_.RestrictScalars.moduleOrig R S (N i)
-  rw [map]
-  exact PiTensorProduct.restrictScalarsMap_tprod (R := R) (S := S)
-    (N := fun i ↦ _root_.RestrictScalars R S (N i)) f m
-
-/-- A pointwise-surjective bundled family induces a surjection on a nonempty
-indexed tensor product. -/
-@[stacks 0H1C "surjective bundled tensor restriction"]
-theorem map_surjective [Nonempty ι]
-    (f : ∀ i, M i →ₗ[R] _root_.RestrictScalars R S (N i))
-    (hf : ∀ i, Function.Surjective (f i)) :
-    Function.Surjective (map (R := R) (S := S) f) := by
-  -- Local instance justification (defeq pin): the surjectivity adapter requires the original S-actions on the restricted target aliases.
-  letI : ∀ i, Module S (_root_.RestrictScalars R S (N i)) :=
-    fun i ↦ _root_.RestrictScalars.moduleOrig R S (N i)
-  exact PiTensorProduct.restrictScalarsMap_surjective (R := R) (S := S)
-    (N := fun i ↦ _root_.RestrictScalars R S (N i)) f hf
-
 end Bundled
 
 end RestrictScalars
@@ -140,30 +99,6 @@ noncomputable def scalarTowerMap :
     (⨂[R] i, P i) →ₗ[R] RestrictScalars R S (⨂[S] i, P i) :=
   restrictScalarsMap (R := R) (S := S) (fun _ ↦ LinearMap.id)
 
-/-- `scalarTowerMap` preserves pure tensors. -/
-@[simp, stacks 0H1C "scalar-tower comparison on pure tensors"]
-theorem scalarTowerMap_tprod (m : ∀ i, P i) :
-    scalarTowerMap (R := R) (S := S) (P := P) (tprod R m) =
-      (tprod S m : RestrictScalars R S (⨂[S] i, P i)) := by
-  simp [scalarTowerMap]
-
-/-- In nonzero tensor degree, the scalar-tower comparison is surjective. -/
-@[stacks 0H1C "surjective scalar-tower tensor comparison"]
-theorem scalarTowerMap_surjective [Nonempty ι] :
-    Function.Surjective (scalarTowerMap (R := R) (S := S) (P := P)) :=
-  restrictScalarsMap_surjective (R := R) (S := S)
-    (fun _ ↦ LinearMap.id) (fun _ ↦ Function.surjective_id)
-
 end ScalarTower
-
-/-- Restriction of scalars for an entrywise map is the ordinary indexed tensor-product map
-followed by the scalar-tower comparison. -/
-@[stacks 0H1C "factorization of indexed tensor-product scalar restriction"]
-theorem restrictScalarsMap_factor (f : ∀ i, M i →ₗ[R] N i) :
-    restrictScalarsMap (R := R) (S := S) f =
-      (scalarTowerMap (R := R) (S := S) (P := N)).comp (PiTensorProduct.map f) := by
-  apply PiTensorProduct.ext
-  ext m
-  simp
 
 end PiTensorProduct

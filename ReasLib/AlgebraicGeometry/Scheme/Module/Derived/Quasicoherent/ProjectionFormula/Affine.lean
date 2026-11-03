@@ -28,12 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
-/-- For an affine morphism `f : X ⟶ S`, derived pushforward after derived pullback of
-`E` is isomorphic to `E` derived-tensored with the underived direct image `f_*𝒪_X`. -/
-theorem affinePushforwardPullback_isomorphic {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsAffineHom f] (E : Scheme.ModuleDerived.Quasicoherent S) :
-    IsIsomorphic
-      ((pushforwardCohomologyIn f).obj ((pullback f).obj E))
-      (tensorObj E (pushforwardStructureSheaf f)) := sorry
-
 end AlgebraicGeometry.Scheme.DerivedQCoh

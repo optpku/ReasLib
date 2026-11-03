@@ -28,19 +28,6 @@ universe u v
 
 namespace Module.FinitePresentation
 
-/-- Lemma 15.125.4 (0ASQ): if every maximal-ideal localization of `R` is a
-generalized valuation ring, then every finitely presented `R`-module is a
-retract of a finite direct sum of principal cyclic quotients. -/
-@[stacks 0ASQ "finite cyclic retract over a locally generalized valuation ring"]
-theorem existsRetractDirectSumPrincipalQuotients_of_localizedPreValuationRing
-    {R : Type u} [CommRing R]
-    {M : Type v} [AddCommGroup M] [Module R M] [Module.FinitePresentation R M]
-    (hR : ∀ (m : Ideal R) [m.IsMaximal],
-      PreValuationRing (Localization.AtPrime m)) :
-    ∃ (n : ℕ) (f : Fin n → R)
-      (i : M →ₗ[R] (⨁ j : Fin n, R ⧸ principalIdeal (f j)))
-      (r : (⨁ j : Fin n, R ⧸ principalIdeal (f j)) →ₗ[R] M),
-      r.comp i = LinearMap.id := sorry
 -- Proof strategy: apply the 0ASM lifting criterion.  Localize a
 -- principal-pure short exact sequence at each maximal ideal; principal purity
 -- and short exactness localize, and the 0ASP decomposition over the resulting

@@ -26,22 +26,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.ModuleDerived.PseudoCoherent
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
-/-- Derived pushforward along a flat proper morphism of finite presentation of
-algebraic spaces preserves pseudo-coherent derived modules. -/
-theorem pushforward
-    (f : X ⟶ Y) [Proper f] [Flat f] [FinitePresentation f]
-    (E : ModuleDerived X) (hE : IsPseudoCoherent X E) :
-    IsPseudoCoherent Y ((Modules.moduleDerivedPushforward f).obj E) := sorry
-
-/-- For a flat proper morphism of finite presentation of algebraic spaces, the
-canonical derived base-change map at a pseudo-coherent derived module is an
-isomorphism for every cartesian square. -/
-theorem baseChange_isIso
-    {X' Y' : AlgebraicSpace S} (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
-    [Proper f] [Flat f] [FinitePresentation f]
-    (sq : IsPullback g' f' f g) (E : ModuleDerived X) (hE : IsPseudoCoherent X E) :
-    IsIso ((DerivedBaseChange.map (derivedPullbackPushforwardAdjunction f)
-        (derivedPullbackPushforwardAdjunction f')
-        (DerivedQCoh.cohomologyBaseChangeCartesianIso sq)).app E) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived.PseudoCoherent

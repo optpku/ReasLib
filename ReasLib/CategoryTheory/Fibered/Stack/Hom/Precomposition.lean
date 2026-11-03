@@ -36,15 +36,6 @@ namespace StackOver.Hom
 variable {C : Type u} [Category.{v} C]
 variable {J : GrothendieckTopology C}
 
-/-- Precompose a morphism of stacks by an ambient morphism of fibred categories.  The target
-is the ambient Hom category because the source `X` need not carry a stack structure. -/
-@[stacks 04W9 "precomposition from stack morphisms to ambient morphisms"]
-noncomputable abbrev precomp
-    (Z : StackOver.{u, v, w, vS} J) {X : FiberedCategoryOver.{u, v, w, vS} C}
-    {Y : StackOver.{u, v, w, vS} J} (i : X ⟶ Y.toFiberedCategoryOver) :
-    (Y ⟶ Z) ⥤ (X ⟶ Z.toFiberedCategoryOver) :=
-  Bicategory.InducedBicategory.precompToAmbient Z i
-
 end StackOver.Hom
 
 end CategoryTheory

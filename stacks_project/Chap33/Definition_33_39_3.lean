@@ -19,9 +19,4 @@ dimension hypotheses. -/
 @[stacks 0C3T] #check
   (Normalization.deltaInvariant : ∀ (A : Type u) [CommRing A], ℕ∞)
 
-#check
-  (Normalization.deltaInvariant_def :
-    ∀ (A : Type u) [CommRing A],
-      Normalization.deltaInvariant A = Module.length A (Normalization.quotient A))
-
 end

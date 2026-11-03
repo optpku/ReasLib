@@ -28,10 +28,4 @@ be a morphism of algebraic spaces over `S`. Assume `f` is quasi-finite and
 separated and assume that `Y` is quasi-compact and quasi-separated. Then there
 exists a factorization `X ⟶ T ⟶ Y` where `j : X ⟶ T` is a quasi-compact open
 immersion and `π : T ⟶ Y` is finite. -/
-@[stacks 082K] #check
-  (AlgebraicGeometry.AlgebraicSpace.Hom.QuasiFinite.exists_openImmersion_finiteFactorization :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [QuasiFinite f] [Separated f] [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y],
-    ∃ (T : AlgebraicSpace S) (j : X ⟶ T) (π : T ⟶ Y),
-      QuasiCompact j ∧ IsOpenImmersion j ∧ IsFinite π ∧ j ≫ π = f)
 

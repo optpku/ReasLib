@@ -41,68 +41,6 @@ section
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 
-/-- A one-dimensional Noetherian local ring is not Artinian. -/
-@[stacks 00P9 "one-dimensional local rings are non-Artinian"]
-theorem not_isArtinian_of_krullDim_eq_one
-    (hdim : ringKrullDim R = 1) :
-    ¬ IsArtinianRing R := sorry
-
-/-- The self-module depth of a one-dimensional Noetherian local ring is at most one. -/
-@[stacks 00P9 "depth bound in dimension one"]
-theorem self_moduleDepth_le_one_of_krullDim_eq_one
-    (hdim : ringKrullDim R = 1) :
-    moduleDepth R R ≤ 1 := sorry
-
-/-- In a Noetherian one-dimensional local ring, a member of the maximal ideal generates an
-ideal with maximal radical exactly when it avoids all minimal primes. -/
-@[stacks 0C3R]
-theorem maximalIdeal_radical_span_singleton_iff_not_mem_minimalPrimes
-    (hdim : ringKrullDim R = 1) {f : R} (hf_mem : f ∈ maximalIdeal R) :
-    maximalIdeal R = (Ideal.span ({f} : Set R)).radical ↔
-      ∀ p : minimalPrimes R, f ∉ p.1 := sorry
-
-/-- The localization away from a maximal-ideal element in a Noetherian one-dimensional local
-ring decomposes over minimal primes exactly when that element avoids all minimal primes. -/
-theorem away_equiv_pi_minimalPrimeLocalizations_iff_not_mem_minimalPrimes
-    (hdim : ringKrullDim R = 1) {f : R} (hf_mem : f ∈ maximalIdeal R) :
-    Nonempty (Localization.Away f ≃ₐ[R] ((p : minimalPrimes R) → Localization.AtPrime p.1)) ↔
-      ∀ p : minimalPrimes R, f ∉ p.1 := sorry
-
-/-- A Noetherian one-dimensional local ring has a maximal-ideal element whose principal ideal
-has maximal radical. -/
-theorem exists_mem_maximalIdeal_radical_span_singleton
-    (hdim : ringKrullDim R = 1) :
-    ∃ f : R, f ∈ maximalIdeal R ∧
-      maximalIdeal R = (Ideal.span ({f} : Set R)).radical := sorry
-
-/-- In a Noetherian one-dimensional local ring of depth one, a maximal-ideal element is a
-nonzerodivisor exactly when it avoids all minimal primes. -/
-theorem mem_nonZeroDivisors_iff_not_mem_minimalPrimes_of_moduleDepth_eq_one
-    (hdim : ringKrullDim R = 1) (hdepth : moduleDepth R R = 1)
-    {f : R} (hf_mem : f ∈ maximalIdeal R) :
-    f ∈ nonZeroDivisors R ↔ ∀ p : minimalPrimes R, f ∉ p.1 := sorry
-
-/-- In a Noetherian one-dimensional local ring of depth one, localization away from a
-maximal-ideal element is a total fraction ring exactly when that element is a nonzerodivisor. -/
-theorem away_isFractionRing_iff_mem_nonZeroDivisors_of_moduleDepth_eq_one
-    (hdim : ringKrullDim R = 1) (hdepth : moduleDepth R R = 1)
-    {f : R} (hf_mem : f ∈ maximalIdeal R) :
-    IsFractionRing R (Localization.Away f) ↔ f ∈ nonZeroDivisors R := sorry
-
-/-- For a reduced Noetherian one-dimensional local ring, the products of the minimal-prime
-localizations and residue fields give equivalent away-localization criteria. -/
-theorem away_equiv_pi_minimalPrimeResidueFields_iff
-    (hdim : ringKrullDim R = 1) [IsReduced R]
-    {f : R} (hf_mem : f ∈ maximalIdeal R) :
-    Nonempty (Localization.Away f ≃ₐ[R] ((p : minimalPrimes R) → p.1.ResidueField)) ↔
-      Nonempty (Localization.Away f ≃ₐ[R] ((p : minimalPrimes R) → Localization.AtPrime p.1)) :=
-  sorry
-
-/-- A reduced Noetherian local ring of Krull dimension one has self-module depth one. -/
-theorem self_moduleDepth_eq_one_of_isReduced
-    (hdim : ringKrullDim R = 1) [IsReduced R] :
-    moduleDepth R R = 1 := sorry
-
 end
 
 end IsLocalRing.DimensionOne

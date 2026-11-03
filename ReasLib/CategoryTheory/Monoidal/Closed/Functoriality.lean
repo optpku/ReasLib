@@ -632,22 +632,6 @@ theorem tensorIhomUnitToEndOf_spec
           (@MonoidalClosed.closed C _ _ H X)
           (@MonoidalClosed.closed C _ _ H (𝟙_ C)) := rfl
 
-/-- The explicit closed-owner tensor-to-endomorphism comparison is the source-order
-tensor/internal-Hom comparison followed by the right unitor in its target. -/
-@[stacks 0FNY "explicit tensor-to-endomorphism source-order formula"]
-theorem tensorIhomUnitToEndOf_eq_sourceTensor
-    {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
-    (H : MonoidalClosed C) (X : C) :
-    tensorIhomUnitToEndOf H X =
-      @Source.tensor C _ _ _ H X (𝟙_ C) X ≫
-        (ihomOf H X).map (ρ_ X).hom := by
-  -- Local instance justification (defeq pin): pin the explicit `MonoidalClosed` owner `H` for
-  -- the definitional reduction used by this proof.
-  letI : MonoidalClosed C := H
-  change tensorIhomUnitToEnd X =
-    Source.tensor X (𝟙_ C) X ≫ (ihom X).map (ρ_ X).hom
-  exact CategoryTheory.MonoidalClosed.Dual.tensorIhomUnitToEnd_eq_sourceTensor X
-
 /-- The inverse of the explicit closed-owner tensor-to-endomorphism comparison. -/
 @[stacks 0FNY "explicit tensor-to-endomorphism comparison inverse"]
 noncomputable def tensorIhomUnitToEndInvOf
@@ -715,87 +699,6 @@ noncomputable def ihomUnitCoevaluationOf
   @curry' C _ _ X X (@MonoidalClosed.closed C _ _ H X) (𝟙 X) ≫
     tensorIhomUnitToEndInvOf H X ≫
       (β_ X ((ihomOf H X).obj (𝟙_ C))).hom
-
-/-- The first triangle identity for the explicit-owner internal-Hom exact pairing. -/
-@[stacks 0FNY "explicit internal-Hom pairing first triangle"]
-theorem ihomUnitExactPairingOf_coevaluation_evaluation
-    {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
-    (H : MonoidalClosed C) (X : C)
-    [IsIso (tensorIhomUnitToEndOf H X)] :
-    X ◁ ihomUnitCoevaluationOf H X ≫
-        (α_ X ((ihomOf H X).obj (𝟙_ C)) X).inv ≫
-          ((@MonoidalClosed.closed C _ _ H X).adj.counit.app (𝟙_ C)) ▷ X =
-      (ρ_ X).hom ≫ (λ_ X).inv := by
-  -- Local instance justification (defeq pin): pin the explicit `MonoidalClosed` owner `H` for
-  -- the chosen tensor/internal-Hom adjunction used by this proof.
-  letI : MonoidalClosed C := H
-  -- Local instance justification (proof-local temporary data): install the derived `IsIso` fact
-  -- only for the tensor/internal-Hom pairing calculation in this proof.
-  letI : IsIso (tensorIhomUnitToEnd X) := by
-    change IsIso (tensorIhomUnitToEndOf H X)
-    infer_instance
-  change X ◁ ihomUnitCoevaluation X ≫
-      (α_ X ((ihom X).obj (𝟙_ C)) X).inv ≫
-        ((ihom.ev X).app (𝟙_ C)) ▷ X =
-    (ρ_ X).hom ≫ (λ_ X).inv
-  exact (@ihomUnitExactPairing C _ _ _ _ X _).coevaluation_evaluation'
-
-/-- The second triangle identity for the explicit-owner internal-Hom exact pairing. -/
-@[stacks 0FNY "explicit internal-Hom pairing second triangle"]
-theorem ihomUnitExactPairingOf_evaluation_coevaluation
-    {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
-    (H : MonoidalClosed C) (X : C)
-    [IsIso (tensorIhomUnitToEndOf H X)] :
-    ihomUnitCoevaluationOf H X ▷ ((ihomOf H X).obj (𝟙_ C)) ≫
-        (α_ ((ihomOf H X).obj (𝟙_ C)) X ((ihomOf H X).obj (𝟙_ C))).hom ≫
-          ((ihomOf H X).obj (𝟙_ C)) ◁
-            (@MonoidalClosed.closed C _ _ H X).adj.counit.app (𝟙_ C) =
-      (λ_ ((ihomOf H X).obj (𝟙_ C))).hom ≫
-        (ρ_ ((ihomOf H X).obj (𝟙_ C))).inv := by
-  -- Local instance justification (defeq pin): pin the explicit `MonoidalClosed` owner `H` for
-  -- the chosen tensor/internal-Hom adjunction used by this proof.
-  letI : MonoidalClosed C := H
-  -- Local instance justification (proof-local temporary data): install the derived `IsIso` fact
-  -- only for the tensor/internal-Hom pairing calculation in this proof.
-  letI : IsIso (tensorIhomUnitToEnd X) := by
-    change IsIso (tensorIhomUnitToEndOf H X)
-    infer_instance
-  change ihomUnitCoevaluation X ▷ ((ihom X).obj (𝟙_ C)) ≫
-      (α_ ((ihom X).obj (𝟙_ C)) X ((ihom X).obj (𝟙_ C))).hom ≫
-        ((ihom X).obj (𝟙_ C)) ◁ (ihom.ev X).app (𝟙_ C) =
-    (λ_ ((ihom X).obj (𝟙_ C))).hom ≫ (ρ_ ((ihom X).obj (𝟙_ C))).inv
-  exact (@ihomUnitExactPairing C _ _ _ _ X _).evaluation_coevaluation'
-
-/-- The exact pairing furnished by an explicit closed owner and an invertible
-tensor-to-endomorphism comparison. -/
-@[reducible, stacks 0FNY "explicit internal-Hom exact pairing"]
-noncomputable def ihomUnitExactPairingOf
-    {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
-    (H : MonoidalClosed C) (X : C)
-    [IsIso (tensorIhomUnitToEndOf H X)] :
-    ExactPairing ((ihomOf H X).obj (𝟙_ C)) X where
-  coevaluation' := ihomUnitCoevaluationOf H X
-  evaluation' := (@MonoidalClosed.closed C _ _ H X).adj.counit.app (𝟙_ C)
-  coevaluation_evaluation' := ihomUnitExactPairingOf_coevaluation_evaluation H X
-  evaluation_coevaluation' := ihomUnitExactPairingOf_evaluation_coevaluation H X
-
-/-- The coevaluation projection of the explicit-owner internal-Hom exact pairing. -/
-@[simp, stacks 0FNY "explicit internal-Hom pairing coevaluation projection"]
-theorem ihomUnitExactPairingOf_coevaluation
-    {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
-    (H : MonoidalClosed C) (X : C)
-    [IsIso (tensorIhomUnitToEndOf H X)] :
-    (ihomUnitExactPairingOf H X).coevaluation' =
-      ihomUnitCoevaluationOf H X := rfl
-
-/-- The evaluation projection of the explicit-owner internal-Hom exact pairing. -/
-@[simp, stacks 0FNY "explicit internal-Hom pairing evaluation projection"]
-theorem ihomUnitExactPairingOf_evaluation
-    {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
-    (H : MonoidalClosed C) (X : C)
-    [IsIso (tensorIhomUnitToEndOf H X)] :
-    (ihomUnitExactPairingOf H X).evaluation' =
-      (@MonoidalClosed.closed C _ _ H X).adj.counit.app (𝟙_ C) := rfl
 
 /-- The enriched composition morphism selected by an explicit closed-monoidal owner. -/
 @[stacks 0A8J "explicit closed-owner internal-Hom composition"]
@@ -1203,26 +1106,6 @@ theorem natIsoOf_inv_app
     (H : MonoidalClosed C) (K L M : C) :
     (natIsoOf H K L).inv.app M = (isoOf H K L M).inv := rfl
 
-/-- The explicit-owner internal-Hom tensor-source isomorphism is contravariantly natural in its
-left tensor factor. -/
-@[stacks 03EO "explicit internal-Hom tensor-source left naturality"]
-theorem isoOf_natural_left
-    {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
-    (H : MonoidalClosed C) {K₁ K₂ L M : C} (f : K₁ ⟶ K₂) :
-    (preOf H f).app ((ihomOf H L).obj M) ≫ (isoOf H K₁ L M).hom =
-      (isoOf H K₂ L M).hom ≫ (preOf H (f ▷ L)).app M :=
-  @internalHomTensorIso_natural_left C _ _ _ H K₁ K₂ L M f
-
-/-- The explicit-owner internal-Hom tensor-source isomorphism is contravariantly natural in its
-right tensor factor. -/
-@[stacks 03EO "explicit internal-Hom tensor-source middle naturality"]
-theorem isoOf_natural_middle
-    {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
-    (H : MonoidalClosed C) (K : C) {L₁ L₂ M : C} (f : L₁ ⟶ L₂) :
-    (ihomOf H K).map ((preOf H f).app M) ≫ (isoOf H K L₁ M).hom =
-      (isoOf H K L₂ M).hom ≫ (preOf H (K ◁ f)).app M :=
-  @internalHomTensorIso_natural_middle C _ _ _ H K L₁ L₂ M f
-
 /-- The explicit-owner internal-Hom tensor-source isomorphism is covariantly natural in its
 target. -/
 @[stacks 03EO "explicit internal-Hom tensor-source target naturality"]
@@ -1232,36 +1115,6 @@ theorem isoOf_natural_right
     (ihomOf H K).map ((ihomOf H L).map f) ≫ (isoOf H K L M₂).hom =
       (isoOf H K L M₁).hom ≫ (ihomOf H (K ⊗ L)).map f :=
   @internalHomTensorIso_natural_right C _ _ _ H K L M₁ M₂ f
-
-/-- The inverse explicit-owner internal-Hom tensor-source isomorphism is contravariantly natural
-in its left tensor factor. -/
-@[reassoc, stacks 03EO "explicit inverse internal-Hom tensor-source left naturality"]
-theorem isoOf_inv_natural_left
-    {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
-    (H : MonoidalClosed C) {K₁ K₂ L M : C} (f : K₁ ⟶ K₂) :
-    (preOf H (f ▷ L)).app M ≫ (isoOf H K₁ L M).inv =
-      (isoOf H K₂ L M).inv ≫
-        (preOf H f).app ((ihomOf H L).obj M) := by
-  symm
-  apply (Iso.inv_comp_eq (isoOf H K₂ L M)).2
-  rw [← Category.assoc]
-  apply (Iso.eq_comp_inv (isoOf H K₁ L M)).2
-  exact isoOf_natural_left H f
-
-/-- The inverse explicit-owner internal-Hom tensor-source isomorphism is contravariantly natural
-in its right tensor factor. -/
-@[reassoc, stacks 03EO "explicit inverse internal-Hom tensor-source middle naturality"]
-theorem isoOf_inv_natural_middle
-    {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
-    (H : MonoidalClosed C) (K : C) {L₁ L₂ M : C} (f : L₁ ⟶ L₂) :
-    (preOf H (K ◁ f)).app M ≫ (isoOf H K L₁ M).inv =
-      (isoOf H K L₂ M).inv ≫
-        (ihomOf H K).map ((preOf H f).app M) := by
-  symm
-  apply (Iso.inv_comp_eq (isoOf H K L₂ M)).2
-  rw [← Category.assoc]
-  apply (Iso.eq_comp_inv (isoOf H K L₁ M)).2
-  exact isoOf_natural_middle H K f
 
 /-- The inverse explicit-owner internal-Hom tensor-source isomorphism is covariantly natural in
 its target. -/

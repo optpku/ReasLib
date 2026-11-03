@@ -27,19 +27,6 @@ namespace CategoryTheory.SimplicialObject
 
 variable (X : SimplicialObject TopCat.{u})
 
-#check (CategoryTheory.SimplicialObject.componentCohomologyFunctor X :
-    ∀ (p q : ℕ)
-    [HasSheafify (Opens.grothendieckTopology (X.obj (op ⦋p⦌))) AddCommGrpCat.{u}]
-    [HasExt.{v} (Sheaf (Opens.grothendieckTopology (X.obj (op ⦋p⦌))) AddCommGrpCat.{u})],
-    Sheaf (zariskiTopology X) AddCommGrpCat.{u} ⥤ AddCommGrpCat.{v})
-
-#check (CategoryTheory.SimplicialObject.componentCohomology X :
-    ∀ (F : Sheaf (zariskiTopology X) AddCommGrpCat.{u})
-    (p q : ℕ)
-    [HasSheafify (Opens.grothendieckTopology (X.obj (op ⦋p⦌))) AddCommGrpCat.{u}]
-    [HasExt.{v} (Sheaf (Opens.grothendieckTopology (X.obj (op ⦋p⦌))) AddCommGrpCat.{u})],
-    AddCommGrpCat.{v})
-
 #check (CategoryTheory.SimplicialObject.zariskiCohomologyFunctor X :
     ∀ (n : ℕ)
     [HasSheafify (zariskiTopology X) AddCommGrpCat.{u}]
@@ -52,15 +39,6 @@ variable (X : SimplicialObject TopCat.{u})
     [HasExt.{v} (Sheaf (zariskiTopology X) AddCommGrpCat.{u})]
     (n : ℕ), AddCommGrpCat.{v})
 
-#check (CategoryTheory.SimplicialObject.componentCohomologyFunctor_obj X :
-    ∀ (F : Sheaf (zariskiTopology X) AddCommGrpCat.{u})
-    (p q : ℕ)
-    [HasSheafify (Opens.grothendieckTopology (X.obj (op ⦋p⦌))) AddCommGrpCat.{u}]
-    [HasExt.{v} (Sheaf (Opens.grothendieckTopology (X.obj (op ⦋p⦌))) AddCommGrpCat.{u})],
-    (componentCohomologyFunctor X p q).obj F =
-      (Sheaf.functorH (Opens.grothendieckTopology (X.obj (op ⦋p⦌))) q).obj
-        ((sheafComponent X p AddCommGrpCat.{u}).obj F))
-
 #check (CategoryTheory.SimplicialObject.zariskiCohomologyFunctor_obj X :
     ∀ (F : Sheaf (zariskiTopology X) AddCommGrpCat.{u})
     (n : ℕ)
@@ -68,14 +46,5 @@ variable (X : SimplicialObject TopCat.{u})
     [HasExt.{v} (Sheaf (zariskiTopology X) AddCommGrpCat.{u})],
     (zariskiCohomologyFunctor X n).obj F =
       (Sheaf.functorH (zariskiTopology X) n).obj F)
-
-#check (CategoryTheory.SimplicialObject.componentCohomologyFunctor_map X :
-    ∀
-    {F G : Sheaf (zariskiTopology X) AddCommGrpCat.{u}} (α : F ⟶ G) (p q : ℕ)
-    [HasSheafify (Opens.grothendieckTopology (X.obj (op ⦋p⦌))) AddCommGrpCat.{u}]
-    [HasExt.{v} (Sheaf (Opens.grothendieckTopology (X.obj (op ⦋p⦌))) AddCommGrpCat.{u})],
-    (componentCohomologyFunctor X p q).map α =
-      (Sheaf.functorH (Opens.grothendieckTopology (X.obj (op ⦋p⦌))) q).map
-        ((sheafComponent X p AddCommGrpCat.{u}).map α))
 
 end CategoryTheory.SimplicialObject

@@ -48,23 +48,4 @@ variable [∀ {A B C : Scheme.{u}} (f : B ⟶ A) (g : C ⟶ B),
 variable [∀ Z : Scheme.{u},
     HasInjectiveResolutions (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u})]
 
-/-- Geometric derived global sections of a constructible Tor-finite complex on a
-projective curve over a finite field form a perfect complex over the coefficient ring. -/
-theorem isPerfect_geometricRGamma (X : SchemeOverField k)
-    [Curve X] [Projective X.hom]
-    (K : Scheme.Etale.Derived.FiniteRing.ConstructibleTorFinite (X := X.left) (Λ := Λ)) :
-    DerivedCategory.IsPerfect (geometricRGamma X K.obj) :=
-  sorry
-
-/-- On a projective curve over a finite field, the trace of geometric Frobenius
-on geometric derived global sections equals the sum of its traces on the geometric
-stalks at rational points, in the additive commutator quotient of the finite coefficient ring. -/
-theorem lefschetzTraceFormula (X : SchemeOverField k) [Curve X] [Projective X.hom]
-    (K : Scheme.Etale.Derived.FiniteRing.ConstructibleTorFinite (X := X.left) (Λ := Λ)) :
-    (isPerfect_geometricRGamma X K).traceNatural
-        (geometricFrobeniusRGamma X K.obj) =
-      CompactSupportTrace.traceGeometricFrobeniusStalks K.obj
-        (fun x ↦ CompactSupportTrace.isPerfect_geometricDerivedStalk_of_finiteRing K x) :=
-  sorry
-
 end AlgebraicGeometry.SchemeOverField

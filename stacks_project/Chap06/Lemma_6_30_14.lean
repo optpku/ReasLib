@@ -36,9 +36,5 @@ introducing a second family structure or a parallel dense-subsite owner.
 -/
 /- Lemma 6.30.14: a compatible morphism on the basis `B` from `𝒢` to the restriction of
 `f_* ℱ` extends uniquely to an `f`-map `𝒢 ⟶ f_* ℱ`. -/
-@[stacks 009V]
-#check
-  AlgebraicBasisSheaf.existsUnique_pushforwardHom_of_restriction
-    (G := F) f hB
 
 end

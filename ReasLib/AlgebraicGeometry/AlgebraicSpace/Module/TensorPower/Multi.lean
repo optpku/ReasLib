@@ -30,32 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Modules.TensorPower
 
-/-- The ordered tensor twist of a module by integral powers of a finite family of
-invertible modules on an algebraic space. -/
-noncomputable def multiTwist
-    {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules) {r : ℕ}
-    (L : Fin r → X.Modules) [∀ j : Fin r, isInvertibleObject (L j)]
-    (n : Fin r → ℤ) : X.Modules :=
-  (List.finRange r).foldl
-    (fun acc j ↦ tensorObj acc (InvertiblePower.obj (L j) (n j))) F
-
-/-- The ordered fold expression defining `multiTwist`. -/
-theorem multiTwist_def
-    {S : Scheme.{u}} {X : AlgebraicSpace S} (F : X.Modules) {r : ℕ}
-    (L : Fin r → X.Modules) [∀ j : Fin r, isInvertibleObject (L j)]
-    (n : Fin r → ℤ) :
-    multiTwist F L n =
-      (List.finRange r).foldl
-        (fun acc j ↦ tensorObj acc (InvertiblePower.obj (L j) (n j))) F :=
-  rfl
-
-/-- Tensoring a coherent module on a locally Noetherian algebraic space by a finite
-family of invertible powers preserves coherence. -/
-instance instIsCoherent_multiTwist
-    {S : Scheme.{u}} {X : AlgebraicSpace S} [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] {r : ℕ} (L : Fin r → X.Modules)
-    [∀ j : Fin r, isInvertibleObject (L j)] (n : Fin r → ℤ) :
-    (multiTwist F L n).IsCoherent :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Modules.TensorPower

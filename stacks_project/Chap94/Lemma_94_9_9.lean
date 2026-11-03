@@ -20,9 +20,4 @@ universe u
 be categories fibred in groupoids over `(Sch/S)_fppf`. If `f : X ⟶ Y` and
 `g : Y ⟶ Z` are 1-morphisms representable by algebraic spaces, then the
 composite `f ≫ g : X ⟶ Z` is a 1-morphism representable by algebraic spaces. -/
-@[stacks 0301]
-#check (AlgebraicGeometry.relativelyRepresentableByAlgebraicSpaces.comp_mem :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S} {f : X ⟶ Y} {g : Y ⟶ Z},
-      relativelyRepresentableByAlgebraicSpaces f →
-      relativelyRepresentableByAlgebraicSpaces g →
-      relativelyRepresentableByAlgebraicSpaces (f ≫ g))
+

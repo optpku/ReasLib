@@ -32,30 +32,5 @@ variable {S X Y : Scheme.{u}} [UniversallyCatenary S]
 
 /- Lemma 62.11.2: If `U ⊆ X` and `V ⊆ Y` are open and `f(U) ⊆ V`, then
 `(α ∩ β)|_U` equals `α|_U ∩ β|_V`. -/
-@[stacks 0H67] #check (AlgebraicGeometry.Scheme.Hom.CyclesOnFibers.cap_openPullback p f δ (r := (r : ℤ)) (e := e) :
-  ∀ (α : CyclesOnFibers f (r : ℤ))
-    (β : CycleGroup Y (p.relativeDimensionFunction δ) e)
-    (U : X.Opens) (V : Y.Opens) (hUV : U ≤ f ⁻¹ᵁ V),
-    CycleGroup.toAlgebraicCycle
-        ((U.ι ≫ f ≫ p).relativeDimensionFunction δ) ((r : ℤ) + e)
-        (CycleGroup.Localization.openPullback (f ≫ p) δ U ((r : ℤ) + e)
-          (cap p f δ α β)) =
-      CycleGroup.toAlgebraicCycle
-        ((f.resLE V U hUV ≫ V.ι ≫ p).relativeDimensionFunction δ) ((r : ℤ) + e)
-        (cap (V.ι ≫ p) (f.resLE V U hUV) δ
-          (restrict α U V hUV)
-          (CycleGroup.Localization.openPullback p δ V e β)))
-
-#check (AlgebraicGeometry.Scheme.Hom.CyclesOnFibers.cap_openPullback_apply p f δ (r := (r : ℤ)) (e := e) :
-  ∀ (α : CyclesOnFibers f (r : ℤ))
-    (β : CycleGroup Y (p.relativeDimensionFunction δ) e)
-    (U : X.Opens) (V : Y.Opens) (hUV : U ≤ f ⁻¹ᵁ V) (u : U.toScheme),
-    CycleGroup.toAlgebraicCycle ((f ≫ p).relativeDimensionFunction δ) ((r : ℤ) + e)
-        (cap p f δ α β) (U.ι u) =
-      CycleGroup.toAlgebraicCycle
-        ((f.resLE V U hUV ≫ V.ι ≫ p).relativeDimensionFunction δ) ((r : ℤ) + e)
-        (cap (V.ι ≫ p) (f.resLE V U hUV) δ
-          (restrict α U V hUV)
-          (CycleGroup.Localization.openPullback p δ V e β)) u)
 
 end AlgebraicGeometry.Scheme.Hom.CyclesOnFibers

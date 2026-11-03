@@ -38,7 +38,5 @@ represented by the canonical `GeometricallyIntegral` predicate. -/
 #check @AlgebraicGeometry.GeometricallyIntegral
 
 /- Definition 10.49.1 (Tag 05DX), affine base-change bridge. -/
-@[stacks 05DX]
-#check @AlgebraicGeometry.SchemeOverField.geometricallyIntegral_iff_isDomain_tensorProduct
 
 end

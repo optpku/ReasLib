@@ -13,7 +13,4 @@ import StacksCheckRecall
 
 /- Definition 17.29.4 (0G3T): the canonical sheaf corepresenting differential operators of
 order at most `k` is the `k`-th principal-parts module. -/
-@[stacks 0G3T]
-#check @SheafOfModules.RingedSite.PrincipalParts.sheaf
 
-#check @SheafOfModules.RingedSite.PrincipalParts.corepresentation

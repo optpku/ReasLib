@@ -23,21 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Germ.MorphismProperty
 
-#check (fiberStalkCohenMacaulay : CategoryTheory.MorphismProperty Germ.{u})
-#check (fiberStalkCohenMacaulay_iff : ∀ {X Y : Germ.{u}} (f : X ⟶ Y),
-  fiberStalkCohenMacaulay f ↔
-    ∃ r : Hom.Representative X Y, Hom.mk r = f ∧
-      CohenMacaulayRing
-        (Scheme.Hom.fiberStalkAt r.hom (X.pointIn r.neighborhood r.mem_neighborhood)))
-#check (fiberStalkCohenMacaulay_mk_iff : ∀ {X Y : Germ.{u}} (r : Hom.Representative X Y),
-  fiberStalkCohenMacaulay (Hom.mk r) ↔
-    CohenMacaulayRing
-      (Scheme.Hom.fiberStalkAt r.hom (X.pointIn r.neighborhood r.mem_neighborhood)))
-#check (fiberStalkCohenMacaulay_mk_spec : ∀ {X Y : Germ.{u}} (r : Hom.Representative X Y),
-  fiberStalkCohenMacaulay (Hom.mk r) ↔
-    IsNoetherianRing
-      (Scheme.Hom.fiberStalkAt r.hom (X.pointIn r.neighborhood r.mem_neighborhood)) ∧
-    CohenMacaulayRing
-      (Scheme.Hom.fiberStalkAt r.hom (X.pointIn r.neighborhood r.mem_neighborhood)))
-
 end AlgebraicGeometry.Scheme.Germ.MorphismProperty

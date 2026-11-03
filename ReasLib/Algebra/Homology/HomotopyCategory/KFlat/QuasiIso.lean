@@ -50,10 +50,4 @@ abbrev HasResolutions (C : Type u) [Category.{v} C] [Preadditive C]
   (fullSubcategoryLocalizerMorphism (kFlat C)
     (HomotopyCategory.quasiIso C (up ℤ))).HasLeftResolutions
 
-/-- Every homotopy object admits a quasi-isomorphism from a K-flat object when K-flat
-resolutions exist. -/
-@[stacks 0FPB "existence of K-flat resolution morphisms"]
-theorem exists_quasiIso [HasResolutions C] (K : HomotopyCategory C (up ℤ)) :
-    ∃ P : KFlat C, ∃ f : P.obj ⟶ K, HomotopyCategory.quasiIso C (up ℤ) f := sorry
-
 end CategoryTheory.HomotopyCategory.KFlat

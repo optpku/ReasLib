@@ -27,11 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.pointsIsOpenMap_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    pointsIsOpenMap f ↔
-      ∀ (τX : TopologicalSpace (Points X)) (τY : TopologicalSpace (Points Y)),
-        IsPointsTopology X τX → IsPointsTopology Y τY →
-          isOpenMapOnPoints τX τY f)
-
 end AlgebraicGeometry.AlgebraicSpace

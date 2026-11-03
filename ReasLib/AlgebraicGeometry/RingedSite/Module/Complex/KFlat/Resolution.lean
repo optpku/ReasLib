@@ -38,24 +38,4 @@ variable {𝒪 : Sheaf J CommRingCat.{max u v}}
 variable [MonoidalCategory (ringedSiteModuleCategory J 𝒪)]
 variable [MonoidalPreadditive (ringedSiteModuleCategory J 𝒪)]
 
-/-- Lemma 21.17.11 (06YS): every module complex has a termwise-epimorphic quasi-isomorphic
-K-flat replacement with termwise-flat source. -/
-@[stacks 06YS "termwise-epimorphic K-flat resolution"]
-theorem exists_termwiseEpi_quasiIso_from_KFlat_complex_of_flat_terms
-    (𝒢 : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ) :
-    ∃ (K : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ) (α : K ⟶ 𝒢),
-      K.IsKFlat ∧
-      IsTermwiseFlat K ∧
-      QuasiIso α ∧
-      ∀ n : ℤ, Epi (α.f n) := sorry
-
-/-- Lemma 21.17.11 (06YS): the same replacement has an epimorphic comparison at complex level. -/
-theorem exists_epi_quasiIso_from_KFlat_complex_of_flat_terms
-    (𝒢 : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ) :
-    ∃ (K : CochainComplex (ringedSiteModuleCategory J 𝒪) ℤ) (α : K ⟶ 𝒢),
-      K.IsKFlat ∧
-      IsTermwiseFlat K ∧
-      QuasiIso α ∧
-      Epi α := sorry
-
 end SheafOfModules.RingedSite

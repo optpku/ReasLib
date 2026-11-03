@@ -41,10 +41,4 @@ variable [K.HasSheafCompose (forget₂ RingCat.{w} AddCommGrpCat.{w})]
 variable (f : S ⟶ (F.sheafPushforwardContinuous RingCat.{w} J K).obj R)
 variable [(pushforward f).IsRightAdjoint]
 
-/-- Pullback sends every retract of a finite free module sheaf to a retract of a finite free
-module sheaf. -/
-theorem finiteFreeRetractModuleProperty_pullback :
-    finiteFreeRetractModuleProperty S ≤
-      (finiteFreeRetractModuleProperty R).inverseImage (pullback f) := sorry
-
 end SheafOfModules

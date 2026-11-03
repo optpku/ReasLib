@@ -29,20 +29,4 @@ namespace FiniteFreeComplex
 variable {R : Type u} [CommRing R] [IsLocalRing R]
 variable {e : ℕ}
 
-/-- An exact-in-positive-degrees finite free complex over a Noetherian local
-ring of depth zero is a finite sum of a degree-zero finite free complex and
-identity disks. -/
-@[stacks 00MY]
-theorem isTrivialSum_of_exact_of_depth_zero [IsNoetherianRing R]
-    (C : _root_.FiniteFreeComplex R e) (hexact : C.ExactInPositiveDegrees)
-    (hdepth : moduleDepth R R = 0) :
-    IsTrivialSum C.toChainComplex := sorry
-
-/-- An exact-in-positive-degrees finite free complex over an Artinian local
-ring is a finite sum of a degree-zero finite free complex and identity disks. -/
-@[stacks 00MU]
-theorem isTrivialSum_of_exact_of_artinian [IsArtinianRing R]
-    (C : _root_.FiniteFreeComplex R e) (hexact : C.ExactInPositiveDegrees) :
-    IsTrivialSum C.toChainComplex := sorry
-
 end FiniteFreeComplex

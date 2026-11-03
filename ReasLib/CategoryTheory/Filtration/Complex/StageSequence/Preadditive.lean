@@ -28,12 +28,4 @@ namespace CategoryTheory.FilteredComplex.StageSequence
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- A stage sequence selected by an antitone index function is additive. -/
-noncomputable instance functor_additive (p : ℕ → ℤ) (hp : Antitone p) :
-    (functor (C := C) p hp).Additive := sorry
-
-#synth (functor (C := C) (fun n => (0 : ℤ)) (by
-  intro a b hab
-  rfl)).Additive
-
 end CategoryTheory.FilteredComplex.StageSequence

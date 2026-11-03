@@ -23,5 +23,4 @@ conversion is shared independently of this item.
 
 /- Lemma 10.47.2 (Tag 00I7): if `k` is separably closed and the `k`-algebras `R` and `S` each
 have a unique minimal prime ideal, then `R ⊗[k] S` also has a unique minimal prime ideal. -/
-@[stacks 00I7]
-#check @PrimeSpectrum.unique_minimalPrime_tensorProduct
+

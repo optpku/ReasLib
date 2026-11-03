@@ -22,9 +22,4 @@ universe u
 
 /- A morphism of affine formal algebraic spaces is rig-flat when it is induced
 by a rig-flat continuous homomorphism of adic Noetherian topological rings. -/
-#check (AlgebraicGeometry.AffineFormalAlgebraicSpace.RigFlat :
-  ∀ {S : Scheme.{u}} {U V : (Over S)ᵒᵖ ⥤ Type u}
-    [FormalAlgebraicSpace.IsFormalAlgebraicSpace U]
-    [FormalAlgebraicSpace.IsAffine U]
-    [FormalAlgebraicSpace.IsFormalAlgebraicSpace V]
-    [FormalAlgebraicSpace.IsAffine V], (U ⟶ V) → Prop)
+

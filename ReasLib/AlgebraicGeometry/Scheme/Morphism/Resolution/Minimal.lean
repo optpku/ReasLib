@@ -24,11 +24,4 @@ def IsMinimalResolution {X Y : Scheme.{u}} (f : X ⟶ Y)
   ∀ (Z : Scheme.{u}) (g : Z ⟶ Y) [IsResolution g],
     ∃ u : Z ⟶ X, u ≫ f = g
 
-/-- A resolution is minimal exactly when every resolution over its target factors through it. -/
-theorem isMinimalResolution_iff {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsNoetherian Y] [IsIntegral Y] [IsResolution f] :
-    IsMinimalResolution f ↔
-      ∀ (Z : Scheme.{u}) (g : Z ⟶ Y) [IsResolution g],
-        ∃ u : Z ⟶ X, u ≫ f = g := sorry
-
 end AlgebraicGeometry

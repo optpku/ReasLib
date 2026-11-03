@@ -16,9 +16,4 @@ derived base-change map for the outer rectangle. -/
 
 namespace AlgebraicGeometry.RingedSpace.Hom.DerivedBaseChange.HorizontalComposition
 
-@[stacks 0ATM] #check @squareIso
-#check @map
-#check @map_isMapAt
-#check @map_eq
-
 end AlgebraicGeometry.RingedSpace.Hom.DerivedBaseChange.HorizontalComposition

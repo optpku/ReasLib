@@ -34,14 +34,6 @@ variable [HasLimitsOfSize.{x, x} C] [(CategoryTheory.forget C).ReflectsIsomorphi
 variable [PreservesLimitsOfSize.{x, x} (CategoryTheory.forget C)]
 variable {X : TopCat.{x}}
 
-/-- Sections over a pairwise disjoint family of open subsets are automatically compatible. -/
-@[stacks 0A3F "compatible sections on pairwise disjoint opens"]
-theorem isCompatible_of_pairwise_disjoint
-    (F : TopCat.Sheaf C X) {ι : Type*} (U : ι → Opens X)
-    (hU : Pairwise fun i j ↦ Disjoint (U i) (U j))
-    (s : ∀ i, ToType (F.obj.obj (op (U i)))) :
-    IsCompatible F.obj U s := sorry
-
 end TopCat.Presheaf
 
 namespace TopCat.Sheaf
@@ -70,24 +62,5 @@ noncomputable def glueOfCompatibleFamily (F : TopCat.Sheaf C X) {ι : Type*}
   let glued := t.lift (Types.coneOfSection compatibleSection.property) PUnit.unit
   F.obj.map (eqToHom (le_antisymm hcover (iSup_le fun i ↦ (iUV i).le))).op glued
 
-/-- Restricting a chosen gluing to a member of the cover recovers its prescribed local section. -/
-@[stacks 0A3F "restriction of a chosen compatible gluing"]
-theorem glueOfCompatibleFamily_spec (F : TopCat.Sheaf C X) {ι : Type*}
-    (U : ι → Opens X) (V : Opens X) (iUV : ∀ i, U i ⟶ V) (hcover : V ≤ iSup U)
-    (s : ∀ i, ToType (F.obj.obj (Opposite.op (U i))))
-    (hs : TopCat.Presheaf.IsCompatible F.obj U s) (i : ι) :
-    F.obj.map (iUV i).op (F.glueOfCompatibleFamily U V iUV hcover s hs) = s i := sorry
-
-/-- A section over `V` agreeing with the prescribed family on the cover is the chosen gluing. -/
-@[stacks 0A3F "uniqueness of a chosen compatible gluing"]
-theorem eq_glueOfCompatibleFamily (F : TopCat.Sheaf C X) {ι : Type*}
-    (U : ι → Opens X) (V : Opens X) (iUV : ∀ i, U i ⟶ V) (hcover : V ≤ iSup U)
-    (s : ∀ i, ToType (F.obj.obj (Opposite.op (U i))))
-    (hs : TopCat.Presheaf.IsCompatible F.obj U s)
-    (t : ToType (F.obj.obj (Opposite.op V)))
-    (ht : ∀ i, F.obj.map (iUV i).op t = s i) :
-    t = F.glueOfCompatibleFamily U V iUV hcover s hs := sorry
-
 end TopCat.Sheaf
-
 

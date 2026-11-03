@@ -22,9 +22,4 @@ universe u
 
 namespace CategoryTheory
 
-/-- The category of endofunctors of Type u is not u-small. -/
-@[stacks 02C2]
-theorem not_small_type_endofunctor :
-    ¬ Small.{u} (Type u ⥤ Type u) := sorry
-
 end CategoryTheory

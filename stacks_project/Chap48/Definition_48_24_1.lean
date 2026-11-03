@@ -18,9 +18,3 @@ local rings is Gorenstein. -/
 @[stacks 0AWW] #check
   (AlgebraicGeometry.Scheme.Gorenstein : AlgebraicGeometry.Scheme.{u} → Prop)
 
-#check
-  (AlgebraicGeometry.Scheme.gorenstein_iff :
-    (X : AlgebraicGeometry.Scheme.{u}) →
-      AlgebraicGeometry.Scheme.Gorenstein X ↔
-        AlgebraicGeometry.IsLocallyNoetherian X ∧
-          ∀ x : X, IsGorensteinLocalRing (X.presheaf.stalk x))

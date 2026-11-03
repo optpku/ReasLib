@@ -19,5 +19,3 @@ open scoped Bicategory
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicStack.existsLocallyQuasiFiniteFlatSpaceCover :
-  {S : Scheme.{u}} → (X : GroupoidsOver S) → [AlgebraicStack X] → Prop)

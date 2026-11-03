@@ -68,18 +68,6 @@ instance sheafifiedPushforward_additive_of_abelian [Abelian C]
     (((Functor.whiskeringLeft (Opens Y)ᵒᵖ (Opens X)ᵒᵖ C).obj (Opens.map f).op) ⋙
       presheafToSheaf (Opens.grothendieckTopology Y) C).Additive
 
-/-- Sheafified pushforward of abelian-group-valued presheaves preserves finite limits. -/
-noncomputable instance sheafifiedPushforward_preservesFiniteLimits
-    [HasSheafify (Opens.grothendieckTopology Y) AddCommGrpCat.{w}] (f : X ⟶ Y) :
-    PreservesFiniteLimits
-      (sheafifiedPushforward (C := AddCommGrpCat.{w}) f) := sorry
-
-/-- Sheafified pushforward of abelian-group-valued presheaves preserves finite colimits. -/
-noncomputable instance sheafifiedPushforward_preservesFiniteColimits
-    [HasSheafify (Opens.grothendieckTopology Y) AddCommGrpCat.{w}] (f : X ⟶ Y) :
-    PreservesFiniteColimits
-      (sheafifiedPushforward (C := AddCommGrpCat.{w}) f) := sorry
-
 end TopCat.Presheaf
 
 namespace TopCat.Sheaf
@@ -122,16 +110,6 @@ instance pushforward_additive_of_abelian [Abelian C]
     (pushforward C f).Additive where
   map_add := rfl
 
-/-- Pushforward along the identity map is the identity functor on sheaves. -/
-@[simp]
-theorem pushforward_id (X : TopCat.{w}) :
-    pushforward C (𝟙 X) = 𝟭 (X.Sheaf C) := sorry
-
-/-- Successive sheaf pushforwards agree with pushforward along the composite map. -/
-@[simp]
-theorem pushforward_comp (f : X ⟶ Y) (g : Y ⟶ Z) :
-    pushforward C f ⋙ pushforward C g = pushforward C (f ≫ g) := sorry
-
 /-- Pushforward along an isomorphism of spaces is an equivalence between their categories of
 sheaves. -/
 noncomputable def pushforwardEquivalence (f : X ⟶ Y) [IsIso f] :
@@ -140,24 +118,10 @@ noncomputable def pushforwardEquivalence (f : X ⟶ Y) [IsIso f] :
     (eqToIso (congrArg (pushforward C) (IsIso.hom_inv_id f))).symm
     (eqToIso (congrArg (pushforward C) (IsIso.inv_hom_id f)))
 
-/-- The forward functor of `pushforwardEquivalence f` is pushforward along `f`. -/
-@[simp]
-theorem pushforwardEquivalence_functor (f : X ⟶ Y) [IsIso f] :
-    (pushforwardEquivalence (C := C) f).functor = pushforward C f := sorry
-
-/-- The inverse functor of `pushforwardEquivalence f` is pushforward along `inv f`. -/
-@[simp]
-theorem pushforwardEquivalence_inverse (f : X ⟶ Y) [IsIso f] :
-    (pushforwardEquivalence (C := C) f).inverse = pushforward C (inv f) := sorry
-
 /-- Pushforward along an isomorphism is recognized automatically as an equivalence of
 categories. -/
 noncomputable instance pushforwardIsEquivalence (f : X ⟶ Y) [IsIso f] :
     (pushforward C f).IsEquivalence :=
   (pushforwardEquivalence (C := C) f).isEquivalence_functor
-
-/-- Pushforward along an isomorphism preserves finite limits and finite colimits. -/
-theorem pushforward_exact_of_isIso (f : X ⟶ Y) [IsIso f] :
-    exactFunctor (X.Sheaf C) (Y.Sheaf C) (pushforward C f) := sorry
 
 end TopCat.Sheaf

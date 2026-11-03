@@ -23,9 +23,4 @@ universe u
 
 namespace AlgebraicGeometry.WeaklyEtale
 
-/-- A morphism is weakly étale when both its composite with a right factor and
-the right factor are weakly étale. -/
-theorem left_of_comp_right {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
-    (hfg : WeaklyEtale (f ≫ g)) (hg : WeaklyEtale g) : WeaklyEtale f := sorry
-
 end AlgebraicGeometry.WeaklyEtale

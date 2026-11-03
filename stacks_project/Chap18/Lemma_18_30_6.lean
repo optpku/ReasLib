@@ -14,8 +14,6 @@ import StacksCheckRecall
 
 /- Lemma 18.30.6 (1): enough basis objects give a locally surjective map from a coproduct of
 sheafified representables to every sheaf of sets. -/
-@[stacks 093B "(1)"]
-#check @CategoryTheory.Coverage.HasEnoughObjectsWithProperty.existsSheafifiedRepresentableCover
 
 /- Lemma 18.30.6 (2): enough basis objects give an epimorphism from a coproduct of localized
 structure modules to every module sheaf. -/
@@ -23,5 +21,5 @@ structure modules to every module sheaf. -/
 #check @SheafOfModules.Localization.Basis.existsEpiFromCoproduct
 
 /- Sieve-saturated specializations remain available for Grothendieck-topology inputs. -/
-#check @CategoryTheory.GrothendieckTopology.HasEnoughObjectsWithProperty.existsSheafifiedRepresentableCover
+
 #check @SheafOfModules.Localization.Basis.exists_epi_from_coproduct

@@ -32,9 +32,6 @@ and Theorem 59.32.8. Notation: `𝒪_{S, s}ʰ`. -/
 
 /- Definition 59.33.2 (3): the strict henselization of `S` at a geometric point is the
 scheme `Spec` of the étale local ring at that geometric point. -/
-@[stacks 03PS] #check
-  (AlgebraicGeometry.Scheme.strictHenselizationAt :
-    ∀ (S : Scheme.{u}) (s : Scheme.GeometricPoint S), Scheme.{u})
 
 /- Definition 59.33.2 (4): the henselization of `S` at a point is the scheme `Spec` of a
 chosen henselization of the Zariski local ring. -/

@@ -38,20 +38,9 @@ Lemma 76.30.1. Then `geometricFiberComponentCount f` is locally constant.
 The canonical ℕ∞ count represents the finite nonnegative integer count here:
 proper geometric fibres are of finite type over a field, hence Noetherian,
 and therefore have finitely many connected components. -/
-@[stacks 0E1E] #check
-  (AlgebraicGeometry.AlgebraicSpace.isLocallyConstant_geometricFiberComponentCount :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-      [Proper f] → [Flat f] → [FinitePresentation f] →
-      geometricallyReducedFiberLocus f = Set.univ →
-      IsLocallyConstant (geometricFiberComponentCount f))
 
 /- The geometric fibre-component count of a proper, flat, finite-presentation
 morphism of algebraic spaces with reduced geometric fibres is locally constant
 at a point of the target. -/
-#check (AlgebraicGeometry.AlgebraicSpace.eventually_eq_geometricFiberComponentCount :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    [Proper f] → [Flat f] → [FinitePresentation f] →
-    geometricallyReducedFiberLocus f = Set.univ → ∀ (y : Points Y),
-    ∀ᶠ y' in 𝓝 y, geometricFiberComponentCount f y' = geometricFiberComponentCount f y)
 
 end AlgebraicGeometry.AlgebraicSpace

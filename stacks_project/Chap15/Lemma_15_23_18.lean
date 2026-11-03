@@ -26,5 +26,4 @@ reflexive-module API.
 /- Lemma 15.23.18: over a Noetherian normal domain, a finite module is reflexive exactly when it
 is torsion free and `(S₂)`, equivalently when it equals the intersection of its height-one
 localizations inside the generic localization. -/
-@[stacks 0AVB "Lemma 15.23.18"]
-#check @Module.IsReflexive.normalDomain_tfae
+

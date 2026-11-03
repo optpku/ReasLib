@@ -28,12 +28,7 @@ separate ReasLib companions rather than Chapter 10 aliases. -/
 /- Companion views of the same construction. -/
 #check @Algebra.Extension.NaiveCotangent.restrictScalars
 #check @Algebra.Extension.NaiveCotangent.restrictScalarsAlong
-#check @Algebra.Extension.NaiveCotangent.restrictScalars_d_succ_succ
-#check @Algebra.Extension.NaiveCotangent.restrictScalarsAlong_d_succ_succ
-#check @Algebra.Extension.NaiveCotangent.chainMap
-#check @Algebra.Extension.NaiveCotangent.chainMap_id
-#check @Algebra.Extension.NaiveCotangent.chainMap_comp
-#check @Algebra.Extension.NaiveCotangent.generatorsHomotopyEquiv
+
 #check @Algebra.naiveCotangent
 #check @Algebra.naiveCotangentObject
 #check @CommRingCat.Hom.naiveCotangent

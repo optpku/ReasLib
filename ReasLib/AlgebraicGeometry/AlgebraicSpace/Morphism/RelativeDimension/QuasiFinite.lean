@@ -25,12 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A locally finite-type morphism of algebraic spaces is locally quasi-finite
-if and only if it has relative dimension zero at every source point. -/
-@[stacks 04NV]
-theorem locallyQuasiFinite_iff_relativeDimension_zero {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [LocallyOfFiniteType f] :
-    LocallyQuasiFinite f ↔ RelativeDimension f 0 :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

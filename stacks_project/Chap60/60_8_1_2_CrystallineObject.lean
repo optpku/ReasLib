@@ -11,19 +11,10 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Object
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open AlgebraicGeometry.Scheme.Crystalline
+
 open scoped AlgebraicGeometry
 
 universe u v w
-
-#check (CRIS : ∀ (S : Scheme.{u}) (I : S.IdealSheafData)
-    (γ : ∀ V : S.affineOpens, DividedPowers (I.ideal V))
-    (h_compatible :
-      ∀ (V : S.affineOpens) (f : Γ(S, V)),
-        (γ V).IsDPMorphism (γ (S.affineBasicOpen f))
-          (S.presheaf.map (homOfLE (S.basicOpen_le f)).op).hom)
-    (X : Scheme.{u}) (x₀ : X ⟶ I.subscheme),
-    Cat.{u, u + 1})
 
 #check (CrystallineObject.of : ∀ {S : Scheme.{u}} (I : S.IdealSheafData)
     (γ : ∀ V : S.affineOpens, DividedPowers (I.ideal V))

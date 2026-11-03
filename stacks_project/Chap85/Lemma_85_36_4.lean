@@ -32,19 +32,7 @@ simplicial algebraic space over `S`, and `a : U ⟶ X` a proper hypercovering of
 `RΓ(X_étale, K) ⟶ RΓ(U_étale, a⁻¹ K)` is an isomorphism. Here
 `a : Sh(U_étale) ⟶ Sh(X_étale)` is the Section 85.32 spaces-étale augmentation,
 and the map is `(rGammaInverseImageComparison a).app K`. -/
-@[stacks 0DHM] #check
-  (AlgebraicGeometry.AlgebraicSpace.Simplicial.properPlusRGammaInverseImageComparison_app_isIso :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      {U : SimplicialObject (AlgebraicSpace S)}
-      (a : U ⟶ (Functor.const SimplexCategoryᵒᵖ).obj X)
-      (ha : IsProperHypercovering a)
-      (K : DerivedCategory.Plus (Sheaf (spacesEtaleTopology X) AddCommGrpCat.{u + 1})),
-      IsIso ((rGammaInverseImageComparison a).app K))
 
 /- The comparison `RΓ(X_étale, -) ⟶ a⁻¹ ⋙ RΓ(U_étale, -)` is an isomorphism of
 functors on `D⁺(X_étale)` when `a` is a proper hypercovering. -/
-#check (AlgebraicGeometry.AlgebraicSpace.Simplicial.properPlusRGammaInverseImageComparison_isIso :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {U : SimplicialObject (AlgebraicSpace S)}
-    (a : U ⟶ (Functor.const SimplexCategoryᵒᵖ).obj X)
-    (ha : IsProperHypercovering a), IsIso (rGammaInverseImageComparison a))
+

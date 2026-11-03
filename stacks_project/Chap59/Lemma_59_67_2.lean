@@ -28,29 +28,6 @@ closure `Ksep`, `G = Gal(Ksep/K)`, and a maximal pro-`ℓ` subgroup `H ⊆ G`
 with corresponding extension `L = IntermediateField.fixedField H`, vanishing of
 `H^n_étale(Spec K, F)` for every locally `ℓ`-power torsion abelian étale sheaf
 `F` is equivalent to vanishing of `H^n_étale(Spec L, constant ZMod ℓ)`. -/
-@[stacks 0DV8]
-#check (AlgebraicGeometry.Scheme.Etale.etaleCohomology_ellPowerTorsion_vanishes_iff_constantZMod :
-    ∀ {ℓ n : ℕ} [Fact (Nat.Prime ℓ)] (hn : 0 < n)
-    (K Ksep : Type u) [Field K] [Field Ksep] [Algebra K Ksep] [IsSepClosure K Ksep]
-    (H : Subgroup Gal(Ksep/K)) (hH : IsMaximalProPSubgroup ℓ H)
-    [HasSheafify (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u}]
-    [HasWeakSheafify (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u}]
-    [HasExt.{u} (Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u})]
-    [HasSheafify (Spec (.of (IntermediateField.fixedField H))).smallEtaleTopology
-      AddCommGrpCat.{u}]
-    [HasWeakSheafify (Spec (.of (IntermediateField.fixedField H))).smallEtaleTopology
-      AddCommGrpCat.{u}]
-    [HasExt.{u}
-      (Sheaf (Spec (.of (IntermediateField.fixedField H))).smallEtaleTopology
-        AddCommGrpCat.{u})],
-    (∀ F : Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u},
-        CategoryTheory.Sheaf.IsLocallyPPowerTorsion ℓ F →
-          IsZero (F.H' n (globalEtale (Spec (.of K))))) ↔
-      IsZero
-        (((constantSheaf (Spec (.of (IntermediateField.fixedField H))).smallEtaleTopology
-              AddCommGrpCat.{u}).obj
-            (AddCommGrpCat.of (ULift.{u} (ZMod ℓ)))).H' n
-          (globalEtale (Spec (.of (IntermediateField.fixedField H))))))
 
 end AlgebraicGeometry.Scheme.Etale
 

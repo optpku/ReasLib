@@ -108,54 +108,11 @@ def limitOver : Over S :=
 def stageToLimitScheme (n : ℕ) : ξ.stageSpec n ⟶ ξ.limitSpec :=
   Spec.map (ξ.limitCone.cone.stageMap n)
 
-/-- The comparison map from each stage spectrum lies over the base scheme. -/
-theorem stageToLimit_comp (n : ℕ) :
-    ξ.stageToLimitScheme n ≫ ξ.limitToS = ξ.stageToS n := sorry
-
-/-- A formal object system is effective when one object over the limiting
-spectrum realizes all stages compatibly. -/
-def IsEffective : Prop :=
-  ∃ (x : C) (_ : p.obj x = ξ.limitOver) (φ : ∀ n, ξ.objects n ⟶ x),
-    (∀ n, p.IsHomLift
-        (Over.homMk (ξ.stageToLimitScheme n) (ξ.stageToLimit_comp n) :
-          ξ.stageOver n ⟶ ξ.limitOver)
-        (φ n)) ∧
-      (∀ n, ξ.step n ≫ φ (n + 1) = φ n)
-
-/-- Effectiveness is characterized by the existence of a compatible realization
-over the limiting spectrum. -/
-theorem isEffective_iff :
-    ξ.IsEffective ↔
-      ∃ (x : C) (_ : p.obj x = ξ.limitOver) (φ : ∀ n, ξ.objects n ⟶ x),
-        (∀ n, p.IsHomLift
-            (Over.homMk (ξ.stageToLimitScheme n) (ξ.stageToLimit_comp n) :
-              ξ.stageOver n ⟶ ξ.limitOver)
-            (φ n)) ∧
-          (∀ n, ξ.step n ≫ φ (n + 1) = φ n) := sorry
-
-/-- An effective formal object system has a compatible realization over the
-limiting spectrum. -/
-theorem exists_object (h : ξ.IsEffective) :
-    ∃ (x : C) (_ : p.obj x = ξ.limitOver) (φ : ∀ n, ξ.objects n ⟶ x),
-      (∀ n, p.IsHomLift
-          (Over.homMk (ξ.stageToLimitScheme n) (ξ.stageToLimit_comp n) :
-            ξ.stageOver n ⟶ ξ.limitOver)
-          (φ n)) ∧
-        (∀ n, ξ.step n ≫ φ (n + 1) = φ n) := sorry
-
 /-- Pairwise kernels of transition maps of a formal object system have square
 zero: for all `n ≤ m`, `Ker(R_m ⟶ R_n)` squares to zero. -/
 def KernelSquareZero : Prop :=
   ∀ {m n : ℕ} (hmn : n ≤ m),
     RingHom.ker (ξ.ringSystem.transitionMap hmn).hom ^ 2 = ⊥
-
-/-- `KernelSquareZero` means every transition map `R_m ⟶ R_n` for `n ≤ m` has
-square-zero kernel. -/
-theorem kernelSquareZero_iff :
-    ξ.KernelSquareZero ↔
-      ∀ {m n : ℕ} (hmn : n ≤ m),
-        RingHom.ker (ξ.ringSystem.transitionMap hmn).hom ^ 2 = ⊥ :=
-  sorry
 
 end FormalObjectSystem
 

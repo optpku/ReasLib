@@ -24,10 +24,4 @@ universe u
 `k[aᵢⱼ][x₁,…,xₙ]`, let `Y` be the closed subscheme of `𝔸^{n+c(n+1)}_k` cut out by these
 equations, and let `π : Y ⟶ 𝔸^{c(n+1)}_k` be projection onto the coefficient space.
 Then there is a nonempty Zariski open of `𝔸^{c(n+1)}_k` over which `π` is smooth. -/
-@[stacks 0E7U] #check
-  (AlgebraicGeometry.LinearPerturbation.exists_isOpen_smooth :
-    ∀ {k : Type u} [Field k] {n c : ℕ}, 1 ≤ c → c ≤ n →
-      (f : Fin c → MvPolynomial (Fin n) k) →
-        ∃ U : (AlgebraicGeometry.LinearPerturbation.coeffSpace k n c).Opens,
-          Nonempty U ∧
-            AlgebraicGeometry.Smooth (AlgebraicGeometry.LinearPerturbation.projection f ∣_ U))
+

@@ -19,10 +19,4 @@ universe u
 
 namespace CategoryTheory.ModuleCat
 
-/-- Derived extension of scalars preserves cohomological boundedness above. -/
-theorem derivedExtensionOfScalars_isBoundedAbove
-    {R A : Type u} [CommRing R] [CommRing A] (σ : R →+* A)
-    (K : DerivedCategory (ModuleCat.{u} R)) (hK : K.IsBoundedAbove) :
-    ((derivedExtensionOfScalars σ).obj K).IsBoundedAbove := sorry
-
 end CategoryTheory.ModuleCat

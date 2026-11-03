@@ -26,12 +26,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 namespace LocallyOfFiniteType
 
-/-- A locally-of-finite-type morphism of algebraic spaces with Jacobson target has
-Jacobson source. -/
-theorem isJacobson {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [IsJacobson Y] : IsJacobson X :=
-  sorry
-
 end LocallyOfFiniteType
 
 end AlgebraicGeometry.AlgebraicSpace

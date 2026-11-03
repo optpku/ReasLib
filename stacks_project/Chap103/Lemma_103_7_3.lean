@@ -33,11 +33,4 @@ of algebraic stacks and `F` is a locally quasi-coherent étale `𝒪_X`-module
 with the flat base change property, then the étale higher direct image
 `R^i f_* F`, computed with enlarged coefficients, has the flat base change
 property. -/
-@[stacks 0765] #check
-  (AlgebraicGeometry.AlgebraicStack.hasFlatBaseChange_higherDirectImage :
-    ∀ {S : Scheme.{u}}
-    {X Y : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
-    (F : GroupoidsOver.etaleModules X) [IsLocallyQuasiCoherent F]
-    [HasFlatBaseChange F] (i : ℕ),
-      HasFlatBaseChangeLift Y (GroupoidsOver.moduleHigherDirectImage f F i))
+

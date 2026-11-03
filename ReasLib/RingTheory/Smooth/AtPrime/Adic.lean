@@ -28,15 +28,4 @@ universe u v
 
 namespace Algebra
 
-/-- Lemma 15.38.6 (Stacks `07VH`): for a finite-type algebra over a Noetherian ring,
-smoothness at `q` is equivalent to maximal-ideal-adic formal smoothness of the induced map on
-local rings. -/
-@[stacks 07VH "smoothness at a prime via adic formal smoothness"]
-theorem smoothAtPrime_iff_formally_smooth_for_adic_localized_map
-    {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
-    [IsNoetherianRing A] [Algebra.FiniteType A B] (q : PrimeSpectrum B) :
-    SmoothAtPrime A B q ↔
-      (RingHom.localRingHomAt (algebraMap A B) q).formally_smooth_for_adic
-        (maximalIdeal (Localization.AtPrime q.asIdeal)) := sorry
-
 end Algebra

@@ -24,13 +24,6 @@ available as a named instance without introducing a separate pair predicate.
 
 universe u v
 
-/-- Lemma 15.11.8 (09XK): if `(A, I)` is a henselian pair and `A → B` is integral, then
-`(B, Ideal.map (algebraMap A B) I)` is a henselian pair. -/
-@[stacks 09XK "integral extensions of henselian pairs"]
-instance ideal_map_henselianRing_of_isIntegral
-    {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
-    (I : Ideal A) [HenselianRing A I] [Algebra.IsIntegral A B] :
-    HenselianRing B (Ideal.map (algebraMap A B) I) := sorry
 -- Proof strategy: use the Gabber root/idempotent-lifting criterion for both pairs, descend a
 -- finite target configuration to a finite integral `A`-subalgebra, apply henselianity of
 -- `(A, I)`, and transport bijectivity through the quotient and scalar-extension maps.

@@ -51,47 +51,6 @@ abbrev underlyingType (𝒪 : Sheaf J CommRingCat.{max u v}) :
     Sheaf J (Type (max u v)) :=
   (sheafCompose J (forget CommRingCat.{max u v})).obj 𝒪
 
-/-- The zero section of the underlying type-valued sheaf of a commutative-ring sheaf. -/
-def zeroSection (𝒪 : Sheaf J CommRingCat.{max u v}) :
-    Sheaf.terminal J Types.isTerminalPUnit ⟶ underlyingType 𝒪 where
-  hom :=
-    { app := fun U ↦ TypeCat.ofHom fun _ ↦ (0 : 𝒪.obj.obj U)
-      naturality := sorry }
-
-/-- The unit section of the underlying type-valued sheaf of a commutative-ring sheaf. -/
-def oneSection (𝒪 : Sheaf J CommRingCat.{max u v}) :
-    Sheaf.terminal J Types.isTerminalPUnit ⟶ underlyingType 𝒪 where
-  hom :=
-    { app := fun U ↦ TypeCat.ofHom fun _ ↦ (1 : 𝒪.obj.obj U)
-      naturality := sorry }
-
-/-- The canonical map from the sheafification of the empty presheaf to the equalizer of the
-zero and unit sections.  It presents the local nontriviality condition without choosing points
-or stalks. -/
-@[stacks 04EU "local nontriviality map", stacks 05D7]
-def nontrivialityMap (𝒪 : Sheaf J CommRingCat.{max u v}) :
-    (presheafToSheaf J (Type (max u v))).obj (⊥_ (Cᵒᵖ ⥤ Type (max u v))) ⟶
-      equalizer (zeroSection 𝒪) (oneSection 𝒪) :=
-  (((sheafificationAdjunction J (Type (max u v))).homEquiv
-      (⊥_ (Cᵒᵖ ⥤ Type (max u v)))
-      (equalizer (zeroSection 𝒪) (oneSection 𝒪))).symm <|
-    initial.to ((sheafToPresheaf J (Type (max u v))).obj
-      (equalizer (zeroSection 𝒪) (oneSection 𝒪))))
-
-/-- A commutative-ring sheaf on a site is locally ringed when it is locally nontrivial and every
-section is locally either a unit or has unit complement. -/
-@[stacks 04EU, stacks 04H8]
-class IsLocallyRinged (𝒪 : Sheaf J CommRingCat.{max u v}) : Prop
-    extends IsIso (nontrivialityMap 𝒪), LocalUnitDichotomy 𝒪
-
-/-- The two defining conditions assemble into the canonical locally ringed-sheaf instance. -/
-instance isLocallyRinged_of_conditions
-    (𝒪 : Sheaf J CommRingCat.{max u v})
-    [IsIso (nontrivialityMap 𝒪)] [LocalUnitDichotomy 𝒪] :
-    IsLocallyRinged 𝒪 :=
-  { toIsIso := inferInstance
-    toLocalUnitDichotomy := inferInstance }
-
 end LocallyRinged
 
 end CategoryTheory.Sheaf

@@ -27,20 +27,4 @@ noncomputable section
 
 namespace Algebra.CotangentComplex
 
-/-- The ring-hom form of commutativity of a square of morphisms in `CommRingCat`. -/
-theorem commSq_hom {A B A' B' : CommRingCat.{u}}
-    {α : A ⟶ B} {ρ : A ⟶ A'} {β : A' ⟶ B'} {φ : B ⟶ B'}
-    (sq : CommSq ρ α β φ) :
-    β.hom.comp ρ.hom = φ.hom.comp α.hom :=
-  sorry
-
-/-- A commutative square of ring maps with a diagonal making both triangles commute induces
-a scalar-extended map of cotangent complexes homotopic to zero. -/
-theorem map_homotopic_zero
-    {A B A' B' : CommRingCat.{u}} {α : A ⟶ B} {ρ : A ⟶ A'} {β : A' ⟶ B'} {φ : B ⟶ B'}
-    (sq : CommSq ρ α β φ) (κ : B ⟶ A')
-    (h_left : α ≫ κ = ρ) (h_right : κ ≫ β = φ) :
-    Nonempty (Homotopy (map α.hom β.hom ρ.hom φ.hom (commSq_hom sq)) 0) :=
-  sorry
-
 end Algebra.CotangentComplex

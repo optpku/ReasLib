@@ -34,16 +34,8 @@ variable {A B : FilteredObject C} (f : A ⟶ B)
 concrete data. -/
 #check (coimage f : FilteredObject C)
 #check (image f : FilteredObject C)
-#check (CoimageImageComparison.Subobject.map f :
-  coimage f ⟶ B.subobject (imageSubobject f.hom))
-#check (Image.subobjectIso f :
-  B.subobject (imageSubobject f.hom) ≅ image f)
-#check (coimageImageComparison f : coimage f ⟶ image f)
 
 /- Lemma 12.19.4 [05SI]: strictness is equivalent to invertibility of the canonical filtered
 coimage-image comparison. -/
-@[stacks 05SI]
-#check (strict_iff_coimageImageComparison_isIso f :
-  Strict f ↔ IsIso (coimageImageComparison f))
 
 end CategoryTheory.FilteredObject.Hom

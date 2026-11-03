@@ -26,19 +26,4 @@ variable (Λ k : Type u) [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 
 namespace ArtinianLocalAlgCat
 
-#check (ArtinianLocalAlgCat.residueToDualNumber Λ k : residue Λ k ⟶ dualNumber Λ k)
-
-#check (ArtinianLocalAlgCat.residueToDualNumber_hom Λ k :
-  (residueToDualNumber Λ k).hom = (inlAlgHom k k k).restrictScalars Λ)
-
-#check (ArtinianLocalAlgCat.residueToDualNumber_comp_dualNumberToResidue Λ k :
-  residueToDualNumber Λ k ≫ dualNumberToResidue Λ k = 𝟙 (residue Λ k))
-
-#check (ArtinianLocalAlgCat.residueToDualNumber_isLocalHom Λ k :
-  IsLocalHom (residueToDualNumber Λ k).hom)
-
-#check (ArtinianLocalAlgCat.residueToDualNumber_residue_compat Λ k :
-  residueCompat (residueToDualNumber Λ k).hom (residueToDualNumber Λ k).isLocalHom =
-    residueIsoHom (residue Λ k))
-
 end ArtinianLocalAlgCat

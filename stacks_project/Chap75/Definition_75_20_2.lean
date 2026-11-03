@@ -17,5 +17,4 @@ variable {S : AlgebraicGeometry.Scheme.{u}} {B : AlgebraicGeometry.AlgebraicSpac
 `X` and `Y` be algebraic spaces over `B`. They are Tor independent over `B` if, for every
 commutative diagram of geometric points `Spec(k) ⟶ X`, `Spec(k) ⟶ Y`, and `Spec(k) ⟶ B`,
 the étale local rings `𝒪_{X, x̄}` and `𝒪_{Y, ȳ}` are Tor independent over `𝒪_{B, b̄}`. -/
-@[stacks 08IP] #check (AlgebraicGeometry.AlgebraicSpace.TorIndependentOver :
-  CategoryTheory.Over B → CategoryTheory.Over B → Prop)
+

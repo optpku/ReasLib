@@ -15,8 +15,4 @@ universe u
 
 /- Lemma 31.13.11: the inverse image of a locally principal closed subscheme under an arbitrary
 scheme morphism is locally principal. -/
-@[stacks 053P] #check
-  (AlgebraicGeometry.IsLocallyPrincipalClosedSubscheme.pullback_fst :
-    ∀ {S S' Z : AlgebraicGeometry.Scheme.{u}} (f : S' ⟶ S) (i : Z ⟶ S)
-      [AlgebraicGeometry.IsLocallyPrincipalClosedSubscheme i],
-      AlgebraicGeometry.IsLocallyPrincipalClosedSubscheme (pullback.fst f i))
+

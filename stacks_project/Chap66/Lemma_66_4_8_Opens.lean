@@ -34,34 +34,4 @@ universe u w
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-#check (AlgebraicGeometry.AlgebraicSpace.Points.eq_coinduced_mapOfOver :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S} (p : ofOver U ⟶ X)
-    (hp : (MorphismProperty.over (@Etale)).presheaf p)
-    (hsurj : Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) p),
-    instTopologicalSpacePoints X = TopologicalSpace.coinduced (Points.mapOfOver p) inferInstance)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Points.isOpenQuotientMap_mapOfOver :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S} (p : ofOver U ⟶ X)
-    (hp : (MorphismProperty.over (@Etale)).presheaf p)
-    (hsurj : Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) p),
-    IsOpenQuotientMap (Points.mapOfOver p))
-
-#check (AlgebraicGeometry.AlgebraicSpace.OpenSubspace.exists_of_isOpen :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (W : Set (Points X)) (hW : IsOpen W),
-    ∃ U : OpenSubspace X, U.pointsSet = W ∧
-      ∀ V : OpenSubspace X, V.pointsSet = W → ∃! f : V.X ⟶ U.X, f ≫ U.ι = V.ι)
-
-#check (AlgebraicGeometry.AlgebraicSpace.OpenSubspace.pointsSet_subset_iff :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (U V : OpenSubspace X),
-    U.pointsSet ⊆ V.pointsSet ↔ ∃ f : U.X ⟶ V.X, f ≫ V.ι = U.ι)
-
-#check (AlgebraicGeometry.AlgebraicSpace.isZariskiCover_iff_iUnion_pointsSet :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} {I : Type w} [Small.{u} I]
-    (Fi : I → AlgebraicSpace S) (ι : ∀ i, Fi i ⟶ X) [∀ i, IsOpenImmersion (ι i)],
-    IsZariskiCover X Fi ι ↔ ⋃ i, Set.range (Points.map (ι i)) = Set.univ)
-
-#check (AlgebraicGeometry.AlgebraicSpace.ZariskiCover.iUnion_pointsSet :
-  ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} (𝒰 : ZariskiCover X),
-    ⋃ i, Set.range (Points.map (𝒰.f i)) = Set.univ)
-
 end AlgebraicGeometry.AlgebraicSpace

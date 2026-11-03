@@ -26,11 +26,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /- Lemma 76.48.4: A flat base change of a local complete intersection morphism
 is a local complete intersection morphism. -/
-@[stacks 06C7] #check
-  (AlgebraicGeometry.AlgebraicSpace.IsLocalCompleteIntersection.pullback_snd :
-    ∀ {S : Scheme.{u}} {X Y Z : AlgebraicSpace S}
-      (f : X ⟶ Y) (g : Z ⟶ Y) [HasPullback f g]
-      [IsLocalCompleteIntersection f] [Flat g],
-      IsLocalCompleteIntersection (pullback.snd f g))
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -22,9 +22,4 @@ algebraic space over `S`. Let `ω` be a dualizing complex on `X`, in the sense o
 such that the shift of the derived étale stalk of `ω` at a geometric point over `x`
 by `-δ x` is a normalized dualizing complex over the étale local ring is a dimension
 function on `Points X`. -/
-@[stacks 0E53] #check
-  (AlgebraicGeometry.AlgebraicSpace.DerivedQCoh.normalizationDegree_isDimensionFunction :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S}
-      [IsLocallyNoetherian X] [IsQuasiSeparated X]
-      {ω : DerivedQCoh X} (hω : IsDualizingComplex ω),
-      IsDimensionFunction (normalizationDegree hω))
+

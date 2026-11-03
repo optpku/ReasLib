@@ -19,5 +19,4 @@ Lemma 10.36.16 (Tag 0308): transitivity of integral closures.
 
 -- Lemma 10.36.16: if `B'` is the integral closure of `A` in `B` and `C'` is the integral
 -- closure of `B'` in `C`, then `C'` is the integral closure of `A` in `C`.
-@[stacks 0308]
-#check @IsIntegralClosure.trans
+

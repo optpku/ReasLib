@@ -30,27 +30,4 @@ universe u
 
 namespace AlgebraicGeometry.SimplicialObject
 
-/-- The morphism of Zariski ringed sites associated to a morphism of simplicial schemes. -/
-def zariskiRingedHom {V U : SimplicialObject Scheme.{u}} (f : V ⟶ U) :
-    Hom (zariskiRingedSite V) (zariskiRingedSite U) where
-  base := zariskiMap (forgetToTop.map f)
-  structureSheafMap := structureSheafMap f
-
-/-- The underlying site functor of `zariskiRingedHom f` is `zariskiMap` of the underlying
-morphism of simplicial spaces. -/
-theorem zariskiRingedHom_base {V U : SimplicialObject Scheme.{u}} (f : V ⟶ U) :
-    (zariskiRingedHom f).base = zariskiMap (forgetToTop.map f) :=
-  rfl
-
-/-- Module pushforward along `zariskiRingedHom f` is a right adjoint, so module pullback exists. -/
-theorem zariskiRingedHom.modulePushforward_isRightAdjoint
-    {V U : SimplicialObject Scheme.{u}} (f : V ⟶ U) :
-    ((zariskiRingedHom f).modulePushforward.{u}).IsRightAdjoint :=
-  (SheafOfModules.PullbackConstruction.adjunction.{u} (structureSheafMap f)).isRightAdjoint
-
-/-- `modulePullback f` is module pullback along `zariskiRingedHom f`. -/
-theorem modulePullback_eq {V U : SimplicialObject Scheme.{u}} (f : V ⟶ U) :
-    modulePullback f = (zariskiRingedHom f).modulePullback.{u} :=
-  rfl
-
 end AlgebraicGeometry.SimplicialObject

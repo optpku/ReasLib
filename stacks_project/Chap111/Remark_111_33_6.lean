@@ -63,6 +63,4 @@ end
 
 /- Remark 111.33.6 (8): a morphism of schemes is an open immersion exactly when it
 is isomorphic over its target to the inclusion of an open subscheme. -/
-@[stacks 02EY] #check (AlgebraicGeometry.Scheme.Hom.isOpenImmersion_iff_exists_iso :
-  ∀ {V X : Scheme.{u}} (f : V ⟶ X),
-    IsOpenImmersion f ↔ ∃ (U : X.Opens) (e : V ≅ U.toScheme), e.hom ≫ U.ι = f)
+

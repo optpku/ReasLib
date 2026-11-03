@@ -27,11 +27,6 @@ is finite locally free of some rank `d` with `Nat.Coprime d ℓ`. -/
 def IsConstantDegreePrimeTo (f : X ⟶ S) (ℓ : ℕ) : Prop :=
   ∃ d : ℕ, Nat.Coprime d ℓ ∧ IsFiniteLocallyFreeOfRank f d
 
-/-- Constant degree prime to `ℓ` means some finite locally free rank coprime to `ℓ`. -/
-theorem isConstantDegreePrimeTo_iff (f : X ⟶ S) (ℓ : ℕ) :
-    IsConstantDegreePrimeTo f ℓ ↔
-      ∃ d : ℕ, Nat.Coprime d ℓ ∧ IsFiniteLocallyFreeOfRank f d := sorry
-
 end AlgebraicGeometry.Scheme.FiniteEtale
 
 end

@@ -42,29 +42,4 @@ def IsPrimeAlgebraic (K : Type u) [Field K] : Prop :=
   ∃ p : ℕ, ∃ hp : p.Prime, ∃ hchar : CharP K p,
     IsAlgebraicOverZMod K p hchar
 
-/-- A prime and a characteristic-`p` algebraicity witness construct the prime-field branch. -/
-@[stacks 0BR7 "prime-field algebraic constructor"]
-theorem isPrimeAlgebraic_of
-    {K : Type u} [Field K] (p : ℕ) (hp : p.Prime)
-    (hchar : CharP K p) (hAlg : IsAlgebraicOverZMod K p hchar) :
-    IsPrimeAlgebraic K := sorry
-
-/-- For a field extension, power-surjectivity is equivalent to surjectivity, a positive-characteristic
-purely inseparable extension, or algebraicity over a prime field. -/
-@[stacks 0BR7]
-theorem iff_isPowerSurjective
-    {k : Type u} {K : Type v} [Field k] [Field K] [Algebra k K] :
-    RingHom.IsPowerSurjective (algebraMap k K) ↔
-      Function.Surjective (algebraMap k K) ∨
-        (ringChar k ≠ 0 ∧ IsPurelyInseparable k K) ∨ IsPrimeAlgebraic K := sorry
-
-/-- Every target element has a positive power in the source image exactly in the surjective,
-positive-characteristic purely inseparable, or prime-field-algebraic cases. -/
-@[stacks 0BR7]
-theorem iff_forall_pow_mem_range
-    {k : Type u} {K : Type v} [Field k] [Field K] [Algebra k K] :
-    (∀ x : K, ∃ n : ℕ, 0 < n ∧ x ^ n ∈ (algebraMap k K).range) ↔
-      Function.Surjective (algebraMap k K) ∨
-        (ringChar k ≠ 0 ∧ IsPurelyInseparable k K) ∨ IsPrimeAlgebraic K := sorry
-
 end FieldExtension

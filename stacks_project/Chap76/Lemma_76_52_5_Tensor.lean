@@ -31,10 +31,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.ModuleDerived
 
 variable {S : Scheme.{u}}
-/-- The fixed-right derived tensor product of objects of `D(𝒪_X)` on an algebraic space. -/
-noncomputable abbrev tensorObj {X : AlgebraicSpace S}
-    [DerivedTensor.Right.Has (C := X.Modules)] (K M : ModuleDerived X) :
-    ModuleDerived X :=
-  DerivedTensor.Right.obj K M
 
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived

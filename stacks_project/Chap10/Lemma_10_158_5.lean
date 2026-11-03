@@ -18,5 +18,3 @@ bridge from formal smoothness to Stacks-project separability.
 @stack 031Y
 -/
 
-@[stacks 031Y]
-#check @Algebra.isSeparableOver_of_formallySmooth

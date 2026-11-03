@@ -38,24 +38,11 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The structure sheaf of an algebraic space, viewed as a module over itself, is
-quasi-coherent. -/
-abbrev instIsQuasicoherent_structureSheaf {S : Scheme.{u}} (X : AlgebraicSpace S) :
-    (SheafOfModules.unit (structureSheaf X) : X.Modules).IsQuasicoherent :=
-  AlgebraicGeometry.AlgebraicSpace.Modules.instIsQuasicoherentUnit X
-
 end AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}} {B B' X : AlgebraicSpace S}
-variable (b : B' ⟶ B) (E : ClosedSubspace B') (f : X ⟶ B) (F : X.Modules)
-
-#check (AlgebraicGeometry.AlgebraicSpace.strictTransformModule b E f F :
-  (strictTransformAmbient b f).Modules)
+variable (b : B' ⟶ B) (E : ClosedSubspace B') (f : X ⟶ B) 
 
 section
-variable [QuasiCompact (strictTransformOpenComplement b E f).ι]
-
-#check (AlgebraicGeometry.AlgebraicSpace.strictTransform b E f :
-  ClosedSubspace (strictTransformAmbient b f))
 
 end

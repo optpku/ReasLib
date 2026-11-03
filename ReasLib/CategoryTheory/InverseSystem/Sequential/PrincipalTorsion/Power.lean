@@ -74,51 +74,16 @@ abbrev PowerPresentation.row {r : R} {F : SequentialInverseSystem C}
   ShortComplex.mk (P.inclusion n) (F.stepMap (n : ℕ))
     (P.inclusion_comp_stepMap n)
 
-/-- A row selected by a power presentation is short exact. -/
-theorem PowerPresentation.row_shortExact
-    {r : R} {F : SequentialInverseSystem C}
-    (P : PowerPresentation r F) (n : ℕ+) :
-    (P.row n).ShortExact := sorry
-
 /-- A sequential inverse system admits a presentation by principal-power rows.  The presentation
 is explicit data, while this predicate records only its existence. -/
 @[stacks 0H39 "existence of a principal-power presentation"]
 def IsPowerPresented (r : R) (F : SequentialInverseSystem C) : Prop :=
   Nonempty (PowerPresentation r F)
 
-/-- Existence of a power presentation in terms of its stagewise short exact rows. -/
-theorem isPowerPresented_iff (r : R) (F : SequentialInverseSystem C) :
-    IsPowerPresented r F ↔
-      ∀ n : ℕ+, ∃ (ι : F.obj (op 1) ⟶ F.obj (op ((n : ℕ) + 1)))
-        (hι : ι ≫ F.stepMap (n : ℕ) = 0),
-        (ShortComplex.mk ι (F.stepMap (n : ℕ)) hι).ShortExact ∧
-          toFirst F n ≫ ι =
-            CategoryTheory.Linear.PrincipalPower.smulPow r
-              (F.obj (op ((n : ℕ) + 1))) (n : ℕ) := sorry
-
-/-- A power presentation exists exactly when every stage `n ≥ 1` admits a short exact power
-row with the required scalar-power return endomorphism. -/
-@[stacks 0H39 "one-based principal-power presentation"]
-theorem isPowerPresented_iff_one_le (r : R) (F : SequentialInverseSystem C) :
-    IsPowerPresented r F ↔
-      ∀ n : ℕ, 1 ≤ n →
-        ∃ (ι : F.obj (op 1) ⟶ F.obj (op (n + 1)))
-          (hι : ι ≫ F.stepMap n = 0),
-          (ShortComplex.mk ι (F.stepMap n) hι).ShortExact ∧
-            F.transitionMap (Nat.succ_le_succ (Nat.zero_le n)) ≫ ι =
-              CategoryTheory.Linear.PrincipalPower.smulPow r
-                (F.obj (op (n + 1))) n := sorry
-
 section Abelian
 
 variable {R : Type w} [CommRing R]
 variable {C : Type u} [Category.{v} C] [Abelian C] [Linear R C]
-
-/-- A principal torsion presentation exists exactly when a principal-power presentation exists. -/
-@[stacks 0H39 "step and power presentations are equivalent"]
-theorem isPowerPresented_iff_isPresented
-    (r : R) (F : SequentialInverseSystem C) :
-    IsPowerPresented r F ↔ IsPresented r F := sorry
 
 end Abelian
 

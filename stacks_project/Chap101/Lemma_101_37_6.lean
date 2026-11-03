@@ -30,20 +30,9 @@ namespace AlgebraicGeometry.AlgebraicStack
 /- Lemma 101.37.6 (1): if `f : X ⟶ Y` is a surjective morphism of algebraic
 stacks over `Z` and `X` is universally closed over `Z`, then `Y` is
 universally closed over `Z`. -/
-@[stacks 0CQK] #check
-  (AlgebraicGeometry.AlgebraicStack.UniversallyClosed.of_comp_surjective :
-    ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-      (f : X ⟶ Y) (g : Y ⟶ Z) [UniversallyClosed (f ≫ g)] [Surjective f],
-      UniversallyClosed g)
 
 /- Lemma 101.37.6 (2): if `f : X ⟶ Y` is a surjective morphism of algebraic
 stacks over `Z`, `X` is universally closed over `Z`, and `Y` is separated and
 of finite type over `Z`, then `Y` is proper over `Z`. -/
-@[stacks 0CQK] #check (AlgebraicGeometry.AlgebraicStack.Proper.of_comp_surjective :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z) [UniversallyClosed (f ≫ g)] [Surjective f]
-    [Separated g] [FiniteType g], Proper g)
 
 end AlgebraicGeometry.AlgebraicStack

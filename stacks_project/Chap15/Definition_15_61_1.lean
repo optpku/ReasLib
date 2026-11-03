@@ -33,7 +33,5 @@ variable (A B : Type u) [CommRing A] [Algebra R A] [CommRing B] [Algebra R B]
 
 #check @CategoryTheory.ModuleCat.Tor.obj
 #check @CategoryTheory.ModuleCat.Tor.IsIndependent
-#check @CategoryTheory.ModuleCat.Tor.IsIndependent.isZero
-#check @CategoryTheory.ModuleCat.Tor.IsIndependent.iff_succ
 
 end

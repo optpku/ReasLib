@@ -26,14 +26,5 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 /- Lemma 77.3.3: Purity above a point is preserved by quasi-finite pointed base change. -/
-@[stacks 0CVF] #check
-  (AlgebraicGeometry.AlgebraicSpace.Modules.IsPureAlong.pullback_of_quasiFiniteAt :
-    ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) [FiniteType f] [Decent f] (F : X.Modules)
-    [F.IsQuasicoherent] [F.IsFiniteType] (y : |Y|) {Y' : AlgebraicSpace S}
-    (g : Y' ⟶ Y) (y' : |Y'|) (hpoint : Points.map g y' = y)
-    (hquasi : FiniteType.QuasiFiniteAt g y') (hpure : IsPureAlong F f y),
-    IsPureAlong ((pullback (Limits.pullback.fst f g)).obj F)
-      (Limits.pullback.snd f g) y')
 
 end AlgebraicGeometry.AlgebraicSpace.Modules

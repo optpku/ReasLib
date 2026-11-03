@@ -29,10 +29,4 @@ variable {F : Type (u + 1)} [Category.{u + 1} F]
 
 namespace CategoryTheory.Functor
 
-/-- A predeformation category with a versal formal object satisfies Schlessinger's
-condition (S1). -/
-theorem hasSchlessingerS1_of_isVersal (p : F ⥤ ArtinianLocalAlgCat Λ k)
-    [IsPredeformationCategory p] (ξ : FormalObject p) [FormalObject.IsVersal ξ] :
-    HasSchlessingerS1 p := sorry
-
 end CategoryTheory.Functor

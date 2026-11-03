@@ -46,11 +46,6 @@ abbrev commSq {X S : Scheme.{u}} {f : X ⟶ S}
     (sq : DvrValuativeCommSq f) :=
   sq.toValuativeCommSq.commSq
 
-/-- The valuation ring of a DVR-valuative square is canonically a discrete valuation ring. -/
-instance instIsDiscreteValuationRing {X S : Scheme.{u}} {f : X ⟶ S}
-    (sq : DvrValuativeCommSq f) :
-    IsDiscreteValuationRing sq.toValuativeCommSq.R := sorry
-
 end DvrValuativeCommSq
 
 namespace ValuativeCriterion
@@ -71,24 +66,6 @@ def Existence : MorphismProperty Scheme :=
 @[stacks 0207 "DVR valuative uniqueness criterion"]
 def Uniqueness : MorphismProperty Scheme :=
   fun _ _ f ↦ ∀ sq : DvrValuativeCommSq f, Subsingleton sq.commSq.LiftStruct
-
-/-- The DVR-valuative criterion is equivalent to its existence and uniqueness parts. -/
-@[stacks 0208 "DVR valuative criterion decomposition"]
-theorem iff {X S : Scheme.{u}} {f : X ⟶ S} :
-    ValuativeCriterion.DVR f ↔
-      ValuativeCriterion.DVR.Existence f ∧ ValuativeCriterion.DVR.Uniqueness f := sorry
-
-/-- A morphism satisfying the DVR-valuative criterion has the DVR existence property. -/
-@[stacks 05JY "DVR valuative existence projection"]
-theorem existence {X S : Scheme.{u}} {f : X ⟶ S}
-    (h : ValuativeCriterion.DVR f) :
-    ValuativeCriterion.DVR.Existence f := sorry
-
-/-- A morphism satisfying the DVR-valuative criterion has the DVR uniqueness property. -/
-@[stacks 0207 "DVR valuative uniqueness projection"]
-theorem uniqueness {X S : Scheme.{u}} {f : X ⟶ S}
-    (h : ValuativeCriterion.DVR f) :
-    ValuativeCriterion.DVR.Uniqueness f := sorry
 
 end DVR
 

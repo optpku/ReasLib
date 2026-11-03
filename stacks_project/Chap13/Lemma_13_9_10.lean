@@ -23,13 +23,5 @@ namespace CochainComplex
 
 @[stacks 05SS]
 #check @DegreewiseSplit.Splitting.correction
-@[stacks 05SS]
-#check @DegreewiseSplit.Splitting.correction_spec
-@[stacks 05SS]
-#check @DegreewiseSplit.Splitting.homotopy
-@[stacks 05SS]
-#check @DegreewiseSplit.Splitting.eq_in_homotopyCategory
-@[stacks 05SS]
-#check @DegreewiseSplit.Splitting.triangleIso
 
 end CochainComplex

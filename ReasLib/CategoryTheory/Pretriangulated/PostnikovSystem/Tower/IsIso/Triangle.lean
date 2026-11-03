@@ -30,9 +30,4 @@ variable {D : Type u} [Category.{v} D] [Limits.HasZeroObject D] [HasShift D ℤ]
   [∀ n : ℤ, Functor.Additive (shiftFunctor D n)] [Pretriangulated D]
 variable {T T' : Tower D}
 
-/-- A levelwise-invertible tower morphism induces an isomorphism at every stage triangle. -/
-@[stacks 0D8Z]
-theorem triangleMorphism {f : T ⟶ T'} (hf : f.IsLevelwiseIso) (n : ℕ) :
-    IsIso (Hom.triangleMorphism f n) := sorry
-
 end CategoryTheory.PostnikovSystem.Tower.Hom.IsLevelwiseIso

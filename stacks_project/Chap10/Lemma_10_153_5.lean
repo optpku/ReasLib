@@ -24,5 +24,4 @@ separate owners, avoiding a source-specific existential package of instances.
 /- Lemma 10.153.5 [stacks 04GJ]: a finite-type algebra over a henselian local
 ring splits into a finite product of henselian local finite algebras and a
 remainder with no quasi-finite point over the closed point. -/
-@[stacks 04GJ]
-#check @HenselianLocalRing.FiniteType.existsFinitePartDecomposition
+

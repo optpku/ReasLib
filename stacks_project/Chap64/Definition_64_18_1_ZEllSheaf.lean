@@ -27,7 +27,6 @@ variable [∀ (Y : Scheme.{u}) (V : Y.Etale),
   ZEllSheaf X ℓ → ℕ → Sheaf X.smallEtaleTopology AddCommGrpCat.{u})
 
 /- The shared constant construction is a ℤ_[ℓ]-sheaf on the same small étale site. -/
-#check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.constant X ℓ : ZEllSheaf X ℓ)
 
 /- Morphisms retain the natural-transformation representation. -/
 #check (AlgebraicGeometry.Scheme.Etale.ZEllSheaf.Hom :

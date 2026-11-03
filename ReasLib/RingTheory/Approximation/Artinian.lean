@@ -240,16 +240,6 @@ theorem exists_contains_finset
   exact hdir.exists_mem_subset_of_finset_subset_biUnion
     (fun x _ ↦ Set.mem_iUnion.mpr (S.exists_mem x))
 
-/-- Lemma 16.11.1: an Artinian local algebra in positive characteristic whose
-residue-field cotangent homology is finite-dimensional admits a directed
-Artinian approximation system. -/
-@[stacks 07FG]
-theorem nonempty
-    {k : Type u} [Field k] {A : Type v} [CommRing A] [IsArtinianRing A]
-    [IsLocalRing A] [Algebra k A] {p : ℕ} [Fact p.Prime] [CharP k p]
-    [FiniteDimensional (ResidueField A) (Algebra.H1Cotangent k (ResidueField A))] :
-    Nonempty (System.{u, v, max u v} k A) := sorry
-
 end System
 
 end Algebra.ArtinianApproximation

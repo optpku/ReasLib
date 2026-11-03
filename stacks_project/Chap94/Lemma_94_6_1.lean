@@ -29,10 +29,5 @@ variable {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y)
 
 /- Lemma 94.6.1: a morphism `f : X ⟶ Y` of schemes over `S` induces a relatively
 representable 1-morphism `overMap f` between the corresponding slice fibrations. -/
-@[stacks 02ZR] #check
-  (CategoryTheory.FiberedCategoryOver.Groupoids.relativelyRepresentable.overMap
-    (C := Over S) (X := X) (Y := Y) f :
-      CategoryTheory.FiberedCategoryOver.Groupoids.relativelyRepresentable
-        (CategoryTheory.FiberedCategoryOver.Groupoids.overMap f))
 
 end

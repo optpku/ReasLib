@@ -32,13 +32,4 @@ namespace AlgebraicGeometry.Scheme.Modules.IsAmple
 
 variable {X : Scheme.{u}}
 
-/-- A coherent module is an epimorphic image of a finite coproduct of integral powers of an
-ample invertible module. -/
-@[stacks 0B5T "finite tensor-power presentation from ampleness"]
-theorem exists_epi_from_tensorPowers
-    {L : X.Modules} [L.Invertible] (hL : IsAmple L)
-    (F : X.Modules) [F.IsCoherent] :
-    ∃ (r : ℕ) (d : Fin r → ℤ)
-      (π : (∐ fun j : Fin r ↦ L ^⊗ d j) ⟶ F), Epi π := sorry
-
 end AlgebraicGeometry.Scheme.Modules.IsAmple

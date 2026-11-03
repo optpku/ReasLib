@@ -22,17 +22,8 @@ namespace AlgebraicGeometry.AlgebraicSpace
 `f : X ⟶ ofOver (Over.mk σ)` is a monomorphism of algebraic spaces over `S`
 toward `Spec (CommRingCat.of k)`, then either `IsEmpty (Points X)` or `IsIso f`,
 so `X` is empty or equal to `Spec (CommRingCat.of k)`. -/
-@[stacks 06MG] #check
-  (AlgebraicGeometry.AlgebraicSpace.isEmpty_or_isIso_of_mono_over_field :
-    ∀ {S : Scheme.{u}} {k : Type u} [Field k] {X : AlgebraicSpace S}
-      (σ : Spec (CommRingCat.of k) ⟶ S) (f : X ⟶ ofOver (Over.mk σ)) [Mono f],
-      IsEmpty (Points X) ∨ IsIso f)
 
 /- A monomorphism of algebraic spaces over a scheme `S` toward
 `Spec (CommRingCat.of k)` is an isomorphism if and only if `X` is nonempty. -/
-#check (AlgebraicGeometry.AlgebraicSpace.isIso_iff_nonempty_of_mono_over_field :
-  ∀ {S : Scheme.{u}} {k : Type u} [Field k] {X : AlgebraicSpace S}
-    (σ : Spec (CommRingCat.of k) ⟶ S) (f : X ⟶ ofOver (Over.mk σ)) [Mono f],
-    IsIso f ↔ Nonempty (Points X))
 
 end AlgebraicGeometry.AlgebraicSpace

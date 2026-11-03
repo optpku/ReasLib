@@ -274,12 +274,6 @@ theorem expectedDim_eq (n : ℕ) :
     (3 * (n + 1) : ℤ) - 10 = 3 * (n : ℤ) - 7 := by
   ring
 
-/-- For `1 ≤ n`, the locus of linearly dependent triples over a field has
-topological Krull dimension `2 * n + 4`. -/
-theorem topologicalKrullDim_dependentLocus {k : Type u} [Field k] {n : ℕ}
-    (hn : 1 ≤ n) : topologicalKrullDim (dependentLocus k n) = 2 * n + 4 :=
-  sorry
-
 /-- The expected dimension of triples with zero cubic restriction exceeds the
 dependent-locus dimension exactly when `12 ≤ n`. This dimension comparison does not
 assert existence of an independent triple for every cubic. -/

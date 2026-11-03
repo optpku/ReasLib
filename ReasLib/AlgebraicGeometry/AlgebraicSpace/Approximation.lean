@@ -61,73 +61,7 @@ theorem sectionsCocone_pt {S : Scheme.{u}} {J : Type u} [Category J] {X : Algebr
     (sectionsCocone F ι T).pt = X.functorOfPoints.obj (op T) :=
   rfl
 
-/-- A small filtered diagram of algebraic spaces with coprojections to `X` is a qcqs étale
-approximation if the objects are quasi-compact and absolutely quasi-separated, the transitions and
-coprojections are étale and surjective, the diagram is a colimit in the fppf sheaf category,
-and sections on quasi-compact schemes over `S` recover the sections of `X`. -/
-@[mk_iff]
-structure IsQCQSEtaleApproximation {S : Scheme.{u}} {J : Type u} [SmallCategory J]
-    [IsFiltered J] {X : AlgebraicSpace S} (F : J ⥤ AlgebraicSpace S)
-    (ι : F ⟶ (Functor.const J).obj X) : Prop where
-  /-- Each object of the diagram is a quasi-compact algebraic space. -/
-  isQuasiCompact_obj (j : J) : IsQuasiCompact (F.obj j)
-  /-- Each object of the diagram is an absolutely quasi-separated algebraic space. -/
-  isQuasiSeparated_obj (j : J) : IsAbsolutelyQuasiSeparated (F.obj j)
-  /-- Transition morphisms of the diagram are étale. -/
-  etale_map {j j' : J} (f : j ⟶ j') : Etale (F.map f)
-  /-- Transition morphisms of the diagram are surjective. -/
-  surjective_map {j j' : J} (f : j ⟶ j') : Surjective (F.map f)
-  /-- Coprojections to `X` are étale. -/
-  etale_ι (j : J) : Etale (ι.app j)
-  /-- Coprojections to `X` are surjective. -/
-  surjective_ι (j : J) : Surjective (ι.app j)
-  /-- The diagram is a colimit in the category of fppf sheaves on `Over S`. -/
-  isColimit_toSheaf : Nonempty (IsColimit (toSheaf.mapCocone (Cocone.mk X ι)))
-  /-- On every quasi-compact scheme `T` over `S`, sections of the diagram colimit to sections of
-  `X`. -/
-  isColimit_sections (T : Over S) [CompactSpace T.left] :
-    Nonempty (IsColimit (sectionsCocone F ι T))
-
 namespace IsQCQSEtaleApproximation
-
-/-- Assemble a qcqs étale-surjective sheaf-colimit approximation from its named conditions. -/
-def of {S : Scheme.{u}} {J : Type u} [SmallCategory J] [IsFiltered J]
-    {X : AlgebraicSpace S} {F : J ⥤ AlgebraicSpace S}
-    {ι : F ⟶ (Functor.const J).obj X}
-    (isQuasiCompact_obj : ∀ j, IsQuasiCompact (F.obj j))
-    (isQuasiSeparated_obj : ∀ j, IsAbsolutelyQuasiSeparated (F.obj j))
-    (etale_map : ∀ {j j'} (f : j ⟶ j'), Etale (F.map f))
-    (surjective_map : ∀ {j j'} (f : j ⟶ j'), Surjective (F.map f))
-    (etale_ι : ∀ j, Etale (ι.app j))
-    (surjective_ι : ∀ j, Surjective (ι.app j))
-    (isColimit_toSheaf : Nonempty (IsColimit (toSheaf.mapCocone (Cocone.mk X ι))))
-    (isColimit_sections :
-      ∀ (T : Over S) [CompactSpace T.left], Nonempty (IsColimit (sectionsCocone F ι T))) :
-    IsQCQSEtaleApproximation F ι where
-  isQuasiCompact_obj := isQuasiCompact_obj
-  isQuasiSeparated_obj := isQuasiSeparated_obj
-  etale_map := etale_map
-  surjective_map := surjective_map
-  etale_ι := etale_ι
-  surjective_ι := surjective_ι
-  isColimit_toSheaf := isColimit_toSheaf
-  isColimit_sections := isColimit_sections
-
-/-- A qcqs étale approximation has quasi-compact absolutely quasi-separated objects, étale surjective
-transitions and coprojections, a sheaf colimit, and a sections colimit on quasi-compact schemes. -/
-theorem spec {S : Scheme.{u}} {J : Type u} [SmallCategory J] [IsFiltered J]
-    {X : AlgebraicSpace S} (F : J ⥤ AlgebraicSpace S)
-    (ι : F ⟶ (Functor.const J).obj X) (h : IsQCQSEtaleApproximation F ι) :
-    (∀ j, IsQuasiCompact (F.obj j) ∧ IsAbsolutelyQuasiSeparated (F.obj j)) ∧
-      (∀ {j j'} (f : j ⟶ j'), Etale (F.map f) ∧ Surjective (F.map f)) ∧
-        (∀ j, Etale (ι.app j) ∧ Surjective (ι.app j)) ∧
-          Nonempty (IsColimit (toSheaf.mapCocone (Cocone.mk X ι))) ∧
-            ∀ (T : Over S), CompactSpace T.left →
-              Nonempty (IsColimit (sectionsCocone F ι T)) :=
-  ⟨fun j => ⟨h.isQuasiCompact_obj j, h.isQuasiSeparated_obj j⟩,
-    fun f => ⟨h.etale_map f, h.surjective_map f⟩,
-    fun j => ⟨h.etale_ι j, h.surjective_ι j⟩,
-    h.isColimit_toSheaf, fun T hT => h.isColimit_sections T⟩
 
 end IsQCQSEtaleApproximation
 
@@ -177,30 +111,5 @@ theorem spec {S : Scheme.{u}} {J : Type u} [SmallCategory J] [IsFiltered J]
   ⟨h.isScheme_obj, h.isLocalIso_map, h.isLocalIso_ι⟩
 
 end IsQCQSLocalIsoApproximation
-
-/-- A quasi-compact reasonable algebraic space over an arbitrary scheme is a filtered
-colimit of quasi-compact absolutely quasi-separated algebraic spaces in fppf sheaves and on
-sections over quasi-compact schemes. Transitions and coprojections are étale and surjective.
-When the target is a scheme, the same diagram consists of schemes and its transitions and
-coprojections are local isomorphisms. -/
-theorem exists_qcqs_etale_approximation {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsQuasiCompact X] [IsReasonable X] :
-    ∃ (J : Type u) (_ : SmallCategory J) (_ : IsFiltered J)
-      (F : J ⥤ AlgebraicSpace S) (ι : F ⟶ (Functor.const J).obj X),
-      IsQCQSEtaleApproximation F ι ∧
-        (IsScheme X → IsQCQSLocalIsoApproximation F ι) :=
-  sorry
-
-/-- A quasi-compact reasonable scheme, viewed as an algebraic space, admits a filtered
-qcqs étale approximation whose objects are schemes and whose transitions and coprojections
-are local isomorphisms. -/
-theorem exists_qcqs_localIso_approximation {S : Scheme.{u}} (X : AlgebraicSpace S)
-    [IsQuasiCompact X] [IsReasonable X] [IsScheme X] :
-    ∃ (J : Type u) (_ : SmallCategory J) (_ : IsFiltered J)
-      (F : J ⥤ AlgebraicSpace S) (ι : F ⟶ (Functor.const J).obj X),
-      IsQCQSEtaleApproximation F ι ∧ IsQCQSLocalIsoApproximation F ι :=
-by
-  obtain ⟨J, hJ, hFiltered, F, ι, h, hScheme⟩ := exists_qcqs_etale_approximation X
-  exact ⟨J, hJ, hFiltered, F, ι, h, hScheme inferInstance⟩
 
 end AlgebraicGeometry.AlgebraicSpace

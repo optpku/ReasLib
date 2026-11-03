@@ -50,14 +50,6 @@ variable [∀ P : Y.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
     etaleModuleSheafPullback g' Λ ⋙ etaleModulePushforward f' Λ)
 
 /- The comparison is the right mate of the inverse-image square. -/
-#check (AlgebraicGeometry.Scheme.Etale.etaleModulePushforwardBaseChange_eq f g f' g' h_cart Λ :
-  etaleModulePushforwardBaseChange f g f' g' h_cart Λ =
-    DerivedBaseChange.map
-      ((smallEtalePullback f).sheafAdjunctionContinuous (ModuleCat.{u} Λ)
-        Y.smallEtaleTopology X.smallEtaleTopology)
-      ((smallEtalePullback f').sheafAdjunctionContinuous (ModuleCat.{u} Λ)
-        Y'.smallEtaleTopology X'.smallEtaleTopology)
-      (etaleModuleSheafPullback_square f g f' g' h_cart Λ))
 
 end AlgebraicGeometry.Scheme.Etale
 

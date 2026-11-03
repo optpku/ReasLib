@@ -36,33 +36,4 @@ def quotientByIdeals (f : R →+* A) (I : Ideal R) (J : Ideal A)
     (hIJ : I.map f ≤ J) : R ⧸ I →+* A ⧸ J :=
   Ideal.quotientMap J f (Ideal.map_le_iff_le_comap.mp hIJ)
 
-/-- If the composite `R → A → A ⧸ J` is surjective, then its canonical
-comparison from the quotient by `J.comap f` is bijective.  This is the
-map-first first stage of an ideal-power quotient tower. -/
-theorem quotientMap_bijective_of_surjective
-    (f : R →+* A) (J : Ideal A)
-    (h_surjective : Function.Surjective ((Ideal.Quotient.mk J).comp f)) :
-    Function.Bijective
-      ((Ideal.quotientMap J f le_rfl) : R ⧸ (Ideal.comap f J) →+* A ⧸ J) := sorry
-
-/-- The quotient of a ring homomorphism sends a residue class to the residue
-class of its image. -/
-@[simp]
-theorem quotientByIdeal_mk (f : R →+* A) (I : Ideal R) (x : R) :
-    f.quotientByIdeal I (Ideal.Quotient.mk I x) =
-      Ideal.Quotient.mk (I.map f) (f x) := sorry
-
-/-- A quotient map by compatible ideals sends the class of `x` to the class
-of `f x`. -/
-@[simp]
-theorem quotientByIdeals_mk (f : R →+* A) (I : Ideal R) (J : Ideal A)
-    (hIJ : I.map f ≤ J) (x : R) :
-    f.quotientByIdeals I J hIJ (Ideal.Quotient.mk I x) =
-      Ideal.Quotient.mk J (f x) := sorry
-
-/-- Quotienting a ring homomorphism commutes with the canonical quotient maps. -/
-theorem quotientByIdeal_comp_mk (f : R →+* A) (I : Ideal R) :
-    (f.quotientByIdeal I).comp (Ideal.Quotient.mk I) =
-      (Ideal.Quotient.mk (I.map f)).comp f := sorry
-
 end RingHom

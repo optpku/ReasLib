@@ -51,12 +51,6 @@ canonical `κ(x)`-vector space of relative tangent vectors. -/
 abbrev tangentSpaceAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X) : Type _ :=
   relativeTangentSpaceAt f x
 
-/-- The tangent space `tangentSpaceAt f x` is definitionally equal to the relative tangent space
-`relativeTangentSpaceAt f x`. -/
-@[stacks 0B2C]
-theorem tangentSpaceAt_def {X S : Scheme.{u}} (f : X ⟶ S) (x : X) :
-    tangentSpaceAt f x = relativeTangentSpaceAt f x := sorry
-
 /-- The tangent space `tangentSpaceAt f x` carries the canonical `κ(x)`-module structure
 inherited from derivations. -/
 @[instance]

@@ -20,6 +20,4 @@ universe u
 over `B` is a geometric quotient if `φ` is an orbit space, condition (1) holds universally,
 i.e. `φ` is universally submersive, and the functions on `X` are the `R`-invariant functions
 on `U`. -/
-@[stacks 04AE] #check (AlgebraicGeometry.AlgebraicSpace.PreRelation.IsGeometricQuotient :
-  ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} {U X : Over B},
-    PreRelation U → (U ⟶ X) → Prop)
+

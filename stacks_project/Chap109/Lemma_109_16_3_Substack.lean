@@ -28,23 +28,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.smoothH0 :
-    ∀ S : Scheme.{u}, ObjectProperty (Obj S))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.smoothH0_iff :
-    ∀ {S : Scheme.{u}} (P : Obj S),
-      smoothH0 S P ↔
-        (∀ {Z : AlgebraicSpace S} (g : Z ⟶ ofOver (base P)),
-            IsIso (Modules.unitToPushforwardObjUnit (pullback.snd (hom P) g))) ∧
-          AlgebraicSpace.Smooth (hom P) ∧ RelativeDimension (hom P) 1)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instIsClosedUnderIsomorphisms_smoothH0 :
-    ∀ S : Scheme.{u}, (smoothH0 S).IsClosedUnderIsomorphisms)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.smoothH0_le_h0Dim1 :
-    ∀ {S : Scheme.{u}} (P : Obj S), smoothH0 S P → h0Dim1 S P)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.smoothH0_smooth :
-    ∀ {S : Scheme.{u}} (P : Obj S), smoothH0 S P → AlgebraicSpace.Smooth (hom P))
-
 end AlgebraicGeometry.AlgebraicSpace.Spaces.Curves

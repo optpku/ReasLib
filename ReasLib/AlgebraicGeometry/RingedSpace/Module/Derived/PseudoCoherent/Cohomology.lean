@@ -30,18 +30,4 @@ namespace AlgebraicGeometry.RingedSpace.ModuleDerived.IsMPseudoCoherent
 
 variable {X : RingedSpace.{u}} {K : ModuleDerived X} {m : ℤ}
 
-/-- Lemma 20.47.9 (1): the top cohomology sheaf of an `m`-pseudo-coherent object in
-`D^{≤ m}` is of finite type. -/
-@[stacks 08DN "(1)"]
-theorem topCohomology_isFiniteType
-    (hK : IsMPseudoCoherent K m) (hLE : K.IsLE m) :
-    (cohomologySheaf K m).IsFiniteType := sorry
-
-/-- Lemma 20.47.9 (2): degree `m + 1` cohomology of an `m`-pseudo-coherent object in
-`D^{≤ m + 1}` is finitely presented. -/
-@[stacks 08DN "(2)"]
-theorem nextCohomology_isFinitePresentation
-    (hK : IsMPseudoCoherent K m) (hLE : K.IsLE (m + 1)) :
-    (cohomologySheaf K (m + 1)).IsFinitePresentation := sorry
-
 end AlgebraicGeometry.RingedSpace.ModuleDerived.IsMPseudoCoherent

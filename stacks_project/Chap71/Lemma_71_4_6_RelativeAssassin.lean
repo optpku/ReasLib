@@ -25,28 +25,3 @@ open AlgebraicGeometry.AlgebraicSpace.Modules
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.relativeWeakAss :
-  {S : Scheme.{u}} → {X Y : AlgebraicSpace S} →
-    (X ⟶ Y) → X.Modules → Set (Points X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mem_relativeWeakAss_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (F : X.Modules) (x : Points X),
-    x ∈ relativeWeakAss f F ↔
-      ∃ (p : FieldValuedPoint Y) (t : Points (fieldFiber f p)),
-        Points.mk p = Points.map f x ∧
-          Points.map (fieldFiberι f p) t = x ∧
-            t ∈ ((pullback (fieldFiberι f p)).obj F).weakAss)
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.relativeAssassin :
-  {S : Scheme.{u}} → {X Y : AlgebraicSpace S} →
-    (X ⟶ Y) → X.Modules → Set (Points X))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Modules.mem_relativeAssassin_iff :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (F : X.Modules) (x : Points X),
-    x ∈ relativeAssassin f F ↔
-      ∃ (p : FieldValuedPoint Y) (t : Points (fieldFiber f p)),
-        Points.mk p = Points.map f x ∧
-          Points.map (fieldFiberι f p) t = x ∧
-            t ∈ ((pullback (fieldFiberι f p)).obj F).weakAss)

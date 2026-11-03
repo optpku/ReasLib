@@ -31,10 +31,5 @@ morphisms `a, b : X ⟶ Y` of algebraic spaces over `S` for which there exists a
 `(a_small, a^♯) ≅ (b_small, b^♯)` in the `2`-category of ringed topoi are equal. Here
 `(a_small, a^♯)` is `ringedToposHom a`, with `a_small = (ringedToposHom a).toTopos` and
 `a^♯ = (ringedToposHom a).structureMap`. -/
-@[stacks 04M6]
-#check (AlgebraicGeometry.AlgebraicSpace.eq_of_smallEtaleRingedTopos_twoIso :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} {a b : X ⟶ Y},
-    Nonempty (RingedSite.ToposHom.TwoIso.{u + 1, u, u + 1, u, u}
-      (ringedToposHom a) (ringedToposHom b)) → a = b)
 
 end AlgebraicGeometry.AlgebraicSpace

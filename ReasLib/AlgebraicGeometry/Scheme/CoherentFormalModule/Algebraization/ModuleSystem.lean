@@ -131,88 +131,12 @@ end ModuleSystem
 def tildeObject (M : FGModuleCat A) :=
   (tilde.functor (CommRingCat.of A)).obj M.obj
 
-/-- The associated coherent module sheaf on `Spec A` of a finite `A`-module is coherent. -/
-theorem tilde_isCoherent (M : FGModuleCat A) :
-    (tildeObject M).IsCoherent := by
-  classical
-  apply (Scheme.Modules.isCoherent_iff_isQuasicoherent_and_isFiniteType _).2
-  constructor
-  · change (tilde (R := CommRingCat.of A) M.obj).IsQuasicoherent
-    infer_instance
-  · change (tilde (R := CommRingCat.of A) M.obj).IsFiniteType
-    obtain ⟨s, hs⟩ := M.property
-    let P := presentationTilde (R := CommRingCat.of A) M.obj (s : Set M.obj) hs
-      (LinearMap.ker (Finsupp.linearCombination A ((↑) : s → M.obj))) (Submodule.span_eq _)
-    refine ⟨P.generators.localGeneratorsData, ⟨fun U ↦ ⟨?_⟩⟩⟩
-    change Finite s
-    infer_instance
-
-/-- The functor sending a finite `A`-module to its associated coherent module on `Spec A`. -/
-def coherentTildeFunctor :
-    FGModuleCat A ⥤ RingedSpace.Coh (Spec (CommRingCat.of A)).toRingedSpace :=
-  (SheafOfModules.isCoherent
-      (Spec (CommRingCat.of A)).toRingedSpace.ringCatSheaf).lift
-    (forget₂ (FGModuleCat A) (ModuleCat A) ⋙
-      tilde.functor (CommRingCat.of A))
-    tilde_isCoherent
-
 /-- The associated morphism of module sheaves on `Spec A`. -/
 def tildeMap {M N : FGModuleCat A} (f : M ⟶ N) :
     tildeObject M ⟶ tildeObject N :=
   (tilde.functor (CommRingCat.of A)).map f.hom
 
-/-- Associate a coherent module on `U` to a finite `A`-module by tilde and restriction. -/
-def restrictedTildeFunctor (S : AffineAlgebraizationSetup A) :
-    FGModuleCat A ⥤ RingedSpace.Coh S.U.toScheme.toRingedSpace :=
-  coherentTildeFunctor ⋙ Scheme.Modules.coherentRestrictFunctor S.U.ι
-
-/-- The object part of `restrictedTildeFunctor` is tilde followed by restriction to `U`. -/
-theorem restrictedTildeFunctor_obj (S : AffineAlgebraizationSetup A)
-    (M : FGModuleCat A) :
-    ((restrictedTildeFunctor S).obj M).obj =
-      (Scheme.Modules.restrictFunctor S.U.ι).obj (tildeObject M) := rfl
-
-/-- The map part of `restrictedTildeFunctor` is the restricted tilde map. -/
-theorem restrictedTildeFunctor_map (S : AffineAlgebraizationSetup A)
-    {M N : FGModuleCat A} (f : M ⟶ N) :
-    ((restrictedTildeFunctor S).map f).hom =
-      (Scheme.Modules.restrictFunctor S.U.ι).map (tildeMap f) := rfl
-
 namespace ModuleSystem
-
-/-- The inverse system of restricted associated sheaves `(M̃_n|_U)`. -/
-def restrictedTilde (S : AffineAlgebraizationSetup A) (M : ModuleSystem S) :
-    SequentialInverseSystem (RingedSpace.Coh S.U.toScheme.toRingedSpace) :=
-  M.system ⋙ restrictedTildeFunctor S
-
-/-- Stage `n` of the restricted tilde system is the restriction of `M̃_n` to `U`. -/
-theorem restrictedTilde_obj (S : AffineAlgebraizationSetup A)
-    (M : ModuleSystem S) (n : ℕ) :
-    ((M.restrictedTilde S).obj (op n)).obj =
-      (Scheme.Modules.restrictFunctor S.U.ι).obj
-        (tildeObject (M.system.obj (op n))) := rfl
-
-/-- The restricted tilde system of a module system is a coherent formal module system. -/
-theorem restrictedTilde_mem (S : AffineAlgebraizationSetup A) (M : ModuleSystem S) :
-    Scheme.IsCoherentFormalModuleSystem
-      ((Scheme.idealSheafDataOfIdealOnSpec S.I).comap S.U.ι)
-      (M.restrictedTilde S) := sorry
-
-/-- The coherent formal module on `U` realized by a module system. -/
-def toFormalModule (S : AffineAlgebraizationSetup A) (M : ModuleSystem S) :
-    Scheme.CoherentFormalModules S.U.toScheme
-      ((Scheme.idealSheafDataOfIdealOnSpec S.I).comap S.U.ι) :=
-  ⟨M.restrictedTilde S, M.restrictedTilde_mem S⟩
-
-/-- The underlying inverse system of the realized formal module is the restricted tilde system. -/
-theorem toFormalModule_obj (S : AffineAlgebraizationSetup A) (M : ModuleSystem S) :
-    (M.toFormalModule S).obj = M.restrictedTilde S := rfl
-
-/-- Every coherent formal module on `U` is isomorphic to one realized by a finite-module inverse system. -/
-theorem exists_model (S : AffineAlgebraizationSetup A)
-    (F : Scheme.CoherentFormalModules S.U.toScheme
-      ((Scheme.idealSheafDataOfIdealOnSpec S.I).comap S.U.ι)) :
-    ∃ M : ModuleSystem S, Nonempty (M.toFormalModule S ≅ F) := sorry
 
 end ModuleSystem
 

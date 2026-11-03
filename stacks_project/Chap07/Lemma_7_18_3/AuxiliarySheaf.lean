@@ -26,17 +26,5 @@ namespace CategoryTheory.CofilteredSiteDiagram
 /- Lemma 7.18.3 (0A35): the auxiliary quotient construction used in the
 filtered-colimit argument is available as a reusable colimit-site section
 API. -/
-@[stacks 0A35 "auxiliary quotient sections"] #check @ColimitSection.Representative
-
-#check @ColimitSection.Representative.lower
-#check @ColimitSection.Section
-#check @ColimitSection.Section.mk
-#check @ColimitSection.RestrictionData
-#check @ColimitSection.restrict
-#check @ColimitSection.presheaf
-#check @ColimitSection.sheaf
-#check @ColimitSection.stageMap
-#check @ColimitSection.stageMap_app
-#check @ColimitSection.unit
 
 end CategoryTheory.CofilteredSiteDiagram

@@ -179,31 +179,14 @@ variable {X Y X' Y' : Scheme.{u}}
   (smallEtalePullback (etaleDerivedLowerShriek.ambientToSource f g f' g' h_cart P)).op]
   [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
   (etaleRestriction (Of.ι P)).op]
-  [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
-  (etaleRestriction (etaleDerivedLowerShriek.interiorLift f g f' g' h_cart P)).op]
 
   [∀ F : X.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
   [∀ F : X.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
   (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
-  [∀ F : X'.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-  (etaleRestriction (etaleDerivedLowerShriek.interiorLift f g f' g' h_cart P)).op.HasLeftKanExtension F]
-  [∀ F : X'.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
-  (etaleRestriction (etaleDerivedLowerShriek.interiorLift f g f' g' h_cart P)).op.HasLeftKanExtension F]
+
   [∀ F : (⟨X, ⟨⟨⟩⟩, f⟩ : Over Y).left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
-
-  [(etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ)).Additive]
-  [PreservesFiniteLimits (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-  [PreservesFiniteColimits (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-  [(etaleExtensionByZero (etaleDerivedLowerShriek.interiorLift f g f' g' h_cart P)
-    (ModuleCat.{u} Λ)).Additive]
-  [PreservesFiniteLimits
-  (etaleExtensionByZero (etaleDerivedLowerShriek.interiorLift f g f' g' h_cart P)
-    (ModuleCat.{u} Λ))]
-  [PreservesFiniteColimits
-  (etaleExtensionByZero (etaleDerivedLowerShriek.interiorLift f g f' g' h_cart P)
-    (ModuleCat.{u} Λ))]
 
   [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
@@ -262,74 +245,9 @@ variable {X Y X' Y' : Scheme.{u}}
 
 namespace etaleDerivedLowerShriek
 
-/-- Identification of `lowerShriekPullback` with the compactification
-presentation `Rf'_!` of `compactificationPullback`. -/
-private def lowerShriekPullbackIso :
-    lowerShriekPullback f g f' g' h_cart P Λ ≅
-      etaleDerivedLowerShriek (⟨X', ⟨⟨⟩⟩, f'⟩ : Over Y')
-        (compactificationPullback f g f' g' h_cart P) :=
-  eqToIso rfl
-
 end etaleDerivedLowerShriek
 
 namespace etaleDerivedUpperShriek
-
-/-- The composite left adjoints `Rf'_! ∘ (g')⁻¹` and `g⁻¹ ∘ Rf_!` after
-transporting `etaleDerivedLowerShriek.baseChangeIso` off its irreducible
-compactification models. -/
-private def baseChangeLeftIso :
-    etaleModuleDerivedInverseImage g' Λ ⋙
-        etaleDerivedLowerShriek (⟨X', ⟨⟨⟩⟩, f'⟩ : Over Y')
-          (etaleDerivedLowerShriek.compactificationPullback f g f' g' h_cart P) ≅
-      etaleDerivedLowerShriek (⟨X, ⟨⟨⟩⟩, f⟩ : Over Y) P ⋙
-        etaleModuleDerivedInverseImage g Λ :=
-  (isoWhiskerLeft (etaleModuleDerivedInverseImage g' Λ)
-      (etaleDerivedLowerShriek.lowerShriekPullbackIso f g f' g' h_cart P Λ)).symm ≪≫
-    eqToIso (etaleDerivedLowerShriek.baseChangeCodomain_def f g f' g' h_cart P Λ).symm ≪≫
-    (etaleDerivedLowerShriek.baseChangeIso f g f' g' h_cart P Λ hΛ.out
-      (kanComposite := kanComposite)).symm ≪≫
-    eqToIso (etaleDerivedLowerShriek.baseChangeDomain_def f g P Λ)
-
-/-- The uniqueness-of-adjoints isomorphism
-`Rg_* ⋙ Rf^! ≅ R(f')^! ⋙ Rg'_*` conjugate to lower-shriek base change. -/
-def baseChangeIso :
-    etaleDerivedPushforward g ⋙ etaleDerivedUpperShriek (⟨X, ⟨⟨⟩⟩, f⟩ : Over Y) Λ P ≅
-      etaleDerivedUpperShriek (⟨X', ⟨⟨⟩⟩, f'⟩ : Over Y') Λ
-          (etaleDerivedLowerShriek.compactificationPullback f g f' g' h_cart P) ⋙
-        etaleDerivedPushforward g' :=
-  conjugateIsoEquiv
-    ((etaleDerivedLowerShriekAdjunction (⟨X, ⟨⟨⟩⟩, f⟩ : Over Y) Λ P).comp
-      (etaleModuleDerivedInverseImageAdjunction g Λ))
-    ((etaleModuleDerivedInverseImageAdjunction g' Λ).comp
-      (etaleDerivedLowerShriekAdjunction (⟨X', ⟨⟨⟩⟩, f'⟩ : Over Y') Λ
-        (etaleDerivedLowerShriek.compactificationPullback f g f' g' h_cart P)))
-    (baseChangeLeftIso f g f' g' h_cart P Λ)
-
-/-- Objectwise evaluation of `baseChangeIso`. -/
-def baseChange_app
-    (K : DerivedCategory (Sheaf Y'.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    (etaleDerivedUpperShriek (⟨X, ⟨⟨⟩⟩, f⟩ : Over Y) Λ P).obj
-        ((etaleDerivedPushforward g).obj K) ≅
-      (etaleDerivedPushforward g').obj
-        ((etaleDerivedUpperShriek (⟨X', ⟨⟨⟩⟩, f'⟩ : Over Y') Λ
-            (etaleDerivedLowerShriek.compactificationPullback f g f' g' h_cart P)).obj
-          K) :=
-  (baseChangeIso f g f' g' h_cart P Λ).app K
-
-/-- The comparison isomorphism is the conjugate of the transported inverse of
-`etaleDerivedLowerShriek.baseChangeIso` along the composite adjunctions
-`etaleDerivedLowerShriekAdjunction` then
-`etaleModuleDerivedInverseImageAdjunction`. -/
-theorem baseChange_spec :
-    baseChangeIso f g f' g' h_cart P Λ =
-      conjugateIsoEquiv
-        ((etaleDerivedLowerShriekAdjunction (⟨X, ⟨⟨⟩⟩, f⟩ : Over Y) Λ P).comp
-          (etaleModuleDerivedInverseImageAdjunction g Λ))
-        ((etaleModuleDerivedInverseImageAdjunction g' Λ).comp
-          (etaleDerivedLowerShriekAdjunction (⟨X', ⟨⟨⟩⟩, f'⟩ : Over Y') Λ
-            (etaleDerivedLowerShriek.compactificationPullback f g f' g' h_cart P)))
-        (baseChangeLeftIso f g f' g' h_cart P Λ) :=
-  sorry
 
 end etaleDerivedUpperShriek
 

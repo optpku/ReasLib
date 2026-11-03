@@ -45,12 +45,4 @@ variable [IsScalarTower R S N] [Module.Flat R N]
 
 variable [IsNoetherianRing R]
 
-@[stacks 0312 "(2), Noetherian equality"]
-#check (associatedPrimesOfModule.BaseChange.Flat.tensor_eq_iUnion_quotient
-  (R := R) (S := S) (M := M) (N := N) :
-    associatedPrimesOfModule S (N ⊗[R] M) =
-      ⋃ p ∈ associatedPrimesOfModule R M,
-        associatedPrimesOfModule S
-          (N ⧸ (p.map (algebraMap R S) • (⊤ : Submodule S N))))
-
 end

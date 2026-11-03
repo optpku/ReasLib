@@ -37,11 +37,4 @@ noncomputable def adjunctionComparison {G : D ⥤ C} (adj : F ⊣ G)
     F.obj ((ihom X).obj (G.obj Y)) ⟶ (ihom (F.obj X)).obj Y :=
   comparison F X (G.obj Y) ≫ (ihom (F.obj X)).map (adj.counit.app Y)
 
-/-- The adjunction internal-Hom comparison factors as the lax-monoidal comparison followed by
-the map induced by the counit. -/
-theorem adjunctionComparison_eq {G : D ⥤ C} (adj : F ⊣ G)
-    (X : C) [Closed X] [Closed (F.obj X)] (Y : D) :
-    adjunctionComparison F adj X Y =
-      comparison F X (G.obj Y) ≫ (ihom (F.obj X)).map (adj.counit.app Y) := sorry
-
 end CategoryTheory.Functor.LaxMonoidal.InternalHom

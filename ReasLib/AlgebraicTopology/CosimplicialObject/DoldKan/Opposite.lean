@@ -42,54 +42,6 @@ abbrev complex :
       (AlgebraicTopology.alternatingFaceMapComplex Aᵒᵖ)).rightOp ⋙
     HomologicalComplex.unopFunctor A (ComplexShape.down ℕ)
 
-/-- The identity degreewise maps intertwine the source-facing and opposite-simplicial
-differentials. -/
-@[stacks 019I "differential compatibility of the opposite-model comparison"]
-theorem appIso.comm
-    (U : CosimplicialObject A) (i j : ℕ) (hij : (ComplexShape.up ℕ).Rel i j) :
-    (Iso.refl (((alternatingCofaceMapComplex A).obj U).X i)).hom ≫
-        (complex.obj U).d i j =
-      ((alternatingCofaceMapComplex A).obj U).d i j ≫
-        (Iso.refl (((alternatingCofaceMapComplex A).obj U).X j)).hom := sorry
-
-/-- The canonical objectwise comparison between the alternating coface complex and its
-opposite-simplicial model. -/
-@[stacks 019I "objectwise opposite-model comparison"]
-def appIso (U : CosimplicialObject A) :
-    (alternatingCofaceMapComplex A).obj U ≅ complex.obj U :=
-  HomologicalComplex.Hom.isoOfComponents (fun _ ↦ Iso.refl _)
-    (appIso.comm U)
-
-/-- The forward opposite-model comparison is the identity in every degree. -/
-@[simp, stacks 019I "forward component of the opposite-model comparison"]
-theorem appIso.hom.f (U : CosimplicialObject A) (n : ℕ) :
-    (appIso U).hom.f n = 𝟙 _ := sorry
-
-/-- The inverse opposite-model comparison is the identity in every degree. -/
-@[simp, stacks 019I "inverse component of the opposite-model comparison"]
-theorem appIso.inv.f (U : CosimplicialObject A) (n : ℕ) :
-    (appIso U).inv.f n = 𝟙 _ := sorry
-
-/-- The objectwise comparisons with the opposite-simplicial model are natural. -/
-@[reassoc, stacks 019I "naturality of the opposite-model comparison"]
-theorem appIso.naturality
-    {U V : CosimplicialObject A} (f : U ⟶ V) :
-    (alternatingCofaceMapComplex A).map f ≫
-        (appIso V).hom =
-      (appIso U).hom ≫ complex.map f := sorry
-
-/-- The alternating coface complex is naturally isomorphic to the transported alternating face
-complex of the opposite simplicial object. -/
-@[stacks 019I "opposite model of the alternating coface complex"]
-def iso :
-    alternatingCofaceMapComplex A ≅ complex :=
-  NatIso.ofComponents appIso (fun f ↦ appIso.naturality f)
-
-/-- The component of the opposite-model natural isomorphism is the objectwise comparison. -/
-@[simp, stacks 019I "component of the opposite-model natural isomorphism"]
-theorem iso.app (U : CosimplicialObject A) :
-    (iso (A := A)).app U = appIso U := sorry
-
 end opposite
 end alternatingCoface
 

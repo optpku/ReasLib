@@ -124,23 +124,6 @@ structure Laws (D : Data X) : Prop where
   /-- Exactness at the derived outer object before `g`. -/
   exact_α_g : (ShortComplex.mk (alpha X) (g D) α_comp_g).Exact
 
-/-- The derived `f` is represented on cycles by the original map `f`. -/
-@[stacks 011S "derived f representative"]
-theorem f_spec (D : Data X) (hD : Laws D) :
-    D.shortComplex.homologyπ ≫ f D ≫ image.ι X.α =
-      D.shortComplex.iCycles ≫ X.f := sorry
-
-/-- The derived `g` descends from the selected source-level representative. -/
-@[stacks 011S "derived g representative"]
-theorem g_spec (D : Data X) (hD : Laws D) :
-    factorThruImage X.α ≫ g D = D.gFromOuter := sorry
-
-/-- The derived `g` is represented by the homology class of the original map `g`. -/
-@[stacks 011S "derived g cycle representative"]
-theorem g_spec_lift (D : Data X) (hD : Laws D) :
-    factorThruImage X.α ≫ g D =
-      D.shortComplex.liftToHomology X.g hD.g_cycles := sorry
-
 /-- Assemble a derived exact couple from explicit data and its certified laws. -/
 @[stacks 011S]
 noncomputable def ofData {X : ExactCouple C} (D : Data X) (hD : Laws D) : ExactCouple C where
@@ -179,24 +162,6 @@ noncomputable def iterate (K : Construction C) (X : ExactCouple C) : ℕ → Exa
 
 namespace Iteration
 
-/-- The zeroth iteration is the input exact couple. -/
-@[simp]
-theorem zero (K : Construction C) (X : ExactCouple C) : K.iterate X 0 = X := sorry
-
-/-- The middle object of the zeroth iteration is the input page object. -/
-@[simp]
-theorem zero_E (K : Construction C) (X : ExactCouple C) : (K.iterate X 0).E = X.E := sorry
-
-/-- The page differential of the zeroth iteration is the input page differential. -/
-@[simp]
-theorem zero_d (K : Construction C) (X : ExactCouple C) :
-    (K.iterate X 0).d = X.d := sorry
-
-/-- The successor iteration derives the preceding exact couple. -/
-@[simp]
-theorem succ (K : Construction C) (X : ExactCouple C) (n : ℕ) :
-    K.iterate X (n + 1) = K.derived (K.iterate X n) := sorry
-
 end Iteration
 
 /-- The spectral sequence associated to a coherently iterable derived exact-couple construction. -/
@@ -216,24 +181,6 @@ noncomputable def associatedSpectralSequence (K : Construction C) (X : ExactCoup
 end Construction
 
 namespace Page
-
-/-- The page at index `r + 1` is the explicitly retained page complex of the `r`-fold iterate. -/
-@[stacks 011S "associated page complex"]
-theorem complex (K : Construction C) (X : ExactCouple C) (r : ℕ) :
-    (K.associatedSpectralSequence X).page (Nat.succ r : ℤ) =
-      (K.data (K.iterate X r)).page := sorry
-
-/-- The page object at index `r + 1` is the middle object of the `r`-fold iterate. -/
-@[stacks 011S "associated page object"]
-theorem obj (K : Construction C) (X : ExactCouple C) (r : ℕ) :
-    ((K.associatedSpectralSequence X).page (Nat.succ r : ℤ)).X PUnit.unit =
-      (K.iterate X r).E := sorry
-
-/-- The page differential at index `r + 1` is the differential of the `r`-fold iterate. -/
-@[stacks 011S "associated page differential"]
-theorem differential (K : Construction C) (X : ExactCouple C) (r : ℕ) :
-    ((K.associatedSpectralSequence X).page (Nat.succ r : ℤ)).d PUnit.unit PUnit.unit =
-      (K.iterate X r).d := sorry
 
 end Page
 

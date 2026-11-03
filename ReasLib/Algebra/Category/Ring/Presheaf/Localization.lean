@@ -135,11 +135,6 @@ noncomputable def toLocalizationPresheaf : O ⟶ S.localizationPresheaf where
 def MapsToUnits {A : Cᵒᵖ ⥤ CommRingCat.{w}} (f : O ⟶ A) : Prop :=
   ∀ ⦃U : Cᵒᵖ⦄ (s : S.obj U), IsUnit ((f.app U).hom s.1)
 
-/-- The canonical localization morphism maps every distinguished section to a unit. -/
-@[stacks 01D0 "distinguished sections become units"]
-theorem toLocalizationPresheaf_mapsToUnits :
-    S.MapsToUnits S.toLocalizationPresheaf := sorry
-
 namespace Universal
 
 /-- The component of the lift through a localization presheaf. -/
@@ -147,47 +142,6 @@ noncomputable def liftApp {A : Cᵒᵖ ⥤ CommRingCat.{w}}
     (f : O ⟶ A) (hf : S.MapsToUnits f) (U : Cᵒᵖ) :
     S.localizationPresheaf.obj U ⟶ A.obj U :=
   CommRingCat.ofHom (IsLocalization.lift (fun s ↦ hf s))
-
-/-- The objectwise localization lifts commute with restriction maps. -/
-theorem liftApp_naturality {A : Cᵒᵖ ⥤ CommRingCat.{w}}
-    (f : O ⟶ A) (hf : S.MapsToUnits f) {U V : Cᵒᵖ} (g : U ⟶ V) :
-    S.localizationPresheaf.map g ≫ liftApp S f hf V =
-      liftApp S f hf U ≫ A.map g := sorry
-
-/-- The explicit morphism from the localization presheaf induced by a map which sends the
-distinguished sections to units. -/
-noncomputable def lift {A : Cᵒᵖ ⥤ CommRingCat.{w}}
-    (f : O ⟶ A) (hf : S.MapsToUnits f) :
-    S.localizationPresheaf ⟶ A where
-  app := liftApp S f hf
-  naturality _ _ g := liftApp_naturality S f hf g
-
-/-- The localization lift factors the original morphism. -/
-@[reassoc]
-theorem lift_fac {A : Cᵒᵖ ⥤ CommRingCat.{w}}
-    (f : O ⟶ A) (hf : S.MapsToUnits f) :
-    S.toLocalizationPresheaf ≫ lift S f hf = f := sorry
-
-/-- A morphism out of the localization presheaf with the prescribed composite is the canonical
-lift. -/
-theorem lift_unique {A : Cᵒᵖ ⥤ CommRingCat.{w}}
-    (f : O ⟶ A) (hf : S.MapsToUnits f)
-    (g : S.localizationPresheaf ⟶ A)
-    (hg : S.toLocalizationPresheaf ≫ g = f) :
-    g = lift S f hf := sorry
-
-/-- Morphisms from a localization presheaf are equal when they agree after the canonical map. -/
-theorem hom_ext {A : Cᵒᵖ ⥤ CommRingCat.{w}}
-    {f g : S.localizationPresheaf ⟶ A}
-    (h : S.toLocalizationPresheaf ≫ f = S.toLocalizationPresheaf ≫ g) :
-    f = g := sorry
-
-/-- The universal property of the objectwise localization presheaf. -/
-@[stacks 01D0 "universal property of a localization presheaf"]
-theorem existsUnique_lift {A : Cᵒᵖ ⥤ CommRingCat.{w}}
-    (f : O ⟶ A) (hf : S.MapsToUnits f) :
-    ∃! g : S.localizationPresheaf ⟶ A,
-      S.toLocalizationPresheaf ≫ g = f := sorry
 
 end Universal
 

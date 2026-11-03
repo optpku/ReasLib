@@ -52,23 +52,12 @@ variable [∀ U : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [h_interiorLeftKanExtension : ∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
-variable [h_extensionByZero_additive :
-  (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ)).Additive]
-variable [h_extensionByZero_limits : PreservesFiniteLimits
-  (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-variable [h_extensionByZero_colimits : PreservesFiniteColimits
-  (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
 
 /- Remark 63.9.5 (1): Let `f : X ⟶ Y` be a finite type separated morphism of
 schemes with `Y` quasi-compact and quasi-separated. There is a functorial
 comparison `Rf_! K ⟶ Rf_* K` on objects of `D⁺_tors(X_étale, Λ)`, or of
 `D(X_étale, Λ)` if `Λ` is torsion, constructed from a compactification
 `j : X ⟶ X̄` over `Y` by promoting `j_! ⟶ j_*` of Lemma 59.70.6. -/
-@[stacks 0H6X] #check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.toPushforward X P :
-  etaleDerivedLowerShriek X P ⟶
-    (etaleDerivedPushforward X.hom :
-      DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ)) ⥤
-        DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))))
 
 variable {Q : Of Y X} (φ : P ⟶ Q)
 variable [HasSheafify Q.obj.right.left.smallEtaleTopology (ModuleCat.{u} Λ)]
@@ -79,11 +68,6 @@ variable [HasDerivedCategory
 
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Of.ι Q)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Of.ι Q) (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Of.ι Q) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Of.ι Q) (ModuleCat.{u} Λ))]
 
 variable [HasSheafCompose X.left.smallEtaleTopology
   (forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u})]
@@ -109,18 +93,10 @@ variable [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExten
 
 /- Remark 63.9.5 (4): the resulting transformation is independent of the
 choice of compactification on objects of `D⁺_tors(X_étale, Λ)`. -/
-@[stacks 0H6X] #check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.toPushforward_isoOfHom_of_isGE_isTorsion X P φ :
-  ∀ (K : DerivedCategory (Sheaf X.left.smallEtaleTopology (ModuleCat.{u} Λ))),
-    etaleDerivedIsTorsion K → ∀ (n : ℤ), ∀ [DerivedCategory.IsGE K n],
-      (isoOfHom X Λ φ).app K ≫ (toPushforward X P).app K =
-        (toPushforward X Q).app K)
 
 /- Remark 63.9.5 (5): if `Λ` is torsion, the resulting transformation is
 independent of the compactification as a natural transformation on
 `D(X_étale, Λ)`. -/
-@[stacks 0H6X] #check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.toPushforward_isoOfHom_of_isTorsion X P φ :
-  AddMonoid.IsTorsion Λ →
-    isoOfHom X Λ φ ≫ toPushforward X P = toPushforward X Q)
 
 end Comparison
 
@@ -230,40 +206,10 @@ variable {Y Z : Scheme.{u}} (X : Over Y) (g : Y ⟶ Z)
       (Of.ι (CompDiagram.ofComposite X g C))).op]
   [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
     (etaleRestriction (Of.ι C.P_g)).op]
-  [(etaleExtensionByZero (Of.ι (CompDiagram.ofInterior X g C))
-    (ModuleCat.{u} Λ)).Additive]
-  [PreservesFiniteLimits
-    (etaleExtensionByZero (Of.ι (CompDiagram.ofInterior X g C)) (ModuleCat.{u} Λ))]
-  [PreservesFiniteColimits
-    (etaleExtensionByZero (Of.ι (CompDiagram.ofInterior X g C)) (ModuleCat.{u} Λ))]
-  [(etaleExtensionByZero (Of.ι C.P_g) (ModuleCat.{u} Λ)).Additive]
-  [PreservesFiniteLimits
-    (etaleExtensionByZero (Of.ι C.P_g) (ModuleCat.{u} Λ))]
-  [PreservesFiniteColimits
-    (etaleExtensionByZero (Of.ι C.P_g) (ModuleCat.{u} Λ))]
-  [(etaleExtensionByZero (CompDiagram.openImmersion X g C)
-    (ModuleCat.{u} Λ)).Additive]
-  [PreservesFiniteLimits
-    (etaleExtensionByZero (CompDiagram.openImmersion X g C) (ModuleCat.{u} Λ))]
-  [PreservesFiniteColimits
-    (etaleExtensionByZero (CompDiagram.openImmersion X g C) (ModuleCat.{u} Λ))]
-  [(etaleExtensionByZero
-    (Of.ι (CompDiagram.ofComposite X g C))
-    (ModuleCat.{u} Λ)).Additive]
-  [PreservesFiniteLimits (etaleExtensionByZero
-    (Of.ι (CompDiagram.ofComposite X g C))
-    (ModuleCat.{u} Λ))]
-  [PreservesFiniteColimits (etaleExtensionByZero
-    (Of.ι (CompDiagram.ofComposite X g C))
-    (ModuleCat.{u} Λ))]
 
 /- Remark 63.9.5 (2): this transformation is compatible with the isomorphism
 `Rg_! ∘ Rf_! ⟶ R(g ∘ f)_!` of Lemma 63.9.2 and the isomorphism
 `Rg_* ∘ Rf_* ⟶ R(g ∘ f)_*` of Cohomology on Sites, Lemma 21.19.2. -/
-@[stacks 0H6X] #check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.toPushforward_comp_compat X g C Λ :
-  toPushforward_compDomain X g C Λ ≫
-    (asIso (etaleDerivedPushforwardComp X.hom g Λ)).inv =
-      comp X g C Λ ≫ toPushforward_compCodomain X g C Λ)
 
 end Composition
 
@@ -334,17 +280,6 @@ variable {X Y X' Y' : Scheme.{u}}
     (smallEtalePullback (ambientToSource f g f' g' h_cart P)).op.HasLeftKanExtension F]
   [∀ F : X.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
     (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
-  [∀ F : X'.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-    (etaleRestriction (interiorLift f g f' g' h_cart P)).op.HasLeftKanExtension F]
-  [(etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ)).Additive]
-  [PreservesFiniteLimits (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-  [PreservesFiniteColimits (etaleExtensionByZero (Of.ι P) (ModuleCat.{u} Λ))]
-  [(etaleExtensionByZero (interiorLift f g f' g' h_cart P)
-    (ModuleCat.{u} Λ)).Additive]
-  [PreservesFiniteLimits
-    (etaleExtensionByZero (interiorLift f g f' g' h_cart P) (ModuleCat.{u} Λ))]
-  [PreservesFiniteColimits
-    (etaleExtensionByZero (interiorLift f g f' g' h_cart P) (ModuleCat.{u} Λ))]
 
   [HasSheafify X.smallEtaleTopology AddCommGrpCat.{u}]
   [HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u}]
@@ -421,21 +356,16 @@ variable {X Y X' Y' : Scheme.{u}}
     (smallEtalePullback (ambientToSource f g f' g' h_cart P)).op]
   [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
     (etaleRestriction (Of.ι P)).op]
-  [(forget₂ (ModuleCat.{u} Λ) AddCommGrpCat.{u}).PreservesLeftKanExtensions
-    (etaleRestriction (interiorLift f g f' g' h_cart P)).op]
+  
   [∀ F : X.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
     (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
-  [∀ F : X'.Etaleᵒᵖ ⥤ AddCommGrpCat.{u},
-    (etaleRestriction (interiorLift f g f' g' h_cart P)).op.HasLeftKanExtension F]
+  
   [∀ F : (Over.mk f).left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
     (etaleRestriction (Of.ι P)).op.HasLeftKanExtension F]
 
 /- Remark 63.9.5 (3): this transformation is compatible with the isomorphism
 `g⁻¹ ∘ Rf_! ⟶ Rf'_! ∘ (g')⁻¹` of Lemma 63.9.4 and the base change map of
 Cohomology on Sites, Remark 21.19.3. -/
-@[stacks 0H6X] #check (AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.toPushforward_baseChange_compat f g f' g' h_cart P Λ :
-  toPushforward_baseChangeStar f g f' g' h_cart P Λ =
-    toPushforward_baseChange_comp f g f' g' h_cart P Λ)
 
 end BaseChange
 

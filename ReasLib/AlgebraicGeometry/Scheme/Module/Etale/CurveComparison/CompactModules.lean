@@ -67,23 +67,6 @@ def forget : CompactModule Λ ⥤ ModuleCat.{u} Λ where
 instance : (forget Λ).Additive where
   map_add := by intros; rfl
 
-/-- Compact topology on the actual character group of a discrete module. -/
-def ofCharacter [Finite Λ] (M : ModuleCat.{u} Λ) : CompactModule Λ where
-  toModule := ModuleCat.of Λ (CompactCharacters.Dual Λ M)
-
-/-- Character precomposition is continuous for the finite-coordinate topology. -/
-def dualMap [Finite Λ] {M N : ModuleCat.{u} Λ} (f : M ⟶ N) :
-    ofCharacter Λ N ⟶ ofCharacter Λ M :=
-  { toLinearMap := CharacterModule.dual f.hom
-    cont := CompactCharacters.continuous_map Λ M f.hom }
-
-/-- Character duality into actual compact modules. -/
-def characterFunctor [Finite Λ] : (ModuleCat.{u} Λ)ᵒᵖ ⥤ CompactModule Λ where
-  obj M := ofCharacter Λ M.unop
-  map f := dualMap Λ f.unop
-  map_id := by intros; apply ContinuousLinearMap.ext; intro χ; apply CharacterModule.ext; intro m; rfl
-  map_comp := by intros; apply ContinuousLinearMap.ext; intro χ; apply CharacterModule.ext; intro m; rfl
-
 end CompactModule
 
 namespace CompactRepresentation

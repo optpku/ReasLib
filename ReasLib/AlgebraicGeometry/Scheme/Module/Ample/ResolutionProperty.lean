@@ -21,8 +21,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- A scheme admitting an ample invertible module has the resolution property. -/
-theorem hasResolutionProperty_of_hasAmpleInvertibleModule {X : Scheme.{u}}
-    (hX : Modules.HasAmpleInvertibleModule X) : HasResolutionProperty X := sorry
-
 end AlgebraicGeometry.Scheme

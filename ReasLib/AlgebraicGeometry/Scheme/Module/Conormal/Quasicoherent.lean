@@ -23,13 +23,4 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {Z X : Scheme.{u}}
 
-/-- The conormal sheaf of an immersion is quasi-coherent. -/
-theorem conormalSheaf_isQuasicoherent (i : Z ⟶ X) [IsImmersion i] :
-    (conormalSheaf i).IsQuasicoherent := sorry
-
-/-- The conormal sheaf of an immersion carries its canonical quasi-coherence instance. -/
-instance instIsQuasicoherentConormalSheaf (i : Z ⟶ X) [IsImmersion i] :
-    (conormalSheaf i).IsQuasicoherent :=
-  conormalSheaf_isQuasicoherent i
-
 end AlgebraicGeometry.Scheme.Hom

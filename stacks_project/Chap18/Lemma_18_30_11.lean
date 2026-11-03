@@ -18,8 +18,6 @@ selected generators. -/
 
 /- Lemma 18.30.11: under the generator-kernel condition, finite basis presentations form a weak
 Serre class. -/
-@[stacks 093H]
-#check @SheafOfModules.Localization.Basis.finitePresentationIsWeakSerreClass
 
 /- Sieve-saturated specialization. -/
-#check @SheafOfModules.Localization.Basis.finitePresentation_isWeakSerreClass
+

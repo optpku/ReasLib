@@ -26,9 +26,4 @@ universe u
 
 /- Lemma 101.23.5: A composition of locally quasi-finite morphisms of algebraic
 stacks is locally quasi-finite. -/
-@[stacks 06UD] #check (AlgebraicGeometry.AlgebraicStack.LocallyQuasiFinite.comp :
-  ∀ {S : Scheme.{u}} {X Y Z : GroupoidsOver S}
-    [AlgebraicStack X] [AlgebraicStack Y] [AlgebraicStack Z]
-    (f : X ⟶ Y) (g : Y ⟶ Z)
-    [AlgebraicStack.LocallyQuasiFinite f] [AlgebraicStack.LocallyQuasiFinite g],
-    AlgebraicStack.LocallyQuasiFinite (f ≫ g))
+

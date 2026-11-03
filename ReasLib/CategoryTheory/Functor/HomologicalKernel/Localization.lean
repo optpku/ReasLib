@@ -31,11 +31,4 @@ variable {D : Type u₁} {A : Type u₂}
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
   [Abelian A]
 
-/-- Stacks 05RM: a homological functor inverts the cone-defined morphism property associated to
-its homological kernel.  This is the direct input expected by localization lift APIs. -/
-@[stacks 05RM "homological functor localizes at its kernel"]
-theorem homologicalKernel_trW_isInvertedBy
-    (H : D ⥤ A) [H.IsHomological] :
-    H.homologicalKernel.trW.IsInvertedBy H := sorry
-
 end CategoryTheory.Functor

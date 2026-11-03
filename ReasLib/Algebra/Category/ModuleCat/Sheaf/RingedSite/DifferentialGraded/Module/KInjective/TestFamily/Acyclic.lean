@@ -31,7 +31,6 @@ namespace SheafOfModules.RingedSite.DifferentialGradedModule.Module.KInjective
 
 section
 
-
 variable {C : Type u} [Category.{v} C]
 variable {J : GrothendieckTopology C}
 variable [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
@@ -39,31 +38,10 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪 : Sheaf J CommRingCat.{max u v}}
 
-/-- A set-indexed family detecting nonzero acyclic DG modules by monomorphisms from its
-members. -/
-@[stacks 0FST]
-structure AcyclicTestFamily (𝒜 : DGA(𝒪)) where
-  /-- The set-sized index type. -/
-  index : Type w
-  /-- The DG module assigned to an index. -/
-  obj : index → Mod(𝒜, d)
-  /-- Every family member has acyclic underlying cochain complex. -/
-  obj_acyclic (r : index) : Module.acyclic 𝒜 (obj r)
-  /-- Every nonzero acyclic DG module receives a monomorphism from a family member. -/
-  exists_mono {M : Mod(𝒜, d)} (hM : Module.acyclic 𝒜 M)
-      (hM_zero : ¬ IsZero M) :
-      ∃ r : index, ∃ f : obj r ⟶ M, Mono f
-
 namespace AcyclicTestFamily
-
-/-- A set-sized acyclic test family exists for every sheaf of differential graded algebras. -/
-@[stacks 0FST "existence"]
-theorem nonempty (𝒜 : DGA(𝒪)) :
-    Nonempty (AcyclicTestFamily.{u, v, max (u + 1) (v + 1)} 𝒜) := sorry
 
 end AcyclicTestFamily
 
 end
-
 
 end SheafOfModules.RingedSite.DifferentialGradedModule.Module.KInjective

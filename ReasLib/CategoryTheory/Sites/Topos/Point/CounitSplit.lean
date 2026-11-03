@@ -30,24 +30,4 @@ namespace CategoryTheory.MorphismOfTopoiIn
 variable {C : Type u} [Category.{v} C]
 variable {J : GrothendieckTopology C}
 
-/-- The canonical natural section of the counit of the `Type`-valued
-adjunction of a topos point. -/
-noncomputable def typeCounitSection
-    (p : MorphismOfTopoiIn J typesGrothendieckTopology.{w}) :
-    𝟭 (Type w) ⟶ p.typePushforward ⋙ p.typeInverseImage :=
-  p.typeAdjunction.counitSection
-
-/-- Lemma 7.32.9 (05UX): the canonical counit map
-`p^{-1}(p_* E) ⟶ E` admits the canonical section
-`(p.typeCounitSection.app E)`. -/
-@[stacks 05UX]
-theorem typeCounitSection_leftInverse
-    (p : MorphismOfTopoiIn J typesGrothendieckTopology.{w}) (E : Type w) :
-    Function.LeftInverse ((p.typeAdjunction.counit).app E) (p.typeCounitSection.app E) := sorry
-
-/-- The counit map `p^{-1}(p_* E) ⟶ E` of a topos point is split epic. -/
-theorem typeCounit_isSplitEpi
-    (p : MorphismOfTopoiIn J typesGrothendieckTopology.{w}) (E : Type w) :
-    IsSplitEpi ((p.typeAdjunction.counit).app E) := sorry
-
 end CategoryTheory.MorphismOfTopoiIn

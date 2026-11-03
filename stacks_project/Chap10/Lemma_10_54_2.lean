@@ -61,5 +61,4 @@ owner-namespace bridge theorem is `RingHom.EssFinitePresentation.comp`. -/
 
 /- Companion recall: the corresponding meta-property witness is
 `RingHom.EssFinitePresentation.stableUnderComposition`. -/
-@[stacks 07DS "composition stability"]
-#check @RingHom.EssFinitePresentation.stableUnderComposition
+

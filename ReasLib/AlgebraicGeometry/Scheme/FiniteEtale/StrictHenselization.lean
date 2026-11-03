@@ -20,27 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.GeometricPoint
 
-/-- For a normal local ring and its strict henselization, the fraction-field
-fundamental-group sequence is exact, with kernel the closed normal closure of
-the first map's image. -/
-theorem strictHenselizationExact
-    {A : Type u} [CommRing A] [IsLocalRing A] [IsNormalRing A]
-    {Ash : Type u} [CommRing Ash] [Algebra A Ash] [IsStrictHenselizationOf A Ash]
-    [IsDomain Ash]
-    (ηbar : GeometricPoint (Spec (CommRingCat.of (FractionRing Ash)))) :
-    let iK :=
-      Spec.map (CommRingCat.ofHom
-        (IsFractionRing.map (K := FractionRing A) (L := FractionRing Ash)
-          (j := algebraMap A Ash)
-          (RingHom.FaithfullyFlat.injective
-            (IsStrictHenselizationOf.faithfullyFlat (R := A) (S := Ash)))))
-    let iX := Spec.map (CommRingCat.ofHom (algebraMap A (FractionRing A)))
-    let h' := fundamentalGroupMap iK ηbar
-    let h := fundamentalGroupMap iX (map ηbar iK)
-    Function.Surjective h ∧
-      h.comp h' = 1 ∧
-      MonoidHom.ker h.toMonoidHom =
-        (Subgroup.normalClosure
-          (MonoidHom.range h'.toMonoidHom : Set _)).topologicalClosure := sorry
-
 end AlgebraicGeometry.Scheme.GeometricPoint

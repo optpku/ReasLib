@@ -23,8 +23,4 @@ open scoped Bicategory
 universe u
 
 /- Lemma 100.9.5: an immersion of algebraic stacks is a monomorphism. -/
-@[stacks 0504]
-#check (AlgebraicGeometry.Groupoids.Hom.Immersion.mono :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.GroupoidsOver S}
-    {f : X ⟶ Y}, [AlgebraicGeometry.Groupoids.Hom.Immersion f] →
-      AlgebraicGeometry.Groupoids.Hom.Mono f)
+

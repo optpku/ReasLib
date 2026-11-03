@@ -15,8 +15,3 @@ import StacksCheckRecall.CommandCrossRef
 cohomological bounds, and upper truncation is unchanged on cohomology throughout
 the retained range. -/
 
-@[stacks 05TC]
-#check @CategoryTheory.Functor.RightDerived.Value.isGE
-
-@[stacks 05TC]
-#check @CategoryTheory.Functor.RightDerived.Value.TruncLE.homologyMap_isIso

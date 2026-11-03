@@ -24,15 +24,7 @@ universe u v
 namespace AlgebraicGeometry
 
 /- The surjective inverse-limit projection condition on affine diagrams. -/
-#check (IsSurjectiveLimitGlobalSections :
-  ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-    {Λ : Type (max u v)} [Preorder Λ] (D : Λ ⥤ 𝒮.bigAffineSite S), Prop)
 
 /- The McQuillan condition on affine formal algebraic spaces. -/
-#check (IsMcQuillan :
-  ∀ {𝒮 : ChosenBigFppfSite.{u, v}} {S : 𝒮.carrier}
-    [HasWeakSheafify (𝒮.bigTopology S) (Type (max u v))]
-    [HasPullbacks (Sheaf (𝒮.bigTopology S) (Type (max u v)))]
-    (X : Sheaf (𝒮.bigTopology S) (Type (max u v))), Prop)
 
 end AlgebraicGeometry

@@ -24,11 +24,3 @@ open CategoryTheory AlgebraicGeometry Limits
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.selfPullbackFibreFiniteOver_iff_isPullback :
-  ∀ {S : Scheme.{u}} {X : AlgebraicGeometry.AlgebraicSpace S} {U : Over S}
-    (φ : AlgebraicGeometry.AlgebraicSpace.ofOver U ⟶ X)
-    {R : AlgebraicGeometry.AlgebraicSpace S}
-    (fst snd : R ⟶ AlgebraicGeometry.AlgebraicSpace.ofOver U)
-    (h : IsPullback fst snd φ φ) (x : AlgebraicGeometry.AlgebraicSpace.Points X),
-    AlgebraicGeometry.AlgebraicSpace.selfPullbackFibreFiniteOver φ x ↔
-      (AlgebraicGeometry.AlgebraicSpace.Points.map (fst ≫ φ) ⁻¹' {x}).Finite)

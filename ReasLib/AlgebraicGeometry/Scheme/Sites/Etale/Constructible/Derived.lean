@@ -69,33 +69,6 @@ variable [hAdd : @CategoryTheory.Functor.Additive
 variable [PreservesFiniteLimits (Sheaf.smallEtaleInverseImage f (ModuleCat.{v} Λ))]
 variable [PreservesFiniteColimits (Sheaf.smallEtaleInverseImage f (ModuleCat.{v} Λ))]
 
-/-- Over a Noetherian coefficient ring, derived inverse image along a scheme morphism
-preserves constructibility of all cohomology sheaves. -/
-theorem smallEtaleInverseImageDerived_mem_constructibleCategory
-    (K : DerivedCategory.CohomologyIn
-      (Sheaf.IsConstructibleEtaleModule (X := Y)
-        (fun {Z} g ↦ (Sheaf.smallEtaleInverseImage g (ModuleCat.{v} Λ)).obj)
-        (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G))) :
-    DerivedCategory.cohomologyIn
-      (Sheaf.IsConstructibleEtaleModule (X := X)
-        (fun {Z} g ↦ (Sheaf.smallEtaleInverseImage g (ModuleCat.{v} Λ)).obj)
-        (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G))
-      ((smallEtaleInverseImageDerived f).obj K.obj) := sorry
-
-/-- Every homology sheaf of the derived inverse image of a complex with constructible
-étale module cohomology is constructible. -/
-theorem smallEtaleInverseImageDerived_homology_isConstructibleEtaleModule
-    (K : DerivedCategory.CohomologyIn
-      (Sheaf.IsConstructibleEtaleModule (X := Y)
-        (fun {Z} g ↦ (Sheaf.smallEtaleInverseImage g (ModuleCat.{v} Λ)).obj)
-        (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G)))
-    (n : ℤ) :
-    Sheaf.IsConstructibleEtaleModule (X := X)
-      (fun {Z} g ↦ (Sheaf.smallEtaleInverseImage g (ModuleCat.{v} Λ)).obj)
-      (fun {Z} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G)
-      ((DerivedCategory.homologyFunctor (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)) n).obj
-        ((smallEtaleInverseImageDerived f).obj K.obj)) := sorry
-
 end Constructibility
 
 end AlgebraicGeometry.Scheme

@@ -46,19 +46,4 @@ abbrev arrow (t : index C) : source t ⟶ target t := t.arrow
 instance arrow_mono (t : index C) : Mono (arrow t) :=
   Subobject.arrow_mono t
 
-/-- An object is injective exactly when every map from a separator subobject extends to the
-separator. -/
-@[stacks 0FSN]
-theorem injective_iff_lifts (I : C) :
-    Injective I ↔
-      ∀ t : index C, ∀ f : source t ⟶ I,
-        ∃ g : target t ⟶ I, arrow t ≫ g = f := sorry
-
-/-- The canonical separator-subobject data realizes the existential test-family formulation. -/
-theorem exists_family :
-    ∃ (T : Type u) (N N' : T → C) (ι : ∀ t, N t ⟶ N' t),
-      (∀ t, Mono (ι t)) ∧
-        ∀ I : C, Injective I ↔
-          ∀ t (f : N t ⟶ I), ∃ g : N' t ⟶ I, ι t ≫ g = f := sorry
-
 end CategoryTheory.InjectiveTest

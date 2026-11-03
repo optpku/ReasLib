@@ -28,16 +28,4 @@ universe u v
 
 namespace AlgebraicGeometry.Scheme.DescentData.Etale.IsEffective
 
-/-- An étale descent datum effective over an open cover is effective globally when the
-restricted canonical functors are fully faithful on pairwise intersections and faithful
-on triple intersections. -/
-theorem ofOpenCover {X S : Scheme.{u}} (f : X ⟶ S) (D : Etale f)
-    {ι : Type v} (U : ι → S.Opens) (hU : TopologicalSpace.IsOpenCover U)
-    (h_effective : ∀ i, ((baseChangeFunctor f (U i).ι).obj D).IsEffective)
-    (h_fullyFaithful : ∀ i j,
-      Nonempty (canonicalFunctor (pullback.snd f (U i ⊓ U j).ι)).FullyFaithful)
-    (h_faithful : ∀ i j k,
-      (canonicalFunctor (pullback.snd f (U i ⊓ U j ⊓ U k).ι)).Faithful) :
-    D.IsEffective := sorry
-
 end AlgebraicGeometry.Scheme.DescentData.Etale.IsEffective

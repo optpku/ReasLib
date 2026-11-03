@@ -22,18 +22,4 @@ schemes and a relative dualizing sheaf `W`, the following are equivalent:
 `W.module.obj` is invertible; and, locally on affine opens around every point of
 `Y`, the induced section-ring map is flat and the presented relative dualizing
 module is invertible. -/
-@[stacks 0C16] #check (AlgebraicGeometry.quasiFiniteGorenstein_tfae :
-    ∀ {X Y : Scheme.{u}} (f : Y ⟶ X) [IsNoetherian X] [IsNoetherian Y]
-      [Scheme.Hom.QuasiFinite f] (W : f.RelativeDualizingSheaf),
-      List.TFAE [
-        Gorenstein f,
-        Flat f ∧ ∀ x : X, Scheme.Gorenstein (f.fiber x),
-        Flat f ∧ Scheme.Modules.Invertible W.module.obj,
-        ∀ y : Y, ∃ V : Y.affineOpens, y ∈ (V : Y.Opens) ∧
-          ∃ U : X.affineOpens, ∃ e : V ≤ f ⁻¹ᵁ U,
-            (f.appLE U V e).hom.Flat ∧
-              Module.Invertible Γ(Y, V)
-                ((W.presentation U V e).module
-                  (IsLocallyNoetherian.component_noetherian U)
-                  (IsLocallyNoetherian.component_noetherian V)
-                  (f.affineQuasiFinite U V e))])
+

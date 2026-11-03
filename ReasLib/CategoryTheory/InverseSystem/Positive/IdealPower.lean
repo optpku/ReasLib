@@ -37,13 +37,6 @@ def IsIdealPowerTerms
     (ι : ∀ n : ℕ+, K n ⟶ F.stage (n + 1)) : Prop :=
   ∀ n : ℕ+, (I ^ (n : ℕ)).IsSMulSubobject (ι n)
 
-/-- Extract the universal property of one ideal-power term. -/
-theorem IsIdealPowerTerms.isSMulSubobject
-    {F : PNatInverseSystem C} {I : Ideal A} {K : ℕ+ → C}
-    {ι : ∀ n : ℕ+, K n ⟶ F.stage (n + 1)}
-    (h : F.IsIdealPowerTerms I K ι) (n : ℕ+) :
-    (I ^ (n : ℕ)).IsSMulSubobject (ι n) := sorry
-
 /-- A positive inverse system is successively obtained by quotienting `F (n + 1)` by its
 canonical ideal-power term `I ^ n • F (n + 1)`. -/
 @[stacks 0GYM "positive inverse system of ideal-power quotients"]
@@ -53,26 +46,5 @@ def IsIdealPowerQuotient
   F.IsIdealPowerTerms I K ι ∧
     ∃ hι : ∀ n : ℕ+, ι n ≫ F.stepMap n = 0,
       F.IsStepShortExact K ι hι
-
-/-- An ideal-power quotient tower has the correct ideal-power kernel terms. -/
-theorem IsIdealPowerQuotient.terms
-    {F : PNatInverseSystem C} {I : Ideal A} {K : ℕ+ → C}
-    {ι : ∀ n : ℕ+, K n ⟶ F.stage (n + 1)}
-    (h : F.IsIdealPowerQuotient I K ι) :
-    F.IsIdealPowerTerms I K ι := sorry
-
-/-- The inclusion of an ideal-power term is killed by the corresponding quotient map. -/
-theorem IsIdealPowerQuotient.comp_zero
-    {F : PNatInverseSystem C} {I : Ideal A} {K : ℕ+ → C}
-    {ι : ∀ n : ℕ+, K n ⟶ F.stage (n + 1)}
-    (h : F.IsIdealPowerQuotient I K ι) (n : ℕ+) :
-    ι n ≫ F.stepMap n = 0 := sorry
-
-/-- Every successor row of an ideal-power quotient tower is short exact. -/
-theorem IsIdealPowerQuotient.shortExact
-    {F : PNatInverseSystem C} {I : Ideal A} {K : ℕ+ → C}
-    {ι : ∀ n : ℕ+, K n ⟶ F.stage (n + 1)}
-    (h : F.IsIdealPowerQuotient I K ι) (n : ℕ+) :
-    (F.stepRow K ι h.comp_zero n).ShortExact := sorry
 
 end CategoryTheory.PNatInverseSystem

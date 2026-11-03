@@ -21,7 +21,3 @@ its based `Under` formulation.  No Chapter-specific cone packaging is needed.
 open CategoryTheory
 open CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered
 
-@[stacks 00YP "compatible packaged-stage cone"] #check @OrderedRefinement.Saturation.Stage.Diagram.telescopeCocone
-#check @OrderedRefinement.Saturation.Stage.Diagram.baseToTelescope
-#check @OrderedRefinement.Saturation.Stage.Diagram.baseToTelescope.fac
-#check @OrderedRefinement.Saturation.Stage.Diagram.underTelescopeCocone

@@ -15,6 +15,3 @@ open CategoryTheory
 
 universe u
 
-#check (AlgebraicGeometry.Groupoids.Hom.Mono :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} {X Y : AlgebraicGeometry.GroupoidsOver S},
-    (X ⟶ Y) → Prop)

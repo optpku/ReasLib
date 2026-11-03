@@ -22,8 +22,5 @@ the canonical `ChainComplex.disk` rather than a coordinate presentation.
 -/
 
 @[stacks 00MY] #check @FiniteFreeComplex.IsTrivialSum
-@[stacks 00MY] #check @FiniteFreeComplex.IsTrivialSum.single
-@[stacks 00MY] #check @FiniteFreeComplex.IsTrivialSum.disk
-@[stacks 00MY] #check @ChainComplex.trivialSums.coproduct
-@[stacks 00MY] #check @ChainComplex.trivialSums.biprod
+
 @[stacks 00MY] #check @ChainComplex.trivialSums.iso_iff

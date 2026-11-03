@@ -40,30 +40,7 @@ variable {R S T : Mon C}
 
 include monoidalPreadditive monoidalLinear hasCoequalizers preservesTensorLeft preservesTensorRight
 
-/-- Left whiskering of a scalar multiple is the scalar multiple of the whiskered morphism. -/
-@[simp]
-theorem whiskerLeft_smul (r : k) (P : Bimod R S) {Q Q' : Bimod S T} (f : Q ⟶ Q') :
-    Bimod.whiskerLeft P (r • f) = r • Bimod.whiskerLeft P f := sorry
-
-/-- Right whiskering of a scalar multiple is the scalar multiple of the whiskered morphism. -/
-@[simp]
-theorem whiskerRight_smul (r : k) {P P' : Bimod R S} (f : P ⟶ P') (Q : Bimod S T) :
-    Bimod.whiskerRight (r • f) Q = r • Bimod.whiskerRight f Q := sorry
-
-/-- Balanced tensor product with a fixed left bimodule is `k`-linear. -/
-@[stacks 0FSA "linear generic balanced tensor functor in the right bimodule"]
-instance tensorLeftLinear (P : Bimod R S) :
-    Functor.Linear k (tensorLeft (T := T) P) := sorry
-
-/-- Balanced tensor product with a fixed right bimodule is `k`-linear. -/
-@[stacks 0FSA "linear generic balanced tensor functor in the left bimodule"]
-instance tensorRightLinear (Q : Bimod S T) :
-    Functor.Linear k (tensorRight (R := R) Q) := sorry
-
 variable (P : Bimod R S) (Q : Bimod S T)
-
-#synth Functor.Linear k (tensorLeft (T := T) P)
-#synth Functor.Linear k (tensorRight (R := R) Q)
 
 end CategoryTheory.Bimod
 

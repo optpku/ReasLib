@@ -91,26 +91,4 @@ noncomputable def cohomologyMap
     cohomology L F p ⟶ cohomology K F p :=
   HomologicalComplex.homologyMap (complexMap f F) p
 
-/-- The identity simplicial morphism induces the identity on Cech cohomology. -/
-theorem cohomologyMap_id
-    (K : SimplicialObject (Limits.FormalCoproduct.{w} C))
-    (F : Cᵒᵖ ⥤ AddCommGrpCat.{max u v w}) (p : ℕ) :
-    cohomologyMap (𝟙 K) F p = 𝟙 _ := sorry
-
-/-- Contravariant Cech cohomology maps respect composition of simplicial morphisms. -/
-theorem cohomologyMap_comp
-    {K L M : SimplicialObject (Limits.FormalCoproduct.{w} C)}
-    (f : K ⟶ L) (g : L ⟶ M)
-    (F : Cᵒᵖ ⥤ AddCommGrpCat.{max u v w}) (p : ℕ) :
-    cohomologyMap (f ≫ g) F p =
-      cohomologyMap g F p ≫ cohomologyMap f F p := sorry
-
-/-- Simplicial refinement maps on Cech cohomology are natural in the additive-presheaf
-coefficients. -/
-theorem cohomologyMap_natural
-    {K L : SimplicialObject (Limits.FormalCoproduct.{w} C)} (f : K ⟶ L)
-    {F G : Cᵒᵖ ⥤ AddCommGrpCat.{max u v w}} (φ : F ⟶ G) (p : ℕ) :
-    (cohomologyInCoefficients L p).map φ ≫ cohomologyMap f G p =
-      cohomologyMap f F p ≫ (cohomologyInCoefficients K p).map φ := sorry
-
 end CategoryTheory.SemiRepresentableFamily.Cech

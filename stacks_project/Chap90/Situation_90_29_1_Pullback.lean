@@ -30,14 +30,6 @@ variable (Λ k l : Type u) [CommRing Λ] [IsNoetherianRing Λ]
   [Field k] [Algebra Λ k] [Module.Finite Λ k]
   [Field l] [Algebra Λ l] [Module.Finite Λ l]
   [Algebra k l] [IsScalarTower Λ k l] [Module.Finite k l]
-variable {F : Type v} [Category.{w} F] (p : F ⥤ ArtinianLocalAlgCat Λ k)
-
-#check (ArtinianLocalAlgCat.residueChangeOver Λ k l p :
-  ArtinianLocalAlgCat.residueChangeTotal Λ k l p ⥤ ArtinianLocalAlgCat Λ l)
-
-#check (ArtinianLocalAlgCat.residueChangeOver.fiberMk Λ k l p :
-  ∀ B : ArtinianLocalAlgCat Λ l,
-    p.Fiber ((ArtinianLocalAlgCat.residueChangeFunctor Λ k l).obj B) ⥤
-      (ArtinianLocalAlgCat.residueChangeOver Λ k l p).Fiber B)
+variable {F : Type v} [Category.{w} F] 
 
 end ArtinianLocalAlgCat

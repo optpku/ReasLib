@@ -27,46 +27,6 @@ universe u v w
 variable {R : Type u} {S : Type v}
 variable [CommRing R] [CommRing S] [Algebra R S]
 
-/-- An algebraic residue-field extension preserves transcendence degree over every compatible
-base algebra after lifting the two cardinal values to a common universe. -/
-theorem lift_trdeg_eq_of_isAlgebraic
-    {K : Type w} [CommRing K] [Algebra K R] [Algebra K S]
-    (p : Ideal R) [p.IsPrime] (P : Ideal S) [P.IsPrime]
-    [Algebra p.ResidueField P.ResidueField]
-    [IsScalarTower K p.ResidueField P.ResidueField]
-    [Algebra.IsAlgebraic p.ResidueField P.ResidueField] :
-    Cardinal.lift.{v} (Algebra.trdeg K p.ResidueField) =
-      Cardinal.lift.{u} (Algebra.trdeg K P.ResidueField) := sorry
-
-/-- The natural-number view of transcendence degree is unchanged by an algebraic
-residue-field extension over a compatible base algebra. -/
-theorem trdegToNat_eq_of_isAlgebraic
-    {K : Type w} [CommRing K] [Algebra K R] [Algebra K S]
-    (p : Ideal R) [p.IsPrime] (P : Ideal S) [P.IsPrime]
-    [Algebra p.ResidueField P.ResidueField]
-    [IsScalarTower K p.ResidueField P.ResidueField]
-    [Algebra.IsAlgebraic p.ResidueField P.ResidueField] :
-    Cardinal.toNat (Algebra.trdeg K p.ResidueField) =
-      Cardinal.toNat (Algebra.trdeg K P.ResidueField) := sorry
-
-/-- A quasi-finite algebra preserves transcendence degree over every compatible base algebra
-after lifting the two cardinal values to a common universe. -/
-theorem lift_trdeg_eq_of_quasiFinite
-    {K : Type w} [CommRing K] [Algebra K R] [Algebra K S] [IsScalarTower K R S]
-    (p : Ideal R) [p.IsPrime] (P : Ideal S) [P.IsPrime] [P.LiesOver p]
-    [Algebra.QuasiFinite R S] :
-    Cardinal.lift.{v} (Algebra.trdeg K p.ResidueField) =
-      Cardinal.lift.{u} (Algebra.trdeg K P.ResidueField) := sorry
-
-/-- A quasi-finite algebra preserves the natural-number view of residue-field transcendence
-degree over every compatible base algebra. -/
-theorem trdegToNat_eq_of_quasiFinite
-    {K : Type w} [CommRing K] [Algebra K R] [Algebra K S] [IsScalarTower K R S]
-    (p : Ideal R) [p.IsPrime] (P : Ideal S) [P.IsPrime] [P.LiesOver p]
-    [Algebra.QuasiFinite R S] :
-    Cardinal.toNat (Algebra.trdeg K p.ResidueField) =
-      Cardinal.toNat (Algebra.trdeg K P.ResidueField) := sorry
-
 /-- The cardinal-valued transcendence degree of the residue-field extension induced by
 `P.LiesOver p`. -/
 noncomputable def trdeg (p : Ideal R) [p.IsPrime] (P : Ideal S) [P.IsPrime]

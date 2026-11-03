@@ -21,5 +21,3 @@ The reusable owner is `Algebra.IsSeparable`, not a Chapter 10 proof route.
 @stack 0C2X
 -/
 
-@[stacks 0C2X]
-#check @Algebra.IsSeparable.exists_lmul_isLocalization

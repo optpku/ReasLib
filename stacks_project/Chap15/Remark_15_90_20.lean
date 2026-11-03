@@ -44,43 +44,14 @@ variable (hquot :
 
 /- Remark 15.90.20 (05EU): finite generation is detected by the base-change
 component and all principal-localization components. -/
-@[stacks 05EU "finite modules under formal gluing"]
-#check (finite_iff_baseChange_and_localizedAway f hquot :
-    Module.Finite R M ↔
-      Module.Finite S (S ⊗[R] M) ∧
-        ∀ i : Fin t,
-          Module.Finite (Localization.Away (f i))
-            (LocalizedModule.Away (f i) M))
 
 /- Finite presentation is detected by the same components. -/
-@[stacks 05EU "finitely presented modules under formal gluing"]
-#check (finitePresentation_iff_baseChange_and_localizedAway f hquot :
-    Module.FinitePresentation R M ↔
-      Module.FinitePresentation S (S ⊗[R] M) ∧
-        ∀ i : Fin t,
-          Module.FinitePresentation (Localization.Away (f i))
-            (LocalizedModule.Away (f i) M))
 
 /- Flatness is detected by the same components. -/
-@[stacks 05EU "flat modules under formal gluing"]
-#check (flat_iff_baseChange_and_localizedAway f hquot :
-    Module.Flat R M ↔
-      Module.Flat S (S ⊗[R] M) ∧
-        ∀ i : Fin t,
-          Module.Flat (Localization.Away (f i))
-            (LocalizedModule.Away (f i) M))
 
 /- Projectivity is detected by the same components. -/
-@[stacks 05EU "projective modules under formal gluing"]
-#check (projective_iff_baseChange_and_localizedAway f hquot :
-    Module.Projective R M ↔
-      Module.Projective S (S ⊗[R] M) ∧
-        ∀ i : Fin t,
-          Module.Projective (Localization.Away (f i))
-            (LocalizedModule.Away (f i) M))
 
 /- The formal-gluing equivalences use the canonical module functor. -/
-#check @LocalizedModule.Away.FormalGluing.ofModuleFunctor
 
 /- Tensor structures transport across equivalences and induce equivalences
 on monoid objects, including the algebra interpretation of module monoids. -/

@@ -146,7 +146,6 @@ def toOver (f : X ⟶ Y) : ValuativeCommSq f ⥤ Over (Arrow.mk f) :=
 def toOverFullyFaithful (f : X ⟶ Y) : (toOver f).FullyFaithful :=
   fullyFaithfulInducedFunctor ValuativeCommSq.over
 
-
 set_option backward.privateInPublic true in
 /-- Construct a valuative commutative square from a valuation ring, a field of
 fractions, a structure morphism over `S`, and the two solid arrows. -/
@@ -173,23 +172,6 @@ abbrev specK (sq : ValuativeCommSq f) : Over S :=
 /-- The vertical morphism `Spec(K) ⟶ Spec(R)` of algebraic spaces over `S`. -/
 abbrev verticalMap (sq : ValuativeCommSq f) : ofOver sq.specK ⟶ ofOver sq.specR :=
   ofOverHomMk (Spec.map (CommRingCat.ofHom (algebraMap sq.R sq.K))) rfl
-
-/-- The vertical arrow is `ofOverHomMk` of `Spec.map` of the algebra map. -/
-theorem verticalMap_eq (sq : ValuativeCommSq f) :
-    sq.verticalMap = ofOverHomMk (Spec.map (CommRingCat.ofHom (algebraMap sq.R sq.K))) rfl :=
-  sorry
-
-/-- The two paths `Spec(K) ⟶ Y` of a solid valuative square agree. -/
-theorem spec (sq : ValuativeCommSq f) : sq.i₁ ≫ f = sq.verticalMap ≫ sq.i₂ := sorry
-
-/-- The structure morphism of `ValuativeCommSq.of` is the given morphism to `S`. -/
-theorem of_structureHom (R : Type u) [CommRing R] [IsDomain R] [ValuationRing R] (K : Type u)
-    [Field K] [Algebra R K] [IsFractionRing R K] (structureHom : Spec (.of R) ⟶ S)
-    (i₁ : ofOver (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ structureHom)) ⟶ X)
-    (i₂ : ofOver (Over.mk structureHom) ⟶ Y)
-    (commSq : CommSq i₁ (ofOverHomMk (Spec.map (CommRingCat.ofHom (algebraMap R K))) rfl) f i₂) :
-    (of R K structureHom i₁ i₂ commSq).structureHom = structureHom :=
-  sorry
 
 set_option backward.privateInPublic true in
 /-- An extension of a valuative commutative square is a field extension `K'/K`,
@@ -366,42 +348,6 @@ def toOver (sq : ValuativeCommSq f) : Extension sq ⥤ Over X :=
 def toOverFullyFaithful (sq : ValuativeCommSq f) : (toOver sq).FullyFaithful :=
   fullyFaithfulInducedFunctor Extension.over
 
-/-- The two structure morphisms `Spec(K') ⟶ S` obtained via `K` and via `R'` agree. -/
-theorem specK_compat_of (sq : ValuativeCommSq f) (R' : Type u) [CommRing R'] [IsDomain R']
-    [ValuationRing R'] (K' : Type u) [Field K'] [Algebra sq.R R'] [Algebra sq.K K']
-    [Algebra R' K'] [Algebra sq.R K'] [IsFractionRing R' K']
-    [IsExtensionOfValuationRings sq.R R'] [IsScalarTower sq.R sq.K K']
-    [IsScalarTower sq.R R' K'] :
-    Spec.map (CommRingCat.ofHom (algebraMap sq.K K')) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap sq.R sq.K)) ≫ sq.structureHom =
-      Spec.map (CommRingCat.ofHom (algebraMap R' K')) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap sq.R R')) ≫ sq.structureHom :=
-  sorry
-
-set_option backward.privateInPublic true in
-/-- Construct an extension of a valuative square from dominating valuation-ring
-data and a morphism `Spec(R') ⟶ X` making both triangles of the extended
-diagram commute. -/
-def of (sq : ValuativeCommSq f) (R' : Type u) [CommRing R'] [IsDomain R'] [ValuationRing R']
-    (K' : Type u) [Field K'] [Algebra sq.R R'] [Algebra sq.K K'] [Algebra R' K']
-    [Algebra sq.R K'] [IsFractionRing R' K'] [IsExtensionOfValuationRings sq.R R']
-    [IsScalarTower sq.R sq.K K'] [IsScalarTower sq.R R' K']
-    (liftHom :
-      ofOver (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap sq.R R')) ≫ sq.structureHom)) ⟶ X)
-    (fac_left :
-      ofOverHomMk (Spec.map (CommRingCat.ofHom (algebraMap R' K'))) rfl ≫ liftHom =
-        ofOverHomMk (Spec.map (CommRingCat.ofHom (algebraMap sq.K K')))
-          (specK_compat_of sq R' K') ≫ sq.i₁)
-    (fac_right :
-      liftHom ≫ f =
-        ofOverHomMk (Spec.map (CommRingCat.ofHom (algebraMap sq.R R'))) rfl ≫ sq.i₂) :
-    Extension sq where
-  R' := R'
-  K' := K'
-  specK_compat := specK_compat_of sq R' K'
-  outerCommSq := sorry
-  lift := { l := liftHom, fac_left := fac_left, fac_right := fac_right }
-
 /-- `Spec(R')` as a scheme over `S`, via the algebra map `R → R'`. -/
 abbrev specR' {sq : ValuativeCommSq f} (e : Extension sq) : Over S :=
   Over.mk (Spec.map (CommRingCat.ofHom (algebraMap sq.R e.R')) ≫ sq.structureHom)
@@ -429,36 +375,6 @@ abbrev verticalMap {sq : ValuativeCommSq f} (e : Extension sq) :
 /-- The morphism `Spec(R') ⟶ X` filling the extended valuative diagram. -/
 def liftHom {sq : ValuativeCommSq f} (e : Extension sq) : ofOver e.specR' ⟶ X :=
   e.lift.l
-
-/-- The morphism of `Extension.of` is the given lift `Spec(R') ⟶ X`. -/
-theorem of_liftHom (sq : ValuativeCommSq f) (R' : Type u) [CommRing R'] [IsDomain R']
-    [ValuationRing R'] (K' : Type u) [Field K'] [Algebra sq.R R'] [Algebra sq.K K']
-    [Algebra R' K'] [Algebra sq.R K'] [IsFractionRing R' K']
-    [IsExtensionOfValuationRings sq.R R'] [IsScalarTower sq.R sq.K K']
-    [IsScalarTower sq.R R' K']
-    (liftHom :
-      ofOver (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap sq.R R')) ≫ sq.structureHom)) ⟶ X)
-    (fac_left :
-      ofOverHomMk (Spec.map (CommRingCat.ofHom (algebraMap R' K'))) rfl ≫ liftHom =
-        ofOverHomMk (Spec.map (CommRingCat.ofHom (algebraMap sq.K K')))
-          (specK_compat_of sq R' K') ≫ sq.i₁)
-    (fac_right :
-      liftHom ≫ f =
-        ofOverHomMk (Spec.map (CommRingCat.ofHom (algebraMap sq.R R'))) rfl ≫ sq.i₂) :
-    (of sq R' K' liftHom fac_left fac_right).liftHom = liftHom :=
-  sorry
-
-/-- The upper triangle of an extended valuative square commutes:
-`Spec(K') ⟶ Spec(R') ⟶ X` equals `Spec(K') ⟶ Spec(K) ⟶ X`. -/
-theorem fac_left {sq : ValuativeCommSq f} (e : Extension sq) :
-    e.verticalMap ≫ e.liftHom = e.toSpecK ≫ sq.i₁ :=
-  sorry
-
-/-- The lower triangle of an extended valuative square commutes:
-`Spec(R') ⟶ X ⟶ Y` equals `Spec(R') ⟶ Spec(R) ⟶ Y`. -/
-theorem fac_right {sq : ValuativeCommSq f} (e : Extension sq) :
-    e.liftHom ≫ f = e.toSpecR ≫ sq.i₂ :=
-  sorry
 
 end Extension
 
@@ -489,43 +405,13 @@ class ValuativeCriterion {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
 
 namespace ValuativeCriterion.Uniqueness
 
-/-- The identity morphism of an algebraic space satisfies the uniqueness part of
-the valuative criterion. -/
-instance id {S : Scheme.{u}} {X : AlgebraicSpace S} : Uniqueness (𝟙 X) := sorry
-
-/-- A morphism satisfies uniqueness if and only if every valuative square has at
-most one lift. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    Uniqueness f ↔ ∀ sq : ValuativeCommSq f, Subsingleton sq.commSq.LiftStruct :=
-  sorry
-
 end ValuativeCriterion.Uniqueness
 
 namespace ValuativeCriterion.Existence
 
-/-- The identity morphism of an algebraic space satisfies the existence part of
-the valuative criterion. -/
-instance id {S : Scheme.{u}} {X : AlgebraicSpace S} : Existence (𝟙 X) := sorry
-
-/-- A morphism satisfies existence if and only if every valuative square admits a
-dominating extension with a lift. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    Existence f ↔ ∀ sq : ValuativeCommSq f, Nonempty sq.Extension :=
-  sorry
-
 end ValuativeCriterion.Existence
 
 namespace ValuativeCriterion
-
-/-- The identity morphism of an algebraic space satisfies the valuative
-criterion. -/
-instance id {S : Scheme.{u}} {X : AlgebraicSpace S} : ValuativeCriterion (𝟙 X) := sorry
-
-/-- A morphism satisfies the valuative criterion if and only if it satisfies both
-the uniqueness and existence parts. -/
-theorem iff {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    ValuativeCriterion f ↔ Uniqueness f ∧ Existence f :=
-  sorry
 
 end ValuativeCriterion
 

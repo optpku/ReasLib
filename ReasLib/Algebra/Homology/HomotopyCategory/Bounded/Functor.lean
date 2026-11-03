@@ -49,26 +49,6 @@ def Plus.quotientIso (F : C ⥤ D) [F.Additive] :
     (Functor.isoWhiskerLeft (CochainComplex.Plus.ι C)
       (F.mapHomotopyCategoryFactors (up ℤ)).symm)
 
-/-- Mapping a bounded-above cochain complex termwise and then passing to the homotopy category
-agrees with first passing to the homotopy category and then applying the induced functor. -/
-@[stacks 014X "bounded-above cochain-to-homotopy comparison"]
-def Minus.quotientIso (F : C ⥤ D) [F.Additive] :
-    Functor.Cochain.Minus.map F ⋙ HomotopyCategory.Minus.quotient D ≅
-      HomotopyCategory.Minus.quotient C ⋙ F.mapHomotopyCategoryMinus :=
-  ((HomotopyCategory.Minus.fullyFaithfulι D).whiskeringRight _).preimageIso
-    (Functor.isoWhiskerLeft (CochainComplex.Minus.ι C)
-      (F.mapHomotopyCategoryFactors (up ℤ)).symm)
-
-/-- Mapping a bounded cochain complex termwise and then passing to the homotopy category agrees
-with first passing to the homotopy category and then applying the induced functor. -/
-@[stacks 014X "bounded cochain-to-homotopy comparison"]
-def Bounded.quotientIso (F : C ⥤ D) [F.Additive] :
-    Functor.Cochain.Bounded.map F ⋙ HomotopyCategory.Bounded.quotient D ≅
-      HomotopyCategory.Bounded.quotient C ⋙ F.mapHomotopyCategoryBounded :=
-  ((HomotopyCategory.Bounded.fullyFaithfulι D).whiskeringRight _).preimageIso
-    (Functor.isoWhiskerLeft (CochainComplex.Bounded.ι C)
-      (F.mapHomotopyCategoryFactors (up ℤ)).symm)
-
 section Checks
 
 variable [HasZeroObject C] [HasZeroObject D]

@@ -24,34 +24,3 @@ open scoped Bicategory
 
 universe u
 
-#check
-  (AlgebraicGeometry.Groupoids.Hom.relativelyRepresentable_diagonal :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y},
-      relativelyRepresentableByAlgebraicSpaces f →
-        FiberedCategoryOver.Groupoids.relativelyRepresentable
-          (Hom.diagonal.{u + 1, u, u + 1} f))
-
-#check
-  (AlgebraicGeometry.Groupoids.Hom.Mono.diagonal :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y},
-      relativelyRepresentableByAlgebraicSpaces f →
-        AlgebraicGeometry.Groupoids.Hom.Mono
-          (Hom.diagonal.{u + 1, u, u + 1} f))
-
-#check
-  (AlgebraicGeometry.Groupoids.Hom.has_separated_diagonal :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y},
-      relativelyRepresentableByAlgebraicSpaces f →
-        has (@AlgebraicSpace.Separated S)
-          (Hom.diagonal.{u + 1, u, u + 1} f))
-
-#check
-  (AlgebraicGeometry.Groupoids.Hom.has_locallyQuasiFinite_diagonal :
-    ∀ {S : Scheme.{u}} {X Y : GroupoidsOver S}
-      [AlgebraicStack X] [AlgebraicStack Y] {f : X ⟶ Y},
-      relativelyRepresentableByAlgebraicSpaces f →
-        has (@AlgebraicSpace.LocallyQuasiFinite S)
-          (Hom.diagonal.{u + 1, u, u + 1} f))

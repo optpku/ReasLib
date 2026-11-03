@@ -47,21 +47,6 @@ variable [FiniteDimensional K1 K2] [FiniteDimensional K K2]
 variable {p : ℕ} [Fact p.Prime] [CharP K p]
 variable [Algebra.IsSeparable K L] [NagataRing B] [IsPurelyInseparable K1 K2]
 
-/-- Lemma 15.117.5: a solution over a prime purely inseparable finite step can be replaced by a
-finite extension separable over the intermediate field while preserving the solution predicate.
-The carrier, all scalar actions, the two finite-dimensionality hypotheses, the Nagata condition,
-and the purely inseparable/separable assumptions are part of the source-faithful contract.  The
-derived `K / K₃` finite-dimensional witness is explicit because `IsSolutionFor` consumes it as a
-typeclass and tower transitivity is not a global instance. -/
-@[stacks 0GLV "Lemma 15.117.5: separable replacement of a prime purely inseparable solution"]
-theorem exists_separable_of_purelyInseparable_prime
-    (hK2 : IsSolutionFor A B K L K2)
-    (hdeg : Module.finrank K1 K2 = p) :
-    ∃ (K3 : Type (max u v w x y z)) (_ : Field K3) (_ : Algebra A K3) (_ : Algebra K K3)
-      (_ : IsScalarTower A K K3) (_ : Algebra K1 K3) (_ : IsScalarTower K K1 K3)
-      (_ : FiniteDimensional K K3) (_ : FiniteDimensional K1 K3)
-      (_ : Algebra.IsSeparable K1 K3),
-      IsSolutionFor A B K L K3 := sorry
 -- Proof strategy: choose a generator `beta` of the prime-degree purely inseparable extension with
 -- `beta ^ p` in `integralClosure A K1`, after rescaling by a source denominator.  Present the
 -- source and target normalizations by the corresponding monogenic `X ^ p - a` algebras.  Nagata
@@ -72,19 +57,6 @@ theorem exists_separable_of_purelyInseparable_prime
 -- localized branches deeply enough for the adic formal-smoothness criterion to transport `hK2`
 -- to `K3`.  Finally assemble the algebra towers and finite-dimensional witnesses.
 
-omit [Algebra.IsSeparable K L] in
-/-- Lemma 15.117.6: for a Nagata extension of DVRs with separable fraction fields, any finite
-solution can be replaced by one that is separable over the base fraction field. -/
-@[stacks 0BRN "Lemma 15.117.6: separable refinement of a solution"]
-theorem exists_separable_of_exists
-    (hsepKL : Algebra.IsSeparable K L)
-    (hsol :
-      ∃ (K1 : Type (max u v w x)) (_ : Field K1) (_ : Algebra A K1) (_ : Algebra K K1)
-        (_ : IsScalarTower A K K1) (_ : FiniteDimensional K K1),
-        IsSolutionFor A B K L K1) :
-    ∃ (K1 : Type (max u v w x)) (_ : Field K1) (_ : Algebra A K1) (_ : Algebra K K1)
-      (_ : IsScalarTower A K K1) (_ : FiniteDimensional K K1),
-      IsSeparableSolutionFor A B K L K1 := sorry
 -- Proof strategy: unpack `hsol` and induct on `Field.insepDegree K K1`.  If the inseparable degree
 -- is one, the chosen solution is already separable.  Otherwise use the finite purely inseparable
 -- tower API to factor through an intermediate field whose last step has prime purely inseparable

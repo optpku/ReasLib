@@ -28,18 +28,5 @@ namespace AlgebraicGeometry.AlgebraicSpace
 algebraic spaces over `S`. Let `ι : V ⟶ Y` be a quasi-compact open immersion.
 If `V` is scheme-theoretically dense in `Y`, then `openInverseImageι f ι` is
 scheme-theoretically dense in `X`. -/
-@[stacks 089D]
-#check (AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticallyDominant.openInverseImageι :
-  ∀ {S : Scheme.{u}}
-    {X Y V : AlgebraicSpace S} (f : X ⟶ Y) [Flat f] (ι : V ⟶ Y)
-    [IsOpenImmersion ι] [QuasiCompact ι] [IsSchemeTheoreticallyDominant ι],
-    IsSchemeTheoreticallyDominant (openInverseImageι f ι))
-
-#check (AlgebraicGeometry.AlgebraicSpace.IsSchemeTheoreticallyDominant.of_isPullback :
-  ∀ {S : Scheme.{u}}
-    {X Y V P : AlgebraicSpace S} {f : X ⟶ Y} {ι : V ⟶ Y} {pX : P ⟶ X}
-    {pV : P ⟶ V} (h : IsPullback pX pV f ι) [Flat f] [IsOpenImmersion ι]
-    [QuasiCompact ι] [IsSchemeTheoreticallyDominant ι],
-    IsSchemeTheoreticallyDominant pX)
 
 end AlgebraicGeometry.AlgebraicSpace

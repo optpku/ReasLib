@@ -27,23 +27,4 @@ namespace CategoryTheory.DerivedCategory.Product
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 
-/-- An abelian category with exact countable products has countable products in its derived
-category. -/
-@[stacks 07KC]
-instance hasCountableProducts_of_countableAB4Star
-    [HasCountableProducts A] [CountableAB4Star A] :
-    HasCountableProducts (DerivedCategory A) := sorry
-
-/-- For a countable family of complexes, its termwise product and canonical projections form a
-product fan after passage to any chosen derived localization under `CountableAB4Star`. -/
-@[stacks 07KC "countable termwise product model"]
-noncomputable def fanIsLimit_of_countableAB4Star
-    [HasCountableProducts A] [CountableAB4Star A]
-    {J : Type uI} [Countable J] (K : J → CochainComplex A ℤ) :
-    IsLimit
-      (Fan.mk
-        (DerivedCategory.Q.obj (∏ᶜ K))
-        (fun j ↦ DerivedCategory.Q.map (Pi.π K j))) :=
-  fanIsLimit_of_termwise K
-
 end CategoryTheory.DerivedCategory.Product

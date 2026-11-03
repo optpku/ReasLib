@@ -30,18 +30,4 @@ namespace ModuleCat.IsDerivedCompleteWithRespectTo
 
 variable {A : Type u} [CommRing A]
 
-/-- Example 15.94.3 (Stacks `09AT`): if `f` is a nonzerodivisor, an `A`-module `M` is derived
-complete for `(f)` exactly when it is the cokernel in a short exact presentation by
-`(f)`-adically complete modules whose `f`-torsion submodules vanish. -/
-@[stacks 09AT]
-theorem principal_iff_exists_adicCompletePresentation
-    (f : A) (M : ModuleCat.{u} A) (hf : IsRegular f) :
-    M.IsDerivedCompleteWithRespectTo (principalIdeal f) ↔
-      ∃ (K L : ModuleCat.{u} A) (ι : K ⟶ L) (π : L ⟶ M) (h : ι ≫ π = 0),
-        (ShortComplex.mk ι π h).ShortExact ∧
-          IsAdicComplete (principalIdeal f) K ∧
-          IsAdicComplete (principalIdeal f) L ∧
-          Submodule.torsionBy A K f = ⊥ ∧
-          Submodule.torsionBy A L f = ⊥ := sorry
-
 end ModuleCat.IsDerivedCompleteWithRespectTo

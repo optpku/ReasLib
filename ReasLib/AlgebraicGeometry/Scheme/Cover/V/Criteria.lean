@@ -44,25 +44,4 @@ def UniversalSpecializationLift {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop :=
     ∃ (w' w : (pullback f g : Scheme.{u})),
       w' ⤳ w ∧ (pullback.snd f g w', pullback.snd f g w) = (z', z)
 
-/-- For a quasi-compact scheme morphism, being a singleton `V` covering, lifting
-valuation-ring points after extension, and universally lifting specializations are equivalent. -/
-@[stacks 0ETN]
-theorem isVCovering_singleton_tfae {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] :
-    List.TFAE [
-      IsVCovering Y (fun _ : PUnit ↦ X) (fun _ ↦ f),
-      ValuationRingExtensionLift f,
-      UniversalSpecializationLift f] := sorry
-
-/-- A quasi-compact scheme morphism is a singleton `V` covering exactly when every
-valuation-ring point of its target lifts after an extension of valuation rings. -/
-theorem isVCovering_singleton_iff_valuationRingExtensionLift
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] :
-    IsVCovering Y (fun _ : PUnit ↦ X) (fun _ ↦ f) ↔ ValuationRingExtensionLift f := sorry
-
-/-- A quasi-compact scheme morphism is a singleton `V` covering exactly when every
-specialization lifts after arbitrary base change. -/
-theorem isVCovering_singleton_iff_universalSpecializationLift
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] :
-    IsVCovering Y (fun _ : PUnit ↦ X) (fun _ ↦ f) ↔ UniversalSpecializationLift f := sorry
-
 end AlgebraicGeometry

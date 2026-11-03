@@ -86,55 +86,6 @@ noncomputable def totalRightDerivedShiftIso (n : ℤ)
           (α := F.totalRightDerivedUnit L S) (W := S)).postcompose
             (shiftFunctor D' n))).isLeftKanExtension)
 
-/-- The canonical total right-derived shift comparison agrees with the zero-shift
-comparison. -/
-@[stacks 05SE "total right-derived zero-shift coherence"]
-theorem totalRightDerivedShiftIso_zero
-    [F.CommShift ℤ] [L.IsLocalization S] [L.CommShift ℤ]
-    [F.HasPointwiseRightDerivedFunctor S] :
-    totalRightDerivedShiftIso F S L 0 =
-      Functor.CommShift.isoZero (F.totalRightDerived L S) ℤ := sorry
-
-/-- The canonical total right-derived shift comparison is coherent with addition of
-integer shifts. -/
-@[stacks 05SE "total right-derived additive-shift coherence"]
-theorem totalRightDerivedShiftIso_add
-    [F.CommShift ℤ] [L.IsLocalization S] [L.CommShift ℤ]
-    [F.HasPointwiseRightDerivedFunctor S] (a b : ℤ) :
-    totalRightDerivedShiftIso F S L (a + b) =
-      Functor.CommShift.isoAdd (totalRightDerivedShiftIso F S L a)
-        (totalRightDerivedShiftIso F S L b) := sorry
-
-/-- Relative to any shift-compatible localization model, a pointwise
-total right-derived functor commutes with integer shifts. -/
-@[stacks 05SE "total right-derived shift"]
-noncomputable instance totalRightDerived_commShift
-    [F.CommShift ℤ] [L.IsLocalization S] [L.CommShift ℤ]
-    [F.HasPointwiseRightDerivedFunctor S] :
-    (F.totalRightDerived L S).CommShift ℤ where
-  commShiftIso n := totalRightDerivedShiftIso F S L n
-  commShiftIso_zero := totalRightDerivedShiftIso_zero F S L
-  commShiftIso_add := totalRightDerivedShiftIso_add F S L
-
-/-- Relative to any triangulated localization model, an everywhere
-source-defined total right-derived functor is triangulated. -/
-@[stacks 05SE "total right-derived exactness", stacks 09LK]
-instance totalRightDerived_isTriangulated
-    [HasZeroObject D] [HasZeroObject D'] [HasZeroObject E]
-    [Preadditive D] [Preadditive D'] [Preadditive E]
-    [∀ n : ℤ, (shiftFunctor D n).Additive]
-    [∀ n : ℤ, (shiftFunctor D' n).Additive]
-    [∀ n : ℤ, (shiftFunctor E n).Additive]
-    [Pretriangulated D] [Pretriangulated D'] [Pretriangulated E]
-    [_root_.CategoryTheory.IsTriangulated D]
-    [_root_.CategoryTheory.IsTriangulated D']
-    [_root_.CategoryTheory.IsTriangulated E]
-    [F.CommShift ℤ] [F.IsTriangulated]
-    [L.IsLocalization S] [L.CommShift ℤ] [L.IsTriangulated]
-    [IsSaturatedMultiplicativeSystem S] [S.IsCompatibleWithTriangulation]
-    [Functor.RightDerived.EverywhereDefined F S] :
-    (F.totalRightDerived L S).IsTriangulated := sorry
-
 end Right
 
 section Left
@@ -189,57 +140,6 @@ noncomputable def totalLeftDerivedShiftIso (n : ℤ)
           (α := F.totalLeftDerivedCounit L S) (W := S)).postcompose
             (shiftFunctor D' n))).isRightKanExtension
 
-/-- The canonical total left-derived shift comparison agrees with the zero-shift
-comparison. -/
-@[stacks 05SE "total left-derived zero-shift coherence"]
-theorem totalLeftDerivedShiftIso_zero
-    [F.CommShift ℤ] [L.IsLocalization S] [L.CommShift ℤ]
-    [F.HasPointwiseLeftDerivedFunctor S] :
-    totalLeftDerivedShiftIso F S L 0 =
-      Functor.CommShift.isoZero (F.totalLeftDerived L S) ℤ := sorry
-
-/-- The canonical total left-derived shift comparison is coherent with addition of integer
-shifts. -/
-@[stacks 05SE "total left-derived additive-shift coherence"]
-theorem totalLeftDerivedShiftIso_add
-    [F.CommShift ℤ] [L.IsLocalization S] [L.CommShift ℤ]
-    [F.HasPointwiseLeftDerivedFunctor S] (a b : ℤ) :
-    totalLeftDerivedShiftIso F S L (a + b) =
-      Functor.CommShift.isoAdd (totalLeftDerivedShiftIso F S L a)
-        (totalLeftDerivedShiftIso F S L b) := sorry
-
-/-- Relative to any shift-compatible localization model, a pointwise
-total left-derived functor commutes with integer shifts. -/
-@[stacks 05SE "total left-derived shift"]
-noncomputable instance totalLeftDerived_commShift
-    [F.CommShift ℤ] [L.IsLocalization S] [L.CommShift ℤ]
-    [F.HasPointwiseLeftDerivedFunctor S] :
-    (F.totalLeftDerived L S).CommShift ℤ where
-  commShiftIso n := totalLeftDerivedShiftIso F S L n
-  commShiftIso_zero := totalLeftDerivedShiftIso_zero F S L
-  commShiftIso_add := totalLeftDerivedShiftIso_add F S L
-
-/-- Relative to any triangulated localization model, an everywhere
-source-defined total left-derived functor is triangulated. -/
-@[stacks 05SE "total left-derived exactness"]
-instance totalLeftDerived_isTriangulated
-    [HasZeroObject D] [HasZeroObject D'] [HasZeroObject E]
-    [Preadditive D] [Preadditive D'] [Preadditive E]
-    [∀ n : ℤ, (shiftFunctor D n).Additive]
-    [∀ n : ℤ, (shiftFunctor D' n).Additive]
-    [∀ n : ℤ, (shiftFunctor E n).Additive]
-    [Pretriangulated D] [Pretriangulated D'] [Pretriangulated E]
-    [_root_.CategoryTheory.IsTriangulated D]
-    [_root_.CategoryTheory.IsTriangulated D']
-    [_root_.CategoryTheory.IsTriangulated E]
-    [F.CommShift ℤ] [F.IsTriangulated]
-    [L.IsLocalization S] [L.CommShift ℤ] [L.IsTriangulated]
-    [IsSaturatedMultiplicativeSystem S] [S.IsCompatibleWithTriangulation]
-    [Functor.LeftDerived.EverywhereDefined F S] :
-    (F.totalLeftDerived L S).IsTriangulated := sorry
-
 end Left
-
-
 
 end CategoryTheory.Functor

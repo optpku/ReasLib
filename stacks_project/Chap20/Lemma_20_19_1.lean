@@ -70,24 +70,6 @@ variable (U : CompactOpens X.carrier) (q : ℕ)
 -- of the diagram, use exactness of filtered colimits of abelian groups and the vanishing of higher
 -- Čech cohomology for injectives on finite covers by compact opens, and conclude by induction on
 -- `q`.
-/-- Lemma 20.19.1: if the underlying topological space of a ringed space `X` has a basis of
-quasi-compact opens and the intersection of any two quasi-compact opens is quasi-compact, then for
-every filtered diagram `(𝓕_i)` of `𝒪_X`-modules, every quasi-compact open subset
-`U`, and every `q ≥ 0`, the canonical map
-`colim_i H^q(U, 𝓕_i) ⟶ H^q(U, colim_i 𝓕_i)` is an
-isomorphism. The topological hypotheses are expressed canonically by
-`[PrespectralSpace X.carrier] [QuasiSeparatedSpace X.carrier]`, and the quasi-compact open input by
-`U : CompactOpens X.carrier`. The comparison is stated on the canonical owner
-`SheafOfModules.cohomologyAtObjectFunctor X.ringCatSheaf q U.toOpens`; the existing bridge
-`SheafOfModules.cohomologyAtObject_isomorphic` identifies its values with the additive sheaf
-cohomology objects `((moduleUnderlyingSheaf X).obj 𝓕).H' q U.toOpens`. -/
-@[stacks 01FF]
-instance ringedSpaceModuleCohomologyColimitComparison_isIso_of_isCompact
-    {I : Type v} [Category I] [Small.{u} I] [IsFiltered I]
-    (ℱ : I ⥤ X.Modules) :
-    IsIso
-      (colimit.post ℱ (SheafOfModules.cohomologyAtObjectFunctor X.ringCatSheaf q U.toOpens)) :=
-  sorry
 
 end
 

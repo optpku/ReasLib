@@ -29,32 +29,4 @@ namespace ModuleCat.RestrictScalars
 
 variable {R : Type u} {S : Type v} [Ring R] [Ring S]
 
-/-- Stacks 0929: bounded projective dimensions add under restriction of scalars. -/
-@[stacks 0929 "projective-dimension bound under restriction of scalars"]
-theorem hasProjectiveDimensionLE_add
-    (f : R →+* S) (M : ModuleCat.{w} S) {a b : ℕ}
-    (hS : HasProjectiveDimensionLE
-      ((ModuleCat.restrictScalars f).obj (ModuleCat.of S S)) a)
-    (hM : HasProjectiveDimensionLE M b) :
-    HasProjectiveDimensionLE ((ModuleCat.restrictScalars f).obj M) (a + b) := sorry
-
-/-- The same additive bound expressed directly in the canonical `projectiveDimension` invariant. -/
-@[stacks 0929 "projective-dimension inequality under restriction of scalars"]
-theorem projectiveDimension_le_add
-    (f : R →+* S) (M : ModuleCat.{w} S) {a b : ℕ}
-    (hS : projectiveDimension
-      ((ModuleCat.restrictScalars f).obj (ModuleCat.of S S)) ≤ a)
-    (hM : projectiveDimension M ≤ b) :
-    projectiveDimension ((ModuleCat.restrictScalars f).obj M) ≤ a + b := sorry
-
-/-- Finite projective dimension is preserved by restriction when the regular target module and the
-given module both have finite projective dimension. -/
-@[stacks 0929 "finite projective dimension under restriction of scalars"]
-theorem projectiveDimension_ne_top
-    (f : R →+* S) (M : ModuleCat.{w} S)
-    (hS : projectiveDimension
-      ((ModuleCat.restrictScalars f).obj (ModuleCat.of S S)) ≠ ⊤)
-    (hM : projectiveDimension M ≠ ⊤) :
-    projectiveDimension ((ModuleCat.restrictScalars f).obj M) ≠ ⊤ := sorry
-
 end ModuleCat.RestrictScalars

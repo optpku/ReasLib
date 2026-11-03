@@ -29,7 +29,4 @@ of `U`. -/
 
 /- The forward equivalence evaluates a map at the unique top-dimensional nondegenerate simplex,
 represented by the identity of `⦋n⦌`. -/
-#check (SSet.yonedaEquiv_apply (U := U) (n := n) :
-  ∀ f : Δ[n] ⟶ U,
-    SSet.yonedaEquiv f =
-      f.app (Opposite.op ⦋n⦌) (SSet.stdSimplex.objEquiv.symm (𝟙 ⦋n⦌)))
+

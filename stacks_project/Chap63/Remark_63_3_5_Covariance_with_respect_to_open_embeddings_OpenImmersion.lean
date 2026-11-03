@@ -22,10 +22,5 @@ universe u
 
 /- Remark 63.3.5 (Covariance with respect to open embeddings): covariance of
 compact-support pushforward along an open immersion of the source. -/
-#check (AlgebraicGeometry.Scheme.Etale.etaleLowerShriekOpenImmersion :
-  ∀ {X' X Y : Scheme.{u}} (j : X' ⟶ X) (f : X ⟶ Y)
-    [IsOpenImmersion j] [IsSeparated f] [LocallyOfFiniteType f],
-    etaleRestrictionSheaf j AddCommGrpCat.{u} ⋙ etaleLowerShriek (j ≫ f) ⟶
-      etaleLowerShriek f)
 
 end

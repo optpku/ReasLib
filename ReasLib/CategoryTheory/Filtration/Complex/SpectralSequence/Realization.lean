@@ -30,14 +30,4 @@ namespace CategoryTheory.FilteredComplex.SpectralSequence
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-/-- A spectral sequence realizes the graded family `H` through the filtered complex `F` when it
-is associated to `F` and the cohomology of the underlying complex is degreewise isomorphic to
-`H`. -/
-structure Realizes (F : FilteredComplex C)
-    (E : CohomologicalSpectralSequence C 0) (H : ℤ → C) : Prop where
-  /-- The spectral sequence is associated to the filtered complex. -/
-  associated : FilteredComplex.IsAssociated F E
-  /-- The cohomology of the underlying complex realizes the prescribed graded family. -/
-  abutment : ∀ n : ℤ, Nonempty (F.underlying.homology n ≅ H n)
-
 end CategoryTheory.FilteredComplex.SpectralSequence

@@ -20,7 +20,5 @@ universe u
 namespace AlgebraicGeometry.Scheme.DerivedQCoh
 
 /- The shared owner supplies the canonical derived pullback for every scheme morphism. -/
-#check (@AlgebraicGeometry.Scheme.DerivedQCoh.pullback.{u} :
-  ∀ {X U : Scheme.{u}}, (U ⟶ X) → DerivedQCoh X ⥤ DerivedQCoh U)
 
 end AlgebraicGeometry.Scheme.DerivedQCoh

@@ -68,20 +68,6 @@ variable [HasRightDerivedFunctor
     (Sheaf (Spec (CommRingCat.of ybar.K)).smallEtaleTopology (ModuleCat.{u} Λ))
     (ComplexShape.up ℤ))]
 
-/-- Geometric stalk `(K)_ȳ` in `D(Λ)`, read as `RΓ(Spec k, ȳ⁻¹ K)`. -/
-def etaleDerivedGammaStalk (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    DerivedCategory (ModuleCat.{u} Λ) :=
-  (etaleDerivedGamma (Spec (CommRingCat.of ybar.K)) Λ).obj
-    ((etaleModuleDerivedInverseImage ybar.hom Λ).obj K)
-
-/-- The geometric stalk is derived global sections of the inverse image along
-`ȳ`. -/
-theorem etaleDerivedGammaStalk_eq (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))) :
-    etaleDerivedGammaStalk ybar K =
-      (etaleDerivedGamma (Spec (CommRingCat.of ybar.K)) Λ).obj
-        ((etaleModuleDerivedInverseImage ybar.hom Λ).obj K) :=
-  sorry
-
 end GammaStalk
 
 end AlgebraicGeometry.Scheme.Etale

@@ -21,16 +21,7 @@ open AlgebraicGeometry Algebra.WLocalHull CategoryTheory
 
 universe u
 
-#check (Algebra.WLocalHull.algHom :
-  ∀ {A : Type u} [CommRing A] {E₁ E₂ : Finset A}, E₁ ⊆ E₂ →
-    (stage A E₁ →ₐ[A] stage A E₂))
-
 #check (Algebra.WLocalHull.spectrumMap :
   ∀ {A : Type u} [CommRing A] {E₁ E₂ : Finset A}, E₁ ⊆ E₂ →
     (spectrum A E₂ ⟶ spectrum A E₁))
 
-#check (Algebra.WLocalHull.ringFunctor :
-  ∀ (A : Type u) [CommRing A], Finset A ⥤ CommRingCat.{u})
-
-#check (Algebra.WLocalHull.spectrumFunctor :
-  ∀ (A : Type u) [CommRing A], (Finset A)ᵒᵖ ⥤ Scheme.{u})

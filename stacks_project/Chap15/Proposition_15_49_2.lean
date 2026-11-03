@@ -17,10 +17,6 @@ import StacksCheckRecall
 @stack 07PM
 -/
 
-
 /- Proposition 15.49.2: regularity, closed-fiber regularity, and the two adic
 formal-smoothness conditions are equivalent over a complete local source. -/
-@[stacks 07PM "Proposition 15.49.2"]
-#check @regularRingMap_specialFiber_formallySmooth_tfae_of_completeLocal
 
-#check @regularRingMap_specialFiber_formallySmooth_tfae_of_regular_completion

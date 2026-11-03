@@ -38,12 +38,4 @@ noncomputable abbrev stalk (s : Scheme.GeometricPoint S)
   (@Scheme.pointSmallEtale S s.K inferInstance
     (@IsSepClosed.of_isAlgClosed s.K inferInstance s.isAlgClosed) s.hom).presheafFiber.obj F
 
-/-- The presheaf fiber of the canonical small-étale point at a geometric point is its geometric
-étale stalk. -/
-theorem pointSmallEtale_stalk (s : Scheme.GeometricPoint S)
-    (F : S.Etaleᵒᵖ ⥤ Type u) :
-    (@Scheme.pointSmallEtale S s.K inferInstance
-      (@IsSepClosed.of_isAlgClosed s.K inferInstance s.isAlgClosed) s.hom).presheafFiber.obj F =
-      Scheme.Etale.stalk s F := sorry
-
 end AlgebraicGeometry.Scheme.Etale

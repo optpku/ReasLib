@@ -32,9 +32,6 @@ variable {R : Type u} [CommRing R]
 def scaleAlgHom (c : R) : DualNumber R →ₐ[R] DualNumber R :=
   TrivSqZeroExt.map (LinearMap.toSpanSingleton R R c)
 
-/-- The scaling algebra homomorphism sends `ε` to `c • ε`. -/
-theorem scaleAlgHom_eps (c : R) : scaleAlgHom c eps = c • eps := sorry
-
 noncomputable section
 
 /-- The scheme self-map induced by scaling the infinitesimal coordinate by `c`. -/

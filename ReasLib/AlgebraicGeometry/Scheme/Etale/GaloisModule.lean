@@ -173,39 +173,6 @@ theorem etaleStalkAction_map_mul
   rw [ha]
   rfl
 
-/-- The Galois action on an additive geometric stalk has open stabilizers. -/
-theorem etaleStalkAction_openStabilizer
-    (F : Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u}) :
-    openStabilizer ℤ (Gal(Ksep / K))
-      { V := ModuleCat.of ℤ (etaleFiber K Ksep F)
-        ρ := { toFun := fun sigma ↦
-                 ModuleCat.ofHom (etaleStalkAction K Ksep F sigma).hom.toIntLinearMap
-               map_one' := etaleStalkAction_map_one K Ksep F
-               map_mul' := etaleStalkAction_map_mul K Ksep F } } := sorry
-
-/-- The discrete integral Galois module carried by an additive geometric stalk. -/
-def etaleStalk
-    (F : Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u}) :
-    DiscreteModuleCat ℤ (Gal(Ksep / K)) :=
-  ⟨{ V := ModuleCat.of ℤ (etaleFiber K Ksep F)
-     ρ := { toFun := fun sigma ↦
-              ModuleCat.ofHom (etaleStalkAction K Ksep F sigma).hom.toIntLinearMap
-            map_one' := etaleStalkAction_map_one K Ksep F
-            map_mul' := etaleStalkAction_map_mul K Ksep F } },
-    etaleStalkAction_openStabilizer K Ksep F⟩
-
-/-- The underlying module of the discrete Galois stalk is the additive geometric stalk. -/
-theorem etaleStalk_obj
-    (F : Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u}) :
-    (etaleStalk K Ksep F).obj.V = ModuleCat.of ℤ (etaleFiber K Ksep F) := rfl
-
-/-- The Galois action on the discrete stalk is induced by geometric-point automorphisms. -/
-theorem etaleStalk_action
-    (F : Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u})
-    (sigma : Gal(Ksep / K)) :
-    (etaleStalk K Ksep F).obj.ρ sigma = ModuleCat.ofHom
-      (etaleStalkAction K Ksep F sigma).hom.toIntLinearMap := rfl
-
 end GaloisCohomology
 
 end

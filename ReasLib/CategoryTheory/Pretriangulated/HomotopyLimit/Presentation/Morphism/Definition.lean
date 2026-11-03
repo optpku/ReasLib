@@ -48,32 +48,12 @@ structure Presentation.Hom {K L : SequentialInverseSystem D} (α : K ⟶ L)
 
 namespace Presentation.Hom
 
-/-- Two morphisms of homotopy-limit presentations are equal when their maps between the
-presented objects are equal. -/
-@[ext]
-theorem ext {K L : SequentialInverseSystem D} {α : K ⟶ L} {X Y : D}
-    {P : Presentation K X} {Q : Presentation L Y} {φ ψ : Hom α P Q}
-    (h : φ.hom = ψ.hom) : φ = ψ := sorry
-
 /-- Reindex a morphism of homotopy-limit presentations along an equality of the underlying
 tower morphisms. -/
 def rebase {K L : SequentialInverseSystem D} {α β : K ⟶ L} {X Y : D}
     {P : Presentation K X} {Q : Presentation L Y}
     (h : α = β) (φ : Hom α P Q) : Hom β P Q :=
   h ▸ φ
-
-/-- Rebasing does not change the map between the presented objects. -/
-@[simp]
-theorem rebase_hom {K L : SequentialInverseSystem D} {α β : K ⟶ L} {X Y : D}
-    {P : Presentation K X} {Q : Presentation L Y}
-    (h : α = β) (φ : Hom α P Q) :
-    (rebase h φ).hom = φ.hom := sorry
-
-/-- Rebasing along reflexivity is the identity operation. -/
-@[simp]
-theorem rebase_rfl {K L : SequentialInverseSystem D} {α : K ⟶ L} {X Y : D}
-    {P : Presentation K X} {Q : Presentation L Y} (φ : Hom α P Q) :
-    rebase rfl φ = φ := sorry
 
 end Presentation.Hom
 

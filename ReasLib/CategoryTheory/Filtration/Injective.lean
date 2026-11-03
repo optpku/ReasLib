@@ -38,14 +38,6 @@ class IsFilteredInjective (I : FilteredObject C) : Prop where
 
 attribute [instance] IsFilteredInjective.injective
 
-/-- Filtered-injectivity transports across an isomorphism of filtered objects. -/
-theorem IsFilteredInjective.of_iso {I J : FilteredObject C} (e : I ≅ J)
-    (hJ : IsFilteredInjective J) : IsFilteredInjective I := sorry
-
-/-- Filtered-injectivity is invariant under isomorphism of filtered objects. -/
-theorem isFilteredInjective_iff_of_iso {I J : FilteredObject C} (e : I ≅ J) :
-    IsFilteredInjective I ↔ IsFilteredInjective J := sorry
-
 end FilteredObject
 
 end CategoryTheory

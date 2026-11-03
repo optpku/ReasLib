@@ -147,29 +147,11 @@ theorem sigmaDesc_pullbackSnd
   rw [NatTrans.comp_app, types_comp_apply] at hfac
   exact hfac.trans hz₂
 
-
 end CategoryTheory.Sheaf.LocalSurjectivity
 
 namespace CategoryTheory.Sheaf.IsQuasiCompactObject
 
 variable {C : Type u} [Category.{v} C]
 variable {J : GrothendieckTopology C} [HasWeakSheafify J (Type (max u v))]
-
-/-- Quasi-compact sheaf objects are stable under isomorphism. -/
-instance isClosedUnderIsomorphisms :
-    ObjectProperty.IsClosedUnderIsomorphisms
-      (IsQuasiCompactObject : ObjectProperty (Sheaf J (Type (max u v)))) := sorry
-
-/-- A finite coproduct of quasi-compact sheaves is quasi-compact. -/
-theorem finiteCoproduct
-    {α : Type*} [Finite α] (F : α → Sheaf J (Type (max u v))) [HasCoproduct F]
-    (hF : ∀ a, IsQuasiCompactObject (F a)) :
-    IsQuasiCompactObject (∐ F) := sorry
-
-/-- Lemma 7.17.6 (0GMQ): quasi-compact sheaf objects are closed under finite coproducts. -/
-@[stacks 0GMQ]
-instance isClosedUnderFiniteCoproducts :
-    ObjectProperty.IsClosedUnderFiniteCoproducts
-      (IsQuasiCompactObject : ObjectProperty (Sheaf J (Type (max u v)))) := sorry
 
 end CategoryTheory.Sheaf.IsQuasiCompactObject

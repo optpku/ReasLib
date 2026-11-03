@@ -20,5 +20,4 @@ comparison belongs to canonical family descent data.
 @[expose] public section
 
 #check @CategoryTheory.GrothendieckTopology.LocalizedHom.Compatible
-#check @CategoryTheory.GrothendieckTopology.LocalizedHom.existsUnique_of_compatible
-#check @CategoryTheory.DescentDatum.Canonical.overlapIso
+

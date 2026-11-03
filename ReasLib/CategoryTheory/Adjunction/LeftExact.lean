@@ -134,18 +134,6 @@ variable (f : LeftExactAdjunction A B) [IsEmbedding f]
 noncomputable def pushforwardFullyFaithful : f.pushforward.FullyFaithful :=
   .ofFullyFaithful f.pushforward
 
-/-- The counit of an embedding is an isomorphism. -/
-theorem counit_isIso : IsIso f.adjunction.counit := sorry
-
-/-- The pushforward of an embedding reflects monomorphisms. -/
-theorem pushforwardReflectsMonomorphisms : f.pushforward.ReflectsMonomorphisms := sorry
-
-/-- The pushforward of an embedding reflects epimorphisms. -/
-theorem pushforwardReflectsEpimorphisms : f.pushforward.ReflectsEpimorphisms := sorry
-
-/-- The pushforward of an embedding reflects isomorphisms. -/
-theorem pushforwardReflectsIsomorphisms : f.pushforward.ReflectsIsomorphisms := sorry
-
 end IsEmbedding
 
 /-! ### Localization on slice categories -/
@@ -161,13 +149,6 @@ noncomputable def localization [HasPullbacks B] (f : LeftExactAdjunction A B) (Y
       PreservesFiniteLimits.overPost⟩
   pushforward := Over.post f.pushforward ⋙ Over.pullback (f.adjunction.unit.app Y)
   adjunction := Over.postAdjunctionLeft f.adjunction
-
-/-- The inverse image of `f.localization Y` sends a map `Z ⟶ Y` to the map
-`f.inverseImage.obj Z ⟶ f.inverseImage.obj Y`. -/
-@[stacks 04IF "inverse image", simp]
-theorem localization_inverseImage_obj [HasPullbacks B]
-    (f : LeftExactAdjunction A B) (Y : B) (Z : Over Y) :
-    (f.localization Y).inverseImage.obj Z = Over.mk (f.inverseImage.map Z.hom) := sorry
 
 /-- Restricting to `f.inverseImage.obj Y` and then applying the localized pushforward is
 canonically isomorphic to applying `f.pushforward` and then restricting to `Y`. -/
@@ -189,7 +170,6 @@ noncomputable def localization_pushforwardStarIso
         Over.post f.inverseImage ⋙ Over.forget (f.inverseImage.obj Y) ≅
           Over.forget Y ⋙ f.inverseImage)
   Adjunction.rightAdjointUniq localizedAdj globalAdj
-
 
 end LeftExactAdjunction
 

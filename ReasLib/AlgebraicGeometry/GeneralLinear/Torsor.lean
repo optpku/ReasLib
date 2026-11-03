@@ -20,13 +20,4 @@ universe u
 
 namespace AlgebraicGeometry.GroupScheme
 
-/-- Every torsor under the rank-`n` general linear group scheme is Zariski-locally trivial. -/
-theorem generalLinearLocallyTrivial {S : Scheme.{u}} (n : ℕ)
-    (X : Mod (Over S)
-      (GeneralLinear.baseChange (specULiftZIsTerminal.from S) (ULift.{u} (Fin n))).X)
-    (hX : IsTorsor
-      (GeneralLinear.baseChange (specULiftZIsTerminal.from S) (ULift.{u} (Fin n))) X) :
-    IsLocallyTrivial
-      (GeneralLinear.baseChange (specULiftZIsTerminal.from S) (ULift.{u} (Fin n))) X := sorry
-
 end AlgebraicGeometry.GroupScheme

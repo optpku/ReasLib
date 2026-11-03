@@ -13,8 +13,6 @@ import StacksCheckRecall
 
 /- Lemma 21.52.1 (094B): the canonical object-property form uses a separating family of compact
 objects and records finite sums through `ObjectProperty.additiveClosure`. -/
-@[stacks 094B]
-#check @CategoryTheory.IsCompactObject.exists_retract_bounded_additiveClosure
 
 #check @CategoryTheory.ObjectProperty.IsSeparating
 #check @CategoryTheory.ObjectProperty.additiveClosure

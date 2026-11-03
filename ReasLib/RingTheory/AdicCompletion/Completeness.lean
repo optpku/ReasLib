@@ -28,12 +28,4 @@ variable {I : Ideal R}
 variable {M : Type v} [AddCommGroup M] [Module R M]
 variable {N : Type v} [AddCommGroup N] [Module R N]
 
-/-- An explicit linear retract of an `I`-adically complete module is
-`I`-adically complete. -/
-theorem of_linear_retract
-    (f : M →ₗ[R] N) (g : N →ₗ[R] M)
-    (h_retract : g.comp f = LinearMap.id)
-    (h_complete : IsAdicComplete I N) :
-    IsAdicComplete I M := sorry
-
 end IsAdicComplete

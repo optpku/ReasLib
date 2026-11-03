@@ -8,7 +8,6 @@ module
 
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Ideal
 
-
 @[expose] public section
 
 open CategoryTheory
@@ -34,8 +33,5 @@ variable {O : Sheaf JC CommRingCat.{w}} {O' : Sheaf JD CommRingCat.{w}}
 variable [UnivLE.{max uC vC, w}] [UnivLE.{max uD vD, w}]
 
 /- Canonical ideal compatibility, re-exported for existing item consumers. -/
-#check (RingedSite.ToposHom.mapsIdeal.{uC, vC, uD, vD, w} :
-  ∀ (f : ToposHom (ofCommRingSheaf JD O') (ofCommRingSheaf JC O)),
-    Subobject (unitModule JC O) → Subobject (unitModule JD O') → Prop)
 
 end RingedSite.ToposHom

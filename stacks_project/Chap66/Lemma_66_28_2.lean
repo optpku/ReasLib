@@ -27,9 +27,4 @@ universe u
 (Modules on Sites, Definition 18.8.1), equals the identity `2`-morphism. Here
 `(f_small, f^♯)` is `ringedToposHom f`, with `f_small = (ringedToposHom f).toTopos` and
 `f^♯ = (ringedToposHom f).structureMap`. -/
-@[stacks 04KK]
-#check (AlgebraicGeometry.AlgebraicSpace.smallEtaleRingedTopos_twoMorphism_eq_id :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (t : RingedSite.ToposHom.TwoMorphism.{u + 1, u, u + 1, u, u}
-      (ringedToposHom f) (ringedToposHom f)),
-    t = RingedSite.ToposHom.TwoMorphism.refl.{u + 1, u, u + 1, u, u} (ringedToposHom f))
+

@@ -21,19 +21,6 @@ open CategoryTheory Limits
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidScheme.targetComparisonIso :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (G : AlgebraicGeometry.GroupoidScheme S),
-    pullback G.t G.t ≅ pullback G.s G.t)
-
 namespace AlgebraicGeometry.GroupoidScheme
-
-/-- The square with composition, second projection, and the two source maps is cartesian. -/
-theorem compSquareIsPullback {S : Scheme.{u}} (G : GroupoidScheme S) :
-    IsPullback G.c (pullback.snd G.s G.t) G.s G.s := compSndIsPullback G
-
-/-- The defining square for the composable-pair pullback is cartesian. -/
-theorem projectionSquareIsPullback {S : Scheme.{u}} (G : GroupoidScheme S) :
-    IsPullback (pullback.fst G.s G.t) (pullback.snd G.s G.t) G.s G.t :=
-  fstSndIsPullback G
 
 end AlgebraicGeometry.GroupoidScheme

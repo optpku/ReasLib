@@ -29,19 +29,6 @@ namespace AlgebraicGeometry.AlgebraicSpace
 namespace Spaces
 namespace Curves
 
-/-- The full subcategory of smooth families of curves is fibred in groupoids
-over `Over S`. -/
-instance instIsFiberedInGroupoids_smooth (S : Scheme.{u}) :
-    Functor.IsFibered.InGroupoids ((smooth S).ι ⋙ p S) :=
-  sorry
-
-/-- The canonical structure morphism of the stack of smooth families of curves
-over a scheme `S` is smooth over `S`. -/
-instance instSmooth_smooth (S : Scheme.{u}) :
-    CohStack.Hom.Smooth
-      (inclusionOf (smooth S) ≫ CohStack.toIdentitySlice (toGroupoids S)) :=
-  sorry
-
 end Curves
 end Spaces
 end AlgebraicGeometry.AlgebraicSpace

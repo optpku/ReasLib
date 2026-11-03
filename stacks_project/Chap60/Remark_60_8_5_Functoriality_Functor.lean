@@ -24,9 +24,4 @@ variable (h_dividedPowers_compatible :
     (B'.dividedPowers V).IsDPMorphism (B.dividedPowers W) (g.base.appLE V W hVW).hom)
 
 /- Remark 60.8.5 (Functoriality): the concrete crystalline functor. -/
-#check (AlgebraicGeometry.CrystallineFunctor.of
-    (h_compatible := B.compatible) (h'_compatible := B'.compatible)
-    f g h_comm B.prime_nilpotent B'.prime_nilpotent h_dividedPowers_compatible :
-    CrystallineFunctor B.ideal B'.ideal B.dividedPowers B'.dividedPowers
-      B.compatible B'.compatible B.toSpec B'.toSpec
-      B.sourceToClosed B'.sourceToClosed f g h_comm)
+

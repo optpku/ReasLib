@@ -46,18 +46,10 @@ def FinitePresentationRelativeTo : Prop :=
 
 namespace FinitePresentationRelativeTo
 
-/-- Relative finite presentation forces the ambient algebra to be of finite type. -/
-@[stacks 05GZ "relative finite presentation forces finite type"]
-theorem finiteType (hM : FinitePresentationRelativeTo R A M) :
-    Algebra.FiniteType R A := sorry
 /- Proof strategy: unpack the polynomial-presentation witness in `hM`; the finite-variable
 `MvPolynomial` algebra is finite type, and `Algebra.FiniteType.of_surjective` descends finite type
 along the witness map. -/
 
-/-- A relatively finitely presented module is finitely presented over its ambient algebra. -/
-@[stacks 05GZ "relative finite presentation implies module finite presentation"]
-theorem finitePresentation (hM : FinitePresentationRelativeTo R A M) :
-    Module.FinitePresentation A M := sorry
 /- Proof strategy: unpack the witness `α : MvPolynomial (Fin n) R →ₐ[R] A`, view its
 `FinitePresentationAlong` field as finite presentation after restriction to the polynomial ring,
 and apply `Module.FinitePresentation.of_restrictScalars` using finite type of the surjective map

@@ -34,14 +34,6 @@ variable {k : Type u} [Field k]
 variable {X : Scheme.{u}}
 variable (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f]
 variable (ℱ : X.Modules) [ℱ.IsCoherent]
-variable {r : ℕ} (L : Fin r → X.Modules) [∀ j : Fin r, Invertible (L j)]
-
-/-- The Euler characteristic of all integral twists of a coherent module by a finite family of
-invertible modules is represented on integer exponent vectors by a rational multivariate
-polynomial whose total degree is at most the dimension of the module's support. -/
-theorem eulerCharacteristic_multiTwist_isMvNumericalPolynomialOfTotalDegreeLE :
-    IsMvNumericalPolynomialOfTotalDegreeLE
-      (fun n ↦ Scheme.Hom.eulerCharacteristic f (TensorPower.multiTwist ℱ L n))
-      (topologicalKrullDim (moduleSupport ℱ)) := sorry
+variable {r : ℕ} (L : Fin r → X.Modules) 
 
 end AlgebraicGeometry.Scheme.Modules

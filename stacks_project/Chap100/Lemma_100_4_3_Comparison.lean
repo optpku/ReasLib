@@ -29,7 +29,7 @@ namespace AlgebraicGeometry.AlgebraicStack.Points
 section
 
 variable {S : Scheme.{u}} {P X Z Y : GroupoidsOver S}
-variable [AlgebraicStack P] [AlgebraicStack X] [AlgebraicStack Z] [AlgebraicStack Y]
+
 variable {fst : P ⟶ X} {snd : P ⟶ Z} {f : X ⟶ Y} {g : Z ⟶ Y}
 
 /-- The readable 2-commutative square with apex `P` associated to a 2-fibre product of algebraic

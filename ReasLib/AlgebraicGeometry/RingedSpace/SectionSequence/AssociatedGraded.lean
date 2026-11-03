@@ -48,12 +48,4 @@ noncomputable def stalkAssociatedGradedMap
       Ideal.AssociatedGraded.ring (germIdeal f x hx) :=
   MvPolynomial.aeval fun i ↦ Ideal.AssociatedGraded.degreeOne (germGenerator f x hx i)
 
-/-- The stalkwise associated-graded map sends a variable to the degree-one class of the
-corresponding germ. -/
-@[simp]
-theorem stalkAssociatedGradedMap_X
-    (f : Fin r → X.presheaf.obj (op U)) (x : X) (hx : x ∈ U) (i : Fin r) :
-    stalkAssociatedGradedMap f x hx (MvPolynomial.X i) =
-      Ideal.AssociatedGraded.degreeOne (germGenerator f x hx i) := sorry
-
 end AlgebraicGeometry.RingedSpace.SectionSequence

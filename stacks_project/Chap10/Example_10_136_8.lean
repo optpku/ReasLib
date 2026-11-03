@@ -24,9 +24,6 @@ universe u
 
 /- Example 10.136.8, tag `00SR`: the elementary-symmetric extension of the integer polynomial ring
 in `n` coefficient variables to the polynomial ring in `n` root variables is finite free. -/
-@[stacks 00SR]
-#check MvPolynomial.ElementarySymmetric.finiteFreeFin ℤ
 
 #check @MvPolynomial.ElementarySymmetric.algHomFin
-#check @MvPolynomial.ElementarySymmetric.algHom_apply_X
-#check @MvPolynomial.ElementarySymmetric.finiteFree
+

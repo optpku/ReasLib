@@ -51,9 +51,4 @@ instance instIsCommMonObj {k : Type u} [Field k] (G : SchemeOverField k)
 
 end AbelianVariety
 
-/-- An abelian variety is precisely a proper variety with geometrically integral structure
-morphism, once its group-scheme structure is fixed. -/
-theorem abelianVariety_iff (G : SchemeOverField k) [CategoryTheory.GrpObj G] :
-    AbelianVariety G ↔ ProperVariety G ∧ GeometricallyIntegral G.hom := sorry
-
 end AlgebraicGeometry

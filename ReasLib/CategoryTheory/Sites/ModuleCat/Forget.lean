@@ -18,12 +18,6 @@ namespace CategoryTheory
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 variable (R : Type r) [Ring R]
 
-/-- Forgetting the module structure preserves the sheaf condition on any site when the ring is
-small in the module universe, so its regular module can detect sections. -/
-instance (priority := 11000) GrothendieckTopology.moduleCatForget_hasSheafCompose
-    [Small.{w} R] :
-    J.HasSheafCompose (forget₂ (ModuleCat.{w} R) AddCommGrpCat.{w}) := sorry
-
 /-- The functor taking a sheaf of modules to its underlying sheaf of abelian groups.
 The optional preservation proof is synthesized after the module universe is inferred. -/
 def moduleSheafToAddCommGrp

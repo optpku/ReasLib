@@ -40,7 +40,6 @@ section
 variable [QuasiSeparated h]
 
 /- Lemma 26.21.9 (3): the comparison is quasi-compact when `T ⟶ S` is quasi-separated. -/
-@[stacks 01KR] #check pullbackMapDesc_quasiCompact f g h
 
 end
 end AlgebraicGeometry

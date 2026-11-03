@@ -28,17 +28,6 @@ noncomputable section
 
 variable {X : Scheme.{u}} {I : X.IdealSheafData}
 
-/-- The structural morphism of a blowup along a finite-type quasi-coherent ideal sheaf is
-projective. -/
-theorem projective_of_isFiniteType (π : Blowup X I) [I.toModule.IsQuasicoherent]
-    (hI : I.IsFiniteType) : Projective π.hom := sorry
-
-/-- The degree-one twist in the canonical Rees presentation of a blowup along a finite-type
-quasi-coherent ideal sheaf is relatively ample. -/
-theorem twistOne_relativelyAmple_of_isFiniteType (π : Blowup X I)
-    [I.toModule.IsQuasicoherent] (hI : I.IsFiniteType) :
-    RelativelyAmple π.hom (π.reesPresentation.toRelativeProjPresentation.twist 1) := sorry
-
 end
 
 end AlgebraicGeometry.Blowup

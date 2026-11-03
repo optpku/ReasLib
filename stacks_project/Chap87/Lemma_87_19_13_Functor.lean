@@ -30,11 +30,3 @@ variable {S : Scheme.{u}} {B : Type u} [CommRing B] [TopologicalSpace B]
   [TopologicalRing.IsWeaklyAdmissibleRing B] (hB : Spec (.of B) ⟶ S)
   [HasWeakSheafify (Scheme.fppfTopology.over S) (Type u)]
 
-#check (AlgebraicGeometry.AffineFormalAlgebraicSpace.spfEtaleCompletion hB :
-  (CommAlgCat.EtaleCompletion.{u} B)ᵒᵖ ⥤ AffineEtaleOver (spf B hB).obj)
-
-#check (AlgebraicGeometry.AffineFormalAlgebraicSpace.spfMap_weakIdealCompletion_map hB :
-  ∀ {A A' : Type u} [CommRing A] [Algebra B A] [CommRing A'] [Algebra B A']
-    (f : A →ₐ[B] A'),
-    spf (weakIdealCompletion B A') (specHom_weakIdealCompletion hB A') ⟶
-      spf (weakIdealCompletion B A) (specHom_weakIdealCompletion hB A))

@@ -47,33 +47,4 @@ def koszulBraidingHom (V W : GradedObject ℤ (ModuleCat R)) : V ⊗ W ⟶ W ⊗
     koszulBraidingComponent V W p q ≫
       ιTensorObj W V q p n (Eq.trans (add_comm q p) h)
 
-/-- The Koszul-signed braiding isomorphism on graded modules. -/
-noncomputable def koszulBraiding (V W : GradedObject ℤ (ModuleCat R)) : V ⊗ W ≅ W ⊗ V where
-  hom := koszulBraidingHom V W
-  inv := koszulBraidingHom W V
-  hom_inv_id := sorry
-  inv_hom_id := sorry
-
-/-- The explicit symmetric-category structure whose commutativity constraint is the Koszul
-braiding.  It is intentionally not registered as an instance because the unsigned braiding is a
-second coherent choice on the same category. -/
-@[stacks 0FFX, implicit_reducible]
-noncomputable def koszulSymmetricCategory :
-    SymmetricCategory (GradedObject ℤ (ModuleCat R)) where
-  toBraidedCategory :=
-    { braiding := koszulBraiding
-      braiding_naturality_left := sorry
-      braiding_naturality_right := sorry
-      hexagon_forward := sorry
-      hexagon_reverse := sorry }
-  symmetry := sorry
-
-/-- Restricting the Koszul braiding to a homogeneous summand gives the signed ordinary swap. -/
-@[reassoc]
-theorem ι_koszulBraiding_hom (V W : GradedObject ℤ (ModuleCat R))
-    (p q n : ℤ) (h : p + q = n) :
-    ιTensorObj V W p q n h ≫ (koszulBraiding V W).hom n =
-      koszulBraidingComponent V W p q ≫
-        ιTensorObj W V q p n (Eq.trans (add_comm q p) h) := sorry
-
 end CategoryTheory.GradedObject.Monoidal

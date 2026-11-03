@@ -16,24 +16,3 @@ open AlgebraicGeometry.AlgebraicSpace.Hom.Deformation
 noncomputable section
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.Deformation.differenceDerivation :
-  ∀ {S : Scheme.{u}} {B X X' Y Y' : AlgebraicSpace S}
-    (sY : Y ⟶ B) (sX' : X' ⟶ B) (sY' : Y' ⟶ B)
-    (iX : X ⟶ X') (iY : Y ⟶ Y') (a : X ⟶ Y) (a' b' : X' ⟶ Y')
-    [IsFirstOrderThickening iX] [IsFirstOrderThickening iY]
-    (hY : iY ≫ sY' = sY) (ha : a ≫ sY = iX ≫ sX')
-    (ha' : a' ≫ sY' = sX') (hb' : b' ≫ sY' = sX')
-    (sqA : CommSq a iX iY a') (sqB : CommSq a iX iY b')
-    (hconormal : Hom.Conormal.map sqA = Hom.Conormal.map sqB),
-    Hom.derivations sY ((Modules.pushforward a).obj (Hom.conormalSheaf iX)))
-
-#check (AlgebraicGeometry.AlgebraicSpace.Hom.Deformation.differenceParameter :
-  ∀ {S : Scheme.{u}} {B X X' Y Y' : AlgebraicSpace S}
-    (sY : Y ⟶ B) (sX' : X' ⟶ B) (sY' : Y' ⟶ B)
-    (iX : X ⟶ X') (iY : Y ⟶ Y') (a : X ⟶ Y) (a' b' : X' ⟶ Y')
-    [IsFirstOrderThickening iX] [IsFirstOrderThickening iY]
-    (hY : iY ≫ sY' = sY) (ha : a ≫ sY = iX ≫ sX')
-    (ha' : a' ≫ sY' = sX') (hb' : b' ≫ sY' = sX')
-    (sqA : CommSq a iX iY a') (sqB : CommSq a iX iY b')
-    (hconormal : Hom.Conormal.map sqA = Hom.Conormal.map sqB),
-    (Modules.pullback a).obj (Hom.relativeDifferentials sY) ⟶ Hom.conormalSheaf iX)

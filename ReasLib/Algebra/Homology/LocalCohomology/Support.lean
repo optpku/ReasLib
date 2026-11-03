@@ -32,15 +32,4 @@ noncomputable abbrev sectionsWithSupport {A : Type u} [CommRing A] (I : Ideal A)
     SheafOfModules.evaluation X.ringCatSheaf (op ⊤) ⋙
     ModuleCat.restrictScalars (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
 
-/-- Global sections supported on `V(I)`, viewed as `A`-modules, form an additive functor. -/
-instance sectionsWithSupport_additive {A : Type u} [CommRing A] (I : Ideal A) :
-    (sectionsWithSupport I).Additive := sorry
-
-/-- Degree-`i` geometric cohomology supported on `V(I)` of the associated
-module sheaf on `Spec A`, obtained by deriving supported global sections on
-the category of all module sheaves before applying the affine tilde functor. -/
-noncomputable abbrev withSupport {A : Type u} [CommRing A] (I : Ideal A) (i : ℕ) :
-    ModuleCat A ⥤ ModuleCat A :=
-  tilde.functor (CommRingCat.of A) ⋙ (sectionsWithSupport I).rightDerived i
-
 end localCohomology

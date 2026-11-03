@@ -25,16 +25,4 @@ open PrimeSpectrum
 
 namespace RingHom.IndZariski
 
-/-- A ring map identifying local rings is ind-Zariski when both spectra and
-the induced spectrum map are w-local. -/
-theorem of_isIsoOnLocalRings {A B : Type u} [CommRing A] [CommRing B] {f : A →+* B}
-    [WLocalSpace (PrimeSpectrum A)] [WLocalSpace (PrimeSpectrum B)]
-    [IsWLocalMap (comap f)] (hf : f.IsIsoOnLocalRings) : f.IndZariski := sorry
-
-/-- A ring map between w-local spectra whose spectrum map is w-local is
-ind-Zariski if and only if it identifies local rings. -/
-theorem isIsoOnLocalRings_iff {A B : Type u} [CommRing A] [CommRing B] {f : A →+* B}
-    [WLocalSpace (PrimeSpectrum A)] [WLocalSpace (PrimeSpectrum B)]
-    [IsWLocalMap (comap f)] : f.IndZariski ↔ f.IsIsoOnLocalRings := sorry
-
 end RingHom.IndZariski

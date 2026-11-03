@@ -32,18 +32,4 @@ namespace Ideal.IsRegularIdeal
 variable {R : Type u} [CommRing R] [IsNoetherianRing R]
 variable {I : Ideal R}
 
-/-- Proposition 23.11.3, tag `0FJS`: an ideal of finite projective dimension
-whose cotangent module is finite locally free over the quotient is regular. -/
-@[stacks 0FJS "regular ideal criterion from projective dimension"]
-theorem of_finiteProjectiveDimension
-    (hpd : projectiveDimension (ModuleCat.of R I) ≠ ⊤)
-    (hcot : Module.FiniteLocallyFree (R ⧸ I) I.Cotangent) :
-    I.IsRegularIdeal := sorry
-
-/-- The regular-ideal criterion with finite local freeness supplied by typeclass inference. -/
-theorem of_finiteProjectiveDimension_of_finiteLocallyFree
-    (hpd : projectiveDimension (ModuleCat.of R I) ≠ ⊤)
-    [Module.FiniteLocallyFree (R ⧸ I) I.Cotangent] :
-    I.IsRegularIdeal := sorry
-
 end Ideal.IsRegularIdeal

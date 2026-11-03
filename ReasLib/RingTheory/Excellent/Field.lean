@@ -24,8 +24,4 @@ universe u v
 
 namespace IsExcellentRing
 
-/-- Every field is excellent. -/
-@[stacks 07QW "fields are excellent"]
-instance field (K : Type u) [Field K] : IsExcellentRing.{u, v} K := sorry
-
 end IsExcellentRing

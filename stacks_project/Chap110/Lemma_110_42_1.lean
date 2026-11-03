@@ -14,6 +14,4 @@ import StacksCheckRecall
 universe u
 
 /- Lemma 110.42.1: there exist formally étale nonflat ring maps. -/
-@[stacks 060I] #check (RingHom.exists_formallyEtale_not_flat :
-  ∃ (R S : Type u) (_ : CommRing R) (_ : CommRing S) (f : R →+* S),
-    f.FormallyEtale ∧ ¬ f.Flat)
+

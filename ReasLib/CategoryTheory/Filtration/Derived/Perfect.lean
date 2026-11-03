@@ -57,26 +57,7 @@ def IsPerfect (K : Quotient.Category (ModuleCat.{u} Λ)) : Prop :=
 
 namespace IsPerfect
 
-/-- Perfectness in the finite filtered derived category is invariant under
-isomorphism. -/
-theorem of_iso {K L : Quotient.Category (ModuleCat.{u} Λ)} (e : K ≅ L)
-    (hL : IsPerfect L) : IsPerfect K :=
-  sorry
-
 variable [HasDerivedCategory (GradedObject ℤ (ModuleCat.{u} Λ))]
-
-/-- Forgetting the filtration of a filtered-perfect derived object yields a perfect
-object of `D(ModuleCat Λ)`. -/
-theorem forget {K : Quotient.Category (ModuleCat.{u} Λ)} (hK : IsPerfect K) :
-    DerivedCategory.IsPerfect ((Forget.canonicalLift (ModuleCat.{u} Λ)).obj K) :=
-  sorry
-
-/-- Each associated-graded piece of a filtered-perfect derived object is a perfect
-object of `D(ModuleCat Λ)`. -/
-theorem gradedPiece {K : Quotient.Category (ModuleCat.{u} Λ)} (hK : IsPerfect K)
-    (p : ℤ) :
-    DerivedCategory.IsPerfect ((GradedPiece.canonicalLift (ModuleCat.{u} Λ) p).obj K) :=
-  sorry
 
 end IsPerfect
 
@@ -86,12 +67,5 @@ namespace CategoryTheory.HomotopyCategory.FilteredPerfect
 
 variable {Λ : Type u} [Ring Λ]
 variable [CategoryWithHomology (GradedObject ℤ (ModuleCat.{u} Λ))]
-
-/-- The essential image of the filtered-perfect homotopy category in `DF(ModuleCat Λ)`
-is the class of filtered-perfect derived objects. -/
-theorem mem_essImage_toDerived_iff
-    (K : FilteredObject.FiniteDerived.Quotient.Category (ModuleCat.{u} Λ)) :
-    (toDerived Λ).essImage K ↔ FilteredObject.FiniteDerived.IsPerfect K :=
-  sorry
 
 end CategoryTheory.HomotopyCategory.FilteredPerfect

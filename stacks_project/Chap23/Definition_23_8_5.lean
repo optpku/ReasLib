@@ -23,5 +23,3 @@ completion is a complete-intersection complete local ring. -/
 prime localization is a complete-intersection local ring. -/
 @[stacks 09Q3 "(2)"] #check (IsLocalCompleteIntersectionRing R : Prop)
 
-#check @isCompleteIntersectionLocalRing_iff
-#check @isLocalCompleteIntersectionRing_iff

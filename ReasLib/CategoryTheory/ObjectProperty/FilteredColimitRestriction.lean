@@ -46,36 +46,7 @@ def filteredColimitRestriction
   ObjectProperty.ι _ ⋙
     (Functor.whiskeringLeft P.FullSubcategory C D).obj P.ι
 
-/-- Restriction acts on an object by precomposition with the full-subcategory inclusion. -/
-@[simp]
-theorem filteredColimitRestriction_obj
-    (P : ObjectProperty C) (D : Type uD) [Category.{vD} D]
-    (F : ObjectProperty.FullSubcategory
-      (fun G : C ⥤ D => PreservesFilteredColimitsOfSize.{w, w} G)) :
-    (filteredColimitRestriction.{w} P D).obj F = P.ι ⋙ F.obj := sorry
-
-/-- Restriction acts on a natural transformation by left whiskering with the inclusion. -/
-@[simp]
-theorem filteredColimitRestriction_map
-    (P : ObjectProperty C) (D : Type uD) [Category.{vD} D]
-    {F G : ObjectProperty.FullSubcategory
-      (fun K : C ⥤ D => PreservesFilteredColimitsOfSize.{w, w} K)}
-    (α : F ⟶ G) :
-    (filteredColimitRestriction.{w} P D).map α =
-      Functor.whiskerLeft P.ι α.hom := sorry
-
 namespace IsCardinalFilteredGenerator
-
-/-- Restriction is an equivalence when `P` is a small family of finitely presentable filtered
-generators and both categories have the relevant filtered colimits. -/
-@[stacks 0FWY]
-theorem restrictionIsEquivalence
-    [LocallySmall.{w} C] [ObjectProperty.Small.{w} P]
-    (hP : P.IsCardinalFilteredGenerator (ℵ₀ : Cardinal.{w}))
-    (D : Type uD) [Category.{vD} D]
-    [HasFilteredColimitsOfSize.{w, w} C]
-    [HasFilteredColimitsOfSize.{w, w} D] :
-    Functor.IsEquivalence (filteredColimitRestriction.{w} P D) := sorry
 
 end IsCardinalFilteredGenerator
 

@@ -28,19 +28,8 @@ universe u v
 
 namespace Module.MittagLeffler
 
-/-- Example 10.91.5 (1) (Tag 059U): the `ℤ`-module `ℚ` is not Mittag-Leffler. -/
-@[stacks 059U "(1)"]
-theorem not_rat : ¬ Module.MittagLeffler ℤ ℚ := sorry
-
 variable {R : Type u} [CommRing R]
 variable {M : Type v} [AddCommGroup M] [Module R M]
-
-/-- Example 10.91.5 (2) (Tag 059U): a flat, countably generated, non-projective module is not
-Mittag-Leffler. -/
-@[stacks 059U "(2)"]
-theorem not_of_flat_countablyGenerated_of_not_projective [Module.Flat R M]
-    (hM : Module.CountablyGenerated R M) (hproj : ¬ Module.Projective R M) :
-    ¬ Module.MittagLeffler R M := sorry
 
 namespace PowerSeriesCounterexample
 
@@ -62,12 +51,6 @@ def sparseElement : Product k := fun n =>
     (fun h => Ideal.Quotient.mk _ ((PowerSeries.X : PowerSeries k) ^ (2 ^ Nat.find h)))
     (fun _ => 0)
 
-/-- Example 10.91.5 (3) (Tag 059U): the product `∏ n : ℕ+, k[[X]] / (X ^ n)` is not
-Mittag-Leffler over `k[[X]]`. -/
-@[stacks 059U "(3)"]
-theorem product_not_mittagLeffler :
-    ¬ Module.MittagLeffler (PowerSeries k) (Product k) := sorry
-
 /-- The principal ideal `(X)` of `k[[X]]`. -/
 abbrev xIdeal : Ideal (PowerSeries k) :=
   Ideal.span ({(PowerSeries.X : PowerSeries k)} : Set (PowerSeries k))
@@ -82,12 +65,6 @@ local instance directSumHasQuotient :
 
 /-- The `(X)`-adic completion of `⨁ n : ℕ+, k[[X]] / (X ^ n)`. -/
 abbrev Completion := AdicCompletion (xIdeal k) (DirectSum k)
-
-/-- Example 10.91.5 (4) (Tag 059U): the `(X)`-adic completion of
-`⨁ n : ℕ+, k[[X]] / (X ^ n)` is not Mittag-Leffler over `k[[X]]`. -/
-@[stacks 059U "(4)"]
-theorem completion_not_mittagLeffler :
-    ¬ Module.MittagLeffler (PowerSeries k) (Completion k) := sorry
 
 end PowerSeriesCounterexample
 
@@ -122,30 +99,8 @@ local instance extensionCommRing : CommRing (Extension k) := Ideal.Quotient.comm
 /-- The canonical `R`-algebra structure on `R[T] / (a * T - b)`. -/
 local instance extensionAlgebra : Algebra (Ring k) (Extension k) := Ideal.instAlgebraQuotient _ _
 
-/-- The displayed single-relation algebra is finitely presented over `R`. -/
-instance extensionFinitePresentation : Algebra.FinitePresentation (Ring k) (Extension k) := sorry
-
-/-- The `R`-module `R[T] / (a * T - b)` is countably generated. -/
-theorem extension_countablyGenerated : Module.CountablyGenerated (Ring k) (Extension k) := sorry
-
-/-- The `R`-module `R[T] / (a * T - b)` is indecomposable. -/
-theorem extension_indecomposable :
-    CategoryTheory.Indecomposable (ModuleCat.of (Ring k) (Extension k)) := sorry
-
-/-- Example 10.91.5 (5) (Tag 059U): the `R`-module `R[T] / (a * T - b)` is not
-Mittag-Leffler for `R = k[a, b] / (a ^ 2, a * b, b ^ 2)`. -/
-@[stacks 059U "(5)"]
-theorem extension_not_mittagLeffler :
-    ¬ Module.MittagLeffler (Ring k) (Extension k) := sorry
-
 end SquareZeroPair
 
 end Module.MittagLeffler
-
-#check @Module.MittagLeffler.not_rat
-#check @Module.MittagLeffler.not_of_flat_countablyGenerated_of_not_projective
-#check @Module.MittagLeffler.PowerSeriesCounterexample.product_not_mittagLeffler
-#check @Module.MittagLeffler.PowerSeriesCounterexample.completion_not_mittagLeffler
-#check @Module.MittagLeffler.SquareZeroPair.extension_not_mittagLeffler
 
 #print axioms Module.MittagLeffler.PowerSeriesCounterexample.sparseElement

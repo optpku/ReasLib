@@ -29,12 +29,4 @@ open CategoryTheory AlgebraicGeometry AlgebraicSpace GroupoidAlgebraicSpace
 universe u
 
 /- Lemma 78.22.1: the identification before stackification. -/
-#check
-  (AlgebraicGeometry.GroupoidAlgebraicSpace.presheafHom_preQuotient_isIsomorphic_isomPullback :
-    ∀ {S : Scheme.{u}} {B : AlgebraicSpace S} (G : GroupoidAlgebraicSpace B)
-    {S' : Over S} (x' y' : ofOver S' ⟶ G.U.left),
-    IsIsomorphic
-      ((Functor.fiberPseudofunctor (preQuotient G).p).presheafHom
-        (((atlasToPreQuotient G).fiberFunctor S').obj (objOfHom x'))
-        (((atlasToPreQuotient G).fiberFunctor S').obj (objOfHom y')))
-      (isomPullbackSheaf G x' y').obj)
+

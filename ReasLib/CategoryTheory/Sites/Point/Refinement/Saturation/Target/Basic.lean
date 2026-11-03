@@ -60,14 +60,6 @@ noncomputable def of (system : DirectedPreorderSystem.{u, v, r} C)
   indexEssentiallySmall := inferInstance
   presheafFiberHasColimits := inferInstance
 
-/-- The directed preorder system underlying `Target.of system` is `system`. -/
-@[simp]
-theorem of.system (system : DirectedPreorderSystem.{u, v, r} C)
-    [EssentiallySmall.{q} system.indexᵒᵖ]
-    [HasColimitsOfShape
-      (EssentiallySmallFiber.fiber system.diagram).Elementsᵒᵖ (Type q)] :
-    (of system).system = system := sorry
-
 /-- The target index carries its packaged essential-smallness instance. -/
 instance instIndexEssentiallySmall (T : Target.{u, v, q, r} C) :
     EssentiallySmall.{q} T.system.indexᵒᵖ :=
@@ -83,20 +75,6 @@ instance instFiberHasColimits (T : Target.{u, v, q, r} C) :
 abbrev diagram (T : Target.{u, v, q, r} C) : T.system.indexᵒᵖ ⥤ C :=
   T.system.diagram
 
-/-- The inverse-system diagram underlying `Target.of system` is the diagram of `system`. -/
-@[simp]
-theorem of.diagram (system : DirectedPreorderSystem.{u, v, r} C)
-    [EssentiallySmall.{q} system.indexᵒᵖ]
-    [HasColimitsOfShape
-      (EssentiallySmallFiber.fiber system.diagram).Elementsᵒᵖ (Type q)] :
-    (of system).diagram = system.diagram := sorry
-
-/-- Saturation targets are determined by their underlying directed preorder
-system; the remaining fields are proposition-valued support data. -/
-@[ext]
-theorem ext {A B : Target.{u, v, q, r} C} (h_system : A.system = B.system) :
-    A = B := sorry
-
 /-- The object fiber carried by a saturation target. -/
 noncomputable abbrev fiber (T : Target.{u, v, q, r} C) : C ⥤ Type q :=
   EssentiallySmallFiber.fiber T.diagram
@@ -110,12 +88,6 @@ noncomputable abbrev Request (T : Target.{u, v, q, r} C)
 fiber.  This property does not depend on a chosen source refinement or scheduling policy. -/
 def complete (T : Target.{u, v, q, r} C) (J : GrothendieckTopology C) : Prop :=
   ∀ request : T.Request J, request.is_realized
-
-/-- Target completion is equivalent to finite-cover lifting for its fiber, in every cover-family
-universe `w'`. -/
-theorem complete_iff_finiteCoverLifts (T : Target.{u, v, q, r} C)
-    (J : GrothendieckTopology C) :
-    T.complete J ↔ Functor.FiniteCoverLifts.{u, v, q, w'} T.fiber J := sorry
 
 end Target
 end Saturation

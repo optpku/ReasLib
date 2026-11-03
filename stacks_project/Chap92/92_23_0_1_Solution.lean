@@ -34,14 +34,7 @@ variable [JC.HasSheafCompose (forget₂ RingCat.{max u v} AddCommGrpCat.{max u v
 variable {O : Sheaf JC CommRingCat.{max u v}}
 variable {OB OB' : Sheaf JD CommRingCat.{max u v}}
 variable (t : OB' ⟶ OB) [IsFirstOrderThickening t]
-variable (f : RingedSite.ToposHom (RingedSite.ofCommRingSheaf JC O)
-  (RingedSite.ofCommRingSheaf JD OB))
-variable (G : SheafOfModules.{max u v} (ringSheaf JC O))
-variable (c : inverseImageIdeal f t ⟶ (SheafOfModules.restrictScalars f.structureMap).obj G)
 
-#check (RingedSite.FirstOrderThickening.Solution.spec :
-  (S : RingedSite.FirstOrderThickening.Solution t f G c) →
-    S.fromInverseImage ≫ ringSheafMap S.π = inverseImageRingMap f t ≫ f.structureMap ∧
-      S.kerMap ≫ (SheafOfModules.restrictScalars f.structureMap).map S.kernelIso.hom = c)
+variable (G : SheafOfModules.{max u v} (ringSheaf JC O))
 
 end

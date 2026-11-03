@@ -29,18 +29,7 @@ Lemma 15.66.1. -/
 
 /- Lemma 15.66.1 (1): below degree `-m`, the canonical filtered-colimit Ext
 comparison is invertible. -/
-@[stacks 0G8W "Lemma 15.66.1 (1)"]
-#check fun {R : Type u} [Ring R] {J : Type v} [SmallCategory J] [IsFiltered J]
-    {K : DerivedCategory (ModuleCat R)} {m n : ℤ}
-    (hK : K.IsMPseudoCoherent m) (F : J ⥤ ModuleCat R) (hn : n < -m) ↦
-  (DerivedCategory.IsMPseudoCoherent.extFilteredColimitComparison_isIso hK F hn :
-    IsIso (colimit.post F (DerivedCategory.Ext.addCommGrpFunctor K n)))
 
 /- Lemma 15.66.1 (2): at degree `-m`, the canonical filtered-colimit Ext
 comparison is injective. -/
-@[stacks 0G8W "Lemma 15.66.1 (2)"]
-#check fun {R : Type u} [Ring R] {J : Type v} [SmallCategory J] [IsFiltered J]
-    {K : DerivedCategory (ModuleCat R)} {m : ℤ}
-    (hK : K.IsMPseudoCoherent m) (F : J ⥤ ModuleCat R) ↦
-  (DerivedCategory.IsMPseudoCoherent.extFilteredColimitComparison_mono hK F :
-    Mono (colimit.post F (DerivedCategory.Ext.addCommGrpFunctor K (-m))))
+

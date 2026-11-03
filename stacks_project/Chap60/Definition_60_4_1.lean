@@ -21,5 +21,3 @@ the structure `delta` is compatible with `gamma` along `f` when a divided power 
     {B : Type v} → [CommRing B] → {J : Ideal B} → DividedPowers J →
       (A →+* B) → Prop)
 
-#check DividedPowers.isCompatible_iff
-#check DividedPowers.isCompatible_of

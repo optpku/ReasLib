@@ -28,14 +28,6 @@ noncomputable def deltaDimension
     (Z : TopologicalSpace.IrreducibleCloseds X) : ℤ :=
   f.relativeDimensionFunction δ Z.isIrreducible.genericPoint
 
-/-- The `δ`-dimension of an irreducible closed subset can be evaluated at any of its generic
-points. -/
-theorem deltaDimension_eq_of_isGenericPoint
-    {X S : Scheme.{u}} (f : X ⟶ S) [UniversallyCatenary S] [LocallyOfFiniteType f]
-    (δ : S → ℤ) [IsDimensionFunction δ]
-    (Z : TopologicalSpace.IrreducibleCloseds X) (ξ : X) (hξ : IsGenericPoint ξ Z) :
-    f.deltaDimension δ Z = f.relativeDimensionFunction δ ξ := sorry
-
 /-- The `δ`-dimension of a closed subscheme is the extended-integer supremum of the relative
 dimension function at its generic points. -/
 noncomputable def closedSubschemeDeltaDimension
@@ -43,22 +35,5 @@ noncomputable def closedSubschemeDeltaDimension
     (δ : S → ℤ) [IsDimensionFunction δ] (Z : X.IdealSheafData) : EInt :=
   ⨆ η : genericPoints Z.subscheme,
     (f.relativeDimensionFunction δ (Z.subschemeι η.1) : EInt)
-
-/-- The defining generic-point supremum formula for the `δ`-dimension of a closed subscheme. -/
-theorem closedSubschemeDeltaDimension_def
-    {X S : Scheme.{u}} (f : X ⟶ S) [UniversallyCatenary S] [LocallyOfFiniteType f]
-    (δ : S → ℤ) [IsDimensionFunction δ] (Z : X.IdealSheafData) :
-    f.closedSubschemeDeltaDimension δ Z =
-      ⨆ η : genericPoints Z.subscheme,
-        (f.relativeDimensionFunction δ (Z.subschemeι η.1) : EInt) := sorry
-
-/-- The `δ`-dimension of a closed subscheme as the supremum over its irreducible components. -/
-theorem closedSubschemeDeltaDimension_eq_iSup_irreducibleComponents
-    {X S : Scheme.{u}} (f : X ⟶ S) [UniversallyCatenary S] [LocallyOfFiniteType f]
-    (δ : S → ℤ) [IsDimensionFunction δ] (Z : X.IdealSheafData) :
-    f.closedSubschemeDeltaDimension δ Z =
-      ⨆ C : irreducibleComponents Z.subscheme,
-        (f.relativeDimensionFunction δ
-          (Z.subschemeι (genericPoints.ofComponent C).1) : EInt) := sorry
 
 end AlgebraicGeometry.Scheme.Hom

@@ -37,34 +37,9 @@ variable [HasWeakSheafify J AddCommGrpCat.{w}]
 
 namespace IsFiniteType
 
-/-- Finite type after restriction of scalars implies finite type over the larger sheaf of rings.
-No surjectivity hypothesis is needed in this direction. -/
-@[stacks 01C4 "restriction of scalars reflects finite type"]
-theorem of_restrictScalars
-    (α : R ⟶ R') (M : SheafOfModules.{w} R')
-    (hM : ((SheafOfModules.restrictScalars.{w} α).obj M).IsFiniteType) :
-    M.IsFiniteType := sorry
-
-/-- Along a locally surjective map of ring sheaves, a module sheaf is of finite type exactly
-when its restriction of scalars is. -/
-@[stacks 01C4 "change of rings"]
-theorem restrictScalars_iff
-    (α : R ⟶ R') [Sheaf.IsLocallySurjective α]
-    (M : SheafOfModules.{w} R') :
-    ((SheafOfModules.restrictScalars.{w} α).obj M).IsFiniteType ↔ M.IsFiniteType := sorry
-
 end IsFiniteType
-
-/-- Restriction of scalars along a locally surjective map of ring sheaves preserves finite type. -/
-@[stacks 01C4 "restriction of scalars preserves finite type"]
-instance restrictScalars_isFiniteType
-    (α : R ⟶ R') [Sheaf.IsLocallySurjective α]
-    (M : SheafOfModules.{w} R') [M.IsFiniteType] :
-    ((SheafOfModules.restrictScalars.{w} α).obj M).IsFiniteType := sorry
 
 variable (α : R ⟶ R') [Sheaf.IsLocallySurjective α]
 variable (M : SheafOfModules.{w} R') [M.IsFiniteType]
-
-#synth ((SheafOfModules.restrictScalars.{w} α).obj M).IsFiniteType
 
 end SheafOfModules

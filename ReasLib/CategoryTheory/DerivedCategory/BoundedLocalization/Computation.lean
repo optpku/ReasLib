@@ -87,36 +87,6 @@ end DerivedCategory.Minus.Qh.compInclusionIso
 
 namespace DerivedCategory.Bounded.Qh.compInclusionIso
 
-/-- The forward bounded localization comparison has identity components. -/
-@[simp, stacks 05RW "bounded localization comparison"]
-theorem hom_app (X : HomotopyCategory.Bounded A) :
-    (DerivedCategory.Bounded.Qh.compInclusionIso A).hom.app X = 𝟙 _ := by
-  rfl
-
-/-- The inverse bounded localization comparison has identity components. -/
-@[simp, stacks 05RW "bounded localization comparison"]
-theorem inv_app (X : HomotopyCategory.Bounded A) :
-    (DerivedCategory.Bounded.Qh.compInclusionIso A).inv.app X = 𝟙 _ := by
-  rfl
-
-/-- Naturality of the forward bounded localization comparison. -/
-@[reassoc (attr := simp), stacks 05RW "bounded localization comparison"]
-theorem hom_naturality {X Y : HomotopyCategory.Bounded A} (f : X ⟶ Y) :
-    DerivedCategory.Bounded.ι.map ((DerivedCategory.Bounded.Qh A).map f) ≫
-        (DerivedCategory.Bounded.Qh.compInclusionIso A).hom.app Y =
-      (DerivedCategory.Bounded.Qh.compInclusionIso A).hom.app X ≫
-        DerivedCategory.Qh.map ((HomotopyCategory.bounded A).ι.map f) := by
-  exact (DerivedCategory.Bounded.Qh.compInclusionIso A).hom.naturality f
-
-/-- Naturality of the inverse bounded localization comparison. -/
-@[reassoc (attr := simp), stacks 05RW "bounded localization comparison"]
-theorem inv_naturality {X Y : HomotopyCategory.Bounded A} (f : X ⟶ Y) :
-    DerivedCategory.Qh.map ((HomotopyCategory.bounded A).ι.map f) ≫
-        (DerivedCategory.Bounded.Qh.compInclusionIso A).inv.app Y =
-      (DerivedCategory.Bounded.Qh.compInclusionIso A).inv.app X ≫
-        DerivedCategory.Bounded.ι.map ((DerivedCategory.Bounded.Qh A).map f) := by
-  exact (DerivedCategory.Bounded.Qh.compInclusionIso A).inv.naturality f
-
 end DerivedCategory.Bounded.Qh.compInclusionIso
 
 end CategoryTheory

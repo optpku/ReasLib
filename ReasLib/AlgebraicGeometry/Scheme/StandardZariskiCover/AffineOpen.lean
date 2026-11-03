@@ -50,39 +50,12 @@ Zariski cover. -/
 def opens (𝒰 : StandardZariskiCover.OnAffineOpen.{u, v} S U) : 𝒰.index → S.Opens :=
   fun i ↦ S.basicOpen (𝒰.generator i)
 
-/-- Evaluation of the distinguished-open family underlying an affine-open
-standard Zariski cover. -/
-@[simp, stacks 020T "affine-open standard cover family evaluation"]
-theorem opens_apply (𝒰 : StandardZariskiCover.OnAffineOpen.{u, v} S U)
-    (i : 𝒰.index) :
-    𝒰.opens i = S.basicOpen (𝒰.generator i) := sorry
-
 /-- The `i`-th distinguished open of an affine-open standard Zariski cover,
 packaged as an affine open of the ambient scheme. -/
 @[stacks 020T "affine-open member of a standard Zariski cover"]
 def affineOpen (𝒰 : StandardZariskiCover.OnAffineOpen.{u, v} S U)
     (i : 𝒰.index) : S.affineOpens :=
   S.affineBasicOpen (𝒰.generator i)
-
-/-- The `i`-th affine-open standard cover member is contained in the affine
-open being covered. -/
-@[stacks 020T "affine-open standard cover containment"]
-theorem affineOpen_le (𝒰 : StandardZariskiCover.OnAffineOpen.{u, v} S U)
-    (i : 𝒰.index) :
-    (𝒰.affineOpen i : S.Opens) ≤ (U : S.Opens) := sorry
-
-/-- The underlying open of an affine-open standard-cover member is its
-corresponding distinguished open. -/
-@[simp, stacks 020T "affine-open standard cover coercion"]
-theorem affineOpen_coe (𝒰 : StandardZariskiCover.OnAffineOpen.{u, v} S U)
-    (i : 𝒰.index) :
-    (𝒰.affineOpen i : S.Opens) = 𝒰.opens i := sorry
-
-/-- The distinguished opens of an affine-open standard cover have supremum
-equal to the affine open being covered. -/
-@[stacks 020T "affine-open standard cover supremum"]
-theorem iSup_eq (𝒰 : StandardZariskiCover.OnAffineOpen.{u, v} S U) :
-    (⨆ i : 𝒰.index, 𝒰.opens i) = (U : S.Opens) := sorry
 
 end OnAffineOpen
 

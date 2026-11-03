@@ -47,9 +47,4 @@ def baseAlgHom : BaseRing →ₐ[ULift.{u} ℤ] Ring :=
 def toBase : model ⟶ base :=
   Spec.map (CommRingCat.ofHom baseAlgHom.toRingHom)
 
-/-- The base-algebra map sends the base variable to the quotient class of `a`. -/
-theorem baseAlgHom_X :
-    baseAlgHom (MvPolynomial.X (0 : Fin 1)) =
-      Ideal.Quotient.mk relationIdeal (MvPolynomial.X (2 : Fin 3)) := sorry
-
 end AlgebraicGeometry.NodalModel

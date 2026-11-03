@@ -18,12 +18,3 @@ universe u v w vS wA
 variable {C : Type u} [Category.{v} C]
 variable {U X : FiberedCategoryOver.Groupoids C}
 
-#check (CategoryTheory.FiberedCategoryOver.Groupoids.Cech.covering :
-  (f : U ⟶ X) → SimplexCategory → FiberedCategoryOver.Groupoids C)
-
-#check (CategoryTheory.FiberedCategoryOver.Groupoids.Cech.reindex :
-  ∀ {f : U ⟶ X} {m n : SimplexCategory}, (m ⟶ n) →
-    Cech.Simplex.Obj f n ⥤ Cech.Simplex.Obj f m)
-
-#check (CategoryTheory.FiberedCategoryOver.Groupoids.Cech.degreeZeroTo :
-  (f : U ⟶ X) → U ⟶ Cech.covering f ⦋0⦌)

@@ -19,12 +19,3 @@ open CategoryTheory CategoryTheory.Limits
 
 universe u
 
-/-- A kernel presentation along a family of additive-group-valued functors preserves
-filtered colimits when every member of the presenting family does. -/
-theorem Adequate.preservesFilteredColimits
-    {A : CommRingCat.{u}}
-    {underline : ModuleCat.{u} A ⥤ (Under A ⥤ AddCommGrpCat.{u})}
-    {F : Under A ⥤ AddCommGrpCat.{u}}
-    (hF : Adequate A underline F)
-    [∀ M, PreservesFilteredColimits (underline.obj M)] :
-    PreservesFilteredColimits F := sorry

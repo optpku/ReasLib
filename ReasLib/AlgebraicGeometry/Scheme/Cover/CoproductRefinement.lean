@@ -31,13 +31,4 @@ def HasFiniteCoproductZariskiRefinement {T : Scheme.{u}} {K : Precoverage Scheme
   ∃ (𝒱 : T.OpenCover.{u}) (_ : 𝒱.toPreZeroHypercover.Hom 𝒰.toPreZeroHypercover),
     Finite 𝒱.I₀ ∧ IsIso (Sigma.desc 𝒱.f)
 
-/-- A finite coproduct Zariski refinement consists of a finite open cover,
-a pre-`0`-hypercover refinement, and an isomorphism from its coproduct to the
-target. -/
-theorem hasFiniteCoproductZariskiRefinement_iff {T : Scheme.{u}}
-    {K : Precoverage Scheme.{u}} (𝒰 : T.Cover.{v} K) :
-    𝒰.HasFiniteCoproductZariskiRefinement ↔
-      ∃ (𝒱 : T.OpenCover.{u}) (f : 𝒱.toPreZeroHypercover.Hom 𝒰.toPreZeroHypercover),
-        Finite 𝒱.I₀ ∧ IsIso (Sigma.desc 𝒱.f) := sorry
-
 end AlgebraicGeometry.Scheme.Cover

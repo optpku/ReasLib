@@ -109,5 +109,4 @@ end FixedBase
 /- Lemma 10.134.2 [stacks 00S1]: the canonical comparison with
 `Algebra.H1Cotangent R S` is functorial in morphisms of presentations.  The
 reusable owner is the neutral theorem in `ReasLib`. -/
-@[stacks 00S1 "naturality"]
-#check @Algebra.Generators.equivH1Cotangent_naturality
+

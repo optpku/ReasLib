@@ -27,12 +27,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.Picard
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- For a flat proper finitely presented morphism whose structure-sheaf map
-is universally an isomorphism, the canonical Picard classifying morphism is
-a gerbe over the relative Picard sheaf for the fppf topology. -/
-theorem toFunctor_isGerbeMorphism (f : X ⟶ B) [Flat f] [Proper f]
-    [FinitePresentation f] [Hom.IsIsoBaseChangeStructurePushforward f] :
-    CartesianBasedFunctor.IsGerbeMorphism (SchemesOver.fppfTopology B)
-      (toFunctor f) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.Picard

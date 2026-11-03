@@ -59,40 +59,11 @@ def of (F : AlgHom.Factorisation.Finite φ)
   { base := F
     smoothAt := smoothAt }
 
-/-- The transported singular ideal of a pointwise-smooth factorisation
-avoids the target prime. -/
-theorem not_le (F : SmoothAt φ q) :
-    ¬ F.toTarget.singularIdealIn ≤ q.asIdeal := sorry
-
-/-- Forget pointwise smoothness to the equivalent singular-ideal avoidance
-view at the target prime. -/
-def toAvoids (F : SmoothAt φ q) : Avoids φ q.asIdeal :=
-  Avoids.of F.base F.not_le
-
-/-- The finite presentation, triangle law, and pointwise smoothness carried
-by a pointwise-smooth factorisation. -/
-theorem spec (F : SmoothAt φ q) :
-    Algebra.FinitePresentation R F.mid ∧
-      F.toTarget.comp F.fromSource = φ ∧
-      Algebra.SmoothAtPrime R F.mid
-        (PrimeSpectrum.comap F.toTarget.toRingHom q) := sorry
-
 end SmoothAt
 
 namespace Avoids
 
 variable {φ : A →ₐ[R] Λ} {q : PrimeSpectrum Λ}
-
-/-- Avoiding a target prime is equivalent to smoothness of the midpoint at
-the pulled-back prime. -/
-theorem smoothAt (F : Avoids φ q.asIdeal) :
-    Algebra.SmoothAtPrime R F.mid
-      (PrimeSpectrum.comap F.toTarget.toRingHom q) := sorry
-
-/-- Reinterpret avoidance of a target prime as a pointwise-smooth
-factorisation. -/
-def toSmoothAt (F : Avoids φ q.asIdeal) : SmoothAt φ q :=
-  SmoothAt.of F.base F.smoothAt
 
 end Avoids
 

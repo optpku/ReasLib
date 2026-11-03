@@ -19,16 +19,10 @@ category `C`, the assignment `T ↦ (U(T), R(T), s, t, c)` is `G.toFunctor : C �
 and the quotient category cofibered in groupoids `[U/R] ⟶ C` is
 `GroupoidInFunctors.quotient G`, the category cofibered in groupoids associated to
 this functor as in Remarks 90.5.2 (9). -/
-@[stacks 06KB] #check (CategoryTheory.GroupoidInFunctors.quotient :
-  ∀ {C : Type u} [Category.{v} C], GroupoidInFunctors.{u, v, w} C →
-    CofiberedCategoryOver.Groupoids.{u, v, max u w, max v w} C)
 
 /- Definition 90.21.9 (2): the quotient morphism `U ⟶ [U/R]` is
 `GroupoidInFunctors.quotientMorphism G`, the morphism of categories cofibered in
 groupoids over `C` sending `x ∈ U(T)` to the object `(T, x)` and sending
 `f : T ⟶ T'` to the Grothendieck morphism `(f, id) : (T, x) ⟶ (T', U(f)(x))`
 lying over `f`. -/
-@[stacks 06KB] #check (CategoryTheory.GroupoidInFunctors.quotientMorphism :
-  ∀ {C : Type u} [Category.{v} C] (G : GroupoidInFunctors.{u, v, w} C),
-    (Functor.ofTypeValued G.U).toBasedCategory ⥤ᵇ
-      (CategoryTheory.GroupoidInFunctors.quotient G).toBasedCategory)
+

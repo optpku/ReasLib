@@ -131,44 +131,4 @@ end IsFlatAtRigClosed
 
 variable [TopologicalRing.IsAdicRing A] [TopologicalRing.IsAdicRing B]
 
-/-- For an adic homomorphism of complete separated adic rings admitting finitely
-generated ideals of definition, source-nilpotent away-flatness is equivalent to
-target-nilpotent away-flatness. -/
-theorem isFlatAwayTopologicallyNilpotent_iff_target (φ : A →+* B) (hφ : φ.IsAdicHom)
-    (hA : ∃ I : Ideal A, I.FG ∧ TopologicalRing.Ideal.IsIdealOfDefinition I)
-    (hB : ∃ J : Ideal B, J.FG ∧ TopologicalRing.Ideal.IsIdealOfDefinition J) :
-    φ.IsFlatAwayTopologicallyNilpotent ↔ φ.IsFlatAwayTargetTopologicallyNilpotent :=
-  sorry
-
-/-- For an adic homomorphism of complete separated adic rings admitting finitely
-generated ideals of definition, source-nilpotent away-flatness is equivalent to
-flatness at primes containing no ideal of definition. -/
-theorem isFlatAwayTopologicallyNilpotent_iff_primes (φ : A →+* B) (hφ : φ.IsAdicHom)
-    (hA : ∃ I : Ideal A, I.FG ∧ TopologicalRing.Ideal.IsIdealOfDefinition I)
-    (hB : ∃ J : Ideal B, J.FG ∧ TopologicalRing.Ideal.IsIdealOfDefinition J) :
-    φ.IsFlatAwayTopologicallyNilpotent ↔ φ.IsFlatAtPrimesAvoidingIdealOfDefinition :=
-  sorry
-
-/-- For an adic homomorphism of complete separated adic rings admitting finitely
-generated ideals of definition, source-nilpotent away-flatness is equivalent to
-flatness at primes maximal among those omitting some ideal of definition. -/
-theorem isFlatAwayTopologicallyNilpotent_iff_rigClosed (φ : A →+* B) (hφ : φ.IsAdicHom)
-    (hA : ∃ I : Ideal A, I.FG ∧ TopologicalRing.Ideal.IsIdealOfDefinition I)
-    (hB : ∃ J : Ideal B, J.FG ∧ TopologicalRing.Ideal.IsIdealOfDefinition J) :
-    φ.IsFlatAwayTopologicallyNilpotent ↔ φ.IsFlatAtRigClosed :=
-  sorry
-
-/-- For an adic homomorphism of complete separated adic rings admitting finitely
-generated ideals of definition, flatness after inverting topologically nilpotent
-source elements, flatness after inverting topologically nilpotent target elements,
-flatness at primes containing no ideal of definition, and flatness at maximal
-primes avoiding an ideal of definition are equivalent. -/
-theorem isFlatAwayTopologicallyNilpotent_tfae (φ : A →+* B) (hφ : φ.IsAdicHom)
-    (hA : ∃ I : Ideal A, I.FG ∧ TopologicalRing.Ideal.IsIdealOfDefinition I)
-    (hB : ∃ J : Ideal B, J.FG ∧ TopologicalRing.Ideal.IsIdealOfDefinition J) :
-    List.TFAE [φ.IsFlatAwayTopologicallyNilpotent, φ.IsFlatAwayTargetTopologicallyNilpotent,
-      φ.IsFlatAtPrimesAvoidingIdealOfDefinition, φ.IsFlatAtRigClosed] :=
-  sorry
-
-
 end RingHom

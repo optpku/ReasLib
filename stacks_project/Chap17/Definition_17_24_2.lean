@@ -23,9 +23,4 @@ open AlgebraicGeometry
 
 /- Definition 17.24.2 (062L): a finite family of global sections determines the Koszul complex
 of the associated morphism from a finite free module sheaf to the structure module. -/
-@[stacks 062L]
-#check @RingedSpace.Koszul.complexOfSections
 
-#check @RingedSpace.Koszul.sectionMap
-#check @RingedSpace.Koszul.commMonOfSections
-#check @RingedSpace.Koszul.commMonOfSections_X

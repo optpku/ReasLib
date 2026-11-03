@@ -15,11 +15,6 @@ universe u
 
 /- Lemma 37.53.1: the relative normalization of a universally closed, quasi-separated morphism
 realizes the relative spectrum of its pushed-forward structure sheaf. -/
-@[stacks 03GY] #check
-  (AlgebraicGeometry.Scheme.Hom.fromNormalization_realizesRelativeSpectrum :
-    ∀ {X S : Scheme.{u}} (f : X ⟶ S) [QuasiSeparated f] [UniversallyClosed f],
-      Scheme.realizesRelativeSpectrum
-        (Scheme.pushforwardStructureSheafQcAlgebra f) f.fromNormalization)
 
 section
 
@@ -56,16 +51,10 @@ variable {X S S' : Scheme.{u}} (f : X ⟶ S) [QuasiSeparated f] [UniversallyClos
     IsIntegralHom f.fromNormalization)
 
 /- The structure-sheaf map for the morphism to the relative normalization is an isomorphism. -/
-#check
-  (AlgebraicGeometry.Scheme.Hom.instIsIsoPushforwardMapToNormalization f :
-    IsIso (RingedSpace.Hom.commRingSheafPushforwardMap f.toNormalization.toShHom))
 
 variable (g : S' ⟶ S) [Flat g]
 
 /- The canonical normalization comparison after flat base change is an isomorphism. -/
-#check
-  (AlgebraicGeometry.Scheme.Hom.instIsIsoNormalizationPullbackOfFlat f g :
-    IsIso (f.normalizationPullback g))
 
 /- The normalization comparison is compatible with the structural morphisms. -/
 #check

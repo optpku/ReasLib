@@ -23,10 +23,4 @@ owner is `CochainComplex.ProjectiveMinus.representsRHom`.
 
 /- Lemma 15.74.2 (0A66): the ordinary Hom complex of a projective-minus source represents
 canonical `RHom`. -/
-@[stacks 0A66 "projective-minus Hom complex represents derived Hom"]
-#check @CochainComplex.ProjectiveMinus.representsRHom
 
-#check @CochainComplex.ProjectiveMinus.representsRHom_of_finiteProjective
-#check @CochainComplex.ProjectiveMinus.representsRHom_of_models
-
-#print axioms CochainComplex.ProjectiveMinus.representsRHom

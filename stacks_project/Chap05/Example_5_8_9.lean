@@ -29,12 +29,8 @@ subsingleton discrete-topology instance.
 -/
 
 /- Example 5.8.9 (1): every indiscrete space is quasi-sober. -/
-@[stacks 0B32 "nontrivial indiscrete spaces are quasi-sober"]
-#check (inferInstance : QuasiSober X)
 
 /- Example 5.8.9 (2): a nontrivial indiscrete space is not Kolmogorov. -/
-@[stacks 0B32 "nontrivial indiscrete spaces are not Kolmogorov"]
-#check @IndiscreteTopology.not_t0
 
 /- Example 5.8.9 (3): singleton subspaces cover the space. -/
 @[stacks 0B32 "singletons cover by discrete and hence Kolmogorov subspaces"]

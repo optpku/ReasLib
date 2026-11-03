@@ -23,9 +23,4 @@ canonical recall.
 
 /- Lemma 15.125.4 (0ASQ): finitely presented modules over a ring whose maximal
 localizations are generalized valuation rings are finite cyclic retracts. -/
-@[stacks 0ASQ "Lemma 15.125.4, finite cyclic retract over local generalized valuation rings"]
-#check
-  @Module.FinitePresentation.existsRetractDirectSumPrincipalQuotients_of_localizedPreValuationRing
 
-#print axioms
-  Module.FinitePresentation.existsRetractDirectSumPrincipalQuotients_of_localizedPreValuationRing

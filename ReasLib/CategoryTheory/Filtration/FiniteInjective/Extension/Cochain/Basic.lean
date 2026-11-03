@@ -42,20 +42,6 @@ def cochain {T : A ⥤+ B} (E : Extension T) :
 
 namespace Cochain
 
-/-- Objectwise computation for the bounded-below cochain functor of a filtered extension. -/
-@[simp, stacks 05U1 "bounded-below cochain object computation"]
-theorem obj_obj {T : A ⥤+ B} (E : Extension T)
-    (K : CochainComplex.Plus (category A)) :
-    (E.cochain.obj K).obj =
-      (E.functor.obj.mapHomologicalComplex (ComplexShape.up ℤ)).obj K.obj := sorry
-
-/-- Morphismwise computation for the bounded-below cochain functor of a filtered extension. -/
-@[simp, stacks 05U1 "bounded-below cochain map computation"]
-theorem map_hom {T : A ⥤+ B} (E : Extension T)
-    {K L : CochainComplex.Plus (category A)} (f : K ⟶ L) :
-    (E.cochain.map f).hom =
-      (E.functor.obj.mapHomologicalComplex (ComplexShape.up ℤ)).map f.hom := sorry
-
 end Cochain
 
 end Extension

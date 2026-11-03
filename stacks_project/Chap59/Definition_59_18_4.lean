@@ -23,9 +23,6 @@ variable (G : Cᵒᵖ ⥤ Type w) (U : C)
 
 /- Definition 59.18.4 (2): objectwise, the free abelian presheaf is the free abelian group on
    each value of the presheaf. -/
-@[stacks 03OO] #check (CategoryTheory.FreeAbelianPresheaf.obj_obj G (op U) :
-  (FreeAbelianPresheaf.obj G).obj (op U) =
-    AddCommGrpCat.of (FreeAbelianGroup (G.obj (op U))))
 
 /- Definition 59.18.4 (3): the representable specialization, denoted Z_U in the source. -/
 @[stacks 03OO] #check (CategoryTheory.FreeAbelianYoneda.obj U : Cᵒᵖ ⥤ AddCommGrpCat.{v})

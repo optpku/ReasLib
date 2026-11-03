@@ -22,12 +22,4 @@ locally of finite presentation, and write `R'` for the restriction `P.pullback g
 the induced map of fppf quotient sheaves `U'/R' ⟶ U/R`, namely
 `P.pullbackQuotientMap (Scheme.fppfTopology.over S) g`, is representable and an open
 immersion. -/
-@[stacks 02WU] #check
-  (AlgebraicGeometry.Scheme.PreRelation.pullbackQuotientMap_isOpenImmersion :
-    ∀ {S : Scheme.{u}} {U U' : Over S}
-    (P : Scheme.PreRelation U) (g : U' ⟶ U) [IsEquivalenceRelation P.t P.s]
-    [Surjective P.t.left] [Surjective P.s.left] [Flat P.t.left] [Flat P.s.left]
-    [LocallyOfFinitePresentation P.t.left] [LocallyOfFinitePresentation P.s.left]
-    [Flat g.left] [LocallyOfFinitePresentation g.left],
-    (MorphismProperty.over (@IsOpenImmersion)).relative uliftYoneda.{u + 1}
-      (P.pullbackQuotientMap (Scheme.fppfTopology.over S) g).hom)
+

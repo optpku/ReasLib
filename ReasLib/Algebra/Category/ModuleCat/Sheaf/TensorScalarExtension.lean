@@ -58,27 +58,4 @@ instance identityLocallyInjective : Presheaf.IsLocallyInjective J (𝟙 R'.obj) 
 instance identityLocallySurjective : Presheaf.IsLocallySurjective J (𝟙 R'.obj) :=
   Presheaf.isLocallySurjective_of_surjective J (𝟙 R'.obj) (fun _ ↦ Function.surjective_id)
 
-/-- Extension uses sectionwise tensors followed by module sheafification. -/
-def functor : SheafOfModules.{u} R ⥤ SheafOfModules.{u} R' :=
-  SheafOfModules.forget R ⋙
-    PresheafOfModules.SameSiteTensorExtension.functor (commMap α.hom hR hR') ⋙
-    PresheafOfModules.sheafification (R₀ := R'.obj) (R := R') (𝟙 R'.obj)
-
-/-- The Hom equivalence consists of the actual sheafification and tensor Hom maps. -/
-def homEquiv (M : SheafOfModules.{u} R) (N : SheafOfModules.{u} R') :
-    ((functor α hR hR').obj M ⟶ N) ≃
-      (M ⟶ (SheafOfModules.restrictScalars α).obj N) :=
-  ((PresheafOfModules.sheafificationAdjunction (𝟙 R'.obj)).homEquiv _ _).trans
-    (((PresheafOfModules.SameSiteTensorExtension.adjunction
-        (commMap α.hom hR hR')).homEquiv M.val N.val).trans
-      ((SheafOfModules.fullyFaithfulForget R).homEquiv
-        (X := M) (Y := (SheafOfModules.restrictScalars α).obj N)).symm)
-
-/-- The scalar adjunction has concrete tensor/sheafification Hom maps. -/
-def adjunction : functor α hR hR' ⊣ SheafOfModules.restrictScalars α :=
-  Adjunction.mkOfHomEquiv
-    { homEquiv := homEquiv α hR hR'
-      homEquiv_naturality_left_symm := sorry
-      homEquiv_naturality_right := sorry }
-
 end SheafOfModules.TensorScalarExtension

@@ -50,26 +50,6 @@ theorem identity_mem_identityIrreducibleComponent {S : Scheme.{u}} (G : Groupoid
       (identityIrreducibleComponent G uIso : Set G.R.left) :=
   mem_irreducibleComponent
 
-/-- The identity point factors uniquely through the reduced induced closed subscheme attached
-to any irreducible component containing it. -/
-theorem existsUniqueLiftIdentityPointIntoComponentSubscheme
-    {S : Scheme.{u}} (G : GroupoidScheme S) {k : Type u} [Field k]
-    (uIso : G.U.left ≅ Spec (CommRingCat.of k))
-    (Z : irreducibleComponents G.R.left)
-    (hZ : G.e.left (uIso.inv (IsLocalRing.closedPoint k)) ∈ (Z : Set G.R.left)) :
-    ∃! g : Spec (CommRingCat.of k) ⟶ G.R.left.irreducibleComponentSubscheme Z,
-      g ≫ G.R.left.irreducibleComponentSubschemeι Z = uIso.inv ≫ G.e.left := by
-  -- Local instance justification (proof-local temporary data): the factorization criterion requires the canonical reducedness of the field spectrum only within this proof.
-  letI : IsReduced (Spec (CommRingCat.of k)) := inferInstance
-  rw [Scheme.IdealSheafData.existsUnique_lift_iff_range_subset
-    (Z := Scheme.IdealSheafData.vanishingIdeal (G.R.left.irreducibleComponentClosed Z))
-    (f := uIso.inv ≫ G.e.left)]
-  intro y hy
-  rcases hy with ⟨x, rfl⟩
-  have hx : x = IsLocalRing.closedPoint k := Subsingleton.elim _ _
-  simpa [hx, Scheme.irreducibleComponentSubscheme, Scheme.irreducibleComponentSubschemeι,
-    Scheme.mem_irreducibleComponentClosed] using hZ
-
 /-- The two component-subscheme projections satisfy the source-target compatibility needed for
 the ambient composition-domain pullback. -/
 theorem componentPullbackToCompositionDomain_condition
@@ -162,34 +142,6 @@ theorem componentPullbackToCompositionDomain_snd
         (G.R.left.irreducibleComponentSubschemeι I ≫ G.t.left) ≫
           G.R.left.irreducibleComponentSubschemeι I)
       (componentPullbackToCompositionDomain_condition G Z I)
-
-/-- The identity arrow of a restricted groupoid scheme maps to the original identity arrow, so it
-lies over every downstairs irreducible component containing the identity point. -/
-theorem restrictedIdentity_mem_preimage_component
-    {S : Scheme.{u}} (G : GroupoidScheme S) {k K : Type u} [Field k] [Field K]
-    (uIso : G.U.left ≅ Spec (CommRingCat.of k)) [Algebra k K]
-    (Z : irreducibleComponents G.R.left)
-    (hZ : G.e.left (uIso.inv (IsLocalRing.closedPoint k)) ∈ (Z : Set G.R.left)) :
-    let g := G.fieldRestriction uIso.symm (algebraMap k K)
-    let G' := G.pullback g
-    let φ := G.pullbackHom g
-    φ.arrow.left (G'.e.left (IsLocalRing.closedPoint K)) ∈ (Z : Set G.R.left) := by
-  dsimp
-  rw [restrictionArrow_unit]
-  have hClosedPoint :
-      Spec.map (CommRingCat.ofHom (algebraMap k K)) (IsLocalRing.closedPoint K) =
-        IsLocalRing.closedPoint k := by
-    exact Subsingleton.elim _ _
-  have hFieldRestrictionPoint :
-      G.fieldRestrictionMap uIso.symm (algebraMap k K) (IsLocalRing.closedPoint K) =
-        uIso.inv (IsLocalRing.closedPoint k) := by
-    change (Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ uIso.inv)
-        (IsLocalRing.closedPoint K) = uIso.inv (IsLocalRing.closedPoint k)
-    simp [hClosedPoint]
-  change G.e.left (G.fieldRestrictionMap uIso.symm (algebraMap k K)
-      (IsLocalRing.closedPoint K)) ∈ (Z : Set G.R.left)
-  rw [hFieldRestrictionPoint]
-  exact hZ
 
 /-- The field-based pullback of two component subschemes satisfies the composition-domain
 compatibility over `G.U.left` after cancelling the chosen base-field identification. -/
@@ -285,64 +237,5 @@ theorem componentPullbackOverFieldToCompositionDomain_snd
         (G.R.left.irreducibleComponentSubschemeι I ≫ G.t.left ≫ uIso.hom) ≫
           G.R.left.irreducibleComponentSubschemeι I)
       (componentPullbackOverField_condition G uIso Z I)
-
-/-- Exactly one irreducible component of the arrow scheme contains the identity point. -/
-theorem existsUniqueIrreducibleComponent_throughIdentity
-    {S : Scheme.{u}} (G : GroupoidScheme S) {k : Type u} [Field k]
-    (uIso : G.U.left ≅ Spec (CommRingCat.of k)) :
-    ∃! Z : irreducibleComponents G.R.left,
-      G.e.left (uIso.inv (IsLocalRing.closedPoint k)) ∈ (Z : Set G.R.left) := by
-  refine ⟨identityIrreducibleComponent G uIso,
-    identity_mem_identityIrreducibleComponent G uIso, ?_⟩
-  intro Z hZ
-  let K := AlgebraicClosure k
-  let g := G.fieldRestriction uIso.symm (algebraMap k K)
-  let G' := G.pullback g
-  let φ := G.pullbackHom g
-  have hZpre :
-      φ.arrow.left (G'.e.left (IsLocalRing.closedPoint K)) ∈ (Z : Set G.R.left) :=
-    restrictedIdentity_mem_preimage_component (G := G) (uIso := uIso) (K := K) Z hZ
-  have hIpre :
-      φ.arrow.left (G'.e.left (IsLocalRing.closedPoint K)) ∈
-        (identityIrreducibleComponent G uIso : Set G.R.left) :=
-    restrictedIdentity_mem_preimage_component (G := G) (uIso := uIso) (K := K)
-      (identityIrreducibleComponent G uIso)
-      (identity_mem_identityIrreducibleComponent G uIso)
-  sorry
-
-/-- Any irreducible component containing the identity point is the selected identity component. -/
-theorem eq_identityIrreducibleComponent_of_mem {S : Scheme.{u}} (G : GroupoidScheme S)
-    {k : Type u} [Field k] (uIso : G.U.left ≅ Spec (CommRingCat.of k))
-    (Z : irreducibleComponents G.R.left)
-    (hZ : G.e.left (uIso.inv (IsLocalRing.closedPoint k)) ∈ (Z : Set G.R.left)) :
-    Z = identityIrreducibleComponent G uIso := by
-  rcases existsUniqueIrreducibleComponent_throughIdentity G uIso with ⟨Z₀, hZ₀, huniq⟩
-  exact (huniq Z hZ).trans
-    (huniq (identityIrreducibleComponent G uIso)
-      (identity_mem_identityIrreducibleComponent G uIso)).symm
-
-/-- Any irreducible component of the arrow scheme containing the identity point is geometrically
-irreducible over the field through the source map. -/
-theorem geometricallyIrreducible_identityIrreducibleComponentSource
-    {S : Scheme.{u}} (G : GroupoidScheme S) {k : Type u} [Field k]
-    (uIso : G.U.left ≅ Spec (CommRingCat.of k))
-    (Z : irreducibleComponents G.R.left)
-    (hZ : G.e.left (uIso.inv (IsLocalRing.closedPoint k)) ∈ (Z : Set G.R.left)) :
-    GeometricallyIrreducible
-      (irreducibleComponentSubschemeι G.R.left Z ≫ G.s.left ≫ uIso.hom) := by
-  rw [eq_identityIrreducibleComponent_of_mem G uIso Z hZ]
-  sorry
-
-/-- Any irreducible component of the arrow scheme containing the identity point is geometrically
-irreducible over the field through the target map. -/
-theorem geometricallyIrreducible_identityIrreducibleComponentTarget
-    {S : Scheme.{u}} (G : GroupoidScheme S) {k : Type u} [Field k]
-    (uIso : G.U.left ≅ Spec (CommRingCat.of k))
-    (Z : irreducibleComponents G.R.left)
-    (hZ : G.e.left (uIso.inv (IsLocalRing.closedPoint k)) ∈ (Z : Set G.R.left)) :
-    GeometricallyIrreducible
-      (irreducibleComponentSubschemeι G.R.left Z ≫ G.t.left ≫ uIso.hom) := by
-  rw [eq_identityIrreducibleComponent_of_mem G uIso Z hZ]
-  sorry
 
 end AlgebraicGeometry.GroupoidScheme

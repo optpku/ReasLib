@@ -35,9 +35,3 @@ Krull dimension at most `k` is a regular local ring. -/
         ringKrullDim (X.presheaf.stalk x) ≤ k →
           IsRegularLocalRing (X.presheaf.stalk x))
 
-#check
-  (AlgebraicGeometry.Scheme.satisfiesSerreConditionS_iff_ringKrullDim X k :
-    AlgebraicGeometry.Scheme.satisfiesSerreConditionS X k ↔
-      ∀ x : X,
-        WithBot.some (moduleDepth (X.presheaf.stalk x) (X.presheaf.stalk x) : ℕ∞) ≥
-          min (k : WithBot ℕ∞) (ringKrullDim (X.presheaf.stalk x)))

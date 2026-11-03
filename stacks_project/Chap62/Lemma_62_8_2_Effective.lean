@@ -15,6 +15,3 @@ The reusable fibrewise effectiveness API is owned by
 `AlgebraicGeometry.RelativeCycle`.
 -/
 
-#check AlgebraicGeometry.RelativeCycle.IsEffective
-#check AlgebraicGeometry.RelativeCycle.isEffective_iff
-#check AlgebraicGeometry.RelativeCycle.isEffective_zero

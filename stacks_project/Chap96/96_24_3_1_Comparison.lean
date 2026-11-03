@@ -23,12 +23,3 @@ open AlgebraicGeometry CategoryTheory
 
 universe u
 
-#check (AlgebraicGeometry.GroupoidsOver.associatedAffineComparison :
-  ∀ {S : Scheme.{u}} (X : GroupoidsOver S) (τ : StandardTopology)
-    [HasSheafify (X.associatedAffineTopology τ) (Type (u + 1))]
-    [∀ P : (GroupoidsOver.Affine X)ᵒᵖ ⥤ Type (u + 1),
-      (GroupoidsOver.affineInclusion X).op.HasPointwiseRightKanExtension P]
-    [(X.associatedAffineTopology τ).HasSheafCompose (forget RingCat.{u + 1})]
-    [(X.associatedTopology τ).HasSheafCompose (forget RingCat.{u + 1})],
-    RingedSite.ToposHom (GroupoidsOver.associatedAffineRingedSite X τ)
-      (GroupoidsOver.liftedAssociatedRingedSite X τ))

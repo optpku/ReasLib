@@ -32,26 +32,4 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X S : Scheme.{u}}
 
-/-- The pushed-forward structure sheaf `f_* 𝒪_X`, regarded as an `𝒪_S`-algebra, is
-quasi-coherent when `f` is quasi-compact and quasi-separated. -/
-theorem pushforwardStructureSheaf_isQuasicoherent
-    (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f] :
-    ((restrictionAlong (RingedSpace.Hom.commRingSheafPushforwardMap f.toShHom)).obj
-      (unitModule (Opens.grothendieckTopology S)
-        ((TopCat.Sheaf.pushforward CommRingCat.{u} f.base).obj X.sheaf))).IsQuasicoherent := sorry
-
-/-- The quasi-coherent `𝒪_S`-algebra underlying the direct image `f_* 𝒪_X`. -/
-noncomputable def pushforwardStructureSheafQcAlgebra
-    (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f] :
-    S.QcAlgebraUnder :=
-  ⟨Under.mk (RingedSpace.Hom.commRingSheafPushforwardMap f.toShHom),
-    pushforwardStructureSheaf_isQuasicoherent f⟩
-
-/-- The underlying algebra of `pushforwardStructureSheafQcAlgebra f` is the raw
-pushed-forward structure sheaf algebra. -/
-theorem pushforwardStructureSheafQcAlgebra_obj
-    (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f] :
-    (pushforwardStructureSheafQcAlgebra f).obj =
-      Under.mk (RingedSpace.Hom.commRingSheafPushforwardMap f.toShHom) := sorry
-
 end AlgebraicGeometry.Scheme

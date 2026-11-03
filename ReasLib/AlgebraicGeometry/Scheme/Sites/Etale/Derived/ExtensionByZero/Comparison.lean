@@ -38,55 +38,6 @@ variable [HasSheafify T.smallEtaleTopology (ModuleCat.{u} Λ)]
 variable [∀ V : T.Etale, HasWeakSheafify (T.smallEtaleTopology.over V) (ModuleCat.{u} Λ)]
 variable [HasDerivedCategory (Sheaf T.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : U.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ, (etaleRestriction j).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero j (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero j (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits (etaleExtensionByZero j (ModuleCat.{u} Λ))]
-
-/-- The canonical comparison from exact extension by zero to derived direct image
-along a separated étale morphism, induced by the sheaf comparison and the
-cochain right-derived unit. -/
-def moduleDerivedExtensionByZeroToDirectImage :
-    (etaleExtensionByZero j (ModuleCat.{u} Λ)).mapDerivedCategory ⟶
-      etaleDerivedPushforward j :=
-  ((etaleExtensionByZero j (ModuleCat.{u} Λ)).mapDerivedCategory).rightDerivedDesc
-    ((etaleExtensionByZero j (ModuleCat.{u} Λ)).mapDerivedCategoryFactors.inv)
-    (HomologicalComplex.quasiIso
-      (Sheaf U.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))
-    (etaleDerivedPushforward j)
-    (whiskerRight
-        (NatTrans.mapHomologicalComplex
-          (moduleExtensionByZeroToDirectImage (Λ := Λ) j)
-          (ComplexShape.up ℤ))
-        (DerivedCategory.Q :
-          CochainComplex
-            (Sheaf T.smallEtaleTopology (ModuleCat.{u} Λ)) ℤ ⥤
-            DerivedCategory (Sheaf T.smallEtaleTopology (ModuleCat.{u} Λ))) ≫
-      RightDerived.Cochain.unit
-        ((smallEtalePullback j).sheafPushforwardContinuous
-          (ModuleCat.{u} Λ) T.smallEtaleTopology
-          U.smallEtaleTopology))
-
-/-- The derived comparison is the descent of the sheaf comparison followed by
-the cochain right-derived unit. -/
-theorem moduleDerivedExtensionByZeroToDirectImage_eq :
-    moduleDerivedExtensionByZeroToDirectImage (Λ := Λ) j =
-      ((etaleExtensionByZero j (ModuleCat.{u} Λ)).mapDerivedCategory).rightDerivedDesc
-    ((etaleExtensionByZero j (ModuleCat.{u} Λ)).mapDerivedCategoryFactors.inv)
-    (HomologicalComplex.quasiIso
-      (Sheaf U.smallEtaleTopology (ModuleCat.{u} Λ)) (ComplexShape.up ℤ))
-    (etaleDerivedPushforward j)
-    (whiskerRight
-        (NatTrans.mapHomologicalComplex
-          (moduleExtensionByZeroToDirectImage (Λ := Λ) j)
-          (ComplexShape.up ℤ))
-        (DerivedCategory.Q :
-          CochainComplex
-            (Sheaf T.smallEtaleTopology (ModuleCat.{u} Λ)) ℤ ⥤
-            DerivedCategory (Sheaf T.smallEtaleTopology (ModuleCat.{u} Λ))) ≫
-      RightDerived.Cochain.unit
-        ((smallEtalePullback j).sheafPushforwardContinuous
-          (ModuleCat.{u} Λ) T.smallEtaleTopology
-          U.smallEtaleTopology)) := rfl
 
 end AlgebraicGeometry.Scheme.Etale
 

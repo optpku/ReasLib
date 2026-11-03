@@ -36,25 +36,6 @@ variable {A : Type uA} {B : Type uB}
   [HasDerivedCategory.{wA} A] [HasDerivedCategory.{wB} B]
   (F : A ⥤ B) [F.Additive]
 
-/-- Enough bounded right-acyclic objects canonically provide the bounded-below right derived
-functor required by the degree API. -/
-@[stacks 05TA]
-theorem hasDerived
-    [(Functor.RightAcyclic.Bounded F).HasMonoEmbedding] :
-    F.toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso A) := by
-  let hEverywhere :
-      Functor.RightDerived.EverywhereDefined F.toBoundedBelowDerived
-        (HomotopyCategory.Plus.quasiIso A) :=
-    Functor.RightAcyclic.Bounded.everywhereDefined F
-  let hPointwise :
-      F.toBoundedBelowDerived.HasPointwiseRightDerivedFunctor
-        (HomotopyCategory.Plus.quasiIso A) :=
-    @Functor.RightDerived.EverywhereDefined.hasPointwise _ _ _ _ _ _
-      hEverywhere
-  exact @Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor
-    _ _ _ _ _ _ hPointwise
-
 /-- The canonical bounded-below right derived functor of `F`. -/
 @[stacks 015A]
 abbrev functor
@@ -87,15 +68,6 @@ abbrev degree
     (i : ℤ) : A ⥤ B :=
   RightDerived.degree (functor F) i
 
-/-- The canonical comparison from the underived functor to the zeroth right
-derived functor. -/
-@[stacks 015A]
-noncomputable abbrev zero
-    [F.toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso A)] :
-    F ⟶ degree F 0 :=
-  RightDerived.zero F (functor F) (unit F)
-
 namespace Vanishes
 
 /-- The canonical bounded-below right derived functor vanishes in degree `n`. -/
@@ -106,16 +78,6 @@ abbrev inDegree
     (n : ℕ) : Prop :=
   IsZero (degree F n)
 
-/-- Degreewise vanishing of the bounded-below right derived functor is equivalent to objectwise
-vanishing. -/
-@[stacks 07K7]
-theorem inDegree_iff
-    [F.toBoundedBelowDerived.HasRightDerivedFunctor
-      (HomotopyCategory.Plus.quasiIso A)]
-    (n : ℕ) :
-    inDegree F n ↔ ∀ X : A, IsZero ((degree F n).obj X) := sorry
-
 end Vanishes
-
 
 end CategoryTheory.Functor.RightDerived.Bounded

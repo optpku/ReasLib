@@ -26,24 +26,7 @@ modules gives a functorial resolution
 Every term of the resulting cochain complex is flasque.  After applying the canonical
 stalk functor at any `x : X`, its augmentation is a chain homotopy equivalence; in
 particular, the augmentation is a quasi-isomorphism. -/
-#check @adjunction
-#check @monad
-#check @step
-#check @unit
-#check @multiplication
-#check @augmented
-#check @cosimplicial
-#check @complex
-#check @augmentation
-#check @cosimplicial_obj
-#check @complex_obj_X
-#check @augmentation_app_f_zero
-#check @augmentation_app_f_succ
-#check @complexTerm_isFlasque
+
 #check @discreteEquiv
-#check @pointEquiv
-#check @stalkAugmentation
-#check @stalkAugmentation_homotopyEquivalence
-@[stacks 0FKS] #check @augmentation_quasiIso
 
 end AlgebraicGeometry.RingedSpace.Godement

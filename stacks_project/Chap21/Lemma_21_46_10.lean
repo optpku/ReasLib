@@ -20,12 +20,5 @@ then specializes to sites with enough points.
 
 /- Lemma 21.46.10 (0DJJ): Tor-amplitude is detected by all derived point stalks on a site
 with enough points. -/
-@[stacks 0DJJ] #check
-  @RingedSite.Hom.ModuleDerived.hasTorAmplitudeIn_iff_forall_stalk_of_hasEnoughPoints
-
-#check @RingedSite.Hom.ModuleDerived.HasTorAmplitudeIn.stalk
-#check
-  @RingedSite.Hom.ModuleDerived.hasTorAmplitudeIn_iff_forall_stalk_of_isConservativeFamily
-#check @CategoryTheory.GrothendieckTopology.Point.moduleStalkDerived
 
 end

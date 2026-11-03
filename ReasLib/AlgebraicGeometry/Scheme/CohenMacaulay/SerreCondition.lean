@@ -19,9 +19,4 @@ namespace AlgebraicGeometry.Scheme
 
 variable (X : Scheme.{u}) [IsLocallyNoetherian X]
 
-/-- A locally Noetherian scheme is Cohen-Macaulay if and only if it satisfies Serre's condition
-`(S_k)` for every natural number `k`. -/
-theorem cohenMacaulay_iff_forall_satisfiesSerreConditionS :
-    CohenMacaulay X ↔ ∀ k : ℕ, satisfiesSerreConditionS X k := sorry
-
 end AlgebraicGeometry.Scheme

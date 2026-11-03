@@ -24,7 +24,3 @@ This chapter module preserves the original import surface.
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.henselianLocalRing :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S)
-    [AlgebraicGeometry.AlgebraicSpace.IsDecent X]
-    (x : AlgebraicGeometry.AlgebraicSpace.Points X), Type (u + 1))

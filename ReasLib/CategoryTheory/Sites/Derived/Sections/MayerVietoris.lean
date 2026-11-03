@@ -28,7 +28,6 @@ open CategoryTheory
 open CategoryTheory.Limits
 open CategoryTheory.Pretriangulated
 open Opposite
-open scoped GrothendieckTopologyDerivedSections
 
 noncomputable section
 
@@ -76,81 +75,6 @@ abbrev restrictionToDerived {U V : C} (φ : U ⟶ V) :
     (NatTrans.mapHomologicalComplex (restriction J φ) (ComplexShape.up ℤ))
     DerivedCategory.Q
 
-/-- The canonical derived restriction `RΓ[J](V) ⟶ RΓ[J](U)`. -/
-@[stacks 0EVY "derived sections restriction"]
-abbrev restrictionDerived {U V : C} (φ : U ⟶ V) :
-    RΓ[J](V) ⟶ RΓ[J](U) :=
-  Functor.rightDerivedNatTrans
-    (RΓ[J](V))
-    (RΓ[J](U))
-    (Functor.RightDerived.Cochain.unit (sectionsFunctor J V))
-    (Functor.RightDerived.Cochain.unit (sectionsFunctor J U))
-    (HomologicalComplex.quasiIso (Sheaf J AddCommGrpCat.{max u v}) (ComplexShape.up ℤ) :
-      MorphismProperty (CochainComplex (Sheaf J AddCommGrpCat.{max u v}) ℤ))
-    (restrictionToDerived J φ)
-
-/-- Equal sheafified-representable maps induce equal derived restriction maps. -/
-@[stacks 0EVY "restriction invariance"]
-theorem restrictionDerived_eq_of_sheafifiedRepresentableMap_eq
-    {U V : C} {φ ψ : U ⟶ V}
-    (hφψ : J.sheafifiedRepresentableMap φ = J.sheafifiedRepresentableMap ψ) :
-    restrictionDerived J φ = restrictionDerived J ψ := sorry
-
-/-- Derived restrictions compose contravariantly. -/
-@[stacks 0EVY "restriction composition"]
-theorem restrictionDerived_comp
-    {U V W : C} (φ : U ⟶ V) (ψ : V ⟶ W) :
-    restrictionDerived J ψ ≫ restrictionDerived J φ =
-      restrictionDerived J (φ ≫ ψ) := sorry
-
-/-- The first Mayer--Vietoris map into the canonical biproduct of derived sections. -/
-@[stacks 0EVY "Mayer--Vietoris first map"]
-abbrev toBiprod {X Y Z : C} (inY : Y ⟶ X) (inZ : Z ⟶ X) :
-    RΓ[J](X) ⟶ (RΓ[J](Z) ⊞ RΓ[J](Y)) :=
-  biprod.lift (restrictionDerived J inZ) (restrictionDerived J inY)
-
-/-- The second Mayer--Vietoris difference map from the biproduct to overlap sections. -/
-@[stacks 0EVY "Mayer--Vietoris difference map"]
-abbrev difference {Y Z E : C} (f : E ⟶ Y) (g : E ⟶ Z) :
-    (RΓ[J](Z) ⊞ RΓ[J](Y)) ⟶ RΓ[J](E) :=
-  biprod.desc (restrictionDerived J g) (-restrictionDerived J f)
-
-/-- The canonical Mayer--Vietoris row is a complex when the sheafified representables form a
-pushout square. -/
-@[stacks 0EVY "Mayer--Vietoris row is a complex"]
-theorem toBiprod_comp_difference
-    {X Y Z E : C} (f : E ⟶ Y) (g : E ⟶ Z)
-    (inY : Y ⟶ X) (inZ : Z ⟶ X)
-    (hpushout :
-      IsPushout
-        (J.sheafifiedRepresentableMap f)
-        (J.sheafifiedRepresentableMap g)
-        (J.sheafifiedRepresentableMap inY)
-        (J.sheafifiedRepresentableMap inZ)) :
-    toBiprod J inY inZ ≫ difference J f g = 0 := sorry
-
-/-- A pushout square with a monomorphic overlap admits a functorial distinguished
-Mayer--Vietoris triangle of derived sections. -/
-@[stacks 0EVY "functorial Mayer--Vietoris triangle"]
-theorem exists_triangle
-    {X Y Z E : C} (f : E ⟶ Y) (g : E ⟶ Z)
-    (inY : Y ⟶ X) (inZ : Z ⟶ X)
-    (hpushout :
-      IsPushout
-        (J.sheafifiedRepresentableMap f)
-        (J.sheafifiedRepresentableMap g)
-        (J.sheafifiedRepresentableMap inY)
-        (J.sheafifiedRepresentableMap inZ))
-    (hmono : Mono (J.sheafifiedRepresentableMap f)) :
-    ∃ delta : RΓ[J](E) ⟶
-        RΓ[J](X) ⋙ shiftFunctor (DerivedCategory AddCommGrpCat.{max u v}) (1 : ℤ),
-      ∀ K : DerivedCategory (SiteAbelianSheafCat J),
-        Triangle.mk
-            ((toBiprod J inY inZ).app K)
-            ((difference J f g).app K)
-            (delta.app K) ∈
-          distTriang (DerivedCategory AddCommGrpCat.{max u v}) := sorry
-
 /-- A commutative square in a category, bundled in the orientation used by Mayer--Vietoris
 restriction maps. -/
 structure Square (C : Type u) [Category.{v} C] where
@@ -190,16 +114,6 @@ def ofCommSq {C : Type u} [Category.{v} C]
   inZ := inZ
   comm := h.w
 
-/-- The first derived-section map associated with a bundled square. -/
-abbrev toBiprod (S : Square C) :
-    RΓ[J](S.X) ⟶ (RΓ[J](S.Z) ⊞ RΓ[J](S.Y)) :=
-  MayerVietoris.toBiprod J S.inY S.inZ
-
-/-- The second derived-section map associated with a bundled square. -/
-abbrev difference (S : Square C) :
-    (RΓ[J](S.Z) ⊞ RΓ[J](S.Y)) ⟶ RΓ[J](S.E) :=
-  MayerVietoris.difference J S.toY S.toZ
-
 /-- A cochain model realizing the canonical Mayer--Vietoris row for `S` at `K`. -/
 structure Realization (S : Square C)
     (K : DerivedCategory (SiteAbelianSheafCat J)) where
@@ -222,20 +136,6 @@ noncomputable def restrictionMap (R : Realization J S K) {U V : C} (φ : U ⟶ V
     sectionComplex J R V ⟶ sectionComplex J R U :=
   (NatTrans.mapHomologicalComplex (restriction J φ) (ComplexShape.up ℤ)).app R.complex
 
-/-- The two cochain maps in the canonical section row compose to zero. -/
-theorem cochain_comp_zero (R : Realization J S K) :
-    biprod.lift (restrictionMap (J := J) R S.inZ) (restrictionMap (J := J) R S.inY) ≫
-        biprod.desc (restrictionMap (J := J) R S.toZ)
-          (-restrictionMap (J := J) R S.toY) = 0 := sorry
-
-/-- The canonical cochain row of sections associated to a realization. -/
-noncomputable def row (R : Realization J S K) :
-    ShortComplex (CochainComplex AddCommGrpCat.{max u v} ℤ) :=
-  ShortComplex.mk
-    (biprod.lift (restrictionMap (J := J) R S.inZ) (restrictionMap (J := J) R S.inY))
-    (biprod.desc (restrictionMap (J := J) R S.toZ) (-restrictionMap (J := J) R S.toY))
-    (cochain_comp_zero (J := J) R)
-
 /-- Construct a realization from an explicit K-injective representative. -/
 noncomputable def ofKInjective (I : CochainComplex (SiteAbelianSheafCat J) ℤ)
     (hI : I.IsKInjective) (e : DerivedCategory.Q.obj I ≅ K) : Realization J S K :=
@@ -243,49 +143,9 @@ noncomputable def ofKInjective (I : CochainComplex (SiteAbelianSheafCat J) ℤ)
     isKInjective := hI
     represents := e }
 
-/-- The constructor records exactly the selected representative and its derived identification. -/
-theorem ofKInjective_spec (I : CochainComplex (SiteAbelianSheafCat J) ℤ)
-    (hI : I.IsKInjective) (e : DerivedCategory.Q.obj I ≅ K) :
-    (ofKInjective (J := J) (S := S) (K := K) I hI e).complex = I ∧
-      (ofKInjective (J := J) (S := S) (K := K) I hI e).represents = e := sorry
-
-/-- The zero-cochain lift from the section row to its mapping cocone. -/
-noncomputable def cochainComparison (R : Realization J S K) :
-    R.row.X₁ ⟶ CochainComplex.mappingCocone R.row.g :=
-  CochainComplex.mappingCocone.lift R.row.g R.row.f
-    (0 : CochainComplex.HomComplex.Cochain R.row.X₁ R.row.X₃ (-1))
-    (CategoryTheory.DerivedCategory.MappingCocone.zeroLiftCondition
-      R.row.f R.row.g R.row.zero)
-
-/-- The derived comparison map attached to a coherent cochain realization. -/
-noncomputable def comparison (R : Realization J S K) :
-    DerivedCategory.Q.obj R.row.X₁ ⟶
-      DerivedCategory.Q.obj (CochainComplex.mappingCocone R.row.g) :=
-  DerivedCategory.Q.map R.cochainComparison
-
 end Realization
 
-/-- The canonical Mayer--Vietoris condition is invertibility of every coherent comparison. -/
-@[stacks 0F18 "canonical Mayer--Vietoris condition"]
-def Condition (S : Square C) (K : DerivedCategory (SiteAbelianSheafCat J)) : Prop :=
-  ∀ R : Realization J S K, IsIso R.comparison
-
 namespace Realization
-
-/-- The representation-independent condition is equivalent to invertibility of the canonical
-comparison attached to any cochain realization. -/
-theorem condition_iff_comparison_isIso (R : Realization J S K) :
-    S.Condition J K ↔ IsIso R.comparison := sorry
-
-/-- A short exact cochain realization supplies the representation-independent
-Mayer--Vietoris condition. -/
-theorem condition_of_shortExact (R : Realization J S K) (hR : R.row.ShortExact) :
-    S.Condition J K := sorry
-
-/-- The comparison attached to a short exact cochain realization is an isomorphism. -/
-theorem comparison_isIso_of_shortExact
-    (R : Realization J S K) (hR : R.row.ShortExact) :
-    IsIso R.comparison := sorry
 
 end Realization
 

@@ -26,14 +26,4 @@ universe u
 
 namespace RingPairCat
 
-/-- Local instance justification (instance diamond): select the canonical right-adjoint witness
-for the inclusion of henselian pairs only in this preservation statement. -/
-local instance : henselianPairInclusion.IsRightAdjoint :=
-  henselianPairInclusion_isRightAdjoint
-
-/-- Lemma 15.12.5: the pair-Henselization functor preserves filtered colimits. -/
-@[stacks 0A04 "Lemma 15.12.5"]
-instance pairHenselization_preservesFilteredColimits :
-    PreservesFilteredColimits henselianPairInclusion.leftAdjoint := sorry
-
 end RingPairCat

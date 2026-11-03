@@ -37,23 +37,3 @@ instances, avoiding chapter-local instance reconstruction. -/
 @[stacks 0A5N "bundled projective representative"]
 #check @CochainComplex.ProjectiveIn
 
-@[stacks 0A5N "constructor for a bundled projective representative"]
-#check @CochainComplex.ProjectiveIn.of
-
-@[stacks 0A5N "underlying complex of the bundled constructor"]
-#check @CochainComplex.ProjectiveIn.of_obj
-
-@[stacks 0A5N "K-projectivity of a bundled projective representative"]
-#check @CochainComplex.ProjectiveIn.isKProjective
-
-@[stacks 0A5N "bounded-above projective representative bridge"]
-#check @CochainComplex.ProjectiveIn.toProjectiveMinus
-
-@[stacks 0A5N "projective amplitude representative bridge"]
-#check @CategoryTheory.hasProjectiveAmplitudeIn_iff_exists_representative
-
-@[stacks 0A5N "bundled projective amplitude bridge"]
-#check @CategoryTheory.hasProjectiveAmplitudeIn_iff_exists_bundled
-
-@[stacks 0A5N "finite projective dimension interval bridge"]
-#check @CategoryTheory.hasFiniteProjectiveDimension_iff

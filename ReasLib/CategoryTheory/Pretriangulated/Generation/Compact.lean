@@ -32,11 +32,6 @@ section
 
 variable {D : Type u} [Category.{v} D] [HasZeroMorphisms D] [HasShift D ℤ]
 
-/-- A family generates if and only if its coproduct is a weak generator. -/
-theorem isWeakGenerator_coproduct_iff_isGeneratingFamily {I : Type w} (E : I → D)
-    [HasCoproduct E] :
-    IsWeakGenerator (∐ E) ↔ IsGeneratingFamily E := sorry
-
 end
 
 section
@@ -50,19 +45,6 @@ whose coproduct is a weak generator. -/
 def IsCompactlyGenerated : Prop :=
   ∃ (I : Type (max u v)) (E : I → D),
     (∀ i, IsCompactObject (E i)) ∧ IsWeakGenerator (∐ E)
-
-/-- Compact generation is equivalent to the existence of a compact generating family. -/
-theorem isCompactlyGenerated_iff_exists_compact_generatingFamily :
-    IsCompactlyGenerated D ↔
-      ∃ (I : Type (max u v)) (E : I → D),
-        (∀ i, IsCompactObject (E i)) ∧ IsGeneratingFamily E := sorry
-
-/-- Compact generation is equivalent to a generating family valued in the compact full
-subcategory. -/
-theorem isCompactlyGenerated_iff_exists_compactSubcategory_generatingFamily :
-    IsCompactlyGenerated D ↔
-      ∃ (I : Type (max u v)) (E : I → compactObjectSubcategory D),
-        IsGeneratingFamily (fun i ↦ (E i).obj) := sorry
 
 end
 

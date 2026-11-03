@@ -66,13 +66,4 @@ instance globalSections_additive (X : AlgebraicSpace S)
       change a ≫ (f + g) = a ≫ f + a ≫ g
       simp only [Preadditive.comp_add] }
 
-/-- On a site admitting a global-sections right adjoint to the constant sheaf, `Hom(ℤ̲, -)`
-recovers `Sheaf.Γ`. -/
-theorem globalSections_isomorphic_gamma (X : AlgebraicSpace S)
-    [HasWeakSheafify (smallEtaleTopology X) AddCommGrpCat.{u + 1}]
-    [HasGlobalSectionsFunctor (smallEtaleTopology X) AddCommGrpCat.{u + 1}]
-    [Preadditive (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u + 1})] :
-    IsIsomorphic (globalSections X) (Sheaf.Γ (smallEtaleTopology X) AddCommGrpCat.{u + 1}) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

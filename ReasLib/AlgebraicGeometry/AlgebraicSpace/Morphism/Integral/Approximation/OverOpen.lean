@@ -65,32 +65,6 @@ def inverseImageMap {S : Scheme.{u}} {X Y V : AlgebraicSpace S} {f : X ⟶ Y}
     (A.toIntegralFiniteApproximation.toStage i) ι (by
       exact (Category.assoc _ _ _).trans (A.over_lim i))
 
-/-- An integral finite approximation over an open recovers the original
-morphism over its target, has finite stages of finite presentation, and has
-isomorphic canonical comparisons of open inverse images at every stage. -/
-theorem spec {S : Scheme.{u}} {X Y V : AlgebraicSpace S} {f : X ⟶ Y}
-    [IsIntegralHom f] {ι : V ⟶ Y} [IsOpenImmersion ι]
-    (A : IntegralFiniteApproximationOverOpen f ι) :
-    (∀ i : A.I, A.toIntegralFiniteApproximation.toStage i ≫
-      A.toIntegralFiniteApproximation.stageHom i = f) ∧
-      (∀ i : A.I, IsFinite (A.toIntegralFiniteApproximation.stageHom i)) ∧
-      (∀ i : A.I, FinitePresentation (A.toIntegralFiniteApproximation.stageHom i)) ∧
-      ∀ i : A.I, IsIso (A.inverseImageMap i) :=
-  sorry
-
 end IntegralFiniteApproximationOverOpen
-
-/-- An integral morphism with quasi-compact quasi-separated target admits a
-directed inverse limit presentation by finite morphisms of finite presentation
-whose canonical comparisons are isomorphisms over any prescribed quasi-compact
-open on which the original morphism is finite and of finite presentation. -/
-theorem exists_integralFiniteApproximationOverOpen
-    {S : Scheme.{u}} {X Y V : AlgebraicSpace S} (f : X ⟶ Y)
-    [IsIntegralHom f] [IsQuasiCompact Y] [IsAbsolutelyQuasiSeparated Y]
-    (ι : V ⟶ Y) [IsOpenImmersion ι] [QuasiCompact ι]
-    [IsFinite (openInverseImageTo f ι)]
-    [FinitePresentation (openInverseImageTo f ι)] :
-    Nonempty (IntegralFiniteApproximationOverOpen f ι) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace

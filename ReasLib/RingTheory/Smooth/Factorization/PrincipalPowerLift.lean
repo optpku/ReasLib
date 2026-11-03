@@ -67,10 +67,6 @@ noncomputable abbrev fromSource (F : PrincipalPowerLift π n φ toReduction) :
 noncomputable abbrev toTarget (F : PrincipalPowerLift π n φ toReduction) :
     F.mid →ₐ[R] Λ := F.base.toTarget
 
-/-- The maps carried by a principal-power lift factor the original map. -/
-theorem factor (F : PrincipalPowerLift π n φ toReduction) :
-    F.toTarget.comp F.fromSource = φ := sorry
-
 /-- Attach localization smoothness and reduced singular-ideal control to a
 finite factorisation. -/
 def of (F : AlgHom.Factorisation.Finite φ)
@@ -84,17 +80,6 @@ def of (F : AlgHom.Factorisation.Finite φ)
   { base := F
     smoothAway := smoothAway
     singularIdeal_le := singularIdeal_le }
-
-/-- The finite-presentation, triangle, localization, and reduced
-singular-control properties carried by a principal-power lift. -/
-theorem spec (F : PrincipalPowerLift π n φ toReduction) :
-    Algebra.FinitePresentation R F.mid ∧
-      F.toTarget.comp F.fromSource = φ ∧
-      (Localization.awayMap (algebraMap R F.mid) π).Smooth ∧
-      Ideal.map toReduction.toRingHom
-          (Algebra.singularIdeal (R ⧸ principalPowerIdeal π n) C) ≤
-        Ideal.map (Algebra.PrincipalQuotient.mk (A := Λ) π n).toRingHom
-          F.toTarget.singularIdealIn := sorry
 
 end PrincipalPowerLift
 

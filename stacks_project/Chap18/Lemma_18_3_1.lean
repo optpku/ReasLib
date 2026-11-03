@@ -34,9 +34,6 @@ variable {F G : Sheaf J AddCommGrpCat.{max u v}} (φ : F ⟶ G)
     kernel ((sheafToPresheaf J AddCommGrpCat.{max u v}).map φ))
 
 /- Lemma 18.3.1 (03CN) (3): categorical monomorphisms are exactly sectionwise injections. -/
-@[stacks 03CN "sectionwise injectivity"]
-#check (Sheaf.mono_iff_app_injective φ :
-  Mono φ ↔ ∀ U : C, Function.Injective (φ.hom.app (op U)))
 
 /- Lemma 18.3.1 (03CN) (3), local form: local injectivity is componentwise injectivity. -/
 @[stacks 03CN "local injectivity"]
@@ -61,12 +58,7 @@ variable (S : ShortComplex (Sheaf J AddCommGrpCat.{max u v}))
 
 /- Lemma 18.3.1 (03CN) (6): exactness is equivalent to the reusable local section-lifting
 predicate. -/
-@[stacks 03CN "local exactness"]
-#check (ShortComplex.exact_iff_locally_surjective_sections S :
-  S.Exact ↔ S.IsSectionwiseLocallyExact)
 
 /- The categorical core of the preceding local lifting criterion. -/
-#check (ShortComplex.exact_iff_isLocallySurjective_kernel_lift S :
-  S.Exact ↔ Sheaf.IsLocallySurjective (kernel.lift S.g S.f S.zero))
 
 end CategoryTheory

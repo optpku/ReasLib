@@ -32,15 +32,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation
 
 variable {S : Scheme.{u}} {X Y V : AlgebraicSpace S}
 
-/-- A flat, locally-of-finite-type morphism of algebraic spaces is locally of
-finite presentation when its restriction to a quasi-compact
-scheme-theoretically dense open subspace is locally of finite presentation. -/
-theorem of_restrict_of_flat (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f]
-    (ι : V ⟶ Y) (h_open : Representable.IsOpenImmersion ι)
-    (h_quasiCompact : Representable.QuasiCompact ι)
-    (h_dense : Open.IsSchemeTheoreticallyDense ι)
-    [LocallyOfFinitePresentation (Open.inverseImageTo f ι h_open)] :
-    LocallyOfFinitePresentation f :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace.LocallyOfFinitePresentation

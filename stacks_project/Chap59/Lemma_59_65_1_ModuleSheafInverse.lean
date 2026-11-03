@@ -23,11 +23,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Scheme
 
 universe u v
 
-#check (AlgebraicGeometry.Scheme.ModuleSheafInverse.functor :
-  (Λ : Type v) → [Ring Λ] → {X : Scheme.{u}} → [ConnectedSpace X] →
-  (xbar : GeometricPoint X) →
-  [HasWeakSheafify X.smallEtaleTopology (Type (u + 1))] →
-  [∀ U : X.Etale, HasWeakSheafify (X.smallEtaleTopology.over U) (Type (u + 1))] →
-  [Finite Λ] →
-  (finiteTypeDiscreteModule Λ (Aut (GeometricPoint.finiteFiber xbar))).FullSubcategory ⥤
-    Sheaf X.smallEtaleTopology (ModuleCat.{u + 1} Λ))

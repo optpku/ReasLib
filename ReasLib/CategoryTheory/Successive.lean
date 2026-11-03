@@ -75,27 +75,11 @@ def toCochainComplex (G : Successive C) (h : ∀ n, G.d n ≫ G.d (n + 1) = 0) :
     CochainComplex C ℤ :=
   CochainComplex.of G.X G.d h
 
-/-- The terms of the associated cochain complex are the original family. -/
-theorem toCochainComplex_X (G : Successive C) (h : ∀ n, G.d n ≫ G.d (n + 1) = 0) :
-    (G.toCochainComplex h).X = G.X := sorry
-
-/-- The successor differentials of the associated cochain complex are the original maps. -/
-theorem toCochainComplex_d (G : Successive C) (h : ∀ n, G.d n ≫ G.d (n + 1) = 0) (n : ℤ) :
-    (G.toCochainComplex h).d n (n + 1) = G.d n := sorry
-
 variable [HasZeroObject C]
 
 /-- A successive object is strictly bounded above by `N` if all terms in degrees `> N` vanish. -/
 def IsStrictlyLE (G : Successive C) (N : ℤ) : Prop :=
   ∀ n, N < n → IsZero (G.X n)
-
-/-- A strict upper bound is equivalent to vanishing of all terms in larger degrees. -/
-theorem isStrictlyLE_iff (G : Successive C) (N : ℤ) :
-    G.IsStrictlyLE N ↔ ∀ n, N < n → IsZero (G.X n) := sorry
-
-/-- Existence of a strict upper bound is equivalent to eventual termwise vanishing. -/
-theorem exists_bound_iff (G : Successive C) :
-    (∃ N, G.IsStrictlyLE N) ↔ ∃ N, ∀ n, N < n → IsZero (G.X n) := sorry
 
 end Successive
 

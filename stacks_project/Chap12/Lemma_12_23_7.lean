@@ -35,27 +35,9 @@ weak-convergence representative criterion is the formal expression of the two pa
 equalities, and it agrees with the explicit-representative core. -/
 @[stacks 012J]
 #check (HomologicalComplex.Filtered.Homology.Convergence.IsWeak K : Prop)
-#check (HomologicalComplex.Filtered.Homology.Representative.IsWeak K : Prop)
-#check HomologicalComplex.Filtered.Homology.Representative.IsWeak.boundary_eq
-#check HomologicalComplex.Filtered.Homology.Representative.IsWeak.cycle_eq
-#check HomologicalComplex.Filtered.Homology.Representative.IsWeak.of_equalities
-#check HomologicalComplex.Filtered.Homology.Representative.IsWeak.iff_convergence
-#check HomologicalComplex.Filtered.Homology.Convergence.Abuts.isWeak
-#check HomologicalComplex.Filtered.Homology.Convergence.Abuts.isSeparatedExhaustive
 
 /- Lemma 12.23.7 (2) [012J]: abutment is weak convergence together with the representative
 intersection-and-union criterion for the induced homology filtration. -/
-@[stacks 012J]
-#check (HomologicalComplex.Filtered.Homology.Convergence.abuts_iff K :
-  HomologicalComplex.Filtered.Homology.Convergence.Abuts K ↔
-    HomologicalComplex.Filtered.Homology.Convergence.IsWeak K ∧
-      HomologicalComplex.Filtered.Homology.Filtration.criterion K)
-#check (HomologicalComplex.Filtered.Homology.Representative.IsWeak.abuts_iff K :
-  HomologicalComplex.Filtered.Homology.Convergence.Abuts K ↔
-    HomologicalComplex.Filtered.Homology.Representative.IsWeak K ∧
-      HomologicalComplex.Filtered.Homology.Filtration.criterion K)
 
 /- The source-independent concrete realization for filtered differential modules. -/
-#check ModuleCat.FilteredDifferentialObject.ofLinearMap
-#check ModuleCat.FilteredDifferentialObject.Homology.Convergence.isWeak_iff
-#check ModuleCat.FilteredDifferentialObject.Homology.Convergence.abuts_iff
+

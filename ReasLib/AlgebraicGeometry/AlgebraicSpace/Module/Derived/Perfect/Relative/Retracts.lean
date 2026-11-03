@@ -21,10 +21,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.ModuleDerived
 
 variable {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
-/-- The objects perfect relative to a flat, locally finitely presented morphism of
-algebraic spaces are stable under retracts. -/
-instance perfectRelativeTo_isStableUnderRetracts (f : X ⟶ Y)
-    [Flat f] [LocallyOfFinitePresentation f] :
-    ObjectProperty.IsStableUnderRetracts (perfectRelativeTo f) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.ModuleDerived

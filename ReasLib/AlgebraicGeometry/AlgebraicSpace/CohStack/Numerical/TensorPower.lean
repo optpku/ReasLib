@@ -28,24 +28,4 @@ namespace AlgebraicGeometry.AlgebraicSpace.CohStack.Numerical
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- For a separated morphism of finite presentation and a finite list of perfect derived
- modules, the inclusion of the substack with prescribed tensor-power numerical invariants
- is an open immersion. -/
-instance instOpenImmersionTensorPower (f : X ⟶ B)
-    [FinitePresentation f] [Separated f] {r : ℕ}
-    (E : Fin r → ModuleDerived X) (hE : ∀ i, ModuleDerived.IsPerfect (E i))
-    (P : tensorPowerIndex r → ℤ) :
-    CohStack.OpenImmersion
-      (ι f (tensorPowerFamily E) P (fun n ↦ isPerfect_tensorPowerFamily E hE n)) := sorry
-
-/-- For a separated morphism of finite presentation and a finite list of perfect derived
- modules, the inclusion of the substack with prescribed tensor-power numerical invariants
- is a closed immersion. -/
-instance instClosedImmersionTensorPower (f : X ⟶ B)
-    [FinitePresentation f] [Separated f] {r : ℕ}
-    (E : Fin r → ModuleDerived X) (hE : ∀ i, ModuleDerived.IsPerfect (E i))
-    (P : tensorPowerIndex r → ℤ) :
-    Hom.ClosedImmersion
-      (ι f (tensorPowerFamily E) P (fun n ↦ isPerfect_tensorPowerFamily E hE n)) := sorry
-
 end AlgebraicGeometry.AlgebraicSpace.CohStack.Numerical

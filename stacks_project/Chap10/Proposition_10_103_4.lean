@@ -17,8 +17,3 @@ import StacksCheckRecall
 
 @[expose] public section
 
-@[stacks 00N6 "(1)"]
-#check @Module.CohenMacaulay.isRegular_of_supportDim_quotient_add_length_eq
-
-@[stacks 00N6 "(2)"]
-#check @Module.CohenMacaulay.exists_maximal_regular_extension_of_supportDim_quotient_add_length_eq_of_nat

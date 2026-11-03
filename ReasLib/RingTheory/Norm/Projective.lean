@@ -90,8 +90,4 @@ theorem finiteProjectiveNorm_eq_of_algEquiv {C : Type*} [CommRing C] [Algebra A 
   intro x
   simp
 
-/-- The norm on a finite product algebra is the product of its coordinates. -/
-theorem finiteProjectiveNorm_pi {n : ℕ} (a : Fin n → A) :
-    finiteProjectiveNorm A a = ∏ i, a i := sorry
-
 end Algebra

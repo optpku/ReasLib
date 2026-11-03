@@ -30,9 +30,4 @@ namespace AlgebraicGeometry.FieldExtension.Over
 
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 
-/-- Field extension preserves local algebraicity over the base field. -/
-instance instLocallyAlgebraic
-    (X : SchemeOverField k) [LocallyAlgebraic X] :
-    LocallyAlgebraic (baseChange k K X) := sorry
-
 end AlgebraicGeometry.FieldExtension.Over

@@ -28,15 +28,4 @@ namespace CochainDGAlgebra
 
 variable {R : Type u} [CommRing R]
 
-/-- An ordinary algebra, regarded as a DGA concentrated in degree zero, is K-flat exactly when
-its underlying module over the base ring is flat. -/
-@[stacks 09SC "flat ordinary algebra as a K-flat degree-zero DGA"]
-theorem ofAlgebra_isKFlat_iff (A : Type v) [Ring A] [Algebra R A] :
-    (ofAlgebra R A).IsKFlat ↔ Module.Flat R A := sorry
-
-/-- A flat ordinary algebra gives a K-flat degree-zero DGA. -/
-@[stacks 09SC "flat ordinary algebra gives a K-flat degree-zero DGA"]
-theorem ofAlgebra_isKFlat (A : Type v) [Ring A] [Algebra R A] [Module.Flat R A] :
-    (ofAlgebra R A).IsKFlat := sorry
-
 end CochainDGAlgebra

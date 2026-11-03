@@ -26,10 +26,4 @@ namespace Ideal.IsLocallyNilpotent
 
 variable {R : Type u} [CommRing R]
 
-/-- Lemma 10.32.4: units are detected after quotienting by a locally nilpotent ideal. -/
-@[stacks 0AMG "unit criterion for a locally nilpotent quotient"]
-theorem isUnit_iff_quotient_mk
-    (I : Ideal R) (hI : I.IsLocallyNilpotent) {x : R} :
-    IsUnit x ↔ IsUnit (Ideal.Quotient.mk I x) := sorry
-
 end Ideal.IsLocallyNilpotent

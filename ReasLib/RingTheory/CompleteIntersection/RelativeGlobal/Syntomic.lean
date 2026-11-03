@@ -29,12 +29,6 @@ namespace IsRelativeGlobalCompleteIntersection
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Lemma 10.136.13: a relative global complete-intersection `R`-algebra is
-syntomic over `R`. -/
-@[stacks 00SW "relative global complete intersections are syntomic"]
-theorem syntomic (hS : IsRelativeGlobalCompleteIntersection R S) :
-    (algebraMap R S).Syntomic := sorry
-
 end IsRelativeGlobalCompleteIntersection
 
 end Algebra

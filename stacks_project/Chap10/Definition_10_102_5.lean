@@ -22,9 +22,7 @@ import StacksCheckRecall
 notation `I(φ)`. -/
 @[stacks 00MV "exterior rank"]
 #check @LinearMap.exteriorRank
-@[stacks 00MV "exterior-rank bound"]
-#check @LinearMap.exteriorRank_le_min
+
 @[stacks 00MV "rank-minor ideal"]
 #check @LinearMap.rankMinorIdeal
-@[stacks 00MV "rank-minor generators"]
-#check @LinearMap.det_submatrix_mem_rankMinorIdeal
+

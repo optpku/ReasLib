@@ -39,14 +39,6 @@ algebra is quasi-coherent and of finite type. -/
         finiteTypeProperty S (B : Under (schemeCommRingSheaf S)) :=
   Iff.rfl
 
-/-- On a quasi-compact quasi-separated scheme, the finite-type quasi-coherent subalgebras of
-a quasi-coherent algebra sheaf are directed by inclusion and have supremum the whole algebra. -/
-theorem finiteTypeQuasiCoherentSubalgebras_isDirectedColimit
-    {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
-    (A : S.QcAlgebraUnder) :
-    DirectedOn (· ≤ ·) (finiteTypeQuasiCoherentSubalgebras A) ∧
-      IsLUB (finiteTypeQuasiCoherentSubalgebras A) (⊤ : Subobject A.obj) := sorry
-
 end AlgebraicGeometry.Scheme.QcAlgebraUnder
 
 end

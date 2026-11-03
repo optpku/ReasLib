@@ -38,8 +38,6 @@ proposition-level owner rather than the internal instance name.
 
 /- Lemma 15.22.2 (1): for a domain `R` with fraction field `K`, the torsion submodule of `M`
 is the kernel of the canonical map `M → M ⊗[R] K`. -/
-@[stacks 0537 "(1) torsion as the generic-fiber kernel"]
-#check @Submodule.torsion_eq_ker_tensorFractionField
 
 section
 

@@ -26,7 +26,5 @@ variable {ι : Type v} {X Y : ι → SSet.{u}} (f : ∀ i, X i ⟶ Y i)
 variable [HasProduct X] [HasProduct Y] [∀ i, Fibration (f i)]
 
 /- Lemma 14.31.5 (08NY): products preserve Kan fibrations. -/
-@[stacks 08NY]
-#check (SSet.modelCategoryQuillen.fibration.piMap f : Fibration (Limits.Pi.map f))
 
 end SSet.modelCategoryQuillen

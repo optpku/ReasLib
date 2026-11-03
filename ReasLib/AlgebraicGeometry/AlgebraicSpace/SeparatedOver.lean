@@ -39,10 +39,6 @@ instance instSeparated {S : Scheme.{u}} {B : AlgebraicSpace S}
     (Y : SeparatedMorphismOver B) : Separated Y.obj.hom := Y.property
 end SeparatedMorphismOver
 
-/-- Membership in the separated slice object property is separatedness of the structure map. -/
-theorem separatedMorphismOverProperty_iff {S : Scheme.{u}} {B : AlgebraicSpace S} (Y : Over B) :
-    separatedMorphismOverProperty B Y ↔ Separated Y.hom := sorry
-
 variable {J : Type v} [Category.{v} J] {S : Scheme.{u}} {B : AlgebraicSpace S}
 
 /-- A cocone is a colimit among separated objects when its legs induce unique maps to every
@@ -51,13 +47,4 @@ def IsColimitAmongSeparated {D : J ⥤ Over B} (c : Cocone D) : Prop :=
   ∀ (Z : Over B), Separated Z.hom → ∀ (s : D ⟶ (Functor.const J).obj Z),
     ∃! φ : c.pt ⟶ Z, ∀ i, c.ι.app i ≫ φ = s.app i
 
-/-- The separated colimit predicate is its unique mapping-out specification. -/
-theorem isColimitAmongSeparated_iff {D : J ⥤ Over B} (c : Cocone D) :
-    IsColimitAmongSeparated c ↔
-      ∀ (Z : Over B), Separated Z.hom → ∀ (s : D ⟶ (Functor.const J).obj Z),
-        ∃! φ : c.pt ⟶ Z, ∀ i, c.ι.app i ≫ φ = s.app i := sorry
-
-/-- A colimit in `Over B` is a colimit when tested against separated objects. -/
-theorem isColimit_isColimitAmongSeparated {D : J ⥤ Over B} {c : Cocone D}
-    (hc : IsColimit c) : IsColimitAmongSeparated c := sorry
 end AlgebraicGeometry.AlgebraicSpace

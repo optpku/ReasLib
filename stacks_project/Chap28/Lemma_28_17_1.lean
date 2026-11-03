@@ -35,12 +35,6 @@ namespace Modules
 
 /- Lemma 28.17.1 (2): on a quasi-compact and quasi-separated scheme, restriction of a
 quasi-coherent module to `X.basicOpen f` is localization away from `f`. -/
-@[stacks 01P7]
-#check
-  (AlgebraicGeometry.Scheme.Modules.globalSections_isLocalizedModule_basicOpen :
-    ∀ (ℱ : X.Modules) [ℱ.IsQuasicoherent] (f : Γ(X, ⊤)),
-      IsLocalizedModule (Submonoid.powers f)
-        (ModuleCat.Hom.hom (ℱ.val.map (CategoryTheory.homOfLE (X.basicOpen_le f)).op)))
 
 end Modules
 

@@ -37,20 +37,6 @@ section AbelianGroups
 variable [HasColimitsOfShape (PolynomialSite A B)ᵒᵖ AddCommGrpCat.{u}]
 variable [HasDerivedCategory.{q'} AddCommGrpCat.{u}]
 variable [HasDerivedCategory.{q} ((PolynomialSite A B)ᵒᵖ ⥤ AddCommGrpCat.{u})]
-variable [Functor.HasLeftDerivedFunctor
-  (categoryOverPointColimitToDerived (PolynomialSite A B) AddCommGrpCat.{u})
-  (HomotopyCategory.quasiIso ((PolynomialSite A B)ᵒᵖ ⥤ AddCommGrpCat.{u})
-    (ComplexShape.up ℤ))]
-
-/-- If `P` is a simplicial `A`-algebra with augmentation `ε` to `B`, each
-term of `P` is a polynomial `A`-algebra, and the underlying simplicial-set map of `ε` is a
-trivial Kan fibration, then `Lπ!(F)` is isomorphic to the cosimplicial evaluation of `F` on
-`(P, ε)` in `D(Ab)`, functorially in `F` in `Ab(C)` for `C = PolynomialSite A B`. -/
-theorem lowerShriek_eval_abelian (hε : I.rlp (underlyingSSetMap ε)) :
-    IsIsomorphic
-      ((DerivedCategory.singleFunctor ((PolynomialSite A B)ᵒᵖ ⥤ AddCommGrpCat.{u}) (0 : ℤ)) ⋙
-        Lπ![(PolynomialSite A B), AddCommGrpCat.{u}])
-      (CosimplicialObject.Evaluation.toDerived AddCommGrpCat.{u} (asCosimplicial ε hP)) := sorry
 
 end AbelianGroups
 
@@ -59,19 +45,6 @@ section Modules
 variable [HasColimitsOfShape (PolynomialSite A B)ᵒᵖ (ModuleCat.{u} B)]
 variable [HasDerivedCategory.{q'} (ModuleCat.{u} B)]
 variable [HasDerivedCategory.{q} ((PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B)]
-variable [Functor.HasLeftDerivedFunctor
-  (categoryOverPointColimitToDerived (PolynomialSite A B) (ModuleCat.{u} B))
-  (HomotopyCategory.quasiIso ((PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B)
-    (ComplexShape.up ℤ))]
-
-/-- If every term of a simplicial `A`-algebra `P` is polynomial and its augmentation `ε`
-to `B` is a trivial Kan fibration on underlying simplicial sets, then `Lπ!(F)` is isomorphic
-to evaluation of `F` on `(P, ε)` in `D(B)`, functorially in the presheaf of `B`-modules `F`. -/
-theorem lowerShriek_eval_module (hε : I.rlp (underlyingSSetMap ε)) :
-    IsIsomorphic
-      ((DerivedCategory.singleFunctor ((PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B) (0 : ℤ)) ⋙
-        Lπ![(PolynomialSite A B), (ModuleCat.{u} B)])
-      (CosimplicialObject.Evaluation.toDerived (ModuleCat.{u} B) (asCosimplicial ε hP)) := sorry
 
 end Modules
 

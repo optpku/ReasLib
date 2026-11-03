@@ -66,56 +66,6 @@ def of {B : Type w} [CommRing B] [Algebra R B] [Algebra A B]
   instScalarTower := inferInstance
   retraction := retraction
 
-/-- The carrier supplied to `RetractExtension.of` is recovered by projection. -/
-@[simp]
-theorem carrier_of {B : Type w} [CommRing B] [Algebra R B] [Algebra A B]
-    [IsScalarTower R A B] (retraction : B →ₐ[A] A) :
-    (of (R := R) (A := A) retraction).carrier = B := sorry
-
-/-- The retraction supplied to `RetractExtension.of` is recovered by projection. -/
-@[simp]
-theorem retraction_of {B : Type w} [CommRing B] [Algebra R B] [Algebra A B]
-    [IsScalarTower R A B] (retraction : B →ₐ[A] A) :
-    (of (R := R) (A := A) retraction).retraction = retraction := sorry
-
-/-- An algebra retraction is automatically a left inverse to its source
-algebra map. -/
-@[stacks 07CE "algebra retraction equation", simp]
-theorem retract (E : RetractExtension.{u, v, w} R A) :
-    E.retraction.toRingHom.comp (algebraMap A E.carrier) = RingHom.id A := sorry
-
-/-- Pointwise form of the retraction law. -/
-@[stacks 07CE "retraction on the source algebra", simp]
-theorem retraction_algebraMap (E : RetractExtension.{u, v, w} R A) (a : A) :
-    E.retraction (algebraMap A E.carrier a) = a := sorry
-
-/-- The categorical retraction equation in commutative `A`-algebras after
-lifting both algebras to a common universe. -/
-@[stacks 07CE "categorical algebra retraction equation"]
-theorem toAlgRetract_retract (E : RetractExtension.{u, v, w} R A) :
-    CommAlgCat.ofHom (IsScalarTower.toAlgHom A A E.carrier).uliftMap ≫
-      CommAlgCat.ofHom E.retraction.uliftMap =
-      𝟙 (CommAlgCat.of A (ULift.{max v w} A)) := sorry
-
-/-- The retract extension as a categorical retract of commutative
-`A`-algebras. -/
-@[stacks 07CE "categorical algebra retract extension"]
-noncomputable def toAlgRetract (E : RetractExtension.{u, v, w} R A) :
-    CategoryTheory.Retract
-      (CommAlgCat.of A (ULift.{max v w} A))
-      (CommAlgCat.of A (ULift.{v} E.carrier)) where
-  i := CommAlgCat.ofHom (IsScalarTower.toAlgHom A A E.carrier).uliftMap
-  r := CommAlgCat.ofHom E.retraction.uliftMap
-  retract := E.toAlgRetract_retract
-
-/-- The underlying categorical retract of commutative rings. -/
-@[stacks 07CE "underlying categorical ring retract extension"]
-noncomputable def toRingRetract (E : RetractExtension.{u, v, w} R A) :
-    CategoryTheory.Retract
-      (CommRingCat.of (ULift.{max v w} A))
-      (CommRingCat.of (ULift.{v} E.carrier)) :=
-  E.toAlgRetract.map (forget₂ (CommAlgCat A) CommRingCat)
-
 end RetractExtension
 
 end Algebra

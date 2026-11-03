@@ -138,12 +138,4 @@ theorem localized_surjective_of_finite
         simp [linearMap_apply, algHom_apply_mk, Pi.smul_apply, Submonoid.smul_def,
           Algebra.smul_def, ht_zero]
 
-/-- Over a Noetherian ring, localization at a minimal prime makes the reduced diagonal
-surjective. -/
-@[stacks 0BWX "localized reduced minimal-prime diagonal"]
-theorem localized_surjective [IsNoetherianRing R]
-    (q : _root_.minimalPrimes R) :
-    Function.Surjective
-      (LocalizedModule.map q.1.primeCompl (linearMap (R := R))) := sorry
-
 end minimalPrimes.ReducedDiagonal

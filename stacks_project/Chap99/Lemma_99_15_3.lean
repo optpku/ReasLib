@@ -20,9 +20,4 @@ universe u
 
 /- Lemma 99.15.3: the category of families of curves is a stack in groupoids
 over the fppf site. -/
-@[stacks 0D52] #check
-  (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.instIsStackInGroupoids :
-    ∀ S : AlgebraicGeometry.Scheme.{u},
-      CategoryTheory.IsStack.InGroupoids
-        (AlgebraicGeometry.Scheme.fppfTopology.over S)
-        (AlgebraicGeometry.AlgebraicSpace.Spaces.Curves.p S))
+

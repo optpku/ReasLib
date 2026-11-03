@@ -36,10 +36,4 @@ namespace CategoryTheory.DerivedCategory
 
 variable {R : Type u} [CommRing R]
 
-/-- Pointwise tensoring on sequential inverse systems of `R`-modules admits the fixed-left and
-fixed-right unbounded derived tensor constructions. -/
-@[stacks 091L "derived tensor on sequential module systems"]
-instance SequentialModule.hasDerivedTensor :
-    DerivedTensor.Has (C := SequentialInverseSystem (ModuleCat R)) := sorry
-
 end CategoryTheory.DerivedCategory

@@ -35,14 +35,4 @@ namespace AlgebraicGeometry.AlgebraicSpace
 #check (AlgebraicGeometry.AlgebraicSpace.LocallyNoetherianFibers :
   {S : Scheme.{u}} → {X Y : AlgebraicSpace S} → (X ⟶ Y) → Prop)
 
-#check (AlgebraicGeometry.AlgebraicSpace.LocallyNoetherianFibers.spec :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y),
-    LocallyNoetherianFibers f ↔
-      (∀ y : Points Y, LocallyNoetherianFiber.existsField f y) ∧
-        (∀ y : Points Y, LocallyNoetherianFiber.forallEtale f y))
-
-#check (AlgebraicGeometry.AlgebraicSpace.LocallyNoetherianFibers.ofLocallyOfFiniteType :
-  ∀ {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [LocallyOfFiniteType f], LocallyNoetherianFibers f)
-
 end AlgebraicGeometry.AlgebraicSpace

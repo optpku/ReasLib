@@ -32,12 +32,4 @@ namespace DerivedCategory.ShiftedCohomology.Split
 open CategoryTheory
 open CategoryTheory.Limits
 
-/-- Stacks 0EX0: every bounded derived object of modules over a Dedekind domain is a finite
-biproduct of its shifted cohomology objects over a suitable interval. -/
-@[stacks 0EX0 "bounded derived splitting"]
-theorem ofDedekindDomain
-    {R : Type u} [CommRing R] [IsDedekindDomain R]
-    (K : DerivedCategory.Bounded (ModuleCat.{u} R)) :
-    ∃ a b : ℤ, Nonempty (K.obj ≅ ⨁ on (ModuleCat.{u} R) K.obj a b) := sorry
-
 end DerivedCategory.ShiftedCohomology.Split

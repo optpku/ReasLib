@@ -50,17 +50,4 @@ variable [HasBinaryCoproducts
 
 variable (i : Z ⟶ Y) (j : Y ⟶ X) [FormallyUnramified i] [FormallyUnramified j]
 
-/-- The conormal transitivity short complex of two formally unramified scheme morphisms is
-exact. -/
-theorem exact_of_formallyUnramified : (complex i j).Exact := sorry
-
-/-- The projection to `C_{Z/Y}` in the conormal transitivity sequence of formally
-unramified scheme morphisms is an epimorphism. -/
-instance projection_epi_of_formallyUnramified : Epi (projection i j) := sorry
-
-/-- For formally unramified `Z ⟶ Y ⟶ X`, the canonical sequence
-`i^* C_{Y/X} ⟶ C_{Z/X} ⟶ C_{Z/Y} ⟶ 0` is exact. -/
-theorem exact_and_epi_of_formallyUnramified :
-    (complex i j).Exact ∧ Epi (projection i j) := sorry
-
 end AlgebraicGeometry.Scheme.Hom.Conormal.Transitivity

@@ -42,12 +42,7 @@ variable [∀ W : Y.Etale,
 variable [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (Compactification.Of.ι P)
-    (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits
-  (etaleExtensionByZero (Compactification.Of.ι P) (ModuleCat.{u} Λ))]
+
 variable [((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
     (ModuleCat.{u} Λ) Y.smallEtaleTopology
     P.obj.right.left.smallEtaleTopology).Additive]
@@ -65,48 +60,9 @@ variable [∀ T : W.toScheme.Etale,
 variable [HasDerivedCategory (Sheaf W.toScheme.smallEtaleTopology (ModuleCat.{u} Λ))]
 variable [∀ F : W.toScheme.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction W.ι).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero W.ι (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero W.ι (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits (etaleExtensionByZero W.ι (ModuleCat.{u} Λ))]
+
 variable [∀ F : W.toScheme.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
   (etaleRestriction (W.ι ≫ Compactification.Of.ι P)).op.HasLeftKanExtension F]
-variable [(etaleExtensionByZero (W.ι ≫ Compactification.Of.ι P) (ModuleCat.{u} Λ)).Additive]
-variable [PreservesFiniteLimits (etaleExtensionByZero (W.ι ≫ Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-variable [PreservesFiniteColimits (etaleExtensionByZero (W.ι ≫ Compactification.Of.ι P) (ModuleCat.{u} Λ))]
-
-/-- Extension by zero from a quasi-compact open followed by derived lower
-shriek identifies with derived lower shriek for the restricted morphism,
-using the compactification with unchanged proper ambient scheme. -/
-def openRestrictionIso :
-    etaleDerivedExtensionByZero W.ι Λ ⋙ etaleDerivedLowerShriek X P ≅
-      -- These inherited instances identify the unchanged sites through the
-      -- compactification constructors; callers use the comparison with inferred instances.
-      @etaleDerivedLowerShriek Y (Over.mk (W.ι ≫ X.hom)) Λ inferInstance
-        (Compactification.Of.restrictOpen P W hW)
-        (inferInstanceAs (HasDerivedCategory (Sheaf W.toScheme.smallEtaleTopology (ModuleCat.{u} Λ))))
-        (inferInstanceAs (HasSheafify P.obj.right.left.smallEtaleTopology (ModuleCat.{u} Λ)))
-        (inferInstanceAs (HasDerivedCategory (Sheaf P.obj.right.left.smallEtaleTopology (ModuleCat.{u} Λ))))
-        (inferInstanceAs (HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{u} Λ))))
-        (inferInstanceAs (∀ F : W.toScheme.Etaleᵒᵖ ⥤ ModuleCat.{u} Λ,
-            (etaleRestriction (W.ι ≫ Compactification.Of.ι P)).op.HasLeftKanExtension F))
-        (inferInstanceAs ((etaleExtensionByZero (W.ι ≫ Compactification.Of.ι P) (ModuleCat.{u} Λ)).Additive))
-        (inferInstanceAs (PreservesFiniteLimits
-            (etaleExtensionByZero (W.ι ≫ Compactification.Of.ι P) (ModuleCat.{u} Λ))))
-        (inferInstanceAs (PreservesFiniteColimits
-            (etaleExtensionByZero (W.ι ≫ Compactification.Of.ι P) (ModuleCat.{u} Λ))))
-        (inferInstanceAs (((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
-            (ModuleCat.{u} Λ) Y.smallEtaleTopology P.obj.right.left.smallEtaleTopology).Additive))
-        (inferInstanceAs (HasRightDerivedFunctor
-            (RightDerived.Cochain.toDerived
-              ((smallEtalePullback P.obj.right.hom).sheafPushforwardContinuous
-                (ModuleCat.{u} Λ) Y.smallEtaleTopology P.obj.right.left.smallEtaleTopology))
-            (HomologicalComplex.quasiIso
-              (Sheaf P.obj.right.left.smallEtaleTopology (ModuleCat.{u} Λ))
-              (ComplexShape.up ℤ)))) :=
-  (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight
-      (etaleDerivedExtensionByZeroCompIso W.ι (Compactification.Of.ι P) Λ)
-      (etaleDerivedPushforward P.obj.right.hom)
 
 end AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek
 

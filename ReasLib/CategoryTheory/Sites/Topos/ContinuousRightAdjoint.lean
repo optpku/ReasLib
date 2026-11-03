@@ -38,16 +38,6 @@ variable (u : C ⥤ D) (v : D ⥤ C)
 
 namespace Functor.ContinuousRightAdjoint
 
-/-- The left adjoint of a continuous site functor is cocontinuous. -/
-theorem left_isCocontinuous
-    (adj : u ⊣ v) [v.IsContinuous K J] :
-    u.IsCocontinuous J K := sorry
-
-/-- A continuous right adjoint defines a morphism of sites. -/
-theorem right_isMorphismOfSites
-    (adj : u ⊣ v) [v.IsContinuous K J] :
-    IsMorphismOfSites K J v := sorry
-
 /-- The presheaf comparison between cocontinuous direct image along `u` and restriction along
 its continuous right adjoint `v`. -/
 noncomputable def pushforwardPresheafIso

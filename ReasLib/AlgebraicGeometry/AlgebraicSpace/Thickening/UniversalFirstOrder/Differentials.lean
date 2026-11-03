@@ -32,26 +32,7 @@ namespace AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder
 
 variable {S : Scheme.{u}} {B X Z Z' : AlgebraicSpace S}
 variable (i : Z ⟶ Z') (h' : Z' ⟶ X) (h : Z ⟶ X) (f : X ⟶ B)
-variable [IsUniversalFirstOrder i h'] [FormallyUnramified h]
+variable  [FormallyUnramified h]
 variable (w : i ≫ h' = h)
-
-/-- The canonical map `h^* Ω_{X/B} ⟶ i^* Ω_{Z'/B}` obtained by pulling the
-differentials comparison for `h'` back along `i`, after identifying `h^*` with
-`i^* ∘ (h')^*` using the commutative triangle `i ≫ h' = h`. -/
-noncomputable def pullbackDifferentialsComparison :
-    (Modules.pullback h).obj (relativeDifferentials f) ⟶
-      (Modules.pullback i).obj (relativeDifferentials (h' ≫ f)) :=
-  (eqToIso (congrArg Modules.pullback w)).inv.app (relativeDifferentials f) ≫
-    (Modules.pullbackCompIso i h').inv.app (relativeDifferentials f) ≫
-      (Modules.pullback i).map
-        (Hom.Differentials.comparison h' (𝟙 B) f (h' ≫ f)
-          (Eq.symm (Category.comp_id (h' ≫ f))))
-
-/-- Pulling the canonical relative-differentials comparison of a universal
-first-order thickening of a formally unramified morphism back to `Z` is an
-isomorphism. -/
-instance pullbackDifferentialsComparison_isIso :
-    IsIso (pullbackDifferentialsComparison i h' h f w) :=
-  sorry
 
 end AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder

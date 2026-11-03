@@ -60,43 +60,6 @@ def of (F : AlgHom.Factorisation.Finite f)
         Algebra.singularIdeal R F.mid) : Factorisation π f :=
   AlgHom.Factorisation.Finite.BaseControl.of F singularIdeal_le
 
-/-- The finite-presentation, triangle, and principal-annihilator properties
-carried by the bundled factorisation. -/
-theorem spec (F : Factorisation π f) :
-    Algebra.FinitePresentation R F.mid ∧
-      F.toTarget.comp F.fromSource = f ∧
-      Ideal.map (algebraMap R F.mid) (Module.torsionStepAnnihilator R R π) ≤
-        Algebra.singularIdeal R F.mid := sorry
-
-/-- A chosen compatible section modulo `π ^ 4` produces a bundled
-principal-annihilator factorisation. -/
-theorem nonempty
-    (π : R) [IsNoetherianRing R] (f : A →ₐ[R] Λ)
-    (hπ : IsStrictlyStandard R (algebraMap R A π))
-    (hAnnΛ : Module.IsTorsionStable Λ Λ (algebraMap R Λ π))
-    (ρ : Algebra.PrincipalQuotient R A π 4 →ₐ[R ⧸ principalPowerIdeal π 4]
-      R ⧸ principalPowerIdeal π 4)
-    (hρ :
-      (Algebra.ofId (R ⧸ principalPowerIdeal π 4)
-        (Algebra.PrincipalQuotient R Λ π 4)).comp ρ =
-        Algebra.PrincipalQuotient.map f π 4) :
-    Nonempty (Factorisation π f) := sorry
-
-/-- Lemma 16.7.1 (07CR): existence of a compatible section modulo `π ^ 4`
-produces a principal-annihilator factorisation. -/
-@[stacks 07CR]
-theorem nonempty_of_exists
-    (π : R) [IsNoetherianRing R] (f : A →ₐ[R] Λ)
-    (hπ : IsStrictlyStandard R (algebraMap R A π))
-    (hAnnΛ : Module.IsTorsionStable Λ Λ (algebraMap R Λ π))
-    (hρ : ∃ ρ :
-        Algebra.PrincipalQuotient R A π 4 →ₐ[R ⧸ principalPowerIdeal π 4]
-          R ⧸ principalPowerIdeal π 4,
-      (Algebra.ofId (R ⧸ principalPowerIdeal π 4)
-        (Algebra.PrincipalQuotient R Λ π 4)).comp ρ =
-        Algebra.PrincipalQuotient.map f π 4) :
-    Nonempty (Factorisation π f) := sorry
-
 end Factorisation
 
 end Algebra.PrincipalAnnihilator

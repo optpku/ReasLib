@@ -29,14 +29,4 @@ variable {R : Type u} [CommRing R]
 abbrev IsCatenaryRing (R : Type u) [CommRing R] : Prop :=
   TopologicalSpace.CatenarySpace (PrimeSpectrum R)
 
-/-- The ring-level catenarity condition is catenarity of `PrimeSpectrum R`. -/
-@[stacks 02IH]
-theorem isCatenaryRing_iff_catenarySpace_primeSpectrum :
-    IsCatenaryRing R ↔ TopologicalSpace.CatenarySpace (PrimeSpectrum R) := sorry
-
-/-- Catenarity transports across ring equivalences. -/
-theorem isCatenaryRing_of_ringEquiv {A : Type u} {B : Type v}
-    [CommRing A] [CommRing B] (e : A ≃+* B) [IsCatenaryRing A] :
-    IsCatenaryRing B := sorry
-
 end

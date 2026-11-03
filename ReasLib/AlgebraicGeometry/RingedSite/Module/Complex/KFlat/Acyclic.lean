@@ -35,21 +35,4 @@ variable {O : Sheaf J CommRingCat.{max u v}}
 variable [MonoidalCategory (ringedSiteModuleCategory J O)]
 variable [MonoidalPreadditive (ringedSiteModuleCategory J O)]
 
-/-- Lemma 21.17.16 (0G7C): the cycles of an acyclic, termwise-flat K-flat complex of module
-sheaves are flat. -/
-@[stacks 0G7C]
-theorem isFlat_cycles
-    {K : CochainComplex (ringedSiteModuleCategory J O) ℤ}
-    (hK : K.IsKFlat) (hAcyclic : K.Acyclic)
-    (hFlat : HomologicalComplex.IsTermwiseFlat K) (n : ℤ) :
-    IsFlat O (K.cycles n) := sorry
-
-/-- The source-text kernel formulation of Lemma 21.17.16, exposed as a view of the canonical
-cycles statement. -/
-theorem isFlat_kernel_dFrom
-    {K : CochainComplex (ringedSiteModuleCategory J O) ℤ}
-    (hK : K.IsKFlat) (hAcyclic : K.Acyclic)
-    (hFlat : HomologicalComplex.IsTermwiseFlat K) (n : ℤ) :
-    IsFlat O (kernel (K.dFrom n)) := sorry
-
 end SheafOfModules.RingedSite.CochainComplex.IsKFlat

@@ -32,11 +32,4 @@ def FlatAlong
     (f : R →+* A) (M : Type w) [AddCommMonoid M] [Module A M] : Prop :=
   @Module.Flat R M _ _ (Module.compHom M f)
 
-/-- Unfolding lemma for flatness after restriction of scalars. -/
-@[simp, stacks 00HD "flatness along a ring homomorphism"]
-theorem flatAlong_iff
-    {R : Type u} {A : Type v} [CommSemiring R] [CommSemiring A]
-    (f : R →+* A) (M : Type w) [AddCommMonoid M] [Module A M] :
-    FlatAlong f M ↔ @Module.Flat R M _ _ (Module.compHom M f) := sorry
-
 end Module

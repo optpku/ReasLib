@@ -27,12 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.Groupoids.Hom.FormallySmoothOnObjects
 
-/-- A morphism of categories fibred in groupoids over `(Sch/S)_fppf` that is
-representable by algebraic spaces is formally smooth on objects if and only if
-every scheme-slice representing morphism of algebraic spaces is formally smooth. -/
-theorem iff_has {S : Scheme.{u}} {X Y : GroupoidsOver S} {p : X ⟶ Y}
-    (hp : relativelyRepresentableByAlgebraicSpaces p) :
-    FormallySmoothOnObjects p ↔ has (@AlgebraicSpace.FormallySmooth S) p :=
-  sorry
-
 end AlgebraicGeometry.Groupoids.Hom.FormallySmoothOnObjects

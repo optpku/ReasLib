@@ -19,7 +19,4 @@ variable (X : Scheme.{u}) [IsLocallyNoetherian X]
 
 /- Lemma 28.12.3: a locally Noetherian scheme `X` is Cohen-Macaulay if and only if it satisfies
 Serre's condition `(S_k)` for every natural number `k`. -/
-@[stacks 0342] #check
-  (AlgebraicGeometry.Scheme.cohenMacaulay_iff_forall_satisfiesSerreConditionS X :
-    AlgebraicGeometry.Scheme.CohenMacaulay X ↔
-      ∀ k : ℕ, AlgebraicGeometry.Scheme.satisfiesSerreConditionS X k)
+

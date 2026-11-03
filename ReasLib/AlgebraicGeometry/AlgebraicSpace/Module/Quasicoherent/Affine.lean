@@ -23,11 +23,5 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- On an affine algebraic space, the coherator is naturally isomorphic to global sections
-followed by the associated quasi-coherent module functor. -/
-theorem QCoh.affineCoherator_isomorphic {S : Scheme.{u}} {X : AlgebraicSpace S} [IsAffine X] :
-    IsIsomorphic (QCoh.coherator X) (moduleGlobalSectionsFunctor X ⋙ QCoh.tensorOX X) :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace
 

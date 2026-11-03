@@ -18,9 +18,4 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.Scheme.isNormal
 
-/-- Normality of schemes is local for the étale precoverage. -/
-instance isLocalEtale :
-    ObjectProperty.IsLocal
-      (Scheme.isNormal : ObjectProperty Scheme.{u}) Scheme.etalePrecoverage := sorry
-
 end AlgebraicGeometry.Scheme.isNormal

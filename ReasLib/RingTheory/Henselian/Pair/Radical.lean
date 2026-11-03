@@ -33,13 +33,4 @@ namespace RingPairCat
 variable {A : Type u} [CommRing A]
 variable [henselianPairInclusion.IsRightAdjoint]
 
-/-- Lemma 15.12.6: ideals with the same zero locus have uniquely equivalent chosen
-Henselization rings, compatibly with the maps from `A`. -/
-@[stacks 0F0L "Lemma 15.12.6"]
-theorem henselizationRing_existsUnique_algEquiv_of_zeroLocus_eq
-    (I J : Ideal A) (hV : V((I : Set A)) = V((J : Set A))) :
-    ∃! e : henselizationRing (pairOfIdeal I) ≃ₐ[A] henselizationRing (pairOfIdeal J),
-      e.toRingHom.comp (toHenselization (pairOfIdeal I)) =
-        toHenselization (pairOfIdeal J) := sorry
-
 end RingPairCat

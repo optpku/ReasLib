@@ -28,17 +28,4 @@ noncomputable abbrev restrictScalars_prodComm :
 noncomputable def restrictScalars_prodComm_additive :
     restrictScalars_prodComm.{u}.Additive := inferInstance
 
-/-- The factor-swapping restriction-of-scalars functor is not linear. -/
-theorem not_linear_restrictScalars_prodComm :
-    ¬ restrictScalars_prodComm.{u}.Linear (ℤ × ℤ) := sorry
-
-/-- The countable product-power comparison is not invertible over a nontrivial ring. -/
-theorem not_isIso_tensorRightComparison_piConst {R : Type u} [CommRing R] [Nontrivial R] :
-    ¬ IsIso (tensorRightComparison (piConst R (ULift.{u} ℕ))) := sorry
-
-/-- The countable product-power functor is not tensoring by any module. -/
-theorem piConst_not_iso_tensorRight {R : Type u} [CommRing R] [Nontrivial R]
-    (N : ModuleCat.{u} R) :
-    ¬ Nonempty (piConst R (ULift.{u} ℕ) ≅ tensorRight N) := sorry
-
 end ModuleCat

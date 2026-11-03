@@ -33,28 +33,7 @@ variable {C : Type u₁} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{v₂} D]
 variable (J : GrothendieckTopology C) (u : C ⥤ D) (V : D)
 
-/-- The Grothendieck topology on `CostructuredArrow u V` whose covering sieves are
-those whose pushforward along the projection to `C` is a `J`-cover. -/
-def cocontinuousOverTopology : GrothendieckTopology (CostructuredArrow u V) where
-  sieves X S := Sieve.functorPushforward (CostructuredArrow.proj u V) S ∈ J X.left
-  top_mem' := sorry
-  pullback_stable' := sorry
-  transitive' := sorry
-
 namespace cocontinuousOverTopology
-
-/-- The projection preserves covering sieves. -/
-theorem coverPreserving :
-    CoverPreserving (cocontinuousOverTopology J u V) J (CostructuredArrow.proj u V) := sorry
-
-/-- The projection preserves compatible families. -/
-theorem compatiblePreserving :
-    CompatiblePreserving J (CostructuredArrow.proj u V) := sorry
-
-/-- The projection is continuous. -/
-instance isContinuous :
-    Functor.IsContinuous (CostructuredArrow.proj u V)
-      (cocontinuousOverTopology J u V) J := sorry
 
 end cocontinuousOverTopology
 

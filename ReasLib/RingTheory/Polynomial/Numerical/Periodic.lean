@@ -37,14 +37,3 @@ def EventuallyQuasiPolynomial (f : ℤ → A) : Prop :=
     IsNumericalPolynomial g ∧
       (fun q : ℤ => f (((a : ℕ) : ℤ) + (((n : ℕ) : ℤ) * q))) =ᶠ[atTop] g
 
-/-- A numerical polynomial is eventually quasi-polynomial with period `1`. -/
-theorem IsNumericalPolynomial.eventuallyQuasiPolynomial {f : ℤ → A}
-    (hf : IsNumericalPolynomial f) : EventuallyQuasiPolynomial f := sorry
-
-/-- Residue-class numerical polynomials assemble into an eventually quasi-polynomial. -/
-theorem EventuallyQuasiPolynomial.ofResidueSlices
-    {f : ℤ → A} {n : ℕ+}
-    (h : ∀ a : Fin (n : ℕ), ∃ g : ℤ → A,
-      IsNumericalPolynomial g ∧
-        (fun q : ℤ => f (((a : ℕ) : ℤ) + (((n : ℕ) : ℤ) * q))) =ᶠ[atTop] g) :
-    EventuallyQuasiPolynomial f := sorry

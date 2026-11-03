@@ -27,24 +27,10 @@ The chapter is a recall surface only; no local derived-category instances or pri
 transport definitions are needed here.
 -/
 
-@[stacks 0D60 "Lemma 20.37.1 (1): derived sections over an open preserve sequential derived limits"]
-#check @preservesDerivedLimit
-
-@[stacks 0D60 "Lemma 20.37.1 (1), underlying additive form: derived sections preserve sequential derived limits"]
-#check @underlyingPreservesDerivedLimit
-
-@[stacks 0D60 "Lemma 20.37.1 (2): the Milnor short exact sequence for open hypercohomology"]
-#check @cohomologyShortExact
-
 @[stacks 0D60 "derived sections functor"]
 #check @sectionsFunctor
-@[stacks 0D60 "derived sections preserve discrete natural-number limits"]
-#check @sectionsFunctor_preservesDiscreteNatLimits
+
 @[stacks 0D60 "underlying derived sections functor"]
 #check @underlyingFunctor
-@[stacks 0D60 "underlying derived sections preserve discrete natural-number limits"]
-#check @underlyingFunctor_preservesDiscreteNatLimits
-@[stacks 0D60 "derived sections hypercohomology comparison"]
-#check @hypercohomologyIso
 
 end

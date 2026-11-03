@@ -30,13 +30,6 @@ variable {R : Type u} [CommRing R]
 
 namespace Presentation
 
-/-- A bounded-above freely presented cochain differential graded algebra is K-flat. -/
-@[stacks 06YQ "free-presentation specialization"]
-theorem isKFlat_of_boundedAbove
-    {A : CochainDGAlgebra R} (P : Presentation A)
-    (hbounded : CochainComplex.minus (ModuleCat R) A.toCochainComplex) :
-    A.IsKFlat := sorry
-
 end Presentation
 
 end CochainDGAlgebra.Free

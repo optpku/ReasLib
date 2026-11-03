@@ -22,10 +22,3 @@ open CategoryTheory AlgebraicGeometry
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicStack.Open :
-  {S : Scheme.{u}} → {X Y : GroupoidsOver S} →
-    [AlgebraicStack X] → [AlgebraicStack Y] → (X ⟶ Y) → Prop)
-
-#check (AlgebraicGeometry.AlgebraicStack.UniversallyOpen :
-  {S : Scheme.{u}} → {X Y : GroupoidsOver S} →
-    [AlgebraicStack X] → [AlgebraicStack Y] → (X ⟶ Y) → Prop)

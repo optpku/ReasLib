@@ -27,16 +27,4 @@ universe u
 
 namespace AlgebraicGeometry.Groupoids.Hom
 
-/-- Over a locally Noetherian base, an object of a category fibred in groupoids
-satisfying the Rim-Schlessinger condition, over a locally finite type scheme and
-versal at every finite type point, induces a 2-Yoneda morphism smooth on
-predeformations. -/
-theorem IsSmoothOnPredeformations.of_isVersalAt_finiteTypePoints
-    {S : Scheme.{u}} [IsLocallyNoetherian S] {X : GroupoidsOver S}
-    [HasRimSchlessinger X] {U : Scheme.{u}} (hU : U ⟶ S)
-    [LocallyOfFiniteType hU] (x : X.total) (hx : X.p.obj x = Over.mk hU)
-    (h_versal : ∀ u : U, IsFiniteTypePoint u → IsVersalAt hU x hx u) :
-    IsSmoothOnPredeformations (yonedaOfObject hU x hx) :=
-  sorry
-
 end AlgebraicGeometry.Groupoids.Hom

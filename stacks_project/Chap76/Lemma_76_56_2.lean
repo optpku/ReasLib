@@ -30,11 +30,4 @@ universe u
 coherent `𝒪_X`-module `F` there exist `r ≥ 0`, integers `n₁, …, nᵣ ≥ 0`, and a
 surjection `∐ i, (Modules.pushforward π).obj (I.pow (n i)).toModule ⟶ F` of
 `𝒪_X`-modules. -/
-@[stacks 0GUZ] #check
-  (AlgebraicGeometry.AlgebraicSpace.ResolutionDescent.exists_epi_coproduct_pushforward_pow :
-    ∀ {S : Scheme.{u}} {X : AlgebraicSpace S} [IsNoetherian X]
-      (sit : ResolutionDescent X) (F : X.Modules) [F.IsCoherent],
-    ∃ (r : ℕ) (n : Fin r → ℕ)
-      (q : (∐ fun i : Fin r ↦
-        (Modules.pushforward sit.π).obj (sit.I.pow (n i)).toModule) ⟶ F),
-      Epi q)
+

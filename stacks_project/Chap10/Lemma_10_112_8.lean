@@ -25,5 +25,4 @@ second is the flat-local regularity owner. -/
 
 @[stacks 031E "closed-fiber quotient criterion"]
 #check @Ideal.Fiber.isRegularLocalRing_of_quotient
-@[stacks 031E]
-#check @IsRegularLocalRing.of_flat_localHom_of_regular_closedFiber
+

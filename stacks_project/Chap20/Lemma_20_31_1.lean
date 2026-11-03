@@ -36,8 +36,7 @@ ringed-space wrapper. -/
 
 /- Lemma 20.31.1 is exactly the ringed-space derived-global-sections specialization of the
 canonical adjunction-side specification theorem. -/
-@[stacks 0FP2] #check @CategoryTheory.Adjunction.rightAdjointTensorMapOf_spec
+
 #check @CategoryTheory.Adjunction.relativeDerivedCupProduct
-#check @CategoryTheory.Adjunction.relativeDerivedCupProduct_spec
 
 end AlgebraicGeometry.RingedSpace

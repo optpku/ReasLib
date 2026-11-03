@@ -17,12 +17,4 @@ universe u
 
 /- Lemma 28.23.3: every quasi-coherent module on a scheme is the directed colimit of its
 quasi-coherent `κ`-generated submodules for a cardinal `κ` depending only on the scheme. -/
-@[stacks 077N] #check
-  (AlgebraicGeometry.Scheme.Modules.exists_cardinal_kappaGeneratedQuasiCoherentSubobjects_isDirectedColimit :
-    ∀ X : Scheme.{u}, ∃ κ : Cardinal.{u}, ∀ ℱ : X.Modules,
-      ℱ.IsQuasicoherent →
-        DirectedOn (· ≤ ·)
-            (AlgebraicGeometry.Scheme.Modules.kappaGeneratedQuasiCoherentSubobjects κ ℱ) ∧
-          IsLUB
-            (AlgebraicGeometry.Scheme.Modules.kappaGeneratedQuasiCoherentSubobjects κ ℱ)
-            (⊤ : Subobject ℱ))
+

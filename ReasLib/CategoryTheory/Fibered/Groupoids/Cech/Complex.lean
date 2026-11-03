@@ -52,44 +52,8 @@ theorem globalSections_carrier {D : Type uD} [Category.{vD} D]
     globalSections G = AddCommGrpCat.of (G ⋙ forget AddCommGrpCat.{wA}).sections :=
   rfl
 
-/-- Pullback of global sections along a functor of total categories. -/
-def globalSectionsMap {D E : Type uD} [Category.{vD} D] [Category.{vD} E]
-    (u : D ⥤ E) (G : Eᵒᵖ ⥤ AddCommGrpCat.{wA}) :
-    globalSections G ⟶ globalSections (u.op ⋙ G) := by
-  refine AddCommGrpCat.ofHom
-    { toFun := fun s ↦ u.op.sectionsPrecomp (P := G ⋙ forget AddCommGrpCat.{wA}) s
-      map_zero' := ?_
-      map_add' := ?_ }
-  all_goals sorry
-
 /-- The `n`-th Čech term is global sections of `f_n⁻¹ F` on `U_n`. -/
 def term (f : U ⟶ X) (F : X.totalᵒᵖ ⥤ AddCommGrpCat.{wA}) (n : SimplexCategory) :=
   globalSections ((apexFunctor f n).op ⋙ F)
-
-/-- The cosimplicial abelian group `n ↦ Γ(U_n, f_n⁻¹ F)`. -/
-def cosimplicial (f : U ⟶ X) (F : X.totalᵒᵖ ⥤ AddCommGrpCat.{wA}) :
-    CosimplicialObject AddCommGrpCat := by
-  refine {
-    obj n := term f F n
-    map {m n} φ := globalSectionsMap (reindex φ) ((apexFunctor f m).op ⋙ F)
-    map_id := ?_
-    map_comp := ?_
-  }
-  all_goals sorry
-
-/-- The Čech complex `Cech^•(U ⟶ X, F)` associated to a 1-morphism of categories
-fibred in groupoids and an abelian presheaf on `X`. -/
-def complex (f : U ⟶ X) (F : X.totalᵒᵖ ⥤ AddCommGrpCat.{wA}) :
-    CochainComplex AddCommGrpCat ℕ :=
-  (alternatingCofaceMapComplex _).obj (cosimplicial f F)
-
-/-- Degree `n` of the Čech complex is `Γ(U_n, f_n⁻¹ F)`. -/
-theorem complex_X (f : U ⟶ X) (F : X.totalᵒᵖ ⥤ AddCommGrpCat.{wA}) (n : ℕ) :
-    (complex f F).X n = globalSections ((apexFunctor f ⦋n⦌).op ⋙ F) := sorry
-
-/-- The Čech differential is the alternating sum of coface maps. -/
-theorem complex_d (f : U ⟶ X) (F : X.totalᵒᵖ ⥤ AddCommGrpCat.{wA}) (n : ℕ) :
-    (complex f F).d n (n + 1) =
-      ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • (cosimplicial f F).δ i := sorry
 
 end CategoryTheory.FiberedCategoryOver.Groupoids.Cech

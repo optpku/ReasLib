@@ -55,25 +55,4 @@ noncomputable abbrev projectionFormulaMap
       (lowerShriek R U).obj G ⊗ F :=
   (lowerShriekRestrictionAdj R U).projectionFormulaMap G F
 
-/-- Extension from a slice site satisfies the projection formula. -/
-@[stacks 0E8I]
-noncomputable instance lowerShriekProjectionFormula :
-    (lowerShriekRestrictionAdj R U).ProjectionFormulaMap := sorry
-
-/-- The localization projection formula in the source orientation
-`jₗ! G ⊗ F ≅ jₗ! (G ⊗ j⁻¹ F)`. -/
-@[stacks 0E8I "isomorphism"]
-noncomputable abbrev projectionFormulaIso
-    (G : SheafOfModules.{z} (R.over U)) (F : SheafOfModules.{z} R) :
-    (lowerShriek R U).obj G ⊗ F ≅
-      (lowerShriek R U).obj (G ⊗ (restriction R U).obj F) :=
-  (lowerShriekRestrictionAdj R U).projectionFormulaMapIso G F
-
-/-- The unit specialization of the localization projection formula,
-`jₗ! (j⁻¹ F) ≅ jₗ! (𝟙_) ⊗ F`. -/
-noncomputable abbrev unitProjectionFormulaIso (F : SheafOfModules.{z} R) :
-    (lowerShriek R U).obj ((restriction R U).obj F) ≅
-      (lowerShriek R U).obj (𝟙_ _) ⊗ F :=
-  (lowerShriekRestrictionAdj R U).unitProjectionFormulaMapIso F
-
 end SheafOfModules.Localization

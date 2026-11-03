@@ -33,31 +33,6 @@ variable {Y Z T : Scheme.{u}} (X : Over Y) (g : Y ⟶ Z) (h : Z ⟶ T)
   [CompactSpace Z] [QuasiSeparatedSpace Z]
   [CompactSpace T] [QuasiSeparatedSpace T] (A : AssocDiagram X g h)
 
-/-- The actual composition comparison for rectangle A. -/
-def gammaA :=
-  comp.{u, v, v, v, v, v, v} X g (AssocDiagram.compFG X g h A)
-
-/-- The actual composition comparison for rectangle C. -/
-def gammaC :=
-  @comp.{u, v, v, v, v, v, v} Z T (Over.mk g) h
-    (inferInstanceAs (IsSeparated g)) (inferInstanceAs (Scheme.Hom.FiniteType g))
-    inferInstance inferInstance
-    (inferInstanceAs (CompactSpace Y)) (inferInstanceAs (QuasiSeparatedSpace Y))
-    inferInstance inferInstance inferInstance inferInstance (AssocDiagram.compHG X g h A)
-
-/-- The A+B comparison retains its right-associated compactification codomain. -/
-def gammaAB :=
-  comp.{u, v, v, v, v, v, v} X (g ≫ h) (AssocDiagram.compF X g h A)
-
-/-- The B+C comparison retains its left-associated compactification codomain. -/
-def gammaBC :=
-  @comp.{u, v, v, v, v, v, v} Z T (Over.mk (X.hom ≫ g)) h
-    (inferInstanceAs (IsSeparated (X.hom ≫ g)))
-    (inferInstanceAs (Scheme.Hom.FiniteType (X.hom ≫ g)))
-    inferInstance inferInstance
-    (inferInstanceAs (CompactSpace X.left)) (inferInstanceAs (QuasiSeparatedSpace X.left))
-    inferInstance inferInstance inferInstance inferInstance (AssocDiagram.compH X g h A)
-
 end AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.Associativity
 end
 
@@ -78,26 +53,6 @@ variable {Y Z T : Scheme.{u}} (X : Over Y) (g : Y ⟶ Z) (h : Z ⟶ T)
   [CompactSpace Z] [QuasiSeparatedSpace Z]
   [CompactSpace T] [QuasiSeparatedSpace T] (A : AssocDiagram X g h)
   (Λ : Type u) [Ring Λ]
-
-/-- The canonical compactification transition along the first pasting isomorphism. -/
-def firstTransition :=
-  @isoOfHom.{u, v, v, v, v} Y X Λ inferInstance _ _
-    (AssocDiagram.firstCompactificationIso X g h A).inv
-
-/-- The canonical compactification transition along the middle pasting isomorphism. -/
-def midTransition :=
-  @isoOfHom.{u, v, v, v, v} Z (Over.mk (X.hom ≫ g)) Λ inferInstance _ _
-    (AssocDiagram.ofCompositeFG_iso_ofInteriorH X g h A).inv
-
-/-- The canonical compactification transition along the base compactification isomorphism. -/
-def baseTransition :=
-  @isoOfHom.{u, v, v, v, v} T (Over.mk (g ≫ h)) Λ inferInstance _ _
-    (AssocDiagram.baseCompactificationIso X g h A).inv
-
-/-- The canonical compactification transition from the B+C endpoint to the A+B endpoint. -/
-def endpointTransition :=
-  @isoOfHom.{u, v, v, v, v} T (Over.mk ((X.hom ≫ g) ≫ h)) Λ inferInstance _ _
-    (endpointIso X g h A).inv
 
 end AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.CanonicalAssociativity
 end
@@ -232,69 +187,11 @@ private def finishSquare (xs : Array Expr) (values : Array Expr) : MetaM Unit :=
       "The upper and right composition route through the canonical comparisons and compactification transitions." else
       "The left and lower composition route through the canonical comparisons and compactification transitions.")
 
-run_cmd liftTermElabM do
-  let geometry ← getConstInfo
-    `AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.CanonicalAssociativity.endpointIso
-  forallTelescope geometry.type fun geometricArgs _ => withCoefficients fun coefficientArgs => do
-    let mut fixed := []
-    for x in geometricArgs do fixed := ((← x.fvarId!.getDecl).userName, x) :: fixed
-    let names := (#[`gammaA, `gammaC, `gammaAB, `gammaBC].map
-      (`AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek.Associativity ++ ·)) ++
-      (#[`firstTransition, `midTransition, `baseTransition, `endpointTransition].map assocName)
-    let rec next (remaining : List Name) (pool values : Array Expr) : MetaM Unit := do
-      match remaining with
-      | [] => finishSquare pool values
-      | name :: rest =>
-        let info ← getConstInfo name
-        let levels := info.levelParams.map fun p => if p == `u then Level.param `u else Level.param `v
-        let rec bind (fuel : Nat) (type value : Expr) (pool : Array Expr) : MetaM Unit := do
-          let fuel + 1 := fuel | throwError "Bounded shared telescope exhausted"
-          match type with
-          | .forallE n domain body bi =>
-            let proofOnly ← isProp domain
-            let mut chosen := fixed.lookup n
-            if chosen.isNone then
-              for x in pool do
-                let d ← x.fvarId!.getDecl
-                if (bi.isInstImplicit && d.binderInfo.isInstImplicit &&
-                    d.type.getAppFn.constName? == domain.getAppFn.constName?) ||
-                    (n == `Λ && d.userName == n) then
-                  -- Equal proof-only requirements may be repeated: proof
-                  -- irrelevance already identifies their evidence. Deeply
-                  -- reducing whole functors to deduplicate these proofs was
-                  -- the measured bottleneck. Data-bearing instances still
-                  -- share the exact same value under definitional equality.
-                  let same ← if d.type == domain then pure true else
-                    if proofOnly then pure false else isDefEq d.type domain
-                  if same then
-                    chosen := some x
-                    break
-            if let some x := chosen then
-              unless ← isDefEq (← inferType x) domain do throwError "Shared binder mismatch {n}"
-              bind fuel (body.instantiate1 x) (mkApp value x) pool
-            else
-              -- Temporary elaborator context: an instance binder must be registered
-              -- while its dependent functor and localization expressions are constructed.
-              -- The exported declaration retains it as an explicit telescope parameter.
-              withLocalDecl n bi domain fun x =>
-                withNewLocalInstances #[x] 0 <|
-                  bind fuel (body.instantiate1 x) (mkApp value x) (pool.push x)
-          | _ =>
-            next rest pool (values.push value)
-        bind 256 (info.type.instantiateLevelParams info.levelParams levels)
-          (mkConst name levels) pool
-    next names.toList (geometricArgs ++ coefficientArgs) #[]
-
 /-! The four-arrow square with canonical transitions between compactifications. -/
 
 @[expose] public section
 universe u v
 namespace AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek
-
-/-- The two canonical composition routes agree as families of natural transformations. -/
-theorem comp_assoc_function :
-    @CanonicalAssociativity.leftPath.{u, v} =
-      @CanonicalAssociativity.rightPath.{u, v} := sorry
 
 end AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek
 
@@ -315,54 +212,3 @@ private def explicitTelescope (type : Expr)
     | _ => return ← withLCtx context (← getLocalInstances) (k xs (rest.instantiateRev xs))
   throwError "POINTWISE_TELESCOPE_BOUND"
 
-run_cmd liftTermElabM do
-  let owner := `AlgebraicGeometry.Scheme.Etale.etaleDerivedLowerShriek
-  let info ← getConstInfo (owner ++ `comp_assoc_function)
-  let h := mkConst info.name (info.levelParams.map Level.param)
-  let eqArgs := info.type.getAppArgs
-  unless info.type.isAppOf ``Eq && eqArgs.size == 3 do throwError "NOT_ROUTE_EQUALITY"
-  let routeType := eqArgs[0]!
-  let left := eqArgs[1]!
-  let right := eqArgs[2]!
-  let level := info.type.getAppFn.constLevels!.head!
-  explicitTelescope routeType fun xs resultType => do
-    let leftValue := mkAppN left xs
-    let rightValue := mkAppN right xs
-    let target ← mkEq leftValue rightValue
-    let resultLevel := target.getAppFn.constLevels!.head!
-    let evaluator ← withLocalDeclD `route routeType fun route =>
-      mkLambdaFVars #[route] (mkAppN route xs)
-    let proof := mkApp6 (mkConst ``congrArg [level, resultLevel])
-      routeType resultType left right evaluator h
-    let type ← mkForallFVars xs target
-    let value ← mkLambdaFVars xs proof
-    unless !type.hasMVar && !value.hasMVar && !type.hasFVar && !value.hasFVar do
-      throwError "UNRESOLVED_POINTWISE_EXPORT"
-    addDecl <| .thmDecl {
-      name := owner ++ `comp_assoc
-      levelParams := info.levelParams
-      type := type
-      value := value }
-    addDocStringCore (owner ++ `comp_assoc)
-      "The canonical lower-shriek composition square commutes for each compatible compactification tower and coefficient ring."
-    let leftApp ← mkAppM ``CategoryTheory.NatTrans.app #[leftValue]
-    let .forallE _ objectType _ _ ← inferType leftApp | throwError "NOT_COMPONENT_FUNCTION"
-    withLocalDeclD `K objectType fun object => do
-      let componentLeft := mkApp leftApp object
-      let componentRight ← mkAppM ``CategoryTheory.NatTrans.app #[rightValue, object]
-      let componentGoal ← mkEq componentLeft componentRight
-      let componentLevel := componentGoal.getAppFn.constLevels!.head!
-      let componentType ← inferType componentLeft
-      let componentEvaluator ← withLocalDeclD `map resultType fun map => do
-        mkLambdaFVars #[map] (← mkAppM ``CategoryTheory.NatTrans.app #[map, object])
-      let componentProof := mkApp6 (mkConst ``congrArg [resultLevel, componentLevel])
-        resultType componentType leftValue rightValue componentEvaluator proof
-      let type ← mkForallFVars (xs.push object) componentGoal
-      let value ← mkLambdaFVars (xs.push object) componentProof
-      addDecl <| .thmDecl {
-        name := owner ++ `comp_assoc_app
-        levelParams := info.levelParams
-        type := type
-        value := value }
-      addDocStringCore (owner ++ `comp_assoc_app)
-        "The components of the canonical lower-shriek composition square agree at every derived object."

@@ -31,18 +31,7 @@ abbrev app (S : CategoryTheory.ShortComplex (SequentialInverseSystem C)) (i : �
     CategoryTheory.ShortComplex C :=
   CategoryTheory.ShortComplex.FunctorCategory.app S (op i)
 
-/-- Exactness of a sequential inverse-system short complex is detected at every stage. -/
-@[stacks 02MZ]
-theorem exact_iff_exact_app
-    (S : CategoryTheory.ShortComplex (SequentialInverseSystem C)) :
-    S.Exact ↔ ∀ i : ℕ, (app S i).Exact := sorry
-
 namespace ShortExact
-
-/-- Evaluation preserves short exactness for sequential inverse systems. -/
-theorem app {S : CategoryTheory.ShortComplex (SequentialInverseSystem C)} {i : ℕ}
-    (hS : S.ShortExact) :
-    (SequentialInverseSystem.ShortComplex.app S i).ShortExact := sorry
 
 end ShortExact
 

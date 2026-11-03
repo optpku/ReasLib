@@ -51,41 +51,7 @@ namespace ThreeByThree
 
 variable {S : Extension A B} {T : Extension B D}
 
-/-- Commutativity of the right square underlying a three-by-three diagram. -/
-@[simp]
-theorem right_comm (X : ThreeByThree S T) :
-    S.g ≫ T.f = X.middleColumnMap ≫ X.middleRow.g := sorry
-
-/-- The top row of a three-by-three diagram is categorically isomorphic to the pullback of its
-middle row. -/
-theorem pullback_isIsomorphic (X : ThreeByThree S T) :
-    IsIsomorphic (Extension.pullback T.f X.middleRow) S := sorry
-
-/-- A pullback presentation of the top row produces a three-by-three diagram. -/
-theorem nonempty_of_isIsomorphic (U : Extension A T.E)
-    (h : IsIsomorphic (Extension.pullback T.f U) S) :
-    Nonempty (ThreeByThree S T) := sorry
-
-/-- Three-by-three diagrams are equivalently pullback presentations of their top row. -/
-theorem nonempty_iff_exists_isIsomorphic :
-    Nonempty (ThreeByThree S T) ↔
-      ∃ U : Extension A T.E, IsIsomorphic (Extension.pullback T.f U) S := sorry
-
-/-- Three-by-three diagrams are equivalently lifts of the top extension class along `T.f`. -/
-theorem nonempty_iff_exists_pullback :
-    Nonempty (ThreeByThree S T) ↔
-      ∃ U : Extension A T.E,
-        ExtensionClass.pullback T.f (⟦U⟧ : ExtensionClass A T.E) =
-          (⟦S⟧ : ExtensionClass A B) := sorry
-
 variable [HasExt.{w} C]
-
-/-- The Yoneda product of two composable extension classes vanishes exactly when the extensions
-fit into a three-by-three diagram. -/
-@[stacks 0GSM]
-theorem comp_eq_zero_iff_nonempty :
-    T.extClass.comp S.extClass rfl = 0 ↔
-      Nonempty (ThreeByThree S T) := sorry
 
 end ThreeByThree
 

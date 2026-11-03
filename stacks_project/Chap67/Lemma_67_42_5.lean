@@ -26,17 +26,4 @@ universe u
 /- Lemma 67.42.5: The restricted valuative criterion along a quasi-compact
 morphism with dense image implies universal closedness, and also separatedness
 when the given morphism is quasi-separated. -/
-@[stacks 089G] #check
-  (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.Along.universallyClosed :
-    ∀ {S : Scheme.{u}} {U X Y : AlgebraicSpace S}
-      (f : X ⟶ Y) (h : U ⟶ X),
-      [QuasiCompact f] → [QuasiCompact h] → [Dominant h] →
-      ValuativeCriterion.Along.Uniqueness h f → ValuativeCriterion.Along.Existence h f →
-      UniversallyClosed f)
 
-#check (AlgebraicGeometry.AlgebraicSpace.ValuativeCriterion.Along.separated :
-  ∀ {S : Scheme.{u}} {U X Y : AlgebraicSpace S}
-    (f : X ⟶ Y) (h : U ⟶ X),
-    [QuasiCompact f] → [QuasiCompact h] → [Dominant h] → [QuasiSeparated f] →
-    ValuativeCriterion.Along.Uniqueness h f → ValuativeCriterion.Along.Existence h f →
-    Separated f)

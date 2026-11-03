@@ -26,14 +26,4 @@ variable (gradedObject : AlgebraicGeometry.SchemeOverField k → ℤ → GradedC
 
 namespace ChowMotive
 
-/-- The tensor unit of the category of Chow motives is the identity formal image of the
-ambient graded-correspondence unit, hence of the degree-zero motive of the spectrum of `k`
-whenever that unit is identified with `gradedObject (SchemeOverField.point k) 0`. -/
-theorem tensorUnit_eq
-    (h_unit : 𝟙_ (GradedCorrespondence k) =
-      gradedObject (AlgebraicGeometry.SchemeOverField.point k) 0) :
-    𝟙_ (ChowMotive k GradedCorrespondence) =
-      (gradedObject (AlgebraicGeometry.SchemeOverField.point k) 0 :
-        Karoubi (GradedCorrespondence k)) := sorry
-
 end ChowMotive

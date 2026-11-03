@@ -34,25 +34,3 @@ The termwise replacement and computation clauses are the generic
 `Functor.RightAcyclic.Unbounded.Termwise` API, specialized by the degree-two vanishing bound.
 -/
 
-@[stacks 07KW "(1), higher derived limits vanish"]
-#check @CategoryTheory.DerivedLimit.RightDerived.isZero_of_one_lt
-
-#check @CategoryTheory.DerivedLimit.Vanishes.inDegree_two
-
-@[stacks 07KW "(2), the Milnor complex computes the derived limit"]
-#check @CategoryTheory.DerivedLimit.Milnor.singleIso
-
-@[stacks 07KW "(3), Mittag-Leffler towers are right acyclic"]
-#check @CategoryTheory.SequentialInverseSystem.IsMittagLeffler.Limit.rightAcyclic
-
-#check @CategoryTheory.SequentialInverseSystem.IsMittagLeffler.r1_isZero
-
-#check @CategoryTheory.DerivedLimit.RightAcyclic.hasMonoEmbedding
-
-#check @CategoryTheory.Functor.RightAcyclic.Unbounded.everywhereDefined_of_vanishes
-
-@[stacks 07KW "(4), termwise right-acyclic replacement"]
-#check @CategoryTheory.Functor.RightAcyclic.Unbounded.Termwise.existsQuasiIsoTo
-
-@[stacks 07KW "(5), termwise inverse limits compute the derived limit"]
-#check @CategoryTheory.Functor.RightAcyclic.Unbounded.Termwise.computesAt

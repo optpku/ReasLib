@@ -34,23 +34,6 @@ class ValuativeCriterion.CompleteDVR.Uniqueness {S : Scheme.{u}} {X Y : Algebrai
 
 namespace ValuativeCriterion.CompleteDVR.Uniqueness
 
-/-- The identity morphism of an algebraic space satisfies complete DVR uniqueness. -/
-instance id {S : Scheme.{u}} {X : AlgebraicSpace S} : Uniqueness (𝟙 X) := sorry
-
-/-- Uniqueness for all discrete valuation rings implies uniqueness for complete
-discrete valuation rings. -/
-instance of_dvrUniqueness {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [ValuativeCriterion.DVR.Uniqueness f] : Uniqueness f := sorry
-
-/-- A morphism satisfies complete DVR uniqueness if and only if every complete
-DVR valuative square has at most one lift. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    Uniqueness f ↔
-      ∀ sq : ValuativeCommSq f,
-        IsDiscreteValuationRing sq.R → IsCompleteLocalRing sq.R →
-          Subsingleton sq.commSq.LiftStruct :=
-  sorry
-
 end ValuativeCriterion.CompleteDVR.Uniqueness
 
 /-- A morphism of algebraic spaces satisfies the existence part of the complete
@@ -70,21 +53,6 @@ class ValuativeCriterion.CompleteDVR.Existence {S : Scheme.{u}} {X Y : Algebraic
 
 namespace ValuativeCriterion.CompleteDVR.Existence
 
-/-- The identity morphism of an algebraic space satisfies complete DVR existence. -/
-instance id {S : Scheme.{u}} {X : AlgebraicSpace S} : Existence (𝟙 X) := sorry
-
-/-- A morphism satisfies complete DVR existence if and only if every complete
-DVR valuative square admits a complete DVR extension with a unique lift
-`Spec(A') ⟶ X`. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    Existence f ↔
-      ∀ sq : ValuativeCommSq f,
-        IsDiscreteValuationRing sq.R → IsCompleteLocalRing sq.R →
-          ∃ e : sq.Extension,
-            IsDiscreteValuationRing e.R' ∧ IsCompleteLocalRing e.R' ∧
-              Subsingleton e.outerCommSq.LiftStruct :=
-  sorry
-
 end ValuativeCriterion.CompleteDVR.Existence
 
 /-- A morphism of algebraic spaces satisfies the complete DVR valuative criterion
@@ -96,36 +64,13 @@ class ValuativeCriterion.CompleteDVR {S : Scheme.{u}} {X Y : AlgebraicSpace S}
 
 namespace ValuativeCriterion.CompleteDVR
 
-/-- The identity morphism of an algebraic space satisfies the complete DVR
-valuative criterion. -/
-instance id {S : Scheme.{u}} {X : AlgebraicSpace S} :
-    ValuativeCriterion.CompleteDVR (𝟙 X) :=
-  sorry
-
-/-- A morphism satisfies the complete DVR valuative criterion if and only if it
-satisfies both the uniqueness and existence parts. -/
-theorem iff {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    ValuativeCriterion.CompleteDVR f ↔ Uniqueness f ∧ Existence f :=
-  sorry
-
 end ValuativeCriterion.CompleteDVR
 
 namespace ValuativeCriterion.DVR.Uniqueness
 
-/-- Complete DVR uniqueness implies uniqueness for all discrete valuation rings. -/
-instance (priority := low) of_completeDVR {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [ValuativeCriterion.CompleteDVR.Uniqueness f] : Uniqueness f :=
-  sorry
-
 end ValuativeCriterion.DVR.Uniqueness
 
 namespace ValuativeCriterion.DVR.Existence
-
-/-- After a separated morphism, complete DVR existence implies existence of a
-lift on every DVR valuative square. -/
-instance (priority := low) of_completeDVR {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [Separated f] [ValuativeCriterion.CompleteDVR.Existence f] : Existence f :=
-  sorry
 
 end ValuativeCriterion.DVR.Existence
 

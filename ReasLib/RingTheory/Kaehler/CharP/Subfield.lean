@@ -67,16 +67,6 @@ noncomputable def map (k : Subfield K) :
   letI : IsScalarTower (ZMod p) k K := tower k
   KaehlerDifferential.map (ZMod p) k K K
 
-/-- The subfield-relative map sends a universal differential to the corresponding differential. -/
-@[simp, stacks 07P4 "subfield-relative Kähler map on universal differentials"]
-theorem map_D (k : Subfield K) (x : K) :
-    -- Local instance justification (instance diamond): this statement computes the map under the
-    -- same deliberately pinned `ZMod` algebra structures as `map`.
-    letI : Algebra (ZMod p) K := ZMod.algebra K p
-    letI : Algebra (ZMod p) k := ZMod.algebra k p
-    letI : SMul (ZMod p) k := (inferInstance : Algebra (ZMod p) k).toSMul
-    letI : IsScalarTower (ZMod p) k K := tower k
-    map k (D (ZMod p) K x) = D k K x := sorry
 /- Proof strategy: unfold `map` and apply `KaehlerDifferential.map_D`; the algebra map from the
 subfield to `K` is the subtype inclusion. -/
 

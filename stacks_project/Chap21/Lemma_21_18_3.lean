@@ -22,10 +22,4 @@ that stronger ambient formalization awaits a ringed-topos module category layer.
 /- Lemma 21.18.3 (0D6D), site-presented commutative form: for composable morphisms `f` and `g`,
 the canonical comparison from `Lg^* ⋙ Lf^*` in Lean's functor order to `L(f.comp g)^*` is an
 isomorphism. -/
-@[stacks 0D6D]
-#check @RingedSite.Hom.modulePullbackDerived.compComparison_isIso
 
-#check @RingedSite.Hom.modulePullbackDerived.compComparison
-#check @RingedSite.Hom.modulePullbackDerived.compComparison_counit
-#check @RingedSite.Hom.modulePullbackDerived.compComparison_counit_app
-#check @RingedSite.Hom.modulePullbackHomotopy.termwiseFlat

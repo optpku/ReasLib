@@ -19,30 +19,3 @@ open CategoryTheory
 
 universe u
 
-#check (AlgebraicGeometry.IsBlowup.singlePullbackComparison_isIso :
-  ∀ {X X' : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (b : X' ⟶ X)
-    [AlgebraicGeometry.IsBlowup b I]
-    [DerivedCategory.DerivedTensor.Right.Has
-      (C := AlgebraicGeometry.RingedSpace.Modules X.toRingedSpace)] (F : X.Modules) (_ : SheafOfModules.IsPerfect F)
-    (_ : AlgebraicGeometry.RingedSpace.ModuleHasTorDimensionLE F 1),
-    IsIso (AlgebraicGeometry.RingedSpace.ModuleDerived.Cohomology.singlePullbackComparison
-      b.toShHom F 0))
-
-#check (AlgebraicGeometry.IsBlowup.pullback_isPerfect :
-  ∀ {X X' : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (b : X' ⟶ X)
-    [AlgebraicGeometry.IsBlowup b I]
-    [DerivedCategory.DerivedTensor.Right.Has
-      (C := AlgebraicGeometry.RingedSpace.Modules X.toRingedSpace)] (F : X.Modules) (_ : SheafOfModules.IsPerfect F)
-    (_ : AlgebraicGeometry.RingedSpace.ModuleHasTorDimensionLE F 1),
-    SheafOfModules.IsPerfect ((AlgebraicGeometry.Scheme.Modules.pullback b).obj F))
-
-#check (AlgebraicGeometry.IsBlowup.pullback_hasTorDimensionLE_one :
-  ∀ {X X' : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (b : X' ⟶ X)
-    [AlgebraicGeometry.IsBlowup b I]
-    [DerivedCategory.DerivedTensor.Right.Has
-      (C := AlgebraicGeometry.RingedSpace.Modules X.toRingedSpace)]
-    [DerivedCategory.DerivedTensor.Right.Has
-      (C := AlgebraicGeometry.RingedSpace.Modules X'.toRingedSpace)] (F : X.Modules) (_ : SheafOfModules.IsPerfect F)
-    (_ : AlgebraicGeometry.RingedSpace.ModuleHasTorDimensionLE F 1),
-    AlgebraicGeometry.RingedSpace.ModuleHasTorDimensionLE
-      ((AlgebraicGeometry.Scheme.Modules.pullback b).obj F) 1)

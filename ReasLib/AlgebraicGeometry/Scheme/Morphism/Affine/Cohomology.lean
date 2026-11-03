@@ -31,14 +31,4 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- A quasi-compact morphism between quasi-separated schemes is affine if its first higher direct
-image vanishes on every quasi-coherent ideal subobject of the source structure sheaf. -/
-theorem isAffineHom_of_R1_pushforward_vanishes_for_quasiCoherent_idealSheaves
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f]
-    [QuasiSeparatedSpace X.carrier] [QuasiSeparatedSpace Y.carrier]
-    [HasInjectiveResolutions X.Modules]
-    (hR1 : ∀ I : Scheme.IdealSubobject X, I.toModule.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward f).rightDerived 1).obj I.toModule)) :
-    IsAffineHom f := sorry
-
 end AlgebraicGeometry.Scheme

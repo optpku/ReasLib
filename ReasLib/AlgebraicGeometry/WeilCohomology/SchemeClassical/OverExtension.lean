@@ -41,24 +41,4 @@ variable {cyclePullback : ∀ {X Y : V},
   (X ⟶ Y) → CHgrade Y →ₐᵍ[ℤ] CHgrade X}
 variable {cyclePushforward : ∀ {X Y : V}, (X ⟶ Y) → CH X →+ CH Y}
 
-variable (T : SchemeClassicalTheory k F TateLine V dimension product fst snd point
-  H CH Hgrade CHgrade cyclePullback cyclePushforward)
-
-/-- A represented scheme over `k`, equipped with its induced structure morphism over
-the extension field `k'`. -/
-noncomputable def overExtension
-    {k' : Type u} [Field k'] [Algebra k k'] {K X : V} (s : X ⟶ K)
-    (eK : T.scheme.obj K ≅
-      Over.mk (Scheme.AffineBaseChange.specMap k k')) :
-    SchemeOverField k' :=
-  Over.mk ((T.scheme.map s ≫ eK.hom).left)
-
-/-- The structure morphism of `overExtension` is the represented map to `K`,
-followed by the chosen identification of `K` with `Spec(k')`. -/
-theorem overExtension_hom
-    {k' : Type u} [Field k'] [Algebra k k'] {K X : V} (s : X ⟶ K)
-    (eK : T.scheme.obj K ≅
-      Over.mk (Scheme.AffineBaseChange.specMap k k')) :
-    (T.overExtension s eK).hom = (T.scheme.map s ≫ eK.hom).left := sorry
-
 end WeilCohomology.SchemeClassicalTheory

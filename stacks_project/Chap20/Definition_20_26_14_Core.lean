@@ -21,15 +21,8 @@ universe u
 namespace AlgebraicGeometry.RingedSpace
 
 variable {X : RingedSpace.{u}}
-variable [DerivedCategory.DerivedTensor.Right.Has (C := Modules X)]
+
 variable (L : ModuleDerived X)
-
-@[stacks 06YH "fixed-right derived tensor core owner"]
-#check @derivedTensorProduct
-
-#check @derivedTensorSourceFunctor
-#check @derivedTensorProductCounit
-#check @derivedTensorProduct_isLeftDerivedFunctor
 
 end AlgebraicGeometry.RingedSpace
 

@@ -19,13 +19,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- Membership in a relative-dimension-`d` open subspace implies relative
-dimension `d` for the ambient morphism at that point. -/
-theorem relativeDimensionAt_of_mem_pointsSet
-    {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
-    {U : OpenSubspace X} {d : ℕ} (h_dim : RelativeDimension (U.ι ≫ f) d)
-    {x : Points X} (hx : x ∈ U.pointsSet) :
-    RelativeDimensionAt f d x :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

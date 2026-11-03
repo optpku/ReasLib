@@ -61,89 +61,11 @@ def compactAction (M : DiscreteModuleCat Λ Γ) [Finite M.obj.V] :
         rw [map_mul]
         rfl }
 
-/-- Open stabilizers give joint continuity of this specified discrete action. -/
-theorem compactAction_continuous (M : DiscreteModuleCat Λ Γ) [Finite M.obj.V] :
-    NoncommCompactRepresentation.continuousAction Λ Γ (compactAction M) := by
-  -- Local instance justification (defeq pin): The continuity theorem concerns the same discrete topology used by compactModule.
-  letI : TopologicalSpace M.obj.V := ⊥
-  -- Local instance justification (defeq pin): This discreteness witness belongs to the topology fixed immediately above.
-  letI : DiscreteTopology M.obj.V := ⟨rfl⟩
-  -- Local instance justification (proof-local temporary data): The given open stabilizers prove continuity of this exact group action on its discrete carrier.
-  letI : ContinuousSMul Γ M.obj.V := (OpenStabilizer.continuousSMul_iff Λ Γ M.obj).mpr M.property
-  exact (continuous_smul : Continuous (fun gm : Γ × M.obj.V ↦ gm.1 • gm.2))
-
-/-- Compact representation with the same vectors, left scalars, and group maps. -/
-def ofFinite (M : DiscreteModuleCat Λ Γ) [Finite M.obj.V] :
-    NoncommCompactRepresentation.Cat Λ Γ :=
-  ⟨compactAction M, compactAction_continuous M⟩
-
-/-- Finitely generated coefficients over a finite ring are finite as a set. -/
-def ofFiniteModule [Finite Λ] (M : DiscreteModuleCat Λ Γ) [Module.Finite Λ M.obj.V] :
-    NoncommCompactRepresentation.Cat Λ Γ :=
-  -- Local instance justification (proof-local temporary data): Finite generation over the finite coefficient ring makes this input module finite.
-  letI : Finite M.obj.V := Module.finite_of_finite Λ
-  ofFinite M
-
-@[simp] theorem ofFinite_action (M : DiscreteModuleCat Λ Γ) [Finite M.obj.V]
-    (γ : Γ) (m : M.obj.V) :
-    (show _ →L[Λ] _ from (ofFinite M).obj.ρ γ) m = (M.obj.ρ γ).hom m := rfl
-
-/-- Forgetting the compact topology recovers precisely the original module. -/
-def forgetIso (M : DiscreteModuleCat Λ Γ) [Finite M.obj.V] :
-    (NoncommCompactModule.forget Λ).obj (ofFinite M).obj.V ≅ M.obj.V := Iso.refl _
-
-@[simp] theorem forgetIso_hom_apply (M : DiscreteModuleCat Λ Γ) [Finite M.obj.V]
-    (m : M.obj.V) : (forgetIso M).hom m = m := rfl
-
-/-- The original maps between coefficients remain continuous and equivariant. -/
-def map {M N : DiscreteModuleCat Λ Γ} [Finite M.obj.V] [Finite N.obj.V] (f : M ⟶ N) :
-    ofFinite M ⟶ ofFinite N :=
-  ObjectProperty.homMk
-    { hom :=
-        { toLinearMap := f.hom.hom.hom
-          cont := by
-            -- Local instance justification (defeq pin): ofFinite retains the exact discrete carrier topology needed to prove continuity of the original linear map.
-            letI : DiscreteTopology (ofFinite M).obj.V.toModule := ⟨rfl⟩
-            exact continuous_of_discreteTopology }
-      comm γ := by
-        apply ContinuousLinearMap.ext
-        intro x
-        exact congrArg (fun h ↦ h.hom x) (f.hom.comm γ) }
-
-@[simp] theorem map_apply {M N : DiscreteModuleCat Λ Γ} [Finite M.obj.V] [Finite N.obj.V]
-    (f : M ⟶ N) (m : M.obj.V) : (show _ →L[Λ] _ from (map f).hom.hom) m = f.hom.hom m := rfl
-
 /-- Restrict along `(opOp Λ).symm`, so double-op scalars act by the original left action. -/
 def doubleOpDiscrete (M : DiscreteModuleCat Λ Γ) : DiscreteModuleCat Λᵐᵒᵖᵐᵒᵖ Γ :=
   ⟨((ModuleCat.restrictScalars (RingEquiv.opOp Λ).symm.toRingHom).mapAction Γ).obj M.obj,
     by
       intro m
       exact M.property m⟩
-
-/-- The explicit input expected by residual homology at `R = Λᵐᵒᵖ`. -/
-def residualInput [Finite Λ] (M : DiscreteModuleCat Λ Γ) [Module.Finite Λ M.obj.V] :
-    NoncommCompactRepresentation.Cat Λᵐᵒᵖᵐᵒᵖ Γ :=
-  -- Local instance justification (proof-local temporary data): Finite generation over the finite coefficient ring makes this input module finite.
-  letI : Finite M.obj.V := Module.finite_of_finite Λ
-  -- Local instance justification (defeq pin): Double-opposite scalar restriction leaves the carrier unchanged, so reuse its finiteness witness.
-  letI : Finite (doubleOpDiscrete M).obj.V := inferInstanceAs (Finite M.obj.V)
-  ofFinite (doubleOpDiscrete M)
-
-@[simp] theorem residualInput_action [Finite Λ] (M : DiscreteModuleCat Λ Γ)
-    [Module.Finite Λ M.obj.V] (γ : Γ) (m : M.obj.V) :
-    (show _ →L[Λᵐᵒᵖᵐᵒᵖ] _ from (residualInput M).obj.ρ γ) m = (M.obj.ρ γ).hom m := rfl
-
-@[simp] theorem residualInput_smul [Finite Λ] (M : DiscreteModuleCat Λ Γ)
-    [Module.Finite Λ M.obj.V] (a : Λ) (m : M.obj.V) :
-    (RingEquiv.opOp Λ a) • (show (residualInput M).obj.V.toModule from m) = a • m := rfl
-
-/-- Identity on vectors after restricting double-op coefficients back to Λ. -/
-def residualInputForgetIso [Finite Λ] (M : DiscreteModuleCat Λ Γ) [Module.Finite Λ M.obj.V] :
-    (ModuleCat.restrictScalars (RingEquiv.opOp Λ).toRingHom).obj
-      (residualInput M).obj.V.toModule ≅ M.obj.V :=
-  (LinearEquiv.refl Λ M.obj.V).toModuleIso
-
-@[simp] theorem residualInputForgetIso_hom_apply [Finite Λ] (M : DiscreteModuleCat Λ Γ)
-    [Module.Finite Λ M.obj.V] (m : M.obj.V) : (residualInputForgetIso M).hom m = m := rfl
 
 end FiniteCompactInput

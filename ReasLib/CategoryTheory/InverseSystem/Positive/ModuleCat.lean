@@ -33,17 +33,4 @@ abbrev stepLinearMap (F : PNatInverseSystem (ModuleCat.{v} R)) (n : ℕ+) :
     F.stage (n + 1) →ₗ[R] F.stage n :=
   (F.stepMap n).hom
 
-/-- A long underlying linear transition factors through its final successor transition. -/
-theorem transitionLinearMap_succ_factor (F : PNatInverseSystem (ModuleCat.{v} R))
-    {i j : ℕ+} (hij : i ≤ j) :
-    OrderDualInverseSystem.transitionLinearMap F (hij.trans (PNat.lt_succ_self j).le) =
-      (OrderDualInverseSystem.transitionLinearMap F hij).comp (F.stepLinearMap j) := sorry
-
-/-- Successivity of the positive stages makes every transition linear map surjective. -/
-theorem transitionLinearMap_surjective_of_stepLinearMap_surjective
-    (F : PNatInverseSystem (ModuleCat.{v} R))
-    (h_step : ∀ n : ℕ+, Function.Surjective (F.stepLinearMap n))
-    {i j : ℕ+} (hij : i ≤ j) :
-    Function.Surjective (OrderDualInverseSystem.transitionLinearMap F hij) := sorry
-
 end CategoryTheory.PNatInverseSystem

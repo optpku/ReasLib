@@ -20,8 +20,3 @@ The constructed algebra and selected prime are retained by the canonical
 
 @[expose] public section
 
-@[stacks 00UD "source bridge"]
-#check @PrimeSpectrum.EtalePoint.exists_with_residueFieldEquiv
-
-@[stacks 00UD "pointed etale data owner"]
-#check @PrimeSpectrum.EtalePoint.spec

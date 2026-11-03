@@ -14,9 +14,7 @@ universe u
 
 /- Definition 54.8.3 (1): a two-dimensional local normal Nagata domain defines a rational
 singularity when `H¹(X, 𝒪_X)` vanishes for every normal modification `X ⟶ Spec A`. -/
-@[stacks 0B4N] #check (@IsRationalSingularity : (A : Type u) → [CommRing A] → Prop)
 
 /- Definition 54.8.3 (2): reduction to rational singularities is possible when the lengths of
 `H¹(X, 𝒪_X)` are uniformly bounded over all normal modifications `X ⟶ Spec A`. -/
-@[stacks 0B4N] #check
-  (@RationalSingularity.ReductionPossible : (A : Type u) → [CommRing A] → Prop)
+

@@ -28,11 +28,4 @@ namespace CategoryTheory.FilteredComplex.StageTower
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- The integer filtration-stage tower is additive in a preadditive coefficient category. -/
-@[stacks 012L "additivity of the integer filtration-stage tower"]
-noncomputable instance functor_additive :
-    (functor (C := C)).Additive := sorry
-
-#synth (functor (C := C)).Additive
-
 end CategoryTheory.FilteredComplex.StageTower

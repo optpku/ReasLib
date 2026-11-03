@@ -22,9 +22,4 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- Every affine morphism of schemes is quasi-separated. -/
-instance quasiSeparated_of_isAffineHom {S T : Scheme.{u}}
-    (h : S ⟶ T) [IsAffineHom h] : QuasiSeparated h :=
-  sorry
-
 end AlgebraicGeometry

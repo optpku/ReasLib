@@ -29,12 +29,6 @@ variable {C : Type uC} {D : Type uD}
   [Category.{vC} C] [Category.{vD} D]
   [Limits.HasZeroMorphisms C] [Limits.HasZeroMorphisms D]
 
-/-- The functor on short complexes induced by a zero-morphism-preserving functor also preserves
-zero morphisms. -/
-@[stacks 058N "zero-morphism preservation for the short-complex functor"]
-instance mapShortComplex_preservesZeroMorphisms (F : C ⥤ D) [F.PreservesZeroMorphisms] :
-    F.mapShortComplex.PreservesZeroMorphisms := sorry
-
 end ZeroMorphisms
 
 section Additive
@@ -42,11 +36,6 @@ section Additive
 variable {C : Type uC} {D : Type uD}
   [Category.{vC} C] [Category.{vD} D]
   [Preadditive C] [Preadditive D]
-
-/-- The functor on short complexes induced by an additive functor is additive. -/
-@[stacks 058N "additivity of the short-complex functor"]
-instance mapShortComplex_additive (F : C ⥤ D) [F.Additive] :
-    F.mapShortComplex.Additive := sorry
 
 end Additive
 

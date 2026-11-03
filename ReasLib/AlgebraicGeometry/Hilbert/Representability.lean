@@ -37,21 +37,6 @@ instance fiberPointsContainedInAffineOpen_of_isAffine {S : Scheme.{u}} (X : Over
     [IsAffine X.left] : FiberPointsContainedInAffineOpen X d where
   exists_affineOpen _ _ _ := ⟨⟨⊤, isAffineOpen_top X.left⟩, fun _ ↦ trivial⟩
 
-/-- For affine schemes `X ⟶ S` and a natural number `d`, the degree-`d` Hilbert
-functor of `X` over `S` is representable. -/
-@[instance]
-theorem functor_isRepresentable_of_isAffine {S : Scheme.{u}} (X : Over S) (d : ℕ)
-    [IsAffine X.left] [IsAffine S] :
-    (functor X d).IsRepresentable := sorry
-
-/-- If every finite family of points in a fiber of `X ⟶ S` lies in an affine open of `X`,
-then the degree-`d` Hilbert functor of `X` over `S` is representable. -/
-@[instance]
-theorem functor_isRepresentable_of_fiber_points_contained_in_affineOpen
-    {S : Scheme.{u}} (X : Over S) (d : ℕ)
-    [FiberPointsContainedInAffineOpen X d] :
-    (functor X d).IsRepresentable := sorry
-
 /-- Prime avoidance gives a basic open around a finite family inside any open of a spectrum. -/
 private theorem exists_basicOpen_containing_family
     {R : Type u} [CommRing R] {d : ℕ}
@@ -121,48 +106,6 @@ private theorem fiberPointsContainedInAffineOpen_of_baseOpen
     intro i
     exact ⟨y i, hV i, rfl⟩
 
-private theorem fiberPointsContainedInAffineOpen_of_relativelyAmple
-    {S : Scheme.{u}} (X : Over S) (d : ℕ)
-    {L : X.left.Modules} (hL : RelativelyAmple X.hom L) :
-    FiberPointsContainedInAffineOpen X d := by
-  apply fiberPointsContainedInAffineOpen_of_baseOpen X d
-  intro s
-  obtain ⟨U, hU, hsU, _⟩ := exists_isAffineOpen_mem_and_subset
-    (show s ∈ (⊤ : S.Opens) from trivial)
-  refine ⟨U, hsU, ⟨?_⟩⟩
-  intro _ x _
-  obtain ⟨V, hV⟩ := Scheme.exists_affineOpen_containing_finiteSet_of_hasAmpleInvertibleModule
-    ⟨restrictToBasePreimage X.hom L U, hL.isAmpleOnAffinePreimage ⟨U, hU⟩⟩
-    (Set.range x) (Set.finite_range x)
-  exact ⟨V, fun i ↦ hV (Set.mem_range_self i)⟩
-
-/-- An immersion into a relative projective spectrum has affine neighborhoods of finite
-families in a fiber, using the supplied affine-local projective-spectrum models. -/
-private theorem fiberPointsContainedInAffineOpen_of_immersion_to_relativeProj
-    {S P : Scheme.{u}} (X : Over S) (d : ℕ) {π : P ⟶ S}
-    (R : Scheme.Hom.RelativeProjPresentation π)
-    (i : X.left ⟶ P) [IsImmersion i] (hi : i ≫ π = X.hom) :
-    FiberPointsContainedInAffineOpen X d := by
-  apply fiberPointsContainedInAffineOpen_of_baseOpen X d
-  intro s
-  let C := R.affineChart s
-  let U : S.Opens := C.baseOpen.1
-  have he : X.hom ⁻¹ᵁ U ≤ i ⁻¹ᵁ (π ⁻¹ᵁ U) := by
-    rw [← Scheme.Hom.comp_preimage, hi]
-  let j := i.resLE (π ⁻¹ᵁ U) (X.hom ⁻¹ᵁ U) he ≫ C.sourceIso.hom
-  haveI : IsImmersion j := inferInstance
-  letI := C.affineAlgebra.gradeSetLike
-  letI := C.affineAlgebra.gradeAddSubgroupClass
-  letI := C.affineAlgebra.grading_inst
-  refine ⟨U, C.mem_baseOpen, ⟨?_⟩⟩
-  intro _ x _
-  obtain ⟨V, hV⟩ := @Scheme.exists_affineOpen_containing_finiteSet_of_isImmersion_to_Proj
-    (X.hom ⁻¹ᵁ U).toScheme C.affineAlgebra.ring C.affineAlgebra.grade
-    C.affineAlgebra.ring.commRing C.affineAlgebra.gradeSetLike
-    C.affineAlgebra.gradeAddSubgroupClass C.affineAlgebra.grading
-    C.affineAlgebra.grading_inst j ‹IsImmersion j› (Set.range x) (Set.finite_range x)
-  exact ⟨V, fun k ↦ hV (Set.mem_range_self k)⟩
-
 /-- A quasi-affine morphism has an affine open containing every finite family of points
 in one fiber. -/
 theorem fiberPointsContainedInAffineOpen_of_quasiAffineHom
@@ -175,63 +118,5 @@ theorem fiberPointsContainedInAffineOpen_of_quasiAffineHom
   haveI : (Over.mk (X.hom ∣_ U)).left.IsQuasiAffine := hf ⟨U, hU⟩
   exact ⟨U, hsU, fiberPointsContainedInAffineOpen_of_isQuasiAffine
     (Over.mk (X.hom ∣_ U)) d⟩
-
-/-- A quasi-projective morphism has an affine open containing every finite family of points
-in one fiber. -/
-@[instance]
-theorem fiberPointsContainedInAffineOpen_of_quasiProjective
-    {S : Scheme.{u}} (X : Over S) (d : ℕ) [QuasiProjective X.hom] :
-    FiberPointsContainedInAffineOpen X d := by
-  obtain ⟨L, hL⟩ := QuasiProjective.exists_relativelyAmple (f := X.hom)
-  exact fiberPointsContainedInAffineOpen_of_relativelyAmple X d hL
-
-/-- A locally projective morphism has an affine open containing every finite family of points
-in one fiber. -/
-@[instance]
-theorem fiberPointsContainedInAffineOpen_of_locallyProjective
-    {S : Scheme.{u}} (X : Over S) (d : ℕ) [LocallyProjective X.hom] :
-    FiberPointsContainedInAffineOpen X d := by
-  obtain ⟨𝒰, h𝒰⟩ := LocallyProjective.exists_cover (f := X.hom)
-  apply fiberPointsContainedInAffineOpen_of_baseOpen X d
-  intro s
-  let U := (𝒰.f (𝒰.idx s)).opensRange
-  obtain ⟨P, π, ℰ, _, _, hπ, i, hi⟩ := (h𝒰 (𝒰.idx s)).exists_presentation
-  haveI : IsClosedImmersion i := hi.isClosedImmersion
-  haveI : IsImmersion i := inferInstance
-  exact ⟨U, 𝒰.covers s, @fiberPointsContainedInAffineOpen_of_immersion_to_relativeProj
-    U.toScheme P (Over.mk (X.hom ∣_ U)) d π hπ.presentation i
-    ‹IsImmersion i› hi.comp_eq⟩
-
-/-- A scheme with an ample invertible module contains every finite family of points
-in an affine open. -/
-theorem fiberPointsContainedInAffineOpen_of_hasAmpleInvertibleModule
-    {S : Scheme.{u}} (X : Over S) (d : ℕ)
-    (hX : Scheme.Modules.HasAmpleInvertibleModule X.left) :
-    FiberPointsContainedInAffineOpen X d where
-  exists_affineOpen _ x _ := by
-    obtain ⟨U, hU⟩ := Scheme.exists_affineOpen_containing_finiteSet_of_hasAmpleInvertibleModule
-      hX (Set.range x) (Set.finite_range x)
-    exact ⟨U, fun i ↦ hU (Set.mem_range_self i)⟩
-
-/-- If a morphism admits a relatively ample module, every finite family of points
-in one fiber is contained in an affine open of its source. -/
-theorem fiberPointsContainedInAffineOpen_of_exists_relativelyAmple
-    {S : Scheme.{u}} (X : Over S) (d : ℕ)
-    (hL : ∃ L : X.left.Modules, RelativelyAmple X.hom L) :
-    FiberPointsContainedInAffineOpen X d := by
-  obtain ⟨L, hL⟩ := hL
-  exact fiberPointsContainedInAffineOpen_of_relativelyAmple X d hL
-
-/-- If a morphism admits a relatively very ample module, every finite family of points
-in one fiber is contained in an affine open of its source. -/
-theorem fiberPointsContainedInAffineOpen_of_exists_relativelyVeryAmple
-    {S : Scheme.{u}} (X : Over S) (d : ℕ)
-    (hL : ∃ L : X.left.Modules, RelativelyVeryAmple X.hom L) :
-    FiberPointsContainedInAffineOpen X d := by
-  obtain ⟨L, hL⟩ := hL
-  obtain ⟨P, π, ℰ, _, hπ, i, hi⟩ := hL.exists_presentation
-  haveI : IsImmersion i := hi.isImmersion
-  exact fiberPointsContainedInAffineOpen_of_immersion_to_relativeProj X d
-    hπ.presentation i hi.comp_eq
 
 end AlgebraicGeometry.Hilbert

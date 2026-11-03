@@ -19,13 +19,3 @@ universe u
 
 open AlgebraicGeometry
 
-#check (AlgebraicGeometry.RingedSpace.squareZeroSheaf :
-  {X : RingedSpace.{u}} → X.Modules → TopCat.Sheaf CommRingCat.{u} X)
-
-#check (AlgebraicGeometry.RingedSpace.SquareZeroSheaf.fst :
-  {X : RingedSpace.{u}} → (M : X.Modules) →
-    AlgebraicGeometry.RingedSpace.squareZeroSheaf M ⟶ X.sheaf)
-
-#check (AlgebraicGeometry.RingedSpace.SquareZeroSheaf.inl :
-  {X : RingedSpace.{u}} → (M : X.Modules) →
-    X.sheaf ⟶ AlgebraicGeometry.RingedSpace.squareZeroSheaf M)

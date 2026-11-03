@@ -61,25 +61,4 @@ Source/core/bridge triage:
 - `bridge/view`: specialization of the ringed-site owners to the structure sheaf `X.sheaf`.
 -/
 
-/-- Lemma 20.6.1: if all stalks of the structure sheaf of a ringed space are local rings, then
-there exists a bijective additive comparison map from the first cohomology of the units sheaf
-`𝒪_Xˣ` to the Picard group of `X`. This is the ringed-space specialization of the
-theorem-level Chapter 21 owner `ringedSiteUnitsSheaf_H1_equiv_picardGroup`. -/
-@[stacks 09NU]
-theorem unitsSheaf_H1_equiv_picardGroup_of_stalk_isLocalRing
-    (X : RingedSpace)
-    (hlocal : ∀ x : X, IsLocalRing (X.presheaf.stalk x))
-    [(Opens.grothendieckTopology X).HasSheafCompose (forget₂ CommRingCat RingCat)]
-    [(Opens.grothendieckTopology X).HasSheafCompose (forget AddCommGrpCat)]
-    [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat]
-    [HasExt (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat)]
-    [MonoidalCategory (Modules X)] [SymmetricCategory (Modules X)]
-    -- The Chapter 21 owner `ringedSiteUnitsSheaf_H1_equiv_picardGroup` requires the ambient tensor
-    -- unit of the ring sheaf to be the sheafified unit. Under pinned Mathlib this is not an active
-    -- instance for a ringed space's structure sheaf, so we carry it as a hypothesis exactly as the
-    -- sibling items (`Chap17.Definition_17_23_1`, `Chap20.Lemma_20_55_3/5/6`) do.
-    [SheafOfModules.UnitIsSheafifiedUnit (RingedSpace.ringCatSheaf X)] :
-    ∃ e : ((CategoryTheory.Sheaf.unitsAddSheaf X.sheaf).H 1) →+ Pic(X),
-      Function.Bijective e := sorry
-
 end AlgebraicGeometry.RingedSpace

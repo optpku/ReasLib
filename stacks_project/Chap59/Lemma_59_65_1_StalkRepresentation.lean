@@ -19,11 +19,3 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Scheme
 
 universe u
 
-#check (AlgebraicGeometry.Scheme.StalkRepresentation.functor :
-  {X : Scheme.{u}} → [ConnectedSpace X] →
-  (Λ : Type (u + 1)) → [Ring Λ] → (xbar : GeometricPoint X) → [Finite Λ] →
-  [HasWeakSheafify X.smallEtaleTopology (ModuleCat.{u + 1} Λ)] →
-  [∀ U : X.Etale, HasWeakSheafify (X.smallEtaleTopology.over U) (ModuleCat.{u + 1} Λ)] →
-  (Sheaf.finiteTypeLocallyConstantModule X.smallEtaleTopology Λ).FullSubcategory ⥤
-    CategoryTheory.Action.ModuleCat.DiscreteModuleCat Λ
-      (Aut (GeometricPoint.finiteFiber xbar)))

@@ -30,10 +30,4 @@ universe u
 `TG → TF`. Under the identifications `TF ≃ Derivation Λ R.carrier k` and
 `TG ≃ Derivation Λ S.carrier k` of Example 90.11.11, this is the restriction
 `Hom.mapDerivation f`. -/
-@[stacks 06ST] #check
-  (CategoryTheory.Functor.IsPredeformationFunctor.tangentSpaceEquivDerivation_map :
-    ∀ {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra Λ k]
-      [Module.Finite Λ k] {R S : CompleteLocalAlgCat Λ k} (f : R ⟶ S)
-      (x : tangentSpace (restrictedCoyoneda S)),
-      tangentSpaceEquivDerivation R (tangentSpaceMap f x) =
-        Hom.mapDerivation f (tangentSpaceEquivDerivation S x))
+

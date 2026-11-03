@@ -30,13 +30,4 @@ namespace AlgebraicGeometry.RingedSpace
 
 variable {X : RingedSpace.{u}}
 
-/-- Multiplication by a local section is monic exactly when each of its germs acts regularly on
-the corresponding stalk module. -/
-@[stacks 0GT5 "local-section regularity"]
-theorem sectionAction_mono_iff
-    (M : X.Modules) (U : Opens X) (s : X.presheaf.obj (op U)) :
-    Mono (SheafOfModules.sectionAction X.sheaf M U s) ↔
-      ∀ (x : X) (hx : x ∈ U),
-        IsSMulRegular (stalkModuleCat M x) (X.presheaf.germ U x hx s) := sorry
-
 end AlgebraicGeometry.RingedSpace

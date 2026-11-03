@@ -21,6 +21,4 @@ ideal. -/
 
 /- Exercise 111.6.10 (2): if `nilradical R` is prime, then it is the unique
 minimal prime of `R`. -/
-@[stacks 02D4] #check (PrimeSpectrum.UniqueMinimalPrime.minimalPrimes_eq_singleton_nilradical_of_isPrime :
-  ∀ {R : Type u} [CommSemiring R],
-    (nilradical R).IsPrime → minimalPrimes R = {nilradical R})
+

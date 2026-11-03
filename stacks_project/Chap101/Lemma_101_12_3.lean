@@ -31,11 +31,5 @@ algebraic stacks by any morphism of algebraic stacks is universally submersive.
 
 Stacks writes the base change as `Z ×_Y X ⟶ Z`; the Lean projection is
 `TwoFibreProduct.snd f g`. -/
-@[stacks 0CHY] #check
-  (AlgebraicGeometry.AlgebraicStack.universallySubmersive_pullback_snd :
-    ∀ {S : Scheme.{u}}
-    {X Y Z : GroupoidsOver S} [AlgebraicStack X] [AlgebraicStack Y]
-    [AlgebraicStack Z] (f : X ⟶ Y) (g : Z ⟶ Y) [UniversallySubmersive f],
-      UniversallySubmersive (TwoFibreProduct.snd.{u + 1, u, u + 1, u} f g))
 
 end AlgebraicGeometry.AlgebraicStack

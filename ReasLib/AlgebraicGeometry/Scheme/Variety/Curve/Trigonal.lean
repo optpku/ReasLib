@@ -25,14 +25,4 @@ universe u
 
 namespace AlgebraicGeometry.Curve
 
-/-- A projective curve is trigonal when its gonality is `3`. -/
-def IsTrigonal {k : Type u} [Field k] (X : SchemeOverField k)
-    [Curve X] [Projective X.hom] : Prop :=
-  gonality X = 3
-
-/-- Trigonality is equivalent to having gonality `3`. -/
-theorem isTrigonal_iff {k : Type u} [Field k] (X : SchemeOverField k)
-    [Curve X] [Projective X.hom] :
-    IsTrigonal X ↔ gonality X = 3 := sorry
-
 end AlgebraicGeometry.Curve

@@ -21,11 +21,7 @@ import StacksCheckRecall
 annihilated stagewise by `I ^ n` is `I`-adically complete when `I` is finitely
 generated.  The quotient-factorization and retract API belongs to the shared
 positive adic inverse-system leaf. -/
-@[stacks 0G1Q]
-#check @CategoryTheory.PNatInverseSystem.isAdicComplete_limit_of_stagewise_annihilated
 
 @[stacks 0G1Q "limit projection to a quotient stage"]
 #check @CategoryTheory.PNatInverseSystem.limitProjectionQuotient
 
-@[stacks 0G1Q "completion-to-limit map"]
-#check @CategoryTheory.PNatInverseSystem.completionToLimit

@@ -22,8 +22,4 @@ criterion for `Algebra.IsGeometricallyReduced`.
 
 /- Lemma 10.43.7 (Tag 07K2): a reduced algebra over a field is geometrically reduced when all
 of its localizations at minimal primes are geometrically reduced. -/
-@[stacks 07K2]
-#check @Algebra.IsGeometricallyReduced.of_forall_minimalPrimes_localization
 
-@[stacks 07K2 "minimal-prime localization companion"]
-#check @Algebra.IsGeometricallyReduced.of_forall_minimalPrimes_localization_of

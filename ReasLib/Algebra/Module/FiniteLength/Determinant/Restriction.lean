@@ -374,89 +374,6 @@ theorem hom_symbol (hκ : Function.Bijective (IsLocalRing.ResidueField.map f))
   change freeHom f hκ M hM (Finsupp.single s 1) = _
   exact freeHom_single f hκ M hM s
 
-/-- The inverse function of the restriction determinant map is a left inverse. -/
-theorem hom_invFun_left
-    (hκ : Function.Bijective (IsLocalRing.ResidueField.map f))
-    (M : ModuleCat.{v} R) (hM : IsFiniteLength R M) :
-    Function.LeftInverse (Function.invFun (hom f hκ M hM)) (hom f hκ M hM) := sorry
-
-/-- The inverse function of the restriction determinant map is a right inverse. -/
-theorem hom_invFun_right
-    (hκ : Function.Bijective (IsLocalRing.ResidueField.map f))
-    (M : ModuleCat.{v} R) (hM : IsFiniteLength R M) :
-    Function.RightInverse (Function.invFun (hom f hκ M hM)) (hom f hκ M hM) := by
-  letI : IsSimpleModule (IsLocalRing.ResidueField R)
-      (Module.FiniteLengthDeterminant R M hM) :=
-    isSimpleModule_iff_finrank_eq_one.mpr (finrank_eq_one M hM)
-  letI : Nontrivial (Module.FiniteLengthDeterminant R M hM) :=
-    IsSimpleModule.nontrivial (IsLocalRing.ResidueField R) _
-  letI : IsSimpleModule (IsLocalRing.ResidueField R')
-      (Module.FiniteLengthDeterminant R' ((ModuleCat.restrictScalars f).obj M)
-        (isFiniteLength f hκ M hM)) :=
-    isSimpleModule_iff_finrank_eq_one.mpr
-      (finrank_eq_one _ (isFiniteLength f hκ M hM))
-  apply Function.rightInverse_invFun
-  apply LinearMap.range_eq_top.mp
-  rcases eq_bot_or_eq_top (LinearMap.range (hom f hκ M hM)) with h | h
-  · have hz : hom f hκ M hM = 0 := LinearMap.range_eq_bot.mp h
-    have hinj := (hom_invFun_left f hκ M hM).injective
-    have hsub : Subsingleton (Module.FiniteLengthDeterminant R M hM) :=
-      ⟨fun x y ↦ hinj (by rw [hz]; rfl)⟩
-    obtain ⟨x, y, hxy⟩ := exists_pair_ne (Module.FiniteLengthDeterminant R M hM)
-    exact False.elim (hxy (hsub.elim x y))
-  · exact h
-
-/-- The canonical semilinear equivalence of determinant lines under restriction of scalars. -/
-noncomputable def equiv
-    (hκ : Function.Bijective (IsLocalRing.ResidueField.map f))
-    (M : ModuleCat.{v} R) (hM : IsFiniteLength R M) :
-    Module.FiniteLengthDeterminant R M hM ≃ₛₗ[(residueEquiv f hκ).symm.toRingHom]
-      Module.FiniteLengthDeterminant R' ((ModuleCat.restrictScalars f).obj M)
-        (isFiniteLength f hκ M hM) :=
-  { hom f hκ M hM with
-    invFun := Function.invFun (hom f hκ M hM)
-    left_inv := hom_invFun_left f hκ M hM
-    right_inv := hom_invFun_right f hκ M hM }
-
-/-- The restriction equivalence carries each determinant symbol to its restricted symbol. -/
-theorem equiv_symbol (hκ : Function.Bijective (IsLocalRing.ResidueField.map f))
-    (M : ModuleCat.{v} R) (hM : IsFiniteLength R M) (s : Symbol R M hM) :
-    equiv f hκ M hM (Module.FiniteLengthDeterminant.symbol R M hM s) =
-      Module.FiniteLengthDeterminant.symbol R' ((ModuleCat.restrictScalars f).obj M)
-        (isFiniteLength f hκ M hM) (symbol f hκ M hM s) := by
-  exact hom_symbol f hκ M hM s
-
-/-- Restriction of determinant lines is natural in isomorphisms of finite-length modules. -/
-theorem equiv_naturality
-    (hκ : Function.Bijective (IsLocalRing.ResidueField.map f))
-    {M N : ModuleCat.{v} R} (hM : IsFiniteLength R M) (hN : IsFiniteLength R N)
-    (e : M ≅ N) (x : Module.FiniteLengthDeterminant R M hM) :
-    equiv f hκ N hN
-        (Module.FiniteLengthDeterminant.mapEquiv hM hN e.toLinearEquiv x) =
-      (Module.FiniteLengthDeterminant.mapEquiv
-        (isFiniteLength f hκ M hM) (isFiniteLength f hκ N hN)
-        ((ModuleCat.restrictScalars f).mapIso e).toLinearEquiv) (equiv f hκ M hM x) := by
-  let e' := ((ModuleCat.restrictScalars f).mapIso e).toLinearEquiv
-  have hMaps :
-      ((hom f hκ N hN).comp (mapHom hM hN e.toLinearEquiv)).comp
-          (relationSubmodule R M hM).mkQ =
-        ((mapHom (isFiniteLength f hκ M hM)
-          (isFiniteLength f hκ N hN) e').comp (hom f hκ M hM)).comp
-          (relationSubmodule R M hM).mkQ := by
-    apply Finsupp.lhom_ext
-    intro s a
-    rw [← Finsupp.smul_single_one]
-    simp only [LinearMap.comp_apply, map_smulₛₗ]
-    congr 1
-    change hom f hκ N hN
-        (mapHom hM hN e.toLinearEquiv (Module.FiniteLengthDeterminant.symbol R M hM s)) =
-      mapHom (isFiniteLength f hκ M hM)
-        (isFiniteLength f hκ N hN) e'
-        (hom f hκ M hM (Module.FiniteLengthDeterminant.symbol R M hM s))
-    rw [mapHom_symbol, hom_symbol, hom_symbol, mapHom_symbol]
-    congr 1
-  exact LinearMap.congr_fun (Submodule.linearMap_qext (relationSubmodule R M hM) hMaps) x
-
 private theorem exactSequence_restrict
     (hκ : Function.Bijective (IsLocalRing.ResidueField.map f))
     (S : ShortComplex (ModuleCat.{v} R))
@@ -483,42 +400,6 @@ private theorem exactSequence_restrict
     apply Fin.ext
     simp [hl₃]
 
-private theorem exactSymbol_restrict
-    (hκ : Function.Bijective (IsLocalRing.ResidueField.map f))
-    (S : ShortComplex (ModuleCat.{v} R))
-    (h₁ : IsFiniteLength R S.X₁) (h₂ : IsFiniteLength R S.X₂)
-    (h₃ : IsFiniteLength R S.X₃) (hS : S.ShortExact)
-    (e₁ : Symbol R S.X₁ h₁) (e₃ : Symbol R S.X₃ h₃) :
-    exactSymbol (S.map (ModuleCat.restrictScalars f))
-        (isFiniteLength f hκ S.X₁ h₁)
-        (isFiniteLength f hκ S.X₂ h₂)
-        (isFiniteLength f hκ S.X₃ h₃)
-        (hS.map_of_exact (ModuleCat.restrictScalars f))
-        (symbol f hκ S.X₁ h₁ e₁) (symbol f hκ S.X₃ h₃ e₃) =
-      hom f hκ S.X₂ h₂ (exactSymbol S h₁ h₂ h₃ hS e₁ e₃) := by
-  have hz : Module.FiniteLengthDeterminant.symbol R' ((ModuleCat.restrictScalars f).obj S.X₁)
-      (isFiniteLength f hκ S.X₁ h₁) (symbol f hκ S.X₁ h₁ e₁) = 0 ↔
-      Module.FiniteLengthDeterminant.symbol R S.X₁ h₁ e₁ = 0 := by
-    rw [← hom_symbol]
-    constructor
-    · intro h
-      apply (hom_invFun_left f hκ S.X₁ h₁).injective
-      rw [h, map_zero]
-    · intro h
-      rw [h, map_zero]
-  by_cases hzero : Module.FiniteLengthDeterminant.symbol R S.X₁ h₁ e₁ = 0
-  · have hzero' := hz.mpr hzero
-    dsimp only [exactSymbol, ShortComplex.map]
-    simp only [dif_pos hzero, dif_pos hzero', map_zero]
-  · have hzero' := mt hz.mp hzero
-    dsimp only [exactSymbol, ShortComplex.map]
-    simp only [dif_neg hzero, dif_neg hzero']
-    rw [hom_symbol]
-    apply congrArg (Module.FiniteLengthDeterminant.symbol R'
-      ((ModuleCat.restrictScalars f).obj S.X₂) (isFiniteLength f hκ S.X₂ h₂))
-    apply Subtype.ext
-    exact (exactSequence_restrict f hκ S h₁ h₂ h₃ e₁ e₃).symm
-
 private theorem hom_ext_semilinear (M : ModuleCat.{v} R) (hM : IsFiniteLength R M)
     {K : Type*} [Ring K] {P : Type*} [AddCommGroup P] [Module K P]
     {σ : IsLocalRing.ResidueField R →+* K}
@@ -533,48 +414,5 @@ private theorem hom_ext_semilinear (M : ModuleCat.{v} R) (hM : IsFiniteLength R 
     h ((relationSubmodule R M hM).mkQ (Finsupp.single s a))
   rw [← Finsupp.smul_single_one, map_smul, map_smulₛₗ, map_smulₛₗ]
   exact congrArg (fun z ↦ σ a • z) (H s)
-
-/-- Restriction of determinant lines commutes with the determinant equivalence attached to a
-short exact sequence. -/
-theorem equiv_exact
-    (hκ : Function.Bijective (IsLocalRing.ResidueField.map f))
-    (S : ShortComplex (ModuleCat.{v} R))
-    (h₁ : IsFiniteLength R S.X₁) (h₂ : IsFiniteLength R S.X₂)
-    (h₃ : IsFiniteLength R S.X₃) (hS : S.ShortExact)
-    (x : Module.FiniteLengthDeterminant R S.X₁ h₁ ⊗[IsLocalRing.ResidueField R]
-      Module.FiniteLengthDeterminant R S.X₃ h₃) :
-    Module.FiniteLengthDeterminant.exactEquiv
-      (S.map (ModuleCat.restrictScalars f))
-      (isFiniteLength f hκ S.X₁ h₁) (isFiniteLength f hκ S.X₂ h₂)
-      (isFiniteLength f hκ S.X₃ h₃)
-      (hS.map_of_exact (ModuleCat.restrictScalars f))
-      (TensorProduct.congr (equiv f hκ S.X₁ h₁) (equiv f hκ S.X₃ h₃) x) =
-      equiv f hκ S.X₂ h₂
-        (Module.FiniteLengthDeterminant.exactEquiv S h₁ h₂ h₃ hS x) := by
-  let T := S.map (ModuleCat.restrictScalars f)
-  let h₁' := isFiniteLength f hκ S.X₁ h₁
-  let h₂' := isFiniteLength f hκ S.X₂ h₂
-  let h₃' := isFiniteLength f hκ S.X₃ h₃
-  let hT := hS.map_of_exact (ModuleCat.restrictScalars f)
-  have hMaps :
-      (exactHom T h₁' h₂' h₃' hT).comp
-          (TensorProduct.map (hom f hκ S.X₁ h₁) (hom f hκ S.X₃ h₃)) =
-        (hom f hκ S.X₂ h₂).comp (exactHom S h₁ h₂ h₃ hS) := by
-    apply TensorProduct.ext
-    apply hom_ext_semilinear S.X₁ h₁
-    intro e₁
-    apply hom_ext_semilinear S.X₃ h₃
-    intro e₃
-    change exactHom T h₁' h₂' h₃' hT
-        (hom f hκ S.X₁ h₁ (Module.FiniteLengthDeterminant.symbol R S.X₁ h₁ e₁) ⊗ₜ
-          hom f hκ S.X₃ h₃ (Module.FiniteLengthDeterminant.symbol R S.X₃ h₃ e₃)) =
-      hom f hκ S.X₂ h₂ (exactHom S h₁ h₂ h₃ hS
-        (Module.FiniteLengthDeterminant.symbol R S.X₁ h₁ e₁ ⊗ₜ
-          Module.FiniteLengthDeterminant.symbol R S.X₃ h₃ e₃))
-    rw [hom_symbol, hom_symbol, exactHom_tmul_symbol S h₁ h₂ h₃ hS]
-    exact (exactHom_tmul_symbol T h₁' h₂' h₃' hT
-      (symbol f hκ S.X₁ h₁ e₁) (symbol f hκ S.X₃ h₃ e₃)).trans
-      (exactSymbol_restrict f hκ S h₁ h₂ h₃ hS e₁ e₃)
-  exact LinearMap.congr_fun hMaps x
 
 end Module.FiniteLengthDeterminant.Restriction

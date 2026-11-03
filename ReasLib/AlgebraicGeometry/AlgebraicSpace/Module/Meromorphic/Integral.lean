@@ -29,12 +29,4 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- A meromorphic section of an invertible module on a locally Noetherian
-integral algebraic space is regular if and only if it is nonzero. -/
-theorem isRegularMeromorphicSection_iff_ne_zero {S : Scheme.{u}}
-    (X : AlgebraicSpace S) [IsLocallyNoetherian X] [IsIntegral X]
-    (L : X.Modules) [isInvertibleObject L] (s : meromorphicSections X L) :
-    IsRegularMeromorphicSection X L s ↔ s ≠ 0 :=
-  sorry
-
 end AlgebraicGeometry.AlgebraicSpace

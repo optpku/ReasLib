@@ -13,5 +13,4 @@ import StacksCheckRecall
 
 /- Lemma 5.15.9: constructible subsets of closed subspaces with retrocompact
 complement have constructible ambient image. -/
-@[stacks 09YG "constructible subsets of closed subspaces"]
-#check Topology.IsConstructible.image_subtypeVal_of_isRetrocompact_compl
+

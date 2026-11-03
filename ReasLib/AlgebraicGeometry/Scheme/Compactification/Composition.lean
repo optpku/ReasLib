@@ -343,21 +343,6 @@ def comp {E : CompDiagram X g} (φ : DiagramHom X g C D) (ψ : DiagramHom X g D 
 
 end DiagramHom
 
-include h_f_separated h_f_finiteType h_g_separated h_g_finiteType
-  h_X_compact h_X_quasiSeparated h_Y_compact h_Y_quasiSeparated
-  h_Z_compact h_Z_quasiSeparated in
-/-- Separated finite-type morphisms of quasi-compact quasi-separated schemes admit compatible
-compactification diagrams for composition. -/
-theorem nonempty : Nonempty (CompDiagram X g) := sorry
-
-include h_f_separated h_f_finiteType h_g_separated h_g_finiteType
-  h_X_compact h_X_quasiSeparated h_Y_compact h_Y_quasiSeparated
-  h_Z_compact h_Z_quasiSeparated in
-/-- Any two compatible compactification diagrams admit a common compatible refinement. -/
-theorem commonRefinement (C D : CompDiagram X g) :
-    ∃ E : CompDiagram X g, Nonempty (DiagramHom X g E C) ∧
-      Nonempty (DiagramHom X g E D) := sorry
-
 end CompDiagram
 
 end etaleDerivedLowerShriek

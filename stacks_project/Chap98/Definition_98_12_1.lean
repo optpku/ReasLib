@@ -20,9 +20,4 @@ k = ResidueField ξ.base.carrier and x0 = ξ.stageOne. We say ξ is versal if ξ
 as a formal object of F_{𝒳, k, x0} (Remark 98.9.2) is versal in the sense of
 Formal Deformation Theory, Definition 90.8.9. This is owned by
 AlgebraicGeometry.GroupoidsOver.FormalObject.IsVersal. -/
-@[stacks 0CXJ] #check (AlgebraicGeometry.GroupoidsOver.FormalObject.IsVersal :
-  ∀ {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
-    {X : AlgebraicGeometry.GroupoidsOver S},
-    AlgebraicGeometry.GroupoidsOver.FormalObject X → Prop)
 
-#check AlgebraicGeometry.GroupoidsOver.FormalObject.IsVersal.spec

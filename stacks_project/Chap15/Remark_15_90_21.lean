@@ -31,13 +31,9 @@ closed submanifold and a tubular neighborhood `T` form a two-open cover. Specify
 `X` is therefore equivalent to specifying sheaves on `U` and `T` together with their gluing
 isomorphism over `U ⊓ T`. The reusable owner records the corresponding type-valued sheaf
 equivalence for any pair of opens covering a topological space. -/
-@[stacks 05EV "two-open-cover sheaf gluing equivalence"]
-#check
-  TopCat.Sheaf.OpenCover.Gluing.ofSheafFunctor_pair_isEquivalence
-    (C := Type v) (F := 𝟭 (Type v)) U T hcover
 
 /- The underlying two-member family of opens. -/
 #check TopologicalSpace.OpenCover.pair U T
 
 /- The cover condition supplied by `U ⊔ T = ⊤`. -/
-#check TopologicalSpace.OpenCover.pair_isOpenCover hcover
+

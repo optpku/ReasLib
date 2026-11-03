@@ -24,11 +24,6 @@ variable (family : I → Over U) [HasIteratedFiberProducts family]
 variable [HasProducts.{w} AddCommGrpCat.{max u v}]
 variable (ℐ : Cᵒᵖ ⥤ AddCommGrpCat.{max u v}) [Injective ℐ]
 
-/-- An injective additive presheaf has vanishing fixed-target Čech cohomology in every positive degree. -/
-theorem cechCohomology_isZero_of_injective_pos
-    (p : ℕ) (hp : 0 < p) :
-    IsZero (cohomology family ℐ p) := sorry
-
 end CategoryTheory.Cech.FixedTarget
 
 end

@@ -28,38 +28,3 @@ open scoped AlgebraicGeometry MonoidalCategory
 
 universe u
 
-#check (AlgebraicGeometry.Scheme.Etale.etaleCohomologyCompactSupport :
-  ∀ {k : Type u} [Field k] {ℓ n : ℕ}
-    (X : SchemeOverField k)
-    (P : Compactification.Of (Spec (CommRingCat.of k)) X)
-    (F : Sheaf X.left.smallEtaleTopology (ModuleCat.{u} (ZMod (ℓ ^ n))))
-    (i : ℕ)
-    [Etale (Compactification.Of.ι P)]
-    [∀ G : X.left.Etaleᵒᵖ ⥤ ModuleCat.{u} (ZMod (ℓ ^ n)),
-      (etaleRestriction (Compactification.Of.ι P)).op.HasLeftKanExtension G]
-    [HasWeakSheafify X.left.smallEtaleTopology (ModuleCat.{u} (ZMod (ℓ ^ n)))]
-    [HasWeakSheafify P.obj.right.left.smallEtaleTopology (ModuleCat.{u} (ZMod (ℓ ^ n)))]
-    [HasSheafify
-      (FieldExtension.baseChange k (AlgebraicClosure k) P.obj.right.hom).smallEtaleTopology
-      (ModuleCat.{u} (ZMod (ℓ ^ n)))]
-    [HasSheafify P.obj.right.left.smallEtaleTopology (ModuleCat.{u} (ZMod (ℓ ^ n)))]
-    [((smallEtalePullback
-          (FieldExtension.toSource k (AlgebraicClosure k) P.obj.right.hom)).sheafPushforwardContinuous
-        (ModuleCat.{u} (ZMod (ℓ ^ n)))
-        P.obj.right.left.smallEtaleTopology
-        (FieldExtension.baseChange k (AlgebraicClosure k)
-          P.obj.right.hom).smallEtaleTopology).IsRightAdjoint]
-    [HasWeakSheafify
-      (FieldExtension.baseChange k (AlgebraicClosure k) P.obj.right.hom).smallEtaleTopology
-      (ModuleCat.{u} (ZMod (ℓ ^ n)))]
-    [HasSheafify
-      (FieldExtension.baseChange k (AlgebraicClosure k) P.obj.right.hom).smallEtaleTopology
-      AddCommGrpCat.{u}]
-    [HasExt
-      (Sheaf
-        (FieldExtension.baseChange k (AlgebraicClosure k) P.obj.right.hom).smallEtaleTopology
-        AddCommGrpCat.{u})]
-    [(FieldExtension.baseChange k (AlgebraicClosure k)
-        P.obj.right.hom).smallEtaleTopology.HasSheafCompose
-      (forget₂ (ModuleCat.{u} (ZMod (ℓ ^ n))) AddCommGrpCat.{u})],
-    ModuleCat.{u} (ZMod (ℓ ^ n)))

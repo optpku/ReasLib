@@ -22,4 +22,4 @@ ideal, and divided-power structure. -/
 
 /- Its morphisms are supplied by the canonical `DividedPowerRing` category structure. -/
 #check @DividedPowerRing.of
-#check @DividedPowerRing.ofHom
+

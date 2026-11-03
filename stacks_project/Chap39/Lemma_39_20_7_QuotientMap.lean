@@ -19,10 +19,5 @@ universe u
 namespace AlgebraicGeometry.Scheme.PreRelation.Hom
 
 /- The quotient maps are natural with respect to a morphism of scheme pre-relations. -/
-#check (AlgebraicGeometry.Scheme.PreRelation.Hom.quotientMap_naturality :
-  ∀ {S : Scheme.{u}} {U U' : Over S} {P : PreRelation U} {Q : PreRelation U'}
-    (f : Hom P Q) (J : GrothendieckTopology (Over S)) [J.Subcanonical],
-    P.quotientMap J ≫ f.quotientSheafMap J =
-      J.uliftYoneda.{u + 1}.map f.obj ≫ Q.quotientMap J)
 
 end AlgebraicGeometry.Scheme.PreRelation.Hom

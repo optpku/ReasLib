@@ -32,14 +32,3 @@ open AlgebraicGeometry.AlgebraicSpace.SchemeRealization
 
 universe u
 
-#check (AlgebraicGeometry.AlgebraicSpace.ContractionSituation.CompatibilityWitness :
-  ∀ {S : Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
-    (σ : ContractionSituation S) (V : Over S) [AlgebraicGeometry.IsLocallyNoetherian V.left]
-    (Z : Closeds (Points (ofOver V)))
-    (u' : openComplementAlong (ofOver V) Z ⟶ σ.openComplement)
-    (hatx : completionAlong (ofOver V) Z ⟶ σ.W), Type (u + 1))
-
-#check (AlgebraicGeometry.AlgebraicSpace.ContractionSituation.Triple :
-  ∀ {S : Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
-    (σ : ContractionSituation S) (V : Over S) [AlgebraicGeometry.IsLocallyNoetherian V.left],
-    Type (u + 1))

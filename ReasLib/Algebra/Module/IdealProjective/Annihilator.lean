@@ -29,19 +29,9 @@ variable {M : Type v} [AddCommMonoid M] [Module R M]
 
 namespace projectiveFactorIdeal
 
-/-- The annihilator of a module is contained in its projective-factor ideal. -/
-@[stacks 0G94 "annihilator bound for the projective-factor ideal"]
-theorem annihilator_le :
-    annihilator R M ≤ projectiveFactorIdeal R M := sorry
-
 end projectiveFactorIdeal
 
 namespace IsIdealProjective
-
-/-- Lemma 15.71.5: an ideal contained in the annihilator makes the module ideal-projective. -/
-@[stacks 0G94 "annihilator criterion for ideal-projectivity"]
-theorem of_le_annihilator {I : Ideal R} (h : I ≤ annihilator R M) :
-    IsIdealProjective I M := sorry
 
 end IsIdealProjective
 

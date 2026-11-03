@@ -34,11 +34,4 @@ variable (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
 variable [HasColimitsOfShape (PolynomialSite A B)ᵒᵖ (ModuleCat.{u} B)]
 variable [HasProjectiveResolutions ((PolynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B)]
 
-/-- Category homology of the polynomial-site differential sheaf in degree `n` is the
-`(-n)`-th cohomology object of the cotangent complex. -/
-theorem polynomialSite_homology_isIsomorphic (n : ℕ) :
-    IsIsomorphic (moduleHomology (omegaSheaf A B) n)
-      ((cotangentComplex A B).homology (-n)) :=
-  sorry
-
 end Algebra.CotangentComplex

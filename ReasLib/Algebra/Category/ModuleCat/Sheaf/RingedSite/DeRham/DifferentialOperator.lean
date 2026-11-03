@@ -35,10 +35,4 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {O₁ O₂ : Sheaf J CommRingCat.{max u v}}
 
-/-- Lemma 17.30.3 (0G3Y): every relative de Rham differential on a
-ringed site is a differential operator of order at most one. -/
-@[stacks 0G3Y]
-theorem d_isOrderOne (φ : O₁ ⟶ O₂) (p : ℕ) :
-    IsDifferentialOperatorOfOrder φ (d φ p) 1 := sorry
-
 end SheafOfModules.RingedSite.DeRham

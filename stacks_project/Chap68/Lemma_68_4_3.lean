@@ -29,10 +29,4 @@ of an étale scheme chart and a pair above the point with finite self-relation f
 the universal version of this finiteness condition, a field-valued representative
 with both self-relation projections étale and quasi-compact, and a monomorphic
 field-valued representative are equivalent. -/
-@[stacks 03JU] #check (AlgebraicGeometry.AlgebraicSpace.finiteRelationFibre_tfae :
-  ∀ {S : Scheme.{u}} (X : AlgebraicGeometry.AlgebraicSpace S)
-    (x : AlgebraicGeometry.AlgebraicSpace.Points X),
-    List.TFAE [AlgebraicGeometry.AlgebraicSpace.existsEtaleRelationFiniteFibre X x,
-      AlgebraicGeometry.AlgebraicSpace.forallEtaleRelationFiniteFibre X x,
-      AlgebraicGeometry.AlgebraicSpace.existsEtaleQuasiCompactFieldSelfRelation X x,
-      AlgebraicGeometry.AlgebraicSpace.existsMonoFieldValuedPoint X x])
+

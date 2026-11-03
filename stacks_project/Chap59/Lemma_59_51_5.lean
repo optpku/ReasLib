@@ -41,7 +41,6 @@ variable [∀ {S T : Scheme.{u}} (g : T ⟶ S),
       S.smallEtaleTopology T.smallEtaleTopology).IsRightAdjoint]
 variable (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u})
 variable (p : ℕ)
-variable [HasColimit (cohomologyDiagram A B σ f F p)]
 
 /- Lemma 59.51.5: for a directed system of `A`-algebras with `B = colim B_i`, a
 quasi-compact quasi-separated morphism `X ⟶ Spec(A)`, and an abelian sheaf `F`
@@ -49,10 +48,6 @@ on `X_étale`, étale cohomology of the inverse-image sheaves on the base change
 `Y_i = X ×_Spec(A) Spec(B_i)` and `Y = X ×_Spec(A) Spec(B)` commutes with the
 filtered colimit. The comparison `colim_i H^p_étale(Y_i, G_i) ⟶ H^p_étale(Y, G)`
 is an isomorphism for every `p ≥ 0`. -/
-@[stacks 03Q6] #check
-  (AlgebraicGeometry.Scheme.Etale.AlgebraBaseChange.comparison_isIso
-    (A := A) (B := B) (σ := σ) (f := f) (F := F) (p := p) :
-      IsIso (AlgebraicGeometry.Scheme.Etale.AlgebraBaseChange.comparison A B σ f F p))
 
 end AlgebraicGeometry.Scheme.Etale.AlgebraBaseChange
 

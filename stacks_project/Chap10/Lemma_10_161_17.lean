@@ -22,5 +22,4 @@ permanence API.
 
 -- Lemma 10.161.17, tag `032Q`: a one-variable formal power-series ring over a
 -- Noetherian `N-2` domain is `N-2`.
-@[stacks 032Q]
-#check @IsN2Ring.powerSeries
+

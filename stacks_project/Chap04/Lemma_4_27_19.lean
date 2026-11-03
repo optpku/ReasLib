@@ -31,8 +31,5 @@ generic localization presentation.
 
 /- Lemma 4.27.19: the category of left fractions and the category of right fractions for a
 multiplicative system `W` are canonically equivalent. -/
-@[stacks 04VL "canonical equivalence of left- and right-fraction localizations"]
-#check (Localization.uniq (LeftFraction.Localization.Q W) (RightFraction.Localization.Q W) W :
-  LeftFraction.Localization W ≌ RightFraction.Localization W)
 
 end CategoryTheory

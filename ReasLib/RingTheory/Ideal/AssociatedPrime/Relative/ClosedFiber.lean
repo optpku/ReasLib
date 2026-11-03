@@ -26,12 +26,4 @@ variable [Module.Finite
   (N ⧸ (Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R) •
     (⊤ : Submodule S N)))]
 
-/-- If `N` is projective over a local ring `R` and its closed fiber is finite
-over the Noetherian closed-fiber ring, every prime in the relative assassin of
-`N` remains proper after adjoining the extension of the maximal ideal of `R`. -/
-@[stacks 05FV]
-theorem add_map_maximalIdeal_ne_top (q : PrimeSpectrum S)
-    (hq : q ∈ relativeAssassin R S N) :
-    q.asIdeal + Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R) ≠ ⊤ := sorry
-
 end relativeAssassin

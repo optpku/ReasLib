@@ -30,13 +30,4 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
-/-- The positive-degree nonvanishing opens of an ample invertible module cover the scheme. -/
-theorem IsAmple.isSectionRingCover {L : X.Modules} [Invertible L] (hL : IsAmple L) :
-    IsSectionRingCover L := sorry
-
-/-- An ample invertible module determines a morphism to the projective spectrum of its section
-ring with the canonical basic-open and twist-comparison properties. -/
-theorem IsAmple.exists_sectionRingProj {L : X.Modules} [Invertible L] (hL : IsAmple L) :
-    ∃ f : X ⟶ Proj (RingedSpace.GradedSections.grading L), IsSectionRingProjMap L f := sorry
-
 end AlgebraicGeometry.Scheme.Modules

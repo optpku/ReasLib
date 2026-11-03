@@ -40,9 +40,5 @@ structural morphism has the canonical `GeometricallyIrreducible` property. -/
 #check @AlgebraicGeometry.GeometricallyIrreducible
 
 /- Definition 10.47.4 (Tag 037L), affine base-change bridge. -/
-@[stacks 037L]
-#check @AlgebraicGeometry.SchemeOverField.GeometricallyIrreducible.Spectrum.iff_baseChange
-@[stacks 037L "self-geometric irreducibility"]
-#check @AlgebraicGeometry.SchemeOverField.instGeometricallyIrreducible_self
 
 end

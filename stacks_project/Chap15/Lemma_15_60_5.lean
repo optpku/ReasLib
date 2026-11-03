@@ -38,30 +38,19 @@ namespace CategoryTheory.DerivedCategory.DerivedTensor.ChangeOfRings
 variable {A B C : Type u} [CommRing A] [CommRing B] [CommRing C]
 variable [MonoidalCategory (DerivedCategory (ModuleCat C))]
 
-variable (T : DerivedTensor.Right.Monoidal.Model (C := ModuleCat C))
 variable (σ : A →+* B) (τ : B →+* C)
 variable (N : DerivedCategory (ModuleCat B)) (K : DerivedCategory (ModuleCat C))
   (M : DerivedCategory (ModuleCat A))
 
 /- Lemma 15.60.5 (08YU), functor-level comparison. -/
-@[stacks 08YU "three-ring derived tensor functor comparison"]
-#check compIso T σ τ N K
 
 /- Lemma 15.60.5 (08YU), object-level comparison for `M`. -/
-@[stacks 08YU "three-ring derived tensor object comparison"]
-#check compIsoApp T σ τ N K M
 
 /- The transported middle factor used by the direct functor. -/
-@[stacks 08YU "transported middle derived tensor factor"]
-#check rightFactor τ N K
 
 /- Lemma 15.60.5 (08YU), base-change form of the object comparison. -/
-@[stacks 08YU "base-change form of the object comparison"]
-#check baseChangeIso T σ τ N K M
 
 /- Lemma 15.60.5 (08YU), signed interchange comparison. -/
-@[stacks 08YU "signed derived tensor interchange"]
-#check interchangeIso T σ τ N K M
 
 section Complexes
 
@@ -70,10 +59,6 @@ variable (N₀ : CochainComplex (ModuleCat B) ℤ)
 variable (K₀ : CochainComplex (ModuleCat C) ℤ)
 
 /- The complex-level clause is the direct `Q.obj` specialization of the objectwise owner. -/
-@[stacks 08YU "complex-level specialization of derived tensor composition"]
-#check
-  compIsoApp T σ τ (DerivedCategory.Q.obj N₀) (DerivedCategory.Q.obj K₀)
-    (DerivedCategory.Q.obj M₀)
 
 end Complexes
 

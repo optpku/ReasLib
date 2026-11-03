@@ -205,35 +205,6 @@ theorem mapBasedHomFunctor.map
     {α β : F ⟶ G} (Γ : α ⟶ β) :
     (mapBasedHomFunctor F G).map Γ = map₂Based Γ := rfl
 
-/-- A modification of pointwise groupoidal pseudofunctors induces the canonical owner-level
-`2`-cell between their co-Grothendieck `1`-morphisms. -/
-def map₂Over
-    {F G : LocallyDiscrete 𝒞ᵒᵖ ⥤ᵖ Cat.{v₂, w}}
-    [∀ U, IsGroupoid (F.obj U)] [∀ U, IsGroupoid (G.obj U)]
-    {α β : F ⟶ G} (Γ : α ⟶ β) :
-    mapOver α ⟶ mapOver β :=
-  Bicategory.InducedBicategory.mkHom₂ (map₂Based Γ)
-
-/-- The co-Grothendieck action on modifications preserves identity modifications. -/
-@[simp]
-theorem map₂Over.id
-    {F G : LocallyDiscrete 𝒞ᵒᵖ ⥤ᵖ Cat.{v₂, w}}
-    [∀ U, IsGroupoid (F.obj U)] [∀ U, IsGroupoid (G.obj U)]
-    (α : F ⟶ G) :
-    map₂Over (𝟙 α) = 𝟙 (mapOver α) := by
-  apply Bicategory.InducedBicategory.hom₂_ext
-  exact map₂Based.id α
-
-/-- The co-Grothendieck action on modifications preserves vertical composition. -/
-@[simp]
-theorem map₂Over.comp
-    {F G : LocallyDiscrete 𝒞ᵒᵖ ⥤ᵖ Cat.{v₂, w}}
-    [∀ U, IsGroupoid (F.obj U)] [∀ U, IsGroupoid (G.obj U)]
-    {α β γ : F ⟶ G} (Γ : α ⟶ β) (Δ : β ⟶ γ) :
-    map₂Over (Γ ≫ Δ) = map₂Over Γ ≫ map₂Over Δ := by
-  apply Bicategory.InducedBicategory.hom₂_ext
-  exact map₂Based.comp Γ Δ
-
 end Implementation
 
 end CategoryTheory.Pseudofunctor.CoGrothendieck

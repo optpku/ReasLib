@@ -20,15 +20,5 @@ namespace AlgebraicGeometry.Scheme.IsDualizingComplex
 
 /- Lemma 51.9.3: on a Noetherian scheme with a chosen dualizing complex, the locus where a
 coherent `(S_k)` module has depth `k` and stalk-support dimension greater than `k` is finite. -/
-@[stacks 0ECN] #check
-  (@AlgebraicGeometry.Scheme.IsDualizingComplex.finite_setOf_depth_eq_and_lt_supportDim :
-    {X : Scheme.{u}} → [IsNoetherian X] →
-    {ω : RingedSpace.ModuleDerived X.toRingedSpace} →
-      Scheme.IsDualizingComplex ω → (F : X.Modules) → [F.IsCoherent] → (k : ℕ) →
-      Scheme.Modules.satisfiesSerreConditionS F k →
-    Set.Finite {x : X |
-      Scheme.Modules.hasDepthAt F x k ∧
-        (k : WithBot ℕ∞) <
-          Module.supportDim (X.presheaf.stalk x) (RingedSpace.stalkModuleCat F x)})
 
 end AlgebraicGeometry.Scheme.IsDualizingComplex

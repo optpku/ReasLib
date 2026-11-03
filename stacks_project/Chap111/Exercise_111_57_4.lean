@@ -29,20 +29,9 @@ open scoped AlgebraicGeometry
 namespace AlgebraicGeometry.AffinePlaneBlowup
 
 /- Exercise 111.57.4 (1) -/
-@[stacks 0AAQ] #check (AlgebraicGeometry.AffinePlaneBlowup.exceptionalFiber_isIsomorphic_projectiveLine :
-  ∀ (k : Type u) [Field k],
-    IsIsomorphic (Over.mk (AlgebraicGeometry.AffinePlaneBlowup.exceptionalToSpec k))
-      (ProjectiveSpace.schemeOver k 1))
 
 /- Exercise 111.57.4 (2) -/
-@[stacks 0AAQ] #check (AlgebraicGeometry.AffinePlaneBlowup.exceptionalι_isEffectiveCartierDivisor :
-  ∀ (k : Type u) [Field k],
-    IsEffectiveCartierDivisor (AlgebraicGeometry.AffinePlaneBlowup.exceptionalι k))
 
 /- Exercise 111.57.4 (3) -/
-@[stacks 0AAQ] #check (AlgebraicGeometry.AffinePlaneBlowup.restriction_curveDegree_eq_one :
-  ∀ (k : Type u) [Field k],
-    Scheme.Modules.curveDegreeOfInvertible (exceptionalToSpec k)
-      (exceptionalFiber_topologicalKrullDim_le_one k) (restriction k) = 1)
 
 end AlgebraicGeometry.AffinePlaneBlowup

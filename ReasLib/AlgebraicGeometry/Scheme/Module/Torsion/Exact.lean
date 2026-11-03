@@ -31,11 +31,4 @@ variable {X : Scheme.{u}} [IsIntegral X]
 variable {S : ShortComplex X.Modules}
 variable [S.X₁.IsQuasicoherent] [S.X₂.IsQuasicoherent] [S.X₃.IsQuasicoherent]
 
-/-- In a short exact complex of quasicoherent module sheaves on an integral scheme,
-torsion-freeness of the outer terms implies torsion-freeness of the middle term. -/
-@[stacks 0AXX "torsion-free quasicoherent modules are closed under extensions"]
-theorem middle_of_shortExact
-    (hS : S.ShortExact) [IsTorsionFree S.X₁] [IsTorsionFree S.X₃] :
-    IsTorsionFree S.X₂ := sorry
-
 end AlgebraicGeometry.Scheme.Modules.IsTorsionFree

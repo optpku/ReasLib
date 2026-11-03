@@ -27,6 +27,3 @@ open scoped Bicategory
 
 universe u
 
-#check (AlgebraicGeometry.Groupoids.Hom.IsSmoothOnPredeformations :
-  ∀ {S : Scheme.{u}} [IsLocallyNoetherian S] {X Y : GroupoidsOver S},
-    (X ⟶ Y) → Prop)

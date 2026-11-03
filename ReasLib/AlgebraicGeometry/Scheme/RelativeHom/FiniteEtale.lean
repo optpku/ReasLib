@@ -27,12 +27,4 @@ noncomputable def finiteEtaleTerminal_isTerminal (X : Scheme.{u}) :
     IsTerminal (finiteEtaleTerminal X) :=
   MorphismProperty.Over.mkIdTerminal finiteEtaleMorphism X
 
-/-- For finite étale objects `U` and `V` over `X`, their relative morphisms are represented
-by a finite étale object over `X`. -/
-theorem exists_finiteEtaleHom {X : Scheme.{u}} (U V : FiniteEtale X) :
-    ∃ W : FiniteEtale X,
-      Nonempty
-        ((RelativeHom.functor (Over.mk U.hom) (Over.mk V.hom)).RepresentableBy
-          (Over.mk W.hom)) := sorry
-
 end AlgebraicGeometry.Scheme

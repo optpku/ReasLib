@@ -28,9 +28,4 @@ namespace CategoryTheory.PostnikovSystem
 variable {D : Type u} [Category.{v} D] [Limits.HasZeroObject D] [HasShift D ℤ] [Preadditive D]
   [∀ k : ℤ, Functor.Additive (shiftFunctor D k)] [Pretriangulated D]
 
-/-- The underlying composable row of a Postnikov system is a complex. -/
-@[stacks 0D7Z "underlying complex of a finite Postnikov system"]
-theorem isComplex {n : ℕ} {X : ComposableArrows D n} (P : PostnikovSystem X) :
-    X.IsComplex := sorry
-
 end CategoryTheory.PostnikovSystem

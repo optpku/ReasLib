@@ -39,13 +39,6 @@ The canonical module action is supplied by `RingedSpace.moduleStalkModule`. -/
 noncomputable abbrev stalk (ℱ : X.Modules) (x : X) : Type u :=
   TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) ℱ.val.presheaf x
 
-/-- A stalkwise-free module sheaf has a free underlying stalk carrier at each point of its
-underlying locally ringed space. -/
-instance instModuleFreeStalkOfIsStalkwiseFree
-    {ℱ : X.Modules}
-    [RingedSpace.Modules.IsStalkwiseFree (X := X.toRingedSpace) ℱ] (x : X) :
-    Module.Free (X.presheaf.stalk x) (stalk ℱ x) := sorry
-
 /-- The fiber `κ(x) ⊗[𝒪_{X,x}] ℱ_x` of a module sheaf at a point of a locally ringed space. -/
 abbrev fiber (ℱ : X.Modules) (x : X) : Type u :=
   IsLocalRing.ResidueField (X.presheaf.stalk x) ⊗[X.presheaf.stalk x]
@@ -59,20 +52,10 @@ noncomputable def fiberFinrank (ℱ : X.Modules) (x : X) : ℕ :=
 noncomputable def fiberRank (ℱ : X.Modules) (x : X) : ℤ :=
   (fiberFinrank ℱ x : ℤ)
 
-/-- The integer-valued fiber rank is the coercion of the natural-valued fiber finite rank. -/
-@[simp]
-theorem fiberRank_eq_intCast_fiberFinrank (ℱ : X.Modules) (x : X) :
-    fiberRank ℱ x = (fiberFinrank ℱ x : ℤ) := sorry
-
 /-- A module sheaf has locally constant fiber rank when its integer-valued fiber-rank function
 is locally constant on the underlying topological space. -/
 class IsFiberRankLocallyConstant (ℱ : X.Modules) : Prop where
   /-- Local constancy of the fiber-rank function. -/
   fiber_rank_locallyConstant : IsLocallyConstant (fiberRank ℱ)
-
-/-- The bundled fiber-rank condition is equivalent to local constancy of its named rank
-function. -/
-theorem isFiberRankLocallyConstant_iff (ℱ : X.Modules) :
-    IsFiberRankLocallyConstant ℱ ↔ IsLocallyConstant (fiberRank ℱ) := sorry
 
 end AlgebraicGeometry.LocallyRingedSpace.Modules

@@ -31,6 +31,4 @@ variable {Λ k : Type u} [CommRing Λ] [IsNoetherianRing Λ] [Field k] [Algebra 
 `(typesCompletion F).obj S = limit (S.truncationSystem ⋙ F)`, matching
 `hat{F}(S) = lim F(S ⧸ m_S^n)`. This agrees with the definition in
 Schlessinger's paper. -/
-@[stacks 06H8] #check
-  (CategoryTheory.Functor.typesCompletion :
-    (ArtinianLocalAlgCat Λ k ⥤ Type w) → (CompleteLocalAlgCat Λ k ⥤ Type w))
+

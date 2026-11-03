@@ -24,8 +24,6 @@ preventing downstream users from rebuilding its dependent instances.
 /- Lemma 10.145.3: a finite-type algebra admits a finite-product decomposition after an etale
 neighborhood of a selected prime, with finite one-point factors and a remainder having no
 quasi-finite point over the selected neighborhood point. -/
-@[stacks 00UK "existence"]
-#check @PrimeSpectrum.EtaleNeighborhood.QuasiFiniteDecomposition.nonempty
 
 @[stacks 00UK "explicit decomposition constructor"]
 #check @PrimeSpectrum.EtaleNeighborhood.QuasiFiniteDecomposition.of
